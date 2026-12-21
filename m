@@ -1,62 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875082;
-	b=vh0iGSFMTEd4EIqLME/XsvDndJviqpP7d3mxmjMACE1BwOWwqqg9U2ZPVRCeeRXGyBWY
-	 jGHIOVQAWKUUaRv7HGC+QVIQhSuPrCXZZGadkUp8VyawBZ1jVA20wCvl4Qmbx9NVCPK9X
-	 B7VKyIg8fZCbVlHOsZnyEo/7SgLy0uB/z8M99OTHAuEJWUXdHZDetcUMzBJedLAVFa1Bn
-	 wK5qmjmSkDAxvKMrxtXVdvK0nJ2DgHjoeqfPRWVVfbrXTQcUaTJArZE4TLh+ytXKCs32A
-	 oo50PIkQ+7XMu6cC8atNkXJg8ObxTwZUylkBYOUGC4wtlqYD5RlGjddwIkydL1m1O7g==
+	t=1797875089;
+	b=WPgXn17erNyl/yH9uVeQc6BrJOcCcbuA7rIYcnDHkZaCcPebx6suLSnS3BvdQBRm/nPP
+	 xbXMKCYvEBLpf4QHifB3O/RJbbIvnYM36+lTO9d9JN6eYarnzLK9xD3OcR+h8Q6d4dnl8
+	 Z1P6Rl7cV9e2Q8vMKMR/Kp1ViwgpYU5wlMjXCmZNnhNU3bP2XK3LvJXoHgURUthEosq9o
+	 Hdbde0oHW/YJ8Sh2orfcSs+3qWvjkjnA1KZ2bkZOpVakyGBs7yJ5gM7m7BpkMMi1BWLmc
+	 9hLT+/IRcPY1lhyTWW0HP7PRK/p4xmsxxaphcbY/2JUQBB5rr/FCdpTzz6OnFVq0usg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875089;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=myPYPtDMFyGFAwVcF0oXaesU8NzUulVx5WwBmspMbs0=;
-	b=Qak2yXAWVDYqtRV39FV56CqMmyzDkslbU83IfJgIn7X1Cgf1jC8H6JOOS3+zplxrP8AF
-	 +Jgwf+UCKFABnBCk2mJb07qXVosX2vrfu/l6J6ssBavNYcps7B0TLjXD/+5JspFTHgFrH
-	 ybFz2qf4Br6Pm8VX2ceB0X5QlZMqmXPwfADd/LGhdIRWlFIrUNFJxD9bjXIakz6ZU4z6R
-	 VsK4iYlrptYAwU6u5GeV30MKMq4lwxBCUG6ivGNSGVf6HXKBGmc4eymMvKogw+X6giR1r
-	 vaP9UIgkOYc0piD2F/rGexsYg/iQP7CmAnGzPZh79am/TU6WlkeJURHGRtd5MAJ9/EA==
+	bh=qGkcVegMlDwDRdsO0KCqEq42JjDD4iYVf6CwPzXPDd4=;
+	b=EOLWxpoPnq4dRLZ7PhwXE8DUFJ4GeWzIKE9MOAaXr4k2gHus7pcnbJ9U1SbdFvBHh0BM
+	 CMErXfaqDSNJAKNN8ivOTwg2/zI64oDrbfzyPNanbCrULMIQBNa4uuqoeVj3DNuEQ+PG3
+	 nTwsbr8ZcNCGovKEhdZUj+M5YBMZ0RduLQvml0mZVViMIpk0Ay2CnKuSf8I/etlC95O3O
+	 RYpq9DIn3e6vTcHBviVkhYUqCOlqc+LKaLL/mjyb1Tek6Kp8lg7m/pZ5ShEP4QgVw3NfD
+	 ATUEmWYD/UYztthK+eM81rpckhB/cdNbcxkm2/S/BTvGPCsNKweEocdarzMiizVXbwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRVHFAAg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCszX312;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EAE60CB315;
-	Mon, 21 Dec 2026 17:44:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C3A56073D3E;
+	Mon, 21 Dec 2026 17:44:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRVHFAAg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D35B1F000D9;
-	Mon, 21 Dec 2026 17:44:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCszX312
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F15001F000DB;
+	Mon, 21 Dec 2026 17:44:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875082;
-	bh=myPYPtDMFyGFAwVcF0oXaesU8NzUulVx5WwBmspMbs0=;
+	s=k20260515; t=1797875088;
+	bh=qGkcVegMlDwDRdsO0KCqEq42JjDD4iYVf6CwPzXPDd4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WRVHFAAgEfHG+nuztVesH0sM4O1dH/1/2kyfiS+TkWgQXvj4rWhBSrGCJzHj/26IR
-	 LtUfOX/cWwy/V5+A1gjlAYixMQ2xvZ+B7xOOzbYTMY19XL25LSAUS2rtB3ZwuTkw6/
-	 Vo5WpowsREKiBSiNeN5L20C9/xROY2hXeRRs2JA27OfjA+YdVK37vF2MIM45zjDJBo
-	 9slir30T+cNWAoXRNsVWsMNwhgwDiXlL85hwkmMcqK/ciD7/nPDTQ7jDRsmh/HZPiR
-	 GaKZNtkOeynyIMRVvuhAVHbkd5f+Sw3EfbL1rGqdGc5ZniuOtt/Uv2pH3gsMBoBXVw
-	 HgaxYfF7T9TvA==
+	b=eCszX312fxzSR4iWZqLO6J8PWs5eKT15wqishE77v4O8s3XD2qKmayoyYyq20HbcK
+	 d56ohtnbgqmY27F9nMNHGiKCB+1qnvQRDepJ/qJ6LfbqS1xJ5sfsdU97xESexN6WUm
+	 ifo3J+lROrVYS0wdXBaECkVqqwzPeCYkzF0Fo61mJtFnXvqX0c2c2g29KfcW5fr75o
+	 vEnmc7q/C6FYIy67cqj8wUkubyp5HoT0jvRP3Z6udvROyYfRUZO/Vvz1g+PVSYEfvj
+	 10neIj6efuRO319n+YE6b/6vlk2hm2iXpG/lyq/JzJjYjbG+FMwGfrkp3J+WTmQMsI
+	 ukZwwJBLrCOhA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shaojie Sun <sunshaojie@kylinos.cn>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+Cc: Michal Simek <michal.simek@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	corbet@lwn.net,
-	netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org,
+	monstr@monstr.eu,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] netfilter: conntrack: fix nf_conntrack_expect_max default value in documentation
-Date: Mon, 21 Dec 2026 12:05:46 -0500
-Message-ID: <20261221171316.1184659-1031-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] microblaze: Enable xilinx dmas and axi emac drivers
+Date: Mon, 21 Dec 2026 12:05:50 -0500
+Message-ID: <20261221171316.1184659-1035-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,282 +68,279 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shaojie Sun <sunshaojie@kylinos.cn>
+From: Michal Simek <michal.simek@amd.com>
 
-[ Upstream commit 409df11c5674e1e6c8a79e8d008f007ad6f9b448 ]
+[ Upstream commit 6b125c73aaa0dab9ce625437c63b176afe453776 ]
 
-The documentation for nf_conntrack_expect_max incorrectly states that the
-default value is nf_conntrack_buckets / 256. However, the code in
-nf_conntrack_expect_init() shows:
+Both drivers are used on Microblaze systems for quite a long time that's
+why enable them.
 
-    nf_ct_expect_hsize = nf_conntrack_htable_size / 256;
-    nf_ct_expect_max = nf_ct_expect_hsize * 4;
-
-This means the default value is actually nf_conntrack_buckets / 64
-(i.e. 4 times the hash table size, which defaults to
-nf_conntrack_buckets / 256).
-
-Fix the documentation to reflect the correct default value and add
-explanation of the calculation.
-
-Signed-off-by: Shaojie Sun <sunshaojie@kylinos.cn>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Link: https://patch.msgid.link/6d41613ed4ccfdc38ec47070b79a5893e3abc2a6.1789381354.git.michal.simek@amd.com
+Signed-off-by: Michal Simek <michal.simek@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `409df11c5674e` to the checked-out **Linux v7.3.6** tree. Its
-guide understates the default conntrack expectation limit by a factor of
-four. With 65,536 conntrack buckets and default settings, the guide
-predicts **256** expectations, while the local initialization code sets
-**1,024**. The candidate corrects that number with a one-line
-documentation change and applies cleanly. [Local
-guide](/home/sasha/linux-cve/Documentation/networking/nf_conntrack-
-sysctl.rst:45) · [Initialization code](/home/sasha/linux-
-cve/net/netfilter/nf_conntrack_expect.c:799)
+**Backport `6b125c73aaa0` to the checked-out v7.3.6 tree.** Its
+MicroBlaze defconfig explicitly requests Xilinx AXI Ethernet, but
+Kconfig drops the driver because its DMA dependency is disabled. I
+reproduced the omission and cross-compiled the affected drivers. With
+the two-line patch, both AXI Ethernet and Xilinx DMA appear in the
+built-in driver archives.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `netfilter: conntrack`. The verb is
-  `fix`. The stated intent is to correct the documented default for
-  `nf_conntrack_expect_max`.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Shaojie Sun
-  <sunshaojie@kylinos.cn>` and `Signed-off-by: Pablo Neira Ayuso
-  <pablo@netfilter.org>`. There are no other trailers.
-- **1.3 Record:** The author identifies the root cause: the guide
-  reports the divisor used to size the expectation hash, but the kernel
-  multiplies that size by four to set the entry limit. The message
-  identifies no affected release, crash, or user incident.
-- **1.4 Record:** This is an explicit documentation fix. The diff
-  contains no executable change.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `microblaze` is the subsystem and `Enable` is the
+action. The stated intent is to enable Xilinx DMA and AXI Ethernet by
+default. |
+| 1.2 Tags | `Signed-off-by: Michal Simek <michal.simek@amd.com>` and
+one `Link:` to the [original submission](https://patch.msgid.link/6d4161
+3ed4ccfdc38ec47070b79a5893e3abc2a6.1789381354.git.michal.simek@amd.com).
+There are no other trailers. |
+| 1.3 Body | Simek says both drivers have long been used on MicroBlaze
+systems. The message gives no affected version, failure report,
+reproduction steps, or explanation of the Kconfig dependency. |
+| 1.4 Hidden fix | The subject understates the change. MicroBlaze
+already requests `CONFIG_XILINX_AXI_EMAC=y`. The patch restores that
+existing default by satisfying its dependency. [Local
+defconfig](/home/sasha/linux-
+cve/arch/microblaze/configs/mmu_defconfig:45) |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `Documentation/networking/nf_conntrack-
-  sysctl.rst`, changes by one insertion and one deletion. No function
-  changes.
-- **2.2 Record:** The sole hunk changes `nf_conntrack_buckets / 256` to
-  `nf_conntrack_buckets / 64`. It retains “Minimum is 1.” The
-  calculation is explained in the commit message only.
-- **2.3 Record:** The bug is an incorrect numeric default. With
-  `expect_hashsize` unset, the exact initializer is `4 * max(1,
-  floor(buckets / 256))`. The main hash allocation rounds the bucket
-  count before expectation initialization. An explicit `expect_hashsize`
-  overrides automatic sizing. [Hash allocation](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_core.c:2523) · [Expectation
-  sizing](/home/sasha/linux-cve/net/netfilter/nf_conntrack_expect.c:787)
-- **2.4 Record:** The edit is surgical. I compiled the sizing statements
-  from this checkout and checked the proposed divisor against 1,021
-  bucket counts from 1,024 through 262,144 in increments of 256. Every
-  comparison passed. The sysctl separately enforces a writable minimum
-  of one, so the retained sentence is accurate. [Sysctl
-  definition](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_standalone.c:681)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `arch/microblaze/configs/mmu_defconfig`, one
+hunk, two additions, zero deletions. No functions change. |
+| 2.2 Before and after | Before, `DMADEVICES` is off and the generated
+configuration omits both drivers. Adding `CONFIG_DMADEVICES=y` opens the
+DMA menu. Adding `CONFIG_XILINX_DMA=y` satisfies the Ethernet driver's
+dependency. The existing Ethernet selection then takes effect. |
+| 2.3 Mechanism | This is a build-configuration regression. Kbuild can
+successfully build the unpatched configuration while omitting the
+requested driver. [DMA Kconfig](/home/sasha/linux-
+cve/drivers/dma/Kconfig:33) · [Ethernet Kconfig](/home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/Kconfig:26) |
+| 2.4 Quality and risk | Both added settings serve the fix. The main
+collateral effect I verified is that `SERIAL_8250_DMA` also becomes
+enabled through its existing default. The generated config also gains
+`DMA_ENGINE`, `DMA_OF`, and `PHYLINK`. [8250 Kconfig](/home/sasha/linux-
+cve/drivers/tty/serial/8250/Kconfig:109) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces the incorrect wording to Jiri Pirko’s
-  `c9f9e0e1597f9`, which first shipped in v3.9. The code at that commit
-  already multiplied by four. Blame of today’s initializer points to
-  `83b4dbe19844b`, which moved the existing calculation.
-- **3.2 Record:** There is no `Fixes:` trailer. I checked the
-  introducing documentation commit directly and verified it is an
-  ancestor of local `HEAD`.
-- **3.3 Record:** `13df433f8c133` converted the guide to
-  reStructuredText. `d532bcd0b2699` revised the main conntrack table
-  defaults. Neither corrected the expectation-limit entry. The candidate
-  stands alone.
-- **3.4 Record:** The path-limited author history through the candidate
-  returned only this change for Shaojie Sun. `MAINTAINERS` identifies
-  signer Pablo Neira Ayuso as a Netfilter maintainer. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:18837)
-- **3.5 Record:** History searches found earlier changes to allocation
-  and error unwinding in `nf_conntrack_expect_init()`. The documentation
-  edit requires neither. Its entire preimage matches the local file.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `6be76fd94ba31` deliberately enabled AXI Ethernet by
+default in the v5.4 development cycle. `6a91b846af85a` added `depends on
+XILINX_DMA` in the v6.8 development cycle. Both commits are ancestors of
+local `HEAD`. The v6.8 defconfig retained the Ethernet request without
+either DMA setting. |
+| 3.2 Introducing change | There is no `Fixes:` trailer. I inspected
+`6a91b846af85a` directly. It introduced DMA-engine support and
+documented the driver's use of `xilinx_vdma_channel_set_config()`. Its
+Kconfig hunk added the dependency that causes the omission. |
+| 3.3 Related history | `873b074050a80` enabled root-over-NFS and boot-
+time IP configuration. `ffb0399437ef5` enabled the Marvell PHY. Both
+establish networking context. Neither supplies the missing DMA settings.
+|
+| 3.4 Author | `MAINTAINERS` lists Michal Simek as the MicroBlaze
+maintainer. He also authored the original Ethernet default and
+`a4d511aa24cab`, an earlier defconfig synchronization. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:17657) |
+| 3.5 Prerequisites | The local tree contains both drivers, their
+Kconfig symbols, and the dependency. The candidate applies and the
+drivers compile without a companion patch. |
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` recovered the original August 20, 2026
-  submission by author and subject after its patch-ID lookup returned a
-  server error. `b4 dig -a` found one posted revision. Pablo asked the
-  author to remove the parenthetical explanation, and the committed diff
-  incorporates that request. The recovered thread contains no objection
-  to `/64` or stable nomination. [Original submission](https://lore.kern
-  el.org/all/20260820125718.1027116-1-sunshaojie@kylinos.cn/) ·
-  [Maintainer
-  reply](https://lore.kernel.org/all/aqreZOGHlFJfrZYd@chamomile/)
-- **4.2 Record:** `b4 dig -w` listed Shaojie Sun, Pablo Neira Ayuso,
-  Florian Westphal, Phil Sutter, Jonathan Corbet, `netfilter-devel`, and
-  `coreteam`. Pablo’s reply verifies his review participation. The
-  recipient list alone establishes only who received it.
-- **4.3 Record:** There is no `Reported-by:` or `Link:` trailer. The
-  original submission documents the arithmetic discrepancy. Neither
-  message reports an operational incident or gives an affected-user
-  count.
-- **4.4 Record:** The posted `[PATCH]` contains one documentation
-  change. `b4 dig -a` identified no companion patch or later posted
-  revision.
-- **4.5 Record:** Separate stable-list discussion is **unverified**.
-  Direct archive searches returned HTTP 403 or 404, and a site-
-  restricted web search returned no result. This carries no weight in
-  the verdict.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID. It
+found a single v1 dated September 14, 2026. The sole reply was Simek's
+September 25 upstream application notice. It contains no technical
+objection, test result, or stable nomination. [Submission](https://lkml.
+iu.edu/hypermail/linux/kernel/2609.1/15312.html) ·
+[Reply](https://lkml.iu.edu/2609.3/04149.html) |
+| 4.2 Recipients | `b4 dig -w` identified `linux-
+kernel@vger.kernel.org`, `monstr@monstr.eu`, `michal.simek@amd.com`, and
+`git@amd.com`. The thread records no independent reviewer. |
+| 4.3 Bug report | The commit link leads to the patch. The thread
+contains no separate bug report, affected-user count, or board test. |
+| 4.4 Series | The submission is a standalone `[PATCH]`. The revision
+search and saved thread identified no companion patch. |
+| 4.5 Stable discussion | Exact-subject and broader MicroBlaze AXI
+Ethernet searches found no matching stable-list discussion. A control
+search returned the v7.3.6 release thread from the same archive. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** No function is modified. The function that determines
-  whether the wording is correct is `nf_conntrack_expect_init()`.
-- **5.2 Record:** The initialization chain is
-  `nf_conntrack_standalone_init()` → `nf_conntrack_init_start()` →
-  `nf_conntrack_expect_init()`. The last function runs after allocation
-  of the main hash table. [Module initialization](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_standalone.c:1140) · [Core
-  initialization](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_core.c:2664)
-- **5.3 Record:** The expectation initializer sets `nf_ct_expect_max`
-  before creating the expectation cache and allocating its hash table.
-  `__nf_ct_expect_check()` later compares the network namespace’s
-  expectation count against that limit. [Limit
-  initialization](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_expect.c:806) · [Limit
-  enforcement](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_expect.c:521)
-- **5.4 Record:** The `nf_conntrack_expect_max` sysctl exposes
-  `nf_ct_expect_max` directly. A user can therefore observe the
-  discrepancy by comparing the guide with the initialized sysctl value.
-  No packet traffic or timing condition is required. [Sysctl
-  binding](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_standalone.c:681)
-- **5.5 Record:** The nearby `nf_conntrack_max` entry describes a
-  distinct limit for ordinary connection tracking entries. A search of
-  the networking guide found one `nf_conntrack_expect_max` entry to
-  correct. [Adjacent setting](/home/sasha/linux-
-  cve/Documentation/networking/nf_conntrack-sysctl.rst:94)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No function is added or modified. The affected
+selection points are the Kbuild rules for `xilinx_emac.o` and
+`xilinx_dma.o`. [Ethernet Makefile](/home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/Makefile:9) · [DMA
+Makefile](/home/sasha/linux-cve/drivers/dma/xilinx/Makefile:2) |
+| 5.2 Callers | The existing drivers register as platform drivers. On
+matching devices, the platform bus dispatches to `axienet_probe()` and
+`xilinx_dma_probe()`. |
+| 5.3 Callees | The Ethernet probe calls `register_netdev()`. The DMA
+probe calls `dma_async_device_register()` and
+`of_dma_controller_register()`. [Ethernet probe](/home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3191) · [DMA
+probe](/home/sasha/linux-cve/drivers/dma/xilinx/xilinx_dma.c:3399) |
+| 5.4 Reachability | The omission happens at configuration time. With
+the Ethernet driver absent from the build, its probe cannot register the
+interface for a matching AXI MAC. Users encounter the consequence when
+they need networking. |
+| 5.5 Similar patterns | The ARM64 defconfig pairs AXI Ethernet and
+Xilinx DMA as modules. MicroBlaze's separate Ethernet Lite and LL TEMAC
+drivers remained in both tested configurations. |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and the
-  Makefile agrees. Local commit `1a0388846138e` contains both the
-  incorrect `/256` documentation and the factor-of-four initializer.
-- **6.2 Record:** `git apply --check --index --verbose` passed for the
-  exact candidate diff. The local documentation blob is identical to the
-  candidate parent’s blob, `35f889259fcdd`. No backport adjustment is
-  needed.
-- **6.3 Record:** The local file still gives the old divisor. File
-  history and sysctl-specific history searches found no equivalent
-  correction.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. Its architecture Makefile selects `mmu_defconfig` by
+default. Generating that config reproduced the missing AXI Ethernet
+driver. [Architecture Makefile](/home/sasha/linux-
+cve/arch/microblaze/Makefile:2) |
+| 6.2 Backport difficulty | Clean apply. The local defconfig and the
+candidate's parent have the identical Git blob `fbbdcb394ca24`. `git
+apply --check` passed. |
+| 6.3 Equivalent fix | The local file history and generated baseline
+establish that the omission persists. The baseline Ethernet archive
+contains Ethernet Lite and LL TEMAC objects, with no AXI Ethernet
+objects. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT** — Netfilter connection tracking. The
-  affected artifact is the networking sysctl reference used by readers
-  configuring or inspecting conntrack.
-- **7.2 Record:** The local `net/netfilter` history shows active
-  maintenance, including conntrack and flowtable fixes dated November
-  23, 2026. The documentation defect itself dates to v3.9.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **Peripheral** by architecture scope. For an
+affected board, the missing component is its Ethernet driver. |
+| 7.2 Activity | The latest 20 local MicroBlaze history entries include
+architecture fixes for registers, memory access, build behavior, and
+page alignment. The two commits establishing this regression are
+identifiable separately by blame. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is readers of conntrack
-  documentation, particularly administrators checking defaults on
-  systems with `CONFIG_NF_CONNTRACK` and sysctl support.
-- **8.2 Record:** The discrepancy arises when interpreting the
-  documented default. The sysctl’s read permissions allow an
-  unprivileged reader to observe it where the sysctl is exposed. The
-  number of users who acted on the incorrect guidance is unverified.
-- **8.3 Record:** **LOW severity.** The verified consequence is a
-  materially understated capacity figure. Neither the diff nor the
-  mailing-list thread establishes a crash, security failure, or data
-  loss.
-- **8.4 Record:** The benefit is accurate guidance for an observable
-  limit. Runtime regression risk is negligible because the patch changes
-  one documentation numeral. The clean applicability and verified
-  arithmetic favor inclusion.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | MicroBlaze users building from `mmu_defconfig`
+who rely on a Xilinx AXI Ethernet MAC. |
+| 8.2 Trigger | Generating the unpatched default config
+deterministically omits the driver. No timing window, userspace trigger,
+or unusual error path is required. |
+| 8.3 Severity | **High for affected boards.** The default build cannot
+provide that Ethernet interface. The same defconfig enables NFS root, so
+a board relying on this interface as its only route to the root server
+cannot mount root over it. That boot consequence is conditional and was
+not tested on hardware. [NFS root setting](/home/sasha/linux-
+cve/arch/microblaze/configs/mmu_defconfig:82) |
+| 8.4 Trade-off | **High benefit for affected boards, low backport
+risk.** The patch restores a deliberately supported interface through
+two existing symbols. The additional built-in DMA, PHY, and serial
+support is the concrete expansion in scope. |
 
-### Phase 9 — Stable criteria and decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the local mismatch,
-  the arithmetic check, maintainer review, and exact applicability. The
-  limiting consideration is low operational severity. Separate stable
-  discussion and the number of affected readers remain unverified.
-- **9.2 Record:** The six requested criteria are assessed below. The
-  local stable rules distinguish user-benefiting corrections from
-  trivial edits. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**9.1 Record:** The strongest evidence for inclusion is the before-and-
+after build on the target tree, backed by the commit that deliberately
+enabled the driver and the later commit that made its dependency
+mandatory. The evidence weighing against inclusion is the collateral
+configuration growth and lack of a board-level test. The affected
+population size and physical link behavior remain unverified.
+
+**9.2 Record:** Applying the requested stable criteria to v7.3.6 gives
+the following results. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Local initializer inspected and
-extracted arithmetic tested |
-| Fixes a real user-facing bug | PASS | The published default conflicts
-with the sysctl’s initialization |
-| Fixes a serious runtime issue | FAIL | Verified severity is low and
-confined to documentation |
-| Small and contained | PASS | One line replaced in one guide |
-| No new feature or API | PASS | Only the divisor changes |
-| Applies to this tree | PASS | Identical preimage and successful apply
-check |
+| Obviously correct and tested | PASS | Generated both configurations,
+cross-compiled the affected drivers, and inspected built-in archive
+membership. |
+| Fixes a real user-facing bug | PASS | The baseline omits the Ethernet
+driver explicitly requested by the architecture. |
+| Fixes an important issue | PASS | Affected boards lose use of that
+network interface with the default build. |
+| Small and contained | PASS | Two additions in one architecture
+defconfig. |
+| No new feature or API | PASS | Restores an existing driver selection.
+No driver code or interfaces change. |
+| Applies to this tree | PASS | Exact preimage match and successful
+apply check. |
 
-- **9.3 Record:** The requested **documentation correction** exception
-  applies. The edit corrects the meaning of an existing setting.
-- **9.4 Record:** Include the candidate in this tree. The factor-of-four
-  error is verifiable, and the exact patch corrects it without a
-  prerequisite.
+**9.3 Record:** This qualifies as a defconfig dependency fix. The
+demonstrated failure is the omission of a supported driver from a
+successful build. No device-ID, quirk, or device-tree exception is
+needed.
+
+**9.4 Record:** The reproduced loss of default Ethernet support
+justifies backporting the two-line change to this checkout.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the candidate with a path-limited subject search and read
-the full Git message. The subject, body, and two sign-offs match the
-supplied candidate. |
-| 2 | Inspected `git show --numstat`, the full diff, the two
-initializers, and the sysctl bounds. `git diff --check` passed. Compiled
-the extracted sizing code and verified all 1,021 aligned cases,
-including 65,536 → 1,024. An explicit expectation hash size of 17
-produced 68. |
-| 3 | Ran targeted blame, inspected the introducing and relocation
-commits, and checked ancestry against v3.8, v3.9-rc1, v3.9, and `HEAD`.
-Searched file, function, and author history and checked `MAINTAINERS`. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read the two-
-message mailbox and compared the posted diff with the commit. The
-browser could not open the thread directly. The mailbox supplied the
-review evidence. Separate stable-list research was inconclusive. |
-| 5 | Used `git grep` and direct source reads to trace initialization,
-hash sizing, limit enforcement, sysctl registration and permissions, and
-the adjacent setting. Semcode was unavailable. |
-| 6 | Checked `HEAD`, `git describe`, Makefile version fields, local
-file contents, preimage blob IDs, path history, and the exact indexed
-apply check. The relevant working-tree files were clean. The matching
-project directory had no `memory/` subdirectory. |
-| 7 | Read the Netfilter maintainer entry and the 20 most recent local
-`net/netfilter` commits to assess ownership and activity. |
-| 8 | Checked Kconfig, Makefile selection, sysctl permissions, sizing
-arithmetic, and the retrieved thread. These establish observability and
-documentation impact. No live-kernel test or affected-user count is
-claimed. |
-| 9 | Read the checked-out stable rules and checked the candidate’s
-mainline ancestry. Applied the requested documentation exception to the
-verified local defect. |
+| 1 | Located the candidate by path-limited subject search and read the
+full commit. Confirmed the subject, author, two trailers, and stated
+rationale. The hash embedded in the mail ID did not resolve as a local
+commit. The matching Git commit is `6b125c73aaa0`. |
+| 2 | Inspected `git show --numstat --patch`, both Kconfig dependency
+chains, the 8250 default, and `scripts/diffconfig` output. Confirmed the
+two-line diff and effective symbol changes. |
+| 3 | Ran line-range blame, path-limited file and author histories, `git
+show` on the original default and dependency change, and release-
+tag/`HEAD` ancestry checks. Read the maintainer entry and related
+networking commits. |
+| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and read the
+two-message mbox. Direct web access to lore was blocked. The b4 archive
+interface recovered the thread and returned no stable-list matches for
+the candidate queries. |
+| 5 | Inspected the driver Makefiles, platform registration and matching
+code, probe callbacks, registration calls, and sibling defconfig
+selections. |
+| 6 | Checked the local version, compared blob IDs, and ran the apply
+check. Existing in-tree build artifacts prevented an out-of-tree build
+directly from the checkout. I used a clean temporary export of `HEAD`,
+supplied the required build inputs, and generated both configs with
+`ARCH=microblaze`. |
+| 7 | Read the latest 20 path-limited `arch/microblaze` history entries
+and checked the architecture's default config selection. |
+| 8 | Cross-compiled with MicroBlaze GCC 15.2.0. `ar t` confirmed the
+baseline Ethernet archive omitted AXI Ethernet and the patched archives
+contained `xilinx_axienet_main.o`, `xilinx_axienet_mdio.o`, and
+`xilinx_dma.o`. `readelf` confirmed MicroBlaze machine type. Full-kernel
+boot, physical link operation, and NFS-root boot remain unverified. |
+| 9 | Compared the verified configuration, build, scope, and
+applicability results against the checked-out stable rules. |
 
 **YES**
 
- Documentation/networking/nf_conntrack-sysctl.rst | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/microblaze/configs/mmu_defconfig | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/Documentation/networking/nf_conntrack-sysctl.rst b/Documentation/networking/nf_conntrack-sysctl.rst
-index 35f889259fcdd..4426cce2a73f3 100644
---- a/Documentation/networking/nf_conntrack-sysctl.rst
-+++ b/Documentation/networking/nf_conntrack-sysctl.rst
-@@ -44,7 +44,7 @@ nf_conntrack_events - BOOLEAN
- 
- nf_conntrack_expect_max - INTEGER
- 	Maximum size of expectation table.  Default value is
--	nf_conntrack_buckets / 256. Minimum is 1.
-+	nf_conntrack_buckets / 64. Minimum is 1.
- 
- nf_conntrack_frag6_high_thresh - INTEGER
- 	default 262144
+diff --git a/arch/microblaze/configs/mmu_defconfig b/arch/microblaze/configs/mmu_defconfig
+index fbbdcb394ca24..7f9b19d0d9dbf 100644
+--- a/arch/microblaze/configs/mmu_defconfig
++++ b/arch/microblaze/configs/mmu_defconfig
+@@ -70,6 +70,8 @@ CONFIG_XILINX_WATCHDOG=y
+ CONFIG_FB=y
+ CONFIG_FB_XILINX=y
+ # CONFIG_USB_SUPPORT is not set
++CONFIG_DMADEVICES=y
++CONFIG_XILINX_DMA=y
+ CONFIG_UIO=y
+ CONFIG_UIO_PDRV_GENIRQ=y
+ CONFIG_UIO_DMEM_GENIRQ=y
 -- 
 2.53.0
 
