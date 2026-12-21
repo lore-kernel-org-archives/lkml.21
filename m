@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874544;
-	b=Ypzi4OUdnQfWgvIuih0vEIZKPBTx/uEVx7NvDQq3Btr5PjkQZeEXd0Es7FDtL2SlAcQN
-	 BM84h0iyc4lqOM4l2YhW4+16zTvcCkLgBXyegQpd63MxDE3sRyxjEJmg+zrwULu4Q08BC
-	 KuDz3qRsuuK3tHLFSB3RsC5zyKPBqhLk6Yv6IILm9kK89zeE8P/dDHwzCSn4IIyDTYl9M
-	 YML/M3FZ3PPmglJsz1I42NQSOitASoNcLijhSyFqSXbFQQJucXixVTa5hy5hkNYiAXLGZ
-	 tS6XCa2HVuGPGJ3yRabqtIeJKQ203FlLVEbth6Wx5lpPFdzN1V65t36feqdS8AQ6yFQ==
+	t=1797874548;
+	b=nJgX2xQbHVUkln0jvnXesq0vUrhW2rAG1Xy66Uh06MfTPf0pfJme4JJoHWXF946gugpc
+	 QPGvaVjFLwKTIA6lkHk3W/Zf1CQ/nvaG5DNHJRar7IBmF0hlg/quWmvFjM2+yphOg/nmX
+	 sbCVspzhYws0RuDzuED53mrDlYqh1MemL+pATRHRTbWFkaA+O0vhtBVTPP23xndv3sMob
+	 7+q86IePZpMvrryIOHueu114lobt2Gt0JDzOVN5Zv5oH/oO55J/hacW54BQ2sD4YIuCTX
+	 pmwI5mSpishdyrA8XGpsv70o5kaomuK/uQalyzWqMtEOXXgUoX3Nh0K7iRCB1sQMkBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874548;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=DBhwGg2L2LWbFAvgQMIF6phce3iJVk9DZ3PhYoYDAqQ=;
-	b=bsK++WKChKPJlF0FEReC3gLC+8CpbZzAWHwhpGryCAurlToQIi20ZLz7WGz4aOhdkMm1
-	 J/1dYE+MPK+r1gY/DmLmMe0pDpTQGS9HTZon/gHmY2kCzxBQjKygTJxDIlDngnOj7vZlN
-	 LTZnVi/v0zhtD2q8jR09zVjz2yFffMGO5aP1KXBDSuKZe6VYZEbaBUmTHK8hXWYZWsvt7
-	 enBetYbBfP3qC2A16iVi7UGpRCCG/wnzQnT0jVUuO60WDHRWD0v4qFqjjEjjOB4UKxRYt
-	 pSKo3CERD2cw06VgKIHaECSRYfciFDglU5CS29JtvuuV7lScptFw+bA3RWqahFLRAYA==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=3yEwqyQdzI8/IPO6kQcpn3xd/5dPuqvhQwntAzdjK/Y=;
+	b=XY271XiFoNG+fs+wLIlc6NDksuHlwZeCwO7Ev3Iwog1dqPyc6/leRMY8xC9bXCtprWEU
+	 /R51vU+gDjU8pYThVQfYFwVc1fx9rtpdG0298Hh6WZAoAo3I90eTdJJx2T9oLLP0hKTHc
+	 zRG784XzWZI2Aor+uVUte5L5aXYM9nc8CirCpzrPcSsZvhiir5/knlZkMOlfjuXjDsE9Q
+	 Zs3RJTg2z6VkF6JI2MjwPTC30GheB4bSbqlwFffwYX/LahaiKDQstDZF+zxCjfRl1hoXw
+	 RkFanYkuYdQPTEyFXuBbIiU8vUJsgL++dhrV7Npp/z8CplBRV56D3v4Mt9hNuwpsmPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz8R8hvD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAmIgbr7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A88F61273EB;
-	Mon, 21 Dec 2026 17:35:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F5A3606A6A3;
+	Mon, 21 Dec 2026 17:35:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz8R8hvD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0759F1F000D9;
-	Mon, 21 Dec 2026 17:35:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAmIgbr7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA22C1F000DA;
+	Mon, 21 Dec 2026 17:35:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874544;
-	bh=DBhwGg2L2LWbFAvgQMIF6phce3iJVk9DZ3PhYoYDAqQ=;
+	s=k20260515; t=1797874548;
+	bh=3yEwqyQdzI8/IPO6kQcpn3xd/5dPuqvhQwntAzdjK/Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Bz8R8hvDIEyw/wJtn5bMwa4EnpKnPxgI/GnvyNrzwSzOmEQw/lVctbNrtgNl4QTVy
-	 IYTnSWFw9YiL9Tn/gST9CUbQzRwAY5fpninru/ry31J/Rm9VHH0tj4cwZIWAKp3gBO
-	 CGXCZs2q3pd8ruRFKFpFLcdn45MEMhxZs2Wvjqrp19ymHAmvZuh7r8kjVs6yPUtsxk
-	 9HvFfYAGY38e8nKx1eKYO/OwwX/MxjI2oIJiLegY2L/zdmwZERfyblsVD7ZDkIThd1
-	 qxLU7a2Hq/RT6+CnUDYQrpf9OorWZEkO0n0GAbBo19ZI1pEjelMIHGjKvIc4XQ/3tL
-	 M6GncZIt64LDA==
+	b=OAmIgbr7c8lY6BsmrCh4ZXHZu5s71pHE181WHUvy4e1zH3piSws5j/LQ1KXrTfPzz
+	 6/vqu9JXhQ//Pj+3rRHzXgiyyz9VAOZk+nZ6Oq1NJG1cFJQs+eg/53vI0xADeggUIH
+	 S08h9Kn4M6pexYg1YbY3ewEa7e3E/GCJzAlB0DaruXXiFuiGk3YImsuRsrZ6Ka+MZ2
+	 mp3rxQSv6HfGVoUAd8UoTJnP3Uk6kSEn3utEjTsBmhU5PDXEW2gJeubPzAbfiTUMNx
+	 oGex0Ldvi/TAQ7+s0tnIc6j521OCXZXV16+MuN5bldgMwdH4WDPFwNInC5zfXPWrLW
+	 W9pPfL/TauIoA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: zhang jiao <zhangjiao2@cmss.chinamobile.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
+Cc: Priyansh Jain <priyansh.jain@oss.qualcomm.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jasowang@redhat.com,
-	virtualization@lists.linux-foundation.org,
+	amitk@kernel.org,
+	thara.gopinath@gmail.com,
+	agross@kernel.org,
+	andersson@kernel.org,
+	rafael@kernel.org,
+	daniel.lezcano@linaro.org,
+	linux-pm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] virtio_ring: Initialize id field in packed indirect descriptors
-Date: Mon, 21 Dec 2026 12:00:42 -0500
-Message-ID: <20261221171316.1184659-727-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] thermal/drivers/qcom/tsens: Widen temperature limits to match hardware range
+Date: Mon, 21 Dec 2026 12:00:44 -0500
+Message-ID: <20261221171316.1184659-729-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,333 +71,352 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: zhang jiao <zhangjiao2@cmss.chinamobile.com>
+From: Priyansh Jain <priyansh.jain@oss.qualcomm.com>
 
-[ Upstream commit 92368f4fb8ff40b87faa4acf1775720ffaf5749d ]
+[ Upstream commit eca1247443d41f695c389e4109c2d7986f8fd95e ]
 
-The virtqueue_add_indirect_packed() function fills an indirect
-descriptor table with addr, len, and flags for each entry, but does
-not initialize the id field of struct vring_packed_desc. The table is
-allocated via kmalloc() (not kzalloc) and then DMA-mapped with
-DMA_TO_DEVICE, making the uninitialized 2-byte id field of each
-descriptor readable by the device.
+The TSENS v2 software driver currently clamps trip_min_temp and
+trip_max_temp to -40°C and 120°C respectively. However, the
+TSENS v2 hardware temperature threshold registers support a wider
+programmable range from -204°C to +204°C.
 
-This leaks kernel heap memory to the device for every packed indirect
-descriptor entry. A malicious or compromised device could extract heap
-contents by reading the id fields from the DMA-mapped indirect
-descriptor tables. This affects all virtio devices that use packed
-virtqueues with indirect descriptors, which is the common configuration
-for modern virtio devices.
+On newer chipsets using TSENS v2, devices may legitimately operate
+beyond the existing software limits (for example, up to 130°C). When a
+trip temperature is programmed outside the software clamped range, it is
+constrained to 120°C on the upper end or -40°C on the lower end.
+If the actual temperature continues to exceed this clamped limit, the
+threshold is immediately violated again, which can result in a
+continuous interrupt storm.
 
-Fix this by explicitly initializing desc[i].id to zero in the
-descriptor filling loop. The id field is unused in indirect descriptor
-table entries per the virtio specification (only the head descriptor in
-the main ring uses id for buffer identification), so setting it to zero
-is semantically correct.
+Expand the TSENS v2 software trip temperature limits to match the full
+hardware supported range (-204°C to +204°C). This avoids repeated
+threshold reprogramming and ensures correct trip handling on TSENS v2
+based platforms.
 
-This matches the split ring path where all four fields of struct
-vring_desc (addr, len, flags, next) are explicitly written in
-virtqueue_add_desc_split().
-
-Signed-off-by: zhang jiao <zhangjiao2@cmss.chinamobile.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261029072511.851-1-zhangjiao2@cmss.chinamobile.com>
+Signed-off-by: Priyansh Jain <priyansh.jain@oss.qualcomm.com>
+Signed-off-by: Daniel Lezcano <daniel.lezcano@kernel.org>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260508100700.772985-3-priyansh.jain@oss.qualcomm.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `92368f4fb8ff` to the checked-out v7.3.6 tree.** The local
-driver can expose two bytes of kernel heap data per packed indirect
-descriptor. The patch initializes those bytes before the device can read
-the table. It applies cleanly, the patched driver object builds, and a
-focused test passed for every entry in a mixed input/output table.
+**Backport `eca1247443d41` to the checked-out v7.3.6 tree.** This tree
+has a concrete mismatch. Kaanapali configures a 120°C hot trip followed
+by a 125°C critical trip on a level-triggered TSENS v2 sensor. After the
+hot trip is crossed, the driver can program 120°C again when the thermal
+core asks for 125°C. The interrupt can then remain asserted while the
+temperature is still below the next trip. The patch lets the driver
+program the requested 125°C threshold. It applies cleanly. [Kaanapali
+trips](/home/sasha/linux-
+cve/arch/arm64/boot/dts/qcom/kaanapali.dtsi:6259) · [Interrupt
+configuration](/home/sasha/linux-
+cve/arch/arm64/boot/dts/qcom/kaanapali.dtsi:3723) · [Driver
+clamp](/home/sasha/linux-cve/drivers/thermal/qcom/tsens.c:770)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `virtio_ring` is the subsystem. The action is
-*Initialize*. The commit initializes the ID field in each packed
-indirect descriptor. |
-| 1.2 Tags | `Signed-off-by: zhang jiao
-<zhangjiao2@cmss.chinamobile.com>`, `Signed-off-by: Michael S. Tsirkin
-<mst@redhat.com>`, and `Message-ID:
-<20261029072511.851-1-zhangjiao2@cmss.chinamobile.com>`. There are no
-`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`,
-or stable `Cc` trailers. |
-| 1.3 Body | The author describes an information disclosure. The driver
-allocates an indirect table with `kmalloc()`, writes three of the four
-descriptor fields, and makes the full table readable by the device. The
-message gives no affected release, observed incident, or sanitizer
-trace. Its claim about how common this configuration is remains
-unverified. |
-| 1.4 Hidden fix | The subject sounds like routine initialization, but
-the omitted field crosses the kernel-to-device boundary. That makes this
-a confidentiality fix. |
+- **1.1 Record:** Subsystem `thermal/drivers/qcom/tsens`. Action
+  `Widen`. The author intends to align the generic TSENS v2 trip limits
+  with its programmable threshold range.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Priyansh
+  Jain <priyansh.jain@oss.qualcomm.com>`, `Signed-off-by: Daniel Lezcano
+  <daniel.lezcano@kernel.org>`, `Reviewed-by: Konrad Dybcio
+  <konrad.dybcio@oss.qualcomm.com>`, and the linked submission. There
+  are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+  trailers. [Commit’s Link trailer](https://patch.msgid.link/20260508100
+  700.772985-3-priyansh.jain@oss.qualcomm.com)
+- **1.3 Record:** The author describes valid temperatures beyond the old
+  software bounds, gives 130°C as an example, and identifies a
+  continuous interrupt storm as the possible symptom. The message gives
+  no kernel release, IRQ measurements, or crash trace. [Author’s
+  submission](https://lists.openwall.net/linux-kernel/2026/05/08/725)
+- **1.4 Record:** The subject describes a range increase, but the body
+  identifies a functional bug. The existing driver accepts a trip
+  request and returns success after writing a different threshold.
+  [Threshold writes and return value](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens.c:770)
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/virtio/virtio_ring.c`. One hunk in
-`virtqueue_add_indirect_packed()`, with five additions and zero
-deletions. Four lines are a comment. |
-| 2.2 Before and after | On the normal submission path, the loop wrote
-`flags`, `addr`, and `len` for each scatterlist entry. The patch adds
-`desc[i].id = 0` in that same loop, before `vring_map_single()` exposes
-the table. This covers both device-readable and device-writable payload
-entries because the descriptor table itself is device-readable in both
-cases. |
-| 2.3 Mechanism | `id` is `__le16`. The driver publishes `total_sg *
-sizeof(struct vring_packed_desc)` bytes, which includes every ID.
-Without guaranteed allocation zeroing, those two bytes per entry can
-retain prior heap contents. |
-| 2.4 Quality | Zero is valid on either endianness. The Virtio
-specification reserves Buffer ID inside the indirect table and directs
-the device to ignore it. The driver separately writes the meaningful ID
-into the main-ring descriptor. The fix adds one store per entry and
-changes no layout, locking, error handling, or completion logic. [Virtio
-1.3, §2.8.7](https://docs.oasis-
-open.org/virtio/virtio/v1.3/virtio-v1.3.html) |
+- **2.1 Record:** One file, `drivers/thermal/qcom/tsens-v2.c`, one hunk,
+  two additions and two deletions. Only the `tsens_v2_feat` initializer
+  changes. No function changes. [Feature table](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens-v2.c:50)
+- **2.2 Record:** On the normal trip-programming path, the old bounds
+  are −40,000 and 120,000 millidegrees Celsius. The new bounds are
+  −204,000 and 204,000. Requests inside the old interval produce the
+  same values. A 125,000 request changes from register value `1200` to
+  `1250`.
+- **2.3 Record:** This is a threshold-programming logic error. The v2
+  driver uses deci-Celsius and 12-bit upper and lower fields. The
+  proposed endpoints encode as −2040 and +2040, both representable in a
+  signed 12-bit field. [Conversion](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens.c:412) · [Register
+  definitions](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens-v2.c:102)
+- **2.4 Record:** The correction is surgical. It changes neither the
+  configured thermal policy nor the critical-threshold register. The
+  meaningful regression question is how older devices sharing
+  `tsens_v2_feat` handle the wider values, including when the core
+  requests an open-ended window. The reviewer raised that question
+  explicitly. [Core window defaults](/home/sasha/linux-
+  cve/drivers/thermal/thermal_core.c:551) · [Reviewer’s
+  question](https://lkml.rescloud.iu.edu/2604.3/12389.html)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Origin | Blame and the original diff identify `1ce9e6055fa0`,
-“virtio_ring: introduce packed ring support.” Its original allocator
-used `kmalloc_array()` and its fill loop already omitted `id`. Ancestry
-checks place the introduction in v5.0-rc1, after v4.20, and confirm it
-is an ancestor of local `HEAD`. |
-| 3.2 `Fixes` target | No `Fixes` trailer to follow. The introducing
-commit was independently verified from its code. |
-| 3.3 File history | `aaa789843a93` added private metadata for indirect
-buffers. `f6a15d854986` added in-order support. `75d276e5bb68` fixed
-stale flags after a failed packed add. The local successful indirect
-path still omits the ID. |
-| 3.4 Author | The path-limited history also shows zhang jiao’s
-`302b49daf0c7` in `virtio_balloon`. The author is a prior contributor.
-Michael S. Tsirkin, the committer and second signatory, is listed as a
-Virtio core maintainer. |
-| 3.5 Dependencies | The patch uses an existing field in an existing
-loop. Function-name history also found an earlier allocation cleanup,
-`df0bfe7501e9`, which fixes an error-path leak. The candidate applies
-and compiles independently. |
+- **3.1 Record:** Blame attributes the current initializer lines to
+  `f63baced3839f`, first present in v6.2. The restriction itself dates
+  to `634e11d5b450a`, first present in v5.5, which introduced the
+  literal clamp with interrupt support. `a7ff82976122e` subsequently
+  moved that code into `tsens.c`. All three are ancestors of local
+  `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. Inspecting the historical
+  diffs independently established that `f63baced3839f` preserved the
+  earlier generic limits when it made them configurable per platform.
+- **3.3 Record:** Later file history includes IPQ8074 support, v2
+  calibration, suspend, and wake-IRQ changes. The candidate was
+  submitted as patch 2/2. Its two assignments have standalone effect.
+- **3.4 Record:** Priyansh Jain is a recurring TSENS contributor. Local
+  history includes his suspend, temperature-read, and wake-IRQ work.
+  `MAINTAINERS` names Amit Kucheria and Thara Gopinath for TSENS, Daniel
+  Lezcano for thermal, and Konrad Dybcio for ARM/Qualcomm. [TSENS
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:22642) · [Thermal
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:27135) · [Qualcomm
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:3432)
+- **3.5 Record:** No prerequisite needs backporting. The companion
+  temperature-read change, `e28ef2f3ccea2`, is already an ancestor of
+  `HEAD`. It changes sampling in `tsens.c` and `tsens.h`. The range
+  correction uses existing fields and conversion code.
 
 ### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission | `b4 dig` matched the patch ID. Its revision search
-found one unnumbered v1. The thread contains the submission and one
-reply from Tsirkin, who asked the author to use the proper list in
-future. His reply raised no technical objection and made no testing
-claim or stable nomination. [Submission](https://lore.kernel.org/all/202
-61029072511.851-1-zhangjiao2@cmss.chinamobile.com/) · [Maintainer
-reply](https://lore.kernel.org/all/20261102124927-mutt-send-email-
-mst@kernel.org/) |
-| 4.2 Recipients | The original recipients included Virtio maintainers
-Eugenio Pérez, Michael S. Tsirkin, and Jason Wang, plus listed reviewer
-Xuan Zhuo, Alexander Graf, `linux-kernel`, and `trivial`. The listed
-Virtio mailing list, `virtualization@lists.linux.dev`, was absent.
-Receipt does not establish review. |
-| 4.3 Bug report | There is no linked or tagged external report. A lore
-search for the function and “uninitialized” returned the submission and
-reply. The number of users who experienced a disclosure is unknown. |
-| 4.4 Series | The matching submission is a single patch. `b4` found no
-companion patch or later revision. |
-| 4.5 Stable discussion | Date-bounded searches by subject and bug
-description found no stable-specific discussion. The direct stable
-archive returned HTTP 403. The equivalent stable-filtered `b4` searches
-returned no matches, while their unfiltered controls found the original
-thread. This establishes only what those searches found. |
+- **4.1 Record:** The author posted v1 on April 30 and v2 on May 8,
+  2026. Both propose the same two limits. On v1, Konrad asked whether
+  they also hold for MSM8996 and MSM8953. He gave v2 his `Reviewed-by`.
+  I found no NAK or later author revision of the range change. The later
+  v5 submission concerns the companion read patch. [v1
+  submission](https://lists.openwall.net/linux-kernel/2026/04/30/369) ·
+  [v1 review](https://lkml.rescloud.iu.edu/2604.3/12389.html) · [v2 revi
+  ew](https://lore.kernel.org/r/c97ffe81-7664-4647-b60d-
+  fd2cd6f54708@oss.qualcomm.com)
+- **4.2 Record:** `b4 dig -w` and the original headers identify Amit
+  Kucheria, Thara Gopinath, Rafael Wysocki, Daniel Lezcano, Zhang Rui,
+  and Lukasz Luba as recipients. The submission copied `linux-pm`,
+  `linux-arm-msm`, `linux-kernel`, Manaf Pallikunhi, and the author.
+  Konrad supplied the recorded review. [Original submission and
+  headers](https://lists.openwall.net/linux-kernel/2026/05/08/725)
+- **4.3 Record:** The `Link:` leads to the patch. I found no separate
+  field report, affected-user count, or hardware test result. Two
+  kernel-test-robot replies reported misleading indentation in
+  `get_temp_tsens_valid()` from the companion patch. The range hunk
+  contains no such code. [GCC report](https://lists.openwall.net/linux-
+  kernel/2026/05/14/1506) · [Clang
+  report](https://lists.openwall.net/linux-kernel/2026/05/14/1661)
+- **4.4 Record:** The cover letter distinguishes atomic sensor sampling
+  in patch 1 from threshold programming in patch 2. The later standalone
+  sampling submission confirms that distinction. [Series cover letter](h
+  ttps://lkml.rescloud.iu.edu/hypermail/linux/kernel/2605.1/00554.html)
+  · [Standalone sampling patch](https://lore.kernel.org/r/20260514113643
+  .1954111-1-priyansh.jain@oss.qualcomm.com)
+- **4.5 Record:** No stable nomination or objection appeared in the
+  retrieved review threads. Direct stable-archive searches failed, and
+  fallback searches yielded no independently verifiable stable
+  discussion. The broader stable-list history is **unverified**.
 
-### Phase 5 — Call paths and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `virtqueue_add_indirect_packed()` is the sole
-modified function. |
-| 5.2 Callers | Both `virtqueue_add_packed()` and
-`virtqueue_add_packed_in_order()` call it during buffer submission. Both
-use `virtqueue_use_indirect()` to select the path. |
-| 5.3 Callees | `alloc_indirect_packed()` allocates the table.
-`vring_map_one_sg()` handles each payload segment. `vring_map_single()`
-exposes the descriptor table using a DMA mapping or the physical-address
-path. The driver then writes its address and length into the ring and
-publishes the head flags after `virtio_wmb()`. |
-| 5.4 Reachability | A concrete path is virtio-blk request dispatch →
-`virtio_queue_rq()` → `virtblk_add_req()` → `virtqueue_add_sgs()` →
-packed `.add` → the affected helper. `virtblk_add_req()` supplies both a
-request header and a status entry. Ordinary permitted guest I/O can
-therefore cause a qualifying submission. The device is the recipient of
-the exposed bytes. [virtio-blk submission](/home/sasha/linux-
-cve/drivers/block/virtio_blk.c:139) |
-| 5.5 Siblings | Both direct packed submission paths explicitly write
-their IDs. The split helper explicitly writes its fourth field, `next`.
-The omission is specific to the packed indirect builder among those
-paths. |
+- **5.1 Record:** No function is added or modified. The runtime consumer
+  of the changed fields is `tsens_set_trips()`. [Driver
+  callback](/home/sasha/linux-cve/drivers/thermal/qcom/tsens.c:750)
+- **5.2 Record:** `tsens_probe()` selects the platform feature table.
+  `tsens_register()` registers `tsens_of_ops` with each thermal zone.
+  The thermal core calls its `.set_trips` callback when the requested
+  window changes. [Platform-data selection](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens.c:1425) · [Zone
+  registration](/home/sasha/linux-cve/drivers/thermal/qcom/tsens.c:1326)
+  · [Callback dispatch](/home/sasha/linux-
+  cve/drivers/thermal/thermal_trip.c:54)
+- **5.3 Record:** `tsens_set_trips()` clamps and converts both bounds,
+  writes `LOW_THRESH` and `UP_THRESH` under the existing lock, then
+  unmasks both interrupts. The v2 enable operation clears the
+  corresponding mask bit. [Threshold programming](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens.c:770) · [v2 IRQ
+  control](/home/sasha/linux-cve/drivers/thermal/qcom/tsens.c:448)
+- **5.4 Record:** The threaded upper/lower IRQ handler checks violation
+  status and calls `thermal_zone_device_update()`. The core computes the
+  next window and caches the **requested** bounds. If that request stays
+  at 125°C while hardware was programmed to 120°C, the core can skip the
+  register write on subsequent updates. Repeated IRQs therefore do not
+  require repeated writes. This path is hardware-driven and requires no
+  userspace action. [IRQ handler](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens.c:685) · [Window
+  calculation](/home/sasha/linux-cve/drivers/thermal/thermal_core.c:534)
+  · [Window cache](/home/sasha/linux-
+  cve/drivers/thermal/thermal_trip.c:63)
+- **5.5 Record:** Generic v2, legacy MSM8996, and automotive v2 platform
+  data share the changed table. The separate IPQ8074 and IPQ5332 feature
+  tables specify 0–204°C. Older TSENS generations also have their own
+  tables. [Platform-data mappings](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens-v2.c:268) · [IPQ
+  bounds](/home/sasha/linux-cve/drivers/thermal/qcom/tsens-v2.c:61)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `git describe HEAD` returned `v7.3.6`, commit
-`1a0388846138`. The Makefile agrees. The local allocation, missing field
-write, and full-table mapping are present. [Allocator and fill
-loop](/home/sasha/linux-cve/drivers/virtio/virtio_ring.c:1501) |
-| 6.2 Application | `git apply --check --verbose` succeeded with a four-
-line offset. The full-context hunk also passed. The patch applied to a
-temporary copy of the local source without editing the hunk, and the
-patched `virtio_ring.o` built. |
-| 6.3 Equivalent fixes | Direct inspection rules out an equivalent local
-fix. The allocator does not request zeroing itself, and the loop still
-publishes the table without writing `id`. Related unmap and stale-flag
-fixes address different defects. |
+- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6` at
+  `1a0388846138`. The old limits are present at lines 57–58. [Local
+  feature values](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens-v2.c:57)
+- **6.2 Record:** The complete local `tsens-v2.c` and the candidate’s
+  parent version have the identical blob ID
+  `2ee117aa91baeab7aa52c96d8f5512efef5d1f16`. `git apply --check
+  --index` passed on the candidate diff. No backport adjustment is
+  needed.
+- **6.3 Record:** Path-limited history searches and inspection of the
+  active callback found no equivalent correction. The local driver still
+  clamps both bounds to the old table values and enables both IRQs.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** This is shared Virtio queue code. Its
-impact spans drivers using the affected queue configuration, including
-virtio-blk. [Virtio core maintainers and scope](/home/sasha/linux-
-cve/MAINTAINERS:28889) |
-| 7.2 Activity | The latest 20 local `drivers/virtio/` commits include
-fixes to reset, callback synchronization, interrupt handling, and
-packed-ring submission. The subsystem is active. The introducing diff
-independently establishes the age of this defect. |
+- **7.1 Record:** **PERIPHERAL** by reach. This affects Qualcomm SoC
+  thermal monitoring on devices using the shared v2 feature table, built
+  through `CONFIG_QCOM_TSENS`. [Kconfig](/home/sasha/linux-
+  cve/drivers/thermal/qcom/Kconfig:2) · [Driver build
+  rule](/home/sasha/linux-cve/drivers/thermal/qcom/Makefile:2)
+- **7.2 Record:** The subsystem is actively maintained. The latest 20
+  local Qualcomm thermal commits include TSENS sampling and wake-IRQ
+  work alongside other Qualcomm thermal-driver changes. The threshold
+  restriction predates that activity.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using packed virtqueues with indirect
-descriptors enabled for that queue. The local code also requires queue
-creation without a per-buffer context. |
-| 8.2 Trigger | The local predicate requires more than one scatterlist
-entry and a free ring slot. Successful table allocation and mapping then
-reach publication. No race or error path is required. An unprivileged
-guest process with ordinary I/O access can cause submission; direct
-disclosure to that process was not established. [Selection
-predicate](/home/sasha/linux-cve/drivers/virtio/virtio_ring.c:346) |
-| 8.3 Severity | **CRITICAL under the requested information-disclosure
-rubric.** A device can receive two stale kernel heap bytes per entry
-when the allocation contains prior data. The code establishes the
-exposure. The sensitivity of any particular bytes and any observed
-exploitation remain unverified. |
-| 8.4 Trade-off | **High benefit, very low regression risk.** The store
-closes a repeatable disclosure at the point the driver constructs the
-table. It writes a protocol-reserved field and preserves the main-ring
-ID used for completion. |
+- **8.1 Record:** The affected population is platform- and
+  configuration-specific. Kaanapali is a verified in-tree example. Its
+  `tsens0` uses the generic v2 compatible and a level-high `uplow`
+  interrupt. [Sensor and interrupt binding](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/kaanapali.dtsi:3723)
+- **8.2 Record:** With Kaanapali’s 125°C trip pending, a temperature
+  between 120°C and 125°C can keep the old hardware threshold violated.
+  This follows from the configured trips and driver path. Field
+  frequency and deliberate unprivileged triggering are unverified.
+  [Configured trip sequence](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/kaanapali.dtsi:6262)
+- **8.3 Record:** **HIGH** on an affected device. The failure mode is a
+  persistent thermal IRQ storm while the temperature remains outside the
+  incorrectly programmed window. I found no measured IRQ rate,
+  demonstrated system hang, or security impact. [Author’s failure
+  description](https://lists.openwall.net/linux-kernel/2026/05/08/725)
+- **8.4 Record:** **High benefit when triggered, low regression risk.**
+  The fix restores an actual in-tree trip value, fits the existing
+  register encoding, and changes only two constants. The remaining
+  uncertainty is hardware validation across older users of the shared
+  table.
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is the locally present
-disclosure, a normal I/O path, a specification-compatible fix, clean
-application, and successful focused testing. The limits are the absence
-of a live-device test, an independent incident report, and deployment
-counts. The technical decision does not depend on those counts or on an
-assumption that every allocation contains sensitive data.
-
-**9.2 Record:** The six checks against the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) are:
+- **9.1 Record:** Evidence for backporting includes the concrete 125°C
+  configuration, the level-triggered IRQ path, representable endpoints,
+  maintainer review, successful software tests, and exact local
+  applicability. The evidence against is limited to the shared table’s
+  reach and the absence of a verified per-chip hardware test. Hardware
+  storm measurements and comprehensive stable-list history remain
+  unresolved.
+- **9.2 Record:** The six requested stable criteria are assessed below.
+  [Local stable-kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | The specification reserves
-the field. The patched object built, and four synthetic cases exercised
-the actual patched fill loop. |
-| Fixes a real bug | **PASS** | The local driver includes the unwritten
-IDs in the published table length. |
-| Important issue | **PASS** | Kernel heap contents can cross a device
-trust boundary. |
-| Small and contained | **PASS** | One executable line and four comment
-lines in one function. |
-| No new feature or API | **PASS** | The patch initializes an existing
-field without changing its layout or interface. |
-| Applies to the local tree | **PASS** | Both applicability checks and
-application to a copy of v7.3.6 succeeded. |
+| Obviously correct and tested | PASS | Register layout and conversion
+agree. The patched object built with `W=1`. Seven trip-window cases
+passed with mocked I/O. Hardware validation remains unverified. |
+| Real bug affecting users | PASS | An actual platform configuration
+requests 125°C through a driver that writes 120°C. |
+| Important issue | PASS | A persistently violated level interrupt can
+repeatedly invoke the thermal handler. |
+| Small and contained | PASS | Two constants replaced in one driver
+initializer. |
+| No new feature or API | PASS | The existing thermal callback and
+register interface implement the correction. |
+| Applies to this checkout | PASS | Identical preimage and successful
+indexed apply check. |
 
-**9.3 Record:** No exception category is needed. The patch qualifies as
-a security bug fix.
-
-**9.4 Record:** Backport the upstream hunk to this checkout as written.
+- **9.3 Record:** Ordinary hardware-driver correctness fix. No exception
+  category is needed.
+- **9.4 Record:** Backport the two-line change as submitted to this
+  checkout.
 
 ### Verification
 
-- **Phase 1.** Located the upstream object by exact subject and file
-  path. `git show` verified the author, committer, complete message,
-  trailers, and diff. An ancestry check confirmed the object is in the
-  local `origin/master` history.
-- **Phase 2.** Compared the supplied preimage and postimage blobs. Read
-  the local allocator, descriptor definition, submission loop, mapping
-  length, and main-ring publication. Checked the reserved-ID rule
-  against the [OASIS specification](https://docs.oasis-
-  open.org/virtio/virtio/v1.3/virtio-v1.3.html). [Local descriptor
-  definition](/home/sasha/linux-
-  cve/include/uapi/linux/virtio_ring.h:236)
-- **Phase 3.** Used line-limited blame, inspected the introducing diff,
-  and checked ancestry against v4.20, v5.0-rc1, v5.0, and `HEAD`.
-  Searched file, function, and author history with path limits. Compared
-  the signatories with `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig` with the default, `-a`, `-w`, and `-m`
-  modes. Read both messages from the matched mailbox. Direct web reads
-  were unavailable, so the review findings come from the mailbox.
-  Stable-list and unfiltered searches covered October 1 through November
-  30, 2026.
-- **Phase 5.** Semcode was unavailable. Source searches traced both
-  packed callers, queue-layout dispatch, the indirect-selection
-  predicate, virtio-blk submission, and block-layer dispatch. Inspected
-  direct packed and split descriptor writers.
-- **Phase 6.** Checked the release, relevant tracked files, local
-  function, candidate-parent differences, and related fixes. Ran
-  applicability checks with ordinary and expanded context. Built the
-  patched source as an x86-64 kernel object in a temporary directory.
-  The tracked driver source was clean afterward.
-- **Phase 7.** Read the `VIRTIO CORE` maintainer entry and the latest 20
-  path-limited subsystem commits.
-- **Phase 8.** Checked queue creation, feature gates, free-slot and
-  scatterlist conditions, allocation flags, and allocator zeroing
-  policy. The local configuration enables virtio-blk and does not
-  default to allocation zeroing. Actual boot settings and deployment
-  prevalence are unverified.
-- **Phase 9.** Checked the local stable rules. A focused test compiled
-  the patched fill loop verbatim and exercised three synthetic entries
-  with mixed directions across four mapping-mode combinations. Every ID
-  became zero, and address, length, flags, and input-length accounting
-  matched expectations. Mapping was mocked; live-device behavior was not
-  tested.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, Makefile, exact tag, and `HEAD`.
+Located the exact candidate by path-limited subject search and read its
+complete Git message and trailers. The matching project directory had no
+`memory/` index. |
+| 2 | Inspected `git show`, `--numstat`, the feature structures, field
+widths, signed readback, conversion, and regmap masking. Confirmed one
+hunk and `+2/−2`. `git diff --check` passed. |
+| 3 | Blamed the initializer and consumer, read the original hard-coded
+clamp and its later move, and checked release boundaries with `git
+merge-base --is-ancestor`. Checked file, author, and subsystem histories
+and the companion commit. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Lore search
+requests returned errors, but message-ID retrieval supplied the v2
+thread. Retrieved v1 and the standalone v5 companion with `b4 mbox`.
+Cross-checked dates, recipients, reviewer replies, CI warnings, and
+series contents against the archived mail. Direct stable queries and
+mirror fallbacks did not establish a complete stable history. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
+reads to follow platform matching, DT trip parsing, zone registration,
+thermal-core dispatch and caching, field writes, IRQ unmasking, and
+threaded IRQ handling. Checked sibling feature tables. |
+| 6 | Compared Git blob IDs, checked the working files against `HEAD`,
+ran the indexed dry-run apply, and searched path-limited history for an
+equivalent fix. The preimage matched and the apply check passed. |
+| 7 | Read `MAINTAINERS`, Kconfig, the driver Makefile, and the latest
+20 Qualcomm thermal commits to verify ownership, build scope, and
+activity. |
+| 8 | Traced Kaanapali’s trips to its v2 sensor and level-high IRQ.
+Built the patched `tsens-v2.o` against the checkout’s configured x86-64
+headers. Ran the local setter and conversion code with mocked I/O
+against both feature tables. All seven cases passed for each table,
+including open bounds, negative values, unchanged in-range trips, 125°C,
+and 130°C. |
+| 9 | Checked the conclusions against the local stable rules. Physical
+testing, per-chip endpoint behavior, deployment incidence, and an
+unprivileged trigger remain **unverified**. A supplemental full-source
+fetch for an older downstream driver timed out. The verdict rests on the
+local driver, DT, register encoding, and software checks. |
 
 **YES**
 
- drivers/virtio/virtio_ring.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/thermal/qcom/tsens-v2.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
-index 122babb5b9868..f855b8d41575d 100644
---- a/drivers/virtio/virtio_ring.c
-+++ b/drivers/virtio/virtio_ring.c
-@@ -1575,6 +1575,11 @@ static int virtqueue_add_indirect_packed(struct vring_virtqueue *vq,
- 						0 : VRING_DESC_F_WRITE);
- 			desc[i].addr = cpu_to_le64(addr);
- 			desc[i].len = cpu_to_le32(len);
-+			/* The id field is unused in indirect descriptors but
-+			 * must be initialized to prevent leaking kernel heap
-+			 * memory to the device through the DMA-mapped table.
-+			 */
-+			desc[i].id = 0;
+diff --git a/drivers/thermal/qcom/tsens-v2.c b/drivers/thermal/qcom/tsens-v2.c
+index 2ee117aa91bae..843dd29fad2e3 100644
+--- a/drivers/thermal/qcom/tsens-v2.c
++++ b/drivers/thermal/qcom/tsens-v2.c
+@@ -54,8 +54,8 @@ static struct tsens_features tsens_v2_feat = {
+ 	.adc		= 0,
+ 	.srot_split	= 1,
+ 	.max_sensors	= 16,
+-	.trip_min_temp	= -40000,
+-	.trip_max_temp	= 120000,
++	.trip_min_temp	= -204000,
++	.trip_max_temp	= 204000,
+ };
  
- 			if (unlikely(vq->use_map_api)) {
- 				extra[i].addr = premapped ? DMA_MAPPING_ERROR : addr;
+ static struct tsens_features ipq8074_feat = {
 -- 
 2.53.0
 
