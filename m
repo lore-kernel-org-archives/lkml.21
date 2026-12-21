@@ -1,104 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797826933;
-	b=SMO3LwG4YQjCJ4Jk99vGyRk/GR69xvczsa5zknqfOobQ6nPc5NLw12D+E4nnLfM335zK
-	 M+ejHz+Hr9w21ujGbLYjtDWqmrIkHisocsxMYQX1ZsH4PqNgnyewanrx/1x1Llv0y8zmn
-	 76OCwQuGlz96DrYLjS6FY8ccF/CjUbTLhN2N/iUIlJO8Wz2u/ikVh7OsU9V+waaCs1Com
-	 wJHHggxuwlqqlwHULJuxcnHUidzUAs1TtT6AxN6k4mAABrNTO1Eqpn+IFm2x+cnmEJfeQ
-	 /DDEk0zZISnMNIGCYV/9i9HCGx/6P5c081eQeO8BmbOZQzQ+puKt6QfTXbsXpwZNHGw==
+	t=1797826990;
+	b=KyRe7glGZ2rya8ZlVSWXSkvBI/tDECIKFpQwweDvy3LspcE6Wiz3nPQPITmWNtrtEVpk
+	 LuM5RjTohpEoNxV/6zOa/7reXnbvsojkP4qu3QfIAMCiFommMzkMUmdS/vQCGLcZhbrSF
+	 MSPGaH3aLq5/calestfRA8WlOqsgWLiYm9Rnw99TJS8OMJs200S6EJRn6aInHFAxaIjMC
+	 WcJyLGYEsK1SB4IquTZ7t++VuSSS/mngBCeqKkF/6TouinRyzi1o9zLzjeUpeJZ018e9v
+	 +RxPapH8IvzX8UtorZJNn9qhfqFqui3nTH7Tw04xzOBzF3yu6SnEFhx9s2EI5JYZ56g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797826933;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797826990;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=QFQZGzJyem2AnqFYQsKdlzABMbVwolfVVvd5DHfvN6w=;
-	b=rivJ07VhhXIadkL9or73fI+Oo+4KYRJmkP5OTd8YBhXf+JRMCV1xwvH+jtWg706c1kxb
-	 uadvFEQenqRo53Fq9z3ccYyN6ZoXvLPFegku9JwpG/STFUq5A/7FYpIb3/y3NOtPXsm+l
-	 pJwK4wgfKS5xJeU5j+Z2GtAUJdjrM6ZcH11b11HBOucB8JllAawF7F6onb0vYd7daKZZg
-	 VDtSHUzNy14/a/FDPq35J/+7u1bCXdGbPumJpzJwBd3kKlE7GrS7nom3TG+8/21sDrbZd
-	 1oaaMNTQY9ugb+49AetpEDNV9KEaXgycAeN87JOqK1Ea5NLawI33NKw4hoq3pi7Wb+w==
+	bh=CSLeNnms0uu9ydH/UX9FiGjVsYqJVSPct28k1AjSnho=;
+	b=qEhtUktyGLcED+bVC2+fCQyzr9LldOMk0VukJuZfroROEKr0hAZge/LL5544NxycjO+7
+	 Z1N6Bq2dLOAE3LkRUXepqlNo4vjIJdugS4/UKXRJUwj7c9IGfLfH/PmF+58KexbO4t6Xe
+	 uQw5jNHD/a97I96Mq3Jvd0zrcJBENxxlQvR+AGaYfEvBD5w8x+ajkKIFPYyAVWFCfh6Ul
+	 JDVkdK0dHcMghjCBUvhS8Lt1h0IX0hdkcdOIZb15WCDWoZskRd31CxTjOo0fWSc3adrCr
+	 LYLF+6AoqXzpH4JJXhIGWIkpxhRoOFt5gjdU9ExLcOHsq0rt+qbvw7Nx6ZN3kL0BHWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dZMzQdDd;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="swQE/qrw";
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A66606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:22:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21A66606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E6A606A332
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:23:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0E6A606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dZMzQdDd
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38aa3c6e5fcso1814603eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 20:22:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=swQE/qrw
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3282db206d3so9763550eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 20:23:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797826932; x=1798431732; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797826989; x=1798431789; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=QFQZGzJyem2AnqFYQsKdlzABMbVwolfVVvd5DHfvN6w=;
-        b=dZMzQdDdNrnasCN8FeSYCB+bXPk+BIN4yeoBGbnAaQrDfdQaYBGQeWy0BNOCjT+Edo
-         jbnd1fmF3XLayNoVo+92/uCBPEAgi+2JopWr4MJKJtI5m8T1A1YA36w4/mZWozeN2p6U
-         17cc7xhFfSqpJSrM5gqXx4qu5BI3xoDLcaQyMEZkF+u2hNwFP9iMb06hfaqHlC15sPuu
-         HtkKAqM9n6zpsV3gsmnu5mYsSqIToWg6BmVonuuAAudc0phWGwzo70n7swy1w5y3YMsd
-         gW8Xwp66sJvz5yEp6L+oZrQEOYHc3Rvcq+kID8NhqpxiatVdZUOH3VPITJG1XtlaW3Fx
-         kKqg==
+        bh=CSLeNnms0uu9ydH/UX9FiGjVsYqJVSPct28k1AjSnho=;
+        b=swQE/qrw0EOXUStq30ePXzwrGVl+ylcF6qkUXXuMtEZUf69mjGlxpE5/DwGyAcTFMG
+         qrXu1HjOtrmuSOSwoSQvPnDU34RjcD3jq8HBunJ2lG3+nlPiEteRfCeeQUj8nrynsWqv
+         4eOwyHDK3+2KgKtlWcStwb8JfWFudym41obuaW9lEBV0FilmoNxoVz3UG3c/KRGG6et+
+         pxhu1HHuJFnLW5t6eTo+q/CWZxurAM1oJ62lohmH6ajniC2cnq8/narFNnW3VRwhKIhm
+         CNjcxp+xZIn4Y/O3C2nZNK991NaPIA4q/wnm2ixkbcae6THZWkXkRUO3fR7uW+4wkATA
+         eTuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797826932; x=1798431732;
+        d=1e100.net; s=20260707; t=1797826989; x=1798431789;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QFQZGzJyem2AnqFYQsKdlzABMbVwolfVVvd5DHfvN6w=;
-        b=goxnc5CBPyCbKdtzhTbK2TZ7ZmqIcEVNXDViIn9iT9rJeUV3JeTZ5+9Ogdo79vK6S6
-         GpLx3ePEqjTQ7qccOjlr8zvRqZKCyJPDg81Ojs1Za+bEhEtF0mNU999zggqPq7GQQ64Y
-         AiJw3Cz6/NbVvVahzP02g+p8CFwp0YwdGOYeQbDq6r1C/mZIkRyWw/0S/Wyexv6C6kPC
-         mPWOm/DkDOUuKQppVETcih7fS4fNpwdBmEvYZj/1AHRY9a+XCjWidCLKZE3wAcUUpPed
-         xrDxOqC4xM8Y3AnSjXDkDy5+POKdYDpc9tU5IP53eSnFutCVp6CwTKoUQVqhs+gvu8IS
-         a9bQ==
-X-Forwarded-Encrypted: i=1; AL+hErEaU0Jsl83kuUnxjzw6R0ZDA91pz4qvABqXCzK+gmeyRd1VGMvIvNThCyAZXoNx0PSMXfAEeCjJ0oRhfd4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvxCNgFe6B8dcFkELV+HCDzJuZBdt+e3H8lFYTTpGktvcwAk6Q
-	VM6aXF48Ld1aCcRkWvu0icRewhnSGX8AAouvKr8xY7f2ucacnt9tIet2hCEdu2kMLOs=
-X-Gm-Gg: AZFdTZfWI7g+pUOyzfkSU0rONrmBQDpVrETHrmhkHOzw90v5JqabNHXqaUFybKa0IYY
-	dJjditUXtosMlpnbTiTiFWWFjXXaIKKkdRHbzNUGiW2bNdqwSkK9JvwdHaa1t6VxUQDi7a08xGd
-	fQEeo2NvPUKVuAdxBeWj2YGMRzhsl9B3xSM9SvKZSKMHgkXcVVre41LQZFA6stGttnxJspJT2i9
-	UonaXJbSfCLgd8hWTxA6sSIeLlxbhbs1qzpUvpydMMjnJSE2cox5HaCyzWxeaFBnqvc2ZL4PEXV
-	h/lo+cSIERqWb2WKO79PfvKJVLQtFTIBEjYVapdeYIXXrEFQWo0b0CDRF9Pd0DugXdM6RGX7fNk
-	HGxGPRLKalhHhFzDkloYkU4GdVyLmXPebaJv4yASyU1jtdZZeMJgNuWAoCpZFZIF7bjUvMkcMM4
-	7kV4oh/cMjza/3NFJSe/2BbTgzgAW1gprRU9OWt1aXCUUco2huyStEQkx442Dxxzbby48DsCAFw
-	n7ugk+XG6BQEGUPxKjEhth3AojCWDwftYTHbNDmFixE3iPOw3nl+yQ+MqwOKbpd9vnrl+eeZjeU
-	gZFwu/lbHqQB5dK6MoKDPY1qj/sHv+feQWdn8sRYCzRppORs5VM=
-X-Received: by 2002:a05:7301:9e41:b0:36e:b3e6:ebe7 with SMTP id 5a478bee46e88-38a9a516e92mr8240933eec.26.1797826932013;
-        Sun, 20 Dec 2026 20:22:12 -0800 (PST)
+        bh=CSLeNnms0uu9ydH/UX9FiGjVsYqJVSPct28k1AjSnho=;
+        b=hCTkNzOyfj3Es8hM7zbn09mR6N3MkK+t5HYbWTTjfE8ctpdcNrObiVdrJkhsrZLwNr
+         4K/HugJVP7Lqj8IlpBOy4F7XGB0Qj687SPn5UVHbQIR2Aa0pa28a60AQRKuv8DQTklmE
+         YRRr4R98mCB9GEltRLppy5gySDk1MBBjYI7f3pCoB+OiDD75SQCANtXzwJFNdxZC+coN
+         cTseDz9Owln1fEBXQGan7Fu5MCSvuSY3krwfdmh5NlnX3tSaxc+ONdF3canPt7Ohjt2X
+         d9jUKYePLC2NH7kTIEBzUM5amsqp8y1cC4T9MPX7zaTstH5Lpljv+BEazy67Qly2BiH9
+         +iAg==
+X-Forwarded-Encrypted: i=1; AL+hErEl8j3vDAY+49Ju94ntYG3LyWn6+Qbh0tmE04aaSRxi/HutF4FtT3IilAcjaiVVp+ssD3ml5igllc4kQ8w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3JI4bQnTeiaFR+ImOTHZgFCUsyASCwPMcx4+FT8SuJX9t6zGw
+	d/10f3PImjkLvXbi2yXj1ZYECtTfdH9kIVqPsH57SlQ2WA1+pHm6gXSNalbSRq3Z29o=
+X-Gm-Gg: AZFdTZeBKObfBEpqFFRsz/NUb7kgCs0A71chlKv2rG1S4Y0tHmalQN7Pnw6mo+yBc4M
+	aTm2OZExmHoFU+nJJMZYZRfpcBHqEVzPKlErrkiHaxfBMhaVwYTzC+qlWwkvCmjnFbnlW0dLKym
+	S6F8tUcWlWuKwzV2HQzTlECJedOa0EbsgucoDPRP0Qcxz5k9lnatzBpDNbFqx1gpy05uhxg74T4
+	nj6JsM1q5vWK5RgJecFvnPCjWakXT7Kwuy+zIIGeoD1FMvJzN7afIjBRpDYIrKXi5YSmhqOXPXU
+	sD/ULHYRtlXjNTlXo3ORIee2161AOiYLZqaIMTCdpvqOAAVO2A8Inejr+ox/sy/9/ggwg0KjWjM
+	PwYVnOOHnYnHgYjASvUYX5lwzzJXPrOV9xa0JG5505RtqFGDUvaywMNwku87oiaFtK+nKPkEQnF
+	DtYgGzS8GFfK2MlfqR1REqQCD5loZ/vuRWPuafLYQuQAOgCwDkyPS6kbt59waJzGeDnxJ17SJ3e
+	ou/3a5eQaC1jcyc4OxaUUW3u3oWzen0rEnCI04BcwoEacImn2x3+M3BIDoqL7q3hVvOcQBO2Xh+
+	f00oUL/TIsL1fgu2SiZfsv46e9Knag9wMhMoMjd8foxG6xuI0L4=
+X-Received: by 2002:a05:7300:6da6:b0:38a:b193:6151 with SMTP id 5a478bee46e88-38ab1936342mr5068018eec.9.1797826988431;
+        Sun, 20 Dec 2026 20:23:08 -0800 (PST)
 Received: from localhost ([122.172.87.76])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3375b8sm20712426eec.11.2026.12.20.20.22.10
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a363e7csm20587670eec.17.2026.12.20.20.23.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 20:22:11 -0800 (PST)
-Date: Mon, 21 Dec 2026 09:52:08 +0530
+        Sun, 20 Dec 2026 20:23:07 -0800 (PST)
+Date: Mon, 21 Dec 2026 09:53:05 +0530
 From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Ananthu C V <ananthu.cv@oss.qualcomm.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-	Pierre Gondois <pierre.gondois@arm.com>,
-	Jie Zhan <zhanjie9@hisilicon.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Robert Marko <robimarko@gmail.com>,
+	Guru Das Srinagesh <linux@gurudas.dev>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev, Oleg Keri <okerixx@gmail.com>,
-	Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-Subject: Re: [PATCH v5 1/3] cpufreq: fix policy max not returning to
- non-boost freq on boost disable
-Message-ID: <ayipcCl0MTt0yy_l@vireshk-B250M-D3H>
-References: <20261218-schedutil-boost-frequency-handling-v5-0-9724fe992c7d@oss.qualcomm.com>
- <20261218-schedutil-boost-frequency-handling-v5-1-9724fe992c7d@oss.qualcomm.com>
+	Wesley Cheng <quic_wcheng@quicinc.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+	linux-mmc@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v3 14/23] dt-bindings: cpufreq: qcom-hw: document Camano
+ CPUFREQ Hardware
+Message-ID: <ayipqeqQNUI4ANQJ@vireshk-B250M-D3H>
+References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+ <20261218-sm7550-soc-id-v1-v3-14-33971f121835@inferno0230.in>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,32 +133,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218-schedutil-boost-frequency-handling-v5-1-9724fe992c7d@oss.qualcomm.com>
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-14-33971f121835@inferno0230.in>
 
-On 18-12-26, 18:08, Ananthu C V wrote:
-> Commit 538b0188da46 ("cpufreq: ACPI: Set cpuinfo.max_freq directly if
-> max boost is known") introduced a guard for cpuinfo max updates to only
-> increase, to preserve driver-set values above the freq table maximum.
-> Later commit db80ad776cd2 ("cpufreq: Remove driver default policy->min/max
-> init") dropped the 'policy->max = max_freq' assignment from
-> cpufreq_frequency_table_cpuinfo, leaving that one-way-guard to be the only
-> path for cpuinfo max and consequently policy max to be updated, causing
-> both values to be stuck at boost frequency even when boost is disabled.
+On 18-12-26, 12:25, Aditya Choudhury wrote:
+> Document the CPUFREQ Hardware on the Camano SoC.
 > 
-> Add a forced update argument to cpufreq_frequency_table_cpuinfo() and
-> use it when changing the software boost state. This allows
-> cpuinfo.max_freq to decrease to the highest non-boost table frequency
-> when boost is disabled. Keep the existing guard during frequency table
-> validation to preserve driver-provided maximum frequencies.
-> 
-> Fixes: db80ad776cd2 ("cpufreq: Remove driver default policy->min/max init")
-> Suggested-by: Viresh Kumar <viresh.kumar@linaro.org>
-> Signed-off-by: Ananthu C V <ananthu.cv@oss.qualcomm.com>
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
->  drivers/cpufreq/cpufreq.c    | 2 +-
->  drivers/cpufreq/freq_table.c | 6 +++---
->  include/linux/cpufreq.h      | 2 +-
->  3 files changed, 5 insertions(+), 5 deletions(-)
+>  Documentation/devicetree/bindings/cpufreq/cpufreq-qcom-hw.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
 
 Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
 
