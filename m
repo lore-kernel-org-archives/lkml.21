@@ -1,66 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797859612;
-	b=Q/PSanfNhRgrvVlVqkrtjsyQGuGlSnoyy9F6A9Hd6w2ilUPevOlaZ5AqQItIRQRXuKNW
-	 j3CdYl0Iu38vfZEoj+2QzR6Kzs1NqKAjnokKswwcYAaftRaZhrtul3//q6oTpxy7RTzzb
-	 M2hyffGIkpnOxL+rnKNkM9vLN0a3QrWTVe119hnZkwSqDjoNeA7blYmLx4RJU0AhMSuNM
-	 4HyqTOEhNfxUuHrRU2lVRb36u4WMcwSkbrYV8ulyC01eLmrvJV0NXRJOwhcnnpqtd1RRb
-	 XoV4+v/GaukGUYM2Oez7QeCpcg0cMjKGu/iziZU1fP+7VZkX56sep2bgxnvi/MNQBSA==
+	t=1797859632;
+	b=SehZpjHqYLtMIAyT99VKhLaVm8QUTQljpiT+7h0hJPo+/io1GDRLQj6c9qCkZ73AdoFn
+	 9Wlap9WhricXWDvchUt4u5NsZwbhUlNvkttkdsLicjRIKl3vXEXE/968mNy5FGUPVb/K/
+	 EusBQuGWWu6efAvsWqV+nwJuydPBJnhMaXgj8OCUovkSUkDyusyYoDxfd2yyrJYWnpyMD
+	 dB7Hi5ZEivSaOwZe9GKi9CmhqKsDv8Oscqhu2PAyrcw/qtmkYG2XLckAN1mdOPgfnFCYk
+	 6gdIZWnDTl0Jrvv6C+XRtpHwqIb9ly5XgihBoIhqbqqCZ1G2+HYvYrKBPDNyc3DhvaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859612;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=j7oxC7Fra2UKQ9Gkm+V9jWny1Ro3N9PCL/f71mzMo6g=;
-	b=2j/sdDTDFHrfhQcRGXJ27uhlZpPadrbWN8A9HO/Seqgt4T0kuHzoLkXPopHoioCSaaXE
-	 /DGpiSXXH/BCgRmVHNwx0zc60Mb+SoPR0woqnZvVX2zrjAq8j2WG3/pC1WwZJXlSm8Ukg
-	 OIyXSdGBTERYt2kIK/jS+EIm1ELtQNYhDLJqFBiK5Ee93MAPuquvk3DEwL39izX6q8iO3
-	 GPnWIf3ik2Z39jjufv6P7zuVuAP1ml3e2DcWGfe3WFlqBHaY+upMa7BCskYQKJoTkvmba
-	 xvmnJI3pCFUZqB9twguO8+qWp7vm0ffCi6jENztTpOlHw/c4q0G6JqjV3r/Esb3GS4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859632;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=x3vGb5bLOTMOF1RYFvwfFuTOV00Y5dXAMNSMsivsAbQ=;
+	b=TXoE1z7fUjd5tCyyfORygD8881GRz0ijeaz+trdFnypp1FF+6NovrdEPdprWoC4YGVn4
+	 od5rw4tNflgRdjP3w8Tz79LEbOJmPvsjCodD/p6iTM8NXqJShA2xHad2Tro8wYbwS0cTu
+	 JEMAIrJgxiURz0vSfQjqEpdc5rleh3pDDrkW6ewquvMINK0Eei5+zjvcUoJs9AGwKaijK
+	 cNGDHdDOUH/I+SEo8Dm3URrxetZxBTIj+TdgJFDDO2HtmcGS8JkHFqPheJ+paUOFSUTr+
+	 IkOhClijfRgYLcBY7LFgeo++lD8YMTAwxNzEbsineXOrc3Gl5hDdInkBgUF+nN2ldWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VcENHkQy;
-	arc=none smtp.remote-ip=95.215.58.225
-Received: from mta1.migadu.com (out-225.mta1.migadu.com [95.215.58.225])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n9WH74pn;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB32F606A681
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:26:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB32F606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF4DF606A333;
+	Mon, 21 Dec 2026 13:27:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF4DF606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VcENHkQy
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=YUCebQ1UTZx79RKnNq7Ks2Vo3GuZiyTOxKPSSaR0DcA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797859610; v=1; x=1798464410;
- b=VcENHkQyUPwwOZ6tg9R214Xb5OsZttOrOyEZh1dM/HWGinG9K0D5JoSP9IOCiQZHNV419tq4
- heRRRFTyO7lc1W2wPfZwc8cLypJBPG0AOS6/0GYifapEPc+RC7jIL5AcZPQXr1u6iBvq9C+3Jip
- TEVyyNA31BGw3tg04C1H/9go=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 46c8f1cf7bb90b85;
-	Mon, 21 Dec 2026 13:26:49 +0000
-X-Mizu-Trace-ID: 46c8f1cf7bb90b85
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-To: Vincent Donnefort <vdonnefort@google.com>
-Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH] tracing: Drop the grace period before resetting a ring buffer
-Date: Mon, 21 Dec 2026 08:26:39 -0500
-Message-ID: <20261221132639.3924439-1-qiliang.yuan@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <aykifpek-RwLlnNI@google.com>
-References: <20261220-feat-trace-reset-gp-v1-1-5b784e7137c2@linux.dev> <aykifpek-RwLlnNI@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n9WH74pn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797859632; x=1829395632;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=x3vGb5bLOTMOF1RYFvwfFuTOV00Y5dXAMNSMsivsAbQ=;
+  b=n9WH74pnMNWJwQKdd9YpwvOf3PSqJdYcNRq9n1mY1BhfH2kfgeCF80Sl
+   Ys+jzKrm32aESTT8s32bIMjth3B7Zc4XRTQz3lWsN2679Wh4kxJgGYn14
+   VAP/crV8+8fe3IWuufLB5l+KA/Y1qyj4B/dcN4M3eDo/g24I3lZS3rpKZ
+   0s+x4zoCy6ar730qqeuBOgqd0z4q3uovMv26RH5iaRGXtdlTB2+0EhgmW
+   5/oJeDkBVLc5rKcQRfgbW0Y6Z6VMPYNdTQffgcNWsfQm0rTrz2R/Cc7yO
+   5lsvihp7odK+pLv24v3iiOquMLgKUKa/FsZt36E9d2AMQr/pskLNoZl4v
+   Q==;
+X-CSE-ConnectionGUID: zOn7bHxNQqKJMQjFGCq0Tw==
+X-CSE-MsgGUID: +bZRRyRgSwOvoUSN5hLYuA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6828284"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6828284"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 05:27:11 -0800
+X-CSE-ConnectionGUID: b81kjdM5R76YeCWNxbVWkA==
+X-CSE-MsgGUID: Fy6ECZI4RB2HxZ9FleKLpA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18626358"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa003.jf.intel.com with ESMTP; 21 Dec 2026 05:27:09 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id C26D899; Mon, 21 Dec 2026 14:27:07 +0100 (CET)
+Date: Mon, 21 Dec 2026 14:27:07 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: =?iso-8859-1?Q?Ram=F3n_Jes=FAs?= Miranda <ramonjesusmiranda@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
+	Josh Pozzolo <sweatshopking@gmail.com>, linux-usb@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] usb: typec: mux: ps883x: Clear the connection status
+ after power-up
+Message-ID: <aykpKweg8E9AuAZw@black.igk.intel.com>
+References: <20261212211059.95984-1-ramonjesusmiranda@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,47 +84,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261212211059.95984-1-ramonjesusmiranda@gmail.com>
 
-On Mon, Dec 21, 2026 at 12:58:38PM +0000, Vincent Donnefort wrote:
-> On Sun, Dec 20, 2026 at 09:35:15PM -0500, Qiliang Yuan wrote:
-[...]
-> >   operation                     before (ms)           after (ms)  change
-> >   clear trace           16.92 (16.82-17.91)    9.93 (9.15-10.25)  -41.3%
-> >   clear instance trace  16.94 (16.48-19.57)    9.98 (8.79-10.23)  -41.1%
-> >   trace_clock x2        47.35 (47.02-47.62)  31.21 (30.47-31.37)  -34.1%
-> >   kprobe event cycle    58.65 (53.78-60.76)  49.16 (48.94-50.14)  -16.2%
->
-> Resetting the CPU is just slow path. Does saving a few ms really matter here?
+On Sat, Dec 12, 2026 at 09:10:59PM +0000, Ramón Jesús Miranda wrote:
+> From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+> 
+> Since the retimer is powered off while nothing is connected, it gets its
+> final configuration right after power-up. On a Surface Pro 11, a USB 3
+> device plugged in with the reversed orientation is then not detected at
+> all. The normal orientation works.
+> 
+> Write a disconnected state and wait 10 ms before the real configuration.
+> 
+> sweatshopking reported the problem on the same machine and proposed a
+> similar fix.
+> 
+> Written with the help of an AI coding assistant (Claude).
+> 
+> Link: https://github.com/dwhinham/archiso-aarch64-sp11/issues/42
+> Fixes: b38fa168a848 ("usb: typec: mux: ps883x: Power the retimer off when not in use")
+> Tested-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+> Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+> ---
+> 
+> Notes:
+>     Applies on top of Jens' "usb: typec: mux: ps883x: add VDDIO
+>     stabilizing delay on power-up". The tests below already had his delay:
+>     it does not fix the reversed case on its own.
+>     
+>     Changes in v2:
+>     - Rebased on top of Jens' patch.
+>     - Put the retimer back in reset if clearing fails (sashiko).
+>     - Added Jens' Tested-by.
+>     - v1: https://lore.kernel.org/all/20261212091405.4182165-1-ramonjesusmiranda@gmail.com/
+>     
+>     Tested on a Surface Pro 11 (X1E80100), 7.3.8 based kernel, USB 3 SSD
+>     at 10 Gbps, with the delay as a module parameter:
+>     - reversed, port 1: 0/3 without the change; 5/5 with 100 ms, 1/1 with
+>       10 ms, 1/1 with 1 ms
+>     - reversed, port 0: 0/1 without, 1/1 with
+>     - normal orientation: works with and without
+> 
+>  drivers/usb/typec/mux/ps883x.c | 17 +++++++++++++++++
+>  1 file changed, 17 insertions(+)
 
-It is a slow path, but every tracing session goes through it at least
-twice, and the tracing tool waits on it:
-
-- Perfetto clears the buffer when it sets up the first ftrace config
-  and again when it removes the last one: FtraceConfigMuxer::SetupConfig()
-  and RemoveConfig() call Tracefs::ClearTrace(), which truncates "trace".
-- atrace truncates "trace" right after starting a capture and again
-  after dumping it (clearTrace() in cmds/atrace/atrace.cpp).
-- trace-cmd record and start truncate the trace file of every instance
-  they use, via tracecmd_disable_all_tracing() -> clear_trace_instances().
-
-Each of those truncations waits for two grace periods back to back
-today and for one with this patch, about 5ms less per clear on the
-32-vCPU guest. So it is start/stop latency for tools that collect many
-short traces rather than a throughput gain.
-
-[...]
-> > -	/* Make sure all commits have finished */
-> > -	synchronize_rcu();
-> > -
-> >  	buf->time_start = buffer_ftrace_now(buf, buf->cpu);
->
-> As pointed-out by Sashiko, we must make sure all commits are written before we
-> sample time_start.
-
-Agreed. v2 reads time_start after the reset, so that an event committed
-during the grace period on a CPU that went offline, and thus was not
-reset, still predates it.
+I can't apply this. Can you please rebase.
 
 Thanks,
-Qiliang
+
+> diff --git a/drivers/usb/typec/mux/ps883x.c b/drivers/usb/typec/mux/ps883x.c
+> index 9c0a78e19546..988c7a6b259e 100644
+> --- a/drivers/usb/typec/mux/ps883x.c
+> +++ b/drivers/usb/typec/mux/ps883x.c
+> @@ -190,6 +190,7 @@ static int ps883x_configure(struct ps883x_retimer *retimer, int cfg0,
+>  			    int cfg1, int cfg2, bool reset)
+>  {
+>  	struct device *dev = &retimer->client->dev;
+> +	unsigned int reg;
+>  	int ret;
+>  
+>  	if (reset) {
+> @@ -204,6 +205,22 @@ static int ps883x_configure(struct ps883x_retimer *retimer, int cfg0,
+>  		ps883x_release_reset(retimer);
+>  
+>  		retimer->in_reset = false;
+> +
+> +		/*
+> +		 * Start from a disconnected state. Without it, a USB 3
+> +		 * device plugged in with the reversed orientation is not
+> +		 * detected.
+> +		 */
+> +		for (reg = REG_USB_PORT_CONN_STATUS_0; reg <= REG_USB_PORT_CONN_STATUS_2; reg++) {
+> +			ret = regmap_write(retimer->regmap, reg, 0);
+> +			if (ret) {
+> +				dev_err(dev, "failed to clear conn_status_%u: %d\n", reg, ret);
+> +				ps883x_reset(retimer);
+> +				return ret;
+> +			}
+> +		}
+> +
+> +		fsleep(10000);
+>  	}
+>  
+>  	ret = regmap_write(retimer->regmap, REG_USB_PORT_CONN_STATUS_0, cfg0);
+> -- 
+> 2.43.0
+
+-- 
+heikki
