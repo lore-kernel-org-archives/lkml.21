@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797851263;
-	b=hZqyMNB9xQRiMy3Ugp4UMVmiPMbH83GiPoXgZvvkj7iucuc1J0qRRhod8TQJFTKLw2QZ
-	 EOCa5AecMn1+bkMM1Hulvv3wN24wKABvSrPpPOfCInyKFlGDokgVnBbf+xYutUZ0wdQJ5
-	 Br9nZ5pEVinxgYFlam/pmNJhG8iiqXd3S6uI4VdBtCjDbno1dvcu6j63mOsz844HirYxO
-	 Xg9n2JjC0Jcb44Z60QcuN3786TFuTe9nqgSlSmFqjDq5ZMIK12QgLtqsLWjXxSeMA7i6H
-	 ruWUyYHAkjfVvegXOtNNIWMeeOmwt0et4YcFpP+9x7NivLqS+UTaS6fvvcmPQ/3LtJQ==
+	t=1797851336;
+	b=NotaHCuIP2HTcqFagZ8tyd28IRC25Z1/7khnqPI2Hz5Ds4kojV3qWk+PdgTy2ze9S6cY
+	 1BrAguE1d4OJMD04M71j5FB6J8YVuSb/QrhNXvacS8iIb8Ni4oHJ8ywODSkjLjKSLeUj4
+	 XNx35Q2ACu1ZJ5Y7ZkNENjTzFnMgtsutJ3i4q5tRSHYoaVToD05agYXF524uMKCXtyui4
+	 VTDwdR/82556PapyOEt0hSXcCT+8razeV/AZl05XtAuPcT83hnPUFVE1yEcKVTO2EwaAo
+	 IjgiePtnjQvTPEhfOq1gEJBNFCE5XJi8GAitF6VMRxFco6l5q8r6t+i4BZJvbyAyZsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797851263;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797851336;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PipAvh7T4+1SG+Zk3FI1H7jBq4l0HWKNYXnryfVEPEM=;
-	b=SPaH6YtPLvzZgFx+wt+w2euJbPzwQL7H9vQz1qJDMfDFKKjxPDOwIK6+KkRDNdLiy+HX
-	 oiOYk8wcu0Xt8oaqH8Hn1NY9E6B60YHge6YEQxhPkN8BgHLpYDJgF45YwwbLvS/2a6F3J
-	 J1YsLnTDwdI6jU8SFrJufJXVo7C9gEPeOJADF3LE2Op2IbEvbThrn0oBhwsEUntLwuGPA
-	 t5wp5ruiKVOSs4uBJV3CEIqc3uN4+MnO1Vc5gQuTClbtmAqPrlEWlmrP8aE3mTAsCYKTz
-	 aKX6dklp3oS/ewUkMmRqC/YCBzWUYhjKkYLCqVNeV9q1d2h9zL4qqlVVtyUsVVfXxjg==
+	bh=xD8OQ1VFGuBLPpq6tX1zMITSuF38og8bW6vcfrqUWvQ=;
+	b=yrdgSlAV01mviLcUozZ/63iKQo031YBjoRMVtwc2MPceYArQbM7VNI89CDjQeHjF+sTG
+	 dRf9uAgF4nEZI7dtEWCnRZcJ/HGZe0QZ/5S8oJRP4EiuTkuXnb9aP09qTyarPbzhCpjF7
+	 pGZpjI7AsYfIqPFLd0DcZU7kUHqDKHh/QrJ4GHGV7LsaD/CotDw2v/AOGUh6qdcoAALLg
+	 ZpAbd+1x/d/0TIToBZJSQ3oob/zJO9pvwrXKy98Ls2alZL/0IzkaRMiDDHiD5+jjOx+s/
+	 VJ0TzQE6nPP0oDmej+hqJ50Akc3L96+5+/CV+/Osc1BJDe/BCQPupQa7uFWoGFXXPmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvOn53QE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o13IbkVq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA41606A31A;
-	Mon, 21 Dec 2026 11:07:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE97D606A31A;
+	Mon, 21 Dec 2026 11:08:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvOn53QE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 027C01F000D9;
-	Mon, 21 Dec 2026 11:07:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o13IbkVq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A41961F000D9;
+	Mon, 21 Dec 2026 11:08:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797851263;
-	bh=PipAvh7T4+1SG+Zk3FI1H7jBq4l0HWKNYXnryfVEPEM=;
+	s=k20260515; t=1797851336;
+	bh=xD8OQ1VFGuBLPpq6tX1zMITSuF38og8bW6vcfrqUWvQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BvOn53QEUypuAL2t+YdOjUoOq1qwI2vcNTitGb6cY4KD1nhsHr3plH1f63344ZFbD
-	 sJJVnjChY8HqOJx30VzHdXe7AHh5RIkbfZkifwVVrPqTou8gshrJASO5iDiUQKiZyL
-	 PiinLAxUQPkdEKBjoZgEG3U+IKAc5eYredH4EyNMFh4UfWQNm16zavTeiHw4SeRQpu
-	 CFSSqZWocssxbIetgyGXzXKsrAHUFWs+SGbw5WZmEkiPAIrurh9eM1zM5mbeNl4g2M
-	 h7tUWYhRF5u9Fkyb12nuCTKbEnZyjIzyus/h/IyRxyif8hHlGRGI+HKsLgNggf3EEb
-	 zlcYBHYEVK3WA==
-Date: Mon, 21 Dec 2026 12:07:40 +0100
+	b=o13IbkVqSK/qFzSyGCC5alpjrYKYN2DhJuhxBR+6dYbD6Bnh4PnBmdsB/LjKlVIlA
+	 tYi1o3wL9CxiIb4iP8eVhaW30mt1PlSriz5KWzISxMTl6bKFd+qmI0fo7lSAKCovpe
+	 Fmw202Yo9o85/VCC9i3MMYD8ZOtF1Mve96o9xcvcm83XYr2L8ABcGHzE9QiSa5/9+G
+	 9L2ZVcDcltbTs4p6+1ch3JgqQPDUYL8zeTv3isKcz0VdqwMBN+oSBcvJoJSdjaGXcs
+	 oKLIjeUgcnrVsfW8S6x5HBLyc6hMKEq8+mmopD+pGmVzuMVZOA46e9I6fn0SrNIH49
+	 EUKNBHmRdij7g==
+Date: Mon, 21 Dec 2026 12:08:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Vasiliy Doylov <neko@altlinux.org>
-Cc: Frieder Hannenheim <git@fhannenheim.net>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, Dave Stevenson <dave.stevenson@raspberrypi.com>, 
-	David Heidelberg <david@ixit.cz>, David Sultaniiazov <x1z53@altlinux.org>, 
-	linux-media@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	phone-devel@vger.kernel.org, ~postmarketos/upstreaming@lists.sr.ht, 
-	Vasiliy Doylov <nekocwd@mainlining.org>
-Subject: Re: [PATCH 1/2] dt-bindings: media: i2c: Add ON Semiconductor
- LC89821x VCM
-Message-ID: <20261221-waxbill-of-perpetual-admiration-20eeb7@quoll>
-References: <20261212-lc89821x-v1-0-6cf5f1e1f5e0@altlinux.org>
- <20261212-lc89821x-v1-1-6cf5f1e1f5e0@altlinux.org>
+To: Pablo Mazzini <pmazzini@gmail.com>
+Cc: maarten.lankhorst@linux.intel.com, mripard@kernel.org, 
+	tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch, robh@kernel.org, 
+	krzk+dt@kernel.org, conor+dt@kernel.org, javierm@redhat.com, devarsht@ti.com, 
+	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: vendor-prefixes: Add Dalian Good
+ Display Co., Ltd.
+Message-ID: <20261221-vigilant-macaw-of-imagination-ba7de3@quoll>
+References: <20261212224815.548589-1-pmazzini@gmail.com>
+ <20261212224815.548589-2-pmazzini@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,18 +62,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212-lc89821x-v1-1-6cf5f1e1f5e0@altlinux.org>
+In-Reply-To: <20261212224815.548589-2-pmazzini@gmail.com>
 
-On Sat, Dec 12, 2026 at 11:04:06PM +0300, Vasiliy Doylov wrote:
-> Add devicetree bindings for the ON Semiconductor LC898217XC and
-> LC898219XI closed-loop autofocus voice coil motor controllers.
+On Sat, Dec 12, 2026 at 10:48:13PM +0000, Pablo Mazzini wrote:
+> Good Display makes e-paper display modules.
 > 
-> Signed-off-by: Vasiliy Doylov <nekocwd@mainlining.org>
-> Co-developed-by: Frieder Hannenheim <git@fhannenheim.net>
-> Signed-off-by: Frieder Hannenheim <git@fhannenheim.net>
-> Signed-off-by: David Heidelberg <david@ixit.cz>
+> Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
 
-Some complete mess with DCO.
+This is already on the lists.
 
 Best regards,
 Krzysztof
