@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874633;
-	b=StSfrUWw/DU2flV6x/WKxddycFfWylWiS6fZqqKPRt6usyUGY0Qe4JusGPrfq8CbisCZ
-	 wt5meQIkDIAqVRd9TuoCjS5QIyPV3QxeOXrdD1twqjKcwgXU+aiQSY0mD1yOfbfxiP2Og
-	 kkybMlyjcsDMKkksFvwtDxi+AfyosUcHeKbKtc+KHMCX1FA2HXzV4imNTJN5CLoPHLQya
-	 h1miPXYZBjF5+2eVfBOx5HCP60aI25NL+f58H8EjF3aK7EwLOZuJgHxowDvaRW7lnY9Pv
-	 yYXneio49UacgZg0yLFPEUSkU9xpA48taChytI8kSqJaCZ57tUgmeeUUvYBUAr1LMMA==
+	t=1797874640;
+	b=k9FVoHrpx0KEkgoTLQpCn9cJpyRtaKCW2xziVJVwqC+INIwx77Spa+Q0YLR3dFURwoqp
+	 eF/ghEcX6JTGb5J3qd7/O4Q/kpXhlu2ZDHsZ0i+GgQwM7h2sVEprhvOyMxr4areE+lBT6
+	 +1WRQ/uNy8bfLyRz7u9kAUq58LHElBJUYPAAzCgH6VdQSGC7RB5JhMjpp69jXrRRpj+Y5
+	 PjdiNFmweWKWBUEeCBhVxyuJlZgNrDrsBVpFKkhyVC/DCQr3vVSn8V4rUGLoByAKleO9g
+	 ftlNTesivhic3jSouZTITp4+KbEoQhpji8DDz99zpsYcW8aDBwb4e8L/dfL0zGyGIyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874640;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=OslHLB2buXpxiPQwxLZ/hx3hMExBlS6XUuwIEt5/CJo=;
-	b=meB3O1r9+oYg7IsHMBYOO9fTqIeElDNnfj3HRBkazfNxtfON6YNlreEjQQI0yeenZarV
-	 IeZeH8vdFr9ki9jEhToVCQx0sA3lC05RA2tEnHmMFwNmR5ZuyTQ0r0lUnletTY9eAnPba
-	 2gAh6S16I0FHzEA/mvjyO+JKNtPB/3zvSs/nbo4vznMeoNz6ifpYe2pypvX7orLo1yCyn
-	 IWnodc3nQXOouS51QdsnkCYqmqXR/Ey/VAweNIP9AJYgP00kH6Po8NM4ROkXwnCdksI2m
-	 qf5NeI+maQuNg5NRfyEiJj6x0ZdcxGs0YkpeGD9lCX48cswuHH0af6jWvIIY1BL+h6w==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=5NWZspkxCFGTWjhjkSoXxufTVQyOG77PNNlW5r0OxnU=;
+	b=eyOMGnKxdMgxBM3DCpk0P0924HH90GC1dlgDyasNZvLNLTS6qxmDI0fxvuPzZi0vRJWK
+	 eiU09iKiR1Giwp3v/a7kJpNuWLKioCyV9XnYVC6Mdn/TBM5XMtV72Be+OnURaj/3QgN8D
+	 Vq2C9riRhzqWJCL/DaVJCii2nyBF5dxskeUoYg6YjAk1pNFlV6KRFhl4/XI3/1TCRIo8d
+	 KhgV1E8vQxpf+fBtuqz5xPa/LuMD66rEZf9lOrJ5dHCvxvJ+bQoSF5dR2hUsdR0gPGxTf
+	 YcHP3JvXMP+rQD45fF9VngnbDLzcSp+JGAzo3yehGAUlv7x1nbAVzvGQuYdZ0C82jSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebZBz5iS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMNnAixT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E5156071445;
-	Mon, 21 Dec 2026 17:37:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 219376135D26;
+	Mon, 21 Dec 2026 17:37:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebZBz5iS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56B9C1F000E7;
-	Mon, 21 Dec 2026 17:37:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMNnAixT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4FD71F000DB;
+	Mon, 21 Dec 2026 17:37:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874633;
-	bh=OslHLB2buXpxiPQwxLZ/hx3hMExBlS6XUuwIEt5/CJo=;
+	s=k20260515; t=1797874639;
+	bh=5NWZspkxCFGTWjhjkSoXxufTVQyOG77PNNlW5r0OxnU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ebZBz5iStOyS1qDtGfNnXs/5iCyrxZdBc6s/mOCvc5LannIRNwK8ZgCMZez3c8ay1
-	 7gN0GhVDet8Pv1fEFhpVJq0to11nEvwoePj/BDydLWEYxm+d2rAzN+8yR1cSYf+mGE
-	 H4oZk3YNFHIDrkk9vkvauHyX9BM0Lmd/AodzJlfpr2/lSRhvVyaH9WHhUzwbAc8XzE
-	 04wPYz53IOGSVpfD2d0K1QqzKFvrkV5lvChS07DfV1wGdPiTRZcBup46D4FfETUTbV
-	 eFtKOECq7xMOBk3lM9l+PtskYS9HnnoZyhUsQTTz10b068Vz4Aat2sydD/ft9OSRjq
-	 fS3qTF9qlfPsw==
+	b=IMNnAixTQaf/Vu+FcM+bAT+1NDt12sLDL4XCQdvy/zSaSG6Qj/JIfkkyjMrkCZhm7
+	 zlY4Zl+98AxDEqJrGdcvmLan5BrfLD8qOOdhBeCjzrdXsjm+9Tb7StJRS7uWUH+0j3
+	 N+aM9/ePK5SLPd3gITLRuODN439pKfOgOWE0iZ3U8Dr9FDPaJ2ziLcyyde3BnFDZ7f
+	 PMPfQIU5qsHgq+Nt6JmoH1843TBuRFI6a5ncNIdzWIo0DVTIvLraSq9kmhUuWIW9Pa
+	 dZKs/2c5Qfmc/TWupzN0koCWJsTulKMOSR6MV7zWmzZZc915eWGEZ03TqvRKXniyNh
+	 xqmTLLtDNn3bQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Michael Margolin <mrgolin@amazon.com>,
+	Firas Jahjah <firasj@amazon.com>,
+	Yonatan Nachum <ynachum@amazon.com>,
+	Jason Gunthorpe <jgg@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>,
+	galpress@amazon.com,
+	linux-rdma@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] docs: TPMI: use literal block for commands
-Date: Mon, 21 Dec 2026 12:01:30 -0500
-Message-ID: <20261221171316.1184659-775-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] RDMA/efa: Use __GFP_RETRY_MAYFAIL for ring allocations
+Date: Mon, 21 Dec 2026 12:01:34 -0500
+Message-ID: <20261221171316.1184659-779-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -62,270 +66,268 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Michael Margolin <mrgolin@amazon.com>
 
-[ Upstream commit c6ac4b226d44cc208987f3f8ec8a2ecc4d611268 ]
+[ Upstream commit 7e4d9504904f6e1ab9ea5bc2dfd1366c08483162 ]
 
-Use a literal block for 'echo' commands to separate them from
-the surrounding text. Otherwise the lines run together, without any
-clear break before or after the commands.
+RQ and CQ ring buffers require physically contiguous memory. On
+systems under memory pressure, high-order allocations can fail
+even when sufficient free memory exists because the allocator
+gives up after a single reclaim and compaction attempt for
+costly-order requests that lack __GFP_RETRY_MAYFAIL.
 
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Link: https://patch.msgid.link/20260916054942.2054730-1-rdunlap@infradead.org
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Add __GFP_RETRY_MAYFAIL to the GFP flags in efa_zalloc_mapped()
+to allow retries with escalating compaction priority and release
+of highatomic reserves before giving up.
+
+Link: https://patch.msgid.link/r/20260917105101.9365-1-mrgolin@amazon.com
+Reviewed-by: Firas Jahjah <firasj@amazon.com>
+Reviewed-by: Yonatan Nachum <ynachum@amazon.com>
+Signed-off-by: Michael Margolin <mrgolin@amazon.com>
+Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `c6ac4b226d44` to the checked-out **Linux v7.3.6** tree. I
-reproduced the defect with the tree’s Sphinx ABI renderer. The current
-HTML puts both `mem_write` commands in the same paragraph as the
-instructions. With the patch, the HTML preserves both commands on
-separate lines in a literal block. The patch applies cleanly, and its
-only change is to the documentation.
+# RDMA/efa: Use __GFP_RETRY_MAYFAIL for ring allocations: backport
+review for v7.3.6
 
-### Phase 1 — Commit message
+The tree is v7.3.6. The patch is upstream as 7e4d9504904f6, first in
+next-20261009, and applies cleanly here. It is a one-line change to the
+GFP flags in a function unchanged since 2019. Amazon customers hit the
+failure it addresses in production. My recommendation is a weak YES.
+This is the most borderline type of candidate: a failed allocation
+returns -ENOMEM and nothing crashes, and Jason Gunthorpe doubted the
+flag would help much before he applied it.
 
-| Step | Record: |
-|---|---|
-| 1.1 | **Subsystem** `docs: TPMI`. **Action** `use`. The stated intent
-is to separate two shell commands from the surrounding prose. |
-| 1.2 | **Signed-off-by** Randy Dunlap `<rdunlap@infradead.org>`.
-**Link** [original submission](https://patch.msgid.link/20260916054942.2
-054730-1-rdunlap@infradead.org). **Reviewed-by** Ilpo Järvinen
-`<ilpo.jarvinen@linux.intel.com>`. **Signed-off-by** Ilpo Järvinen
-`<ilpo.jarvinen@linux.intel.com>`. These are all four trailers. |
-| 1.3 | The author describes a visible symptom and its cause. Without
-literal-block markup, the rendered command lines run together with the
-text. The message specifies no affected kernel version and reports no
-runtime failure. |
-| 1.4 | This is an explicit documentation fix. The diff contains no
-hidden driver change. |
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1 Subject:** `RDMA/efa:` uses the verb "use". It makes ring-buffer
+  allocations retry harder instead of failing early under memory
+  fragmentation.
+- **1.2 Tags:**
+  - Link: patch.msgid.link/r/20260917105101.9365-1-mrgolin@amazon.com
+  - Reviewed-by: Firas Jahjah and Yonatan Nachum, both at Amazon
+  - Signed-off-by: Michael Margolin, the author and the EFA maintainer
+    per MAINTAINERS
+  - Signed-off-by: Jason Gunthorpe, RDMA maintainer
+  - There is no Fixes:, Reported-by:, Tested-by: or Cc: stable.
+- **1.3 Body:** RQ and CQ rings must be physically contiguous. Costly-
+  order requests without `__GFP_RETRY_MAYFAIL` get one
+  reclaim/compaction pass. Under fragmentation they can therefore fail
+  while plenty of memory is free. Adding the flag lets the allocator
+  escalate compaction priority and release highatomic reserves before
+  failing. No kernel versions are named.
+- **1.4 Hidden fix?** Yes, partly. It is worded as a tuning change, but
+  it addresses a user-visible failure: QP/CQ creation returns -ENOMEM.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, one hunk, **5 additions and 3 deletions**. The hunk
-changes the `mem_write` description. It modifies no function. [Local ABI
-entry](/home/sasha/linux-cve/Documentation/ABI/testing/debugfs-tpmi:20)
-|
-| 2.2 | Before, `Example:` and both unindented commands render in one
-`<p>` with the preceding instructions. After, `Example::`, a blank line,
-and indentation produce a `<pre>` containing the two commands. Their
-text and order match exactly. |
-| 2.3 | The defect is loss of command boundaries during reStructuredText
-rendering. Both versions build successfully, so a successful build alone
-would miss it. |
-| 2.4 | The fix is surgical. Both focused HTML builds passed with
-warnings treated as errors, and inspection of their output verified the
-intended effect. Runtime regression risk is negligible because the patch
-changes only the ABI document. |
+## Phase 2: Diff
 
-### Phase 3 — Git history
+- **2.1 Inventory:** one file, +1/-1. Only `efa_zalloc_mapped()` in
+  `drivers/infiniband/hw/efa/efa_verbs.c` changes. It is a surgical,
+  single-file change.
+- **2.2 Flow:** before, `alloc_pages_exact(size,
+  GFP_KERNEL|__GFP_ZERO)`. After, the same call with
+  `__GFP_RETRY_MAYFAIL` added. The success and error paths are otherwise
+  identical, and callers already handle NULL with -ENOMEM.
+- **2.3 Category:** an allocation-reliability fix for spurious high-
+  order allocation failures. There is no memory-safety, locking or
+  refcount aspect.
+- **2.4 Quality:** obviously correct. Per
+  `include/linux/gfp_types.h:218` the flag never invokes the OOM killer
+  and may still fail, and both callers already handle failure. The only
+  behaviour change is extra reclaim/compaction latency inside
+  create_qp/create_cq under memory pressure, which is better than
+  failing.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes all three original example lines to
-`40e6c3956b15`, *doc: TPMI: Add debugfs documentation*. Ancestry checks
-place that commit in v6.6-rc1, v6.6, and local `HEAD`, and outside v6.5.
-The first released version containing the text was v6.6. |
-| 3.2 | There is no `Fixes:` trailer. I inspected the introducing commit
-directly and verified that it created the example in its present form. |
-| 3.3 | The only later change to this file in the local history was
-`0da7a954480c`. It appended the Performance Limit Reasons entry below
-`mem_write` and left the example intact. |
-| 3.4 | Randy Dunlap is a recurring ABI documentation contributor. The
-path-limited author history includes `a888754e51e9` and `72f4d6fca699`,
-both documentation-warning fixes. The tree names Srinivas Pandruvada as
-TPMI maintainer and Ilpo Järvinen as an x86 platform-drivers maintainer.
-[TPMI maintainers](/home/sasha/linux-cve/MAINTAINERS:13515) · [x86
-platform maintainers](/home/sasha/linux-cve/MAINTAINERS:29629) |
-| 3.5 | The patch has no prerequisite. Its parent’s entire `debugfs-
-tpmi` file is byte-for-byte identical to the local `HEAD` version, and
-the change uses markup the local renderer already supports. |
+## Phase 3: Git history
 
-### Phase 4 — Mailing-list evidence
+- **3.1 Blame:** the whole function, including line 193, comes from
+  40909f664d2797 (Gal Pressman, 2019-05, the original EFA verbs code,
+  v5.2). The code has been in every tree since.
+- **3.2 Fixes: tag:** none, so there was nothing to follow.
+- **3.3 File history:** neighbouring upstream EFA commits (admin-queue
+  rework, completion counters, relaxed ordering, the admin timeout race
+  fix) do not touch this function. The patch was posted as a standalone
+  `[PATCH for-next]`, not part of a series.
+- **3.4 Author:** Michael Margolin is the listed maintainer (`M:`) of
+  the AMAZON RDMA EFA DRIVER.
+- **3.5 Dependencies:** none. `git apply --check` against v7.3.6
+  succeeds.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` found the original submission by author and subject
-after its patch-ID search returned a server error. I compared the posted
-diff hunk with the commit and verified an exact match. `b4 dig -a` found
-one TPMI revision, v1. The retrieved thread contained the submission and
-Ilpo’s reply, with no objection, requested change, or stable nomination.
-[Original thread](https://lore.kernel.org/all/20260916054942.2054730-1-
-rdunlap@infradead.org/T/) |
-| 4.2 | `b4 dig -w` confirmed that Srinivas Pandruvada, Hans de Goede,
-Ilpo Järvinen, Jonathan Corbet, Shuah Khan, and the kernel, platform-
-driver-x86, and linux-doc lists were included. Ilpo supplied the
-recorded review. |
-| 4.3 | The `Link` points to the patch submission. The author describes
-the rendering defect there. The thread provides neither a separate bug
-report nor an affected-user count. |
-| 4.4 | The TPMI submission was standalone. Randy also posted a
-similarly titled IIO documentation patch. The v2 found by the archive
-search belongs to IIO. [IIO v2 submission](https://lore.kernel.org/all/2
-0260916180739.2296401-1-rdunlap@infradead.org/) |
-| 4.5 | Stable-archive searches by subject phrase and by `debugfs-tpmi`
-plus `literal block` both returned “No results found.” No stable-
-specific discussion was verified. |
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- **4.1 Discussion:** `b4 dig` found a single revision (v1, 2026-09-17)
+  with six messages in the thread:
+  - The sashiko bot reported no issues.
+  - Leon Romanovsky asked: "What sizes did you see fail, and in which
+    flow?"
+  - Jason Gunthorpe added: "many other drivers has spent alot of effort
+    not having high order allocations like this because they just don't
+    work."
+  - Margolin answered that "in customer/production environment" they had
+    seen order-7 (512KB) allocations fail for 32K-entry RQs. He said
+    non-contiguous queues cannot be supported on some devices, and that
+    support will be added where possible.
+  - Jason applied it to for-next on 2026-09-28.
+- **4.2 Recipients:** jgg, leon and linux-rdma were all on the posting,
+  so both RDMA maintainers saw it.
+- **4.3 Bug report:** no public report. The real-world evidence is the
+  author's statement about production failures.
+- **4.4 Series:** standalone.
+- **4.5 Stable list:** my `lei` searches of lore for the subject
+  returned nothing. That check is unverified.
+- No NAKs. Nobody nominated it for stable, and it went in through for-
+  next rather than -rc.
 
-| Step | Record: |
-|---|---|
-| 5.1 | No kernel or documentation-tool function changes. |
-| 5.2 | The consumer is the admin guide’s `kernel-abi` directive for
-testing interfaces. There are no affected kernel callers. [Admin-guide
-directive](/home/sasha/linux-cve/Documentation/admin-guide/abi-
-testing.rst:21) |
-| 5.3 | The existing directive obtains the ABI parser, calls
-`AbiParser.doc()`, and passes the generated text to Sphinx’s nested
-parser. [Directive implementation](/home/sasha/linux-
-cve/Documentation/sphinx/kernel_abi.py:98) · [ABI
-generator](/home/sasha/linux-cve/tools/lib/python/abi/abi_parser.py:463)
-|
-| 5.4 | The affected path is ABI source → documentation build → reader.
-The separate debugfs write handler is outside the diff. Reading the
-affected page requires no TPMI access. [Driver file
-operations](/home/sasha/linux-
-cve/drivers/platform/x86/intel/vsec_tpmi.c:530) |
-| 5.5 | The adjacent AMD IOMMU debugfs documentation already uses
-`Example::` and indented shell commands for the same purpose.
-[Comparable example](/home/sasha/linux-
-cve/Documentation/ABI/testing/debugfs-amd-iommu:9) |
+## Phase 5: Code semantics
 
-### Phase 6 — Local applicability
+- **5.1 Functions changed:** only `efa_zalloc_mapped()`.
+- **5.2 Callers:**
+  - `efa_create_qp()` at line 769 allocates the RQ ring. It is wired as
+    `.create_qp` in `efa_main.c:380`.
+  - `efa_create_user_cq()` at line 1210 allocates the CQ ring when no
+    user umem is supplied. It is wired as `.create_user_cq` in
+    `efa_main.c:378`.
+- **5.3 Callees:** the page allocator and `dma_map_single`.
+- **5.4 Reachability:** userspace reaches both through uverbs, for
+  example ibv_create_qp/ibv_create_cq via libfabric/NCCL/MPI. The ring
+  size comes from the user command (`cmd.rq_ring_size`), so an order-7
+  request is normal for deep queues.
+- **5.5 Similar patterns:** there are no other `RETRY_MAYFAIL` users
+  under `drivers/infiniband/` in this tree.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
-defective example is present at lines 28–30. [Local
-example](/home/sasha/linux-cve/Documentation/ABI/testing/debugfs-
-tpmi:28) |
-| 6.2 | The candidate diff passed `git apply --check --verbose` against
-the checkout. No adjustment is needed. |
-| 6.3 | The file history and the before-patch HTML confirm that no
-equivalent correction is present locally. |
+## Phase 6: This tree (v7.3.6)
 
-### Phase 7 — Subsystem
+- **6.1 Code present?** Yes, the code is identical to the pre-image at
+  line 193.
+- **6.2 Backport difficulty:** applies cleanly. The only EFA change
+  since v7.3 is de7e6e39e305c (the admin race fix), which is unrelated.
+- **6.3 Related fixes already here?** None.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** for this change. Its scope is one Intel TPMI
-debugfs documentation entry. |
-| 7.2 | The broader testing-ABI directory has recent changes. This
-particular file has only two commits in local history, its introduction
-and the later addition of a separate entry. |
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+- **7.1 Subsystem:** an RDMA hardware driver, criticality
+  PERIPHERAL/IMPORTANT. EFA is the standard fabric for AWS HPC and ML
+  instances, so its user base is large.
+- **7.2 Activity:** the subsystem is actively developed. This function
+  itself has been untouched since 2019.
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is readers of the rendered TPMI
-`mem_write` instructions. The ABI entry identifies debugging and
-userspace test suites as its intended uses. |
-| 8.2 | The defect appears whenever the current entry is rendered as
-HTML. An ordinary reader encounters it without executing either command.
-|
-| 8.3 | **LOW severity.** The verified failure is loss of visible
-command boundaries. No failed hardware operation, incorrect write, or
-crash was reported or demonstrated. |
-| 8.4 | **Modest benefit, negligible regression risk.** Readers can
-distinguish two separate writes. The change preserves the commands,
-touches one document, and passed a direct rendering test. |
+## Phase 8: Impact and risk
 
-### Phase 9 — Synthesis
+- **8.1 Who is affected:** EFA users, meaning AWS instances running EFA
+  workloads.
+- **8.2 Trigger:** creating a deep RQ/CQ while memory is fragmented. Any
+  user with access to the RDMA device can trigger it, and it is reported
+  to happen in customer environments.
+- **8.3 Severity:** MEDIUM. QP/CQ creation fails with -ENOMEM even
+  though plenty of memory is free, which typically aborts the HPC/ML job
+  at startup. There is no crash, corruption or security impact.
+- **8.4 Benefit vs. risk:** the benefit is moderate (fewer spurious job
+  failures in production). The risk is very low: one flag, no OOM-killer
+  interaction, failure handling unchanged, and the worst case is extra
+  latency in a slow path.
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For** — reproduced reader-visible defect, verified correction,
-maintainer review, clean application, and no dependency. **Against** —
-narrow audience and low severity. **Unresolved** — the number of
-affected readers and whether anyone acted on the ambiguous rendering.
-Neither is needed to establish the defect. |
-| 9.2 | **1. Correct and tested — PASS** (before/after HTML). **2. Real
-user-facing bug — PASS** (command boundaries lost). **3. Serious failure
-— FAIL** (readability only). **4. Small and contained — PASS** (one
-hunk, +5/−3). **5. No new feature or API — PASS** (markup only). **6.
-Applies locally — PASS** (clean apply check). |
-| 9.3 | The applicable exception is **documentation correction** under
-the supplied review criteria. The local stable rules exclude trivial
-edits without user benefit. Here the rendered output demonstrates a
-concrete benefit. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| 9.4 | The verified documentation benefit and clean, dependency-free
-application justify backporting this commit to v7.3.6. |
+## Phase 9: Synthesis
 
-### Verification
+**Evidence for:**
+- Production failures reported by the driver maintainer.
+- A one-line change with no realistic regression path.
+- The code has been in every tree since v5.2.
+- It applies cleanly to this tree.
+- It is reachable from userspace on a widely deployed cloud driver.
 
-- **Phase 1.** Located the exact subject on `origin/master` using a
-  file-limited history search. Read the commit body, author, and all
-  trailers with `git show`.
-- **Phase 2.** Inspected the complete diff and numstat. Built focused
-  before/after HTML pages with the local `kernel-abi` extension and
-  `sphinx-build -W`. Checked the HTML element types and asserted that
-  both command strings and their order matched.
-- **Phase 3.** Ran line-limited blame, inspected both historical file
-  changes, checked introduction ancestry against release tags and
-  `HEAD`, searched path-limited author history, and checked the relevant
-  `MAINTAINERS` entries.
-- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and mbox
-  modes. Read both archived messages and compared the submitted hunk
-  with Git. Direct web fetches failed, and one `lei` query timed out.
-  Direct archive POST searches subsequently returned explicit no-result
-  responses for both stable queries and matches for positive controls.
-- **Phase 5.** Inspected the admin-guide directive, local ABI parser,
-  Sphinx extension, driver file operations, and a sibling debugfs
-  example. These establish the rendering path and its separation from
-  kernel execution.
-- **Phase 6.** Checked the tag, Makefile version, local file contents,
-  file history, and Git blob IDs. The local blob and candidate-parent
-  blob both resolve to `c493a1403d2f`. The apply check exited
-  successfully.
-- **Phase 7.** Compared the last 20 testing-ABI history entries with the
-  complete local history of `debugfs-tpmi` and checked its subsystem
-  ownership.
-- **Phase 8.** Checked the entry’s `Users` field, the focused HTML
-  output, the patch scope, and the original thread. Actual readership
-  and operational incidents remain unverified.
-- **Phase 9.** Compared the verified scope, user benefit, rendering
-  test, and applicability with the checked-out stable rules and the
-  supplied documentation exception.
+**Evidence against:**
+- The failure is graceful (-ENOMEM), not a crash or corruption.
+- Jason doubted that high-order allocations "just work" even with the
+  flag, so the improvement may be partial.
+- It was merged through for-next with no stable nomination.
+
+**Unresolved:**
+- How much the flag actually lowers the failure rate. No numbers were
+  posted.
+- Whether anyone discussed it on the stable list (the lore search
+  returned nothing).
+
+**Stable rules checklist:**
+
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Obviously correct and tested | PASS: trivially correct, two Amazon
+reviewers, about two months in mainline/next |
+| 2 | Fixes a real bug | PASS: production QP-creation failures reported
+in the review thread |
+| 3 | Important issue | Borderline PASS: workload-breaking allocation
+failure, not a crash |
+| 4 | Small and contained | PASS: 1 line, 1 function |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to this tree | PASS: clean apply on v7.3.6 |
+
+**Exception category:** none strictly, though it behaves like a
+reliability quirk.
+
+**Decision:** a one-line, essentially risk-free change that cuts down
+real production QP/CQ creation failures in a widely used driver. The bug
+is present in this tree. The benefit is modest but real and the
+regression risk is close to zero, so it is a reasonable stable
+candidate.
+
+## Verification
+
+- [Phase 1] Read the upstream commit 7e4d9504904f6 in origin/master;
+  tags as listed above. No Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] Diff: a single GFP flag added in `efa_zalloc_mapped()`. Read
+  the `__GFP_RETRY_MAYFAIL` documentation at
+  `include/linux/gfp_types.h:218`: no OOM killer, may still fail.
+- [Phase 3] `git blame -L 188,206`: all lines from 40909f664d2797
+  (2019-05). `git describe --contains 7e4d9504904f6` gives
+  next-20261009~114^2~15.
+- [Phase 3] `git log origin/master -- drivers/infiniband/hw/efa/`: no
+  prerequisite touches this function. MAINTAINERS lists Margolin as `M:`
+  for EFA.
+- [Phase 4] `b4 dig -a`: one revision only (v1 2026-09-17). `b4 dig -m`:
+  read all six messages, with Leon's question, Jason's skepticism,
+  Margolin's order-7 production report and Jason's "Applied to for-
+  next".
+- [Phase 4] The `lei q` searches of lore/all for the subject returned no
+  results, so stable-list discussion is UNVERIFIED.
+- [Phase 5] Callers: `efa_create_qp()` (line 769) and
+  `efa_create_user_cq()` (line 1210), wired as `.create_qp` and
+  `.create_user_cq` in `efa_main.c`. The RQ size comes from the user
+  command.
+- [Phase 6] `git describe HEAD` = v7.3.6. Line 193 matches the pre-
+  image, and `git apply --check` of the upstream patch succeeds.
+- [Phase 6] `git log v7.3..HEAD -- drivers/infiniband/hw/efa/`: only
+  de7e6e39e305c, unrelated.
+- UNVERIFIED: the actual improvement in allocation success rate; no data
+  was posted.
+- UNVERIFIED: no compile test was run. A clean apply plus an existing
+  GFP flag makes a build issue very unlikely.
 
 **YES**
 
- Documentation/ABI/testing/debugfs-tpmi | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/infiniband/hw/efa/efa_verbs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/Documentation/ABI/testing/debugfs-tpmi b/Documentation/ABI/testing/debugfs-tpmi
-index c493a1403d2f3..09212978fc411 100644
---- a/Documentation/ABI/testing/debugfs-tpmi
-+++ b/Documentation/ABI/testing/debugfs-tpmi
-@@ -25,9 +25,11 @@ Description:
- Allows to write at any offset. It doesn't check for Read/Write access
- as hardware will not allow to write at read-only memory. This write is
- at offset multiples of 4. The format is instance,offset,contents.
--Example:
--echo 0,0x20,0xff > mem_write
--echo 1,64,64 > mem_write
-+Example::
-+
-+  echo 0,0x20,0xff > mem_write
-+  echo 1,64,64 > mem_write
-+
- Users:		Debugging, any user space test suite
+diff --git a/drivers/infiniband/hw/efa/efa_verbs.c b/drivers/infiniband/hw/efa/efa_verbs.c
+index 2d28d68efe776..0b0396e190f22 100644
+--- a/drivers/infiniband/hw/efa/efa_verbs.c
++++ b/drivers/infiniband/hw/efa/efa_verbs.c
+@@ -190,7 +190,7 @@ static void *efa_zalloc_mapped(struct efa_dev *dev, dma_addr_t *dma_addr,
+ {
+ 	void *addr;
  
- What:		/sys/kernel/debug/tpmi-<n>/plr/domain<n>/status
+-	addr = alloc_pages_exact(size, GFP_KERNEL | __GFP_ZERO);
++	addr = alloc_pages_exact(size, GFP_KERNEL | __GFP_ZERO | __GFP_RETRY_MAYFAIL);
+ 	if (!addr)
+ 		return NULL;
+ 
 -- 
 2.53.0
 
