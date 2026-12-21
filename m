@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874813;
-	b=cFLe3210JFqaW6sx3BQyhemXywfyVuWiFRBbr+aqic+o4dgTEaeIzgea+zfZkdR60h/U
-	 g1htJM0bEuqv6Yp6yy4n4pxATq54YNuRN66umFWVleskBrEQ+0YZlI3k/5GFBzllmA//T
-	 ERfh9Rpemk2zkGysOHpQuvx0W+QZFTc4wMY3E7MpfOJd0kWNqVQ6j01YViCO3qW0gckwt
-	 JOVEyOemfl0/4gb9yvRpGCskBGT32XUN438TV+hanKJN7jkYn1kl6a86bAp79OqYXSvn3
-	 Np4HdTLVV6ZJqQwT7ryh2dy4OC1ZX+Jz97kfwOS6yfHPqElKhmJJell53Hw5CZballw==
+	t=1797874823;
+	b=5V9DaGqaWD6sFUoy5JzS1JRJmi8J+tk4ymrfOp2sQeWTJRIjkeLgcFwhrG6O9Q2mfble
+	 9gnfijpKi58HFxdtQUJnRV7AUpLfYtM4zqJL2Hb5Cf+gwV3V8ZVtFeco+mQK78+ihzCDW
+	 p3SFBVM0+1+5l2gf0dE09TFaQFW15HmHm0LaeOkm9+rPE8NA1YFin9HD0tm7udF+RWtq1
+	 ERDhSqwGBXdIV4kh4V5qfnc2QkV2NIzv/bEvjZVjmekXApLfdba3vsxjH7YC++el0uEhb
+	 IikyVpluJhzyI+7hDbqKPJT9eu7M6CuN28Il8scwIWy22c0mYANJVNr77LMtP60rGdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874823;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=BBhiI6HG/EVgbrnlxWbVqekeU7Y7NBmb3nNjQxLllwI=;
-	b=04ZLI7MudGcBTeoFkohBhi0EfRMsE2bYqiw6g1xMih5HWN3nOCXK/VRZ3o/mjXz6UjWJ
-	 cjAtRBItl4b1UG/HEG1j4Wv7r0MAeg7zKtMRA9Ri++0cRVjD6FvJLYSm+UMB/IXKd93Zj
-	 +9Ztsr4ZwwbsEz91Z8apTyRlXmRDitlnhp5y/byiP3BQp7/9v/BWKrlN8UWdZUEBBbtq1
-	 PM9d3bBfHn7RmH09BaSuSjUNnbiQEVxsShruf0zweCW1pimdh84d10p680EwfgTyEVQpT
-	 VEn3XpYa5KnI1Z/epGxp99G/K1k0fDbJpegUuw/DKip54F9k5zPseJ2mMQoLPTj/4QQ==
+	bh=GOyRigHsZUKtG5EoFidnVagTDrE8KVh4+aoJXwJxkSk=;
+	b=d3ngtcNrtl8qoEj/UgncurpOzFgRc0y7psH1CaPId7+13BdTcTOC2tgvOkXa7Bllz7VS
+	 Jy5b8+1yY3tBFJMeDr7dwNUp/xQyl/+kD+ATxnRGd/hrdvmP/BAjinHfftbw+Lz8Lvt23
+	 hc+MRnNq7A1bb7WgJ1t5RhL9aXHSHkQmfytEmc4mV3ckMdi5bbmGB0t4Wx2G0yf3YNBAK
+	 Bpk3VfHRSXjvtBTDpnPcEz4dpmNrpQTb5AKjdj2OyedaNpim4GOxn0GzPUTY6nnMc8rLy
+	 AHcGVP8u6gqxNC8+FKFzMwr2hSGkXxLu+EQgdfVhRcaOEpuXcHk7Ehkr+3MKLllQILg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y20/isBU";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxDH+5wP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 064DB60839C8;
-	Mon, 21 Dec 2026 17:40:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B04160839F2;
+	Mon, 21 Dec 2026 17:40:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y20/isBU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C1F01F000DA;
-	Mon, 21 Dec 2026 17:40:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxDH+5wP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCD861F000DE;
+	Mon, 21 Dec 2026 17:40:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874812;
-	bh=BBhiI6HG/EVgbrnlxWbVqekeU7Y7NBmb3nNjQxLllwI=;
+	s=k20260515; t=1797874823;
+	bh=GOyRigHsZUKtG5EoFidnVagTDrE8KVh4+aoJXwJxkSk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y20/isBUvgtjHjVANtxU9JnyZBdcIja7dk81gltRli/dMlGmaxrnuPmfEp5mQnjT8
-	 K3RP6SYq/w+MgUbT4se1YQmrrLVhU82REsTvNuq+7N3C6lTEkTV9zy8ItFA027Jqp9
-	 JmEsCQMkyQbgQkkkst4dk78PVRz3XjhSs2ipYLDz1uIZn8E0YNLmU5RFV5mYn2+3cO
-	 NsePvE32k163D0JmDkVia7gtOLPXottOv4W7zYTAAHnC5yGKvltFAfWOQstHXcJDAC
-	 syoeMxlYJFCtFezZZNh6V7pQlZG1VGNljLvwkEW89Uo3Gx8N5nGCG7QwzP5Tn4Z0k7
-	 bvh1VR9Q6opOQ==
+	b=IxDH+5wPYL2pAdtrwGe0Ojrjnv2DkhsmZN1N5i3nhLZ38cukCo9r+KjWC4Pz6oN9k
+	 Y5IPkTaze0eNtNwRX5cBKt+fu/oN6MtXFDwEcz/6CH9AS+vd7bd07uSwWm3SRkbdkI
+	 TC1YMNEqWNA1qTv4RAOVi1Q09FyP4bMTvhNFB9sXLa1ZTz0yHOadK/x9byZbZvpEWS
+	 knyXv70fwQ8iVAATZWXnTMPpBpperfLAzQctl8lfng1LLgNX90+YEQoGNpGtVk42zK
+	 8HiBSRbd+SpqayeT9fPxbVMLmOwhhzv24xfuugzGvpi9gWoPvhncNS/0+9jDFgbBYL
+	 IWTVraMt5kKSA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Thorsten Blum <blum@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+Cc: Tianchu Chen <flynnnchen@tencent.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	tudor.ambarus@microchip.com,
+	kvalo@kernel.org,
 	davem@davemloft.net,
-	nicolas.ferre@microchip.com,
-	alexandre.belloni@bootlin.com,
-	claudiu.beznea@microchip.com,
-	linux-crypto@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	libertas-dev@lists.infradead.org,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] crypto: atmel-ecc - add support for atecc608a
-Date: Mon, 21 Dec 2026 12:03:09 -0500
-Message-ID: <20261221171316.1184659-874-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: libertas: fix RX OOB access from device-controlled pkt_ptr
+Date: Mon, 21 Dec 2026 12:03:15 -0500
+Message-ID: <20261221171316.1184659-880-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,309 +76,283 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Thorsten Blum <blum@kernel.org>
+From: Tianchu Chen <flynnnchen@tencent.com>
 
-[ Upstream commit 9e06d371730b841ad8fe79ebfccf0def9470201f ]
+[ Upstream commit 076e00b142a25c689862a2443bad0d1229268eca ]
 
-The driver already supports the ATECC508A and ATECC608B and uses only
-commands shared by these devices.
+lbs_process_rxed_packet() computes the packet header pointer as
+skb->data + rxpd->pkt_ptr, where pkt_ptr is a 32-bit value supplied
+by the device, and never checks it against the packet length. The
+only validation (skb->len < ETH_HLEN + 8 + sizeof(struct rxpd))
+bounds the total length, not pkt_ptr.
 
-Microchip documents the ATECC608B as a backwards-compatible, functional
-drop-in replacement for the ATECC608A, with the same device structure
-and command interface [1]. Therefore, add support for the ATECC608A.
+A bogus device can report an arbitrary pkt_ptr:
 
-ATECC608A hardware was not available for testing.
+- the memcmp() against the RFC1042 header reads 6 bytes at
+  pkt_ptr + 14, potentially past the skb buffer
+- if the compared bytes happen to match, the EthernetII header
+  reconstruction writes 12 bytes at pkt_ptr + 8;
+- hdrchop derived from pkt_ptr is later passed to skb_pull().
 
-Signed-off-by: Thorsten Blum <blum@kernel.org>
-Link: https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-the-ATECC608A-to-the-ATECC608B-DS40002237A.pdf [1]
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Validate pkt_ptr before using it: it must leave room for a full
+struct rxpackethdr within the received frame. It is not expected
+to affect the driver behavior in most cases, only invalid pkt_ptr
+packets being dropped.
+
+Discovered by Atuin - Automated Vulnerability Discovery Engine.
+
+Assisted-by: LLM
+Signed-off-by: Tianchu Chen <flynnnchen@tencent.com>
+Link: https://patch.msgid.link/f22d4f23e5e54b1debd6038b3b75119f97920a73@linux.dev
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `9e06d371730b` to the checked-out **Linux v7.3.6** tree. The
-patch adds the two identifiers needed for an ATECC608A to match the
-existing driver. It applies cleanly, and a before-and-after build
-verified that it adds only the expected module aliases. The remaining
-uncertainty is whether probe and ECDH succeed on physical ATECC608A
-hardware.
+## Verdict for v7.3.6: backport (YES)
 
-### Phase 1 — Commit message
+This tree is v7.3.6. The fix is upstream as 076e00b142a25 (in v7.4-rc1)
+and is not in this tree. The code it patches has been here unchanged
+since 2007, and the patch applies cleanly.
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `crypto: atmel-ecc`. Action `add`. The stated intent
-is to recognize the ATECC608A in the existing ECC driver. |
-| 1.2 | The complete trailers are `Signed-off-by: Thorsten Blum
-<blum@kernel.org>`, `Link:
-https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-the-
-ATECC608A-to-the-ATECC608B-DS40002237A.pdf [1]`, and `Signed-off-by:
-Herbert Xu <herbert@gondor.apana.org.au>`. There are no `Fixes`,
-`Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers.
-|
-| 1.3 | The author identifies a missing device match and cites the
-shared command interface. The message gives no affected kernel version,
-crash, or user report. It explicitly says ATECC608A hardware was
-unavailable for testing. [Original
-submission](https://lore.kernel.org/linux-
-crypto/20260830220151.21469-4-blum@kernel.org/) |
-| 1.4 | The subject describes the change accurately. Its standalone
-value is enabling a device ID, an express category in the local stable
-rules. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1 Subject.** Record: subsystem `wifi: libertas`; verb "fix"; it
+  bounds the device-supplied `pkt_ptr` so the RX path can't read or
+  write outside the skb.
+- **1.2 Tags.** Record: Signed-off-by Tianchu Chen (author) and Johannes
+  Berg (wireless maintainer, committer); `Assisted-by: LLM`; Link to the
+  lore msgid. There is no Reported-by, Tested-by or Reviewed-by. The
+  posted v1 had `Fixes: e45d8e534b67` and `Cc: stable@vger.kernel.org`;
+  neither is in the applied commit (see 4.1).
+- **1.3 Body.** Record: the device supplies the 32-bit `pkt_ptr` and the
+  driver never checks it against `skb->len`. A bad value leads to three
+  problems:
+  - a 6-byte out-of-bounds read in the `memcmp()`;
+  - if those bytes match the RFC1042 header, a 12-byte out-of-bounds
+    write when the Ethernet II header is rebuilt;
+  - a bogus `hdrchop` passed to `skb_pull()`.
 
-| Step | Record: |
-|---|---|
-| 2.1 | `drivers/crypto/atmel-ecc.c`, **+2/−0**. Two static tables
-change. No function changes. `atmel_ecc_remove()` appears only as diff
-context. |
-| 2.2 | The OF table gains `atmel,atecc608a`, and the I²C ID table gains
-`atecc608a`. Before the change, each table listed only the 508A and
-608B. Afterward, an A-only device description can match during normal
-driver binding. [Local match tables](/home/sasha/linux-
-cve/drivers/crypto/atmel-ecc.c:349) |
-| 2.3 | The mechanism is missing hardware identification. Neither new
-entry supplies model-specific data. Both lead to the existing probe and
-P-256 ECDH implementation. |
-| 2.4 | The change is surgical. Comparing generated aliases before and
-after confirmed that both existing models keep their aliases. The
-residual risk is hardware behavior on the newly matched model. |
+  The bug was found by an automated tool ("Atuin"). There is no crash
+trace and no report from real hardware.
+- **1.4 Hidden fix?** Record: no. This is an openly labelled memory-
+  safety fix.
 
-### Phase 3 — Git history
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame and release-boundary checks trace the original 508A driver
-and tables to `11105693fa05`, first released in v4.14. `b668edaf8dcc`
-added the 608B in v7.2. Later commits `8e4e40b0d03a` and `59f61b242400`
-explain the current table formatting. The missing 608A entry is a
-longstanding support gap. |
-| 3.2 | No `Fixes` target to follow. The related 608B commit is an
-ancestor of local `HEAD`. Its message records successful hardware
-binding, sanity checks, key generation, and shared-secret computation
-**on the 608B**. |
-| 3.3 | The recent file history includes ECDH error handling and
-cleanup. The submitted series has two patches. Its companion,
-`e619f9b99148`, changes only `Documentation/devicetree/bindings/trivial-
-devices.yaml`. |
-| 3.4 | The local `MAINTAINERS` file lists author Thorsten Blum as the
-Microchip ECC driver maintainer. He also authored the 608B enablement
-and subsequent changes to this driver. Herbert Xu is a listed Crypto API
-maintainer. [ECC maintainership](/home/sasha/linux-
-cve/MAINTAINERS:17733) · [Crypto API maintainership](/home/sasha/linux-
-cve/MAINTAINERS:6961) |
-| 3.5 | No runtime prerequisite is missing. The local driver blob,
-`075f38a67935`, is identical to the candidate’s parent. The companion
-schema entry documents the compatible for DT validation and is
-independent of driver compilation and matching. |
+- **2.1 Scope.** Record: one file, +9 lines, all in
+  `lbs_process_rxed_packet()`. It is a surgical fix.
+- **2.2 Flow.** Record: before the change, `p_rx_pkt = skb->data +
+  pkt_ptr` was dereferenced with nothing bounding `pkt_ptr`. After it, a
+  packet with `pkt_ptr > skb->len - sizeof(struct rxpackethdr)` is
+  dropped, using the same error pattern as the length check above it
+  (`rx_length_errors++`, `dev_kfree_skb`, `-EINVAL`).
+- **2.3 Bug class.** Record: out-of-bounds read and write (category d,
+  bounds check). I checked the arithmetic:
+  - `sizeof(struct rxpackethdr)` is 14 (`eth803hdr`) + 8 (`rfc1042hdr`)
+    = 22, which equals `ETH_HLEN + 8`.
+  - The existing check guarantees `skb->len >= 22 + sizeof(rxpd)`, so
+    `skb->len - 22` cannot underflow.
+  - After the check, the whole `rxpackethdr` lies inside the frame. The
+    12-byte write lands at `pkt_ptr + 8 .. pkt_ptr + 20`, which is
+    inside it, and `hdrchop` is at most `pkt_ptr + 8`, which is at most
+    `len`.
+- **2.4 Quality.** Record: obviously correct. With normal firmware
+  (`pkt_ptr == sizeof(rxpd)`) the new check is exactly the old length
+  check, so valid frames are unaffected. A larger `pkt_ptr` was already
+  reading the full header, so rejecting short frames there removes only
+  out-of-bounds cases. Regression risk is very low.
 
-### Phase 4 — Mailing list and vendor evidence
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched patch 2/2 by exact patch ID. `b4 dig -a` found
-v1 only. Herbert Xu acknowledged applying the upstream series. An
-automated review raised a pre-existing removal-path concern. The diff
-confirms that the candidate does not modify that path. The retrieved
-thread contains no NAK or stable nomination. [Patch
-thread](https://lore.kernel.org/linux-
-crypto/20260830220151.21469-4-blum@kernel.org/) |
-| 4.2 | `b4 dig -w` confirmed that Herbert Xu, David S. Miller, DT
-maintainers, and the `linux-crypto`, `devicetree`, `linux-kernel`, and
-`linux-arm-kernel` lists were included. Conor Dooley’s acknowledgement
-applies specifically to the **binding** patch. [Binding
-acknowledgement](https://lore.kernel.org/all/20260831-irritably-
-bacteria-e3ddad58fd80@spud/) |
-| 4.3 | The linked document is a Microchip migration note. It confirms
-shared device structure, commands, and command modes. It also documents
-a 608A-specific erratum involving an **idle** device on a shared I²C bus
-at **300 kHz or below**. The driver sends **Sleep** after a successful
-transaction. No 608A test result or affected-user count appeared in the
-submission thread. [Microchip AN2237,
-§§1–2](https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-
-the-ATECC608A-to-the-ATECC608B-DS40002237A.pdf) · [Driver transaction
-path](/home/sasha/linux-cve/drivers/crypto/atmel-i2c.c:240) |
-| 4.4 | Patch 1/2 adds the 608A compatible to the schema. Patch 2/2 adds
-the runtime matches. The driver change can be backported independently.
-[Companion submission](https://lore.kernel.org/all/20260830220151.21469-
-3-blum@kernel.org/) |
-| 4.5 | Targeted stable-archive searches returned no matching 608A
-discussion. No stable-specific endorsement or objection was verified. |
+- **3.1 Blame.** Record: the `memcmp` and header-rebuild code comes from
+  876c9d3aeb989c (Marcelo Tosatti, 2007-02) and ece56191932623
+  (2007-08). The bug has been present since the driver was merged
+  (2.6.22 era).
+- **3.2 Fixes tag.** Record: the applied commit has no Fixes: tag. The
+  v1 named e45d8e534b675 ("libertas: add support for Marvell SD8688
+  chip", 2009), which is in this tree. Blame shows the code is older
+  than that commit, so that tag was inaccurate in any case.
+- **3.3 File history.** Record: `rx.c` has had only cleanups since 2020
+  (`netif_rx`, the rfc1042 constant). There are no later changes to
+  `rx.c` upstream after 076e00b142a25 and no follow-up fixes. The commit
+  stands alone.
+- **3.4 Author.** Record: an outside contributor who sent a batch of
+  similar "device-controlled length" fixes through Johannes: cw1200
+  (×2), wilc1000, rsi, mwifiex, plus rtl8723bs through staging.
+- **3.5 Dependencies.** Record: none. It uses only existing fields and
+  helpers.
 
-### Phase 5 — Code semantics
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 5.1 | No functions are added or modified. The two changed objects are
-`atmel_ecc_dt_ids` and `atmel_ecc_id`. |
-| 5.2 | `atmel_ecc_driver` references them through `.of_match_table` and
-`.id_table`. The I²C core consults those tables in `i2c_device_match()`
-and dispatches a successful match through `i2c_device_probe()`. [Driver
-registration](/home/sasha/linux-cve/drivers/crypto/atmel-ecc.c:363) ·
-[I²C matching](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:140) |
-| 5.3 | `atmel_ecc_probe()` calls `atmel_i2c_probe()`, which checks the
-adapter and reads the device configuration to verify the lock state. On
-success the ECC driver registers its existing `ecdh-nist-p256`
-implementation. The hardware paths use the existing GenKey and ECDH
-commands. [ECC probe](/home/sasha/linux-cve/drivers/crypto/atmel-
-ecc.c:293) · [Device sanity check](/home/sasha/linux-
-cve/drivers/crypto/atmel-i2c.c:318) |
-| 5.4 | The normal path is adapter enumeration → I²C client registration
-→ bus match → driver probe. Administrative client creation through I²C
-sysfs also reaches matching. Its `new_device` attribute is owner-write-
-only by default. No unprivileged action is required for firmware-
-enumerated hardware to encounter the missing match. [OF
-enumeration](/home/sasha/linux-cve/drivers/i2c/i2c-core-of.c:64) ·
-[Sysfs client creation](/home/sasha/linux-cve/drivers/i2c/i2c-core-
-base.c:1265) |
-| 5.5 | The 608B enablement used the same two-table change. The
-neighboring `atmel-sha204a` driver also uses paired OF and I²C tables. |
+- **4.1 Thread.** Record: `b4 dig` matched the patch by patch-id: v1
+  only, https://patch.msgid.link/f22d4f23e5e54b1debd6038b3b75119f97920a7
+  3@linux.dev. The thread has no replies, so there were no NAKs. The v1
+  carried `Fixes:` and `Cc: stable`, and Johannes removed both when he
+  applied it without saying why on the list. He kept `Cc: stable` on the
+  sibling wilc1000, rsi and cw1200-TX-padding fixes, and also dropped it
+  from the cw1200 link_id fix. Most likely he dropped the inaccurate
+  Fixes: tag and the stable Cc went with it. That is not certain, but
+  nothing in the record shows he objects to a stable backport.
+- **4.2 Recipients.** Record: linux-wireless and libertas-dev. The
+  wireless maintainer committed it.
+- **4.3 Bug report.** Record: none. The issue was found by a tool.
+- **4.4 Series.** Record: a standalone single patch.
+- **4.5 Stable history.** Record: no stable discussion of this patch.
+  The author's sibling fix "rtl8723bs: fix RX buffer OOB write from
+  device-reported length" went to every stable tree from 5.10 to 7.3, so
+  this class of fix is routinely accepted.
 
-### Phase 6 — Applicability to the checkout
+## Phase 5: Code semantics
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
-The Makefile independently reports `7.3.6`. Both local match tables lack
-the A identifier. |
-| 6.2 | **Clean apply.** `git apply --check --index` succeeded. Applying
-the patch to a temporary copy of the local driver produced blob
-`0904bb47fd0a`, exactly matching the upstream result. |
-| 6.3 | The local tables and path-limited history show no equivalent
-runtime match. The companion schema entry is also absent from this
-checkout. |
+- **5.1 Functions.** Record: `lbs_process_rxed_packet()`.
+- **5.2 Callers.** Record: the RX completion paths of all three bus
+  drivers: `if_usb.c:626` `process_cmdtypedata()` (the URB completion),
+  `if_sdio.c:257` and `if_spi.c:773`. It runs on every received data
+  frame when not in monitor mode.
+- **5.3 Callees.** Record: `memcmp`, `memcpy`, `skb_pull`,
+  `eth_type_trans`, `netif_rx`.
+- **5.4 Reachability.** Record: `pkt_ptr` comes straight from firmware
+  or device data. On USB a malicious or emulated device (BadUSB-style)
+  controls it fully. The out-of-bounds write is 12 attacker-supplied
+  bytes at an offset of up to 4 GB from the skb, gated on 6 bytes
+  matching the RFC1042 header. Unprivileged local users cannot reach it;
+  it needs a hostile or broken device.
+- **5.5 Similar patterns.** Record: the monitor-mode path
+  `process_rxed_802_11_packet()` does not use `pkt_ptr`, so it has no
+  equivalent bug.
 
-### Phase 7 — Subsystem context
+## Phase 6: Local tree
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** by impact scope. This is the Microchip I²C ECC
-accelerator under `drivers/crypto`. `CONFIG_CRYPTO_DEV_ATMEL_ECC`
-depends on I²C and selects ECDH and the Atmel I²C helper. [Driver
-Kconfig](/home/sasha/linux-cve/drivers/crypto/Kconfig:468) |
-| 7.2 | The path-limited 20-commit logs show active maintenance in both
-`drivers/crypto` and this driver, including registration, error-
-handling, and ECDH fixes. |
+- **6.1 Buggy code present?** Record: yes. `rx.c` lines 76–135 match the
+  patch context exactly.
+- **6.2 Backport difficulty.** Record: `git format-patch -1
+  076e00b142a25 | git apply --check` passes. It applies cleanly.
+- **6.3 Related fixes already here?** Record: none.
 
-### Phase 8 — Impact and risk
+## Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 8.1 | The beneficiaries are systems with the driver enabled and an I²C
-ATECC608A identified by its own compatible or device name. |
-| 8.2 | The omission is deterministic. An A-only description misses both
-existing tables whenever matching runs. The trigger requires neither a
-race nor unusual load. Deployment frequency is unverified. |
-| 8.3 | **MEDIUM** for affected hardware. The missing match prevents the
-named device from reaching this driver’s probe and supplying its
-hardware ECDH implementation. The candidate makes no crash, corruption,
-or security-fix claim. |
-| 8.4 | The benefit is direct for those systems. Regression risk is low
-because the change adds exact IDs and preserves the existing aliases and
-command paths. Physical 608A operation remains the material testing gap.
-|
+- **7.1 Subsystem.** Record: wireless driver (Marvell Libertas
+  USB/SDIO/SPI). Criticality PERIPHERAL; it is old hardware (OLPC XO,
+  embedded boards).
+- **7.2 Activity.** Record: low, mature code. The bug is long-lived.
 
-### Phase 9 — Synthesis
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For backporting:** both IDs are missing locally, the patch
-applies exactly, the aliases were verified, and Microchip documents
-command compatibility. **Against:** there is no physical 608A test, and
-the vendor documents a model-specific I²C erratum. **Unresolved:**
-actual probe and ECDH results on the A, including on boards subject to
-that erratum. |
-| 9.2 | The six stable criteria are assessed below. |
-| 9.3 | **Exception applies:** new device IDs in an existing driver. The
-local rules expressly allow this as an independent ground for inclusion.
-[Stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:15) |
-| 9.4 | The two-line match-table change qualifies for this checkout. The
-software test directly covers the changed behavior, and the hardware
-limitation remains explicit. |
+- **8.1 Who is affected.** Record: users with libertas hardware, or any
+  system with `CONFIG_LIBERTAS_USB` built where someone can plug in a
+  USB device. Distributions build it as a module, so it autoloads on a
+  matching USB ID.
+- **8.2 Trigger.** Record: a malicious or faulty device reports a bogus
+  `pkt_ptr`. Legitimate firmware does not trigger it.
+- **8.3 Failure mode.** Record: an out-of-bounds read (possible oops on
+  unmapped memory) and a constrained out-of-bounds kernel write, i.e.
+  memory corruption. Severity HIGH; it is a security-relevant physical-
+  access attack surface.
+- **8.4 Risk and benefit.** Record: benefit medium (memory-safety
+  hardening against hostile USB devices). Risk very low: 9 lines, an
+  early drop path, no effect on valid frames. The ratio is favourable.
 
-| Stable criterion | Assessment |
-|---|---|
-| 1. Obviously correct and tested | **PASS for device matching.** The
-patched object compiled, and before-and-after alias tests distinguished
-the 608A correctly. Hardware probe and ECDH remain unverified. |
-| 2. Real user-facing bug or device ID | **PASS.** A correctly named
-device gains a match under the explicit device-ID rule. |
-| 3. Important crash, security, corruption, or deadlock fix | **FAIL.**
-The demonstrated impact is hardware availability. The device-ID
-exception applies independently. |
-| 4. Small and contained | **PASS.** One file, two insertions, no
-executable code changed. |
-| 5. No new feature or API beyond the allowed ID addition | **PASS.**
-The new entries select the existing driver and algorithm. |
-| 6. Applies to the local tree | **PASS.** The apply check succeeded and
-the patched file matched the upstream blob. |
+## Phase 9: Synthesis
 
-### Verification
+**9.1 Evidence**
+- For:
+  - a real out-of-bounds read and write on a device-controlled offset;
+  - a tiny, obviously correct fix that the maintainer applied;
+  - the author originally asked for stable;
+  - the author's sibling fixes of the same class are in every stable
+    tree;
+  - clean apply;
+  - the bug exists here.
+- Against:
+  - the maintainer removed the `Cc: stable` (probably along with the
+    wrong Fixes: tag);
+  - the threat model needs a malicious device;
+  - no real-world report.
+- Unresolved: why exactly Johannes dropped the tags.
 
-- **Phase 1.** Located the exact subject in path-limited upstream
-  history and read the complete commit body and trailers with `git
-  show`.
-- **Phase 2.** Inspected the patch, numstat, hunk context, local table
-  declarations, and driver registration. Confirmed two insertions and no
-  function changes.
-- **Phase 3.** Ran line-limited blame, path-limited file and author
-  histories, targeted commit searches, `git show` on the driver and 608B
-  introductions, release-boundary ancestry checks, and a `MAINTAINERS`
-  lookup. Compared the local and upstream preimage hashes.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read
-  all five messages in the retrieved mailbox and the vendor PDF. Direct
-  Lore HTML retrieval was blocked, but `b4` recovered the thread. The
-  stable-list 608A queries returned no-match responses. Archive coverage
-  beyond those searches is unverified.
-- **Phase 5.** Semcode was unavailable. Used source searches and
-  function-body inspection to trace enumeration, both matching paths,
-  probe, lock checks, crypto registration, command construction, and
-  Sleep. Checked the sysfs attribute mode and sibling driver tables.
-- **Phase 6.** Verified the tag, SHA, Makefile version, exact preimage,
-  clean indexed apply check, patched blob, and absence of an equivalent
-  local change.
-- **Phase 7.** Checked Kconfig, the driver Makefile, maintainership
-  entries, and the latest 20 path-limited history entries.
-- **Phase 8.** Compiled baseline and patched driver objects in temporary
-  directories against the prepared v7.3.6 tree. `modpost` generated
-  exactly one additional I²C alias and two OF alias forms. Matching
-  checks passed for the 608A, both existing IDs, and an unrelated
-  negative control. The checkout lacks `Module.symvers`, so this
-  verified object compilation and alias generation only. No module load
-  or hardware test was performed.
-- **Phase 9.** Compared those results with the checked-out stable rules,
-  including the explicit device-ID provision. The decision is limited to
-  v7.3.6.
+**9.2 Stable rules**
+
+| # | Rule | Result |
+|---|------|--------|
+| 1 | Obviously correct and tested | PASS. Bounds arithmetic checked; in
+mainline since v7.4-rc1 with no follow-ups. |
+| 2 | Fixes a real bug | PASS. Unchecked device offset used for memory
+access. |
+| 3 | Important issue | PASS, medium-high severity. Memory corruption
+from a hostile USB device. |
+| 4 | Small and contained | PASS. +9 lines, one function. |
+| 5 | No new features or APIs | PASS. |
+| 6 | Applies to the local tree | PASS. `git apply --check` is clean. |
+
+**9.3 Exception category.** Record: none applies; it is judged as a
+plain bug fix.
+
+**9.4 Decision.** This closes a memory-safety hole (an out-of-bounds
+kernel write driven by device data) that has been in the code since
+2007. The fix is 9 lines, trivially correct, leaves valid traffic alone,
+and applies cleanly to 7.3.6. It is the same class as the author's
+rtl8723bs fixes, which stable already took. The maintainer dropping `Cc:
+stable` is a mild negative, but there is no recorded objection, and the
+dropped Fixes: tag was inaccurate.
+
+## Verification
+- [Phase 1] `git show 076e00b142a25`: tags as quoted above; no Fixes: or
+  Cc: stable in the applied commit.
+- [Phase 2] Read `rx.c` and `struct rxpd` (`host.h:328`): `pkt_ptr` is
+  `__le32`; `rxpackethdr` is 22 bytes; checked that the existing length
+  check rules out underflow.
+- [Phase 3] `git blame`: the buggy lines come from 876c9d3aeb989c and
+  ece56191932623 (2007).
+- [Phase 3] e45d8e534b675 (2009) is in HEAD but is newer than the buggy
+  code.
+- [Phase 3] `git log 076e00b142a25..origin/master -- rx.c`: no follow-
+  ups.
+- [Phase 3] `git merge-base --is-ancestor`: the commit is in v7.4-rc1
+  and not in HEAD.
+- [Phase 3] Checked the author's sibling commits: wilc1000, rsi and
+  cw1200-TX kept `Cc: stable`; libertas and cw1200 link_id lost it.
+- [Phase 4] `b4 dig -a`: only v1. The thread mbox has one message, which
+  carried `Fixes:` and `Cc: stable`. `b4 dig -w`: sent to linux-wireless
+  and libertas-dev.
+- [Phase 4] `lei` searches: no Johannes reply about the tags. The patch
+  reached mainline in "Networking for 7.4". The rtl8723bs sibling fixes
+  were posted for 5.10 through 7.3 stable.
+- [Phase 5] Grepped for callers: `if_usb.c:626`, `if_sdio.c:257`,
+  `if_spi.c:773`. Confirmed the USB path checks only the total length
+  (30 bytes minimum, buffer size maximum), not `pkt_ptr`.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check` of the upstream
+  patch: clean.
+- UNVERIFIED: Johannes's reason for removing `Cc: stable`; whether
+  anyone has hit this on real hardware; whether the out-of-bounds write
+  is practically exploitable.
 
 **YES**
 
- drivers/crypto/atmel-ecc.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/wireless/marvell/libertas/rx.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/crypto/atmel-ecc.c b/drivers/crypto/atmel-ecc.c
-index 075f38a67935c..0904bb47fd0a9 100644
---- a/drivers/crypto/atmel-ecc.c
-+++ b/drivers/crypto/atmel-ecc.c
-@@ -348,6 +348,7 @@ static void atmel_ecc_remove(struct i2c_client *client)
+diff --git a/drivers/net/wireless/marvell/libertas/rx.c b/drivers/net/wireless/marvell/libertas/rx.c
+index c34d30f7cbe03..a9d1320d90b15 100644
+--- a/drivers/net/wireless/marvell/libertas/rx.c
++++ b/drivers/net/wireless/marvell/libertas/rx.c
+@@ -89,6 +89,15 @@ int lbs_process_rxed_packet(struct lbs_private *priv, struct sk_buff *skb)
+ 		goto done;
+ 	}
  
- static const struct of_device_id atmel_ecc_dt_ids[] = {
- 	{ .compatible = "atmel,atecc508a", },
-+	{ .compatible = "atmel,atecc608a", },
- 	{ .compatible = "atmel,atecc608b", },
- 	{ }
- };
-@@ -355,6 +356,7 @@ MODULE_DEVICE_TABLE(of, atmel_ecc_dt_ids);
- 
- static const struct i2c_device_id atmel_ecc_id[] = {
- 	{ .name = "atecc508a" },
-+	{ .name = "atecc608a" },
- 	{ .name = "atecc608b" },
- 	{ }
- };
++	if (le32_to_cpu(p_rx_pd->pkt_ptr) >
++	    skb->len - sizeof(struct rxpackethdr)) {
++		lbs_deb_rx("rx err: pkt_ptr beyond packet\n");
++		dev->stats.rx_length_errors++;
++		ret = -EINVAL;
++		dev_kfree_skb(skb);
++		goto done;
++	}
++
+ 	lbs_deb_rx("rx data: skb->len - pkt_ptr = %d-%zd = %zd\n",
+ 		skb->len, (size_t)le32_to_cpu(p_rx_pd->pkt_ptr),
+ 		skb->len - (size_t)le32_to_cpu(p_rx_pd->pkt_ptr));
 -- 
 2.53.0
 
