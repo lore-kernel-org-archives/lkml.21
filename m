@@ -1,64 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873916;
-	b=QCoVAJ55lN+3VPd5+C+0zz3fGwNO4XqmuRodDTSt81u5GT9KUtB0+JHWvIsMjdpmDQNR
-	 xrm3I9O9WlOUUpluhN9AjDKr3y7Fud3HNFjHBdu5InE0MPggRavUzg//U2ryEiQpFQ81s
-	 ifCcJfusY72H016i2o/rWJm36orizlrnK1w5kRildxPaUUNsV6Qgf6wigvsnmxs3tjeJ8
-	 jJGrJBo/u/YxtCO8l1p93wobxQZHa6tPA1J1JyupYHb17vuowvCvQunkxV3vpxpIvER4x
-	 eRIq97puq7rdpro0yHuVUqfOfB/ywCdVTBk2y1L99fnrTzhG/kgLye9BzXldvATGYnw==
+	t=1797873922;
+	b=LjOHqr+u+E127BFq8AV9aoUlPEe7O6lLIHFgEGdboLBgq1iF7dczQqKlbhj7HrJqy2t1
+	 GB+7PWC9yQjYzeB0AucBkz6c9hdZKArKXtgh//Dbx1L+I45tIokEzc37+LtwzeaB7uC4/
+	 QzmU5AXJFfHRHlPRGSSGTIqZuFZeUeR1IDYYs9MoiTEk3pcgU63Z7XVQ/rSlvXYBS7gWG
+	 y4zGgTwkycu1gJ1zgb23tQSJNOZKpZdBHT4omTCHMBrjhzC0a5Z8RNK0Tc7+HHVDWVYXQ
+	 6cpCfIZUHCKwlna/0P9Qim2XyodlvQG/sNEVYkE8c8uyaQP1JgDDAZ39wBb+sAGx1RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873916;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873922;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=MDlcpsUvZE+BYw+zTMVk6G8htinD0MmlQI9fXtWXzZQ=;
-	b=hURwEMiAavawUmNiZSO1n++iESxIZA1G6Uu2zGx8nuHwT6G+Wh6dSqwrnJksvxfDmX43
-	 d8ok+DQEDpuQOJF1RQISYzVrr4Q0Q+a68OZbndDUOAI8tP/o6SCQRuqKR+HKP6fqz3KQT
-	 KQUEGR1si38ZvCjsXVJGeuLsXpFG9jVc0FAapdoHKb9ung6xUqerJ+vc1IV+FWkp4KPFI
-	 o/fpWCwlyjDKEwmqyXbHYtHm9kwZqwIV7ZFmHaIQ76sCWLxJX8tvdjqFFKboM2aLdcMAo
-	 kerUbFE6ZhoHjIUgDOvqdbp9INFGLbWN7bOKanCBvK8TnGwTwmAfgRnU/cOo4uMizTA==
+	bh=NuFCZ/xMe47HhdojvAArDwfBUuNgGbTtLD76+8gwjSE=;
+	b=EXM40FZ2x4G/OzGmQ/XTYRY9KS3fnKh3vnA9pruNXIXuY16bHDu/d6G4FiCME5aR5qI0
+	 ebWoilSAqqE2rWCF8Hxcwm0fFadJCkhouhOZpec5oYfukvyouVjbi8LeGf/6R4/gEHKiU
+	 51mN4HjkKygP3Y8Lxj4ZohkJa48epaF5316jIww6gsc5edArvU4K/Eshm4MLD1TIB3n22
+	 JVg0VllxMMLWHqkL0tL4wbsK8Ie3WyXBavoRNFdSqb7yhTt0ZpSEI/R9ftndEeU+yDABs
+	 dGJ5PfC0PknyCiVg5fj3THd+2eGMC/IQRIMAOXILHdWffvkkh8iqpU8XniOpwytJtYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ytf1esCI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKGBLjOs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 209286089022;
-	Mon, 21 Dec 2026 17:25:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A0FB60895CD;
+	Mon, 21 Dec 2026 17:25:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ytf1esCI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53ED91F000DE;
-	Mon, 21 Dec 2026 17:25:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKGBLjOs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A873C1F000E4;
+	Mon, 21 Dec 2026 17:25:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873916;
-	bh=MDlcpsUvZE+BYw+zTMVk6G8htinD0MmlQI9fXtWXzZQ=;
+	s=k20260515; t=1797873922;
+	bh=NuFCZ/xMe47HhdojvAArDwfBUuNgGbTtLD76+8gwjSE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ytf1esCInLUdPhcZLAJAUiWa2S9vEJ2GwXK2kKgbhu9+YfIGg2YgoOojI5pq5ap5Q
-	 Q0iU9UHVNHuJDvotMz04TWfzgg22ASJ2w1QMfUaKkxJBUzli3rT/wqb067FARMhU4b
-	 cueEOnau4vjiz9VzkdPJ7MkDRw/kTW1LE16QybTpO/yeUGKURAUG97Jd98FFmBZGAu
-	 EkcPuwSzm8Ao/xmUGEOyxHGDRJMFxtJMp8mt7s3N+u+n1+Ah4yUwqmQk2HXspqCglV
-	 Taj9PQNExmZiDrR4hVlA91G8o9quS3WbP9pksAup3TqP+2ueDgDJjIsB4Jd0ycLDqr
-	 e5OBHnG+5aXEA==
+	b=IKGBLjOsFKZqjAm3o1u6AMd20gxLKm1qRjKk9COJv7lBjCGFeesQ+JhiElDA43DjT
+	 RT1bdCTHwg8aCVhBpv6p0OZpE6bBnnTmzJ9KeTiH5yTWEqhKM5LMLxDZMbjeZvAUEB
+	 glsu9+Jc/IAQGVj7/VvoNguYl0GadDQNK8mRUD5cDKUHhM/lZHpVSANbpMRC/7hLR1
+	 WRb+fGiNPGTHt6X1maYrUTc3p1IZuRe+D1gNlfk/O12NGXRDXLGqic+ELwQVBcK/K1
+	 5SNDLJ1wmMsqFxAMZVlgxEFPaqbUfDbyZv3dgiW5Kj1k074/neb8EiWum+TKObTp1P
+	 sAtT1PxWOvOBA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Grzegorz Nitka <grzegorz.nitka@intel.com>,
-	Przemyslaw Korba <przemyslaw.korba@intel.com>,
-	Alexander Nowlin <alexander.nowlin@intel.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
+Cc: Yongzhao Chen <yongzhao.derek@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	jesse.brandeburg@intel.com,
+	f.fainelli@gmail.com,
+	olteanv@gmail.com,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	intel-wired-lan@lists.osuosl.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ice: monitor TSPLL lock from PTP periodic worker
-Date: Mon, 21 Dec 2026 11:55:02 -0500
-Message-ID: <20261221171316.1184659-387-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: dsa: qca8k: fail mgmt Ethernet MDIO access on busy wait errors
+Date: Mon, 21 Dec 2026 11:55:05 -0500
+Message-ID: <20261221171316.1184659-390-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,660 +75,351 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Grzegorz Nitka <grzegorz.nitka@intel.com>
+From: Yongzhao Chen <yongzhao.derek@gmail.com>
 
-[ Upstream commit e72d09173c1219272c70895eb5181f416f9113d7 ]
+[ Upstream commit fe0811dd1a33f4b50d7107220334a1eb783bbe6b ]
 
-On E825 devices that own the source timer, the TSPLL can lose lock when
-the TCXO or TIME_REF signal is disrupted. Recovery requires re-enabling
-the TSPLL via CGU register writes; without it, the PHC keeps running on
-a degraded reference indefinitely.
+qca8k_phy_eth_command() polls MASTER_CTRL over management Ethernet until
+BUSY clears, but only bails out when the poll timed out and the last
+poll request also failed. If every request succeeds while BUSY stays
+set, the -ETIMEDOUT is dropped. A read then returns MASTER_CTRL data
+from a transaction that has not completed, and
+qca8k_internal_mdio_read() does not fall back to the MDIO bus.
 
-The DPLL periodic worker (ice_dpll_periodic_work()) would be a natural
-home for this monitoring, but placing it there has two problems:
+A failed poll request does not stop the loop either.
+qca8k_phy_eth_busy_wait() leaves the value unchanged on failure, so the
+BUSY test then uses the previous value, or an uninitialized one if the
+first request fails.
 
-  1. ice_dpll_init_e825() sets ICE_FLAG_DPLL only after all initialization
-     steps succeed. If any earlier step fails, the driver would run
-     without any TSPLL recovery mechanism.
+Stop polling when a request fails and return the poll error or timeout.
+The poll-error path also leaked read_skb, which is only consumed when the
+read request is sent; free it on this path.
 
-  2. When CONFIG_DPLL=n, the DPLL worker is compiled out and TSPLL
-     recovery would be silently absent.
+The Sashiko review of v1 identified the dropped timeout. A userspace
+model of the driver's functions reproduces it and the poll-error path
+with scripted BUSY responses and failed poll requests; these cases pass
+after this change.
 
-Add the monitor to ice_ptp_periodic_work() instead, which always runs on
-E825 owner PFs regardless of DPLL init state or config. Introduce two
-small helpers, ice_tspll_lost_lock_e825c() and ice_tspll_restart_e825c(),
-which encapsulate the CGU register reads/writes required to observe and
-recover the TSPLL.
+The polling loop comes from commit 2cd548566384 ("net: dsa: qca8k: add
+support for phy read/write with mgmt Ethernet").
 
-Cache the observed lock state in pf->ptp.tspll_locked using
-WRITE_ONCE()/READ_ONCE() so a follow-up change can consume it from the
-DPLL periodic worker (for user-space notification via
-dpll_device_change_ntf()) and drop the redundant poll+recovery from
-that path. Precise synchronization is not required: both workers converge
-on the same value within one poll period.
-
-Reviewed-by: Przemyslaw Korba <przemyslaw.korba@intel.com>
-Signed-off-by: Grzegorz Nitka <grzegorz.nitka@intel.com>
-Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
-Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Signed-off-by: Yongzhao Chen <yongzhao.derek@gmail.com>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Link: https://patch.msgid.link/20261003172405.342-4-yongzhao.derek@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The E825 TimeSync PLL recovery in this commit belongs in 7.3.6. The
-hardware support is already here, nothing in the driver re-locks the PLL
-after a reference-clock glitch, and the change is a self-contained
-workaround.
+Backport `fe0811dd1a33f` to the checked-out **Linux v7.3.6** tree. Its
+QCA8K driver can return a PHY register value after the transaction timed
+out, suppressing the existing MDIO fallback. A separate error exit leaks
+the preallocated read packet. The patch fixes both defects, applies
+without edits, and builds for arm64 with `W=1`. The affected path has
+reported model-test coverage. Hardware failure frequency remains
+unverified.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [ice] [monitor/add] Poll the E825 TimeSync PLL
-from the PTP periodic worker and re-enable it when lock is lost.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `net: dsa: qca8k`. Action `fail`. The intent
+is to fail a management-Ethernet PHY access when polling fails or the
+switch stays busy. |
+| 1.2 Tags | `Signed-off-by: Yongzhao Chen <yongzhao.derek@gmail.com>` ·
+`Reviewed-by: Andrew Lunn <andrew@lunn.ch>` · `Link:` to the [v3 submiss
+ion](https://patch.msgid.link/20261003172405.342-4-
+yongzhao.derek@gmail.com) · `Signed-off-by: Jakub Kicinski
+<kuba@kernel.org>`. These are the complete committed trailers. |
+| 1.3 Body | The author identifies three defects. A successful poll
+request can report BUSY until the deadline, a failed request leaves its
+output untouched, and the poll-error exit loses `read_skb`. The message
+reports userspace model tests and identifies the introducing commit. It
+gives no affected release number, crash trace, or field report. |
+| 1.4 Hidden fix | The subject describes error propagation. The
+additional memory-leak fix is explicit in the body and independently
+visible in the packet ownership paths. |
 
-**Step 1.2:** Record: Reviewed-by: Przemyslaw Korba
-<przemyslaw.korba@intel.com>. Tested-by: Alexander Nowlin
-<alexander.nowlin@intel.com>. Signed-off-by: Grzegorz Nitka, then Tony
-Nguyen (Intel wired LAN maintainer). No Fixes:, no Reported-by:, no Cc:
-stable, no Link:. Absence of those tags is expected for this review and
-is not treated as a negative signal.
+### Phase 2 — Diff analysis
 
-**Step 1.3:** Record: On an E825 PF that owns the source timer, a
-disrupted TCXO or TIME_REF drops TSPLL lock. The PLL does not reacquire
-by itself; the driver must toggle the CGU enable bit. Until that
-happens, the PTP hardware clock keeps running from a degraded reference.
-The author rejects the DPLL worker as the place to do this, because
-`ice_dpll_init_e825()` sets `ICE_FLAG_DPLL` only after every init step
-succeeds, and because `CONFIG_DPLL=n` compiles that worker out. The new
-`pf->ptp.tspll_locked` cache is for a later DPLL notification patch. No
-kernel version range is named.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `qca8k_phy_eth_command()`, one file, **5
+insertions and 2 deletions**. [Local driver](/home/sasha/linux-
+cve/drivers/net/dsa/qca/qca8k-8xxx.c:725) |
+| 2.2 Before and after | Previously, successful polls that kept
+returning BUSY produced `ret = -ETIMEDOUT` and `ret1 = 0`. The `ret < 0
+&& ret1 < 0` check fell through. On a read, the subsequent register
+fetch could overwrite the timeout and return its low 16 bits. The patch
+preserves the timeout. A negative helper result now stops the poll
+immediately and becomes the returned error. |
+| 2.3 Mechanism | `qca8k_phy_eth_busy_wait()` writes `*val` only on
+success. The new short-circuit condition checks `ret1 < 0` before
+inspecting `val`, covering both an uninitialized first sample and a
+stale later sample. The helper transmits an `skb_copy()` of `read_skb`.
+The original still belongs to the caller on poll failure, so the new
+`kfree_skb()` balances its allocation. [Poll helper](/home/sasha/linux-
+cve/drivers/net/dsa/qca/qca8k-8xxx.c:587) |
+| 2.4 Quality and risk | A successful poll with BUSY clear takes the
+existing completion path. Both failure cases go through the existing
+controller-clear and mutex-release path. The new free occurs before the
+original packet can be transmitted. Regression risk is low. [Cleanup
+path](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:735) |
 
-**Step 1.4:** Record: This is a hardware-recovery fix, not a disguised
-cleanup. The cached lock flag is scaffolding for the follow-up DPLL
-export; the poll-and-restart path is complete without that follow-up.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | All nine lines around the original poll and error check
+trace to `2cd548566384`, in the former `drivers/net/dsa/qca8k.c`.
+Ancestry checks place its first mainline release in **v5.18**. It is an
+ancestor of local `HEAD`. |
+| 3.2 Origin | There is no `Fixes:` trailer. I followed the SHA in the
+body. Its diff introduced management-Ethernet PHY access with this exact
+poll condition and error exit. Later locking fixes `526c8ee04bdb` and
+`078e0d596f7b` left those lines intact. |
+| 3.3 Related history | This was patch 3 of 3. `d11306ac2689` addresses
+lower-level MDIO error propagation. `2fc23f832e30` addresses controller
+cleanup after failed page selection. Their diffs touch different
+functions. |
+| 3.4 Author and reviewers | The author search found Yongzhao Chen’s
+three related QCA driver commits. `MAINTAINERS` lists Christian Marangi
+for QCA8K and reviewer Andrew Lunn for DSA and the Ethernet PHY library.
+[QCA8K entry](/home/sasha/linux-cve/MAINTAINERS:22337) · [DSA
+entry](/home/sasha/linux-cve/MAINTAINERS:18962) |
+| 3.5 Prerequisites | Neither sibling commit is an ancestor of local
+`HEAD`. The candidate uses the existing poll macro, packet, cleanup
+label, and fallback. Applying and building it alone verified that
+neither sibling is a prerequisite. |
 
-**Step 2.1:** Record: `ice_ptp.c` +70, `ice_ptp.h` +11, `ice_tspll.c`
-+86/−1, `ice_tspll.h` +4. 170 insertions, 1 deletion, four files, one
-driver. Functions added: `ice_ptp_tspll_monitor()`,
-`ice_tspll_lost_lock_e825c()`, `ice_tspll_restart_e825c()`,
-`ice_tspll_get_clk_src()`. `ice_tspll_clk_src_str()` goes from static to
-global. Call sites added in `ice_ptp_periodic_work()`,
-`ice_ptp_rebuild_owner()`, and `ice_ptp_init()`. Scope: single-driver
-surgical addition.
+### Phase 4 — Mailing-list investigation
 
-**Step 2.2:** Record:
-- Before, `ice_ptp_periodic_work()` only refreshed the cached PHC time
-  and poked a stuck Tx timestamp interrupt. After, an E825 owner PF also
-  reads `ICE_CGU_RO_LOCK` and, if `ICE_CGU_RO_LOCK_TRUE_LOCK` is clear,
-  clears `ICE_CGU_R23_R24_TSPLL_ENABLE`, sleeps 1–2 ms, and sets the
-  enable bit again.
-- Rebuild after a successful `ice_tspll_init()` marks the PLL locked and
-  zeroes the retry counter.
-- Init sets `tspll_locked = true` before hardware init.
-  `tspll_lock_retries` is not cleared there.
-- Normal path when the PLL is locked: one sideband CGU read every 500
-  ms. Error path: rate-limited AQ errors, no restart. Recovery path: the
-  enable toggle, only while the lock bit is clear.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID to
+**v3 3/3**. The fix first appeared in v2 following Sashiko’s review of
+v1. The added and removed code is identical in v2 and v3. On v2 patch 1,
+Andrew Lunn asked whether anyone had reported actual MDIO errors and
+requested `net-next` if none were known. Chen confirmed he knew of none.
+Lunn subsequently reviewed v3 patch 3. This is a reason to temper the
+urgency estimate. [Review request](https://lore.kernel.org/netdev/128751
+33-1659-4507-a007-c3cfa425ec76@lunn.ch/) · [Author’s reply](https://lore
+.kernel.org/netdev/20260930212323.1031-1-yongzhao.derek@gmail.com/) ·
+[Patch 3 review](https://lore.kernel.org/netdev/acbcea38-30e5-4aba-908a-
+7ff986bc4da0@lunn.ch/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that Christian Marangi, Andrew
+Lunn, Vladimir Oltean, Jakub Kicinski, other networking maintainers,
+`netdev`, and `linux-kernel` received the patch. Lunn supplied the
+committed review. |
+| 4.3 Report and testing | Sashiko identified the dropped timeout by
+code review. The author reports seven remaining failing model cases
+after patch 2 and zero after patch 3. The reported router connectivity
+test used PHYs on the SoC MDIO bus and lacked CPU port 0, so it did not
+exercise the affected path. No affected-user count was established.
+[Original finding](https://lore.kernel.org/netdev/179054715863.3145.1017
+9961093285192493@kernel.org/) · [Test report](https://lore.kernel.org/ne
+tdev/20261003172405.342-1-yongzhao.derek@gmail.com/) |
+| 4.4 Series | The v3 cover letter and all three diffs confirm the split
+described in Phase 3. Patch 3 independently restores the Ethernet-to-
+MDIO fallback decision. [Series cover letter](https://lore.kernel.org/ne
+tdev/20261003172405.342-1-yongzhao.derek@gmail.com/) |
+| 4.5 Stable discussion | Stable-archive searches by subject phrase and
+SHA found no candidate-specific discussion. Searching the helper name
+found an older `skb_copy()` allocation check. The retrieved reviews
+contained no explicit stable nomination or patch-3 NAK. |
 
-**Step 2.3:** Record: Hardware workaround / logic fix. E825 TSPLL lock
-loss is not recovered anywhere in the current driver. The restart
-sequence is the same enable toggle already used inside
-`ice_tspll_cfg_e825c()` (`ICE_CGU_R23`, bit 24, with
-`usleep_range(USEC_PER_MSEC, 2 * USEC_PER_MSEC)`). `WRITE_ONCE` on the
-bool is for a later reader; nothing in this commit reads it.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.4:** Record: The register sequence matches existing init code,
-and the monitor bails out unless `mac_type == ICE_MAC_GENERIC_3K_E825`
-and `ice_pf_src_tmr_owned()`. Healthy systems only gain one CGU read per
-poll. While the lock bit stays clear, every poll disables the PLL for
-1–2 ms. `ice_ptp_update_cached_phctime()` returns `-EAGAIN` when
-`ICE_CFG_BUSY` is set, and the worker then requeues in 10 ms, so a lost
-lock overlapping ring/link reconfiguration restarts the PLL about 100
-times a second. That window is already a broken clock. A reference that
-flaps locked/unlocked also emits an unrate-limited `dev_warn` plus
-`dev_info` per transition. No new userspace API, no lock taken, no
-cross-subsystem change.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `qca8k_phy_eth_command()` is the sole modified
+function. |
+| 5.2 Callers | Its two direct callers are `qca8k_internal_mdio_read()`
+and `qca8k_internal_mdio_write()`. The driver registers them as internal
+MII bus callbacks, directly or through legacy port-mapping wrappers.
+These operations take mutexes and wait for completions in sleepable
+context. [Callbacks and registration](/home/sasha/linux-
+cve/drivers/net/dsa/qca/qca8k-8xxx.c:898) |
+| 5.3 Callees | The key operations are `read_poll_timeout()`,
+`qca8k_phy_eth_busy_wait()`, `skb_copy()`, `dev_queue_xmit()`, and
+`wait_for_completion_timeout()`. The poll macro returns zero when its
+condition becomes true, including when a helper error satisfies the new
+condition. This is why assigning `ret = ret1` is necessary. [Poll
+implementation](/home/sasha/linux-cve/include/linux/iopoll.h:34) |
+| 5.4 Reachability | QCA8337 link-status processing calls
+`genphy_read_status()`, which reads PHY registers through the registered
+bus. A second verified path is a DSA port’s `SIOCGMIIREG` request
+through phylink and `mdiobus_read()`. That ioctl requires
+`CAP_NET_ADMIN` in the network namespace. [QCA8337 status
+reader](/home/sasha/linux-cve/drivers/net/phy/qcom/qca83xx.c:95) ·
+[Phylink ioctl](/home/sasha/linux-cve/drivers/net/phy/phylink.c:3541) ·
+[Permission check](/home/sasha/linux-cve/net/core/dev_ioctl.c:756) |
+| 5.5 Similar pattern | The local direct-MDIO sibling
+`qca8k_mdio_busy_wait()` also checks BUSY separately from the accessor
+result. Its accessor clears the output on error. Series patch 1
+addresses that distinct defect. If the fallback read itself fails, this
+checkout’s wrapper can still return `0xffff`. Patch 3 repairs the
+decision to attempt fallback. [Sibling poll](/home/sasha/linux-
+cve/drivers/net/dsa/qca/qca8k-8xxx.c:794) · [Local
+fallback](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:912) |
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1:** Record: `ice_ptp_periodic_work()` dates to 77a781155a65
-(Jacob Keller, 2021). E825 TSPLL programming, including the `TRUE_LOCK`
-check that returns `-EBUSY` at init and the sticky-bit clear so the lock
-bit shows the current state, comes from Karol Kolacinski’s May/June 2025
-series (`be7f0c1f47c75` moved TSPLL into `ice_tspll.c`; `df3f3c5645be`
-added the 1 ms lock wait). That code is in this tree. There has never
-been a runtime re-lock.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile agrees. The original condition and leak are
+present at lines 725–733. [Local source](/home/sasha/linux-
+cve/drivers/net/dsa/qca/qca8k-8xxx.c:725) |
+| 6.2 Application | `git apply --check --index --verbose` succeeded with
+a five-line offset. I applied only this candidate to a temporary copy of
+`HEAD` and built both `qca8k-8xxx.o` and the composite `qca8k.o` for
+arm64 with `W=1`. Both succeeded. |
+| 6.3 Other fixes | Local commit `87355b7c3da9` makes the poll helper
+return `-ENOMEM` when `skb_copy()` fails. The caller still mishandles
+that result. Local history and direct inspection found no equivalent
+repair. |
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable. The gap has existed
-since E825 TSPLL init landed.
+### Phase 7 — Subsystem context
 
-**Step 3.3:** Record: Recent `ice_ptp.c` history in this tree is other
-PTP fixes (SRCU port refs, Tx timestamp `in_use`, E822 calibration).
-Recent `ice_tspll.c` history is the 2025 TSPLL split and E825 register
-fixes. This commit is patch 1 of 3 on net-next (`e72d09173c12`, parent
-`ab217fbb9b21`). Patches 2 and 3 (`41dfc378867f`, `97bd063c08a2`) add a
-TSPLL DPLL device, a TIME_REF pin, and a per-interface clock id. Those
-are new userspace DPLL behavior and are not required for the restart.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL**, specific to the Qualcomm Atheros
+QCA8K DSA switch driver. It affects PHY management on qualifying switch
+configurations. |
+| 7.2 Activity | The last 20 local QCA directory commits include LED,
+fixed-link, and phylink work. The driver is maintained, while blame
+dates this particular error check to 2022. |
 
-**Step 3.4:** Record: Grzegorz Nitka already has E825 PTP/DPLL commits
-in this tree, including `e075d7768386` (E825 TX ref clock) and
-`5db36ee62849` (TXC DPLL device). He is a regular Intel ice PTP author,
-not an outside drive-by.
+### Phase 8 — Impact and risk
 
-**Step 3.5:** Record: Standalone for the recovery. It uses
-`ice_read_cgu_reg()`, `ice_write_cgu_reg()`, `ICE_CGU_RO_LOCK`,
-`ICE_CGU_R23`, `ICE_CGU_R23_R24_TSPLL_ENABLE`,
-`ICE_CGU_R23_R24_TIME_REF_SEL`, `enum ice_clk_src`, and
-`ice_pf_src_tmr_owned()`, all present. The v2/v3 mailing-list change
-that takes `pf->dplls.lock` around the monitor is for the new DPLL set
-callback in patch 2. This tree has no runtime writer of CGU R23 except
-`ice_tspll_cfg_e825c()` during init/rebuild, and
-`ice_ptp_prepare_for_reset()` cancels the PTP work before rebuild. Patch
-1 does not need that mutex.
+| Step | Record: |
+|---|---|
+| 8.1 Population | The affected configuration requires
+`CONFIG_NET_DSA_QCA8K`, internal PHY access, and an operational
+management-Ethernet conduit on CPU port 0. The in-tree RB3011 device
+tree provides a concrete QCA8337 topology with CPU port 0 and internal
+user ports. [Conduit selection](/home/sasha/linux-
+cve/drivers/net/dsa/qca/qca8k-8xxx.c:1763) · [RB3011 device
+tree](/home/sasha/linux-cve/arch/arm/boot/dts/qcom/qcom-
+ipq8064-rb3011.dts:66) |
+| 8.2 Trigger | The initial command must be acknowledged. The failure
+then requires either BUSY to persist through the deadline or an
+individual poll request to fail. Kernel link management can reach the
+path during ordinary operation. The verified userspace register ioctl is
+privileged. Field frequency and deliberate unprivileged triggering are
+unverified. |
+| 8.3 Severity | **MEDIUM.** The driver can present unconfirmed data as
+a successful PHY read, including to link-status processing. The old
+combined-error exit also loses one allocated skb each time it is taken.
+The evidence establishes a correctness and resource-ownership defect. It
+does not establish a crash, outage, or security impact. |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The
+affected population is narrow, but the failure silently defeats an
+existing recovery mechanism. The fix restores that mechanism and
+releases the retained packet with seven changed lines. |
 
-`e72d09173c12` is not an ancestor of HEAD. `ice_tspll.c`, `ice_tspll.h`,
-and `ice_common.h` are identical between HEAD and the parent.
-`ice_ptp_periodic_work()`, `ice_ptp_rebuild_owner()`, and the `struct
-ice_ptp` tail match. The only apply snag is the top of `ice_ptp.c`: this
-tree has extra `#include <linux/rculist.h>`, `srcu.h`, and `wait_bit.h`.
+### Phase 9 — Synthesis
 
-## Phase 4: Mailing list
+**9.1 Record:** The evidence for backporting is the verified local
+defect, a normal PHY-status consumer, the packet ownership error,
+reported model coverage, maintainer review, and a clean standalone
+application and build. The counterweight is the absence of a known field
+report and direct hardware testing of this path. The direct-MDIO
+fallback also has its own error-handling limitations. None prevents this
+patch from correcting the Ethernet path.
 
-**Step 4.1:** Record: `b4 dig -c e72d09173c12` matched https://patch.msg
-id.link/20260803113507.1858083-2-grzegorz.nitka@intel.com (`[PATCH v3
-iwl-next 1/3]`). Cover letter: https://patchew.org/linux/20260803113507.
-1858083-1-grzegorz.nitka@intel.com/ (“ice: expose TSPLL state on E825
-through dpll subsystem”). Revisions: v1 around 2026-07-28, v2 around
-2026-07-31, v3 on 2026-08-03, then a net-next resend applied 2026-09-15
-as `e72d09173c12`. v2/v3 fixed a TOCTOU between the new DPLL set
-callback and the monitor by serializing them; that serialization lives
-with the feature patches, not in this diff. No human NAK. A netdev bot
-review (https://lists.openwall.net/netdev/2026/09/11/200) scored 0
-critical / 0 high / 2 medium / 3 low: the “redundant DPLL recovery”
-wording is wrong (there is no such path today), the 120-retry log
-interval collapses when the worker requeues at 10 ms, and a flapping
-reference can log every poll. Tony Nguyen still applied it.
+**9.2 Record:** Assessment against the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10).
 
-**Step 4.2:** Record: Recipients included Tony Nguyen, netdev, Arkadiusz
-Kubalewski, Przemyslaw Korba, Richard Cochran (PTP maintainer), and
-Alexander Nowlin. Korba reviewed; Nowlin tested; Nguyen merged.
+| Criterion | Result | Basis |
+|---|---|---|
+| Obviously correct and tested | PASS | Poll semantics and packet
+ownership checked, model tests reported, local arm64 build passed. |
+| Fixes a real user-reachable bug | PASS | A timed-out PHY read can
+return apparent success to an actual register consumer. |
+| Important issue | PASS | Silent incorrect PHY data, suppressed
+recovery, and a repeatable error-path resource leak meet the rules’
+correctness threshold. Severity is medium. |
+| Small and contained | PASS | One function, one file, +5/−2. |
+| No new feature or API | PASS | Only the existing poll decision and
+error cleanup change. |
+| Applies to this checkout | PASS | Clean application and successful
+build against `v7.3.6`. |
 
-**Step 4.3:** Record: No bugzilla, syzbot, or user stack trace. The
-failure mode is described by the author and was tested by Intel. How
-many deployments have hit it is unverified.
+**9.3 Record:** No exception category is needed. This is a driver bug
+fix.
 
-**Step 4.4:** Record: Series of three. Patch 2 registers a TSPLL DPLL
-device and a `time_ref` pin and consumes
-`READ_ONCE(pf->ptp.tspll_locked)`. Patch 3 changes E825 generic DPLL
-`clock_id` generation. Neither is needed for the CGU restart.
-Backporting them would add a userspace DPLL interface.
+**9.4 Record:** The verified read and ownership defects justify
+backporting this commit independently to the checked-out tree.
 
-**Step 4.5:** Record: No stable-list discussion found. The series went
-to iwl-next and then net-next, which is consistent with the DPLL export
-being a feature. That submission path is not, by itself, a reason to
-drop the recovery hunk.
+### Verification
 
-## Phase 5: Code semantic analysis
-
-**Step 5.1:** Record: `ice_ptp_tspll_monitor`, `ice_ptp_periodic_work`,
-`ice_ptp_rebuild_owner`, `ice_ptp_init`, `ice_tspll_lost_lock_e825c`,
-`ice_tspll_restart_e825c`, `ice_tspll_get_clk_src`,
-`ice_tspll_clk_src_str`.
-
-**Step 5.2:** Record: `ice_ptp_periodic_work` is the kthread delayed
-work registered from PTP init (`kthread_init_delayed_work` at
-`ice_ptp.c:3306`) and queued by `ice_ptp_queue_work()` once
-`ICE_FLAG_PTP_SUPPORTED` and `ICE_PTP_READY` are set. It is process
-context, so `usleep_range` and sideband AQ are allowed. Not an interrupt
-handler.
-
-**Step 5.3:** Record: The monitor calls `ice_tspll_lost_lock_e825c` →
-`ice_read_cgu_reg(ICE_CGU_RO_LOCK)`, and on loss
-`ice_tspll_restart_e825c` → read/modify/write `ICE_CGU_R23` plus a 1–2
-ms sleep. On reacquire it may call `ice_tspll_get_clk_src` and
-`ice_tspll_clk_src_str`. CGU access goes through `ice_sbq_rw_reg`.
-
-**Step 5.4:** Record: Reachable on every E825 owner PF with PTP up,
-twice a second. Not reachable on E810, on non-owner PFs, or when PTP
-never reaches `ICE_PTP_READY`. An unprivileged user cannot aim this at
-an arbitrary machine; it runs whenever that NIC’s reference is
-disrupted.
-
-**Step 5.5:** Record: `ice_dpll_periodic_work()` only polls EEC/PPS over
-admin queue. In this tree `ice_dpll_init_e825()` never starts that
-worker at all (it returns after setting `ICE_FLAG_DPLL`). Grep shows
-`ICE_CGU_RO_LOCK_TRUE_LOCK` checked only inside `ice_tspll_cfg_e825c()`
-during programming. No sibling recovery exists.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: Tree is v7.3.6 (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`, `git describe` → `v7.3.6`). `ice_ptp_periodic_work()`,
-`ice_tspll_cfg_e825c()`, the CGU register macros, and
-`ICE_MAC_GENERIC_3K_E825` are present. `ice_ptp_tspll_monitor`,
-`tspll_locked`, and the new helpers are absent. `git merge-base --is-
-ancestor e72d09173c12 HEAD` is false. The bug is in this tree.
-
-**Step 6.2:** Record: Minor context conflict. The functional hunks
-match. The first hunk of `ice_ptp.c` does not, because this tree added
-three includes above `#include "ice.h"`. `ice_ptp.h`’s `struct ice_ptp`
-tail matches; the HEAD-only differences are `struct ice_ptp_port`
-refcounting and a `disabled` vs `calibrating` bit in the Tx tracker,
-which this patch does not touch.
-
-**Step 6.3:** Record: No earlier TSPLL runtime monitor in this tree.
-`git log --grep` was not needed beyond the file histories already
-inspected; symbol grep found no `tspll_locked` / `lost_lock` /
-`restart_e825c`.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: `drivers/net/ethernet/intel/ice/` — Intel E800
-Ethernet. Criticality: IMPORTANT for users of that NIC’s PTP clock,
-peripheral for everyone else.
-
-**Step 7.2:** Record: Active. E825 TSPLL and TX-clock work landed in
-2025 and is already in 7.3.y; further PTP fixes are in this stable tree.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific and config-specific. E825 PFs that
-own the source timer and have PTP initialized. Other MAC types return
-immediately.
-
-**Step 8.2:** Record: The failure needs a real TCXO or TIME_REF
-disruption. After the signal returns, the PLL stays unlocked until
-reprogram or the new restart. Not a userspace-triggerable security bug.
-The healthy poll is unconditional on those PFs.
-
-**Step 8.3:** Record: Wrong PTP time for as long as the reference stays
-unrestored. Severity HIGH for timing users (timestamps and PHC stay
-wrong with no kernel oops). Not a panic, deadlock, memory-safety bug, or
-filesystem corruption.
-
-**Step 8.4:** Record: Benefit is high for E825 PTP: this is the only
-recovery, and it is the same register toggle the init path already
-trusts. Risk is low on the locked path (one extra sideband read per 500
-ms) and medium only while already unlocked (1–2 ms disable per poll,
-faster if `ICE_CFG_BUSY` forces the 10 ms requeue; log spam if the
-reference flaps). No API or structure layout exposed to userspace.
-Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real hardware failure with a permanent PHC
-degradation; workaround uses registers and a sequence already in this
-tree; tested and reviewed inside Intel and applied by the driver
-maintainer; limited to E825 owner PFs; does not depend on the DPLL
-feature patches; applies here with a one-hunk include fix.
-
-Against: 170 lines, over the written 100-line stable guideline; part of
-a net-next feature series; no external bug report; bot review noted log
-flooding and a faster restart cadence while `ICE_CFG_BUSY` is held;
-`tspll_lock_retries` is not cleared in `ice_ptp_init()`, so a devlink
-reload can print a stale “lock acquired after N retries”.
-
-Unresolved: how often production E825 boards actually lose TSPLL lock.
-That does not change the mechanism, which is visible in
-`ice_tspll_cfg_e825c()`: if the lock bit is clear, init already treats
-the PLL as failed, and nothing later retries.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Same CGU enable toggle as init;
-   Tested-by Intel. The 10 ms restart storm and log spam are quality
-   issues on an already-unlocked PLL, not a mis-aimed register write.
-2. Fixes a real bug that affects users? PASS. After a reference glitch
-   the PHC never re-locks.
-3. Important? PASS as a hardware workaround. Severity HIGH (silently
-   wrong time), not a crash or security bug.
-4. Small and contained? FAIL against `Documentation/process/stable-
-   kernel-rules.rst` (“cannot be bigger than 100 lines, with context”):
-   170 insertions. PASS as one driver and one purpose, with no refactor.
-5. No new features or APIs? PASS for this commit. The DPLL device,
-   TIME_REF pin, and clock_id change are the other two patches and
-   should stay out.
-6. Applies to this tree? PASS with a trivial include-context fix.
-   Prerequisites are present.
-
-**Step 9.3:** Record: Hardware workaround for the E825 TSPLL, which does
-not reacquire lock after TCXO/TIME_REF loss unless software toggles
-`ICE_CGU_R23_R24_TSPLL_ENABLE`. Not a device-id, DT, build, or
-documentation patch.
-
-**Step 9.4:** Backport this commit to 7.3.6. Do not pull the two follow-
-ups; they add a DPLL userspace interface. The strict line-count rule is
-the main objection, and it loses to a permanent PTP clock failure that
-this tree cannot recover from any other way.
-
-Verification:
-- [Phase 1] `git show -s e72d09173c12`: subject and body match the
-  candidate; tags are Reviewed-by Korba, Tested-by Nowlin, SOB Nitka and
-  Tony Nguyen; no Fixes or Cc: stable.
-- [Phase 2] `git show --stat e72d09173c12`: 4 files, +170/−1. Diff adds
-  `ice_ptp_tspll_monitor` and the three CGU helpers; restart is read
-  R23, clear bit 24, `usleep_range(1000, 2000)`, set bit 24.
-- [Phase 2] Local `ice_tspll_cfg_e825c()` (around lines 364–462) already
-  does that enable toggle and checks `ICE_CGU_RO_LOCK_TRUE_LOCK`.
-- [Phase 2] `ice_ptp_update_cached_phctime()` returns `-EAGAIN` on
-  `ICE_CFG_BUSY` (line 974); the worker requeues in 10 ms vs 500 ms
-  (lines 2932–2934). The bot’s cadence note applies to this tree.
-- [Phase 3] `git blame` on `ice_ptp_periodic_work` → 77a781155a65
-  (2021); on `ice_tspll_clk_src_str` and the E825 lock check →
-  Kolacinski 2025 commits present in HEAD. `git log --oneline --
-  drivers/net/ethernet/intel/ice/ice_tspll.c` shows no runtime monitor.
-- [Phase 3] `git merge-base --is-ancestor e72d09173c12 HEAD` → exit 1
-  (not in this tree). Parent `ab217fbb9b21` also not an ancestor.
-- [Phase 3] `git diff --stat HEAD ab217fbb9b21 -- ice_tspll.c
-  ice_tspll.h ice_common.h` is empty. `ice_ptp.c` differs by unrelated
-  SRCU/refcount context; periodic work, rebuild owner, and `struct
-  ice_ptp` tail are not in that diff.
-- [Phase 3] `git log --author='Grzegorz Nitka' --
-  drivers/net/ethernet/intel/ice/` shows prior E825 PTP/DPLL commits in
-  this tree.
-- [Phase 4] `b4 dig -c e72d09173c12` → https://patch.msgid.link/20260803
-  113507.1858083-2-grzegorz.nitka@intel.com
-- [Phase 4] Cover and net-next apply notice: series is 1/3 monitor, 2/3
-  DPLL device (`41dfc378867f`), 3/3 clock_id (`97bd063c08a2`), applied
-  to net-next 2026-09-15.
-- [Phase 4] Bot review fetched from
-  https://lists.openwall.net/netdev/2026/09/11/200 (medium: log rate and
-  10 ms restart; low: changelog wording). No stable nomination found.
-- [Phase 5] Grep: `ice_write_cgu_reg` of R23 only in
-  `ice_tspll_cfg_e825c`. `ice_dpll_init_e825()` does not call
-  `ice_dpll_init_worker()`.
-- [Phase 5] `ice_pf_src_tmr_owned()` is `src_tmr_owned &&
-  ice_is_primary()` (`ice.h`).
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Symbols
-  `ice_tspll_lost_lock_e825c` and `tspll_locked` are absent;
-  `ICE_CGU_RO_LOCK` and `ice_ptp_periodic_work` are present.
-- [Phase 8] Failure mode is a PHC left on a degraded reference, from the
-  commit message and from the init path returning `-EBUSY` when the lock
-  bit is clear with no later retry. No syzbot report exists.
-- UNVERIFIED: No field report counting how many E825 systems have hit a
-  stuck TSPLL. Not required to establish the missing recovery path.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the candidate by exact subject in path-limited Git
+history. Read its full message and checked all committed trailers
+against the supplied text. |
+| 2 | Used `git show --numstat` and inspected the full hunk, local
+helper, poll macro, completion, transmit, and cleanup paths. Confirmed
++5/−2, the lost timeout, output validity, and skb ownership. |
+| 3 | Ran line-limited `git blame`, inspected `2cd548566384` and both
+sibling diffs, searched path-limited file and author histories, and
+checked `MAINTAINERS`. `git merge-base --is-ancestor` confirmed the
+origin is absent from v5.17 and present in v5.18-rc1, v5.18, and local
+`HEAD`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the archived v1
+finding, v2 review and author reply, and v3 thread. Compared v2/v3 code
+and searched the stable archive. The web viewer could not open the links
+and an initial archive query returned HTTP 403. Direct lore retrieval
+and `b4` supplied the messages and search results. |
+| 5 | Semcode was unavailable. Traced callers, callbacks, phylink,
+phylib, ioctl permissions, packet consumption, and the sibling poll
+using local source searches and function bodies. |
+| 6 | Checked `git describe`, the Makefile, local file history,
+ancestry, and `git apply --check`. Built the patched arm64 objects with
+QCA8K enabled. Initial scratch-build attempts lacked support files in
+the temporary source export. Supplying those files resolved the errors.
+The checkout’s driver file remained clean. |
+| 7 | Read the QCA8K and DSA maintainer entries, Kconfig, and the last
+20 local QCA directory commits. |
+| 8 | Checked CPU-port gating, internal-bus selection, the RB3011
+topology, QCA8337 link-status reads, and the local fallback return
+contract. These support the population and medium-severity assessment. |
+| 9 | Compared the findings with the checked-out stable rules.
+**Unverified:** hardware fault behavior on this exact path, field
+incidence, and an unprivileged trigger. I did not independently rerun
+the author’s model. |
 
 **YES**
 
- drivers/net/ethernet/intel/ice/ice_ptp.c   | 70 ++++++++++++++++++
- drivers/net/ethernet/intel/ice/ice_ptp.h   | 11 +++
- drivers/net/ethernet/intel/ice/ice_tspll.c | 86 +++++++++++++++++++++-
- drivers/net/ethernet/intel/ice/ice_tspll.h |  4 +
- 4 files changed, 170 insertions(+), 1 deletion(-)
+ drivers/net/dsa/qca/qca8k-8xxx.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_ptp.c b/drivers/net/ethernet/intel/ice/ice_ptp.c
-index 2d2d358a66335..28b2b83723411 100644
---- a/drivers/net/ethernet/intel/ice/ice_ptp.c
-+++ b/drivers/net/ethernet/intel/ice/ice_ptp.c
-@@ -7,8 +7,11 @@
- #include "ice.h"
- #include "ice_lib.h"
- #include "ice_trace.h"
-+#include "ice_tspll.h"
- #include "ice_txclk.h"
- 
-+#define ICE_TSPLL_LOG_INTERVAL		120
-+
- static const char ice_pin_names[][64] = {
- 	"SDP0",
- 	"SDP1",
-@@ -2916,6 +2919,67 @@ static void ice_ptp_maybe_trigger_tx_interrupt(struct ice_pf *pf)
+diff --git a/drivers/net/dsa/qca/qca8k-8xxx.c b/drivers/net/dsa/qca/qca8k-8xxx.c
+index 43cc0396c0066..27c0f527bed90 100644
+--- a/drivers/net/dsa/qca/qca8k-8xxx.c
++++ b/drivers/net/dsa/qca/qca8k-8xxx.c
+@@ -726,12 +726,15 @@ qca8k_phy_eth_command(struct qca8k_priv *priv, bool read, int phy,
  	}
- }
  
-+/**
-+ * ice_ptp_tspll_monitor - poll and recover TSPLL lock on E825 owner PFs
-+ * @pf: Board private structure
-+ *
-+ * Called from the PTP periodic worker. On E825 devices that own the source
-+ * timer, poll the TSPLL lock status via CGU registers and trigger a restart
-+ * if the lock has been lost. The result is cached in @pf->ptp.tspll_locked
-+ * so it can be consumed by the DPLL periodic worker via READ_ONCE().
-+ *
-+ * TSPLL lock is critical for PHC operation and must be monitored regardless
-+ * of whether DPLL init succeeded or CONFIG_DPLL is enabled. Placing the
-+ * monitor here makes recovery independent of the dpll subsystem.
-+ *
-+ * AQ read errors are rate-limited and do not stop monitoring. Lock-lost
-+ * events are logged every 120 retries (~60 s at normal poll rate) to
-+ * surface persistent failures without flooding the log.
-+ */
-+static void ice_ptp_tspll_monitor(struct ice_pf *pf)
-+{
-+	bool lock_lost;
-+	int err;
-+
-+	if (pf->hw.mac_type != ICE_MAC_GENERIC_3K_E825 ||
-+	    !ice_pf_src_tmr_owned(pf))
-+		return;
-+
-+	err = ice_tspll_lost_lock_e825c(&pf->hw, &lock_lost);
-+	if (err) {
-+		dev_err_ratelimited(ice_pf_to_dev(pf),
-+				    "Failed reading TimeSync PLL lock status (err: %d). Retrying.\n",
-+				    err);
-+		return;
-+	}
-+
-+	if (lock_lost) {
-+		WRITE_ONCE(pf->ptp.tspll_locked, false);
-+		if (!(pf->ptp.tspll_lock_retries % ICE_TSPLL_LOG_INTERVAL))
-+			dev_warn(ice_pf_to_dev(pf),
-+				 "TimeSync PLL lock lost. Retrying to acquire lock.\n");
-+		err = ice_tspll_restart_e825c(&pf->hw);
-+		if (err)
-+			dev_err_ratelimited(ice_pf_to_dev(pf),
-+					    "Failed to restart TimeSync PLL (err: %d).\n",
-+					    err);
-+		pf->ptp.tspll_lock_retries++;
-+	} else {
-+		if (pf->ptp.tspll_lock_retries) {
-+			const char *src_str = "unknown";
-+			enum ice_clk_src clk_src;
-+
-+			if (!ice_tspll_get_clk_src(&pf->hw, &clk_src))
-+				src_str = ice_tspll_clk_src_str(clk_src);
-+			dev_info(ice_pf_to_dev(pf),
-+				 "TimeSync PLL lock acquired with %s clock source after %u retries.\n",
-+				 src_str, pf->ptp.tspll_lock_retries);
-+		}
-+		WRITE_ONCE(pf->ptp.tspll_locked, true);
-+		pf->ptp.tspll_lock_retries = 0;
-+	}
-+}
-+
- static void ice_ptp_periodic_work(struct kthread_work *work)
- {
- 	struct ice_ptp *ptp = container_of(work, struct ice_ptp, work.work);
-@@ -2925,6 +2989,8 @@ static void ice_ptp_periodic_work(struct kthread_work *work)
- 	if (pf->ptp.state != ICE_PTP_READY)
- 		return;
+ 	ret = read_poll_timeout(qca8k_phy_eth_busy_wait, ret1,
+-				!(val & QCA8K_MDIO_MASTER_BUSY), 0,
++				ret1 < 0 || !(val & QCA8K_MDIO_MASTER_BUSY), 0,
+ 				QCA8K_BUSY_WAIT_TIMEOUT * USEC_PER_MSEC, false,
+ 				mgmt_eth_data, read_skb, &val);
  
-+	ice_ptp_tspll_monitor(pf);
+-	if (ret < 0 && ret1 < 0) {
++	if (ret1 < 0)
+ 		ret = ret1;
 +
- 	err = ice_ptp_update_cached_phctime(pf);
- 
- 	ice_ptp_maybe_trigger_tx_interrupt(pf);
-@@ -3049,6 +3115,9 @@ static int ice_ptp_rebuild_owner(struct ice_pf *pf)
- 	err = ice_tspll_init(hw);
- 	if (err)
- 		return err;
-+	/* Rebuild reinitialized TSPLL, so reset monitor retry state. */
-+	WRITE_ONCE(ptp->tspll_locked, true);
-+	ptp->tspll_lock_retries = 0;
- 
- 	/* Acquire the global hardware lock */
- 	if (!ice_ptp_lock(hw)) {
-@@ -3403,6 +3472,7 @@ void ice_ptp_init(struct ice_pf *pf)
++	if (ret < 0) {
++		kfree_skb(read_skb);
+ 		goto exit;
  	}
- 	ptp->port.port_num = hw->lane_num;
  
-+	ptp->tspll_locked = true;
- 	ice_ptp_init_hw(hw);
- 
- 	ice_ptp_init_tx_interrupt_mode(pf);
-diff --git a/drivers/net/ethernet/intel/ice/ice_ptp.h b/drivers/net/ethernet/intel/ice/ice_ptp.h
-index 8d46e57368ca7..f0839d90e9d2b 100644
---- a/drivers/net/ethernet/intel/ice/ice_ptp.h
-+++ b/drivers/net/ethernet/intel/ice/ice_ptp.h
-@@ -253,6 +253,15 @@ struct ice_ptp_pin_desc {
-  * @tx_hwtstamp_discarded: number of Tx skbs discarded due to cached PHC time
-  *                         being too old to correctly extend timestamp
-  * @late_cached_phc_updates: number of times cached PHC update is late
-+ * @tspll_locked: last observed TSPLL lock state on E825 owner PFs.
-+ *	Written by the PTP periodic worker after polling the TSPLL and
-+ *	intended to be read (without pf->dplls.lock) by the DPLL periodic
-+ *	worker in a follow-up change. Access via READ_ONCE()/WRITE_ONCE();
-+ *	precise synchronization is not required because both workers
-+ *	converge on the same value within one poll period.
-+ * @tspll_lock_retries: counts consecutive poll cycles in which the TSPLL
-+ *	was found unlocked. Reset to zero when lock is re-acquired. Used to
-+ *	rate-limit the lock-lost log message (~every 120 retries / ~60 s).
-  */
- struct ice_ptp {
- 	enum ice_ptp_state state;
-@@ -278,6 +287,8 @@ struct ice_ptp {
- 	u32 tx_hwtstamp_flushed;
- 	u32 tx_hwtstamp_discarded;
- 	u32 late_cached_phc_updates;
-+	bool tspll_locked;
-+	u32 tspll_lock_retries;
- };
- 
- #define __ptp_port_to_ptp(p) \
-diff --git a/drivers/net/ethernet/intel/ice/ice_tspll.c b/drivers/net/ethernet/intel/ice/ice_tspll.c
-index b4773e9b64dd3..a0c4cf8de6417 100644
---- a/drivers/net/ethernet/intel/ice/ice_tspll.c
-+++ b/drivers/net/ethernet/intel/ice/ice_tspll.c
-@@ -129,7 +129,7 @@ static bool ice_tspll_check_params(struct ice_hw *hw,
-  *
-  * Return: specified clock source converted to its string name
-  */
--static const char *ice_tspll_clk_src_str(enum ice_clk_src clk_src)
-+const char *ice_tspll_clk_src_str(enum ice_clk_src clk_src)
- {
- 	switch (clk_src) {
- 	case ICE_CLK_SRC_TCXO:
-@@ -531,6 +531,62 @@ int ice_tspll_cfg_pps_out_e825c(struct ice_hw *hw, bool enable)
- 	return ice_write_cgu_reg(hw, ICE_CGU_R9, val);
- }
- 
-+/**
-+ * ice_tspll_lost_lock_e825c - check if TSPLL lost lock
-+ * @hw: Pointer to the HW struct
-+ * @lost_lock: Output flag for reporting lost lock
-+ *
-+ * Get E825 device TSPLL DPLL lock status.
-+ *
-+ * Return:
-+ * * 0 - OK
-+ * * negative - error
-+ */
-+int ice_tspll_lost_lock_e825c(struct ice_hw *hw, bool *lost_lock)
-+{
-+	u32 val;
-+	int err;
-+
-+	err = ice_read_cgu_reg(hw, ICE_CGU_RO_LOCK, &val);
-+	if (err)
-+		return err;
-+
-+	*lost_lock = !FIELD_GET(ICE_CGU_RO_LOCK_TRUE_LOCK, val);
-+
-+	return 0;
-+}
-+
-+/**
-+ * ice_tspll_restart_e825c - trigger TSPLL restart
-+ * @hw: Pointer to the HW struct
-+ *
-+ * Re-enable TSPLL for E825 device.
-+ *
-+ * Return:
-+ * * 0 - OK
-+ * * negative - error
-+ */
-+int ice_tspll_restart_e825c(struct ice_hw *hw)
-+{
-+	u32 val;
-+	int err;
-+
-+	/* Read the initial values of r23 and disable the PLL */
-+	err = ice_read_cgu_reg(hw, ICE_CGU_R23, &val);
-+	if (err)
-+		return err;
-+
-+	val &= ~ICE_CGU_R23_R24_TSPLL_ENABLE;
-+	err = ice_write_cgu_reg(hw, ICE_CGU_R23, val);
-+	if (err)
-+		return err;
-+
-+	/* Wait at least 1 ms before reenabling PLL */
-+	usleep_range(USEC_PER_MSEC, 2 * USEC_PER_MSEC);
-+	val |= ICE_CGU_R23_R24_TSPLL_ENABLE;
-+	return ice_write_cgu_reg(hw, ICE_CGU_R23, val);
-+}
-+
- /**
-  * ice_tspll_cfg - Configure the Clock Generation Unit TSPLL
-  * @hw: Pointer to the HW struct
-@@ -577,6 +633,34 @@ static int ice_tspll_dis_sticky_bits(struct ice_hw *hw)
- 	}
- }
- 
-+/**
-+ * ice_tspll_get_clk_src - get current TSPLL clock source
-+ * @hw: board private hw structure
-+ * @clk_src: pointer to store clk_src value
-+ *
-+ * Get current TSPLL clock source settings.
-+ *
-+ * Return:
-+ * * 0 - OK
-+ * * negative - error
-+ */
-+int ice_tspll_get_clk_src(struct ice_hw *hw, enum ice_clk_src *clk_src)
-+{
-+	u32 val;
-+	int err;
-+
-+	err = (hw->mac_type == ICE_MAC_GENERIC_3K_E825) ?
-+		ice_read_cgu_reg(hw, ICE_CGU_R23, &val) :
-+		ice_read_cgu_reg(hw, ICE_CGU_R24, &val);
-+	if (err)
-+		return err;
-+
-+	*clk_src = (enum ice_clk_src)FIELD_GET(ICE_CGU_R23_R24_TIME_REF_SEL,
-+					       val);
-+
-+	return 0;
-+}
-+
- /**
-  * ice_tspll_init - Initialize TSPLL with settings from firmware
-  * @hw: Pointer to the HW structure
-diff --git a/drivers/net/ethernet/intel/ice/ice_tspll.h b/drivers/net/ethernet/intel/ice/ice_tspll.h
-index d650867004d1f..05917ae51deda 100644
---- a/drivers/net/ethernet/intel/ice/ice_tspll.h
-+++ b/drivers/net/ethernet/intel/ice/ice_tspll.h
-@@ -32,6 +32,9 @@ struct ice_tspll_params_e82x {
- #define ICE_TSPLL_FBDIV_INTGR_E825		256
- 
- int ice_tspll_cfg_pps_out_e825c(struct ice_hw *hw, bool enable);
-+int ice_tspll_lost_lock_e825c(struct ice_hw *hw, bool *lost_lock);
-+int ice_tspll_restart_e825c(struct ice_hw *hw);
-+int ice_tspll_get_clk_src(struct ice_hw *hw, enum ice_clk_src *clk_src);
- int ice_tspll_init(struct ice_hw *hw);
- int ice_tspll_bypass_mux_active_e825c(struct ice_hw *hw, u8 port, bool *active,
- 				      enum ice_synce_clk output);
-@@ -39,4 +42,5 @@ int ice_tspll_cfg_bypass_mux_e825c(struct ice_hw *hw, bool ena, u32 port_num,
- 				   enum ice_synce_clk output);
- int ice_tspll_cfg_synce_ethdiv_e825c(struct ice_hw *hw,
- 				     enum ice_synce_clk output);
-+const char *ice_tspll_clk_src_str(enum ice_clk_src clk_src);
- #endif /* _ICE_TSPLL_H_ */
 -- 
 2.53.0
 
