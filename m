@@ -1,66 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874395;
-	b=He6iycj6gjVh3WlOFXzXmu3Dvo330YwzrlAmy+VcBRL4a3O9ugtHhb/gcbuAOe2YtMyH
-	 uXzKg8JfhpScafMJklzAj48ovUH6IDJeXRAVAtG/ejw3syrit7thSV/EsLM8H38y5Bxvo
-	 FrYLP9+zIJ5FPptIlnO8mt+rtWDTUWxwqQJgHBSirOp1ti4ORli6QUQIY4aGpd+WYfaAU
-	 HfrwovYhNbee1PIarjzAkVW336q46irkHnppfgAFxTK/CKlNgCGg4+xSGdh8XfY5BVcPn
-	 I4IqF2TmCa+PcmqkCLWLM3HDr9xfShE6Sfu0EQUaXAf4PY3Qyf56kITim8Zljlbdutg==
+	t=1797874402;
+	b=c2tSYfvbzBKayonXmHchmiOYdAJ0QodCWjlM8zh5HHTlV/4w16OSMjMi/8OxSsv1qdDa
+	 vlWxC4kASOgF99AOX6KQoCV2U3oTkf62Aw5M2rCoEZWu3/MPEjntC5xUqQgdwYLjWj9kw
+	 FsmZDTeLfD7KAna1XpmCHBdaBlhCGKhsvZWvyASYvwhH/uZhSMtKB+N5zw/CF5wQtgUlG
+	 Ri9RB77/lPbS+FNXzRe0V/aFn05i/Oiyju7hNf3Pf/6RNR4XNRIPk93c5Rvwji48cM8Dt
+	 9lO9stWGa5fWn/2hrEj8hjrh6lCC1Clugi8GnT0hWsuMyQ3OieHHwVFRYhXPJ8BQfzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874402;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=TAqsxxkHmvyu05AG5wjCgeskgDrTpxw+cpSWzPDRoEo=;
-	b=K6AZAhM+4IsK79I+z68T3f/41+Ng9ViqLWIhGHWYVES5qTUqOKvhGLZd7H71njTR+o79
-	 j4ED5fdubfw0gXENsDuq3lz3wiuM9mm3MPvrSjDlH2t9oPts2anBMt6UzFQh1Kx3EYcEv
-	 /cDSvxlWeIBb7mcjLzssX76WnAW+PvGoRUpojxjl8+g24whoNn+1usyAeMKlsydKVnzYl
-	 lWbWocPdC20aGyiwDTSNadAFlzGKAXxGHZQA+GOrzYulrVHXcfzo6ag18LdFGUR/yfGrN
-	 j4VEqtZGlypeJ0TNWIUNKslepwjBkEGs8TxwRfSuniv+xQxKTZItVZFbVs0sRlSGSfg==
+	bh=iHj+zEhBSc+xm4CmJRJxvLZqb1G/nfoGctOpUXDUpIU=;
+	b=LaGYYbWyuJJ6fpfwlG3yhlAOuTjpa2Bo7YzELk2korHwhyrnfHKjUDEbQ+kmYP+TM7xN
+	 +8Jk0WHza6TZQ7s7NkZwO/fp9cUe4Zw4jju/qbxNKgf8qwO6h3yjWkYOPrc228fFg/oJD
+	 gKgGLLVSLJV3Ib441tXSZYAUhyc1Vo7zDEXap+hKhgVtoQ1LebMpAwHm0G2dnHyH0njeQ
+	 3bCVKFIJgEZKgix75rPEveYLanN1rsvlSEd8z+esogIC9wpd5JFZlvt2iAvGfDjpD8aOY
+	 idZrGFSeQ9cfe0HKhURNyS/86I6KdMBiiyCHZMgObUy3DW0FIkX6TaKCX+07FYzjjxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdh4Dwxs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6rD98bI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38479611217A;
-	Mon, 21 Dec 2026 17:33:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBED1609F199;
+	Mon, 21 Dec 2026 17:33:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdh4Dwxs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 559021F008B4;
-	Mon, 21 Dec 2026 17:33:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6rD98bI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0416F1F000DC;
+	Mon, 21 Dec 2026 17:33:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874395;
-	bh=TAqsxxkHmvyu05AG5wjCgeskgDrTpxw+cpSWzPDRoEo=;
+	s=k20260515; t=1797874401;
+	bh=iHj+zEhBSc+xm4CmJRJxvLZqb1G/nfoGctOpUXDUpIU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kdh4Dwxs1nqy4TiT26VKXhGU8o8Fg6Vwtu6+F8NBvWrr/jR7InIvP0IeP2gyIVrJR
-	 MgHKtKdAvSXNDxZmsomk0CxUfE1L8r3FW5B3beogzvFDHj8oSJf7u7VlCmQ823KJri
-	 4QdifinyEP/f/7ja9BSuo1H/Fandwf19+ei0nStCFgEEw9N/LsccAYu7djPAkERu+x
-	 Y+vLj+RSXbf7164IE3ji3mJzYYnFMm9TtXzCIJ9DMcmakLVNEU791IFTggOp0z4vah
-	 QRrZ1R3Re5y27bjBpocvZnx8CQgr3pXShqBwpIa9RsEsYdn90G5+RionWJBgTpN+EI
-	 FtIlxHj70s+Dw==
+	b=i6rD98bIWkGwKn6CC6Qnm9h0WyLqulMnF/+PK4tbTX2uTPf5JMqMuBEuiRyGkfPFg
+	 oVTFwACocHmjUl0KZS4/RkzDI8/RltrVQsYkvgXqZb+xOKn+vQ0iZII926ZNhSBqs3
+	 C+bOudh3aoUocOYjbHOmXr10+pv5CgdsnSojOnk5MWm58OJtwXrX33pGYs3kIMiNS0
+	 2x8RzwvFHI+VHT3rsdc2joD9XpfvTimTIStWvvcSv1KpNVI0JuFRXSN+0vPKHX75c8
+	 b6DAaHGNR43M7uoWYOzN1mJeNiRz/Naf2cECzPCgnuqK3gvTslo9O+OAiWwPdJpKxm
+	 xXhr56sp0KOAQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
-	Xin Long <lucien.xin@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: Mykyta Yatsenko <yatsenko@meta.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
 	Sasha Levin <sashal@kernel.org>,
-	vyasevich@gmail.com,
-	nhorman@tuxdriver.com,
 	davem@davemloft.net,
-	edumazet@google.com,
-	linux-sctp@vger.kernel.org,
+	yoshfuji@linux-ipv6.org,
+	dsahern@kernel.org,
+	andrii@kernel.org,
+	tglx@linutronix.de,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
 	netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] sctp: don't let a blocked reader take write-space wakeups
-Date: Mon, 21 Dec 2026 11:59:13 -0500
-Message-ID: <20261221171316.1184659-638-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] bpf: Size backward jumps by the insns they jump over
+Date: Mon, 21 Dec 2026 11:59:16 -0500
+Message-ID: <20261221171316.1184659-641-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -79,420 +80,481 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Linus Torvalds <torvalds@linux-foundation.org>
+From: Mykyta Yatsenko <yatsenko@meta.com>
 
-[ Upstream commit de59f08259545ba089fe7d33ac95f6b4b479abe0 ]
+[ Upstream commit ebf0ab370bcdcd17f4faa204e1d2cc8e817ca6b1 ]
 
-sctp_wait_for_packet() waits exclusively on sk_sleep() with the default
-autoremove wake function, so it accepts any wakeup and consumes it.
+A backward jump is sized from its target's current-pass address and its
+own previous-pass address, so it can grow while other jumps shrink. Two
+passes may then give the same image length with jumps still changing,
+which ends in "bpf_jit: fatal error", and a jump growing in a padding
+pass ends in "unexpected jmp_cond padding".
 
-Then __sctp_write_space() sends EPOLLOUT with a wake-one wakeup:
-sctp_wait_for_packet() wakes up, finds no data, goes back to sleep, and
-the walk stops.
+Shift the jump's previous-pass address by how far the current pass has
+moved it, so a backward jump is sized by the insns it jumps over, like
+a forward one. Also start every insn at BPF_MAX_INSN_SIZE instead of 64,
+so none can grow in the first pass. Then no insn grows from one pass to
+the next, and a repeated image length means nothing moved. The 123
+limit on imm8 offsets worked around that growth and is dropped. The
+ja -1 special case is subsumed, such a jump is now imm8 from the first
+pass.
 
-End result: anybody else queued behind it that was waiting for EPOLLOUT
-will never see it.
-
-Filter on EPOLLIN | EPOLLERR like receiver_wake_function() in
-net/core/datagram.c.  State changes (using sock_def_wakeup()) use an
-unkeyed wake-all and still get through and will ignore the exclusive
-nature of sctp_wait_for_packet().
-
-Cc: Oleg Nesterov <oleg@redhat.com>
-Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
-Cc: Xin Long <lucien.xin@gmail.com>
-Cc: Eric Dumazet <edumazet@kernel.org>
-Cc: Jakub Kicinski <kuba@kernel.org>
-Acked-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Mykyta Yatsenko <yatsenko@meta.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Acked-by: Daniel Borkmann <daniel@iogearbox.net>
+Link: https://patch.msgid.link/20261022-jit_size_fix-v2-1-4bee6921b218@meta.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checked-out tree is 7.3.6 (`v7.3.6-9106-gd1461b6bd0c5b`, Makefile
-`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`). A blocked SCTP reader sleeps
-as an exclusive waiter on the socket wait queue and accepts every
-wakeup, so it consumes the single `EPOLLOUT` wake from
-`__sctp_write_space()` and the walk stops. Waiters queued behind it
-never observe that the send buffer has space again. The patch stops that
-reader from taking write-space wakeups, using the same filter UDP has
-used since 2009.
+I recommend YES for 7.3.6: this is a real x86-64 BPF JIT bug in this
+tree, and the patch fixes it. On unpatched 7.3.6 the upstream selftest
+program fails to load; with the patch it loads and runs correctly.
+`lib/test_bpf` gives identical results with and without the patch.
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
 
-**Step 1.1:** Record: [sctp] [don't let] a blocked reader take write-
-space wakeups. The verb is a prohibition of the current behavior: a
-receiver must not consume an unrelated wakeup.
+**1.1 Subject.** Record: subsystem `bpf` (x86-64 JIT); verb "Size". It
+is a hidden fix: it corrects how backward jumps are sized so the JIT
+passes converge.
 
-**Step 1.2:** Record: No `Fixes:` tag. No `Reported-by:`. No `Tested-
-by:` in the commit text. `Cc:` Oleg Nesterov, Marcelo Ricardo Leitner,
-Xin Long, Eric Dumazet, Jakub Kicinski. `Acked-by: Paolo Abeni`. Author
-`Signed-off-by: Linus Torvalds`. The Sasha Levin sign-off and the `[
-Upstream commit de59f08259545ba089fe7d33ac95f6b4b479abe0 ]` marker are
-pipeline annotations and are ignored for the verdict. The original
-submission also Cc'd `stable@vger.kernel.org` (see Phase 4).
+**1.2 Tags.** Record:
+- Suggested-by: Alexei Starovoitov (BPF maintainer).
+- Signed-off-by: Mykyta Yatsenko (author), then Alexei (applier).
+- Acked-by: Daniel Borkmann (BPF maintainer).
+- Link: patch.msgid.link/20261022-jit_size_fix-v2-1-…
+- No Fixes:, Reported-by:, or Cc: stable.
 
-**Step 1.3:** Record: `sctp_wait_for_packet()` sleeps exclusively on
-`sk_sleep()` with `autoremove_wake_function`, so any wakeup is accepted
-and consumed. `__sctp_write_space()` then does a wake-one `EPOLLOUT`.
-The reader wakes, finds no data, sleeps again, and the walk stops.
-Anyone queued behind that reader who was waiting for `EPOLLOUT` never
-runs. Symptom: a missed write-space wakeup, so the waiter stays asleep
-after send buffer space has been freed. Root cause, as stated by the
-author: the reader does not filter the wake key. State changes go
-through `sock_def_wakeup()`, an unkeyed wake-all, and still reach the
-reader.
+**1.3 Body.** Record:
+- **Bug:** a backward jump is sized from its target's current-pass
+  address and its own previous-pass address. That lets it grow while
+  other jumps shrink.
+- **Symptoms:**
+  - Two passes can give the same image length while jumps are still
+    changing. The image pass then fails with "bpf_jit: fatal error".
+  - A jump that grows during a padding pass fails with "unexpected
+    jmp_cond padding".
+- **User impact:** the program fails to load (-ENOTSUPP when the JIT is
+  required). The cover letter says CI hit it with `cgroup_tcp_skb` after
+  an unrelated layout change.
 
-**Step 1.4:** Record: This is an explicit lost-wakeup fix, not a cleanup
-disguised as a fix.
+**1.4 Hidden fix?** Record: yes. It removes the root cause behind two
+earlier workarounds: the `ja -1` special case from 1612a981b766 (v4.17)
+and the 123-byte imm8 limit from c8831bdbfbab (v6.12, added for a sched-
+ext program).
 
 ## Phase 2: Diff analysis
 
-**Step 2.1:** Record: `net/sctp/socket.c`, +10/−1. New static
-`sctp_receiver_wake_function()`. `sctp_wait_for_packet()` switches from
-`DEFINE_WAIT(wait)` to `DEFINE_WAIT_FUNC(wait,
-sctp_receiver_wake_function)`. Single-file, surgical.
+**2.1 Inventory.** Record: one file, `arch/x86/net/bpf_jit_comp.c`,
++31/−78. Touches `is_imm8_jmp_offset()` (removed), new `jmp_distance()`,
+`do_jit()` and `bpf_int_jit_compile()`. A single-file, surgical change.
 
-**Step 2.2:** Record: Before, the exclusive waiter uses
-`autoremove_wake_function`, which wakes the task for every key and
-returns success. After, the waiter returns 0 when `key` is non-NULL and
-`key_to_poll(key)` has neither `EPOLLIN` nor `EPOLLERR`, and otherwise
-calls `autoremove_wake_function`. The affected path is the blocking
-receive sleep in `sctp_wait_for_packet()`, reached from
-`sctp_skb_recv_datagram()`.
+**2.2 Hunks, before → after.** Record:
+- **`moved`:** after each insn, `moved = addrs[i] - proglen` records how
+  far back this pass shifted the next insn.
+- **Backward jumps:** sized by `jmp_distance()` as current-pass target
+  minus (current start + own previous size). That covers only the insns
+  jumped over.
+- **Exit-to-cleanup jump:** this backward jump also gets `+ moved`.
+- **Initial estimate:** 128 bytes per insn (`BPF_MAX_INSN_SIZE`) instead
+  of 64, so no insn can grow in pass 1.
+- **Removed:** the 123 imm8 cap and the `ja -1` special case (both
+  subsumed).
 
-**Step 2.3:** Record: Lost wakeup / synchronization. In this tree
-`__wake_up_common()` does `if (!ret) continue;` before the exclusive
-accounting. A 0 return neither wakes the reader nor decrements
-`nr_exclusive`, so the walk continues. `wake_up_interruptible_poll(...,
-EPOLLOUT | EPOLLWRNORM | EPOLLWRBAND)` passes `nr_exclusive == 1`. A
-successful exclusive wake (`autoremove_wake_function()` →
-`default_wake_function()` → `try_to_wake_up()`, which returns true) hits
-`else if ((flags & WQ_FLAG_EXCLUSIVE) && !--nr_exclusive) break;` and
-stops the walk. `prepare_to_wait_exclusive()` sets `WQ_FLAG_EXCLUSIVE`
-and queues at the tail.
+**2.3 Mechanism.** Record: a logic/convergence bug. With per-insn sizes
+non-increasing between passes, the same length twice really means
+nothing moved, and padding passes never see growth.
 
-**Step 2.4:** Record: The predicate is the same one
-`receiver_wake_function()` in `net/core/datagram.c` has used since
-`bf368e4e70cd4` (2009), including the `key_to_poll()` form from
-`a9a08845e9acbd`. It adds no lock and no allocation. Read wakeups from
-`sctp_data_ready()` carry `EPOLLIN`. `sock_def_error_report()` carries
-`EPOLLERR`. `sock_def_wakeup()` is `wake_up_interruptible_all()` with a
-NULL key, which this filter accepts, and SCTP calls
-`sk->sk_state_change()` on association state changes
-(`net/sctp/sm_sideeffect.c`). SCTP does not replace `sk_state_change`.
-Regression risk is low.
+**2.4 Quality.** Record:
+- I checked the `moved` arithmetic by hand.
+- In the final pass `moved` is 0, so the emitted offsets equal the old
+  formula.
+- The existing `proglen + ilen != addrs[i]` check still fails safe on
+  any mismatch.
+- The existing `ilen > BPF_MAX_INSN_SIZE` check (local line 2985)
+  guarantees the 128-byte starting estimate is an upper bound.
+- Regression risk: it affects the layout of every x86-64 JIT image.
+  Offsets 124–127 can now use imm8, and pass counts may change. Once
+  padding starts at pass 15 the image can no longer change size, so
+  convergence within MAX_PASSES=20 is guaranteed. Previously growth in a
+  padding pass could abort the load.
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: `DEFINE_WAIT(wait)` in this function goes back to
-`1da177e4c3f41` (v2.6.12-rc2). The keyed wake-one that makes the filter
-effective was introduced in this tree by `af295892a7abbf` (`sctp: Do not
-wake readers in __sctp_write_space()`, 2025-05-20), which replaced
-`wake_up_interruptible(&wq->wait)` with `wake_up_interruptible_poll(...,
-EPOLLOUT | EPOLLWRNORM | EPOLLWRBAND)`. That commit is an ancestor of
-HEAD. It stopped epoll from treating a write-space wake as “any event”,
-and it left the in-kernel exclusive reader accepting every key.
+**3.1 Blame.** Record: the sizing logic dates back to early x86-64 JIT
+code. The 123 workaround is c8831bdbfbab (v6.12) and the `ja -1` case is
+1612a981b766 (v4.17). Both are in this tree.
 
-**Step 3.2:** Record: No `Fixes:` tag. The upstream hash
-`de59f08259545ba089fe7d33ac95f6b4b479abe0` is not an ancestor of HEAD.
-The behavior being fixed is the pre-change `sctp_wait_for_packet()` in
-the parent of `b74f7e83d7bc4`, which is in this tree.
+**3.2 Fixes: tag.** Record: none. The predecessor workarounds above are
+present in 7.3.
 
-**Step 3.3:** Record: Recent SCTP socket history is unrelated
-association/migration and getsockopt fixes. This change is the latest
-commit touching `net/sctp/socket.c`. No follow-up to this function. On
-the list it was sent as `[PATCH 1/7]` in Linus’s wait-queue series.
-Patches 2 and 3 are in this tree (`367ca6b6606c5`, `4de5e46088993`). The
-io_uring exclusivity patch and the “always queue at the tail” / helper-
-removal patches are not: `io_uring/poll.c` still calls
-`add_wait_queue_exclusive()`, and `__add_wait_queue_entry_tail()` is
-still present. This patch does not call any of that new infrastructure.
+**3.3 Related history.** Record: only two commits touch this file in
+v7.3..v7.3.6 (trampoline stack args, timed may_goto); neither is
+related. Mainline has nothing touching this file between ebf0ab370bcdc
+and v7.4-rc5 that references it.
 
-**Step 3.4:** Record: Author is Linus Torvalds. The same series also
-changes `kernel/sched/wait.c` and `fs/eventpoll.c`. Oleg Nesterov
-reviewed the wait-queue patches in the thread. Paolo Abeni, a networking
-maintainer, is recorded as `Acked-by` on the committed patch.
+**3.4 Author.** Record: Mykyta Yatsenko is a regular BPF contributor at
+Meta. The design came from Alexei (v1 review).
 
-**Step 3.5:** Record: No prerequisite commit. `DEFINE_WAIT_FUNC`,
-`key_to_poll`, `autoremove_wake_function`, `EPOLLIN`, and `EPOLLERR` are
-all in this tree (`include/linux/wait.h`, and the datagram copy). The
-patch applies on its own. Blocking `sendmsg` waits on `asoc->wait` via
-`sctp_wait_for_sndbuf()`, which `__sctp_write_space()` wakes separately
-with `wake_up_interruptible(&asoc->wait)` before the socket poll wakeup.
+**3.5 Dependencies.** Record: none. The selftest companion a938f51d3522
+targets `jit_insns.c`, which does not exist in 7.3; it isn't needed for
+the fix.
 
 ## Phase 4: Mailing list
 
-**Step 4.1:** Record: `b4 dig -c b74f7e83d7bc4` matched https://patch.ms
-gid.link/CAHk-=wiBBNtcLyu2fq47oXi-
-v2hX02m2=xFiG7tNa_hssaMNTw@mail.gmail.com and saved the thread to an
-mbox. Subject on the list: `[PATCH 1/7] sctp: don't let a blocked reader
-take write-space wakeups`. Linus sent it on 24 Nov 2026 as part of seven
-patches, Cc `stable@vger.kernel.org`, and wrote that he was running a
-kernel with the series applied and that it built cleanly with
-`allmodconfig` and his local config. `b4 dig -a` also associated the
-message with an unrelated Mani Tofigh `sched/wait` v1/v2 thread because
-this series was posted as a reply there. No newer revision of the SCTP
-patch itself. No NAK and no review comment aimed at patch 1/7.
+**4.1 Thread.** Record: `b4 dig -a` finds v1 "Stop JIT passes only when
+no insn moves" (2026-10-21) and v2 (2026-10-22). On v1, Alexei asked for
+this approach ("It's the third time it bites us"). The applied patch is
+v2. It went to **bpf.git master (the fixes tree)**, not bpf-next.
 
-**Step 4.2:** Record: To: Oleg Nesterov. Cc includes Mani Tofigh
-(reporter of the surrounding lost-wakeup issue), Jens Axboe, Peter
-Zijlstra, Ingo Molnar, Christian Brauner, `linux-fsdevel`, `linux-
-kernel`, and `stable@vger.kernel.org`. The patch body also Cc’s Marcelo
-Ricardo Leitner, Xin Long, Eric Dumazet, Jakub Kicinski, and Paolo
-Abeni. Oleg’s replies in the mbox review patches 2, 3, and 5 (`Reviewed-
-by: Oleg Nesterov` on the wait-queue changes). The separate Acked-by
-email from Paolo is not in the saved mbox; the ack is in the committed
-message.
+**4.2 Reviewers.** Record: Daniel Borkmann acked both patches. His only
+nit was the subject prefix. The bpf CI bot's comment concerned only the
+selftest.
 
-**Step 4.3:** Record: No syzbot or bugzilla link on this patch. The
-surrounding report is Mani Tofigh’s lost-wakeup report, cited on patches
-2 and 3 (`Reported-by: Mani Tofigh <mt4022@columbia.edu>`). The failure
-mode Linus describes for SCTP is the same class: a waiter that returns
-success stops a wake-one walk, and a later waiter never runs.
+**4.3 Bug report.** Record: no external report beyond CI. On 2026-10-29,
+Shang En Sim asked on the thread for stable inclusion, after reproducing
+the failure on 6.18.59 (errno 524, "bpf_jit: fatal error"). That mail
+went to the bpf/netdev lists only, not stable@; there are no replies.
 
-**Step 4.4:** Record: Series shortlog from Linus’s cover note: (1) this
-SCTP fix, (2) `WQ_FLAG_POLL_EXCLUSIVE`, (3) eventpoll, (4)
-io_uring/poll, (5) always queue new waiters at the tail, (6) remove
-`__add_wait_queue_entry_tail()`, (7) remove exclusive add helpers. Patch
-1 only changes SCTP’s wake callback. It is the fix for this protocol;
-the later patches change core wait-queue policy and are not required for
-the filter to work.
+**4.4 Series.** Record: two patches, fix plus selftest. The fix stands
+alone.
 
-**Step 4.5:** Record: The submission was posted on
-`stable@vger.kernel.org` with `Cc: stable@vger.kernel.org`. No objection
-to backporting it appears in the saved thread.
+**4.5 Stable list.** Record: lei searches of stable@ for the SHA and
+subject found nothing.
 
-## Phase 5: Code semantic analysis
+## Phase 5: Semantic analysis
 
-**Step 5.1:** Record: `sctp_receiver_wake_function()` added.
-`sctp_wait_for_packet()` modified.
+**5.1 Functions.** Record: `do_jit()`, `bpf_int_jit_compile()`, new
+`jmp_distance()`.
 
-**Step 5.2:** Record: `sctp_wait_for_packet()` has one caller,
-`sctp_skb_recv_datagram()` (`net/sctp/socket.c`). That is called from
-`sctp_recvmsg()`, which is `.recvmsg` for both SCTP proto ops (IPv4 and
-IPv6), so a blocking `recvmsg()` reaches it.
-`sctp_ulpevent_read_nxtinfo()` calls `sctp_skb_recv_datagram()` with
-`MSG_PEEK | MSG_DONTWAIT`, which does not sleep. The waker is
-`__sctp_write_space()`, called from `sctp_wake_up_waiters()` /
-`sctp_write_space()`, and `sctp_wfree()` calls `sctp_wake_up_waiters()`
-from the transmit-buffer destructor.
+**5.2 Callers.** Record: `bpf_int_jit_compile()` runs for every BPF
+program loaded on x86-64. That includes eBPF via `bpf(BPF_PROG_LOAD)`
+and classic BPF (socket filters, seccomp).
 
-**Step 5.3:** Record: The new function calls `key_to_poll()` and
-`autoremove_wake_function()`. `sctp_wait_for_packet()` uses
-`prepare_to_wait_exclusive()`, `sock_error()`, the receive queue,
-`schedule_timeout()`, and `finish_wait()`.
+**5.3 Callees.** Record: no new calls; the change is arithmetic on
+`addrs[]`.
 
-**Step 5.4:** Record: Userspace `recvmsg()` → `sctp_recvmsg()` →
-`sctp_skb_recv_datagram()` → `sctp_wait_for_packet()`. The stolen event
-is produced when transmitted data is freed and `__sctp_write_space()`
-finds the socket writable. Both sides are ordinary SCTP socket use. In
-this tree, non-exclusive poll/epoll entries are inserted at the head and
-exclusive sleepers at the tail, so a normal poll/epoll entry is visited
-before the reader. An `io_uring` `EPOLLEXCLUSIVE` waiter still uses
-`add_wait_queue_exclusive()` and sits at the tail; if the reader is
-already queued, that waiter is behind the consumer of the single
-exclusive slot.
+**5.4 Reachability.** Record: reached by loading any program whose jump
+layout triggers the oscillation. I triggered it from userspace on 7.3.6
+(below).
 
-**Step 5.5:** Record: `net/core/datagram.c` `receiver_wake_function()`
-is the same filter. `sctp_wait_for_accept()` is still
-`prepare_to_wait_exclusive(sk_sleep(sk))` with the default wake
-function. It waits for an association on a listening socket, which is
-not the write-space path this patch describes. `sctp_wait_for_sndbuf()`
-waits on `asoc->wait`, a different queue.
+**5.5 Similar sites.** Record: in 7.3, the only jumps sized from
+`addrs[]` across BPF insns are the three patched sites. Every other
+`EMIT2(0xEB/Jcc)` uses a fixed in-insn offset.
 
-## Phase 6: This tree
+## Phase 6: This tree (v7.3.6)
 
-**Step 6.1:** Record: The buggy code is in this tree. The parent of
-`b74f7e83d7bc4` has `DEFINE_WAIT(wait)` plus
-`prepare_to_wait_exclusive(sk_sleep(sk), ...)`. `__sctp_write_space()`
-already uses the keyed wake-one from `af295892a7abbf`, which is an
-ancestor of HEAD. The socket code has been here since v2.6.12-rc2; the
-keyed form has been here since May 2025, which is inside the history of
-7.3.6.
+**6.1 Code present?** Record: yes. `is_imm8_jmp_offset`, `proglen +=
+64`, the `ja -1` case and identical `MAX_PASSES`/`PADDING_PASSES` are
+all there. **Reproduced**: the selftest program fails here with errno
+524 and "bpf_jit: fatal error".
 
-**Step 6.2:** Record: The patch is 11 lines against symbols and control
-flow that match this file (`key_to_poll`, `DEFINE_WAIT_FUNC`,
-`autoremove_wake_function`, `sctp_wait_for_packet`). Expected apply:
-clean.
+**6.2 Backport difficulty.** Record: `git apply` fails on context.
+`patch -p1` applies all 10 hunks, three with fuzz (`__LOAD_TCC_PTR`
+body, the `arena_vm_start` declaration, exit-case context). The
+resulting diff is identical in content to mainline. It compiles cleanly
+with W=1.
 
-**Step 6.3:** Record: No other commit on `net/sctp/socket.c` adds
-`sctp_receiver_wake_function`. `af295892a7abbf` is the related earlier
-change; it keys the wakeup and does not filter the in-kernel reader.
-`git log --grep` of this subject finds only `b74f7e83d7bc4`.
+**6.3 Already fixed here?** Record: no; only the older workarounds are
+present.
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** Record: Networking, SCTP (`net/sctp/socket.c`).
-Criticality: IMPORTANT. SCTP is not on every machine; it is the
-transport for the applications that use it (telecom signaling, WebRTC
-data channels, and similar), and a stuck writer is a functional failure
-for those sockets.
+**7.1 Criticality.** Record: BPF x86-64 JIT. IMPORTANT, bordering on
+core: every x86-64 BPF user goes through it.
 
-**Step 7.2:** Record: The file is actively fixed (association migration,
-connect races, getsockopt bounds, this wakeup bug). The sleep/wake
-pattern itself is old.
+**7.2 Activity.** Record: very active; many jit commits in 7.4.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Record: SCTP socket users who block in `recvmsg()` while
-the association is also sending. Config-specific (`CONFIG_IP_SCTP` / the
-SCTP module) and protocol-specific.
+**8.1 Who is affected.** Record: all x86-64 BPF users whose programs hit
+the layout. Large or complex programs (sched-ext, cgroup progs) are more
+likely to.
 
-**Step 8.2:** Record: Trigger is a blocked reader on `sk_sleep()`
-together with `__sctp_write_space()` after send buffer space is freed
-(`sctp_wfree()` on transmit completion). That is a normal full-duplex
-SCTP association, not an error path. An unprivileged process that can
-use an SCTP socket can block in `recvmsg()` and also wait for
-writability. With this tree’s queue order, a non-exclusive poll/epoll
-entry is in front of the reader and is still visited. A real exclusive
-waiter queued later is not. `io_uring` `EPOLLEXCLUSIVE` is that later
-waiter here, because patch 4 of the series is not in this tree.
+**8.2 Trigger.** Record: deterministic for a given program layout, so a
+program that fails always fails. Not timing-dependent.
 
-**Step 8.3:** Record: The reader returns success from
-`autoremove_wake_function()`, `__wake_up_common()` stops the wake-one
-walk, and a later `EPOLLOUT` waiter stays asleep even though
-`sctp_writeable()` is true. That is a lost wakeup and can hang the
-waiter until some other event (data, error, or an unkeyed state change)
-happens. Severity: HIGH. The same path also schedules the blocked reader
-on every write-space wake, which is the extra wakeup `bf368e4e70cd4`
-removed for UDP.
+**8.3 Failure mode.** Record: a valid program fails to load. That is
+fatal whenever the JIT is mandatory (JIT_ALWAYS_ON, kfuncs, subprogs,
+arena). Severity MEDIUM-HIGH: no crash, but a functional failure with no
+workaround short of changing the program.
 
-**Step 8.4:** Record: Benefit is high for any SCTP user whose exclusive
-write waiter sits behind a blocked reader, and the reader no longer
-wakes on unrelated write-space events. Risk is low: one predicate,
-copied from datagram receive, no API or lock change. Benefit outweighs
-risk.
+**8.4 Risk vs. benefit.** Record: benefit is moderate to high. Risk is
+low to medium. The change is small, only alters jump sizing, fails safe
+through the existing addrs check, and test_bpf results are identical.
+The ratio favours backporting.
 
 ## Phase 9: Synthesis
 
-**Step 9.1:** For: lost wake-one is a hang; the mechanism matches
-`__wake_up_common()` in this tree; the waker is the existing keyed
-`EPOLLOUT` path from `af295892a7abbf`; the fix is the datagram receiver
-filter; Linus wrote it, ran it, and Cc’d stable; Paolo Abeni is Acked-
-by; Oleg Nesterov was the direct recipient and reviewed the rest of the
-wakeup series; 11 lines, one file; symbols it uses exist here; read,
-error, and unkeyed state-change wakes still match the filter.
+**9.1 Evidence.**
+- **For:**
+  - Real, reproducible load failure on this tree.
+  - Root-cause fix requested by the maintainer, acked by a second
+    maintainer.
+  - Routed through the bpf fixes tree.
+  - A third party asked for stable after reproducing it.
+  - In mainline since v7.4-rc1 with no follow-up fixes through v7.4-rc5.
+- **Against:**
+  - Changes JIT layout globally.
+  - Needs fuzz to apply.
+- **Unresolved:** I did not run the full BPF selftest suite, only
+  `lib/test_bpf` and the reproducer.
 
-Against: it was mailed as 1/7, and patches 4–7 are not in this tree.
-Those later patches change wait-queue ordering and io_uring exclusivity;
-this patch does not depend on them. Ordinary non-exclusive poll is
-queued at the head in this tree, so it is visited before the reader. The
-hang is for exclusive waiters behind the reader, which still includes
-`io_uring` `EPOLLEXCLUSIVE`.
+**9.2 Stable rules.**
+1. Obviously correct and tested: PASS. The arithmetic checks out, and
+   it's tested by me plus upstream CI.
+2. Fixes a real bug: PASS (reproduced).
+3. Important issue: PASS. Valid programs are rejected and the JIT has no
+   other path.
+4. Small and contained: PASS (+31/−78, one file).
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS with fuzz (context only).
 
-Unresolved: the Acked-by email from Paolo was not in the saved mbox (the
-tag is on the committed patch). No separate user report naming only this
-SCTP function was found; the user-visible class is the lost wakeup Linus
-describes.
+**9.3 Exception category.** Record: none applies.
 
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Same filter as
-   `receiver_wake_function()`; Linus ran the series and built
-   `allmodconfig`.
-2. Fixes a real bug that affects users? PASS. Exclusive `recvmsg()`
-   consumes the write-space wake-one.
-3. Important issue? PASS. Missed `EPOLLOUT` leaves the later waiter
-   asleep (hang).
-4. Small and contained? PASS. +10/−1, one function, one file.
-5. No new features or APIs? PASS.
-6. Can apply to this tree? PASS. Buggy `sctp_wait_for_packet()` and
-   keyed `__sctp_write_space()` are both in this 7.3.6 tree.
+**9.4 Decision.** Record: YES. Convergence becomes guaranteed and both
+fatal-error paths go away. The worst case for a mis-sized jump remains a
+failed load, not bad code.
 
-**Step 9.3:** Record: No device-ID, quirk, devicetree, build, or
-documentation exception. It qualifies as a normal bugfix.
+## Verification
 
-**Step 9.4:** Backport it to this tree. The reader filter is self-
-contained, the bug it closes is present, and a consumed wake-one is a
-stuck waiter.
-
-Verification:
-- [Phase 1] `git show -s --format=fuller b74f7e83d7bc4`: author Linus
-  Torvalds, Acked-by Paolo Abeni, Cc list as above; no Fixes/Reported-
-  by. Upstream marker and Sasha Levin sign-off ignored.
-- [Phase 2] Diff is +10/−1 in `net/sctp/socket.c`: new
-  `sctp_receiver_wake_function()`, `DEFINE_WAIT` → `DEFINE_WAIT_FUNC`.
-- [Phase 2] `kernel/sched/wait.c` `__wake_up_common()`: `if (!ret)
-  continue;`; exclusive success decrements `nr_exclusive` and breaks.
-  `default_wake_function()` returns `try_to_wake_up()`.
-- [Phase 2] `include/linux/wait.h`: `wake_up_interruptible_poll()` is
-  `__wake_up(..., 1, poll_to_key(m))`. `DEFINE_WAIT` uses
-  `autoremove_wake_function`.
-- [Phase 2] `sctp_data_ready()` wakes with `EPOLLIN | EPOLLRDNORM |
-  EPOLLRDBAND`. `sock_def_wakeup()` is `wake_up_interruptible_all()`.
-  `sock_def_error_report()` uses `EPOLLERR`. No `sk_state_change`
-  assignment under `net/sctp`.
-- [Phase 3] `git log -S 'DEFINE_WAIT(wait)' -- net/sctp/socket.c`:
-  removed by this commit, introduced in `1da177e4c3f41`.
-- [Phase 3] `git show af295892a7abbf`: switched `__sctp_write_space()`
-  to keyed `EPOLLOUT` wake-one. `git merge-base --is-ancestor
-  af295892a7abbf HEAD` exit 0. Upstream `de59f0825954` ancestor check
-  exit 1.
-- [Phase 3] `git merge-base --is-ancestor` of the wait-queue commits:
-  `367ca6b6606c5` and `4de5e46088993` are in the log. `io_uring/poll.c`
-  still has `add_wait_queue_exclusive()`.
-  `__add_wait_queue_entry_tail()` still exists.
-- [Phase 4] `b4 dig -c b74f7e83d7bc4` → patch.msgid.link
-  `CAHk-=wiBBNtcLyu2fq47oXi-v2hX02m2=xFiG7tNa_hssaMNTw@mail.gmail.com`.
-  Mbox shows `[PATCH 1/7]`, Cc `stable@vger.kernel.org`, Linus’s
-  “running a kernel with these” note. No NAK on patch 1. `b4 dig -a`
-  lists it inside that 7-patch series.
-- [Phase 4] WebFetch of patch.msgid.link returned 403; the mbox from `b4
-  dig -m` was used instead.
-- [Phase 5] `sctp_recvmsg()` calls `sctp_skb_recv_datagram()`; proto ops
-  `.recvmsg = sctp_recvmsg` at both SCTP ops tables. `sctp_wfree()`
-  calls `sctp_wake_up_waiters()`.
-- [Phase 5] `sctp_wait_for_sndbuf()` and `sctp_wait_for_connect()` wait
-  on `asoc->wait`. `sctp_wait_for_accept()` is a separate exclusive
-  waiter on `sk_sleep()`.
-- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  `7.3.6`. Parent of the patch still has `DEFINE_WAIT` +
-  `prepare_to_wait_exclusive`.
-- [Phase 6] `net/core/datagram.c` `receiver_wake_function()` matches the
-  new predicate. Blame: filter body from `bf368e4e70cd4`,
-  `key_to_poll()` from `a9a08845e9acbd`.
-- [Phase 8] Failure mode verified from `__wake_up_common()` plus
-  exclusive `prepare_to_wait_exclusive()`: a positive wake return stops
-  a wake-one walk. Severity HIGH (stuck `EPOLLOUT` waiter).
-- UNVERIFIED: Paolo Abeni’s ack mail was not in the saved mbox. No count
-  of affected production users beyond the mechanism and Linus’s stable
-  Cc.
+- [Phase 1] `git show ebf0ab370bcdc`: tags as listed. Applied by Alexei;
+  Acked-by Daniel Borkmann; no Fixes/Reported-by.
+- [Phase 3] `git log -S`: `is_imm8_jmp_offset` comes from c8831bdbfbab
+  (in v6.12-rc1), `jmp_offset = -2` from 1612a981b766 (v4.17 cycle).
+  Both are in HEAD.
+- [Phase 3] `git log ebf0ab370bcdc..origin/master --
+  arch/x86/net/bpf_jit_comp.c` plus a `--grep` for the SHA: no follow-up
+  fix.
+- [Phase 3] `git merge-base --is-ancestor`: the commit is in v7.4-rc1
+  and not in HEAD.
+- [Phase 4] `b4 dig -a`: v1 → v2; applied version is v2. `b4 dig -m` and
+  `b4 mbox` of v1: Alexei's redesign request, Daniel's acks, the pwbot
+  note "applied to bpf/bpf.git (master)", and Shang En Sim's stable
+  request (Message-ID 20261029222340.870378-1-sim@shangen.org, To
+  ast/daniel, no stable@).
+- [Phase 4] lei searches of lore for the SHA, and of stable@ for
+  SHA/subject: no other discussion.
+- [Phase 5] grep of `addrs[` and jump emitters in the patched local
+  file: only the three patched sites size jumps across insns.
+- [Phase 6] `git describe HEAD`: v7.3.6. `patch -p1 --dry-run`: all
+  hunks apply, three with fuzz; the diff of the result is identical in
+  content to upstream.
+- [Phase 6] Scratch detached worktree under ~/build, x86_64 defconfig
+  plus BPF_JIT: `make W=1 arch/x86/net/bpf_jit_comp.o` produced no
+  warnings.
+- [Phase 6] Built both kernels (BPF_JIT_ALWAYS_ON) and booted each in
+  qemu/KVM with a static loader for the a938f51d3522 program:
+  - **Unpatched:** `load FAILED errno=524`, "bpf_jit: fatal error".
+  - **Patched:** `load OK jited_len=189`, test run gives res=11
+    (expected 11).
+- [Phase 8] `lib/test_bpf.ko` on both kernels: 1061 passed, 0 failed,
+  1049/1049 JIT'ed; tail calls 10/10; skb_segment 2/2. Identical before
+  and after.
+- Cleanup: removed the scratch worktree, the build output and
+  /tmp/bpfjit-chk. The reproducer source and boot logs remain in
+  /home/sasha/build/bpfjit-repro.
+- UNVERIFIED: BPF selftests (`test_progs`/`test_verifier`) were not run
+  on the patched 7.3 kernel.
 
 **YES**
 
- net/sctp/socket.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ arch/x86/net/bpf_jit_comp.c | 109 ++++++++++--------------------------
+ 1 file changed, 31 insertions(+), 78 deletions(-)
 
-diff --git a/net/sctp/socket.c b/net/sctp/socket.c
-index 519063833aac8..e97eb78e202f0 100644
---- a/net/sctp/socket.c
-+++ b/net/sctp/socket.c
-@@ -9073,6 +9073,15 @@ static int sctp_msghdr_parse(const struct msghdr *msg, struct sctp_cmsgs *cmsgs)
- 	return 0;
+diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
+index 0b95d84259cc5..dc2bdbfc7fc45 100644
+--- a/arch/x86/net/bpf_jit_comp.c
++++ b/arch/x86/net/bpf_jit_comp.c
+@@ -69,56 +69,6 @@ static bool is_imm8(int value)
+ 	return value <= 127 && value >= -128;
  }
  
-+/* Don't take wakeups for other events, e.g. EPOLLOUT from write space. */
-+static int sctp_receiver_wake_function(wait_queue_entry_t *wait,
-+				       unsigned int mode, int sync, void *key)
+-/*
+- * Let us limit the positive offset to be <= 123.
+- * This is to ensure eventual jit convergence For the following patterns:
+- * ...
+- * pass4, final_proglen=4391:
+- *   ...
+- *   20e:    48 85 ff                test   rdi,rdi
+- *   211:    74 7d                   je     0x290
+- *   213:    48 8b 77 00             mov    rsi,QWORD PTR [rdi+0x0]
+- *   ...
+- *   289:    48 85 ff                test   rdi,rdi
+- *   28c:    74 17                   je     0x2a5
+- *   28e:    e9 7f ff ff ff          jmp    0x212
+- *   293:    bf 03 00 00 00          mov    edi,0x3
+- * Note that insn at 0x211 is 2-byte cond jump insn for offset 0x7d (-125)
+- * and insn at 0x28e is 5-byte jmp insn with offset -129.
+- *
+- * pass5, final_proglen=4392:
+- *   ...
+- *   20e:    48 85 ff                test   rdi,rdi
+- *   211:    0f 84 80 00 00 00       je     0x297
+- *   217:    48 8b 77 00             mov    rsi,QWORD PTR [rdi+0x0]
+- *   ...
+- *   28d:    48 85 ff                test   rdi,rdi
+- *   290:    74 1a                   je     0x2ac
+- *   292:    eb 84                   jmp    0x218
+- *   294:    bf 03 00 00 00          mov    edi,0x3
+- * Note that insn at 0x211 is 6-byte cond jump insn now since its offset
+- * becomes 0x80 based on previous round (0x293 - 0x213 = 0x80).
+- * At the same time, insn at 0x292 is a 2-byte insn since its offset is
+- * -124.
+- *
+- * pass6 will repeat the same code as in pass4 and this will prevent
+- * eventual convergence.
+- *
+- * To fix this issue, we need to break je (2->6 bytes) <-> jmp (5->2 bytes)
+- * cycle in the above. In the above example je offset <= 0x7c should work.
+- *
+- * For other cases, je <-> je needs offset <= 0x7b to avoid no convergence
+- * issue. For jmp <-> je and jmp <-> jmp cases, jmp offset <= 0x7c should
+- * avoid no convergence issue.
+- *
+- * Overall, let us limit the positive offset for 8bit cond/uncond jmp insn
+- * to maximum 123 (0x7b). This way, the jit pass can eventually converge.
+- */
+-static bool is_imm8_jmp_offset(int value)
+-{
+-	return value <= 123 && value >= -128;
+-}
+-
+ static bool is_simm32(s64 value)
+ {
+ 	return value == (s64)(s32)value;
+@@ -1631,6 +1581,17 @@ static void emit_priv_frame_ptr(u8 **pprog, void __percpu *priv_frame_ptr)
+ 
+ #define INSN_SZ_DIFF (((addrs[i] - addrs[i - 1]) - (prog - temp)))
+ 
++/*
++ * addrs[] below i are from this pass, addrs[i] and above are from the previous
++ * one. 'moved' is how far back this pass moved the start of the current insn.
++ * With it a jump in either direction is sized by the insns it jumps over, plus
++ * its own previous size for a backward jump, none of which grow.
++ */
++static int jmp_distance(const int *addrs, int i, int off, int moved)
 +{
-+	if (key && !(key_to_poll(key) & (EPOLLIN | EPOLLERR)))
-+		return 0;
-+	return autoremove_wake_function(wait, mode, sync, key);
++	return addrs[i + off] - addrs[i] + (off < 0 ? moved : 0);
 +}
 +
- /*
-  * Wait for a packet..
-  * Note: This function is the same function as in core/datagram.c
-@@ -9081,7 +9090,7 @@ static int sctp_msghdr_parse(const struct msghdr *msg, struct sctp_cmsgs *cmsgs)
- static int sctp_wait_for_packet(struct sock *sk, int *err, long *timeo_p)
- {
- 	int error;
--	DEFINE_WAIT(wait);
-+	DEFINE_WAIT_FUNC(wait, sctp_receiver_wake_function);
+ #define __LOAD_TCC_PTR(off)			\
+ 	EMIT3_off32(0x48, 0x8B, 0x85, off)
+ /* mov rax, qword ptr [rbp - rounded_stack_depth - 16] */
+@@ -1741,7 +1702,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 	u64 arena_vm_start, user_vm_start;
+ 	void __percpu *priv_stack_ptr;
+ 	int i, excnt = 0;
+-	int ilen, proglen = 0;
++	int ilen, moved, proglen = 0;
+ 	u8 *ip, *prog = temp;
+ 	u32 stack_depth;
+ 	int callee_saved_size;
+@@ -1859,6 +1820,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 	if (rw_image)
+ 		memcpy(rw_image + proglen, temp, ilen);
+ 	proglen += ilen;
++	moved = addrs[0] - proglen;
+ 	addrs[0] = proglen;
+ 	prog = temp;
  
- 	prepare_to_wait_exclusive(sk_sleep(sk), &wait, TASK_INTERRUPTIBLE);
+@@ -2830,8 +2792,8 @@ st:			insn_off = insn->off;
+ 			default: /* to silence GCC warning */
+ 				return -EFAULT;
+ 			}
+-			jmp_offset = addrs[i + insn->off] - addrs[i];
+-			if (is_imm8_jmp_offset(jmp_offset)) {
++			jmp_offset = jmp_distance(addrs, i, insn->off, moved);
++			if (is_imm8(jmp_offset)) {
+ 				if (jmp_padding) {
+ 					/* To keep the jmp_offset valid, the extra bytes are
+ 					 * padded before the jump insn, so we subtract the
+@@ -2871,23 +2833,10 @@ st:			insn_off = insn->off;
+ 			break;
+ 		case BPF_JMP | BPF_JA:
+ 		case BPF_JMP32 | BPF_JA:
+-			if (BPF_CLASS(insn->code) == BPF_JMP) {
+-				if (insn->off == -1)
+-					/* -1 jmp instructions will always jump
+-					 * backwards two bytes. Explicitly handling
+-					 * this case avoids wasting too many passes
+-					 * when there are long sequences of replaced
+-					 * dead code.
+-					 */
+-					jmp_offset = -2;
+-				else
+-					jmp_offset = addrs[i + insn->off] - addrs[i];
+-			} else {
+-				if (insn->imm == -1)
+-					jmp_offset = -2;
+-				else
+-					jmp_offset = addrs[i + insn->imm] - addrs[i];
+-			}
++			if (BPF_CLASS(insn->code) == BPF_JMP)
++				jmp_offset = jmp_distance(addrs, i, insn->off, moved);
++			else
++				jmp_offset = jmp_distance(addrs, i, insn->imm, moved);
  
+ 			if (!jmp_offset) {
+ 				/*
+@@ -2916,7 +2865,7 @@ st:			insn_off = insn->off;
+ 				break;
+ 			}
+ emit_jmp:
+-			if (is_imm8_jmp_offset(jmp_offset)) {
++			if (is_imm8(jmp_offset)) {
+ 				if (jmp_padding) {
+ 					/* To avoid breaking jmp_offset, the extra bytes
+ 					 * are padded before the actual jmp insn, so
+@@ -2949,7 +2898,7 @@ st:			insn_off = insn->off;
+ 
+ 		case BPF_JMP | BPF_EXIT:
+ 			if (seen_exit) {
+-				jmp_offset = ctx->cleanup_addr - addrs[i];
++				jmp_offset = ctx->cleanup_addr - addrs[i] + moved;
+ 				goto emit_jmp;
+ 			}
+ 			seen_exit = true;
+@@ -3010,6 +2959,7 @@ st:			insn_off = insn->off;
+ 			memcpy(rw_image + proglen, temp, ilen);
+ 		}
+ 		proglen += ilen;
++		moved = addrs[i] - proglen;
+ 		addrs[i] = proglen;
+ 		prog = temp;
+ 	}
+@@ -4051,20 +4001,23 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 
+ 	/*
+ 	 * Before first pass, make a rough estimation of addrs[]
+-	 * each BPF instruction is translated to less than 64 bytes
++	 * each BPF instruction is translated to at most BPF_MAX_INSN_SIZE
++	 * bytes, so no insn grows in the first pass
+ 	 */
+ 	for (proglen = 0, i = 0; i <= prog->len; i++) {
+-		proglen += 64;
++		proglen += BPF_MAX_INSN_SIZE;
+ 		addrs[i] = proglen;
+ 	}
+ 	ctx.cleanup_addr = proglen;
+ skip_init_addrs:
+ 
+ 	/*
+-	 * JITed image shrinks with every pass and the loop iterates
+-	 * until the image stops shrinking. Very large BPF programs
+-	 * may converge on the last pass. In such case do one more
+-	 * pass to emit the final image.
++	 * Jumps are sized by the insns they jump over, which start at
++	 * their maximum size, so no insn grows from one pass to the
++	 * next. The loop iterates until the image stops shrinking, at
++	 * which point no insn has moved. Very large BPF programs may
++	 * converge on the last pass. In such case do one more pass to
++	 * emit the final image.
+ 	 */
+ 	for (pass = 0; pass < MAX_PASSES || image; pass++) {
+ 		if (!padding && pass >= PADDING_PASSES)
 -- 
 2.53.0
 
