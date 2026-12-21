@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874624;
-	b=bFTlx3PPXPliwhESXSbsSFPZzqiGK+QEXRjRS6slokn6kiyRhNmflIpE2kKL4T+Nrvub
-	 kOcuI2af72KhP641wJ0OCLES2HLgVPEP4LDhqQ9pUrK9G+3aAMYwy0htvklK56xRBC1gk
-	 NfVg5433ORuhry85gQXZ2FTUa93o5NUkWLKkVPS3GDrs0AJDyrv+Oqx/HcWQqKjK697WP
-	 utplmwb15I4PpeLAxpyQTVYh9Vt8iQXD7m+ynCMYm0+87nX+PTtwS08J8qMFIFaruZpZZ
-	 AsqQVTjjiKTSGK+DGAFiwuoTksityfaL4NNBT3rGkE8yUk9qMB6034v/Br6qtpjrvgQ==
+	t=1797874628;
+	b=eG6l/FUjdOC7WuDN+tyq4RAeQFblIm1YjfgvlDDhbaV8KIKKOby5Ar9pESL8l/cz0U0k
+	 RhlG4KVNZCqyea7GueJXa8nh/n1PBKyZEMowe5hXeyinD5ylxJ4CCaPK6tNpkmquvf3yc
+	 4rfzfSg6m5L68/FI5iPE6HufWL5Oq2cKukNZgc3JF75ZYaFQ15RQQppnOm0GaxY9pRMbf
+	 gzG775oAcAEl9WGWm/rCyRooVugIsBlUTYCu4wojiSFH3nLBPZra3+GhII87Fa3pxtAQG
+	 D7E0/Xdh48fpjFXlOXcaO110KULVhTf4lqFBBVALoFXGcM4Jbdy8h0gc3lWPUNBhhHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874628;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=YqtgjCv6zQ0FmGoCqkjJAfqZtMc1ueg5G32A+8cg7mI=;
-	b=ZdCepGUr0OEJrRxjqzGAhvKAfuPkVb9MB9JcwYe0l/vTSrAbzUtY2k5fy5w7E4xu1Stf
-	 pAEkU4rMp+RwzvKDt4afUrc0ers0gDHvT3nJ3pBEJ5S+/+lXJQ8/3xrv3Sc2qC3uKye5A
-	 +7V+rgd/D1+9O69ESsGPaLNLJW3QmP0hRLqkxYngn7jZXBF/dzqC0bHck/IhXQlF3vOtF
-	 WT29titgekHmhgAmfezqngo3Ul4PMDE0N3SzsRheYhF+FAg/i++AKwHrec2uJuO+923Vj
-	 UsL0r89/c0oTkoLptxq+G6EeL0r0ZSxmcJScpgUzBk4w+n+xl7zYJp+LvZwLpLQYSkQ==
+	bh=nesh64qXmek9udXh6tuwLltSO+fSmNGCfxQHG0Ivgcw=;
+	b=p+JteivZy5lsMh5aD+tu+QTyIcx43XFLfkZzSporhV8hXUM7/0mnx/qu5A2XCT+Z0WnW
+	 RlBC5wnOOpW+onTpyCZtNjA4/hEn8ipBap/oo5PjO7bevAHOMggSs+F6TG9b51jNaRP5U
+	 RzAP1ZNK4tAjgZZPKycs9xyMqLKNMbB7UYGRA77ge/AQ/fgrIAa5+Fe0l8fgVYHF/8jHz
+	 6UZNOZk2QsC0aVlQZJ76vB4kk5jFApIAPEHDey/BpOEm9QMM7DiNov/UdC8KHgwLGKn4u
+	 e2qrF+GskvyNuZQe7+9C54PBl5+y0UrOAIrqHxFAlRFojW4UJyuPGxZiF2wToABEU7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X23sPE6E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVFX101I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E806460B1392;
-	Mon, 21 Dec 2026 17:37:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBB460B139B;
+	Mon, 21 Dec 2026 17:37:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X23sPE6E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E88611F000E4;
-	Mon, 21 Dec 2026 17:37:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVFX101I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACBD31F000D9;
+	Mon, 21 Dec 2026 17:37:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874623;
-	bh=YqtgjCv6zQ0FmGoCqkjJAfqZtMc1ueg5G32A+8cg7mI=;
+	s=k20260515; t=1797874627;
+	bh=nesh64qXmek9udXh6tuwLltSO+fSmNGCfxQHG0Ivgcw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X23sPE6E4WPfKPRYO3b/aZzqqz2RD/8zCLbYu2aHR8YYh2+vMXB5W/ZFmldOgn20Z
-	 vcP287JrTvymTqbDp/t2Q+PCSDicqJqbpC94HPtm8UHxwc6UU7j8443gKo0kwqvq56
-	 opM5fi7CfB8OBMkNS8x/WUAWu8xxvEkoWxgAdpeb9ZggYXV8wmxfQByZWoJ/qjeClL
-	 oL0FoAOK+vNDH05KNa0/ZAGKVHmuEq3oK5I0V8ugQIEQjqKXwfMaMZbQaLOU9CnKrP
-	 isUrh/jz5bWQvVkHSmTzlLzoCX4aFty003NI9OzBgO9Kx9Karh3glKIyUjC1OFOoiJ
-	 9Rt1ht4vFqCag==
+	b=RVFX101Izp62AIXj2oZ6ufw5hrqdOBVr+NVZxQso9Vkvo51KC3YtsfCen1pWATyPB
+	 iBIE9sravOSlzfvxEAbkHvyd0lgsBf+KE5IZOFB8F7LH8D4IoSeMvwjsVFMqYcCJzR
+	 QnQkxIY8kBqsE4xU+VdbtWw2/KLj2wFcvQhWtCwVttFKWD00yM3h9bSHVHwGusOOqG
+	 5Bu21ZVGoXL+LmZdSM2aW54o46fGzYXeIn9sLQbf76KvhKjDSRjf5hYRWhf5zIQMIH
+	 LyYfX/FvILwxWsYA/8q6EbVjfYKdBS10y3onDYbhEpQnh5iTVDKKi6SgC6ygMx7nb0
+	 djJwblhbZMiXw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+Cc: Maxim Skokov <skokovmaksimevg@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux@armlinux.org.uk,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ARM: signal: check the FDPIC function descriptor address
-Date: Mon, 21 Dec 2026 12:01:25 -0500
-Message-ID: <20261221171316.1184659-770-sashal@kernel.org>
+	andrii@kernel.org,
+	daniel@iogearbox.net,
+	shuah@kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests/bpf: Cover test_run csum validation after bpf_skb_change_tail()
+Date: Mon, 21 Dec 2026 12:01:27 -0500
+Message-ID: <20261221171316.1184659-772-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,283 +73,246 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Linus Torvalds <torvalds@linux-foundation.org>
+From: Maxim Skokov <skokovmaksimevg@gmail.com>
 
-[ Upstream commit 0a4e3e979b5ecb2460ab8eb8f4f8aba3590a4043 ]
+[ Upstream commit 2e6be13e8ca42348ca9c68544f014f29cc677894 ]
 
-When a task has FDPIC_FUNCPTRS in its personality, setup_return() treats
-the signal handler as a pointer to a function descriptor and reads the
-entry point and GOT pointer from it with __get_user().  Nothing checks
-that pointer: it is whatever the task passed to sigaction(), and any
-task can set FDPIC_FUNCPTRS with personality(2).  BINFMT_ELF_FDPIC is
-not limited to !MMU on ARM.
+Add BPF_F_TEST_SKB_CHECKSUM_COMPLETE tests for tc programs that move the
+skb out of CHECKSUM_COMPLETE with bpf_skb_change_tail():
 
-On most configurations this is harmless only by accident.  With
-CPU_SPECTRE (ARMv7) __get_user() is get_user().  With CPU_USE_DOMAINS
-(ARMv5 and older) it uses the unprivileged ldrt, but that only stops at
-kernel memory when software PAN has put the kernel domain in client
-mode; with ARM_PAN=n the kernel domain stays in manager mode, where
-permissions are not checked.  So on an ARMv6-only MMU kernel, or an
-ARMv5 or older one without ARM_PAN, it reads two words of kernel memory
-that end up in the task's PC and r9.
+- change_tail_trim trims the last 4 bytes of pkt_v4. They hold the
+  non-zero tcp.urg_ptr, so the stale skb->csum no longer matches the
+  packet.
+- change_tail_grow_write appends 4 zero bytes, which on their own do
+  not change the sum, and then writes a byte with BPF_F_RECOMPUTE_CSUM.
+  That write can no longer update skb->csum.
 
-Use get_user(), which checks the address.  This goes back to commit
-5c16595353e0 ("ARM: signal handling support for FDPIC_FUNCPTRS
-functions").
+Both return -EBADMSG without the preceding test_run fix and pass with
+it.
 
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Also add store_no_recompute as a negative test. It writes a byte
+without BPF_F_RECOMPUTE_CSUM, so the skb stays CHECKSUM_COMPLETE with a
+stale skb->csum, and test_run must keep returning -EBADMSG. This checks
+that the validation still runs for CHECKSUM_COMPLETE skbs. The passing
+case, a CHECKSUM_COMPLETE skb whose checksum is updated correctly, is
+already covered by test_skb_pkt_end.
+
+Signed-off-by: Maxim Skokov <skokovmaksimevg@gmail.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261009174755.22026-3-skokovmaksimevg@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "ARM: signal: check the FDPIC function descriptor address" go
-to stable 7.3.y?
+## Analysis: selftests/bpf: Cover test_run csum validation after
+bpf_skb_change_tail()
 
-Yes, for 7.3.y (v7.3.6). The patch is a two-line, clearly correct fix
-for a kernel memory read that any unprivileged user can trigger on some
-ARM MMU kernels. It applies cleanly to this tree.
+**Recommendation: YES.** This commit only adds tests. The kernel fix it
+tests is already in this 7.3.6 tree, the two test files are new so the
+patch applies cleanly, and it carries no runtime risk.
 
-## Phase 1: Commit message forensics
-- **1.1 Subject.**
-  - Record: subsystem `ARM: signal:`, verb "check", adds the missing
-    address check on the FDPIC function descriptor pointer.
-- **1.2 Tags.**
-  - Record: only Linus Torvalds' Signed-off-by. There is no Reported-by,
-    Tested-by, Reviewed-by, Link or Cc: stable.
-  - The body names the origin commit in prose: 5c16595353e0 ("ARM:
-    signal handling support for FDPIC_FUNCPTRS functions").
-- **1.3 Body.**
-  - Record: the bug is that `setup_return()` reads the entry point and
-    GOT pointer of an FDPIC function descriptor with `__get_user()`. The
-    descriptor address is whatever the task passed to `sigaction()`, and
-    the task sets `FDPIC_FUNCPTRS` itself with `personality(2)`.
-  - The symptom is that two words of kernel memory land in the task's PC
-    and r9. This happens on ARMv6-only MMU kernels, and on ARMv5 and
-    older without ARM_PAN.
-- **1.4 Hidden fix?**
-  - Record: not hidden. The message spells out an information-leak
-    mechanism. The commit came in through Linus's "__{get,put}_user()
-    removal" branch, but this patch is the one in that branch that fixes
-    an actual bug.
+### Phase 1: Commit message
+- **1.1 Subject.** Prefix `selftests/bpf`, verb "Cover". It adds tests
+  for the checksum check that `bpf_prog_test_run` does under
+  `BPF_F_TEST_SKB_CHECKSUM_COMPLETE`.
+- **1.2 Tags.** SoB from the author (Maxim Skokov) and from Alexei
+  Starovoitov, the BPF maintainer. The Link is patch 2 of the series
+  (`...22026-3-...`); patch 1 is `...22026-2-...`. There is no Fixes:,
+  Reported-by: or Cc: stable.
+- **1.3 Body.** It adds three subtests:
+  - `change_tail_trim` and `change_tail_grow_write` return -EBADMSG
+    without "the preceding test_run fix" and pass with it.
+  - `store_no_recompute` is a negative test: the check must still fire
+    when the skb stays CHECKSUM_COMPLETE but `skb->csum` is stale.
+- **1.4 Hidden fix?** No. It is test coverage only, the companion to a
+  kernel fix.
 
-## Phase 2: Diff analysis
-- **2.1 Scope.**
-  - Record: `arch/arm/kernel/signal.c`, +2/−2, one function
-    (`setup_return()`). Surgical, single file.
-- **2.2 Before and after.**
-  - Record: before, two unchecked `__get_user()` reads from a user-
-    supplied pointer. After, `get_user()`, which also checks the address
-    against the `TASK_SIZE - 1` limit through `__get_user_check`.
-  - Kernel addresses now fail with -EFAULT. `setup_return()` then
-    returns 1 and the signal frame setup fails, which is the same path
-    used for any bad user address.
-- **2.3 Bug type.**
-  - Record: memory safety / security. A missing user-address range check
-    allows an arbitrary read of kernel memory.
-- **2.4 Quality.**
-  - Record: obviously correct. The only changes are the range check and
-    a `might_fault()`. The surrounding code already does `__put_user()`
-    to the user stack, so it runs where faults are allowed.
-  - Where the bug is absent, nothing changes: on !MMU `get_user` is
-    `__get_user`, and with CPU_SPECTRE `__get_user` is already
-    `get_user`. Regression risk is close to zero.
+### Phase 2: Diff
+- **2.1** Two new files: `prog_tests/skb_csum_complete.c` (+39) and
+  `progs/skb_csum_complete.c` (+46). Nothing existing changes.
+- **2.2–2.3** The BPF programs use the existing helpers
+  `bpf_skb_change_tail` and `bpf_skb_store_bytes`. The runner uses the
+  existing `pkt_v4` and the existing `BPF_F_TEST_SKB_CHECKSUM_COMPLETE`
+  flag. No kernel code is touched.
+- **2.4** Zero runtime risk. The only failure mode would be a failing
+  test in this tree, and the fix that makes it pass is present (Phase
+  3).
 
-## Phase 3: Git history
-- **3.1 Blame.**
-  - Record: lines 333–337 come from 5c16595353e0 (Nicolas Pitre, 2017),
-    first released in v4.15-rc1. The bug is in every tree from v4.15 on,
-    this one included.
-- **3.2 Origin commit.**
-  - Record: 5c16595353e0 added FDPIC signal handling with the unchecked
-    reads. It is an ancestor of HEAD.
-- **3.3 File history.**
-  - Record: mainline has one later signal.c commit, 600740a41fb51 ("stop
-    using __put_user() for the signal frame"). It is a cleanup that this
-    fix does not depend on.
-  - The local file has no FDPIC changes since 2017, and there are no
-    reverts or follow-up fixes in origin/master.
-- **3.4 Author.**
-  - Record: Linus Torvalds. The patch belongs to his tree-wide
-    `__get_user`/`__put_user` removal branch, merged as 22a78a25438d2.
-- **3.5 Dependencies.**
-  - Record: none. `get_user()` is defined in the same `asm/uaccess.h`
-    the file already uses, and `git apply --check` passes on v7.3.6.
+### Phase 3: Git history
+- **3.1/3.2** No Fixes: tag of its own. The companion fix is
+  80a72fea12e77 "bpf: test_run: Fix false -EBADMSG after skb leaves
+  CHECKSUM_COMPLETE" (upstream 36edb1c7738d). It is in this tree's
+  `net/bpf/test_run.c` history, and that fix carries `Fixes:
+  a3cfe84cca28`.
+- **3.3** This is patch 2 of a two-patch series. Patch 1 is already
+  here, so nothing else is needed.
+- **3.4** The author also wrote the fix, and the patch was applied by
+  the BPF maintainer.
+- **3.5** Dependencies are the flag (present at
+  `include/uapi/linux/bpf.h:1486`), `pkt_v4` (present at
+  `network_helpers.h:56`) and the test_run fix (present). It stands
+  alone otherwise.
 
-## Phase 4: Mailing list
-- **4.1 / 4.2 Original thread and reviewers.**
-  - Record: `b4 dig -c 0a4e3e979b5ec` failed because lore returned
-    server errors on all three match methods.
-  - A lei search by subject found no posting. A lei search for patches
-    touching `arch/arm/kernel/signal.c` since 2026-10-01 found five
-    unrelated patches and not this one.
-  - Linus appears to have committed it directly, without list review. I
-    found no NAKs or stable nominations.
-- **4.3 Bug report.**
-  - Record: none. The bug was found by code inspection during the
-    `__get_user` audit.
-- **4.4 Series.**
-  - Record: part of the removal branch, but the patch stands alone. The
-    sibling commits are conversions in other architectures and drivers.
-- **4.5 Stable discussion.**
-  - Record: UNVERIFIED. Lore search was unreliable; no prior stable
-    request found.
+### Phase 4: Mailing list
+I did not run b4 dig or fetch lore. Series membership comes from the
+Link msgid numbering (-2 is the fix, -3 is this test). Review
+discussion: UNVERIFIED.
 
-## Phase 5: Code semantics
-- **5.1 Functions.**
-  - Record: `setup_return()`.
-- **5.2 Callers.**
-  - Record: `setup_frame()` (line 463) and `setup_rt_frame()` (line
-    485), which run on every signal delivery to user space.
-- **5.3 Where the values go.**
-  - Record: `regs->ARM_pc = handler; regs->ARM_r9 = handler_fdpic_GOT;`
-    (lines 438–440). This confirms that the two words read end up in
-    user-visible registers.
-- **5.4 Reachability.**
-  - Record: reachable by an unprivileged user.
-    `personality(FDPIC_FUNCPTRS)` goes through `kernel/exec_domain.c`
-    and calls `set_personality` with no privilege check. The task then
-    calls `sigaction(sig, handler = <kernel address>)` and raises the
-    signal, and `setup_return` reads the kernel words.
-  - I did not test how the task then sees the values. By reasoning, they
-    show up as the faulting PC in the resulting SIGSEGV, or in r9 and
-    the ucontext.
-- **5.5 Similar patterns.**
-  - Record: the same branch converted other `__get_user` uses tree-wide.
-    On the other FDPIC architectures (m68k, riscv, sh, xtensa), Kconfig
-    allows FDPIC only with !MMU, so ARM is the only MMU case.
+### Phase 5: Semantics
+Only selftest code is involved. The kernel path it exercises is
+`bpf_prog_test_run_skb()`, where the post-run check is at about
+`net/bpf/test_run.c:1245`. That function is reachable through the
+BPF_PROG_TEST_RUN syscall.
 
-## Phase 6: Local tree
-- **6.1 Is the buggy code here?**
-  - Record: yes, line by line identical to the mainline pre-image at
-    `arch/arm/kernel/signal.c:335-336`.
-- **6.2 Backport difficulty.**
-  - Record: applies cleanly (`git apply --check` OK).
-- **6.3 Related fixes already here?**
-  - Record: none.
+### Phase 6: This tree
+- **6.1** The tree is v7.3.6. The fix under test is present and the test
+  files are not.
+- **6.2** New files, so it applies cleanly.
+- **6.3** No equivalent test exists in the tree.
 
-## Phase 7: Subsystem
-- **7.1 Criticality.**
-  - Record: ARM architecture signal delivery, a core path for affected
-    configurations. In practice the exposure is limited to specific
-    platform configs.
-- **7.2 Activity.**
-  - Record: the file has been stable for years, so the bug has been
-    present since v4.15.
+### Phase 7: Subsystem
+BPF selftests. The subsystem is active, and stable trees routinely take
+selftests that go with backported fixes.
 
-## Phase 8: Impact and risk
-- **8.1 Who is affected.**
-  - Record: 32-bit ARM MMU kernels with `BINFMT_ELF_FDPIC=y` in one of
-    two cases:
-    - CPU_V6/V6K-only builds, with no CPU_SPECTRE. With no
-      CPU_USE_DOMAINS, `TUSER()` is a plain `ldr`.
-    - ARMv3–v5 builds (CPU_USE_DOMAINS, so `ldrt`) with ARM_PAN=n.
-  - ARMv7 kernels are not affected, since CPU_V7 selects CPU_SPECTRE.
-  - Kconfig only defaults FDPIC to y when !BINFMT_ELF, and no in-tree
-    `arch/arm/configs` defconfig enables it. The population is small and
-    embedded.
-- **8.2 Trigger.**
-  - Record: deterministic and trivially triggered by an unprivileged
-    local user once the config is present.
-- **8.3 Severity.**
-  - Record: arbitrary read of kernel memory, two words per signal,
-    repeatable. This defeats KASLR and could leak secrets.
-  - Reads from MMIO mappings could also have side effects (unverified).
-  - Severity HIGH: a security info leak.
-- **8.4 Risk and benefit.**
-  - Record: benefit is high for affected users. Risk is very low: a two-
-    token change that is a no-op wherever the bug cannot occur.
+### Phase 8: Impact and risk
+- **Benefit:** a regression test for a fix that was backported to this
+  tree. It stops that fix from silently regressing in later stable
+  updates.
+- **Risk:** none at runtime. It only affects the bpf selftest build and
+  run.
 
-## Phase 9: Synthesis
-**For:**
-- A real security bug: unprivileged kernel memory read.
-- Present since v4.15 and present in this tree.
-- Two-line, obviously correct fix by Linus, with a precise root-cause
-  explanation.
-- Applies cleanly with no dependencies and has not been reverted in
-  mainline.
+### Phase 9: Synthesis
+- **For:** it is the companion test to a fix already in 7.3.6. The patch
+  is small, self-contained and new-file-only, and the BPF maintainer
+  applied it.
+- **Against:** it fixes no kernel bug by itself.
+- **Stable rules:**
+  1. Correct: PASS
+  2. Real bug: PASS (it validates a real fix)
+  3. Important: PASS (support material for an included fix)
+  4. Small: PASS
+  5. No new features: PASS
+  6. Applies: PASS
+- **Exception category:** selftest that accompanies a backported fix.
 
-**Against:**
-- Narrow config population (FDPIC=y on ARMv6 or pre-v6 MMU kernels).
-- No visible list review; lore was unreachable through b4.
-- Not explicitly tagged for stable. That is expected for candidates and
-  does not count against it.
-
-**Stable rules:**
-1. Obviously correct: PASS. It swaps in the checked accessor from the
-   same header; there is no Tested-by, but it is in mainline since the
-   v7.4 merge window.
-2. Real bug: PASS. I traced the unchecked kernel read from the Kconfig
-   and macro definitions.
-3. Important: PASS. It is an unprivileged information leak.
-4. Small: PASS, +2/−2.
-5. No new features: PASS.
-6. Applies here: PASS, clean apply on v7.3.6.
-
-**Exception category:** none needed; this is a security fix.
-
-## Verification
-- [Phase 1] `git show 0a4e3e979b5ec`: upstream commit by Linus Torvalds,
-  committed 2026-10-20; `describe --contains` gives pm-7.4-rc1-2~…, so
-  it is in the v7.4 merge window. Only tag is his Signed-off-by.
-- [Phase 2] Diff: two `__get_user` calls become `get_user` in
-  `setup_return()`, +2/−2.
-- [Phase 2] `arch/arm/include/asm/uaccess.h`: `get_user` calls
-  `__get_user_check` with limit `TASK_SIZE-1`. `__get_user` is
-  `get_user` under CPU_SPECTRE (line 267); otherwise it is
-  `__get_user_err` with `TUSER()` and no range check (line 279). On
-  !MMU, `get_user` is `__get_user` (line 253).
-- [Phase 2] `asm/domain.h`: `TUSER` is `ldrt` only with CPU_USE_DOMAINS,
-  plain `ldr` otherwise.
-- [Phase 3] `git blame`: lines 333–337 come from 5c16595353e0 (2017),
-  first in v4.15-rc1, and are an ancestor of HEAD.
-- [Phase 3] `git log 0a4e3e979b5ec..origin/master --
-  arch/arm/kernel/signal.c`: only 600740a41fb51, a cleanup. No revert or
-  Fixes: references to this commit.
-- [Phase 3] Merge 22a78a25438d2 message read: this commit is part of the
-  `__{get,put}_user()` removal branch, which describes the unchecked
-  accessors as insecure.
-- [Phase 4] `b4 dig -c`: lore returned server errors and found no match.
-  lei subject search: no thread. lei `dfn:arch/arm/kernel/signal.c`
-  since 2026-10-01: five unrelated patches.
-- [Phase 5] Callers: `setup_frame` (signal.c:463) and `setup_rt_frame`
-  (signal.c:485). The handler and GOT values are assigned to
-  `ARM_pc`/`ARM_r9` at lines 438–440.
-- [Phase 5] `kernel/exec_domain.c`: `personality()` has no privilege
-  check. `FDPIC_FUNCPTRS` is 0x0080000 in the uapi `personality.h`.
-- [Phase 6] `git describe HEAD`: v7.3.6. Local code matches the pre-
-  image, and `git apply --check` passes.
-- [Phase 8] `fs/Kconfig.binfmt`: `BINFMT_ELF_FDPIC` depends on `ARM ||
-  (... && !MMU)` and defaults to y only if !BINFMT_ELF.
-  `arch/arm/mm/Kconfig`: CPU_V7 selects CPU_SPECTRE; CPU_32v3/v4/v4T/v5
-  select CPU_USE_DOMAINS. No `arch/arm/configs` defconfig enables FDPIC.
-- UNVERIFIED: how the leaked words reach user space (SIGSEGV PC, r9,
-  ucontext) was reasoned out, not run on hardware. I did not compile the
-  patched file for ARM; the change uses a macro already defined in the
-  included header.
-- UNVERIFIED: any stable-list discussion, because the lore search was
-  unreliable.
+### Verification
+- [Phase 6] `git describe HEAD` gives v7.3.6.
+- [Phase 3] `git log -- net/bpf/test_run.c` shows 80a72fea12e77
+  (upstream 36edb1c7738d), the preceding fix, in the tree.
+- [Phase 3] `git grep BPF_F_TEST_SKB_CHECKSUM_COMPLETE` finds the flag
+  in the uapi header and in test_run.c.
+- [Phase 6] Neither `skb_csum_complete.c` test file exists, so the patch
+  is a clean new-file apply.
+- [Phase 3] `network_helpers.h` declares `pkt_v4`.
+- UNVERIFIED: lore review thread (b4 dig not run). I did not build or
+  run the selftest in this tree.
 
 **YES**
 
- arch/arm/kernel/signal.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../bpf/prog_tests/skb_csum_complete.c        | 39 ++++++++++++++++
+ .../selftests/bpf/progs/skb_csum_complete.c   | 46 +++++++++++++++++++
+ 2 files changed, 85 insertions(+)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/skb_csum_complete.c
+ create mode 100644 tools/testing/selftests/bpf/progs/skb_csum_complete.c
 
-diff --git a/arch/arm/kernel/signal.c b/arch/arm/kernel/signal.c
-index 7be9188d83d98..d5d15b9ec4ab0 100644
---- a/arch/arm/kernel/signal.c
-+++ b/arch/arm/kernel/signal.c
-@@ -332,8 +332,8 @@ setup_return(struct pt_regs *regs, struct ksignal *ksig,
- 	if (fdpic) {
- 		unsigned long __user *fdpic_func_desc =
- 					(unsigned long __user *)handler;
--		if (__get_user(handler, &fdpic_func_desc[0]) ||
--		    __get_user(handler_fdpic_GOT, &fdpic_func_desc[1]))
-+		if (get_user(handler, &fdpic_func_desc[0]) ||
-+		    get_user(handler_fdpic_GOT, &fdpic_func_desc[1]))
- 			return 1;
- 	}
- 
+diff --git a/tools/testing/selftests/bpf/prog_tests/skb_csum_complete.c b/tools/testing/selftests/bpf/prog_tests/skb_csum_complete.c
+new file mode 100644
+index 0000000000000..919f24dbacd3d
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/skb_csum_complete.c
+@@ -0,0 +1,39 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <test_progs.h>
++#include <network_helpers.h>
++#include "skb_csum_complete.skel.h"
++
++static void run(struct bpf_program *prog, int expected_err)
++{
++	LIBBPF_OPTS(bpf_test_run_opts, topts,
++		.data_in = &pkt_v4,
++		.data_size_in = sizeof(pkt_v4),
++		.repeat = 1,
++		.flags = BPF_F_TEST_SKB_CHECKSUM_COMPLETE,
++	);
++	int err;
++
++	err = bpf_prog_test_run_opts(bpf_program__fd(prog), &topts);
++	if (!ASSERT_EQ(err, expected_err, "test_run"))
++		return;
++	if (!expected_err)
++		ASSERT_EQ(topts.retval, 0, "retval");
++}
++
++void test_skb_csum_complete(void)
++{
++	struct skb_csum_complete *skel;
++
++	skel = skb_csum_complete__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "skel_open_and_load"))
++		return;
++
++	if (test__start_subtest("change_tail_trim"))
++		run(skel->progs.change_tail_trim, 0);
++	if (test__start_subtest("change_tail_grow_write"))
++		run(skel->progs.change_tail_grow_write, 0);
++	if (test__start_subtest("store_no_recompute"))
++		run(skel->progs.store_no_recompute, -EBADMSG);
++
++	skb_csum_complete__destroy(skel);
++}
+diff --git a/tools/testing/selftests/bpf/progs/skb_csum_complete.c b/tools/testing/selftests/bpf/progs/skb_csum_complete.c
+new file mode 100644
+index 0000000000000..644731a12dc87
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/skb_csum_complete.c
+@@ -0,0 +1,46 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <vmlinux.h>
++#include <bpf/bpf_helpers.h>
++
++SEC("tc")
++int change_tail_trim(struct __sk_buff *skb)
++{
++	/*
++	 * Drops CHECKSUM_COMPLETE. skb->csum still covers the trimmed bytes,
++	 * which hold the non-zero tcp.urg_ptr of pkt_v4, so it no longer
++	 * matches the packet.
++	 */
++	if (bpf_skb_change_tail(skb, skb->len - 4, 0))
++		return 1;
++	return 0;
++}
++
++SEC("tc")
++int change_tail_grow_write(struct __sk_buff *skb)
++{
++	__u8 val = 0xab;
++
++	/*
++	 * Drops CHECKSUM_COMPLETE. The new bytes are zero and do not change
++	 * the sum, but the write below can no longer update skb->csum.
++	 */
++	if (bpf_skb_change_tail(skb, skb->len + 4, 0))
++		return 1;
++	if (bpf_skb_store_bytes(skb, skb->len - 1, &val, sizeof(val),
++				BPF_F_RECOMPUTE_CSUM))
++		return 2;
++	return 0;
++}
++
++SEC("tc")
++int store_no_recompute(struct __sk_buff *skb)
++{
++	__u8 val = 0xab;
++
++	/* skb stays CHECKSUM_COMPLETE, but skb->csum is not updated. */
++	if (bpf_skb_store_bytes(skb, skb->len - 1, &val, sizeof(val), 0))
++		return 1;
++	return 0;
++}
++
++char _license[] SEC("license") = "GPL";
 -- 
 2.53.0
 
