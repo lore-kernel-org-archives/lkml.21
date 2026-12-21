@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874940;
-	b=gf1oUq1RLle0oo8o3oVsILaWVZtk+0JjMsLqzSvLCgTycD3gH4v9ryzCvYKxBY7Px0c5
-	 xBv9T6mkft3AnYWZTv8xOYLh7F0P+4x/Tq928TMHytVTMyIJuR4AjpqDI5lVu5n6FSUQX
-	 RlUC5mUcKNRp+/vsYvvYVlzcPaHrBkVdxqXnM6prbSCIqQyfIDV0jpWZqQgPD8UYIEvHf
-	 6A09X480JmkLJQ+JB0fHZAwt5qTH8d9xs/gKpvQM7wXz0TB6AriW1bObsnlXRBKfE2Dn2
-	 ePG5cDpSHCt2ODHb1qkzBS/EE/OBHiUguroq7J9+yassliftmNcb+pmsfWAlwV9635A==
+	t=1797874943;
+	b=pV4XREFVD1OZVx2X1sjQsAMIJKkoyRlxY3oKleMq+PQJtSJNRhx6al03E9DLfOI06IYC
+	 m3sAc5ZCPZNZ5hEcLjV1Srt5VL+tMEN3KKiD8g8Ernad+TrForZCtyAGNASTiYmmabK3O
+	 vJXN0cIXEx3gM6LDKxeBTbTC5Bjs0C605Z1Ky3HmhKItKlxS6R4OFhh22iOthRa7ZDrxG
+	 bf2+fXRdKbw7SSM+jowA1XdfJR/VwLq6AzkaBJEYw2j+5WjAFx9pQU4kepnqIhFtz8hEa
+	 gRXdDOrOvBm9nnSOKWMjxVxrWXO5DvDMHxHFqsmJpZQuuLYHxrNZV1t/ug+a+WMNT8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874940;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874943;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=OjVGHDsgr5TSvtVYZLOuMUs0SsOykBVns3pN/c53Ih8=;
-	b=2exzuceXn8pBS/WNZ2bmNUVd7Fo7IkiHVXBTSwatCXMOtgm4dtz6/UnXOPhHThGt9vAZ
-	 VDVAyJg0m934AIbZy9ENzBzwXJtC4LjW+lSVQkjiR/JbXOpz26nsGUgOcTjUwvLn30tjb
-	 BhgGzKBJN10/oz77mhAe9IV8KD3uVmo+bLnpYSBJTveFl8mEP/Tw/YotzTOu2+LEzVJZd
-	 OxzbozJXm2Axs2lAIzWCmU5VBwHnFRRrC0NakGVN5ELu5oV33t78/cfufmIpXeYZr7mLA
-	 gyK/X4SOnRjYIx7yt/Ag+4LV68kCjOLIgHaraFiqjigc36wVe365ljY2RmDhXFPnVbA==
+	bh=zp1Pzn3rc+S5gj9c32reAs7nKBOTHGYW42DES4nltSE=;
+	b=N4Qqxew1Bc5gjanRVpPCTWMYkr17PZc+7AJ3GYoiNi8+45HPHptdW/ByH/kqquFKsUhM
+	 7gn01XnM3zyLTRCK20vvemuR/V9VQ7xWZ4VWw2jozPWOcfze8Z1eop+tsRU990jMXP31b
+	 fOvmJNPPj1WhtBWluc/s+RILYvcupFgDPAw2czvyBLYsyGbrctDvNU0pxIgffWk4sVhji
+	 VqKmnE2i3NPb4YaFr2ejwe3DtfVMzehfMvUCOHZ/G81lPd7o/3CKkO4p9dz1xp4/Mszf5
+	 4oICddShm/IkKNTBpr/3uIv+K/e9Nz3Q96XmQy725lVoO9tP0KefghLKUI/fvGkE74Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JlJn+drs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXQAHxpV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56AF46164626;
-	Mon, 21 Dec 2026 17:42:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F24F60C3710;
+	Mon, 21 Dec 2026 17:42:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JlJn+drs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09D751F000DA;
-	Mon, 21 Dec 2026 17:42:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXQAHxpV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7996A1F000DB;
+	Mon, 21 Dec 2026 17:42:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874940;
-	bh=OjVGHDsgr5TSvtVYZLOuMUs0SsOykBVns3pN/c53Ih8=;
+	s=k20260515; t=1797874943;
+	bh=zp1Pzn3rc+S5gj9c32reAs7nKBOTHGYW42DES4nltSE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JlJn+drswxjzjrOMgYLEbSwCUfNQ53VfvwqPZCEIp+kZU06rANlwv0yQCRSKGsidX
-	 JnVEoRP/N9qpzT9ZCeI9Kl/lEWJaMvkMGHa/0jwaa06ZtISIqLnN1lJznJnET9cyJf
-	 ps3OhvOjnn0IYvo8LSV86M/oMeUjIxBxVFcfPK7AJQaj+n2p8w892XiptaftKnWAgc
-	 3SRPzvZXFihFYlVgQjmbGyRapNmjLdSrriOtLv1d2/KhouYm8tJMGIE5B98SWgVYVH
-	 CmMRQp1dOWZdoYie8pa8H33QSDRAZX2R+H9eClUOocmeLrJkFrL/TF7p+UEFQeU7TY
-	 naRvfFkEJ3iyw==
+	b=dXQAHxpVhoaVilcK69XhGUzVcYfaBzFLZnVHGYyilhMEovpP84GJi107dRUVa2Wit
+	 YoWfHzQFjkrfwR9lPy+CU2YKLdn+IGJH5h4UrDR6wcCgH7Tit8trHsWcPankHBa48L
+	 oAhStxq3gnOPi8f0wXGGgkPvDi5Z8CxMkZIDogTZyETeA2imc9w18Q8TdDmeicN1xI
+	 GnWDDcT/tcFxBJwwLKohbHZ/SvExU51SLqSK87UH7/2uH96+AAjc+lNRXvBWGIS486
+	 8vl/uzHyJZFDR6zDVU5iBn6JeFr45ZX4bH96jG3+0aMQja87Fm49H02yn0mDIixVb5
+	 O7VN49PpYQmRA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Benjamin Coddington <ben.coddington@hammerspace.com>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
+Cc: Niranjan H Y <niranjan.hy@ti.com>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	trond.myklebust@hammerspace.com,
-	anna@kernel.org,
-	linux-nfs@vger.kernel.org,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] NFSv4.1/pnfs: derive loga_maxcount from the LAYOUTGET reply buffer
-Date: Mon, 21 Dec 2026 12:04:24 -0500
-Message-ID: <20261221171316.1184659-949-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] soundwire: intel_auxdevice: add tac5xx2 family to wake_capable_list
+Date: Mon, 21 Dec 2026 12:04:26 -0500
+Message-ID: <20261221171316.1184659-951-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,334 +70,334 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Benjamin Coddington <ben.coddington@hammerspace.com>
+From: Niranjan H Y <niranjan.hy@ti.com>
 
-[ Upstream commit fcfcf04e9fb9c93b13dc51932ea995ff279c705f ]
+[ Upstream commit 1d4d3198ccce18ec1d58ac41c47e7b2aabba2e94 ]
 
-The client advertises a fixed PNFS_LAYOUT_MAXSIZE (4096) in
-loga_maxcount no matter what reply buffer it actually allocated.  The
-two only happen to agree for layout drivers that cap
-max_layoutget_response at a single page.  Block and SCSI layouts
-allocate a session-sized reply buffer, yet still tell the server it
-must not send more than 4KB of layout: a server whose extent list
-encodes larger than a page returns NFS4ERR_TOOSMALL even though the
-client has ample room to receive it.
+Add tac5572, tac5682 to the wake_capable_list as it can generate jack
+events whilst the bus is stopped.
 
-Set loga_maxcount from the size of the page array allocated for the
-reply.  The client never advertises more than it can receive, and any
-future change to the reply buffer sizing automatically carries its
-wire advertisement with it.
-
-Assisted-by: Claude:claude-opus-4-8
-Signed-off-by: Benjamin Coddington <bcodding@hammerspace.com>
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+Signed-off-by: Niranjan H Y <niranjan.hy@ti.com>
+Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
+Link: https://patch.msgid.link/20260901012812.231057-1-yung-chuan.liao@linux.intel.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `fcfcf04e9fb9` to the checked-out v7.3.6 tree.** Its pNFS
-client can allocate enough space for a block or SCSI layout and still
-tell the server that it can accept only 4096 bytes. A server that honors
-that limit can reject the request, causing an unnecessary fallback to
-I/O through the metadata server. The one-line fix advertises the
-capacity already allocated. It applies cleanly, and I compiled the
-patched `pnfs.o` against this checkout. [Local
-allocator](/home/sasha/linux-cve/fs/nfs/pnfs.c:1166) · [RFC 8881
-§18.43.3](https://www.rfc-editor.org/rfc/rfc8881.html#section-18.43.3)
+The local tree is v7.3.6. TAC5572 and TAC5682 are already supported
+here, but they are missing from the Intel SoundWire wake-capable quirk
+list, so in-band wake while the bus is stopped is not programmed.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 | **NFSv4.1/pnfs · derive.** Set the LAYOUTGET request’s
-`loga_maxcount` from the reply buffer allocated for that request. |
-| 1.2 | All four trailers are `Assisted-by: Claude:claude-opus-4-8`,
-`Signed-off-by: Benjamin Coddington <bcodding@hammerspace.com>`,
-`Reviewed-by: Jeff Layton <jlayton@kernel.org>`, and `Signed-off-by:
-Anna Schumaker <anna.schumaker@hammerspace.com>`. There is no `Fixes`,
-`Reported-by`, `Tested-by`, `Acked-by`, `Link`, or stable `Cc` trailer.
-|
-| 1.3 | The author describes an extent list whose encoded layout exceeds
-4096 bytes but fits the client’s allocated pages. The server returns
-`NFS4ERR_TOOSMALL` because the request advertises 4096. The message
-identifies block and SCSI layouts and gives no affected release, crash
-trace, or individual incident report. |
-| 1.4 | The neutral verb “derive” describes a protocol-correctness fix.
-The body identifies both the incorrect request field and the server
-error it causes. |
+**Step 1.1.** Subject prefix is `soundwire: intel_auxdevice`. The verb
+is `add`. The change puts the TI TAC5xx2 parts TAC5572 and TAC5682 on
+`wake_capable_list`.
 
-### Phase 2 — Diff
+**Step 1.2.** Tags:
+- `Signed-off-by: Niranjan H Y <niranjan.hy@ti.com>` (codec author, TI)
+- `Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>` (Intel
+  SoundWire maintainer, submitter)
+- `Link: https://patch.msgid.link/20260901012812.231057-1-yung-
+  chuan.liao@linux.intel.com`
+- `Signed-off-by: Vinod Koul <vkoul@kernel.org>` (subsystem maintainer)
+- No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, or `Cc:
+  stable`. Absence of those tags is expected for this review.
 
-| Step | Record: |
-|---|---|
-| 2.1 | `fs/nfs/pnfs.c`, **+1/−1**, one hunk in
-`pnfs_alloc_init_layoutget_args()`. |
-| 2.2 | On successful request initialization, the old code assigns
-`PNFS_LAYOUT_MAXSIZE` to `args.maxcount`. The patch assigns
-`args.layout.pglen`, which the function has already set to `max_pages *
-PAGE_SIZE` after allocating those pages. |
-| 2.3 | **Logic and protocol sizing.** `encode_layoutget()` sends
-`args.maxcount` as a 32-bit value. The RPC receive path independently
-uses `layout.pglen` as its page-buffer length. The fix makes those two
-values agree. |
-| 2.4 | **Low regression risk.** Both fields are `__u32`. The decoder
-checks the declared layout-body length against the bytes received, and
-the block/SCSI decoder reads extents from the page array. The change
-requires no new allocation, locking, or lifetime management. |
+Upstream object `1d4d3198ccce18ec1d58ac41c47e7b2aabba2e94` matches this
+message. It is not an ancestor of `HEAD`.
 
-Sources for the sizing and decoding checks are the [argument
-types](/home/sasha/linux-cve/include/linux/nfs_xdr.h:254), [wire
-encoder](/home/sasha/linux-cve/fs/nfs/nfs4xdr.c:2058), [RPC receive
-setup](/home/sasha/linux-cve/fs/nfs/nfs4xdr.c:3122), [reply
-decoder](/home/sasha/linux-cve/fs/nfs/nfs4xdr.c:6140), and [block/SCSI
-extent decoder](/home/sasha/linux-
-cve/fs/nfs/blocklayout/blocklayout.c:663).
+**Step 1.3.** The body says these parts can generate jack events while
+the SoundWire bus is stopped. That is the same failure mode used for
+every existing entry in this table (for example cs42l44, es9356). No
+stack trace and no version range in the message. The root cause is that
+the controller only treats listed parts as wake-capable at enumeration
+time.
 
-### Phase 3 — Git history
+**Step 1.4.** This is a hardware quirk, not a hidden cleanup. The table
+exists because firmware does not report wake capability in time for
+device-number allocation.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes the current assignment to `83026d80a16e`, a
-retry refactor. Earlier history shows `b1f69b754ee3` introduced the
-4096-byte advertisement in v2.6.37. `35124a0994fc` then added session-
-sized receive pages while retaining that assignment. The resulting
-mismatch dates to **v2.6.39**. Both commits are ancestors of local
-`HEAD`. |
-| 3.2 | The candidate has no `Fixes:` target. The introduction above was
-verified from the historical diffs and release-tag ancestry. |
-| 3.3 | The immediately preceding upstream commit, `28c950413605`,
-handles `NFS4ERR_TOOSMALL`. Its local counterpart is `db9ff4e24e34`.
-That change suppresses repeated layout requests after failure. The
-candidate prevents an avoidable failure on the first request. |
-| 3.4 | Benjamin Coddington is a regular NFS client contributor. His
-local history includes the companion error-handling fix and several
-filelayout and flexfiles fixes. `MAINTAINERS` lists Anna Schumaker and
-Trond Myklebust for the client, and Jeff Layton as a server co-
-maintainer. |
-| 3.5 | The candidate uses only fields and allocation logic already
-present. Subsequent series commits add retry, oversized-reply handling,
-and size learning. None is required to advertise the buffer that v7.3.6
-already allocates. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list research
+**Step 2.1.** One file, `drivers/soundwire/intel_auxdevice.c`, two lines
+added, none removed. The only edit is two rows in `wake_capable_list[]`.
+Scope is a single-file quirk addition.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` identified patch 2/6 in v1 on August 13 and v2 on
-September 4, 2026. Both submissions and the upstream commit have the
-same patch ID. V2 was the latest revision found. Jeff Layton reviewed
-the series. His comment concerned patch 1, as did Anna Schumaker’s later
-question about errno translation. I found no objection to patch 2 in
-either thread. [V1 review](https://lore.kernel.org/linux-
-nfs/87bd83fcbd5622579460411db8862b7e5fcbc076.camel@kernel.org/) · [V2
-patch](https://lore.kernel.org/linux-nfs/00b6104da8c79abb2213c3ef9deed7d
-b63330a55.1788453839.git.bcodding@hammerspace.com/) |
-| 4.2 | `b4 dig -w` identified Benjamin Coddington, Trond Myklebust,
-Anna Schumaker, `linux-nfs`, Jonathan Curley, Mike Snitzer, and Jeff
-Layton as original participants. Layton supplied the review trailer. |
-| 4.3 | The author reports wire testing against `reffs` at **2 and 64
-flexfiles stripes**, exercising both a server returning
-`NFS4ERR_TOOSMALL` and one sending an oversized reply. This is series-
-level testing. I found no separate block/SCSI runtime result or
-affected-user count. [Test report in the cover
-letter](https://lore.kernel.org/linux-
-nfs/cover.1788453839.git.bcodding@hammerspace.com/) |
-| 4.4 | Patch 1 handles fallback. Patch 2 corrects the advertisement.
-Patches 3–5 grow the buffer on retry, handle oversized replies, and
-remember a successful larger size. Patch 6 changes flexfiles stripe-
-array allocation. Patch 2 independently benefits layouts for which the
-initial allocation already exceeds 4096. |
-| 4.5 | The cover letter explicitly nominates patch 1 for stable. The
-stable-list search found the companion fallback fix. I found no separate
-reviewer nomination or objection for patch 2. |
+**Step 2.2.** Before, manufacturer `0x0102` parts `0x5572` and `0x5682`
+fall through `is_wake_capable()` and return false. After, those IDs
+return true. Enumeration, device-number assignment, and `program_sdi`
+then treat them as wake-capable. No error-path or hot-path logic
+changes.
 
-### Phase 5 — Call paths
+**Step 2.3.** Hardware quirk / device-ID addition. `is_wake_capable()`
+is consulted from:
+- `intel_get_device_num_ida()` — wake-capable parts take system-wide
+  device numbers `SDW_INTEL_DEV_NUM_IDA_MIN` (6) through
+  `SDW_MAX_DEVICES` (11)
+- `intel_put_device_num_ida()` — those numbers are released from that
+  IDA
+- `generic_new_peripheral_assigned()` — calls `hw_ops->program_sdi()`
+  only when the part is wake-capable
 
-| Step | Record: |
-|---|---|
-| 5.1 | `pnfs_alloc_init_layoutget_args()` is the only modified
-function. |
-| 5.2 | It has three direct callers: `pnfs_update_layout()` for ordinary
-layout acquisition, and `_lgopen_prepare_attached()` and
-`_lgopen_prepare_floating()` for OPEN compounds. The OPEN path requires
-the driver’s `PNFS_LAYOUTGET_ON_OPEN` flag. The local block and SCSI
-drivers use the ordinary I/O path. |
-| 5.3 | `max_response_pages()` derives a page count from the session
-forechannel response size. The allocator applies any driver cap, calls
-`nfs4_alloc_pages()`, then records the allocated byte count in `pglen`.
-|
-| 5.4 | An ordinary file read can reach NFS page I/O, the block driver’s
-`bl_pg_init_read()`, `pnfs_generic_pg_init_read()`,
-`pnfs_update_layout()`, and the changed allocator. The write path has
-corresponding callbacks. A user with file access on an established mount
-can reach this path. |
-| 5.5 | GETDEVICEINFO also derives its advertised limit from receive
-sizing, with its own overhead adjustment. For LAYOUTGET, the remaining
-`PNFS_LAYOUT_MAXSIZE` in `decode_layoutget_maxsz` contributes to XDR
-reply-size accounting. The receive page vector takes its length from
-`pglen`. |
+`intel_program_sdi()` (ACE 2.0+ ops) sets `BIT(dev_num)` in the HDA
+multi-link `LSDIID` register via `hdac_bus_eml_sdw_set_lsdiid()`. The
+register comment states that `LSDIID` is filled in by hardware for HDA
+links and must be programmed by software for alternate links, which is
+what SoundWire is.
 
-The relevant call sites are in [NFS page I/O](/home/sasha/linux-
-cve/fs/nfs/read.c:64), [block-layout dispatch](/home/sasha/linux-
-cve/fs/nfs/blocklayout/blocklayout.c:943), [layout
-acquisition](/home/sasha/linux-cve/fs/nfs/pnfs.c:2317), [OPEN
-preparation](/home/sasha/linux-cve/fs/nfs/pnfs.c:2498), and
-[GETDEVICEINFO sizing](/home/sasha/linux-cve/fs/nfs/pnfs_dev.c:107).
+Device number assignment runs in `sdw_assign_device_num()` before the
+codec driver probe. `tac5xx2_sdw_read_prop()` runs only after probe
+(`drivers/soundwire/bus_type.c`), and it does not set `wake_capable`
+itself. At enumeration the slave property is still zero, so the quirk
+table is the only input. Clock-stop `WAKE_UP_EN` in
+`sdw_slave_clk_stop_prepare()` uses `slave->prop.wake_capable` later and
+is not what this patch changes.
 
-### Phase 6 — Local applicability
+The IDs match the codec already in this tree: `SDW_SLAVE_ENTRY(0x0102,
+0x5572, 0)` and `SDW_SLAVE_ENTRY(0x0102, 0x5682, 0)` in
+`sound/soc/codecs/tac5xx2-sdw.c`, and the same vendor/part pairs in
+`sound/soc/sdw_utils/soc_sdw_utils.c`. The struct field order is
+`{mfg_id, part_id}`.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
-Makefile agrees. The checkout records the allocated capacity at
-`pnfs.c:1194`, then assigns the fixed limit at `pnfs.c:1213`. |
-| 6.2 | **Clean apply.** `git apply --check --index` accepted the
-upstream diff. I applied it to a temporary copy of the local source and
-compiled `pnfs.o` against the checkout’s x86-64 configuration with
-`CONFIG_NFS_V4=y` and `CONFIG_PNFS_BLOCK=y`. |
-| 6.3 | The existing fallback fix maps the error to `-EMSGSIZE`, sets
-the failure bit for the layout I/O mode, and returns no segment. Generic
-block-layout page I/O then uses the metadata server. The fixed 4096-byte
-advertisement is still present. |
+**Step 2.4.** The change is obviously correct and limited to two part
+IDs. Machines without these parts do not match. The IDA pool is consumed
+only when such a device is actually enumerated. Vinod Koul applied it
+the same day with no requested changes.
 
-### Phase 7 — Subsystem context
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT, filesystem-specific.** The changed code belongs to
-the maintained NFS client and serves pNFS layout acquisition. |
-| 7.2 | The latest 20 local `fs/nfs/` commits include pNFS fallback,
-filelayout, flexfiles, and local-I/O fixes. The subsystem is active. The
-historical diffs establish the age of this particular bug. |
+**Step 3.1.** `git blame` shows the table was introduced by
+`e66f91a2d10b9` (2023-07-31, Pierre-Louis Bossart), “add hybrid IDA-
+based device_number allocation”. That commit states ACPI does not
+provide wake information before enumeration, so a quirk table is
+required and is expected to grow for each new headset codec. Later rows
+(cs42l43, cs42l44, cs42l45, cs42l49, CS47L47, rt721, es9356) were added
+the same way and are already in this tree. The TAC rows are not.
 
-### Phase 8 — Impact and risk
+**Step 3.2.** No `Fixes:` tag. The behavior being corrected is the
+missing quirk, not a regression of a single later commit.
 
-| Step | Record: |
-|---|---|
-| 8.1 | The clearest beneficiaries are pNFS block and SCSI clients.
-Their drivers leave `max_layoutget_response` unset and receive session-
-sized page arrays. Filelayout and flexfiles specify 4096, which rounds
-to one page. On a 4 KiB-page kernel they still advertise 4096 after this
-patch. On a larger-page kernel even those drivers can advertise more. |
-| 8.2 | The request must need a new layout, the server’s required
-encoded layout must exceed 4096 bytes, and the larger reply must fit the
-allocated pages and the session response limit. This is a size-dependent
-condition during normal I/O. Its deployment frequency is unverified. |
-| 8.3 | **MEDIUM.** The client can lose use of pNFS for an affected file
-and I/O mode. In this tree, the fallback sets a failure bit with a
-120-second retry interval, and reads or writes can proceed through the
-metadata server. The demonstrated consequence is loss of the intended
-data path. |
-| 8.4 | **Favorable.** The fix restores layout acquisition for the
-affected requests at the cost of changing one wire value. The practical
-limits are the existing fallback and servers that return only small
-layouts. For example, the local Linux NFS server caps block extent-list
-sizing at its own `PAGE_SIZE`. [Client retry logic](/home/sasha/linux-
-cve/fs/nfs/pnfs.c:536) · [I/O fallback](/home/sasha/linux-
-cve/fs/nfs/pnfs.c:2924) · [Server extent sizing](/home/sasha/linux-
-cve/fs/nfsd/blocklayout.c:118) |
+**Step 3.3.** Recent history of this file is a sequence of one-line
+wake-list additions. This patch is standalone (not “patch X/Y”). The
+codec driver landed in this tree as `38c89fededd5a` (2026-05-07, “ASoC:
+tac5xx2-sdw: add soundwire based codec driver”). The MTL ACPI match is
+`c4e19a93df81a` the same day. Both are ancestors of `HEAD`. No
+prerequisite commit is missing.
 
-### Phase 9 — Stable decision
+**Step 3.4.** Bard Liao is the Intel SoundWire maintainer and has a long
+series of commits under `drivers/soundwire/`. Niranjan H Y is the
+tac5xx2 codec author (`38c89fededd5a` and follow-ups). Vinod Koul is the
+SoundWire maintainer who applied it.
 
-**9.1 Record:** The case for backporting is the verified wire mismatch,
-the avoidable fallback during ordinary file I/O, the existing multipage
-decoder, maintainer review, clean application, and successful local
-compilation. The limits are the narrower affected population,
-functioning metadata-server fallback, and series-level scope of the
-reported runtime tests. A dedicated block/SCSI interoperability run and
-deployment prevalence remain unverified.
+**Step 3.5.** The patch uses only `wake_capable_list`, which is present.
+`program_sdi` exists on `sdw_intel_lnl_hw_ops`. No new helper or
+structure is required. It applies on its own.
 
-**9.2 Record:** Assessment against the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8).
+## Phase 4: Mailing list
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The advertised value matches the
-receive-page length. The author wire-tested the series, and the patched
-local source compiled. |
-| Fixes a real bug | PASS | The client advertises a smaller maximum than
-it allocated, giving a conforming server a reason to reject the request.
-|
-| Important user impact | PASS | An affected file loses use of the pNFS
-data path. The existing fallback limits severity to medium. |
-| Small and contained | PASS | One assignment, one function, one file. |
-| No new feature or API | PASS | Uses existing request and reply fields
-in the existing LAYOUTGET operation. |
-| Applies to this tree | PASS | Exact upstream diff passed the
-index/worktree applicability check and the patched object built. |
+**Step 4.1.** `b4 dig -c 1d4d3198ccce` found one revision only:
 
-**9.3 Record:** No exception category is needed. This is a protocol-
-correctness fix.
+https://patch.msgid.link/20260901012812.231057-1-yung-
+chuan.liao@linux.intel.com
 
-**9.4 Record:** Backport the single commit to v7.3.6. Its standalone
-benefit is correcting the first request whenever the client already has
-sufficient receive space.
+v1, 2026-09-01, Bard Liao. The applied commit is that v1. Openwall has
+the full message and Vinod Koul’s reply the same day: “Applied, thanks!”
+with commit `1d4d3198ccce`. No NAK, no revision requests, no stable
+nomination in the thread.
 
-### Verification
+**Step 4.2.** Original recipients from `b4 dig -w`: `linux-
+sound@vger.kernel.org`, Vinod Koul, Pierre-Louis Bossart, Peter
+Ujfalusi, Bard Liao, Niranjan H Y. The subsystem maintainer and the
+Intel SoundWire developers were on the patch.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited upstream history. `git
-show -s --format=fuller` confirmed the hash, author, body, and four
-trailers. |
-| 2 | `git show --numstat` and the full hunk confirmed +1/−1. Read the
-local allocator, field declarations, XDR encoder and decoder, SunRPC
-page setup, and block extent decoder. They establish allocation size,
-wire value, receive length, and decode bounds. |
-| 3 | Used line-limited blame, path-limited `git log -S` and `-G`,
-historical diffs, and release-tag ancestry checks to distinguish the
-original constant from the later multipage mismatch. Inspected the
-candidate’s parent, subsequent series commits, local file history,
-author history, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read both
-threads and compared patch IDs. Both revisions and the commit yielded
-`f31226b343e6`. Direct lore web requests were denied and some individual
-thread fetches returned 503. The recovered mailboxes supplied the
-reviews, cover letter, and test report. An exact stable-list search
-returned no match, while a broader search found the companion fix.
-Verified the error semantics against [RFC 8881
-§18.43.3](https://www.rfc-editor.org/rfc/rfc8881.html#section-18.43.3).
-|
-| 5 | Semcode was unavailable. `git grep` found all three direct
-callers. Read file-operation dispatch, page-I/O setup, driver callbacks,
-OPEN guards, RPC construction, and GETDEVICEINFO sizing to verify
-reachability and the comparison. |
-| 6 | `git describe`, the Makefile, and `git rev-parse` identified
-v7.3.6. Read the unchanged local assignment and the companion fallback
-code. The apply check passed, the temporary patched object compiled, and
-the reviewed source files had no working-tree changes. |
-| 7 | Checked the NFS client entry in `MAINTAINERS` and the 20 most
-recent path-limited `fs/nfs/` commits for ownership and activity. |
-| 8 | Checked driver initializers, Kconfig, page rounding, error
-translation, failure-bit timeout, metadata-server fallback, and the
-Linux server’s extent cap. These establish the affected configurations
-and failure mode. **Unverified:** deployment frequency, number of
-affected users, and an end-to-end block/SCSI run on v7.3.6. |
-| 9 | Compared the verified behavior, size, testing, and applicability
-with the checkout’s stable rules. The recommendation rests on the client
-correctness defect and its local I/O consequence. |
+**Step 4.3.** No `Reported-by` or bug link in the commit. A later Ubuntu
+report, Launchpad 2167689 (mail archive, 2026-11-23), describes NVL
+systems with this codec family failing to resume from suspend because
+the codec was not wake-capable, and names `1d4d3198ccce` as the kernel
+fix. That report is distro text, not an upstream `Reported-by`. The code
+path above is what makes an in-band wake invisible: `LSDIID` never gets
+`BIT(dev_num)`.
+
+**Step 4.4.** Single patch, not a series. The 7.4 SoundWire pull lists
+it next to the same kind of additions for rt718 and rt766/rt767. Nothing
+else in the series is required for these two IDs.
+
+**Step 4.5.** No stable-list discussion turned up. Lore itself returned
+an anti-bot page to a direct fetch; `b4` and the openwall copies are the
+thread.
+
+## Phase 5: Call paths
+
+**Step 5.1.** Modified data, not a new function: `wake_capable_list`.
+Readers are `is_wake_capable()`, used by `intel_get_device_num_ida()`,
+`intel_put_device_num_ida()`, and `generic_new_peripheral_assigned()`.
+
+**Step 5.2.** `sdw_master_ops` in this file sets `.get_device_num`,
+`.put_device_num`, and `.new_peripheral_assigned` to those three
+functions. `sdw_assign_device_num()` in `drivers/soundwire/bus.c` calls
+them when a peripheral is enumerated. That runs for every Intel
+SoundWire peripheral on probe and after clock-stop re-enumeration.
+`hda_sdw_probe()` in `sound/soc/sof/intel/hda.c` selects
+`sdw_intel_lnl_hw_ops` (the ops that implement `program_sdi`) when
+`hw_ip_version >= SOF_INTEL_ACE_2_0`. This tree has Lunar Lake (ACE
+2.0), Panther Lake (ACE 3.0), and Nova Lake (ACE 4.0) on that path.
+Meteor Lake is ACE 1.0 and uses `sdw_intel_cnl_hw_ops`, which has no
+`program_sdi`; the device-number half of the quirk still runs there.
+
+**Step 5.3.** `program_sdi` calls `hdac_bus_eml_sdw_set_lsdiid()`, which
+ORs `BIT(dev_num)` into `LSDIID`.
+
+**Step 5.4.** Reachable on every boot that enumerates a TAC5572 or
+TAC5682 on an Intel SoundWire link. Jack insertion while audio is idle
+(bus clock-stopped) is the normal laptop path, not an error path. The
+codec’s UAJ/jack code is in `tac5xx2-sdw.c` (`tac5xx2_set_jack`,
+`tac5xx2_jack_init`).
+
+**Step 5.5.** The same two-line pattern is already used for Cirrus,
+Realtek, and Everest parts in this file. No second copy of the bug
+remains for these two part IDs. TAC5672 (`0x5672`) is a sibling with a
+jack DAI and is not in this patch; that does not make these two entries
+wrong.
+
+## Phase 6: This tree
+
+**Step 6.1.** `git describe HEAD` is `v7.3.6` (`VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`). `wake_capable_list` is present and ends
+at `{0x04b3, 0x9356}`, which is the patch context. `{0x0102, 0x5572}`
+and `{0x0102, 0x5682}` are absent. `git merge-base --is-ancestor
+1d4d3198ccce HEAD` is false. The codec driver and the MTL machine
+entries for both parts are in this tree. ACE 2.0+ controllers that honor
+`program_sdi` are in this tree.
+
+**Step 6.2.** Clean apply. The surrounding entries and
+`is_wake_capable()` match the patch. No backport edit is required.
+
+**Step 6.3.** `git log --grep=tac5 -- drivers/soundwire/` is empty. No
+other fix for this gap is in the file.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** SoundWire Intel aux manager, `drivers/soundwire/`.
+Importance is driver-specific: Intel laptops with these TI codecs. The
+controller is on the suspend/resume and jack path, so a missed wake is a
+real functional failure for those machines.
+
+**Step 7.2.** The file is actively maintained. The quirk table has been
+extended repeatedly through 2026, which is the design the 2023 commit
+described.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Users of TAC5572 or TAC5682 on Intel SoundWire. This tree
+already binds those parts on Meteor Lake (`soc-acpi-intel-mtl-match.c`,
+topologies `sof-mtl-tac5572.tplg` and `sof-mtl-tac5682.tplg`). ACE 2.0
+and newer controllers in this tree are where `program_sdi` makes the
+missing entries drop in-band wake.
+
+**Step 8.2.** Trigger is enumeration of those part IDs, then a jack or
+other peripheral wake while the bus clock is stopped (idle audio or
+suspend). An unprivileged user plugging in a headset hits the jack path.
+It is not a timing race.
+
+**Step 8.3.** Failure mode is a dropped in-band wake: jack events while
+the bus is stopped are not recognized, because the device number is
+outside the wake pool and `LSDIID` is not programmed. The Ubuntu NVL
+report describes a stronger symptom, resume from suspend failing until
+this list is updated. Severity is high for the machines that have the
+codec. It is not a memory-safety bug.
+
+**Step 8.4.** Benefit is restoring wake and jack detection for hardware
+this kernel already supports. Risk is two table entries gated on exact
+manufacturer and part IDs, the same change already used for the other
+codecs in the list. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+For backporting: the quirk infrastructure and both codecs are already in
+v7.3.6; without the IDs, ACE 2.0+ never programs `LSDIID` for them; the
+patch is two lines and matches this file; the SoundWire maintainer
+applied it; it is the same class of hardware quirk stable already
+carries in this file.
+
+Against: no upstream `Tested-by` or `Cc: stable`; the commit text only
+mentions jack events, and the suspend-resume wording comes from a distro
+bug rather than the patch discussion; Meteor Lake (the platform with
+explicit ACPI matches here) uses the CNL ops, so `program_sdi` is a no-
+op there and only the device-number pool changes; TAC5672 is not
+included.
+
+Stable checklist:
+1. Obviously correct and tested: PASS. Mechanical ID addition,
+   maintainer applied v1 unchanged. No separate `Tested-by`.
+2. Fixes a real bug that affects users: PASS. Wake-capable parts already
+   supported in this tree are omitted from the enumeration quirk.
+3. Important issue: PASS. Missed in-band wake while the bus is stopped
+   (jack detection; distro report also cites failed resume).
+4. Small and contained: PASS. Two lines, one table.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS. Context matches; dependencies are
+   present.
+
+Exception category: hardware quirk / device-ID addition to an existing
+driver.
+
+This should be backported to v7.3.6.
+
+Verification:
+- [Phase 1] Commit message tags recorded from the provided message and
+  confirmed with `git show -s 1d4d3198ccce`
+- [Phase 2] Local `wake_capable_list` read at
+  `drivers/soundwire/intel_auxdevice.c` lines 48–88 and call sites at
+  135–153, 265–284; IDs checked against `tac5xx2-sdw.c` slave entries
+  and `soc_sdw_utils.c`
+- [Phase 2] `sdw_slave_clk_stop_prepare()` uses `prop.wake_capable`
+  only; the quirk list is not on that path
+- [Phase 3] `git blame -L 53,77` attributes the table to
+  `e66f91a2d10b9`; codec added by `38c89fededd5a`; MTL match
+  `c4e19a93df81a`
+- [Phase 3] `git merge-base --is-ancestor 1d4d3198ccce HEAD` exit 1;
+  `git log --grep=tac5 -- drivers/soundwire/` empty
+- [Phase 4] `b4 dig -c 1d4d3198ccce`, `-a` (v1 only), `-w` (linux-sound,
+  Vinod Koul, Pierre-Louis Bossart, Peter Ujfalusi, Bard Liao, Niranjan
+  H Y)
+- [Phase 4] Openwall copies of the submission and Vinod Koul’s “Applied”
+  reply; direct lore fetch blocked by anti-bot
+- [Phase 4] Ubuntu LP 2167689 text seen via web search of the ubuntu-
+  bugs mail, naming this commit for NVL resume failure
+- [Phase 5] Call chain: `sdw_assign_device_num` →
+  `intel_get_device_num_ida` / `generic_new_peripheral_assigned` →
+  `intel_program_sdi` → `hdac_bus_eml_sdw_set_lsdiid`; ops selection in
+  `hda_sdw_probe()`
+- [Phase 6] `git describe HEAD` = v7.3.6; Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6; list context matches the patch
+- [Phase 7] File history is a series of wake-list additions through 2026
+- [Phase 8] `SDW_INTEL_DEV_NUM_IDA_MIN` is 6, `SDW_MAX_DEVICES` is 11;
+  LNL/PTL/NVL `hw_ip_version` values confirmed in `lnl.c`, `ptl.c`,
+  `nvl.c`; MTL is ACE 1.0 and does not use `program_sdi`
+- UNVERIFIED: Did not load the Launchpad page itself, only the mailed
+  bug text from search results. Did not run the codec on hardware.
 
 **YES**
 
- fs/nfs/pnfs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/soundwire/intel_auxdevice.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/fs/nfs/pnfs.c b/fs/nfs/pnfs.c
-index 0af3a02cea6fb..90ca629aedc09 100644
---- a/fs/nfs/pnfs.c
-+++ b/fs/nfs/pnfs.c
-@@ -1211,7 +1211,7 @@ pnfs_alloc_init_layoutget_args(struct inode *ino,
- 				lgp->args.minlength = i_size - range->offset;
- 		}
- 	}
--	lgp->args.maxcount = PNFS_LAYOUT_MAXSIZE;
-+	lgp->args.maxcount = lgp->args.layout.pglen;
- 	pnfs_copy_range(&lgp->args.range, range);
- 	lgp->args.type = server->pnfs_curr_ld->id;
- 	lgp->args.inode = ino;
+diff --git a/drivers/soundwire/intel_auxdevice.c b/drivers/soundwire/intel_auxdevice.c
+index 9b1465af26458..ece5fba7c6b76 100644
+--- a/drivers/soundwire/intel_auxdevice.c
++++ b/drivers/soundwire/intel_auxdevice.c
+@@ -74,6 +74,8 @@ static struct wake_capable_part wake_capable_list[] = {
+ 	{0x025d, 0x721},
+ 	{0x025d, 0x722},
+ 	{0x04b3, 0x9356},
++	{0x0102, 0x5572},
++	{0x0102, 0x5682},
+ };
+ 
+ static bool is_wake_capable(struct sdw_slave *slave)
 -- 
 2.53.0
 
