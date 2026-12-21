@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839584;
-	b=x9ujSvMw2x9/955oTtRt61CISxoFcEfZGNvMPbbzlQonAK5mDlBnuRAhjSIzUYl7R+NV
-	 V1fHcKwcge6POarKsyKolT1kLoL6w8uzJx5bpqcsXShiHKkrN/fJbxFn7aBNvbrenW0AZ
-	 yPTRdw+bGxyLKf3xLCp95s8gepPG3bmUez2jqr3pFc4lsnW4SG1SGTh1gLK4dS7+b1CcX
-	 7lBQ4ss6A3naRhMmstFYDGO8idEsOXb/0JWhj6c0tsZEHUh7CX3TF5uS9i7vW8UTHNJKx
-	 e7LaG53yMaYoMctdPb4mFDcItVE002BSOVEqZEFBdXVEAVEMq5QDU/4gsSA3iJqOcDA==
+	t=1797839579;
+	b=sGaTKrR+wynj6X2llMxkqrEPUOTMOAjhXhvtWctX8aDARlCD7IRLSKSgWxDtFs10f6L6
+	 crvsQaPwh1yq2Ch55lA/GJEQ8NSiQiqL/dJqcyKige5jKia3w/b2O5zjoLCi1lH0Ef62N
+	 6xfHZTSiqvfAv/2fGCOl75NCTdor95LRyfU2gCe4OsXq1BMqomyECZJk1k40L2MtP3J8C
+	 tS3Wa9GxkwpU8seriYxeEgqakYsfs8PhuswYw/jHxhmASIu01IEsocvfyrugFqthjg7ls
+	 CKRobh/O8AORgvCPWbbOa8xX5GZJaTylPJ9c6soBlKsn+PNPbk03Z7fSIEL9u4RV5lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839584;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839579;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZYewANSOImo8vKr/5ExSCS1nFBtxJEo7zliM3r3s7Yg=;
-	b=kO2ISreK+fTdNjBAt+CAryUccw8IqJhO38hqp9DMl4LTO4BxZvaBAA2nlFAZgDK5jc2D
-	 VrTqgAPvxTmEy9+dB4Lwl7HSRFWOvFA/KSxzHyQ+fWCfeMJ7f3m6jJ9zEIBpSlAuTSVqe
-	 b/1tlLNNYB44RnOvLT5PF6TaQVr1MC6pqzCsVGgGVlt9bltYuJTop98CdDmsByoxFcWBg
-	 p3uJ5GPP80tHH6eMFsGklxI2zDt6eExKv9QiKHSqI1A6Lf7FKHLxUvnxmC1V608G9yghV
-	 tLStMrV+AhG5L+8cUUuNYrosVambjFtM0KBFjSkwyA8ry23c62FMhiCr61a3+4VayZw==
+	bh=E3cON2n3AKT+AkcINlbnvlIZoxzUcvsxJzFwnkHnugw=;
+	b=ve9bCvXit2pTUSi6H3gPHv9R/aeUnloFcFs+58LBm/wnqFaPxMRNZsdatuI7MOcmRhb9
+	 HaSMjLyPKzJxk/c9+X17LQTFwZHzJZNqOhEs9VI1ocdGftippM4vqlyCrrwfPFd4A0Pv4
+	 /DONQX/jq/RxUoTjLyqqYgaGoHtP+BKk4M1c5nIKHkvMqP+WCbqJyhi6n9UDRniaNn3qx
+	 8kVdozaeQKR2g6XbLRMWOPmEXxrYFJPHR1APa5L2rKaLi5opOq1DVYP5gbMyRQB+ZAfiY
+	 nD+S+Yqqe7YQUXF1fjPbZg6T0RfnN26RLVqykccPsPQlfsNOrdrNuFKDhN0EbVMWomA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ionos.com;
 	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=A1xZLR8+;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=a7guWrUJ;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F8C46073DDD
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:53:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F8C46073DDD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02BDC60710F7
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:52:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02BDC60710F7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=A1xZLR8+
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso453100f8f.3
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 23:53:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=a7guWrUJ
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ee39ea767aso1773729f8f.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 23:52:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1797839582; x=1798444382; darn=vger.kernel.org;
+        d=ionos.com; s=google; t=1797839577; x=1798444377; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZYewANSOImo8vKr/5ExSCS1nFBtxJEo7zliM3r3s7Yg=;
-        b=A1xZLR8+ed9vzvDUnkKRfF+w3ih7SUShP7IvQTI9apaKsAHytOd0OaYPWTIc6kMFeS
-         Hs4Z1drNctNYUJ8Xwa86F6R30JXKyhaqPkWO8z0kSkVit8yZZdU9mZZYGPSzv6hHpCY6
-         5ouC/OF2WrroftHfoL8nCkYaiAtDkBFPeX6WZuVy/wFoGVL39/UhlHQ/zJbsfdUnwsg+
-         699PU7rs9dn5CW73Aaw2ZOt5XyvD/QtsgiXJ4vejBB/IltsQrEwGsuxxCjVlVW+sQpH1
-         0oKG7sKGgcxDluYy2y+KLaFh1EP8VdOy+pRSPnBagSBGmcyHzaJTrZzw8aZuJ6WLs7jy
-         GZww==
+        bh=E3cON2n3AKT+AkcINlbnvlIZoxzUcvsxJzFwnkHnugw=;
+        b=a7guWrUJatEoGorIcPMxvpHHxt5QtZ34VyNh73Qd6t95Hwf/kS8ElP2hZeSyFZeiwO
+         tM6JXCJFhFeDdQI2Hno/YSM0IXjmLXb2DI+UkM2wPcrpIoDhr2qzPZT9fQoaDWGigzMr
+         VzZqSgSM7c/P83O74jNE/j9kiYgwdAsz5jdnLs2bN34SHb0Fr8DjTf4cHc50e3aWXDM3
+         DDIDmWQvvFq4S428PgNTnGVIHng1S/ad4xeUEZoYk2LI9fjlROracZ1708HOLS2hklpO
+         1A2m4HYq/ufSWSHzVGbNVpH2k6xfPD1PiZYMDOy5YhIQVyRqOjdPHtGfGBhRJ1Qwe2fl
+         KMpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797839582; x=1798444382;
+        d=1e100.net; s=20260707; t=1797839577; x=1798444377;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZYewANSOImo8vKr/5ExSCS1nFBtxJEo7zliM3r3s7Yg=;
-        b=kSXADt9hDHLAm8eXGnDEN3n6dcdHvxJd4AyCIYK/ylUE3scRn8jgsJgnyZMzAmxE8T
-         A2M8GkQqtOZQz/EL7VOBUp40JrpwlCM7J8EL98R6daNHm/msLYZFsgpjPqSChNF02ZGb
-         xydP4/7UWM6M/rKSbyQp8zbfLjrpRxSZg/+7kazH6ofoD9XNeZbed9vA0JCkxF17lvpn
-         SSrj0sDEHybdQV3DtfsyGQN1lAFegK4/HhoBa3uDb8iBrxpNFLg4TsOqks/JR6eH8q/D
-         diyB2LBPu+5zeosg/0sKT6ZZ/2eaJevhbAUk36afYslpZRtxzFLYtaJtrO3/elTxywBA
-         dg/w==
-X-Forwarded-Encrypted: i=1; AL+hErE0eTktKmiUkf1Lk8wIRHlu87foH+iBZiSiM4gfTcAkDNuTF5Bk/s5VUdhUJ6M8SD8fG6fU/jiJVGsVlRQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFD7akiPq/rnr/Rc+tzJi3F8aRldoEwu38iX7aDdT77X9V1Px7a
-	7KSGB5QHZD8q1di6whuvKE8J7IVsSqRHEpdM2snm9Kcl9rahaeyC6N0p6w1M2CkAHOs=
-X-Gm-Gg: AZFdTZfS17e8JrD0+m0EyLAHDoBd0hbq7YuKQ7CgQhfDaPhrY0fArjpicp8SjdEMnsq
-	kopWuEh4C3+cZ+RoTDv85a6BqVxnJiwDnhpACp9RBuMagB96pxal2wFC7g8D6UDoODPakdnkxoY
-	RNSHjSHICwPrHxKsfHiPcj/bcWkGWzqVjrcG6wgLvZw97bm1OrrzRgld/rNvz7QllCmOZsroeuj
-	9rzxujg6a8B27bD9DOPKobCN5pyZ3fdA/TH5muBhMdfq8gnugxFbOn5uIubXnpkt7xW/jyHEQhN
-	UXW4DZhP8WxtzIbjxrg6DekkWZ4DqEI+mjqw1FMNYdWWnzpzOSuUiemRWjazfC1HhMs5hXhNcQM
-	XVfCTGq2BX3ZXM/k1yv6rVw2kGWLnfvJXhpSOnlIr6N1eUH02cttTM3wNGoQ4X4supz85akI29A
-	owD4dZ4tDm1ziogtkkGZzsWrYYD4HJ2rY6wE8s6q2GAQYGiNs40lq5xJeXswlzmxgdkOSAIo09/
-	DEpxS4u+AWRr8KSHTM41nBttMflRhQPBMoozpPCdUzFf+sMttHAR1Fnd1TuO77vrFw28D2Pzo+N
-	hE+azlAkmJmsezcCtipllm3Y3D9ejHz8LjfDIpTs2JMZSNQfRMilUdoG0W7UWhIjoanKljDrz0D
-	vJ62q1nncNFiGQwYedsLdwDfyepOQvlUUQ5ltTDAYySCQLX4k7A==
-X-Received: by 2002:a05:6000:4d1:b0:4ef:b417:8a8f with SMTP id ffacd0b85a97d-4efb4179cb1mr4318024f8f.56.1797839582614;
-        Sun, 20 Dec 2026 23:53:02 -0800 (PST)
+        bh=E3cON2n3AKT+AkcINlbnvlIZoxzUcvsxJzFwnkHnugw=;
+        b=PC/N0oA+/XAOpa5fHQhChyOyn1ADCPWXQ3sv4Y67ILG2wsZtJrepGDtR8qbPEtZtmz
+         CxbzQgt+xDb7kvruPwM0ilvWuBijpodEy0x1VxcSGB1bRjNszYYrRgif88wdUj1D2FY8
+         8pFk4bp3qMSh3PDsNuHEPnFVGYu8pW+M3MKgwLcOyw4S92azBzAAeLiuY+mqHkM979RG
+         AACBp0FXKNDg5q08E+8tnnthqNMxHDkee6+QcDma9CFqGDj36PCmd1XAoycjmTr57fNZ
+         pvFPspVYWuz73wgkfnXkqFx/IPfLTc/VNXciRG6Nnvlz4dOsVSEu0Tyv/2h2btE9u1zH
+         XgWg==
+X-Forwarded-Encrypted: i=1; AL+hErGQRiLHOJz2RgN+Bk1raZwHmLGzodd80Lk/EDFb5E7vzb0099/V/mMvtsBiZcd/S96xVqmUaF9hdcoeq8I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQDC5i2/xQXJFdyljskww6aOag3foXE1anZZHu3rbjwaq3G9Eb
+	YUW67ojHwXgdMrNx4cFuZul2CPDVX/E8EKjM95UrExxn+61qMoYEgJX2Jw+xK6FLZwg=
+X-Gm-Gg: AZFdTZdv1U/h2BRNx78NmH01l1sHNHEP6jiLJ/3SlJJ/+olZHGT7HzVRANG1vsSnh4p
+	S00EYAtpsbw1LfhaILo1LrZS99eygdzmjJe+5iShA5AUFsvRoE7+36rFtd54QtYkm41YrGrCLTa
+	xXNDLI6/n57de2Gob3Vno5dZMMoSo0EleJEORNYUngoG5LFnIlgucNwOCR9bMJ2kSD0PvjqRiF1
+	qfsCiCqGMARUKDt/7EP1l3soxu36DCc8MZcJEFErU6kjF2tLBojSChxoM7bGMuKJpVWNutJK9S1
+	aoPUufU9N3w2GlJpvD5Tr78pwieOZDrzo1P9KPZ+g4jD+t6w1anZ2y3rq9EMD0p+Wg9nQj6cSnI
+	IZjdQLT4CypnUlfN4hT7P7AdNKmFGzcdzkCRnZC9IIUfQRzjHlYXRvnhYCML0PgZm6DWK+ts84+
+	SiEfCP7tBv0yGpH/rQFYayja1OUiuw5RPtEWIuxG51OfwuggHfOACgt2p3B3TmDZRqQkS2H0kxr
+	klgSIWcUdaA6jGwhRefVxPsLazy6zzKooNxWb7HQUY2pAdD4GPo7+U7ZMAu1fHdYTHSa6a6Ih7D
+	6UtCD+K0B7UJ23BOW6s15twX0smvSHdlhrtznaCKpIQIEN8ylgtuMRqilJZ+QmKNdJitN6Aig9o
+	aaxpRZTrN9yItBYKzjDryIfUX/wf2g6hb/gsQtnea4nXuSMhVsw==
+X-Received: by 2002:a05:6000:4201:b0:4ef:d1e5:4a3f with SMTP id ffacd0b85a97d-4efd1e54c20mr3213560f8f.28.1797839577536;
+        Sun, 20 Dec 2026 23:52:57 -0800 (PST)
 Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm4335439f8f.6.2026.12.20.23.53.01
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm4335439f8f.6.2026.12.20.23.52.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 23:53:02 -0800 (PST)
+        Sun, 20 Dec 2026 23:52:57 -0800 (PST)
 From: Max Kellermann <max.kellermann@ionos.com>
 To: idryomov@gmail.com,
 	amarkuze@redhat.com,
@@ -87,9 +87,9 @@ To: idryomov@gmail.com,
 	linux-kernel@vger.kernel.org
 Cc: Max Kellermann <max.kellermann@ionos.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v6 52/64] ceph: don't wait for closing sessions when the client is fenced
-Date: Mon, 21 Dec 2026 08:51:57 +0100
-Message-ID: <20261221075220.308494-53-max.kellermann@ionos.com>
+Subject: [PATCH v6 45/64] ceph: complete async creates that fail before the inode is published
+Date: Mon, 21 Dec 2026 08:51:50 +0100
+Message-ID: <20261221075220.308494-46-max.kellermann@ionos.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221075220.308494-1-max.kellermann@ionos.com>
 References: <20261221075220.308494-1-max.kellermann@ionos.com>
@@ -104,64 +104,127 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit a68e564adcaa ("ceph: blocklist the kclient when receiving
-corrupted snap trace"), the messenger worker that received a corrupt
-snap message fences the client and calls ceph_mdsc_close_sessions().
-That waits for the MDSs to acknowledge the close requests, but a reply
-on the connection whose worker is waiting cannot be dispatched, and a
-blocklisted client may not get any.  The worker stalls for
-mount_timeout, or forever with mount_timeout=0.
+If an async create completes before ceph_finish_async_create() has
+published the inode, e.g. because the MDS replied with an error quickly
+or the session was torn down, ceph_async_create_cb() finds no inode to
+shut down, and ceph_finish_async_create() then sets
+CEPH_I_ASYNC_CREATE anyway.  Nothing clears it, so everything that
+waits for the create hangs.
 
-Don't wait if the client is fenced, like for a forced unmount; the
-remaining sessions are then torn down right away.  Wake a waiter when
-the client gets fenced, e.g. a failed mount.
+While the request is marked CEPH_MDS_R_ASYNC_PUBLISHING, leave the
+callback to the creator, which runs it after publishing the inode or
+failing.  If the callback has shut the inode down by then, fail the
+open instead of calling finish_open().
 
-Fixes: a68e564adcaa ("ceph: blocklist the kclient when receiving corrupted snap trace")
+Fixes: 9a8d03ca2e2c ("ceph: attempt to do async create when possible")
 Cc: stable@vger.kernel.org
 Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
 v6:
-- wake a waiter when the client gets fenced
+- fail the open if the deferred callback has shut the inode down
 ---
- fs/ceph/mds_client.c | 8 ++++++--
- fs/ceph/snap.c       | 2 ++
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ fs/ceph/file.c       | 38 ++++++++++++++++++++++++++++++++++++--
+ fs/ceph/mds_client.h |  1 +
+ 2 files changed, 37 insertions(+), 2 deletions(-)
 
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 021b5b39d2e1..03e4750e481e 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -7129,11 +7129,15 @@ void ceph_mdsc_sync(struct ceph_mds_client *mdsc)
+diff --git a/fs/ceph/file.c b/fs/ceph/file.c
+index a1a87129c307..7448de1a0cb4 100644
+--- a/fs/ceph/file.c
++++ b/fs/ceph/file.c
+@@ -621,11 +621,21 @@ static void ceph_async_create_cb(struct ceph_mds_client *mdsc,
+ {
+ 	struct ceph_client *cl = mdsc->fsc->client;
+ 	struct dentry *dentry = req->r_dentry;
+-	struct inode *dinode = d_inode(dentry);
++	struct inode *dinode;
+ 	struct inode *tinode = req->r_target_inode;
+ 	int result = req->r_err ? req->r_err :
+ 			le32_to_cpu(req->r_reply_info.head->result);
+ 
++	/* not published yet: the creator calls us */
++	spin_lock(&dentry->d_lock);
++	if (test_bit(CEPH_MDS_R_ASYNC_PUBLISHING, &req->r_req_flags)) {
++		set_bit(CEPH_MDS_R_ASYNC_DONE, &req->r_req_flags);
++		spin_unlock(&dentry->d_lock);
++		return;
++	}
++	spin_unlock(&dentry->d_lock);
++
++	dinode = d_inode(dentry);
+ 	WARN_ON_ONCE(dinode && tinode && dinode != tinode);
+ 
+ 	/* MDS changed -- caller must resubmit */
+@@ -673,6 +683,22 @@ static void ceph_async_create_cb(struct ceph_mds_client *mdsc,
+ 	ceph_mdsc_release_dir_caps(req);
  }
  
- /*
-- * true if all sessions are closed, or we force unmount
-+ * true if all sessions are closed, or we force unmount, or the client
-+ * is fenced (the close replies may never be dispatched)
-  */
- static bool done_closing_sessions(struct ceph_mds_client *mdsc, int skipped)
- {
--	if (READ_ONCE(mdsc->fsc->mount_state) == CEPH_MOUNT_SHUTDOWN)
-+	int mount_state = READ_ONCE(mdsc->fsc->mount_state);
++/*
++ * The creator is done publishing the new inode, or failed.  Returns
++ * true if the request completed meanwhile and left the callback to it.
++ */
++static bool ceph_async_create_published(struct ceph_mds_request *req)
++{
++	struct dentry *dentry = req->r_dentry;
++	bool done;
 +
-+	if (mount_state == CEPH_MOUNT_SHUTDOWN ||
-+	    mount_state == CEPH_MOUNT_FENCE_IO)
- 		return true;
- 	return atomic_read(&mdsc->num_sessions) <= skipped;
- }
-diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
-index e42ae922f4c2..5e406da276d3 100644
---- a/fs/ceph/snap.c
-+++ b/fs/ceph/snap.c
-@@ -930,6 +930,8 @@ int ceph_update_snap_trace(struct ceph_mds_client *mdsc,
- 	 * fixed in the MDS side.
- 	 */
- 	WRITE_ONCE(mdsc->fsc->mount_state, CEPH_MOUNT_FENCE_IO);
-+	/* see done_closing_sessions() */
-+	wake_up_all(&mdsc->session_close_wq);
- 	ret = ceph_monc_blocklist_add(&client->monc, &client->msgr.inst.addr);
++	spin_lock(&dentry->d_lock);
++	clear_bit_unlock(CEPH_MDS_R_ASYNC_PUBLISHING, &req->r_req_flags);
++	done = test_and_clear_bit(CEPH_MDS_R_ASYNC_DONE, &req->r_req_flags);
++	spin_unlock(&dentry->d_lock);
++	return done;
++}
++
+ static int ceph_finish_async_create(struct inode *dir, struct inode *inode,
+ 				    struct dentry *dentry,
+ 				    struct file *file, umode_t mode,
+@@ -809,12 +835,16 @@ static int ceph_finish_async_create(struct inode *dir, struct inode *inode,
+ 	/* before a forward can see that it is published */
  	if (ret)
- 		pr_err_client(cl, "failed to blocklist %s: %d\n",
+ 		set_bit(CEPH_MDS_R_ASYNC_FAILED, &req->r_req_flags);
+-	clear_bit_unlock(CEPH_MDS_R_ASYNC_PUBLISHING, &req->r_req_flags);
++	if (ceph_async_create_published(req))
++		ceph_async_create_cb(mdsc, req);
+ 
+ 	/* forwarded meanwhile? */
+ 	ceph_mdsc_resend_async_create(mdsc, req);
+ 	ceph_put_mds_session(session);
+ 
++	/* the callback failed it meanwhile?  Don't open it. */
++	if (!ret && ceph_inode_is_shutdown(inode))
++		ret = -EIO;
+ 	if (!ret)
+ 		ret = finish_open(file, dentry, ceph_open);
+ 	return ret;
+@@ -986,6 +1016,8 @@ int ceph_atomic_open(struct inode *dir, struct dentry *dentry,
+ 							       &as_ctx, &lo);
+ 				new_inode = NULL;
+ 			} else if (err == -EJUKEBOX) {
++				if (ceph_async_create_published(req))
++					ceph_async_create_cb(mdsc, req);
+ 				/* before its number may be reused */
+ 				iget_failed(new_inode);
+ 				restore_deleg_ino(dir, req->r_deleg_ino);
+@@ -997,6 +1029,8 @@ int ceph_atomic_open(struct inode *dir, struct dentry *dentry,
+ 				ceph_put_string(rcu_dereference_raw(lo.pool_ns));
+ 				goto retry;
+ 			} else {
++				if (ceph_async_create_published(req))
++					ceph_async_create_cb(mdsc, req);
+ 				iget_failed(new_inode);
+ 				new_inode = NULL;
+ 			}
+diff --git a/fs/ceph/mds_client.h b/fs/ceph/mds_client.h
+index de27a9118507..7f4f759a9ddc 100644
+--- a/fs/ceph/mds_client.h
++++ b/fs/ceph/mds_client.h
+@@ -370,6 +370,7 @@ struct ceph_mds_request {
+ #define CEPH_MDS_R_ASYNC_PUBLISHING	(12) /* async create not linked yet */
+ #define CEPH_MDS_R_ASYNC_RESEND		(13) /* resend once it is linked */
+ #define CEPH_MDS_R_ASYNC_FAILED		(14) /* linking it failed */
++#define CEPH_MDS_R_ASYNC_DONE		(15) /* completed before it was linked */
+ 	unsigned long	r_req_flags;
+ 
+ 	struct mutex r_fill_mutex;
 -- 
 2.53.0
 
