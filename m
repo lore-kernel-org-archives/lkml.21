@@ -1,72 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897465;
-	b=rxofy0Ee0ZLUMQMFjXLeaT+mDUYkt2QfOR2Mw2S6Uc9Yq6b9fwCiAZmiIb2ZTZ0+/+Y9
-	 kdR9MUwHv05MTqfDD9a2qSov/71uedOFgKdZ6xltV2/8H+bSAP7V46jV6BAzfKODbD1Lg
-	 3VgLsMk/t9k8qgVCkgq0RbEVDK6CdsYKKyxUT6FGNxYmRGLfJoMxZopCitRb5/afYOI4t
-	 UMQRGcq6/icVyUJN7nY9TZztDN9+e33Y5Ccj4Sk7ShTkiHCvOIG5pGDowtTyDDVhsXKGm
-	 urc0NgJa5+i7/+AK7yPcnZW462Q/eeQtI7Wyc+fS6Wu468EJd7SeGLWhsHm1L4oJggw==
+	t=1797897570;
+	b=2gYtNWRmGx/ZNx0sWCA4MpZtA2yjOVSgYhut+KFk49QAsRWvn88Xf1TRScVbJkVNlF0i
+	 9ZCsyMPTFTuG7CtcUb2GoSlnTtj69oxvaR+EvconSQuqhTXWsNzoDhC9nq4TRlVRYkZxJ
+	 BzLi9dOo1sAAHUt+OPtr3jpDy0jkueu1nmjptNJEs3A/NxfwxV6/L27w0oT1KN6RxRpRX
+	 I+JhlJKqz5k7wOIhA4dC6i0+9ewxzFNGNUJ1F4XCXaHtQJvjUNtG8pZQFJ5m8InyDMEp1
+	 9mJ8a7VxUlr5DT2keWCDPpNN3Ux6jKigP2DLsH8Mgy/H3tsLaNjm4HFo4iDpeAO6Xag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897465;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qp3CBAENHfzNkUkFA+Sa5+xpzlL6Za5avfvn/8GA1GM=;
-	b=paQ4gpvi6534S4vgQ9EJYYWNtOAuIt5U4xFlwNuScSsab7TZktlVo3Bs8SW0ALq6sJD3
-	 pArzQoSgyCXtXJwpCISgl0Sav4ThA9rBHUGOS2t69Essu0om63nvlRbCDljYoXOwz6ObS
-	 Qt+ZgDp2DfmJRmJadxe4A2Cdge35F0TsQ5gsG5xIeWthbpKKkGJftBAjB0fjknCnPkypR
-	 FgIAiKdMnpzDmzy8vfmJEdC9BgBHt1nB+3GhQwR7Wd/fEYWIMmdGk1T2oAQlKtDaPPRA0
-	 EIBo1Fg6zt+UlikEgf+zDMutyhjJJKXSbDpKse1WAKt6pOA7qxuDAZeHSXFcqYQUSYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897570;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Nrhm+H+n5Yfop+HiKcOo9t35uyIo6m2NSVnXxJzV6ts=;
+	b=GGxFHiihsHLM6ti+QWT3UET8VBMb+QaMjwyCVbxxQedetH3QLf9/Xjbm6+XHeC3Z/MZn
+	 mH6qh4BwJ7AcwzPhtIoY1RXCG+PcS5Eb7sIYbyYxDFbGNW7nqBIgpaofMX3IMH+jnqbw8
+	 Te9uylvjSrO+yDvbdF6+gzjodqIS0D4SQDzo2qT9TxWic7fY73rLEJM4GvFGymBJQNdLu
+	 xTlkkAg+AzrOv3WHDDMkzG0tAp+vqAbe0mk76FfACVBSltRl9wawqoZyvfTGaB9ga96Vr
+	 mA78jak9kcvCAzAhHLXK4z9IQyp4nevhyDzjxto0QlSvdrLjCdBcl8a0OpODpIxwInQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MOTZzFGq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQrpLcO1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC3CE606A31A;
-	Mon, 21 Dec 2026 23:57:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3914B606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:59:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MOTZzFGq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD6301F000D9;
-	Mon, 21 Dec 2026 23:57:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQrpLcO1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2B6D1F000DB
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:59:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797897465;
-	bh=qp3CBAENHfzNkUkFA+Sa5+xpzlL6Za5avfvn/8GA1GM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MOTZzFGqXRoSM1mTg2wiFBS2j1Uma/+ahWq+4wQiuEo3hbitq3vrhWSjD3qrKp2ST
-	 YBNGuuzFbrTKNXIBxh6IaNRqaa7GPvWKxz5OWtcceZj60YBz6zD138OihAiD050ZGd
-	 ygeA0htZapgfHV/dT4wj27pU+QQby153EwvVrI5LKBAuX+Z3cM3DJoOc/Bvvhdd6QH
-	 YCpqgwvWAwrZ62gGVPZ8nB/WjNDbr+uAqM0GnnN1HDbNGM8ndlXK9OOY0n6UwuZWyt
-	 BkhBUp6Y3gSapDIz2EX1TobuNyHcYPE6M9Ey7noFTKFeRfsH08gRrabobjfnwMymvL
-	 toOTzqDhM++fw==
-From: SJ Park <sj@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: SJ Park <sj@kernel.org>,
-	stable@vger.kernel.org,
-	patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	torvalds@linux-foundation.org,
-	akpm@linux-foundation.org,
-	linux@roeck-us.net,
-	shuah@kernel.org,
-	patches@kernelci.org,
-	lkft-triage@lists.linaro.org,
-	pavel@nabladev.com,
-	jonathanh@nvidia.com,
-	f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com,
-	rwarsow@gmx.de,
-	conor@kernel.org,
-	hargar@microsoft.com,
-	broonie@kernel.org,
-	achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 6.18 000/336] 6.18.71-rc1 review
-Date: Mon, 21 Dec 2026 15:57:37 -0800
-Message-ID: <20261221235737.26055-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
-References: 
+	s=k20260515; t=1797897569;
+	bh=Nrhm+H+n5Yfop+HiKcOo9t35uyIo6m2NSVnXxJzV6ts=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=TQrpLcO1gSxXK8abVb3qtoVqhZFipxud9ZDIUVGtJXpfYbAwOgqJObsCB9ZZeDjAZ
+	 OIXxH4OQ6C0UVtoDdXIRT9348fsV6Vn91DJ1mHURoBXNNavT8by4TGnNk5UG0Pmf+B
+	 llRPepiAQDU+dWCgMTB05khvZKb4JgqolfJbD2wOcrFf00itHYw1/r4TrXyehdY8D/
+	 KeuPbCa82ZxLVzwb42KPFbOQK92CSbdRxIf4zud6JtzpUAP3/AtE79/zDjZgbYVjkB
+	 rhbwcBtdejvWEbbeOCbmovy/zFP0GV7TTpn725runfmZwIKahX1ZvHgqM+YZNC0XJ9
+	 O5QnrQ5cyURWg==
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c4d28f75d62so44537666b.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:59:29 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHzBqiyLMfydcUJLorEOPJ8VEUnS8C2btdCCLp8iXdtlH7Ae91Vw1C7gZQqWvvbpQmWvt36x+YcHzt3zH8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8DRvaL51a0hVa+v3+86LTP+LdjlxI4//r3PlV/pdWo8XDFkEx
+	fnh/L/dwp9Y8vDAWy0I79owaQFlQhI7mw2hj7jD+cTOGPsISxc6vz6k3uZPz3qfrNy/j7BGYyu6
+	1UVMAjQ0qx2ClDr+X3TjbX32e5AToyL4=
+X-Received: by 2002:a17:906:7954:b0:c59:aa6e:e4d1 with SMTP id
+ a640c23a62f3a-c59ea81d294mr5678766b.36.1797897568475; Mon, 21 Dec 2026
+ 15:59:28 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,23 +59,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261221220001.46608-1-evanfengff@gmail.com>
+In-Reply-To: <20261221220001.46608-1-evanfengff@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Tue, 22 Dec 2026 08:59:16 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9mZXtTipSTNYmjqh9f8hTqUko0MPdxaGZ8JEHOKZm5gQ@mail.gmail.com>
+X-Gm-Features: Aa3M54oM5uYrEXe90wr42KiESe4v2ETqVHc8xlKjf4To7rYdWdCqCKHCQwDwWHc
+Message-ID: <CAKYAXd9mZXtTipSTNYmjqh9f8hTqUko0MPdxaGZ8JEHOKZm5gQ@mail.gmail.com>
+Subject: Re: [PATCH v2] ntfs: check the new name of a hard link against windows_names
+To: Yifan Feng <evanfengff@gmail.com>
+Cc: Hyunchul Lee <hyc.lee@gmail.com>, Baolin Liu <liubaolin12138@163.com>, ntfs@lists.linux.dev, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Baolin Liu <liubaolin@kylinos.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 21 Dec 2026 16:49:01 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
-
-> This is the start of the stable review cycle for the 6.18.71 release.
-> There are 336 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-
-This rc kernel passes DAMON functionality test [1] on my test machine.
-
-Tested-by: SJ Park <sj@kernel.org>
-
-[1] https://github.com/damonitor/damon-tests/tree/next/corr
-
-
-Thanks,
-SJ
-
-[...]
+On Tue, Dec 22, 2026 at 7:00=E2=80=AFAM Yifan Feng <evanfengff@gmail.com> w=
+rote:
+>
+> With the mount option windows_names, creating or renaming a file with a
+> name that Windows cannot use fails with -EINVAL.  ntfs_link() does not
+> call ntfs_check_bad_windows_name(), so a hard link can still get such a
+> name.  ntfs_unlink() does call it, so the name cannot be removed again
+> on that mount:
+>
+>   # mount -t ntfs -o windows_names /dev/vda /mnt
+>   # touch /mnt/PRN
+>   touch: cannot touch '/mnt/PRN': Invalid argument
+>   # touch /mnt/good
+>   # ln /mnt/good /mnt/PRN
+>   # ls /mnt
+>   PRN
+>   good
+>   # rm /mnt/PRN
+>   rm: cannot remove '/mnt/PRN': Invalid argument
+>
+> Check the new name in ntfs_link() as well.
+>
+> Fixes: af0db57d4293 ("ntfs: update inode operations")
+> Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
+> Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+> Tested-by: Baolin Liu <liubaolin@kylinos.cn>
+> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+Applied it to #ntfs-next.
+Thanks!
