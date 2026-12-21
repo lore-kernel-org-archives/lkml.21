@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875264;
-	b=EBm86XmOOHCztI5MK7iL6of4zxE9Plkpu/fuJXjzBZLS+YqH9JIS2bGtEnEKv0pv6Clv
-	 RoUAluZNOdwmyeaFgJaugzle+4aHBpBQgiY4hs9SR0NDHmPGs+47V75UVAHcf1bd8QMVw
-	 TDj7/jFKBGjYtg6gWgBHIeVQFNv3wdOQODWcNhdiFm+tDdWXQYZOM2sbr7y3cfCxETikB
-	 Njb5H/df6RZGiRghiVuO9q3pHWobhRNjMIVhH4gNsKLy0TONjDT9SeIdwlMEDJapdF7Wh
-	 iLFU+kj25K5A9cRRTdCyqsaokThjE0K/dCYDSNRZ5uTRidFW2kg3iKoiINO8ElDk5lg==
+	t=1797875267;
+	b=0AqVqVbN0pa0bDaV224j6dt2PewZzB3TCeMktSsyEhvWC6h3XFyPvDDJUkVqAN2k5IRX
+	 s/T6TQluf5gSV0ceYou6m9gsL+aAXKQVEKpCIkJ3KcOf+ZX9Ta4ZIFjPRxHzXaYtWVTpN
+	 Smowv2HlszTOs44TLCaiLO55KnQIcdH6GfcfLLaC73WhCxYW6gNmg3QgsM7Bi6Uhkv3pw
+	 IO2DTG+SbPzxPfXHha65WrYd/L7r4nAu8JoDOagQadPTgKRirHAkE5dB06TRMJu09JEnA
+	 hf4hY9O+Tjq4L0THZLLMgw44G6oYljDXlXcYC8Vti4bw7f6+twlQJPJuRNy8LdDFaVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875267;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=kgcPPGvti0echbwkxpiA62vFneEUI3N7/JXHHWzeBdU=;
-	b=pQALsGC+5FZQ85G2VqkjscE7Zv2qzrJE61hgk3JkhFJp0o/YlUj1v2Jt6AlgmZBfkmtD
-	 zaGlqRs6uA4h0T8laGJ8F5TncMJT+SsHdzVnl82vqKZf72KS5ph71ecD0oHWirJ/77u0X
-	 9SK25f0ruABQJETbUHhonX+RWHfWGcsxW+vDJG1cNhFLu/wwc5xzNKlUa74UJNgv6kT3K
-	 1IrEeeJnFMThLCiOKb4tisTFicviBgnNTYR/x2TMJc4VVMX3T/Na38BJ/61QLpWTg+7C4
-	 DbrMHbWB6zgoYkTYLe5WArh/Qo0i7RmoPqXrO42Gj1RVkVyxgj4FCwgDs2mGD3f8iFQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=OPBYOS4EnE3LcfF2mTJ6LsqvUcDHvGgkoURycFnSblE=;
+	b=CZEM/QWI4a4Gpi2U9AKbkcY0h5c9lLg7yIQHpDOhaPfa1rIigJ7ivnAMRi6s0em9l64p
+	 UGzZPEqRAo4ZqJ3J7S3ZKWcTe6H/ySH8q5H2uq4r+hzdhhESihQE4CtB9TOkqcFzNz52F
+	 Apuq8ScR3KbC4nfpjPM7SH5u/xXI5n9fkVoIETKjDKZ/NSSMEBvBcltrzcpa+Hebj6dS6
+	 ebC7J0W7mnWIM6SBMBU2CzJlfHoraSGpmUSgvokhQDr5fTJABespCIUJzqX5rHjmz5Kwe
+	 gdacWyLKqrg6HSMIg1Z4mF0wucxZYK63/74cIJeuIyN8bPmD/VdzWAtURrQeYGEU5iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1W62Y1d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1kxMN6w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8F06195CFA;
-	Mon, 21 Dec 2026 17:47:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B82D86196BAD;
+	Mon, 21 Dec 2026 17:47:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1W62Y1d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8ED31F000DD;
-	Mon, 21 Dec 2026 17:47:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1kxMN6w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0B6C1F000D9;
+	Mon, 21 Dec 2026 17:47:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875263;
-	bh=kgcPPGvti0echbwkxpiA62vFneEUI3N7/JXHHWzeBdU=;
+	s=k20260515; t=1797875267;
+	bh=OPBYOS4EnE3LcfF2mTJ6LsqvUcDHvGgkoURycFnSblE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J1W62Y1diNQ1jhYJqkhoRfCGFCLjIzo7ZTyjaC9Dr2fuSR/VmBCnLoUcja0S32APH
-	 PQBl7Xk74HxUJ9SK/IamM8ScS2WDVbl143DRFKZj0lMC7bJnpXxd8hXOhANIk/gUvM
-	 ctQQ8S6U8kB8M3YxSbwuH7aBve3+iYIiLmlsxjqU4YbwcAVRBeb4+Fhyf+7WRWdlJA
-	 qyEerzEVaWC95IFcpvpfBTxdIsxU3Byti+soTN22xzsuU6altLSQVMl7SurNgTRPSM
-	 txLtVvlJUO7n68Na31cSfeL7mnYM4zQ4kq9XJ6RGDvkqg6JAsgXL4H2IYVXAZTOhl9
-	 C5gZzLlbzmP5g==
+	b=F1kxMN6wpSrMExevqxRL+/IMCIaLItjocVAeEc39QZeinyrgTEpSrvC4C4+UZfsEL
+	 NVccs//HaqlKHZJbfpFVcIbWeKA53dcU88blSAqZ6zaPvMkCFSF4c5VUVY41eGfZsI
+	 SuAZmSf7csLBJYOLgXiqTKipLZDHBOLIhxZpUV3BXiTAYyHm2g/IgwGLkfYkG40jB1
+	 8LDk0SqTkf3J+aqLgbxLJ1Jsqaay72BzTzi72kFzAQj7CI1JGgUMdYAQr9IhwqV6eU
+	 o3ZfWDlZJe60hCzRP6cn51m+2P1fSs6nuT/2jceD5PAQ+6um6q9zc8W3Q3WsugY8g8
+	 OEYg7R4pXgSog==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	rafael@kernel.org,
-	linux-acpi@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] =?UTF-8?q?ACPI:=20thermal:=20Fix=20acpi?= =?UTF-8?q?=5Fthermal=5Fguess=5Foffset()=20for=20device=20with=20a=20273.0?= =?UTF-8?q?=C2=B0K=20offset?=
-Date: Mon, 21 Dec 2026 12:07:21 -0500
-Message-ID: <20261221171316.1184659-1126-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Add fixup for Huawei MateBook X Pro 2019 (MACHR-WX9)
+Date: Mon, 21 Dec 2026 12:07:23 -0500
+Message-ID: <20261221171316.1184659-1128-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,300 +65,318 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Hans de Goede <johannes.goede@oss.qualcomm.com>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit ca38d128b66275286da4230cb07b401c8f973fbd ]
+[ Upstream commit 11bdeb33df051f4c3a8504d78e113e1127f97b63 ]
 
-Some devices round the 273.15° offset between Kelvin and Celsius to
-273.0 instead of 273.1 or 273.2.
+On the MACHR-WX9 (ALC256, PCI SSID 19e5:3e13) the BIOS pin table
+disables the main speaker pair (pin 0x14), so only the tweeters on
+0x1b play.  Reusing the MACH_WX9 (19e5:3204) pin table restores all
+four speakers.
 
-Make acpi_thermal_guess_offset() check for this value too, fixing e.g.
-all zones reporting x.8°C to them reporting y.0°C instead.
+Pin 0x19 (headset mic) has broken presence detect on this board: it
+reports "plugged" even with the jack empty, so auto-mic routes capture
+to the empty jack and the internal mic goes silent.  Setting NO_PRESENCE
+on 0x19 (0x04a11140) suppresses the false reading.  Chaining to
+ALC269_FIXUP_HEADSET_MODE then infers headset-mic presence from the
+headphone jack (pin 0x21), whose detection works correctly.
 
-Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260919123131.11443-1-johannes.goede@oss.qualcomm.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Add ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS with the MACH_WX9 pin table,
+chained to ALC269_FIXUP_HEADSET_MODE, registered for PCI SSID 19e5:3e13.
+
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222126
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Link: https://patch.msgid.link/20261017095400.350164-1-zhangheng@kylinos.cn
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `ca38d128b662` to the checked-out v7.3.6 tree.** On firmware
-using a 273.0 K offset, the local ACPI thermal driver reports
-temperatures 0.2 °C too low. With the patch, a raw reading of 3130
-decikelvin correctly reports 40.0 °C instead of 39.8 °C. The patch
-applies cleanly, the patched driver compiles, and a test of the
-conversion covered every critical-trip value the driver accepts from
-firmware. The benefit is accurate thermal reporting. The evidence does
-not establish a cooling or shutdown failure.
+The local tree is v7.3.6. Upstream commit 11bdeb33df051 (in
+next-20261019, not yet in this tree) is a codec quirk for one laptop
+model. It applies cleanly here and was tested on the real machine.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ACPI: thermal`. Action `Fix`. Recognize
-firmware that uses 273.0 K when converting between Celsius and Kelvin. |
-| 1.2 Tags | `Signed-off-by: Hans de Goede
-<johannes.goede@oss.qualcomm.com>`, `Link:` to the original submission,
-and `Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>`.
-These are all the trailers. [Original submission](https://patch.msgid.li
-nk/20260919123131.11443-1-johannes.goede@oss.qualcomm.com) |
-| 1.3 Body | The author reports that whole-degree readings appear with a
-`.8` fraction because the driver subtracts 273.2 from values encoded
-using 273.0. The message gives no hardware model, affected kernel
-version, crash trace, or separate bug report. |
-| 1.4 Hidden fix | The subject explicitly identifies a conversion bug.
-The diff implements that correction directly. |
+**Step 1.1** Record: [ALSA: hda/realtek] [verb "Add fixup"] Adds a pin-
+config quirk so the Huawei MateBook X Pro 2019 (MACHR-WX9) plays on all
+four speakers and its internal mic works.
 
-### Phase 2 — Diff and arithmetic
+**Step 1.2** Record:
+- Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222126 (a bug
+  filed by a user)
+- Signed-off-by: Zhang Heng (Kylin, author); Signed-off-by: Takashi Iwai
+  (ALSA maintainer)
+- Link: patch.msgid.link/20261017095400.350164-1-zhangheng@kylinos.cn
+- No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable tags.
+  That is expected for this review, and the bugzilla shows the reporter
+  tested it.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `drivers/acpi/thermal.c`, **+3/−1**,
-confined to `acpi_thermal_guess_offset()`. |
-| 2.2 Before and after | At zone initialization, a valid critical
-temperature divisible by five previously selected `273200` and now
-selects `273000` millidegrees. Remainder one still selects `273100`.
-Other remainders and `THERMAL_TEMP_INVALID` still select `273200`. |
-| 2.3 Mechanism | The driver assumes the intended critical trip is a
-multiple of 0.5 °C, or five decikelvin. Under that assumption, offsets
-of 273.0, 273.1, and 273.2 produce remainders zero, one, and two
-respectively. The old code missed the first case. |
-| 2.4 Quality and risk | The arithmetic is correct under the documented
-assumption. The offset remains a guess. For example, raw `_CRT = 3730`
-can encode either 100.0 °C with a 273.0 offset or 99.8 °C with a 273.2
-offset. The patch chooses the former. The adjacent comment still
-describes only two offsets. [Local heuristic](/home/sasha/linux-
-cve/drivers/acpi/thermal.c:729) |
+**Step 1.3** Record:
+- **Bug 1:** the BIOS pin table disables the main speaker pair on pin
+  0x14, so only the tweeters on 0x1b play.
+- **Bug 2:** presence detect on the headset-mic pin 0x19 is broken. It
+  reports "plugged" with the jack empty, so auto-mic moves capture to
+  the empty jack and the internal mic goes silent.
+- **Fix:** reuse the MACH_WX9 pin table, set 0x19 to 0x04a11140 (no
+  presence detect), and chain to ALC269_FIXUP_HEADSET_MODE.
+- **Symptoms:** half the speakers missing and a silent internal mic.
 
-### Phase 3 — Git history
+**Step 1.4** Record: this is a plain hardware quirk, not a fix in
+disguise. It fixes broken audio on one laptop model.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | `5e012760dfd5` introduced the fixed `273200`
-subtraction for millidegree sysfs reporting in v2.6.25. `13614e37e94d`
-introduced the two-offset heuristic in v2.6.30. The latter is an
-ancestor of this checkout. The present limitation predates the local
-branch. |
-| 3.2 `Fixes:` target | No `Fixes:` trailer. The origin above was
-verified independently through blame, commit diffs, and release-tagged
-source. |
-| 3.3 File history | `7f49a5cb94e6` converted the driver to unit
-helpers. `c8f46f43a1db` introduced the current invalid-temperature
-check. The intervening upstream change `cdb9bf0faa50` concerns cooling-
-device binding in another function. |
-| 3.4 Author | Hans de Goede is a recurring ACPI contributor, including
-firmware quirks in `2fa87c71d2ad` and `7ed4e4a659d9`. The listed ACPI
-thermal maintainer is Rafael J. Wysocki, who signed and committed this
-patch. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:380) |
-| 3.5 Prerequisites | The patch uses an existing argument, field, and
-sentinel. Comparing its parent with local `HEAD` found no difference in
-the affected function. It stands alone. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1** Record: one file, sound/hda/codecs/realtek/alc269.c,
++20/-0. It adds one enum value, one entry in `alc269_fixups[]` and one
+line in `alc269_fixup_tbl[]`. Scope: a quirk addition in a single file.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the original by patch ID. Its
-revision search found one unnumbered v1. The retrieved thread contains
-the patch and Rafael’s reply accepting it for mainline. The reply
-contains no requested changes, objection, or stable nomination.
-[Maintainer reply](https://lore.kernel.org/linux-acpi/CAJZ5v0i2Mk4nPQ5Gv
-yzUpa0MQRXtxPbHggce7hFOPTwRDKeqAQ@mail.gmail.com/) |
-| 4.2 Recipients | `b4 dig -w` identified Hans de Goede, Rafael J.
-Wysocki, Zhang Rui, Len Brown, and `linux-acpi`. Rafael is the listed
-maintainer and Zhang the listed reviewer. Only Rafael replied in the
-retrieved thread. |
-| 4.3 Bug report | The author describes the `.8` readings in the
-submission. An archive search for the symptom returned that message and
-its reply. The affected model, number of users, and independent hardware
-testing remain unverified. |
-| 4.4 Series | The offset fix was submitted separately. A two-patch ACPI
-`_DEP` series from the same author that day addressed thermal-device
-probe ordering. It supplies no prerequisite for this arithmetic change.
-[Separate series](https://lore.kernel.org/linux-
-acpi/20260919124605.12429-1-johannes.goede@oss.qualcomm.com/) |
-| 4.5 Stable discussion | Two targeted stable-list searches returned no
-matches. No stable-specific nomination or technical objection was found
-in those searches. |
+**Step 2.2** Record:
+- **Enum:** new ID `ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS`.
+- **Fixup table:** an HDA_FIXUP_PINS entry. It is identical to MACH_WX9
+  except 0x19 = 0x04a11140, and it chains to ALC269_FIXUP_HEADSET_MODE.
+- **Quirk table:** SSID 19e5:3e13 now maps to the new fixup. Before,
+  this SSID only matched the vendor-wide entry
+  `SND_PCI_QUIRK_VENDOR(0x19e5, "Huawei Matebook",
+  ALC255_FIXUP_MIC_MUTE_LED)`.
 
-### Phase 5 — Code paths
+**Step 2.3** Record: category (h), hardware workaround. It corrects the
+BIOS pin table and disables the false jack detect for one PCI SSID.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `acpi_thermal_guess_offset()` is the only
-modified function. |
-| 5.2 Callers | Its sole local caller is `acpi_thermal_probe()`. Probe
-obtains the critical trip, chooses the offset, converts the trip table,
-and registers the zone. [Probe call site](/home/sasha/linux-
-cve/drivers/acpi/thermal.c:824) |
-| 5.3 Callees | The changed function calls nothing. It tests the
-critical temperature and assigns one integer field. The shared
-conversion helper computes `raw × 100 − offset` in millidegrees Celsius.
-[Unit helper](/home/sasha/linux-cve/include/linux/units.h:115) |
-| 5.4 Reachability | An ordinary sysfs `temp` read reaches
-`thermal_zone_get_temp()`, the ACPI `thermal_get_temp()` callback, and
-firmware `_TMP`. The callback converts the reading with the selected
-offset. The trip-point sysfs attribute exposes the stored converted
-threshold. [Sysfs read](/home/sasha/linux-
-cve/drivers/thermal/thermal_sysfs.c:37) · [ACPI
-callback](/home/sasha/linux-cve/drivers/acpi/thermal.c:478) · [Trip
-read](/home/sasha/linux-cve/drivers/thermal/thermal_sysfs.c:139) |
-| 5.5 Similar patterns | A scoped search of ACPI and thermal code found
-this remainder-based offset choice only in the ACPI thermal driver. The
-separate ACPI thermal library also has conversion routines, but they do
-not implement this heuristic. [Thermal library](/home/sasha/linux-
-cve/drivers/acpi/thermal_lib.c:76) |
+**Step 2.4** Record:
+- The data is obviously correct. The pin values copy the existing
+  MACH_WX9 table, and the 0x100 NO_PRESENCE bit follows the pattern used
+  elsewhere in the file.
+- The chain keeps the mic-mute LED: in this tree
+  ALC269_FIXUP_HEADSET_MODE chains to ALC255_FIXUP_MIC_MUTE_LED (lines
+  4897-4902), so the behaviour the vendor quirk gave before is not lost.
+- Only a machine with PCI SSID 19e5:3e13 can be affected, so regression
+  risk is essentially nil.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Tree and bug | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The local function still assigns `273200` for remainder
-zero. [Local source](/home/sasha/linux-cve/drivers/acpi/thermal.c:739) |
-| 6.2 Apply and build | `git apply --check --verbose` succeeded with a
-three-line positional offset. No edit was needed. Kbuild compiled a
-patched temporary copy into an x86-64 `thermal.o` against this
-checkout’s configured headers. |
-| 6.3 Equivalent fix | The local source, path-limited history search,
-and ancestry check found no equivalent correction in `HEAD`. The working
-copy of the driver matched `HEAD` before and after verification. |
+**Step 3.1** Record: the Huawei entries around the insertion point blame
+to aeeb85f26c3bbe (Takashi Iwai, 2025-07, the codec file split).
+MACH_WX9_PINS goes back to sound/pci/hda/patch_realtek.c (0fbf21c3b36a9
+era). The surrounding code has been stable for a long time.
 
-### Phase 7 — Subsystem context
+**Step 3.2** Record: there is no Fixes: tag. It is a quirk for a machine
+that never had one.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, driver-specific.
-`CONFIG_ACPI_THERMAL` controls the supported ACPI thermal-zone driver
-and is enabled in the local build configuration. Exposure depends on the
-zone’s firmware encoding. [Kconfig](/home/sasha/linux-
-cve/drivers/acpi/Kconfig:339) |
-| 7.2 Activity | The latest 20 local `drivers/acpi/` commits show active
-maintenance through November 2026. The latest change to this particular
-file in `HEAD` was the May 2026 resource-management conversion. |
+**Step 3.3** Record:
+- The local file's recent history is all independent quirk additions.
+- The patch is standalone, not part of a series.
+- The later upstream commit f82a447ceebd1 (MateBook X Pro 2020) cites
+  this fixup as the model for its own. It is a separate quirk, not a fix
+  of this one, and is not needed here.
 
-### Phase 8 — Impact and risk
+**Step 3.4** Record: Zhang Heng regularly sends HDA quirks (e.g.
+e23a825dcd530, 763183f76d6bc). Takashi Iwai, the maintainer, applied
+this one.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users monitoring ACPI thermal zones whose firmware
-uses 273.0 K and whose critical trip identifies that convention. The
-retrieved evidence does not quantify that population. |
-| 8.2 Trigger | Probe selects the offset from the critical trip.
-Subsequent reads expose the error consistently, without a timing
-dependency. An unprivileged user with ordinary sysfs access can observe
-it through the mode-`0444` temperature attribute. |
-| 8.3 Severity | **LOW.** The demonstrated failure is a 200 m°C
-reporting error. In the tested example, the reading moves from 39.8 to
-40.0 °C and the critical trip from 99.8 to 100.0 °C. Their separation is
-preserved. No crash, missed shutdown, or cooling failure was
-established. |
-| 8.4 Risk and benefit | **Modest benefit, low regression risk.** The
-patch corrects every reading from an affected zone. Besides the
-ambiguity in step 2.4, one boundary matters: on a matching zone,
-noncritical raw trips of 2731 or 2732 change from invalid to positive
-thresholds of 0.1 or 0.2 °C. The local test confirmed that behavior.
-Hardware use of those thresholds is unverified. [Trip validity
-check](/home/sasha/linux-cve/drivers/acpi/thermal.c:169) |
+**Step 3.5** Record: no dependencies. Every symbol it uses already
+exists in this tree: ALC269_FIXUP_HEADSET_MODE (line 4120 enum, 4897
+table) and ALC256_FIXUP_HUAWEI_MACH_WX9_PINS (4234 and 4925).
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list and bug report
 
-**9.1 Record:** The case for backporting is a reported, measurable error
-on existing hardware, an isolated fix, maintainer acceptance, a clean
-apply and build, and direct arithmetic tests. The counterweights are the
-small magnitude of the error and the heuristic’s inability to
-distinguish every possible firmware encoding. Device prevalence and
-physical-hardware validation remain open.
+**Step 4.1** Record: `b4 dig -a` found a single revision, v1 on
+2026-10-17, and the committed version is that v1. Takashi replied on
+2026-10-18: "Applied to for-next branch. Thanks." There were no
+objections or NAKs.
 
-**9.2 Record:** The six requested checks give the following results.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:7)
+**Step 4.2** Record: the ALSA maintainer applied it directly.
 
-| Criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **PASS** for the documented half-
-degree-trip assumption. The patched object compiled and the extracted
-old and new routines passed comparison tests. |
-| 2. Real user-visible bug | **PASS**. The author reported incorrect
-readings, and the local conversion reproduces the precise discrepancy. |
-| 3. Important failure by severity | **FAIL** on severity alone. The
-verified impact is a 0.2 °C telemetry error. |
-| 4. Small and contained | **PASS**. One function, one file, +3/−1. |
-| 5. No new feature or API | **PASS**. It corrects values returned
-through existing interfaces. |
-| 6. Applies to this tree | **PASS**. Clean apply and successful driver-
-object compilation on v7.3.6. |
+**Step 4.3** Record: bugzilla 222126 has 11 comments.
+- The reporter's machine: MACHR-WX9, ALC256, codec SSID 19e5:3223, PCI
+  SSID 19e5:3e13.
+- The reporter tested several variants with a 1 kHz tone recorded
+  through the internal mic and a headset. With only the MACH_WX9 pins,
+  the false "Mic Jack" reading silenced the internal mic.
+- The final patch (attachment 311150) was tested on a 7.0.14 module.
+  Headset mic and internal mic both work, output switches to headphones
+  correctly, and dmesg shows the fixup being picked for SSID 19e5:3e13.
 
-**9.3 Record:** The applicable stable category is a **hardware/firmware
-workaround**. The local rules expressly include hardware quirks that fix
-real user-visible problems.
+**Step 4.4** Record: standalone patch, no series.
 
-**9.4 Record:** The correction is worthwhile for this checkout. Its
-limited severity is outweighed by the verified reporting benefit and the
-narrow, tested change.
+**Step 4.5** Record: I did not search lore/stable for earlier stable
+discussion. A follow-up search upstream for a commit that cites
+11bdeb33df05 as fixed found nothing.
 
-### Verification
+## Phase 5: Code semantics
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit by a path-limited subject search. `git show -s
---format=fuller` verified the author, committer, message, and complete
-trailers. |
-| 2 | `git diff-tree --numstat`, `git show`, and inspection of the unit
-helper and invalid sentinel verified the hunk, counts, units, and branch
-behavior. |
-| 3 | Targeted `git blame`, `git show`, release-tag source comparisons,
-`git merge-base --is-ancestor`, and path-limited file, author, and
-function history established the origin and intervening changes. |
-| 4 | Ran `b4 dig -c` plain and with `-a`, `-w`, and `-m`. Direct web
-retrieval failed, so I read the two-message mbox and queried the
-archive’s mbox endpoint for the symptom, author’s series, and stable
-discussions. Both stable queries returned “No results found.” |
-| 5 | No semcode tool was available. `git grep`, `rg`, and direct source
-reads traced probe, `_CRT`, `_TMP`, sysfs, trip conversion, and thermal-
-core threshold comparisons. |
-| 6 | Checked `git describe`, the Makefile version, `HEAD`, source
-equality, ancestry, and patch applicability. Built the patched object in
-`/tmp` and verified its architecture and driver symbols with `file` and
-`nm`. |
-| 7 | Checked `MAINTAINERS`, Kconfig, the local `.config`, and the
-latest 20 path-limited subsystem and file commits. |
-| 8 | Compiled the actual old and patched helper bodies into a test. Of
-**1,748** accepted firmware critical values, **350** changed offset,
-exactly the multiples of five. The invalid sentinel retained its
-fallback. Ordinary critical-trip comparisons, the 40 °C example, and the
-two near-zero trip cases passed their assertions. No hardware run was
-performed. |
-| 9 | Compared those findings with the checkout’s `stable-kernel-
-rules.rst`, including its explicit hardware-quirk provision. |
+**Steps 5.1-5.4** Record: no functions change; only data tables do. The
+fixup runs at codec probe through the normal `snd_hda_pick_fixup()` path
+and only when the PCI SSID is 19e5:3e13. It is reached on every boot of
+that laptop.
+
+**Step 5.5** Record: the same pattern (a Huawei pin table plus 0x19
+NO_PRESENCE chained to headset mode) appears in sibling fixups, and
+later upstream in f82a447ceebd1.
+
+## Phase 6: Local tree
+
+**Step 6.1** Record: the driver and every referenced fixup exist in
+v7.3.6. Nothing in the tree matches 0x3e13 or 0x3223 yet, so this
+machine currently gets only the vendor-wide mic-mute-LED quirk and has
+the bug.
+
+**Step 6.2** Record: `git apply --check` against v7.3.6 succeeds. All
+three hunks apply with offsets (-89, -94, -140) and no fuzz or
+conflicts.
+
+**Step 6.3** Record: no earlier or alternative fix for this machine is
+in the tree.
+
+## Phase 7: Subsystem
+
+**Step 7.1** Record: sound/hda Realtek codec driver. PERIPHERAL in
+general, but the most common laptop audio codec family.
+
+**Step 7.2** Record: very active. Quirk additions land constantly and
+routinely go to stable.
+
+## Phase 8: Impact and risk
+
+**Step 8.1** Record: only owners of the Huawei MateBook X Pro 2019 (PCI
+SSID 19e5:3e13) are affected.
+
+**Step 8.2** Record: the bug hits on every boot and needs no special
+trigger.
+
+**Step 8.3** Record: the failure is that two of four speakers are silent
+and the internal mic does not work while the jack is empty. It is a
+functional hardware failure. On the stable-severity scale it is a quirk-
+class hardware enablement fix.
+
+**Step 8.4** Record: benefit is high for the affected users. Risk is
+very low: 20 lines of table data limited to one SSID.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+
+For backporting:
+- It is a classic codec pin quirk, an explicit exception category for
+  stable.
+- It fixes broken speakers and a silent internal mic on a real laptop.
+- The user who filed the bug tested it on the hardware.
+- The ALSA maintainer applied it.
+- It applies cleanly to v7.3.6 with no prerequisites.
+
+Against: nothing found.
+
+Unresolved: I did not search the stable lore archive for earlier
+discussion.
+
+**Step 9.2**
+1. Obviously correct and tested: PASS. The pin table is copied from an
+   existing fixup, and the bugzilla records hardware testing.
+2. Real bug: PASS. Bugzilla 222126.
+3. Important issue: PASS under the quirk exception. Audio hardware does
+   not work properly.
+4. Small and contained: PASS. +20 lines, one file, one SSID.
+5. No new features or APIs: PASS. A quirk entry only.
+6. Applies to the local tree: PASS. Clean apply verified.
+
+**Step 9.3** Record: hardware quirk/workaround (an audio codec quirk in
+the Realtek driver).
+
+**Step 9.4** Decision: YES.
+
+**Why it matters for stable users:** without this fix, owners of this
+laptop get only the tweeters and lose the internal mic unless they
+override the model by hand. The fix is data-only and limited to one PCI
+SSID, so it cannot affect any other machine. It also keeps the mic-mute
+LED that the vendor-wide quirk provided, because HEADSET_MODE chains to
+MIC_MUTE_LED.
+
+## Verification
+- [Phase 1] Read the commit message of upstream 11bdeb33df051: Closes:
+  bugzilla 222126; SoBs from Zhang Heng and Takashi Iwai.
+- [Phase 2] Diff is +20/-0 in alc269.c: an enum, a fixup entry and a
+  quirk line, with no code logic.
+- [Phase 2] Read lines 4890-4945 locally: ALC269_FIXUP_HEADSET_MODE
+  chains to ALC255_FIXUP_MIC_MUTE_LED, so the LED is kept.
+- [Phase 3] `git blame` on the Huawei quirk lines: aeeb85f26c3bbe
+  (2025-07). The MACH_WX9 lineage goes back to patch_realtek.c.
+- [Phase 3] `git log --grep=11bdeb33df05 origin/master`: no upstream
+  follow-up fixes.
+- [Phase 3] f82a447ceebd1 is a later, separate quirk for a different
+  model and not a prerequisite.
+- [Phase 4] `b4 dig -a`: a single v1 revision, matching what was
+  committed.
+- [Phase 4] Thread mbox: Takashi Iwai, "Applied to for-next branch.
+  Thanks."; no objections.
+- [Phase 4] Bugzilla REST API: the reporter tested attachment 311150 on
+  7.0.14 and both internal and headset mic work; the PCI SSID is
+  19e5:3e13.
+- [Phase 6] `git describe HEAD` gives v7.3.6.
+- [Phase 6] grep: all referenced fixups exist, and no existing entry
+  matches 0x3e13 or 0x3223.
+- [Phase 6] `git apply --check`: all three hunks apply cleanly with
+  offsets.
+- [Phase 6] `git merge-base --is-ancestor`: 11bdeb33df051 is not in
+  HEAD.
+- UNVERIFIED: earlier stable-list discussion of this bug (not searched).
+  It does not affect the decision.
 
 **YES**
 
- drivers/acpi/thermal.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ sound/hda/codecs/realtek/alc269.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/drivers/acpi/thermal.c b/drivers/acpi/thermal.c
-index dd7666c176a05..3fdc832c11a3f 100644
---- a/drivers/acpi/thermal.c
-+++ b/drivers/acpi/thermal.c
-@@ -738,7 +738,9 @@ static void acpi_thermal_aml_dependency_fix(struct acpi_thermal *tz)
-  */
- static void acpi_thermal_guess_offset(struct acpi_thermal *tz, long crit_temp)
- {
--	if (crit_temp != THERMAL_TEMP_INVALID && crit_temp % 5 == 1)
-+	if (crit_temp != THERMAL_TEMP_INVALID && crit_temp % 5 == 0)
-+		tz->kelvin_offset = 273000;
-+	else if (crit_temp != THERMAL_TEMP_INVALID && crit_temp % 5 == 1)
- 		tz->kelvin_offset = 273100;
- 	else
- 		tz->kelvin_offset = 273200;
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index a9de50430f1c8..d33fd33244981 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -4304,6 +4304,7 @@ enum {
+ 	ALC255_FIXUP_DUMMY_LINEOUT_VERB,
+ 	ALC255_FIXUP_DELL_HEADSET_MIC,
+ 	ALC256_FIXUP_HUAWEI_MACH_WX9_PINS,
++	ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS,
+ 	ALC298_FIXUP_HUAWEI_MBX_STEREO,
+ 	ALC295_FIXUP_HP_X360,
+ 	ALC295_FIXUP_HP_PAVILION_X360,
+@@ -5015,6 +5016,24 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = ALC255_FIXUP_MIC_MUTE_LED
+ 	},
++	[ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS] = {
++		.type = HDA_FIXUP_PINS,
++		.v.pins = (const struct hda_pintbl[]) {
++			{0x12, 0x90a60130},
++			{0x13, 0x40000000},
++			{0x14, 0x90170110},
++			{0x18, 0x411111f0},
++			{0x19, 0x04a11140}, /* use as headset mic, without its own jack detect */
++			{0x1a, 0x411111f0},
++			{0x1b, 0x90170112},
++			{0x1d, 0x40759a05},
++			{0x1e, 0x411111f0},
++			{0x21, 0x04211020},
++			{ }
++		},
++		.chained = true,
++		.chain_id = ALC269_FIXUP_HEADSET_MODE
++	},
+ 	[ALC298_FIXUP_HUAWEI_MBX_STEREO] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc298_fixup_huawei_mbx_stereo,
+@@ -8618,6 +8637,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x19e5, 0x3204, "Huawei MACH-WX9", ALC256_FIXUP_HUAWEI_MACH_WX9_PINS),
+ 	SND_PCI_QUIRK(0x19e5, 0x320f, "Huawei WRT-WX9 ", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x19e5, 0x3212, "Huawei KLV-WX9 ", ALC256_FIXUP_ACER_HEADSET_MIC),
++	SND_PCI_QUIRK(0x19e5, 0x3e13, "Huawei MACHR-WX9", ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS),
+ 	SND_PCI_QUIRK(0x1a58, 0x2023, "Razer Blade 16 (2025)",
+ 		      ALC298_FIXUP_RAZER_BLADE16_2025_PINS),
+ 	SND_PCI_QUIRK(0x1a58, 0x300e, "Razer Blade 16 (2025)",
 -- 
 2.53.0
 
