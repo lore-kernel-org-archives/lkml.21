@@ -1,54 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.87
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797845360;
-	b=GmBbFrNItozbhx7O2+AEPC2t599LBpibf/WbX473ZllnxzU+vLyooLi55gZe66Piam6w
-	 0QW7ziVuattzE/rsXqJakR/OJqJ3LbQDtvxNK74F3AlVMWVQ9K78Y4MNGqsSPPNQzVI9m
-	 t0GOWBKUFiLEu3+xdfS3idVKrO042fSa9580WHAT+nwKrhN0XTfFqvsQY4dgNh5LKqmIG
-	 M9+VOxom45fiHBjmqD1kB9CY6YKkjr7PiXtWd5SSydkQIAHhCpeoDNKRdZwlPPyotkEN0
-	 ZKIvUGWWUB+QThK/rr8zPs6yth/zt5a2Pb1HKlbG0gWjsKtRS5Xkd7rhRXrINh8GIbg==
+	t=1797845372;
+	b=qcodonTCJDstSRRm6sJ/wTcj3l95l1c0r1UEmuhPBN2L0bX4ACgCF4+avEQYxSlK3WmM
+	 GlPLo9BJyo4hORKY4oDGl9oq4t+xKnx9rV+U9/rTFMvhw9ZU6UMhSkJcw9wapYEfvxfvS
+	 tREDh7A7W6mVHsEPKi3IAFUgS07xOP+McHpKHQEvybHAk7aMMKil7URvz8QsPPe/+Uhkv
+	 bCRgPhNQuCx65sAe6ZUqHmp3UeUr/hOUNv4HlOqkfHrCFvDI4H2cuOm4/Dp0/UoJI7qYk
+	 RWl3A4oZmMdPeFEPfJ60nixtiCB4/sbowf87freSAcUS2sevLcadAsp3kleMeks63/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845360;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5EK6ZIOUrT/4et1l5f4a7msborRY8VOfUef9HvqbBNU=;
-	b=HONjy6hK4/te6Xz0aZbPDI9rf7ROyZkkuRBqxMnQYzbgvYgEP7hHVASv8o67UtKLz8iA
-	 8TaZQBEOCsAv8pnXiCDkDvekzzsUkNbbdIx455MV6IBg3CdINou7COT35ySZGn8ljPjuG
-	 dg67VwLAWdQH/qVYAJKItTKnZb2XwcebJ3TrLj8bADaXLfSv0ZeeAFYF/3eeFP6bY0H3o
-	 3MxZTxbyjx/+r1NopuoSQ1vbrnKr9Z2hACJeHJ+y+J0unGkdNzv7zGKT1/oBUyLgfxWHE
-	 chOiVvKJeRJGdHLZ8n4pizzugjcMy/Gru5e3cfyTsvCbzI5bchavQuXZ4NYWkxuq4Ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845372;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CMAE-Envelope;
+	bh=f4a52BYXZUAKBbcVa9YpOtR560H1z97alsnVy0fN4yQ=;
+	b=ciL87wWxF1dMEJR4SnOhRBZ7cr//gwzkHI1pS73vki+eIWPLg1kqOm0+ruBrzx1hTQ8V
+	 RFZxb5ehWPN2v2aHjeNXKrcpwv90YtYiLUEDBfO2vtCGCpOqmRhVIUhpHKgi7NvVoO41B
+	 PGyVw3CLbSt6rE1s+qa41OyLuv77mbPV2Dp26O5upaHRlGln6TfSudyd2mh1lH1QDvQXE
+	 RGxoPgHM5iNgt+AxQlOH7jAG+e7lOLlWt/u1uUvhpvyY63dEaE939Y/lEjJQbUIJRl98R
+	 EaBWQSLvdX+RKKv7KmM0v/xRRxlTnIfiENDZBaWhgJE4lslh4jJ7NSR3a7jCt+tHLwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=open-hieco.net;
-	spf=pass smtp.mailfrom=open-hieco.net;
-	arc=none smtp.remote-ip=115.124.28.49
-Received: from out28-49.mail.aliyun.com (out28-49.mail.aliyun.com [115.124.28.49])
+	dmarc=pass header.from=enneenne.com;
+	spf=pass smtp.mailfrom=enneenne.com;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=jQLr3jHF;
+	arc=none smtp.remote-ip=62.149.156.87
+Received: from smtpcmd0987.aruba.it (smtpcmd0987.aruba.it [62.149.156.87])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99CB5606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:29:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99CB5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.09722152|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_social|0.0170896-0.000473912-0.982436;FP=8482560787569216571|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=fuhao@open-hieco.net;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kSeG-4N_1797845334;
-Received: from higon..(mailfrom:fuhao@open-hieco.net fp:SMTPD_---.kSeG-4N_1797845334 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 17:29:10 +0800
-From: Fu Hao <fuhao@open-hieco.net>
-To: puwen@hygon.cn,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org,
-	hpa@zytor.com
-Cc: linux-kernel@vger.kernel.org,
-	tingyin.duan@gmail.com,
-	Fu Hao <fuhao@open-hieco.net>
-Subject: [PATCH v6 0/3] Add support for Hygon family 18h models 4h-8h
-Date: Mon, 21 Dec 2026 17:28:28 +0800
-Message-Id: <cover.1797842595.git.fuhao@open-hieco.net>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2BC9606A332
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:29:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2BC9606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=enneenne.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=enneenne.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=jQLr3jHF
+Received: from [192.168.0.184] ([151.47.140.245])
+	by Aruba SMTP with ESMTPSA
+	id fZhxxFeRN2DgZfZhxxJyof; Mon, 21 Dec 2026 10:29:30 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
+	t=1797845370; bh=OvUg0geeVCecDrSrdAV/p1R/JhYwlzpFGFCIS97Ifsc=;
+	h=Date:MIME-Version:Subject:To:From:Content-Type;
+	b=jQLr3jHFa0L0h/QDCva04Q3Sbn9S3lFk7WiDYm7tdTf+O8HGRdXMURVIAtCyde11i
+	 oOESu+L+r+tBexldHtLIFiSm2+O40XqBD2T6hRXMZNuBwzqOS/BsEc4nTRg45xY7ko
+	 srjkex4iLgYLxYS5i14FgQswxJFRYeXJKKPSUC3S1S+cziazYBkeckB56ipzRxbfQk
+	 miEoBwx+SGhWww6ZGAV1ua/p4xOyjyyWxjf2hlS/Tpt75LiJgJGZVSfBCmWDeuXcIe
+	 pfFIW22NHshje9vUT1jYWceCcSZISR27l2p5LHCQJhlUAm7s/rqEfa2oASUscavI6n
+	 Eh2h1Xa7+0F1A==
+Message-ID: <19d9f2fb-d957-4258-8dcc-b39fc485ebcb@enneenne.com>
+Date: Mon, 21 Dec 2026 10:29:29 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,84 +56,782 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/4] pps: generators: move TIO ownership to auxiliary
+ parent
+Content-Language: en-US
+To: KhaiWenTan <khai.wen.tan@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jonathan Corbet <corbet@lwn.net>
+Cc: Thomas Gleixner <tglx@kernel.org>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, david.zage@intel.com,
+ weifeng.voon@intel.com, hong.aun.looi@intel.com,
+ christopher.s.hall@intel.com, khai.wen.tan@intel.com,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+References: <20261202172254.1188109-1-khai.wen.tan@linux.intel.com>
+ <20261202172254.1188109-4-khai.wen.tan@linux.intel.com>
+From: Rodolfo Giometti <giometti@enneenne.com>
+In-Reply-To: <20261202172254.1188109-4-khai.wen.tan@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CMAE-Envelope: MS4xfMj/SeyIfmWsDx2oM8ohSLS4heaKOm3Z8RzM9d7ogvFoKbxyjK+hg0HWQF04Te63M6HWA/MqcJcx4vYMJSOzaIWC+MimEuJ4icsQMMiivyErH/nT8/cJ
+ vDNc0e54sAwPnv2oxst30hQO3ASnTcrbj3fZpSWm9Zu81ztIIoC8Mpuch8YWaZRZ+WDBWXq9Khho0u2s6QSnYQqu9aavDcaal6w2ADH7UzEP+RTibsAlegpP
+ 2Jxhq5zNvcm1EOhJHdWkeq1tdYABUAqHYObow+JBC4qiMZa65F71XRWk8zyYSo7SW/0ZGk+c0n5ta9s68QJxbaVAbgSlw8a2Rbo46Ov5aQiH3RST+BEmXlYh
+ 1XOZZDP1pK2fHcKK+tentBT5Bban8trBR4t1vx0MwJzSQHqFhar2rwuHl6coXC2v26GbssqFfIxAymoKZAYELU66CG3yj7K70IIs1Kz7MgFG3EmKWNrKI0FG
+ F6Fy7NwDkdGDBGrVT9oqVieQ4p7cwHvlksW8zQDVxfnccyJIrWTNrD/EkYA+WhwgMJkNcuclplxT95zoYyWO18QV0m8Qvjd3J4FqJknP8bMoCzMJUJ2H6i1I
+ UuB6w3Vy7J+uipriA/sWTc7c
 
-This patch series introduce support for the new-generation Hygon
-processor models 0x4–0x8, addressing five key areas:
+On 02/12/2026 18:21, KhaiWenTan wrote:
+> From: Voon Weifeng <weifeng.voon@intel.com>
+> 
+> Move ACPI enumeration and register ownership to a shared TIO
+> platform driver, then convert the existing generator to an auxiliary
+> driver. Preserve the existing generator-facing names and behavior.
 
-1. CPU Topology Updates
-The new processor introduces a revised CPU topology hierarchy
-compared to previous generations. This patch updates the kernel's
-topology detection logic to correctly identify core/socket
-relationships and cache sharing patterns.
+As I wrote to Hong Aun, this could be fine, as long as this message
+says why the registers need a shared owner (now only the cover letter,
+read together with 4/4, tells it) and the patch holds only the move.
 
-2. L3 Performance Monitoring Updates
-The L3 perf registers of model 6h differ from those of the
-previous processor.
-This patch will be submitted together with the DF PMU patch,
-so as to decouple the Hygon uncore PMU driver from the AMD implementation.
+> 
+> Let TIO manage its enabled state so the generator core cannot overwrite
+> an asynchronous missed-pulse failure.
+> 
+> Keep the migration generator-only; the PPS client and capture-specific
+> register configuration are added in a later patch.
+> 
+> Signed-off-by: Voon Weifeng <weifeng.voon@intel.com>
+> Signed-off-by: KhaiWenTan <khai.wen.tan@linux.intel.com>
+> ---
+>  drivers/pps/Kconfig                  |   5 +
+>  drivers/pps/Makefile                 |   1 +
+>  drivers/pps/generators/Kconfig       |   1 +
+>  drivers/pps/generators/pps_gen.c     |   9 +-
+>  drivers/pps/generators/pps_gen_tio.c | 264 ++++++++++-----------------
+>  drivers/pps/generators/sysfs.c       |   4 +-
+>  drivers/pps/pps_tio.c                | 155 ++++++++++++++++
+>  drivers/pps/pps_tio.h                |  47 +++++
+>  include/linux/pps_gen_kernel.h       |   2 +
+>  9 files changed, 314 insertions(+), 174 deletions(-)
+>  create mode 100644 drivers/pps/pps_tio.c
+>  create mode 100644 drivers/pps/pps_tio.h
+> 
+> diff --git a/drivers/pps/Kconfig b/drivers/pps/Kconfig
+> index e1651d51cfc9..86b54239351f 100644
+> --- a/drivers/pps/Kconfig
+> +++ b/drivers/pps/Kconfig
+> @@ -38,6 +38,11 @@ config NTP_PPS
+>  
+>  	  It doesn't work on tickless systems at the moment.
+>  
+> +config PPS_TIO
+> +	tristate
+> +	depends on X86 && CPU_SUP_INTEL
+> +	select AUXILIARY_BUS
+> +
+>  source "drivers/pps/clients/Kconfig"
+>  
+>  source "drivers/pps/generators/Kconfig"
+> diff --git a/drivers/pps/Makefile b/drivers/pps/Makefile
+> index 0aea394d4e4d..d0b9d9385f00 100644
+> --- a/drivers/pps/Makefile
+> +++ b/drivers/pps/Makefile
+> @@ -6,6 +6,7 @@
+>  pps_core-y			:= pps.o kapi.o sysfs.o
+>  pps_core-$(CONFIG_NTP_PPS)	+= kc.o
+>  obj-$(CONFIG_PPS)		:= pps_core.o
+> +obj-$(CONFIG_PPS_TIO)		+= pps_tio.o
+>  obj-y				+= clients/
+>  obj-$(CONFIG_PPS_GENERATOR)	+= generators/
+>  
+> diff --git a/drivers/pps/generators/Kconfig b/drivers/pps/generators/Kconfig
+> index 4ef02b3f2576..328260bacd8b 100644
+> --- a/drivers/pps/generators/Kconfig
+> +++ b/drivers/pps/generators/Kconfig
+> @@ -26,6 +26,7 @@ config PPS_GENERATOR_DUMMY
+>  config PPS_GENERATOR_TIO
+>  	tristate "TIO PPS signal generator"
+>  	depends on X86 && CPU_SUP_INTEL
+> +	select PPS_TIO
+>  	help
+>  	  If you say yes here you get support for a PPS TIO signal generator
+>  	  which generates a pulse at a prescribed time based on the system clock.
+> diff --git a/drivers/pps/generators/pps_gen.c b/drivers/pps/generators/pps_gen.c
+> index 8f68061b8698..be4f699cb4ca 100644
+> --- a/drivers/pps/generators/pps_gen.c
+> +++ b/drivers/pps/generators/pps_gen.c
+> @@ -78,7 +78,8 @@ static long pps_gen_cdev_ioctl(struct file *file,
+>  			ret = pps_gen->info->enable(pps_gen, status);
+>  			if (ret)
+>  				return ret;
+> -			pps_gen->enabled = status;
+> +			if (!pps_gen->info->driver_manages_enabled)
+> +				WRITE_ONCE(pps_gen->enabled, !!status);
 
-3. Microcode loading
-Add microcode loading support for Hygon processor.
+Isn't the race rather that pps_gen_tio already writes
+pps_gen->enabled itself (from the timer callback too), while the core
+writes it as well? Could that be fixed instead, so that only the core
+owns enabled, as it should be?
 
-4. Audio Controller Driver
-Add initial support for the integrated HD-Audio controller.
-This patch has been accepted and merged into mainline.
+driver_manages_enabled adds a flag to the generator core for a single
+driver: if the core really needs a change, it should work for every
+generator.
 
-5. New SB IOAPIC information support
-The southbridge IOAPIC of Hygon's new-generation processors is
-located at 00:0b.0.
-This patch has been accepted and merged into mainline.
+>  		}
+>  
+>  		break;
+> @@ -220,7 +221,7 @@ static int pps_gen_register_cdev(struct pps_gen_device *pps_gen)
+>  		pr_err("failed to add char device %d:%d\n",
+>  				MAJOR(pps_gen_devt), pps_gen->id);
+>  		mutex_lock(&pps_gen->info_lock);
+> -		if (pps_gen->enabled)
+> +		if (READ_ONCE(pps_gen->enabled))
+>  			pps_gen->info->enable(pps_gen, false);
+>  		WRITE_ONCE(pps_gen->info, NULL);
+>  		mutex_unlock(&pps_gen->info_lock);
+> @@ -253,9 +254,9 @@ static void pps_gen_unregister_cdev(struct pps_gen_device *pps_gen)
+>  	 * after this point, so stop it here for good.
+>  	 */
+>  	scoped_guard(mutex, &pps_gen->info_lock) {
+> -		if (pps_gen->enabled) {
+> +		if (READ_ONCE(pps_gen->enabled)) {
+>  			pps_gen->info->enable(pps_gen, false);
+> -			pps_gen->enabled = false;
+> +			WRITE_ONCE(pps_gen->enabled, false);
+>  		}
+>  		WRITE_ONCE(pps_gen->info, NULL);
+>  	}
+> diff --git a/drivers/pps/generators/pps_gen_tio.c b/drivers/pps/generators/pps_gen_tio.c
+> index 9e3142041269..00361a23ddda 100644
+> --- a/drivers/pps/generators/pps_gen_tio.c
+> +++ b/drivers/pps/generators/pps_gen_tio.c
+> @@ -5,193 +5,134 @@
+>   * Copyright (C) 2024 Intel Corporation
+>   */
+>  
+> -#include <linux/bitfield.h>
+> -#include <linux/bits.h>
+> -#include <linux/cleanup.h>
+> +#include <linux/auxiliary_bus.h>
+>  #include <linux/container_of.h>
+>  #include <linux/device.h>
+>  #include <linux/hrtimer.h>
+> -#include <linux/io-64-nonatomic-hi-lo.h>
+>  #include <linux/module.h>
+> -#include <linux/mutex.h>
+> -#include <linux/platform_device.h>
+>  #include <linux/pps_gen_kernel.h>
+>  #include <linux/timekeeping.h>
+>  #include <linux/types.h>
+>  
+> -#include <asm/cpu_device_id.h>
+> -
+> -#define TIOCTL			0x00
+> -#define TIOCOMPV		0x10
+> -#define TIOEC			0x30
+> -
+> -/* Control Register */
+> -#define TIOCTL_EN			BIT(0)
+> -#define TIOCTL_DIR			BIT(1)
+> -#define TIOCTL_EP			GENMASK(3, 2)
+> -#define TIOCTL_EP_RISING_EDGE		FIELD_PREP(TIOCTL_EP, 0)
+> -#define TIOCTL_EP_FALLING_EDGE		FIELD_PREP(TIOCTL_EP, 1)
+> -#define TIOCTL_EP_TOGGLE_EDGE		FIELD_PREP(TIOCTL_EP, 2)
+> +#include "../pps_tio.h"
+>  
+>  /* Safety time to set hrtimer early */
+> -#define SAFE_TIME_NS			(10 * NSEC_PER_MSEC)
+> +#define SAFE_TIME_NS		(10 * NSEC_PER_MSEC)
+>  
+> -#define MAGIC_CONST			(NSEC_PER_SEC - SAFE_TIME_NS)
+> -#define ART_HW_DELAY_CYCLES		2
+> +#define MAGIC_CONST		(NSEC_PER_SEC - SAFE_TIME_NS)
+> +#define ART_HW_DELAY_CYCLES	2
+>  
+> -struct pps_tio {
+> +struct pps_tio_generator {
+> +	struct pps_tio *tio;
+>  	struct pps_gen_source_info gen_info;
+>  	struct pps_gen_device *pps_gen;
+>  	struct hrtimer timer;
+> -	void __iomem *base;
+>  	u32 prev_count;
+> -	struct mutex mutex;
+> -	spinlock_t lock;
+> -	struct device *dev;
+> +	bool removing;
+>  };
+>  
+> -static inline u32 pps_tio_read(u32 offset, struct pps_tio *tio)
+> -{
+> -	return readl(tio->base + offset);
+> -}
+> -
+> -static inline void pps_ctl_write(u32 value, struct pps_tio *tio)
+> -{
+> -	writel(value, tio->base + TIOCTL);
+> -}
+> -
+> -/*
+> - * For COMPV register, It's safer to write
+> - * higher 32-bit followed by lower 32-bit
+> - */
+> -static inline void pps_compv_write(u64 value, struct pps_tio *tio)
+> -{
+> -	hi_lo_writeq(value, tio->base + TIOCOMPV);
+> -}
+> -
+> -static inline ktime_t first_event(struct pps_tio *tio)
+> +static inline ktime_t first_event(struct pps_tio_generator *gen)
+>  {
+>  	return ktime_set(ktime_get_real_seconds() + 1, MAGIC_CONST);
+>  }
+>  
+> -static u32 pps_tio_disable(struct pps_tio *tio)
+> -{
+> -	u32 ctrl;
+> -
+> -	ctrl = pps_tio_read(TIOCTL, tio);
+> -	pps_compv_write(0, tio);
+> -
+> -	ctrl &= ~TIOCTL_EN;
+> -	pps_ctl_write(ctrl, tio);
+> -	tio->pps_gen->enabled = false;
+> -	tio->prev_count = 0;
+> -	return ctrl;
+> -}
+> -
+> -static void pps_tio_enable(struct pps_tio *tio)
+> -{
+> -	u32 ctrl;
+> -
+> -	ctrl = pps_tio_read(TIOCTL, tio);
+> -	ctrl |= TIOCTL_EN;
+> -	pps_ctl_write(ctrl, tio);
+> -	tio->pps_gen->enabled = true;
+> -}
+> -
+> -static void pps_tio_direction_output(struct pps_tio *tio)
+> -{
+> -	u32 ctrl;
+> -
+> -	ctrl = pps_tio_disable(tio);
+> -
+> -	/*
+> -	 * We enable the device, be sure that the
+> -	 * 'compare' value is invalid
+> -	 */
+> -	pps_compv_write(0, tio);
+> -
+> -	ctrl &= ~(TIOCTL_DIR | TIOCTL_EP);
+> -	ctrl |= TIOCTL_EP_TOGGLE_EDGE;
+> -	pps_ctl_write(ctrl, tio);
+> -	pps_tio_enable(tio);
+> -}
+> -
+> -static bool pps_generate_next_pulse(ktime_t expires, struct pps_tio *tio)
+> +static bool pps_generate_next_pulse(ktime_t expires,
+> +				    struct pps_tio_generator *gen)
+>  {
+>  	u64 art;
+>  
+>  	if (!ktime_real_to_base_clock(expires, CSID_X86_ART, &art)) {
+> -		pps_tio_disable(tio);
+> +		pps_tio_disable(gen->tio);
+> +		WRITE_ONCE(gen->pps_gen->enabled, false);
+> +		gen->prev_count = 0;
+>  		return false;
+>  	}
+>  
+> -	pps_compv_write(art - ART_HW_DELAY_CYCLES, tio);
+> +	/* Write the COMPV upper 32 bits before the lower 32 bits. */
+> +	hi_lo_writeq(art - ART_HW_DELAY_CYCLES, gen->tio->base + TIOCOMPV);
+>  	return true;
+>  }
+>  
+> -static enum hrtimer_restart hrtimer_callback(struct hrtimer *timer)
+> +static enum hrtimer_restart pps_tio_gen_timer(struct hrtimer *timer)
+>  {
+> +	struct pps_tio_generator *gen = container_of(timer,
+> +						     struct pps_tio_generator, timer);
+> +	struct pps_tio *tio = gen->tio;
+>  	ktime_t expires, now;
+>  	u32 event_count;
+> -	struct pps_tio *tio = container_of(timer, struct pps_tio, timer);
+>  
+> -	guard(spinlock)(&tio->lock);
+> +	spin_lock(&tio->lock);
+> +	if (tio->state != TIO_GENERATING)
+> +		goto stop;
+>  
+> -	/*
+> -	 * Check if any event is missed.
+> -	 * If an event is missed, TIO will be disabled.
+> -	 */
+> -	event_count = pps_tio_read(TIOEC, tio);
+> -	if (tio->prev_count && tio->prev_count == event_count)
+> +	/* Disable TIO if the event count indicates a missed pulse. */
+> +	event_count = readl(tio->base + TIOEC);
+> +	if (gen->prev_count && gen->prev_count == event_count)
+>  		goto err;
+> -	tio->prev_count = event_count;
+> +	gen->prev_count = event_count;
+>  
+>  	expires = hrtimer_get_expires(timer);
+> -
+>  	now = ktime_get_real();
+>  	if (now - expires >= SAFE_TIME_NS)
+>  		goto err;
+>  
+> -	tio->pps_gen->enabled = pps_generate_next_pulse(expires + SAFE_TIME_NS, tio);
+> -	if (!tio->pps_gen->enabled)
+> +	if (!pps_generate_next_pulse(expires + SAFE_TIME_NS, gen)) {
+> +		spin_unlock(&tio->lock);
+>  		return HRTIMER_NORESTART;
+> +	}
+>  
+>  	hrtimer_forward(timer, now, NSEC_PER_SEC / 2);
+> +	spin_unlock(&tio->lock);
+>  	return HRTIMER_RESTART;
+>  
+>  err:
+>  	dev_err(tio->dev, "Event missed, Disabling Timed I/O");
+>  	pps_tio_disable(tio);
+> -	pps_gen_event(tio->pps_gen, PPS_GEN_EVENT_MISSEDPULSE, NULL);
+> +	gen->prev_count = 0;
+> +	WRITE_ONCE(gen->pps_gen->enabled, false);
+> +	pps_gen_event(gen->pps_gen, PPS_GEN_EVENT_MISSEDPULSE, NULL);
+> +stop:
+> +	spin_unlock(&tio->lock);
+>  	return HRTIMER_NORESTART;
+>  }
+>  
+>  static int pps_tio_gen_enable(struct pps_gen_device *pps_gen, bool enable)
+>  {
+> -	struct pps_tio *tio = container_of(pps_gen->info, struct pps_tio, gen_info);
+> +	struct pps_tio_generator *gen = container_of(pps_gen->info,
+> +						      struct pps_tio_generator,
+> +						      gen_info);
+> +	struct pps_tio *tio = gen->tio;
+>  	unsigned long flags;
+>  	int ret = 0;
+>  
+>  	mutex_lock(&tio->mutex);
+> +	if (tio->removing || gen->removing) {
+> +		ret = -ENODEV;
+> +		goto out;
+> +	}
+>  	if (!timekeeping_clocksource_has_base(CSID_X86_ART)) {
+> -		dev_err_once(tio->dev, "PPS cannot be used as clock is not related to ART");
+> +		dev_err_once(tio->dev,
+> +			     "PPS cannot be used as clock is not related to ART");
+>  		ret = -ENODEV;
+> -		goto out_mutex;
+> +		goto out;
+>  	}
+> -
+>  	if (!enable)
+> -		hrtimer_cancel(&tio->timer);
+> +		hrtimer_cancel(&gen->timer);
+>  
+>  	spin_lock_irqsave(&tio->lock, flags);
+> -	if (enable && !pps_gen->enabled) {
+> -		pps_tio_direction_output(tio);
+> -		hrtimer_start(&tio->timer, first_event(tio), HRTIMER_MODE_ABS);
+> -	} else if (!enable && pps_gen->enabled) {
+> +	if (enable && tio->state == TIO_IDLE) {
+> +		gen->pps_gen = pps_gen;
+> +		gen->prev_count = 0;
+> +		pps_tio_configure(tio, TIO_GENERATING);
+> +		WRITE_ONCE(pps_gen->enabled, true);
+> +		hrtimer_start(&gen->timer, first_event(gen), HRTIMER_MODE_ABS);
+> +	} else if (!enable && tio->state == TIO_GENERATING) {
+>  		pps_tio_disable(tio);
+> +		gen->prev_count = 0;
+> +		WRITE_ONCE(pps_gen->enabled, false);
+>  	}
+>  	spin_unlock_irqrestore(&tio->lock, flags);
+> -
+> -out_mutex:
+> +out:
+>  	mutex_unlock(&tio->mutex);
+>  	return ret;
+>  }
+> @@ -203,77 +144,63 @@ static int pps_tio_get_time(struct pps_gen_device *pps_gen,
+>  	return 0;
+>  }
+>  
+> -static int pps_gen_tio_probe(struct platform_device *pdev)
+> +static int pps_gen_tio_probe(struct auxiliary_device *aux,
+> +			     const struct auxiliary_device_id *id)
+>  {
+> -	struct device *dev = &pdev->dev;
+> -	struct pps_tio *tio;
+> -
+> -	if (!(cpu_feature_enabled(X86_FEATURE_TSC_KNOWN_FREQ) &&
+> -	      cpu_feature_enabled(X86_FEATURE_ART))) {
+> -		dev_warn(dev, "TSC/ART is not enabled");
+> -		return -ENODEV;
+> -	}
+> +	struct pps_tio_generator *gen;
+>  
+> -	tio = devm_kzalloc_obj(dev, *tio);
+> -	if (!tio)
+> +	gen = devm_kzalloc_obj(&aux->dev, *gen);
+> +	if (!gen)
+>  		return -ENOMEM;
+> -	mutex_init(&tio->mutex);
+> -
+> -	tio->gen_info.use_system_clock = true;
+> -	tio->gen_info.enable = pps_tio_gen_enable;
+> -	tio->gen_info.get_time = pps_tio_get_time;
+> -	tio->gen_info.owner = THIS_MODULE;
+> -
+> -	tio->pps_gen = pps_gen_register_source(&tio->gen_info);
+> -	if (IS_ERR(tio->pps_gen))
+> -		return PTR_ERR(tio->pps_gen);
+> -
+> -	tio->dev = dev;
+> -	tio->base = devm_platform_ioremap_resource(pdev, 0);
+> -	if (IS_ERR(tio->base))
+> -		return PTR_ERR(tio->base);
+> -
+> -	pps_tio_disable(tio);
+> -	hrtimer_setup(&tio->timer, hrtimer_callback, CLOCK_REALTIME,
+> +	gen->tio = dev_get_platdata(&aux->dev);
+> +	gen->gen_info.use_system_clock = true;
+> +	gen->gen_info.driver_manages_enabled = true;
+> +	gen->gen_info.enable = pps_tio_gen_enable;
+> +	gen->gen_info.get_time = pps_tio_get_time;
+> +	gen->gen_info.owner = THIS_MODULE;
+> +	gen->gen_info.parent = gen->tio->dev;
+> +	hrtimer_setup(&gen->timer, pps_tio_gen_timer, CLOCK_REALTIME,
+>  		      HRTIMER_MODE_ABS);
+> -	spin_lock_init(&tio->lock);
+> -	platform_set_drvdata(pdev, tio);
+> +	dev_set_drvdata(&aux->dev, gen);
+>  
+> +	gen->pps_gen = pps_gen_register_source(&gen->gen_info);
+> +	if (IS_ERR(gen->pps_gen))
+> +		return PTR_ERR(gen->pps_gen);
+>  	return 0;
+>  }
+>  
+> -static void pps_gen_tio_remove(struct platform_device *pdev)
+> +static void pps_gen_tio_remove(struct auxiliary_device *aux)
+>  {
+> -	struct pps_tio *tio = platform_get_drvdata(pdev);
+> +	struct pps_tio_generator *gen = dev_get_drvdata(&aux->dev);
+> +	struct pps_tio *tio = gen->tio;
+>  	unsigned long flags;
+>  
+>  	mutex_lock(&tio->mutex);
+> -	hrtimer_cancel(&tio->timer);
+> +	gen->removing = true;
+> +	hrtimer_cancel(&gen->timer);
+>  	spin_lock_irqsave(&tio->lock, flags);
+> -	pps_tio_disable(tio);
+> +	if (tio->state == TIO_GENERATING) {
+> +		pps_tio_disable(tio);
+> +		WRITE_ONCE(gen->pps_gen->enabled, false);
+> +	}
+>  	spin_unlock_irqrestore(&tio->lock, flags);
+>  	mutex_unlock(&tio->mutex);
+> -	pps_gen_unregister_source(tio->pps_gen);
+> +	pps_gen_unregister_source(gen->pps_gen);
+>  }
+>  
+> -static const struct acpi_device_id intel_pmc_tio_acpi_match[] = {
+> -	{ "INTC1021" },
+> -	{ "INTC1022" },
+> -	{ "INTC1023" },
+> -	{ "INTC1024" },
+> -	{}
+> +static const struct auxiliary_device_id pps_gen_tio_id[] = {
+> +	{ .name = "pps_tio.generator" },
+> +	{ }
+>  };
+> -MODULE_DEVICE_TABLE(acpi, intel_pmc_tio_acpi_match);
+> +MODULE_DEVICE_TABLE(auxiliary, pps_gen_tio_id);
+>  
+> -static struct platform_driver pps_gen_tio_driver = {
+> -	.probe          = pps_gen_tio_probe,
+> -	.remove         = pps_gen_tio_remove,
+> -	.driver         = {
+> -		.name                   = "intel-pps-gen-tio",
+> -		.acpi_match_table       = intel_pmc_tio_acpi_match,
+> -	},
+> +static struct auxiliary_driver pps_gen_tio_driver = {
+> +	.name = "generator",
+> +	.probe = pps_gen_tio_probe,
+> +	.remove = pps_gen_tio_remove,
+> +	.id_table = pps_gen_tio_id,
+>  };
+> -module_platform_driver(pps_gen_tio_driver);
+> +module_auxiliary_driver(pps_gen_tio_driver);
+>  
+>  MODULE_AUTHOR("Christopher Hall <christopher.s.hall@intel.com>");
+>  MODULE_AUTHOR("Lakshmi Sowjanya D <lakshmi.sowjanya.d@intel.com>");
+> @@ -282,3 +209,4 @@ MODULE_AUTHOR("Thejesh Reddy T R <thejesh.reddy.t.r@intel.com>");
+>  MODULE_AUTHOR("Subramanian Mohan <subramanian.mohan@intel.com>");
+>  MODULE_DESCRIPTION("Intel PMC Time-Aware IO Generator Driver");
+>  MODULE_LICENSE("GPL");
+> +MODULE_IMPORT_NS("PPS_TIO");
+> diff --git a/drivers/pps/generators/sysfs.c b/drivers/pps/generators/sysfs.c
+> index 43d833383fe9..ee82ff435f26 100644
+> --- a/drivers/pps/generators/sysfs.c
+> +++ b/drivers/pps/generators/sysfs.c
+> @@ -64,8 +64,8 @@ static ssize_t enable_store(struct device *dev, struct device_attribute *attr,
+>  	mutex_lock(&pps_gen->info_lock);
+>  	if (pps_gen->info) {
+>  		ret = pps_gen->info->enable(pps_gen, status);
+> -		if (!ret)
+> -			pps_gen->enabled = status;
+> +		if (!ret && !pps_gen->info->driver_manages_enabled)
+> +			WRITE_ONCE(pps_gen->enabled, status);
+>  	} else {
+>  		ret = -ENODEV;
+>  	}
+> diff --git a/drivers/pps/pps_tio.c b/drivers/pps/pps_tio.c
+> new file mode 100644
+> index 000000000000..6b2eda8de0f5
+> --- /dev/null
+> +++ b/drivers/pps/pps_tio.c
+> @@ -0,0 +1,155 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Intel Timed I/O PPS Hardware Driver
+> + *
+> + * Copyright (C) 2026 Intel Corporation
+> + */
+> +
+> +#include <linux/acpi.h>
+> +#include <linux/auxiliary_bus.h>
+> +#include <linux/idr.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
+> +
+> +#include <asm/cpu_device_id.h>
+> +
+> +#include "pps_tio.h"
+> +
+> +static DEFINE_IDA(pps_tio_ida);
+> +
+> +void pps_tio_disable(struct pps_tio *tio)
+> +{
+> +	u32 ctrl = readl(tio->base + TIOCTL);
+> +
+> +	hi_lo_writeq(0, tio->base + TIOCOMPV);
+> +	writel(ctrl & ~TIOCTL_EN, tio->base + TIOCTL);
+> +	tio->state = TIO_IDLE;
+> +}
+> +EXPORT_SYMBOL_NS_GPL(pps_tio_disable, "PPS_TIO");
+> +
+> +void pps_tio_configure(struct pps_tio *tio, enum tio_state state)
+> +{
+> +	u32 ctrl;
+> +
+> +	/* Clear the compare value before enabling the device. */
+> +	pps_tio_disable(tio);
+> +	ctrl = readl(tio->base + TIOCTL);
+> +	ctrl &= ~(TIOCTL_DIR | TIOCTL_EP);
+> +	ctrl |= TIOCTL_EP_TOGGLE_EDGE;
+> +	writel(ctrl, tio->base + TIOCTL);
+> +	writel(ctrl | TIOCTL_EN, tio->base + TIOCTL);
+> +	tio->state = state;
+> +}
+> +EXPORT_SYMBOL_NS_GPL(pps_tio_configure, "PPS_TIO");
+> +
+> +static void pps_tio_aux_release(struct device *dev)
+> +{
+> +	struct auxiliary_device *aux = container_of(dev, struct auxiliary_device, dev);
+> +
+> +	kfree(aux);
+> +}
+> +
+> +static struct auxiliary_device *pps_tio_add_aux(struct pps_tio *tio,
+> +						const char *name)
+> +{
+> +	struct auxiliary_device *aux;
+> +	int ret;
+> +
+> +	aux = kzalloc_obj(*aux);
+> +	if (!aux)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	aux->name = name;
+> +	aux->id = tio->id;
+> +	aux->dev.parent = tio->dev;
+> +	aux->dev.platform_data = tio;
+> +	aux->dev.release = pps_tio_aux_release;
+> +	ret = auxiliary_device_init(aux);
+> +	if (ret) {
+> +		kfree(aux);
+> +		return ERR_PTR(ret);
+> +	}
+> +	ret = auxiliary_device_add(aux);
+> +	if (ret) {
+> +		auxiliary_device_uninit(aux);
+> +		return ERR_PTR(ret);
+> +	}
+> +	return aux;
+> +}
+> +
+> +static void pps_tio_del_aux(struct auxiliary_device *aux)
+> +{
+> +	auxiliary_device_delete(aux);
+> +	auxiliary_device_uninit(aux);
+> +}
+> +
+> +static int pps_tio_probe(struct platform_device *pdev)
+> +{
+> +	struct pps_tio *tio;
+> +	int ret;
+> +
+> +	if (!(cpu_feature_enabled(X86_FEATURE_TSC_KNOWN_FREQ) &&
+> +	      cpu_feature_enabled(X86_FEATURE_ART)))
+> +		return dev_err_probe(&pdev->dev, -ENODEV, "TSC/ART is not enabled\n");
+> +
+> +	tio = devm_kzalloc(&pdev->dev, sizeof(*tio), GFP_KERNEL);
+> +	if (!tio)
+> +		return -ENOMEM;
+> +	tio->dev = &pdev->dev;
+> +	tio->base = devm_platform_ioremap_resource(pdev, 0);
+> +	if (IS_ERR(tio->base))
+> +		return PTR_ERR(tio->base);
+> +	mutex_init(&tio->mutex);
+> +	spin_lock_init(&tio->lock);
+> +	platform_set_drvdata(pdev, tio);
+> +	pps_tio_disable(tio);
+> +
+> +	ret = ida_alloc(&pps_tio_ida, GFP_KERNEL);
+> +	if (ret < 0)
+> +		return ret;
+> +	tio->id = ret;
+> +	tio->generator = pps_tio_add_aux(tio, "generator");
+> +	if (IS_ERR(tio->generator)) {
+> +		ret = PTR_ERR(tio->generator);
+> +		goto free_id;
+> +	}
+> +	return 0;
+> +
+> +free_id:
+> +	ida_free(&pps_tio_ida, tio->id);
+> +	return ret;
+> +}
+> +
+> +static void pps_tio_remove(struct platform_device *pdev)
+> +{
+> +	struct pps_tio *tio = platform_get_drvdata(pdev);
+> +
+> +	mutex_lock(&tio->mutex);
+> +	tio->removing = true;
+> +	mutex_unlock(&tio->mutex);
+> +	pps_tio_del_aux(tio->generator);
+> +	ida_free(&pps_tio_ida, tio->id);
+> +}
+> +
+> +static const struct acpi_device_id pps_tio_acpi_match[] = {
+> +	{ "INTC1021" },
+> +	{ "INTC1022" },
+> +	{ "INTC1023" },
+> +	{ "INTC1024" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(acpi, pps_tio_acpi_match);
+> +
+> +static struct platform_driver pps_tio_driver = {
+> +	.probe = pps_tio_probe,
+> +	.remove = pps_tio_remove,
+> +	.driver = {
+> +		.name = "intel-pps-gen-tio",
+> +		.acpi_match_table = pps_tio_acpi_match,
+> +	},
+> +};
+> +module_platform_driver(pps_tio_driver);
+> +
+> +MODULE_AUTHOR("Voon Weifeng <weifeng.voon@intel.com>");
+> +MODULE_DESCRIPTION("Intel Timed I/O PPS hardware driver");
+> +MODULE_LICENSE("GPL");
+> diff --git a/drivers/pps/pps_tio.h b/drivers/pps/pps_tio.h
+> new file mode 100644
+> index 000000000000..c078db8787b0
+> --- /dev/null
+> +++ b/drivers/pps/pps_tio.h
+> @@ -0,0 +1,47 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/*
+> + * Intel Timed I/O PPS Shared Definitions
+> + *
+> + * Copyright (C) 2026 Intel Corporation
+> + */
+> +
+> +#ifndef _PPS_TIO_H
+> +#define _PPS_TIO_H
+> +
+> +#include <linux/auxiliary_bus.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +#include <linux/device.h>
+> +#include <linux/io-64-nonatomic-hi-lo.h>
+> +#include <linux/mutex.h>
+> +#include <linux/spinlock.h>
+> +
+> +#define TIOCTL			0x00
+> +#define TIOCOMPV		0x10
+> +#define TIOEC			0x30
+> +
+> +#define TIOCTL_EN		BIT(0)
+> +#define TIOCTL_DIR		BIT(1)
+> +#define TIOCTL_EP		GENMASK(3, 2)
+> +#define TIOCTL_EP_TOGGLE_EDGE	FIELD_PREP(TIOCTL_EP, 2)
+> +
+> +enum tio_state {
+> +	TIO_IDLE,
+> +	TIO_GENERATING,
+> +};
+> +
+> +struct pps_tio {
+> +	struct device *dev;
+> +	void __iomem *base;
+> +	struct mutex mutex;
+> +	spinlock_t lock;
+> +	enum tio_state state;
+> +	bool removing;
+> +	struct auxiliary_device *generator;
+> +	int id;
+> +};
+> +
+> +void pps_tio_disable(struct pps_tio *tio);
+> +void pps_tio_configure(struct pps_tio *tio, enum tio_state state);
+> +
+> +#endif
+> diff --git a/include/linux/pps_gen_kernel.h b/include/linux/pps_gen_kernel.h
+> index c4d22b1af118..3579ccb451f4 100644
+> --- a/include/linux/pps_gen_kernel.h
+> +++ b/include/linux/pps_gen_kernel.h
+> @@ -24,6 +24,7 @@ struct pps_gen_device;
+>  /**
+>   * struct pps_gen_source_info - the specific PPS generator info
+>   * @use_system_clock: true, if the system clock is used to generate pulses
+> + * @driver_manages_enabled: driver updates enabled on enable and state changes
+>   * @get_time: query the time stored into the generator clock
+>   * @enable: enable/disable the PPS pulses generation
+>   *
+> @@ -32,6 +33,7 @@ struct pps_gen_device;
+>   */
+>  struct pps_gen_source_info {
+>  	bool use_system_clock;
+> +	bool driver_manages_enabled;
+>  
+>  	int (*get_time)(struct pps_gen_device *pps_gen,
+>  					struct timespec64 *time);
 
-v5->v6:
-  - Rebase to 7.4-rc4.
-  - Rework the logic for retrieving the LLC ID on Hygon CPUs.
-  - Drop the patch concerning the Spectral Chicken comment.
-  - The L3 PMU patch will be folded into the DF PMU patch when posting.
+Ciao,
 
-v4->v5:
-  - Add HYPERVISOR check for patch x86/cpu/hygon.
-  - Refine the commit messages for the third patch.
-  - Use per-CPU MSR read for microcode revision retrieval.
- 
-v3->v4:
-  - Rebase to 7.2-rc2.
-  - Refine the commit messages and comments for patch x86/cpu/hygon.
-  - Add bounds checks to the microcode patch.
-  - The HD-Audio patch has been applied to for-next branch.
- 
-v2->v3:
-  - Refine the commit messages for patch x86/cpu/hygon.
-  - Update the logic for deriving the LLC ID from the APIC ID on Hygon
-    processors.
-  - Clean up and refine Hygon microcode support code.
-  - Refine the code of Hygon HD-Audio device ID.
-  - The iommu/hygon patch has been accepted and merged into iommu branch.
-
-v1->v2:
-  - Refine the patch x86/cpu/hygon.
-  - Do a separate compilation unit on hygon microcode loading support.
-  - Use "access_sdnctl_in_dword" instead of "hygon_dword_acess" for
-    accessing the HDA registers.
-
-Fu Hao (3):
-  x86/cpu/hygon: Adjust the die_id and logical_die_id for Hygon models
-    0x4 through 0x8
-  x86/cpu: Get LLC ID for Hygon family 18h model 4h
-  x86/microcode/hygon: Add microcode loading support for Hygon
-    processors
-
- arch/x86/Kconfig                         |   2 +-
- arch/x86/kernel/cpu/cacheinfo.c          |  31 +-
- arch/x86/kernel/cpu/hygon.c              |  14 +
- arch/x86/kernel/cpu/microcode/Makefile   |   1 +
- arch/x86/kernel/cpu/microcode/core.c     |  17 +-
- arch/x86/kernel/cpu/microcode/hygon.c    | 860 +++++++++++++++++++++++
- arch/x86/kernel/cpu/microcode/internal.h |  20 +
- 7 files changed, 930 insertions(+), 15 deletions(-)
- create mode 100644 arch/x86/kernel/cpu/microcode/hygon.c
+Rodolfo
 
 -- 
-2.34.1
-
+GNU/Linux Solutions                  e-mail: giometti@enneenne.com
+Linux Device Driver                          giometti@linux.it
+Embedded Systems                     phone:  +39 349 2432127
+UNIX programming
