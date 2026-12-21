@@ -1,98 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.88
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797859197;
-	b=l6xqlRPTTVRRcwD7jje1FS5yWJT0Zz4Azzy8eMqg5EkDUng8Uf8HbRTMVdr7RfnUQO7m
-	 xUwuuipz++2f0Og0CE4GgQfu9OgZmhh3MP6E5nPRXi0CAgObPXIpHYNOL904DX0L8yQgK
-	 /ZlYY8PIPZstMNiC27pKozamp9Ze2l+rSkX1LRuBxT+eUhRUC5vuP5cthXitQMSj1K81I
-	 GsOIlnJYD1gRnh0Fq3DbRDCJ2LSfJEeNPMbQ/T9U/T26z431HqlDqhxjic5eCU8hY6r7e
-	 W06e9d32ZoBryuL0y9bsPSHBXDO0E0lLhWK2LpmxdIfF5MuVyJ+p/fBLGW29HMrS4Ug==
+	t=1797859218;
+	b=bKl53BAFrm4llb2BoMLTpPD4Q4A206zsEkjC2bZz0nIyVkIT5/e+OADAbfW8nZ0kouDX
+	 WH5U6KZAczJN6Qmd85u/V3UzjMUpBiPT3SbEz+9U6XvmU19tTUwGmHT0zWqTuRbWConjL
+	 30/U9bgqwgvpqBdNHfv7TL2lMtd5+hbcoOIFxyhYM34NWgD6nyBxMLiZXiR6lfPROG6va
+	 vQ4xSlQByU/2xEIiYFdhF/7Jfupr2GqsYHW2R4uIClyZ5SFsgXjsUKOrQhnBiVrtykbsB
+	 hKW9CxPiCBDgTkcCjUgwHSBBK4Q+4um4ISITu41JmVGRGU+90ixG9uNe00wVhs/WC4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859197;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=tlCOMeqMWQoZFhOPdA/k/MkcISgQgww2pdn1zG/4Rrk=;
-	b=PH3ibqz+mxQ+NaanyiEr62N0Uo6KCmGp32raqiEC+QIaEHRjMmJ8eEPLFkSTokEkwQiY
-	 vCIzQnjaRSmRD9bjqRijjApseA6k1rlKmT+ZTR7igQvqlITT/qPZfUMqEv/xGy3iS2Fw9
-	 ihi9tMXNYGgA7THISpNu/NkbWF5J+ayayWgWUoAZp2iCwj/l8sWoBZzgMQXkHgBmg/zPW
-	 qAtto2f2eh594vMpsWLK2oNRbLaWqaoWLQvrT5Nfb19jj7jkVx2cRIRZrtBd5Vuzzbz4f
-	 XRvIWc5k+qkVtRJ8Ltr3nJB+SR/lEcxqbblzDDbc1/uF7Mlp8PHsoYXMeIu7pwQjueQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859218;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=lfPdguxfHC3ZQk6+zabPHylo1bpNZ7EUt48xo/+yIww=;
+	b=PBJR841rBVgqPXJvUlRKpbrn7aD2zBBha/GaMk/4zFvMSLeOoBdMxmhSRKl000oIAAgq
+	 PggLG9sfSpftzj2NAOkrLjkr2tqd6pv5n0/pQHYpPOQeAxLSDovMMsni9ekiznwavKBWw
+	 h9vB+C3xY+iCssVvyLNAd6WMak1+eXmSYURhbGMCnVcYv5184LHSZbPKks33NEz1nMkEB
+	 S4BK7RJj3HXYe/5k+snj4enAjKAI66hR8zf/HPvCK+nPtFsTus+kEsLSoxTcpc3CGliF1
+	 28lsGKFjEFcNc8txZVC9Kz66DoOV2QdXM+4L/nuug7/mqzqxaOLbkEUEgHDHefexaIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ionos.com;
-	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=MRbQiOKa;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JYyKLUvT;
+	arc=none smtp.remote-ip=95.215.58.88
+Received: from mta1.migadu.com (out-88.mta1.migadu.com [95.215.58.88])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D090B606A681
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:19:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D090B606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA29606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:20:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FA29606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=MRbQiOKa
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso42082725e9.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:19:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1797859195; x=1798463995; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tlCOMeqMWQoZFhOPdA/k/MkcISgQgww2pdn1zG/4Rrk=;
-        b=MRbQiOKablqgL5mKqaX8jaJ2C1tmDSgbkiA4f6ZWHEy1tAlE3tygy26Hw9nhXIoiba
-         LidxTd8qa+ubI+mrjYbWL3DSUzt3zBLQzJ6p02qkMqGn2OC6qbJ88k4Ho/VjB3vfyXR3
-         BEPg3Usj5TJp3TE4C9otjvssF7/gQffVoWshKzhobkcvg8MIrcXiLOGIaCM5c4/+SNdn
-         HLhcAKMdkuKvh1eelYYxdWVmwH2uWArLyPsrcQ4n3hjz8f3DN5CnLUBka/K10hS86oNd
-         V3Auh+o7pQzn0hcIxCDIVpI1YmFlCVD0BTx677k1HNcB5UR/g05B+KoXe+UA1NCFY+yH
-         BXBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797859195; x=1798463995;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tlCOMeqMWQoZFhOPdA/k/MkcISgQgww2pdn1zG/4Rrk=;
-        b=J8HltDZ1/eiKdQlrrd3iZpD6MSwhey78f1WpSofJNeTwZCok0s2FuEKTlWjRk+nVz/
-         cj5JN0Yf8d51DVNnqeDpUP1QHL5hzTbC59cYpmu5sQ/bafTtnEZ01ugRePjgTQidFhYZ
-         XmNb/3RIwCThgEy+Wj6K3Ru2pgpE1//jUC4AGCTwDkoAdLS59mNwsnLibsXnQj76UdgF
-         imWF+Duqsze9zBmfvNBmdar9Nr1KhqCnlV6jESRAcQASkIUXJsqQ95HnIB7ZAf8JNM87
-         Lq0fA/yjZn1n6K0Mn3GFZ3iQKkQx9NB4b5LXow7Do4sTyFx+yelikLQR/kYnYElYzc2B
-         euBg==
-X-Forwarded-Encrypted: i=1; AL+hErE35oEJW52aexRMkmcrngCc8WTO+/jMHEDn3mKLjg+sp6cIG/ICy5fSvW4GkUaK4ArpPmG03KlDIOba1/I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHh1WcTL93Em/WovADKdnyHg7EHlEzhpjW9FL4LQf9svDxzdZOL
-	zty/HzKxnvcuxOHIqobERMAIbyhA8SsPe2c/S3tzCQf10FYRrjbqqH05sXNdAuE/16w8EM4DNF8
-	XVHwQlIw=
-X-Gm-Gg: AZFdTZeQq6K/xwDVPOmWXWUEAmlWYX48V+PITqlboL0Hv1Yhv+QjfyV7u5HMNPTRL10
-	EdGC3o4bbqFXL5r5+qkt5FVBMjvNQwGtXmZufhP0NTxuRwWiHCQsMN/IFwcHIPQNHyDvyLNDLbz
-	g7cchKOSwql4/boi6q4EmA4tulkhfw3mtmO6gUJoIcA9OT/x4CslhXQFK8RvCAUXOmkb76pM5Uf
-	ybFe7oeFVS8U7VumOCVukHVZSHFu0hf5s+8mtbWf2QMf8OlyeOr/CAALXbJgO3gmFW8iBp3CiDI
-	eZ2cfH3QjVxHfyuC+fJymYG9EvEy3fyQQg8JE5JKonGud/Eju2Y3aEqKOtDAykO9e1FPOgr2JNR
-	AjoJ1eyqj2CA61p0aA/9rrqDTnHc3F7Lp8xUgHy92taOhQqa0MGvdn36OOy/1X9tD4OzwPEH7iC
-	s13Q2pcnNVVrGxYGZxGHpt6HqPRHyUzh9+NXof25EyOZ7HqvVzrDtJjRMtkjxEok9Z68eOm64je
-	JXO2YSm6LHUhFLJAJJmsKiFNd2kf9zKEm6MUYtGYGlImmKJYeghx1fXqS5vVPmSWUDnN4k3TSmu
-	7cIjUEj/qRl9q+nTrNuSra1ckeWga6N25WvGssCBIIaXF8LjHKrHzl0StNeZBAdpCSQXgCZ97LS
-	wztBP0iGyuSMr8A+yi5v9JxH8KC1EilwyWBzmq8C9nmfPJymSmLY=
-X-Received: by 2002:a05:600c:8b66:b0:4bd:a4e3:a6bb with SMTP id 5b1f17b1804b1-4bdb256b11fmr113653185e9.10.1797859195213;
-        Mon, 21 Dec 2026 05:19:55 -0800 (PST)
-Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4ed191sm203804935e9.9.2026.12.21.05.19.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 05:19:54 -0800 (PST)
-From: Max Kellermann <max.kellermann@ionos.com>
-To: idryomov@gmail.com,
-	amarkuze@redhat.com,
-	xiubo.li@clyso.com,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Max Kellermann <max.kellermann@ionos.com>
-Subject: [PATCH v2 3/4] ceph: support RWF_DONTCACHE
-Date: Mon, 21 Dec 2026 14:19:49 +0100
-Message-ID: <20261221131950.787808-3-max.kellermann@ionos.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221131950.787808-1-max.kellermann@ionos.com>
-References: <20261221131950.787808-1-max.kellermann@ionos.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JYyKLUvT
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=gByPG2/MfkTG419avVTyfXv0O3hoI9apmeBL+KwpzWM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797859214; v=1; x=1798464014;
+ b=JYyKLUvTfLn2US3PY/QMakqd7CVXqmLNutC9++y0nxgF6RR3Y4hMZRaDhC52hccBF7SDmHLz
+ 157x0DxCgdfBUFX+I6aGJ6P8I+FJ2VWGY6cZzfilcu9c3wl6yzO3ygRK0T0ziyeTXFitiLvlPld
+ L5BLu9rZRqkwmZxMXEsxKP3E=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 60c05abb6c89f308;
+	Mon, 21 Dec 2026 13:20:12 +0000
+X-Mizu-Trace-ID: 60c05abb6c89f308
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 21 Dec 2026 13:20:04 +0000
+From: Akhilesh Patil <akhilesh.patil@linux.dev>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
+	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: Re: [PATCH v4 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
+ sensor
+Message-ID: <20261221132004.GA3551035@u5ce4748bae3b54.ant.amazon.com>
+References: <cover.1797475662.git.akhilesh.patil@linux.dev>
+ <5f4aba345d31d288ca2ac26354c3cb0e228a4908.1797475662.git.akhilesh.patil@linux.dev>
+ <ayQMoO_tAeqsy_HG@ashevche-desk.local>
+ <20261221042824.GA2684239@u5ce4748bae3b54.ant.amazon.com>
+ <aykGWDlBXrHlcKRV@ashevche-desk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,81 +73,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aykGWDlBXrHlcKRV@ashevche-desk.local>
 
-Similar to commit 902893e39076 ("NFS: Enable use of the RWF_DONTCACHE
-flag on the NFS client").
+On Mon, Dec 21, 2026 at 12:58:32PM +0200, Andy Shevchenko wrote:
+> On Mon, Dec 21, 2026 at 04:28:24AM +0000, Akhilesh Patil wrote:
+> > On Thu, Dec 17, 2026 at 06:24:00PM +0200, Andy Shevchenko wrote:
+> > > On Thu, Dec 17, 2026 at 04:30:18AM +0000, Akhilesh Patil wrote:
+> 
+> ...
+> 
+> > > > +CONTEXT_ANALYSIS_acd10.o := y
+> > > 
+> > > Why?
+> > 
+> > Well, this comes from Jonathan's review comment on v1:
+> > https://lore.kernel.org/linux-iio/20261122192823.6a3430e6@jic23-hlaptop/
+> > Where he had suggested to add __must_hold() markings.
+> > 
+> > Wihout this LLVM does not do context analysis on the driver at compile 
+> > time.
+> 
+> Okay, so somewhere in between this misses the fact that context analysis is
+> enabled for the entire IIO subsystem. So, why do you need a specific entry
 
-Set FOP_DONTCACHE on ceph_file_fops so the VFS accepts RWF_DONTCACHE
-for files on Ceph.  netfs_write_begin() gets dropbehind folios for
-such writes now, and so does ceph_write_begin_noread(), which gets the
-folio of a lazy I/O write itself, with write_begin_get_folio().
+Ahh. I see the gap now.
+Context analysis is enabled for entire IIO as per:
+https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=0b1f20666ebae9179dba33cec54a402532c362ac
 
-Unlike NFS, Ceph does not need to defer drop-behind until after a
-separate COMMIT step.  Ceph's buffered writeback completes when the
-OSD write completes, so writepages_finish() drops the folios.
+This is on togreg branch on IIO tree and not yet landed in mainline. I 
+was not aware about this change.
+Usually, I test on latest mainline master, thats why I was observing 
+above and needed specific entry for the driver.
 
-Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
----
-Link to v1: https://lore.kernel.org/ceph-devel/20260401053109.1861724-1-max.kellermann@ionos.com/
+> for your driver? What does it give?
+> 
 
-v2:
-- move the netfs_write_begin() change to a separate patch
-- new patch: drop the folios after unlocking them in
-  writepages_finish(); folio_end_writeback() never dropped them, as
-  the folio was still locked
-- use write_begin_get_folio() in ceph_write_begin_noread(), too
----
- fs/ceph/addr.c | 11 +++++------
- fs/ceph/file.c |  1 +
- 2 files changed, 6 insertions(+), 6 deletions(-)
+You are right, this makefile entry is not needed now, it becomes
+redundant.
 
-diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index 28463872375b..987f8e6f0999 100644
---- a/fs/ceph/addr.c
-+++ b/fs/ceph/addr.c
-@@ -2409,7 +2409,7 @@ static int ceph_netfs_check_write_begin(struct file *file, uoff_t pos, unsigned
-  * Returns 1 with *@foliop locked, 0 if the folio has to be read as
-  * usual, or an error.
-  */
--static int ceph_write_begin_noread(struct file *file,
-+static int ceph_write_begin_noread(const struct kiocb *iocb, struct file *file,
- 				   struct address_space *mapping, loff_t pos,
- 				   unsigned int len, struct folio **foliop,
- 				   struct ceph_dirty_range **drp)
-@@ -2427,9 +2427,8 @@ static int ceph_write_begin_noread(struct file *file,
- 			return 0;
- 	}
- 	for (;;) {
--		folio = __filemap_get_folio(mapping, pos >> PAGE_SHIFT,
--					    FGP_WRITEBEGIN,
--					    mapping_gfp_mask(mapping));
-+		folio = write_begin_get_folio(iocb, mapping, pos >> PAGE_SHIFT,
-+					      len);
- 		if (IS_ERR(folio))
- 			return PTR_ERR(folio);
- 		offset = offset_in_folio(folio, pos);
-@@ -2500,8 +2499,8 @@ static int ceph_write_begin(const struct kiocb *iocb,
- 
- 		r = 0;
- 		if (lazy)
--			r = ceph_write_begin_noread(file, mapping, pos, len,
--						    foliop, &dr);
-+			r = ceph_write_begin_noread(iocb, file, mapping, pos,
-+						    len, foliop, &dr);
- 		if (!r)
- 			r = netfs_write_begin(iocb, &ci->netfs, file,
- 					      inode->i_mapping, pos, len,
-diff --git a/fs/ceph/file.c b/fs/ceph/file.c
-index b3e6da844762..cf7fc4e9d954 100644
---- a/fs/ceph/file.c
-+++ b/fs/ceph/file.c
-@@ -3364,4 +3364,5 @@ const struct file_operations ceph_file_fops = {
- 	.compat_ioctl = compat_ptr_ioctl,
- 	.fallocate	= ceph_fallocate,
- 	.copy_file_range = ceph_copy_file_range,
-+	.fop_flags = FOP_DONTCACHE,
- };
--- 
-2.53.0
+> ...
+> 
+> > I have posted v5 with these comments addressed.
+> 
+> You should wait for the response from me to settle down the above first.
+> Do not rush!
 
+Okay.
+I will remove this from Makefile and share v6 after few days, along with 
+any other review comments if posted.
+
+Regards,
+Akhilesh
+
+> 
+> -- 
+> With Best Regards,
+> Andy Shevchenko
+> 
+> 
