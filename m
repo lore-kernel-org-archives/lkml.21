@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873624;
-	b=Q8keWFNx6+KNXGxs46919UdT+2tKv19qOXaxSikuYUp5Jx1Ggy0i3LPEh9eVMYXC2SJw
-	 cZFIwqg+IZfPNPaLYxwtrqNhehu21R6BPGjHNOsuje2d4PK/AWhVS5ZggtsWoAjThtZMW
-	 rcgsoAmx0ubXpNmRe2XFBwcaQzsPV4R0vgNgyBxhZau/pOGG5AohCqHHOcPoUWto+eidS
-	 r6Ir3dw7qFBNUcDNFcHyUoNPWX3Hu4vspSJlPaKOXTjMfbxHLjAkAKwad0EnjBmVYj5dQ
-	 65eIKkLDYHTmYfUt6wQ54f4CH1jzgEO4XdADrVRxilJ6PfUt+ZDFwcKaMrthVyUkYyA==
+	t=1797873620;
+	b=INzXI7rK9stG1vnz5WN5+HxXQJv/juUJ2lHotRrD/jpzRv5AMvUPLY7Fv6qHkP9zoz5b
+	 PxWkIPLdAkADJX4GigCA2D8kQxflnUIW9LPbQvE8K5oUjLQUH1sHv8aEgDSEtMjuBmHT4
+	 tkwItPJd65aPCBb/PoHm22vux2PklPIy7hyzUJMgWfpJWZwiGaGaARkkD2YFUaZ1CCGq1
+	 5oPAcIkDKjiPpHBuyzLBlVq3LV83TSMzV8Ty9tue/oYEaKDSbMbV0jWIg5LrVMmt+SDAH
+	 9MV6/bDqWsBJUzX3JZrbxLTJVJkQ+mC8eS74T07MN6V2yvlCRkydcK3iY/pUyzqqskQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873620;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=+ghOTFGdiXIvuRnWM8X8VOwFA6cLwul5h4anpjdpxos=;
-	b=GJ/QlJaR/OnXbuXdVlPY0wRA8sSkWK18wgvlR5vLKwcTBxA+KaI8YF15eeglTreDXm51
-	 LQv3csbnkMyfhgTqh3Sw5nmupEL9LlkmRUlUUdZ6b+24yhHBp+lxs7NCUH1WLbXypf50U
-	 8RnQpZmTK9gzV8Y4XvTvMXlBoOGC6bzZpSj6oXivuoRbWQljXPWHpJ9xb2ZZjhWShSQOU
-	 Ujp/qsfWXEx0DhN8OEihCnk6HMiMa4UPleQ4Vz/bEwVXpqq6cmjG7EDo/LLvYq/PGEpPW
-	 ks2bVBFoXYRWcbw8h+Fr//kTNE+KuY6rr68j8RseZx0knh6kWz6bIjldewyVG7omAcg==
+	bh=wy3Pr9jUTSCv/XLCZQDBxncIFRBjHvlwepnr8RGJnm8=;
+	b=Qb9CFbZy6/nVvvnb5O9WAMtnkFuWS92hzwk7803RFu+GB6yEoqq7SMe+YWvd1hEODOpZ
+	 zZjSLgI1/wFcwXALlVEk6aj0GDiU00EtbHqCKjHuFya0lgjyC1SffkPiBTuEkKSNi3Hme
+	 q4HGYGlRSHw2Kd/RricBvUEkxjjLYp2NnEx2CSJ29QCOekCbS1WYbNtN+Jkxi50Fdm0Fl
+	 8O6FWYN/kMgIJLp0GYVta+noZMPPdggrM0qCCnTS0ivRJBO2qkttNWDP4gCXVtmQx5OL/
+	 v9YO8sRHyNbwCAfzU70RTfkSz/TfImrqi4LeY+U+HtOBZ9fHXPK5yvt7v4GXgsL8s2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ompiaU6u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1pw8Kib;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C191C6099C2B;
-	Mon, 21 Dec 2026 17:20:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4683F6099C1D;
+	Mon, 21 Dec 2026 17:20:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ompiaU6u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 052F31F000DA;
-	Mon, 21 Dec 2026 17:20:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1pw8Kib
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C91E81F000DA;
+	Mon, 21 Dec 2026 17:20:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873624;
-	bh=+ghOTFGdiXIvuRnWM8X8VOwFA6cLwul5h4anpjdpxos=;
+	s=k20260515; t=1797873619;
+	bh=wy3Pr9jUTSCv/XLCZQDBxncIFRBjHvlwepnr8RGJnm8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ompiaU6urrny/BudHLeSBIwKQXJ6AYOTJmDY7hrgnI8pmE9p3wkgjdWFnIpuFKMta
-	 51KFoT3iWvibZ1409kW7sCeHs8TTOujxvXozLhHQ443+CazsN/ev5QP1CKHE6GGZZz
-	 wOf3GrkKRzxODwj197Djkov+jL2Ucw3Nqv639DuIRUfq8pd1H72j20HVRckFXWGG7Q
-	 C6xu+A0mSpOjGBqER1Le7jRQVOnGIZqCJxoaG5pTxz60Mn8vItKNr7OYCWAz2Hi1cY
-	 7bs3fMEc7lXX9TZ2aw905/oMYuh//Mj/UyuBH0JgIU+Vw8+8kEolPVLbd0hmnFeKfo
-	 o9GxGicWVE80Q==
+	b=L1pw8Kib6Ww/MF5nFNLeQbkztbVmfPoelme2RPiIoY76Hzz7xgXSdc5RYsJjtoY5b
+	 3x3Hu9B/5ht3gy7mULsKoYN51jXN9ytIatN6dDlF0QQxqZnxAT4rtUmV0m7gHIwj2H
+	 3UDCZl6WyXjtEWaOuT3zIZv3jD1uJVqiSLqavZysl+Ew0VYw3NrLKqSm1P5Jil/YTv
+	 2f8YLI6EwFAj7mrMh7EwMZ4oHXzSKUYfOPm99XjBkCytZdLdaOMdHFRJx2cgZDkpCn
+	 Af6je0D5FfDB1/Oaq/imHLhM8XKDhzTxidlbqjPHNQX944fWCeXE2IENwvL96XNBIY
+	 xy0QT4gF190Uw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Adrian Ng Ho Yin <adrian.ho.yin.ng@altera.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Marc Zyngier <maz@kernel.org>,
+Cc: Moritz Hiller <m.hiller@pc-heini.de>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	tglx@linutronix.de,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH AUTOSEL 7.3] irqchip/gic-v3: Add Altera SoCFPGA Agilex5 GIC600 DMA32 erratum workaround
-Date: Mon, 21 Dec 2026 11:52:26 -0500
-Message-ID: <20261221171316.1184659-231-sashal@kernel.org>
+	axboe@fb.com,
+	sagi@grimberg.me,
+	linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] nvme-pci: wait for MMIO to come back after resume from suspend
+Date: Mon, 21 Dec 2026 11:52:24 -0500
+Message-ID: <20261221171316.1184659-229-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,472 +72,403 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Adrian Ng Ho Yin <adrian.ho.yin.ng@altera.com>
+From: Moritz Hiller <m.hiller@pc-heini.de>
 
-[ Upstream commit 0c65a1331928d0207c385f03fb5eba0cfecce0e6 ]
+[ Upstream commit b2e0423d643818158371825a998401cfd257c74d ]
 
-Agilex5 integrates GIC600 with an ACE-lite interface limited to a 32-bit
-address bus, so the ITS can only access the first 4 GB of physical address
-space. Register intel,socfpga-agilex5 on the existing
-dma_32bit_impaired_platforms list so ITS allocations use GFP_DMA32.
+On an ASUS ROG STRIX X570-F GAMING (BIOS 5044) with a Samsung 9100 PRO
+attached directly to a CPU root port, the root NVMe drive sporadically
+does not come back after resume from S3 (roughly 5-10% of resumes):
 
-The workaround is guarded by ALTERA_ERRATUM_AGILEX5_2_1_23, which is
-selected by ARCH_INTEL_SOCFPGA as all Agilex5 devices are affected.
+  nvme nvme0: Disabling device after reset failure: -19
 
-This limitation is documented as Agilex 5 ES Device Errata 2.1.23 (825514).
+The single readl() of CSTS in nvme_pci_enable() returns all-ones about
+200 ms after resume. At that point config space answers, the link is
+up, the device is in D0 and there are no AER errors. The controller is
+not dead, it just needs a few hundred milliseconds longer before its
+MMIO space responds.
 
-Signed-off-by: Adrian Ng Ho Yin <adrian.ho.yin.ng@altera.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Reviewed-by: Marc Zyngier <maz@kernel.org>
-Link: https://docs.altera.com/r/docs/825514/current/agilex-5-es-device-errata-and-user-guidelines/hps-gicv3-its-and-lpi-unable-to-access-physical-memory-larger-than-32-bits-causing-msi-x-interrupt-failure
-Link: https://lore.kernel.org/linux-arm-kernel/372f059069a5551ea1096015f855cc306dbd7cd4.1747368554.git.adrianhoyin.ng@altera.com/ # v1
-Link: https://lore.kernel.org/linux-arm-kernel/6a44509ca0edaabc17e59d2e27fef1c782183456.1751618484.git.adrianhoyin.ng@altera.com/ # v2
-Link: https://lore.kernel.org/linux-arm-kernel/20260622024945.21354-1-muhammad.nazim.amirul.nazle.asmade@altera.com/ # v3 (untagged)
-Link: https://lore.kernel.org/all/20260904091114.2259616-1-adrian.ho.yin.ng@altera.com/ #v4
-Link: https://patch.msgid.link/fc927e43892b86200e157fa303b0d1dd344caffd.1788751033.git.adrian.ho.yin.ng@altera.com
+The platform apparently removes power from the device during S3 while
+the PCI core still treats it as D3hot. pci_power_up() finds PMCSR
+already in D0 and does not wait, and pci_bridge_wait_for_secondary_bus()
+only runs after D3cold and only checks config space, so nothing waits
+for MMIO to come back.
+
+Move the CSTS check into a helper. If CSTS reads all-ones and the
+controller was shut down for suspend (NVME_CC_SHN_NORMAL still set in
+ctrl_config, the same test nvme_reset_work() uses), poll CSTS every
+100 ms for up to 10 s while the device is still present. Controllers
+that answer on the first read, probe and other resets are not affected.
+
+Without the patch, 4 of 39 automated S3 cycles on the machine above
+failed. With it, none of 45 failed (30 on a v7.3.4 based kernel, 15 on
+v7.4-rc2), and whenever the wait triggered the controller answered
+after 200-400 ms. This version has been running on the same machine
+for several days of normal use: 9 resumes from S3, none failed, and
+the wait triggered 4 times (200-400 ms).
+
+The failure analysis, the code reading and this patch were done with
+the help of an LLM assistant (Claude). I reviewed the change and ran
+all tests on my hardware.
+
+Link: https://lore.kernel.org/r/598ee2b4-32aa-4ad3-99c7-db7f9a7e7736@pc-heini.de
+Signed-off-by: Moritz Hiller <m.hiller@pc-heini.de>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit should be backported to the checked-out tree, Linux 7.3.6.
-Agilex5 is already supported here, and its GIC-600 ITS can only reach
-the first 4 GB of physical memory. Without this workaround, MSI-X stops
-working once RAM extends above that limit.
+The 7.3 tree still fails a root NVMe on S3 resume when MMIO lags config
+space. This wait belongs in that tree: it is the mainline fix, it is
+small, and controllers that answer on the first CSTS read are unchanged.
+
+This checkout is the 7.3 series (`git describe HEAD` is
+`v7.3.6-9106-gd1461b6bd0c5b`, Makefile `7.3.6`). Upstream
+`b2e0423d643818` is in v7.4 and is not in v7.3.10. v7.3.6 and v7.3.10
+still give up on the first all-ones CSTS read in `nvme_pci_enable()`.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1.** Record: [irqchip/gic-v3] [Add] Altera SoCFPGA Agilex5
-GIC-600 DMA32 erratum workaround. The verb is “Add”, and the object is a
-hardware workaround for an existing ITS limitation.
+**Step 1.1:** Record: [nvme-pci] [wait] After S3, poll CSTS until MMIO
+answers instead of disabling the controller on the first all-ones read.
 
-**Step 1.2.** Tags in the committed patch:
+**Step 1.2:** Record: No Fixes: tag (expected). No Reported-by tag; the
+author is the reporter. Reviewed-by: Christoph Hellwig. Signed-off-by:
+Moritz Hiller, Keith Busch. Link:
+https://lore.kernel.org/r/598ee2b4-32aa-4ad3-99c7-db7f9a7e7736@pc-
+heini.de. No Cc: stable (expected). No Tested-by tag; the body describes
+the author’s own S3 runs.
 
-- Signed-off-by: Adrian Ng Ho Yin \<adrian.ho.yin.ng@altera.com\>
-  (author, Altera)
-- Signed-off-by: Thomas Gleixner \<tglx@kernel.org\> (IRQ maintainer)
-- Reviewed-by: Marc Zyngier \<maz@kernel.org\> (GIC maintainer)
-- Link: Altera doc 825514, Agilex 5 ES errata 2.1.23, “HPS GICv3 ITS and
-  LPI unable to access physical memory larger than 32 bits causing MSI-X
-  interrupt failure”
-- Link: lore v1, v2, v3 (untagged), v4, and the applied v5 message id
+**Step 1.3:** Record: On an ASUS ROG STRIX X570-F GAMING (BIOS 5044)
+with a Samsung 9100 PRO on a CPU root port, the root NVMe is lost on
+about 5–10% of S3 resumes. Symptom is `nvme nvme0: Disabling device
+after reset failure: -19` (`-ENODEV`). About 200 ms after resume,
+`readl(CSTS)` is all-ones while config space answers, the link is up,
+the device is in D0, and there are no AER errors. `pci_power_up()` sees
+PMCSR already in D0 and does not wait;
+`pci_bridge_wait_for_secondary_bus()` runs only after D3cold and only
+checks config space. Reproduced on a v7.3.4 kernel: 4 of 39 cycles
+failed unpatched; 0 of 45 failed with the patch (200–400 ms when the
+wait ran).
 
-No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable. That
-absence is expected for this review and is not a negative signal. Sasha
-Levin’s sign-off is pipeline metadata and is ignored.
-
-**Step 1.3.** Record: Agilex5’s GIC-600 ACE-lite port is a 32-bit
-address bus, so the ITS cannot DMA above 4 GB. The fix registers
-`intel,socfpga-agilex5` on the existing `dma_32bit_impaired_platforms`
-list so ITS allocations use `GFP_DMA32`. The Kconfig symbol
-`ALTERA_ERRATUM_AGILEX5_2_1_23` is selected by `ARCH_INTEL_SOCFPGA`
-because every Agilex5 device is affected. The published symptom is MSI-X
-interrupt failure. No kernel version range is named in the message.
-
-**Step 1.4.** Record: This is a hardware erratum workaround, not a
-disguised cleanup. v2 review text from Marc Zyngier calls the 32-bit
-ACE-lite limit a bug that needs an erratum number.
+**Step 1.4:** Record: This is an explicit bug fix, not a cleanup. The
+“wait” verb matches a missing timeout on resume.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** Record:
+**Step 2.1:** Record: `drivers/nvme/host/pci.c`, +37/−1. Adds
+`<linux/delay.h>`, `nvme_pci_csts_readable()`, and replaces the one-shot
+CSTS check in `nvme_pci_enable()`. Single-file, surgical.
 
-| File | Change |
-|---|---|
-| `Documentation/arch/arm64/silicon-errata.rst` | +3 (registry row) |
-| `arch/arm64/Kconfig` | +9 (hidden bool) |
-| `arch/arm64/Kconfig.platforms` | +1 (`select`) |
-| `drivers/irqchip/irq-gic-v3-its.c` | +3 (compatible string) |
+**Step 2.2:** Record:
+- Before: one `readl(CSTS) == -1` returns `-ENODEV` and the reset path
+  disables the controller.
+- After: that read lives in `nvme_pci_csts_readable()`. A non-all-ones
+  read returns immediately. All-ones with `NVME_CC_SHN_NORMAL` clear
+  (probe and ordinary resets) still fails immediately. All-ones with
+  `NVME_CC_SHN_NORMAL` set polls every 100 ms for up to 10 s while
+  `pci_device_is_present()` is true. The resume path is the one that
+  changes; the fast path is the same read.
 
-About 16 insertions, no deletions. Functions touched: none new. The only
-code change is the `dma_32bit_impaired_platforms[]` table consumed by
-existing `its_enable_dma32()`. Scope: single-purpose quirk across the
-errata registry, arm64 Kconfig, and the ITS driver.
+**Step 2.3:** Record: Hardware resume timing. After a suspend shutdown,
+MMIO can lag config space. `NVME_CC_SHN_NORMAL` is the same bit
+`nvme_reset_work()` already uses as `was_suspend`. It is set by
+`nvme_disable_ctrl(..., shutdown=true)` and cleared only later when
+`nvme_enable_ctrl()` rewrites `ctrl_config`. If CSTS is `0xffffffff`,
+`nvme_pci_ctrl_is_dead()` treats CFS as set, so the resume reset skips
+`nvme_disable_ctrl(false)` and leaves `NVME_CC_SHN_NORMAL` set for the
+new helper. `-19` is `ENODEV` (`include/uapi/asm-generic/errno-base.h`).
 
-**Step 2.2.** Record:
-
-- `irq-gic-v3-its.c`: before, the DMA32 platform list contains Renesas
-  R-Car Gen4 and Rockchip RK3566/RK3568. After,
-  `CONFIG_ALTERA_ERRATUM_AGILEX5_2_1_23` also inserts `"intel,socfpga-
-  agilex5"`. Affected path is ITS probe, not an error path.
-- `Kconfig`: new hidden `ALTERA_ERRATUM_AGILEX5_2_1_23`, placed with the
-  other GIC errata, immediately before `RENESAS_ERRATUM_GEN4GICITS1`.
-- `Kconfig.platforms`: `ARCH_INTEL_SOCFPGA` selects that symbol.
-- `silicon-errata.rst`: documents implementor Altera, component SoCFPGA
-  Agilex5, erratum 2.1.23.
-
-**Step 2.3.** Record: [hardware workaround]. `its_enable_dma32()`
-already ORs `GFP_DMA32` into `gfp_flags_quirk` when
-`of_machine_compatible_match()` hits the list. `its_alloc_pages_node()`
-allocates with `gfp | gfp_flags_quirk`, so ITS tables stay in the first
-4 GB. The GIC-600 IIDR match (`0x0201743b`, mask `0xffffffff`) is the
-existing “Broken GIC600 integration limited to 32bit PA” quirk entry;
-this patch only adds the platform string.
-
-**Step 2.4.** Record: The fix is the extension the July 2026 refactor
-was written for: new platforms are added as compatible strings, with no
-new quirk function. It is minimal. On any machine whose root compatible
-is not `intel,socfpga-agilex5`, `its_enable_dma32()` returns false and
-behavior is unchanged. On Agilex5, allocations are constrained to
-`ZONE_DMA32`, which is the same tradeoff already used for RK356x and
-R-Car Gen4 in this tree. The documentation cell is flush against the
-column width (29 characters, no padding space). That is cosmetic.
+**Step 2.4:** Record: The fix is obvious and minimal. Unaffected
+controllers take the same first-read success path. A controller that
+stays all-ones after a real shutdown now waits up to 10 s under
+`shutdown_lock` before the existing failure path. `msleep` runs from
+`nvme_probe` (process context, and the shutdown bit is clear so it does
+not sleep) or `nvme_reset_work` (workqueue). `nvme_wait_ready()` already
+sleeps in `nvme_dev_disable()` while that mutex is held. No API or
+structure change. Regression risk is a longer failed resume, bounded at
+10 s, and only when the device is still present and was shut down for
+suspend.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: `git blame` on `dma_32bit_impaired_platforms[]`
-shows `ee83126141801` (Marek Vasut, 2026-07-07) created the shared list
-and `a8818827486cd` added the Renesas strings the same day.
-`gfp_flags_quirk` and `its_enable_dma32()` come from `2d81e1bb625238`
-(Dmitry Osipenko, 2025-02-17, Rockchip erratum 3568002). Agilex5 DT
-support was added in `2d599bc43813c` (2023-08-01). All three are
-ancestors of HEAD. The missing piece is the Agilex5 string; the bug is
-the un-worked-around integration, present for as long as this tree has
-booted Agilex5 with more than 4 GB.
+**Step 3.1:** Record: On v7.3.10, `if (readl(dev->bar + NVME_REG_CSTS)
+== -1)` is from `7a67cbea653e44` (Christoph Hellwig, 2015-11-20).
+`was_suspend` is from `a98e58e54fbd0c` (Scott Bauer, 2017-02-03). Both
+are in this tree. The debug string was added later by `78723fe309f189`
+and is also present.
 
-**Step 3.2.** Record: No Fixes: tag. Not applicable. The mechanism it
-extends is the Rockchip quirk plus the July 2026 refactor, both in this
-tree (`git merge-base --is-ancestor` exit status 0).
+**Step 3.2:** Record: No Fixes: tag. The failing check has been in
+`nvme_pci_enable()` since 2015, so there is no newer introducing commit
+to require.
 
-**Step 3.3.** Record: Recent ITS history in this tree includes the
-refactor `ee83126141801` (“new entries can be added purely as new
-compatible strings”) and the Renesas user of that list `a8818827486cd`.
-v5’s changelog says it was rebased onto that shared list. This commit is
-a single patch, not patch X/Y.
+**Step 3.3:** Record: Upstream follow-ups through v7.4 only add
+unrelated quirks (`13af0fe8022a9`, `ddd6548154167`). Nothing else
+touches `nvme_pci_csts_readable()`. Standalone, not a series.
 
-**Step 3.4.** Record: Author is an Altera engineer, not the IRQ
-maintainer. The GIC maintainer reviewed v5, and the IRQ maintainer
-signed the commit. `git log --author` was not needed beyond that; the
-review trail is in the v2–v5 threads.
+**Step 3.4:** Record: Moritz Hiller has this one NVMe commit. Christoph
+Hellwig reviewed it. Keith Busch applied it to `nvme-7.4` as
+`b2e0423d643818` (committer date 2026-11-30). It is in v7.4
+(`v7.4-rc1-118`).
 
-**Step 3.5.** Record: The patch assumes
-`dma_32bit_impaired_platforms[]`, `its_enable_dma32()`,
-`of_machine_compatible_match()`, and the GIC-600 IIDR quirk entry. All
-of those exist in this checkout. It applies on its own once those are
-present. They are present. v2’s separate `its_enable_agilex5()` was
-replaced by this list entry and is not a prerequisite.
+**Step 3.5:** Record: No prerequisite commit. `pci_device_is_present()`,
+`NVME_CC_SHN_NORMAL`, `ctrl_config`, and the CSTS read all exist on
+v7.3.6. The parent of the change in this checkout still has the one-shot
+`readl(...) == -1` check and the `was_suspend` test. Patch-id of
+upstream and of this tree’s copy match
+(`93626acfb313e0a304f52385f689cce58600226d`).
 
 ## Phase 4: Mailing list
 
-`b4 dig -c` cannot be used: this commit is not in the checkout, so there
-is no local SHA. The message ids in the commit message were fetched with
-`b4 mbox`.
+**Step 4.1:** Record: `b4 dig -c b2e0423d643818` found the bug report
+and the patch. Bug report (2026-11-15):
+https://patch.msgid.link/598ee2b4-32aa-4ad3-99c7-db7f9a7e7736@pc-
+heini.de. Patch (2026-11-27):
+https://patch.msgid.link/20261127104637.219891-1-m.hiller@pc-heini.de.
+Hellwig asked that the first CSTS read move into the helper; the
+submitted patch does that. Hellwig: “Looks good,” Reviewed-by. Keith:
+“Thanks, applied to nvme-7.4.” Bjorn Helgaas replied after it was
+merged: the behavior resembles `pci_suspend_retains_context()`, the PCIe
+spec does not require extra MMIO delay after
+`pci_bridge_wait_for_secondary_bus()`, and `PCI_POSSIBLE_ERROR()` would
+be clearer than `!= -1`. That is a style note on top of the existing `==
+-1` pattern. No NAK. No newer unapplied revision. No Cc: stable in the
+thread.
 
-**Step 4.1.** Record:
+**Step 4.2:** Record: Recipients included Keith Busch, Jens Axboe,
+Christoph Hellwig, Sagi Grimberg, Bjorn Helgaas, Rafael J. Wysocki,
+linux-nvme, linux-pci, and linux-pm.
 
-- v2 (2025-07-04): Marc Zyngier: this is a bug and should reuse the
-  existing workaround rather than a new function. He also asked for an
-  erratum number. v2 still had a separate quirk and a wrong `#ifdef`
-  (missing `CONFIG_`).
-- v3 (2026-06-22, untagged, and it said “40 bits”): Marc rejected the
-  process and pointed at Marek Vasut’s in-flight Renesas series. The
-  author agreed to resubmit after that landed.
-- v4 (2026-09-04): rebased onto `dma_32bit_impaired_platforms`. Marc
-  asked to rename the symbol to `ALTERA_ERRATUM_AGILEX5_2_1_23`, move it
-  next to the other GIC errata, and `select` it from
-  `ARCH_INTEL_SOCFPGA`.
-- v5 (2026-09-07, msgid `fc927e43892b86200e157fa303b0d1dd344caffd.178875
-  1033.git.adrian.ho.yin.ng@altera.com`): those three comments are
-  implemented. Marc replied `Reviewed-by: Marc Zyngier <maz@kernel.org>`
-  the same day. The committed diff matches v5.
+**Step 4.3:** Record: One reporter, same machine, root NVMe gone on
+resume, captured via netconsole because the root filesystem disappears.
+Automated runs: 4/39 failed unpatched, 0/45 with the patch. The author
+says the same slot misbehaved for about a year, possibly with the
+previous SSD. Severity from the reporter: the machine loses its root
+disk.
 
-No NAK of the v5 code. No reviewer asked for Cc: stable. Applied v5 is
-the latest revision on the thread.
+**Step 4.4:** Record: One patch, not a multi-patch series. The proof-of-
+concept in the bug report was rewritten into the committed helper.
 
-**Step 4.2.** Record: v5 was sent to `maz@kernel.org`,
-`tglx@kernel.org`, `linux-arm-kernel`, and `linux-kernel`. Both the GIC
-maintainer and the IRQ maintainer were on it. Marc reviewed it; Thomas
-Gleixner’s sign-off is on the committed patch.
+**Step 4.5:** Record: lore.kernel.org returned 403 to both WebFetch and
+curl, so a stable-list search could not be read. The retrieved thread
+has no stable nomination and no reason to keep it out.
 
-**Step 4.3.** Record: The bug report is the vendor erratum, not a syzbot
-or bugzilla report. The linked title states MSI-X failure when physical
-addresses need more than 32 bits. The HTML errata page was not fetched.
-Severity is taken from that title plus the v2/v5 commit text, which
-agree on a 32-bit ACE-lite limit (v3’s “40 bits” wording was abandoned).
+## Phase 5: Code paths
 
-**Step 4.4.** Record: Standalone. v2 was explicitly `1/1`. Later
-versions are a single patch. The Renesas refactor it depends on is
-already in this tree.
+**Step 5.1:** Record: `nvme_pci_csts_readable()` added;
+`nvme_pci_enable()` modified. No semcode tools in this session; callers
+come from git grep.
 
-**Step 4.5.** Record: A lore HTML search for the stable list was blocked
-(bot check / 404). No stable discussion was retrieved. The patch does
-not nominate itself for stable. That does not change the technical case.
+**Step 5.2:** Record: `nvme_pci_enable()` has two callers, both in
+`drivers/nvme/host/pci.c`: `nvme_reset_work()` (resume, hibernate
+thaw/restore, and other resets) and `nvme_probe()`. Resume reaches it
+from `nvme_resume()` / `nvme_simple_resume()` via
+`nvme_try_sched_reset()`.
 
-## Phase 5: Code semantics
+**Step 5.3:** Record: The helper uses `readl`, `pci_device_is_present`,
+`msleep`, and `dev_warn`. `nvme_suspend()` calls
+`nvme_disable_prepare_reset(ndev, true)` when the platform does not
+retain context, which sets `NVME_CC_SHN_NORMAL`.
 
-**Step 5.1.** Record: No function is added or edited. The modified site
-is the data table `dma_32bit_impaired_platforms[]`, read only by
-`its_enable_dma32()`.
+**Step 5.4:** Record: A user-triggered S3 suspend of an NVMe system disk
+reaches this path. Probe does not sleep: `ctrl_config` does not have
+`NVME_CC_SHN_NORMAL` yet, so an all-ones read still returns false
+immediately.
 
-**Step 5.2.** Record: `its_enable_dma32` is the `.init` of the existing
-quirk “ITS: Broken GIC600 integration limited to 32bit PA” (`iidr =
-0x0201743b`). `its_enable_quirks()` calls `gic_enable_quirks()` during
-`its_probe_one()`. `its_probe_one()` is called from `its_of_probe()` and
-from the ACPI MADT parser. `its_init()` calls `its_of_probe()` when the
-GIC node is an OF node. On Agilex5 that is boot-time ITS probe.
-`socfpga_agilex5.dtsi` has `arm,gic-v3` plus an `arm,gic-v3-its` `msi-
-controller` node.
-
-**Step 5.3.** Record: `its_enable_dma32()` calls
-`of_machine_compatible_match()` and then sets `gfp_flags_quirk |=
-GFP_DMA32`. `its_alloc_pages_node()` passes that into
-`alloc_pages_node()`. `ZONE_DMA32` is `default y if ARM64`
-(`mm/Kconfig`), and `GFP_DMA32` is `__GFP_DMA32`
-(`include/linux/gfp_types.h`), documented as requiring a 32-bit address.
-Every `its_alloc_pages` / `its_alloc_pages_node` site in this file goes
-through that helper.
-
-**Step 5.4.** Record: Call chain is `its_init()` → `its_of_probe()` →
-`its_probe_one()` → `its_enable_quirks()` → `its_enable_dma32()`. It
-runs on every Agilex5 boot that probes the ITS, which the in-tree DT
-does. It is not a userspace-triggered security bug. It is reached on
-every normal boot of this SoC. The reference board DTs leave the memory
-`reg` at `0x80000000` with size 0 for the bootloader to fill, so boards
-with more than 4 GB hit the erratum as soon as the page allocator hands
-the ITS a page above 4 GB.
-
-**Step 5.5.** Record: The same list already carries Renesas `r8a779f0` /
-`r8a779g0` / `r8a779h0` and Rockchip `rk3566` / `rk3568`, behind their
-own Kconfig symbols. Agilex, Agilex7, and Agilex5 root compatibles are
-distinct: `intel,socfpga-agilex`, `intel,socfpga-agilex72`, and
-`intel,socfpga-agilex5`. `of_device_is_compatible()` matches a full
-compatible string, so the other SoCFPGA families do not take the quirk.
+**Step 5.5:** Record: The driver already treats CSTS `== -1` as “device
+not there” in `nvme_pci_enable()`. No sibling copy of this resume wait
+was added elsewhere through v7.4.
 
 ## Phase 6: This tree
 
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6`. Makefile is
-`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. v7.3 is 2026-10-18;
-v7.3.6 is 2026-11-23. The buggy integration is in this tree: Agilex5 DT
-and GIC ITS node since 2023, DMA32 quirk machinery since February 2025,
-shared platform list since July 2026. `ALTERA_ERRATUM_AGILEX5` and
-`intel,socfpga-agilex5` inside `irq-gic-v3-its.c` are absent.
-`arch/arm64/configs/defconfig` sets `CONFIG_ARCH_INTEL_SOCFPGA=y`, so
-the new `select` turns the workaround on for the standard arm64
-defconfig.
+**Step 6.1:** Record: The buggy one-shot check is in v7.3.6
+(`drivers/nvme/host/pci.c` around line 3220) and in v7.3.10 (line 3224),
+with the same `was_suspend` test. Upstream `b2e0423d643818` is not an
+ancestor of v7.3.10. The all-ones failure path dates from 2015, well
+before 7.3.
 
-**Step 6.2.** Record: Clean apply. Local context matches each hunk: the
-DMA32 list starts with the Renesas ifdef, `NVIDIA_OLYMPUS_1027_ERRATUM`
-is immediately followed by `RENESAS_ERRATUM_GEN4GICITS1`,
-`ARCH_INTEL_SOCFPGA` has no existing `select`, and `silicon-errata.rst`
-has Allwinner then Ampere at the insertion point. v5 was written against
-that post-Renesas list, which this tree already has.
+**Step 6.2:** Record: Clean apply. The change is the same 37-line diff
+as mainline, and every symbol it uses is already in v7.3.6, including
+`pci_suspend_retains_context()` on the suspend path that forces a full
+shutdown.
 
-**Step 6.3.** Record: No earlier Agilex5 ITS DMA32 workaround is in this
-tree. The related commits that must already be present
-(`2d81e1bb625238`, `ee83126141801`, `a8818827486cd`) are present.
+**Step 6.3:** Record: No other fix for this CSTS resume failure is in
+v7.3.10 or in this checkout’s pre-change code.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: irqchip, ARM GICv3 ITS, plus arm64 errata Kconfig.
-Criticality is IMPORTANT for Agilex5 users (interrupt delivery for every
-MSI-X device) and PERIPHERAL for everyone else, because the compatible
-check gates it.
+**Step 7.1:** Record: NVMe PCI driver (`drivers/nvme/host/pci.c`).
+Important: it is the driver for the system disk on a large share of
+machines. Criticality: IMPORTANT.
 
-**Step 7.2.** Record: `irq-gic-v3-its.c` is actively fixed in this
-series (leaks, vPE table lifetime, the July 2026 DMA32 refactor). The
-platform Kconfig is mature; Agilex5 support has been in-tree since 2023.
+**Step 7.2:** Record: The file is actively maintained (quirks and
+suspend fixes through 7.3 and 7.4). The failing check itself is old.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Platform-specific. Affected users are Agilex5
-systems whose physical RAM extends past 4 GB. Other machines keep the
-current ITS allocation behavior.
+**Step 8.1:** Record: Driver-specific and platform-specific. Any NVMe
+that was shut down for suspend and whose MMIO returns all-ones while
+config space is already live. Reported on one X570 board and a Samsung
+9100 PRO; the author suspects the slot, not only that SSD. Everyone else
+takes the original single read.
 
-**Step 8.2.** Record: Trigger is ITS probe and later ITS table
-allocation when the page allocator returns a page above 4 GB. That is
-normal on a >4 GB board, not a rare race. An unprivileged user does not
-need to do anything; the failure shows up as MSI-X devices that never
-interrupt.
+**Step 8.2:** Record: S3 resume, and the same shutdown bit on hibernate
+thaw/restore. About 5–10% of resumes on the reported machine. Not a
+privilege boundary; it is ordinary system suspend. When it hits the root
+disk, userspace is gone.
 
-**Step 8.3.** Record: Failure mode is MSI-X interrupt failure for
-devices behind this ITS (the vendor erratum’s stated effect). Severity
-is HIGH for those boards: PCIe and on-chip DMA devices that use MSI-X do
-not deliver interrupts. It is not described as a panic or memory
-corruption.
+**Step 8.3:** Record: Controller disabled, namespaces marked dead, root
+filesystem lost. Failure mode is loss of the system disk after resume.
+Severity: HIGH.
 
-**Step 8.4.** Record: Benefit is high for Agilex5 users on this stable
-tree, which already claims to support the SoC and ships its DT. Risk is
-very low: 16 lines, one compatible string, hidden Kconfig selected by
-the platform option, runtime match before any flag change, same
-allocation constraint already shipped for two other GIC-600
-integrations. Benefit outweighs risk.
+**Step 8.4:** Record: Benefit is high for affected machines (resume
+works instead of dropping the root NVMe) and zero on the common path.
+Risk is low: one file, under 100 lines, maintainer-reviewed, hardware-
+tested, and the only new delay is on the path that already failed the
+device.
 
 ## Phase 9: Synthesis
 
-**Step 9.1.** For backporting:
+**Step 9.1:** Record:
+- For: Real, repeated loss of the root NVMe after S3; reproduced on
+  v7.3.4; fix tested across 45 cycles plus normal use; reviewed by
+  Hellwig and applied by Busch; in mainline v7.4; fast path unchanged;
+  code and the shutdown-bit test are in this 7.3 tree; patch matches
+  upstream and applies as-is.
+- Against: One public reporter; a dead controller after shutdown now
+  takes up to 10 s to fail; the wait holds `shutdown_lock`; Bjorn would
+  prefer `PCI_POSSIBLE_ERROR()` and wondered whether PCI core should
+  wait instead. No PCI-core replacement exists. The 10 s bound only runs
+  when the alternative is disabling the device.
+- Unresolved: The stable mailing list could not be fetched (lore 403).
+  Nothing in the nvme/pci/pm thread argues against backporting.
 
-- Real, documented SoC integration bug: GIC-600 ITS cannot DMA above 4
-  GB, so MSI-X fails.
-- Agilex5 DT, ITS node, and the shared DMA32 quirk list are all in
-  v7.3.6; the workaround is the missing line.
-- Same pattern as the Rockchip and Renesas quirks already in this tree.
-  Marc Zyngier asked for this shape and Reviewed-by v5. Thomas Gleixner
-  signed the commit.
-- 16 lines, no new API, no new driver, no behavior change except on
-  `intel,socfpga-agilex5`.
-- Hunks match this tree and should apply cleanly.
-- `silicon-errata.rst` is the registry of workarounds that are
-  backported to stable.
+**Step 9.2:** Stable rules in this tree:
+1. Obviously correct and tested? PASS. Maintainer review, and the
+   author’s before/after S3 counts.
+2. Fixes a real bug that affects users? PASS. Root NVMe disabled after
+   resume (`-ENODEV`).
+3. Important (hardware quirk / device lost)? PASS. Severity HIGH. The
+   local rules list a hardware quirk as stable material.
+4. Small and contained? PASS. 37 lines, one file, under the 100-line
+   rule.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Same CSTS check and `NVME_CC_SHN_NORMAL`
+   test as v7.3.6 and v7.3.10; identical patch-id to mainline.
 
-Against:
+**Step 9.3:** Record: This is a hardware resume workaround in an
+existing driver. It is not a new device ID, a new driver, or a userspace
+API.
 
-- Only Agilex5 boards with memory above 4 GB are affected.
-- No Cc: stable and no user bug tracker beyond the vendor erratum.
-- v3 temporarily described the limit as 40 bits; v5 and the erratum
-  title both say 32-bit / 4 GB, and v5 is what was committed.
-- Stable-list search could not be completed through the lore HTML
-  endpoint.
-
-Unresolved: the errata PDF body was not opened, and no post-v5 follow-up
-was found because lore HTML search was blocked. The v5 thread itself
-ends at Marc’s Reviewed-by, and the committed diff is that v5 patch.
-
-**Step 9.2.** Stable-rules checklist:
-
-1. Obviously correct and tested? PASS. It reuses a maintainer-suggested
-   mechanism, and the GIC maintainer reviewed the final patch.
-   Independent hardware retest was not found in the thread.
-2. Fixes a real bug that affects users? PASS. Agilex5 is supported in
-   this tree; MSI-X fails when RAM exceeds 4 GB.
-3. Important issue? PASS. Broken MSI-X on a supported SoC is a device-
-   breaking erratum workaround, which stable rules treat as backport
-   material. Severity HIGH for those systems.
-4. Small and contained? PASS. 16 insertions, four files, one string in
-   an existing table.
-5. No new features or APIs? PASS. Hidden Kconfig and one compatible
-   string. No sysfs, ioctl, or module parameter.
-6. Can apply to the local tree? PASS. Prerequisites are in v7.3.6 and
-   the surrounding context matches.
-
-**Step 9.3.** Record: Hardware quirk / workaround for a broken SoC
-interrupt-controller integration. Also a documentation-registry update
-for that workaround. Both are stable-exception categories.
-
-**Step 9.4.** Backport it to v7.3.6. The SoC and the ITS DMA32 framework
-are already here; this only turns on the existing workaround for
-Agilex5, which is what stops MSI-X from failing above 4 GB.
+**Step 9.4:** The 7.3 driver declares a live controller dead when MMIO
+is merely late after S3. The mainline fix waits only in that shutdown
+case, leaves every other enable path alone, and is already proven on a
+v7.3.4 kernel. It should be backported here.
 
 Verification:
-
-- [Phase 1] Parsed subject and body: GIC-600 ACE-lite 32-bit limit,
-  MSI-X failure, symbol `ALTERA_ERRATUM_AGILEX5_2_1_23` selected by
-  `ARCH_INTEL_SOCFPGA`.
-- [Phase 1] Tags: Reviewed-by Marc Zyngier, Signed-off-by Thomas
-  Gleixner, links to errata 825514 and lore v1–v5. No Fixes: or Cc:
-  stable.
-- [Phase 2] Diff inventory: +3 rst, +9 Kconfig, +1 Kconfig.platforms, +3
-  `irq-gic-v3-its.c`.
-- [Phase 2] Local `its_enable_dma32()` sets `gfp_flags_quirk |=
-  GFP_DMA32`; `its_alloc_pages_node()` ORs that into
-  `alloc_pages_node()`. Quirk entry IIDR `0x0201743b` is already present
-  at lines 4993–4998.
-- [Phase 3] `git describe HEAD` = v7.3.6; Makefile 7.3.6. v7.3 dated
-  2026-10-18, v7.3.6 dated 2026-11-23.
-- [Phase 3] `git blame`: list from `ee83126141801` and `a8818827486cd`
-  (2026-07-07); `gfp_flags_quirk` from `2d81e1bb625238` (2025-02-17).
-  `git merge-base --is-ancestor` of both against HEAD succeeded.
-- [Phase 3] Agilex5 DT introduced by `2d599bc43813c` (2023-08-01).
-  `socfpga_agilex5.dtsi` contains `arm,gic-v3-its`.
-- [Phase 3] Refactor commit message: new platforms are added as
-  compatible strings only.
-- [Phase 4] `b4 mbox` v2, v3, v4, v5. v2: Marc asked to reuse the
-  existing quirk and to number the erratum. v3: Marc pointed at the
-  Renesas series. v4: Marc required the `ALTERA_ERRATUM_AGILEX5_2_1_23`
-  name, GIC-errata placement, and `select` from `ARCH_INTEL_SOCFPGA`. v5
-  implements that and received Reviewed-by the same day. Committed diff
-  matches v5.
-- [Phase 4] v2 text states GIC-600 ID `0x0201743b` is not Altera-
-  specific, which is why the compatible check exists. That IIDR is the
-  one this tree’s shared quirk matches.
-- [Phase 5] `of_machine_compatible_match()` matches the root node’s
-  compatible list (`drivers/of/base.c`).
-- [Phase 5] Call chain: `its_init` (line 5859) → `its_of_probe` →
-  `its_probe_one` (line 5616) → `its_enable_quirks`.
-- [Phase 5] Root compatibles differ: `intel,socfpga-agilex`,
-  `intel,socfpga-agilex72`, `intel,socfpga-agilex5`.
-- [Phase 6] Grep: `ALTERA_ERRATUM` is absent;
-  `dma_32bit_impaired_platforms` exists with Renesas and Rockchip only.
-  `defconfig` has `CONFIG_ARCH_INTEL_SOCFPGA=y`. `ZONE_DMA32` defaults y
-  on ARM64. `GFP_DMA32` is `__GFP_DMA32`.
-- [Phase 6] Hunk context compared to local `Kconfig`,
-  `Kconfig.platforms`, `silicon-errata.rst`, and `irq-gic-v3-its.c`:
-  matches.
-- [Phase 8] Board DTs set `memory@80000000` with size 0 and the comment
-  “bootloader to fill in the reg”.
-- UNVERIFIED: Full text of Altera document 825514 was not fetched; the
-  failure mode is taken from the link title and the v5 commit message.
-- UNVERIFIED: lore HTML search for a stable@ discussion was blocked, so
-  no stable-list thread was read. `b4 mbox` of the development thread
-  did succeed.
+- [Phase 1] Parsed the message: ASUS X570-F + Samsung 9100 PRO,
+  `Disabling device after reset failure: -19`, 4/39 vs 0/45, Reviewed-by
+  Hellwig, Link to the bug report.
+- [Phase 2] Diff is `drivers/nvme/host/pci.c` +37/−1: helper polls CSTS
+  only when `NVME_CC_SHN_NORMAL` is set.
+- [Phase 2] `ENODEV` is 19 in `include/uapi/asm-generic/errno-base.h`.
+  `nvme_disable_ctrl()` sets `NVME_CC_SHN_NORMAL` only for shutdown.
+  `nvme_reset_work()` reads that bit before `nvme_pci_enable()`.
+- [Phase 3] `git blame` on v7.3.10: CSTS `== -1` from `7a67cbea653e44`
+  (2015); `was_suspend` from `a98e58e54fbd0c` (2017).
+- [Phase 3] `git merge-base --is-ancestor b2e0423d643818 v7.4`
+  succeeded; the same check against `v7.3.10` and `v7.4-rc2` did not.
+  `git describe` of that commit is `v7.4-rc1-118-gb2e0423d64381`.
+- [Phase 3] `git log -S nvme_pci_csts_readable b2e0423d643818..v7.4` is
+  empty. Patch-ids of upstream and the local copy match.
+- [Phase 4] `b4 dig -c b2e0423d643818` saved the thread to `/tmp/nvme-
+  mmio.mbox`. Hellwig requested the helper shape, then sent Reviewed-by.
+  Keith applied `b2e0423d643818`. Bjorn’s post-merge note suggests
+  `PCI_POSSIBLE_ERROR()` (`include/linux/pci.h`).
+- [Phase 4] WebFetch and curl to lore.kernel.org returned 403. Stable-
+  list discussion was not readable.
+- [Phase 5] `nvme_pci_enable()` callers are `nvme_reset_work()` and
+  `nvme_probe()` only. Suspend uses `nvme_disable_prepare_reset(ndev,
+  true)` when context is not retained.
+- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
+  Makefile is 7.3.6. v7.3.6 line 3220 and v7.3.10 line 3224 are the one-
+  shot CSTS failure. The pre-change file in this checkout has that same
+  check.
+- [Phase 8] Reset failure warns `Disabling device after reset failure`
+  and moves the controller to `NVME_CTRL_DEAD`.
+- UNVERIFIED: Whether anyone discussed this on the stable list (lore
+  returned 403). That gap does not change the code or the test results.
 
 **YES**
 
- Documentation/arch/arm64/silicon-errata.rst | 3 +++
- arch/arm64/Kconfig                          | 9 +++++++++
- arch/arm64/Kconfig.platforms                | 1 +
- drivers/irqchip/irq-gic-v3-its.c            | 3 +++
- 4 files changed, 16 insertions(+)
+ drivers/nvme/host/pci.c | 38 +++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 37 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
-index 84fca36c1bea7..e7ce9ffdcf82e 100644
---- a/Documentation/arch/arm64/silicon-errata.rst
-+++ b/Documentation/arch/arm64/silicon-errata.rst
-@@ -53,6 +53,9 @@ stable kernels.
- | Allwinner      | A64/R18         | UNKNOWN1        | SUN50I_ERRATUM_UNKNOWN1     |
- +----------------+-----------------+-----------------+-----------------------------+
- +----------------+-----------------+-----------------+-----------------------------+
-+| Altera         | SoCFPGA Agilex5 | 2.1.23          |ALTERA_ERRATUM_AGILEX5_2_1_23|
-++----------------+-----------------+-----------------+-----------------------------+
-++----------------+-----------------+-----------------+-----------------------------+
- | Ampere         | AmpereOne       | AC03_CPU_38     | AMPERE_ERRATUM_AC03_CPU_38  |
- +----------------+-----------------+-----------------+-----------------------------+
- | Ampere         | AmpereOne       | AC03_CPU_57     | N/A                         |
-diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index d353c673826ce..efd760ff82b63 100644
---- a/arch/arm64/Kconfig
-+++ b/arch/arm64/Kconfig
-@@ -1496,6 +1496,15 @@ config NVIDIA_OLYMPUS_1027_ERRATUM
- 
- 	  If unsure, say Y.
- 
-+config ALTERA_ERRATUM_AGILEX5_2_1_23
-+	bool
-+	help
-+	  The Altera SoCFPGA Agilex5 GIC600 SoC integration has ACE-lite
-+	  addressing limited to the first 32bit of physical address space,
-+	  so the ITS cannot access memory above 4GB.
-+
-+	  Selected by ARCH_INTEL_SOCFPGA, as all Agilex5 devices are affected.
-+
- config RENESAS_ERRATUM_GEN4GICITS1
- 	bool "Renesas R-Car Gen4: GIC600 can not access physical addresses above 4 GiB"
- 	default y
-diff --git a/arch/arm64/Kconfig.platforms b/arch/arm64/Kconfig.platforms
-index d2acfac730037..07127f7291dbf 100644
---- a/arch/arm64/Kconfig.platforms
-+++ b/arch/arm64/Kconfig.platforms
-@@ -361,6 +361,7 @@ config ARCH_SEATTLE
- 
- config ARCH_INTEL_SOCFPGA
- 	bool "Intel's SoCFPGA ARMv8 Families"
-+	select ALTERA_ERRATUM_AGILEX5_2_1_23
- 	help
- 	  This enables support for Intel's SoCFPGA ARMv8 families:
- 	  Stratix 10 (ex. Altera), Stratix10 Software Virtual Platform,
-diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
-index eec653f6859b8..0bb7a37f2b83d 100644
---- a/drivers/irqchip/irq-gic-v3-its.c
-+++ b/drivers/irqchip/irq-gic-v3-its.c
-@@ -4902,6 +4902,9 @@ static bool __maybe_unused its_enable_quirk_hip09_162100801(void *data)
+diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
+index d09d1380cefcb..422fa787decc3 100644
+--- a/drivers/nvme/host/pci.c
++++ b/drivers/nvme/host/pci.c
+@@ -9,6 +9,7 @@
+ #include <linux/blkdev.h>
+ #include <linux/blk-mq-dma.h>
+ #include <linux/blk-integrity.h>
++#include <linux/delay.h>
+ #include <linux/dmi.h>
+ #include <linux/init.h>
+ #include <linux/interrupt.h>
+@@ -3210,6 +3211,41 @@ static bool nvme_pci_update_nr_queues(struct nvme_dev *dev)
+ 	return true;
  }
  
- static const char * const dma_32bit_impaired_platforms[] = {
-+#ifdef CONFIG_ALTERA_ERRATUM_AGILEX5_2_1_23
-+	"intel,socfpga-agilex5",
-+#endif
- #ifdef CONFIG_RENESAS_ERRATUM_GEN4GICITS1
- 	"renesas,r8a779f0",
- 	"renesas,r8a779g0",
++/*
++ * A controller that was shut down for suspend may have lost power while the
++ * PCI core still treats it as D3hot, so nothing waited for it to come back.
++ * Config space can already answer while MMIO still reads all-ones. Give such
++ * a controller some time instead of declaring it dead on the first read.
++ */
++#define NVME_RESUME_MMIO_TIMEOUT_MS	10000
++#define NVME_RESUME_MMIO_POLL_MS	100
++
++static bool nvme_pci_csts_readable(struct nvme_dev *dev)
++{
++	struct pci_dev *pdev = to_pci_dev(dev->dev);
++	unsigned int waited = 0;
++
++	if (readl(dev->bar + NVME_REG_CSTS) != -1)
++		return true;
++
++	/* Same test nvme_reset_work() uses to detect a resume. */
++	if (!(dev->ctrl.ctrl_config & NVME_CC_SHN_NORMAL))
++		return false;
++
++	while (waited < NVME_RESUME_MMIO_TIMEOUT_MS &&
++	       pci_device_is_present(pdev)) {
++		msleep(NVME_RESUME_MMIO_POLL_MS);
++		waited += NVME_RESUME_MMIO_POLL_MS;
++		if (readl(dev->bar + NVME_REG_CSTS) != -1) {
++			dev_warn(dev->ctrl.device,
++				 "CSTS read all-ones after resume, controller ready after %u ms\n",
++				 waited);
++			return true;
++		}
++	}
++	return false;
++}
++
+ static int nvme_pci_enable(struct nvme_dev *dev)
+ {
+ 	int result = -ENOMEM;
+@@ -3221,7 +3257,7 @@ static int nvme_pci_enable(struct nvme_dev *dev)
+ 
+ 	pci_set_master(pdev);
+ 
+-	if (readl(dev->bar + NVME_REG_CSTS) == -1) {
++	if (!nvme_pci_csts_readable(dev)) {
+ 		dev_dbg(dev->ctrl.device, "reading CSTS register failed\n");
+ 		result = -ENODEV;
+ 		goto disable;
 -- 
 2.53.0
 
