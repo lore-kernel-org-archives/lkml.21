@@ -1,85 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797932919;
-	b=414PVySUIIwLgspjnK3ARPiUXwFvJozULlFHpnqqkMLY55XxEvkb2Y7gMndDgdnUMazU
-	 /k7CDgtMSbR5OBnB1hPxOidYw9XUH27lVOokv6u2flxnQLDBQgBKBcef1csN4/CpJwkif
-	 yWHfbA8nNqXLBUaL+8ik+UypOXGOVe9BhqjqEWMDD2iSXNdpCyYx89eqNhI648vAoULUZ
-	 vLIEXkwwvD1wyjO1xL9J/kqjhb5lidNtgQ+ktGg9soVvQdEVRu3NZ7bFYTuLBI/Wg35bz
-	 vRQuhO0L7xYQxFdinkM89WgFCm+xK+HWd6e/NJ2GsLWYixY7Ku19gBgX06rb5zQI5wg==
+	t=1797933045;
+	b=xQpdJxHUt9UfgYYXf7aWEH5oHPbR7xlXgmjkum/BIaNn+iH42YGkTTEEQMX3qmpVMlZK
+	 5myxldbbgIWql68EapH4HJiaqClmFreBJ9+lbjjnk8ADuCN6QnyhQlaKheTfle9G7kUm/
+	 sRotgEo1EWw2IIpEKBZnDyRccQ/lSNIPiJ9suAJwxL92G+6sU6XV/MJ8E78GMa0IAVO1F
+	 dzOOTeQbiqebBWOlKU/BhgdgLa8KWCz3tlkqYBZt2XiTjfQ41ue/nH7ZyIHdj1sv8u+T6
+	 FClBK1Qsj5YuEEgF8okZz7o6irXanrzvxtfe6UfGtDI1WHtg4nAiy4Pjx6KS6/ZCItA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797932919;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=27dqUFB1VQMCh+qt2iluFGGB66tdtEF+EDi+0NpeOYY=;
-	b=FzmkGcIrMVUsOETEObrH5wlzBbldKoQj0bG2RG2We2QUGovQ15nFYwDACo8eGpdYRJQg
-	 hx+RS/YJGeUP1msRC147Ldvg/Jr6sX+WlT/y74zVYadc8YzbifUZomEvEc2mbmw5Oqv5Z
-	 wes2G3RDrhufkDO7Yq/5CQU35w1+JsQ4rmc76bc1gFrEf7kniAH7ru3jYir5fGCndcNfm
-	 aS0lBGLUwqMdEEV1Dyj7oeRWspQifwbSuwLcJPBbhV0payVRco6h1bW2sJaGGw2X3eCKm
-	 X/ea/YpIsOpoKOlERrZJVANb1uYueo+gy91DnNQt4MVyU6HhCxNUv0U3yyhE1/vOEuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797933045;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Queue-Id:
+	 X-Rspamd-Server:X-Rspamd-Action:X-NC-CID;
+	bh=N4HsyKko5Jg9kqBAuxR9TJBmnY2qlfi1wvOHpalpdDM=;
+	b=CE/piKc5gytz6BzUXfyf6vW9umF0qZboRhaIo4dyQuUbi7qFTAh3jUquq8d6nNOysPzY
+	 z5kOlIQ+wu7kaHntRsqU/0/feEzyW30VGZnxvNAHcDWfsc40utiV7m0OLCy5ICPrErsYH
+	 1IDlqXQVxAvqPeKO5JGwe4Gk1oEHn6KYg/LbqN+tTFdMOWaWv71TG5vhz41UqDDJke89g
+	 3Mjh83WITDe7XCQD7zIccmR2v9JSJAFTle1AieR8t90+z3a2nJNDXc2XgcUlPaXNaua5o
+	 KdNCOQGqD5yR1Fy2PzbNH7cNa+A1h+6AYcFlK3IgF5n7ihuqz6UdMH1ARG7xHvDdUmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JD0Vrevh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=RUKwvORy;
+	arc=none smtp.remote-ip=188.68.63.102
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DA0606A689;
-	Tue, 22 Dec 2026 09:48:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAE32606A333;
+	Tue, 22 Dec 2026 09:50:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAE32606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JD0Vrevh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9702C1F000D9;
-	Tue, 22 Dec 2026 09:48:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797932919;
-	bh=27dqUFB1VQMCh+qt2iluFGGB66tdtEF+EDi+0NpeOYY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JD0VrevhuI80oNjmKFcDSYzDIoAb2MFwT6jIvdi4CQAi5QFDFGKGuDKkqAXdNQ3w+
-	 gztRh8NWuwlSdMjqMILWxoJmPOlywEo+x7IzkospHapNxGX2s91AVrIqhMMEtSe+bb
-	 jzf9802RHOj8C/CowVdFFXquQe5j9pV+1RWW6oUW6j4bC+HkkD6d3qC8C0WzP6OMVO
-	 tVOKIh4mDaP//m32pkBUU4HmPCj5cIOr2fiUwASZKhFzu4pOWtkZ2JGxz1yl3KU9FK
-	 Sx+b9BdBc6xZujreLpqPZqQGSscAZ293nKhSLCzFd1SAtO4VdqllQghNo9FE4ADDbP
-	 g71GBgq+gcHYQ==
-Date: Tue, 22 Dec 2026 10:48:37 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Joseph Telaak <joseph@telaak.dev>
-Cc: =?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, 
-	Shawn Guo <shawnguo@kernel.org>, Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
-	Paul Cercueil <paul@crapouillou.net>, Yixun Lan <dlan@kernel.org>, 
-	Marcin Wojtas <marcin.s.wojtas@gmail.com>, Felix Fietkau <nbd@nbd.name>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Kevin Hilman <khilman@baylibre.com>, 
-	Fabio Estevam <festevam@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
-	Christophe Roullier <christophe.roullier@foss.st.com>, Lorenzo Bianconi <lorenzo@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
-	Claudiu Beznea <claudiu.beznea@microchip.com>, Marcello Sylvester Bauer <marcello.bauer@9elements.com>, 
-	linux-kernel@vger.kernel.org, Oleksij Rempel <o.rempel@pengutronix.de>, 
-	linux-arm-kernel@lists.infradead.org, Sascha Hauer <s.hauer@pengutronix.de>, 
-	Konrad Dybcio <konradybcio@kernel.org>, linux-rockchip@lists.infradead.org, 
-	linux-amlogic@lists.infradead.org, Florian Fainelli <f.fainelli@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, Rob Herring <robh@kernel.org>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Wei Fang <wei.fang@nxp.com>, Paolo Abeni <pabeni@redhat.com>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Eric Dumazet <edumazet@kernel.org>, 
-	Alexey Charkov <alchark@flipper.net>, linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Chen-Yu Tsai <wens@kernel.org>, 
-	Maxime Ripard <mripard@kernel.org>, Nicolas Ferre <nicolas.ferre@microchip.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Bjorn Andersson <andersson@kernel.org>, devicetree@vger.kernel.org, 
-	Michal Gorlas <michal.gorlas@9elements.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	linux-riscv@lists.infradead.org, Stefan Wahren <wahrenst@gmx.net>, 
-	Heiko Stuebner <heiko@sntech.de>, Frank Li <frank.li@nxp.com>, NXP Linux Team <linux-imx@nxp.com>, 
-	Conor Dooley <conor+dt@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>, spacemit@lists.linux.dev, 
-	imx@lists.linux.dev, Vladimir Oltean <olteanv@gmail.com>, 
-	Clark Wang <xiaoning.wang@nxp.com>, linux-sunxi@lists.linux.dev, 
-	Vivian Wang <wangruikang@iscas.ac.cn>, David Wu <david.wu@rock-chips.com>, 
-	linux-mediatek@lists.infradead.org, Inochi Amaoto <inochiama@gmail.com>, 
-	Claudiu Manoil <claudiu.manoil@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, 
-	Gerhard Engleder <gerhard@engleder-embedded.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Po-Yu Chuang <ratbert@faraday-tech.com>
-Subject: Re: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
- bindings that use them
-Message-ID: <20261222-benevolent-jellyfish-from-ganymede-fb6e0e@quoll>
-References: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=RUKwvORy
+Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
+	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jtr2n34Nmz668q;
+	Tue, 22 Dec 2026 10:50:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1797933009;
+	bh=RXmHuRhqOxev0qyGzm+m7Bd20H2O3em76SSqiIuUmGk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=RUKwvORyumP8HWpJ1Om8G9arajth+9pDizIJUo20iptoVuS1/6m1UixCXnn+9RuYj
+	 HBlHAbF3M7PRvfii84y49F37y2G0Gg6HhwkbMGKuU1gtSgZ6DdCjrEGi/K3L8x55hL
+	 JxbKWio+83K1xFlje4Ynt9i/KKGAEyOG0vqa/+okLEiXzM8GNZoCP8mT/kiLnHEb2D
+	 N2zonNCqPtb61EE4cZbS87YJokOMFxV9T16AN3+5g+SBpNTn+k4CxK+YMJPgdVepj1
+	 1qt+HdT09WD4C5oioQwyuQOrX6ZYGc3l6FA87ASclsRDhgiBSjJ8FzC95IZiGjqmbP
+	 CWs54/xyBzTbA==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jtr2n20lxz4xfY;
+	Tue, 22 Dec 2026 10:50:09 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jtr2m0Zlxz8vMD;
+	Tue, 22 Dec 2026 10:50:08 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id DFB555FA4D;
+	Tue, 22 Dec 2026 10:50:02 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <6e302242-2e29-4dcf-8a87-871ac45c8138@leemhuis.info>
+Date: Tue, 22 Dec 2026 10:50:02 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,39 +79,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [BUG] blk_update_request: NULL integrity complete_fn on loop via
+ dm-crypt integrity:none
+To: Yu Junzhe <junzheyu1@gmail.com>, Jens Axboe <axboe@kernel.dk>,
+ Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
+ Mikulas Patocka <mpatocka@redhat.com>,
+ Benjamin Marzinski <bmarzins@redhat.com>
+Cc: linux-block@vger.kernel.org, dm-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ regressions@lists.linux.dev
+References: <785ea6f1-e016-4bb8-95f6-acd7961f0769@leemhuis.info>
+ <20261208042624.439-1-junzheyu1@gmail.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <20261208042624.439-1-junzheyu1@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179793300355.2412394.3828723530002655554@mxe9fb.netcup.net>
+X-Rspamd-Queue-Id: DFB555FA4D
+X-Rspamd-Server: rspamd-worker-8403
+X-Rspamd-Action: no action
+X-NC-CID: Dwe3/2We5sDGkrE9e6cY7PkoHNeBkopQkSs5i4FFdvfL5jyjxwI=
 
-
-On Tue, 08 Dec 2026 22:47:17 -0500, Joseph Telaak wrote:
-> ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
-> single mac-address cell, and every Ethernet binding includes it. A
-> device with a cell of its own, such as the factory calibration of the
-> RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
-> common schema rejects any other name, and loosening it would let every
-> binding that does not narrow the properties accept any cell.
+On 08.12.26 05:26, Yu Junzhe wrote:
 > 
-> Define the properties in each binding that uses them, and drop them
-> from the common schema. Those are the 16 bindings with nodes that take
-> their MAC address from nvmem, in net-next or queued in linux-next,
-> ethernet-switch-port.yaml for the switch ports that do, and four
-> bindings that listed the properties as "true", leaving the constraint
-> to the common schema. Each allows the single mac-address cell, as
-> before. The users were found by running dtbs_check on both trees, on
-> arm, arm64, mips and riscv, the only architectures whose device trees
-> use nvmem cells, without the properties in the common schema.
+> This is not a regression introduced during 6.6.y, so a bisect inside
+> that branch would not find an introducing commit. The same reproducer
+> also crashes 6.1.193, 5.15.226, and 5.10.275. I agree the 5.x branches
+> are EOL.
 > 
-> A binding that does not list the properties no longer allows them, so a
-> board can take its MAC address from nvmem only where its controller's
-> binding does.
-> [...]
+> The faulting source is already in the v6.6 tag. block/blk-mq.c calls
+> req->q->integrity.profile->complete_fn() for a successful REQ_INTEGRITY
+> read and does not test the profile pointer. drivers/md/dm-crypt.c
+> sets on_disk_tag_size from integrity:<bytes>:none and
+> dm_crypt_integrity_io_alloc() calls bio_integrity_alloc() whenever that
+> field is non-zero. crypt_integrity_ctr(), which requires an underlying
+> integrity profile, runs only for AEAD or an integrity IV, so "none" on
+> a loop device never takes it. Loop does not register a profile.
+> 
+> What makes 6.12 and later not crash is mainline, not a 6.6 stable
+> commit:
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Given the silence here it seems nobody that has seen this really cares
+enough about that problem in the old series. So you likely need to send
+backports yourself to get this fixed there (and then need to handle
+problems in case those backports cause some for other people). But it's
+likely better to update to a more recent series.
 
-Best regards,
-Krzysztof
+Ciao, Thorsten
 
-
-
+> 6a6c56130aaa ("dm-crypt: support for per-sector NVMe metadata", v6.11)
+> attaches the integrity payload only when tuple_size is non-zero.
+> integrity:N:none stores the size in used_tag_size and leaves tuple_size
+> at 0 unless crypt_integrity_ctr() copies it from an underlying profile.
+> A loop queue has none, so the read is no longer tagged REQ_INTEGRITY.
+> 
+> e9f5f44ad372 ("block: remove the blk_integrity_profile structure",
+> v6.11) removes the complete_fn pointer this oops dereferences.
+> 
+> 6.6 and 6.1 still have the original NULL dereference. I did not bisect
+> 6.6.y because that call and the integrity:none path are present at v6.6.
+> 
+> Thanks,
+> Yu Junzhe
 
