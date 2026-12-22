@@ -1,102 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797929316;
-	b=gkMYg74jZ2ALjkf5iN5H+H6tPiyFi6GLLyA1PFiEZAOc1MFWW3YV+WvJwrC/2qrqcWps
-	 8dh7uGXhgOtfUIHcqQXTuAcquWvLbu8pakG19jVubI8IsiAReUa/++SGVZkMO4jxZn9RO
-	 iRKxc204V1PeekFT39vFeQhfdVPwq834LfEmQe1lPkN1zcpkvC0Dn5xgb3mGp5ke4Bn4y
-	 VBjMCWOC/DTc2+YfRiGJTSL+OfHT4t+ozTJzUOHJ/hBBKv6tBMIAW8EgZsB9vDlczuGI5
-	 C9ceYx5iyrFakZwh0u3Xj+bxX2DON3Z3AXOxPtD7VUJpbX6+ucH26D7N9lX8HBVJJAQ==
+	t=1797929375;
+	b=BON2tt7USTen7vktN9ob26yyzyoqKz0d3xVG7sJTQ31L+LJm//Od2oVEHTEi/NOkq5jH
+	 YiTfN1brFMU5ejuRoRNswC2qHGGsGiDPv3WNAYakEzQ2LU5nkSXhSQy27XoG1q16YFspg
+	 5FVzDDKpzkmTgZUJfza3BJLw0aggxSbifHYxVgHGNgy09qwp5ehajp5yD06g/ZqLnBzSs
+	 sLgytOlVfICPXrfChEnZax0e9XduV1YG4xpTbTdZI2AhfhIcElBPx+a9aUlcVkZfE4r4H
+	 dN3+QMOhTmdGZTwUw1u8gDNlSDEYmp1Z82GMeacQZ1yeGiRrwbXLRqvnXZXLpiFMymg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797929316;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=89Y8jGp24RSR8NBdqblQmiFrM8p5R7U67VzAlFoZjRA=;
-	b=BZc/bl/GE76vmjR6fNyWq209mXQbAzxZpyQKnaIjMAommbZ8Jy/aWiOqBPjS3OdUcsqx
-	 hHycS+LL7pljlcUSF+d7E/CQJ4em4yR0dffSMH+msGAlU3JLR4LilrGiFaU9hq8or3PAD
-	 fMzs/ejCeHsMJlH3HwcExGTcPM1CuVDbW4VSEOeM1j9XHRzHMtYSOdp1dGfH6XzLSsTaD
-	 nMOhTSACrZqDsNF7rEiDwOyRVVb6cvy8W2RomtfHKKJQYLDMieDsIryTQkfX9VYxfN7V2
-	 odPwuj05FrO1zlSU3B3fHs8mWKb6ySmC6s/kW/h7FW+or8ZDgjf6DrW6Jy5yz0F+lEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797929375;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=BuEP2G3rbM9F5bGdSaqswjZ7W2FE+PycFE2ntCehBAE=;
+	b=bt9TcvwHzfsWR/0qHzAttUU/5xiWOZhlID8wlzkmOhPZ/3aXqaEDhKSfMgFwN07skyVL
+	 X7IPzHyxOc97w4bIzuvE8GnJjwrBVHD09u+diqvPJzH76REnXeUTxSHmLWgXpU8bgh09u
+	 V2Z3NnEjfbjlAMDubdP1xUnYv1xyCZB+kZgD/cyKOyQDJgKBPFnJJN7RgKyhabjfz4t57
+	 6zQkYzmxYRVoXmZspW56R0DqDyw+7EcaQ9WF2mRojvGWpDqIT3z6nFHU/F8PkhK/jjcme
+	 HcVkmfCx/qzJ9OWgK3/TANlbwVrKCEMwBhrCO5OzwlRAGZeR5IyVx8PmFGOOH7CdDtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DqpLAzgP;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=nSDsUMbq;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8844F606A334
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:48:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8844F606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90BCC606A336;
+	Tue, 22 Dec 2026 08:49:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90BCC606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DqpLAzgP
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f596345d15so3341405ad.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 00:48:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797929316; x=1798534116; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=89Y8jGp24RSR8NBdqblQmiFrM8p5R7U67VzAlFoZjRA=;
-        b=DqpLAzgPRZUS2PkerNV/82CxdigsUGY8pZ5WSmiPGbSwU6JUrjbY7v1+X2DWPEZKqk
-         RqViXCqIVZYL84xywRWRmBKfYHcSZc7kWsz/kcYVkLnm/88KwedVsAKPYA1XJPJe6VrA
-         jOW2YYIB0be5rl1eqRqD31GzY3k46dKKKuxKA/+aXoHUOQNUZqNmPH+hlOxSwICspu/c
-         D6wpNOYF0tCiUKqnirlz7CO+OASKi4Lu4fVEwafGSt3/lSX7KxW52+oA9ZRFAtethAyg
-         JCLRFdmB6WYGWWzGh1TWdPj9CdcEHMDJ61264ybLvwOJuJd9asM1GtfF8KEtd6H3adqE
-         zMPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797929316; x=1798534116;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=89Y8jGp24RSR8NBdqblQmiFrM8p5R7U67VzAlFoZjRA=;
-        b=F4VtRRGMsbtDsiGZGEopwLugB9FBwCnvPcKyWbMKlqc8HfxUToi4c9kpF22hzl/9Hi
-         kkslL4URtnvvoyZUKSuxQlkUGQOVVHot/McAb7hNDmzog6ogDJvxBxXLpmnpi0gq7GrI
-         MfDnyvByXJmkaAqOWl6KsNd5ksl+qqGhgh2TgZXItSM8fTvjpIkNo+J4ZGhvWbX5uj95
-         7z85rhNmES5AJGiFVxu04AuZ3Iblzbre4BJfORwE813IBusC+pyT9l7B/ZNnpsS012Uy
-         RWC0NtZkGUnIwtyK/FT2CZimgXaVatCI/iC7zt6Yw/Zf/a5mxnNh0zwy6E3KZo7beLG3
-         XlEg==
-X-Forwarded-Encrypted: i=1; AL+hErF8+RBjUzUntMfPozhvAnxKVEU13ZtrF4+BSnrdJLVraHXLcRHjEIrAdQP/puwAwmPdc79yX96bPlWwEcM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1weefn28on0YV2c+Rt5DnWmyJqg+f0NOinRyZBgFKmBiTyvbD
-	PO+jDxSsBgj5dilj9oThoL6Ds7pS3ElwjeNhSODa9DyYaYy78extVykn
-X-Gm-Gg: AZFdTZfJP3G2/rHePEHbbJEYlaRtJ+1ISL2OhqUNwsLTy1ft+qZBI1ZyyvTfb6pcLKM
-	ORY3KAx9V+crvOEravEyp0muKSl1gXuke3qRVbwZPbX3JgnQp4oDqftgobqcmyJ+E5vVgEbv3kF
-	0s33K3drSKQRUiqbUURCnSnk2Rn2ONBMvzCsnB9YMozPm2xzDv4Sc/UrJf3DmVje1mdyt8nil19
-	WRC42CspkAersO1LPIWKWpXrTdIDoO0L3GBEBlxvzDyZwq8qj0iEsaJTwUgJHUYY9S7Z6kFuNhf
-	A8iy06qVfwvp4mR2QevxklgRO/K6MGILADDpA3OTPQCfL61sSoRG9yPQ7hqelIStTQyFTx+AzwK
-	4U/54meXGgguKwAJIvcscxhuMl9EEGwF1mMbP2R/zUBrl+x6R9EYu7Rcy/Lc/2oUnuMstnOrClO
-	2xU31a10/aSLtUY14VWKcgNFoZyPB41mEjblEurLdH183QIO/00lsZXQDtgGQ+D+9z3UKbTXQb1
-	DpSpkmGct5FJ8ss9kHoNu7nNXDNQvXOJbTpK35/XZSJHPSYr8S0JqS5N00Nkikj0iwAed9pwuz1
-	un1s8W65Z5rReSg9REKtqn0kZi9oAoPf5LGKtx1kIKtjROO14CSPV4XFfoABNfKQZ5PL8FRSydy
-	PCJipQI3Ss92blbyyyDlfs9Iy630RhXOz8dJwn1/eZ5sqhVEMwnYH1A31nYhYjX1PDiv0
-X-Received: by 2002:a17:902:cec1:b0:2f7:15f9:39ea with SMTP id d9443c01a7336-2f7722fcd6emr12967905ad.24.1797929315715;
-        Tue, 22 Dec 2026 00:48:35 -0800 (PST)
-Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f715e8eae9sm49963965ad.58.2026.12.22.00.48.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 00:48:35 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: Oliver Neukum <oneukum@suse.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Simon Schippers <simon.schippers@tu-dortmund.de>,
-	netdev@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v3 3/3] net: usb: usbnet: terminate URBs and drain work before unbind on disconnect
-Date: Tue, 22 Dec 2026 16:48:16 +0800
-Message-Id: <20261222084816.1993819-4-shunsheng1218@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261222084816.1993819-1-shunsheng1218@gmail.com>
-References: <20261222084816.1993819-1-shunsheng1218@gmail.com>
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=nSDsUMbq
+Received: from abreu.molgen.mpg.de (g421.RadioFreeInternet.molgen.mpg.de [141.14.13.166])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id DA61B4C5E4F5A8;
+	Tue, 22 Dec 2026 09:48:42 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Sam Protsenko <semen.protsenko@linaro.org>,
+	David Virag <virag.david003@gmail.com>
+Cc: Umer Uddin <umer.uddin@mentallysanemainliners.org>,
+	Sam Protsenko <joe.skb7@gmail.com>,
+	linux-samsung-soc@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Paul Menzel <pmenzel@molgen.mpg.de>
+Subject: [PATCH] arm64: dts: exynos: exynos7885: Use SPI 16 as ALIVE wakeup interrupt
+Date: Tue, 22 Dec 2026 09:48:20 +0100
+Message-ID: <20261222084822.92042-1-pmenzel@molgen.mpg.de>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,152 +69,71 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1797929323; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=BuEP2G3rbM9F5bGdSaqswjZ7W2FE+PycFE2ntCehBAE=; 
+	b=nSDsUMbqi2ZYkyQL4VV9BYEZUObXSjCotDgFLfIrgrJ2bBhYfBXh4rPnKO3AiBIZutvmCpH7g2v2
+	Ws93QyXIzPWrdNfA/ib4CfEMlp42rHyCFhjOhxv+tnNpyaS5Dl5LVkWyAVefIj0Mrth5KslgiJs3Kh
+	G7I3wQBvFFytQJaecAc6CpY/Ha04z95BudHgs+jp2CHuPY1ow/lwhMNkAxb1btl0dXHpGvY8HogbM6
+	gkeU2WwPGXHStnB5vHO0mJRddzGTv7/e2m6rkkxEcoGvMFzWKCq0TcC9q4HXdvqA54NMWz8kFg0S9C
+	9PIyLYKqJLffBUtQA9g/fUu4C51/oP+g==
 
-Several teardown gaps remain in usbnet_disconnect() and
-usbnet_terminate_urbs():
+The external interrupts of the ALIVE banks that have no interrupt per
+pin, gpa2 and gpq0, share one wakeup interrupt. The device tree gives it
+as SPI 130, which is also the interrupt of the DISPAUD pin controller,
+but the vendor device tree of the Galaxy Tab A 10.1 (2019, SM-T510) [1],
+as also read on the device, has SPI 16:
 
-1. For FLAG_AVOID_UNLINK_URBS drivers (aqc111), a normal usbnet_stop()
-   skips usbnet_terminate_urbs() and cancels dev->bh_work, leaving active
-   RX/TX URBs and possibly completed skbs on dev->done while the interface
-   is down.  On disconnect (whether up or already down), those URBs and
-   queued skbs must be terminated and drained before unregistration and
-   free_netdev().  Because defer_bh() only queues dev->bh_work on the
-   0-to-1 dev->done.qlen transition, waiting on dev->done after an earlier
-   usbnet_stop() cancelled bh_work can hang forever unless
-   usbnet_terminate_urbs() kicks dev->bh_work when dev->done is non-empty.
-2. usbnet_disconnect() calls usb_kill_urb(dev->interrupt) only after
-   ->unbind().  In two-interface CDC drivers where the status endpoint
-   lives on the control interface, unbinding the data interface first only
-   disables the data interface's endpoints in usb_unbind_interface(), so
-   dev->interrupt can still deliver ->status() callbacks concurrently with
-   ->unbind().
-3. usbnet_disconnect() only cancels dev->kevent once without cancelling
-   dev->delay or dev->bh_work, and without repeating
-   cancel_work_sync(&dev->bh_work) after cancel_work_sync(&dev->kevent)
-   (usbnet_deferred_kevent() can still queue dev->bh_work if it passed the
-   !usbnet_going_away() check before disconnect started).  Similarly,
-   subdriver workers stopped only inside ->unbind() (such as
-   sierra_net_kevent or phylink callbacks in asix) can call
-   usbnet_link_change() -> usbnet_defer_kevent() if they passed
-   !usbnet_going_away() right before disconnect began, and paused RX skbs
-   on dev->rxq_pause are not purged on a down-state disconnect.
+    $ cd /proc/device-tree/pinctrl@11CB0000/wakeup-interrupt-controller
+    $ xxd interrupts  # cells: 0 = GIC_SPI, 0x10 = SPI 16, 0 = type
+    00000000: 0000 0000 0000 0010 0000 0000            ............
 
-Close these disconnect teardown gaps:
-- In usbnet_terminate_urbs(), kick dev->bh_work if dev->done is non-empty
-  before wait_skb_queue_empty(&dev->done).
-- In usbnet_stop(), set terminate_urbs when usbnet_going_away(dev) is set
-  even for FLAG_AVOID_UNLINK_URBS (evaluating the boolean once so
-  usbnet_terminate_urbs() and netdev_reset_queue() stay paired without a
-  TOCTOU race against concurrent disconnect), and update the
-  FLAG_AVOID_UNLINK_URBS comment in include/linux/usb/usbnet.h.
-- In usbnet_disconnect():
-  - Under rtnl_lock(), call netif_device_detach(net) (clearing
-    __LINK_STATE_PRESENT so concurrent opens fail with -ENODEV and RX
-    refill stops), call usbnet_terminate_urbs(dev) when
-    !netif_running(net), and call unregister_netdevice(net).
-  - Kill dev->interrupt before ->unbind(), then drain dev->delay,
-    dev->bh_work, dev->kevent, and dev->bh_work again, and purge
-    dev->rxq_pause via usbnet_purge_paused_rxq(dev).
-  - After ->unbind(), cancel dev->kevent and dev->bh_work once more to
-    drain any work queued by a subdriver worker racing with
-    usbnet_mark_going_away() before ->unbind() stopped it.
+SPI 16 follows the interrupts of gpa0 (SPI 0 to 7) and gpa1 (SPI 8 to
+15), and Exynos5433, Exynos7, Exynos7870 and Exynos8895 use it as well.
 
-Found by code inspection with AI assistance (with the dev->done kick and
-repeated bh_work cancel reported by Sashiko AI review on v1) and verified
-in QEMU over dummy_hcd (KASAN + lockdep + DEBUG_OBJECTS; no physical USB
-Ethernet hardware tested).
+With SPI 130, no interrupt of a gpa2 or gpq0 pin arrives. On the SM-T510,
+with a board device tree that is not upstream yet, the interrupt of the
+S2MPU08 PMIC on gpa2-0 never fired for an RTC alarm; with SPI 16 it
+does. No board in the tree uses an interrupt of these banks yet.
 
-Fixes: 04e906839a05 ("usbnet: fix cyclical race on disconnect with work queue")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+The sm-t510-ubuntu project found and fixed the same independently [2].
+
+[1]: https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4b9481434f9b0b644925a9bb2feaf3940219d/arch/arm64/boot/dts/exynos/dtbo/exynos7885.dts#L648-L653
+     "Vendor kernel source, arch/arm64/boot/dts/exynos/dtbo/exynos7885.dts"
+    
+[2]: https://github.com/chelovechishee/sm-t510-ubuntu/blob/e7c7d61858461500ea708aba72e2315828d6dd55/mainline/patches/0036-arm64-dts-exynos7885-the-ALIVE-wakeup-EINT-mux-is-SP.patch
+     "sm-t510-ubuntu, patch 0036"
+    
+Fixes: 06874015327b ("arm64: dts: exynos: Add initial device tree support for Exynos7885 SoC")
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 ---
- drivers/net/usb/usbnet.c   | 25 ++++++++++++++++++++++---
- include/linux/usb/usbnet.h |  3 ++-
- 2 files changed, 24 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
-index 8b862e9913..406d873288 100644
---- a/drivers/net/usb/usbnet.c
-+++ b/drivers/net/usb/usbnet.c
-@@ -22,6 +22,7 @@
- #include <linux/init.h>
- #include <linux/bitops.h>
- #include <linux/netdevice.h>
-+#include <linux/rtnetlink.h>
- #include <linux/etherdevice.h>
- #include <linux/ctype.h>
- #include <linux/ethtool.h>
-@@ -838,6 +839,8 @@ static void usbnet_terminate_urbs(struct usbnet *dev)
- 	/* maybe wait for deletions to finish. */
- 	wait_skb_queue_empty(&dev->rxq);
- 	wait_skb_queue_empty(&dev->txq);
-+	if (!skb_queue_empty_lockless(&dev->done))
-+		queue_work(system_bh_wq, &dev->bh_work);
- 	wait_skb_queue_empty(&dev->done);
- 	netif_dbg(dev, ifdown, dev->net,
- 		  "waited for %d urb completions\n", temp);
-@@ -874,7 +877,8 @@ int usbnet_stop(struct net_device *net)
- 				   info->description);
- 	}
+Notes:
+    Developed with Claude Code (claude-opus-5-5): found by the tool while
+    testing the S2MPU08 RTC alarm on the SM-T510; the vendor DT value was
+    read on the device. Tested on the SM-T510 with board patches that are
+    not upstream yet: with SPI 16 the PMIC interrupt (gpa2-0) and the fuel
+    gauge interrupt (gpa2-4) arrive; with SPI 130 they never do.
+
+ arch/arm64/boot/dts/exynos/exynos7885.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/exynos/exynos7885.dtsi b/arch/arm64/boot/dts/exynos/exynos7885.dtsi
+index 6b994b487107e..33075eb98c99e 100644
+--- a/arch/arm64/boot/dts/exynos/exynos7885.dtsi
++++ b/arch/arm64/boot/dts/exynos/exynos7885.dtsi
+@@ -273,7 +273,7 @@ wakeup-interrupt-controller {
+ 				compatible = "samsung,exynos7885-wakeup-eint",
+ 					     "samsung,exynos7-wakeup-eint";
+ 				interrupt-parent = <&gic>;
+-				interrupts = <GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;
++				interrupts = <GIC_SPI 16 IRQ_TYPE_LEVEL_HIGH>;
+ 			};
+ 		};
  
--	terminate_urbs = !(info->flags & FLAG_AVOID_UNLINK_URBS);
-+	terminate_urbs = !(info->flags & FLAG_AVOID_UNLINK_URBS) ||
-+			 usbnet_going_away(dev);
- 	if (terminate_urbs)
- 		usbnet_terminate_urbs(dev);
- 
-@@ -1720,9 +1724,20 @@ void usbnet_disconnect(struct usb_interface *intf)
- 		   dev->driver_info->description);
- 
- 	net = dev->net;
--	unregister_netdev(net);
- 
-+	rtnl_lock();
-+	netif_device_detach(net);
-+	if (!netif_running(net))
-+		usbnet_terminate_urbs(dev);
-+	unregister_netdevice(net);
-+	rtnl_unlock();
-+
-+	usb_kill_urb(dev->interrupt);
-+
-+	timer_delete_sync(&dev->delay);
-+	cancel_work_sync(&dev->bh_work);
- 	cancel_work_sync(&dev->kevent);
-+	cancel_work_sync(&dev->bh_work);
- 
- 	while ((urb = usb_get_from_anchor(&dev->deferred))) {
- 		dev_kfree_skb(urb->context);
-@@ -1730,10 +1745,14 @@ void usbnet_disconnect(struct usb_interface *intf)
- 		usb_free_urb(urb);
- 	}
- 
-+	usbnet_purge_paused_rxq(dev);
-+
- 	if (dev->driver_info->unbind)
- 		dev->driver_info->unbind(dev, intf);
- 
--	usb_kill_urb(dev->interrupt);
-+	cancel_work_sync(&dev->kevent);
-+	cancel_work_sync(&dev->bh_work);
-+
- 	usb_free_urb(dev->interrupt);
- 	kfree(dev->padding_pkt);
- 
-diff --git a/include/linux/usb/usbnet.h b/include/linux/usb/usbnet.h
-index bbf799ccf3..47fb29a9ba 100644
---- a/include/linux/usb/usbnet.h
-+++ b/include/linux/usb/usbnet.h
-@@ -117,7 +117,8 @@ struct driver_info {
- 
- #define FLAG_FRAMING_AX 0x0040		/* AX88772/178 packets */
- #define FLAG_WLAN	0x0080		/* use "wlan%d" names */
--#define FLAG_AVOID_UNLINK_URBS 0x0100	/* don't unlink urbs at usbnet_stop() */
-+/* don't unlink urbs on normal usbnet_stop(); still unlinked on disconnect */
-+#define FLAG_AVOID_UNLINK_URBS 0x0100
- #define FLAG_SEND_ZLP	0x0200		/* hw requires ZLPs are sent */
- #define FLAG_WWAN	0x0400		/* use "wwan%d" names */
- 
+
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
 -- 
-2.43.0
+2.56.1
 
