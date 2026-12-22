@@ -1,78 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797941221;
-	b=nEyjHSyiC1GaJRHILAl9GwIvuP7I+zOa4+/RGwYDeW71nf6i3JLAbdHLjpKf+1HsFrXt
-	 E0Z+3tEic59A8HwtbdZehH4+CUxUYHGfvUUAUzfogE35k2Y2VJ5IQ3fwnoYVESErP3KE3
-	 ezCGPsKAMRYi0Vj6QNwEo/LiGj2i7qdiOZrebQTYBQD0hEJuZnddjgLaxlyMC5nNrRh1j
-	 C1PDO3pTyonVU4/HYp0su6ooCsEbVXNmZqEgdbiRYbd9gNWZy/CVqZT9UcCY6aiVbpIS4
-	 Kv7vzNp71mMgZur0V07CtzBqPWESCWTK9RFXvfeaGonZ0OOMhcjXv2hiV8DVEgljnoA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797941221;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/nrODpxQaeIBpm/f26ULbm25j1unD7tyWjSxUObwCL8=;
-	b=joP+hn63e6EVqSds/pAU7RE5JfUIC/nMWnMDB8W2ruKmwX69pZjdJj+Pw2G/NwZZ0VPW
-	 +1fpI/B3VQhZjeJX4cLwe/DapmQzfUOE4N8UV83p39DLqETXpNaQdI6kcYhkuAcGN1cxK
-	 zbvPObc62EGV+TL9GbC2WIhLZrxcycnHsMhaZXFQFbH3st+V0ShIyRDU9IrvbkRbvTpa5
-	 o8+nZUqY1cP2RB1K9ftqvn25O9HlEU/QGrPMEJvRbd0eXf3DC8TetVgAHoPOfNJZEOIbT
-	 VFZEHDgNCFOeOroQzWa1hDDheK4tSdlpLM8CLQfAtIgbqcKLC6cBgJO1DPTEIKvsjJA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dW0Vzaut;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8552606A33E;
-	Tue, 22 Dec 2026 12:07:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dW0Vzaut
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797941221;
-	b=LW8LZcjoXAQR/4X20AGJ9l36LSsAVN/3ok64PrbFe/RkFfQrj2BCjPE126ZRkMdaUQVq
-	 qdGjUWuYoevgz1atE58+TNfjem2uqDxLScTNPkdwy+6+lW4RCAsu6ZI0dK79VHsYbTYAD
-	 wWxZF54U4iDCsvc/RTnGk0ZwwdmI2EZp7mFKYGzNPcAM5QJA/tf4ERzHjSeyUkSiEbCU2
-	 dBMpOAXfZINlMer2hgzLc/FTC6B1NI2ePkZ1e3JQiB+TEDV0q/6Y6LcrnSxUpL24Q7R0b
-	 sdDuSlC4P6+Ensp6D9i5Whh4ItQYefy8IuVygLYqjLHVCOxFo+Qd/WKPAELgmxS6wXg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797941221;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/nrODpxQaeIBpm/f26ULbm25j1unD7tyWjSxUObwCL8=;
-	b=BQ9nlEo0chJKDtXsU8/4RsI7Bxuxzx8pzIpowrAJd5y2/u/zuq6Bpm2qTplNCsh7MR/x
-	 S+fNjgHdn9LhFVF8TP5Ae79mRm4AFhBxvTxwINq1yxfQWKuB/eeT3a4Mxz1EI9oYuK6Jo
-	 v7eK4GuDh1OXWN2cxgxfZLx3ZsvZsn5EBWN5kZG8s4Ekxt5C69ts+04+dEb/fL3ZH05yD
-	 fYgtMAXABgk+58EFv2/MmntZcFSXzKsznv6pC1kN3y59T60GN8wpVmNGHRq9Tqb5uL8Ja
-	 jr3lmIxNtJOc3c+S+C9tCLY3KwwM4cBFI5S7mOGPus3mMk4PUmT91HT8yTvTTcp3jrw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797941352;
+	b=LLW9ZsjRHLXvxEEfURRvMWmGvM20DMmsihwJu9G2Bg/9DU49CAv04+rRrdfA34TqrT85
+	 RoW2I/wr+mUT7rNxK2nogm9ry9DZojwUixDkZ0w2iDN8AdzhT+031GhgIDr2YmNTJi0TQ
+	 aduOFD/E4CYxiCP+iqXxCUO4OpJXPWMyWXxILSdHJn7CtKb52VoXWyKjdmTKNimxHOOTS
+	 wS9WrDoJVr4NhdWc+pt3KnqMOpjGI+A7LLrDIBrCTbP9GHB8np907m5/HmX6fEqNp99YH
+	 RA45x9MJfTNYGEX5HVpSx7ehjC9JjnPhJyAx7ykfGJlSKCe8qXAF88rFDHWM8GsYncg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797941352;
+	h=DMARC-Filter:DKIM-Signature:To:Received:From:Date:Message-Id:
+	 Mime-Version:X-Mailer:Content-Transfer-Encoding:Subject:
+	 X-Lms-Return-Path:Cc:X-Original-From:Content-Type;
+	bh=rgnmXNh3jOPNANpWrYoZKdrAAivEZqHCMXAuHz2gfv0=;
+	b=1Zu5bspIcXp3FADDjw8nXzZc/eNvcYaoIk2rwQ7kT73nfE+7nmEPyAih4V2m92kq8URw
+	 Spsx5H7Rv2bYowxK0WSlvca5ygl8Hfp+J9xb6f0gbgPxHfC6wfU+H5tlNgMXWUHWe7MFG
+	 CNzVMYhgjB4pSJBkzuifdwziIYKEE+Qll4ZnQsGb/rQGDMKyrjl6KT1kTHP8uI7XUrs/g
+	 2fd2YntUMl6lCp/4BWuxkgaFKR4TVY4HutO7bwyAtbx4+3TZiSlb+wHZE7lkBr3vMYJV7
+	 ZQLekqQ0JhImFWmmCfISKjYVIj1/uAHq5vwInTLq9Z/3zQBsNWjcGUBExtYNwkRJ3wQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=picoheart.com;
+	spf=pass smtp.mailfrom=picoheart.com;
+	dkim=pass header.d=picoheart.com header.i=@picoheart.com header.a=rsa-sha256 header.s=feishu2604151535 header.b=jGahjO7h;
+	arc=none smtp.remote-ip=209.127.231.41
+Received: from va-2-41.ptr.blmpb.com (va-2-41.ptr.blmpb.com [209.127.231.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6D3FC1F000DA;
-	Tue, 22 Dec 2026 12:07:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797941221;
-	bh=/nrODpxQaeIBpm/f26ULbm25j1unD7tyWjSxUObwCL8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dW0VzautCaxaAvyIz4Be+B1JJ+UEnCq6nPkn+VNKfjHXTCTJScvxsAUp+6CYuP2Ne
-	 O9OGsb5pFqICZ9xW7ta9qvu2rl+QiixiWPBGCkLcysZ3xx5Jqt6l6V8LRTD/5m9bZF
-	 l4gP6pjwxHQBPTTC0a/JcD/nW/yZxo2sJ9Eucr81YyEbk6VMmaTp72dl21/VWpxL2F
-	 Uu5ioLjqM2auA6ihGnygq0A0GNiiGOuExyixqEqFZd8TRTzczAzceBAdt4CWFjqABH
-	 g38g7w4ZfwrWbyxrZyn/rQltf5KnM+96yRy8p/JVcBql1aErbEVxvsj8W8fV2NBaOG
-	 DAKglmb5GDWuw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EB5335676E;
-	Tue, 22 Dec 2026 12:06:59 +0000 (UTC)
-From: Anuj Tripathi via B4 Relay <devnull+anuj.tripathi.oss.qualcomm.com@kernel.org>
-Date: Tue, 22 Dec 2026 17:36:55 +0530
-Subject: [PATCH 1/2] arm64: dts: qcom: mahua: Fix GPUSS 2-4 thermal zones
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 441CC606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:09:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 441CC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=picoheart.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=picoheart.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=picoheart.com header.i=@picoheart.com header.a=rsa-sha256 header.s=feishu2604151535 header.b=jGahjO7h
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=feishu2604151535; d=picoheart.com; t=1797941345; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=rgnmXNh3jOPNANpWrYoZKdrAAivEZqHCMXAuHz2gfv0=;
+ b=jGahjO7hbAimTxarj+V64m00m70HreKklfqnGqgDV786pie0rGqVuMlTSl2hx8YjtyFM3g
+ ZoUZ4ZvmDtDKLB9nuOaK6IyP/jPf3pqV5824wrIdu4gmsFRS2HA1fW0YivfrtnyTo9nfI7
+ S0rNUGrOyS/1FBcV8yHr/qLCOH0TTixNQJrLUQrUl63a99QeO+HnnM/4myZFxPEB5vWKCu
+ ldHvwp07+JYKOf1agi56SjgTIB9Hnrw3rh95KlC53/yUlieNBMOMsDZEe5wq4hvuyaBOgp
+ +TBiMJ+fDWZDgj22JWIiYn7/wPicSuIBvuMcR6ewUDCTkKnRBiFkK4OPfhUOgA==
+To: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, 
+	"Jiri Slaby" <jirislaby@kernel.org>, 
+	"Andy Shevchenko" <andriy.shevchenko@linux.intel.com>, 
+	"John Ogness" <john.ogness@linutronix.de>, 
+	=?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	"Petr Mladek" <pmladek@suse.com>, 
+	"Crescent Hsieh" <crescentcy.hsieh@moxa.com>, 
+	"Hugo Villeneuve" <hvilleneuve@dimonoff.com>, 
+	<linux-kernel@vger.kernel.org>, <linux-serial@vger.kernel.org>
+Received: from localhost.localdomain ([58.250.122.114]) by smtp.feishu.cn with ESMTPS; Tue, 22 Dec 2026 20:09:03 +0800
+From: "yangyang.8776" <yangyang.8776@picoheart.com>
+Date: Tue, 22 Dec 2026 20:08:39 +0800
+Message-Id: <20261222120842.67051-1-yangyang.8776@picoheart.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,129 +64,56 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-mahua_kalambo_dt_changes-v1-1-021a4fa31b3b@oss.qualcomm.com>
-References: <20261222-mahua_kalambo_dt_changes-v1-0-021a4fa31b3b@oss.qualcomm.com>
-In-Reply-To: <20261222-mahua_kalambo_dt_changes-v1-0-021a4fa31b3b@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, anuj.tripathi@oss.qualcomm.com, 
- manaf.pallikunhi@oss.qualcomm.com, gaurav.kohli@oss.qualcomm.com
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797941218; l=2246;
- i=anuj.tripathi@oss.qualcomm.com; s=20261222; h=from:subject:message-id;
- bh=V3/1iwrCHq/vFnHT3hivBLqLaqwqc3dGgXLkeQJWArk=;
- b=333CTl4TUKB/gxS8BBoeIiF2Nj9h6RZR/nllkJGxt3PvR2m2vDVted39N8X4itic98OA5rbqT
- d19e73Aaz2FA/KYdVhs9xR8SSgXmTUsj/A2tPamVn9HCgyQB6uKe5SA
-X-Developer-Key: i=anuj.tripathi@oss.qualcomm.com; a=ed25519;
- pk=1JuZ92kX+aAIZW1F95wqhbVN5B1IIE+XmkGFlma26bw=
-X-Endpoint-Received: by B4 Relay for
- anuj.tripathi@oss.qualcomm.com/20261222 with auth_id=1961
-X-Original-From: Anuj Tripathi <anuj.tripathi@oss.qualcomm.com>
-Reply-To: anuj.tripathi@oss.qualcomm.com
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 Content-Transfer-Encoding: 7bit
+Subject: [PATCH] serial: 8250: Clear and disable FIFO before clearing interrupts to avoid PSLVERR on reading empty RX FIFO
+X-Lms-Return-Path: <lba+26b2a685f+986737+vger.kernel.org+yangyang.8776@picoheart.com>
+Cc: <yang.yicong@picoheart.com>, <geshijian@picoheart.com>, 
+	"yangyang.8776" <yangyang.8776@picoheart.com>
+X-Original-From: "yangyang.8776" <yangyang.8776@picoheart.com>
+Content-Type: text/plain; charset=UTF-8
 
-From: Anuj Tripathi <anuj.tripathi@oss.qualcomm.com>
+In serial8250_do_startup(), serial8250_initialize() writes LCR.
+For DW UART, when the UART is busy, LCR writes can be silently dropped.
+dw8250_check_lcr() retries the LCR write up to 1000 times until the UART
+becomes idle. This retry path calls dw8250_force_idle() ->
+serial8250_clear_and_reinit_fifos(), which programs FCR to 0x81 and
+enables the UART FIFO early.
 
-The gpuss-2/3/4 thermal zones are specific to Mahua and are not
-inherited from Glymur, so they were never wired up for GPU throttling.
+The second serial8250_clear_interrupts() call within
+serial8250_do_startup() then unconditionally reads RBR.
+On DW UART with PSLVERR_RESP_EN=1, reading RBR while RX FIFO is empty
+(LSR.DR = 0) triggers PSLVERR. This causes a RISC-V badaddr exception
+and kernel panic.
 
-Add GPU cooling bindings to these thermal zones, similar to the other
-GPU thermal zones.
+Fix it by calling serial8250_clear_fifos() before clearing interrupts,
+which disables the FIFO so empty RBR read will not trigger PSLVERR.
 
-Signed-off-by: Anuj Tripathi <anuj.tripathi@oss.qualcomm.com>
+Fixes: aa05931abcfb ("serial: 8250: extract serial8250_clear_interrupts()")
+Signed-off-by: yangyang.8776 <yangyang.8776@picoheart.com>
 ---
- arch/arm64/boot/dts/qcom/mahua.dtsi | 45 +++++++++++++++++++++++++++++--------
- 1 file changed, 36 insertions(+), 9 deletions(-)
+ drivers/tty/serial/8250/8250_port.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/mahua.dtsi b/arch/arm64/boot/dts/qcom/mahua.dtsi
-index e7141f8c9e0d..a3cbb7e3aa98 100644
---- a/arch/arm64/boot/dts/qcom/mahua.dtsi
-+++ b/arch/arm64/boot/dts/qcom/mahua.dtsi
-@@ -349,13 +349,22 @@ &thermal_video_0 {
+diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
+index 36b2b0a2c05c..df1097707adb 100644
+--- a/drivers/tty/serial/8250/8250_port.c
++++ b/drivers/tty/serial/8250/8250_port.c
+@@ -2382,10 +2382,14 @@ int serial8250_do_startup(struct uart_port *port)
+ 	serial8250_initialize(port);
  
- &thermal_zones {
- 	gpuss-2-thermal {
-+		polling-delay-passive = <100>;
-+
- 		thermal-sensors = <&tsens5 12>;
- 
-+		cooling-maps {
-+			map0 {
-+				trip = <&gpuss2_alert0>;
-+				cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-+			};
-+		};
-+
- 		trips {
--			trip-point0 {
--				temperature = <90000>;
-+			gpuss2_alert0: trip-point0 {
-+				temperature = <95000>;
- 				hysteresis = <5000>;
--				type = "hot";
-+				type = "passive";
- 			};
- 
- 			gpuss-2-critical {
-@@ -367,13 +376,22 @@ gpuss-2-critical {
- 	};
- 
- 	gpuss-3-thermal {
-+		polling-delay-passive = <100>;
-+
- 		thermal-sensors = <&tsens5 13>;
- 
-+		cooling-maps {
-+			map0 {
-+				trip = <&gpuss3_alert0>;
-+				cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-+			};
-+		};
-+
- 		trips {
--			trip-point0 {
--				temperature = <90000>;
-+			gpuss3_alert0: trip-point0 {
-+				temperature = <95000>;
- 				hysteresis = <5000>;
--				type = "hot";
-+				type = "passive";
- 			};
- 
- 			gpuss-3-critical {
-@@ -385,13 +403,22 @@ gpuss-3-critical {
- 	};
- 
- 	gpuss-4-thermal {
-+		polling-delay-passive = <100>;
-+
- 		thermal-sensors = <&tsens5 14>;
- 
-+		cooling-maps {
-+			map0 {
-+				trip = <&gpuss4_alert0>;
-+				cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-+			};
-+		};
-+
- 		trips {
--			trip-point0 {
--				temperature = <90000>;
-+			gpuss4_alert0: trip-point0 {
-+				temperature = <95000>;
- 				hysteresis = <5000>;
--				type = "hot";
-+				type = "passive";
- 			};
- 
- 			gpuss-4-critical {
-
+ 	/*
++	 * Clear and disable FIFO before clearing interrupt registers.
++	 * This guarantees subsequent UART_RX reads happen with FIFO disabled,
++	 * preventing invalid read side-effects such as PSLVERR.
+ 	 * Clear the interrupt registers again for luck, and clear the
+ 	 * saved flags to avoid getting false values from polling
+ 	 * routines or the previous session.
+ 	 */
++	serial8250_clear_fifos(up);
+ 	serial8250_clear_interrupts(port);
+ 	up->lsr_saved_flags = 0;
+ 	up->msr_saved_flags = 0;
 -- 
-2.43.0
-
-
+2.39.5 (Apple Git-154)
