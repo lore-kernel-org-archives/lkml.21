@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797923623;
-	b=2nfiKXQL2EuFYXOHh1vCk6B68nJ1g647X7n1DCVQWtbq1wd/tvcmTmM2i9wNtz+/SL71
-	 5MSa4ZDZB6S/03wqRjmLY4eMDylGIpoAv3XHmWZ1WEvmzmrYfxpEzyIqm6F3DAVYGU0NA
-	 jUMjN+NH6xbgHd0fg7RUx4mkgGgRb4mGWRsqv1Ngb5U0SZ8qwuSbYw/ViIk18UO/JH6B1
-	 19Q65nawPYsvUGRrgGW5zaNmCCJ65j/zf0RvcFnX7tItRTBI1ZKixlE/PBJSp5D1h4E30
-	 o0/l08O6pWmHrM/Z44EAKhRvVfV2UysBmnvv1Es5YFOlLVuR/bYoaBJY5kzCgIHXHdg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797923623;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1znwhWVWqbmDjNqQusarkDR3B35DK2rSOKdQIPh21Oo=;
-	b=vhZBZiPWQmwV2vCLLPn1BuUOdrAn2nAw4wafGRfY+SMb2G6bJmDp4QgZhHfcqLnYV+3z
-	 rww53I/u9+4iIKQl0bHX1MkMAZOOc1NSTb1Uh1hq9CwZNJW4u1CE48aD1Aw81suFrGgPA
-	 ywJZBOAQoCKNQRzjxDe1ANU/Rb96m25KNUmlvpqpHiCmjNwfGYOZ8Ho04RBjqGIce4YeY
-	 cbFwYsqWvEyh57XjsVzQfU4t7vFFmhIYVFO3RGsYoMXrvjcEtCi9mFS75YclrCGEafe6E
-	 dJ1stQgYU4YvFPztdhnIIjwW9CJ25reBPt0POzViTSk8LET5ZQ7aIF01fuAvSf7z4VQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=OhanFeW8;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797923912;
+	b=Z1/kJ29qdIOYuNoPKBOltLxkADfzCCFTQUBkvAdUpEtiLn1NM6C/X/jumXDIHro2opuU
+	 Q+kgl0ym2ePGVTg7A11NSNsz1EieJ2m3qOpRLubk1wnbt7/PCun8I508B6JqZWtAO8IoP
+	 QHKURb7Cj2UB/vixOKBzt3dSYYxb6Ewrm6MPMDNbeerQIKNrh2ZHKK3vQLUiMmD/MgjWn
+	 d0fh0jep+aHfJDkWF95vbbL68AaHS3tEoCGxJ5paRnyFtd5QCSAE7XIYSO+Uq9sD7A0if
+	 PpJ2l8EJV3Z7zPFEjVD0VY2dOqwUgAIivMuvX2/09VVYmXyGY7ETXyKlpp7fhumUlUw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797923912;
+	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Source:X-Source-Args:
+	 X-Source-Dir:X-SGantispam-id:X-AntiAbuse:AntiSpam-DLS:AntiSpam-DLSP:
+	 AntiSpam-DLSRS:AntiSpam-TS:CFBL-Address:CFBL-Feedback-ID;
+	bh=UVrffefQYEQ+E2i3PUm8cvRCMBXyzqCUEg2r4x+qJtA=;
+	b=QgWQhV5SkLcXZw65Rl01cAk0/foP+rxu9X1bmIL3wjRIlrcpL49iv2wEJNQp+nhk7hSW
+	 gtlLytgsbPGKLRfULHaHdG8tA/bHmVqnaqjUi5gLrtev2gsRR4UOUcv43shc3QsZI1XXt
+	 rMfTVDKBaLj9vHoNrqB7VJPxGIA8ea0yLhYmx+pQ2Nfc8RslkJZOLVYy+NIsbtG5GW1/s
+	 XlPUWoJMdJIISbUJ11CdBgi9W1SlHPraWQxnOYrqRIt5sWfO8NKb+DVxkA3lHyjhfMchO
+	 YEOd0eRThzm3nrv7rZzdRD60Y5PFs4VmAfqcA91K+O5CoRY55AezDWcG/FDE/gxz58A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=valla.it;
+	spf=pass smtp.mailfrom=valla.it;
+	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=Rx7gP9O1;
+	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=pnDA7RaH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.12
+Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A1F1606A337
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:13:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A1F1606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CBB8606A31A;
+	Tue, 22 Dec 2026 07:18:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CBB8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valla.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valla.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=OhanFeW8
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so3832125e9.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:13:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797923621; x=1798528421; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1znwhWVWqbmDjNqQusarkDR3B35DK2rSOKdQIPh21Oo=;
-        b=OhanFeW8vQ8Hvnc7QGVnmeg5c1G/JQVvJumKVkvr9L9eBoiqXFNY4fjkhsi3JPT2E0
-         niWOcFJKJKsyPk1RtJNKg5mEGE7PTa9Qz1ls/+Hv7sxbdPBMenhvlFWhAH82ayKF9KnJ
-         iETBnMyk25mt1H3aRFLMVn6FYOl6K1+fAv5wy4UnuXymoOIaKgGou1dnT97ux8aR3JQP
-         Q4wQ2N4dqF/0sJ8AwoFn7uxYbn5auYU0FNfwlyefv/B75RKNETeUPYKuJMguDUTFAhC6
-         n508B3vDOVwwjPL7AknVD6hGEkVLHlGWch8jDYZMUNy3FqzPcZgk0ff0Olssqr6gGVA9
-         Gjag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797923621; x=1798528421;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1znwhWVWqbmDjNqQusarkDR3B35DK2rSOKdQIPh21Oo=;
-        b=nZji9bWTwGOMxaF8Zkq4fa/stE0RKFobjJmUKocc6fnNbLNHRg+W8+37YCiB+u2i/w
-         w6c9KfXDUbK+HY90bajULRkBg68S3m8NYE0yqTfH8KC1xK7csk9cqugVlqUY6MfyMP6d
-         iqW+n+6TuJ8jGuqZAMgl6F81zEMC58F60rxQ3W3UFo8RuDWR6uYjg4EbbWoFhsy3dj6m
-         f1+0RVBOTnl0ESVr6a1vUCEJ1uTue8GnU8pAddVRA8JUkxaOFjOENLX6hC7yxu4UH7Ca
-         tAUSyxwrNDye4Uzmm9YFY69SWsGFuHrPbxmfppTe4FLvjmTs8LGAq0EDGc5QMR/2AUGv
-         4oHA==
-X-Forwarded-Encrypted: i=1; AL+hErGk0i+f0hKLVTNfnH2U/DqZjyp6NNnVou61/H3e6EpPSNy6l8KTbdylhGqtc87tyet3dmwsqHjG8jLCDH8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDj+dlrdlwrdoTip89a/OxODNMFvxLd7QmTOhwnQ3w49yBDwY6
-	qBn8sn9vQ5auRuWIjenkP5KzsZlZLlWoJcnEvjISuup6HrDnSNQ+uMcW47E0CUnzOvs=
-X-Gm-Gg: AZFdTZfzbDX/szK7+aLErNdKJhMkeQdC30pmqG3+Majn1GzdTtpR6qVTMDkgRb6CjJ9
-	dAYXOzed27P4n7JoO1hf6BnMfWRd8nNbaisItuoee+B1TBvSQQBtsds53ubOLj3bcyeJ0n5P6Xr
-	3J+AoYWYOFZdNWhHwfapWW5GnRRLgARIky6894O87malGX/DwBlf3XjlICoTqLN8gE/d9Eo+7vD
-	gsSj2qhiKzvAl/weOeYriuNvCHXGlQqrcIXKNxlZM1GMS9+ejfP1G/o7m7LGzaLgWvWDX32VSlW
-	w8OEfs6SVEYR7sp1C4FdCIqPDPzqG24ibAAiuNQ+DQHKlK6eV8omFITaa9e84wLE9HKAnK4KER9
-	qGVnL/i49UkWckduBsIuktNGD/+AccCWfos7yUOv+jbgXZ+JtEPN8v7KBZ6r4sLRBIE1UNN/s5T
-	kT5q+qakpPOzSj+G8B4bF0mEsmnVD/os91rWTiTXgLAA6EwMqDzof6P+VPfOa+Hh/XM+LAnVwnh
-	W3p/u6dk57lDVvF0GdM7S3PaO0ZAICcrn8lxDCDncA+9pIKtO/4uf0F4Kz/ehEoOnZQ6XSyt/sf
-	J4PGxcqps7r7L5S/s038pdCNTZl0/s8E/+KMs9q2Y/MVxp+hprlBikW/j7IwsQbDG/gnm3NWyOl
-	u/viJHcBwMKZOdluMzagxS/+Umvrh1gbACH8gO/7V5CJl+PKDcXIsBe55WMAAvlfWkw3fBIWenK
-	kkt3dXRSk=
-X-Received: by 2002:a05:600c:83c4:b0:4bd:cf7e:566e with SMTP id 5b1f17b1804b1-4bdcf8c03e3mr18119705e9.15.1797923621009;
-        Mon, 21 Dec 2026 23:13:41 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba3ab9bf0sm3198762a91.2.2026.12.21.23.13.35
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 23:13:40 -0800 (PST)
-Message-ID: <92cc6929-1603-4935-8776-2a241a1a4ef1@clyso.com>
-Date: Tue, 22 Dec 2026 08:13:33 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=Rx7gP9O1;
+	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=pnDA7RaH
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1797923911;
+	 b=KH7/wusPxNTv3xQ17fAuTQwApQO7UIPNYlmegdGooPKFIY7cAXPAJAWQHq9+m3iagwifKJLeMJ
+	  XcoU1Y1qwRQMihzogZog9ipQFpn3j2pymPSl0gAUh1ISlgMHsBjewx50B4HRY5VThP+0IH+gAv
+	  zSZrpuROgVUMQUTv4IE8c4UihPWPwHRaIz/wRXYeTJoSkiQF16iSklxf3QlqEV9v6+l8yYvypg
+	  22OfLdOsAEX2VwlpGxHs233wG1PHB9+Cc3xqVS+xE3RMNU3zPah6+t2mdvtFveL3tpnaZBXv3L
+	  VCINAFSIN1bL6GzoPQaqLTaX3NOKlkWNWt18BXHQF1jfvQ==;
+ARC-Authentication-Results: i=1; outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.214.173.214;
+	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
+	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
+	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
+	arc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1797923911;
+	bh=KqgmTRFoZ/s5Us/QfWzXkpGRhdsje+IiwfDUodTq+mE=;
+	h=Message-ID:Date:References:In-Reply-To:Cc:To:From:Subject:
+	  Content-Transfer-Encoding:Content-Type:MIME-Version:DKIM-Signature:
+	  DKIM-Signature;
+	b=vBK/G1fp7YzxwSznumUJdDGxvtKZD/fltTFWWxYWieQ2DaWA44J842MFsIFQUbAEZ5a78bb77v
+	  zkPsfDtOXRrwKFP7zfg31WzewWNRV+asq5eltFXgx8Nz3FXmLEXPSw1N68YG4n81yk8BkjbwqY
+	  q+/Whuf7eKM13wngSpsZnG2O754Ti5S4bYAxD5g6HO9rGL/rzRkiw+y5gHP2EDzV2fb2WK1YvZ
+	  7KQ9jpNGTqcM/P11PRSMBsxGaA8aw9WTNRPJok40n5q9ovqYFRoKaA3CXplfDPszGSNOVTtlGw
+	  9w7zMPJUYh/zH9Q2ZElj5vI+IIzHCqCOFder7C3/bl2B9w==;
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
+	:Message-Id:Date:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:List-Unsubscribe;
+	bh=UVrffefQYEQ+E2i3PUm8cvRCMBXyzqCUEg2r4x+qJtA=; b=Rx7gP9O18jfvo5uSRJYbNeHTJ3
+	YcBafypm9CXhDn8Mcabsd5K6BfIOL76lTiWXhSJusYWVneWK5SH6l46WgSvQB1uIwb+faLwC4Pz/n
+	SoOrZH1xaBluFEbIJbdpK/OHhFaH5pxjyXK23PhLKtwU+dwbTPH4gImLX/i1WEM+82wU=;
+Received: from 214.173.214.35.bc.googleusercontent.com ([35.214.173.214] helo=esm19.siteground.biz)
+	by instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <francesco@valla.it>)
+	id 1xfu8d-00000005AK7-320t;
+	Tue, 22 Dec 2026 07:18:24 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=valla.it;
+	s=default; h=Date:Cc:To:From:Subject:list-help:list-unsubscribe:
+	list-subscribe:list-post:list-owner:list-archive;
+	bh=UVrffefQYEQ+E2i3PUm8cvRCMBXyzqCUEg2r4x+qJtA=; b=pnDA7RaHnd7/6XFbZP+fssTy4e
+	PCHyTyMZq7vJvV8RUVrDKqSFoaNgclUaz7994m7HQNuLIU//02ZM+TnZtth3LvW3o4d7c5BDh9mDN
+	OYS4KUmY79L3CPxeSSV3UyiwIIsbVYy3LKHQDg6A1k9lpeXDAnCCNTQ3SbyHtDzdp6s4=;
+Received: from [87.19.38.227] (port=64428 helo=[192.168.178.175])
+	by esm19.siteground.biz with essmtpa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <francesco@valla.it>)
+	id 1xfu8Y-00000000I8D-2XE9;
+	Tue, 22 Dec 2026 07:18:18 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,36 +94,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/30] libceph: EC direct reads, pool migration and EC
- pools over zones
-To: aainscow@uk.ibm.com, Ilya Dryomov <idryomov@gmail.com>,
- Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- Alejandro Pacheco <ale@alepacheco.dev>,
- Daolong Zhang <dlzhangak@isoftstone.com>, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org
-References: <20261221-libceph-ec-direct-reads-pool-migration-v2-0-4de0cb4bf3e1@uk.ibm.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261221-libceph-ec-direct-reads-pool-migration-v2-0-4de0cb4bf3e1@uk.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] rpmsg: virtio: Reset device before deleting virtqueues
+ on probe failure
+From: Francesco Valla <francesco@valla.it>
+To: Yuho Choi <oss.patchbox@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>, 
+ linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261211220733.705932-2-oss.patchbox@gmail.com>
+References: <20261211220733.705932-2-oss.patchbox@gmail.com>
+Date: Tue, 22 Dec 2026 08:18:10 +0100
+Message-Id: <179792389051.949893.8577012623314126402.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=569; i=francesco@valla.it;
+ h=from:subject:message-id; bh=KqgmTRFoZ/s5Us/QfWzXkpGRhdsje+IiwfDUodTq+mE=;
+ b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNlaKqZsRW73RBLC3VJvhG/6Y2G77pfWOd8DrYvCmfsqB
+ JMyftZ1lLIwiHExyIopsoSsu3Fvz1zzb2kbGB/BzGFlAhnCwMUpABNZbc/wV2C/xcZJzasPnE97
+ GsbDuFK6sfPZxFceRQ+3y3deuhga85KRYdNRzSX867nMlPd/32cSWJdi94tJS/2dmMlcl5rc/W2
+ 8/AA=
+X-Developer-Key: i=francesco@valla.it; a=openpgp;
+ fpr=CC70CBC9AA13257C6CCED8669601767CA07CA0EA
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - esm19.siteground.biz
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - valla.it
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-SGantispam-id: 1aea90328d70a564f1e98f14aef1df8a
+X-AntiAbuse: ID - 1aea90328d70a564f1e98f14aef1df8a
+AntiSpam-DLS: false
+AntiSpam-DLSP: 
+AntiSpam-DLSRS: 
+AntiSpam-TS: 1.0
+CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
+CFBL-Feedback-ID: 1xfu8d-00000005AK7-320t-feedback@antispam.mailspamprotection.com
+Authentication-Results: outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com;
+	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
+	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
+	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
+	arc=none
 
-Hi Alex,
+On Fri, 11 Dec 2026 22:07:20 +0000, Yuho Choi <oss.patchbox@gmail.com> wrote:
+> When rpmsg_probe() fails after finding the virtqueues, it deletes them
+> without resetting the device, and the virtio core does not reset it
+> after a failed probe either. On virtio-pci modern the queues then stay
+> enabled, so every later probe of the device fails in setup_vq() with
+> -ENOENT. Reset the device before deleting the virtqueues, as
+> rpmsg_remove() does.
+> 
+> [...]
 
-Thanks for v2.  I tested this series on top of the ceph-client testing
-branch, against a cluster built from ceph main.  12/30 has a problem: a
-watch doesn't follow a pool migration any more.  I replied there with
-the details and a fix.
+Reviewed-by: Francesco Valla <francesco@valla.it>
 
-The other patches look good to me.  For all of them except 12/30,
-please add:
-
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
-
-
-Thanks,
-Xiubo
+-- 
+Francesco Valla <francesco@valla.it>
