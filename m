@@ -1,49 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797953558;
-	b=Plp5cRLp0vSrKpszee/IjZXqGosxd+aaZuXAVtSTQ0v/FlrVRhU3qnwnfJW8nVfxveab
-	 Op0I2EgUXoJawwMyzzEEnFgkRiNlA26ZIVHxVNBHYaGf9wX9z+3lU/0oM5/z9rgiVO153
-	 hohrOTchIl+WtzDNx1K43/Q7nKngAFGRpszG8FBkZePbakKNJ9D8GmCDYqvwUoSYQ7k+Y
-	 no6TObGzOvB/kzJbYvJJwnguZPhQ72R96IM6G82yEscaSsuwOlAWgckDgm9+5H+ySQ/hJ
-	 TD/E5MvYGjeF6FyzWtqEGeTVLlew3/7uXmkH5FmKB2lmqn42VQQj/+45T+Q9t8t5ytQ==
+	t=1797953769;
+	b=EbebZm8Uxe/XDRgsQztNmOW55rE0G0fbaR8qffb5chcHSwwhxp+3R04TycL51Kz+rB4/
+	 vfbsd5i1qKa1AEAi2HMSiji7XZJiYVN0zWXDSFD8USxCHdZW2rZNOP3o/vzfYJfLxKjn8
+	 OFGH1FMusYKdjbAgyMK9Cme1KDW7Iqo7Ou4uTRcffszfT+IcLVgruTEQGpUVCvbWWNjhI
+	 AEWyYyK0S4lO82LgFBCjBAcm2VRnVpnJvJ7Cl3mRIxpFWQBNbO7iIrmEwPijBUpKD2nLO
+	 b5Wgp+qWN1AGhLKwP4MdwWThVd0bUJxSv+aHAMjraYibvEAxhO29g0uWwY/q10g9rWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797953558;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=f8ScppRaL/MOJ5O8PCyO2PXzPk/b/fil/FhpJS081/0=;
-	b=jUC4mbeyFcuma9jrPcVWV/QhxQtXCNcqgMC0xckKRo/4ORZ4IBx84XhrZ3jW8kb1g3Rx
-	 3qlLA1Uu1DJF0yskv+6XOk8Y/fGYy7WQsmDTljvjfo2Ij6z6nuJwDqOGfxLvEhyIt18he
-	 VFDcU3d9rfiAqjVuv3filWnKl8gHv/+voFc4eIwrwSL4coSbAznkcOn5yuEuhd4CQLlhS
-	 sqdjaTUxRLKX3bv8Tx4aICd5QjVrjI1lDWS+AEiqJ/oLDBdON2h4EfF13DsOmgRMlqZx0
-	 /+b3QsDMKqGVs35LBiD6pPzAP2LtrGENZIdT2HXOTqYnJPQvStCLl0LO0VUhSMCjoUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797953769;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Q6jOIz5TOi2zK6KGlo4H4khyrhYnu9aEIxDSJnTgV+A=;
+	b=AP44jws/XwicKDYRtCMnIwLrdzGNQ4gfN44xemzB0LSaMork1YWF+0CxVAshp6AwwtH9
+	 +7drwCRrS7yIse26VAffIf6GYlHgEAJpt+lD6/izO5jbZg1w06v81VlcbhGoy6WqJpCEn
+	 bhDpjRGp/1CwZqTQaSj741wSaU7i20uWhwnPRwBPZTCW0zYMfOdbTcxtlToRUGaBIE7W4
+	 t+BAAdqzmfqIytBiy/uoFZSLEMO7DzX8zmTXzGotiV9BSLFmXZ/YyuXK3QgpmCEeab54x
+	 TubjjqCZl2RC4jA2DI5wDJZdhFIF1V4KMSxhRQGoaNd9QQz1yGnmMCvO1t4SHbOzXAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=ZVq3jOGy;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0D780606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:32:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D780606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=rowland.harvard.edu;
+	spf=fail smtp.mailfrom=g.harvard.edu;
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b="VLHD4Fy/";
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76982606A334
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:36:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76982606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=ZVq3jOGy
-Received: from [192.168.1.10] (unknown [52.172.102.187])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 372ED20B7169;
-	Tue, 22 Dec 2026 07:32:35 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 372ED20B7169
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797953556;
-	bh=f8ScppRaL/MOJ5O8PCyO2PXzPk/b/fil/FhpJS081/0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=ZVq3jOGyz/e8ODGMFSYE+y3ZTw0Xo53mvFxyA/jGqKrlJ09uPkHO6+flTcLKSA+Tv
-	 3nDxZYzVCioW4fLl7Ad0+9IXH5g8jejOaV//V7ZgUc3mU6ywHngedyX4TMpjHljv+b
-	 /oKdfVTd4/IRhmTlzOFD2SwzOg9Pn4iZYAzLdLgI=
-Message-ID: <1c6620e0-f7c4-4dea-9532-79c44e6a29a7@linux.microsoft.com>
-Date: Tue, 22 Dec 2026 21:02:33 +0530
+	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=VLHD4Fy/
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94c9138f7edso94413785a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:36:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rowland.harvard.edu; s=google; t=1797953768; x=1798558568; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Q6jOIz5TOi2zK6KGlo4H4khyrhYnu9aEIxDSJnTgV+A=;
+        b=VLHD4Fy/20tU4ZagWzUYbR197cCzLRwhWns2hcQ6GJgZsHgD3MVxEm7d/6VhcNYwTk
+         gvApURaJeqRAuWoH32qG32wit8bzqpT/Rk12MdeK3xsWi+SFuwAAJAvrn2O4RfCI0+ib
+         nP6XO7YM8m0FEAglw41/yAfjs17Fz6bf7HFkcTN3NbjasMtf5gb4IEOxNXWy/HqhnPmp
+         6wNYW0cBg5hk0CHHPotf9bGaCJ8Fhme9sdDZpc6BEIQA2n77CAfRQZo75RsSTiN5qTJ7
+         H1323ydafoEPLdjNYxAEaYT+X2Ij6SAzfhPShHwGZuUM2m+UkhV0ua8oo2wLLMU799/F
+         l28g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797953768; x=1798558568;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Q6jOIz5TOi2zK6KGlo4H4khyrhYnu9aEIxDSJnTgV+A=;
+        b=g1OtuSVJSW1dDVdYttpiJdYfGnbTPronFWUkplEf9OgcJ/BVwJuUp00BZcdJmAMOQS
+         Fv6xmgg2xKh+NnBgKjoINexJVEGcV8ApCDnPhZYYM4S3HuC2UTPQSSQzAaDIYh5KfpC3
+         pLHbnfAi2gNCehFqDAakZTBtcjpOUjBXZnwPFlHWB4p0RSimWgLjETLSGEIAp258tLfP
+         LPN14iuc1reUOjkIfJ5oSRKnL37jdWF+seZhv0ImSXAO7mFhSNkeASgRAJoFGDSPXxE7
+         8wfz7syGB56nOAe9sM4TZga62N3/7imSnXSdeYIU1SjVev8EJ7A8b1f+4OJe5S2BzAlj
+         lvCA==
+X-Forwarded-Encrypted: i=1; AL+hErF+mVeNlKSWPS5Vg6R9jfSw/+hDLBlTfN1YEmA3U0lsSIwUxrofGutdzBDBQA1vlsZ5ko6zgeVh165QjMA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGW2w3aDf4imCUj5s4OgLJV0rt1utM/W5ewuCCffl7PyQ/SkEV3
+	29sCSwAOBW7mvhH1L+B6mHHNL/0bPFtpSBrFAm1OC30+9H1eyBYoANJ2KVTZGv4/3w==
+X-Gm-Gg: AZFdTZeyGmtXDd/l0reVX6p/hskVW30XKV53NU8GFO4BXV9zuL3sKR+45uP7IRzx7nq
+	g6m3ClnLPmZaSY6dgKhNhh730VyF2SWTCWoW+JWFodW7xOrW4JNYVcKtcTiqO09jqm5Y4jXEX1U
+	aijr0Sl+de8lil398Ko8qjcQo25wOpu3EBTCN46z+5UDPEqtw20YXYrOHQPHJLaQ9dQVzxJgDRj
+	V/QnTc97vHB2hMJ1Ck3QuWnfaLe4lJS0TkOJqXV1Vwz8wwCVxy14hVkq8PSwqPGheIK3zUQ3jqC
+	ppCG6r7DFdDBrCEg0qkwc/1mHuYK7kXwg9th4G9C/Ibq8R5w6UncYu1r+Zhdnrn440UJ1LDW/F6
+	4tqd0IycEQrycRl7GJ6nbDrbXmDQHTfQyqpRNIMwYATiq5KjHzH+RVTO6NHxkHLYqa5Mot9y3vl
+	LOFtWziiDJZ0KsTN+IjRc/1jSga0OSbOTj9EJ83hZ/0NMo8qzw1DiC0wujFAmM6OeWhBhFgTKP+
+	Y9Na5EfX3sK9XiXwSMLBbFnXKZgNA1sncF+Gv6mE3hU+1mBb/Vm24L3z3d8vw4+IIwKQbHbI9YU
+	dD7dryRl8HojbxznwBDM8vv+DPatI4AeE2dyU5ziGqVPQRKu/oo=
+X-Received: by 2002:a05:620a:410c:b0:947:9410:f076 with SMTP id af79cd13be357-9562be1223cmr436522885a.55.1797953768270;
+        Tue, 22 Dec 2026 07:36:08 -0800 (PST)
+Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-9529c19192dsm732919885a.33.2026.12.22.07.36.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 07:36:07 -0800 (PST)
+Date: Tue, 22 Dec 2026 10:36:05 -0500
+From: Alan Stern <stern@rowland.harvard.edu>
+To: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Neill Kapron <nkapron@google.com>, linux-usb@vger.kernel.org,
+	Andrzej Pietrasiewicz <andrzej.p@samsung.com>,
+	Christian Brauner <brauner@kernel.org>,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzkaller-bugs@googlegroups.com,
+	syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com,
+	syzbot@lists.linux.dev
+Subject: Re: [PATCH v2] usb: gadget: f_mass_storage: use kern_path() and
+ file_open_root()
+Message-ID: <b2f6dc55-7c79-4d46-8c1a-e94c41cca331@rowland.harvard.edu>
+References: <20261221145516.1166281-2-krystianmkaniewski@gmail.com>
+ <b7c77bd2-766c-4535-976b-08fa08af6c1c@rowland.harvard.edu>
+ <33ec8288-729a-4251-aac1-b55d6ebe2b52@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,187 +105,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] scripts/coccinelle: add check for cpuhp state name
- suffixes
-To: Julia Lawall <julia.lawall@inria.fr>
-Cc: linux-kernel@vger.kernel.org, cocci@inria.fr, nicolas.palix@imag.fr,
- srivatsa@csail.mit.edu, tglx@kernel.org, peterz@infradead.org
-References: <20261215071648.2139421-1-ptsm@linux.microsoft.com>
- <b57bd4ae-79c9-a468-9d73-7ce4bf4f1228@inria.fr>
- <c2e76410-8fc2-494c-9fff-655dbcc6a920@linux.microsoft.com>
- <81b6ae38-72bb-dcfa-8577-9dec133550a5@inria.fr>
-Content-Language: en-US
-From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <81b6ae38-72bb-dcfa-8577-9dec133550a5@inria.fr>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <33ec8288-729a-4251-aac1-b55d6ebe2b52@gmail.com>
 
-
-
-On 22-12-2026 19:35, Julia Lawall wrote:
+On Tue, Dec 22, 2026 at 01:47:07PM +0100, Krystian Kaniewski wrote:
+> On 12/21/26 17:26, Alan Stern wrote:
+> > Why doesn't the new code also require the sb_writers lock, given that 
+> > it's doing basically the same thing as the old code?
+> The extra sb_writers lock comes from looking up the last component of
+> the path, not from opening the file itself. When filp_open() opens a
+> file with O_RDWR and the last component is not cached, the slow lookup
+> calls mnt_want_write(). This is the recursive lock in the report.
 > 
-> 
-> On Tue, 22 Dec 2026, Prasanna Kumar T S M wrote:
-> 
->>
->>
->> On 15-12-2026 12:54, Julia Lawall wrote:
->>>
->>>
->>> On Mon, 14 Dec 2026, Prasanna Kumar T S M wrote:
->>>
->>>> CPU hotplug state names passed to cpuhp_setup_state*() are exposed via
->>>> /sys/devices/system/cpu/hotplug/states. Several callers pass phase
->>>> suffixes that do not match the cpuhp_state phase they register under.
->>>>
->>>> Add a Coccinelle report-mode script to flag mismatches between the
->>>> registered enum cpuhp_state and the state name suffix.
->>>>
->>>> There are several cpuhp_setup_state*() callers intentionally use
->>>> descriptive names (such as scs:scs_cache or x86/splitlock) without a
->>>> :<phase> suffix. Flagging every name that lacks a phase suffix produces
->>>> false-positive noise in make coccicheck. So restrict the check to names
->>>> that end with a known phase suffix that conflicts with the registered
->>>> cpuhp_state.
->>>>
->>>> Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
->>>> ---
->>>> Changes in v2:
->>>> 1. Expanded the function names instead of using regexp. With this
->>>> change, the script completes in ~14 seconds while v1 took ~13 minutes in
->>>> my setup.
->>>> 2. Suffix ":offline" is also accepted when teardown callback is
->>>> available and startup is not available.
->>>>
->>>>    scripts/coccinelle/api/cpuhp_state_name.cocci | 78 +++++++++++++++++++
->>>>    1 file changed, 78 insertions(+)
->>>>    create mode 100644 scripts/coccinelle/api/cpuhp_state_name.cocci
->>>>
->>>> diff --git a/scripts/coccinelle/api/cpuhp_state_name.cocci
->>>> b/scripts/coccinelle/api/cpuhp_state_name.cocci
->>>> new file mode 100644
->>>> index 000000000000..82d6d4c614d7
->>>> --- /dev/null
->>>> +++ b/scripts/coccinelle/api/cpuhp_state_name.cocci
->>>> @@ -0,0 +1,78 @@
->>>> +// SPDX-License-Identifier: GPL-2.0-only
->>>> +/// Check that CPU hotplug state names match their cpuhp_state phase.
->>>> +//
->>>> +// Confidence: Medium
->>>> +// Options: --no-includes
->>>> +
->>>> +virtual report
->>>> +
->>>> +@r@
->>>> +expression state, label, invoke, startup, teardown, multi;
->>>> +position p;
->>>> +@@
->>>> +(
->>>> +  cpuhp_setup_state@p(state, label, startup, teardown)
->>>> +|
->>>> +  cpuhp_setup_state_cpuslocked@p(state, label, startup, teardown)
->>>> +|
->>>> +  cpuhp_setup_state_nocalls@p(state, label, startup, teardown)
->>>> +|
->>>> +  cpuhp_setup_state_nocalls_cpuslocked@p(state, label, startup, teardown)
->>>> +|
->>>> +  cpuhp_setup_state_multi@p(state, label, startup, teardown)
->>>> +|
->>>> +  __cpuhp_setup_state@p(state, label, invoke, startup, teardown, multi)
->>>> +|
->>>> +  __cpuhp_setup_state_cpuslocked@p(state, label, invoke, startup,
->>>> teardown, multi)
->>>> +)
->>>> +
->>>> +@script:python depends on report@
->>>> +state << r.state;
->>>> +label << r.label;
->>>> +startup << r.startup;
->>>> +teardown << r.teardown;
->>>> +p << r.p;
->>>> +@@
->>>> +PHASE_SUFFIXES = (
->>>> +    ":prepare",
->>>> +    ":dead",
->>>> +    ":starting",
->>>> +    ":dying",
->>>> +    ":online",
->>>> +    ":offline",
->>>> +    ":predown",
->>>> +)
->>>> +
->>>> +s = state.strip()
->>>> +n = label.strip()
->>>> +if n.startswith('"') and n.endswith('"'):
->>>> +    n = n[1:-1]
->>>> +    expected = None
->>>> +    if s.endswith(("_PREPARE", "_PREP")):
->>>> +        expected = (":prepare",)
->>>> +    elif s == "CPUHP_BP_PREPARE_DYN":
->>>> +        su = startup.strip()
->>>> +        td = teardown.strip()
->>>> +        if su == "NULL" and td != "NULL":
->>>> +            expected = (":dead",)
->>>> +        elif su != "NULL":
->>>> +            expected = (":prepare",)
->>>> +        else:
->>>> +            expected = (":prepare", ":dead")
->>>> +    elif s.endswith("_DEAD"):
->>>> +        expected = (":dead",)
->>>> +    elif s.endswith("_STARTING"):
->>>> +        expected = (":starting",)
->>>> +    elif s.endswith("_DYING"):
->>>> +        expected = (":dying",)
->>>> +    elif s.endswith("_ONLINE") or s == "CPUHP_AP_ONLINE_DYN":
->>>> +        su = startup.strip()
->>>> +        td = teardown.strip()
->>>> +        if su == "NULL" and td != "NULL":
->>>> +            expected = (":offline", ":online")
->>>> +        else:
->>>> +            expected = (":online",)
->>>> +
->>>> +    if expected and n.endswith(PHASE_SUFFIXES) and not
->>>> n.endswith(expected):
->>>> +        coccilib.report.print_report(p[0],
->>>> +            f"WARNING: cpuhp state {s} uses name \"{n}\" (expected suffix
->>>> {expected})")
->>>
->>> Hello,
->>>
->>> What is all of the python code doing?  In particular, I wonder why you
->>> need to use python to check for NULL.  And can't you use regexps in the
->>> matching rule to take care of the various endswiths, etc?
->>
->> Thanks for taking the time to look into this, much appreciated.
->>
->> Python is not required for NULL check, it is used for
->> coccilib.report.print_report in report mode. But Python is not strictly
->> required.
->>
->> I used regexps in v1, as Nicolas pointed out it was very slow. Moving away
->> from regexps led to 60x reduction in time required for running this script.
->>
->> Is Python usage not preferred for this? If so, I can redo this. I would like
->> to understand whether this cocci check is useful.
-> 
-> It's not really in the spirit of Coccinelle to match code as strings using
-> python.  But you have a lot of relationships between different things and
-> special cases.  I think that doing anything different than what you have
-> done would lead to a lot of rules and a lot of redundant endswith calls.
-> I think that overall, what you have is probably the best one can do.
+> kern_path() resolves the path without taking that write lock. Then
+> file_open_root(&path, "", ...) opens the path returned by kern_path().
+> The empty name means there is no last component to look up, so the
+> mnt_want_write() call is skipped.
 
-Thanks.
+I have to wonder why the lookups in filp_open() and kern_path() behave 
+so differently, even though they do pretty much the same thing.  This 
+seems like something that should be fixed in the VFS subsystem (although 
+I don't know anything about how it works so my feeling doesn't count for 
+much).
 
-> thanks,
-> julia
+> The same empty-name file_open_root() pattern is already used by the
+> open_by_handle_at() code in fs/fhandle.c and by namespacefs in
+> fs/nsfs.c.
 > 
->>
->>> Maybe you could provide some examples that illustrate what you are trying
->>> to match and what are the tricky cases?
->>>
->>> thanks,
->>> julia
->>
->>
+> The permission checks and the actual file open still happen. Only the
+> lookup step that caused the recursive sb_writers lock is avoided.
 
+Okay, that's fine.  Please resubmit the patch, including this 
+explanation of how it works in the patch description.  Also, add a very 
+brief comment in the code, explaining why the two-step lookup and open 
+is needed (i.e., to avoid locking problems if the file being opened is 
+in the same configfs filesystem as the parameter file).
+
+Alan Stern
