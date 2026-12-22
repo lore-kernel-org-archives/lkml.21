@@ -1,45 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797974841;
-	b=FFgPZS7wsdEENf8XT1YIaotOpwxFq+CmluG83rehqw87IVBGjh8XHuz8Pq3vmKDB+yDR
-	 dokJIrSHCrKhJW7GvQgxZsIjQ2Pit2QadhbHiJ1Z85e6neaVq+SG52IRsdxlP/3NIj+id
-	 8LkPgBd9uYeOznaxa3EZJlGt13Plz/fDSsXl9kOrdwOLpmNKo9sdusInjelhRhp3jnEXX
-	 ah4yFY/dKuU9kc6UFz1cwN05Mx97uxktlKYsWRQst7XD6UunwMtBKc+RgFxHAFgifiup+
-	 tDk6D9euzC+swHTrSp4BDDqXKf4Zf1ZUQi/2RHcX5XnHwHVDwB1LWLJo2VQVwCRnqEg==
+	t=1797974902;
+	b=0wqzFGj46bGdQdDIlMRUbwQgVuaMRtbaYpMVbx0pMKCiAbPcuSqNnK5PGGP+o+W14Ea/
+	 /Erw1VpMuRlscJOYHQIORTUDX7bZCX7txdwOc12CD13CpdqdF8KXSrkPIQ76PXXfFOWfC
+	 Ikyp5OrhOHUcAySOdDe2qOlbNDXRRhbwjO1Vso5bbN5+kBqSs+AqvTWbTQ8d0rlVRST6W
+	 n5o8eZLI2VNkt43mDq10XFYPqDVYnnFPmnCha7UvDOVOC9T9p2wn7Lkqni+RwpaPLQPDQ
+	 BYSGfB19H9twRxZ+IaM1TObGK9PwL3idzKoz3Xgwqgncy4CD2yknkOlKNFXi/0OJRNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797974841;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:From:To:Cc:Subject:X-Mailer:References:
-	 In-Reply-To;
-	bh=kcRu7vOZ8KPopvtC6bz4RY95nZpCm1NDd66tydccqkM=;
-	b=zrZZ9j7G/nooCV5WggypN4iHHDTXamRhQaqgXgo/Fl0quAUbUFeV7X1CcwAgfKd5BvYM
-	 8FQPJINF6d8VLSgX1kXlhQQt4bNDZycmilpqzP1wwte/RfdVH7a3QUSNJBDTEzwrXYjAE
-	 Rn9HKLVrRjA2JwTX3NN/CjdcSF72I5FVMnOqSC9ar994zCYR0QwciHW6UxXELuglAsl5v
-	 KsO8h0cB395YkPb2+UEhd+w5Qg/VwSyabtMGveYNmbRxpOBi6JE5z0jCeukw3lBXGiii8
-	 bBXEac+O2AFya5bejongmhn4fh0HXxTxbYK/bRhS8CyFxUYXwltpBBc/l+IBtbPekjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797974902;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=bdfBNtDoH7mxFpU/Nr3zi+zkHYdbCt9afaIvxmuQ544=;
+	b=DgCGpdqd9+1rQ9D1auMzcOaAjn0wUP/ry4oWoQiqctcexSKks+moqvWsFq/A8E2+X1ry
+	 KNz3eb7lplUIJ+l8EJrs3D7H5q7EtohDWkNZorU9YedB9MUGNV6Pd9rWy2yMoNLfqaZN1
+	 5K0mK2LBQNNM7wO7sOmDt5bmyO7YSJjzcFJSTvUFINWQVnVd1JJrT5kVS2Pn2qXluUkMF
+	 WVFlo01yWIAJXlm2eQxz6BpNmtwgvWS1ZO5FLwIFl2IMMGPVphk0wzQZsxlnWKOfh8HPP
+	 JWFH5pcS2bYqxGMOsXaEa6vNYnPVzEunQUEW/VdiuUlh3fWXyIsHuF/KeCkZT4AHLDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZ76mbeH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D83AB606A31A;
-	Tue, 22 Dec 2026 21:27:21 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=lHujMlO+;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 49084606A31A;
+	Tue, 22 Dec 2026 21:28:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49084606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZ76mbeH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 949431F000D9;
-	Tue, 22 Dec 2026 21:27:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797974841;
-	bh=kcRu7vOZ8KPopvtC6bz4RY95nZpCm1NDd66tydccqkM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kZ76mbeHhajJPaoXEdznpgihs7pM2xwHJZxdnSXXycuh/aNonjqOYJSR8/KWok4QI
-	 u/QiNaHr0dEe8CsLKBu/TfYqdo6J378gPJZimiLYoc31aMGUy2H8JL9YpA/O6dJXJU
-	 d2Dtypr2cz2ccnONHb+8nzmNeYAT440SnZN4Buil3K+31N1uP0ULVYzKg52Fz+QCcb
-	 ylqG3ZKoOkd9wtHzsi8qRBMvcwkgEvhoE4RcJ3Sgadklm4+LvgoM0bTdaf+kPxQ/Te
-	 hHPy3q6c7Edz8m8wUNOhIAX+n2L2rbrIwgvdh8Jn72b8WcFhAPnXdXje9U1IRkj0UA
-	 bDx/l55DnhhEA==
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=lHujMlO+
+Received: from [10.0.0.239] (unknown [4.194.122.144])
+	by linux.microsoft.com (Postfix) with ESMTPSA id F220D20B7167;
+	Tue, 22 Dec 2026 13:28:11 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com F220D20B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797974895;
+	bh=bdfBNtDoH7mxFpU/Nr3zi+zkHYdbCt9afaIvxmuQ544=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=lHujMlO+kwdDddQ7hlg6UOKvkbiDl/e8sPDs3h+XwGmIluTNXDPXFTI8yg26zgedb
+	 cS07avL0+6xlbhdUTu5dBQaH7TKa8gxx0426dtDrVXK0cZa7M0Ho9Gw7ZVuXq30DUm
+	 kxJskJ3lYfpMgPLUMYnSyid5G+h93YBRx0QwY7Ts=
+Message-ID: <217e7c38-d941-4a5c-98d6-08deefd02c18@linux.microsoft.com>
+Date: Tue, 22 Dec 2026 13:28:09 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,95 +52,162 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mshv_vtl: Manage per-CPU register page with its own
+ hotplug state
+To: Michael Kelley <mhklinux@outlook.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>
+Cc: Naman Jain <namjain@linux.microsoft.com>,
+ Saurabh Sengar <ssengar@linux.microsoft.com>,
+ "linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261214213358.547122-1-hargar@linux.microsoft.com>
+ <MN2PR02MB6863DC84E6E93D69EBE25E3AD45D2@MN2PR02MB6863.namprd02.prod.outlook.com>
+Content-Language: en-US
+From: Hardik Garg <hargar@linux.microsoft.com>
+In-Reply-To: <MN2PR02MB6863DC84E6E93D69EBE25E3AD45D2@MN2PR02MB6863.namprd02.prod.outlook.com>
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 16:27:19 -0500
-Message-Id: <DNRKVYQ8J1RB.2C7R4ZWYGJAHY@kernel.org>
-From: "Pasha Tatashin" <tatashin@kernel.org>
-To: "Mike Rapoport" <rppt@kernel.org>, "Pasha Tatashin"
- <pasha.tatashin@soleen.com>
-Cc: <linux-kselftest@vger.kernel.org>, <shuah@kernel.org>,
- <skhan@linuxfoundation.org>, <linux-doc@vger.kernel.org>,
- <vipinsh@google.com>, <linux-kernel@vger.kernel.org>, <corbet@lwn.net>,
- <linux-api@vger.kernel.org>, <dmatlack@google.com>,
- <kexec@lists.infradead.org>, <pratyush@kernel.org>,
- <rdunlap@infradead.org>, <graf@amazon.com>
-Subject: Re: [PATCH v6 2/7] kho: link outgoing blocks lazily in kho_block
-X-Mailer: aerc 0.22.1-11-g2477b438ad1f-dirty
-References: <20261118212845.2855249-1-pasha.tatashin@soleen.com>
- <20261118212845.2855249-3-pasha.tatashin@soleen.com>
- <179508622989.425130.3752251663949335075.b4-review@b4>
-In-Reply-To: <179508622989.425130.3752251663949335075.b4-review@b4>
+Content-Transfer-Encoding: 7bit
 
-On Thu Nov 19, 2026 at 6:03 AM EST, Mike Rapoport wrote:
-> Hi,
->
->> Currently, kho_block_add() links each preallocated block onto the
->> serialized chain immediately, even while it is still empty. This
->> assumes all preallocated blocks are populated together before the
->> chain is referenced by KHO.
->>=20
->> When sessions are serialized incrementally ahead of reboot, extra
->> blocks may be preallocated for sessions that have not been serialized
->> yet. Keeping those blocks linked leaves empty trailing blocks on the
->> KHO chain.
->>=20
->> Keep preallocated outgoing blocks unlinked in kho_block_add() and link
->> each block lazily in kho_block_set_it_reserve_entry() when advancing
->> into it. Also unlink blocks in kho_block_set_clear() and stop at
->> unlinked blocks in kho_block_set_it_read_entry().
->>=20
->> Signed-off-by: Pasha Tatashin <pasha.tatashin@soleen.com>
->> ---
->>  kernel/liveupdate/kho_block.c | 38 +++++++++++++++++++++++------------
->>  1 file changed, 25 insertions(+), 13 deletions(-)
+
+On 12/17/2026 10:14 AM, Michael Kelley wrote:
+> From: Hardik Garg <hargar@linux.microsoft.com> Sent: Monday, December 14, 2026 1:34 PM
+>> When the hypervisor provides an intercept page, mshv_vtl_alloc_context()
+>> sets up a register page on each CPU as it comes online. If allocating or
+>> enabling the page fails, it only warns, and the CPU comes online without
+>> a register page. The global mshv_has_reg_page is set as soon as setup
+>> succeeds on any CPU, and MSHV_CAP_REGISTER_PAGE returns it to user
+>> space. One flag cannot describe an operation that can succeed on some
+>> CPUs and fail on others. User space checks the capability once and then
+>> maps the register page of every CPU, so it gets SIGBUS on a CPU without
+>> one. Commit 874194a8de75 ("mshv_vtl: Check per-CPU register page before
+>> mmap") turned the NULL pointer dereference on that path into SIGBUS, but
+>> the capability still reports a register page that a CPU does not have.
 >>
->> diff --git a/kernel/liveupdate/kho_block.c b/kernel/liveupdate/kho_block=
-.c
->> index 0d2a342ef4228..21cee45fa1cc0 100644
->> --- a/kernel/liveupdate/kho_block.c
->> +++ b/kernel/liveupdate/kho_block.c
->> @@ -16,6 +16,11 @@
->>   * array of serialized entries. Multiple blocks are linked together via=
- a
->>   * physical pointer in the header, forming a linked list that can be ea=
-sily
->>   * traversed in both the current and the next kernel.
->> + *
->> + * Outgoing blocks preallocated via kho_block_set_grow() remain unlinke=
-d until
->> + * entries are reserved via kho_block_set_it_reserve_entry(). This allo=
-ws
->> + * entries to be serialized incrementally without exposing empty traili=
-ng blocks
->> + * on the physical chain.
+>> Move register-page setup to its own CPUHP_AP_ONLINE_DYN hotplug state
+>> with startup and teardown callbacks, and track each CPU's overlay state
+>> (disabled, enabled, or pinned):
+>>
+>> - While the driver loads, a hypervisor that provides the intercept page
+>>   may still reject HV_X64_REGISTER_REG_PAGE, and user space can fall
+>>   back to hypercalls. If setup fails on any online CPU, the hotplug core
+>>   rolls back earlier CPUs via teardown, which disables their overlays.
+>>   Pages whose overlays were disabled are freed while any page whose
+>>   disable hypercall failed stays pinned, the state is removed, and
+>>   mshv_has_reg_page stays false. Drop the WARN() calls on setup failure
+>>   so unsupported hypervisors do not trigger panic_on_warn, and log a
+>>   single message on fallback.
+>> - Only when every online CPU succeeds is mshv_has_reg_page published.
+>>   After that, the state stays installed, so a CPU brought online later
+>>   fails to come online if its register page cannot be set up. Reuse
+>>   per_cpu->run in mshv_vtl_alloc_context() so retrying a failed online
+>>   does not leak the previously allocated run page.
+>> - On CPU offline after enablement, teardown marks the page no longer
+>>   ready for new faults before disabling the overlay, and retains
+>>   per_cpu->reg_page so existing user mappings keep their backing page
+>>   and a CPU coming back online can reuse the same page. When the driver
+>>   is removed or fails later in init (hv_vtl_remove_synic()), wait for
+>>   in-flight faults via synchronize_rcu() before freeing disabled pages
+>>   across all possible CPUs.
+>>
+>> In mshv_vtl_fault(), check both mshv_has_reg_page and the per-CPU
+>> enabled state (using acquire/release ordering) under an RCU read lock
+>> before taking the page reference, and keep the NULL check for the
+>> hotplug window.
+
+Hi Michael, thank you for the review. I agree that v1 got too complex. I'm 
+working on a v2 along the lines you suggest, with one exception explained below.
+
+> This ended up being rather complex, so my comments are mostly some
+> thoughts about possible ways to simplify. I'm not super familiar with the
+> unspoken assumptions about the VTL2 environment and how they may
+> differ from VTL0, so my comments might be off-base.
 >
-> With the kho-ro preparation dropped, I don't see what the empty linked
-> blocks break. Every session is serialized in luo_session_serialize() befo=
-re
-> kexec, and nblocks always matches ceil(count / entries per block), so by =
-the
-> time the chain is handed over all the preallocated blocks are populated.
+> My first question is about one of those assumptions.  mshv_vtl_fault()
+> currently has a comment about hotplug not being supported. This
+> patch removes the comment. Does removing the comment reflect a
+> change in this core assumption?  Such a change seems non-trivial, and
+> there are probably other places in the VTL code that would be affected.
+> If the intent is to change that assumption, that should be called out
+> clearly and the broader impact considered.  Or maybe that assumption
+> isn't changing now, but you expect it to change in the near future, so
+> you are writing this code to work in such an environment. If so, call that
+> out.
+
+No, and I shouldn't have removed the comment. OpenHCL never takes a CPU
+offline in VTL2, so v2 keeps the comment and has no offline path.
+What OpenHCL does do is bring CPUs online late: with the sidecar, it
+onlines a CPU in Linux only when it first needs to run work there. That
+is long after user space has checked MSHV_CAP_REGISTER_PAGE, so that is
+the case this fix needs to handle.
+
 >
-> Empty trailing blocks exist only for a short while before reboot and nobo=
-dy
-> looks at them. If they did reach the next kernel, kho_block_set_restore()
-> would refuse them anyway.
+> Second, if wonder if the reg page memory allocation could be simplified.
+> Instead of each vCPU allocating a page of memory in
+> mshv_vtl_reg_page_online(), what about allocating the memory for all
+> vCPUs up-front in hv_vtl_setup_synic()? 
+
+Yes, v2 does this. Each CPU gets a PAGE_SIZE slot rather than
+HV_HYP_PAGE_SIZE, since each page is mapped into user space on its own.
+
+> [assuming intercept_page_available
+> is true]  Do a vmalloc() as the pages don't need to be contiguous. Treat
+> the vmalloc'ed memory as an array that each vCPU can index into to find
+> its reg page. vmalloc_to_page() can get the PFN needed to pass to the 
+> hypercall.  The vmalloc() size would be nr_cpu_ids * HV_HYPERV_PAGE_SIZE.
+> With an upfront allocation, you don't have to deal with memory allocation
+> failures on a per-CPU basis, or the complexities in the cleanup paths.
 >
-> It only matters if something reads the chain while sessions are being
-> serialized, and that's kho-ro. So either describe here what actually goes
-> wrong without this patch, or move it to the kho-ro series where it's need=
-ed.
+> [One might wonder why other per-CPU pages needed by Hyper-V guests
+> are not similarly allocated up front.  The reason is that historically, Hyper-V
+> reported many more possible CPUs than could actually appear in the guest,
+> resulting in nr_cpu_ids being overly large. This problem was fixed
+> in newer version of Hyper-V, and certainly any versions where VTL2
+> support is desired. As an unrelated work item, it would be interesting
+> to go back and simplify the allocation of other such per-CPU pages.]
+>
+> Third, I'm unclear why mshv_vtl_fault() needs to synchronize on
+> whether mshv_has_reg_page is true. I'm guessing it is because your
+> approach delays publishing mshv_has_reg_page until all boot-time
+> online CPUs have completed reg page setup. But taking a more aggressive
 
-You are right. My intention was to keep the serialized chain valid after=20
-each COMMIT, even if more sessions are created but not yet serialized.
+Yes, that's why.
 
-But, without kho-ro, nothing consumes the chain before kexec,
-and luo_session_serialize() ensures that all preallocated blocks are
-populated before handing them over to the next kernel.
+> approach to errors could really simplify things. If the memory allocation
+> happens up front, then the only setup failure could be the
+> set_vp_registers hypercall. What about just taking
+> intercept_page_available as the absolute truth? If the
+> set_vp_registers hypercall fails, prevent that CPU from coming
+> up, just like you describe for CPUs that are brought online later. You
+> mention that a hypervisor "may still reject HV_X64_REGISTER_REG_PAGE"
+> but is that just a theoretical possibility, or something that actually
+> happens?  If it's just theoretical, I'd take the more aggressive
+> approach and simplify the code.
 
-I will drop this patch from v7 and move it to the kho-ro series.
+It does happen with OpenVMM's WHP backend, which runs OpenHCL on Windows
+for development and testing. It reports intercept_page_available [1]
+but fails HV_X64_REGISTER_REG_PAGE with HV_STATUS_INVALID_PARAMETER [2],
+and OpenHCL then uses hypercalls instead. Treating
+intercept_page_available as the absolute truth would stop the driver
+from loading there.
 
---=20
-Pasha
+Support depends on the hypervisor rather than the CPU, though, so v2
+checks it once. Before setting up the hotplug state, it tries to enable
+the page on the current CPU. If that fails, the driver runs without the
+register page and MSHV_CAP_REGISTER_PAGE reports 0. If it succeeds, v2
+takes your approach: a CPU whose page can't be enabled fails to come
+online. That decision doesn't change after init, so mshv_vtl_fault() no
+longer needs to synchronize.
+
+I'll send v2 once I've finished testing it.
+
+[1] https://github.com/microsoft/openvmm/blob/main/vmm_core/virt_whp/src/hypercalls.rs#L1518
+
+[2] https://github.com/microsoft/openvmm/blob/main/vmm_core/virt_whp/src/hypercalls.rs#L1689-L1697
+
+
+Thanks,
+Hardik
+
