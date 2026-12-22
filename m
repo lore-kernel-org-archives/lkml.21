@@ -1,85 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797942196;
-	b=D3++gUtMP2T/oYj4FIa0fSX9JDxRyyMlXZ0MZn50MtHZi4KO5iCUfcpizlAD3gcV0k3s
-	 X0hgZBAVYmjyxOC1wbfsoJq1PxGxCA0XAVk6lfw+nBb8RpGDVaq+bnhSTprt09wRZ0eAN
-	 VG3szmA2R3vjH43AY6X2pYaG5KSjENBBtPU0JBwNe6Oo7sOfdsifbAHxlD8D7Yqax+xih
-	 AgTOyCgUaleDOAAcrfbzuC0iFhCFs6GFJbE4XIA35Y9w3yP0/lGLVUJal/vStDR5I9bfe
-	 dC+Gwpp1UNPCMJiCysJJwMpVYh6UeU7v+A+FRm/1m8pJKr0c3w+CCQvs6Q/Q8xGdthA==
+	t=1797942246;
+	b=H/vHpgFFXaYDoKfZ8JA0qGzhiUYlFDnom9WXk5/D1BXdQUBw1c0K0SR/yf7Bkd1uaxvX
+	 sELOg4s0At7FVOfbDcN8B2ZqjDHsOnfJCxCgk7vQG/u4A10u3wjdlgcYMItT9tvlCNfsq
+	 iOfz54tZ7HSADfeKx5f/PVBY0eEHMkl4FrdBnhonBa1JUca5cP+iP7ms+KsXrkA36GrfZ
+	 QlR96EMHOgQd9JuYcquDYu+Pq4SXMccgy35MYmFNalZ2vuWo3Cm0QGRfG/j5DEe3BDLwL
+	 w4LTEAD/INeR6neuP5MndRwU0/++hSS8WUsy8xDBVrN8ImoXowpPRuNWioL4ya/OQoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797942196;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Y/uXowFimbj+BuEV9k0mf/fzqMr1Osc9gTiZYCh32M0=;
-	b=4u+FwmyrNBROg2sPM/cRcTJwl8yXlDM+h6aOjygheo6skcMUyoCpsVpwA7BuRoMf6Dj/
-	 yMZIVdmXOMXjWF92x/u22zHWBU/EwbTUJXE0sJzC7+BYatE21BuAMxKFtP4/c0+xE2f5O
-	 /FxKA2Xy36eVEGGsDr1btj1cV0eXleLGBIHsJS52cnpKaBnkSvelBVbqYi69X0Lk2n7ue
-	 RNH3X5+aAigf5dBG9L/4COW9dZufmHh885t/JNTAW82GaqhjSTCF0sOqTFy+tbvuIv3+0
-	 dnJP1rV3o7LuJeX7n7v4qA+dg9o2sOYnANt5MlP0v+h2dX1RzMow0DR52r31a7sCvVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797942246;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=oyeFz+mUVar8E1ou1NzzoCsE+E9Rjy+/CoJhSuJr/uI=;
+	b=Gmzk600XTFu+DyWKK9j4F+flwXOxee4e4eK5ddKNN32h1LSetjbJ1Qr9OmgTcaNy6prG
+	 DMGINau2Zu1mDAr1RECG+UGcaUIOfakA9JYPgZ3wpDTaHNhExOOM/waVOUG0UHmg0W2P9
+	 scXXyU7VnfX6hRcoRmtkuf80DMVbCaicTUz48zBlneCMjTO0AS8o7K3atWP9RwDhxnNmE
+	 GGiUVDC1dkyGBa5QG34OGHeXJMIu86hrmEG4fPtDrAMOEJIolpbN3moqt/qfRV7JyThpY
+	 ZspjLV1j5VWASFEXs9fBDCTKjYpBHM8kKL6SDK1Ye7xgNqtqcbSJBSyUBg3ACiU9tbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WGwQo9i7;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Srhi9SXn;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BCD6606A680;
-	Tue, 22 Dec 2026 12:23:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BCD6606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCB9606A31A;
+	Tue, 22 Dec 2026 12:24:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DCB9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WGwQo9i7
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMB3Rtq264851;
-	Tue, 22 Dec 2026 12:23:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=Y/uXowFimbj
-	+BuEV9k0mf/fzqMr1Osc9gTiZYCh32M0=; b=WGwQo9i7g0FERnSuzYWwcGcu7Of
-	xW+uiMcl75lUwCfaKiHOwZCmlefMZlfAUIEQnIAy+WCuEzavi3fjOGo1DVHSZ7VC
-	ZfS9Iz9+eenYIfsR+ckiboL6xWNDY2bC+F+twzxtruAn5uqAmDOGWIczSXEQYMEm
-	bVq4rHvHpTG9E511OkyI51+7wXRcOU1CGd9s9dbQgJmG3dm9M4yzNJXyEdTdnWlf
-	a4VaNvoNnCYt5i6STmMJy6cFzp9Iw7JxNv7NEk+frxhJXMuf18gq8LPh5/c8+Dzq
-	t+GcbhiVj5C04qhAojpQW5L2xxcBMrQG5bpFEoPxRYil2h/ZfrLoHvAl3qw==
-Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqr0dr7th-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 12:23:03 +0000 (GMT)
-Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMCN1Ok907508;
-	Tue, 22 Dec 2026 12:23:01 GMT
-Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-ks5-hyd.qualcomm.com [10.147.255.18])
-	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6BMCN0ri907403
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 12:23:00 +0000 (GMT)
-Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4763723)
-	id A1805680; Tue, 22 Dec 2026 17:53:00 +0530 (+0530)
-From: Karthik S <karthik.s@oss.qualcomm.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: Abel Vesa <abelvesa@kernel.org>, linux-sound@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Karthik S <karthik.s@oss.qualcomm.com>
-Subject: [PATCH v2 1/5] ASoC: dt-bindings: qcom,sm8250: Add shikra-iqs-lt9611uxd-evk sound card
-Date: Tue, 22 Dec 2026 17:52:52 +0530
-Message-Id: <20261222122256.2708126-2-karthik.s@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261222122256.2708126-1-karthik.s@oss.qualcomm.com>
-References: <20261222122256.2708126-1-karthik.s@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Srhi9SXn
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BMCNukR61676589, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1797942236; bh=oyeFz+mUVar8E1ou1NzzoCsE+E9Rjy+/CoJhSuJr/uI=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=Srhi9SXnQMjtCCMPUbg/aP8TGn4iFPBLbGLIdl24gssOxxoPz+MBSREuGG9chqtk8
+	 FR3IHSSFUKbgJOfbm0vQM3rj4ZI4D2BAufpWMqT+w0RupDoIcTYBF+kN0zadK/++Tr
+	 Q8tqVUy0Me6kwZCbM+snlTyQdCv4pZia63F0CadG+85cx5582cayheqlImARcDsmFQ
+	 1bKp8weqxk8FH5cIXQHImGdXUXID7eCAeYjwp5ECWH0QruZtC8k2WCKa8FwTGVeEuj
+	 QBYWdnlJ48zL08bIgmjhO35C33+cnz5/bDWxXK8AUaA8hgXPtZvUfHo1RfC36tF/gr
+	 Y7uUSoQb+xwyQ==
+Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BMCNukR61676589
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 22 Dec 2026 20:23:56 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 20:23:56 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 20:23:56 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
+ 15.02.2562.058; Tue, 22 Dec 2026 20:23:56 +0800
+From: =?utf-8?B?WXUtQ2h1biBMaW4gW+ael+elkOWQm10=?= <eleanor.lin@realtek.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+CC: "lee@kernel.org" <lee@kernel.org>, "robh@kernel.org" <robh@kernel.org>,
+	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org"
+	<conor+dt@kernel.org>, "tglx@kernel.org" <tglx@kernel.org>, "radu@rendec.net"
+	<radu@rendec.net>, "mfd@lists.linux.dev" <mfd@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	=?utf-8?B?SmFtZXMgVGFpIFvmiLTlv5fls7Bd?= <james.tai@realtek.com>,
+	=?utf-8?B?Q1lfSHVhbmdb6buD6Ymm5pmPXQ==?= <cy.huang@realtek.com>,
+	=?utf-8?B?U3RhbmxleSBDaGFuZ1vmmIzogrLlvrdd?= <stanley_chang@realtek.com>
+Subject: RE: [PATCH v6 1/6] dt-bindings: mfd: Add RTD1319 and later system
+ controllers
+Thread-Topic: [PATCH v6 1/6] dt-bindings: mfd: Add RTD1319 and later system
+ controllers
+Thread-Index: AQHdkJjzCXfTGZgouUK1rWwCxg5kjrdlvVGAgAM/9PA=
+Date: Tue, 22 Dec 2026 12:23:55 +0000
+Message-ID: <c69acf48677b428bace98b0b0933f445@realtek.com>
+References: <20261220154408.2351892-1-eleanor.lin@realtek.com>
+ <20261220154408.2351892-2-eleanor.lin@realtek.com>
+ <20261220-dazzling-industrious-wasp-c9bcda@quoll>
+In-Reply-To: <20261220-dazzling-industrious-wasp-c9bcda@quoll>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,60 +95,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-GUID: o9BsRLqBlAwoHZ551Csbgz8zO7CMx3va
-X-Authority-Analysis: v=2.4 cv=Lq0HWXdc c=1 sm=1 tr=0 ts=6b2a6ba7 cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8 a=Kr7UilKEb8mNUCK2-PIA:9
-X-Proofpoint-ORIG-GUID: o9BsRLqBlAwoHZ551Csbgz8zO7CMx3va
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzMyBTYWx0ZWRfXz/t7Kvi/Ul6D
- +jLt/6intK/pZTHdhgVQNfMqcfT1Mc92/tRDN+uIWxEsohd7orEhgxv6DElgYxdhlWE+38A+fRX
- 9qAcUjKW3rDr166CQOmoAnjy/fysQEs=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzMyBTYWx0ZWRfXxYBNDk5boYVR
- sMHU4NSq0ZczsWL6YvNTTdUZNAluAGiecsIuwbDHMdHSB9u+AK5pWtI9kuPkrDdvz3PWedZTbDY
- RQRxo62aND9HszTpR72VqCoqGrRNQ924xZt1CTw13IujCkVM9cSoDKdhH1e2A4acwwM/4qD09vH
- JWN/Yi2Z5zXVZJ79ve34deEdJFlB9WuIpGZ3JIanpZ3VDsvL84nCt7248gmkiUbf893Djdxqnsu
- qB3zj10Te7X1VLXaktqPxLRs6grmIC3AYZ92Pu4QMvrb/4MvvZASlvvLl042kboDEgCs6o5v44N
- wvOKY7hNgKcuKtyI4GwoFRwMDeP/aTqhTXtBLqx+4Yyiby4Tpj8joqR0+gQRff2Hczjb9lJMySu
- uZKdLrQjO1bUJJt9jJT/JhNAqVV8moqnonsHqJNUTvuPIpJHTOIcVC1YyT8dy46sUlYm8Cm1zlP
- RAeh+KIU6iOaoqLJbjg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 bulkscore=0 malwarescore=0 phishscore=0 impostorscore=0
- lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220033
 
-Add the shikra-iqs-lt9611uxd-evk sound card compatible so DT can
-describe board-specific audio topology. This Shikra EVK variant does
-not use the MAX98091 codec as the base shikra-iqs does; instead it uses
-the LT9611UXD HDMI bridge as an I2S audio codec. Describing these
-variants explicitly in DT allows the machine driver to select the
-correct DAPM routes, controls, and clocking behavior for each board.
-
-Signed-off-by: Karthik S <karthik.s@oss.qualcomm.com>
----
- Documentation/devicetree/bindings/sound/qcom,sm8250.yaml | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
-index 26a7292c87fb..7a6f3a1a75f4 100644
---- a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
-@@ -58,6 +58,7 @@ properties:
-           - qcom,sdm845-sndcard
-           - qcom,shikra-cqm-sndcard
-           - qcom,shikra-cqs-sndcard
-+          - qcom,shikra-iqs-lt9611uxd-sndcard
-           - qcom,shikra-iqs-sndcard
-           - qcom,sm8250-sndcard
-           - qcom,sm8450-sndcard
--- 
-2.34.1
-
+SGkgS3J6eXN6dG9mLA0KDQo+IE9uIFN1biwgRGVjIDIwLCAyMDI2IGF0IDExOjQ0OjAzUE0gKzA4
+MDAsIFl1LUNodW4gTGluIHdyb3RlOg0KPiA+ICtwcm9wZXJ0aWVzOg0KPiA+ICsgIGNvbXBhdGli
+bGU6DQo+ID4gKyAgICBpdGVtczoNCj4gPiArICAgICAgLSBlbnVtOg0KPiA+ICsgICAgICAgICAg
+LSByZWFsdGVrLHJ0ZDEzMTktaXNvDQo+ID4gKyAgICAgICAgICAtIHJlYWx0ZWsscnRkMTMxOS1t
+aXNjDQo+ID4gKyAgICAgICAgICAtIHJlYWx0ZWsscnRkMTMxOWQtaXNvDQo+ID4gKyAgICAgICAg
+ICAtIHJlYWx0ZWsscnRkMTMxOWQtbWlzYw0KPiA+ICsgICAgICAgICAgLSByZWFsdGVrLHJ0ZDEz
+MjUtaXNvDQo+ID4gKyAgICAgICAgICAtIHJlYWx0ZWsscnRkMTMyNS1taXNjDQo+ID4gKyAgICAg
+ICAgICAtIHJlYWx0ZWsscnRkMTYxOWItaXNvDQo+ID4gKyAgICAgICAgICAtIHJlYWx0ZWsscnRk
+MTYxOWItbWlzYw0KPiA+ICsgICAgICAgICAgLSByZWFsdGVrLHJ0ZDE2MjUtaXNvDQo+ID4gKyAg
+ICAgICAgICAtIHJlYWx0ZWsscnRkMTYyNS1pc29tDQo+ID4gKyAgICAgICAgICAtIHJlYWx0ZWss
+cnRkMTYyNS1taXNjDQo+ID4gKyAgICAgIC0gY29uc3Q6IHN5c2Nvbg0KPiA+ICsgICAgICAtIGNv
+bnN0OiBzaW1wbGUtbWZkDQo+IA0KPiBZb3UgZG8gbm90IGhhdmUgYW55IGNoaWxkcmVuLg0KPiAN
+Cg0KSSB3aWxsIGRyb3AgJ3NpbXBsZS1tZmQnIHNpbmNlIHRoZXJlIGFyZSBubyBjaGlsZCBub2Rl
+cywgYW5kIG1vdmUgdGhpcw0KYmluZGluZyB1bmRlciAnRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVl
+L2JpbmRpbmdzL2ludGVycnVwdC1jb250cm9sbGVyLycNCmluc3RlYWQuDQoNCj4gPiArDQo+ID4g
+KyAgcmVnOg0KPiA+ICsgICAgbWF4SXRlbXM6IDENCj4gPiArDQo+ID4gKyAgaW50ZXJydXB0LWNv
+bnRyb2xsZXI6IHRydWUNCj4gPiArDQo+ID4gKyAgaW50ZXJydXB0czoNCj4gPiArICAgIG1pbkl0
+ZW1zOiAxDQo+ID4gKyAgICBtYXhJdGVtczogNA0KPiA+ICsgICAgZGVzY3JpcHRpb246DQo+ID4g
+KyAgICAgIENvbnRhaW5zIHRoZSBHSUMgU1BJIGludGVycnVwdHMgbWFwcGVkIHRvIHRoZSBleHRl
+cm5hbCBpbnRlcnJ1cHQNCj4gbGluZXMuDQo+IA0KPiBXaHkgaXMgdGhpcyBmbGV4aWJsZT8NCg0K
+SSdsbCBjb25zdHJhaW4gdGhlIGV4YWN0IGNvdW50IHBlciBjb21wYXRpYmxlIHdpdGggYWxsT2Yv
+aWYvdGhlbjoNCnJ0ZDE2MjUtaXNvOiAzLCBydGQxNjI1LW1pc2M6IDQsIHJ0ZDE2MjUtaXNvbTog
+MSBhbmQgY29ycmVzcG9uZGluZw0KdmFsdWVzIGZvciB0aGUgb3RoZXIgU29Dcy4NCg0KPiANCj4g
+PiArDQo+ID4gKyAgJyNpbnRlcnJ1cHQtY2VsbHMnOg0KPiA+ICsgICAgZW51bTogWzEsIDJdDQo+
+IA0KPiBXaHkgaXMgdGhpcyBmbGV4aWJsZT8NCj4gDQoNCk9yaWdpbmFsbHksIEkgaW50ZW5kZWQg
+dG8gdXNlIGFuIGV4dHJhIGNlbGwgZm9yICdyZWFsdGVrLHJ0ZDE2MjUtbWlzYycgdG8NCmRpc3Rp
+bmd1aXNoIGJldHdlZW4gaXRzIHR3byBpbnRlcnJ1cHQgc3RhdHVzIHJlZ2lzdGVycyAoJ01JU0Nf
+SVNSJyBhbmQNCidNSVNDMl9JU1InKS4NCiANCkhvd2V2ZXIsIG9uIHNlY29uZCB0aG91Z2h0LCBJ
+IHdpbGwgY2hhbmdlIGl0IHRvICdjb25zdDogMScgKG1hcHBpbmcgMC0zMQ0KdG8gJ01JU0NfSVNS
+JyBhbmQgMzItNjMgdG8gJ01JU0MyX0lTUicgZm9yICdyZWFsdGVrLHJ0ZDE2MjUtbWlzYycpLg0K
+DQo+ID4gKw0KPiA+ICtyZXF1aXJlZDoNCj4gPiArICAtIGNvbXBhdGlibGUNCj4gPiArICAtIHJl
+Zw0KPiA+ICsNCj4gPiArdW5ldmFsdWF0ZWRQcm9wZXJ0aWVzOiBmYWxzZQ0KPiANCj4gV2h5Pw0K
+DQpUaGVyZSBpcyBubyAnJHJlZicgdG8gYW5vdGhlciBzY2hlbWEgaGVyZSwgc28gSSB3aWxsIGNo
+YW5nZSBpdCB0bw0KJ2FkZGl0aW9uYWxQcm9wZXJ0aWVzOiBmYWxzZScuDQoNCkJlc3QgcmVnYXJk
+cywNCll1LUNodW4NCg==
