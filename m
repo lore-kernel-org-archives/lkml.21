@@ -1,57 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797955313;
-	b=VrWqPvqS3WG/2+66mSnRlMJX2HtlN2JAFgomMNtMo0t0rIplytQefnLr1HwuM3Soo1fl
-	 G8qQis3QsnQoFrSw8OSKpN3b13haE8A9BXw7qQ0Q5Me540k5rePvpcI3OrsMrw5g8yIR7
-	 CTkrO/wzo7Yxkvit2s62SAWTYHCvX8ybHOH/9Hx3Lt/qjdKo9zXzxcul6idY7k2mGQ9cg
-	 PnptZjN1WrpYX2snsG21+cMfKt4pIzcgZC1bbaps741WVu6zgZo/u7kxyWHgTYGCyssWR
-	 sUW8gxkcqr/4K7oCLNjAPwl/lmY/m7BtyP4DzDOUihuY5/5RPWkb2NLk0VnMnTgGCyQ==
+	t=1797955442;
+	b=5r84zxo3uLWZmNFH5l9q9bVsOnJUnRgJFnY+WIhrIxo19+94dZQIDeri38lagfzkpk+6
+	 nf5Pd5grYMoSSXlSkdL36BdbsPEJTm6XcB76SQ5C7PLZFPRo5ssEAZr5sGicKILL/1GoA
+	 6aTtMwC8sG8njF6iQ6cjL3SWNf/vD+H5v9wlozKV/b2f339HOa7ZA+lHGQ+EEYLwW8bon
+	 saA+ACkcoapmvypnJIVUafg82CCFWW5caL4Dexxyj9DVFjIVfdw+vLnrtJWydIvowJ8CL
+	 PFy3T40HjnwFyeoPbDwHz5z3S0VYq3xe73RhH/O92WSluu/mELpF0z+ye5RMB25UO7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955313;
-	h=DMARC-Filter:DKIM-Signature:X-Lms-Return-Path:
-	 Content-Transfer-Encoding:Cc:Subject:Message-Id:To:Mime-Version:
-	 X-Original-From:In-Reply-To:From:Content-Type:References:Date;
-	bh=k2/P+iGbIBA9GbBO9hRDpPbyD0pkyvtkDH/ZjeM5ZR8=;
-	b=HluEMQG1UJ/nnRgwQ/fL1QyaLwPqmBhs89B8Ww0wQuRDk7edbGKznHequND2DsEyhYLg
-	 rnmhjaAXxTU4CrZyUFM07GlDPtdLZjp7JL7PIzuq9nFsPoA61HaC39mjkGW6K88zY+TTF
-	 vn20dcnefk9q7p76NrfYid0vbnILE0fTg54q3cDLfxYZNcd30Dh0qxmLiXYMrRfHFfiTA
-	 K4hSn2G6PI5+uYEkLS1FZZ2C0Y0UeG0y0w9MxddiVzP3jBNdZg0sp/c6//bskuAln1bbW
-	 GHQqNPPaxV9hgIgyBeVUHyiXFzwKZiibtLg3i7fDeqA/OrpvYmtjkD6dwoYD2UP8hiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955442;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=8U7kpuAy/QpNPl7KNTSpG5ZbMZ6vCctnX6T7KEKY9lM=;
+	b=RF5MMLbBB4FPjmdJlGCoKrpchwx2F0hcXXYIQNWSQlZE5/QyZ2RCRAmIkit/OADSFpuV
+	 IzhKgfC2a8vtxbrg7hwqbuBW1Qte3SIqDUabUMEu0gLBPmGl4vf1CEV4i669qrPzXn07X
+	 K1+/dI7O4jZvZ12jGsCUhakTZHywlBZTODOUHol6lj+voecv38J3XoiJoUB0DUA8oUfps
+	 MSk4IdNCsMhEEcu3+hMlidUA9kYUNo5OlxSS6qBhnvunIWnNxeZizr0PvjBiARjMC2va/
+	 mqfa26kmppclTHKRCTo/0rmuGJJ6175jxcYnyLZY01Xo0ClLRWsFBOYKLoXAUCEr4yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="VBYr/9ju";
-	arc=none smtp.remote-ip=209.127.230.111
-Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvOeW5eh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B171F606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:01:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B171F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9CC0606A333;
+	Tue, 22 Dec 2026 16:04:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=VBYr/9ju
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797955307; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=k2/P+iGbIBA9GbBO9hRDpPbyD0pkyvtkDH/ZjeM5ZR8=;
- b=VBYr/9julGApruDcO55wyxdIaTTja3LbIVNtxQJnVgZfiaJN7XIcZvQFpQtctHk2Dn1L03
- CUJXpuL8bRclK/UZmG603rxbI3UpMQ9vTmx7booVdGTfFpITzKef4DpPVz+bc9gh+Mqf2v
- sSGR19rhR6NkDFmc9nEyamG64XVHPm5rWn3S9JZ50nZXvPMnipZ74ZyTd/CPxgBpKkhcrn
- 34kIuXEA0quSePXrPuXDVQmj5xeOrLvI8CExd0MjKftNYmdd4iANpDOsRrhKudMZj1uUV/
- 5PdIWiCEG7Rn5nfnx+mZsvBdiiOm9KJnwWmWXrcOjcmL52CnsyaojU/W+e2Q6A==
-X-Lms-Return-Path: <lba+26b2a9ee9+dfc576+vger.kernel.org+maxing.lan@bytedance.com>
-Content-Transfer-Encoding: 7bit
-Cc: "Jens Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, 
-	"Yu Kuai" <yukuai@fygo.io>, "Tejun Heo" <tj@kernel.org>, 
-	"Josef Bacik" <josef@bacik.io>, <linux-block@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] blk-wbt: cap wb_recent_wait() boost to wb_normal under close_io()
-Message-Id: <20261223000117.881452-1-maxing.lan@bytedance.com>
-To: "Jan Kara" <jack@suse.cz>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvOeW5eh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A91121F000DB;
+	Tue, 22 Dec 2026 16:04:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797955442;
+	bh=8U7kpuAy/QpNPl7KNTSpG5ZbMZ6vCctnX6T7KEKY9lM=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=bvOeW5ehlxLAXD/R1M4Aqo90oUudox/s/k4BKpTvMqOjlFtPJAP83CzbTEv6dfCTM
+	 dSvnyYi1sbw7rT2hDaFoHkIO3JNEcFn+zBmnXyRfs3yURZUJvC6PoN4h8FSP6I30t2
+	 ZAAhgQWtxeTEB5iE670JUjpabhrExeyJ+kxJoMB6XnbDXWoJtLc9SEV4oFxW9VZ4HA
+	 DmNla0M1QI3kXSMr25uaA/HG0EXI6eDcdCKkgbdTGdhyafn9sv7xzcu7SwdPffYnhl
+	 4wC2nE9qJbE1z2Zy4RFjqxSviOMxXKkf976mF6Rcfp9PXNyLUS6BCPSr26v2yAcGi7
+	 mceujh7YA6Rrg==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id C2F52198003A;
+	Tue, 22 Dec 2026 11:03:59 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Tue, 22 Dec 2026 11:03:59 -0500
+X-ME-Sender: <xms:bZ8qa53_totOsCQI2tKsFUkgLRi02uJGo5dPvtb5IAoZ6S78GpcrBQ>
+    <xme:bZ8qa6633Iy2H4Uiles-uVRNbcMfh_8OjfCqZTQQgWPq2kWWL_LjXDQzAR88lDmjj
+    n--EsnMgYv-iW1p8svm_yLrbSwh2P6AqvbvsImp6YEKyDM0cirO33od>
+X-ME-Proxy-Cause: dmFkZTE6Gc+27R5HQg0N/VMb4VFHQf3Rg+jaSsqWBA7LmSfU0Z5PvG9U3p/cqU/KK6mnZs
+    CgaB66Y6fWVHzumbJnNJaypznJrQuw2LPyFOMzRdtWByO5M11QVEUSxRDKuqijYWLvgLo8
+    kezFrCspMufPWR+pn87ZQg+NFSR1YUi5yk/qimYz5JorUkt3Z4q4QS3x0crIw0k69ViEkS
+    mUaobeVqfQY2Qh7bLnZLS02lXNdDfM9pgEu78qDF+GKWNkVpT8O/52xW7cN8vhcitg5M8U
+    tK1aBUcTBh4ioBAjJ0YeIL69jfFqlr1y+Iw6jq27OIHB5Fva3CJtj18l3LdmllvIZzOHRY
+    v9oyt7tmqRsEUyDnoTjzO6vorf9A9RnSD/nl1xX5X8mPKg7DVcpUF0TsWlHykZu4uRnqeh
+    aerCDPB0vIz5YjyXrzNnGPJkuzXoTEBscYqDMBIlSXHluTHum/8OJ/w1Y+T4Gjr+AWFDkC
+    VlrHWYKY6vYiq9JBW0/d0mO/U7j5H+D5B2xB7Mj3toId5uMg1PsVD+fyo6k0dBXdLCv0lc
+    30CXver9wQ/vxatWTa6yav4Q2jmuSYXzHZuDjz+gGohoubUXbo2oYUTXNeNsDf0NKEMEtT
+    J/FaBgqrQSEouy1+p/uVGmOJRfcCamU4Lh0cy0Lx1H76RrCR0cPdziC7UFuQ
+X-ME-Proxy: <xmx:b58qaxa_zLbAmjzujeYbmmVm7nx3OI8t50aHs-liFsLF5k8tD9rQSA>
+    <xmx:b58qa59d0TdaUqCMmfJpgYPPskuZxd6_aQxJvCQGqkE_JJFVrm0O9g>
+    <xmx:b58qazNNYFWhD-uPntDd3iPoijytJ-hefR0WCedoJkrBx0Os9fTR3A>
+    <xmx:b58qa2GCX2876amQUp4E8A88mBE21GU5ynYEiFTOw4uDny4Mm5MCfQ>
+    <xmx:b58qaxy30lPcXKACis11ej__blguuURcB_5NRae8HSL7ZsB2rtSMYd0U>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 6EB1FF80093; Tue, 22 Dec 2026 11:03:57 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,37 +76,61 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Original-From: Xing Ma <maxing.lan@bytedance.com>
-In-Reply-To: <jcm7wiif6fanc7lm7ewnt4rolsafo2hnr6cnacyxbbozncxoer@y453ray2gkls>
-From: "Xing Ma" <maxing.lan@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-References: <20261222112038.1308046-1-maxing.lan@bytedance.com> <jcm7wiif6fanc7lm7ewnt4rolsafo2hnr6cnacyxbbozncxoer@y453ray2gkls>
-Date: Wed, 23 Dec 2026 00:01:17 +0800
+MIME-Version: 1.0
+Date: Tue, 22 Dec 2026 17:03:36 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: zillowez@proton.me, x86@kernel.org
+Cc: "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
+ "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>,
+ "H . Peter Anvin" <hpa@zytor.com>, linux-efi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Message-Id: <5e819918-bc00-4dff-add8-893a231257f4@app.fastmail.com>
+In-Reply-To: <20261222-x86-efi-mixed-fixes-v1-0-80ec5efaa978@proton.me>
+References: <20261222-x86-efi-mixed-fixes-v1-0-80ec5efaa978@proton.me>
+Subject: Re: [PATCH 0/2] x86/efi: Fix mixed mode boot with RAM above 4 GiB
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 22, 2026 at 12:35:50PM +0100, Jan Kara wrote:
-> This makes some sense. But I'm wondering: Are you using blk-wbt somewhere
-> in production? Because I thought it's mostly replaced by other finer
-> grained IO controllers these days... Anyway feel free to add:
+
+On Tue, 22 Dec 2026, at 15:43, Zaid Al Shareef via B4 Relay wrote:
+> A 64-bit kernel booted by 32-bit EFI firmware (mixed mode) can hang or
+> crash early, with a black screen, when the machine has RAM above 4 GiB.
+> There are two independent causes, both of them a physical address that
+> the 32-bit firmware only gets the low half of:
 >
-> Reviewed-by: Jan Kara <jack@suse.cz>
+>  - the memory map passed to SetVirtualAddressMap() can be allocated above
+>    4 GiB (patch 1);
+>  - KASLR in the decompressor can place the kernel, and with it the
+>    trampoline the firmware returns to, above 4 GiB when the boot loader
+>    does not go through the EFI stub (patch 2).
+>
+> Both were found while debugging why a distribution's ISO did not boot in
+> QEMU with IA32 OVMF. I have not reproduced either on real hardware.
+>
+> Testing: with both patches on 7.3.9, the ISO booted 4 out of 4 times in
+> that test. The patches apply unchanged to v7.4, on which this series is
+> based, but I have not booted v7.4 with them.
+>
+> An AI coding assistant (Claude Opus 5.5 in Claude Code) helped to find the
+> causes and to write the patches, as each changelog says.
+>
+> Signed-off-by: Zaid Al Shareef <zillowez@proton.me>
+> ---
+> Zaid Al Shareef (2):
+>       x86/efi: Allocate the runtime memory map below 4 GiB in mixed mode
+>       x86/boot/KASLR: Keep the kernel below 4 GiB on 32-bit EFI firmware
+>
 
-Hi Jan,
+Thanks for the patches.
 
-Thanks for the review and the Reviewed-by!
+However, this issue only exists in artificial scenarios on virtual machines,
+where you would arguably prefer 64 bit firmware anyway. Real, crippled 64-bit
+machines shipping with 32-bit Windows would never have enough memory to hit
+this.
 
-Yes, we still run blk-wbt widely on general-purpose and mixed-workload
-hosts. While cgroup io.cost and io.latency are a better fit where
-per-device cost models and per-service IO policies are actively tuned,
-maintaining those configurations across heterogeneous hardware and
-diverse workloads adds significant operational overhead.
+So I don't think we should merge this.
 
-In those environments, blk-wbt remains valuable as an out-of-the-box,
-zero-configuration safety net to keep heavy background buffered
-writeback from degrading foreground synchronous read latency. That is
-also why this edge case matters in practice: under sustained buffered
-writes, wb_recent_wait() bypasses close_io() and lets async writeback
-expand to max_depth even while reads are active.
 
-Thanks,
-Xing
+
