@@ -1,149 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797917445;
-	b=A+Dp+8QRoiZfJfZ6R+SKGSODWF8sXDnknhUJ8uvP79KOA4+zuph58VcwBcj9o824LI52
-	 owAhs6yAe071TH7KqSGTC5yOQGlgEXcob6EPVu6ZSYVoYA8ce03RDsqW9XSTV9L1EPK6C
-	 MGg7WvcXJ0ysgmkBemvw+INDglxafZq1GpPnTA7d2opZF4WqiOgEfrcZS9d4hm7+Kx0jv
-	 mYCg283uYcYpY8snNuV3Lawe4QbayJyzAa33qvDDvYAzkEJlYvHrTwioUm+1hJKLAneO9
-	 VCLRhJ3kfLuIQp6sI0uA8C/1zesgqo6BZlDlIY4gGHlrqMJLr4sMmgKtlpIHwTO6Wfg==
+	t=1797917444;
+	b=R2KIU80oaJ7sYIOUmNUD0BJuOWQwWhu2CJEX36qE1VprHH9qwGMR44u66CoqYsxYEWS2
+	 3aoa8K8l90k7KCkdGiCqTkHWGXU3mLiRTCnJVRWxIPSO8WqkF8s4C6/0HdGYswLK4HzWV
+	 6tvbSPcI/lq4whv1srOmLy0QSOctSvZfHY/NtFHpEzVfikK0l4qzWqfIASfLphJLoE6nY
+	 vS5MCsSMaBEVV3Z1PIFdFVTtPf1HCuzrpPDQHeYw6PdXKvJ2QHxPi5oYECCzFatXjIQFC
+	 oDOrN4javdJiIhrb0WVx2w+TaOzAwRJkyjtl0kPiM4sKhDpjudwn+eQkuq7dh8WkBpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797917445;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=JL3Qgy6Zdu9V5GN8HWvkTl1Wq1sYl2OXZMXf1JcFhGo=;
-	b=noWl0nm4jM1EO4G2tyEyG8JmzG2izma1OuYkG8p9rpgaSl5SfRphJvn+JDGlGOQEPSpk
-	 SNnL+gQtjgZluoaQLB+9HCmmeR5DX/wx0OnU85EiekoytJroEAR+j4nigU/ODAaOtepqf
-	 K1PKbT2BTCAoJq9EaW4AHYi7XtB1IEvGFS0a1ch3Si66uwza4QyyPpeeBEkPWz+phE+4y
-	 eFqnP1xXJzwSfBF+MCrzCmPVe7YZqjRF19D3/MQEaFJ3bkF9MJLZj5oMk//6kbZL0pyml
-	 YznKjcT+OM0qzBy2CRiGSNcpp31ha+YsI7mOhgLdUNoJpP7oTWAlCKhag86uPG/zIvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797917444;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=H4UGWKxUlURPzr5s/tJAliLYieqkAbK30RX4dr7lA1I=;
+	b=J1Tk4V2lGx1o8qlMJtPH4lTxgMUW+ca1pXWUFiLKE0iG+iCSOSd8egelfr4oV4JDiZf/
+	 eWO5B9mJCPC+7ansEbbGwHwLOywn21IOx1J2V8xdsd3+gUrd4e/ck7rL6RRxI+zj/jqHN
+	 i7+YNbWoS6gzikdULfuTmUk/CO/uxKgmObGgniA9R55sZ9M+eFJwR5oOla47ZXe0TQkHZ
+	 MVryKb1kV2rZHCUMwNv/MuV7qc7Y26X/MmocUxmXK4D+zEUzaxJMl+jD1yQsLDiTDZ7ao
+	 0xgC3SaxbTYAFmBBtzKH9eABCakyOplcV8ZK9SVZBgwINrShzqq+pWY6NHg0kn9ZIlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gahingwoo.com;
-	spf=pass smtp.mailfrom=gahingwoo.com;
-	dkim=pass header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=HS71J74u;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kmUr5Btt;
-	arc=none smtp.remote-ip=103.168.172.159
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qbE2ERVU;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74C0F606A33C
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:30:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74C0F606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gahingwoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gahingwoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C38C2606A31A;
+	Tue, 22 Dec 2026 05:30:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C38C2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=HS71J74u;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kmUr5Btt
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id A59861400242
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 00:30:43 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Tue, 22 Dec 2026 00:30:43 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
-	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1797917443; x=
-	1798003843; bh=JL3Qgy6Zdu9V5GN8HWvkTl1Wq1sYl2OXZMXf1JcFhGo=; b=H
-	S71J74ur5S0Qeq+D2wEmnMPCX7eRolqLvSHdVqaoGQfKZUrV6GMDr6VnWCg+LrBZ
-	XwLynPso1EninXvkK3SSEiMSgau3S3UUTSI8B7mXeTQMgPq7bthW1s1+ay4ZcnY7
-	aH4pJd/OI0JITTJg7iDua9aIH1Z9VevBI7OJTpyR7WsAgsdqS7GzWA4XAdatH1C4
-	nJ2icYIvnHIsAwk8sNv9pEqu24lkcBRyzACoKdtyVOWNsuAQY179EoTkGDT+ZQrv
-	VA8o1jestpD7nEckpWdWNd5NLaPWaaDbeqt44HIemSWRWKZkkCvpZXUehFd0WgJu
-	FuiTTQmsoP4efnEGt2R2g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797917443; x=1798003843; bh=J
-	L3Qgy6Zdu9V5GN8HWvkTl1Wq1sYl2OXZMXf1JcFhGo=; b=kmUr5BttDGlzJfcJT
-	xHTCM3QyunxsRhzqKQZHrhVAahIoBacNvKWk0AxQYI0lfvGbDFXmGV110mYo2UKh
-	Rbnqwds8KMG/kElo1fRU5YDJd2ag8YdhD1Uzpa35X2AxUfKW8wpqhCIV+L16j8Pe
-	AttPnGiYv8TUxaaR/elYZ7zIjhEhF3S0jO5QP0liqV0Y1SNFU6KDEeUDAa4nn9gh
-	0AVbHmWDu/V0OTk1iRt8tVMiePE68UQQebEdqk0xFtCoVzJN+ymNIoWcUOYsXtSC
-	qcy/uAZkUpPBVKD+Cu2v+vHumLsPpMAche8Mm1mb2Yd3o7Mc6re94nW13wODu8+e
-	A2Xwg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=gahingwoo.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797917443; d=gahingwoo.com;
-	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:dRlyGE+TCsFZtM6g2qlKzGna3TsoKrMBjieWEiUhjH8wj2J
-	Cm9NwzfCcseYnH3Gj4SIDJFdtKHZFgocsJfBz5RuqhqY4x1glPPxOEJNkTZyMO7/
-	vvGLc2zv3rrhp4xWRXOL9P4JD8+oIXrlziJuy+kuG0dxIGFLHxQtUWUPXuSkXxTI
-	X+U21945gYuds29HW8nswd/ZHsM9h9RGMD47UEFZ7XE9T8kPhv9vNGtkKc7WYPaS
-	Qy5eo9+xf/uiWyqnmCpobt2/8JnLLJG9Eg5WtAVlBg05ZfCIhDECVNsm4o9YCwfG
-	XWT46FY9EmVWBsdXOpSynPZHm+xAqIWS7KJXzTw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:mO98Y35sMw2Ht9C0Zqk865Ra7CexTiw+lwsyC1A1q2c=:ANkstA5lYKTOgLdpX3zjs2D2gIDyAH3ceoRvnlM8StI=;
-X-ME-Sender: <xms:Agsqa7-GzB3oVukqzti4NZmTqFXvyCwBfyuftnRNulMxnacvH_DJaQ>
-    <xme:AgsqayHhqemH1Sx_btD4gWFP5qrYd3y2mKuXIdqmL3nvlfoBVsPuOsNTiC1B4d5pe
-    KNS8OmP8_8A0q261BKi3oPU62A1TpnmR4_00Km6fUQIxqnDI_3gbvo2>
-X-ME-Received: <xmr:Agsqa0kC3uHpF8BNCkbl64r-iZv8wrqgNs1UMU5lRYunVfL8BrRQlH_knYxUsHiTR9BGUEpQnlDS7opqzUcDVQaIb6d2tox1ZVCfMSPXmg>
-X-ME-Proxy-Cause: dmFkZTEd6pAJDXwq+2rzR/auOvu5FL3o2HMjGiwNUXaWZ8QvQFCIp2UeBxSbuH6wR2/1QZ
-    Wu5Vz99WPpoGPmdjPSzmySqxEm3HF2l5A67tCawzJBRWYP811deoZbYdTLT1eK+Y4rrUWw
-    sAmGb16lwLIoxht2TPWOchT23wie4eQfZFJLdMYIwtuCKx3SbLLDWK+wbSbWEQBdxM5ssL
-    eNe51SdFCdcKH/zJmFsuvHn2eIcCg3tZIpFbP1PZT9sIUI5JzivzyCfrmcITTYTKeIvWBH
-    4sZK5JIRcfdliqJJD9Va6vxt0hvEPetvqQQBOG5Ycu32E6OqtoV4EqP7nVS+1yCfSFz2Mu
-    tbnZCEtzk3/F8yLiu+PvBc7CkRDPKgz26Zzc1u9dWjtojRdXay/ns+nTIShE+OUBgtmByE
-    KpaHVf1ybnvpsdedYZ5iehshA7QD2NxQrRMz56HzyjuO4ELFzh34eossjGI/ZBK0GIWy/K
-    2WBlgSQMaaFg8AUaYPmbkJ+WQTGN06SE/dXU983QdH25SAOPqIFYwxYBjbmXUo67BIkfTs
-    ACwIVd+VVDKyv76lfr/gT2Jv/ySca0g1u2EYOM2Zh4NubUGfoXVOqoMLlv2fSydA1vWMwJ
-    /dkaPWHUpPtj0ShMVM8vUFbejIVqHIhk4EE0Zw+4vngMTL3BlMHEZf+8qJSA
-X-ME-Proxy: <xmx:AgsqaxdKgFiyGJXx-ak9_Xxq6svS5763NIy5NMpEzb4PJtXWGnlBHw>
-    <xmx:Agsqa6DHnP9FRswphVjNjNLlejJdISI4kGIPym2CKefKv0AMpJmtZA>
-    <xmx:Agsqa4yLwkoog8Hem3T3giCIDpAz4PF-raPY0HP9iO3_dMgEeL195w>
-    <xmx:Agsqa6jqLLV5g_ykDfEGvhjr73Q06SrvY56dVa3MaBqtvZUUZybZVA>
-    <xmx:Awsqa5QN5kU1faHFa3yeXCythgLvGwG1R5_NjI6J08pOgOMHs9H7_iIf>
-Feedback-ID: i7a5e4b5f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 00:30:35 -0500 (EST)
-From: Jiaxing Hu <gahing@gahingwoo.com>
-To: tomeu@tomeuvizoso.net,
-	heiko@sntech.de,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	joro@8bytes.org,
-	will@kernel.org,
-	robin.murphy@arm.com,
-	p.zabel@pengutronix.de,
-	ogabbay@kernel.org,
-	zhangqing@rock-chips.com
-Cc: ddrake@baylibre.com,
-	royalnet026@gmail.com,
-	sidong.yang@furiosa.ai,
-	ulf.hansson@oss.qualcomm.com,
-	abel.vesa@oss.qualcomm.com,
-	sebastian.reichel@collabora.com,
-	chaoyi.chen@rock-chips.com,
-	shawn.lin@rock-chips.com,
-	finley.xiao@rock-chips.com,
-	diederik@cknow-tech.com,
-	alchark@flipper.net,
-	leonard@lausen.nl,
-	vlwwwwww@gmail.com,
-	jeff.hugo@oss.qualcomm.com,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	iommu@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v19 2/7] dt-bindings: npu: rockchip: add rockchip,rk3576-rknn-core
-Date: Tue, 22 Dec 2026 18:29:41 +1300
-Message-ID: <7031c1b5dc20ae3b41cd1278887d6435950b42e7.1797916149.git.gahing@gahingwoo.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1797916149.git.gahing@gahingwoo.com>
-References: <cover.1797916149.git.gahing@gahingwoo.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qbE2ERVU
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM5UBHD2101282;
+	Tue, 22 Dec 2026 05:30:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=H4UGWKxUlURPzr5s/
+	tJAliLYieqkAbK30RX4dr7lA1I=; b=qbE2ERVUgZz5PHT4yEKXFebOkajAVBfu1
+	TG7c83LmjxbUlNxsVrflnth/Uphba9JkuCz/pIlvG7+l5b9HgqZSCms3bWAvqSgP
+	yPOuMFWTYa/67gsfWoUjsUUcyK51UG4htfWByUvFC4lMXpOWJxcKO717KBqQtQP/
+	RDX2lC4mfITyflIMozEqKM+AaDZ52a+fzBaocdO/KosLCV5YxFMAcyKgegeMoQCt
+	fkyK3H1YSRaP3ahsjn2/tzFXQZ8GXE6/MyDwpeuBKE79l0gnjcieSYmCT2ynb6Tf
+	+fOKFF/c+OLBEp8ygBJiNloI6xk+NTxbB0hPLyKKebijcdY6CaMmQ==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkpm4p4s-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 22 Dec 2026 05:30:41 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM0nWNJ3462717;
+	Tue, 22 Dec 2026 05:30:40 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp4mvfn0d-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 22 Dec 2026 05:30:40 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BM5Udcb34603684
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 22 Dec 2026 05:30:39 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id E12E05803F;
+	Tue, 22 Dec 2026 05:30:38 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A74E258056;
+	Tue, 22 Dec 2026 05:30:35 +0000 (GMT)
+Received: from mahanta-jambigi.bl1-in.ibm.com (unknown [9.123.8.4])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 22 Dec 2026 05:30:35 +0000 (GMT)
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+To: Keqin Zhang <2024302183046@whu.edu.cn>
+Cc: "D . Wythe" <alibuda@linux.alibaba.com>,
+        Dust Li <dust.li@linux.alibaba.com>,
+        Sidraya Jayagond <sidraya@linux.ibm.com>, hidayath@linux.ibm.com,
+        netdev@vger.kernel.org, linux-s390@vger.kernel.org,
+        linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Mahanta Jambigi <mjambigi@linux.ibm.com>
+Subject: Re: [PATCH 0/2] net/smc: fix smcd_dev_list.mutex deadlock and report abort_work deadlock
+Date: Tue, 22 Dec 2026 11:00:33 +0530
+Message-ID: <20261222053033.43989-1-mjambigi@linux.ibm.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <179786034284.243262.2688210120634045599@whu.edu.cn>
+References: <179786034284.243262.2688210120634045599@whu.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -154,100 +97,110 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxNSBTYWx0ZWRfXxOaprvmUDr0s
+ hs72+Tj19qpbDeh4fItH2ppja12Txskm9Pz7w1Dve76y7SBofLK25Wyc1yxN6hfJR79iYHiMMG3
+ Fv6ehtOMynmM8rAMAigqepKhkBOlSItwMB7LBuMnor3jHeYoDM6A+np31Nf4zelXhxQLW3zfxGP
+ oOMaHVcwWLuZvg+fPkCyLVivEz9I55b9b7XHONFkfcPESk43jr7lQk25BlcVBCZnyQg8s1tVHS/
+ u/WRW+uRybQX6Qd433+WUSJz/eGMY5HWxZc3i1pRl/eCp/OA/xULm0o75NNIygvhianFhd2khpo
+ y/+mzthMJysWrJaYtscFvT6eWziCQpOCJA9RVotxwgzXRaIkphs83LRReR7cwirRT4qLhBZ0S7L
+ 5qU3d2HrggUhB2ogNtRPOshLXHDM61IzUwpHgvNR312OW1arT7GCiL376b+rpl2EJQ4jMfVYvp2
+ 0JF4A6FKwO/EaLrVWgA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxNSBTYWx0ZWRfX3aDFrECs+a0P
+ Ne23zON2wnYKntc6G8x4ZYz3lfHIfgJoUbJqFi9jGDqEFLAkKop60K1sDck8YVg224y1WYojTl9
+ yC0TK3/7M9r6+/SiSkt1dx1lkmxY9SA=
+X-Proofpoint-GUID: UzLISaYOPlYmVysACHJOTXUlYRDdKVWO
+X-Authority-Analysis: v=2.4 cv=fphJ914f c=1 sm=1 tr=0 ts=6b2a0b01 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=gMpYsTeBeRlLV07DBYwA:9
+X-Proofpoint-ORIG-GUID: LtAj34GOV5QkNpR5Zj7lSdULk-ZOAo2D
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_02,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 priorityscore=1501 lowpriorityscore=0
+ clxscore=1011 malwarescore=0 adultscore=0 impostorscore=0 bulkscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612220015
 
-The RK3576 uses the same NPU block as the RK3588. Each of its two cores
-has six clocks (aclk_cbuf and hclk_cbuf on top of the RK3588's four), one
-reset and no sram-supply. Describe each SoC in allOf; the RK3588 still
-requires sram-supply.
+> smc_lgrs_shutdown() holds smcd_dev_list.mutex while calling
+> smc_smcd_terminate_all(smcd) -> __smc_lgr_terminate() -> smc_conn_kill()
+> -> smc_close_active_abort() -> smc_clcsock_release(), which calls
+> cancel_work_sync(&smc->smc_listen_work). Meanwhile, smc_listen_work()
+> calls smc_listen_find_device() -> smc_pnet_find_ism_by_pnetid() (or
+> smc_find_ism_v2_device_serv()) and acquires smcd_dev_list.mutex. If
+> smc_listen_work() is running and waiting on smcd_dev_list.mutex while
+> smc_lgrs_shutdown() waits for it inside cancel_work_sync(), both
+> deadlock.
 
-Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
----
- .../npu/rockchip,rk3588-rknn-core.yaml        | 40 ++++++++++++++++++-
- 1 file changed, 38 insertions(+), 2 deletions(-)
+I don't think the two ends can meet. The conn is registered in the lgr only
+after the device lookup: smc_find_ism_v2_device_serv() takes the mutex for
+matching, drops it ("separate - outside the smcd_dev_list.lock"), and then
+calls smc_listen_ism_init() -> smc_conn_create(). The v1 path is the same:
+smc_find_ism_device() takes the mutex, smc_listen_ism_init() runs after it.
+While the listen work waits on smcd_dev_list.mutex its conn is not in
+lgr->conns_all, so __smc_lgr_terminate() never waits for that work.
 
-diff --git a/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml b/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml
-index caca2a4903cd..2eb9337819e6 100644
---- a/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml
-+++ b/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml
-@@ -21,6 +21,7 @@ properties:
- 
-   compatible:
-     enum:
-+      - rockchip,rk3576-rknn-core
-       - rockchip,rk3588-rknn-core
- 
-   reg:
-@@ -33,14 +34,18 @@ properties:
-       - const: core # Main NPU core processing unit registers
- 
-   clocks:
--    maxItems: 4
-+    minItems: 4
-+    maxItems: 6
- 
-   clock-names:
-+    minItems: 4
-     items:
-       - const: aclk
-       - const: hclk
-       - const: npu
-       - const: pclk
-+      - const: aclk_cbuf
-+      - const: hclk_cbuf
- 
-   interrupts:
-     maxItems: 1
-@@ -54,9 +59,11 @@ properties:
-     maxItems: 1
- 
-   resets:
-+    minItems: 1
-     maxItems: 2
- 
-   reset-names:
-+    minItems: 1
-     items:
-       - const: srst_a
-       - const: srst_h
-@@ -75,7 +82,36 @@ required:
-   - resets
-   - reset-names
-   - npu-supply
--  - sram-supply
-+
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: rockchip,rk3588-rknn-core
-+    then:
-+      properties:
-+        clocks:
-+          maxItems: 4
-+        clock-names:
-+          maxItems: 4
-+        resets:
-+          minItems: 2
-+        reset-names:
-+          minItems: 2
-+      required:
-+        - sram-supply
-+    else:
-+      properties:
-+        clocks:
-+          minItems: 6
-+        clock-names:
-+          minItems: 6
-+        resets:
-+          maxItems: 1
-+        reset-names:
-+          maxItems: 1
-+        sram-supply: false
- 
- additionalProperties: false
- 
--- 
-2.43.0
+The cancel_work_sync() leg is also unreachable for a handshaking child: it
+stays SMC_INIT until smc_listen_out_connected(), and
+smc_close_active_abort() does nothing for SMC_INIT, so smc_clcsock_release()
+(and the cancel) only runs for sockets in the active/close-wait states,
+where the listen work has long finished.
 
+What terminate can do is wait in lock_sock() for a registered child that is
+sitting in smc_clc_wait_msg() for up to CLC_WAIT_TIME while the dev-list
+mutex is held. That stalls other listen work and new connects, but it
+completes. If you have a trace with the listen work blocked on
+smcd_dev_list.mutex while its conn is already in an lgr, please send it; it
+would change the picture.
+
+> Collect all SMCD link groups into a local list under smcd_dev_list.mutex
+> and smcd->lgr_lock (mirroring smc_smcr_terminate_all()), release
+> smcd_dev_list.mutex, and then call __smc_lgr_terminate() outside the
+> mutex. Active link groups keep smcd->lgr_cnt non-zero so concurrent
+> smcd_unregister_dev() still waits on smcd->lgrs_deleted before freeing
+> smcd.
+
+Two problems with the implementation as sent:
+
+- __smc_lgr_terminate() lost its soft argument in 5ddb3125d457 ("net/smc:
+  kill the SMC-D receive tasklet when terminating a link group"), which is
+  in net-next. __smc_lgr_terminate(lgr, false) does not compile there.
+
+- The patch drops the lgrs_deleted wait that smc_smcd_terminate_all()
+  performs. smc_lgrs_shutdown() depends on it: an lgr that is already
+  terminating makes __smc_lgr_terminate() return early and it is freed
+  asynchronously, so shutdown can return with lgrs still alive.
+
+If the goal is only to keep smcd_dev_list.mutex out of the termination,
+collect the devices under the mutex (with a reference) and call
+smc_smcd_terminate_all() after dropping it, rather than inlining half of
+that function and losing its wait.
+
+> I noticed an AB-BA deadlock between smc_conn_free() and
+> smc_conn_abort_work() on the socket lock (&smc->sk).
+
+This one is real, and we are already tracking it. Hidayath Khan has a v3,
+"net/smc: fix abort_work termination in smc_conn_free()", that cancels with
+non-blocking cancel_work(), checks conn->freed in the work handler and moves
+INIT_WORK() to smc_sk_init():
+https://lore.kernel.org/netdev/20261006073550.1595003-1-hidayath@linux.ibm.com/
+It is changes-requested in patchwork.
+
+> I am sending this part as a bug report rather than a patch because
+> temporarily releasing lock_sock(&smc->sk) inside smc_conn_free() inverts
+> lock ordering with smc_client_lgr_pending and smc_server_lgr_pending on
+> handshake abort paths and opens a mid-teardown window after conn->freed
+> is set.
+
+That reasoning matches that thread. Please post this analysis there as a
+reply; it is useful input for the v3 rework. The asynchronous-cancel
+direction also runs into the lifetime problems you list, since the work
+still takes lock_sock() and touches conn.
+
+Thanks,
+Mahanta
