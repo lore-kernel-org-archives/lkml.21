@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797954874;
-	b=ylN2I0/TwOfysIP2j5iQNLwY0j940k74Etpp93OKLnRgx8qw+plgs705S/WJNVKHjKGb
-	 Zm6IS9ldkleuZ/e97DvmOeusPY9YryBO+LG12gGMd5Gwzn4fC4AzhsWO812m2C1MDqPc9
-	 ERIx3OyHgodCDk9S7sp85swf1MDoGvMWDTagaGZQjjd9TcT+aIgYissZxuvDEpUnxpeIt
-	 A0WG7/LLZME2CI7iyGvdiUZyt3uYIULYbBZJVsWJ3YTEKAgeHrYx7s6rxEueD6gf23WW9
-	 YsEoDCorPqzcTtPW5YlWR5jCXmIWxImhPr3FLEVrXtufrT4pNUbczhQ7K7Yjus6D0Ew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797954874;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MbtBXyjCJ9HeFf0xcy1DmMjwFUt1YGWu7OXyKrcJDxA=;
-	b=WFfywzTGMKfj70AdxnLJXesOcLIQ+PoyrBoayHMM7Vb9g2y+rztPYgtrOGoBi7IQn+4x
-	 dyttqHsSM+txwnvqcRNKy2bfsyguN94dTtcxWhw9NnsUmKQmoVUx6ptobwO2csZkM0pfX
-	 Ekw3cjnH+GaqG8PPoqO2DV9Ka6eT7EVfqEpdwm+kKg+FET5zhF6xJQMa+NI/QBh+y8eQD
-	 lZ9DGTbgMELM9LM5iFGDYjmsLWt2CIakPZvHH0qhiA/mFdOqgTzTRxsKhJ3yd4Z3gWUqd
-	 V8aBFwAGSqKRQGuEgfIJAgYno1qNYgTvTZlt9HbP+cgxS1dLBLi2Dz1J7wHWUe/5Ayg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fBqIFrML;
-	arc=fail smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCEA606A33B;
-	Tue, 22 Dec 2026 15:54:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fBqIFrML
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797954874;
-	b=y4Cx8LW8zllet9IO1PPJRUxRPxIUWlUi3nCM0jomohsFmJqog3OWNwb8b8y/NBXGo3SX
-	 NSuv9YLSKRyWJq91oeMEndO7dLEHg3mDiVRxS2jt+P3W3kwT7z5TybP1YmZDpakflJVN6
-	 U/0Ke7+K9YJ/7HO1xBGdjoBszMPQ0siuvHxAtp6MBHX8QjjFuxGpsqgDutV1vY/9LFlvv
-	 3vr5p0rhKu50X55O9/PbPU4bS7tdIphJ7HEi/XJiej7okFtFrKLw/G9TdK0rCMtpHn2oQ
-	 1QmcyhKXNGHPRD2JMF8vp/lbpbT7jHDNQivCrOVqeivZLrxEeLT0H196l3+aPWwbHHg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797954874;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MbtBXyjCJ9HeFf0xcy1DmMjwFUt1YGWu7OXyKrcJDxA=;
-	b=Nrh7LbdToxs/ZS8iQ2B+nw1kd7G81AQd+3H9bnR4sb69bBRJ3wlVnCg2QURfVWxN+ygx
-	 QugH5Hsqhez+afOQ0HaH6MrTYWe0t7eJW5GXv3xXKY4thTZRvVG20pTKzc5/NU/McgqsW
-	 KQ887dZJ2/guizsMNMDcx8WBjRZg7kkoS+WXEt9QsmC3jPYNu/hGe43yOhHUE5rHCcRun
-	 Kx6sxoSZHh0nhkJV5UwEexYNyolVi/EA4DLlF/h+4KheIN7R9q6x4h1JzErIibwLloSFD
-	 NIMu8poE0Z/2Ii44deE7Pe7zoUxKsxitfPoymAmGFcDbkMxgvrWhF7mov8CRbbiD3sw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797954941;
+	b=wVODgcM1TJMBbKwT6uoum0im7nG/xGsf/dAuXzxLRu4bjsMYV141V1Uhbodarw+gdrvM
+	 1oUu/LLY7zA63m7kuWRf7GN7Z4mlU5xYWRifrA5Cf9Mo4lIUGG4S7vAfRlnp1TWtt0qpO
+	 FhOMgMViEiOCKIbDT8CH2lgLVrPZcPr0zXi6MTmaxdye31X+uEDlTcyzWfql14Y1qkR53
+	 olif6MklVZ+YqRTMSSCp1ef0k/gLIzpNjs70J0sckvqECp0Uz7pIhxDXR7JtoebF1ival
+	 limZlwmhNwynCKwbmQ+0xfqTLruymZ84gmVGv21QQjhc5/JuRePWNPMeA84bissvSug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797954941;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/fP78aflyyImgF4JF6HRwIvDwb57OkZdOsQRzDz4KOE=;
+	b=bCNzJ+WIqaV8yNpq7q2h7bcujJydlBFbzhsblWNvkfB082vW0i9PYPV531VOgWU7MyWc
+	 n37QPJck33n9mgMyN6ST8pc9vcLRcfCDLwubmkZkPhFDA8rxrPmTrY1XK0TeTezCvrzRJ
+	 g23dl1YfIBP8odZ2e0Je4iQX4BToHbf47doPkgqU4I3s5IoALAWs2Qj9Ixo/Ieq4qXyPk
+	 6y50TsAGRMn/V7I3PyA3gGJAqW/GonuM2LQmhU69mV2Kx5aiZSeh52LluJAJM3k/P7J1U
+	 lCz7wgrqVm2T8rZpe+EJecScP2eAUt3KhjlOG+wHbPzSPFU4INTLWs5iyOyulrHlNXw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ubKHogpB;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8668F1F000DB;
-	Tue, 22 Dec 2026 15:54:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797954874;
-	bh=MbtBXyjCJ9HeFf0xcy1DmMjwFUt1YGWu7OXyKrcJDxA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fBqIFrMLqrBZk+uoHBdJF38y0Na5O+RUpnw/T4T3DLFRsgLdAk8lyRQ5JR0B94ZKl
-	 3N4ddOpNTK/OHLbg6apKUfNthRGjFMU/qeIah7pVTUG0OkdsAHV2VvyV7R+3xh4/N+
-	 t0Z1rycjVPs/kmV8MfzlsxhHFI0lkZWPMngxVWyJWZtKKEobNa3B39ERgOeVGJfFID
-	 hwlgOQTJHd0hO2wen9KWeju5HLfIGMSI1wb49TmnnmrVBLaLuictOgTkPkarhAXGwF
-	 o7knpDhHOSdR2WQ8t1rxw/DNt2tPJrdtufcWBjdE8wuuhRGlAF8w/tEpZmr7YCqin7
-	 VVoYw9q9pGcng==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 124A75686E;
-	Tue, 22 Dec 2026 15:54:33 +0000 (UTC)
-From: Liu Changjie via B4 Relay <devnull+liuchangjie1228.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 23:54:28 +0800
-Subject: [PATCH 2/3] dt-bindings: arm: rockchip: Add Tronlong
- TL3506-MiniEVM
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD8A7606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:55:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD8A7606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ubKHogpB
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ecce8cff9aso644513f8f.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:55:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797954939; x=1798559739; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/fP78aflyyImgF4JF6HRwIvDwb57OkZdOsQRzDz4KOE=;
+        b=ubKHogpBLVSW6MlR+DgVww3bUAacHQF/RF1rHGF5bRPKnXVWVWB9Ij1TP3bKWz31Lo
+         +n2sfTH2QIrkJMri3NNX9DA5yH0zcfitOHtdRNvUGgMM09woya6eTceFID7b4/o6dgtY
+         +q7CLgqSuPBDu2FirtlgxgCbymNP53rtCxpzCeJZgVoHZxsKHvSxWhjcLd57O2GyqZ1Q
+         BBQrhYxB6CoaEOc0sf6e2OU81E0fJLjbINJM3moHbpB7X8J40n6nMTkPNJRqCaUgbY0m
+         Aajzzsgt5o1uOPMTIjjl0G10t4ZKEX0r899HDqB5NKGaACn+ThGG2EVZQ+3d0lvtkSnX
+         xfGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797954939; x=1798559739;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/fP78aflyyImgF4JF6HRwIvDwb57OkZdOsQRzDz4KOE=;
+        b=Pk444VPyesCu9gJAFxmkZON42XhNE1wYvtFHbJMOi/SAkNUXpyFeXu3G5J56NGyIYZ
+         pqh9WFmsthvIfcxcjvU5boJSGkbHhxJdtjWrDVbRtRO5H/OzeurJd3pznLlSff16+dje
+         Gh2CZAFUvWoT0CeYAwDd1HqxYKZqCbQx06yyQssqaIF2hVlRmJFMg8fridRXF2peXAf9
+         vfED6iSRoTrd0FFVjt9N/dhgAXxyc1KMSuJpZbHjrS7OzrLqmJQ81zmoMQSvBQaqfLm5
+         pxSIw1sBtLEWiYr2eKpo7mb2+7alg8DpoFd707rcKwCJH0YsEARD5C4t3PgIJnsk/2iw
+         Kr6Q==
+X-Forwarded-Encrypted: i=1; AL+hErEwoQS9HNW10KBdhhT/11ukPxYm329gptjtfPHff+qmzheb6iqNZ9gXqzhzYDPDkZxHgNv7VzvtyxI1EpA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLJjgDPd9kkdS4MK2krwE8xbohBWsBFD2mp8iCk5tl9gpRWoog
+	u3GtX1/5DhaObTMKE1W2gpHNVSfjwhyud8tUc12N45dpiKMRYB+pT2I+4HiLAOzD
+X-Gm-Gg: AZFdTZfxdpAns4UWpWBJCswSNyfkfV+7pRRrpVAeREp74ZEtcP5I/jXghsLVcrueApY
+	n+mHkbrrNM2324i8IbMcvBWHdPKwS4w/9Rt2sR385WDzT5iQ+OlEX2XORh7GtAECSKOqF+D6FMZ
+	95s9lqTFnpN7+uuN2/fYBOWwfphK5rKp6i/U+F2p3PYHm2+m9lfPVCayeLeNkty7HI2UKsVKkio
+	joqGxE+uxn74i4hHUWy8E0H6EKJP7R7TtqBlWFAsEBpOkow+BaAPva5YbSBIUkx7zkY0Zg8PC+6
+	Ag7fIe3w/zT3+t24DVEl0nHMbEKmQlXk8jnZmCdkBAxQc2Do7uR3rGuloNmB82zg5Ytj3lS3WIr
+	Clp7K3HGo41Rg52eitdX0gRLMuQI9qa6Kr6CYV87y7lADdLFZO3A1crlVgRevdBnNSeNalDx/D/
+	Y6Kk3mHP4Ofj4b8z8SDJAkhSJ6lq2YDq/5M6r1NB3yGeROpUAuaiCQisbJow9qjvjc59Xa5LfFY
+	nz8txyP3Ss4zwvJOSa0a0RGQ6WjvNs8OCP9upL2v1BTdZgqid1+eLQzMVvEf7K0nL3ZTFkNbLGn
+	CkCCZ2FOvglCFTEfsjz74UQ1qs8nZkNLKn7Cv2KsjOaxOlocMvqqmhVYoKUHW/wx6wSqya+k0U5
+	zP9mDzawoDEUZSYlC907Lx6/49NB97xU8QtjH9OC5Q/h2/tQXe7e/ootwKvvm
+X-Received: by 2002:a05:6000:471c:b0:4a7:b365:19df with SMTP id ffacd0b85a97d-4f00e0e021bmr5612280f8f.35.1797954938920;
+        Tue, 22 Dec 2026 07:55:38 -0800 (PST)
+Received: from salem.tailf58dcc.ts.net ([2a02:2f0d:d408:6400:2cfe:4331:e987:f2e4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19de514sm24022684f8f.35.2026.12.22.07.55.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 07:55:38 -0800 (PST)
+From: Lorena Tanase <tanaselorena3@gmail.com>
+To: sre@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	daniel.baluta@nxp.com,
+	Lorena Tanase <tanaselorena3@gmail.com>
+Subject: [PATCH] dt-bindings: power: reset: Convert Axxia reset to DT schema
+Date: Tue, 22 Dec 2026 17:57:56 +0200
+Message-ID: <20261222155756.17593-1-tanaselorena3@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,62 +101,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-b4-tl3506-minievm-v1-2-c48bdb63d136@gmail.com>
-References: <20261222-b4-tl3506-minievm-v1-0-c48bdb63d136@gmail.com>
-In-Reply-To: <20261222-b4-tl3506-minievm-v1-0-c48bdb63d136@gmail.com>
-To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Jonas Karlman <jonas@kwiboo.se>, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797954870; l=1114;
- i=liuchangjie1228@gmail.com; s=20261130; h=from:subject:message-id;
- bh=V38WwMLaxBtO2J4uehhoTr3ERRcN+LUYu4qP+ilTl68=;
- b=fXg1ENkbic21+GU6JUr0q4AMCY+X+2wRPaJ9d49dZcUXow9y4NHkQXD92MnYNhFpMLlhqyGjG
- 8ksZI2d5ZI1Dhc6qf51zmzKEemgR3HElewjml90i7fJeit1yl3IONlM
-X-Developer-Key: i=liuchangjie1228@gmail.com; a=ed25519;
- pk=i6BFrdiJNG0UOwuAiyXtF9ecxYEuqwWBjlQd1+CLrx4=
-X-Endpoint-Received: by B4 Relay for liuchangjie1228@gmail.com/20261130
- with auth_id=1931
-X-Original-From: Liu Changjie <liuchangjie1228@gmail.com>
-Reply-To: liuchangjie1228@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Liu Changjie <liuchangjie1228@gmail.com>
+Convert the LSI Axxia AXM55xx reset binding from txt to
+DT schema.
 
-Document the compatible for the Tronlong TL3506-MiniEVM with SPI NAND.
-
-The SPI NAND module routes SDMMC to the microSD slot on the carrier.
-The eMMC variant lacks this interface and would need a separate
-compatible.
-
-Link: https://www.tronlong.com/productinfo173.html
-Signed-off-by: Liu Changjie <liuchangjie1228@gmail.com>
+Signed-off-by: Lorena Tanase <tanaselorena3@gmail.com>
 ---
- Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../bindings/power/reset/axxia-reset.txt      | 20 -----------
+ .../power/reset/lsi,axm55xx-reset.yaml        | 33 +++++++++++++++++++
+ 2 files changed, 33 insertions(+), 20 deletions(-)
+ delete mode 100644 Documentation/devicetree/bindings/power/reset/axxia-reset.txt
+ create mode 100644 Documentation/devicetree/bindings/power/reset/lsi,axm55xx-reset.yaml
 
-diff --git a/Documentation/devicetree/bindings/arm/rockchip.yaml b/Documentation/devicetree/bindings/arm/rockchip.yaml
-index a9f196c26..6c3ebb377 100644
---- a/Documentation/devicetree/bindings/arm/rockchip.yaml
-+++ b/Documentation/devicetree/bindings/arm/rockchip.yaml
-@@ -1411,6 +1411,11 @@ properties:
-           - const: tsd,rk3588-tiger
-           - const: rockchip,rk3588
- 
-+      - description: Tronlong TL3506-MiniEVM with SPI NAND
-+        items:
-+          - const: tronlong,tl3506-minievm
-+          - const: rockchip,rk3506
+diff --git a/Documentation/devicetree/bindings/power/reset/axxia-reset.txt b/Documentation/devicetree/bindings/power/reset/axxia-reset.txt
+deleted file mode 100644
+index 47e720d249d2..000000000000
+--- a/Documentation/devicetree/bindings/power/reset/axxia-reset.txt
++++ /dev/null
+@@ -1,20 +0,0 @@
+-Axxia Restart Driver
+-
+-This driver can do reset of the Axxia SoC. It uses the registers in the syscon
+-block to initiate a chip reset.
+-
+-Required Properties:
+-  -compatible: "lsi,axm55xx-reset"
+-  -syscon: phandle to the syscon node.
+-
+-Example:
+-
+-	syscon: syscon@2010030000 {
+-		compatible = "lsi,axxia-syscon", "syscon";
+-		reg = <0x20 0x10030000 0 0x2000>;
+-	};
+-
+-	reset: reset@2010031000 {
+-		compatible = "lsi,axm55xx-reset";
+-		syscon = <&syscon>;
+-	};
+diff --git a/Documentation/devicetree/bindings/power/reset/lsi,axm55xx-reset.yaml b/Documentation/devicetree/bindings/power/reset/lsi,axm55xx-reset.yaml
+new file mode 100644
+index 000000000000..93851b6bd313
+--- /dev/null
++++ b/Documentation/devicetree/bindings/power/reset/lsi,axm55xx-reset.yaml
+@@ -0,0 +1,33 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/power/reset/lsi,axm55xx-reset.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-       - description: Tronsmart Orion R68 Meta
-         items:
-           - const: tronsmart,orion-r68-meta
-
++title: LSI Axxia AXM55xx SoC Reset
++
++description: Reset controller for the Axxia SoC.
++
++maintainers:
++  - Lorena Tanase <tanaselorena3@gmail.com>
++
++properties:
++  compatible:
++    const: lsi,axm55xx-reset
++
++  syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: Phandle to the syscon node.
++
++required:
++  - compatible
++  - syscon
++
++additionalProperties: false
++
++examples:
++  - |
++    reset {
++        compatible = "lsi,axm55xx-reset";
++        syscon = <&syscon>;
++    };
 -- 
-2.98.0
-
+2.43.0
 
