@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797930003;
-	b=F18K07FgKnKHzM6xmEucBYQvSzCXSh5i4b2/80E2aWDkjEzECFyvBqhiKp1A6B0Y0CZj
-	 ZYEXtVn0uSwuh/+FvNIxKomBAS9EEyC3q+9xkojnnnYtbqa+U/GabCt+tXohsN/x1x9Sh
-	 zZRpvTCH0cRKHhSeEW/YAg/K/0urolZw5HOyiw+x+o65FRllrbpSCqgU9Ls7RhIP3mh5W
-	 1J2nJFQgPfFULqlgk6LOaN0xBjBuuQc64vp1IpjsDisT8CaATxNl3nAEWMve/XzCNZt+j
-	 4ruDBx6ptan6f0W1G7fV0s8ibMBmepH6DSTzE5kA5ldq+0nQV2Gdl5kEtHGwwnAm8Lg==
+	t=1797930040;
+	b=IE93tX7qMsj/jIH/AfoNoWxYxjrKcpdjEiA9/9VetdrNitaTNedYaOHUyOErfKcilBCL
+	 Mp3uqCrFf4QSvi56MIGab3G6HE3G5jlDNNcENNrOMbTnLubMy9vGe1lbU6EF4TuuvZ4aL
+	 T768MrwxRGKgA/TJ5xhAzwP9xZVaIKBp9JvqT4jO9+YJTUPtfMzDW9wbHfrnQYAmo9yNd
+	 f/XMTsnUBtnrCOnHdMfUM4mx+FzOjmCXtQSW4zJVytNS8g7j7+MmqxHmJ28tI1R99JuSH
+	 XA2N7lpeznHn5WxOyYRScwQ2kL1fqjxGITIb7vbLf/7m8ERKxeLLN3SwDCch496d1ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797930040;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type;
-	bh=E4IVk/gcC26JHQk/+5GOLM/MlLCc5DA6auvdWMtnZ2U=;
-	b=ZShVLBBw1U/5MNqHQVazBf+fqjYxf71MmT2UmgT+O2Uy4lNDAhpQ3/xelL1pMP9Ceo9j
-	 P9+YVwY6rmJo2GypIe3KZeMWl8C4Mla0xVYLkNpJcG5lLmHt/VwF4HT+YXMJ9gqEOg9QV
-	 5emVuq67rA7uuqL3JZ1gDogaCQHKgQ/bgiKIuopqF0edWaxqkQbSQIBaH/yosRd81jk/5
-	 TCKCDvf2W4hYpKREh81oE0ymIaNfAJN3q9whyKMHP6oWAynIYZ/haogk9It5Uu2fkrxti
-	 09QBcsWbov6cpQ9kE2XOwYvW0cbGFSWvFYkXKv95Ouo1M3p//OBq6/RNT/++KLtOlZA==
+	bh=AQBcJGusWw8pm5DlorClRGN4aAyqXyMgDkzE0gbntww=;
+	b=XrL8egkVYMQwTUe/WxohDExuxe8O8YKl+2Ymu+M4spcRx4dutQogDVOb+ZmRTfMDxdoY
+	 /tgXBLKZLAOAUSvjVIJYT77wGroxST5xA1GqyoCqEDStiO5fOmItw7kND5B/c9wuJz5ap
+	 GkuIF39jQJLNF2oXv8Evwb54EEEede0rTiCx6s15PhhcI8o4S1ogNd/ypgf1ors5rKwLR
+	 Juq4zpiKpRy8UYj6co+ovuXYyDTAeG9KZ1pAmA1gsNUyAVyTPLjeAYBwh6K7CrtqzS8Es
+	 61sfk9Hp1Dmkn5Ht29yed7F+XNM+zwC59fmyWsbpDqv02GfPWWXqZ/F48BfsYs0vN7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sntech.de;
 	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=sj2skZtc;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b="Vxr/qW39";
 	arc=none smtp.remote-ip=185.11.138.130
 Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB12E606A337;
-	Tue, 22 Dec 2026 09:00:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB12E606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39F55606A31A;
+	Tue, 22 Dec 2026 09:00:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39F55606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=sj2skZtc
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=Vxr/qW39
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
 	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=E4IVk/gcC26JHQk/+5GOLM/MlLCc5DA6auvdWMtnZ2U=; b=sj2skZtckZL47oyGE64wsbONJ7
-	dvPO3Tk4sxDUmWfib2lAmA11K9yTuVMNwRZiy3rEQDR0yqJG8X0fZD78qEbtkqnI4OmSrFCiGDfVj
-	ZelGgN2i/fwTDm4yM9gSwYRvIHaYdRK0a4D1l/HvnNiz+N7HdKzuqpqOSOUVMlRazqfsIycKhA4xe
-	BTBXgy4TxPG85j1dITi4AQGT1RZubOG+vosxX/AvaWxWPekyUw9Q7LBSMHWNoVXpnQzVfT7Xd5n2V
-	BQPcXwbgFnDYBazu8axAh287IfEkbElY/cVOU/dzwf9rJHOJ2iyBG5JVR7tjymZ3XEhXIXJ766zX7
-	uYarySfw==;
+	bh=AQBcJGusWw8pm5DlorClRGN4aAyqXyMgDkzE0gbntww=; b=Vxr/qW39XUyvVteqzulRoQFbjd
+	EmcvuuQSGj4up5nvhJE4eN7UEQUrXc31Jggq7v0xS9arq+zBkfAsQsucVaBokpoiM4S4+jqn44D5J
+	k+C6q1/HhyUDty2AiTF568XJE4/7dm4mPGQl+k9UKy7jfSN1cDq8UOPbJdS3jhcAtQ5Gief5QVGeK
+	O/x09pagwT6St7948yJwCvr+/bWlmsHA0ZuFq81QjQ0QIE3bvuqQivARqbRy+/rFt7MezoORoYDPa
+	oXUQfiFR8VJNfVNuKJlUoybQ3waRodetxIaNlj6Pm1i/kA8mT0RZe+qCiioUndqdA6aiQ/ukNzcEn
+	JZm4VaoA==;
 From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: ulfh@kernel.org, Jiaxing Hu <gahing@gahingwoo.com>
-Cc: sebastian.reichel@collabora.com, shawn.lin@rock-chips.com,
- finley.xiao@rock-chips.com, zhangqing@rock-chips.com,
- linux-pm@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH v2] pmdomain: rockchip: do not restore QoS that was never saved
-Date: Tue, 22 Dec 2026 09:59:46 +0100
-Message-ID: <_4pQdtx-S2GLG5gVJOU-7w@sntech.de>
-In-Reply-To: <20261222064201.2832725-1-gahing@gahingwoo.com>
-References: <20261222064201.2832725-1-gahing@gahingwoo.com>
+To: joro@8bytes.org, will@kernel.org, Jiaxing Hu <gahing@gahingwoo.com>
+Cc: robin.murphy@arm.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, iommu@lists.linux.dev, devicetree@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: iommu: rockchip: describe the RK3576 NPU MMU
+Date: Tue, 22 Dec 2026 10:00:39 +0100
+Message-ID: <x6vCvcDSQ-2zSe1plZxVHg@sntech.de>
+In-Reply-To: <20261222041731.2543354-1-gahing@gahingwoo.com>
+References: <20261222041731.2543354-1-gahing@gahingwoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,25 +65,14 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
 
-Am Dienstag, 22. Dezember 2026, 07:42:01 Mitteleurop=C3=A4ische Normalzeit =
+Am Dienstag, 22. Dezember 2026, 05:17:31 Mitteleurop=C3=A4ische Normalzeit =
 schrieb Jiaxing Hu:
-> rockchip_pmu_restore_qos() writes back what rockchip_pmu_save_qos() read
-> on the last power-off. A domain that was off when it was registered has
-> not been powered off by the driver yet, so on its first power-on the
-> restore writes the zeroed save array over the QoS reset values.
+> The RK3576 NPU IOMMU is compatible with rk3568-iommu but needs four
+> clocks: aclk, iface and the two CBUF clocks. Without any one of them the
+> IOMMU reset fails and the NPU does not probe.
 >=20
-> On RK3576 this is the GPU on every boot. Read back after the restore, its
-> QoS is all zeros; with this patch it keeps the values it powers up with,
-> priority 0x101, mode 3, bandwidth 0x80 and saturation 8.
->=20
-> Only restore after a save, with an is_qos_saved flag as in Rockchip's
-> own driver.
->=20
-> Fixes: 074c6a422d86 ("soc: rockchip: power-domain: support qos save and r=
-estore")
 > Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
-> Reviewed-by: Shawn Lin <shawn.lin@rock-chips.com>
-> Reviewed-by: Finley Xiao <finley.xiao@rock-chips.com>
+> Acked-by: Conor Dooley <conor.dooley@microchip.com>
 
 Reviewed-by: Heiko Stuebner <heiko@sntech.de>
 
