@@ -1,105 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797966240;
-	b=j3RVDj/atd28jIkM896M3I/flD8CD5qDIDUcMb0ttaY9uljALtYPyqQF1nMWzW7XFWtY
-	 4BZQxbeJ35WGpPbGnM/vJGeaQe2NH95m4jAx0AXi6dWse47gdFTT5GPwy5abWZXC/DENu
-	 p+jWSYm7MgAxLNetxjJA6+2Ldx5petxocXdD9kIwVtdHyJgeA+L5uPKQGdoQ914zOZWwE
-	 pCaZkKj9pAd0nyvSzdZVoWnOSwJh8sMa7wsycNxFlEGZUBQt6sQEs2fIKrvqH9MdFa9gW
-	 ha4VpL+A2v/LRSSGhzLLwo++6ALSm2rtpbQmS0zy9Vl+smxD6baCqS4mAJNarOaECgA==
+	t=1797966274;
+	b=Dv+50TcEu4NhrsRPieBcN8Cu821j5Xij38WTDwgwqzu5udanrRSl46hS4RFcVs8Cm5vO
+	 BPDfNQS2tOHFG5YPZn1WVGFNJ+JKLsfDEv8zjIu5vs1BtnnS2JSGj4+huyXqYwpnEoWId
+	 jE0eCzfx140c0T261cck/7EwwgC7+RkpI89KsifWmV3UdU7xuT/PCOT8Ad+9enIs4ixFz
+	 wwcSbU3KB9xu7RlKIHqkvrQD31wQFg7i397D3DOp0pf1pi/GT1VQLQphE4Y8haU0I1KWU
+	 e6dMoqzGt2YOVFnFlQ41ZEvMYrHPGD6AhMYTvCjJDMgimf7eGn8Cqbu2S2BfsEHBpaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966240;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sp3MH6EWDXtq0y348Q1szVbo21pHW5gDQKayfaSIs1o=;
-	b=k7dHUeHwfz5EAHmA1VXY0byn7SU5No8QULosQhWZaeidFN9VqSMG0mVRHOxOMbDWAFFa
-	 q9YCoaAGBmJyCq0CSi5/7SWvttIIoA+jTvqF8u090px9nLlPWjoBysoYQsz4Ic9zyeOjj
-	 9IPsIqeLN4EpLug+wVA75bCtWnRTgrMTRTQn8yuc+wmvGhXxNwm6sucVRlF0fO6KgtuFB
-	 7twfAYOcQB8hNrNgeZOOQ8bjBv5fiu/FT7keofzuehBU9QSduHWKqNUKCD0kOVFZFWY8Z
-	 FXlgG5bW1vbGGX9nKn928tg/Pd9cqbauK+bw5WNxc6PaBqrBgOlshT6VUJ5Y8JT8Xgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797966274;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=zu8eLarzi2xGrNm/4nVbzI/x6UcNvfKsUv2rVJx4Z/g=;
+	b=LdLDfe+fcn+Y7jnHm/M6Rg9xzsQGSoT2i7gUl72o3UrdN69Oyrrfy51aBRnsFjfth4OI
+	 TakBb/XfvDmoXj+VLyzyjOf547MRv4K+B3P9sG93vDnv0cd8cjgJk+fmwyjG9VkbNoYJ6
+	 7ccAyUBAG9rEQfxmRmJGG/d84eZV606pan48Xn44v9FEQaILSAwmtIQGPvWiISuyzL8+L
+	 WI0TY1aFgOfPaaIYQW5xsWayFfIyqbnyJ/8qRtiJj1Xi7xaikEz3ANx83Ojc/XG8+avnx
+	 PzdvuUJzvzOmHjFZ4+iQm50k8w7PxiVopSvawZdBP/djgGpgR/oLPWTk2OsZXhxjUig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=L73b13mW;
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDdEj4Py;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19CAA606A683
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:03:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19CAA606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66768606A31A;
+	Tue, 22 Dec 2026 19:04:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=L73b13mW
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6d3b66201ceso637401a12.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 11:03:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797966238; x=1798571038; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sp3MH6EWDXtq0y348Q1szVbo21pHW5gDQKayfaSIs1o=;
-        b=L73b13mWDNYoABGEtmOMoLkvriYHnVeA0/OB1DNOrm9UjbuzeO1LnghbLquNQS2DRc
-         5nu4OGhe8RE/erYtNSuTzbX2A45S2bOMSPvdvSflJp+tH8bUVHo76BXPRgQrTQVcToMj
-         HdCnjZRji8V9jWBODbwSycuIdhIC2qnXPmuP6xL1BDdyr4Lai30d7PpWwu+aJqcmQcRo
-         2d/zZpd9X+kxINclxcS4B+sBi6FXBeXs6W7uAEOfLymjysVQ464NR5BJG9PrHcT8oKMf
-         lzvkaQD7FTOhDe6U5vJr2jXPJhuKRVUPqswmdwcpGD8Hc/UBzTcWkW2ErIdErmv7rN7B
-         FbNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797966238; x=1798571038;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sp3MH6EWDXtq0y348Q1szVbo21pHW5gDQKayfaSIs1o=;
-        b=JQMR4ueoZ9dX6pSSflPQz3bSW6GjMEE8Vh9+V5PYQlR/r47uNYUPi/JSITZ66uKOj/
-         XUQ/hKl7j3tVcohgKm9RzwSl504YT3dvJgqiNUpT8MpDgIEqb/yDuhfa0kP6/duJvvsU
-         b9dsbHN30kJh4Ve95u4z6MJHAn/1GXYPDW/1Ho7e6zn7da+567YnFXNTvxjtl6FAIx1H
-         vk+Q+I9TPbRTt5Ey15eeewaigsoSjOBtOJ64+Xez65kNvw2LvqKm5swCR6Sh+Bdjb1PW
-         xX41mF62FlNYz0GcBWW2HOwHvjXmwRXhGUu7Qb3//TpyaY5zNhBM1/b0JT/0dRJ22PoT
-         mPIw==
-X-Forwarded-Encrypted: i=1; AL+hErG8NljawfHHXn4Ak7Ergzu8g003ayPf14AvoX1cNDjjCDdGu8CSMkiQQ3cBoqSKpm5KlGCBBRtKZ9l0TI4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGe7mXN5tobT+4yNQ6pjadLC8ZSbT1hJX9xoo96V8UZDoCs+LXO
-	o/M9SOG1yHOA1U+LD2yh6EP4QYlbViHVCm27r1f3bdMa/mTe0xQqJY3bVH5VpvpuQg==
-X-Gm-Gg: AZFdTZcgcY6A/neizTF2MnxFSRL86SrWnKnsgRfp1bGhiObLM7eY7G0/T8ga2u0LSWa
-	GqW3w4OrZDcXiteS3p5mjWPs0uwEQEwHw+5MdNqBHZ/SqU/mzpBmSfeWlImMh6SlRIMDFp984pj
-	5MZrjICdGu6rGdBZxkAy0XAAr7cxQK6jAmQErWmEJn41PVFnUiq0BIc0lHHFkMG2D++q8UPM2r1
-	JuNwoMSjMevnBjHuTnF4P27Y4POLBLVkN/WU0E7SKNdy8yiAwDjuEFE7JsewmAMBh6PRxkpv3MA
-	s1YL0ApMHLSgGEjurj9xPYQConHKKp4FxPOl4BzfkNJFXT7X+0MHqU1ASTg1jcBErDX29cLGQ0/
-	yxuPDeTmfk+LCDSNZ27ex255d7K1/Avlt9o7OYZTbc+mPDxX62QWI+qMh8AIAZz+X8/+ks39w8m
-	If/3+qiKb6G6aA9NZFUY/YIg0xp8+6VWozRu33uBdF4kwEjFDplQ58t2Ydln6X0lWkSJ8W1pCL6
-	YOLf4DEPQYJ1FGL3QS+lNKgW9ipYJOtCwwOuo0HcbRAgo8rpc3EuZ0O2rEbwLha4I/pAwjkl/ve
-	ujdXdEb0w9B1tJUh0YWypmr+EJ+bB5D39WlKpmJNpUxFEaFRfJDAqyB1EDEPFjjNvE6WiGxuoxG
-	Xk5ijjy6I8jFXc9PWKwXxtjDn81Bzg7XvSlwhhj7E6Q+QTVvY4xFsgFjSZXll9vbq64H/ARrWvl
-	BTOuj78TwGuST+9tvx8MxIyzBTF9x7GffCaPdYjWQHSDcatJ+QAOe7t/GbyLzvr8MfdyobSnf9o
-	qBSA0ibV/STSy6rayf17wXPeFAngaPafMmK0RsdVZUCuNNA3ArgjDsiFesfQzu7fxXOU1YLHM2e
-	tFzMidZmHITxd9RFDZplXjh5oB00F89o
-X-Received: by 2002:a05:6402:2747:b0:6d2:95aa:b92 with SMTP id 4fb4d7f45d1cf-6d2fa0cb51dmr1787104a12.0.1797966238486;
-        Tue, 22 Dec 2026 11:03:58 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d38d442503sm612168a12.17.2026.12.22.11.03.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 11:03:57 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Robert Marko <robert.marko@sartura.hr>,
-	linux-arm-msm@vger.kernel.org,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] dt-bindings: net: qcom,qca807x: fix the tx-drive-strength type
-Date: Tue, 22 Dec 2026 20:03:55 +0100
-Message-ID: <20261222190355.3200152-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDdEj4Py
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C51C1F000D9;
+	Tue, 22 Dec 2026 19:04:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797966273;
+	bh=zu8eLarzi2xGrNm/4nVbzI/x6UcNvfKsUv2rVJx4Z/g=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=bDdEj4PyhcFMhSMC4FlRkk58ihxHlNWdgjdHNk48rUGuO9lgnk8UsBnZTmtOXmKAD
+	 8w9+u5aI1KPI/IkGWn/ibJHK/G5vMLMa6fZTZZkHQWDw1NpgXB1g14Qz+b5O4uSSfR
+	 QJhmgY847rAgzoFhVvuc4Dju1jb4ubhCvzETfhe3XzlBJ6ETAhdQGgIE+CixCxweQR
+	 LdCVikFmYQvyF4vtutP3JnvGT6apkHg8usn0ErntncI3m3n8OklascKBqJbB5NnuA/
+	 EBuDComNYfP/fu/liACD7rMJyZIELku/pRJ1cXrnVPRjbFwu74NeAi2+HqIwyh0c70
+	 QAt3OcUJmqCMA==
+Message-ID: <25cb23b0-86a4-4a49-86cf-37a48158ad82@kernel.org>
+Date: Tue, 22 Dec 2026 20:04:27 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,43 +51,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v10 4/4] veth: implement Byte Queue Limits (BQL)
+ for latency reduction
+To: Simon Schippers <simon.schippers@tu-dortmund.de>
+Cc: j.koeppeler@tu-berlin.de, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, akpm@linux-foundation.org,
+ ast@kernel.org, daniel@iogearbox.net, john.fastabend@gmail.com,
+ sdf@fomichev.me,
+ wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
+ david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, bpf@vger.kernel.org, carges@cloudflare.com,
+ mfreemon@cloudflare.com, toke@toke.dk, leitao@debian.org,
+ kernel-team@cloudflare.com, netdev-bot+sashiko@kernel.org
+References: <f7efc333-4216-48ab-abcd-c5af0bac66fe@tu-dortmund.de>
+ <20261222115408.1352511-1-hawk@kernel.org>
+ <83085d2a-10e3-4039-a721-f5aa901b490f@tu-dortmund.de>
+Content-Language: en-US
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+In-Reply-To: <83085d2a-10e3-4039-a721-f5aa901b490f@tu-dortmund.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-dt-schema defines every property with the -milliwatt suffix as a
-uint32-array. The uint32 reference in this binding contradicts that, and
-dtbs_check rejects every PHY package that sets the property, for example
-on the 8devices Jalapeno and the other IPQ4019 boards:
 
-  ethernet-phy-package@0 (qcom,qca8075-package):
-  qcom,tx-drive-strength-milliwatt: 300 is not of type 'array'
 
-Drop the reference, the type comes from the suffix.
+On 12/22/26 14:58, Simon Schippers wrote:
+> On 12/22/26 12:54, Jesper Dangaard Brouer wrote:
+>> On Mon, 21 Dec 2026 10:27:31 +0100, Simon Schippers wrote:
+>>> On 12/18/26 19:22, netdev-bot+sashiko@kernel.org wrote:
+>>>> [Severity: Medium]
+>>>> Does putting packet counts under byte_queue_limits risk making a
+>>>> mixed-unit ABI permanent?
+>> [...]
+>>> Jesper, Jonas: I am considering moving veth's BQL files to a new
+>>> sysfs packet_queue_limits directory, documented in packets and selected
+>>> by a net_device bit. It only needs a few lines of code changes and a
+>>> bit of documentation. Are you fine with that?
+>>
+>> Yes, I am fine with that. Sashiko is right to point out the unit
+>> problem, and a packet_queue_limits directory makes sense to me.
+>>
+>> DQL (Dynamic Queue Limits), the library under BQL (Byte Queue Limits),
+>> already counts objects, not bytes. Its goal, from the comment in
+>> include/linux/dynamic_queue_limits.h, is "to calculate the limit as the
+>> minimum number of objects needed to prevent starvation". BQL makes the
+>> object a byte. So DQL can and should support a PQL (Packet Queue
+>> Limits) variant, where the object is a packet.
+>>
+>> We need PQL for virtual devices that have no physical bandwidth limit.
+>> Their limit is the cost to process each packet, which depends on the
+>> CPU speed and on CPU scheduling. Essentially, PQL finds the minimum
+>> packet queue needed to prevent starvation, that is, to hide the
+>> scheduling latency.
+> 
+> Thanks, will include it in v11.
+> 
+>> 	
+>> On 12/18/26 19:22, netdev-bot+sashiko@kernel.org wrote:
+>>> Inside the kernel, try_bulk_dequeue_skb() computes
+>>> qdisc_avail_bulklimit(txq) - skb->len and then keeps subtracting
+>>> nskb->len. So it mixes packet units from dql_avail() with skb lengths
+>>> in bytes. The commit message says this never dequeues more than the
+>>> limit allows, and that holds because skb->len is at least ETH_HLEN.
+>>> But it also suppresses bulk dequeue unless dql_avail(), counted in
+>>> packets, exceeds the length in bytes of the first skb. That is rarely
+>>> the case.
+>>
+>> But sysfs is not the only place where the unit matters. Sashiko is
+>> also right [1] that try_bulk_dequeue_skb() treats the BQL limit as
+>> a byte count. This series must include a patch that fixes it.
+>>
+>> try_bulk_dequeue_skb() in net/sched/sch_generic.c uses the BQL limit
+>> to decide how many skbs to dequeue in one go:
+>>
+>> 	int bytelimit = qdisc_avail_bulklimit(txq) - skb->len;
+>> 	...
+>> 	while (bytelimit > 0) {
+>> 		...
+>> 		bytelimit -= nskb->len; /* covers GSO len */
+>>
+>> qdisc_avail_bulklimit() returns dql_avail(), the room left under the
+>> limit. With this series, veth counts that room in packets, but the loop
+>> subtracts skb->len in bytes.
+>>
+>> The loop never takes more than the limit, but only by accident.
+>> skb->len is so large that the value soon drops to zero or below, and
+>> the while (bytelimit > 0) check then stops the loop. Subtracting bytes
+>> from a packet count is still wrong. Example: with room for 100 packets
+>> and a first skb of 1514 bytes, the start value is 100 - 1514 = -1414.
+>> The loop never runs, and the qdisc dequeues one skb at a time, while
+>> BQL allows 100.
+>>
+>> I added this bulk dequeue in commit 5772e9a3463b ("qdisc: bulk dequeue
+>> support for qdiscs with TCQ_F_ONETXQUEUE"), and it assumes that the
+>> BQL limit is in bytes. When the limit is in packets, the loop must
+>> subtract packets. But one skb is not always one packet: a GSO skb
+>> carries several. So the loop must subtract qdisc_pkt_segs(nskb), not
+>> one per skb. qdisc_pkt_segs() counts the packets in an skb, as
+>> nskb->len counts its bytes. Both cover GSO.
+>>
+>> The net_device bit that selects packet_queue_limits can also select
+>> the unit here. Please put the fix before the veth patch, so that no
+>> commit in the series mixes the units.
+>>
+>> [1] https://lore.kernel.org/all/179761815663.3147.15445759560157447104@kernel.org/
+>>
+>> --Jesper
+> 
+> I tried qdisc_pkt_segs(). TCP through fq_codel then loses 42% against
+> unpatched. Without bulk dequeue there is no regression.
+> 
+> With coalescing, the BQL limit grows larger than the ptr_ring. At
+> 100 us it is around 1000 packets, while the ptr_ring has 256 entries.
+> My suspicion is that bulk dequeue then overflows the ptr_ring, and the
+> rest is requeued. There are 23M requeues per 10 s instead of 2.5M.
+> 
 
-Fixes: dd87eaa13787 ("dt-bindings: net: Document Qcom QCA807x PHY package")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
-dtbs_check on qcom-ipq4018-jalapeno.dtb and qcom-ipq4019-ap.dk04.1-c1.dtb
-reports the property once each without this patch and not at all with it.
+That analysis sounds correct.
 
-I used Claude (Anthropic) to help write these patches.
+> So I would rather not bulk dequeue for bql_coal devices at all, with
+> an early return in try_bulk_dequeue_skb() before the veth patch. It is
+> inactive for veth today anyway, as dql_avail() is 0 without BQL. Bulk
+> dequeue for them could then be fixed later... Or do you see a better
+> way? I am happy to test it.
+> 
 
- Documentation/devicetree/bindings/net/qcom,qca807x.yaml | 1 -
- 1 file changed, 1 deletion(-)
+Based on your analysis I agree that we should not bulk dequeue for PQL.
 
-diff --git a/Documentation/devicetree/bindings/net/qcom,qca807x.yaml b/Documentation/devicetree/bindings/net/qcom,qca807x.yaml
-index 7290024024f52..7d96c7c05f539 100644
---- a/Documentation/devicetree/bindings/net/qcom,qca807x.yaml
-+++ b/Documentation/devicetree/bindings/net/qcom,qca807x.yaml
-@@ -59,7 +59,6 @@ properties:
- 
-   qcom,tx-drive-strength-milliwatt:
-     description: set the TX Amplifier value in mv.
--    $ref: /schemas/types.yaml#/definitions/uint32
-     enum: [140, 160, 180, 200, 220,
-            240, 260, 280, 300, 320,
-            400, 500, 600]
+--Jesper
 
-base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
--- 
-2.53.0
 
