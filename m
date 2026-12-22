@@ -1,54 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797902478;
-	b=ZROLfRrLgFusuqvOEeIaLR9lhq6OJneMwEmbbFcz3+2zPgKZnleCIlpYWvlv57392D+M
-	 t3LAp0eDajhQJf7bDk9DQKGirvj8apRhBUaEWMxT4EakYexZdK6SONYp77sjeN5GgS6Bw
-	 NJR1wsAcOBh4o45KnIMC9pzpjzTElvgxbIKCYussetgn4nltnPRcNf3vOIsUFwo86gusq
-	 jLVpOCYaQMDZ12pvS41ZbRxm0k6ZjTj4vYJaKAJkVjcauVY9/Z3o0gNFAIDRWsRDkUWDq
-	 Z4MKLZd3Mzki+vhSU4bRulL01n3ItWvgZBtLsZLQFvha69g5Ijb7afHvY1jrEXoSY/A==
+	t=1797902553;
+	b=Y2+N/uMvGjGFHgcVE5sLskvERpBx3Zb26lTWpcHTsHDmYwsQZqjFRKFsGyITdAJHmoMf
+	 dzKiA9cnNoeOfIjsWXZsMtJsZLb4R0JARHwc70UvE0y3opRex4WhYk3DX6UNQp1MYr2xT
+	 B9iAX4T+XVYT2P8fvIyjDLCwnr0aflMKZuOPJdZYtIMui5pxV5g0+4bWoW5FKc+6XbYi8
+	 qBSnKyIIu6rb9+U3IVDhQQB67ipGLgFFCejo6rxUiSGq6T0DpwKDmp3lEkXSrJg28FmiJ
+	 91piiVY22KNrORbJ/0mFbavegaAiyBr+M2Z2qVdx1Qh2TvHowfsrDyrzOHjWq1NwTMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797902478;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=lBAQGm2rGLg8Or2DGOfILBkuK9jbhIK3+4kkq9eqiZ0=;
-	b=M25/HIEQNEXqPC/x17MCsl6CefMnTehQhtAMXjpJNA2e8z/OFrbMgntNWISZtIFRONFH
-	 AetkyAaM+KCkXqDWzqo8oNiciGcdXi7TZxYK4DtSaWCHbROAiuw9FLGirJokrscsXCPaJ
-	 iTI0kavXFz1zyscSxHbjieaM4wuTJfzDll4gsRe8cja+B23Ug/SIyjlGKAJJdKrG30vKe
-	 v+DsTv+q1PA05sQK5usnbnwmis5g9j9v5ZWpNiAdmHGUDgYj05AdHZV0Bs3Itd76kn/lg
-	 kRKKfim6mF5M/TP9r8q/gsLLoiVkEbzDy68jgB0+ln1Gn63py3dvm1aXVyVvXrRItTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797902553;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Bmpho7QmvdWcJgGbEsv992Z0X2Wk5qqkvYt0lswXmWQ=;
+	b=qE7wAw2H+I9oKrotiWLCELlXU38WE2Ph8EQkZRl/RWgOYOrfJa9tlnvZnq/iq9E/k9Xz
+	 G+tbqoQcdcqejItcdnj5ADOxk751LnDik9Q/A9B1nBhwSr60sWd4ciIEs50fPL4oHkcWU
+	 GxZqzl/uhz8VnpW9cjQSo3veXEQvmPjeZyEwo0rEbq/V9HO+Q7LBj02Pe4ylxOpy0760E
+	 8fUosE0IvVO4SGYDWMJ3aG7RLdocvlM8UT9IfA5Hwh4DmqHo7DF/x71+iJ+iHvZjkV3gu
+	 tOtANPohq8IpH4JCP+V7JflTPB+eM/ddXBRrVO+pEKro37cmZXgF5nRIzg3T2lSIuxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EDo5azWY;
-	arc=none smtp.remote-ip=95.215.58.216
-Received: from mta1.migadu.com (out-216.mta1.migadu.com [95.215.58.216])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=le91IIEA;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A8E606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 01:21:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56A8E606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A3B9606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 01:22:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A3B9606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EDo5azWY
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=NGvBiHy3dH2CnpzIRAwcHqAeIYCx4BQTwTkNRXnWFXE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797902474; v=1; x=1798507274;
- b=EDo5azWYkjzj8R8qNYxg/yzmChJCdUpjmZi8ZDB623iXP1UZI3Ro1lAqWRwt7ZaUFbeNX63t
- gWB/WtV3P2B+WSNtJHneHMXcuoZPUH+WhUTP4sKzegPXuNvEdKJsycizITVlwNSvKzC90omltPm
- DJN6/tq6AynkQ8CAiBYWprk8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ff2ce4d0956c5306;
-	Tue, 22 Dec 2026 01:21:14 +0000
-X-Mizu-Trace-ID: ff2ce4d0956c5306
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <f1ae34f0-00c5-42a2-a2c2-56ee39c68437@linux.dev>
-Date: Tue, 22 Dec 2026 09:21:05 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=le91IIEA
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f715bcb8fcso2082715ad.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 17:22:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797902551; x=1798507351; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Bmpho7QmvdWcJgGbEsv992Z0X2Wk5qqkvYt0lswXmWQ=;
+        b=le91IIEAoMO525oO2as8RAWFJR9peoscR0aj85+i5WQ1akH+UQGuVaVd6ULIiR4VGB
+         kH5bhGAxrJ9irNlBiF1uaV5MaOiFa8aMbJ86xYmU7qyetm7LvH/YcjTUD4EewHFmOlPB
+         20afFZSevxmOH7pyC3Lz7j/9Tor5m3FfrlUWwEp8PUq+ldtA9vPS2V6J6sGApehAJCUZ
+         krP1YhtcwMwjEUXJAaItcSBzubvsVtPDyuQyD2/s056WmQNw/Co2VwoEALKubSKIp+yV
+         JUBe8mgzwYOCBP4a+m00qf2nNTP0Qg3+az/WLNYIweK9qc+cCA4SAMaCpdOi2ji7XvdL
+         Qmrg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797902551; x=1798507351;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Bmpho7QmvdWcJgGbEsv992Z0X2Wk5qqkvYt0lswXmWQ=;
+        b=fAs4RBHsdT2qo32IM3ll0d8ZN9g4WmKs0U6beVvNp8buzo/gcyfC2B3T6NFZkEAnw3
+         5ENfaCA35XoKwjemQCU2au/OzJcZ7kCmkfN093Z8/YVOU4zFKWqHZBvf58ZkSQgNfTxI
+         jBc8RismuCoIEqEiDQya0nptKXd3PU9TkCfrtngU4/TtRbsRRm8h+Mxul6HLdXZ2ndpj
+         xVz/OInVQyYyS7fPvr4v3TDTVQJNeEzjpjKUePhsNByuNrDZiWySzfcMqZRnpsyfmdcg
+         4/ZmZCvlIl9jzxWCGR29vwhEGozazKGtEAk8POlCOV8zIuqS7Vy/8i4fWIZhWZgILB71
+         3Xhg==
+X-Forwarded-Encrypted: i=1; AL+hErEQaXRsIANvykyWP++AZYzAvzz8AflNLyydNv769na2DpZ7VZFGwFvlHXp1u1PEZKmHni1ESvkisLvg0dI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEeRQpQ1aMlLFGXXnCiMx03z/+Yut55Xt9VC3ggAvYSpoQpKBpH
+	c3N88ftf2rdkUoSoPtSgw+cUniGBNesH8Ll4Rx6IimHXGVrSVanLCNl7
+X-Gm-Gg: AZFdTZfFC4olyGE3WYSEqJSq5s0MeZFeG5OinpL6xcpE+RjUxOu6PaIRAWFY7V7uZci
+	Dx7I3pwrODzysRFggxrry5a4qn/QppXbWnf8Q3VzpBMU7orV46QcUChc3TXgX/7ZXs2JzXbnM0I
+	y/A9vBEHZwTdLoNI6up770rfHbSHL9XaUg1vLdS1/s2EE+ZYbNc0RqOKHTRStpD0dXK8lz95KoE
+	+fhtozfNUKubrCXOlqRp+Di4T8UXvq0rF5Th6Wgyny4LxLl1o5tUhQxYlTV/stiTdHQ7DROJp3x
+	yu+GdsjLNtWLCqH+sdvHq9jkqjkmRCzwpm4/wo5zzJcup6cwy6HyTt0wuy3GJG8vgF2SoNzj7g1
+	viHKerQEAMIZJmpwZBi5PEeBieNqVfx1SiWaVcL8fy0quWRlxKIAhW7X9UYsjuxS6wpk/YHb+LM
+	Vlw8gBcIHlc+4zcgHP1SqwqLBr1K3qfDZDSvPigTDojSIJsh3xd+tAKdUpdbDiqrwURs8B4xk2p
+	2JcvtivuVHTSz8vjmnIqlPgXYL9JN3RU++ALUmRT6WTcS9T7a5E6IEj54CDpIvM2xTTVW/8KYhJ
+	9QDulH+jKj1B7UzSmVEc9xY3tTN2XvT2b3suCqeeRT9j7vUeOWkpQ1H7eMPs5sLrt0A8uurp5hK
+	wLDjkLPxt
+X-Received: by 2002:a17:903:2285:b0:2f7:2bd5:6df5 with SMTP id d9443c01a7336-2f772360a33mr3327765ad.47.1797902551386;
+        Mon, 21 Dec 2026 17:22:31 -0800 (PST)
+Received: from google.com ([2a00:79e0:2039:4:19dc:e9ae:5de2:97b])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50f4acsm55240415ad.44.2026.12.21.17.22.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 17:22:30 -0800 (PST)
+Date: Tue, 22 Dec 2026 09:22:26 +0800
+From: Kuan-Wei Chiu <visitorckw@gmail.com>
+To: Wei-chung Hsu <weihsu@google.com>
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH bpf-next] bpf, arm32: Implement 32- and 64-bit BPF_ATOMIC
+ JIT
+Message-ID: <aynQ0gwcyI9qBzrD@google.com>
+References: <20261222001432.2966576-1-weihsu@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,612 +109,340 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6] ext4: reject fast commits for non-extent inodes
-To: Jan Kara <jack@suse.cz>
-Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
- Baokun Li <libaokun@linux.alibaba.com>, Ojaswin Mujoo
- <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Zhang Yi <yi.zhang@huawei.com>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Harshad Shirwadkar <harshadshirwadkar@gmail.com>,
- linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
- <20261221090335.1467049-1-lingxing.guo@linux.dev>
- <yafag4iktntrtgjz6emd3kjh66lwg3w2eexqjybjpnzzdlkldg@l7lzci4h5r4j>
-Content-Language: en-US
-From: Lingxing Guo <lingxing.guo@linux.dev>
-In-Reply-To: <yafag4iktntrtgjz6emd3kjh66lwg3w2eexqjybjpnzzdlkldg@l7lzci4h5r4j>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222001432.2966576-1-weihsu@google.com>
 
-Thanks, Jan, for the thorough review and helpful discussions!
+Hi Wei-chung,
 
-Lingxing
+On Tue, Dec 22, 2026 at 12:14:31AM +0000, Wei-chung Hsu wrote:
+> Implement BPF_STX | BPF_ATOMIC | BPF_W and BPF_STX | BPF_ATOMIC | BPF_DW
+> (BPF_ADD, BPF_AND, BPF_OR, BPF_XOR with and without BPF_FETCH, BPF_XCHG,
+> and BPF_CMPXCHG) in arch/arm/net/bpf_jit_32.c. Unhandled atomic opcodes
+> (such as BPF_LOAD_ACQ / BPF_STORE_REL) continue to fall through to
+> notyet.
+> 
+> Use C atomic32/atomic64 wrapper helpers matching the existing
+> jit_udiv64 / jit_mod64 helper pattern in arch/arm/net/bpf_jit_32.c (and
+> similar to MIPS32's emit_atomic_r64() helper calls). Dispatching via C
+> helpers covers all 32-bit ARM sub-architectures uniformly (ARMv5/ARMv6
+> with CONFIG_GENERIC_ATOMIC64, ARMv6K/ARMv7-A ldrex/strex and
+> ldrexd/strexd, SMP/UP barriers, OABI/EABI, and Thumb-2 interworking)
+> without duplicating sub-arch assembly loops in the JIT.
 
+Hmm, I'm curious how much divergence there would actually be across
+sub-arches if we emitted native instructions directly. IIUC, jit_udiv64
+and MIPS32's emit_atomic_r64() use helpers because those 32 bit
+platforms don't have straightforward native 64 bit instructions for
+those operations.
 
-On 12/21/2026 11:00 PM, Jan Kara wrote:
-> On Mon 21-12-26 09:03:35, Lingxing Guo wrote:
->> On a filesystem with fast commits enabled but without extents, journal
->> recovery can fail after a successful fsync(). Fast commit replay can
->> interpret indirect block pointers in i_block as an extent tree.
->>
->> Even a metadata-only update can trigger this. Replaying an INODE
->> record for a non-inline inode calls ext4_ext_replay_set_iblocks()
->> to recompute i_blocks by walking the extent tree. This happens even
->> when there is no ADD_RANGE record.
->>
->> Require a full JBD2 commit for inodes that use neither extents nor
->> inline data. Check the format in the inode, range and create tracking
->> paths before testing global fast commit eligibility. This allows a
->> newer transaction to advance s_fc_ineligible_tid while an older one
->> is still ineligible.
->>
->> Check directories before skipping inode and range tracking. A new
->> directory can be inline when queued for CREAT and switch to indirect
->> blocks before the snapshot. Fast commit writes an INODE record for
->> the new directory before CREAT even if it is off the inode queue.
->>
->> Check the inode passed to __ext4_fc_track_create() directly. During
->> RENAME_WHITEOUT the old dentry still refers to the file being renamed,
->> while the inode passed to the helper is the whiteout.
->>
->> For mapped overwrites, use the JBD2 commit sequence to decide whether
->> datasync is needed if the inode lacks extents or fast commit is
->> ineligible. An empty fast commit list cannot establish that the
->> metadata is durable in either case.
->>
->> Reject ADD_RANGE and DEL_RANGE records with -EFSCORRUPTED if the
->> target inode lacks EXT4_INODE_EXTENTS. ext4_fc_replay_add_range()
->> updates the extent tree directly and ext4_fc_replay_del_range() calls
->> ext4_ext_remove_space(). Both require extent-based mappings even
->> though inline data is supported for INODE records.
->>
->> Report the NON_EXTENT reason and the missing counters in the fast
->> commit statistics tracepoint. Add KUnit coverage for tracking, range
->> replay and iomap datasync decisions.
->>
->> Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Lingxing Guo <lingxing.guo@linux.dev>
-> Looks good. Feel free to add:
->
-> Reviewed-by: Jan Kara <jack@suse.cz>
->
-> 								Honza
->
->> ---
->> Changes since v5:
->> - Rename ext4_fc_is_non_extent_inode() to
->>    ext4_fc_inode_format_supported().
->> - Check EXT4_INODE_EXTENTS when replaying ADD_RANGE and DEL_RANGE
->>    records and return -EFSCORRUPTED for non-extent inodes.
->> - Add a KUnit regression test for replaying range records on
->>    non-extent inodes.
->> - Explain why replaying an INODE record alone can require
->>    extent-based block mappings.
->>
->> Testing:
->> - x86_64 QEMU KUnit: ext4_fast_commit_test (15/15) and
->>    ext4_inode_test (42/42).
->> - test_fc_replay_non_extent_ranges fails on v5 and passes on v6.
->>
->>   fs/ext4/fast_commit-test.c  | 154 +++++++++++++++++++++++++++++++++++-
->>   fs/ext4/fast_commit.c       |  61 ++++++++++++--
->>   fs/ext4/fast_commit.h       |   1 +
->>   fs/ext4/inode-test.c        |  55 +++++++++++++
->>   fs/ext4/inode.c             |  13 ++-
->>   include/trace/events/ext4.h |  10 ++-
->>   6 files changed, 280 insertions(+), 14 deletions(-)
->>
->> diff --git a/fs/ext4/fast_commit-test.c b/fs/ext4/fast_commit-test.c
->> index 07cb9c043cd2..7c79d7322757 100644
->> --- a/fs/ext4/fast_commit-test.c
->> +++ b/fs/ext4/fast_commit-test.c
->> @@ -44,6 +44,7 @@
->>   #define TEST_FILE1_INO		13
->>   #define TEST_FILE2_INO		14
->>   #define TEST_SUBDIR_INO		15
->> +#define TEST_WHITEOUT_INO	16
->>   #define TEST_CSUM_SEED		0x12345678U
->>   
->>   struct fc_mock_block {
->> @@ -302,7 +303,7 @@ static void init_mock_inode_slot(struct fc_test_ctx *ctx,
->>   	raw_inode->i_mode = cpu_to_le16(mode);
->>   	raw_inode->i_links_count = cpu_to_le16(inode->i_nlink);
->>   	raw_inode->i_extra_isize = cpu_to_le16(TEST_EXTRA_ISIZE);
->> -	if (S_ISREG(mode)) {
->> +	if (S_ISREG(mode) || S_ISDIR(mode)) {
->>   		ext4_set_inode_flag(inode, EXT4_INODE_EXTENTS);
->>   		ext4_ext_tree_init(NULL, inode);
->>   		raw_inode->i_flags = cpu_to_le32(EXT4_EXTENTS_FL);
->> @@ -1096,6 +1097,8 @@ static int fast_commit_test_init(struct kunit *test)
->>   			     S_IFREG | 0644);
->>   	init_mock_inode_slot(ctx, &ctx->inodes[4], TEST_SUBDIR_INO,
->>   			     S_IFDIR | 0755);
->> +	init_mock_inode_slot(ctx, &ctx->inodes[5], TEST_WHITEOUT_INO,
->> +			     S_IFCHR | WHITEOUT_MODE);
->>   
->>   	return 0;
->>   }
->> @@ -1288,6 +1291,7 @@ static void test_fc_track_inode_and_range(struct kunit *test)
->>   	sbi->s_fc_ineligible_tid = 0;
->>   
->>   	/* 3) Inline data inode marks fs ineligible on track_range */
->> +	ext4_clear_inode_flag(file1, EXT4_INODE_EXTENTS);
->>   	ext4_set_inode_flag(file1, EXT4_INODE_INLINE_DATA);
->>   	ext4_set_inode_state(file1, EXT4_STATE_MAY_INLINE_DATA);
->>   	ei1->i_inline_off = 164;
->> @@ -1300,6 +1304,7 @@ static void test_fc_track_inode_and_range(struct kunit *test)
->>   	ext4_clear_inode_flag(file1, EXT4_INODE_INLINE_DATA);
->>   	ext4_clear_inode_state(file1, EXT4_STATE_MAY_INLINE_DATA);
->>   	ei1->i_inline_off = 0;
->> +	ext4_set_inode_flag(file1, EXT4_INODE_EXTENTS);
->>   	ext4_clear_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
->>   	sbi->s_fc_ineligible_tid = 0;
->>   
->> @@ -1377,6 +1382,110 @@ static void test_fc_track_inode_and_range(struct kunit *test)
->>   	ctx->journal.j_flags &= ~JBD2_FAST_COMMIT_ONGOING;
->>   }
->>   
->> +static void test_fc_non_extent_directory(struct kunit *test)
->> +{
->> +	struct fc_test_ctx *ctx = test->priv;
->> +	struct super_block *sb = ctx->sb;
->> +	struct ext4_sb_info *sbi = ctx->sbi;
->> +	struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
->> +	struct ext4_inode_info *ei = EXT4_I(dir);
->> +
->> +	/* Extent directories remain eligible even in journal-data mode. */
->> +	ctx->running_txn.t_tid = 10;
->> +	ctx->journal_mode = EXT4_INODE_JOURNAL_DATA_MODE;
->> +	ext4_fc_track_inode(&ctx->handle, dir);
->> +	KUNIT_EXPECT_FALSE(test,
->> +			   ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
->> +
->> +	/* Inline directories retain their existing tracking behavior. */
->> +	ext4_clear_inode_flag(dir, EXT4_INODE_EXTENTS);
->> +	ext4_set_inode_flag(dir, EXT4_INODE_INLINE_DATA);
->> +	ext4_set_inode_state(dir, EXT4_STATE_MAY_INLINE_DATA);
->> +	ei->i_inline_off = 164;
->> +	ext4_fc_track_inode(&ctx->handle, dir);
->> +	ext4_fc_track_range(&ctx->handle, dir, 0, 1);
->> +	KUNIT_EXPECT_FALSE(test,
->> +			   ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
->> +
->> +	/* After inline data is removed, an indirect directory is ineligible. */
->> +	ext4_clear_inode_flag(dir, EXT4_INODE_INLINE_DATA);
->> +	ext4_clear_inode_state(dir, EXT4_STATE_MAY_INLINE_DATA);
->> +	ei->i_inline_off = 0;
->> +	ext4_fc_track_inode(&ctx->handle, dir);
->> +	KUNIT_EXPECT_TRUE(test,
->> +			  ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
->> +	KUNIT_EXPECT_EQ(test,
->> +			sbi->s_fc_stats.fc_ineligible_reason_count
->> +				[EXT4_FC_REASON_NON_EXTENT],
->> +				1U);
->> +	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 10U);
->> +
->> +	/* A later range update must advance the recorded ineligible TID. */
->> +	ctx->running_txn.t_tid = 11;
->> +	ext4_fc_track_range(&ctx->handle, dir, 2, 3);
->> +	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 11U);
->> +
->> +	/* Cleanup of the older TID must preserve the newer ineligible state. */
->> +	ext4_fc_cleanup_test(&ctx->journal, 1, 10);
->> +	KUNIT_EXPECT_TRUE(test,
->> +			  ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
->> +	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 11U);
->> +
->> +	ext4_fc_cleanup_test(&ctx->journal, 1, 11);
->> +	KUNIT_EXPECT_FALSE(test,
->> +			   ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
->> +	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 0U);
->> +
->> +	ext4_set_inode_flag(dir, EXT4_INODE_EXTENTS);
->> +}
->> +
->> +static void test_fc_non_extent_create(struct kunit *test)
->> +{
->> +	struct fc_test_ctx *ctx = test->priv;
->> +	struct super_block *sb = ctx->sb;
->> +	struct ext4_sb_info *sbi = ctx->sbi;
->> +	struct inode *file = get_mock_inode(ctx, TEST_FILE2_INO);
->> +	struct dentry dentry;
->> +
->> +	ext4_clear_inode_flag(file, EXT4_INODE_EXTENTS);
->> +	init_mock_dentry(&dentry, NULL, "create-only", file, sb);
->> +
->> +	ext4_fc_track_create(&ctx->handle, &dentry);
->> +
->> +	KUNIT_EXPECT_TRUE(test,
->> +			  ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
->> +	KUNIT_EXPECT_EQ(test,
->> +			sbi->s_fc_stats.fc_ineligible_reason_count
->> +				[EXT4_FC_REASON_NON_EXTENT],
->> +				1U);
->> +	KUNIT_EXPECT_TRUE(test, list_empty(&sbi->s_fc_dentry_q[FC_Q_MAIN]));
->> +	KUNIT_EXPECT_TRUE(test,
->> +			  list_empty(&sbi->s_fc_dentry_q[FC_Q_STAGING]));
->> +}
->> +
->> +static void test_fc_whiteout_create(struct kunit *test)
->> +{
->> +	struct fc_test_ctx *ctx = test->priv;
->> +	struct ext4_sb_info *sbi = ctx->sbi;
->> +	struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
->> +	struct inode *file = get_mock_inode(ctx, TEST_FILE1_INO);
->> +	struct inode *whiteout = get_mock_inode(ctx, TEST_WHITEOUT_INO);
->> +	struct dentry parent, old;
->> +
->> +	/* The old dentry still names the regular file during a whiteout rename. */
->> +	init_mock_dentry(&parent, NULL, "dir", dir, ctx->sb);
->> +	init_mock_dentry(&old, &parent, "old", file, ctx->sb);
->> +	__ext4_fc_track_create(&ctx->handle, whiteout, &old);
->> +
->> +	KUNIT_EXPECT_TRUE(test,
->> +			  ext4_test_mount_flag(ctx->sb, EXT4_MF_FC_INELIGIBLE));
->> +	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, ctx->running_txn.t_tid);
->> +	KUNIT_EXPECT_EQ(test, sbi->s_fc_stats.fc_ineligible_reason_count
->> +			[EXT4_FC_REASON_NON_EXTENT], 1U);
->> +	KUNIT_EXPECT_TRUE(test, list_empty(&sbi->s_fc_dentry_q[FC_Q_MAIN]));
->> +	KUNIT_EXPECT_TRUE(test, list_empty(&sbi->s_fc_dentry_q[FC_Q_STAGING]));
->> +}
->> +
->>   /* =========================================================================
->>    * 4. Dentry Update Tracking and Inode Deletion (ext4_fc_del)
->>    * =========================================================================
->> @@ -2458,6 +2567,45 @@ static void test_fc_replay_inode_and_dentries(struct kunit *test)
->>    * =========================================================================
->>    */
->>   
->> +static void test_fc_replay_non_extent_ranges(struct kunit *test)
->> +{
->> +	struct fc_test_ctx *ctx = test->priv;
->> +	struct ext4_sb_info *sbi = ctx->sbi;
->> +	struct ext4_fc_replay_state *state = &sbi->s_fc_replay_state;
->> +	struct inode *inode = get_mock_inode(ctx, TEST_FILE1_INO);
->> +	struct ext4_fc_add_range add = { .fc_ino = cpu_to_le32(TEST_FILE1_INO) };
->> +	struct ext4_fc_del_range del = {
->> +		.fc_ino = cpu_to_le32(TEST_FILE1_INO),
->> +		.fc_len = cpu_to_le32(1),
->> +	};
->> +	struct ext4_extent *ex = (struct ext4_extent *)add.fc_ex;
->> +	u32 crc = 0;
->> +
->> +	ext4_clear_inode_flag(inode, EXT4_INODE_EXTENTS);
->> +	sync_inode_to_raw(find_slot(ctx, inode));
->> +
->> +	/* Reject both tags before recording the inode or looking up blocks. */
->> +	ctx->fail_map_blocks = -EIO;
->> +	ex->ee_len = cpu_to_le16(1);
->> +	ext4_ext_store_pblock(ex, 300);
->> +	KUNIT_ASSERT_TRUE(test, ext4_fc_add_tlv_test(ctx->sb, EXT4_FC_TAG_ADD_RANGE,
->> +						    sizeof(add), (u8 *)&add, &crc));
->> +	state->fc_replay_num_tags = 1;
->> +	KUNIT_EXPECT_EQ(test, ext4_fc_replay_test(&ctx->journal, &ctx->fc_bhs[0],
->> +						  PASS_REPLAY, 0, 10),
->> +			-EFSCORRUPTED);
->> +	KUNIT_EXPECT_EQ(test, state->fc_modified_inodes_used, 0);
->> +
->> +	sbi->s_fc_bytes = 0;
->> +	KUNIT_ASSERT_TRUE(test, ext4_fc_add_tlv_test(ctx->sb, EXT4_FC_TAG_DEL_RANGE,
->> +						    sizeof(del), (u8 *)&del, &crc));
->> +	state->fc_replay_num_tags = 1;
->> +	KUNIT_EXPECT_EQ(test, ext4_fc_replay_test(&ctx->journal, &ctx->fc_bhs[0],
->> +						  PASS_REPLAY, 0, 10),
->> +			-EFSCORRUPTED);
->> +	KUNIT_EXPECT_EQ(test, state->fc_modified_inodes_used, 0);
->> +}
->> +
->>   static void test_fc_replay_ranges_and_end_to_end(struct kunit *test)
->>   {
->>   	struct fc_test_ctx *ctx = test->priv;
->> @@ -2692,6 +2840,9 @@ static struct kunit_case fast_commit_test_cases[] = {
->>   	KUNIT_CASE(test_fc_init_and_eligibility),
->>   	KUNIT_CASE(test_fc_mark_ineligible),
->>   	KUNIT_CASE(test_fc_track_inode_and_range),
->> +	KUNIT_CASE(test_fc_non_extent_directory),
->> +	KUNIT_CASE(test_fc_non_extent_create),
->> +	KUNIT_CASE(test_fc_whiteout_create),
->>   	KUNIT_CASE(test_fc_track_dentry_and_del),
->>   	KUNIT_CASE(test_fc_reserve_space_and_tlv_writing),
->>   	KUNIT_CASE(test_fc_snapshot_inode_and_ranges),
->> @@ -2699,6 +2850,7 @@ static struct kunit_case fast_commit_test_cases[] = {
->>   	KUNIT_CASE(test_fc_commit_paths),
->>   	KUNIT_CASE(test_fc_replay_regions_and_scan),
->>   	KUNIT_CASE(test_fc_replay_inode_and_dentries),
->> +	KUNIT_CASE(test_fc_replay_non_extent_ranges),
->>   	KUNIT_CASE(test_fc_replay_ranges_and_end_to_end),
->>   	{}
->>   };
->> diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
->> index 9beb423b208f..e1152fc3c0e3 100644
->> --- a/fs/ext4/fast_commit.c
->> +++ b/fs/ext4/fast_commit.c
->> @@ -235,6 +235,16 @@ static bool ext4_fc_eligible(struct super_block *sb)
->>   		!(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
->>   }
->>   
->> +/*
->> + * Fast commit replay requires extent-based block mappings, except for
->> + * inline-data inodes, which have dedicated replay handling.
->> + */
->> +static bool ext4_fc_inode_format_supported(struct inode *inode)
->> +{
->> +	return ext4_has_inline_data(inode) ||
->> +	       ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS);
->> +}
->> +
->>   /*
->>    * Wait for an inode fast-commit state bit to clear while dropping the
->>    * fast-commit lock around schedule().
->> @@ -544,6 +554,15 @@ void __ext4_fc_track_create(handle_t *handle, struct inode *inode,
->>   	struct __track_dentry_update_args args;
->>   	int ret;
->>   
->> +	if (!ext4_fc_inode_format_supported(inode)) {
->> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
->> +					handle);
->> +		return;
->> +	}
->> +
->> +	if (!ext4_fc_eligible(inode->i_sb))
->> +		return;
->> +
->>   	args.dentry = dentry;
->>   	args.op = EXT4_FC_TAG_CREAT;
->>   
->> @@ -554,10 +573,7 @@ void __ext4_fc_track_create(handle_t *handle, struct inode *inode,
->>   
->>   void ext4_fc_track_create(handle_t *handle, struct dentry *dentry)
->>   {
->> -	struct inode *inode = d_inode(dentry);
->> -
->> -	if (ext4_fc_eligible(inode->i_sb))
->> -		__ext4_fc_track_create(handle, inode, dentry);
->> +	__ext4_fc_track_create(handle, d_inode(dentry), dentry);
->>   }
->>   
->>   /* __track_fn for inode tracking */
->> @@ -576,12 +592,24 @@ void ext4_fc_track_inode(handle_t *handle, struct inode *inode)
->>   {
->>   	int ret;
->>   
->> -	if (S_ISDIR(inode->i_mode))
->> +	if (S_ISDIR(inode->i_mode)) {
->> +		if (!ext4_fc_inode_format_supported(inode))
->> +			ext4_fc_mark_ineligible(inode->i_sb,
->> +						EXT4_FC_REASON_NON_EXTENT,
->> +						handle);
->>   		return;
->> +	}
->>   
->>   	if (ext4_should_journal_data(inode)) {
->>   		ext4_fc_mark_ineligible(inode->i_sb,
->> -					EXT4_FC_REASON_INODE_JOURNAL_DATA, handle);
->> +					EXT4_FC_REASON_INODE_JOURNAL_DATA,
->> +					handle);
->> +		return;
->> +	}
->> +
->> +	if (!ext4_fc_inode_format_supported(inode)) {
->> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
->> +					handle);
->>   		return;
->>   	}
->>   
->> @@ -642,10 +670,13 @@ void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t star
->>   	struct __track_range_args args;
->>   	int ret;
->>   
->> -	if (S_ISDIR(inode->i_mode))
->> +	if (!ext4_fc_inode_format_supported(inode)) {
->> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
->> +					handle);
->>   		return;
->> +	}
->>   
->> -	if (!ext4_fc_eligible(inode->i_sb))
->> +	if (S_ISDIR(inode->i_mode))
->>   		return;
->>   
->>   	if (ext4_has_inline_data(inode)) {
->> @@ -654,6 +685,9 @@ void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t star
->>   		return;
->>   	}
->>   
->> +	if (!ext4_fc_eligible(inode->i_sb))
->> +		return;
->> +
->>   	args.start = start;
->>   	args.end = end;
->>   
->> @@ -2176,6 +2210,11 @@ static int ext4_fc_replay_add_range(struct super_block *sb, u8 *val)
->>   		return 0;
->>   	}
->>   
->> +	if (!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS)) {
->> +		ret = -EFSCORRUPTED;
->> +		goto out;
->> +	}
->> +
->>   	ret = ext4_fc_record_modified_inode(sb, inode->i_ino);
->>   	if (ret)
->>   		goto out;
->> @@ -2299,6 +2338,11 @@ ext4_fc_replay_del_range(struct super_block *sb, u8 *val)
->>   		return 0;
->>   	}
->>   
->> +	if (!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS)) {
->> +		ret = -EFSCORRUPTED;
->> +		goto out;
->> +	}
->> +
->>   	ret = ext4_fc_record_modified_inode(sb, inode->i_ino);
->>   	if (ret)
->>   		goto out;
->> @@ -2726,6 +2770,7 @@ static const char * const fc_ineligible_reasons[] = {
->>   	[EXT4_FC_REASON_MIGRATE] = "Inode format migration",
->>   	[EXT4_FC_REASON_VERITY] = "fs-verity enable",
->>   	[EXT4_FC_REASON_MOVE_EXT] = "Move extents",
->> +	[EXT4_FC_REASON_NON_EXTENT] = "Unsupported non-extent inode format",
->>   };
->>   
->>   int ext4_fc_info_show(struct seq_file *seq, void *v)
->> diff --git a/fs/ext4/fast_commit.h b/fs/ext4/fast_commit.h
->> index 2f77a37fb101..2e13c17a4a59 100644
->> --- a/fs/ext4/fast_commit.h
->> +++ b/fs/ext4/fast_commit.h
->> @@ -100,6 +100,7 @@ enum {
->>   	EXT4_FC_REASON_MIGRATE,
->>   	EXT4_FC_REASON_VERITY,
->>   	EXT4_FC_REASON_MOVE_EXT,
->> +	EXT4_FC_REASON_NON_EXTENT,
->>   	EXT4_FC_REASON_MAX
->>   };
->>   
->> diff --git a/fs/ext4/inode-test.c b/fs/ext4/inode-test.c
->> index 529cab24db48..4fd214014a60 100644
->> --- a/fs/ext4/inode-test.c
->> +++ b/fs/ext4/inode-test.c
->> @@ -2899,6 +2899,60 @@ static void inode_test_get_block_bread_and_walk_buffers(struct kunit *test)
->>    * -------------------------------------------------------------------------
->>    */
->>   
->> +static void inode_test_fc_iomap_datasync(struct kunit *test)
->> +{
->> +	static const struct {
->> +		bool extents;
->> +		bool ineligible;
->> +		tid_t committed;
->> +		bool dirty;
->> +	} cases[] = {
->> +		/* i_datasync_tid is 11 and the inode is off the FC list. */
->> +		{ true,  false, 10, false },
->> +		{ true,  true,  10, true  },
->> +		{ false, true,  10, true  },
->> +		{ false, false, 10, true  },
->> +		{ false, true,  11, false },
->> +	};
->> +	struct inode_test_ctx *ctx = inode_test_setup(test);
->> +	struct inode *inode = &ctx->ei.vfs_inode;
->> +	struct iomap iomap = {}, srcmap = {};
->> +	unsigned int flags = IOMAP_WRITE | IOMAP_DIRECT;
->> +	journal_t *journal;
->> +	int i, err;
->> +
->> +	journal = kunit_kzalloc(test, sizeof(*journal), GFP_KERNEL);
->> +	KUNIT_ASSERT_NOT_NULL(test, journal);
->> +	set_opt2(ctx->sb, JOURNAL_FAST_COMMIT);
->> +	i_size_write(inode, 4096);
->> +	ctx->ei.i_disksize = 4096;
->> +	down_write(&ctx->ei.i_data_sem);
->> +	ext4_es_insert_extent(inode, 0, 1, INODE_TEST_DATA_BLK0,
->> +			      EXTENT_STATUS_WRITTEN, 0);
->> +	up_write(&ctx->ei.i_data_sem);
->> +	ctx->sbi.s_journal = journal;
->> +	ctx->ei.i_datasync_tid = 11;
->> +	KUNIT_ASSERT_TRUE(test, list_empty(&ctx->ei.i_fc_list));
->> +	for (i = 0; i < ARRAY_SIZE(cases); i++) {
->> +		if (cases[i].extents)
->> +			ext4_set_inode_flag(inode, EXT4_INODE_EXTENTS);
->> +		else
->> +			ext4_clear_inode_flag(inode, EXT4_INODE_EXTENTS);
->> +		if (cases[i].ineligible)
->> +			ext4_set_mount_flag(ctx->sb, EXT4_MF_FC_INELIGIBLE);
->> +		else
->> +			ext4_clear_mount_flag(ctx->sb, EXT4_MF_FC_INELIGIBLE);
->> +		journal->j_commit_sequence = cases[i].committed;
->> +
->> +		err = ext4_iomap_begin(inode, 0, 4096, flags, &iomap, &srcmap);
->> +		KUNIT_ASSERT_EQ(test, err, 0);
->> +		KUNIT_EXPECT_EQ(test, iomap.type, (u16)IOMAP_MAPPED);
->> +		KUNIT_EXPECT_EQ_MSG(test, !!(iomap.flags & IOMAP_F_DIRTY),
->> +				    cases[i].dirty, "case %d", i);
->> +	}
->> +	ctx->sbi.s_journal = NULL;
->> +}
->> +
->>   static void inode_test_iomap_and_atomic_writes(struct kunit *test)
->>   {
->>   	struct inode_test_ctx *ctx = inode_test_setup(test);
->> @@ -3762,6 +3816,7 @@ static struct kunit_case ext4_inode_test_cases[] = {
->>   	KUNIT_CASE(inode_test_da_bigalloc_clusters),
->>   	KUNIT_CASE(inode_test_map_blocks_paths),
->>   	KUNIT_CASE(inode_test_get_block_bread_and_walk_buffers),
->> +	KUNIT_CASE(inode_test_fc_iomap_datasync),
->>   	KUNIT_CASE(inode_test_iomap_and_atomic_writes),
->>   	KUNIT_CASE(inode_test_trans_credits_and_disksize),
->>   	KUNIT_CASE(inode_test_zero_partial_and_eof),
->> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
->> index 07a62d8569d3..6fe96724167d 100644
->> --- a/fs/ext4/inode.c
->> +++ b/fs/ext4/inode.c
->> @@ -3684,9 +3684,16 @@ static bool ext4_inode_datasync_dirty(struct inode *inode)
->>   		if (jbd2_transaction_committed(journal,
->>   			EXT4_I(inode)->i_datasync_tid))
->>   			return false;
->> -		if (test_opt2(inode->i_sb, JOURNAL_FAST_COMMIT))
->> -			return !list_empty(&EXT4_I(inode)->i_fc_list);
->> -		return true;
->> +		/*
->> +		 * Indirect mappings are never fast committed. Other inodes
->> +		 * can also skip FC tracking while the filesystem is ineligible.
->> +		 * Neither case can use an empty FC list as proof of durability.
->> +		 */
->> +		if (!test_opt2(inode->i_sb, JOURNAL_FAST_COMMIT) ||
->> +		    !ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS) ||
->> +		    ext4_test_mount_flag(inode->i_sb, EXT4_MF_FC_INELIGIBLE))
->> +			return true;
->> +		return !list_empty(&EXT4_I(inode)->i_fc_list);
->>   	}
->>   
->>   	mmb = ext4_i_metadata_bhs(inode);
->> diff --git a/include/trace/events/ext4.h b/include/trace/events/ext4.h
->> index 92048da9dae4..0afa482580b7 100644
->> --- a/include/trace/events/ext4.h
->> +++ b/include/trace/events/ext4.h
->> @@ -105,6 +105,7 @@ TRACE_DEFINE_ENUM(EXT4_FC_REASON_ENCRYPTED_FILENAME);
->>   TRACE_DEFINE_ENUM(EXT4_FC_REASON_MIGRATE);
->>   TRACE_DEFINE_ENUM(EXT4_FC_REASON_VERITY);
->>   TRACE_DEFINE_ENUM(EXT4_FC_REASON_MOVE_EXT);
->> +TRACE_DEFINE_ENUM(EXT4_FC_REASON_NON_EXTENT);
->>   TRACE_DEFINE_ENUM(EXT4_FC_REASON_MAX);
->>   
->>   #undef EM
->> @@ -141,7 +142,8 @@ TRACE_SNAP_ERR
->>   		{ EXT4_FC_REASON_ENCRYPTED_FILENAME,	"ENCRYPTED_FILENAME"}, \
->>   		{ EXT4_FC_REASON_MIGRATE,		"MIGRATE"},	\
->>   		{ EXT4_FC_REASON_VERITY,		"VERITY"},	\
->> -		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"})
->> +		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"},		\
->> +		{ EXT4_FC_REASON_NON_EXTENT,		"NON_EXTENT"})
->>   
->>   TRACE_DEFINE_ENUM(CR_POWER2_ALIGNED);
->>   TRACE_DEFINE_ENUM(CR_GOAL_LEN_FAST);
->> @@ -2911,7 +2913,7 @@ TRACE_EVENT(ext4_fc_stats,
->>   	),
->>   
->>   	TP_printk("dev %d,%d fc ineligible reasons:\n"
->> -		  "%s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u"
->> +		  "%s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, "
->>   		  "num_commits:%lu, ineligible: %lu, numblks: %lu",
->>   		  MAJOR(__entry->dev), MINOR(__entry->dev),
->>   		  FC_REASON_NAME_STAT(EXT4_FC_REASON_XATTR),
->> @@ -2924,6 +2926,10 @@ TRACE_EVENT(ext4_fc_stats,
->>   		  FC_REASON_NAME_STAT(EXT4_FC_REASON_FALLOC_RANGE),
->>   		  FC_REASON_NAME_STAT(EXT4_FC_REASON_INODE_JOURNAL_DATA),
->>   		  FC_REASON_NAME_STAT(EXT4_FC_REASON_ENCRYPTED_FILENAME),
->> +		  FC_REASON_NAME_STAT(EXT4_FC_REASON_MIGRATE),
->> +		  FC_REASON_NAME_STAT(EXT4_FC_REASON_VERITY),
->> +		  FC_REASON_NAME_STAT(EXT4_FC_REASON_MOVE_EXT),
->> +		  FC_REASON_NAME_STAT(EXT4_FC_REASON_NON_EXTENT),
->>   		  __entry->fc_commits, __entry->fc_ineligible_commits,
->>   		  __entry->fc_numblks)
->>   );
->> -- 
->> 2.34.1
->>
+Regards,
+Kuan-Wei
+
+> 
+> Non-fetching atomics (BPF_ADD/AND/OR/XOR without BPF_FETCH) dispatch to
+> atomic_*() / atomic64_*() instead of atomic*_fetch_*() to avoid
+> unnecessary full memory barriers (dmb ish) on counter updates.
+> jit_atomic64_cmpxchg() takes (u64 old, u64 new_val, atomic64_t *ptr) so
+> both 64-bit arguments occupy r0:r1 and r2:r3 and ptr sits at [sp+0]
+> identically under EABI and OABI while keeping sp 8-byte aligned.
+> 
+> Tested on ARMv7 (QEMU virt cortex-a15, 4 CPUs) with
+> CONFIG_BPF_JIT_ALWAYS_ON=y:
+> - Verified all 20 32-bit and 64-bit BPF_ATOMIC operations, positive and
+>   negative imm8m offsets (+16, -8), non-imm8m offset (+1032), R0
+>   aliasing, and stacked registers on bpf-next via BPF_PROG_TEST_RUN
+>   (29/29 passed).
+> - Also verified all 148 BPF_ATOMIC vectors in Linux 7.3's test_bpf.ko
+>   (basic ops, side effects, 32-bit src zext preservation, all register
+>   combinations, and all operand magnitudes): 148/148 jited:1 PASS.
+> - Compile-tested arch/arm/net/bpf_jit_32.o with W=1 across ARMv7 (ARM,
+>   Thumb-2, UP, CONFIG_FRAME_POINTER) and ARMv5 (multi_v5_defconfig with
+>   CONFIG_GENERIC_ATOMIC64=y).
+> 
+> Signed-off-by: Wei-chung Hsu <weihsu@google.com>
+> ---
+>  arch/arm/net/bpf_jit_32.c | 245 +++++++++++++++++++++++++++++++++++++-
+>  1 file changed, 244 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm/net/bpf_jit_32.c b/arch/arm/net/bpf_jit_32.c
+> index 16ae9c435..b728cf41c 100644
+> --- a/arch/arm/net/bpf_jit_32.c
+> +++ b/arch/arm/net/bpf_jit_32.c
+> @@ -7,6 +7,7 @@
+>   * Copyright (c) 2011 Mircea Gherzan <mgherzan@gmail.com>
+>   */
+>  
+> +#include <linux/atomic.h>
+>  #include <linux/bpf.h>
+>  #include <linux/bitops.h>
+>  #include <linux/compiler.h>
+> @@ -256,6 +257,111 @@ static s64 jit_smod64(s64 dividend, s64 divisor)
+>  	return dividend - q * divisor;
+>  }
+>  
+> +/* Wrappers for 32-bit and 64-bit eBPF atomic operations */
+> +static void jit_atomic32_add(u32 val, atomic_t *ptr)
+> +{
+> +	atomic_add(val, ptr);
+> +}
+> +
+> +static void jit_atomic32_and(u32 val, atomic_t *ptr)
+> +{
+> +	atomic_and(val, ptr);
+> +}
+> +
+> +static void jit_atomic32_or(u32 val, atomic_t *ptr)
+> +{
+> +	atomic_or(val, ptr);
+> +}
+> +
+> +static void jit_atomic32_xor(u32 val, atomic_t *ptr)
+> +{
+> +	atomic_xor(val, ptr);
+> +}
+> +
+> +static u32 jit_atomic32_fetch_add(u32 val, atomic_t *ptr)
+> +{
+> +	return (u32)atomic_fetch_add(val, ptr);
+> +}
+> +
+> +static u32 jit_atomic32_fetch_and(u32 val, atomic_t *ptr)
+> +{
+> +	return (u32)atomic_fetch_and(val, ptr);
+> +}
+> +
+> +static u32 jit_atomic32_fetch_or(u32 val, atomic_t *ptr)
+> +{
+> +	return (u32)atomic_fetch_or(val, ptr);
+> +}
+> +
+> +static u32 jit_atomic32_fetch_xor(u32 val, atomic_t *ptr)
+> +{
+> +	return (u32)atomic_fetch_xor(val, ptr);
+> +}
+> +
+> +static u32 jit_atomic32_xchg(u32 val, atomic_t *ptr)
+> +{
+> +	return (u32)atomic_xchg(ptr, val);
+> +}
+> +
+> +static u32 jit_atomic32_cmpxchg(u32 old, u32 new_val, atomic_t *ptr)
+> +{
+> +	return (u32)atomic_cmpxchg(ptr, old, new_val);
+> +}
+> +
+> +static void jit_atomic64_add(u64 val, atomic64_t *ptr)
+> +{
+> +	atomic64_add(val, ptr);
+> +}
+> +
+> +static void jit_atomic64_and(u64 val, atomic64_t *ptr)
+> +{
+> +	atomic64_and(val, ptr);
+> +}
+> +
+> +static void jit_atomic64_or(u64 val, atomic64_t *ptr)
+> +{
+> +	atomic64_or(val, ptr);
+> +}
+> +
+> +static void jit_atomic64_xor(u64 val, atomic64_t *ptr)
+> +{
+> +	atomic64_xor(val, ptr);
+> +}
+> +
+> +static u64 jit_atomic64_fetch_add(u64 val, atomic64_t *ptr)
+> +{
+> +	return (u64)atomic64_fetch_add(val, ptr);
+> +}
+> +
+> +static u64 jit_atomic64_fetch_and(u64 val, atomic64_t *ptr)
+> +{
+> +	return (u64)atomic64_fetch_and(val, ptr);
+> +}
+> +
+> +static u64 jit_atomic64_fetch_or(u64 val, atomic64_t *ptr)
+> +{
+> +	return (u64)atomic64_fetch_or(val, ptr);
+> +}
+> +
+> +static u64 jit_atomic64_fetch_xor(u64 val, atomic64_t *ptr)
+> +{
+> +	return (u64)atomic64_fetch_xor(val, ptr);
+> +}
+> +
+> +static u64 jit_atomic64_xchg(u64 val, atomic64_t *ptr)
+> +{
+> +	return (u64)atomic64_xchg(ptr, val);
+> +}
+> +
+> +/*
+> + * Keep both u64 arguments first so old sits in r0:r1, new_val sits in
+> + * r2:r3, and ptr is passed at [sp+0] identically under both EABI and OABI.
+> + */
+> +static u64 jit_atomic64_cmpxchg(u64 old, u64 new_val, atomic64_t *ptr)
+> +{
+> +	return (u64)atomic64_cmpxchg(ptr, old, new_val);
+> +}
+> +
+>  static inline void _emit(int cond, u32 inst, struct jit_ctx *ctx)
+>  {
+>  	inst |= (cond << 28);
+> @@ -1490,6 +1596,140 @@ static inline void emit_push_r64(const s8 src[], struct jit_ctx *ctx)
+>  	emit(ARM_PUSH(reg_set), ctx);
+>  }
+>  
+> +static int emit_a32_atomic(const s8 dst[], const s8 src[], s16 off, s32 imm,
+> +			   bool is_dw, struct jit_ctx *ctx)
+> +{
+> +	const s8 *tmp = bpf2a32[TMP_REG_1];
+> +	const s8 *tmp2 = bpf2a32[TMP_REG_2];
+> +	const s8 *rs;
+> +	s8 rd32;
+> +	u32 fn;
+> +
+> +	switch (imm) {
+> +	case BPF_ADD:
+> +		fn = is_dw ? (u32)jit_atomic64_add : (u32)jit_atomic32_add;
+> +		break;
+> +	case BPF_ADD | BPF_FETCH:
+> +		fn = is_dw ? (u32)jit_atomic64_fetch_add :
+> +			     (u32)jit_atomic32_fetch_add;
+> +		break;
+> +	case BPF_AND:
+> +		fn = is_dw ? (u32)jit_atomic64_and : (u32)jit_atomic32_and;
+> +		break;
+> +	case BPF_AND | BPF_FETCH:
+> +		fn = is_dw ? (u32)jit_atomic64_fetch_and :
+> +			     (u32)jit_atomic32_fetch_and;
+> +		break;
+> +	case BPF_OR:
+> +		fn = is_dw ? (u32)jit_atomic64_or : (u32)jit_atomic32_or;
+> +		break;
+> +	case BPF_OR | BPF_FETCH:
+> +		fn = is_dw ? (u32)jit_atomic64_fetch_or :
+> +			     (u32)jit_atomic32_fetch_or;
+> +		break;
+> +	case BPF_XOR:
+> +		fn = is_dw ? (u32)jit_atomic64_xor : (u32)jit_atomic32_xor;
+> +		break;
+> +	case BPF_XOR | BPF_FETCH:
+> +		fn = is_dw ? (u32)jit_atomic64_fetch_xor :
+> +			     (u32)jit_atomic32_fetch_xor;
+> +		break;
+> +	case BPF_XCHG:
+> +		fn = is_dw ? (u32)jit_atomic64_xchg : (u32)jit_atomic32_xchg;
+> +		break;
+> +	case BPF_CMPXCHG:
+> +		fn = is_dw ? (u32)jit_atomic64_cmpxchg :
+> +			     (u32)jit_atomic32_cmpxchg;
+> +		break;
+> +	default:
+> +		return -EFAULT;
+> +	}
+> +
+> +	rd32 = arm_bpf_get_reg32(dst_lo, tmp[1], ctx);
+> +	if (off != 0) {
+> +		int off_imm = off > 0 ? imm8m(off) : imm8m(-(s32)off);
+> +
+> +		if (off_imm >= 0) {
+> +			emit(off > 0 ? ARM_ADD_I(tmp[1], rd32, off_imm) :
+> +				       ARM_SUB_I(tmp[1], rd32, off_imm), ctx);
+> +		} else {
+> +			emit_a32_mov_i(tmp[0], off, ctx);
+> +			emit(ARM_ADD_R(tmp[1], rd32, tmp[0]), ctx);
+> +		}
+> +	} else if (rd32 != tmp[1]) {
+> +		emit(ARM_MOV_R(tmp[1], rd32), ctx);
+> +	}
+> +
+> +	if (is_dw) {
+> +		rs = arm_bpf_get_reg64(src, tmp2, ctx);
+> +		if (rs != tmp2) {
+> +			emit(ARM_MOV_R(tmp2[1], rs[1]), ctx);
+> +			emit(ARM_MOV_R(tmp2[0], rs[0]), ctx);
+> +		}
+> +	} else {
+> +		s8 rs32 = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
+> +
+> +		if (rs32 != tmp2[1])
+> +			emit(ARM_MOV_R(tmp2[1], rs32), ctx);
+> +	}
+> +
+> +	emit(ARM_PUSH(CALLER_MASK), ctx);
+> +
+> +	if (imm == BPF_CMPXCHG) {
+> +		if (is_dw) {
+> +			emit(ARM_MOV_R(ARM_R2, tmp2[1]), ctx);
+> +			emit(ARM_MOV_R(ARM_R3, tmp2[0]), ctx);
+> +			/*
+> +			 * tmp[1] (r6) < tmp[0] (r7), so pushing both places
+> +			 * ptr at [sp+0] and keeps sp 8-byte aligned across
+> +			 * EABI and OABI.
+> +			 */
+> +			emit(ARM_PUSH(BIT(tmp[1]) | BIT(tmp[0])), ctx);
+> +		} else {
+> +			emit(ARM_MOV_R(ARM_R1, tmp2[1]), ctx);
+> +			emit(ARM_MOV_R(ARM_R2, tmp[1]), ctx);
+> +		}
+> +	} else {
+> +		if (is_dw) {
+> +			emit(ARM_MOV_R(ARM_R0, tmp2[1]), ctx);
+> +			emit(ARM_MOV_R(ARM_R1, tmp2[0]), ctx);
+> +			emit(ARM_MOV_R(ARM_R2, tmp[1]), ctx);
+> +		} else {
+> +			emit(ARM_MOV_R(ARM_R0, tmp2[1]), ctx);
+> +			emit(ARM_MOV_R(ARM_R1, tmp[1]), ctx);
+> +		}
+> +	}
+> +
+> +	emit_mov_i(ARM_IP, fn, ctx);
+> +	emit_blx_r(ARM_IP, ctx);
+> +	if (is_dw && imm == BPF_CMPXCHG)
+> +		emit(ARM_ADD_I(ARM_SP, ARM_SP, 8), ctx);
+> +
+> +	if (imm & BPF_FETCH) {
+> +		emit(ARM_MOV_R(tmp2[1], ARM_R0), ctx);
+> +		if (is_dw)
+> +			emit(ARM_MOV_R(tmp2[0], ARM_R1), ctx);
+> +		else if (!ctx->prog->aux->verifier_zext)
+> +			emit(ARM_MOV_I(tmp2[0], 0), ctx);
+> +	}
+> +
+> +	emit(ARM_POP(CALLER_MASK), ctx);
+> +
+> +	if (imm & BPF_FETCH) {
+> +		const s8 *ret_reg = (imm == BPF_CMPXCHG) ?
+> +				    bpf2a32[BPF_REG_0] : src;
+> +		if (is_dw) {
+> +			arm_bpf_put_reg64(ret_reg, tmp2, ctx);
+> +		} else {
+> +			arm_bpf_put_reg32(ret_reg[1], tmp2[1], ctx);
+> +			if (!ctx->prog->aux->verifier_zext)
+> +				arm_bpf_put_reg32(ret_reg[0], tmp2[0], ctx);
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+>  static void build_prologue(struct jit_ctx *ctx)
+>  {
+>  	const s8 arm_r0 = bpf2a32[BPF_REG_0][1];
+> @@ -1866,7 +2106,10 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx)
+>  	/* Atomic ops */
+>  	case BPF_STX | BPF_ATOMIC | BPF_W:
+>  	case BPF_STX | BPF_ATOMIC | BPF_DW:
+> -		goto notyet;
+> +		if (emit_a32_atomic(dst, src, off, imm,
+> +				    BPF_SIZE(code) == BPF_DW, ctx))
+> +			goto notyet;
+> +		break;
+>  	/* STX: *(size *)(dst + off) = src */
+>  	case BPF_STX | BPF_MEM | BPF_W:
+>  	case BPF_STX | BPF_MEM | BPF_H:
+> -- 
+> 2.98.0.rc2.307.g244b56dba8-goog
+> 
+> 
