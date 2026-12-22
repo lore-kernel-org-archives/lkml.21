@@ -1,90 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797923912;
-	b=Z1/kJ29qdIOYuNoPKBOltLxkADfzCCFTQUBkvAdUpEtiLn1NM6C/X/jumXDIHro2opuU
-	 Q+kgl0ym2ePGVTg7A11NSNsz1EieJ2m3qOpRLubk1wnbt7/PCun8I508B6JqZWtAO8IoP
-	 QHKURb7Cj2UB/vixOKBzt3dSYYxb6Ewrm6MPMDNbeerQIKNrh2ZHKK3vQLUiMmD/MgjWn
-	 d0fh0jep+aHfJDkWF95vbbL68AaHS3tEoCGxJ5paRnyFtd5QCSAE7XIYSO+Uq9sD7A0if
-	 PpJ2l8EJV3Z7zPFEjVD0VY2dOqwUgAIivMuvX2/09VVYmXyGY7ETXyKlpp7fhumUlUw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797923912;
-	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Source:X-Source-Args:
-	 X-Source-Dir:X-SGantispam-id:X-AntiAbuse:AntiSpam-DLS:AntiSpam-DLSP:
-	 AntiSpam-DLSRS:AntiSpam-TS:CFBL-Address:CFBL-Feedback-ID;
-	bh=UVrffefQYEQ+E2i3PUm8cvRCMBXyzqCUEg2r4x+qJtA=;
-	b=QgWQhV5SkLcXZw65Rl01cAk0/foP+rxu9X1bmIL3wjRIlrcpL49iv2wEJNQp+nhk7hSW
-	 gtlLytgsbPGKLRfULHaHdG8tA/bHmVqnaqjUi5gLrtev2gsRR4UOUcv43shc3QsZI1XXt
-	 rMfTVDKBaLj9vHoNrqB7VJPxGIA8ea0yLhYmx+pQ2Nfc8RslkJZOLVYy+NIsbtG5GW1/s
-	 XlPUWoJMdJIISbUJ11CdBgi9W1SlHPraWQxnOYrqRIt5sWfO8NKb+DVxkA3lHyjhfMchO
-	 YEOd0eRThzm3nrv7rZzdRD60Y5PFs4VmAfqcA91K+O5CoRY55AezDWcG/FDE/gxz58A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=valla.it;
-	spf=pass smtp.mailfrom=valla.it;
-	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=Rx7gP9O1;
-	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=pnDA7RaH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.12
-Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.12])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797924046;
+	b=DaxZK8UAlrLoh2CVs1TPueaBFX8qIFLNDJ1kkLPHncZ+moHAQZcMWDZ4wj51xiuEHwnX
+	 dOWxwMGeGgQEbQZkCELzIK25LcdgPWfcJnBHLJ36mVDt7HKoaQ8Gwp1DtVVX4WxyTRnu2
+	 sL2qx3McqVzO1Hpd/WOISWjGCs6Mc6qX+/FBnaUC8US2q5oY2pv0T/ErBlmVnTjI1NyCn
+	 Nht5tL/M3BwjyeFcJ5xG/i1JF/ijuauzBkqTHh4ChbreeXHbMVB2RySnJZumVelY+9ZTk
+	 sKycjSfwxnKU0hex6OCVNgDAizpUjZBbjaeYfXoBbwGkue9ugoJTqW1LHQelxpPT2Cg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797924046;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=KfLQp4lQe3uUJN4I//EcM6RnikYmEsfnNT2U7b4RDrg=;
+	b=0/a/dQmP67MIc+9TvkAnE28GC2PT+mwzoGs4bY4P9ROgAPQI7PqI6MQBiTt/BATU25/F
+	 znlWHSqv3SZJ8JAPnzGXB4J/aCr8TIsHZRUZtONbv7iSgsVqzkPyv4JDd5e0BpGTV/lL8
+	 YXJhzALQq0MIkGb6vx8PNySDwNkNWeMDbZVD8jngTgGUkNucjcPTFQ2nwNCWUUwTckBch
+	 KLhIv+b1WfrSTL1CqoQ2woC8SQcXmsPuCj4GPLB69Y0Y8daktXIm+W9WxiudH+oAGZtAn
+	 Cl5MwVJHRk16P0gBY0cvkSja/GK7me5++V+Ms/pOphS6xx2GlLtdDxxdB0L+YFMxRmQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R0L1jQC5;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CBB8606A31A;
-	Tue, 22 Dec 2026 07:18:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CBB8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valla.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valla.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3807A606A31A;
+	Tue, 22 Dec 2026 07:20:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3807A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=Rx7gP9O1;
-	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=pnDA7RaH
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1797923911;
-	 b=KH7/wusPxNTv3xQ17fAuTQwApQO7UIPNYlmegdGooPKFIY7cAXPAJAWQHq9+m3iagwifKJLeMJ
-	  XcoU1Y1qwRQMihzogZog9ipQFpn3j2pymPSl0gAUh1ISlgMHsBjewx50B4HRY5VThP+0IH+gAv
-	  zSZrpuROgVUMQUTv4IE8c4UihPWPwHRaIz/wRXYeTJoSkiQF16iSklxf3QlqEV9v6+l8yYvypg
-	  22OfLdOsAEX2VwlpGxHs233wG1PHB9+Cc3xqVS+xE3RMNU3zPah6+t2mdvtFveL3tpnaZBXv3L
-	  VCINAFSIN1bL6GzoPQaqLTaX3NOKlkWNWt18BXHQF1jfvQ==;
-ARC-Authentication-Results: i=1; outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.214.173.214;
-	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
-	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
-	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
-	arc=none
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1797923911;
-	bh=KqgmTRFoZ/s5Us/QfWzXkpGRhdsje+IiwfDUodTq+mE=;
-	h=Message-ID:Date:References:In-Reply-To:Cc:To:From:Subject:
-	  Content-Transfer-Encoding:Content-Type:MIME-Version:DKIM-Signature:
-	  DKIM-Signature;
-	b=vBK/G1fp7YzxwSznumUJdDGxvtKZD/fltTFWWxYWieQ2DaWA44J842MFsIFQUbAEZ5a78bb77v
-	  zkPsfDtOXRrwKFP7zfg31WzewWNRV+asq5eltFXgx8Nz3FXmLEXPSw1N68YG4n81yk8BkjbwqY
-	  q+/Whuf7eKM13wngSpsZnG2O754Ti5S4bYAxD5g6HO9rGL/rzRkiw+y5gHP2EDzV2fb2WK1YvZ
-	  7KQ9jpNGTqcM/P11PRSMBsxGaA8aw9WTNRPJok40n5q9ovqYFRoKaA3CXplfDPszGSNOVTtlGw
-	  9w7zMPJUYh/zH9Q2ZElj5vI+IIzHCqCOFder7C3/bl2B9w==;
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
-	:Message-Id:Date:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:List-Unsubscribe;
-	bh=UVrffefQYEQ+E2i3PUm8cvRCMBXyzqCUEg2r4x+qJtA=; b=Rx7gP9O18jfvo5uSRJYbNeHTJ3
-	YcBafypm9CXhDn8Mcabsd5K6BfIOL76lTiWXhSJusYWVneWK5SH6l46WgSvQB1uIwb+faLwC4Pz/n
-	SoOrZH1xaBluFEbIJbdpK/OHhFaH5pxjyXK23PhLKtwU+dwbTPH4gImLX/i1WEM+82wU=;
-Received: from 214.173.214.35.bc.googleusercontent.com ([35.214.173.214] helo=esm19.siteground.biz)
-	by instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <francesco@valla.it>)
-	id 1xfu8d-00000005AK7-320t;
-	Tue, 22 Dec 2026 07:18:24 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=valla.it;
-	s=default; h=Date:Cc:To:From:Subject:list-help:list-unsubscribe:
-	list-subscribe:list-post:list-owner:list-archive;
-	bh=UVrffefQYEQ+E2i3PUm8cvRCMBXyzqCUEg2r4x+qJtA=; b=pnDA7RaHnd7/6XFbZP+fssTy4e
-	PCHyTyMZq7vJvV8RUVrDKqSFoaNgclUaz7994m7HQNuLIU//02ZM+TnZtth3LvW3o4d7c5BDh9mDN
-	OYS4KUmY79L3CPxeSSV3UyiwIIsbVYy3LKHQDg6A1k9lpeXDAnCCNTQ3SbyHtDzdp6s4=;
-Received: from [87.19.38.227] (port=64428 helo=[192.168.178.175])
-	by esm19.siteground.biz with essmtpa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <francesco@valla.it>)
-	id 1xfu8Y-00000000I8D-2XE9;
-	Tue, 22 Dec 2026 07:18:18 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R0L1jQC5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Kf
+	LQp4lQe3uUJN4I//EcM6RnikYmEsfnNT2U7b4RDrg=; b=R0L1jQC5rZ3pw8+liH
+	q6+PPF8m2cFNHO/IUuHqDtNJQRqf5IwwvtzDN5mbkMkQ/uNVQy1qTSvQfj/43ysS
+	Td1ccphhAaqZKVbNFDmnocEf3+/7sWCPjDuUI2wKp8ZIR3DTjrCD+t1h9+vserty
+	1QSFR6cR7a+UlxvTy6arVdOMQ=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3l8u5JCprp42ARg--.8207S2;
+	Tue, 22 Dec 2026 15:20:26 +0800 (CST)
+From: Qunqin Zhao <zhaoqunqin@163.com>
+To: rafael@kernel.org
+Cc: lenb@kernel.org,
+	tglx@kernel.org,
+	radu@rendec.net,
+	chenhuacai@kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Qunqin Zhao <zhaoqunqin@loongson.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] ACPI: irq: Fix GSI-to-hwirq translation in acpi_gsi_to_irq()/acpi_unregister_gsi()
+Date: Tue, 22 Dec 2026 15:20:23 +0800
+Message-Id: <20261222072023.30699-1-zhaoqunqin@163.com>
+X-Mailer: git-send-email 2.20.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,61 +65,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] rpmsg: virtio: Reset device before deleting virtqueues
- on probe failure
-From: Francesco Valla <francesco@valla.it>
-To: Yuho Choi <oss.patchbox@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
- Mathieu Poirier <mathieu.poirier@linaro.org>, 
- linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261211220733.705932-2-oss.patchbox@gmail.com>
-References: <20261211220733.705932-2-oss.patchbox@gmail.com>
-Date: Tue, 22 Dec 2026 08:18:10 +0100
-Message-Id: <179792389051.949893.8577012623314126402.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=569; i=francesco@valla.it;
- h=from:subject:message-id; bh=KqgmTRFoZ/s5Us/QfWzXkpGRhdsje+IiwfDUodTq+mE=;
- b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNlaKqZsRW73RBLC3VJvhG/6Y2G77pfWOd8DrYvCmfsqB
- JMyftZ1lLIwiHExyIopsoSsu3Fvz1zzb2kbGB/BzGFlAhnCwMUpABNZbc/wV2C/xcZJzasPnE97
- GsbDuFK6sfPZxFceRQ+3y3deuhga85KRYdNRzSX867nMlPd/32cSWJdi94tJS/2dmMlcl5rc/W2
- 8/AA=
-X-Developer-Key: i=francesco@valla.it; a=openpgp;
- fpr=CC70CBC9AA13257C6CCED8669601767CA07CA0EA
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - esm19.siteground.biz
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - valla.it
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-SGantispam-id: 1aea90328d70a564f1e98f14aef1df8a
-X-AntiAbuse: ID - 1aea90328d70a564f1e98f14aef1df8a
-AntiSpam-DLS: false
-AntiSpam-DLSP: 
-AntiSpam-DLSRS: 
-AntiSpam-TS: 1.0
-CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
-CFBL-Feedback-ID: 1xfu8d-00000005AK7-320t-feedback@antispam.mailspamprotection.com
-Authentication-Results: outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com;
-	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
-	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
-	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
-	arc=none
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3l8u5JCprp42ARg--.8207S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZw1kWry3Xw4fuFWkuF1xXwb_yoWrZF4UpF
+	45Jw13Wr4Dtr17Zr1fCw4ku343Ka4rtayjy393GasxJrykJF9akF109F90kFW5ZF1ruF4U
+	AFn2qrWkuF1UJaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UTCJdUUUUU=
+X-CM-SenderInfo: 52kd01pxqtx0i6rwjhhfrp/xtbC7hqc22sqJLrn8AAA37
 
-On Fri, 11 Dec 2026 22:07:20 +0000, Yuho Choi <oss.patchbox@gmail.com> wrote:
-> When rpmsg_probe() fails after finding the virtqueues, it deletes them
-> without resetting the device, and the virtio core does not reset it
-> after a failed probe either. On virtio-pci modern the queues then stay
-> enabled, so every later probe of the device fails in setup_vq() with
-> -ENOENT. Reset the device before deleting the virtqueues, as
-> rpmsg_remove() does.
-> 
-> [...]
+From: Qunqin Zhao <zhaoqunqin@loongson.cn>
 
-Reviewed-by: Francesco Valla <francesco@valla.it>
+acpi_gsi_to_irq() and acpi_unregister_gsi() pass the raw GSI as the
+hwirq argument to irq_find_mapping().  That is only valid when a
+controller maps hwirq == GSI.  On LoongArch with the LPIC model, the
+LIOINTC domain translates GSI to hwirq as
 
+	hwirq = GSI - GSI_MIN_CPU_IRQ	(GSI_MIN_CPU_IRQ == 16)
+
+so looking up the raw GSI hits the wrong, unrelated mapping.
+
+For example, acpi_unregister_gsi(22) looks up hwirq 22 instead of
+hwirq 6 and, if hwirq 22 is mapped by another device, frees that
+device's interrupt instead of the intended one. This was observed on a
+Loongson 3C6000 machine where ls2k-bmc unregistered GSI 22 and thereby
+freed the security engine's IRQ (GSI 38, hwirq 22).
+
+Fixes: d44fa3d46079 ("ACPI: Add support for ResourceSource/IRQ domain mapping")
+Cc: stable@vger.kernel.org
+Signed-off-by: Qunqin Zhao <zhaoqunqin@loongson.cn>
+---
+ drivers/acpi/irq.c        | 30 +++++++++++++++++++++---------
+ include/linux/irqdomain.h |  2 ++
+ kernel/irq/irqdomain.c    |  7 ++++---
+ 3 files changed, 27 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/acpi/irq.c b/drivers/acpi/irq.c
+index a670722ddd..6fef2bddee 100644
+--- a/drivers/acpi/irq.c
++++ b/drivers/acpi/irq.c
+@@ -28,11 +28,26 @@ static u32 (*acpi_gsi_to_irq_fallback)(u32 gsi);
+  */
+ int acpi_gsi_to_irq(u32 gsi, unsigned int *irq)
+ {
++	unsigned int type = IRQ_TYPE_NONE;
++	struct irq_fwspec fwspec;
++	irq_hw_number_t hwirq;
+ 	struct irq_domain *d;
+ 
+-	d = irq_find_matching_fwnode(acpi_get_gsi_domain_id(gsi),
+-					DOMAIN_BUS_ANY);
+-	*irq = irq_find_mapping(d, gsi);
++	fwspec.fwnode = acpi_get_gsi_domain_id(gsi);
++	if (!fwspec.fwnode)
++		return -EINVAL;
++
++	d = irq_find_matching_fwspec(&fwspec, DOMAIN_BUS_ANY);
++	if (!d)
++		return -EINVAL;
++
++	fwspec.param[0] = gsi;
++	fwspec.param_count = 1;
++
++	if (irq_domain_translate(d, &fwspec, &hwirq, &type))
++		return -EINVAL;
++
++	*irq = irq_find_mapping(d, hwirq);
+ 	/*
+ 	 * *irq == 0 means no mapping, that should be reported as a
+ 	 * failure, unless there is an arch-specific fallback handler.
+@@ -84,16 +99,13 @@ EXPORT_SYMBOL_GPL(acpi_register_gsi);
+  */
+ void acpi_unregister_gsi(u32 gsi)
+ {
+-	struct irq_domain *d;
+-	int irq;
++	unsigned int irq;
+ 
+ 	if (WARN_ON(acpi_irq_model == ACPI_IRQ_MODEL_GIC && gsi < 16))
+ 		return;
+ 
+-	d = irq_find_matching_fwnode(acpi_get_gsi_domain_id(gsi),
+-				     DOMAIN_BUS_ANY);
+-	irq = irq_find_mapping(d, gsi);
+-	irq_dispose_mapping(irq);
++	if (acpi_gsi_to_irq(gsi, &irq) == 0)
++		irq_dispose_mapping(irq);
+ }
+ EXPORT_SYMBOL_GPL(acpi_unregister_gsi);
+ 
+diff --git a/include/linux/irqdomain.h b/include/linux/irqdomain.h
+index 3ba75a4ed3..38c3a699dd 100644
+--- a/include/linux/irqdomain.h
++++ b/include/linux/irqdomain.h
+@@ -551,6 +551,8 @@ int irq_domain_xlate_twothreecell(struct irq_domain *d, struct device_node *ctrl
+ 				  const u32 *intspec, unsigned int intsize,
+ 				  irq_hw_number_t *out_hwirq, unsigned int *out_type);
+ 
++int irq_domain_translate(struct irq_domain *d, struct irq_fwspec *fwspec,
++			 irq_hw_number_t *hwirq, unsigned int *type);
+ int irq_domain_translate_onecell(struct irq_domain *d, struct irq_fwspec *fwspec,
+ 				 unsigned long *out_hwirq, unsigned int *out_type);
+ int irq_domain_translate_twocell(struct irq_domain *d, struct irq_fwspec *fwspec,
+diff --git a/kernel/irq/irqdomain.c b/kernel/irq/irqdomain.c
+index 4fdcb6df53..c9202505cc 100644
+--- a/kernel/irq/irqdomain.c
++++ b/kernel/irq/irqdomain.c
+@@ -851,9 +851,9 @@ unsigned int irq_create_mapping_affinity(struct irq_domain *domain,
+ }
+ EXPORT_SYMBOL_GPL(irq_create_mapping_affinity);
+ 
+-static int irq_domain_translate(struct irq_domain *d,
+-				struct irq_fwspec *fwspec,
+-				irq_hw_number_t *hwirq, unsigned int *type)
++int irq_domain_translate(struct irq_domain *d,
++			struct irq_fwspec *fwspec,
++			irq_hw_number_t *hwirq, unsigned int *type)
+ {
+ #ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
+ 	if (d->ops->translate)
+@@ -868,6 +868,7 @@ static int irq_domain_translate(struct irq_domain *d,
+ 	*hwirq = fwspec->param[0];
+ 	return 0;
+ }
++EXPORT_SYMBOL_GPL(irq_domain_translate);
+ 
+ void of_phandle_args_to_fwspec(struct device_node *np, const u32 *args,
+ 			       unsigned int count, struct irq_fwspec *fwspec)
+
+base-commit: 2e13bf5f7450a05370abd83c2518b83e6ff698b2
 -- 
-Francesco Valla <francesco@valla.it>
+2.47.3
+
