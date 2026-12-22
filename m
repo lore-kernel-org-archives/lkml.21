@@ -1,50 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=189.12.113.213
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797977830;
-	b=ARI8wPMTCgJ2J6YVPtdpzOBJtNyOMjlVgfTtrAsNPoHkkjv3B7P4ik3C1g5/zlMfMztC
-	 6UXiVn3AOr/5LH7tVom6sWJwXrpBjjkJs5fbKw1UsyL/d6/Sb7CBZaAOGo4ViiqN+u9xu
-	 NukiX2avHD60hw4UcdF3FhAuWXOVwAxy3cNMIiMpy+XpyNnQCPhUaAUx4iuQrEsOG91ca
-	 inOywDhKYXqUJCQS7fQtwE0S//7Uw8b6yqlk6IIeGUFSV2bcoC+oT7W9go+mqpf5yGVRb
-	 3EBHUEljm8NdHnr+LxVEfsefrp3y9cyJIiv9JOwHTEVI9Qik+a+Fpz8+gYcPQaeXOGQ==
+	t=1797978009;
+	b=e2SZTILxnU+Dy3Pm7GxxRdyM4pBoJl8Hbm/lQOE5BgIoSbJb1G2xwQ3M6qIvANy7lU0h
+	 +eWoFs5k0CTiusMUO4pcN/LeFuaVsJMNSghVhd40zzjc6o8RJqIbevYkq7YkH5kr6+plC
+	 ZzUPVyyclwMmnFTAULSkKkvCC5h9GD1f8E1N3G9MUzyu9LzF5kKxM9p3XOgZxxSYEZg4Q
+	 zEnG0nkkA26zP/mVKQ8vm9m5QirDb4D2KiH6Zs7HdUsX3gYiT0x0ADMUFniwKDAScgeJu
+	 +ARxwTcx9IHUYfNeuWfCTlisFHG5o27uNx024muWI852ClT8QZqU6nNDDy/tT7qeLNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797977830;
-	h=DMARC-Filter:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
-	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=AMTorucETh3r6Wp6PUEQ7Ya3yAM2LNE0RvS2Lzl1ckM=;
-	b=1Cs5GaWuHWA7veCPVEebjmkMuJYkBm14jUb6oRwW4by0vy3yLuGBfFJQCSnInH90VJS7
-	 RbnDpwYcR2xxEVoK8QOIQ6slZ0PbyYafouoPPvCjUvA0Qb2y+9yvGgw0IqnR9N16CsLMx
-	 Y8sQLOxvCuq9jA6KXxJwHE2D6r4jp0aOzuoo4/UgpiL3LhHvm+jEMMv0mDt9WhlpSV0tQ
-	 yf4+XWOvSww0isPd6lwMt8meIDUsj18d9rOUOKHuabzwXC4hNBB8nLxO/HosjFAXqA2gL
-	 0xHjM96AGlKtJh0Uzi2uuz25ycMI/o8XYC5auaVfR4NLJybUBE3A+L+fZikcNj3FgIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797978009;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=nWulZhc2HHAN77kpQSgt3kxgNFV9soL+xfNOIdu8puE=;
+	b=ibk8VOutYMnENcAiR36F0a6eiQaGoMWy12QJZXc1f4GL9bAKkdeiFQCfva3BZ6Q9FxqI
+	 slZ2AniXR9xXoAuPMknb8uOUIsZKaRSfmRfhnKLX0bYouQMut/bO0F3AB5sMc0VkLIPBn
+	 ObUYLu3AeqbJlFsjUj7JpnzOefzl1sEIv2FjXcE84wR2HkJjqZRxSbbiWg7Q+tOKMrpip
+	 eopo4t2ON0QtQ86CzTfkGJcnUr8z2zcfE0vUo+h6NquC7Qopy5X5zALCV+pqbf8MaPQ60
+	 3rq7cMQIydLQNJxyOWkeXgtpp9BbSz08THJwDSizPhA9YNqD7FcppGytk0R4FEOyOXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=marliere.net;
-	spf=pass smtp.mailfrom=marliere.net;
-	dkim=pass header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=jnMp5wt0;
-	arc=none smtp.remote-ip=189.12.113.213
-Received: from mail.marliere.net (srv2254331.hstgr.cloud [189.12.113.213])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFDOSEOW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BC7606A31A;
-	Tue, 22 Dec 2026 22:17:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56BC7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=marliere.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marliere.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B15606A33E;
+	Tue, 22 Dec 2026 22:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=jnMp5wt0
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 940A6E031C;
-	Tue, 22 Dec 2026 22:16:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marliere.net;
-	s=dkim; t=1797977821;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=AMTorucETh3r6Wp6PUEQ7Ya3yAM2LNE0RvS2Lzl1ckM=;
-	b=jnMp5wt0vMYrKfK3Hc1HPsrARilExrFM829wYaxeum28Ta0BrAW6VEeB+XwkXGBLTKZZIm
-	uVmfBNTNdZEdg2cxk0qGIYq/NOikawChXygK7Zvll8ZMZsmU6o6YdcD2a0EOdrqhdFvsAL
-	jw+YmTKV+AxMS7Qcjv700qNLH6qtyWhBFWzMnAD9JoKUmYWS8QO0PdjXgbRragL3E8hlIL
-	b8C/m2vnqZ4XoMp2kLBy5695DsVO/INDB7eZUi9JcO9q47o5+wJ5lyxFBtIb12qIlCkT5X
-	zQjYPEFKkv8k8h/GNJDsuzVuh4jpevT5agbMrwTXCybHWaZe8xEj7RyqrQA5rQ==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFDOSEOW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B0CC1F000DA;
+	Tue, 22 Dec 2026 22:20:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797978009;
+	bh=nWulZhc2HHAN77kpQSgt3kxgNFV9soL+xfNOIdu8puE=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=kFDOSEOWqMQRio7coTH9oskhv6Ndnx3n0drE02GKLLYAP7kY3OZK4vlhwAKbNinlW
+	 dpUKX680sbZezyV+/eG9zexKNwmZf5cSp98DaNkfYqk5jh2FLiXA8cgtXkuWuDCkuQ
+	 dq/WyUMMbijwHN2O4KhShIQSO6EYjKxPpZy1TlZxUkIaBvQ8mX8weys1b2z4f+ZI5S
+	 GXK6zxgo32aguKwPotsKTZat0KNdjTqOceE8Gdh4Q+k6MT4yCjpbnH2fDNPVNxLwR1
+	 TnBiZr23VUXKIqXT8dDj1FvudjtOox88v07JL0vv459h01H/jCULdscYtxzPqh0vO2
+	 uADS2vXP5PMOA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32B0E3808236;
+	Tue, 22 Dec 2026 22:20:09 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,76 +52,45 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 19:16:58 -0300
-Message-Id: <DNRLXZ5AXCH4.OWAIXZYZON6T@marliere.net>
-Cc: "John Warthog9 Hawley" <warthog9@kernel.org>, <stable@vger.kernel.org>,
- "Steven Rostedt" <skippy-the-bot@goodmis.org>
-To: "Steven Rostedt" <rostedt@kernel.org>, <linux-kernel@vger.kernel.org>
-From: =?utf-8?b?UmljYXJkbyBCLiBNYXJsacOocmUgKFNVU0Up?=
- <ricardo@marliere.net>
-Subject: Re: [PATCH 5/5] [PATCH 5/5] ktest: Do not replace the .config of an
- unconfigured build directory
-X-Mailer: aerc 0.22.0-54-g53c95c98ab7f
-References: <20261222212037.838167876@kernel.org>
- <20261222212702.664414778@kernel.org>
-In-Reply-To: <20261222212702.664414778@kernel.org>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] hinic: Fix out-of-bounds read in
+ hinic_get_link_ksettings()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179797800774.1315941.6616604953284816669.git-patchwork-notify@kernel.org>
+Date: Tue, 22 Dec 2026 22:20:07 +0000
+References: <20261214181245.527551-1-irogers@google.com>
+In-Reply-To: <20261214181245.527551-1-irogers@google.com>
+To: Ian Rogers <irogers@google.com>
+Cc: cai.huoqing@linux.dev, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
 
-On Tue Dec 22, 2026 at 6:20 PM -03, Steven Rostedt wrote:
-> get_version() runs "make allnoconfig" when "make kernelrelease" prints
-> nothing, which it does whenever the build directory has not been
-> configured yet (no include/config/auto.conf), not only when it is empty.
-> Options are evaluated at the start of each test, before the build, so a
-> ${KERNEL_VERSION} in any option gets there with a .config that has not
-> been through olddefconfig yet, and allnoconfig replaces it. With
-> BUILD_TYPE =3D oldconfig, that .config was the one to build: the test
-> builds an allnoconfig kernel instead, and reports success.
->
-> A defconfig .config left in OUTPUT_DIR for BUILD_TYPE =3D oldconfig, with
-> TEST_NAME =3D gv-${KERNEL_VERSION}, came out of the build without
-> CONFIG_NET.
->
-> Run olddefconfig on the .config that is there, as the build does first
-> anyway, and only make an allnoconfig one when there is none. Check for
-> it with $outputdir: $output_config is set only after the options are
-> evaluated.
->
-> Cc: stable@vger.kernel.org
-> Fixes: a4e17a8f239a ("ktest.pl: Check kernelrelease return in get_version=
-")
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
-> ---
->  tools/testing/ktest/ktest.pl | 9 ++++++++-
->  1 file changed, 8 insertions(+), 1 deletion(-)
->
-> diff --git a/tools/testing/ktest/ktest.pl b/tools/testing/ktest/ktest.pl
-> index 6f4933d..c1213fd 100755
-> --- a/tools/testing/ktest/ktest.pl
-> +++ b/tools/testing/ktest/ktest.pl
-> @@ -2517,7 +2517,14 @@ sub get_version {
->      doprint "$make kernelrelease ... ";
->      $version =3D `$make -s kernelrelease | tail -1`;
->      if (!length($version)) {
-> -	run_command "$make allnoconfig" or return 0;
-> +	# The build directory is not configured yet. Configure the .config
-> +	# that is there (replacing it would build a different kernel than
-> +	# the one asked for), and only make one if there is none.
-> +	if (-f "$outputdir/.config") {
-> +	    run_command "$make olddefconfig" or return 0;
-> +	} else {
-> +	    run_command "$make allnoconfig" or return 0;
-> +	}
+Hello:
 
-Reviewed-by: Ricardo B. Marli=C3=A8re (SUSE) <ricardo@marliere.net>
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-Thanks!
+On Mon, 14 Dec 2026 10:12:45 -0800 you wrote:
+> hinic_get_link_ksettings() builds link mode bitmasks in the 8-byte `u64`
+> fields `settings.supported` and `settings.advertising` of `struct
+> cmd_link_settings`, and then passes them to linkmode_copy():
+> 
+>     linkmode_copy(link_ksettings->link_modes.supported,
+>                   (unsigned long *)&settings.supported);
+>     linkmode_copy(link_ksettings->link_modes.advertising,
+>                   (unsigned long *)&settings.advertising);
+> 
+> [...]
 
->  	doprint "$make kernelrelease ... ";
->  	$version =3D `$make -s kernelrelease | tail -1`;
->      }
+Here is the summary with links:
+  - [net] hinic: Fix out-of-bounds read in hinic_get_link_ksettings()
+    https://git.kernel.org/netdev/net/c/dab06e925883
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
