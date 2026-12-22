@@ -1,68 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797948735;
-	b=5CM92iCxP2ap+p7fkVZQ339r5zRCNreqcVgvTegQshPF+rjC1tu/AHzdwFcRpYJf2mGK
-	 AYeTb5yC0Ux+g6zrl2NJPCvUH1aMEnb7Lac7nxCi6DVXQ+CrYH48DsMsEl+0jrzoCp0kH
-	 JdPADRoFUvCRF2hdbUAqKWypYBmejKdLeKAIQ6WGTtMybxmh10FVpG/a4rC/i52+jfYwA
-	 g0wQ1EvTV0L5vUbEeYjYZXQfhYlC4n7C5VLK6hHqMLuD+XQ7rd61ADw0tHneTW7vXolxr
-	 1nrHaOnSN9CBk+UxCXKB/rhnlrg7Y5wYRqUwHbBvAbODs+drL9RLaQb7bTO6HTJhvfQ==
+	t=1797948826;
+	b=Z98sXO5wa8Ad8DZfg5JvbDndQsYDWUTZXi3Z046g3bzjWfCh9gYlg9kxflhDM9FBhLzK
+	 qNnOl9w94woxmbpVN08yaLsXIspTV2jZhbvhqv1pKwTAhH7bOrz5tTW7DmblIKMkd6zjV
+	 JfNKGHZ+D03ExX7q+kM2y3TUwBgeeY3kPAgm9zZrpLyrlipavs1RCIN6qQcTA4bluFFyA
+	 hXdrabOosrZA5Oko/S546z8KVxFQUygpZEhMDbDKjgc9HlB/1PbOy/hT1EHnDKR1K9YKN
+	 ZlxeG0Ncv8YJWDqE1CvPtor8JyfOEAF8l6kIJno/y6FDsNKY43iVXre6uf9OZmViAPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797948735;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=jriRSn6dBEX8a5s2xe35DncTzBRqKUN6oDdeQGBS4+M=;
-	b=vrTk1FX0LcyXYf+lM03yTVTAIUjefRupr/vhitc52XkRBszLb8sJesYmd+cCc++aOGpc
-	 qu4TmAhPoVqfGsgcBad21cXoEK/rJgpw9jPsh0RjDriXvtiUi7Styywh1VIAN56RKu5Ck
-	 ckF1+MrVv6Q5ZP8zyPQS3Jmmb+ANWJcqaSxAYC0j+nDskl0PUMgp3nrv8PGnPVmDH2sOc
-	 vuQm5hq32htqBScGLieN8bz7Dd2ShL2e7WcA+THVgeiS2+WlVUwoMGaAw40YlLZkMtZov
-	 cMkI1ZtbD+XbbjAGZQsjcuS643CyzRFIuhiMMSGTOpMn/dKlZ8fMVzPuQ3VpBZhu3GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797948826;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=YpGKXNlvQcjYpnq8OA81gLVFeK8uKjRBiu73jG6jiVQ=;
+	b=s64hkRLyZ2JiKLXb9bNbGh/Ls8og6nnJsJflZvedfnl1rwb5GtR0wJeu8pdj9he71ZWT
+	 kGOF5099tRMwHbgr7hs6PM1LDUYOIIdkN2IY5lHXmg8F37pQ9/kj2Ch0Ry3Gn3cQ3lEAz
+	 GH5/kYBI+GvIIkurMco2ey/qRb/epNiW4kXpTXXwcEVsCEhlMnv7Fdi4qcEPwOt4Ya+N9
+	 UiqQu8Rf1XsoYtYIFZGbpyhefLmRLdhmh5OBCAEGGI9ajsqXxgKRc+YPdn5TRKwPEjjOh
+	 OnQ/YjXhifs0wTvItksuhKYxs9hmp7xAL7PYWKuEAyoC7l3mAXna9F7Uz3ALYifjs+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=rn0UmffC;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=pAgwecHV;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SRA9aeQU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F08AA606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:12:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F08AA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE176606A31A;
+	Tue, 22 Dec 2026 14:13:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=rn0UmffC;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=pAgwecHV
-Date: Tue, 22 Dec 2026 15:12:11 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797948732;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
-	bh=jriRSn6dBEX8a5s2xe35DncTzBRqKUN6oDdeQGBS4+M=;
-	b=rn0UmffCz1SRpOyGfMeHffbsAVrGm+rHM0GrZu4dUzWPJn3kpzNC17R0PagmJb6ENIibDd
-	XqU7fEQ3oBEhAfiNUO2DucE2CEOb93fIRcnoruVfh5/QpC6r07iLninf+trEp86AgmiRHq
-	gE//xFr8kcUG78hDfB35QyurjV0v4luYghhc+PbJu0GuK/jRd6m22I2w5v8JRAJWST+eWN
-	daUCgnc0MuEWW8pWYDDIhrUtILiq2L/KX0dOJqJV13fW/yX97gRwuaj5D4ZVb2KU5XYwOJ
-	/WpbCLP05FbS94SSwC91N6FkPd0OGZGAuL896tR1zbYZ0iHG1ykusTDGDnqltw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797948732;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
-	bh=jriRSn6dBEX8a5s2xe35DncTzBRqKUN6oDdeQGBS4+M=;
-	b=pAgwecHVi9Q+Ulh9v3taP4Bc8Cx9AiKkr5Qhu3sYN/baQJ0qwCzk8Y7DoV60pN9Mab0xmu
-	tNcN+TWAE5Mhp1Cg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Cc: "Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Jan Kiszka <jan.kiszka@siemens.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Thomas Gleixner <tglx@kernel.org>
-Subject: [PATCH] irq_work: Spin until the IRQ-work is released
-Message-ID: <20261222141211.AD2PhUB4@linutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SRA9aeQU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B07F1F000DA;
+	Tue, 22 Dec 2026 14:13:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797948826;
+	bh=YpGKXNlvQcjYpnq8OA81gLVFeK8uKjRBiu73jG6jiVQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SRA9aeQU2/zjayMKLMr0CYcFaC8NaUryaemMSku+rgVh11Prn80iCJGLmB1cF3d7c
+	 haqp5iuQIcrsOKYq0mlTky5mi4aq+g8YutemYeFf3VffxTsiM/LEMhN9JAJqqDFexe
+	 OA9RVij38wPptdsjsWGcbttDzS+DjGC03aHTvlB1jXNB9rOtZEK5TNBO/ZUEE8zO6u
+	 4fgYlz8sjQG2LUCSd0IdRV7qg61HQTYKFRc6DgWTjBg19iEn8spb5XbZ9rBL25wKqI
+	 0Fm8VZLT+DntHCNpWugDynSyGe9NWlospTxEDM3rQQvhy6TLaVsORFgnT6VFfhI6HK
+	 wlFNNQSpxMmuw==
+Date: Tue, 22 Dec 2026 15:13:37 +0100
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: John Ericson <mail@johnericson.me>
+Cc: Alejandro Colomar <alx@kernel.org>, linux-man@vger.kernel.org, 
+	Ian Kent <raven@themaw.net>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
+	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
+	Alexander Aring <alex.aring@gmail.com>, autofs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, Andy Lutomirski <luto@kernel.org>, Jann Horn <jannh@google.com>, 
+	"H. Peter Anvin" <hpa@zytor.com>, David Laight <david.laight.linux@gmail.com>, 
+	Li Chen <me@linux.beauty>, Farid Zakaria <farid.m.zakaria@gmail.com>, 
+	Sergei Zimmerman <sergei@zimmerman.foo>, linux-api@vger.kernel.org
+Subject: Re: [RFC PATCH] man/man2/setns.2: Document FD_NULL_NS
+Message-ID: <aypr5ZHFV1RngefM@devuan>
+References: <20261222-null-mount-namespace-v1-0-72d42cfeb1f9@Obsidian.Systems>
+ <20261222080027.3214231-1-mail@JohnEricson.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,159 +70,424 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="pjht6qbncldfjgc4"
 Content-Disposition: inline
+In-Reply-To: <20261222080027.3214231-1-mail@JohnEricson.me>
 
-There was a small window where a use-after-free of an irq-work item was
-possible on PREEMPT_RT and on architectures without a dedicated irq-work
-interrupt.
-irq_work_sync() sleeps until IRQ_WORK_BUSY is cleared. On PREEMPT_RT
-(and without arch_irq_work_has_interrupt()) the BUSY bit is first
-cleared and _then_ the task is woken which means the irq-work item is
-accessed again. The owner of that irq-work can free it and
-irq_work_single() will perform a use-after-free for the wake-up.
 
-This was fixed by letting irq_work_single() run in a RCU-read section
-and letting irq_work_sync() wait a RCU grace period. While the
-grace-period can take a while, the irq_work_sync() shouldn't be invoke
-often.
+--pjht6qbncldfjgc4
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: John Ericson <mail@johnericson.me>
+Cc: Alejandro Colomar <alx@kernel.org>, linux-man@vger.kernel.org, 
+	Ian Kent <raven@themaw.net>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
+	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
+	Alexander Aring <alex.aring@gmail.com>, autofs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, Andy Lutomirski <luto@kernel.org>, Jann Horn <jannh@google.com>, 
+	"H. Peter Anvin" <hpa@zytor.com>, David Laight <david.laight.linux@gmail.com>, 
+	Li Chen <me@linux.beauty>, Farid Zakaria <farid.m.zakaria@gmail.com>, 
+	Sergei Zimmerman <sergei@zimmerman.foo>, linux-api@vger.kernel.org
+Subject: Re: [RFC PATCH] man/man2/setns.2: Document FD_NULL_NS
+Message-ID: <aypr5ZHFV1RngefM@devuan>
+References: <20261222-null-mount-namespace-v1-0-72d42cfeb1f9@Obsidian.Systems>
+ <20261222080027.3214231-1-mail@JohnEricson.me>
+MIME-Version: 1.0
+In-Reply-To: <20261222080027.3214231-1-mail@JohnEricson.me>
 
-Unfortunately some users invoke it more frequently than expected, such as
-the irq_work in sched_mm_cid_exit(), causing delays on UP architectures
-which often don't have a IRQ-work interrupt.
+Hi John,
 
-An alternative solution is to keep the waiter (irq_work_sync()) around
-until the other side (irq_work_single()) did let go of the item. If BUSY
-is set, the item is queued and the waiter can go to sleep. If BUSY is
-cleared but LEAVING is present then the waiter has to spin waiting the
-for bit to be cleared. In that period the other side will perform the
-wake up and clear the LEAVING bit as the last step. Once cleared, the
-work item will no longer be touched.
+> Date: 2026-12-22 03:00:27-0500
+> From: John Ericson <mail@JohnEricson.me>
+>
+> setns(FD_NULL_NS, CLONE_NEWNS) moves the caller into the null mount
+> namespace, with root and cwd on failfs. This exact command, and the
+> concept of "not being in a mount namespace" are both described within.
+>=20
+> The intent is that there will be more types of namespaces for which a
+> process doesn't need to be in a namespace of that type, in the future. The
+> docs are structured with this intent in mind.
 
-Introduce IRQ_WORK_LEAVING signaling the period between clearing the
-BUSY flag and completing the wake up. Exclude the LEAVING bit from
-TYPE_MASK. Disable preemption between setting LEAVING and clearing it
-ensuring the task is not preempted while the waiter is left spinning.
-Introduce irq_work_not_busy_and_left() as rcuwait_wait_event() condition
-to return true if BUSY is set, otherwise spinning until LEAVING is
-cleared.
-Remove the RCU read section from run_irq_workd() and the
-synchronize_rcu() from irq_work_sync().
+Please keep the body of the commit message within 72 columns
+Also, please use 2 spaces after period in the commit message.
 
-Fixes: 91840be8f7103 ("irq_work: Fix use-after-free in irq_work_single() on PREEMPT_RT")
-Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
----
- include/linux/irq_work.h  | 14 ++++++++++++++
- include/linux/smp_types.h |  3 ++-
- kernel/irq_work.c         | 35 +++++++++++++++++++++++++----------
- 3 files changed, 41 insertions(+), 11 deletions(-)
+>=20
+> Signed-off-by: John Ericson <mail@JohnEricson.me>
+> ---
+>  man/man2/setns.2 | 181 ++++++++++++++++++++++++++++++++++++++++++++++-
+>  1 file changed, 180 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/man/man2/setns.2 b/man/man2/setns.2
+> index 9e9315b38..81162217d 100644
+> --- a/man/man2/setns.2
+> +++ b/man/man2/setns.2
+> @@ -34,6 +34,10 @@ directory (or a bind mount to such a link);
+>  .IP \[bu]
+>  a PID file descriptor (see
+>  .BR pidfd_open (2)).
+> +.IP \[bu]
+> +the special value
+> +.B FD_NULL_NS
+> +(since Linux 7.6).
 
-diff --git a/include/linux/irq_work.h b/include/linux/irq_work.h
-index 7184e12739653..c41c47374d29b 100644
---- a/include/linux/irq_work.h
-+++ b/include/linux/irq_work.h
-@@ -44,6 +44,20 @@ static inline bool irq_work_is_busy(struct irq_work *work)
- 	return atomic_read(&work->node.a_flags) & IRQ_WORK_BUSY;
- }
- 
-+static inline bool irq_work_not_busy_and_left(struct irq_work *work)
-+{
-+	int flag;
-+
-+	for (;;) {
-+		flag = atomic_read(&work->node.a_flags);
-+		if (flag & IRQ_WORK_BUSY)
-+			return false;
-+		if (!(flag & IRQ_WORK_LEAVING))
-+			return true;
-+		cpu_relax();
-+	}
-+}
-+
- static inline bool irq_work_is_hard(struct irq_work *work)
- {
- 	return atomic_read(&work->node.a_flags) & IRQ_WORK_HARD_IRQ;
-diff --git a/include/linux/smp_types.h b/include/linux/smp_types.h
-index 2e8461af8df6e..2e0f62d529e2d 100644
---- a/include/linux/smp_types.h
-+++ b/include/linux/smp_types.h
-@@ -18,8 +18,9 @@ enum {
- 	CSD_TYPE_SYNC		= 0x10,
- 	CSD_TYPE_IRQ_WORK	= 0x20,
- 	CSD_TYPE_TTWU		= 0x30,
-+	IRQ_WORK_LEAVING	= 0x80, /* Not BUSY anymore not yet released */
- 
--	CSD_FLAG_TYPE_MASK	= 0xF0,
-+	CSD_FLAG_TYPE_MASK	= 0x70,
- };
- 
- /*
-diff --git a/kernel/irq_work.c b/kernel/irq_work.c
-index 73eabcbdcd50c..262ee62ca6e86 100644
---- a/kernel/irq_work.c
-+++ b/kernel/irq_work.c
-@@ -223,13 +223,30 @@ void irq_work_single(void *arg)
- 
- 	/*
- 	 * Clear the BUSY bit, if set, and return to the free state if no-one
--	 * else claimed it meanwhile.
-+	 * else claimed it meanwhile. The LEAVING bit is set in case a waiter
-+	 * needs to be woken and stay around with the BUSY bit absent.
-+	 * Preemption is disabled to ensure the woken up task does not push us
-+	 * away.
- 	 */
--	(void)atomic_cmpxchg(&work->node.a_flags, flags, flags & ~IRQ_WORK_BUSY);
-+	guard(preempt)();
-+	if (!atomic_try_cmpxchg(&work->node.a_flags, &flags,
-+				(flags & ~IRQ_WORK_BUSY) | IRQ_WORK_LEAVING))
-+		return;
- 
- 	if ((IS_ENABLED(CONFIG_PREEMPT_RT) && !irq_work_is_hard(work)) ||
--	    !arch_irq_work_has_interrupt())
-+	    !arch_irq_work_has_interrupt()) {
-+		/*
-+		 * First wake the irq_work_sync() waiter. It will spin and wait
-+		 * for the LEAVING bit cleared.
-+		 */
- 		rcuwait_wake_up(&work->irqwait);
-+		flags &= ~IRQ_WORK_BUSY;
-+		for (;;) {
-+			if (atomic_try_cmpxchg(&work->node.a_flags, &flags,
-+					       flags & ~IRQ_WORK_LEAVING))
-+				return;
-+		}
-+	}
- }
- 
- static void irq_work_run_list(struct llist_head *list)
-@@ -298,14 +315,13 @@ void irq_work_sync(struct irq_work *work)
- 
- 	if ((IS_ENABLED(CONFIG_PREEMPT_RT) && !irq_work_is_hard(work)) ||
- 	    !arch_irq_work_has_interrupt()) {
--		rcuwait_wait_event(&work->irqwait, !irq_work_is_busy(work),
--				   TASK_UNINTERRUPTIBLE);
- 		/*
--		 * Ensure irq_work_single() does not access @work
--		 * after removing IRQ_WORK_BUSY. It is always
--		 * accessed within a RCU-read section.
-+		 * Sleep until IRQ_WORK_BUSY is cleared and the IRQ-work is active.
-+		 * Spin until IRQ_WORK_LEAVING which is after the wake and
-+		 * irq_work_single() will not touch it anymore.
- 		 */
--		synchronize_rcu();
-+		rcuwait_wait_event(&work->irqwait, irq_work_not_busy_and_left(work),
-+				   TASK_UNINTERRUPTIBLE);
- 		return;
- 	}
- 
-@@ -316,7 +332,6 @@ EXPORT_SYMBOL_GPL(irq_work_sync);
- 
- static void run_irq_workd(unsigned int cpu)
- {
--	guard(rcu)();
- 	irq_work_run_list(this_cpu_ptr(&lazy_list));
- }
- 
--- 
-2.55.0
+LGTM.
 
+>  .P
+>  The
+>  .I nstype
+> @@ -149,6 +153,72 @@ setns(fd, CLONE_NEWUSER | CLONE_NEWNET | CLONE_NEWUT=
+S);
+>  .EE
+>  .in
+>  .\"
+> +.SS fd is FD_NULL_NS
+> +Since Linux 7.6,
+> +.\" commit: nsproxy: let setns() enter the null mount namespace
+
+Let's remove this.  Please keep the commit reference in the commit
+message.  I don't like the existing references in comments too much, and
+would prefer keeping comments in commit messages, where git-blame(1) can
+show them.
+
+> +.I fd
+> +may be the special value
+> +.BR FD_NULL_NS ,
+> +which refers to the absence of a namespace.
+> +In this usage,
+> +.BR setns ()
+> +.I unsets
+> +the calling thread's
+> +.I nstype
+> +namespace,
+> +removing the thread from the namespace of that type it was in before,
+> +if it was in one.
+> +Threads not in any namespace of a given type
+> +are as isolated from each other
+> +as they are from threads in some namespace of that type.
+
+I think it might be more readable talking about a null namespace, rather
+than the absence of a namespace.  How about this?
+
+	.I
+	may be the special value
+	.BR FD_NULL_NS ,
+	which refers to a null namespace.
+	In this usage,
+	.BR setns ()
+	sets the calling thread's
+	.I nstype
+	namespace
+	to the null namespace.
+	Threads in the null namespace
+	are isolated from every other thread.
+
+The main issue with not being in any namespace is that, in most other
+contexts, not being in a namespace is equivalent to being in the global
+namespace (the root namespace).  I think that might cause confusion.
+
+> +For such a thread,
+> +the corresponding
+> +.B CLONE_NEW*
+> +flag of
+> +.BR clone (2)
+> +and
+> +.BR unshare (2)
+
+unshare(2) will now have UNSHARE_* flags instead of CLONE_* flags.
+Christian merged this a few weeks ago.  Thus,
+
+	the corresponding
+	.B CLONE_NEW*
+	flag of
+	.BR clone (2)
+	and the corresponding
+	.B UNSHARE_*
+	flag of unshare (2)
+
+> +has its usual requirements and side effects, but no main effect.
+
+Which side effects?
+
+> +It leaves the thread (or the new child)
+> +not in any namespace of that type,
+> +because there is no namespace to either clone or share in that case.
+
+If we change to talking about null namespaces instead of their absence,
+I'd change this to:
+
+	Unsharing a null namespace results in a null namespace.
+
+> +.P
+> +.B FD_NULL_NS
+> +must be paired with an
+> +.I nstype
+> +that explicitly names the type of namespace to be unset.
+> +An argument of 0 is rejected,
+> +because
+> +.B FD_NULL_NS
+> +does not refer to any type of namespace in particular,
+> +so there is no type to infer.
+
+It could mean to use all null namespaces.
+
+> +Currently, only
+> +.B CLONE_NEWNS
+> +is supported,
+> +but the intent is to support more types in the future.
+> +.P
+> +As an example of
+> +.B FD_NULL_NS
+> +usage,
+> +the following unsets the mount namespace of the calling thread,
+
+s/following/& code/
+
+> +without needing
+> +.B CAP_SYS_CHROOT
+> +(see
+> +.I "Not in any mount namespace"
+> +below):
+> +.P
+> +.in +4n
+> +.EX
+> +prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0);
+
+	prctl(PR_SET_NO_NEW_PRIVS, 1L, 0L, 0L, 0L);
+
+See PR_SET_NO_NEW_PRIVS(2const).
+
+> +setns(FD_NULL_NS, CLONE_NEWNS);
+> +.EE
+> +.in
+> +.P
+> +The meaning of not being in any namespace varies per type.
+> +It is therefore described under
+> +.I "Details for specific namespace types"
+> +below for each namespace type that supports it.
+> +.\"
+>  .SS Details for specific namespace types
+>  Note the following details and restrictions when reassociating with
+>  specific namespace types:
+> @@ -195,18 +265,99 @@ and
+>  capabilities in its own user namespace and
+>  .B CAP_SYS_ADMIN
+>  in the user namespace that owns the target mount namespace.
+> +If the caller also joins a user namespace in the same call
+> +(by specifying both
+> +.B CLONE_NEWUSER
+> +and
+> +.B CLONE_NEWNS
+> +with a PID file descriptor),
+> +.\" See kernel/nsproxy.c:validate_nsset()
+> +the caller's own user namespace
+> +(and not the one that owns the target mount namespace)
+> +is the one joined.
+
+This doesn't seem related to null namespaces, right?
+If you want to apply any refactors, please apply them in a separate
+patch, preceding the main one.
+
+>  .IP
+> -A process can't join a new mount namespace if it is sharing
+> +A process can't join a new mount namespace,
+> +or leave its mount namespace,
+> +if it is sharing
+>  filesystem-related attributes
+>  (the attributes whose sharing is controlled by the
+>  .BR clone (2)
+>  .B CLONE_FS
+>  flag) with another process.
+>  .\" Above check is in fs/namespace.c:mntns_install() [3.8 source]
+> +.\" and, for leaving it, fs/namespace.c:mntns_install_null()
+> +.IP
+> +.\" See fs/namespace.c:mntns_install()
+> +Joining a mount namespace resets the caller's root directory
+> +and current working directory to the root of that namespace.
+> +This is only where they start:
+> +as usual, they may later be changed with
+> +.BR chroot (2)
+> +or
+> +.BR fchroot (),
+> +and
+> +.BR chdir (2)
+> +or
+> +.BR fchdir (2).
+
+This seems unrelated to null namespaces, right?
+
+>  .IP
+>  See
+>  .BR user_namespaces (7)
+>  for details on the interaction of user namespaces and mount namespaces.
+> +.RS
+> +.TP
+> +Not in any mount namespace
+> +A thread not in any mount namespace has no mount tree
+> +and can never change mount state, regardless of its capabilities.
+> +.IP
+> +When a thread leaves its mount namespace,
+> +its root directory and current working directory are reset
+> +to the root of
+> +.IR failfs ,
+> +on which every lookup fails,
+
+We should add a failfs(5) manual page.
+
+> +even if the thread was already not in any mount namespace.
+
+Do you mean that going from the null mountns to the null mounts causes
+this change?  It's weird to talk about leaving a mount namespace when
+you're meant to already not be in a mount namespace.  This seems to
+reinforce that we should talk about setting the null mountns.
+
+> +Without
+> +.BR CAP_SYS_CHROOT ,
+> +this is allowed under
+> +.I no_new_privs
+> +(see
+> +.BR PR_SET_NO_NEW_PRIVS (2const))
+> +when not in a
+> +.BR chroot (2).
+> +A root directory that is already
+> +.I failfs
+> +does not count as being in a
+> +.BR chroot (2)
+> +for this purpose.
+> +.IP
+> +.\" See fs/namespace.c:mntns_install_null()
+> +.B CAP_SYS_CHROOT
+> +is checked in the same user namespace
+> +as when joining a mount namespace.
+> +.IP
+> +When a thread not in any mount namespace calls
+> +.BR execve (2),
+> +set-user-ID and set-group-ID mode bits and file capabilities are ignored.
+> +This is actually not a special case,
+> +but follows from the general rule that they are ignored
+> +for any file on a mount
+> +outside the mount namespace of the caller.
+
+I'd entirely remove the paragraph above.  The page is growing too much,
+and this redundant information distracts from other information.
+
+You could keep it in the commit message, as a curious detail.
+
+> +.IP
+> +.\" See fs/namespace.c:copy_mnt_ns()
+> +Such a thread can't create an empty mount namespace either,
+> +since that contains a copy of the root mount
+> +of the current mount namespace
+> +(an empty, immutable directory),
+> +and there is no current root mount in this case.
+> +Concretely,
+> +.B CLONE_EMPTY_MNTNS
+> +and
+> +.B UNSHARE_EMPTY_MNTNS
+> +fail with the error
+> +.BR EPERM .
+
+We should add documentation for *_EMPTY_MNTNS.
+
+> +.IP
+> +Joining, via a PID file descriptor, the mount namespace of a thread
+
+Why via a PID file descriptor?  Can't we join the mount namespace of
+PID 42 by using an O_PATH of /proc/42/ns/mnt?  Doesn't it have the same
+consequences?
+
+> +not in any instead removes the caller from its own to match.
+> +.RE
+>  .TP
+>  PID namespaces
+>  In order to reassociate itself with a new PID namespace,
+> @@ -305,6 +456,23 @@ is a PID file descriptor and
+>  .I nstype
+>  is invalid (e.g., it is 0).
+>  .TP
+> +.B EINVAL
+> +.I fd
+> +is
+> +.B FD_NULL_NS
+> +and
+> +.I nstype
+> +is not
+> +.BR CLONE_NEWNS .
+
+Let's use generic wording here:
+
+fd is FD_NULL_NS, and nstype refers to a namespace type that does not
+have a null namespace.
+
+
+Have a lovely day!
+Alex
+
+> +.TP
+> +.B EINVAL
+> +.I fd
+> +is
+> +.B FD_NULL_NS
+> +and the caller shares filesystem
+> +.RB ( CLONE_FS )
+> +state with other processes.
+> +.TP
+>  .B ENOMEM
+>  Cannot allocate sufficient memory to change the specified namespace.
+>  .TP
+> @@ -312,6 +480,17 @@ Cannot allocate sufficient memory to change the spec=
+ified namespace.
+>  The calling thread did not have the required capability
+>  for this operation.
+>  .TP
+> +.B EPERM
+> +.I fd
+> +is
+> +.BR FD_NULL_NS ,
+> +the caller lacks
+> +.BR CAP_SYS_CHROOT ,
+> +and either it has not set
+> +.I no_new_privs
+> +or its root directory is neither the root of its mount namespace nor on
+> +.IR failfs .
+> +.TP
+>  .B ESRCH
+>  .I fd
+>  is a PID file descriptor but the process it refers to no longer exists
+> --=20
+> 2.56.1
+>=20
+>=20
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--pjht6qbncldfjgc4
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsqhYEACgkQ64mZXMKQ
+wqlV3w//ZBWbPdX1xHIRQo3z/5mylYizXjb8QPBu5ajeg6qzSK+oF+xr1orfEcpw
+wjtiHkxy3YlL/Ft/nxj0IoSk7CrYrOGcYh+JbAkal3mNGjme682uf2BA9i8VnkGZ
+hI5IZogIkOOxNjB/VvcyTLYUCBjYPHE+f7VkmFKdaz34lRV6xAzFMHP8JwMeESso
+hxwEeM8Js21AIHtdpGBxkkPsw3+kDwU64jV+0RCJBQC5Zp5GmicMJFfTyTi/H5Ha
+5EhSkthqpOhdCimMXYNvk5c1+W41+Tibjlx1wMwESkCFs0VCwSkqOi1vZshejdYr
+637A1EcHC2ptDpOVQfex3VwwYNYjthN8bZ90lKS92a2bmiyD6eEhdoq6K1JPdQuN
+t2wnAo8i6FTfV9VonNppAauyzUc2Ur9X0IY6Cav2x7t9vzkSizoqM9rntcYhQp5M
+5TZAoJxGi4RxlbN1EdttlnNxdW4RcK5O7R25sl2sN1bCYq9k/QHimWcpvK80pTW3
+p7Xuq0c5UrHuY42YQ2mRBcbatBmIFmrUa2SFcoA8u7iUYXFLJFLDLUkmY7qiGM33
+JH/oHRT+MJplfm6p7J0ScCl6S8FO2/AXQXd+WBRVeYLFNxpkAhiebPDJ2Zx7Cl2G
+NcO0Hm17dx/YOVm95p/YMh4u/ZW9bVWTxob6JDpBvsqxwwd3UCo=
+=zcRX
+-----END PGP SIGNATURE-----
+
+--pjht6qbncldfjgc4--
