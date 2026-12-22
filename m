@@ -1,81 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946058;
-	b=HVSnkWnXHQGFsykXJpJyJyYXjJ0TWv6xvAdnkZoZ5d+Ai8vWkOAlXtAZn852hN7S7DHR
-	 djt5PShiH+If+lajT/rqKaPxsaopeHRFzUAjRzNAZ8yRaoqVjcN8QYX+6BeNaA0pGZPNi
-	 Lp6H7K//pmVScbGSNEn26JT79Y8T63TSXxI/5aAB32bEwQmf9Dy5gI8yEIMDsb8WPRu5W
-	 9OhBU32QSq/kzRL1SKNCMWbhe869qK0fOk77zamVvRSJo+RbqAd0sJ660t7ra5jXLq4If
-	 eOvjKZO4WCR9WlX/1hO9dUy88rYNI3AZiRSZAIXraJtPfZrXueugSxXuUvgzu1BNwlg==
+	t=1797946161;
+	b=CpunRuqyQhzG5cjZEB4/Ye0bgehKozGJQUfxhGFl0TTmTnKoYmA59kq9KnSrLEpts4Bt
+	 jAOpx9s4tHzRBEl4UzKyWxV+ZjyxG8mNvAm1/Eag6cgwx5NQmfNP0cfe676TA377drv5s
+	 jHvlg/p8r37sVQ8zG5HFjd+PNRnBA2L11VAQ0aVVah3RPvD4bVBA/C9DNInyqclBgxgde
+	 SDO00hWZQTnxjKk6XPRCWRydUvAAmp3WaIFN/eriOympH2VuhxZUSfTHIsJigMb//cJ2X
+	 LlJpbhvpX0cnXku0SneHfHOkT2CZ2jTaC7TRUYA0XqH1W9r++0vkD9J01cGaHkHxiAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946058;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=n6Hug8W1Vw5uYLntJ5S9c2tXFyhMmSg8cc1cyP2h2ZI=;
-	b=BbNsl96gWrVemHQwDdIZqxAJ3g8oLiQj/Tnf2cg+K4xQlgAYFyAxNU5SBTPPMg3omwkh
-	 pSVm+qSk2kdE4sML6Fd4ksmlDPuFy8mv3IenEfUmtxQsgubHSx2y9UERHJYDKA7EzvwgI
-	 /U3aLxvQWRSACDVXf3mhvZWyZZaFc6DmFomQOQfX3jeqNpN8NH4Q41/K8lmeT0w+k0FDE
-	 SX1onFjBlWgFN3OEgydGuTntBbvKbUNX03O5sPVE6eFQykvp+1PYW0o/2ZtSpeEdSk8Ug
-	 799Uy/8tBoV6fcmlg6cOhZngR7g5yw3G12y1MWg+mmdly9pEU5BOI4Iu494kMUsKvNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946161;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=M4KRmCp4ZpnpKyMxbsrqLBKygCVLahkNFsUGI0Y+x8I=;
+	b=Qa0CtbC4GTnhjvHTC0PuikXIRzK0LOA/RYSY0RpwVh2fALItgFYDyL4WUXZGjsvAJuGd
+	 7ef9HdoCguvyuMGiNBITxEH0aUWb0kruKb44RQbVVwekcMyBNsPrUrA7yGy1wEQR8WkOZ
+	 kUBh93bmUB2wLNWikSicqbiY+SbrwipSloEdFx6Xu786kjAVZa5mU24Ks7h4VbZVgzygQ
+	 Xm7hzLVYk1Xy67GqLvoENOZQzpf/7rxUuhnlyJZ+1j+b+mBzYmc0Ku3vSoe4O1aJbAX/n
+	 BiQUwG3ZQD1DTqY7S4Tcukog4Qv46r5ccJNOfSY1+6z+8AmZPdsxev1v/yREECBvqUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwHi5MAH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FGYvhRwa;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D13606A31A;
-	Tue, 22 Dec 2026 13:27:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82357606A31A;
+	Tue, 22 Dec 2026 13:29:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82357606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwHi5MAH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3CE11F000D9;
-	Tue, 22 Dec 2026 13:27:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946058;
-	bh=n6Hug8W1Vw5uYLntJ5S9c2tXFyhMmSg8cc1cyP2h2ZI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IwHi5MAHoY/i4RIgdxZ9igO37Cugf3ZQqanIRzGyPF9wG7sp+Ip3PIJv7zFKiB24U
-	 c3Ln71t+2z6aQie8JDkAH0qEMcaHarr2YK2XI6ipB1q1/QzxN42nhfSzhU935L+WLU
-	 5ZsHlEbcooxTOzEX0MSrNduCyPYaiWdE8cKWa8PnAEGuKUMGyv5ODPymgHGNQS0MFc
-	 SjqhDKq5HbfGs6Hym/iIhwlA7DQiF2ItzoivsMVXiDEBuBf1u7dE0fJGAbB1JVUnH6
-	 IfQiS95u3a2KAfqMRiqIgZGg4XTEM3w3r8RQoYeeo4xQM3I4sGdgMkV+KH4BpcaQbZ
-	 HpU6DYcOvI4TA==
-From: Christian Brauner <brauner@kernel.org>
-To: Christoph Hellwig <hch@infradead.org>
-Cc: Christian Brauner <brauner@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	Chris Mason <mason@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	David Hildenbrand <david@kernel.org>,
-	linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Jan Kara <jack@suse.cz>,
-	fuse-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	linux-unionfs@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-mm@kvack.org,
-	Jens Axboe <axboe@kernel.dk>,
-	stable@vger.kernel.org,
-	syzbot+1f49e6ed8370198296d4@syzkaller.appspotmail.com,
-	Ahelenia =?utf-8?Q?Ziemia=C5=84ska?= <nabijaczleweli@nabijaczleweli.xyz>,
-	Kir Kolyshkin <kolyshkin@gmail.com>,
-	syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>
-Subject: Re: [PATCH RFC 00/83] pipe: don't sleep with the pipe locked
-Date: Tue, 22 Dec 2026 14:27:01 +0100
-Message-ID: <20261222-mundtot-schippen-besoffen-56b61d1756c6@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <ayo6Ae6-AHGdb2pY@infradead.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <ayo6Ae6-AHGdb2pY@infradead.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FGYvhRwa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797946160; x=1829482160;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=M4KRmCp4ZpnpKyMxbsrqLBKygCVLahkNFsUGI0Y+x8I=;
+  b=FGYvhRwa/fLH2jdZYBcKktBlnp2yja5uF85/w/OIWUtVW3aL9zzIlcYK
+   s+TTykSFKJlcli1+XwtZuIf1DQjnPKqeNUStyp8LLrZMMoRYBiael+M/I
+   gsUxSlpg7rgkZQNMu+/UVt8Ze/2SSPyzvqSoVyrjq3msQhzdkL8S4odDI
+   B7L287ffI8gXfSGwVs8dBETVb1doU1adA385DnxwMZ124PetOiHFod28q
+   7qYUYJivLlKMkMoooeQUXUXAjRBDCKPIDsysNN7WHTkgeBUYHddmIrzWg
+   cXwR95RBe52s/TknsRdICf38IZPEPfmOPyQxXFMKpYZXXzVE8+LLm5iPA
+   A==;
+X-CSE-ConnectionGUID: vqkdGCZHRy+Q3IIHpfWPNw==
+X-CSE-MsgGUID: WVl6KjcQRvGZqMNKPzoEnQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7055898"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="7055898"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:29:20 -0800
+X-CSE-ConnectionGUID: gjQmQtp6TOuZ3L6mgUXvlw==
+X-CSE-MsgGUID: WXAcPe22SkCH99snOhbAJg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="19130137"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.252])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:29:17 -0800
+Date: Tue, 22 Dec 2026 15:29:15 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Guanxin Li <202635561@mail.sdu.edu.cn>
+Cc: error27@gmail.com, dawei.feng@seu.edu.cn, hansg@kernel.org,
+	mchehab@kernel.org, sakari.ailus@linux.intel.com, andy@kernel.org,
+	gregkh@linuxfoundation.org, linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-staging@lists.linux.dev
+Subject: Re: [PATCH v3 1/2] media: atomisp: Fix scaler descriptor leaks on
+ setup failure
+Message-ID: <ayp7K7ZZlmW98rFy@ashevche-desk.local>
+References: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,36 +81,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1188; i=brauner@kernel.org; h=from:subject:message-id; bh=ZK9/XBK8pJVzdIQSCW5xjzDIPWNC1gbZwAbg/DWn3Bk=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrKnqmOn253tdP9xO38HFdFAIE5m9oU2cGreHmR jRXXYWjohuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayp6pgAKCRCOsFbVPuyx La8pD/0T/ya1wWdIuyPHruzWtIOKf9mynUU0KZEhziyHR2aEzhb5GvkPOoYq7tcugGxZeY+u2mX 0e6ckbqRdAVLU2V7VuYVZniPd2cw7MUicKVwSEJhL7b9dIy8ho/4R2R06LG1JKf1XRbmKQLf4Qp PiLkcsj4JhR8km4EfnBtLq1vR6DYpMze6sQ3m8PC15+Y0k4A8g117n5ua2SPS5yEJTJO25SNIMO 9ioVQ5It9nC4OcKJp+FG9ydU7BWu8ECTCXYPXvJ2LCzUxlXHge4CUG9Muj1MOcC24ojyJv+aory ZZFU9p3cky4ul9uOj0Hc6QFkANJHBROkQPNbHyXxJCrpLcriUzVoQQM7KnvR+AVTeILP4vTcOFP BAOGGpec7bwH8Cau4vIMuCjc7xRbzLrjo2yri97WDDp4RDQQKpI0BqSpyL9BsbIZqXv57p7hL0m 9alqnbVvJcT09eAT2hwoqExAFIB9foh1BFppg3VFs26pDhPWQpp9Oo6idS3/6k6y6eDvNnFtwLn WrBATJ0Jaip3+NNikZqnzfxG+LfnwB3RlvrHUZldBco3dusvT00tFuNUs6Tuqz5KujsqgGmLo2N 1HyrXmXtQgqGMhYkJvKRkG3Q2gEOuHgeA1+eu4rCx1UrwOzvmhr7K2UbpxlyKIekWHcfLsZSmML KoW2qGZeu7
- 82ujg==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Tue, Dec 22, 2026 at 12:51:13AM -0800, Christoph Hellwig wrote:
-> One thing that springs to mind is that the historic reason we require
-> a ->splice_write because the pipe_lock contraints were considered a
-> blocker due to lock ordering issues with file systems locks, and this
-> series fortunately removes this.
+On Tue, Dec 22, 2026 at 09:47:27AM +0800, Guanxin Li wrote:
+> If allocation of a single-output scaler descriptor fails, the arrays
+> allocated so far are leaked. The video and primary capture loaders
+> can also return after a scaler allocation or binary lookup fails
+> without destroying their local descriptor.
+> 
+> Unwind the constructor allocations in reverse order. Destroy the
+> descriptor on failure in both loaders and free the video output-stage
+> array first if the binary lookup failed. Clear the capture scaler
+> count if its binary array could not be allocated, so that the unload
+> path does not index a NULL array.
 
-Yes.
+...
 
-> So with this it might be a good time to finally make
-> iter_file_splice_write the default fallback and drop all the
-> boilerplate.
+> -ERR:
+> +	goto out_trace;
 
-Yes, I already started on this work. It needs care. If we just let
-iter_file_splice_write() be the default fallback then every
-->write_iter() suddently becomes splice-able. That would include a bunch
-of random devices, procfs, kernfs etc. So we need an FOP_* flag to
-opt-in to this.
+Instead, make the below...
 
-The one remaining problem will likely be fuse_dev_splice_write(). A
-reply has to go through fuse_dev_do_write() in one go and
-iter_file_splice_write() writes it out in chunks. I really don't like
-that fuse has splice support.
+> +err_free_vf_info:
+> +	kfree(descr->vf_info);
+> +	descr->vf_info = NULL;
+> +err_free_out_info:
+> +	kfree(descr->out_info);
+> +	descr->out_info = NULL;
+> +err_free_internal_out_info:
+> +	kfree(descr->internal_out_info);
+> +	descr->internal_out_info = NULL;
+> +err_free_in_info:
+> +	kfree(descr->in_info);
+> +	descr->in_info = NULL;
 
-But fuse_splice_write() and ovl_splice_write() do the same thing as
-their ->write_iter() so we can get rid of them as well.
+...go after return and put goto there, so all goto:s are used only in error
+paths.
 
-I deliberately didn't do it on top of this series right away (length and
-all).
+> +out_trace:
+>  	ia_css_debug_dtrace(IA_CSS_DEBUG_TRACE_PRIVATE,
+>  			    "ia_css_pipe_create_cas_scaler_desc() leave, err=%d\n",
+>  			    err);
+
+Other than that, this looks good to me, thanks for fixing this issue.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
