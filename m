@@ -1,53 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946354;
-	b=LULQ40UBnFeaO73gmD9FNRCVSIlOnEgg+zFD2Cz6kIlP85uzTJn1y26ye2SOpjSHFOrW
-	 xSH9xjeGUNn2vpvsAbQzc9nFLtCL6n5s3aHgxBorxVNuGKFdYSZwdB59w1lUNhXKzqBTH
-	 YU6qIv0rN8UUyH8+9j5WQoCBfwlclSVsMRckpKkqsafTqc0yzPMS+VoshHY7l5YVoHepf
-	 uWq77O6iprOYvpAa+c/nRsOfaYyXmlodKpK1LVfFcfDFCkXt1Vm2NxHSnhRMHrMBipXUn
-	 8A6B6KmCY7J6V1vZfZpOCdPS8GdpU3KElswM4aVMixDmsaJG9G2UQiGoRGXbYL9SkIw==
+	t=1797946380;
+	b=eij5mev5GSe6JDpt4qADlEqP9FBEO9UyN7YHzQe5g5e+EDOh9XoSVokNf3+eeA9UUPRM
+	 ivb87FSOFU6PxPKvVL2u8sTlR+3osH+WPtRuFSWETPRyoniWYDDsEOnA04JsOtei23P/F
+	 rLHSrstfkrx3SlbCU1TqBD2MEAqsUEIjSuPW61XkBNSSeS/WJInopVnK7RAE4G4IwI+BM
+	 5ngHUIewyjAIDn6jgoxF7PUyMRHy7FEURDs9U0MxrB0sasr2EaVd5+lN/mlm0+m4BD23o
+	 mAku4s0v82Yd+BPZgDfjlZU0simenJCKR7NP1lFHAGf0xxqM4U4YsXC58T1UKIwe7Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946354;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=g9rGALOQdcS7afAp7WjhETraEgh9aF4rn1+AawW0oRQ=;
-	b=VUKiY/ru2ruNblIaNi2t62g6uNRHszIAq57o2qonRQYg/GbnYp4+hQ1QekpsYvoV3L0j
-	 RNUDmwqHY6VRV0nuDAhliLY73m6Wa/j2+O8sNqN2T2M8S6lLvN9LQjgikd3e2h609Mxqw
-	 IeFuT/+2kL3lzLoWbf9bNqPSlbDOFYoIFF59uFA1Q3Rq5iC7Diju9UrYLSnHkptiVm3Uq
-	 iYwUJra5eNuMB6Zy2SqnWi9ZDFTHwrXJ0j8HgCfD4KfrB9M4NZUBi92U9oPemxmUkk95I
-	 NifgTqu/Wt1qg88fNHINpdAgXg6l7154AGMDMOuPV8zRyo/H+6PceHk77TFE30SYekQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946380;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=08wAl1mhKdHfSDAUgiUe2N3GbFymcAvKCW1B5vVd1NE=;
+	b=iflQK++gmCXttAiY5hEYzmOOo4IPviEJVUoB2ghoVTjDh/vjxU+EH2kCwxDO1//uOAgY
+	 1exd7yft9nWWRCekalwNHfEAQ2h9CtxBo4crwZq/sBK9a6hVt0vbuLsdgkScfbHkb0SDI
+	 fToe3/gzdot9inrr/qlyyKdd5hR6zdrcNTrhabUSfqiMLP1alfsiLQnDaTLbbkuUnpbva
+	 2tlsE4Ww6d4IxmIDIzmLVaAjIWgOzNx4wZvQesNO76/LcXVEO3EdKrjX7AwAeGrw4lwgX
+	 wBOunjJpZctemwvDebaS/Cy7UljuTVWvDz3vfmNDmy0CM8mmy+1M1tqAuLSn8yPIxnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIfAKu8C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ls5Iozfp;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B5322606A333;
-	Tue, 22 Dec 2026 13:32:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA28606A31A;
+	Tue, 22 Dec 2026 13:32:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AA28606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIfAKu8C
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0F28A1F000DB;
-	Tue, 22 Dec 2026 13:32:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946354;
-	bh=g9rGALOQdcS7afAp7WjhETraEgh9aF4rn1+AawW0oRQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mIfAKu8C2OMVYJ70qC4Z8/h9GfiKfJWooyycW6HIaj1Q3dpuVWoCkX63t4dE2y1kI
-	 vAHRITr+b0peR66Nj0Mf0bWKqOIFDTMfMkeHxPJ+iRTuHtK4AjJIa6D2m6WYd0ieX1
-	 l66l50x6M0sq76XIsKS7brNUpoYy0jrh+DDlSYH8okLHTDRjH3oWzjRUmipPzbyU8c
-	 Ntqo1eNcg1qPNfJPZkt+SrdW7lFszkb/whogfV1TC2UGnCs9qEYRsLJ2ZezNOv/JkS
-	 I+goIvIKj4189lfVx4TiS41MzMiT7t4yUpj5lZThJJG4bpkcC/7Nq3l88MrZ6azIVz
-	 /YyapyOj1zQlQ==
-Date: Tue, 22 Dec 2026 15:32:31 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Luyao Bai <bailuyao1997@gmail.com>
-Cc: Peter Huewe <peterhuewe@gmx.de>, Jason Gunthorpe <jgg@ziepe.ca>,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] tpm: tpm_i2c_infineon: Fix locality leak on registration
- failure
-Message-ID: <ayp7748Hub-UlDy6@kernel.org>
-References: <20261221235609.1020626-1-bailuyao1997@gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ls5Iozfp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797946379; x=1829482379;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=08wAl1mhKdHfSDAUgiUe2N3GbFymcAvKCW1B5vVd1NE=;
+  b=Ls5IozfptZAWPsQjF7Zw5vdr5/0RXyOhCSWadDkRon9RgDiuD3+Fg2t3
+   QYRT66rQVRlmQi7Cxm0t7OE3QYXY97/IPAwFbuXYpd9HgrC3eBBWm9sLU
+   7YP1tAc5b+joEfqYVlv72oH50V+7H08A1dqptv6nMiVADIgp6x26JcXIw
+   4v5A+z1MWqs3mCYxrowD9naSumBsde9iK4YHzDk4w7aPrtUPVLsSqjlpy
+   0Grpg8vFF1gMHmXcAW1+u9ghcVsmXtbtVQmU0aavFNvXohmeH9aIXuZhQ
+   LVEMWRCFyygTD52hlkYxxiGTItftur7pYncTZcLV/9Jn+fZ66J7ZrBjEg
+   w==;
+X-CSE-ConnectionGUID: 9UzYVdW1Tm+z0frG9mVGKw==
+X-CSE-MsgGUID: q7ik4/OuSMGyQ7ZvaXdBmg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6953046"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="6953046"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:32:59 -0800
+X-CSE-ConnectionGUID: vMGtZjwgQf+p47ONzIwlDw==
+X-CSE-MsgGUID: PtZgmtbiR2iktNGdPoaYsw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="20995883"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.252])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:32:57 -0800
+Date: Tue, 22 Dec 2026 15:32:54 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Guanxin Li <202635561@mail.sdu.edu.cn>
+Cc: error27@gmail.com, dawei.feng@seu.edu.cn, hansg@kernel.org,
+	mchehab@kernel.org, sakari.ailus@linux.intel.com, andy@kernel.org,
+	gregkh@linuxfoundation.org, linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-staging@lists.linux.dev
+Subject: Re: [PATCH v3 2/2] media: atomisp: Name the remaining ERR labels in
+ sh_css.c
+Message-ID: <ayp8Bl2GmiG3FLcS@ashevche-desk.local>
+References: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn>
+ <20261222014728.2002253-2-202635561@mail.sdu.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,80 +84,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261221235609.1020626-1-bailuyao1997@gmail.com>
+In-Reply-To: <20261222014728.2002253-2-202635561@mail.sdu.edu.cn>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 21, 2026 at 11:56:09PM +0000, Luyao Bai wrote:
-> tpm_tis_i2c_init() claims locality 0 with request_locality() and gives
-> it up again on the out_release path when a later step fails. The result
-> of tpm_chip_register() is returned directly, though. If the
-> registration fails, for example because the TPM does not accept the
-> first command, the probe fails with locality 0 still active in the TPM.
-> It stays active until some later probe of the device: the driver has
-> no relinquish_locality callback that the TPM core could call, and
-> remove() does not run after a failed probe.
-> 
-> Go to out_release when tpm_chip_register() fails.
-> 
-> This was found with an experimental script that looks for probe
-> functions that return the result of their last registration call
-> directly although an earlier failure path in the same function releases
-> a resource. We wrote it for a research project that turns review
-> feedback on earlier kernel patches into search rules. The hit was then
-> checked by an AI code review agent, and I confirmed it by reading the
-> code.
-> 
-> I have no Infineon I2C TPM. I tested in a QEMU guest on
-> v7.4-rc7-58-gdb76e4b3b62c with a test module that registers an I2C
-> adapter without hardware. The device on it answers TPM_ACCESS and
-> TPM_DID_VID like an SLB 9645 but never reports commandReady in TPM_STS,
-> so the unmodified driver claims the locality, recognises the chip, and
-> tpm_chip_register() fails ("A TPM error (-62) occurred attempting to
-> determine the timeouts"). Without this patch the driver does not write
-> activeLocality to TPM_ACCESS, and locality 0 is still active after the
-> failed probe. With this patch it is given up before the probe returns.
-> Not tested on real hardware.
-> 
-> Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
-> warnings.
-> 
-> Fixes: afb5abc262e9 ("tpm: two-phase chip management functions")
-> Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
-> ---
+On Tue, Dec 22, 2026 at 09:47:28AM +0800, Guanxin Li wrote:
 
-I think the change is right but please try to understand it yourself
-and write a more brief and understandable description.
+Btw, you forgot a cover letter?
 
->  drivers/char/tpm/tpm_i2c_infineon.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
+> Several functions in sh_css.c jump to ERR to trace the return value.
+> The YUV post-processing loader also cleans up the scaler descriptor
+> when scaling is enabled. Stream creation registers a working stream
+> on success or destroys it on the other paths through its final block.
 > 
-> The fix and this changelog were drafted with an AI coding assistant and
-> checked by a separate AI review pass; I reviewed the analysis and the
-> change before sending.
-> 
-> The test module used for the reproduction above is not part of this
-> patch; I can send it if that is useful.
-> 
-> diff --git a/drivers/char/tpm/tpm_i2c_infineon.c b/drivers/char/tpm/tpm_i2c_infineon.c
-> index fffa235068df..55b9e52059d5 100644
-> --- a/drivers/char/tpm/tpm_i2c_infineon.c
-> +++ b/drivers/char/tpm/tpm_i2c_infineon.c
-> @@ -655,7 +655,11 @@ static int tpm_tis_i2c_init(struct device *dev)
->  
->  	tpm_dev.chip = chip;
->  
-> -	return tpm_chip_register(chip);
-> +	rc = tpm_chip_register(chip);
-> +	if (rc)
-> +		goto out_release;
-> +
-> +	return 0;
->  out_release:
->  	release_locality(chip, tpm_dev.locality, 1);
->  	tpm_dev.client = NULL;
-> 
-> base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
-> -- 
-> 2.43.0
-> 
+> Name these labels after the work performed at each exit.
 
-Br, Jarkko
+...
+
+> +out_cleanup_scaler_desc:
+>  	if (need_scaler)
+>  		ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
+
+I would revisit this and check if we can use more than a single label to have
+less twisted cleanup flow.
+
+...
+
+> -		goto ERR;
+> +		goto out_register_or_destroy_stream;
+
+Especially in this case, try to split that label to have a better granularity
+of a cleanup.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
