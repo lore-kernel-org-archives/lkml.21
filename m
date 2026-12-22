@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907965;
-	b=t7BA8tF/4/NbLBnVvfIb8jzXZHNvcb7EMty0ThdvzVmnZuH7h0jwpK+zpbR6ftQWzEH0
-	 l+1CezqCxCFjZReteFELQOAwlAN11tDb0Vpv/44TwcpyI1pWPVKkef/clb4hDKcsLJbY5
-	 fn5igBHYTDyM756NWinPMVz/wR/BL5eL2DGAucgQQxZcjCKaMeUYtneSzQ/swb6K7n3uV
-	 pt1zukJDhvHKOyLmPN8BnAMiWD54qH3Yiy2pY2uEV24vD/oa+YGz88/smCpdsfjf0dT+p
-	 ZOw/V0EUk1Rf7P3Uak5jKrP72m/9nZaYdPQKOzzErlAzyRHaiI3bqYIh9vnfBpHWOUA==
+	t=1797908023;
+	b=o+6XOtOi1TSkF1SWbOedWRhtHxYO0s1IVM7Wx0vfy0CSUrwqCVDOv/uD2Bd8nIe2fDWK
+	 c4uTxJqtbXQyibATyvXnsRUe1fi6zVecbvVdTMQODbIFvbdlyTYEJV+YzjNg6yQHgux8X
+	 5ths7nVtldTZDMOuMnC5r1xzQIIgXxRMM5pHlbfvfAvKQn7vRJSi91O44HF2p8MrJa+PB
+	 stSXDIsclFXr5ztjrlYR26wcJqsDmBDcwwyBi2ztGViiyIkE0CC7X4d7yqdaB82hsxVrv
+	 fEBCDAWnxReRUA6504f834UGGSlUd/cUEfPJ/3pDzOW4WRW6D0br+FK4CWHJ4E7gyAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907965;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=kLhTIAv3KV2w+gbIXdzV2bu4EKusn8WGsQMvjvoiBiw=;
-	b=WtupZx92s5Y/o8J1zT13TKAP/xAxHfeuTCvhMM0PwtnSGPsfGg0tCSHXqoo9sMjp7EP2
-	 PTzCSFxErvtZS7LhxKoRiLvvyknxm+XDHS2/bUc8067SGN06D5o+v3ITHrm6OP3hF7P83
-	 nOayQ5t4XhKaGPS71bMgw6RLEUct64iOXwg/YgiyHTGRWj/f1tB5EvAsswE2g0U72MnPT
-	 luUtcwEt/TMVvGQxLjz0IAXGQk2um4ojt99wJCrntYBX+ShBgaQX8tG8Gb3sQ4XuAP+yD
-	 GsjtHzrL0gXIRBG8hmqmXc3DCYRzMtuPMaDPxkkmTwiw2c3N0AvTFKF3EHFxZ8DStGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797908023;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=tvQFKXOzbydT11vrkzW/2JrqyPrx7XM9RXvYg4Q/JwY=;
+	b=CMyR//VxBvChc2571LR81vpe9M/AToNXwogmY3aOJYGI+smfmYzUHLx51m7EEsRShu9/
+	 Oc8bkobZYY2FU+KKTeo9f2b1kZ1x4MU4jMTRYG7sCALE7Y00dYctaCxW2ZRhk72o768Gp
+	 BhX1uEdgkYEykD9LmTdxRUW6Ke+liHQ3M2QGvzOihEjXeBUcLITZGiiaKnKDaGLGG22JZ
+	 4uwfU6WorjyjwasJfpLhDdV8irU0ak7h1Tfc3C6Y9gAqWKawNW44+Gz0OP9yA61jbRLSq
+	 PVyNw0fKgnLAr1Utru3kgzln+J1MlF2M6rFh2JS24SdK8uZQjTrDOD0Z9WJPyeQamtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.75
-Received: from mail-oa2-f11.google.com (mail-oa2-f11.google.com [74.125.231.75])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A27CC606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:52:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A27CC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oa2-f11.google.com with SMTP id 586e51a60fabf-50b8c73eb35so149543fac.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:52:44 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797907963; x=1798512763;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kLhTIAv3KV2w+gbIXdzV2bu4EKusn8WGsQMvjvoiBiw=;
-        b=QRAkKvQNHltDqw+NOIGb5k4vuOms3A2D7MahXat8lxDeROLGnmy+7vOZF+KHHOIi3H
-         ebrXU8hrSioDoJw1A1Le12JaPXzyexUP0p/VUZBSVt/elJm36qD1Iwv2p0Jg8l35YBjO
-         FnzxTt38hhAvpJzSKIVKWftgColvRUDAkN9eUMXAHfzHUH9csglvDOev5y54JuiPD3T/
-         lvW2vKNGwy3QwszUAvkmrY9wKrf8a+KEg3uLM9SBRQ3Y+mE1WLhlb7AbAk41Q+/eXEvB
-         muYZDDExQ3F0lhpJcmC8No6veVfZbxwHOcCx5l/dRspoSVlT2bXmY3tnV/PevY4DZ9D7
-         cT9w==
-X-Forwarded-Encrypted: i=1; AL+hErHbMVSj19NaeQzVTb00zQvaHovoAORp5S+g8E+ta8NPtSW++rl/P41P+r7ASzJ0oD9z5Y9MD6Zs4St2Qjs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYqkQfmbjAOX7mui03y7+R73nY8aDBXDIW4lISQ20WjwJKt1pq
-	BPf7BeeIVBilzkg/WH7yYq6TSWtyriamBzQTBNJHq7TBCXgLwv79VZH4jpjeU4rva7sj/tLMEGM
-	A1eLTRieX1ZrQydpcNsho0B6lHpTBc64BaLClzwqCRlevsC23bt6u1vAsmEc=
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b="eYJQJ/j7";
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9E85E606A31A;
+	Tue, 22 Dec 2026 02:53:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E85E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=eYJQJ/j7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=tvQFKXOzbydT11vrkzW/2JrqyPrx7XM9RXvYg4Q/JwY=;
+	b=eYJQJ/j77rJemcFglNSBTGa/GfAaydG+gktAhBVA02hqmA3UCz/IiUtHCLorDH
+	rfTYIQrWyXgaBMsuEtoomofcG1cabtQaXDZL/vMbBonKjP/pc8jKa4cAU9oEZJei
+	+4/EcNCE4z3dRDgm6o14MnZflKJcQPXDNbM4Jr5D74FUQ=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app1 (Coremail) with UTF8SMTP id Bg4BCgCXRBwu5ilrHcq_AA--.37854S2;
+	Tue, 22 Dec 2026 10:53:34 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+	by mtasvr (Coremail) with SMTP id _____wDn7l4n5ilrnhMdAQ--.3340S2;
+	Tue, 22 Dec 2026 10:53:29 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Richard Cochran <richardcochran@gmail.com>
+Cc: MD Danish Anwar <danishanwar@ti.com>, Roger Quadros <rogerq@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject:
+ [PATCH] net: ti: icss-iep: avoid deadlock when cancelling cap_cmp work
+Date: Tue, 22 Dec 2026 10:53:28 +0800
+Message-ID: <179790800856.243262.15888685908242976674@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,257 +66,176 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1524:b0:588:2622:1181 with SMTP id
- 5614622812f47-589a3ea53ccmr658185b6e.59.1797907963637; Mon, 21 Dec 2026
- 18:52:43 -0800 (PST)
-Date: Mon, 21 Dec 2026 18:52:43 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b29e5fb.7cdf59f4.3936dd.0001.GAE@google.com>
-Subject: [syzbot] [btrfs?] KASAN: slab-use-after-free Read in
- replace_file_extents (2)
-From: syzbot <syzbot+c435d32981ccbda358da@syzkaller.appspotmail.com>
-To: dsterba@suse.com, fdmanana@suse.com, linux-btrfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mason@kernel.org, 
-	syzkaller-bugs@googlegroups.com, wqu@suse.com
-Content-Type: text/plain; charset="UTF-8"
+X-CM-TRANSID:Bg4BCgCXRBwu5ilrHcq_AA--.37854S2
+Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxCFW7Jw1UArykAFWUJw15CFg_yoW7Jr43pa
+	y3Z345t3yxtrW0gwsxJa12vr15C3ykKa4UG3y8Gan5uw1avFyjqF40g3W5GF1j9rWDJr4a
+	qw4q9ws8Jr1rZF7anT9S1TB71UUUUjJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBSb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	126r1DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_Jw0_GFylc2xS
+	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
+	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
+	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0x
+	vE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
+	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8Jr0_Cr1UMIIF0xvEx4A2js
+	IEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUTfHjUUUUU
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgUJCGspRzUT0QAAs0
 
-Hello,
+icss_iep_pps_enable(iep, 0) holds iep->ptp_clk_mutex while calling
+cancel_work_sync(&iep->work). Meanwhile, icss_iep_cap_cmp_work()
+acquires iep->ptp_clk_mutex, deadlocking when PPS is disabled while
+the work item is pending or running.
 
-syzbot found the following issue on:
+Add iep->enable_lock (ordered before iep->ptp_clk_mutex) to serialize
+icss_iep_pps_enable() and icss_iep_perout_enable(), drop
+iep->ptp_clk_mutex before calling synchronize_irq(iep->cap_cmp_irq) and
+cancel_work_sync(&iep->work) when disabling PPS or perout so in-flight
+IRQs cannot re-arm the work item, and skip hardware/PTP updates in
+icss_iep_cap_cmp_work() if neither PPS nor perout is enabled or
+iep->ptp_clock is NULL.
 
-HEAD commit:    d36794e01533 nospec: hide the resulting array index mask f..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=13e7ca6b580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=d4caaca205c5490b
-dashboard link: https://syzkaller.appspot.com/bug?extid=c435d32981ccbda358da
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-
-Unfortunately, I don't have any reproducer for this issue yet.
-
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-d36794e0.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/8b496903b432/vmlinux-d36794e0.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/25b7069377a6/bzImage-d36794e0.xz
-
-The issue was bisected by AI to:
-
-commit ae2eb64bfd9762536f60b690840adcdf622cdcce
-Author: Filipe Manana <fdmanana@suse.com>
-Date:   Fri Jun 5 15:15:37 2026 +0000
-
-    btrfs: fix use-after-free after relocation failure with concurrent COW
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=6848afc5-f33d-4c99-96d1-2a12ceb85dc3
-
-AI-generated root cause summary:
-In btrfs, `btrfs_relocate_block_group()` allocates `rc->data_inode` and
-`prepare_to_relocate()` publishes `rc` via `fs_info->reloc_ctl`, allowing
-concurrent tree COW paths such as `btrfs_reloc_cow_block()` to borrow `rc` by
-incrementing `rc->refs` via `get_reloc_control()`. However, `rc->data_inode` is
-not tied to `rc->refs` and is not released in `put_reloc_control()`; instead,
-`btrfs_relocate_block_group()` unconditionally calls `iput(rc->data_inode)`
-before `put_reloc_control(rc)` without ensuring all borrowed `rc` references
-have been dropped. While `relocate_block_group()` calls
-`unset_reloc_control(rc)` followed by `btrfs_commit_current_transaction()`, an
-aborted transaction or early error causes `btrfs_commit_current_transaction()`
-(and `prepare_to_relocate()` error paths) to return without waiting for active
-transaction writers to finish. Consequently, `iput(rc->data_inode)` evicts and
-RCU-frees the orphan `btrfs_inode` while a `btrfs-endio-write` worker inside
-`btrfs_finish_one_ordered()` -> `btrfs_reloc_cow_block()` ->
-`replace_file_extents()` -> `get_new_location()` still holds a reference to `rc`
-and dereferences `BTRFS_I(reloc_inode)->root`, triggering a slab-use-after-free.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=c435d32981ccbda358da
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+c435d32981ccbda358da@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: ae2eb64bfd97 ("btrfs: fix use-after-free after relocation failure with concurrent COW")
-
-==================================================================
-BUG: KASAN: slab-use-after-free in get_new_location fs/btrfs/relocation.c:873 [inline]
-BUG: KASAN: slab-use-after-free in replace_file_extents+0x871/0x15e0 fs/btrfs/relocation.c:1019
-Read of size 8 at addr ffff8880471210a0 by task kworker/u4:0/13
-
-CPU: 0 UID: 0 PID: 13 Comm: kworker/u4:0 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Workqueue: btrfs-endio-write btrfs_work_helper
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_address_description+0x55/0x1e0 mm/kasan/report.c:378
- print_report+0x58/0x70 mm/kasan/report.c:482
- kasan_report+0x117/0x150 mm/kasan/report.c:595
- get_new_location fs/btrfs/relocation.c:873 [inline]
- replace_file_extents+0x871/0x15e0 fs/btrfs/relocation.c:1019
- btrfs_reloc_cow_block+0x504/0xe00 fs/btrfs/relocation.c:5914
- btrfs_force_cow_block+0x9ea/0x1bf0 fs/btrfs/ctree.c:529
- btrfs_cow_block+0x3f1/0xaf0 fs/btrfs/ctree.c:696
- btrfs_search_slot+0xd6b/0x2d20 fs/btrfs/ctree.c:-1
- btrfs_lookup_file_extent+0xe6/0x140 fs/btrfs/file-item.c:265
- btrfs_drop_extents+0x444/0x29b0 fs/btrfs/file.c:170
- insert_reserved_file_extent fs/btrfs/inode.c:3068 [inline]
- insert_ordered_extent_file_extent fs/btrfs/inode.c:3168 [inline]
- btrfs_finish_one_ordered+0x123b/0x2530 fs/btrfs/inode.c:3291
- btrfs_work_helper+0x3a2/0xc50 fs/btrfs/async-thread.c:312
- process_one_work kernel/workqueue.c:3512 [inline]
- process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3595
- worker_thread+0xa47/0xfb0 kernel/workqueue.c:3676
- kthread+0x38b/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-
-Allocated by task 5355:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- unpoison_slab_object mm/kasan/common.c:354 [inline]
- __kasan_slab_alloc+0x6c/0x80 mm/kasan/common.c:380
- kasan_slab_alloc include/linux/kasan.h:257 [inline]
- slab_post_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5033 [inline]
- kmem_cache_alloc_lru_noprof+0x29e/0x5f0 mm/slub.c:5066
- btrfs_alloc_inode+0x58/0x370 fs/btrfs/inode.c:8028
- alloc_inode+0x6a/0x1b0 fs/inode.c:338
- iget5_locked_rcu+0x17f/0x220 fs/inode.c:1449
- btrfs_iget_locked fs/btrfs/inode.c:5901 [inline]
- btrfs_iget+0x12e/0x340 fs/btrfs/inode.c:5943
- create_reloc_inode+0x455/0x790 fs/btrfs/relocation.c:3870
- btrfs_relocate_block_group+0x44d/0xaf0 fs/btrfs/relocation.c:5523
- btrfs_relocate_chunk+0x114/0x820 fs/btrfs/volumes.c:3771
- __btrfs_balance+0x1b5f/0x29d0 fs/btrfs/volumes.c:4710
- btrfs_balance+0xaa6/0x1180 fs/btrfs/volumes.c:5097
- btrfs_ioctl_balance+0x3da/0x640 fs/btrfs/ioctl.c:3521
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:598 [inline]
- __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:584
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Freed by task 13:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:599
- poison_slab_object mm/kasan/common.c:267 [inline]
- __kasan_slab_free+0x70/0x90 mm/kasan/common.c:299
- kasan_slab_free include/linux/kasan.h:239 [inline]
- slab_free_hook mm/slub.c:2780 [inline]
- slab_free mm/slub.c:6637 [inline]
- kmem_cache_free+0x184/0x660 mm/slub.c:6764
- rcu_do_batch kernel/rcu/tree.c:2650 [inline]
- rcu_core+0x92e/0x1230 kernel/rcu/tree.c:2919
- handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
- __do_softirq kernel/softirq.c:703 [inline]
- invoke_softirq kernel/softirq.c:542 [inline]
- __irq_exit_rcu+0xc6/0x220 kernel/softirq.c:786
- irq_exit_rcu+0x9/0x30 kernel/softirq.c:809
- instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1062 [inline]
- sysvec_apic_timer_interrupt+0xa6/0xc0 arch/x86/kernel/apic/apic.c:1062
- asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
-
-Last potentially related work creation:
- kasan_save_stack+0x3e/0x60 mm/kasan/common.c:57
- __kasan_record_aux_stack+0xc5/0xe0 mm/kasan/generic.c:561
- __call_rcu_common kernel/rcu/tree.c:3287 [inline]
- call_rcu+0x86/0x300 kernel/rcu/tree.c:3395
- destroy_inode fs/inode.c:392 [inline]
- evict+0xa27/0xc20 fs/inode.c:853
- btrfs_relocate_block_group+0x7b2/0xaf0 fs/btrfs/relocation.c:5564
- btrfs_relocate_chunk+0x114/0x820 fs/btrfs/volumes.c:3771
- __btrfs_balance+0x1b5f/0x29d0 fs/btrfs/volumes.c:4710
- btrfs_balance+0xaa6/0x1180 fs/btrfs/volumes.c:5097
- btrfs_ioctl_balance+0x3da/0x640 fs/btrfs/ioctl.c:3521
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:598 [inline]
- __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:584
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-The buggy address belongs to the object at ffff8880471210a0
- which belongs to the cache btrfs_inode of size 2000
-The buggy address is located 0 bytes inside of
- freed 2000-byte region [ffff8880471210a0, ffff888047121870)
-
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0xffff8880471263c0 pfn:0x47120
-head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-memcg:ffff888047127cb1
-flags: 0x4fff00000000240(workingset|head|node=1|zone=1|lastcpupid=0x7ff)
-page_type: f5(slab)
-raw: 04fff00000000240 ffff8880416c4a00 ffff8880416cdb88 ffff8880416cdb88
-raw: ffff8880471263c0 00000002000f000c 00000000f5000000 ffff888047127cb1
-head: 04fff00000000240 ffff8880416c4a00 ffff8880416cdb88 ffff8880416cdb88
-head: ffff8880471263c0 00000002000f000c 00000000f5000000 ffff888047127cb1
-head: 04fff00000000003 fffffffffffffe01 00000000ffffffff 00000000ffffffff
-head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000008
-page dumped because: kasan: bad access detected
-page_owner tracks the page as allocated
-page last allocated via order 3, migratetype Reclaimable, gfp_mask 0xd20d0(__GFP_RECLAIMABLE|__GFP_IO|__GFP_FS|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 5355, tgid 5354 (syz.0.0), ts 87468169214
- set_page_owner include/linux/page_owner.h:33 [inline]
- post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1873
- prep_new_page+0x22/0xb0 mm/page_alloc.c:1881
- get_page_from_freelist+0x22a1/0x22e0 mm/page_alloc.c:3963
- __alloc_frozen_pages_noprof+0x211/0x450 mm/page_alloc.c:5505
- alloc_slab_page mm/slub.c:3384 [inline]
- allocate_slab+0x7d/0x5e0 mm/slub.c:3499
- new_slab mm/slub.c:3550 [inline]
- refill_objects+0x2d5/0x350 mm/slub.c:7554
- refill_sheaf mm/slub.c:2917 [inline]
- __pcs_replace_empty_main+0x2c8/0x6c0 mm/slub.c:4811
- alloc_from_pcs mm/slub.c:4887 [inline]
- slab_alloc_node mm/slub.c:5021 [inline]
- kmem_cache_alloc_lru_noprof+0x37e/0x5f0 mm/slub.c:5066
- btrfs_alloc_inode+0x58/0x370 fs/btrfs/inode.c:8028
- alloc_inode+0x6a/0x1b0 fs/inode.c:338
- new_inode+0x1f/0x170 fs/inode.c:1192
- btrfs_init_btree_inode fs/btrfs/disk-io.c:2003 [inline]
- open_ctree+0x5e3/0x4140 fs/btrfs/disk-io.c:3462
- btrfs_fill_super fs/btrfs/super.c:971 [inline]
- btrfs_get_tree_super fs/btrfs/super.c:1956 [inline]
- btrfs_get_tree_subvol fs/btrfs/super.c:2099 [inline]
- btrfs_get_tree+0x10cf/0x1a00 fs/btrfs/super.c:2133
- vfs_get_tree+0x92/0x2a0 fs/super.c:1881
- fc_mount fs/namespace.c:1282 [inline]
- do_new_mount_fc fs/namespace.c:3941 [inline]
- do_new_mount+0x325/0xb00 fs/namespace.c:4017
- do_mount fs/namespace.c:4381 [inline]
- __do_sys_mount fs/namespace.c:4608 [inline]
- __se_sys_mount+0x31d/0x420 fs/namespace.c:4585
-page_owner free stack trace missing
-
-Memory state around the buggy address:
- ffff888047120f80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ffff888047121000: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
->ffff888047121080: fc fc fc fc fa fb fb fb fb fb fb fb fb fb fb fb
-                               ^
- ffff888047121100: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- ffff888047121180: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-==================================================================
-
-
+Fixes: f18ad402cd8b ("net: ti: icss-iep: Enable compare events")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Hi maintainers,
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+Thank you very much for your time and review.
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+Best regards,
+Keqin Zhang
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+ drivers/net/ethernet/ti/icssg/icss_iep.c | 29 +++++++++++++++++++++---
+ drivers/net/ethernet/ti/icssg/icss_iep.h |  1 +
+ 2 files changed, 26 insertions(+), 4 deletions(-)
 
-If you want to undo deduplication, reply with:
-#syz undup
+diff --git a/drivers/net/ethernet/ti/icssg/icss_iep.c b/drivers/net/ethernet/ti/icssg/icss_iep.c
+index 8b05db259933..dc799f6e58d9 100644
+--- a/drivers/net/ethernet/ti/icssg/icss_iep.c
++++ b/drivers/net/ethernet/ti/icssg/icss_iep.c
+@@ -488,6 +488,7 @@ static int icss_iep_perout_enable(struct icss_iep *iep,
+ 				  struct ptp_perout_request *req, int on)
+ {
+ 	int ret = 0;
++	bool cancel = false;
+ 
+ 	if (!on)
+ 		goto disable;
+@@ -504,6 +505,7 @@ static int icss_iep_perout_enable(struct icss_iep *iep,
+ 	}
+ 
+ disable:
++	mutex_lock(&iep->enable_lock);
+ 	mutex_lock(&iep->ptp_clk_mutex);
+ 
+ 	if (iep->pps_enabled) {
+@@ -515,11 +517,18 @@ static int icss_iep_perout_enable(struct icss_iep *iep,
+ 		goto exit;
+ 
+ 	ret = icss_iep_perout_enable_hw(iep, req, on);
+-	if (!ret)
++	if (!ret) {
+ 		iep->perout_enabled = !!on;
++		cancel = !on && iep->cap_cmp_irq;
++	}
+ 
+ exit:
+ 	mutex_unlock(&iep->ptp_clk_mutex);
++	if (cancel) {
++		synchronize_irq(iep->cap_cmp_irq);
++		cancel_work_sync(&iep->work);
++	}
++	mutex_unlock(&iep->enable_lock);
+ 
+ 	return ret;
+ }
+@@ -534,6 +543,9 @@ static void icss_iep_cap_cmp_work(struct work_struct *work)
+ 
+ 	mutex_lock(&iep->ptp_clk_mutex);
+ 
++	if ((!iep->pps_enabled && !iep->perout_enabled) || !iep->ptp_clock)
++		goto exit;
++
+ 	ns = readl(iep->base + reg_offs[ICSS_IEP_CMP1_REG0]);
+ 	if (iep->plat_data->flags & ICSS_IEP_64BIT_COUNTER_SUPPORT) {
+ 		val = readl(iep->base + reg_offs[ICSS_IEP_CMP1_REG1]);
+@@ -553,6 +565,7 @@ static void icss_iep_cap_cmp_work(struct work_struct *work)
+ 	ptp_clock_event(iep->ptp_clock, &pevent);
+ 	dev_dbg(iep->dev, "IEP:pps ts: %llu next:%llu:\n", ns, ns_next);
+ 
++exit:
+ 	mutex_unlock(&iep->ptp_clk_mutex);
+ }
+ 
+@@ -579,9 +592,11 @@ static int icss_iep_pps_enable(struct icss_iep *iep, int on)
+ {
+ 	struct ptp_clock_request rq;
+ 	struct timespec64 ts;
++	bool cancel = false;
+ 	int ret = 0;
+ 	u64 ns;
+ 
++	mutex_lock(&iep->enable_lock);
+ 	mutex_lock(&iep->ptp_clk_mutex);
+ 
+ 	if (iep->perout_enabled) {
+@@ -606,15 +621,20 @@ static int icss_iep_pps_enable(struct icss_iep *iep, int on)
+ 		ret = icss_iep_perout_enable_hw(iep, &rq.perout, on);
+ 	} else {
+ 		ret = icss_iep_perout_enable_hw(iep, &rq.perout, on);
+-		if (iep->cap_cmp_irq)
+-			cancel_work_sync(&iep->work);
+ 	}
+ 
+-	if (!ret)
++	if (!ret) {
+ 		iep->pps_enabled = !!on;
++		cancel = !on && iep->cap_cmp_irq;
++	}
+ 
+ exit:
+ 	mutex_unlock(&iep->ptp_clk_mutex);
++	if (cancel) {
++		synchronize_irq(iep->cap_cmp_irq);
++		cancel_work_sync(&iep->work);
++	}
++	mutex_unlock(&iep->enable_lock);
+ 
+ 	return ret;
+ }
+@@ -895,6 +915,7 @@ static int icss_iep_probe(struct platform_device *pdev)
+ 
+ 	iep->ptp_info = icss_iep_ptp_info;
+ 	mutex_init(&iep->ptp_clk_mutex);
++	mutex_init(&iep->enable_lock);
+ 	dev_set_drvdata(dev, iep);
+ 	icss_iep_disable(iep);
+ 
+diff --git a/drivers/net/ethernet/ti/icssg/icss_iep.h b/drivers/net/ethernet/ti/icssg/icss_iep.h
+index 0bdca0155abd..a75cda85845d 100644
+--- a/drivers/net/ethernet/ti/icssg/icss_iep.h
++++ b/drivers/net/ethernet/ti/icssg/icss_iep.h
+@@ -70,6 +70,7 @@ struct icss_iep {
+ 	struct ptp_clock_info ptp_info;
+ 	struct ptp_clock *ptp_clock;
+ 	struct mutex ptp_clk_mutex;	/* PHC access serializer */
++	struct mutex enable_lock;	/* Serializes perout/pps enable and work sync */
+ 	u32 def_inc;
+ 	s16 slow_cmp_inc;
+ 	u32 slow_cmp_count;
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
+
