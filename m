@@ -1,52 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907002;
-	b=A7niKt+v2Yniq3Valp/0sjwItHW1HpVO/GiPlZxvyd4rbuUM64u+KyrgK6Sx2K5UkQzC
-	 ttb/zULn+iQ7RYashNJEdC/evE2ggIAv1EuD6x5VLcw9ak35by/z08z1//irz/AJTgpRu
-	 /V9dlNalpv7+OitByeHQid1980aa/pc5ypyHXhoomf6lZkJNNS4Gt0m6NS6W436BETedt
-	 mk3Gj77rZyXxdNtIKghRimTUkrAXSFxF+4i4pJDa+g52D5meOGSESW4X1ZA1as8dgtBw+
-	 iocpsO80WuQs9oxf5zjfLyV/kxIKwEXt/aROmYKS/4akdDzG/4TjTOP1qnuk264LTWg==
+	t=1797907064;
+	b=NoDQ6ona7qcR3GpCzqWJOOlohocc0+HZHwxubJGQdgfY4BZuVjHVUXdGuZLb+aws7hqV
+	 sdBEYJB+eMbtA9xtoj2lfD+wpqE2kqPRVupv+aGahClwl263c/dfPSwV2w98PyAlWtcfZ
+	 8Q30h2O6FjHc8dPK7JlwjDQoJXS9FHgelzUk0wFTwOppV1+Ak6N5AMkip71FmyM88Nx/0
+	 xq0CYbEQzqpSrTxW0Gi7qpyok6hUSOoc55MNQlYqSNvegQO2pPKip7DJjnMciaSlvoUOg
+	 2uv0Sj/mAs4gfeBReeeBsa0Ko7cLsthanorAHg26RCCJJT7/Nl/9CYQr3NyfeA2f+GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907002;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Message-Id:References:In-Reply-To:Subject:Cc:To:From:
-	 Date;
-	bh=LhPwMArNbe80MnjokXa+dCNAWF2a//kNuyO++oSLClM=;
-	b=dYVSI9U9B6UL4ixerRvIOrwx23wqBSpm2IsvVWh1UL9hgxZRvky49iRSVxM5Vv2F1R8s
-	 kpWqMDs57mde4V14+iWzBnP1JnY9Lp+7kAbc1wO+IBL3jo32SOrBUpjQ9df0etPbIrllU
-	 x15k5SCTv1/2fBpZUtu1JPKgR/t+uY/Ed7jzWEEPLUqzRldiZf8BFkm/U7UoMGtR9j7pl
-	 W4rnF83d9WTFQ3HrMG8CYmDJ/feybSZmolbaLgcLUpE5U/RjaiRStkRkwI8ADqPL53cCN
-	 JrClXG2I5WyiZOQyXpkn55Xi9GCR7GHTCTKK/B9c6NAd0BGxsWrJ5Qr38cjOLznQV7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907064;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ZcneECIgibrSbwqXedpaz34IJomt+vAeHLGvDypUG+w=;
+	b=cKtiUu5KJulVin5zpIBxMw0QKtTu3JP9HkXARP8cOuT7/pA2d/OG+vRfjMFUI5vrvTh7
+	 GyQ0jAx09q/Ny8BNyK/oJgQKYDoSxx9H9NATl2FhJ33yYlNvK8iM9b6OoxwlfJ1TaUger
+	 FDc5O0C5u/DONNr+ROR2EmRUeDhz1EWZMXvaybZi7+IQs1oGmdlGHzNAit9aJwvdqQw5m
+	 Rv4p4x5IxnWmf3g3h93uwhSKzcgFeCBXADG5U28I3hQaNSq0NjTUB3S5rFcBfzbjmjtaS
+	 ewjw3Fev3okh2bDAaClmCUP3FP5Cbdej8wfP6B9412JnN0iikKB3X2Wi2JltEHHdLFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RjUBdG0D;
-	arc=none smtp.remote-ip=91.218.175.201
-Received: from mta0.migadu.com (out-201.mta0.migadu.com [91.218.175.201])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=woEomMx9;
+	arc=none smtp.remote-ip=115.124.30.97
+Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C98E3606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:36:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C98E3606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6C02606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:37:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6C02606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RjUBdG0D
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=qC+aa5gv+UPu2Rq1FLzlVAyQC3H3cieHTIOBOP/0FV4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797906999; v=1; x=1798511799;
- b=RjUBdG0DHF5Uidau2/IBZoJOUMRsue54z7Of3QyutbHX2jfywRbQ60DDNoNPDuBir96wkMzL
- sbYUIqwtPYLZSNdLWh70hz5tHrR2L5CkD2hbMSHUvpZ+WFspwfFAukO3gtF1XQ2fT0gvopVEGGx
- +kBTWQhfW1ht39Zd1H7nWNP8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 78839bc24c27830e;
-	Tue, 22 Dec 2026 02:36:39 +0000
-X-Mizu-Trace-ID: 78839bc24c27830e
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=woEomMx9
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797907054; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=ZcneECIgibrSbwqXedpaz34IJomt+vAeHLGvDypUG+w=;
+	b=woEomMx929/GArOvUBUk5HqAja/1bGWOWsMOQ1A2qzOggwG5R+mbYfAOOWcg9Ns1IrsJbwwW7r9Xc1rJdg2tzYxz11pwZ5VBo64tdd8Y14D0JAs4DOlWsSzmCjgc2XAxKI/PY9fiasHq9oU0hF0C0hkWhTlMbpCHZdouSn+ChfM=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068066194;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XI0ijyT_1797907052;
+Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XI0ijyT_1797907052 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 10:37:33 +0800
+Date: Tue, 22 Dec 2026 10:37:30 +0800
+From: Feng Tang <feng.tang@linux.alibaba.com>
+To: Jia Zhu <zhujia.zj@bytedance.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Lance Yang <lance.yang@linux.dev>, Petr Mladek <pmladek@suse.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Leon Hwang <leon.hwang@linux.dev>,
+	"Paul E . McKenney" <paulmck@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] hung_task: honor the default kernel_sys_info mask
+Message-ID: <aynialwM2hCaRv9V@U-2FWC9VHC-2323.local>
+References: <20261221113624.55893-1-zhujia.zj@bytedance.com>
+ <20261221113624.55893-3-zhujia.zj@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,75 +63,26 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Message-Id: <DNQWU8M62M6N.1VXK9795O6NG0@alps1.migadu.com>
-References: <20261220142710.2727-1-lianux.mm@gmail.com>
-In-Reply-To: <20261220142710.2727-1-lianux.mm@gmail.com>
-Subject: Re: [PATCH] mm/swap: mask the off-list bit when checking whether
- swap is full
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Chris Li"
- <chrisl@kernel.org>, "Kairui Song" <kasong@tencent.com>, "Nhat Pham"
- <nphamcs@gmail.com>, "Baoquan He" <baoquan.he@linux.dev>, "Barry Song"
- <baohua@kernel.org>, "Youngjun Park" <youngjun.park@lge.com>,
- <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-To: "Lian Wang" <lianux.mm@gmail.com>, <linux-mm@kvack.org>
-From: <kunwu.chan@linux.dev>
-Date: Tue, 22 Dec 2026 02:36:38 +0000
+Content-Disposition: inline
+In-Reply-To: <20261221113624.55893-3-zhujia.zj@bytedance.com>
 
+On Mon, Dec 21, 2026 at 07:36:24PM +0800, Jia Zhu wrote:
+> When hung_task_sys_info is unset, check_hung_uninterruptible_tasks()
+> adds SYS_INFO_LOCKS before calling sys_info(). The nonzero mask bypasses
+> the sys_info(0) fallback, so kernel_sys_info is ignored on hung task
+> reports and before panic().
+> 
+> Add sys_info_adjust() to keep the default fallback inside sys_info while
+> allowing callers to append extra bits or exclude already-handled bits,
+> and use it in hung_task.
+> 
+> Fixes: 03ef32d665e8 ("sys_info: add a default kernel sys_info mask")
+> Suggested-by: Lance Yang <lance.yang@linux.dev>
+> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
 
+LGTM, thanks!
 
-On 2026/12/20 22:26, Lian Wang wrote:
-> If try_to_unuse() fails before freeing any slots on a full swap
-> device, swapoff calls reinsert_swap_info() while the device is
-> still full.
->=20
-> add_to_avail_list() clears SWAP_USAGE_OFFLIST_BIT with
-> atomic_long_fetch_and_relaxed(), which returns the old value with
-> the bit still set. Comparing that value directly with si->pages
-> puts the full device back on the available list, so subsequent
-> allocations can keep trying a device with no free slots.
->=20
-> Mask the state bit when comparing the page count. Keep the existing
-> cmpxchg so that a concurrent free can still make the device available.
->=20
-> Fixes: b228386cf237 ("mm, swap: clean up plist removal and adding")
-> Link: https://lore.kernel.org/all/f53b388e1bcf6840457fe5041e989a3c0d0cc4d=
-f@linux.dev/
-> Cc: stable@vger.kernel.org
-> Acked-by: Chris Li <chrisl@kernel.org>
-> Signed-off-by: Lian Wang <lianux.mm@gmail.com>
-> ---
-> This was patch 10/19 in the v5 swap queue series [1]. I'm sending it
-> separately because it also fixes the current plist allocator. The
-> one-line change is the same. The commit message now describes the
-> swapoff error path.
->=20
-> The xswap v8 series also includes this fix [2].
->=20
-> [1] https://lore.kernel.org/all/0d61898075921b05c626accfa34a60e16472b556.=
-1795439990.git.lianux.mm@gmail.com/
-> [2] https://lore.kernel.org/all/20261203164336.864691-3-baoquan.he@linux.=
-dev/
->=20
->  mm/swapfile.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 29a53951b628..3c79ff7f53ff 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -1326,7 +1326,7 @@ static void add_to_avail_list(struct swap_info_stru=
-ct *si, bool swapon)
->  	 * that updater happen to be here, just skip adding.
->  	 */
->  	pages =3D si->pages;
-> -	if (val =3D=3D pages) {
-> +	if ((val & SWAP_USAGE_COUNTER_MASK) =3D=3D pages) {
->  		/* Just like the cmpxchg in del_from_avail_list */
->  		if (atomic_long_try_cmpxchg(&si->inuse_pages, &pages,
->  					    pages | SWAP_USAGE_OFFLIST_BIT))
->=20
+Reviewed-by: Feng Tang <feng.tang@linux.alibaba.com>
 
-Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
