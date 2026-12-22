@@ -1,89 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797926093;
-	b=0omZ/6uIkKImcQyWBR+aUjfhajXQC5W1cSiPBT2J6kAPH2eTzD2ILXV7oN+x+CvXZBVV
-	 uR4qAiL4GtoqmQvAWjFIo1JcvOzHLWVKaPIdfjqu6UEquLrHE4wSdDwKTsosls6OVPiz3
-	 jZrDMGnHrqXG4yyK9lFjXF+lNeyLf79RtoWJrf/bJslHfkNnlCCSjU3iga6xE+UesIyY9
-	 PjGqRd/+QN4UNGez+tKsVCYjdXFkhf6T6vyY0hGubVYfobyeaV5FZTBQLx8yZShAcwQQW
-	 VkVZcugV0aex3k9CQevwsIioYr8ONY6hhRd8klcSdzVNkXZE5yAivcZYW0aHPS18FJg==
+	t=1797926171;
+	b=EydeF6jWRuBCBEFMnbrVfbfK2EWJoADr59lRHvRRT4kQKnfYjv9PqkETS+NyEhKRRZBQ
+	 /TG0bwnGrOadZLA1HVmD8aE+5QWloN9udSS+3zTYU85Mk82a+U0Dy0TkDux2moRl/N4X2
+	 4xa9Uiccee+HLQkAZTWiR6gYoAVbsy99m1GUt0Q9GPYXgy0JyotzlNXjde8IqBfvzwkmU
+	 4Zj+EC1d6QtYgMLh8qGEGZ/FlJyfgUfaQ6rx4hKLfUzC7kAVBRO5c5/UzM3F/hcZa5Qfs
+	 7oAFnEveY/2C6NXw8wMYWkbpmSSV7DKEzZBywcZZLg89RkSNA6xCeQjLvuk9WOQEC0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797926093;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797926171;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=pe2jDn/KqnC0MOlP+zVbcXaCQ71BjevmdgOH3HcezzY=;
-	b=Q7CUJeIS/1/0YjKhoGmG+galJ3XrEr3NUYIPUXk9i+PWHJtA2QtqxZT9IotccQeS5AmA
-	 DwFhcyi/zA54p+3VoXXN+uuOl0g5b7MVEvqvkbTCshYo8MlnSRvLi7/bFD7h/8xQNRQDG
-	 cI53f/9qDJn/dPqXE2k4dD1Frp/bZXnhWJonLJHCsb/wVZtLFooKjvdXOkA1zKBV7UtVZ
-	 jaTSwjdKsIgOZCytON0rBi90RP/47oB6sIFAzdLIdamsYJU+KLn1tykCe6pwmd/D94SlE
-	 UOi6GOn6kkIz8qUwkddpHrNd9UF2uy5VKHAT3fStGBTtL1lGODXyBs5t3HAI5WunQxA==
+	bh=Eg8vPR4fo+h9kwOrvHvrVmeiew5MAnHbiAHuccwS4i4=;
+	b=ntb/lAFl4C+Z+7bpRekd0jZe1070qa1v0hgv0ZxEne40iK7b0nnu5NEGyw9XmHvfkkoo
+	 KlLoLmUFktgaRGiSv2bxJGlsQhmEP3RxycC4iGY14JnuOH4ZLIKpO+RD14w3GDYH7BlSq
+	 k1a0nO0HvQD+0CA9B3SozctAjReGp8kEYf57GB3dHr0zQK3uewmONsvnWxgKE8+atkTzL
+	 f2vilZTGDb10bhrui2ZM8itKBaL8c5bfepqLekzWSfW2OJiqbMuKcoWoxxtwLPnhNkN7o
+	 Ih6ZCA2EhC0+lvDpWnFC/kgpXYozlnRnCv6389CakPxqa6+v/sZJmWAkth2b7Y8Avug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VtUvV1QX;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LcXSmHEs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 705C7606A33A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:54:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 705C7606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6245F606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:56:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VtUvV1QX
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4eeeb4fbd5aso222629f8f.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:54:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797926092; x=1798530892; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pe2jDn/KqnC0MOlP+zVbcXaCQ71BjevmdgOH3HcezzY=;
-        b=VtUvV1QXrpt5V/CYwMAvlfD1BvIAOqrczDzDk5ZTUR/yhJUhCxYQSUOSzJ4zGkeS25
-         V9nrJrc4vTaJNdhjQD779VtKdLTYAPEYPTUd6J5i0W2X2SHZKJvxhSn1Hvvk4i41um+/
-         u3Div+at+wtKRIV3bPZTgf2HYPt7jVC+5BIsD2XNX4HLgaYJK4hnkn1ME5bMAhLgAq/7
-         flPAoeL2+BtryqfclXGENaD6qanaFwemjwskEN0vXMf+PkkZaTXi0z4eBi1+Ug/FzzmV
-         c+oWYsHOWuoSEjXP8crX3BwTi2VJQyQt09MSmaYIn7kWb6pQ6oPJCMJEJbQBPXxs7cbG
-         aP+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797926092; x=1798530892;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pe2jDn/KqnC0MOlP+zVbcXaCQ71BjevmdgOH3HcezzY=;
-        b=jc+vGClzbPpiRXqPKEmzfRnCG0yLSWk9CB6BE6QK886V+bonmGCfj9+Nn93gochtqD
-         Ue9xYF9KFZgvWwml/BrIc4kjLDGFjAl0q6wrgeVZOdfQ2gJUrxiCfKInxOULnwlHejCX
-         EMLL2bkEfO0U2VNFsSJCDEeYwb22Fa7ulLq+nvTpuUiS9VWvJofc33GfFn+BLplNzs0m
-         GYR8yahkkGW0JFN+ZUXbcv4nCdurO2mwRW7Hj9nkGselG3oiTC3tqTgjpo2GRSGIF7Z4
-         ZYDSepF39UiR6PvgvPIeYZxywfKFAU0xpAb4VTMiLJeIm9poxNJj7kb5xLxPXnrlSsDA
-         MlEw==
-X-Forwarded-Encrypted: i=1; AL+hErExyEpogDGKUTf6Ws5QvIfXJrslpbsR/+teqk6ym89CTUtHHlFNbl+dhv3LeSW8uIcYf0JAmJuie9+6suY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjJkpjc2nOf33GpEWJZPcME4uNAg/0i3OP5JTeWjfOEgKhJy53
-	dArFpsoGumjSfc/wsdTt1s00/tedLIsKpMms/wwI/d7brYKaD6vE6fxd
-X-Gm-Gg: AZFdTZcZkoOG7YM3MpU69BHSyoPIUvd4OOpRzxpzfbTqHf7WBXNpRtCsLVJUXfZVDkf
-	aT3JeebpxkF76B5fo3qxzs0l5pfKKdfR1rwk1rzOl7QhaCIduCFFn2/95ZfyJjdvmt+2nLYXXJi
-	TRm/NBiESe7/PZIpa5rURG6lIcwNXufo8GUjj5PztywLy9oYYt5ve8J+eGw8GAl4e3qAUVfNQd5
-	a8vJkOgfjcLIPmQwk0YIgcs9blWMI23RF+i6bpxwoqkaRVa1gE7h8x/cV7gxWuyGL0YqfbKMJQm
-	RvK/+xlf6ram5Uoron3mXCZZo1MatmiLcFS4+tQAsDrQi8bW1AtWaSduwHRRpGj1Wz9Em1TpanW
-	lSfJ5MHoBINiJmgb6zhGvUyBwyjcdOdESgooS6QW4ZxvvoPUMXfjli7dX2Ga8A8o9YfSF91UPSH
-	NW8vJHnFucHXOINbxhPGTCt7X5zw56zZFl8anm91zym8+zucyOmgoStgXDn+zSbBbYR09NxRax3
-	/V8oPZlulUIpc4IZOokuDwrptm43D666J0LQBT6VUWcGXelelSV4XmecFeDW8GOkpIFU/mqIaIX
-	dUdyDjjIBxRlcZViWS7DoXaIo9+k0c20MZebO45x5QpQnGJwc+5dSdBSYRuEtXh8JbbTW7aGmuu
-	ydizs
-X-Received: by 2002:a05:6000:4519:20b0:4ef:f2c6:e426 with SMTP id ffacd0b85a97d-4f00dbf955amr1234287f8f.50.1797926090844;
-        Mon, 21 Dec 2026 23:54:50 -0800 (PST)
-Received: from [192.168.66.14] ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa57fd65sm3273131f8f.45.2026.12.21.23.54.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 23:54:50 -0800 (PST)
-Message-ID: <e8293b2e-f0c1-4f6e-8784-c2d7140e5609@gmail.com>
-Date: Tue, 22 Dec 2026 08:54:44 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LcXSmHEs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E21CF1F000D9;
+	Tue, 22 Dec 2026 07:56:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797926171;
+	bh=Eg8vPR4fo+h9kwOrvHvrVmeiew5MAnHbiAHuccwS4i4=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=LcXSmHEsDJ23I+SmGQUmNni1KHIYCOkHb/lkbqUJhLYAY7uEcmt6ENPcMD95xJh3A
+	 PMkFZkp26XlIf8DnIZfPmNM+U8BSPrv3e1VoL05sQyX83EumHjkHlkM+kvwmHGSqdp
+	 RC+fz2l0Owzycr+Hmzjef3DM3IEXMe/N/xvJaG+HNIF6ovFYlaMeXkTFXx9EdC3ZAI
+	 b+WD5PITBeJClgDzCwnXnR+CSTu6qiRr1J6i5r1NHbE7Pt11/5HhMrnpvEFL1ntm7I
+	 PoIZ+A3rcYPAslKQK2i0ALTFDClJXS8IKdZV63nB3Yncvk2eAuitNx5lTswzSN2uat
+	 LIL50tbVVrYrQ==
+Message-ID: <e2d50289-43eb-4164-b577-3b5dc8b7e033@kernel.org>
+Date: Tue, 22 Dec 2026 15:56:08 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,97 +52,113 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/5] drm/vkms: Add KUnit tests for packed RGB format
- conversions
-To: ssaha2000@gmail.com, Louis Chauvet <louis.chauvet@bootlin.com>,
- Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Melissa Wen <melissa.srw@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261221-rgb565-test-v2-0-f6826e52c6f8@gmail.com>
+Cc: chao@kernel.org
+Subject: Re: [syzbot] [f2fs?] WARNING: suspicious RCU usage in
+ __f2fs_add_ino_entry
+To: syzbot <syzbot+014a7b70788139e6196d@syzkaller.appspotmail.com>,
+ jaegeuk@kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+ linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com
+References: <6a834262.4d75e56a.c9a88.0002.GAE@google.com>
 Content-Language: en-US
-From: Oarora Etimis <oaroraetimis@gmail.com>
-In-Reply-To: <20261221-rgb565-test-v2-0-f6826e52c6f8@gmail.com>
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <6a834262.4d75e56a.c9a88.0002.GAE@google.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-Hi Sidharth,
+#syz fix: f2fs: reduce memory footprint of ino management
 
-On 12/21/26 10:53 PM, Sidharth Saha via B4 Relay wrote:
-> This series adds KUnit tests for the packed RGB pixel format conversions
-> touched by Matheus's series "drm/vkms: support more formats and fix
-> RGB565 regression", now in drm-misc-next as 13d8b253a899..9d3951739d71.
+On 8/18/26 01:18, syzbot wrote:
+> Hello,
 > 
-> The RGB565 writeback rounding restored by 13d8b253a899 ("drm/vkms: make
-> argb_u16_to_RGB565 round resulting values") was lost once before in a
-> refactor. These tests are meant to keep it, and the new RGB332, BGR233
-> and BGR565 conversions, from regressing.
+> syzbot found the following issue on:
 > 
-> Each test is table-driven, with expected values computed by hand. All
-> cases pass on drm-misc-next, and the vkms KUnit suite builds and passes
-> after each patch.
+> HEAD commit:    4477a78374a5 Add linux-next specific files for 20260814
+> git tree:       linux-next
+> console output: https://syzkaller.appspot.com/x/log.txt?x=150bea25580000
+> kernel config:  https://syzkaller.appspot.com/x/.config?x=9b32a36dd637b06f
+> dashboard link: https://syzkaller.appspot.com/bug?extid=014a7b70788139e6196d
+> compiler:       Debian clang version 22.1.8 (++20260613092233+e80beda6e255-1~exp1~20260613092250.77), Debian LLD 22.1.8
+> syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=12d3fa79580000
 > 
-> An AI assistant (Claude Code) helped prepare v2: rebasing, resolving
-> the resulting conflicts, checking the Sashiko findings and drafting
-> this cover letter.
+> Downloadable assets:
+> disk image: https://storage.googleapis.com/syzbot-assets/994c1c8c560e/disk-4477a783.raw.xz
+> vmlinux: https://storage.googleapis.com/syzbot-assets/cd54543d69ae/vmlinux-4477a783.xz
+> kernel image: https://storage.googleapis.com/syzbot-assets/407cdf8f3fc2/bzImage-4477a783.xz
+> mounted in repro: https://storage.googleapis.com/syzbot-assets/12687adce9ef/mount_0.gz
+>   fsck result: failed (log: https://syzkaller.appspot.com/x/fsck.log?x=171cd949580000)
 > 
-> Signed-off-by: Sidharth Saha <ssaha2000@gmail.com>
+> IMPORTANT: if you fix the issue, please add the following tag to the commit:
+> Reported-by: syzbot+014a7b70788139e6196d@syzkaller.appspotmail.com
+> 
+> =============================
+> WARNING: suspicious RCU usage
+> syzkaller #0 Not tainted
+> -----------------------------
+> ./include/linux/radix-tree.h:179 suspicious rcu_dereference_check() usage!
+> 
+> other info that might help us debug this:
+> 
+> 
+> rcu_scheduler_active = 2, debug_locks = 1
+> locks held by kworker/u9:3/5775: 4, last CPU#0:
+>  #0: ffff88807f597940 ((wq_completion)f2fs_evict_wq){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
+>  #0: ffff88807f597940 ((wq_completion)f2fs_evict_wq){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
+>  #0: ffff88807f597940 ((wq_completion)f2fs_evict_wq){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3352 [inline]
+>  #0: ffff88807f597940 ((wq_completion)f2fs_evict_wq){+.+.}-{0:0}, at: process_scheduled_works+0x97a/0x1630 kernel/workqueue.c:3470
+>  #1: ffffc90003fb7c40 ((work_completion)(&ew->work)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
+>  #1: ffffc90003fb7c40 ((work_completion)(&ew->work)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
+>  #1: ffffc90003fb7c40 ((work_completion)(&ew->work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3352 [inline]
+>  #1: ffffc90003fb7c40 ((work_completion)(&ew->work)){+.+.}-{0:0}, at: process_scheduled_works+0x97a/0x1630 kernel/workqueue.c:3470
+>  #2: ffff8880b863a820 (lock){+.+.}-{3:3}, at: local_lock_acquire include/linux/local_lock_internal.h:46 [inline]
+>  #2: ffff8880b863a820 (lock){+.+.}-{3:3}, at: __radix_tree_preload+0x82/0x870 lib/radix-tree.c:334
+>  #3: ffff8880338688c8 (&im->ino_lock){+.+.}-{3:3}, at: spin_lock include/linux/spinlock.h:347 [inline]
+>  #3: ffff8880338688c8 (&im->ino_lock){+.+.}-{3:3}, at: __set_ino_bitmap fs/f2fs/checkpoint.c:781 [inline]
+>  #3: ffff8880338688c8 (&im->ino_lock){+.+.}-{3:3}, at: __f2fs_add_ino_entry+0x14c/0x830 fs/f2fs/checkpoint.c:842
+> 
+> stack backtrace:
+> CPU: 0 UID: 0 PID: 5775 Comm: kworker/u9:3 Not tainted syzkaller #0 PREEMPT(full) 
+> Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 07/24/2026
+> Workqueue: f2fs_evict_wq f2fs_evict_inode_work
+> Call Trace:
+>  <TASK>
+>  dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+>  lockdep_rcu_suspicious+0x140/0x1d0 kernel/locking/lockdep.c:6938
+>  radix_tree_deref_slot include/linux/radix-tree.h:179 [inline]
+>  __set_ino_bitmap fs/f2fs/checkpoint.c:784 [inline]
+>  __f2fs_add_ino_entry+0x782/0x830 fs/f2fs/checkpoint.c:842
+>  f2fs_record_inode_state fs/f2fs/inode.c:877 [inline]
+>  f2fs_evict_inode_work+0xa1/0x120 fs/f2fs/inode.c:887
+>  process_one_work kernel/workqueue.c:3387 [inline]
+>  process_scheduled_works+0xc3d/0x1630 kernel/workqueue.c:3470
+>  worker_thread+0xa47/0xfb0 kernel/workqueue.c:3551
+>  kthread+0x38b/0x480 kernel/kthread.c:436
+>  ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+>  ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+>  </TASK>
+> 
+> 
 > ---
-> Changes in v2:
-> - Rebase onto drm-misc-next now that Matheus's series is merged, and
->   drop the dependency on it.
-> - Fix the Signed-off-by address, which was a GitHub noreply address.
-> - Patch 1: keep the {} terminator in vkms_format_test_cases[], so
->   patches 1-4 no longer read past the end of the array (Sashiko).
-> - Patch 3: drop the duplicate argb_u16_to_RGB565() and
->   argb_u16_to_BGR565() prototypes in vkms_formats.h (Sashiko).
-> - Link to v1: https://patch.msgid.link/20261116-rgb565-test-v1-0-27f49c1aa694@gmail.com
+> This report is generated by a bot. It may contain errors.
+> See https://goo.gl/tpsmEJ for more information about syzbot.
+> syzbot engineers can be reached at syzkaller@googlegroups.com.
 > 
-> ---
-> Sidharth Saha (5):
->       drm/vkms: Add KUnit test for RGB565 writeback conversion
->       drm/vkms: Add KUnit test for BGR565 writeback conversion
->       drm/vkms: Add KUnit tests for RGB332 and BGR233 read conversion
->       drm/vkms: Add KUnit tests for RGB332 and BGR233 writeback conversion
->       drm/vkms: Add KUnit tests for RGB565 and BGR565 read conversion
+> syzbot will keep track of this issue. See:
+> https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 > 
->  drivers/gpu/drm/vkms/tests/vkms_format_test.c | 202 ++++++++++++++++++++++++++
->  drivers/gpu/drm/vkms/vkms_formats.c           |  24 ++-
->  drivers/gpu/drm/vkms/vkms_formats.h           |   8 +
->  3 files changed, 226 insertions(+), 8 deletions(-)
-> ---
-> base-commit: 1223ebe9604b2eca5d8f56c15a239b03ae332a83
-> change-id: 20261116-rgb565-test-3d8f9c3c9b3e
+> If the report is already addressed, let syzbot know by replying with:
+> #syz fix: exact-commit-title
 > 
-> Best regards,
-> --  
-> Sidharth Saha <ssaha2000@gmail.com>
-
-A lot of the test code for color formats is highly reusable. If every
-format gets its own separate test function, vkms will pile up like a
-mountain pretty fast.
-
-The real point is the shape: when several formats differ only by which
-converter they call, the test function doesn't need to be copied per
-format. This series is a good example — 8 near-identical test functions
-on top of 4 case tables, where the RGB/BGR pairs already share their
-tables and only the functions are duplicated.
-
-Put the converter pointer in the parameter row and the format name in
-the case description (like "RGB565/red-only"), and one test function per
-signature covers the whole family: u8 read, __le16 read, and write
-(expected bytes and width in the row). A new format then costs one table
-row instead of another function — that's the reusable shape worth keeping.
-
-Just a little tip for you: if one line of code does the job, don't spend
-two sentences on it. AI can get the feature working, but figuring out
-what's actually unnecessary to keep the code clean is on you. And vkms
-probably has plenty of similar spots — feel free to tidy those up too if
-you're interested.
-
-Thanks,
-Oarora
-
+> If you want syzbot to run the reproducer, reply with:
+> #syz test: git://repo/address.git branch-or-commit-hash
+> If you attach or paste a git patch, syzbot will apply it before testing.
+> 
+> If you want to overwrite report's subsystems, reply with:
+> #syz set subsystems: new-subsystem
+> (See the list of subsystem names on the web dashboard)
+> 
+> If the report is a duplicate of another one, reply with:
+> #syz dup: exact-subject-of-another-report
+> 
+> If you want to undo deduplication, reply with:
+> #syz undup
 
