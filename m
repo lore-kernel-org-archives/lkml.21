@@ -1,49 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797973210;
-	b=SvQN0F2Bh35j7Vflx7Lr9GMJ+BPEzAEiHWrodZEHwT/LRLFkx5rKI2tY1iG8RKTSVy3Q
-	 f/wNcyYZMq07eAbOKqWh2QmtP+krAPozpAQY/n7xtyfX73mutWOMmSJva0yNIrxII6XAj
-	 uB9V/5GIOnqaz8oGBQp5D7lW9YhGiryrdDMsUf2l32Ov7UqAaqxYc7YOUUn6ozR3ecjZp
-	 3EQ2Aob3R3eOSBeQWlSON+6FyEQ8TdnUtb5X4sdrBKwlUzZVZvOzxj82rR4IKerKLPyJz
-	 sk5h3jH7tJXY/2bnuMlG06RV+E9nLpOJsYozIVa3o4BdYuhPoNU+qevKtH4DHlpTvvw==
+	t=1797973211;
+	b=M/UqFKeSjuuf2UROPAequZhM7enoI24sthXnv9Q5ZHrSBa8UXdsLyR289MVTBGIUABQh
+	 DmW63Rjg0hmSRXVGR+5D8on6G2GvPosAXhBo6u4/GVPiyW4EwCketlKZcMvkCAVU31NOG
+	 DytBh/uX7mxBwvk3lmNhP70vEdATyFiIBzeB8/4VXJDsYj44yEzXIRZZLpXCQI46c6LAr
+	 uvAgDGF0T6+gXopPcxLLAm4kAQsl+df61lPmOvPFvN0mnenWLMD1qehVyXdN2FTmTL7XJ
+	 BftuXA3hP8baHzVkCtYLOyNiXBRAPZJhLnqn8nrNVwbmRbxKOTCq0Ec1QpBXhdq304g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797973210;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=cRd5idYPXAGzkEcdL/p4ZbgZGkYDrBKTpbmk62cvBJM=;
-	b=DoVP2R0ZCXyk83Bm69YQNxREcbVH5/vEu7qXozarwzRQeySAu6ZFk4chukt45Oa0rzko
-	 Ka3KDZ4cEsDtpHXc67R2mkMBIHfqqwaSoysrKoPQ7eXKV8jfD66Aw2P4SUMOVWItu4y2Z
-	 ZlvFZjxOp6HiJ8NgDuZ6nu0AWsYnYs3pGV7aItwqPcamSwrngIk2Ir3ho1d86z8nYkAAN
-	 fj8E6MvYg2sYuZ0PJIom4c3J+KJCPUrD05FrP7uzxmZh/vq2ywsNLDk6oUyyK4dXSK14l
-	 OMa2Tkh6K0pk6HTK0unnmKfJ2xXIAd/Yu993j4fB5WdxiVogo6MeGIlgId9yqwJI6Eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797973211;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=GcCHXKUcZIUeNGGkKJGxgLjLQZudQvtHJXbaIeWp+5g=;
+	b=xnHD/h5JdIiUUdNxBjAO7KQR7DkPe02RasrFWEYRIMPs/CnKgKv0c6o2bb46FYevE4iL
+	 i6ntXOe9MWBRbLHOdq5n/x3DSTKvKJsWGnjcrZRs2dXALNyFHjCSOuuqfT7NdEuogjOwE
+	 A6qeooUgHgHJYrchHlDpk9xzDwAyELilkPFfE3MwkobulKMZRXouP8w9AWhnJesRGbL2K
+	 1xjfW6nVi7qJF4nZyxoE4OsXPlbUcb3Hzn+K7wRinwWsh75+iw7sYccrKMZEeNxgRnI9I
+	 GfVWLtYrPGMOO0FvwS5UI6pHlc9IpfbYWHy2EEXJpBYmfJx+ZZO/EJkiJirlxUV0CMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oe25WUj6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfsXP56m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CAB0606A339;
-	Tue, 22 Dec 2026 21:00:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2CB4606A6A1;
+	Tue, 22 Dec 2026 21:00:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oe25WUj6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61DCC1F000D9;
-	Tue, 22 Dec 2026 21:00:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfsXP56m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98D681F000DD;
+	Tue, 22 Dec 2026 21:00:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797973210;
-	bh=cRd5idYPXAGzkEcdL/p4ZbgZGkYDrBKTpbmk62cvBJM=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=oe25WUj6wISdNVulYY7fKRoTNsUZtU3KiOoC9VJ/sk4yiw8Stcb89dqKBB1RxeJ+a
-	 CVdJ1MzMJIy/SIBd/FobVSf7DX8Z2XtB0JVpfL1WhYGS80hWpz14d4x84Q7vKFhh64
-	 Ag/cBQr/D45ABtNbNle/Nr7GzBJwL+Tl7wEzguf/eobjy43VcNKwBWXPgMAHWXDWTo
-	 Ut3jL32Y9pSuxBx/3OHzQMRJnJjq5/qK02pKixX+cblOa+K365tjk4xta9G27lg2zc
-	 m+bfRg4O4DeV9VQZCQZezav08K7/LVzY1oY3ZTdX2ezdKfQfAs9Gyde8g6BPM9y1Sd
-	 Rhs5VtnbmDwsw==
+	s=k20260515; t=1797973211;
+	bh=GcCHXKUcZIUeNGGkKJGxgLjLQZudQvtHJXbaIeWp+5g=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=jfsXP56mbi2sklAoEKofZ/AiEe5XaHXxJ43VlHknuUSxWrZuHOiGdN1JJ4PYNmSCT
+	 VicWRGYg8SoeotGW3OsKhorXUWnqNkJL4KFwpDuoHXVTue8Tc7lQY3/Kiz1XodkOn9
+	 WwGWh+AOsFpKY1mb4rNglwgK25BzPmYFgiAyaAcQ4I4TeZt5DbvGoLQ+UlT5OJHbgn
+	 9ZU/l0hKti8BayoNouGVXrm1v2xonGrK6kAmYAoAlzNMe9g1k/MXgEofSEy6qQwdOd
+	 uM81gUUzmV/+CGp2z/mZZW+OVRZjSqXrPlbmyvS5CZy4BQZlrVA4npbMljnT1iidz9
+	 g9NqFmUW4DDMA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 553913808236;
-	Tue, 22 Dec 2026 21:00:10 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 8DA7F380823D;
+	Tue, 22 Dec 2026 21:00:11 +0000 (UTC)
+Subject: Re: [GIT PULL] liveupdate: updates for 7.5-rc1
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20261220-liveupdate-v7.5-rc1-80d52f3874f2@rppt>
+References: <20261220-liveupdate-v7.5-rc1-80d52f3874f2@rppt>
+X-PR-Tracked-List-Id: <linux-mm.kvack.org>
+X-PR-Tracked-Message-Id: <20261220-liveupdate-v7.5-rc1-80d52f3874f2@rppt>
+X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git tags/liveupdate-v7.5-rc1
+X-PR-Tracked-Commit-Id: d9ff51319ccb94098dc7a48ba04c1e4213e3922c
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 204d9a62039b78714199e4e77b03d07618af1f3e
+Message-Id: <179797321034.1264424.16491855944259996244.pr-tracker-bot@kernel.org>
+Date: Tue, 22 Dec 2026 21:00:10 +0000
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, Pasha Tatashin <tatashin@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, liveupdate@lists.linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,52 +67,16 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] tipc: Defer purging cong_links to
- tipc_sock_destruct()
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179797320896.1264422.476484314185356566.git-patchwork-notify@kernel.org>
-Date: Tue, 22 Dec 2026 21:00:08 +0000
-References: <20261216092222.1355846-1-lee@kernel.org>
-In-Reply-To: <20261216092222.1355846-1-lee@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: jmaloy@redhat.com, tung.quang.nguyen@est.tech, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, ying.xue@windriver.com,
- parthasarathy.bhuvaragan@ericsson.com, netdev@vger.kernel.org,
- tipc-discussion@lists.sourceforge.net, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
 
-Hello:
+The pull request you sent on Sun, 20 Dec 2026 11:59:52 +0200:
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+> https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git tags/liveupdate-v7.5-rc1
 
-On Wed, 16 Dec 2026 09:22:13 +0000 you wrote:
-> In tipc_release(), tipc_dest_list_purge() is called on tsk->cong_links
-> and tsk->cong_link_cnt is cleared after release_sock() has already
-> dropped the socket lock.
-> 
-> However, a concurrent tipc_sk_rcv() that resolved the socket via
-> tipc_sk_lookup() before tipc_sk_remove() still holds a socket reference
-> and can acquire the socket spinlock after release_sock() returns.  When
-> such a receiver processes a SOCK_WAKEUP message in tipc_sk_proto_rcv(),
-> it calls tipc_dest_del() on tsk->cong_links and decrements
-> tsk->cong_link_cnt concurrently with the unlocked purge in
-> tipc_release(), leading to list corruption, use-after-free, or a
-> double-free of struct tipc_dest.
-> 
-> [...]
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/204d9a62039b78714199e4e77b03d07618af1f3e
 
-Here is the summary with links:
-  - [net] tipc: Defer purging cong_links to tipc_sock_destruct()
-    https://git.kernel.org/netdev/net/c/20b596b03182
+Thank you!
 
-You are awesome, thank you!
 -- 
 Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+https://korg.docs.kernel.org/prtracker.html
