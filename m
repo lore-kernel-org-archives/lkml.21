@@ -1,80 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797930512;
-	b=RwneG/HEgJXzbq1k7RvTcM7FBK/zAIzkltOd5XsuIfVPoRDNE+7G0M9hR3FS4GWWAAaN
-	 plbvIQWrqUigpaJpTKJZYuqfPB6a4ds59KhjgwSmhhyw8zwMwllbgOzSwrFMvTovmiseo
-	 u//oh0YtlKkNK2mimdJQAxR5J3R0HscGWUyWNNwwmT8EIbzArO8EkrzNZc+vIVoHEzvSt
-	 eRrzYSE8ILcZ8yHGZJqX0lTpw2BoQAMabQd97wavOEzmJaDjQ3cFJWnhQ54NGS2PFteXg
-	 joAk+hieMSBdCS95VIPBj7rfBCweilX7IlRrLJoXxItL31HIGjBzH7a7QtNLn7z0/Mw==
+	t=1797930502;
+	b=Vj8OxdLFWV7GGKXnLFwlzOHFEl3YPEjxpJMv22rSV1qo/8ApUTsfFMgZx9ihQ+FZB5mH
+	 BYDLNqBmWUFeO+ubcW5+gjQRTZaorm5fS7VTMgg2DaTv/av85oTGhg8Lym6Qs5bRfBj3q
+	 N9Y+T9R8s+eo8rSUNazOJqiXOS8NoRi3bOLTPfAZ9nzWtYyzKcg+4ii8Dc8oHPLSDaNbo
+	 t+3gKw3kn734aBfIhPtf6sDwl8vldUwpTKic/bsXZemief8S3b2vmjWpwRo7V8/aZzK8W
+	 jWXs3LpFn7da5RZZUDcxk6ozEypTnAflkBKlCY1GGIYqnsCDglg1TlDMr8zHPltunHg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930512;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:In-Reply-To:
-	 References:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=1eN6SiGIrUQN/Ds1EIV/J/phghBWo6fmFXK7DdmjE2E=;
-	b=qGqi0bqyRYr4U866uBWY9L5qoNqklUzYfZRwYAVvSEhLEF1K4zzBQkKneYWCHVRu0nSN
-	 PNHsFd8g6yLcTNnV2exh3i7Dtb+d49lfmnV7DSHZc3gB6yt12Rf96W92es9cJxiIxNQLK
-	 MGUPrjO26EvJX62wTe0ctMA4GN9pfHiajjE2KOCeYHRSCiMdRn664IiSqIEeCx/cFr82U
-	 kJxtn9N4oRKG3cGBHNbz0CPfK8OrHkjxmIeQrirZi3pi6QJFfnqjnz349NcAUJk4j+GKI
-	 vfKq51R4sR3etuF2dtBn6GtLMn79gnUmOZBRpupDrwXYMor0hIp/p8B4crJ4pu1L7Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797930502;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:In-Reply-To:References:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=GhsFa00fqFzRG5WX/7/O/YUBJEUyUryNYhvYjfcc0SY=;
+	b=pj15yLqGSy0y/aEy8buzQQ9XiRYD5LROSOiWzpaAa5BVOo1UV4xke8cyoidX5q6njhDS
+	 AO03lN40lqxBhasmWDpCNxPATvidbqC3Ou1b3fU5KRynfWpuG98EVex4oPRdkFztK0gpU
+	 yF5Uk81ye5avhm+Hj17rr84DJ68GAHAxkYqJEcskjQ0ys2SneExAHwq5e4KilIVDQToUA
+	 nsVYz+KEG9diOb7a6QA6qxdqv+dqDzNUpkwp5dze2Wy8EzLYcCaJZ+8Nf3yvopib8ihYv
+	 8a9ZE8b0nAeNSQYinNgVaNJHimnRx4qWIuHvCaZ6Ykey6f+8aWdsszdjGcDWgZfXr0Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDsCeV+O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+UjyBFp;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47C33606A334;
-	Tue, 22 Dec 2026 09:08:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 960C6606A33E;
+	Tue, 22 Dec 2026 09:08:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDsCeV+O
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+UjyBFp
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797930512;
-	b=rAixXgcVi4FPeXAj/PXOG/8Ay3dvnPjWefw7z824npSPMilwv8b52oYXtVOJ8Yr01ATF
-	 7txoTl+Yc+0Oa5YzaOgQ+SrwsN/nHA7AQLkEake8jecN0Ua6vgki32Rq3MIEVFKACww9u
-	 L+hrdEfNC5jLZaqHi3gsEhiH9LrHKwPPwmilzsxTlWnZbPruMzgBlMHpnSAJ+lcaNz+Sk
-	 BR9hwMd89+Ak3RISQuiD4F2qh1e8RmftSZ6p4EgLmSDfSSAgH1lSNTJaqF7h0p0T/LNCV
-	 5YHNAxqxk0R0hqSQlAAvxQ9CAkdnKn9SjqNXGzYAL/sAREgqLWya3yXO7J9Mc81FACA==
+	t=1797930502;
+	b=g+zfBqH1XJJE7R4yYAl+8ulqjvR3fxRYriS3b13NckIEAxeJfdQB1JQFVPkpos+r0tVX
+	 u/GeFrMbE5FQXJs6xmADSR58pxgxwS8JSdjNGwByYWVYLTww/TzFLTtaJHStXt0IoeG7o
+	 gCysOL4cGqtUs7J1EloAihEPWJqTLSDrjFngx/kwHkOTPlRVutpOjv+R9ItmIKTWDmrSg
+	 ZfHqKNOh2fGq83+H6e4KaExI9dmWHLhdVtR8Z0Dx6QIB+gcU1fm2NM13MFOIbLhg/asv8
+	 UJkmrCEAX7LYfRylK9yR0HQ46aOwbcWQ8Ytm7TsZluo7biLuB4fSm+GGmP3rovYLPJQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797930512;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:In-Reply-To:References:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1eN6SiGIrUQN/Ds1EIV/J/phghBWo6fmFXK7DdmjE2E=;
-	b=Tuw7iD4umbkim8tGtKF4QFDDFCvlmnLPc0S3xXRirVWQGHH/sr44yK4TOxgJTAkSmeNN
-	 kAq/R+F1T2fn3EMz/8h2mcIVT+cdzjzeQYjGWtzUxk61iAk7B/pi8HAER4CzREqW5TYZ6
-	 lbFHppLJAv+HsgD0a53z4sBkhay2FBqqHyL26qMthNbDVQMS64cz57BsW74Dkz+Yssh/8
-	 /pHTJtg6ZOm8tlu8V0oiD6Mh/0a7Sh/+VxU5f5wb+eaknS3DKus29z+24uiRYa4aIAxTi
-	 wjSfGJSnvWrN7niQb3qhcO0BFbRzv6cnaosvrPsLWP7tkk+sQHj69OuXeRfTul3T95A==
+	c=relaxed/relaxed; t=1797930502;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:
+	 In-Reply-To:References:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=GhsFa00fqFzRG5WX/7/O/YUBJEUyUryNYhvYjfcc0SY=;
+	b=zNXOOf0j76s1gEzei+npJp25Em0c9qarxZC/etd7FGAmTFHcAWcldlTJ8ONWNlt+HiDD
+	 rWbeeu7xiiaR3XOpg7q/PsZ3zct+yriDUSsV3dcWaK1gXlUwr6S5Rdw+f1kwot2J03AgT
+	 pr64wvo3dUb8qEm7N6/wge4s7aael6kVzI5RC2D82siFh7GlMVwBhbe0GQDpYv/AGYTsn
+	 9ThlB+WTKLnHQFg6qKPslzFeFgi3pRM4cd7fn53fKPSMveZukYqmn7Ot7uiJ8Z3Z4IRaJ
+	 CRD6r9iWdz7YLWfE/L9sbrafXg/aM2nB/y/p4PMnN4fnoIjMQOtOHm4eTOKbTbPKXCg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9DFC91F000E4;
-	Tue, 22 Dec 2026 09:08:31 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 734F41F00AE7;
+	Tue, 22 Dec 2026 09:08:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797930512;
-	bh=1eN6SiGIrUQN/Ds1EIV/J/phghBWo6fmFXK7DdmjE2E=;
-	h=From:Date:Subject:In-Reply-To:References:To:Cc:Reply-To;
-	b=TDsCeV+O3Nfe4ylu6x6FNUM32c5WGbtoRlQUuR8fXXvZMfqR70qb5PzlFWJDMYcc1
-	 ZJp7BSgjXGgmh7n+hEZEjeGfqpCInp6KnWjqHlCsNVqhuAeZIif5emjk1Tc4pcL0Ej
-	 ZQggXpeNqK/2lGpSiIJ1FhDoXTsw/+0vi28Mcsdq05ZDn+ZYxWy6Dezr6vsKgKC1Yf
-	 dCEkKg5WIvY8GLHsy66GRzs7Rk1MADRDGbufAowZTyvRy4rPT3low9g92zg6uoyXNs
-	 oKpU08O0tpbqBaRdxrTvj8xSaraqvZ2lIiIV6jWSfc5SCfsYgd4DyuPxWCe9mxP18T
-	 7S5RyF26qhQEQ==
+	s=k20260515; t=1797930502;
+	bh=GhsFa00fqFzRG5WX/7/O/YUBJEUyUryNYhvYjfcc0SY=;
+	h=From:Subject:Date:In-Reply-To:References:To:Cc:Reply-To;
+	b=D+UjyBFp453Nak1GHGnuNDnftLdZpBDzlQ9b1cJrwDsqi6ZyV/Ej4cFDCRYmfAZgx
+	 4kvnlrBovvWQx4juK58PgLRZG6HEx01uDvorFHvVjtJ/0UPxWq8ed3eB9WRiwxKq1Z
+	 r4HTjqcJT+B2l5M9wilMmzqHA/fR0UIw1piak4wR/Hm80fRgFkCzSdpW/sQCHOFUuA
+	 4se7IMkn7EIROWg5vmBPce4jz+5ynYC8H196H4u4ShPMB77aYE4VC/brGdQqI49ZrZ
+	 c/SL/tzwQqkKxIB8Nni7+TYtiG/JVyYz0PLM964lvGSOgUEbqHYT16pDy5BzEM3vmx
+	 CVGg25quXWpbw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2A598566C5;
-	Tue, 22 Dec 2026 09:08:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0076D566D4;
+	Tue, 22 Dec 2026 09:08:21 +0000 (UTC)
 From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 09:08:28 +0000
-Subject: [PATCH v2] dt-bindings: iio: adc: amlogic,meson-saradc: Add
- Amlogic SC2
+Subject: [PATCH v2 0/2] pinctrl: meson: Add Amlogic SC2 pin controller
+Date: Tue, 22 Dec 2026 09:08:19 +0000
+Message-Id: <20261222-sc2-pinctrl-v2-0-1c5966113162@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,67 +85,67 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-sc2-saradc-v2-1-4ed21f1f5039@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAs+KmsC/22OQQ6CMBBFr0K6dkw7IaCuvIdhMR2mUCNgWiQYw
- t2lsHX5Jv+/P4uKErxEdcsWFWTy0Q/9BnjKFLfUNwK+3lihxsIgGoiMEClQzeCslKIvV8bCqa3
- wDuL8vMse1cHxY5/CYzKkhKUoYAP13KZTctkceplHOAZMmWKtj+MQvvtTk0m6v/uTAQMuz5HEW
- taa7k1H/nXmoVPVuq4/xn4H090AAAA=
-X-Change-ID: 20261221-sc2-saradc-fbe7e089c26f
-In-Reply-To: <20261221-sc2-saradc-v1-1-f442aebbc00a@gmail.com>
-References: <20261221-sc2-saradc-v1-1-f442aebbc00a@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAM+KmsC/22Oyw6CMBBFf4V07Zi2ahFX/odh0ccUaqCQthIM4
+ d+lsHV5JveeuQuJGBxG8igWEnBy0Q1+A34qiG6lbxCc2ZhwygXjnELUHEbndQodWFoJIdGYu72
+ RrTEGtG7eba/64PhRb9QpK3JCyYiggvS6zacsU1fwOCc4PrAyx1oX0xC++6qJZd3/ARMDCra8C
+ F5VhmqFz6aXrjvroSf1uq4/v7+wEd8AAAA=
+X-Change-ID: 20261220-sc2-pinctrl-f0966aedd8f5
+In-Reply-To: <20261220-sc2-pinctrl-v1-0-f736299d0cbe@gmail.com>
+References: <20261220-sc2-pinctrl-v1-0-f736299d0cbe@gmail.com>
+To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>
 Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
  Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
  Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Nick Xie <nick@khadas.com>, 
- Christian Marangi <ansuelsmth@gmail.com>, 
- Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+ Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797930511; l=2453;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797930500; l=2852;
  i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
- bh=96IQK8RKa1tD1MH6N8LNvC1X4wiiJT/xf5T549v4GTU=;
- b=I47MznOXIia5ggEWL4q9QK2YWjVFNMxZ6ASIpussWEA3JriZ6LiU95C1MOJSthqmzuz2s/xG7
- +4zE4KLkHxfC15fWe88tzjBEMHJFaQouEKfchtuamn5SYwLHp+MowB/
+ bh=plDWLR3kPkH8hnqSO/bONx/szOE2x44FbEZsAa+lB0M=;
+ b=7stL7o/jFBPHBbtnPVril54pMwPyJunB0VVOIZ6ihlRUi+WNrY5eP71l7FeISSK1tOvZeCOUo
+ 0nYe/t/FRLCA5s3WMcfLy6u6FKoWE4+Fd8EPy35ulpWXnIoZ754IKtf
 X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
  pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
 X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
  auth_id=1898
 X-Original-From: Mayank Raut <msingh2127@gmail.com>
 Reply-To: msingh2127@gmail.com
-Content-Transfer-Encoding: 8bit
 
-From: Mayank Raut <msingh2127@gmail.com>
+Add the 87-pin SC2 peripheral controller using the AXG pinmux
+driver. The tables are adapted from Amlogic's 5.4 kernel, with
+the bank D interrupt range and group names corrected.
 
-The SAR ADC on the Amlogic SC2 (S905X4) has the same programming model
-as on G12A and S4. Document amlogic,sc2-saradc with
-amlogic,meson-g12a-saradc as the fallback, as for S4.
+The SC2 device tree will need the GPIO IDs in patch 1. Please
+make the binding patch available on an immutable branch if needed.
 
-Signed-off-by: Mayank Raut <msingh2127@gmail.com>
----
+The GPIO header and the driver tables are adapted from Amlogic's
+dual-licensed Linux 5.4 sources [1][2], keeping their copyright notices.
+
 Testing: Booted the combined SC2 series on next-20261217 on a Jio
 JMSC200A. Unused clock and power domain shutdown were disabled.
-The Jio JMSC200A leaves the SAR ADC disabled. ADC conversions were
-not tested.
+The board booted from eMMC and SDIO enumerated at SDR104. GPIOA_14
+and GPIOA_15 were unclaimed; I did not measure drive strength.
+
+[1] https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/include/dt-bindings/gpio/meson-sc2-gpio.h
+[2] https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/drivers/pinctrl/meson/pinctrl-meson-sc2.c
 
 Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
 review, builds, hardware tests and drafting the submission.
+
 ---
 Changes in v2:
-- State that the programming model matches G12A and S4 instead of
-  citing the vendor device tree, and drop the Link (Conor).
-- Link to v1: https://lore.kernel.org/r/20261221-sc2-saradc-v1-1-f442aebbc00a@gmail.com
+- Set the bank A drive-strength offset to 14. The core doubles it
+  to bit 28 of register 0x77.
+- Clarify the original source license and use Dual MIT/GPL for the
+  driver module. The GPIO binding header is unchanged.
+- Move the source references from the commit messages to this letter.
+- Link to v1: https://lore.kernel.org/r/20261220-sc2-pinctrl-v1-0-f736299d0cbe@gmail.com
 
-To: Jonathan Cameron <jic23@kernel.org>
-To: David Lechner <dlechner@baylibre.com>
-To: Nuno Sá <nuno.sa@analog.com>
-To: Andy Shevchenko <andy@kernel.org>
+To: Linus Walleij <linusw@kernel.org>
 To: Rob Herring <robh@kernel.org>
 To: Krzysztof Kozlowski <krzk+dt@kernel.org>
 To: Conor Dooley <conor+dt@kernel.org>
@@ -153,33 +153,27 @@ To: Neil Armstrong <neil.armstrong@linaro.org>
 To: Kevin Hilman <khilman@baylibre.com>
 To: Jerome Brunet <jbrunet@baylibre.com>
 To: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: linux-iio@vger.kernel.org
+To: Bartosz Golaszewski <brgl@kernel.org>
+Cc: linux-gpio@vger.kernel.org
 Cc: devicetree@vger.kernel.org
 Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-amlogic@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+
 ---
- Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Mayank Raut (2):
+      dt-bindings: pinctrl: amlogic: Add SC2 peripherals pin controller
+      pinctrl: meson: Add Amlogic SC2 pin controller
 
-diff --git a/Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml b/Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml
-index 535213ba0c5e..863146a98155 100644
---- a/Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml
-+++ b/Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml
-@@ -30,7 +30,9 @@ properties:
-           # Usage of this generic fallback is not allowed for new devices
-           - const: amlogic,meson-saradc
-       - items:
--          - const: amlogic,meson-s4-saradc
-+          - enum:
-+              - amlogic,meson-s4-saradc
-+              - amlogic,sc2-saradc
-           - const: amlogic,meson-g12a-saradc
- 
-   reg:
-
+ .../bindings/pinctrl/amlogic,meson-pinctrl-a1.yaml |    3 +-
+ drivers/pinctrl/meson/Kconfig                      |   12 +
+ drivers/pinctrl/meson/Makefile                     |    1 +
+ drivers/pinctrl/meson/pinctrl-meson-sc2.c          | 1364 ++++++++++++++++++++
+ .../dt-bindings/gpio/amlogic,sc2-periphs-pinctrl.h |  105 ++
+ 5 files changed, 1484 insertions(+), 1 deletion(-)
 ---
 base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261221-sc2-saradc-fbe7e089c26f
+change-id: 20261220-sc2-pinctrl-f0966aedd8f5
 
 Best regards,
 --  
