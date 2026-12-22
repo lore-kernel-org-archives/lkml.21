@@ -1,121 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797953463;
-	b=msyBE3YXaAgrAdNmx3+6ZckWNgrFKWQPtDakwlJz8JcY486iTKc/D43uPYnrk+js0VcX
-	 KROfvxDZPuFc3zpXyqHaoT74MGgutimGoiwlg1oEMYxpjOtBGCm8y9Rzf1RY1i1UL5+H2
-	 bTP4Pic97JRgwVsczYyDWwAra7Mnd+r9pF10el5oTHu1oZ7YkNrQhIn6JHlRiB0pKcizB
-	 RsqTNL9wLh0KAiupmUZOYDZrHpcNlcJQGxNCu5p74tBbkhQVyLNhFGoHSqubOHk3Rs7Yh
-	 Za9OSSbC782RjMGj5J5rQmdXw0GjQQc6isgaKS+bJkxOKoB4QlKOpgHq60jxZFrg9rg==
+	t=1797953464;
+	b=UkrxAtTUeYcIf4PdyZgBg7VhFUPITDskZcKHgOcJMt/ug5ebCs5JDYzbriDc/EQzy6l3
+	 1rrN5yxfIGKfXqdYPkoLqupfhcBEsG5/L5wJZgGMvX+uqEY3Fsb/bgSkxRNtl0w4IOz9z
+	 m+TUIvsjKC8nWAMSthw/H+ASIysaN1YRlCC1EOQC+5dMKF/UZY9kw4RPuFN2tindUmtnr
+	 juNQUlt0h9MHHsH22Hjgc1xlS/t3f9J1MibxyAIyJur911YHjhM7un0xvBqaC8df/DYC5
+	 J6IhwDIBr3+60Meqd4IpxZ2bladwngUlLJVCOsJbE3Ygn7WkUv8Kvw7hj1Rw0l16BSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797953463;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=1iCJli4tZnCn7IQ8xSHwyS7xFENtXC9kt71mYl+yJ7M=;
-	b=EFHXjghnwpv/hZ2F6gYZZZwCZOs96DbaspYKDecAsU8vBdxLcve/P7vomTTFMK5XtV9/
-	 BeGxRKAT7/hQsNEfX8hUduSYsn494y/WLESEMCQ8kTraVPZEC6icPzCqbPzd+LeSgVDY0
-	 wpNW0CHimhQCQ60JT2L2+FNK0wVe9cGkwH6NhV+RXFGvGoMza3XTKyiU5PdMHKVs/wMCD
-	 wi57FlU1nyqo5yYW9b8AIR2SUsCBcEgyfqpBOXYMiKlVY33kuA7HNCvfUNT/eWkMCNr86
-	 twqOsnAX+2XDJkj1v0xmxjcGOJhyq34KOOcanPEseFEdMvqwkrRPqhemcjJWLuGnKSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797953464;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=9Fa95siPp/FDfgxpR/PfEri95nJrarw5Aurz7T2DSuo=;
+	b=ryN0A+is1ywrxbAvQIw6UKdNiWY4ZzKn7/YmnjP5sgwwkI0ZN7PKX4j399CPwE23RJVK
+	 USBgcBN/mDjyN6PjPj6DR3u6rFlI/36oLY05FJ6dMRRFOtjHshCwJyN/h6jW/dqCg9OG/
+	 LnT5S3TUhlgXP+n+JysVSMefpOxM1vycl17rBE4xH6CAioCoFIZyLk2pLxhwkqOJIp2/y
+	 mULesraCWX01wzbdq2Fa15M4wp7ei+q6AXc4vaqrdPHet4/xTTtpV10Og0Ji6RofVwSde
+	 SUiEn1aHAcpuTh2AwqZqrApJ8p9dt6yQ+XamKx6ZWTpZV5HNqJ8YJbaggmJ8JqtP0hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FLka3GKh;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="E/M9ls8L";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTFSd6GB;
+	arc=none smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4491C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C972606A337
 	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:31:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4491C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C972606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FLka3GKh;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E/M9ls8L
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMELQL62665043
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:30:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=1iCJli4tZnCn7IQ8xSHwyS
-	7xFENtXC9kt71mYl+yJ7M=; b=FLka3GKhBv0KiMTSAj6Y66rx3y+lX2YwevhSmS
-	kdERDOKQxibwFOAd3lczinHVKpJL0I/na4laYxHR3MsMDWj0zdjp5gXunD4CAOtY
-	FAbBQOu3ESeb5L11LpV/DTnih2+sefS86nWRDiQ1v2ewaGVFz2ZaNPthlLQu+qWU
-	AyfPbJ6iM1Vag9Lso9AFLf+ej0ZxVjAO6W1kKKZPghn5GsC5bBjaLgwpC8BHSYiP
-	6l1n8ajGwCWOeZYUA9hWeWhw+cxE6aayMUeg8dBIZayUuyfXhZvhLixOSJrkKC+1
-	7t/HoZu9FcIBmW7IgVaRJpZbD7RFN5meeD/TpPO3mtjgz3Pg==
-Received: from mail-yx1-f71.google.com (mail-yx1-f71.google.com [74.125.224.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqr308teb-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:30:44 +0000 (GMT)
-Received: by mail-yx1-f71.google.com with SMTP id 956f58d0204a3-67bda487981so1078052d50.2
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:30:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTFSd6GB
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-5607935b21cso14207421cf.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:31:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797953444; x=1798558244; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1iCJli4tZnCn7IQ8xSHwyS7xFENtXC9kt71mYl+yJ7M=;
-        b=E/M9ls8L1EFfE2PKDt5FdiZG4B4tQCa6oRrIIhU7HMRcfnfrhRbtXVUOLAGXTA2EOn
-         yKQSC2VuKNDx+pk34ksms2/1PNHOCeKjEXUQiaLjcgMBF6U2lRtYbNUopyuAutqfOqxB
-         8bRSrDhJWE1cwi7NVCnkpyL1uKKsHn/yKQh6xFt1vQ/Mf7A2dS9Fk5k710CSXdI0cbjT
-         M1uqOddoGSz1pplD39UoFueD6LWzUI4iioBv1Vd52HdQB4n352oFIuJd5kC5ZB332qi5
-         oJrc5lGYyk1hxupoyEVYVYSS/stDzOfLX0c2SraBTASuCwRdaGHKJkNQOqLS1d+pKQT5
-         gQPg==
+        d=gmail.com; s=20260707; t=1797953462; x=1798558262; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=9Fa95siPp/FDfgxpR/PfEri95nJrarw5Aurz7T2DSuo=;
+        b=WTFSd6GBh3aUGBtWfsxl+0NE0jgu1VqJ+5NhctQrf/MAlFJYXvbxxYgPuDw7ZawoFE
+         z44oCGydDqOdxjSbzQSgHivypG/dykQpZ85VAqyUFJwBJGJwaUOobAuGs2l6pagprQtQ
+         ujVxB9Z2jDjeIjblAdua11WpDtb0dOHH43JikIxzF6EMVkFKNjhFAdd79cwq2M1YqhUy
+         MWu6u8pRRApBu790vH6XPYmIHrFhG58DUnlF6YaWOQ6JPP06dCbI/4vetojV1sKdckAb
+         KFgVwYlwUaSxaEQHbkYzov5/VJDOwoyiby+NPzzKSY7w1jHMrbzWbLZhpy2dD/IadArG
+         fFYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797953444; x=1798558244;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1iCJli4tZnCn7IQ8xSHwyS7xFENtXC9kt71mYl+yJ7M=;
-        b=1L4yM0l4tp1bEV9ns8XqtwfpgDiUj748mHGiXoxY7PSS/ZHfEEYFrNv1qIDFA/MJ5Z
-         IrUP70JOT3UnnP5AlTR8PgQr9XqYOCw0RkGn7fPacMXcoFv7rwiUJIYZfm2RDQPV5lW/
-         OT7QkrMBp4VlZ/aWWGB0DTzhLCJJXXB8qR6grXmDv/OCmvlaC0+rvkS4A/u4VF8eRNCW
-         o/VXujtRjdqx6xKa+17XnoqDATVT6MrKKvMxfYX0WpGqWKNnQ498kKxpKxW503ITXNXs
-         D385tGR3Od1AWzhmsms9rZ8P8JJrgRv5nnAwKUaZ/EzMF0WNnUdKHNHtPCKYpaxJZPq+
-         bcuw==
-X-Forwarded-Encrypted: i=1; AL+hErGPnxCmi+LlZ9Ke07rwW/py+PBwCJsAlQT/LMxN/GlXQDX9dYULm/lum9fOrtRrzcj/Wjylr8ZBm6droWg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHKTiNDAM1tU2v8eqpPVLjjsl1dTiE9LX4GfwnGdksLNo0XnwNK
-	a82xCJmIkytrDjfuverkX20xfmWbbo3IegL+nUobe6CO/SyBR1dhHiOSAQ9VStKtZxOc5ka6b3k
-	unMmDc3RhVIYSaUWo+Al3eogUeTMrY7kMIe7dD2mwLzesAZ8Ca4zXRAiFoUP2BtPXULk=
-X-Gm-Gg: AZFdTZei8w3Gu3g/LttinZJl4RKZJ3nyRflwaFUb9q5WfOgC34bYJjtH1BaYHqFdnSz
-	1tlDVIYgUnRIrQ4wYK9bPZ2YRYnDnhbeu7tf+XkrGi9X2mWQLtDJnTgZU9fmJXkwkqItNkOt2k2
-	Kg5bgX85SubR1lTxlHEwYAqo09XYxzZB3WHWbte5jt58CkZRZMbsviIHwFFe1z+sHukkvWuvs9D
-	gR6AUttDHTQTer447sqbzgz7lCmtCIXOadFThQWNTq9LZP7KAoJuDRuZTtwSp48rYiHJac+qavB
-	0fOXyY6At6y1/2y15Js2pPOiqvrGiNMSR3p5+jI57OOfDYF/MMp22EyIVgjHIqsLR1u0393rY/K
-	u5pTDc5svxoo2E7RmQlRSb8TR+OuFKbJlyicuTUNqXtqWO2CbeWnXbJbPRBYFZ/FR5lVMLALsoD
-	ZuuUsgbxt6ypHUbFSaH+fMq17krcDGtxW9iB4TJ4eoZAscFLjHPLh3lD0=
-X-Received: by 2002:a05:690e:118a:b0:680:ae75:6db6 with SMTP id 956f58d0204a3-6820eb3df56mr620714d50.58.1797953443636;
-        Tue, 22 Dec 2026 07:30:43 -0800 (PST)
-X-Received: by 2002:a05:690e:118a:b0:680:ae75:6db6 with SMTP id 956f58d0204a3-6820eb3df56mr620699d50.58.1797953442994;
-        Tue, 22 Dec 2026 07:30:42 -0800 (PST)
-Received: from x2e.localdomain (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681e8949b64sm3305879d50.19.2026.12.22.07.30.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 07:30:42 -0800 (PST)
-From: Tyler Baker <tyler.baker@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-        Deepti Jaggi <deepti.jaggi@oss.qualcomm.com>,
-        Bartosz Golaszewski <brgl@kernel.org>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        stable@vger.kernel.org
-Subject: [PATCH v2] arm64: dts: qcom: nord: add the missing CRYPTO0 stream ID
-Date: Tue, 22 Dec 2026 10:30:41 -0500
-Message-ID: <179795344121.59411.1885552752422548633@oss.qualcomm.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+        d=1e100.net; s=20260707; t=1797953462; x=1798558262;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9Fa95siPp/FDfgxpR/PfEri95nJrarw5Aurz7T2DSuo=;
+        b=ujCvCQI0ekG1mSaE6I//MJe3dFIwOmwBGNgFL8UTCVHJreV6Pw62qJHrAubEAea4ny
+         l7IhtJnSiOwKV/B0+ENeW1iOzGThrCZZNUDK/wfPz8KVhFzGDrZsN54BDl4s0sgK9IkY
+         AMvhlPiPz5BOerxyQK21hVYV0ecsneG3Yhb25ti+mqB/g9i3gGUAwthKfWaYaMHpjR71
+         JNSBoHGKN0Ugisc6t3CEWJXxBCB4z/TubcTqN7CJIjjNxLnR1QWVASOVIlr9HZoIxgkO
+         w0R+/8ajK8v2EHL95fWpZj751GK/eALvLcTdD0H4JY5EvLtQOk+fXcKkTnnxx3BaT+HF
+         OYTA==
+X-Forwarded-Encrypted: i=1; AL+hErHtsDI2WNA+77RfvsHYb/th1x+ey55oECQE0IDLnl2YiDKhJ+Na9TaqkXEjGYsUDlUPsh20g61th8Y/eJE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUUsMlW+u07ZDbezjOG+D0Sg59Be2Fp3B885mxuQ6CcDglxmfu
+	SuqAnTmWWlFQ2vgSGZ3JKsdnIZxoLmGF6ZGTKih6Wy5fmfK+91r788b/
+X-Gm-Gg: AZFdTZezRMI2KGALIAourlKnblYna/5Q81mHVkBUvHWB0EMib/PCXO3lg3hjnZKj/I6
+	ZCRFH/kDwOAnqzQvE3vp5IBpwnLYafS8ppFcnvu2Ihj1pnKcGj/qEw7UDd+9L6y5fN/V51sCvoO
+	DQfktm4uHYNxyYuTkyahgmHRn38lmDbCNfyo8ttuKDDbeQ3fT+He8Cd+NMT0N3pBsfs27jd7DhR
+	LhvtdkxvWioEJZRLBVDNpMXbbfKyq5loSFET8BIfoQ3Gir00OkAFF471uoJfaPY0yzHEtRVhyKe
+	FfrgqAL+ejOMApU+lWxhdUUwm7AhEWTgNO8B6QolAAWmpoJIEnEjFFp2agUMfSrOZbsH872sr4H
+	09w3Y9+iV8OnftMkCZBuuReeyjD1FGRP1FIlpRi/4b7XQ9qTNG6jxk3x4t89U0Xa2iBZUY3/gBJ
+	Dxoh2w9Rs/i/5UNRzWYre344dAEZGdJFAavdCD1I8WNE8O3E9PK0BTG/jGqoweZ33sJMvVvQrcs
+	6VwrMOO4sTjIk7822fN8vnWSLZUpIHDH6gHIRMrXYUpAq0UKZy/OS9EgEh5xUS1WWssDq3a0/qN
+	WHSPhAP/vavrgpTOeuW8/hfTIgK83QKzSabgwQ==
+X-Received: by 2002:a05:622a:9010:b0:560:8730:d175 with SMTP id d75a77b69052e-5608f479182mr33215271cf.39.1797953462005;
+        Tue, 22 Dec 2026 07:31:02 -0800 (PST)
+Received: from localhost ([2620:10d:c091:500::7:9241])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-560971e9d30sm8148491cf.16.2026.12.22.07.31.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 07:31:01 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,81 +87,320 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Proofpoint-ORIG-GUID: 50MOpumpsmgDM4A7FuyiFcmDVhjbPYlf
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA0NSBTYWx0ZWRfX+3j2JU8T0c+Y
- FiGMPP69vlEgo478F8L8OQ0kVpl+EfIqas9ktlHnxcV+uOMNCMZo65+894GTlkukXqCW//rre0H
- AcJ+cJkoNZ8IOSqBuyt+ua7ssWmZuoE=
-X-Proofpoint-GUID: 50MOpumpsmgDM4A7FuyiFcmDVhjbPYlf
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA0NSBTYWx0ZWRfX9OgOpN3vD0Nj
- rAKzge8i3Rp5w6cDdnkAUg5EgoZQZUo4eFmAXgd6Qez5joNlqIPlvVDShN66I8C6DWIs7DFS+hh
- azINtyOIcUG6AD04VWj4Q5oB7dsrR6os98toE+x4DRAWCf61wIL5FgjJRW4t3GCjmPjJlqHFMRS
- /QikP1avTDPK5+GaQ/qgoiHZ/PftOwV3wVhVTEvrbw3wr8lucDfbfUtNlPnQlYCXYEJve9NLMDh
- mpG6S8H3oan2RsL1CzOzdaamRQmvrMW7a4P2JNCq5Ed4c1qak9PJl8P/Sp1quwt6T24L+/GdnNu
- VjDQ8dvroGE2C2f/WmdgxbUQ21TJWUOU9qSNUo7rW62/WSys8XXvkAi4QcQTVZKdoX7mGegRv5v
- ZD2UZGW89OZqgVxfg3qKhdaQElSmoTzwXOxghnxQ1O4IteZ14cc5FPD6sSPdZeQK46Heq5fsLPl
- uiB1YD9gRNTr9QxY1Jw==
-X-Authority-Analysis: v=2.4 cv=CLu/zhrD c=1 sm=1 tr=0 ts=6b2a97a4 cx=c_pps
- a=ngMg22mHWrP7m7pwYf9JkA==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=L6gP8EPq5Kji612S18UA:9 a=QEXdDO2ut3YA:10
- a=yHXA93iunegOHmWoMUFd:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_04,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 impostorscore=0 malwarescore=0 suspectscore=0 spamscore=0
- phishscore=0 adultscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220045
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 10:31:00 -0500
+Message-Id: <DNRDB4ZDBND9.1PCQQYUW4MIOF@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>, "Andrew Lunn"
+ <andrew+netdev@lunn.ch>, =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?=
+ <bjorn@kernel.org>, "Boris Pismenny" <borisp@nvidia.com>, "Cosmin Ratiu"
+ <cratiu@nvidia.com>, "Daniel Zahka" <daniel.zahka@gmail.com>, "Donald
+ Hunter" <donald.hunter@gmail.com>, "Dragos Tatulea" <dtatulea@nvidia.com>,
+ "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Jamal Hadi Salim" <jhs@mojatatu.com>, "Jiri Pirko" <jiri@resnulli.us>,
+ "Leon Romanovsky" <leon@kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+ <linux-rdma@vger.kernel.org>, "Mark Bloch" <mbloch@nvidia.com>, "Paolo
+ Abeni" <pabeni@redhat.com>, "Pedro Tammela" <pctammela@mojatatu.com>,
+ "Saeed Mahameed" <saeedm@nvidia.com>, "Simon Horman" <horms@kernel.org>,
+ "Tariq Toukan" <tariqt@nvidia.com>, "Wei Wang" <weiwan@google.com>, "Willem
+ de Bruijn" <willemdebruijn.kernel@gmail.com>, "Kuniyuki Iwashima"
+ <kuniyu@google.com>, =?utf-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?=
+ <ast@fiberby.net>, "Qingfang Deng" <qingfang.deng@linux.dev>,
+ =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>, "Shuah
+ Khan" <shuah@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>,
+ "Matthieu Baerts" <matttbe@kernel.org>, "David Ahern" <dsahern@kernel.org>,
+ =?utf-8?q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>, "Hangbin Liu"
+ <hangbin.liu@linux.dev>, "Alexandre Cassen" <acassen@corp.free.fr>
+Subject: Re: [PATCH net-next v5 02/12] psp: add support for socket-less psp
+ associations
+From: "Daniel Zahka" <daniel.zahka@gmail.com>
+To: "Todd Freed" <toddfreed@meta.com>, <netdev@vger.kernel.org>
+X-Mailer: aerc 0.21.0-threadmapfix
+References: <20261217-psp-sockless-v5-0-toddfreed@meta.com>
+ <20261217234735.3362754-2-toddfreed@meta.com>
+In-Reply-To: <20261217234735.3362754-2-toddfreed@meta.com>
 
-The CRYPTO0 BAM on Nord fetches its descriptors on SMMU stream 0x1689
-while the engine moves request data on 0x1681. The crypto and cryptobam
-nodes only list 0x1689, so the first request pushed through the engine
-resets the SoC.
+On Thu Dec 17, 2026 at 6:47 PM EST, Todd Freed wrote:
+[...]
+> diff --git a/Documentation/netlink/specs/psp.yaml b/Documentation/netlink=
+/specs/psp.yaml
+> index f6af1a510d17..95af0ada4046 100644
+> --- a/Documentation/netlink/specs/psp.yaml
+> +++ b/Documentation/netlink/specs/psp.yaml
+> @@ -103,6 +103,21 @@ attribute-sets:
+>          name: sock-fd
+>          doc: Sockets which should be bound to the association immediatel=
+y.
+>          type: u32
+> +      -
+> +        name: id
+> +        doc: |
+> +          ID of a Tx association which is not bound to a socket.
+> +          Such associations can be attached to packets with the tc psp a=
+ction.
+> +        type: u32
+> +        checks:
+> +          min: 1
+> +      -
+> +        name: key-rotations
+> +        doc: |
+> +          Number of key rotations of the device (key-rotations in get-st=
+ats)
+> +          when an Rx SPI was allocated. The device decrypts the SPI unti=
+l its
+> +          key has been rotated twice more.
 
-List both streams on both nodes, as on other Qualcomm SoCs, so the
-engine and its BAM share one IOMMU domain.
+The device does not decrypt SPIs.
 
-Fixes: 5e97460df08d ("arm64: dts: qcom: Add device tree for Nord SoC series")
-Cc: stable@vger.kernel.org
-Reported-by: Bartosz Golaszewski <brgl@kernel.org>
-Tested-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
----
-Changes in v2:
-- Cc stable, as suggested by Shawn
-- Collect Tested-by
-- No code change
-- Link to v1: https://lore.kernel.org/r/179774152738.10793.9216951725057115256@oss.qualcomm.com
+> +        type: uint
+>    -
+>      name: keys
+>      attributes:
+> @@ -354,6 +369,82 @@ operations:
+>            attributes: []
+>          pre: psp-device-get-locked
+>          post: psp-device-unlock
+> +    -
+> +      name: rx-spi-alloc
+> +      doc: |
+> +        Allocate a new Rx key + SPI pair without binding it to a socket.
+> +        The key is derived by the device and must be passed to the peer
+> +        out of band, to be installed there with assoc-add. The kernel
+> +        keeps no state for it: a tc rule takes the packets the device
+> +        decrypted with the SPI with the flower psp_spi, psp_ver and
+> +        psp_dev keys. The SPI is decrypted until the device key has been
 
- arch/arm64/boot/dts/qcom/nord.dtsi | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Same comment as above.
 
-diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
-index ed6ef7bdc4961..fc4814f6325f4 100644
---- a/arch/arm64/boot/dts/qcom/nord.dtsi
-+++ b/arch/arm64/boot/dts/qcom/nord.dtsi
-@@ -2183,7 +2183,8 @@
- 			reg = <0x0 0x01dc4000 0x0 0x28000>;
- 			interrupts = <GIC_SPI 272 IRQ_TYPE_LEVEL_HIGH>;
- 			#dma-cells = <1>;
--			iommus = <&apps_smmu_0 0x1689 0>;
-+			iommus = <&apps_smmu_0 0x1681 0>,
-+				 <&apps_smmu_0 0x1689 0>;
- 			qcom,ee = <0>;
- 			qcom,num-ees = <4>;
- 			num-channels = <20>;
-@@ -2195,7 +2196,8 @@
- 			reg = <0x0 0x01dfa000 0x0 0x6000>;
- 			dmas = <&cryptobam 4>, <&cryptobam 5>;
- 			dma-names = "rx", "tx";
--			iommus = <&apps_smmu_0 0x1689 0>;
-+			iommus = <&apps_smmu_0 0x1681 0>,
-+				 <&apps_smmu_0 0x1689 0>;
- 
- 			/* It stops nord-gearvm variant from booting to console */
- 			status = "disabled";
+> +        rotated twice more, after which the device can allocate it again=
+:
+> +        user space must remove rules matching it by then.
+> +
+[...]
+> +
+> +/**
+> + * psp_assoc_unpublish() - remove an association from the ID registry
+> + * @pas: association
+> + *
+> + * Drops the registry's reference, unless a concurrent caller already di=
+d.
+> + */
+> +void psp_assoc_unpublish(struct psp_assoc *pas)
+> +{
+> +	if (xa_cmpxchg(&psp_assocs, pas->id, pas, NULL, 0) =3D=3D pas)
+> +		psp_assoc_put(pas);
+> +}
+> +
+> +static int psp_assoc_check_access(struct psp_assoc *pas, struct net *net=
+)
+> +{
+> +	struct psp_dev *psd =3D pas->psd;
 
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+A bit strange to take pas as an argument just to lookup the psd on the
+first line and then not use it for anything else.
+
+> +	int err;
+> +
+> +	mutex_lock(&psd->lock);
+> +	if (psp_dev_is_registered(psd))
+> +		err =3D psp_dev_check_access(psd, net, true);
+> +	else
+> +		err =3D -ENODEV;
+> +	mutex_unlock(&psd->lock);
+> +
+> +	return err;
+> +}
+> +
+> +/**
+> + * psp_assoc_get_by_id() - look up a published association
+> + * @net: netns of the caller, must be the netns of the PSP device
+> + * @id:  association ID
+> + *
+> + * Context: process context, may sleep: takes the PSP device's lock.
+> + * Return: association with a reference taken, to release with
+> + * psp_assoc_put(), or NULL.
+> + */
+> +struct psp_assoc *psp_assoc_get_by_id(struct net *net, u32 id)
+> +{
+> +	struct psp_assoc *pas;
+> +
+> +	rcu_read_lock();
+> +	pas =3D xa_load(&psp_assocs, id);
+> +	if (pas && !refcount_inc_not_zero(&pas->refcnt))
+> +		pas =3D NULL;
+> +	rcu_read_unlock();
+> +
+> +	if (pas && psp_assoc_check_access(pas, net)) {
+> +		psp_assoc_put(pas);
+> +		pas =3D NULL;
+> +	}
+> +
+
+I think you could reduce a lot of this locking complexity if you make
+the assoc xarray a per psp_dev field, and then just work under the
+psp_dev lock.
+
+> +	return pas;
+> +}
+> +EXPORT_SYMBOL_GPL(psp_assoc_get_by_id);
+> =20
+[...]
+> +int psp_assoc_device_get_locked_admin(const struct genl_split_ops *ops,
+> +				      struct sk_buff *skb,
+> +				      struct genl_info *info)
+> +{
+
+I find it very confusing that this has the same naming prefix as
+psp_assoc_device_get_locked(), but the logic is completely different.
+
+> +	struct nlattr *dev_id =3D info->attrs[PSP_A_ASSOC_DEV_ID];
+> +
+> +	if (GENL_REQ_ATTR_CHECK(info, PSP_A_ASSOC_DEV_ID))
+> +		return -EINVAL;
+> +
+> +	info->user_ptr[0] =3D psp_device_get_and_lock(genl_info_net(info),
+> +						    dev_id, true);
+> +	return PTR_ERR_OR_ZERO(info->user_ptr[0]);
+> +}
+> +
+>  static int
+>  psp_nl_parse_key(struct genl_info *info, u32 attr, struct psp_key_parsed=
+ *key,
+>  		 unsigned int key_sz)
+> @@ -900,6 +914,236 @@ int psp_nl_tx_assoc_doit(struct sk_buff *skb, struc=
+t genl_info *info)
+>  	return err;
+>  }
+> =20
+> +int psp_nl_rx_spi_alloc_doit(struct sk_buff *skb, struct genl_info *info=
+)
+> +{
+> +	struct psp_dev *psd =3D info->user_ptr[0];
+> +	struct psp_key_parsed key;
+> +	struct sk_buff *rsp;
+> +	u32 version;
+> +	int err;
+> +
+> +	if (GENL_REQ_ATTR_CHECK(info, PSP_A_ASSOC_VERSION))
+> +		return -EINVAL;
+> +
+> +	version =3D nla_get_u32(info->attrs[PSP_A_ASSOC_VERSION]);
+> +	if (!(psd->caps->versions & (1 << version))) {
+> +		NL_SET_BAD_ATTR(info->extack, info->attrs[PSP_A_ASSOC_VERSION]);
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+> +	rsp =3D psp_nl_reply_new(info);
+> +	if (!rsp)
+> +		return -ENOMEM;
+> +
+> +	err =3D psd->ops->rx_spi_alloc(psd, version, &key, info->extack);
+> +	if (err)
+> +		goto err_free_rsp;
+> +
+> +	/* Nothing to keep: the SPI is only matched by value (flower) */
+> +	if (nla_put_u32(rsp, PSP_A_ASSOC_DEV_ID, psd->id) ||
+> +	    psp_nl_put_key(rsp, PSP_A_ASSOC_RX_KEY, version, &key) ||
+> +	    nla_put_uint(rsp, PSP_A_ASSOC_KEY_ROTATIONS,
+> +			 psd->stats.rotations)) {
+> +		err =3D -EMSGSIZE;
+> +		goto err_free_rsp;
+> +	}
+> +
+> +	memzero_explicit(&key, sizeof(key));
+> +
+> +	return psp_nl_reply_send(rsp, info);
+> +
+> +err_free_rsp:
+> +	memzero_explicit(&key, sizeof(key));
+> +	nlmsg_free(rsp);
+> +	return err;
+> +}
+> +
+> +int psp_nl_assoc_add_doit(struct sk_buff *skb, struct genl_info *info)
+> +{
+> +	struct psp_dev *psd =3D info->user_ptr[0];
+> +	struct psp_key_parsed key;
+> +	struct psp_assoc *pas;
+> +	struct sk_buff *rsp;
+> +	unsigned int key_sz;
+> +	u32 version;
+> +	int err;
+> +
+> +	if (GENL_REQ_ATTR_CHECK(info, PSP_A_ASSOC_VERSION) ||
+> +	    GENL_REQ_ATTR_CHECK(info, PSP_A_ASSOC_TX_KEY))
+> +		return -EINVAL;
+> +
+> +	version =3D nla_get_u32(info->attrs[PSP_A_ASSOC_VERSION]);
+> +	if (!(psd->caps->versions & (1 << version))) {
+> +		NL_SET_BAD_ATTR(info->extack, info->attrs[PSP_A_ASSOC_VERSION]);
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+> +	key_sz =3D psp_key_size(version);
+> +	if (!key_sz)
+> +		return -EINVAL;
+> +
+> +	err =3D psp_nl_parse_key(info, PSP_A_ASSOC_TX_KEY, &key, key_sz);
+> +	if (err < 0)
+> +		return err;
+> +
+> +	rsp =3D psp_nl_reply_new(info);
+> +	if (!rsp) {
+> +		err =3D -ENOMEM;
+> +		goto err_clear_key;
+> +	}
+> +
+> +	pas =3D psp_assoc_create(psd);
+> +	if (!pas) {
+> +		err =3D -ENOMEM;
+> +		goto err_free_rsp;
+> +	}
+> +	pas->version =3D version;
+> +
+> +	err =3D psp_assoc_set_tx(psd, pas, &key, info->extack);
+> +	if (err)
+> +		goto err_put_pas;
+
+These new handlers have a lot of copy paste from the existing assoc
+ones. Not sure it is worth factoring out the parsing, but might be worth
+a look.
+
+> +	/* Off the lists of socket associations, which key rotation walks:
+> +	 * the peer's key isn't affected by the rotation of the device key
+> +	 */
+> +	list_move_tail(&pas->assocs_list, &psd->sockless_assocs);
+
+Probably makes more sense to move this up right after psp_assoc_create()
+returns. Might also make sense to not have psp_assoc_create() put it on
+a list just to move it off, but that will burn a refactor patch.
+
+> +
+> +	err =3D psp_assoc_publish(pas);
+> +	if (err)
+> +		goto err_put_pas;
+> +
+> +	if (nla_put_u32(rsp, PSP_A_ASSOC_ID, pas->id) ||
+> +	    nla_put_u32(rsp, PSP_A_ASSOC_DEV_ID, psd->id)) {
+> +		psp_assoc_unpublish(pas);
+> +		err =3D -EMSGSIZE;
+> +		goto err_put_pas;
+> +	}
+> +
+> +	psp_assoc_put(pas);
+> +	memzero_explicit(&key, sizeof(key));
+> +
+> +	return psp_nl_reply_send(rsp, info);
+> +
+> +err_put_pas:
+> +	psp_assoc_put(pas);
+> +err_free_rsp:
+> +	nlmsg_free(rsp);
+> +err_clear_key:
+> +	memzero_explicit(&key, sizeof(key));
+> +	return err;
+> +}
+> +
