@@ -1,56 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.229.205.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797906719;
-	b=h/GjglnG2xOC8nrYPeKCfLeoAykjUy7hjX0zJZDLOl1k9h47Ud5wdUfUh+xkzVJcGO+r
-	 0Dx2dsWekaBPTnoqwa5QnOKFqdm6JyZOtmD+KsUfQEEgYLBbSEjsMX5dnG6OUj6Hja/fK
-	 2ACSj9kCLFrUZz73mrx5Fj7Cg+yOTCYeH8cVwCzmCPPY39idBr3vB0QNDIkrTD0Nmbzj+
-	 boClgKd21btmQQAaJCgDxyRkbNnWClOaiPyJzGI0FeLLhLwxyOzdb16FQMkmBMWkSUktg
-	 LKegtnJE1n8xp01PPa01VA9VXCrFmePEUztPhOPX2D6DReeIBhgikCys8lNSDKEglGQ==
+	t=1797906721;
+	b=L66KOOgv37C00Kf6j+hmbns4Dorf4uroC/sg0g+jHYmqsspKPeyvk3V2LUR5Z0CvjgwO
+	 Wo8uortSubMgYMIYU7TLUKl1ulqo/ggO5qPQ5qV1IypRw0qESrTJoM3GkMDXtML7ExqWU
+	 Q2l5FBKDJH1UYOiP43z+RXV4x7dFH3Jaxbi1vMd4Q+P2z03A3OBtP6AH9AqILPgD11VnU
+	 PLF+KqLzdqJeFxpnNDR6yknhPtP47Jfn6CD4GhL9e+bPQt6H8g+dKFH/ePIWYupFUBt0t
+	 fkxyjYMgQVV/iSpDByE1kJl4DlWAIFTsUow+kcOkTSpCR1pZKHpaHpSUEuEw3vuCiDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797906719;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=U+9q8UefgU0vXve50GQefOmjgPeC7o1CUQNKwuovBMA=;
-	b=LbviAKNvX6RrE4OSkMcgD7zFnW0xGTu/oQPHAZnvxspZgakLmI48JGqF0Le4ASune9To
-	 sq7EqCHLZF7b1+kXR4iBUZUg5dVTQnY0V3S6ReA1nkceBsBT/gKu3wrdpRzMk00Ju4WEG
-	 Ktb3C+RAmM6sj/RLRYpzeOL2eUWsiweGYnwEvLY92D8zjE0SmhDsvsiNIhxM95IRN1Eye
-	 YXP3kbntsDrdOmsosfLGM+v7SN3QijXCMW5mC0KzX6JYptvs7fOYb0Qkzqxagp6To5+4j
-	 5e7xNX0TNsjUVe3y+nV7HgFfcVnAM0rCJbD6DTXqXvvtXR8UHTuAO1PkvqNAzYRq4+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797906721;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=6HjY238hgZODkxenx2gLdqSA0BfmHm+v4ALXAMHB844=;
+	b=szzVPMCCC4FCbWYJXwPfJ1VP3oRvdJVxFFFv6DHdQqZ8Y65kV+6Xrf6n1e6XEyscr9N/
+	 rH4bB6ah9zmTx5oidz2hun3FKZx7Udgqd21oTd6DUnP7OnVWlcHaW7p3p9eRWnxlkVQ5p
+	 psYB5Sks/3R1RSOFCZQZBY2asq2mtd6LEpdLEGxNVr9pWiFX5D75+xEtffbsYsZ52O4HG
+	 MjOvvsY9kxBHFjZwfAP50DRYfhYD+tjAmk6TVcSVzHR/EMUE6T3Z88Fa/IVwR+YzbyVFm
+	 KjpXuYHel2eDh1dTUA/WlA6itPnJ8YLMxj0kqImF/QU+7SP6MeTopGxcuvfm6/p2SAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=52.229.205.26
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.229.205.26])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94166606A333;
-	Tue, 22 Dec 2026 02:31:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94166606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=U+9q8UefgU
-	0vXve50GQefOmjgPeC7o1CUQNKwuovBMA=; b=pQFjPOSxMTA3WbpMAghwzMz+5x
-	3oPA9qN57rjeaiiusAxNCuKA3zBXpofrM2DSdtIKCBTjDQilRDTefgsrhldPx7IX
-	6NHuxuB/ok8UcWKxAh2Lwx9uP3FtRESlWC3WIpYI7E+sIKsSxbMQyCO7KFiNo/UG
-	IFHRVz/EnQDxWMw2I=
-Received: from stu.xidian.edu.cn (unknown [113.200.174.124])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkCGzSAI4SlrwxMYAA--.10847S2;
-	Tue, 22 Dec 2026 10:31:37 +0800 (CST)
-From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>
-Cc: John Garry <john.garry@linux.dev>,
-	Jason Yan <yanaijie@huawei.com>,
-	linux-scsi@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Shuo Qin <23159100078@stu.xidian.edu.cn>
-Subject: [PATCH v3] scsi: libsas: Bound the host name copy in manufacturer information
-Date: Tue, 22 Dec 2026 10:31:36 +0800
-Message-Id: <20261222023136.22692-1-26031212453@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gI2JbpbO;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B886A606A33A;
+	Tue, 22 Dec 2026 02:31:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B886A606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gI2JbpbO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797906720; x=1829442720;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=GtXSVYiURLkW9DXo4bcqfUUW5fjqUoEVqU/fh42U1Xc=;
+  b=gI2JbpbO0j7KW4mGMC8ges5Xe0FvY6cZ55FCP+vxFlYje7CN7F/nWw5e
+   3Qy8bq7WbQUzubLOLYFqQ2kUJNcQ8oJiDgaiW4N2WDrGTQAlQY/Xklc0+
+   xeomLKoWsccgxRXuN6U4T8T1Fu4tZIDMfKkoMO9hVqo12Z3EW5Dz9YmB1
+   LbRhVprhFTtgS6Zznl/AMFYWdOUtq0AMKrPzeyJPQ+aq6Mij8z0vU+tmR
+   EsWTU5kTj4EC4fqHTbQR/Kln0P7RCnVSn914wtm628y9evZWaKwDaSQAV
+   ebG7rE/u8vh4HXvGP/tYxNkWWD8PFt7WMUKOVTfcT4wvM3YkxUM+hFFJl
+   Q==;
+X-CSE-ConnectionGUID: nenHkzBTRrOLRstFwoqF5w==
+X-CSE-MsgGUID: NTJJXL7BQmOLlcUHvfS3tA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="1762729"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="1762729"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:31:59 -0800
+X-CSE-ConnectionGUID: MZGbp8zCRT2R6KZv5VJiUA==
+X-CSE-MsgGUID: Rc/LhW5dTj219u/kxa64BA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18632899"
+Received: from soc-5cg2134p5m.clients.intel.com (HELO [10.238.3.131]) ([10.238.3.131])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:31:55 -0800
+Message-ID: <1da1eb24-b996-460d-946e-7b24518f6053@linux.intel.com>
+Date: Tue, 22 Dec 2026 10:31:52 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,77 +72,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkCGzSAI4SlrwxMYAA--.10847S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Cry5Cw4UWw1rZr4DKr1UAwb_yoW8tFyDpF
-	Z5CF42gayUtF4xGanrWw17Cas8Z3W8JFyUKayUCwnY9ryxJryqy3yvkF45AFn8t3Wxuryj
-	yF4ktF1Yk3WrZ37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9l14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4j6r
-	4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
-	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Jr0_Gr
-	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
-	rcIFxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4I
-	8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AK
-	xVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
-	AFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8I
-	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r
-	4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUo5l1DUUUU
-X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAQUPBWspPAJGNgACsA
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 1/7] x86/virt/tdx: Move TDH.SYS.CONFIG operations into
+ a wrapper
+To: Xu Yilun <yilun.xu@linux.intel.com>
+Cc: x86@kernel.org, linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe
+ <rick.p.edgecombe@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>,
+ dave.hansen@intel.com, kvm@vger.kernel.org, yilun.xu@intel.com,
+ xiaoyao.li@intel.com, sohil.mehta@intel.com, adrian.hunter@intel.com,
+ kishen.maloor@intel.com, tony.lindgren@linux.intel.com,
+ peter.fang@intel.com, baolu.lu@linux.intel.com, zhenzhong.duan@intel.com,
+ chao.gao@intel.com, artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
+References: <20261222-tdx-module-ext-v7-0-712075981c3c@linux.intel.com>
+ <20261222-tdx-module-ext-v7-1-712075981c3c@linux.intel.com>
+Content-Language: en-US
+From: Binbin Wu <binbin.wu@linux.intel.com>
+In-Reply-To: <20261222-tdx-module-ext-v7-1-712075981c3c@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The SMP REPORT MANUFACTURER INFORMATION response copies eight bytes
-from the SCSI host template name. If the name is shorter than the
-vendor ID field, memcpy() can read past the end of the string, as
-reported by KASAN.
+On 12/22/2026 12:26 AM, Xu Yilun wrote:
+> TDH.SYS.CONFIG is currently not wrapped in a SEAMCALL wrapper because it
+> is not exposed to external callers (such as KVM), and also because the
+> level of TDX ABI details needed to perform the call is low enough to
+> flow well with the calling code.
+> 
+> But as more configurations are being added to this SEAMCALL leaf, more
+> ABI details are leaked into the surrounding caller code, which decreases
+> the readability of the caller logic. The first case is that the Dynamic
+> PAMT (DPAMT) change [1] tweaks the R8 argument based on whether DPAMT is
+> supported by the loaded TDX module.
+> 
+> A follow-up case comes as the TDX architecture has introduced a new
+> variant of TDH.SYS.CONFIG by adding a new leaf version for it. Selecting
+> the version will add another branch, similar to how DPAMT is handled.
+> 
+> Before the version selection makes the caller logic even messier, move
+> the register ABI operations into a wrapper.
 
-Use memcpy_and_pad() with ASCII space (' ') padding so only the
-available bytes of shost->hostt->name are read and any remaining bytes
-in the left-aligned ASCII VENDOR IDENTIFICATION field are space-padded
-per the SAS/SPL specification.
+Nit:
+Since this patch is the cleanup/prep patch without functional change.
+Better to add "No functional change intended." ?
 
-Found while testing with syzkaller in QEMU. Compile-tested on x86-64
-with W=1 (no physical hardware).
+> 
+> Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>
+> Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
+> Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
+> Reviewed-by: Chao Gao <chao.gao@intel.com>
+> Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
+> Link: https://lore.kernel.org/all/20260904215841.303070-10-rick.p.edgecombe@intel.com/ # [1]
 
-Fixes: b98e66fa0b68 ("[SCSI] libsas: add host SMP processing")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
----
-Changes in v3:
-- Space-pad unused bytes in the VENDOR IDENTIFICATION field with ' '
-  using memcpy_and_pad() per the SAS/SPL specification, as pointed out
-  by Martin K. Petersen. Dropped John Garry's Reviewed-by tag due to
-  the change.
-
-Changes in v2:
-- Use memcpy() with min(strlen(...), SAS_EXPANDER_VENDOR_ID_LEN)
-  instead of memcpy_and_pad(..., 0), as suggested by John Garry.
-
-v2: https://lore.kernel.org/linux-scsi/179764674802.5948.15185438668387031531@stu.xidian.edu.cn/
-v1: https://lore.kernel.org/linux-scsi/179758374445.5948.6748716032853142323@stu.xidian.edu.cn/
-
- drivers/scsi/libsas/sas_host_smp.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/scsi/libsas/sas_host_smp.c b/drivers/scsi/libsas/sas_host_smp.c
-index 2ecb85356..e71c5b633 100644
---- a/drivers/scsi/libsas/sas_host_smp.c
-+++ b/drivers/scsi/libsas/sas_host_smp.c
-@@ -267,8 +267,9 @@ void sas_smp_host_handler(struct bsg_job *job, struct Scsi_Host *shost)
- 
- 	case SMP_REPORT_MANUF_INFO:
- 		resp_data[2] = SMP_RESP_FUNC_ACC;
--		memcpy(resp_data + 12, shost->hostt->name,
--		       SAS_EXPANDER_VENDOR_ID_LEN);
-+		memcpy_and_pad(resp_data + 12, SAS_EXPANDER_VENDOR_ID_LEN,
-+			       shost->hostt->name, strlen(shost->hostt->name),
-+			       ' ');
- 		memcpy(resp_data + 20, "libsas virt phy",
- 		       SAS_EXPANDER_PRODUCT_ID_LEN);
- 		reslen = 64;
--- 
-2.34.1
+Reviewed-by: Binbin Wu <binbin.wu@linux.intel.com>
 
