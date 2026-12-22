@@ -1,39 +1,39 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797940874;
-	b=04EIiX5rVMOJjn2o8rtPa21u2gHAMEv3iJE403DLzk7gk7hLqz7gi3b4Q8ShG/cjyI4X
-	 OVjGdT/JtlFUsOXUN4kdKEzXpWJNTsBTQnR0EfxBHRPXZ/dxUmzUyuRdGRRz9M3kb0kDH
-	 wikY98i/xUYp5PFKsyJro67EL0tUAFgmmu4eN9AfT/eiGg4tCnnxyZHFVB+d4FsmXP4kt
-	 QSfsCWRi4mjQuvw51oTtGId8qsxXO9MlW3QZtGMfgRKZa0c0P3gfODSttdcOuRNuFjpzn
-	 f+yTIduT7apSlnxpqD1bSR1CbCXZonTS4c4OgHZYlhHnt69JxCm76H58ND3KbKUZduQ==
+	b=rW8v+cdZQ3LUAENlV6ypzVVkzOUzIlRwKWNCJ2qpmTlC2lE3fR3NVjFJoUHCagq8vxY7
+	 hZXgsHxlwsIGONIn5UMVQkLrWNoocuSoqM3Xd9RxSzILSQelW9/GSMCaL7xa331c4Scmq
+	 XZUOiUvSB+JtwNNAPa8uX+O7wCZ1t5z+TJQikQeARfBCrvr2kWOPHyP5ewGB4DaJw4k4v
+	 hnrK6YR/tI1BjQYV965BSFVTR3Dm4Fz+EqIqjeE534GzCz7k2IK+7x7SLV5z8AyMhw4EH
+	 1cgMUz1kv7F5TyFFeBKbLSR8cWulV/TnGFiy6sB0z68rlRlJZF9R3lhcAm0JnJmIsgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797940874;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
 	 X-Coremail-Antispam;
-	bh=WC3kTnLQhN3c3e0vwOhN6wpPGE+kAKj74E++U7pV9JI=;
-	b=wdrEXyf1n8P1glRdqHqosVMhPimmj26kT/QpoG/Y1Nxcdp0WbuaqHPiTweFXqaEINqt1
-	 NM3X38aezhHwdVbo+geub3Gw08ddplkWnf/LWiSgv+Q07tRjNh/ojOOtFK2Ee4XYcu0ue
-	 RaMJgNSfwxSLYlpgH7yqjqgM1LOuQ00mf1saOk7OsYywwbZTr/Jh5aqDK/Qs5hoArGVF3
-	 JR4jDaVhZTOBZNXV+54tSwvzPo3JDqLLqMUo+nKYdkrcRsCWeCwXodslsZeaS6J8QcJho
-	 yZ9KK2L3Uk05rfYbWlbIZAs0mP2mHHeR5rlfSmb8AzWb8caeLSbI4DkDd+r7Ohs8vJQ==
+	bh=3Iw9Ke5rnDUV70XJ9ml45w6v0Nn0j6ErmCECau8z0Ik=;
+	b=2mcyegRBseqmhk37WwvXhJBNVdCyhDL06riXAm9Gd8x5dXAIjKrH3pthB4aiB1i4dGT8
+	 xs2jG0SXSMvxO5Rn7txepV6M6f3wwlrjPec1Xipdtt3ImxW3N7zDPQ+MDaDiUYyRmFFtC
+	 ySz89AzDu47eFhdzJU4V4qO9chBbOn2CWC/UYlR0cTvSpE1bNahvwyeNrSTcbpYyNBg/8
+	 HGZ6itGvmOUvWbYVbae2kgg9dmvqSaWVIyWlYihiTDOQICCwkbaMibnMYgjXaSk/+lknE
+	 OrQzmnpuoE7mawYNM9OZUputWLwTIAKxudrJt8k7GNH6jceoDc1OLhTtQyf8ezaeeIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=loongson.cn;
 	spf=pass smtp.mailfrom=loongson.cn;
 	arc=none smtp.remote-ip=114.242.206.163
 Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A83DF606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D43B5606A339
 	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:01:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A83DF606A338
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D43B5606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
 Received: from loongson.cn (unknown [10.2.5.213])
-	by gateway (Coremail) with SMTP id _____8CxfdCIZiprxzcrAA--.23990S3;
-	Tue, 22 Dec 2026 20:01:12 +0800 (CST)
+	by gateway (Coremail) with SMTP id _____8Cx+9GHZiprwTcrAA--.11940S3;
+	Tue, 22 Dec 2026 20:01:11 +0800 (CST)
 Received: from localhost.localdomain (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJCxe86DZiprjVFAAA--.59352S5;
-	Tue, 22 Dec 2026 20:01:10 +0800 (CST)
+	by front1 (Coremail) with SMTP id qMiowJCxe86DZiprjVFAAA--.59352S3;
+	Tue, 22 Dec 2026 20:01:09 +0800 (CST)
 From: Bibo Mao <maobibo@loongson.cn>
 To: Joerg Roedel <joro@8bytes.org>,
 	Will Deacon <will@kernel.org>,
@@ -42,9 +42,9 @@ To: Joerg Roedel <joro@8bytes.org>,
 Cc: linux-kernel@vger.kernel.org,
 	iommu@lists.linux.dev,
 	loongarch@lists.linux.dev
-Subject: [PATCH 3/5] iommu/loongarch: Add page table mapping support
-Date: Tue, 22 Dec 2026 20:00:55 +0800
-Message-Id: <20261222120057.2134283-4-maobibo@loongson.cn>
+Subject: [PATCH 1/5] iommu/loongarch: Add IOMMU driver core
+Date: Tue, 22 Dec 2026 20:00:53 +0800
+Message-Id: <20261222120057.2134283-2-maobibo@loongson.cn>
 X-Mailer: git-send-email 2.39.3
 In-Reply-To: <20261222120057.2134283-1-maobibo@loongson.cn>
 References: <20261222120057.2134283-1-maobibo@loongson.cn>
@@ -58,368 +58,496 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJCxe86DZiprjVFAAA--.59352S5
+X-CM-TRANSID:qMiowJCxe86DZiprjVFAAA--.59352S3
 X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
 X-Coremail-Antispam: 1Uk129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7
 	ZEXasCq-sGcSsGvfJ3UbIjqfuFe4nvWSU5nxnvy29KBjDU0xBIdaVrnUUvcSsGvfC2Kfnx
 	nUUI43ZEXa7xR_UUUUUUUUU==
 
-Add the page table walker and the map/unmap/iova_to_phys operations,
-including huge page support and page table teardown.
+Add the basic LoongArch IOMMU driver, including PCI probe and remove,
+IOMMU device registration, firmware lookup for PCI devices, and an
+identity domain for devices that use the default passthrough domain.
 
 Signed-off-by: Bibo Mao <maobibo@loongson.cn>
 ---
- drivers/iommu/loongarch/iommu.c | 308 +++++++++++++++++++++++++++++++-
- 1 file changed, 307 insertions(+), 1 deletion(-)
+ drivers/iommu/loongarch/iommu.c | 290 ++++++++++++++++++++++++++++++++
+ drivers/iommu/loongarch/iommu.h | 170 +++++++++++++++++++
+ 2 files changed, 460 insertions(+)
+ create mode 100644 drivers/iommu/loongarch/iommu.c
+ create mode 100644 drivers/iommu/loongarch/iommu.h
 
 diff --git a/drivers/iommu/loongarch/iommu.c b/drivers/iommu/loongarch/iommu.c
-index d396dc94bd12..3ab7776541ce 100644
---- a/drivers/iommu/loongarch/iommu.c
+new file mode 100644
+index 000000000000..d44cdb550005
+--- /dev/null
 +++ b/drivers/iommu/loongarch/iommu.c
-@@ -261,6 +261,12 @@ static void loongarch_iommu_flush_iotlb_all(struct iommu_domain *domain)
- 	spin_unlock(&ldomain->lock);
- }
- 
-+static void loongarch_iommu_iotlb_sync(struct iommu_domain *domain,
-+				struct iommu_iotlb_gather *gather)
+@@ -0,0 +1,290 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include <linux/printk.h>
++#include <linux/device.h>
++#include <linux/errno.h>
++#include <linux/list.h>
++#include <linux/spinlock.h>
++#include <linux/iommu.h>
++#include <linux/sizes.h>
++#include <linux/delay.h>
++#include <linux/slab.h>
++#include <linux/pci.h>
++#include <linux/acpi.h>
++#include <linux/kernel.h>
++#include <linux/module.h>
++#include <linux/io.h>
++#include <linux/interrupt.h>
++#include <linux/err.h>
++#include <linux/pci_regs.h>
++#include "../iommu-pages.h"
++#include "iommu.h"
++
++/* list of all loongarch IOMMUs in the system */
++static LIST_HEAD(loongarch_iommu_list);
++static DEFINE_SPINLOCK(loongarch_iommu_lock);
++static const struct iommu_ops loongarch_iommu_ops;
++#define iommu_writel(iommu, off, val)		writel(val, iommu->vaddr + off)
++#define iommu_readl(iommu, off)			readl(iommu->vaddr + off)
++#define IOMMU_DELAY_LOOPS			20
++#define LOOP_DELAY_NSEC				40
++
++static int loongarch_iommu_flush_iotlb(struct loongarch_iommu *iommu)
 +{
-+	loongarch_iommu_flush_iotlb_all(domain);
++	u32 retry = 0;
++	u32 val;
++
++	/* Flush all tlb */
++	spin_lock(&iommu->hw_lock);
++	val = iommu_readl(iommu, LA_IOMMU_IOTLB_CTRL1);
++	val &= ~0x1f;
++	val |= IOTLB_CTRL1_CMD_FLUSH_ALL;
++	iommu_writel(iommu, LA_IOMMU_IOTLB_CTRL1, val);
++
++	ndelay(LOOP_DELAY_NSEC);
++	val = iommu_readl(iommu, LA_IOMMU_IOTLB_CTRL1);
++	while (val & IOTLB_CTRL1_BUSY) {
++		if (retry == IOMMU_DELAY_LOOPS) {
++			pr_err("LA-IOMMU: %s iotlb flush busy\n", __func__);
++			spin_unlock(&iommu->hw_lock);
++			return -EIO;
++		}
++
++		retry++;
++		ndelay(LOOP_DELAY_NSEC);
++		val = iommu_readl(iommu, LA_IOMMU_IOTLB_CTRL1);
++	}
++
++	spin_unlock(&iommu->hw_lock);
++	return 0;
 +}
 +
- static void loongarch_domain_attach_dev(struct loongarch_iommu_info *info,
- 					struct loongarch_iommu_dev_info *dev_data)
- {
-@@ -371,6 +377,34 @@ static void loongarch_iommu_remove_domain(struct loongarch_iommu *iommu,
- 	kfree(info);
- }
- 
-+static void loongarch_iommu_free_pagetable(void *pgdir, int level)
++static struct loongarch_iommu *loongarch_iommu_from_fwnode(struct fwnode_handle *fwnode)
 +{
-+	int i;
-+	unsigned long *ptep, *pgtable, pte;
++	struct loongarch_iommu *iommu;
 +
-+	if (level == IOMMU_PGDIR_LEVEL1) {
-+		iommu_free_pages(pgdir);
++	spin_lock(&loongarch_iommu_lock);
++	list_for_each_entry(iommu, &loongarch_iommu_list, list)
++		if (device_match_fwnode(iommu->dev, fwnode)) {
++			spin_unlock(&loongarch_iommu_lock);
++			return iommu;
++		}
++
++	spin_unlock(&loongarch_iommu_lock);
++	return NULL;
++}
++
++static struct iommu_device *loongarch_iommu_probe_device(struct device *dev)
++{
++	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
++	struct loongarch_iommu *iommu;
++	struct loongarch_iommu_dev_info *dev_data;
++	struct pci_dev *pdev;
++	struct pci_bus *bus;
++
++	if (WARN_ON_ONCE(dev_iommu_priv_get(dev)))
++		return ERR_PTR(-EBUSY);
++
++	if (!dev_is_pci(dev))
++		return NULL;
++
++	if (!fwspec)
++		return ERR_PTR(-ENODEV);
++
++	iommu = loongarch_iommu_from_fwnode(fwspec->iommu_fwnode);
++	if (!iommu)
++		return ERR_PTR(-ENODEV);
++
++	dev_data = kzalloc_obj(*dev_data);
++	if (!dev_data)
++		return ERR_PTR(-ENOMEM);
++
++	pdev = to_pci_dev(dev);
++	bus = pdev->bus;
++	dev_data->dev = dev;
++	dev_data->iommu = iommu;
++	dev_data->bdf = PCI_DEVID(bus->number, pdev->devfn);
++	dev_data->index = MAX_ATTACHED_DEV_ID;
++	dev_iommu_priv_set(dev, dev_data);
++	return &iommu->iommu_dev;
++}
++
++static struct iommu_group *loongarch_iommu_device_group(struct device *dev)
++{
++	/* non-pci iommu device not supported */
++	if (!dev_is_pci(dev))
++		return NULL;
++
++	return pci_device_group(dev);
++}
++
++static void loongarch_iommu_release_device(struct device *dev)
++{
++	struct loongarch_iommu_dev_info *dev_data;
++
++	dev_data = dev_iommu_priv_get(dev);
++	if (!dev_data)
 +		return;
-+	}
 +
-+	ptep = pgdir;
-+	for (i = 0; i < IOMMU_PTRS_PER_LEVEL; i++, ptep++) {
-+		pte = READ_ONCE(*ptep);
-+		if (!iommu_pte_present(pte))
-+			continue;
-+
-+		if (iommu_pte_huge(pte)) {
-+			WRITE_ONCE(*ptep, 0);
-+			continue;
-+		}
-+
-+		pgtable = phys_to_virt(*ptep & IOMMU_PAGE_MASK);
-+		loongarch_iommu_free_pagetable(pgtable, level - 1);
-+		WRITE_ONCE(*ptep, 0);
-+	}
-+	iommu_free_pages(pgdir);
++	dev_iommu_priv_set(dev, NULL);
++	kfree(dev_data);
 +}
 +
- static struct iommu_domain *loongarch_iommu_domain_alloc(struct device *dev)
- {
- 	struct loongarch_iommu_domain *domain;
-@@ -442,7 +476,7 @@ static void loongarch_iommu_domain_free(struct iommu_domain *domain)
- 		kfree(info);
- 	}
- 
--	iommu_free_pages(ldomain->pgd);
-+	loongarch_iommu_free_pagetable(ldomain->pgd, IOMMU_LEVEL_MAX);
- 	ldomain->pgd = NULL;
- 	kfree(ldomain);
- }
-@@ -650,6 +684,274 @@ static int loongarch_iommu_attach_dev(struct iommu_domain *domain, struct device
- 	return 0;
- }
- 
-+static unsigned long *loongarch_iommu_get_ptep(void *pgdir, unsigned long vaddr, int level)
++static int loongarch_iommu_def_domain_type(struct device *dev)
 +{
-+	int i;
-+	unsigned long *ptep = NULL, *pgtable, pte;
-+
-+	pgtable = pgdir;
-+	for (i = IOMMU_LEVEL_MAX - 1; i >= level; i--) {
-+		ptep = iommu_pte_offset(pgtable, vaddr, i);
-+		pte = READ_ONCE(*ptep);
-+
-+		/* vaddr is not mapped */
-+		if (!iommu_pte_present(pte))
-+			break;
-+
-+		if (iommu_pte_huge(pte))
-+			break;
-+
-+		if (i == level)
-+			break;
-+
-+		pgtable = phys_to_virt(pte & IOMMU_PAGE_MASK);
-+	}
-+
-+	return ptep;
++	return IOMMU_DOMAIN_IDENTITY;
 +}
 +
-+static int loongarch_iommu_alloc_pgdir(struct loongarch_iommu_domain *domain,
-+				unsigned long *ptep, gfp_t gfp)
++static bool loongarch_iommu_capable(struct device *dev, enum iommu_cap cap)
 +{
-+	void *addr;
-+	unsigned long pte;
++	switch (cap) {
++	case IOMMU_CAP_CACHE_COHERENCY:
++		return true;
++	default:
++		return false;
++	}
++}
 +
-+	addr = iommu_alloc_pages_node_sz(domain->node, gfp, IOMMU_PAGE_SIZE);
-+	if (!addr)
++static int loongarch_iommu_attach_dev_identity(struct iommu_domain *domain,
++					struct device *dev,
++					struct iommu_domain *old)
++{
++	return 0;
++}
++
++static const struct iommu_domain_ops loongarch_identity_ops = {
++	.attach_dev = loongarch_iommu_attach_dev_identity,
++};
++
++static struct iommu_domain loongarch_identity_domain = {
++	.type = IOMMU_DOMAIN_IDENTITY,
++	.ops = &loongarch_identity_ops,
++};
++
++static const struct iommu_ops loongarch_iommu_ops = {
++	.identity_domain = &loongarch_identity_domain,
++	.capable = loongarch_iommu_capable,
++	.probe_device = loongarch_iommu_probe_device,
++	.release_device = loongarch_iommu_release_device,
++	.device_group = loongarch_iommu_device_group,
++	.def_domain_type = loongarch_iommu_def_domain_type,
++	.owner = THIS_MODULE,
++};
++
++static void loongarch_iommu_cleanup(struct loongarch_iommu *iommu)
++{
++	if (!iommu)
++		return;
++
++	kfree(iommu->device_map);
++	iommu->device_map = NULL;
++	kfree(iommu->domain_map);
++	iommu->domain_map = NULL;
++
++	spin_lock(&loongarch_iommu_lock);
++	list_del(&iommu->list);
++	spin_unlock(&loongarch_iommu_lock);
++	iommu->pdev = NULL;
++	iommu->vaddr = NULL;
++	kfree(iommu);
++}
++
++static int loongarch_iommu_probe(struct pci_dev *pdev,
++				const struct pci_device_id *ent)
++{
++	int ret;
++	struct loongarch_iommu *iommu;
++
++	ret = pcim_enable_device(pdev);
++	if (ret)
++		return ret;
++
++	iommu = kzalloc_obj(*iommu);
++	if (iommu == NULL)
 +		return -ENOMEM;
 +
-+	pte = virt_to_phys(addr) & IOMMU_PAGE_MASK;
-+	pte |= IOMMU_PTE_RW;
-+	/* update pdir entry after pte entry */
-+	smp_wmb();
-+	WRITE_ONCE(*ptep, pte);
++	/* Add IOMMU to internal data structures */
++	spin_lock_init(&iommu->domain_lock);
++	spin_lock_init(&iommu->device_lock);
++	spin_lock_init(&iommu->hw_lock);
++	INIT_LIST_HEAD(&iommu->dom_list);
++	spin_lock(&loongarch_iommu_lock);
++	list_add_tail(&iommu->list, &loongarch_iommu_list);
++	spin_unlock(&loongarch_iommu_lock);
++
++	iommu->dev	= &pdev->dev;
++	iommu->devid   = pci_dev_id(pdev);
++	iommu->segment = pci_domain_nr(pdev->bus);
++	iommu->pdev = pdev;
++	iommu->vaddr = pcim_iomap(pdev, 0, 0);
++	if (iommu->vaddr == NULL) {
++		ret = -ENOMEM;
++		pci_err(pdev, "Fail to map bar0\n");
++		goto err;
++	}
++
++	iommu->domain_map = bitmap_zalloc(MAX_DOMAIN_ID, GFP_KERNEL);
++	if (iommu->domain_map == NULL) {
++		ret = -ENOMEM;
++		pci_err(pdev, "Fail to alloc domain bitmap\n");
++		goto err;
++	}
++
++	iommu->device_map = bitmap_zalloc(MAX_ATTACHED_DEV_ID, GFP_KERNEL);
++	if (iommu->device_map == NULL) {
++		ret = -ENOMEM;
++		pci_err(pdev, "Fail to alloc devtable bitmap\n");
++		goto err;
++	}
++
++	ret = iommu_device_sysfs_add(&iommu->iommu_dev, &pdev->dev,
++			NULL, "iovt-%#x-%#x", iommu->segment, iommu->devid);
++	if (ret) {
++		pci_err(pdev, "Fail to add sysfs\n");
++		goto err;
++	}
++
++	loongarch_iommu_flush_iotlb(iommu);
++	ret = iommu_device_register(&iommu->iommu_dev, &loongarch_iommu_ops, &pdev->dev);
++	if (ret) {
++		pci_err(pdev, "Fail to register iommu\n");
++		iommu_device_sysfs_remove(&iommu->iommu_dev);
++		goto err;
++	}
++
++	dev_set_drvdata(&pdev->dev, iommu);
 +	return 0;
++
++err:
++	loongarch_iommu_cleanup(iommu);
++	return ret;
 +}
 +
-+static int loongarch_iommu_split_huge(struct loongarch_iommu_domain *domain,
-+				unsigned long *pdir, gfp_t gfp)
++static void loongarch_iommu_remove(struct pci_dev *pdev)
 +{
-+	unsigned long *ptep, pte;
-+	void *addr;
-+	int i;
++	struct loongarch_iommu *iommu;
 +
-+	addr = iommu_alloc_pages_node_sz(domain->node, gfp, IOMMU_PAGE_SIZE);
-+	if (!addr)
-+		return -ENOMEM;
-+
-+	pte = READ_ONCE(*pdir) & IOMMU_HPAGE_MASK;
-+	pte |= IOMMU_PTE_RW;
-+	ptep = (unsigned long *)addr;
-+	for (i = 0; i < IOMMU_PTRS_PER_LEVEL; i++) {
-+		WRITE_ONCE(*ptep, pte);
-+		ptep++;
-+		pte += IOMMU_PAGE_SIZE;
++	iommu = dev_get_drvdata(&pdev->dev);
++	if (iommu) {
++		iommu_device_unregister(&iommu->iommu_dev);
++		iommu_device_sysfs_remove(&iommu->iommu_dev);
++		loongarch_iommu_cleanup(iommu);
++		dev_set_drvdata(&pdev->dev, NULL);
 +	}
-+
-+	pte = virt_to_phys(addr) & IOMMU_PAGE_MASK;
-+	pte |= IOMMU_PTE_RW;
-+	/* update pdir entry after pte entry */
-+	smp_wmb();
-+	WRITE_ONCE(*pdir, pte);
-+	return 0;
 +}
 +
-+static size_t loongarch_iommu_vmap(struct loongarch_iommu_domain *domain, void *pgdir,
-+				unsigned long start, unsigned long end,
-+				phys_addr_t paddr, int level, gfp_t gfp)
++static const struct pci_device_id loongson_iommu_pci_tbl[] = {
++	{ PCI_DEVICE(0x14, 0x3c0f) },
++	{ PCI_DEVICE(0x14, 0x7a1f) },
++	{ 0, }
++};
++MODULE_DEVICE_TABLE(pci, loongson_iommu_pci_tbl);
++
++static struct pci_driver loongarch_iommu_driver = {
++	.name = "loongarch-iommu",
++	.id_table = loongson_iommu_pci_tbl,
++	.probe	= loongarch_iommu_probe,
++	.remove	= loongarch_iommu_remove,
++};
++
++builtin_pci_driver(loongarch_iommu_driver);
+diff --git a/drivers/iommu/loongarch/iommu.h b/drivers/iommu/loongarch/iommu.h
+new file mode 100644
+index 000000000000..df73d76d64e8
+--- /dev/null
++++ b/drivers/iommu/loongarch/iommu.h
+@@ -0,0 +1,170 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++
++#ifndef LOONGARCH_IOMMU_H
++#define LOONGARCH_IOMMU_H
++
++#include <linux/device.h>
++#include <linux/errno.h>
++#include <linux/list.h>
++#include <linux/spinlock.h>
++#include <linux/iommu.h>
++#include <linux/sizes.h>
++#include <asm/addrspace.h>
++#include <linux/io.h>
++
++/* Bit value definition for I/O PTE fields */
++#define IOMMU_PTE_PRESENT		(1ULL << 0)	/* Present */
++#define IOMMU_PTE_HUGE			(1ULL << 1)	/* HugePage */
++#define IOMMU_PTE_READ			(1ULL << 2)	/* Readable */
++#define IOMMU_PTE_WRITE			(1ULL << 3)	/* Writeable */
++#define IOMMU_PTE_RW			(IOMMU_PTE_PRESENT | IOMMU_PTE_READ | IOMMU_PTE_WRITE)
++#define iommu_pte_present(pte)		(pte & IOMMU_PTE_PRESENT)
++#define iommu_pte_huge(pte)		(pte & IOMMU_PTE_HUGE)
++
++/* IOMMU page table */
++#define IOMMU_IOVA_WIDTH		47
++#define IOMMU_PAGE_SHIFT		PAGE_SHIFT
++#define IOMMU_PAGE_SIZE			(1UL << IOMMU_PAGE_SHIFT)
++#define IOMMU_PAGE_MASK			(~(IOMMU_PAGE_SIZE - 1))
++#define IOMMU_LEVEL_STRIDE		(IOMMU_PAGE_SHIFT - 3)
++#define IOMMU_PTRS_PER_LEVEL		(IOMMU_PAGE_SIZE >> 3)
++#define IOMMU_LEVEL_SHIFT(n)		(((n) * IOMMU_LEVEL_STRIDE) + IOMMU_PAGE_SHIFT)
++#define IOMMU_LEVEL_SIZE(n)		(1UL << IOMMU_LEVEL_SHIFT(n))
++#define IOMMU_LEVEL_MASK(n)		(~(IOMMU_LEVEL_SIZE(n) - 1))
++
++#define IOMMU_PGDIR_LEVEL0		0
++#define IOMMU_PGDIR_LEVEL1		1
++#define IOMMU_PGDIR_LEN			(IOMMU_IOVA_WIDTH - IOMMU_PAGE_SHIFT)
++#define IOMMU_LEVEL_MAX			DIV_ROUND_UP(IOMMU_PGDIR_LEN, IOMMU_LEVEL_STRIDE)
++#define IOMMU_HPAGE_SIZE		IOMMU_LEVEL_SIZE(IOMMU_PGDIR_LEVEL1)
++#define IOMMU_HPAGE_MASK		IOMMU_LEVEL_MASK(IOMMU_PGDIR_LEVEL1)
++
++#define iommu_ptable_end(addr, end, level)					\
++({	unsigned long __boundary = ((addr) + IOMMU_LEVEL_SIZE(level)) &		\
++						 IOMMU_LEVEL_MASK(level);	\
++	(__boundary - 1 < (end) - 1) ? __boundary : (end);			\
++})
++
++/* To find an entry in an iommu page table directory */
++#define iommu_page_index(addr, level)		\
++		(((addr) >> ((level * IOMMU_LEVEL_STRIDE) + IOMMU_PAGE_SHIFT))	\
++			& (IOMMU_PTRS_PER_LEVEL - 1))
++
++/* IOMMU register definition */
++#define LA_IOMMU_IOTLB_CTRL1		0x14
++#define  IOTLB_CTRL1_CMD_SHIFT		0
++#define   IOTLB_CTRL1_CMD_WRITE		0
++#define   IOTLB_CTRL1_CMD_READ		2
++#define   IOTLB_CTRL1_CMD_FLUSH_DOMAIN	4
++#define   IOTLB_CTRL1_CMD_FLUSH_ALL	5
++#define  IOTLB_CTRL1_RW_SHIFT		8
++#define   IOTLB_CTRL1_READ		(1 << IOTLB_CTRL1_RW_SHIFT)
++#define   IOTLB_CTRL1_WRITE		(0 << IOTLB_CTRL1_RW_SHIFT)
++#define  IOTLB_CTRL1_BUSY_SHIFT		16
++#define  IOTLB_CTRL1_BUSY		(1 << IOTLB_CTRL1_BUSY_SHIFT)
++#define  IOTLB_CTRL1_VALID_SHIFT	31
++#define LA_IOMMU_DEV_CTRL0		0x18
++#define  DEV_CTRL0_BDF_SHIFT		0
++#define  DEV_CTRL0_DOMAIN_SHIFT		16
++#define  DEV_CTRL0_VALID_SHIFT		20
++#define  DEV_CTRL0_INDEX_SHIFT		24
++#define LA_IOMMU_DEV_CTRL1		0x1C
++#define  DEV_CTRL1_WRITE		0
++#define  DEV_CTRL1_READ			1
++
++/*
++ * Physical PGD address with one DOMAIN
++ * 00x20 - 0xA0 to support max 16 domain
++ */
++#define LA_IOMMU_PGD0_LO		0x20
++#define LA_IOMMU_PGD0_HI		0x24
++#define LA_IOMMU_PGD_LO(x)		(LA_IOMMU_PGD0_LO + (x) * 8)
++#define LA_IOMMU_PGD_HI(x)		(LA_IOMMU_PGD0_HI + (x) * 8)
++
++/*
++ * Page table walker DIR1/DIR3 with one DOMAIN
++ * 0xA0 - 0xE0 to support max 16 domain
++ */
++#define LA_IOMMU_DIR_CTRL0		0xA0
++#define LA_IOMMU_DIR_CTRL(x)		(LA_IOMMU_DIR_CTRL0 + (x) * 4)
++#define  DIR_CTRL_DIR3_SHIFT_SHIFT	0
++#define  DIR_CTRL_DIR3_WIDTH_SHIFT	6
++#define  DIR_CTRL_DIR2_SHIFT_SHIFT	10
++#define  DIR_CTRL_DIR2_WIDTH_SHIFT	16
++#define  DIR_CTRL_DIR1_SHIFT_SHIFT	20
++#define  DIR_CTRL_DIR1_WIDTH_SHIFT	26
++
++/*
++ * Page table walker DIR0 with one DOMAIN
++ * 0x180 - 0x1C0 to support max 16 domain
++ */
++#define LA_IOMMU_DIR0_CTRL0		0x180
++#define LA_IOMMU_DIR0_CTRL(x)		(LA_IOMMU_DIR0_CTRL0 + (x) * 4)
++#define  DIR0_CTR_DIR0_SHIFT_SHIFT	0
++#define  DIR0_CTR_DIR0_WIDTH_SHIFT	6
++#define LA_IOMMU_IOV_CTRL		0x100
++#define  IOV_CTRL_PFM_CNT_EN_SHIFT	0
++#define  IOV_CTRL_PREF_EN_SHIFT		8
++#define  IOV_CTRL_CLK_GATE_SHIFT	30
++#define  IOV_CTRL_ENABLE_SHIFT		31
++#define  IOV_CTRL_ENABLE		(1UL << IOV_CTRL_ENABLE_SHIFT)
++
++#define MAX_DOMAIN_ID			16
++#define MAX_ATTACHED_DEV_ID		16
++
++struct loongarch_iommu {
++	struct list_head	list;		/* for loongarch_iommu_list */
++	spinlock_t		domain_lock;	/* Lock for domain alloc and list */
++	void			*domain_map;	/* Bitmap of global domains */
++	struct list_head	dom_list;	/* List of all domain privates */
++
++	spinlock_t		device_lock;
++	void			*device_map;	/* Bitmap of attached device */
++
++	spinlock_t		hw_lock;
++	u16			devid;
++	int			segment;	/* PCI segment */
++	void __iomem		*vaddr;		/* base address of register space */
++	struct pci_dev		*pdev;
++	struct iommu_device	iommu_dev;
++	struct device		*dev;
++};
++
++struct loongarch_iommu_info {
++	struct list_head	list;		/* for dom_info->iommu_devlist */
++	struct loongarch_iommu	*iommu;
++	spinlock_t		devlock;	/* priv dev list lock */
++	struct list_head	dev_list;	/* List of all devices in this domain iommu */
++	unsigned int		dev_cnt;	/* devices assigned to this domain iommu */
++	short			id;
++};
++
++struct loongarch_iommu_domain {
++	struct iommu_domain	domain;
++	spinlock_t		lock;		/* Lock for head */
++	struct list_head	head;
++
++	void			*pgd;
++	int			node;
++};
++
++struct loongarch_dom_info {
++	struct list_head	list;		/* for loongarch_iommu->dom_list */
++	struct loongarch_iommu_domain *domain;
++};
++
++struct loongarch_iommu_dev_info {
++	struct list_head	list;		/* for info->dev_list */
++	struct loongarch_iommu	*iommu;
++	struct loongarch_iommu_info *iommu_info;
++	struct iommu_domain	*domain;
++	struct device		*dev;
++	int			index;		/* index in device table */
++	unsigned short		bdf;
++};
++
++static inline unsigned long *iommu_pte_offset(unsigned long *ptep, unsigned long addr, int level)
 +{
-+	unsigned long next, old, step;
-+	unsigned long pte, *ptep, *pgtable;
-+	size_t size;
-+	bool split, mkhuge, mayhuge;
-+	int ret;
-+
-+	old = start;
-+	level -= 1;
-+	ptep = iommu_pte_offset(pgdir, start, level);
-+	if (level == IOMMU_PGDIR_LEVEL0) {
-+		do {
-+			pte =  paddr | IOMMU_PTE_RW;
-+			WRITE_ONCE(*ptep, pte);
-+			ptep++;
-+			start += IOMMU_PAGE_SIZE;
-+			paddr += IOMMU_PAGE_SIZE;
-+		} while (start < end);
-+
-+		return start - old;
-+	}
-+
-+	if ((start ^ paddr) & (IOMMU_HPAGE_SIZE - 1))
-+		mayhuge = false;
-+	else
-+		mayhuge = true;
-+
-+	do {
-+		next = iommu_ptable_end(start, end, level);
-+		step = next - start;
-+		split = mkhuge = false;
-+		pte = READ_ONCE(*ptep);
-+		if (level == IOMMU_PGDIR_LEVEL1) {
-+			if (mayhuge && !(step & (IOMMU_HPAGE_SIZE - 1))) {
-+				if (!iommu_pte_present(pte) || iommu_pte_huge(pte))
-+					mkhuge = true;
-+			} else if (iommu_pte_present(pte) && iommu_pte_huge(pte))
-+				split = true;
-+		}
-+
-+		if (split) {
-+			ret = loongarch_iommu_split_huge(domain, ptep, gfp);
-+			if (ret < 0)
-+				break;
-+
-+			pte = READ_ONCE(*ptep);
-+		}
-+
-+		if (mkhuge) {
-+			pte =  (paddr & IOMMU_HPAGE_MASK) | IOMMU_PTE_RW | IOMMU_PTE_HUGE;
-+			WRITE_ONCE(*ptep, pte);
-+		} else {
-+			if (!iommu_pte_present(pte)) {
-+				ret = loongarch_iommu_alloc_pgdir(domain, ptep, gfp);
-+				if (ret < 0)
-+					break;
-+
-+				pte = READ_ONCE(*ptep);
-+			}
-+
-+			pgtable = phys_to_virt(pte & IOMMU_PAGE_MASK);
-+			size = loongarch_iommu_vmap(domain, pgtable, start,
-+						next, paddr, level, gfp);
-+			if ((start + size) != next) {
-+				start += size;
-+				break;
-+			}
-+		}
-+
-+		ptep++;
-+		paddr += step;
-+		start = next;
-+	} while (start < end);
-+
-+	return start - old;
++	return ptep + iommu_page_index(addr, level);
 +}
-+
-+static size_t loongarch_iommu_vunmap(struct loongarch_iommu_domain *domain, void *pgdir,
-+				unsigned long start, unsigned long end, int level)
-+{
-+	unsigned long next, old;
-+	unsigned long *ptep, *pgtable, pte;
-+	size_t size;
-+	int ret;
-+
-+	old = start;
-+	level -= 1;
-+	ptep = iommu_pte_offset(pgdir, start, level);
-+	if (level == IOMMU_PGDIR_LEVEL0) {
-+		do {
-+			WRITE_ONCE(*ptep, 0);
-+			ptep++;
-+			start += IOMMU_PAGE_SIZE;
-+		} while (start < end);
-+		return start - old;
-+	}
-+
-+	do {
-+		next = iommu_ptable_end(start, end, level);
-+		pte = READ_ONCE(*ptep);
-+		if (!iommu_pte_present(pte))
-+			continue;
-+
-+		if (iommu_pte_huge(pte) && (next - start) < IOMMU_HPAGE_SIZE) {
-+			ret = loongarch_iommu_split_huge(domain, ptep, GFP_KERNEL_ACCOUNT);
-+			if (ret < 0)
-+				break;
-+
-+			/* reload PTE after split huge */
-+			pte = READ_ONCE(*ptep);
-+		}
-+
-+		if (iommu_pte_huge(pte))
-+			WRITE_ONCE(*ptep, 0);
-+		else {
-+			pgtable = phys_to_virt(pte & IOMMU_PAGE_MASK);
-+			size = loongarch_iommu_vunmap(domain, pgtable, start, next, level);
-+			if ((start + size) != next) {
-+				start += size;
-+				break;
-+			}
-+
-+			if (size == IOMMU_LEVEL_SIZE(level)) {
-+				iommu_free_pages(pgtable);
-+				WRITE_ONCE(*ptep, 0);
-+			}
-+		}
-+	} while (ptep++, start = next, start < end);
-+
-+	return start - old;
-+}
-+
-+static int loongarch_iommu_map_pages(struct iommu_domain *domain, unsigned long iova,
-+				phys_addr_t paddr, size_t pgsize,
-+				size_t pgcount, int prot, gfp_t gfp,
-+				size_t *mapped)
-+{
-+	struct loongarch_iommu_domain *ldomain = to_loongarch_iommu_domain(domain);
-+	size_t len = pgsize * pgcount, map_size;
-+
-+	paddr &= IOMMU_PAGE_MASK;
-+	map_size = loongarch_iommu_vmap(ldomain, ldomain->pgd, iova,
-+					iova + len, paddr, IOMMU_LEVEL_MAX,
-+					gfp);
-+	if (map_size != len)
-+		return -EFAULT;
-+
-+	if (mapped)
-+		*mapped = len;
-+
-+	return 0;
-+}
-+
-+static size_t loongarch_iommu_unmap_pages(struct iommu_domain *domain,
-+				unsigned long iova, size_t pgsize,
-+				size_t pgcount,
-+				struct iommu_iotlb_gather *gather)
-+{
-+	struct loongarch_iommu_domain *ldomain = to_loongarch_iommu_domain(domain);
-+	size_t len = pgsize * pgcount, unmap_len;
-+
-+	unmap_len = loongarch_iommu_vunmap(ldomain, ldomain->pgd, iova, iova + len,
-+					IOMMU_LEVEL_MAX);
-+	return unmap_len;
-+}
-+
-+static phys_addr_t loongarch_iommu_iova_to_phys(struct iommu_domain *domain,
-+						dma_addr_t vaddr)
-+{
-+	struct loongarch_iommu_domain *ldomain = to_loongarch_iommu_domain(domain);
-+	phys_addr_t phys;
-+	unsigned long page_size, page_mask;
-+	unsigned long *ptep, pte;
-+
-+	ptep = loongarch_iommu_get_ptep(ldomain->pgd, vaddr, IOMMU_PGDIR_LEVEL0);
-+	pte = READ_ONCE(*ptep);
-+
-+	if (!iommu_pte_present(pte))
-+		return 0;
-+
-+	if (iommu_pte_huge(pte)) {
-+		page_size = IOMMU_HPAGE_SIZE;
-+		page_mask = IOMMU_HPAGE_MASK;
-+	} else {
-+		page_size = IOMMU_PAGE_SIZE;
-+		page_mask = IOMMU_PAGE_MASK;
-+	}
-+
-+	phys = pte & page_mask;
-+	phys |= vaddr & (page_size - 1);
-+	return phys;
-+}
-+
- static int loongarch_iommu_def_domain_type(struct device *dev)
- {
- 	return IOMMU_DOMAIN_IDENTITY;
-@@ -739,7 +1041,11 @@ static const struct iommu_ops loongarch_iommu_ops = {
- 	.owner = THIS_MODULE,
- 	.default_domain_ops = &(const struct iommu_domain_ops) {
- 		.attach_dev	 = loongarch_iommu_attach_dev,
-+		.map_pages	 = loongarch_iommu_map_pages,
-+		.unmap_pages	 = loongarch_iommu_unmap_pages,
-+		.iova_to_phys	 = loongarch_iommu_iova_to_phys,
- 		.flush_iotlb_all = loongarch_iommu_flush_iotlb_all,
-+		.iotlb_sync	 = loongarch_iommu_iotlb_sync,
- 		.free		 = loongarch_iommu_domain_free,
- 	}
- };
++#endif	/* LOONGARCH_IOMMU_H */
 -- 
 2.39.3
 
