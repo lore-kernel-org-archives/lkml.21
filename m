@@ -1,69 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945305;
-	b=UnsKKtbhTtiMr+g4mN4DNVwBiEiZ5iLB8K+DFCRxZPX7vt9hlpEhHNlQ9fLfJPzOjwqJ
-	 DI3Fq9gmiTP1ibrURcnq6ttXkNPrJ5HF1sHQmfJdM/g5+cHBJiE1CbUxJBf866YfyBIyr
-	 +ncUnT4iTuivY2oH9qoGlvq3/zSlUSpi8ydcCKjNwfvC0ZKAAAimJ9JpCFxWnuF6vnutW
-	 XOdA1GlQ6EFlQfxCUD2ocSRQYOn8urwAjGBCQRMBlRRsu9FQAfLBuyzoJw5MbDJYUw+vx
-	 4bsWCXazdvZwjQMBx77giFf5GTdmwg1mplji0osZUONpK2mWsHnxbN86PzSJoSzBGdg==
+	t=1797945402;
+	b=Pdd7QV01pfRmRUwTamAWKLSAyLYgzRY8YV4TboAXthlGG12DFZqWskfNowfa4OWY7vrX
+	 QGzQvv83++AD1C1POgiGQHzzYm2s0irfgbarJS/Slg2LcVm1Icte6YeNfY+dtHEhrJgis
+	 QnkJ1hslzXHZPOcNU8K5sPbG+6G/w4s9IQ4IZDi4GHD/Alc6mYRGzOnqZAhZks2Y43yJ5
+	 jztcxA8dy5PNDU/vWDXbMD8IEXSPxRmy4QQ16feq3L0aIyiAP+qYeHCddA04j1pWuVQQX
+	 osYqIjN8dC9DK2xu76nXu5RSZG1PrMA68CGIiBOHRDS7aOh8y7rOfHjQXUmQJdmVYmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945305;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Ev5LMwP8cESudifsoKomLmYk1ZShH8Tswg+FFCUyjRk=;
-	b=q1BSuX5tbpxRmO8Ywv6y4kRFgt3RjAkPGsKq0l/HexMC7a1v6Wu304ThwI6HuiORzf5u
-	 qA66Fe0Efzwd1jg6caVzThk2hyAbhMQKvPMj3ETNt/FNMfxq7P0qBRwRF1BPOlFws5Jun
-	 T7jFQZgsNKf9AdDQ19wSuEbmUFPp4zueuuwbueMONhNiGasT4zD0Raio1/3tLQ0LI0MMy
-	 PoNEXF+KWeM58arWoQclcLp9KOY1B5H/MCWE0jGI744FxWeUeNLaBqWuJ4fO0VnGFi7ax
-	 5QVL4vw1keL6lIS/JtVIqHlazXoyB02oBna3Gr76rUZFDdXxL28GVxw9eKOsIhhSDsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945402;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/lWOnFg0Ifou0k3tQsjxJSqGZ47svGwjRN36pqLM89A=;
+	b=3k+hFOesrqErOTVhXWg0TA6ctS7forZMW/FYj2RGOrcwOL6d8sj57YjXMMo94zSlha/j
+	 akg8l5hLTz/B0XNOyREakc542FIZPFNutwaqT5+r09wyXQiRFBHdnQeRy41YpudgcXrHn
+	 4Gic941DMXEwwWLZn5ni8X8LeF5oqDZ5GUX/iDtEahQWVrUCzCs3MIIvcGN3AKFJBOLlB
+	 WVEyFBxo9wHo8KXq2Hf4Gf8qnEZzLrnBd85hT2gvE/UKb0QMhkQptakPKwgzvrCv7fmxZ
+	 XWxULanPnN1uNUjyklw/waeHGoAis7XsKHfppfEdcBnGmYsbaj6EYoCh+6ZKEgWurow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Le281H0F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h6eNLo1o;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F6F3606A336;
-	Tue, 22 Dec 2026 13:15:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8710606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:16:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8710606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Le281H0F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2510B1F000D9;
-	Tue, 22 Dec 2026 13:15:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797945304;
-	bh=Ev5LMwP8cESudifsoKomLmYk1ZShH8Tswg+FFCUyjRk=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Le281H0FcxyxYYCXohekge17t8/NK3IgnZDZ3ZMdXZ0fKkdtjDuDuZrUcqAyqz6FA
-	 2KDcqaYlClsWLelNINU5IqmvmX5shpvH6ZTTpqUg2WlvrP8F0WkCbGHfRU3pk5f4YT
-	 RShXVI6zi/68xikoPhOhwPrLvjrMi7V1qRBjioMD+O3+1u0OkFReRD3T+AC1DwxIAa
-	 R8N7ulfw9UHsjnA0KzclVydp/d4cu6OaxZWhnH3C8skplaWYdYKh72MOlrQLZYFdaE
-	 KZ2WocAl7XHwyPSg6SLU6zii4JIoOUGE71V2XqAPIzM5DYiS58A8BKRRhtLv81lcNG
-	 5GkJi6aWaLuQw==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, donald.hunter@gmail.com,
- magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, corbet@lwn.net,
- saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- andrew+netdev@lunn.ch, alexanderduyck@fb.com, daniel@iogearbox.net,
- razor@blackwall.org, hawk@kernel.org, ilias.apalodimas@linaro.org,
- ast@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
- eddyz87@gmail.com, memxor@gmail.com, netdev@vger.kernel.org,
- bpf@vger.kernel.org, stuclar@meta.com, ripatel@wii.dev, horms@kernel.org,
- sdf@fomichev.me, almasrymina@google.com, dtatulea@nvidia.com,
- skhan@linuxfoundation.org, rdunlap@infradead.org, kernel-team@meta.com,
- martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
- jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next v3 09/15] eth: fbnic: Receive into AF_XDP
- memory providers
-In-Reply-To: <179788554971.3133.4930149003914901422@kernel.org>
-References: <20261218133846.1145413-10-bjorn@kernel.org>
- <179788554971.3133.4930149003914901422@kernel.org>
-Date: Tue, 22 Dec 2026 14:15:02 +0100
-Message-ID: <87jyl1land.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h6eNLo1o
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f7470ce351so7975585ad.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:16:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797945401; x=1798550201; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/lWOnFg0Ifou0k3tQsjxJSqGZ47svGwjRN36pqLM89A=;
+        b=h6eNLo1o1hSYzPYHDlAlavfT1ue/tGgz47RJCBn1wBCsrhwJQGjtq86nfnyypMd93L
+         TGotMPmwKtcq4aFrJRmVqzk+DbxzFSXilq8ihb1uWM+xfNKyhdZhP1SpBvnF+aLeD/1b
+         eIkkQwqm3E6iYOPGtshwturL+1jHKZWo8kIpSgL2mJ0H2ngH3A2nN35Io4/Xmg4mNF0w
+         SNOE8+8cJN9G812wWwJBWTVTxSFXfVYY9pqNJPB5SYLMBTJecdJ/11dWvF1Bi5jwv+Q3
+         1CE+Cjb5R9PBHA6+Nhz5KMtJwPGLZq0HjAkwFHDjK77H2k22CnU7hhmPJl3yF6Kr1ob3
+         NyAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797945401; x=1798550201;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/lWOnFg0Ifou0k3tQsjxJSqGZ47svGwjRN36pqLM89A=;
+        b=hTa5WUlfEkE+FLgCVc8S8gPsOfV1TBDzK++Qp1ZNkAc4IRhoFrBjXPPvcJb7LyL12m
+         IembGLoRHvPYuJPTIdr3qjO6JbOoVuxrlGXjRc6mYX9QP/boXd8LajA6ro7A73m4B8Qs
+         bLg5lGmiwf5oWl2Q1IF6n4V4sqvTbVexoIur1dVqrwCaBZuCOGeX4OjbOAra9yUrJQlP
+         9LgOeKvVZs/QGDG6IEfCdB7BJDbaueD7fVJyG5oosPm8mjm4JWXOgZVZeHX+hfT6jxqz
+         lOxTab1Zs2IDrzoX1FmxQ3bmI+6hvR2nCXK4nKmihCMiWAag70tGPK7N95ml5UnJnWhH
+         Yhhg==
+X-Forwarded-Encrypted: i=1; AL+hErFyJRiUTjzLsB9fYl3BJ7iXLBY03V6pso2hDTIyTMZ5IZGzvNDL6S2LSeJF421orFSCT9MjgzJICfS/Szc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGg/AOZGWN1b0auIubfiGt2OKkKuijWvQWWOpVAKc6vjZqewcna
+	B+noGYkCFHZM2SBRYRwmgdQoDzo8LsZSSjP4gyMjdXV00IOjiedRT34=
+X-Gm-Gg: AZFdTZcjx3qqWRNtKhrMYtjl5zEZU73nvC8Xe8ibUG+hv6GH6cb9kvMj/L5LO7sMHsm
+	zfEFr46k6VNhp/y7NnKsMDbpRmovM/szDcaipQaSrXnlEZaT07QzSevjuiWRAML/FV4jfvq6e4l
+	K/LqkVQIxCGXgf6a3Rs3dJUiOlTOODQY8gM8DAfvIzv2MfGMSwpNO6dRl2VNX7zx3eDk65lmYMr
+	lUWGCA0kNZ4ibi2Bms9lTeUoe8owk2aOU6ql6ck6jeM4NAwrCVcPwKY0KjWorgMBb7llybuRK79
+	v5PF5G/I2FzUcJPAdkHjoc6F9M+5aPWCEWR7+6EAPvHmycYX8gl1/ygRE8soL+X66SvEXy4xl48
+	zvb79K9B6a+7PzNXhZpdw298GJVbfKPNGDepszEbhR4+9Ag6MW9exntDFLcpqyp2/U/4moMb+54
+	HLN39ojlZ/HRDa4sRaKa78iJcj++cwUkx2EMWMYVnpxoIWQ04JVfxySRHTM1pp1sA11BCCe1zcI
+	SoW3+OVyz66jG96+AOZQrtoay3tCdzmZtWRWJnQmmFKPsuiEUUZbNS+Nznja9yvkTXDb7jtDU4j
+	RAht+1SJQFlY2m0VQ4qjNTyWi3Uin/6APCkc/oC5y8pY4j/PDqa8az9j4fuLAmadJKS7J/EmjHL
+	tej+6vS4m0JnLrg==
+X-Received: by 2002:a17:902:cf42:b0:2f7:2723:667d with SMTP id d9443c01a7336-2f77237525cmr17093515ad.38.1797945400913;
+        Tue, 22 Dec 2026 05:16:40 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:2dc7:b03b:1671:e534])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51a6e5sm70197225ad.55.2026.12.22.05.16.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 05:16:40 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Liam Girdwood <lgirdwood@gmail.com>,
+	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+	sound-open-firmware@alsa-project.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ASoC: SOF: Intel: hda: Remove devices on SoundWire startup failure
+Date: Tue, 22 Dec 2026 21:16:33 +0800
+Message-ID: <rc-300c-20261202-vc-329-30c4eb035f82@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,100 +107,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-netdev-bot+sashiko@kernel.org writes:
+On ACE2+ platforms, hda_dsp_probe() calls hda_sdw_startup() after
+hda_init_caps() has created the SoundWire link devices, registered the
+HDA codec devices and allocated the multi-link list. When
+hda_sdw_startup() fails, for instance because the BIOS reports more
+SoundWire masters than the hardware has, the error path removes none
+of them, and the SOF core does not call snd_sof_remove() after a failed
+snd_sof_probe(). The devices and the list are leaked, and
+snd_hdac_bus_exit() and snd_hdac_ext_bus_exit() warn about the
+leftover codecs and multi-link entries. The codec devices also keep
+pointing into the bus that is freed when the PCI device is unbound, so
+if root then unbinds a codec, hda_codec_driver_remove() reads freed
+memory.
 
-> [Severity: Medium]
-> This flag commits fbnic to refilling the rings only from NAPI softirq
-> context or with the netdev instance lock held, as documented for
-> PP_FLAG_ALLOW_XSK_NETMEM in include/net/page_pool/types.h. Does the
-> netpoll path keep to that?
->
-> fbnic does not set IFF_DISABLE_NETPOLL, so with netconsole attached,
-> netpoll_send_skb() -> netpoll_poll_dev() -> poll_one_napi() can call
-> fbnic_poll(napi, 0) with interrupts disabled from process or hardirq
-> context, and without netdev->lock.
->
-> fbnic_clean_twq() already skips its page pool work for a zero budget,
-> but fbnic_poll() still calls fbnic_clean_rcq() with budget 0. That
-> skips the completion loop, but then still refills both rings:
->
-> 	fbnic_fill_bdq(&qt->sub0);
-> 	...
-> 	fbnic_fill_bdq(&qt->sub1);
->
-> When a BDQ has free slots and the pool cache is empty, which is normal
-> once the AF_XDP FILL ring has run dry, fbnic_fill_bdq() ends up in
-> page_pool_dev_alloc_netmems() -> xsk_mp_alloc_netmems(). There napi is
-> in_softirq() && !in_hardirq(), which is false here, and netdev->lock is
-> not held, so the lockdep_assert_once() in xsk_mp_alloc_netmems() fires.
-> That function also skips its rx_need_wakeup update on this path, so
-> the flag userspace sees can be left stale.
->
-> netpoll_poll_lock() still serializes this against the regular NAPI
-> poll, so this looks like a lockdep splat and wrong wakeup accounting
-> rather than corruption. Would it be enough to skip
-> fbnic_clean_rcq(), or at least the BDQ refills, when fbnic_poll() runs
-> with a zero budget?
+Remove the codec and SoundWire devices before the rest of the unwind,
+in the same order as hda_dsp_remove(), and free the multi-link list
+after the IRQ has been released, as hda_dsp_remove() does.
+hda_bus_ml_free() does nothing when the list is empty; it now also
+frees the list when hda_init_caps() fails.
 
-Ya, and this is an existing issue with zcrx, so I'll send that fix to
-net on its own.
+Fixes: 67bde2e8c0e4 ("ASoC: SOF: Intel: start SoundWire links earlier for LNL+ devices")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_SND_SOC_SOF_LUNARLAKE=m, CONFIG_SND_SOC_SOF_HDA_LINK=y, CONFIG_SND_SOC_SOF_HDA_AUDIO_CODEC=y, CONFIG_SND_SOC_SOF_INTEL_SOUNDWIRE=m (object only, no new warnings).
+Not runtime-tested.
+Trigger: an ACE2+ (Lunar Lake or later) BIOS whose DSDT reports more SoundWire masters than the hardware has, with only links that exist in hardware enabled (if an extra link is enabled, probe already fails in hda_init_caps() and only the multi-link list leaks); the BIOS controls this, and only root can then unbind the PCI device and a codec to reach the freed bus.
+Found by our LLM-integrated static analysis tool under development.
 
-> [Severity: High]
-> With PP_FLAG_ALLOW_XSK_NETMEM set, an AF_XDP provider can now back an
-> fbnic queue. Can that provider end up on a queue index above
-> dev->real_num_rx_queues?
->
-> While the device is down, fbnic can leave real_num_rx_queues larger
-> than fbn->num_rx_queues. fbnic_netdev_alloc() allocates the netdev
-> with FBNIC_MAX_RXQS queues and calls fbnic_reset_queues() with
-> default_queues, but never calls netif_set_real_num_queues().
-> fbnic_set_channels() on a down device also only updates
-> fbn->num_rx_queues.
->
-> xsk_mp_bind() and netif_mp_open_rxq() check queue_id only against
-> dev->real_num_rx_queues. So with a native program attached and the
-> device down, a provider can be bound to a queue_id with
-> fbn->num_rx_queues <=3D queue_id < real_num_rx_queues. The temporary pool
-> built by fbnic_queue_mem_alloc() through fbnic_alloc_qt_page_pools()
-> accepts it, and dev->_rx[queue_id].mp_params is installed. The next
-> fbnic_open() -> __fbnic_open() -> fbnic_set_netif_queues() then shrinks
-> real_num_rx_queues to fbn->num_rx_queues without looking at that queue.
->
-> When the socket is closed, xsk_mp_unbind() calls netif_mp_close_rxq(),
-> which returns -EINVAL from this check and leaves mp_params in place:
->
-> 	if (WARN_ON_ONCE(rxq_idx >=3D dev->real_num_rx_queues))
-> 		return -EINVAL;
->
-> xsk_mp_unbind() still goes on to xsk_mp_detach() -> xsk_mp_put(), which
-> frees the struct xsk_mp. If the channel count is later grown past
-> queue_id, page_pool_create() from fbnic_alloc_qt_page_pools() reaches
-> page_pool_init(), which takes the stale mp_priv from
-> __netif_get_rx_queue() without a real_num_rx_queues check, and
-> xsk_mp_init() reads and refcounts the freed object.
->
-> Even before the close, the hidden provider defeats the new checks.
-> dev_has_xsk_mp() scans only below real_num_rx_queues, so
-> dev_xdp_attach() lets the native program be detached, and the BDQ
-> growth check in fbnic_set_ringparam() does not fire. In
-> fbnic_set_channels() and __fbnic_open(), fbnic_alloc_resources() also
-> runs before fbnic_set_netif_queues() raises real_num_rx_queues, so
-> netif_rxq_has_xsk_mp() returns false here for such a queue and
-> pool_size is not the fbnic_bdq_pages() value, while page_pool_init()
-> still attaches the provider.
->
-> Part of this sits in the core, but this patch is what makes it
-> reachable on fbnic. Should fbnic keep real_num_rx_queues in sync with
-> fbn->num_rx_queues while down, or refuse to drop below a queue with a
-> bound provider?
+ sound/soc/sof/intel/hda.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-The former. This is not new with the series, io_uring zcrx hits it too.
-I have a fbnic fix for it [1] that needs a respin.
+diff --git a/sound/soc/sof/intel/hda.c b/sound/soc/sof/intel/hda.c
+index 9fc95806697e..8f00bd0fce43 100644
+--- a/sound/soc/sof/intel/hda.c
++++ b/sound/soc/sof/intel/hda.c
+@@ -923,7 +923,7 @@ int hda_dsp_probe(struct snd_sof_dev *sdev)
+ 		ret = hda_sdw_startup(sdev);
+ 		if (ret < 0) {
+ 			dev_err(sdev->dev, "could not startup SoundWire links\n");
+-			goto disable_pp_cap;
++			goto remove_devices;
+ 		}
+ 	}
+ 
+@@ -933,7 +933,9 @@ int hda_dsp_probe(struct snd_sof_dev *sdev)
+ 
+ 	return 0;
+ 
+-disable_pp_cap:
++remove_devices:
++	hda_codec_device_remove(sdev);
++	hda_sdw_exit(sdev);
+ 	if (!sdev->dspless_mode_selected) {
+ 		hda_dsp_ctrl_ppcap_int_enable(sdev, false);
+ 		hda_dsp_ctrl_ppcap_enable(sdev, false);
+@@ -946,6 +948,7 @@ int hda_dsp_probe(struct snd_sof_dev *sdev)
+ 		pci_free_irq_vectors(pci);
+ free_streams:
+ 	hda_dsp_stream_free(sdev);
++	hda_bus_ml_free(sof_to_bus(sdev));
+ /* dsp_unmap: not currently used */
+ 	if (!sdev->dspless_mode_selected)
+ 		iounmap(sdev->bar[HDA_DSP_BAR]);
 
-
-Bj=C3=B6rn
-
-[1] https://lore.kernel.org/netdev/20261002125617.409447-1-bjorn@kernel.org/
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
