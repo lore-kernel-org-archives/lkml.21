@@ -1,122 +1,123 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797950617;
-	b=IyoUgPFPPAwIxEAIJDQ69hgnmi7meNSiNAAobl+YgesK3CjfAkDvynpOGzZirn++zNd/
-	 Vx0YfAf3X1SzpTO2wwSD4aF2Sp5/mOiQBVX1HjN87EEfF+P7u9r2nDOUNS12086LN2bAM
-	 VNe++Dn46BrXyEjjRHawsEggxYnC/sSTCA/oc5DBPFW1LYshE+ylF2mgQ8aF6OIFBcOk3
-	 y9EoxzQs7pCdC6/9CXbEiSx4NWbGXjEVDjo8Ay0LjWYxfK19kz47zhgYy55pLB+V90eYJ
-	 nP0RE7Kz6nbiOGekVALZ5pYp7VNRRoPqQe/WkCi2zStERMcJfpl3GZJNTQ03yk8CHXw==
+	t=1797950622;
+	b=wrbVk+e/RB3MPNDPBGRRRsKgTZgYd5KkbEEkS9kxFDtPXpAj/cQBV7nJ9/l22nUx/+6n
+	 JxmvYM2AeNkiN0IYV0afFivQpkb1BcZKTlxqPvSnnrzEVbsnzPGq3/S1cq1kT12wzEDnq
+	 YYEmlJmW22anXq2MxYfuayffTWQJ164VplZQzifIx9BrpJEIu3+OnkDPrnmRBhxYCM8+F
+	 3PD4faeYj7bynz8s7xXT/dCqKB+Zx/4SA9R5wHlXeNOhYLCh29axJ+iTREYZEkkP7HMIN
+	 KZPA00y2VMvsO3wpm231zpzR0JGIThJMgm7VvMmv2dX1R6oy1VhhZT4U3cHY7LpoRhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797950617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797950622;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
 	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=iu0Ci+Oyf5R0/f01JJ1vVTytbNvyVwv61OLPJbXYeBs=;
-	b=qFl0XkX8+e+hg0wMaBX6xxpDQwbSg5ytBpDikSsy7S9hVnxL9fusUWHafxBi9RfHW/7C
-	 oZQ/0myhaDAZhwAgeyk6Y0rdL1vVzJt3Pb0asXR+QDzPnime0M2NZ7KP+UgW/zUcyh7Bx
-	 kfBXV8AZ2eB3sSFHwaj9n/hc3uBYVXPQ/TxfyTKJBAnM1gC0tIDEmkIFjbWipqQWbN+1v
-	 UJ0074erBuDU1bwSeTsDzjVIHYzo0ACuuVXBeLHzxST2wBoJYBUI2qjWRJAvjabI3dhxU
-	 5uV5AhqLXnmb544ViC5GIv0Zc5EqRH3fyg8ihZQjpfWmwLoaq9wl5LFbpqxzWcmIgTQ==
+	bh=5z7kyDWVKHrmtGgsAbeXtJ92R4POZYa+Gfeih9Cg0eg=;
+	b=P/E1XvUOldlJ+0byoz9trbrKr3beQnm19pTYUnOvbMEW/Qgezo5MUXo8imwRrON4mMBZ
+	 p2yZKssgRmXesp+r3z6gBAXEwCpPv+lrZ0PbS+v2hZcE/Wu59cibBAqVh7Ooqh/wP+7Cd
+	 eWhBTwDuI1UNkUVSLdJfNaGxz6jHv0AkzUTy0tDMWH4hrB38Ix742NyH4fusFm2UyvfnT
+	 DOngA5sIvttWdr0rJjbjaV6YSky0mIwNQHkG6vyFglX8c1S75Sw9yah6Qlpd09ZzZHv4I
+	 SFunqQeOzhmbJw28rqGjwF2nt7pbKP/OZmtWLdBn28VrLqL4kAktDvryJvv9kpUIw5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mainlining.org;
 	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=vzqATlvb;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=duWpy+N0;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=Wp5cC5hg;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=G9BZ4BqR;
 	arc=none smtp.remote-ip=5.75.144.95
 Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF9060A2639;
-	Tue, 22 Dec 2026 14:43:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CF9060A2639
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8858606A6B3;
+	Tue, 22 Dec 2026 14:43:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8858606A6B3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=vzqATlvb;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=duWpy+N0
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=Wp5cC5hg;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=G9BZ4BqR
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1797950602; bh=iu0Ci+Oyf5R0/f01JJ1vVTy
-	tbNvyVwv61OLPJbXYeBs=; b=vzqATlvbd/JOnK7EeWTVwel/Gahaxr2jFkWBL2nfg/QXk1x9Gh
-	OXI2zjQ8aYYcKwI9jrkk80gdYb+fauGkgMBw==;
+	h=To:Message-Id:Subject:Date:From; t=1797950603; bh=5z7kyDWVKHrmtGgsAbeXtJ9
+	2R4POZYa+Gfeih9Cg0eg=; b=Wp5cC5hgvPxxt1nU8wDVhiQQslhkqAA11d4QBgkDvdJnz646a5
+	uYYLvcBizAHyatQ5kZ9e/7HK1b36QSRqzwCw==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1797950602; bh=iu0Ci+Oyf5R0/f01JJ1vVTy
-	tbNvyVwv61OLPJbXYeBs=; b=duWpy+N0MY80wMnPuUIhbOaiUPocTAodadFGlVHUMaYqnk53hU
-	aBbg+7Wh3ea8gP5CLJG2P+SPu0WoLDSsAdVVgMSO8ItUFs3qmRIbKXyP0koyhiZegGSrpO0Lq7q
-	BzoCVTph4X0hpF+1pWI/YiGVjHYvmB7mct3lwM0h+qbwvwEWra5k8GAOGEj5bCl01fLh7CEH5nD
-	IgPFsXCBKEYeJPvcNKyhURLkinH93EzSiun0KY6qFrAgP83Wa48W2940x/eAPnjhQ3wvEtPVu5c
-	nwtqUacVsrNpPJ85ettB4S9cFlvkoJneEQb5DcgD1x1aX/cO/V1LUsdb0oNpC3et7Bg==;
-Message-Instance: m=1; h=sha256:ZhAco67/j7eZzzuVxlmGyBOJgT6yvbD7Jy3+Hbgf
-	XkI=:zHZZSqZZacdrBADqzgjjHx6m+UfOxjK8I91TAR1lp6Y=;
-DKIM2-Signature: i=1; m=1; t=1797950602; d=mainlining.org; mf=PHNldG90YXVA
-	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHNpcmVlc2hrb2RhbGkx
-	QGdtYWlsLmNvbT4=,PHJvc3RlZHRAZ29vZG1pcy5vcmc+,PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,
-	PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNscmt3bGxt
-	c0BrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PGVkdW1hemV0QGtlcm5lbC5v
-	cmc+,PGVsZGVyQGtlcm5lbC5vcmc+,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lv
-	QGtlcm5lbC5vcmc+,PGtyemsrZHRAa2VybmVsLm9yZz4=,PGt1YmFAa2VybmVsLm9yZz4=,PHJv
-	YmhAa2VybmVsLm9yZz4=,PHZrb3VsQGtlcm5lbC5vcmc+,PGJpZ2Vhc3lAbGludXRyb25peC5k
-	ZT4=,PGxpbnV4LXJ0LWRldmVsQGxpc3RzLmxpbnV4LmRldj4=,PGFuZHJldytuZXRkZXZAbHVu
-	bi5jaD4=,PHNldG90YXVAbWFpbmxpbmluZy5vcmc+,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRl
-	dmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,
-	PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtl
-	cm5lbC5vcmc+,PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:
-	ed25519-sha256:sxpSCR/MpFqSfVFYSdVISTMMd4rLR1OoHcsyrgejZzaCJqqKQBihrQYzCPAd
-	QqK8TZAmUaz9nd+0Pk8I9f0EAg==|v2-mldsa44-20261206:mldsa44:3rG3IhphuTS1L3s7
-	pHv4L9BZ+0igjehcTPgm0AFQYCJeL+WKTUAvYyQkDYOSLMKJVe6WVvEUKT2matm8HXZDHS9W
-	I36fgrJqArtndVvA8fMEDhjKxM17j/TrSS4nMFh+EQo1mrSzUdeQWZtE7/S6a2ztd7LMa2BF
-	WTwc6PpVGRwsyYVwQtsRIpUhXcrySF9uxsjlNtupvCw3xpFI6s4AnNBjgSaMY4tHT0r/x4Z6
-	cYTlIACzik05gPvzrwa16upFPMHiKzukDv4+3FYT5Xsx5Ovly09L5RHO+lVfYKK0RY50Pxj9
-	cIAwNnjtJ+mRjYFOxdqkM6XKxIXYT0nULuWjFpqcQGR33pS4p+a5PjCqmDCNwdHzXaou3gLe
-	H4O2Lt3sMYywDfZ5UiaFBLEk05QElLaHf1vR0ZHa+kfhXTfHXk3wgiNTtUQl2e9boTMfNtS2
-	F/m2XPgO9/EvvMi0xIwMaR7IJFrDWW9cXiijUs4H+H/8LGnaJ0TIriRGIAzvhXTPRWWip5jS
-	yukctAmhs2AnIPA6Au2JAJocJcU4tm03lPPP53xCQilruUgr9dFbINbFtwRl+WYFjX7oO+4E
-	0uSz0hTQh3Ky5YC4oWjjDCnV8UKFkkIEgCvucRNeMlTXTl9306vifXrkWRNpHMxovPmeHcKG
-	fBged8KweM1j4G+xBrCXz75QHZ09JTMF3WgMkrDmWLOc0Tl1JnlSM4A9oZORafthkKlAMl5n
-	vXjWXGP6VChgfO9PD9e/gqVKsXl0oqYisCTH4VZzhKO6Vh5db4+ThDry4XSCqihUrJ0mCXUp
-	PacYbJjGaBcPBAFJyyiy/JgH47tkIUIf/K88P3Xq/JB2SHQbQWfF+CRENvH5EVH56XA03ric
-	TM0x+8JEIZ3FL7/i9fMbGSFVbqulZkhp4AgxIjc9Dnv4T9v6iO9sB2HY1TGV6Fnj8BDcIVbO
-	6yDaGwqvAbjs+goOYP+aZaj9bjgwkzMlR/UBg28T4Q+hDk4/OcOO51py0fRquAiYnStvP+mO
-	Sy4pdlqPOpylj5hxevqYvkPd1E6CXxfdL01jEHVb9NILc6isBiHwg3jEPYvwRw93ny/tCChE
-	Qni4b1Udd0k3NDonnqGlO2K9bMl4hM4XgA64+kHo77H+kF8LDmC3hfBoH1sltUNBZeMze3qh
-	kIXjLdhEuziEsskYTncQsrULmsObnkY1SE53kAQMmt+jGaOJEuqVXE9GAnpI/QePDGEa5Cgb
-	76soAwlesKpIJQuInkf63uXYewA6ds9LFGjoB8QUHVyEGrGnyDXK1s4EhpPMj+wHmALs71eC
-	V7BfPp99M3VdoRIFgcJktKdpDAqJSKgNvi36dScZQOmFHlwms7H4d5zSVon5dWgqpkq5TuiF
-	s/RVryVHU21h+CITmkym1ur0JjVgQED9o+ORTPTJtGqfzrELiNbMJvcDF3thM32dYbcdGlSo
-	P1W7Ul10qd1qqKBuqizBNTrmlMzFPS7j6J5FYJpYv+O6ttl0LWdUe+kLUTCDWW3aq/3WtFf4
-	iYzQDfKqw5lIeujDN/CytDNMjCurRosWzYOtnu2vafbkXHhOLU26UG9Qgo+P3Jx7jQpGc2PV
-	+QLQkcIVMeEgTAWPAW2CPXWrM+T6Xx3uBnbYjbw3msMzX1kFXssipMBJBjLOubSIhU5sYfGw
-	O8dTRk1nSKBFUZtjTEJffoHfr4k9xi2joni1W0S3JHXxtkg3DrCou1UYl07TXjJWULLaq2Vm
-	MawUOUxHLX05I76/+95QfqbTc2ji6lccZ80kM8/prLUhLMTM8LTwXTEyN0puPZUTXHSuXnpb
-	JHEfFIK6PyPImLBEKBmG5i5Avw3qkc6kWNUNQLZ0UonmmlNkBZR643KHVLwrNoe43m78Lx5A
-	qHo1Z8ZHRYMTLstg8V6mXs5tR8pYmdj0dsXc28i336CO5oBy53dgZk4JYhYpq+A3rG03JWXv
-	vS8k7+pcoDWPFRDDsbpcZXXQfPno045zn9dABk4YvSxKqhiVTVVQvVyhdyJuDh/dYMKgvKE9
-	7UqPXxagIznEN+ZINay/iHdji8aXDPc/ugYt4KtuPrdnI12yCoPXeoJASj0DFvV4uOa30T0W
-	Pq8sbUfmn2WbtQK8SQchA7DjHGMjinYPRKnoHQwXOE0LFZKhoeTXUeH6bjcrCGZPYdc3Vt34
-	TzVUo/uiwN1rIrmuKb+lAJ0lO7KdYtyv7oRq7zz/7BwRZqR1tbs1aCrn0cJKAA7/XSIAnow3
-	dzAXzePB0C41d18waVXoLN/0VHVm/EE1ZcCkbMiiw0zZJ74mdim7/2qK/+/MKuecJ2TRR+t7
-	pFwFWdHtht9oF/hwQKo1D7j9r9wceN7ZX1F75NfY7nlMdYDwONg0ROr/NVRdT613Kx4mcrks
-	ol+eXd38g+S5oU5KqqOjBNo1YO84r3aVh/ebhnCuCkmSryOLxNnXFGeTdoEzIPTSzPFxAHyf
-	ZB5Uep3tPVnB6tjxV56iI2RKBjOIBjbkudPTu153hfniSjSzgUlid2fGFnzV6LrKX2x9Lb0E
-	GDAiJeJgWfey/V7CaLvviIAGMlxh9xta9h7bHIkm3KXEx90t1LybWq3mSD5bk8kNTkMqQODe
-	DzG+LNq31bbT2i6CM4kFqmPW26/RCq6UOc+1wbIOM5tJ9EYP1m3v62DupLg7Sh5kA7olk+qd
-	nzDeQBJ28QeX9MI+8SgNe0912LiV9b7nXb+OfRpus2jeelNQ2VhMcrVwnHi5uQOHHUSirGm5
-	JttlbXnF9HvjZ7Z1WXUJOHV8OFxkRG5RgI0U7DLbL3mlKaml2E+aFe5aw0RwSlthakk+qy9g
-	opdAaho40kD8gl/OaNvDKxLs4IQRG7eV+1W5TD45M1rYjZZOUkJffxLVsnxUnrwWPfHnjMij
-	F+m3FtrvlNoBcdqddj5TRTeAv7qmOML80MW1xSPBJR8ltQO11hornV30opoZyiL+Vr14yMkC
-	FpkN7RT08izrE0/zP7NCI/L+ZeHK6vVdZbmByV9HnSPCqPRUrM1affKDjm8eVIvP/BplSEJl
-	rrrAYIkNzARvoTja4zfRiNDuQbcemVSTlfN32UTd9sF8Fl97SMuMl083+OKfq5BcLvQdmpYo
-	+lQOJD5NXXqDutDe4u0HDA8WJ3Bxf5aftbvD0NLX2v4FDyhdY3V5laeou9ni9/wAFjk+P0BR
-	VG2Jm6O0ydzh5u3wAAAAAAAAAAAAAAAAAAAAAAweLUA=|v2-rsa-20261206:rsa-sha256:
-	Z8T1RJIgU0R15ZnAVxAvo0eHfPiipZlbt4qJyt9WV6DAK8ApHspj5tk0fnEhUi8/d1SV5Kf8
-	P/Rp7LgMvBf+cCwoeSbBl8wWs81grUo+M9B/ci8iBjlNUtzkQ803CDg3pxFv2foq2ipnVLkZ
-	G0mPRqix7714qP7KtpFPI95U18O2OQjhylukvnwfdoAXyIumXWJZsv3OjLYbZB6GaAdd/E1x
-	iqpksBpfKR32FzsclPLQTWvxc35//oLsJzMBre9s7lQ3ugbjq9W3dAgugjW0DebN0Mfh78eY
-	DvRzPZkKnY2ckOog0FZtkDixOVaET067wDDt+cNY7DwYDu1OJMHfrg==;
+	h=To:Message-Id:Subject:Date:From; t=1797950603; bh=5z7kyDWVKHrmtGgsAbeXtJ9
+	2R4POZYa+Gfeih9Cg0eg=; b=G9BZ4BqRjkCVS0ZK26JjofOnHF0ZXgGEnYUsn9UvsBitm4R/I3
+	DJst++X1ekG30cemvEpucDsoWQF4q6CO3AddPfL1i1kVCIIEmOT2SXlgi/TFK4fkO3OkihLs8IC
+	EBF23xZKICdw57/GlasWaPYXVacNgvMSo9+ljs8/FgZqSZLyBxS6XZ+SN7gf/APSGDe4IM0DmmY
+	bCuX5+hYdgUN2QPygX5rP4t/FIjZWrJaJhoOawMqLCL/3xiMOl509u30z7egCqKY63Cc8et0s7X
+	cxdm9MPAuPqDuw5H5jIU+AMI91QEQBHUTIDZKfdiit3Jdd0L2+OQzIqnjYNaUdxzlNA==;
+Message-Instance: m=1; h=sha256:mHfpKzG5OlqbZvB0i/WkFPpEWLaDD+FEE3x9ChoE
+	UAs=:rmcympGK7JnwuvbVBdMxHbi7o+2ATGcKJnEfUUxHYcE=;
+DKIM2-Signature: i=1; m=1; t=1797950603; d=mainlining.org; mf=PHNldG90YXVA
+	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHJvc3RlZHRAZ29vZG1p
+	cy5vcmc+,PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVy
+	c3NvbkBrZXJuZWwub3JnPg==,PGNscmt3bGxtc0BrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtl
+	cm5lbC5vcmc+,PGVkdW1hemV0QGtlcm5lbC5vcmc+,PGVsZGVyQGtlcm5lbC5vcmc+,PEZyYW5r
+	LkxpQGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtlcm5lbC5vcmc+,PGtyemsrZHRAa2VybmVs
+	Lm9yZz4=,PGt1YmFAa2VybmVsLm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PHZrb3VsQGtlcm5l
+	bC5vcmc+,PGJpZ2Vhc3lAbGludXRyb25peC5kZT4=,PGxpbnV4LXJ0LWRldmVsQGxpc3RzLmxp
+	bnV4LmRldj4=,PGFuZHJldytuZXRkZXZAbHVubi5jaD4=,PHNldG90YXVAbWFpbmxpbmluZy5v
+	cmc+,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,
+	PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwu
+	b3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5ldGRldkB2Z2VyLmtlcm5l
+	bC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:s1UeFEyBpFkqhBYseQ9x9vMTrcaN
+	bssO5L0feXrrhowHGKeLb/co0BnwgMQc8/pIGc8EEGYjklBLBiplu/asBw==|
+	v2-mldsa44-20261206:mldsa44:NZfKiCH7QkLn5K3SY4iuyHy5idpfwpa/KyasPGyA65U0
+	DCBE1FEmthXYTfDtEi02kB1giSSAxlMGLFPk/X5qD8h+EA6+Dfh8FS3b1qPsph7FLMUC/E5J
+	KVedtOcbXpVDWKXcPA5W3POZTciK4UvquLZ+aBjR8ahcsk3MYoJTZ8cGIy5D17cuaxkLsmkO
+	3zbKaHWBIyqjyVCqtY1l8l2iJDO28OTA8qmoktxxELbsEtR0iNkQlHvoBV3/eWJRzOV/awb8
+	t8voEg6PO/+oqPWgGPIJ6JRBF7Xv9WMtceG3xUeo3SlcgdkYeoL2nVTKes65vzf9+VaHxG4J
+	lo6no7R3GGa/MNa+15pdrA9MQJMlK3AIP9A/tfl743eyklG6wM4iKw+GUt3vVYSKl2PX70lP
+	9STkhMSTRo61khIYOIaP68YTILcukkqEGGqkvttwpFcnJr+wtDjwDHkwAZct3K7l9AwpwPM9
+	sXNjTs/O1P80okA/tI0BaIOQyWHey485ryPcGcKe//a5A7Hy9FlHNNaF7g2a8kObi+ksF/md
+	1xriT6O5A/gAAD4zuSkezbM0V/QucUxc3PettW1TgiLSaX5udoqq7ObQSg9BrQsRBGwoW1Oz
+	N6JgBBHddqcZ57awZ0CLf9z9h8bfj4DheStu56oSqCb/v6CEeCAfaPrHeyed+DQhEBgu84Ch
+	MGFwBSR+92BHeS92QUHPN6+vQA1qrDvgQxBlxl3Jq+5hDzDDW69zohayU4GVdFVZ//t5vioE
+	OnQaxu8cU/uGNKza+CJtxYFXn3grPhnnCceWD3mQy9w2l9BydS3xCoZ9Ud5z7w76OHFNQnUb
+	hPKIHuUItmaNdiU2lcd1v6yYmaoZGjbjMiGLd/YWBQ3BZERDs3LOz+KRSEfg8LAyw32MWt4r
+	cUadWU+eUQaCSOya5oFd6oYIWpgG9wG9DfKCbHE/os9Lc044pgQp/arRlHfNJujqzfL+3wKR
+	fP6ZCiuanjR3YHmzzJYaoqH9ETzKSR0Jb12D2IVmj9IDINfd+4Mg0KokFcp+/rPvg2mCq235
+	aGhz6VoG4lk1ysUG/4PrkgVn1hx4NeGkAn1Mt9lWEU/khRg/ASkPRpYHIRFy7uWOXYfd3nIo
+	sQHGIuebQ3aRVFcAjxqK0lI0eOv6/Wjqz2sToQzL759pAT2o78JVkO/tKWeAQP/FcNaNuXEF
+	9z1CdmyVQTpecHevyJzFaH5fs28c0nfhMUI7u9u+4gQO3OhfKWN5H1Zl+gqcOEv3KhZl4gdo
+	y9oc9xVqM4Vq4skaUJKNmVG1nAHzGCKgd8veyBqUxjodyXHFaCjX+9kDZSyJ1R7JBs6uER5e
+	tdaoTwyf6QgHfAyo+rHl3GMMjckTvNL4cfXrsBfEqpFne3A06jwZayFlTo82bOaIsTv929x3
+	0AD/htvBzGUBEcIJMdBq6jHTVRIVrY91+dDPpqf4sO2Vn+7+TQ7rEGhRkT+yM0oc9knIDuiK
+	1liLddA65PM0jVazDiJuy/3jdIf3t5++3GsS3n8CTYMJIIT7edmp+macyExhuuebxn8WcnaG
+	BGB1SduzI7K5kA9XP+YePQyRRvKMZeJdBjjriAzYQkzvHMnJt7/eWVXGU2jWlxrnoobRlsIP
+	g2lVFecZmiwU/MVAgOQhTZ7jf+oXPgiqqhvFYssU5Go3wW3pPm141ho9zEwRPCpMeUvd22Hc
+	R87Lgmv/NAvh2klBEWoFOlFffwwmWjETs/gJ0AfQ0S9m1YiQhYw/EY89OE9k5x+oVfK1nRL9
+	jE/jbTAEsK8Tzwy0jpIBASs0KPhnzxaggZruLZZpXflKKfboglwNcOpZNdW6m5U+Zp7W+H6o
+	rDeUn5d0cEJ+2UY1TboW+wSowupBr3v7ACnyyKhvZkLNl/XhqG44rIWm2O3JP4f1B0rrgq0n
+	Joxy1U49wuAukCQ8aav6YJqPGA2mVVVhqjGEIY4uwUPBs8+BsQ1taOoBhsbWX9Zp+mJ1dWzd
+	vzWC1nTxGoXGrGdR/5TgGKbfX30GLPP0mCozR60Lgi87vE4LMqkUkji2dx8WqqwTQyn0tOOj
+	zeV6Yvihq8DLxvXxA4JXlY3w1YTRP+9JNVOs4E5TSDiHQY6+LOvzIm3W+BsOHuDIOFhsAqsR
+	QGvtEZwcV7xnJrUAYk587yDklpvlgx1qKALOkuZfFdHl254gGvw5lL2+YIbcxnu3HfxR/BKP
+	POpjdmC16rgW0Y1Mx2m3l6+fYltFvWaXWnWAerMeqDwP6XlODKSYXSr+KtxLL6DPwMIAqdJH
+	1hDCZEHVnKwSXoyFUodS3+xmSf+rsqFAU6a0ehcAR9ieeLnRceHvOlrzuJhS7cS7R1fX1Ww4
+	4rN2KQ2ogb6N7ndLW2aC0Ne3dN8ynfiQAgMPguFZvxcJ93Eklu4LhXCPiit5ACU0oOj1uXbQ
+	q0qZ8PMUc6a1l6Bly9D3LmtLqmScRX4Fobe0moXpQMDfR+bq48znBoLNS/R+V5hgt4MSGcDS
+	6lz3tl9tYLw04AIX9AXFTURXdqe82xUHnwbtjW9u/UO1ENSIJc7uqBSD4To8FseLDD/QMt0w
+	z6DmrPhxtemTrXRqzRQKHY4y8et71rXokkDXWe4y14wuPGgiTEqhI8zz8Oi2RU+CQ71+OFD2
+	6pWTpqpKp29nmMS6R0Cer/BXEFlT/7Bx4RJeFOh+DgrzYJd5GYpAyjsWQH4Magb94FSISSYU
+	37UaPDcZxRMSrZ+wUJxitX32IvidViVrjfd39BQCe+BeETFhWSvqXZIMXWGv7wpBWvjafs/U
+	C7VBR4wr6lW3tPMoqIAMGtEweFHiEH3hXwCFvKZHTi3nGwfzF/9so+bvkH906lZmjCi2fyMq
+	tcx8TBXNrWdnzcux1sJiyVjCJbhKxIjlIC1yQN/ZWpGxX5vxNXeO3oEHFwXqsE62OjMQKcVf
+	CiG6TowDXlxS4oa9jXSJyMEPbk7q/Q4BnvoZzIuwvgYl6i0cOv3mDBH5bDDtfRBICia5nYng
+	vJGWgJw0sMtBifOVIu/zZmlQ7ckLHiV4n2Fx+t2Nij58qQEtzygM84pvzEYtM8qirO+Kz/gM
+	Ke58ym27ib/P9bPHnZaOwZAPT32o/b7kuKv79OYkiQF7w8ULGjZNTlpbbn5/gIOvtrvi4+Tl
+	8fT1AFtyfoCUoqivudHiHy9HbG95iouen8fT5O76AxQaJTJhZWl6lLG2ucLk+QAAAAAAAAAA
+	AAAAAAAAABYiMUE=|v2-rsa-20261206:rsa-sha256:BFISdoH6DkuTGwS/I0zcKflfmabW
+	eY4x7G2haONx1MPXUTcBx8jtdS4maVurXg2VAyld1BK+t/Wea/ChhT24oZln5tJySCzyTSYH
+	I67f0DG4GpCkJ35IW98Qf45LubAJ5kDHEEM344aPiuvzy9wPrLRXMHxTMozc4cUP5j8VYt+6
+	yhS6N8EvIyzhKcRrNa43z5SlZTSncDm4TW46bKUuAgsTH8Hm2VB0H0ugMowP5zgXchpO9J6i
+	fL4xZzNVoY1Cw9bKqutDoc1eyFkMm+6LL+G6gbR0EPL7Z6H54BlbmqvvomVOIcOCzsFeOt17
+	1kFRw7NcwNwQHntGSI3srrye2g==;
 From: Nickolay Goppen <setotau@mainlining.org>
-Date: Tue, 22 Dec 2026 17:43:17 +0300
-Subject: [PATCH v4 03/16] net: ipa: add IPA v2.x register definitions
+Date: Tue, 22 Dec 2026 17:43:18 +0300
+Subject: [PATCH v4 04/16] dmaengine: qcom: bam_dma: add a runtime
+ configuration API
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -128,7 +129,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-qcom-ipa2-support-v4-3-ac7b6601260d@mainlining.org>
+Message-Id: <20261222-qcom-ipa2-support-v4-4-ac7b6601260d@mainlining.org>
 References: <20261222-qcom-ipa2-support-v4-0-ac7b6601260d@mainlining.org>
 In-Reply-To: <20261222-qcom-ipa2-support-v4-0-ac7b6601260d@mainlining.org>
 To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -144,676 +145,350 @@ To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
  devicetree@vger.kernel.org, Nickolay Goppen <setotau@mainlining.org>, 
- linux-rt-devel@lists.linux.dev, Sireesh Kodali <sireeshkodali1@gmail.com>
+ linux-rt-devel@lists.linux.dev
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797950597; l=22312;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797950597; l=12400;
  i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=zHZZSqZZacdrBADqzgjjHx6m+UfOxjK8I91TAR1lp6Y=;
- b=U4zp7WZnusuBi8W1NeoFC9XATVd2GoTqKgr8VEF0QxyTzbTkhNgOJWTe2n/0pD+SYTZ9MZTks
- mFFiFdo2hEbCL8iyfNGy5V43q9yrztF3fD7Y1Uf/BTPmpfRAhfb3OqK
+ bh=rmcympGK7JnwuvbVBdMxHbi7o+2ATGcKJnEfUUxHYcE=;
+ b=QKBMCVYxCDfYL2A18sWAsMJjl3xZT7665mN/caPHz8TXKnYc+PvtfZnFSKk7PrQl+qX9JUzCI
+ eAzTMvZDgxqAMfiSSbbaZcexU/uA9Z1+v7J39OaAOtPYCw0deSj7Fxf
 X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
  pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-IPA v2.x hardware uses a different register layout from the v3.0+
-hardware the driver already supports: the per-endpoint ENDP_INIT
-registers are 32-bit strided registers starting at 0x0070 instead of
-blocks at 0x0800, and a few registers are new or absent.  Add a
-register table for each of the v2.5 and v2.6L variants, based on the
-vendor register headers; the two layouts are identical except that
-v2.6L adds the V2_ENABLED_PIPES register.
+IPA v2.x uses BAM as its DMA transport, and its BAM instance needs a
+configuration that differs from the BAM instances used by other DMA
+clients: a reduced set of global workaround bits (no cache-miss error
+responses, no local clock gating, no cancelled-writeback messages),
+fixed per-pipe event and global descriptor-count thresholds, and
+interrupt descriptors rather than end-of-transfer descriptors on RX.
 
-Extend ipa_reg_id_valid() accordingly: COMP_SW_RESET and
-V2_ENABLED_PIPES exist only on v2.x hardware (the latter only on
-v2.6L), and several existing cases describing v3.0+ registers (e.g.,
-the resource group types and the hashed-table configuration) need
-explicit lower bounds so that they are rejected on v2.x rather than
-silently resolving to offset 0.
+Let the DMA client provide that configuration at runtime instead of
+describing it in device tree: add bam_dma_set_config(), which a client
+calls with the BAM_CTRL workaround bits to clear, the BAM_CNFG_BITS
+value, the event and descriptor-count thresholds, and whether RX pipes
+use interrupt descriptors.  The engine programs the registers as given
+and stays agnostic of which client it serves; an instance that is never
+configured keeps the previous defaults.  The descriptor-count threshold
+is global, so once a client has fixed it the per-channel slave maxburst
+no longer overwrites it.
 
-STATE_AGGR_ACTIVE and AGGR_FORCE_CLOSE are deliberately not defined
-for v2.x: their v3.x offsets (0x10c and 0x1ec) fall inside the v2.x
-ENDP_INIT_CFG and ENDP_INIT_HDR_EXT register blocks, so they cannot
-be carried over; the aggregation suspend workaround that uses them
-is made GSI-only later in the series.
-
-Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
-Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 ---
- drivers/net/ipa/Makefile            |   2 +-
- drivers/net/ipa/ipa_reg.c           |  58 ++++++---
- drivers/net/ipa/ipa_reg.h           |   4 +
- drivers/net/ipa/reg/ipa_reg-v2.5.c  | 229 +++++++++++++++++++++++++++++++++++
- drivers/net/ipa/reg/ipa_reg-v2.6L.c | 232 ++++++++++++++++++++++++++++++++++++
- 5 files changed, 507 insertions(+), 18 deletions(-)
+ drivers/dma/qcom/bam_dma.c       | 157 +++++++++++++++++++++++++++------------
+ include/linux/dma/qcom_bam_dma.h |  85 +++++++++++++++++++++
+ 2 files changed, 196 insertions(+), 46 deletions(-)
 
-diff --git a/drivers/net/ipa/Makefile b/drivers/net/ipa/Makefile
-index 7bfab02b27b9..6ab1f5bd942a 100644
---- a/drivers/net/ipa/Makefile
-+++ b/drivers/net/ipa/Makefile
-@@ -2,7 +2,7 @@
- #
- # Makefile for the Qualcomm IPA driver.
+diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
+index d3db2c0978a8..8bab23c2481a 100644
+--- a/drivers/dma/qcom/bam_dma.c
++++ b/drivers/dma/qcom/bam_dma.c
+@@ -270,44 +270,6 @@ static const struct reg_offset_data bam_v2_0_reg_info[] = {
+ #define BAM_NON_PIPE_GRP_SHIFT		24
+ #define BAM_NON_PIPE_GRP_MASK		0xFF
  
--IPA_REG_VERSIONS	:=	3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.5
-+IPA_REG_VERSIONS	:=	2.5 2.6L 3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.5
+-/* BAM CNFG BITS */
+-#define BAM_PIPE_CNFG		BIT(2)
+-#define BAM_FULL_PIPE		BIT(11)
+-#define BAM_NO_EXT_P_RST	BIT(12)
+-#define BAM_IBC_DISABLE		BIT(13)
+-#define BAM_SB_CLK_REQ		BIT(14)
+-#define BAM_PSM_CSW_REQ		BIT(15)
+-#define BAM_PSM_P_RES		BIT(16)
+-#define BAM_AU_P_RES		BIT(17)
+-#define BAM_SI_P_RES		BIT(18)
+-#define BAM_WB_P_RES		BIT(19)
+-#define BAM_WB_BLK_CSW		BIT(20)
+-#define BAM_WB_CSW_ACK_IDL	BIT(21)
+-#define BAM_WB_RETR_SVPNT	BIT(22)
+-#define BAM_WB_DSC_AVL_P_RST	BIT(23)
+-#define BAM_REG_P_EN		BIT(24)
+-#define BAM_PSM_P_HD_DATA	BIT(25)
+-#define BAM_AU_ACCUMED		BIT(26)
+-#define BAM_CMD_ENABLE		BIT(27)
+-
+-#define BAM_CNFG_BITS_DEFAULT	(BAM_PIPE_CNFG |	\
+-				 BAM_NO_EXT_P_RST |	\
+-				 BAM_IBC_DISABLE |	\
+-				 BAM_SB_CLK_REQ |	\
+-				 BAM_PSM_CSW_REQ |	\
+-				 BAM_PSM_P_RES |	\
+-				 BAM_AU_P_RES |		\
+-				 BAM_SI_P_RES |		\
+-				 BAM_WB_P_RES |		\
+-				 BAM_WB_BLK_CSW |	\
+-				 BAM_WB_CSW_ACK_IDL |	\
+-				 BAM_WB_RETR_SVPNT |	\
+-				 BAM_WB_DSC_AVL_P_RST |	\
+-				 BAM_REG_P_EN |		\
+-				 BAM_PSM_P_HD_DATA |	\
+-				 BAM_AU_ACCUMED |	\
+-				 BAM_CMD_ENABLE)
+-
+ /* PIPE CTRL */
+ #define P_EN			BIT(1)
+ #define P_DIRECTION		BIT(3)
+@@ -420,6 +382,7 @@ struct bam_device {
+ 	u32 ee;
+ 	bool controlled_remotely;
+ 	bool powered_remotely;
++	struct bam_dma_config config;
+ 	u32 active_channels;
  
- # Some IPA versions can reuse another set of GSI register definitions.
- GSI_REG_VERSIONS	:=	3.1 3.5.1 4.0 4.5 4.9 4.11 5.0
-diff --git a/drivers/net/ipa/ipa_reg.c b/drivers/net/ipa/ipa_reg.c
-index 30bd69f4c147..3e982afd255d 100644
---- a/drivers/net/ipa/ipa_reg.c
-+++ b/drivers/net/ipa/ipa_reg.c
-@@ -16,11 +16,32 @@ static bool ipa_reg_id_valid(struct ipa *ipa, enum ipa_reg_id reg_id)
- 	enum ipa_version version = ipa->version;
+ 	const struct reg_offset_data *layout;
+@@ -467,16 +430,20 @@ static void bam_reset(struct bam_device *bdev)
+ 	/* make sure previous stores are visible before enabling BAM */
+ 	wmb();
  
- 	switch (reg_id) {
-+	case COMP_SW_RESET:
-+		return version <= IPA_VERSION_2_6L;
++	if (bdev->config.ctrl_clr)
++		val &= ~bdev->config.ctrl_clr;
 +
-+	/* The vendor register header lists this under 2.6/2.6L only */
-+	case V2_ENABLED_PIPES:
-+		return version == IPA_VERSION_2_6L;
+ 	/* enable bam */
+ 	val |= BAM_EN;
+ 	writel_relaxed(val, bam_addr(bdev, 0, BAM_CTRL));
+ 
+-	/* set descriptor threshold, start with 4 bytes */
+-	writel_relaxed(DEFAULT_CNT_THRSHLD,
+-			bam_addr(bdev, 0, BAM_DESC_CNT_TRSHLD));
++	/* set the descriptor count threshold */
++	writel_relaxed(bdev->config.desc_threshold ?: DEFAULT_CNT_THRSHLD,
++		       bam_addr(bdev, 0, BAM_DESC_CNT_TRSHLD));
+ 
+-	/* Enable default set of h/w workarounds, ie all except BAM_FULL_PIPE */
+-	writel_relaxed(BAM_CNFG_BITS_DEFAULT, bam_addr(bdev, 0, BAM_CNFG_BITS));
++	/* Enable the workaround bits the client configured */
++	writel_relaxed(bdev->config.cnfg_bits ?: BAM_CNFG_BITS_DEFAULT,
++			bam_addr(bdev, 0, BAM_CNFG_BITS));
+ 
+ 	/* enable irqs for errors */
+ 	writel_relaxed(BAM_ERROR_EN | BAM_HRESP_ERR_EN,
+@@ -486,6 +453,84 @@ static void bam_reset(struct bam_device *bdev)
+ 	writel_relaxed(BAM_IRQ_MSK, bam_addr(bdev, 0, BAM_IRQ_SRCS_MSK_EE));
+ }
+ 
++/**
++ * bam_dma_set_config() - configure a BAM instance at runtime
++ * @dma_dev:	the dma_device of the BAM instance to configure
++ * @config:	configuration values; zero fields keep the defaults
++ *
++ * A DMA client that needs a non-default hardware configuration calls this
++ * before queuing any transfer on the instance.  The engine programs the
++ * registers as given and stays agnostic of which client it serves.  It is
++ * safe to call after the instance has already been reset; the global
++ * registers are re-applied, but the per-pipe event threshold only takes
++ * effect when a pipe is initialized, so a pipe already in use keeps the
++ * value it was initialized with.  When desc_threshold is set, the engine
++ * keeps that value in BAM_DESC_CNT_TRSHLD and does not apply the
++ * per-channel maxburst that dmaengine_slave_config() would otherwise
++ * program.
++ *
++ * The configuration fields are published to the transfer paths without
++ * synchronization; reconfiguring an instance that already has transfers
++ * queued or in flight is not supported.
++ *
++ * The configuration applies to the whole instance and persists for its
++ * lifetime; a BAM instance is expected to serve a single DMA client.
++ *
++ * Instances that are controlled or powered remotely are not
++ * AP-configurable and are refused with -EOPNOTSUPP.
++ */
++int bam_dma_set_config(struct dma_device *dma_dev,
++		       const struct bam_dma_config *config)
++{
++	struct bam_device *bdev = container_of(dma_dev, struct bam_device,
++					       common);
++	u32 val;
++	int ret;
 +
-+	case CLKON_CFG:
-+	case QSB_MAX_WRITES:
-+	case QSB_MAX_READS:
-+	case SRC_RSRC_GRP_01_RSRC_TYPE:
-+	case SRC_RSRC_GRP_23_RSRC_TYPE:
-+	case DST_RSRC_GRP_01_RSRC_TYPE:
-+	case DST_RSRC_GRP_23_RSRC_TYPE:
-+	case ENDP_INIT_NAT:
-+	case ENDP_INIT_RSRC_GRP:
-+	case ENDP_INIT_SEQ:
-+		return version >= IPA_VERSION_3_0;
-+
- 	case FILT_ROUT_HASH_EN:
- 		return version == IPA_VERSION_4_2;
- 
- 	case FILT_ROUT_HASH_FLUSH:
--		return version < IPA_VERSION_5_0 && version != IPA_VERSION_4_2;
-+		return version >= IPA_VERSION_3_0 &&
-+		       version < IPA_VERSION_5_0 &&
-+		       version != IPA_VERSION_4_2;
- 
- 	case FILT_ROUT_CACHE_FLUSH:
- 	case ENDP_FILTER_CACHE_CFG:
-@@ -43,39 +64,40 @@ static bool ipa_reg_id_valid(struct ipa *ipa, enum ipa_reg_id reg_id)
- 
- 	case SRC_RSRC_GRP_45_RSRC_TYPE:
- 	case DST_RSRC_GRP_45_RSRC_TYPE:
--		return version <= IPA_VERSION_3_1 ||
-+		return (version >= IPA_VERSION_3_0 &&
-+			version <= IPA_VERSION_3_1) ||
- 		       version == IPA_VERSION_4_5 ||
- 		       version >= IPA_VERSION_5_0;
- 
- 	case SRC_RSRC_GRP_67_RSRC_TYPE:
- 	case DST_RSRC_GRP_67_RSRC_TYPE:
--		return version <= IPA_VERSION_3_1 ||
-+		return (version >= IPA_VERSION_3_0 &&
-+			version <= IPA_VERSION_3_1) ||
- 		       version >= IPA_VERSION_5_0;
- 
- 	case ENDP_FILTER_ROUTER_HSH_CFG:
--		return version < IPA_VERSION_5_0 &&
--			version != IPA_VERSION_4_2;
-+		return version >= IPA_VERSION_3_0 &&
-+		       version < IPA_VERSION_5_0 &&
-+		       version != IPA_VERSION_4_2;
- 
- 	case IRQ_SUSPEND_EN:
- 	case IRQ_SUSPEND_CLR:
- 		return version >= IPA_VERSION_3_1;
- 
-+	/* Not defined for IPA v2.x: the v3.x offsets (0x10c, 0x1ec) fall
-+	 * inside the v2.x ENDP_INIT_CFG and ENDP_INIT_HDR_EXT register
-+	 * blocks, so they cannot be carried over to the v2.x table.
++	/*
++	 * The global registers belong to the remote execution
++	 * environment, and the hardware may be unpowered from the
++	 * AP's point of view (the clock is optional in that case).
 +	 */
-+	case STATE_AGGR_ACTIVE:
-+	case AGGR_FORCE_CLOSE:
-+		return version >= IPA_VERSION_3_0;
++	if (bdev->controlled_remotely || bdev->powered_remotely)
++		return -EOPNOTSUPP;
 +
- 	case COMP_CFG:
--	case CLKON_CFG:
- 	case ROUTE:
- 	case SHARED_MEM_SIZE:
--	case QSB_MAX_WRITES:
--	case QSB_MAX_READS:
--	case STATE_AGGR_ACTIVE:
- 	case LOCAL_PKT_PROC_CNTXT:
--	case AGGR_FORCE_CLOSE:
--	case SRC_RSRC_GRP_01_RSRC_TYPE:
--	case SRC_RSRC_GRP_23_RSRC_TYPE:
--	case DST_RSRC_GRP_01_RSRC_TYPE:
--	case DST_RSRC_GRP_23_RSRC_TYPE:
- 	case ENDP_INIT_CTRL:
- 	case ENDP_INIT_CFG:
--	case ENDP_INIT_NAT:
- 	case ENDP_INIT_HDR:
- 	case ENDP_INIT_HDR_EXT:
- 	case ENDP_INIT_HDR_METADATA_MASK:
-@@ -84,8 +106,6 @@ static bool ipa_reg_id_valid(struct ipa *ipa, enum ipa_reg_id reg_id)
- 	case ENDP_INIT_HOL_BLOCK_EN:
- 	case ENDP_INIT_HOL_BLOCK_TIMER:
- 	case ENDP_INIT_DEAGGR:
--	case ENDP_INIT_RSRC_GRP:
--	case ENDP_INIT_SEQ:
- 	case ENDP_STATUS:
- 	case IPA_IRQ_STTS:
- 	case IPA_IRQ_EN:
-@@ -110,6 +130,10 @@ const struct reg *ipa_reg(struct ipa *ipa, enum ipa_reg_id reg_id)
- static const struct regs *ipa_regs(enum ipa_version version)
- {
- 	switch (version) {
-+	case IPA_VERSION_2_5:
-+		return &ipa_regs_v2_5;
-+	case IPA_VERSION_2_6L:
-+		return &ipa_regs_v2_6L;
- 	case IPA_VERSION_3_1:
- 		return &ipa_regs_v3_1;
- 	case IPA_VERSION_3_5_1:
-diff --git a/drivers/net/ipa/ipa_reg.h b/drivers/net/ipa/ipa_reg.h
-index 61b7c441ae95..d95b6ec256ce 100644
---- a/drivers/net/ipa/ipa_reg.h
-+++ b/drivers/net/ipa/ipa_reg.h
-@@ -53,6 +53,7 @@ struct ipa;
- /* enum ipa_reg_id - IPA register IDs */
- enum ipa_reg_id {
- 	COMP_CFG,
-+	COMP_SW_RESET,				/* IPA v2.x */
- 	CLKON_CFG,
- 	ROUTE,
- 	SHARED_MEM_SIZE,
-@@ -68,6 +69,7 @@ enum ipa_reg_id {
- 	COUNTER_CFG,					/* Not IPA v4.5+ */
- 	IPA_TX_CFG,					/* IPA v3.5+ */
- 	FLAVOR_0,					/* IPA v3.5+ */
-+	V2_ENABLED_PIPES,				/* IPA v2.6L */
- 	IDLE_INDICATION_CFG,				/* IPA v3.5+ */
- 	QTIME_TIMESTAMP_CFG,				/* IPA v4.5+ */
- 	TIMERS_XO_CLK_DIV_CFG,				/* IPA v4.5+ */
-@@ -629,6 +631,8 @@ enum ipa_reg_ipa_irq_uc_field_id {
- 	UC_INTR,
- };
++	if (config->desc_threshold > 0xffff ||
++	    config->event_threshold > 0xffff)
++		return -EINVAL;
++
++	/*
++	 * ctrl_clr may only name the BAM_DMA_CTRL_* workaround bits
++	 * from the header; engine-managed bits such as the enable or
++	 * the software reset must not be cleared from here.
++	 */
++	if (config->ctrl_clr &
++	    ~(BAM_DMA_CTRL_LOCAL_CLK_GATING |
++	      BAM_DMA_CTRL_CACHE_MISS_ERR_RESP |
++	      BAM_DMA_CTRL_MESS_ONLY_CANCEL_WB))
++		return -EINVAL;
++
++	ret = pm_runtime_resume_and_get(bdev->dev);
++	if (ret < 0)
++		return ret;
++
++	bdev->config = *config;
++
++	val = readl_relaxed(bam_addr(bdev, 0, BAM_CTRL));
++	val &= ~bdev->config.ctrl_clr;
++	writel_relaxed(val, bam_addr(bdev, 0, BAM_CTRL));
++
++	writel_relaxed(bdev->config.desc_threshold ?: DEFAULT_CNT_THRSHLD,
++		       bam_addr(bdev, 0, BAM_DESC_CNT_TRSHLD));
++	writel_relaxed(bdev->config.cnfg_bits ?: BAM_CNFG_BITS_DEFAULT,
++		       bam_addr(bdev, 0, BAM_CNFG_BITS));
++
++	pm_runtime_put_autosuspend(bdev->dev);
++
++	return 0;
++}
++EXPORT_SYMBOL_GPL(bam_dma_set_config);
++
+ /**
+  * bam_reset_channel - Reset individual BAM DMA channel
+  * @bchan: bam channel
+@@ -534,6 +579,12 @@ static void bam_chan_init_hw(struct bam_chan *bchan,
+ 	writel_relaxed(BAM_FIFO_SIZE,
+ 			bam_addr(bdev, bchan->id, BAM_P_FIFO_SIZES));
  
-+extern const struct regs ipa_regs_v2_5;
-+extern const struct regs ipa_regs_v2_6L;
- extern const struct regs ipa_regs_v3_1;
- extern const struct regs ipa_regs_v3_5_1;
- extern const struct regs ipa_regs_v4_2;
-diff --git a/drivers/net/ipa/reg/ipa_reg-v2.5.c b/drivers/net/ipa/reg/ipa_reg-v2.5.c
-new file mode 100644
-index 000000000000..f16504d2b917
---- /dev/null
-+++ b/drivers/net/ipa/reg/ipa_reg-v2.5.c
-@@ -0,0 +1,229 @@
-+// SPDX-License-Identifier: GPL-2.0
++	/* Program the client-configured event threshold on each pipe */
++	if (bdev->config.event_threshold)
++		writel_relaxed(bdev->config.event_threshold,
++			       bam_addr(bdev, bchan->id,
++					BAM_P_EVNT_GEN_TRSHLD));
 +
-+/* Copyright (C) 2022-2024 Linaro Ltd. */
+ 	/* enable the per pipe interrupts, enable EOT, ERR, and INT irqs */
+ 	writel_relaxed(P_DEFAULT_IRQS_EN,
+ 			bam_addr(bdev, bchan->id, BAM_P_IRQ_EN));
+@@ -699,8 +750,17 @@ static struct dma_async_tx_descriptor *bam_prep_slave_sg(struct dma_chan *chan,
+ 	if (flags & DMA_PREP_FENCE)
+ 		async_desc->flags |= DESC_FLAG_NWD;
+ 
+-	if (flags & DMA_PREP_INTERRUPT)
+-		async_desc->flags |= DESC_FLAG_EOT;
++	if (flags & DMA_PREP_INTERRUPT) {
++		/*
++		 * A client may configure RX pipes to use an interrupt
++		 * descriptor instead of an end-of-transfer one; TX and
++		 * commands always use end-of-transfer.
++		 */
++		if (bdev->config.rx_int_desc && direction == DMA_DEV_TO_MEM)
++			async_desc->flags |= DESC_FLAG_INT;
++		else
++			async_desc->flags |= DESC_FLAG_EOT;
++	}
+ 
+ 	async_desc->num_desc = num_alloc;
+ 	async_desc->curr_desc = async_desc->desc;
+@@ -1062,7 +1122,12 @@ static void bam_apply_new_config(struct bam_chan *bchan,
+ 	struct bam_device *bdev = bchan->bdev;
+ 	u32 maxburst;
+ 
+-	if (!bdev->controlled_remotely) {
++	/*
++	 * The descriptor-count threshold is a global BAM setting.  A client
++	 * that fixed it at runtime via bam_dma_set_config() owns that value,
++	 * so do not let the per-channel slave maxburst overwrite it.
++	 */
++	if (!bdev->controlled_remotely && !bdev->config.desc_threshold) {
+ 		if (dir == DMA_DEV_TO_MEM)
+ 			maxburst = bchan->slave.src_maxburst;
+ 		else
+diff --git a/include/linux/dma/qcom_bam_dma.h b/include/linux/dma/qcom_bam_dma.h
+index 97e136a8d59a..b600078a6a3b 100644
+--- a/include/linux/dma/qcom_bam_dma.h
++++ b/include/linux/dma/qcom_bam_dma.h
+@@ -10,6 +10,91 @@
+ #include <linux/bits.h>
+ #include <linux/dmaengine.h>
+ 
++struct dma_chan;
++struct dma_device;
 +
-+#include <linux/array_size.h>
-+#include <linux/bits.h>
-+#include <linux/types.h>
++/*
++ * BAM_CTRL workaround bits, for clients that configure a BAM instance at
++ * runtime via bam_dma_set_config().
++ */
++#define BAM_DMA_CTRL_LOCAL_CLK_GATING	   (BIT(17) | BIT(18))
++#define BAM_DMA_CTRL_CACHE_MISS_ERR_RESP	   BIT(19)
++#define BAM_DMA_CTRL_MESS_ONLY_CANCEL_WB	   BIT(20)
 +
-+#include "../ipa_reg.h"
-+#include "../ipa_version.h"
++/*
++ * BAM_CNFG_BITS workaround bits, for clients that configure a BAM
++ * instance at runtime via bam_dma_set_config().
++ */
++#define BAM_PIPE_CNFG		BIT(2)
++#define BAM_FULL_PIPE		BIT(11)
++#define BAM_NO_EXT_P_RST	BIT(12)
++#define BAM_IBC_DISABLE		BIT(13)
++#define BAM_SB_CLK_REQ		BIT(14)
++#define BAM_PSM_CSW_REQ		BIT(15)
++#define BAM_PSM_P_RES		BIT(16)
++#define BAM_AU_P_RES		BIT(17)
++#define BAM_SI_P_RES		BIT(18)
++#define BAM_WB_P_RES		BIT(19)
++#define BAM_WB_BLK_CSW		BIT(20)
++#define BAM_WB_CSW_ACK_IDL	BIT(21)
++#define BAM_WB_RETR_SVPNT	BIT(22)
++#define BAM_WB_DSC_AVL_P_RST	BIT(23)
++#define BAM_REG_P_EN		BIT(24)
++#define BAM_PSM_P_HD_DATA	BIT(25)
++#define BAM_AU_ACCUMED		BIT(26)
++#define BAM_CMD_ENABLE		BIT(27)
 +
-+static const u32 reg_comp_cfg_fmask[] = {
-+	[COMP_CFG_ENABLE]				= BIT(0),
-+	[GSI_SNOC_BYPASS_DIS]				= BIT(1),
-+	[GEN_QMB_0_SNOC_BYPASS_DIS]			= BIT(2),
-+	[GEN_QMB_1_SNOC_BYPASS_DIS]			= BIT(3),
-+	[IPA_DCMP_FAST_CLK_EN]				= BIT(4),
-+						/* Bits 5-31 reserved */
++#define BAM_CNFG_BITS_DEFAULT	(BAM_PIPE_CNFG |	\
++				 BAM_NO_EXT_P_RST |	\
++				 BAM_IBC_DISABLE |	\
++				 BAM_SB_CLK_REQ |	\
++				 BAM_PSM_CSW_REQ |	\
++				 BAM_PSM_P_RES |	\
++				 BAM_AU_P_RES |		\
++				 BAM_SI_P_RES |		\
++				 BAM_WB_P_RES |		\
++				 BAM_WB_BLK_CSW |	\
++				 BAM_WB_CSW_ACK_IDL |	\
++				 BAM_WB_RETR_SVPNT |	\
++				 BAM_WB_DSC_AVL_P_RST |	\
++				 BAM_REG_P_EN |		\
++				 BAM_PSM_P_HD_DATA |	\
++				 BAM_AU_ACCUMED |	\
++				 BAM_CMD_ENABLE)
++
++/*
++ * Runtime configuration for a BAM instance.  A DMA client that needs a
++ * non-default hardware configuration fills this in and hands it to
++ * bam_dma_set_config() before queuing transfers; the engine applies the
++ * values as given and stays agnostic of which client it serves.  Fields
++ * left at zero keep the engine or hardware defaults.
++ */
++struct bam_dma_config {
++	u32 ctrl_clr;		/* BAM_DMA_CTRL_* workaround bits to clear */
++	u32 cnfg_bits;		/* BAM_CNFG_BITS value (0 = engine default) */
++	u32 desc_threshold;	/* BAM_DESC_CNT_TRSHLD (0 = engine default) */
++	u32 event_threshold;	/* per-pipe BAM_P_EVNT_GEN_TRSHLD (0 = hw default) */
++	bool rx_int_desc;	/* RX pipes use interrupt descriptors, not EOT */
 +};
 +
-+REG_FIELDS(COMP_CFG, comp_cfg, 0x00000038);
-+
-+/* Software reset register (IPA v2.x) */
-+REG(COMP_SW_RESET, comp_sw_reset, 0x0000003c);
-+
-+static const u32 reg_route_fmask[] = {
-+	[ROUTE_DIS]					= BIT(0),
-+	[ROUTE_DEF_PIPE]				= GENMASK(5, 1),
-+	[ROUTE_DEF_HDR_TABLE]				= BIT(6),
-+	[ROUTE_DEF_HDR_OFST]				= GENMASK(16, 7),
-+	[ROUTE_FRAG_DEF_PIPE]				= GENMASK(21, 17),
-+						/* Bits 22-23 reserved */
-+	[ROUTE_DEF_RETAIN_HDR]				= BIT(24),
-+						/* Bits 25-31 reserved */
-+};
-+
-+REG_FIELDS(ROUTE, route, 0x00000044);
-+
-+static const u32 reg_shared_mem_size_fmask[] = {
-+	[MEM_SIZE]					= GENMASK(15, 0),
-+	[MEM_BADDR]					= GENMASK(31, 16),
-+};
-+
-+REG_FIELDS(SHARED_MEM_SIZE, shared_mem_size, 0x00000050);
-+
-+REG(IPA_BCR, ipa_bcr, 0x000005b0);
-+
-+static const u32 reg_local_pkt_proc_cntxt_fmask[] = {
-+	[IPA_BASE_ADDR]					= GENMASK(16, 0),
-+						/* Bits 17-31 reserved */
-+};
-+
-+/* Offset must be a multiple of 8 */
-+REG_FIELDS(LOCAL_PKT_PROC_CNTXT, local_pkt_proc_cntxt, 0x000005e0);
-+
-+static const u32 reg_counter_cfg_fmask[] = {
-+	[EOT_COAL_GRANULARITY]				= GENMASK(3, 0),
-+	[AGGR_GRANULARITY]				= GENMASK(8, 4),
-+						/* Bits 5-31 reserved */
-+};
-+
-+REG_FIELDS(COUNTER_CFG, counter_cfg, 0x000005e8);
-+
-+static const u32 reg_endp_init_ctrl_fmask[] = {
-+	[ENDP_SUSPEND]					= BIT(0),
-+	[ENDP_DELAY]					= BIT(1),
-+						/* Bits 2-31 reserved */
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_INIT_CTRL, endp_init_ctrl, 0x00000070, 0x0004);
-+
-+static const u32 reg_endp_init_cfg_fmask[] = {
-+	[FRAG_OFFLOAD_EN]				= BIT(0),
-+	[CS_OFFLOAD_EN]					= GENMASK(2, 1),
-+	[CS_METADATA_HDR_OFFSET]			= GENMASK(6, 3),
-+						/* Bit 7 reserved */
-+	[CS_GEN_QMB_MASTER_SEL]				= BIT(8),
-+						/* Bits 9-31 reserved */
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_INIT_CFG, endp_init_cfg, 0x000000c0, 0x0004);
-+
-+static const u32 reg_endp_init_hdr_fmask[] = {
-+	[HDR_LEN]					= GENMASK(5, 0),
-+	[HDR_OFST_METADATA_VALID]			= BIT(6),
-+	[HDR_OFST_METADATA]				= GENMASK(12, 7),
-+	[HDR_ADDITIONAL_CONST_LEN]			= GENMASK(18, 13),
-+	[HDR_OFST_PKT_SIZE_VALID]			= BIT(19),
-+	[HDR_OFST_PKT_SIZE]				= GENMASK(25, 20),
-+	[HDR_A5_MUX]					= BIT(26),
-+	[HDR_LEN_INC_DEAGG_HDR]				= BIT(27),
-+	[HDR_METADATA_REG_VALID]			= BIT(28),
-+						/* Bits 29-31 reserved */
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_INIT_HDR, endp_init_hdr, 0x00000170, 0x0004);
-+
-+static const u32 reg_endp_init_hdr_ext_fmask[] = {
-+	[HDR_ENDIANNESS]				= BIT(0),
-+	[HDR_TOTAL_LEN_OR_PAD_VALID]			= BIT(1),
-+	[HDR_TOTAL_LEN_OR_PAD]				= BIT(2),
-+	[HDR_PAYLOAD_LEN_INC_PADDING]			= BIT(3),
-+	[HDR_TOTAL_LEN_OR_PAD_OFFSET]			= GENMASK(9, 4),
-+	[HDR_PAD_TO_ALIGNMENT]				= GENMASK(13, 10),
-+						/* Bits 14-31 reserved */
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_INIT_HDR_EXT, endp_init_hdr_ext, 0x000001c0, 0x0004);
-+
-+REG_STRIDE(ENDP_INIT_HDR_METADATA_MASK, endp_init_hdr_metadata_mask,
-+	   0x00000220, 0x0004);
-+
-+static const u32 reg_endp_init_mode_fmask[] = {
-+	[ENDP_MODE]					= GENMASK(2, 0),
-+						/* Bit 3 reserved */
-+	[DEST_PIPE_INDEX]				= GENMASK(8, 4),
-+						/* Bits 9-11 reserved */
-+	[BYTE_THRESHOLD]				= GENMASK(27, 12),
-+	[PIPE_REPLICATION_EN]				= BIT(28),
-+	[PAD_EN]					= BIT(29),
-+	[HDR_FTCH_DISABLE]				= BIT(30),
-+						/* Bit 31 reserved */
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_INIT_MODE, endp_init_mode, 0x000002c0, 0x0004);
-+
-+static const u32 reg_endp_init_aggr_fmask[] = {
-+	[AGGR_EN]					= GENMASK(1, 0),
-+	[AGGR_TYPE]					= GENMASK(4, 2),
-+	[BYTE_LIMIT]					= GENMASK(9, 5),
-+	[TIME_LIMIT]					= GENMASK(14, 10),
-+	[PKT_LIMIT]					= GENMASK(20, 15),
-+	[SW_EOF_ACTIVE]					= BIT(21),
-+	[FORCE_CLOSE]					= BIT(22),
-+						/* Bit 23 reserved */
-+	[HARD_BYTE_LIMIT_EN]				= BIT(24),
-+						/* Bits 25-31 reserved */
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_INIT_AGGR, endp_init_aggr, 0x00000320, 0x0004);
-+
-+static const u32 reg_endp_init_hol_block_en_fmask[] = {
-+	[HOL_BLOCK_EN]					= BIT(0),
-+						/* Bits 1-31 reserved */
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_INIT_HOL_BLOCK_EN, endp_init_hol_block_en,
-+		  0x000003c0, 0x0004);
-+
-+/* Entire register is a tick count */
-+static const u32 reg_endp_init_hol_block_timer_fmask[] = {
-+	[TIMER_BASE_VALUE]				= GENMASK(31, 0),
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_INIT_HOL_BLOCK_TIMER, endp_init_hol_block_timer,
-+		  0x00000420, 0x0004);
-+
-+static const u32 reg_endp_init_deaggr_fmask[] = {
-+	[DEAGGR_HDR_LEN]				= GENMASK(5, 0),
-+	[SYSPIPE_ERR_DETECTION]				= BIT(6),
-+	[PACKET_OFFSET_VALID]				= BIT(7),
-+	[PACKET_OFFSET_LOCATION]			= GENMASK(13, 8),
-+	[IGNORE_MIN_PKT_ERR]				= BIT(14),
-+						/* Bit 15 reserved */
-+	[MAX_PACKET_LEN]				= GENMASK(31, 16),
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_INIT_DEAGGR, endp_init_deaggr, 0x00000470, 0x0004);
-+
-+static const u32 reg_endp_status_fmask[] = {
-+	[STATUS_EN]					= BIT(0),
-+	[STATUS_ENDP]					= GENMASK(5, 1),
-+						/* Bits 6-7 reserved */
-+	[STATUS_LOCATION]				= BIT(8),
-+						/* Bits 9-31 reserved */
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_STATUS, endp_status, 0x000004c0, 0x0004);
-+
-+/* Valid bits defined by enum ipa_irq_id; only used for GSI_EE_AP */
-+REG(IPA_IRQ_STTS, ipa_irq_stts, 0x00001008 + 0x1000 * GSI_EE_AP);
-+
-+/* Valid bits defined by enum ipa_irq_id; only used for GSI_EE_AP */
-+REG(IPA_IRQ_EN, ipa_irq_en, 0x0000100c + 0x1000 * GSI_EE_AP);
-+
-+/* Valid bits defined by enum ipa_irq_id; only used for GSI_EE_AP */
-+REG(IPA_IRQ_CLR, ipa_irq_clr, 0x00001010 + 0x1000 * GSI_EE_AP);
-+
-+static const u32 reg_ipa_irq_uc_fmask[] = {
-+	[UC_INTR]					= BIT(0),
-+						/* Bits 1-31 reserved */
-+};
-+
-+REG_FIELDS(IPA_IRQ_UC, ipa_irq_uc, 0x0000101c + 0x1000 * GSI_EE_AP);
-+
-+/* Valid bits defined by ipa->available */
-+REG_STRIDE(IRQ_SUSPEND_INFO, irq_suspend_info,
-+	   0x00001098 + 0x1000 * GSI_EE_AP, 0x0004);
-+
-+static const struct reg *reg_array[] = {
-+	[COMP_CFG]			= &reg_comp_cfg,
-+	[COMP_SW_RESET]			= &reg_comp_sw_reset,
-+	[ROUTE]				= &reg_route,
-+	[SHARED_MEM_SIZE]		= &reg_shared_mem_size,
-+	[IPA_BCR]			= &reg_ipa_bcr,
-+	[LOCAL_PKT_PROC_CNTXT]		= &reg_local_pkt_proc_cntxt,
-+	[COUNTER_CFG]			= &reg_counter_cfg,
-+	[ENDP_INIT_CTRL]		= &reg_endp_init_ctrl,
-+	[ENDP_INIT_CFG]			= &reg_endp_init_cfg,
-+	[ENDP_INIT_HDR]			= &reg_endp_init_hdr,
-+	[ENDP_INIT_HDR_EXT]		= &reg_endp_init_hdr_ext,
-+	[ENDP_INIT_HDR_METADATA_MASK]	= &reg_endp_init_hdr_metadata_mask,
-+	[ENDP_INIT_MODE]		= &reg_endp_init_mode,
-+	[ENDP_INIT_AGGR]		= &reg_endp_init_aggr,
-+	[ENDP_INIT_HOL_BLOCK_EN]	= &reg_endp_init_hol_block_en,
-+	[ENDP_INIT_HOL_BLOCK_TIMER]	= &reg_endp_init_hol_block_timer,
-+	[ENDP_INIT_DEAGGR]		= &reg_endp_init_deaggr,
-+	[ENDP_STATUS]			= &reg_endp_status,
-+	[IPA_IRQ_STTS]			= &reg_ipa_irq_stts,
-+	[IPA_IRQ_EN]			= &reg_ipa_irq_en,
-+	[IPA_IRQ_CLR]			= &reg_ipa_irq_clr,
-+	[IPA_IRQ_UC]			= &reg_ipa_irq_uc,
-+	[IRQ_SUSPEND_INFO]		= &reg_irq_suspend_info,
-+};
-+
-+const struct regs ipa_regs_v2_5 = {
-+	.reg_count	= ARRAY_SIZE(reg_array),
-+	.reg		= reg_array,
-+};
-diff --git a/drivers/net/ipa/reg/ipa_reg-v2.6L.c b/drivers/net/ipa/reg/ipa_reg-v2.6L.c
-new file mode 100644
-index 000000000000..41b4f96ff4cc
---- /dev/null
-+++ b/drivers/net/ipa/reg/ipa_reg-v2.6L.c
-@@ -0,0 +1,232 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+/* Copyright (C) 2022-2024 Linaro Ltd. */
-+
-+#include <linux/array_size.h>
-+#include <linux/bits.h>
-+#include <linux/types.h>
-+
-+#include "../ipa_reg.h"
-+#include "../ipa_version.h"
-+
-+static const u32 reg_comp_cfg_fmask[] = {
-+	[COMP_CFG_ENABLE]				= BIT(0),
-+	[GSI_SNOC_BYPASS_DIS]				= BIT(1),
-+	[GEN_QMB_0_SNOC_BYPASS_DIS]			= BIT(2),
-+	[GEN_QMB_1_SNOC_BYPASS_DIS]			= BIT(3),
-+	[IPA_DCMP_FAST_CLK_EN]				= BIT(4),
-+						/* Bits 5-31 reserved */
-+};
-+
-+REG_FIELDS(COMP_CFG, comp_cfg, 0x00000038);
-+
-+/* Software reset and endpoint availability registers (IPA v2.x) */
-+REG(COMP_SW_RESET, comp_sw_reset, 0x0000003c);
-+
-+REG(V2_ENABLED_PIPES, v2_enabled_pipes, 0x000005dc);
-+
-+static const u32 reg_route_fmask[] = {
-+	[ROUTE_DIS]					= BIT(0),
-+	[ROUTE_DEF_PIPE]				= GENMASK(5, 1),
-+	[ROUTE_DEF_HDR_TABLE]				= BIT(6),
-+	[ROUTE_DEF_HDR_OFST]				= GENMASK(16, 7),
-+	[ROUTE_FRAG_DEF_PIPE]				= GENMASK(21, 17),
-+						/* Bits 22-23 reserved */
-+	[ROUTE_DEF_RETAIN_HDR]				= BIT(24),
-+						/* Bits 25-31 reserved */
-+};
-+
-+REG_FIELDS(ROUTE, route, 0x00000044);
-+
-+static const u32 reg_shared_mem_size_fmask[] = {
-+	[MEM_SIZE]					= GENMASK(15, 0),
-+	[MEM_BADDR]					= GENMASK(31, 16),
-+};
-+
-+REG_FIELDS(SHARED_MEM_SIZE, shared_mem_size, 0x00000050);
-+
-+REG(IPA_BCR, ipa_bcr, 0x000005b0);
-+
-+static const u32 reg_local_pkt_proc_cntxt_fmask[] = {
-+	[IPA_BASE_ADDR]					= GENMASK(16, 0),
-+						/* Bits 17-31 reserved */
-+};
-+
-+/* Offset must be a multiple of 8 */
-+REG_FIELDS(LOCAL_PKT_PROC_CNTXT, local_pkt_proc_cntxt, 0x000005e0);
-+
-+static const u32 reg_counter_cfg_fmask[] = {
-+	[EOT_COAL_GRANULARITY]				= GENMASK(3, 0),
-+	[AGGR_GRANULARITY]				= GENMASK(8, 4),
-+						/* Bits 5-31 reserved */
-+};
-+
-+REG_FIELDS(COUNTER_CFG, counter_cfg, 0x000005e8);
-+
-+static const u32 reg_endp_init_ctrl_fmask[] = {
-+	[ENDP_SUSPEND]					= BIT(0),
-+	[ENDP_DELAY]					= BIT(1),
-+						/* Bits 2-31 reserved */
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_INIT_CTRL, endp_init_ctrl, 0x00000070, 0x0004);
-+
-+static const u32 reg_endp_init_cfg_fmask[] = {
-+	[FRAG_OFFLOAD_EN]				= BIT(0),
-+	[CS_OFFLOAD_EN]					= GENMASK(2, 1),
-+	[CS_METADATA_HDR_OFFSET]			= GENMASK(6, 3),
-+						/* Bit 7 reserved */
-+	[CS_GEN_QMB_MASTER_SEL]				= BIT(8),
-+						/* Bits 9-31 reserved */
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_INIT_CFG, endp_init_cfg, 0x000000c0, 0x0004);
-+
-+static const u32 reg_endp_init_hdr_fmask[] = {
-+	[HDR_LEN]					= GENMASK(5, 0),
-+	[HDR_OFST_METADATA_VALID]			= BIT(6),
-+	[HDR_OFST_METADATA]				= GENMASK(12, 7),
-+	[HDR_ADDITIONAL_CONST_LEN]			= GENMASK(18, 13),
-+	[HDR_OFST_PKT_SIZE_VALID]			= BIT(19),
-+	[HDR_OFST_PKT_SIZE]				= GENMASK(25, 20),
-+	[HDR_A5_MUX]					= BIT(26),
-+	[HDR_LEN_INC_DEAGG_HDR]				= BIT(27),
-+	[HDR_METADATA_REG_VALID]			= BIT(28),
-+						/* Bits 29-31 reserved */
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_INIT_HDR, endp_init_hdr, 0x00000170, 0x0004);
-+
-+static const u32 reg_endp_init_hdr_ext_fmask[] = {
-+	[HDR_ENDIANNESS]				= BIT(0),
-+	[HDR_TOTAL_LEN_OR_PAD_VALID]			= BIT(1),
-+	[HDR_TOTAL_LEN_OR_PAD]				= BIT(2),
-+	[HDR_PAYLOAD_LEN_INC_PADDING]			= BIT(3),
-+	[HDR_TOTAL_LEN_OR_PAD_OFFSET]			= GENMASK(9, 4),
-+	[HDR_PAD_TO_ALIGNMENT]				= GENMASK(13, 10),
-+						/* Bits 14-31 reserved */
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_INIT_HDR_EXT, endp_init_hdr_ext, 0x000001c0, 0x0004);
-+
-+REG_STRIDE(ENDP_INIT_HDR_METADATA_MASK, endp_init_hdr_metadata_mask,
-+	   0x00000220, 0x0004);
-+
-+static const u32 reg_endp_init_mode_fmask[] = {
-+	[ENDP_MODE]					= GENMASK(2, 0),
-+						/* Bit 3 reserved */
-+	[DEST_PIPE_INDEX]				= GENMASK(8, 4),
-+						/* Bits 9-11 reserved */
-+	[BYTE_THRESHOLD]				= GENMASK(27, 12),
-+	[PIPE_REPLICATION_EN]				= BIT(28),
-+	[PAD_EN]					= BIT(29),
-+	[HDR_FTCH_DISABLE]				= BIT(30),
-+						/* Bit 31 reserved */
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_INIT_MODE, endp_init_mode, 0x000002c0, 0x0004);
-+
-+static const u32 reg_endp_init_aggr_fmask[] = {
-+	[AGGR_EN]					= GENMASK(1, 0),
-+	[AGGR_TYPE]					= GENMASK(4, 2),
-+	[BYTE_LIMIT]					= GENMASK(9, 5),
-+	[TIME_LIMIT]					= GENMASK(14, 10),
-+	[PKT_LIMIT]					= GENMASK(20, 15),
-+	[SW_EOF_ACTIVE]					= BIT(21),
-+	[FORCE_CLOSE]					= BIT(22),
-+						/* Bit 23 reserved */
-+	[HARD_BYTE_LIMIT_EN]				= BIT(24),
-+						/* Bits 25-31 reserved */
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_INIT_AGGR, endp_init_aggr, 0x00000320, 0x0004);
-+
-+static const u32 reg_endp_init_hol_block_en_fmask[] = {
-+	[HOL_BLOCK_EN]					= BIT(0),
-+						/* Bits 1-31 reserved */
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_INIT_HOL_BLOCK_EN, endp_init_hol_block_en,
-+		  0x000003c0, 0x0004);
-+
-+/* Entire register is a tick count */
-+static const u32 reg_endp_init_hol_block_timer_fmask[] = {
-+	[TIMER_BASE_VALUE]				= GENMASK(31, 0),
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_INIT_HOL_BLOCK_TIMER, endp_init_hol_block_timer,
-+		  0x00000420, 0x0004);
-+
-+static const u32 reg_endp_init_deaggr_fmask[] = {
-+	[DEAGGR_HDR_LEN]				= GENMASK(5, 0),
-+	[SYSPIPE_ERR_DETECTION]				= BIT(6),
-+	[PACKET_OFFSET_VALID]				= BIT(7),
-+	[PACKET_OFFSET_LOCATION]			= GENMASK(13, 8),
-+	[IGNORE_MIN_PKT_ERR]				= BIT(14),
-+						/* Bit 15 reserved */
-+	[MAX_PACKET_LEN]				= GENMASK(31, 16),
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_INIT_DEAGGR, endp_init_deaggr, 0x00000470, 0x0004);
-+
-+static const u32 reg_endp_status_fmask[] = {
-+	[STATUS_EN]					= BIT(0),
-+	[STATUS_ENDP]					= GENMASK(5, 1),
-+						/* Bits 6-7 reserved */
-+	[STATUS_LOCATION]				= BIT(8),
-+						/* Bits 9-31 reserved */
-+};
-+
-+REG_STRIDE_FIELDS(ENDP_STATUS, endp_status, 0x000004c0, 0x0004);
-+
-+/* Valid bits defined by enum ipa_irq_id; only used for GSI_EE_AP */
-+REG(IPA_IRQ_STTS, ipa_irq_stts, 0x00001008 + 0x1000 * GSI_EE_AP);
-+
-+/* Valid bits defined by enum ipa_irq_id; only used for GSI_EE_AP */
-+REG(IPA_IRQ_EN, ipa_irq_en, 0x0000100c + 0x1000 * GSI_EE_AP);
-+
-+/* Valid bits defined by enum ipa_irq_id; only used for GSI_EE_AP */
-+REG(IPA_IRQ_CLR, ipa_irq_clr, 0x00001010 + 0x1000 * GSI_EE_AP);
-+
-+static const u32 reg_ipa_irq_uc_fmask[] = {
-+	[UC_INTR]					= BIT(0),
-+						/* Bits 1-31 reserved */
-+};
-+
-+REG_FIELDS(IPA_IRQ_UC, ipa_irq_uc, 0x0000101c + 0x1000 * GSI_EE_AP);
-+
-+/* Valid bits defined by ipa->available */
-+REG_STRIDE(IRQ_SUSPEND_INFO, irq_suspend_info,
-+	   0x00001098 + 0x1000 * GSI_EE_AP, 0x0004);
-+
-+static const struct reg *reg_array[] = {
-+	[COMP_CFG]			= &reg_comp_cfg,
-+	[COMP_SW_RESET]			= &reg_comp_sw_reset,
-+	[V2_ENABLED_PIPES]		= &reg_v2_enabled_pipes,
-+	[ROUTE]				= &reg_route,
-+	[SHARED_MEM_SIZE]		= &reg_shared_mem_size,
-+	[IPA_BCR]			= &reg_ipa_bcr,
-+	[LOCAL_PKT_PROC_CNTXT]		= &reg_local_pkt_proc_cntxt,
-+	[COUNTER_CFG]			= &reg_counter_cfg,
-+	[ENDP_INIT_CTRL]		= &reg_endp_init_ctrl,
-+	[ENDP_INIT_CFG]			= &reg_endp_init_cfg,
-+	[ENDP_INIT_HDR]			= &reg_endp_init_hdr,
-+	[ENDP_INIT_HDR_EXT]		= &reg_endp_init_hdr_ext,
-+	[ENDP_INIT_HDR_METADATA_MASK]	= &reg_endp_init_hdr_metadata_mask,
-+	[ENDP_INIT_MODE]		= &reg_endp_init_mode,
-+	[ENDP_INIT_AGGR]		= &reg_endp_init_aggr,
-+	[ENDP_INIT_HOL_BLOCK_EN]	= &reg_endp_init_hol_block_en,
-+	[ENDP_INIT_HOL_BLOCK_TIMER]	= &reg_endp_init_hol_block_timer,
-+	[ENDP_INIT_DEAGGR]		= &reg_endp_init_deaggr,
-+	[ENDP_STATUS]			= &reg_endp_status,
-+	[IPA_IRQ_STTS]			= &reg_ipa_irq_stts,
-+	[IPA_IRQ_EN]			= &reg_ipa_irq_en,
-+	[IPA_IRQ_CLR]			= &reg_ipa_irq_clr,
-+	[IPA_IRQ_UC]			= &reg_ipa_irq_uc,
-+	[IRQ_SUSPEND_INFO]		= &reg_irq_suspend_info,
-+};
-+
-+const struct regs ipa_regs_v2_6L = {
-+	.reg_count	= ARRAY_SIZE(reg_array),
-+	.reg		= reg_array,
-+};
++#if IS_REACHABLE(CONFIG_QCOM_BAM_DMA)
++int bam_dma_set_config(struct dma_device *dma_dev,
++		       const struct bam_dma_config *config);
++#else
++/*
++ * The engine is not built, or is a module that built-in code cannot
++ * link against: provide stubs so that clients treating BAM as an
++ * optional transport still compile and link.  A built-in client that
++ * requires the engine at runtime must have CONFIG_QCOM_BAM_DMA=y;
++ * otherwise the stubs report failure.
++ */
++static inline int bam_dma_set_config(struct dma_device *dma_dev,
++				     const struct bam_dma_config *config)
++{
++	return -EOPNOTSUPP;
++}
++#endif
++
+ /*
+  * This data type corresponds to the native Command Element
+  * supported by BAM DMA Engine.
 
 -- 
 2.98.0
