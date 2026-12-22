@@ -1,62 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.203.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797957765;
-	b=1FwH1mMlEmYimQ767fCigf00jy7bNvAdvewHDMQV3630s04ILnsoXGSmNDx3I18Yn7fK
-	 C8zyuVBG/uGsiayK+ku+NsIGte9aHVjrR5MNtj8cMOsLDbrR27LGFAJ+WzSx79rFBLfEI
-	 6HarxLg83g25F3ORa52Yz81gnKF672tm1YtGhYwv2boPEGsCVkZaam8FhdNEvPem1J5XW
-	 dBA5ZXrnCN9/oTyn+nuMuYaVNyImSj6z5CSig3Jh+CMZaEHvyJZEdc6E6pUZ2LW0GxVWs
-	 JkAzSOHPoWKxECmvhh5iPWjnucKzpo/Gnhij1yl5jxVxe6JJFSRPKEl6fecOoNosUtA==
+	t=1797957806;
+	b=VL4qnnJ0A9E2iR+rAmlmfSjz47qN03nwSWpNcboheTQKtxA2GAZ6rll4cTLrmSjggjLi
+	 Pnfyy63gSuIBIWXACnxqLKVI9rmOllelDjkqu4jHxAg4hK/xGl86GpBYbOp6VLT9+tLqI
+	 65wgN8KqSgdmMPx70BL5fM2ZLoYlwMYKvCybeBrCKMZheFC7CjaRsqEWlLQurFegpKxhT
+	 ydKTYZBjB5wCn5FUzg1fn2RGBeOLPs6W+An96H41kOKXv7dlMFI2aTCRUoLlqQNYV2tkB
+	 1qKjLSt+tczBT6EwQjMrQbl3fyVoJ6YBOGa6OvlOoY80jOTq+KfFf4VRjXcgdDYtcwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797957765;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:To:Cc:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=PIbTvMiZvYd1plQRXAlbUC8cPkEGtWsPzFP2bNRnLWA=;
-	b=qNvgIHF2QUXC0ezB7u84cbYk90ALZ+xCdsctomuJld5f2SDkrgip/W0UlAPwmimtO4rg
-	 8hx2/ZtMZL1IxcMj/uNX58DZuCh0F49+9srawXhcyV0Al9buqia3beZjiJdzDpuyscmY+
-	 NF694t+8FjHzGEzUruz7q0RnkJSideDT1eqdzarpfzc7Z4X+pMml6fGw9d1bNFJu+RsmU
-	 BE9ixoCZF1cSDpOWdT+ziosUIAgegY/mIXQ+Dy7Vb4h0olR0F5Q8tFDNSy2lavq6+UG3P
-	 sneTR7MM/bSnfiSRUg7lPcM2BUCEfqKR+hxlCyON6zyQ01SiUTAGRoiAkXYPBSFOOuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797957806;
+	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 Sender;
+	bh=/5TP8Wqf6UvpdJsR2hUuxwPnljaOSlFRKMGsEq+/k3I=;
+	b=fPGpso0tgOydy1UcS96NxroYe/gZw1dPmcCz/XMz3Qto+ZqLzGI10ucIfkcwkWTj2x5M
+	 FXreRbpgmrieYR6h7DH8x/6fsItJVlC9kfHH46NBf1MTlSe5X8shww5ixvz1dK0KvZ4EP
+	 HY6gLFlls4FyYyMXqdkzuBPJwNcYLgB9krjid1JmZISQOfetY/AWxG4so925XY62m1aMP
+	 H6Q6BQngdXF37Qg16/NZOIznlbJ1CBVqLFh6h1/L0zHBCEnTJjrsYXysuLRsXY1WziLBX
+	 LMn8aW7duNULtk1Fnr5UYbIyzuXA7e43dlIIoNQagqpHISOmQ4Gnh5x4M4RFF7sbCTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=SeBDylR1;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BAA94606A685;
-	Tue, 22 Dec 2026 16:42:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAA94606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dmarc=pass header.from=codethink.co.uk;
+	spf=pass smtp.mailfrom=codethink.co.uk;
+	dkim=pass header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap4-20230908 header.b=GxFA0LIm;
+	arc=none smtp.remote-ip=188.40.203.114
+Received: from imap4.hz.codethink.co.uk (imap4.hz.codethink.co.uk [188.40.203.114])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18775606A333;
+	Tue, 22 Dec 2026 16:43:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18775606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=codethink.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codethink.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=SeBDylR1
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 04196C935B; Wed, 23 Dec 2026 01:42:44 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1797957764;
-	bh=iB3fgKP2mQnQBPyHM8ltME4YqVdj2iiUSseq7quzY20=;
-	h=From:Date:Subject:To:Cc:In-Reply-To:References:From;
-	b=SeBDylR15mZ4y3lK9cWH5QYfHD63bSJqEu7AEz4rhhe7cfDlftCZBM70klxm9byIw
-	 s5fDGZOQgoXIdq+KZCjPPFPMeMsZ2vANo2bdR0gHcZxVzYhmf9ieRq0F20NG5Qaofd
-	 Ov10T9vUF3/Y42z/zIZAf/J+nmHS2vbRl1RpNMWjooLzuZQfsUqPSPXRJ63W0qYk30
-	 64VKJ0CfwnFi8FZ06CVT2GfGouHjxeWprH3biCL+QyXam2insyFqwVPq4flTNOcIah
-	 QFa1GHkd2meHqojPdEI2w1zDnlfnleMOQUDnVPcKVpLlBWns7ZBRKYiEUK4ichn20o
-	 +tOD4tArr4ecg==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-Date: Wed, 23 Dec 2026 01:32:49 +0900
-Subject: [PATCH v2 4/5] ufs: let FreeBSD see that its soft updates journal is
- out of date
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-    Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>,
-    Ali Ahmet Memis <ali@iusegentoo.com>,
-    linux-fsdevel@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    Showta Ishizaki <zakinko@snowrabbit.org>
-Message-ID: <20261223-ufs-suj-4-v2@snowrabbit.org>
-In-Reply-To: <20261223-ufs-suj-0-v2@snowrabbit.org>
-References: <20261127-ufs-suj-0-v1@snowrabbit.org>
-    <20261223-ufs-suj-0-v2@snowrabbit.org>
+	dkim=pass (2048-bit key, unprotected) header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap4-20230908 header.b=GxFA0LIm
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=codethink.co.uk; s=imap4-20230908; h=Sender:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:MIME-Version:
+	Reply-To; bh=/5TP8Wqf6UvpdJsR2hUuxwPnljaOSlFRKMGsEq+/k3I=; b=GxFA0LImcOBRW+tG
+	CvFjVOC5M2yBIOewaRCC48dkiy+wMffG0WBvrFqjfOK/mIUcV63c1nuvWNI8hK3Id0GIEXyhK5WuU
+	rrR7s5CIGFduml88DMTUuMBA/U5GB+h9F4zXt+IYg+f96onqT+SH1J7eZp2F2H9ZLPP41L1RP5ySD
+	UsUTh4hsljjXGAAlgK6Huy2G2msl+lbWBvh0wYqXr0qeU3W0TvlcrMis2KRLxBNAKOGef0c7aQ5UK
+	k2EYSLKl2l/cNdpDEDLjCerynJeYXYoLYdffOu1WbW6HDVpt6O+C76PxzMfIbFGiideBdVXvZ6NuC
+	1WpxiKkZ8yPcGJ5CDA==;
+Received: from host-82-48-39-119.retail.telecomitalia.it ([82.48.39.119] helo=localhost)
+	by imap4.hz.codethink.co.uk with esmtpsa  (Exim 4.94.2 #2 (Debian))
+	id 1xg2wp-007qYk-8f; Tue, 22 Dec 2026 16:42:47 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,94 +55,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v10 0/6] sched: RT throttling cleanup and a bit of
+ documentation
+From: Matteo Martelli <matteo.martelli@codethink.co.uk>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
+ rcu@vger.kernel.org, linux-doc@vger.kernel.org, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, 
+ luca abeni <luca.abeni@santannapisa.it>, 
+ Yuri Andriaccio <yurand2000@gmail.com>, 
+ Yuri Andriaccio <yuri.andriaccio@santannapisa.it>, 
+ "Paul E. McKenney" <paulmck@kernel.org>, 
+ Frederic Weisbecker <frederic@kernel.org>, 
+ Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, 
+ Joel Fernandes <joelagnelf@nvidia.com>, 
+ Josh Triplett <josh@joshtriplett.org>, Boqun Feng <boqun@kernel.org>, 
+ Uladzislau Rezki <urezki@gmail.com>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Lai Jiangshan <jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Tejun Heo <tj@kernel.org>, 
+ Johannes Weiner <hannes@cmpxchg.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Qais Yousef <qyousef@layalina.io>, John Ogness <john.ogness@linutronix.de>, 
+ Matteo Martelli <matteo.martelli@codethink.co.uk>
+In-Reply-To: <20261222-sched_dl-v10-0-c4cae4a69b8e@linutronix.de>
+References: <20261222-sched_dl-v10-0-c4cae4a69b8e@linutronix.de>
+Date: Tue, 22 Dec 2026 17:42:40 +0100
+Message-Id: <179795776061.295849.75148836471834947.b4-review@b4>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=620;
+ i=matteo.martelli@codethink.co.uk; h=from:subject:message-id;
+ bh=uyqrO1KdypOayEmUM5AjWGt6IsE65EA43H353ffRIEo=;
+ b=owGbwMvMwCU2KXVls3N4QCzjabUkhmytFW39UTP2st8/529fG1Vt+sv9E+fjTeaR0zPUmfaue
+ X1nkdb2jlIWBjEuBlkxRRbd2pWNdfZOk+77O/jCzGFlAhnCwMUpABMRDGP4XzHxlNKD2pBUT53k
+ DXY5EvPqv2tNnnxsuZLR9qvse6IfaDAy/Lfrmu16e3K6a4+YRKvRBIdN2qtnzjm+9MF7pZg2yQk
+ TGAA=
+X-Developer-Key: i=matteo.martelli@codethink.co.uk; a=openpgp;
+ fpr=2D7DA9817E3F4292DF4F404D9265A9834357505D
+Sender: matteo.martelli@codethink.co.uk
 
-fsck on FreeBSD uses the journal of a filesystem with journaled soft
-updates when the time stored with the journal is fs_mtime, and then does
-not do the full check.  FreeBSD sets fs_mtime at each read-write mount.
-ufs does not, so after a crash of Linux fsck recovers from a journal
-that has nothing of what Linux wrote, and marks the filesystem clean.
+On Tue, 22 Dec 2026 16:38:22 +0100, Sebastian Andrzej Siewior <bigeasy@linutronix.de> wrote:
+> [...]
+> 
+> ---
+> Changes in v10:
+> - EDITME: describe what is new in this series revision.
+> - EDITME: use bulletpoints and terse descriptions.
+> - Link to v9: https://patch.msgid.link/20261218-sched_dl-v9-0-df55d88fc581@linutronix.de
 
-Set fs_mtime when the filesystem becomes read-write.
+It seems this version only fixes patch 2 (sched: Issue a warning for sysctl
+sched_rt_runtime_us on !RT_GROUP_SCHED) by adding a semicolon at the end of the
+msg declaration. Can you confirm Sebastian?
 
-With only fs_clean cleared, fsck_ffs -p of FreeBSD 15.0 used the journal
-and marked clean all eight of the copies from the second patch, and
-fsck_ffs -fn then found 154 to 225 errors in each.  With this it says
+Thanks,
+Matteo
 
-  Journal timestamp does not match fs mount time
-
-goes on to the full check, and asks for a manual fsck.  This is about
-fsck_ffs -p; I did not look at the background fsck of a filesystem with
-soft updates only, or at gjournal.
-
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
-v2: "the copies from the second patch", which was the first.
-
- fs/ufs/super.c  | 26 ++++++++++++++++++++++++++
- fs/ufs/ufs_fs.h |  4 +++-
- 2 files changed, 29 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ufs/super.c b/fs/ufs/super.c
-index fc4e462488..0a9a1abd5f 100644
---- a/fs/ufs/super.c
-+++ b/fs/ufs/super.c
-@@ -599,6 +599,31 @@ out:
- 	UFSD("EXIT\n");
- }
- 
-+/*
-+ * FreeBSD's fsck takes the soft updates journal as current when the time
-+ * kept with it is fs_mtime, and then skips the full check.  FreeBSD sets
-+ * fs_mtime at each read-write mount; do the same, as the journal knows
-+ * nothing about what is written here.
-+ */
-+static void ufs_44bsd_set_mtime(struct super_block *sb)
-+{
-+	struct ufs_sb_private_info *uspi = UFS_SB(sb)->s_uspi;
-+	struct ufs_super_block_first *usb1 = ubh_get_usb_first(uspi);
-+	struct ufs_super_block_third *usb3 = ubh_get_usb_third(uspi);
-+	time64_t now = ktime_get_real_seconds();
-+	__fs64 mtime;
-+
-+	/* Without these the place belongs to fields of the old superblock. */
-+	if (uspi->fs_magic != UFS2_MAGIC &&
-+	    !(usb1->fs_flags & UFS_FLAGS_UPDATED))
-+		return;
-+	memcpy(&mtime, usb3->fs_un2.fs_44.fs_mtime, sizeof(mtime));
-+	if (now == fs64_to_cpu(sb, mtime))
-+		now++;
-+	mtime = cpu_to_fs64(sb, now);
-+	memcpy(usb3->fs_un2.fs_44.fs_mtime, &mtime, sizeof(mtime));
-+}
-+
- /*
-  * FreeBSD keeps fs_clean at 0 and NetBSD at 2 or 0 while a filesystem is
-  * mounted read-write, and at 1 otherwise, so that their fsck checks it after
-@@ -613,6 +638,7 @@ static void ufs_44bsd_set_active(struct super_block *sb)
- 		return;
- 	sbi->s_was_clean = usb1->fs_clean == UFS_FSCLEAN;
- 	usb1->fs_clean = UFS_FSACTIVE;
-+	ufs_44bsd_set_mtime(sb);
- 	ubh_mark_buffer_dirty(USPI_UBH(sbi->s_uspi));
- 	ubh_sync_block(USPI_UBH(sbi->s_uspi));
- }
-diff --git a/fs/ufs/ufs_fs.h b/fs/ufs/ufs_fs.h
-index b8dc354ae9..c5e9c6aab5 100644
---- a/fs/ufs/ufs_fs.h
-+++ b/fs/ufs/ufs_fs.h
-@@ -937,7 +937,9 @@ struct ufs_super_block_third {
- 			__fs32	fs_qfmask[2];	/* ~usb_fmask */
- 		} fs_sunx86;
- 		struct {
--			__fs32	fs_sparecon[50];/* reserved for future constants */
-+			__fs32	fs_sparecon[23];/* reserved for future constants */
-+			__fs32	fs_mtime[2];	/* last mount or fsck time */
-+			__fs32	fs_sparecon2[25];/* reserved for future constants */
- 			__fs32	fs_contigsumsize;/* size of cluster summary array */
- 			__fs32	fs_maxsymlinklen;/* max length of an internal symlink */
- 			__fs32	fs_inodefmt;	/* format of on-disk inodes */
 -- 
-2.54.0 (Apple Git-157)
-
+Matteo Martelli <matteo.martelli@codethink.co.uk>
