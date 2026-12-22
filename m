@@ -1,66 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797965460;
-	b=SAirzUxy0dIC57HMHDqQyHp+Xhm3BiEaDt9kNJp8XEjmK/cyzzTJGYEZ79wS/Hx/8X/f
-	 oSv/rGtjWZmuFl7zI5iaGkUeiAtYyZX8CeO/9FF3wUZ5VeygYtxzXb0EcuqvRPXFUR2yO
-	 0YEwVQQ3A1YjLQ3ZxBGynjWbSwFYnMK3h6a+pMpsha+aWLCJiTnK4dqfRXC3+h4fpk12G
-	 VIWeK7EdAgUMCcYI511FIB3zUKkq2ucNcsAaMzBx0z2lcxuQj/1NyyxIty8oGGXhrg0k5
-	 xxM8hPyBPLX77vW+VFYaxfxecuHujWOsUd168aL5YX3zPM4m2bZHaRSbkNW1J9ViTKQ==
+	t=1797965533;
+	b=nTvpBQE0UukjlikLE450fOszPFfNW9NOqa0I2V+HyTs0xBCVYaRTl+6NTxOZ7WaKyzwV
+	 T2WMBKJ4D6sZ8eJd0YBtw1/CxYBfhhioyXHFIR6pdU0FyUbwBwQugd+joIeKe6KLamP2K
+	 mp3zOK/BVr0f19cMvyZ13JnObyqUC9ehF27VAopScIkn/ttxI1s9W+3iZefD0d0HJMubx
+	 tlRi5vHl/O+o/NqKUX9nW4QJnfdNBxjp1m2OCbRwC07ZEqqHcEPLZAOI+a8Wo21jf4QLt
+	 hLIc1FiXYKGYG1zQZEHbJItv6js9AvlMo1XpsPfsVsOJDrESPPaCjWYI7OUREvxOiqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965460;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=u5hLui92xRguNetGcmE7E+dnAqHGexo9qLBFoDEQbko=;
-	b=zMWh/gqlipX8KD3WB/HzfGjwuHexYqac4dnuyBm24Al1x+ahIWixFY4CGTYxZnMGCAc/
-	 GPwngNnQyHkyWHI60/DBe+TsZbYUbFucR88g3ByVCZMGt/jJyVeirbNFQmF7JaalDdIsJ
-	 iB4ONlWsf1fdOtaJyl5tm0aEnIlkxlfzMt++wRMYl7rxjVsUZ2o2ZIJSgglm0FHGIx+pq
-	 LnQ9NtgAsyAHc+kzMBr/5NgBh+4SCyy7IqPBqu8jmTx8FjJjTox0oWXJRx5xb17FH4rAh
-	 tHUvRsHW0WKmic7ItcMV4UzegFgSfd4jB70iqtPPgBR05EmmRGKN9TqJSLwRRCm4RRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797965533;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=fbuUTaBy7DQ3QCl2TqdcSI0y4uEpGEd3IAhCZd+HWGA=;
+	b=0iFu0GMbWD7aNPryWSOO4iqu4mpN8iTE8+szlq797dIQouKM+g11nE3+MutoaVZ/o5ES
+	 APFzUfuccBKhS9ysqguKUvS2XM64d36I/k2fSJ8arVBQlwMQbcLHN6NzHB/Ufi8nvoWiN
+	 fEH+wH1pRLoYfH5F9dvvjJ8A9/alo5cko5ozvn6DgNW2FDpROcMOBXm8bkCC363YXdqRR
+	 WI2pC67ZBjNXCaK2/FiqouOd9XcCwr/biZV/gfLL/T29+ka+0qZiWrA2VImVlNBd43PUs
+	 0V1VkEVcVrO6X9GRDeKcIkFXaND/lSTqHMhet6hDFm93hFWLqcZLD050HNZLLnZOGlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXD54gN0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VPwCeCbN;
+	arc=none smtp.remote-ip=74.125.231.201
+Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54FD9606A31A;
-	Tue, 22 Dec 2026 18:51:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1D55606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:52:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1D55606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXD54gN0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 651A01F000D9;
-	Tue, 22 Dec 2026 18:50:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797965460;
-	bh=u5hLui92xRguNetGcmE7E+dnAqHGexo9qLBFoDEQbko=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=WXD54gN03VBKDJ/Jwebt+pvcaWWAzGhJuCBBzhFJ1VScP7xSBZtwXXqrYSmoP+dCV
-	 K0uqEg2ZX/Yd4/EQzgNfWBJAANorCYfVg7dDSXAmjNIuMoAbcOU1rv7eyoRgtm1Z3K
-	 JRMWigKFsQXdfpkS8Upz+vwQRZzZxURlQtD7IF0IPP7IheO43qjjB4ICI5/AtNIwdq
-	 6wDkO7cB4JXj9ZY04b84OBcrQE8P/Szdv85WEzFpChi13eFhiJnWvl3fnkx+6vtf4R
-	 cT190Q7Dx/Rx/r/N2iPSu3jNZpblJs4Rggn3JP2H8OVO0NHVsUi6lWUq9qsVj7KvZU
-	 otq47JZ6LF7oA==
-Date: Tue, 22 Dec 2026 10:50:58 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Nickolay Goppen <setotau@mainlining.org>
-Cc: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Vinod Koul
- <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Andy Gross <agross@kernel.org>, Bjorn Andersson
- <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa
- <abelvesa@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt
- <rostedt@goodmis.org>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- dmaengine@vger.kernel.org, devicetree@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, Sireesh Kodali <sireeshkodali1@gmail.com>,
- Vladimir Lypak <vladimir.lypak@gmail.com>
-Subject: Re: [PATCH v4 00/16] net: ipa: ipa2 support
-Message-ID: <20261222105058.7e79b6ec@kernel.org>
-In-Reply-To: <20261222-qcom-ipa2-support-v4-0-ac7b6601260d@mainlining.org>
-References: <20261222-qcom-ipa2-support-v4-0-ac7b6601260d@mainlining.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VPwCeCbN
+Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-57cc80785e0so295458b6e.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:52:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797965532; x=1798570332; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=fbuUTaBy7DQ3QCl2TqdcSI0y4uEpGEd3IAhCZd+HWGA=;
+        b=VPwCeCbNyqrDXLipAnrK4lbd/87KQyHvnIOWRpkM8/Ki5xiWVbXvVtC3PeWdImHCBt
+         wfAnMlgejox7Q3H0ze2jN/Z+INu1eSRbXo8aeXzzz3CO35XgAMwqqy3gzeK042V/vGKL
+         XPzliUu65dYOCpzqUtuSrluqYxLHNQRSAIhid0Cc/dqZw3m0eqZVfqs6zYPOwLnzjYGN
+         cEgIOdsWeNUjkpRWSoeiWC2Py1TpTdiajVn0M2tUljSmLnhKUWPiC/X7vuVpU8L/DQ+R
+         E3Edemm0iZDHQwKwjyvm8vc3PVa9w9HsfUEFy/dwCuxjREV31AoyaBNdXn1AYQu1guv7
+         lulg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797965532; x=1798570332;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=fbuUTaBy7DQ3QCl2TqdcSI0y4uEpGEd3IAhCZd+HWGA=;
+        b=L0Yror4Zap3/3zTBGiLZHI6TI51bOi0kQPhWd9gPn4hXv08YKlpZ9FYEsg33kbhSiy
+         VXw9K8c00NTDOmIlsTcWGecMP0jzjKmL/IhbIk4oMLgnz5E84kP8re/9FiMKe6SbfHg4
+         z+5NBraa/ThvGe1dN44PL3nqN4kIfbGTpD/I0PJvZJsYPo0XXEsnIoh2sCDvN1b0fyHq
+         5297G62gbPSx182zIggf/JyFcCd0nmfmjU+2M1ReInZ/TGSgUnJVY7nSPgZIY5TDUNeh
+         mpU+5oA7LdW2YbYwwMwXFc2sq2Zt+wrzdjrQkV8OROQQxZnHSHG44HyswNGaCfkvH5BJ
+         VP9Q==
+X-Forwarded-Encrypted: i=1; AL+hErGNzAKvhwchBChz9et6lxHocEsMHoZugAnB4Eb8pivIqCcCslSG8QEkC29PDTk960B65NYuNsOHkoMTIKc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGny8P9KvdQZYl4AM6i1TEEoJx7mYKtal6lWK63yLuPRH3cY1Dp
+	lltVMJv3zsVZ6EomltJP1vkflDJpfEt6g7r1UoQZzbudnX2pOe2g8BGg
+X-Gm-Gg: AZFdTZcXHgn6BjFSp08vWM5WGMTYePPMu13Dyf+hzHF+ERkMME1iKCY41N6ZibJGcyD
+	lkZW9uBeWEQDGHEL0G+vJvNHr6koO0xFO+tSRpwjcsjSayLtmaJOx39mpMjN5mdLNuRO1dM+0ts
+	kPysF++6dOi+v0wu3QVoGo3PkwYoZcrFwtdx1P859GSf8mhnVvU/fJvSKvvWpRmJ0YuXPYhrsDp
+	QcUy8NDaGMoMwzELqYjzCUMNC/vSKABGtqCihtWh9VzTtRK0aRisxvjSHNjFsedz0AthcJrZHsV
+	pZ4UfHO6FejGmzKbsXyfkyUprT8Yj+QPB8wCOk3G7oXKON7/M3T4m3545KTHcDOYVmEhj59MvS+
+	qwfmSm1w50Kz3LrM2w/BO6k1cBKi0Y+PG8eX8YyOry6FpHF1fLJEUaXl/JGvx0JbBEzIMR3IeVV
+	b1FcHr+Q81/lblS5QsXRNBUB33OrF6k1RcwsLrUYbLO3wiNh5NjYoRPxSHXdKF8AybO6YKt55RA
+	ci8p6kk0XuYCWM02QGiDc6UoPkahGhkWQveBnPeSLVxG24iBono0pSn6shMk0XpL32x8z1maVvt
+	DO3zwIoKRWQvhlH7CuwiGPtoKCgsoHzG8GQlGOoVcQFRuFTrIPn7E2do+zXsysp3qugbnOM/hcd
+	A1rqUhC0aQiF13jQL6/4GFvDxDsPo9TVP6ng45Bo+aijRX/4EFNnnKwcSCIMuKv6h
+X-Received: by 2002:a05:6808:1a0a:b0:4d5:295c:a82f with SMTP id 5614622812f47-589a3976294mr2883471b6e.60.1797965531801;
+        Tue, 22 Dec 2026 10:52:11 -0800 (PST)
+Received: from [127.0.1.1] ([199.244.54.128])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669e8674sm7433658b6e.13.2026.12.22.10.52.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 10:52:10 -0800 (PST)
+From: Seth Langer <langerseth15@gmail.com>
+Date: Tue, 22 Dec 2026 12:51:59 -0600
+Subject: [PATCH] kbuild: add usage message to as-version.sh
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,24 +91,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261222-as_version-sh-usage-instruction-v1-1-891df97cb242@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNQQqDMBBFryKzbiCOotirlFLSZKrjIi0ziRTEu
+ zexy/d5vL+DkjApXJsdhDZWfscC7aUBv7g4k+FQGNDi0CKicfrYSKpmdDFZXVWiJsk+1dF3XR8
+ oDKO1E5TKR+jF3/Phdv+z5udKPtUsHMcPH2W1KoMAAAA=
+X-Change-ID: 20261222-as_version-sh-usage-instruction-c334ded67009
+To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
+Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Seth Langer <langerseth15@gmail.com>
+X-Mailer: b4 0.15.2
 
-On Tue, 22 Dec 2026 17:43:14 +0300 Nickolay Goppen wrote:
-> This series adds support for ipa2 to the existing ipa driver
-> It's a modernized version of this series: 
-> https://lore.kernel.org/netdev/09719f6e-a886-68b8-3fb9-cc0a92db41af@ieee.org/T/
+When manually invoking as-version.sh while investigating
+assembler detection, developers may not know which
+arguments the script expects.
 
-## Form letter - net-next-closed
+Print a usage message when no arguments are supplied,
+without changing normal Kbuild invocations.
 
-net-next pull request for v7.5 has already been merged, and therefore
-the net-next tree is closed for new drivers, features, code refactoring
-and optimizations. We are currently accepting bug fixes only.
+Signed-off-by: Seth Langer <langerseth15@gmail.com>
+---
+ scripts/as-version.sh | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Please repost when net-next reopens after January 4th.
+diff --git a/scripts/as-version.sh b/scripts/as-version.sh
+index af717476152d..d3deb901ab64 100755
+--- a/scripts/as-version.sh
++++ b/scripts/as-version.sh
+@@ -8,6 +8,12 @@
+ 
+ set -e
+ 
++# Runs if no arguments are given.
++if [ "$#" -eq 0 ]; then
++	echo "Usage: $0 <compiler> [flags...]" >&2
++	exit 1
++fi
++
+ # Convert the version string x.y.z to a canonical 5 or 6-digit form.
+ get_canonical_version()
+ {
 
-See: https://www.kernel.org/doc/html/next/process/maintainer-netdev.html#development-cycle
--- 
-pw-bot: defer
-pv-bot: closed
+---
+base-commit: 72b3a0e6557f818be7b3c23b27c6e65cb9b501c4
+change-id: 20261222-as_version-sh-usage-instruction-c334ded67009
+
+Best regards,
+--  
+Seth Langer <langerseth15@gmail.com>
 
