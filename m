@@ -1,53 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797965312;
-	b=5oJPrZc3WEpQJcEsAiUOQT09fYF+7DRVPTiiRSWKwAnTLjcb9RDHzTVqVvDuI6arrlrA
-	 xaOHkX+0L7+Ii7AOo8+O/9BeRrMz7SVp9HhzavECa85IFsf7SNzAgONFcVhYUnUUU+6b/
-	 BEjKzYtBXDYGEyYfJOgYH8VKIKY3RARK985dCm1i1K1BqFE0c4Zr1Xn1P5eGCvT0anyZi
-	 ioJh6Fc+HWgN2cEno5tr0ZvPTORTn7/WGrqN25c31nA9Qv70xq2xNmxKbclN47NCbxA6Z
-	 JeR9Jh0x5/iChAMjCHaeqN6sp6daDBcHMV9PvEyfucrqIQE7KOuVdLOsfeM13Vn2LKA==
+	t=1797965334;
+	b=UaFT532eAtFGhczd7vY1Yj49zr0xmJ4+bJpeF300xa6cr6T1ZO0t74DXOFuu63huTxHY
+	 qE0SCBC1HMeJJnKzREzevNnLyOzFX3zMi+E/MAOXWNsmtGmqdC5qkyWhnvYlY/TjZpwIV
+	 Qx8pplE0kjImcWdsoZEgp8GM3wkAQ3GpwNeNWaA/gRzXCPK9sl949vkWHiJYlLSKmxJIj
+	 RelQX3aTd8z+pRxidJYjK6l6ilZ+jIDCjlwqa3KZcuAq3QycgbTzxmdksq9sKNnkedlYC
+	 7AFffDqUVS5/uc1tZeSGSek2FJEqZ8rWKDDII2A4+UYtVrC0WICio9NlT3Fo4rfZLHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965312;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4GLcbeXbFmiQnU6U7aUuJ7s8aQzlqm5ei66A2laBAHc=;
-	b=aty2rYM+YxfY1gom9EMjzvw8yneFoZ5iD+DLS10jCRcm8DtThUGrzXluRsMkA3MwrVuN
-	 zMWSFgbpPfKXtxrVzH+W+vZJdvOFJAs9V8XGObL3/uDDODlYLTYrNi/IndITLzIBe42Un
-	 IOJkCWjMYhC2/ImgkCjM3eveN/j0wZTxwPG77VyGylAGZflkqbk1CMnmeglr7njidNGxL
-	 clakcRfNLSJTcoGrYEGE+ez2Mja1fiw92OrNUcLKDPYUqMVTT5sKF9eojlnidg8niatuh
-	 0GO0P+I4pagM0RfoCKfb4aL0M7z3CopG9mGUPT9+pPSUYdUVcdvhs07bsAwKWc9YnEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797965334;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=fZQ/uwOez7FaG9uYvhse5+MZJjIRvNxfz+hbtxGBDJw=;
+	b=aCI3Oda+3jt8mn4d+PMJrNXRdpSCBD92+Qax2V77LwHX2804CAsjvUwlBe94gZBvDZPC
+	 XjtD+4IexS1HpKk5b5wIQ3LAUd1MHFkZANVsCZUsayyDntdE28Q4RrvSezsZ6drJ5yB+G
+	 GVQZvGuJex8zFelYxQfHpNq5PGISkfX0rqy/fAI30XShLsknRd5A+mGQiqgP4B8p2isw+
+	 Ks7E5iRKVigrSLwX6LNtSho8CvkDWH1RCk9/mdIXKJk/UOUZxBpl8RAs20cMl24gUduBz
+	 EVlUlR5EBlXS4jp2Isln3oVW9JixPooNx+SKWmClX1BpkRv9FgB/n8D+Tp3db3+XC7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zf36WpWl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=qt0WwIgb;
+	arc=none smtp.remote-ip=109.224.244.123
+Received: from mail-244123.protonmail.ch (mail-244123.protonmail.ch [109.224.244.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C91AA606A31A;
-	Tue, 22 Dec 2026 18:48:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24288606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:48:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24288606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zf36WpWl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB3FF1F000D9;
-	Tue, 22 Dec 2026 18:48:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797965312;
-	bh=4GLcbeXbFmiQnU6U7aUuJ7s8aQzlqm5ei66A2laBAHc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Zf36WpWlz8oqNGgkABY3XPgNb/jrGtW7seUHwi7zDX6M4Miu9WAAbR4Hq6yGh5Bml
-	 +dwQ+1DSKjFfQsgE6I1BPpTMscXIm+4l+jJqgeOhbehvTOPOuA2c8tYmMVldpad3RG
-	 W9gDBKz5ZuV/ymVzincupWSvr3e807I0R9HnRDVuaDovgGORb2mOgsG0gkAGI/Tuxr
-	 d6lN3Wg+PGnWHrVzPkxuh5P81nnJoqAuEZkGggbaWV8QPZz5j0yJb+anxcltEchMu9
-	 bzVk1tWziergMIuYFJ0cH3Osr9ePFF+PqisirTjVP0BJG7nS8Boibf39Eq6QdHrX/7
-	 j6vA+lzSVaUeA==
-Date: Tue, 22 Dec 2026 08:48:31 -1000
-Message-ID: <50e92efa2fbec41802a865ceec2c0a61@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 0/8] cgroup: don't hold cgroup_mutex for cgroup.kill and cgroup.freeze
-In-Reply-To: <20261220020240.1706607-1-shakeel.butt@linux.dev>
-References: <20261220020240.1706607-1-shakeel.butt@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=qt0WwIgb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797965330; x=1798224530;
+	bh=fZQ/uwOez7FaG9uYvhse5+MZJjIRvNxfz+hbtxGBDJw=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=qt0WwIgbaYx6dl+vV0NIflB6U4CbZlSTF1heAWmhbJ7bnL1erGwAWK6h8LfczQ9Rj
+	 0qwTMVpLbuIVnNd7uf7Up7SdYmCyL1KEdJnoJIPC6UNNJFF3hdbDM4DHALG/oQ39yz
+	 F2HXL0J7ViULys0VAi6Uvw7tMe74iDDSkT79BHFWQLAWSw1idFJ0AJdiHVUbMUykXf
+	 UCuO7+FsoNpHXZsbZKl8tLA6AmqOk0mFixiOh3PDU45+Cqolg8PI+b8ppxq54+bWYB
+	 oiQ/9PC2FqsraKvxWBT6C/Jd+x7ikEY6R2PS/EWOOOS/bXBAaPdVqKXyNRhG7vwh6z
+	 54igr5qJWI5lA==
+Date: Tue, 22 Dec 2026 18:48:44 +0000
+To: yaolu@kylinos.cn
+From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+Cc: harry.wentland@amd.com, sunpeng.li@amd.com, alexander.deucher@amd.com, christian.koenig@amd.com, siqueira@igalia.com, amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] drm/amd/display: Fix dm i2c adapter lifetime on teardown
+Message-ID: <8A-eyMHUFadmZ4JfX95A88X9VphuV0jVtYGoExsQN5nFSHF9qojpZgryvbZSYN9vCQy_TfH0r5Ettbbs7Ro1OMQ-kJOjsNE5Py67YzJwIw0=@protonmail.com>
+In-Reply-To: <20261111021925.63610-1-yaolu@kylinos.cn>
+References: <20261110070204.307887-1-yaolu@kylinos.cn> <20261111021925.63610-1-yaolu@kylinos.cn>
+Feedback-ID: 19860221:user:proton
+X-Pm-Message-ID: acb0edc4d6773308a68b9d5944f880246484284d
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,57 +64,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hello, Shakeel.
+Hi Lu Yao,
 
-On Sat, Dec 19, 2026 at 06:02:32PM -0800, Shakeel Butt wrote:
-> cgroup.freeze (patch 7) doesn't serialize its writers. New cgroups
-> inherit the freeze state under css_set_lock. For each cgroup, the walk
-> sets the freeze state from the cgroup's own cgroup.freeze and its
-> parent's current state, and updates the frozen state, in one css_set_lock
-> section, then sets each of its tasks to the state of the cgroup the task
-> is in at that moment, and wakes the task up after dropping css_set_lock.
+I tested this on amd-staging-drm-next (e7b61e848adb) in KUnit with
+KASAN, using a mocked DC. I have not run it on real hardware.
 
-Two problems show up without cgroup_freeze_mutex. Both reproduce with a
-sleep added before the walk:
+I can reproduce both use-after-frees from your commit message without
+the patch. With it they are gone, and the adapters no longer leak. But
+I found three problems:
 
-- 7/8: A second write of the same value returns while the first writer is
-  still walking. A second "echo 0 > A/cgroup.freeze" comes back right away
-  with A/B still frozen and its tasks stopped.
+1. When the driver is unbound, i2c transfers can now race with
+   dc_dmub_srv_destroy(). DC register accesses check dc->ctx->dmub_srv
+   without a lock (amdgpu_dm_exit_ips_for_hw_access()). Since
+   e4ae30a12aa9 the adapters were already gone at that point. With a
+   sleep added between the kfree() and the NULL store in
+   dc_dmub_srv_destroy() to widen the window, I get this for both HDMI
+   and DP:
 
-- 8/8: P has no tasks of its own and its child C has cgroup.freeze set
-  with a frozen task. On "echo 1 > P/cgroup.freeze", P reports frozen 1 at
-  once. If "echo 0 > C/cgroup.freeze" comes in before P's walk reaches C,
-  C's CGRP_FREEZING_PARENT isn't set yet, so C thaws, P goes back to
-  frozen 0 and the task runs until P's walk gets to C. This doesn't happen
-  at 7/8, which reads the parent's state under css_set_lock.
+     BUG: KASAN: slab-use-after-free in dm_read_reg_func+0x16a/0x270
 
-So, the mutex is needed after all. Can you bring it back with a comment
-which explains why it's needed? The above should make that more obvious.
+   Moving dc_dmub_srv_destroy() to right after your
+   devres_release_group() fixes it. Two more frees then have to move
+   with it:
 
->  - Moves inside the tree: a migration, or a CLONE_INTO_CGROUP fork, bumps
->    a counter in every cgroup whose subtree holds both its source and its
->    destination. The kill walks again if its cgroup's counter changed
->    during a walk, until the writer has a fatal signal pending.
+   - dmub_bo, because the IPS exit code uses shared_state in it
+   - dmub_notify, because after a failed init HPD work can still do
+     AUX transfers through DMUB and read it
 
-A writer inside the tree gets SIGKILL from its own first walk and doesn't
-walk again, so a task which moves inside the tree during that walk
-survives. With a sleep added after each cgroup's task walk, a task moved
-from a cgroup which hasn't been walked yet to one which has is killed when
-the writer is outside the tree and survives when the writer is inside.
+   destroy_workqueue(delayed_hpd_wq) should stay where it is, because
+   that work uses hpd_rx_offload_wq, which is freed after it.
 
-Patching this up in the loop becomes nasty. Kill and freeze are doing the
-same thing here: push a state down the subtree, apply it to the tasks and
-catch the tasks which get in while it's in effect. How about unifying the
-two instead of having kill piggyback on the freezer? ie. the cgroups get
-marked as being killed the same way they get marked as freezing, a task
-which gets into a cgroup which is being killed is killed on the spot, and
-both go through the same walk under the same mutex. Then,
-subtree_migrate_seq, the re-walk and the fatal signal test can go away.
+   This touches the same lines as my delayed_hpd_wq patch [1]. I can
+   rebase mine if yours goes in first.
 
-Thanks.
+2. dm_test_create_i2c_oem and dm_test_create_i2c_hw_bus crash, as
+   sashiko-bot said. They pass with this in dm_test_create_i2c_setup()
+   and without the two kfree(i2c) calls:
 
---
-tejun
+=09ctx->adev->dev =3D drm_kunit_helper_alloc_device(test);
+=09KUNIT_ASSERT_NOT_ERR_OR_NULL(test, ctx->adev->dev);
+
+3. devm_kzalloc_obj() is not in amd-staging-drm-next yet, so the patch
+   does not build there. I used devm_kzalloc() for the tests.
+
+With these changes the race is gone in my tests, and I see no new
+failures in the amdgpu_dm KUnit tests.
+
+Are you planning a v3? I can test it.
+
+I used an AI assistant (Claude) for the review and the tests.
+
+[1] https://lore.kernel.org/all/20261216-dm-fini-hpd-wq-v1-1-f81714843530@p=
+rotonmail.com/
+
+Thanks,
+Eren
+
