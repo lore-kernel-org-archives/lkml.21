@@ -1,105 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797948579;
-	b=J48uKooWnaMcU0sZaBhXaWiyodJTNJZORU2iRL7aOYSjI8otalGBiZ7OziQSjgNMfidT
-	 Ah85V1xUEWAcJspmEGHl14uY4NmfUQTkPHBNKmgjBE8Jiwr54Q+IH+z/joR468UTCx/em
-	 ZlaM6qYcxO2njLYg6nWm2vA0WSOao1Ns0zc9XH39zp9szGbPhXItGx4Bfnj9Dpp52AwY8
-	 11dgpiCqZe7vD5TUJ03xqk63RqgtG3XWO02c9VokkJdTC0kJ5HnHnb+y++0uj+NRXGT9v
-	 onXL33Z+tU8rX65g1IBvldJHqwYxO4yZ24MPvSBMy108kKrlwoUsBHvf4+DuvG9ebww==
+	t=1797948650;
+	b=gmSvBML1VcOeYWRhg/xaq27ZbYlqkGalNSassdvrSIzr8A1sXHMiNuWcBx4VOpCwz4Cr
+	 za8jNyFD+vwmPFDiE8gR7Q03jThTxSUvF+LbxcZVFgl/NAur2Sidxkl4a7LmeXx6sagYQ
+	 5Az30xBBsh/R7eCfPhqid0ymAl6lqFVR1eLqcCYUL/4DmzKE9Tq2EW1lLYUvERJAidSDf
+	 VRYG6FABlj/H94CCEnOD/3NkwbPAHB/OUKxKYAgLzNdIwdnlnIwJ/kQuGwtkhNJw14LQw
+	 Lo5dHmzBBdVJy6a/w0MDVbxTJAiiFb0YJRRU95uwim1DM+i3qfJRiqDc0ycD1SJBSdA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797948579;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=oKSEWZaQhdPujkycH52yOhVapcRSybMyd8MrpuZxJSU=;
-	b=PoOPreI2C0K8JupxzE2AkqTZ5fCcwubUEvf4Nxfz9bCjLVRL7zdksAg2CAIhacpQH0+A
-	 C5WqKZyrjJJbnoHGMkQ88m0j3V1PLNlZVlamkGa/jwWkhf4BiR0NQ4n3WOIdx5y4fIZS7
-	 1oISHXF8qBDp4zja2Qf9kDS0C47DXrXgnVcR8o93m/HpUW1CEHM/caoGA59CPb6BQjpMp
-	 n0SnsGAdRr9RJZej+drZV0FXpkg6WXJsoVTeiJrHW4ypD7Rl5wJiYtKzMeSeSG30OZ6tb
-	 xprdAWDO0qdTZuxOwuKgvMg3cZQwzLExxwd9hK+zzzThIa2W6+iT2n4tgADou1cor5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797948650;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=ULKNzbtmQCA/XbGwIaQO8EAHcUfS68W/ArdgorO1o3s=;
+	b=19gRx2MtalmcfCpsfafS9iFL0fS5866hyUyvQieatZjCLfJfgms6pEFMzjgvMa9M56YA
+	 NWQo9VcFu7jAfuuKM//AkmZ9kp4WiBTIBSt6i8GiJLLQnKHa08w9KpZmpV6skhABuy7dx
+	 ojexiVJ5PZ9XtJX/CITy4Lq6rYoB4auxiRWZKt7E/6QDfkISDlj6KEgK/Bq+lKpbOJKZ5
+	 m2AY7vV245jZsStKyVAlOVxF1lXyAm8UTG+tX0citdCkhbXd3K8LnmiODtIHXVAceMf/q
+	 k+zig/6tb7LKssNb3pMS6yaT7TKF56kintkPQdygGD2dDfTmD27gwV8C5aAL+OVF+/Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z8iNbByW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKvdYNht;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE0FB606A31A;
+	Tue, 22 Dec 2026 14:10:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKvdYNht
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797948650;
+	b=VrwyCsYYnrL1RPynlQl8gfLmNTSECjshDBEFXXOxxeduCK65UD3rjzGJaqJ9wifA/A43
+	 yN+AoK9TBKOFQ4f+Cq3jR68aYtZC1/IjQ1YhC25F/NKCRB3ZRfwmX0VlGIfInfYKVBet8
+	 rq5n+hlZV3K7XiILpX2hdSl2eDWD2CDmZWL2vs9iUecb0crcSxJ+UQcp1MSLAm8s7lzk2
+	 Y6G+D7RJ0te7/YunBJq6DZP8BNRP/0onNJ4Cm45dOwUVOXl/vG/DrvDsfKvBdwD/xksCv
+	 JhidWig4Ze6Be18yCJ6K/8UqoUhsVEg0ZLcu6jQ94N7ynPwvlD7QRUzTyJ6klIa/XJg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797948650;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ULKNzbtmQCA/XbGwIaQO8EAHcUfS68W/ArdgorO1o3s=;
+	b=0AJAnjg8eQbFZpdGlelW0xPwQsHBAh5avwKFM8oyWbNE+bjgQFXnt01iXzNHmvAOcqcZ
+	 Nc6rxqiS3cw8kb99aXU2zzxb/BbpgLalCf5Q0g5WWgnXLGvBfahf3HQhj1X1GW3qrn6/R
+	 SEnLUsPwmyRsZ8W2O7K0cR4NgBWJtG8sUIszTw38aJjUXAdxZHZP+g0ob7rUKP0aUn8dy
+	 332cvBHdKIj08lemNIVMyi14H4axcDoE+1NVsbhaR871UQ2cxfph5YCDy5wK/Zq9VbuHj
+	 wZo3qG+fYWEZ6XBODpGo8mUpyvG0558YMU0ZpauYIQRLmfEU/8KyRFBnPbeziRH2X/Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE8A606A338
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:09:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE8A606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z8iNbByW
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-6820ba17bc0so889345d50.2
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:09:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797948578; cv=none;
-        d=google.com; s=arc-20260327;
-        b=efHIhvt97GESUPCxlDPJrCM2NSZ3aPuIIerKppe3U6xfeqzgCHxx1hj5TcNlsgoc7y
-         hbetzTzgtzZahvMk6YXnH3ITdcFBYOW8KQpljiXEv2V4gu1vuWn5MIHZ5dI21wA3oOlD
-         XU/n9SxJqW64WSIjicIBdGdM/wR16z9lvoPLXTYWII0JRHJR5KPc7V1huAbXnJy5uk8D
-         cv08FWtpUtq5yqv+fmOAIC/4Ji+wggZDA4eHYZCrop47Y+2Z1i0VlYKUK7uHNhaGZs1c
-         ofI5vs2umtNURKrk1S7HKD0WQrSbIbhsxGWhFn9PFvGtVRQMR59yhu8SbTpojTUkgvmb
-         m8tw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:references:in-reply-to:dkim-signature;
-        bh=oKSEWZaQhdPujkycH52yOhVapcRSybMyd8MrpuZxJSU=;
-        fh=tzw44/K1b7E30VtO1KDKTS2FrQgGRUlGXrW3n0ykx18=;
-        b=F1NA6fJnbBxMTc0cIRPA5Yg1SkVSxvPS4B7IOScRSObChnECZUeoBvNnBuvwhB2dO6
-         1affIUAVU5XKHHiMBy44eKMH79SyWYz/FoIDkW/HT8Y5N902/arQsWAdj1qSjcosw4BB
-         afuWS3IedyxUhzr33XUi1ABhhQY+eKz/s7AYJt4TZ+Y3eLnQO9v/lp0ei9IISgm9xl2T
-         LpaIou3Gdji6iaUjHu/cCHxA6nh1upkWtXrXYnW4ryHfgGFCzwUSmF2bwujps3m/RDWf
-         au5SnI/6sjaYDKAjqgPf/4pS/3upvE8b5LNltPfv7Tu+TubIb35A/DK/Ekbu1jdhzmyR
-         dDhg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797948578; x=1798553378; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:references:in-reply-to:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oKSEWZaQhdPujkycH52yOhVapcRSybMyd8MrpuZxJSU=;
-        b=z8iNbByWqwjCkcArFdvwAK6eSD3EcV//kFjPMHGT3lbVM88IPmbCp+EMJLOvIVF8fi
-         biUpWxfJBgE5Z/6++UQ55QolMB1uWzw9vk9xPl9CFvo29cBCt7yfQRKIcgciiEcX7skD
-         nP3o599xrVcIuvTLQ6fU0y+PvsobF1PxCESRFFX7Fz00IYupRKn6Ctgy45QLIUmDPhMW
-         luqaeQMSKWz7IkJpmvLUv+Pmo23zGl/5AAzMvEvwcfpx43JQqxpRa2U7keVCUY7g47NZ
-         nB/GcrcMS6YQ5Tu0pfla2qi90omM92yQS/MqVeSipMiM/FQ1aS/yTwwJJNeQhLICXhLp
-         Gw3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797948578; x=1798553378;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:references:in-reply-to:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oKSEWZaQhdPujkycH52yOhVapcRSybMyd8MrpuZxJSU=;
-        b=NZIn3PcyyjEvZiYamj0968JhwfMXO0cfFu6xAdMeSF1OdZ7xLWg27kfqrZ8uH9XaXT
-         HgerdHB7VyLpXZF8x1WKYOl3Qq1SXGo5o7lU/UotX5wHkuyWXl31dU0bF/zZW5XOE2NF
-         IrwCs5aCAcGIjttEa471r1/JmCJdl79H5MD+sib6RU2BYwl1GVhHRScREBFapwZ2WCIG
-         iVFzekyiMpPm46nh6Wq/uyz+Xcjm7GR3/Tpd2kr/KXi84hJAEKodtyarCXS0ycxEFEti
-         T+UX0BtRVuy34EYqQ7IZYGrj2Boa0P/CNYes8HsLBXzdE+9/3fM31Qq21HjW7/MLeQZu
-         EFaw==
-X-Forwarded-Encrypted: i=1; AL+hErEuNqxxGVpVjsg+kkEa+GUoRflMvdlaZNjB1y/Fvdez9R8qXGJg05zDxRv+tnGks1tzdLf+Wnx7r0CFjjI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpUn1iOEEZGPdrEQ2WxWhsFPzn3qlRp8LquyLQvhRwpEmINkKJ
-	aBz6i4tCHyhtc0poKacO8UaA7GLRJc/hZ9aP7fZyAf6UlUP6Xsine1oLtoRy47o8F7RLW6XsRdA
-	n9xkwKtpV4unqYBFDiMdP5j6CFyuuJhA=
-X-Gm-Gg: AZFdTZcHIIb7gFq9QyDvS+jgQFAmjsVVog5DMRFOLBxqawRsiSH37F4d9VlsfRa+kSd
-	zZmYzo8BRIChEIrkbqefYT1yRU8D97EvvjP7bcGTnyNO1QM7/9ucIEX75YXLCTzSwe89+0Frywq
-	JI4G/Zjc0oqzrNfRwUdnzcDZAuL9ECpd8aZlXtKNXW0oW7pfKRuXsdBm+Tt6YwZ2PZ7RQZoxgsA
-	Hg2Rvr4Xw6uk58EaYequZzSImp+FSPloRzovkHPstwRjsHMIPdLL+t7FBxRZIYcvQLYisz6uEu8
-	X5fO2D8ejiH4uF3DSrH+hM8yEHL/iOmKM+fg7CAp8ie34wvkVWechCIou8rHmZbJhJXEHguNdNC
-	pOcnaok8xVxgPW8zQZZDJlWH3rNLotU4wzFZR695xVdTcIXD+dwwGPtyhM5m1SQ0wsJkiE6rKWk
-	uo1w==
-X-Received: by 2002:a05:690e:b88:b0:680:c934:283b with SMTP id
- 956f58d0204a3-6820eb7d6d5mr873679d50.92.1797948577826; Tue, 22 Dec 2026
- 06:09:37 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 22 Dec 2026 06:09:36 -0800
-In-Reply-To: <CAOCJsgwxy9tYUuaP1jjjo=BfiqG-iGfTgL=E3530Oz01MX6jcA@mail.gmail.com>
-References: <CAOCJsgwxy9tYUuaP1jjjo=BfiqG-iGfTgL=E3530Oz01MX6jcA@mail.gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 2B0531F000D9;
+	Tue, 22 Dec 2026 14:10:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797948650;
+	bh=ULKNzbtmQCA/XbGwIaQO8EAHcUfS68W/ArdgorO1o3s=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=TKvdYNhtZqagY7odGehsVgJ1jBesS1/CHCA34uqj/BHGMprzWd8+cMTenyI2QCpOB
+	 ZAfT/9taJpSTCFKP/EDzo9nmbD8OlD0BUZd4PrzYAPyW2WcXXyf/WsKvXyMng+oOBw
+	 KO9DHMGwoUoKAKCJPesu2Ab1rvV5v0o945B416rZ2jDZzZgfbDr8KVu3EQiZtALZuT
+	 hZPdJFQ+Cxfn4dOAk9onFBirT2o2VPYiD8+z0GXZ9naq20vMu3rN3RvzFMFrdGdv92
+	 lkAJFHnWqSwCOuqIGGLIvTdjKwDAwG7VAsaA38o/Y4dZ3mcvKsXGC1eEH3qFPzzXTj
+	 Su3FIrYxV5XwQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id ABB8D5682E;
+	Tue, 22 Dec 2026 14:10:49 +0000 (UTC)
+From: Ahmed Abdelfattah via B4 Relay <devnull+me.ahmedabdelfattah.dev@kernel.org>
+Subject: [PATCH 0/3] regmap: Fix the cache after failed raw writes
+Date: Tue, 22 Dec 2026 16:10:40 +0200
+Message-Id: <20261222-regmap-drop-failed-write-v1-0-7a0782c6d469@ahmedabdelfattah.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,83 +83,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Jyothi Bommisetty <jyothi.b09052007@gmail.com>
-Date: Tue, 22 Dec 2026 06:09:36 -0800
-X-Gm-Features: Aa3M54qunHCzNzxj9AqYedRXO7tz4ZfIcl5QjgM5aHDMApfUda1I62ekH0cj5I8
-Message-ID: <CAOCJsgz0-9_PdCm1Fp4n_gJ-_zgvL2f62vxoiZbHfCnkA9vqmg@mail.gmail.com>
-Subject: Re: [PATCH] ecryptfs: fix use-after-free in mount cleanup
-To: code@tyhicks.com
-Cc: ecryptfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	syzbot+baa24e4b7e349e388442@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqDMBBA4avIrDvQTImBXkW6iMmoU6qGif0B8
+ e6NuvwW762QWYUz3KsVlD+SZZ4KzKWCMPipZ5RYDHSl2hARKvejTxh1Tth5eXHEr8rCGO2tts4
+ 525oAJU/KnfyOdfM4nd/tk8Oy/2Db/uQDMVR8AAAA
+X-Change-ID: 20261222-regmap-drop-failed-write-d53657775b1c
+To: Mark Brown <broonie@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>
+Cc: Johan Hovold <johan@kernel.org>, driver-core@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797948649; l=1872;
+ i=me@ahmedabdelfattah.dev; s=20261106; h=from:subject:message-id;
+ bh=U5ZNaflA7iunkpa7gl78DCCVIH9VzDp4vGIaztCLr/Y=;
+ b=1ZQUlfCnK0VPzW0UY6c7yFKWqOveByrUEzmG7JKFDX6oLlwTKJizryO0D0a9g+2wCzga7/jB9
+ XSr5m6F3SdHC6eWCiF09N5MDYEAFAjUoZPF4yS4Ty+urCv5Yqq9kUQL
+X-Developer-Key: i=me@ahmedabdelfattah.dev; a=ed25519;
+ pk=DHEHKU4PddrkJ/iYMZpwyyXsFyIQ6ySjTttKLrt9YqI=
+X-Endpoint-Received: by B4 Relay for me@ahmedabdelfattah.dev/20261106 with
+ auth_id=1438
+X-Original-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+Reply-To: me@ahmedabdelfattah.dev
 
-Hi Tyler,
+When a raw write to the device fails, regmap drops the registers from the
+cache, so that the next read asks the device. It drops the wrong ones, and
+on some error paths none at all. The cache then holds values that the
+device never got, and a good value of a neighbouring register can get
+lost.
 
-Just a gentle follow-up on my patch addressing the use-after-free in
-the eCryptfs mount cleanup path.
+I found this with a small module that lets the bus write fail. This is
+the cache of registers 0 to 7 with a maple cache on 6.18, after a failed
+write of register 2 (it held 12) and then a failed bulk write of a2 to a5
+to registers 2 to 5 (-- is not cached):
 
-The proposed fix handles the ownership transfer of the filesystem=E2=80=99s
-private data after sget_fc() succeeds. I validated the patch locally
-using QEMU, KASAN, and fault injection, including the affected
-super_setup_bdi() failure path.
+                              0  1  2  3  4  5  6  7
+  before                     10 11 12 13 14 15 16 17
+  write fails                10 11 -- -- 14 15 16 17
+  bulk write fails           10 11 -- -- a4 a5 16 17
+  same, without gather       10 11 a2 a3 a4 a5 16 17
 
-I would appreciate any feedback when you have time to review it.
-Please let me know if any changes or additional testing are needed.
+Patch 1 fixes the range, patch 2 the error paths that did not drop
+anything, and patch 3 adds KUnit tests for both.
 
-Thank you for your time and consideration.
+The new tests fail without the fixes and pass with them. All regmap KUnit
+tests pass on UML, and on x86_64 with KASAN and lockdep.
+
+Asynchronous writes have the same problem and are not changed here.
+
+---
+Ahmed Abdelfattah (3):
+      regmap: Drop the right registers when a raw write fails
+      regmap: Drop failed raw writes from the cache on all error paths
+      regmap: kunit: Test the cache after failed raw writes
+
+ drivers/base/regmap/internal.h       |   5 ++
+ drivers/base/regmap/regmap-kunit.c   | 134 +++++++++++++++++++++++++++++++++++
+ drivers/base/regmap/regmap-raw-ram.c |  25 +++++--
+ drivers/base/regmap/regmap.c         |  47 +++++++++---
+ 4 files changed, 195 insertions(+), 16 deletions(-)
+---
+base-commit: 91c93871bc4f958ad8b2d930d70d08c2fcc5c920
+change-id: 20261222-regmap-drop-failed-write-d53657775b1c
 
 Best regards,
+--  
+Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
 
-Jyothi Bommisetty
 
-On Fri, 20 Nov 2026 10:47:38 +0530, Jyothi Bommisetty
-<jyothi.b09052007@gmail.com> wrote:
-> When sget_fc() succeeds, it transfers ownership of fc->s_fs_info
-> to the superblock and clears the filesystem context pointer.
->
-> However, ecryptfs_get_tree() retains a local pointer to the same
-> ecryptfs_sb_info. If super_setup_bdi() fails, deactivate_locked_super()
-> can destroy the superblock and free this private data.
->
-> The subsequent error cleanup then accesses the stale local pointer,
-> resulting in a use-after-free.
->
-> Clear the local sbi pointer immediately after sget_fc() succeeds,
-> so the error cleanup does not access memory owned and freed by
-> the superblock. Also remove the redundant call to
-> ecryptfs_set_superblock_private(), since sget_fc() already assigns
-> the superblock's private data.
->
-> Fixes: 2ccde7c631f9 ("Clean ecryptfs ->get_sb() up")
-> Reported-by: syzbot+baa24e4b7e349e388442@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3Dbaa24e4b7e349e388442
-> Signed-off-by: Jyothi Bommisetty <jyothi.b09052007@gmail.com>
-> ---
-> fs/ecryptfs/main.c | 8 +++-----
-> 1 file changed, 3 insertions(+), 5 deletions(-)
->
-> diff --git a/fs/ecryptfs/main.c b/fs/ecryptfs/main.c
-> index 5f37cddb9..bfc125462 100644
-> --- a/fs/ecryptfs/main.c
-> +++ b/fs/ecryptfs/main.c
-> @@ -468,14 +468,12 @@ static int ecryptfs_get_tree(struct fs_context *fc)
-> goto out;
-> }
->
-> + /* sget_fc() transfers ownership of sbi to the superblock */
-> + sbi =3D NULL;
-> +
-> rc =3D super_setup_bdi(s);
-> if (rc)
-> goto out1;
-> -
-> - ecryptfs_set_superblock_private(s, sbi);
-> -
-> - /* ->kill_sb() will take care of sbi after that point */
-> - sbi =3D NULL;
-> s->s_op =3D &ecryptfs_sops;
-> s->s_xattr =3D ecryptfs_xattr_handlers;
-> set_default_d_op(s, &ecryptfs_dops);
-> --
-> 2.56.0
