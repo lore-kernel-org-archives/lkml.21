@@ -1,94 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.37.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797900362;
-	b=hcHRjhuD3BDFfTc4FHpwaa+2R838B+PWOoL7sJ9BecDaDqE5kYnsR6h8CZ1k217GKKEz
-	 ZWYzKuktqJuMc56jECypCclXgqqzuVCf/xeFelChwNMkzctvpdzmkni700iQB5IQPUznB
-	 9sbKAj+zcM7C2CnItaDBgnZrkOIy7x6xTic4rTUFzEc8nq6u63PfidHSzYECcDWP057pR
-	 YAvClHQeMVxsW7HNENMFxEhnLBC4z68Or+BiNSUBCNcqEjXwi54YZ9XhGvkgQt+oJFM3L
-	 WNjkoi/d56zdnb+ug5pSPBlW9tSvx4k/26zeE4d2DSiXQjj5eSRZQ40YPX8W6+tsgFg==
+	t=1797900563;
+	b=bvJHbRQb+b0tQmU4XyzYgymvAnTOsz651cbAoXtsveaxp+KlIHuYjI4nUGv38OxNtwdm
+	 NxrH2ELM5SK5Jnunc5p/3QAIFSdmgtfW/geGb8KzQ1WcgAkEYuR2eed2FMbfWKgd05oRO
+	 GiCUYwhDA2WEB41qBkouqSd7fCOdUuTdLrCnxQ0z6Dex6whEFncbnnVo0EO4ieZiHC5ag
+	 0XLSVMrkPMCD0aJ9fsySH2ElC+lBxktwi6DRUZsy4bgw1vJ9Pf1bZ11c/GW3I4/gYZ/pE
+	 QkwgLYO4EuGHyj/iXZxMoZsqQGWSUvg9uUJBn/4cCPsPV0Ym0HCoPRPbMQ6ZvhwhRPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797900362;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:Reply-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=nqR8izVTdWyV7zyJU+C40GocEbYPbDPAU/Lvf0w0S1o=;
-	b=2mK82KoX4ci9mYH0S5odp48YBdO5R50J/oTYEX1iI/TrGKHb8dBJMqZMlayFe6jdSdTE
-	 h92F0jLdsUpbh0Nbzinhz/vROSS/ckoneX9b5cjoriA2yEvsqIotRkObzz9xdCfia9S02
-	 s6Ph2/tv5Vnr0VvEaxW9o4HojOvBCqCTike6W6981x/3ynAGlWDVE7oKW+PTO1dcsrj/7
-	 BiXaxmmtEwh1bhIrTRL6U4Q9fSTr8sr6V0KbdjJQd+LqKMQqK7Kpq/pIMNsl5LdHNmeOF
-	 6UALni0gb/aNduP4aU7VYgINqM1A82bXzXWJ1Us9uB2QZ7+Phuu7gRoFlJJCPrxWlgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797900563;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=115jJ14lqOBcHKq0pmOpK+0ljfUqKf5kV7tChE8K93U=;
+	b=qDFX3xPgvGEi4DujQKioo3zvB2w4bQsjvgMIbVU/IJckN7bCUBd8RIeZvn2CxNQMb2oT
+	 dWMz/leOYq8o7i81YnD2HDilbjETUCvT9xesqeRctcmyg/ahntqF5Nk4KYHYvQI3zZ75p
+	 V2MSE1TwttHMs18xGpqpR1coMNwnlMm8olgFp0jcA7AOO7+gOdul5iBLRgi4fvv1LbpQs
+	 wT9ZjiN/gU6jvQzY4+BDYJ6JFn6WqAB+b8zMgp0HyZ1tabap7m03zhvLkDSQVI/tw5LDH
+	 8v3vksMFKeuolyGLq7oxj6EvO7HoSXiXEZLi4NlD2dKVKSmlXJfrvgS3UdCD90iZwbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=b2BRgYC7;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b="j/KpP44c";
+	arc=none smtp.remote-ip=139.138.37.100
+Received: from esa12.hc1455-7.c3s2.iphmx.com (esa12.hc1455-7.c3s2.iphmx.com [139.138.37.100])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88D40606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 00:46:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88D40606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4982F606A333;
+	Tue, 22 Dec 2026 00:49:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4982F606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=b2BRgYC7
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLK0AKP2649468;
-	Tue, 22 Dec 2026 00:45:49 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:to; s=pp1; bh=nqR8izVTdWyV7zyJU+C40
-	GocEbYPbDPAU/Lvf0w0S1o=; b=b2BRgYC7wocgHqJLyIA+3RQKGzeXFSFIeFZQ8
-	7rPAAZ3jYMbbLvLGpSEVpE0YDGw0eXSmCpJy3fKH+Q0mKgTCxjHyuLdRQ+9BwueJ
-	F/ACb7vNx5iMYukl3f+t8TsA28DJF062L27k18synRZfLsLr5pcqd8E/r9NMyyC3
-	MRdzxAYd9lKIq1yWaHN8Jgnlt/lDtAjb+w5DxQHQdjABaYiFMG1hratUA0MXdQuh
-	Ypa1SEXwmE+09A/wJHuuUqUBSDvzrJx0lL2+AhuF7z5w5HO/3kI1Nn91dwJXwtQ4
-	kZurYQnW3i33k/jWbzPWj0A50pJYksKQ6pX55yBWNkX9AoOXg==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp53w2c-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 00:45:49 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLJnI9P816250;
-	Tue, 22 Dec 2026 00:45:48 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp5rgxsy7-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 00:45:48 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BM0jkAw21561998
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 22 Dec 2026 00:45:47 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8E04F5805F;
-	Tue, 22 Dec 2026 00:45:46 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A48C45805B;
-	Tue, 22 Dec 2026 00:45:42 +0000 (GMT)
-Received: from linux.ibm.com (unknown [9.126.150.29])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with SMTP;
-	Tue, 22 Dec 2026 00:45:42 +0000 (GMT)
-Date: Tue, 22 Dec 2026 06:15:40 +0530
-From: Srikar Dronamraju <srikar@linux.ibm.com>
-To: Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: Ritesh Harjani <ritesh.list@gmail.com>, Nysal Jan <nysal@linux.ibm.com>,
-        Samir Mulani <samir@linux.ibm.com>, linux-kernel@vger.kernel.org,
-        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Subject: Re: [PATCH v2] pseries/hotplug: Improve CPU lookup during DLPAR
- operations
-Message-ID: <aynINAWpCpqSeYz-@linux.ibm.com>
-Reply-To: Srikar Dronamraju <srikar@linux.ibm.com>
-References: <20261219023909.859278-2-srikar@linux.ibm.com>
- <2d628a4c-cada-40f9-b9a2-bfca6bae0d41@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=j/KpP44c
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1797900562; x=1829436562;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=UCNq2/8ILU4T6sD6GS4eWYwK209PnfF4m3Im7mOHtvg=;
+  b=j/KpP44cKnQdLxhaTQR9U6TkWzhK6kAZMZ8BhroFVzrMuvRGWPyotZPe
+   SzsrQzUbX3oYFAiPbXkJdxh93YR1lurcvrr+fiTDdqtn2+1on2r3Pojx8
+   s8lxphRI1pb2X0++CFnBOZem+LEX8PzuW7zvQi40FydmAFlJM2s0o0ULY
+   pMD2n5ndRmDswA/Wvr9NHiocP/vo0DTR/0svz6sgzeTpdTcI6hhanDPBH
+   DRODRb2qctCN69LooktflMp2zbRtPGQEpCqWi1KBEq/K3+zG6K25GNHcY
+   HRtPSksyueOSUcvi0gsXi+eG0mCCoN/VaBpRfXt8x8Ti3egeT5xUSRjxR
+   A==;
+X-CSE-ConnectionGUID: Nzu2mau1QuaQvyn7K3mGKA==
+X-CSE-MsgGUID: SFpUNlu3Td2cW8cxzbGm0A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="243954288"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794841200"; 
+   d="scan'208";a="243954288"
+Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
+  by esa12.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 09:49:15 +0900
+Received: from az2nlsmgm1.o.css.fujitsu.com (unknown [10.150.26.203])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id 3A7661C000DD;
+	Tue, 22 Dec 2026 00:49:15 +0000 (UTC)
+Received: from az2nlsmom2.o.css.fujitsu.com (unknown [10.150.26.200])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2nlsmgm1.o.css.fujitsu.com (Postfix) with ESMTPS id E077BC0128E;
+	Tue, 22 Dec 2026 00:49:14 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.8.124.162])
+	by az2nlsmom2.o.css.fujitsu.com (Postfix) with SMTP id DC3F71800118;
+	Tue, 22 Dec 2026 00:49:05 +0000 (UTC)
+Date: Tue, 22 Dec 2026 09:49:02 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Zenghui Yu <zenghui.yu@linux.dev>
+Cc: Tomohiro Misono <misono.tomohiro@fujitsu.com>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Marc Zyngier <maz@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>, 
+	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Vladimir Murzin <vladimir.murzin@arm.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	kvmarm@lists.linux.dev
+Subject: Re: [PATCH v4 4/5] irqchip/gicv3: Add workaround for FUJITSU-MONAKA
+ Erratum E#030003
+Message-ID: <aynInJFN82O85Fx-@FCCLS0092175.localdomain>
+References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
+ <20261127-monaka-fix-for-upstream-v4-4-3395c415bbe4@fujitsu.com>
+ <7c62cdcf-3c25-4b5d-8d79-c55ff76e6567@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,100 +97,168 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <2d628a4c-cada-40f9-b9a2-bfca6bae0d41@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAwMSBTYWx0ZWRfX4v/ZG2B1S08B
- 5ChjZFbGbraqac2UzQ5XwS4nw86OV8+0wcAJI69HwhAaXdlrF4hjbMI0B1ZDdJHEEwerVtilJce
- pYTVwQcq7s2UcmolDpnchGIT5jsoy3I=
-X-Proofpoint-GUID: xRNCVjytKl29KitCBtgVxspaQot9aqji
-X-Proofpoint-ORIG-GUID: KNpSi8_IqpHqkahFKV-oSmonZ2bm1GVm
-X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b29c83d cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=IXStJYOW4ieiCWx1w9gA:9 a=wPNLvfGTeEIA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAwMSBTYWx0ZWRfXyzjmmgTD2/1E
- 2WXB57fGqpeEs30r67jnZEA8FVdfjN0BYnJO71IBLmixV89PxJ9k+Abr349iji9M61LIkvnc6LU
- 5j3fdoRwWWO48nSvls33eciYmN5GnR2A0wKMBQBg55fBOW87Nk30gZOY/Bn0oevruRdG8ZPna8V
- wTQrkSkMSJJjzKXzX/B6OGnYAOwU7WhdsHJxhNzEoUot8MeZ7xZDYXFOM+C3g5V9UKa5Rs2l1dQ
- oVmaX9qUorEvDuAOFunDadhvxT6KSRDeWyf/VgizGBCiQTOi3gcTAZY3SHJ9bK15zgnfdURAWo4
- fGL2qw25iRxSBCKeFP76YcK2Nw/f9GzLUVUUntwr2+Y4o/OPI7HsSEus8Rgx2wVxZ5hRy3nz3cR
- Mp65YGfgZvDx+nc1qhc0RfnGGfGCuqjoRKQMjjVMc0OSERaRFanfLw1o/Zty+q3A+km26RfqGL1
- O8wYNpBy5/3NdniPYIw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_06,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
- phishscore=0 clxscore=1015 malwarescore=0 spamscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220001
+In-Reply-To: <7c62cdcf-3c25-4b5d-8d79-c55ff76e6567@linux.dev>
 
-* Shrikanth Hegde <sshegde@linux.ibm.com> [2026-12-21 19:21:59]:
+Hi Zenghui,
 
-> Hi Srikar,
-> 
-> On 12/19/26 8:09 AM, Srikar Dronamraju wrote:
-> > In pseries DLPAR CPU add and remove paths, finds the logical CPU
-> > corresponding to each interrupt server by walking cpu_present_mask.
-> > Currently, the lookup starts from the beginning of the mask for every
-> > thread.
+On 12/21 22:34, Zenghui Yu wrote:
+> On 11/27/26 1:36 PM, Tomohiro Misono wrote:
+> > From: Kohei Enju <enju.kohei@fujitsu.com>
 > > 
-> > Avoid repeatedly searching from the beginning of cpu_present_mask.
-> > Remember the previously matched CPU and use it as the starting point
-> > for the next lookup. Use for_each_cpu_wrap() so that the entire
-> > cpu_present_mask is still searched if necessary.
+> > On affected FUJITSU-MONAKA CPUs, the erratum may occur when an SGI is
+> > generated by writing to ICC_SGI0R_EL1, ICC_SGI1R_EL1, or ICC_ASGI1R_EL1,
+> > if the operation races with CPU interface processing triggered by the
+> > arrival of a higher-priority interrupt, an update to a pending
+> > interrupt, or a transition of the PE to the Sleep state. When the
+> > erratum occurs, the SGI is lost and the system register write does not
+> > complete, causing the issuing core to hang.
 > > 
-> > This reduces repeated traversal of cpu_present_mask while preserving
-> > the existing lookup semantics.
+> > Guest accesses to these registers are not affected by this erratum, as
+> > they are trapped to EL2 and handled without issuing the affected system
+> > register write.
 > > 
-> > Also add few changes to maintain consistency like pr_warn instead of
-> > printk, check for nr_cpu_ids instead of num_possible_cpus(), return
-> > -EINVAL, if property not available.
+> > Work around the erratum by writing 1 to the bit corresponding to the
+> > target SGI INTID in GICR_ISPENDR0 of each target PE's GIC Redistributor,
+> > instead of writing to the affected system registers.
 > > 
-> > Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
+> > Accessing a target PE's GICR_ISPENDR0 requires its Redistributor base to
+> > have been discovered. Affected platforms conform to SBBR, which requires
+> > PSCI for secondary CPU boot. They therefore do not use the ACPI Parking
+> > protocol, which sends an IPI before the secondary CPU has initialized
+> > its Redistributor. With PSCI, a secondary CPU discovers its
+> > Redistributor before becoming an IPI target.
+> > 
+> > Signed-off-by: Kohei Enju <enju.kohei@fujitsu.com>
+> > Signed-off-by: Tomohiro Misono <misono.tomohiro@fujitsu.com>
 > > ---
-> > Changes since v1:
-> > v1: http://lore.kernel.org/all/20261218054322.698886-2-srikar@linux.ibm.com
-> > - pseries_add_processor() now returns -EINVAL if property is not
-> >    available or or not enough length. (Shrikanth)
-> > - Use pr_warn instead of printk for consistency (Shrikanth)
-> > - Checks with nr_cpu_ids instead of num_possible_cpus() (Shrikanth)
+> > Changes in v4:
+> > - Fix unused variable 'gic_fujitsu_030003_erratum' warning.
 > > 
-> >   arch/powerpc/platforms/pseries/hotplug-cpu.c | 25 +++++++++++++-------
-> >   1 file changed, 17 insertions(+), 8 deletions(-)
+> > Changes in v3:
+> > - Remove the unnecessary DSB after writes to GICR_ISPENDR0.
+> > - Fix build issue when CONFIG_ARM=y.
+> > - Add an SoB of Tomohiro.
 > > 
-> > diff --git a/arch/powerpc/platforms/pseries/hotplug-cpu.c b/arch/powerpc/platforms/pseries/hotplug-cpu.c
-> > index 640f52b799ab..7dd44acf9a26 100644
-> > --- a/arch/powerpc/platforms/pseries/hotplug-cpu.c
-> > +++ b/arch/powerpc/platforms/pseries/hotplug-cpu.c
-> > @@ -220,9 +220,11 @@ static int pseries_add_processor(struct device_node *np)
-> >   	intserv = of_get_property(np, "ibm,ppc-interrupt-server#s", &len);
-> >   	if (!intserv)
-> > -		return 0;
-> > +		return -EINVAL;
-> >   	nthreads = len / sizeof(u32);
-> > +	if (!nthreads)
-> > +		return -EINVAL;
+> > Changes in v2:
+> > - Clarify the erratum description and document that virtual accesses are
+> >   unaffected.
+> > - Remove the gic_send_sgi_via_rdist() helper.
+> > - Remove the write-count rationale.
+> > - Use the CPU MIDR instead of the SoC ID for filtering.
+> > ---
+> >  Documentation/arch/arm64/silicon-errata.rst |  2 ++
+> >  drivers/irqchip/irq-gic-v3.c                | 35 +++++++++++++++++++++++++++++
+> >  2 files changed, 37 insertions(+)
+> > 
+> > diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
+> > index 01db1b906ba4..e6bbc54208b1 100644
+> > --- a/Documentation/arch/arm64/silicon-errata.rst
+> > +++ b/Documentation/arch/arm64/silicon-errata.rst
+> > @@ -403,6 +403,8 @@ stable kernels.
+> >  +----------------+-----------------+-----------------+-----------------------------+
+> >  | Fujitsu        | MONAKA          | E#030002        | FUJITSU_ERRATUM_030002      |
+> >  +----------------+-----------------+-----------------+-----------------------------+
+> > +| Fujitsu        | MONAKA GICv3/v4 | E#030003        | N/A                         |
+> > ++----------------+-----------------+-----------------+-----------------------------+
+> >  +----------------+-----------------+-----------------+-----------------------------+
+> >  | ASR            | ASR8601         | #8601001        | N/A                         |
+> >  +----------------+-----------------+-----------------+-----------------------------+
+> > diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
+> > index 94873646d46f..c28447966158 100644
+> > --- a/drivers/irqchip/irq-gic-v3.c
+> > +++ b/drivers/irqchip/irq-gic-v3.c
+> > @@ -80,6 +80,8 @@ static DEFINE_STATIC_KEY_FALSE(gic_nvidia_t241_erratum);
+> >  
+> >  static DEFINE_STATIC_KEY_FALSE(gic_arm64_2941627_erratum);
+> >  
+> > +static __maybe_unused DEFINE_STATIC_KEY_FALSE(gic_fujitsu_030003_erratum);
+> > +
+> >  static struct gic_chip_data gic_data __read_mostly;
+> >  static DEFINE_STATIC_KEY_TRUE(supports_deactivate_key);
+> >  
+> > @@ -240,6 +242,9 @@ static DEFINE_PER_CPU(bool, has_rss);
+> >  #define gic_data_rdist()		(this_cpu_ptr(gic_data.rdists.rdist))
+> >  #define gic_data_rdist_rd_base()	(gic_data_rdist()->rd_base)
+> >  #define gic_data_rdist_sgi_base()	(gic_data_rdist_rd_base() + SZ_64K)
+> > +#define gic_data_rdist_cpu(cpu)		(per_cpu_ptr(gic_data.rdists.rdist, cpu))
+> > +#define gic_data_rdist_rd_base_cpu(cpu)	(gic_data_rdist_cpu(cpu)->rd_base)
+> > +#define gic_data_rdist_sgi_base_cpu(cpu)	(gic_data_rdist_rd_base_cpu(cpu) + SZ_64K)
 > 
-> The same check could be added in other three places.
-> While there I was suggesting, to keep the code bloat minimal.
-> 
-> if (!intserv || !nthreads)
-> 	return -EINVAL;
-> 
+> Nitpick: these macros can be better aligned if you write them as:
 
-nthreads needs len, and len needs intserv to be proper.
-Trying for nthreads when intserv is invalid would be wrong.
+I see. I'll update in the next revision.
 
 > 
-> Other than that, rest looks good to me.
+> #define gic_data_rdist()		(this_cpu_ptr(gic_data.rdists.rdist))
+> #define gic_data_rdist_rd_base()	(gic_data_rdist()->rd_base)
+> #define gic_data_rdist_sgi_base()	(gic_data_rdist_rd_base() + SZ_64K)
 > 
-> Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
+> #define gic_data_rdist_cpu(c)		(per_cpu_ptr(gic_data.rdists.rdist, c))
+> #define gic_data_rdist_rd_base_cpu(c)	(gic_data_rdist_cpu(c)->rd_base)
+> #define gic_data_rdist_sgi_base_cpu(c)	(gic_data_rdist_rd_base_cpu(c) + SZ_64K)
+> 
+> >  
+> >  /* Our default, arbitrary priority value. Linux only uses one anyway. */
+> >  #define DEFAULT_PMR_VALUE	0xf0
+> > @@ -1388,6 +1393,16 @@ static void gic_ipi_send_mask(struct irq_data *d, const struct cpumask *mask)
+> >  	 */
+> >  	dsb(ishst);
+> >  
+> > +	if (static_branch_unlikely(&gic_fujitsu_030003_erratum)) {
+> > +		for_each_cpu(cpu, mask) {
+> > +			void __iomem *base = gic_data_rdist_sgi_base_cpu(cpu);
+> > +
+> > +			writel_relaxed(BIT(d->hwirq), base + GICR_ISPENDR0);
+> > +		}
+> > +
+> > +		return;
+> > +	}
+> > +
+> >  	for_each_cpu(cpu, mask) {
+> >  		u64 cluster_id = MPIDR_TO_SGI_CLUSTER_ID(gic_cpu_to_affinity(cpu));
+> >  		u16 tlist;
+> > @@ -1874,6 +1889,18 @@ static bool gic_enable_quirk_rk3399(void *data)
+> >  	return false;
+> >  }
+> >  
+> > +#ifdef CONFIG_ARM64
+> > +static bool gic_enable_quirk_fujitsu_030003(void *data)
+> > +{
+> > +	if (read_cpuid_implementor() != ARM_CPU_IMP_FUJITSU ||
+> > +	    read_cpuid_part_number() != FUJITSU_CPU_PART_MONAKA)
+> > +		return false;
+> > +
+> > +	static_branch_enable(&gic_fujitsu_030003_erratum);
+> > +	return true;
+> > +}
+> > +#endif
+> > +
+> >  static bool rd_set_non_coherent(void *data)
+> >  {
+> >  	struct gic_chip_data *d = data;
+> > @@ -1954,6 +1981,14 @@ static const struct gic_quirk gic_quirks[] = {
+> >  		.mask	= 0xff000fff,
+> >  		.init	= gic_enable_quirk_rk3399,
+> >  	},
+> > +#ifdef CONFIG_ARM64
+> > +	{
+> > +		.desc	= "GICv3: FUJITSU-MONAKA Erratum E#030003",
+> > +		.iidr	= 0x0403043b,
+> > +		.mask	= 0xffffffff,
+> > +		.init	= gic_enable_quirk_fujitsu_030003,
+> > +	},
+> > +#endif
+> >  	{
+> >  	}
+> >  };
+> 
+> Otherwise this looks good,
+> 
+> Reviewed-by: Zenghui Yu <zenghui.yu@linux.dev>
 
--- 
-Thanks and Regards
-Srikar Dronamraju
+Thanks for reviewing.
+
+Thanks,
+Kohei
