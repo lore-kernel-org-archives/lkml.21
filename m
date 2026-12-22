@@ -1,105 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907909;
-	b=a7Js9Y0PY4zW27HIWI6uONuZfueQiUZdjNog1a9UvBl/KBjceYcxWwNKcJvQF8hcatm+
-	 V3HkjtFILZU9P/R7o+zLlmzYJOLksIJNHprTqiDhQ5A3aNNfgj5vAzauvzCXMm7LwrGIr
-	 PoA5UwSIvpsIpOT3i8cAhoJq3OKH3S5onzZ5X5MmMAsTXHYNLYoWa05/Y5QdzE64jd/6z
-	 Mkv0XEAlft7iiT2HTz4DhsDU5yv1OMAFps2Qz7xOcjYu5Zr5DjQLlll7/Eg+v8KWZa2Wd
-	 qn+yz53DzGZYRdbs68MAPgLIAxDO83RdG8tEzOAATZ4nyDilOM2LHvXHbhovowA/yKQ==
+	t=1797907908;
+	b=jsczVQNnQTf1Cl0mnBvAOgchMFvMrE7fvCVTs06g8dDy8Jvp/tKEQmKKyMF6S2DU5vSH
+	 z7LDv5xWpNIWt2J4h3lp6e9uS1ffYMVCAa66jXvBdt8ixvzVRDYifUU8pYvVcTwDEf8iY
+	 TclMtHHXN96eePUgRiX0jyc3g1G52dVtNoW7XHMr3L/OmZerQ9MsIGqLQItJ7ePnthGkU
+	 kL0PN596Cx/DJ8FxuMB7m/KfSZNzgu2PHTL7LmYag0U+136vepLuxzNdVBQV5yyrh8QV6
+	 GHttjnOeprLH7jem2tmx6NicSHoLpv7y/mKgfqhLpAbdx1lhhgghUGu9QBJnTL2TAnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907909;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907908;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=73i6Isk2bXecwePs195RcM62zzOpDgyaUdu09G9qJ+M=;
-	b=2AvzB6CHMaMNurLiHSQ1EORUWLugUN7/HkRU6qD6Akmi9XqVnTl3ZO3H1mY//6vnH2yl
-	 jovk41FOJBcSpLYV2azHyU+eq4c4h1mGW6i1CWLVZScH1+WPsqHQvTQFD0HnhUSPrdDfV
-	 9lKXkZnijR1DUHDoZAVe0rIeVbZnmuQrfGCVe33DoHFjiBNcG099hzpQeUf/rB/Cl7wBQ
-	 YV4oDfXJ7MBnJInLT+9s2twGIOkkZk3wBq2ACMQ5bYbSSy8sCmnlEwzBShQm1YqO5K5LP
-	 vVewx5fkG5Gmvd0e2pcUUD/cNAbzyLBHwCQf3Ly1vtahFSkJlM5jKTfKx1iBKdE13Lw==
+	bh=rrWPpjxgWn9SIMSArnEe4Z/5YloEnu87UXXTooZdysM=;
+	b=md5hm4y8Ua4DbDmzizMVJqCZ6x8kOOoWbiRketyuvkeuppbgZS09J4B7eLS2CmYj9aam
+	 ObBWxQz9VhDUr5M6/TvueAO98aJ/nxuKqImkfbDm/i4yMRlQR+dBYChTEfiWOZnmBzf1D
+	 58PpkVOijeDnB8WfQWkoHpc673VXt4HboX2PAAzPlAjGJuntoU+GrI8DO2KGVDfss43du
+	 OSz94FdCIvylepCmMfUw/liA82o1mNsG+eLMhzJP/yL40kivUgsSaAZWV3XMyj+gMTutj
+	 PsmgETO700QOB4Pb5NNqwERvzH8PeMhnQe3fDwc97g6XRwzuvAIi4Kzyh/FE+lLQFWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uhtea9w+;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YPXN9mtP;
+	arc=none smtp.remote-ip=91.218.175.51
+Received: from mta0.migadu.com (out-51.mta0.migadu.com [91.218.175.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A9C606A334
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:51:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60A9C606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54AAC606A33C
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:51:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54AAC606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uhtea9w+
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e62bd929acso170521b3a.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:51:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797907909; x=1798512709; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=73i6Isk2bXecwePs195RcM62zzOpDgyaUdu09G9qJ+M=;
-        b=Uhtea9w+Kpey0H2/uEZd6U8A3SJuRbMVq4VcqW1qVqEL1H0VXQvIph+TW5L2MIqAda
-         8BLiSXZKN2g2GHATF6gypggIV6DcK3u0wxG61Ftlxyd4Pg6hptjF/LcIw5PhzFd1Ypl3
-         0uELdYKU6tn2kYS5G6oh+GlTpIHs+RgTlFZUARAYNQMgGwKAePbdAB+DcWK8Q5OrT+wz
-         cH4SksO+xYlbPbqjzrpntdmnXf95Qhdq8xOJQhDQPOFaV3MrZsieh2U43n3WwgM2fnCH
-         ZsG15lyVNxlReRSGhQ5WnePUDuG5DsIG4qVCA3QN9Ca9fK8W2HITt1pkrlFBzG5Acix6
-         z3QA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797907909; x=1798512709;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=73i6Isk2bXecwePs195RcM62zzOpDgyaUdu09G9qJ+M=;
-        b=ePIaVrOvWtxNQlWJVLH86uVNwtnPar/EtrFoMhOe4PwDT9zjBJi82qf557xWyGwt+W
-         MBfvlQwF9eYJ/HfE0rk6CQkJ4zTzaQa4rzan0QZt1GHDadq5UUeNVEXhewETw+K0kGwU
-         07Shers//mMufAE2+wHc6QEUyG06hzQg9aGKL3qx3EhLKBY7aVjxiaBoJL6OOw5SLeU3
-         aMmpuDWjMh9MB3H9EH3d2QdRwuf9+q/Ku6swSc8Zzvtm4ucCKCIQBqzyHaGJoGSveM34
-         PxBiIcfocxfFzuz0ls4VYlFVpVVqyhv/K1UJAfBXQ1F/pBHYvI/B0N38nSl3jsX2m0IR
-         yhWA==
-X-Gm-Message-State: AB4q+uH5Xjlx9cSODSoFpP4hp3zISB+jkIhYUrzwPzeZcU+OIlC1Fid9
-	yQzCq+65nDMCqT1p0XsCJ+X4BZuOvCO6zwfHfjqqtxi5QkDlW8S3u16k
-X-Gm-Gg: AZFdTZe0Z7aMjJCO6yhk2vaCBc2LFgWj45wKxlLNKKXkHS3bcXkha/nwEu1hNtX0kgp
-	S8glQeYebAwwL3eUQ9xmIPOVFNlFXere0wpwicfPBu/N/bFQsvOZATBUse0Q7aHYRr8tpeVlPNZ
-	NY0AGkogqkVhAbaXK/0BOgsNAoS/42mk7yzlZjGAeKDpPUHbaSBSP4XE9F1gzM22cBEntYE5WBb
-	lUy8rN7xB5sEQ1DFJR7dhG9KfUq94rlABbZkooGPeH2L2S2FWrqUGYfwuC9n7nDOU7myrfCKoI+
-	oIHgdmkwbXwv48UzO68VvkWIiGOF7M+rb7G/8A3CkrJM4jTEZQHB8f8FhkGn/dQM9iGoscbHgyk
-	WBkykJw+F+t1qNumH0XPd5VJE22HLMxs4YzkEVngVVZGcUybJ3M1yIOyCvddYHKuQfR61hQ+v6T
-	k6GO5fTNhOz+g8ZQJqGjUh/31CB7PK2v7J7H2CrqmiKarOxnjpbO+u1ei44+mxBltFS2QV5Vwgu
-	eDpkEzrlDMsZcf0zqqwk+ws+P3qgS6CCh47u8XMNIkOUkvn+esEAKuAaHJWsEoykvoX7M/qyj0O
-	th5qYFzWw5wEDvvNi2QMtXp90//vkcIUrt0pB9Is8sSajb/mzoyh9XovPxRELfHRti2PWubYhtd
-	tFi6F8wE=
-X-Received: by 2002:a05:6a00:2e95:b0:8e4:bdfa:20ef with SMTP id d2e1a72fcca58-8f274e02ca8mr555129b3a.38.1797907908621;
-        Mon, 21 Dec 2026 18:51:48 -0800 (PST)
-Received: from HFGF46V04Q.bytedance.net ([203.208.189.14])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm7006605b3a.37.2026.12.21.18.51.42
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 18:51:48 -0800 (PST)
-From: Lian Wang <lianux.mm@gmail.com>
-To: linux-mm@kvack.org
-Cc: linux-kernel@vger.kernel.org,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Chris Li <chrisl@kernel.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Youngjun Park <youngjun.park@lge.com>,
-	Kairui Song <kasong@tencent.com>,
-	Jihan LIN <linjh22s@gmail.com>,
-	Kunwu Chan <kunwu.chan@linux.dev>,
-	Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	linux-hardening@vger.kernel.org
-Subject: [PATCH v6 07/15] mm/swap: serialize swap publication before removing swapon mutex
-Date: Tue, 22 Dec 2026 10:50:47 +0800
-Message-ID: <20261222102026.16f384397572-8-lianux.mm@gmail.com>
-In-Reply-To: <20261222102026.16f384397572-1-lianux.mm@gmail.com>
-References: <20261222102026.16f384397572-1-lianux.mm@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YPXN9mtP
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=qyv0tihfvC8Mo2rlx/IrUlCTv/yt3lozo2axEpr64Uo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797907905; v=1; x=1798512705;
+ b=YPXN9mtP0llvHPhmVZO8DozQv3ywMeu1W6hniJP8vm6N8olmyqUK6ZXXKQ4ydy129O5COzUS
+ WOpYUfXy/0qRzapZraoFuxzIDPMQ4uI8/4jCLJox/EazhhkK3FloHlkKCMjhdBLhRg7hRL3E7qk
+ kwHeA6XwxhIlEZuW6ZB4vu5o=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2791e0f3520fb46e;
+	Tue, 22 Dec 2026 02:51:45 +0000
+X-Mizu-Trace-ID: 2791e0f3520fb46e
+X-Migadu-Flow: FLOW_OUT
+From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+To: printk@lists.linux.dev,
+	Petr Mladek <pmladek@suse.com>
+Cc: John Ogness <john.ogness@linutronix.de>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Joel Granados <joel.granados@kernel.org>,
+	Chris Down <chris@chrisdown.name>,
+	linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] printk: replace saved_console_loglevel with force_minimum_loglevel
+Date: Tue, 22 Dec 2026 11:51:16 +0900
+Message-ID: <20261222025117.1129131-2-xuanqiang.luo@linux.dev>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222025117.1129131-1-xuanqiang.luo@linux.dev>
+References: <20261222025117.1129131-1-xuanqiang.luo@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,189 +76,273 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Kairui Song <kasong@tencent.com>
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-Combine swapon_mutex into swapon_rwsem and serialize swap_file
-publication, reference resurrection, and the writable transition in one
-swapon_rwsem writer section via __swap_device_enable_locked().
+When console logging is temporarily disabled via syslog(2)
+SYSLOG_ACTION_CONSOLE_OFF (e.g., "dmesg -D" or Plymouth during boot),
+do_syslog() stores console_loglevel in saved_console_loglevel and later
+restores it on SYSLOG_ACTION_CONSOLE_ON (e.g., "dmesg -E" or
+plymouth-quit).
 
-Before:
-- /proc/swaps held swapon_mutex from swap_start() to swap_stop().
-- swapon() published si->swap_file under swapon_mutex, while
-  swap_device_enable() separately acquired swapon_rwsem (write).
-- swapoff() cleared p->swap_file under both swapon_mutex and
-  swapon_rwsem (write).
+Commit 1aaad49e856c ("printk: Restore previous console_loglevel when
+re-enabling logging") clears saved_console_loglevel on
+SYSLOG_ACTION_CONSOLE_LEVEL ("dmesg -n") so an explicit loglevel update
+implicitly re-enables console logging. However, other paths that update
+console_loglevel -- including /proc/sys/kernel/printk, console_verbose(),
+and SysRq -- leave saved_console_loglevel stale. If systemd-sysctl sets
+kernel.printk (e.g., "4 4 1 7") while console logging is disabled during
+boot, a later SYSLOG_ACTION_CONSOLE_ON silently overwrites
+console_loglevel back to the old saved value (e.g., 7), flooding slow
+serial consoles with notice/info messages.
 
-After:
-- swapon() sets si->swap_file, resurrects si->users, and marks the
-  device writable in that order inside a single swapon_rwsem writer
-  section.
-- /proc/swaps holds percpu_down_read(&swapon_rwsem) across iteration and
-  skips descriptors with NULL si->swap_file.
-- swapoff() clears p->swap_file under swapon_rwsem (write) before
-  closing the file: any /proc/swaps reader that observed swap_file
-  completes before the writer can clear it, and any later reader skips
-  the entry.
-- Users that do not take swapon_rwsem continue to rely on the live
-  percpu_ref (si->users), which swapoff() kills and drains via
-  synchronize_rcu() + wait_for_completion() before tearing down state.
+Replace saved_console_loglevel with a boolean force_minimum_loglevel flag
+checked in suppress_message_printing() (after ignore_loglevel, preserving
+its precedence). SYSLOG_ACTION_CONSOLE_OFF sets the flag and
+SYSLOG_ACTION_CONSOLE_ON clears it without modifying console_loglevel,
+avoiding stale saved state and needing no extra locking.
 
-Suggested-by: Kunwu Chan <kunwu.chan@linux.dev>
-Suggested-by: Chris Li <chrisl@kernel.org>
-Signed-off-by: Kairui Song <kasong@tencent.com>
-Co-developed-by: Lian Wang <lianux.mm@gmail.com>
-Signed-off-by: Lian Wang <lianux.mm@gmail.com>
+Introduce set_console_loglevel_force() to update console_loglevel and
+clear force_minimum_loglevel, and use it in SYSLOG_ACTION_CONSOLE_LEVEL,
+console_verbose(), and SysRq handlers. Wrap /proc/sys/kernel/printk in
+printk_sysctl_set_loglvl() to clear force_minimum_loglevel on successful
+writes and report minimum_console_loglevel on reads while the override is
+active, preserving the existing userspace behavior.
+
+Fixes: 1aaad49e856c ("printk: Restore previous console_loglevel when re-enabling logging")
+Suggested-by: Petr Mladek <pmladek@suse.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 ---
- mm/swapfile.c | 41 ++++++++++++++++++++---------------------
- 1 file changed, 20 insertions(+), 21 deletions(-)
+ drivers/tty/sysrq.c      |  8 ++--
+ include/linux/printk.h   |  1 +
+ kernel/printk/internal.h |  2 +
+ kernel/printk/printk.c   | 87 ++++++++++++++++++++++++++++++++++------
+ kernel/printk/sysctl.c   |  2 +-
+ 5 files changed, 83 insertions(+), 17 deletions(-)
 
-diff --git a/mm/swapfile.c b/mm/swapfile.c
-index 8b32734af98a..538e073509ca 100644
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -142,9 +142,6 @@ static inline struct swap_info_struct *__swap_iter(int *i, unsigned long flag)
- 
- static struct kmem_cache *swap_table_cachep;
- 
--/* Protects si->swap_file for /proc/swaps usage */
--static DEFINE_MUTEX(swapon_mutex);
--
- static DECLARE_WAIT_QUEUE_HEAD(proc_poll_wait);
- /* Activity counter to indicate that a swapon or swapoff has occurred */
- static atomic_t proc_poll_event = ATOMIC_INIT(0);
-@@ -3164,9 +3161,9 @@ static int setup_swap_extents(struct swap_info_struct *sis,
-  * Mark a fully initialized swap device writable and expose it to the
-  * allocator. si->users must already be live.
-  */
--static void swap_device_enable(struct swap_info_struct *si)
-+static void __swap_device_enable_locked(struct swap_info_struct *si)
+diff --git a/drivers/tty/sysrq.c b/drivers/tty/sysrq.c
+index f4571d05b496..1e0bc5047ee2 100644
+--- a/drivers/tty/sysrq.c
++++ b/drivers/tty/sysrq.c
+@@ -102,9 +102,9 @@ static void sysrq_handle_loglevel(u8 key)
  {
--	percpu_down_write(&swapon_rwsem);
-+	lockdep_assert_held_write(&swapon_rwsem);
- 	spin_lock(&si->lock);
- 	spin_lock(&swap_avail_lock);
- 	si->flags |= SWP_WRITEOK;
-@@ -3176,11 +3173,16 @@ static void swap_device_enable(struct swap_info_struct *si)
- 	atomic_long_add(si->pages, &nr_swap_pages);
- 	total_swap_pages += si->pages;
- 	plist_add(&si->list, &swap_active_head);
--	percpu_up_write(&swapon_rwsem);
--
- 	add_to_avail_list(si);
- }
+ 	u8 loglevel = key - '0';
  
-+static void swap_device_enable(struct swap_info_struct *si)
+-	console_loglevel = CONSOLE_LOGLEVEL_DEFAULT;
++	set_console_loglevel_force(CONSOLE_LOGLEVEL_DEFAULT);
+ 	pr_info("Loglevel set to %u\n", loglevel);
+-	console_loglevel = loglevel;
++	set_console_loglevel_force(loglevel);
+ }
+ static const struct sysrq_key_op sysrq_loglevel_op = {
+ 	.handler	= sysrq_handle_loglevel,
+@@ -373,7 +373,7 @@ static void send_sig_all(int sig)
+ static void sysrq_handle_term(u8 key)
+ {
+ 	send_sig_all(SIGTERM);
+-	console_loglevel = CONSOLE_LOGLEVEL_DEBUG;
++	set_console_loglevel_force(CONSOLE_LOGLEVEL_DEBUG);
+ }
+ static const struct sysrq_key_op sysrq_term_op = {
+ 	.handler	= sysrq_handle_term,
+@@ -430,7 +430,7 @@ static const struct sysrq_key_op sysrq_thaw_op = {
+ static void sysrq_handle_kill(u8 key)
+ {
+ 	send_sig_all(SIGKILL);
+-	console_loglevel = CONSOLE_LOGLEVEL_DEBUG;
++	set_console_loglevel_force(CONSOLE_LOGLEVEL_DEBUG);
+ }
+ static const struct sysrq_key_op sysrq_kill_op = {
+ 	.handler	= sysrq_handle_kill,
+diff --git a/include/linux/printk.h b/include/linux/printk.h
+index f594c1266bfd..6e35c5eaac8e 100644
+--- a/include/linux/printk.h
++++ b/include/linux/printk.h
+@@ -74,6 +74,7 @@ extern int console_printk[];
+ #define default_console_loglevel (console_printk[3])
+ 
+ extern void console_verbose(void);
++void set_console_loglevel_force(int level);
+ 
+ /* strlen("ratelimit") + 1 */
+ #define DEVKMSG_STR_MAX_SIZE 10
+diff --git a/kernel/printk/internal.h b/kernel/printk/internal.h
+index 85fbf1801cbe..8bae853c64b7 100644
+--- a/kernel/printk/internal.h
++++ b/kernel/printk/internal.h
+@@ -10,6 +10,8 @@
+ void __init printk_sysctl_init(void);
+ int devkmsg_sysctl_set_loglvl(const struct ctl_table *table, int write,
+ 			      void *buffer, size_t *lenp, loff_t *ppos);
++int printk_sysctl_set_loglvl(const struct ctl_table *table, int write,
++			     void *buffer, size_t *lenp, loff_t *ppos);
+ #else
+ #define printk_sysctl_init() do { } while (0)
+ #endif
+diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+index 5dbcf8a9909b..23e3ab1cd98f 100644
+--- a/kernel/printk/printk.c
++++ b/kernel/printk/printk.c
+@@ -1284,9 +1284,27 @@ module_param(ignore_loglevel, bool, S_IRUGO | S_IWUSR);
+ MODULE_PARM_DESC(ignore_loglevel,
+ 		 "ignore loglevel setting (prints all kernel messages to the console)");
+ 
++static bool __read_mostly force_minimum_loglevel;
++
++static void clear_force_minimum_loglevel(void)
 +{
-+	percpu_down_write(&swapon_rwsem);
-+	__swap_device_enable_locked(si);
-+	percpu_up_write(&swapon_rwsem);
++	force_minimum_loglevel = false;
 +}
 +
- static int swap_device_disable(struct address_space *mapping,
- 			       struct swap_info_struct **swap_info)
+ static bool suppress_message_printing(int level)
  {
-@@ -3340,7 +3342,6 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
- 	if (!(p->flags & SWP_SOLIDSTATE))
- 		atomic_dec(&nr_rotate_swap);
- 
--	mutex_lock(&swapon_mutex);
- 	percpu_down_write(&swapon_rwsem);
- 	spin_lock(&p->lock);
- 	drain_mmlist();
-@@ -3355,7 +3356,6 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
- 	percpu_up_write(&swapon_rwsem);
- 	arch_swap_invalidate_area(p->type);
- 	zswap_swapoff(p->type);
--	mutex_unlock(&swapon_mutex);
- 	kfree(p->global_cluster);
- 	p->global_cluster = NULL;
- 	free_swap_cluster_info(cluster_info, maxpages);
-@@ -3400,20 +3400,18 @@ static __poll_t swaps_poll(struct file *file, poll_table *wait)
- 	return EPOLLIN | EPOLLRDNORM;
+-	return (level >= console_loglevel && !ignore_loglevel);
++	int check_console_loglevel;
++
++	/* ignore_loglevel has historically the highest priority */
++	if (unlikely(ignore_loglevel))
++		return false;
++
++	if (unlikely(force_minimum_loglevel))
++		check_console_loglevel = minimum_console_loglevel;
++	else
++		check_console_loglevel = console_loglevel;
++
++	return level >= check_console_loglevel;
  }
  
--/* iterator */
- static void *swap_start(struct seq_file *swap, loff_t *pos)
+ #ifdef CONFIG_BOOT_PRINTK_DELAY
+@@ -1741,7 +1759,6 @@ int do_syslog(int type, char __user *buf, int len, int source)
  {
- 	struct swap_info_struct *si;
--	int type;
- 	loff_t l = *pos;
+ 	struct printk_info info;
+ 	bool clear = false;
+-	static int saved_console_loglevel = LOGLEVEL_DEFAULT;
+ 	int error;
  
--	mutex_lock(&swapon_mutex);
-+	percpu_down_read(&swapon_rwsem);
- 
- 	if (!l)
- 		return SEQ_START_TOKEN;
- 
--	for (type = 0; (si = swap_type_to_info(type)); type++) {
--		if (!(si->swap_file))
-+	for_each_swap_dev(si) {
-+		if (!si->swap_file)
- 			continue;
- 		if (!--l)
- 			return si;
-@@ -3434,7 +3432,7 @@ static void *swap_next(struct seq_file *swap, void *v, loff_t *pos)
- 
- 	++(*pos);
- 	for (; (si = swap_type_to_info(type)); type++) {
--		if (!(si->swap_file))
-+		if (!si->swap_file)
- 			continue;
- 		return si;
- 	}
-@@ -3444,7 +3442,7 @@ static void *swap_next(struct seq_file *swap, void *v, loff_t *pos)
- 
- static void swap_stop(struct seq_file *swap, void *v)
- {
--	mutex_unlock(&swapon_mutex);
-+	percpu_up_read(&swapon_rwsem);
+ 	error = check_syslog_permissions(type, source);
+@@ -1782,16 +1799,11 @@ int do_syslog(int type, char __user *buf, int len, int source)
+ 		break;
+ 	/* Disable logging to console */
+ 	case SYSLOG_ACTION_CONSOLE_OFF:
+-		if (saved_console_loglevel == LOGLEVEL_DEFAULT)
+-			saved_console_loglevel = console_loglevel;
+-		console_loglevel = minimum_console_loglevel;
++		force_minimum_loglevel = true;
+ 		break;
+ 	/* Enable logging to console */
+ 	case SYSLOG_ACTION_CONSOLE_ON:
+-		if (saved_console_loglevel != LOGLEVEL_DEFAULT) {
+-			console_loglevel = saved_console_loglevel;
+-			saved_console_loglevel = LOGLEVEL_DEFAULT;
+-		}
++		clear_force_minimum_loglevel();
+ 		break;
+ 	/* Set level of messages printed to console */
+ 	case SYSLOG_ACTION_CONSOLE_LEVEL:
+@@ -1799,9 +1811,8 @@ int do_syslog(int type, char __user *buf, int len, int source)
+ 			return -EINVAL;
+ 		if (len < minimum_console_loglevel)
+ 			len = minimum_console_loglevel;
+-		console_loglevel = len;
+ 		/* Implicitly re-enable logging to console */
+-		saved_console_loglevel = LOGLEVEL_DEFAULT;
++		set_console_loglevel_force(len);
+ 		break;
+ 	/* Number of chars in the log buffer */
+ 	case SYSLOG_ACTION_SIZE_UNREAD:
+@@ -1855,6 +1866,43 @@ SYSCALL_DEFINE3(syslog, int, type, char __user *, buf, int, len)
+ 	return do_syslog(type, buf, len, SYSLOG_FROM_READER);
  }
  
- static int swap_show(struct seq_file *swap, void *v)
-@@ -3560,8 +3558,8 @@ static struct swap_info_struct *alloc_swap_info(void)
- 		defer = p;
- 		p = swap_info[type];
- 		/*
--		 * Do not memset this entry: a racing procfs swap_next()
--		 * would be relying on p->type to remain valid.
-+		 * Keep p->type and p->users intact. swapon() will resurrect
-+		 * the existing percpu_ref before enabling the device.
- 		 */
- 	}
- 	p->swap_extent_root = RB_ROOT;
-@@ -3956,7 +3954,6 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
- 		goto free_swap_zswap;
- 	}
++#ifdef CONFIG_SYSCTL
++int printk_sysctl_set_loglvl(const struct ctl_table *table, int write,
++			     void *buffer, size_t *lenp, loff_t *ppos)
++{
++	int err;
++
++	if (!write) {
++		if (force_minimum_loglevel) {
++			int val[ARRAY_SIZE(console_printk)] = {
++				minimum_console_loglevel,
++				default_message_loglevel,
++				minimum_console_loglevel,
++				default_console_loglevel,
++			};
++			const struct ctl_table tmp = {
++				.data = val,
++				.maxlen = sizeof(val),
++			};
++
++			return proc_dointvec(&tmp, write, buffer, lenp, ppos);
++		}
++		return proc_dointvec(table, write, buffer, lenp, ppos);
++	}
++
++	err = proc_dointvec(table, write, buffer, lenp, ppos);
++	/*
++	 * Implicitly re-enable logging to console on a successful write.
++	 * Note that ignored non-zero-offset writes under SYSCTL_WRITES_STRICT
++	 * also return 0 with a non-zero *lenp.
++	 */
++	if (!err && *lenp)
++		clear_force_minimum_loglevel();
++
++	return err;
++}
++#endif /* CONFIG_SYSCTL */
++
+ /*
+  * Special console_lock variants that help to reduce the risk of soft-lockups.
+  * They allow to pass console_lock to another printk() call using a busy wait.
+@@ -2521,6 +2569,7 @@ static bool __pr_flush(struct console *con, int timeout_ms, bool reset_on_progre
+ static u64 syslog_seq;
  
--	mutex_lock(&swapon_mutex);
- 	prio = DEF_SWAP_PRIO;
- 	if (swap_flags & SWAP_FLAG_PREFER)
- 		prio = swap_flags & SWAP_FLAG_PRIO_MASK;
-@@ -3968,11 +3965,14 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
- 	si->prio = prio;
- 	si->list.prio = -si->prio;
- 	si->avail_list.prio = -si->prio;
-+	/* Publish the file, live reference and writable state together. */
-+	percpu_down_write(&swapon_rwsem);
- 	si->swap_file = swap_file;
+ static bool __pr_flush(struct console *con, int timeout_ms, bool reset_on_progress) { return true; }
++static void clear_force_minimum_loglevel(void) { }
  
- 	/* Make the reference live before exposing the writable device. */
- 	percpu_ref_resurrect(&si->users);
--	swap_device_enable(si);
-+	__swap_device_enable_locked(si);
-+	percpu_up_write(&swapon_rwsem);
+ #endif /* CONFIG_PRINTK */
  
- 	pr_info("Adding %luk swap on %s.  Priority:%d extents:%d across:%lluk %s%s%s%s\n",
- 		K((unsigned long)si->pages), name->name, si->prio, nr_extents,
-@@ -3982,7 +3982,6 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
- 		(si->flags & SWP_AREA_DISCARD) ? "s" : "",
- 		(si->flags & SWP_PAGE_DISCARD) ? "c" : "");
+@@ -2769,10 +2818,24 @@ MODULE_PARM_DESC(console_suspend, "suspend console during suspend"
  
--	mutex_unlock(&swapon_mutex);
- 	atomic_inc(&proc_poll_event);
- 	wake_up_interruptible(&proc_poll_wait);
+ static bool printk_console_no_auto_verbose;
  
++/**
++ * set_console_loglevel_force - update console_loglevel and clear overrides
++ * @level: new console_loglevel value
++ *
++ * Update console_loglevel and clear any temporary loglevel override
++ * (such as SYSLOG_ACTION_CONSOLE_OFF) so @level takes effect immediately.
++ * Note that ignore_loglevel still takes precedence.
++ */
++void set_console_loglevel_force(int level)
++{
++	console_loglevel = level;
++	clear_force_minimum_loglevel();
++}
++
+ void console_verbose(void)
+ {
+ 	if (console_loglevel && !printk_console_no_auto_verbose)
+-		console_loglevel = CONSOLE_LOGLEVEL_MOTORMOUTH;
++		set_console_loglevel_force(CONSOLE_LOGLEVEL_MOTORMOUTH);
+ }
+ EXPORT_SYMBOL_GPL(console_verbose);
+ 
+diff --git a/kernel/printk/sysctl.c b/kernel/printk/sysctl.c
+index f15732e93c2e..a2c204320898 100644
+--- a/kernel/printk/sysctl.c
++++ b/kernel/printk/sysctl.c
+@@ -25,7 +25,7 @@ static const struct ctl_table printk_sysctls[] = {
+ 		.data		= &console_loglevel,
+ 		.maxlen		= 4*sizeof(int),
+ 		.mode		= 0644,
+-		.proc_handler	= proc_dointvec,
++		.proc_handler	= printk_sysctl_set_loglvl,
+ 	},
+ 	{
+ 		.procname	= "printk_ratelimit",
+-- 
+2.43.0
 
