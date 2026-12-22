@@ -1,183 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797948467;
-	b=t4VA6mzYyEn03kSpipgDIHUXC3Wh/N6Wq/PF+E0JODUQpQ+tGMSluUxotzhgWlb2rDDd
-	 wpDShWz9jXGPOIIYqY51txrolk73KUXEVRJL74PpvWUm67pFSLD75wyfDl6PWZSC5rBYy
-	 Q1s//swEOuQmBpxKrxjyyEpt2ZmiQB0HbofbBAsnb1LVwBf8js3B9Ftjrx0IW3r8TrHif
-	 6/KxznIHgAEYPgFyyMOVQZP5r6JxfsR8lMVTARHV551+4p5Kud9Y4wm5lfy4DI3MEf7I6
-	 jbY+RQ39qWFWXoOlvjpr+BFi2L+Z3cAbSSuPw1qooK+5WvvhZrP5s6QQBobYE6FQgxQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797948467;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797948576;
+	b=x14e1nP1gNJBkRyujfPHgm05owFdVs0Rx0rBhjOxMU31Pz5a3T6MeZYRyNbEO2ivjPyl
+	 NSk4WpJ2xOAzJopsPzfLkHTX5tw/qjGfEa9MSwoQN+QBfkKPSFyoa7cMiLcb/Kr/J0fuS
+	 LQbtUpQBtmcpW1TjhDqP8sVLa7bSo7UFlf21+mV05o5FTJ4TwPYRYGYZ6QIYFaA5esB4T
+	 KCAr+76Um0C4fjI6W60fGhhkBOCrL2Ia27EQcHE+YIP5m9Ve1fT5O2bO4E+d/di3PpDqh
+	 YgnfYomj4ryfh+4GHBTQpSHUhFk7jgWQ0nqkWZZUQL71DXYibVztyI5DCeNLGjTGnRQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797948576;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=qxqO204cUX1w8J8YHVQ8DSwT220Lzpw9SgKUbWV5YVw=;
-	b=G5nXDkmCK3F8BC52ZUG7t6j/lLjOEkfCrdpU9mQhskIjiD1Qyul4hGHg2XXUcxowNTbd
-	 v+6b29smVgi/cFH/iFvtXN5m8wYxr7FUjZRD4GWqmlV1CGm+wkzESFwUehiHioABsq9NO
-	 qqi9PBkaLHrjY0EZtvWAH7r0jpzvoIufhxiN3B7a25KDr3KX4GyvQjEaMTeCRmJK90ryr
-	 V0C4pmmPKvhEE3AMOwzsqeJdcL6wZAtX7b79myvfoEMsm20PktQERQB93JhWt6WsvGIBX
-	 YzpAONd9UJJfL/1rjkstugZvnAhej2Fc8rtiRgn55UqnSuDdUbYRdCqlvOlBkSp6kxg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FWWmuskG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gl2XhyMgSVmfkB5AxFHYr5vzd3efd/LpYkDGERFtOXk=;
+	b=v2wb/vrGBAOPL7jBfizlqoadhnlckI0Qh6LD+USY64AyEPp2Xe2kUfoaqRB2+gSFiyHm
+	 WI5eSxEEYQ4G6/Yjqbzt1GKPCWlqMjWkhDc/VS+hp+IuAJFx2PROftQDC2HGFKlYsvBoK
+	 achd7UehoLCzy0n8Q4WtmB7wFn6wBIyJrv3I6M9hhaqTZPaC4TLVh750K4ZgRBhdAhuZt
+	 5Q84qZIzGl3tzrwuUKLYWPpve2OOP0VIXoy9WhfC/y8GLVyv0LsnFPdFiCi77E0PVVp6o
+	 35jIByzp0HWNwSVbAPsg1KGSwlHRIEG2oMFIC38gB8rSk9+hbo2qKMEVdfH1ZrUnFIw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="h/SMuygZ";
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA51A606A336;
-	Tue, 22 Dec 2026 14:07:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA51A606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95EF9606A336
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:09:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95EF9606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FWWmuskG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h/SMuygZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797948466; x=1829484466;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=CjsAv2qw8gDIKawUvj42TB9EF+ECod8aBZ66lc+KUr8=;
-  b=FWWmuskGHsNiUxa9QbW3jx2uEuRLvvcCjBquWfov1gAYRPE+KZZ26zmo
-   vNws7mytaP3cWFSq0/wtOMvwnUDWnfzRs08A2Q7wTcCIeNZoFNxqJBFhw
-   5oOQgKG46TmqfGcVoTFYTutdrv+sfOoXw42BLPyS5MG6QZMXZwLER7/w8
-   jHFEu5zK4l1a+VnLuEK9zi7qQEakQRlTSdKkC/fTzXzvDfUxZZf12LyZQ
-   W0AOfUvtG40h3sZMoJLMQmxdo/o1eZBmdZpvdpc9LsaAM8kgaRDTvejry
-   hYgoTDAHzkMhE4Rr748aHDlyiJPq1ozhkUZOjLbB8jE1xFxek5tnFBDzk
-   A==;
-X-CSE-ConnectionGUID: vYISvY47QOOAx7dLM8WXTA==
-X-CSE-MsgGUID: z0IhE+3YT6aJ9awtDe4QKg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="1017804"
+  t=1797948576; x=1829484576;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=gl2XhyMgSVmfkB5AxFHYr5vzd3efd/LpYkDGERFtOXk=;
+  b=h/SMuygZjOVNEDkJeokslSw9dLa5TiBJ3Oqkpz+xqX9XrcFVC17wKO6/
+   mANZ0OcWcPS+ithWsDTLbXdDhd72fNfmzzq/48N8pFG8jPjZqnlUv6WCA
+   IP3jmAUnNbw0b8Oz3mPqY/0nskDAkVvaa4f6POKEynAwx1mMT4FYE4DaD
+   tDndWWb4NJcb6/Kv4IDD589ycbTEtyhmlLPuZ3MSL1N9eZR+NrpqV1M6s
+   vGervlHx0X7bmHmoIvRZRkq8+X9P3c9D1b9sTWlPBF5Rs+Zfifo8oyumf
+   h3HWPQxhU6Ux+7u/BwcjjoxQYEixEmlEHMUAMGqD+smj910qlEhfbt4Pm
+   g==;
+X-CSE-ConnectionGUID: tYY4kCMURS28uYvlG2bdWA==
+X-CSE-MsgGUID: fNL/4yr6QeORrErJ92WZHA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6940328"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="1017804"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 06:07:39 -0800
-X-CSE-ConnectionGUID: MgGPJjl+Trq82AjYAylcqg==
-X-CSE-MsgGUID: EOob60PBRF+D7RapBNLwIw==
+   d="scan'208";a="6940328"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 06:09:35 -0800
+X-CSE-ConnectionGUID: qeK7H/dRS/WjW1Gn9pLDyQ==
+X-CSE-MsgGUID: qKyBVu1jSUW+65ZECPb7nQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="19597128"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 06:07:40 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 06:07:38 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Tue, 22 Dec 2026 06:07:38 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.12) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 06:07:26 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=t1TvhzE2uum6KZWjsX//itxcbYINJYgbkRyWqk/RfOt9L1Ky1Ririwjtk1Z0T7ESoeZMhVZgaFxHPEVm9YUrDGKtN/X3IdZGHr1xzOm6Y3qMgYV2qJtO+S9gvlwEs1/+zsLQOmKwi6rNwR/YedbvulYQRRnDuEkL/SDS3I8AkxFypyiAfvjLrth4Sz1CLkQz4eVXiT2zh784WljFGcJqmj5h1sPVh/HBjGd/clLopaNVRVshCqgGqbdFiRaMZECOTRNCMoWLGR4wH/aEorTlvbGHu84qN6A2KUH4bZPw2oLrEUzFv6BxNdw/Ef0goW6yELR9AA4+9sFfziYnC0+N3g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=qxqO204cUX1w8J8YHVQ8DSwT220Lzpw9SgKUbWV5YVw=;
- b=J8464mFRrYl/QZ7JaJhK8uk7fpYUS2V8gNe6vB32fFywrKQqyFy+7e9BYkmAXufSjfZJQo7R4i3yNinPdTaWYtxG2HPUHGH1rbGrvhUrBO88DlyhspwiB9BrfcOA8yubQnCkuILVblyB4O1n5UGtvaSTnt6TiNBlhVoRbDPtNR3KPDFyy7UECYECgOnpNEkY4JQT0pfGqBoSYCfsdBwnZISEfGhZm+mCV3kw8OH4kY4/Olru+Qj/DdrE0MJBwwVLoMD4BpIyFSrsu6AoHKVv7puce3jxVGvueGlxdwdPe/zIzuORXq815SrF878YHWtuEWDCFzMBKnvmfjsUpXEW/w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from CH3PR11MB566895.namprd11.prod.outlook.com
- (2603:10b6:610:34d::22) by SN7PR11MB7537.namprd11.prod.outlook.com
- (2603:10b6:806:348::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 14:07:23 +0000
-Received: from CH3PR11MB566895.namprd11.prod.outlook.com
- ([fe80::87f5:c8cf:d52:e584]) by CH3PR11MB566895.namprd11.prod.outlook.com
- ([fe80::87f5:c8cf:d52:e584%2]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
- 14:07:23 +0000
-From: "Loktionov, Aleksandr" <aleksandr.loktionov@intel.com>
-To: Luyao Bai <bailuyao1997@gmail.com>, "Nguyen, Anthony L"
-	<anthony.l.nguyen@intel.com>, "Kitszel, Przemyslaw"
-	<przemyslaw.kitszel@intel.com>, "Keller, Jacob E" <jacob.e.keller@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, "Paolo
- Abeni" <pabeni@redhat.com>, Ahmed Zaki <ahmed.zaki@intel.com>, Marcin Szycik
-	<marcin.szycik@linux.intel.com>, Simon Horman <horms@kernel.org>, "Samudrala,
- Sridhar" <sridhar.samudrala@intel.com>
-CC: "Lobakin, Aleksander" <aleksander.lobakin@intel.com>, "Fijalkowski,
- Maciej" <maciej.fijalkowski@intel.com>, "intel-wired-lan@lists.osuosl.org"
-	<intel-wired-lan@lists.osuosl.org>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH iwl-net] iavf: fix u32 filter leak when the FDIR filter
- limit is reached
-Thread-Topic: [PATCH iwl-net] iavf: fix u32 filter leak when the FDIR filter
- limit is reached
-Thread-Index: AQHdkhrMOeMONA1D9E6xuZK+CC3kKbdpF0Cw
-Date: Tue, 22 Dec 2026 14:07:23 +0000
-Message-ID: <CH3PR11MB5668954D61EB8278F4D4A44FFEE558A@CH3PR11MB566895.namprd11.prod.outlook.com>
-References: <20261221235625.1020881-1-bailuyao1997@gmail.com>
-In-Reply-To: <20261221235625.1020881-1-bailuyao1997@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CH3PR11MB566895:EE_|SN7PR11MB7537:EE_
-x-ms-office365-filtering-correlation-id: 6158bf64-4a27-4b27-0e20-08df6034e678
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|376014|23010399003|7416014|366016|1800799024|10067099003|261009223027099003|3023799007|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261022105027099003|261026121527099003|261021123027099003|261022075727099003|38070700021|11063799006|56012099006|5023799004|6133799003|921020|18002099003|22082099003;
-x-microsoft-antispam-message-info: ISPiXXov1iyrhM+SCP2AY5qViL5dGq0wO/t8xZTDqI9s8e/ZPflc21GdLONR2zjqmcu+eCETp8KKrho0f5zHL6XvmOqVV5GwTQ3nClc5ABvJFxH65shc4HyxrtvgEKdW6pXFLi9JGWelQrnllzGjf8QyO5fIgKD8dfc+Idf++bjhtj2GYuDCzug00bjRO0ZuMYGtWmhwok4j5a4VpZkmPOzs1i1aSNKrfz5DBERKHeot4m9I4L/kMLhG/w3b96TvAm0LQS1gm8KVzdwhJ3Ywv2BMGqO6nt0TFgI8tqNbK9F1CGkEgdhFfFb7ETbgC5eupW+8aE8mj24TBZuCQcMXoAmBphHKguL2Ls+/Og/sE2ZVe7apcP1KcYnCDNx0qeR3FGre8bzFYjLExh5oI/KJLLu7OXDP9HvHn4eybRADT1Uw9EGtE2+Q3SqKUvN+viP1+OERXQcCB9y/SjexCAAuOFLRjBN64xB3P2XcXeS8BC3ZEENhLRIOAgAZ6+4BEZ8PK0twRkwcpBEMPETjYG2sBFrivva+rnGVLConkUquI5RtrvpmTTmKv7azY5q7eqPD62ye7bi24PrLjEAj1eUix7ROckXGeOmbIogN786+eD/Q0WmM1TZwpfIyftTq1Twe71+gBZxjlQ4xzNKTqYwXcnI4xdEz/61tw6dJUOhCWu6Ji4mR+C8WFApu6LfBhgBIE9hpkdXMM3kXYzd8kf/TyVpJF5rwPvH7DannbwA8J1PBR1N11osiKkQyOkl5Zh7x
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB566895.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(7416014)(366016)(1800799024)(10067099003)(261009223027099003)(3023799007)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261022105027099003)(261026121527099003)(261021123027099003)(261022075727099003)(38070700021)(11063799006)(56012099006)(5023799004)(6133799003)(921020)(18002099003)(22082099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?XXQfNINpjpEf40VJc32nOtQ+qxuyZGCzPCoCHQPgWPllUysdcf2snabw435M?=
- =?us-ascii?Q?u1dQkSOJB2zD1ViMJSIweea/GyEVk0qdKR4wu61GQ2mdtfrT/QOySK50aNAn?=
- =?us-ascii?Q?Dzxb6HMtpBPVAndm3MI07YDwYV2AhLHhHgSwetSBURILb0fwI+Uz8dt4pRZR?=
- =?us-ascii?Q?rEQWp/RKcvLX7U2tn09Pcu2+i6N375grgxLMDJlXhVXY4tRrGOW/zdVkfQw6?=
- =?us-ascii?Q?fiscAcewluL332JRt2/y7q+JRBuCMaYSPyBFwUjAjY5rG/rvt+g13X/UEHNJ?=
- =?us-ascii?Q?fwSF+kJ70ycXRx8NvVjBdnUbsfw9kj6aNgWB0XIc4f2nHJ6KRvIZWDGOIq2T?=
- =?us-ascii?Q?tFyawPd7rqQzXOVLZnuj66Pqj13Ixj+fDr07zKh5Tu+Kbw76qfd+2SMhGN/S?=
- =?us-ascii?Q?Si75kMJoAxl6rVFKEieMQSlCyaloadCZA0fuh6Q8C2VwG/vzO9am5HtPXWDc?=
- =?us-ascii?Q?KJV4ArXR9MdGmQeB1qpFiYsvcy4syuPNUYkB8i6OoLd8sIwBDdiOuiF53W0+?=
- =?us-ascii?Q?8JPZoO71XKNBp6DsIwWDeMAsYfBCbxWsUdXHMOL4BOes1Ey30ilwj3KSxjeg?=
- =?us-ascii?Q?SYdReZz07bM7QIBmnNDM6TaP97/4Tg7ISyEU90EDchXBFesYoha9jq2kFwD4?=
- =?us-ascii?Q?Q/DRVPGI7v3CcHi9Em7Cz1Y66a+DwVllbO/Drd8F890veslH1a9hU++9NWWT?=
- =?us-ascii?Q?tQBJLEK1qoEHCMTxnUr9zETNmE4WLxBFXrX6W8ZifWrEVjvnngmRH9DFtl0x?=
- =?us-ascii?Q?FnAcgC5UiqbszOO1gAc4R9In2IbaXN/snaSbQTtrC7jGfTzDHtJfeVrb6lz3?=
- =?us-ascii?Q?qOd9BEImA3yGMZH/yyC1eNsnuypnpajN73lQMPLvRk8QCzaucNZsfSX+iaRy?=
- =?us-ascii?Q?FLwjWaBBpVJiFhJPS2e2rI7d+0onMR9BL7OOpbbqHZwHebWIZFUvYexfU6iN?=
- =?us-ascii?Q?0H3DjgkW/mp5xcAKpvuWH0FrHp1kqT7a1SQ+AxXcuyztyX/aLwGCL0TbgeM+?=
- =?us-ascii?Q?pk4M7xFv9qeq8Z+xy1jqVpwSTePkTtFZfelLPLKt+MO63mGqPps2/CM9rx3O?=
- =?us-ascii?Q?alpfAQGrno407n8INCBJd7swYtD4WpX/0yVqCWjfT0EaVBLGr3cc4eC8rtSY?=
- =?us-ascii?Q?gW5ZBlYSY9bRejXg1Yxtvip4FvDAp4UEfW/Vbr6mNMZEKjCWwT55HLk43VAo?=
- =?us-ascii?Q?pFTXeLqOmP2CIwpeTst1azPVQmmNl0cgB2Y1bnFsmvqglEFUP75yE6Nto77e?=
- =?us-ascii?Q?98M3gP05u+HClCWlQ6QPPv35F4qHltzurUNvilOP8rkyNHNv1oRH7Nd95EoO?=
- =?us-ascii?Q?4Vjv39VIKzpe4rUqbMyJGeNK6CKScqB+Dfck0IK3v3vPxRecM2NqibGxxLJ5?=
- =?us-ascii?Q?RtZ7KoEZJ3axa+Sr6pIh6TOeeNJCfPtEXueb/wdG8gbOQBTqKhGDBtRslt+D?=
- =?us-ascii?Q?90zpkWgJY49eCIF/41OC6EWrg2NLfg2QhyvQ154aFqB3kvIOQi+8t5Hz93YC?=
- =?us-ascii?Q?u73IsMLC8mTpaKnHtCjk38BvMrxEVWX0SproM1EpBg47mH1DDbaV6JV1+HOT?=
- =?us-ascii?Q?gw0j6bhLTWGow0UNiCDpNEwdIIjczxDwVTnFeVtWMFStm0vcAMsAk8vLeH4W?=
- =?us-ascii?Q?2hqcgUoxnJAFlaDWKFKhXokbWadx51DEh41E/l/KWG5/jQI3mb8cmkHTitAO?=
- =?us-ascii?Q?yuBv83JJJPUNhecYd7vFsx2nugCz1O5w+UGDXLdRq3bhtTgvZdwV+EdDl0iX?=
- =?us-ascii?Q?fXiFdsATYmJ40IS6Otx1X24EizKCIxw=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+   d="scan'208";a="19374975"
+Received: from gklab-096-123.igk.intel.com ([10.91.96.123])
+  by fmviesa007.fm.intel.com with ESMTP; 22 Dec 2026 06:09:32 -0800
+From: Michal Camacho Romero <michal.camacho.romero@linux.intel.com>
+To: Baolu Lu <baolu.lu@linux.intel.com>,
+	Ning Sun <ning.sun@intel.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Borislav Petkov <bp@alien8.de>
+Cc: Michal Camacho Romero <michal.camacho.romero@intel.com>,
+	x86@kernel.org,
+	iommu@lists.linux.dev,
+	tboot-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	Mateusz Mowka <mateusz.mowka@intel.com>,
+	Adam Pawlicki <adamx.pawlicki@intel.com>,
+	Pawel Randzio <pawel.randzio@intel.com>,
+	Stanislaw Remizowicz <stanislaw.remizowicz@intel.com>
+Subject: [PATCH v11 2/2] iommu/vt-d: Disable TXT TPRs before enabling queued invalidation
+Date: Tue, 22 Dec 2026 15:05:33 +0100
+Message-ID: <20261222140533.1443424-1-michal.camacho.romero@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217140430.700075-1-michal.camacho.romero@linux.intel.com>
+References: <20261217140430.700075-1-michal.camacho.romero@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -187,114 +90,305 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: QyZsbPtftKE5ht6mZuAJ2uti8lSb2yinRdaOmSiaWMh0pAFiTSN77dFaXL8naoCKf0rzhOhsSa4YM/ezkSKc7KYJZFsyxjTvZO9PlMVHaIg82R8Cwdb6t2Oxwv3Ygs46NYAc7N4dRhMIfASUw8dh4pKEDKCAodaJlTFHtjnXCtViX7g/BLREUdxfO2jZ1L+Wh4VlxBWTS0Szfpa7aEYaSSovXPOGbUJ4eYCLBnx49YI0TIBLXiiKTQQJP6JtHus4B22P0ODHzSyNTpwyxwjw+gSdjCKP431KdUZx6H8N5+EqTp8cWCcV3TWOjr8bc8O7cPp//4lBLCRGhQJPKENIxQ==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB566895.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6158bf64-4a27-4b27-0e20-08df6034e678
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 14:07:23.0247
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 62f9vCCcJvwJzPW1u94qHXzd+QgOYo0phRpa5jOaxz3Yfrumg3YSlOCMqq+xWBJA40jmbOAaRbD66xW9iV6AtO/I8gTaGRVjz6g7QNGBbLw=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR11MB7537
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 
+When the SINIT ACM sets up TXT Protection Regions (TPRs), they block all
+inbound DMA to their protected range, including the IOMMU's own queued
+invalidation (QI) ring. If the TPRs are still active when QI is first
+enabled, the first invalidation faults with an Invalidation Queue Error
+and the boot hangs. With interrupt remapping enabled, this happens in
+intel_setup_irq_remapping() -> dmar_enable_qi(), well before
+init_dmars().
 
+When the MLE requests TPR-based protection, SINIT ignores the VT-d
+Protected Memory Region (PMR) settings, so the TPRs are the only DMA
+protection. Unlike the PMRs, which do not apply to the remapping
+hardware's own accesses to its structures and invalidation queue, the
+TPRs also block the IOMMU itself. So they cannot be kept until
+intel_iommu_init() enables DMA translation, as is done with the PMRs,
+but disabling them before QI is enabled would leave the memory
+unprotected until then.
 
-> -----Original Message-----
-> From: Luyao Bai <bailuyao1997@gmail.com>
-> Sent: Tuesday, December 22, 2026 12:56 AM
-> To: Nguyen, Anthony L <anthony.l.nguyen@intel.com>; Kitszel, Przemyslaw
-> <przemyslaw.kitszel@intel.com>; Keller, Jacob E
-> <jacob.e.keller@intel.com>; Andrew Lunn <andrew+netdev@lunn.ch>; David
-> S. Miller <davem@davemloft.net>; Eric Dumazet <edumazet@kernel.org>;
-> Jakub Kicinski <kuba@kernel.org>; Paolo Abeni <pabeni@redhat.com>; Ahmed
-> Zaki <ahmed.zaki@intel.com>; Marcin Szycik
-> <marcin.szycik@linux.intel.com>; Simon Horman <horms@kernel.org>;
-> Samudrala, Sridhar <sridhar.samudrala@intel.com>
-> Cc: Lobakin, Aleksander <aleksander.lobakin@intel.com>; Fijalkowski,
-> Maciej <maciej.fijalkowski@intel.com>; intel-wired-lan@lists.osuosl.org;
-> netdev@vger.kernel.org; linux-kernel@vger.kernel.org
-> Subject: [PATCH iwl-net] iavf: fix u32 filter leak when the FDIR filter
-> limit is reached
->=20
-> iavf_add_cls_u32() allocates a struct iavf_fdir_fltr and passes it to
-> iavf_fdir_add_fltr(), which takes ownership only when it links the
-> filter into adapter->fdir_list_head. When the flow director limit
-> (IAVF_MAX_FDIR_FILTERS, shared with the ethtool ntuple rules) is
-> reached, it returns -ENOSPC without taking the filter, and
-> iavf_add_cls_u32() returns that error without freeing it. Every further
-> u32 offload request on that VF leaks one filter. Without skip_sw the tc
-> command still succeeds, because cls_u32 then keeps the filter in
-> software, so tc reports no error and only the driver's "Unable to add
-> Flow Director filter" log line shows that something happened.
->=20
-> Free the filter on the existing free_alloc path when
-> iavf_fdir_add_fltr() fails, as iavf_add_fdir_ethtool() does.
->=20
-> This was found with an experimental script that looks for functions that
-> return the result of their last call directly although an earlier
-> failure path in the same function frees something. We wrote it for a
-> research project that turns review feedback on earlier kernel patches
-> into search rules. The hit was then checked by an AI code review agent,
-> and I confirmed it by reading the code.
->=20
-> I have no VF to test on. I tested in a QEMU guest on v7.4-rc7-58-
-> gdb76e4b3b62c with a test module that builds a struct iavf_adapter by
-> hand and calls the unmodified iavf_setup_tc_block_cb(), the callback
-> cls_u32 invokes, with TC_CLSU32_REPLACE_KNODE requests (one
-> IPv4 destination key, drop action). After 128 accepted requests, 8 more
-> were sent and logged one by one, and then 20000 more; all returned -
-> ENOSPC. Without this patch none of these filters was freed (2792 bytes
-> each, from kmalloc-4k): over the 20000 requests kmalloc-4k grew from 288
-> to 20288 active objects and SUnreclaim from 11692 kB to 91772 kB. With
-> this patch each one was freed before the call returned, and kmalloc-4k
-> stayed at 280 active objects. Not tested on real hardware; there the
-> path should be reached with hw-tc-offload on and more than 128 "tc
-> filter add dev $VF ingress protocol ip u32 match ... skip_sw action
-> drop" commands.
->=20
-> Also build-tested: x86_64 allmodconfig with W=3D1 and sparse (C=3D1), no =
-new
-> warnings.
->=20
-> Fixes: 623122ac1c40 ("iavf: add support for offloading tc U32 cls
-> filters")
-> Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
-> ---
->  drivers/net/ethernet/intel/iavf/iavf_main.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
->=20
-> The fix and this changelog were drafted with an AI coding assistant and
-> checked by a separate AI review pass; I reviewed the analysis and the
-> change before sending.
->=20
-> The test module used for the reproduction above is not part of this
-> patch; I can send it if that is useful.
->=20
-> diff --git a/drivers/net/ethernet/intel/iavf/iavf_main.c
-> b/drivers/net/ethernet/intel/iavf/iavf_main.c
-> index 4de3ea8525b3..e5b01927d435 100644
-> --- a/drivers/net/ethernet/intel/iavf/iavf_main.c
-> +++ b/drivers/net/ethernet/intel/iavf/iavf_main.c
-> @@ -4344,7 +4344,11 @@ static int iavf_add_cls_u32(struct iavf_adapter
-> *adapter,
->=20
->  	fltr->vc_add_msg.vsi_id =3D adapter->vsi.id;
->  	fltr->cls_u32_handle =3D cls_u32->knode.handle;
-> -	return iavf_fdir_add_fltr(adapter, fltr);
-> +	status =3D iavf_fdir_add_fltr(adapter, fltr);
-> +	if (status)
-> +		goto free_alloc;
-> +
-> +	return 0;
->=20
->  free_alloc:
->  	kfree(fltr);
->=20
-> base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
-> --
-> 2.43.0
+Close this gap by handing the protection over to the remapping hardware,
+as the VT-d specification recommends in place of the PMRs. After a
+successful parse_dmar_table(), every DMAR unit is put into abort-dma
+mode (RTADDR_REG.TTM = 11b) with DMA remapping enabled, and only then
+are the TPRs disabled. In this mode, the hardware aborts all DMA without
+referencing any structure in memory. This requires:
+- abort-dma mode support (ECAP.ADMS),
+- enhanced SRTP support (CAP.ESRTPS), since only then RTADDR_REG.TTM
+  may be changed while DMA remapping is enabled,
+- scalable mode support (ECAP.SMTS), since only then the driver uses
+  the 256-bit invalidation descriptors that abort-dma mode requires.
 
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+The init_dmars() function neither treats the enabled translation as
+leftover from a previous kernel nor installs the root table of these
+units. Once DMA translation is enabled, intel_iommu_init() installs the
+real root table, which takes the units out of abort-dma mode. If DMA
+remapping ends up not being used, it disables translation again, so DMA
+is not blocked forever.
+
+Abort-dma mode would also block devices using RMRRs, so the handoff is
+not done when the DMAR table reports any. In that case, or when a unit
+lacks a required capability, parse_dmar_table() returns -EOPNOTSUPP.
+A TPR teardown failure is returned as well. dmar_table_init() then fails
+before QI is enabled and a forced TBOOT launch panics in
+intel_iommu_init() instead of hanging. With intel_iommu=tboot_noforce,
+the TPRs are disabled without the handoff.
+
+Link: https://uefi.org/sites/default/files/resources/633933_Intel_TXT_DMA_Protection_Ranges_rev_0p73.pdf
+Link: https://cdrdv2-public.intel.com/315168/315168_TXT_MLE_DG_rev_017_7.pdf
+Signed-off-by: Michal Camacho Romero <michal.camacho.romero@linux.intel.com>
+---
+Changes since v10:
+- Pass intel_iommu_tboot_noforce to tboot_disable_tprs(), following the
+  interface change in patch 1.
+- Document that, with intel_iommu=tboot_noforce, TPRs of unknown status
+  do not fail dmar_take_over_tpr_protection().
+
+ drivers/iommu/intel/dmar.c  | 113 ++++++++++++++++++++++++++++++++++++
+ drivers/iommu/intel/iommu.c |  32 +++++++++-
+ drivers/iommu/intel/iommu.h |   4 ++
+ 3 files changed, 148 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/iommu/intel/dmar.c b/drivers/iommu/intel/dmar.c
+index 6377ba97a9ea6..bf559942e91d9 100644
+--- a/drivers/iommu/intel/dmar.c
++++ b/drivers/iommu/intel/dmar.c
+@@ -628,6 +628,99 @@ static inline int dmar_walk_dmar_table(struct acpi_table_dmar *dmar,
+ 			dmar->header.length - sizeof(*dmar), cb);
+ }
+ 
++/*
++ * Program the remapping hardware into abort-dma mode and enable DMA
++ * remapping. The hardware then blocks all DMA without referencing any
++ * structure in memory, so this needs register writes only.
++ */
++static void __init iommu_enable_abort_dma(struct intel_iommu *iommu)
++{
++	unsigned long flags;
++	u32 sts;
++
++	raw_spin_lock_irqsave(&iommu->register_lock, flags);
++
++	writeq(DMA_RTADDR_ABORT_DMA, iommu->reg + DMAR_RTADDR_REG);
++	writel(iommu->gcmd | DMA_GCMD_SRTP, iommu->reg + DMAR_GCMD_REG);
++	IOMMU_WAIT_OP(iommu, DMAR_GSTS_REG, readl, (sts & DMA_GSTS_RTPS), sts);
++
++	iommu->gcmd |= DMA_GCMD_TE;
++	writel(iommu->gcmd, iommu->reg + DMAR_GCMD_REG);
++	IOMMU_WAIT_OP(iommu, DMAR_GSTS_REG, readl, (sts & DMA_GSTS_TES), sts);
++
++	iommu->flags |= VTD_FLAG_ABORT_DMA;
++
++	raw_spin_unlock_irqrestore(&iommu->register_lock, flags);
++}
++
++/**
++ * dmar_take_over_tpr_protection - Take over DMA protection from the TXT TPRs
++ *
++ * The TXT Protection Regions (TPRs) set up by the SINIT ACM block all DMA
++ * to the protected memory, including the accesses of the remapping hardware
++ * to its invalidation queue. They have to be disabled before queued
++ * invalidation is used, which is long before the translation structures are
++ * set up.
++ *
++ * To not leave the memory unprotected in between, put all remapping hardware
++ * units into abort-dma mode with DMA remapping enabled first and disable the
++ * TPRs after that. The units leave abort-dma mode at the end of
++ * intel_iommu_init(), after DMA translation is enabled, when the real root
++ * table is installed. If DMA remapping ends up not being used,
++ * intel_iommu_init() disables it again.
++ *
++ * Return: 0 if no TPR is enabled anymore, negative errno otherwise. With
++ * intel_iommu=tboot_noforce, TPRs of unknown status only cause a warning.
++ */
++static int __init dmar_take_over_tpr_protection(void)
++{
++	struct dmar_drhd_unit *drhd;
++	struct intel_iommu *iommu;
++
++	if (!tboot_tpr_active())
++		return 0;
++
++	/* Abort-dma mode would block devices using the RMRRs (VT-d spec 3.4.4). */
++	if (dmar_has_rmrr()) {
++		if (intel_iommu_tboot_noforce) {
++			pr_warn("RMRRs present, disabling TXT TPRs without DMA protection\n");
++			return tboot_disable_tprs(intel_iommu_tboot_noforce);
++		}
++
++		pr_err("RMRRs present, cannot use abort-dma mode to take over DMA protection from TXT TPRs\n");
++		return -EOPNOTSUPP;
++	}
++
++	/*
++	 * The translation table mode can be changed with DMA remapping
++	 * enabled only if the hardware supports enhanced SRTP. Abort-dma mode
++	 * needs 256-bit invalidation descriptors, which are only set up for
++	 * scalable mode capable hardware.
++	 */
++	for_each_iommu(iommu, drhd) {
++		if (ecap_adms(iommu->ecap) && cap_esrtps(iommu->cap) &&
++		    ecap_smts(iommu->ecap))
++			continue;
++
++		if (intel_iommu_tboot_noforce) {
++			pr_warn("%s: No abort-dma mode, disabling TXT TPRs without DMA protection\n",
++				iommu->name);
++			return tboot_disable_tprs(intel_iommu_tboot_noforce);
++		}
++
++		pr_err("%s: No abort-dma mode to take over DMA protection from TXT TPRs\n",
++		       iommu->name);
++		return -EOPNOTSUPP;
++	}
++
++	for_each_iommu(iommu, drhd)
++		iommu_enable_abort_dma(iommu);
++
++	pr_info("DMA protection taken over from TXT TPRs, all units in abort-dma mode\n");
++
++	return tboot_disable_tprs(intel_iommu_tboot_noforce);
++}
++
+ /**
+  * parse_dmar_table - parses the DMA reporting table
+  */
+@@ -675,6 +768,26 @@ parse_dmar_table(void)
+ 	if (ret == 0 && drhd_count == 0)
+ 		pr_warn(FW_BUG "No DRHD structure found in DMAR table\n");
+ 
++	/*
++	 * Only on a successful DMAR parse: if SINIT programmed TXT TPRs for DMA
++	 * protection, take the protection over and disable them here, before
++	 * any queued invalidation (QI) is used. TPRs block all inbound DMA to
++	 * their protected range, including the IOMMU's own QI ring, so leaving
++	 * them active makes the first queued invalidation fault (Invalidation
++	 * Queue Error) and hangs the boot on any system with interrupt
++	 * remapping enabled.
++	 *
++	 * If parsing or the handoff fails, dmar_table_init() propagates the
++	 * error and both the IOMMU and IRQ remapping preparation are aborted
++	 * before QI is enabled. A forced tboot launch then panics in
++	 * intel_iommu_init().
++	 */
++	if (ret == 0) {
++		ret = dmar_take_over_tpr_protection();
++		if (ret)
++			pr_err("tboot: Failed to take over DMA protection from TPRs\n");
++	}
++
+ 	return ret;
+ }
+ 
+diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+index 5a2e705a2f2e0..a24841eaca6ef 100644
+--- a/drivers/iommu/intel/iommu.c
++++ b/drivers/iommu/intel/iommu.c
+@@ -193,6 +193,11 @@ static LIST_HEAD(dmar_satc_units);
+ #define for_each_rmrr_units(rmrr) \
+ 	list_for_each_entry(rmrr, &dmar_rmrr_units, list)
+ 
++bool __init dmar_has_rmrr(void)
++{
++	return !list_empty(&dmar_rmrr_units);
++}
++
+ static void intel_iommu_domain_free(struct iommu_domain *domain);
+ 
+ #ifdef CONFIG_INTEL_IOMMU_DEFAULT_ON
+@@ -229,7 +234,13 @@ static void init_translation_status(struct intel_iommu *iommu)
+ 	u32 gsts;
+ 
+ 	gsts = readl(iommu->reg + DMAR_GSTS_REG);
+-	if (gsts & DMA_GSTS_TES)
++
++	/*
++	 * Translation enabled in abort-dma mode by the TXT TPR handoff is not
++	 * a leftover of a previous kernel. There are no tables to copy and it
++	 * has to stay enabled until the real root table is installed.
++	 */
++	if ((gsts & DMA_GSTS_TES) && !(iommu->flags & VTD_FLAG_ABORT_DMA))
+ 		iommu->flags |= VTD_FLAG_TRANS_PRE_ENABLED;
+ }
+ 
+@@ -1822,6 +1833,10 @@ static int __init init_dmars(void)
+ 	 * flush_context function will loop forever and the boot hangs.
+ 	 */
+ 	for_each_active_iommu(iommu, drhd) {
++		/* Kept in abort DMA mode, until translation is enabled. */
++		if (iommu->flags & VTD_FLAG_ABORT_DMA)
++			continue;
++
+ 		iommu_flush_write_buffer(iommu);
+ 		iommu_set_root_entry(iommu);
+ 	}
+@@ -2811,6 +2826,11 @@ int __init intel_iommu_init(void)
+ 		if (!drhd->ignored && !translation_pre_enabled(iommu))
+ 			iommu_enable_translation(iommu);
+ 
++		if (!drhd->ignored && (iommu->flags & VTD_FLAG_ABORT_DMA)) {
++			iommu_set_root_entry(iommu);
++			iommu->flags &= ~VTD_FLAG_ABORT_DMA;
++		}
++
+ 		iommu_disable_protect_mem_regions(iommu);
+ 	}
+ 	up_read(&dmar_global_lock);
+@@ -2822,6 +2842,16 @@ int __init intel_iommu_init(void)
+ 	return 0;
+ 
+ out_free_dmar:
++	/*
++	 * DMA remapping is not going to be used. Do not leave the units in
++	 * the abort-dma mode of the TXT TPR handoff, which blocks all DMA.
++	 */
++	for_each_iommu(iommu, drhd) {
++		if ((iommu->flags & VTD_FLAG_ABORT_DMA) &&
++		    (iommu->gcmd & DMA_GCMD_TE))
++			iommu_disable_translation(iommu);
++	}
++
+ 	intel_iommu_free_dmars();
+ 	up_write(&dmar_global_lock);
+ 	return ret;
+diff --git a/drivers/iommu/intel/iommu.h b/drivers/iommu/intel/iommu.h
+index 5b3d234ae2659..4754c0546f1b3 100644
+--- a/drivers/iommu/intel/iommu.h
++++ b/drivers/iommu/intel/iommu.h
+@@ -186,6 +186,7 @@
+  * Extended Capability Register
+  */
+ 
++#define ecap_adms(e)		(((e) >> 52) & 0x1)
+ #define ecap_pms(e)		(((e) >> 51) & 0x1)
+ #define ecap_rps(e)		(((e) >> 49) & 0x1)
+ #define ecap_smpwc(e)		(((e) >> 48) & 0x1)
+@@ -290,6 +291,7 @@
+ 
+ /* DMA_RTADDR_REG */
+ #define DMA_RTADDR_SMT (((u64)1) << 10)
++#define DMA_RTADDR_ABORT_DMA (((u64)3) << 10)
+ 
+ /* CCMD_REG */
+ #define DMA_CCMD_ICC (((u64)1) << 63)
+@@ -527,6 +529,7 @@ enum {
+ #define VTD_FLAG_TRANS_PRE_ENABLED	(1 << 0)
+ #define VTD_FLAG_IRQ_REMAP_PRE_ENABLED	(1 << 1)
+ #define VTD_FLAG_SVM_CAPABLE		(1 << 2)
++#define VTD_FLAG_ABORT_DMA		(1 << 3)
+ 
+ #define sm_supported(iommu)	(intel_iommu_sm && ecap_smts((iommu)->ecap))
+ #define pasid_supported(iommu)	(sm_supported(iommu) &&			\
+@@ -1414,6 +1417,7 @@ static inline bool dmar_policy_force_on(void)
+ }
+ 
+ bool dmar_can_force_on(enum dmar_force_on force_on);
++bool dmar_has_rmrr(void);
+ 
+ extern int intel_iommu_enabled;
+ extern int intel_iommu_tboot_noforce;
+-- 
+2.43.0
+
