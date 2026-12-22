@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797961555;
-	b=H3VxG8fuYexrZD0f/rxw6rKtJmSBltcJTc7B1rjzcOCFldftyNlox5jga/b9K4kbSOxA
-	 cz3OuMVA0oQFALlqwsGdqOUxrnCUt/ArIg+0vJzav3L3KGKLXt2MRFsAUAO6xX3rOFLpM
-	 vLmEARWppntIBky4NAU6U8qfQq04q/Q9RCkdatIGbvx3m4b158K1CaoEJIXWf9mQrw2H7
-	 zSjQsHQVuW+DWmXtFZOX39JC/1LjXiaIi+thqh81ksxPbHsGm6Peho/4muyKGZRrKsgjw
-	 lc+rQyjjVuUBQeVep/1q+BoVAN3IQiWmgc537r4/Q4Is65qOK7NNPejfZG8Ay+hKMkA==
+	t=1797961557;
+	b=OR6Yq8hwK+kgyZ52DGIznEzqI94pzKMKYZDwjAViOQO2tn7ol8NHmTIReWqpcwKtpDBJ
+	 e595LKnT3EZMP5mk7DIzW4AVt7XqUurD4cet5tU2wLqfYlQl3yOjvVBopHOrkwa2nIkXU
+	 ebBR/QwuOGV1GhdSGGrVCH0ZNxEtBEvC3nH4k4RxdSa2KM1xThF0Lhu1XdmSKG4BJGKMG
+	 SeavluryyOcuMiYQLZS63YzRmzBqyZgNFnqLjP+Chyd5yVWbaIV4VuT5lr4WRv+vH0fih
+	 wZH2beVgsGJGIVivKHOqoJ2QXWR0eYi1fjCeWOiiDHDiAZQ5ZefEkIZf5LT3nprz6cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797961555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797961557;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qdNTgt7KQTj/TWKhZreny/vicXfrJvEiBFr6js6VpDQ=;
-	b=xOYYFVlJcJ8sNdWTDviPqstgXR5elG/mD5epDfUX20YQ93qVgIqxR/iHpm3kpU06yPwx
-	 oDkzg8yYiJQN8yocIn5vvHdPX1nY9tqpQCOFpqHZrZTfCn84veqjv3N4+tqtW7QlAXbHf
-	 400Ju7sYxLxFM4z0C8vbjTvWsZ/riV4sPLfY3vKa2Prcg14v+HHGLHOeZHNFH6DSpz445
-	 4IlvNuoktv+L1giqQTwLStrG7f3hIjb+KxJmNE7zKRgiCLzS8H3eknOSyR9oY+yC1jUuq
-	 1qDapV70gj6GYrZxpYMiiEr59hvluFAZ22G6ggZBROBNsm7UJYP7xy5tanW0XsZ22wA==
+	bh=LjrguWNu6Tj9pJfh5jtn36l0bwkc0JbSmkGPsUYkfEs=;
+	b=XC2UB2gXoooGmWyMG9oO0T+gy7RMMubfH6vCoRhozxBJGQKovz5xDKZmjvxuyD55hYuD
+	 SJwe58d45F9oMAoLtt9jnfZv/EjcBVR3cpPST2NB/LZKnMqHqastDFBzCcWjNVNvIu/bS
+	 cWXW794CSGpcWlLq8nX5mDAH2MYvZYKVED+5Sqe6fPA7fNnD7tD3wUqY/M+PpVLYvVDpj
+	 ekyp0CnGnFCiZQUoDOuiRbn9cjJio7cCCu3ALaLwKEgLNetx5TNSeDSnx78phos6lTAD2
+	 +cAmHArElGAfN4pYqEJWjPAWY58U+6LUHuf6Gdgy1Dol3/vEaeemJgJRdXhweHQL/aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PSayQHGa;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=paXgKaYA;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6540606A336
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:45:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6540606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0633B606A33E
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:45:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0633B606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PSayQHGa
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a3a7cb097so2016503eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:45:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=paXgKaYA
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b589050416so889379c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:45:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797961554; x=1798566354; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797961556; x=1798566356; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qdNTgt7KQTj/TWKhZreny/vicXfrJvEiBFr6js6VpDQ=;
-        b=PSayQHGauRZm51g4CFkOSlvWxqIgFjBtDAKb1zzLTJET8mKXh+h6yWZv5R2JzLSEmj
-         mrBV8USCBkuqbDE6Z0Baapyox9cENKijRwbMpVFHLXt39shW2W/x6jYWuQDgulvK6QKT
-         TqWPxcfrZe66NxVLz7ThrhKVqU0wTudw3IYY/aPSYOyUtDv4zHcTQ+T3brcq5krxBxrl
-         Rd/l+9VBNforkUBjLm/iv8CPqSls1noimzVxA3zTcMJxLNA/3aXB1j5siW0BLurRyS8c
-         QWbz0DwV62mIuAksStKeVpThZdzrentwJp/9vsryLOHQ1ZzlU/Y43o9eP8Df3/CQMg2J
-         BFzw==
+        bh=LjrguWNu6Tj9pJfh5jtn36l0bwkc0JbSmkGPsUYkfEs=;
+        b=paXgKaYAzhzPdxf4jEfEJDCMTPA8VftKyTHo/ZxYrrNxbCE9ronqUcLv2hVfyF+kqZ
+         ymTRO0vahykU/y301jU1xFvK/Ppr9G5dN8ApJ5GObfX8Kouxyh3JzhAqJEWgHPdbhlLp
+         BlGJNQWT+I7a8hxRQHU1XNexOi5pSIYNoE3gAMxX0YPeHfQ2i24TNnsatVEjoQ1JaeOk
+         gBc4FphxCDEPKaZdNMXMRY6Tin9STuwKM27jDmE/fmZfqwE1EFfzbnqO34ewmVKihxaL
+         V+cIpJeQktfmCwAAwqujR7TxFT+Uwcjdi24nPURMD/J5ZjyZG0oZ82yeNHCseXt2o9SJ
+         B8ow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797961554; x=1798566354;
+        d=1e100.net; s=20260707; t=1797961556; x=1798566356;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qdNTgt7KQTj/TWKhZreny/vicXfrJvEiBFr6js6VpDQ=;
-        b=gVWV9QYKSHCznM4ZPRvzqK9FpoXxxRLjE6uJ5L49YAC0YOXAm6lL+BE26fXvTPWsev
-         s/G5Gx6o3xxUbE0wrs5F+eOQMCZ/u8C1bEG6OK1xoGztYEDkTSNRWQq8lakJKPGUMaCY
-         P4Z+tc2ZwyD4LOUsHLkt1d/1SE7G4XIJNp3OsPHf+3GcROuzRIqpKiwWXBTDPPQ16S0I
-         glmUxH2fMVWUSzON/4KxwOMkzghzctocHHx59ZuEcqrj7M+mPPvj5KUj6YPMfVv/TSew
-         gr/9lMtobO4/CtcAn7pj7eSlsvLoAZv09/ue/wtenUkoQwBWjU0dqJPsVoh7x4pFK2Zv
-         YJoA==
-X-Forwarded-Encrypted: i=1; AL+hErG9SkahLZoCexk24IKjNKjvDJMeuRLpUgUcClupeecukiyyV2czL+bUlg3xGviy2gnbtvtC4GPbfQiidgw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGM6ok1bYYLhxrUysXqXV15WLWOurNELhNDKnf+7ncTD62LbKPO
-	qvGB2QC71oHF3OFw4xYoiU/BAZlxNZNM5elp4XMZG0/Gn6jvwpNYX3TX
-X-Gm-Gg: AZFdTZc55RnTaoiaMvM1yzAAQfxoxjTJr59v0MvQ8J8ajdeUD8yHJylDTT6FkVilh7C
-	WAutjOKUsWXXZi2Z1PBayKexNLcEv9eImg2ylHS52yhxpDqEHzNnR9YihBsVPhLLUuQDSLTttml
-	fudie/Ows9ePzruQvJ8QZdDRY/VInH6/gnlbLycTedC/pKieV2krSzCTlRi3d97ew6nNnEoSAoB
-	HVD1uScKdj3VYapfpq3AkeeAjqi+WVCkS7q77PBctTK3PiO/P62wTcWMK5LBSJQ9mRVf/X9qcO8
-	LZc17qFbtiJ1d3ctWgxluoN+wQelXkNMIP34kwPC4XBxnpOL1SM8CB6RvKZX00FHJ8epE376GIZ
-	YPNtCZ2JDQEF9K/H4/leIB3JsdFlPllQfEIDgeb1jSrM9TxEKMD/UicByCUcE8lOrFk5wPLzRaZ
-	j9xQIB1O8hjH3JlVx7EB8k7+qdclsOQf8vy2VyumbhsfVF5bcjhLvY08kc8ZhLLlNY6ZxG0ANg/
-	TK9Y+Qxt39P/fI1g99I0eaJ8pV2M+Lx68K82TXBfYhHkcM8aPR8MZcHp/uD5Xtz4JqV2t33FGZT
-	wnHh3a7ZNsGjEC1wcSzaBapXMlqtqQ==
-X-Received: by 2002:a05:7300:8c15:b0:385:cbc5:7eeb with SMTP id 5a478bee46e88-38b278b26b2mr3927212eec.15.1797961553727;
-        Tue, 22 Dec 2026 09:45:53 -0800 (PST)
+        bh=LjrguWNu6Tj9pJfh5jtn36l0bwkc0JbSmkGPsUYkfEs=;
+        b=JIwR5ncBXf/IxnagJ+hNApB9tN04xs65mm1ABJ9c1XnM1CARGDOnJCNFaF6VU4wO5I
+         maU+UJrH11aCQlAaOsCS85EgeAopgzbGZ34Et0t03xl5OttIpGBY6PSwJ49eVsQSDz23
+         HFCxIC/JpS5AXus+PmTgv8of9S9wtGZxwpUI0DjdVj3aN/vChRGtrYuqTpxeiqS6cFbN
+         wsMuW7qrLJ9gCR7kPV2pADtEWTwCik4N3fIttdbxhrXOL1Hc9ikNcgdB7wlq8i3ePrwv
+         zjuN5lks38JSg4TkNHOc1W+urpYhmImBvU1QUJVxtIS+/AY746OW/+HvbcvLAOEjNzRo
+         dD9g==
+X-Forwarded-Encrypted: i=1; AL+hErFHktr/3H6C/QFCnsGaxGLKfrMRfwFWplJRGDZ3gjlhTlWYdf04FoaywSmO0SW1ZoeOnBVMTjq6P5OGMlI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHI1vwSMg9dl3nxdgd6IPHmKppHXfrpv9tD04sxg+VqTU+0z9Dp
+	45kl5yhNDTByAzV36NZC9DvdHxTi4ZMMhIb1k2p7qlpYLsNQOkgMVR5N
+X-Gm-Gg: AZFdTZczRxW4izlodVXha7bSVI9MjSgeU8N6/sRsacdHLh81h4GaSOw/xo88yAkLfbh
+	JOtWIgkEB81c807DvGA2YP1LeXw0AlnWHkIh+NQyLfpMtbh38rFsK4+pqnXXkv6j1fJCVNsiG+6
+	R/uJXdj2DJUsaMkNdlBBpyxWtTIs37p6S1uatqNGP2Q9PhUeJCu4ZZLTwzjxVJ1uwduOzRFprNK
+	geNASyOjLTk+7Ds9yeWPEBovLQtWGmqaPQtfHxMLzCuh48DOS1aeXbsTSGr7ejjrwHi7DSxhEPZ
+	hcGSRsnlv7uA71x53NIdTs+o7AQCMm6uxuOB77z1H7z7eE+TpUEdezM8rGuz4MS+5Hmx0jo8JSC
+	hrNO2f1zT+jfcg4qDsO+il/KfFKq/MRR13lg7t7SJwarLPYy0XRZxYF8XSfk1/5C+3jchhVrwUX
+	w9B7RIG3+wYE/qpvgAcYSxc6/rOQ7hZeFQb/x69+BT1rYvxlWDW+HesGM8lFypH+stG1pG/BBPn
+	7knMug8wXHZ0Tc+qIkV5mSnoK2tnHr4PpC0aXDShT7MOOkzcpxWSib4sD8i9yKBfBnmihL94bMS
+	GnlXA2ahNnA8I6lWsFQPaq7P1xIdoey134wchZqzftFfXcmCpwX4
+X-Received: by 2002:a05:701a:cbce:20b0:1c3:7255:fa4 with SMTP id a92af1059eb24-1c9b8372191mr2270382c88.28.1797961556091;
+        Tue, 22 Dec 2026 09:45:56 -0800 (PST)
 Received: from eldorado ([2600:8802:b00:1f88::287])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm33569833c88.9.2026.12.22.09.45.52
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm33569833c88.9.2026.12.22.09.45.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 09:45:52 -0800 (PST)
+        Tue, 22 Dec 2026 09:45:54 -0800 (PST)
 From: Florian Fainelli <f.fainelli@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Florian Fainelli <f.fainelli@gmail.com>,
@@ -98,9 +98,9 @@ Cc: Florian Fainelli <f.fainelli@gmail.com>,
 	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
 	linux-kernel@vger.kernel.org (open list),
 	Manuel Lauss <manuel.lauss@gmail.com>
-Subject: [PATCH net v8 07/12] net: au1000: restore RX buffer addresses when restarting the MAC
-Date: Tue, 22 Dec 2026 09:41:28 -0800
-Message-ID: <20261222174133.2885567-8-f.fainelli@gmail.com>
+Subject: [PATCH net v8 08/12] net: phy: smsc: wait for LAN83C183 power-down recovery
+Date: Tue, 22 Dec 2026 09:41:29 -0800
+Message-ID: <20261222174133.2885567-9-f.fainelli@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222174133.2885567-1-f.fainelli@gmail.com>
 References: <20261222174133.2885567-1-f.fainelli@gmail.com>
@@ -115,39 +115,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The MAC DMA engine updates each receive descriptor's address as it
-transfers data. Clearing the descriptor control bits during reset does
-not restore the buffer's starting address.
+The LAN83C183 uses the generic PHY driver, which returns immediately
+after clearing BMCR_PDOWN. Section 1.11 of the datasheet allows 500 ms
+before normal operation is restored. Starting the Au1000 MAC before the
+MII clocks recover can hang the MTX-1 when reopening its interface.
 
-au1000_init() only set RX_DMA_ENABLE on the address left in the
-descriptor. After closing and reopening the interface, a receive could
-therefore start partway through its buffer and overwrite memory beyond
-the allocation.
+Add a LAN83C183 driver entry and resume callback. Wait for recovery only
+when BMCR_PDOWN was actually cleared, and propagate MDIO errors without
+waiting. Resuming an already awake PHY does not incur the delay.
 
-Reload each RX descriptor from rx_db_inuse before enabling it, as the
-receive completion path already does.
+This supplies the PHY recovery delay; it does not by itself fix the
+Au1000 MAC/PHY ordering on reopen. The companion patch, "net: au1000:
+keep the MAC stopped until the PHY link is ready", resumes the PHY
+synchronously before MAC initialization and stops the MAC before PHY
+suspend. Both changes are needed to address the MTX-1 reopen hang.
+Keep this PHY change first so the recovery delay is available when the
+MAC sequencing fix is applied.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+The specific PHY driver must be bound before the MAC attaches the PHY.
+For a built-in au1000 MAC used during early boot, enable CONFIG_SMSC_PHY=y.
+Module configurations must arrange for smsc.ko to be loaded before PHY
+attachment. If attachment falls back to genphy, loading smsc.ko later
+does not replace that binding and the recovery delay will not run.
+MTX-1 validation used CONFIG_MIPS_AU1X00_ENET=y and CONFIG_SMSC_PHY=y;
+the boot logs confirmed attachment to the SMSC LAN83C183 driver.
+
+The LAN83C183 and LSI L80227 document the same LSI/SEEQ OUI and model 4,
+so this ID match also binds the L80227 and applies the same conservative
+500 ms delay when clearing power-down. The entry otherwise uses generic
+PHY helpers and does not program SMSC-specific registers. Hardware
+validation is limited to the LAN83C183; the L80227 was not tested.
+
+Fixes: be9dad1f9f26 ("net: phy: suspend phydev when going to HALTED")
+Link: https://pdf.dzsc.com/LAN/LAN83C183.pdf#page=44
+Link: https://datasheet.octopart.com/L80223-LSI-datasheet-11757091.pdf#page=73
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 Reviewed-by: Simon Horman <horms@kernel.org>
 ---
- drivers/net/ethernet/amd/au1000_eth.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/phy/Kconfig |  2 +-
+ drivers/net/phy/smsc.c  | 27 +++++++++++++++++++++++++++
+ 2 files changed, 28 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
-index ea2766343d51..ec28ed33bf69 100644
---- a/drivers/net/ethernet/amd/au1000_eth.c
-+++ b/drivers/net/ethernet/amd/au1000_eth.c
-@@ -724,7 +724,8 @@ static int au1000_init(struct net_device *dev)
+diff --git a/drivers/net/phy/Kconfig b/drivers/net/phy/Kconfig
+index 30e9d22c8d1a..10466b2574eb 100644
+--- a/drivers/net/phy/Kconfig
++++ b/drivers/net/phy/Kconfig
+@@ -421,7 +421,7 @@ config SMSC_PHY
+ 	tristate "SMSC PHYs"
+ 	select CRC16
+ 	help
+-	  Currently supports the LAN83C185, LAN8187 and LAN8700 PHYs
++	  Currently supports the LAN83C183, LAN83C185, LAN8187 and LAN8700 PHYs
  
+ config STE10XP
+ 	tristate "STMicroelectronics STe10Xp PHYs"
+diff --git a/drivers/net/phy/smsc.c b/drivers/net/phy/smsc.c
+index 48487149c225..c0713017e54b 100644
+--- a/drivers/net/phy/smsc.c
++++ b/drivers/net/phy/smsc.c
+@@ -13,6 +13,7 @@
+  */
  
- 	for (i = 0; i < NUM_RX_DMA; i++)
--		aup->rx_dma_ring[i]->buff_stat |= RX_DMA_ENABLE;
-+		writel(lower_32_bits(aup->rx_db_inuse[i]->dma_addr) |
-+		       RX_DMA_ENABLE, &aup->rx_dma_ring[i]->buff_stat);
+ #include <linux/clk.h>
++#include <linux/delay.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/mii.h>
+@@ -684,8 +685,33 @@ int smsc_phy_probe(struct phy_device *phydev)
+ }
+ EXPORT_SYMBOL_GPL(smsc_phy_probe);
  
- 	wmb(); /* drain writebuffer */
++static int lan83c183_resume(struct phy_device *phydev)
++{
++	int ret;
++
++	ret = phy_modify_changed(phydev, MII_BMCR, BMCR_PDOWN, 0);
++	if (ret < 0)
++		return ret;
++
++	/* The PHY needs up to 500 ms to restore operation after power-down. */
++	if (ret)
++		msleep(500);
++
++	return 0;
++}
++
+ static struct phy_driver smsc_phy_driver[] = {
+ {
++	/* LSI/SEEQ OUI 00:a0:7d, model 4; shared with L80227. */
++	.phy_id		= 0x0016f840,
++	.phy_id_mask	= 0xfffffff0,
++	.name		= "SMSC LAN83C183",
++
++	.get_features	= genphy_read_abilities,
++	.suspend	= genphy_suspend,
++	.resume		= lan83c183_resume,
++	.set_loopback	= genphy_loopback,
++}, {
+ 	.phy_id		= 0x0007c0a0, /* OUI=0x00800f, Model#=0x0a */
+ 	.phy_id_mask	= 0xfffffff0,
+ 	.name		= "SMSC LAN83C185",
+@@ -887,6 +913,7 @@ MODULE_AUTHOR("Herbert Valerio Riedel");
+ MODULE_LICENSE("GPL");
  
+ static const struct mdio_device_id __maybe_unused smsc_tbl[] = {
++	{ 0x0016f840, 0xfffffff0 },
+ 	{ 0x0007c0a0, 0xfffffff0 },
+ 	{ 0x0007c0b0, 0xfffffff0 },
+ 	{ 0x0007c0c0, 0xfffffff0 },
 -- 
 2.53.0
 
