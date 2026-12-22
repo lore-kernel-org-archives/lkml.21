@@ -1,52 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797927321;
-	b=R25EQzkPcRnh6k1zITBXtekyQ1UTNNkQbWlNjk2grU0e5zbPKXmkabtxSaux4AVeXKlK
-	 lWxz4zw5UGkNQXVLAPzZkzUrcTRQ/EDxjHhRPKHAqzxzrYjLRRRFsv6Yyvza9V4ZsIBaq
-	 /+XZhcjpYdc6hp8d2UmAWhaFX9vxNHeDw/sy9LR2uR54nAe65REmOqFobAH09qHqwUUXC
-	 ktRByA9bdcF5DQ4sJx2GrI7kImjMzym4cewyvARIJWVK+qpxD3IMm1ngH9frAGtn7jSBh
-	 KGKi/Qaw3mMPtA/Ia6ODh/wVuQJuAdagLD3EozFHGCXnpG85B9cXooABw4Lz8ZyRumw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927321;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=m/xzZ9fC/Rcf808aaVzVMatPRRktd1T5qVAUY5jkrFI=;
-	b=fjz8evuWeV5Ccf367QZuQHpi+XOI1QEx5y2T07TREiTtVWhoFOSWyF9j+slXvJkNuusN
-	 7Rr7rBZaiUa045T+fYaFD5y4ZoPk5HfqXVr7cEgMEle/H12TB8GIqjKfsXhoAuS3GEBzX
-	 7bEkZleINZN65VnzT88VzNrowLLs0MB8mgV3mjTx5wQvwtY6Al6heEcc0XW7zIsPk6rX3
-	 ORqBhIeyc2iPr58Sz9mlRPzN7Ng+8yN+EFZ70Gcmyn1uXW9ZVunBSsaCuoBS7MBgl2rbn
-	 1l8J77ZH95ci6h4zflVvg1HdXkjwj2lDUXlnzOpFFeifpPPLqRaXHlSZfHSATG3fgXA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=oPZliZSB;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797927381;
+	b=5sjbC1yyx7uEayvvU+HSxhrSokc9GvydiNIyg1WKnhYB56WHrfW62pQ5tEeRG97k20y/
+	 4gYqmWltPuvRDXXXxZ0wes7/TPhcZ5WmXxIh5nH2Acr2NPsaQoinukINB/YrfLnFqkq+q
+	 YZBGqmxNUtu0DygQqij1x7G6onorMMbGs5iDtvXuZZeH+UOXtaqkFUoeXYu3ni1gI+Kzc
+	 G2igLds4fpWGWjtiUZKFOoe2V2XlEcUnjQ/FR+07QiqcyqnWBFpgUCsqjFA4YIHReQKGA
+	 LJvdZeRPPp5HT1a8lLgsU+ifUy/70ZlbCETfdPRfIf79qN8EL5w710e2OYR7A8Yg9fA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927381;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=brK6+HaxIkBUpiml7Hto6hcONtRT4SU0KSOODAW6YkM=;
+	b=pADVgWgn8TmzlpVIzygQdL3rQgEpt3nRErO2KH5Qju/uRDvOjHd5lAjfiek8qDY40++a
+	 +5JJ64fpn52P5JTTeaaEpOs0vMbKDWYjTb6cbsGNAYSUgs+Ape2MpjLjBjmODrSffKlTC
+	 BtngCoLN9rdtishFbdNkSkmkLM5Lf7Qh1NgfdQRHqulhGiZPiGnWWJ43mP+O6CCsIdV+v
+	 Y6SAkrOVhLwr2kSnzsmTaGAB9YsIcCF/dCUeaRvFC0VOUz7nLQG95Jx7BGANPOZdP3+PR
+	 A4+EATX2i2CmWf6+nDWoZQ9Td6uvVb2UwI+7HsK9KprOE0z3IiG9vA5zb1tlNDaldOw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=mXml0tf1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.17
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010017.outbound.protection.outlook.com [52.101.229.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C681D606A690;
-	Tue, 22 Dec 2026 08:15:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C681D606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EAA0606A688;
+	Tue, 22 Dec 2026 08:16:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EAA0606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=oPZliZSB
-Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 21BF324A;
-	Tue, 22 Dec 2026 09:12:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797927136;
-	bh=fbDqzo3ZbWfxoRsg+1QXv/F7uWp85GFJogxfu2pgOJ8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=oPZliZSByei0po++/1/MLpLcKK8wTDKBPXwllHQV67j8M0Sx/+BSWk8q20mFnhTBK
-	 OCfBKec1aXv9Lq6sX7PlwJ48NT4YWHd/lWLFyotxtnoXAglWwom/MsfaN7PWYRU416
-	 UgP7t5srToh+dUZ41OIS5sH4eihR2Hn1MmDPDnxA=
-From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Tue, 22 Dec 2026 10:14:28 +0200
-Subject: [PATCH v8 11/11] arm64: dts: ti: beagley-ai: Enable HDMI display
- and audio
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=mXml0tf1
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=XX1pm2Q+feHQeM5v1ap2eJ6oUzJ7M03RWRrckawrhKux03wPskT3OjCJEvdIaGCnAC3hLnWAqoFSb3tgzaMn2hEQ2qwqpkg2cMUJgHwkgW0etl0lXQXtAxCtm1U5uTal2eNTCGEsiUUBdURf2N2GKrje3af7WQm/HyprFmUp4OyZw4ZcYHJ9jypX7hPFPDae8pllu5yCAWhk3Tu00utVUhl037oYlSGH2bWcBadnKFTMQbN8HtXx/vUsUWEQ2uDzAkRXHIMjti8rQ7+HD/u8AVwJ7JXtJMV8M+xpWXfs6IVahVLvNOPXcvTNJ4Eie+fDMkIOliCsVa1fa6ByjSS/zA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=brK6+HaxIkBUpiml7Hto6hcONtRT4SU0KSOODAW6YkM=;
+ b=pzcjTF5f5NeyHHoTMjsLLcTPnxvggWu0aJhSsElNoyvWj15Sjm9AwxdKKbGEJ9NTih+bhiYqc0RipgoBgDJ3f5OaEoKJcrYorhliV6Ah6MIdl0QxcpsQZYKBfWC9dUYP+B+xymnmbvZgZvwLeJfkVqcNIQ8fjA1t1Qpc9JKapNZmj8+XXIJhL9yNUZn7fvLQgrcRyaXFJnfKLCx3720fCRK+RISqENFYg0qwvc7n3Iu458PM8Pdwdh92wdx0VMnPGk4JzfFsBWRvbY0RfVBdwhaOf3noYi+IqSctjXgL07CCZpYt08/CqOM/EyvwyuET1Y3hP4UtHjmMPJX5ToOwGA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=brK6+HaxIkBUpiml7Hto6hcONtRT4SU0KSOODAW6YkM=;
+ b=mXml0tf15SPXgOiFWSH7YmezWQVWHAgUOTnVsl2wtU6xLaLo1MBT2p61sCXevIW3VpcPWtWPk4MVKOhKA5GMFi7ljlExPj5VgcNsLXp9piB9Qif92Cf7bAu6FBl8wXsKerT/s8F4tRwCDhGWX/b1gIFaaku3r1bekSaDLsQ0CEQ=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
+ (2603:1096:604:521::15) by TY5PR01MB898389.jpnprd01.prod.outlook.com
+ (2603:1096:403:532::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 08:16:13 +0000
+Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
+ ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
+ ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 08:16:08 +0000
+Date: Tue, 22 Dec 2026 09:15:49 +0100
+From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+To: Biju Das <biju.das.au@gmail.com>
+Cc: Biju Das <biju.das.jz@bp.renesas.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org, linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Prabhakar Mahadev Lad <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] drm: renesas: rz-du: rzg3l_lvds: Fix next_bridge
+ refcount imbalance
+Message-ID: <ayoxtXtYrKAbca9B@tom-desktop>
+References: <20261221180042.1026724-1-biju.das.au@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221180042.1026724-1-biju.das.au@gmail.com>
+X-ClientProxiedBy: LO4P265CA0186.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:311::13) To OSOPR01MB295138.jpnprd01.prod.outlook.com
+ (2603:1096:604:521::15)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,285 +104,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-beagley-ai-display-v8-11-fabb678aefee@ideasonboard.com>
-References: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
-In-Reply-To: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Aradhya Bhatia <aradhya.bhatia@linux.dev>, Nishanth Menon <nm@ti.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, Swamil Jain <s-jain1@ti.com>, 
- Devarsh Thakkar <devarsht@ti.com>, 
- Louis Chauvet <louis.chauvet@bootlin.com>, Jyri Sarha <jyri.sarha@iki.fi>, 
- Jayesh Choudhary <j-choudhary@ti.com>, Aradhya Bhatia <a-bhatia1@ti.com>, 
- Tero Kristo <kristo@kernel.org>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
- Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>, 
- Andrew Davis <afd@ti.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7359;
- i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=zRSkDW7+4/rjcD18jSSj/p17MnJNsI4/YLAiKCW/17A=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrKjF71WOGX/zxP63/Na+Yug4jX/dYKepW1aV+H
- xj9g5Aiiw6JAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayoxewAKCRD6PaqMvJYe
- 9cJIEACYkEwMMy+Crg5x0uDEChN7fwNc82mNva1sAFZ5cGJFSIZpKJFXf2KZC9DGl25f35Rjyj9
- 7aE4nqGj2mOqHKuK6tca6OhlqzBzJp6Eln+GZW+/kfu2dmDcljVHeK+8ogrkTPxbNzqQc7jDRlT
- rO72Z7YfSCaInygtatYlRlfk0ifD2nVZAgAY1cYesvSeopY3ZUD1GE64IlaGMr0/HOHFARjP1ur
- rjBHIAVxrnYisTl5ct41Z7ZxkMXdWsoj69bFHdy/3BYYRletVEpfvlbnyVs4K6FsxVom3mC2Vqv
- fAKGE8ZUbZ80UXt4uYie9DdubNeh+3hnmOP1L1PAB9nqZNC2LiNFHZPHavy6j/wQ2dUnezmXrjy
- QJKmU7BdYHfpFKIWx05G2Xgc14G8fNuCNE7VegQUqGtXh9s6bzMFbW4Va/MMnsfn7gYr8xgblIS
- NFP6hu3Zn61r5wqs2Ud3g/V1VoBhFsnNuW1IjCDwax3C6kPa0sFt6NC2CV5DL6Y7SD6lBqJt3OH
- 7LF4f4CIJnS4cvks3YWkuMp9muyYF675FaWDHxCoG0YUsVZH3A53F968uB11NcFkIcs9xjYKUD9
- JSwpuRm+YT+rlUdCXtj8nDUSeY3l1htNCrNsrs7l2sU0cQOgPeH6dI/xQbRPd2ke8ONg1IW/toF
- tkGar+T3GzHk7iw==
-X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
- fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|TY5PR01MB898389:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5c1ba6c5-b51e-4d7d-d8d2-08df6003d4c2
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|52116014|7416014|376014|56012099006|11063799006|38350700014|18002099003|22082099003|261021121427099003|261009223027099003|261102123227099003|261028144727099003|261022105027099003|261021123027099003|261026140227099003|261022075727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	c6hav7TIEQPgpNMAcsvck+lR4TPs8ysq0sWojvCSuho1z4qwGJckyRSEHi7VDsY+gt7GWbuaoq1NrBLkbZTLROB/ycbyxjXBVna2oiW9/rMMRYWbWwPJk8rCLzIR9f5AQyBsOE66XzFvEPUkEeYnS7LNaXtDCaGPiAvIEUw6+cHJQna4sLQR/GQvC0SXK5LggiWtYCnqG7N6IJhdBc33QKYZKT6Bhnbv5wWb/DB0pFO+meXufi9ZpR7PuhqV+Vp2gUWcV9osuLHXQfxAF8uyBFcBZdEP4mgWHH1Qhef6VuTiAh0muH3UOZtFt9SjFeeqUw6H9/0vlKudjM3Rw5gSxLRtxcjLbKSXSi3qEY+Kwi5zVWzlWoAkgVvnMNVy3uGLp/5YLfPxBZ26OSP4kuoY6E7H+EYx5FogpsmND9nQCveb7FBsOjJnCuVoQtUDiEc+5ihvvbeF/61uHrUdbfEopLQGUS6/4spzLnqJ0saagqaw0j+uWZZJVSgPvd81zd92L4kLKMfsNAVlaoAjjx7ovvhLRCgrW8DqnWaGPUIZCPbMapQGVh+mwlEKsvAFIxQCRDYV5aKJJ/yH6DdNlPcs3n0eqnepBzycmj9UuGeP0uOX+Z19FP1UtuQAx5i1FeSSp9l+LXbkFfNLTbKQng4l4JlSUsfB4mmeOHDrsMJRzLRDisDKBaYKb25N0k8J0/u05k1Ej6orSiEyoMreSWMIs8yqT6wXKE4L6rMr88aYsaI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(52116014)(7416014)(376014)(56012099006)(11063799006)(38350700014)(18002099003)(22082099003)(261021121427099003)(261009223027099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021123027099003)(261026140227099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Dh7SVWE62OnJIidjYqsHBtW1NA3ngtdaGWUB+LUIncyPQ9kqGPezH309jpO2?=
+ =?us-ascii?Q?U1dUx81kjPa2NgPj601i1KCTP6Xz0EdRq+jjM4WWQbvSyRN/FlRErNPfp5Yu?=
+ =?us-ascii?Q?owSs9ZKzb2WmanHYyYukQJ47LLv/lO6sSrxmcUW2alsTDfYH31BJV4kvClFg?=
+ =?us-ascii?Q?NDnuQ+KD3+yxht7PUOlrYJsG4kPCTuNukI9BQ65ngn4WVP/RjN+R6WVN94Zx?=
+ =?us-ascii?Q?mdwiLP/Sxhn765VzToWA6zcBfc5hQq6q7hitqp12NQ1iOGqPN8XzpajilH9Q?=
+ =?us-ascii?Q?ksQzwZ9gtD5lg1um/JJeePkRo1phUiuwEfN61jYojHTbXdfP7TRFdKg6TvaC?=
+ =?us-ascii?Q?KbQ0+Thq4Cr75JvwFRVnlTcJajK6cRWGJYZVcv8qrapnCCMmh9cWAPudVOho?=
+ =?us-ascii?Q?SbiEP7JPJ0WbAuye7Tcu137WuauI6bhM5G0PB/cVMic6N7kwwVt4mhluem7G?=
+ =?us-ascii?Q?gdOXtslkWM0w/Bfksa8BWc6D8TmQwfOjWP8876k40tfn3MLiQravsazAoA64?=
+ =?us-ascii?Q?/WzNXIK1zw7snN++rvXHdfmkIv5DtUKULQ0eNQ24xULf2wyMPT+fCYmMXWzs?=
+ =?us-ascii?Q?ZeMndVeDLeJcKyULSzhhUhfSd1XzJuIjfL1iPCi0nxC33k4VkeGBhmDk/SB6?=
+ =?us-ascii?Q?NcvAu9LidxK3JUV5/4LgLZBtc6bT2O2wIQEJGCFsVr/gOk03A2lHotKQQKvV?=
+ =?us-ascii?Q?rKKW5Q77tV2JwQmnQ10+EMZfJAS+5TJV4JbmLLoaN5h1UKblxy8MF4OzgQO6?=
+ =?us-ascii?Q?wklxvazDr9XiEaDK3MimEZ7T4DODyydbI/oaaOtO3gEqY4dhBjLa+khDawT1?=
+ =?us-ascii?Q?Y84PBEp28jeg8NuNuyaJSieSEJXcFa+w4mgQjslpC05YrkAIN8VBOjgMq4VS?=
+ =?us-ascii?Q?7xe5XHxpldlI7YRJasQB5fBoSpe+fguQCWaN4961cMDf5NBmTq3e8GTxGDQk?=
+ =?us-ascii?Q?VC8DtEvERvXyeFnRv9hd2eU3ZVmQarugzbAZMFnhNa6QQn09nRcQqTGCHFuV?=
+ =?us-ascii?Q?a7yKcyu/pLUEiT60QIlEBZIvIxt1dPoL6lIVhydHutati4KGhHkjZ6ATXi/I?=
+ =?us-ascii?Q?5hsVBKcL4AGKQwbBz/MHR0KKJVS/zSqwiGCWo/UYm9trQmVWUZ/pu8J3gmlm?=
+ =?us-ascii?Q?SHv08YmYnGfbEjhz8Pu93KGpaO/7zH37OCjJV8UA4xPSkLG+6RKIkxpQBZtC?=
+ =?us-ascii?Q?oNHfP7rH7ZTPpA5bedjtAmeQ+z1Nn0dfcdq0Q734dnFrofrcwg/zn5yBtR2x?=
+ =?us-ascii?Q?PDMtDmWEtsCXQWpu7zvDDt1u+Xu1THbaRVjBStmvjfIczrqidRCZalskhV9I?=
+ =?us-ascii?Q?YPHAvUcR2kut3c5CEZD2p/vCCHgWq01AyU/iPCgBQI+pL5g9VVtBibfWWHvD?=
+ =?us-ascii?Q?L6rGJIqidI8LGmO5h7ymWfht1BmNQu1Mm1CQ3cPe62bJWLoLcotftzq/u8vt?=
+ =?us-ascii?Q?1DEViCThR8ZtzHfUXDRKX5f5kNVBQXmv3BKf7DIzWgQ3ISwzMVjFOfmoD71i?=
+ =?us-ascii?Q?IagQJBvzax4YFa34qVPnmMSbplsJTs/o7TihDbv8fXUtZw+wqXell8ClHS48?=
+ =?us-ascii?Q?e6DDNm7lYzVdUHLLzk6UEGdYArvRgF3Ku0Rvw5fC/Gnuwm/GKw+NVGF2UtIj?=
+ =?us-ascii?Q?h2kf6w2AC6krblS/hPuXSb/FFJPU7cFZBCDyQBMv5VET4TqGoWCtGh4jVZXC?=
+ =?us-ascii?Q?Q77t3JQtBKZWuF0beH3mFcXakV+4ryIXy9jeYi/n2p12Q2e18diKNlB8KJ1e?=
+ =?us-ascii?Q?lG+qscHZUA67aQfr4E8v4VCfAcpmw+aGSvSQeanoI+XCnGTUsY9+?=
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5c1ba6c5-b51e-4d7d-d8d2-08df6003d4c2
+X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 08:16:08.4224
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: nNTH+AKcZbAs/K0S77H4U/+z+z+5DhFKSEcEF9vo1i27G/Tp5BnF+xCLOayawtoWvF1FUBDa69fL1zKnAtI8wGH4viOGIJLyIbg7IoFFTAqMDXPmp6+rd2IMPH3eq/oU
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY5PR01MB898389
 
-From: Andrew Davis <afd@ti.com>
+Hi Biju,
+Thanks for your patch.
 
-Enable HDMI support for BeagleY-AI platform. The display controller used is
-TIDSS and the HDMI bridge used is IT66122.
+On Mon, Dec 21, 2026 at 06:00:40PM +0000, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
+> 
+> The bridge core drops the reference held on bridge->next_bridge when
+> the bridge is freed. devm_drm_of_get_bridge() only provides a reference
+> owned by devres, so storing its result directly in next_bridge leads to
+> a reference imbalance and a possible use-after-free on unbind. Also,
+> devm_drm_of_get_bridge() is deprecated.
+> 
+> Switch to of_drm_get_bridge_by_endpoint(), which returns a bridge with
+> a reference held, to be released by the bridge core on free. Drop the
+> now unused <drm/drm_of.h> include.
+> 
+> Fixes: 7c4bda20eb0f ("drm: renesas: rz-du: Add support for RZ/G3L LVDS encoder")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 
-Based on DT by: Robert Nelson <robertcnelson@gmail.com>
+Tested-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+Reviewed-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
 
-Signed-off-by: Andrew Davis <afd@ti.com>
-Signed-off-by: Swamil Jain <s-jain1@ti.com>
-[tomi.valkeinen: cosmetic fixes]
-Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
----
- arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts | 179 +++++++++++++++++++++++++
- 1 file changed, 179 insertions(+)
+Kind regards,
+Tommaso
 
-diff --git a/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts b/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-index 8b4b3b80a29d..4fe8ee3beacf 100644
---- a/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-+++ b/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-@@ -159,6 +159,34 @@ dsi_csi_mux: mux-controller {
- 		/* state = SEL + 2*OE : 0 = DSI0, 1 = CSI1, 2,3 = off */
- 		idle-state = <2>;
- 	};
-+
-+	hdmi0: connector-hdmi {
-+		compatible = "hdmi-connector";
-+		label = "hdmi";
-+		type = "d";
-+		port {
-+			hdmi_connector_in: endpoint {
-+				remote-endpoint = <&it66122_out>;
-+			};
-+		};
-+	};
-+
-+	sound0: sound {
-+		compatible = "simple-audio-card";
-+		simple-audio-card,name = "it66122 HDMI";
-+		simple-audio-card,format = "i2s";
-+		simple-audio-card,bitclock-master = <&hdmi_dailink_master>;
-+		simple-audio-card,frame-master = <&hdmi_dailink_master>;
-+
-+		hdmi_dailink_master: simple-audio-card,cpu {
-+			sound-dai = <&mcasp1>;
-+			system-clock-direction-out;
-+		};
-+
-+		simple-audio-card,codec {
-+			sound-dai = <&it66122>;
-+		};
-+	};
- };
- 
- &main_pmx0 {
-@@ -205,6 +233,13 @@ J722S_IOPAD(0x0240, PIN_INPUT, 7) /* (B24) MMC1_SDCD.GPIO1_48 */
- 		bootph-all;
- 	};
- 
-+	main_i2c1_pins_default: main-i2c1-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_IOPAD(0x01e8, PIN_INPUT_PULLUP, 0) /* (C24) I2C1_SCL */
-+			J722S_IOPAD(0x01ec, PIN_INPUT_PULLUP, 0) /* (A22) I2C1_SDA */
-+		>;
-+	};
-+
- 	mdio_pins_default: mdio-default-pins {
- 		pinctrl-single,pins = <
- 			J722S_IOPAD(0x0160, PIN_OUTPUT, 0) /* (AC24) MDIO0_MDC */
-@@ -254,6 +289,47 @@ vdd_3v3_sd_pins_default: vdd-3v3-sd-default-pins {
- 			J722S_IOPAD(0x0254, PIN_OUTPUT, 7) /* (E25) USB0_DRVVBUS.GPIO1_50 */
- 		>;
- 	};
-+
-+	dss1_pins_default: dss1-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_IOPAD(0x0100, PIN_OUTPUT, 0) /* (AB23) VOUT0_VSYNC */
-+			J722S_IOPAD(0x00f8, PIN_OUTPUT, 0) /* (AB24) VOUT0_HSYNC */
-+			J722S_IOPAD(0x0104, PIN_OUTPUT, 0) /* (AC26) VOUT0_PCLK */
-+			J722S_IOPAD(0x00fc, PIN_OUTPUT, 0) /* (AC27) VOUT0_DE */
-+			J722S_IOPAD(0x00b8, PIN_OUTPUT, 0) /* (W27) VOUT0_DATA0 */
-+			J722S_IOPAD(0x00bc, PIN_OUTPUT, 0) /* (W25) VOUT0_DATA1 */
-+			J722S_IOPAD(0x00c0, PIN_OUTPUT, 0) /* (W24) VOUT0_DATA2 */
-+			J722S_IOPAD(0x00c4, PIN_OUTPUT, 0) /* (W23) VOUT0_DATA3 */
-+			J722S_IOPAD(0x00c8, PIN_OUTPUT, 0) /* (W22) VOUT0_DATA4 */
-+			J722S_IOPAD(0x00cc, PIN_OUTPUT, 0) /* (W21) VOUT0_DATA5 */
-+			J722S_IOPAD(0x00d0, PIN_OUTPUT, 0) /* (Y26) VOUT0_DATA6 */
-+			J722S_IOPAD(0x00d4, PIN_OUTPUT, 0) /* (Y27) VOUT0_DATA7 */
-+			J722S_IOPAD(0x00d8, PIN_OUTPUT, 0) /* (AA24) VOUT0_DATA8 */
-+			J722S_IOPAD(0x00dc, PIN_OUTPUT, 0) /* (AA27) VOUT0_DATA9 */
-+			J722S_IOPAD(0x00e0, PIN_OUTPUT, 0) /* (AA25) VOUT0_DATA10 */
-+			J722S_IOPAD(0x00e4, PIN_OUTPUT, 0) /* (AB25) VOUT0_DATA11 */
-+			J722S_IOPAD(0x00e8, PIN_OUTPUT, 0) /* (AA23) VOUT0_DATA12 */
-+			J722S_IOPAD(0x00ec, PIN_OUTPUT, 0) /* (AA22) VOUT0_DATA13 */
-+			J722S_IOPAD(0x00f0, PIN_OUTPUT, 0) /* (AB26) VOUT0_DATA14 */
-+			J722S_IOPAD(0x00f4, PIN_OUTPUT, 0) /* (AB27) VOUT0_DATA15 */
-+			J722S_IOPAD(0x005c, PIN_OUTPUT, 1) /* (AC25) GPMC0_AD8.VOUT0_DATA16 */
-+			J722S_IOPAD(0x0060, PIN_OUTPUT, 1) /* (U26) GPMC0_AD9.VOUT0_DATA17 */
-+			J722S_IOPAD(0x0064, PIN_OUTPUT, 1) /* (V27) GPMC0_AD10.VOUT0_DATA18 */
-+			J722S_IOPAD(0x0068, PIN_OUTPUT, 1) /* (V25) GPMC0_AD11.VOUT0_DATA19 */
-+			J722S_IOPAD(0x006c, PIN_OUTPUT, 1) /* (V26) GPMC0_AD12.VOUT0_DATA20 */
-+			J722S_IOPAD(0x0070, PIN_OUTPUT, 1) /* (V24) GPMC0_AD13.VOUT0_DATA21 */
-+			J722S_IOPAD(0x0074, PIN_OUTPUT, 1) /* (V22) GPMC0_AD14.VOUT0_DATA22 */
-+			J722S_IOPAD(0x0078, PIN_OUTPUT, 1) /* (V23) GPMC0_AD15.VOUT0_DATA23 */
-+		>;
-+	};
-+
-+	main_mcasp1_pins_default: main-mcasp1-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_IOPAD(0x0090, PIN_INPUT, 2) /* (P27) GPMC0_BE0n_CLE.MCASP1_ACLKX */
-+			J722S_IOPAD(0x0098, PIN_INPUT, 2) /* (V21) GPMC0_WAIT0.MCASP1_AFSX */
-+			J722S_IOPAD(0x008c, PIN_OUTPUT, 2) /* (N23) GPMC0_WEn.MCASP1_AXR0 */
-+		>;
-+	};
- };
- 
- &cpsw3g {
-@@ -334,6 +410,13 @@ J722S_MCU_IOPAD(0x050, PIN_INPUT_PULLUP, 0)	/* (C6) WKUP_I2C1_SDA */
- 		>;
- 		bootph-all;
- 	};
-+
-+	hdmi_gpio_pins_default: hdmi-gpio-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_MCU_IOPAD(0x0038, PIN_INPUT_PULLUP | PIN_DEBOUNCE_CONF6, 7) /* (D8) MCU_MCAN0_RX.MCU_GPIO0_14 HDMI_INTn */
-+			J722S_MCU_IOPAD(0x0034, PIN_OUTPUT_PULLUP, 7) /* (B2) MCU_MCAN0_TX.MCU_GPIO0_13 HDMI_RSTn */
-+		>;
-+	};
- };
- 
- &wkup_uart0 {
-@@ -435,6 +518,54 @@ rtc: rtc@68 {
- 	};
- };
- 
-+&main_i2c1 {
-+	status = "okay";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&main_i2c1_pins_default>;
-+	clock-frequency = <400000>;
-+
-+	it66122: bridge-hdmi@4c {
-+		compatible = "ite,it66122";
-+		reg = <0x4c>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&hdmi_gpio_pins_default>;
-+		vcn33-supply = <&vdd_3v3>;
-+		vcn18-supply = <&buck2_reg>;
-+		vrf12-supply = <&ldo2_reg>;
-+		reset-gpios = <&mcu_gpio0 13 GPIO_ACTIVE_LOW>;
-+		interrupt-parent = <&mcu_gpio0>;
-+		interrupts = <14 IRQ_TYPE_EDGE_FALLING>;
-+		#sound-dai-cells = <0>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			/*
-+			 * HDMI can be serviced with 3 potential VPs -
-+			 * (DSS0 VP1 / DSS1 VP0 / DSS1 VP1).
-+			 * For now, we will service it with DSS1 VP0.
-+			 */
-+			port@0 {
-+				reg = <0>;
-+
-+				it66122_in: endpoint {
-+					bus-width = <24>;
-+					remote-endpoint = <&dss1_dpi0_out>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+
-+				it66122_out: endpoint {
-+					remote-endpoint = <&hdmi_connector_in>;
-+				};
-+			};
-+		};
-+	};
-+};
-+
- &sdhci1 {
- 	/* SD/MMC */
- 	vmmc-supply = <&vdd_mmc1>;
-@@ -467,4 +598,52 @@ &main_i2c2 {
- 	status = "disabled";
- };
- 
-+&dss1 {
-+	status = "okay";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&dss1_pins_default>;
-+
-+	clocks = <&k3_clks 232 8>,
-+		 <&k3_clks 232 0>,
-+		 <&k3_clks 232 4>;
-+
-+	assigned-clocks = <&k3_clks 241 0>, /* DSS1-VP0 */
-+			  <&k3_clks 240 0>, /* DSS1-VP1 */
-+			  <&k3_clks 245 0>; /* DPI Output */
-+
-+	assigned-clock-parents = <&k3_clks 241 2>, /* PLL 17 HDMI */
-+				 <&k3_clks 240 1>, /* PLL 18 DSI */
-+				 <&k3_clks 245 2>; /* DSS1-DPI0 */
-+
-+	ports {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		/* DSS1-VP0: DPI/HDMI Output */
-+		port@0 {
-+			reg = <0>;
-+
-+			dss1_dpi0_out: endpoint {
-+				remote-endpoint = <&it66122_in>;
-+			};
-+		};
-+	};
-+};
-+
-+&mcasp1 {
-+	status = "okay";
-+	#sound-dai-cells = <0>;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&main_mcasp1_pins_default>;
-+	auxclk-fs-ratio = <2177>;
-+	op-mode = <0>; /* MCASP_IIS_MODE */
-+	tdm-slots = <2>;
-+	serial-dir = <  /* 0: INACTIVE, 1: TX, 2: RX */
-+		1 0 0 0
-+		0 0 0 0
-+		0 0 0 0
-+		0 0 0 0
-+	>;
-+};
-+
- #include "k3-j722s-ti-ipc-firmware.dtsi"
-
--- 
-2.53.0
-
+> ---
+>  drivers/gpu/drm/renesas/rz-du/rzg3l_lvds.c | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/renesas/rz-du/rzg3l_lvds.c b/drivers/gpu/drm/renesas/rz-du/rzg3l_lvds.c
+> index 99ad6445d359..9cfc753be62a 100644
+> --- a/drivers/gpu/drm/renesas/rz-du/rzg3l_lvds.c
+> +++ b/drivers/gpu/drm/renesas/rz-du/rzg3l_lvds.c
+> @@ -20,7 +20,6 @@
+>  #include <drm/drm_atomic.h>
+>  #include <drm/drm_atomic_helper.h>
+>  #include <drm/drm_bridge.h>
+> -#include <drm/drm_of.h>
+>  #include <drm/drm_probe_helper.h>
+>  
+>  #include "rzg3l_lvds_regs.h"
+> @@ -223,7 +222,7 @@ static int rzg3l_lvds_probe(struct platform_device *pdev)
+>  	if (ret)
+>  		return dev_err_probe(dev, ret, "Failed to enable Runtime PM\n");
+>  
+> -	lvds->bridge.next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 1, 0);
+> +	lvds->bridge.next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 1, 0);
+>  	if (IS_ERR(lvds->bridge.next_bridge))
+>  		return dev_err_probe(dev, PTR_ERR(lvds->bridge.next_bridge),
+>  				     "Failed to get next bridge\n");
+> -- 
+> 2.43.0
+> 
+> 
