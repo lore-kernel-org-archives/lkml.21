@@ -1,57 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797910420;
-	b=QWzgQyZK6iv7fw4JhWPGPxK6b32KpDL3UJEeI8MWKfvRNiLG+fjxFZBWy5O2h5WqgWKn
-	 STzGnDEq5DaYTKg/YIIIrgfaMQ5QfqmTVFx7lGBVn2wPXnBDQI9zoRLSxnN209ENyDfo5
-	 3+TZXR+yU0fm8GxEJ5AiDfgb4AsmIr9gJRbFjSqDYSisHwE9z58LfT653zcuTR7tP9Ho2
-	 OOFAAY3cmzJtQy506AUYAbwo5Y2QZLhPuEwWyfxXProp5pd8ijCLoDPXkJBbCLZbh2BfH
-	 59EQq5cGMHYEHuNqm+TZgayhY4IGjz0PuRwwmjOmt0Vs8APO5ue7BdzAuMiFr6phezQ==
+	t=1797910455;
+	b=5L/Ap7d3LQIi+vzlVW/2FM9b5HDjVeMUkmPJIL23A53+ZYhfEVFa1hX2KJafsMGCImsc
+	 a3zonJ4COMiKWWmb+xIdJZMhkNVyOEGsgWMJnL65kWs7tuj57UnbeBvAwtcwd3yqYohIA
+	 nVymaw1/RJRDVt2/OE5uOr0NLkcnCUKeDUv9AEGDnxslVpN2nb3HJ5t2HmsA5wqn0ekD4
+	 q5tEmDdTxWuamo/NUzv1TCWGYmDLGi2SazG2vKG/MBSLAKM5RDKwMYNzPpQaSoc+LgzTl
+	 hI2Gz5d26Tw3gxEvx1DETzKGFOKFofqNswX/dS20QHk3z2XgxIzXMpBDD1MFp5kXxdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797910420;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Io3Pwb+UdhOCCWU0Zi+AhfCSDWPuid+EVNMO0MvIZa4=;
-	b=tJ7jnHJstP9gCkqlJUdmzWzNYW/AvTbQvd7sE1PF/bGi+dwK0ZSX92J9ZlpiXQf8FWNg
-	 7c/nodfS/55GlDGbXJX2U8WPfnPdp2P0ipfdc+JiRAIV/hcnEcbnjqupB27xO6hl9fY/z
-	 MNrYcIND3qUgJtGBJAHWtOysm/kj7rHxzfnGgB3BHZcwJq5hb4WIK5LmNMz/EmhtSazo3
-	 pOPU2/kZ0B52cZZdCSaRDHGg6ra6FlkG+x3RZVjELsRhapHw6dM1k3fM15NQqVZZ1HlG8
-	 xBel08L0Alp9KoBkpDjsGge+qUB0U2wTgVMK+MCFwCj638dU4+DIgxFQXVXrf+OnLLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797910455;
+	h=DMARC-Filter:DKIM-Signature:X-Original-From:To:Message-Id:
+	 Mime-Version:X-Lms-Return-Path:Cc:From:Subject:Date:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=fp73mQptn+7/MFC2LkFeJdr4OpyO6N5/3ARIlBvhzCs=;
+	b=wvoHCPok/c8wHrrly2zNACLlNzLvHd/kUMXiAc3hG1wl1Ul+oZHbV80Le+Qja5pnLb5p
+	 9GCjR/RI90boeQ2GmwviPUz60dHI2tc5Nutnj89kNxOEReSw9bgmU/8val3zD3Fgi7U6x
+	 M5xO15gjhshFbDyNsLFU/kROqY6i1jKxXzoFvW5I6eR6KwsXGZNNNM1tnnUBQtmpZM3SH
+	 XqlrlaRtBKYWvHLnNSRgDa/q0QwpkkBtcGGQ0NOXdc43oP1Ku5A+yLo5YN2njiLxHn0y4
+	 dHnq7JpFvMhIGT233+cynE8iZ6KyrwgoWRbIWMrbe99NwOdH7uaCRiIBEOkIOoqh66g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b="PvZv/FmD";
-	arc=none smtp.remote-ip=52.187.6.220
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6096D606A31A;
-	Tue, 22 Dec 2026 03:33:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6096D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=U6mVKmPz;
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48FD3606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:34:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48FD3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=PvZv/FmD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=Io3Pwb+UdhOCCWU0Zi+AhfCSDWPuid+EVNMO0MvIZa4=;
-	b=PvZv/FmDyrOhD8BST3P5bBadEt5KVSMgxem5No8duzx9fI2VepwmJZVbbxIgW+
-	SlTYtKBiY1mC9FvPJl80lN/muY6mwgKGXcztgwD03R0Cvsq58SxTFQP47r0zdg3g
-	JpE8CclyZADyu84zwE/XmGx0z5pxKj/S661D4CPmIPLyk=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgBHPRiO7ylr9TKMAA--.37630S2;
-	Tue, 22 Dec 2026 11:33:34 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wDn7l6N7ylrfCodAQ--.3394S2;
-	Tue, 22 Dec 2026 11:33:34 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [BUG] wifi: iwlwifi: pcie: trans_pcie->mutex deadlock with rfkill
- threaded IRQ
-Date: Tue, 22 Dec 2026 11:33:33 +0800
-Message-ID: <179791041361.243262.12037267037374848681@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=U6mVKmPz
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797910450; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=fp73mQptn+7/MFC2LkFeJdr4OpyO6N5/3ARIlBvhzCs=;
+ b=U6mVKmPzO5OUqj3K2x2zhZeuqSaxa6J+bR1yy+Dd8uv9YrpP8J4nmwuH1vJJf05stQyha0
+ WrGUs9GuEv7EAHdDZE6n8JJNoneZP9iJH0tb1fgCjTxGKykvM5oGxQutQ5Zqoy//1LiOMA
+ 5vnUNoOv0DGCZt02rrcWaXAySYk5n244+LnT+g0b/8gcm5fvkxGBscbAhUp3xBKH2JzVgV
+ 2ddj+/nFnxOfcQagmSlaFCul3Fr8ACEV2PtLmXw7yjlJgCZ0uYbcbtLFi9JaABNPETkqjM
+ yKbsXOgKJp/LXB/hx3A8qpzu/cMv/ri1+f2mCRV3h3I5E9Ykkzf0W5oAVZycJA==
+X-Original-From: Xing Ma <maxing.lan@bytedance.com>
+To: "Theodore Ts'o" <tytso@mit.edu>
+Message-Id: <20261222113355.1448910-1-maxing.lan@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,123 +54,169 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgBHPRiO7ylr9TKMAA--.37630S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxCw48CFWrGrWrXryktFWUJwb_yoWrtryUpr
-	ZxGryjyr4kKr1j9F42ya1fZF1FgFs8uayUJwn29ws5Zr4DCryUtF43ta10qFyUKrWxXa4j
-	yrWjva97Gr15JrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvGb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
-	0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
-	7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMcIj6xkF7I0En7xvr7
-	AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2xSY4AK6svPMxAI
-	w28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr
-	1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE
-	14v26r1Y6r17MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7
-	IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E
-	87Iv67AKxVW8Jr0_Cr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa
-	73UjIFyTuYvjxUfSfODUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcJCGspRzUWfwAAsd
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b29efb0+0d1396+vger.kernel.org+maxing.lan@bytedance.com>
+Cc: "Jan Kara" <jack@suse.cz>, "Zhang Yi" <yi.zhang@huawei.com>, 
+	"Baokun Li" <libaokun@linux.alibaba.com>, 
+	"Ojaswin Mujoo" <ojaswin@linux.ibm.com>, 
+	"Ritesh Harjani" <ritesh.list@gmail.com>, "Ye Bin" <yebin10@huawei.com>, 
+	<linux-ext4@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
+	<stable@vger.kernel.org>
+From: "Xing Ma" <maxing.lan@bytedance.com>
+Subject: [PATCH] ext4: bound online discard scan and keep WAS_TRIMMED in FITRIM
+Date: Tue, 22 Dec 2026 11:33:55 +0800
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
 
-Hi maintainers,
+Commit 68da4c44b994 ("ext4: fix inconsistent between segment fstrim and
+full fstrim") changed ext4_try_to_trim_range() to extend each free
+extent up to the end of the block group (last + 1) for segmented FITRIM.
+Because ext4_discard_work() shares this helper, online discard scans
+past the freed extent into adjacent trailing free space, amplifying
+discard I/O and temporarily marking unrelated free clusters used while
+discard runs.
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and wanted to report it for your confirmation.  Please let me
-know if you need any further details or if you have a preferred fix
-direction.
+EXT4_MB_GRP_WAS_TRIMMED also belongs only to FITRIM, which pairs it with
+s_last_trim_minblks; online discard does not maintain that state.
+Leaving the flag update inside ext4_try_to_trim_range() would even mark
+a group trimmed on a bounded scan ending at last - 1, where
+mb_find_next_bit() returns last without inspecting cluster last.
 
-Thank you very much for your time.
+Separate these two responsibilities: pass an explicit upper bound
+@limit to ext4_try_to_trim_range() and move EXT4_MB_GRP_SET_TRIMMED()
+into ext4_trim_all_free().  Online discard bounds both start and end
+scans to the freed extent, while FITRIM keeps straddling-extent
+extension to group end and owns EXT4_MB_GRP_WAS_TRIMMED.
 
-Best regards,
-Keqin Zhang
+In a 5-round non-debug KVM benchmark on memory-backed null_blk
+(-o discard, deleting 24 MiB of 64 KiB files across 6 block groups with
+90% trailing free space), this reduces issued discard volume from
+4106 MiB (171x) to 24 MiB (1.0x), cuts block-layer discard ticks by
+3.7x (zero-latency) to 11.0x (200 us, 2 MiB discard_max_bytes),
+eliminates the 100% cross-group fallback (median 0%), and cuts max
+fallocate tail stalls by 4.1x during concurrent allocation, while
+keeping full and 64 MiB segmented FITRIM byte-identical with no
+timing regression.
 
-While auditing interrupt synchronization in
-drivers/net/wireless/intel/iwlwifi/pcie/trans-gen2.c,
-drivers/net/wireless/intel/iwlwifi/pcie/trans.c, and
-drivers/net/wireless/intel/iwlwifi/pcie/rx.c, we found a deadlock between
-device start/stop paths calling iwl_pcie_synchronize_irqs() under
-trans_pcie->mutex and the threaded IRQ handler calling
-iwl_pcie_handle_rfkill_irq() (verified on v7.4-rc4, commit
-7cd8495c0f16).
+Fixes: 68da4c44b994 ("ext4: fix inconsistent between segment fstrim and full fstrim")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xing Ma <maxing.lan@bytedance.com>
+---
+ fs/ext4/mballoc.c | 52 +++++++++++++++++++++++++++++------------------
+ 1 file changed, 32 insertions(+), 20 deletions(-)
 
-Summary
--------
-Both gen2 and gen1 PCIe transport paths invoke
-iwl_pcie_synchronize_irqs() -> synchronize_irq() while holding
-trans_pcie->mutex.  Meanwhile, the threaded IRQ handlers
-iwl_pcie_irq_handler() and iwl_pcie_irq_msix_handler() call
-iwl_pcie_handle_rfkill_irq(), which unconditionally acquires
-mutex_lock(&trans_pcie->mutex).  If an RF-kill interrupt is running on
-the IRQ thread while stop_device() or gen2 start_fw() holds
-trans_pcie->mutex and waits in synchronize_irq(), both threads deadlock.
+diff --git a/fs/ext4/mballoc.c b/fs/ext4/mballoc.c
+index 81a4f45906d3..48251d8e497c 100644
+--- a/fs/ext4/mballoc.c
++++ b/fs/ext4/mballoc.c
+@@ -430,7 +430,8 @@ static int ext4_mb_scan_group(struct ext4_allocation_context *ac,
+ 
+ static int ext4_try_to_trim_range(struct super_block *sb,
+ 		struct ext4_buddy *e4b, ext4_grpblk_t start,
+-		ext4_grpblk_t max, ext4_grpblk_t minblocks);
++		ext4_grpblk_t end, ext4_grpblk_t limit,
++		ext4_grpblk_t minblocks, ext4_grpblk_t *next_cluster);
+ 
+ /*
+  * The algorithm using this percpu seq counter goes below:
+@@ -3676,9 +3677,12 @@ static void ext4_discard_work(struct work_struct *work)
+ 				}
+ 			}
+ 
++			ext4_grpblk_t end = fd->efd_start_cluster +
++					    fd->efd_count - 1;
++
+ 			ext4_lock_group(sb, grp);
+ 			ext4_try_to_trim_range(sb, &e4b, fd->efd_start_cluster,
+-						fd->efd_start_cluster + fd->efd_count - 1, 1);
++					       end, end, 1, NULL);
+ 			ext4_unlock_group(sb, grp);
+ 		}
+ 		kmem_cache_free(ext4_free_data_cachep, fd);
+@@ -6926,36 +6930,37 @@ static bool ext4_trim_interrupted(void)
+ 	return fatal_signal_pending(current) || freezing(current);
+ }
+ 
++/*
++ * Trim free extents starting in [start, end], extending each extent up to
++ * @limit.  On completion without error or interruption, store the first
++ * cluster past the scanned range in *@next_cluster if non-NULL.
++ */
+ static int ext4_try_to_trim_range(struct super_block *sb,
+ 		struct ext4_buddy *e4b, ext4_grpblk_t start,
+-		ext4_grpblk_t max, ext4_grpblk_t minblocks)
++		ext4_grpblk_t end, ext4_grpblk_t limit,
++		ext4_grpblk_t minblocks, ext4_grpblk_t *next_cluster)
+ __acquires(ext4_group_lock_ptr(sb, e4b->bd_group))
+ __releases(ext4_group_lock_ptr(sb, e4b->bd_group))
+ {
+-	ext4_grpblk_t next, count, free_count, last, origin_start;
+-	bool set_trimmed = false;
++	ext4_grpblk_t next, count, free_count;
+ 	void *bitmap;
+ 
+ 	if (unlikely(EXT4_MB_GRP_BBITMAP_CORRUPT(e4b->bd_info)))
+ 		return 0;
+ 
+-	last = ext4_last_grp_cluster(sb, e4b->bd_group);
++	limit = min(limit, ext4_last_grp_cluster(sb, e4b->bd_group));
++	end = min(end, limit);
+ 	bitmap = e4b->bd_bitmap;
+-	if (start == 0 && max >= last)
+-		set_trimmed = true;
+-	origin_start = start;
+ 	start = max(e4b->bd_info->bb_first_free, start);
+ 	count = 0;
+ 	free_count = 0;
+ 
+-	while (start <= max) {
+-		start = mb_find_next_zero_bit(bitmap, max + 1, start);
+-		if (start > max)
++	while (start <= end) {
++		start = mb_find_next_zero_bit(bitmap, end + 1, start);
++		if (start > end)
+ 			break;
+ 
+-		next = mb_find_next_bit(bitmap, last + 1, start);
+-		if (origin_start == 0 && next >= last)
+-			set_trimmed = true;
++		next = mb_find_next_bit(bitmap, limit + 1, start);
+ 
+ 		if ((next - start) >= minblocks) {
+ 			int ret = ext4_trim_extent(sb, start, next - start, e4b);
+@@ -6980,8 +6985,8 @@ __releases(ext4_group_lock_ptr(sb, e4b->bd_group))
+ 			break;
+ 	}
+ 
+-	if (set_trimmed)
+-		EXT4_MB_GRP_SET_TRIMMED(e4b->bd_info);
++	if (next_cluster)
++		*next_cluster = max(start, end + 1);
+ 
+ 	return count;
+ }
+@@ -7019,10 +7024,17 @@ ext4_trim_all_free(struct super_block *sb, ext4_group_t group,
+ 	ext4_lock_group(sb, group);
+ 
+ 	if (!EXT4_MB_GRP_WAS_TRIMMED(e4b.bd_info) ||
+-	    minblocks < EXT4_SB(sb)->s_last_trim_minblks)
+-		ret = ext4_try_to_trim_range(sb, &e4b, start, max, minblocks);
+-	else
++	    minblocks < EXT4_SB(sb)->s_last_trim_minblks) {
++		ext4_grpblk_t last = ext4_last_grp_cluster(sb, group);
++		ext4_grpblk_t next = 0;
++
++		ret = ext4_try_to_trim_range(sb, &e4b, start, max,
++					     last, minblocks, &next);
++		if (start == 0 && next > last)
++			EXT4_MB_GRP_SET_TRIMMED(e4b.bd_info);
++	} else {
+ 		ret = 0;
++	}
+ 
+ 	ext4_unlock_group(sb, group);
+ 	ext4_mb_unload_buddy(&e4b);
 
-Call Paths
-----------
-Path A (holding trans_pcie->mutex across synchronize_irq()):
-  iwl_trans_pcie_gen2_stop_device()   [pcie/trans-gen2.c:251]
-    -> mutex_lock(&trans_pcie->mutex)
-    -> _iwl_trans_pcie_gen2_stop_device() [pcie/trans-gen2.c:194]
-      -> iwl_pcie_synchronize_irqs()  [pcie/trans.c:1268]
-        -> synchronize_irq()
-
-  iwl_trans_pcie_gen2_start_fw()      [pcie/trans-gen2.c:514, 535]
-    -> mutex_lock(&trans_pcie->mutex)
-    -> iwl_enable_rfkill_int()
-    -> iwl_disable_interrupts()
-    -> iwl_pcie_synchronize_irqs()    [pcie/trans-gen2.c:535]
-
-  iwl_trans_pcie_stop_device()        [pcie/trans.c:1429]
-    -> mutex_lock(&trans_pcie->mutex)
-    -> _iwl_trans_pcie_stop_device(trans, false) [pcie/trans.c:1211]
-      -> iwl_pcie_synchronize_irqs()
-
-Path B (threaded IRQ acquiring trans_pcie->mutex):
-  iwl_pcie_irq_handler()              [pcie/rx.c:2030]
-  iwl_pcie_irq_msix_handler()         [pcie/rx.c:2476]
-    -> iwl_pcie_handle_rfkill_irq(trans, true) [pcie/rx.c:1808]
-      -> mutex_lock(&trans_pcie->mutex) [pcie/rx.c:1814]
-      -> iwl_trans_pcie_rf_kill()     [pcie/trans.c:1437]
-        -> lockdep_assert_held(&trans_pcie->mutex) [pcie/trans.c:1442]
-
-Note that _iwl_trans_pcie_stop_device() takes a from_irq parameter to
-skip synchronize_irq() when called directly from Path B, and gen1
-iwl_trans_pcie_start_fw() (pcie/trans.c:1313-1315) already calls
-iwl_pcie_synchronize_irqs() before taking trans_pcie->mutex, just as
-op_mode_leave() does after unlocking it.  However, gen2 start_fw()
-(trans-gen2.c:535) and both stop_device() paths still call
-iwl_pcie_synchronize_irqs() under trans_pcie->mutex.
-
-Why This Is Non-Trivial
------------------------
-In _iwl_trans_pcie_gen2_stop_device() and _iwl_trans_pcie_stop_device(),
-iwl_pcie_synchronize_irqs() must complete before iwl_pcie_rx_napi_sync(),
-iwl_txq_gen2_tx_free()/iwl_pcie_tx_stop(), and iwl_pcie_rx_stop() to
-avoid freeing TX/RX rings while an IRQ handler is still active.
-Temporarily unlocking trans_pcie->mutex around
-iwl_pcie_synchronize_irqs() would leave the transport half-torn-down
-(STATUS_DEVICE_ENABLED cleared while queues/APM are still active) and
-exposed to concurrent start_hw()/start_fw()/op_mode_leave().
-Conversely, removing trans_pcie->mutex from
-iwl_pcie_handle_rfkill_irq() conflicts with iwl_trans_pcie_rf_kill()
-(which asserts trans_pcie->mutex is held and on gen1 invokes
-_iwl_trans_pcie_stop_device()).
-
-Possible Fix Directions
------------------------
-1. Defer iwl_pcie_handle_rfkill_irq() op_mode notification / stop work
-   to a work item outside the threaded IRQ handler (or guard RF-kill
-   state with a separate mutex ordered outside/without synchronize_irq),
-   checking STATUS_RFKILL_HW / wait_command_queue wakeups carefully.
-2. Or serialize transport start/stop lifecycle with an outer state/ops
-   mutex while using a finer lock for RF-kill state, and align gen2
-   iwl_trans_pcie_gen2_start_fw() with gen1 trans.c:1313 by
-   synchronizing IRQs before taking trans_pcie->mutex (while keeping
-   the TOP-reset retry path safe).
-
-Could the maintainers advise on the preferred synchronization model
-between trans_pcie->mutex and RF-kill IRQ handling?
-
+base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
+-- 
+2.39.5
