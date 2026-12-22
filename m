@@ -1,92 +1,101 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797925963;
-	b=2s5YPV0nBpE1jw/gZsCa8HuQd7hXfcxeyswGS2zvUKIgZ2Q0N8O8208woOrIvX6HsxQy
-	 SFGfNqPklb6AzrR/X1gwUxp3K1JpJ9m36KHw6fKXhKm3pVHixXa3z9RzwX7v2a5X/GRMe
-	 5dYKY6rItgwq1DirqV7Aw15zp1ao86SAzi2+TOOYaSgPlwN1Hj20glV2Q4oSyctFLjZd6
-	 rrJ9gVSS6csSLgDj952vYerNiWyMkF1xTqX2nA/rx9nlqR34GUF2GCT9O8DZEJQ+RINB+
-	 I1a1sVo+cTHeVy4dd8LxA5h2IvqcLwK6QnU6CAyEatl+OrloHLtGACs3vozxImEEOkQ==
+	t=1797925966;
+	b=PI/1FIso13UciF40fbyw77FkR2hKAe339yE8I98zPBwxQftIjRIPjY6+IPb+p4MVfgZy
+	 qzAZpZdOaYg7ybw5kMjYpaz7CtkzJ7Y4tApkUYBU+Qouy0O61o2MCCvOaal0FwgzEjzHg
+	 emE/JCHPZ68mTH9tp/gTsHPTk5BGPB959tUOfU/Ej7E08wIdHUPz5TTpVxsrDgmNGRjLa
+	 pbdAP9jQ4JCg6wQQzgeHw50qL2Dxyg5ANT4z0r21frVeyBSZUrnkWqFcu7d6Wx3Ukdjgm
+	 rYh8vWoxkc4dCn6RWzRBK+5NYYxEhoMxTKpzYtXiP1S4TBUnVNfJeg/WaiggxVHjIrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797925963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797925966;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-ADIRuleOP-NewSCL:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-ADIRuleOP-NewSCL:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=4huAHks6LWy3Sgpl/+v4k4rTT6xYEr2vC/ahalEn2TI=;
-	b=qUZHx+aBCJ0/QuFapsAxJACUG9L8L+GQyZnv+ptX4od9l2GskB3j7makIdQvn3BEZF0h
-	 GLG/V6Zgt7myKmyQAgN6d3EKFNnoxueqSpKssLBdc+uHjJvjGyfYNpo30Y8YzThC5c7CB
-	 98MIDH9FyyqTUSP3CxQJGFgGtqyDCycI133ts89c2aST0o5UAukkIM1oyn1LVHfkECnR/
-	 JbgDhZdz7jOylsOPgjQwlsqhVBS7/Tk+/pw5tWBHYfOHHhsSq4sUNzDqO99ePPndSIa5K
-	 vp0as3C0MaXAPy6+deCpvOPxPKHHyxb4z+MtLU5EhoT4BTLEMjb1GQhT1Hzvcx1v1CA==
+	bh=3VE/N154Z5HQ1tqEakibpEAeAOdX3wwtxs9bA73Y7/I=;
+	b=Uoo/uaziWUGVY1LCtV9IdGMdd4sxHCcHJeuMB3wgHhZqYRKND+eux5gfufQwjAUiyW/k
+	 5sa/t6wzWa5nOopRALtHJ3YSHEXBRjMTuVZ5SuheakXoxAaz6N0skOkWK2/P5V7NJomi4
+	 9DdEU1Z29pFJMMnxMZ/TVTyU7xOgBvoNIY+QO8b/vsUByJ5w4jMOHGczgwjlxQsBkVamk
+	 sQQyMI2BnfAHiRxlQrUKX0wRfLGph+Jw8FK7HHaw/2HCYlLTm6jTxQMuVwQ1LSfOv5Rwx
+	 oObWmNsXa2tDYNGXmJmulketD4ewlDijw0tvZoVPkkvu94hH+SRFax0hy4gMDzCaJkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=analog.com;
 	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=q06lh0k2;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b="ZOiXZ/D3";
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=VF0S85cY;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=cCbvlbMR;
 	arc=none smtp.remote-ip=148.163.135.77
-Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+Received: from mx0b-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35A18606A31A;
-	Tue, 22 Dec 2026 07:52:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35A18606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D21D606A692;
+	Tue, 22 Dec 2026 07:52:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D21D606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=q06lh0k2;
-	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=ZOiXZ/D3
-Received: from pps.filterd (m0167089.ppops.net [127.0.0.1])
-	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM7MRMA1122513;
-	Tue, 22 Dec 2026 02:52:40 -0500
+	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=VF0S85cY;
+	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=cCbvlbMR
+Received: from pps.filterd (m0375855.ppops.net [127.0.0.1])
+	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM5Toqc078697;
+	Tue, 22 Dec 2026 02:52:43 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
 	 h=cc:content-transfer-encoding:content-type:date:from
-	:message-id:mime-version:subject:to; s=DKIM; bh=4huAHks6LWy3Sgpl
-	/+v4k4rTT6xYEr2vC/ahalEn2TI=; b=q06lh0k2hXSuL3sptP8fKBUfKq0iiIEa
-	iKNSxXVJJXt8k/nwQuHEWU3ax5l3ThcieOoCbmlSa69/6Sd7RImsO1Of6hH7jWd5
-	Jjs/3cCh/aqosQb8WrlM4ybjTs4DVBB2hq7cN+jZp/E5XM4M/cqlJBDZR07kp91J
-	kS+3MxhttHNddvaZd7KNg8on1pMxA4vDjKyYOxkuF6qegNINJKHmiSNstTrKLRA5
-	Q/j+JGUw6SdXJgFf+F4coJXGlFhVBAc5nkSC+7dzfQt2Hyhb+lBbJSpJSFz/qE5Q
-	prHJks+SEzSQ7D4yzftWqsesEohEuIhIY/dxAJ5u8jWeecurKW2z/w==
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	DKIM; bh=3VE/N154Z5HQ1tqEakibpEAeAOdX3wwtxs9bA73Y7/I=; b=VF0S85c
+	Yyon9h88RRWGLQaknMxEE2eS6CisjHcYxbTxlh42HOfm0lgCsKjknmOxuDCEmB6F
+	p6098lswdh0Sf9/5C+vqsUGhmKVcBpLN8F74HWO7SU23CPmdQAV7t/Ts4vBVTuZY
+	hvmFFVU0QjaQsIZx8BT3jpx6Mpg8hhotv6CeIp4pYjrBRTxVRFh2tAk31WV+WuRQ
+	rObipSpjxcqTwSoTKeY/o0EjFEkWk32T6gUaGBiRoyBxovGfqD2W6muP1qrt+1MD
+	upC79R7lEtER7LPm8Zw2P7OW5TlsCYmY1613rDrRPqGuSVjXzig0yznm5uRY1e5M
+	1UtNsZGr/Idzj2A==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=DKIM; bh=4huAHks6LWy3Sgpl/+v4k4rTT6x
-	YEr2vC/ahalEn2TI=; b=ZOiXZ/D3A/fv9WpMb55ExcV/fmRBrh7hLVy9s1vlToM
-	4msMOuzD9mbpeCYjjIArsMT/ay2NwyDNPATTIO+Cj0dWgrl9koFGtWmXGQX1dGcA
-	Wj4j+WE+W9KssYTMwgk/QqtDp88/q3i44f07g85m75yKzwoOY4wMtlvtfF4vEJg8
-	m/ZbXvUSvtIJ7cK8mp/YR9aZWvhORZMfKTo4JFU+DU1RHNWF5KWPlAmnKI1yqJ6V
-	ve82IKgaTK5saSoxtx+ZWKXL5+NI/Z/IEHNnc4z14ZoFCgl4SNUcAOfaqrVdeVsJ
-	FDbF4/JX2Phn/7j+y1UeR0GFMttJhBcyRv+U20FIIgQ==
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=3VE/N
+	154Z5HQ1tqEakibpEAeAOdX3wwtxs9bA73Y7/I=; b=cCbvlbMRgFqfQTX7tthNF
+	CWA6xy3MDHXsdb+qBbx5feor8ArTRaiaJVEFAiMi0QoyHnYgJu6tVM0Tiedk3rcs
+	tkxOCI4nIoALeAr5yoI+FZb1rG9fqwi8bU+kXn4Ms3+FFMCVlCyLwPl5u8gQvNlk
+	88sBYcBnEKDMWLrBlpSNQyLDmKVhVp8CvEG4uLZDBRYIxTCuvo5KOehMSCl5Sdpm
+	z4dnrZFcyLHQNGBLDvR/oeBI0zyBxrofswtdZfJY277wiJLXHJYN0E1BBJPKSeDN
+	mHqjhJmXb9fquCZeaJcVz1ji6vaQ8YhlwqogvHHP7JBLGK+HtCigJ/tO3fM47VTS
+	A==
 Received: from nwd2mta4.analog.com ([137.71.173.58])
-	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jqmrsg461-1
+	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4jp94jjhrg-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 02:52:40 -0500 (EST)
+	Tue, 22 Dec 2026 02:52:43 -0500 (EST)
 Received: from ASHBMBX8.ad.analog.com (ASHBMBX8.ad.analog.com [10.64.17.5])
-	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6BM7qd6t004684
+	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6BM7qgxP004687
 	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 22 Dec 2026 02:52:39 -0500
-Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by ASHBMBX8.ad.analog.com
- (10.64.17.5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 22 Dec
- 2026 02:52:38 -0500
+	Tue, 22 Dec 2026 02:52:42 -0500
+Received: from ASHBCASHYB4.ad.analog.com (10.64.17.132) by
+ ASHBMBX8.ad.analog.com (10.64.17.5) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 22 Dec 2026 02:52:42 -0500
+Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by
+ ASHBCASHYB4.ad.analog.com (10.64.17.132) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 22 Dec 2026 02:52:42 -0500
 Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
  (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Tue, 22 Dec 2026 02:52:38 -0500
+ Transport; Tue, 22 Dec 2026 02:52:42 -0500
 Received: from HYB-JRXo5UEs61B.ad.analog.com ([10.66.6.193])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BM7qS1G031798;
-	Tue, 22 Dec 2026 02:52:30 -0500
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BM7qS1I031798;
+	Tue, 22 Dec 2026 02:52:36 -0500
 From: Stefan Popa <stefan.popa@analog.com>
 To: <jic23@kernel.org>
 CC: <dlechner@baylibre.com>, <nuno.sa@analog.com>, <andy@kernel.org>,
         <ciprian.hegbeli@analog.com>, <linux-iio@vger.kernel.org>,
         <linux-kernel@vger.kernel.org>, Stefan Popa <stefan.popa@analog.com>
-Subject: [PATCH v2 0/2] iio: adc: max40080: voltage sign fix and triggered buffer
-Date: Tue, 22 Dec 2026 09:52:18 +0200
-Message-ID: <20261222075220.294452-1-stefan.popa@analog.com>
+Subject: [PATCH v2 2/2] iio: adc: max40080: add triggered buffer support
+Date: Tue, 22 Dec 2026 09:52:20 +0200
+Message-ID: <20261222075220.294452-3-stefan.popa@analog.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261222075220.294452-1-stefan.popa@analog.com>
+References: <20261222075220.294452-1-stefan.popa@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,87 +105,241 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-ADIRuleOP-NewSCL: Rule Triggered
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxOCBTYWx0ZWRfX3joIxGicRGoa
- OWcwq28tbc2dVqaccecLB5MHc+v7Xmqz11tLinivco4FXVkt+2oMRF9oLD03/w1cXNEcIxqTtOS
- qjMOnxXBF9075UadjptYLXwApS1x240+Wi9MPIAvoIEfgo56AioD
-X-Proofpoint-ORIG-GUID: qQcD1Nl6O9M8suh7pFtWW9NedEdnLSvI
-X-Authority-Analysis: v=2.4 cv=D9zSufRj c=1 sm=1 tr=0 ts=6b2a2c48 cx=c_pps
+X-Proofpoint-GUID: mh7F7On3G6FTC1I_FSW3Ihvnt6Uw0Y5j
+X-Proofpoint-ORIG-GUID: mh7F7On3G6FTC1I_FSW3Ihvnt6Uw0Y5j
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxOCBTYWx0ZWRfXwMXu1wf2x4Wi
+ 34UWghOPb3K9M+81cYNsij6vu11j8uCIWA1RM5GlrBoEmn2Vzk1ru2Nwgx6AuLlpaoan6+NyTN7
+ 2XDfWO4GODANNWCqukItH4rQmSOnw1sNYUEU1N00BBn7WiYvWOtvmXHwbKWJWaVCPu1T5CaFwEj
+ JBj+jdN3k6nyDo8j/eZEW6r7IJDXEuXDUnEJsDcbGxHvyy9FYe3F4HM6cjjOAv9aU6WooANpk5w
+ GuVQbe8WWolWDyAqveNCJpkGl5wZ8Vpa+r/fkYQ/nuOCjaKAIF3h94hv9z3YswB0YV8P3O1Z0ix
+ ztoLHS88+SyUxE3FG7ErAVJG4txEbbWbmkK0c5HtfJjf9WHVhx+42dzBUK5iEJSnPNR7Ii+Jia0
+ 3KCu5cZ5mDTVf7ielQdRyibWoQXEyhboKmbDOPPVrzz2WZohoQqJ3q3Oo7EHHOqsK72iAXNpazE
+ zM4C+deRVJ9AA0FPLhA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxOCBTYWx0ZWRfXyKGmwlEHcvE6
+ zkODpU2MpWp88c+NTlsTPg9pbXmEFK+H3WpGLEty1nCIj0SkHnYrJPQZJjkpQ+EQ/dGL6Z15gGn
+ 6E6lynl8ljJrq9zJi1J9Gc+OoDCybDrxhOrSmRgogYkaIk8li9/a
+X-Authority-Analysis: v=2.4 cv=JICuIMKb c=1 sm=1 tr=0 ts=6b2a2c4b cx=c_pps
  a=3WNzaoukacrqR9RwcOSAdA==:117 a=3WNzaoukacrqR9RwcOSAdA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=0sLvza09kfJOxVLZPwjg:22 a=Z0pTeXoby7EwIRygza74:22 a=VwQbUJbxAAAA:8
- a=gAnH3GRIAAAA:8 a=bDsjKosYT55Rqa1LhZ4A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: qQcD1Nl6O9M8suh7pFtWW9NedEdnLSvI
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxOCBTYWx0ZWRfX/mpKKuYc0Ipn
- DCiE3hsXYorBcMHeE+SpnviOqz3bv77cf4L4UL0/qyTx5KSLPZZaVYlW9hTOGaSJwZWFGl0Cvj5
- fU/P/o+Lk8kHnITjiEo7oZhmwTXhBOxVkcVm7UAODYXB9pEpsH+2m95n/M4d3xz6173Btt9QBxl
- akWCPgNk1f+jvofjalgKXAfaN0Z+YWAKSxPovAjt2xjbYhEM9kxonOrPiZ/iMYLSg4tqZmburT2
- wT9aTL9MX3HjjVP9xskhKrPiv9ifi3YpdymTf9mJsJlCPfzBYniU4RdLJTDtYD6jPwFyzbrAo5N
- TzbWkaxq/0YnjxbpTPz+U8WiWAeeLpoOm3OBK93UweHgPeXAP4L1P23YzLBGDLLFflCEQwFedYf
- Lc868I88poCo+EYDqUsOwcc/YEWzInU1ORpSeRvWoiH6GGjuPHNko93Qnqv5UQ9CFHnUt63dlGu
- 0HRq32NMGR4P44MFvCA==
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22
+ a=N--XFCr6TIEc_64PeIT2:22 a=gAnH3GRIAAAA:8 a=bP_O8t3dF9afmC6kfcYA:9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_02,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 phishscore=0 impostorscore=0 malwarescore=0 priorityscore=1501
- spamscore=0 adultscore=0 lowpriorityscore=0 suspectscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220018
+ suspectscore=0 priorityscore=1501 lowpriorityscore=0 impostorscore=0
+ spamscore=0 phishscore=0 clxscore=1015 malwarescore=0 adultscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612220018
 
-This is the buffered capture promised in the cover letter of the
-driver series [1], which Jonathan asked to see when applying it.
+Add a triggered buffer with the current, the voltage and a timestamp.
 
-Patch 1 is a fix. While testing the buffer on hardware, the voltage
-read back as about 37.5 V with the monitored rail switched off. The
-voltage is a two's complement value like the current, but the driver
-only took the 12 magnitude bits, so small negative readings around
-0 V came out as codes close to full scale. With the fix the same
-rail reads codes between -6 and 6. It carries a Fixes: tag and does
-not depend on patch 2, so it can go through the fixes branch.
+On each trigger the driver starts one single measurement and pushes
+the resulting current/voltage pair, the same way a direct read does.
+One measurement always converts both, so both are captured on every
+trigger and the core demultiplexes the enabled channels.
 
-Patch 2 adds the triggered buffer: one single measurement per
-trigger, pushed as current, voltage and timestamp. It depends on
-patch 1, since the voltage scan element is signed.
+Reading a raw value, and changing the current range or the
+oversampling ratio, return -EBUSY while the buffer is enabled.
 
-The device's own FIFO and ALERT_ interrupt are not used. That needs
-the alert pin wired to an interrupt, which the hardware I have access
-to does not have.
+The sample rate is limited by the I2C transfers and the conversion
+time. Measured on a ZynqMP based board with a trigger faster than the
+device, the buffer delivers 136, 131 and 41 samples per second with an
+oversampling ratio of 1, 8 and 128.
 
-Tested on a ZynqMP based board with the patches backported to a 6.12
-kernel, hrtimer trigger: 100 scans at 20 Hz with intervals between
-49.99 and 50.01 ms, direct reads refused with -EBUSY during the
-capture, buffer and direct readings in agreement. The highest sample
-rates are in the commit message of patch 2. These tests were run with
-v1; the v2 changes are compile tested only.
+The device's own 64-entry FIFO with its ALERT_ interrupt is not used
+here.
 
-The series applies on top of togreg. It is independent of, and does
-not conflict with, the INT_EN fix [2], of which a v2 is sent
-separately.
-
+Signed-off-by: Stefan Popa <stefan.popa@analog.com>
+---
 Changes in v2:
-- Patch 1: use the same wording for the comments on the current and
-  the voltage fields (Andy); add Nuno's Reviewed-by.
-- Patch 2: drop the unrelated conversion to a switch in read_raw()
-  (Nuno).
-
-[1] https://lore.kernel.org/linux-iio/20260831134334.196359-1-stefan.popa@analog.com/
-[2] https://lore.kernel.org/linux-iio/20261210124656.451705-1-stefan.popa@analog.com/
-
-Link: https://lore.kernel.org/linux-iio/20261211111403.442252-1-stefan.popa@analog.com/ [v1]
-
-Stefan Popa (2):
-  iio: adc: max40080: sign-extend the voltage reading
-  iio: adc: max40080: add triggered buffer support
+- Drop the unrelated conversion of the channel type test in read_raw()
+  to a switch; only the direct mode claim is added there now (Nuno).
 
  drivers/iio/adc/Kconfig    |  2 +
- drivers/iio/adc/max40080.c | 96 ++++++++++++++++++++++++++++++++++++--
- 2 files changed, 95 insertions(+), 3 deletions(-)
+ drivers/iio/adc/max40080.c | 85 +++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 86 insertions(+), 1 deletion(-)
 
-
-base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
+diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
+index 560f7c16d84f..a74610769745 100644
+--- a/drivers/iio/adc/Kconfig
++++ b/drivers/iio/adc/Kconfig
+@@ -1199,6 +1199,8 @@ config MAX34417
+ config MAX40080
+ 	tristate "Analog Devices MAX40080 Current Sense Amplifier"
+ 	depends on I2C
++	select IIO_BUFFER
++	select IIO_TRIGGERED_BUFFER
+ 	help
+ 	  Say yes here to build support for the Analog Devices MAX40080
+ 	  bidirectional current-sense amplifier with a 12-bit ADC and an I2C
+diff --git a/drivers/iio/adc/max40080.c b/drivers/iio/adc/max40080.c
+index 932c20b0cd0a..e311c66735a8 100644
+--- a/drivers/iio/adc/max40080.c
++++ b/drivers/iio/adc/max40080.c
+@@ -12,6 +12,7 @@
+ #include <linux/bitops.h>
+ #include <linux/cleanup.h>
+ #include <linux/i2c.h>
++#include <linux/interrupt.h>
+ #include <linux/iopoll.h>
+ #include <linux/math64.h>
+ #include <linux/module.h>
+@@ -23,7 +24,11 @@
+ 
+ #include <asm/byteorder.h>
+ 
++#include <linux/iio/buffer.h>
+ #include <linux/iio/iio.h>
++#include <linux/iio/trigger.h>
++#include <linux/iio/trigger_consumer.h>
++#include <linux/iio/triggered_buffer.h>
+ 
+ #define MAX40080_REG_CFG		0x00
+ #define  MAX40080_CFG_MODE_MSK		GENMASK(2, 0)
+@@ -292,7 +297,11 @@ static int max40080_read_raw(struct iio_dev *indio_dev,
+ 	int ret;
+ 
+ 	switch (mask) {
+-	case IIO_CHAN_INFO_RAW:
++	case IIO_CHAN_INFO_RAW: {
++		IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
++		if (IIO_DEV_ACQUIRE_FAILED(claim))
++			return -EBUSY;
++
+ 		if (chan->type == IIO_CURRENT) {
+ 			ret = max40080_get_current(st, val);
+ 			if (ret)
+@@ -303,6 +312,7 @@ static int max40080_read_raw(struct iio_dev *indio_dev,
+ 				return ret;
+ 		}
+ 		return IIO_VAL_INT;
++	}
+ 	case IIO_CHAN_INFO_SCALE:
+ 		if (chan->type == IIO_CURRENT) {
+ 			/*
+@@ -338,6 +348,11 @@ static int max40080_write_raw(struct iio_dev *indio_dev,
+ {
+ 	struct max40080_state *st = iio_priv(indio_dev);
+ 
++	/* The range and the averaging must not change during a capture. */
++	IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
++	if (IIO_DEV_ACQUIRE_FAILED(claim))
++		return -EBUSY;
++
+ 	guard(mutex)(&st->lock);
+ 
+ 	switch (mask) {
+@@ -425,11 +440,24 @@ static const struct iio_info max40080_info = {
+ 	.debugfs_reg_access = &max40080_reg_access,
+ };
+ 
++enum max40080_scan_index {
++	MAX40080_SCAN_CURRENT,
++	MAX40080_SCAN_VOLTAGE,
++	MAX40080_SCAN_TIMESTAMP,
++};
++
+ static const struct iio_chan_spec max40080_channels[] = {
+ 	{
+ 		.type = IIO_CURRENT,
+ 		.indexed = 1,
+ 		.channel = 0,
++		.scan_index = MAX40080_SCAN_CURRENT,
++		.scan_type = {
++			.sign = 's',
++			.realbits = MAX40080_IV_I_SIGN_BIT + 1,
++			.storagebits = 16,
++			.endianness = IIO_CPU,
++		},
+ 		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
+ 				      BIT(IIO_CHAN_INFO_SCALE),
+ 		.info_mask_separate_available = BIT(IIO_CHAN_INFO_SCALE),
+@@ -441,14 +469,62 @@ static const struct iio_chan_spec max40080_channels[] = {
+ 		.type = IIO_VOLTAGE,
+ 		.indexed = 1,
+ 		.channel = 0,
++		.scan_index = MAX40080_SCAN_VOLTAGE,
++		.scan_type = {
++			.sign = 's',
++			.realbits = MAX40080_IV_V_SIGN_BIT + 1,
++			.storagebits = 16,
++			.endianness = IIO_CPU,
++		},
+ 		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
+ 				      BIT(IIO_CHAN_INFO_SCALE),
+ 		.info_mask_shared_by_all = BIT(IIO_CHAN_INFO_OVERSAMPLING_RATIO),
+ 		.info_mask_shared_by_all_available =
+ 			BIT(IIO_CHAN_INFO_OVERSAMPLING_RATIO),
+ 	},
++	IIO_CHAN_SOFT_TIMESTAMP(MAX40080_SCAN_TIMESTAMP),
++};
++
++/*
++ * One measurement always converts both the current and the voltage, so both
++ * are captured on every trigger and the core hands out the enabled ones.
++ */
++static const unsigned long max40080_scan_masks[] = {
++	BIT(MAX40080_SCAN_CURRENT) | BIT(MAX40080_SCAN_VOLTAGE),
++	0
+ };
+ 
++/* One single measurement per trigger: a matched current/voltage pair. */
++static irqreturn_t max40080_trigger_handler(int irq, void *p)
++{
++	struct iio_poll_func *pf = p;
++	struct iio_dev *indio_dev = pf->indio_dev;
++	struct max40080_state *st = iio_priv(indio_dev);
++	struct {
++		s16 current_raw;
++		s16 voltage_raw;
++		aligned_s64 timestamp;
++	} scan = { };
++	u32 iv;
++	int ret;
++
++	ret = max40080_read_iv(st, &iv);
++	if (ret)
++		goto out;
++
++	scan.current_raw = sign_extend32(FIELD_GET(MAX40080_IV_I_MSK, iv),
++					 MAX40080_IV_I_SIGN_BIT);
++	scan.voltage_raw = sign_extend32(FIELD_GET(MAX40080_IV_V_MSK, iv),
++					 MAX40080_IV_V_SIGN_BIT);
++
++	iio_push_to_buffers_with_ts(indio_dev, &scan, sizeof(scan),
++				    pf->timestamp);
++out:
++	iio_trigger_notify_done(indio_dev->trig);
++
++	return IRQ_HANDLED;
++}
++
+ /*
+  * Configure the device from the cached state. The device powers up in standby
+  * with PEC enabled (CFG POR = 0x0060), so PEC is kept enabled throughout.
+@@ -545,11 +621,18 @@ static int max40080_probe(struct i2c_client *client)
+ 	indio_dev->modes = INDIO_DIRECT_MODE;
+ 	indio_dev->channels = max40080_channels;
+ 	indio_dev->num_channels = ARRAY_SIZE(max40080_channels);
++	indio_dev->available_scan_masks = max40080_scan_masks;
+ 
+ 	ret = max40080_init(st);
+ 	if (ret)
+ 		return ret;
+ 
++	ret = devm_iio_triggered_buffer_setup(dev, indio_dev,
++					      iio_pollfunc_store_time,
++					      max40080_trigger_handler, NULL);
++	if (ret)
++		return ret;
++
+ 	return devm_iio_device_register(dev, indio_dev);
+ }
+ 
 -- 
 2.53.0
 
