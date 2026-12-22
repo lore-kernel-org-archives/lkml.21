@@ -1,106 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797962614;
-	b=kijO/WnVZMNajDImuiI909JVWbVkn/93H7SIDwA7umhJuv2wubO2BlObNOoeaX3lV/Xd
-	 0/OVykZyspGQXEwd9q+YI+MVsu1c5w33tBFtbE7bvvKU0zYGWBoUCvJcq9NRc/FjGC4nu
-	 z17VlUcU9GcEW+6DE39xKRKjpLCzYu3WRWEW8GmVed16+gO+rJfpwnwDSOFJbnmBLQb//
-	 uwtRic9nAZ1jxpc66wf9O/jWLyEUEXa+U/GrGC+ZoluVWbCXkx8/f3SIvKEGgS3CBkN0p
-	 8lXJjdnNXkuWniuuidRiFQHQXVSPXrtFxG5rzOjESiaHZ2UmCC207kburOwrLPeVf5Q==
+	b=agtBVlBNNeJiAWMaDAX2/o8cbWaWAkUTz0ydzFeuCqzLpZz2yu01vGwws8YyIw9PI6pP
+	 kNE6j34QOxpbk9yAl5QnKN83461CVGFPojbXuZdzoVbTgjSKn/l1ndQn2fSUupDvZ+8/x
+	 D3vmfTs7/C6+xoNC2yFWw3mZR8tU1dxCwX+BKZJkW2dXrQUk7UwzrzmrGIcu9Dyjb5uyc
+	 TmGsYSn1UV8SVaSrToxrWQP+M1upTW7M/JbIEKknkIzO33r+d1PG4EN8U+Nv2v8vwA3Rb
+	 3Dv8WkCV2ZoyGnhgtfLuIdr/8/P803qaOshupkpcFqVnJWF+4HEi2WG9Rnxn4cXDxRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797962614;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:X-Mailer:Content-Transfer-Encoding;
-	bh=5DipnGWcBckZDStBuUBtyi35GND7Hll3PXZCQmpYDME=;
-	b=mf7buE3kIyodYwCXpw1vuQnMDIF8lmV0zFJQ+HN2Z2JG0tZ6OmL446wyIWEeDLi8ObpH
-	 E7rcFtPIY4RLKf2T4kIaLkYjm4AlnPLxoKcqY5WUT8ZIxOVvoD/gqtbj45xqKRyIthb6n
-	 m290gL156UkKA2p7KUdui+f67XEdPr+2GeB+EjaFQ0DFvi8BreyIwuKecZAX3WEj856sf
-	 eLpfz2fywoy/ONmbiBU7pVsrIGw5KAz9cViK0u82kfysqWwDwwvbGtweys4kFNB+vOWrd
-	 HyClri9qTngvlKnPJT8dehGFlEJmWlFIlRAkWoi4B4U3N+iguFNXMKACTQjjIEoNQNg==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=q6Oeq1RbhbcQs7kvxXvx4a30ZnfOJ4jtvLlQ7cFRhrI=;
+	b=gxWUWl6MEFrhBjuephbtarIJmJyfox7HORDSzWhoUiGZB4s+8RntPH+HE6g273ykPJgd
+	 mNbVZ6J3EElZaQ5OLHTZdg+2XOWGGOv5nbYezHBxQzh3sHuPZSp888ib28v9vxij3EN9L
+	 82D7swLv+RpldqOlI8KOmU0uW57d9hxzA4qnZfJnWetKi8OlvUpIiEjoUnlVUfxLrsbSX
+	 0Tt+0wsFboHhey1XmhUCJawHWhn11qst6uSSQnnKKe3JoY2CzQUuLFEBE3SVBVI39StzH
+	 sHgCM+56LijxdkNJuCc2Ep5eDyeCly+d1cdiAFAFQ+UDoZT//GQGQVj84l5VFocWoQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VZjvJbLw;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MnA86ajY;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE88B60A2603
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0BB860A3801
 	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:03:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE88B60A2603
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0BB860A3801
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VZjvJbLw
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38adaf3b69aso1108678eec.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MnA86ajY
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso8013925e9.0
         for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:03:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797962613; x=1798567413; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5DipnGWcBckZDStBuUBtyi35GND7Hll3PXZCQmpYDME=;
-        b=VZjvJbLw24oH5fEyo3N2yobJSx/FprCeED+2KaHhhplmoO2T+tozhQ1EtQH+bltYP7
-         d/gTB+/tL4qAhfUczUlza+VBZHyag68eqOYldhyXjKWcLOgs3q8PcNreaJd2LpQTm77g
-         QRmIBN3oVTvCzsqsOISYHXVq3Skimkrm8jGBYnzQYf25p7kfIyZwAxbJbrKiWXEZ+vco
-         hoglR1Ew2sF6s1VyqabNcQ9glmsfyuQbzWoRZa4Ji9ee6E0/uhH92tmdqlRUXq2OcsDt
-         RoKj3IhjDy3qBsBazAqjkGNz/VPzJNUmBPn3J//Noyq8WwQ69WJZLCHeLF+94iZlLYrE
-         fAHQ==
+        d=gmail.com; s=20260707; t=1797962612; x=1798567412; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=q6Oeq1RbhbcQs7kvxXvx4a30ZnfOJ4jtvLlQ7cFRhrI=;
+        b=MnA86ajYeQmUT4sCNP0lVmTfhjKH5Fpx32CRdWEG75oYAE+eHZnlOgBQBeTV82Sj5L
+         6XrQjfWdV0eq5lnQ0br3ng3eXloQ7UkELfgtgQu2mvCdB4iNBZk/upa/beqWzssnZfNR
+         PMjo6rQqMcAOIRjCzuC7DgJFUZNuAOAZeiwnQsF8tRHBNGl2MUJl0JthhaY4CIIDvkEd
+         HfgxhHW1PUB9qk9ESUgyYfDNz3Q1dct/99KIZjPop/ekMsOjTSIBObm83u7Evxafy9T0
+         nUhOCJemMK63S0QGQoCecFPXJ+L5QQOcV65+II507qQH8KJxKF1/6hKms8kjWnKW64dS
+         8icw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797962613; x=1798567413;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797962612; x=1798567412;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5DipnGWcBckZDStBuUBtyi35GND7Hll3PXZCQmpYDME=;
-        b=PSFXM0Nw7/9qKI0SLwYj+Gn1fmolXOeeqWEV9l9OTzW4LLJdWMZl08ZJvPQKznMa+s
-         aGvqpBSzykKpvllfsAcnzqGPIFT6xeW6LRGMddMA2d3/6sQVKIqayF7XTO2Yq+r3cI13
-         YNJmPcWNRhOeQPDcAJuk0LCcCZobz05nWIC/NP3H47+l9btaHT0lJA5ZI1xasiwymI4T
-         pR7inL/GvwI+wLydFzQGwjhE5CVTzBf0Bb5/xkMYKk3aqMPVy2fafQiuC4K38qsCCA5q
-         NYiU1g6p4qoCAJ3hj9K6cfOzl/j8p4XIJ3upG0NYoWkm9rFLpVnMIZj7Vj773lh7BFHD
-         JZJw==
-X-Forwarded-Encrypted: i=1; AL+hErHjVc3x5maTGEFp5T4QPVd+BLIzA0h3HFKkgk8Sz5DrlHFAm5twrE3L6oyFdazAT7lBMiWtE08NnUoONIM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHVH4ruel4DcVrO95DOZC3dCu63zJsEP3iT2hybTtaKsqGb5TZX
-	76wnLXTR3WNrhwGbs7Ee95cbBrCOoWfIMIoNQA9+pVWI+9m5riVCu/QR
-X-Gm-Gg: AZFdTZfNl3oIwwXboYjx7PEDYxXf7nlR/k+V1M/9epMcRX/EtSsdAzqTdeaALeyTRKP
-	XFUrwZAwyZczgBi4cVPozvTaCAWF14K4kGPegoxXxfMK/hj5QyR+vnrPHGpOdXflwXKpWwJh3dy
-	akrdzVWTOEKPXIlsPghAqSb6X/KLvyG29lqXn/vQuyZ35rGX8vSHlbioRmXWvP3jIuPO1KDYAEf
-	pBXbDsOAgdaN69BLs8EO2xIbVrz2HHE2Lp0GNYyMu4c6OpnQX7l6zKsatMOKtRKU2ox61qBQtGz
-	Bjpb6TaFKlL1whj8frOc2/FKxy/o0NH4FRTTE3BRYvjXfSmCxK/Mc9ciMgif1DDhigUQ8WlqRb/
-	9nvYldKFsdIIJCQBDRPqzBgW9Z9WGMXPg203H7rRdbutSFn0cUbGVrIvVdthnD+lmjrcHjM5elN
-	xKjf4nz5VCRWXVmrnXcdtLrk8/bNfRBYUDU6bVDKtUXj9rVYQ+GrJmo0o30p4MJFOHIcBdCkYZD
-	ibzBBH84YSai4VDHDu30gJfyMhMCHZ1hRdCQDtrvgmqPSkwTJUlCMlle4elqqzS3bKJNuHHfqXI
-	WxSqTi85m7lACoAGDKAht4bsMcrsi4cQbEnPs1xw60ZpxHaKqHxEsI/KcYJEqI6aFbp1j3NEBtJ
-	6tH/PpoiKfPn7caMiAn7XNLfxnaL+
-X-Received: by 2002:a05:693c:2281:b0:389:cc57:b225 with SMTP id 5a478bee46e88-38b18231599mr3411995eec.10.1797962612825;
-        Tue, 22 Dec 2026 10:03:32 -0800 (PST)
-Received: from BeagleBone.. ([2405:201:26:d876:6e30:2aff:fe07:e443])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3927a5sm34252819eec.22.2026.12.22.10.03.28
+        bh=q6Oeq1RbhbcQs7kvxXvx4a30ZnfOJ4jtvLlQ7cFRhrI=;
+        b=L5VFi1WLrAfh/VsWZxZDTQ74+rjG0Br9ZfOoEqk1ni6a70jmVWe+MfZd+uie34PF4a
+         dPDa11YnmUExg4LxE+xxwJi/y+BLt2+hU+8M4/+iKQyfuyIyUYQ2+coEAulBiM801h2o
+         +TEM5EfPraKFBwfN3JlkBXd9T73OLlVyNRGom5XiPR+laP2RYBDGHupPaXJH2sae+s+T
+         1sbHJOFGyQfKl2XEldUwy3O1Ly/kkeKU0gUvXVgZaXRxUE+/KP0DL+/TlKzfg8jWmWm9
+         q2zdmniTusxK2v1/wbw0CZDVqRG/5XOi1lvASXFGg45NDd2x8PAZCsjkzQMhFHuN4+0X
+         5gVw==
+X-Forwarded-Encrypted: i=1; AL+hErHVAWNkc9ogesdLt06EoKzgtAsTee9etTxiniIzJF5LY4ZELAcoQaILMe3lx67TcVdDZe20kMXiCidvvXw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG6BZ8r7nQ3MvNDaUCshJxqG2m2Jxa0ArMyZ1HQj07UZ+EHV5bB
+	NDVMy/m1RoAFFbgTy//b0c69YWnNU3Hs22I/fVqn72bhXf/7g087yxBs
+X-Gm-Gg: AZFdTZfDTVeoi1R4E7iizRfHmVeup3860yc4nSdxuxTVV3VMh7rbC+g+W8yiBs/fc2O
+	1xeDi97cgEfeMDQPkdgTqIo5PQm0+kGw517etwxuUuXMLar1hVvSJdKN8ooNtngG14zKJdL+K4B
+	b/62ZQCiYTegUhTa+YNkj9Gwe6StWlmDATwG+Kc+Si3cVcSfjA8DIY7knkGDtE/k8cGrQkbl3Tj
+	QIKIDx1zFSBzh1yV+Fqw5w/Ghs6C4xVRjyTWStBWx0YdIpfAU58JvOqLsbcmI1CqSmYp0nKK2EH
+	FShevSE4UadBhNd++LaeqqA3QQdNYbA7H+VBbRrqNdCoN44H/XCIMpfLkei68d1xJEsyfb3dW0r
+	4G4/FZFH5mHpLzEJCUdTd6+tLMBbQYIgh9g5bA80eyt9+jrBHcL3/tPL/ktYXR0NmrOmBROix7w
+	Gz/EhIlQaK6bAp3w+zS/wHiw3Qx9HmLwCoAQ1Cs6WRIjrQu0vEenWsv8ynmV2EQ3cDayBi68Ijp
+	HtDEPe/YIGWGSiHI8uGl4H6cRp/zjWjdwVIQRK+EX526lTC1wWwfoYUwJseVzPTQXdp8DQ7vd2X
+	FBObVkbvVBW1tBTn1u/qxMdywByuqOem/y9vNY0cwH2iuh2NGyJIgAiU6JnU4jSdqPeQxhpVadg
+	=
+X-Received: by 2002:a05:600c:3e19:b0:4bd:b783:56d8 with SMTP id 5b1f17b1804b1-4bdcf8b913bmr52824365e9.26.1797962611690;
+        Tue, 22 Dec 2026 10:03:31 -0800 (PST)
+Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm284517805e9.15.2026.12.22.10.03.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 10:03:32 -0800 (PST)
-From: "Dhruva Gole" <goledhruva@gmail.com>
-To: peterz@infradead.org,
-	mingo@redhat.com,
-	acme@kernel.org,
-	namhyung@kernel.org,
-	mark.rutland@arm.com,
-	alexander.shishkin@linux.intel.com,
-	jolsa@kernel.org,
-	irogers@google.com,
-	adrian.hunter@intel.com,
-	james.clark@linaro.org
-Cc: thepacketgeek@gmail.com,
-	goledhruva@gmail.com,
-	linux-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org
-Subject: [PATCH v4 2/6] perf dso: Read a missing build-id before looking for debug info
-Date: Tue, 22 Dec 2026 18:03:25 +0000
-Message-ID: <34029c19-7ea7-4aee-ba35-5f66b2f801c2@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <0c816fbe-c29a-4874-a097-a1bb242e4836@gmail.com>
-References: <0c816fbe-c29a-4874-a097-a1bb242e4836@gmail.com>
+        Tue, 22 Dec 2026 10:03:31 -0800 (PST)
+From: =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
+Date: Tue, 22 Dec 2026 19:03:10 +0100
+Subject: [PATCH v4 5/7] selftests/landlock: Use EXPECT for closing FDs and
+ stopping threads
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,140 +93,678 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-Mailer: Plainpost/1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261222-selftests-refactor-v4-5-b1eced66ad41@gmail.com>
+References: <20261222-selftests-refactor-v4-0-b1eced66ad41@gmail.com>
+In-Reply-To: <20261222-selftests-refactor-v4-0-b1eced66ad41@gmail.com>
+To: =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
+ =?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+ Shuah Khan <shuah@kernel.org>, Christian Brauner <brauner@kernel.org>
+Cc: linux-security-module@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
+X-Mailer: b4 0.15.2
 
-Loading symbols already reads a missing build-id from the binary
-under --symfs. When libdw searches for debug info without loading
-symbols, it loses that earlier read.
+Closing FDs and cancelling or joining threads whose results are not
+used is teardown, whether it happens at the end of a test or in the
+middle of it.  No later check depends on it, so a failure should be
+reported without aborting the test.  Use EXPECT for these calls, as
+most tests already do.  The same applies to removing the FIFO and
+reaping the child at the end of named_pipe_ioctl.
 
-If perf.data has no build-id for the DSO, the search skips perf's
-build-id cache and the system build-id debug directory. The result
-is cached, so reading the build-id later cannot recover a skipped
-file. The search needs the build-id from the same filesystem root
-before it runs for the first time.
+The close(0) in ioctl_error() stays an ASSERT, as the following IOCTL
+relies on FD 0 being closed.
 
-The search already holds the lock for shared DSOs. It needs
-__dso__read_build_id() so it can read the build-id without taking
-the lock again.
+Cancelling and joining the threads in tsync_test.c also stays ASSERT:
+if a cancel fails, the following join can wait forever, and the
+no_new_privs values checked in multi_threaded.restrict are only written
+when the threads are cancelled.
 
-Signed-off-by: Dhruva Gole <goledhruva@gmail.com>
+Signed-off-by: Günther Noack <gnoack3000@gmail.com>
 ---
- tools/perf/builtin-inject.c | 25 ----------------------
- tools/perf/util/dso.c       | 42 +++++++++++++++++++++++++++++++++++++
- tools/perf/util/dso.h       |  2 ++
- 3 files changed, 44 insertions(+), 25 deletions(-)
+ tools/testing/selftests/landlock/base_test.c     |  40 ++++-----
+ tools/testing/selftests/landlock/fs_test.c       | 106 +++++++++++------------
+ tools/testing/selftests/landlock/ptrace_test.c   |  16 ++--
+ tools/testing/selftests/landlock/trace_fs_test.c |   8 +-
+ tools/testing/selftests/landlock/trace_test.c    |   6 +-
+ 5 files changed, 88 insertions(+), 88 deletions(-)
 
-diff --git a/tools/perf/builtin-inject.c b/tools/perf/builtin-inject.c
-index ce7562fc788c..1033a985a138 100644
---- a/tools/perf/builtin-inject.c
-+++ b/tools/perf/builtin-inject.c
-@@ -892,31 +892,6 @@ static int perf_event__repipe_tracing_data(const struct perf_tool *tool,
- }
- #endif
- 
--static int dso__read_build_id(struct dso *dso)
--{
--	struct nscookie nsc;
--	struct build_id bid = { .size = 0, };
--
--	if (dso__has_build_id(dso))
--		return 0;
--
--	mutex_lock(dso__lock(dso));
--	nsinfo__mountns_enter(dso__nsinfo(dso), &nsc);
--	if (filename__read_build_id(dso__long_name(dso), &bid) > 0)
--		dso__set_build_id(dso, &bid);
--	else if (dso__nsinfo(dso)) {
--		char *new_name = dso__filename_with_chroot(dso, dso__long_name(dso));
--
--		if (new_name && filename__read_build_id(new_name, &bid) > 0)
--			dso__set_build_id(dso, &bid);
--		free(new_name);
--	}
--	nsinfo__mountns_exit(&nsc);
--	mutex_unlock(dso__lock(dso));
--
--	return dso__has_build_id(dso) ? 0 : -1;
--}
--
- static struct strlist *perf_inject__parse_known_build_ids(
- 	const char *known_build_ids_string)
- {
-diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index 6ee3d88f5894..98415b1d3336 100644
---- a/tools/perf/util/dso.c
-+++ b/tools/perf/util/dso.c
-@@ -2218,6 +2218,45 @@ void dso__set_symsrc_filename(struct dso *dso, char *val)
- 	dso__set_a2l_fails(dso, 0);
+diff --git a/tools/testing/selftests/landlock/base_test.c b/tools/testing/selftests/landlock/base_test.c
+index 148de98a4a54..24c92021b34b 100644
+--- a/tools/testing/selftests/landlock/base_test.c
++++ b/tools/testing/selftests/landlock/base_test.c
+@@ -203,7 +203,7 @@ TEST(create_ruleset_checks_ordering)
+ 	ruleset_fd =
+ 		landlock_create_ruleset(&ruleset_attr, sizeof(ruleset_attr), 0);
+ 	ASSERT_LE(0, ruleset_fd);
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
  }
  
-+/* Caller must hold dso__lock(dso) if the DSO is shared. */
-+int __dso__read_build_id(struct dso *dso)
-+{
-+	struct nscookie nsc;
-+	struct build_id bid = { .size = 0, };
-+	char name[PATH_MAX];
-+
-+	if (dso__has_build_id(dso))
-+		return 0;
-+
-+	__symbol__join_symfs(name, sizeof(name), dso__long_name(dso));
-+	nsinfo__mountns_enter(dso__nsinfo(dso), &nsc);
-+	if (filename__read_build_id(name, &bid) > 0) {
-+		dso__set_build_id(dso, &bid);
-+	} else if (dso__nsinfo(dso)) {
-+		char *new_name = dso__filename_with_chroot(dso, name);
-+
-+		if (new_name && filename__read_build_id(new_name, &bid) > 0)
-+			dso__set_build_id(dso, &bid);
-+		free(new_name);
-+	}
-+	nsinfo__mountns_exit(&nsc);
-+
-+	return dso__has_build_id(dso) ? 0 : -1;
-+}
-+
-+int dso__read_build_id(struct dso *dso)
-+{
-+	int ret;
-+
-+	if (dso__has_build_id(dso))
-+		return 0;
-+
-+	mutex_lock(dso__lock(dso));
-+	ret = __dso__read_build_id(dso);
-+	mutex_unlock(dso__lock(dso));
-+	return ret;
-+}
-+
- void dso__find_dbginfo_type(struct dso *dso)
- {
- 	static const enum dso_binary_type dbginfo_types[] = {
-@@ -2243,6 +2282,9 @@ void dso__find_dbginfo_type(struct dso *dso)
+ /* Tests ordering of syscall argument checks. */
+@@ -249,8 +249,8 @@ TEST(add_rule_checks_ordering)
+ 	ASSERT_LE(0, path_beneath_attr.parent_fd);
+ 	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_PATH_BENEATH,
+ 				       &path_beneath_attr, 0));
+-	ASSERT_EQ(0, close(path_beneath_attr.parent_fd));
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(path_beneath_attr.parent_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
+ }
+ 
+ /* Tests ordering of syscall argument and permission checks. */
+@@ -272,7 +272,7 @@ TEST(restrict_self_checks_ordering)
+ 	ASSERT_LE(0, path_beneath_attr.parent_fd);
+ 	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_PATH_BENEATH,
+ 				       &path_beneath_attr, 0));
+-	ASSERT_EQ(0, close(path_beneath_attr.parent_fd));
++	EXPECT_EQ(0, close(path_beneath_attr.parent_fd));
+ 
+ 	/* Checks unprivileged enforcement without no_new_privs. */
+ 	drop_caps(_metadata);
+@@ -307,7 +307,7 @@ TEST(restrict_self_checks_ordering)
+ 
+ 	/* Checks valid call. */
+ 	ASSERT_EQ(0, landlock_restrict_self(ruleset_fd, 0));
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
+ }
+ 
+ TEST(restrict_self_max_layers)
+@@ -328,7 +328,7 @@ TEST(restrict_self_max_layers)
+ 	ASSERT_LE(0, path_beneath_attr.parent_fd);
+ 	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_PATH_BENEATH,
+ 				       &path_beneath_attr, 0));
+-	ASSERT_EQ(0, close(path_beneath_attr.parent_fd));
++	EXPECT_EQ(0, close(path_beneath_attr.parent_fd));
+ 
+ 	/* Enforces the maximum number of allowed layers. */
+ 	for (int i = 0; i < LANDLOCK_MAX_NUM_LAYERS; i++)
+@@ -342,7 +342,7 @@ TEST(restrict_self_max_layers)
+ 
+ 	/* Checks that the failed call did not set no_new_privs. */
+ 	ASSERT_EQ(0, prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0));
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
+ }
+ 
+ TEST(restrict_self_fd)
+@@ -496,7 +496,7 @@ TEST(ruleset_fd_io)
+ 	ASSERT_EQ(-1, read(ruleset_fd, &buf, 1));
+ 	ASSERT_EQ(EINVAL, errno);
+ 
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
+ }
+ 
+ /* Tests enforcement of a ruleset FD transferred through a UNIX socket. */
+@@ -525,14 +525,14 @@ TEST(ruleset_fd_transfer)
+ 	ASSERT_EQ(0,
+ 		  landlock_add_rule(ruleset_fd_tx, LANDLOCK_RULE_PATH_BENEATH,
+ 				    &path_beneath_attr, 0));
+-	ASSERT_EQ(0, close(path_beneath_attr.parent_fd));
++	EXPECT_EQ(0, close(path_beneath_attr.parent_fd));
+ 
+ 	/* Sends the ruleset FD over a socketpair and then close it. */
+ 	ASSERT_EQ(0, socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0,
+ 				socket_fds));
+ 	ASSERT_EQ(0, send_fd(socket_fds[0], ruleset_fd_tx));
+-	ASSERT_EQ(0, close(socket_fds[0]));
+-	ASSERT_EQ(0, close(ruleset_fd_tx));
++	EXPECT_EQ(0, close(socket_fds[0]));
++	EXPECT_EQ(0, close(ruleset_fd_tx));
+ 
+ 	child = fork();
+ 	ASSERT_LE(0, child);
+@@ -540,32 +540,32 @@ TEST(ruleset_fd_transfer)
+ 		const int ruleset_fd_rx = recv_fd(socket_fds[1]);
+ 
+ 		ASSERT_LE(0, ruleset_fd_rx);
+-		ASSERT_EQ(0, close(socket_fds[1]));
++		EXPECT_EQ(0, close(socket_fds[1]));
+ 
+ 		/* Enforces the received ruleset on the child. */
+ 		ASSERT_EQ(0, prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0));
+ 		ASSERT_EQ(0, landlock_restrict_self(ruleset_fd_rx, 0));
+-		ASSERT_EQ(0, close(ruleset_fd_rx));
++		EXPECT_EQ(0, close(ruleset_fd_rx));
+ 
+ 		/* Checks that the ruleset enforcement. */
+ 		ASSERT_EQ(-1, open("/", O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+ 		ASSERT_EQ(EACCES, errno);
+ 		dir_fd = open("/tmp", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+ 		ASSERT_LE(0, dir_fd);
+-		ASSERT_EQ(0, close(dir_fd));
++		EXPECT_EQ(0, close(dir_fd));
+ 		_exit(_metadata->exit_code);
  		return;
- 	dso__set_debuginfo_searched(dso);
+ 	}
  
-+	/* Without a build-id, the one-time search skips build-id paths. */
-+	__dso__read_build_id(dso);
-+
- 	/* Maybe debug info is in the same file with the symbol table */
- 	path = dso__get_filename(dso, "", &decomp, dso__symtab_type(dso));
- 	if (path) {
-diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-index d5f7382d4e13..2a47b6002e3d 100644
---- a/tools/perf/util/dso.h
-+++ b/tools/perf/util/dso.h
-@@ -1031,6 +1031,8 @@ static inline void dso__set_dbginfo_type(struct dso *dso, enum dso_binary_type b
- 	RC_CHK_ACCESS(dso)->dbginfo_type = bt;
+-	ASSERT_EQ(0, close(socket_fds[1]));
++	EXPECT_EQ(0, close(socket_fds[1]));
+ 
+ 	/* Checks that the parent is unrestricted. */
+ 	dir_fd = open("/", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+ 	ASSERT_LE(0, dir_fd);
+-	ASSERT_EQ(0, close(dir_fd));
++	EXPECT_EQ(0, close(dir_fd));
+ 	dir_fd = open("/tmp", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+ 	ASSERT_LE(0, dir_fd);
+-	ASSERT_EQ(0, close(dir_fd));
++	EXPECT_EQ(0, close(dir_fd));
+ 
+ 	ASSERT_EQ(child, waitpid(child, &status, 0));
+ 	ASSERT_EQ(1, WIFEXITED(status));
+@@ -670,9 +670,9 @@ TEST(useless_quiet_rule_fs)
+ 	ASSERT_EQ(EINVAL, errno);
+ 
+ 	/* Check that the rule had not been added. */
+-	ASSERT_EQ(0, close(root_fd));
++	EXPECT_EQ(0, close(root_fd));
+ 	enforce_ruleset(_metadata, ruleset_fd);
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
+ 
+ 	ASSERT_EQ(-1, open("/", O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+ 	ASSERT_EQ(EACCES, errno);
+@@ -700,7 +700,7 @@ TEST(useless_quiet_rule_net)
+ 				    &net_port_attr, LANDLOCK_ADD_RULE_QUIET));
+ 	ASSERT_EQ(EINVAL, errno);
+ 
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
  }
  
-+int __dso__read_build_id(struct dso *dso);
-+int dso__read_build_id(struct dso *dso);
- void dso__find_dbginfo_type(struct dso *dso);
+ TEST(invalid_quiet_bits_1)
+diff --git a/tools/testing/selftests/landlock/fs_test.c b/tools/testing/selftests/landlock/fs_test.c
+index 3c3ca8162976..092b3314ce31 100644
+--- a/tools/testing/selftests/landlock/fs_test.c
++++ b/tools/testing/selftests/landlock/fs_test.c
+@@ -492,7 +492,7 @@ TEST_F_FORK(layout1, inval)
+ 					&path_beneath, 0));
+ 	/* Returns EBADF because ruleset_fd is not a landlock-ruleset FD. */
+ 	ASSERT_EQ(EBADF, errno);
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
  
- static inline bool dso__debuginfo_searched(const struct dso *dso)
+ 	ruleset_fd = open(dir_s1d1, O_DIRECTORY | O_CLOEXEC);
+ 	ASSERT_LE(0, ruleset_fd);
+@@ -500,7 +500,7 @@ TEST_F_FORK(layout1, inval)
+ 					&path_beneath, 0));
+ 	/* Returns EBADFD because ruleset_fd is not a valid ruleset. */
+ 	ASSERT_EQ(EBADFD, errno);
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
+ 
+ 	/* Gets a real ruleset. */
+ 	ruleset_fd =
+@@ -508,14 +508,14 @@ TEST_F_FORK(layout1, inval)
+ 	ASSERT_LE(0, ruleset_fd);
+ 	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_PATH_BENEATH,
+ 				       &path_beneath, 0));
+-	ASSERT_EQ(0, close(path_beneath.parent_fd));
++	EXPECT_EQ(0, close(path_beneath.parent_fd));
+ 
+ 	/* Tests without O_PATH. */
+ 	path_beneath.parent_fd = open(dir_s1d2, O_DIRECTORY | O_CLOEXEC);
+ 	ASSERT_LE(0, path_beneath.parent_fd);
+ 	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_PATH_BENEATH,
+ 				       &path_beneath, 0));
+-	ASSERT_EQ(0, close(path_beneath.parent_fd));
++	EXPECT_EQ(0, close(path_beneath.parent_fd));
+ 
+ 	/* Tests with a ruleset FD. */
+ 	path_beneath.parent_fd = ruleset_fd;
+@@ -556,13 +556,13 @@ TEST_F_FORK(layout1, inval)
+ 	ASSERT_EQ(ENOMSG, errno);
+ 	path_beneath.allowed_access &= ~(1ULL << 60);
+ 
+-	ASSERT_EQ(0, close(path_beneath.parent_fd));
++	EXPECT_EQ(0, close(path_beneath.parent_fd));
+ 
+ 	/* Enforces the ruleset. */
+ 	ASSERT_EQ(0, prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0));
+ 	ASSERT_EQ(0, landlock_restrict_self(ruleset_fd, 0));
+ 
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
+ }
+ 
+ /* clang-format off */
+@@ -632,9 +632,9 @@ TEST_F_FORK(layout1, file_and_dir_access_rights)
+ 			ASSERT_EQ(EINVAL, errno);
+ 		}
+ 	}
+-	ASSERT_EQ(0, close(path_beneath_file.parent_fd));
+-	ASSERT_EQ(0, close(path_beneath_dir.parent_fd));
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(path_beneath_file.parent_fd));
++	EXPECT_EQ(0, close(path_beneath_dir.parent_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
+ }
+ 
+ TEST_F_FORK(layout0, ruleset_with_unknown_access)
+@@ -676,8 +676,8 @@ TEST_F_FORK(layout0, rule_with_unknown_access)
+ 						&path_beneath, 0));
+ 		EXPECT_EQ(EINVAL, errno);
+ 	}
+-	ASSERT_EQ(0, close(path_beneath.parent_fd));
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(path_beneath.parent_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
+ }
+ 
+ TEST_F_FORK(layout1, rule_with_unhandled_access)
+@@ -734,7 +734,7 @@ static void add_path_beneath(struct __test_metadata *const _metadata,
+ 		TH_LOG("Failed to update the ruleset with \"%s\": %s", path,
+ 		       strerror(errno));
+ 	}
+-	ASSERT_EQ(0, close(path_beneath.parent_fd));
++	EXPECT_EQ(0, close(path_beneath.parent_fd));
+ }
+ 
+ struct rule {
+@@ -836,7 +836,7 @@ TEST_F_FORK(layout0, proc_nsfs)
+ 	ASSERT_EQ(-1, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_PATH_BENEATH,
+ 					&path_beneath, 0));
+ 	ASSERT_EQ(EBADFD, errno);
+-	ASSERT_EQ(0, close(path_beneath.parent_fd));
++	EXPECT_EQ(0, close(path_beneath.parent_fd));
+ }
+ 
+ TEST_F_FORK(layout0, unpriv)
+@@ -859,7 +859,7 @@ TEST_F_FORK(layout0, unpriv)
+ 
+ 	/* enforce_ruleset() calls prctl(no_new_privs). */
+ 	enforce_ruleset(_metadata, ruleset_fd);
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
+ }
+ 
+ TEST_F_FORK(layout1, effective_access)
+@@ -907,14 +907,14 @@ TEST_F_FORK(layout1, effective_access)
+ 	ASSERT_LE(0, lseek(reg_fd, 0, SEEK_SET));
+ 	ASSERT_EQ(1, read(reg_fd, &buf, 1));
+ 	ASSERT_EQ('.', buf);
+-	ASSERT_EQ(0, close(reg_fd));
++	EXPECT_EQ(0, close(reg_fd));
+ 
+ 	/* Just in case, double-checks effective actions. */
+ 	reg_fd = open(file1_s2d2, O_RDONLY | O_CLOEXEC);
+ 	ASSERT_LE(0, reg_fd);
+ 	ASSERT_EQ(-1, write(reg_fd, &buf, 1));
+ 	ASSERT_EQ(EBADF, errno);
+-	ASSERT_EQ(0, close(reg_fd));
++	EXPECT_EQ(0, close(reg_fd));
+ }
+ 
+ TEST_F_FORK(layout1, unhandled_access)
+@@ -1363,7 +1363,7 @@ TEST_F_FORK(layout1, inherit_subset)
+ 	add_path_beneath(_metadata, ruleset_fd, LANDLOCK_ACCESS_FS_WRITE_FILE,
+ 			 dir_s1d3, 0);
+ 	enforce_ruleset(_metadata, ruleset_fd);
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
+ 
+ 	/*
+ 	 * Same tests and results as above, except for open(dir_s1d3) which is
+@@ -1474,7 +1474,7 @@ TEST_F_FORK(layout1, empty_or_same_ruleset)
+ 
+ 	/* Enforces a second time with the same ruleset. */
+ 	enforce_ruleset(_metadata, ruleset_fd);
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
+ }
+ 
+ TEST_F_FORK(layout1, rule_on_mountpoint)
+@@ -1763,7 +1763,7 @@ TEST_F_FORK(layout1, covered_rule)
+ 	ASSERT_EQ(0, test_open(dir_s3d2, O_RDONLY));
+ 
+ 	enforce_ruleset(_metadata, ruleset_fd);
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
+ 
+ 	/* Checks that access to the new mount point is denied. */
+ 	ASSERT_EQ(EACCES, test_open(dir_s3d2, O_RDONLY));
+@@ -1886,8 +1886,8 @@ static void test_relative_path(struct __test_metadata *const _metadata,
+ 	}
+ 
+ 	if (rel == REL_OPEN)
+-		ASSERT_EQ(0, close(dirfd));
+-	ASSERT_EQ(0, close(ruleset_fd));
++		EXPECT_EQ(0, close(dirfd));
++	EXPECT_EQ(0, close(ruleset_fd));
+ }
+ 
+ TEST_F_FORK(layout1, relative_open)
+@@ -1929,8 +1929,8 @@ static void copy_file(struct __test_metadata *const _metadata,
+ 	ASSERT_EQ(0, fstat(src_fd, &statbuf));
+ 	ASSERT_EQ(statbuf.st_size,
+ 		  sendfile(dst_fd, src_fd, 0, statbuf.st_size));
+-	ASSERT_EQ(0, close(src_fd));
+-	ASSERT_EQ(0, close(dst_fd));
++	EXPECT_EQ(0, close(src_fd));
++	EXPECT_EQ(0, close(dst_fd));
+ }
+ 
+ static void test_execute(struct __test_metadata *const _metadata, const int err,
+@@ -3630,7 +3630,7 @@ TEST_F_FORK(layout1, proc_unlinked_file)
+ 
+ 	proc_fd = open_proc_fd(_metadata, reg_fd, O_RDONLY | O_CLOEXEC);
+ 	ASSERT_LE(0, proc_fd);
+-	ASSERT_EQ(0, close(proc_fd));
++	EXPECT_EQ(0, close(proc_fd));
+ 
+ 	proc_fd = open_proc_fd(_metadata, reg_fd, O_RDWR | O_CLOEXEC);
+ 	ASSERT_EQ(-1, proc_fd)
+@@ -3640,7 +3640,7 @@ TEST_F_FORK(layout1, proc_unlinked_file)
+ 	}
+ 	ASSERT_EQ(EACCES, errno);
+ 
+-	ASSERT_EQ(0, close(reg_fd));
++	EXPECT_EQ(0, close(reg_fd));
+ }
+ 
+ TEST_F_FORK(layout1, proc_pipe)
+@@ -3681,7 +3681,7 @@ TEST_F_FORK(layout1, proc_pipe)
+ 		TH_LOG("Failed to write through /proc/self/fd/%d: %s",
+ 		       pipe_fds[1], strerror(errno));
+ 	}
+-	ASSERT_EQ(0, close(proc_fd));
++	EXPECT_EQ(0, close(proc_fd));
+ 
+ 	/* Checks read access to pipe through /proc/self/fd . */
+ 	proc_fd = open_proc_fd(_metadata, pipe_fds[0], O_RDONLY | O_CLOEXEC);
+@@ -3692,10 +3692,10 @@ TEST_F_FORK(layout1, proc_pipe)
+ 		TH_LOG("Failed to read through /proc/self/fd/%d: %s",
+ 		       pipe_fds[1], strerror(errno));
+ 	}
+-	ASSERT_EQ(0, close(proc_fd));
++	EXPECT_EQ(0, close(proc_fd));
+ 
+-	ASSERT_EQ(0, close(pipe_fds[0]));
+-	ASSERT_EQ(0, close(pipe_fds[1]));
++	EXPECT_EQ(0, close(pipe_fds[0]));
++	EXPECT_EQ(0, close(pipe_fds[1]));
+ }
+ 
+ /* Invokes truncate(2) and returns its errno or 0. */
+@@ -3956,10 +3956,10 @@ TEST_F_FORK(layout1, ftruncate)
+ 	EXPECT_EQ(0, test_ftruncate(fd_layer2));
+ 	EXPECT_EQ(EACCES, test_ftruncate(fd_layer3));
+ 
+-	ASSERT_EQ(0, close(fd_layer0));
+-	ASSERT_EQ(0, close(fd_layer1));
+-	ASSERT_EQ(0, close(fd_layer2));
+-	ASSERT_EQ(0, close(fd_layer3));
++	EXPECT_EQ(0, close(fd_layer0));
++	EXPECT_EQ(0, close(fd_layer1));
++	EXPECT_EQ(0, close(fd_layer2));
++	EXPECT_EQ(0, close(fd_layer3));
+ }
+ 
+ /* clang-format off */
+@@ -4050,7 +4050,7 @@ TEST_F_FORK(ftruncate, open_and_ftruncate)
+ 	if (fd >= 0) {
+ 		EXPECT_EQ(variant->expected_ftruncate_result,
+ 			  test_ftruncate(fd));
+-		ASSERT_EQ(0, close(fd));
++		EXPECT_EQ(0, close(fd));
+ 	}
+ }
+ 
+@@ -4087,10 +4087,10 @@ TEST_F_FORK(ftruncate, open_and_ftruncate_in_different_processes)
+ 
+ 		if (fd >= 0) {
+ 			ASSERT_EQ(0, send_fd(socket_fds[0], fd));
+-			ASSERT_EQ(0, close(fd));
++			EXPECT_EQ(0, close(fd));
+ 		}
+ 
+-		ASSERT_EQ(0, close(socket_fds[0]));
++		EXPECT_EQ(0, close(socket_fds[0]));
+ 
+ 		_exit(_metadata->exit_code);
+ 		return;
+@@ -4102,15 +4102,15 @@ TEST_F_FORK(ftruncate, open_and_ftruncate_in_different_processes)
+ 
+ 		EXPECT_EQ(variant->expected_ftruncate_result,
+ 			  test_ftruncate(fd));
+-		ASSERT_EQ(0, close(fd));
++		EXPECT_EQ(0, close(fd));
+ 	}
+ 
+ 	ASSERT_EQ(child, waitpid(child, &status, 0));
+ 	ASSERT_EQ(1, WIFEXITED(status));
+ 	ASSERT_EQ(EXIT_SUCCESS, WEXITSTATUS(status));
+ 
+-	ASSERT_EQ(0, close(socket_fds[0]));
+-	ASSERT_EQ(0, close(socket_fds[1]));
++	EXPECT_EQ(0, close(socket_fds[0]));
++	EXPECT_EQ(0, close(socket_fds[1]));
+ }
+ 
+ /* Invokes the FS_IOC_GETFLAGS IOCTL and returns its errno or 0. */
+@@ -4144,7 +4144,7 @@ TEST(memfd_ftruncate_and_ioctl)
+ 		EXPECT_EQ(0, test_ftruncate(fd));
+ 		EXPECT_EQ(0, test_fs_ioc_getflags_ioctl(fd));
+ 
+-		ASSERT_EQ(0, close(fd));
++		EXPECT_EQ(0, close(fd));
+ 
+ 		/* Enables Landlock. */
+ 		enforce_fs(_metadata, ACCESS_ALL, NULL);
+@@ -4175,7 +4175,7 @@ TEST_F_FORK(layout1, o_path_ftruncate_and_ioctl)
+ 	EXPECT_EQ(EBADF, test_ftruncate(fd));
+ 	EXPECT_EQ(EBADF, test_fs_ioc_getflags_ioctl(fd));
+ 
+-	ASSERT_EQ(0, close(fd));
++	EXPECT_EQ(0, close(fd));
+ 
+ 	/* Enables Landlock. */
+ 	enforce_fs(_metadata, ACCESS_ALL, NULL);
+@@ -4191,7 +4191,7 @@ TEST_F_FORK(layout1, o_path_ftruncate_and_ioctl)
+ 	EXPECT_EQ(EBADF, test_ftruncate(fd));
+ 	EXPECT_EQ(EBADF, test_fs_ioc_getflags_ioctl(fd));
+ 
+-	ASSERT_EQ(0, close(fd));
++	EXPECT_EQ(0, close(fd));
+ }
+ 
+ /* Arbitrary command with nonzero bits in both 16-bit halves. */
+@@ -4226,7 +4226,7 @@ static int ioctl_error(struct __test_metadata *const _metadata, int fd,
+ 
+ 	/* Restores the old FD 0 and closes the backup FD. */
+ 	ASSERT_EQ(0, dup2(stdinbak_fd, 0));
+-	ASSERT_EQ(0, close(stdinbak_fd));
++	EXPECT_EQ(0, close(stdinbak_fd));
+ 
+ 	if (res < 0)
+ 		return err;
+@@ -4302,7 +4302,7 @@ TEST_F_FORK(layout1, blanket_permitted_ioctls)
+ 	/* Default case is also blocked. */
+ 	EXPECT_EQ(EACCES, ioctl_error(_metadata, fd, unknown_ioctl_cmd));
+ 
+-	ASSERT_EQ(0, close(fd));
++	EXPECT_EQ(0, close(fd));
+ }
+ 
+ /*
+@@ -4336,10 +4336,10 @@ TEST_F_FORK(layout1, named_pipe_ioctl)
+ 	/* FIONREAD is implemented by pipefifo_fops. */
+ 	EXPECT_EQ(0, test_fionread_ioctl(fd));
+ 
+-	ASSERT_EQ(0, close(fd));
+-	ASSERT_EQ(0, unlink(path));
++	EXPECT_EQ(0, close(fd));
++	EXPECT_EQ(0, unlink(path));
+ 
+-	ASSERT_EQ(child_pid, waitpid(child_pid, NULL, 0));
++	EXPECT_EQ(child_pid, waitpid(child_pid, NULL, 0));
+ }
+ 
+ /*
+@@ -4492,7 +4492,7 @@ TEST_F_FORK(ioctl, handle_dir_access_file)
+ 	EXPECT_EQ(0, ioctl(fd, FIOASYNC, &flag));
+ 	EXPECT_EQ(0, ioctl(fd, FIGETBSZ, &flag));
+ 
+-	ASSERT_EQ(0, close(fd));
++	EXPECT_EQ(0, close(fd));
+ }
+ 
+ TEST_F_FORK(ioctl, handle_dir_access_dir)
+@@ -4534,7 +4534,7 @@ TEST_F_FORK(ioctl, handle_dir_access_dir)
+ 	EXPECT_EQ(0, ioctl(dir_fd, FIOASYNC, &flag));
+ 	EXPECT_EQ(0, ioctl(dir_fd, FIGETBSZ, &flag));
+ 
+-	ASSERT_EQ(0, close(dir_fd));
++	EXPECT_EQ(0, close(dir_fd));
+ }
+ 
+ TEST_F_FORK(ioctl, handle_file_access_file)
+@@ -4568,7 +4568,7 @@ TEST_F_FORK(ioctl, handle_file_access_file)
+ 	EXPECT_EQ(0, ioctl(fd, FIOASYNC, &flag));
+ 	EXPECT_EQ(0, ioctl(fd, FIGETBSZ, &flag));
+ 
+-	ASSERT_EQ(0, close(fd));
++	EXPECT_EQ(0, close(fd));
+ }
+ 
+ /*
+@@ -7486,7 +7486,7 @@ TEST_F_FORK(layout3_fs, release_inodes)
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ 
+ 	enforce_ruleset(_metadata, ruleset_fd);
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
+ 
+ 	/* Checks that access to the new mount point is denied. */
+ 	ASSERT_EQ(EACCES, test_open(TMP_DIR, O_RDONLY));
+@@ -8220,7 +8220,7 @@ static int apply_a_layer(struct __test_metadata *const _metadata,
+ 	{
+ 		TH_LOG("Failed to enforce ruleset: %s", strerror(errno));
+ 	}
+-	ASSERT_EQ(0, close(rs_fd));
++	EXPECT_EQ(0, close(rs_fd));
+ 
+ 	if (debug_quiet_tests) {
+ 		sprint_access_bits(handled_access_s, sizeof(handled_access_s),
+@@ -8355,7 +8355,7 @@ void audit_quiet_layout1_test_body(struct __test_metadata *const _metadata,
+ 			ASSERT_EQ(0, audit_count_records(self->audit_fd,
+ 							 &records));
+ 			ASSERT_EQ(0, records.access);
+-			ASSERT_EQ(0, close(fd));
++			EXPECT_EQ(0, close(fd));
+ 		}
+ 	}
+ }
+diff --git a/tools/testing/selftests/landlock/ptrace_test.c b/tools/testing/selftests/landlock/ptrace_test.c
+index 9ae2967b7357..a764cd46dca2 100644
+--- a/tools/testing/selftests/landlock/ptrace_test.c
++++ b/tools/testing/selftests/landlock/ptrace_test.c
+@@ -183,8 +183,8 @@ TEST_F(scoped_domains, trace)
+ 	if (child == 0) {
+ 		char buf_child;
+ 
+-		ASSERT_EQ(0, close(pipe_parent[1]));
+-		ASSERT_EQ(0, close(pipe_child[0]));
++		EXPECT_EQ(0, close(pipe_parent[1]));
++		EXPECT_EQ(0, close(pipe_child[0]));
+ 		if (variant->domain_child)
+ 			create_domain(_metadata);
+ 
+@@ -240,8 +240,8 @@ TEST_F(scoped_domains, trace)
+ 		return;
+ 	}
+ 
+-	ASSERT_EQ(0, close(pipe_child[1]));
+-	ASSERT_EQ(0, close(pipe_parent[0]));
++	EXPECT_EQ(0, close(pipe_child[1]));
++	EXPECT_EQ(0, close(pipe_parent[0]));
+ 	if (variant->domain_parent)
+ 		create_domain(_metadata);
+ 
+@@ -376,8 +376,8 @@ TEST_F(audit, trace)
+ 	if (child == 0) {
+ 		char buf_child;
+ 
+-		ASSERT_EQ(0, close(pipe_parent[1]));
+-		ASSERT_EQ(0, close(pipe_child[0]));
++		EXPECT_EQ(0, close(pipe_parent[1]));
++		EXPECT_EQ(0, close(pipe_child[0]));
+ 
+ 		/* Waits for the parent to be in a domain, if any. */
+ 		ASSERT_EQ(1, read(pipe_parent[0], &buf_child, 1));
+@@ -408,8 +408,8 @@ TEST_F(audit, trace)
+ 		return;
+ 	}
+ 
+-	ASSERT_EQ(0, close(pipe_child[1]));
+-	ASSERT_EQ(0, close(pipe_parent[0]));
++	EXPECT_EQ(0, close(pipe_child[1]));
++	EXPECT_EQ(0, close(pipe_parent[0]));
+ 	create_domain(_metadata);
+ 
+ 	/* Signals that the parent is in a domain. */
+diff --git a/tools/testing/selftests/landlock/trace_fs_test.c b/tools/testing/selftests/landlock/trace_fs_test.c
+index 64014ade3a0e..06161aa6d5d7 100644
+--- a/tools/testing/selftests/landlock/trace_fs_test.c
++++ b/tools/testing/selftests/landlock/trace_fs_test.c
+@@ -210,8 +210,8 @@ TEST_F(trace_fs, add_rule_path_beneath)
+ 
+ 	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_PATH_BENEATH,
+ 				       &path_beneath, 0));
+-	ASSERT_EQ(0, close(path_beneath.parent_fd));
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(path_beneath.parent_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
+ 
+ 	buf = tracefs_read_buf();
+ 	ASSERT_NE(NULL, buf);
+@@ -274,8 +274,8 @@ TEST_F(trace_fs, add_rule_path_beneath_escaped_path_overflow)
+ 
+ 	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_PATH_BENEATH,
+ 				       &path_beneath, 0));
+-	ASSERT_EQ(0, close(path_beneath.parent_fd));
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(path_beneath.parent_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
+ 
+ 	buf = tracefs_read_buf();
+ 	ASSERT_NE(NULL, buf);
+diff --git a/tools/testing/selftests/landlock/trace_test.c b/tools/testing/selftests/landlock/trace_test.c
+index 1795d41b779f..0effe5d6d973 100644
+--- a/tools/testing/selftests/landlock/trace_test.c
++++ b/tools/testing/selftests/landlock/trace_test.c
+@@ -163,7 +163,7 @@ TEST_F(trace, create_ruleset)
+ 	ruleset_fd =
+ 		landlock_create_ruleset(&ruleset_attr, sizeof(ruleset_attr), 0);
+ 	ASSERT_LE(0, ruleset_fd);
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
+ 
+ 	buf = tracefs_read_buf();
+ 	ASSERT_NE(NULL, buf);
+@@ -514,7 +514,7 @@ TEST_F(trace, add_rule_invalid_fd)
+ 	/* Invalid ruleset fd (-1). */
+ 	ASSERT_EQ(-1, landlock_add_rule(-1, LANDLOCK_RULE_PATH_BENEATH,
+ 					&path_beneath, 0));
+-	ASSERT_EQ(0, close(path_beneath.parent_fd));
++	EXPECT_EQ(0, close(path_beneath.parent_fd));
+ 
+ 	buf = tracefs_read_buf();
+ 	ASSERT_NE(NULL, buf);
+@@ -550,7 +550,7 @@ TEST_F(trace, create_domain_invalid)
+ 	/* Unknown flags. */
+ 	ASSERT_EQ(-1, landlock_restrict_self(ruleset_fd, -1));
+ 
+-	ASSERT_EQ(0, close(ruleset_fd));
++	EXPECT_EQ(0, close(ruleset_fd));
+ 
+ 	buf = tracefs_read_buf();
+ 	ASSERT_NE(NULL, buf);
+
 -- 
-2.53.1-Meta
+2.56.1
 
