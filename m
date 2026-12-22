@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797978698;
-	b=HCqBHfRM2OkiO356n4LfBdJDs5MGARnPo/UTqCgI2dcZ0Kx2LqI+Fu8o6etfqr5njosE
-	 ikM+y2JsapqoMkcbxCN2ej737wjLxYhBHIy1M96wHKoWaL0VbNpsys9gJchkj03upMI1A
-	 PmLd+5ndMKF2PgVDhCDcF0k6nIzuPHYDeQbEr7lQUya3GgTSKhraRq0sNtVl/13Uiyadh
-	 WTRGkAhFn/n6hrhxgCo5dTCoxEtgvnk7YVM3rugqJN2mdAn3zeoF1uougZS4zsKB6+K5t
-	 Bn6jor0QUWqBAd7FOzXTyoPYPVPsEUrbyeVEevYu9JJ3IBXN02drFmfwM0CqniqOO+g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797978698;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=S/MkVA9iPouIRdrk/8ZNqb2KEZy0ugSWMuCVpOYCIXI=;
-	b=VZjx24J4bnRu4l8WVDRKAGNJhBxf8PUnBsKNBCm7MW2tpI/qsVZEqTkr18JwqZOWsXyO
-	 UYEHiMksFFn1zFieNjqBGtPDyT3yploUrWCLRmNNony12I3uWBNTsBZBy4h21RID0OE98
-	 TvdpaoLyN5jtwQGM7rtiqOsn5VjUGupmyVWhmaEDnRVscIvjSbBuZtCpfiU4RZLSHPXzK
-	 r83+1xE+t3URhvZV284UrdozMCdmCMc+q9oesAdrBhaBB/E+Rq+es+pZ5PLjeSsQBU7BH
-	 rzIlaTwWmLcfHbCaqJjlWIOrVoe6dKxkMJkxGjz4MSE2t1o6vKo3i9qreYJq7IfQsNA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GATyQmNA;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797978751;
+	b=skzyu80PeXlIIVUKb3tuFDbODJ28xT5lsrtgr69vRWOgwZtyljRGNvHpQUtLoUebaT7N
+	 BNWLcq8FBSBWrequtRL4Y9qYk/t3iECsxgN47ZYIXVaQiL4pGSzt5He22M2qbmKHn3KhB
+	 s4ITSergMvzssp4AcyO3gO9xVeFseGa6bR+msCm1CZS1oKIiqjGHOuGOxtJ4aJgvY5L+f
+	 vX0hm1YekxUx0m2du7gOYvoKQOMrrKPQVrW8gLGUacThWWYMt4uj5fJ+zN+xwqeQHyYlx
+	 mDBFSVRnHrTNWGxRwwPsDgE6OItAeusUd78kIZtIW9qyGj9IPgoPCj4Px1miHhJhg6A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797978751;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FUSuYMqtOXnE4zlJiTnZR6Rfc6ccptzquC+2JOTbRQc=;
+	b=5eO8aI1UpytFOuvX4d2V90nOrIMZtg5iGzvQPMxsJynAPevpEMEy4sLKsXzWRtFDZHUb
+	 rEEtzt3NSX6Xu/uHAZlFvvqKcuR4kO6kosJgF4vbkueFFQ6ls60C66QtbtnJOHx0ok5eZ
+	 CrbfK034YYp8FOiUMc870eBEf+wksCDh+erNovgHB1hhGwpIONOd6lrhHxWO1rriAgJFZ
+	 TE1b0i9R3zZTuV35UdkmzijJ3RJqLyqydfcPALie6rUGOQcZ+W4JeTEXVHY4RVIuyz/tj
+	 cViH2UzxcaxJQDA81o2uHNdczFZwr1zxNrlhi2A/899RaoXLKnmuEZIdYVz1j9+w8UQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eaLiOqmn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A41606A31A;
-	Tue, 22 Dec 2026 22:31:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89316606A33A;
+	Tue, 22 Dec 2026 22:32:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GATyQmNA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5306E1F000D9;
-	Tue, 22 Dec 2026 22:31:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eaLiOqmn
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797978751;
+	b=ZhcsxpLFfvgE6gOhXcJ+5iydnkuivWQu9EuUpO6qVkKEOPMr5zGJMROCrshNbjb475nH
+	 LEO16dX/WDmmQF+NNibdyWGBs6lwoLpNTGzXESTB0wZ7byGrhunKQg7TahQj7xbu3x/D/
+	 RcMBnd8CO69B6fRsSE2rY/PERN4qhpYyd/5Ta9saF7JeW39cXYz30OduSSDB61e1esqjV
+	 R13JNXKz3DywAAmEv1bxPq68gwG7RnyA9byj7F2kQnpJjjirAtuS6akfwQtk5KiqKeP8A
+	 gATKE1+tjEKOrdukf/3V5r5Hx/XAZicYanLfL81arFbIyf0QApzAcDXi8yaskJJORqg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797978751;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FUSuYMqtOXnE4zlJiTnZR6Rfc6ccptzquC+2JOTbRQc=;
+	b=vowTIzf970SdEgA8RU6FwCOkUIkk33mMUjuvpD474fWXiMgW/8mtX6QrFn7EVIncuSgd
+	 MMxmH7Qf1krh/bn4bXBsZAxAIEDCaIbwLQvwCYp+NTdzVBgXkVy3UMRoQI7+LkhnB8EiX
+	 5NuC1qLpT8Yc1rMCYKXGgTomCl4Lu3uQvCX1AsFUwFZLVOPbWtin94zBiegXt8hTY7MXp
+	 eqOGKMgZEqiwd3+fu1cicOScCo43cR/7tn1xzJA7UfjonzQd/9beffTo15ahhUYmHrZK+
+	 GqdwoDPymaG4M1cPO+VCvE+t4/I9xXwZWC1tMAZzWKpEU1wmXcfAQxyp2KN6FXgQm6g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C41FA1F000E4;
+	Tue, 22 Dec 2026 22:32:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797978698;
-	bh=S/MkVA9iPouIRdrk/8ZNqb2KEZy0ugSWMuCVpOYCIXI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GATyQmNAD3CyA7dPvr+usFIQaj6HuqTg6yB7Oxm1mKJgfa0aRGtWunPIEKAH6ygX0
-	 BGf8jvrW/arHddE+kFYH/SX/nSHchdof9l295OFkSEV8QsCKU/qgYKvqkZI8ze1ECH
-	 r3aEBWr6brPmwPeOhA0YeM2gsbBKnKwG1UkTl0O6NGxOXPIvToYTeuJj8Bvh8Cfy5L
-	 NwszAoa0t6jeAVn25YHrIqxtompaXVXnTsV6AgiDad/dJTXf2u8gLQuB2rIWrLT1Dr
-	 3xHOJxx7hOMmmnJU1gxk0wGhY8TvyeKu2NoBit1opyCH1wVvm9Au4Y2QyNB2wh5B3H
-	 2rqUQQmNPtf9w==
-Date: Tue, 22 Dec 2026 15:31:33 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Jakub Kicinski <kuba@kernel.org>, pabeni@redhat.com, willemb@google.com,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, rosenp@gmail.com
-Subject: Re: [GIT PULL] Networking for v7.5
-Message-ID: <20261222223133.GB182344@ax162>
-References: <20261220222308.3384451-1-kuba@kernel.org>
- <20261221185453.GA3464525@ax162>
- <20261221114912.0eb5b8db@kernel.org>
- <CAHk-=wgn+wu3fWZze1HAwmhhdc59Or2GRxNM6zg1YOfuhZxA4w@mail.gmail.com>
- <CAHk-=wjSq7kaj_sCywbG-kSJYEnrgG+++aHsWOtNaMOOT_zvvA@mail.gmail.com>
+	s=k20260515; t=1797978751;
+	bh=FUSuYMqtOXnE4zlJiTnZR6Rfc6ccptzquC+2JOTbRQc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=eaLiOqmnhikvxlDLssETdMalj/1Cd1RrJk3dchH+ghNNG/KI6tNjq/AQlSeBkP7pG
+	 rgFgeSfFf7i4aMcnUGcK6pwGjsvjVRL0Ge/Qmt84a6GyU6nV6B41Rf8NAzUOg0zRLs
+	 EshkGLAV8Z/edJ53dO3y+BVTN1iedxk1XIwX9qXwilGcGpIFcbkoKvOKubss9rlE9t
+	 UGxvYl5yivF9x4uSf4cNrYQj5mDg6a2YInbfDlZYNR0Fi6TcK5kLrKUZHfq+mpsS3O
+	 qO9Vn4pg+Fv8dCoYwT8nKwmgK1rgC2PTVjkIyN8oqXAfgnVbclCJTFlCdKdqmYhs/o
+	 dXWwTrNhll2LA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4B62556BB4;
+	Tue, 22 Dec 2026 22:32:30 +0000 (UTC)
+From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
+Date: Tue, 22 Dec 2026 23:29:51 +0100
+Subject: [PATCH RFT 2/7] drm/meson: add clock enum and name table
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,19 +82,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAHk-=wjSq7kaj_sCywbG-kSJYEnrgG+++aHsWOtNaMOOT_zvvA@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-aml-drm-to-ccf-v1-2-da0a6effd5ab@aliel.fr>
+References: <20261222-aml-drm-to-ccf-v1-0-da0a6effd5ab@aliel.fr>
+In-Reply-To: <20261222-aml-drm-to-ccf-v1-0-da0a6effd5ab@aliel.fr>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: Lucas Tanure <tanure@linux.com>, dri-devel@lists.freedesktop.org, 
+ linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Ronald Claveau <linux-kernel-dev@aliel.fr>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4125;
+ i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
+ bh=/T+JSuTC3uRbVnqXpGfX4lhFvOiwfECYLDu7PVcx1N4=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bWr7KbDOffyE7qeVVptpfb58KyCi/ben43nZeLSvTC9
+ ganGu7oKGVhEONikBVTZOmfa3ni3eWjZ77uUU+BmcPKBDKEgYtTACaS2snwP8bBRn1RlUr06epH
+ JxeKOT8I9LGw3MT0Np89KSFh5v8zfYwM8w85MgWJnNRnqvW/za3873zbjzOspo8+ONekb9s7XZi
+ bHwA=
+X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
+ fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
+X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
+ auth_id=744
+X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Reply-To: linux-kernel-dev@aliel.fr
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 22, 2026 at 09:15:14AM -0800, Linus Torvalds wrote:
-> Ok, I did something different and - I think - simpler.
-> 
-> But it might be garbage. So please check out my merge and call me
-> names if it's broken.
+From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-Looks good to me from a build standpoint, my LLVM 23+ build are happy.
-Thanks!
+Add an enum describing the clocks of the video clock tree (HDMI PLL,
+vid_pll, VCLK/VCLK2 dividers, ENCI/ENCP/VDAC/HDMI-TX muxes and gates)
+together with a table of their names as used in the "clock-names"
+property of the VPU node.
+
+Store them in a clk_bulk_data array in struct meson_drm and fetch them
+at bind time with devm_clk_bulk_get(). The enum value is used as index
+into the array, so users can select a given clock without looking it up
+by name.
+
+No functional change yet: the clocks are only acquired here, they are
+consumed by the conversion to the common clock framework in a following
+patch.
+
+Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+---
+ drivers/gpu/drm/meson/meson_drv.c | 36 ++++++++++++++++++++++++++++++++++++
+ drivers/gpu/drm/meson/meson_drv.h | 23 +++++++++++++++++++++++
+ 2 files changed, 59 insertions(+)
+
+diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
+index 49ff9f1f16d3..392f4f4ca08f 100644
+--- a/drivers/gpu/drm/meson/meson_drv.c
++++ b/drivers/gpu/drm/meson/meson_drv.c
+@@ -58,6 +58,25 @@
+  * - Powering Up HDMI controller and PHY
+  */
+ 
++static const char * const meson_drm_clk_names[MESON_CLK_COUNT] = {
++	[MESON_CLK_VCLK_DIV]		= "vclk_div",
++	[MESON_CLK_VCLK_DIV1]		= "vclk_div1",
++	[MESON_CLK_VCLK2_DIV]		= "vclk2_div",
++	[MESON_CLK_VCLK2_DIV1]		= "vclk2_div1",
++	[MESON_CLK_CTS_ENCI_SEL]	= "cts_enci_sel",
++	[MESON_CLK_CTS_ENCI]		= "cts_enci",
++	[MESON_CLK_CTS_ENCP]		= "cts_encp",
++	[MESON_CLK_CTS_VDAC]		= "cts_vdac",
++	[MESON_CLK_HDMI_TX]		= "hdmi_tx",
++	[MESON_CLK_HDMI_PLL_DCO]	= "hdmi_pll_dco",
++	[MESON_CLK_HDMI_PLL_OD]		= "hdmi_pll_od",
++	[MESON_CLK_HDMI_PLL_OD2]	= "hdmi_pll_od2",
++	[MESON_CLK_HDMI_PLL]		= "hdmi_pll",
++	[MESON_CLK_VID_PLL]		= "vid_pll",
++	[MESON_CLK_VID_PLL_DIV]		= "vid_pll_div",
++	[MESON_CLK_VPU_INTR]		= "vsync",
++};
++
+ static const struct drm_mode_config_funcs meson_mode_config_funcs = {
+ 	.atomic_check        = drm_atomic_helper_check,
+ 	.atomic_commit       = drm_atomic_helper_commit,
+@@ -178,6 +197,19 @@ static const struct meson_drm_soc_attr meson_drm_soc_attrs[] = {
+ 	},
+ };
+ 
++static int meson_drm_get_clks(struct device *dev, struct meson_drm *priv)
++{
++	int i;
++
++	for (i = 0; i < MESON_CLK_COUNT; i++)
++		priv->clks[i].id = meson_drm_clk_names[i];
++
++	if (of_property_present(dev->of_node, "clock-names"))
++		return devm_clk_bulk_get(dev, MESON_CLK_COUNT, priv->clks);
++
++	return 0;
++}
++
+ static int meson_drv_bind_master(struct device *dev, bool has_components)
+ {
+ 	struct platform_device *pdev = to_platform_device(dev);
+@@ -241,6 +273,10 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
+ 		goto free_drm;
+ 	}
+ 
++	ret = meson_drm_get_clks(dev, priv);
++	if (ret)
++		goto free_drm;
++
+ 	priv->canvas = meson_canvas_get(dev);
+ 	if (IS_ERR(priv->canvas)) {
+ 		ret = PTR_ERR(priv->canvas);
+diff --git a/drivers/gpu/drm/meson/meson_drv.h b/drivers/gpu/drm/meson/meson_drv.h
+index be4b0e4df6e1..5b34c159cace 100644
+--- a/drivers/gpu/drm/meson/meson_drv.h
++++ b/drivers/gpu/drm/meson/meson_drv.h
+@@ -7,6 +7,7 @@
+ #ifndef __MESON_DRV_H
+ #define __MESON_DRV_H
+ 
++#include <linux/clk.h>
+ #include <linux/device.h>
+ #include <linux/of.h>
+ #include <linux/regmap.h>
+@@ -31,6 +32,26 @@ enum {
+ 	MESON_ENC_LAST,
+ };
+ 
++enum meson_drm_clk {
++	MESON_CLK_VCLK_DIV,
++	MESON_CLK_VCLK_DIV1,
++	MESON_CLK_VCLK2_DIV,
++	MESON_CLK_VCLK2_DIV1,
++	MESON_CLK_CTS_ENCI_SEL,
++	MESON_CLK_CTS_ENCI,
++	MESON_CLK_CTS_ENCP,
++	MESON_CLK_CTS_VDAC,
++	MESON_CLK_HDMI_TX,
++	MESON_CLK_HDMI_PLL_DCO,
++	MESON_CLK_HDMI_PLL_OD,
++	MESON_CLK_HDMI_PLL_OD2,
++	MESON_CLK_HDMI_PLL,
++	MESON_CLK_VID_PLL,
++	MESON_CLK_VID_PLL_DIV,
++	MESON_CLK_VPU_INTR,
++	MESON_CLK_COUNT,
++};
++
+ struct meson_drm_match_data {
+ 	enum vpu_compatible compat;
+ 	struct meson_afbcd_ops *afbcd_ops;
+@@ -174,6 +195,8 @@ struct meson_drm {
+ 		u64 modifier;
+ 		u32 format;
+ 	} afbcd;
++
++	struct clk_bulk_data clks[MESON_CLK_COUNT];
+ };
+ 
+ static inline int meson_vpu_is_compatible(struct meson_drm *priv,
 
 -- 
-Cheers,
-Nathan
+2.56.1
+
+
