@@ -1,62 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797974488;
-	b=zRDfjilvwnudWUYSlE9U7GmL185sxRukkFqZmF0n5BX4bXhYJntujIXWWTGFmjBpzn6L
-	 HvEXItC5YUOJ7T9FRzq/wNf3M9W/nKmPKDw7DcEkPFu7dIS69Q0XZNmn/F6rGaPByD8Yy
-	 trVifnKxgeI0fwuIdtv2LeQ6REhQCe8ySosH3dtJbwZg6mdYPdXpY2UdJ3hkIfqpGyMTh
-	 uDvy8wtt81cvvIgD7Zv51p2yFVqohXySI+Oj7p7FOSiNWkMcbmODXm5LqxpA4eiUld/An
-	 tVefS8FwglcNkEk+aCQfw+vK85h5+oE7aYnau4riPwnj9EFDM+0PVi/RYEXqJaVNttg==
+	t=1797974546;
+	b=vD+pZPiW1BBG3f2erIrsPMDaAOty05MzQtTC+C4o0YmYRLl5rzlBf/fh3z8NtvtvIppG
+	 n7+ngyXD6Sh+1HWZJ7mwLxhNoBN7xdrKpqD8wSJKMaqoTxVduetVOu6UFWjJQyzVL+nBo
+	 AMorAe0iNfmQJfo/UJ/TiXAUcdRmIGz6hCdbnS2qyPBC9u9X1eag/mCtZfhw1LBNWeSLF
+	 CeNTGp+yJPYqAAniP7MG/hnIH91erR1b9AnyFM7BbUfd56kyVNEWV++cS1wr2f8gOfpb7
+	 33E/I1a2rIzvWtJMrpPPnwT7OH8YHaTxBZ88/kbSYfWg1HoGkm2X0tS2y55QLxZb44w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797974488;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-MIME-Autoconverted:
-	 Content-Type;
-	bh=ZeA5nZH3RhljGF24QhQnfnZj/HQpG1HSHtsM5agioGw=;
-	b=1IlcQfk0JkzIAhkQ9AAxg0NGPTA5wKVcnGUH70f+wB72+Rb1BAhW3G78BoiRQDbsjItY
-	 LLARxy+MPP0o66j1enY1obDAZxZVRYbe4BRB7j69leqRB9eG6gZU15yjg0P2Qt80VGZtd
-	 pSUKKrCJ+KbWJJePu/hGfbp7usfhuAKquqVChrAEJnxJYMJljrH3HJcPxwTVJxvUJbH4j
-	 qQIj+fRi0RjvWD2O8XWN6kw5bfkoMMTe9XBhcWmqFICBc9cnNIFA9Hq8fU2OevZPk7533
-	 pcyabFO63tP2KmSoqk0d+s0dDM+wRrggP6VMpf3eY8HrMckpggBr6dhtO8yAQNtZ0OA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797974546;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PPjhAJ65/7ksB9lX9lZRUMmITbdGbTkjQ+HuSfi2kv4=;
+	b=c5EYE01lXOSOIsqXpmWi/ccSZ+gtW09thY6RYpgx2WI4YU8aRWDokbQTMpzm7Ut28K7E
+	 kxzLh5VN5J9fxJ+tTf9ZssQCkQiaVOexwOJHiL70tiZ6qB0dYRU6S8/5Hog9uGL0oqqun
+	 6gh99HXoGx/YPEUbRWo/lNT6zm3TRRqazfWmkNA+NxS2ZVbIdE4Korfon45U5Ph7c/hMi
+	 4hBc86qapLePiIquO4Vr2W4qU/F42w8k4hBkKPR5ptKp3yDy/ovtAMYUujEfAxBDRhuxn
+	 uolYr921Zcx9fo2nKTOIpzrSSvfBfjw/jCvblKRBzLic3aYSFG8N4h+oSezS0KtNP+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kmn.io;
-	spf=pass smtp.mailfrom=kmn.io;
-	dkim=pass header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail3 header.b=mFbS1Q1z;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=NABlbKi8;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OU8D7qAs;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA02606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:21:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EA02606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kmn.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kmn.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 337BD606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:22:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 337BD606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail3 header.b=mFbS1Q1z;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=NABlbKi8
-DKIM-Signature: a=rsa-sha256; b=mFbS1Q1z8dlX1GVBAGxbKdg33kCUuS9h5TPZ8/8TOk9vywrcWsAkybGdnmUw8bv+UKxumJM2m4nqloVEntdQx+iFTa51985flJsj6IeiRRzJvPuaPBrGn66zG9ag7/MBR8qbiwYEeEpR26m4EuHX4H420nG9mZ9Cyaq0RIUQ1tEvPju45HcxroqB0qKjS2jms7gsj6JIatGM9sISiE7rcG3doXCSfHF3ZhNJBpRSHJSPsXdwgib7PlLRcN1OcOJ+NDrGA2bnD5TTgKJUMo65HOk++ClyXFZ6lIawlqaSdAaHLBjxAg2XhFFx3w1w2c3ZshbexXmTsAichoO1kN0EJA==; s=purelymail3; d=kmn.io; v=1; bh=8WKdBVD14kxrMcSbYM0Ym3RrUjQo3VlZrzaZxsHm/wY=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=NABlbKi8BqC8VfdwzxvhyuXf/gavcqIVd23eHuH8+4cZDRHJyDQSVifjh1SqwXszytZ2eUuDhcrCfQ/b6Z0GSJfDc/GQ4kVFcd7B7D78nWR+3qlwV5rkcY12SZRk2OByiRX1DjSJH2iqVdjqyrymYCmsAPKFASHG/JUBH5NsFiZ9xPvKfiDhf98RjuctPyQYah9/9ZCFWCPTn1Igf3+d+4WizuW+Sw47zgLJnQWxnC8utza1i0RTHo+bnKDqTVSAuV79TBXfWprcESlOqMUm5B6gkcK8Wsn9j9sVNHA5aHop/E7ZSZkTIkTxZXUfOhSLuzqV9tsHom7YB32DBkcKFg==; s=purelymail3; d=purelymail.com; v=1; bh=8WKdBVD14kxrMcSbYM0Ym3RrUjQo3VlZrzaZxsHm/wY=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 79623:10953:null:purelymail
-X-Pm-Original-To: linux-kernel@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 914503041;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Tue, 22 Dec 2026 21:21:06 +0000 (UTC)
-From: Alexander Kamanin <alex@kmn.io>
-To: Patrik Jakobsson <patrik.r.jakobsson@gmail.com>,
-	dri-devel@lists.freedesktop.org
-Cc: maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] drm/gma500: fix suspend to RAM on Oak Trail
-Date: Wed, 23 Dec 2026 06:20:58 +0900
-Message-ID: <20261222212100.3012608-1-alex@kmn.io>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OU8D7qAs
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdc56e6f2bso260835e9.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:22:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797974544; x=1798579344; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PPjhAJ65/7ksB9lX9lZRUMmITbdGbTkjQ+HuSfi2kv4=;
+        b=OU8D7qAsbFLEJQNAUdr0fJL7ef+f/wWbG4+Rv8ivjXFnM0OIRSDv8DF3/7TwzfXZbQ
+         bx7ZH7+N4a8h2ss/wuARKOlwtpqmezQ/e/mP/Sc64RDUvfktgoChTkXTORYHgq48ARck
+         A0bMhblgwPMje/jSoIAR8R1aFXhnzi6e/fyelBt9AV6QsvB0yVLyaRcS8n6aYALPDcAZ
+         txQVHbl6pFYp95S+PSHb/XTCGiK9Fxsf7W3VVkaABWSTtAiFa6s60zPKqFNNFIDhA3bY
+         RbodTKclLsTa5rIwl8OeUinfBns6fSStzU2cPT0sMRFxY2tLtEGegPf8RTJ4emiynas1
+         rEFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797974544; x=1798579344;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PPjhAJ65/7ksB9lX9lZRUMmITbdGbTkjQ+HuSfi2kv4=;
+        b=jG7Vijci5AB3D/tQazbaf4xC+/aVzNYNwBpyPCo6swdjpnnAqzzZtBvowY3f+wkzuY
+         yv7e6tSLK69pg+ztJbtfGcRrTyZkJuwBX+nYgwJzT2ijUa9dB9wNdWF+jWCOf2R5JZc3
+         aDzgSzuuWkuJWZF0Od3Uq9078GLSBTJHzu/n5RaxEQU0x+GDTw+wslinihiXsptwilby
+         PHmAqT9oxVT6hu43ZCdAcEEjCAav6SXwPZIRZ5DMItIHKN6ocEYOIStEbG4LcSMV/kjz
+         tPm6v8LsJdfC76dQ4iwJ5yxxDAkP412McjZXuOICsES+UEMLSEijzmcl71ys3wmtVPSC
+         /IiQ==
+X-Forwarded-Encrypted: i=1; AL+hErH3mYYFVM+tzlM8HscN+vNkoHE+TZTT1fWKQ9hP3VanfWJo8kHyP+C1wKIcRfnZbo1VIgYwg8xNOFBwk3s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9weZnZ3ZoegsK/YT0aFtmaecgTEHShL/jsfqTUPQRHfp6QRrW
+	yob6wBmHozEaX0GbpZYYppC9IgF2SRbO/CvHUF19XkB1kM2kDsPn/o8O0ND5JEks3hs=
+X-Gm-Gg: AZFdTZfyzQ/j8E3jx5NTVGEd+nB+vsB4VD+tf63KNC9fPa/2GXM1BUWiwVT2OU1g3lD
+	yZ/+POFoB7XDw36F5R/o/op2b9F896CEDWFF86IEbg9BZrYHJ57od1F/OnrwjnwXQT6L1Fk34Uw
+	PV87ivGfGWU4LDZSUX3gdqc+RW35r6b7Kn2hEGT8Cp/nZigpvkkBdmxxX7Og9dicYy6AmbUhLsl
+	krezGwizkV6sNdezv/64W5DLQ49QzgH+rd6ixjNLkX2TBdba+hyTLp1hmhwkfUVJWRI6mR6ehVD
+	jsahHY3nTafIu6tI765rSLVNn34aM+GXqeMsupk3m+M+Q7sqs3XepQSzEATyVZWD7vryl5Sx6pB
+	P3Bk/Lh1KHAMlB/A87h3rY5/YWZ8kR3uZLy5HopbAPD3eBt9bvAx31KSFZZDgRErJHqKdnLa8pO
+	kGGXEEZoGLMX2X8szc3CtBrQbKfneoxHygP32+SqAGXjZ6Hxn2yICRCK4z5Vin5DdHUzA2yFxCm
+	csTdUNXlF45FlZ6BqX0F4ukZIWAiwbJ9rqqDre1e89+ebxCq0Y6h+3+4udYLe77Oi010k1C4erQ
+	2I8WklmmMxxx5z9wYPv2pHb5fH8biAbhCbm+AQrCw8LQrbfy4XyDOfMyiF5qicw9BXtRFd+/Xe5
+	9FGwKjxvlwJymjg7N8XpRZb4ZLTzB8aOW/7fS2Qj86qwczw8fru9OzFO7
+X-Received: by 2002:a05:600c:4930:b0:4bb:6c01:de9c with SMTP id 5b1f17b1804b1-4bdcf89498fmr43958545e9.2.1797974544459;
+        Tue, 22 Dec 2026 13:22:24 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f96d9sm405848685e9.8.2026.12.22.13.22.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 13:22:24 -0800 (PST)
+Message-ID: <d0da09a2-6272-467f-b3a4-68abb242c19e@gmail.com>
+Date: Tue, 22 Dec 2026 23:22:22 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,59 +93,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] dt-bindings: media: i2c: dongwoon,dw9768: add Giantec
+ GT9764
+To: Mingxuan Guo <gmx472@qq.com>, Sakari Ailus
+ <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+References: <tencent_D9A0A9BF766957BDB9C77A8EFA5941993908@qq.com>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <tencent_D9A0A9BF766957BDB9C77A8EFA5941993908@qq.com>
 Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi,
+For what it is worth, this works on a second device. 
+The Motorola Edge 50 Pro (SM7550) front camera has a GT9764. With
 
-A Fujitsu STYLISTIC Q550 (Oak Trail) does not come back from suspend
-to RAM with gma500 loaded. The driver switches the display power island
-through I/O ports relative to a base that is only set on Cedarview. On
-Oak Trail it is 0, so suspend writes to the interrupt controller and
-then waits forever on an unrelated port.
+	compatible = "giantec,gt9764", "giantec,gt9769";
 
-Patch 1 reads the base from the hardware. Patch 2 puts a limit on the
-remaining endless waits in the same suspend and resume code.
-
-Suspend to RAM on the Q550, with an RTC wakeup:
-
-                               resumed
-  without the fix              0 of 2
-  patch 1                      2 of 2
-  patches 1 and 2              6 of 6, three of them with X running
-
-No wait timed out with the patches, and a test picture on the console
-was clean after the resume. Patch 2 changes nothing visible there, it
-only removes the ways to hang.
-
-The runs with the patches were on drm-misc-next 9ca8ec2d6579 with a
-32-bit x86 kernel and with the gma500 unload fixes applied, which I sent
-separately. The two series do not depend on each other. One of the two
-runs without the fix was the unmodified driver on the same tree, the
-other an older drm-misc-next with other gma500 patches; the suspend code
-is the same in both.
-
-The board also logs "NMI: IOCK error" on each resume. It does so without
-gma500 as well.
-
-Not tested: HDMI output after a resume, hibernation, and any other Oak
-Trail machine. Poulsbo and Cedarview do not run this code.
-
-I used Claude Code (Anthropic) to find these problems, write the patches
-and all the texts, and script and run the tests. The machines are
-mine: I set them up, handled them during the runs and checked the
-screens. I reviewed the patches and take responsibility for them.
-
-Alexander Kamanin (2):
-  drm/gma500: read the display power island port on Oak Trail
-  drm/gma500: bound the Oak Trail suspend and resume waits
-
- drivers/gpu/drm/gma500/oaktrail_device.c | 107 +++++++++++++++--------
- 1 file changed, 71 insertions(+), 36 deletions(-)
-
-
-base-commit: 9ca8ec2d657977718af097b914509fa4fe7e482a
---=20
-2.56.1
-
+the existing dw9768 driver binds through the GT9769 entry and
+moves the lens, with no driver change. This is on
+v7.4-rc5 plus SM7550 support that I have not upstreamed yet.
