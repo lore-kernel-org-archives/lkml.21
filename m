@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797927317;
-	b=23/OYLZfpNShukLjsYYfqhy9bJCaCd/9b+lalrk0uqY2cN0TFxO5y+94BrlwjWhUzZfi
-	 cgq4tI4Btgbjq48jtfFfwDTAfmlMRniuWhvYCzw6lTLf2inPxen5Zk8Ny0YsOr4dyA6KH
-	 CaOSESxeQv9x+mWyQ8RA0svhHwDJWuUBvyHWqM6vGIHG3EBJBiO4u9RG2+a9zFmMzDMt2
-	 Gqz5L14Y8HzSmS3KqNtDOV/OG0Avqpm6qrz1TRC+aAFnj+qtfQOj+ejvoSGbcAsNMmmIH
-	 eKyJUonUkQGYR6KL7wSv/fk8kKuaP1dnS9KmDzzf/qqX8zJ5j97Zp/qxzgJZK6xikWA==
+	t=1797927318;
+	b=fMYWUCn6wWVLEUJ2qTFhAJ0lWkF7/Nl/wnSlw2FPjGEV+fir4hvoLR9HRusnuUh7pRrv
+	 CDEqQMfZCTLaf82Yw+SE146nqvvWbn37E/YZ8ncXFHooso/NuRAbdZSxORtGVbex7tHAU
+	 scX7+liTt/a0jPhuTs391GkkaB4GfyFQV4pL8n9r0O603WHK/CVEnGLtYueIplnVSNDgo
+	 oMnHz1UQXUG0Y+LSy7pbPwNJ/Ct0OF4DGSlsYRd3XeiC4zv8bn8m3phWAZO581ewM4UiP
+	 g028ABNIj1t6octckEojnePgfng9CIXTZHDPoGuJp9szdJfGJEMJ0EsuH4fNwPpELbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927318;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=7E2gO2dcLm3Dv4HOAaY/NCTgjblDncyksUTyFesFuhs=;
-	b=ym+GWaK0NX5hVuJRbLEAmG765M6rKQ6lGDNZl7c3ebJMNjqCKKGXLHyAWc2RJHxSuBNv
-	 FFtjYZQm5RcfcVRRRnkV0sXc5gpSnOcN4iqCj8Wda+3zY6HsTAaZXL3N1X4tfR9qGmga5
-	 w7rMrYvaEzbeVHxloQyyqvD++5cB0RrBY42jQqByXnLK2FyoLsnj82SZVrqbZuK+Y0bX6
-	 YgIkPnG4k4mwHpVoLwUmNrtT2jtAXWyGBOGhD2XtArwItgGAswmLb9nrmPVsLNsJCmeI9
-	 mcmReUwAmhaBSWoxEgCGmiisSrH7FXhToZEZvosKyYXJ/4xQc0vjN5qrY80+uRZcuvw==
+	bh=UVZNzHftLD9bKinsybk6OYRomsAoi5H6aLMKPI8CCJ0=;
+	b=StIpG19w9k6cqromvi65QL2195ldmHAjFKSYJk6GUklRnhkX2OjBU4laYUh5aMy8iWQ7
+	 wwkETzAhT0+BE3WkEHf9kEt4DGRELHzCzoGiNvKgf+j8MImiT/WhBVoBkcMAdh16/dTwo
+	 +An6XjDWl2UnHu3DPFz52tRnjVeIE9FnQBQZyjXAN/qJrsebaZLi/BOforkXWoRd7YLSy
+	 lffwWuYTJsMGIcFQGv5/3YjciZjVJU3gGJeDcLGxQ7FWdFNTAjf8iVfLENY+C26GQ42YE
+	 Gbi6YBNgTbL7dtevBOwKTPj/FSQYwJqJ2u9cJW0z2Z9rcc1hOZA7hgdIYhsExj/9dIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=QPsQ2eG+;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=sOUSv1Ym;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F5C606A686;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A707E606A6AA;
 	Tue, 22 Dec 2026 08:15:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71F5C606A686
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A707E606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=QPsQ2eG+
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=sOUSv1Ym
 Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id CB1F6177A;
-	Tue, 22 Dec 2026 09:12:10 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 4666518C7;
+	Tue, 22 Dec 2026 09:12:12 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797927132;
-	bh=CAeEUIpNmV+DzBdHFT0ji1HJI15nVBUu1dThimXNH3w=;
+	s=mail; t=1797927133;
+	bh=+P+kLrwiUquX9ucZzfm7Z8Dh4bPSCQELy+aDWZa0gCE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=QPsQ2eG+KRLiwBJ7aGNJzY5+qqWiJv8sMS1K0/YfS4WX8idtuGae7ywLC08gPA5lY
-	 mdc+TILJHbHa2Yu5qh1j8C6LM8Iy7yy7VT5zaTOjZ7v7J7E0FVGd/Em6Oje+UcZJfC
-	 dD7ar6c1HJZjCE0KKJSpaElKgmV4EYqe9IMOiFx4=
+	b=sOUSv1YmNVMRAp+9YmxB6EC1+OGbDs1Fh2Y032Pkfjbzqsl6L4lWIlhrLRt+A9Peh
+	 O4tivCf6jAdRNer0LO5kJsh1pD53SJLlyni/51sbrBBHJo95GCRI/LPdJbSzlV1JTi
+	 jAcbdfqoJh1kkXf8n8CR3+KNEAlSsTUHI1EIKIcQ=
 From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Tue, 22 Dec 2026 10:14:25 +0200
-Subject: [PATCH v8 08/11] drm/tidss: Remove the global dispc_common_regmap
+Date: Tue, 22 Dec 2026 10:14:26 +0200
+Subject: [PATCH v8 09/11] drm/tidss: Add support for AM62P display
+ subsystem
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-beagley-ai-display-v8-8-fabb678aefee@ideasonboard.com>
+Message-Id: <20261222-beagley-ai-display-v8-9-fabb678aefee@ideasonboard.com>
 References: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
 In-Reply-To: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -76,114 +77,57 @@ Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
  Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
  Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3735;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1532;
  i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=CAeEUIpNmV+DzBdHFT0ji1HJI15nVBUu1dThimXNH3w=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrKjF6tSylTZ3o0gJdTNhnEk5MnkT1dpN3x0E93
- w4x9pUDi/iJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayoxegAKCRD6PaqMvJYe
- 9TRVD/4xF6gBILRNasmffVrhOYmhK4PdemTOa+MVfLkwI11s7ilYmQVpYWRdkaS4J5uuBwsOqhW
- f9PghqBt9n4kVOBOdsvlqzdIQwJAu/7tYcavoGdmZ3BWoEArP/EaXRtffJ/PKxbdPpjdBoXD+l1
- 18Vc5IwvsR6Ybhd+PPdRV4VatPZIKpkzsbNGJeSCDxh+04qPOGxlbDTVBltoEA1tGYDYO4I6h7M
- /H/oK71KcnkQX8uPa0qbD717zzXGx5mdLN4L7GVuOXDJnSPjMRbe1F1KP+RQpHw6X2ZyS9U+BTG
- 0kXDAE9iqf3Mz06LUDkEvG9pUciPailE3clPJRw3AOW3JAk2/FfJthwEd8OHEa2wfcKoYqIRhd6
- qUBW0bG64skTYMvBhzU6psEanbPkOIW/NiN5KT2Yg/yvzRAhWeItngdWdc8AXTH+EcCGVKTK4a5
- Ey19qI3lAPx7mqY9PlQXciIBtxE3OJ3vxY0xFdWt6VwfdcGihQmbDM0QDkzS57o2EvB/WpseBqB
- IYWO9/H2ucSuhP1UAH5M8c7SYfLGgMNaxF6bxyTzY+jJaNa++BEDOpe9g+JS7vyZRay05DjK79e
- RUNTj+XIs7g8+KNU8LoXoh9p2nFO+9+FT73uuTR0kjXllk17xemoWQSu1CPQaKPnzegsmJQp999
- HxkJv16kazAqe+w==
+ bh=Ocah2BgPgDTYFVFQFk4MgwMlSCb4uMmkx2EYyG4SZBU=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrKjF64k9qfEBkVYJvpxdSbYVt6RA6XFl8fnFa/
+ I/QIrqqp1mJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayoxegAKCRD6PaqMvJYe
+ 9ReVD/9WNArNzg/ojZfpX9NK69mjQGfeogAln/EewqqRGqw+4Gm3yJ1pLazkYfIjG8sA7G5lltN
+ MrFA5J4+PafAlpMNORd9xE+alaSNZpdn9fqx3qMxZAI3iFhS1xk1qaaBcAN5qwO9+mvzndlZVF6
+ HjynHkj1Od7J45DePuHTiD0iqCMKY7Ghs0i9LYFAHZabW0z0H7k6yJcQ0evcrJFwVCR+06japki
+ ST3pJHngw/t+gWq/bXuIIg2ve6VU75q98/EaYnkSWvgHU98nVAMWVuUzhKiRTLgULlFwUvVR3Ru
+ zMaS+NTS+GowBoi1MzfnhQJbWTMlUR79n9RAX1Cr8zvv864t1uXQQ8aDM5OTF6aFI9w/D61j4lH
+ 5JPZke7iMyzCAIRiCz5d+qRT2VEjOhgAh7MPfaNZdbdS+h1EAIp/miggP7GsnWsEGRqnvDWZMWy
+ gljYG72juDTNcj5RsUgdLT/gJ9j18L99KndSy+VF/i89n5NcaAL4zAZFwL1Dlj4viMLeRNctMeG
+ eG90LWyBGuXQi1Yqb68sSRDyBRDZBmC3tCU1kVAbn7NzZueWSmMPfya/5UfKirWZrKI8TmUzox2
+ IqsahG2BmGJ+Hds+M+Z7O7gx1jS6xb5qX0/saGlfm0giAg42zACLfYLZknjvv1jAXwLKbQduwxX
+ QD0dRcC4RKE3BIQ==
 X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
  fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 
-The offsets of the DSS common registers differ between the DSS versions,
-and the driver handles this with per-version offset tables. The table is
-stored in a global dispc_common_regmap variable, and set during probe.
-This has worked so far as there has only been a single DSS instance per
-SoC.
+From: Swamil Jain <s-jain1@ti.com>
 
-With AM62P, we have two DSS instances, and while they are identical IPs
-and thus have identical register maps, they both write the same
-dispc_common_regmap. This doesn't cause any issues, but it is rather
-ugly to store per-device data in a global variable.
+The DSS controller on TI's AM62P SoC features two instances of the TI
+DSS. Each DSS instance supports two video ports, similar to the DSS
+controller found on the TI AM62X SoC. This allows three independent
+video streams to be supported: OLDI, DPI, and DSI.
 
-Clean it up by dropping the global variable, and using the common
-register map from the device's feature data (dispc->feat->common_regs)
-instead. Accessing the registers thus requires having access to the
-dispc_device, and to keep this change small, the register access macro
-is changed to access the struct dispc_device as a local variable
-'dispc'. The only case where a local variable named so is not already
-present is tidss_configure_oldi(), so that function needs a slight
-additional change.
+Since the DSS instances on AM62P are architecturally similar to those
+on the AM62X DSS controller, the existing dispc_am625_feats
+configuration can be reused for the AM62P DSS support.
 
+This commit adds the necessary device tree compatibility entry for
+"ti,am62p-dss" in the tidss driver, pointing to dispc_am625_feats,
+thereby enabling DSS support on AM62P devices.
+
+Signed-off-by: Swamil Jain <s-jain1@ti.com>
 Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 ---
- drivers/gpu/drm/tidss/tidss_dispc.c      | 11 ++++-------
- drivers/gpu/drm/tidss/tidss_dispc_regs.h |  8 ++++----
- 2 files changed, 8 insertions(+), 11 deletions(-)
+ drivers/gpu/drm/tidss/tidss_drv.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/tidss/tidss_dispc.c b/drivers/gpu/drm/tidss/tidss_dispc.c
-index 9705e25b4b6b..de218ccf918a 100644
---- a/drivers/gpu/drm/tidss/tidss_dispc.c
-+++ b/drivers/gpu/drm/tidss/tidss_dispc.c
-@@ -383,8 +383,6 @@ const struct dispc_features dispc_am62l_feats = {
- 	.has_vp_control_dpienable = true,
- };
- 
--static const u16 *dispc_common_regmap;
--
- struct dss_vp_data {
- 	u32 *gamma_table;
- 	bool dpi_output;
-@@ -475,16 +473,17 @@ static u32 dispc_vp_read(struct dispc_device *dispc, u32 hw_videoport, u16 reg)
- int tidss_configure_oldi(struct tidss_device *tidss, u32 hw_videoport,
- 			 u32 oldi_cfg)
- {
-+	struct dispc_device *dispc = tidss->dispc;
- 	u32 count = 0;
- 	u32 oldi_reset_bit = BIT(5 + hw_videoport);
- 
--	dispc_vp_write(tidss->dispc, hw_videoport, DISPC_VP_DSS_OLDI_CFG, oldi_cfg);
-+	dispc_vp_write(dispc, hw_videoport, DISPC_VP_DSS_OLDI_CFG, oldi_cfg);
- 
--	while (!(oldi_reset_bit & dispc_read(tidss->dispc, DSS_SYSSTATUS)) &&
-+	while (!(oldi_reset_bit & dispc_read(dispc, DSS_SYSSTATUS)) &&
- 	       count < 10000)
- 		count++;
- 
--	if (!(oldi_reset_bit & dispc_read(tidss->dispc, DSS_SYSSTATUS)))
-+	if (!(oldi_reset_bit & dispc_read(dispc, DSS_SYSSTATUS)))
- 		return -ETIMEDOUT;
- 
- 	return 0;
-@@ -2937,8 +2936,6 @@ int dispc_init(struct tidss_device *tidss)
- 
- 	dispc->num_fourccs = num_fourccs;
- 
--	dispc_common_regmap = dispc->feat->common_regs;
--
- 	r = dispc_iomap_resource(pdev, dispc->feat->common,
- 				 &dispc->base_common);
- 	if (r)
-diff --git a/drivers/gpu/drm/tidss/tidss_dispc_regs.h b/drivers/gpu/drm/tidss/tidss_dispc_regs.h
-index 13ff00696c2e..d0dfc3ad326c 100644
---- a/drivers/gpu/drm/tidss/tidss_dispc_regs.h
-+++ b/drivers/gpu/drm/tidss/tidss_dispc_regs.h
-@@ -47,12 +47,12 @@ enum dispc_common_regs {
- };
- 
- /*
-- * dispc_common_regmap should be defined as const u16 * and pointing
-- * to a valid dss common register map for the platform, before the
-- * macros below can be used.
-+ * The offsets of the common registers differ between the DSS versions. The
-+ * macros below look up the offset from the common register map, and they can
-+ * only be used where 'struct dispc_device *dispc' is in scope.
-  */
- 
--#define REG(r) (dispc_common_regmap[r ## _OFF])
-+#define REG(r) (dispc->feat->common_regs[r ## _OFF])
- 
- #define DSS_REVISION			REG(DSS_REVISION)
- #define DSS_SYSCONFIG			REG(DSS_SYSCONFIG)
+diff --git a/drivers/gpu/drm/tidss/tidss_drv.c b/drivers/gpu/drm/tidss/tidss_drv.c
+index a16101fb9ad9..9aa463b81b86 100644
+--- a/drivers/gpu/drm/tidss/tidss_drv.c
++++ b/drivers/gpu/drm/tidss/tidss_drv.c
+@@ -268,6 +268,7 @@ static const struct of_device_id tidss_of_table[] = {
+ 	{ .compatible = "ti,am625-dss", .data = &dispc_am625_feats, },
+ 	{ .compatible = "ti,am62a7-dss", .data = &dispc_am625_feats, },
+ 	{ .compatible = "ti,am62l-dss", .data = &dispc_am62l_feats, },
++	{ .compatible = "ti,am62p-dss", .data = &dispc_am625_feats, },
+ 	{ .compatible = "ti,am65x-dss", .data = &dispc_am65x_feats, },
+ 	{ .compatible = "ti,j721e-dss", .data = &dispc_j721e_feats, },
+ 	{ }
 
 -- 
 2.53.0
