@@ -1,57 +1,182 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907767;
-	b=N5zi+0Pa7FG7RflpVWs/12lVziXwOj/ieAiy5Kl7ly+xaWl9iJx8cvkF4K6VQ5uPy/iL
-	 dmwrs0xXgDEHfsKow96aGYg1wRqmZu/NpJmeQJ/6lUcrsU4TOhDNYj/Y+qUUsBZjoTLic
-	 BmXsBQ5tFIGLK/kiH6GmxXcolGAB+YoyhGEj7YdJuS+XBzwY60Fr1+P4fYx8j1h7zhnLN
-	 69cvpylvAGYAbhDf3mq3UsOwh98PxC1tS4pAYi5YSJgHWWO1QiXwqZE7BW0P/KXDshPPE
-	 pPGIYZufusBoD/V4qHo2I0aCDq9OhXsyezKfP5q63QDOKv5EQtFqqTRUwk4UNP9zJdA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907767;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=lcr5iL2dL4/NMhDV8mxvpN9+47qBgvEti7+N4rKlKy8=;
-	b=xUbhlAUftvtQV9uDAD4FTgV/NRr6xI4Yx5TI2qItcfL/7FMZ9kOfykPDfCpE7xmG/DG3
-	 6J+SlQW9+iiPm6LArBavCRzZZduFyGRKJYX5858aoUVKellxMBrIikOibeJJwbSJzeuPG
-	 tRNNRMivtCeF3l5K6AQVsT4VwbBjrnVG71knSQXaJ7brbUnBt5MYVFFnI9Wk+oy7C5Sg7
-	 FW2QjBLDMYr/EuPlZXlabsS3U77U/Y7doSX7Kn3uFyxrSYFCYOas6+OtN2r3LI0ZBe/2h
-	 WC1D+OfE0vL/0gWcrlHn0zDYPOZK+NNiXvC3McyacQ/E+lFROTrmqmm2cZwHYx28JDQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+Z5lCoK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797907795;
+	b=Cw77oWO6/MK+usG34l1xcBrwYmpAg1YOL1S0d42rjA4nvGtRKrn67ky6YUtcf81kq93Y
+	 XCTLOpvW5XDtmEPxY9RBsOGgTV3U4yqzr0Mu5gqIgREocihNsWb3VnQF1GstDDEUG2F9H
+	 EiXeWm/jIWVKphl8OtBmp925i/jjRegHXNks5NldO3VSEgQezkVn5fKpU+8q9j0sHIA9R
+	 JLC8AcqIVr12vb1Shx4Ar2HvflE/7anSHSbXGVKp4s3uLyPA6GyzaEDjbn0mMzYq7lUTB
+	 aVtCC7asfkB/KJoTgSexn+8Dg/u630PSiiyfNQbBdhHxh1lTBX1suUFeSnibCZ/Dn5g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907795;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=QkOYhQplM0e9i/oL6JpUOurmLao8mUN7+GPuZ5gCBRM=;
+	b=2BP+sNtcACThS2kaz/eayDnuRqOKEmHKQlPWekYoKOC99Jj9RSRQJfYPnW24XTDwJmqg
+	 LXie6x8PSUFEgphIox8x0Y3hhTBPVgSFuglxNDTk6/dnZWJ4q7pXSlsajmYAXR6xJ66rV
+	 L/rKMqumZZe3BHkdN8SJvZxLvcWi1dd5KvSYiKVvyp62rzKaXAXTBtt1yOBRJvE7+qDWo
+	 caD5Kvl0oheB3vJPE4sLNEKbGIwAHiAeg4P2izR00l68t5ochqO5ve7qOmV2XYBQzJDc7
+	 K7gBUfElZGsm9+HeWaD8cxOyhTMw7WuGgjVyFmFgT95qeRdtlDbXwUA3T8cF8yh1g5Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M0VCNVMx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B109606A31A;
-	Tue, 22 Dec 2026 02:49:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA93D606A31A;
+	Tue, 22 Dec 2026 02:49:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA93D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+Z5lCoK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 060131F000D9;
-	Tue, 22 Dec 2026 02:49:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797907767;
-	bh=lcr5iL2dL4/NMhDV8mxvpN9+47qBgvEti7+N4rKlKy8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N+Z5lCoKQK/UM04K6bFETHcEaG2Ud6d3Ed/iww6v9UaYg/k+MuNZb29fB2YMCLGru
-	 xAwVLxivWWId+Z9dGcMvFoDpgrPA6Fy8BIJG6l1dtYsv4bt3D7Jxs0Wy2AcBzbNDSe
-	 MXBa3e18RpV8GPh9U/jRicpCPO8kw03zjLq6QwzpQLqIH7xtSihPCDx+iMnkG1pHcm
-	 CTHirVCjatSGM1trJNcpEENUxQOtKcDQl1RVMEEVjS7rqa4EFLYvqqDwgrY1o5fmdn
-	 XsmhMgESKO2rMBfJJ5xu5jIyPbrJuMHyqvgbuPUXp9ldS2L8FUp1d6Kvlu6iFtFjox
-	 3A5/4dDbmAmDQ==
-Message-ID: <sashiko-outbox-283646@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] PCI: Block IOMMU activity during slot and bus
- resets
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>, linux-pci@vger.kernel.org
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <c3e6c556cc881fed77b4867a05298f80d18ed911.1797906038.git.jiangtianfeng@linux.alibaba.com>
-References: <20261221010351.2458971-1-jiangtianfeng@linux.alibaba.com>
- <cover.1797906038.git.jiangtianfeng@linux.alibaba.com>
- <c3e6c556cc881fed77b4867a05298f80d18ed911.1797906038.git.jiangtianfeng@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M0VCNVMx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797907795; x=1829443795;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=QkOYhQplM0e9i/oL6JpUOurmLao8mUN7+GPuZ5gCBRM=;
+  b=M0VCNVMxIvM9g0ywLJa1qxcyo6uQV3mUXg8t8fRk5UXXh/a4nwiRaKuC
+   HqWlb2kCZB0RrPsyLVRcLzTNMnZF1fXXmN3h27v3LgwW+FfYZf8lqJSzN
+   8Y0dVZaqCZI8bok2nCJZwaldNcuEMVPyYmvGhAMFnRvxi+ARN41P9KUNt
+   gwsMhbal3BEjMjqWFvbOIEtVKD7JKIR/fD0FIeAFsQisRwi+2bAKjYdLX
+   KXLStq68XudAh55VTEc9G9lByLYvvwTxaMv6q4CLG+X+itksdoaHZlBa8
+   aEgIQ3wCempa5lhzCrQ5gzG0mr/XW7ZAZJMLIn1VLcATmvFJVcax2UQ7K
+   Q==;
+X-CSE-ConnectionGUID: NtEG75xUSk6FSI6FGLOe7g==
+X-CSE-MsgGUID: LBXPT5vTQHerRb6zQyouOQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6609336"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6609336"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:49:54 -0800
+X-CSE-ConnectionGUID: dzHFyAfmRsGTqMpo8a6N6A==
+X-CSE-MsgGUID: e/wsalAARheDAsLtXMvfvA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18966144"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:49:54 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 21 Dec 2026 18:49:53 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 18:49:52 -0800
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.23) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 21 Dec 2026 18:49:52 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=h/DongT9p//DjpNbDeQSvgdv3Kys0JeIVNu4FLiBRGmzwI6U9VImu/Pby6oyjFVyKhkFJ/ZCt/Fy3wIE3/GCU18o4rWCVnXjaWZXj+74+yG2ARg4171WW1cr+zoIanlFSNWPaojcCy0j+SNe42FURYM/KDKWTFWPnxDi0rpUgF1CblmvESuTVZ8NZJh2yCpiCSPGPq810tMAHBi+yxGkK5N57Qhbi36WkhOzc1fPrd4bnJT6xETr5Vf9nq016ldE5eUaFx71rqg6v03ftNmWNr3oDz9yH5bbK2hI696wAqk7YS1JzI4rRPTWlWFa7Kl68C3Pfx1cA1g3qIbA/mvkHA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=QkOYhQplM0e9i/oL6JpUOurmLao8mUN7+GPuZ5gCBRM=;
+ b=nGU60o5/pfFH+4apgFgLtdml7R7fnhcUl4ptdgzNc57l8EADQ7w/p79lDxA4sWV8B1A6Fmyxz0ZfmNPcXPm+F0/h3dwYw7KuKUFR6glpXtBKoD9bNQfAk24v/USPz5IavjslL4hHlnlSuw66I9+2YFVGWoov3dXHqlz94NfQ/ngCANp8Wgvl1Z89QkrUplSZfTaz3eoCVpmqYdK1+60xfl3Gygz6JGwV6r7rVV6Tkx1wyg2KMKwIgUQsXphSdgoeQe1EjVPu1YFk9S3tu6wKRJmBGljPidFbINlk/M8mvb906fgQ0fW9a7hoJpJda8kNOT0e1+PjqoLXcPQKL618eQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from CO1PR11MB4835.namprd11.prod.outlook.com (2603:10b6:303:9e::22)
+ by LV4PR11MB9516.namprd11.prod.outlook.com (2603:10b6:408:2dd::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 02:49:49 +0000
+Received: from CO1PR11MB4835.namprd11.prod.outlook.com
+ ([fe80::d051:d948:c209:9225]) by CO1PR11MB4835.namprd11.prod.outlook.com
+ ([fe80::d051:d948:c209:9225%6]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 02:49:49 +0000
+From: "Tian, Kevin" <kevin.tian@intel.com>
+To: Lu Baolu <baolu.lu@linux.intel.com>, "iommu@lists.linux.dev"
+	<iommu@lists.linux.dev>, "x86@kernel.org" <x86@kernel.org>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>
+CC: Jason Gunthorpe <jgg@ziepe.ca>, Kiryl Shutsemau <kas@kernel.org>,
+	"Edgecombe, Rick P" <rick.p.edgecombe@intel.com>, "yilun.xu@linux.intel.com"
+	<yilun.xu@linux.intel.com>, "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao"
+	<chao.gao@intel.com>, Binbin Wu <binbin.wu@linux.intel.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Joerg Roedel
+	<joro@8bytes.org>, Will Deacon <will@kernel.org>, Robin Murphy
+	<robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
+	<mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+	<dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
+Subject: RE: [PATCH v4 0/6] coco/tdx-host: Introduce trusted DMA
+ initialization support
+Thread-Topic: [PATCH v4 0/6] coco/tdx-host: Introduce trusted DMA
+ initialization support
+Thread-Index: AQHdie8fRqBwFIQXQ0O39raFmR+YpbdoZy/Q
+Date: Tue, 22 Dec 2026 02:49:49 +0000
+Message-ID: <CO1PR11MB4835F27145693782DA1458638C58A@CO1PR11MB4835.namprd11.prod.outlook.com>
+References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+In-Reply-To: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CO1PR11MB4835:EE_|LV4PR11MB9516:EE_
+x-ms-office365-filtering-correlation-id: e04bdc63-e72d-4772-6f3e-08df5fd63f01
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|6133799003|10067099003|18002099003|22082099003|261028144727099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261021135927099003|261021121427099003|5023799004|11063799006|56012099006|261102123227099003|38070700021;
+x-microsoft-antispam-message-info: qmsbQtEfTIZVssE3tlWyENoIKQzC7GxVPROkr/ceolXMy45CodU7CWlMgPLMYHgCF9Ofmj07I34FjU7OdUrPVAdWxkDSc9KJ+Ow5jTUHoJXf9B9eMgtpiS64dB7e8rr5FNEG0bYq9uXM1tDa/2BkiWTlnQ9lAp/XTaj/62cX8eKfVmgSeNceautdvQMUSpLZAxeziTC2QVvJxh8f4rCRB3qgWffYIr9WD6SVjIF77pA72NCo592ffw+fs5PqlEXkS7dkcaxup/owznWI5BWRxzLSi2O/mDf3wgFbuBpvuZj2hxIXOKFz38a7VPlXaHUSqRl0E3TSfzN/UFfevC8jzkc6IbwkLCfinvj0GxsBDqFL/n3FRZUKrsUj3Z3/+rNkNHlDfk7/bAFICTGNyhICM3c+AqO2BQCCbSclxIqyDlU7i4fZ9+WkXGTJlxsErCEInwrtvJxzqfbljd/lW2E0T/kLXAaGE2z7O2Pd0gIS+ck7SakC4NhyXlPp7w+NjnrqcTATcwLVHOMcoljJ3wLJTD2qzwEpuWBuryqBG1qFu1Mx8wbtuwK3pDpUz7Rty/hr9uiFtuAxVBOVfrAe/GPt7uBv+C72dxUP+REnGahadmKOqZYoTpl1yaJMr5/VoDSvIENVWtUDbConU+2g3w22eAQ2NtDzZUibQYjZ5gfO/u+CR4LP7VvsvwG9a90jJm2UOf5UowU83jQMRlL8MHt4uBWyFJUIhPnywPeYCv220fs=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4835.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(6133799003)(10067099003)(18002099003)(22082099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021135927099003)(261021121427099003)(5023799004)(11063799006)(56012099006)(261102123227099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?5ajOIwvp2BdW0Ht0VVEJKz2OWpDeVRFE+I1XNqEQsHv9Zl1RpjE+Q6lGFKPQ?=
+ =?us-ascii?Q?/OEl8MTY+FL9+L7OfAjnfNbPmIUsJQJiZMyu59Crz1UAEBtmapVEY74wfawh?=
+ =?us-ascii?Q?ykudZDAFpWA4hQ4WUkuVSN5RTcIF+R088wbkP/zRL/+6vvUwv7eXobgLTcda?=
+ =?us-ascii?Q?k+TQ2S2GTrp+KI/MouzzYWvqd3ao3mQu6iTv/AbXke/2rOkzJhLG8ONwAGdI?=
+ =?us-ascii?Q?LcebhkBFtccWZ63ALX9kwrFG+q2iFHMhkkC2gp+b8Jvb2XmOh2crb05Yqbnf?=
+ =?us-ascii?Q?dEflKhy3QC9yusacg2qq+L27QjtwTg82qauaYM89jBO4m7H38pdINpD0NfqH?=
+ =?us-ascii?Q?rsdjoij4v6Zc3QiWWzlFbWWFa4HkFkNb9YZDuW7M+s6wGoeoAk/tPTOrjALo?=
+ =?us-ascii?Q?cqbWwGa30GAbgWbcEGlPVbS3AWwGiJcvdQxTpRh4cndGOHXvoRUijpdsd73k?=
+ =?us-ascii?Q?lxNDZcq635+YNb/TQRiopSlu+IvCezylENh3P02XtAJwMQVgBvJMEs6uJzzM?=
+ =?us-ascii?Q?wdRSc5pUsxSTmfPUlPIFu1Q6PMCbqXVU7qHDD7EJbzQAltlsM96Y1kGZijKw?=
+ =?us-ascii?Q?0iUkM5O3H7owZnGiXWBOSZHMH6Rh4+wLzqFqVjWnLEsQ1q2kfJWC740wodjS?=
+ =?us-ascii?Q?Ub0G+mfJZKu/eTAHbcdcH6TD+a0OFgMPXaUAwNtGuALo3Q8G+Wi1HKiKGrQ+?=
+ =?us-ascii?Q?3QTHTnhihZ6CnjgitW3GmiyaG0SbYc9KIIUBnmt6VfzRXl/kgn2Q0I8Iur9o?=
+ =?us-ascii?Q?bfRCzihboAwN15bcFCS7n6flLqrrLjpQOtUsb4mI/gbGpUagVe1dYZMe0KHq?=
+ =?us-ascii?Q?FOvSKQDHiB+rJIbnEVzZUtTEZ08A5ytLMIUiq2woLw1CgbmvdFAstPil3ODL?=
+ =?us-ascii?Q?duIM5rb9+tZidgFCmfCTyHuXMtz24681VTyt1vZaIs0pG6915kWILYCNfQt2?=
+ =?us-ascii?Q?nutaGvDqxQ48Ksg6eICgyEdOCCSjgQRYeBRon7MYWFUBrDhFQpVHrwfTuSDz?=
+ =?us-ascii?Q?z9Jl6AS7ObSveMCKQKmLvO5zydsewFl1IqZ8uVpmBfC3Kh96qDZdOFl8uBZ1?=
+ =?us-ascii?Q?YO0/sdxYaJiE+ruGS0y9cZxc5lEbJb7erU6EHnkALgAzQHELot2arkc3nBBm?=
+ =?us-ascii?Q?L4L2oBFlnWdybe2uEgg5e714u3hb3uS6NqZfy/QnXFwm0cDS+IYUDBK2BRKu?=
+ =?us-ascii?Q?19blMWqfrvN2gyv96tAFSjkaWURwj5oaNzwp775bIn2rRQKBLBO6G8jCnFiY?=
+ =?us-ascii?Q?imstOpx9tfvE9ZCrLfc4cafbQO4BziG2lDVM8vf36QOdZq3jAMVEL/hfYrBA?=
+ =?us-ascii?Q?eJknNs/GQ1yWdMudjhl4fVYmgiAdC/zzFbez4Z7tIm8itmkYmRFbf7Bswq1q?=
+ =?us-ascii?Q?MpJB6Lj03hQo761v7Vepm4/nGzmq/RHFlHoNfG3Lkj/rzexlJzWlufXWFZwS?=
+ =?us-ascii?Q?DL5WKYDXK+FNqNHLeTrVTqX2pRnBcdwO495dfoACqcOUjUh476TUwD/ZeO96?=
+ =?us-ascii?Q?dWIa+E1hHdKqWSGEXYPv/aOxqAJM1ZzuKJ+OtM7xpNSAe2rCIhyqcoZlkQfN?=
+ =?us-ascii?Q?N1sQU15u8Ws3QhohAwtI9T31gkYCSX2jQkhdnew6n/u4gWt27f4zqoRwtDWA?=
+ =?us-ascii?Q?/U/+DzIAcmJBkMveh4NH0UivhPmAYEqJ1t5l3KQJsIm3ICWNmlxM67uGXAd9?=
+ =?us-ascii?Q?7Ots0PAR8FR/p+y2YLu59ECqwmnGjULeT9KyixrpahXUEhte02Z+BgP583Gs?=
+ =?us-ascii?Q?id/UPDF/nw=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -62,484 +187,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 02:49:26 +0000
+X-Exchange-RoutingPolicyChecked: Ubgwf2/O3ZSyxTJgmKQBRaZSJSNzeMfyvCoNZ8bTJYTm88d2VKsGEH5apHujNokRmYk/lSVdxE87UYmajX3wFeIlUq2k6/qU+kDM7MFQWyFDXRr5n9pLMToDxQEh4vSQFaa50OZ2K9GkppektigUXMUXjfhicp0cCWKLKI9sWtjeuGsTg18BmrpO10RVLJnU7gKpPW6oM+adZ3QWR9I+weiwvlGrNzIrVQ7xSP1NV7OKzSoytqLHnVXTSydXw6UdmAgd/Pv564R/4VDTrtaBqDyi7cFBEoX2XlTAoltjBfSmTYCQX1lM76k3fieOV90ctt4scB4XY60MtKaCF8AlYQ==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4835.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e04bdc63-e72d-4772-6f3e-08df5fd63f01
+X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 02:49:49.4265
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: xgrMW/4xzYY4yqT2EPKSghrc0KzwZnv+SqJKRMo3Pd5y89z26mawMz/opt264BnpzgLajzOxTwtgY1ajLJR23Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV4PR11MB9516
+X-OriginatorOrg: intel.com
 
-Thank you for your contribution! Sashiko AI review found 12 potential
-issues to consider:
-- [High] PCI: unconditional SR-IOV rejection breaks non-IOMMU/non-ATS
-  bus/slot resets
-- [High] pci: AB-BA deadlocks from pci_rescan_remove_lock in bus/bridge
-  reset
-- [Medium] PCI: reset probe APIs mismatch SR-IOV rejection and mask
-  -ENOTTY errors
-- [Medium] PCI: pciehp: dropping reset_lock before pci_scan_slot() races
-  with bus reset
-- [Medium] pci: NULL deref of slot->bus in pci_try_reset_slot() before
-  NULL check
-- [Medium] pci: pci_dev_restore() re-enables device before
-  pci_dev_reset_iommu_done()
-- [Medium] pci: single-pass restore unblocks IOMMU and runs reset_done()
-  prematurely
-- [Medium] pci: PowerNV placeholder slots bypass SR-IOV check and IOMMU
-  blocking
-- [Medium] pci: unlocked bus and device list walks in reset IOMMU
-  helpers
-- [Medium] pci: TOCTOU between SR-IOV check and trylock races SR-IOV
-  enable/disable
-- [Medium] pci: global pci_rescan_remove_lock serializes sleeping
-  bus/slot resets
-- [Low] pci: misuse of mutex_get_owner() for recursive lock and wrong
-  quirk comment
---
+> From: Lu Baolu <baolu.lu@linux.intel.com>
+> Sent: Saturday, December 12, 2026 12:00 PM
+>=20
+[...]
+> TDX mode also prepares the IOMMU for trusted DMA. As described in the
+> TDX Connect architecture specification [2], VT-d provides:
+>=20
+>   1) A trusted DMA translation root table
+>      - A second root-table address register restricted to SEAM SAI.
+>      - The TDX module programs it with the root of the trusted DMA
+>        translation tables.
+>=20
+>   2) A trusted invalidation queue
+>      - A second invalidation-queue address register and dedicated
+>        head/tail registers, restricted to SEAM SAI.
+>=20
+>   3) IOTLB / DID isolation
+>      - The TDX module owns the half of the domain ID space with the
+>        MSB set. The host is confined to the lower half.
 
-commit fae7c6329f6fafdc5385c71de3776c8dbe488212
-Author: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+No need to talk about 1) and 2) as they are not touched by any code
+in this series. and nobody knows what SEAM SAI is.
 
-PCI: Block IOMMU activity during slot and bus resets
+let's just focus on the content necessary to help explain this series.
 
-This commit prepares and unblocks IOMMU state around PCI slot and bus
-resets, acquires pci_rescan_remove_lock across the reset sequence, and
-rejects resets covering enabled SR-IOV configurations with -EOPNOTSUPP.
+>=20
+> The intended TSM connect path initializes the I/O stack on the first
+> device connect behind an IOMMU. It then stays in TDX mode until TSM
+> teardown, avoiding repeated setup and clear operations on reconnect.
+>=20
+> While an IOMMU is acquired for TDX, the VT-d driver confines host domain
+> IDs to the lower half and blocks writes to its global command (GCMD)
+> and enhanced command (ECMD) interfaces. TDX guest and device flows will
+> be addressed in later series.
 
-> diff --git a/drivers/pci/hotplug/pciehp_pci.c b/drivers/pci/hotplug/pcieh=
-p_pci.c
-> index 65e50bee1a8c0..9f42cb2191507 100644
-> --- a/drivers/pci/hotplug/pciehp_pci.c
-> +++ b/drivers/pci/hotplug/pciehp_pci.c
-> @@ -21,6 +21,14 @@
->  #include "../pci.h"
->  #include "pciehp.h"
-> =20
-> +static void pciehp_lock_rescan_remove(struct controller *ctrl)
-> +{
-> +	/* Establish rescan_remove -> reset_lock ordering before waiting. */
-> +	up_read(&ctrl->reset_lock);
-> +	pci_lock_rescan_remove();
-> +	down_read_nested(&ctrl->reset_lock, ctrl->depth);
-> +}
-> +
->  /**
->   * pciehp_configure_device() - enumerate PCI devices below a hotplug bri=
-dge
->   * @ctrl: PCIe hotplug controller
-> @@ -36,7 +44,7 @@ int pciehp_configure_device(struct controller *ctrl)
->  	struct pci_bus *parent =3D bridge->subordinate;
->  	int num, ret =3D 0;
-> =20
-> -	pci_lock_rescan_remove();
-> +	pciehp_lock_rescan_remove(ctrl);
-> =20
->  	dev =3D pci_get_slot(parent, PCI_DEVFN(0, 0));
+details like this can be left to the individual patches. otherwise there ar=
+e
+too many knowledge points to be digested in the cover letter. this can
+just stay as a high level description about restricting the host accessing
+to certain registers when the IOMMU is put in the TDX mode.
 
-[Severity: Medium]
-Can dropping ctrl->reset_lock in pciehp_lock_rescan_remove() race with a
-concurrent bridge or slot reset and break hot-add enumeration?
+>=20
+> Known limitations
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
 
-board_added() checks link readiness in pciehp_check_link_status() before
-calling pciehp_configure_device().  Because parent->devices is still empty
-until pci_scan_slot() runs, a reset hitting this window skips the link wait:
+it'd be good to split below into real limitations (due to architecture)
+and TODO items. Now they are mixed together.
 
-CPU0 (pciehp_ist)                 CPU1 (bridge/slot reset)
-board_added()
-  pciehp_check_link_status()
-  pciehp_configure_device()
-    up_read(&ctrl->reset_lock)
-                                  pciehp_reset_slot()
-                                    down_write_nested(&ctrl->reset_lock)
-                                    pci_bridge_secondary_bus_reset()
-                                      pci_bridge_wait_for_secondary_bus()
-                                        /* parent->devices empty: returns 0=
- */
-                                    up_write(&ctrl->reset_lock)
-    pci_lock_rescan_remove()
-    down_read_nested(&ctrl->reset_lock)
-    pci_scan_slot()  <-- returns 0, link not ready
-
-pci_configure_device() then returns -ENODEV and board_added() powers off
-the newly inserted slot via set_slot_off().
-
-> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-> index 7c6f2aba81443..f376e4eab66e5 100644
-> --- a/drivers/pci/pci.c
-> +++ b/drivers/pci/pci.c
-> @@ -5168,12 +5168,14 @@ static void pci_dev_save_and_disable(struct pci_d=
-ev *dev)
->  	pci_write_config_word(dev, PCI_COMMAND, PCI_COMMAND_INTX_DISABLE);
->  }
-> =20
-> -static void pci_dev_restore(struct pci_dev *dev)
-> +static void pci_dev_restore(struct pci_dev *dev, bool do_iommu)
->  {
->  	const struct pci_error_handlers *err_handler =3D
->  			dev->driver ? dev->driver->err_handler : NULL;
-> =20
->  	pci_restore_state(dev);
-> +	if (do_iommu)
-> +		pci_dev_reset_iommu_done(dev);
-
-[Severity: Medium]
-Should pci_dev_reset_iommu_done() run before pci_restore_state() rather
-than after it?
-
-pci_restore_state() re-enables PASID, PRI, PCI_COMMAND (including Bus
-Master), MSI/MSI-X, and on Intel VT-d Scalable Mode (where
-device_block_translation() leaves dev->ats_enabled set) ATS as well, all
-while the device is still attached to group->blocking_domain.  This inverts
-the ordering used by single-device resets such as pcie_flr() and risks
-IOMMU translation faults or AER errors if the device issues traffic before
-pci_dev_reset_iommu_done() restores its domains.
-
-[ ... ]
-
-> @@ -5565,15 +5567,18 @@ static void pci_bus_save_and_disable_locked(struc=
-t pci_bus *bus)
->   * for the entire tree.  Parent bridges need to be restored before we can
->   * get to subordinate devices.
->   */
-> -static void pci_bus_restore_locked(struct pci_bus *bus)
-> +static void pci_bus_restore_locked(struct pci_bus *bus, struct pci_dev *=
-last,
-> +				   bool *do_iommu)
->  {
->  	struct pci_dev *dev;
-> =20
->  	list_for_each_entry(dev, &bus->devices, bus_list) {
-> -		pci_dev_restore(dev);
-> +		pci_dev_restore(dev, *do_iommu);
-> +		if (dev =3D=3D last)
-> +			*do_iommu =3D false;
->  		if (dev->subordinate) {
->  			pci_bridge_wait_for_secondary_bus(dev, "bus reset");
-> -			pci_bus_restore_locked(dev->subordinate);
-> +			pci_bus_restore_locked(dev->subordinate, last, do_iommu);
->  		}
->  	}
->  }
-
-[Severity: Medium]
-Does restoring, unblocking IOMMU, and calling err_handler->reset_done() in
-a single pass break multi-device iommu_group recovery in
-pci_bus_restore_locked() and pci_slot_restore_locked()?
-
-When multiple devices share an iommu_group, pci_dev_restore() invokes
-reset_done() on the first device while group->recovery_cnt is still
-non-zero for remaining siblings or subordinate devices, causing IOMMU
-domain or PASID/SVA attach/replace calls to fail with -EBUSY (potentially
-across pci_bridge_wait_for_secondary_bus() sleeps).  For DMA-aliased
-siblings, pci_dev_reset_iommu_done() also warns and prematurely unblocks
-the shared RID before the sibling is restored.
-
-[ ... ]
-
-> +static bool pci_bus_reset_iommu_supported(struct pci_bus *bus,
-> +					  struct pci_slot *slot)
-> +{
-> +	struct pci_bus *child;
-> +	struct pci_dev *dev;
-> +
-> +	lockdep_assert_held(&pci_rescan_remove_lock);
-> +	list_for_each_entry(child, &bus->children, node) {
-> +		if (child->self)
-> +			continue;
-> +		if (!slot)
-> +			return false;
-> +		list_for_each_entry(dev, &child->devices, bus_list) {
-> +			if (pci_physfn(dev)->slot =3D=3D slot)
-> +				return false;
-> +		}
-> +	}
-> +	list_for_each_entry(dev, &bus->devices, bus_list) {
-> +		if (slot && dev->slot !=3D slot)
-> +			continue;
-> +		if (dev->is_virtfn || pci_num_vf(dev))
-> +			return false;
-> +		if (dev->subordinate &&
-> +		    !pci_bus_reset_iommu_supported(dev->subordinate, NULL))
-> +			return false;
-> +	}
-> +	return true;
-> +}
-
-[Severity: High]
-Does pci_bus_reset_iommu_supported() regress bus and slot resets on SR-IOV
-systems where IOMMU reset blocking does not apply?
-
-pci_dev_reset_iommu_prepare() and pci_dev_reset_iommu_done() are no-ops
-when CONFIG_IOMMU_API is disabled or when a device lacks ATS or an attached
-IOMMU (!pci_ats_supported(pdev) || !dev_has_iommu(&pdev->dev)).
-Unconditionally returning false for any VF, PF with enabled VFs, or virtual
-child bus breaks existing callers such as mlx5_pci_reset_bus() with
--EOPNOTSUPP even when no IOMMU blocking would run.
-
-[Severity: Medium]
-Can walking bus->children, child->devices, and bus->devices here (and in
-pci_bus_reset_iommu_prepare()) without pci_bus_sem cause a use-after-free?
-
-pci_disable_sriov() is called without pci_rescan_remove_lock in drivers
-such as ixgbe (for example from ixgbe_remove() during rmmod or driver
-unbind), and it unlinks and frees virtual child buses and VFs under
-pci_bus_sem:
-
-CPU0 (bus/slot reset)             CPU1 (rmmod / driver unbind)
-pci_lock_rescan_remove()
-pci_bus_reset_iommu_supported()
-  list_for_each_entry(child, ...)
-                                  ixgbe_remove()
-                                    pci_disable_sriov()
-                                      ...
-                                        pci_remove_bus(child)
-                                          down_write(&pci_bus_sem)
-                                          list_del(&child->node)
-                                          up_write(&pci_bus_sem)
-                                          device_unregister(&child->dev)
-  child->self  <-- use-after-free
-
-The same race applies to virtfn struct pci_dev entries freed via
-pci_destroy_dev(), and to reading pci_num_vf(dev) without PF device_lock.
-
-> +static int pci_bus_reset_iommu_prepare(struct pci_bus *bus,
-> +				       struct pci_slot *slot,
-> +				       struct pci_dev **last)
-> +{
-> +	struct pci_dev *dev;
-> +	int rc;
-> +
-> +	lockdep_assert_held(&pci_rescan_remove_lock);
-> +	list_for_each_entry(dev, &bus->devices, bus_list) {
-> +		if (slot && dev->slot !=3D slot)
-> +			continue;
-> +		rc =3D pci_dev_reset_iommu_prepare(dev);
-> +		if (rc)
-> +			return rc;
-> +		*last =3D dev;
-> +		if (dev->subordinate) {
-> +			rc =3D pci_bus_reset_iommu_prepare(dev->subordinate,
-> +							 NULL, last);
-> +			if (rc)
-> +				return rc;
-> +		}
-> +	}
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Do PowerNV placeholder slots bypass both pci_bus_reset_iommu_supported()
-and pci_bus_reset_iommu_prepare()?
-
-On PowerNV, pnv_php_alloc_slot() registers initially empty hotplug slots
-with PCI_SLOT_PLACEHOLDER, which never matches in pci_dev_matches_slot(),
-so hot-added devices keep dev->slot =3D=3D NULL.  When reset_subordinate re=
-sets
-such a bridge, the dev->slot !=3D slot filter skips every device on the bus
-(leaving SR-IOV unchecked and last =3D=3D NULL), after which
-pnv_php_reset_slot() runs pci_bridge_secondary_bus_reset() across the whole
-bus with IOMMU unblocked.
-
-[ ... ]
-
-> @@ -5664,17 +5726,27 @@ EXPORT_SYMBOL_GPL(pci_probe_reset_slot);
->   */
->  static int pci_try_reset_slot(struct pci_slot *slot)
->  {
-> +	struct pci_dev *last =3D NULL;
-> +	bool do_iommu;
->  	int rc;
-> =20
-> +	lockdep_assert_held(&pci_rescan_remove_lock);
-> +	if (!pci_bus_reset_iommu_supported(slot->bus, slot))
-> +		return -EOPNOTSUPP;
->  	rc =3D pci_slot_reset(slot, PCI_RESET_PROBE);
->  	if (rc)
->  		return rc;
-
-[Severity: Medium]
-Can pci_try_reset_slot() trigger a NULL pointer dereference on slot->bus?
-
-pci_reset_bus() reads pdev->slot twice without pci_slot_mutex or
-pci_bus_sem, while concurrent hotplug slot teardown clears dev->slot under
-those locks without taking pci_rescan_remove_lock:
-
-CPU0 (pci_reset_bus)              CPU1 (hotplug slot teardown)
-pci_probe_reset_slot(pdev->slot)
-                                  pci_destroy_slot(slot)
-                                    pci_slot_release()
-                                      down_read(&pci_bus_sem)
-                                      dev->slot =3D NULL
-                                      up_read(&pci_bus_sem)
-pci_try_reset_slot(pdev->slot)
-  pci_bus_reset_iommu_supported(
-    slot->bus, ...)  <-- NULL deref
-
-Previously, pci_slot_reset() checked !slot before dereferencing it.
-
-[Severity: Medium]
-Should pci_probe_reset_slot() and pci_probe_reset_bus() reflect the SR-IOV
-rejection, and should the probe check run before
-pci_bus_reset_iommu_supported()?
-
-Because pci_probe_reset_slot() and pci_probe_reset_bus() still return 0 on
-SR-IOV topologies, callers like vfio_pci_dev_set_resettable() advertise
-hot-reset support to userspace only to fail with -EOPNOTSUPP at reset time.
-In addition, running pci_bus_reset_iommu_supported() before probing
-resettability in pci_try_reset_slot(), pci_try_reset_bus(), and
-pci_reset_bridge() changes the error for non-resettable buses or slots with
-SR-IOV devices from -ENOTTY to -EOPNOTSUPP.
-
-[ ... ]
-
-> @@ -5711,17 +5783,26 @@ static int pci_bus_reset(struct pci_bus *bus, boo=
-l probe)
->   */
->  static int pci_try_reset_bus(struct pci_bus *bus)
->  {
-> +	struct pci_dev *last =3D NULL;
-> +	bool do_iommu;
->  	int rc;
-> =20
-> +	lockdep_assert_held(&pci_rescan_remove_lock);
-> +	if (!pci_bus_reset_iommu_supported(bus, NULL))
-> +		return -EOPNOTSUPP;
->  	rc =3D pci_bus_reset(bus, PCI_RESET_PROBE);
->  	if (rc)
->  		return rc;
-> =20
->  	if (pci_bus_trylock(bus)) {
->  		pci_bus_save_and_disable_locked(bus);
-> -		might_sleep();
-> -		rc =3D pci_bridge_secondary_bus_reset(bus->self);
-> -		pci_bus_restore_locked(bus);
-> +		rc =3D pci_bus_reset_iommu_prepare(bus, NULL, &last);
-> +		do_iommu =3D last;
-> +		if (!rc) {
-> +			might_sleep();
-> +			rc =3D pci_bridge_secondary_bus_reset(bus->self);
-> +		}
-> +		pci_bus_restore_locked(bus, last, &do_iommu);
->  		pci_bus_unlock(bus);
->  	} else
->  		rc =3D -EAGAIN;
-
-[Severity: Medium]
-Can a concurrent pci_enable_sriov() or pci_disable_sriov() race the gap
-between pci_bus_reset_iommu_supported() and pci_bus_trylock()?
-
-Drivers such as ixgbe call pci_enable_sriov() during probe without holding
-pci_rescan_remove_lock, so VFs can appear before device_lock is acquired:
-
-CPU0 (pci_try_reset_bus)          CPU1 (ixgbe_probe)
-pci_bus_reset_iommu_supported()
-  /* no VFs yet, returns true */
-                                  pci_enable_sriov()
-                                    sriov_add_vfs()
-                                    iov->num_VFs =3D nr_virtfn
-                                  /* releases PF device_lock */
-pci_bus_trylock(bus)
-  /* succeeds; virtual-bus VFs
-     left unlocked and unblocked */
-pci_bridge_secondary_bus_reset()  <-- resets active VFs
-
-Similarly, ixgbe_set_interrupt_capability() calls pci_disable_sriov()
-without pci_rescan_remove_lock or device_lock, which can trigger
-iommu_release_device() during prepare/restore (use-after-free on
-dev->iommu_group) or unlink last and break last/do_iommu pairing.  The same
-check-then-trylock window exists in pci_try_reset_slot() and
-pci_reset_bridge().
-
-[ ... ]
-
-> @@ -5788,9 +5885,22 @@ int pci_bus_error_reset(struct pci_dev *bridge)
->  }
->  EXPORT_SYMBOL_GPL(pci_bus_error_reset);
-> =20
-> +static bool pci_rescan_remove_held_by_current(void)
-> +{
-> +	return mutex_get_owner(&pci_rescan_remove_lock) =3D=3D (unsigned long)c=
-urrent;
-> +}
-> +
->  int pci_try_reset_bridge(struct pci_dev *bridge)
->  {
-> -	return pci_reset_bridge(bridge, PCI_RESET_RESTORE);
-> +	int rc;
-> +
-> +	/* FINAL quirks can call back here while their caller holds this mutex.=
- */
-> +	if (pci_rescan_remove_held_by_current())
-> +		return pci_reset_bridge(bridge, PCI_RESET_RESTORE);
-> +	pci_lock_rescan_remove();
-> +	rc =3D pci_reset_bridge(bridge, PCI_RESET_RESTORE);
-> +	pci_unlock_rescan_remove();
-> +	return rc;
->  }
-
-[Severity: Low]
-Can explicit locked and unlocked helpers be used instead of emulating a
-recursive mutex with mutex_get_owner()?
-
-mutex_get_owner() is a diagnostic helper intended for hung_task, and
-repurposing it here also forced adding a CONFIG_PREEMPT_RT stub in
-kernel/locking/rtmutex_api.c.  Also, the comment in pci_try_reset_bridge()
-is inaccurate: its only caller is reset_subordinate_store(), whereas the
-FINAL quirk (quirk_reset_lenovo_thinkpad_p50_nvgpu()) calls
-pci_reset_bus().
-
-> @@ -5813,8 +5923,16 @@ EXPORT_SYMBOL_GPL(pci_probe_reset_bus);
->   */
->  int pci_reset_bus(struct pci_dev *pdev)
->  {
-> -	return (!pci_probe_reset_slot(pdev->slot)) ?
-> +	bool need_unlock =3D !pci_rescan_remove_held_by_current();
-> +	int rc;
-> +
-> +	if (need_unlock)
-> +		pci_lock_rescan_remove();
-> +	rc =3D (!pci_probe_reset_slot(pdev->slot)) ?
->  	    pci_try_reset_slot(pdev->slot) : pci_try_reset_bus(pdev->bus);
-> +	if (need_unlock)
-> +		pci_unlock_rescan_remove();
-> +	return rc;
->  }
-
-[Severity: High]
-Does acquiring pci_rescan_remove_lock inside pci_reset_bus() and
-pci_try_reset_bridge() introduce ABBA deadlocks with existing callers?
-
-Hot-unplugging or removing an open VFIO PCI device deterministically
-deadlocks because removal holds pci_rescan_remove_lock while waiting for
-userspace to close the fd in vfio_unregister_group_dev(), and closing the
-fd calls pci_reset_bus() under dev_set->lock before completing
-device->comp:
-
-CPU0                              CPU1
-----                              ----
-lock(&pci_rescan_remove_lock)
-                                  lock(&dev_set->lock)
-lock(&dev_set->lock)
-                                  lock(&pci_rescan_remove_lock)
-
- *** DEADLOCK ***
-
-CPU0: pci_stop_and_remove_bus_device_locked() -> vfio_pci_remove() ->
-      vfio_release_device_set()
-CPU1: vfio_device_fops_release() -> vfio_pci_core_disable() ->
-      vfio_pci_dev_set_try_reset() -> pci_reset_bus()
-
-The same lock-order inversion affects sysfs kn->active
-(reset_subordinate_store() and lpfc_board_mode_store()), driver workqueues
-and devlink->lock (r8169 rtl_task() and mlx5 fw_reset), and device_lock
-(vmd_probe() -> vmd_enable_domain()).
-
-[Severity: Medium]
-Does holding the global pci_rescan_remove_lock across sleeping bus and slot
-resets serialize unrelated PCI hierarchies?
-
-pci_bridge_wait_for_secondary_bus() sleeps 100 ms to 1100 ms per healthy
-bridge and up to 60 s in pci_dev_wait() for an unresponsive device.
-Independent resets on disjoint buses (such as concurrent VFIO hot-resets or
-multi-VMD probes) now serialize in O(N) time, and a single slow device
-stalls all unrelated PCI hotplug, SR-IOV, and sysfs rescan/remove
-operations system-wide.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797906038.gi=
-t.jiangtianfeng@linux.alibaba.com?part=3D1
+>=20
+> - TDISP connect operations are not fully implemented yet. TSM registratio=
+n
+> is
+>   currently disabled.
+>=20
+> - TDX TDISP is not supported when Dynamic PAMT is enabled.
+>=20
+> - DMAR hotplug of TDXCS-capable IOMMUs is not supported.
+>=20
+> - tdx-host now depends on CONFIG_PCI and CONFIG_INTEL_IOMMU.
+> Disabling either
+>   also disables its existing version reporting and runtime update service=
+s.
+>=20
+> - The VT-d syscore suspend guard does not cover hibernation-only
+>   configurations (e.g., CONFIG_SUSPEND=3Dn, CONFIG_HIBERNATION=3Dy).
+> Addressing
+>   this in a separate thread is planned.
+>=20
+> - A failed TDH.SYS.DISABLE may leave an IOMMU in TDX mode, causing a
+> kernel
+>   panic during shutdown. Refining the IOMMU shutdown path in a separate
+>   thread is planned.
+>=20
+> - Dropping VT-d PMU counters with inconsistent capabilities leaks their
+>   capability arrays. A separate fix patch is planned.
+>=20
+> - VT-d PMU overflow status may remain pending after unregistration. A
+>   separate patch clears this before the PMU is re-registered.
+>=20
+> - According to section 2.5 of the Intel TDX Connect Architecture Specific=
+ation,
+>   certain PCIe Root Port and Root Complex registers are also locked by
+>   TDH.IOMMU.SETUP. Addressing this in a separate thread is planned.
+>=20
