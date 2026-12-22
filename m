@@ -1,62 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797911233;
-	b=yPSBe6Kww0shU9mj2TMRYrmhYPsmxQ2GivkqhxqUHFoFVugpmGonyoPdBSN8kseyTiJu
-	 H/cRSl6AEMRhMHOujqgaoTnr5H8rZ432DaDbD20SewdOBjL8EezXEyHE2P7StGjCArF6/
-	 A1rRrN1bT91BpmiEOz2fiGCDmj2WlGMpGKxRUgE1d165/oN910qFHiuw/VldE7lGqLtpK
-	 okYG2xtvCC+mwW5jw7EAkoION5ut0z24SbBDIIT+P4yhuJxzmKkK8E7EhI6YDKCrxcTKO
-	 MOMVcw7wEiZJWih08VvKhBSn0UR+HKoSJnA09Rz2Wiw+IK1Xdvg0XQl2nuHpX2XDHlQ==
+	t=1797911343;
+	b=ATbr3dUj256zTRAZKNfQrEEyHu1Wm0XLcIOHZETsVWJR6GfgEottwR/udkMNu2Egslkv
+	 Nr6O2xSpxM3qR0yU9zNU0bZ5sp7Yam4QN9qjr8RqU2i9zqUnjdji+bXCAXTmo1pcTIkrS
+	 3cBAwdOHLQYcmf/69mYwrCSpA/qDBTlrbT/4vhRk1lU0DzYEg4RKbCBeHy5Ydo8k59mPt
+	 wKQ3t/b6SlfVjz3pc5YU9tkSoLiFRkIR2cfxcWuy5EcQ3sQyy4zt7vsxpA8p51fm03nUJ
+	 lXicmBlki0ALIU2gAQBhXTBX6H8ENN4l32GuGUUnMDi6qSejdh8my9AhqCSNyqvHCEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797911233;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=djC5Bau1juOKsqKytY8EcjwPPPpHXHrCGkL18OJr8II=;
-	b=g+gn8CbZzw0kjBO9NL+MdN95iOFTB27tXTsAn2ptpywi9AAcnSdZvxWZ5O7MmS1a9LK4
-	 yKoO4EivpChm/6Nz2ZjveFaq1Zrxqg38GTcetOVkpd07FQuXftLqQDBOUq2Eh2armSxuT
-	 gOcraEEvQ/mv6Q1eW5FXFzpD67ENrgbmDAFT3NcBYy7veWBEd2rlRkqIRCyY+kMEo5DeC
-	 zkpI8FtShrBTlTibDvV/iFV/uMqTCA9FdWVdhC++VxiV26DisLldWEe9KRUG1R8F7TGOI
-	 CgHg3q49BfXz4quzDSWyDlsg56Bf/fKd+855Ao/Am6hddH9YGnI8dokfZ9i3nh+mbxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797911343;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=yM7OJ92yJQQeeS4ptQ2J5xSM4aFth45hf/M3g7yn0fU=;
+	b=uGOqIHpCSjKWC/Ep79+jVFCwFK60MhT6Fnt3CxMDQ1uSpH//Rby249u0rYuo8TwC9j9a
+	 nHV/5GVei5t301sZOwmp4jKvCSZivCoIQhenrpfuNRNWmdFy+dsb65Oi1llMiGjU71wPR
+	 1j9xdy3Mv4tdi5PTI3YSvRSOfrTIXWMtACgLpSWsJnaeBKioJ9jePlCraq94XagszPdao
+	 3tc8BUsdGY5KDke3IEHhbEpW5LGMIKxoK+MHpH/PpaJP/I74ECDn+kfu8fqnjNaoWZMgK
+	 pVum2PZjsYXP3WB0AhmkB3urHFyNolyfqhPIDIzUbBZEiArFNX5/6Y6buPEdc/9/ncg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="L/nRrE6e";
-	arc=none smtp.remote-ip=115.124.28.219
-Received: from out28-219.mail.aliyun.com (out28-219.mail.aliyun.com [115.124.28.219])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HoNo0z5C;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC0A8606A336;
-	Tue, 22 Dec 2026 03:47:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC0A8606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2579606A31A;
+	Tue, 22 Dec 2026 03:49:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=L/nRrE6e
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797911224; h=From:To:Subject:Date:Message-ID:Content-Type:MIME-Version;
-	bh=djC5Bau1juOKsqKytY8EcjwPPPpHXHrCGkL18OJr8II=;
-	b=L/nRrE6e3RtSHq2aFRN64OJoXfAz0Os5W99XayiwOdAMow+gxh94WMvouLgKKe/5i2XsOs8Feu7M0y5yuYoUU9Z1m2Ehod9IcuuCP7z9u7/T8jOtuKu6P1faPIVmDqQ2NY9NBMsMc/Ou9RzacTq8/8j9wCqSWWfu6QQOQ8xhaOE=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1081458|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.174697-0.0113384-0.813965;FP=18438514479644901112|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kTHyAR3_1797911223;
-Received: from 127.0.0.1(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kTHyAR3_1797911223 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 11:47:03 +0800
-From: Guo Zihao <guozh23@xiaopeng.com>
-To: Lino Sanfilippo <LinoSanfilippo@gmx.de>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: slicoss: make the firmware size checks match
- what the loader reads
-Date: Tue, 22 Dec 2026 11:47:03 +0800
-Message-ID: <179791122316.2095056.3172654605803541711@xiaopeng.com>
-In-Reply-To: <75e07724-43ef-47a8-9c7e-76a5f7f7ea66@gmx.de>
-References: <20261218022405.136461-1-guozh23@xiaopeng.com>
- <75e07724-43ef-47a8-9c7e-76a5f7f7ea66@gmx.de>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HoNo0z5C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 824981F000DA;
+	Tue, 22 Dec 2026 03:49:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797911342;
+	bh=yM7OJ92yJQQeeS4ptQ2J5xSM4aFth45hf/M3g7yn0fU=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=HoNo0z5C3SciIOtFl/GHotFBTxDI5oa/4evt4p8OCgHkd7EQJKE2kXl15vLxUYGTV
+	 NOXr/62qW0Foe1ZrobcohK1WtivKCpSxiymYucagdyxSJ1hZiTwvYTK+XHckuuTBqa
+	 8RL4aNfkEXd7gYDjtfnQWxQO7emkSRXcyZGeWu4t9wKTfU8k/i2YHW6MlCnFw33VUT
+	 NVyydY4C3XqqPoD5LmtRcGLJFws5Pue6PRDepMNBesV+rluSbNJUfkGkfz8CMtG3Kt
+	 h8juVzrL1epmDN1gxCTzWPUkF/PAgKksuLJ7O19Rg2LhXu9HKlgaT/wiFW9Bl4Gwc8
+	 bDo9RLgAyq3rQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,30 +49,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 00/20] PCI: Index saved configuration space by
+ offset
+From: Pasha Tatashin <tatashin@kernel.org>
+To: David Matlack <dmatlack@google.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ linux-scsi@vger.kernel.org, liveupdate@lists.linux.dev, 
+ Alexander Graf <graf@amazon.com>, Alex Deucher <alexander.deucher@amd.com>, 
+ Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>, 
+ Josh Hilke <jrhilke@google.com>, Kenneth Feng <kenneth.feng@amd.com>, 
+ Lukas Wunner <lukas@wunner.de>, "Martin K. Petersen" <mkp@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Oliver O'Halloran <oohall@gmail.com>, 
+ Pasha Tatashin <pasha.tatashin@soleen.com>, 
+ Pasha Tatashin <tatashin@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Samiullah Khawaja <skhawaja@google.com>, 
+ Shuah Khan <skhan@linuxfoundation.org>, Simona Vetter <simona@ffwll.ch>, 
+ Sourabh Jain <sourabhjain@linux.ibm.com>, Vipin Sharma <vipinsh@google.com>
+In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
+References: <20261215215406.985352-1-dmatlack@google.com>
+Date: Mon, 21 Dec 2026 22:48:44 -0500
+Message-Id: <179791132439.2593083.15168874456076528964.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2669; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=y/hA7OUTKIoU5b+ffaPImibTLFgMWytyzxSsAyBGgaI=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfMrPjyOm/L1DjmVQNNRqICayez4miF5Fcp0z
+ wQ4DOzxGc6JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaynzKwAKCRC7dyhM23N6
+ 3g43EAC/XB1big7cmzLG3TJl9NZiQtVDeK+xjAJjWflyOao1XGgcv+xEY6EMAZ0M2oP/RbDrPNP
+ dG4hIAEt+qgXWslj3Jjo3iQD81hhdjCxpxgkqIYmQmiveUHh89U6tUnSOvArLj9OanSgl0z4xV+
+ cx/+WRk+tPvSsVNAEo3y5tJman4WrKZrTRR4IvH9DlrcnLYXLjQTJ9O5PGnA/3SJ9tLQsLAPH/G
+ mjJyKM+3NpMN1UflMCyuTdIByE9y3qoFf0H3zhV9nhbpgwBlg+sb2d5OSLISbcbpDHs3TaBV+aI
+ sUTirsyGwjDV75/yw0YQEAUXW9eH73rtK+cv61zEEeBNcLJIpFbOYTuhL/MCXS4bzR6gFRvPLl+
+ SPIiqYVfg5ZGQDwU55GR/bEQLbQLGRc1yS7nBa+un2l4hSU00d/p/napqnxbmSkw0Wrmi98ohHO
+ 1XWZfyig67OvcGQOmvfrlQIn8ZRXUvxYyRs0M7sPya57a2ve4es821yrE9ANIZw5WueAhyY6h4I
+ p/EMpVHBuZGJR9zA1RYfc8bSBdxtONZovpq8F39q/KKYZRGQBre6t0Fmu0TZA36GhESBq5A9z9M
+ n6vHV7dijvWX3hv8/ZSgE5gMsMqRKILDqaZdSZiCKT1ERp58Md6VbzhCbqHkO1EO0xLzmpm44q9
+ 4EvTNgbfUZrhC6Q==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-Hi Lino,
+> This series can be found on GitHub:
+> 
+>   https://github.com/dmatlack/linux/tree/liveupdate/pci/savedstate/v3
+> 
+> This series replaces the per-capability save buffers and
+> pci_dev.saved_config_space with a single per-device store of saved
+> configuration space indexed by offset, lays out struct pci_saved_state
+> the same way, and adds helpers for drivers to preserve struct
+> pci_saved_state across a Live Update.
+> 
+> The main motivation here is Live Update. VFIO snapshots a device's state
+> with pci_store_saved_state() when the device is first opened and
+> restores it with pci_load_and_free_saved_state() when it is last closed.
+> A Live Update can happen in between, so VFIO needs to pass this state to
+> the next kernel.
+> 
+> This is not safe today because the layout of struct pci_saved_state is
+> defined by the kernel that produced it: which capabilities get a record,
+> how large each record is, and what each word in it means.  Nothing ties
+> a saved value back to the register it came from, so preserving it as is
+> would turn the private layout of every capability save buffer into Live
+> Update ABI [1]. Indexing saved values by configuration space offset
+> makes the layout a property of the hardware rather than of the kernel
+> version, so it can be preserved as a bitmap of saved DWORDs plus their
+> values, and the next kernel can decide per register what to restore.
+> 
+> [1] https://lore.kernel.org/linux-pci/aukvTvnfyAvahb51@google.com/
+> 
+> The same change also makes saving and restoring capabilities simpler
+> and more robust:
+> 
+>   - Capability save buffers were allocated at ten sites (plus one
+>     hand-built by a quirk) across three phases of a device's life, and
+>     four of them (AER, DPC, PTM, TPH) ignored allocation failure, so
+>     nothing in the PCI core reported which capability went unsaved. Now
+>     a device's saved state is allocated at one point during device
+>     setup, and a failure is reported.
+> 
+>   - Each capability's save and restore routines had to walk the same
+>     registers in the same order through a buffer cursor, and code
+>     elsewhere had to know which entry held which register. Now saving
+>     is a single pass over a bitmap of reserved registers, each restore
+>     routine names its registers by offset, and the common logic lives
+>     in one small helper library (drivers/pci/saved-config.c).
+> 
+> Outside of the new helper library (about half of which is comments),
+> patches 1-19 remove about 180 lines.
 
-Thanks for testing this on real hardware -- you are right, the extra
-padding requirement breaks the driver.  Indeed both main images are
-exactly datalen bytes long: gbdownload.sys is 98324 bytes and
-oasisdownload.sys is 81940 bytes, which is 4 + 2 * 8 + 32768 + 65536
-and 4 + 2 * 8 + 16384 + 65536 respectively.
+The series looks fine, as agreed it earlier, it should go through PCI 
+tree, but the live update aspect is OK.
 
-v2 is posted separately and follows your suggestion: the padding
-requirement is gone, the low and high instruction words are read in the
-inner loops instead of being pre-fetched, and the second pass advances
-the read index by the section size when it skips a section whose start
-address is below 0x8000.  The fix for slic_load_rcvseq_firmware() is
-unchanged.
+-- 
+Pasha
 
-One difference from your suggestion: instead of size_t, the sum is done
-in u64.  Sashiko pointed out that size_t is 32 bits on i386 and ARM32 as
-well, where the sum could still wrap; with u64 it cannot.
-
-I have checked the loaders in userspace against the four firmware images
-from linux-firmware: the reads now stay inside the images and the write
-sequence of the first pass is unchanged.  Not tested on real hardware,
-so if you get a chance to give v2 a run on the card, that would be great.
-
-Thanks,
-Guo Zihao
