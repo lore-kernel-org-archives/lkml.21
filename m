@@ -1,68 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797917648;
-	b=zwXJ6VliQwbHe8SpeD7Iwn+07TU6X1jLXqhWSAxM1vJhidaN0wjwvs/zr1SwFvs7T/+j
-	 u2QzhXqZ9k+4ZyA6etTq44JzbeasGabpTPl/lIJ+Ei1W6hSbHAbmZwGzIlFDrJRc+fhXZ
-	 wyDHw37Zy3oIJ9esAoyFKOQtIS3RqWXFqWR2yUJTsWitlNQ6XBmxqB1I/FHL+dzeBzEeU
-	 8mSjnUfsHiWyuEXAfZFQVpNLye4U3d/wt8CbX1kfdUwvomp7dG/93MavOVRdFVOWMpDvl
-	 tHpwc2I3MA1ds/YkT4PK2T2jJdwZRDqjHDLI3GH1bFxkLG8+8oommvMvLsIumKfHMcw==
+	t=1797917792;
+	b=SjaA65JzgCB6WtzniqoBo+ktBeI9IijzKJn5XCzrAADQy9zZQFGc706uPimnaNbcIN2S
+	 zWf6A6kjio25gf0EWyfyoZFUyJ6n9aQlpNHvBW8hczg7xRZYENn53Hn32MsLfEi0EFGm0
+	 /3t19x9qK41/De1S8JbTtNwVWUFcLLw7n80smCFyU7IzHgnUFBvhZfSAbNAylmLf8RxQb
+	 Z95fgFu8FV8izqMP8e2FiCkkwx5C8T9exvHjAgpOwRuYx9EGg2MGvqEyBEV55HgZxUL9h
+	 0IDaAEOkwHwEDB/MvcjHUReTOnwX/cimSFL0k113krI0M8x3HQuX/AB/H728aeZNM0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797917648;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=n/PYlN4xqAluZT9b2ZIGol7Rg/0k8s2HH9lMtJK9ks4=;
-	b=ZhjU/YG2vJRRd98f6wWiEFeldA5GC95b3rINNDPwun97BpqByf6sSEfa9zHfU31O8i5S
-	 qqU816BtwlFJXG/eQGytjB8m/e4tT6YFxQpljmqUdTr1l9zDzbpHt8g2uWmNMUTMcyxow
-	 31rmXXPdmNT64n6y0eGikpVaWm1Eg/ZYM0an1y1i6MnCzGUmY6B21xb5S1QIM8QcMVoEj
-	 JTt31k8WIKZoavFPtVPZ8BMBYM3n+yztYTKXUmfIkbS2lMdyTpTwz1bRg1AItUnUQ73xC
-	 I4sCD+Eq4xttMIDYKpDTHz0orxnjOjl8nOJEEbpnOnRwr3wCGnQObVkSxkATsJvwhJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797917792;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=CinCDuyWsrjIrp8DwK0aWXiV11YpKCMDkFDemUJrmiI=;
+	b=jmv+uwvFDmvdNQiPxtvGTo2lt9QqMviKH65kkmeSKXQXP4ej//foL0gsep/HvvuWQ8w4
+	 afJMvwsn8YIwE50gK8KdptgmpsCjmynFAvklkdz2KTFaeaz+7TYZQguSn4QZDjxN998ZL
+	 GbN9P5wYZD5ABLT50HFD9JDyhRNeFFwY7v2Tr3yShqfNzavz60DzQmH5wotKG0EVcTU9/
+	 xfu/IiN5LshuDrvh2Hw+ofz/0xk+ALlHTl0/gfjKARWDTDF7xXw3LSVs1j9lkBugzaE+o
+	 gt27sfB5/oNIXS22Wvf1WEn1q5wYxjDKixvQ7A4imoejK4y5gtuYXWPUqM+xoCpItAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ipcS6pZ4;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gahingwoo.com;
+	spf=pass smtp.mailfrom=gahingwoo.com;
+	dkim=pass header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=mARUPKYn;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qZMjuuKf;
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A40C7606A333;
-	Tue, 22 Dec 2026 05:34:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A40C7606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AA05606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:36:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AA05606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gahingwoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gahingwoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ipcS6pZ4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797917648; x=1829453648;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=E1wI7SsPg4nm/25yNVURBwNyrsrZRzEnRtGdZupHBUo=;
-  b=ipcS6pZ4niMRi1TXRnMC3gC7VO3+qtP6Xq8ogU96mHwS0SsP7sofHC7B
-   nFWkF6HXq+A66tvgvl8VqyPwz6ZSJIm1QbJHnT0ieevGLHRwoF8G6Mg07
-   QF9bc6zeJKD+K9/5ysHWAqtFcTSsRomBk2Zgu95aPP4c7Y2kmN1JHfIn7
-   AGrAT7oVOViVR0AqpUB4auJ5cIT7AiZbeYOmnAQX+978JaZxUkNyh1/nl
-   yqdhaWeYgffWRywgZHtv5YcuWKhZ4XpmO42p1FpJ2Cs7UX95cQoGdFF8w
-   C2Qz5GmJT3SoKmWNGHuKoB9L+FyOZo1sQqw9DM6kuen2Xsnghjv1gezW5
-   A==;
-X-CSE-ConnectionGUID: n4UukJgXRnabKUQY92+ktQ==
-X-CSE-MsgGUID: +0NGSmclQvmvh1p6zVDdcg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="225498"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="225498"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:34:07 -0800
-X-CSE-ConnectionGUID: O8jiQTZhSWaLeDL7prY1eg==
-X-CSE-MsgGUID: /8FH1SpmSUiXgTfXFsJXfQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="19497842"
-Received: from soc-5cg2134p5m.clients.intel.com (HELO [10.238.3.131]) ([10.238.3.131])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:34:03 -0800
-Message-ID: <530a9120-6806-40e6-a131-48aa8824a195@linux.intel.com>
-Date: Tue, 22 Dec 2026 13:34:00 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=mARUPKYn;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qZMjuuKf
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.phl.internal (Postfix) with ESMTP id BC72AEC029C
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 00:36:31 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Tue, 22 Dec 2026 00:36:31 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm3; t=1797917791; x=
+	1798004191; bh=CinCDuyWsrjIrp8DwK0aWXiV11YpKCMDkFDemUJrmiI=; b=m
+	ARUPKYnHcwtAZhRfOtmgTLOhEOQwcWnV3RB+ejgUcE8wWJZ7HvPXYEK8kOUVwFSw
+	djNWj5L0+TwEQzV8B1OItbcOFE/o+DVevFt4yVQoWtldfkeHXpXwoZyUwvo7OBj/
+	ylStOFPNKE4E0jzbRGgHlPUOX8x48aW8SUp1k6WQ9dmHVwYwifgWRhk815rk7pmF
+	i6mbMcBaoDL513YUYXAACaQAEVEYshWTwtrD/JWshYyuMw/o3j6c6eUwLd6tMoX/
+	iE3ZDEwyfyDFfXH4zJwJg9Vbv8O2z3IzNUeiJqzjBg4Q/4fpwCSVi3W9I4TDl5VJ
+	hr9aH8eN6p1EK8pXTHU4g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1797917791; x=1798004191; bh=C
+	inCDuyWsrjIrp8DwK0aWXiV11YpKCMDkFDemUJrmiI=; b=qZMjuuKfyuIx62VhT
+	99Wo/nzWaGaXISYTCRv2ePpaj4GW4YlZyLOvOBFCpK2PRY0tespik/SzOAoel4Ip
+	xrBK+mtORtW+4R3nSJj+nlBZyonzzHpgO8Kccj9C8nnxKqmUYpEojIOKyW1wZ6t3
+	FNhXuP2dIRv0/Ft9aoRM2bu/3cHepwa2JWaqCSh2Ep6uuIKWa8Zxpt4RFlTE2tqp
+	C6NBbciH8FxuUOubZVmZkJniDcSPSMl/pOl2v26cWC1Dqc/2oeIyixy+IH717fz/
+	IdzCj5xHktPqYo+yzmdjictXkL9owUeJEYDopcK4rmkhfsktdGBXZBSNOOaiwTJk
+	4FF3g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=gahingwoo.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797917791; d=gahingwoo.com;
+	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:QlBU9FuXR/JDnBxveV/g/SUJ26BbH7cpK304ybhxGc7LeMr
+	Xj7vJMAfR8Xkrv2jaLFgeXSW4WKZuSdtXAyr9Il0LxFeyp8/qZwVJwuYoxN03q97
+	fyRHnWIdHZJ18ov7jwTCm+YktOz1n/G2SXZZAAjFEhMEbZoj3BnqM6pZIRbl7N3N
+	ONNbOTCWYImuSmpIwA74TBEftBGLdU+dbbC+ez5KRFfsBFU7ah6y0sh5+fX7qu79
+	AD9pkP7X4o+DSaX3ZuiavUp1tDsMaPJnS3XWvSo0cf0RJjiuGDESNjH7XoZNXW9I
+	oW5whkP6p8vhZM8pUctzEwBQOS85wDnbzfOhrhw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:Gmo1Du8ubwjcuPWfIFEl1RbriZdVVmbGBbvU/1W0Gys=:HBuTeh+XM51WN4MQGsfTkMJHup0vR1XJ1edosceLhPo=;
+X-ME-Sender: <xms:Xwwqa1wBA32YRyFGE6SeYAC1PsYG9TWmH1yqJr0uxSKJ4B98pc9pig>
+    <xme:Xwwqa-qHtscnlbpjPSxnZcleBHsVTpt4Q5qs5aSp2lvoXwvlG8zsoHlTSLbZcy7QV
+    cGI60O38dXwTcGJ3Nml-yl1NP_C8ccvjQ-av7e3SNG-9uV0TlC2Vfls>
+X-ME-Received: <xmr:Xwwqa31Yiw7P-CO1J3pLrS5fXQaxk5JjhPWwbL3qoWzBtWrUZzmXGA9m_8OLbj_hO7PURMluvvUjSO7BDGqB99OGYNgjViRT8AddBFYJIw>
+X-ME-Proxy-Cause: dmFkZTEjptFSMQNChIt2qBdJWbt98n/FSvtZSFO17O2fWA8zFFtt02N4vOnQ0btcg36Foq
+    MN8JD2wqHU8Bbp+uNeoGE93Z+27dO3O0gUHdJvAuGGgVGD1Y0vn6OMeApYC/rfEDce6dLu
+    /XobOHdbpHZzMGRthcZq2hi1HtxTyEWXLRvoiPxCLFiwTd11KvESV05OnNQAKml6eJpH9h
+    6lVcIxPIc5zilxUMMUjY7xs/eSw7J6HG3tk9dqYhH7ldnxqg3O85C2bizH9LKfGgUReYVY
+    fYWXeJGfL+OFqxGsg+rXLrMwI8/KQ0A0tvDgCbodUpla9SICInvnxzql3nhkFq+DoQyxNl
+    1XldbOPYeXFvpaUOxsTxYx8nJixZWZT4nXgjHlHTIgQSJN936Ne9WESoE04XH9XQIEPV+6
+    JPehGbBd1iSLyP109KiiNuFZiMv0dYL7pAmgvMs7KM3Ew4CYtC2Ct5h5ycDoMPZeFZA/wA
+    I0CFZfRp0Ld99bqY0wV1bw93XIInehg2dCiZYtF8yLWU3qIq2UC9P+6komb2UZLldwXtCf
+    OD6/pguJcExM4bbcU1E3sLe/9+vyJNDWBtVvoEp9pwxdW0m7jMO0PC8rCvCVMKNO3ivLma
+    lQKhTwKD/u6xgcBVCXoJE6JNOTCsjRuGKr6C9df2xCs/TYI9wULDjuEiGtSQ
+X-ME-Proxy: <xmx:Xwwqa3B5SZg9WTKBvUh9I73I8DmAdHat7GWR6nNZnRs6ef4AfTOgRA>
+    <xmx:Xwwqa4NaUMwWKmSQiKpbIDpR4DsMGwm8iBmPSgueyRqKqXKNP-p9hg>
+    <xmx:Xwwqa7QFzueJPwlhFM-pEPb-yJqxiQNU8xInzgt3NWBG0C37D_E_Eg>
+    <xmx:Xwwqaw7Ivd-a6kt_it_ScncwgALfxA-Cv9uqjbZflWuQb-amiJaXxg>
+    <xmx:Xwwqaz6UvXOYTISJWX4MlJl7NAeHifCQQ-2gHXSngNezaQ-g659L6BNv>
+Feedback-ID: i7a5e4b5f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 22 Dec 2026 00:36:27 -0500 (EST)
+From: Jiaxing Hu <gahing@gahingwoo.com>
+To: Midgy BALON <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Oded Gabbay <ogabbay@kernel.org>,
+	Joerg Roedel <joro@8bytes.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Simon Xue <xxm@rock-chips.com>
+Subject: Re: [PATCH v11 08/09] accel: rocket: Return the error when a job of a submit fails
+Date: Tue, 22 Dec 2026 18:36:02 +1300
+Message-ID: <20261222.reply-v11-08-eintr@gahingwoo.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221115702.99742-9-midgy971@gmail.com>
+References: <20261221115702.99742-1-midgy971@gmail.com> <20261221115702.99742-9-midgy971@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,140 +137,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 6/7] x86/virt/tdx: Re-initialize the extensions on
- runtime TDX module update
-To: Xu Yilun <yilun.xu@linux.intel.com>
-Cc: x86@kernel.org, linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
- Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe
- <rick.p.edgecombe@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>,
- dave.hansen@intel.com, kvm@vger.kernel.org, yilun.xu@intel.com,
- xiaoyao.li@intel.com, sohil.mehta@intel.com, adrian.hunter@intel.com,
- kishen.maloor@intel.com, tony.lindgren@linux.intel.com,
- peter.fang@intel.com, baolu.lu@linux.intel.com, zhenzhong.duan@intel.com,
- chao.gao@intel.com, artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
-References: <20261222-tdx-module-ext-v7-0-712075981c3c@linux.intel.com>
- <20261222-tdx-module-ext-v7-6-712075981c3c@linux.intel.com>
-Content-Language: en-US
-From: Binbin Wu <binbin.wu@linux.intel.com>
-In-Reply-To: <20261222-tdx-module-ext-v7-6-712075981c3c@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/22/2026 12:26 AM, Xu Yilun wrote:
-> Runtime TDX module update introduces a mechanism to update the module
-> firmware while preserving and restoring TDX operations. The extensions
-> functionalities should also be re-initialized as part of the restoration
-> process.
-> 
-> The TDX architecture supports an update flow which allows updated
-> extensions to consume more memory than their original boot-time
-> requirement. So the arch defines the extensions re-initialization flow
-> the same as boot-up initialization: the host queries TDX module how much
-> additional memory needed, allocates it, adds it to the module via
-> TDH.EXT.MEM.ADD, then re-initializes the extensions via TDH.EXT.INIT.
-       ^
-   This should be TDH.SYS.MEM.ADD now.
+Hi Midgy,
 
-> 
-> Linux runs the updates in stop_machine() context, which prevents memory
-> allocation. So for Linux, a compatible update must not install updated
-> extensions that require additional memory.
-> 
-> Given that the memory for the extensions must not increase, the
-> re-initialization skips the memory adding steps. It is simplified as:
-> 
->    - Check if the extensions are supported via TDX_FEATURES0_EXT. If not,
->      skip the extensions re-initialization.
-> 
->    - Re-initialize the extensions via TDH.EXT.INIT. The SEAMCALL leaf
->      will fail if the updated extensions require more memory, which
->      indicates the update image is not compatible.
-> 
-> Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>
-> Reviewed-by: Tony Lindgren <tony.lindgren@linux.intel.com>
-> Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-> Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
-> Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
+My correction on v8 was wrong, sorry. drm_gem_lock_reservations()
+returns -EINTR on a pending signal, not -ERESTARTSYS, so the kernel does
+not restart the ioctl. The replay comes from drmIoctl() in libdrm.
 
+Could you replace the second paragraph with this in the next version?
 
-Reviewed-by: Binbin Wu <binbin.wu@linux.intel.com>
+    Jobs before it have been queued already, as before. If the error is
+    -EINTR (a pending signal in drm_gem_lock_reservations()), drmIoctl()
+    in libdrm retries the ioctl with the same arguments and the queued
+    jobs run again. Avoiding that needs a two-phase submit (prepare and
+    lock the whole batch before pushing any job, as panthor does), left
+    as a follow-up.
 
-> ---
-> v6:
->   - Remove the AI usage in the log (Rick)
-> 
-> v5:
->   - Better clarify the AI usage
-> 
-> v4:
->   - Collect Reviewed-by tags
-> 
-> v3:
->   - Add this patch back because the latest discussion decides the
->     re-initialization won't be integrated in TDH.SYS.UPDATE, a dedicated
->     TDH.EXT.INIT call is still needed (Dave & Rick)
->   - Drop the ext_required check (Rick)
->   - Rename the reinit function as reinit_tdx_module_extensions() (Tony)
->   - Move the reinit function right under tdh_sys_update() (Rick)
-> 
-> v2:
->   - Removed this patch because the TDX module is expected to
->     re-initialize the extensions on TDH.SYS.UPDATE
-> 
-> v1:
->   - Don't update the extensions metadata any more, only check the
->     metadata originated at boot time.
->   - Remove memory_pool_required_pages check, let TDH.EXT.INIT fail if
->     more memory required.
->   - Changelog & code comments
-> ---
->   arch/x86/virt/vmx/tdx/tdx.c | 19 ++++++++++++++++++-
->   1 file changed, 18 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
-> index 5e00a6f8d013..c560dfb1d38d 100644
-> --- a/arch/x86/virt/vmx/tdx/tdx.c
-> +++ b/arch/x86/virt/vmx/tdx/tdx.c
-> @@ -1344,7 +1344,7 @@ static __init int tdx_ext_mem_setup(void)
->   	return ret;
->   }
->   
-> -static __init int tdx_ext_init(void)
-> +static int tdx_ext_init(void)
->   {
->   	struct tdx_module_args args = {};
->   	u64 ret;
-> @@ -1375,6 +1375,19 @@ static __init int init_tdx_module_extensions(void)
->   	return tdx_ext_init();
->   }
->   
-> +/*
-> + * Don't update the memory requirement metadata or try memory allocation in
-> + * stop_machine(). If an incompatible update requires more memory, let the
-> + * extensions re-initialization fail.
-> + */
-> +static int reinit_tdx_module_extensions(void)
-> +{
-> +	if (!(tdx_sysinfo.features.tdx_features0 & TDX_FEATURES0_EXT))
-> +		return 0;
-> +
-> +	return tdx_ext_init();
-> +}
-> +
->   static __init int init_tdx_module(void)
->   {
->   	int ret;
-> @@ -1558,6 +1571,10 @@ int tdx_module_run_update(void)
->   	if (ret)
->   		return ret;
->   
-> +	ret = reinit_tdx_module_extensions();
-> +	if (ret)
-> +		return ret;
-> +
->   	ret = get_tdx_sys_info_version(&tdx_sysinfo.version);
->   	/*
->   	 * Only fails if there is something unexpected
-> 
+The code is fine as it is.
 
+Jiaxing
