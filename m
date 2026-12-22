@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.245.251.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797965106;
-	b=XEpsyVW3x2rpEvseAg579i6bCpRrYl0Ke/rdVJaE6nMtZNBc1yjJfD1zaJcFUtWRgL+H
-	 nqUMUofVpJv9mkVP12rRG+vQFTJBEZdzi3+5xbMml7hzWy/Q0VAY1NLGBm/HCBzRkhDLi
-	 ELYX0pur4RnYx+cDr/wg116pHD++BsBftYmPBo/fILGKU+OXlE8xzbqyN9JG4KTJufpMd
-	 Q8OHRQXxLknBBRvv702Ii87TmSbem/WbPRO981ALK/oKUsol61UKp2/keAT3An4aNivfV
-	 Gjx/TeWKB3tPOFV5Qkm2p2EAzvhQqevtC+/s5LdCu5hRzb4Ulow53jpM0C4vL24vCjw==
+	t=1797965108;
+	b=MHM8xfYLkcjyMVeNSyL0ezeV726mqWAEa+PCHZ76wisU4MvJC7UvcNzhXuxXzVmgC4cj
+	 wRLatXj05BXiYTMz7JOwkuIZW3HUuE7pF2WpLFPhxVD4keaY6lNJl7UbQc2CbUJ2DACFi
+	 myR9HoSHtVC31/hr8t4WniIVfF/zU3CdStlhMuEsXQbyrFvZwszQOSE31nJ347tLKPGKt
+	 HnraTRZkdqJTATuyIauuE4zOzJSwRQbXtqtbvuAhzMYXcQV17HFzN7wxYOLmNmCF8OCFT
+	 kng3QzUBFAKAJm08qXHSb8UTQJUcqXNI2d8cZzHXqCF+x/jkEq3GsJqDgyK7I6D9iHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965106;
-	h=DMARC-Filter:From:DKIM-Signature:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=2FBz8I+jt0OxoyMBK/k8idM7+++Xc1NsI2AumZPdpOQ=;
-	b=M57m9XNIb54mY8jyLptmDDo9KetuVswq2Y70RCH5F2HClczvm6bgzj8+VBYLpmj9BYjT
-	 djMGkcS/j4x9AVDfvwNt/vISWP5Y1B6QebEQ4dXZWqTuRkmpWVU7ZJg7hlCfln/O9RnBu
-	 mKRm69kSQmBCdVEaSCGiHnNgVnpfehMGMmLvbfhGwCceYBnwAhg4Z3RPCjam1P7Qfk15b
-	 tSn7U/+v4pvo1P0T3/rkJsGWegLbtYQWE/taqwT4vQ9pkMYJvF9lsZncjAFk1YPtfEPVk
-	 IHn/6a+Djc99HHvFhXfMr2RFOepypfwc/r6169l7gDCWmSt3O5QgaThcWsyPd9yme3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797965108;
+	h=DMARC-Filter:From:DKIM-Signature:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
+	bh=a4nKhoQWO62+sAkVv4bT2X7620aEp00zoO3sQoKD5K4=;
+	b=H7wSV9KJooU+jAywJABIngB01OQq7NtHzlZldlIatoEWRTOBouu24onUCx+go06rqA68
+	 aCUTrLW+kYAdidlZyQEp1sG/CwZS6ZtaECUNXa81v+5WcWUpuLGa4Y9VaE+knBlh3ZkGT
+	 6U2QuzW+rz01Y3YVWxDp0Kn0A92UEWLhsuW79CsJKDxAG4hQ7JNWphjMy5buGCD8amvsX
+	 u9/FzpnXU6eNyrv58fmSSVWloCaOrx/zPuLSSV7P93f6Mu9sVG8bGs0niDfWGCz5/Ok8J
+	 kDGjqa+s409vufaBWzjtfP19WSZDOlOFmv7JMDSSVN8b9RV2YyMPVPc/CofFgR2BcmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fhannenheim.net;
 	spf=pass smtp.mailfrom=fhannenheim.net;
-	dkim=pass header.d=fhannenheim.net header.i=@fhannenheim.net header.a=rsa-sha256 header.s=mail header.b=OKdfMyhx;
+	dkim=pass header.d=fhannenheim.net header.i=@fhannenheim.net header.a=rsa-sha256 header.s=mail header.b=ha4r7wr2;
 	arc=none smtp.remote-ip=188.245.251.181
 Received: from mail.fhannenheim.net (mail.fhannenheim.net [188.245.251.181])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF267606A337;
-	Tue, 22 Dec 2026 18:45:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF267606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E7A606A692;
+	Tue, 22 Dec 2026 18:45:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10E7A606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fhannenheim.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fhannenheim.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=fhannenheim.net header.i=@fhannenheim.net header.a=rsa-sha256 header.s=mail header.b=OKdfMyhx
+	dkim=pass (1024-bit key) header.d=fhannenheim.net header.i=@fhannenheim.net header.a=rsa-sha256 header.s=mail header.b=ha4r7wr2
 From: Frieder Hannenheim <git@fhannenheim.net>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fhannenheim.net;
-	s=mail; t=1797965097;
+	s=mail; t=1797965100;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=2FBz8I+jt0OxoyMBK/k8idM7+++Xc1NsI2AumZPdpOQ=;
-	b=OKdfMyhxbcurPWI4s3LXWXzsGeOIJ5i7nt8DmFbQAIOiwnQusLH05TrlSiarOSVWuo6qvS
-	j41g8omTYU6h91M77L8ZcQaxG4Q124AmI5HNn9LpzrV1SihtcvSOrKrqXUuT/p+PxCNviz
-	OqQOdTWivgvmOgvMhn0x1hXizjMr+no=
-Subject: [PATCH v7 0/3] Add OnePlus 8T
-Date: Tue, 22 Dec 2026 19:44:22 +0100
-Message-Id: <20261222-kebab_dts-v7-0-e4c102dfe4a9@fhannenheim.net>
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=a4nKhoQWO62+sAkVv4bT2X7620aEp00zoO3sQoKD5K4=;
+	b=ha4r7wr2NLBqTOsyx25iNzsQTLKvUIDbU9JsT2b1tW8rxCoBLWdIiNRpMoptYZMbb4v5p6
+	fzTdg9jLz69/ZDom9WoxBmcp8rKaqLqVzs7BAi7K2YCW+0kvGnDG4Wdp3JP2ZMtyVkNk2y
+	FYVuOkKR7tQFSc3bvT6nkrWfr+Bj3qA=
+Date: Tue, 22 Dec 2026 19:44:25 +0100
+Subject: [PATCH v7 3/3] arm64: dts: qcom: oneplus-kebab: new device
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,12 +57,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XP3U7EIBAF4FfZcG0NA4W2XvkeZmP4mbFoljWl2
- 2g2fXdhvRAT9nKS850DV5ZwCZjY0+HKFtxCCueYj+HhwNxs4ht2weebCS40cFDdB1pjX/2aOgJ
- Jk9YKJ3Is5z8XpPB163o5/t7pYt/RraWgJOaQ1vPyfRvboORavRt0vANCBMF7A6N9pvySiHHGc
- HqMuLLSvom7XmSPwyh7LS2Rl20vaz/UXmavyElnlDByvOP72k+177O3Vns7DkSgqO3Vn4f/+6p
- 4n//vJkKpoO115QWvvS5+QKcUSc/7xv6+7z9IdyQi+gEAAA==
-X-Change-ID: 20261015-kebab_dts-f13f9665e9fc
+Message-Id: <20261222-kebab_dts-v7-3-e4c102dfe4a9@fhannenheim.net>
+References: <20261222-kebab_dts-v7-0-e4c102dfe4a9@fhannenheim.net>
+In-Reply-To: <20261222-kebab_dts-v7-0-e4c102dfe4a9@fhannenheim.net>
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -73,88 +70,175 @@ Cc: Robert Oscilowski <drgitx@gmail.com>,
  phone-devel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Frieder Hannenheim <git@fhannenheim.net>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2886; i=git@fhannenheim.net;
- h=from:subject:message-id; bh=1kusKgJV+LiDGsPjqlH9JYPogwFxwyCabSeLVgH0HeU=;
- b=owGbwMvMwCWWw1h8YvtkuWDG02pJDNlaRwWv5qdwBtz9skCD8376/qn1bfOzHk54lnbG6vU86
- fgnhbm7O0pZGMS4GGTFFFmcp0v+sK8U1tEP/6cIM4eVCWQIAxenAEzEMY/hf75h7MwjMVbnZ0ad
- eV3+48qCibdufC77OaXk+UE2FrepAVMYGS6nmHyO1lluEiFwtnxmnOm+aeUuk3nMpz2TtzmgHJn
- lxwgA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4277; i=git@fhannenheim.net;
+ h=from:subject:message-id; bh=eGqNGUCIvMcaLdyC9c8qOntluHuIx0ZskD//d2pe8NU=;
+ b=owGbwMvMwCWWw1h8YvtkuWDG02pJDNlaR5V/R9UnTd76gznxY/udOYI9bkbz9i+UqH0fque95
+ tim6ncpHaUsDGJcDLJiiizO0yV/2FcK6+iH/1OEmcPKBDKEgYtTACayfgkjQ+t0cYObPF/+pP9m
+ er98d+KuEhGnQzfKOvYGZP8urHPbso/hv+e/5mj7LlmFyG7uL2c1omd0zig+vtM3o7P751o+gS0
+ BDAA=
 X-Developer-Key: i=git@fhannenheim.net; a=openpgp;
  fpr=439719F83F79132C2F57FE216C0173C8B7931E53
 
-Adds a basic device tree for the OnePlus 8T (kebab). Common
-values for OnePlus devices using the sm8250 SOC are defined in
-sm8250-oneplus-common.
+Add initial device-tree for the OnePlus 8T. Downstream reference is [1].
 
-This basic device tree brings up a framebuffer, UFS, battery monitoring,
-volume keys and UART. Further functionality will be brought up in
-subsequent patch sets.
+[1] https://github.com/LineageOS/android_kernel_oneplus_sm8250/blob/lineage-23.2/arch/arm64/boot/dts/vendor/oplus/kona-kebab-overlay.dts
 
+Co-developed-by: Robert Oscilowski <drgitx@gmail.com>
+Signed-off-by: Robert Oscilowski <drgitx@gmail.com>
+Co-developed-by: Casey Connolly <casey.connolly@linaro.org>
+Signed-off-by: Casey Connolly <casey.connolly@linaro.org>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Signed-off-by: Frieder Hannenheim <git@fhannenheim.net>
 ---
-Changes in v7:
-- Remove clocks and power domains from framebuffer (Jianfeng)
-- Add Reviewed-By: Konrad Dybcio
-- Correct misspelt name
-- Link to v6: https://patch.msgid.link/20261120-kebab_dts-v6-0-b7ec55f3d04f@fhannenheim.net
+ arch/arm64/boot/dts/qcom/Makefile                 |   1 +
+ arch/arm64/boot/dts/qcom/sm8250-oneplus-kebab.dts | 125 ++++++++++++++++++++++
+ 2 files changed, 126 insertions(+)
 
-Changes in v6:
-- Add Co-developed-by: Casey Connolly
-- Link to v5: https://patch.msgid.link/20261117-kebab_dts-v5-0-bdee1c9fe351@fhannenheim.net
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 88230c4e00ea..f451a3dc3784 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -410,6 +410,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sm8150-sony-xperia-kumano-bahamut.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8150-sony-xperia-kumano-griffin.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-hdk.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-mtp.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-oneplus-kebab.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-samsung-r8q.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-samsung-x1q.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-sony-xperia-edo-pdx203.dtb
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-oneplus-kebab.dts b/arch/arm64/boot/dts/qcom/sm8250-oneplus-kebab.dts
+new file mode 100644
+index 000000000000..72ee7b545230
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-oneplus-kebab.dts
+@@ -0,0 +1,125 @@
++// SPDX-License-Identifier: GPL-2.0-only
++
++/dts-v1/;
++
++#include "sm8250-oneplus-common.dtsi"
++
++/ {
++	model = "OnePlus 8T";
++	compatible = "oneplus,kebab", "qcom,sm8250";
++};
++
++&battery {
++	charge-full-design-microamp-hours = <4500000>;
++	energy-full-design-microwatt-hours = <19575000>;
++	voltage-max-design-microvolt = <4350000>;
++};
++
++&framebuffer {
++	width = <1080>;
++	height = <2400>;
++	stride = <(1080 * 4)>;
++};
++
++&i2c2 {
++	status = "okay";
++
++	pm8008: pmic@8 {
++		compatible = "qcom,pm8008";
++		reg = <0x8>;
++
++		interrupts-extended = <&tlmm 112 IRQ_TYPE_EDGE_RISING>;
++
++		reset-gpios = <&tlmm 93 GPIO_ACTIVE_LOW>;
++
++		vdd-l1-l2-supply = <&vreg_s8c_1p3>;
++		vdd-l3-l4-supply = <&vreg_bob>;
++		vdd-l5-supply = <&vreg_bob>;
++		vdd-l6-supply = <&vreg_bob>;
++		vdd-l7-supply = <&vreg_bob>;
++
++		pinctrl-0 = <&pm8008_default>;
++		pinctrl-names = "default";
++
++		gpio-controller;
++		#gpio-cells = <2>;
++		gpio-ranges = <&pm8008 0 0 2>;
++
++		interrupt-controller;
++		#interrupt-cells = <2>;
++
++		#thermal-sensor-cells = <0>;
++
++		regulators {
++			ldo1 {
++				regulator-name = "vreg_l1p";
++				regulator-min-microvolt = <528000>;
++				regulator-max-microvolt = <1504000>;
++			};
++
++			ldo2 {
++				regulator-name = "vreg_l2p";
++				regulator-min-microvolt = <528000>;
++				regulator-max-microvolt = <1300000>;
++			};
++
++			ldo3 {
++				regulator-name = "vreg_l3p";
++				regulator-min-microvolt = <1500000>;
++				regulator-max-microvolt = <3400000>;
++			};
++
++			ldo4 {
++				regulator-name = "vreg_l4p";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++			};
++
++			ldo5 {
++				regulator-name = "vreg_l5p";
++				regulator-min-microvolt = <1500000>;
++				regulator-max-microvolt = <3400000>;
++			};
++
++			ldo6 {
++				regulator-name = "vreg_l6p";
++				regulator-min-microvolt = <1500000>;
++				regulator-max-microvolt = <3400000>;
++			};
++
++			ldo7 {
++				regulator-name = "vreg_l7p";
++				regulator-min-microvolt = <1500000>;
++				regulator-max-microvolt = <3400000>;
++			};
++		};
++	};
++};
++
++&i2c16 {
++	status = "okay";
++
++	fuel-gauge@55 {
++		compatible = "ti,bq28z610";
++		reg = <0x55>;
++		monitored-battery = <&battery>;
++	};
++};
++
++&tlmm {
++	pm8008_default: pm8008-default-state {
++		int-pins {
++			pins = "gpio112";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-pull-down;
++		};
++
++		reset-n-pins {
++			pins = "gpio93";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-disable;
++		};
++	};
++};
 
-Changes in v5:
-- add Acked-By to dt-binding commit
-- drop pon_resin node as it doesn't trigger keypresses (David)
-- drop smpc6-regulator (sashiko)
-- pm8008: use interrupts-extended (Konrad)
-- remove vreg_f from -common as it's not used on all devices (Konrad)
-- Link to v4: https://patch.msgid.link/20261019-kebab_dts-v4-0-bb6db87ff15f@fhannenheim.net
-
-Changes in v4:
-- Order my signoff last in commits
-- correct sorting of dt-binding
-- Link to v3: https://patch.msgid.link/20261017-kebab_dts-v3-0-5fc3ca52a383@fhannenheim.net
-
-Changes in v3:
-- create a new commit for dt-binding addition
-- reorder /delete-node/s in sm8250-oneplus-common.dtsi
-- remove prototype revision msm id
-- remove zero-value board id
-- reorder pinctrl properies with name at the end
-- alphabetically order volume button nodes
-- rename vol-down-n -> vol-down-l
-- remove zero ecc size in ramoops
-- add comments describing reserved gpio ranges
-- correct pm8008 pinctrl
-- Link to v2: https://patch.msgid.link/20261015-kebab_dts-v2-0-e783463bffd3@fhannenheim.net
-
-Changes in v2:
-- Add dt-binding for oneplus,kebab
-- rename power button gpios to match sm8250-samsung-common
-- remove unnecessary qup_i2c7_default and qup_i2c7_default nodes
-- remove qcom,kona from top-level compatible
-- enable i2c2 and add pinctrl to pm8008
-- remove unused pinctrl node in pm8008
-- Link to v1: https://patch.msgid.link/20261015-kebab_dts-v1-0-1fee1204a18b@fhannenheim.net
-
----
-Frieder Hannenheim (3):
-      dt-bindings: arm: qcom: Document OnePlus 8T
-      arm64: dts: qcom: Add sm8250-oneplus-common.dtsi
-      arm64: dts: qcom: oneplus-kebab: new device
-
- Documentation/devicetree/bindings/arm/qcom.yaml    |   1 +
- arch/arm64/boot/dts/qcom/Makefile                  |   1 +
- .../arm64/boot/dts/qcom/sm8250-oneplus-common.dtsi | 515 +++++++++++++++++++++
- arch/arm64/boot/dts/qcom/sm8250-oneplus-kebab.dts  | 125 +++++
- 4 files changed, 642 insertions(+)
----
-base-commit: c41a863f07a2d6863b400bab877f609c0688a74f
-change-id: 20261015-kebab_dts-f13f9665e9fc
-
-Best regards,
---  
-Frieder Hannenheim <git@fhannenheim.net>
+-- 
+2.56.1
 
