@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935091;
-	b=s1/6gjLK7kgoUqnQQVTO7X7dHGN16htclPU9n1PF/hcExJ6HbicjHm3QdfBkMNeiSjZD
-	 lO9QG9wDHOKLxWgg0vpUK53NNWN7oGzR4wFU7DQAaCtqNeNOowIEZxruAo3qoYXdILr56
-	 5I58LMl5YcJujFyqTjE7GM+2przDmZSbNSM+C99Q/1A29i0BjJFdDX/OSZu2PjyyAIt0Y
-	 L0r60ulFxEb1d41nSk3vFXuH70UOgArXJZP+/A5Me4aVD7t462FXhf1nmcBC1hm13Gy2f
-	 3Xc6IGZjGXZaCvpy1klcd3BJRduALrEPHVcCP/iMkEHSljvzvCIebjxcjF9XExoSg2A==
+	t=1797935094;
+	b=xTjNkBrwGVdFcYvlIdimlj1m3y0DicNMGkvwOXFITLp+KKYQ4JcfnwHI4fwusL+071yT
+	 acCqTb1PNl3WiG7cBPg3B1fjPUJmtEgsKIMQj0N1BrtWJ8JkzFQ2zLzq5hY0RmR1G79Xk
+	 S4sTUJ9X7y6RChXl6Q7TqQ0rCOmI/4p63rxd9jiPz/WGQwazHBg2I2xoSNfzcXMKSehWt
+	 1Q2nldObV18DKx/UJejHmWtpehVJJCFvNlx5JpnNhEC9YOji5G3dZyAI0pr55DO0pdIxh
+	 //+sYigR5p+E7/tQHaoL0B+fDu7niQgWUzUtaZOkJo6dqqwZipYI1obT0bAEqVTNtGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935091;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=MNCkRNj9zJdlM/rfuBY3DzuVVAEqeKOS2+foU/sMds0=;
-	b=hAwOA+X8kZ5gNRUqt8OFpZJZ19/z+EbBwPQ+yWEKxp5Aq5DQhQc1RoBuUbC6wKgkQ1bk
-	 GlQxILmgGGdSPB+nIoQ3g/1CEtaLNVtIWC9JJtRyggbdPt55HmiLM49oC+YRepjKprMBp
-	 JDtbzyVmrvrX46dad4fB9WqukS6eCAt5lmkCtTx4HUqWeBMEKSzC6mM2SoOI1GiV4HCH1
-	 UzOq6S9nchs+z85A+P47tE1pyT6/RpT3NCA+0HAhccxNhuJh4I2VMjWpIJqdtiIIWxhC3
-	 5+fMcyB+Y3xCT1oCU0/Vm8Y2I5EODkIOtzdj6NHf8Vsv4rXyMd4aaVuM9LUFaJu/cDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935094;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=dPrPrWreeGgUQs8sRo2LDh4ca1geKpGUgMDkRr642hk=;
+	b=ADDP+mRoUMk4H8mUpr5BNwte5ycuiIAWmkJ+S70RCNr0ulYdMO7MggvyQ9WuMjDXIo3u
+	 ZGno54RdG6PDbRKQWvsCMPIrNQVQm2Zhv3TaEt1+kf+VgXL8VDp7AizHdrinlYWd3nupf
+	 aF6uHrrocgQJHKL8Iqs6UYVhEwN95/XNuAkqEpJ+q2ndtqUmmFxP8f5B7Vc+xuFlCIVHf
+	 fLPQsq60U5+t/ofRty6XU83owbwF9XkWJyzqvOm3hiAMGIdqVz31vsmROYyLSI3oeMwaV
+	 HWLUZm7HoTEfvqr2ZZutHcdLLxXXAgMRFbuqpZnix0Ldr1RQ77tHKHtqFP+wJD1hIlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g4GwHaIX;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.200
+Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1013606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:24:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1013606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g4GwHaIX
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8dfd7870927so402834b3a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:24:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797935090; x=1798539890; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MNCkRNj9zJdlM/rfuBY3DzuVVAEqeKOS2+foU/sMds0=;
-        b=g4GwHaIXU0oLNDRzsOqVXaWSYGqsI6BKzdTVzhPTbu1fTTTecPKhyi/2KFlzO5hFSt
-         HqdNMrAP56qpXIjXhV0r3Ox5AJiOrvZkSvDJkSHDPdfOitiVKtZ9HdmFpmtjRqq6YlMg
-         3XKfAOEeFOEJHSCnFLDFejhUpG+YRCn7/LXADb7GMiR5XBl+hbAdbPVkfTZx7w4PX8GA
-         Cd0PMqGhrT1g4iOTlntkhx2MA9eZ7o2r3c7S81gBVZMCEB29577ebFuLpPFw5xBGedDw
-         VvkBM6iKM4diL/pUHNRQvnLRfvE/2G3+D002Hej+3Lwb5Ur4MJL4DnMy2FUBdwwMT2/Q
-         4D7w==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EED62606A33D
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:24:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EED62606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-539edfadfa9so116842b6e.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:24:53 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797935090; x=1798539890;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MNCkRNj9zJdlM/rfuBY3DzuVVAEqeKOS2+foU/sMds0=;
-        b=bvR4qW4ToiFoY47aowWV7P9nyl1IsFHAdySSd4XVskGl9B3VPne4Y4v8YHQguH3+QS
-         eXPwekUQG+Sv5EAySou+nC3bYJ7tId9N0tQPG55bvLWnACDrMUTyX0jrCmAW6OwuCLZj
-         XTIeCV6BsqvGFSfg84D3fnqNQNWQv0E6aOj8W1zQPyvuhgd1BQeWm7CsaNmIhr/oylT3
-         q4KRN7GC8gXPZfYbaNlH3Y3DiSTUpWmNF2R7Ut0kEuoJAZ7MYhXZWqzTaEJo1lzWkOTR
-         4hMLWZN1KyAsNFuk9ciufFIL1xCuUZyCVFJDzrNbUZDIbS2hbGFRNAUYWB2SYhXW6BIx
-         c4yg==
-X-Forwarded-Encrypted: i=1; AL+hErGK7v0K0Bn14lBeitjW27Ee8kQPKDGuOGstcpQyPswGM9YpjtKVKCgQBN0nPPCvMVuVomddyYMv4DXRN/4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGxm70FvlA3OwCdc6Hv848PhRXEU/jbaaSv8lAg8Qr0yOtINz5z
-	S9epiIfGYOGvcJbhO1jLkOp1ITPCfG4KqN8vV3y15Qex5Y/89+TwA/6l
-X-Gm-Gg: AZFdTZey2s+ICvCQiDJk5YOBcln5BbL56QrCWx/DqNfVIXgW41ztg5L1l9vVFTa7XQn
-	9PmE7X4rkAahYpcbXbRrq7Gu5b1ldrqspi0R5JVBMxg4dMaisUU5lX6RWktpOnTOkh5PQbeljLz
-	ENKkq7bNMAsneuCETU1vsDYuz11gzvNzUT4wf9IVUKtfwSlFL35qIQgf3mw1i2y+G5JLHwLBAF6
-	rNCM7uil7NMoyJY2BpJczn8g7sc3UrPaMqBTpKnjJpgUO6HaIA+WQXpkaLTcauN434Xw1knegrR
-	lDROC9m9YVx0y4WP7NK9TfWD1qlX3GKLYekJtJXCREHZ07gMOopQSiWlxA+O0eZyQMpEYoWYAAT
-	Cgqicz4pZbqs07F0QFQ2+895e6ERFo8HvCGR0yF2NnjsMdROtOblAepcXzoMLFhhrX7od26HDgz
-	YPFMhJ8Olj5+A/j9t0gGpQECrm/vPhk6aXK+sWvyiDKUH3Q+e8LghgzIWr8UHNk00YTg4nony6y
-	Am2ECRmOwu1c/I6goOA/fQKjjmoYxqK6dVyxo7REnM8pRoOQCRImiQSYTlRGI2jboUAv1lIDymx
-	4o+gdUEHpRnrMl155qzt/kmy6ZnYrRAgxD14eV1eraKuGL8buROCj965JlUY1DIlXOGCyVnG3QZ
-	J
-X-Received: by 2002:a17:90b:4984:b0:3bb:7312:a78c with SMTP id 98e67ed59e1d1-3bbbaeb7b14mr1721177a91.5.1797935090165;
-        Tue, 22 Dec 2026 02:24:50 -0800 (PST)
-Received: from pve-server.rlab ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7aa48546sm6354912a91.0.2026.12.22.02.24.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 02:24:49 -0800 (PST)
-From: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-To: linuxppc-dev@lists.ozlabs.org
-Cc: Marco Elver <elver@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Venkat Rao Bagalkote <venkat88@linux.ibm.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	linux-kernel@vger.kernel.org,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Subject: [RFC v2 02/15] powernv/memtrace: Fix cleanup order in memtrace_free_regions()
-Date: Tue, 22 Dec 2026 15:53:49 +0530
-Message-Id: <8777441fef5fe8fe2dd6fbf5cccee4eb26f7edaf.1797933993.git.ritesh.list@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <cover.1797933993.git.ritesh.list@gmail.com>
-References: <cover.1797933993.git.ritesh.list@gmail.com>
+        d=1e100.net; s=20260707; t=1797935092; x=1798539892;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=dPrPrWreeGgUQs8sRo2LDh4ca1geKpGUgMDkRr642hk=;
+        b=1+6LmZlnM2rX8nDj5db1qb7i5gzyeOR46W78QPnfPjOFi50Tf/vdsRxfeGq7UWVRiL
+         jjMYwGD7fAqCEMFjrFisiA+yfA6G3+LSpmMkofTbf8VsX0McDP+cD0C2j6E1e6MXwrPd
+         uV8aHBaXwNzkju9pl1bnBjWsMW8LirRHLCERwGisKKQH9OkzMuMr6L7ddOiABaaU/z08
+         plihnTS+8V74v+JbzO02Q3ZnCy6EO3w9993dBKhDqS4Gv4rAOqWO03YumB2gDJl5QhpQ
+         6ke6vB2dodYlce3iJJXqJEI/yjGp1YluQGSJXA5AAXoA0kACVyBzvUxuizfFSYLaknOM
+         zkXw==
+X-Forwarded-Encrypted: i=1; AL+hErHwtAgj3OV49d816IPU/Lv0y7ZLLZnl+jJddgXm+9XJ5Z0UXNX+Njj+yin/R9eW7EpoVquVBZVVHKHrsIE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHs8NmHE1Wjo5Gw4PhIzVIema6RnfFRnWV1FdypZJ0h8f1K5Yac
+	QhPmKnkgubXEvDD3otmnPfsPelokmmc7q3Y/VRdRjxmojwSsKYkPZDMXLg3qfWCA27z0RUMhKrA
+	Jbi4H2lZnhyBc8SJhsQ1DZac6+cTycQyr7j9koody05dgBCUTTwNT3eaK5Tw=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,59 +58,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:2389:b0:586:dfbe:4c69 with SMTP id
+ 5614622812f47-589a3444d81mr1320619b6e.49.1797935092636; Tue, 22 Dec 2026
+ 02:24:52 -0800 (PST)
+Date: Tue, 22 Dec 2026 02:24:52 -0800
+In-Reply-To: <6ac1be3e.9ad129c8.3858c0.0025.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2a4ff4.17e21be8.380889.036e.GAE@google.com>
+Subject: Re: [syzbot] [jfs] general protection fault in smack_inode_permission (4)
+From: syzbot <syzbot+fc1d5d9a7ebabbc27458@syzkaller.appspotmail.com>
+To: casey@schaufler-ca.com, jfs-discussion@lists.sourceforge.net, 
+	jmorris@namei.org, khalid.masum.92@gmail.com, khalid.swe@diu.edu.bd, 
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, 
+	paul@paul-moore.com, serge@hallyn.com, shaggy@kernel.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-The debugfs "trace" file only makes sense as long as it fully
-represents trace memory which the user can read. So when the trace
-memory is torn down, the "trace" file should be removed first, before
-we unmap the io mapping and give the memory back to the kernel.
+syzbot has found a reproducer for the following issue on:
 
-memtrace_free_regions() does it the other way round. It removes the
-file last and only if the memory could be given back. If that fails,
-the file is left behind without its io mapping and reading it can
-dereference a NULL pointer.
+HEAD commit:    f0457033b41d Merge tag 'wq-for-7.5' of git://git.kernel.or..
+git tree:       upstream
+console+strace: https://syzkaller.appspot.com/x/log.txt?x=110d1773580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=2f0c2147ee4eca88
+dashboard link: https://syzkaller.appspot.com/bug?extid=fc1d5d9a7ebabbc27458
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=16c99f9b580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=10b499e9580000
 
-Fix this by removing the debugfs files first.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/644c09f34fe9/disk-f0457033.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/3e129a4c1ca4/vmlinux-f0457033.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/074200334797/bzImage-f0457033.xz
+mounted in repro: https://storage.googleapis.com/syzbot-assets/94b152435c08/mount_0.gz
+  fsck result: failed (log: https://syzkaller.appspot.com/x/fsck.log?x=1246fe4b580000)
 
-Fixes: d3da701d3308 ("powerpc/powernv: Allow memory that has been hot-removed to be hot-added")
-Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
----
- arch/powerpc/platforms/powernv/memtrace.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+fc1d5d9a7ebabbc27458@syzkaller.appspotmail.com
 
-diff --git a/arch/powerpc/platforms/powernv/memtrace.c b/arch/powerpc/platforms/powernv/memtrace.c
-index 18fd3f03114e..49413d1d7801 100644
---- a/arch/powerpc/platforms/powernv/memtrace.c
-+++ b/arch/powerpc/platforms/powernv/memtrace.c
-@@ -235,10 +235,14 @@ static int memtrace_free_regions(void)
- 		if (ent->nid == NUMA_NO_NODE)
- 			continue;
- 
-+		/* Remove the debugfs files first, they need the io mapping */
-+		debugfs_remove_recursive(ent->dir);
-+		ent->dir = NULL;
-+
- 		/* Remove from io mappings */
- 		if (ent->mem) {
- 			iounmap(ent->mem);
--			ent->mem = 0;
-+			ent->mem = NULL;
- 		}
- 
- 		if (memtrace_free(ent->nid, ent->start, ent->size)) {
-@@ -248,11 +252,7 @@ static int memtrace_free_regions(void)
- 			continue;
- 		}
- 
--		/*
--		 * Memory was freed successfully so clean up references to it
--		 * so on reentry we can tell that this chunk was freed.
--		 */
--		debugfs_remove_recursive(ent->dir);
-+		/* Mark the chunk as freed so that a retry skips it */
- 		pr_info("Freed trace memory back on node %d\n", ent->nid);
- 		ent->size = ent->start = ent->nid = NUMA_NO_NODE;
- 	}
--- 
-2.39.5
-
+ERROR: (device loop0): jfs_readdir: JFS:Dtree error: ino = 2, bn=0, index = 3
+ERROR: (device loop0): remounting filesystem as read-only
+non-latin1 character 0xffff found in JFS file name
+mount with iocharset=utf8 to access
+ERROR: (device loop0): jfs_readdir: JFS:Dtree error: ino = 2, bn=0, index = 5
+ERROR: (device loop0): jfs_readdir: JFS:Dtree error: ino = 2, bn=0, index = 6
+ERROR: (device loop0): jfs_readdir: JFS:Dtree error: ino = 2, bn=0, index = 7
+Oops: general protection fault, probably for non-canonical address 0xdffffc0185a7849d: 0000 [#1] SMP KASAN PTI
+KASAN: probably user-memory-access in range [0x0000000c2d3c24e8-0x0000000c2d3c24ef]
+CPU: 1 UID: 0 PID: 5627 Comm: syz-executor135 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+RIP: 0010:smk_of_inode security/smack/smack.h:411 [inline]
+RIP: 0010:smack_inode_permission+0x265/0x320 security/smack/smack_lsm.c:1263
+Code: 83 c5 38 4c 89 e8 48 c1 e8 03 80 3c 18 00 74 08 4c 89 ef e8 3d 85 a1 fd 44 8b 3d 16 bf 5f 09 4d 03 7d 00 4c 89 f8 48 c1 e8 03 <80> 3c 18 00 74 08 4c 89 ff e8 1d 85 a1 fd 49 8b 3f 44 89 f6 48 8d
+RSP: 0018:ffffc90004ccf900 EFLAGS: 00010202
+RAX: 0000000185a7849d RBX: dffffc0000000000 RCX: 0000000000000000
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: ffffc90004ccf958
+RBP: ffffc90004ccfa20 R08: ffffc90004ccf98f R09: 0000000000000000
+R10: ffffc90004ccf960 R11: fffff52000999f32 R12: 1ffff92000999f24
+R13: ffff888045d34810 R14: 0000000000000001 R15: 0000000c2d3c24e8
+FS:  0000555588356400(0000) GS:ffff8881245d6000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00005555883677d8 CR3: 000000003f73a000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ security_inode_permission+0xff/0x310 security/security.c:1865
+ lookup_inode_permission_may_exec fs/namei.c:703 [inline]
+ may_lookup fs/namei.c:2012 [inline]
+ link_path_walk+0xc9e/0x19a0 fs/namei.c:2654
+ path_lookupat+0xe4/0x8c0 fs/namei.c:2876
+ filename_lookup+0x265/0x5d0 fs/namei.c:2906
+ user_path_at+0x40/0x160 fs/namei.c:3705
+ ksys_umount fs/namespace.c:2257 [inline]
+ __do_sys_umount fs/namespace.c:2265 [inline]
+ __se_sys_umount fs/namespace.c:2263 [inline]
+ __x64_sys_umount+0xf6/0x170 fs/namespace.c:2263
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f292f07d1d7
+Code: bf 41 4d 56 53 b8 9d 00 00 00 0f 05 83 f8 ea 75 a2 c7 05 b4 78 09 00 00 00 00 00 eb 96 e8 81 05 00 00 90 b8 a6 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 c7 c2 d8 ff ff ff f7 d8 64 89 02 b8
+RSP: 002b:00007ffdaa5a9a88 EFLAGS: 00000206 ORIG_RAX: 00000000000000a6
+RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007f292f07d1d7
+RDX: 0000000000000000 RSI: 0000000000000009 RDI: 00007ffdaa5a9b40
+RBP: 00007ffdaa5a9b40 R08: 00007ffdaa5aab40 R09: 00000000ffffffff
+R10: 0000000000000000 R11: 0000000000000206 R12: 00007ffdaa5aac30
+R13: 000055558835f7a0 R14: 0000000000000001 R15: 431bde82d7b634db
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:smk_of_inode security/smack/smack.h:411 [inline]
+RIP: 0010:smack_inode_permission+0x265/0x320 security/smack/smack_lsm.c:1263
+Code: 83 c5 38 4c 89 e8 48 c1 e8 03 80 3c 18 00 74 08 4c 89 ef e8 3d 85 a1 fd 44 8b 3d 16 bf 5f 09 4d 03 7d 00 4c 89 f8 48 c1 e8 03 <80> 3c 18 00 74 08 4c 89 ff e8 1d 85 a1 fd 49 8b 3f 44 89 f6 48 8d
+RSP: 0018:ffffc90004ccf900 EFLAGS: 00010202
+RAX: 0000000185a7849d RBX: dffffc0000000000 RCX: 0000000000000000
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: ffffc90004ccf958
+RBP: ffffc90004ccfa20 R08: ffffc90004ccf98f R09: 0000000000000000
+R10: ffffc90004ccf960 R11: fffff52000999f32 R12: 1ffff92000999f24
+R13: ffff888045d34810 R14: 0000000000000001 R15: 0000000c2d3c24e8
+FS:  0000555588356400(0000) GS:ffff8881245d6000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00005555883677d8 CR3: 000000003f73a000 CR4: 00000000003526f0
+----------------
+Code disassembly (best guess):
+   0:	83 c5 38             	add    $0x38,%ebp
+   3:	4c 89 e8             	mov    %r13,%rax
+   6:	48 c1 e8 03          	shr    $0x3,%rax
+   a:	80 3c 18 00          	cmpb   $0x0,(%rax,%rbx,1)
+   e:	74 08                	je     0x18
+  10:	4c 89 ef             	mov    %r13,%rdi
+  13:	e8 3d 85 a1 fd       	call   0xfda18555
+  18:	44 8b 3d 16 bf 5f 09 	mov    0x95fbf16(%rip),%r15d        # 0x95fbf35
+  1f:	4d 03 7d 00          	add    0x0(%r13),%r15
+  23:	4c 89 f8             	mov    %r15,%rax
+  26:	48 c1 e8 03          	shr    $0x3,%rax
+* 2a:	80 3c 18 00          	cmpb   $0x0,(%rax,%rbx,1) <-- trapping instruction
+  2e:	74 08                	je     0x38
+  30:	4c 89 ff             	mov    %r15,%rdi
+  33:	e8 1d 85 a1 fd       	call   0xfda18555
+  38:	49 8b 3f             	mov    (%r15),%rdi
+  3b:	44 89 f6             	mov    %r14d,%esi
+  3e:	48                   	rex.W
+  3f:	8d                   	.byte 0x8d
