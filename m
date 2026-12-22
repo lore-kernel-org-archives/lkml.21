@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797927318;
-	b=fMYWUCn6wWVLEUJ2qTFhAJ0lWkF7/Nl/wnSlw2FPjGEV+fir4hvoLR9HRusnuUh7pRrv
-	 CDEqQMfZCTLaf82Yw+SE146nqvvWbn37E/YZ8ncXFHooso/NuRAbdZSxORtGVbex7tHAU
-	 scX7+liTt/a0jPhuTs391GkkaB4GfyFQV4pL8n9r0O603WHK/CVEnGLtYueIplnVSNDgo
-	 oMnHz1UQXUG0Y+LSy7pbPwNJ/Ct0OF4DGSlsYRd3XeiC4zv8bn8m3phWAZO581ewM4UiP
-	 g028ABNIj1t6octckEojnePgfng9CIXTZHDPoGuJp9szdJfGJEMJ0EsuH4fNwPpELbw==
+	t=1797927319;
+	b=Muq7T6BHD9MR0U4IQ7pHfUjLZtpEb2UhdD8HgrlEWEUTm7ulV/YMqIpoi9uD0Khty/Vl
+	 GkOrYTjNfEaYnWiyQcZIjGBUGrp/7f7gnlRQMXwNSqOlLI4Wm65kxiKq3gE80JQQHBSo7
+	 Cl0tmoK8sIOKXo4mdDedTN7YUUsgCI403x4J4fBq8NBtqZrING/VqR2+ALfo5ybWbTUwB
+	 TQo9pqyy6zma4vhx/HiVksr9YVIft7hrlz1mg/6xOC2jbrH7M75m37YhnOAaB6jj1fp5v
+	 bw/HUW3zpoODtCdiimUsnFXoJVjUU3KLUEIVl+nYkHGKr8L1mIrQnAGEvLVXQf57PBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927319;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=UVZNzHftLD9bKinsybk6OYRomsAoi5H6aLMKPI8CCJ0=;
-	b=StIpG19w9k6cqromvi65QL2195ldmHAjFKSYJk6GUklRnhkX2OjBU4laYUh5aMy8iWQ7
-	 wwkETzAhT0+BE3WkEHf9kEt4DGRELHzCzoGiNvKgf+j8MImiT/WhBVoBkcMAdh16/dTwo
-	 +An6XjDWl2UnHu3DPFz52tRnjVeIE9FnQBQZyjXAN/qJrsebaZLi/BOforkXWoRd7YLSy
-	 lffwWuYTJsMGIcFQGv5/3YjciZjVJU3gGJeDcLGxQ7FWdFNTAjf8iVfLENY+C26GQ42YE
-	 Gbi6YBNgTbL7dtevBOwKTPj/FSQYwJqJ2u9cJW0z2Z9rcc1hOZA7hgdIYhsExj/9dIg==
+	bh=nNO/95D15SH6grObNGi2uM68pndqs+pHMDQe6xSgYnQ=;
+	b=Zzk8nW7T5jwMPR+bz4HH1UUeWCUQQ2qsniSvk9yAlSaagxuD4DGeaXOyQSwi9Mi3PAdz
+	 MWXnqKbWHeiA7hVgiWn9amahQaoo0ChLP018PN18epvG4IqZoluCLb3sIb5h0ZRDRnr4e
+	 H6SUROoQp9nIhz4Q3/QWwhJDqW/a9NjI3DwbMxWdEuNpQEQ0im92ZD+zQtFfpqWXKQeSy
+	 wV7ZHaa3vhX611ReoUaGrpAiawwBM+2brRsPRp+RzKqGM84aHdKUzbF6Q3MXzPT39mc6/
+	 u79HVAJ4vXTzNra2p24jUDhtIE8J8Lrlnq0IyRuCOFM00IBveBFlCm7eix84UJcoS6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=sOUSv1Ym;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=YMp8Y+Y6;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A707E606A6AA;
-	Tue, 22 Dec 2026 08:15:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A707E606A6AA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D22606A683;
+	Tue, 22 Dec 2026 08:15:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87D22606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=sOUSv1Ym
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=YMp8Y+Y6
 Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 4666518C7;
-	Tue, 22 Dec 2026 09:12:12 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id ABE64177;
+	Tue, 22 Dec 2026 09:12:13 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797927133;
-	bh=+P+kLrwiUquX9ucZzfm7Z8Dh4bPSCQELy+aDWZa0gCE=;
+	s=mail; t=1797927134;
+	bh=FC3xYUw+bMgWMTLmkJMIHNxDAKuAlplxDKjnaonbNoM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=sOUSv1YmNVMRAp+9YmxB6EC1+OGbDs1Fh2Y032Pkfjbzqsl6L4lWIlhrLRt+A9Peh
-	 O4tivCf6jAdRNer0LO5kJsh1pD53SJLlyni/51sbrBBHJo95GCRI/LPdJbSzlV1JTi
-	 jAcbdfqoJh1kkXf8n8CR3+KNEAlSsTUHI1EIKIcQ=
+	b=YMp8Y+Y6xMD8aDMpOZemArZMSzita8C7WzfJVwmVeLMo9OTy51vCYNvwOhgmqMrFG
+	 b8m4AJjdbg/jj2UfDTMHIEWcSMYXZkDySk430t3oG6eo40pbpxdTsyyiYxxXSKCxR4
+	 9ZJqZF5lBOurp3MEG1oeErT8j6p2+B7zunhsuZ2U=
 From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Tue, 22 Dec 2026 10:14:26 +0200
-Subject: [PATCH v8 09/11] drm/tidss: Add support for AM62P display
- subsystem
+Date: Tue, 22 Dec 2026 10:14:27 +0200
+Subject: [PATCH v8 10/11] arm64: dts: ti: k3-am62p-j722s-common-main: Add
+ support for DSS
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-beagley-ai-display-v8-9-fabb678aefee@ideasonboard.com>
+Message-Id: <20261222-beagley-ai-display-v8-10-fabb678aefee@ideasonboard.com>
 References: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
 In-Reply-To: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -77,57 +77,288 @@ Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
  Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
  Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1532;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9741;
  i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=Ocah2BgPgDTYFVFQFk4MgwMlSCb4uMmkx2EYyG4SZBU=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrKjF64k9qfEBkVYJvpxdSbYVt6RA6XFl8fnFa/
- I/QIrqqp1mJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayoxegAKCRD6PaqMvJYe
- 9ReVD/9WNArNzg/ojZfpX9NK69mjQGfeogAln/EewqqRGqw+4Gm3yJ1pLazkYfIjG8sA7G5lltN
- MrFA5J4+PafAlpMNORd9xE+alaSNZpdn9fqx3qMxZAI3iFhS1xk1qaaBcAN5qwO9+mvzndlZVF6
- HjynHkj1Od7J45DePuHTiD0iqCMKY7Ghs0i9LYFAHZabW0z0H7k6yJcQ0evcrJFwVCR+06japki
- ST3pJHngw/t+gWq/bXuIIg2ve6VU75q98/EaYnkSWvgHU98nVAMWVuUzhKiRTLgULlFwUvVR3Ru
- zMaS+NTS+GowBoi1MzfnhQJbWTMlUR79n9RAX1Cr8zvv864t1uXQQ8aDM5OTF6aFI9w/D61j4lH
- 5JPZke7iMyzCAIRiCz5d+qRT2VEjOhgAh7MPfaNZdbdS+h1EAIp/miggP7GsnWsEGRqnvDWZMWy
- gljYG72juDTNcj5RsUgdLT/gJ9j18L99KndSy+VF/i89n5NcaAL4zAZFwL1Dlj4viMLeRNctMeG
- eG90LWyBGuXQi1Yqb68sSRDyBRDZBmC3tCU1kVAbn7NzZueWSmMPfya/5UfKirWZrKI8TmUzox2
- IqsahG2BmGJ+Hds+M+Z7O7gx1jS6xb5qX0/saGlfm0giAg42zACLfYLZknjvv1jAXwLKbQduwxX
- QD0dRcC4RKE3BIQ==
+ bh=9ARa7NqU4+8+sSvQ3V5rMez0lHEvyca7Ajr1a+kXiHY=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrKjF7Vc6QYI+mJ2k2HZYjlmhxCO6iw3kDnCj/d
+ I3XfM9rEneJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayoxewAKCRD6PaqMvJYe
+ 9cWNEACUnvPbubj9brA3M4d28y/XMRhXsFHP9LuhJCtraQHky9BkBrRqbbTom4oydNXoYcA3Tqx
+ 1jTBU9B29Ugu6FERyBZZlKDjwU/Uw197s4asSZEDn0G72gD6S3YYG1zqKyoBxH2wcxs7Q3wCdJa
+ WWUHaJby88vlK1IoA0aUUp0Ipxtc7xy1KPgwV1r7lCNw99+wcR82yhSwiYrGl4kbAJDooNAjYqq
+ ByyKPBJ6cIJP1YHwCOdJ/qCNX/VP18CbQ5tBPmmAhy8P7+4S/mIYiTh3lJntQUxFvrX2o9tFcoR
+ QBp5dT8V5/apoIhvOa85275FzCZCHNreyOclIEHDkE1rpg3HRXAEezZ9LPS92Y2qvBnMHlcBMqJ
+ O+6efjMuh+ABXuDtfgQrxWKytb/di3ADxGkexxSUSslbo9YcLlHlMyslTqSRQWmXPa1Qb/3julS
+ gembCEH32JoeEpqGV2Ery5vg5+veqfnJXseJyO5DPZkrEquEvzt+KLkCN6rFNOOe2KL3nxQ0WVy
+ P8dQHC41YPepdNjF7WCamEMsEfznI8fwy6ai5oW+6ot6KnQ9P43G3dN0v1n0BQg7nmzM/hnPXW/
+ ZqB5OhqZfEwrCoYJGcipSM6Sb/pmtaQBH9i+ZKIqN++DuqkN8yFXcbi0zJdudF2IHF33w5LMLyG
+ cl876UrV+38s5Uw==
 X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
  fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 
-From: Swamil Jain <s-jain1@ti.com>
+From: Jayesh Choudhary <j-choudhary@ti.com>
 
-The DSS controller on TI's AM62P SoC features two instances of the TI
-DSS. Each DSS instance supports two video ports, similar to the DSS
-controller found on the TI AM62X SoC. This allows three independent
-video streams to be supported: OLDI, DPI, and DSI.
+TI's AM62P and J722S SoCs support 2 display subsystems (DSS), DSS0 and
+DSS1, each with two video ports (VP) and two video planes. The outputs
+from the DSS VPs can be routed to two OLDI TXes (OLDI0, OLDI1), a DSI
+TX, or parallel DPI output.
 
-Since the DSS instances on AM62P are architecturally similar to those
-on the AM62X DSS controller, the existing dispc_am625_feats
-configuration can be reused for the AM62P DSS support.
+DSS0 supports:
+- VP0: OLDI0 in single-link mode or OLDI0 and OLDI1 in dual-link or
+  clone mode.
+- VP1: DPI
 
-This commit adds the necessary device tree compatibility entry for
-"ti,am62p-dss" in the tidss driver, pointing to dispc_am625_feats,
-thereby enabling DSS support on AM62P devices.
+DSS1 supports:
+- VP0: OLDI1 in single-link mode, or DPI
+- VP1: DPI or DSI
 
+The DSI is only connected to VP1 of DSS1, but OLDI and DPI are shared
+between the DSS instances. Thus only a single VP can output to DPI, and
+a single VP can use an OLDI block. Note that in single-link
+configuration OLDI0 can be used by DSS0, and at the same time OLDI1 can
+be used by DSS1.
+
+Add the necessary nodes to k3-am62p-j722s-common-main.dtsi, including
+DSS0, DSS1, OLDI0, OLDI1, DPHY and DSI.
+
+An important note about OLDIs:
+
+We have two OLDI hardware blocks. Each OLDI has certain configuration
+that has to be done before it can be used. The OLDI blocks get this
+configuration directly from the DSS block, via DSS registers. However,
+as a single OLDI block can be used either with DSS0 or DSS1, the
+source for the configuration changes according to (probably, this is
+unclear) a DSS related clock mux.
+
+So, afaics, when thinking about Linux device hierarchy wrt. control
+busses, OLDI blocks are children of DSS blocks, and they reside in a
+special DSS bus. And the OLDI parent changes according to the mux. As
+far as I know, there is no way we can represent this in the DT.
+
+Thus the solution used here (and in the driver) is that each DSS node
+contains the OLDI nodes that can be used with that DSS. Thus the DSS0
+node has two child nodes, OLDI0 and OLDI1, and the DSS1 node has one
+child node, OLDI1. The OLDI1 nodes thus refer to the same piece of
+hardware, and they cannot be used at the same time. The selection which
+OLDI nodes to use are chosen in the board dts files, so assuming the dts
+files are correct, no resource conflict can happen.
+
+This is not a very nice solution, but the hardware doesn't make it easy
+to have a clean solution, and, most importantly, this works.
+
+Signed-off-by: Aradhya Bhatia <a-bhatia1@ti.com>
+Signed-off-by: Jayesh Choudhary <j-choudhary@ti.com>
 Signed-off-by: Swamil Jain <s-jain1@ti.com>
+[tomi.valkeinen: various fixes and improvements]
 Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 ---
- drivers/gpu/drm/tidss/tidss_drv.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../boot/dts/ti/k3-am62p-j722s-common-main.dtsi    | 110 +++++++++++++++++++++
+ arch/arm64/boot/dts/ti/k3-am62p.dtsi               |  20 ++++
+ arch/arm64/boot/dts/ti/k3-j722s.dtsi               |  16 +++
+ 3 files changed, 146 insertions(+)
 
-diff --git a/drivers/gpu/drm/tidss/tidss_drv.c b/drivers/gpu/drm/tidss/tidss_drv.c
-index a16101fb9ad9..9aa463b81b86 100644
---- a/drivers/gpu/drm/tidss/tidss_drv.c
-+++ b/drivers/gpu/drm/tidss/tidss_drv.c
-@@ -268,6 +268,7 @@ static const struct of_device_id tidss_of_table[] = {
- 	{ .compatible = "ti,am625-dss", .data = &dispc_am625_feats, },
- 	{ .compatible = "ti,am62a7-dss", .data = &dispc_am625_feats, },
- 	{ .compatible = "ti,am62l-dss", .data = &dispc_am62l_feats, },
-+	{ .compatible = "ti,am62p-dss", .data = &dispc_am625_feats, },
- 	{ .compatible = "ti,am65x-dss", .data = &dispc_am65x_feats, },
- 	{ .compatible = "ti,j721e-dss", .data = &dispc_j721e_feats, },
- 	{ }
+diff --git a/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi b/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
+index e93f4ddbb2dd..378459164a91 100644
+--- a/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
++++ b/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
+@@ -64,6 +64,11 @@ audio_refclk1: clock-controller@82e4 {
+ 			#clock-cells = <0>;
+ 		};
+ 
++		dss_oldi_io_ctrl: oldi-io-controller@8600 {
++			compatible = "ti,am625-dss-oldi-io-ctrl", "syscon";
++			reg = <0x8600 0x200>;
++		};
++
+ 		phy_gmii_sel: phy@4044 {
+ 			compatible = "ti,am654-phy-gmii-sel";
+ 			reg = <0x4044 0x8>;
+@@ -1111,6 +1116,63 @@ dphy0: phy@30110000 {
+ 		status = "disabled";
+ 	};
+ 
++	dphy_tx0: phy@301c0000 {
++		compatible = "ti,j721e-dphy";
++		reg = <0x0 0x301c0000 0x0 0x1000>;
++		clocks = <&k3_clks 238 16>, <&k3_clks 238 1>;
++		clock-names = "psm", "pll_ref";
++		#phy-cells = <0>;
++		power-domains = <&k3_pds 238 TI_SCI_PD_EXCLUSIVE>;
++		assigned-clocks = <&k3_clks 238 1>;
++		assigned-clock-parents = <&k3_clks 238 2>;
++		assigned-clock-rates = <25000000>;
++		status = "disabled";
++	};
++
++	dss0: dss@30200000 {
++		compatible = "ti,am62p-dss";
++		reg = <0x00 0x30200000 0x00 0x1000>, /* common */
++		      <0x00 0x30202000 0x00 0x1000>, /* vidl1 */
++		      <0x00 0x30206000 0x00 0x1000>, /* vid */
++		      <0x00 0x30207000 0x00 0x1000>, /* ovr1 */
++		      <0x00 0x30208000 0x00 0x1000>, /* ovr2 */
++		      <0x00 0x3020a000 0x00 0x1000>, /* vp1: Used for OLDI */
++		      <0x00 0x3020b000 0x00 0x1000>, /* vp2: Used as DPI */
++		      <0x00 0x30201000 0x00 0x1000>; /* common1 */
++		reg-names = "common", "vidl1", "vid",
++			    "ovr1", "ovr2", "vp1", "vp2", "common1";
++		power-domains = <&k3_pds 186 TI_SCI_PD_EXCLUSIVE>;	/* DSS0 */
++		clocks = <&k3_clks 186 6>,
++			 <&dss0_vp1_clk>,
++			 <&k3_clks 186 2>;
++		clock-names = "fck", "vp1", "vp2";
++		interrupts = <GIC_SPI 84 IRQ_TYPE_LEVEL_HIGH>;
++		status = "disabled";
++
++		oldi-transmitters {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			dss0_oldi0: oldi@0 {
++				reg = <0>;
++				clocks = <&k3_clks 186 0>;
++				clock-names = "serial";
++				ti,oldi-io-ctrl = <&dss_oldi_io_ctrl>;
++				power-domains = <&k3_pds 243 TI_SCI_PD_EXCLUSIVE>; /* OLDI0_VD */
++				status = "disabled";
++			};
++
++			dss0_oldi1: oldi@1 {
++				reg = <1>;
++				clocks = <&k3_clks 186 0>;
++				clock-names = "serial";
++				ti,oldi-io-ctrl = <&dss_oldi_io_ctrl>;
++				power-domains = <&k3_pds 244 TI_SCI_PD_EXCLUSIVE>; /* OLDI1_VD */
++				status = "disabled";
++			};
++		};
++	};
++
+ 	gpu: gpu@fd80000 {
+ 		compatible = "ti,am62p-gpu", "img,img-bxs-4-64", "img,img-rogue";
+ 		reg = <0x00 0x0fd80000 0x00 0x80000>;
+@@ -1131,6 +1193,54 @@ vpu: video-codec@30210000 {
+ 		sram = <&oc_sram>;
+ 	};
+ 
++	dss1: dss@30220000 {
++		compatible = "ti,am62p-dss";
++		reg = <0x00 0x30220000 0x00 0x1000>, /* common */
++		      <0x00 0x30222000 0x00 0x1000>, /* vidl1 */
++		      <0x00 0x30226000 0x00 0x1000>, /* vid */
++		      <0x00 0x30227000 0x00 0x1000>, /* ovr1 */
++		      <0x00 0x30228000 0x00 0x1000>, /* ovr2 */
++		      <0x00 0x3022a000 0x00 0x1000>, /* vp1: Used for DPI/OLDI */
++		      <0x00 0x3022b000 0x00 0x1000>, /* vp2: Used for DPI/DSI */
++		      <0x00 0x30221000 0x00 0x1000>; /* common1 */
++		reg-names = "common", "vidl1", "vid",
++			    "ovr1", "ovr2", "vp1", "vp2", "common1";
++		power-domains = <&k3_pds 232 TI_SCI_PD_EXCLUSIVE>;	/* DSS1 */
++		clocks = <&k3_clks 232 8>,
++			 <&dss1_vp1_clk>,
++			 <&k3_clks 232 4>;
++		clock-names = "fck", "vp1", "vp2";
++		interrupts = <GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH>;
++		status = "disabled";
++
++		oldi-transmitters {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			dss1_oldi1: oldi@1 {
++				reg = <1>;
++				clocks = <&k3_clks 232 0>;
++				clock-names = "serial";
++				ti,oldi-io-ctrl = <&dss_oldi_io_ctrl>;
++				power-domains = <&k3_pds 244 TI_SCI_PD_EXCLUSIVE>; /* OLDI1_VD */
++				status = "disabled";
++			};
++		};
++	};
++
++	dsi0: dsi@30500000 {
++		compatible = "ti,j721e-dsi";
++		reg = <0x0 0x30500000 0x0 0x100000>, <0x0 0x30270000 0x0 0x100>;
++		clocks = <&k3_clks 231 2>, <&k3_clks 231 5>;
++		clock-names = "dsi_p_clk", "dsi_sys_clk";
++		power-domains = <&k3_pds 231 TI_SCI_PD_EXCLUSIVE>;
++		interrupt-parent = <&gic500>;
++		interrupts = <GIC_SPI 86 IRQ_TYPE_LEVEL_HIGH>;
++		phys = <&dphy_tx0>;
++		phy-names = "dphy";
++		status = "disabled";
++	};
++
+ 	hsm: remoteproc@43c00000 {
+ 		compatible = "ti,hsm-m4fss";
+ 		/* contiguous regions but instantiated separately in HW */
+diff --git a/arch/arm64/boot/dts/ti/k3-am62p.dtsi b/arch/arm64/boot/dts/ti/k3-am62p.dtsi
+index 9d6266d6ddb8..08541e615fb6 100644
+--- a/arch/arm64/boot/dts/ti/k3-am62p.dtsi
++++ b/arch/arm64/boot/dts/ti/k3-am62p.dtsi
+@@ -89,9 +89,13 @@ cbass_main: bus@f0000 {
+ 			 <0x00 0x0fd80000 0x00 0x0fd80000 0x00 0x00080000>, /* GPU */
+ 			 <0x00 0x20000000 0x00 0x20000000 0x00 0x0a008000>, /* Third peripheral window */
+ 			 <0x00 0x30040000 0x00 0x30040000 0x00 0x00080000>, /* PRUSS-M */
++			 <0x00 0x301c0000 0x00 0x301c0000 0x00 0x00001000>, /* DPHY-TX */
+ 			 <0x00 0x30101000 0x00 0x30101000 0x00 0x00010100>, /* CSI window */
+ 			 <0x00 0x30200000 0x00 0x30200000 0x00 0x00010000>, /* DSS */
+ 			 <0x00 0x30210000 0x00 0x30210000 0x00 0x00010000>, /* VPU */
++			 <0x00 0x30220000 0x00 0x30220000 0x00 0x00010000>, /* DSS1 */
++			 <0x00 0x30270000 0x00 0x30270000 0x00 0x00010000>, /* DSI-base1 */
++			 <0x00 0x30500000 0x00 0x30500000 0x00 0x00100000>, /* DSI-base2 */
+ 			 <0x00 0x31000000 0x00 0x31000000 0x00 0x00050000>, /* USB0 DWC3 Core window */
+ 			 <0x00 0x31100000 0x00 0x31100000 0x00 0x00050000>, /* USB1 DWC3 Core window */
+ 			 <0x00 0x40900000 0x00 0x40900000 0x00 0x00030000>, /* SA3UL */
+@@ -144,6 +148,22 @@ cbass_wakeup: bus@b00000 {
+ 		};
+ 	};
+ 
++	dss0_vp1_clk: clock-divider-oldi-dss0 {
++		compatible = "fixed-factor-clock";
++		clocks = <&k3_clks 186 0>;
++		#clock-cells = <0>;
++		clock-div = <7>;
++		clock-mult = <1>;
++	};
++
++	dss1_vp1_clk: clock-divider-oldi-dss1 {
++		compatible = "fixed-factor-clock";
++		clocks = <&k3_clks 232 0>;
++		#clock-cells = <0>;
++		clock-div = <7>;
++		clock-mult = <1>;
++	};
++
+ 	#include "k3-am62p-j722s-common-thermal.dtsi"
+ };
+ 
+diff --git a/arch/arm64/boot/dts/ti/k3-j722s.dtsi b/arch/arm64/boot/dts/ti/k3-j722s.dtsi
+index ca10c6904b69..dd04accfc518 100644
+--- a/arch/arm64/boot/dts/ti/k3-j722s.dtsi
++++ b/arch/arm64/boot/dts/ti/k3-j722s.dtsi
+@@ -228,6 +228,22 @@ cbass_wakeup: bus@b00000 {
+ 		};
+ 	};
+ 
++	dss0_vp1_clk: clock-divider-oldi-dss0 {
++		compatible = "fixed-factor-clock";
++		clocks = <&k3_clks 186 0>;
++		#clock-cells = <0>;
++		clock-div = <7>;
++		clock-mult = <1>;
++	};
++
++	dss1_vp1_clk: clock-divider-oldi-dss1 {
++		compatible = "fixed-factor-clock";
++		clocks = <&k3_clks 232 0>;
++		#clock-cells = <0>;
++		clock-div = <7>;
++		clock-mult = <1>;
++	};
++
+ 	#include "k3-am62p-j722s-common-thermal.dtsi"
+ };
+ 
 
 -- 
 2.53.0
