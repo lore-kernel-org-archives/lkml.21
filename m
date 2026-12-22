@@ -1,45 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797975030;
-	b=AtIhbPsZyJNdDETYN+yzQlAjx1FvKXT6U7MlbxdmGW7UzZMGVsEMdsqStFBVU0AEf+NB
-	 Jo4+hIlJwMlZsZ+XcoprDwiL1kmpEtkPAfiCOCD3oWGS/hg/sJsJNrPwnmVHRQBVgyJN5
-	 soD1vtSg3vfq6aqScMEtlJf75wf/uEwQgVV9vU0P+8gmXgCXg7z8LiFEBZdjaFDsljYDe
-	 MstllupJGh+C2nj5DV2z20Gzhy/lJwwvt7dRP8/JBpks8chRrtnd/unnwIKAO86eOBDLm
-	 djrzTtjb8NCD+E8SYp1fwd1cahRAnuwiC7PdKfz7WaPqBWJ6IHTL/wKMiR4j5JLC/nQ==
+	t=1797975065;
+	b=ZbpFjD/3aBYsr7bdfouB0dOJvZ5d3ilFiXC6W6DcdYFEAuYWVtvJKMc10/+LaJFyxxEi
+	 iBBCrHhLJVcQ/j85pv/4PKjkStOHx+ZXYS04eVpJzceGtvlQuXpY3CseT1yybEoNe2G91
+	 ECNqtLeMuQ+AgffTLlHFeYiB7digjWHwL6ghOg38ai/g95ZiEXHRyWu8aQAxTAX7tmYr0
+	 QvPiuf+qFWs+Dv8NIXioHX7mgTmdfYcv3xoDHRUffq618rsvMlUYDKUmaGlbHCSU1554f
+	 FgeNkbEz0h18+3iVaYEhkWJUKh2BFF/JJ5EuIkrxVompF6RuzNf/oHarwpQKN5C1g9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975030;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:X-Mailer:References:
-	 In-Reply-To;
-	bh=IiBw146NYF5A/sYndjtuh7OLHGL4N5zbyosLo3PhPvQ=;
-	b=HaTQsfVzoQyGz09tJg5tl/4uWrczgnfKathrBfzzQ2zB8T1SrV6AME1V1szPtzsYkGmZ
-	 pxgDooLAeiUf/6R/wmAVJyGkQjN99X4n7nHKegpdyXFP7bjuuYhdsRstpcVbGIoaAY27q
-	 eFVWBPwofYXdekbbvXoO1PChHQogg5CHKM+o1bKvMI66Xsb4aKPBAshAOs3gpiSV76nNS
-	 v4S008hTd0ft3pWMuz94ZohYx/TtwN81H8xDqgOm//UEoF8d8pEHNnNNmNO/NlbGLjlAY
-	 I90xldQYTBIvYpa61aMBTuSfMLlUWPASeC+49n82u5svE2J+sG6ypc3nYSc/ofjyeUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797975065;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
+	bh=9ZwevVLUBE2CU2lt0LtueYR2WrQPR4hmcnEFejO7xHo=;
+	b=lfWYZxVJW9j1LyZIjMc3rcZLTZAEhxA8xyTMz4bnI7/O3aceCk2CRvcaMzAPRoOHZdaM
+	 IDHccwexGZbylfiMu3/0Iwv2376JnRhv/pyAdaUspsdNmlwPqEN/OhE6aHnuoHbnfsVdP
+	 BI94kmw5v/IOJ8JRQbeBwFIeK/JjNXTDz5bELaSboYLD2WiWk1+hqMIQkqvCnifR1rdmi
+	 PrS65pcLdDuHirNEmftIOs7t/zkGo+mhpdPfCe65y4X5tbvsaJxPdYFPv3XBw2JFIuRB3
+	 qk9vJRvwWrHbn2beuEkmZbYtR5pkDBmsIm/PCDwBdcUnpZEAxWJPhZoeFb2RbdRe2Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RmNaAYjG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ebaz7q76;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E1C3606A337;
-	Tue, 22 Dec 2026 21:30:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B6E606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:31:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8B6E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RmNaAYjG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ED581F000DE;
-	Tue, 22 Dec 2026 21:30:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797975030;
-	bh=IiBw146NYF5A/sYndjtuh7OLHGL4N5zbyosLo3PhPvQ=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=RmNaAYjG0DdV98DKCnoezp8lpC00n0D+BEl7OK5JMV8nAZfzS/ZT39jMD1ziTISqL
-	 S1CEhm8kfjLu/BIkZg2S/wmGS/dFhoDpngxw7iHufWNCzSrlRZfgeJjoZ7j/ozswjU
-	 OIpBNkXZdUnJKCv2okLXQpfKCZ+eby7pfjoNuRehnD7kdLvYpfFO4Yu94ILtclFp9t
-	 tNMlVjZ7+lxvE/yqcHU2O81Z7TbgDs5PDrQ+KWhssjs2fXmKUlwoiITuIl4kMAiUge
-	 LDahS0WAJAYzfKxcFBHVWsDdrYrLjApV+H65rrfqDHQHQ28ewCu+W9h37ux8Pv7aNh
-	 oz7cS0qXWQ0xw==
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ebaz7q76
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso745776f8f.3
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:31:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797975063; x=1798579863; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=9ZwevVLUBE2CU2lt0LtueYR2WrQPR4hmcnEFejO7xHo=;
+        b=Ebaz7q76sx6o61p4QfLXbsovECvWkcwi/x/mA3eh83Mf8vhXJFoar0g3hewXifMB5M
+         /PupeZ0dvkPgB2xR7bkkmCI8S2WdSHSAk98Z/mIKTdNngOjzdeYns6OE0tc9KAEqi+6B
+         r1hUcK3Oq1kNvfz4tSjTsDem1fKDKwHf2FVw4ombe5TtjI722BO3WjH3bfyDKoncBLkL
+         Na7+dRB6+P5Pnw7Pffmi+tFMwRP+KOPmIdgq2yU5o73eg3JdZ3fsNi8GaucPEprIBRzu
+         1HlAP4ByCdCAcgcCG4FWxZcBdNkKgR+KxKFq95+xn34jNmtmBqAM4QKjC+EyxYHcwLzi
+         z1KQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797975063; x=1798579863;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9ZwevVLUBE2CU2lt0LtueYR2WrQPR4hmcnEFejO7xHo=;
+        b=ORFnvWmlFhxDpyrBrm5+76lYKH17k364hY4QziKz/b9tNN6RIQ1P5PMqSkiiOEm5XW
+         QSVMah4bR1y2jbRjT7/JtVlskUVT0ju71JloLC3PiWyd7XsJN25IQPR2n6Y8nXQyLqQG
+         YX5gk5r2TAdIKkytizQZ+r4OsYfKGDQpELp+P2GTRj+2MHqwWOqyKzC/o88JSrg8Kw1M
+         +b+YdGES2rL7t0M5Kx4iUK5+ehIVH1Czyq2XnxDfusVnq3wiiSuncm0B50GOpNNU32qe
+         V5J8IAaRk5BOya1Umf8Zx+eRiakxv6qxfe6ZLWBahyVSgNZ+MjVPPEHwmYESumGcI73v
+         6VSQ==
+X-Forwarded-Encrypted: i=1; AL+hErGShYlZj1BHKsdMcWES0A3zSs5IaanjiDJBJ2j4SuSJdpJc3z9Lf9cfmK/NZtCoYHIC9LeOm5bSDTnefyU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzMOvzW3zKBTHDcHmeAhReK+BN1nt3t5lrPapLUBi/2XcY2Qw4
+	uXge9bhTdiS97i4CGZ2kuDJEvr4n1qYzLzkN8UKLl6ZleBzYITP4IpfqMnw2jlYFzOk=
+X-Gm-Gg: AZFdTZfMRizEJkyQiYlcTtbGAF64+LDHtT2+OU4Eel2vZAVnHsCUMT4BxzTO7f7/izv
+	HmhPcB0oehh798eGxteu4MmiwV8EnyfEbigSeXsecCjKycRUBV1JwARgnVnrIfR+NsoCrTsys3H
+	YYY42e6GCrN30dfz7RwihctUJyxyjWH9un26jizqUJoTElYvFcYJBq6y8wMnXvAJUQAuHVnXT1V
+	IO2wiGpOKZfwFD8+SrUWBd1MAmviCeA+gluoVqURndQltyx/3XRA5KwBjxhF0CMQi79nBsPPwMP
+	533ivhort2UaVeEkJcvo71b4rf4qhw+1qALDQujIOOodPNqJWuvASq+sbBXCOOzgXFXcUJ0c0s2
+	JCW08Cy1YQhpJjGXPNsmKcGM5Axi/aylq8FPBbE/y1KtKsj817kj32/7YQjeNLgQEB3v1T88Qjc
+	XVzKXfLTZSC+b8WnAbaL8LsFZ0ebdBWpJxIpXIL0QkP3Sk2FqL81Ksn5yIcJX+CgvLsOapu9Cf/
+	VLF58Zj1/3gebWOJ2TPKg+iV3tTI1dKvgoXAmv/RPo/YZ8ODYGaYQPQmC7k7Kko2CqJWKNQm590
+	cSqddvG/j7suv2N+6MG3S159cRzrb74I5ql98IWh/2t8YHbQCVPtNJ4oGYvtOVfkiPennh/LY7i
+	sqj8n2yV1OgqJIurVxQis59sOvwVQ4+CR6R4YzuyxHWNlw7VAW+A3r3gz+2yxfZWj5xtOg2QbsT
+	tgVNINMw7qsnMxYG9txtw9f8Dab+HMVBizAbFSuflnKkI1MvQUzx46mXirDyUIAYIhQW2+ylUuS
+	SfISSyBTJSjIWWqAlXVP3pEHR/NCwQ0ySZ98BpSm6I+nlinX08UQjWFlhOZHj+MCAc=
+X-Received: by 2002:a05:6000:144d:b0:4ef:69d9:46b5 with SMTP id ffacd0b85a97d-4effbcba456mr6046445f8f.18.1797975063290;
+        Tue, 22 Dec 2026 13:31:03 -0800 (PST)
+Received: from localhost (cmbg-19-b2-v4wan-170160-cust746.vm17.cable.virginm.net. [94.175.82.235])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm21526312f8f.58.2026.12.22.13.31.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 13:31:02 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,156 +93,84 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 16:30:28 -0500
-Message-Id: <DNRKYDBPCVG6.1W9VF79I81BZ4@kernel.org>
-Subject: Re: [PATCH v6 4/7] liveupdate: luo_flb: serialize outgoing FLBs
- incrementally
-From: "Pasha Tatashin" <tatashin@kernel.org>
-To: "Mike Rapoport" <rppt@kernel.org>, "Pasha Tatashin"
- <pasha.tatashin@soleen.com>
-Cc: <linux-kselftest@vger.kernel.org>, <shuah@kernel.org>,
- <skhan@linuxfoundation.org>, <linux-doc@vger.kernel.org>,
- <vipinsh@google.com>, <linux-kernel@vger.kernel.org>, <corbet@lwn.net>,
- <linux-api@vger.kernel.org>, <dmatlack@google.com>,
- <kexec@lists.infradead.org>, <pratyush@kernel.org>,
- <rdunlap@infradead.org>, <graf@amazon.com>
-X-Mailer: aerc 0.22.1-11-g2477b438ad1f-dirty
-References: <20261118212845.2855249-1-pasha.tatashin@soleen.com>
- <20261118212845.2855249-5-pasha.tatashin@soleen.com>
- <179508622989.425130.18199233960609980187.b4-review@b4>
-In-Reply-To: <179508622989.425130.18199233960609980187.b4-review@b4>
+Date: Tue, 22 Dec 2026 21:31:00 +0000
+Message-Id: <DNRKYRZNTI68.IAQUFTSOUNUQ@linaro.org>
+From: "Alexey Klimov" <alexey.klimov@linaro.org>
+To: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>, "Thomas
+ Turner" <tturner@lineageos.org>
+Cc: <linux-arm-kernel@lists.infradead.org>,
+ <linux-samsung-soc@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, "Sam Protsenko" <joe.skb7@gmail.com>,
+ "Krzysztof Kozlowski" <krzk@kernel.org>, "Sylwester Nawrocki"
+ <s.nawrocki@samsung.com>, "Chanwoo Choi" <cw00.choi@samsung.com>, "Peter
+ Griffin" <peter.griffin@linaro.org>, "Alim Akhtar"
+ <alim.akhtar@samsung.com>, "Stephen Boyd" <sboyd@kernel.org>, "Brian
+ Masney" <bmasney+clk@redhat.com>, "Jerome Brunet"
+ <jbrunet+clk@baylibre.com>
+Subject: Re: [PATCH] clk: samsung: exynos850: keep APM RTC PCLK always on
+X-Mailer: aerc 0.21.0
+References: <20261214-clk-exynos850-rtc-pclk-v1-1-fe2c5f437a2e@gmail.com>
+ <DNL8NDTLARJN.2DZ1YYGP5MCD6@linaro.org>
+ <20261216200820.3705962-2-tadilhusrev@gmail.com>
+In-Reply-To: <20261216200820.3705962-2-tadilhusrev@gmail.com>
 
-On Thu Nov 19, 2026 at 6:03 AM EST, Mike Rapoport wrote:
-> Hi,
+(adding Thomas to "To" list)
+
+On Wed Dec 16, 2026 at 8:08 PM GMT, Adil H=C3=BCsrev Tepe wrote:
+> Hi Alexey,
 >
->> Currently, outgoing FLB metadata is written in a single pass by
->> luo_flb_serialize() during liveupdate_reboot(). When sessions are
->> serialized ahead of reboot, any FLBs their files depend on must also
->> be serialized at that time so the outgoing KHO state stays consistent.
->>=20
->> Serialize each file's FLB dependencies from luo_session_serialize_one(),
->> appending new FLB entries or incrementing the serialized file count in
->> place. Since every serialized session now updates its FLBs as it is
->> serialized, drop the separate luo_flb_serialize() pass from
->> liveupdate_reboot().
->>=20
->> Because serialized sessions never unpreserve their files, FLB
->> serialization is one-way: once an FLB is serialized, its .unpreserve()
->> callback will not run and its root handle from .preserve() remains
->> fixed for the rest of the boot.
->>=20
->> Signed-off-by: Pasha Tatashin <pasha.tatashin@soleen.com>
->> ---
->>  kernel/liveupdate/luo_core.c     |  10 +--
->>  kernel/liveupdate/luo_file.c     |  15 +++++
->>  kernel/liveupdate/luo_flb.c      | 102 ++++++++++++++++++++-----------
->>  kernel/liveupdate/luo_internal.h |   3 +-
->>  kernel/liveupdate/luo_session.c  |   2 +
->>  5 files changed, 85 insertions(+), 47 deletions(-)
->>
->> diff --git a/kernel/liveupdate/luo_core.c b/kernel/liveupdate/luo_core.c
->> index 1b2bda22902d2..9fef5161a1f3d 100644
->> --- a/kernel/liveupdate/luo_core.c
->> +++ b/kernel/liveupdate/luo_core.c
->> @@ -219,18 +219,10 @@ late_initcall(luo_late_startup);
->>   */
->>  int liveupdate_reboot(void)
->>  {
->> -	int err;
->> -
->>  	if (!liveupdate_enabled())
->>  		return 0;
->> =20
->> -	err =3D luo_session_serialize();
->> -	if (err)
->> -		return err;
->> -
->> -	luo_flb_serialize();
->> -
->> -	return 0;
->> +	return luo_session_serialize();
->>  }
->> =20
->>  /**
->> diff --git a/kernel/liveupdate/luo_file.c b/kernel/liveupdate/luo_file.c
->> index 988eb313a135f..cdd3c466e5ac3 100644
->> --- a/kernel/liveupdate/luo_file.c
->> +++ b/kernel/liveupdate/luo_file.c
->> @@ -380,6 +380,21 @@ void luo_file_unpreserve_files(struct luo_file_set =
-*file_set)
->>  	kho_block_set_destroy(&file_set->block_set);
->>  }
->> =20
->> +/**
->> + * luo_file_serialize_flbs - Serialize FLBs for all preserved files in =
-a file_set.
->> + * @file_set: The file_set being serialized.
->> + *
->> + * Iterates through all preserved files in @file_set and serializes the=
-ir
->> + * associated FLB metadata into the outgoing KHO FLB array.
->> + */
->> +void luo_file_serialize_flbs(struct luo_file_set *file_set)
->> +{
->> +	struct luo_file *luo_file;
->> +
->> +	list_for_each_entry(luo_file, &file_set->files_list, list)
->> +		luo_flb_file_serialize(luo_file->fh);
->> +}
->> +
->>  static int luo_file_freeze_one(struct luo_file_set *file_set,
->>  			       struct luo_file *luo_file)
->>  {
->> diff --git a/kernel/liveupdate/luo_flb.c b/kernel/liveupdate/luo_flb.c
->> index cd715a7c1d992..4ac534171d423 100644
->> --- a/kernel/liveupdate/luo_flb.c
->> +++ b/kernel/liveupdate/luo_flb.c
->> @@ -34,6 +34,12 @@
->>   * This reference-counted approach ensures that shared state is saved e=
-xactly
->>   * once and restored exactly once, regardless of how many files depend =
-on it,
->>   * and that its lifecycle is correctly managed across the kexec transit=
-ion.
->> + *
->> + * Serialization: Outgoing FLB metadata is serialized into the KHO FLB =
-array
->> + * incrementally as sessions are serialized. Once serialized, the FLB's
->> + * .unpreserve() callback is never invoked and its root KHO handle from
->> + * .preserve() remains fixed, while later sessions may still update per=
--FD
->> + * state in the shared live object under the FLB handler's own locking.
->>   */
->> =20
->>  #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
->> @@ -72,6 +78,13 @@ static struct luo_flb_global luo_flb_global =3D {
->>  	.list =3D LIST_HEAD_INIT(luo_flb_global.list),
->>  };
->> =20
->> +/*
->> + * Serializes updates to luo_flb_global.outgoing.header_ser and .ser[].
->> + * Lock hierarchy:
->> + *   luo_register_rwlock -> private->outgoing.lock -> luo_flb_ser_lock
->> + */
->> +static DEFINE_MUTEX(luo_flb_ser_lock);
+> On Tue, 15 Dec 2026 10:35:54 +0000, Alexey Klimov wrote:
+>> Well, I don't see any data that confirms that APM is Cortex-M based.
+>> It looks like Cortex-M though.
 >
-> Why is this needed? luo_flb_file_serialize() is called only from
-> luo_session_serialize_one() and that runs with sh->rwsem held for write, =
-so
-> all the writers to the outgoing FLB block set are already serialized.
-
-You are right, luo_flb_ser_lock is redundant. Both the explicit COMMIT=20
-and reboot paths hold sh->rwsem for write when serializing FLBs
-
+> Agreed -- I don't have a documentary source for the core type either, jus=
+t
+> the look of the firmware. I'll drop the specific claim and call it "the A=
+PM
+> microcontroller" in v2 so the comment doesn't assert something I can't ba=
+ck
+> up.
 >
-> I'd drop the mutex and add lockdep_assert_held_write() for the outer lock=
-,
-> or at least mention sh->rwsem in the lock hierarchy comment above.
-> Currently it lists only the inner part of the hierarchy, which is confusi=
-ng.
+>> How to reproduce this?
+>> Or did you manage to pull ACPM logs somehow?
+>
+> It's deterministic on the XCover5 (SM-G525F):
+>
+>   - Leave gout_rtc_pclk gated (the stock state once rtc-s3c has probed an=
+d
+>     disabled its unused pclk). Then power up any of the APM's coprocessor
+>     peers -- WLBT (easiest: bring up the Wi-Fi stack), GNSS, CP or CHUB -=
+-
+>     and the whole SoC warm-resets about a second later, every time.
+>   - With gout_rtc_pclk marked CLK_IS_CRITICAL (this patch) it's gone: the
+>     coprocessors power up and stay up, and the 1 s reset never happens.
 
-I will do both in v7: drop the mutex, add a lockdep assertion for the=20
-outgoing session rwsem, and document the full lock hierarchy.
+Nice findings. I am too far to bringup smth from that list now on
+WinLink board but I think Thomas already was playing with Wifi on A21s.
 
---=20
-Pasha
+Thomas, have you observed/reproduced this? (there is also v2 of this
+patch on the list)
+
+> I couldn't get the APM to emit a log over any channel, so for the "why" I
+> traced it statically in the ACPM firmware image instead. The routine the =
+APM
+> runs for a coprocessor MIF/power-grant request does an APB read of the RT=
+C
+> CURTICCNT register before it issues the PMU grant. With gout_rtc_pclk gat=
+ed
+> that APB access has no clock and never completes; the APM spins there wit=
+h no
+> fault reported and its watchdog warm-resets the SoC ~1 s later -- which l=
+ines
+> up exactly with the behaviour above. (That 1 s reset is in fact what I'd
+> first misread as a coprocessor-side fault.)
+>
+> I'm happy to share the exact image offset / the register access off-list =
+if
+> that's useful for confirmation, or to fold a trimmed version of the above
+> into the commit message for v2.
+
+Yes, that would be interesting and useful.
+
+Best regards,
+Alexey
