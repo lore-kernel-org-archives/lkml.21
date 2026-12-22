@@ -1,104 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.72
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797955809;
-	b=FrJ1VTu/+oTL1Qb3aRumeazmF9NL1ASRGuztOXa4GOYNV705OnvxfPSoBhBm1A5wzHYs
-	 UQJUijHjJGQQtet771Gluga3fQUwGBUg17LgclRkUKk57oEKtxmwd7E7Hyy0gRCRPxcR3
-	 SGlO5yFZ+8eETQTcBSS1BE8A2QwOLc/mziBmY+VSL85KI9TOsEphHipoDqspzCUlKRvwl
-	 5ASkZKsDLV+DwAN3LD2rP9X5WXNB0r/8uSoC8G+hxmVEI+N5RU9slM5f5pli1RKGNKW6g
-	 f//lwTm3OVEP+Jh8Z5HGcHmiAp6Fpum7pY9BNPc/w/dcbTtH2lhiYI7zvNm3BXz0YPA==
+	t=1797955794;
+	b=EdE1XOHDKzEqAX+4lVeWjyovezApSZIOVGm6pRsCRW8leCN++iVik17Vw85tzKfy2ivL
+	 UqMvIJB1r7HEUhoPZvUNv5/rvmgQmG4VA6iVMby6AJ9rrjXs2VrPWxKkO1S3u6uBRLSEl
+	 lDwpvXr6FFXbkIGbTEZrNHeOTvpipeEHaww+WekZ+WnF9VDIaaz6wr+/LRAnVQU769I9s
+	 WlOgNebWMffsVg47VEDr32f+tMx+17JLMDa/SB5MUEjLBvpGVawFhTCMwuG98J5uDEjA2
+	 Zi9g1hw8HFw54ZgcTjM7WwtW8Bt2jSQWYGEBcq61U+S8DGh3eBi/Mwwmlc7TY7gJuTA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955809;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=cNfwPZtlS4yP3Ix9urzD5q6Lx3rUDE+bjxgKzquZpSM=;
-	b=zvVwERCeRITbIkFvhlUaV451VuSX5wAkxWA0vqinWGi7F0y+v3ZzrQLwKDRLCg65ECns
-	 kGZ5azGI6dbthXhDEHnDHzgo53QtmhRwmMpuOUslrrCeKUA2pS88fEvvM3c+C7gI9d5Fi
-	 6Es5E9hxLjpstwipL+AHuEkf5fEMFlvZS25BqpEx0hgrmYaV6LmVRmbM4RJSLc2KHbbNq
-	 rCRc9h1JxbBpFuqgu0GOYRz/sd5Y3HqbasX+cjKVKC3xvkt6i1ivxzOBdpnu+BF1NmeyK
-	 vJi2CSlcnqSG6RyfeOKbnlcm61R3G8WYcOwQK3hmjB91gqVo2iaxSF8/OJ8X0YjLl/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955794;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MTnfAiA5tmNuQnF4fYiSBLF0hykjc5dUGLIAvwLz8hA=;
+	b=K8qdE5G/nNdzESmO00ekw/RY582qwWETvLogU7f+XC27nY5HV7YqWpCho2hQPTO2qBQp
+	 r3dhTl4COlvi2WY6tKu9Le4Bd2xlQVo2SZOg8XTwU3BQIOsbaqmNVj8uv7Z0V2CEcgqSy
+	 /YQuVX0RjV4Jyf2SH0CHzndVFcAUL+53fcHDsY4MAJXO6d/mtTHSzbAX2CxbPB18JoL6m
+	 VT1H+wyQqC2qTnZki6o9lQko7cOX/4UgPRZk+AzkFY/fmDd9929k0x0E4LhwqSvWaDzhS
+	 c1MZZ+WUq0ZbTGXD/JxGw5+K7XY3B13K+DX83vfk945J1vQPRMi/Bz4iIHZYpuZ41+Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LiBTVG+y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.72
-Received: from mail-oa2-f8.google.com (mail-oa2-f8.google.com [74.125.231.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hyVrRyXc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B146160A382A;
+	Tue, 22 Dec 2026 16:09:54 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hyVrRyXc
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797955794;
+	b=xWttY1soJiro9CY+nLbHg8eXSIQzkxsgya2A1T8eYiaxlVtHc4w5NJGrgx6stPjGm1N2
+	 9YcCMQiMURgjIcgwxP/oAtA9nIOl5JkPguNS4SlkC1JJ08PxEywKsfUqAVe3USkmr77Ba
+	 8GY53J4Lou0VYKgmwrQittYc3cJZnPZe1VbhYDAvHWAU7Zs1wcQbHFcUwy1PnrxFrcLVI
+	 cBahvR3+aoB7ON6mXasxYdQfLUSBqIO4bAmw/7kpKVrhIhDIFRKe+Uh+1QxLWjHHFJYPX
+	 ULtbiqZcIEbCL8IKcTG1f1Meu/G0+vtd0En2yUTM6mOYFlxE46h+End2scljHFCW2PQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797955794;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MTnfAiA5tmNuQnF4fYiSBLF0hykjc5dUGLIAvwLz8hA=;
+	b=G1d+lORPVd0RsSdXeGfnZgtfT+Mm+cmaKR6hu/fqSfZKdDx/+kwWiBT19sA67GkcMAb+
+	 kqFymbGTwFODxD/gdWwzM88NeAtoE3hHhcgjXr94RNAF7x6S/oM7ZAMrKqCfK3fvr9HZH
+	 1KecGGFrPYczVW+K4oQp19CQFDdHQomehL4UBd1vZ1WtbrtE6gx5MeZWEyjbkBHy16ur0
+	 GyboYvgcGyaXTC5xfHg5rkl+B4MHmt8pQPKu5R3oh6fe6Lu7k7+BmRw48w9g8GTqSAeXT
+	 tr9LJHIT4kVtqbsMDyFv3FLvw2bvxNyPuJLmJK2UbCLLjKEjH1iKtA0cnJ1lGgJa1Ig==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 526DC606E174
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:10:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 526DC606E174
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LiBTVG+y
-Received: by mail-oa2-f8.google.com with SMTP id 586e51a60fabf-4ad654ea104so262245fac.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:10:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797955808; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kJ8d7D3mtXyhpJk3CJ6Eph9MQb5RaFpuPbj0ythvUctil8d7Xi9/O9cXiA27UvDKUn
-         gueogDeFwmV55r2CmQmh5nHq+OR4qCOww47PFdYfXLqDwQW5QhMSZc9vG2SaRJgS7/xd
-         K5+qpGOb9pPivdZmdECykI9gaCK+ATdVj8ldAuH28JUauozKfw9bLd751q3lg9pKnzIh
-         t/JiP3onwXYXwL0MvvwjPMvNGMuJE5ynGXHeNljUaq99sbwZT4B2szGLbkihrT3n0/Nn
-         PjNHyweYniAKbofaY9z8pxZTv1aOe0x5JIJsn3Y4bEuU8Arl6qNugJMdXSV+HXpJyp+4
-         8G9w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=cNfwPZtlS4yP3Ix9urzD5q6Lx3rUDE+bjxgKzquZpSM=;
-        fh=DsrsNzy0hcvC7cpmCW6jOWhUzoz8SC8AEnvhL7i6X4A=;
-        b=T2eTJD73+toO1uA09UEpc904ZQAPYIinjLU4IjKueWffBokusxvjRXwnRmSNaOs8Qx
-         ipjG5YRNgbhhnuIsuiLAOjvMet1exiOi7OCnfXVEgUuwfbTFfqpxneV23Xaf1yd2DjEb
-         dPxCi1xYRQJHi40UJ8uOnu44ErV6aGgN8Y5UN0fzBT+X02I3SLLfLNIol3ma7uvo/m5d
-         Nh8Cmzv8QNQr1RVblkhupS2CHAigsTaeKjROFyizNGmLJvRqG/DWZY78YpT8t9FO4uo4
-         Q1oZRz6cDLZOwdvje5eaKqPuPmxMymPiND3PIf1MKQTkHFL+c9RQ/qeZTsGMz39dRbld
-         vacA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797955808; x=1798560608; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cNfwPZtlS4yP3Ix9urzD5q6Lx3rUDE+bjxgKzquZpSM=;
-        b=LiBTVG+yZAvowUkwOCoaMgCz54YW7Qoykv1NB31S2OE78Jlm0EpnobTjACUe8WTNat
-         JrnzShKBOxIibapNQHK9QmTuZQDhacezdDi/9JEn0ZFE8Z53xlQA4M2t4hkriHFQTX7L
-         cGNys+n+y4qr8EEYIrLBTm20vqEQbhHvFrc+gldXQI+zYucxt/WY6UiuZ+YF5QqmatmM
-         QlflVbprMCZdQOc+tQe3+HAj2qDDrXEXXzN4MGPdCKr6rBnCwOKxjlUTbyosfLyX70Po
-         /td0uAKNoZo/IcCPx5RDYcMQsTChn2lUmGf7G2sB+vBUUZLPafhprBJOS4ELWdg1kWZN
-         nssA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797955808; x=1798560608;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=cNfwPZtlS4yP3Ix9urzD5q6Lx3rUDE+bjxgKzquZpSM=;
-        b=uOzq1kmza1v9URp8PZZQUgczIK68hEVJLNOTiyoGXrWrPKCiGaIFdOeFX8VzXYPLrC
-         FrpkMPlrxe5SZipTyi8B8TW6dCjTu40QBorP5npCBTKGyXxLHoAgJHymAVxGjI3tEAtC
-         eW8f88tPedEEKTmpLc5PkCw7lRoTxxr3xuiDYGBOSQaFdJMKPKCJ//BDPDONHTUalu2r
-         xdrWQnp+5J5vyMaCokXTsu6SnnRqOYXPgGJec3D7CxIlfbfwd/pBHvzR+sWYkGVEpXHS
-         ugMDI+szJaNjQEriM7z8kGcgOJCiI9TPuQ9zLy0V3O8xOVLBwzo3+7Y+/OXQ0IL4bbsm
-         G2BA==
-X-Forwarded-Encrypted: i=1; AL+hErHB/ZuJ6RnS6VRfJb4TbGoiNhBnmkxZ+Us/j4i+GTtsqX2DcqTZ94ZGlIzyU9x6Gb3SXEQJHWr/z1H2jPo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUStiyMrwOtAiODvPBRKnRCxyzcjDW4r3X9RTRgKQX9mZxbQEZ
-	jzorwcofkm4JQurxuk0craQBK21sa7zpWnKFul+D2S/b/oxZwxBku9ZRleDOYWkOCHIuFHQS2O9
-	IhzRySXykdpRkGTrPTXC4iHkqs0HVw04=
-X-Gm-Gg: AZFdTZeGTfdbFOQwExf4lgy0zLOmgf0tku3VBRRe+FGMmxuSai5fAhWOc4gqGIskRDt
-	IlLuiQCGlBpWInpPFxfgj+pKjQo5RvxnPCKscp9oDYulkgNT/wOZYV0QsqiCa8MJfWIIdteEe1+
-	s85mbkHkYqD8/2O4kz5AauvpVGD1BQX0c0oAeioRDXCe89ZA/2VAmoZvRtKbKBFV8QDThcOD0XM
-	YqFiWFS9L4tTDdZN91Z3BbfnRzrAFQjK878jq49+RhMDKX2bTejmpXmIgNo2oVBchz6wCOeyYez
-	MuGKorESuiTQ1WUdfKIukt46w1bUlBE1rbMJ7+t2dM45iVvyPca03M23dZ1QjJyxyrBLvYIrrT6
-	/9Dk5/K2bI7D6dP1G4AuJZT51ENhekChBYItI6AsQHBGh6iSURkDjkdTR
-X-Received: by 2002:a05:6870:678d:b0:465:8554:94b7 with SMTP id
- 586e51a60fabf-51a77afe564mr2766141fac.12.1797955808325; Tue, 22 Dec 2026
- 08:10:08 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 22 Dec 2026 08:10:07 -0800
-In-Reply-To: <20261222-cherubic-artificial-cockatrice-0fe68d@quoll>
-References: <20261220-mfd-exynos-lpass-exynos7420-v1-0-76a3c0d303cf@gmail.com>
- <20261220-mfd-exynos-lpass-exynos7420-v1-1-76a3c0d303cf@gmail.com> <20261222-cherubic-artificial-cockatrice-0fe68d@quoll>
+	by smtp.kernel.org (Postfix) with ESMTPS id 724A51F01544;
+	Tue, 22 Dec 2026 16:09:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797955794;
+	bh=MTnfAiA5tmNuQnF4fYiSBLF0hykjc5dUGLIAvwLz8hA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=hyVrRyXc2iqnWrNZ9phfvz9CzTat4f7pZsw/lBRt/b29v3XlVhTA/M/CsU7yTxrLw
+	 oFSFJ0SyaSNltWooRdqKJZ3+Oi1CHMkImLrllMKuNXT+8deDKBht+8ztGgTQKuJiLg
+	 r504iF/x45KPTj7PYVgyvrNSjRJYecG7VWeQrLLePCH/mcVVMnl8Bu2Gq82EHr7AWT
+	 a7HAXyA7j/0Eaawo2Oz8Pi0WePpXx8nTAUlN0yQU7ai0mxuqDS/jr3wka56FlHISAd
+	 a5rGeAx20yenJWY9puK6/12EjhQOQ/P2Exv1fXp0sqLqj+2smmK32MYpoNfa3w2IDe
+	 s6uotCISRnB5g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3460C568AB;
+	Tue, 22 Dec 2026 16:09:50 +0000 (UTC)
+From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
+Date: Tue, 22 Dec 2026 16:08:15 +0000
+Subject: [PATCH v3 14/30] libceph: show pool migrations in debugfs
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,52 +82,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Date: Tue, 22 Dec 2026 08:10:07 -0800
-X-Gm-Features: Aa3M54pqT2MYQu71AUrZSOzUYgEr6UxOFuHjea5L7AhQdeKuuIEp4B_5kMdZrvA
-Message-ID: <CANiBRxfdok190dkt0ZrmMsUr8zNdOyij2x=znUvT6w8+pJrxFQ@mail.gmail.com>
-Subject: Re: [PATCH 1/2] dt-bindings: mfd: samsung,exynos5433-lpass: Describe Exynos7420
-To: krzk@kernel.org
-Cc: robh@kernel.org, peter.griffin@linaro.org, lee@kernel.org, 
-	krzk+dt@kernel.org, s.nawrocki@samsung.com, conor+dt@kernel.org, 
-	mfd@lists.linux.dev, linux-samsung-soc@vger.kernel.org, 
-	alim.akhtar@samsung.com, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-libceph-ec-direct-reads-pool-migration-v3-14-a0d2eba46bc1@uk.ibm.com>
+References: <20261222-libceph-ec-direct-reads-pool-migration-v3-0-a0d2eba46bc1@uk.ibm.com>
+In-Reply-To: <20261222-libceph-ec-direct-reads-pool-migration-v3-0-a0d2eba46bc1@uk.ibm.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ Alejandro Pacheco <ale@alepacheco.dev>, 
+ Daolong Zhang <dlzhangak@isoftstone.com>, ceph-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
+ Alex Ainscow <aainscow@uk.ibm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797955784; l=1393;
+ i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
+ bh=imtfKxFqfF6FS6UyqZwBG6fGjGlT40iwGGqE2tqVtFQ=;
+ b=C35Yh8Gf3PSeH/Brr0uaBfv0zzIpLBrBP/8oNLFkuKs+mqB2M5t04udYVTz/idAMz6q6GXblZ
+ Q9QlRAS40KvDCqXUXjBCBC679OFg0TSYUEotvhMtPgWO7UJFr+9jTsU
+X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
+ pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
+X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
+ auth_id=1568
+X-Original-From: Alex Ainscow <aainscow@uk.ibm.com>
+Reply-To: aainscow@uk.ibm.com
+Content-Transfer-Encoding: 7bit
 
-Hi Krzysztof,
+From: Alex Ainscow <aainscow@uk.ibm.com>
 
-> You miss PCLK (sfr0_ctrl)
+List the pools that take part in a migration in the osdmap file, with
+their source, target and root, the lowest PG that has migrated and the
+PGs migrating now.
 
-The downstream Exynos7420 clock enum lists pclk_sfr0 (411) and
-pclk_sfr1 (412) [1], while the downstream gate table only registers
-ENABLE_PCLK_AUD bits 25 through 28 (uart, pcm, i2s and timer) and
-omits both pclk_sfr0 and pclk_sfr1 [2]. I need to verify the
-hardware gate bit for pclk_sfr0 before exposing it in clk-exynos7.c
-and referencing sfr0_ctrl here.
+Written with the help of Claude Code, an AI coding assistant.
 
-> And DMAC looks like you merged DMA controller here.
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
+Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
+---
+ net/ceph/debugfs.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Downstream exynos7420.dtsi [4] and lpass.c [3] list aclk_dmac and
-aclk_sramc on the LPASS node and toggle them around the MEM, I2S and
-DMA resets before disabling clk_dmac. In contrast, mainline
-samsung,exynos5433-lpass.yaml puts CLK_ACLK_DMAC on the
-dma-controller@11420000 child node as apb_pclk. I agree that putting
-dmac on the LPASS parent node looks like merging the DMA controller
-into it. I'll check whether dmac belongs solely on the
-dma-controller child node and how the Exynos7420 reset path behaves
-without it on the parent.
+diff --git a/net/ceph/debugfs.c b/net/ceph/debugfs.c
+index 20674e5d2711..9eabaef888ea 100644
+--- a/net/ceph/debugfs.c
++++ b/net/ceph/debugfs.c
+@@ -83,6 +83,17 @@ static int osdmap_show(struct seq_file *s, void *p)
+ 			   pi->pg_num, pi->pg_num_mask, pi->flags,
+ 			   pi->last_force_request_resend, pi->read_tier,
+ 			   pi->write_tier);
++		if (pi->migration_src < 0 && pi->migration_target < 0 &&
++		    pi->migration_root < 0)
++			continue;
++
++		seq_printf(s, "pool_migration %lld src %lld target %lld root %lld lowest_migrated_pg %x migrating_pgs [",
++			   pi->id, pi->migration_src, pi->migration_target,
++			   pi->migration_root, pi->lowest_migrated_pg);
++		for (i = 0; i < pi->num_migrating_pgs; i++)
++			seq_printf(s, "%s%x", (i == 0 ? "" : ","),
++				   pi->migrating_pgs[i]);
++		seq_puts(s, "]\n");
+ 	}
+ 	for (i = 0; i < map->max_osd; i++) {
+ 		struct ceph_entity_addr *addr = &map->osd_addr[i];
 
-> Quite incomplete.
+-- 
+Git-155)
 
-Agreed. I'll expand the Exynos7420 example with power-domains and
-its child nodes (dma-controller, i2s and serial, matching
-Exynos5433) before sending a v2.
 
-[1] https://github.com/project289/android_kernel_samsung_universal7420/blob/cfd6a2f80d15ff7b8e71a8a3c85b4d174c4bf378/drivers/clk/samsung/clk-exynos7420.c#L80
-[2] https://github.com/project289/android_kernel_samsung_universal7420/blob/cfd6a2f80d15ff7b8e71a8a3c85b4d174c4bf378/drivers/clk/samsung/clk-exynos7420.c#L3320-L3332
-[3] https://github.com/project289/android_kernel_samsung_universal7420/blob/cfd6a2f80d15ff7b8e71a8a3c85b4d174c4bf378/sound/soc/samsung/lpass.c#L634-L641
-[4] https://github.com/project289/android_kernel_samsung_universal7420/blob/cfd6a2f80d15ff7b8e71a8a3c85b4d174c4bf378/arch/arm64/boot/dts/exynos7420.dtsi#L525-L550
-
-Best regards,
-Jiang Tianyou
