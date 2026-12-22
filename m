@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797975447;
-	b=gNASX/3wkce4zkGmfz4upF2w7G9Ol72vo+sksPL9IbnGBSRKX1jnUM6m3llaKPDA8HL3
-	 F8bZmmF4aBatCPpOBWgLEMS9iAgFb8pkHvHN8QBICPJ6pjUcLP+pQHLz497kCTBpp7mkJ
-	 HeOAdgX/aHz68aBBEbebNH5H9mWRKDbpvOXwozWlsw2KMNU49NelahsPgmehF1fBSgOd3
-	 xhlreXj5gwWE9l+yqBekJAbWMlP/Cfz9ptG+qY1X8rOyAuSI6mc+oiyNvfVs9Tzxm82W4
-	 sV8dXqpcH7zGMu6uMKSnECiJTbTwFxmMCkAPilPaE7y/PPBnpWycfpn/XcfJYR7xBdg==
+	t=1797975497;
+	b=Wc/+d6B0zYN2lZSD6yZG1s/v7uefPEk1egTngBL8bPlO8P1Cw7Zi0qhAroue3uZpowNJ
+	 PSMwXRzg2RsSJeoDi27s8gfPfZVBBWgL5sLPKvut7ijrAH4WZH6g7YscdwiAqj28kOlsS
+	 Do5OrNbo/eAwNZ6V7KiF0lk1xcWEdneR4gm3hVLab4f6YedYLuf31Kw9zcRpG9TUpZXoO
+	 2dpqMOSvd+WKol/EgBIQSC2BY4jrclepA3Cb26RZfZna5jSgGcLYoMHaK7/poXW2s4oVL
+	 SYXgfR9mQHwvueVsqQ79fMFBRBW6XLo/mkG3tKlaU4S4UwXGswtaeze3Cj/+mqXVXZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975447;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=M9pBVtZH1wPPtQNbn4kjegvLcKOkZHKZduQjmUTRqa8=;
-	b=N/yHbYfxa4rxdVi3Dz6OXKnY2K6bP33RGT+hfCNKCsfyML1gUry0yj5NrvG5tf2P32qf
-	 Mif0vjWChKZskfDHiPwll46J56D2NzvZdQphDq84ZGIWA8P8jwD+oXAqB0ctiRtdSCHhN
-	 5acNPt9rL39cTu+YJdUwvVMy42kBN/gc+0KhT0Qm5pUdr5dNGx5+PSEHbQRzge1o2cNhe
-	 /MSoDJLSg8ZgyvPlHAbX+vPCocZT9ipyUtpTEWXmkF96UCYrY2RBvfwPO0MzHq4B5WF2Q
-	 ibrJqILcbIY38wLkyLCK8TQN6DOpXQjrsUWsVvR+jxrXYZVe4hSZdPmIEPIKZpDy5TQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797975497;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=7txeMCC/CkvOSvFuVZ7OEXox4y/Ac6fnCEJNC3KyKhI=;
+	b=G4W2tSJmK/8YrvuFD2HY/a4c9taawq0jfuONUgWkuC3xNCBl1+uiZ+gn6ZkxJFDqYF4f
+	 WONtmVYcweSryj4ypX76AlW5eYiRj6BbS8LAxIEWDe9jvyAaAZ0ACLXFf/DxIwEpfWBl7
+	 2EDphQtXeqeMsup5o1StFxyLvUKuB1cgWTJFaVq83cIW5IXOP0eRWzW075gLJEYwq5xYg
+	 5O45FMnZldAH3gM2F34m5beiR5syVusA66gc14TFeryXLn8wH5XYWt4nF3vib5TazBSP+
+	 7DjEb/eHxdIrGGH2hzkxP+KsRYFTl2bx8Ey+0Eh6Rj6ovD/sP8B2v2Cs4kJXqfLqPDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="krzu1/Eg";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PDqs2Ecq;
+	arc=none smtp.remote-ip=209.85.216.69
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C76AF606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:37:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 421D0606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:38:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 421D0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krzu1/Eg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44FE1F008B4
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:37:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797975447;
-	bh=M9pBVtZH1wPPtQNbn4kjegvLcKOkZHKZduQjmUTRqa8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=krzu1/Eguez27MjbCrTroa4VLPDTPJZ8G9YwWeMyzXUWw+nghaTioTaHWXgI3inkP
-	 EabnLofzMHwZKOCMcAbkG5GRkP5AaE2W7jD+mgEyrynAu1XEmKvkcOGD9b4o1/yVAN
-	 O0K40CW3j0avwRGBYMlp85f5CrY/+6HNmq1wlOjzCAG3aUZd4cyaKORedcfFUD908P
-	 7HX9B/1KX56VKv7IOcQn0CIRUvmm7U1hlAWFqjFXc8c4M688B7Y4ZUOLrwYtnal7Gx
-	 GxtpClr0gFXA7Mgfwzq3hCASmVJ7V6IHXkCudvY0Vn12og7aunwVXHjJDp8wVxu2nI
-	 WNOJq9X8EojwA==
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c598afac7ebso188437366b.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:37:27 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEIdwWynSETjDcgESclo/HMVl+GrLWiyxTXZmaBgFhfnVHL/mRLfyo1D+8hOuFUMBS57U8+EIDrrSfp3ew=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHSLymt4DlkhsXrDneun4//DnMhvesjfb4b9t3SHd4aH0YXrIaa
-	TA+qgDmvAQ0N/zjf1R9IioDlEsHOQHK0KP6iVpXUgQIGal1vmkg150MgzfmD5fBEs/uFDIGoC6L
-	vCnkPvWnSVFlBBXruArD4XOjNIrbaJLA=
-X-Received: by 2002:a17:907:9611:b0:c59:bf78:7048 with SMTP id
- a640c23a62f3a-c59ea960f85mr222072066b.48.1797975446587; Tue, 22 Dec 2026
- 13:37:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PDqs2Ecq
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3bb6edcff86so1579845a91.3
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:38:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797975496; x=1798580296; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7txeMCC/CkvOSvFuVZ7OEXox4y/Ac6fnCEJNC3KyKhI=;
+        b=PDqs2Ecqo1eg73p6NPmGkMaHSMbbRlzETCk6Z7p+WeTnFP4BT2VvNrVPlTC066I1Ml
+         gl3UkkdkG4oC7ZSsXWrtFHtv2QrfpV609nGirqR9Ydd8hylH506WFw/LheBRs2mrCB/F
+         89DMnewJ2flFEDgVuyV6ruar6oCgE0uZJm3T691N8WLXdivurogHh/Nl5eOwr8Nqv2UM
+         gdAtdBDO/lFXa/HGiutHKYp+NamkCdZIUVEcQhXO+nTLdtgi3mK3nv09tKz1oCuvFDiW
+         xtklcRQ6IjHjGGVTBIH4Z8uD6q44ah5d0eWXDCO1ki6JJXzNTuS3NT5Gmf4Xevsbq5g6
+         bY4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797975496; x=1798580296;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7txeMCC/CkvOSvFuVZ7OEXox4y/Ac6fnCEJNC3KyKhI=;
+        b=pqX1Da/9TLCrFyELsuzsUq57R/ie2RxWIPx4R2Qt7GavmFGtRQKoBJnOqiOkd9nYxT
+         NmWqcxo4mlv9kie7jJg8vYCQjI6Ihwn64Pa/3mCbKjZLlNgKBLp6/z40mlTtwkuB9gYI
+         Oz6nHYfVynz34v1CVcS5ckfXvIc7rYiNiigGxIoL8FVcJe3IhTcfAOy5SMRpbkse6aHc
+         /OGdej/IRjUIcXGpgj18UyTh6m67QF4r/cr0cUuUPG8Q+b9a7Sdc2zl9s2Nc7/AMn+qG
+         PavRq34oSHcU8F5KagA1k3jhobisHFA69YXjixjdWixegIi/zx5lcBCayOSw57dfa34C
+         SdlA==
+X-Forwarded-Encrypted: i=1; AL+hErFftM1eskToPo3HhROvSyY4+tNI1nDM2QU3gcyvPaWaBxjE5iWjevnV/RiOIJIGA4ayqqz9t/xzMjwO/uA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWmzNYIYWZeWXEehrGkfDfHQ+En8gXANLkqzi0lYzgMzVxUJx1
+	9HV9RmclaoQqBRGofO+NyqBYl43DCtASG8sZAi04fcj21H0IqykcLW7MvJuX9DAKBmGFL1xQlEn
+	rwuUCq4SiWqtEMrnUIXmwjAq9BooWS8yyOQ==
+X-Received: from pjk8.prod.google.com ([2002:a17:90b:5588:b0:3b9:5669:94a9])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90a:d153:b0:3bb:aee5:4a4f with SMTP id 98e67ed59e1d1-3bbbaebb14emr2138275a91.9.1797975496329;
+ Tue, 22 Dec 2026 13:38:16 -0800 (PST)
+Date: Tue, 22 Dec 2026 21:38:15 +0000
+In-Reply-To: <20261222130110.2516381-1-zhanghongtao35@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,46 +78,33 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261221064238.7333-1-kanchanapsridhar2026@gmail.com>
- <ayq3lrKLGJKSF6eq@google.com> <CACpmpofnM+VO8U6XbusUmezbbW7hi4Qz1TQnmTGPMbu1OTpRrw@mail.gmail.com>
- <CACpmpof3GSNBFZm03wOGsPh16cspDrTmqq1tt0XNgiC+Cf-EAA@mail.gmail.com>
- <CAO9r8zPnMrOodssRw2vw6DLW5R1S6sKOxan3g-ms3SOR=fEXyg@mail.gmail.com> <CACpmpoewrx1gjBJCJXk9-cYCuuUAZhKKcz_qGAzX3D6NaQ6ODA@mail.gmail.com>
-In-Reply-To: <CACpmpoewrx1gjBJCJXk9-cYCuuUAZhKKcz_qGAzX3D6NaQ6ODA@mail.gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 22 Dec 2026 13:37:13 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zMAvxY50wEv9BRNGvTS6-+izXtA1DxVRE3LJKPrc5_xrA@mail.gmail.com>
-X-Gm-Features: Aa3M54psJbrnhnmNYQ_AJqOt6KvauK_TzzBQEw9mACfPPb30xBkbexrJCtOZP94
-Message-ID: <CAO9r8zMAvxY50wEv9BRNGvTS6-+izXtA1DxVRE3LJKPrc5_xrA@mail.gmail.com>
-Subject: Re: [PATCH v8 00/10] Batched zswap_store() framework with compression batching
-To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
-	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
-	davem@davemloft.net, linux-crypto@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
-	senozhatsky@chromium.org, baohua@kernel.org
+Mime-Version: 1.0
+References: <20261207125723.155345-1-zhanghongtao35@huawei.com> <20261222130110.2516381-1-zhanghongtao35@huawei.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261222213815.663324-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v3 0/3] PCI: Lock reset devices from a topology snapshot
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Zhang Hongtao <zhanghongtao35@huawei.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+	Alex Williamson <alex.williamson@nvidia.com>, Alex Williamson <alex@shazbot.org>, 
+	"=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, Dan Williams <dan.j.williams@intel.com>, 
+	Keith Busch <kbusch@kernel.org>, linux-kernel@vger.kernel.org, liuyongqiang13@huawei.com, 
+	zhangqiuhao@huawei.com
 Content-Type: text/plain; charset="UTF-8"
 
-> > > > Hi Yosry,
-> > > >
-> > > > Thanks for sharing this. A quick observation: there is a significant
-> > > > slowdown in base metrics, as compared to what I see. Are you fixing
-> > > > the CPU frequency, if so, can you share the frequency at which the
-> > > > cores are running?
-> >
-> > CPU frequency was not fixed. I am not sure I have access to change CPU
-> > frequency on the host, it appears to be firmware-managed. I am not
-> > sure if fixing CPU frequency would be representative of real setups.
->
-> That explains it. For performance benchmarking, the gold standard** is
-> to do all the following to generate reliable apples-to-apples data
-> comparisons
+Hey Hongtao,
 
-I don't think people usually do this for performance tests, at least
-not people sending patches to MM, but I might be wrong. I also don't
-have more time to spend on this. I did reproduce (minor) improvements
-in sys time with your series, but they came from patch 2. I don't
-expect this to be different with CPU frequency fixing.
+In pci_try_reset_bus() and pci_try_reset_slot(), the save/restore
+helpers still walk live bus->devices after dropping pci_bus_sem: a
+device added concurrently after the snapshot trips
+device_lock_assert(&dev->dev) in pci_dev_save_and_disable(), and
+list_del(&dev->bus_list) still races with the walk. Iterating
+context->devs for save/restore too would close that.
 
-I won't discuss this any further. Drop patches 5-8 if you want to make
-progress here.
+Also, an inline array in struct pci_bus_lock_context would avoid adding
+a kvrealloc() -ENOMEM failure path to aer_root_reset(), and
+pci_try_reset_slot() walks pci_slot_resettable() twice under separate
+pci_bus_sem acquisitions.
+
+Thanks,
+Priyank
