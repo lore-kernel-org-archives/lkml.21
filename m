@@ -1,48 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797968195;
-	b=tHDHGAP//CXT2kZ1927ggmk49qCExX3LqYpsKqzJ1PfTFcu1cdlulkH2ioYJp0QIieLS
-	 DJMdnKwKMQdeIN5x7xemTC5Zqe/tEuRaMRgVW1ntC4krfeA44qpPbQdKtR78ZwknIH2Ns
-	 wm8bv8qjCYaAaFuMJ7j1Go0sidzr9VYAMMnWovrqfBON4E37xKh55pd2Cs7o9PmGi38Nc
-	 MrhE8MkCU3Fg2IyT9ax3zV2LSlLE5UZkqBM8tzM1h2CcHMvpUDmgBYqAI4NRtaJXwnmnO
-	 3dHqyNmXhMleZaKhO9kG6DSPkB0xHEAGukr2xYkedOfExjzk7S25VflZM15QMwJUlfg==
+	t=1797968186;
+	b=u/8l01J8gGHYYTf/wDX6Ey6H/1DtE+fPN7Jg/ErCsFPMWBkSotbw7AHX+BF4sxgV5RFV
+	 V/PVgaLiCYAZqCUJpyUn7lchLXJ7GVcbd2xeQB7kO4PYnHcnD1vxDv5wzHUQh13UWQ+Uh
+	 RrBLqcVI8Uf5Qv119JPYgKcbi/8GHMdejwkva3azzvhjpizMvPLz+ZKexoXTPe8zOD5xz
+	 AKjpa0G7YZl42wkmS62uGY0q9V7Hruqze8/FAX/JLQBCVxEW42KPoyDesph0lkuH/8g7l
+	 3Puv5o66miPk+l3EKHs/fbcqUMEL+vbfsGXXQ0Bz8U3efGBPLOLNWa9U8yraV/3JWSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797968195;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=+mi3z6nyQCWF7Qp9hixW+AKU1pLvdX8rAFAZ9QqWtDo=;
-	b=ULufWs4K+WdCzpkde/hJrbnepxwIMnJg3YyEt50PS0eP2MZeI5pGlDpZKfUxslp9h26d
-	 PLzl8AGf2kNuG2d0jt6KbS8oi+PXhST+ebVcPjujZ2PHHv3G7NaKXwnBrocbj8L4dyg5r
-	 ensJl2w4WkpbKw/5jyASp52q31lbE7d0gJzMMuppt0CmtirQvm24yJeAYJBWTC+qjs9/H
-	 EpsJzCE7DhH5dVzrtmEm2zoAD63BVv4CuQCz0sA6Kck+pZ4SaBdaL1H7k1AetJC7iFUSy
-	 +SIOcjNWgmhkOELOMvmZNxGPxUV2QDzVi4YYaYG9Q1toCODvWDxKAPJca5HJxZCGUZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797968186;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=9Zf/pRSzLZ1SQqyR7EBebDZxp46YXok5jUy0tFtsH+8=;
+	b=UAW9jcPGZ5u7GyG5I80zVbn1gUO0SfAfo0MYgZCfGL9FENtinZYKJcy+ts/3mZXr3WM/
+	 EN1F5ZJMWbvkgK3HieYjmJ6xMYmROrzNK3JJZurUUccRb/1/kv1yxORmYE2QyqTHQ+2P/
+	 00P0jLqp++8XjxnG5hhXorMO6b/ZJo7T3jnfcQd8af5DOO2v1j/fRNr6RZu9BHWSro9SL
+	 fJuTWmkZmKEzk2f9UJjpNH8nj07gTJUOcGsza/yHn4F2ZmqNYaSnuQZNVhmc35cAGbPxH
+	 OpDZIYjOrTbOO62mPfcbfwH3PDOoJOqhTtYbG7Vy3V0YzdvTpjhkktP0msvY+M6Ixnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GlIsM3+a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emHohFQe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC25F606A685;
-	Tue, 22 Dec 2026 19:36:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD63606A31A;
+	Tue, 22 Dec 2026 19:36:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GlIsM3+a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CA171F000DA;
-	Tue, 22 Dec 2026 19:36:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emHohFQe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2076E1F000D9;
+	Tue, 22 Dec 2026 19:36:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797968194;
-	bh=+mi3z6nyQCWF7Qp9hixW+AKU1pLvdX8rAFAZ9QqWtDo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=GlIsM3+aL61ejVNBzz7WsKSqAVTZ2U9lMyF0ka1WnwLcanRCtFSpIjyA1o2AVlfF7
-	 VX3ae3/h1HKGoBtGbAJM7jnbcAYpDG07bobvLX5sLKesg8hNWvLx8HlnVS67FuAd6Z
-	 Vl8bwCmD73k5w+MdyMI8i12kZRg/jEfF3bq3BWMRGC7YkCqueUsqB+Z1vPovqwwpjB
-	 6dGvNOX1k82nBWpbuGxHUhTZEqkKTjLS7k0GxhljFiQ+UkZzgncRW3DI9TMJH3yKFK
-	 KYt5PG3I9WK1xNz4zNZFuATBU6e/O6h3sXL+wetZY1R1PLfFGL/YFOhn52327rfQHh
-	 Abdq6GtsISxYg==
+	s=k20260515; t=1797968186;
+	bh=9Zf/pRSzLZ1SQqyR7EBebDZxp46YXok5jUy0tFtsH+8=;
+	h=From:Subject:Date:To:Cc;
+	b=emHohFQeYJI+p4mswApwdsds0InhHQlLoM1/piLRexfuyIo6/2+Iaxq36WyEPiwyK
+	 ABXVjArGFis4B1DU3Y/mcMpsG9k/TsPfKn4/CAcna4aVN0JWIkXgFbdQ1JXEVNyIaw
+	 FF1A2y43ukZVC6UQjN/AlMW16kusAzMTJiHK+BuPRlWbVcmbW6KHCJ0hu88rejFZhC
+	 eYldr293c34cw53YXGvDPbrIojyxpDgzS2pJaaEGHEfGhzJTZoI6OtUc7YNuzeHrtI
+	 uP/TWT4tN9rWZr6he0d77a80SP4+nOAbXfGSbYJmskrzHcqY+KGO9PPG72//8wFDys
+	 zYno4c6sVAgRg==
 From: Benjamin Tissoires <bentiss@kernel.org>
-Date: Tue, 22 Dec 2026 20:35:54 +0100
-Subject: [PATCH 03/20] HID: bpf: test the dispatchers on a destroyed device
+Subject: [PATCH 00/20] HID: bpf: rework the recent lifetime and locking
+ fixes
+Date: Tue, 22 Dec 2026 20:35:51 +0100
+Message-Id: <20261222-wip-hid-bpf-fixes-v1-0-dae7bfb60e48@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,100 +56,107 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-wip-hid-bpf-fixes-v1-3-dae7bfb60e48@kernel.org>
-References: <20261222-wip-hid-bpf-fixes-v1-0-dae7bfb60e48@kernel.org>
-In-Reply-To: <20261222-wip-hid-bpf-fixes-v1-0-dae7bfb60e48@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMywrCQAxG4VcJ/7oBk4XIvIq46MykNi7qMPFSK
+ H13UZeHD86GsO4WSLSh28vD7wsSyUAo87hcjb0iEfSgR1FVfnvj2SvnNvHkqwVnszxKrXIqgoH
+ Quv0Aic6Xf8cz36w8viPs+wfX1SHydQAAAA==
+X-Change-ID: 20261222-wip-hid-bpf-fixes-beeba1dd18c1
 To: Jiri Kosina <jikos@kernel.org>, Alexei Starovoitov <ast@kernel.org>, 
  Shuah Khan <shuah@kernel.org>
 Cc: Yifan Zhang <yfzhang23@stu.pku.edu.cn>, 
  Sechang Lim <rhkrqnwk98@gmail.com>, Xiang Mei <xmei5@asu.edu>, 
  Yassine Ouamer <yassine.ouamer@proton.me>, linux-kernel@vger.kernel.org, 
  linux-input@vger.kernel.org, bpf@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Benjamin Tissoires <bentiss@kernel.org>
+ linux-kselftest@vger.kernel.org, Benjamin Tissoires <bentiss@kernel.org>, 
+ stable@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797968183; l=2855;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797968183; l=3754;
  i=bentiss@kernel.org; s=20230215; h=from:subject:message-id;
- bh=Xy/LA+mwdm8LbEeR/+cWZwl5TgNsI8T/bCtz84fdMIs=;
- b=YpmUXN6yxRczXTe/eSMmExxwZk2K00PK1SS5p8BNsEypl62bG1q25USAlBLJpc4dagK2AyNJ+
- 24L5VAhsElQAWl/v3/Ypd5Ouylbti70KYfflr7m7lQmlpGET/qcel98
+ bh=Q4DKMi8kFrNNznyyTZx9YxOxWcFfo9qsFEmqykiHTEA=;
+ b=ZKH4V0p1D2TQFzpw348zWcVu6yiLyO7tlZrHEi36/vl7gvvxsZ5/wi0jwjZsgpXFIOqmtWuzh
+ 8NZM2M4oXuOCskEApKijqP0xaWEK3PFBowdAGgd53e4UbbFZT+IkJ98
 X-Developer-Key: i=bentiss@kernel.org; a=ed25519;
  pk=7D1DyAVh6ajCkuUTudt/chMuXWIJHlv2qCsRkIizvFw=
 
-Commit 578e1b96fad7 ("HID: bpf: abort dispatch if device destroyed")
-made the three HID-BPF dispatchers return -ENODEV once the device is
-destroyed, instead of using hdev->bpf.srcu after its cleanup.
+Over the past months, we have received multiple fixes on the LKML based
+on static analysis of HID-BPF.
 
-Add a KUnit test calling them through a HID-BPF context that pins the
-device across hid_destroy_device(), so this stays fixed when the
-destroyed check and the SRCU lifetime change.
+For most of them, something always felt wrong: we were adding a new
+bandage on top of another mutex, overloading another one, serializing
+things when RCU should be used. After a deeper analysis I came to the
+conclusion:
+- we were lacking tests for most of the submitted fixes
+- the fixes fall in 3 categories:
+  - SRCU not correctly handled (thanks Alexei for paving the way)
+  - .event_data was not correctly allocated and freed
+  - device lifetime was not correctly handled
+
+Instead of going back and forth too many times with individual
+contributors, I decided to take a step back and rewrite the fixes. This
+series should fix all the issues found by static analysis, so I would
+appreciate any feedback.
+
+In terms of testing, I added KUnits tests, because selftests couldn't
+reliably control the races between the states. You can run them through:
+
+   ./tools/testing/kunit/kunit.py run --arch=x86_64 \
+                                      --kunitconfig=drivers/hid/bpf
+
+Yassine: I took some of your patches, they were fine. I did adapt them
+to match the new states, but nothing fundamental.
+
+FWIW, this work was heavily helped with AI, namely Claude Opus 5.5.
+
+Cheers,
+Benjamin
+
+PS: I don't expect anybody to work over the holiday season, and I don't
+intend to as well. So tests feedback can be delayed until January :)
+
+Happy holidays!
 
 Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
 ---
- drivers/hid/bpf/hid_bpf_kunit.c | 43 +++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
+Benjamin Tissoires (17):
+      HID: bpf: add KUnit tests
+      HID: bpf: test hid_allocate_device() failing to set up HID-BPF
+      HID: bpf: test the dispatchers on a destroyed device
+      HID: bpf: test hid_bpf_unreg() and hid_destroy_device() in both orders
+      HID: bpf: test a device event after attaching a program
+      HID: bpf: keep hdev->bpf.srcu until the device is freed
+      HID: bpf: walk prog_list under hdev->bpf.srcu in device events
+      HID: bpf: keep the kfuncs away from a stopped device
+      HID: bpf: test the device lifetime in KUnit
+      HID: bpf: test the kfuncs on an unbound device in KUnit
+      selftests/hid: test unbind and detach racing HID-BPF users
+      HID: bpf: keep the registration reference until hid_bpf_unreg()
+      HID: bpf: test that a registration keeps its device in KUnit
+      HID: bpf: flag the device event contexts
+      HID: bpf: allocate the device event buffer when the device starts
+      HID: bpf: protect the device event buffer with hdev->bpf.srcu
+      HID: bpf: test the device event buffer lifetime in KUnit
 
-diff --git a/drivers/hid/bpf/hid_bpf_kunit.c b/drivers/hid/bpf/hid_bpf_kunit.c
-index f5f11b6fe038..745bbad6d246 100644
---- a/drivers/hid/bpf/hid_bpf_kunit.c
-+++ b/drivers/hid/bpf/hid_bpf_kunit.c
-@@ -127,6 +127,48 @@ static void hid_bpf_test_device(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, buf[1], HID_BPF_TEST_FEATURE_VALUE);
- }
- 
-+/*
-+ * A HID-BPF context holds a reference on the device, like a sleepable
-+ * program racing the device removal: the hid_device stays allocated after
-+ * hid_destroy_device(), only its HID-BPF and bus parts are torn down.
-+ */
-+static struct hid_bpf_ctx *hid_bpf_test_destroy_pinned(struct kunit *test)
-+{
-+	struct hid_bpf_ctx *ctx;
-+	struct hid_device *hdev;
-+
-+	hdev = hid_bpf_test_create_device(test);
-+
-+	ctx = hid_bpf_allocate_context(hdev->id);
-+	KUNIT_ASSERT_NOT_NULL(test, ctx);
-+	KUNIT_ASSERT_EQ(test, 0,
-+			kunit_add_action_or_reset(test, hid_bpf_test_release_context, ctx));
-+
-+	kunit_release_action(test, hid_bpf_test_destroy_device, hdev);
-+
-+	return ctx;
-+}
-+
-+/* the dispatchers must not run on a destroyed device */
-+static void hid_bpf_test_dispatch_after_destroy(struct kunit *test)
-+{
-+	struct hid_bpf_ctx *ctx = hid_bpf_test_destroy_pinned(test);
-+	struct hid_device *hdev = (struct hid_device *)ctx->hid;
-+	u8 buf[2] = { 1 }; /* report ID */
-+	size_t buf_size = sizeof(buf);
-+	u32 size = sizeof(buf);
-+
-+	KUNIT_EXPECT_EQ(test, -ENODEV,
-+			dispatch_hid_bpf_raw_requests(hdev, 1, buf, sizeof(buf),
-+						      HID_FEATURE_REPORT,
-+						      HID_REQ_GET_REPORT, 0, false));
-+	KUNIT_EXPECT_EQ(test, -ENODEV,
-+			dispatch_hid_bpf_output_report(hdev, buf, sizeof(buf), 0, false));
-+	KUNIT_EXPECT_PTR_EQ(test, ERR_PTR(-ENODEV),
-+			    dispatch_hid_bpf_device_event(hdev, HID_INPUT_REPORT, buf,
-+							  &buf_size, &size, 0, 0, false));
-+}
-+
- /* like init_srcu_struct() failing, which leaves the SRCU unusable */
- static int hid_bpf_test_device_init_fails(struct hid_device *hdev)
- {
-@@ -147,6 +189,7 @@ static void hid_bpf_test_alloc_failure(struct kunit *test)
- static struct kunit_case hid_bpf_test_cases[] = {
- 	KUNIT_CASE(hid_bpf_test_device),
- 	KUNIT_CASE(hid_bpf_test_alloc_failure),
-+	KUNIT_CASE(hid_bpf_test_dispatch_after_destroy),
- 	{}
- };
- 
+Yassine Ouamer (3):
+      HID: bpf: don't copy a report longer than the device event buffer
+      selftests/hid: test a report longer than its descriptor declares
+      selftests/hid: test a device event on a refused report descriptor
 
--- 
-2.56.1
+ drivers/hid/bpf/.kunitconfig             |  17 +
+ drivers/hid/bpf/Kconfig                  |  12 +
+ drivers/hid/bpf/hid_bpf_dispatch.c       | 198 +++++++----
+ drivers/hid/bpf/hid_bpf_dispatch.h       |  20 +-
+ drivers/hid/bpf/hid_bpf_kunit.c          | 556 +++++++++++++++++++++++++++++++
+ drivers/hid/bpf/hid_bpf_struct_ops.c     |  92 +++--
+ drivers/hid/hid-core.c                   |  38 +--
+ include/linux/hid_bpf.h                  |  27 +-
+ tools/testing/selftests/hid/hid_bpf.c    | 324 ++++++++++++++++++
+ tools/testing/selftests/hid/hid_common.h |  96 +++++-
+ tools/testing/selftests/hid/progs/hid.c  | 121 +++++++
+ 11 files changed, 1363 insertions(+), 138 deletions(-)
+---
+base-commit: 2bab49aaaa1c97aa7bb5a8ba8cbf80d2019981f1
+change-id: 20261222-wip-hid-bpf-fixes-beeba1dd18c1
+
+Best regards,
+--  
+Benjamin Tissoires <bentiss@kernel.org>
 
