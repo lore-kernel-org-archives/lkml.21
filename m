@@ -1,103 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797966810;
-	b=FIjPvW1oLPI3i5L4Ug/T6U9CDAAlHb9eCf76vNVA+9HGaHOVMWh8kav1zgItz/Q0V5Wd
-	 fsAsIReA2R2NSO8P+cbcBHeu/LTzuDqIbAdvh37xxxUAqYjZo07EaH2PVLZrBiFxlJ3/N
-	 IKlqOQIIgcJdOzuyRtxp7iOmHYRlQafEt21YRAU28vlBXLpqB0eeFSebHzTSxMj/7JD0a
-	 SpbOwAvp2ESjKTgWd4zgSewINYShfL7r4VK7s+HY3DHM3lNQFfSO2eS0/54dHH9BWylN1
-	 /rWgF12Fo3cbPdZ11ywgVAI5G5uO9UazLoh2DGN/GO+jTf2v9hnxbR4qU4c3aXjs3Tw==
+	t=1797966815;
+	b=eo9aW7pYKbXxZsbJ1ALJpbgb0d71VkAUDiEPUlv6SB4GSyZ8PRzAKWj9VPQMteF5ANCT
+	 FOX3H5Bp2xFyYXbQrKYm6TNZC55v74kII0au/0gV+XuAJsAC2usuHTU8Lo/e65apkonfp
+	 1bUP+EWzjE9K0DX7UtfNVnQq9FppklBluurYeum2XjdHVJ/iX9YtTo8b7TTt+9O0m8oFN
+	 U+U9UFuKdTYkD3fXBgciSAd/LtpUmfaOEp6pH3nMxEKBm3YyTOf/M3ydhhopdSHwlSE3d
+	 JRTpUOxPVSuSzABlsPhZlD+B94CXgeJSQ2W5n2M3yZtuBFGJoQWJx7Ew2AsPHXlBtwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797966815;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=gEgqpmrw5aVsexpvrEH6v9JG2FLkSOsolSeDkSLF4GQ=;
-	b=rPIPgT7rCsyftk/MHFPYpPdHBXYtQ4rs0Cw6VozJTGCikX0EubhGo6Vcx8bDw5UNysMW
-	 eEUTBRsH3phW9o2f3v+sqHlNVzzUiujf2W9R4EuLtTwUpB7928qVYRqFpW8SB+joxOEUp
-	 HnMEuaT8cb8IrtDiM2yNu7UhWf61mkyIY5V+4sJ6ckNGbKPjMVGEMxHnoWua20by+kiTP
-	 icD69zIam2kqOZKxPuszZv/IDVEku3kIyD4sGShFnrgoDhJU9RcQRyIEW1A5yVfXMw868
-	 rZ5aczs6wV4JbzqSdva9iLYhGbwwc7kjh/wuqocpfBRtW6AutTykPqAZZ3Owxtte8Cw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xJ6ljSDf1kna4sgSxPM+D26s1rDh1ueesQr3VmBXquk=;
+	b=R/Wll8Yzi0YNy5t5FItp27vckQZMNWKgPA32gvGSvODypxYlGN7ycjeZA/AfAxw4Cze/
+	 BMRT39Q6l3TuSPUurNkb3AsVl1h6cHEKBQ7MvFPbd5OrnupmUOLXgCJIccnHcDV1/JIMX
+	 YiDyLbpeyUtlbj6FSBn2erJOBVvXMgm0NUcbqsqtbcBkTyv83aR5WAl22skjrYRolEsEQ
+	 p5VJySxRPeGXnomavGWkgfdkmN8aDX0mk5IFUb+LfU7JUCzgf/chPCZ4ShVs8T0O7ywKd
+	 HvA6uoQjDHX4U9YvU/I88hN+YTQyilYehDMTfpi6b0GexRdTLWvKvH7yIjxkWXch6Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=purestorage.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=BOuoTDOC;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="w6/XCE2/";
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54A73606A337
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:13:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54A73606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCEFF606A336
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:13:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCEFF606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=BOuoTDOC
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38aa699ce1cso2044066eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 11:13:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w6/XCE2/
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so8077985e9.3
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 11:13:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1797966808; x=1798571608; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gEgqpmrw5aVsexpvrEH6v9JG2FLkSOsolSeDkSLF4GQ=;
-        b=BOuoTDOCwN84dS+Uy5RRMdIEdNYms14i7ctyF6RVm1D2kjdFuLDPvu4uMFdseqEGn/
-         JGczbRLY0uUIK+eFwI7rpFGdI+t1nwbKrWeXdvdThZbB/1Xi84YDmkoYucw9XUl4mPn+
-         ssWOWyUoFQqOIoJUAUkJw3D214v4Ez6cj09bEKsOZaX7ATnvfEIzus8ANw81QYarR+qC
-         rE4o/71VBh0AT66a3vusuTezXNaqQ05ihMbTYIriOIV+u0LIAg19YNNaD9yPdpy9rpIq
-         WjGZ9RlZeqp3MZ01IAWQKUhxPk+/IFtvTlhRt03LzW5SuCrZ+eqDpIIQsd5UhblOlMK3
-         D/uQ==
+        d=gmail.com; s=20260707; t=1797966813; x=1798571613; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xJ6ljSDf1kna4sgSxPM+D26s1rDh1ueesQr3VmBXquk=;
+        b=w6/XCE2/kH/V8Esn5n73DKDrlwtBKnsZ3B5IlKbTSaOFBSt/kgzr8uIM/e7Zfk83oq
+         OEJsWBVK+Mq/JLqq1HT/eDFctPTJkhEWUGrDGKFEkHDi+NYOPmEW0B9Yl9T0bCI4i8IF
+         q2H1zrQY6CD3niXBrac8EkVh8457ePFjKpZL5B6EoLO6JKpeTSNYcm0XjudOGNUiDGfT
+         ROafld2cwvwjppdXSgwQgk0GFuZl0Hy9xNabLuV8qdp2TUuqkCPzfA+YWTn6yow+7qpU
+         Ujz9Oxxa/Ib+t5BtgbSe7q06X1dMgf0n+CoDJwxurepEJtM2UASbTt0xSDtM3QN5kb/R
+         JCRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797966808; x=1798571608;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=gEgqpmrw5aVsexpvrEH6v9JG2FLkSOsolSeDkSLF4GQ=;
-        b=gG9DE2e1ArrBULeUsQ/hhz9B3u8j1ZnkiZH+tG7U6mMTbfNULQT9N53xnBqVrOredc
-         D2/AEHgClQoFvYhZgKOFxSQkw0/fS8qPLZYOtS9OQpgTgHC9QkkF2rysPF6Py2JpvOXO
-         N5JngxXZ0BZlY9UbT2qih8bZC/CFFGxK0nE4vIxTroAiZh1jKiwuZSxNBterRC0rwB2C
-         Gz3kEcB2wEKo5f78/7vZHBRXzCLEGynroE6v7mwOVdwzbjCg9h7R0wkjPuJ0ItkklBUT
-         V03TJh0P6tAHM8A3hx7R8SHkPUPS9dc+92TOh4i9PdM8sUr62j23p1Ab1V55g5ymgQdy
-         J+Cg==
-X-Forwarded-Encrypted: i=1; AL+hErGXwMumrreR8P8XpRs6U6jSpZ49CnJFKTY9zygnnLMiRtBke89HfARSeNwpvxaZBN0ROQY0l9Hspk5IlvE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYPpqkDOjDi/D2E080GbW9rly7V+HzVZJlNGSDjeUK+zlAaQ1U
-	0dH7ERcufnwnqcWyxaoxMMOf0RO3P8yWQZ7X930E8IQjtkT1tFLPjpaB6mTbdPdC8bQ=
-X-Gm-Gg: AZFdTZce86ywXARvAjqHkK1fkCpnRWIRPATQh6SWHZjBSUKGx8+Uzadpiv2syo+PECS
-	xK0ojpakLPB0NFtpyWtfnlGF2FQK4cCTSSW8m02JsvmqHfrzXSZN3bTELsWU5hU8RQSapElnIjI
-	2GrdsfxdY6FfYIIKRpD7YsTqwOrCINgAXWOjMN8wxYdn4wxnJAn9CPFVUG4mAqMtSuNwypIUzOi
-	toY+ToMm4KT9RKk351ZE/RFcm8k430bINJOG1Lw7gY/teVMQC3zA5n5sKRMjo8hIN7oUcrdmt/t
-	7YOTH0gsn5gJQm/DMcke0cclvX6IFgQBLspuDo/OO7MrlQhedVt9zLH3HMaU0NCPNGBYCi9vKlM
-	qWTFlSc+g0IkUrH/wCwPKlorq9LfiBjA9DVgV4T2KLF6Inw63xxGaZAIaRZXY13mT/GqftjxILn
-	gxPkjO92e/SeJ/bAtxSRVAgg+0FRLh4ryJyUfoIFJ9k5IOk4qqgVh0jRnPgAjQi/U3a4cAD3bi2
-	MIB2RSFXE9zOI8z39gosSveWE0V7o0ZOM+ED5SE/nITpvF1tpNEmGTU+jF1Eltp3TmW7JHUv9PO
-	hOisBrVI8cpq2nI9KiG5X0V1vuboam3eq/da+tCzJIq/vup8IKegMmmmEFb6DLkgqfu4sQ8=
-X-Received: by 2002:a05:7300:4349:b0:389:9662:df38 with SMTP id 5a478bee46e88-38b27839c6bmr4300180eec.5.1797966808007;
-        Tue, 22 Dec 2026 11:13:28 -0800 (PST)
-Received: from medusa.lab.kspace.sh ([208.88.152.253])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm44476281eec.24.2026.12.22.11.13.27
+        d=1e100.net; s=20260707; t=1797966813; x=1798571613;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xJ6ljSDf1kna4sgSxPM+D26s1rDh1ueesQr3VmBXquk=;
+        b=aGVbDfczpTxgz2l9n4IPkqUEeXqAgXWWxlsum22pSPeOnriB8KeS/iHmB2BdG7M3NO
+         zsn25h+iQCmg+F15kKJVrsz20Vj+USxJEvTddzVCeQ+SDU/5IsZinE8bxA5RwkI7Bmjt
+         tHA1kAwfyglqhx7bKk9bebJEg4D/Ut7V3VFYrGYUnuq/gf3zH4Aiqha3hNB93Rvos0sH
+         E+7MJX0xxa/Xo7/Gq+UsTRBveW2aOzn0afG9ssorRtox9/DrnlMV6BVJC100VV3Ybso9
+         jTrHOvVEfb2rv+hYJNgHLM0IAKryTqj5DWt0EBIroCbbR6fDUHOje0sOi6KtHUDoUAOc
+         mc/A==
+X-Forwarded-Encrypted: i=1; AL+hErGQF77I9Tmt0Itab3803HtOgPwkIgIRhcWxxpYtNyy7aP9Mpd6SaVrEx1dxEwyy4//tixtQEkRkzQxweA0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0kfu+b/LgI64XLKAXhDwETJWBZ5RuNovkXEkAbmk1EKZ7Ojc7
+	rULYWe6YTc/Zgw1D2tAq52pe/dEtbQKy5EZm/UefTt43jKQfjA0SqgG7
+X-Gm-Gg: AZFdTZc+W+1yTjqMmCjsYuuoQjKGSZnOVGRX4tycAU7VxV4ol/Wwv82NW5kL6iktUJi
+	aCHiM/aA9TkixpiT1eV/S8gqm0pXQAiFx9ch/w4cQBgAhziwG9t3mrUZCNioZkzt8hg7PN6gtWN
+	Rmfoax9V5obsVU5IPXI1ws221Eup8YjQR7vbUnOquEe/n7Me6aE4vTU/KkquqRhQ3YHuN3BkMmC
+	yZl4TXDc6KIh8WYSHIRYj4XldkfQbS67+28hcNNyrXkQSz+HSxY9IJ8c3J1f2xAjLd1+WSN5tyK
+	8bYwqiXo27676LjAFQfETvzYEqNZ87R4rWSw2UQOeEOk8p/djxw8CxpFcsNOkR6ttBGDwD5AxaF
+	i038TzL759scQu8PAwh3q97LL3wPIGDI6UWzZUaB0S0zAyQjHscGQkAW3QMsoyPWZSyz9uAZT0E
+	DH+oZP5kieHo/N3tF5skGas2NakX0QAs+P3sMCBW9t0ppDEa2NCD+Y5d4eefUhUKtHrITqGqCiM
+	3nwZzggzMyX6OT2ak+nu0+lPxcUmJZ5bJFoFy3nIammuZ+lbcNbnM4TBB3AohfKEoKZ0gYo7z0M
+	hKg2lt/jrKXRN/Pzvu9YjMjNTTYV7Br/yeyOoI+Ex88pzq0wEcAnL3DY7KneYrdwsdBDgZrevKk
+	VL8vIIImgWrmQ8fL5qwwxR8QE2lhWcrSSDVz4dYQ4pF/MVQ4ABzBfGUylFQLjxDFHEwLHL84mBv
+	lv8xHnsVN3zhQZdtpNNQHBiBFelen07D0hZg==
+X-Received: by 2002:a05:600c:8709:b0:4bd:cf90:1525 with SMTP id 5b1f17b1804b1-4bdcf9018eamr58696265e9.13.1797966813201;
+        Tue, 22 Dec 2026 11:13:33 -0800 (PST)
+Received: from kali (adsl-218.176.58.241.tellas.gr. [176.58.241.218])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46fbcbdsm148840555e9.4.2026.12.22.11.13.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 11:13:27 -0800 (PST)
-Date: Tue, 22 Dec 2026 11:13:26 -0800
-From: Mohamed Khalfella <mkhalfella@purestorage.com>
-To: Hannes Reinecke <hare@suse.de>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	Naresh Gottumukkala <nareshgottumukkala83@gmail.com>,
-	Paul Ely <paul.ely@broadcom.com>, Hannes Reinecke <hare@kernel.org>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	James Smart <jsmart833426@gmail.com>,
-	Randy Jennings <randyj@purestorage.com>,
-	Daniel Wagner <dwagner@suse.de>, linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 13/17] nvme-fc: perform error recovery directly from
- ioerr_work
-Message-ID: <20261222191326.GC724369-mkhalfella@purestorage.com>
-References: <20261114030454.2836543-1-mkhalfella@purestorage.com>
- <20261114030454.2836543-14-mkhalfella@purestorage.com>
- <0cec2aa3-62c2-411f-a51b-9a3f3d25820b@suse.de>
+        Tue, 22 Dec 2026 11:13:32 -0800 (PST)
+From: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org
+Cc: Rosen Penev <rosenp@gmail.com>,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
+Subject: [PATCH v2] usb: fsl-mph-dr-of: don't fail probe without a vbus-supply
+Date: Tue, 22 Dec 2026 14:13:22 -0500
+Message-ID: <20261222191322.89219-1-lefteris.koutrakis@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,161 +100,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <0cec2aa3-62c2-411f-a51b-9a3f3d25820b@suse.de>
 
-On Mon 2026-11-16 08:37:27 +0100, Hannes Reinecke wrote:
-> On 11/14/26 4:04 AM, Mohamed Khalfella wrote:
-> > Now that nvme_fc_start_ioerr_recovery() moves the controller to
-> > RESETTING before queueing ioerr_work, the nvme_reset_ctrl() call in
-> > nvme_fc_error_recovery() fails with -EBUSY and no recovery runs.
-> > 
-> > Do the recovery in the work itself instead: stop the keep-alive and
-> > the AEN submission, tear down the association so that any command a
-> > core work item is waiting on is aborted at once, stop the controller,
-> > move to CONNECTING and schedule a reconnect. If the CONNECTING
-> > transition fails the controller is being deleted and the delete path
-> > finishes the job. This is how rdma and tcp structure their error
-> > recovery too.
-> > 
-> > The work is only ever queued right after a successful transition to
-> > RESETTING, so when it runs it owns the controller: a reset or a
-> > firmware activation holding RESETTING cannot be in progress at the
-> > same time, and the work does not need to re-check the state.
-> > 
-> > Signed-off-by: Mohamed Khalfella <mkhalfella@purestorage.com>
-> > ---
-> >   drivers/nvme/host/fc.c | 57 ++++++++++++++++--------------------------
-> >   1 file changed, 21 insertions(+), 36 deletions(-)
-> > 
-> > diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
-> > index c4603be38144..0ba621649afe 100644
-> > --- a/drivers/nvme/host/fc.c
-> > +++ b/drivers/nvme/host/fc.c
-> > @@ -229,6 +229,8 @@ static struct device *fc_udev_device;
-> >   static void nvme_fc_complete_rq(struct request *rq);
-> >   static void nvme_fc_start_ioerr_recovery(struct nvme_fc_ctrl *ctrl,
-> >   					 char *errmsg);
-> > +static void __nvme_fc_abort_outstanding_ios(struct nvme_fc_ctrl *ctrl,
-> > +					    bool start_queues);
-> >   
-> >   /* *********************** FC-NVME Port Management ************************ */
-> >   
-> > @@ -987,7 +989,8 @@ fc_dma_unmap_sg(struct device *dev, struct scatterlist *sg, int nents,
-> >   static void nvme_fc_ctrl_put(struct nvme_fc_ctrl *);
-> >   static int nvme_fc_ctrl_get(struct nvme_fc_ctrl *);
-> >   
-> > -static void nvme_fc_error_recovery(struct nvme_fc_ctrl *ctrl, char *errmsg);
-> > +static void nvme_fc_delete_association(struct nvme_fc_ctrl *ctrl);
-> > +static void nvme_fc_reconnect_or_delete(struct nvme_fc_ctrl *ctrl, int status);
-> >   
-> >   static void
-> >   __nvme_fc_finish_ls_req(struct nvmefc_ls_req_op *lsop)
-> > @@ -1880,7 +1883,23 @@ nvme_fc_ctrl_ioerr_work(struct work_struct *work)
-> >   	struct nvme_fc_ctrl *ctrl =
-> >   			container_of(work, struct nvme_fc_ctrl, ioerr_work);
-> >   
-> > -	nvme_fc_error_recovery(ctrl, "transport detected io error");
-> 
-> Hmm. _Some_ message would be nice here.
+Since commit babf965320a6 ("usb: fsl-mph-dr-of: add regulator support")
+the probe calls devm_regulator_get_enable_optional() and gives up on any
+error. That function returns -ENODEV when the device tree has no
+vbus-supply, and none of the PowerPC device trees in the kernel have
+one. So with CONFIG_REGULATOR=y, USB stops working on these boards:
 
-The reason is still logged when recovery starts in
-nvme_fc_start_ioerr_recovery(). It logs "starting error recovery
-<reason>" just before ctrl->ioerr_work is queued. The work function
-nvme_fc_ctrl_ioerr_work() itself does not log things. This is to match
-nvme-tcp and nvme-rdma.
+  fsl-usb2-mph-dr ffe22000.usb: error -ENODEV: failed to get vbus regulator
 
-> 
-> > +	nvme_stop_keep_alive(&ctrl->ctrl);
-> > +	flush_work(&ctrl->ctrl.async_event_work);
-> > +
-> > +	/* will block while waiting for io to terminate */
-> > +	nvme_fc_delete_association(ctrl);
-> > +	nvme_stop_ctrl(&ctrl->ctrl);
-> > +
-> > +	/* Do not reconnect if controller is being deleted */
-> > +	if (!nvme_change_ctrl_state(&ctrl->ctrl, NVME_CTRL_CONNECTING))
-> > +		return;
-> Same here; it's the same condition than the original 
-> nvme_fc_error_recovery() checked for, so we should keep the
-> logging message.
+The supply is optional, so just ignore -ENODEV and carry on, the same
+way dwc3-generic-plat handles its vbus.
 
-Agreed, I will copy the dev_err() from nvme_fc_reset_ctrl_work().
+I ran into this on a WatchGuard Firebox T30 running OpenWrt, which
+carries the same regulator patch on 6.18.
 
-> 
-> > +
-> > +	if (ctrl->rport->remoteport.port_state == FC_OBJSTATE_ONLINE) {
-> > +		queue_delayed_work(nvme_wq, &ctrl->connect_work, 0);
-> > +		return;
-> > +	}
-> > +
-> > +	nvme_fc_reconnect_or_delete(ctrl, -ENOTCONN);
-> 
-> And you can move this under the 'else' condition from the above
-> if-clause.
+Fixes: babf965320a6 ("usb: fsl-mph-dr-of: add regulator support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
+---
 
-Done.
+Notes:
+    Sorry for the quick v2, the Sashiko review pointed out a cleaner way
+    to do this.
+    
+    Changes in v2:
+    - Keep devm_regulator_get_enable_optional() and ignore -ENODEV instead
+      of switching to devm_regulator_get_enable(). The latter falls back to
+      a dummy regulator and warns on every board without a vbus-supply
+      (Sashiko review).
+    - Dropped Suggested-by, since the fix is now done differently.
+    
+    v1 used devm_regulator_get_enable() and was tested on the T30. v2 is
+    build-tested only, I don't have the board in use anymore.
+    
+    v1: https://lore.kernel.org/r/20261222184937.70785-1-lefteris.koutrakis@gmail.com
 
-> 
-> >   }
-> >   
-> >   /*
-> > @@ -2528,39 +2547,6 @@ __nvme_fc_abort_outstanding_ios(struct nvme_fc_ctrl *ctrl, bool start_queues)
-> >   		nvme_unquiesce_admin_queue(&ctrl->ctrl);
-> >   }
-> >   
-> > -static void
-> > -nvme_fc_error_recovery(struct nvme_fc_ctrl *ctrl, char *errmsg)
-> > -{
-> > -	enum nvme_ctrl_state state = nvme_ctrl_state(&ctrl->ctrl);
-> > -
-> > -	/*
-> > -	 * if an error (io timeout, etc) while (re)connecting, the remote
-> > -	 * port requested terminating of the association (disconnect_ls)
-> > -	 * or an error (timeout or abort) occurred on an io while creating
-> > -	 * the controller.  Abort any ios on the association and let the
-> > -	 * create_association error path resolve things.
-> > -	 */
-> > -	if (state == NVME_CTRL_CONNECTING) {
-> > -		__nvme_fc_abort_outstanding_ios(ctrl, true);
-> > -		dev_warn(ctrl->ctrl.device,
-> > -			"NVME-FC{%d}: transport error during (re)connect\n",
-> > -			ctrl->cnum);
-> > -		return;
-> > -	}
-> > -
-> > -	/* Otherwise, only proceed if in LIVE state - e.g. on first error */
-> > -	if (state != NVME_CTRL_LIVE)
-> > -		return;
-> > -
-> > -	dev_warn(ctrl->ctrl.device,
-> > -		"NVME-FC{%d}: transport association event: %s\n",
-> > -		ctrl->cnum, errmsg);
-> > -	dev_warn(ctrl->ctrl.device,
-> > -		"NVME-FC{%d}: resetting controller\n", ctrl->cnum);
-> > -
-> > -	nvme_reset_ctrl(&ctrl->ctrl);
-> > -}
-> > -
-> >   static enum blk_eh_timer_return nvme_fc_timeout(struct request *rq)
-> >   {
-> >   	struct nvme_fc_fcp_op *op = blk_mq_rq_to_pdu(rq);
-> > @@ -3399,7 +3385,6 @@ nvme_fc_reset_ctrl_work(struct work_struct *work)
-> >   	}
-> >   }
-> >   
-> > -
-> >   static const struct nvme_ctrl_ops nvme_fc_ctrl_ops = {
-> >   	.name			= "fc",
-> >   	.module			= THIS_MODULE,
-> 
-> Cheers,
-> 
-> Hannes
-> -- 
-> Dr. Hannes Reinecke                  Kernel Storage Architect
-> hare@suse.de                                +49 911 74053 688
-> SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-> HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+ drivers/usb/host/fsl-mph-dr-of.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/usb/host/fsl-mph-dr-of.c b/drivers/usb/host/fsl-mph-dr-of.c
+index 7d46586e2e21..f8d44a011ba2 100644
+--- a/drivers/usb/host/fsl-mph-dr-of.c
++++ b/drivers/usb/host/fsl-mph-dr-of.c
+@@ -248,7 +248,7 @@ static int fsl_usb2_mph_dr_of_probe(struct platform_device *ofdev)
+ 	}
+ 
+ 	err = devm_regulator_get_enable_optional(&ofdev->dev, "vbus");
+-	if (err)
++	if (err && err != -ENODEV)
+ 		return dev_err_probe(&ofdev->dev, err, "failed to get vbus regulator\n");
+ 
+ 	for (i = 0; i < ARRAY_SIZE(dev_data->drivers); i++) {
+-- 
+2.53.0
+
