@@ -1,77 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946161;
-	b=CpunRuqyQhzG5cjZEB4/Ye0bgehKozGJQUfxhGFl0TTmTnKoYmA59kq9KnSrLEpts4Bt
-	 jAOpx9s4tHzRBEl4UzKyWxV+ZjyxG8mNvAm1/Eag6cgwx5NQmfNP0cfe676TA377drv5s
-	 jHvlg/p8r37sVQ8zG5HFjd+PNRnBA2L11VAQ0aVVah3RPvD4bVBA/C9DNInyqclBgxgde
-	 SDO00hWZQTnxjKk6XPRCWRydUvAAmp3WaIFN/eriOympH2VuhxZUSfTHIsJigMb//cJ2X
-	 LlJpbhvpX0cnXku0SneHfHOkT2CZ2jTaC7TRUYA0XqH1W9r++0vkD9J01cGaHkHxiAQ==
+	t=1797946257;
+	b=XhiboP2+lfKUoe7xagIub/8UU5HpWPkouRT8zbdCxE1NblVQj8ZBTuD01DbqmT5r99BB
+	 m6r98rX2qufn0f0dzs04dBoJP8TiY6kxBW2zTWpvPVceIYWPaV4rWmY/MjRnYLVPIDTTf
+	 xMpM/uAY41XnYWpU3dtRhaE5ut/6mvbLSOjlkS7ztn1g7K9sDRK7A+/2lVUtkjroNappE
+	 xfZA60s9+VIdvr7cB/X6dTJzQAD4lQZ5mruu+AOiMPphpPBMy2PRoOM2SRoQR/qH86NZS
+	 q2G4dqu9tcqXtxzcjY3sd+xcGK3j1ZR5sHSZBbKd6zlYHuIN1gWgjZ86gxs+l6FkrXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946161;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=M4KRmCp4ZpnpKyMxbsrqLBKygCVLahkNFsUGI0Y+x8I=;
-	b=Qa0CtbC4GTnhjvHTC0PuikXIRzK0LOA/RYSY0RpwVh2fALItgFYDyL4WUXZGjsvAJuGd
-	 7ef9HdoCguvyuMGiNBITxEH0aUWb0kruKb44RQbVVwekcMyBNsPrUrA7yGy1wEQR8WkOZ
-	 kUBh93bmUB2wLNWikSicqbiY+SbrwipSloEdFx6Xu786kjAVZa5mU24Ks7h4VbZVgzygQ
-	 Xm7hzLVYk1Xy67GqLvoENOZQzpf/7rxUuhnlyJZ+1j+b+mBzYmc0Ku3vSoe4O1aJbAX/n
-	 BiQUwG3ZQD1DTqY7S4Tcukog4Qv46r5ccJNOfSY1+6z+8AmZPdsxev1v/yREECBvqUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946257;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FHeqCWyHpAZx/DQxyZygKtK16Xs3y8Po2mFyQguF0xI=;
+	b=RG0KF5VxJsH4jorNIPWch/GCLf4t1aVqxWAR1kfDxXHmJIXX9hXs9zx2jMG42alg+ewQ
+	 Yv2Ne/4OF+fp5Xs0Sh6KbORGeUT+MDFQxvMPHLL6U7jHiWCLcLKssA45r6oju+wA5aJMb
+	 JvNiNTTQpgdO7XUQQaU0JNOvix/zDS6UgHI8OzCLsYFRNX5hT2pDDmMb3/3gzJvDn6FmL
+	 PHCj7MPnCRXSLde179PcTDJKNZdNxpi2JWYS8y6x7i1ZJfpiXC9YznrmiVI/RFp7Wz0F2
+	 m3Z19GVGWWFEU4yqMVaOiQwuJopjm45/0wFMdgHXM4tuycoSX9r3pOBm9qlEcch4qxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FGYvhRwa;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=tle.id.au;
+	spf=none smtp.mailfrom=tle.id.au;
+	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=Tyd6nQAX;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82357606A31A;
-	Tue, 22 Dec 2026 13:29:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82357606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B97E5606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:30:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B97E5606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tle.id.au
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tle.id.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FGYvhRwa
+	dkim=pass (2048-bit key, unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=Tyd6nQAX
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f738ca2b60so4390875ad.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:30:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797946160; x=1829482160;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=M4KRmCp4ZpnpKyMxbsrqLBKygCVLahkNFsUGI0Y+x8I=;
-  b=FGYvhRwa/fLH2jdZYBcKktBlnp2yja5uF85/w/OIWUtVW3aL9zzIlcYK
-   s+TTykSFKJlcli1+XwtZuIf1DQjnPKqeNUStyp8LLrZMMoRYBiael+M/I
-   gsUxSlpg7rgkZQNMu+/UVt8Ze/2SSPyzvqSoVyrjq3msQhzdkL8S4odDI
-   B7L287ffI8gXfSGwVs8dBETVb1doU1adA385DnxwMZ124PetOiHFod28q
-   7qYUYJivLlKMkMoooeQUXUXAjRBDCKPIDsysNN7WHTkgeBUYHddmIrzWg
-   cXwR95RBe52s/TknsRdICf38IZPEPfmOPyQxXFMKpYZXXzVE8+LLm5iPA
-   A==;
-X-CSE-ConnectionGUID: vqkdGCZHRy+Q3IIHpfWPNw==
-X-CSE-MsgGUID: WVl6KjcQRvGZqMNKPzoEnQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7055898"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="7055898"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:29:20 -0800
-X-CSE-ConnectionGUID: gjQmQtp6TOuZ3L6mgUXvlw==
-X-CSE-MsgGUID: WXAcPe22SkCH99snOhbAJg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="19130137"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.252])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:29:17 -0800
-Date: Tue, 22 Dec 2026 15:29:15 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Guanxin Li <202635561@mail.sdu.edu.cn>
-Cc: error27@gmail.com, dawei.feng@seu.edu.cn, hansg@kernel.org,
-	mchehab@kernel.org, sakari.ailus@linux.intel.com, andy@kernel.org,
-	gregkh@linuxfoundation.org, linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH v3 1/2] media: atomisp: Fix scaler descriptor leaks on
- setup failure
-Message-ID: <ayp7K7ZZlmW98rFy@ashevche-desk.local>
-References: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn>
+        d=tle.id.au; s=google; t=1797946256; x=1798551056; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FHeqCWyHpAZx/DQxyZygKtK16Xs3y8Po2mFyQguF0xI=;
+        b=Tyd6nQAXBy7y2YItiMgQ6ckKy5yFYbFwrrVY/tdPjLitL1eMeeDanzKt+59Ghaf8pT
+         vqwHYAFYc2FSgS7KHaQ+ljD76GM8uhEMq/qSBNEj0zp52fT457kGrpsOTPkbK7JTbicw
+         k6TnAVHT2BN60HENrd8/sM4NQlNz7mTjNFs7/g1FjdPh9fLBTUkU5HOE+UlrGB9wnauN
+         iBBCTWYnCVqm975oY8A6AMiz9y+Tq3gfGwGAuTV4vqy8FW0+7aAgBM/ZYf/ayZ2qqbdS
+         pPiODiQoDBGKEGKmqYuKTJ0WnJWGcNai8Z3Pp42KZT2B0bmw9TX8DTF3dKHCqnd8XeJs
+         7PeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797946256; x=1798551056;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FHeqCWyHpAZx/DQxyZygKtK16Xs3y8Po2mFyQguF0xI=;
+        b=HQGVgdtfmAvXycs8YgQMbBYOwHE5l4bL4LRDOiW88nkLXbUCsJQd8a1Lgt9xtUTjJj
+         DG6ZxsYTTZhAUWZpli8frBrqCkNlc/qXv3IwMJL5D0OFFHPiXF/fMVXrSi1a3HgeUyv5
+         YUZBclWegzAF9SILjUeF+RWliApaBhOtzwFim7cVVVgizZxlCyPtAdGWnDX0iYRcEQt9
+         1YnokU61IPGip75Lih/QmFKoiyo1C1u5fV1v9baWrA8WIU2t6O+dzCRy70SaOHpIZR5h
+         pa9sP6p+MSCw7EhSoaX6vTkrT5sP5vIS6XXC4/eS1T/9JwCDxWXg8GVCyRVVagcqVgjZ
+         aAHw==
+X-Forwarded-Encrypted: i=1; AL+hErFdC0LQbnoUzNjRpcIFC06j58WmmZvZvcTs9KW/UC3xDAj0SporV4mxbs0A5CTA1hIfzKUwSB4Gxim8e7I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEt25/gPnHTjp12jUpAfVEY2Z7qQOogAg/5Uo+9ZKXqGFSS7/YY
+	/3ptmli6q6toS++Ho8X8eLFhlu0jlq6v3HKEZ1kx8mU0SkNMWT5FJC6Dn11i2pNu4NleuhvWKsV
+	vMzEw5DhIaA==
+X-Gm-Gg: AZFdTZeP3YARDe80tEGweq46ESiMcLWBAuEJoXe+ezkwwroIDXsJ+/VeskETlGhyMSn
+	0uhUlzutc4uzUb7RpZ1dKE6OZpR/YoBkPiwCauOcN815ZEz3+TMRnYnX3RCIuMWJTTmsVYgnSje
+	Ht2mm6I6K8j8Tjsc8cd9m4wIMNVIgrG7A94+Mx/80rtD1c1DPHGAxSkfbrjYeE0+RhjeWjHdLvt
+	yMFj/rq9kUz7XdPpdK+/U4b+iCTHCKUCiArBjZ9jC/SnkQ1bG7gWsWM4QH5dVz9Q+nbe7ZucuBZ
+	/ctZsZ1PLQGOLKOxEwB4gGuLGhXw9mKAtxBi3dasnefnf1erMRkt0vxgl9ze3/Le7/0GuyQYB3+
+	OF1sNIYlccwM12MD96zkCo0Sa/28fSBeaAdP2QoAmBTa+A5Ukxquv/Si8L6YxNHKiXlGZrZmFFc
+	9RHdhw5t72L4FdToHz9rByfhBmCiR4sPp5JBhW0CBySKL0uo7f9zBuM8Ska/TySnrkMhJmZ7gjY
+	hd0MFKvycC63fApI6bcz8QwUvYQ+L0SMqP9UW/P3U9BT0gMij4V9jeRh5vn3JAmpbWDAeimn7tl
+	ekZYoyq/7KWlijSVbbU1YpB1BQA6q6416++cQNXZ+CAs0tghTwgrAp2rhJO5NepNqd39kDNT1ev
+	/HbKI2W4MXmmXurDJoSrROOkASHIdhMgUG38MOp8+EnnICHaoBUFWv1ci2Kti6nkyyrGaLrBuf+
+	GhqyWpso+WvMIctgo=
+X-Received: by 2002:a17:903:2f8d:b0:2f7:41d6:23ad with SMTP id d9443c01a7336-2f7723e056cmr18454655ad.65.1797946255847;
+        Tue, 22 Dec 2026 05:30:55 -0800 (PST)
+Received: from MacBookPro.lan (2403-4800-34cf-9200-e096-8d40-4dd5-751d.sta.dodo.net.au. [2403:4800:34cf:9200:e096:8d40:4dd5:751d])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462533ccsm8438144b3a.28.2026.12.22.05.30.51
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 22 Dec 2026 05:30:55 -0800 (PST)
+From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+To: Thomas Zimmermann <tzimmermann@suse.de>,
+	Jocelyn Falempe <jfalempe@redhat.com>,
+	Dave Airlie <airlied@redhat.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Peter Schneider <pschneider1968@googlemail.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/ast: Fix the DVO and RAMDAC enable writes in POST
+Date: Wed, 23 Dec 2026 00:30:45 +1100
+Message-ID: <20261222133045.18532-1-8@tle.id.au>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,56 +107,152 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 09:47:27AM +0800, Guanxin Li wrote:
-> If allocation of a single-output scaler descriptor fails, the arrays
-> allocated so far are leaked. The video and primary capture loaders
-> can also return after a scaler allocation or binary lookup fails
-> without destroying their local descriptor.
-> 
-> Unwind the constructor allocations in reverse order. Destroy the
-> descriptor on failure in both loaders and free the video output-stage
-> array first if the binary lookup failed. Clear the capture scaler
-> count if its binary array could not be allocated, so that the unload
-> path does not index a NULL array.
+Commit a9fb41b5def8 ("drm/ast: Clear preserved bits from register output
+value") made __ast_write8_i_masked() clear the bits of the output value
+that are within preserve_mask. Before it, the value was OR-ed into the
+register as a whole, and seven callers depend on that: their value lies
+within the mask they pass, so they have not changed the register since.
 
-...
+- VGACRA3 is written with a mask of 0xcf and a value of 0x80 to enable
+  the DVO, in ast_2000_post(), ast_2100_post(), ast_2300_post(),
+  ast_2500_post() and ast_init_dvo(). Bit 7, the DVO enable, keeps its
+  old value.
+- VGACRB6 is written with a mask of 0xff to enable the RAMDAC, in
+  ast_2000_set_def_ext_reg() and ast_2300_set_def_ext_reg(). The mask
+  preserves all of the register.
 
-> -ERR:
-> +	goto out_trace;
+Pass masks that do not cover the bits to set. For VGACRA3 this is 0x4f,
+which sets bit 7 and clears bits 5 and 4 as the code did before, and as
+xf86-video-ast does with the same mask and value ("enable DVO,
+single-edge"). For VGACRB6 it is the inverse of the value.
 
-Instead, make the below...
+The writes are part of POST. The driver runs it at probe if VGA is not
+enabled, at every probe of an AST2600 with ASTDP, and at every resume.
+Nothing else in the driver sets the DVO enable, so a SIL164 transmitter,
+or a DP501 with embedded firmware, is expected to get no signal after
+POST. ast_2000_post() and ast_2100_post() can only reach the write at
+resume: the chips they serve only detect a SIL164 when POST is not
+needed at probe.
 
-> +err_free_vf_info:
-> +	kfree(descr->vf_info);
-> +	descr->vf_info = NULL;
-> +err_free_out_info:
-> +	kfree(descr->out_info);
-> +	descr->out_info = NULL;
-> +err_free_internal_out_info:
-> +	kfree(descr->internal_out_info);
-> +	descr->internal_out_info = NULL;
-> +err_free_in_info:
-> +	kfree(descr->in_info);
-> +	descr->in_info = NULL;
+Tested on a Raptor Blackbird (AST2500, configured from the device
+tree). VGA was disabled and the bits were cleared before loading the
+driver, to make it run POST, and the registers were read back after it
+had set a mode:
 
-...go after return and put goto there, so all goto:s are used only in error
-paths.
+                         VGACRA3   VGACRB6 & 0x24
+  v7.4                     0x08         0x00
+  v7.4 with this patch     0x88         0x24
 
-> +out_trace:
->  	ia_css_debug_dtrace(IA_CSS_DEBUG_TRACE_PRIVATE,
->  			    "ia_css_pipe_create_cas_scaler_desc() leave, err=%d\n",
->  			    err);
+With __ast_write8_i_masked() as it was before a9fb41b5def8, VGACRA3 is
+0x88 as well.
 
-Other than that, this looks good to me, thanks for fixing this issue.
+This covers ast_2500_post() and ast_2300_set_def_ext_reg(); the other
+five writes are changed in the same way and are not tested. The
+Blackbird's transmitter is an IT66121, for which the driver does not
+enable the DVO, so the VGACRA3 values are from a driver changed to
+select AST_TX_SIL164 for the test. The VGACRB6 values need no such
+change. The effect on a display has not been observed: no machine with
+a SIL164 was available.
 
+Fixes: a9fb41b5def8 ("drm/ast: Clear preserved bits from register output value")
+Cc: <stable@vger.kernel.org> # v6.12+
+Signed-off-by: Trung Lê <8@tle.id.au>
+---
+ drivers/gpu/drm/ast/ast_2000.c  | 4 ++--
+ drivers/gpu/drm/ast/ast_2100.c  | 2 +-
+ drivers/gpu/drm/ast/ast_2300.c  | 4 ++--
+ drivers/gpu/drm/ast/ast_2500.c  | 2 +-
+ drivers/gpu/drm/ast/ast_dp501.c | 2 +-
+ 5 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/gpu/drm/ast/ast_2000.c b/drivers/gpu/drm/ast/ast_2000.c
+index 4cf951b3533d..9ba7a26c94ed 100644
+--- a/drivers/gpu/drm/ast/ast_2000.c
++++ b/drivers/gpu/drm/ast/ast_2000.c
+@@ -65,7 +65,7 @@ void ast_2000_set_def_ext_reg(struct ast_device *ast)
+ 
+ 	/* Enable RAMDAC for A1 */
+ 	reg = 0x04;
+-	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xb6, 0xff, reg);
++	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xb6, (u8)~reg, reg);
+ }
+ 
+ static const struct ast_dramstruct ast2000_dram_table_data[] = {
+@@ -139,7 +139,7 @@ int ast_2000_post(struct ast_device *ast)
+ 	} else {
+ 		if (ast->tx_chip == AST_TX_SIL164) {
+ 			/* Enable DVO */
+-			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
++			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
+ 		}
+ 	}
+ 
+diff --git a/drivers/gpu/drm/ast/ast_2100.c b/drivers/gpu/drm/ast/ast_2100.c
+index 5cf8ad9c3446..6c73aecdc541 100644
+--- a/drivers/gpu/drm/ast/ast_2100.c
++++ b/drivers/gpu/drm/ast/ast_2100.c
+@@ -385,7 +385,7 @@ int ast_2100_post(struct ast_device *ast)
+ 	} else {
+ 		if (ast->tx_chip == AST_TX_SIL164) {
+ 			/* Enable DVO */
+-			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
++			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
+ 		}
+ 	}
+ 
+diff --git a/drivers/gpu/drm/ast/ast_2300.c b/drivers/gpu/drm/ast/ast_2300.c
+index cbeac6990c27..1fcfd5be5ad9 100644
+--- a/drivers/gpu/drm/ast/ast_2300.c
++++ b/drivers/gpu/drm/ast/ast_2300.c
+@@ -69,7 +69,7 @@ void ast_2300_set_def_ext_reg(struct ast_device *ast)
+ 	/* Enable RAMDAC for A1 */
+ 	reg = 0x04;
+ 	reg |= 0x20;
+-	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xb6, 0xff, reg);
++	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xb6, (u8)~reg, reg);
+ }
+ 
+ /* AST 2300 DRAM settings */
+@@ -1320,7 +1320,7 @@ int ast_2300_post(struct ast_device *ast)
+ 	} else {
+ 		if (ast->tx_chip == AST_TX_SIL164) {
+ 			/* Enable DVO */
+-			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
++			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
+ 		}
+ 	}
+ 
+diff --git a/drivers/gpu/drm/ast/ast_2500.c b/drivers/gpu/drm/ast/ast_2500.c
+index 03a67ec9684b..bafa31c0960d 100644
+--- a/drivers/gpu/drm/ast/ast_2500.c
++++ b/drivers/gpu/drm/ast/ast_2500.c
+@@ -566,7 +566,7 @@ int ast_2500_post(struct ast_device *ast)
+ 	} else {
+ 		if (ast->tx_chip == AST_TX_SIL164) {
+ 			/* Enable DVO */
+-			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
++			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
+ 		}
+ 	}
+ 
+diff --git a/drivers/gpu/drm/ast/ast_dp501.c b/drivers/gpu/drm/ast/ast_dp501.c
+index 6d6ccfad1415..beb373c3e13a 100644
+--- a/drivers/gpu/drm/ast/ast_dp501.c
++++ b/drivers/gpu/drm/ast/ast_dp501.c
+@@ -408,7 +408,7 @@ static bool ast_init_dvo(struct ast_device *ast)
+ 	ast_moutdwm(ast, AST_REG_SCU02C, scu02c);
+ 
+ 	/* Init VGA DVO Settings */
+-	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
++	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
+ 	return true;
+ }
+ 
+
+base-commit: 56077dbc85d0f998062d59b2ae44ca01bcfbe7d4
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.56.1
 
