@@ -1,105 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797940811;
-	b=KPiwxxd1I6Pv/IW1E1oQfBx3BipFvxEQvFS1EXfMYQJaKa3nCBZd9ednFle6AVPEiuiK
-	 KVZrTRtWoyLGSvSt4r0zE019awBg7qtpywI+R/pvUgwgaXYyRryp7U0hQSlKZFcj/sjaL
-	 iecE+Ws6Umn5e0SeqX42pIKfhMm2egNaPIsWmV7LeG8AtLND8FifreCOxou21rQrfXspe
-	 0jUQFbxM8oCTTfy7MDJSSp3VpEe99WL8tI1Is9Ogkx2bgsj5Mht43yrNXOJwF5LPaeQYy
-	 nJlniUShduTL2ak+WROtASGKWo0j7gTJJPojHWF0GXBfQWS0sp+ztUPO6ttlC8H7B1A==
+	t=1797940874;
+	b=04EIiX5rVMOJjn2o8rtPa21u2gHAMEv3iJE403DLzk7gk7hLqz7gi3b4Q8ShG/cjyI4X
+	 OVjGdT/JtlFUsOXUN4kdKEzXpWJNTsBTQnR0EfxBHRPXZ/dxUmzUyuRdGRRz9M3kb0kDH
+	 wikY98i/xUYp5PFKsyJro67EL0tUAFgmmu4eN9AfT/eiGg4tCnnxyZHFVB+d4FsmXP4kt
+	 QSfsCWRi4mjQuvw51oTtGId8qsxXO9MlW3QZtGMfgRKZa0c0P3gfODSttdcOuRNuFjpzn
+	 f+yTIduT7apSlnxpqD1bSR1CbCXZonTS4c4OgHZYlhHnt69JxCm76H58ND3KbKUZduQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940811;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ma4Y5zokjtUedh6cnI0r77t7ixpj8814/ZH6t2uNUmU=;
-	b=wbD/inBxaDrd9I3SKzkyvJm58aZnUU5nU1+8lM/QQsFVwqI52ZT5+a9cK/Y6bF4pRKh1
-	 t4QsAh79lPg9Wen2Orxlee0gpJWMZ+WuLZaib/xtLdCCmMXUSBpHnneWRECvuQ3xPojKv
-	 IorgxbKbN0xpob48BEWWn5cUpwaNZKMiEkOkj6OfDU/d4k/CSDI+7Xcd50aB78vUr/hi6
-	 P8bYR8q0s3Ch0F+wolwFLaY75MEjaN2m05VtBRUeXs7+QWA/0FqFjY4S+xVvH3BU11Mgg
-	 o8KoNYCZwKIo7PLuhl4uzpFAdpoyqGS1w//VIVZRhB8yWVraMlVa+ifR/KBbr3TzNAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797940874;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=WC3kTnLQhN3c3e0vwOhN6wpPGE+kAKj74E++U7pV9JI=;
+	b=wdrEXyf1n8P1glRdqHqosVMhPimmj26kT/QpoG/Y1Nxcdp0WbuaqHPiTweFXqaEINqt1
+	 NM3X38aezhHwdVbo+geub3Gw08ddplkWnf/LWiSgv+Q07tRjNh/ojOOtFK2Ee4XYcu0ue
+	 RaMJgNSfwxSLYlpgH7yqjqgM1LOuQ00mf1saOk7OsYywwbZTr/Jh5aqDK/Qs5hoArGVF3
+	 JR4jDaVhZTOBZNXV+54tSwvzPo3JDqLLqMUo+nKYdkrcRsCWeCwXodslsZeaS6J8QcJho
+	 yZ9KK2L3Uk05rfYbWlbIZAs0mP2mHHeR5rlfSmb8AzWb8caeLSbI4DkDd+r7Ohs8vJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=we1uPUiQ;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF31606A336
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:00:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EF31606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=we1uPUiQ
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f71743cfafso4557555ad.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:00:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797940811; x=1798545611; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ma4Y5zokjtUedh6cnI0r77t7ixpj8814/ZH6t2uNUmU=;
-        b=we1uPUiQV6KZ4zfWqAywbpMr4Ef/9GJQwDGLM9kw1FvNkMBgscLqhG2ZYQMPWKxmcJ
-         t6RZ2esWYE858Oe9HUoWsUO9O/5ZBlo80MAzram8BS7hdCC0LikGgj/Sau++tCMqgQi4
-         LMn+H25L5DnnpamRIH83hXoHGqnodBs+CbwGPCebLktdNsWJ5TSHC2GlE4Tz7UJp3TnZ
-         1Nx88IKqzUJsroWtSJfM0NGCdVJIQRgolP2+x9+hVzh9m7jf9teay+zlp3RB6eG9kBw9
-         fElH49AM4DGG1pMSpAvUxXtLg8xFv7rDVdsAS5FUVZGHvY8wzAzcjmGIdJGVsNTyltiA
-         4dIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797940811; x=1798545611;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ma4Y5zokjtUedh6cnI0r77t7ixpj8814/ZH6t2uNUmU=;
-        b=wvycWjoNMhqva7CtbSJWClo5PNsPioFXlbyuwZQ4goep0nF9VZezNfI4HJ9btO+xZe
-         EzYCF/mbk+xzIQH0wxFwlLpUMNM6HaBP3GtwJRaCs7LShLVU7lfsm95ZTH2xfiTosxNs
-         NtcDUMBn3DpOqlVSpeewoF6eHW7xmI53PgoY9MK5VTTcGvwCuYZhfAL5LycqbQxjR521
-         0tVA6B9N7XtbQ90ij9s6F96su4+EkV2fRH+QlrXXfip6BrEf9Aa/wEfRRzdjbF2rX9FS
-         3yyg8/VLaDzLNvJrYG32TMEMQb+lw8JRb9nruudVmRA59g9mCGp3veBZ9BumzBsNDH2b
-         b1Eg==
-X-Forwarded-Encrypted: i=1; AL+hErHALzW5oj79u9b3iTRIfUU58tFSf2AfyVn91RRaL7nSekOhlbA3vktSTJ7UUeolN5jX3isYUzQbqnc8JMk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGngDpr2uVbhuZJnhpy+hfyooGqs1v6IRxy7PKPuLWYkcQpiyhq
-	hAbuNpjjx+6ODaYJEJemWsdNca9cA2Sx5yS0PIr/43bPEa/Bkw21VWWr
-X-Gm-Gg: AZFdTZfrvS3jnjawUqPbib4NTzmoSHe7uYVGuOr4ZqPST8Yls+G7jaiXe8hCAoW+XKN
-	RN42NOhuvMrTbZ3IBhNxovrIjgJtOGU2ofM1G3EjhnOmnsoCXQD1CHCD2flAniUwm5d+MlxglqF
-	V6tvutG9BlTTKKMsLfkDnIa2vcxwJTavB5Mft6VWWw1soq6WwkK8/y+MYNq9moyKq16Iw8wPkL3
-	HkzSlT5USiCQkzYA/83m6qs3ZT6wxki86dWglcYu0LHjuLfXLhpu687KFkgvLpMp1Ly3Dun12LU
-	O7pV46hgibBDof6bZrKU0Afbwwyitz47btDnA/wrh3XqDu5FiMAlg46eaiuj+pgDURQQgJgh0my
-	w/u4Zjb9PLoF3rMMsUOfk/Cg1W1zG6npYL3WyP/M2yudRoaAu4hOe61QdZ1e0Iq3nWdaiGeObzw
-	OeIb4jTRJXJIL4Ky/BVh/y80bGcBZ4H0C3rAoi7pQtKxRo/ZcI4pbXgJG6SFJ5CyccyF5qwHlpp
-	pCYCbsouNN8jhJEq3pXqtXjk46lAagQkVMY6rdM+vH4NuQ4zuzilGZEYAqNNB+bPWNKgEYe1mWk
-	JrVxIPlDdex97Z8EL5Vem8O688tVC+k9HyfhM4fZZQUC8EWjIHsYgOm1ecZ+rjLC0sOtNhfNIuo
-	xNOGNdpFnFWobU3gRR/6ueW5EoyZnwcbCvjQZY46CUJl4E03IjR7S1GY9QXFOVYRYB/VdW+zPfF
-	VAqusr95UPb+Jv8SYzgurU
-X-Received: by 2002:a17:903:1a0c:b0:2f7:2041:54b2 with SMTP id d9443c01a7336-2f77228d1e0mr16648345ad.9.1797940810784;
-        Tue, 22 Dec 2026 04:00:10 -0800 (PST)
-Received: from localhost.itotolink.net ([1.53.115.97])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad16esm67334215ad.60.2026.12.22.04.00.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 04:00:10 -0800 (PST)
-From: Lee Seong Hyeon <ihopenre@gmail.com>
-To: netdev@vger.kernel.org,
-	linux-afs@lists.infradead.org
-Cc: dhowells@redhat.com,
-	marc.dionne@auristor.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	linux-kernel@vger.kernel.org,
-	Lee Seong Hyeon <ihopenre@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2 4/4] rxrpc: Fix release of the ID of a client conn displaced from its bundle
-Date: Tue, 22 Dec 2026 18:58:07 +0700
-Message-ID: <20261222115807.289718-5-ihopenre@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222115807.289718-1-ihopenre@gmail.com>
-References: <20261222115807.289718-1-ihopenre@gmail.com>
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A83DF606A338
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:01:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A83DF606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.2.5.213])
+	by gateway (Coremail) with SMTP id _____8CxfdCIZiprxzcrAA--.23990S3;
+	Tue, 22 Dec 2026 20:01:12 +0800 (CST)
+Received: from localhost.localdomain (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJCxe86DZiprjVFAAA--.59352S5;
+	Tue, 22 Dec 2026 20:01:10 +0800 (CST)
+From: Bibo Mao <maobibo@loongson.cn>
+To: Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	iommu@lists.linux.dev,
+	loongarch@lists.linux.dev
+Subject: [PATCH 3/5] iommu/loongarch: Add page table mapping support
+Date: Tue, 22 Dec 2026 20:00:55 +0800
+Message-Id: <20261222120057.2134283-4-maobibo@loongson.cn>
+X-Mailer: git-send-email 2.39.3
+In-Reply-To: <20261222120057.2134283-1-maobibo@loongson.cn>
+References: <20261222120057.2134283-1-maobibo@loongson.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,81 +58,368 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJCxe86DZiprjVFAAA--.59352S5
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7
+	ZEXasCq-sGcSsGvfJ3UbIjqfuFe4nvWSU5nxnvy29KBjDU0xBIdaVrnUUvcSsGvfC2Kfnx
+	nUUI43ZEXa7xR_UUUUUUUUU==
 
-rxrpc_unbundle_conn() releases a client connection's ID when the idle
-connection is discarded, but only if the connection still occupies its
-slot in the bundle.  If the connection could not be reused (for example
-because it was aborted) and rxrpc_add_conn_to_bundle() gave its slot to a
-new connection, the ID is only released when the last ref on the old
-connection is put.
+Add the page table walker and the map/unmap/iova_to_phys operations,
+including huge page support and page table teardown.
 
-That ref may be held by a completed call that has not been cleaned up
-yet, so when the last socket using the local endpoint is closed,
-rxrpc_destroy_local() can find the ID still allocated:
-
-  rxrpc: AF_RXRPC: Leaked client conn ffff8880038c4000 {1}
-  kernel BUG at net/rxrpc/conn_client.c:64!
-  RIP: rxrpc_purge_client_connections
-  Call Trace:
-   rxrpc_destroy_local
-   rxrpc_io_thread
-
-Fix this by releasing the ID in rxrpc_unbundle_conn() for a displaced
-connection too.
-
-The ID is released again when the last ref is put. That was already so
-for a connection that is still in its slot. Only remove the ID if it still
-belongs to the connection, in case it has been allocated again by then.
-
-The bug was found and this fix was written and tested with the help of an
-AI coding assistant (Claude).
-
-Fixes: f06cb2918936 ("rxrpc: Make the set of connection IDs per local endpoint")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
+Signed-off-by: Bibo Mao <maobibo@loongson.cn>
 ---
- net/rxrpc/conn_client.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ drivers/iommu/loongarch/iommu.c | 308 +++++++++++++++++++++++++++++++-
+ 1 file changed, 307 insertions(+), 1 deletion(-)
 
-diff --git a/net/rxrpc/conn_client.c b/net/rxrpc/conn_client.c
-index 48519f0de185..a9d2379d5a52 100644
---- a/net/rxrpc/conn_client.c
-+++ b/net/rxrpc/conn_client.c
-@@ -40,12 +40,18 @@ static void rxrpc_activate_bundle(struct rxrpc_bundle *bundle)
+diff --git a/drivers/iommu/loongarch/iommu.c b/drivers/iommu/loongarch/iommu.c
+index d396dc94bd12..3ab7776541ce 100644
+--- a/drivers/iommu/loongarch/iommu.c
++++ b/drivers/iommu/loongarch/iommu.c
+@@ -261,6 +261,12 @@ static void loongarch_iommu_flush_iotlb_all(struct iommu_domain *domain)
+ 	spin_unlock(&ldomain->lock);
  }
  
- /*
-- * Release a connection ID for a client connection.
-+ * Release a connection ID for a client connection.  This may be called more
-+ * than once for a conn, so don't remove an ID that has since been reused.
-  */
- static void rxrpc_put_client_connection_id(struct rxrpc_local *local,
- 					   struct rxrpc_connection *conn)
- {
--	idr_remove(&local->conn_ids, conn->proto.cid >> RXRPC_CIDSHIFT);
-+	unsigned int id = conn->proto.cid >> RXRPC_CIDSHIFT;
++static void loongarch_iommu_iotlb_sync(struct iommu_domain *domain,
++				struct iommu_iotlb_gather *gather)
++{
++	loongarch_iommu_flush_iotlb_all(domain);
++}
 +
-+	rcu_read_lock();
-+	if (idr_find(&local->conn_ids, id) == conn)
-+		idr_remove(&local->conn_ids, id);
-+	rcu_read_unlock();
+ static void loongarch_domain_attach_dev(struct loongarch_iommu_info *info,
+ 					struct loongarch_iommu_dev_info *dev_data)
+ {
+@@ -371,6 +377,34 @@ static void loongarch_iommu_remove_domain(struct loongarch_iommu *iommu,
+ 	kfree(info);
  }
  
- /*
-@@ -692,6 +698,13 @@ static void rxrpc_unbundle_conn(struct rxrpc_connection *conn)
- 		rxrpc_put_client_connection_id(bundle->local, conn);
- 		rxrpc_deactivate_bundle(bundle);
- 		rxrpc_put_connection(conn, rxrpc_conn_put_unbundle);
-+	} else {
-+		/* The conn was displaced from the bundle by
-+		 * rxrpc_add_conn_to_bundle(), but still has its ID.  Release
-+		 * that now rather than when the last ref is put as a dead call
-+		 * may hold a ref beyond the destruction of the local endpoint.
-+		 */
-+		rxrpc_put_client_connection_id(bundle->local, conn);
++static void loongarch_iommu_free_pagetable(void *pgdir, int level)
++{
++	int i;
++	unsigned long *ptep, *pgtable, pte;
++
++	if (level == IOMMU_PGDIR_LEVEL1) {
++		iommu_free_pages(pgdir);
++		return;
++	}
++
++	ptep = pgdir;
++	for (i = 0; i < IOMMU_PTRS_PER_LEVEL; i++, ptep++) {
++		pte = READ_ONCE(*ptep);
++		if (!iommu_pte_present(pte))
++			continue;
++
++		if (iommu_pte_huge(pte)) {
++			WRITE_ONCE(*ptep, 0);
++			continue;
++		}
++
++		pgtable = phys_to_virt(*ptep & IOMMU_PAGE_MASK);
++		loongarch_iommu_free_pagetable(pgtable, level - 1);
++		WRITE_ONCE(*ptep, 0);
++	}
++	iommu_free_pages(pgdir);
++}
++
+ static struct iommu_domain *loongarch_iommu_domain_alloc(struct device *dev)
+ {
+ 	struct loongarch_iommu_domain *domain;
+@@ -442,7 +476,7 @@ static void loongarch_iommu_domain_free(struct iommu_domain *domain)
+ 		kfree(info);
  	}
+ 
+-	iommu_free_pages(ldomain->pgd);
++	loongarch_iommu_free_pagetable(ldomain->pgd, IOMMU_LEVEL_MAX);
+ 	ldomain->pgd = NULL;
+ 	kfree(ldomain);
+ }
+@@ -650,6 +684,274 @@ static int loongarch_iommu_attach_dev(struct iommu_domain *domain, struct device
+ 	return 0;
  }
  
++static unsigned long *loongarch_iommu_get_ptep(void *pgdir, unsigned long vaddr, int level)
++{
++	int i;
++	unsigned long *ptep = NULL, *pgtable, pte;
++
++	pgtable = pgdir;
++	for (i = IOMMU_LEVEL_MAX - 1; i >= level; i--) {
++		ptep = iommu_pte_offset(pgtable, vaddr, i);
++		pte = READ_ONCE(*ptep);
++
++		/* vaddr is not mapped */
++		if (!iommu_pte_present(pte))
++			break;
++
++		if (iommu_pte_huge(pte))
++			break;
++
++		if (i == level)
++			break;
++
++		pgtable = phys_to_virt(pte & IOMMU_PAGE_MASK);
++	}
++
++	return ptep;
++}
++
++static int loongarch_iommu_alloc_pgdir(struct loongarch_iommu_domain *domain,
++				unsigned long *ptep, gfp_t gfp)
++{
++	void *addr;
++	unsigned long pte;
++
++	addr = iommu_alloc_pages_node_sz(domain->node, gfp, IOMMU_PAGE_SIZE);
++	if (!addr)
++		return -ENOMEM;
++
++	pte = virt_to_phys(addr) & IOMMU_PAGE_MASK;
++	pte |= IOMMU_PTE_RW;
++	/* update pdir entry after pte entry */
++	smp_wmb();
++	WRITE_ONCE(*ptep, pte);
++	return 0;
++}
++
++static int loongarch_iommu_split_huge(struct loongarch_iommu_domain *domain,
++				unsigned long *pdir, gfp_t gfp)
++{
++	unsigned long *ptep, pte;
++	void *addr;
++	int i;
++
++	addr = iommu_alloc_pages_node_sz(domain->node, gfp, IOMMU_PAGE_SIZE);
++	if (!addr)
++		return -ENOMEM;
++
++	pte = READ_ONCE(*pdir) & IOMMU_HPAGE_MASK;
++	pte |= IOMMU_PTE_RW;
++	ptep = (unsigned long *)addr;
++	for (i = 0; i < IOMMU_PTRS_PER_LEVEL; i++) {
++		WRITE_ONCE(*ptep, pte);
++		ptep++;
++		pte += IOMMU_PAGE_SIZE;
++	}
++
++	pte = virt_to_phys(addr) & IOMMU_PAGE_MASK;
++	pte |= IOMMU_PTE_RW;
++	/* update pdir entry after pte entry */
++	smp_wmb();
++	WRITE_ONCE(*pdir, pte);
++	return 0;
++}
++
++static size_t loongarch_iommu_vmap(struct loongarch_iommu_domain *domain, void *pgdir,
++				unsigned long start, unsigned long end,
++				phys_addr_t paddr, int level, gfp_t gfp)
++{
++	unsigned long next, old, step;
++	unsigned long pte, *ptep, *pgtable;
++	size_t size;
++	bool split, mkhuge, mayhuge;
++	int ret;
++
++	old = start;
++	level -= 1;
++	ptep = iommu_pte_offset(pgdir, start, level);
++	if (level == IOMMU_PGDIR_LEVEL0) {
++		do {
++			pte =  paddr | IOMMU_PTE_RW;
++			WRITE_ONCE(*ptep, pte);
++			ptep++;
++			start += IOMMU_PAGE_SIZE;
++			paddr += IOMMU_PAGE_SIZE;
++		} while (start < end);
++
++		return start - old;
++	}
++
++	if ((start ^ paddr) & (IOMMU_HPAGE_SIZE - 1))
++		mayhuge = false;
++	else
++		mayhuge = true;
++
++	do {
++		next = iommu_ptable_end(start, end, level);
++		step = next - start;
++		split = mkhuge = false;
++		pte = READ_ONCE(*ptep);
++		if (level == IOMMU_PGDIR_LEVEL1) {
++			if (mayhuge && !(step & (IOMMU_HPAGE_SIZE - 1))) {
++				if (!iommu_pte_present(pte) || iommu_pte_huge(pte))
++					mkhuge = true;
++			} else if (iommu_pte_present(pte) && iommu_pte_huge(pte))
++				split = true;
++		}
++
++		if (split) {
++			ret = loongarch_iommu_split_huge(domain, ptep, gfp);
++			if (ret < 0)
++				break;
++
++			pte = READ_ONCE(*ptep);
++		}
++
++		if (mkhuge) {
++			pte =  (paddr & IOMMU_HPAGE_MASK) | IOMMU_PTE_RW | IOMMU_PTE_HUGE;
++			WRITE_ONCE(*ptep, pte);
++		} else {
++			if (!iommu_pte_present(pte)) {
++				ret = loongarch_iommu_alloc_pgdir(domain, ptep, gfp);
++				if (ret < 0)
++					break;
++
++				pte = READ_ONCE(*ptep);
++			}
++
++			pgtable = phys_to_virt(pte & IOMMU_PAGE_MASK);
++			size = loongarch_iommu_vmap(domain, pgtable, start,
++						next, paddr, level, gfp);
++			if ((start + size) != next) {
++				start += size;
++				break;
++			}
++		}
++
++		ptep++;
++		paddr += step;
++		start = next;
++	} while (start < end);
++
++	return start - old;
++}
++
++static size_t loongarch_iommu_vunmap(struct loongarch_iommu_domain *domain, void *pgdir,
++				unsigned long start, unsigned long end, int level)
++{
++	unsigned long next, old;
++	unsigned long *ptep, *pgtable, pte;
++	size_t size;
++	int ret;
++
++	old = start;
++	level -= 1;
++	ptep = iommu_pte_offset(pgdir, start, level);
++	if (level == IOMMU_PGDIR_LEVEL0) {
++		do {
++			WRITE_ONCE(*ptep, 0);
++			ptep++;
++			start += IOMMU_PAGE_SIZE;
++		} while (start < end);
++		return start - old;
++	}
++
++	do {
++		next = iommu_ptable_end(start, end, level);
++		pte = READ_ONCE(*ptep);
++		if (!iommu_pte_present(pte))
++			continue;
++
++		if (iommu_pte_huge(pte) && (next - start) < IOMMU_HPAGE_SIZE) {
++			ret = loongarch_iommu_split_huge(domain, ptep, GFP_KERNEL_ACCOUNT);
++			if (ret < 0)
++				break;
++
++			/* reload PTE after split huge */
++			pte = READ_ONCE(*ptep);
++		}
++
++		if (iommu_pte_huge(pte))
++			WRITE_ONCE(*ptep, 0);
++		else {
++			pgtable = phys_to_virt(pte & IOMMU_PAGE_MASK);
++			size = loongarch_iommu_vunmap(domain, pgtable, start, next, level);
++			if ((start + size) != next) {
++				start += size;
++				break;
++			}
++
++			if (size == IOMMU_LEVEL_SIZE(level)) {
++				iommu_free_pages(pgtable);
++				WRITE_ONCE(*ptep, 0);
++			}
++		}
++	} while (ptep++, start = next, start < end);
++
++	return start - old;
++}
++
++static int loongarch_iommu_map_pages(struct iommu_domain *domain, unsigned long iova,
++				phys_addr_t paddr, size_t pgsize,
++				size_t pgcount, int prot, gfp_t gfp,
++				size_t *mapped)
++{
++	struct loongarch_iommu_domain *ldomain = to_loongarch_iommu_domain(domain);
++	size_t len = pgsize * pgcount, map_size;
++
++	paddr &= IOMMU_PAGE_MASK;
++	map_size = loongarch_iommu_vmap(ldomain, ldomain->pgd, iova,
++					iova + len, paddr, IOMMU_LEVEL_MAX,
++					gfp);
++	if (map_size != len)
++		return -EFAULT;
++
++	if (mapped)
++		*mapped = len;
++
++	return 0;
++}
++
++static size_t loongarch_iommu_unmap_pages(struct iommu_domain *domain,
++				unsigned long iova, size_t pgsize,
++				size_t pgcount,
++				struct iommu_iotlb_gather *gather)
++{
++	struct loongarch_iommu_domain *ldomain = to_loongarch_iommu_domain(domain);
++	size_t len = pgsize * pgcount, unmap_len;
++
++	unmap_len = loongarch_iommu_vunmap(ldomain, ldomain->pgd, iova, iova + len,
++					IOMMU_LEVEL_MAX);
++	return unmap_len;
++}
++
++static phys_addr_t loongarch_iommu_iova_to_phys(struct iommu_domain *domain,
++						dma_addr_t vaddr)
++{
++	struct loongarch_iommu_domain *ldomain = to_loongarch_iommu_domain(domain);
++	phys_addr_t phys;
++	unsigned long page_size, page_mask;
++	unsigned long *ptep, pte;
++
++	ptep = loongarch_iommu_get_ptep(ldomain->pgd, vaddr, IOMMU_PGDIR_LEVEL0);
++	pte = READ_ONCE(*ptep);
++
++	if (!iommu_pte_present(pte))
++		return 0;
++
++	if (iommu_pte_huge(pte)) {
++		page_size = IOMMU_HPAGE_SIZE;
++		page_mask = IOMMU_HPAGE_MASK;
++	} else {
++		page_size = IOMMU_PAGE_SIZE;
++		page_mask = IOMMU_PAGE_MASK;
++	}
++
++	phys = pte & page_mask;
++	phys |= vaddr & (page_size - 1);
++	return phys;
++}
++
+ static int loongarch_iommu_def_domain_type(struct device *dev)
+ {
+ 	return IOMMU_DOMAIN_IDENTITY;
+@@ -739,7 +1041,11 @@ static const struct iommu_ops loongarch_iommu_ops = {
+ 	.owner = THIS_MODULE,
+ 	.default_domain_ops = &(const struct iommu_domain_ops) {
+ 		.attach_dev	 = loongarch_iommu_attach_dev,
++		.map_pages	 = loongarch_iommu_map_pages,
++		.unmap_pages	 = loongarch_iommu_unmap_pages,
++		.iova_to_phys	 = loongarch_iommu_iova_to_phys,
+ 		.flush_iotlb_all = loongarch_iommu_flush_iotlb_all,
++		.iotlb_sync	 = loongarch_iommu_iotlb_sync,
+ 		.free		 = loongarch_iommu_domain_free,
+ 	}
+ };
 -- 
-2.53.0
+2.39.3
 
