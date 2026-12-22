@@ -1,77 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797956460;
-	b=fY+dxndvrey5uz8KGzx7HITNSl/e1MiZ2g0wN6dBJPcms+yMxssRpZcDkN0aq/8bANzy
-	 I/5jr9WjhdNYLTETdJDX6MTFbxKDghuybusUixn7Ab5epbkm8SEKj2qQUggYfIhegQxjK
-	 6BJr2DX+peIqtEmFsP8wsXS+UJAZsIh4aQqF2a/QrqMlz0HXy1u8ErLNcbNKtLBFOoz4J
-	 l+UmgOhcj159yOOGESYfX1G8SvqR8Lr4sYamfRSGoDe0JS3kE1Yxv6ORpFvUfe61TvcJq
-	 9xC6YflPHCEetSDVwC9gJBheoGq8awKUQwBSrlnEQyCEgcDKrcOlBPiLmN0RIri3lwQ==
+	t=1797956492;
+	b=tu6ZQ65e+bRQ43MWYeTLcFDzRlPJQzQlrdEzknLr3kLdEo6SLOCpVINkd60rrSklPxMv
+	 Ep9O+JvEpBrkxaj2qxuZJ1vT4yMLinTv4IxdGUabtZqA5YsDtmBe0eEvhtCR0ykHAN/rX
+	 EKsYQTo4B2KeA/BfmoLIk501wdHJjPUln9gVGaj9I3S4J3WtajGU9fiqd8s7xBiT3KH8W
+	 pTkT9xDlCd9/j/ih5RYkzoOXK1eArxC8ZKFL/uCI7ILd2Nj/LdscnTwsKJYZffaAjtrPN
+	 rkd18FnglCGIDEGQB9om0hPih4FHRTlmzUQ30l0q1e3MxxM1qi21w0W6tJGGyMtS1Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797956460;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=4dsI3klslqR8cW0Adav/1tXtP+/9iUv29nfIBUDoowY=;
-	b=DmHjPTG0emWkAvV2o5iCtYb/VuZBEX7fSyZtAm+EYCjJiB4+ugZiYZA3k0jLYxLRpW27
-	 OlgrRG3IX+tiLWytcKy45iHfbxnb2d+ZMbwoiNhM8Up7wGUA64GuHt1Rw1czY9SUL8qv4
-	 ZzicqzIywgiqUJibBnjlMEOwxNVqg7Ud+v8a+xrFDWiMLlwhdGXhkS3oB+8gs4voGDz3k
-	 U0A058xP9KtmJBCf85bRp7TERcb40m9A9Mdc4bG3dLdOpPzB57fKwLPuetV3V9I1Aicyd
-	 oQXSHtp18OP/Z7tK7uy0ck3KaRvmF2vU79Et5UhkGhQrJX8L055NYL0S8XOq8Wf5phw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797956492;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Zit0dFd0cvuPtndiNXcR5QNh/ry57lt4URg0/41gzaQ=;
+	b=CCq0D9TeKieAo3gLuUTwUmBGku8R1HiiXsThtIWq+5+MPSyzhDawl6n+kqGgSRoUgvgj
+	 ZFl3BzWIsshKKB97AuirTnM7k3v/29ix/iVFc6T6eB0NHGWGE3UPP739H4EoqsFQvmODu
+	 wC3UERW0g1mXWRFGUfNNoAuFji64Gf6gPTjd6ayKvn/2ZnksdVuCBzzjbIZQgweA1RrXG
+	 r+MSLIfvdiqI89qcMVGBF+ONDoAODpSVtxrEUar+P4O70YvAs6xKPbngWnesibMe7olPC
+	 3tod/DJEaSu5+0iE9IVk+na2W9awpR1G2US405QIvH7jMUmOjS2E1hmmA4tZEdL5Ydg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.217.54
-Received: from mail-vs1-f54.google.com (mail-vs1-f54.google.com [209.85.217.54])
+	dmarc=pass header.from=googlemail.com;
+	spf=pass smtp.mailfrom=googlemail.com;
+	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=wElqPbcq;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ABA3606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:21:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ABA3606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-vs1-f54.google.com with SMTP id ada2fe7eead31-7dd7673d449so406078137.2
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:21:00 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDBC8606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:21:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDBC8606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=wElqPbcq
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so748377f8f.3
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:21:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=googlemail.com; s=20260707; t=1797956490; x=1798561290; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Zit0dFd0cvuPtndiNXcR5QNh/ry57lt4URg0/41gzaQ=;
+        b=wElqPbcqQ7BpWs/yr1Tn5lWzgdBi9rcf9s2MAMnfxGOgPfGRqIu5zURPFK2KkVdV66
+         1hkC5sNcBaarwQrfeu5DDIw3KulHaZkGGghrsl9k/FYO90VvC3v6281DbaAeEaRrczGl
+         JQa9qwTU49RNaSL9H1Y9+DNe+DExXOgWn5Nu7R+427UX8Rudq0d1BALmZPt4DGCq8uJD
+         ujOXrzhRSJv4nIvQnL2ePi+cKxMen7GHuPfsqmfQeFPMfkZZr1zf5Cbgg8N0lkyupkp7
+         GIJoEiU6k+SlWl78uN7yKNdDPGLBpRuEehzOLZQZ4pH8s1rrxkBPXLP9f80EqxhFd/3Y
+         gfHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797956459; x=1798561259;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=4dsI3klslqR8cW0Adav/1tXtP+/9iUv29nfIBUDoowY=;
-        b=f19HRTFn/H0pPP4R2QuWXkmwk3G7FF3c+RxVGH3Zw1MTR2c5BvWgyk3Oi/pJOBYnnw
-         uwtkxXUloOWTuCA2ER4JbZb5LdkWW7URXgpSUPyLXxQLlhrclU1t2mPd3Q8CzxFZgGYy
-         E2a85VstkzMS3U/cildRDQxhNt2xvzht2P4u1cBapxBQkQ+N4oytWDoU5j44537Q3geD
-         hORwQrJgn/8I9v5WJbHxYTy02v2aVjQVG64uewkxXB+NZTVurBH7wd7Am9vv65/I/W3U
-         5odKjzBBGPapK6rJxW1xAFgkJV07snwJ4PCtrzdz6AXe+aLG9mTR2wTKtB/fVv1J602P
-         7X1A==
-X-Forwarded-Encrypted: i=1; AL+hErHV9GwC/397aPFZla4OiiJhBOccmkcH5hf8dONcLXQn2N5p6heC04Ri2E3NvlGoSQqLvurXHG3D4JsLDqI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7BLvcppGuyeZi/McPOzks0xogwynoVufEMuBB/kalxZV8b4p5
-	GhK8HjRFM8rljYmaF398FyHKRG3dmIlh3fg2SxZNVxwRpcTkYLZrTfRgRwNiTk0K
-X-Gm-Gg: AZFdTZf6jl4JGAt/aBhvcVRE5gw1QAT9DjLVWI9yK09co54eMvuieck4IJtt3VEqDpD
-	2f++bVDlGrcEO/vZfWa4MFsyxgfySuh6QrZf2kJ9A/txLuxUQ7JQDNLur07h0Dl0JOA7azLxR+L
-	wMTMmPjERfqSloSkT7PMwv5wNWZlgVr0LMefyALXpGltjYGIttfXMPUFuCCqIqVOIbwkQGyiIER
-	GAKLIZw9NlzoPVstqjRwBnPKSU1tkc2pJP/iUDK6xa7kFvC03Vn1djoImeB4oYK6s7qea3pIGJq
-	5GuWcea/zOxQHRpLKmAF5/Dmz2qzEPJbgr2f7VSkVi+KC0yuKv35J6+OjPgplLWyvG70eNMlWOS
-	7Glw+f15Ig+LLKhwDWg0z0JUOTVUwzEr6Ihs+6C/f2/cA9ipNoXGhuZ8wPuxpcHRzfQtiZuOO15
-	j9axcjLq5HphmS06WioSJVYQgH1Vv88P1iIV8eQbZ4oQt390SH4rhASCabKtuezUZq7KsXkx+xn
-	pJ9vkWjurWnW1oGJlqXFCA+vIPEmp8eua4R4MSeeboni2jnRovpbFOOMMLXykg1bCS5dIUDoN09
-	LBxgignt6/GCTPAb0PvRJbLD+sKPWAfMsQTD9JRtyZUM7eS4pg7DtZTzKFyWGJL7UxeLnn7oEQL
-	90bPmqgY6l2Y7
-X-Received: by 2002:a05:6102:2929:b0:7dd:bd76:ae46 with SMTP id ada2fe7eead31-7ddbfeb210fmr1166068137.4.1797956459033;
-        Tue, 22 Dec 2026 08:20:59 -0800 (PST)
-Received: from mail-ua1-f43.google.com (mail-ua1-f43.google.com. [209.85.222.43])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d9029149sm3143025e0c.8.2026.12.22.08.20.57
-        for <linux-kernel@vger.kernel.org>
+        d=1e100.net; s=20260707; t=1797956490; x=1798561290;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Zit0dFd0cvuPtndiNXcR5QNh/ry57lt4URg0/41gzaQ=;
+        b=IIHSUfl1eJlq2sZMwHq3WBylEw8utfPYCYEVZQXZm6bnUnS4apqFBsLlJGVTaICUS+
+         CdzMGWsDA/x8gkWCCD05JbcepOSx6xWgLD24Sw7x6isPhHQlIKKVVMyLQAm7r8QOXDqL
+         Ld5NDwP/kP5OUg9byr2A2q650cOGpdlJ6FF5gvfvCAM+1xn61MwOJ4Fy6o7pSWLdWSqS
+         J74RtQd5jwB7hPYkPnKQ8f6UZAd3ODlqEFBLiaQNWvMW1KtDeIlgvkw4cQJi15/zF4yJ
+         2TUqD/UeQNZRz5KsvO9yNYMwDx/wKFhIT/Dy+3DO0iASSpIwylojuRSnH0Sw/DVii0i9
+         2OpA==
+X-Forwarded-Encrypted: i=1; AL+hErGgNJqyH7OviM16Pe0AJXDHnY0LENKFCes9iFdYIw3u5IWclWyUhCvidiJMrXGMrzBeFOf7MOnFQz2tw10=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGeLr+oUEJcze3UpFwkiHFbBvngDF1dVWGyumLHNH3RPH+KXfam
+	ZJ8rieFwF+puCfx8hv1D74gdFYI2CqBh927T5R2DpP5zcpJhfM/GDDI=
+X-Gm-Gg: AZFdTZcibjrNMLUQXXcerKEk4WvkUPX409maklKxalJkGXK0XzfCo4hoBXGlm2w/crG
+	n9EL68nmCQolo4GiOYqygebErkRafDYt2vLz4pKaeX4YUiCay0Q5OZrrEgP/92w1xAvheBEfRAJ
+	Kycv2Y2oDnOjklroeOAKvIbA2ouU77DlUVbjfgJM3jPY3YM93+fzMZFVEVhW10DIlcLT4hYHtcB
+	mBMzyCMEYJJFp5fibbQdqL0tCrkqiQEfYWexcbSLihFcpvSzcmq11RXyI69v7S0HH0gZgow/i9Z
+	hbm3OcZxOgp1MVQlvyAXtAoS//noI6f7cyhUMslLf80V/Ix4LYBGWuguW88zYITL/FwRJ2Tc5fK
+	T56JsJkZhyHoAJ+VlMliBhUmHkzbIZXKai8qZROI71HSnuDAjMNhnFUq+oCtHCktuRSxoZNqYo+
+	ivrSWek1Lk7Q3NQer8U8W8O5B8eo3cKY6AcxZPVSL3+Fq5kM9PASY9+AklcegGL/U5TKSpU4TC5
+	TIERncuvrSecY/oC27b/7T1vLsGpajjnhw4lTna7jbTuudmBc28096F9AI2RjqInV6ZkVHKtHOi
+	sQzEgxu0ts4aKRt2ZqBlG5aJV55SERZdLM/h7xBxJXsIba6VnVXwQFYKPS5FF6lItpbX/EQKZjj
+	iJLs3AoVLyA==
+X-Received: by 2002:a05:6000:2dc7:b0:4a7:35af:c83c with SMTP id ffacd0b85a97d-4f00dc04f6fmr5165557f8f.43.1797956489679;
+        Tue, 22 Dec 2026 08:21:29 -0800 (PST)
+Received: from [192.168.1.3] (p5b2b4a5a.dip0.t-ipconnect.de. [91.43.74.90])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ddb8cb2sm378852f8f.28.2026.12.22.08.21.28
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 08:20:58 -0800 (PST)
-Received: by mail-ua1-f43.google.com with SMTP id a1e0cc1a2514c-9a36679832cso390569241.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:20:57 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFGDqcxcs7JT2XqxkCxCcindPZKyNxDOJm7YXzHANzXQjARhGje1L0OTjrGFc+bje/gjEGfY9bbfJ9RQYU=@vger.kernel.org
-X-Received: by 2002:a05:6102:4190:b0:7db:2e75:9dd6 with SMTP id
- ada2fe7eead31-7ddc0057e3bmr1071405137.17.1797956457686; Tue, 22 Dec 2026
- 08:20:57 -0800 (PST)
+        Tue, 22 Dec 2026 08:21:29 -0800 (PST)
+Message-ID: <c74d0ad7-3be8-4612-948f-305afc1337af@googlemail.com>
+Date: Tue, 22 Dec 2026 17:21:28 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,139 +92,204 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117-arm-lazy-preempt-v1-1-b5a9b0824b59@kernel.org>
-In-Reply-To: <20261117-arm-lazy-preempt-v1-1-b5a9b0824b59@kernel.org>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Tue, 22 Dec 2026 17:20:46 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdV0dGTFA08beu16LNS28RHYY6yDjjmuC42rP4izMTwddA@mail.gmail.com>
-X-Gm-Features: Aa3M54o929TUpUOd7SyosxxXQbdMtCgc5-CfzaRQ4XQQ1lAyiXZNkY9FKOym_qE
-Message-ID: <CAMuHMdV0dGTFA08beu16LNS28RHYY6yDjjmuC42rP4izMTwddA@mail.gmail.com>
-Subject: Re: [PATCH] ARM: enable PREEMPT_LAZY
-To: Linus Walleij <linusw@kernel.org>
-Cc: Russell King <linux@armlinux.org.uk>, Mark Rutland <mark.rutland@arm.com>, 
-	Arnd Bergmann <arnd@arndb.de>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, 
-	Linux-Renesas <linux-renesas-soc@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH] drm/ast: Fix the DVO and RAMDAC enable writes in POST
+Content-Language: de-DE
+To: =?UTF-8?B?VHJ1bmcgTMOq?= <8@tle.id.au>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Jocelyn Falempe <jfalempe@redhat.com>, Dave Airlie <airlied@redhat.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261222133045.18532-1-8@tle.id.au>
+From: Peter Schneider <pschneider1968@googlemail.com>
+In-Reply-To: <20261222133045.18532-1-8@tle.id.au>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Hi Linus,
+Am 22.12.2026 um 14:30 schrieb Trung LÃª:
+> Commit a9fb41b5def8 ("drm/ast: Clear preserved bits from register output
+> value") made __ast_write8_i_masked() clear the bits of the output value
+> that are within preserve_mask. Before it, the value was OR-ed into the
+> register as a whole, and seven callers depend on that: their value lies
+> within the mask they pass, so they have not changed the register since.
+> 
+> - VGACRA3 is written with a mask of 0xcf and a value of 0x80 to enable
+>    the DVO, in ast_2000_post(), ast_2100_post(), ast_2300_post(),
+>    ast_2500_post() and ast_init_dvo(). Bit 7, the DVO enable, keeps its
+>    old value.
+> - VGACRB6 is written with a mask of 0xff to enable the RAMDAC, in
+>    ast_2000_set_def_ext_reg() and ast_2300_set_def_ext_reg(). The mask
+>    preserves all of the register.
+> 
+> Pass masks that do not cover the bits to set. For VGACRA3 this is 0x4f,
+> which sets bit 7 and clears bits 5 and 4 as the code did before, and as
+> xf86-video-ast does with the same mask and value ("enable DVO,
+> single-edge"). For VGACRB6 it is the inverse of the value.
+> 
+> The writes are part of POST. The driver runs it at probe if VGA is not
+> enabled, at every probe of an AST2600 with ASTDP, and at every resume.
+> Nothing else in the driver sets the DVO enable, so a SIL164 transmitter,
+> or a DP501 with embedded firmware, is expected to get no signal after
+> POST. ast_2000_post() and ast_2100_post() can only reach the write at
+> resume: the chips they serve only detect a SIL164 when POST is not
+> needed at probe.
+> 
+> Tested on a Raptor Blackbird (AST2500, configured from the device
+> tree). VGA was disabled and the bits were cleared before loading the
+> driver, to make it run POST, and the registers were read back after it
+> had set a mode:
+> 
+>                           VGACRA3   VGACRB6 & 0x24
+>    v7.4                     0x08         0x00
+>    v7.4 with this patch     0x88         0x24
+> 
+> With __ast_write8_i_masked() as it was before a9fb41b5def8, VGACRA3 is
+> 0x88 as well.
+> 
+> This covers ast_2500_post() and ast_2300_set_def_ext_reg(); the other
+> five writes are changed in the same way and are not tested. The
+> Blackbird's transmitter is an IT66121, for which the driver does not
+> enable the DVO, so the VGACRA3 values are from a driver changed to
+> select AST_TX_SIL164 for the test. The VGACRB6 values need no such
+> change. The effect on a display has not been observed: no machine with
+> a SIL164 was available.
+> 
+> Fixes: a9fb41b5def8 ("drm/ast: Clear preserved bits from register output value")
+> Cc: <stable@vger.kernel.org> # v6.12+
+> Signed-off-by: Trung Lê <8@tle.id.au>
+> ---
+>   drivers/gpu/drm/ast/ast_2000.c  | 4 ++--
+>   drivers/gpu/drm/ast/ast_2100.c  | 2 +-
+>   drivers/gpu/drm/ast/ast_2300.c  | 4 ++--
+>   drivers/gpu/drm/ast/ast_2500.c  | 2 +-
+>   drivers/gpu/drm/ast/ast_dp501.c | 2 +-
+>   5 files changed, 7 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/ast/ast_2000.c b/drivers/gpu/drm/ast/ast_2000.c
+> index 4cf951b3533d..9ba7a26c94ed 100644
+> --- a/drivers/gpu/drm/ast/ast_2000.c
+> +++ b/drivers/gpu/drm/ast/ast_2000.c
+> @@ -65,7 +65,7 @@ void ast_2000_set_def_ext_reg(struct ast_device *ast)
+>   
+>   	/* Enable RAMDAC for A1 */
+>   	reg = 0x04;
+> -	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xb6, 0xff, reg);
+> +	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xb6, (u8)~reg, reg);
+>   }
+>   
+>   static const struct ast_dramstruct ast2000_dram_table_data[] = {
+> @@ -139,7 +139,7 @@ int ast_2000_post(struct ast_device *ast)
+>   	} else {
+>   		if (ast->tx_chip == AST_TX_SIL164) {
+>   			/* Enable DVO */
+> -			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
+> +			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
+>   		}
+>   	}
+>   
+> diff --git a/drivers/gpu/drm/ast/ast_2100.c b/drivers/gpu/drm/ast/ast_2100.c
+> index 5cf8ad9c3446..6c73aecdc541 100644
+> --- a/drivers/gpu/drm/ast/ast_2100.c
+> +++ b/drivers/gpu/drm/ast/ast_2100.c
+> @@ -385,7 +385,7 @@ int ast_2100_post(struct ast_device *ast)
+>   	} else {
+>   		if (ast->tx_chip == AST_TX_SIL164) {
+>   			/* Enable DVO */
+> -			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
+> +			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
+>   		}
+>   	}
+>   
+> diff --git a/drivers/gpu/drm/ast/ast_2300.c b/drivers/gpu/drm/ast/ast_2300.c
+> index cbeac6990c27..1fcfd5be5ad9 100644
+> --- a/drivers/gpu/drm/ast/ast_2300.c
+> +++ b/drivers/gpu/drm/ast/ast_2300.c
+> @@ -69,7 +69,7 @@ void ast_2300_set_def_ext_reg(struct ast_device *ast)
+>   	/* Enable RAMDAC for A1 */
+>   	reg = 0x04;
+>   	reg |= 0x20;
+> -	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xb6, 0xff, reg);
+> +	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xb6, (u8)~reg, reg);
+>   }
+>   
+>   /* AST 2300 DRAM settings */
+> @@ -1320,7 +1320,7 @@ int ast_2300_post(struct ast_device *ast)
+>   	} else {
+>   		if (ast->tx_chip == AST_TX_SIL164) {
+>   			/* Enable DVO */
+> -			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
+> +			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
+>   		}
+>   	}
+>   
+> diff --git a/drivers/gpu/drm/ast/ast_2500.c b/drivers/gpu/drm/ast/ast_2500.c
+> index 03a67ec9684b..bafa31c0960d 100644
+> --- a/drivers/gpu/drm/ast/ast_2500.c
+> +++ b/drivers/gpu/drm/ast/ast_2500.c
+> @@ -566,7 +566,7 @@ int ast_2500_post(struct ast_device *ast)
+>   	} else {
+>   		if (ast->tx_chip == AST_TX_SIL164) {
+>   			/* Enable DVO */
+> -			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
+> +			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
+>   		}
+>   	}
+>   
+> diff --git a/drivers/gpu/drm/ast/ast_dp501.c b/drivers/gpu/drm/ast/ast_dp501.c
+> index 6d6ccfad1415..beb373c3e13a 100644
+> --- a/drivers/gpu/drm/ast/ast_dp501.c
+> +++ b/drivers/gpu/drm/ast/ast_dp501.c
+> @@ -408,7 +408,7 @@ static bool ast_init_dvo(struct ast_device *ast)
+>   	ast_moutdwm(ast, AST_REG_SCU02C, scu02c);
+>   
+>   	/* Init VGA DVO Settings */
+> -	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
+> +	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
+>   	return true;
+>   }
+>   
+> 
+> base-commit: 56077dbc85d0f998062d59b2ae44ca01bcfbe7d4
 
-On Tue, 17 Nov 2026 at 09:21, Linus Walleij <linusw@kernel.org> wrote:
-> Add lazy preemption support following commit c8597e2dd8b6 ("arm64:
-> enable PREEMPT_LAZY"). Define TIF_NEED_RESCHED_LAZY in the low flag
-> bits inspected by the assembly return-to-user paths, include it in
-> _TIF_WORK_MASK, and handle it in do_work_pending() by calling schedule().
->
-> Keep kernel-mode IRQ return preemption restricted to TIF_NEED_RESCHED,
-> so lazy requests can defer preemption until return to userspace or
-> escalation by the scheduler tick.
->
-> Signed-off-by: Linus Walleij <linusw@kernel.org>
 
-Thanks for your patch, which is now commit f5b2b08e715764c0 ("ARM:
-9529/1: enable PREEMPT_LAZY") in arm/for-next.
+I applied the patch on top of 7.4, built and boot-tested it, and I did not find any regressions on my system (2-socket 
+Ivy Bridge Xeon E5-2697v2 server, Asus Z9PE-D16 server mainboard with an onboard ASpeed AST2300 VGA chip with 16MB VRAM 
+and Asus ASMB6 BMC).
 
-> Tested with Debian armhf on QEMU virt with four Cortex-A15 CPUs, in
-> both lazy and full modes: 45 futex, 21 POSIX timer and 12 nanosleep
-> checks passed, along with CPU/syscall, affinity and signal stress.
-> A temporary test module verified scheduling on lazy-only syscall
-> return requests. Single-CPU lazy-mode boot and stress also passed.
-> ARMv5 and Thumb-2 static-lazy return-path build checks passed.
+Working fine.
 
-Cortex-A15 has the arch timer...
-
-> --- a/arch/arm/Kconfig
-> +++ b/arch/arm/Kconfig
-> @@ -21,6 +21,7 @@ config ARM
->         select ARCH_HAS_KCOV
->         select ARCH_HAS_MEMBARRIER_SYNC_CORE
->         select ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE
-> +       select ARCH_HAS_PREEMPT_LAZY
->         select ARCH_HAS_PTE_SPECIAL if ARM_LPAE
->         select ARCH_HAS_SETUP_DMA_OPS
->         select ARCH_HAS_SET_MEMORY
-
-On R-Mobile A1 (Cortex-A9, sh-tmu instead of arch timer), the boot
-hangs at:
-
-    Running RCU Tasks wait API self tests
-
-Presumably this hangs because the test is run before the sh-tmu timer
-is initialized (timestamps are still "[    0.000000]").
-
-ARCH_HAS_PREEMPT_LAZY has impact on kernel/Kconfig.preempt:
-
-    choice:
-         prompt "Preemption Model"
-        default PREEMPT_LAZY if ARCH_HAS_PREEMPT_LAZY
-        default PREEMPT_NONE
-
-and on kernel/rcu/Kconfig:
-
-    config TASKS_RCU
-        bool
-        default NEED_TASKS_RCU && PREEMPTION
-
-and on kernel/rcu/tasks.h:
-
-    #ifdef CONFIG_TASKS_RCU
-            pr_info("Running RCU Tasks wait API self tests\n");
-            tests[0].runstart = jiffies;
-            synchronize_rcu_tasks();
-            call_rcu_tasks(&tests[0].rh, test_rcu_tasks_callback);
-     #endif
-
-Before, I was offered:
-
-    Preemption Model
-    > 1. Voluntary Kernel Preemption (Desktop) (PREEMPT_VOLUNTARY)
-      2. Preemptible Kernel (Low-Latency Desktop) (PREEMPT)
-    choice[1-2?]:
-
-The default was PREEMPT_VOLUNTARY, and TASKS_RCU stayed disabled.
-
-After, I am offered:
-
-    Preemption Model
-      1. Preemptible Kernel (Low-Latency Desktop) (PREEMPT)
-    > 2. Scheduler controlled preemption model (PREEMPT_LAZY)
-    choice[1-2?]:
-
-The default is PREEMPT_LAZY, and TASKS_RCU becomes enabled,
-thus the RCU Tasks wait API self tests are run => hang.
-
-Note that chosing PREEMPT triggers the hang before/after, as it
-enables TASKS_RCU, and thus runs the test.
-
-On Cortex-A9 MPCore with working global timer (e.g. R-Car H1, SH-Mobile
-AG5), everything works fine.
-
-On Cortex-A9 MPCore with broken global timer (RZ/A2M), I have
-PROVE_LOCKING disabled (the bootloader cannot load kernels larger than
-4 MiB), so NEED_TASKS_RCU is disabled, and the test is not run.
-But the ostm timer is initialized earlier than sh-tmu anyway:
-     subsys_platform_driver(sh_tmu_device_driver);
-     TIMER_OF_DECLARE(ostm, "renesas,ostm", ostm_init);
-
-BeagleBone Black has Cortex-A8 and is not affected, as dmtimer is
-initialized early:
-     TIMER_OF_DECLARE(systimer_am33x, "ti,am335x-timer", dmtimer_systimer_init);
-
-I guess sh-tmu should be switched to TIMER_OF_DECLARE(), too?
-
-Regardless, I expect more fall-out on other SoCs lacking the arch or
-global timer...
-
-Thanks for your comments!
-
-Gr{oetje,eeting}s,
-
-                        Geert
+Tested-by: Peter Schneider <pschneider1968@googlemail.com>
 
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+[    0.000000] Linux version 7.4.0+ (root@linus.localdomain) (gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for 
+Debian) 2.44) #1 SMP PREEMPT_DYNAMIC Tue Dec 22 16:39:29 CET 2026
+[    0.000000] Command line: BOOT_IMAGE=/boot/vmlinuz-7.4.0+ root=UUID=3842ebdd-e37f-4e4e-afd4-d7eb79b41984 ro quiet 
+intel_iommu=on iommu=pt vfio-pci.ids=10de:1201,10de:0e0c
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+...
+
+[   86.016072] ast 0000:0a:00.0: vgaarb: deactivate vga console
+[   86.017656] ast 0000:0a:00.0: Using P2A bridge for configuration
+[   86.017659] ast 0000:0a:00.0: AST 2300 detected
+[   86.017721] ast 0000:0a:00.0: [drm] Using analog VGA
+[   86.018017] ast 0000:0a:00.0: [drm] Registered 1 planes with drm panic
+[   86.030368] [drm] Initialized ast 0.1.0 for 0000:0a:00.0 on minor 0
+[   86.195022] fbcon: astdrmfb (fb0) is primary device
+[   86.290785] ast 0000:0a:00.0: [drm] fb0: astdrmfb frame buffer device
+
+
+
+Beste Grüße,
+Peter Schneider
+
+-- 
+Climb the mountain not to plant your flag, but to embrace the challenge,
+enjoy the air and behold the view. Climb it so you can see the world,
+not so the world can see you.                    -- David McCullough Jr.
+
+OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
+Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
+https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
+https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
