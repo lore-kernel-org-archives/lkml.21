@@ -1,71 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934716;
-	b=RlyrhfmERhJkY9bDwptAWo5+Mt31X/eIa+HUKDjyuSJ1rczDViwcZH3YrXfM6J0wzNHm
-	 c8uR8vF6lwprp8cReKmiJF6iR5E06c+vB8/Mz2/hYunfs1HR2bHQCvv1CCmEMEkIA84Ja
-	 7AWZe0mxhR5PCB5riZ9hG0KSfKJTK1Q1pL22VfWDd7WFcPNgJgBYZWp8Ne+wcVuH6WX1V
-	 ZnvmkVI+J6O/25JPtRUhTNrlW4zfNsZIU7yvRrN92GdFd+ml//fvLKBwhT2vlmg/0e3V1
-	 QEflN7WkftZpGqq+NAUZDMO7GCVw9itQjE0AnHQDU/ZwFtoEZlG8+hoZmUqQsSrMOmg==
+	t=1797934718;
+	b=qVWMHCs0tlsVrdgHHL7Hq1qk1vnuZpjr+DqDJVqDugDI9EAnVgvtgFB3NO+LImfA4Ua+
+	 27n5Fw/hac4DnDu8hsqiz+8GSaZQ5XrV5j3Or4wD+LGYQG2K12fBaG0SLlJJkFZMZHC4g
+	 Dv6iPaOHHy7MLqa6pSjiPa65WL1YBtqCyOnnbqJ314QUIUQFMRuW0CfzXKSZPBD6Ms7zn
+	 DyQEapf2WpfOXKY7VlaGrcwESVSsldRV3WU37L5anB2gODZfts6ZXC791Ko7C/pF/y//Z
+	 qkZNUQGslGjKEvaalTCCRS6MEY2JBYGiAsPxYpQj2YF6ev0zCC9lyHH1OfyrLsIxwEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934716;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=FS7a3iU/WTm/Rpya9pLUhv/jaGO/HERpbyK46t7jEwU=;
-	b=pRAEmH0yTFJd97GhllPM3aoKpcfA078xm6cxz/OZOFmjx1lSf4YynCi/G33Y+j57cJER
-	 eFqZZ/MVKL+GeBLw0xsHukgRHNShSnf5HhlnRth4aGAFBt+klG5Q9EYkiqdzGSeOlP3a7
-	 /a8DyPBF5apTtmuisUsgW7hnUDwnXFyPLi7SAT5l6tKS+9PiP9T8y962l5e1wSj/CwRPq
-	 9mR8dnh1iaD6h9OobfdaoKwXaCCXTT54gBLr79Py76G7rOj7KsM2I+bzmM67p4KJG0AIS
-	 90IpwCnFF8UX6ydVBwyFiC7/9OKcMsRcH7QL0PToQv8M/tFKObuou1j6Y7bwbi5yc/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934718;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=RYGdhteVNkpy/OPkmJ+negu335EaPaPSjxitKJFNtuE=;
+	b=nTVveYq09eY5X9i01HN4XhThkALqF1SRywfsNWig0nW1/IJA+NeS5snmsj9ogE49cEJa
+	 xzflmMwtGq0K6WqGocAF1YIptWjyXyL41yOEZKmlVgwJNRWSCqCcBWo8/wP9hx2R2TA3l
+	 zGFr110BH5deu8r5pwBYjlnP+FaExZbo/cqE2Lszq562n4VAD/Jts8sU3DhirT4GxDQg7
+	 EUlSfTUWvIEZtFRMousqyPRShCXWJT3NMeoHz2amZNtOcClSFpaZcew5/vrHpcJaGXcYt
+	 jW3WCC2PC2Klsh+y3oqPl5RVVyk1O6QjXrSAh2k7aXWkXYzfw+ZKW8Um/UdkoX1lhBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="hfA/dXUM";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=linux.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E341606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:18:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E341606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hfA/dXUM
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 2B542C0729D;
-	Tue, 22 Dec 2026 10:18:33 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C49F9602E5;
-	Tue, 22 Dec 2026 10:18:33 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 42E49103C1A89;
-	Tue, 22 Dec 2026 11:18:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797934713; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=FS7a3iU/WTm/Rpya9pLUhv/jaGO/HERpbyK46t7jEwU=;
-	b=hfA/dXUMoqf4SAzBnhYwLHy4ZKbIAMKRioMhBfIjwgxKiWXNbUKXG8q6xFQJVDXFZgXnPj
-	zu6R6jMt+z6vxprHolkVFrH0mUl0pl78zm+jugXNp1/jge7X0eiRJWVFKKPl7UnBr8m3kv
-	NEE0ap5Kk4DBOwxT2W1Yo5nsCJVGzeeIBjpFkXlMa+dnHfeeANsg2e2OaHKnmHmF3RGSoW
-	JW93w9hQ7PKra0UmYR5akSkp6QPTruinHRWj8wrZtQQWg1Bp29UR8UfTwCQws/lYxvrZxb
-	jj+MeYnFiPs6EuvmY4/9xe9UFdCWcPfoZQdh6kABmRSJN6zI24nnWCPn5oeSLw==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Fang Xieyan <fangxy@xiaopeng.com>
-Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
- <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
-  linux-kernel@vger.kernel.org,  stable@vger.kernel.org,  Liu Chao
- <liuc63@xiaopeng.com>
-Subject: Re: [PATCH 2/2] mtd: rawnand: nuvoton: reject invalid BCH error
- addresses
-In-Reply-To: <20261222100116.76262-3-fangxy@xiaopeng.com> (Fang Xieyan's
-	message of "Tue, 22 Dec 2026 18:01:16 +0800")
-References: <20261222100116.76262-1-fangxy@xiaopeng.com>
-	<20261222100116.76262-3-fangxy@xiaopeng.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Tue, 22 Dec 2026 11:18:30 +0100
-Message-ID: <87fqvp8vpl.fsf@bootlin.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7759606A682
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:18:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7759606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f10ba7c9beso235758f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:18:37 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797934716; x=1798539516;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RYGdhteVNkpy/OPkmJ+negu335EaPaPSjxitKJFNtuE=;
+        b=ZF2miEdoUh4j40PG5UWnb2mXehCf//wz2aD/HFJr1/gR34kUQuvJOklo68L99auI53
+         0wij7MNzUi6ETTdJ0s3x9PiideGeC9n3G8z3uMGCuXJEaYArrlCtz3qn12HAJIam/9al
+         e8MHNTYkvzFB49Med+XkVRvLxISv3tIhLGmjrEumBHUO8S4Z/lajW6G+HRgjokqNMtxK
+         Md+K+6SNjB3u/ymA4qL5mPdmC3JWr7IAjppa2g7j/xssUUPJSDsfWw4ccjXpHfTqyPeD
+         fIrvREppgj78sln5X1zVTaukO69MXum4lCCVqT5BzjIQiL6qiOLnN979QHQ9vjUk0MAL
+         ddwQ==
+X-Forwarded-Encrypted: i=1; AL+hErFjIZH+fi4gTe55N4YgTWs52P+IUIOS4BYnClaqjvess41kGxLv6V2+lzNZ4UFo1Aep2LKoMKoXniGn1Tw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEftBTk+4BucHN+8m99mJANCJpDPYZ3BlyST2ZSPtquvgVCIEzY
+	Y2yhZnouUY+CtskVfqEyT0a4dNGQZ5Yn7UduVYSKP6KGR5P032L5SPH7
+X-Gm-Gg: AZFdTZfzVsMdfRnDFRIjV6u88qscs/IKq0tV/dghiqChat/fTIAiCM8yOxl7dqyGm9L
+	Et+to7Pu17S0vOTmzlCetVVPYEQwHkJEMGiXvjFe3b1QoiN7ZSeFibMSZf+tvzl6wcxUZcjsz/r
+	OSCH6Ga1oFybMr5DRRQv/rhAIdj27Q21v4arVlOKonUzRth7ut7Ol4z1murLetKRiFJvdCKeLH8
+	Nvlnq0k0r4YqyzerrRye4l1HtdD0JwNe5jfIbIEYgYR2RKK42uXraou/0ROPE6wOLU/OFUm+iKa
+	nZLpNBR9PbhmK6HBRpF6XkVPCm/+MZV9MDQViky9poSmEc18MuryYUoEUy2jGAW78VmPd3p8dZQ
+	IFypJpM+fRxYn6tbMBGjn1dmYmooVutdL7bY5QLVFiBS02tv+wDZOglOwYzaDVqxz0IZpx7bEym
+	p45ScpLyIJG7cnWahBjYIdqDi8+MM1cuzOOgmRCfvwjTrWnRt+a5pUzSdmvxUpCbc04/CcpNarZ
+	xrEvIYXjnLRau7Yr9Ouef13Os9SvQoBHcmjFdZ8r9HHcUu84ZeuXkTBbCq3rW+IyGYAk1DQnDoK
+	N9swsRt/zwSG2ht35KA7IGOeAdU4HpUrupt7U5qUklSLf+t0KzjRQyo+0e//FxQEa45ru7LF/0i
+	zcWb5wyiq6LMs3YBYzFFmhKLjZ9jBsSMeTbvbAbjWy0TxgQ==
+X-Received: by 2002:a05:600c:c4ac:b0:4bd:97b3:51e6 with SMTP id 5b1f17b1804b1-4bdcf8f8c55mr29308755e9.35.1797934715910;
+        Tue, 22 Dec 2026 02:18:35 -0800 (PST)
+Received: from threads.localdomain ([84.68.176.78])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8187493sm5663068f8f.33.2026.12.22.02.18.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 02:18:35 -0800 (PST)
+From: Lucas Tanure <tanure@linux.com>
+To: Igor Velkov <iav@iav.lv>
+Cc: Yue Wang <yue.wang@Amlogic.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Hanjie Lin <hanjie.lin@amlogic.com>,
+	Jingoo Han <jingoohan1@gmail.com>,
+	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	linux-pci@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] PCI: dwc: meson: Raise N_FTS and advertise the matching L0s exit latency
+Date: Tue, 22 Dec 2026 10:18:33 +0000
+Message-ID: <20261222101833.543058-1-tanure@linux.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261222-b4-pci-meson-n-fts-v3-0-5f84858b41d5@iav.lv>
+References: <20261222-b4-pci-meson-n-fts-v3-0-5f84858b41d5@iav.lv>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,23 +103,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 22/12/2026 at 18:01:16 +08, Fang Xieyan <fangxy@xiaopeng.com> wrote:
+Hi Igor,
 
-> ma35_nfi_correct() takes the error byte address straight from the
-> controller (NANDECCEAx & 0x07ff, up to 2047) and only classifies it by
-> position.  An address in the padding between the three redundancy bytes
-> and the parity code, or at or past ecc.size + padding_len, is not a
-> byte of the codeword, yet the code still folds it into the parity
-> offset below:
+On 22/12/26 05:04, Igor Velkov wrote:
+> Tested on one board with one endpoint, at 5 GT/s only.  I have no G12A,
+> G12B or AXG board to try it on.  If you have one and see a device drop
+> off the link with ASPM on, please try this series.
 
-Because the controller is trustworthy.
+I tested v3 on a Khadas VIM4 (Amlogic T7), with the T7 PCIe support I
+am preparing and a Samsung PM951 NVMe at 5 GT/s x1. The PM951 supports
+only ASPM L1, so this does not cover the L0s case, but I see no
+regression:
 
-If you face a real world problem, then we can fix it. But that is not a
-real problem.
+- PORT_AFR reads 0x1b2cff00 and GEN2_CTRL 0x000001ff. As on your SM1,
+  the common clock N_FTS field (bits 23:16) stays at 44.
+- The Root Port advertises an L0s exit latency of more than 4 us.
+- Link up at Gen2 x1 with ASPM L1. 427 random reads with pauses, a
+  1 GiB sequential read, 10 NVMe rebinds and 3 suspend cycles
+  (pm_test=platform) give no error, and the AER counters stay at 0.
+  Read speed is the same as before the series.
+
+The T7 support needs its own match data, so I will rebase it on your
+series and give the T7 entry the same N_FTS and latency values.
+
+Tested-by: Lucas Tanure <tanure@linux.com> # T7 (VIM4), NVMe, ASPM L1 only
 
 Thanks,
-Miqu=C3=A8l
+Lucas
