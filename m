@@ -1,79 +1,143 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.6
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797951301;
-	b=iOwcJKhn0g2+Vp0RWvV6ig4hydn4VgiOQaMqypFk5qA1SPgTf3vdWE5+LYB1PFXs88Dz
-	 Vr9lVdJRmsNIhGb7EW8hDMMy2mabTKmVrWpD6tt6va2ShanJ3BtSfZcq4jRaClRpHGlZ6
-	 8An78iYXsVhbSJ/KVz5nbBq2+zRsfYMDgb82YSEGGrfLeTpSkAfeqrn8u9ZqmlQ19dT8u
-	 TdFJShQrvvSSVpQ8wohuCCkcaT74amRdG6r+GqpmrFwWK+pS1bunIMuV9uPKW2lLDIrmO
-	 5mBghwEKa6wuR87pqykpQoDrZKVGyGi6JrhwuZ/DjjABJv2HJlp1iNY9fCl/2SPlNug==
+	t=1797951306;
+	b=M6Uz82ClliXG2H4qFydt2OW1fNWgcMVPhqYtFx6AmcllBtSltvPVgP3BNvDzt4H+Yqca
+	 gXhHvgdCOBB3VibDO8m9HxJf1qMGq4aqcNT/+TUTwJq2yngf2SbgxzVzE3pjfqS0ldEyq
+	 lwtnSWNU+i3OmB/PvwhkmsLpSDtg06J00l9AQvZyW6Z/bhxTycNP5ehVo3ahSfHfU6bGO
+	 U6puD/Z2DAi24TakrSkllK7eWbxr6zK4IugMTXV3jkUKucfZC61uCo9dmNYLWELxoF/sv
+	 uAS3TwE0Es4GMtKRrfkx0UCz5SBOmnGOrAkIVUZX+1yJ2STjq7vZ1xgN5/zO9u65SOg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951301;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UwXOQuXwPcAef4Vamqft9MjHuRVjESxlY/J3w1EBPJg=;
-	b=0pctFRVAD5t4J338ddLSK0V8Nea+CNxBrPnmWCd0NxJFD5dhw3/6FaeMGLCabSNwheat
-	 2K2q08Eba55AEujEiYoqDKj/HCYu1wlt5/yu4drwfs5loDwHK+Lhbrlu9rlWnZuxtjqie
-	 lzGwVpOvFFAtALumOaV6EvbzRIxZ9lGOBiY3ZFbTSCKapz1GlKLaWD4/jQgUzFSQM9q87
-	 MXInblsYYl6g0y5vjzrnOnV6Y6omYFOMcxyz+lXeIq6ychSqi+h3g8z4aKQmt/BQBlvCI
-	 KHd+Kl7yD8FHS0p5o4SBVXJbRq8JzzXf3sy7gg5A5c8Q4Czs+CsbArMX+fkqT4yW1bQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951306;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=low1R63mnioImh81eAoFeZobYW6Qa2QDgt6eTgWIsiU=;
+	b=QC6TaZ0sCvnpfbuXCjlqVotELYI88Ry6jsUP4nbe1khgbIvbOTSQFEVkcRKODyOhp6ib
+	 4cJBKg9Q3Yoia8XWWhAkQc6usi5WG3el7fL5SFf+JwbDmqlvUvNCDccDIwndxLZLzKPY3
+	 8r2NZXCKAlkXNsYZrcDho3dtoWcgoGNFoabCNu10NfjLMBKPGGVzdnlK/Y0EgSP0FQJBC
+	 O8fHMClBoacO86Wl6LtC9II8sr19cpKs2axHbV/K686Xt/VShnrM/PKbcCglm3f3qDEAK
+	 tQla2JnVqomBaiYZWES5bQo9bCAa8QcWBux5OpEv39Yz5u61CovJBPOmGqh+rucRKug==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2tXMw4O;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iOR9p3td;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26D09606A31A;
-	Tue, 22 Dec 2026 14:55:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89DDA606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:55:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89DDA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2tXMw4O
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797951300;
-	b=VBJzJ9I9wZYYkENvHQVQ2Zd+20byn35rL0BdrURamxDXvPaAN24nDFoDS53yKWMw158a
-	 3X7R2S3p2+Yv/zUaifnUxaAGhCOyYqpdsJOXLb5ZtuV+VFDRYHrHhS/bvxnHlUvG9jlPf
-	 eQvxXBIr0RIuA3upbPfmIp/WIN6d8W0JT+gD7GD4wn6RY++LARjRlLwKHr/bRBIx8RSda
-	 HXPP35XeWV6YbSOwxfLv+5unMM3L/oItfz7dYgwudYiQ48uQpR+NuOfrPgQOqRaSxiY1H
-	 8QoWdE7eFyJKNuv7hNgUw1Ui67nAErVjyRwU6VjrxKz/FZUtzc/3y33hTysuv+a5Pqw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797951300;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UwXOQuXwPcAef4Vamqft9MjHuRVjESxlY/J3w1EBPJg=;
-	b=PYPAVGGJanuOPt7fiFbbHR9UhXL+L/OCALtdp+6uL29Bpj/4vDAb7vuVs4LdSyn5xDsl
-	 QJQ7b42ynkUBHeE+JqP/S9dRpkNyBPpBUM/flZO94+hU56kxpf3YUpJjhWQVutyVDE3Js
-	 mDAt9OFX/LYu789kP5lwwc1n3DByWemvDuV0w52LtOlWfOKghkKsrDJWkgPdlLBllnS4I
-	 +a/Ejxx2wrCxus1b6FLNY6s8WuijDxg0/uVqFgWBEVIqWcS+LlHW5DqwBQyabn3f0LEeF
-	 NRgTO56Wa/trbySZE6cGu560Ebjlz5TSp7jDcLpGLJBZIHlvrRZJMgCM5BU3Ui2uhtw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2478A1F000D9;
-	Tue, 22 Dec 2026 14:55:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797951300;
-	bh=UwXOQuXwPcAef4Vamqft9MjHuRVjESxlY/J3w1EBPJg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=i2tXMw4OYRi90WNwG2aK5NVC8N7rDk4KzKniEyq8CACVI7YZGOUJQCTR4/74qQ/7w
-	 gv6wZ5emX9TtY1+G6BmnMrqa7d9KDmc7r7ACkwwhOliCQ16jrdK+M2xWfxTZG+MdQ6
-	 IAkkOnpzRbIpCQz/ZJKmEXnWeZCXbQm/ADO/PkB2Oo9Xp1emK+fTPVNzPJuzOoLuwr
-	 TwqAo5fKUODNo47rgChUVLfkBXHuvWtVMTNHbFT/gg0X5ndyjZAEv85FDYNvE4odKY
-	 HWTFgsnLoYJ0Wx+ftHBHHJDaFU3LDW0j2bCI5E9GLsxQFDnG9hiICsoRahdxd50d1v
-	 iS6R1p7Ey75XQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 72C9556846;
-	Tue, 22 Dec 2026 14:54:59 +0000 (UTC)
-From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 22:54:57 +0800
-Subject: [PATCH] tracing: Fix trigger_data leak on enable_event trigger
- failure
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iOR9p3td
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797951306; x=1829487306;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=YRyzfB542cg3hyJZGTHso7OIZ7JysHBo4eviUOk+1Fs=;
+  b=iOR9p3tdKJ5LpfB5XoKZlNh+uBwtPL1ZXemW5a4QrPWRC+pqmkYoIIKA
+   CqEv3Qc8o2Zln4XqbJaX6kjSdN0BZtkW0CKvXs8/v8w+mzaRBGxHr7pgd
+   ku/Ex5bytanCcKDGXW2ZLwYCQdH5Ay2fFlyMdxmvzycia9R+fi0tNJbbd
+   0+8bv9jvGrnRUn9nMCPv2zUiVhombZf5mhABB655/sTJCuQPR7W5TTTnH
+   YRGwgfj5eoXwyPDUvRGYaIU+3uFfwoPQD0oIkC+6sUvfBtgwl1T3boff3
+   NJ4hUr/CqYEk9eednoHhM+F2GjvSFf/51QaPktcgfVDW4GcXSGXH5XtL4
+   Q==;
+X-CSE-ConnectionGUID: 2nLhYimTR5mKDEpoA3dv2A==
+X-CSE-MsgGUID: zqjaXFuhQHuDsUSs0vthxA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="230232"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="230232"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 06:55:05 -0800
+X-CSE-ConnectionGUID: iZKvRgIsSPWfSfZaNu6V/A==
+X-CSE-MsgGUID: PE+HS6O8RV2rf2wkfD/CRA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="18835167"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by orviesa004.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 06:55:05 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 06:55:04 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Tue, 22 Dec 2026 06:55:04 -0800
+Received: from BL0PR03CU003.outbound.protection.outlook.com (52.101.53.33) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 06:55:04 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aqYmKq2fkYiRjzldBIl8w7/sPvnz0yeVlWCjhr0yRxQcOZEzIvPmb2+texOsgY6s/G3RjgSCM5FcO8iPOq9ExXFOtaHROVvTT/ummExt93/nb02+pArfqhkA6cvDlrf4DCTKBSlp1lhaAvvFHot+0hHWnRtm2Z4c0WDewfFuHPK2v9tkNWSfr9pr6rnmImPK7F7raD8s1sct5QL64KZD6NzTEatAKFgM10CFLfzVbXbzVxTTIWbo9Hl754qKZwaFdL3bz8mF87b3UnM1p2k3jApFFTBiKDRjlUJ/GI6PEk6ZwsnvG7TWTXlx55LcXXjT38c8p5Gwek4EfrW1edYdug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=low1R63mnioImh81eAoFeZobYW6Qa2QDgt6eTgWIsiU=;
+ b=tO+840VOWoXqTmCDmEAqJSeUTnQE6sxgzk96l4nZNajzu37uFufsiVaRMIUY4cHi2jTY8vpSE3pbJXHfbyjPxjEYiasNWVJoj9zQUfvr10NK1s+YI6Errj3FrAS07UIA3hDlGHY9KplJaEh/3O4gRYPEu/otYLd9MW9XDC1Ke69H9GGSkHhSaGC7qOc+LNQad9fKzCM67O8oCHRBwr39K+uN90J9KGlPpNKDeKCJ9PgwT6zERTE8FWCt3AKBTI4My5mq3FrIedUaefULZbVelPrKaDT0tWenC4Tso7njAZJwYPkVdOr2E2+vz5Ur2of+N8liu6V44HbU/dQv3SS40A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DM4PR11MB6020.namprd11.prod.outlook.com (2603:10b6:8:61::19) by
+ DM4PR11MB6405.namprd11.prod.outlook.com (2603:10b6:8:b5::12) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.13; Tue, 22 Dec 2026 14:55:01 +0000
+Received: from DM4PR11MB6020.namprd11.prod.outlook.com
+ ([fe80::3058:1480:e4ac:5765]) by DM4PR11MB6020.namprd11.prod.outlook.com
+ ([fe80::3058:1480:e4ac:5765%6]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
+ 14:55:01 +0000
+Date: Tue, 22 Dec 2026 22:44:06 +0800
+From: Chen Yu <yu.c.chen@intel.com>
+To: Shrikanth Hegde <sshegde@linux.ibm.com>
+CC: Jirka Hladky <jhladky@redhat.com>, Tim Chen <tim.c.chen@linux.intel.com>,
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>, K Prateek Nayak
+	<kprateek.nayak@amd.com>, Juri Lelli <juri.lelli@redhat.com>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, "Valentin
+ Schneider" <vschneid@redhat.com>, <linux-kernel@vger.kernel.org>, "Hang
+ Zhengyang" <hang.zhengyang1010@gmail.com>, Jianyong Wu <wujianyong@hygon.cn>,
+	Jemmy Wong <jemmywong512@gmail.com>, Phil Auld <pauld@redhat.com>
+Subject: Re: [PATCH 6/6] sched/cache: Use the RSS as the footprint floor
+ until the second NUMA sweep
+Message-ID: <ayqMthk67aOEM0VA@chenyu-dev>
+References: <7f22bdb2-1ea3-4dd4-aa48-648056bbd02e@linux.ibm.com>
+ <CAE4VaGC8Ek3_k+pq1uUnjEOiDnv2SooeW3Cfb+CvNKO+2nezmA@mail.gmail.com>
+ <ayKEhIygu79WYH5t@chenyu-dev>
+ <e1cd8c93-0831-45ab-ac3b-5ca517f1cb51@linux.ibm.com>
+ <ayPS74A51duCV52t@chenyu-dev>
+ <CAE4VaGBNw4ZzGGbOv6BXJSRxwqMenh0U4hJWjsbCANJ6E5dMGw@mail.gmail.com>
+ <ayVEYKSx7ZYzgVNi@chenyu-dev>
+ <CAE4VaGAW7Lu+gQHCQ4DMDUrPS4kLKeGiYmfWyQ=9HdPbFh2VJQ@mail.gmail.com>
+ <ayZgw5nw2kDLoYW0@chenyu-dev>
+ <38e9a256-80c6-43c8-9bb3-454ad80501c0@linux.ibm.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <38e9a256-80c6-43c8-9bb3-454ad80501c0@linux.ibm.com>
+X-ClientProxiedBy: SG2PR02CA0122.apcprd02.prod.outlook.com
+ (2603:1096:4:188::10) To DM4PR11MB6020.namprd11.prod.outlook.com
+ (2603:10b6:8:61::19)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,122 +147,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-fix-trace-enable-trigger-leak-v1-1-09060c5bc0a8@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBG4auUWTtgxlDEq4iLafobR0uUpIpQe
- ndHXX6L9xZqqIZGh26hipc1uxdH2HSULloy2EY3yVb6ICJ8tjfPVRMYRYcJDssZlSfojVMMonE
- 3auz35I9HhQe///H0d3sOV6T5O6V1/QB0unrigQAAAA==
-X-Change-ID: 20261222-fix-trace-enable-trigger-leak-c412a43da468
-To: Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- Pavee Zheng <pavee.zheng@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797951298; l=3919;
- i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=xr41SjyP5UHkNl2bbIRfgEnYba058dryWB5Xa616BTo=;
- b=yhjkcWQ00+tpFj196uqHLu/G/5GFWbOrmxFCxtN1Fn3Gpzc3yOr0cbGbaOsp2URkJXzOj7c/e
- ZxR6ApM21v6Bx+vJqoqdQM1EQheQva5Ti3r2Radv87+WH4LM2GAl8eO
-X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
- pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
-X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
- auth_id=1729
-X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
-Reply-To: pavee.zheng@gmail.com
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM4PR11MB6020:EE_|DM4PR11MB6405:EE_
+X-MS-Office365-Filtering-Correlation-Id: b557948a-942e-457f-85dd-08df603b8ddd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|56012099006|11063799006|4143699003|3023799007|22082099003|18002099003|260925021911599003|260925021311599003|260925022911599003|261028144727099003|261022105027099003|261022075727099003|261026140227099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: BWZgxPlctbaqw4V9engx4jSKcF0kgV9WUmo4duQRGwM4EwEh2wqMy9uKqAAafqKQkmRWQcQ0faKmTAEMyw2aKCKZgKoJ5dSvoDvbAUX7x252pS3qRKHw8UR2VpLXhVjzlaguplnIcVYahbq1sNQbuqQz0CnXpOTPNP5cZGbkYC0Tx2OaEBGMcROpQv8bsxMrOqE/oXL2ZfsnL/9gSk0hnBKiUbiE23CJbegsItP8tmH3QqhYjb9cSD8466UFcDqlTHq7PW3MKxZQR6DzajY6tn+waIKWPbzFrSVVdmn8ORZorvbWe6qflxjis0LSPHReHgMd85UhyhlCgSQ0pzNU0IyxeE/4a5w7PmJcOUoLsn+/I0CIoF+LCddBeF53WsiNQmOCY4jb2u+M51pPenTGClcKJqN4eHs0SSK/0D6R9/WmKFLFdrxazYlwrCccSQGmqO6mQief9U5MdyvSH1eim+eNeQNQuSuo2cgNTYqwIl/M//EBluNMpH5xkRnuePNlzOv0tsZO4/D1VDqULQp/1Z75XqwYRPsA2z+TnySvzG4zPDjSpLUiHw0YQHnFRck8Q3Jc86yzU3SyJarjVdRp6fa3D0aRGDbz7Tme4e25IDsiGUtK+rXANoqzlexsrMrHzLRjSJ+5TfyvNM/f2kRLvx163ZoqVBj+wLZSGaQiAyM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR11MB6020.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(56012099006)(11063799006)(4143699003)(3023799007)(22082099003)(18002099003)(260925021911599003)(260925021311599003)(260925022911599003)(261028144727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?q0UyAfsUebgZ05FPN1IBu9543UKeVnP/+Cd+km8lqThvZwoNZVEcRXqFa13h?=
+ =?us-ascii?Q?/mXllnABbMoAeMilXpe/WpHCiU+rbRs4w2RturhOHM+H7qpusudmlr1CYdju?=
+ =?us-ascii?Q?DvOIUuUaEyPXo0UkBkZrN7luSamWp35CfQS8CmQQPEnDTNpLzQb6fkoH8Y3w?=
+ =?us-ascii?Q?+ljT3ZugnT35A+iX59MsF0PVqfr1KM6+0PXQvvKAEaUEkZHZkDT7IAOMmaZD?=
+ =?us-ascii?Q?UQkBekc3tIrrRLfwVp3tCRD3S/byHAli9wZ8GsrN+AsHvbk5V++DDO2u1km+?=
+ =?us-ascii?Q?rAH5CJd31jV3JOswU1TqG6b29sOJrjITqrj9hfObwzyNE4uNj7fN3AORYHft?=
+ =?us-ascii?Q?/P7JFEjkzKG1jZpmIxUMjtqJ18PFeCOiOH5+ZBIAABSzpzaS9musCoJ3XcqE?=
+ =?us-ascii?Q?cn0rJYX8pZwLWlvIyZ36xx2uG5xJXutCq1gjSJDNNfr5LTt+knF2hF5mb8cn?=
+ =?us-ascii?Q?6GFebkgUGx2b0WyHCgv8ioWfQQrYUvsecikP/AMFv5cvhRwqUuVxmpN2Fnmb?=
+ =?us-ascii?Q?tQGpirG+gxqx/KvTzrgXEE4xN6c9iH+f//Ysjg0TluGQ3HgeLHkGhag8ugaq?=
+ =?us-ascii?Q?pqLnwkdqHFD7VR4Q7n7S7HbrbTAJ5rxH9EblHxZClvurQi4srR+ZSbos45Jv?=
+ =?us-ascii?Q?1xKcKFTUp5BOOopd1NaZsPRpQsmHAPr5I8cu1qd+65aAeNgUGKrKM8f2ElFO?=
+ =?us-ascii?Q?9xGWRrXLw+uCHgsWFlTNZ4w7gzenS3jWkWsLLl/1lPIe+I73HUBD6dnyryPq?=
+ =?us-ascii?Q?tXhmrjZDAHh6OCP0Oux0l79YwWTc++BFUwFYFeVMbtKs6Gw770fsfhZYFDyt?=
+ =?us-ascii?Q?ZP0EKukMgw9EAsvz+M3mEdHIyKlXHi7JC4EjYF4oF51mRtGV02vrojuQ0iIK?=
+ =?us-ascii?Q?Xtavu11WQvcixeuSUjuK7rUTT7GjzfiIyOSJnAiRwlYlcFPf/b7TmD24IuJ4?=
+ =?us-ascii?Q?pAt6cDfK8X/UxoYzjDOJlw51hh85VEiX9jWxe6Bbj1s0V1cPSwDhAbOxMN6r?=
+ =?us-ascii?Q?Pb35G5TIM3OimO2XYvZaf2WKqf5MyP4r3JWbw230vT7ygdg0bhGteyztFpzA?=
+ =?us-ascii?Q?QtGBU7qHjN2EDV8ewL5boMPa9WWtZwp9xhIQQP4cWnFQ0kgEkbNIjjdYvMzE?=
+ =?us-ascii?Q?JI4Bxu6NLMrY/dbs5UX0pjQvLgTfFM93ijcPDQkyN8+tayyLr51dNl1Aou5H?=
+ =?us-ascii?Q?SvFyif8iJIH0BN6QAVc4yTlPvFJ4DOphYCX0dNeRfNUqlbXyKlFLT9pYPXF7?=
+ =?us-ascii?Q?YV/7G8ekdl9rwj9pPsu/8YPR8ZXstOaSQO3ZOsgC4CwefqtHZHNkAZ4aQ3JB?=
+ =?us-ascii?Q?hv7EzsFiJLXhe80fpaHz+OwBqzwZ8ObXUw3DcOjVQ5/ajqabdbq2o66jV4Qf?=
+ =?us-ascii?Q?w7GyBM3G0Nu3JiUSOO4T7RzL3szQfV83y7C2VyLR7lgn/NIN5Vx8hxiufqwK?=
+ =?us-ascii?Q?1qE+t3PuBmkdWA2+JrSqkq7+0UTCcd3mxjv2Kh+5klbtnAbWxVwYSo51Odgr?=
+ =?us-ascii?Q?5uaZAqwU9U794pw+eGN69mkvLCYwRU6MIIxs8MAHQmHa3OT8FnM/+hiKvdV8?=
+ =?us-ascii?Q?2jmD78eNn4QYNGvzIzKcIpFAiuq3V4E7FYcROIf2yczkeHhnyCTKbH+OzolL?=
+ =?us-ascii?Q?tq6Ee9vF788QZSGmQ66nJv+k5bPnmlE35mLYAfpjMs9/CI8uH5UVWE67KZIq?=
+ =?us-ascii?Q?Pt6Hqcn/FiZJ+azgB4fgNpRiH26wlC/Zyauq6xCCCtdhKGkkNmqGc06pQNGu?=
+ =?us-ascii?Q?WkyQkoFFpw=3D=3D?=
+X-Exchange-RoutingPolicyChecked: gXEE1SnEtXGwrb5SLnKPBn184yoCESvxmOJi81f1ZGVfwIV1QOlMMsmUNKpRARynpIl65j1iDkBnh8aO+VHCILAYoiHlB0JS0/xXj1Gjyr+PFN06cA8WUsFIT4iJWA3ckamGT6A7JVTg8/WSWXB44Wgp/vsUn12CT0DKD1ulf/wNClv+eysbij4GWITQP1fi0L9AVO5y+2hAsPOaY8/3mkBKfQ22wXWTDSpqe/d6s4OD6t4b2THKtI8YkJ+rxu+JO8xziMdk2Q1dbKdg1ShsfXKIDY5MOBg3fxJER1efFiwqa+iLV5T5QtHcrxFocBH9isgFIgD+B/Hl7JvjylmUEw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: b557948a-942e-457f-85dd-08df603b8ddd
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR11MB6020.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 14:55:01.0598
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 9nWZBGNdjLebUmTz/5I7lOCZLURZfou17RnqrEfD2Ottu20sSWUykqr7oDRDPINS1hmTziYzIXLs0V3fN0MPVw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR11MB6405
+X-OriginatorOrg: intel.com
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+Hi Shrikanth,
+On Tue, Dec 22, 2026 at 07:59:21PM +0530, Shrikanth Hegde wrote:
+> Hi Chenyu, Jirka,
+> 
+> 
+> > > Two side effects to keep in mind: on the IC922 almost no process with
+> > > two or more busy threads will pass the thread check any more, which
+> > 
+> > I suppose this is the expected behavior or trade-off that, for a system
+> > where each LLC has only 2 Cores, the bar to do task aggregation is relatively
+> > high to avoid resource contention. Not sure if other powerpc has LLCs that
+> > occupies more than 2 LLCs.
+> 
+> You mean then 2 cores? or 2 LLCs?
+>
 
-event_enable_trigger_parse() holds a reference on trigger_data across
-registration, and event_enable_register_trigger() takes another one via
-cmd_ops->init(). If enabling the triggering event then fails, the
-register function unlinks the trigger but keeps its reference, while
-the error path in event_enable_trigger_parse() drops only its own, so
-trigger_data is leaked. The disable_event, enable_hist and disable_hist
-triggers are affected in the same way.
-
-For example, with an fprobe event whose target module is gone, each
-failing write leaks a trigger_data:
-
-  cd /sys/kernel/tracing
-  modprobe trace-events-sample
-  echo 'f:fprobes/testfp sample_timer_cb' >> dynamic_events
-  rmmod trace-events-sample
-  echo 'enable_event:sched:sched_switch' > events/fprobes/testfp/trigger
-
-kmemleak reports:
-
-  unreferenced object 0xffff000003b9db00 (size 128):
-    backtrace (crc bd4ef4cc):
-      __kmalloc_cache_noprof+0x124/0x244
-      trigger_data_alloc+0x54/0x1bc
-      event_enable_trigger_parse+0x2ac/0x4d4
-      trigger_process_regex+0x18c/0x1dc
-      event_trigger_write+0x88/0xec
-
-On this error path the trigger is not on the trigger list, so nothing
-else references trigger_data. Free it unconditionally with
-trigger_data_free(), as event_trigger_parse() does.
-
-Fixes: 15cc78644d00 ("tracing: Fix possible double free in event_enable_trigger_func()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
----
-The issue was found and the changelog edited with an AI coding
-assistant; the fix was made and verified manually.
-
-Based on trace/for-next, which includes commit df45ede8c0d6
-("tracing/trigger: Roll back trigger-mode refs on register failure").
-Without that commit, only the first failing write to a trigger file
-leaks, as later writes take the tm_ref fast path (by code inspection).
-This patch does not depend on it.
-
-Tested on arm64 and x86_64 QEMU (gcc 12.2.0) with KASAN, PROVE_LOCKING
-and DEBUG_KMEMLEAK:
-- Repeated failing enable_event writes leaked trigger_data objects from
-  event_enable_trigger_parse() in kmemleak before the patch and 0 after
-  on both architectures.
-- On arm64, kmem:kmalloc/kmem:kfree tracing confirmed that 5 failing
-  writes each of enable_event, disable_event, enable_hist and
-  disable_hist freed 0/5 trigger_data objects before and 5/5 after.
-- Adding filtered/duplicate triggers and removing them still work with
-  no KASAN or lockdep reports. ftracetest test.d/trigger gave identical
-  per-test results before and after on both architectures (x86_64: 25
-  passed, 8 failed, 4 unresolved, 8 unsupported; the 8 inter-event hist
-  failures on the minimal busybox setup were pre-existing and not
-  investigated).
-- W=1 build of trace_events_trigger.o is clean (arm64).
-
-Stable kernels were not booted. The same error path exists on v7.4,
-v7.3 and active LTS trees (v6.18 through v6.1). This patch applies
-cleanly to v7.3/v7.4; on v6.18 and older trees, out_free still calls
-kfree(enable_data) (removed in v7.3 by commit a8aaf7445bfc), so
-backports will need that context preserved.
----
- kernel/trace/trace_events_trigger.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
-index af68ded77445..4adaefd11322 100644
---- a/kernel/trace/trace_events_trigger.c
-+++ b/kernel/trace/trace_events_trigger.c
-@@ -1859,7 +1859,7 @@ int event_enable_trigger_parse(struct event_command *cmd_ops,
- 	trace_event_put_ref(event_enable_file->event_call);
-  out_free:
- 	event_trigger_reset_filter(cmd_ops, trigger_data);
--	event_trigger_free(trigger_data);
-+	trigger_data_free(trigger_data);
+2 Cores, sorry.
  
- 	return ret;
- }
+> So far to my knowledge, CACHE domain can have 2 cores per LLC. Other than that
+> HW wise it is all one core per LLC. llc_override that i working on is an SW override.
+> 
+> Let me read through these mails and try the patch. It might take a while for me.
+> 
+> Hopefully by next year :)
+>
 
----
-base-commit: 8adacc632295826572c52e8780d967ad38d6d93f
-change-id: 20261222-fix-trace-enable-trigger-leak-c412a43da468
+Sure, thanks, see you next year :)
 
-Best regards,
---  
-Pavee Zheng <pavee.zheng@gmail.com>
-
-
+Chenyu
+ 
+> > 
+> > > matches the small co-location gain we measured there (+5%); and on all
+> > > platforms the check now sees the real thread count, so processes that
+> > > were undercounted while climbing are refused more often, while
+> > > processes that went idle are accepted sooner.
+> > > 
+> > > We tested both diffs on the IC922 (RHEL 9 backport, on top of
+> > > everything tested so far), stress-ng sem, CAS on vs off on the same
+> > > boot, median of 3:
+> > > 
+> > >     N  threads  before  with both diffs  CAS on placement node0/node8
+> > >     4      8      +2%         -3%                 6/2
+> > >     8     16     -15%         -6%                 9/7
+> > >    10     20      -8%         -4%                11/9
+> > >    16     32     -20%         -5%                20/12
+> > >    20     40     -24%         -5%                29/11
+> > >    40     80     -20%        -14%                72/8
+> > > 
+> > > The threads now spread over both nodes like with CAS off, and up to
+> > > N=20 the loss is at the aggr_tolerance=0 level we measured before
+> > > (-5%). NAS MG class C stays neutral.
+> > > 
+> > > N=40 depends on where the processes start: started on node 0, CAS on
+> > > loses 16%; started on node 8, it gains 6%. Either way CAS moves about
+> > > 5 more threads to node 0. Tracing task_cache_work() shows two causes:
+> > > 
+> > > 1. The thread count is a snapshot of rq->curr over the scanned CPUs.
+> > >     With the new step, one snapshot that misses the sibling (blocked
+> > >     in sem_wait, preempted, or on a node outside the scan mask) drops
+> > >     nr_running_avg from 2 to 1, so the process passes the check. That
+> > >     happens in 4-13% of the samples, and every sem process gets a
+> > >     preferred LLC at least once within 12 seconds.
+> > > 
+> > > 2. The refusal resets grp->cpu to -1, so each new choice runs with
+> > >     curr_m_a_occ = 0 and the 2x hysteresis does not apply. With one
+> > >     fully busy thread on each node the two LLC occupancies are about
+> > >     equal, and the strict comparison in CPU order favours the first
+> > >     LLC: cross-node choices go to node 0 5 to 10 times more often than
+> > >     to node 8.
+> > > 
+> > > Smoothing the sample (let it fall more slowly than it rises, or count
+> > > the CPUs where the group has occupancy instead of rq->curr), and
+> > > keeping the previous preferred LLC as the tie-breaker, would probably
+> > > address both.
+> > > 
+> > 
+> > Good point. I would prefer to bias nr_running_avg toward the increasing
+> > direction rather than the decreasing direction. And yes, we can even use
+> > cpumask_weight(grp->visited_cpus) to estimate the active threads after
+> > "sched/cache: Reduce the overhead of task_cache_work" has landed.
+> > 
+> > As for keeping the previous preferred LLC, once nr_running_avg is
+> > handled properly, the sem processes are rejected and do not reach the
+> > LLC selection, so it should not matter for this regression. The
+> > tie-break towards the lowest numbered LLC should be OK as generic load
+> > balance/NUMA balancing should place the tasks properly, if Cache-Aware-Scheduling
+> > rejects to do task aggregation, I suppose:
+> > 
+> > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+> > index 3047288661f8..43bde83d270f 100644
+> > --- a/kernel/sched/fair.c
+> > +++ b/kernel/sched/fair.c
+> > @@ -2110,6 +2110,7 @@ static inline void update_avg_scale(u64 *avg, u64 sample)
+> >          int factor = per_cpu(sd_llc_size, raw_smp_processor_id());
+> >          s64 diff = sample - *avg;
+> >          u32 divisor;
+> > +       s64 step;
+> > 
+> >          /*
+> >           * Scale the divisor based on the number of CPUs contained
+> > @@ -2120,7 +2121,11 @@ static inline void update_avg_scale(u64 *avg, u64 sample)
+> >           * factor of EWMA in update_avg().
+> >           */
+> >          divisor = clamp_t(u32, (factor >> 2), 2, 8);
+> > -       *avg += div64_s64(diff, divisor);
+> > +       step = div64_s64(diff, divisor);
+> > +       if (!step && diff > 0)
+> > +               step = 1;
+> > +
+> > +       *avg += step;
+> >   }
+> > 
+> > thanks,
+> > Chenyu
+> 
