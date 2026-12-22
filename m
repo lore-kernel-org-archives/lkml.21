@@ -1,106 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797971909;
-	b=UsQct7vdgacIAiR3RrHsdTIbV1Zg2ZdSz5fSoFQzisCJUdnlPXhvCPi1cRzQh1MyuEyy
-	 +cht0UX4xZsmYP6c3oztnskMz5u6FnQytuivUpU14CWK8rCRONIlFsi5qnxuERK8VaHue
-	 DTL2V6xSB2qxiKEOG5GiemdpQgk/JMVRVJm9oDnMiDk5MsKG3Ad3+yImmby8Rkakso8Xw
-	 Xv0LKI6C7YIbc0m2DGHLjMjweix29Yq+hbDMmlGQcmB08U/9IdjnmZeHiGyo4pSRz+Gfl
-	 jUi48EWE9NtZQIfYmTgs9UeuuCc/nw296h/Q0KFX+SfWzHiaeQ/kX580QHJtkiYYrYg==
+	t=1797971933;
+	b=RMmnAJAuDiWcfqZE6MIpWx4P7x8nKvkZ5RzX0QxFHdxvNuuGzWsKat2DbdZ5wpUqpMBL
+	 n1yCxDiThkJgveaKOk4iASI2vDxZ/fieUIFx/zqp9SIBIUEdlvsUJzxHc+amZ+2/VO5oF
+	 Mq9TXxbEDZ/lc5iKNB0xP9dW/9GxikAXOUKxSYsQhBkpyAhlF+pEVwcN5RUsKAmAG4ja1
+	 OJflU/p8eMbjbFlu6Gway6kFoLu2+SZcvLSFH2utUU1m+AzLwCIY9MJdNGLdvgXjDNnX/
+	 gTjC7m8tG+ZvZTGiW1J9X+p+KwzofQ5JM7SQDiPTa5SJncKRatyNE08h/aV5TMQorWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797971909;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7tq4wcZKGZb8wxUvpkMlniRd6ILyNpGX4q/dvtu5/JI=;
-	b=tQhuWGyGw/rtv+a9a5JcTYjvQYimEDgrwUAaVOJ8WcN7ooLGKPQQFTRFROkkMa6wLpE3
-	 KRu14+GAgNShHJNLyvTJWd3KekDo6E5tP5KqkwhG1T21hDpTCkn60Tw/eXwRRiIHllTZA
-	 ENv0bTtBik8GggCJ4tbV8LEUgJ1LtCTAhliI0YfbTqVL0PC8miVMsdBRF0gkGpeLM03yW
-	 pZ17wi47XXSarEJngw67Y5RC/hO6i+kuB1zwW5XX/W3Q8Ox0GcGbG3N5KIoa8Y4ottSuP
-	 EBDMrk02i54wy0fsBicaUpXD2iQukJWEKPtMMtmI5qRUmQQ9mvmrgVw7QW1wIbSDDrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797971933;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=F/lwbbvPUnYJNDyIbkPcEFQ5zrnhUHs7S6B36oHIBTk=;
+	b=VGh6Zif6WTKuSEAnDaLPm7jvXhtwKYoPB31ZTX6cO2egSF2Q293AnRSj67mB61sQb9DG
+	 MCWD7z3OXTb2jyeUvsd7VEFuGeTRgP748VYtBMP/Cyz/pUOKXe65bNOZJjn7RkWLnJcWK
+	 gevJc0g8F46imZjVKpQFxR9IfTg99Elw/xM281jPSIwzL4mRl22TspeYaPG8rnjl4A4u6
+	 6fjRU5L02f7+yFiLfV4KBNk8JqCO9ve8McNQ0oQzhHEHbs6EWOF7RS4w5ss/WV0ZuFJpR
+	 9175U5uMHdDduT3exYVV8mdWZDagF7pEQVHz0PRfbtvB5WFCwU9jhJuu8E9LYXkXuRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=B9lDsFQr;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3ZodjW7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA155606A334
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:38:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA155606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9DE4606A336
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:38:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=B9lDsFQr
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c56ac34384bso209082766b.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:38:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797971907; x=1798576707; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7tq4wcZKGZb8wxUvpkMlniRd6ILyNpGX4q/dvtu5/JI=;
-        b=B9lDsFQr0r5178AE3yNsZRcz6nB/asX5NrCuzjdMSgxVxop1AyrIw/ODhm1YT5To7j
-         VL1w+c0lOm/nJimijNZ3RdStxzdnEZ9pitgQn9rDE6jwGgwmqy37s1XsVqPo7E042huH
-         1ELmkFQj+gaEOkhumdq9ce+OOhjzkRhpWUGP4mEhjlVCxHnEbs55/vbezei7yv49Jbcd
-         0ZAkr9B15OA1E7BNwnTISTN3s7ELURWkd3uj/V9q6jbwskpKB6CAu6ztkilkquNp5wqu
-         vR4u+PDFJa2oKZgzJmpm0HSK9wWu6GQFjeDR2nQEM5AT/oMb4awDXogZpbjNZzOQLfqp
-         UCkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797971907; x=1798576707;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7tq4wcZKGZb8wxUvpkMlniRd6ILyNpGX4q/dvtu5/JI=;
-        b=BgoLJsvitqEH0bOqJu23SHGVqmbCMs9E3N5J8OKhPgUt/x5PtKVaLvSG9s9AThIaJJ
-         Az8KhfzkiXyD5vFIyByAObzIoSMSl3gs87tBldPoJzrlhZzeAyhVND/XlQ/wFnBn7ypC
-         3Jh6Stm3z0ANS93QRSYV8/caRu4IAGgrjUqwhRuxIcAwROQPHTb9CXJhEIcekgqUmCLW
-         pNF80ODSWhoV4FfQkoA0+y1/v7rU8hJ/7gv2HTHyhbalM8xS4PmqfjW9WHmavVVM6C3R
-         bYBELpotUEinWJc4RRNbp4NhepYLVDi5wwYkrfZHXg0NArWRp3w3Vq4+XkXojlXiuNii
-         ODfw==
-X-Forwarded-Encrypted: i=1; AL+hErESvDNv6F7VUOfeyukGwO7/4nUV2YudxJlZsmjt+7ngRvOF+7YCdRFeLUg5r0/I5FPVKqD/eoOAY0mMpdc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHh9EyRzeq7xMoAyTsD1KXbRYtCEnm5X88N06XVL4eM5NSKNo9k
-	7VM6cYwQwgS9RHXpIuiUPjOITMtXdE8E7q5xB/kRCfTTGdp+fYi6/GpEMvnIgeCDAw==
-X-Gm-Gg: AZFdTZd4LCYVyUvLEoTfIJKwg+4X0hC4hOKH565egWEPJUEezQaZ2QnzclUZTdXr8PV
-	jzC4PukUtm3uSKTUXjL5v4SGgqgkWQLZoEw14e61147fXlSKm3qgCjZhfsk5M6RSeXE+PTNaFB6
-	rjzT/IvSIR3lb4fbDrzIrn54fm/ErkQ7Svw4XbDZf2kDDMqZ+ePm+BeVgVCcH7SyQdosojz0h5K
-	1wUbaoYVo6ENmPY177vw5iQVvOrAHjh5aglOEJymn6Zpj16eGxOwB851G7Kun+5b4c5eBwssX81
-	CmUVwOjrpNRY0f7HN6EHlIVGjE2e0Sy85rF3qMMkVp2qFdqkAhK3b1U/0CtOqPIdeF9kopGxMV3
-	oc3IkVb4hvXFbqqH7gswB8Q0oj7lQQ9Of0y2T89A450un5O2GISqmyfOTvtyMomFvVaP56r4Gpy
-	WuL3t4VbDsPQgAE0CRzGkVvbUJeZcGt+6XRmiCDF+4+sIj53EIaLvMsDnHFD4vmWMo/k4cWPpM4
-	oDfh96AB1g6H995ZqH66eihmdvwR0iE1BfMLy0dyZWQZk1e6qUk6cXhMlqlzFgQGZL/lU44w72I
-	uvBy3cbc4Zq5h5l5DsXS/nVCFynNizwh16I99Tv6G+yC/jN+P4Dt4svZX+OBOcz8UNrPn4fGmuW
-	B+YGeV3cKHEYXpEgv3dGrSKWai40y3A5l1EDfKahSTpreopOz3zsDr6KZV5nGFIBEY7VwXvLPe4
-	yDsB7k60gdvQbjOkFjEtiaJHUMIgc0MztVrxAq2R624urghqJSH5ZXblxFU/mJFKJc8TJiuRxW9
-	X+q3WoFGGzjWsynQjvwDuw4iOAvxMm9gvoinIv23l/Tac3HD3wGpfWG5nchYkNnrGT+GhNL5irD
-	JaoMV/IhWFPe2Ch1cUYZe3FMU6mQ1Ds=
-X-Received: by 2002:a17:907:86aa:b0:c59:894f:49d7 with SMTP id a640c23a62f3a-c59ea92e7e5mr222433666b.40.1797971906989;
-        Tue, 22 Dec 2026 12:38:26 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f2c9dsm267452366b.32.2026.12.22.12.38.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:38:25 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: kuba@kernel.org
-Cc: andrew@lunn.ch,
-	olteanv@gmail.com,
-	netdev@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	paweldembicki@gmail.com,
-	joey@tinyisr.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v4 0/2] net: dsa: tag_8021q: undo failed VLAN adds and a failed register
-Date: Tue, 22 Dec 2026 21:38:23 +0100
-Message-ID: <20261222203823.3013120-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261219174515.5eba631e@kernel.org>
-References: <20261218102258.3270851-1-julius@bairaktaris.de> <20261219174515.5eba631e@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3ZodjW7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87EC31F000D9
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:38:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797971933;
+	bh=F/lwbbvPUnYJNDyIbkPcEFQ5zrnhUHs7S6B36oHIBTk=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=o3ZodjW7vEawZDZ0v2UgWVXMwgXG1sOMs9Q0moOwR4XHQ9n7wrIZAursznCMSjz/u
+	 EfCvyRWDvKNk3cTA5qmKucriATHo0XZEhw9f/q18EKuvS56e0eKXg2KL+1TabUoVPN
+	 ZpTvGisxaIG3UGkwOrPIp65atwMHyQe4/4MApgHq16B21oZVkT06O3L43EgftWMXrH
+	 9S7JBzIhlYrRRvARrpnuPZzBablmlJ/B2t5RPdxtBULHz0kWVDQUxUnw/etqAevHeF
+	 4bEwBZMknFx/jMAk0mz029R8apuKEs22bQJFHM/J+/wMKR/dAOS0n6Jh9G9uwdfCzC
+	 PUQtzI+hwfUVA==
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c59a1620ef2so203322866b.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:38:53 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGdyZTCpvbT+wX0Skv2cQ2GOUeyjJh4/ezpWS+Up42yt6s3QEsTqB9vFEwzpTCA2+klddPJ8lr7GPFgTKg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEy3tuIZTP0DRDvdZ97y0RraZ+F9x9KRhgnfJ6IGtkGd7DRbb76
+	cAts3ib3m0voGJ9x/MZOAqQSZkePQwfmqsHfA+KXLYQoj38cHkbhzIjbMJA5p2B09zhGk/y8JI6
+	a35A3bOwtw2cSbD+Cmvyoh0UHj3QO/Q0=
+X-Received: by 2002:a17:907:9411:b0:c56:7fdc:e36c with SMTP id
+ a640c23a62f3a-c59ea7f8d24mr240146066b.25.1797971932380; Tue, 22 Dec 2026
+ 12:38:52 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,17 +59,180 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261221064238.7333-1-kanchanapsridhar2026@gmail.com>
+ <ayq3lrKLGJKSF6eq@google.com> <CACpmpofnM+VO8U6XbusUmezbbW7hi4Qz1TQnmTGPMbu1OTpRrw@mail.gmail.com>
+ <CACpmpof3GSNBFZm03wOGsPh16cspDrTmqq1tt0XNgiC+Cf-EAA@mail.gmail.com>
+In-Reply-To: <CACpmpof3GSNBFZm03wOGsPh16cspDrTmqq1tt0XNgiC+Cf-EAA@mail.gmail.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Tue, 22 Dec 2026 12:38:40 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zPnMrOodssRw2vw6DLW5R1S6sKOxan3g-ms3SOR=fEXyg@mail.gmail.com>
+X-Gm-Features: Aa3M54rN_5U5v5-bLyE-_3aEszzhuetns7y0fzY5STDZ8nIF0Tt9_rGrDRfEITU
+Message-ID: <CAO9r8zPnMrOodssRw2vw6DLW5R1S6sKOxan3g-ms3SOR=fEXyg@mail.gmail.com>
+Subject: Re: [PATCH v8 00/10] Batched zswap_store() framework with compression batching
+To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
+	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
+	davem@davemloft.net, linux-crypto@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
+	senozhatsky@chromium.org, baohua@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, 19 Dec 2026 17:45:15 -0800, Jakub Kicinski wrote:
-> Looks low value, no time now to review given the merge window
-> Please repost in 3 weeks if necessary
+On Tue, Dec 22, 2026 at 12:15=E2=80=AFPM Kanchana P. Sridhar
+<kanchanapsridhar2026@gmail.com> wrote:
+>
+> On Tue, Dec 22, 2026 at 12:11=E2=80=AFPM Kanchana P. Sridhar
+> <kanchanapsridhar2026@gmail.com> wrote:
+> >
+> > On Tue, Dec 22, 2026 at 9:53=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> =
+wrote:
+> > >
+> > > On Sun, Dec 20, 2026 at 10:42:28PM -0800, Kanchana P. Sridhar wrote:
+> > > >
+> > > > v8: Batched zswap_store() framework with compression batching
+> > > > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > >
+> > > [..]
+> > >
+> > > > (B) Kernel build benchmark, ZSTD, on 94 CPUs with cgroup memory.hig=
+h=3D 7G, tmpfs:
+> > > >     =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D
+> > > >     32kB, 64kB, 128kB, 2048kB mTHP sizes enabled:
+> > > >     =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > > >
+> > > >  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > > >  Kernel build            mm-unstable    v8 zswap compress        Ga=
+in
+> > > >  allmodconfig, -j 94      12-17-2026         batching             v=
+8
+> > > >  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > > >  real_s                       792.40             786.93         -0.=
+69%
+> > > >  user_s                    45,218.93          45,223.00         +0.=
+01%
+> > > >  sys_s                     19,609.18          19,056.00         -2.=
+82%
+> > > >  zswpout                 308,609,490        302,862,583         -1.=
+86%
+> > > >  zswpin                  149,674,096        146,199,176         -2.=
+32%
+> > > >  pgmajfault              147,704,752        144,205,190         -2.=
+37%
+> > > >  zswpwb                            0                  0
+> > > >  m32_zswpout                 770,122            779,214         +1.=
+18%
+> > > >  m64_zswpout                 527,230            532,531         +1.=
+01%
+> > > >  m128_zswpout                567,832            577,849         +1.=
+76%
+> > > >  m2048_zswpout               238,916            233,277         -2.=
+36%
+> > > >  mthp_swpout_fb                    0                  0
+> > > >  mthp_zswp_pct                50.26%             50.41%
+> > > >  high_events               1,509,536          1,476,912         -2.=
+16%
+> > > >  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > > >
+> > > >  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+> > > >  Kernel build, 94 processes: vmstats & zswap stats:
+> > > >
+> > > >                                mm-unstable      v8 zswap compress
+> > > >                                 12-17-2026               batching
+> > > >  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+> > > >  pswpin                                  0                      0
+> > > >  pswpout                                 0                      0
+> > > >  zswpin                        149,674,096            146,199,176
+> > > >  zswpout                       308,609,490            302,862,583
+> > > >  zswpwb                                  0                      0
+> > > >  pgmajfault                    147,836,759            144,337,101
+> > > >  32kB-alloc                      3,132,638              3,131,813
+> > > >  32kB-zswpout                      770,122                779,214
+> > > >  32kB-swpout                             0                      0
+> > > >  32kB-swpout-fallback                    0                      0
+> > > >  64kB-alloc                      2,908,235              2,909,640
+> > > >  64kB-zswpout                      527,230                532,531
+> > > >  64kB-swpout                             0                      0
+> > > >  64kB-swpout-fallback                    0                      0
+> > > >  128kB-alloc                     2,581,200              2,581,140
+> > > >  128kB-zswpout                     567,832                577,849
+> > > >  128kB-swpout                            0                      0
+> > > >  128kB-swpout-fallback                   0                      0
+> > > >  2048kB-alloc                    1,564,567              1,564,578
+> > > >  2048kB-zswpout                    238,916                233,277
+> > > >  2048kB-swpout                           0                      0
+> > > >  2048kB-swpout-fallback                  0                      0
+> > > >  zswap_pool_total_size                   0                      0
+> > > >  zswap_pool_limit_hit                    0                      0
+> > > >  zswap_written_back_pages                0                      0
+> > > >  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+> > >
+> > > I had my LLM try to reproduce these results and do a deep dive on the
+> > > source of improvements, please see the report below, which makes sens=
+e
+> > > to me and is inline with what I have been saying.
+> > >
+> > > TL;DR: Most kernel build improvement (which is minor, but still an
+> > > improvement) comes from patch 2, and there are minor improvements fro=
+m
+> > > patch 4 that are observable via perf, but do not really move the need=
+le
+> > > on kernel builds.
+> > >
+> > > Please send patches 1-4 (and address prior feedback on them) and drop
+> > > the rest, otherwise my NAK stands. I don't plan to spend more time
+> > > discussing, reviewing or testing this series until that happens. I as=
+ked
+> > > for this too many times at this point.
+> > >
+> > > LLM report:
+> > >
+> > > I tried to reproduce the v8 kernel build results on Sapphire Rapids
+> > > (pinned to 96 CPUs on one NUMA node), matching the setup in the cover
+> > > letter (linux-7.4-rc6 allmodconfig, make -j 94 on tmpfs, memory.high=
+=3D7G,
+> > > ZSTD, shrinker disabled, mTHP 32/64/128/2048kB).
+> > >
+> > > 1) Base vs full series (means across 8 runs each, with CoV%):
+> > >
+> > > metric        base (CoV)        full (CoV)       delta
+> > > --------------------------------------------------------
+> > > real (s)      1372.3 (6.1%)     1390.8 (1.6%)    +1.35%
+> > > user (s)     51440.6 (0.1%)    51468.1 (0.1%)    +0.05%
+> > > sys (s)      29278.8 (2.0%)    29147.9 (2.3%)    -0.45%
+> > > zswpout       374.1M (1.9%)     377.1M (1.8%)    +0.80%
+> > > zswpin        172.9M (3.7%)     177.4M (3.9%)    +2.61%
+> > > pgmajfault    174.1M (3.9%)     178.8M (3.8%)    +2.71%
+> > > high events    2.00M (6.9%)      2.06M (2.4%)    +3.44%
+> > >
+> >
+> > Hi Yosry,
+> >
+> > Thanks for sharing this. A quick observation: there is a significant
+> > slowdown in base metrics, as compared to what I see. Are you fixing
+> > the CPU frequency, if so, can you share the frequency at which the
+> > cores are running?
 
-It is not. I only reproduced both bugs with dsa_loop and injected errors,
-and I know of nobody who hits them, so I withdraw the series.
-
-If someone picks it up: Sashiko's point on 1/2 is right for vsc73xx and
-sja1105. A tag_8021q_vlan_add() that fails after its first step leaves the
-PVID it already stored for that port, and 1/2 does not undo that.
-
-Julius
+CPU frequency was not fixed. I am not sure I have access to change CPU
+frequency on the host, it appears to be firmware-managed. I am not
+sure if fixing CPU frequency would be representative of real setups.
