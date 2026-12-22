@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962264;
-	b=V0HQVdhPKt5lPVJwTQV3sW+/GsSnYZ0er+SIviiyOlXgwNj3kVMSVVKWNMFeT3iaQphM
-	 845S8OmL66VKiUQpNpBJr3wx0gZFsM93OLZBMmDoyqfJ/+E1PvnMHvzlOdZxHce4xUfSF
-	 8jl2d7TTded/pSW/NqkyxhcjQkqBxw4tfSk2PGzr9v0HoDR+Lih4dJOFaUMcqwUBH3Fmw
-	 lgUurEOpoPCdipgm23sCIiyn6bGedPsp4tNCeTzpbRLTjA3ePbqXoOS5OHseVV5j3ugX0
-	 RkBWyUCUKTOqngbYmfiFIGa73cBYiqyVVhI9HLfNS1RcOvr30Zo+AMY80/Zilnrmj/Q==
+	t=1797962336;
+	b=2ItUCFdi+ljylmxkYnyo+kunu2PnlSaeQ5qtaRnKpxchvdiw+OroDGrILRBDRPsVHECC
+	 sDFZNigl4a0jZ2DO3aO74t2ENnieI0qdBGwhTVe8vMizxS+QNzn6OA81jOnmOnegA5KvM
+	 lqfx2hbJZUBvLfJe2rR6nNAnqq9KNq3zEZu2A2lXcwRLebE88+b0T14UiasauBVQv/fBY
+	 M1O0N2+BdDL0oOgPs18WFTW20wBK45tKIMkutqH7a7NZL5kNVRa7srTKlzTMKRN03xTOq
+	 PnRLgXuX+eu1MY+s/sN+7e1F1osaUu8xdHyAmomboC4p9w5ALVH21hxiSa2GgFML5yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797962336;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=v/zAPwvVgY+F5LHHMP6PczquvTcikfZnF0qO5nYlyK0=;
-	b=XuL6DRvfdqTmp2Gz//IseN+WQab2VfqlHE9pGCtOfjPwCaee4SC7bJ6zeIYxW6tIUjsA
-	 5WzIxdzR9NWeo+YP/2cKngdt7+7+LuKYwDIsqZebich7sP9hYlRhGC0DvIEvr+VQCJmDw
-	 leMLbdlavKIrCf1wPwmf4RAr/woOIG0/sqMgLfqYNCcftfuKpQu4X5GKEwSuPaH1fdu0n
-	 0XJiUVhJ/CMeLj1ngx/L5e2TJmkg23zatSHtIc+HOQqM85Xq4/+Tj6uDgLYj120ASpouC
-	 GHduxMNpTevIyKJMYVaQK47x+Y2/EVOYw17n7g9D+Rq1azBe7sSAffdb3EVYdNdjALw==
+	bh=WnCQZMBaWI/1Wii7/m0vF4sP2psOHc8RJiry4nsFE58=;
+	b=OOe3cv8IEgZTq0y8OwxU5jQ9czKXyYWXQHLdsnWp9og12BsVr5WciQpOf3ImSyKecaN/
+	 Ji7k9+oyn5ZE8uU/hEXG2QjPCJKMPFn3dFSyHg+Iivi2nr43FBLPybFWW0G0IR9gCZSsC
+	 ngD1KzoktPBMMBcMKxOnDQeMhTfzrZyjP+mXQx6XFUm5daXReQQ+ucJ+cON2WnLGVMtqD
+	 drpxNNWeKWiSyx1BtWGmdQVz06iiFxv6PHuYgzzv4QfAE3ptmhnNyue2oRA1nLmGqzz6t
+	 I5ud5ibDltmIn7HFdJ3dUKg6bG5v3NqUMA1TYJwmBncFcBgQnLG9RCQ0v/NFprEOF0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tx9M9GPx;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="D/tJwnfG";
+	arc=none smtp.remote-ip=209.85.222.46
+Received: from mail-ua1-f46.google.com (mail-ua1-f46.google.com [209.85.222.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CABB606A6BF
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:57:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CABB606A6BF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2AB4606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:58:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2AB4606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tx9M9GPx
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso611871f8f.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:57:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D/tJwnfG
+Received: by mail-ua1-f46.google.com with SMTP id a1e0cc1a2514c-9a35b8802d8so480772241.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:58:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797962262; x=1798567062; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797962335; x=1798567135; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=v/zAPwvVgY+F5LHHMP6PczquvTcikfZnF0qO5nYlyK0=;
-        b=tx9M9GPxRH1r9bEYGZqTGj13WIX9bbXATB9iUCIQI/px9mrrytQbd9uWsOfdBR4GL9
-         oMCrLpXn5gOhWwtGbI61Fsydn+wEnu/1ihbOn6G432W2n4IV7jiOSv6mqlK1vrCkplaj
-         qSxjM2wldi6g5itRNG72n2g49ScOLPTqtT/RobWdDS2ggx2pWUm2NCto3DNCi/g18YA6
-         4yJo7eWcYaQEO2/4Z5EIHzRG9wvA7F6vgm74SrDM6yMdLFf7ycYKHCpR4icFWKt5Sqps
-         Q7nroRQdqNZD0ldSXjtUNY4NUJ/l+qPPzuni9Pm+YMo5WvTGUFO8vGwvLaO3jwDoZisZ
-         5pqg==
+        bh=WnCQZMBaWI/1Wii7/m0vF4sP2psOHc8RJiry4nsFE58=;
+        b=D/tJwnfGwZ6GuaJ66EKnodoLDZi70xr9n3ULFVa2QBbLHtvE7ON7WTrYIex375k2zU
+         XF8FNceZeS3S9UvGhwKAmcTOlXB87lrjfWaCJLcYD86Ak2LNvAlOmyZdcWsvhjpWxOQy
+         a7O2hJUscg2s/yEUdNYsSvUgF55EJENfSWUKmN+JV+Nirh6Prh3EjXieoCH6C5OX75k4
+         O0QJVyftku7NcTaKP5Dj9teSRnseYV8jDYo/RA4xscf13MEwy1TUls6QNlEgiQ3XvhcI
+         ot/2SeTxTimWxTWoFCdkAal/N46rNGF4yGwX4WAEQEJM11AMD3weqloGYQjSDpDT5Vm5
+         VEIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797962262; x=1798567062;
+        d=1e100.net; s=20260707; t=1797962335; x=1798567135;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v/zAPwvVgY+F5LHHMP6PczquvTcikfZnF0qO5nYlyK0=;
-        b=JHAJqD3rhaxWoJ4PhBIQFb2sz66vkdU5CMCHFbW+nhlAuz/QbV9t7audjgzrroNi9o
-         QICfCgKNxxfzfKfYYDeu7fxTeFbRg8g/IFZIixSem8k9ylp38p32uFhxGLpS4iDDc6db
-         eSPyYPK0P7ylnxxL7cORe2RnkfNcdZgWVwYkJMZWFSRwW3biG0ZrxvVMDMpoKToRKa9X
-         2mHL1+1BJfhN5IFE7B7inz8In9DwZ5vwk/smPbOM1uy94TpiEccnjnNO6auv3XfoJBLY
-         6J+SClfVbu2ZZFM555vNpSy4V+wcmfik9kvRlxJLcPjEg5Esp6WY/Rl+v5SyJt7x1xiu
-         ossg==
-X-Forwarded-Encrypted: i=1; AL+hErFFwcONay9vXGNgUlPIz2vx693brU66wuUpLr3vdI+XJL8bE+H4GzpJIIj4+O2Mxw5PGNRny74AJ8Kvffs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG4PlSah/Jwjk8HdNSXXm40O9V6PSUsVqfYbGLnfBOTjIkM6Pm6
-	GxkqgBb/sa45e0V6uDTcrMOCuIEVJubdMIU72x2sEScer57ifKB4wpGd
-X-Gm-Gg: AZFdTZcswjIAzlD3NE7/B3jt2UwUNG2bA1troO8WFmuG0C2CWG+ONT04AS8uAJ8dmpy
-	sCCg/+txAizELqbWLf84bKhJGJnhWyUS5E2PSe8+bnvFsIW4qGzxQ+hNUuVBjeJzZx9gp+ytW1y
-	EH7F46eE32Jj3UVD0JIMyAWok4ErgNN3nFUgNZlSWLcGQdVTbEh12y/njK0dvNc9la3SctgQtF/
-	jZyYzoYz3SfpoOulroAO73Ha7YdA6xAy1zOcqgcluJ+nTR+f8eL/uT3E9gocLvjrSa6PfABTf2g
-	7OLwSUhuTjYwl2vIV44fFxZ0Z9qtS27OM6NVgH5+fcqnbFF7oWLs4KZ/YCCIH8O1tjCSYgaHyt+
-	yDRxRc4WkCnwYUQtvO3G95HfH+vaPCXp1zUED9tz2pAdmOcBOwOl+8j4S6oUHPd8ZiqvNB7Hvr8
-	OftGh+CBpUlSB01Nh/JhHHiYBBOsgsBYcRORP3f5JsccWtY6io6/eHwSvseCgisNTAFtgkjaUbT
-	wBVmDtUFKlsVcDDgMsUae0a6vmG9Nk9D2IA0thm5rUfM6crO0uEfsFn4y1ofZuRbaPg3Yb7mNRK
-	8aKjKjkkXJI37S34pXx2DoiLzp5+v2aa4XOmH1njeCVqO3ZXz6Qj0WGFLtBmWOPLURM+GbDPy/b
-	FAk2CAa46KUzkTgWbzqaNvgTJH0FNcSqa4d2pYpbCESDuSzg9hE7CT2mjTHfqGhcA+dpUEbNSom
-	c5Kkg+gCnADF165WEJSev1a3eJf3iWd/tfBuTm8QxuG/lXBHYBZXdlI/01l6Au
-X-Received: by 2002:a05:6000:3113:b0:4ef:f876:986a with SMTP id ffacd0b85a97d-4f00dbfa038mr5624976f8f.49.1797962262005;
-        Tue, 22 Dec 2026 09:57:42 -0800 (PST)
-Received: from Mac.localdomain ([188.121.20.5])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm8663347f8f.26.2026.12.22.09.57.41
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 09:57:41 -0800 (PST)
-From: Mateusz Sikora <ms1qaz@gmail.com>
-To: Johan Hovold <johan@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Oliver Neukum <oneukum@suse.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Michal Pecio <michal.pecio@gmail.com>,
-	linux-usb@vger.kernel.org,
+        bh=WnCQZMBaWI/1Wii7/m0vF4sP2psOHc8RJiry4nsFE58=;
+        b=AXq+dCO+aA+gPUxPgbPWFdguJHam4iiDu2ZsaXTI2xyHcAPa4rAXckh4BbszqYMVks
+         h9XY35zHMi3vVIZIrIGepWXEc5Ag+RQ8h3K6DfjylcoHCgDKzTeHLDHKdi74EIGUZckI
+         DgDip4OzfLe+qiD62/DlWksTnWR46bysmkqE9Ws0AhTAWqlMUGEttHbDdl9JEdIa2yyO
+         iPA/S/Ea3aAm8Lh32+5eatgCKsj/9JCheqvbQdqqrUKs3rEAeWhKyQH4AheSplJkK90R
+         P66co6S35Z2AEtzmHvbS43xPzN8lJpJqVSYFmp2bPSFMyD/3TisuNny20fzeHTNcaWOm
+         WE+g==
+X-Forwarded-Encrypted: i=1; AL+hErEIIdD0i78pQt1viEaIGjhVUlqXrUo2IZkcMwPAz7k/veQ9RIokQVAoRh2UHwBsT+3KhjY9e3UdzhCRW2M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFaujCI9e+IckpZ1EPXDKzbdHiG99UTBiAte37Tyw3DQGbb8Ivm
+	aH2cbhQrdKKfox/LqyXHN+ljLrxIHTs0HCEPJJavyy+poG6F0WaSoRlS
+X-Gm-Gg: AZFdTZdLA+S+qXuiLtdD7EKRLnHbvxmt7VuVhKJwWfXyHIKGUh7G5bEs/uqBihLNpew
+	n61Uv5rwdVFRYNHJelxYENzyETU+2hYTL2miOoO9+F9V9beJx+0nwDqkr9JBtYwBfZ50FkOyORH
+	gfFJxHOl/L0IIpbl1slaZVRLOLpkMlGa7U0o/99N4PQyzXC2f86JAuOeYGcFJao7iuZW5ENpBqy
+	UmmXEYrWoSaKA7gKlm8/+7q9r70+0eZ2rBBkpMrfMTwr15YtdTlr0dm7r4hxMKEQXwuRlFNlFf4
+	UhjPOhwWb1Mbb5Ab/OOIzW0f0zdpC2QPaGvh42FNXoa/AhFgdqCEDdHjCsmouTAMmibmASIxgjv
+	YFCtFqmc0Uw3oXSbgbg+RD9TPgFAjbdxPBvpIeAKezFqDy7OD0CwozhcpK/SFPHV/Rg7yZxOtAO
+	jdACnxwNfHDIaIFGgOSXgIXOJu58iagR6W57VIzs2eoapb8W9yYlVU8m/DE45W6nmOlGnAled4a
+	x3ICkNLfmAIHBQdcmiSJZk/EufmIZAAr/3kBdvvXNzdFFTBbDhl1PzgOGsfmDVbr3oeJRq5Pa6h
+	8UN8yuyObebNW0qQDV6U00dQkUkcJcSp2/8idE95HzUExJ0RmHJFpfNgk7tcJB8zuVQ0d4C9QPI
+	oj1TxP/LxqWXax0OCp0wRbi+wZaVHOjf4gtHaAtoaxF363m/ssLxHbfUoCz8RBLNJ34ynaz2krK
+	8=
+X-Received: by 2002:a05:6102:38ce:b0:7cc:9a7:7b83 with SMTP id ada2fe7eead31-7ddc0007f3cmr1298594137.15.1797962334597;
+        Tue, 22 Dec 2026 09:58:54 -0800 (PST)
+Received: from kernel-test.us-east1-b.c.kerneles-bugger-518311.internal (83.151.23.34.bc.googleusercontent.com. [34.23.151.83])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd9089d0a1sm3261201137.5.2026.12.22.09.58.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 09:58:54 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: kelvin.cao@microchip.com,
+	logang@deltatee.com,
+	vkoul@kernel.org
+Cc: Frank.Li@kernel.org,
+	george.ge@microchip.com,
+	Markus.Elfring@web.de,
+	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Mateusz Sikora <ms1qaz@gmail.com>,
-	Willy Tarreau <w@1wt.eu>
-Subject: [PATCH v5 7/7] USB: serial: ch341: use more read urbs
-Date: Tue, 22 Dec 2026 18:57:32 +0100
-Message-ID: <20261222175732.58496-8-ms1qaz@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261222175732.58496-1-ms1qaz@gmail.com>
-References: <20261222175732.58496-1-ms1qaz@gmail.com>
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Subject: [RESEND PATCH v5] dmaengine: switchtec_dma: check ioremap() return value
+Date: Tue, 22 Dec 2026 17:58:37 +0000
+Message-ID: <20261222175837.8022-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CADy8qZhLv0iF16-qLUo45-_uwmt87WEVa9ce35Bd9sYLJDRGdg@mail.gmail.com>
+References: <CADy8qZhLv0iF16-qLUo45-_uwmt87WEVa9ce35Bd9sYLJDRGdg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,77 +107,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The CH340 has 32-byte bulk endpoints so with two read urbs only 64
-bytes can be in flight, which is less than 0.7 ms worth of data at
-921600 baud. Characters are lost whenever the completion of a read urb
-is delayed for longer than that.
+The initial driver skeleton does not check whether ioremap() returns
+NULL. Subsequent accesses to device registers can fault if the
+mapping failed.
 
-This was first observed on a Raspberry Pi 4 where heavy network traffic
-through a Docker bridge delayed the softirq that gives back completed
-bulk-in urbs, on the CPU handling the xHCI interrupt, by up to 1.1 ms.
-With six devices receiving at 921600 baud while Docker networks and
-containers were created and removed in a loop for 150 seconds, the two
-CH340 devices lost 392 and 398 lines of output in about 220 seconds of
-recording, while a CH343 (cdc-acm) and three USB-Serial/JTAG devices on
-the same hub lost nothing.
+Return -ENOMEM on mapping failure and reuse the existing memory
+cleanup path without attempting to unmap an invalid address.
 
-It can also be reproduced on x86 (Intel Sunrise Point xHCI) with the
-same kind of load during 135 seconds of a 180 second recording. A CH340
-receiving 24-byte lines then lost 335 to 436 lines per run at 921600
-baud, and 681 to 703 lines at 1500000 baud. The largest gaps there
-correspond to about 7 ms of data.
-
-Using 512-byte buffers instead also avoids the loss but had to be
-reverted as these devices do not send a zero-length packet when a
-transfer is a multiple of the endpoint size, which could leave received
-data stuck until more data arrived. See commit df7b16d1c00e ("Revert
-"USB: serial: ch341: fix character loss at high transfer rates"").
-
-Use 32 endpoint-sized read urbs instead, which gives 1 KiB of buffering
-(about 11 ms at 921600 baud and 7 ms at 1500000 baud) without waiting
-for short packets. This is what cdc-acm keeps queued for a device with
-32-byte endpoints, 16 urbs of twice the endpoint size.
-
-With bursts of 32 to 128 bytes followed by a pause, 512-byte buffers
-held the data back for 200 to 800 ms, until a burst ended with a short
-packet, while endpoint-sized urbs delivered every burst as quickly as
-the stock driver.
-
-With this, nothing was lost in the setups above, in two runs on the
-Raspberry Pi and in five runs on x86 (two at 921600 baud and three at
-1500000 baud), nor in three x86 runs with continuous traffic through the
-bridge at 1500000 baud. With 16 urbs the x86 setup still lost 6 to 13
-lines at 921600 baud and 237 to 279 lines at 1500000 baud. Note that at
-1500000 baud the buffering is about the same as the largest gaps seen,
-so there is little margin left at that rate.
-
-On OHCI the host controller reports completed transfers once per 1 ms
-frame, so two 32-byte urbs limit the stock driver to 64 kB/s, less than
-a continuous stream at 921600 baud. Reading such a stream from an ESP32
-on an idle Allwinner A20 for 0.3 s at a time, the stock driver received
-19.3 kB and this patch 27.0 kB, close to the 27.6 kB sent at that rate.
-
-An AI assistant (Claude) helped track down the cause and draft this
-patch and its description, which I reviewed and tested.
-
-Cc: Willy Tarreau <w@1wt.eu>
-Signed-off-by: Mateusz Sikora <ms1qaz@gmail.com>
+Fixes: d9587042b50f ("dmaengine: switchtec-dma: Introduce Switchtec DMA engine skeleton")
+Reviewed-by: Logan Gunthorpe <logang@deltatee.com>
+Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 ---
- drivers/usb/serial/ch341.c | 1 +
- 1 file changed, 1 insertion(+)
+Resend to correct email formatting. No code changes from v5.
 
-diff --git a/drivers/usb/serial/ch341.c b/drivers/usb/serial/ch341.c
-index e1b417c80..976fbe8c1 100644
---- a/drivers/usb/serial/ch341.c
-+++ b/drivers/usb/serial/ch341.c
-@@ -868,6 +868,7 @@ static struct usb_serial_driver ch341_device = {
- 	},
- 	.id_table          = id_table,
- 	.num_ports         = 1,
-+	.num_read_urbs     = 32,
- 	.open              = ch341_open,
- 	.dtr_rts	   = ch341_dtr_rts,
- 	.carrier_raised	   = ch341_carrier_raised,
+Changes in v5:
+- Restore the v3 error handling.
+- Keep the formatting adjustments from v4.
+- Correct the Fixes tag.
+
+Compile-tested on x86-64, Linux v7.4-rc4, with W=1.
+No runtime testing on Switchtec hardware.
+
+ drivers/dma/switchtec_dma.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/dma/switchtec_dma.c b/drivers/dma/switchtec_dma.c
+index a386c3a28..4104c7694 100644
+--- a/drivers/dma/switchtec_dma.c
++++ b/drivers/dma/switchtec_dma.c
+@@ -1262,6 +1262,10 @@ static int switchtec_dma_create(struct pci_dev *pdev)
+ 
+ 	swdma_dev->bar = ioremap(pci_resource_start(pdev, 0),
+ 				 pci_resource_len(pdev, 0));
++	if (!swdma_dev->bar) {
++		rc = -ENOMEM;
++		goto err_free;
++	}
+ 
+ 	RCU_INIT_POINTER(swdma_dev->pdev, pdev);
+ 
+@@ -1339,6 +1343,7 @@ static int switchtec_dma_create(struct pci_dev *pdev)
+ 		pci_free_irq(pdev, swdma_dev->chan_status_irq, swdma_dev);
+ 
+ 	iounmap(swdma_dev->bar);
++err_free:
+ 	kfree(swdma_dev);
+ 	return rc;
+ }
 -- 
-2.54.0 (Apple Git-157)
+2.43.0
 
