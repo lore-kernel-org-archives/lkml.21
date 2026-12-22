@@ -1,65 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797950542;
-	b=MIkhcGT/csR9SCPmbm6eFHzeMcar33TawW0VvuaRQrdG/W9yK3z2Cpkde7BJcacnawEG
-	 JlWqNgq5E6GphrEg17EMapbZ4gwwr3dpNvjaNnl4G4XdGGqIfln0f7KDIYbDnOQW6+EKv
-	 9IBU6TnIMoA778RshhwhY5m73ZsPwzAv599wrFgb2evi29ygDWAEex+bYRvNnKWQ/TEje
-	 bddVAV4wn4C4RuGfT1TOwI+m/wpNYieUbtV0M3XHPlP6iw9bF281bol4KYKDTOtNqFVlS
-	 jkSvHoyy6h2zkoK1GDkAfwg3KZS2QHKrQll063Yy8MeHHwXozUzqOoH7pmVOHCWE+tw==
+	t=1797950548;
+	b=pnU00e4Py1ilRnchblcr7/EF0mDtR0wWSxajqswIh4Pk8TdXkP4eiLvPNL3pmbrmsluv
+	 oReRhUa77kjvyC7Zs6eH71AARUkiRxIqld8Sz7J7y4jnjx+lBEp7uO8t+czlON3rpTcrY
+	 TkXNJ+vcwb9/Po/a1qxbewzoSnH4i/AuUvHlryQukzZThniGYEhL3Ykyieqqx2vUygXMV
+	 6eQaaDOqbJVN0tDUDTKmyejT5eldBSqXHStuVFgI4WgCXUqc9HoVpel36yPHFncQOjbM7
+	 E9VNyEz6xJWw8hBzFACGojngSwmLla3tG/AiN6jEFxwKHlP+LrJcwaWyXZ7FWCCE7hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797950542;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=nMcIpgy1+q8zcmLmvmWq1d8IvvhCwf74XDFiChU46B8=;
-	b=qPl+q+u0UHunzpCItQ3tAE57eS+navJUjfp4y3aK5QG+svStWcsqMi00ycyWb1A0Rq+R
-	 0XqwnVcBpNRclPXsV1Fq9ZuX4xzu3FuNgeqTlhKmjzxwSiV5e+ZhAyGc6adU1oKDWlZwJ
-	 X2JtUiFtRFwSOl39Qoifsqr4XokNRMJC9cILcizTFVZ22ANBJ+uxPEZS7yTDBvjaFErju
-	 KD3maJ/nVw8e++YfrFKwwRnmAjqRoDFzGyfjbZeXWePa1ClQuRPQSZx+FRQrk3LhLjWQZ
-	 rShTSz7jCeg/LifMozRu9ijpOMhR3GPYL267J3fG8Zie5dX0XVPa0qv/5F7SNPBJaDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797950548;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=a6vK9+4N4F2FqE9B7fsGg3/IxaF+RuDZSzO3IefekSI=;
+	b=2T6kmNXTGlVFhGMgN+o0XVEK7yYJkFlc37yWswS2uWgSNizqyqOsHechnANs72bKqQ1v
+	 RqAf2tQMTtjOE6lI2ZS0mDWqHxG9dNN0LIWUH4aAd74tWtC5h5uLiQjHMVuo3Aj98KS2B
+	 qK1JvVuTiMm9Rxf+ysAO6e8a36QJnIBn4fLRyQzxAU1I16A1vrKyXn8EqWXDN2H3xABUS
+	 R2eesUMpGw7KVUDGUb9RzmnorSNbgS/VL9o0WkWOX6bFRy1iwyu1eCL6AEdUN9ZPepBdh
+	 RsCzh57I8CKds+XPxjNYn0EIC1wvNkzxtJjT6An9RlxAFU6fx9mpdgukO9lKx9Vtkhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=S2ETu58l;
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y74ZSOhD;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83967606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:42:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83967606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62CA8606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:42:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62CA8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=S2ETu58l
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y74ZSOhD
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso6559605e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:42:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=nMcIpgy1+q8zcmLmvmWq1d8IvvhCwf74XDFiChU46B8=;
-  b=S2ETu58lLVntydkDrlHS2S1T7E8GhN3GwyeAUN/W004TXAv90K2FMkqV
-   Dw4HyZXSzEreB8BMAuXiLzzhMwL16QUV5J6PlxU8YHyB6SBnKyYjTJbuM
-   hIxgg4igng/Spyf3zskTlmRm5CwLQCjWyxZM5MaPm5AHzGX66rhHWdiTr
-   A=;
-X-CSE-ConnectionGUID: 8BT3MpP+Q3m2P/Tfko3dIQ==
-X-CSE-MsgGUID: JftfHALfSSS1LRO5QRzdjw==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,119,1794870000"; 
-   d="scan'208";a="166330382"
-Received: from nr-lil-536.grid5000.fr (HELO gros-99.nancy.grid5000.fr) ([194.254.60.35])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 15:42:20 +0100
-From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-To: Tejun Heo <tj@kernel.org>,
-	Lai Jiangshan <jiangshan.ljs@antgroup.com>
-Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] workqueue: Restore worker affinity to wq_unbound_cpumask
-Date: Tue, 22 Dec 2026 15:38:59 +0100
-Message-Id: <20261222143857.389204-2-keisuke.nishimura@inria.fr>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261222143857.389204-1-keisuke.nishimura@inria.fr>
-References: <20261222143857.389204-1-keisuke.nishimura@inria.fr>
+        d=gmail.com; s=20260707; t=1797950547; x=1798555347; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=a6vK9+4N4F2FqE9B7fsGg3/IxaF+RuDZSzO3IefekSI=;
+        b=y74ZSOhDBV1stJ7h/cEfbUuMuHVKR+yjItPkl9QTVxujg/ZEXSGg9nWd0jc6HBPRCh
+         ZqUeAK75zr2Q7JJ3HlhjKn2YATDizc6xM64g4utvj5W1uL0KazUTeu7gnR5eS6uDsDXl
+         qOvLviv/5DtTR2VPnTe4g0dSSX4wZGWq+fFYbJsOBBH+4b0PmghLYTviycGCrJ18XOsD
+         JQ/BNt+DHaZuK0lXYLhOCcthf0knav68sTT32jDKQITCTlIZ2riiif+r0Rs/mJQfMnEq
+         XU9rdRZ3pQ4fTkCM9sW/JA9WcbvLF5WowyBGSg/fTXu8h6/z5dQYeqk/UMu1qanW5inF
+         pBnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797950547; x=1798555347;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=a6vK9+4N4F2FqE9B7fsGg3/IxaF+RuDZSzO3IefekSI=;
+        b=Q4ZCYtLhN2Pxt5tSqukgrlj4qJGyhDGI7rYe6gw5y66/Szok9rxg5zwyPZJozoL4Gk
+         Ss/AlIPy/81eJ2fFnPym/wQWbYrvB62nu9sV+Ju0U4yZZd81c180cZfEpIeo25IKjeWy
+         zEOFtRXQdwBwz6RosixOJirP4Z5oZqp3EbY97BeWx4Jeh1JX6fxEc6XIwaowZr2vky5a
+         sz8P0hksOVTf4pqYaLhJ2yDEHO0q41xN+o+KZC6S+r2ftdvN2Vp/K456UJUlg0P3q8RC
+         PSr8rQZ7734Q0/R3FZFO8UhVCI4GZZzTZDGw7pQsZLYerDXbbsRp9Y7VIphe5shAqF5L
+         iKdg==
+X-Forwarded-Encrypted: i=1; AL+hErHNX+P1FQYxO+sVIAwiSluThdVOX40iXwW+xuPTAT9oQQKEsBijhsYsV1RnImhRtevy+ubSqsVGCKGhdD0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHfCChnR5Xo2krMo17UiAD0ObLT4D2DixrzE+2N7Z3kM3YfFYSA
+	VDXs6hkFOwyzVc1gcGQcZM+Olc1nbfhg0KaXDU9vrKEzJQlUeFTKiwcK
+X-Gm-Gg: AZFdTZfBXKyb9NEy0TBOxJgj1QEaymmbVMpUZzj5aTS6mWzDAKB0m3nlrltUvUjBncB
+	Dk1q3cejLCKFYEx+q5uFweXuxgFP8pNlZ0a+XMnXywDzJ0zhPMYJDJF2blHM5ccI7WH/Q+ktUjy
+	TnlL2Y4gywYYROptp952WCApx2dDdeZ3txzNndFJLxoGHtvkq+uCuwYYZXJ7RcCvPYgTC1o1/pT
+	x4vyOjONeQUkpojf420iPilJOFt+Hz3WU53daJTqfffCxfCBsknnfvWICQRw+cpTr6CY1kXV/PM
+	CtHoR7bOwmISLoEedCZYyagCnUGSYborbPYSnMbErIBeKBW85cW/vsnb4n6PRYG7l4csENZcV8C
+	01bBRJwuM+GRjV/gT1VA3jC+juAweItswtFBurPz6q+SVVFUik17YGt8qiAX3raIRZPfBI6XU75
+	JkrU7lqMeXKA3BfXA4o//6StHhfMoffJk1+d4zsFAYOwPDgJoT5Oou1B1eQnkwotLQ+4LJ8O6e0
+	kBM7cDLciAtpmOO9sTMFdj8jeRMMK5010D/B9GJbZzkIl3eA+23gMxc6o/Sia5bdoF4xEZi5HXL
+	CEeiJ+Zfj0iHJhDP7KEYkoFMAKWaIc0RRx0SS5tR1AbJzySQjuJb5ZmdOM/Cj3AqYRwF/GaekZT
+	pTlBAt7PtIIkU6AnIcocokjsoKFS0IOhp
+X-Received: by 2002:a05:600c:8519:b0:4bd:bca1:ff60 with SMTP id 5b1f17b1804b1-4bdcf8ba224mr41905475e9.30.1797950546508;
+        Tue, 22 Dec 2026 06:42:26 -0800 (PST)
+Received: from lorenzcoder.home (217-149-165-214.nat.highway.telekom.at. [217.149.165.214])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm273439815e9.14.2026.12.22.06.42.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 06:42:26 -0800 (PST)
+From: Lorenz Barta <lorenz.b.barta@gmail.com>
+To: Shuah Khan <shuah@kernel.org>
+Cc: linux-kselftest@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Lorenz Barta <lorenz.b.barta@gmail.com>
+Subject: [PATCH] selftests/proc: fix spelling mistakes in comments
+Date: Tue, 22 Dec 2026 15:42:22 +0100
+Message-ID: <20261222144222.63529-1-lorenz.b.barta@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,158 +99,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When no CPU in wq_unbound_cpumask is active, unbind_worker() currently
-falls back to cpu_possible_mask for workers in disassociated pools and
-detached rescuers.  When a CPU in wq_unbound_cpumask comes back online,
-neither rebind_workers() nor restore_unbound_workers_cpumask() restores
-the affinity of workers in other disassociated pools or detached
-rescuers.  As a result, they may continue to run outside
-wq_unbound_cpumask.
+Fix several spelling typos ('exeuctables', 'resore', 'ioclt',
+'modifyer', and 'priviledges') in comments across the proc selftests.
 
-Restore their affinity when the first CPU in wq_unbound_cpumask comes
-back online.
+Found by codespell.
 
-To prevent a race condition with the restore, also check wq_online_cpumask
-instead of cpu_active_mask when falling back.  With cpu_active_mask, a
-worker could fall back again right after the restore as follows:
-
-  CPU0 (going online)             CPU1
-  workqueue_online_cpu()
-    /* restore affinity */
-                                   rescuer_thread()
-                                     worker_detach_from_pool()
-                                       unbind_worker()
-                                         /* CPU0 not active: fall back */
-  sched_cpu_activate()
-
-wq_online_cpumask is updated together with the restore, so this cannot
-happen.  It also prevents unbind_worker() from falling back when CPU
-offlining is rolled back before workqueue_offline_cpu(), in which case
-workqueue_online_cpu() is not called to restore the affinity.
-
-This issue was found through random testing. I used coding agents to
-help write this patch.
-
-Fixes: 46a4d679ef88 ("workqueue: Avoid a false warning in unbind_workers()")
-Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
 ---
- kernel/workqueue.c | 57 ++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 50 insertions(+), 7 deletions(-)
+ tools/testing/selftests/proc/proc-empty-vm.c  |  2 +-
+ tools/testing/selftests/proc/proc-maps-race.c | 14 +++++++-------
+ tools/testing/selftests/proc/setns-dcache.c   |  2 +-
+ tools/testing/selftests/proc/setns-sysvipc.c  |  2 +-
+ 4 files changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/kernel/workqueue.c b/kernel/workqueue.c
-index eda54f304811..01e412ad4cff 100644
---- a/kernel/workqueue.c
-+++ b/kernel/workqueue.c
-@@ -492,7 +492,7 @@ static struct rcuwait manager_wait = __RCUWAIT_INITIALIZER(manager_wait);
- static LIST_HEAD(workqueues);		/* PR: list of all workqueues */
- static bool workqueue_freezing;		/* PL: have wqs started freezing? */
+diff --git a/tools/testing/selftests/proc/proc-empty-vm.c b/tools/testing/selftests/proc/proc-empty-vm.c
+index b3f898aab..26687fa76 100644
+--- a/tools/testing/selftests/proc/proc-empty-vm.c
++++ b/tools/testing/selftests/proc/proc-empty-vm.c
+@@ -363,7 +363,7 @@ static const char *parse_u64(const char *p, const char *const end, uint64_t *rv)
  
--/* PL: mirror the cpu_online_mask excluding the CPU in the midst of hotplugging */
-+/* PL&A: mirror the cpu_online_mask excluding the CPU in the midst of hotplugging */
- static cpumask_var_t wq_online_cpumask;
- 
- /* PL&A: allowable cpus for unbound wqs and work items */
-@@ -2931,7 +2931,7 @@ static void unbind_worker(struct worker *worker)
- 	lockdep_assert_held(&wq_pool_attach_mutex);
- 
- 	kthread_set_per_cpu(worker->task, -1);
--	if (cpumask_intersects(wq_unbound_cpumask, cpu_active_mask))
-+	if (cpumask_intersects(wq_unbound_cpumask, wq_online_cpumask))
- 		WARN_ON_ONCE(set_cpus_allowed_ptr(worker->task, wq_unbound_cpumask) < 0);
- 	else
- 		WARN_ON_ONCE(set_cpus_allowed_ptr(worker->task, cpu_possible_mask) < 0);
-@@ -6094,7 +6094,7 @@ static int init_rescuer(struct workqueue_struct *wq)
- 	wq->rescuer = rescuer;
- 
- 	/* initial cpumask is consistent with the detached rescuer and unbind_worker() */
--	if (cpumask_intersects(wq_unbound_cpumask, cpu_active_mask))
-+	if (cpumask_intersects(wq_unbound_cpumask, wq_online_cpumask))
- 		kthread_bind_mask(rescuer->task, wq_unbound_cpumask);
- 	else
- 		kthread_bind_mask(rescuer->task, cpu_possible_mask);
-@@ -7260,6 +7260,45 @@ int workqueue_prepare_cpu(unsigned int cpu)
- 	return 0;
- }
- 
-+/**
-+ * restore_unbound_fallback - restore affinity after unbind_worker() fallback
-+ * @cpu: CPU coming online, not yet set in wq_online_cpumask
-+ *
-+ * When the first CPU in wq_unbound_cpumask comes online, restrict workers
-+ * in disassociated pools and detached rescuers from cpu_possible_mask
-+ * back to wq_unbound_cpumask.
-+ */
-+static void restore_unbound_fallback(int cpu)
-+{
-+	struct workqueue_struct *wq;
-+	struct worker_pool *pool;
-+	struct worker *worker;
-+	int tcpu;
-+
-+	lockdep_assert_held(&wq_pool_mutex);
-+	lockdep_assert_held(&wq_pool_attach_mutex);
-+
-+	if (!cpumask_test_cpu(cpu, wq_unbound_cpumask) ||
-+	    cpumask_intersects(wq_unbound_cpumask, wq_online_cpumask))
-+		return;
-+
-+	list_for_each_entry(wq, &workqueues, list) {
-+		if (wq->rescuer && !wq->rescuer->pool)
-+			WARN_ON_ONCE(set_cpus_allowed_ptr(wq->rescuer->task,
-+							  wq_unbound_cpumask) < 0);
-+	}
-+
-+	for_each_possible_cpu(tcpu) {
-+		for_each_cpu_worker_pool(pool, tcpu) {
-+			if (!(pool->flags & POOL_DISASSOCIATED))
-+				continue;
-+			for_each_pool_worker(worker, pool)
-+				WARN_ON_ONCE(set_cpus_allowed_ptr(worker->task,
-+								  wq_unbound_cpumask) < 0);
-+		}
-+	}
-+}
-+
- int workqueue_online_cpu(unsigned int cpu)
- {
- 	struct worker_pool *pool;
-@@ -7268,14 +7307,15 @@ int workqueue_online_cpu(unsigned int cpu)
- 
- 	mutex_lock(&wq_pool_mutex);
- 
--	cpumask_set_cpu(cpu, wq_online_cpumask);
--
- 	scoped_guard(mutex, &wq_pool_attach_mutex) {
- 		for_each_cpu_worker_pool(pool, cpu)
- 			rebind_workers(pool);
- 
- 		hash_for_each(unbound_pool_hash, bkt, pool, hash_node)
- 			restore_unbound_workers_cpumask(pool, cpu);
-+
-+		restore_unbound_fallback(cpu);
-+		cpumask_set_cpu(cpu, wq_online_cpumask);
- 	}
+ /*
+  * There seems to be 2 types of valid output:
+- * "0 A A B 0 0 0\n" for dynamic exeuctables,
++ * "0 A A B 0 0 0\n" for dynamic executables,
+  * "0 0 0 B 0 0 0\n" for static executables.
+  */
+ static int test_proc_pid_statm(pid_t pid)
+diff --git a/tools/testing/selftests/proc/proc-maps-race.c b/tools/testing/selftests/proc/proc-maps-race.c
+index bf4c5073f..7c617c465 100644
+--- a/tools/testing/selftests/proc/proc-maps-race.c
++++ b/tools/testing/selftests/proc/proc-maps-race.c
+@@ -608,7 +608,7 @@ static bool capture_mod_pattern(FIXTURE_DATA(proc_maps_race) *self,
+ 		return false;
  
  	/*
-@@ -7316,13 +7356,16 @@ int workqueue_offline_cpu(unsigned int cpu)
- 	if (WARN_ON(cpu != smp_processor_id()))
- 		return -1;
+-	 * The content of these lines after modify+resore should be the same
++	 * The content of these lines after modify+restore should be the same
+ 	 * as the original.
+ 	 */
+ 	return strcmp(restored_last_line->text, self->last_line.text) == 0 &&
+@@ -942,7 +942,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_split)
+ 		first_line_changed = strcmp(new_first_line.text, self->first_line.text) != 0;
+ 		ASSERT_EQ(last_line_changed, first_line_changed);
+ 		if (self->maps_file == MAPS) {
+-			/* Check if PROCMAP_QUERY ioclt() finds the right VMA */
++			/* Check if PROCMAP_QUERY ioctl() finds the right VMA */
+ 			ASSERT_TRUE(query_addr_at(self->maps_fd, mod_info->addr + self->page_size,
+ 						  &vma_start, &vma_end));
+ 			/*
+@@ -965,7 +965,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_split)
+ 	} while (end_ts.tv_sec - start_ts.tv_sec < self->duration_sec);
+ 	end_test_loop(self->verbose);
  
-+	scoped_guard(mutex, &wq_pool_mutex) {
-+		scoped_guard(mutex, &wq_pool_attach_mutex)
-+			cpumask_clear_cpu(cpu, wq_online_cpumask);
-+	}
-+
- 	unbind_workers(cpu);
+-	/* Signal the modifyer thread to stop and wait until it exits */
++	/* Signal the modifier thread to stop and wait until it exits */
+ 	signal_state(mod_info, TEST_DONE);
+ }
  
- 	/* update pod affinity of unbound workqueues */
- 	mutex_lock(&wq_pool_mutex);
+@@ -1033,7 +1033,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_resize)
+ 					"Expand result invalid", self));
+ 		}
+ 		if (self->maps_file == MAPS) {
+-			/* Check if PROCMAP_QUERY ioclt() finds the right VMA */
++			/* Check if PROCMAP_QUERY ioctl() finds the right VMA */
+ 			ASSERT_TRUE(query_addr_at(self->maps_fd, mod_info->addr,
+ 						  &vma_start, &vma_end));
+ 			/*
+@@ -1054,7 +1054,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_resize)
+ 	} while (end_ts.tv_sec - start_ts.tv_sec < self->duration_sec);
+ 	end_test_loop(self->verbose);
  
--	cpumask_clear_cpu(cpu, wq_online_cpumask);
--
- 	list_for_each_entry(wq, &workqueues, list) {
- 		struct workqueue_attrs *attrs = wq->attrs;
+-	/* Signal the modifyer thread to stop and wait until it exits */
++	/* Signal the modifier thread to stop and wait until it exits */
+ 	signal_state(mod_info, TEST_DONE);
+ }
  
+@@ -1122,7 +1122,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_remap)
+ 					"Remap restore result invalid", self));
+ 		}
+ 		if (self->maps_file == MAPS) {
+-			/* Check if PROCMAP_QUERY ioclt() finds the right VMA */
++			/* Check if PROCMAP_QUERY ioctl() finds the right VMA */
+ 			ASSERT_TRUE(query_addr_at(self->maps_fd, mod_info->addr + self->page_size,
+ 						  &vma_start, &vma_end));
+ 			/*
+@@ -1145,7 +1145,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_remap)
+ 	} while (end_ts.tv_sec - start_ts.tv_sec < self->duration_sec);
+ 	end_test_loop(self->verbose);
+ 
+-	/* Signal the modifyer thread to stop and wait until it exits */
++	/* Signal the modifier thread to stop and wait until it exits */
+ 	signal_state(mod_info, TEST_DONE);
+ }
+ 
+diff --git a/tools/testing/selftests/proc/setns-dcache.c b/tools/testing/selftests/proc/setns-dcache.c
+index 60ab197a7..70389832d 100644
+--- a/tools/testing/selftests/proc/setns-dcache.c
++++ b/tools/testing/selftests/proc/setns-dcache.c
+@@ -50,7 +50,7 @@ int main(void)
+ 
+ 	atexit(f);
+ 
+-	/* Check for priviledges and syscall availability straight away. */
++	/* Check for privileges and syscall availability straight away. */
+ 	if (unshare(CLONE_NEWNET) == -1) {
+ 		if (errno == ENOSYS || errno == EPERM) {
+ 			return 4;
+diff --git a/tools/testing/selftests/proc/setns-sysvipc.c b/tools/testing/selftests/proc/setns-sysvipc.c
+index 903890c5e..d03aa4838 100644
+--- a/tools/testing/selftests/proc/setns-sysvipc.c
++++ b/tools/testing/selftests/proc/setns-sysvipc.c
+@@ -49,7 +49,7 @@ int main(void)
+ 
+ 	atexit(f);
+ 
+-	/* Check for priviledges and syscall availability straight away. */
++	/* Check for privileges and syscall availability straight away. */
+ 	if (unshare(CLONE_NEWIPC) == -1) {
+ 		if (errno == ENOSYS || errno == EPERM) {
+ 			return 4;
 -- 
-2.34.1
+2.53.0
 
