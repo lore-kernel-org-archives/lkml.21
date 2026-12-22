@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797901584;
-	b=FpMPjK0uWrB8Pzlc4rUcv707qlwL5dfJVnwAZJ2VXrovwhspxNsTp77Fm7AkmSj5gAeo
-	 a1VE7k0xp4puuKHoQxDQ7wedItdj9O3NMLOjSXOWlCiYq0gIYiDYzoOkH7E6Rlk1q29M+
-	 Va/KsPccAjnHc4fbDXLCrGkDneJ4iTbnoj0TWoTClfrCUwj8hHPQaOLe5CnAAOEEa5y8x
-	 RdKvUGIUhX8QBdkjoOXirfbaiozGx9IXzutrH7uDOC1iOtEPqQ7MkXP46L16nxPnipKnW
-	 gSPQgR8bH4C2Sjn4ZPC/keOUue1QTSmOMLSaark6V5KQ2p0adyct25aKILJBjdz6jUg==
+	t=1797901723;
+	b=vYS7AGxenmHNcQJl4Ymzw3Bp33blsHBEkVdF9MP+Mah2BeNgFmdQ/J7ljLybHsAvwwjd
+	 IRWGhBsi7xyZDPqs3UlGJR4BPoDErm44j7dN2mxsPbHoxhroRjLFNX54kfFSmVBQGFC8A
+	 z1g3whTVuSXaPqg4OcY74MPliZSXJF15tJwylcR1vmt55f5GF2hTnIiMzCHEtWXErFJ0d
+	 db0/Z2n8+VDIi1f/C8gmk//KMhIZeM57waQL8r7ZrREJjBHPVI/bHnalnfCdU3N06gMwV
+	 RTBvF2FUjV/PtH2jZzo1LxTolm4csYQdYHj/jB0EG6EQ73funpLwwr2dPYmINKJ2q9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797901584;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=e+CMt4oUGd+InbAKkHwkOdAtABSDxJCs6c9bgW4TMr8=;
-	b=g7zI8LKXr+fMeOq7phQLdCwoCzlTPXmIxvOrCggZ2NLfGsbybVJlXJd11rs50pDZ9D2n
-	 UMFgMSH+4SFWvJ5H0EGfttlDBeWiZbjQ5BHTP+ie07XgJNsqMCGrsM8pl4NgVd9q7BiQ6
-	 5JWUoqzQuULcbmdEG2wCkoEHjENY6z/woyPyLbmrLc0+Gw3MgnnmYofGpD+nYAZ3xdEtV
-	 t1j+rWr/oN0MNjiPLTav7YsuUjC5uHnhyYP3RQDLjJCpB4uO9iCFhoaOZk4r11Cml8Htu
-	 DJNTOiitsaui2S+JJQa/8bxNUR88CSrJh2L9d5goFarHAe/JwsEGYqa4znp0cNyhY8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797901723;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=cLBpGBPF/ofMKxLBbRwsGYHbnnutvCfQX1PjX+aiwdo=;
+	b=JGMvBly/9jmZjXkXFt9Mf2G+XOe68a3n/id06H4O8F6kSsBlffF8L38g+wsBZJ+nUdV3
+	 CsWhUohT/oCRBWhVX3ssahOWQDZIUfbIVhivTm24+WOAuhlMxM6FT7RISuGlJrMCgrDmX
+	 Zy4hRc7e4wSlIzA/6B2ZheBrQwBejNx2Dj1w0GF9g9PbMxhcgOnbQ5xBzmXrG9qD68bZ1
+	 V5HLPQwSt3ekCyz+Da/z+vo8+372dJz+wOCoDe6CuDW0ZwUu5RVxfx+wJGfL65E27XV8Z
+	 usZaFdH8eDmm+rOy5WwpZrRhLbwwsI+Cr4IP+JWYokhst/qWAdOSULVgp1lnrRfJXHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=JCLgCJVt;
-	arc=none smtp.remote-ip=113.46.200.227
-Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 678DA606A31A;
-	Tue, 22 Dec 2026 01:06:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 678DA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WTodXwDs;
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0E0F7606A31A;
+	Tue, 22 Dec 2026 01:08:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E0F7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=JCLgCJVt
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=e+CMt4oUGd+InbAKkHwkOdAtABSDxJCs6c9bgW4TMr8=;
-	b=JCLgCJVtr1d6qrVqlQjSwoy+b+le7kwh4JRGWq1h5zNWt8254JtC37X+mi5GzMx58Hf0irJjm
-	MZnT5nW03VqzRiJZDgx1nFgp2qzbPKHM+B8XpRt6rCqZ1kwPW5HnK1I5kl2HCcLgDf+9SVYivaQ
-	pIhEGuDxpvrCPfhaAFld1FE=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
-	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jtcNT6nJ2znTY3;
-	Tue, 22 Dec 2026 09:04:41 +0800 (CST)
-Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
-	by mail.maildlp.com (Postfix) with ESMTPS id 6AC9440590;
-	Tue, 22 Dec 2026 09:06:18 +0800 (CST)
-Received: from [10.174.185.4] (10.174.185.4) by kwepemo200009.china.huawei.com
- (7.202.195.26) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 22 Dec
- 2026 09:06:17 +0800
-Message-ID: <8d432e38-794f-41a9-92a1-b1342bab50fc@huawei.com>
-Date: Tue, 22 Dec 2026 09:06:16 +0800
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WTodXwDs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=cLBpGBPF/ofMKxLBbRwsGYHbnnutvCfQX1PjX+aiwdo=;
+	b=WTodXwDskQxODt7LzJC1RiSI3Tolcc7KIcxN7seZRm3KfzMVNpSOC/E4dibWwT
+	pmA0iNkH2qS83wF001GMK1LUAd8J2CSdqN/EVW58jAdy5S1zpr7a/bfY2XrQiB2v
+	Ja/8x3FfEAo6quc7SEhAS9O5n+V3zTv5ydi0VsjpCoRHY=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgDXzBeUzSlr8gGMAA--.30565S2;
+	Tue, 22 Dec 2026 09:08:36 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+	by mtasvr (Coremail) with SMTP id _____wCHQt2RzSlrPtkcAQ--.52718S2;
+	Tue, 22 Dec 2026 09:08:34 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Rain River <rain.1986.08.12@gmail.com>, Zhu Yanjun <zyjzyj2000@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] forcedeth: call nv_disable_irq() outside np->lock in
+ nv_set_loopback()
+Date: Tue, 22 Dec 2026 09:08:33 +0800
+Message-ID: <179790171360.243262.2506138150114285040@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,79 +64,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] mm/memfd: reject seal additions while the mapping
- is frozen
-To: Pasha Tatashin <tatashin@kernel.org>
-CC: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>, Baolin Wang
-	<baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>, <linux-mm@kvack.org>,
-	<kexec@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <hewenliang4@huawei.com>
-References: <20261219104039.40070-1-longwei27@huawei.com>
- <20261219104039.40070-2-longwei27@huawei.com>
- <179788987842.2593083.361421434837052867.b4-review@b4>
-From: Long Wei <longwei27@huawei.com>
-In-Reply-To: <179788987842.2593083.361421434837052867.b4-review@b4>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- kwepemo200009.china.huawei.com (7.202.195.26)
+X-CM-TRANSID:Bw4BCgDXzBeUzSlr8gGMAA--.30565S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxur1UKw17uF4rKF48JFyUAwb_yoW5Ar4UpF
+	48Ja4Fka48Xr95W3Z7Jw4vvFs8Aws2gry8Cr1Y9a4fZ345J34rJFyFyFWYvF4UtFWxXrnx
+	tr4YyFySyF4kC3DanT9S1TB71UUUUj7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBSb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	126r1DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
+	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
+	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
+	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0x
+	vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
+	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8Jr0_Cr1UMIIF0xvEx4A2js
+	IEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUf0edUUUUU
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgYJCGspRzULVAAEsu
 
-Thanks for the review. I'll use the shortened commit message as suggested=
+nv_set_loopback() acquires np->lock with spin_lock_irqsave() and then
+calls nv_disable_irq(), which calls disable_irq() -> synchronize_irq()
+in atomic context with np->lock held. Meanwhile, the device interrupt
+handlers (such as nv_nic_irq_rx()) acquire np->lock, causing a deadlock
+if an interrupt is running concurrently on another CPU (as well as
+sleeping in atomic context).
 
-and add your Reviewed-by tag in v5.
+Move nv_disable_irq() before spin_lock_irqsave(&np->lock, flags) and
+move nv_enable_irq() outside np->lock (including on the early-return
+paths when loopback is already in the requested state), matching the
+other configuration paths in this driver.
 
-Thanks,
-Long Wei
+Fixes: e19df76a1113 ("net-forcedeth: Add internal loopback support for forcedeth NICs.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
 
-=E5=9C=A8 2026/12/22 5:51, Pasha Tatashin =E5=86=99=E9=81=93:
->> A seal added to a memfd after the memfd was preserved with a
->> liveupdate session is accepted without any error, but the seal is
->> silently gone once the kexec handover is over: the retrieved memfd
->> no longer has it.
->>
->> memfd_luo_preserve() snapshots the file seals into the serialized
->> state, but userspace may keep operating on the memfd until the
->> handover, so the preserve-time snapshot can diverge from the file:
->> seals can be added at any point in the window between preserve()
->> and kexec.  Operations that SHMEM_F_MAPPING_FROZEN already rejects
->> (ftruncate, fallocate, writes past the end of the file) cannot
->> diverge from the snapshot in the first place; the seal set is the
->> one preserved property with a change path still open.
->>
->> Reject the change at the source instead of resampling the seals at
->> freeze time: memfd_add_seals() now fails with -EBUSY whenever the
->> shmem mapping is frozen, i.e. from preserve() until unpreserve(),
->> and after retrieve() until finish().  -EBUSY rather than -EPERM,
->> because the condition is temporary: it goes away once the live
->> update is cancelled or completes, or the session is finished.  The
->> permanent F_SEAL_SEAL rejection comes first, so adding seals to a
->> memfd that already has F_SEAL_SEAL keeps failing with -EPERM while
->> it is preserved.  Seals that are already present stay addable as a
->> no-op: the call only fails when it would add new seal bits,
->> consistent with memfd_add_seals()'s existing idempotency and with
->> shmem_setattr(), which also allows the same-size no-op truncate
->> while the mapping is frozen.
->>
->> In-range content writes are unaffected: the folios are preserved
->> in place, so writes to them still carry over naturally.
->=20
-> The commit message is too verbose, I would reduce it down to:
->=20
-> memfd_luo_preserve() snapshots file seals at preserve time, so a seal=20
-> added afterward is silently lost across kexec. Unlike ftruncate(),=20
-> fallocate(), and writes past EOF (already blocked by=20
-> SHMEM_F_MAPPING_FROZEN), adding seals is not yet rejected.
->=20
-> Add shmem_is_mapping_frozen() and return -EBUSY from memfd_add_seals() =
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
 
-> when adding new seal bits to a frozen shmem mapping (between preserve=20
-> and unpreserve, and between retrieve and finish).
->=20
-> otherwise:
-> Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
->=20
+Thank you very much for your time and review.
+
+Best regards,
+Keqin Zhang
+
+ drivers/net/ethernet/nvidia/forcedeth.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/nvidia/forcedeth.c b/drivers/net/ethernet/nvidia/forcedeth.c
+index f0218a0eab5c..e8e2aa34ddc4 100644
+--- a/drivers/net/ethernet/nvidia/forcedeth.c
++++ b/drivers/net/ethernet/nvidia/forcedeth.c
+@@ -4864,15 +4864,16 @@ static int nv_set_loopback(struct net_device *dev, netdev_features_t features)
+ 	u32 miicontrol;
+ 	int err, retval = 0;
+ 
++	nv_disable_irq(dev);
+ 	spin_lock_irqsave(&np->lock, flags);
+ 	miicontrol = mii_rw(dev, np->phyaddr, MII_BMCR, MII_READ);
+ 	if (features & NETIF_F_LOOPBACK) {
+ 		if (miicontrol & BMCR_LOOPBACK) {
+ 			spin_unlock_irqrestore(&np->lock, flags);
++			nv_enable_irq(dev);
+ 			netdev_info(dev, "Loopback already enabled\n");
+ 			return 0;
+ 		}
+-		nv_disable_irq(dev);
+ 		/* Turn on loopback mode */
+ 		miicontrol |= BMCR_LOOPBACK | BMCR_FULLDPLX | BMCR_SPEED1000;
+ 		err = mii_rw(dev, np->phyaddr, MII_BMCR, miicontrol);
+@@ -4895,19 +4896,17 @@ static int nv_set_loopback(struct net_device *dev, netdev_features_t features)
+ 	} else {
+ 		if (!(miicontrol & BMCR_LOOPBACK)) {
+ 			spin_unlock_irqrestore(&np->lock, flags);
++			nv_enable_irq(dev);
+ 			netdev_info(dev, "Loopback already disabled\n");
+ 			return 0;
+ 		}
+-		nv_disable_irq(dev);
+ 		/* Turn off loopback */
+ 		spin_unlock_irqrestore(&np->lock, flags);
+ 		netdev_info(dev, "Internal PHY loopback mode disabled.\n");
+ 		phy_init(dev);
+ 	}
+ 	msleep(500);
+-	spin_lock_irqsave(&np->lock, flags);
+ 	nv_enable_irq(dev);
+-	spin_unlock_irqrestore(&np->lock, flags);
+ 
+ 	return retval;
+ }
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
 
