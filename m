@@ -1,52 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797936486;
-	b=OjjFV0ujeu5jdymG6VhVU6q5k8uE19bo/NYLiiJYe0I+9HABjZsDTaA9qLj/BuIRCw13
-	 /6DDbTT6VcT/jaRNbFgUaWaXquV0eHU6/PtWJ601lFJjL7wNV4oA+k0VgHxi08roBspP2
-	 pRepbvnIRf/uhC8MHoR3zMpqtfKI8YKrY4s3Y970DQVeHZXJY2MG50z/YNiEcT3lI/0LE
-	 H0CFymINqXMN7/ksgRUgVZ0Z9wPjjxVZz3adrqwUNGWv4bzj/cgNOnr24J23/d2PSipbo
-	 7VD8+hcUQF6DI4SukjTOMT/ppX9UDELthbG9+UAwrqI/sGkP9izbCCH8IUs5DDt2LUw==
+	t=1797936531;
+	b=rrDa88/Thm92mUrsFyRWFHwFJNSqXudrL7Kwm+jtmiqbSyhY+PZWLaiHRz6SBTNaWcEa
+	 Ev5dbqWt3hzf/rCfWsCRKu2qOu6GTYer7isTvACnVnd2MqxyYidaC7W/jYJ7rsF3pE4NW
+	 2L1TFf53aWHN2g+yOdYe/orlxjEZHISddhtPP3FK+ekj0TzOBeCUus7jGWytBrGQQ+sem
+	 SMpAV7FtSy1/BPRZ7wjS2N5TPBmjUzo/yn3NYK0D6t+pE6rzCTpAHtr4zoFqfDmFlAUDJ
+	 ZXsACsiDIxSuC6WwpljZ9aeY7uJ3OOvdCT8DAUnhNn8vE9rrC6V8eg+odfYfbZ9H7hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797936486;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=OVPco3aYQcvQD3b47h/1jJO61Wg23eCQAtmiVnqzbT0=;
-	b=py8WWPSLOfx49gY/6qd6pZZHl+Aoo1c+bKbVwIhmWkeD9I3taJ1UCu+VdMqiJhJMWRo+
-	 UZfNEGjkt+z3rBTlRnPidWTBak0SXhTC6elIWmPsi7E+cwKUE0crcOb+YwGE7ejFIbigl
-	 sx+32v5f8uDv06K3WOyTv2g1hcbc9wnUdZXv2yPg05uwqCy9DauXvqkN+GnDAJFyMgYBE
-	 er7IV46IerWEpRM9pk4eX5qtmW5C6cElbiO4Md5UE8AI+zpHoCJM3ftDs7fmuuSkYnX+/
-	 chNk7xH5B/uqatpKddbtqsUZfVruvNvXX0xhJ27Udl6sC3+8F2VdHtvj8vjFO60rV3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797936531;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=wlIqT9l9pQG9nuFQXvNlxaD9Bgri/N+Od2e5UBz4/fY=;
+	b=pFhXYD3lx2yRuOP9vNfUQQ977IVB833ccrgS810LwktZ2z0//MXHMhXD/Z3X9We/9ayf
+	 9SO4um6EVOnQA/o/R053qB8ISMQasUrZVxVN1FTTPiJTZ62aYxAQyHE1AoCLwIQEx0k98
+	 cULFXfzKw3O/FIs4GzJd42n+zDK0yMM2L4Wwm0a4evLO510NP5PegKM+8gnBr2EDv6lxe
+	 1/csf2CbFueynyc0J9rABCEEoxvwnUJhXOCdAL0s1bNXSeRemAsTpoVkOUfhmfQyCUsqo
+	 PnNKJUBfZBgC9EyRfDdW29O5Izq7ZK6b2IRBHmqPfPiGnzjY2Es4piZQOb81Xtyf4aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtlMhSBj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.200
+Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE0E606A31A;
-	Tue, 22 Dec 2026 10:48:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtlMhSBj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDF081F000D9;
-	Tue, 22 Dec 2026 10:48:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797936485;
-	bh=OVPco3aYQcvQD3b47h/1jJO61Wg23eCQAtmiVnqzbT0=;
-	h=Date:From:To:Cc:Subject;
-	b=OtlMhSBjxmaruR2d5NNEpKq/nyg9DlvaT47l9+uAxwZtrYwDMbfGvL1aNHqQev86r
-	 ZIsq+P3g5FLVOVBU9abKVKhor6fHt9TJXsWi4+fGOtEHi3ylLOwdijJ8k/++ulCMZw
-	 J+rKEzOjzdHExuNjzzUwCZT6gbR/Rbua8o37M4KK/8nJJF0QnpiNttfkeAfdhsjWtn
-	 tRfWrGiJx5kzhJutDOqOaPpqxwAILLzKXtOWlbq/hSIrjDDxaqrItEGHgqyhAJMyGE
-	 0vzuQYBgjf4PR8ArLPqYt0clj5/qbXL5aaqLKlmoE0BG9RATSP/zAOW05YA/T3zzJ3
-	 Mla0Kf5rfOLUw==
-Date: Tue, 22 Dec 2026 11:48:01 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: lkml <linux-kernel@vger.kernel.org>, 
-	linux-i2c <linux-i2c@vger.kernel.org>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Andi Shyti <andi.shyti@kernel.org>
-Subject: [GIT PULL] i2c for v7.5, part 1
-Message-ID: <aypT13gs1_xrGG-s@zenone.zhora.eu>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E27B606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:48:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E27B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-5866c498471so48923b6e.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:48:50 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797936530; x=1798541330;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wlIqT9l9pQG9nuFQXvNlxaD9Bgri/N+Od2e5UBz4/fY=;
+        b=G1Rk7NxhbiQxCkFvyxH/OeG+Si8v3KcFoz7AcusZrl2Bjn8NdD53lO7HDuEbfeq8Co
+         s+KtJ+a0Vp0a1K6+rB2EhBifuqSuQrLSzIGkY3/XF+0OdTFyztvwPS00IOAjncdvcsjS
+         Z+QMrhtxsnYJb1uMe/R2P98O/aFVQxk8C2uO3thkt0kR+R0vo4nJmWXwmJ9kHmMw92m8
+         qyMqsb0T3oqHLUWRWmasdTyvocKW4d/cPOeNcpkH07Jx1c9Nk3AtA/6YfOWZ01cKU34Z
+         Du1GG/V9VHlCfK5O+VWCVR83jUZWgoU0f6tUnnRrB8v8FouS4yj1vOUpvdod5+E68/+8
+         YhBw==
+X-Forwarded-Encrypted: i=1; AL+hErHfiG+fOdyMo+fD3I8CxgLXw/PeA9y/JT7zcWqgJTk9z0hNR43aBC2OTrAF/FjestbWv1HjqtHjtwZoHvg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHor2P6jkbtakJ4NCBGaOs3i/V0fgFcveZ8sGBS3hwuMkIXaRp1
+	k3LPjg4LONzYs57ExD6eVzNvkr8Yop/PDo+XKx9qohCwfamh4Shl/D1tiwL4qh6BHfkM406UzAH
+	Fl7M9DZ9F3C5oBEwikeTdH7dcfCyge1fC9W0scqes6k57IMdKzQ8vQ/zBUG8=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,252 +58,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+X-Received: by 2002:a05:6808:178f:b0:580:36ec:ef68 with SMTP id
+ 5614622812f47-5899d9c154emr1201665b6e.24.1797936530265; Tue, 22 Dec 2026
+ 02:48:50 -0800 (PST)
+Date: Tue, 22 Dec 2026 02:48:50 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2a5592.2b5b5d80.356c7.0a15.GAE@google.com>
+Subject: [syzbot] [nilfs?] WARNING in nilfs_rename (3)
+From: syzbot <syzbot+dab3cb93879bd14d4b65@syzkaller.appspotmail.com>
+To: akpm@linux-foundation.org, konishi.ryusuke@gmail.com, 
+	konishi.ryusuke@lab.ntt.co.jp, linux-kernel@vger.kernel.org, 
+	linux-nilfs@vger.kernel.org, slava@dubeyko.com, 
+	syzkaller-bugs@googlegroups.com, torvalds@linux-foundation.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Linus,
+Hello,
 
-here's the first part of the I2C pull request for v7.5.
+syzbot found the following issue on:
 
-We have a new Cortina Systems driver, support for two Airoha
-SoCs and a few new DT compatibles. Most of the work went into
-Nomadik, Designware and i2c-dev, with smaller changes scattered
-across several other drivers.
+HEAD commit:    f0457033b41d Merge tag 'wq-for-7.5' of git://git.kernel.or..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=117227b5580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=2d601ddc426e88da
+dashboard link: https://syzkaller.appspot.com/bug?extid=dab3cb93879bd14d4b65
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=107a5a87580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=147a5a87580000
 
-Wolfram has been helping me out this cycle and collected a good
-half of the patches in this pull request.
+Downloadable assets:
+disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-f0457033.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/6b13c115c068/vmlinux-f0457033.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/29ba5c3deb6b/bzImage-f0457033.xz
+mounted in repro: https://storage.googleapis.com/syzbot-assets/29573cbeb998/mount_0.gz
 
-A second part will follow around the middle of the merge window.
-It has been sitting in my tree for several weeks, waiting for
-dependencies and further testing.
+The issue was bisected by AI to:
 
-Thanks and happy holidays!
-Andi
+commit d25006523d0b9e49fd097b2e974e7c8c05bd7f54
+Author: Ryusuke Konishi <konishi.ryusuke@lab.ntt.co.jp>
+Date:   Tue Apr 7 02:01:34 2009 +0000
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+    nilfs2: pathname operations
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+reasoning:      https://syzkaller.appspot.com/ai_job?id=0b5b95c1-9084-4af8-b6ae-b3c6d11a11b6
 
-are available in the Git repository at:
+AI-generated root cause summary:
+In NILFS2, nilfs_read_inode_common() only rejects on-disk inodes with
+i_links_count == 0 and fails to validate that directory inodes have i_nlink >=
+2. When nilfs_rename() replaces an existing directory entry (new_inode), it
+checks nilfs_empty_dir(new_inode) but does not validate new_inode->i_nlink
+before calling drop_nlink(new_inode) twice when old_is_dir is true (lines
+422-424). On a corrupted NILFS2 image containing an empty directory with i_nlink
+== 1, the first drop_nlink() drops i_nlink to 0 (and increments
+sb->s_remove_count), and the second drop_nlink() triggers WARN_ON(inode->i_nlink
+== 0) at fs/inode.c:408 and underflows i_nlink to UINT_MAX.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/andi.shyti/linux.git tags/i2c-7.5-part1
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=dab3cb93879bd14d4b65
 
-for you to fetch changes up to 95793dd6f77dffe55ebc81c06df5880a5af88126:
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+dab3cb93879bd14d4b65@syzkaller.appspotmail.com
 
-  dt-bindings: i2c: mv64xxx: add Allwinner B288 (2026-12-12 01:08:24 +0100)
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: d25006523d0b ("nilfs2: pathname operations")
 
-----------------------------------------------------------------
-i2c for v7.5, part 1
+------------[ cut here ]------------
+inode->i_nlink == 0
+WARNING: fs/inode.c:408 at drop_nlink+0xc5/0x110 fs/inode.c:408, CPU#0: syz.0.18/5814
+Modules linked in:
+CPU: 0 UID: 0 PID: 5814 Comm: syz.0.18 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:drop_nlink+0xc5/0x110 fs/inode.c:408
+Code: c0 07 00 00 be 08 00 00 00 e8 87 a5 e3 ff f0 48 ff 83 c0 07 00 00 5b 41 5c 41 5e 41 5f 5d c3 cc cc cc cc cc e8 3c e8 68 ff 90 <0f> 0b 90 eb 81 44 89 f1 80 e1 07 80 c1 03 38 c1 0f 8c 5b ff ff ff
+RSP: 0018:ffffc9000650f9f0 EFLAGS: 00010293
+RAX: ffffffff82617104 RBX: ffff888044d9cd70 RCX: ffff888034c7a580
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+RBP: 0000000000000000 R08: ffffffff91bec57f R09: 1ffffffff237d8af
+R10: dffffc0000000000 R11: fffffbfff237d8b0 R12: 1ffff110089b39b7
+R13: ffff888044d9d990 R14: ffff888044d9cdb8 R15: dffffc0000000000
+FS:  00007fc400bda6c0(0000) GS:ffff88808a9bf000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fe38eb40286 CR3: 000000005718b000 CR4: 0000000000352ef0
+Call Trace:
+ <TASK>
+ nilfs_rename+0x4b0/0x8a0 fs/nilfs2/namei.c:424
+ vfs_rename+0xdcd/0x1130 fs/namei.c:6333
+ filename_renameat2+0x54e/0x9f0 fs/namei.c:6451
+ __do_sys_renameat2 fs/namei.c:6480 [inline]
+ __se_sys_renameat2+0x5a/0x2c0 fs/namei.c:6475
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fc3ffda9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007fc400bda028 EFLAGS: 00000246 ORIG_RAX: 000000000000013c
+RAX: ffffffffffffffda RBX: 00007fc400036190 RCX: 00007fc3ffda9c99
+RDX: 0000000000000004 RSI: 00002000000000c0 RDI: 0000000000000005
+RBP: 00007fc3ffe3d203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000200000000100 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fc400036228 R14: 00007fc400036190 R15: 00007fff4f162a38
+ </TASK>
 
-We have a new Cortina Systems driver, support for two Airoha
-SoCs and a few new DT compatibles. Most of the work went into
-Nomadik, DesignWare and i2c-dev, with smaller changes scattered
-across several other drivers.
 
-Core and helpers:
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-- dev: allow adapter removal while userspace holds a device open
-- dev: simplify device registration and sysfs handling
-- acpi: run Dell touchpads and ELAN2514 touchscreens at 100 kHz
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
-Drivers:
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-- riic: make clock-frequency optional in DTS
-- qcom-geni: avoid reusing stale TX/RX pointers in GPI mode
-- ls2x: set bus speed using clock data from DT or ACPI
-- omap: fix hardware version parsing
-- hix5hd2, mv64xxx: handle clock enable errors on runtime resume
-- mt7621: rework controller reset handling
-- nvidia-gpu: reduce log noise
-- qcom-geni: prefer asynchronous probing
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
-nomadik:
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
 
-- clean up logging and data structures
-- avoid redundant retries on transfer errors
-- align transfer error codes with the I2C documentation
-- enforce maximum message length and reject zero-length reads
-- add message length constraints
-- handle runtime PM failures before accessing the controller
-- fix IRQ race on transfer timeout
-- reduce FIFO flush timeout to minimise IRQ latency
-
-designware:
-
-- enable target mode on controllers with multiple addresses
-- simplify target address selection and model identification
-- fix power domain cleanup on AMD ISP probe failure
-- align transfer error codes with the I2C documentation
-
-Generic cleanups:
-
-- use DMA engine helper to initialise transfer callbacks
-- diolan-u2c: fix sparse warning
-- use HZ_PER_MHZ and KHZ_PER_MHZ across drivers
-
-New support:
-
-- mt7621: add AN7581/AN7589 and limit SCL stretching to MediaTek
-- cs7542: Cortina Systems CS75xx (new driver)
-- rk3x: Rockchip RK3572
-- qcom-cci: Qualcomm SC8180X CCI
-- sa8255p-geni: Qualcomm Seca SA8787P
-- mv64xxx: Allwinner B288
-
-----------------------------------------------------------------
-Andi Shyti (1):
-      Merge tag 'i2c-andi-for-7.5-part1' into i2c/i2c
-
-Andreas Kemnade (1):
-      i2c: omap: fix hw version parsing
-
-Andy Shevchenko (1):
-      i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in the drivers
-
-Aniket Randive (1):
-      i2c: qcom-geni: Clear stale TX/RX buffer pointers after GPI cleanup
-
-Christian Marangi (2):
-      dt-bindings: i2c: mt7621: Document an7581 compatible
-      i2c: mt7621: limit SCL_STRETCH only to Mediatek SoC
-
-Cunhao Lu (1):
-      dt-bindings: i2c: rk3x: Add RK3572
-
-Dmitry Guzman (9):
-      i2c: nomadik: optimize struct layout, change unsigned char into u8
-      i2c: nomadik: do not try to retransmit I2C message series on errors
-      i2c: nomadik: return proper fault codes
-      i2c: nomadik: change print level for fault messages to debug
-      i2c: nomadik: add quirks max_len=2047 and no_zero_len_read
-      i2c: nomadik: handle pm_runtime errors
-      i2c: nomadik: fix race condition with interrupt handler
-      i2c: nomadik: reduce FIFO flush timeout to avoid long interrupt handling
-      i2c: designware: return proper fault codes
-
-Felix Huang (1):
-      i2c: diolan-u2c: Use __le32 when reading serial number
-
-Fil Dunsky (3):
-      dt-bindings: i2c: Add Cortina Systems CS7542 I2C controller
-      i2c: Add Cortina Systems CS75xx I2C controller driver
-      i2c: cs75xx: reject unsupported transfer flags before starting
-
-Frank Li (1):
-      i2c: use dmaengine_desc_set_callback()
-
-Guangshuo Li (1):
-      i2c: designware: amdisp: balance genpd on probe failure
-
-Hex Lindqvist (1):
-      i2c: nvidia-gpu: Log transfer timeouts at debug level
-
-Hongliang Wang (2):
-      dt-bindings: i2c: ls2x-i2c: Add clocks and clock-frequency properties
-      i2c: ls2x: Add clocks property parsing and adjust bus speed
-
-Jean Delvare (2):
-      i2c: designware: Use msgs[0] to validate the slave address
-      i2c: designware: Turn models back to enumerated values
-
-Johan Hovold (3):
-      i2c: dev: fix blocked adapter deregistration
-      i2c: dev: drop unnecessary sysfs device lookup
-      i2c: dev: clean up registration
-
-John Crispin (3):
-      i2c: mt7621: assert and deassert the reset line
-      dt-bindings: i2c: mt7621: add Airoha AN7589
-      i2c: mt7621: add support for Airoha AN7589
-
-Logan Larsen (1):
-      i2c: acpi: Force ELAN2514 touchscreens to 100 kHz
-
-Mika Westerberg (1):
-      i2c: acpi: Force Dell XPS 17 9720 touchpad to 100 kHz
-
-Pablo Mazzini (1):
-      dt-bindings: i2c: mv64xxx: add Allwinner B288
-
-Robert Ijtsma (2):
-      dt-bindings: i2c: qcom-cci: document qcom,sc8180x-cci
-      arm64: dts: qcom: sc8180x: add CCI nodes
-
-Tang Bin (2):
-      i2c: hix5hd2: check clk_prepare_enable in runtime resume
-      i2c: mv64xxx: Check clk_prepare_enable() return value in runtime resume
-
-Tommaso Merciai (1):
-      dt-bindings: i2c: renesas,riic: Drop clock-frequency from required
-
-Umesh Kumar (1):
-      i2c: designware: Enable SAR in slave mode for Multiple SAR controllers
-
-Wenwen Fu (1):
-      i2c: qcom-geni: Prefer asynchronous probing
-
-Wolfram Sang (1):
-      MAINTAINERS: add i2c-algo-bit to i2c-gpio driver
-
-Yadu M G (1):
-      dt-bindings: i2c: qcom,sa8255p-geni-i2c: Add compatible for Seca SA8787P
-
- Documentation/devicetree/bindings/i2c/cortina,cs7542-i2c.yaml    |  56 ++++++++++
- Documentation/devicetree/bindings/i2c/i2c-rk3x.yaml              |   1 +
- Documentation/devicetree/bindings/i2c/loongson,ls2x-i2c.yaml     |   3 +
- Documentation/devicetree/bindings/i2c/marvell,mv64xxx-i2c.yaml   |   1 +
- Documentation/devicetree/bindings/i2c/mediatek,mt7621-i2c.yaml   |  12 +-
- Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml          |   2 +
- Documentation/devicetree/bindings/i2c/qcom,sa8255p-geni-i2c.yaml |   4 +-
- Documentation/devicetree/bindings/i2c/renesas,riic.yaml          |   1 -
- MAINTAINERS                                                      |   2 +
- arch/arm64/boot/dts/qcom/sc8180x.dtsi                            | 140 ++++++++++++++++++++++++
- drivers/i2c/busses/Kconfig                                       |  11 ++
- drivers/i2c/busses/Makefile                                      |   1 +
- drivers/i2c/busses/i2c-altera.c                                  |   4 +-
- drivers/i2c/busses/i2c-at91-master.c                             |  11 +-
- drivers/i2c/busses/i2c-axxia.c                                   |   4 +-
- drivers/i2c/busses/i2c-cadence.c                                 |   5 +-
- drivers/i2c/busses/i2c-cgbc.c                                    |  21 ++--
- drivers/i2c/busses/i2c-cpm.c                                     |   4 +-
- drivers/i2c/busses/i2c-cs75xx.c                                  | 401 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- drivers/i2c/busses/i2c-davinci.c                                 |  12 +-
- drivers/i2c/busses/i2c-designware-amdisp.c                       |  11 +-
- drivers/i2c/busses/i2c-designware-common.c                       |  18 ++-
- drivers/i2c/busses/i2c-designware-core.h                         |   7 +-
- drivers/i2c/busses/i2c-designware-master.c                       |   8 +-
- drivers/i2c/busses/i2c-designware-pcidrv.c                       |   8 +-
- drivers/i2c/busses/i2c-diolan-u2c.c                              |   2 +-
- drivers/i2c/busses/i2c-eg20t.c                                   |   6 +-
- drivers/i2c/busses/i2c-hix5hd2.c                                 |   6 +-
- drivers/i2c/busses/i2c-img-scb.c                                 |  14 +--
- drivers/i2c/busses/i2c-imx-lpi2c.c                               |   3 +-
- drivers/i2c/busses/i2c-imx.c                                     |   3 +-
- drivers/i2c/busses/i2c-jz4780.c                                  |   4 +-
- drivers/i2c/busses/i2c-ls2x.c                                    |  44 +++++++-
- drivers/i2c/busses/i2c-mt7621.c                                  |  88 +++++++++++++--
- drivers/i2c/busses/i2c-mv64xxx.c                                 |  13 ++-
- drivers/i2c/busses/i2c-mxs.c                                     |  26 ++---
- drivers/i2c/busses/i2c-nomadik.c                                 | 108 ++++++++++--------
- drivers/i2c/busses/i2c-npcm7xx.c                                 |   6 +-
- drivers/i2c/busses/i2c-nvidia-gpu.c                              |   2 +-
- drivers/i2c/busses/i2c-ocores.c                                  |  14 +--
- drivers/i2c/busses/i2c-omap.c                                    |   5 +-
- drivers/i2c/busses/i2c-qcom-geni.c                               |  11 +-
- drivers/i2c/busses/i2c-qup.c                                     |   6 +-
- drivers/i2c/busses/i2c-rcar.c                                    |   3 +-
- drivers/i2c/busses/i2c-rk3x.c                                    |  18 ++-
- drivers/i2c/busses/i2c-s3c2410.c                                 |   6 +-
- drivers/i2c/busses/i2c-sh7760.c                                  |   5 +-
- drivers/i2c/busses/i2c-sh_mobile.c                               |   9 +-
- drivers/i2c/busses/i2c-stm32.c                                   |   3 +-
- drivers/i2c/busses/i2c-stm32f4.c                                 |   6 +-
- drivers/i2c/busses/i2c-synquacer.c                               |  13 +--
- drivers/i2c/busses/i2c-tegra.c                                   |   3 +-
- drivers/i2c/busses/i2c-xiic.c                                    |   4 +-
- drivers/i2c/i2c-core-acpi.c                                      |   7 ++
- drivers/i2c/i2c-dev.c                                            | 166 ++++++++++++++++++----------
- include/linux/designware_i2c.h                                   |   1 +
- 56 files changed, 1088 insertions(+), 265 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/i2c/cortina,cs7542-i2c.yaml
- create mode 100644 drivers/i2c/busses/i2c-cs75xx.
+If you want to undo deduplication, reply with:
+#syz undup
