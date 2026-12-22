@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797937000;
-	b=FQsZc2kUeDnpb2ELzIQWVUSKMY/gvcR1XHlcuaiFhraAeZxSeaBm7Z1FwpSpMAxo+Bq1
-	 mLvNiTdPM8dqNiTiElzi/dYgij4iOV492QgDya93avVHjmKnBytvHtS5WFRsoFf/W//NL
-	 9dooeqtfBmatslMh5aNDo9i3YGbtLX1IRauFlJ3lYfAPGm2hhgPI73z5dD67sqoIlP3S0
-	 rZu59ez5Fn7ByQN+gDh8B/6YT3EDsZgfTVoF2MK3qkRWYMLNHqAsOmrDtJnEVTacdgAGQ
-	 qsCiHMmJ7lq+paSTMfTAmtkle+Hn4I99DOWr33Vo5nihANJHcku+BEiY1YISvBVEbmQ==
+	b=Pr7R3geggLkwppRwPeedgwIUFkJ5njl1CrZZr/YumVIZIkheTPLgYk1DTSJVXKJUUEX5
+	 mf6eoO5bR9t9Mcm7gNNz4gndUMuECdU0ok79Xu9oy3N+csSFOSL7FLHJQih6HIkdSGbhl
+	 4vooEFefXjjWhbjXSYhHlLOEkm4NkmQ4jdl+J9le+4ADn6pIDHjQy0GuHllxyzvfQ6e17
+	 Z6XTd+qJWlj1QDS6hUOOb41GUFmGSt0Uzu368FjpLtcB1FeSoloAN7brdpodp0WJujQZU
+	 YZip+unuyFOM0tKZtwtHvMg/Qg9FmJwgHoaY7i/f3l6rMZ7T1iHzLHGHZRF7iH3akSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797937000;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rJZVnOlzg2NQkH7aG7HjOOrQbYPTm1TkEEkTd9pnE3A=;
-	b=0wAH8+gyvTB31q4PNpXzzcD/5FR+RKAtilqNWz3KTqjfj+mE27nQQjyhq1eaY+uVVPOw
-	 1N7K3nsrIXRA+A8l66DzlZ7+iA0SefbecPpkv8GKfAfCCPB04bDM2Ii6PYYwRlp9J9yXp
-	 CRae4CC/a09+S/+YNHkyeXQ5AcewRKJd+jaDqkNORQ7sVeq+sX9fYXazWV6oaxzoFFGDH
-	 c3oXk/I06yR743kocDnPlZzBCY+3yXdpqdc+Xh3gMlHFyxrfh9nHP5OwJQFo10ji3pEhC
-	 X0Fp14ewBSJlUeRMzVYY70V2pK9v1SHofb8K0vttzJwoVPbqFiPuuNZZjJkpjgiAkTQ==
+	bh=ispgZ2hZyJsj994aolE7CpW3nWexXc8mJ9ldLFurxbM=;
+	b=O/ZN6vzi2OBYXuXAFvkqDMARyKI1hR8Lt55bOEYr2xhobWPhZQe3xBObbLzG6Qp767iX
+	 KLQmNLQdowVIWw+pfsH6gqyWRFgHDnfhtMgkoDXXLUIq/VIV05Xqcv83qc0I0haL/7eJ/
+	 7ZUdFVWDMOunIEKbPAtwIcHmtbApEJEUM+dyCOOviNQX3MlCmverOqj3CtUEhog6sATFX
+	 s9l9G0lY9N9rBnjUqQnnC7wYs9cQHBnE96DFLEYwu0Z+AEAFYcdPvgyZBKyrI25t7/+ol
+	 pfD0/dPbegeHt7lEN/bzB/ZW/t6JDv3BtA0/gwnnaCj3wQuw3FLK8gp6HqOYpb0c+5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IS9HnHCr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIa5Mw4w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64160606A337;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F62F606A68D;
 	Tue, 22 Dec 2026 10:56:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IS9HnHCr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FB5E1F000DB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIa5Mw4w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA3EF1F000E7;
 	Tue, 22 Dec 2026 10:56:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797937000;
-	bh=rJZVnOlzg2NQkH7aG7HjOOrQbYPTm1TkEEkTd9pnE3A=;
+	bh=ispgZ2hZyJsj994aolE7CpW3nWexXc8mJ9ldLFurxbM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IS9HnHCrJ5bA+8E5+RBZpDprIW8OJFlSwjzjFAdonSpaJLZiYFKYWs/wIr3xAUBkP
-	 r3Gw5QSw5qcF+1hw7jg2x1qKDsd5TiiLBD+0ej7WC5AtuJ/yTTAhAIHgE4vI6BxuqS
-	 NT8x2T+25kXlMwQ8kiLPNh6s8V+dnWM7xffEF1ZefBHg2/p4szxQ8Ixk+7YFptNspX
-	 m+Gr1JM9w4QDkvwL+nJe/DtfL7HqoVSjyUpUIFXdm+hCZGvLoC7q5iXwQ7qUsgnehI
-	 UacsPSvZ7IseIIC2Injnv2dnMS8GqKDMTZGpEhUxbYdg6U7l3qdAipUSTCrrGrbHDW
-	 JvtLAyj+9Gr3Q==
+	b=BIa5Mw4w5RsW4W2AQWqHKlKEOlF4/YT6zxCGUQFr0gJLK6d2pmfDXBv89kmAeQjRq
+	 O+0+wJb/dYwmj2YH4gb80t5wLTEfcgcGiJ6sPH9E5vV7w1JzE7SeelPMRMGJtPNxci
+	 IeqsdMomn5kTohKUeBO40i6CLv57jOTECENWZ3ggMYtHPVzvNOZRbeuGTqNsdv8e1o
+	 N+W1FmpbLizy6Ov9LbTtZXZJms3vgF9XMim3ozSdE61zs4QUvqYQDuO6CgZdFb0ebV
+	 Q0bhzTcguSHbRY4nbfQ4whik2aDnnqaSoIB4Sim5wg2Nrsr6R2kNjLxVfAObeEjHwo
+	 +o9mqU4RUYTPQ==
 Date: Tue, 22 Dec 2026 11:56:38 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Taniya Das <taniya.das@oss.qualcomm.com>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	Abel Vesa <abelvesa@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Imran Shaik <imran.shaik@oss.qualcomm.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-clk@vger.kernel.org, 
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Rob Herring <robh@kernel.org>, linux-kernel@vger.kernel.org, 
-	Ajit Pandey <ajit.pandey@oss.qualcomm.com>, Jerome Brunet <jbrunet+clk@baylibre.com>
-Subject: Re: [PATCH 05/12] dt-bindings: clock: qcom: Add Seca graphics clock
- controller
-Message-ID: <20261222-snobbish-screeching-chowchow-ff4f32@quoll>
-References: <20261217-seca_clocks-v1-0-9ecfc2684fc9@oss.qualcomm.com>
- <20261217-seca_clocks-v1-5-9ecfc2684fc9@oss.qualcomm.com>
+To: Haipeng Lin <jimmie.lin@gmail.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Sean Wang <sean.wang@mediatek.com>, 
+	Wim Van Sebroeck <wim@linux-watchdog.org>, linux-watchdog@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, devicetree@vger.kernel.org, 
+	Matthias Brugger <matthias.bgg@gmail.com>, Conor Dooley <conor+dt@kernel.org>, 
+	Guenter Roeck <linux@roeck-us.net>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Subject: Re: [PATCH 2/6] dt-bindings: watchdog: mediatek,mtk-wdt: add MT6835
+Message-ID: <20261222-venomous-cordial-starfish-e834bd@quoll>
+References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com>
+ <20261218-b4-mt6835-minimal-v1-2-3020a777e8e6@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,23 +65,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261217-seca_clocks-v1-5-9ecfc2684fc9@oss.qualcomm.com>
+In-Reply-To: <20261218-b4-mt6835-minimal-v1-2-3020a777e8e6@gmail.com>
 
 
-On Thu, 17 Dec 2026 09:26:07 +0530, Taniya Das wrote:
-> Add the compatible for the graphics clock controller found on the
-> Qualcomm Seca SoC. Seca shares the clock topology of the Glymur
-> graphics clock controller and reuses its clock-ID bindings, differing
-> only in the PLL type and the RCG frequency plans, so document it under
-> the shared Qualcomm graphics clock controller binding.
+On Fri, 18 Dec 2026 00:02:08 -0500, Haipeng Lin wrote:
+> Add a standalone compatible string for the MediaTek MT6835 (Dimensity
+> 6300) TOPRGU watchdog.
 > 
-> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
+> MediaTek's downstream kernel does not define a TOPRGU reset table for
+> MT6835, so we do not fall back to mediatek,mt6589-wdt because that
+> compatible implies MT6589's TOPRGU reset lines.
+> 
+> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
 > ---
->  Documentation/devicetree/bindings/clock/qcom,sm8450-gpucc.yaml | 1 +
+>  Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml | 1 +
 >  1 file changed, 1 insertion(+)
 > 
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
