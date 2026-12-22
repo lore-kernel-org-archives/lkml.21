@@ -1,93 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797976322;
-	b=mZO0UGWxqPiM8nI7DVEvc+vyvPs2SNHb1qAh8b6KIbfbxTA53vAZVsGEgfR6kqvcQHcL
-	 qAX5ui1PNWFQdjTSXwTCU0iHVpX0ZZ+S1xQa0sutgbPuCzw1g2iWyzj3ZJay4LfK8RVC2
-	 AWsGNs7WA5Fm1nfMDnaeMdnWi8C+AegDOlimM9qlIddm7TftFxkI13r/nsqDMNyK6nL4U
-	 MCPXo6PhbmLWkOxKFe8FkRNtXcfKWwsSqS2AW1HWuSLYGVkznGhQKm62+a31+o0XJN6ga
-	 EmW4I7fg1/teUS2oeYoelCpBF2Ah3PHxcY+rereelAJZUeTNfvsHow3unW7xMsCGMSw==
+	t=1797976325;
+	b=bpE3cvBlTAuoe3LYm1S9l7HAoi4GP+OCdvWfpAlHoASx7zHvGGhmD3FadYTZzN0RyOND
+	 mJ+WBmj9/x6qw6ntl6w0R7Fg8sGc6gScskCngGjr7vkfXeAeHJuhkWlThWXztFfCFEbmc
+	 fR4zmX/NFLn4nHG/MlGZ5kdGIqVBdMD1YItnZNZv8tcUCrD5UlRCvwMVd+dXG4SqOphpW
+	 zYu1q0EFORIGay8YT1Ez7pyA4Qj9ZMUvUj70O5Dp1NuydyDZ0ftLs5bQCxmpiqETuO8fu
+	 VS1bVSNQlxOy97iSEnUKEwAaxp9pdDDVUZBU9B8a/Bk2CP0x2pvOvlBJkD+qIoY5MlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976322;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976325;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=KllvYQhdpEtF1T7bZHbTYUUuk+DCow0Xa6pPe54FLC4=;
-	b=f+01Wi6YXqPKjzy+hf4LFl6+xj9hkWUhmJALni0P624l8MzCN2Ngc7gBSMK4lOIxPSec
-	 NSidXWiGRRQEyJTxZxdNrov12MSh8v5sPd3BmZ6SkJvlTEAPJtOwGyBLb+2r2Y2ZMnxUm
-	 s4t0kIJX5r5cRwDPi2E2wz1k0MZX3pt2ZrenkBvRZKfqT0Ly5ceWFgqMMxk+/t9YxHyjn
-	 EfQAkyCBPNFJb1aJXkJUgNPJeTUW1IqpioK3xqAHe4DW0w5RxKO2+bWiHkKBxm5kuvG9A
-	 SVZrRCRJgRqqST+xCNii2S8jaM5Wy34caZDAvI1fz3ekh3IS95o6igCDSiqKzmymlGw==
+	bh=YRw+yL7UHgYFxw8cIxGiA19+ZbLOvtQjMGNay76vWBk=;
+	b=wIscTVlxd2zj1Kqgx7aB7Bf9mLBccdnDHppUUGnrxf6RAnPcrDOld1acjk2pEOXVQPFQ
+	 3vnHhImyrFiXnHjAvhpCuSD/ybZF5vCHl2CNzDl85/E4mTTlgN/OBpvKUZmZPLrMA7MkV
+	 mvAoAVv/5LSJLNrpvIHzoDI/+J0bsTjOTbvzXiTYqT0Z6hHgcyi6bBEBCzfMjhwOkVmue
+	 MouwGyPINI4QncJi4IpsylMAiiGdB09Rev2Y/VWeSsgHvwVYXIBtR3EfaZde8n2eNgyhq
+	 rS/xe28g9dU9MxWpTbXKlUWqUnxSczYXN+pZvqzJJf5YE+BMibXsRECLilmPdeAEcNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AL9C7RRl;
-	arc=none smtp.remote-ip=209.85.161.46
-Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gNDXuP6x;
+	arc=none smtp.remote-ip=209.85.161.43
+Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D7C5606A33C
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:52:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D7C5606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C0F606A680
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:52:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31C0F606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AL9C7RRl
-Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-7324cbf4783so821306eaf.2
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:52:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gNDXuP6x
+Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-731aea7597eso1161555eaf.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:52:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797976320; x=1798581120; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797976324; x=1798581124; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KllvYQhdpEtF1T7bZHbTYUUuk+DCow0Xa6pPe54FLC4=;
-        b=AL9C7RRlIzaHpiQG3L7K4Aj8eFbfo6HMNotX0FEgNsN7EQJ1z2vMM2hCyjSa+Ttu2T
-         TzP3H2IIfUdBfoSIRfeLinH/ptnkwwgbuXNw+SdKjfWlGjYk3fJY6Rlv4Ez7gZ4cJnvE
-         TdP+TnczA4Qt81HgkvafwtGD/uzrXr+pqP4k45ZILCxpAkKcY6K4eUI552fOhurjpcPY
-         p9ovexAn/RH4VIVrHAGiBKNF1CtIjP3T1NMFOnolku27B8rDk75m7n9l8PgCTeuSYh1D
-         iFYOcFdWsJcPLLhmszcKTG4mphaKZA76IR9IHXmwYrbxnznmqfYhW8BxIUgyWZJGvvq1
-         CeKw==
+        bh=YRw+yL7UHgYFxw8cIxGiA19+ZbLOvtQjMGNay76vWBk=;
+        b=gNDXuP6x7fmcUTSGpdJM/PJW3UsiGwCOsnpyKX5F2tAa3f5qTT4Xz98JFYLbW7jvuq
+         OAwtwaDS+iYyFGjk/9GkuBtTg1k/aZakZ2wgg1UOYt7/6gQUcJ80Zircxw/XQFsYCAsy
+         irkq9arb0pkTfq1rExU0CuVyT1GWzo093CzAQ7ClVLE/rD0A2DTIsvtaFqolaYVs7jzw
+         q+gDlUCNDEhAu4rVy12BUTG2515oZedb7Uxz+p9WzRyg7TpemKOvEc1P1l9psQH39zy+
+         il8nXEVp+D85LRZm2RcUG3kx5rC9LOSWUPCGflA0nRGb7Cc5boVtsDBw9Q859TsRQudm
+         Qk+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797976320; x=1798581120;
+        d=1e100.net; s=20260707; t=1797976324; x=1798581124;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KllvYQhdpEtF1T7bZHbTYUUuk+DCow0Xa6pPe54FLC4=;
-        b=YATqcbBw0DHZJADTBAz4lY2FKPjQnovtjxRPBGycpjzod8GjH0XMehah8CGweWwhSa
-         5QKm4CRuZBfOw+7irKWebs8aBrpH6H4wtQ4jr8ZLXiClaGEtKmShuAoNTGzrS7NFnDkS
-         5VTFsUYKIznOtVtWYYLsHwQHn9dtHmMWgVB7l1t5YQgx4BpHhR5whm7wHyGyA/W6Cydy
-         P9dtKIYBK9kgNQ/ebhZBGms4jKyffHik6a8a7v2uFG4xN8JE8U0+dRCk0f4MgtMHHjge
-         DC/ca+gNjDsy4BxMksGfKpQu52eTlyTcIyN+SOLK3sCOFZDW6qZHgLa1lQElnl68cg2c
-         +FRw==
-X-Forwarded-Encrypted: i=1; AL+hErGsR46ojVu6CxxW+Vk06k3Pf/QXL/TOMlX480vjyHk2c9bJMKYClLSxr2eCDz9b7uZEfL9yxjvef1dhT+w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnCh3AvguSnLh8z8gE7MPC4sG4Fia/ng4BJLYTDO7VicejQ8FP
-	Do4Zd5of9p9J24vtdU7mIVBJ26RA0tRxb1/As2ZZjV3f4lb7HUfTI3wxl2ko3f5G
-X-Gm-Gg: AZFdTZdKTgCvGcqNvBdQLHR42eg1igM8DkIhdvaiB99OWiqsfBjQ/U4Pt0ridtmLSYa
-	bTdtajm7afGvrvtgdUueitdXZHhvZRFWd2aIKmQVHGVDPmIOnpu/6ekSMFi9euJhh3hcbSAK4Xy
-	SBZwemPNyi+tzZTulTPBPygnY80ucjmKARZYn2dq6W0sae/waRHTHnJaUXga1vPzl2rniPosi8g
-	mnIb3yBqdvd1cwrRixlPRxO6GtR2yWAx6In+IzH9ld+0//YohLDgVHSR9evgQn1q8q7PSE5E0hf
-	rfhmar7bXHcjNgNptAJH8oAqcrXxhzrh2+87TAsGE5/EjBD1dIEsPp4cqLj5XUWJsKe08CKx3p1
-	AerY5AAPZ8RSXiznJVPlJFh1q/5e97J8SlHyM3zen/MDz+bATHDVVx6RKwmz56S1LJvXwDZMPVB
-	igoXFja13Gw39QEeqUzvW4q7wyedNyWrb6VmQmbYZ/U44IyV4eYqKFuehPeUD4a4HgsvqKOJGJL
-	mt2V78/CDd4C2ScByH6j6MOy2tRPgwlmmtwLbRzhy/ATfpDltzf1IcD7rIQvBCkDgPPIfvL01wC
-	qDvagYJXzfeDofZMXjBW/Pv4FVy6LuKkJMdumnE9lSoOj00K+uLOhBodGXfesOSyXjeTrUNULyc
-	MY/Tt1/MMCWou/yTcUS7wTv482dLJ+24XdzUrqMU=
-X-Received: by 2002:a05:6820:1786:b0:71a:ce08:baeb with SMTP id 006d021491bc7-73ac61acc6fmr2499413eaf.49.1797976320149;
-        Tue, 22 Dec 2026 13:52:00 -0800 (PST)
+        bh=YRw+yL7UHgYFxw8cIxGiA19+ZbLOvtQjMGNay76vWBk=;
+        b=RVXT6NDIxR2jY1NDUYqdZxM1fLEOLd+QEQOxXb789Tw1I0uOB4wQXwUXhflMUJD9Me
+         uSnhayv1CnMMzkpzcuMYyY2LwrDUfyQGInlSeM6U/n6NHf8kJJSIXQXAlQBKM9vyh1gU
+         MMfH6SpzOHESWeNlIsDfAWublhFc6rWXXP+buDLXCrbw717fMV6sLNYt6JWkPnw0gL/A
+         d5euef6b80yt7U7yibHuC0xz7UP90qy/9rddDwiSLwIym/zZUs4ohcBnxwpPyTXDaXj1
+         f6B8ep63Z7LVI+sY/tbi4VwXWEhGiNQw3knpqCC0OlyThCp+bay77nFGWE0+y7Lv2H1j
+         8Gsg==
+X-Forwarded-Encrypted: i=1; AL+hErHZu4Cm46h7hONxit6t1aVTuqKt13NV7YFnU/S77rnkaVu1MI3TwaTFKRFquLEPS28q1eCso6Pb8KGJHCU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQlZr6/dD6yOBu7W90osvFoVfrVRXKzB2KN9kbfsClbUtgjKTd
+	hR1nEBEDWd5wZcxb13wfvCHsdaCluy0juZ7QxyXOigUtH5i3cZmhHYLG
+X-Gm-Gg: AZFdTZdWMEn+minxJJfun8mo2M8idGztkhmtTMkjKgzaUDyDtv1Ei0io8glK7OrwxWD
+	kRwCKzd8N+CG1ST4RvFaUk5pJihr789kY+KA8xWUH3EVsM3pbf5kZ6nfqgNgNVCjhLgnt3NykWc
+	cYsc20Wmre6KA/Bo3sSt/0fjZSJWV3bygQR6cJl8f2sgWUwgECFf6t67NKfG7WBw5ddUbPSjQMn
+	d/tC8RH+5AgobgEgmXJCyJxsUJbOKOIMyQb6OdTnPgTzFIVvRRC5nyHz+8En7uuc8n+vmSrpLqI
+	z3H8IXwWvndYEDe2SHJHiNSzTXItAD9lxNBamQX7HnCMtcFcPu2JT7civP6NE5S5LqV800PeWH7
+	8cqWY0zBB+KfPVykOjChcKxVTEl5EDGUH1VMauK8QX25am0gczwDnyWu01l94EFj20um607iuwy
+	bDB7V6bo4SpPMdDqiaJM0Q+m1bK3o8l8xWBvP0SQEckIGAgMdWjy863ccESHyYcAy4cX440Hf8f
+	30osGkp4laBaqVRvrOZ3A1OFp3tp8r7y5ji5I77bKcrYiS95UNdmxxtLCMPJ36Nr57uUdfciZRU
+	EZz1NguztkO+cDErvCgnKokP5ShelMXPjbs5Q/FljA0B9Waxw4AH4eDCX8giBFvnRcFNH8Y0AZ/
+	tWiD2d7VPla8SO+bkS0/k59qIXS+0V17bGDFURzlU5tMOI949pT0DIdqQHz7B
+X-Received: by 2002:a05:6820:16ac:b0:71a:de33:9235 with SMTP id 006d021491bc7-73ac6865f21mr2240039eaf.42.1797976324163;
+        Tue, 22 Dec 2026 13:52:04 -0800 (PST)
 Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-512097ae65asm10638914fac.6.2026.12.22.13.51.59
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-730571f86bfsm8173085eaf.4.2026.12.22.13.52.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 13:51:59 -0800 (PST)
+        Tue, 22 Dec 2026 13:52:03 -0800 (PST)
 From: Luyao Bai <bailuyao1997@gmail.com>
-To: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
-	Ben Greear <greearb@candelatech.com>,
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Luca Coelho <luciano.coelho@intel.com>
+To: Jeff Johnson <jjohnson@kernel.org>,
+	Aditya Kumar Singh <aditya.kumar.singh@oss.qualcomm.com>,
+	Maharaja Kennadyrajan <maharaja.kennadyrajan@oss.qualcomm.com>,
+	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>
 Cc: linux-wireless@vger.kernel.org,
+	ath12k@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH wireless] wifi: iwlwifi: pcie: unmap TX buffer on bounce workaround errors
-Date: Tue, 22 Dec 2026 21:51:56 +0000
-Message-ID: <20261222215156.2691527-1-bailuyao1997@gmail.com>
+Subject: [PATCH ath-current] wifi: ath12k: bring up the right vdevs after CSA in the MBSSID case
+Date: Tue, 22 Dec 2026 21:52:00 +0000
+Message-ID: <20261222215200.2692079-1-bailuyao1997@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -100,88 +101,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a TX buffer crosses or ends at a 4 GB boundary,
-iwl_txq_gen2_set_tb_with_wa() copies it into a workaround page and, if
-the caller asked for the TB to be unmapped later, maps that page with
-dma_map_single(). The caller's own mapping of the buffer (oldphys) is
-not added to the TFD, so the callers' error paths, which only unmap the
-TBs already in the TFD, never release it; this function has to.
+When the transmitting vdev of an MBSSID group gets its post-CSA beacon
+template, ath12k_mac_bss_info_changed() walks ar->arvifs to bring up the
+vdevs whose VDEV_UP was deferred during the channel switch. But the loop
+passes arvif, the transmitting vdev, together with its link conf and aid
+to ath12k_wmi_vdev_params_up() instead of the vdev it iterates over. So
+the transmitting vdev gets VDEV_UP again for every waiting vdev, the
+waiting vdevs themselves are skipped, and their is_csa_in_progress flag
+is cleared anyway, so they never get VDEV_UP after the restart on the
+new channel.
 
-Two error paths in the workaround do not:
-
-- If mapping the workaround page fails, the function returns -ENOMEM
-  directly and skips the unmap label.
-
-- If iwl_txq_gen2_set_tb() fails after the copy, oldphys is overwritten
-  with the new mapping and meta is cleared, so the unmap label unmaps
-  only the new mapping.
-
-In both cases the caller's mapping is leaked when unmap is true.
-
-Jump to the unmap label on a mapping failure. On a set_tb failure,
-unmap the new mapping directly and leave oldphys and meta alone, so the
-unmap label releases the original mapping as it does on success.
+Pass arvif_itr with its own link conf and aid, and only bring up the
+vdevs whose transmitting vdev is the one being handled, so that a
+waiting vdev of another BSS on the same radio is not brought up with
+this group's transmitting BSSID before its own template is installed.
 
 This was found with a static analysis script. The hit was then checked
 by an AI code review agent, and I confirmed it by reading the code.
 
-Tested in QEMU with an emulated IOMMU and a test module that sends
-frames through iwl_trans_tx() with the frame data mapped so that it ends
-at the 4 GB boundary, once with more fragments than the TFD can hold and
-once with the mapping of the copy made to fail. Without this patch
-DMA-API debugging shows the original mapping still present after the
-frame is freed in both cases. With it the mapping is gone.
+Tested in QEMU with a test module that builds a radio with four AP vdevs
+waiting for VDEV_UP after a channel switch (an MBSSID set of three and a
+separate AP) and counts the WMI commands in place of the HTC send
+function. Without this patch WMI_VDEV_UP is sent four times for the
+transmitting vdev and never for the other three. With it each vdev gets
+exactly one.
 
 Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
 warnings.
 
-Fixes: c4a786b32621 ("iwlwifi: pcie: work around DMA hardware bug")
+Fixes: 6917e268c433 ("wifi: ath12k: Defer vdev bring-up until CSA finalize to avoid stale beacon")
 Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 ---
- drivers/net/wireless/intel/iwlwifi/pcie/tx-gen2.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ drivers/net/wireless/ath/ath12k/mac.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 The fix, this changelog and the test code were drafted with an AI coding
 assistant and checked by a separate AI review pass; I reviewed the
 analysis and the change before sending. The test code is not part of
 this patch; I can send it if that is useful.
 
-In the test the page allocated for the workaround copy stays allocated
-and mapped after either failure, with and without this patch. This
-looks like a separate leak on the same paths (the error path of
-iwl_txq_gen2_build_tx() does not call iwl_pcie_free_tso_pages() as the
-A-MSDU path does). It is not changed here.
-
-diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/tx-gen2.c b/drivers/net/wireless/intel/iwlwifi/pcie/tx-gen2.c
-index b235a4539d7c..fdd440c3321f 100644
---- a/drivers/net/wireless/intel/iwlwifi/pcie/tx-gen2.c
-+++ b/drivers/net/wireless/intel/iwlwifi/pcie/tx-gen2.c
-@@ -118,8 +118,10 @@ static int iwl_txq_gen2_set_tb_with_wa(struct iwl_trans *trans,
- 	if (unmap) {
- 		phys = dma_map_single(trans->dev, page_address(page), len,
- 				      DMA_TO_DEVICE);
--		if (unlikely(dma_mapping_error(trans->dev, phys)))
--			return -ENOMEM;
-+		if (unlikely(dma_mapping_error(trans->dev, phys))) {
-+			ret = -ENOMEM;
-+			goto unmap;
-+		}
- 	} else {
- 		phys = iwl_pcie_get_tso_page_phys(page_address(page));
- 		dma_sync_single_for_device(trans->dev, phys, len,
-@@ -128,9 +130,9 @@ static int iwl_txq_gen2_set_tb_with_wa(struct iwl_trans *trans,
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index 7872e7cb3c06..0b95f4bc97b3 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -4850,11 +4850,19 @@ static void ath12k_mac_bss_info_changed(struct ath12k *ar,
+ 			struct ath12k_link_vif *arvif_itr;
  
- 	ret = iwl_txq_gen2_set_tb(trans, tfd, phys, len);
- 	if (ret < 0) {
--		/* unmap the new allocation as single */
--		oldphys = phys;
--		meta = NULL;
-+		/* unmap the new allocation, the original one is unmapped below */
-+		if (unmap)
-+			dma_unmap_single(trans->dev, phys, len, DMA_TO_DEVICE);
- 		goto unmap;
- 	}
+ 			list_for_each_entry(arvif_itr, &ar->arvifs, list) {
++				struct ieee80211_bss_conf *itr_conf;
++
+ 				if (!arvif_itr->is_csa_in_progress)
+ 					continue;
  
+-				ath12k_wmi_vdev_params_up(ar, arvif, tx_arvif,
+-							  info, ahvif->aid);
++				itr_conf = ath12k_mac_get_link_bss_conf(arvif_itr);
++				if (!itr_conf ||
++				    ath12k_mac_get_tx_arvif(arvif_itr, itr_conf) != tx_arvif)
++					continue;
++
++				ath12k_wmi_vdev_params_up(ar, arvif_itr, tx_arvif,
++							  itr_conf,
++							  arvif_itr->ahvif->aid);
+ 				arvif_itr->is_csa_in_progress = false;
+ 			}
+ 		}
 
 base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
 -- 
