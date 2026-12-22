@@ -1,47 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797952430;
-	b=E/UnNX4PNwuT7FQcZKcRq24MP5GbrPQOxhGsGfm93pL56MZMxD5y7QS4hqhOnFhlp2eA
-	 sIk0tW9dUDupUqRXtM+uB6vyCO7Kz1WjzxLdaJwJ3Nv8b1wxLp0B/dqSd09AA13oNk/Xe
-	 yjzmshzglzxwoG9NOtTarhPItshiMLdJD+BwTUmjDE9CJa2sIzzKl4UU8Jz/dkEwmExZL
-	 e4F1pN19VeT5/msgMD74o9G9tlV2x8l8Jo553/CJeNe/KlDYrj59rcqv7eLN4JPExA2DW
-	 3yIEwFXKBAC/DYouT25zdxNQ1Pd6G5fZQpdtIkYVSA0HXv73YBbrvHBpcWJ5yrdsY3g==
+	t=1797952458;
+	b=SRe9NPdNcYT8d4pcwro9FH1AVIEZ9arqKJQ+kqZ/dInatj/XxIxucxJYndKumAvtKvNi
+	 s4No9cWQCdWfPZZU9v5jhOTO1R17f7TRl9ZpdX1usnT5hmzSjpF2J+zPBI7V4wXPniU84
+	 6QVEXc2BEpW6tmqUzxw3OzRV+BXP4c8q3ga3jBod+/LvbSJgFxzvD1l7NK3earDycc7rK
+	 XGzZS+AvVE4bYZwz2dwnyX0VyQGEvAJbzOUw57FuF4IePcnvdr6xKG82KCSC6ayxAeC5E
+	 gcL5C/3MdO3FCU1QrrWdJ28Ejbj2gSn+NVRRleD76k4ov+IuEoaRrXF8S+vHvmc2IUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797952430;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=mwz3j3Ua5ejsoCLUtpLJciiSi3Qdsuj+1X71qPveesw=;
-	b=MKFBJiZcNZUAvlI1/ZEyqXpOMAAGaUGYWuIDkFVkJm4owLaH+d1IAxNPz5MzCiaQK+6X
-	 NWAQGx/Yyvn7aiMQ1M52p5aySVIAuAVFovpA85NyPAxJ/gFnT5y9B/CScAPmoxGVPgu7I
-	 tIXoIQom9CTYRnp67DNjPK4NG1iOFHv7VK0pOMZtnmmqqjlw8HJnAXiBKMk+ffSRifAlG
-	 HuNCX0No6WjCUJX5k+yQyTi8cwPKcFpKPZQ17BYjcUqhRghKgju7ykcTQGJZBBAL29sco
-	 q2TXMTw7ThOKdblxAFEhEMoc1zvXAt9azFfYn7rMFX6HZs8mCT7W2yRWW/PtZYyJ+3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797952458;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=ONlhrYa33q11PwOuSWMMlMGHcfq+YQ9W166ygHxn/JY=;
+	b=RHG3EX1/jKmTqU3w6Q1PhG1AIaLogyx1V5ClfsO3RgKi/xNXhKbSSwd1tzeSEtZneA7l
+	 wyjuqSoS8Sekugx3m71yWCb/LN4o+bXwgOX8YTxsNIgQwgLqLfP7Iln3xTZ9jfzk2TZe8
+	 A2rEDZ3Lb2J9AjP5u+FmsIABrb6mcIAln1Ypw4akOM82paHRa86JUnYQ2zuzFPFyuDcbn
+	 Gqs/Y08nUZrnDij9wzYq4xqLvGLtNknrQrwRQ5bY4gfkGFG7z0VahlWnsQwe8MtgOh4Cb
+	 T98f3Ke/P63PVtxOUye2YrGHnmcSuU3VMtfyRuW9+jTKWuWAjhBmxBOiYZ7GcHj2Cvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVRbysrU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rkH588wI;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD2A7606A31A;
-	Tue, 22 Dec 2026 15:13:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42B2606A31A;
+	Tue, 22 Dec 2026 15:14:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E42B2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVRbysrU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A7391F000D9;
-	Tue, 22 Dec 2026 15:13:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797952430;
-	bh=mwz3j3Ua5ejsoCLUtpLJciiSi3Qdsuj+1X71qPveesw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=UVRbysrUnbMG5gW9bGuj6eBaOdw1oIzJXJD0qlAmGhztwZxPDh1fY8IqUaoQio3gh
-	 2ebYTgKx0u7mSDyyVLiV1DbYwyfZxy7GpK0zugd14hkaMiHlFj9DtD0QhNfCbBtezx
-	 TOu8idCzOoKEm47OMfQ0Lp2UfCgpn9kS/FtDmcuVCHbdYpSQf/K8w7BKXLe7eSqZLE
-	 gt42YL/14t7Da8u2HCfddx7mHVc3P/43Wgzlc+FjSclwEFIArjhWXneXhMKCF3wJqV
-	 r6sC4hfarMvSC72N5r/hNhC1WtmOtf21KlQsrGuDkeU1I4sjzAUH81FcvPJvzfRvva
-	 amkDwYoG7aILg==
-Message-ID: <2d5c5ef5-fc7a-435f-8b79-22bed623cc17@kernel.org>
-Date: Tue, 22 Dec 2026 16:13:40 +0100
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rkH588wI
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=ONlhrYa33q11PwOuSWMMlMGHcfq+YQ9W166ygHxn/JY=; b=rkH588wIM34/M7InNiTb2WYseY
+	0mGGOZUoYevB6WtWj7xCHjGiuDYPjbEaL8gOzEE3xEyAe30vOpc5VsM+CtOhQWD2A9WmAp0hgN1HQ
+	iivcRREGVABoEvAj6mcK/Rdh5wWgDvSV7XYMfa12mYw5S+82Ap0HeVGNddHMIixzRacshD0xo7m2u
+	22qbtEuc4OuxQr7u7fBtxxuu5qUDxWXCju9YnpX32CBTVrK4msxlMKILvIn8Mwomce6VoTvYYwI1w
+	ZAPvV8ikUBl23siM3DCWMpXbCCCTX7uVuO/dCQCbguKfYfDM7aSW5AWRoi6Q400Yh25a3Ze3MS4xN
+	AlOUfrSA==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xg1Z9-0000000Av9c-1t2V;
+	Tue, 22 Dec 2026 15:14:15 +0000
+Date: Tue, 22 Dec 2026 07:14:15 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: shao.mingyin@zte.com.cn
+Cc: cem@kernel.org, linux-xfs@vger.kernel.org, hch@infradead.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] xfs: clamp XFS_IOC_FSCOUNTS freedata to zero
+Message-ID: <ayqTxza_-Vk5DPEI@infradead.org>
+References: <202612221903222716fzZislvUzQS61FY1b0Ze@zte.com.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,150 +63,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dt-bindings: soc: nuvoton: npcm-gcr: Add
- nuvoton,disable-gfx
-To: "William A. Kennington III" <william@wkennington.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Tomer Maimon <tmaimon77@gmail.com>,
- =?UTF-8?Q?Jonathan_Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>
-Cc: Andrew Jeffery <andrew@codeconstruct.com.au>,
- Avi Fishman <avifishman70@gmail.com>, Tali Perry <tali.perry1@gmail.com>,
- Patrick Venture <venture@google.com>, Nancy Yuen <yuenn@google.com>,
- Benjamin Fair <benjaminfair@google.com>, Stanley Chu <yschu@nuvoton.com>,
- Jim Liu <JJLIU0@nuvoton.com>, devicetree@vger.kernel.org,
- openbmc@lists.ozlabs.org, linux-kernel@vger.kernel.org
-References: <20261222101842.848164-1-william@wkennington.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261222101842.848164-1-william@wkennington.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <202612221903222716fzZislvUzQS61FY1b0Ze@zte.com.cn>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On 22/12/2026 11:18, William A. Kennington III wrote:
-> Headless NPCM8xx platforms that do not use BMC graphics need firmware
-> (such as U-Boot) to lock the host-facing Graphics Core off via the GCR
-> Module Disable Lock Register (MDLR bit 3, GFXOFF) and skip selecting
-> GFX_PLL as the pixel clock source.
+On Tue, Dec 22, 2026 at 07:03:22PM +0800, shao.mingyin@zte.com.cn wrote:
+> From: Shao Mingyin <shao.mingyin@zte.com.cn>
 > 
-> The host-facing Graphics Core has no BMC platform device node in
-> devicetree (nuvoton,npcm845-gfxi only describes the separate status
-> snooping block used by VCD), and MDLR is a GCR register. Document a
-> boolean nuvoton,disable-gfx property on nuvoton,npcm845-gcr so a single
-> firmware build can serve both graphics-enabled and headless boards via
-> their devicetrees.
+> xfs_ioc_fs_counts() computes freedata as the estimated free block count
+> minus the number of blocks that are unavailable for allocation.
+> xfs_estimate_freecounter() returns a signed value, but
+> xfs_freecounter_unavailable() returns uint64_t, so the subtraction is
+> performed in unsigned arithmetic and wraps around when the free block
+> counter is below the unavailable count.  The ioctl then reports a
+> freedata close to 2^64 instead of zero.
 > 
-> Signed-off-by: William A. Kennington III <william@wkennington.com>
+> A filesystem can get into that state when the administrator reserves the
+> free space: XFS_IOC_SET_RESBLKS sets a reservation larger than the
+> available free blocks, leaving the free block counter at the unavailable
+> count.  Freed blocks then refill the reserve instead of the free block
+> counter, and subsequent freespace btree growth increases the unavailable
+> count without decreasing the free block counter.
+> 
+> Commit 85bcfa26f9a3 ("xfs: don't report reserved bnobt space as
+> available") changed the FSCOUNTS ioctl to subtract the unavailable block
+> count as statfs() does, but only statfs() clamps the result.  Commit
+> f0b9e58eee23 ("xfs: fix f_bfree underflow in statfs()") later restored
+> that clamp in statfs() after a refactor.  The FSCOUNTS ioctl, whose
+> freedata value is used by xfs_io statfs, xfs_quota free and xfs_scrub's
+> fscounters, still reports the wrapped value.
+> 
+> Factor the clamp into a shared helper used by both statfs() and the
+> FSCOUNTS ioctl, and clamp freedata to zero the same way statfs() does.
+> The 5.18-6.14 code uses percpu_counter_read_positive(&mp->m_fdblocks) -
+> xfs_fdblocks_unavailable(mp); backports to those series need the
+> equivalent clamp.
+> 
+> Fixes: 85bcfa26f9a3 ("xfs: don't report reserved bnobt space as available")
+> Cc: stable@vger.kernel.org # v5.18+
+> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 > ---
-> Notes:
-> - Companion U-Boot patch: "board: nuvoton: arbel: Allow disabling
->   GFX via devicetree" (sent to u-boot@lists.u-boot-project.org).
-> - YAML parsed cleanly with PyYAML and passed checkpatch.pl --strict
->   (dt-validate is not installed on this host).
+> Changes in v2:
+> - Factor the free block clamp into a shared xfs_freecounter_available()
+>   helper and move the underflow comment from statfs() there.
+> - Wire up the reproducer as an xfstests test (sent separately).
 > 
->  .../soc/nuvoton/nuvoton,npcm-gcr.yaml         | 24 +++++++++++++++++++
->  1 file changed, 24 insertions(+)
+> v1: https://lore.kernel.org/all/20261215202321957gMPzwzHLKudZhnVRvhNPh@zte.com.cn/
 > 
-> diff --git a/Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-gcr.yaml b/Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-gcr.yaml
-> index 9f6f009ec991..8ee3cc69d876 100644
-> --- a/Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-gcr.yaml
-> +++ b/Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-gcr.yaml
-> @@ -32,10 +32,28 @@ properties:
->    reg:
->      maxItems: 1
->  
-> +  nuvoton,disable-gfx:
+> Tested on 7.4.0-rc5-next-20261204 (29beb21c21ad) with an x86_64 QEMU
+> guest and a 2 GiB XFS image.  The guest creates 3000 64 KiB files, fills
+> the rest of the filesystem with one large file until ENOSPC, reserves
+> 100000000 blocks with XFS_IOC_SET_RESBLKS, deletes every other small
+> file, syncs, and calls XFS_IOC_FSCOUNTS.  The unpatched and patched
+> kernels are separate builds of the same commit and configuration and
+> differ only by this diff.
+> 
+> On the unpatched kernel the ioctl reports a wrapped freedata instead of
+> clamping it to zero as statfs() does; the patched kernel returns zero:
+> 
+>                             unpatched              patched
+>   freedata (blocks)         18446744073709551578   0
+>   f_blocks (blocks)         521728                 521728
+>   f_bfree (blocks)          0                      0
+> 
+> The trigger uses the root-only XFS_IOC_SET_RESBLKS ioctl; the underflow
+> magnitude depends on how many freespace btree blocks are allocated while
+> the reserve is pinned (38 here).
+> 
+>  fs/xfs/xfs_ioctl.c |  4 ++--
+>  fs/xfs/xfs_mount.c | 18 ++++++++++++++++++
+>  fs/xfs/xfs_mount.h |  2 ++
+>  fs/xfs/xfs_super.c |  4 +---
+>  4 files changed, 23 insertions(+), 5 deletions(-)
+> 
+> diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
+> index c76e36dadf95..ab73607b2425 100644
+> --- a/fs/xfs/xfs_ioctl.c
+> +++ b/fs/xfs/xfs_ioctl.c
+> @@ -1245,8 +1245,8 @@ xfs_ioc_fs_counts(
+>  	struct xfs_fsop_counts	out = {
+>  		.allocino = percpu_counter_read_positive(&mp->m_icount),
+>  		.freeino  = percpu_counter_read_positive(&mp->m_ifree),
+> -		.freedata = xfs_estimate_freecounter(mp, XC_FREE_BLOCKS) -
+> -				xfs_freecounter_unavailable(mp, XC_FREE_BLOCKS),
+> +		.freedata = xfs_freecounter_available(mp, XC_FREE_BLOCKS,
+> +				xfs_estimate_freecounter(mp, XC_FREE_BLOCKS)),
 
-You described the desired Linux feature or behavior, not the actual
-hardware. The bindings are about the latter, so instead you need to
-rephrase the property and its description to match actual hardware
-capabilities/features/configuration etc.
+I think we should move the initial counter read into the helper as well.
+Currently the two path differ in doing a full _sum vs _read_positive,
+but we should probably stick to the more accurate and more expensive
+_sum for both given that statfs is the much more heavily used API
+anyway.
 
-> +    type: boolean
-> +    description:
-> +      Disable the host-facing BMC Graphics Core (GFX) via the GCR Module
-> +      Disable Lock Register (MDLR.GFXOFF) and skip GFX pixel clock setup
-> +      on headless boards that do not use BMC graphics.
-
-Lack of display connectors defines that there is no display thus some
-things should be disabled. You do not get a new property for that.
-
-> +
->  required:
->    - compatible
->    - reg
->  
-> +allOf:
-> +  - if:
-> +      not:
-> +        properties:
-> +          compatible:
-> +            contains:
-> +              const: nuvoton,npcm845-gcr
-> +    then:
-> +      properties:
-> +        nuvoton,disable-gfx: false
-> +
->  additionalProperties:
->    type: object
->  
-> @@ -52,3 +70,9 @@ examples:
->          idle-states = <2>;
->        };
->      };
-> +  - |
-> +    gcr: system-controller@f0800000 {
-
-Drop
-
-> +      compatible = "nuvoton,npcm845-gcr", "syscon";
-> +      reg = <0xf0800000 0x1000>;
-> +      nuvoton,disable-gfx;
-> +    };
-
-
-Best regards,
-Krzysztof
