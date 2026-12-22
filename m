@@ -1,91 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797906497;
-	b=lTuFQ6HOoOf3Qh9YHTd5Giwt4q0iQMgZqBHeX7xlGQqs0Ze6KWw2E58YGdoxH5TuqRGG
-	 7Y2vOfMQKU8QG1lCkyzXs+q4vBHuKDIUv4/B3b3Sl77SZ4jIesLIyeCP9Vg2sxie/JdSK
-	 Ly6gRFx0vr+sciAUjrURy/Kv/1iDxz/Y43jBzrsUXQHCUDKxGe+/8rOzaPalhvB4XqZ1M
-	 fNU65bntZB8cEGbFUQ0ycujpclc6FcAR3hpx1210j43a46Z79lFlcKjux7Yn29i9QTIMT
-	 J6ecgucmtNLfuq1XlsMfDYfoNTIkLzh9EKDeCdb210NWBFKEy7xhpCocNn/ne3EtXCQ==
+	t=1797906699;
+	b=iyo1eEGBrFBqRh9NSmz5bmx/F6UrxjdoSMM98fKBaJkCPDAM73S21MN+0EKjTPvTnXG6
+	 iJeV2iQTkU9CSF2uqKPGWZrBrz5oESSgdORO6Xw0QcrXsCzOcErplcfcFMYqA63Z94M94
+	 +JXDUR2Rgn0QNl4F830C1K5X+//7V2GYCe9wTyutahZh2osg1NWJXlDMODjgmaIAM2Z4Q
+	 7UnPKQS4T+UbATRCvEzgafHVp1Blwk595nJFtYfDp5XuLvEjmjZBCbrR0PhzC6lHGKkPR
+	 +B5fOS+lRiOlPXjuhd0cbHz6ooDOw3vED8DTJcEXVVzC5psw1/Hlek1Q1Y+ZKRwdXWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797906497;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=i8nzmpbxGWf7PZsXBrD46L0nEj3qbxwR/2bwIkrNflE=;
-	b=Xe7n4WNZt/sKJVdVq/Dfg37uYH4kpAkovrzrLm6K6oibU8ERnB0dRmDVUkpehOw+T255
-	 rbQR/Xv6cB4tbpNZdkWjvwViEWUMm427IQVOVwQxUPiy8ltwxPGZy9dPt64LTvwgFvUcJ
-	 S5W5cfK1mJjC35AFftGQcEHg+pdyo/t2CuKypyzuZwDDKqe8HdB6S2pYGADbIhfD24eiD
-	 OXX96cay0bOXfwYsEJuRGgrjqdxemyypzFxZLq1+Ty2SlTwBJDO7yiyvBCwk9JyLT8ur8
-	 bBG3CHIZc16dUWv7at9l0z9sMafyihaP09CJtA1jzt7YSycWaARyZ66ZlLUw5fd53Yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797906699;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=V47uDWISW0sqZy3aaOl5pT7IJndJxOOoxX8n7wudHN0=;
+	b=rM4+fWHDIPspcQ+sHMXAkmHe/FyfiClzzrs6xVO4wlqx1wVnqhY2Y/8dfUXVbvKOYF3P
+	 AzD8+JGIWyE/Jk1rf0Ih2puME1g/ufhcc8vjbjfg1MzTI9sfgP+s78DsTVjUdsh3nlrGB
+	 Lh/QceFESagTbRYQYcSL4MZusE3GBOWpMO2atWAvyVPDhxZI5TM/fbO7DX8vI2dtkE1zo
+	 4MWJ/IewPtz72sKdrXFYYV3R+LDIMsoWAWJuV2BDOSU8drqrNz84mMpPLUPnvU4AznPaF
+	 LoAe/21osM6WfHLNi58p8vjd/KTD0WAo8SpJeEGipj/de2O2chjIt4ZqGYfEDbkRSAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aAVTOmUV;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 066A4606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:28:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 066A4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aAVTOmUV
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3282db206d3so718919eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:28:16 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=207.46.229.174
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 43196606A31A;
+	Tue, 22 Dec 2026 02:31:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43196606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797906496; x=1798511296; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=i8nzmpbxGWf7PZsXBrD46L0nEj3qbxwR/2bwIkrNflE=;
-        b=aAVTOmUVQrZ4MqC5A5gRVfMze11IJVNvjOg+SlxzvL5Aqmmxf5gha/eeR2bfflB71C
-         yCWHH7GzCt8zX3iveNtfk3YYspv7yfWnfKSdMc6TRWKmkm4706AJypAMV67JP5w0q2zr
-         +jgha25FkQpFEfHQAEtLOcUa1oFtSsyxp+N7V6AULkXB06ISSNURET9hZFywTgDRTMHd
-         0Q1cxqbPvAXPcY5+WBOXSIxS0Qae8vUI9EA8oSWqEVoVT1Flejuy3Gbyn+BeQJz+31IZ
-         WaDo2XiBeHVuDy1YVw1poAmlzT2xkLcYiHPP4oTESLrLxkgLjSEtklmZmMhGtqFBWkvN
-         mQdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797906496; x=1798511296;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=i8nzmpbxGWf7PZsXBrD46L0nEj3qbxwR/2bwIkrNflE=;
-        b=K08iXaHH6fVM1dyXOboGN1vd7+9oLNQNJ6RcGEpnqQ2GumkcrWztDTFUAWHMSYLCOk
-         A9+h2/Dw9EQ9Y3k35Qcush/By8V2P814j0A4Pl9Ch3x9ipD94ZoqgSrJOknb7ScHp5fS
-         UyZTPhuX799D5lWjypaXGk2aAXrY72IPqXFGm6QcvUjdoHYF1MeJWsHDsi6drWkkKCsq
-         abwKhWvvjyL1GUj4sMztqA8yMcGdM1ELVJCmZtpOyzgXAeualu27XvzuXBnPhH7jnjdP
-         lyMi5uA3bnynUe2/R7CQGKZfGpmo8Y1AfevgfeHfDg2FsFyn9ZtXkGqhBXkag2vL3u8i
-         xI0g==
-X-Forwarded-Encrypted: i=1; AL+hErEkDcMIb7R4TXerlezusZ/3Hqq955yWKcwbqm/wWejOtUIBifsDirl6znCdarYz+vV+zU3x71eWxahHGMg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHyfDsUtzDN/J4txLDNysEe4wnKAdLz+pF98QZva8Cw2AQvDa3l
-	89Vmy2uJSQMeoRF7PZt38Ca4+saAaOrCDamCYn+lplRDePQoJgXMm2yl
-X-Gm-Gg: AZFdTZfPhCqfFvV9knJtVv8aG8VaEnnZaPQ4XyHHPXXAIfRxLNmfHR1+qrpv4NXuzRJ
-	L4orh///KqdYXkLJ7Us6dK0cr0+x1epEd8tayu5jmA3y2clei6M04xgiIDlDJRYSNqDgjTxmJs6
-	OxZvbLPDr4572nmm48JcvoQFnXPO2jI+paUYZiZYkdoz1gmeyQjcr8UcgYCYKqvhyQGTxy0KLyB
-	2SqiKQ7ApwRqAFU5lTWynNqVz3fvwLBv922xjcS4icUgjHAKRi21Mb2k3GDLmbJM3UAkHlnl4H8
-	yemztdOlK4nnnExmNTtxJ+a4WrdtR5hTYCCz1VfRIMAJHEsW3VNFr62ERD94Y2eAvrbfqq/NNQ2
-	CmxqP59PZ5HORlYMM32dRu6mqp3XRBW+QMtBjc82uEsTZR/rr0qi+3XHIH3deZP7g8QkrdL1PSz
-	CQaiN0aOReyYDc/mU+1DHOHN207Aib+KcPsNbc13SgFzOInu4uffzQzUnRgdAnwP/frIKUWvmlx
-	IE3ZkzTwSYgu0UkxJsnDH8CBTF5djeL1k8TeupCRXXnLRfUZjoevBikGCR9KU7ANJkEWe/AsCYU
-	nF1y/FvWOTx6P0adPJIbmwNk/+GQxrkhen0lsmJeOLHKKwPAG1VQ+VdS4nVNfZ0Srq/e38dHFGN
-	FyIsvXdDFYMEs4rp5Mu6w3cNI3j6h4hnXcx0ozfp5m68P
-X-Received: by 2002:a05:7300:fb85:b0:38a:c08d:78ea with SMTP id 5a478bee46e88-38b27b00436mr816635eec.32.1797906495986;
-        Mon, 21 Dec 2026 18:28:15 -0800 (PST)
-Received: from [10.171.23.253] (172-235-44-97.ip.linodeusercontent.com. [172.235.44.97])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm28867992eec.20.2026.12.21.18.28.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 18:28:15 -0800 (PST)
-From: Taiqi Ding <yinshibai114@gmail.com>
-To: Shuah Khan <shuah@kernel.org>
-Cc: Hangbin Liu <hangbin.liu@linux.dev>, Brendan Jackman <brendan.jackman@linux.dev>, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] selftests/run_kselftest.sh: Report failures for missing
- collections
-Date: Tue, 22 Dec 2026 10:27:55 +0800
-Message-ID: <179790647555.33736.13837188157915614869@gmail.com>
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=V47uDWISW0
+	sqZy3aaOl5pT7IJndJxOOoxX8n7wudHN0=; b=USDGSL7YQy4i5orRDDRhEsNKQc
+	hk34SbEKRhBu3reVz/ELMN9fa9yLPTc0bobKbvkbnCbjeqlC5nDMgLBhZ+71z6Sm
+	P1i7K9DZNNnU3BwuSCwq8Jp4NzPT7zsEIoZCPulEhN9NjFNYpvd0n8rQ9stkJ69A
+	iQk+4kXqMhM6rFxDI=
+Received: from stu.xidian.edu.cn (unknown [113.200.174.124])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkB2HOkB4SlrYAUYAA--.36809S2;
+	Tue, 22 Dec 2026 10:31:30 +0800 (CST)
+From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+To: Akihiro Tsukada <tskd08@gmail.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>
+Subject: [PATCH v2] media: pt3: fix I2C command buffer overflow and copy size
+Date: Tue, 22 Dec 2026 10:31:28 +0800
+Message-Id: <20261222023128.22640-1-26031212453@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,69 +56,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkB2HOkB4SlrYAUYAA--.36809S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxGrW7Cr4fWr45AF1rZw18Xwb_yoW5tr1UpF
+	W5uw15uFyDt3W0grsFkw45uF45Aan3trZ2k3y3K3ZakrnrtrnYva4Yq345tF17KrW8C342
+	yF4qvrZrWF4IqaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9ab7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15Mc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4UMxAIw28IcxkI7VAKI48JMxC20s026x
+	CaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_
+	JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r
+	1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_
+	Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8Jr
+	UvcSsGvfC2KfnxnUUI43ZEXa7IU8g6pDUUUUU==
+X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAQUPBWspPAJGNgABsD
 
-If cd fails, run_kselftest.sh skips run_many() for the collection.
-None of its tests record a failure, so the runner can return success
-without running a single test.
+struct pt3_i2cbuf holds PT3_I2C_MAX (4091) bytes, with cmdbuf_add()
+packing two 4-bit commands per byte (buf_idx = cbuf->num_cmds / 2) and
+put_end() padding cbuf->num_cmds to an even count. When buf_idx reaches
+ARRAY_SIZE(cbuf->data), cmdbuf_add() stops writing to cbuf->data[] but
+still increments cbuf->num_cmds unconditionally without returning an
+error.
 
-For example, run ./run_kselftest.sh -c size as an unprivileged user
-in a readable installation owned by root. With mode 0755 on the size
-directory, get_size passes. Change just that directory to 0700 and
-repeat the command. Without removing any files, cd now fails but the
-runner prints a plan of 1..1, reports no results and exits with status 0.
+pt3_i2c_master_xfer() then calls memcpy_toio() passing cbuf->num_cmds
+(the 4-bit command count) instead of cbuf->num_cmds / 2 (the byte count),
+and without checking whether the translated command stream fit inside
+cbuf->data[]. This copies twice as many bytes as written on normal
+transfers, and on large transfers (for example via i2c-dev) reads past
+cbuf->data[] and writes past the BAR2 MMIO mapping, causing a kernel
+page fault Oops.
 
-Report a failure for each selected test, as runner.sh does for a
-missing test file. Distinguish a missing directory from one that cannot
-be entered and continue with the next collection. This keeps the KTAP
-results in sync with the plan and honors --no-error-on-fail.
+Return -EOPNOTSUPP from translate() if the translated commands exceed
+ARRAY_SIZE(cbuf->data), and copy cbuf->num_cmds / 2 bytes in
+memcpy_toio().
 
-Tested with dash and bash, including dry runs, filters, mixed
-collections and the installed kselftest_harness and size tests.
+Found while testing with syzkaller in QEMU. Compile-tested on x86-64
+with W=1 (no physical hardware).
 
-OpenAI Codex helped investigate this runner failure, implement the
-fix, draft the changelog and verify the revision against review feedback.
-
-Fixes: d9e6269e3303 ("selftests/run_kselftest.sh: exit with error if tests fail")
-Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
+Fixes: f5a98f37a535 ("[media] pt3: add support for Earthsoft PT3 ISDB-S/T receiver card")
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
 ---
 Changes in v2:
-- Distinguish missing and inaccessible directories in the KTAP warning
-  and give the reason on each failed result.
-- Point Fixes at the commit that changed the exit status on cd failure.
-- Describe the unprivileged reproducer and the missing-file precedent.
+- Drop the redundant per-message overflow check inside translate(),
+  keeping only the final check after put_end(), as suggested by
+  Akihiro Tsukada.
+- Drop the unnecessary `if (!num)` check in pt3_i2c_master_xfer(),
+  since __i2c_transfer() already rejects num < 1, as pointed out by
+  Akihiro Tsukada.
 
- tools/testing/selftests/run_kselftest.sh | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+v1: https://lore.kernel.org/linux-media/20261219121728.307697-1-26031212453@stu.xidian.edu.cn/
 
-diff --git a/tools/testing/selftests/run_kselftest.sh b/tools/testing/selftests/run_kselftest.sh
-index e11b0e93ba4..a971e0d8023 100755
---- a/tools/testing/selftests/run_kselftest.sh
-+++ b/tools/testing/selftests/run_kselftest.sh
-@@ -151,7 +151,19 @@ ktap_set_plan "$total"
- for collection in $collections ; do
- 	[ -w /dev/kmsg ] && echo "kselftest: Running tests in $collection" >> /dev/kmsg
- 	tests=$(echo "$available" | grep "^$collection:" | cut -d: -f2)
--	$dryrun cd "$collection" && $dryrun run_many $tests
-+	if ! $dryrun cd "$collection" ; then
-+		if [ ! -d "$collection" ] ; then
-+			reason="collection directory is missing"
-+		else
-+			reason="cannot enter collection directory"
-+		fi
-+		ktap_print_msg "Warning: $collection: $reason"
-+		for test in $tests ; do
-+			ktap_test_fail "selftests: $collection: $test # $reason"
-+		done
-+		continue
-+	fi
-+	$dryrun run_many $tests
- 	$dryrun cd "$curdir"
- done
+ drivers/media/pci/pt3/pt3_i2c.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/media/pci/pt3/pt3_i2c.c b/drivers/media/pci/pt3/pt3_i2c.c
+index b02be789a..a0e436887 100644
+--- a/drivers/media/pci/pt3/pt3_i2c.c
++++ b/drivers/media/pci/pt3/pt3_i2c.c
+@@ -101,7 +101,7 @@ static void put_stop(struct pt3_i2cbuf *cbuf)
  
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+ 
+ /* translates msgs to internal commands for bit-banging */
+-static void translate(struct pt3_i2cbuf *cbuf, struct i2c_msg *msgs, int num)
++static int translate(struct pt3_i2cbuf *cbuf, struct i2c_msg *msgs, int num)
+ {
+ 	int i, j;
+ 	bool rd;
+@@ -121,6 +121,9 @@ static void translate(struct pt3_i2cbuf *cbuf, struct i2c_msg *msgs, int num)
+ 		put_stop(cbuf);
+ 		put_end(cbuf);
+ 	}
++	if (cbuf->num_cmds / 2 > ARRAY_SIZE(cbuf->data))
++		return -EOPNOTSUPP;
++	return 0;
+ }
+ 
+ static int wait_i2c_result(struct pt3_board *pt3, u32 *result, int max_wait)
+@@ -193,7 +196,7 @@ pt3_i2c_master_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs, int num)
+ {
+ 	struct pt3_board *pt3;
+ 	struct pt3_i2cbuf *cbuf;
+-	int i;
++	int i, ret;
+ 	void __iomem *p;
+ 
+ 	pt3 = i2c_get_adapdata(adap);
+@@ -207,9 +210,11 @@ pt3_i2c_master_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs, int num)
+ 			return -EINVAL;
+ 		}
+ 
+-	translate(cbuf, msgs, num);
++	ret = translate(cbuf, msgs, num);
++	if (ret < 0)
++		return ret;
+ 	memcpy_toio(pt3->regs[1] + PT3_I2C_BASE + PT3_CMD_ADDR_NORMAL / 2,
+-			cbuf->data, cbuf->num_cmds);
++			cbuf->data, cbuf->num_cmds / 2);
+ 
+ 	if (send_i2c_cmd(pt3, PT3_CMD_ADDR_NORMAL) < 0)
+ 		return -EIO;
 -- 
-2.47.3
+2.34.1
 
