@@ -1,58 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797949145;
-	b=P3WCrRPDRpcFpQs41tNxfprZwe2DPeEfy6Vqzf63rajN90I5HpneGE70FUBTgL4W7yrA
-	 enrkChQtXxT5q1fI62RR+ciAwh6JOXwhc9Udo/dXjZnvdAyq1HVd3zjKQwve4mMDsUCHD
-	 LvxHjpM+XWE7cj2pd0uWFUgDgYdl/4GmnB+JMmU4+zhSW3GF35voWDRPpBV/24CJu41UU
-	 CEY8jJO8YK8lkwLu7Xl2S85qsxbyQZ/p2ygOdgoinAVjKLY9H1G5HSLdDCcJ2h/umHBVN
-	 XtH96ICj/8wT8EMneaDk3D92AFN62N9zm+patALdMGr3AVedmKpQL5EO+dKofzf4rPg==
+	t=1797949231;
+	b=aDiMj1gbcRPKHVheiB8l3kihlquaA3mgha8AtAAki/UCqVrErbKqFUN0jIUK3O+XthbU
+	 UWv6YkXEURMvwyuQ9c4Tv14PpWE5KGaeFHT091UytE87Z8ArauXQhM0mPjPeu+n/IeR8/
+	 1VZzFeLnQFFF41rJtPRebY4lrPWFRq1XkuIQEl6HZ3dvJintwqz/aRu3twjgqJq1PhQUR
+	 CPKzp7U+pGWAPxo+cGOJCxCq9BlORQfZwDX5DpaHvx3g9SXGElGL2kILpZVUyXU4koJAC
+	 8I+jwqHrbhtexw4dro51S5/EB6b0O0+ou3nKq4OGDCsiSZ0JX6mB/MOCqxOIAjfSZyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797949145;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ukgPhj3C2tMZOfzB82pEVWrci7TEdRid/BzSodYR/n0=;
-	b=3Q0v1xbC5EcX+e89ucZRFDg8dl6nWZPaM9IBbh1YnmlL+vmfNQB+ar4WdO/2bNl7Xe4m
-	 hHiFC/7GboPsB6I0gG9kI+dXxN8hYGI5qqmrGJBAlt42dIQfTD7Lgc6WPkqY3DXjRW4bj
-	 84rSA/LBPAe34sVUFMbLsIglr47+Rq74R8vJtFVpi8Jh3hMk6NIu7Rog27JoCDsj5OvfF
-	 sDuMlg2ppf/fOmyE31Aazo+dH9JFb/um1/mI3dBn/g1vRBlM3ZFoC7neqf/7J9EGL5Nwg
-	 HaryYvF+ZT6Gs9cnlpxZyeDqq6B7aPm7c3iKDFALKX/P9D+h0we3L3mLyzKIJcIbyAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797949231;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Message-ID:In-Reply-To:
+	 References:MIME-Version:Date:Content-Type:Content-Transfer-Encoding;
+	bh=yNdWn5Uzbq1Ooteq9jcSH60MG/GUqVp0KzOMTdLG3dI=;
+	b=5euq9zLwIa0NCy/TenSfZiJ/7pI5jzrRAbSMijB4bh4cZD2IFAdBwKRj8hwjTnTTyzPm
+	 E1p/K3lhT11aIIdZeBh16HPuv5u8exXluchK5b0uaw/xThw51xEp86CwV0DiDvyQRy+km
+	 pscLiI4SQy0qZc2kYu282TBt6yLlSXhhBqcF08R2sXqk6GxWo+j90t3f4F4oYcx99KoAy
+	 rV4ACoUxImegD4LwPPDToSPulMTeN56WpgsRRV8XEQFdM0de7tkk5ACLU30GJG1nWu454
+	 7Z9HyYxUnRxaqKx0Px77O5aiD8LqCrhHNk0IOhWsqNynRXL7m5dzBlHZV5NggrzFj/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dGF3sHsS;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 09F41606A31A;
-	Tue, 22 Dec 2026 14:19:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09F41606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g7YyIfg9;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=q9KEbh9k;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 071DF606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:20:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 071DF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dGF3sHsS
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5AE5E152B;
-	Tue, 22 Dec 2026 06:19:00 -0800 (PST)
-Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 364053F628;
-	Tue, 22 Dec 2026 06:19:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797949143; bh=VcxiOksb8rpeMTTNVor9HeSnENeYDYFkBVVvSXTb+Bc=;
-	h=From:To:Cc:Subject:Date:From;
-	b=dGF3sHsSui8JT+yKs8Buuh8N2iMQwW4yCBrVJx7mlkH3tp7N4mmPeChquPPrj1695
-	 sGHKE9dpYu7AgITHbCD3t9AAGig4Q3L9h3dJER+6L8pdUdmdFXMiE0f70vQRKFS2UJ
-	 k//+MfKco4xxUjmM7ynuYXQNS8jlpHokVvGviGtA=
-From: Cristian Marussi <cristian.marussi@arm.com>
-To: linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	arm-scmi@vger.kernel.org
-Cc: sudeep.holla@kernel.org,
-	philip.radford@arm.com,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	Liu Weibin <liuwb@xiaopeng.com>
-Subject: [PATCH] firmware: arm_scmi: Check reported parent IDs are plausible
-Date: Tue, 22 Dec 2026 14:18:44 +0000
-Message-ID: <20261222141844.1440799-1-cristian.marussi@arm.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g7YyIfg9;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=q9KEbh9k
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797949229;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yNdWn5Uzbq1Ooteq9jcSH60MG/GUqVp0KzOMTdLG3dI=;
+	b=g7YyIfg9FjpOC13q4HwoQh+yUQ1KqlMJzeSYJvgh0CQVC9q/PsteWB8hoU9F3W4CzlEz81
+	ZZ29k4pYLIhgYUZrtWZ04hT+F5ZX0qr14dxiYN3MbLNE6pA08q64WVTtNoWQajnp2k5Xbc
+	bI8/vRr3zzaEIX51RVhEmuvhgQUOTek=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-110-wSdQwUHGNxqMgBLuZRxiwg-1; Tue, 22 Dec 2026 14:20:27 +0000
+X-MC-Unique: wSdQwUHGNxqMgBLuZRxiwg-1
+X-Mimecast-MFC-AGG-ID: wSdQwUHGNxqMgBLuZRxiwg_1797949226
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4dddb4066baso949510f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:20:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797949226; x=1798554026; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:date:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yNdWn5Uzbq1Ooteq9jcSH60MG/GUqVp0KzOMTdLG3dI=;
+        b=q9KEbh9kphde7ypxXCrJxaBk3/mX9nXHphdhQxOHzYplBikfLmExwqWzLpw2IBxPz9
+         S6BnsbTO4HVfx6iYo/RFDcGPmjGK0K7E1v3Fzl1/WOhbLNHSKXGYj/6q1us0apkqQ7ON
+         LS/5rfCobS1omZby3wM4kgy+vEMFgZ3BgRS0I+97yJAOEj7yo85ZQyucP6NpryPyOYX6
+         hHu06n8JQUBtL49+rPPYxC4fUi/KMpyg48t9iPk0l4GXXIX63Ko4kgDULbh4o1xlbJ4/
+         sdjT4hmTedGcliCb1i2I7zBmXxs3PnlJiEVpn8Zp+chdFeurK8FT/B5QKT2k2ZkOOvm3
+         f/Nw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797949226; x=1798554026;
+        h=content-transfer-encoding:content-type:date:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yNdWn5Uzbq1Ooteq9jcSH60MG/GUqVp0KzOMTdLG3dI=;
+        b=HUur4GuTjoKPc0Ey/FuKuT1dzKxOXDYKIFgXlhSTRug9k41qPCu+vfiwqHicDjwTk4
+         qbeqvlQgch8gCvZQv36nl8RnrH29ZDqRQgX3+4GaLoc/yxzplvkEZQQLhR+CaNMPDgby
+         DL0D4/QMZl7ORBrld/X+cc+7/8s6W/3owoYJ5BoS6lg4ETJydEXQCPcQqZeuzMA6Ev4l
+         hMXJXyHcvPIxOi+wcIrq3Uz1kJclPn6aHAepoUE+d0/JKNyWVXiaDTaUf9UXuHM4Kwb/
+         Bl0yMz9lVRKQO7apFxKxSBR7A+UcgVXXt5BMhI1+PjjFkDOM3S4ZRbdcDK5WTiF4r863
+         5KIw==
+X-Forwarded-Encrypted: i=1; AL+hErFXvevRYFrqXhBz0XlbNLFG4fXMfPDxTuzJ2qS0No3P1hjvjKojBc8DN6zz8aNYkWkxI8zv5hWNj5vFCHY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVzCUbYr+upeowF5A28JE+bNAXi+xHFEfAja/vm0EUuihWK+D5
+	p7NvZpj7UYdv6Hs3/NTaxgzbVPNdz1DnbXNdbetMvAbfmT4dG1n1Uvu0nlKKDUtiE6ZYu9+So26
+	oMYcZLPmqBj53QHCQqfXAnMWntIQvxVrmkx/nwqDP9flX8ZNVgfB5dFhDoXqgPHHC+jnYylzLxQ
+	==
+X-Gm-Gg: AZFdTZe+8TeDxnPfqKe2UPm6+9ty8NJQf/oewzPVwgYYK+piy3hcxPD46nqMmMRLwSn
+	sfy8fF9aOacUGKtpFtOPH4XjOA1d9WOS1EScvuyXfcSyDi1hcg5uCiJk6gSi686bXdD9rmGxVHn
+	3MSNvZtk8R285EbYZ3kaSvfGHzN3KL/5eLNILhYm8yLz91z26JRnhGBscj8aX8moJ7U6GqzoJdT
+	V2uNEPdJy/AgnZPKDz4Ev2dK8GyAY1etQGm93VM3kuHu5OJ+jRHRhErQ2yWqWY/WRlcj9WTX/L1
+	An9WnpbjuUX12/rV12U/VSPJ3KsEUAekaYbLfSetEPxDcMU4YZCAX9zlsAw/BUEgMw6h0vwsvUJ
+	68RigGMO+DrTnLXDi06U+azsyjO9UTPM0O8O2h41N3OvcwC1oPGzm14dPOw==
+X-Received: by 2002:a05:600c:6995:b0:4bd:a1a5:4503 with SMTP id 5b1f17b1804b1-4bdcf80943bmr41296425e9.0.1797949226420;
+        Tue, 22 Dec 2026 06:20:26 -0800 (PST)
+X-Received: by 2002:a05:600c:6995:b0:4bd:a1a5:4503 with SMTP id 5b1f17b1804b1-4bdcf80943bmr41295945e9.0.1797949225934;
+        Tue, 22 Dec 2026 06:20:25 -0800 (PST)
+Received: from [127.0.0.1] ([185.168.96.228])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm306261175e9.13.2026.12.22.06.20.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 06:20:25 -0800 (PST)
+From: "Gabriele Monaco" <gmonaco@redhat.com>
+To: xyangxi5@gmail.com
+Cc: "Steven Rostedt" <rostedt@goodmis.org>, "Nam Cao" <namcao@linutronix.de>, "Wen
+ Yang" <wen.yang@linux.dev>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rv: cancel HA timer after RCU grace period in
+ da_destroy_storage()
+Message-ID: <hylki-4-6pAVnLt1mjzzctmv@redhat.com>
+In-Reply-To: <20261222120258.2507193-1-xyangxi5@gmail.com>
+References: <20261222102227.2480342-1-xyangxi5@gmail.com>
+ <20261222120258.2507193-1-xyangxi5@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,62 +118,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 22 Dec 2026 14:20:24 +0000
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
 
-Add a check to verify that the reported parent IDs are within the set
-of plausible clock IDs indexes.
+Hi Yangxi,
+On 22 Dec 2026 at 13:02, Yangxi Xiang wrote:
 
-Fixes: 77bbfe607b1d3 ("firmware: arm_scmi: Add support for clock parents")
-Reported-by: Liu Weibin <liuwb@xiaopeng.com>
-Signed-off-by: Cristian Marussi <cristian.marussi@arm.com>
----
-Based on sudeep/for-next/arm_fw/updates [1]:
+> Thanks for the pointer to [1]. Yes, this is the same issue; I missed
+> the in-flight v9 series when checking linux-next. Please drop my=20
+> patch.
 
-	commit 26bb8934b09e ("firmware: arm: scmi: Skip ACPI protocols absent from _DSD")
+No worries, it didn't land there yet. It's just getting increasingly=20
+complicated to manage disjoint contribution fixing roughly the same=20
+things.
 
-[1]: https://git.kernel.org/pub/scm/linux/kernel/git/sudeep.holla/linux.git/log/?h=for-next/arm_fw/updates
----
- drivers/firmware/arm/scmi/clock.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+> I chained call_rcu() into kfree_rcu() only to avoid calling
+> timer_delete_sync() from RCU callback context. FWIW, the comment in=20
+> [1]
+> also notes that timer_delete_sync() must not be called there, though
+> ha_monitor_free_env() still calls ha_cancel_timer_sync().
 
-diff --git a/drivers/firmware/arm/scmi/clock.c b/drivers/firmware/arm/scmi/clock.c
-index fdeb3aa32981..7f1dd56a34bb 100644
---- a/drivers/firmware/arm/scmi/clock.c
-+++ b/drivers/firmware/arm/scmi/clock.c
-@@ -238,6 +238,7 @@ scmi_clock_protocol_attributes_get(const struct scmi_protocol_handle *ph,
- }
- 
- struct scmi_clk_ipriv {
-+	struct clock_info *cinfo;
- 	struct device *dev;
- 	struct scmi_clock_desc *clkd;
- };
-@@ -290,10 +291,15 @@ static int iter_clk_possible_parents_process_response(const struct scmi_protocol
- 						      void *priv)
- {
- 	const struct scmi_msg_resp_clock_possible_parents *r = response;
-+	u32 parent = le32_to_cpu(r->possible_parents[st->loop_idx]);
- 	struct scmi_clk_ipriv *p = priv;
- 
--	p->clkd->info.parents[st->desc_index + st->loop_idx] =
--		le32_to_cpu(r->possible_parents[st->loop_idx]);
-+	if (parent >= p->cinfo->num_clocks) {
-+		dev_err(p->dev, "Discovered out of range parent with ID %u\n", parent);
-+		return -EPROTO;
-+	}
-+
-+	p->clkd->info.parents[st->desc_index + st->loop_idx] = parent;
- 
- 	/* Count only effectively discovered parents */
- 	p->clkd->info.num_parents++;
-@@ -313,6 +319,7 @@ static int scmi_clock_possible_parents(const struct scmi_protocol_handle *ph,
- 	struct scmi_clk_ipriv ppriv = {
- 		.clkd = clkd,
- 		.dev = ph->dev,
-+		.cinfo = cinfo,
- 	};
- 	void *iter;
- 
--- 
-2.54.0
+Yeah that's fair, we need to find a better way. The destruction path is=20
+currently a bit sloppy also considering other monitor types.
 
+I now had a closer look at your solution and I understand what you're=20
+trying to do. Though it's fairly convoluted, assuming it works without=20
+opening new race windows.
+Also mind that hooks are not populated for deterministic automata (DA)=20
+which share the header, so it isn't ideal to add delays to these too.
+
+The main issue here is how concurrent events can rearm a timer after we=20
+thought we cancelled it, so you're repeating the cancellation.
+The current reliance on the monitoring flag is also brittle in this=20
+context.
+There's already an attempt to make this more robust [1], which is=20
+adding other extra complexity though (new flags).
+
+I'm pretty much still thinking about how this is going to look like on=20
+the long run, but I appreciate suggestions.
+
+Thanks,
+Gabriele
+
+[1] -=20
+https://lore.kernel.org/lkml/20261201073453.56226-2-gmonaco@redhat.com
