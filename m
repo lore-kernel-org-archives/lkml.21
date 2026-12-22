@@ -1,80 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797921858;
-	b=YD/JmD4t2DuCllelRsR5SdMkhWDTF/iBo9Tvt4uSgqd6aHwmw+FrXilLGfGEYF2ZGJvR
-	 QAUorNQg5mGRvlfYSPqRHKF0HW8SkLDSL3apks0C/iWOzIbq3HF0VMDfxOTLmtBfWT/gi
-	 31jrucdSy8n/ut9N6rlVJlk3xiIZ8W4ttt0/uNhcd7AD+86v73nJh81GcFpQJKxOGM4St
-	 ImTljai+CVsRAMXsXk+XGwxT8D0VtlVELPAmUcmJl0phJPb5G1wUvK0BfiZa9izXX56ek
-	 rjHmva4+CPwDzDQR9I1jncsCwzcqt8vCuzPqQOlx9c3UTvgZD70dx/eEwIcahtFu30w==
+	t=1797921896;
+	b=OElNus4oqm3o9yf1SVH7pc7TDa60EKy2Z7AHYi5GhvVTpDciMHak/GOmkI2P0PfVESk4
+	 z6MGNbnT1+52DyJ+qGeK68G/yU7jEAVVXadZ82rxEKH0qSgKIygePHt1sAlOxcicVKcZ9
+	 SKuY09pnE4nWMheyqHr4t3mpnVRgdFJqs6crGTYY8JUQJtgFYtiz7HmlUgnu6DbqF7fsK
+	 TOhQG6M+xcbAb3GWMxcA/fHVD7OoCquRpCW0gsgYMFvL8nCFZwkB864JQs+9l5fOmZOLk
+	 OoLkHWgSWswK/g9ufpSq4AaTbtpIJbJxpPsWhC23j8HR+7lARvyjnAjLZDODShy1epw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797921858;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=1/u+yra9ZSw9XOsjJFPF5TGmmzQbBGhcF0deGGPd0UQ=;
-	b=QndrytfkqrdvYpe36khCZITbI32B3T09pSQH1V9vOFByONB/nYewnl6uUqBTro5kJ++Y
-	 roLNtuZHfj60RWnwqTu5lBNUpxSvgOeBculeh+HmAOXkIMTp7arEXUwsk0ZoX1/5f0Rcj
-	 rj1JFHircU3ejNykzGH46ODfmeKug/Il54hh4mVFzkLS3TJ272HlD0gXjypcCZb7CN9Is
-	 jEqXStRYjTr64VFXskdQ2HWuR7/gnfD/l17sIynGlLo53Donzj0Q/MJMHqf/5sfjBNakV
-	 RIoEVXXk4BRGx8Rctyyb0yLu8UId/ENlPdy6lGS6IWHuHOpoqdLfrlsH+EbJQr7UsPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797921896;
+	h=DMARC-Filter:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
+	 X-CM-SenderInfo;
+	bh=/iApS6Eti3sslk6Q2fagleXYoANJgs1RSemfwILF0zk=;
+	b=fie458YPNsffXPEOjVA/j1bVq/5J5jpMV/4qOt2MrSP8VvK5dPM+6DFEsNAhA0zqsYZB
+	 p9mzj1gXU6lhU6DcZMYxGhjn6WZ9iYJ+24VjuyvvMHqMCFCQlIzP620nxs/HNs1eVROpS
+	 NvY9HeQqHaU9+V0divbk64XAuU0h/opWJE8vH3hr7zodAdx8COzq6nYMLV/MqOTWreeAm
+	 vmjDd5P6vwWjKA9A50h3cZ1JDBITZvJeLathE477+ajdIgJiPPq6kVqjhwdexM3C34JVe
+	 zjq03OsdHy9lZe+y/LYIuN0Ctjog4U7tuZkQtlSwklBx4PP6cYVrF576vlxtgdnVOyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FcMJddyw;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0C8D606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:44:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0C8D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FcMJddyw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797921858; x=1829457858;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=1/u+yra9ZSw9XOsjJFPF5TGmmzQbBGhcF0deGGPd0UQ=;
-  b=FcMJddyw4cgS1yoU33PF3gFOBCB7mB0bOz3x031nTnv6o+yluhaCuUMp
-   BF1O1k+ePzhzuCRKosIYjC231a71t5yAsAUCGjPrYFb3MTqxWYZuEaiJW
-   UJF8eyb4Imo5PRQGu04Gl2XHDRYRE5QRNAoaonx80sPOCI1LYbUbCcazE
-   aWvM5700KwY7eZ+7yCYuqCrAEZvtS48A6ieaSWI9iiZsjfpQOqctLcyyP
-   rVBXG48MwUAe6CT+LMOCjmLMW97ggW+lj6VwrhduWnrmgE6A29HdCaS1b
-   5+VQzEBcFTQwdow7+ub62izPzwiOtdy4JbOn/hqhkBSTQdqF3Swjp6tHY
-   A==;
-X-CSE-ConnectionGUID: qy3/zENgR+uWaemO2soFGA==
-X-CSE-MsgGUID: gS73bLLpTwqZCTwg//WRgg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6623747"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6623747"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 22:44:18 -0800
-X-CSE-ConnectionGUID: RUuJf3jCRh6B4nQdU85Z6w==
-X-CSE-MsgGUID: U35W3adGST+fsv1snVteWQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="18900964"
-Received: from linux-pnp-server-11.sh.intel.com ([10.239.176.178])
-  by fmviesa008.fm.intel.com with ESMTP; 21 Dec 2026 22:44:15 -0800
-From: Wangyang Guo <wangyang.guo@intel.com>
-To: Hugh Dickins <hughd@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	tim.c.chen@linux.intel.com,
-	tianyou.li@intel.com,
-	pan.deng@intel.com,
-	Wangyang Guo <wangyang.guo@intel.com>
-Subject: [PATCH] mm/shmem: avoid false sharing in struct shmem_sb_info
-Date: Tue, 22 Dec 2026 14:25:35 +0800
-Message-ID: <20261222062535.39013-1-wangyang.guo@intel.com>
-X-Mailer: git-send-email 2.52.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32DD6606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:44:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32DD6606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from edelgard.fodlan.icenowy.me (unknown [112.94.103.63])
+	by APP-03 (Coremail) with SMTP id rQCowADncFxbHCpr2b2iAA--.9813S2;
+	Tue, 22 Dec 2026 14:44:43 +0800 (CST)
+Message-ID: <0caafd63511ec63af855d701a988a3dce6836ecf.camel@iscas.ac.cn>
+Subject: Re: [PATCH 2/3] drm/panel: feixin-k101-im2ba02: Use _multi variants
+From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+To: Michail Tatas <michail.tatas@gmail.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang	
+ <jesszhan0024@gmail.com>, Douglas Anderson <dianders@chromium.org>, Maarten
+ Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann	 <tzimmermann@suse.de>, David
+ Airlie <airlied@gmail.com>, Simona Vetter	 <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, 	linux-kernel@vger.kernel.org
+Date: Tue, 22 Dec 2026 14:44:43 +0800
+In-Reply-To: <aynCqixMmSfBTFm7@michalis-linux>
+References: <20261221140439.916486-1-michail.tatas@gmail.com>
+	 <20261221140439.916486-3-michail.tatas@gmail.com>
+	 <94456797a5a63946194f1a681c07163c68dbe57f.camel@iscas.ac.cn>
+	 <aynCqixMmSfBTFm7@michalis-linux>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,78 +62,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:rQCowADncFxbHCpr2b2iAA--.9813S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYq7k0a2IF6F4UM7kC6x804xWl14x267AK
+	xVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j
+	6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gr
+	1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2AIxVAIcxkEcVAq07x20xvE
+	ncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I
+	8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIE
+	c7CjxVA2Y2ka0xkIwI1l42xK82IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2AFwI0_Jw0_GF
+	yl4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK
+	67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI
+	8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAv
+	wI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14
+	v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxU7GYLDUUUU
+X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 
-Under concurrent tmpfs metadata workloads, struct shmem_sb_info suffers
-heavy false sharing across its first two cachelines:
+=E5=9C=A8 2026-12-22=E4=BA=8C=E7=9A=84 02:22 +0200=EF=BC=8CMichail Tatas=E5=
+=86=99=E9=81=93=EF=BC=9A
+> > > +	mipi_dsi_msleep(&dsi_ctx, 50);
+> > > +	mipi_dsi_dcs_write_buffer_multi(&dsi_ctx, cmd->data, K101_IM2BA02_I=
+NIT_CMD_LEN);
+> >=20
+> > Maybe this could be also converted to mipi_dsi_dcs_set_tear_on_multi .
+> >=20
+> > Thanks,
+> > Icenowy
+>=20
+> Hi Icenowy,
+>=20
+> This is changed to mipi_dsi_dcs_set_tear_on_multi() in patch 3 of the
+> series. I put it there because it is tied to dropping timed_cmds. If
+> you prefer it in this patch, I can move it and send a v2.
 
-- Read-only limits (max_blocks, max_inodes) share the first cacheline
-  with used_blocks and free_ispace. Every inode create/unlink updates
-  free_ispace under stat_lock, bouncing the line away from readers in
-  shmem_inode_acct_blocks() and shmem_statfs(), and contending with
-  used_blocks.lock during percpu_counter_sum() and batch flushes.
-- Read-only mount options (notably huge and noswap) share the second
-  cacheline with stat_lock and next_ino, causing heavy HITM stalls in
-  shmem_huge_global_enabled().
+Ah I didn't catch this.
 
-Place the read-mostly fields, used_blocks, and the stat_lock fields on
-separate cachelines. Although used_blocks keeps per-CPU deltas
-out-of-line, its inline lock and counters pointer are still hot on
-statfs and batch flushes. Move the rarely accessed qlimits into the tail
-of the stat_lock cacheline to keep struct shmem_sb_info within 256 bytes.
+Thanks,
+Icenowy
 
-On a Granite Rapids system running 64-client dbench on tmpfs (mount and
-clients pinned to one 64-core socket, 5 iterations), throughput improves
-by 15.5%, with no single-thread regression.
-
-Reproduce:
-
-  numactl -N 0 -m 0 mount -t tmpfs -o size=4G tmpfs /mnt
-  taskset -c 0-63 dbench -t 20 -c client.txt -D /mnt 64
-
-Signed-off-by: Wangyang Guo <wangyang.guo@intel.com>
----
- include/linux/shmem_fs.h | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
-
-diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
-index f89b4b151133..e30fb266ffaf 100644
---- a/include/linux/shmem_fs.h
-+++ b/include/linux/shmem_fs.h
-@@ -76,24 +76,28 @@ struct shmem_quota_limits {
- 
- struct shmem_sb_info {
- 	unsigned long max_blocks;   /* How many blocks are allowed */
--	struct percpu_counter used_blocks;  /* How many are allocated */
- 	unsigned long max_inodes;   /* How many inodes are allowed */
--	unsigned long free_ispace;  /* How much ispace left for allocation */
--	raw_spinlock_t stat_lock;   /* Serialize shmem_sb_info changes */
- 	umode_t mode;		    /* Mount mode for root directory */
- 	unsigned char huge;	    /* Whether to try for hugepages */
- 	kuid_t uid;		    /* Mount uid for root directory */
- 	kgid_t gid;		    /* Mount gid for root directory */
- 	bool full_inums;	    /* If i_ino should be uint or ino_t */
- 	bool noswap;		    /* ignores VM reclaim / swap requests */
--	ino_t next_ino;		    /* The next per-sb inode number to use */
- 	ino_t __percpu *ino_batch;  /* The next per-cpu inode number to use */
- 	struct mempolicy *mpol;     /* default memory policy for mappings */
- #ifdef CONFIG_TRANSPARENT_HUGEPAGE
- 	struct list_lru shrinklist; /* List of shrinkable inodes */
- #endif
--	struct shmem_quota_limits qlimits; /* Default quota limits */
- 	struct simple_xattr_cache xa_cache;
-+
-+	/* How many blocks are allocated */
-+	struct percpu_counter used_blocks ____cacheline_aligned_in_smp;
-+
-+	/* Serialize shmem_sb_info changes */
-+	raw_spinlock_t stat_lock ____cacheline_aligned_in_smp;
-+	unsigned long free_ispace;  /* How much ispace left for allocation */
-+	ino_t next_ino;		    /* The next per-sb inode number to use */
-+	struct shmem_quota_limits qlimits; /* Default quota limits */
- };
- 
- static inline struct shmem_inode_info *SHMEM_I(struct inode *inode)
--- 
-2.52.0
+>=20
+> Best regards,
+> Michail=20
 
