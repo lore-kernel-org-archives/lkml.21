@@ -1,75 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972621;
-	b=nDoe1vnPMqhHnsW8Q/40AmosBraa2FOpdzLGZKu96EOPi2djEPJC66rsB2CR+hEPNWvq
-	 Cm6SwNKx0wo8CgfMIUixRO+Tsn8nZKd+Y4FZ6tmbfe4hWddQk6OGWUOpXnQUCYNs1Cv1d
-	 x09ckHWIMap+o1bgPUX9jX2+r2sKZhuU1or65GxGpNgsg+WJGssFwnoEs4P6iA08P90FE
-	 FTXSSccReC8b2sdWehcQ43fIAwonIWV2JZKMaeMppBji9gmrq1f3ncAT8Jd9eRohbMkud
-	 Y9VR/3mJF/7Sc5wX6vnU+uDPpXtv1WKDoNB5OaZMcqNAUkI6TsYen+6qMcPJI3MzJuQ==
+	t=1797972632;
+	b=ettRJSyPpbgMOE9z6NO1WL9OqOfNGQ11RxgzUGRgMR1VGJvCh80D1mgH1aWDO0aO5mXW
+	 rQQISph5y5QaTovvjE6aGVOjMn9ltzozQSgRDXGLR18S0Tx/ICb2iLFjDPyo1W9XF6Tnp
+	 Xe3VVMkjbmfPo1/iYzkN4JXrJLen3hCFvPnAoauATg4iB+v7wjfdL9nbC9nb5hdBQshIc
+	 uQ6GO7O189Zi7WUPokGMGiaSHhubcdoZvViLmNhA7Pzugxyt80Ph9PgDtH61q3s/VrS2R
+	 bjJ1e6rML4VEawqMqMGaxbQgw6RJENm3YZ0xlZHnEenVUnOEPvnLd6kslGbBlMQbmRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972621;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972632;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=ctCdRA2xBthKziH+8dizxfSs6Zpg+GlVgZIt6cs9o84=;
-	b=AmQNqJTbH6Uz+c7lNjJ9GFtgNvj/E9nvUt4ilqhTasdZo1zfP7a6lZaIcIiwFv2ovrUp
-	 JlT528qNZ/3fXLKxCKaIx0gNpN8M90CO3t6+4selwmvXfTiwV0XaUM8/y6N0Cvzd4D8P0
-	 WaqP5VB3COfcwy854rZ6CVbn80FsU5ctCm+i/udblrsg1QZVe9vKWy+VPm3YjZT1mkUsu
-	 KR1nXLuLOu1s6On0owkIzUf0klDezzup+kKLLieIK1d7AFILLxRWl8fvjA73mITJWwKKL
-	 f+kN1Hawyi+jEJ1mQJ86bE53wLIvsdmEHueU60sDzDuAQRjZf995welDRuMBz1B+EsQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xyKmu+q9KBx3OZRmt/cBNMICapmDYQ60ACpHKA1apTY=;
+	b=tm9iwDn7AqkpbcOA0xPQHtIGnkHIE4hYYn1RKJEvwO8kgBEZm4eSMX0uokqWe8hCuDN5
+	 01NPtGnxffrY2RwiMwHUtFAJRuATKKP7yJkM7+RyywNPRz1eNpdkN6te7GLMUQpcnF7At
+	 DytatQBYfyjLEJF0Q3zxw1ZMmwAMWqpsqOJFeBovHO2Eub+wL1riGGzzeMVsR8LjvjrWZ
+	 AMKRqIFaq3xIrr9QdHylZGfNbGhYSil0cN4frawKpsYYTVo+S1pzooeSLoCtCBZmweB8o
+	 XFH4F+N7pk56q6A4FkqDM9rOPLXxdBXwBVUrW4xxFpd6NgWdt8FPAxS8AU/bm9hNj8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JILv5n69;
-	arc=none smtp.remote-ip=74.125.82.70
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jiHXMHTr;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC938606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:50:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC938606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFC71606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:50:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFC71606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JILv5n69
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b77be1cc6dso1474078c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:50:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jiHXMHTr
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ef43da58a2so126671f8f.3
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:50:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797972620; x=1798577420; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797972630; x=1798577430; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ctCdRA2xBthKziH+8dizxfSs6Zpg+GlVgZIt6cs9o84=;
-        b=JILv5n69hidWTG/1co9qG7DtDMx4eAroJEqCpp344eiWJRnQ6TVyHFIc114q+DSIMK
-         1ppdhaOzp+7MkuTbRZxPFLiN07To+0SiSSfp+60BK8lw4cXf3ydRM2cP21D5ntUhbHgV
-         F8zOVoNWTtyH1Ou3U2H6Ub4dGP0pZjST5T9KkM2AU0Ybrdlw6DGpfe33lMsdbCQ07xX0
-         gSqD/x3ws59As1sA0poNSIl9Vk+rivOu6HrGnEGFr59G6h5vZwoUzKy+ceTRgCnPrFe0
-         dclBkGAT4K9j3bjULeLWfH70VZj7k1ICetApR1EzL+kmantuqK/Ra5U15d5kce9rKdBT
-         6NlA==
+        bh=xyKmu+q9KBx3OZRmt/cBNMICapmDYQ60ACpHKA1apTY=;
+        b=jiHXMHTrjStZIcpMpvCAjdZsqjUxlm4t8bfpo3jP5k7S/paS9EjaXw1v3TS64M54kb
+         DOauHIHLqZsi1wj2qs5tJhoUhnYix6+U4WtUoR28n7pTqawJbsXnH7uvB7UICgINesbz
+         lg9xP5Vz6DHsPIOmc6N7awg5hqbm/T1s6D1c28OhSLEqGI/1ZHDiVZRYkJF+cCN6wVSp
+         TvjgBBFoRgAdYi6cHmjl/rWS8Ib9W7q7YE3/TMNH1TZ9A7Bu52gwWNBKCkVPatPGlvNf
+         CNEXkm+gPfI6xApYdxWjyfsqOF+FEu4m3ESaxAeS6h41U2B5MNWIedGxJIVECMw+Qdby
+         K8rw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797972620; x=1798577420;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797972630; x=1798577430;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ctCdRA2xBthKziH+8dizxfSs6Zpg+GlVgZIt6cs9o84=;
-        b=lIQD0egN/pGc3YKbFfqtQTg45bJdYDaUjNZu91DHmoTnfJzRGAVsIvquV+9jS6pM3v
-         usfFZJLQZbxFtea0qpL/Duiis/PMluv0Qlc5VMphVzCWJ+sCuSsbswdNK27aMDjtfcxn
-         M28WFFJzlMUlH4TVK4v19mszeU2Ps+2v9ohtwK5I4X4HNblaSJVbeBWdSyhZnCq1aMf+
-         Gm/pBMhdwvIxl4eE79HuPuHzVQ0gS5vxwz7ix1PMtsonK3p6c2XODrziX1QRObz/pk1/
-         RK8lpYxGP+F4cPI9SdVYF/ClL3dngDNlYwWBkQsU6srH34iafyAw5aSYQDggvVR++tOZ
-         iHiw==
-X-Forwarded-Encrypted: i=1; AL+hErGHs3bj9GsFCmUHzc6gN36l73e7jrY0zu0dffIinx1OD6L4YdBHttgYatuIzf6Dqc05/yoiAy1kByQOMyc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGe7Okky0Zda960v5uo3XADG3hEXsP5iVdPoZ9380ZDvCMX7D3H
-	3GLIU42FypjOXIEnD8jW0P8ObV2u5MNR9xqsyQ+nPTwdhdpLzeEAa1AqQuSKmhDXer6Z2vbx3Tb
-	PExzyJQ==
-X-Received: from dldyr27-n1.prod.google.com ([2002:a05:701b:451b:10b0:1c6:431:4d81])
- (user=weihsu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cc05:10b0:1bc:def4:fde0
- with SMTP id a92af1059eb24-1c9b98bd919mr2962948c88.24.1797972619465; Tue, 22
- Dec 2026 12:50:19 -0800 (PST)
-Date: Tue, 22 Dec 2026 20:50:16 +0000
-In-Reply-To: <20261222001432.2966576-1-weihsu@google.com>
+        bh=xyKmu+q9KBx3OZRmt/cBNMICapmDYQ60ACpHKA1apTY=;
+        b=YGmd6vlw6AXjp8q/Y1+TcL2IupS1gF/DPbEndeiAACnt+R+mxILm3k82KpK9yPtEwn
+         /MLfKcTQoei2EqZoPQc+MxxM7zry0RPv8X1AAcAjETtTf9UI60vavPoX/VsgedZ/54Zm
+         1jXQzkEPOV2Mp/xd9t8Z0QfZ26A3ewMwK6HyaNEnbsDhf5b1bZwjkfW8CNwWmYBmqKlB
+         yymb/2uo2Oe+SWWzdAxZxlrXt4oq2ckRFwdkTD0eBXZUS5eg3bgJwiuXb/m2A8Vc+Hwg
+         Tn/pHdRSVaoVek0YuTZoEBvROiKl6h51qzJb8tcfVjT40RbHbtkRDzjRj1sKe9otUFOX
+         cnJQ==
+X-Forwarded-Encrypted: i=1; AL+hErHP3tuvtIJJ1Xrcg3p5GHskTbhWgWl25f1wJVWpAhDFe3hv5zurxgWs1NABVDzgmCEAZ6mJc0o7kHDFqs0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYKWYIR0arduFjgkp1ltaPovJbPBgX6RQMNw7dXbJhXxxDJIWW
+	94JCrdeUFAm822Ni7HKkJciWMbD/oggYDsTg02t/zd4lrXyowVFzlWYh
+X-Gm-Gg: AZFdTZeCQeyZTsxnYmEL4VXpZa5Pf9OkoZLXHP3V3cTSvYAv4JVB9ki108CYFta+iyo
+	fq4yUVKzZn0WRb07OomFRk0pVbS1JFyF5WnJKPOzh2hnyviK+aH74CDrQodPyCG/OkPsrkZyYce
+	R9Hd5C4PYko3uF/qQmaTC+lh4gYn0aJuZYBBxZ1RBRYUbz6hFrDHipiBmK+ZiJaTwqhnFRQ5LHb
+	YIzSoxRCDsbCwqy4OZ88S9FFnb+TmOtxFGvlfPD1sU4TVz8pIdrWxpgrHZilN2sj161uRfMd6kb
+	/ov7i08Zf/FtVzrqcvS/H8ZH8LH5/a9HMzsFIKKEcza6+RtRO9SOuvXp791Df6o8xq3eTHA7mZp
+	ew8LQsPU/3bghTHdZDUE+uuCBzEVBdNFD482AoBtZObQO1IL8GrZTaMfFJ+xCYm+AjT/01wtx2T
+	8RziokyWRWLcz9uSsBjTNoVTaqM2JczczjdgI83vYf2fhs4pmtolmbH0x/kmXNOFhQN05Kg2wsM
+	4ow84xergGAvHXDht4h0++lrpZZHHirmO/aJpwYll751HWDK7QbVZxB7Fiox5a9dNlEPZHU8u4s
+	v2cq2OsA//9Hc6oVW+uHGEGbbVrK1KOhTJnNHQRzoyFLKYk/TFPgKFkzAcN8YRabdOFij4PGJ0J
+	oMTBGrO6Ng8ZKiUp9ygFsqGbaWJIeNm0cgV0=
+X-Received: by 2002:a05:600c:859a:b0:4bd:8f6a:97ed with SMTP id 5b1f17b1804b1-4bdcf808602mr51939965e9.0.1797972630173;
+        Tue, 22 Dec 2026 12:50:30 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm207041975e9.1.2026.12.22.12.50.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 12:50:29 -0800 (PST)
+Message-ID: <3fd8b506-2dfb-4974-9ddd-3b93d9cef4df@gmail.com>
+Date: Tue, 22 Dec 2026 22:50:28 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,422 +92,33 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261222001432.2966576-1-weihsu@google.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261222205016.99056-1-weihsu@google.com>
-Subject: [PATCH bpf-next v2] bpf, arm32: Implement 32- and 64-bit BPF_ATOMIC JIT
-From: Wei-chung Hsu <weihsu@google.com>
-To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Russell King <linux@armlinux.org.uk>
-Cc: Puranjay Mohan <puranjay@kernel.org>, Kuan-Wei Chiu <visitorckw@gmail.com>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Wei-chung Hsu <weihsu@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 RESEND 2/3] Input: aw86224 - add driver for Awinic
+ AW86224
+To: Gergo Koteles <soyer@irl.hu>, Dmitry Torokhov
+ <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Griffin Kroah-Hartman <griffin.kroah@fairphone.com>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ phone-devel@vger.kernel.org, ~postmarketos/upstreaming@lists.sr.ht
+References: <cover.1797256849.git.soyer@irl.hu>
+ <376da0046854828608e85c15b19d003629b57a7c.1797256849.git.soyer@irl.hu>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <376da0046854828608e85c15b19d003629b57a7c.1797256849.git.soyer@irl.hu>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Implement BPF_STX | BPF_ATOMIC | BPF_W and BPF_STX | BPF_ATOMIC | BPF_DW
-(BPF_ADD, BPF_AND, BPF_OR, BPF_XOR with and without BPF_FETCH, BPF_XCHG,
-and BPF_CMPXCHG) in arch/arm/net/bpf_jit_32.c. Unhandled atomic opcodes
-(such as BPF_LOAD_ACQ / BPF_STORE_REL) continue to fall through to
-notyet.
+Tested on a Motorola Edge 50 Pro (SM7550) with this driver on top of
+v7.4-rc5 (SM7550 support is not upstream yet). The AW86224 is at 0x58,
+with the reset line on a TLMM GPIO.
 
-Use C atomic32/atomic64 wrapper helpers matching the existing
-jit_udiv64 / jit_mod64 helper pattern in arch/arm/net/bpf_jit_32.c (and
-similar to MIPS32's emit_atomic_r64() helper calls). Dispatching via C
-helpers covers all 32-bit ARM sub-architectures uniformly (ARMv5/ARMv6
-with CONFIG_GENERIC_ATOMIC64, ARMv6K/ARMv7-A ldrex/strex and
-ldrexd/strexd, SMP/UP barriers, OABI/EABI, and Thumb-2 interworking)
-without duplicating sub-arch assembly loops in the JIT.
+The chip ID check passes and the input device registers. A 1 s
+FF_RUMBLE effect at full magnitude takes GLBRD5 (0x3f) from 0x00 to
+0x07 while it plays and back to 0x00 afterwards, and the motor runs.
 
-Non-fetching atomics (BPF_ADD/AND/OR/XOR without BPF_FETCH) dispatch to
-atomic_*() / atomic64_*() instead of atomic*_fetch_*() to avoid
-unnecessary full memory barriers (dmb ish) on counter updates.
-jit_atomic64_cmpxchg() takes (u64 old, u64 new_val, atomic64_t *ptr) so
-both 64-bit arguments occupy r0:r1 and r2:r3 and ptr sits at [sp+0]
-identically under EABI and OABI while keeping sp 8-byte aligned.
-
-Handle misaligned PTR_TO_MEM atomics flagged by
-bpf_insn_maybe_misaligned() (such as bpf_dynptr_data() or global
-function pointer arguments). On ARMv6/v7, ldrex/ldrexd fault on
-unaligned addresses and arch/arm/mm/alignment.c does not emulate
-exclusives. When maybe_misaligned is set, emit a runtime alignment
-check (addr & (is_dw ? 7 : 3)); if misaligned, skip the atomic helper,
-call bpf_prog_report_misaligned(pc), and zero any fetch destination
-register (matching arm64/x86 recovery semantics). Statically aligned
-atomics emit zero extra instructions.
-
-Tested on ARMv7 (QEMU virt cortex-a15, 4 CPUs) with
-CONFIG_BPF_JIT_ALWAYS_ON=y:
-- Verified all 20 32-bit and 64-bit BPF_ATOMIC operations, positive and
-  negative imm8m offsets (+16, -8), non-imm8m offset (+1032), R0
-  aliasing, stacked registers, and aligned/misaligned PTR_TO_MEM
-  atomics via bpf_dynptr_from_mem + bpf_dynptr_data (misaligned BPF_W
-  at +1/+2 and BPF_DW at +4: no Oops, untouched memory, zeroed fetch
-  result, and BPF_STDERR reporting when lockless SLUB kmalloc_nolock()
-  is enabled) on bpf-next via BPF_PROG_TEST_RUN (37/37 passed).
-- Also verified all 148 BPF_ATOMIC vectors in Linux 7.3's test_bpf.ko
-  (basic ops, side effects, 32-bit src zext preservation, all register
-  combinations, and all operand magnitudes): 148/148 jited:1 PASS.
-- Compile-tested arch/arm/net/bpf_jit_32.o with W=1 across ARMv7 (ARM,
-  Thumb-2, UP, CONFIG_FRAME_POINTER, CONFIG_BPF_SYSCALL=n) and ARMv5
-  (multi_v5_defconfig with CONFIG_GENERIC_ATOMIC64=y).
-
-Signed-off-by: Wei-chung Hsu <weihsu@google.com>
----
-Changes in v2:
-- Handle misaligned PTR_TO_MEM atomics flagged by
-  bpf_insn_maybe_misaligned() (per Sashiko AI review): store env in
-  struct jit_ctx and emit a runtime alignment check only when
-  maybe_misaligned is true, skipping the atomic op, reporting via
-  bpf_prog_report_misaligned(pc), and zeroing any fetch result on
-  misaligned access so ARMv6/v7 does not Oops in ldrex/ldrexd.
-- Add 8 aligned/misaligned PTR_TO_MEM test cases via bpf_dynptr_from_mem
-  + bpf_dynptr_data and compile-test with CONFIG_BPF_SYSCALL=n.
-- Link to v1: https://lore.kernel.org/all/20261222001432.2966576-1-weihsu@google.com/
-
- arch/arm/net/bpf_jit_32.c | 290 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 289 insertions(+), 1 deletion(-)
-
-diff --git a/arch/arm/net/bpf_jit_32.c b/arch/arm/net/bpf_jit_32.c
-index 16ae9c435..7ba45cfba 100644
---- a/arch/arm/net/bpf_jit_32.c
-+++ b/arch/arm/net/bpf_jit_32.c
-@@ -7,6 +7,7 @@
-  * Copyright (c) 2011 Mircea Gherzan <mgherzan@gmail.com>
-  */
- 
-+#include <linux/atomic.h>
- #include <linux/bpf.h>
- #include <linux/bitops.h>
- #include <linux/compiler.h>
-@@ -194,6 +195,7 @@ static const s8 bpf2a32[][2] = {
-  */
- 
- struct jit_ctx {
-+	const struct bpf_verifier_env *env;
- 	const struct bpf_prog *prog;
- 	unsigned int idx;
- 	unsigned int prologue_bytes;
-@@ -256,6 +258,111 @@ static s64 jit_smod64(s64 dividend, s64 divisor)
- 	return dividend - q * divisor;
- }
- 
-+/* Wrappers for 32-bit and 64-bit eBPF atomic operations */
-+static void jit_atomic32_add(u32 val, atomic_t *ptr)
-+{
-+	atomic_add(val, ptr);
-+}
-+
-+static void jit_atomic32_and(u32 val, atomic_t *ptr)
-+{
-+	atomic_and(val, ptr);
-+}
-+
-+static void jit_atomic32_or(u32 val, atomic_t *ptr)
-+{
-+	atomic_or(val, ptr);
-+}
-+
-+static void jit_atomic32_xor(u32 val, atomic_t *ptr)
-+{
-+	atomic_xor(val, ptr);
-+}
-+
-+static u32 jit_atomic32_fetch_add(u32 val, atomic_t *ptr)
-+{
-+	return (u32)atomic_fetch_add(val, ptr);
-+}
-+
-+static u32 jit_atomic32_fetch_and(u32 val, atomic_t *ptr)
-+{
-+	return (u32)atomic_fetch_and(val, ptr);
-+}
-+
-+static u32 jit_atomic32_fetch_or(u32 val, atomic_t *ptr)
-+{
-+	return (u32)atomic_fetch_or(val, ptr);
-+}
-+
-+static u32 jit_atomic32_fetch_xor(u32 val, atomic_t *ptr)
-+{
-+	return (u32)atomic_fetch_xor(val, ptr);
-+}
-+
-+static u32 jit_atomic32_xchg(u32 val, atomic_t *ptr)
-+{
-+	return (u32)atomic_xchg(ptr, val);
-+}
-+
-+static u32 jit_atomic32_cmpxchg(u32 old, u32 new_val, atomic_t *ptr)
-+{
-+	return (u32)atomic_cmpxchg(ptr, old, new_val);
-+}
-+
-+static void jit_atomic64_add(u64 val, atomic64_t *ptr)
-+{
-+	atomic64_add(val, ptr);
-+}
-+
-+static void jit_atomic64_and(u64 val, atomic64_t *ptr)
-+{
-+	atomic64_and(val, ptr);
-+}
-+
-+static void jit_atomic64_or(u64 val, atomic64_t *ptr)
-+{
-+	atomic64_or(val, ptr);
-+}
-+
-+static void jit_atomic64_xor(u64 val, atomic64_t *ptr)
-+{
-+	atomic64_xor(val, ptr);
-+}
-+
-+static u64 jit_atomic64_fetch_add(u64 val, atomic64_t *ptr)
-+{
-+	return (u64)atomic64_fetch_add(val, ptr);
-+}
-+
-+static u64 jit_atomic64_fetch_and(u64 val, atomic64_t *ptr)
-+{
-+	return (u64)atomic64_fetch_and(val, ptr);
-+}
-+
-+static u64 jit_atomic64_fetch_or(u64 val, atomic64_t *ptr)
-+{
-+	return (u64)atomic64_fetch_or(val, ptr);
-+}
-+
-+static u64 jit_atomic64_fetch_xor(u64 val, atomic64_t *ptr)
-+{
-+	return (u64)atomic64_fetch_xor(val, ptr);
-+}
-+
-+static u64 jit_atomic64_xchg(u64 val, atomic64_t *ptr)
-+{
-+	return (u64)atomic64_xchg(ptr, val);
-+}
-+
-+/*
-+ * Keep both u64 arguments first so old sits in r0:r1, new_val sits in
-+ * r2:r3, and ptr is passed at [sp+0] identically under both EABI and OABI.
-+ */
-+static u64 jit_atomic64_cmpxchg(u64 old, u64 new_val, atomic64_t *ptr)
-+{
-+	return (u64)atomic64_cmpxchg(ptr, old, new_val);
-+}
-+
- static inline void _emit(int cond, u32 inst, struct jit_ctx *ctx)
- {
- 	inst |= (cond << 28);
-@@ -1490,6 +1597,180 @@ static inline void emit_push_r64(const s8 src[], struct jit_ctx *ctx)
- 	emit(ARM_PUSH(reg_set), ctx);
- }
- 
-+static inline void patch_branch(struct jit_ctx *ctx, unsigned int from,
-+				int cond, unsigned int to)
-+{
-+	if (ctx->target) {
-+		u32 inst = ARM_B(to - from - 2) | (cond << 28);
-+
-+		ctx->target[from] = __opcode_to_mem_arm(inst);
-+	}
-+}
-+
-+static int emit_a32_atomic(const s8 dst[], const s8 src[], s16 off, s32 imm,
-+			   bool is_dw, bool maybe_misaligned,
-+			   struct jit_ctx *ctx)
-+{
-+	const s8 *tmp = bpf2a32[TMP_REG_1];
-+	const s8 *tmp2 = bpf2a32[TMP_REG_2];
-+	unsigned int jmp_misaligned_idx = 0;
-+	const s8 *rs;
-+	s8 rd32;
-+	u32 fn;
-+
-+	switch (imm) {
-+	case BPF_ADD:
-+		fn = is_dw ? (u32)jit_atomic64_add : (u32)jit_atomic32_add;
-+		break;
-+	case BPF_ADD | BPF_FETCH:
-+		fn = is_dw ? (u32)jit_atomic64_fetch_add :
-+			     (u32)jit_atomic32_fetch_add;
-+		break;
-+	case BPF_AND:
-+		fn = is_dw ? (u32)jit_atomic64_and : (u32)jit_atomic32_and;
-+		break;
-+	case BPF_AND | BPF_FETCH:
-+		fn = is_dw ? (u32)jit_atomic64_fetch_and :
-+			     (u32)jit_atomic32_fetch_and;
-+		break;
-+	case BPF_OR:
-+		fn = is_dw ? (u32)jit_atomic64_or : (u32)jit_atomic32_or;
-+		break;
-+	case BPF_OR | BPF_FETCH:
-+		fn = is_dw ? (u32)jit_atomic64_fetch_or :
-+			     (u32)jit_atomic32_fetch_or;
-+		break;
-+	case BPF_XOR:
-+		fn = is_dw ? (u32)jit_atomic64_xor : (u32)jit_atomic32_xor;
-+		break;
-+	case BPF_XOR | BPF_FETCH:
-+		fn = is_dw ? (u32)jit_atomic64_fetch_xor :
-+			     (u32)jit_atomic32_fetch_xor;
-+		break;
-+	case BPF_XCHG:
-+		fn = is_dw ? (u32)jit_atomic64_xchg : (u32)jit_atomic32_xchg;
-+		break;
-+	case BPF_CMPXCHG:
-+		fn = is_dw ? (u32)jit_atomic64_cmpxchg :
-+			     (u32)jit_atomic32_cmpxchg;
-+		break;
-+	default:
-+		return -EFAULT;
-+	}
-+
-+	rd32 = arm_bpf_get_reg32(dst_lo, tmp[1], ctx);
-+	if (off != 0) {
-+		int off_imm = off > 0 ? imm8m(off) : imm8m(-(s32)off);
-+
-+		if (off_imm >= 0) {
-+			emit(off > 0 ? ARM_ADD_I(tmp[1], rd32, off_imm) :
-+				       ARM_SUB_I(tmp[1], rd32, off_imm), ctx);
-+		} else {
-+			emit_a32_mov_i(tmp[0], off, ctx);
-+			emit(ARM_ADD_R(tmp[1], rd32, tmp[0]), ctx);
-+		}
-+	} else if (rd32 != tmp[1]) {
-+		emit(ARM_MOV_R(tmp[1], rd32), ctx);
-+	}
-+
-+	if (is_dw) {
-+		rs = arm_bpf_get_reg64(src, tmp2, ctx);
-+		if (rs != tmp2) {
-+			emit(ARM_MOV_R(tmp2[1], rs[1]), ctx);
-+			emit(ARM_MOV_R(tmp2[0], rs[0]), ctx);
-+		}
-+	} else {
-+		s8 rs32 = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
-+
-+		if (rs32 != tmp2[1])
-+			emit(ARM_MOV_R(tmp2[1], rs32), ctx);
-+	}
-+
-+	emit(ARM_PUSH(CALLER_MASK), ctx);
-+
-+	if (maybe_misaligned) {
-+		emit(ARM_TST_I(tmp[1], is_dw ? 7 : 3), ctx);
-+		jmp_misaligned_idx = ctx->idx;
-+		_emit(ARM_COND_NE, ARM_B(0), ctx);
-+	}
-+
-+	if (imm == BPF_CMPXCHG) {
-+		if (is_dw) {
-+			emit(ARM_MOV_R(ARM_R2, tmp2[1]), ctx);
-+			emit(ARM_MOV_R(ARM_R3, tmp2[0]), ctx);
-+			/*
-+			 * tmp[1] (r6) < tmp[0] (r7), so pushing both places
-+			 * ptr at [sp+0] and keeps sp 8-byte aligned across
-+			 * EABI and OABI.
-+			 */
-+			emit(ARM_PUSH(BIT(tmp[1]) | BIT(tmp[0])), ctx);
-+		} else {
-+			emit(ARM_MOV_R(ARM_R1, tmp2[1]), ctx);
-+			emit(ARM_MOV_R(ARM_R2, tmp[1]), ctx);
-+		}
-+	} else {
-+		if (is_dw) {
-+			emit(ARM_MOV_R(ARM_R0, tmp2[1]), ctx);
-+			emit(ARM_MOV_R(ARM_R1, tmp2[0]), ctx);
-+			emit(ARM_MOV_R(ARM_R2, tmp[1]), ctx);
-+		} else {
-+			emit(ARM_MOV_R(ARM_R0, tmp2[1]), ctx);
-+			emit(ARM_MOV_R(ARM_R1, tmp[1]), ctx);
-+		}
-+	}
-+
-+	emit_mov_i(ARM_IP, fn, ctx);
-+	emit_blx_r(ARM_IP, ctx);
-+	if (is_dw && imm == BPF_CMPXCHG)
-+		emit(ARM_ADD_I(ARM_SP, ARM_SP, 8), ctx);
-+
-+	if (imm & BPF_FETCH) {
-+		emit(ARM_MOV_R(tmp2[1], ARM_R0), ctx);
-+		if (is_dw)
-+			emit(ARM_MOV_R(tmp2[0], ARM_R1), ctx);
-+		else if (!ctx->prog->aux->verifier_zext)
-+			emit(ARM_MOV_I(tmp2[0], 0), ctx);
-+	}
-+
-+	if (maybe_misaligned) {
-+		unsigned int jmp_done_idx = ctx->idx;
-+
-+		emit(ARM_B(0), ctx);
-+
-+		/*
-+		 * Misaligned PTR_TO_MEM atomic: skip the exclusive op (which
-+		 * would trigger an unhandled alignment fault on ARMv6/v7),
-+		 * report to the program stream, and zero any fetch result.
-+		 */
-+		patch_branch(ctx, jmp_misaligned_idx, ARM_COND_NE, ctx->idx);
-+		emit(ARM_MOV_R(ARM_R0, ARM_PC), ctx);
-+		emit_mov_i(ARM_IP, (u32)bpf_prog_report_misaligned, ctx);
-+		emit_blx_r(ARM_IP, ctx);
-+		if (imm & BPF_FETCH) {
-+			emit(ARM_MOV_I(tmp2[1], 0), ctx);
-+			if (is_dw || !ctx->prog->aux->verifier_zext)
-+				emit(ARM_MOV_I(tmp2[0], 0), ctx);
-+		}
-+		patch_branch(ctx, jmp_done_idx, ARM_COND_AL, ctx->idx);
-+	}
-+
-+	emit(ARM_POP(CALLER_MASK), ctx);
-+
-+	if (imm & BPF_FETCH) {
-+		const s8 *ret_reg = (imm == BPF_CMPXCHG) ?
-+				    bpf2a32[BPF_REG_0] : src;
-+		if (is_dw) {
-+			arm_bpf_put_reg64(ret_reg, tmp2, ctx);
-+		} else {
-+			arm_bpf_put_reg32(ret_reg[1], tmp2[1], ctx);
-+			if (!ctx->prog->aux->verifier_zext)
-+				arm_bpf_put_reg32(ret_reg[0], tmp2[0], ctx);
-+		}
-+	}
-+
-+	return 0;
-+}
-+
- static void build_prologue(struct jit_ctx *ctx)
- {
- 	const s8 arm_r0 = bpf2a32[BPF_REG_0][1];
-@@ -1866,7 +2147,13 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx)
- 	/* Atomic ops */
- 	case BPF_STX | BPF_ATOMIC | BPF_W:
- 	case BPF_STX | BPF_ATOMIC | BPF_DW:
--		goto notyet;
-+		if (emit_a32_atomic(dst, src, off, imm,
-+				    BPF_SIZE(code) == BPF_DW,
-+				    bpf_insn_maybe_misaligned(ctx->env,
-+							      ctx->prog, i),
-+				    ctx))
-+			goto notyet;
-+		break;
- 	/* STX: *(size *)(dst + off) = src */
- 	case BPF_STX | BPF_MEM | BPF_W:
- 	case BPF_STX | BPF_MEM | BPF_H:
-@@ -2123,6 +2410,7 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
- 		return prog;
- 
- 	memset(&ctx, 0, sizeof(ctx));
-+	ctx.env = env;
- 	ctx.prog = prog;
- 	ctx.cpu_architecture = cpu_architecture();
- 
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
