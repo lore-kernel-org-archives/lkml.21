@@ -1,77 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934360;
-	b=DyCoMakK9fLHi2cC869NhypbslBZT9obbwjlh5HfiyuXV0wuYNrQThfnOcwZAdfjfXZ1
-	 vyYf4O7RvvPsTQ4KkswCIhHyrkUEWyo61zbl2XNJoFf6L9CU6UhCi00dgr1l0zhZ55Ql5
-	 QXkJbQWsuUHvpLIfX/gA6nYbIZmX+eJKyzRh52nw1L0CVlaGZV0iIDiCakMqj38w5VFUj
-	 4wmZ17I1MdHfLHIpVMhVVwh5uNoz5bCdf+bGWrASqydwWqNq79rhgcXrOZEiHHDAOisPd
-	 tLj7x9kXXcS4YVVzCTBJKZ3WETTMIrUAIMlbzErIFMAHs00goztih9OI52YxYb0okwg==
+	t=1797934441;
+	b=ZhKeGOPi6656sFiD24umBsPPQmuDqi4IHVzSAmcKyZlM7e7CubDyl2MHzjO429pxKYAg
+	 0it+BbGAXAeOjzj4sWhWGU5mPzuuuUtXx3AREFlzJpv0bGMJS7gkwkn31n/9JLJ6LxYgn
+	 +Jqc90sVXY+KCimm0btwPiTVZQVgeu2gOLbYHeBNPiC/ZNS2CG7eawejvIEODB+yS3NDT
+	 21mqv5h6EqPju2VIUv0DmIOeEjrajkcREBqU/pbcnBD72wp+veRcfzirGAB7F/qVxEhoD
+	 ZccTZsD5qrrXVpsTsm4V0ZpptxSC8DKdVsmFyLZWpcoGcoEfcTDZbV5b4zjCqVxMDnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934360;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=BpjvTNKot5QsviH3Stoq/a2rjdxP3grqFgzIdJ8XD5A=;
-	b=UXCqy2okTOAGGVsHxurcDw6U0KgGi8d70aZHNb8z1rqk4nkpkeR20SLSb3Vop35sQJ48
-	 xbe+3tZ3zPDsjXEIzMhpOitxxzcILxAyQrMYJszKw+Ckzs4k98vAOwFRBwRbHfQXOyBJ7
-	 jXIbPIk3I7PVqEP4kTXH646HDsR0JJI8wdjJuTNctFr2hu3h86K7ypOJQ1hhxzLxqXk5S
-	 MDE4/bQF0mQSFR1z9LytkNvYmVWtqx53a0HDb1/yv2cMP+TbnTJPVkpskQIMsHW9W2o00
-	 ucEAW+OqhE175hcaLr4f5N3pEtZBWuvumtu+pIRLNhimogA+1ULAwMW4LUvl8YcvnzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934441;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zqakZeVHMxfYj6/mhD4R/E5WkXSO3U4EPDPjF7GPNmA=;
+	b=H426xLAySrLV6pHIU8QyVePAxbmqmQ+GA3MiP7kBHOAV6mrWJ4Z4+KlD0F/e/Ow/lI1I
+	 AphxM7ejnRgPZ132FYKUOWcp5mWlbzOmfhFCnvgtXw9PX+p33cS9ZMvEyFHty3pIK0NiU
+	 6edSbavOGuLfSxvCrd9pPdmR1XNRTp5O733M86lzEdd+cRyYOpQx4Q/dcAPIc18dobD0S
+	 aKOsVno3Bz77/84PxZLGtOUmHjJqy4X7YFhf/rCEX5Y3Hu+j7NU9dDfAivZ0lJHVirw6p
+	 rCR3L5wnEJEO8j5LaaB5s4v7x8EeL9C4yILH9vt2eRmnn7p5fqZ4erYwaA7yxPnmDnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=IB4t18mb;
-	arc=none smtp.remote-ip=212.227.17.12
-Received: from mout.web.de (mout.web.de [212.227.17.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DLHoASeQ;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30A1D606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:12:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30A1D606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5757F606A334
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:14:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5757F606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=IB4t18mb
-DKIM2-Signature:  i=1; m=1; t=1797934357;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:cSu0fTjiDTT+NIwfSMoFtImbLOHL
-   5lADPyjKuBAg7f4FCKqMYHUuurUUvYawgSIbRkXlqZ/CPgD1xzSut1YD/VhlCYVRlKWlRHuMV0t
-   eOIJgxQxUU3GpvszO69Hsn8NrbXiHa3M6d1hM9CIIk1W0N5iHp71chWRzdDJu6/RnhLlCa1xKIs
-   L/7X8S9FWRLrQNV0QOuwfciv0RcgRbfW3Q6lrdYE4aQjSova3KkgXj/NxmYzjSJsxeUpbdtZgXy
-   a6zwPAOXLSYJ/rCf7NKFr/Nb2Z35wT8ht2OfYub1byxUQ3KRCoDldB+oDiFB+J60xeNyD+1BT3r
-   1iC9m2mg1uztjA==;
-Message-Instance:  m=1;
- h=sha256:
-   DkVyhhlz9veFlqDKgavXReuoh0j0CmohjArUPfAhnJ8=:
-   BpjvTNKot5QsviH3Stoq/a2rjdxP3grqFgzIdJ8XD5A=,
-  sha512:
-   6RMwSjvg9r2m5wvP5LD2MbMy8QHXXh9wvYOG6mqP0Yn3QYLwGvEhI27S6tJ8GlhGQpaoVnVuIZ6v5X4KUuVk6Q==:
-   1AD3MMDV8h1ceGfAUGVR/HS94cHR/T2Htt7JxVMWfBnjCXZ4nNVjzSfEXJVv33Bhanp2CCv8Wpjkf1GkgN2wiA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1797934314; x=1798539114; i=markus.elfring@web.de;
-	bh=BpjvTNKot5QsviH3Stoq/a2rjdxP3grqFgzIdJ8XD5A=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=IB4t18mb6ELTUtZdtWCbzNqoCSX6s0eIih6FoQEJXVYNGQpUNesemldYuHl9esn+
-	 Y4VimtQF3on1XlKLx4vo6AL1EZyfvEBnejawomDAapJ+/qL4EIxqTkEqCnH6/dTP/
-	 IHeenQ/in0H+qeUa5/hyk/8df+KQj1/j1gtMiMSwUcWG73YdcyI5UWPJQSVP0+mXK
-	 4RumBHHmpdy82zquBXDziKnuiS4CX7sZCDYoB/z5tFL0x/S4qxBB/A5+rwMjTy4De
-	 J7wkahYrgR12+pXqz7Rd0sNY3Je+r8S/5D1Vx7bDOz9B9059tDYA02ZQOvEy2/Fk2
-	 1vfi//ZU5YRhov4XWA==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb106
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1MzkOR-1ybVPv0BuL-00wdnf; Tue, 22
- Dec 2026 11:11:54 +0100
-Message-ID: <63edd275-939d-470f-bd6e-63b462650985@web.de>
-Date: Tue, 22 Dec 2026 11:11:41 +0100
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DLHoASeQ
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so6490265e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:14:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797934440; x=1798539240; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zqakZeVHMxfYj6/mhD4R/E5WkXSO3U4EPDPjF7GPNmA=;
+        b=DLHoASeQcTeEa5mjjQrn8sooFvT2QHJyQQDT5r3ro0afLi0cwc1AsMVpxOvjoOYtZA
+         L36vOjEiiD7DgOIBTqWfevRovcCmvaU44HTvSKIjPFBygBvUnBASZjfedrCH52wHXh3v
+         305ZGt713m1ZxVnhBsOVjTQ9ObIQx3AZT2YdeqZDN4AEG9OFP1mVnYCpe+hJcLz8HlK7
+         2VSYG8RXxzoFn21GauqXOX6AOKQ4D+leoI64uggqM/kqpBUN5z/I3o3uFBF3btWKFso/
+         QfqLZEyTnkSvYl/EO+QRMF+GZHqB3GyBZNWA1IgZRBr1MO2NPHIy9k6kpgRhVTZfiDno
+         Gq0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797934440; x=1798539240;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zqakZeVHMxfYj6/mhD4R/E5WkXSO3U4EPDPjF7GPNmA=;
+        b=ZTw92tzYn+2sfHwZcQKhLfiNoK3ADdc9KsLp8EiOCffLNaymPEM0HDR6owhqYVUJqI
+         bPmzv3dkKn60FQv3A6K02nkH9nPJJwYM0BtJAMSFcidYmkonVLl+DJtrK9E1BkzmD15A
+         j5AD5jhcCwkHXvx1IzfQvhrAvSH0WhwXCdBrZFjl8yWGKlYcutoB/ZdVFSTSTab+DiXI
+         YeSPXoasjM4h5Yb/+iFaKYs4y50a8STElbDxkgYW2RAhMG/nOaEpf3OO0a0ytUg61Xbl
+         EF1ah/8nQbF4Xl5E+gQGE/Tqbt24/FGlLFBM8QQsWOdHtXz1gM/Ycaz81CJ6DJFx8Ivf
+         YXjQ==
+X-Forwarded-Encrypted: i=1; AL+hErHkKiYyo7ovLDKtAbAoEkKIenb6sk8GftI78IvzpULU3vGUFp7AQ4ULNEJE9DAnoLv0Z+paydA3pQP1dpw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGi0A2aZGONOQiBjGDn4OJYZ2yRPagjWRExYZZAdrDrlqfr9F6a
+	fHsFk+bESuA287UoIsPMqye6zpfeeBTUzoR4PaVMltiWjS4VlbEyUjyew16SxacSALc=
+X-Gm-Gg: AZFdTZdGq2IHzsOeUYywdfoUZ5E5xX+NN9IA6oeAJ7d5/ZtgpfEC3fbXdq4PEtOYanb
+	Z67Fumf8Z878ZDofX6Hmu9zd7NcwvQa9nZ0HKMtOhM6aOrdj9oDPm2e0wTY+j4bs10AeqvoSgZ2
+	WzUAEmNNA0fRsVF2cjKoypuoNnwMyFdc/JZk4EHEyRNREtmr0h5gcFhe/CRHgpxawilyLUDq+1c
+	B66lhknhGl69y3FIaZuNM3prNWGit42cz6be/+mjN9mrbgf/hwRh5kpVVjtR+dbUs+/r5FpsDYy
+	yH9zFsFQmEL9UPeYa+x11+gg2zLoFkF9UjssoCgD+YRGCrTEfw45UySvuM2YuRep5/Uv2XfchcD
+	RMsL4wLEbSqH4N/08al1oIlgVKKrv9jD64a3sLRClfTytj4ScHyVhNyXo3Qm7auNKykR0up4TOg
+	iAmJCvL7hBiD2t0IwKP8R3C3HWVeI3dDTmAL14d3knwT1SRjuT9IyqWG+yzgkDjZnPUJa2F/U5p
+	o+idzjw+mirXBbI/l2SF6sWErwdQokbBb4Bc9thOxTksfasBPOeXK2jNd7+K2aGLQwtt+23GS0o
+	jW1vytCndTFvKw8iY8HhQAKgnd2pYyRAE8NcQiAc+EObgJlNyO4SB2fMLjDkB7gE9CugOs0Z0VD
+	w3y2ICItNUKnihS19FOytRjVFspJudFW6
+X-Received: by 2002:a05:600c:a0a:b0:4bd:a2c5:1baa with SMTP id 5b1f17b1804b1-4bdcf8abc58mr27820355e9.14.1797934439618;
+        Tue, 22 Dec 2026 02:13:59 -0800 (PST)
+Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101cc59sm249958205e9.4.2026.12.22.02.13.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 02:13:59 -0800 (PST)
+Message-ID: <f87d7267-8bcd-409f-aba2-53ecbb8355df@suse.com>
+Date: Tue, 22 Dec 2026 11:13:58 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,159 +94,104 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] dmaengine: switchtec_dma: check ioremap() return value
-To: David Maximiliano Hermitte <davemadmaxxx@gmail.com>,
- dmaengine@vger.kernel.org, Kelvin Cao <kelvin.cao@microchip.com>,
- Logan Gunthorpe <logang@deltatee.com>, Vinod Koul <vkoul@kernel.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org
-References: <CADy8qZi_9=oL2Su_dpmWan-=sYz137OhzS3XbWBhPRRRUdscGA@mail.gmail.com>
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <CADy8qZi_9=oL2Su_dpmWan-=sYz137OhzS3XbWBhPRRRUdscGA@mail.gmail.com>
+Subject: Re: [PATCH v3] rust: put C helper exports in a dedicated namespace
+To: peder.bergan@gmail.com
+Cc: Miguel Ojeda <ojeda@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
+ Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ Luis Chamberlain <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>,
+ Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>,
+ rust-for-linux@vger.kernel.org, linux-kbuild@vger.kernel.org,
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Wedson Almeida Filho <wedsonaf@gmail.com>,
+ Giuliano Procida <gprocida@google.com>
+References: <20261123-rust-helper-namespace-v3-1-b83e2923324b@gmail.com>
+Content-Language: en-US
+From: Petr Pavlu <petr.pavlu@suse.com>
+In-Reply-To: <20261123-rust-helper-namespace-v3-1-b83e2923324b@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:gbX4QVU+bGUNVoBGG76eNT1lFX1CdqH6XXP4/9cPfaLnEPt/n12
- s+jOmOqtXYpAI+Q14FUeLSA+OpqQc+qKBR8PcJ/+U99zxzWuqCrFN5ctx/X1/LJfQHgy6x9
- ZDQkxAG7ALJI8yjHHXCnfXpSlYZG1+twjG8pfL7kECQRxUrp6LMEIaj1lpaCgFmgvWhZVFj
- BnHLOM9Qy+9dtJ1Hfkrmw==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:uE1MUq77oiM=;jWVu4YhUfIX8AX++FTvEVM5ABOw
- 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
- NcjzmLykFShsxslBR0pkoJr+
+Content-Transfer-Encoding: 7bit
 
-> ioremap() can fail and return NULL. Accessing the device registers
-> without checking its return value may cause a kernel fault.
->=20
-> Return -ENOMEM on mapping failure and reuse the existing memory
-> cleanup path without attempting to unmap an invalid address.
->=20
-> Fixes: 30eba9df76ad ("dmaengine: switchtec-dma: Implement hardware
-> initialization and cleanup")
-
-You should use a long text line for such a tag.
-
-See also once more:
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Do=
-cumentation/process/submitting-patches.rst?h=3Dv7.4#n145
-
-
-=E2=80=A6
+On 11/23/26 11:46 AM, Peder Bergan via B4 Relay wrote:
+> From: Peder Bergan <peder.bergan@gmail.com>
+> 
+> The rust_helper_ prefix marks these C wrappers as Rust implementation
+> details. Export them in RUST_HELPERS so modpost can detect accidental
+> dependencies at build time.
+> 
+> Rust generics and inlining can introduce calls through ordinary Rust
+> abstractions. Have Kbuild mark modular Rust objects when the helpers
+> are out of line. The marker survives composite module linking and is
+> discarded at the final link.
+> 
+> When an eligible module uses an export from RUST_HELPERS provided by
+> vmlinux, have modpost generate the import unless the module already
+> declares it. This covers mixed-language modules such as kasan_test,
+> whose module metadata comes from C.
+> 
+> Suggested-by: Wedson Almeida Filho <wedsonaf@gmail.com>
+> Suggested-by: Miguel Ojeda <ojeda@kernel.org>
+> Link: https://github.com/Rust-for-Linux/linux/issues/216
+> Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
 > ---
-> Changes in v3:
-> - Reuse the existing kfree() path, as suggested by Markus Elfring.
-=E2=80=A6
+> This patch applies on top of Giuliano Procida's v5 series converting
+> the Rust exports to assembly.
+> https://lore.kernel.org/rust-for-linux/20261112121512.1670347-1-gprocida@google.com/
+> 
+> In a strict x86-64 build with DWARF-based module versioning, I
+> verified that modpost generated the import for modular KASAN and the
+> Rust samples that reference helpers. I also confirmed that modpost
+> rejects an external C-only module that uses a helper without
+> importing RUST_HELPERS.
+> 
+> OpenAI Codex assisted with coding, the commit message and build validation.
+> ---
+> [...]
+> diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
+> index 75374c64b8cc7..209a33e9ec8f9 100644
+> --- a/scripts/mod/modpost.c
+> +++ b/scripts/mod/modpost.c
+> @@ -29,6 +29,7 @@
+>  #include "../../include/linux/license.h"
+>  
+>  #define MODULE_NS_PREFIX "module:"
+> +#define RUST_HELPERS_NAMESPACE "RUST_HELPERS"
+>  
+>  static bool module_enabled;
+>  /* Are we using CONFIG_MODVERSIONS? */
+> @@ -534,6 +535,8 @@ static int parse_elf(struct elf_info *info, const char *filename)
+>  		} else if (!strcmp(secname, ".no_trim_symbol")) {
+>  			info->no_trim_symbol = (void *)hdr + sechdrs[i].sh_offset;
+>  			info->no_trim_symbol_len = sechdrs[i].sh_size;
+> +		} else if (!strcmp(secname, ".discard.rust_helpers")) {
+> +			info->has_rust_object = true;
+>  		}
+>  
+>  		if (sechdrs[i].sh_type == SHT_SYMTAB) {
 
-How do you think about to avoid duplicate source code a bit more
-also in the implementation of the function =E2=80=9Cswitchtec_dma_create=
-=E2=80=9D?
-https://elixir.bootlin.com/linux/v7.4-rc4/source/drivers/dma/switchtec_dma=
-.c#L1247-L1344
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Do=
-cumentation/process/coding-style.rst?h=3Dv7.4#n526
+Automatically adding an import of RUST_HELPERS seems to go somewhat
+against the current model, in which all namespace dependencies must be
+recorded explicitly using MODULE_IMPORT_NS() and these declarations can
+be updated using `make nsdeps`. The approach implemented in v1 matched
+this model better and I'm not sure RUST_HELPERS deserves special
+handling.
 
-Can the statement =E2=80=9Crc =3D -ENXIO;=E2=80=9D be connected with an ad=
-ditional label
-for succinct exception handling by another update step?
+If having modpost import RUST_HELPERS automatically is still preferred,
+I wonder whether adding a .discard.rust_helpers section to all Rust
+objects and having the tool detect it is necessary. modpost already sees
+the rust_helper_* functions and that they belong to the RUST_HELPERS
+namespace. That is enough to automatically add its import.
 
-Regards,
-Markus
+I realize it is meant to detect if a C object accidentally calls one of
+these helpers. Is that of practical concern? If so, should the logic
+also somehow distinguish C and Rust objects in mixed-source modules?
+
+-- 
+Thanks,
+Petr
