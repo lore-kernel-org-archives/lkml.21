@@ -1,97 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.123
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797953299;
-	b=FoZkHHFl9+fBBQgpuCRhSXjI/DcTXQlz6M5e9PW8yO2UD+w+a+Qdg3W75KZic3/4z9lA
-	 /yDzWF9DAmDfFArZXxcujsWYoqA2MmEDvMZR/2XGPTgdwpBxzNcmjVdp2Ne0AhSA3pqoY
-	 bEvJFOBuiWrSVufOWfXRQctPDYEOD1Fh2ltHAnSIgbmyNjgOe7taLNM/JlpkxXyAKDIMn
-	 +M7VFKEJU931S5Wak+q2dTKHa8SXrepD1F/eaMy+yo3Ie2MCFCu0azRwRLMajmQTzz5uf
-	 WtoEvvZF05a8Pl+3yggMePsvBcimrC2SEIlyMf5zuuTbXbne5X5vU572sCMFC73JVwA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797953299;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Eb3QQu2wndYqUY94QF0MWZigq8q3yn8ePB0e5u0NYMY=;
-	b=ggdtWV9jy1QBdm94AcRZ3siE3suQ26m6UsddbGFbZSoBZfzuc/+pGJ8Qm5Pz3+8Dr/Lf
-	 XoqbHd9QM6fkcZcfGjg1e3bJ7i0kMFHz4C0QXU0FhRzurfFjlW7B3Lnc/L8XxlB0lRmjJ
-	 4kUuXyEr7Og7l5jliTAvTyyqB7icnp5dWII+L4cOg5KvqFiiAxuejHPOEEuM2d4l9kD9b
-	 ZvQvnIafu6iTNH6nlsVYAw7yNiZVW6vJmq2ynxW1OAHFEAf/DlgfLJTSlpr1Al2DNU0p/
-	 cI2ZZYmtYKFiBl1HjDq3yZEDE7KK8qe75Tw8n0IIAwmgZF2acHzgWRMhIjLeN6nlO1w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=fGhNupoW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.123
-Received: from LO2P265CU024.outbound.protection.outlook.com (mail-uksouthazon11021123.outbound.protection.outlook.com [52.101.95.123])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.69
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797953386;
+	b=CfDRXvXngTR9O7BB6VsU5td0mw0odJZgx6ZdOAdtmNXJ4R+3UntV0LeBmPL2uLJ0b3b5
+	 qzJqnhrSdUjgMsUQ0B56eCvtpF4G7rkqHdndFh/82e5VRsdLHY1G0M9Fn+BLIomXMCxTO
+	 Jo25l9E4ZFa2kQknfAhAxlXbUFIoFyKsf3Ui2gVSo96/2pwon/eiufttehuN24YHN15C9
+	 DI9OEURS6ZIdcR0fr1leEnBi/SI1uZ1E3QR12J7xZiuze4p/2H/6greJ2Sh3+FKHSRz0O
+	 xMNWsj9xdzQOv63WE+c/1IIkLBGzyhsQ2h8fHIM/NWyUfvPPVo4Wxn57tB77bMumB0Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797953386;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=rIuEN5JUmQHdhfrSUEW7yJhrounUg58VE/LMMCcAZ68=;
+	b=UlUphkdSABY00Mn3z6qfj3LANIKEofuPtkU0J6gMV4tf9nWXciI4xnH6RD3yYNjOxuxO
+	 HYlCB79T1FFcCcdj/6wP7im28HiwhYlGdrjUZmWAaiMwDz1m4FaewoQYcVQxuAUel02s1
+	 9YIG6aBXiHJDYabF3sDiu3qvkQJ9WjmW5plzg7CxLx90g/qcq1xn8prdyOQWy6TrgFzKH
+	 apcEwhtoYZnHMvdDjmcA3Ul4atNIF5ovKes/Mx0V/1pUzJODA2W7QCsnYvhPyzMcPB4di
+	 cEfdBThLb2+mecTq0DK4vVRLCvZX817ESpK0DivGmvzjeVJluMKRTIq5AVxf14tl+hw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jglow.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cyzl0yQF;
+	arc=none smtp.remote-ip=209.85.208.69
+Received: from mail-ed1-f69.google.com (mail-ed1-f69.google.com [209.85.208.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3369606A337;
-	Tue, 22 Dec 2026 15:28:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3369606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6843C606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:29:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6843C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jglow.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=fGhNupoW
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IikQgZqEpcH4WR6XnbNH/cVgqvoAHTf2XN3sjQB+ntF40sfkE3djMtKX3Z+giiNpkrbRRrqW1A96+PzayXYaJRORklwUF+Goy1F55seuSEClerarPuqlwLKTlIew/Uvt2GsMkXdS8nj10znUGCHKI1VefeoexE+WtlLEv5r/2Ks2wbEhAfi2D80OrE5ZCK2C3bUgi/t+cm2z1tFZVbYxRjqDDygcVdb/mXJBQ9jsIvDhoAnNG8q7ptBezO9f0C1/nxdFivNoQNn+wre7QbuRx2H/4Sbxk1COvTLT6+qOxJTAAmEKA8j8qEGjdWMQp+Z7Vsgip+HLba6L2Aq7DKHB7w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Eb3QQu2wndYqUY94QF0MWZigq8q3yn8ePB0e5u0NYMY=;
- b=Zr5Y5lT7T/T8e6KFjNTuSXDprQyqzK8OqSWnVZ/PQtRsQc4UI34BBjxwNX8+yrO1DLIxj3XTGp0I9xulFe4Mj6okuOuK2//YB0UeioYT8aSe446oIh0oVtKL5vpm2F5hj+kRXHwRcdk/riM4P78WsSiJ/w3gKqR19BN4TK92+jLuzzhX2h88f+Ev+bX848m1dAVUpJUcl8Aat+udTZDbA3D5k6I04j5sPtGFFGW13LSyzgWaWc0SmCeZz0sqv4vDob5DHR7GG32CPh2W8FwM0sNLkDOcNC2tMAEL8p7I9He2gWR96ah8pxw2Q+k9VDAVwpLWoUVDMNi1mcQ2KwUk8Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Eb3QQu2wndYqUY94QF0MWZigq8q3yn8ePB0e5u0NYMY=;
- b=fGhNupoWtRVGaFSfBWxOuW85xYsTvU1bqoEhGDR1eTaq/8A/WlgwCPW251vyvErH9p+CTyRK1/zQ1nXrW6p7O+5QTUgX4TCj1ZA4FtGsJfmW2wdpmAp3ZdZmbSUL2WnVVXBoMEILaHlGALwxnnvMUHBH7mrZKWa4+zZNCvY0Ue4=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by CW1P265MB8736.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:27a::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Tue, 22 Dec
- 2026 15:28:14 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
- 15:28:14 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 15:28:13 +0000
-Message-Id: <DNRD9076JC0N.1DFUPOAXE522C@garyguo.net>
-Cc: <linux-pci@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] rust: pci: restore the adapter's remove callback
-From: "Gary Guo" <gary@garyguo.net>
-To: "Danilo Krummrich" <dakr@kernel.org>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <ojeda@kernel.org>, <boqun@kernel.org>,
- <gary@garyguo.net>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
- <a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
- <daniel.almeida@collabora.com>, <tamird@kernel.org>, <acourbot@nvidia.com>,
- <work@onurozkan.dev>
-X-Mailer: aerc 0.22.0
-References: <20261220174130.1567383-1-dakr@kernel.org>
-In-Reply-To: <20261220174130.1567383-1-dakr@kernel.org>
-X-ClientProxiedBy: LO4P123CA0061.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:153::12) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cyzl0yQF
+Received: by mail-ed1-f69.google.com with SMTP id 4fb4d7f45d1cf-6bb067d094fso1074892a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:29:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797953385; x=1798558185; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rIuEN5JUmQHdhfrSUEW7yJhrounUg58VE/LMMCcAZ68=;
+        b=cyzl0yQFkky/nLA0nU7hVupmW+cquKyAodcOgAFe6A40KKrI2UMdMBlRbbGb3e8+fk
+         Ql5aHB+NO0/E3WZcQ/GITSNAM+e5q0ZtEWmtt57WrpGGKRLguxZhkrE0p0KDgplSRPx/
+         DYQxGdK5hjNXkOZk3R2LSWDaSl891xgY30orcXoqDyYIcZY8Ug+QrpzTiHYwAAwiAhlq
+         wVNRYxyafiWcOgirjyx9jgQnUzXLBdrSjtMxYZJi/fY7L4OQsNFPOp2qgJYtv0SprjTU
+         I1fXIl3fL2euE05HtzagFEp4SUET2scj4qjSWdUAKij6PMSAZDl3Ws7Fq/0WZfKYjszL
+         BqYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797953385; x=1798558185;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rIuEN5JUmQHdhfrSUEW7yJhrounUg58VE/LMMCcAZ68=;
+        b=NwP2QRHnO1exhK2oDsAfwxZnb+Va3TqCTFCH+J5xVToDxzdmZkcG14gpl7BwU8HOC9
+         73c3y9HkbbHhYJx8oRiMWNKpqeTj7PpZMB8bPVWOPIHHw3eU3/lK2tu5tsbvl6rGEdwt
+         Sdt6FXIOOfasPN6+zkY2NilbQ3XDMkXrKhnfc/1OW26sC2mShS9aFVzEHFljgNTcZoSU
+         ahcyY+dv8hyQAhXPnOuyP8B0iNXmbFVg+36tFLlhnLd0WTES0pgMFpH1hzjz0VfUERza
+         UnCMKEjq1ZMeRXIU5hvzhKbb9cRoI0yY95zKzkuVsLuZe/FgmRlBpJlA+zTKquc6r/sT
+         bsUQ==
+X-Forwarded-Encrypted: i=1; AL+hErHCZIPz6TjZQOaveIHQJtftT1svj8ovJNYyn5UNpqE+KpcIzoBlPxtZVY/hZYzMZMsAEUH2u28WuFPeXH4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHac1Wj9E7hfBKcwNgyGOgWQkheKAt9aiZKV9Ewhn8mQUT2j1MM
+	8gcVGTApQo1REjhc94QtMuQzzQ/kj6jQXoaeCxQ/zDBRo/SOP0NhCfJVsTilFbFpGSvRdUkWQFI
+	EGg==
+X-Received: from edcmr17.prod.google.com ([2002:a05:6402:cd11:b0:6ba:be12:6cc4])
+ (user=jglow job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6402:2b92:b0:6d1:34e5:37d0
+ with SMTP id 4fb4d7f45d1cf-6d2672331e8mr2301325a12.19.1797953384521; Tue, 22
+ Dec 2026 07:29:44 -0800 (PST)
+Date: Tue, 22 Dec 2026 15:29:30 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,106 +75,87 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CW1P265MB8736:EE_
-X-MS-Office365-Filtering-Correlation-Id: 754fe5d4-1a5b-4861-0fd9-08df604031c2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|366016|23010399003|1800799024|7416014|376014|56012099006|921020|22082099003|18002099003|261028144727099003|261009223027099003|261022105027099003|261021121427099003|261102123227099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	OnoBzmku8/WL8x+8LW5NjyjWpy6aXi6eSyrsGYfhiYzKlP/pk7U+BdWSBMXLLSq9mqCCfx1pcSqbiF/R9QIUEYGAmd7/aARO39Akvcs56ZtZnxfRaJR8c8x0w81DM43gNnBZJu+uVDFVAI3aljA9BSwx1zeRPaj0ZiXhByX1lTFVWrtxo2zthQ4p3TPSgAYqy0Az3zRMaGLZ0vAxduYRMD+rpJ1a5XRtlvTsI0LNCbnc4YAOuh17d2k1uHfcdosLzaCTrq8r272uKK/PQgAM/41t6YNVQH8dEAXtDpA8qAUEezQmWWv3SYL68f72C6WZlsSmR90zQy55C2STfdDliqunOrhVh+hMnbnTVSPgj4reAeneezAw5aHZas1HQqyLm/TZhqU4WaJj6ehOJkgcHkCXXGcBLHv+uOr/UNEqGq6tBU2Y7iC/P0arp69ir517zGc/aJgOhsb9/QY7ypw1hXO/b4y6Lr94pauLGMlI/EeRxJAVNBpZ0/UkkQvs7N6xLmbonrxHBOsgv97AfPXYgTcJEexGxtF0wDHAnQ0J/h71eiGOO861nOQpcTzT5iWhIagQywEiozsAZbjm/V7pil3L9fX4vj7MhGEBSsOXZd50tXdtq2Tb1WTktSG+ovbJC/FCrMpyAlsf21Okqi07GMsGNxdBID7mU6DCq69rNlPyx9/DS0k9wGIY6o7MNMKap0SmgnFlaaeGK15ROtChaw==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(366016)(23010399003)(1800799024)(7416014)(376014)(56012099006)(921020)(22082099003)(18002099003)(261028144727099003)(261009223027099003)(261022105027099003)(261021121427099003)(261102123227099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ZzFreFBTeDN4L2dkdnlvQkh0bVdMWlhxZWpDZ0FnWm1CZWo5Y0wwSkhQZVFB?=
- =?utf-8?B?ZFJuOVJ6NDQya2dneHY0TGZ2OTZYOGdkYjBpZHppaU9CYi9ndWEybEZONURM?=
- =?utf-8?B?KzNCRklzNHA0S2NFSGRWdzJ5NDd6aFoyUmxYTTdBRXZyVG14YzhXaHdPKzZ6?=
- =?utf-8?B?TG9iNGg5akJzeDRlR3JybVduYzlFYmlmK1pYMjhYLzc5aS9iaWdYN3phazho?=
- =?utf-8?B?MU9jRFhxbHJmemhLdGF3RmxBMTRxNk8rYi80cGsxZVhwRWpEYWJEdWpOMEY0?=
- =?utf-8?B?UXYvcUJFYmo4ZllEVjFjVGxRbFEwWFU5eVc2U29mZVJZaVdSOUN6TkhYK0lP?=
- =?utf-8?B?TUtWZEZFSmd6ZE80djNBaGlrenhaUmVsUStwcEx3dmttNFByRExqTG92Umwz?=
- =?utf-8?B?TEdzVG13MXhSTHVGakliZEwzNTZzTGlLSVBhSGlBREFyWkRVcklMakRyNTBU?=
- =?utf-8?B?ekVOSkwrYWJ3TGFiRGJqRTVFSVJ3dzJJR1dlWGExQUlKNnBYRDBqWnNBN1Bx?=
- =?utf-8?B?WTZ0TkE0TEtTOVR1VkliUDRsa3VqaDA5RnBBYzMydzE3RnViMXVMMUk5TGRr?=
- =?utf-8?B?a3N1cWtrVndRSlo0UEZDYitjbThOS0p3N1BtcEVncC9qY09rQnRHUjh4U1NG?=
- =?utf-8?B?cTZXeFZCU3AvRXFPTW41T0Z4YWtpeFBLakcrY2dPMWQ1OUFLSDB5Zms4em1Y?=
- =?utf-8?B?dEo4VHdETWhidkdzTGNXZU15VVRPQ2RzbVZXc09RZGtTUXIwdWM2bXdDbUpE?=
- =?utf-8?B?ZWpSV2UrSmNzNkM4SVNzWGxDY1dXc0wxSXA3V1hXNldTSjdqVWYwcWpBQ3kr?=
- =?utf-8?B?MHpHeDZoMzBjdXFLQnJrR0x0cC8rb0Y2bHo3SHRodEVqKzFva1BtK2F1aS9Z?=
- =?utf-8?B?elZYbkpWbE1SWEVsY0c0bTF5d0hxcDZrV040TzdKRzBSQlJRV0twRnhsRnE4?=
- =?utf-8?B?MnAvN05OYXVqZTZ6QUpFYnE4S3VzTlVqTmwwMFJNSHpqckZkNzdIN2NQWVN0?=
- =?utf-8?B?NFpyY1p5cXdSeU56Rm1xN3BNSTd3ZEljcmsvdVJxckNnbkhJUjI4dXM2dEYw?=
- =?utf-8?B?eXpKc0hJcE5HTGp6VlJXWjM0QWZaRmpjUzhEcWxqenJDMmZ0S2ZHSm5MdWVG?=
- =?utf-8?B?dGlDWGxnWHN0eGZTSklmVi9KeU5wOWJGbEw1NnRrNEt3MWtSSU1TcFN1Z0po?=
- =?utf-8?B?WU1qdVFhT09xMjJFQlFNS0tySHM0ZVN2TkoxSi95SlFQSmlNNkp2UkxEYW9k?=
- =?utf-8?B?YVVCdW5mUFFKOHJXQk93MWtXNU1vL3FqOEZOUGd5dEZpZ1VKTmtKUkNHN2Y5?=
- =?utf-8?B?alpTa1pJSXRyY2tNcEtyU29VRDBocWV1L3lYWFJISUQvdm5PdmRsQ0xWanYw?=
- =?utf-8?B?OCt0c2tOc3VIa3FYUnZ4aWQ3ZmN0UFgrL09vSEg3bFJMVTdtcjJaNDQzcVQz?=
- =?utf-8?B?MWM3czFrK3hxV2RGS01QMytYWW1sS3l0dG4wOHNtRkppMGRxTXRCN003R2d1?=
- =?utf-8?B?VjhIMmN6UUJ0YWJMN21EcnhWRlJRY2pDMkpPMTBMWXpTZVhjaTVGcjJHQytu?=
- =?utf-8?B?QnRSNFF1bVB0MnNYZkxhL09OSE44OVZvc1Y1dmtSV3dqSVVLUTdiNG1sY1p5?=
- =?utf-8?B?cjg4Y0czek5tSnBnRTdZdE1UOTZxWkFCRG5rME1vaUFpRnd5MlNrZTJiUVpN?=
- =?utf-8?B?a0l2S2NzZCt1Rys5VlllZmNDQ3ZLTkxMUEZnQmc3Q05uQ3EzQjcxYkdHd1d0?=
- =?utf-8?B?bHRRelFXR1ZJcDZ4dE05aXR4WWJxM3h5U3VpSEx2L0tEeU5JZ2pEbWlBazR0?=
- =?utf-8?B?QW02TDMyZHZ6S2tacTdJbnBsQWY3ZkErbWFlenpVUmtTQTV4a3AyaE1JdDl2?=
- =?utf-8?B?aWtTZXcvZjJlYkJLc1VNVktYMVZwWlJpZjFYKzE1Y0hxRFFhUWc3VktmWnhh?=
- =?utf-8?B?RXBiS0FBbHBROXBxaUZjb1kyK1ZpbjRoUUpJbjRRWU0vUmxMMDhrbHUxNUVI?=
- =?utf-8?B?ZVJQKzBmbHc1OUEwazZwYWs4WFRxRTd6VGhha0JUWVh0VFhTRkY4K2Jjd0Vu?=
- =?utf-8?B?L2dQOGczUmh6dTJGaGJWbkpsTkJKZEVWTGFVMEluRkFxckNvU3dIWnpnVnJE?=
- =?utf-8?B?ZzRmRXJKMnQ3UWl2eXRSMG0rMXY2V0FvTUcrcWRINkcxVG42Q1pyQks5NlVG?=
- =?utf-8?B?WmhDS1hEL0w2RVJCRzFFbkdGMDNQUG5aTnpaU3RsMnVhZnM3WkdleWFoNEZI?=
- =?utf-8?B?eGlBbGcvNHFFUCtRSTN4S3gwN1lVcEtsQ1VyNEI5VUVRSTdtSEVha1l4ekR2?=
- =?utf-8?B?YWlDaTMxOTY4WDVoZnNxcEVNRENjb2tRNnIxa0wrVU1yRVE3UVNtZz09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: 754fe5d4-1a5b-4861-0fd9-08df604031c2
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 15:28:14.0412
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: WhEnQhBHJ7eC9L93gDpln+h5qndp+pR7s0eWl75DQYl5xtFhT5mbZ6Mu9IYUzfu4OIwA0fXMK9yhm+3Jo3L4fA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CW1P265MB8736
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261222152931.4063677-1-jglow@google.com>
+Subject: [BUG] pmdomain: core: Overlapping runtime suspends can leave a domain on
+From: "=?UTF-8?q?Jakub=20G=C5=82owacki?=" <jglow@google.com>
+To: Ulf Hansson <ulfh@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>
+Cc: Brian Norris <briannorris@chromium.org>, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun Dec 20, 2026 at 5:41 PM GMT, Danilo Krummrich wrote:
-> Removing pci::Driver::unbind() also accidentally removed the code added
-> by commit 5120ea00f3f7 ("rust: pci: drop driver data before remove
-> returns").
->
-> Restore the adapter's remove callback to obtain and drop the driver's
-> device private data early.
+Hi Ulf, Rafael,
 
-It looks like you need this for serdev too. I am building linux-next today =
-and
-get a warning=20
+We've seen this on multiple Google Pixel phones: a shared power domain
+stays on and wastes power after its last two devices runtime-suspend.
+Both drivers drop their last reference and both suspends succeed. On an
+arm64 development board for another Pixel platform, a two-device stress
+test reproduced the problem in 337 out of 3,000 rounds.
 
-    warning: associated function `remove_callback` is never used
-       --> rust/kernel/serdev.rs:174:19
-        |
-    126 | impl<T: Driver> Adapter<T> {
-        | -------------------------- associated function in this implementa=
-tion
-    ...
-    174 |     extern "C" fn remove_callback(sdev: *mut bindings::serdev_dev=
-ice) {
-        |                   ^^^^^^^^^^^^^^^
-        |
-        =3D note: `#[warn(dead_code)]` on by default
+The problem seems to be when genpd checks the state of the other devices
+belonging to the same domain. genpd_runtime_suspend() calls
+genpd_power_off() while the caller is still RPM_SUSPENDING. That's why
+one_dev_on allows for one device that hasn't finished suspending yet.
 
-and the the remove_callback `serdev_device_pause_rx`, which looks needed.
+Suppose A and B are the only devices in the domain:
 
-Best,
-Gary
+  A                                  B
+  RPM_SUSPENDING
+  genpd_power_off() sees B active
+  drops the domain lock
+                                     RPM_SUSPENDING
+                                     genpd_power_off() sees A suspending
+                                     drops the domain lock
+                                     RPM_SUSPENDED
+  RPM_SUSPENDED
 
->
-> Fixes: 9e6b9ff01bf6 ("rust: pci: remove the unbind() callback")
-> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
-> ---
->  rust/kernel/pci.rs | 24 ++++++++++++++++++++++++
->  1 file changed, 24 insertions(+)
->
+The domain lock serializes the two checks, but B can take the lock
+before rpm_suspend() sets A's status to RPM_SUSPENDED. Neither check
+can power off the domain, and once both devices are suspended there's
+nothing to trigger another check. The domain can stay on until the
+next resume/suspend cycle.
 
+I reproduced this on the next branch of the pmdomain tree
+(c27fbf5a02c3).
+I've included the KUnit reproducer in a reply to this email. It first
+checks that the domain powers off when the two devices suspend in
+sequence. Then two workers on separate CPUs each call
+pm_runtime_put_sync() on their own device. The test waits for both
+puts and any pending domain power-off work before checking the result.
+
+The test is timing-dependent, but I hit the race in all ten runs on
+QEMU with four vCPUs, between rounds 3 and 21.
+
+In each failure both pm_runtime_put_sync() calls succeeded and both
+devices reached RPM_SUSPENDED. In five separate instrumented runs, I
+confirmed that both calls to genpd_power_off() counted two devices as
+not yet suspended in the failing round.
+
+I tried queuing work in genpd to wait for the suspends to finish and
+retry power-off. With that change, all ten runs completed 2,000 rounds
+without failure. That still leaves genpd scanning its device list,
+though. The domain lock protects the list, not the runtime PM state
+of the devices on it.
+
+A PM domain provider can't rely on matching ->runtime_suspend() and
+->runtime_resume() calls to track which devices are active, as the
+runtime PM status can also change through pm_runtime_set_active()
+and pm_runtime_set_suspended(). genpd instead checks
+pm_runtime_suspended() for each device in the domain, but as the
+example above shows, even correct reads can miss the last suspend.
+
+ACPI, for comparison, keeps a reference count for each shared power
+resource (drivers/acpi/power.c), so it doesn't need to inspect the
+runtime PM state of other devices to determine when the resource
+can be turned off.
+
+Would it make sense for the runtime PM core to notify interested PM
+domain providers of transitions in and out of RPM_SUSPENDED, or
+would you prefer to keep this entirely within genpd?
+
+I used an AI coding assistant to write and test the reproducer, and
+draft this report.
+
+Thanks,
+Jakub
