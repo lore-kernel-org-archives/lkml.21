@@ -1,101 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946509;
-	b=Mzn6ZUf7LsvKJlclY4j9Xxi5gZ+TGH33O9wKwRMFlJCj+BPKc9B9xQhog1aR9Cs0ZxG0
-	 NtujrvBYd4iCv47nVPZqoAz4GbBN/DD5H/v5a9gwfi17D4izqusP8ZtTJp7Df4fqYDnwL
-	 UbpGEHzI0l/PXRnLPSwd268kNKjcHe61OADehJefAJbnfe9qBVCM/9HAT+tMAvkOpzg5y
-	 siUNwjlZCzvttyfIOJYAfhGgH60CsjxD1rkFTP6Srzl9B0uotfzjin5e4/QQcheGZdht+
-	 zOcycCvii3yqqvbkiHPu9exK8Y+Ba55e/UE8rIaBafsHqj60voMiuFeHhRvDwU7BzIA==
+	t=1797946511;
+	b=fCz/kQnQ3tCJ2EA+dMIfHNAlM7raPOl/lOQHABirIX0yyhjFAB/8VRRM3TlWxh0/Twkq
+	 9RswWgm+IN9z91foEDhBh4TU4vGwSgoLsxwGwe0/6+EPe8onZKkLfzlVVKcgcPtD8/ytI
+	 3o3Pxnz4+STqQuEouT/lWAv73qZn1qlb0HWm4JhBWfZY7dXy3j8wnrSfoLz32YsAggxhi
+	 2Dj2hSzyKMdGOzNpWsUUJNK2DEdhlQsQvyJR/EP2Cc+vRSTVjQkip0M+kPpczCEPVt6Lh
+	 GNw+f+OxN3Z0t2srgs9GcOu1W2EuMj8LZ/Z0KpizR92ElZyKv2Pdokzu+JMLf8OfM/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946509;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=MxmT5oNnKXaOaqRTqKwIoqC49TNiE5si+FogIk4fvj0=;
-	b=xvOkzgAONh8YVzmudPW5uz4OnxP7fBjJOBZ7ae84pSUHBaX/LtH/nKwdGT+kRL3FZpix
-	 jku9othAsxPaWBcI7U9lDpEDEqNl3LrS9BVIfPBhtCtMw2g3mulJDGzvK56YLDjeo2u+G
-	 thA7m5sHrSlkyuJwTLUmWa0X4i/iCZuMmaDSsd9s9jVcXpzDbqrT5XtmFq3Sp87mgFbdJ
-	 OGlB5Y6O6sdET6vQBdXhlDYvaKGNnvoq0W3TmkgarF/yx9vcre8RlZw0SAc7eLtbGRtco
-	 kP7wk//p31+CEoI+/wJY3OeBTzH5Ie0kPxgbksfoOTtAMAI8g3EKBbhzNSDFeU1hTlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946511;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=S1lQGUZ8RvbJleZPBxJf0fLyeb+TlMva1RwcRSIwpYk=;
+	b=0xkcOnWjcKZQkuxohT8kvHjc1lll3Hj2yQpiop5VSosiyyeBw+hLcggxo0plIGTYkxoC
+	 j4NDfaYrnwT6PdNwh3MOVeVs6vq/RI1nsjIZ74fmQtTm9mkANLQH/1riQJYktd6oEAIks
+	 llPYcdExKfBey1CBD8EvZaHtiAgEb93x60Q2NcEkjLIbKGLfbOpUUULpBJRrIBH78v9kr
+	 hEPpXyQ2g8tWjA1CNuSnT/GGZRDhePlkqHBavuuxSQKcnAxtKdbd11m17q9c2WyFScDts
+	 EXHpYbnDayqAJaI8XtYFrBQ1/oqn2QzRh0aLpchZ/bjtJIBfujmtaFemuGwm1RFVALQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XtAnzgqb;
-	arc=none smtp.remote-ip=209.85.222.48
-Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com [209.85.222.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nm4G8cb3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B71A3606A687
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:35:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B71A3606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74446606A682;
+	Tue, 22 Dec 2026 13:35:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XtAnzgqb
-Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-9a3962e0ca3so124221241.2
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:35:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797946508; x=1798551308; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MxmT5oNnKXaOaqRTqKwIoqC49TNiE5si+FogIk4fvj0=;
-        b=XtAnzgqbRnaKgfWhdYKvttE9tvBhggkRCVEYFBhV5BsErGICfKpXnryunMJUOLM6nm
-         P+hEbu75q63NMkjTxKoNM2PSbFWT6KGNycllmQaWlAVMB+zAwD2n7lGn4FBIapnxRCyJ
-         yJtf52vAleBsY2vFBEwCnqD6Y1KkLuUIVoX9slotAjKToMa7cOdd7q85YJxZSEl3HWi2
-         nxuj7JbxLldsORrBv2XOwEHoReFsk7pn+9QO8XCo6hz9k8Eb3y00frgxWrH1+zucd5Qy
-         xFTCO27ZmVh7zmf6+fCa+XXfYd0zEoNgKASIjCiY9uJW6Ji0XKFQ06kuKRkygz8S5cII
-         4XxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797946508; x=1798551308;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MxmT5oNnKXaOaqRTqKwIoqC49TNiE5si+FogIk4fvj0=;
-        b=RsuulcdTYkxKrUhQWtfuGrGtMlUBLCoA5YULgCCqls5/tkW0YB71MBXH1qkQwC7cxD
-         N9xzRnX3hoga1+3Lcfjx9+Y5jWtXQdwK4r+lVsdUF3/n+9M1oQkcazIuMjsOgITK4Vu5
-         lOJ5y9GOQAo4pEqRNJFN8uKs9jQ47+9qrw7xwU0bAxGxRIjjsN4TH9+1Rqj6xFfAvHBw
-         rZJEH8DvxC61T7o6Gxy4QeF/CLVcl8xMkDktRpM2rXjaBCaal/Vn4Rqw7jEcfFX2Iwvx
-         YbB9qOISECqDU039UkwHhOVY/bPVFQVMUtoYyT1ZNx4P+evHTtEvhtKQz8wsDk2dESC2
-         fz/g==
-X-Forwarded-Encrypted: i=1; AL+hErHEUj3x0hm/aO1uykgOQmpYCgbbVQGzzgNi1z7uZFudGTahdci3HSxQ9wzfpr6sLoYgChrzV8wPMe3MmDc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF+vbvNaEIsRoDWHv12VBLnwDcwEa3nv/RStq7qZ9fTvPj+1kMU
-	nHwi5fWtxfbofMcvtZS7EERVHEVupt1Bgs++uUZnlnQld3hSBPF9iBDu
-X-Gm-Gg: AZFdTZf7fFcDrgevEZHTNuo7WB8SmpD/jV2H4If8w93+lkPE1rHjvdxqxpcLnRpGQN3
-	/73pZhcocfayC/U8IYr1RfaCYsMDeNQtXYfRtQwkDSSqQgzAiDxhBzBpVWYPfkytO9JGWINgmJq
-	PrAbuvAFAcbXJMHEj+s8vVNVudvX4fO+a1naQnuQocvMQDvIFAMwDq6diKfUaF0OOjVzRjJiFj5
-	3ElyuQZQLUBQMghDJ6FURAapZLIAcG87vYR79qbTkzW3A5a1RpT2B4EiMwQnC2ySU812U934acx
-	iaVDK+f+Fgj/PnP54vCC9mAXXlP7ZwddASwDpWAB0Jqe9CPRlm1lPhRNEkhn4+CNmqGBAqup7Da
-	J6qqLG9BKqA7O2eppsB3aQarFip+sXjRYMuDxalnd4DoFCdEaJ5y6WJi/o5XbaGoMvIEvdN3Vp1
-	4i8HtwQ0caOZLC6fKP/l2pMk6AxFgm5vloPfZoHg8djS6FUQcypQ0YtkgOgJ8CPXQ7BVmAPrpb6
-	9X0XhXYDDQLvMik6/oMFB2oJqLurhI7cd/CvlRSxjU86p2FcfoEggvlaKmslXlgwIaGcHVYqwMz
-	R/72AmX3Cr2JObTMBPzKcxGOU97893j6+2yC4AQmUACO7eHQCdTOLl3k+6C5xfu7etTzal7K9FH
-	bFHU6WR8mYzQEwQ3UfDGtJ5bjvcGbA9G0Q6wD9HWvCzpGMPN3eMZStfPmXjsw0BUja+CiSfvnV7
-	p6g+d5/l6ArWLCxQcAqVZ536Y=
-X-Received: by 2002:a05:6102:6444:b0:79c:99ea:2c9a with SMTP id ada2fe7eead31-7ddbffe5806mr521180137.11.1797946507561;
-        Tue, 22 Dec 2026 05:35:07 -0800 (PST)
-Received: from kernel-test.us-east1-b.c.kerneles-bugger-518311.internal (218.176.24.34.bc.googleusercontent.com. [34.24.176.218])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd908fb1b3sm3153205137.10.2026.12.22.05.35.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 05:35:07 -0800 (PST)
-From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-To: kelvin.cao@microchip.com,
-	logang@deltatee.com,
-	vkoul@kernel.org
-Cc: Frank.Li@kernel.org,
-	george.ge@microchip.com,
-	Markus.Elfring@web.de,
-	dmaengine@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nm4G8cb3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B9691F000D9;
+	Tue, 22 Dec 2026 13:35:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797946511;
+	bh=S1lQGUZ8RvbJleZPBxJf0fLyeb+TlMva1RwcRSIwpYk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Nm4G8cb3f9mK97DSOE8kYOgog7lupdHg2tw3ofSoai3MIjs5BqcXAMvXoB5Q1DKT9
+	 +l2n0Y0IYCq3PYcPslIF6T9JU2lIpe9O6ZmZkSyl8b9srRBhKnq/ttehlqSvMEy4mZ
+	 uROSOH+gsUqpcyuAsY/+hwUJpUNvZhJdty+76m66BuwzLqXDv4Vf9qvWwoIfX+mxoJ
+	 6rnZLZiCnwKoW+7jucbizTfNcfOV+BcfR4bHt6M4uX5JtQLU0rVvrQMsJHfkM208jZ
+	 oCNJLz82AFWXdWW1QAPxOo7rMrbLT8uRdsFrZwXX8iOX4SvyD5atDLPlf1QT5bVjOr
+	 NJY7MuYZ40hbw==
+From: Puranjay Mohan <puranjay@kernel.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: Puranjay Mohan <puranjay@kernel.org>,
+	"Paul E . McKenney" <paulmck@kernel.org>,
 	linux-kernel@vger.kernel.org,
-	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-Subject: [PATCH v4] dmaengine: switchtec_dma: check ioremap() return value
-Date: Tue, 22 Dec 2026 13:34:47 +0000
-Message-ID: <20261222133447.3504-1-davemadmaxxx@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CADy8qZi_9=oL2Su_dpmWan-=sYz137OhzS3XbWBhPRRRUdscGA@mail.gmail.com>
-References: <CADy8qZi_9=oL2Su_dpmWan-=sYz137OhzS3XbWBhPRRRUdscGA@mail.gmail.com>
+	rcu@vger.kernel.org,
+	Boqun Feng <boqun@kernel.org>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Matthew Wilcox <willy@infradead.org>,
+	Christian Brauner <brauner@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andrew Ballance <andrewjballance@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Andrea Parri <parri.andrea@gmail.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	David Howells <dhowells@redhat.com>,
+	Jade Alglave <j.alglave@ucl.ac.uk>,
+	Luc Maranget <luc.maranget@inria.fr>,
+	Akira Yokosawa <akiyks@gmail.com>,
+	Daniel Lustig <dlustig@nvidia.com>,
+	linux-arch@vger.kernel.org,
+	lkmm@lists.linux.dev
+Subject: Re: [RFC PATCH v2 14/15] samples: Add a cache on RCU pseudo-transactions under one mutex
+Date: Tue, 22 Dec 2026 05:34:19 -0800
+Message-ID: <20261222133421.1669848-15-puranjay@kernel.org>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261219155230.1085431-15-mathieu.desnoyers@efficios.com>
+References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-15-mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,80 +94,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ioremap() can fail and return NULL. Accessing the device registers
-without checking its return value may cause a kernel fault.
+On Sat, Dec 19, 2026 at 10:52:27AM -0500, Mathieu Desnoyers wrote:
+[...]
 
-Return -ENOMEM on mapping failure and reuse the existing memory
-cleanup path without attempting to unmap an invalid address.
-Consolidate the -ENXIO error handling.
+> +	if (READ_ONCE(cache_failed))
+> +		pr_warn("an allocation failed, which stopped the writers\n");
+> +	cache_free_all();
+> +	return 0;
+> +}
 
-Fixes: 30eba9df76ad ("dmaengine: switchtec-dma: Implement hardware initialization and cleanup")
-Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
----
-Changes in v4:
-- Remove the blank line after ioremap().
-- Consolidate the -ENXIO error handling.
-- Keep the Fixes tag on a single line.
+cache_init() returns 0 whatever the checks found.  A copy of the patch
+15 sample that commits the hash unlink and the list unlink in two
+transactions, and ends the same way, loads with rc=0 after counting
+5952478 missing entries.  With SAMPLE_RCU_TXN "depends on m" and
+nothing that loads the module, a regression that this checker would
+catch only shows up if someone loads it by hand and reads dmesg.
+Could it return an error (-EINVAL, say) when bad, missing or stale is
+nonzero or cache_check() fails?  An allocation failure can stay a
+warning.  Alternatively, cache_tail_fn() and cache_check() could become
+a slow KUnit case, which would then run with the rest of the suite.
 
-Compile-tested on x86-64, Linux v7.4-rc4, with W=1.
-No runtime testing on Switchtec hardware.
+> +	if (!err)
+> +		msleep(duration_ms);
 
- drivers/dma/switchtec_dma.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+The whole run sits in module_init(), in an uninterruptible sleep, and
+module_exit() is empty, so a run can't be stopped once started.  A run
+longer than hung_task_timeout_secs trips the detector; with
+duration_ms=150000 I get
 
-diff --git a/drivers/dma/switchtec_dma.c b/drivers/dma/switchtec_dma.c
-index a386c3a28..31c11c176 100644
---- a/drivers/dma/switchtec_dma.c
-+++ b/drivers/dma/switchtec_dma.c
-@@ -1262,6 +1262,10 @@ static int switchtec_dma_create(struct pci_dev *pdev)
- 
- 	swdma_dev->bar = ioremap(pci_resource_start(pdev, 0),
- 				 pci_resource_len(pdev, 0));
-+	if (!swdma_dev->bar) {
-+		rc = -ENOMEM;
-+		goto err_free;
-+	}
- 
- 	RCU_INIT_POINTER(swdma_dev->pdev, pdev);
- 
-@@ -1283,16 +1287,14 @@ static int switchtec_dma_create(struct pci_dev *pdev)
- 	chan_cnt = readl(swdma_dev->bar + SWITCHTEC_REG_CHAN_CNT);
- 	if (!chan_cnt) {
- 		pci_err(pdev, "No channel configured.\n");
--		rc = -ENXIO;
--		goto err_exit;
-+		goto err_enxio;
- 	}
- 
- 	chan_cnt = switchtec_dma_chans_enumerate(swdma_dev, pdev, chan_cnt);
- 	if (chan_cnt < 0) {
- 		pci_err(pdev, "Failed to enumerate dma channels: %d\n",
- 			chan_cnt);
--		rc = -ENXIO;
--		goto err_exit;
-+		goto err_enxio;
- 	}
- 
- 	swdma_dev->chan_cnt = chan_cnt;
-@@ -1329,6 +1331,10 @@ static int switchtec_dma_create(struct pci_dev *pdev)
- 
- 	return 0;
- 
-+err_enxio:
-+	rc = -ENXIO;
-+	goto err_exit;
-+
- err_chans_release_exit:
- 	switchtec_dma_chans_disable(pdev, swdma_dev);
- 	switchtec_dma_chans_release(pdev, swdma_dev);
-@@ -1339,6 +1345,7 @@ static int switchtec_dma_create(struct pci_dev *pdev)
- 		pci_free_irq(pdev, swdma_dev->chan_status_irq, swdma_dev);
- 
- 	iounmap(swdma_dev->bar);
-+err_free:
- 	kfree(swdma_dev);
- 	return rc;
- }
--- 
-2.43.0
+  INFO: task insmod:238 blocked for more than 122 seconds.
 
+with cache_init() in the stack (and a panic with hung_task_panic=1).
+Starting the threads from module_init() and stopping them and
+reporting from module_exit(), as rcutorture and locktorture do, avoids
+this.  msleep_interruptible() and stopping on a signal would be the
+minimal fix.
+
+> +static struct task_struct *cache_start(int (*fn)(void *), const char *name,
+> +				       unsigned int i)
+> +{
+> +	struct task_struct *task = kthread_run(fn, NULL, name, i);
+
+name has no %u, so i is dropped: every lookup thread is called
+rcu_txn_lookup and every writer rcu_txn_writer, although the pr_err()
+below prints "%s/%u".  Recent clang with W=1 flags it too
+(-Wmissing-format-attribute here and -Wformat-extra-args at each of
+the three calls), which fails the build with CONFIG_WERROR.
+kthread_run(fn, NULL, "%s/%u", name, i) fixes both.
+
+Also, nr_lookups and nr_writers are clamped to CACHE_THREADS without a
+word: ask for 64 writers and you get 16, and the report doesn't say how
+many ran.  Rejecting larger values, or printing the thread counts,
+would do.
+
+Thanks,
+Puranjay
