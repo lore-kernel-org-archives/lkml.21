@@ -1,56 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.41.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797951804;
-	b=KJENpo1U7A6aKStk52Bep5Zpys0ualw/LdNkDWDxQTyPbNjhHqeLLprHeh3oWRofZLDK
-	 HznG7NROohux7ueHEzQnQs70+Rmbi8n+9NRpQY6emd37lv2oqUVJQJIHUiba9U3vZ+UYR
-	 TelhVTh67eQXy4ubI1YmUG9hVeuAzVcHnR7lXDGD7GP3dFgKSLj0bpkOPz0R7U8jWG4u8
-	 Okq4DJY2T/Mc8pGVnJIq6xwiPc0arXHK29A1Bk84Xu6vBtkP2Fcwmhhb1rcL4bgwLa7pb
-	 YU8yFXrkWQiKP+3ocuKO8RykTAzZEGtQxgI8XooIfOYjyCjn6jzPNVfRxJgo8a3hutA==
+	t=1797951819;
+	b=r7Tfmd32g9GtOq3KqjPDa88zICH8+GPOotzzg+vqbYGYOeR6T+y65p1zHevzH4ONIO+8
+	 vpe0rypUnxdG9tVR38iLUhIHzZgyCe0ufq/I0ND6toA1nu8nP1ueUFUXXB6JhKHVJCoCC
+	 GHP+YaIoVaLb5eoe4idwwk+RMk4Vi4Wgrqx49BMcDmOZQYYkb++l48KKF0PIyXdUtN8aD
+	 njafzCAaYJQyLHwoY9ZT/nKPSiMbo4D+EEVFJ6D++vG4ebzsGcytAIBJwk08myNbJitWS
+	 ydawUOhHxzIW3uiXgpgInka8KFg491emtMuYl6eXny+zOLOkshV1XFeMLQIZO7DvSEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951804;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Spam-Score:X-Spam-Bar:X-Spam-Report;
-	bh=7cchbfmZCgijdNnyEqQutqkfP3rlHq7imctIPvphdPI=;
-	b=WKbNm4yJI3P55x8rA56y5Gh+Kqod+5JCJzwh5XZTMl+kVkXj+rkmwqQNaJsDqp5HMyqP
-	 4yC8YFBJQPclo+vQ/CSS+bdLCK6devWXLlHX501Jiyyka6NdJt1vJgFQ123XjDtmh3kvy
-	 LkdH5pur4rw72RbkhNaLElvuwmrwPrCgNmXlM2NicInMX0FaJTWOCQz3+ZgxbNQoB3A6n
-	 dNNR9bZYu+Sdb/mQnDLVzNhZs7z1EPukDMR+sAllC7rcpZLo3mv932aAGgC9tEv1sJeXi
-	 pJfCPLKJZ8iJcOO7arqrxschS/ew16BxvjkdCOVBvSzpVPlqpQwRvmTXG3PyN1MXiMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951819;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
+	bh=NwH45gmzGAloQP2Q1TxTfS8Gvq2x1bMFAbaymZxGTTg=;
+	b=jRGthAoQ3QvbFfaDwy1IgOAs+uGUItnyR7A8xYFxghHc/0B6CAJI2tWtj1tf/7qsZdkR
+	 VE6aqgZRrWsVOl8ob3LS3FT/4XhoyTXRFQWTePE/FAHrDPEUoytAedDU3HB7XCl4LUQ2Y
+	 sorMMzhfcUNm4NN4PJ+3fZc+gApmx6LvP6hsHrbcBn3ikzoeGqKNzH6RQhc63AqiSfFde
+	 SMuO5tAPlWrjCR0fPNbl1PMpNgUzzPhMx0yn9JYqkdi/eJf555amAWpTF9ibSotfY17it
+	 5BVszVbdkVHEwo7GIrAsiHoXw21tZwfq0VCJRlcPhDva1L0I/W/oqZVm70zMLLe19Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=emfend.at;
-	spf=pass smtp.mailfrom=emfend.at;
-	dkim=pass header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=URZwGJCc;
-	arc=none smtp.remote-ip=168.119.41.54
-Received: from lx20.hoststar.hosting (lx20.hoststar.hosting [168.119.41.54])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=2dsGeN1X;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F77C606A334;
-	Tue, 22 Dec 2026 15:03:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F77C606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=emfend.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=emfend.at
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F04E8606A68A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:03:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F04E8606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=URZwGJCc
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=emfend.at;
-	 s=mail; h=Cc:To:In-Reply-To:References:Message-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Subject:Date:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=7cchbfmZCgijdNnyEqQutqkfP3rlHq7imctIPvphdPI=; b=URZwGJCcAmQWxOA2vFi2VZgp9O
-	dCQ731MokS09bHztl24I2UX3HAt1ta43s2p7bQPhucXUHkiCluKG5A6U+QGJoBwhVq2j0AOxHIMjU
-	e5ucjXzWe3suSZd3ff6GYsr3xIT41yigcXq99aGdSRfzHWRCsA9uYi9rNCG16VkitCYg=;
-Received: from 194-208-226-106.tele.net ([194.208.226.106]:56834 helo=[127.0.1.1])
-	by lx20.hoststar.hosting with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.93)
-	(envelope-from <matthias.fend@emfend.at>)
-	id 1xg1OV-0039st-AJ; Tue, 22 Dec 2026 16:03:15 +0100
-From: Matthias Fend <matthias.fend@emfend.at>
-Date: Tue, 22 Dec 2026 16:03:13 +0100
-Subject: [PATCH 3/7] media: nxp: imx8-isi: fix pitch for odd widths with
- chroma subsampling
+	dkim=pass (2048-bit key, unprotected) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=2dsGeN1X
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5690bc00e9so156126566b.3
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:03:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=fairphone.com; s=fair; t=1797951817; x=1798556617; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=NwH45gmzGAloQP2Q1TxTfS8Gvq2x1bMFAbaymZxGTTg=;
+        b=2dsGeN1XU9pMeMwO0ogF75p7gph4mlyBgc8ydQM25HbD439qRow9pgYuYtGapbv3Va
+         ziwYtdaQ9iNzrzWkwbjdln+4yxlmosV79rnKA6c4hbHT0zbJlZ+bLcP8/RmFvuBDS5rx
+         vzv3q2fwcN9L0Z4oSVtauE97plsnfH4ja8BaG4L/e0v1nDOgmSNlp3g4yoWVVRPjTvz2
+         EkKWLMgQzDAhgmX1zrubsxmkIfvqNbwnI0EHGwMMAV6OsGJNaYOx2ich+3IlOzzFPl16
+         GEL+c/NF2P49RZU9HPlIWH0ubJagxbInzrklR1vbXowwoWiR3+3iepC1HNrJwmKCsPdT
+         qUeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797951817; x=1798556617;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NwH45gmzGAloQP2Q1TxTfS8Gvq2x1bMFAbaymZxGTTg=;
+        b=01ySPFT0JJCxL+8TMLbX8TKjtOcRJsUfOBvccMyf76hnMgNl27MZabripnOZSEybB1
+         XfAP5KtH+fSYp7CAdpDalanTtlodwkvWJNkrL5pCg54NMqQZMZ1lctte+wwjfisQ+GgI
+         mxVMkZRRgFQqHtS5jfDmyD6WfxiBDAeHCNFaT0IaB0i4Dkvoi1iDaz3qzskz1f9PwAl2
+         /eZO8/vWGKCWKgBbrx88FmwxaPovkpm7+stMsFJKQrhjN0EteMHJLKu+vNFZqomKDvpq
+         R5GkEmI9dyU7+F88VX8rjrW54gfe0oAVgsPzN1o2kbblPty36fs2860d2/eRAXXSxr2S
+         X3Fw==
+X-Forwarded-Encrypted: i=1; AL+hErEiTLqSJPnZXqiqzMGbot/jVI8GlyiK1y3puM8BcORgTp4/qI9mvdKkzOsXeZuu1WFul/cuaEFzMohtBKM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uER6WOrnwLE3wDDoTcnuziECCIu09Lbbv4lcyuNZ6YlBWZLGX7O
+	FfM+OcNBwXHTlZXRW5VYHA7Mp6cubS3uzwMrtA2ZPGJn/X9otNrhdVXnBuO8fmSwfKA=
+X-Gm-Gg: AZFdTZdjC3y8hLQdHJ5LMCx0UM4DLKCWuJNHOsxNnuRk0ivUiNxGikQzdklafsn3Ezn
+	w3iR4XfuBfFwLnk5AJXx/ZvqB+Xo0dDwwkm8ALtND1HlO3z7/MpecaaSl1FZCPbZop9AKCeL6jR
+	3R1z2XAKq4RfRrinJd1L+CjMeOXWXvy/oB5N5dPupgUacpgfrUAtgawg6kW3POLqeBpyFErS8J1
+	CB91u/KX2/27Qq/Bopy4H2Y2byO7RWHK9+mkVQxX3xa6qCx77KqZIe5L1K22WipwLj3mPKns3rK
+	6J642Atcypyab+ZQqkuQIHZ1T+ABtdIKa+cqdhB/o9MxWkn5oJyIVnn0A/ngbJ4iw+GbAtmI5BA
+	xj12WCy2HiFcsTG3+jpNUimlk7I9cxBu71hJV7WuarmnL1bDp04EjfMUzhR7TI1D/ZOnrwYBcOM
+	EwVuYKCWOwiqpZwNPVN6cS/LqHSK+hvHdt65k89Gx/utXHJd2Z27/cWpAt6eJlbTvFjszub3goU
+	9xMHU2L96GRjz8ApTS2QFBqc0pcuGPGIXdy3RRuDDZxUQFMziB/ezPXWZqf3QGP/87bRexe+MGy
+	BNeU5HnbE8LsZtouCIlyxvJkBIa3mE0ZmeYLeeTT50e60om4HT4tlpYmUJuHBlA1Bqa/+96HFN6
+	8FQzzXzSZQbzHZcGsWIvyxkHkvL3HCX7pRSG3SwBSYA==
+X-Received: by 2002:a17:907:c28:b0:c56:b3da:c0d1 with SMTP id a640c23a62f3a-c59ea7f8808mr166361666b.19.1797951817212;
+        Tue, 22 Dec 2026 07:03:37 -0800 (PST)
+Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5ca64dsm249316066b.15.2026.12.22.07.03.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 07:03:36 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,106 +88,173 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-imx8-isi-fixes-v1-3-37dda656b8e9@emfend.at>
-References: <20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at>
-In-Reply-To: <20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at>
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Jacopo Mondi <jacopo@jmondi.org>, 
- Dong Aisheng <aisheng.dong@nxp.com>, 
- Stefan Riedmueller <s.riedmueller@phytec.de>, 
- Guoniu Zhou <guoniu.zhou@nxp.com>
-Cc: linux-media@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Christian Hemp <c.hemp@phytec.de>, Matthias Fend <matthias.fend@emfend.at>
-X-Mailer: b4 0.14.2
-X-Spam-Score: -1.0
-X-Spam-Bar: -
-X-Spam-Report: Spam detection software, running on the system "lx20.hoststar.hosting",
- has NOT identified this incoming email as spam.  The original
- message has been attached to this so you can view it or label
- similar future email.  If you have any questions, see
- the administrator of that system for details.
- 
- Content preview:  The size of the chroma planes is calculated as bytesperline
-    * height / vsub, which rounds down. For NV12 with an odd height, this allocates
-    only half of the last chroma line. However, the hardware wri [...] 
- 
- Content analysis details:   (-1.0 points, 5.0 required)
- 
-  pts rule name              description
- ---- ---------------------- --------------------------------------------------
- -1.0 ALL_TRUSTED            Passed through trusted hosts only via SMTP
-  0.0 TVD_RCVD_IP            Message was received from an IP address
-  0.0 KAM_DMARC_STATUS       Test Rule for DKIM or SPF Failure with Strict
-                             Alignment (older systems)
-  0.0 Local_hs_NotFromHoststar Sender is NOT hoststar.(ch|at|com)
-  0.0 Local_hs_NotToHoststar Recipient is NOT hoststar.(ch|at|com)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 16:03:36 +0100
+Message-Id: <DNRCQ5Q4MMKY.38LNYYTQSFFY@fairphone.com>
+From: "Luca Weiss" <luca.weiss@fairphone.com>
+To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Luca Weiss"
+ <luca.weiss@fairphone.com>
+Cc: "Lee Jones" <lee@kernel.org>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley"
+ <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>, "Bjorn Andersson"
+ <andersson@kernel.org>, "Konrad Dybcio" <konradybcio@kernel.org>, "Abel
+ Vesa" <abelvesa@kernel.org>, "Neil Armstrong" <neil.armstrong@linaro.org>,
+ "Dmitry Baryshkov" <lumag@kernel.org>, "Luca Ceresoli"
+ <luca.ceresoli@bootlin.com>, "Robert Foss" <rfoss@kernel.org>, "Laurent
+ Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jernej Skrabec"
+ <jernej.skrabec@gmail.com>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>,
+ <~postmarketos/upstreaming@lists.sr.ht>, <phone-devel@vger.kernel.org>,
+ <linux-arm-msm@vger.kernel.org>, <mfd@lists.linux.dev>,
+ <devicetree@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2 5/8] drm/bridge: Add Pixelworks PX8618 bridge driver
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
+References: <20261222-px8618-v2-0-5b8052d07339@fairphone.com>
+ <20261222-px8618-v2-5-5b8052d07339@fairphone.com>
+ <iahijfcpvnsszhovbcptezwluxd6w3eyo4rpmejbfin7oshw6w@4lxl5ksvnehe>
+In-Reply-To: <iahijfcpvnsszhovbcptezwluxd6w3eyo4rpmejbfin7oshw6w@4lxl5ksvnehe>
 
-For formats with horizontal chroma subsampling, the minimum pitch is
-calculated as width * depth / 8, which is too small for an odd width:
+On Tue Dec 22, 2026 at 3:51 PM CET, Dmitry Baryshkov wrote:
+> On Tue, Dec 22, 2026 at 03:32:20PM +0100, Luca Weiss wrote:
+>> Add a driver for the Pixelworks PX8618 IC, which sits between the SoC
+>> and the display panel. It can support lots of functionality for various
+>> kinds of 'display enhancements' and can be controlled via a one-wire
+>> protocol (via the 'wakeup' GPIO) and via I2C for different
+>> functionality.
+>>=20
+>> The basic version of the driver makes sure the resources are managed and
+>> the chip gets enabled and disabled properly when the display panel is
+>> turned on and off, to make sure the IC doesn't use power unnecessarily
+>> while the panel is off. The chip gets kept in Analog Bypass (ABYP) mode
+>> without further configuration.
+>>=20
+>> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+>> ---
+>>  drivers/gpu/drm/bridge/Kconfig             |   8 +
+>>  drivers/gpu/drm/bridge/Makefile            |   1 +
+>>  drivers/gpu/drm/bridge/pixelworks-px8618.c | 227 ++++++++++++++++++++++=
++++++++
+>>  3 files changed, 236 insertions(+)
+>>=20
+>> diff --git a/drivers/gpu/drm/bridge/Kconfig b/drivers/gpu/drm/bridge/Kco=
+nfig
+>> index 43f4e0cc9bd2..e970614e523f 100644
+>> --- a/drivers/gpu/drm/bridge/Kconfig
+>> +++ b/drivers/gpu/drm/bridge/Kconfig
+>> @@ -297,6 +297,14 @@ config DRM_PARADE_PS8640
+>>  	  The PS8640 is a high-performance and low-power
+>>  	  MIPI DSI to eDP converter
+>> =20
+>> +config DRM_PIXELWORKS_PX8618
+>> +	tristate "Pixelworks PX8618 DSI bridge"
+>> +	depends on I2C
+>> +	depends on OF
+>> +	select DRM_KMS_HELPER
+>> +	help
+>> +	  Pixelworks PX8618 DSI bridge chip driver.
+>> +
+>>  config DRM_SAMSUNG_DSIM
+>>  	tristate "Samsung MIPI DSIM bridge driver"
+>>  	depends on COMMON_CLK
+>> diff --git a/drivers/gpu/drm/bridge/Makefile b/drivers/gpu/drm/bridge/Ma=
+kefile
+>> index 15cc821d85b7..597c443da235 100644
+>> --- a/drivers/gpu/drm/bridge/Makefile
+>> +++ b/drivers/gpu/drm/bridge/Makefile
+>> @@ -25,6 +25,7 @@ obj-$(CONFIG_DRM_NXP_PTN3460) +=3D nxp-ptn3460.o
+>>  obj-$(CONFIG_DRM_OF_DISPLAY_MODE_BRIDGE) +=3D of-display-mode-bridge.o
+>>  obj-$(CONFIG_DRM_PARADE_PS8622) +=3D parade-ps8622.o
+>>  obj-$(CONFIG_DRM_PARADE_PS8640) +=3D parade-ps8640.o
+>> +obj-$(CONFIG_DRM_PIXELWORKS_PX8618) +=3D pixelworks-px8618.o
+>>  obj-$(CONFIG_DRM_SAMSUNG_DSIM) +=3D samsung-dsim.o
+>>  obj-$(CONFIG_DRM_SIL_SII8620) +=3D sil-sii8620.o
+>>  obj-$(CONFIG_DRM_SII902X) +=3D sii902x.o
+>> diff --git a/drivers/gpu/drm/bridge/pixelworks-px8618.c b/drivers/gpu/dr=
+m/bridge/pixelworks-px8618.c
+>> new file mode 100644
+>> index 000000000000..eb0ca8941a83
+>> --- /dev/null
+>> +++ b/drivers/gpu/drm/bridge/pixelworks-px8618.c
+>> @@ -0,0 +1,227 @@
+>> +// SPDX-License-Identifier: GPL-2.0
+>> +/*
+>> + * Copyright (c) 2026, Luca Weiss <luca.weiss@fairphone.com>
+>> + */
+>> +
+>> +#include <linux/cleanup.h>
+>> +#include <linux/clk.h>
+>> +#include <linux/delay.h>
+>> +#include <linux/err.h>
+>> +#include <linux/gpio/consumer.h>
+>> +#include <linux/i2c.h>
+>> +#include <linux/iopoll.h>
+>> +#include <linux/module.h>
+>> +#include <linux/of.h>
+>> +#include <linux/regulator/consumer.h>
+>> +
+>> +#include <drm/drm_atomic_state_helper.h>
+>> +#include <drm/drm_bridge.h>
+>> +
+>> +struct px8618_bridge {
+>> +	struct drm_bridge bridge;
+>> +	struct device *dev;
+>> +	struct gpio_desc *reset_gpio;
+>> +	struct gpio_desc *wakeup_gpio; /* For 1-wire GPIO control */
+>> +	struct gpio_desc *ready_gpio;
+>> +	struct regulator *vdd;
+>> +	struct clk *xin_clk;
+>> +	bool enabled;
+>> +};
+>> +
+>> +static struct px8618_bridge *bridge_to_px8618_bridge(struct drm_bridge =
+*bridge)
+>> +{
+>> +	return container_of(bridge, struct px8618_bridge, bridge);
+>> +}
+>> +
+>> +static int px8618_bridge_attach(struct drm_bridge *bridge,
+>> +				struct drm_encoder *encoder,
+>> +				enum drm_bridge_attach_flags flags)
+>> +{
+>> +	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR))
+>> +		return -EINVAL;
+>> +
+>> +	struct drm_bridge *next_bridge __free(drm_bridge_put) =3D
+>> +		of_drm_get_bridge_by_endpoint(bridge->of_node, 1, 0);
+>> +	if (IS_ERR(next_bridge))
+>> +		return PTR_ERR(next_bridge);
+>
+> Should it be using bridge->next_bridge for storing the bridge?
 
-- For NV12 and NV16, the hardware writes DIV_ROUND_UP(width, 2) chroma
-  samples of two bytes each, one byte more than the pitch. Each chroma
-  line overlaps the start of the next one, and the last one is written
-  one byte past the end of the buffer.
-- For YUYV, the last pixel needs a whole 4-byte pixel pair, two bytes
-  more than the pitch. When reading YUYV, the last pixel of each line
-  takes its chroma from the next line, and the last line is read past
-  the end of the buffer.
+I'm really not sure what would be better.
+This at least doesn't seem to be a requirement from the DRM core since
+this works totally fine.
 
-When writing YUYV, the hardware writes only width * 2 bytes per line,
-so the V sample of the last pixel is left unwritten for an odd width.
-The correct pitch doesn't change that.
+I also used this initially, but my clanker said the following:
 
-Align the width to the horizontal subsampling factor when calculating
-the minimum pitch, and set the missing subsampling factor for YUYV.
+> There is one refcounting subtlety to watch with storing the result in
+> px->bridge.next_bridge inside .attach(): drm_bridge only calls
+> drm_bridge_put(bridge->next_bridge) once in __drm_bridge_free() when
+> px->bridge itself is destroyed, whereas drm_bridge_attach() already
+> takes its own reference on the downstream bridge while attached. If
+> .attach() runs more than once during the lifetime of px->bridge=E2=80=94f=
+or
+> instance, if a later MDSS component returns -EPROBE_DEFER during bind
+> and unwinds the encoder chain, or across component
+> unbind/rebind=E2=80=94assigning px->bridge.next_bridge again overwrites t=
+he
+> previous pointer and leaks that reference.
+>=20
+> Because px8618 does not use next_bridge outside
+> px8618_bridge_attach(), keeping it as a local pointer with
+> __free(drm_bridge_put) (which ignores ERR_PTR values in
+> drm_bridge_put()) avoids any leak on re-attach, matching the upstream
+> nwl-dsi conversion:
 
-This was found and tested on i.MX8MP.
-
-Fixes: cf21f328fcaf ("media: nxp: Add i.MX8 ISI driver")
-Signed-off-by: Matthias Fend <matthias.fend@emfend.at>
----
- drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-index 823246e554c8148a8e658c71b9a26688afce0c48..78385ab50e16feff4be399fbb7b35a6c598e7cb6 100644
---- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-+++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-@@ -46,6 +46,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
- 		.mem_planes	= 1,
- 		.color_planes	= 1,
- 		.depth		= { 16 },
-+		.hsub		= 2,
- 		.encoding	= MXC_ISI_ENC_YUV,
- 	}, {
- 		.mbus_code	= MEDIA_BUS_FMT_YUV8_1X24,
-@@ -552,12 +553,15 @@ mxc_isi_format_try(struct mxc_isi_pipe *pipe, struct v4l2_pix_format_mplane *pix
- 		unsigned int bpl;
- 
- 		/* The pitch must be identical for all planes. */
--		if (i == 0)
-+		if (i == 0) {
-+			unsigned int hsub = max_t(unsigned int, fmt->hsub, 1);
-+
- 			bpl = clamp(plane->bytesperline,
--				    pix->width * fmt->depth[0] / 8,
-+				    ALIGN(pix->width, hsub) * fmt->depth[0] / 8,
- 				    65535U);
--		else
-+		} else {
- 			bpl = pix->plane_fmt[0].bytesperline;
-+		}
- 
- 		plane->bytesperline = bpl;
- 
-
--- 
-2.34.1
-
+Regards
+Luca
