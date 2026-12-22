@@ -1,100 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797944573;
-	b=j+rEcr161GG/eY4FPE17JiNooVl0CKTB9qDucxScwlEtgVstOzlOVihcjhSMgD2T+73Y
-	 ddXa9u2DmT45KBOL2LLtAR9zDc4qd2jlAmPHdoL/+CLq+3m9IZxpM6i7eXjgVJdXH7sH6
-	 wVV8GwctfalblHT2EQbsKoIBii3y7UEQjPsTbSetv639Uf4hsUn0eQDAfS80SPMGO3YaE
-	 /WZ0MJMJ0nNEeJmN5HQFy+jetV+w8HxJ9aKY5guKm40riUwDNBGGX/RPyqrn0MfzKlZyh
-	 yf/e2+k2pVjH6bb4Hv4i0cFEEU+kJ3jL+wxP8G9Yr471dAKXT0Noyqf4tghoXhao5mg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797944573;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=R6bZp4ORmPMqYqrlQ0WINQ9ahmjsDPOOcGAfhB/uJd4=;
-	b=W9W28uKMBN0Cflp4sXrk9nwtFoyf8zrxVGmRDj2k5hi06EKOjY0QMnt0yFAv81SidgN+
-	 PRBE48OPiy6EDcsnkqkhr+STRP+t7ZD8X7l3NK3b7D0PwZx3XgUdKQB+rUIik04dx4vtg
-	 1gVGhHjEYFZCSNbFiqmGAla3ImRm7GeFh8HUaWDOAXlQEAhMYSNJGHZEaFwE5pWuTLs4z
-	 iNHva9cH3AgH+1aOAWBXbHrUcR9/+jWSnEuM5RXcGKjkUeyeojcG1DshDkV1L1lMcax71
-	 x6PAc8ZKQUl8i1PVTx37syKRXH84P+y654Y5NJNLJjO0fhZVlhuLlvSeusuFYfT6bUQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=futuring-girl.com;
-	spf=pass smtp.mailfrom=futuring-girl.com;
-	dkim=pass header.d=futuring-girl.com header.i=@futuring-girl.com header.a=rsa-sha256 header.s=google header.b=rif3gP++;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
-Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797944691;
+	b=XQRJ+IfMhu8ijzOdO8RFjyrBJNL/JrC2J3noYmYxcEHGyWxhRQ+U7OW3y4eF1MNzIBfu
+	 dyp4OfQpbPXlTWV3KvchjUSF3gZQt7bfUvo6VH3+vtekHOIm9sVf6tM/3HGdAG8hDfRPm
+	 tD/+ntcr91U5ylDnqFUGSbpnIdA4hl2pEIOAwi+ZyqyIRsFsB5IAXnK402i9p3xd92RGZ
+	 HOz4S1JMLrVIGNn1uL/k+PBg6GfiUVDHZEhyI+PnZyh1SPcKi1ueAFfmPrsQryTthNJq/
+	 5yN2WBwHjTSrxWwMplhRgzqy21PK5kXpm3OQIHxmeqE8FU3uAS/gbN6tdN9MA0sGU/w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797944691;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=N7rJg2IA7OC4ytAVSPlBzwDNwZqZ/Wh9xfewyYu4ECs=;
+	b=4k1uG1eoEMmQRoATnjl9UYJSYyuQq/dylg7H6uUU5dmeWTV+XiIhSgcrKJnqnkFVzH1z
+	 EYWMSfG2nkNY4PzdtGifdcIEE2//aSr/ap0Hd2fnvP035Buy3+PQhT8xWzdR0tQYwSKz0
+	 nAoQXgsRQiMZonoMZBnN9VsmM17yXNEPJiYqsK5C4KzMndonfD2iPG9ShL0W+ijJVd99W
+	 D5P7kx25vG6iQz2KrgwHmReleW/6lcViDwLujjbx455HiMqbJ44BDoABmPEL159v6c5X4
+	 JUJ0Rz0/vQa6lmNbqfV48/6nuJ1WFKVJ0jJNagR+MjMEsRV4AY9bUIO7rpPEMkduihA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FtZMgW2t;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C6B606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:02:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31C6B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=futuring-girl.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=futuring-girl.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D69606A31A;
+	Tue, 22 Dec 2026 13:04:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=futuring-girl.com header.i=@futuring-girl.com header.a=rsa-sha256 header.s=google header.b=rif3gP++
-Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-681d7999c8aso641202d50.2
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:02:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797944572; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AeSmkYX/vDnnNyP3gv1igBqR0ocHBo0q2BsHfRTf0mqmxrh/yhGFY5Q4/4KJSip+jY
-         HQBge+Kf8xLcFGFdRIf+KNjTYzqsc/fOol1+ZgpNj9UxcG3GrdDshLJRoeWGfwh3+fRw
-         meIqwQ6fWKj6S4GNw9tFvWT4EOZI8iQXU7qOXQNSNJa66faXWAWGq/8fZyzA7TYJIOjx
-         QgJhTy9v2yKx9V/0B3aFU7KlyCryM4q3y+R7sg+b0k5kq8nJmr6PDaMJaPsr4R/AIpHr
-         jchUag3/ucPTmOTNzlXCATiipfKHvDoUBCrMdvnl/wwGl2NX31ZhKnOUwYqaIHVBb7Ca
-         sFXQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=R6bZp4ORmPMqYqrlQ0WINQ9ahmjsDPOOcGAfhB/uJd4=;
-        fh=ytA7mK4e6qeDpdeY5o4dPZDFAiTPI2oDRIDbcCBMs3A=;
-        b=LAS8M1JmNrLQnDsU/pDbBe5HwZbraPYhLYaAUXZHM3awq4bSfARnrfgyT6PdtNrykZ
-         dHN6HMSzuzAyiBqCqxD6IsWoCfkL4UNHeNZ6ccKrmNQohMTiZOIFFIfaBindxkXkfOGV
-         GHMO1GRuyYqj8Wt415kr00KBmMwG3ES9d1nqs9l8eVcWigDJoEAvWc5YGItymx+N3+0z
-         VKjzKztw/75dZZdIBP7RCfpK9V3fC5BG0o5swPHjy4YcTv71LX2atSpsFBj3VJ+ENtfA
-         5GTHFsEY9LY9foK86i3qYZ8RGSZH39zrrkOxkq/dldyGZcMohlZtLT839DtXL1koY/qg
-         5g9A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=futuring-girl.com; s=google; t=1797944572; x=1798549372; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=R6bZp4ORmPMqYqrlQ0WINQ9ahmjsDPOOcGAfhB/uJd4=;
-        b=rif3gP++Koqng5EAtJVM2GGqvzSXfA5cLsZKcbAfkF/JbJDlo+71iO3yVKt/BdG8Cg
-         4tbai7wQG3+KgWbUJ/FWzD7WDgOZh+26KfXW74DxAcX5SvPX2Lml0FFEZwpnf4+Y6NO0
-         M0hW97tergYCugrvqd+tOmHn+W9jwqoqpcbdhWp+NcSYvQ6TlfGTKJh5jQdMiqotm2jD
-         oYKW3W0SHGT52s/0b2H//L4e4sU4sC9u3XoZ4y7RPmYHSEwSc55MTQMQn9l5Ot1MVcsu
-         dgcj5GQMg9C0J39OFfD9vcw9ecbVoOZaLodvTqrtILT9PvguWANh05JtOTMAywWO+ut7
-         Ur+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797944572; x=1798549372;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=R6bZp4ORmPMqYqrlQ0WINQ9ahmjsDPOOcGAfhB/uJd4=;
-        b=UnYfV2XwDb1jo7vBUkx76OYdZ5sB0AnecBXIhkMg0gHGKnBZW6zrkQIDXeG2rzfqNK
-         9uYkR5WmV5luDkaZ3TdjWHOuCWcXBAYRAMzxlt/P/bPgPi+KfDvpBOhA4omHMDey5gQt
-         7ykGWBTzxJSn4kawAuVEkQw+JygK0dSrdXtKSM+1M5NAvTXokknZwgFQfMwy2tqvjIqv
-         a96jBUHJ40SOkdjZB2PosoE04TsXZ3yJOYayEJS4Cqfnsy7oKPnGpX9lEhQULF/DMxK/
-         5J7HxezyzfUzDPHz5rxmgXopC97uc6OEq4ZsT1hjLngxFDPbnKU3eUrNiyK8BAoIZgbr
-         2t2A==
-X-Forwarded-Encrypted: i=1; AL+hErF78rAopv7AKQIfPjOxyzubKp69/jViLV6RfG3Th+AuVfvFtYSkC1cNxAFf0EsyEf5nloul+WVIqfeqrBw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFMbMKOdjnMqc87wjbNTcEmMR23Y9sYZD6Vc65KZtiuILbZQfY
-	gY3iK0Oz/PNoXpIPwSfu86opF4dcPWFqBd7OouIHukjECyWWDBfyEaGf0ZRQ21mCsoxSMHharIh
-	wp8j/ElNakEMbRuq6EtgC7BUQJkzICuu4rZXw4JKhoA==
-X-Gm-Gg: AZFdTZemb3y6BmWcffiwfIXi0pfxOFAvc+7gR51y3opiqNKeTQlvDk8dFpQv1Nl9tL9
-	ZciyNaXfBrsNpuvk0pCAcnt88JyUhDwUwkcckGkGRCx6eQQdCMHjEojlsIdAszQ0z/R0apRDt38
-	R7i3rL48G9gMb7WzHGpTXeRxysNUeUeeBPp60ry452i91m2VI4UpnNajGvEGDJiXTvQ9/uTnH+W
-	zovivapckmOEfJfQysez+CUPILwbygiXaKV2WPLVZrYfJSBMUjHW/Cn7kX4che6iagVE7Jv5x3I
-	iSEsKlihmuekyckCz1JBL3Nqy9ZRyvXRdFCkaJMN7CP7t5b91m674z0qKbrsKG02i86nVvTPgGF
-	WUPaNHpP3sGDc4gqTUl4ipLvks3DuMz3RRUjjXUHc5pM=
-X-Received: by 2002:a05:690e:138e:b0:679:a65c:5a98 with SMTP id
- 956f58d0204a3-6820eb902c9mr591734d50.59.1797944571998; Tue, 22 Dec 2026
- 05:02:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FtZMgW2t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8E431F000D9;
+	Tue, 22 Dec 2026 13:04:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797944690;
+	bh=N7rJg2IA7OC4ytAVSPlBzwDNwZqZ/Wh9xfewyYu4ECs=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=FtZMgW2t7AojKhlJCO9TRR+kDu6HrgMM95ezaDX51Jjw41bdLc5nINcTyD2TWAVqz
+	 MNOrK7kDE+QFpS2ZHXefYiCRLwBBclfU3fODwmIHqpZGhEHd8mfTi5uHldCobXGwV1
+	 oz+lc78c+1KPlHmcAhluz1hRon3kXB2Yqt1Z5J0Y+KabmR+cf4WkegEV+YzZqoq+s4
+	 1l0ivS5hX3fZOsfN0F5znxDVALO3G7XfCfssL56bOEsq0nbQeAY9dbQJrYVgw3C0ry
+	 lCvHhTgw6qSd9ypn0HA8dK3ZaSwMzMAIeC6hoxSanW9gpZBDbTL9mWoBn/V+g+bJJ/
+	 X/BZq9Dc02qbA==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, donald.hunter@gmail.com,
+ magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, corbet@lwn.net,
+ saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, alexanderduyck@fb.com, daniel@iogearbox.net,
+ razor@blackwall.org, hawk@kernel.org, ilias.apalodimas@linaro.org,
+ ast@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, stuclar@meta.com, ripatel@wii.dev, horms@kernel.org,
+ sdf@fomichev.me, almasrymina@google.com, dtatulea@nvidia.com,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, kernel-team@meta.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v3 03/15] page_pool: Let memory providers take
+ back net_iovs
+In-Reply-To: <179788554042.3133.12321049884450664259@kernel.org>
+References: <20261218133846.1145413-4-bjorn@kernel.org>
+ <179788554042.3133.12321049884450664259@kernel.org>
+Date: Tue, 22 Dec 2026 14:04:48 +0100
+Message-ID: <874ic5mpov.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,62 +73,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221155105.993400613@linuxfoundation.org>
-In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
-From: Takeshi Ogasawara <takeshi.ogasawara@futuring-girl.com>
-Date: Tue, 22 Dec 2026 22:02:33 +0900
-X-Gm-Features: Aa3M54rkUFav7uL6k-5Rr4QhyTBGWsCZQQ0KjCyRKGopmNIUIBQIhDKTm91JXVA
-Message-ID: <CAKL4bV48oi2pFHP8vD6G=0_UDofxca6Y+3BzKjmwgOPS-zhrQA@mail.gmail.com>
-Subject: Re: [PATCH 7.3 000/359] 7.3.11-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org, 
-	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org, 
-	patches@kernelci.org, lkft-triage@lists.linaro.org, pavel@nabladev.com, 
-	jonathanh@nvidia.com, f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, 
-	rwarsow@gmx.de, conor@kernel.org, hargar@microsoft.com, broonie@kernel.org, 
-	achill@achill.org, sr@sladewatkins.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi Greg
+netdev-bot+sashiko@kernel.org writes:
 
-On Tue, Dec 22, 2026 at 12:55=E2=80=AFAM Greg Kroah-Hartman
-<gregkh@linuxfoundation.org> wrote:
+> [Severity: Medium]
+> The kernel-doc says @pool may go away at once after this call, as the
+> niovs may have been its last. atomic_add() is a void RMW, though, and
+> it has no ordering at all (see Documentation/atomic_t.txt).
 >
-> This is the start of the stable review cycle for the 7.3.11 release.
-> There are 359 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+> On weakly ordered machines such as arm64, powerpc or riscv, the
+> provider's earlier accesses can become visible after the increment of
+> pool->pages_state_release_cnt. Those accesses include reads of
+> pool->mp_priv and stores to provider and niov state. Examples are
+> niov->mp_hand_off, niov->mp_state, and the returned-list bookkeeping
+> that the AF_XDP provider does later in the series.
 >
-> Responses should be made by Wed, 23 Dec 2026 15:50:31 +0000.
-> Anything received after that time might be too late.
+> On another CPU, page_pool_release_retry() calls page_pool_release(),
+> which reads the counter with a plain atomic_read() in
+> page_pool_inflight(). The producer_lock lock/unlock that follows gives
+> no synchronization edge here, because net_mp_release_page_pool() never
+> takes that lock. If inflight reads as zero, __page_pool_destroy() calls
+> pool->mp_ops->destroy() and frees the pool. The releasing CPU may still
+> have accesses in flight to the pool, or to provider state that
+> destroy() tears down. That is a use-after-free window on teardown.
 >
-> The whole patch series can be found in one patch at:
->         https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-=
-7.3.11-rc1.gz
-> or in the git tree and branch at:
->         git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable=
--rc.git linux-7.3.y
-> and the diffstat can be found below.
+> This mirrors the existing atomic_inc_return_relaxed() in
+> page_pool_return_netmem(), so the same question may apply there. The
+> new helper widens it, though: it is called from provider code that
+> touches shared state right before the release.
 >
-> thanks,
->
-> greg k-h
->
+> Would atomic_add_return_release() work here, or smp_mb__before_atomic()
+> ahead of the atomic_add()? It would need to pair with acquire ordering
+> on the inflight check before __page_pool_destroy(). Or is there an
+> ordering edge in the AF_XDP provider that I am missing?
 
-Linux version 7.3.11-rc1 tested.
+Right, the comment promises more than atomic_add() gives. I don't see a
+path where the provider goes away at that point today, but I'll add
+smp_mb__before_atomic(). The destroy side frees only after it has read
+the count, so that side should be fine.
 
-Build successfully completed.
-Boot successfully completed.
-No dmesg regressions.
-Video output normal.
-Sound output normal.
 
-Lenovo ThinkPad X1 Carbon Gen10(Intel i7-1260P(x86_64) arch linux)
-
-[    0.000000] [      T0] Linux version 7.3.11-rc1rv-gf81e55b84457
-(takeshi@ThinkPadX1Gen10J0764) (gcc (GCC) 16.2.1 20260810, GNU ld (GNU
-Binutils) 2.47) #1 SMP PREEMPT_DYNAMIC Tue Dec 22 21:37:49 JST 2026
-
-Tested-by: Takeshi Ogasawara <takeshi.ogasawara@futuring-girl.com>
+Bj=C3=B6rn
