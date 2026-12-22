@@ -1,57 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.244.238
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797918183;
-	b=gmnUWBoXk8QT/jlXz5CFsmo/TWG6DonObNTKH/aYtBOyc7N0xTSpUWdSdA/rBf4ATLqF
-	 QWKIoumfvA0jkmysrL+CNfTFXB74RYCW/yJHyhfOTh+P4gZgwr3pR2dZxdwvAQf5r7lu+
-	 uuIWc+VIxyG7HaPBRBbw8Fd7uk1uKeaFN1lzBCD0/7gUSSm63GIiu8rMRB9NxaAAp5Rxt
-	 NbnY/vVNcZNaHAT9TOJpdIOfjGa+Bh8ck8eE5h19mk7O6OZdpYH2bNg3XNNjHDyE0+f1H
-	 Usfg0i6Vp292H7NAcWPDic9ip4c3gQq/HMCMh+yVRVQ2/6P00LHjaMMM4kWtNfMZBFA==
+	t=1797918196;
+	b=wrxm1vwntb29Gowq3CJRI1CReQKWHJBzERQF8iwgD/hTLYkklZoJkZ8L4rdFLoUJkThD
+	 ImzYWHdnMi+UDGEmwCCNIyXANdeZ7yXjPFZxaItS/0lOVNIqW0lCf3K4O3OMY9P2HTZdb
+	 sX5mfeUVm1Vvgmx75A8H+MWeX4uElLAjZWlQ9zXLJxItL32oO1wbVK0CYnQlFACb5qpu9
+	 KeDXocBZk83GxiVTUwMHjNkNQVfDsXyx82Wl7yV2IDAMsYxBu0J7q2vSnUfawnUVUyh5Y
+	 xThTCTqXJjPmxIN27cFwn0teZHQyv0oFkRSCe3y6oHljUPiRMLn9F+58VeezRh6J+ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797918183;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=XuAtlWOdGek9NwRDgnfpgoooDyLik5Cl50CgQjxo2Tw=;
-	b=JK5aUuHuLUJEEAp/FWUKTVu0HMW2YgI/UqhLM9eDyklt6a5Qaoo5LDIc67J8PqFTApGJ
-	 NzMXDO8NM3gEPnXCsGshnjF/YEhibt2tuFNwzKhTOXMOLn9SPIIuwXZPW6tI/mVhwT/4d
-	 w/ZXRoqO+Q8izrNV5BW/4d2H0/h7dRG70NU26R5CWfYfXBoOsmHVAsduYqZ6E113IcDnv
-	 UubDaGJsesF7PbQf1AkuMWe/arcbZtbZwjBy8EMg6kZ2PP+L8ZL1j9U9R5WbxJwE1bdAP
-	 5ivdQ1LHJ/39lva3y2hmdp+SWLJg/WwUCReGU9iWN932u+IVx142WoBvzBZ2pz31i+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797918196;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pQAgPMse95IHw6x4yr1Ll8tA5poRgGa6C1lD6Qqx6fY=;
+	b=bbzzs7F+iYeEYlLg4ccHI8+/r7jfrfbH9ErTxm516nvOZlEJlCo8e7SvUAdGjUb3cmqu
+	 5ZLoaoOpa9MsGeGZxsCDbrIdiih6vTL6Dp1x76GW9K+rsM/CvuFLPybAf0yy+LPBsx59e
+	 7QcTSTNrj+Gcwp3nT6mDqycfENVBZIM+5gOpb7ciic0T2KydYOOdO7gGAfmnZdSrB+l9M
+	 ya0WVr0HPbYzUSBT5nid160VAgSxylh5akUx9W9/BStG8kPnylQL1X17NSqk0NNevT84D
+	 4cdcojk+I3bqFpVK8tVM2dZq0q1Df+B6wKvZhYYYYBui7Msmv1SCmOFGhJprbOxt1VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=lKwPTl1w;
-	arc=none smtp.remote-ip=132.226.202.154
-Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 298D3606A31A;
-	Tue, 22 Dec 2026 05:42:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 298D3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=qGv1tv2Z;
+	arc=none smtp.remote-ip=106.10.244.238
+Received: from sonic312-48.consmr.mail.sg3.yahoo.com (sonic312-48.consmr.mail.sg3.yahoo.com [106.10.244.238])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 422CD606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:43:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 422CD606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=lKwPTl1w
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=XuAtlWOdGek9NwRDgnfpgoooDyLik5Cl50CgQjxo2Tw=;
-	b=lKwPTl1wGqTbydcYZw/XlSrpjBuP2eBL8TkWAu/y4m8M4WnLVD5kfumAVUe5nk
-	7ie7DhKaCDET543XA4V2yCGe8l8P7skUhYGoYzW0vpJ6cxJ24At4sZCJiatjVTxs
-	C6VwoLZmuOvonNC45k0FiYh7kDEsA6p0tPDV/fNwPD4Js=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgAnXxrgDSprqFaMAA--.50139S2;
-	Tue, 22 Dec 2026 13:42:56 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wDHGFTeDSprfGsdAQ--.15498S2;
-	Tue, 22 Dec 2026 13:42:55 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] powercap: intel_rapl: avoid hrtimer_cancel() deadlock under
- pmu_data->lock
-Date: Tue, 22 Dec 2026 13:42:54 +0800
-Message-ID: <179791817449.243262.13488968466565433163@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=qGv1tv2Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797918193; bh=pQAgPMse95IHw6x4yr1Ll8tA5poRgGa6C1lD6Qqx6fY=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=qGv1tv2ZIwMq0FXzfDMoNAbP2usa7OOiFSHCODDQ66flsD7xccwzzDDrIxv7DqgsKOiQXUvaoxV
+ 8W+NjNZBcEmMcQp1JZjKDmMHMNle1n/DoYUzQxQQyhx6NpwLZrIj/zeXp5C8kshEq5/m7duwAtkvU
+ Scgihjg5JkM2fLsdiaqfYHWUG78Im6/30uVsIs5PGq/VFar7XvOkwk67BHNBqf+2AIX17m64MfXrG
+ iDNfVz7C4UCvXfdP4SC8fOeAU8BdpV7bGptXhiSnRTFtQPLDoe9gz1ud1nMQGREmae67EAeSzxk1M
+ N9j88uzqJkms8SnyhxK4nCrJtcS3BrlyRM0g==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797918193; bh=hMTgUsWi4Ra2sp/yyZnjRAh+APSjKWad4YKLQFdsHdS=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=AIfFbz2t2CUL8gUh53iG2P3y0Sp
+ JPECO6Fw29C+yS81aQzxYPW7teM32ehHYXlGCY7NxKf0bfyRhUmaoxYBIncc8aVU4nezVMY2DC0D7
+ oBZd+HndGAkFzrhNXyIkfL1iRVQgX7JDp51MV4i15NPvr3T+j5S5r2bZZPLKmEgtDXgdDdmqPZfpU
+ Y+K8jpCvDXEqr/612WdIQR3ZHU7rpgGBFBZtrPbJjO0WkoDS4JhaJdMDuM9pFLnHB0xtd415aXxDl
+ 9/dFifPMyas/UqPdwco3PovGGz7t2JO0jCFAO2dVDMy0tGFCFRRzikOh+kfklpIOD3JvJ4j6wUErV
+ ruiDiaA==
+X-YMail-OSG: RvBzc6UVM1mnjF06PMU3cQ2XS8QqA2NuBniYy21CTgZr5bVcmIjGfXlUUs5sKLS
+ yuRkk4xqfmw.klQaWTI_FWA5pzN_SRSVK2jQ9qPNna3mj3fP8Q7tyUf4QFAePM67TsM4b0XFmzCe
+ doWtDbf6D.odK6W6yHxigVIwQro9PvrrVWgdl_HYgaAs0A9h5xZG5xiG.cT2ITrDoSvpRUI1dg86
+ QbkdqZzQnfchQuz1M9x8HF9tnD40FyPdLBgKNrjozXR_nA5JVl.6Uvcabe_.oucvwQPIviVZqWiG
+ P6gOTrYRq.4B5xHU63T07DLRyfg_jonOVBz9SGTdHxmoDlg_uBh.i1yGOgX6Gn3m2cs_9xhw6lPx
+ PxrfPM1y3CoI.hIliohWI64.1FRn8NT4GFjZ.pKXgNmKhCeyz_c2ZsDP61zfgxMJcSxPMMjlBEar
+ moDkiI7VqgyFJuAfDp5o7U0ZN16YQrUPmx6A_9tKi1GVzNuIiSXYnCbOLXUHJv1OEMp_v0ePY2ix
+ .AdqJDCtVOEQTvmWFC1w9VGl7pf.iOvX18JfZ3ohwR989I1Bt49ZOG7OYLytWE2bTOJ078bKTc3M
+ 9tieEEX_SiJGDwK.n7.XMb4yef6Re1RF6rZehHYs7qCu66q9uhrEq0nj69HHDjp8MS.6E6h7lwId
+ x3COiq0fkRHZGvpiCfNaIDJSRDaOGSEH3KbFNr63iD_6yMfI6DbJEWZiIb0maWsVIuzzVvBn0p0C
+ GpW4jlOFABIvQpb9nxP_ZEUGK1tL2HXiLUhH1PrM6xaL4frkQDJVSjkX3LuGupXsHSSaY.zDIcH.
+ DaBbMxYPvNNlaKpEI2.75LHg4TGr4MU2ogDsutzWw1BMI1wQYF37xl.NhFRtz6wOPVP9JGQMo6s6
+ RsA1eTOUQarBbBb1uiFeXfPHnW4Jpuc.RHr86jaMo_WDLbHJVRomUmI2QfUqX_VKRRqs5KeyeahL
+ hnOP579rRiL_0_se11HsUpBZCRifpALoLa3RPasxhlZii45Hdm27F5CgVB.QlnV5A_doK.S7egYQ
+ QVw6PnohegrVmT0T3eUhhEkHo9LCBuW5wnfshT5pu1sE1g1VjjkzUyaWhHihqkYPz_hLy9K4gHwv
+ Xfy8eNbOO.F2bOE3yqbTGWzOEWuDVXRY8yUqc2bSa1CWT5_U3xsmaf_R6HZZo_zvgY02FOODkHqk
+ zQdR3U.UFT3IT2Vsgz8wQ43aq3zr8vWzDLaRWh5jD1SABaoML36kQsjztzwRRbZ_AlgAMGo1E_YQ
+ O6Axczt3JZq6360UxT1e7TMgaIrSvozBhnBZ5OYtvLQuHSvoLOVdoByeNcfmwMdelcT46qOu2f9e
+ kjpYBncC59cWoSEebeUx0TfyfN.Z9V6hBYGY31RqzSO8FyxAggmbn8mY7s9Wk3r3deVVMqy4UcqL
+ ECYCY6pDngFMuU1PDzNpKL04KzjNWHymiMqbo3oT2pPLWJPYfD6dEBFigo66qTqaAhj5mEEmHR_3
+ P2jGf9Wp7lAnINeFmW1XWcKC51oozr5yw2QVIO.cJ1sUKZttKtVpDf7zHzPvL_Re8bwkD29sXCJc
+ toO2OEymVblGRtOI5nnaWXNkfHE_FdsdleCieqVs15Lm3lZa.bbeBLR40wwd3BJVVnFrbJCykCf6
+ Hd_J9mtWSrItO_4nxcnkfidZ1ZK6WM0E6eXluSK42YD4bOssdCd_pW4NA1VOgb3cMMmquep05tTC
+ aX_B.TKG2aBoQG4eNC702iWT.xM5D1S3IKAY1Ngfw1qfyayczGHO4YOM7v2IecWUSzilMnOSBSfm
+ kkl_ip9c1Znn9qzJ8fJrWOcfddIHwD5ZwXChHL2vPWcCU51xCw5XJNGGsDdJXJjPN49JQA4B7eo9
+ 3kpxzcKKmctAgzJG7sUbchscOOA1zNimKhfT2pAwkJFXZ73x2ekCoU0e999O8lKM3ICOor6nbaQ8
+ atVG5pEoUMjZY1D82rJCWiiY1q.8Eqf7de1f.i9RPI1lNeOliVbh_B6Lj_kEwRy.uAFA0M4nefPs
+ _zRAnlku0v._4zBmxfLCYgs8oRI2Fvxs0zzKHLFHnDTz4GTKccNj0R.7SvrWcaapmwIH5UY6VQ8L
+ AxCIqyYd8Ua.it590.srmajhUZDUAmA8pb6J1sarUO69xEnOZ0V9oND9jb7F0HCOTExjsG_Yxnfx
+ EfRuyEr.dVcI_x8TGX1YPSHVz.baH6Z8rNdrWiEL9kqs.AQivmcHSl04BDDKdE6lR0WSGSjD0DQN
+ OieJN0RTx6V7j3tJa2UY1o2PQTHIKDFBelAX2jxwlpKrSMKA1LpmeglcLm5rVtayL15imnGsC9Rz
+ vDzIpIjTKNUUSPka_331hJNE-
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: b808cf59-7841-42c0-a592-b263c8902e03
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic312.consmr.mail.sg3.yahoo.com with HTTP; Tue, 22 Dec 2026 05:43:13 +0000
+Received: by hermes--production-sg3-5ff9d6888d-46797 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID c2433d5a2063a9d5ae71f214afbe0e8d;
+          Tue, 22 Dec 2026 05:41:11 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Roman Vivchar <rva333@protonmail.com>,
+	Chunfeng Yun <chunfeng.yun@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Neill Kapron <nkapron@google.com>,
+	linux-usb@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-phy@lists.infradead.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 6/7] usb: mtu3: Support VBUS sensed outside the controller
+Date: Tue, 22 Dec 2026 11:10:59 +0530
+Message-ID: <20261222054106.34228-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <78485f6b-4af9-4205-8a2c-9a5d29cc6c68@collabora.com>
+References: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com> <20261213-aries-usb-v1-6-6760cea7bdb0@yahoo.com> <8ijoRCya5a6Ui6CO0cAqEi1rmh8EvrWV1gMYvhs0EnL1Um84ZcnJiI7j7J5h3IXQSvpiXqemjk93VbIDVGP6TeMqtuUlSwuFICyjjJK57cg=@protonmail.com> <78485f6b-4af9-4205-8a2c-9a5d29cc6c68@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,126 +122,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgAnXxrgDSprqFaMAA--.50139S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxXw1kJrWkXw4xWr1xWrW3Wrg_yoWrJrWrpF
-	WxAry3tr10qFs7Xay8AF4kurW5XwsaqwsrJw1fGw1SyFsF9ayrJa18ZFWFvFWjyr17JwnF
-	yw1rtryFkFsrAFDanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUk2b7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
-	z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2vYz4IE04k24V
-	AvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l
-	5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8CwAm72CE4IkC6x0Yz7v_Jr
-	0_Gr1lF7xvr2IY64vIr41lc2xSY4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v
-	1sIEY20_GF4l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s
-	026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1Y6r17MIIYrxkI7VAKI48JMIIF
-	0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0x
-	vE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8Jr0_Cr1UMIIF0xvEx4A2
-	jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUT5fHDUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgYJCGspRzUboAABsP
+Content-Transfer-Encoding: 8bit
 
-rapl_pmu_event_stop() acquires data->lock via raw_spin_lock_irqsave()
-and calls hrtimer_cancel(&data->hrtimer) when data->n_active drops to
-zero.  hrtimer_cancel() spins until any running rapl_hrtimer_handle()
-callback finishes, while rapl_hrtimer_handle() attempts to acquire
-data->lock via raw_spin_lock_irqsave(), causing a deadlock.
+Hi Angelo,
 
-Use hrtimer_try_to_cancel() in rapl_pmu_event_stop() under data->lock,
-and check data->n_active and !hrtimer_is_queued(hrtimer) under
-data->lock in rapl_hrtimer_handle().  If n_active dropped to zero while
-the callback was waiting for data->lock, rapl_hrtimer_handle() returns
-HRTIMER_NORESTART; if an event was concurrently started and re-armed the
-timer via hrtimer_start(), hrtimer_is_queued() avoids calling
-hrtimer_forward_now() on an already-queued timer.
+On Mon, 21 Dec 2026 13:01:51 +0100, AngeloGioacchino Del Regno wrote:
+> Roman, you got it mostly right - and I can confirm that the
+> mediatek,force-vbus property is a hack for making right the multiple
+> wrongs in the downstream kernel.
 
-Also call hrtimer_cancel(&rp->pmu_data.hrtimer) in
-rapl_package_remove_pmu_locked() so any in-flight callback finishes
-before the rapl_package is freed.
+v2 [1] moves this from MTU3 to the XS-PHY: MTU3 only sets the PHY mode
+with the role, and the PHY forces a valid session in host and device
+modes, and an ended one in OTG mode.
+It still has mediatek,force-vbus, on the PHY port, for boards that don't
+wire VBUS to the SoC. On this one only the MT6375 senses it, and its
+TCPC driver sets the role switch.
 
-Fixes: 575024a8aa7c ("powercap: intel_rapl: Introduce APIs for PMU support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
+What would be the proper way here? I could drop the property and always
+force the session from set_mode(), but then ports with VBUS wired would
+no longer use the real signal.
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+[1] https://lore.kernel.org/all/20261213-aries-usb-v2-0-0ed499698d2f@yahoo.com/
 
-Thank you very much for your time and review.
-
-Best regards,
-Keqin Zhang
-
- drivers/powercap/intel_rapl_common.c | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/powercap/intel_rapl_common.c b/drivers/powercap/intel_rapl_common.c
-index f58649ff4f53..586e5ac73418 100644
---- a/drivers/powercap/intel_rapl_common.c
-+++ b/drivers/powercap/intel_rapl_common.c
-@@ -1282,7 +1282,7 @@ static void rapl_pmu_event_stop(struct perf_event *event, int mode)
- 	if (!(hwc->state & PERF_HES_STOPPED)) {
- 		WARN_ON_ONCE(data->n_active <= 0);
- 		if (--data->n_active == 0)
--			hrtimer_cancel(&data->hrtimer);
-+			hrtimer_try_to_cancel(&data->hrtimer);
- 
- 		list_del(&event->active_entry);
- 
-@@ -1402,18 +1402,25 @@ static enum hrtimer_restart rapl_hrtimer_handle(struct hrtimer *hrtimer)
- 	struct perf_event *event;
- 	unsigned long flags;
- 
--	if (!data->n_active)
--		return HRTIMER_NORESTART;
--
- 	raw_spin_lock_irqsave(&data->lock, flags);
- 
-+	if (!data->n_active) {
-+		raw_spin_unlock_irqrestore(&data->lock, flags);
-+		return HRTIMER_NORESTART;
-+	}
-+
- 	list_for_each_entry(event, &data->active_list, active_entry)
- 		rapl_event_update(event);
- 
--	raw_spin_unlock_irqrestore(&data->lock, flags);
-+	if (hrtimer_is_queued(hrtimer)) {
-+		raw_spin_unlock_irqrestore(&data->lock, flags);
-+		return HRTIMER_NORESTART;
-+	}
- 
- 	hrtimer_forward_now(hrtimer, data->timer_interval);
- 
-+	raw_spin_unlock_irqrestore(&data->lock, flags);
-+
- 	return HRTIMER_RESTART;
- }
- 
-@@ -1662,13 +1669,16 @@ void rapl_package_remove_pmu_locked(struct rapl_package *rp)
- 
- 	list_for_each_entry(pos, &rapl_packages, plist) {
- 		/* PMU is still needed */
--		if (pos->has_pmu && pos != rp)
-+		if (pos->has_pmu && pos != rp) {
-+			hrtimer_cancel(&rp->pmu_data.hrtimer);
- 			return;
-+		}
- 	}
- 
- 	if (rapl_pmu.registered)
- 		perf_pmu_unregister(&rapl_pmu.pmu);
- 
-+	hrtimer_cancel(&rp->pmu_data.hrtimer);
- 	memset(&rapl_pmu, 0, sizeof(struct rapl_pmu));
- }
- EXPORT_SYMBOL_NS_GPL(rapl_package_remove_pmu_locked, "INTEL_RAPL");
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
--- 
-2.43.0
-
+Thanks,
+Venkat
