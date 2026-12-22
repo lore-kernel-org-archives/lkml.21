@@ -1,94 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797947406;
-	b=TTelb7ocnY38yiZzUy57HVSXafK6NAOTUlxixtatr2lCuObHXsrfeHngdqyF/MSS8pGu
-	 o5zqpKLkwWSbyMnzrq5nvG3eNRuL1bQW6zT/74swYHiDRMfVzIiwifbpbvcsNxp9wFGAj
-	 C9y9gGnqsVU+mBW6DT5tlNclYsTYLY0HADEo5wKgZWWYgdfyyxqdpjBGg4KhDvY3LqF8x
-	 vSwLgiUsAcR+qT1jfPIiF+/uWtr2r50+Es+9riUzin+dNcWRAw1rMea0t0GqzdcCgusuo
-	 vPyV+D5LUhMvB5uReP+5gqxVayLQWNzRR/rHLPp+M9mpZFQSu/0gPwZ6O75A7kjhoqQ==
+	t=1797947458;
+	b=Xpyf2KHE0uKlhBi9U9QTnwAHb1oJBrivXaG/cI+tJU5FaGagPIUSFcA+zGZW7uTtfId+
+	 hUHTETYtA+vGxms23cgsITxKGGDuVgGKRkE1TjQOm9lDev9L3VXxmYK1zundR9qhcSC9n
+	 knagFdaZhZEIn0u16Q8LAoMxqVNb/ZtIdyj5wkrQKKyvfgqXWy3NifMWK/3y0D5HkLxVV
+	 09mGClYe45UBNqwoj5DCUt2mW9mDwdxO/P18iIbEPWKiOhRPs9ipVfmZKeAKWxdsy58yU
+	 7NerwFdrc7LYIwVKL+rKMjHRmQRAwKvLVO7jFl6jI19K3UTelnkitzQBTI89mW345+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797947406;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797947458;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:Subject:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=xgwBEbylDOwfR7ceCYipB+ruqoSTVwGs19PJY3XmHAI=;
-	b=iOVqN3wF6myf7xXH9UQt2fv5r/PSKCqOJMfaL9Dddz+v2KaoJs8ODUlIb4RdywygXyyz
-	 3IcsnkwqwCN+2BsikJVRRXTXiCSwoL9LF9KFwqc3Gyi10kEyN2QqsN1wC2ARSkZbKN26g
-	 +QWdupcyIQFFkggJn+pXIs2f/AOBOhWwal7vWV2pEVQkc6eTQP2GExZz5PDOgEm/Gfm7m
-	 ymuMAf3orSr6+f4tk1x7lyQ3qEaLGNbtIMiHLeAaEg2K6v7UenGHX5vb2wqVnhb3WKoci
-	 0jfSuDby6ahfhwaWv5QI7JqfbT5ska6ojfVRvRWQszJF2HKH5oRdB1JwW7f+2Z+gH2w==
+	bh=0fUGVZkJqe/9dW0Hzxea2B+o2re4tVA3cdHxCe20D+4=;
+	b=4Pa0AOeyrbtkp2URFvQtcXTEdqo73mAmVeKoaByJcQoU36inJbgdV0VpL/E4jwvMn7RC
+	 uk/aU+vDZDKDVHpmehLaDOL5EM3F6ydq9qFspQ+JXJHAmdvHtFxFALm6LNw/QrINONGFA
+	 yJ0VU2qMXsHLjRcirz2WSkPJxqBIP98YUI5MltWlSY2Wm/IOzU4giaUKDTSzKCXewPoEh
+	 Id7UNmOuY16FdI+CU1WI9B8/YC+nNFxEiz8A8nkJcZ/qHpxDoGog/iscB0Xb7syMD8vds
+	 6x7OSUaWZMeP9tSycXh1v3BsZw+lYbr2ZT7OHdBDvl0LHz9SCsjyvpLAaAXFhcH9hdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vy7SclWB;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=d9zzcIiq;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qBB4hYbD;
+	arc=none smtp.remote-ip=202.12.124.155
+Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6178E606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:50:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6178E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75DB7606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:50:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75DB7606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vy7SclWB
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso7857275e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:50:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797947405; x=1798552205; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xgwBEbylDOwfR7ceCYipB+ruqoSTVwGs19PJY3XmHAI=;
-        b=Vy7SclWByx96b4Haynmq3NfCStwQFYIFxblV69s3Pk69NXG+sF/8ZyCUPA8Naat55+
-         LZ7UMggPGY0apnCPx8QzrY9vHAbSsNOuWLE5yPdcYsQCIutV8it021BQ4EyeQdcagSkP
-         DSYhUAvj3PNdY5pT7KvKYD25/QPIv5c042F9SBCIscwGyFaVFUMPhOcoMs4XKKf7tKI9
-         11M2BO68Is2qLNnSnGMSXakiCZJUuMAxq9wV2nlX2Yal1yajj8vK9xvNbDAwvQILLYjo
-         PRSWGbobepKVFe6hIU2cSuX/1RrYzWRzX6tQbK0YJwiChMSmR+8ddrGKo7KaiaMaioHy
-         f1IA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797947405; x=1798552205;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xgwBEbylDOwfR7ceCYipB+ruqoSTVwGs19PJY3XmHAI=;
-        b=ix0RoZkL3TIzpKt0L9hIBBZl4pTJubzyfRJo63Ee6rkmFvr4XhCbeIY56E40B1uANA
-         4btg2udWDG+ZbBVzzjpNg172P9wDxxdlPhBy6gKFnwLxNYDy41AZt5QwUsomoB9piING
-         fv5TGWtfZr5TufaJAskJPUtAR2TMjLjPJlWe57oInwyk4uNMx1/PeuR6t87RO0NPVDxv
-         vWiDvGW0bdLrw5t5bn+qmQCa7PTNvL2iaBqRKSFuHV2k+K7O1Yvw/PW4ANFlJcIt62/J
-         kLWAEkOWG8oee4Gd7CsP8Z2PRZ2m+ZIOrmoxISyr4/hMeMHtonTTtBKvOnk0ps7AXMjC
-         SjkQ==
-X-Forwarded-Encrypted: i=1; AL+hErHVZKiUFS3DCuktM5Isjvcnp6Uh/WEIr7YPhqjXTbFenQ6mnObx1QdYIimPfLfY8K2mc12GRi+dG6z7U30=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUDhZdUNt+EyR6DhHlUKhVJPreNGXAZYQ7dN5c6oOHMLjm/xbN
-	/szvKL1tXSGESpwn1c4/W0tFHhIsGAJUMYpJ6QlAN/IEtg34JyG91/Oe
-X-Gm-Gg: AZFdTZcKaUbf7KPKLE+sBu0HO2pfbODJiaPpKedIlm4MrAMRztW9nNOsKWrwWK++OHP
-	NdhdPBq7J6lCraSLyk6L/XyBCcd87EmtvU+tzYQOCEvq3LhGNUU1KVILL5BIUO9q16MCcyhea3J
-	CMRFw1PSJkmIvyjRXRHkq11t55MM0tJj5JGtkrxkWxmoljaxei0gKJnY0QKwxSLHgdreoaX8mCA
-	oGljtM34k+41i7TpROtRmMaYyKWDQ5T9EB+1//9VPn4cBgyZlb4bmCR+jTCYLJFShprzqN8D6nl
-	yXFXYCOVcrFhCUmhojruuxnK+jRwR+lpkpWZweZPm7y5IvLCNqqgpxT8UpGK7VycKASy/3v7Mx3
-	AZ/u7Tluf+lrOuKuTFXp+spwcPwG3vZMnnNB97mP72Q5u9qFvGa7GZl/+yAg7CBSYkfmTZrwYl4
-	9bdHbyCRfIfuyZFn50Yuqdgua1bKc1f8vJlyws8aDZQxVVeyx10yzyfdjLdOjCxW5trVm3nlEha
-	28IRlOD4Y3uGg3SwneGRdgRPUT7KNPnEsfWCrtp6x+Vz6R6AXMRfknQC0r6RiHQHFNQaqhNV78B
-	t6qqcJg7qem17A8noIiOp9FK596tfuuXKoE771rk57qdzfJYTeUuM4QyYQ==
-X-Received: by 2002:a05:600c:3ba3:b0:4bd:af3c:990e with SMTP id 5b1f17b1804b1-4bdcf85ebc3mr39609595e9.4.1797947404659;
-        Tue, 22 Dec 2026 05:50:04 -0800 (PST)
-Received: from ubuntu-thinkpad-x1-carbon-6th.. ([105.235.133.119])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f460e1sm24657762f8f.16.2026.12.22.05.50.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 05:50:03 -0800 (PST)
-From: Mohamed Lamine Karaoui <moharaka@gmail.com>
-To: jack@suse.cz,
-	brauner@kernel.org
-Cc: andriy.shevchenko@linux.intel.com,
-	W_Armin@gmx.de,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Mohamed Lamine Karaoui <moharaka@gmail.com>
-Subject: [PATCH] fs/nls: annotate wchar_t stores in put_utf16()
-Date: Tue, 22 Dec 2026 14:49:59 +0100
-Message-Id: <20261222134959.2148853-1-moharaka@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=d9zzcIiq;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qBB4hYbD
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id C02947A01D2
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:50:57 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Tue, 22 Dec 2026 08:50:57 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm3; t=1797947455; x=1798033855; bh=0f
+	UGVZkJqe/9dW0Hzxea2B+o2re4tVA3cdHxCe20D+4=; b=d9zzcIiqg1Jkg/vXP5
+	jncynOeatZPCkjQ6dZ/QYY1ahCy3ZOf3Cu1P+/7YcpOxaSd1l0AXmZJKjdxsaSOC
+	pbIiof/ydqr0d0gpBBYaPx8j+h3FcwSZvqwS8cGoIUhWiobgjtMK5MeOsGf71enC
+	E2+ZVv+WiiLFzcuPhuiM4KEHBGkZtJqeT5YmpTZpKbut2dzVszCBgq/4ZtDRr+gW
+	yFntoAk/qvgMOYIjM+kMuQ5kVVmzfN5caByudTAjTLnBP44K5xrF9GmGcZQ4OAVl
+	6FyF0Yce5q9V2T4urpdHykNYvasd/ax0laANkSt0CcR8by8yhmus6/3B4gTmikqr
+	+VfQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797947455; x=1798033855; bh=0fUGVZkJqe/9dW0Hzxea2B+o2re4
+	tVA3cdHxCe20D+4=; b=qBB4hYbD6MpaAX6o/3jefSQHbx2MZRZHhl3MK8jGejH/
+	j3fHEl01cHSyEdY62fbz9wouxZ5K6n2eaGk7V4JtZ5sL+RroIT/4esYPITbem7IX
+	AI0shMNut0YFaGTFakeLUS3NRZFLPPvcR0fEnOZ2qNoxZ5hr/FtV0tYy74Dd5G97
+	k3ChX9BcN7JJf1z7tvWBqscausVzoBCSPwK2venEO6bjLTSkhsCalRimQh/kgsQw
+	+3HbzYZsL1FlGz0nXjlazJzQv4j8+utVTjkrPMHp1NlQsNCWuPX2nKguX7UCfl1u
+	LgTokEYBpmgntw/nPORiSHwujL5ehHmMxF9oy7W/7w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797947455; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:roRcgUO8qFK+KvX4EWoEpmx0khceAkaSN40zEvt95YWSB2C
+	1005mJ2utlsxtloKm3FliGe1lPIGUz76TqwucYZqQf0jhg20IbTLp0VLvdtl3HJF
+	g0wPzSZIv/iQOCExi+CQ1ki07jl9WdNGQF/vViYC/6d+Shf0AhN48W03fuzKei5j
+	x1hQj39AWgVat/+m+Sl7teRZoHxp0zekHnH94tqq0Tj/axR0K/VZXPR9Zer1Laz9
+	LmlaItfmTf/SPvoU82q21DIlehiscjqN2xoeH1HZP2ftpxPLkMkBXbKsiHork2mf
+	qAoc20ugiI7STwrrSkbQAd9+zMJLa4T51r2T6Vw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:zuLVl8kXLUsVRybPSdwS16uptOBE5khx7z9s9qxN4I4=:2ZGv/hzIFZe6Ol97d029G1JPhvSiZ1zXyPRYVYHaZLw=;
+X-ME-Sender: <xms:PYAqa66HGtsZxsfWPrV3IZiI9STpab4pWpi9NGql4Y7RxiyMYlrUiw>
+    <xme:PYAqa-vsKPS1A2CLq3u1EapLqeM5r-071XpqR-ycJ75yqV8qUbTvEt25tFldY-CIH
+    uNVh9-EKnY_YjEp7EDhm2ke8dZ1GnB8GjRe9CHKJIvEB4ZMbyQWcAw>
+X-ME-Proxy-Cause: dmFkZTE6GY5o9RASaXY6DgYZqjYB+48UeXPWs6zXYbTWvOKitD4gfjkz/mZDWjCf6Q4yIn
+    y0nijbBP1d4jaViAa+9ACxjQbnLTEQxxYsbNq8Y0+cDzTTgKX+dAjUkq0iuMXhUhW7fmIF
+    X6FfVbm6qRmWhxXf+79NxtDG1+NbQ4V0Zdp8fHBLzWr++1abkq8iqag416xJipr+NF2zkM
+    XjbwFhOmRCLAyaYFRx5eRqpq5TvLCX6vyFzFBdveHnBYOwyW11AjPlb7XydwWovP/OGGuj
+    kHmxcxYSHK20A0BJuBOBw+DafEEghvgjEs5udWs6wuvm99hkzYmsufFKmK8uDdkO0wWYmh
+    jIOmCDTiWc5sli3a8Dnbsp1adTvpkUcZeFZqHI1aV6nx/fncdfnkSQ+S1Zjl9ahTeUdh8X
+    pW3MHAdMmC8QR2Txitc9aST4RdCG96Vc5BB2q5BEkj0uqh3vNjfUKwg2/E2O8KkxgE4ON6
+    KkKbBF4npzZCnWHrV9EI+2t66kywHJUOh0HbaKaxkS+WlawueK+0zc2KptOiQ9PEzDRpKs
+    TpbZ/jOdAh1wh877dS4CPZujDU3BoNHalJRfhV5wVWVuz+85IajKPKkv5WptcvLeZu9YHf
+    YRKBQDetmZTEYpA8NnkxqZ+IAHDKm7vVYbmxemBMXKb5Zk0IsZf/AA+Sw7Iw
+X-ME-Proxy: <xmx:PoAqawdmmAg5RVGJ1mBNCUWwxRfFdpXBXs4MfJiKD2wl1ZHc7WaojA>
+    <xmx:PoAqayU8k78dCYqu5pSmzUgaieAPiDnrJb2rrrKq07D1UfxKbrcvaA>
+    <xmx:PoAqa5fjqM_LkvExnT_PBC3Hbxxj2oh4SS_JBBCfZI0IVG93TAX2PQ>
+    <xmx:PoAqa-NRxUtCa6_CgucHdqYHvFG6YGOM3GQ6LOl-g6DxP2mllQ3Udw>
+    <xmx:P4Aqa5SWY-NAee0AUXd8UDE3KgIdn_zWOMEmPUGhqxchovElufbWMiJK>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id C164332A009C; Tue, 22 Dec 2026 08:50:53 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,43 +114,242 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 22 Dec 2026 14:50:33 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Linus Torvalds" <torvalds@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, Linux-Arch <linux-arch@vger.kernel.org>
+Message-Id: <d5ddfd85-d070-4f21-9bb6-aa9f4a756848@app.fastmail.com>
+Subject: [GIT PULL] asm-generic: cross-architecture updates for 7.5
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-put_utf16() stores the result of __cpu_to_le16()/__cpu_to_be16()
-into a wchar_t, which is a plain integer type, so sparse reports:
+The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
 
-  fs/nls/nls_base.c:127:20: warning: incorrect type in assignment (different base types)
-  fs/nls/nls_base.c:130:20: warning: incorrect type in assignment (different base types)
+  Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
 
-Add __force casts to document that the wire-endian value is
-intentionally stored in a wchar_t. No functional change.
+are available in the Git repository at:
 
-Signed-off-by: Mohamed Lamine Karaoui <moharaka@gmail.com>
----
+  https://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic.git tags/asm-generic-7.5
 
-This complements the get_utf16() annotation sent earlier:
-https://lore.kernel.org/r/20251112083324.60209-1-HsuehBo@126.com
+for you to fetch changes up to 467aa691fad6949b1c97ea216f5657aec6877dc4:
 
- fs/nls/nls_base.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  math-emu: fix wrong word index in _FP_FRAC_CLZ_4 (2026-12-18 12:40:28 +0100)
 
-diff --git a/fs/nls/nls_base.c b/fs/nls/nls_base.c
-index a5c3a9f1b8dc..29e3abaec0fc 100644
---- a/fs/nls/nls_base.c
-+++ b/fs/nls/nls_base.c
-@@ -124,10 +124,10 @@ static inline void put_utf16(wchar_t *s, unsigned c, enum utf16_endian endian)
- 		*s = (wchar_t) c;
- 		break;
- 	case UTF16_LITTLE_ENDIAN:
--		*s = __cpu_to_le16(c);
-+		*s = (__force wchar_t)__cpu_to_le16(c);
- 		break;
- 	case UTF16_BIG_ENDIAN:
--		*s = __cpu_to_be16(c);
-+		*s = (__force wchar_t)__cpu_to_be16(c);
- 		break;
- 	}
- }
--- 
-2.34.1
+----------------------------------------------------------------
+asm-generic updates for 7.5
 
+A number separate cleanups made it in this time:
+
+ - Thomas Huth finishes his work to change the "__ASSEMBLY__" checks
+   in headers to the predefined "__ASSEMBLER__". This is the majority
+   of the changes here.
+
+ - Simon Schuster and Vineet Gupta contribute patches to stop using
+   libgcc on nios2 and arc, I added another patch for openrisc to do
+   the same. Only arch/parisc now still uses libgcc, but changing that
+   would require a more invasive patch.
+
+ - Julian Vetter cleans up the "__get_unaligned" helpers in the
+   common headers.
+
+Another series to unify the various architecture specific syscall.tbl
+files did not make it this time.
+
+----------------------------------------------------------------
+Arnd Bergmann (2):
+      Merge tag 'nios2_updates_for_v7.5' of git://git.kernel.org/pub/scm/linux/kernel/git/dinguyen/linux into HEAD
+      openrisc: stop using libgcc
+
+Dinh Nguyen (2):
+      lib: extract 32bit mul/div helpers from nios2 into GENERIC_LIB
+      nios2: Drop usage of libgcc in favour of GENERIC_LIB_*
+
+Imre Kaloz (1):
+      math-emu: fix wrong word index in _FP_FRAC_CLZ_4
+
+Julian Vetter (2):
+      include/linux/unaligned.h: remove deprecated __get_unaligned_cpuX() helpers
+      tools/include/linux/jhash.h: replace __get_unaligned_cpu32 in jhash function
+
+Randy Dunlap (1):
+      asm-generic/io.h: fix grammar typos
+
+Simon Schuster (1):
+      nios2: export __divsi3_table
+
+Thomas Huth (14):
+      of: fdt: Replace __ASSEMBLY__ with __ASSEMBLER__ in of_fdt.h header file
+      smccc: Replace __ASSEMBLY__ with __ASSEMBLER__
+      ARM: PXA: Replace __ASSEMBLY__ with __ASSEMBLER__
+      ARM: BCM7XXX: Replace __ASSEMBLY__ with __ASSEMBLER__
+      arm: Replace __ASSEMBLY__ with __ASSEMBLER__ in ptrace uapi header
+      arm: Replace __ASSEMBLY__ with __ASSEMBLER__ in non-uapi headers
+      hexagon: Replace __ASSEMBLY__ with __ASSEMBLER__ in uapi headers
+      hexagon: Replace __ASSEMBLY__ with __ASSEMBLER__ in non-uapi headers
+      asm-generic: Replace __ASSEMBLY__ with __ASSEMBLER__ in uapi headers
+      uapi: Replace __ASSEMBLY__ with __ASSEMBLER__ in uapi headers
+      asm-generic: Replace __ASSEMBLY__ with __ASSEMBLER__ in non-uapi headers
+      include: Replace __ASSEMBLY__ with __ASSEMBLER__ in non-uapi headers
+      treewide: Stop defining __ASSEMBLY__ for assembler files
+      selftests: vDSO: Fix header search list for vgetrandom-chacha.S
+
+Vineet Gupta (4):
+      ARC: math emul: elide 64/64 divide and floating point routines
+      ARC: math emul: use existing lib versions of libgcc routines
+      Revert "ARC: Strip libgcc debug information when generating BTF"
+      ARC: stop linking libgcc
+
+ Documentation/dev-tools/checkuapi.rst              |  2 +-
+ Makefile                                           |  2 +-
+ arch/alpha/boot/compressed/Makefile                |  2 +-
+ arch/arc/Kconfig                                   | 10 +++
+ arch/arc/Makefile                                  | 13 +--
+ arch/arc/kernel/arcksyms.c                         | 37 ---------
+ arch/arc/lib/Makefile                              |  8 --
+ arch/arm/include/asm/assembler.h                   |  2 +-
+ arch/arm/include/asm/barrier.h                     |  4 +-
+ arch/arm/include/asm/cache.h                       |  2 +-
+ arch/arm/include/asm/cp15.h                        |  4 +-
+ arch/arm/include/asm/cputype.h                     |  4 +-
+ arch/arm/include/asm/current.h                     |  4 +-
+ arch/arm/include/asm/delay.h                       |  4 +-
+ arch/arm/include/asm/domain.h                      |  8 +-
+ arch/arm/include/asm/fpstate.h                     |  2 +-
+ arch/arm/include/asm/ftrace.h                      |  6 +-
+ arch/arm/include/asm/hardware/cache-b15-rac.h      |  2 +-
+ arch/arm/include/asm/hardware/cache-l2x0.h         |  4 +-
+ arch/arm/include/asm/hardware/dec21285.h           |  2 +-
+ arch/arm/include/asm/hardware/ioc.h                |  2 +-
+ arch/arm/include/asm/hardware/iomd.h               |  4 +-
+ arch/arm/include/asm/hardware/memc.h               |  2 +-
+ arch/arm/include/asm/hwcap.h                       |  2 +-
+ arch/arm/include/asm/irq.h                         |  2 +-
+ arch/arm/include/asm/kexec.h                       |  4 +-
+ arch/arm/include/asm/kgdb.h                        |  4 +-
+ arch/arm/include/asm/linkage.h                     |  4 +-
+ arch/arm/include/asm/mach/arch.h                   |  2 +-
+ arch/arm/include/asm/mcpm.h                        |  4 +-
+ arch/arm/include/asm/memory.h                      |  4 +-
+ arch/arm/include/asm/mpu.h                         |  4 +-
+ arch/arm/include/asm/opcodes.h                     | 12 +--
+ arch/arm/include/asm/page.h                        |  4 +-
+ arch/arm/include/asm/pgtable-2level.h              |  4 +-
+ arch/arm/include/asm/pgtable-3level.h              |  4 +-
+ arch/arm/include/asm/pgtable-nommu.h               |  4 +-
+ arch/arm/include/asm/pgtable.h                     |  8 +-
+ arch/arm/include/asm/probes.h                      |  4 +-
+ arch/arm/include/asm/proc-fns.h                    |  4 +-
+ arch/arm/include/asm/ptrace.h                      |  4 +-
+ arch/arm/include/asm/system_info.h                 |  4 +-
+ arch/arm/include/asm/system_misc.h                 |  4 +-
+ arch/arm/include/asm/thread_info.h                 |  2 +-
+ arch/arm/include/asm/thread_notify.h               |  2 +-
+ arch/arm/include/asm/tlbflush.h                    | 10 +--
+ arch/arm/include/asm/tls.h                         |  4 +-
+ arch/arm/include/asm/unified.h                     |  6 +-
+ arch/arm/include/asm/unwind.h                      |  4 +-
+ arch/arm/include/asm/v7m.h                         |  4 +-
+ arch/arm/include/asm/vdso.h                        |  4 +-
+ arch/arm/include/asm/vdso/cp15.h                   |  4 +-
+ arch/arm/include/asm/vdso/gettimeofday.h           |  4 +-
+ arch/arm/include/asm/vdso/processor.h              |  4 +-
+ arch/arm/include/asm/vfp.h                         |  2 +-
+ arch/arm/include/asm/virt.h                        |  4 +-
+ arch/arm/include/uapi/asm/ptrace.h                 |  4 +-
+ arch/arm/mach-footbridge/include/mach/hardware.h   |  2 +-
+ arch/arm/mach-pxa/irqs.h                           |  2 +-
+ arch/arm/mach-pxa/pxa-regs.h                       |  2 +-
+ arch/arm/mach-sa1100/include/mach/bitfield.h       |  2 +-
+ arch/arm/mach-sa1100/include/mach/hardware.h       |  2 +-
+ arch/arm/tools/gen-mach-types                      |  2 +-
+ arch/arm64/kernel/vdso32/Makefile                  |  1 -
+ arch/hexagon/include/asm/hexagon_vm.h              |  4 +-
+ arch/hexagon/include/asm/mem-layout.h              |  6 +-
+ arch/hexagon/include/asm/page.h                    |  4 +-
+ arch/hexagon/include/asm/processor.h               |  4 +-
+ arch/hexagon/include/asm/thread_info.h             | 12 +--
+ arch/hexagon/include/uapi/asm/registers.h          |  4 +-
+ arch/loongarch/vdso/Makefile                       |  2 +-
+ arch/mips/boot/compressed/Makefile                 |  2 +-
+ arch/mips/vdso/Makefile                            |  2 +-
+ arch/nios2/Kconfig                                 | 10 +++
+ arch/nios2/Makefile                                |  4 +-
+ arch/nios2/kernel/nios2_ksyms.c                    | 22 -----
+ arch/nios2/lib/Makefile                            |  1 +
+ arch/nios2/lib/math.c                              | 24 ++++++
+ arch/openrisc/Kconfig                              | 10 +++
+ arch/openrisc/Makefile                             |  3 -
+ arch/openrisc/kernel/or32_ksyms.c                  | 14 ----
+ arch/powerpc/boot/Makefile                         |  2 +-
+ arch/powerpc/platforms/cell/spufs/Makefile         |  2 +-
+ arch/s390/Makefile                                 |  2 +-
+ arch/x86/boot/Makefile                             |  2 +-
+ arch/x86/boot/compressed/Makefile                  |  2 +-
+ arch/x86/realmode/rm/Makefile                      |  2 +-
+ arch/xtensa/kernel/Makefile                        |  2 +-
+ drivers/firmware/efi/libstub/Makefile              |  2 +-
+ drivers/net/wan/Makefile                           |  2 +-
+ include/asm-generic/barrier.h                      |  4 +-
+ include/asm-generic/bug.h                          |  4 +-
+ include/asm-generic/current.h                      |  2 +-
+ include/asm-generic/error-injection.h              |  2 +-
+ include/asm-generic/int-ll64.h                     |  6 +-
+ include/asm-generic/io.h                           |  4 +-
+ include/asm-generic/rwonce.h                       |  4 +-
+ include/asm-generic/signal.h                       |  4 +-
+ include/linux/amba/serial.h                        |  4 +-
+ include/linux/annotate.h                           | 18 ++---
+ include/linux/arm-smccc.h                          | 10 +--
+ include/linux/cfi_types.h                          |  6 +-
+ include/linux/compiler.h                           |  4 +-
+ include/linux/compiler_types.h                     |  8 +-
+ include/linux/edd.h                                |  4 +-
+ include/linux/err.h                                |  2 +-
+ include/linux/export.h                             |  2 +-
+ include/linux/init.h                               |  6 +-
+ include/linux/ioport.h                             |  4 +-
+ include/linux/libgcc.h                             | 10 +++
+ include/linux/linkage.h                            |  6 +-
+ include/linux/mem_encrypt.h                        |  4 +-
+ include/linux/of_fdt.h                             |  4 +-
+ include/linux/pe.h                                 |  4 +-
+ include/linux/platform_data/emif_plat.h            |  4 +-
+ include/linux/ti-emif-sram.h                       |  2 +-
+ include/linux/types.h                              |  4 +-
+ include/linux/unaligned.h                          |  1 -
+ include/linux/unaligned/packed_struct.h            | 46 -----------
+ include/math-emu/op-4.h                            |  2 +-
+ include/uapi/asm-generic/int-l64.h                 |  4 +-
+ include/uapi/asm-generic/int-ll64.h                |  4 +-
+ include/uapi/asm-generic/signal-defs.h             |  2 +-
+ include/uapi/asm-generic/signal.h                  |  4 +-
+ include/uapi/linux/a.out.h                         |  4 +-
+ include/uapi/linux/const.h                         |  4 +-
+ include/uapi/linux/edd.h                           |  4 +-
+ include/uapi/linux/hdlc/ioctl.h                    |  4 +-
+ include/uapi/linux/types.h                         |  4 +-
+ lib/Kconfig                                        | 15 ++++
+ lib/Makefile                                       | 10 +++
+ lib/divmod.c                                       | 94 ++++++++++++++++++++++
+ lib/mulsi3.c                                       | 24 ++++++
+ scripts/Makefile.build                             |  2 +-
+ scripts/gfp-translate                              |  2 +-
+ scripts/headers_install.sh                         |  1 -
+ .../sbom/tests/cmd_graph/test_savedcmd_parser.py   |  2 +-
+ tools/include/asm-generic/barrier.h                |  4 +-
+ tools/include/asm/alternative.h                    |  2 +-
+ tools/include/linux/cfi_types.h                    |  6 +-
+ tools/include/linux/compiler.h                     |  4 +-
+ tools/include/linux/jhash.h                        |  9 ++-
+ tools/include/linux/unaligned/packed_struct.h      | 47 -----------
+ tools/include/uapi/linux/const.h                   |  4 +-
+ tools/perf/check-headers.sh                        |  2 +-
+ tools/testing/selftests/kvm/lib/riscv/handlers.S   |  4 -
+ tools/testing/selftests/vDSO/Makefile              |  3 +-
+ tools/testing/selftests/vDSO/vgetrandom-chacha.S   |  2 -
+ 148 files changed, 453 insertions(+), 436 deletions(-)
+ create mode 100644 arch/nios2/lib/math.c
+ delete mode 100644 include/linux/unaligned/packed_struct.h
+ create mode 100644 lib/divmod.c
+ create mode 100644 lib/mulsi3.c
+ delete mode 100644 tools/include/linux/unaligned/packed_struct.h
