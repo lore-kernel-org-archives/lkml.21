@@ -1,76 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797952491;
-	b=dQmPRcgSNdeX2jNW99nHrPqwqANmi9wvuevq6v7UHUntMAUGyvsBcur+iZQ6NxEgL/Ke
-	 fmHoNgOMUBCjco08yzdxxom15iaY+CVp93BHLynfM4bjbvbpsSLK7AQ8+9t6x947apxAI
-	 08SVjuZiF5YBH6Uif2Bwpqkyn4qlGRc6n24y/CaNO2FPcxvfq5yY0yI0onRnOPMLdrC6Y
-	 JJLJ4tG0F3B3eOyM8otmq/gkBPZmeCoLYzLCX0kvRr7LEcKC2ZmX4J7iUk++kAtE0SSlf
-	 /GDWPQwCZHkkeXHwhCIPxIwljH5sVwMylIMP1h3keD6jq9iT2HqxrAfOhkZ40a5CBsw==
+	t=1797952533;
+	b=pxp2q/r6kTP+S2qVKUGZSnO64KRra5nPqTL91dzZb5seOaIMGAa8zgbUJpZ255/tBp7C
+	 XjiOSkAjGnMsMKLLQ4plDPPbzy3jYMQcuTAZdNWC5SZmDIEP7i60S8NSEUhoAuOMXHEz+
+	 U/fotsal9TdRSZVox9JQ9IqHF8+wtZt2Q4YywPKDVNsCTuIQOwEgSQwruiqDIi2yJLb/z
+	 7zXXb+2KQsSRZXnq1x0A00MeOARMdKanDDOy3ho6CWN3KCT4F/IYsd5DWq80iZPMoxlJ1
+	 Mo7o1gH5vY5iOVDv5DGsUBVsGsoyUT8MkT7aKnQ1qV343XFMD9CFMyukZP3eFxrn8BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797952491;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
-	bh=Tc3c4eINn7lcGxICVe2/Kl24d3rJG2Zm0DWP7ih5HXU=;
-	b=yiwAStGYHklnoTexhtdLmekKiahdprkYdHIZRqMociCDNcTv+elhFMv09TWdX1kshzOw
-	 ZZ0x2p3cEQBaxH99sWzdfKJNBZyDbMyreu7doGXZifsWly+cincW09UvfD6A1S/gkBh2V
-	 Qj2ahvdZMffCSt5uFGbN1S2U8RCfHBEIOR+I2lWcEtPDnwPzc1VHer+IncfWx6qZPKYlY
-	 1UwsnVmjx9CNuFffdCv5FEFESB+2ilnZn1WOKTFQU4rWHjq4Ifm8zIHEDSKd9v8RFgCtr
-	 usd/lsFQqbdC7faNvoGbhPHGWC8QWMzzktRk9Qz+TcSoIt7QKf+A8W3IejOlevjtfyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797952533;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GoTr+6yZhelk+x/CCU50KQxYI5OkEZ8GAH4esO3EVfU=;
+	b=2ykD6KFtXn/6vYfnMRRCmIxYpxI/voEHhSO7D6fovlGs/KlbPYD25KoZVBQG6XmrFDtj
+	 DuOmeQvbfAmRPtmPRveGshw1ahHiBy+Xy7zY1a+mtN5ZiH6FctQjB5sZ+clqZ+sMVozWI
+	 D6qTLbO1oe1iIH08Gm7KFPrJPwjGSrcXpDD235asZL2EVIu9yjV2QT4nL+/TMzJ6qiczT
+	 gKAg+7+jnTJXbbUjLp9GBag5VLHT8cW6WiDoruq9cyMbJ9+qJnHMweokPvWzkhUaNfyYx
+	 7E+lAUuXj4436bzvMg+kwFG3R+I1CnZDkAuZDQ1ePan6CW+1LedssPFsgsWKTaV+BzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cispa.de;
-	spf=pass smtp.mailfrom=cispa.de;
-	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=bCsH3G44;
-	arc=none smtp.remote-ip=134.76.10.21
-Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V5Dw7tzb;
+	arc=none smtp.remote-ip=209.85.208.174
+Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD5C606A31A;
-	Tue, 22 Dec 2026 15:14:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AD5C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F30DF606A6B2
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:15:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F30DF606A6B2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=bCsH3G44
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
-	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:
-	Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=Tc3c4eINn7lcGxICVe2/Kl24d3rJG2Zm0DWP7ih5HXU=; b=bCsH3G44XXdgf+dSnJWl7a83Wm
-	OslN915HrLZC7tQbo1Ap97jLzLFoSnIsg9v+KksPVbZIRvGuJ6XuctM++7OaH0jLOSZdX5pIAuqI5
-	pODja4eQAviPGT9g/+Vemjx4pntvsA1FYKb4CT5J19DkKhDF1gB4e/fbtZi9hSVr+fpMOX9m9vEgN
-	t/rS5T5TMyfl0GPuq67mRNgHLKdarQ1bWgLKmwbve3Q3Q76T6eXVrWNtBWtEgWLKafT+P1sijTraw
-	SytpILaywY5+rlBHV6GK47xDYZhaNjLJUGzPZpOR0rEI3xCKCvVjij9m//vlVbbX1Bb9nQm1tuGLO
-	HY1vf9/w==;
-Received: from mailer.gwdg.de ([134.76.10.26]:57769)
-	by mailer.gwdg.de with esmtp (GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xg1Zc-008ti7-2p;
-	Tue, 22 Dec 2026 16:14:44 +0100
-Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
-	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
-	(GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xg1Zc-00000000Tbm-3Lo7;
-	Tue, 22 Dec 2026 16:14:44 +0100
-Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
- (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 22 Dec
- 2026 16:14:44 +0100
-From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-To: <seanjc@google.com>, <pbonzini@redhat.com>
-CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
-	<x86@kernel.org>, <hpa@zytor.com>, <amirmohammad.eftekhar@cispa.de>,
-	<amirmohammadeftekhar@gmail.com>
-Subject: [PATCH] KVM: SEV: Don't trip the kvm->lock assertion if VM creation fails
-Date: Tue, 22 Dec 2026 16:14:31 +0100
-Message-ID: <20261222151431.2706998-1-amirmohammad.eftekhar@cispa.de>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V5Dw7tzb
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3c353f7919fso523981fa.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:15:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797952529; x=1798557329; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GoTr+6yZhelk+x/CCU50KQxYI5OkEZ8GAH4esO3EVfU=;
+        b=V5Dw7tzbDP8Vw/dk6M1ZpoweiNPomxvMMj48RQa74t6VRbbjQIPRqA1Lyd86YrpcWx
+         ZHKGQQO00lL/JCOI7+FaxT16AMlGLPLgvISeaDtR2vswHHqC0fhusLFpWaP+peeAR2XK
+         6izgWq9BFDEZwXmLPsSGbLBNaly9deGiyDolQtRvMAoQDf41SwsVLV8WAXti9DTIA2zZ
+         8FuzT3iNjtc12rGoxUp7OseiIh4EdX/x+GDqxEAdYSOCqJ2qen6KwOxTFmuMhTbZlYdA
+         VVcRUlynO2eBtWziyuBpuKa6Bon1NrlPbJBuuAfJy2tQhkp/NStIp8BVe8PxvK6UzGS7
+         HVsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797952529; x=1798557329;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GoTr+6yZhelk+x/CCU50KQxYI5OkEZ8GAH4esO3EVfU=;
+        b=0pgyQnGhzHkjrPD++j3UJEVVXex3Akvgm9iuyfQpfaRHsMRJO0/vIdvM/T6k0s8693
+         a9Ui9DO4xzxpJIWXr+Ma7Ey0HHfpgh+iIspV80UiUfK+EVzDxPKX/wJK543wnFrokCom
+         RkyD7cwr+BcO+sUvXaa7EONuJ8ToTVWC9fLjFX/fD1ukJuQhcPHerV0aV9EQ3CRw4qJQ
+         TzeDX/HTvvm74c/dT7v8ADRiG2hXJVjMrZ+gGCdZt597QLqR65JhtZZkGeN/qcdgXfBd
+         zpMDCwT8PPTcp7clPbPKPSM/18VNqDQtCzhbRrkwM9MyBbtq7yU0FmsEkad2/a1H182G
+         WHJA==
+X-Forwarded-Encrypted: i=1; AL+hErH+UnZeQEVaGHiO5dnrETr2U2rWiVSzWLYRAv5aRio1T5opD9zgoWQUhGRIDNa5Ufdv8AtBr8OCHi8KRvo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZMwCCHghY+rMI7OMA/J7el/8lHyNdPA+7XMeh0/Dd7c3zOip8
+	XKkawbckbBKHGDnd/be/o+M818XeP4sR4LS/a0705J4pf73/aVq4UhMM
+X-Gm-Gg: AZFdTZf9Zo1LysZkL0Eex0mp1qBOX09rFcWr9R+Q2GQm/hFAVjWJbTh9r9XBHi4d1AA
+	Lne7yIKQ2cdHvByOXaP+8/Q1yxIBCMSNpVrr7SvD+C3AIuPEwYu+sEreyxbvrIz0ZI6nwNVlJjA
+	kqmr7nE/eQw/YH7Hms8qGAj60Bu+1FclvMGBokiqQ5OQc9jPmfU7qas+oHD9AmRAU0sEOy37RCi
+	5kd2xlCW5Qa9KjmVqZ3nHWfkqq9IvjatBlKDG12YVgUanqcEz1+ZbfBdqoFchlSCndlXRLaPi9L
+	18pHZi+xJYOWAeI8xSvG5drDlwy61WbTnS8kKlDDgT95tXrVjp7kStNoAq8iLr4Bk9/HX2kwsXN
+	ZMqSBCihv712XmOMp9yI9yWcbL5VaFDBdaDp9SxoeOcyzSmlmkVDpXiWOMqZf+f9ih3Tefm1VDO
+	0TcJRbuGFOLLge2+G9Dtsghp1KP7BLT6PEYh0SqRz+SqQfragThE+0LA+/lhtGx7e421qXO8Y8X
+	Scc5k7EaLjoWSrwcuRgKPv/YnsSDzUpP69pHwfbeEsnOAYeQLDETGNM1Ef2gH8H2VgS6Ucvgp+T
+	vGoPqx7iVuh4ZGM2wPwypjtas2Rl8H8I22xbOB5DsA1u4T5vBzFq
+X-Received: by 2002:a05:651c:a336:b0:3b0:478e:468a with SMTP id 38308e7fff4ca-3c2518f62ddmr6424651fa.1.1797952528687;
+        Tue, 22 Dec 2026 07:15:28 -0800 (PST)
+Received: from dschervov-lin.yandex-team.ru ([2a02:6bf:8080:91d::1:16])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4b27bae5sm25285711fa.17.2026.12.22.07.15.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 07:15:28 -0800 (PST)
+From: Dmitrii Chervov <fary.ru@gmail.com>
+To: acme@kernel.org,
+	namhyung@kernel.org
+Cc: peterz@infradead.org,
+	mingo@redhat.com,
+	mark.rutland@arm.com,
+	alexander.shishkin@linux.intel.com,
+	jolsa@kernel.org,
+	irogers@google.com,
+	adrian.hunter@intel.com,
+	james.clark@linaro.org,
+	leo.yan@arm.com,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] perf build: Allow NO_LIBZSTD=1 with shared libelf
+Date: Tue, 22 Dec 2026 18:08:21 +0300
+Message-ID: <20261222150821.2074925-1-fary.ru@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,68 +105,46 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MBX19-GWD-05.um.gwdg.de (10.108.142.58) To
- mbx19-gwd-01.um.gwdg.de (10.108.142.50)
-X-Virus-Scanned: (clean) by clamav
-X-Spam-Level: -
 
-sev_guest() asserts that kvm->lock is held, with a waiver for VMs that are
-being torn down, i.e. whose users_count is zero.  That waiver doesn't
-cover a VM that is torn down because its creation failed.  If
-KVM_CREATE_VM fails after kvm_arch_init_vm(), kvm_create_vm() calls
-kvm_arch_destroy_vm() without kvm->lock and before it drops users_count,
-so sev_vm_destroy() triggers a false positive with CONFIG_PROVE_LOCKING=y:
+When libelf.so depends on libzstd, disabling trace
+compression in perf record causes the build to fail:
 
-  WARNING: arch/x86/kvm/svm/sev.c:131 at sev_guest+0x108/0x140 [kvm_amd]
-  Call Trace:
-   sev_vm_destroy+0x96/0x950 [kvm_amd]
-   svm_vm_destroy+0x1f/0xc0 [kvm_amd]
-   kvm_arch_destroy_vm+0x188/0x230 [kvm]
-   kvm_dev_ioctl+0xf45/0x1a10 [kvm]
-   __x64_sys_ioctl+0x147/0x1e0
+  $ make -C tools/perf NO_LIBZSTD=1
+  Error: libzstd is required by libelf, please do not set NO_LIBZSTD
 
-A signal is enough to get there: kvm_init_mmu_notifier() fails with
--EINTR if one is pending in mm_take_all_locks().  The VM doesn't have to
-be an SEV VM, and the host doesn't have to support SEV.
+With shared libelf, the dynamic linker loads
+libzstd as a dependency, so NO_LIBZSTD=1 is not
+an obstacle for the perf build
 
-Use ____sev_guest() in sev_vm_destroy().  Skipping the assertion is safe
-there, as nothing else can reach the VM: either its last reference is
-gone, or it was never exposed to userspace.
+Keep the check for static build, where the linker
+needs libzstd to resolve references
 
-Fixes: ba903f738249 ("KVM: SEV: Assert that kvm->lock is held when querying SEV+ support")
-Signed-off-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+Fixes: 44b44ffd5dce ("perf build: Minor improvement for linking libzstd")
+Signed-off-by: Dmitrii Chervov <fary.ru@gmail.com>
 ---
-Reproduced on 7.3.9 and on kvm-x86/next by sending signals to a task that
-calls KVM_CREATE_VM, 3/3 each.  With the patch, KVM_CREATE_VM still fails
-with -EINTR and there is no splat, 3/3.
+My greeting to you upstream maintainers! This is my third kernel patch,
+and i am grateful for the reviews!
 
-This was tested in a QEMU TCG guest (-cpu max), not on AMD hardware, and
-destroying an actual SEV VM isn't tested.  The patch is against
-kvm-x86/next 692aec42b449.
+ tools/perf/Makefile.config | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
- arch/x86/kvm/svm/sev.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-index f91a477fbbbbb..16850b6ef63f4 100644
---- a/arch/x86/kvm/svm/sev.c
-+++ b/arch/x86/kvm/svm/sev.c
-@@ -3004,7 +3004,12 @@ void sev_vm_destroy(struct kvm *kvm)
- 	 */
- 	sev_free_have_run_cpus(sev);
+diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
+index 78423b0dcc73..7eaee02f0f9c 100644
+--- a/tools/perf/Makefile.config
++++ b/tools/perf/Makefile.config
+@@ -563,7 +563,9 @@ ifndef NO_LIBELF
  
--	if (!sev_guest(kvm))
-+	/*
-+	 * Checking for SEV+ outside of kvm->lock is safe, nothing else can
-+	 * reach the VM.  Don't use sev_guest(), users_count is still elevated
-+	 * if VM creation failed.
-+	 */
-+	if (!____sev_guest(kvm))
- 		return;
+   ifeq ($(feature-libelf-zstd), 1)
+     ifdef NO_LIBZSTD
+-      $(error Error: libzstd is required by libelf, please do not set NO_LIBZSTD)
++      ifneq ($(filter -static -static-pie --static --static-pie,$(LDFLAGS)),)
++        $(error Error: libzstd is required by libelf, please do not set NO_LIBZSTD)
++      endif
+     endif
+   endif
  
- 	WARN_ON_ONCE(!list_empty(&sev->mirror_vms));
 
+base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
 -- 
-2.34.1
+2.43.0
 
