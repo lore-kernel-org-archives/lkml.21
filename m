@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.41.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797951804;
-	b=m8qJLA+hT1WfWFbahRVeLNAictnmPt3cjprQ6svn/rARJLRJT0Pn7eClhXGoQxjQ7/1F
-	 9xHSqcO5y7LNhGw1Q9tiboQ0nXpN/oDWzsyhmoBg+4HqIUeoQrfea4MalMyabq6GEYt6g
-	 XrOKxNx62mOXrhv7F/MKKrbpaKkuriXVpXtVkbHrSHkVyw4RVgrdtpe1HpPkZ1b3iQbBh
-	 NvOva06INqsHEA2m8pTHG4N0fxhVGT+oOeMD9OI1MaGbNFx1BVw67KYCE15KttMtqZxRa
-	 Y2udHu4YDIit67nkOF3nHcPRQzgwzUFsArJKMpdxCf2bUuz3tIQvhP8T1dm+PV1SMDw==
+	t=1797951806;
+	b=Gh/D7cykAZOkDQ2OFO+zD9Q6VvY2oOHl9ch1NP1I/6it+JlJAEG+9Gs7sEkxF/327Voq
+	 7KxoupT4wL+6nIbDO3ivik/rG8Y8uRb+nOVCQ/WXwU122gy+EJw0cQ4xDKQCJ5tyVo2nT
+	 Ikpcn+WREg+ldY7TOdl+Biujs0R2WsNEHDexrEhrzzEphY+Nm1pKSFXVTPOY1rZhfDTAt
+	 tbhhaNJeQWJ2qO47P2AF8Uo21VllpcWDtRisVymS3ArhEuxvhY7v5c6W+XFkyqnSeXZST
+	 L8tJqJnx0EwMwKpqrmrTtgBAlhVVomae0GqprQ/HW1A27n5bA76k8QQ4bYxS9R5fRIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951806;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Spam-Score:X-Spam-Bar:X-Spam-Report;
-	bh=y1bKNav1nKJ0I9xK0kxc6kHaAjR1ni0Htgnby8uuOP4=;
-	b=yXn2oiwct/my74uxSx7P/8Gca05zwN4AaOL5yLWg/Nmb8tLb05yzWQLotDEeXFnKPJOa
-	 eAwN+Jlv/4lQYBBDpP3OKA0VP8BL9GYBnsw79KDMqILRhKAPA4ajuPjSDfAHyZysqFhn5
-	 zu3cCLWGI55+OCDlfUIwp7U5gTvwCy219edtT/o2c+A50IKXwByq4H1RFoLPmlkOmr7ka
-	 u4ASD27j/yVxSenYvO6DNVuPbF5zNCW43olmrvEXasOYlSGmJt3qovBWmRlNdJXwnTk7s
-	 0E7bAEB1AAJyZSSlsHPKv/5J1qiQx1n3i6ml3A30mPk/k78pRIbcCZevXaMSn064YkA==
+	bh=r/JxEexrL0vzpV+5BRr7BClTs9GP5CHLC6rm/aofWdQ=;
+	b=mVkKZ6V4JRphJ5RHimS4a20VtZk0GnPx3joa0zOYirWo4KFDTbUY7AXV6elgiig6Qucz
+	 Gvi5PzdWaSgl624dWslL5Yx1S23xYS7XAECKR6cpmR5r6mrVgz4i8vkQWBrrvrVBShSMF
+	 Z1EHOVfQIKc8rdc8aaWUT0k9QNRQdICCHFS5OlSnRjHPyqQ9viRP2vKMMhiX83n/yAhN+
+	 EQLZXxpSdI3y3kwj8XQ3nAf2hEX/xlcZpp7UF8ewjOoe4jjVm0Kc8nCQ+2trZlBGQwOcA
+	 ShUNmWI+Olz87GTm0VViuf9rLMy8jXhBepsq4JEFCSEqyopRKY0tOEGavM0NmtGMnPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=emfend.at;
 	spf=pass smtp.mailfrom=emfend.at;
-	dkim=pass header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=mUQFn5JO;
+	dkim=pass header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=MkNt6OnG;
 	arc=none smtp.remote-ip=168.119.41.54
 Received: from lx20.hoststar.hosting (lx20.hoststar.hosting [168.119.41.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F80C606A336;
-	Tue, 22 Dec 2026 15:03:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F80C606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270E0606A6BF;
+	Tue, 22 Dec 2026 15:03:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 270E0606A6BF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=emfend.at
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=emfend.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=mUQFn5JO
+	dkim=pass (1024-bit key) header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=MkNt6OnG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=emfend.at;
 	 s=mail; h=Cc:To:In-Reply-To:References:Message-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Subject:Date:From:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
 	List-Post:List-Owner:List-Archive;
-	bh=y1bKNav1nKJ0I9xK0kxc6kHaAjR1ni0Htgnby8uuOP4=; b=mUQFn5JO1mm27eRXsJNaP6cDkr
-	M8B3O4vu5kgCbyLOQRjv9pE6JqAI/v2u4UqugH4fZW9ONOKiFrNMMc3YUSSYWqrjtQ0tXw7Taq2GG
-	QnLtG6a6klsdeZH4xN3FaK5vvlSQwSDT/gMT/z+FzEYpkPl5fMlRYzhE3AuLRoROFM04=;
+	bh=r/JxEexrL0vzpV+5BRr7BClTs9GP5CHLC6rm/aofWdQ=; b=MkNt6OnGXqa9SShG9tTKnLBqpp
+	Q7S8L1EvBngdzqhXKTL4vyMyxM1IrdXu+IPUFzdcyzSlAtEKgTvCMQfFtSRl3u9oNJdn0QvyCAGou
+	qxoYZLjZ8ZsZ20kOq6MlVKD0vyc+YMrwcK3qDU62Pgu4fc1ZP1GjTbO5Glpewb/4ESAU=;
 Received: from 194-208-226-106.tele.net ([194.208.226.106]:56834 helo=[127.0.1.1])
 	by lx20.hoststar.hosting with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.93)
 	(envelope-from <matthias.fend@emfend.at>)
-	id 1xg1OU-0039st-Fm; Tue, 22 Dec 2026 16:03:14 +0100
+	id 1xg1OY-0039st-4e; Tue, 22 Dec 2026 16:03:18 +0100
 From: Matthias Fend <matthias.fend@emfend.at>
-Date: Tue, 22 Dec 2026 16:03:12 +0100
-Subject: [PATCH 2/7] media: nxp: imx8-isi: fix chroma plane size for odd
- heights
+Date: Tue, 22 Dec 2026 16:03:16 +0100
+Subject: [PATCH 6/7] media: nxp: imx8-isi: m2m: reject horizontal flip with
+ odd widths
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-imx8-isi-fixes-v1-2-37dda656b8e9@emfend.at>
+Message-Id: <20261222-imx8-isi-fixes-v1-6-37dda656b8e9@emfend.at>
 References: <20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at>
 In-Reply-To: <20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at>
 To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
@@ -85,9 +85,9 @@ X-Spam-Report: Spam detection software, running on the system "lx20.hoststar.hos
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  When the input image is wider than 2048 pixels, the mem2mem
-    device chains the next channel to use its line buffer. The chain is shared
-    by all contexts and reference counted with chained_count, but mxc [...] 
+ Content preview:  With vertical flip, the channel starts each plane at its last
+    line. For 4:2:0 chroma, the hardware seems to calculate that line from height
+    / 2, rounded down. For odd heights, the chroma therefore sta [...] 
  
  Content analysis details:   (-1.0 points, 5.0 required)
  
@@ -100,41 +100,73 @@ X-Spam-Report: Spam detection software, running on the system "lx20.hoststar.hos
   0.0 Local_hs_NotFromHoststar Sender is NOT hoststar.(ch|at|com)
   0.0 Local_hs_NotToHoststar Recipient is NOT hoststar.(ch|at|com)
 
-The size of the chroma planes is calculated as bytesperline * height /
-vsub, which rounds down. For NV12 with an odd height, this allocates
-only half of the last chroma line. However, the hardware writes
-DIV_ROUND_UP(height, 2) chroma lines, as required by the format, and
-thus writes up to half a line past the end of the buffer.
+With horizontal flip and an odd width, the channel doesn't write
+horizontally subsampled chroma correctly. In tests, chroma samples were
+lost and the remaining ones shifted by one sample, depending on the
+format also with a garbage sample at the start. As samples are lost,
+this can't be corrected by adjusting the buffer addresses.
 
-Calculate the number of chroma lines with DIV_ROUND_UP().
+Example with YUYV 5x1 to YUYV 5x1:
+
+  input     10 a0 11 b0 12 a1 13 b1 14 a2 00 b2
+  expected  14 a2 13 b2 12 a1 11 b1 10 a0 00 b0
+  before    14 b2 13 a1 12 b1 11 a0 10 b0 00 00
+
+Reject horizontal flip in this case when starting streaming, and when
+the control is set while the capture format can't change anymore.
 
 This was found and tested on i.MX8MP.
 
 Fixes: cf21f328fcaf ("media: nxp: Add i.MX8 ISI driver")
 Signed-off-by: Matthias Fend <matthias.fend@emfend.at>
 ---
- drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-index af91bd65b2c102f2b6c43eaec5f3d5d76af4edf1..823246e554c8148a8e658c71b9a26688afce0c48 100644
---- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-+++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-@@ -561,9 +561,11 @@ mxc_isi_format_try(struct mxc_isi_pipe *pipe, struct v4l2_pix_format_mplane *pix
+diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
+index 04e0f9af434def921aacf848c3a2f11bcf23fcc8..6886ffeea71c6166fbf0d2b608291ba8d7a4918d 100644
+--- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
++++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
+@@ -247,6 +247,12 @@ static void mxc_isi_m2m_vb2_buffer_queue(struct vb2_buffer *vb2)
+ 	v4l2_m2m_buf_queue(ctx->fh.m2m_ctx, vbuf);
+ }
  
- 		plane->bytesperline = bpl;
++static bool
++mxc_isi_m2m_hflip_supported(const struct mxc_isi_m2m_ctx_queue_data *cap)
++{
++	return cap->info->hsub < 2 || !(cap->format.width & 1);
++}
++
+ static int mxc_isi_m2m_vb2_prepare_streaming(struct vb2_queue *q)
+ {
+ 	struct mxc_isi_m2m_ctx *ctx = vb2_get_drv_priv(q);
+@@ -258,6 +264,15 @@ static int mxc_isi_m2m_vb2_prepare_streaming(struct vb2_queue *q)
+ 	bool bypass;
+ 	int ret;
  
--		plane->sizeimage = plane->bytesperline * pix->height;
--		if (i >= 1)
--			plane->sizeimage /= fmt->vsub;
-+		if (i == 0)
-+			plane->sizeimage = plane->bytesperline * pix->height;
-+		else
-+			plane->sizeimage = plane->bytesperline *
-+					   DIV_ROUND_UP(pix->height, fmt->vsub);
- 	}
++	if (!mxc_isi_m2m_hflip_supported(&ctx->queues.cap) &&
++	    v4l2_ctrl_g_ctrl(v4l2_ctrl_find(&ctx->ctrls.handler,
++					    V4L2_CID_HFLIP))) {
++		dev_dbg(m2m->isi->dev,
++			"horizontal flip requires an even width for %p4cc\n",
++			&cap_pix->pixelformat);
++		return -EINVAL;
++	}
++
+ 	guard(mutex)(&m2m->lock);
  
- 	/*
+ 	bypass = cap_pix->width == out_pix->width &&
+@@ -442,6 +457,10 @@ static int mxc_isi_m2m_ctx_s_ctrl(struct v4l2_ctrl *ctrl)
+ 
+ 	switch (ctrl->id) {
+ 	case V4L2_CID_HFLIP:
++		if (ctrl->val && !mxc_isi_m2m_hflip_supported(&ctx->queues.cap) &&
++		    vb2_is_busy(v4l2_m2m_get_dst_vq(ctx->fh.m2m_ctx)))
++			return -EINVAL;
++
+ 		ctx->ctrls.hflip = ctrl->val;
+ 		break;
+ 
 
 -- 
 2.34.1
