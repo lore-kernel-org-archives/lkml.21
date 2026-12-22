@@ -1,47 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797926197;
-	b=YcVWer4E8k+g5uWwd9xSY5Fj6Wt/XxG/JgaYikEQQQiLuda+WTLjnzJLxxzCv+5TLcjI
-	 Y0WNiJfoARJhvf25JFCQSmEDUYsqmN9mxykzyZ4FK+bb6eDSd5H/ONJAbkxJ55CHsxAHH
-	 yMsWdi2U3AdfDusM3QSWiAl2MgCknu8co0zVMGGD209eCNER/e+dA2zuE6+mTi8ELniXf
-	 3++0kJ28X3Lnv4DcOZvzf5TBeUGSJ3RhNsVEhhdGb2Ml6bknfq+N/DYJxSqVsI9sGalD9
-	 Rhv3QdVGVDvXnfN44WaStfjmaVH4vYmGPXX8/BlRdu1FHgrobStVgFeRAF1mb50EbAA==
+	t=1797926235;
+	b=3JwBZy6PFH9RHJweFey8seDiL+1erWGeQ5pClIVA8Z1EgV5/6BAyTukyskfyJSnUvRfR
+	 FORZLFavjFVvmKMplNji4A3Axf+b/fvJIm7MTc7BfXK6eMmMbBZIlq9+DRr5SR/mZwYG9
+	 urEKe46Bgy3uRNikoANguaDdroYaWpeEJq7Jurf5WiBg6F8zmCcWoRbRKaNYcVGYT0hQY
+	 z+hZv9AXHqgdeXL22M7E0wSQpmlqRXgXggdWjmaQ6WYnyHKpig2FAFcrrDRBaaujI7LzU
+	 FebFGvZPL9HGeRjxDjSb7DUpqvGXaj5Jd0Nh0bI4KKRRsKfued7V1MdnWoRPOdCCQpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797926197;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rR4Mulw7PEjOqtLQZnm069ezIKYzLCzs+bnJSLqykbs=;
-	b=4j5Y60oYnNE93XOPs3I1mBlemlOLf0OrRNcG7g9uppjt1Rw75KJIJ/U4rkNAJX2oLTSw
-	 VGYzfpWSx4dOlb0m8fNwmBAz1YdRnAHgTrnsXFml+TUlbPxyf+MXYP9oCFHTvRpEHARHc
-	 ANJ4I29QNMYvGrqWRQlMHiJIhWZeAkecUVIItYPciYuchndlJQhxtRkwxm4xR+CHCoVQV
-	 CBi2HVy5vC2qnwgILufeB70Em2AklPmVpMHvkqFuuLB2lQrsrVjY6VfVBmPGLwsAXqZT+
-	 M5znHIWqhC/K5iP9Qvg9BrDro97DWh/rP+apBzeajxxk8mlm5iETIKP5qF01J5dUU+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797926235;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=6XJ0oBmcQeBEfJuqRrBTDE+Jxi4fp2lNk1kKQPW6vfk=;
+	b=zG0aSubVXq4Sf0ZIjhl/ODu/HL0V10nAs/KmQdPne4MplV0Okc7yg2DXaqRA3JGpKYwc
+	 ll94djozJngYjcJdwEnSd87Kvj9il6rBIQb2YuuSew0BiWrNB4JSBN/BdZYhP1yCVz+8n
+	 T3sg6X1qC4DQ1lpsMvRyCwnshNRx+RK2RQWVDJUY1dHAgOuoZNyGujL1OY1mE7NAcdG1D
+	 lTgU54iUdlnTU4MHtdDKhMdZU53VyguS/jjQ1QaXOYo8BKhJ7dpNOFlqY3oQGbOczKT9v
+	 FE27m3WiVV21e4E7ldmAG/cu//txusU/AnTM/JFqwLjfwkfLhqfFKHf1hf6B5jIKeXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wtgqb2Cl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=JohnEricson.me;
+	spf=pass smtp.mailfrom=JohnEricson.me;
+	dkim=pass header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b="Z8RsIu/M";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Enyzi2t6;
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C291F606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:56:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52826606A334
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:57:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52826606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=JohnEricson.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=JohnEricson.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wtgqb2Cl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ED621F000D9;
-	Tue, 22 Dec 2026 07:56:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797926197;
-	bh=rR4Mulw7PEjOqtLQZnm069ezIKYzLCzs+bnJSLqykbs=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=Wtgqb2Cl7dR4j4NgJiOB+dkc9pE/4qbBJX926hP0OPo8YLlc3pXDPdybqQl/MlmWv
-	 1rg8BXeVgeI8XAr0MIQWNDPLSqWdGdycqQ/a42+wVi+aKrtoIJFk0uvQ42IQZlcJr5
-	 ASngbN6r1xH5sEFyXkkVgswzYuZqLC7VA3By/UXrCdwl0AIwiMspLFN3g1BjXIme6N
-	 NyvmHPXwjbu25IyFIDh8hy/V9mZVb7ScyyOS2Px3BRJyKOWtaIpaGXc+bKO/clFkxo
-	 sEHFBodVspQZ5IWPO+A3psz4gI1wlr1AGd+WPozFQOR+x/9DD23LMYlkuWOg1G/UCl
-	 NtA0Uja5jth5A==
-Message-ID: <d58ff5e7-5da9-4cb6-bfa8-bb9ca2b7af64@kernel.org>
-Date: Tue, 22 Dec 2026 15:56:34 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b=Z8RsIu/M;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Enyzi2t6
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id D4E707A0127
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:57:14 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Tue, 22 Dec 2026 02:57:14 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=johnericson.me;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:message-id:mime-version
+	:reply-to:subject:subject:to:to; s=fm3; t=1797926230; x=
+	1798012630; bh=6XJ0oBmcQeBEfJuqRrBTDE+Jxi4fp2lNk1kKQPW6vfk=; b=Z
+	8RsIu/MguyCokXvcROiLxhpXEjiMjo79mxUl+M1eEgFlW0cf9TKbyjV2S47G7Wz1
+	Q/K/K9RclIMVK9X6cB2C5zjCseXyp8SoPymGqdXLA5t/29ErRY53pQXRl+1Ixunk
+	5GBxu8Kk8pG/w3ZUKjtaXnTtOYv3TxLt+1u3wza/iAxZOaBAufIGx1Fkl/2YkqXt
+	GDT4+Ey0DaQER6dtRq2GSogVvF3b5txorsOdBCuWSsgkyzuZR5302vfkKBSRwa6b
+	46E4QLOdwHmeEod36vEpHaIojrghIKBJm7lwM+QZv1TqMPoFkD5J0spns9XLrJ0j
+	U2byh3cEUY/WqJKO1Ln0g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797926230; x=1798012630; bh=6XJ0oBmcQeBEfJuqRrBTDE+Jxi4f
+	p2lNk1kKQPW6vfk=; b=Enyzi2t6ZgfR7bEfHSn55luj8etYCG5k/CSfDc1gI6NR
+	bXRp6QLjXLnlKjQL7XQu1nwzGegv7t7yw97HPdPc0+ZJXATo4YIN6WC5cq1rj9Fs
+	LEq62bDyB0Ue7mxwqeJwltY+I61bAl83lB0m7uvkLkj1nGUnrVluERZVSnqJxQmz
+	ZInvlPihKJ/SWQvJv/Ue13dbaFliOrlo6wnVdxEC7hhIkE93IqVsI9W08jyPuInJ
+	2Ecf3rVz3G0KOI0K4hM0Wz01XAa/1aBySAtGoHZtLcCZNzEb/QzbnryNyvj4BoJ1
+	34BnHL635rE2sFqlnXz3gI3hNgM/CAmldSa0AnjU7Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=johnericson.me a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797926230; d=johnericson.me;
+	mf=PG1haWxASm9obkVyaWNzb24ubWU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:Aupd/G/5dU5buq1OIUNtZwMDPFSJTBZWst1ALi/TYByBbsL
+	U2klVgIOLL/E/cO7kcbGjIjb6A/ObN4MURfsQX21rkH2WK1SRDVdpAncLm3Gw2mv
+	le7FIUVqQV9sMdLyQ1x/Nt8TxIWsf/bHA9kzbkffWyLrbQPvf87QVBDDITqJ0I+6
+	XgKqhY3j9dlwEdfkNsRQe9sCdlqvTHKY4oeCHpnu3e0Bn03EO+aZtlkjLL3fAZVt
+	KYdMw38yTp0cpeMP7IpITGR4NfD+hv227i3UM5KYdDirQhOcxQFcynNxMtRRn4eP
+	/I9cKDO2BuYO6PD+anr9UHW+PJ4O9i7cfbIaNFw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:z+reiCj3hcDqP2T4jbxVKDleYsCpdLXyYy59xXr5rsA=:4Pitm5tBiP9L/I/p3OxqaM1Hc+txvrImgfQ4T5SaXgs=;
+X-ME-Sender: <xms:VS0qazS6NfjA7qPHcYhDjXrNYiKCqCNzLxU5m0mwjZsbB5INFthtQQ>
+    <xme:VS0qa7llO1jeZg-ZOB4nAKvSCufVddjPaZHRmjfTbrXwHu3zc5RgKoRwlFu3S_fFC
+    p9O6LeR5uCw10eIl5uVTMyGcX6les4J-OIiK7PN_wG2M-E47pIpGKb2>
+X-ME-Received: <xmr:VS0qaxwcyAAQoIdNmPGBhvH4TVs0r5oyCpiLgeJRgqHNMyi73Sq6rtR1FJzH>
+X-ME-Proxy-Cause: dmFkZTGHRpqnx6HijZ6DswqfX+jaVAvrhlR/Op49GetiNTItU9jt6+M2OZowgBhohYV4Wf
+    wScf3MGQA7BHL/DJPGr23QMJF+VfyQF5Yjg3TpaAnZFCqXYceNpbVVeEQ73/7weu79yY2C
+    VK1Pdsw8NhGIh57oHzz2X4wivy0GPH1d3vN0cOeDEzIzmo05cTeRFj7EpQUqeZiBrI0ghK
+    dWML9HT90uxUvaAwS5zwYdXAktnULmivF4fRaiHll9M/EEzrfaugnohLHkNhIP89USfyfF
+    0vpsi5kcXfF6A1/WLxEmqiY7ioOnNSrzcYquRwrFIXQeaN3jdoutQEAnaHytsZ6wuH32ac
+    yVLwYGY9JPMdHVmjc3aFYIvm+k2YcvXORqRxrKiS1mCkXYUJNYE4VLgHE6p4H9CMA1btRq
+    BxM2Yxl6jPDehcAUtsDKIRyjT44/ZJcgiGeJFx8niRgiBT1zaAcVQcRJ1IbGMRL6o2npiF
+    zUyRnhNOLhSkkt/k+W9m6NC4gfoNk/Vn40iUdTao+MrtX/UclKRd2Ex8TMRJPmLVSfx+EW
+    INe5yZFLtQy0gfDQnSMfyM0Uy8heQrsNt/V+1BC0NfYOj652+VDJOataH/PnzfemQExSpI
+    VTCYAlIfI6e2umEi4jiXsA0lS4aoBeOFj86kAa1cuz+UtblyMfUlY6A7oeiA
+X-ME-Proxy: <xmx:VS0qa13rRmgfkK4f0z_DZE1bYkLGrjOwTcH6GHKGF5ClfJEVHjjdGQ>
+    <xmx:VS0qawxIFN2qj1ibDHJzYNVXuhihBXTHmOqY9OIss26LbTCv1CmkSA>
+    <xmx:VS0qa2LdW5CjEXKZLXFXPoULbeVQj-2fKjIOeGisYjQaKOGVD7kUPg>
+    <xmx:VS0qa2-LGx2cJ1-Kc__oi20QsOi-9ElQ-_aq1jF3nGoBVf5Y72v8Aw>
+    <xmx:Vi0qa4aoIn0rIAXdy5BvBrBTYRc5Abbduawh8fPhHM_Md_ksjMztDV2m>
+Feedback-ID: ieb4144f1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 22 Dec 2026 02:57:09 -0500 (EST)
+From: John Ericson <mail@JohnEricson.me>
+Subject: [PATCH RFC 0/4] Null mount namespaces
+Date: Tue, 22 Dec 2026 02:56:48 -0500
+Message-Id: <20261222-null-mount-namespace-v1-0-72d42cfeb1f9@Obsidian.Systems>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,128 +119,167 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org
-Subject: Re: [syzbot] [f2fs?] WARNING: suspicious RCU usage in
- f2fs_remove_ino_entry
-To: syzbot <syzbot+e1fcebe01f24c6309792@syzkaller.appspotmail.com>,
- jaegeuk@kernel.org, linux-f2fs-devel@lists.sourceforge.net,
- linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com
-References: <6a8347c6.4d75e56a.c9a88.0004.GAE@google.com>
-Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <6a8347c6.4d75e56a.c9a88.0004.GAE@google.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrCMBAAv1L27EKziGCvgg/wKh6SdKsr7bZkm
+ 1Io/btRjzMws4FxEjZoqg0SL2IyagF3qCC+vD4ZpS0MVNPJERFq7nscxqwzqh/YJh8Z247CmVw
+ 4esdQ0ilxJ+tve4fb9QKPv7Qc3hzn7xD2/QNhVoLxfQAAAA==
+X-Change-ID: 20261222-null-mount-namespace-df2b921b4a1e
+To: Ian Kent <raven@themaw.net>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+ Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
+ Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
+ =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
+ =?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Paul Moore <paul@paul-moore.com>, 
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+ Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
+ Alexander Aring <alex.aring@gmail.com>
+Cc: autofs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Andy Lutomirski <luto@kernel.org>, Jann Horn <jannh@google.com>, 
+ "H. Peter Anvin" <hpa@zytor.com>, 
+ David Laight <david.laight.linux@gmail.com>, Li Chen <me@linux.beauty>, 
+ Farid Zakaria <farid.m.zakaria@gmail.com>, 
+ Sergei Zimmerman <sergei@zimmerman.foo>, Alejandro Colomar <alx@kernel.org>, 
+ linux-api@vger.kernel.org, linux-man@vger.kernel.org, 
+ John Ericson <mail@JohnEricson.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openssh-sha256; t=1797926228; l=6464;
+ i=mail@JohnEricson.me; h=from:subject:message-id;
+ bh=4Pitm5tBiP9L/I/p3OxqaM1Hc+txvrImgfQ4T5SaXgs=;
+ b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAghiSsK0HJNL8ArLkD8hZpDncaYj5ig
+ cCfQK5OKb7cUQEAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
+ QKUQnU9FHJseecQuctBGpk8dEWkrXAlN29XMtGMajonJMfRNYu8x26gFJJHqhqQH2imu0inoLyW
+ CWc1b/oYvQQI=
+X-Developer-Key: i=mail@JohnEricson.me; a=openssh;
+ fpr=SHA256:WOrtYhAGdLAWP8AigfIoVlLxWFnjbXf85XbhR8MKtZM
 
-#syz fix: f2fs: reduce memory footprint of ino management
+In [1] I proposed the general idea of "null namespaces", including some
+preliminary code. The feedback was that I should start with one
+namespace at a time. Now I am returning with the first such null
+namespace.
 
-On 8/18/26 01:41, syzbot wrote:
-> Hello,
-> 
-> syzbot found the following issue on:
-> 
-> HEAD commit:    4477a78374a5 Add linux-next specific files for 20260814
-> git tree:       linux-next
-> console output: https://syzkaller.appspot.com/x/log.txt?x=14e5ea25580000
-> kernel config:  https://syzkaller.appspot.com/x/.config?x=9b32a36dd637b06f
-> dashboard link: https://syzkaller.appspot.com/bug?extid=e1fcebe01f24c6309792
-> compiler:       Debian clang version 22.1.8 (++20260613092233+e80beda6e255-1~exp1~20260613092250.77), Debian LLD 22.1.8
-> syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=1320d949580000
-> 
-> Downloadable assets:
-> disk image: https://storage.googleapis.com/syzbot-assets/994c1c8c560e/disk-4477a783.raw.xz
-> vmlinux: https://storage.googleapis.com/syzbot-assets/cd54543d69ae/vmlinux-4477a783.xz
-> kernel image: https://storage.googleapis.com/syzbot-assets/407cdf8f3fc2/bzImage-4477a783.xz
-> mounted in repro: https://storage.googleapis.com/syzbot-assets/8c65ba7adddd/mount_0.gz
->   fsck result: failed (log: https://syzkaller.appspot.com/x/fsck.log?x=16b9fa79580000)
-> 
-> IMPORTANT: if you fix the issue, please add the following tag to the commit:
-> Reported-by: syzbot+e1fcebe01f24c6309792@syzkaller.appspotmail.com
-> 
-> =============================
-> WARNING: suspicious RCU usage
-> syzkaller #0 Not tainted
-> -----------------------------
-> ./include/linux/radix-tree.h:179 suspicious rcu_dereference_check() usage!
-> 
-> other info that might help us debug this:
-> 
-> 
-> rcu_scheduler_active = 2, debug_locks = 1
-> locks held by syz-executor/5756: 2, last CPU#0:
->  #0: ffff888079faa0e8 (&type->s_umount_key#56){+.+.}-{4:4}, at: __super_lock fs/super.c:60 [inline]
->  #0: ffff888079faa0e8 (&type->s_umount_key#56){+.+.}-{4:4}, at: __super_lock_excl fs/super.c:75 [inline]
->  #0: ffff888079faa0e8 (&type->s_umount_key#56){+.+.}-{4:4}, at: deactivate_super+0xac/0xe0 fs/super.c:631
->  #1: ffff88801cf908c8 (&im->ino_lock){+.+.}-{3:3}, at: spin_lock include/linux/spinlock.h:347 [inline]
->  #1: ffff88801cf908c8 (&im->ino_lock){+.+.}-{3:3}, at: __clear_ino_bitmap fs/f2fs/checkpoint.c:809 [inline]
->  #1: ffff88801cf908c8 (&im->ino_lock){+.+.}-{3:3}, at: f2fs_remove_ino_entry+0x18d/0x3f0 fs/f2fs/checkpoint.c:855
-> 
-> stack backtrace:
-> CPU: 0 UID: 0 PID: 5756 Comm: syz-executor Not tainted syzkaller #0 PREEMPT(full) 
-> Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 07/24/2026
-> Call Trace:
->  <TASK>
->  dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
->  lockdep_rcu_suspicious+0x140/0x1d0 kernel/locking/lockdep.c:6938
->  radix_tree_deref_slot include/linux/radix-tree.h:179 [inline]
->  __clear_ino_bitmap fs/f2fs/checkpoint.c:812 [inline]
->  f2fs_remove_ino_entry+0x3ae/0x3f0 fs/f2fs/checkpoint.c:855
->  f2fs_delete_inode fs/f2fs/inode.c:946 [inline]
->  f2fs_evict_inode+0x83d/0x21f0 fs/f2fs/inode.c:1100
->  evict+0x624/0xb50 fs/inode.c:822
->  f2fs_pre_evict_inode fs/f2fs/inode.c:911 [inline]
->  f2fs_evict_inode+0x20f/0x21f0 fs/f2fs/inode.c:1096
->  evict+0x624/0xb50 fs/inode.c:822
->  dispose_list fs/inode.c:864 [inline]
->  evict_inodes+0x7e3/0x870 fs/inode.c:918
->  generic_shutdown_super+0xaa/0x2d0 fs/super.c:755
->  kill_block_super+0x44/0xa0 fs/super.c:1918
->  kill_f2fs_super+0x3b3/0x700 fs/f2fs/super.c:5635
->  deactivate_locked_super+0xbc/0x110 fs/super.c:603
->  cleanup_mnt+0x3d3/0x460 fs/namespace.c:1317
->  task_work_run+0x1d9/0x270 kernel/task_work.c:233
->  resume_user_mode_work include/linux/resume_user_mode.h:50 [inline]
->  __exit_to_user_mode_loop kernel/entry/common.c:70 [inline]
->  exit_to_user_mode_loop+0x204/0x770 kernel/entry/common.c:101
->  __exit_to_user_mode_prepare include/linux/irq-entry-common.h:207 [inline]
->  syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:230 [inline]
->  syscall_exit_to_user_mode include/linux/entry-common.h:336 [inline]
->  do_syscall_64+0x328/0x520 arch/x86/entry/syscall_64.c:89
->  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-> RIP: 0033:0x7f896299f317
-> Code: a2 c7 05 dc 43 25 00 00 00 00 00 eb 96 e8 e1 12 00 00 90 31 f6 e9 09 00 00 00 66 0f 1f 84 00 00 00 00 00 b8 a6 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 c7 c2 e8 ff ff ff f7 d8 64 89 02 b8
-> RSP: 002b:00007ffc3257e798 EFLAGS: 00000246 ORIG_RAX: 00000000000000a6
-> RAX: 0000000000000000 RBX: 00007f8962a34474 RCX: 00007f896299f317
-> RDX: 0000000000000000 RSI: 0000000000000009 RDI: 00007ffc3257e850
-> RBP: 00007ffc3257e850 R08: 00007ffc3257f850 R09: 00000000ffffffff
-> R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffc3257f8e0
-> R13: 00007f8962a34474 R14: 0000000000016591 R15: 00007ffc3257f920
->  </TASK>
-> 
-> 
-> ---
-> This report is generated by a bot. It may contain errors.
-> See https://goo.gl/tpsmEJ for more information about syzbot.
-> syzbot engineers can be reached at syzkaller@googlegroups.com.
-> 
-> syzbot will keep track of this issue. See:
-> https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-> 
-> If the report is already addressed, let syzbot know by replying with:
-> #syz fix: exact-commit-title
-> 
-> If you want syzbot to run the reproducer, reply with:
-> #syz test: git://repo/address.git branch-or-commit-hash
-> If you attach or paste a git patch, syzbot will apply it before testing.
-> 
-> If you want to overwrite report's subsystems, reply with:
-> #syz set subsystems: new-subsystem
-> (See the list of subsystem names on the web dashboard)
-> 
-> If the report is a duplicate of another one, reply with:
-> #syz dup: exact-subject-of-another-report
-> 
-> If you want to undo deduplication, reply with:
-> #syz undup
+Also in that thread, I realized that before we should land any null
+mount namespace change, there would need to be some notion of null root
+and current working directories. I initially had something different in
+mind, but where that ended up was failfs [2], which is now landed.
+That's great; it suffices for this task, so now we can get back to null
+mount namespaces themselves.
+
+The code changes are pretty simple, and I will also immediately reply (b4
+I guess cannot send them together) with a man page change. The man page
+change might even be best to review first, as it lays out a "spec" for
+the code changes to implement.
+
+Usage is like this:
+
+    prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0); /* if lacking CAP_SYS_CHROOT */
+    setns(FD_NULL_NS, CLONE_NEWNS);
+    /* root and current working directories are now failfs */
+    /* no mount commands work, there is no ambient mount tree */
+    /* any other command authorized with the current mount namespace
+    also fails, because there is none */
+
+The original email gives a much fuller description of the null namespace
+idea, but to briefly recap:
+
+To me the purpose of a regular, non-null namespace is not just to
+isolate a process, but to convince it that everything is "normal" ---
+this is most clear perhaps with user namespaces where one process gets
+"root". That is a fine feature, but sometimes there is no need to
+virtualize anything for the process, and only increased isolation is
+needed.
+
+Null namespaces are meant to be for that case. The process is just as
+isolated as being in a namespace --- in some cases more isolated as we
+liberally make operations fail --- but there is no attempt to virtualize
+anything. The process will be quite aware it is in an "abnormal"
+environment where many things do not work.
+
+It is conceptually a lot closer to FreeBSD's Capsicum "capability mode",
+but instead of being a single toggle, it is implemented on a
+per-namespace-type basis and in a somewhat "deeper" way (we don't really
+need to worry about individual syscalls so much, the namespace
+mechanisms already handle that for us).
+
+Concretely, null mount namespaces can be compared to the recently-added
+CLONE_EMPTY_MNTNS. The initial state is somewhat similar, since
+CLONE_EMPTY_MNTNS starts out with nothing but nullfs. But whereas every
+empty mount namespace is its own separate namespace, and usually
+intended to be initialized into something richer, there are not multiple
+null mount namespaces, and there is nothing to mutate into anything
+else. The only way to mount anything from a null mount namespace is to
+leave and enter some other (non-null) mount namespace.
+
+This is a very much reworked version of what I originally linked in [1]
+for null mount namespaces before. The coding was done with an LLM. The
+actual kernel changes are quite small, and so it was easy for me to
+review them though. (The tests however, I have not yet looked at as
+closely. I am happy to review them more, but didn't want to block on
+getting broad feedback on the change itself for that.) All the new tests
+were run booting the kernel with QEMU. The first draft of the man page
+changes was done by the LLM, essentially to document what it thought I
+had done. I then heavily rewrote it, hopefully bringing the man pages
+change back in compliance with that repo's AI policy, and also made sure
+to keep the implementation and man page in sync.
+
+----
+
+A small note for context. I had mentioned in the original thread that I
+want this change for a new process spawning interface. It is far from
+ready to submit, but I have a draft of that in [3], and garbled LLM
+notes in [4] linking to a branch of Nix where process spawning is done
+using the new API. (I am a Nix developer. Our process spawning code is
+quite complex, so it is a good test case for the flexibility of such a
+feature.)
+
+None of that needs to be read by anyone or discussed in this thread (if
+and when I get those commits into a more polished shape, I will submit
+patch series for them), but I am referencing it here anyways just in
+case anyone is curious and wants a sneak peek.
+
+[1]: https://lore.kernel.org/all/a49ce818-f38d-41b0-bbf7-80b8aad998b1@app.fastmail.com/
+[2]: Documentation/filesystems/failfs.rst
+[3]: https://github.com/Ericson2314/linux/commits/spawn-exec-split
+[4]: https://github.com/Ericson2314/linux/blob/meta/PLAN.md
+
+Signed-off-by: John Ericson <mail@JohnEricson.me>
+---
+John Ericson (4):
+      fs/namespace: tolerate tasks with a NULL mount namespace
+      lsm,landlock: add a hook for leaving a namespace without joining another
+      nsproxy: let setns() enter the null mount namespace
+      selftests: add null mount namespace tests
+
+ Documentation/admin-guide/LSM/landlock.rst         |   3 +-
+ Documentation/filesystems/failfs.rst               |  28 +-
+ Documentation/userspace-api/landlock.rst           |   3 +-
+ fs/autofs/dev-ioctl.c                              |   8 +
+ fs/fsopen.c                                        |  14 +
+ fs/namei.c                                         |   7 +
+ fs/namespace.c                                     | 117 +++-
+ fs/pidfs.c                                         |   3 +
+ include/linux/lsm_hook_defs.h                      |   1 +
+ include/linux/mnt_namespace.h                      |   2 +
+ include/linux/security.h                           |   7 +
+ include/uapi/linux/fcntl.h                         |   1 +
+ kernel/nsproxy.c                                   |  51 +-
+ security/landlock/ns.c                             |  34 +-
+ security/security.c                                |  16 +
+ tools/testing/selftests/Makefile                   |   1 +
+ .../selftests/filesystems/null_mntns/.gitignore    |   2 +
+ .../selftests/filesystems/null_mntns/Makefile      |   5 +
+ .../filesystems/null_mntns/null_mntns_test.c       | 719 +++++++++++++++++++++
+ tools/testing/selftests/landlock/ns_test.c         |  73 +++
+ 20 files changed, 1075 insertions(+), 20 deletions(-)
+---
+base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+change-id: 20261222-null-mount-namespace-df2b921b4a1e
+
+Best regards,
+--  
+John Ericson <John.Ericson@Obsidian.Systems>
 
