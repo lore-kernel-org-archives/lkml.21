@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907064;
-	b=NoDQ6ona7qcR3GpCzqWJOOlohocc0+HZHwxubJGQdgfY4BZuVjHVUXdGuZLb+aws7hqV
-	 sdBEYJB+eMbtA9xtoj2lfD+wpqE2kqPRVupv+aGahClwl263c/dfPSwV2w98PyAlWtcfZ
-	 8Q30h2O6FjHc8dPK7JlwjDQoJXS9FHgelzUk0wFTwOppV1+Ak6N5AMkip71FmyM88Nx/0
-	 xq0CYbEQzqpSrTxW0Gi7qpyok6hUSOoc55MNQlYqSNvegQO2pPKip7DJjnMciaSlvoUOg
-	 2uv0Sj/mAs4gfeBReeeBsa0Ko7cLsthanorAHg26RCCJJT7/Nl/9CYQr3NyfeA2f+GA==
+	t=1797907067;
+	b=1iuzgat7p0Kl2mEpBKP1WrUhzi3/W5S7o6EQe2Lyn0+EPuTJNAvdMYiSTJDtMrL4YvpA
+	 R4HRSdFoF8hbhmCsCKqiGjyYZEex/Qto7IRPfraGtmgRqCZTVTfPFspNeYiMo7CoDusum
+	 uem+zBFuTuSVf9UpEAwznZXmGTUEAkkqA8aHLUB9ed2L5t5VcjnEt9rtTJfkEvzwPOQ1F
+	 D2w3onQo3XDoDbsd0ooycoIlYjaicjz6Fvua3OIv2PPUjNW56L3Z1Nq2EM7qJwBqNnDjr
+	 S+Dlk5uqwGzVUpXpLRQtkdBmlbKCtDoEjPQcmIaa/2Tk9dlVLnGSGMFVWPKOeQldSgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907064;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ZcneECIgibrSbwqXedpaz34IJomt+vAeHLGvDypUG+w=;
-	b=cKtiUu5KJulVin5zpIBxMw0QKtTu3JP9HkXARP8cOuT7/pA2d/OG+vRfjMFUI5vrvTh7
-	 GyQ0jAx09q/Ny8BNyK/oJgQKYDoSxx9H9NATl2FhJ33yYlNvK8iM9b6OoxwlfJ1TaUger
-	 FDc5O0C5u/DONNr+ROR2EmRUeDhz1EWZMXvaybZi7+IQs1oGmdlGHzNAit9aJwvdqQw5m
-	 Rv4p4x5IxnWmf3g3h93uwhSKzcgFeCBXADG5U28I3hQaNSq0NjTUB3S5rFcBfzbjmjtaS
-	 ewjw3Fev3okh2bDAaClmCUP3FP5Cbdej8wfP6B9412JnN0iikKB3X2Wi2JltEHHdLFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907067;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Nw/78AyAZf0FThFeKfzwtP+YeSQI9wzRabq8pzZqq7I=;
+	b=0EKV5yZlBUI9o/B6xoGMhw0qOxL0Plg2GudEY5uI/aD50jvKqR/nXlEHD/JwmX1UKq55
+	 xYYy2R7r6JAjNzOVD8CrmfMSAWvbEM7BXgiHIRlal/YynBTI1lrERb2z5QlhRA7jbjLHk
+	 /MzJc9UoCLo8w5P1ZnCbT3XHt7xcLq++5rs18HjF/BRcWuVjkHpjEEJo+zWcr7PyZvrgQ
+	 By9j0D44chy5OExTJICXfhLQABrCiIWK4C+8PjJ3PdBehIwWYVdHz5/PE2+VTtqV7dz/v
+	 6kTL3wLMYoO+nZOrs0rxwfZHikXXMYlyuwWkhkPNGCqv2FrLAIkRGK2SsSuFJo4gJqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=woEomMx9;
-	arc=none smtp.remote-ip=115.124.30.97
-Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=HVkVRBs6;
+	arc=none smtp.remote-ip=115.124.28.124
+Received: from out28-124.mail.aliyun.com (out28-124.mail.aliyun.com [115.124.28.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6C02606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:37:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6C02606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E24606A33D;
+	Tue, 22 Dec 2026 02:37:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7E24606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=woEomMx9
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=HVkVRBs6
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797907054; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=ZcneECIgibrSbwqXedpaz34IJomt+vAeHLGvDypUG+w=;
-	b=woEomMx929/GArOvUBUk5HqAja/1bGWOWsMOQ1A2qzOggwG5R+mbYfAOOWcg9Ns1IrsJbwwW7r9Xc1rJdg2tzYxz11pwZ5VBo64tdd8Y14D0JAs4DOlWsSzmCjgc2XAxKI/PY9fiasHq9oU0hF0C0hkWhTlMbpCHZdouSn+ChfM=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068066194;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XI0ijyT_1797907052;
-Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XI0ijyT_1797907052 cluster:ay36)
+	d=xiaopeng.com; s=default;
+	t=1797907057; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=Nw/78AyAZf0FThFeKfzwtP+YeSQI9wzRabq8pzZqq7I=;
+	b=HVkVRBs6aJOte741On+8gpyqD/qhC3ocSZHTXAVys70ASqJ+aLihAHPBy8IseFRB2cX8G7nz7g+KTX0usOHCXKF+D1xqoxCep9FYNBH3v7kGYqcUZ4I8YwBvjHT+lSynTyYoJ1FCLCvRntvQ5BBaE82E8tGOL4KCcdAOTpEB7H8=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07527691|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0134367-0.00270028-0.983863;FP=10954295898920324809|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kTKHY3J_1797907055;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kTKHY3J_1797907055 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 10:37:33 +0800
-Date: Tue, 22 Dec 2026 10:37:30 +0800
-From: Feng Tang <feng.tang@linux.alibaba.com>
-To: Jia Zhu <zhujia.zj@bytedance.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Lance Yang <lance.yang@linux.dev>, Petr Mladek <pmladek@suse.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Leon Hwang <leon.hwang@linux.dev>,
-	"Paul E . McKenney" <paulmck@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] hung_task: honor the default kernel_sys_info mask
-Message-ID: <aynialwM2hCaRv9V@U-2FWC9VHC-2323.local>
-References: <20261221113624.55893-1-zhujia.zj@bytedance.com>
- <20261221113624.55893-3-zhujia.zj@bytedance.com>
+          Tue, 22 Dec 2026 10:37:36 +0800
+From: Guanglei Zhu <zhugl3@xiaopeng.com>
+To: sudeep.holla@arm.com
+Cc: cristian.marussi@arm.com,
+	arm-scmi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Liu Chao <liuc63@xiaopeng.com>,
+	guozh23@xiaopeng.com
+Subject: [PATCH v2] firmware: arm_scmi: check the number of update intervals of a sensor
+Date: Tue, 22 Dec 2026 10:37:35 +0800
+Message-ID: <20261222023735.299321-1-zhugl3@xiaopeng.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211101642.1859582-1-zhugl3@xiaopeng.com>
+References: <20261211101642.1859582-1-zhugl3@xiaopeng.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,25 +64,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261221113624.55893-3-zhujia.zj@bytedance.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 07:36:24PM +0800, Jia Zhu wrote:
-> When hung_task_sys_info is unset, check_hung_uninterruptible_tasks()
-> adds SYS_INFO_LOCKS before calling sys_info(). The nonzero mask bypasses
-> the sys_info(0) fallback, so kernel_sys_info is ignored on hung task
-> reports and before panic().
-> 
-> Add sys_info_adjust() to keep the default fallback inside sys_info while
-> allowing callers to append extra bits or exclude already-handled bits,
-> and use it in hung_task.
-> 
-> Fixes: 03ef32d665e8 ("sys_info: add a default kernel sys_info mask")
-> Suggested-by: Lance Yang <lance.yang@linux.dev>
-> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
+From: Liu Chao <liuc63@xiaopeng.com>
 
-LGTM, thanks!
+The reply to the update intervals request carries a count of the
+intervals it holds, and the driver walks that many entries of the reply
+to fill the interval array of the sensor.  The count is taken from the
+reply itself and is only limited by the number of intervals the sensor
+announced, not by the length of the reply, so a reply with a count larger
+than its payload makes the driver read past the data that came back.
 
-Reviewed-by: Feng Tang <feng.tang@linux.alibaba.com>
+Reject replies whose interval count does not fit into their payload.
+
+Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
+---
+ drivers/firmware/arm/scmi/sensors.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+v2: check that the reply holds the count before reading it, and express
+the second check as a plain comparison of the reply length with the room
+the intervals need (Cristian).  Rebased onto drivers/firmware/arm/scmi/.
+
+Compiled in an arm64 allmodconfig build, zero warnings.  Exercised
+with a userspace ASan replica of iter_intervals_update_state() and of the
+iterator loop in __scmi_iterator_run(), with the bytes past rx_len poisoned:
+a reply whose count names five intervals while rx_len holds three, and a
+reply with rx_len of zero, both read past the payload on the current code
+and are rejected here; a reply that fits exactly, a two-part reply and a
+segmented triplet are still accepted.  Requires an SCMI platform firmware
+behind a mailbox transport; not exercised at runtime.
+
+diff --git a/drivers/firmware/arm/scmi/sensors.c b/drivers/firmware/arm/scmi/sensors.c
+index 8cc78393c..3e3b07cf8 100644
+--- a/drivers/firmware/arm/scmi/sensors.c
++++ b/drivers/firmware/arm/scmi/sensors.c
+@@ -295,10 +295,21 @@ static int iter_intervals_update_state(struct scmi_iterator_state *st,
+ 	struct device *dev = ((struct scmi_sens_ipriv *)p)->dev;
+ 	const struct scmi_msg_resp_sensor_list_update_intervals *r = response;
+ 
++	/* The count below is used to walk the reply, so it has to fit */
++	if (st->rx_len < sizeof(*r))
++		return -EINVAL;
++
+ 	flags = le32_to_cpu(r->num_intervals_flags);
+ 	st->num_returned = NUM_INTERVALS_RETURNED(flags);
+ 	st->num_remaining = NUM_INTERVALS_REMAINING(flags);
+ 
++	if (st->rx_len < (sizeof(*r) +
++			  sizeof(r->intervals[0]) * st->num_returned)) {
++		dev_err(dev, "Sensor ID:%d advertises too many intervals\n",
++			s->id);
++		return -EINVAL;
++	}
++
+ 	/*
+ 	 * Max intervals is not declared previously anywhere so we
+ 	 * assume it's returned+remaining on first call.
+-- 
+2.43.0
 
