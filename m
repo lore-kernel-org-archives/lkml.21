@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797970803;
-	b=X6xGBiPXWNvoqeBG+2AJglD70ktS1p5ryteKzsp5BYUErO0lJGQ9RYjcaabh1SEdcrMJ
-	 E9KSII2tfKHzezAacR3Z6eNDjJg1Qgg+7Iaco/qXqsKljRxgt2lXeSsRtB0JMPD/3kdq8
-	 5Whu2vCpJb/3QFTTH+9TXgsyyrCJ1Wig4+mfqOVCKbkTfpTjRWOOSJhTxTYPrl8nZB16F
-	 f1peD6DR2wVb3KM3T9TjajpVmNCcaZu8PvvKZZe2RtaEH8QgDISnVBIOJF5jyKd+G5115
-	 Hul6iLzSe6P9haSUxXCXDN5/+7AKUssVt2CWk+XXg45wLZn/2ZaM9YZ77C+LJm/fTdg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797970803;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BWala3+GTwXliabPoPUY+SkfINPKLNqGUecDHnxjPic=;
-	b=Qgo4PZghw8FAnAPsZIPchRPYJqqaIT6xz1x+HUrI6gmUzgf1p2x9V6jPzVjYRvwPan87
-	 LXzkMmLMsKuXakloDMLjd74D2yoneuhOsaY52QRFCT1QeljB4eXJHOa2Zyy7nEZwIxUY+
-	 ZhIKOcwDhDfbAblhadYjeTDfyiwvSh5j58vG61saOyoPVnEyensCOnUw2Nk6yoI8MNonH
-	 yCA3bjqJ1lTL5AioGklQhYgd7picWnJJAkJdCAJD0h80jtSqWr1174KITbtq67KKMORpm
-	 s2QRlBoI/Ro7fZyNQW1+yZwCyBTsuw0Avpox6qvvRguKUaXOu3y+dMugMug4tPAFW6Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+chlwRU;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797970805;
+	b=iXSQfmqBDN06jBOcO0l5f6P8mEbz7xPpqyePAgzDmQ/anpW8hXcj5cbVxcADsKba1SY8
+	 xVlEUrzCw2doSUhMns9u/13QJHt4PJPcAiUaJyiVLJ9LnrwHYUZynlajY3Bj/X2/rLSAa
+	 u8wRBxp0eYYJ5MUNfZmC37F7g+n+HSlfVdICYy99pJgP1H13+DpT6n2gXOKApO/q7s2vw
+	 DCY+j1ujJIEuEEHf1wZbO0Dj8d3AY3cTSP4b3/8AECfCVNPtNq6NZuVWOYW9DvB/BO13Q
+	 XcVsE474B+4BGOX6zKLfFUsJiHxh4n/XGX9zBcIrE2jL8xCIQ1CmbHSVsHtmC3Sy5SA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797970805;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Qzbi7VIM1W6rQj8f1UAJvpMsrxOtViQcNS1EBOpN9ZY=;
+	b=J894aI+P1dnd6NYVwJSHjSAz5cdWvBmwIYVwvd4poZo3EfXe51Yhq/9EQADKOLPWc5GM
+	 BuDG7GDrvnu6Nma0QKDZwKn/l2woeijaGJJbBAnH8jGDXHEoa/Lo1Pq6VBzfYmhJQajul
+	 7t79rb/LNADcT9eK3my/6LnRI86vShYJTuxniwXpqN4CROEiTHZ5ioOyjtN/baOBQk2vD
+	 fwA+g2JgksXHJrbpjkDRDx61Wc/eea2gAfKZ35/xUqWv8QkXU3dVeWZPEtzVf+8ZRQAHX
+	 zWnTnHxeRmOIKbri4i/cRNLAERYacct2gQyHCVIfw659oOQCbwcjJGyYLzljUYX3GGA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iar9fqgl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CBB17606A337;
-	Tue, 22 Dec 2026 20:20:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F92F606A33A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:20:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+chlwRU
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1E19C1F000D9;
-	Tue, 22 Dec 2026 20:20:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iar9fqgl
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797970805;
+	b=G+QOuxEHz1xAa8QGR4+k4dL1hTB7Fze5+FbRw7boqnXs8Bv1wBsIjAhnt7RkzdbVNJSG
+	 MnEGpUltiQKYVNBKEgB7bN6ZQpu4z3aEXK755RmXBaxJJJ50XCKekm7mLDWAmgWRz8bF9
+	 +i5Jqo8LE3Om8S/7+dqsisxPI9nZ00bEgN0aJh7ELefpiaU/qfVgLfmmPppmgfbl2M9fA
+	 24paFmKr4+Ql0Br4+n/9b95MRnHaeD1amaoGneCgamBgbOskHoCWbEmDy5oB/3f37NFue
+	 O+LDA8aqB5jIMrcKT0daXcucC2GMgHgMMU9XbLNUzgGFYiWbFSoLBT9V6fRF09wqxMA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797970805;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Qzbi7VIM1W6rQj8f1UAJvpMsrxOtViQcNS1EBOpN9ZY=;
+	b=u22woN74kjioWbfM7Ahr8uAfS2kTkCtlQLqKq9biGhqGQbyTXN42QUzg+NduHMykaorh
+	 MhbDXzb7Ef3Z42/guQJ15bmKP46/IwWYoa7WhGJHQZ6XJFFr+BXnBe/yBg6jry4ZGSTO4
+	 OeepIMDbSC3yB7O1qOgIlJcIdcjPqNuGhhvVaNV0clI/E4ZzGA6Y6h7bYAvqgwapnl+RR
+	 F/eWKDtgrWDipVYgTTsbGYD4NLW8kafoFOpPhc9MhAIASFyeRQ/uBMoydx21X3JhhHRSy
+	 /k4QkeQBWt23AhPJOkSD1Nib53wiAoM7rNk++COok3mhmXSKXdx1O8H1/ahLYr7wDzw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 83D821F000E7;
+	Tue, 22 Dec 2026 20:20:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797970803;
-	bh=BWala3+GTwXliabPoPUY+SkfINPKLNqGUecDHnxjPic=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=O+chlwRUP0Fi3BN6SEPWBn3xT01JI815ph71SNYI7LOlWOwlTkSpBBYOsalZW7zB6
-	 ywZsKz33F4c8niH4BAeKgx9iEDgqcxLr4soQV0ALVHedYS9Za9DojngVdAjJ092c3f
-	 b8saSlTAStV+wthV3Ri17A3HhMtXBbSxdrMM5v2IfK5ihsl5HQnht4cPR6ANLapcAD
-	 9AVXeNUWEHOX2TZ0QZ0SRLKFKZlkhtKWisi7DyLYKJrx1MR7oTlEin8sW2YWGDW3X8
-	 gh3J2lJ7n4qHrpfgO0fr7JZ/7uWzb3xCyd+xKQLpM2WhuJPhP5o2KMsLTzlO7iUB90
-	 xNa+9MZoYAIyA==
-Date: Tue, 22 Dec 2026 22:19:59 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Ding Feng <dingf3ng@gmail.com>
-Cc: David Howells <dhowells@redhat.com>,
-	Ridong Chen <ridong.chen@linux.dev>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E . Hallyn" <serge@hallyn.com>, keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] KEYS: don't stop at a shortcut when looking for
- nested keyrings
-Message-ID: <ayrbb0HcE3ti8lLn@kernel.org>
-References: <20261214034052.28465-1-dingf3ng@gmail.com>
+	s=k20260515; t=1797970805;
+	bh=Qzbi7VIM1W6rQj8f1UAJvpMsrxOtViQcNS1EBOpN9ZY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=iar9fqglPmwbFnbN0auwzhv2uxDXSU1e8Fx+Tfwd1N4dFUSL4m9jQ9fO2+OnLcrTP
+	 XPkqxox+dVRxbbwK47zbjpfA9wF42T/yMw8n6mIbb5/FaXH+SIszTugbQlkwjWArrL
+	 Z9IdhJYYqX96ih+cKDPe4Vme4H5VY0TkIPt2vyc28tIRs/jYDqbyjt5mi27E9VkhbX
+	 T2VaV+BpJ0ba9FZUlk1Nou535kOQL+A/3Pz/43gNzsNsYtTKU5ggh/SvNpUogsMvCi
+	 hjdnHabGd8HjB6UU920M8j/WyxCImSayJ6CwnzbFltgQQiAHGRXBtwZOwx5ZhD+0TP
+	 4GuNsnmtxnZbA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 05EC556AB6;
+	Tue, 22 Dec 2026 20:20:04 +0000 (UTC)
+From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?= <devnull+erenozen.protonmail.com@kernel.org>
+Date: Tue, 22 Dec 2026 23:19:45 +0300
+Subject: [PATCH 2/2] drm/tests: Add KUnit tests for the MST remote I2C
+ request limits
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,81 +83,197 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214034052.28465-1-dingf3ng@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-dp-mst-i2c-len-v1-2-1566eb2224e5@protonmail.com>
+References: <20261222-dp-mst-i2c-len-v1-0-1566eb2224e5@protonmail.com>
+In-Reply-To: <20261222-dp-mst-i2c-len-v1-0-1566eb2224e5@protonmail.com>
+To: Lyude Paul <lyude@redhat.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, 
+ Sam McNally <sammc@chromium.org>, Imre Deak <imre.deak@intel.com>, 
+ Wayne Lin <Wayne.Lin@amd.com>, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797970802; l=6420;
+ i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
+ bh=I4UavF9YEpnqtjGQgQmTSg6ml38d7Yr7103VTY5eyAo=;
+ b=JU6R9cEiAYjkgv3eBscqFKWJVevzeb1zKFYwXpdCiNaoHe4bh6UwNyNLfl1lLNAicMPwUyUim
+ 9DNV1dizOxxBRooE/KAe2IjEvvCJZGDvD2b0FvH2FS4pZpsha1/DwB2
+X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
+ pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
+X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
+ auth_id=1479
+X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+Reply-To: erenozen@protonmail.com
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 11:40:52AM +0800, Ding Feng wrote:
-> search_nested_keyrings() scans the slots of a keyring's root node for
-> nested keyrings. When a slot holds a shortcut, it descends into it. On the
-> way back up to the root it assumes that it came from slot 0 and that
-> nothing is left to scan, so it ignores the slots after the shortcut. Nested
-> keyrings in those slots are missed, and so are their keys.
-> 
-> About 17 links to keys with similar index hashes are enough to create such
-> a shortcut. KEYCTL_SEARCH then does not find the keys in a missed keyring,
-> and operations that need possession of them can fail with EACCES.
-> 
-> Keyrings are either in the root node itself or below its slot 0, which is
-> followed before the scan starts. Skip any other shortcut or node that the
-> root points to.
-> 
-> Fixes: 4a74da044ec9 ("security/keys: fix slab-out-of-bounds in key_task_permission")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
-> ---
-> v2: Reworded the commit message and dropped its last two paragraphs, as Jarkko
-> asked. No change to the code.
-> v1: https://lore.kernel.org/all/20261213005534.9426-1-dingf3ng@gmail.com/
-> 
-> This is for v7.4 and stable only. Commit 75b037b3eb6d ("KEYS: Replace
-> assoc_array with rhashtable") in linux-next removes this loop.
-> 
-> Tested on v7.4-rc6 in QEMU with 200 keyrings that each hold a nested keyring
-> and 17 such links. In three runs the search missed the key in 8, 3 and 13 of
-> the 200 keyrings without the patch, and in none with it.
-> 
-> Our verification tool and the AI coding assistant Claude helped to find this.
-> Claude was also used to write the patch, the test and this text.
+From: Eren Özen <erenozen@protonmail.com>
 
-I prefer not to have this because I don't understand what I should
-make of this. How this should affect on anything?
+Export remote_i2c_read_ok() and remote_i2c_write_ok() for tests as
+drm_dp_mst_remote_i2c_read_ok() and drm_dp_mst_remote_i2c_write_ok().
+Check that requests that don't fit in the sideband message buffer, or
+have more than 3 writes, are rejected, and that the largest ones that
+fit are accepted.
 
-You have a brief an understandable commit message i.e., I believe
-(and hope) that you've done also your own thinking too, and that
-is what matters to me.
+Signed-off-by: Eren Özen <erenozen@protonmail.com>
+---
+ drivers/gpu/drm/display/drm_dp_mst_topology.c      | 10 ++--
+ .../gpu/drm/display/drm_dp_mst_topology_internal.h |  5 ++
+ drivers/gpu/drm/tests/drm_dp_mst_helper_test.c     | 55 ++++++++++++++++++++++
+ 3 files changed, 66 insertions(+), 4 deletions(-)
 
-Not a fan of AI disclaimers so have to make this statement all
-the time. I can see when all is slop. It's not in this particular
-case.
+diff --git a/drivers/gpu/drm/display/drm_dp_mst_topology.c b/drivers/gpu/drm/display/drm_dp_mst_topology.c
+index f3d39f1fbd35..9e0cc4a2c3e5 100644
+--- a/drivers/gpu/drm/display/drm_dp_mst_topology.c
++++ b/drivers/gpu/drm/display/drm_dp_mst_topology.c
+@@ -5810,7 +5810,7 @@ EXPORT_SYMBOL(drm_dp_mst_topology_mgr_destroy);
+  */
+ #define DP_REMOTE_I2C_MAX_REQ_SIZE 255
+ 
+-static bool remote_i2c_read_ok(const struct i2c_msg msgs[], int num)
++bool drm_dp_mst_remote_i2c_read_ok(const struct i2c_msg msgs[], int num)
+ {
+ 	/* request type, port/count, read address and read length */
+ 	int size = 4;
+@@ -5833,8 +5833,9 @@ static bool remote_i2c_read_ok(const struct i2c_msg msgs[], int num)
+ 	return msgs[num - 1].flags & I2C_M_RD &&
+ 		msgs[num - 1].len <= 0xff;
+ }
++EXPORT_SYMBOL_FOR_TESTS_ONLY(drm_dp_mst_remote_i2c_read_ok);
+ 
+-static bool remote_i2c_write_ok(const struct i2c_msg msgs[], int num)
++bool drm_dp_mst_remote_i2c_write_ok(const struct i2c_msg msgs[], int num)
+ {
+ 	/* request type, port, address and length, then the data */
+ 	int max_len = DP_REMOTE_I2C_MAX_REQ_SIZE - 4;
+@@ -5848,6 +5849,7 @@ static bool remote_i2c_write_ok(const struct i2c_msg msgs[], int num)
+ 
+ 	return !(msgs[num - 1].flags & I2C_M_RD) && msgs[num - 1].len <= max_len;
+ }
++EXPORT_SYMBOL_FOR_TESTS_ONLY(drm_dp_mst_remote_i2c_write_ok);
+ 
+ static int drm_dp_mst_i2c_read(struct drm_dp_mst_branch *mstb,
+ 			       struct drm_dp_mst_port *port,
+@@ -5962,9 +5964,9 @@ static int drm_dp_mst_i2c_xfer(struct i2c_adapter *adapter,
+ 	if (!mstb)
+ 		return -EREMOTEIO;
+ 
+-	if (remote_i2c_read_ok(msgs, num)) {
++	if (drm_dp_mst_remote_i2c_read_ok(msgs, num)) {
+ 		ret = drm_dp_mst_i2c_read(mstb, port, msgs, num);
+-	} else if (remote_i2c_write_ok(msgs, num)) {
++	} else if (drm_dp_mst_remote_i2c_write_ok(msgs, num)) {
+ 		ret = drm_dp_mst_i2c_write(mstb, port, msgs, num);
+ 	} else {
+ 		drm_dbg_kms(mgr->dev, "Unsupported I2C transaction for MST device\n");
+diff --git a/drivers/gpu/drm/display/drm_dp_mst_topology_internal.h b/drivers/gpu/drm/display/drm_dp_mst_topology_internal.h
+index f41c34e26be2..99e85ea8d31f 100644
+--- a/drivers/gpu/drm/display/drm_dp_mst_topology_internal.h
++++ b/drivers/gpu/drm/display/drm_dp_mst_topology_internal.h
+@@ -10,9 +10,12 @@
+ #ifndef _DRM_DP_MST_HELPER_INTERNAL_H_
+ #define _DRM_DP_MST_HELPER_INTERNAL_H_
+ 
++#include <linux/types.h>
++
+ struct drm_dp_sideband_msg_req_body;
+ struct drm_dp_sideband_msg_tx;
+ struct drm_printer;
++struct i2c_msg;
+ 
+ void
+ drm_dp_encode_sideband_req(const struct drm_dp_sideband_msg_req_body *req,
+@@ -22,5 +25,7 @@ int drm_dp_decode_sideband_req(const struct drm_dp_sideband_msg_tx *raw,
+ void
+ drm_dp_dump_sideband_msg_req_body(const struct drm_dp_sideband_msg_req_body *req,
+ 				  int indent, struct drm_printer *printer);
++bool drm_dp_mst_remote_i2c_read_ok(const struct i2c_msg msgs[], int num);
++bool drm_dp_mst_remote_i2c_write_ok(const struct i2c_msg msgs[], int num);
+ 
+ #endif /* !_DRM_DP_MST_HELPER_INTERNAL_H_ */
+diff --git a/drivers/gpu/drm/tests/drm_dp_mst_helper_test.c b/drivers/gpu/drm/tests/drm_dp_mst_helper_test.c
+index 9e0e2fb65944..d48e02d0e7be 100644
+--- a/drivers/gpu/drm/tests/drm_dp_mst_helper_test.c
++++ b/drivers/gpu/drm/tests/drm_dp_mst_helper_test.c
+@@ -7,6 +7,8 @@
+ 
+ #include <kunit/test.h>
+ 
++#include <linux/i2c.h>
++
+ #include <drm/display/drm_dp_mst_helper.h>
+ #include <drm/drm_print.h>
+ 
+@@ -558,11 +560,64 @@ drm_dp_mst_sideband_msg_req_desc(const struct drm_dp_mst_sideband_msg_req_test *
+ KUNIT_ARRAY_PARAM(drm_dp_mst_sideband_msg_req, drm_dp_mst_sideband_msg_req_cases,
+ 		  drm_dp_mst_sideband_msg_req_desc);
+ 
++static void drm_dp_mst_i2c_msgs_init(struct i2c_msg *msgs, int num, int writes)
++{
++	int i;
++
++	for (i = 0; i < num; i++) {
++		msgs[i].flags = i < writes ? 0 : I2C_M_RD;
++		msgs[i].len = 1;
++	}
++}
++
++static void drm_test_dp_mst_remote_i2c_read_limits(struct kunit *test)
++{
++	struct i2c_msg msgs[5];
++
++	/* 4 bytes + 3 bytes and the data of each write, at most 255 */
++	drm_dp_mst_i2c_msgs_init(msgs, 2, 1);
++	msgs[0].len = 248;
++	msgs[1].len = 255;
++	KUNIT_EXPECT_TRUE(test, drm_dp_mst_remote_i2c_read_ok(msgs, 2));
++	msgs[0].len = 249;
++	KUNIT_EXPECT_FALSE(test, drm_dp_mst_remote_i2c_read_ok(msgs, 2));
++
++	drm_dp_mst_i2c_msgs_init(msgs, 3, 2);
++	msgs[0].len = 255;
++	msgs[1].len = 255;
++	KUNIT_EXPECT_FALSE(test, drm_dp_mst_remote_i2c_read_ok(msgs, 3));
++
++	/* at most 3 write transactions */
++	drm_dp_mst_i2c_msgs_init(msgs, 4, 3);
++	msgs[0].len = 240;
++	KUNIT_EXPECT_TRUE(test, drm_dp_mst_remote_i2c_read_ok(msgs, 4));
++	msgs[0].len = 241;
++	KUNIT_EXPECT_FALSE(test, drm_dp_mst_remote_i2c_read_ok(msgs, 4));
++	drm_dp_mst_i2c_msgs_init(msgs, 5, 4);
++	KUNIT_EXPECT_FALSE(test, drm_dp_mst_remote_i2c_read_ok(msgs, 5));
++}
++
++static void drm_test_dp_mst_remote_i2c_write_limits(struct kunit *test)
++{
++	struct i2c_msg msgs[1];
++
++	/* 4 bytes + the data, at most 255 */
++	drm_dp_mst_i2c_msgs_init(msgs, 1, 1);
++	msgs[0].len = 251;
++	KUNIT_EXPECT_TRUE(test, drm_dp_mst_remote_i2c_write_ok(msgs, 1));
++	msgs[0].len = 252;
++	KUNIT_EXPECT_FALSE(test, drm_dp_mst_remote_i2c_write_ok(msgs, 1));
++	msgs[0].len = 255;
++	KUNIT_EXPECT_FALSE(test, drm_dp_mst_remote_i2c_write_ok(msgs, 1));
++}
++
+ static struct kunit_case drm_dp_mst_helper_tests[] = {
+ 	KUNIT_CASE_PARAM(drm_test_dp_mst_calc_pbn_mode, drm_dp_mst_calc_pbn_mode_gen_params),
+ 	KUNIT_CASE_PARAM(drm_test_dp_mst_calc_pbn_div, drm_dp_mst_calc_pbn_div_gen_params),
+ 	KUNIT_CASE_PARAM(drm_test_dp_mst_sideband_msg_req_decode,
+ 			 drm_dp_mst_sideband_msg_req_gen_params),
++	KUNIT_CASE(drm_test_dp_mst_remote_i2c_read_limits),
++	KUNIT_CASE(drm_test_dp_mst_remote_i2c_write_limits),
+ 	{ }
+ };
+ 
 
-> 
->  security/keys/keyring.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
-> 
-> diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-> index 357f563..7ed2016 100644
-> --- a/security/keys/keyring.c
-> +++ b/security/keys/keyring.c
-> @@ -785,9 +785,10 @@ ascend_to_node:
->  		ptr = READ_ONCE(node->slots[slot]);
->  
->  		if (assoc_array_ptr_is_meta(ptr)) {
-> -			if (node->back_pointer ||
-> -			    assoc_array_ptr_is_shortcut(ptr))
-> +			if (node->back_pointer)
->  				goto descend_to_node;
-> +			/* Only root slot 0 can lead to keyrings. */
-> +			continue;
->  		}
->  
->  		if (!keyring_ptr_is_keyring(ptr))
-> -- 
-> 2.56.1
->
+-- 
+2.56.1
 
-Thank you.
 
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-
-Br, Jarkko
