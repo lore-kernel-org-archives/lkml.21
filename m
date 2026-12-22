@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797914746;
-	b=4nL87hHljpit/9P3RYK0Q/FEsV8hI0WbTZJqTlVa/FXzPQsFa6Zo+A8b1//G6Nkp1xgm
-	 9wU4Pdf/+Y2a2tOCkN+Og6qMQeFuu9NNnFu1d0BUNiL6zSNsdnbWAoeH5bcvSkLjulH4W
-	 TZ/3rR8rlik8Ed05jS+oxxxAP+QtyiangZaU58Ptdp2TQFYfPPLZJMp4LAicpqAImQXnf
-	 HgkP6azvqq9kbc7t7d7E0Lprdz5lqLEsSa09wlubpZSBxedNs9r4hMxbaNTaGUUc+jSN3
-	 agUbkzinw45M6arU82h0Twq2oFFuYOLtP7W1czpnqin94ki2JP8sEOCHItADpxBxrHQ==
+	t=1797914747;
+	b=Hp4iXx5RJ6V/3QMAwFk6hn0PKSW5EeF0cE60Kihjm0htOQwyP0bcZiAWpOl4sTjZBwql
+	 suLiX5cFimURVrKTzFh8irtmViYfMuKTxhQff+R7BVU14aFohUx2zPpEt+mPMlh7ouyS1
+	 XFVjMc254MV6gQ0zsl9dKPGW2ux/MGQnjq2IM+bbeS16ZZEjJbSbtHeKY2Y371v9u3ypt
+	 rWPoG6s5Qs281DfaegRF9xzrQgx1ZpBxB5UET+IG92DrtemCgvi9a4Dum4LUIz7V4ueRr
+	 HW5k8GmHAdbieXfDaysmMCMoSvs2SQ5tzd1Qd7uLKxerJjB4weDBlqhWgclO/eGmuuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797914746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797914747;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=IdpZBhfbzZhfHzMrVrqL9KJasQWxb6iC/nOZeSKkY2g=;
-	b=0qbhTKCXH4doMRbRpPdXdLBJWJT+PiHeFvckgAi0GtUmQm/2VZiq7Fc/OxjiCqJwqOFi
-	 vv2oiD/ap5xhbaLJUDbVr6UUIhchTWW+ERpxRt1NP7YtS+ahx7YGucARzZow15vZdvdQS
-	 cgK5LQQe3RQuA0XtZ2Fv5U/w49cAQboGOGomXxXafsGwvu+OMk+KeRFUxUfiwRZlQt7BQ
-	 COlHw9GmtT9c2m2FEF44JdCMUMdp6+nM6eFBdLZ0AlmHA3L7I5voowPI+M5VAgBD/mDte
-	 dw2tStutLXjDf0treauKFpPeqAfUFv4FRkzghBcgh+1ObD1ez0k30dODbWYjhY3xBkw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=Kjiv5Tsne4K5HouEGWLBjkw20ErRpC3aNG2IMgBPY9g=;
+	b=Cwpxr4xKdwW/Fn7aVgw25UEjor7pOVj/tKuV6LZ8Gn0Fh10ojZQSWVU11Fd0qz7Lvx2V
+	 0bKyc22Z5/9XPab2fnypcIH/Dsbnz6frdSUQKAIbhKlZl9yxpN+Q/yOx8+L6066FCTtCq
+	 vUd5XpndMzGW6LG/aQFNxjFeffNKBw7AN2mzThUkahXNE7qFpWiFnR26q6K/+7Ls2jdp8
+	 BCGfnQm/FsYooyUXDSiIBe4iMoPUt7CVM35+7/fTCx0j4AktQYq/ZQzzZmu7W/bBcSVXQ
+	 F/OZ1wyihYQa1IjgwqnuPqallaBA9SlidLlTlFXKr4/LSW3Ghi3elNZmgk+HSLPR5+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LJwmpQX9;
-	arc=none smtp.remote-ip=209.85.215.198
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HWbpNg1k;
+	arc=none smtp.remote-ip=209.85.214.199
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E26D606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:45:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E26D606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE319606A339
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:45:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE319606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LJwmpQX9
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdd97f89731so220602a12.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 20:45:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HWbpNg1k
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f4d184de76so4203095ad.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 20:45:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797914745; x=1798519545; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IdpZBhfbzZhfHzMrVrqL9KJasQWxb6iC/nOZeSKkY2g=;
-        b=LJwmpQX9q+viHYcwybDjjFhMWJ9R15hrsBfvz8I9ZO3aRkSEwHr9uLhnXHWA4Tc4lC
-         lbkjLZMCDbpJnXgWJZKM74wEyxD6dYOP9v+mcrMqAUw6lCs+9BfoqnHAeGmCE1xxXx+s
-         bXyO5KP6fUP+JB4FggDfE52gHiCRz1gqQ/1CEKAOqF1oGq+K3h9pM+u0YWlhsBreT2Zm
-         IqvRHzYELjJ6ux00GysG3ztj/l2Q84+ZAmKiibhwxejMTaHr0vp6tOog2zcjlJUss8cD
-         NPPa153HRddRqOtdrB0tILelztrypWcBTFC9GmJ2dr9qCLOQDwMZQpMmcnSpQJ96g5SE
-         VBmQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797914745; x=1798519545;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797914746; x=1798519546; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IdpZBhfbzZhfHzMrVrqL9KJasQWxb6iC/nOZeSKkY2g=;
-        b=GbUcT2IXkaRMc2ahHH9ImhO8Ho5WDhxYNHhND04n112I/ncfMCv0arPmdXNNWaQetk
-         PbR0PiI3fYX8QwEIfZsk4Whh8FUwBLqp3e+0voE+lrT6iffgNK52HNRP0zbeEYdC3kNt
-         AK7W6goXGB96qWXSS+0jFLLyFu1CT8XtK0YHHXdzNKGgzmkRl/5EAXx8p0rkepBtgHFg
-         uDWMX0uf+7gF9UEY4v1Q+S++oGv+c5VB17ohX/2oM+acwF5APHlP1YZo49N0znXR1PXy
-         QtrinOp3KoEULgUEKMa/rWK6v88GYXBBmgZjZum5ToYjfnZthbiksw0uO+aY1bHbdolI
-         3RmQ==
-X-Forwarded-Encrypted: i=1; AL+hErGLD/s0WFHT3M0lnGLmOsd2RSGkfB9jlkftHUOpX1YwhJGKGU8zVr3Y7Fd4yhj2wwMQg6/iTwQ8zPwFO50=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHHfhPVdmoOKSy02nlIClj0TOh60M9Skggkl+n2kFfuc3hapJ+8
-	Bkkz/Rs6MqgOLNtscRRnI9l6+gmxXcTREUOG3ajjMWzVUEI46z7Hy5dJeXvY5u+xtcFttX50soS
-	AWRvfGhQegCO08S4d4EVbxngpMpaf2YGbRw==
-X-Received: from pfbkr12.prod.google.com ([2002:a05:6a00:4b4c:b0:8e0:aa8c:9a06])
+        bh=Kjiv5Tsne4K5HouEGWLBjkw20ErRpC3aNG2IMgBPY9g=;
+        b=HWbpNg1kQjShXYDY74VBgUUvNMfQ3Icm5B2gFHmrvMLSd0ounxarsZQwZCM6xzeI3I
+         mqBLD13oc39Li2LCY9e9Kb2b/zjvT70mx1nxxCNYUsDqphlUJ+I+RmL4Ec9j4+uLMdMy
+         53fjXwnS3d4HrhRpTaX94536xlZ8345W5c0JctjEFuiOjLjPAtcARkjyEdZdLYpaX9kB
+         74lsKpjGiaPvfR1ZHm5YFw35+UoEwsf1ROSp5fE7uLZnOEvsw0RnOqxWnGIYKG9OX037
+         DXsgOifQgnhgeokAErNuAd4WUq5Wt0MCk0tZLyF6USrMLqCehnGoxN0sPQCrt95inBvg
+         M5Ew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797914746; x=1798519546;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Kjiv5Tsne4K5HouEGWLBjkw20ErRpC3aNG2IMgBPY9g=;
+        b=UQEgJFBvARtNAIvr/p5qayreNqG+XckWQbN/JXnDsAoDZQuuJsKQmpIvc5A8kD6SdE
+         mYZGxMnmY3n/QUTWqYEUBbQ1wigwWjTndqJiK8AAKy4LUF22y/iPbSMJhp/h2PYMmB0p
+         YvmhlB73JeseBmt9cz/Nj+kst4x+bbsXFIvPb9F7LBlkbw3PDd7a+GPCU4hxY2g7QMo9
+         Ia+TX0IG9fKN8sBS8f562R5JaVTINb6MYkpbMwHz0G0QNFzkKXZpB/F/GH+ObUvhYe8w
+         2q1Z8Og5eEqYP0DFv692JBi5oRqw0DdeXaOaFXZQuLVozxbmPqEjbAn5gMOvdobjm2+l
+         oRyw==
+X-Forwarded-Encrypted: i=1; AL+hErHAMORFwfeAv+pxa90XoSUFnF8QxxfRymXQ6T43BEyfhc/JeGAwQgxWDFCa7Se1dEmItWWBmLsFEFd8AbU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQZJ/3TrWYqnvwCGZ5aBkG7VaxwElm+0TiaWk6GlH11/8Eu3Qh
+	GHA0YkeDg7cJEUOSePojZASFey06SCfx91YXtperrJzeZ308K6zAXVMyHzLVbf+OkaTfIFvasK+
+	sWaeGzSx9b4jGchnHwuxp9nZReBklmOl9fQ==
+X-Received: from pgaa6-n1.prod.google.com ([2002:a05:6a02:6486:10b0:ce1:7176:7623])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:3b52:b0:3b9:6f50:ab4b with SMTP id 98e67ed59e1d1-3bbad9d3004mr1383190a91.8.1797914745172;
+ 2002:a05:6a21:8201:b0:426:78c4:ca61 with SMTP id adf61e73a8af0-430de2ef0e0mr919392637.83.1797914745875;
  Mon, 21 Dec 2026 20:45:45 -0800 (PST)
-Date: Tue, 22 Dec 2026 04:45:41 +0000
+Date: Tue, 22 Dec 2026 04:45:42 +0000
+In-Reply-To: <cover.1797914708.git.rathodpriyank@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,10 +79,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <cover.1797914708.git.rathodpriyank@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <cover.1797914708.git.rathodpriyank@google.com>
-Subject: [PATCH 0/6] PCI: Avoid accessing unresponsive devices during
- capability search and resume
+Message-ID: <c752ab402ae59a0e5c6016a0d2981a1b726baad0.1797914709.git.rathodpriyank@google.com>
+Subject: [PATCH 1/6] PCI: Stop extended capability scan on error response
 From: Priyank Rathod <rathodpriyank@google.com>
 To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
 Cc: Mario Limonciello <mario.limonciello@amd.com>, Lukas Wunner <lukas@wunner.de>, 
@@ -87,46 +90,34 @@ Cc: Mario Limonciello <mario.limonciello@amd.com>, Lukas Wunner <lukas@wunner.de
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-When a PCIe device becomes unresponsive (surprise removal, dead link,
-CRS wedge, or stuck in D3hot), config reads stall until Completion
-Timeout or return 0xffffffff. Today, capability searches and PM resume
-paths keep issuing config reads to these devices, which can cascade
-into soft lockups and RCU stalls.
+When a PCIe device is inaccessible and returns 0xffffffff with
+PCIBIOS_SUCCESSFUL, PCI_FIND_NEXT_EXT_CAP() extracts next-offset 0xffc
+and re-reads it for all 480 iterations of __ttl. If each read stalls
+until Completion Timeout, this causes soft lockups and RCU stalls
+(holding pci_lock with interrupts disabled per access when
+!CONFIG_PCI_LOCKLESS_CONFIG).
 
-This series fixes six gaps:
+Break out of PCI_FIND_NEXT_EXT_CAP() on PCI_POSSIBLE_ERROR(__header),
+matching PCI_FIND_NEXT_CAP() and pci_cfg_space_size_ext().
 
-- Stop PCI_FIND_NEXT_EXT_CAP() on 0xffffffff instead of re-reading
-  0xffc 480 times (patch 1).
-- Skip LTR and VC extended capability walks when no saved state exists
-  (patches 2-3).
-- Check pci_dev_is_disconnected() before platform power-up in
-  pci_power_up() (patch 4).
-- Skip pci_restore_state() when power-up fails in resume_early and
-  thaw_noirq (patch 5).
-- Bail out of pci_restore_state() for disconnected devices (patch 6).
+Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+---
+ drivers/pci/pci.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Tested on QEMU q35 with e1000e endpoints behind PCIe Root Ports using
-a pci_bus_set_ops() test module to inject 0xffffffff / PMCSR 0xffff
-responses and disconnected states, verifying that the unnecessary
-config accesses are avoided and normal e1000e resume still works.
-
-Priyank Rathod (6):
-  PCI: Stop extended capability scan on error response
-  PCI/ASPM: Check for saved LTR state before searching capability
-  PCI/VC: Check for saved VC state before searching capability
-  PCI/PM: Check for disconnect before platform power-up
-  PCI/PM: Skip restoring config state after failed power-up
-  PCI: Skip restoring saved state of disconnected devices
-
- drivers/pci/pci-driver.c | 12 +++++++++---
- drivers/pci/pci.c        | 28 +++++++++++++++++++++-------
- drivers/pci/pci.h        |  4 ++--
- drivers/pci/pcie/aspm.c  |  5 ++++-
- drivers/pci/vc.c         |  7 +++++--
- 5 files changed, 41 insertions(+), 15 deletions(-)
-
-
-base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index 063fd30c93f4..9336730dee91 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -215,7 +215,7 @@ int pcie_capability_user_read_dword(struct pci_dev *dev, int pos, u32 *val);
+ 		if (__ret != PCIBIOS_SUCCESSFUL)			\
+ 			break;						\
+ 									\
+-		if (__header == 0)					\
++		if (__header == 0 || PCI_POSSIBLE_ERROR(__header))	\
+ 			break;						\
+ 									\
+ 		if (PCI_EXT_CAP_ID(__header) == (cap) && __pos != start) {\
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
