@@ -1,58 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797900713;
-	b=WYMNKszrHrDhMxQy1Yd/WSNzoF6lDfjDX73TjDyTmYWBr8MllFvCwXGircz072VLgdiQ
-	 WeHiP0NGvsxfP+iDj73zmj4YUkds1YxYOR3L6w5/gG0Lj01x5w5g8mYFLdehzjbyQ0cv4
-	 3Dn2zL5z946TgpHDDvi4B/NBZ9pJkdct8aPukNCqjaRIioGuglI5Y4daaVqHZ/2KZCAnK
-	 Xot8v7iavd1yCVn0F/brMJCxJc94f/++RbJ7awFIa4blkOYHX1OunMzzIg9JUXkwpeiEt
-	 9SSyd06F85s8p6A6unBn3ediqA/adZjZ976U/foIAoHzMYOQSHAeZxNOiiWbyN2gxhg==
+	t=1797900831;
+	b=raX1oFvDXMrIMCNIzaRA3w5QA6KBG07qc7UZukgfk2zAmXOy5IKkiZxsS+1n/nvTqlJU
+	 p3U2L5NYGzgMzV/lg1TSMjZdvMt8pZ44dw3LuH/GNtqPEx2iTSTtGGYTTMPfmG1kHNmA/
+	 47JvwqYn6y7ufZfftp8ftan/QHQsrAt5hGjtNNXFRguyR4dBCAXEXoApG8YJh7Wnl09F1
+	 NSeNqT5JGON28ICKkSP6tMY135VQx/Ogb93JjY2cCSnJzQ0HYMVLlE6X6Ww8gt5IUN4H7
+	 qK8IXV1Y3WpPCNqVmik0Vr62LigWWlVZsf4+KXDMPHBzsglEgGhOGcai7Wu8SHFj7IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797900713;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=IlhfsFkoh6aZUay9bHD5KawqWPsAGwZqlx9IqKCqRc0=;
-	b=MusMtS3dakePg/EmawoYWplqiqXUG6w37VaAnmJKnxoSRWIBn8+d8Wr+2xNOXlxICKOc
-	 C80p7J8rEnxblVJ24UhSxt6LYwLbKRSTmloqY92GfhGFH9EWI2PQKuk7gijxngyCpH8pN
-	 8JQmNWUjoNIHTZq82PxUtQogeRaWdM3ZG67NQmPK4360ioCoz9tmOAF9fgvk9xoxUriiR
-	 F4HupU7vNE1t5PpsjVvwsmA+puzsxFKirp6uN4uuePDkiVNH2VxGF95+C8y4QuRdJh8Zc
-	 NeKjh0a1T4unWAbpysGVlCof6vMQCEqz+GJc5qc0aLxpZARpq1l7YZCvuOTaeqszkTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797900831;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7HLA4NXa8oPG+czia+AxeiQmH6Tw3VjI/wl2fTOi7Kg=;
+	b=0PHOzbXJY72Jgt5H1WSe9ygCl57sxm6wONXXOgHFmU37aCHqh24n+OJtK8JQ06TBCS7F
+	 9QuX4ZRadUhZ2QQBd/qSKh6g/zVrrX1W+6QSRASoyXbExaSs8i4sbpZ/RBZLxRj0F+Oln
+	 nlysulyNlQh2shQndig02kHPpzBHPgIaMVUF5bQiOJSmgfpkexCenv6/kliuQQqpW5Vp1
+	 0wocFwpRhVIXf7Y2eOJxbIhJRHtVzoW8zs+3gQuf13r9fFMPALVFROEYtSQ9KHplAijdn
+	 6jFDuBEu9wmd98vhWTfJZJGTuNrl6aZP8lhmZ4+W3M9zFp+XwK2NEXxtrCik5kPWp/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b="l4uS/QaR";
-	arc=none smtp.remote-ip=52.187.6.220
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 89FAD606A31A;
-	Tue, 22 Dec 2026 00:51:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89FAD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=raidlab.org;
+	spf=pass smtp.mailfrom=raidlab.org;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=zQQSAvNh;
+	arc=none smtp.remote-ip=109.224.244.106
+Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D90606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 00:53:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7D90606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=l4uS/QaR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=IlhfsFkoh6aZUay9bHD5KawqWPsAGwZqlx9IqKCqRc0=;
-	b=l4uS/QaRRBdgh5xbN6Zw2bl8O2PJz3wQhud4mvO4CE6+gt+cI1h3xHddC6cLWx
-	lURDCNSA6gTqzgcpOuOZTzQpMdjPhNk0GWMhUYA3LXiQ4gANeGtwCpPDSj+Ni2gT
-	o78BGycLhOW39H+A2q0I29mPzb20luYORiEGr3+rEUL6w=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgCXzxqjySlrX_uLAA--.48580S2;
-	Tue, 22 Dec 2026 08:51:47 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wC3ouqgySlr1aEzAQ--.49655S2;
-	Tue, 22 Dec 2026 08:51:45 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Michael Buesch <m@bues.ch>, Arnd Bergmann <arnd@arndb.de>
-Cc: linux-wireless@vger.kernel.org, b43-dev@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject:
- [PATCH] wifi: b43legacy: release irq_lock before b43legacy_synchronize_irq()
-Date: Tue, 22 Dec 2026 08:51:44 +0800
-Message-ID: <179790070446.243262.10527065977252101337@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=zQQSAvNh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
+	s=protonmail; t=1797900828; x=1798160028;
+	bh=7HLA4NXa8oPG+czia+AxeiQmH6Tw3VjI/wl2fTOi7Kg=;
+	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
+	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=zQQSAvNhW0lkWwHJhWPrvuTt33up+ewoiiLe+RrqaXQZNTns0nqXodXn+CbAXGrWP
+	 JKnFBzEtikwjkakyF/G3JiJ02HlJAjRdNsgRcZVeK5OCq1t0Iz3l1wZAScMCZ/P/Em
+	 KmpXtsOPBOz349ge40Spb03UtCfJjby8C0blshxJOLXE5MDIKJj8BBgaEX3TPwawXS
+	 G+Y0WLbdT6Hus75GcDJ2KGTqQUrXQwK4cbeDEklawoviCPtiqjDvpoFal/Ryv7t8Ra
+	 46veeUgqKNTjRbt5fCwlXAj5Qa0k8pULEB5JY/01gSI+4cuP4vvXcvtb2/ldE1dikn
+	 Ozi9Bp/C/OKdw==
+X-Pm-Submission-Id: 4jtc7q5plDz2ScQD
+From: Miroslav Cimerman <mc@raidlab.org>
+To: Jens Axboe <axboe@kernel.dk>,
+	Damien Le Moal <dlemoal@kernel.org>
+Cc: "Martin K. Petersen" <mkp@kernel.org>,
+	Hannes Reinecke <hare@suse.de>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Christoph Hellwig <hch@lst.de>,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4] block: handle zone write plug errors when the bio fails
+Date: Tue, 22 Dec 2026 00:53:26 +0000
+Message-ID: <20261222005327.375214-1-mc@raidlab.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,78 +66,196 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgCXzxqjySlrX_uLAA--.48580S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7tFy7tF1kGF4UCr15Ww15Jwb_yoW8Kr43pF
-	srX3Zxtw1UXr4UWa9rCw47ZFyfW3Z5GrWUWrWFvw4xZr45X34rZw1fXa42qFW5tF9rXw4v
-	qF18ta4rWFs5u3DanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBSb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
-	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
-	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8Jr0_Cr1UMIIF0xvEx4A2js
-	IEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUfGNtDUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgYJCGspRzULVAACso
+Content-Transfer-Encoding: 8bit
 
-b43legacy_op_bss_info_changed() acquires wl->irq_lock via
-spin_lock_irqsave() and calls b43legacy_synchronize_irq(dev) ->
-synchronize_irq() while still holding wl->irq_lock, violating
-b43legacy_synchronize_irq()'s requirement that irq_lock must not be held.
-Because b43legacy_interrupt_handler() acquires dev->wl->irq_lock, any
-concurrent or shared-line interrupt causes a hard spinlock deadlock
-inside synchronize_irq().
+A failed zone write aborts the plugged bios and sets
+BLK_ZONE_WPLUG_NEED_WP_UPDATE only when its bio ends. That can be long
+after the failure. For example, the original bio of a btrfs mirrored
+write also waits for its clones.
 
-Flush the IRQ mask write, temporarily release wl->irq_lock around
-b43legacy_synchronize_irq(dev), and re-mask B43legacy_MMIO_GEN_IRQ_MASK
-after reacquiring wl->irq_lock (in case an in-flight tasklet restored
-dev->irq_mask before draining).  wl->mutex remains held across the
-entire operation, serializing device state changes.
+On a blk-mq device, the next plugged bio is sent before the failed bio
+ends, even though the zone's write pointer is no longer known. If the
+zone is recovered before the failed bio ends, the late abort fails the
+bios plugged since then, and the zone refuses new writes again.
 
-Fixes: 3f0d843b5c94 ("b43/legacy: fix beacon change processing")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+Handle the failure when it happens: in blk_update_request(), or in
+blk_zone_wplug_handle_write() if the plug refuses the bio. Keep the
+abort at the end of the bio only for bio-based devices, which have no
+request.
+
+On a blk-mq device, two failures no longer abort the plugged bios or
+make the zone refuse new writes, because the zone write plug still has
+the correct write pointer:
+- an emulated zone append that completes partly without an error, if
+  the rest is then written
+- a failed postflush
+
+Found with FuzzyRAID, a fault injection tester for RAID.
+
+Fixes: dd291d77cc90 ("block: Introduce zone write plugging")
+Suggested-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
 ---
-Hi maintainers,
+Changes in v4:
+- Split the error handling out of blk_zone_write_plug_bio_endio() into
+  the new blk_zone_write_plug_bio_failed(), based on Christoph's idea.
+- Handle a bio that the plug refuses in blk_zone_wplug_handle_write().
+  v3 handled it only when the bio ended.
+- On a blk-mq device, do not abort for a partial completion of an
+  emulated zone append without an error, or for a failed postflush.
+- New subject.
+- Dropped Reviewed-by from Bart.
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+Changes in v3:
+- New subject (Bart).
 
-Thank you very much for your time and review.
+Changes in v2:
+- Call blk_zone_write_plug_bio_endio() when the request completes the
+  bio, instead of a new function in blk_update_request().
 
-Best regards,
-Keqin Zhang
+v3: https://lore.kernel.org/linux-block/20261221023009.393071-1-mc@raidlab.org/
+v2: https://lore.kernel.org/linux-block/20261221001533.375825-1-mc@raidlab.org/
+v1: https://lore.kernel.org/linux-block/20261220213724.168533-1-mc@raidlab.org/
 
- drivers/net/wireless/broadcom/b43legacy/main.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ block/blk-mq.c    | 10 ++++++++-
+ block/blk-zoned.c | 53 ++++++++++++++++++++++++++++++++++++++++++-----
+ block/blk.h       |  4 ++++
+ 3 files changed, 61 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/wireless/broadcom/b43legacy/main.c b/drivers/net/wireless/broadcom/b43legacy/main.c
-index a960b49b2943..375efe6df9b5 100644
---- a/drivers/net/wireless/broadcom/b43legacy/main.c
-+++ b/drivers/net/wireless/broadcom/b43legacy/main.c
-@@ -2829,7 +2829,11 @@ static void b43legacy_op_bss_info_changed(struct ieee80211_hw *hw,
- 	b43legacy_write32(dev, B43legacy_MMIO_GEN_IRQ_MASK, 0);
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index b6b5012a644b..d507fbda01ec 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -1064,8 +1064,16 @@ bool blk_update_request(struct request *req, blk_status_t error,
+ 		struct bio *bio = req->bio;
+ 		unsigned bio_bytes = min(bio->bi_iter.bi_size, nr_bytes);
  
- 	if (changed & BSS_CHANGED_BSSID) {
-+		b43legacy_read32(dev, B43legacy_MMIO_GEN_IRQ_MASK); /* flush */
-+		spin_unlock_irqrestore(&wl->irq_lock, flags);
- 		b43legacy_synchronize_irq(dev);
-+		spin_lock_irqsave(&wl->irq_lock, flags);
-+		b43legacy_write32(dev, B43legacy_MMIO_GEN_IRQ_MASK, 0);
+-		if (unlikely(error))
++		if (unlikely(error)) {
+ 			bio->bi_status = error;
++			/*
++			 * After the data write of a flush sequence, no bytes
++			 * are left. Its failure was already handled, and a
++			 * failed postflush does not change the write pointer.
++			 */
++			if (bio_bytes && bio_zone_write_plugging(bio))
++				blk_zone_write_plug_bio_failed(bio);
++		}
  
- 		if (conf->bssid)
- 			memcpy(wl->bssid, conf->bssid, ETH_ALEN);
+ 		if (bio_bytes == bio->bi_iter.bi_size) {
+ 			req->bio = bio->bi_next;
+diff --git a/block/blk-zoned.c b/block/blk-zoned.c
+index 587b07997585..d7e3bbc15ab2 100644
+--- a/block/blk-zoned.c
++++ b/block/blk-zoned.c
+@@ -942,6 +942,18 @@ static void disk_zone_wplug_update_cond(struct gendisk *disk,
+ 		zwplug->cond = BLK_ZONE_COND_ACTIVE;
+ }
+ 
++/*
++ * After a failed write, abort all plugged BIOs of a zone write plug and mark
++ * the plug as needing a write pointer update.
++ */
++static void disk_mark_zone_wplug_need_wp_update(struct blk_zone_wplug *zwplug)
++{
++	lockdep_assert_held(&zwplug->lock);
++
++	disk_zone_wplug_abort(zwplug);
++	zwplug->flags |= BLK_ZONE_WPLUG_NEED_WP_UPDATE;
++}
++
+ /*
+  * Set a zone write plug write pointer offset to the specified value.
+  * This aborts all plugged BIOs, which is fine as this function is called for
+@@ -1687,7 +1699,15 @@ static bool blk_zone_wplug_handle_write(struct bio *bio, unsigned int nr_segs)
+ 		goto queue_bio;
+ 
+ 	if (!blk_zone_wplug_prepare_bio(zwplug, bio)) {
++		/*
++		 * The BIO may end late, after a recovery of the write pointer.
++		 * Handle the failure now. The BIO did not plug the zone, so
++		 * detach it from the zone write plug.
++		 */
++		disk_mark_zone_wplug_need_wp_update(zwplug);
++		bio_clear_flag(bio, BIO_ZONE_WRITE_PLUGGING);
+ 		spin_unlock_irqrestore(&zwplug->lock, flags);
++		disk_put_zone_wplug(zwplug);
+ 		bio_io_error(bio);
+ 		return true;
+ 	}
+@@ -1858,6 +1878,27 @@ void blk_zone_append_update_request_bio(struct request *rq, struct bio *bio)
+ 	trace_blk_zone_append_update_request_bio(rq);
+ }
+ 
++/*
++ * Handle a write error of a zone write plugged BIO before its request unplugs
++ * the next BIO. The BIO may still wait for other I/O and end later, so leave it
++ * unchanged.
++ */
++void blk_zone_write_plug_bio_failed(struct bio *bio)
++{
++	struct gendisk *disk = bio->bi_bdev->bd_disk;
++	struct blk_zone_wplug *zwplug =
++		disk_get_zone_wplug(disk, bio->bi_iter.bi_sector);
++	unsigned long flags;
++
++	if (WARN_ON_ONCE(!zwplug))
++		return;
++
++	spin_lock_irqsave(&zwplug->lock, flags);
++	disk_mark_zone_wplug_need_wp_update(zwplug);
++	spin_unlock_irqrestore(&zwplug->lock, flags);
++	disk_put_zone_wplug(zwplug);
++}
++
+ void blk_zone_write_plug_bio_endio(struct bio *bio)
+ {
+ 	struct gendisk *disk = bio->bi_bdev->bd_disk;
+@@ -1882,13 +1923,15 @@ void blk_zone_write_plug_bio_endio(struct bio *bio)
+ 	}
+ 
+ 	/*
+-	 * If the BIO failed, abort all plugged BIOs and mark the plug as
+-	 * needing a write pointer update.
++	 * BIO-based devices have no request, so handle a failure here. For
++	 * blk-mq devices, blk_update_request() already handled write errors.
++	 * Handling them again here could abort BIOs that were plugged after a
++	 * recovery of the write pointer.
+ 	 */
+-	if (bio->bi_status != BLK_STS_OK) {
++	if (bio->bi_status != BLK_STS_OK &&
++	    bdev_test_flag(bio->bi_bdev, BD_HAS_SUBMIT_BIO)) {
+ 		spin_lock_irqsave(&zwplug->lock, flags);
+-		disk_zone_wplug_abort(zwplug);
+-		zwplug->flags |= BLK_ZONE_WPLUG_NEED_WP_UPDATE;
++		disk_mark_zone_wplug_need_wp_update(zwplug);
+ 		spin_unlock_irqrestore(&zwplug->lock, flags);
+ 	}
+ 
+diff --git a/block/blk.h b/block/blk.h
+index 851a1baf902b..6bdfe98a2721 100644
+--- a/block/blk.h
++++ b/block/blk.h
+@@ -556,6 +556,7 @@ static inline bool blk_req_bio_is_zone_append(struct request *rq,
+ 	       bio_flagged(bio, BIO_EMULATES_ZONE_APPEND);
+ }
+ void blk_zone_write_plug_bio_merged(struct bio *bio);
++void blk_zone_write_plug_bio_failed(struct bio *bio);
+ void blk_zone_write_plug_init_request(struct request *rq);
+ void blk_zone_append_update_request_bio(struct request *rq, struct bio *bio);
+ void blk_zone_mgmt_bio_endio(struct bio *bio);
+@@ -620,6 +621,9 @@ static inline bool blk_req_bio_is_zone_append(struct request *req,
+ static inline void blk_zone_write_plug_bio_merged(struct bio *bio)
+ {
+ }
++static inline void blk_zone_write_plug_bio_failed(struct bio *bio)
++{
++}
+ static inline void blk_zone_write_plug_init_request(struct request *rq)
+ {
+ }
 
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+base-commit: b4157e095cd34c055d821541deaec9dab2d71209
 -- 
-2.43.0
+2.53.0
 
