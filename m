@@ -1,67 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.180.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797944715;
-	b=UG8IyPq78YnvCR1X7G8POqijhBfG4x9FEzyndnohx8QEFpH8kGSouvC8+a0Lc1lCyRAa
-	 H+dayzryzb5xqjzHWyHDxRB5vZsAiFwTldwv6JyHJbhnfer7yNODQTk32DvnnxclTebXy
-	 pegn0UGpA1csDYghPyS8R9/Y8HnTQ3TuDoZAz5Pti3KwauVMaEeY7iPeF+J06ZMV8HDHw
-	 E3qg6wR/nULqM5Xn8D3BeE6+fAdPJW8OwIV1WiVkojg5Wa4JQheRKLiNl7H1gHRxpliRE
-	 EIOq+HFM2zVCY0S2+0AFMZJEfMeTFaq8CJ1XzQguyi2lSBTV6dvMCc2KfGXa++tzJ5g==
+	t=1797944717;
+	b=rnXUsC6cxul/zbQucDazMC/c5CCQqo32hn3PWXYqeh02HU8PYRBNLAXUAz8yrclOV+wj
+	 djKgCcsVjiTWTPix50/1tLu0gYt+38ogGh2hcEM/S79djN+wGnYyq/cUfT3niTYy3RAsE
+	 ENOZhIjcy9bR+uMLGmgthABPXUd9A+mklTEkV+8SSuOkSJSelID+lKrmP0o3PYD8asNyv
+	 JE/YEI0WGgW0wm+yYppcj3ouPd8UM7i4evBZXhXq1EK9l+0ATIhCx34cFGpF3nDmMRl52
+	 rvx6ZCIGDfwxJbOTCi5KLPBDjkxue+pOiGjqnT9cZBujSGPG/XOmDNh+JmM0EUUMzjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797944715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797944717;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info;
-	bh=pMJAYFNHsIj82BmBNhJgUX6w4kd/bSW4IeOREBKzrq8=;
-	b=hETOJyqMm4Mr0mgPYASNeCf5Nl40caTqKkco7ka+Au+VF0BChoDF8YZawcPUQ3p/I3jF
-	 dYJDM9bqn0YEFMdx/NmpdZNETQZjlqI+eYrfH271LuoWbgSuVxKbEoFYPPV+q0ecbYe3m
-	 F2qUqr1oXc60d19cQITCbQTUmoi3K3aUz/dEtQ037+g8kkX8OUf7NT8i1ti8k7h8JQGlX
-	 0DjTyHPwrOzSSFYcFf9R4oz3nfYxlh93C5BG/G2HCkQqrTPsbXMGbK6zXQzXJ1U+MQ2ZH
-	 Sd+xVSytjmgfv0TwH3hso6j5j122MhnRVN42fO2Gw7zqv0KCOkUWq/IBJGOT2Mdr3cQ==
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID;
+	bh=Wc0jP3xZynTk5zW2M5CjrK+nwq+gZY2ZipOIxgkpZjk=;
+	b=klRCM3yz8nNdWdGM98iXas1VRcHOTDlOrRVa01zTbNgSFrE/jGxkhxn0gjtRWS1ieu84
+	 u6Tt6blhRfbIQZxGTQMJJJNmiHd0uziB9KYWQyyXKE5sn9J6jNDoV7Jow4D0fvheSjWkE
+	 WEhVKs9WV2k8Q0k2Nmc9/KgV4onm9W7xd9tg+ESsUhBgtnwwv6MlRUbLflreZWZrIGzjW
+	 9xl+Eq7qo3/HxQl/r2qYbPCOV4ytGj5nS+dip+6SDSORHl2O5lIB2H8G3HxavVL8fHvBi
+	 /sf/9qxYZjfwF66lW48nJ0P153mviD1oqQoMmuBhJQsQr7jVMsOnYdg56tW8/TetG1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=imgtec.com;
 	spf=pass smtp.mailfrom=imgtec.com;
-	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=bis1t4kV;
-	arc=none smtp.remote-ip=91.207.212.86
-Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b="R5S6z/j1";
+	arc=none smtp.remote-ip=185.132.180.163
+Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com [185.132.180.163])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 030E2606A33A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:05:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 030E2606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA291606A680
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:05:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA291606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=bis1t4kV
-Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
-	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BMCXicb2371617;
-	Tue, 22 Dec 2026 13:04:58 GMT
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=R5S6z/j1
+Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
+	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BMCeEoO2541968;
+	Tue, 22 Dec 2026 13:05:00 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=dk201812; bh=p
-	MJAYFNHsIj82BmBNhJgUX6w4kd/bSW4IeOREBKzrq8=; b=bis1t4kV/EldaQGGE
-	n8iK9YKBuvOevvSuOKw3651a1ysyyP5tU/j9jp/RsW2tqUzE1yb0vHSkPtUB1Yxv
-	8WsJJkpkB/TblrlSin+PynQEGeZ0+B5QaTZILC1d+utHqBGVXQUwOgaphB5aYZB6
-	iJSfwefkeSkSPYYMQwne0wQETLIxkeyoEy3/xFUmZwfZ1s/65OMNtY+p15AiJT5t
-	zwvZX5oDrk9TBliwof6c4cbMBXKgaNpTamPcJlvNs90h1GjtS3J8MPWSWK7N2a9V
-	UEYtXDgMAZ4sIxEmqDZkQO0kRle8+VxVssq6E9LhK9JngUrSLW6jJ392WBhQ96i4
-	n00fg==
+	:message-id:mime-version:references:subject:to; s=dk201812; bh=W
+	c0jP3xZynTk5zW2M5CjrK+nwq+gZY2ZipOIxgkpZjk=; b=R5S6z/j1rr0Spy9eY
+	KJAC2qbofAWsdoGNEyhoxNMBC2jjiaqvbqBJCPj6DDUVtGLdvekyd0l1q24Eddkj
+	zojrMXWd9yn57NiCcFwLKFXYvubtxQHVZq/zVlkzHcNHjFkRVOD6wqq0UOdi43o9
+	+rf9GTtJXhR0wti3nUkgVbWjE4E4bgYsvXa6j66n/zYSOMz4hg6tnahkg0jxOKiK
+	VsDhIYzhjs1CwLnnJ3AC5N2ph4M/Jdhh+Kr8jrfGWbhuALV99BMmmGFq4JwtO7kz
+	Mk3sgwyT6ZmEveONIo7Lm+98tlC6IUQy3PxPgjpEq8Fj+kXxXgjXfcdn71ufyA2K
+	QY6yw==
 Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jnh2wj1qb-1
+	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jnjw129np-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Tue, 22 Dec 2026 13:04:57 +0000 (GMT)
+	Tue, 22 Dec 2026 13:04:59 +0000 (GMT)
 Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
  (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 22 Dec
- 2026 13:04:56 +0000
+ 2026 13:04:57 +0000
 From: Alexandru Dadu <alexandru.dadu@imgtec.com>
-Date: Tue, 22 Dec 2026 15:04:40 +0200
-Subject: [PATCH v4 5/7] drm/imagination: Drop remaining Rogue prefixes from
- firmware defines
+Date: Tue, 22 Dec 2026 15:04:41 +0200
+Subject: [PATCH v4 6/7] drm/imagination: Move and rename non-register
+ hardware defines
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,7 +72,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261222-prep-ddkopsrc-2574-drop-remaining-rogue-prefixes-v4-5-cc32bb84806d@imgtec.com>
+Message-ID: <20261222-prep-ddkopsrc-2574-drop-remaining-rogue-prefixes-v4-6-cc32bb84806d@imgtec.com>
 References: <20261222-prep-ddkopsrc-2574-drop-remaining-rogue-prefixes-v4-0-cc32bb84806d@imgtec.com>
 In-Reply-To: <20261222-prep-ddkopsrc-2574-drop-remaining-rogue-prefixes-v4-0-cc32bb84806d@imgtec.com>
 To: Alessio Belle <alessio.belle@imgtec.com>,
@@ -86,248 +85,492 @@ To: Alessio Belle <alessio.belle@imgtec.com>,
         David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
 CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
         <linux-kernel@vger.kernel.org>,
-        Alexandru Dadu <alexandru.dadu@imgtec.com>
+        Alexandru Dadu <alexandru.dadu@imgtec.com>,
+        Matt Coster <opensource@mtcoster.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797944687; l=8849;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797944687; l=17154;
  i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
- bh=XoaeHsSX+evq8S5AeFI6yqv+BK+bDDKy2ZRBnRPP51g=;
- b=QjwlArKXdo4/sXjD1q3BHcyUjv8EFPI7KeAV6noR7IznXa5jUOz0b9ghugKIB+YfYVHeiR7rv
- 7NGfG4yGR4BAsd4jJWrfVAV5DmGZamx5Wh5rMTQgA2ZjiI5K8fhRlcf
+ bh=Tr/RgQ6yqhDgbxwjs+q0/hL4UHZlDa0v5D3u5Ngc8Kg=;
+ b=xJA5d8wYbuft+rFmbprzw1ukRoxU2Go8bGExjwUgESwjT5yespKKka49tB5DS3YsM+G3n1tce
+ aJsVodJb3cLAcptO59Utmv6xByDodWZqIbRGeTyIXHIx7LRTXkUGjg3
 X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
  pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
-X-Proofpoint-ORIG-GUID: bbhXnpgSOi4Xw5qFB7S0S4MMCFdeWlu4
-X-Authority-Analysis: v=2.4 cv=KdNHIgYD c=1 sm=1 tr=0 ts=6b2a757a cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzNSBTYWx0ZWRfX8/INGg5ktnz3
+ ofVxuhiCQvO0eutn9EtLU9CPvbeLh5KRUFOBidFggKo+LbDIYx2gYVI7b2NInO05FEJ/4ok/SvW
+ JhydyDKNWoED512/Ebe0RLJK1ZRpQUn4C2I1QK+Mj5VAlV+FbK1QtJZrW92OYfxQtjIW5C1COmq
+ OoyzkAOc9LMVALE2RdLzf8vXCKyTpFORnKEzLd5H319bvBoLePl3IQxJkULMUuUJGf+CnN/FN0a
+ JKj3VQSwnDHRvvXtijgKFzIvqBai8qgE13Qiak6EvywmQMnnvUCz02Xo+p/Qj0FCplm7ytaeBge
+ UI5FNobHr3Q1oEMf284UuiamB4UC0OWusMh8LrEo02sNXHdUkJhWpbcUXSTgbP8qtRb8GQ3ZOYN
+ 1OGd9fxTH6joNvtInduigpOFEoWz/YFRF86OAaz8decbBSrcCzrC1tMt88GJtbV4xkU1dcGU3Rf
+ IWHOyWwHJsDB8j3XaRg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzNSBTYWx0ZWRfX9NiJQQO8ZK13
+ /dAUERZK/ibUffEHymJM4YgRZP2/oV6bvwfUYbXyW+bitm5rD15bC7mIF8nP08x6501bgHjvKlV
+ SdurSHwNkvYg6AZVqJ4g2DfcDfb4wYY=
+X-Proofpoint-GUID: M5RXVWYtV6jno7jtY36xIDht9-_a-OoA
+X-Authority-Analysis: v=2.4 cv=Uuv2pOwB c=1 sm=1 tr=0 ts=6b2a757b cx=c_pps
  a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
  a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
- a=r_1tXGB3AAAA:8 a=VEESnxPEEExZjjYgq2wA:9 a=QEXdDO2ut3YA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
+ a=r_1tXGB3AAAA:8 a=y_rc-lfE7L_wmYuTvMAA:9 a=QEXdDO2ut3YA:10
  a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzNSBTYWx0ZWRfX9uuwW9yleq07
- IdEVUZXWATyEyBd0rrLjfpsxk9tXbjzk1RN5Rf2eb5MIRGZmzBOg4tv8tTkO26/OFtfMJq0KDZW
- TQQIWVgkN/YDi/L+YMpuXu6cqsoCqAVk7aaMbbU1nGYaRVB7V2mPA+GZKOYbA/SqaffkrCAuILA
- MWZ3F/QmHsSn9dsrwujrws/GIXvEuPXwA0ywJ0ywrGWPnNma1Q2htCrDBTP7GHQBjDC3eo+2Khf
- 6edwBL2Bff7vwSHRm+KNAJNovU8YOjx5Xq5SEIRLaKWoTTJ0v5j2V7GVmD022vioqLsYnd3efuW
- etKENmu4EMb1df2usyY90MOnLXFy/KvNACmEpbZzTj0NtRrMwlQYnxiVdkAWlC90Yxy8+QJBjqt
- pZ9Ner9/kT0f8Dsd+kzCn9P/rNZ+9c3KiFwwZUf0WQQi4ZqPwFKgo07VJIpJYaPCVLyPjKrfZmZ
- lBqMWR6tDhZGm+dSG7w==
-X-Proofpoint-GUID: bbhXnpgSOi4Xw5qFB7S0S4MMCFdeWlu4
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzNSBTYWx0ZWRfX6bkZPNY7pmZP
- BllhWwhYFrK0nI68MJQhSi4bWe8+Si0b2HVthXsJ2oAjnz2IxVbcW9h+lJiU67UVta2rb84+3sE
- V4O5xTiSug/lcU8BVLTsJNsmw7X1aWw=
+X-Proofpoint-ORIG-GUID: M5RXVWYtV6jno7jtY36xIDht9-_a-OoA
 
-From: Alessio Belle <alessio.belle@imgtec.com>
+From: Matt Coster <matt.coster@imgtec.com>
 
-These are all architecture independent.
+While pvr_*_cr_defs.h are generated from register definitions, this is
+not the case for pvr_rogue_defs.h. Many of the definitions in this file
+are common between GPU architectures, so rename it down to pvr_defs.h
+and give any unified defines a PVR_ prefix instead of an arch-specific
+one.
+Remove some unused defines.
 
-Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
+Signed-off-by: Matt Coster <matt.coster@imgtec.com>
 Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
 ---
- drivers/gpu/drm/imagination/pvr_ccb.c         |  4 +--
- drivers/gpu/drm/imagination/pvr_fw.c          | 42 +++++++++++++--------------
- drivers/gpu/drm/imagination/pvr_fw.h          |  7 +++--
- drivers/gpu/drm/imagination/pvr_heap_config.h |  2 +-
- drivers/gpu/drm/imagination/pvr_vm_mips.c     |  8 ++---
- 5 files changed, 33 insertions(+), 30 deletions(-)
+ drivers/gpu/drm/imagination/pvr_defs.h         | 102 ++++++++++++++++
+ drivers/gpu/drm/imagination/pvr_drv.c          |   4 +-
+ drivers/gpu/drm/imagination/pvr_free_list.c    |  15 ++-
+ drivers/gpu/drm/imagination/pvr_fw_meta.c      |   8 +-
+ drivers/gpu/drm/imagination/pvr_fw_riscv.c     |   2 +-
+ drivers/gpu/drm/imagination/pvr_fw_startstop.c |   4 +-
+ drivers/gpu/drm/imagination/pvr_rogue_defs.h   | 161 -------------------------
+ drivers/gpu/drm/imagination/pvr_rogue_fwif.h   |   6 +-
+ 8 files changed, 121 insertions(+), 181 deletions(-)
 
-diff --git a/drivers/gpu/drm/imagination/pvr_ccb.c b/drivers/gpu/drm/imagination/pvr_ccb.c
-index 7043b491fe54..3702d8d77901 100644
---- a/drivers/gpu/drm/imagination/pvr_ccb.c
-+++ b/drivers/gpu/drm/imagination/pvr_ccb.c
-@@ -540,7 +540,7 @@ void pvr_kccb_fini(struct pvr_device *pvr_dev)
- int
- pvr_kccb_init(struct pvr_device *pvr_dev)
- {
--	const u32 num_slots_log2 = ROGUE_FWIF_KCCB_NUMCMDS_LOG2_DEFAULT;
-+	const u32 num_slots_log2 = PVR_FWIF_KCCB_NUMCMDS_LOG2_DEFAULT;
- 	const u32 num_slots = 1 << num_slots_log2;
- 	u32 rtn_size;
- 	int err;
-@@ -687,6 +687,6 @@ int
- pvr_fwccb_init(struct pvr_device *pvr_dev)
- {
- 	return pvr_ccb_init(pvr_dev, &pvr_dev->fwccb,
--			    ROGUE_FWIF_FWCCB_NUMCMDS_LOG2,
-+			    PVR_FWIF_FWCCB_NUMCMDS_LOG2,
- 			    sizeof(struct rogue_fwif_fwccb_cmd));
- }
-diff --git a/drivers/gpu/drm/imagination/pvr_fw.c b/drivers/gpu/drm/imagination/pvr_fw.c
-index 5bed98881713..90c9a9ef4348 100644
---- a/drivers/gpu/drm/imagination/pvr_fw.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw.c
-@@ -29,20 +29,20 @@
- #define FW_BOOT_TIMEOUT_USEC 5000000
- 
- /* Config heap occupies top 192k of the firmware heap. */
--#define PVR_ROGUE_FW_CONFIG_HEAP_GRANULARITY SZ_64K
--#define PVR_ROGUE_FW_CONFIG_HEAP_SIZE (3 * PVR_ROGUE_FW_CONFIG_HEAP_GRANULARITY)
-+#define PVR_FW_CONFIG_HEAP_GRANULARITY SZ_64K
-+#define PVR_FW_CONFIG_HEAP_SIZE (3 * PVR_FW_CONFIG_HEAP_GRANULARITY)
- 
- /* Main firmware allocations should come from the remainder of the heap. */
--#define PVR_ROGUE_FW_MAIN_HEAP_BASE ROGUE_FW_HEAP_BASE
-+#define PVR_FW_MAIN_HEAP_BASE PVR_FW_HEAP_BASE
- 
- /* Offsets from start of configuration area of FW heap. */
--#define PVR_ROGUE_FWIF_CONNECTION_CTL_OFFSET 0
--#define PVR_ROGUE_FWIF_OSINIT_OFFSET \
--	(PVR_ROGUE_FWIF_CONNECTION_CTL_OFFSET + PVR_ROGUE_FW_CONFIG_HEAP_GRANULARITY)
--#define PVR_ROGUE_FWIF_SYSINIT_OFFSET \
--	(PVR_ROGUE_FWIF_OSINIT_OFFSET + PVR_ROGUE_FW_CONFIG_HEAP_GRANULARITY)
-+#define PVR_FWIF_CONNECTION_CTL_OFFSET 0
-+#define PVR_FWIF_OSINIT_OFFSET \
-+	(PVR_FWIF_CONNECTION_CTL_OFFSET + PVR_FW_CONFIG_HEAP_GRANULARITY)
-+#define PVR_FWIF_SYSINIT_OFFSET \
-+	(PVR_FWIF_OSINIT_OFFSET + PVR_FW_CONFIG_HEAP_GRANULARITY)
- 
--#define PVR_ROGUE_FAULT_PAGE_SIZE SZ_4K
-+#define PVR_FAULT_PAGE_SIZE SZ_4K
- 
- #define PVR_SYNC_OBJ_SIZE sizeof(u32)
- 
-@@ -322,7 +322,7 @@ fw_fault_page_init(void *cpu_ptr, void *priv)
- {
- 	u32 *fault_page = cpu_ptr;
- 
--	for (int i = 0; i < PVR_ROGUE_FAULT_PAGE_SIZE / sizeof(*fault_page); i++)
-+	for (int i = 0; i < PVR_FAULT_PAGE_SIZE / sizeof(*fault_page); i++)
- 		fault_page[i] = 0xdeadbee0;
- }
- 
-@@ -375,7 +375,7 @@ fw_sysinit_init(void *cpu_ptr, void *priv)
- 	       sizeof(fwif_sysinit->bvnc_km_feature_flags));
- }
- 
--#define ROGUE_FWIF_SLC_MIN_SIZE_FOR_DM_OVERLAP_KB 4
-+#define PVR_FWIF_SLC_MIN_SIZE_FOR_DM_OVERLAP_KB 4
- 
- static void
- fw_sysdata_init(void *cpu_ptr, void *priv)
-@@ -387,7 +387,7 @@ fw_sysdata_init(void *cpu_ptr, void *priv)
- 
- 	WARN_ON(PVR_FEATURE_VALUE(pvr_dev, slc_size_in_kilobytes, &slc_size_in_kilobytes));
- 
--	if (slc_size_in_kilobytes < ROGUE_FWIF_SLC_MIN_SIZE_FOR_DM_OVERLAP_KB)
-+	if (slc_size_in_kilobytes < PVR_FWIF_SLC_MIN_SIZE_FOR_DM_OVERLAP_KB)
- 		config_flags |= ROGUE_FWIF_INICFG_DISABLE_DM_OVERLAP;
- 
- 	fwif_sysdata->config_flags = config_flags;
-@@ -430,7 +430,7 @@ pvr_fw_create_structures(struct pvr_device *pvr_dev)
- 
- 	err = pvr_fw_object_create_offset(pvr_dev,
- 					  fw_dev->fw_heap_info.config_offset +
--					  PVR_ROGUE_FWIF_CONNECTION_CTL_OFFSET,
-+					  PVR_FWIF_CONNECTION_CTL_OFFSET,
- 					  sizeof(struct rogue_fwif_connection_ctl),
- 					  PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
- 					  NULL, NULL,
-@@ -479,7 +479,7 @@ pvr_fw_create_structures(struct pvr_device *pvr_dev)
- 		goto err_release_mmucache_sync_obj;
- 	}
- 
--	err = pvr_fw_object_create(pvr_dev, PVR_ROGUE_FAULT_PAGE_SIZE,
-+	err = pvr_fw_object_create(pvr_dev, PVR_FAULT_PAGE_SIZE,
- 				   PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
- 				   fw_fault_page_init, NULL, &fw_mem->fault_page_obj);
- 	if (err) {
-@@ -520,7 +520,7 @@ pvr_fw_create_structures(struct pvr_device *pvr_dev)
- 
- 	err = pvr_fw_object_create_offset(pvr_dev,
- 					  fw_dev->fw_heap_info.config_offset +
--					  PVR_ROGUE_FWIF_OSINIT_OFFSET,
-+					  PVR_FWIF_OSINIT_OFFSET,
- 					  sizeof(struct rogue_fwif_osinit),
- 					  PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
- 					  fw_osinit_init, pvr_dev, &fw_mem->osinit_obj);
-@@ -532,7 +532,7 @@ pvr_fw_create_structures(struct pvr_device *pvr_dev)
- 	fw_dev->fwif_sysinit =
- 		pvr_fw_object_create_and_map_offset(pvr_dev,
- 						    fw_dev->fw_heap_info.config_offset +
--						    PVR_ROGUE_FWIF_SYSINIT_OFFSET,
-+						    PVR_FWIF_SYSINIT_OFFSET,
- 						    sizeof(*fw_dev->fwif_sysinit),
- 						    PVR_BO_FW_FLAGS_DEVICE_UNCACHED,
- 						    fw_sysinit_init, pvr_dev, &fw_mem->sysinit_obj);
-@@ -868,15 +868,15 @@ pvr_fw_heap_info_init(struct pvr_device *pvr_dev, u32 log2_size, u32 reserved_si
- {
- 	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
- 
--	fw_dev->fw_heap_info.gpu_addr = PVR_ROGUE_FW_MAIN_HEAP_BASE;
-+	fw_dev->fw_heap_info.gpu_addr = PVR_FW_MAIN_HEAP_BASE;
- 	fw_dev->fw_heap_info.log2_size = log2_size;
- 	fw_dev->fw_heap_info.reserved_size = reserved_size;
- 	fw_dev->fw_heap_info.raw_size = 1 << fw_dev->fw_heap_info.log2_size;
- 	fw_dev->fw_heap_info.offset_mask = fw_dev->fw_heap_info.raw_size - 1;
- 	fw_dev->fw_heap_info.config_offset = fw_dev->fw_heap_info.raw_size -
--					     PVR_ROGUE_FW_CONFIG_HEAP_SIZE;
-+					     PVR_FW_CONFIG_HEAP_SIZE;
- 	fw_dev->fw_heap_info.size = fw_dev->fw_heap_info.raw_size -
--				    (PVR_ROGUE_FW_CONFIG_HEAP_SIZE + reserved_size);
-+				    (PVR_FW_CONFIG_HEAP_SIZE + reserved_size);
- }
- 
- /**
-@@ -935,8 +935,8 @@ pvr_fw_init(struct pvr_device *pvr_dev)
- 	if (err)
- 		return err;
- 
--	drm_mm_init(&fw_dev->fw_mm, ROGUE_FW_HEAP_BASE, fw_dev->fw_heap_info.raw_size);
--	fw_dev->fw_mm_base = ROGUE_FW_HEAP_BASE;
-+	drm_mm_init(&fw_dev->fw_mm, PVR_FW_HEAP_BASE, fw_dev->fw_heap_info.raw_size);
-+	fw_dev->fw_mm_base = PVR_FW_HEAP_BASE;
- 	spin_lock_init(&fw_dev->fw_mm_lock);
- 
- 	INIT_LIST_HEAD(&fw_dev->fw_objs.list);
-diff --git a/drivers/gpu/drm/imagination/pvr_fw.h b/drivers/gpu/drm/imagination/pvr_fw.h
-index a24c6f0886c2..6f2b1ead4c22 100644
---- a/drivers/gpu/drm/imagination/pvr_fw.h
-+++ b/drivers/gpu/drm/imagination/pvr_fw.h
-@@ -19,9 +19,12 @@ struct pvr_file;
- /* Forward declaration from "pvr_vm.h". */
- struct pvr_vm_context;
- 
--#define ROGUE_FWIF_FWCCB_NUMCMDS_LOG2 5
-+/* Forward declaration from <linux/firmware.h> */
-+struct firmware;
- 
--#define ROGUE_FWIF_KCCB_NUMCMDS_LOG2_DEFAULT 7
-+#define PVR_FWIF_FWCCB_NUMCMDS_LOG2 5
+diff --git a/drivers/gpu/drm/imagination/pvr_defs.h b/drivers/gpu/drm/imagination/pvr_defs.h
+new file mode 100644
+index 000000000000..999cde88276b
+--- /dev/null
++++ b/drivers/gpu/drm/imagination/pvr_defs.h
+@@ -0,0 +1,102 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
++/* Copyright (c) 2023 Imagination Technologies Ltd. */
 +
-+#define PVR_FWIF_KCCB_NUMCMDS_LOG2_DEFAULT 7
++#ifndef PVR_DEFS_H
++#define PVR_DEFS_H
++
++#include "pvr_rogue_cr_defs.h"
++
++#include <linux/bitops.h>
++#include <linux/sizes.h>
++
++#define PVR_FW_MAX_NUM_OSIDS (8U)
++#define PVR_FW_HOST_DRIVER_ID (0U)
++#define PVR_FW_GUEST_DRIVER_ID_START (1U)
++
++#define PVR_FW_THREAD_0 (0U)
++#define PVR_FW_THREAD_1 (1U)
++
++#define PVR_GET_CACHE_LINE_SIZE(x) ((((s32)(x)) > 0) ? ((x) / 8) : (0))
++
++#define PVR_MAX_HW_GEOM_FRAG_CONTEXTS 2U
++
++#define ROGUE_CR_SOFT_RESET_DUST_n_CORE_EN    \
++	(ROGUE_CR_SOFT_RESET_DUST_A_CORE_EN | \
++	 ROGUE_CR_SOFT_RESET_DUST_B_CORE_EN | \
++	 ROGUE_CR_SOFT_RESET_DUST_C_CORE_EN | \
++	 ROGUE_CR_SOFT_RESET_DUST_D_CORE_EN | \
++	 ROGUE_CR_SOFT_RESET_DUST_E_CORE_EN | \
++	 ROGUE_CR_SOFT_RESET_DUST_F_CORE_EN | \
++	 ROGUE_CR_SOFT_RESET_DUST_G_CORE_EN | \
++	 ROGUE_CR_SOFT_RESET_DUST_H_CORE_EN)
++
++/* SOFT_RESET Rascal and DUSTs bits */
++#define ROGUE_CR_SOFT_RESET_RASCALDUSTS_EN    \
++	(ROGUE_CR_SOFT_RESET_RASCAL_CORE_EN | \
++	 ROGUE_CR_SOFT_RESET_DUST_n_CORE_EN)
++
++/* SOFT_RESET steps as defined in the TRM */
++#define ROGUE_S7_SOFT_RESET_DUSTS (ROGUE_CR_SOFT_RESET_DUST_n_CORE_EN)
++
++#define ROGUE_S7_SOFT_RESET_JONES                                 \
++	(ROGUE_CR_SOFT_RESET_PM_EN | ROGUE_CR_SOFT_RESET_VDM_EN | \
++	 ROGUE_CR_SOFT_RESET_ISP_EN)
++
++#define ROGUE_S7_SOFT_RESET_JONES_ALL                             \
++	(ROGUE_S7_SOFT_RESET_JONES | ROGUE_CR_SOFT_RESET_BIF_EN | \
++	 ROGUE_CR_SOFT_RESET_SLC_EN | ROGUE_CR_SOFT_RESET_GARTEN_EN)
++
++#define ROGUE_S7_SOFT_RESET2                                                  \
++	(ROGUE_CR_SOFT_RESET2_BLACKPEARL_EN | ROGUE_CR_SOFT_RESET2_PIXEL_EN | \
++	 ROGUE_CR_SOFT_RESET2_CDM_EN | ROGUE_CR_SOFT_RESET2_VERTEX_EN)
++
++#define PVR_BIF_PM_PHYSICAL_PAGE_SIZE SZ_4K
++#define PVR_BIF_PM_PHYSICAL_PAGE_ALIGNSHIFT __ffs(PVR_BIF_PM_PHYSICAL_PAGE_SIZE)
++
++#define PVR_BIF_PM_VIRTUAL_PAGE_SIZE SZ_16K
++#define PVR_BIF_PM_VIRTUAL_PAGE_ALIGNSHIFT __ffs(PVR_BIF_PM_VIRTUAL_PAGE_SIZE)
++
++#define ROGUE_BIF_PM_FREELIST_BASE_ADDR_ALIGNSIZE (16U)
++
++/*
++ * To get the number of required Dusts, divide the number of
++ * clusters by 2 and round up
++ */
++#define PVR_REQ_NUM_DUSTS(CLUSTERS) (((CLUSTERS) + 1U) / 2U)
++
++/*
++ * To get the number of required Bernado/Phantom(s), divide
++ * the number of clusters by 4 and round up
++ */
++#define PVR_REQ_NUM_PHANTOMS(CLUSTERS) (((CLUSTERS) + 3U) / 4U)
++#define PVR_REQ_NUM_BERNADOS(CLUSTERS) (((CLUSTERS) + 3U) / 4U)
++#define PVR_REQ_NUM_BLACKPEARLS(CLUSTERS) (((CLUSTERS) + 3U) / 4U)
++
++/*
++ * FW MMU contexts
++ */
++#define PVR_MMU_CONTEXT_MAPPING_FWPRIV (0x0) /* FW code/private data */
++#define PVR_MMU_CONTEXT_MAPPING_FWIF (0x0) /* Host/FW data */
++
++#define PVR_CR_REPEAT_X(REG, N) \
++	((REG##_REPEAT_BASE) + (N) * (REG##_REPEAT_OFFSET))
++
++#define ROGUE_MAX_COMPUTE_SHARED_REGISTERS (2 * 1024)
++#define ROGUE_MAX_VERTEX_SHARED_REGISTERS 1024
++#define ROGUE_MAX_PIXEL_SHARED_REGISTERS 1024
++#define ROGUE_CSRM_LINE_SIZE_IN_DWORDS (64 * 4 * 4)
++
++#define ROGUE_CDMCTRL_USC_COMMON_SIZE_ALIGNSIZE 64
++#define ROGUE_CDMCTRL_USC_COMMON_SIZE_UPPER 256
++
++/*
++ * The maximum amount of local memory which can be allocated by a single kernel
++ * (in dwords/32-bit registers).
++ *
++ * ROGUE_CDMCTRL_USC_COMMON_SIZE_ALIGNSIZE is in bytes so we divide by four.
++ */
++#define ROGUE_MAX_PER_KERNEL_LOCAL_MEM_SIZE_REGS    \
++	((ROGUE_CDMCTRL_USC_COMMON_SIZE_ALIGNSIZE * \
++	  ROGUE_CDMCTRL_USC_COMMON_SIZE_UPPER) >> 2)
++
++#endif /* PVR_DEFS_H */
+diff --git a/drivers/gpu/drm/imagination/pvr_drv.c b/drivers/gpu/drm/imagination/pvr_drv.c
+index 2d522a8e46ad..1e298716c3b3 100644
+--- a/drivers/gpu/drm/imagination/pvr_drv.c
++++ b/drivers/gpu/drm/imagination/pvr_drv.c
+@@ -3,6 +3,7 @@
  
- /**
-  * struct pvr_fw_object - container for firmware memory allocations
-diff --git a/drivers/gpu/drm/imagination/pvr_heap_config.h b/drivers/gpu/drm/imagination/pvr_heap_config.h
-index 280bf1ed523b..5d9690514432 100644
---- a/drivers/gpu/drm/imagination/pvr_heap_config.h
-+++ b/drivers/gpu/drm/imagination/pvr_heap_config.h
-@@ -84,7 +84,7 @@
+ #include "pvr_context.h"
+ #include "pvr_debugfs.h"
++#include "pvr_defs.h"
+ #include "pvr_device.h"
+ #include "pvr_drv.h"
+ #include "pvr_free_list.h"
+@@ -12,7 +13,6 @@
+ #include "pvr_job.h"
+ #include "pvr_mmu.h"
+ #include "pvr_power.h"
+-#include "pvr_rogue_defs.h"
+ #include "pvr_rogue_fwif_client.h"
+ #include "pvr_rogue_fwif_shared.h"
+ #include "pvr_trace.h"
+@@ -281,7 +281,7 @@ rogue_get_num_phantoms(struct pvr_device *pvr_dev)
  
- /* 0xE1_C000_0000 - 0xE1_FFFF_FFFF */
- /* 903 GiB to 904 GiB, reserved 1 GiB, : FIRMWARE_HEAP */
--#define ROGUE_FW_HEAP_BASE 0xE1C0000000ull
-+#define PVR_FW_HEAP_BASE 0xE1C0000000ull
+ 	PVR_FEATURE_VALUE(pvr_dev, num_clusters, &num_clusters);
  
- /* 0xE2_0000_0000 - 0xE3_FFFF_FFFF */
- /* 904 GiB to 912 GiB, size of 8 GiB : FREE */
-diff --git a/drivers/gpu/drm/imagination/pvr_vm_mips.c b/drivers/gpu/drm/imagination/pvr_vm_mips.c
-index 243caf242cdd..66b3915f204c 100644
---- a/drivers/gpu/drm/imagination/pvr_vm_mips.c
-+++ b/drivers/gpu/drm/imagination/pvr_vm_mips.c
-@@ -188,10 +188,10 @@ pvr_vm_mips_map(struct pvr_device *pvr_dev, struct pvr_fw_object *fw_obj)
- 	if (check_add_overflow(start, size - 1, &end))
- 		return -EINVAL;
+-	return ROGUE_REQ_NUM_PHANTOMS(num_clusters);
++	return PVR_REQ_NUM_PHANTOMS(num_clusters);
+ }
  
--	if (start < ROGUE_FW_HEAP_BASE ||
--	    start >= ROGUE_FW_HEAP_BASE + fw_dev->fw_heap_info.raw_size ||
--	    end < ROGUE_FW_HEAP_BASE ||
--	    end >= ROGUE_FW_HEAP_BASE + fw_dev->fw_heap_info.raw_size ||
-+	if (start < PVR_FW_HEAP_BASE ||
-+	    start >= PVR_FW_HEAP_BASE + fw_dev->fw_heap_info.raw_size ||
-+	    end < PVR_FW_HEAP_BASE ||
-+	    end >= PVR_FW_HEAP_BASE + fw_dev->fw_heap_info.raw_size ||
- 	    (start & PVR_MIPSFW_PAGE_MASK_4K) ||
- 	    ((end + 1) & PVR_MIPSFW_PAGE_MASK_4K))
- 		return -EINVAL;
+ static inline u32
+diff --git a/drivers/gpu/drm/imagination/pvr_free_list.c b/drivers/gpu/drm/imagination/pvr_free_list.c
+index 43b6829fe086..69879b813a78 100644
+--- a/drivers/gpu/drm/imagination/pvr_free_list.c
++++ b/drivers/gpu/drm/imagination/pvr_free_list.c
+@@ -235,13 +235,12 @@ pvr_free_list_insert_pages_locked(struct pvr_free_list *free_list,
+ 	/* clang-format off */
+ 	for_each_sgtable_dma_page(sgt, &dma_iter, 0) {
+ 		dma_addr_t dma_addr = sg_page_iter_dma_address(&dma_iter);
+-		u64 dma_pfn = dma_addr >>
+-			       ROGUE_BIF_PM_PHYSICAL_PAGE_ALIGNSHIFT;
++		u64 dma_pfn = dma_addr >> PVR_BIF_PM_PHYSICAL_PAGE_ALIGNSHIFT;
+ 
+-		BUILD_BUG_ON(ROGUE_BIF_PM_PHYSICAL_PAGE_SIZE > PAGE_SIZE);
++		BUILD_BUG_ON(PVR_BIF_PM_PHYSICAL_PAGE_SIZE > PAGE_SIZE);
+ 
+ 		for (u32 dma_addr_offset = 0; dma_addr_offset < PAGE_SIZE;
+-		     dma_addr_offset += ROGUE_BIF_PM_PHYSICAL_PAGE_SIZE) {
++		     dma_addr_offset += PVR_BIF_PM_PHYSICAL_PAGE_SIZE) {
+ 			WARN_ON_ONCE(dma_pfn >> 32);
+ 
+ 			page_list[offset++] = (u32)dma_pfn;
+@@ -316,10 +315,10 @@ pvr_free_list_grow(struct pvr_free_list *free_list, u32 num_pages)
+ 	free_list_node->num_pages = num_pages;
+ 	free_list_node->free_list = free_list;
+ 
+-	free_list_node->mem_obj = pvr_gem_object_create(pvr_dev,
+-							num_pages <<
+-							ROGUE_BIF_PM_PHYSICAL_PAGE_ALIGNSHIFT,
+-							PVR_BO_FW_FLAGS_DEVICE_CACHED);
++	free_list_node->mem_obj =
++		pvr_gem_object_create(pvr_dev,
++				      num_pages << PVR_BIF_PM_PHYSICAL_PAGE_ALIGNSHIFT,
++				      PVR_BO_FW_FLAGS_DEVICE_CACHED);
+ 	if (IS_ERR(free_list_node->mem_obj)) {
+ 		err = PTR_ERR(free_list_node->mem_obj);
+ 		goto err_free;
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/imagination/pvr_fw_meta.c
+index 41f5e9ddc7f0..8f0bea285a84 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
++++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
+@@ -86,7 +86,7 @@ pvr_meta_wrapper_init(struct pvr_device *pvr_dev)
+ 	garten_config &=
+ 		ROGUE_CR_MTS_GARTEN_WRAPPER_CONFIG_FENCE_PC_BASE_CLRMSK;
+ 	garten_config |=
+-		(u64)MMU_CONTEXT_MAPPING_FWPRIV
++		(u64)PVR_MMU_CONTEXT_MAPPING_FWPRIV
+ 		<< ROGUE_CR_MTS_GARTEN_WRAPPER_CONFIG_FENCE_PC_BASE_SHIFT;
+ 
+ 	/* Set SLC DM=META. */
+@@ -369,10 +369,10 @@ configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
+ {
+ 	const struct pvr_fw_layout_entry *layout_entries = pvr_dev->fw_dev.layout_entries;
+ 	u32 num_layout_entries = pvr_dev->fw_dev.header->layout_entry_num;
+-	u64 seg_out_addr_top;
++	u64 seg_out_addr_top = 0ULL;
+ 
+-	seg_out_addr_top =
+-		PVR_FW_SEGMMU_OUTADDR_TOP_SLC(MMU_CONTEXT_MAPPING_FWPRIV,
++	seg_out_addr_top |=
++		PVR_FW_SEGMMU_OUTADDR_TOP_SLC(PVR_MMU_CONTEXT_MAPPING_FWPRIV,
+ 					      PVR_FW_SEGMMU_META_BIFDM_ID);
+ 
+ 	for (u32 i = 0; i < num_layout_entries; i++) {
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_riscv.c b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
+index cd064194d2a6..17ce3ff3c445 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw_riscv.c
++++ b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
+@@ -27,7 +27,7 @@ pvr_riscv_wrapper_init(struct pvr_device *pvr_dev)
+ 		((u64)(ROGUE_FW_HEAP_RISCV_SIZE
+ 		       >> ROGUE_CR_FWCORE_ADDR_REMAP_CONFIGx_SIZE_ALIGNSHIFT)
+ 		 << ROGUE_CR_FWCORE_ADDR_REMAP_CONFIGx_SIZE_SHIFT) |
+-		((u64)MMU_CONTEXT_MAPPING_FWPRIV
++		((u64)PVR_MMU_CONTEXT_MAPPING_FWPRIV
+ 		 << ROGUE_CR_FWCORE_ADDR_REMAP_CONFIGx_CBASE_SHIFT);
+ 
+ 	u64 code_addr = pvr_fw_obj_get_gpu_addr(pvr_dev->fw_dev.mem.code_obj);
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_startstop.c b/drivers/gpu/drm/imagination/pvr_fw_startstop.c
+index 40af04a64b0c..c05d63301fd5 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw_startstop.c
++++ b/drivers/gpu/drm/imagination/pvr_fw_startstop.c
+@@ -47,7 +47,7 @@ rogue_bif_init(struct pvr_device *pvr_dev)
+ 
+ 	pvr_cr_write64(pvr_dev,
+ 		       PVR_CR_REPEAT_X(ROGUE_CR_BIF_CAT_BASE,
+-				       MMU_CONTEXT_MAPPING_FWPRIV),
++				       PVR_MMU_CONTEXT_MAPPING_FWPRIV),
+ 		       pc_addr);
+ 
+ 	if (pvr_dev->fw_dev.processor_type == PVR_FW_PROCESSOR_TYPE_RISCV) {
+@@ -58,7 +58,7 @@ rogue_bif_init(struct pvr_device *pvr_dev)
+ 
+ 		pvr_cr_write64(pvr_dev,
+ 			       PVR_CR_REPEAT_X(ROGUE_CR_FWCORE_MEM_CAT_BASE,
+-					       MMU_CONTEXT_MAPPING_FWPRIV),
++					       PVR_MMU_CONTEXT_MAPPING_FWPRIV),
+ 			       pc_addr);
+ 	}
+ }
+diff --git a/drivers/gpu/drm/imagination/pvr_rogue_defs.h b/drivers/gpu/drm/imagination/pvr_rogue_defs.h
+deleted file mode 100644
+index f09ab85e590a..000000000000
+--- a/drivers/gpu/drm/imagination/pvr_rogue_defs.h
++++ /dev/null
+@@ -1,161 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
+-/* Copyright (c) 2023 Imagination Technologies Ltd. */
+-
+-#ifndef PVR_ROGUE_DEFS_H
+-#define PVR_ROGUE_DEFS_H
+-
+-#include "pvr_rogue_cr_defs.h"
+-
+-#include <linux/bits.h>
+-
+-/*
+- ******************************************************************************
+- * ROGUE Defines
+- ******************************************************************************
+- */
+-
+-#define ROGUE_FW_MAX_NUM_OS (8U)
+-#define ROGUE_FW_HOST_OS (0U)
+-#define ROGUE_FW_GUEST_OSID_START (1U)
+-
+-#define ROGUE_FW_THREAD_0 (0U)
+-#define ROGUE_FW_THREAD_1 (1U)
+-
+-#define GET_ROGUE_CACHE_LINE_SIZE(x) ((((s32)(x)) > 0) ? ((x) / 8) : (0))
+-
+-#define MAX_HW_GEOM_FRAG_CONTEXTS 2U
+-
+-#define ROGUE_CR_CLK_CTRL_ALL_ON \
+-	(0x5555555555555555ull & ROGUE_CR_CLK_CTRL_MASKFULL)
+-#define ROGUE_CR_CLK_CTRL_ALL_AUTO \
+-	(0xaaaaaaaaaaaaaaaaull & ROGUE_CR_CLK_CTRL_MASKFULL)
+-#define ROGUE_CR_CLK_CTRL2_ALL_ON \
+-	(0x5555555555555555ull & ROGUE_CR_CLK_CTRL2_MASKFULL)
+-#define ROGUE_CR_CLK_CTRL2_ALL_AUTO \
+-	(0xaaaaaaaaaaaaaaaaull & ROGUE_CR_CLK_CTRL2_MASKFULL)
+-
+-#define ROGUE_CR_SOFT_RESET_DUST_n_CORE_EN    \
+-	(ROGUE_CR_SOFT_RESET_DUST_A_CORE_EN | \
+-	 ROGUE_CR_SOFT_RESET_DUST_B_CORE_EN | \
+-	 ROGUE_CR_SOFT_RESET_DUST_C_CORE_EN | \
+-	 ROGUE_CR_SOFT_RESET_DUST_D_CORE_EN | \
+-	 ROGUE_CR_SOFT_RESET_DUST_E_CORE_EN | \
+-	 ROGUE_CR_SOFT_RESET_DUST_F_CORE_EN | \
+-	 ROGUE_CR_SOFT_RESET_DUST_G_CORE_EN | \
+-	 ROGUE_CR_SOFT_RESET_DUST_H_CORE_EN)
+-
+-/* SOFT_RESET Rascal and DUSTs bits */
+-#define ROGUE_CR_SOFT_RESET_RASCALDUSTS_EN    \
+-	(ROGUE_CR_SOFT_RESET_RASCAL_CORE_EN | \
+-	 ROGUE_CR_SOFT_RESET_DUST_n_CORE_EN)
+-
+-/* SOFT_RESET steps as defined in the TRM */
+-#define ROGUE_S7_SOFT_RESET_DUSTS (ROGUE_CR_SOFT_RESET_DUST_n_CORE_EN)
+-
+-#define ROGUE_S7_SOFT_RESET_JONES                                 \
+-	(ROGUE_CR_SOFT_RESET_PM_EN | ROGUE_CR_SOFT_RESET_VDM_EN | \
+-	 ROGUE_CR_SOFT_RESET_ISP_EN)
+-
+-#define ROGUE_S7_SOFT_RESET_JONES_ALL                             \
+-	(ROGUE_S7_SOFT_RESET_JONES | ROGUE_CR_SOFT_RESET_BIF_EN | \
+-	 ROGUE_CR_SOFT_RESET_SLC_EN | ROGUE_CR_SOFT_RESET_GARTEN_EN)
+-
+-#define ROGUE_S7_SOFT_RESET2                                                  \
+-	(ROGUE_CR_SOFT_RESET2_BLACKPEARL_EN | ROGUE_CR_SOFT_RESET2_PIXEL_EN | \
+-	 ROGUE_CR_SOFT_RESET2_CDM_EN | ROGUE_CR_SOFT_RESET2_VERTEX_EN)
+-
+-#define ROGUE_BIF_PM_PHYSICAL_PAGE_ALIGNSHIFT (12U)
+-#define ROGUE_BIF_PM_PHYSICAL_PAGE_SIZE \
+-	BIT(ROGUE_BIF_PM_PHYSICAL_PAGE_ALIGNSHIFT)
+-
+-#define ROGUE_BIF_PM_VIRTUAL_PAGE_ALIGNSHIFT (14U)
+-#define ROGUE_BIF_PM_VIRTUAL_PAGE_SIZE BIT(ROGUE_BIF_PM_VIRTUAL_PAGE_ALIGNSHIFT)
+-
+-#define ROGUE_BIF_PM_FREELIST_BASE_ADDR_ALIGNSIZE (16U)
+-
+-/*
+- * To get the number of required Dusts, divide the number of
+- * clusters by 2 and round up
+- */
+-#define ROGUE_REQ_NUM_DUSTS(CLUSTERS) (((CLUSTERS) + 1U) / 2U)
+-
+-/*
+- * To get the number of required Bernado/Phantom(s), divide
+- * the number of clusters by 4 and round up
+- */
+-#define ROGUE_REQ_NUM_PHANTOMS(CLUSTERS) (((CLUSTERS) + 3U) / 4U)
+-#define ROGUE_REQ_NUM_BERNADOS(CLUSTERS) (((CLUSTERS) + 3U) / 4U)
+-#define ROGUE_REQ_NUM_BLACKPEARLS(CLUSTERS) (((CLUSTERS) + 3U) / 4U)
+-
+-/*
+- * FW MMU contexts
+- */
+-#define MMU_CONTEXT_MAPPING_FWPRIV (0x0) /* FW code/private data */
+-#define MMU_CONTEXT_MAPPING_FWIF (0x0) /* Host/FW data */
+-
+-/* Utility macro for accessing instances of repeated registers */
+-#define PVR_CR_REPEAT_X(REG, N) ((REG##_REPEAT_BASE) + (N) * (REG##_REPEAT_OFFSET))
+-
+-#define ROGUE_MAX_COMPUTE_SHARED_REGISTERS (2 * 1024)
+-#define ROGUE_MAX_VERTEX_SHARED_REGISTERS 1024
+-#define ROGUE_MAX_PIXEL_SHARED_REGISTERS 1024
+-#define ROGUE_CSRM_LINE_SIZE_IN_DWORDS (64 * 4 * 4)
+-
+-#define ROGUE_CDMCTRL_USC_COMMON_SIZE_ALIGNSIZE 64
+-#define ROGUE_CDMCTRL_USC_COMMON_SIZE_UPPER 256
+-
+-/*
+- * The maximum amount of local memory which can be allocated by a single kernel
+- * (in dwords/32-bit registers).
+- *
+- * ROGUE_CDMCTRL_USC_COMMON_SIZE_ALIGNSIZE is in bytes so we divide by four.
+- */
+-#define ROGUE_MAX_PER_KERNEL_LOCAL_MEM_SIZE_REGS ((ROGUE_CDMCTRL_USC_COMMON_SIZE_ALIGNSIZE * \
+-						   ROGUE_CDMCTRL_USC_COMMON_SIZE_UPPER) >> 2)
+-
+-/*
+- ******************************************************************************
+- * WA HWBRNs
+- ******************************************************************************
+- */
+-
+-/* GPU CR timer tick in GPU cycles */
+-#define ROGUE_CRTIME_TICK_IN_CYCLES (256U)
+-
+-/* for nohw multicore return max cores possible to client */
+-#define ROGUE_MULTICORE_MAX_NOHW_CORES (4U)
+-
+-/*
+- * If the size of the SLC is less than this value then the TPU bypasses the SLC.
+- */
+-#define ROGUE_TPU_CACHED_SLC_SIZE_THRESHOLD (128U * 1024U)
+-
+-/*
+- * If the size of the SLC is bigger than this value then the TCU must not be
+- * bypassed in the SLC.
+- * In XE_MEMORY_HIERARCHY cores, the TCU is bypassed by default.
+- */
+-#define ROGUE_TCU_CACHED_SLC_SIZE_THRESHOLD (32U * 1024U)
+-
+-/*
+- * Register used by the FW to track the current boot stage (not used in MIPS)
+- */
+-#define ROGUE_FW_BOOT_STAGE_REGISTER (ROGUE_CR_POWER_ESTIMATE_RESULT)
+-
+-/*
+- * Virtualisation definitions
+- */
+-#define ROGUE_VIRTUALISATION_REG_SIZE_PER_OS \
+-	(ROGUE_CR_MTS_SCHEDULE1 - ROGUE_CR_MTS_SCHEDULE)
+-
+-/*
+- * Macro used to indicate which version of HWPerf is active
+- */
+-#define ROGUE_FEATURE_HWPERF_ROGUE
+-
+-/*
+- * Maximum number of cores supported by TRP
+- */
+-#define ROGUE_TRP_MAX_NUM_CORES (4U)
+-
+-#endif /* PVR_ROGUE_DEFS_H */
+diff --git a/drivers/gpu/drm/imagination/pvr_rogue_fwif.h b/drivers/gpu/drm/imagination/pvr_rogue_fwif.h
+index b8cb34403568..d23af28e4531 100644
+--- a/drivers/gpu/drm/imagination/pvr_rogue_fwif.h
++++ b/drivers/gpu/drm/imagination/pvr_rogue_fwif.h
+@@ -10,8 +10,8 @@
+ #include <linux/kernel.h>
+ #include <linux/types.h>
+ 
++#include "pvr_defs.h"
+ #include "pvr_fwif_common.h"
+-#include "pvr_rogue_defs.h"
+ #include "pvr_rogue_fwif_shared.h"
+ 
+ /*
+@@ -248,7 +248,7 @@ struct rogue_fwif_sysdata {
+ 	u32 last_drop_ordinal;
+ 	/* State flags for each Operating System mirrored from Fw coremem */
+ 	struct rogue_fwif_os_runtime_flags
+-		os_runtime_flags_mirror[ROGUE_FW_MAX_NUM_OS];
++		os_runtime_flags_mirror[PVR_FW_MAX_NUM_OSIDS];
+ 
+ 	struct rogue_fw_fault_info fault_info[ROGUE_FWIF_FWFAULTINFO_MAX];
+ 	u32 fw_faults;
+@@ -1695,7 +1695,7 @@ struct rogue_fwif_runtime_cfg {
+ 	/* The watchdog period in microseconds */
+ 	u32 wdg_period_us;
+ 	/* Array of priorities per OS */
+-	u32 osid_priority[ROGUE_FW_MAX_NUM_OS];
++	u32 osid_priority[PVR_FW_MAX_NUM_OSIDS];
+ 	/* On-demand allocated HWPerf buffer address, to be passed to the FW */
+ 	u32 hwperf_buf_fw_addr;
+ 
 
 -- 
 2.43.0
