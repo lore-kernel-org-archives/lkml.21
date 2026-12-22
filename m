@@ -1,68 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.90
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797919027;
-	b=zVn5ihx5J0sbdPP/iXA8fERbso1u/aX3cM4IEEU0zCmQuwtzThE6zJYBi/0uECgSrGiB
-	 EuV4yex28IyCrbZ5Cfpa8dhTgHgMErht9l/z4O0UMLIl/jXfzFvXFw63Mj6v9Mm9edIPB
-	 vMwaUOdM8ve2V09KNz+PKJHq3wA31crhVu04WY92n1tu6c7+Xu9ZyLZC5B1y4cleguJdW
-	 GJFrv0/7pcFdbUmd5zWxa7ie+hPkjTmKnB2y9/ldgM+NIgp2NjNNQlVke97T5jTWR1Js6
-	 QYTXfzonRQ0KrKkyLBlqNhur+1k9+RMqa+yu8YR0gER3Du0KYvP2HW4jlHsANluEJVQ==
+	t=1797919195;
+	b=iJy72c8Hj4ktagqx8BVv16EImmqgQRdzXv8Ewzsr/td/371V7YhaJy0cPl1fJBHs4k91
+	 rlKNcwKbiGqRQAjLWkW8v3nWtOqdV0n9WrNQtdpzDiLycOc1ye4IRtW25VWtaO3J6Dgxo
+	 ArSubU/lfAEBNI2iwlQvwYbJTlosqIQlGbb2YY146OZHIkuD1Hir81LZxP0ALUgD7JatK
+	 LvcCIChZp/puaNSV5T8ry4qX0hdTDKc4hy4rHx8z70R7TV1H1K9AXsrj12k8MMPO+pcgr
+	 GPW8bSgj3cbCSngRgFUP1EfV3z3iwY/v15obKPHGSyP9LUdx/q2/g9AQupPoZegEs+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797919027;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=4G5ePvb5g5/UMm/8mq445XE6yoidNFLQsXxEtPtkydE=;
-	b=pmP8mDnkUen7RkWn8HgGYUBbggi7N+rl3/9NHw/rJcw1l068p0rIdXgebP2l6PTaMAsr
-	 fHntwp7ZPxNTH9C+9BHrHsToQtBcipxrDRbCmRDByjKFkokvGKvrCHI0xnXFpQCtpnTmb
-	 43BD3yBrEE9DuA6tLB5cm34OF3ZHk/75sS1k4TJSh+w1XPCIalZb5aZYs/dMkriuRhKSA
-	 n3XcXgnW6xcWmWhML61PHf5t15hVpqrK8jE69oFNdSfq3nXkjFaDb7nx+aOPmamTyKWhi
-	 bDVpYRpzjNJ3/kO9gMBaHoNWe7Tcd2AYIfP6dtZ9IzxlKwdb1720E1tdP4cQQnfiOTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797919195;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=JorH5YUGJxWm6GQ2c8K8ubDkXn8HJ30sibXuAmXKWZo=;
+	b=k4Y1LE4dZ5K3sI7eQLX1tMQVvCib2kRjfxgf7tYltbDYP3b1+HBEA2vrwL4/JXBR+2ue
+	 J3Tibm1zjIoSobWlcamUp7RZ9M7ylp3KpAmatfOyXexiZRRb1dMB/ZwaVpdaLmitU5Y4K
+	 4JDsSEB0RlKt4rgv9s8RUMD/+VlJ4TacrNHxAkUnjyx4wtkDAYOWvU3joknUoRM2Jf+7G
+	 mnWkE6dlzW/Fvp6+avgdprKTL1s0BuvURXp8kU6T7Rdr/kpfABarIhJ7gmev+OHGn9f4r
+	 Au/9CNpMqKT3XxIzmwxNiiQNhslCUYgqzihx15SxOOYFBquOaylnI98pTxwLzMCncnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UhXSyqNO;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qivnpURf;
+	arc=none smtp.remote-ip=91.218.175.90
+Received: from mta0.migadu.com (out-90.mta0.migadu.com [91.218.175.90])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4EA606A333;
-	Tue, 22 Dec 2026 05:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A4EA606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46114606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:59:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46114606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UhXSyqNO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797919027; x=1829455027;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=4G5ePvb5g5/UMm/8mq445XE6yoidNFLQsXxEtPtkydE=;
-  b=UhXSyqNOQ84Vhal8/YGJUOciZfiLTEGL1gHWjsN5G3AhWpmpSCaDzLTN
-   xI7R+wlooaTjlgKeGlF41HW61d6ylhMMNUytg0smxPApVdxmibM1mEvEz
-   MNeUGmgeKoPj6LNU3HI2n9qPRaaEspvdRy638fvEUtK7E8/RjVwlw+3m0
-   8bQ/chiBDd2uNtXCoc8NBXCZETubTxCJEvb51UKR1KLy9d0xefMXFMs6v
-   bqEFfQc1g0Qcsjg+hBgkctCDXsb1C0p9zeoiJWvpkm1zPVKDUAfIO5nST
-   DGXz408Ft+nPlOBOQnjUNXkdayq2zV29gvR26OleA1YORvkra5eSfd0Ho
-   w==;
-X-CSE-ConnectionGUID: jaHA9DALRsOiH9HDDsBtTw==
-X-CSE-MsgGUID: nlOmecsyQ1+6InTNt73nhg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6918481"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6918481"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:56:57 -0800
-X-CSE-ConnectionGUID: 7sgl7Ye3TkmtDI+jN7yVdg==
-X-CSE-MsgGUID: BbmPSqlfQEKxjxSaphPiDg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="18849461"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:56:53 -0800
-Message-ID: <bd457d58-8d65-4e2d-b6a5-0af5cb03dba7@linux.intel.com>
-Date: Tue, 22 Dec 2026 13:56:50 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qivnpURf
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=3BHdXn9tcPy0ePfB/xtlhQX1mXYskjKWYxJElct7QTc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797919192; v=1; x=1798523992;
+ b=qivnpURfzxGYcnuVqtWNzk7splq3q/E0IGCMD914DoWa7W8UwlEvdBBq2SXjLMFIzWeEiwdo
+ QLj2UDPi0t7B3Zkgcntu3k5FjuL18wPXn+RV1jXUzVhGK1aYdb9mYJXdnDTsqCSFZERYENx3NTi
+ XFSZHUVdefrxaxoDBAdzXkn0=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id adeadb988ba4f998;
+	Tue, 22 Dec 2026 05:59:52 +0000
+X-Mizu-Trace-ID: adeadb988ba4f998
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <1004d2c0-6816-4ca7-8543-e99880988b1d@linux.dev>
+Date: Tue, 22 Dec 2026 13:59:48 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,122 +59,60 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
- Kiryl Shutsemau <kas@kernel.org>,
- "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>,
- "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao" <chao.gao@intel.com>,
- Binbin Wu <binbin.wu@linux.intel.com>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
-Subject: Re: [PATCH v4 0/6] coco/tdx-host: Introduce trusted DMA
- initialization support
-To: "Tian, Kevin" <kevin.tian@intel.com>,
- "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
- "x86@kernel.org" <x86@kernel.org>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <CO1PR11MB4835F27145693782DA1458638C58A@CO1PR11MB4835.namprd11.prod.outlook.com>
+Subject: Re: [PATCH v3 2/2] hung_task: honor the default kernel_sys_info mask
+To: Jia Zhu <zhujia.zj@bytedance.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Lance Yang <lance.yang@linux.dev>
+Cc: Feng Tang <feng.tang@linux.alibaba.com>, Petr Mladek <pmladek@suse.com>,
+ Masami Hiramatsu <mhiramat@kernel.org>,
+ "Paul E . McKenney" <paulmck@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org
+References: <20261221113624.55893-1-zhujia.zj@bytedance.com>
+ <20261221113624.55893-3-zhujia.zj@bytedance.com>
 Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <CO1PR11MB4835F27145693782DA1458638C58A@CO1PR11MB4835.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Leon Hwang <leon.hwang@linux.dev>
+In-Reply-To: <20261221113624.55893-3-zhujia.zj@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/22/2026 10:49 AM, Tian, Kevin wrote:
->> From: Lu Baolu <baolu.lu@linux.intel.com>
->> Sent: Saturday, December 12, 2026 12:00 PM
->>
-> [...]
->> TDX mode also prepares the IOMMU for trusted DMA. As described in the
->> TDX Connect architecture specification [2], VT-d provides:
->>
->>    1) A trusted DMA translation root table
->>       - A second root-table address register restricted to SEAM SAI.
->>       - The TDX module programs it with the root of the trusted DMA
->>         translation tables.
->>
->>    2) A trusted invalidation queue
->>       - A second invalidation-queue address register and dedicated
->>         head/tail registers, restricted to SEAM SAI.
->>
->>    3) IOTLB / DID isolation
->>       - The TDX module owns the half of the domain ID space with the
->>         MSB set. The host is confined to the lower half.
+On 21/12/26 19:36, Jia Zhu wrote:
+> When hung_task_sys_info is unset, check_hung_uninterruptible_tasks()
+> adds SYS_INFO_LOCKS before calling sys_info(). The nonzero mask bypasses
+> the sys_info(0) fallback, so kernel_sys_info is ignored on hung task
+> reports and before panic().
 > 
-> No need to talk about 1) and 2) as they are not touched by any code
-> in this series. and nobody knows what SEAM SAI is.
+> Add sys_info_adjust() to keep the default fallback inside sys_info while
+> allowing callers to append extra bits or exclude already-handled bits,
+> and use it in hung_task.
 > 
-> let's just focus on the content necessary to help explain this series.
+> Fixes: 03ef32d665e8 ("sys_info: add a default kernel sys_info mask")
+> Suggested-by: Lance Yang <lance.yang@linux.dev>
+> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
+> ---
+>  include/linux/sys_info.h |  2 ++
+>  kernel/hung_task.c       |  7 +++----
+>  lib/sys_info.c           | 20 +++++++++++++++++++-
+>  3 files changed, 24 insertions(+), 5 deletions(-)
+> 
+> diff --git a/include/linux/sys_info.h b/include/linux/sys_info.h
+> index a5bc3ea3d44b3..8428b59ceecea 100644
+> --- a/include/linux/sys_info.h
+> +++ b/include/linux/sys_info.h
+> @@ -17,6 +17,8 @@
+>  #define SYS_INFO_ALL_BT			0x00000040
+>  #define SYS_INFO_BLOCKED_TASKS		0x00000080
+>  
+> +void sys_info_adjust(unsigned long user_si_mask, unsigned long extra,
+> +		     unsigned long exclude);
 
-Sure. Done.
 
-> 
->>
->> The intended TSM connect path initializes the I/O stack on the first
->> device connect behind an IOMMU. It then stays in TDX mode until TSM
->> teardown, avoiding repeated setup and clear operations on reconnect.
->>
->> While an IOMMU is acquired for TDX, the VT-d driver confines host domain
->> IDs to the lower half and blocks writes to its global command (GCMD)
->> and enhanced command (ECMD) interfaces. TDX guest and device flows will
->> be addressed in later series.
-> 
-> details like this can be left to the individual patches. otherwise there are
-> too many knowledge points to be digested in the cover letter. this can
-> just stay as a high level description about restricting the host accessing
-> to certain registers when the IOMMU is put in the TDX mode.
+Looks good to me to add the '_adjust' helper, though I don't see much
+difference between it and the '_with' helpers.
 
-Sure. Will do.
+For the current callers, at least one of 'extra' and 'exclude' is always
+zero.
 
-> 
->>
->> Known limitations
->> =================
-> 
-> it'd be good to split below into real limitations (due to architecture)
-> and TODO items. Now they are mixed together.
-
-Fair point. Will do.
-
-> 
->>
->> - TDISP connect operations are not fully implemented yet. TSM registration
->> is
->>    currently disabled.
->>
->> - TDX TDISP is not supported when Dynamic PAMT is enabled.
->>
->> - DMAR hotplug of TDXCS-capable IOMMUs is not supported.
->>
->> - tdx-host now depends on CONFIG_PCI and CONFIG_INTEL_IOMMU.
->> Disabling either
->>    also disables its existing version reporting and runtime update services.
->>
->> - The VT-d syscore suspend guard does not cover hibernation-only
->>    configurations (e.g., CONFIG_SUSPEND=n, CONFIG_HIBERNATION=y).
->> Addressing
->>    this in a separate thread is planned.
->>
->> - A failed TDH.SYS.DISABLE may leave an IOMMU in TDX mode, causing a
->> kernel
->>    panic during shutdown. Refining the IOMMU shutdown path in a separate
->>    thread is planned.
->>
->> - Dropping VT-d PMU counters with inconsistent capabilities leaks their
->>    capability arrays. A separate fix patch is planned.
->>
->> - VT-d PMU overflow status may remain pending after unregistration. A
->>    separate patch clears this before the PMU is re-registered.
->>
->> - According to section 2.5 of the Intel TDX Connect Architecture Specification,
->>    certain PCIe Root Port and Root Complex registers are also locked by
->>    TDH.IOMMU.SETUP. Addressing this in a separate thread is planned.
->>
+Acked-by: Leon Hwang <leon.hwang@linux.dev>
 
 Thanks,
-baolu
+Leon
+
