@@ -1,64 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797942813;
-	b=uPcEIYS4sbVgCg2SFSb4mydqu0HFGT6ezzfz7ekHCb3vWdseLIJ5lCEGivMmN8f4ZwNv
-	 NQFqxT1p02V1rjFjTkezC9hvtlVReWa3j88A69/9gAeNfsf+S06xxnmlcXkjL9/Zb+h1l
-	 LsY1yvHbWcmc77K+IE6s0tJkfFbwsTP+8XeovXF+OKwJZXpkpxEQb0FlrS0aa4+ev50sF
-	 FJ/BYOr7OpC+rckM9/G/1xZ/ppIMYIvxHAj5CJ94JiF3902bfJ32/zjMPAtqoK/rNqSWU
-	 JmgLOCCIOQ76sycb6xAKboo8ieOP++csWewT/4pix9EsCS0FhUacvEnIrcWXRjrX6Qg==
+	t=1797942825;
+	b=x0aV3+vBCrpPDgjyKBNH49DjG0T3kRwPZhoKi5JzBEBPiaIRNqOxBcW7sODDm7SIsZNN
+	 BnbG1cOClfNU1g0rgZT+LXScQmstdcPRJwsweGrFDBFlKI3TUyVEtlc9d6h3LYcNZxBOm
+	 e9xXxE3Yq6m3pwhgm9BarUyeEqvnA8uDpfOfbXB/ZarlJn+zI9y/+z5LeB3+AUvqLO9QO
+	 tmSgy6Y0ZCnllSzoD/v6bbhEcz+nZZxiwmOQaRuRb5FjmuTtLJtZEhmpUu2VgC1xCKK8A
+	 xnFH6sZypxk5mN2xWTBgu7lzi1Q9mf/w8yKBYAP+KsAY/o9qY8u6ubbTi68uz15C4uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797942813;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=eWPdxFJtG63f0UbvkJDYqU6CCCTmbWmdAjppqrEDsss=;
-	b=MIiLlRpMGThI6nfJRNBD0B5Zyr/ZU3a2813LObeuigOMivhZz3C7bF6wtFs135AwSwgX
-	 zX9FcQctS7Y+YsObDpxrBmqJ6JPt3yvgEG5Yu9hJseh4trdVIyd6ZJckU4IXdLdZippyD
-	 bu/Lm88f9nFyxrl/CD4nTyk9xLV4aDbMVeaAoLTUhMHNE5+mN4Ol/05nd4K1E4duNLcHw
-	 BWSNaVqA8QOXxSa6u3KXfBVO5mgrq30QGjHgH+wdgIuE3cELbKRecNPbTU0bp9ZQVyaBD
-	 pt/UskmOGQToxDk6jlz1NM7t9h3MJ4ABZMdDxWaWOmbgChC9eJraKumXS9xO6lI/h0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797942825;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=EOe8gu7iOcwsuCmRbrUSuCTA0sIrkva34b1ZvqeEEVM=;
+	b=C4AU0SrZNw9+7wQI+Ouk8Oq8p7Fp4/vcOqLUOM2Xd5fKIe4L9u/OCuLto5Zb792hs0aX
+	 /IRzX8VXSq8hGGTAoqtnonF4x0qErkZHxj8mJk0MQQ9Lp7F/gVI8tBC/MLUlJESxJVqQr
+	 kQaeuWCID2F3qkwpw6V695eOHgIxFNMRXAbpjutIXlBYix3Wz++gvrF6/sNQiRWqMqXgC
+	 Yin2XG3OocLOv4YLMCKumGqxifj59DLAwyI3no4ZAR8rAmm01HezX4y/Tjstmlib0PtKK
+	 /8X98vW38JTGwzo/0H9uw/jwARJn7pXnN/YUlls5LQ/AqnhtD+KrMtISujhnK1EZy2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="TFn7aMz/";
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 07F26606A333;
-	Tue, 22 Dec 2026 12:33:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07F26606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RFxz+EIX;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE92606A33D
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:33:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BE92606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=TFn7aMz/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RFxz+EIX
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so6002795e9.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:33:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=eWPdxFJtG63f0UbvkJDYqU6CCCTmbWmdAj
-	ppqrEDsss=; b=TFn7aMz/V4AjwHicKRubJycK2DaUQY+cyLm0hCnT0g7pYWYNQe
-	bNeJp3QZSAib1b6F3oGY7CkpiRP/KctGOUvDst3z+Vpkqif/RmCaEc5KIWhhQanT
-	JBPV5XtYT9u/7fpbvfMwMlBjhKAl4ZSYooImfnnxYCc5l9rYcEcWoVsU0=
-Received: from xuqianhui.ustc.edu.cn (unknown [114.214.182.109])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgA3w0fNbSprd9GLAQ--.65S8;
-	Tue, 22 Dec 2026 20:32:18 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: broonie@kernel.org
-Cc: marco_giunta@outlook.it,
-	lgirdwood@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 06/11] ASoC: codecs: aw88461: give the volume control a TLV and the usual name
-Date: Tue, 22 Dec 2026 20:32:08 +0800
-Message-ID: <20261222123213.1311302-7-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222123213.1311302-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261222123213.1311302-1-xiaqinghuan@mail.ustc.edu.cn>
+        d=gmail.com; s=20260707; t=1797942824; x=1798547624; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EOe8gu7iOcwsuCmRbrUSuCTA0sIrkva34b1ZvqeEEVM=;
+        b=RFxz+EIXKlSf0oICYpBOamzyvLhL3cH1I9XOb5IHqxvowhmIkzv+2SMpycKVn7JLjR
+         yUjzGUsjaqebbuPBCTO2l9kekX7X+/0ARKFgYe23y0MMUsCmxd4x9KflnTdLFdEYu2v8
+         ZbQMEFJmKjy+0up3OZJl7j1lo0+vGJYJzrgPRS/7fX3J8OiGPARZJX3194CG0w5zhdZs
+         GqEN6Yz9pU5bEoSKIEa5CWreU8r75LWbZmtDqVGQrYLfv6yX4Op1nDyc0V5EWsFNUx7m
+         NiUvSMZhUzH7nbRXEGxWEcC/opA8BhLLgaaDtGFSW4Oz+wMMlIfawlLNpLjw1VFp6IgL
+         4FVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797942824; x=1798547624;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EOe8gu7iOcwsuCmRbrUSuCTA0sIrkva34b1ZvqeEEVM=;
+        b=Lhoyx/yZQE09chr61jojdedVF2VPV5ktJ4U5CCoNS5qyTYMYrhHcISHzbY4bT1rGfZ
+         8v3HqeCmJzhRieLpJCxAf+fDBpDHq/F2IUdE7V1+vEShYZPvdJsPf+p89MUOeWApyUoh
+         I6n+dZTCA32UhsjVCWwGUQJ9ah6fHk1RzNVgHa7ulXi6hxmg1yCYrqQ8f7RmlqeSTT65
+         2TpWAjiqTlWAlHWzYOUWRSsJtL1qvHv6ZPOz8uM4y+JugzITzBfNFmE15eg2Vh3rATUH
+         PeBPW+Ez7RkoNpgUFiudkc8mNUbs0ifq+VTKi5qJR5cil7y95W6FE0pefV4zwCRe7YSj
+         Ay/w==
+X-Gm-Message-State: AB4q+uEMAc7iMBsyJx75NBiIaIOEj7eJRHxN/pWRNZZYbiHoLRXARusi
+	00sh9RxBm2f25SVXbM6DrtZEYjlG0MBAQL6GUowoDEfQ1nwDX7n2x/RxfLOUcQR3
+X-Gm-Gg: AZFdTZf/Pa2BZXeLR0s/zgltxEF5lPub/l9lawFMTwj9U8kF7W9T8ZQaF0B/C8WSixB
+	CrK00G2dv9gb6qeGm/0BYaUfiMsc5gB+0cykolH6DZPVKKkk5GTkWzw4JhZtzkYalAESMhExaKy
+	FffehGPSp7zF8h818wnBPEDiSQ8ggVB2AeAIXp5Bhg95ioXZey0xdaCAlmR3f1GlIeIvSsEj+EC
+	BV5fIk+s+3cReygxNFsEQ1u8wBI//JVjFTvIn8VEcHvJkK56cpTolByP2YO6jmSGxl5mr/2/Ow/
+	y5MhP2pDlZx1zbG8daxk+UY6cARSRdyayYQAKMGYL7NgcUFjfO3vxZapnJWrgWfhQtmqW27B/Cq
+	k2PgZbeEvt7y3hSxlIPRx1vrwWd1gmJFz2larytif64YOe0vsz2iV9iI6rDaBpBimouzU7hnB9b
+	kS7ibFVnq7vTYlWgp3rkFWvgwZmljqEug57WJxH94ix5TbcbwZvGe5In/OUP88sNFEFJpuRyAdv
+	KZEZ3/16f0TR1pZ0/VpwJ86IxMvyMtdbrP9O1AsExcxIYwNx7pU0JtYkJ7b2ZiPhua8Xstb72ee
+	6xvr55ZPDcl7oFt8kNcT5iosYdDgVbDlKgMKiaJn8/V05QUc+50vPcbunVZ7LzrEPOXFhz+Pe7a
+	8GViKQuRqQvNfm9akxREL
+X-Received: by 2002:a05:600c:37cd:b0:4bd:d20f:7996 with SMTP id 5b1f17b1804b1-4bdd20f7c6cmr28749945e9.7.1797942823690;
+        Tue, 22 Dec 2026 04:33:43 -0800 (PST)
+Received: from debian.tailb81abf.ts.net ([213.152.28.84])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm18859168f8f.12.2026.12.22.04.33.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 04:33:43 -0800 (PST)
+From: Midgy BALON <midgy971@gmail.com>
+To: linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Oded Gabbay <ogabbay@kernel.org>,
+	Joerg Roedel <joro@8bytes.org>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Simon Xue <xxm@rock-chips.com>,
+	Jiaxing Hu <gahing@gahingwoo.com>,
+	Sidong Yang <sidong.yang@furiosa.ai>,
+	Midgy BALON <midgy971@gmail.com>
+Subject: [PATCH v12 01/09] accel: rocket: Introduce per-SoC rocket_soc_data
+Date: Tue, 22 Dec 2026 13:33:33 +0100
+Message-Id: <20261222123341.89205-2-midgy971@gmail.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261222123341.89205-1-midgy971@gmail.com>
+References: <20261222123341.89205-1-midgy971@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,162 +108,97 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgA3w0fNbSprd9GLAQ--.65S8
-X-Coremail-Antispam: 1UD129KBjvJXoW3Xw1DCFW8XF1Dur1rJw1DZFb_yoW7Kr1rpF
-	sxJFZrtFs0gw43Gw1jqF17X3ZayryxtanruwnFq3W2yw1vyrW09FW7Jw45JFnxCFyDKr1U
-	Ja15GrWrX3y3ZFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmjb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI
-	8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E
-	87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
-	kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
-	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI
-	1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_
-	Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17
-	CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0
-	I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcV
-	C2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kfnx
-	nUUI43ZEXa7IU83UUUUUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sptqZQbQArsa
 
-The control was an untyped 0-1023 range named "Playback Volume", and the
-written attenuation was the profile level plus the inverse of the control
-value, so every value below the profile level mapped to mute and the dB
-mapping was shifted by that level.  Once the driver is in a release that
-range and name are userspace ABI.
+Add a per-SoC data structure carried in the OF match table, currently
+holding only the NPU AXI address width, and use it for the per-core DMA
+mask instead of a hardcoded 40-bit value.  No functional change: the
+RK3588 AXI master is 40-bit.  This prepares for SoCs with a narrower
+address width.
 
-Follow the AW88261: name it "PCM Playback Volume", describe the linear
-1023-step attenuation of SYSCTRL2.VOL with DECLARE_TLV_DB_MINMAX(-9623, 0)
-and drop the profile offset from the written value.  The control starts at
-the profile level so that the initial level does not change.
-
-Fixes: e316e097ee60 ("ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver")
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Signed-off-by: Midgy BALON <midgy971@gmail.com>
 ---
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  The
-author reviewed every line, checked every quoted claim against the tree,
-and ran the gates quoted in the cover letter; the design decisions and
-any errors are the author's.
----
- sound/soc/codecs/aw88461.c | 33 ++++++++++++++++++++++-----------
- 1 file changed, 22 insertions(+), 11 deletions(-)
+ drivers/accel/rocket/rocket_core.c | 7 ++++++-
+ drivers/accel/rocket/rocket_core.h | 9 +++++++++
+ drivers/accel/rocket/rocket_drv.c  | 6 +++++-
+ 3 files changed, 20 insertions(+), 2 deletions(-)
 
-diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 82d1cedd2bb9..f993e557b310 100644
---- a/sound/soc/codecs/aw88461.c
-+++ b/sound/soc/codecs/aw88461.c
-@@ -17,6 +17,7 @@
- #include <linux/unaligned.h>
- #include <linux/workqueue.h>
- #include <sound/pcm_params.h>
-+#include <sound/tlv.h>
- #include <sound/soc.h>
+diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/rocket_core.c
+index d4c06ad4b..bacd4456d 100644
+--- a/drivers/accel/rocket/rocket_core.c
++++ b/drivers/accel/rocket/rocket_core.c
+@@ -7,6 +7,7 @@
+ #include <linux/dma-mapping.h>
+ #include <linux/err.h>
+ #include <linux/iommu.h>
++#include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/reset.h>
+@@ -21,6 +22,10 @@ int rocket_core_init(struct rocket_core *core)
+ 	u32 version;
+ 	int err = 0;
  
- #include "aw88395/aw88395_device.h"
-@@ -42,6 +43,8 @@
- #define AW88461_I2SFS		GENMASK(7, 6)
- #define AW88461_I2SCTRL1_MASK	(AW88461_I2SSR | AW88461_I2SBCK | AW88461_I2SFS)
- #define AW88461_I2SSR_48KHZ	8
-+#define AW88461_MUTE_VOL	1023
-+#define AW88461_VOL_MIN_DB	(-9623)	/* 0.01 dB units */
- #define AW88461_NOISE_GATE	BIT(0)
- #define AW88461_PLL_LOCK		(BIT(4) | BIT(0))
- #define AW88461_BOOST_READY	BIT(9)
-@@ -153,7 +156,8 @@ static int aw88461_down(struct aw88461 *amp, int error)
- 	if (regmap_update_bits(map, AW88461_SYSCTRL, AW88461_TXEN, 0))
- 		dev_err(amp->aw_dev.dev, "failed to disable the transmitter\n");
- 	/* Write the register directly: aw88461_set_volume() is defined below. */
--	if (regmap_update_bits(map, AW88461_SYSCTRL2, AW88461_VOLUME, 1023))
-+	if (regmap_update_bits(map, AW88461_SYSCTRL2, AW88461_VOLUME,
-+			       AW88461_MUTE_VOL))
- 		dev_err(amp->aw_dev.dev, "failed to reset the volume\n");
- 	if (regmap_update_bits(map, AW88461_SYSCTRL,
- 			       AW88461_AMPPD | AW88461_PWDN,
-@@ -185,7 +189,8 @@ static int aw88461_recover(struct aw88461 *amp, unsigned int status)
- static int aw88461_set_volume(struct aw88461 *amp, unsigned int attenuation)
- {
- 	return regmap_update_bits(amp->aw_dev.regmap, AW88461_SYSCTRL2,
--				  AW88461_VOLUME, min(attenuation, 1023U));
-+				  AW88461_VOLUME,
-+				  min(attenuation, (unsigned int)AW88461_MUTE_VOL));
- }
- 
- static int aw88461_fade(struct aw88461 *amp, int from, int to,
-@@ -216,8 +221,8 @@ static int aw88461_stop(struct aw88461 *amp)
- 				 AW88461_ULS_HMUTE, AW88461_ULS_HMUTE);
- 	if (ret)
- 		return aw88461_down(amp, ret);
--	ret = aw88461_fade(amp, min(amp->profile_volume + 1023 - amp->volume, 1023U),
--			   1023, 500);
-+	ret = aw88461_fade(amp, AW88461_MUTE_VOL - amp->volume,
-+			   AW88461_MUTE_VOL, 500);
- 	if (ret)
- 		return aw88461_down(amp, ret);
- 	ret = regmap_update_bits(map, AW88461_SYSCTRL, AW88461_HMUTE, AW88461_HMUTE);
-@@ -304,8 +309,8 @@ static int aw88461_start(struct aw88461 *amp)
- 				 AW88461_HMUTE | AW88461_ULS_HMUTE, 0);
- 	if (ret)
- 		goto down;
--	ret = aw88461_fade(amp, 1023,
--			   min(amp->profile_volume + 1023 - amp->volume, 1023U), 100);
-+	ret = aw88461_fade(amp, AW88461_MUTE_VOL,
-+			   AW88461_MUTE_VOL - amp->volume, 100);
- 	if (ret)
- 		goto down;
- 	return 0;
-@@ -523,13 +528,13 @@ static int aw88461_volume_put(struct snd_kcontrol *kcontrol,
- 	long volume = value->value.integer.value[0];
- 	int ret;
- 
--	if (volume < 0 || volume > 1023)
-+	if (volume < 0 || volume > AW88461_MUTE_VOL)
- 		return -EINVAL;
- 	guard(mutex)(&amp->lock);
- 	if (amp->volume == volume)
- 		return 0;
- 	if (amp->powered) {
--		ret = aw88461_set_volume(amp, amp->profile_volume + 1023 - volume);
-+		ret = aw88461_set_volume(amp, AW88461_MUTE_VOL - volume);
- 		if (ret)
- 			return aw88461_down(amp, ret);
- 	}
-@@ -537,9 +542,13 @@ static int aw88461_volume_put(struct snd_kcontrol *kcontrol,
- 	return 1;
- }
- 
-+static const DECLARE_TLV_DB_MINMAX(aw88461_volume_tlv,
-+				   AW88461_VOL_MIN_DB, 0);
++	core->soc_data = of_device_get_match_data(dev);
++	if (!core->soc_data)
++		return dev_err_probe(dev, -EINVAL, "missing SoC match data\n");
 +
- static const struct snd_kcontrol_new aw88461_controls[] = {
--	SOC_SINGLE_EXT("Playback Volume", SND_SOC_NOPM, 0, 1023, 0,
--		       aw88461_volume_get, aw88461_volume_put),
-+	SOC_SINGLE_EXT_TLV("PCM Playback Volume", SND_SOC_NOPM, 0,
-+			   AW88461_MUTE_VOL, 0, aw88461_volume_get,
-+			   aw88461_volume_put, aw88461_volume_tlv),
- };
+ 	core->resets[0].id = "srst_a";
+ 	core->resets[1].id = "srst_h";
+ 	err = devm_reset_control_bulk_get_exclusive(&pdev->dev, ARRAY_SIZE(core->resets),
+@@ -56,7 +61,7 @@ int rocket_core_init(struct rocket_core *core)
  
- static int aw88461_event(struct snd_soc_dapm_widget *w,
-@@ -614,7 +623,7 @@ static int aw88461_probe(struct i2c_client *client)
- 	amp->aw_dev.chip_id = AW88461_CHIP_ID;
- 	amp->aw_dev.prof_info.prof_type = AW88395_DEV_NONE_TYPE_ID;
- 	/* Play at the profile level until userspace sets a volume. */
--	amp->volume = 1023;
-+	amp->volume = AW88461_MUTE_VOL;
- 	ret = device_property_read_u32(&client->dev, "awinic,audio-channel", &amp->aw_dev.channel);
- 	if (ret && device_property_present(&client->dev, "awinic,audio-channel"))
- 		return ret;
-@@ -645,6 +654,8 @@ static int aw88461_probe(struct i2c_client *client)
- 	ret = aw88461_load_profile(amp);
- 	if (ret)
- 		return dev_err_probe(&client->dev, ret, "amplifier profile load failed\n");
-+	/* Start at the level the ACF profile asks for (it is in raw steps). */
-+	amp->volume = AW88461_MUTE_VOL - amp->profile_volume;
- 	ret = devm_add_action_or_reset(&client->dev, aw88461_cancel_work, amp);
- 	if (ret)
- 		return ret;
+ 	dma_set_max_seg_size(dev, UINT_MAX);
+ 
+-	err = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(40));
++	err = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(core->soc_data->dma_bits));
+ 	if (err)
+ 		return err;
+ 
+diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
+index 0b7e82ae7..97c028879 100644
+--- a/drivers/accel/rocket/rocket_core.h
++++ b/drivers/accel/rocket/rocket_core.h
+@@ -12,6 +12,14 @@
+ 
+ #include "rocket_registers.h"
+ 
++/**
++ * struct rocket_soc_data - per-SoC configuration data
++ * @dma_bits: Physical address width reachable by the NPU's AXI master.
++ */
++struct rocket_soc_data {
++	unsigned int dma_bits;
++};
++
+ #define rocket_pc_readl(core, reg) \
+ 	readl((core)->pc_iomem + (REG_PC_##reg))
+ #define rocket_pc_writel(core, reg, value) \
+@@ -43,6 +51,7 @@ struct rocket_core {
+ 	 * the devicetree.
+ 	 */
+ 	unsigned int index;
++	const struct rocket_soc_data *soc_data;
+ 
+ 	int irq;
+ 	void __iomem *pc_iomem;
+diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
+index e62a20ede..306962f0c 100644
+--- a/drivers/accel/rocket/rocket_drv.c
++++ b/drivers/accel/rocket/rocket_drv.c
+@@ -242,8 +242,12 @@ static void rocket_remove(struct platform_device *pdev)
+ 	}
+ }
+ 
++static const struct rocket_soc_data rk3588_soc_data = {
++	.dma_bits = 40,
++};
++
+ static const struct of_device_id dt_match[] = {
+-	{ .compatible = "rockchip,rk3588-rknn-core" },
++	{ .compatible = "rockchip,rk3588-rknn-core", .data = &rk3588_soc_data },
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(of, dt_match);
 -- 
-2.53.0
+2.39.5
 
