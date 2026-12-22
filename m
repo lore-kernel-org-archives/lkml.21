@@ -1,67 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797944718;
-	b=MoDZwF640BK4gfldTloWbCnLSrb+TW0F822aR8FGybbEzarjTEExMBHNpnKac4l/Mo1A
-	 KFvtQ1dJ0WtIz3PgWyRJfUGk/0UnCqPy02Gp4MIwpfE4VpbulIzoCCy0oHvbQFdDdQVHE
-	 hffT3LRicxROJcouy9VbGU78GBp1nCP+TBlgH/gVgZEzl+2qfxEPIzfTJMB+rsTxl3u6f
-	 pnjkoQb10A4WfbO88StS5eBNVPBotjOTfAO6Tfk4XS+cdLg1Vcmu8lpd6HxMiBlm08gnZ
-	 ns7+WbOzV9sIIWzkZ1LBZmpmY0xB6acOKQTqebTIqZ4eukZyh/siwF+3Yw1+9fLdPQA==
+	t=1797944923;
+	b=k1KYFfycDxtuptlCb+gjtrtxXm+MOrxQnUwMmuLgm8fhaMSgiDdDq9GJN/tjQJeZB8pI
+	 pm3NAaHjXtNxBm3TkhZKBe8bdR/KpROd0BvJbHNHTOqQBbIT8gYsSADfT1N0fPHXrKhyl
+	 pWZ1KQMs0FYmGtcTBnnjCZPM2HmoxvyM34Tvn/aefKldksfsYM2iAbnfOK9/eZOGFPLJe
+	 nLfyS7gLAkbVSszmTZ+fLD6ctaZ8n6PwI3WBA7J4LRoI2Jgd0W2/tn7NIof4L+vtn8s/c
+	 jicQd2RMcXm6/9+FiUTrz//bUwufHhshhzLdKOUrKJhxSUm8zQq/9iohoIE+Q5+smAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797944718;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info;
-	bh=BI5pPf2f61y0Pe258LwlWJi2spdekdh1mEx38DSRR7o=;
-	b=EKBo2bmej9+R2alWQF9MEUNWeeXWk20emKI6XenlgFV4dDwO7j9Sf+taq5ET8xn3gCMZ
-	 WwQ05m/h9hkh7cbd42l/8NNmRIA0hvnJ8IRAN98t6+3X9wiqcElw7h97e5oMcBaoGWavz
-	 ZdAf1g0kw2EV2qKqosPAvYeWaNy01kk1EFWI1TiRS8i+htZ9I/4t0rC9FQCHiplW2kynW
-	 ++mG6Hj3Mu2JpRdNmM0mcMCOcDuy6qXIylBvXaEQt73zvWx30aLd9suwgu6iDhNwWYNoJ
-	 c+bAZbzJZ4qfCN8jPHAKHR668vFKoChBg6ULW0axxaQgfXuRvgbXFRjLv8aLCIRKxLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797944923;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=3kRROiWjQYdSlI/egzWqBks6eLkM2IypRJk6m1CS7jk=;
+	b=rt33xSjhak3b7t/lms5YCsiMZmnQHNVE+jfsz1MjhKwlgf1SfHo0bJzOb8WeGhPDN7lJ
+	 /iVqsRrED9YvESsPzoZKrn+U6A7k0xtV/KMSlVzQCkse4lylJ8yepDIwadNTCCNzASvys
+	 Ne1bCAgpkRBtx+h5VEL322YwudjjX2UVavI6OC4eLmKk189PobY/R57x2iW7j51DLsZ+k
+	 NDMdAr8yewMBq/tJATpFyGLYHoibV98PFLt1a0wBiaKlefIkZSvpilV8p21dFOZFAD9XF
+	 gRJblglTxsuXyQTHh/m7f6/iEGPDjzvicZJXgS4/K60JxQ0+WNEuUDmPkthlSGIvYxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=imgtec.com;
-	spf=pass smtp.mailfrom=imgtec.com;
-	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=UZABgthI;
-	arc=none smtp.remote-ip=91.207.212.86
-Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0CWTKaY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 760F4606A33E
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:05:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 760F4606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27473606A31A;
+	Tue, 22 Dec 2026 13:08:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=UZABgthI
-Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
-	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BMCne0Z2400214;
-	Tue, 22 Dec 2026 13:05:01 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=dk201812; bh=B
-	I5pPf2f61y0Pe258LwlWJi2spdekdh1mEx38DSRR7o=; b=UZABgthI1VwLNPjGD
-	znPaVwiLP0BcAMO2UmKpc5CYpCexRCNLaVu0+f+MpQZx26Jxd3zqGpWes2hCv48T
-	2vUVrXRfG/qTCiGsM8FiAA8FliW3WhxVjOdvjGTfjXZwLUuq5BJsnpM7KTXhWDbq
-	k+nGokLHTgDsvRakC4B0THhM3CEP5I6ENT3ocpEQPFyethLrNDQ28ST6lG92Imh0
-	cYZfforTBDNtq9IpkW+qB5JZQpzZ64CKIsm9wGmY1EZNEll+qecJKQ7ExgpSigAX
-	Kmt6FE0CHKjHaY2ZzLa/sQoNGeFpb44W24y94yxhkpY4VayZcq6pWOkO7Gr56FrL
-	V3nFA==
-Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jnh2wj1qc-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Tue, 22 Dec 2026 13:05:01 +0000 (GMT)
-Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
- (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 22 Dec
- 2026 13:04:59 +0000
-From: Alexandru Dadu <alexandru.dadu@imgtec.com>
-Date: Tue, 22 Dec 2026 15:04:42 +0200
-Subject: [PATCH v4 7/7] drm/imagination: Rename FW processor heap size
- defines
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0CWTKaY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4379B1F000D9;
+	Tue, 22 Dec 2026 13:08:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797944922;
+	bh=3kRROiWjQYdSlI/egzWqBks6eLkM2IypRJk6m1CS7jk=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Z0CWTKaYCYjE1VrI29gld83/TtqKFG4SQUZ16AyPzzCTAvZsizWEaim/eroUl9l4l
+	 u1mK4ciK1iME75Q5EEkHNlKb21XK6NkRCfFWYGHki52oKHzWicjaRWU4Jl+esBdiEx
+	 HvWkZNZvGZTn5EnxZ0h31K2ye8qWAij/d0B6XgDO3/Rs/d1sSqeELQ38Hk2pV6tjUQ
+	 npjKaITw4EhXOo+zKFA0z1zKHQyCaJTassCe7hpXHEWiC7v3j8GkPE7pAoAOMlo9iz
+	 wZ5YQWBkzsiERk/PKgUJ2Yh8bUTrAy7Ba64B1hyu5YLrUvS9arINbyBaOwRUlbI0UV
+	 JeCtLC9HRSQNA==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, donald.hunter@gmail.com,
+ magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, corbet@lwn.net,
+ saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, alexanderduyck@fb.com, daniel@iogearbox.net,
+ razor@blackwall.org, hawk@kernel.org, ilias.apalodimas@linaro.org,
+ ast@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, stuclar@meta.com, ripatel@wii.dev, horms@kernel.org,
+ sdf@fomichev.me, almasrymina@google.com, dtatulea@nvidia.com,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, kernel-team@meta.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v3 05/15] xsk: Back a queue's page pools with
+ UMEM chunks
+In-Reply-To: <179788554348.3133.15115888943748036040@kernel.org>
+References: <20261218133846.1145413-6-bjorn@kernel.org>
+ <179788554348.3133.15115888943748036040@kernel.org>
+Date: Tue, 22 Dec 2026 14:08:40 +0100
+Message-ID: <87tsk5laxz.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,156 +73,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261222-prep-ddkopsrc-2574-drop-remaining-rogue-prefixes-v4-7-cc32bb84806d@imgtec.com>
-References: <20261222-prep-ddkopsrc-2574-drop-remaining-rogue-prefixes-v4-0-cc32bb84806d@imgtec.com>
-In-Reply-To: <20261222-prep-ddkopsrc-2574-drop-remaining-rogue-prefixes-v4-0-cc32bb84806d@imgtec.com>
-To: Alessio Belle <alessio.belle@imgtec.com>,
-        Luigi Santivetti
-	<luigi.santivetti@imgtec.com>,
-        Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
-        <linux-kernel@vger.kernel.org>,
-        Alexandru Dadu <alexandru.dadu@imgtec.com>,
-        Matt Coster <opensource@mtcoster.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797944687; l=4014;
- i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
- bh=hZVm/MOXvKXVkaGKXDOaFbfmLxM92nh8QY5TP3PajEA=;
- b=79ByIcXHGrjmFaBxVehS9ffUk+4Vo9UDjZfkBsgE7IZ5ZdJVIZZaDm1Jj1jHLGd2C2hlXzNLD
- 78zPrQfDDdDA/SYoccbm1r/MOaH1M2a/Tya/wLu9O6KImEGQP87KD59
-X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
- pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
-X-Proofpoint-ORIG-GUID: j_M4P4I20Wa7obOlOzEQ7Zojw-XmbUse
-X-Authority-Analysis: v=2.4 cv=KdNHIgYD c=1 sm=1 tr=0 ts=6b2a757d cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
- a=r_1tXGB3AAAA:8 a=k72maQoMBWBFsxFvAHcA:9 a=QEXdDO2ut3YA:10
- a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzNSBTYWx0ZWRfX2NNtOadzIb/X
- THaJuFjkGKf+gAA6VcVxGsS6Moea/WJVHwO+n3T7BjQtQCIPKAKvrzQlCWHlwjVlrKhaMZXOX2P
- 24sABgc7j0Eb5SVkrGO8RUtYlZcwpMW2UKuaK7mn0Dz9SleNXH52chLHYykYAQjrTNPBvdffHIL
- OpNAd/dRWeZk0XuQQuSq2GwQl0lwbZcFwkmVtnj2bWGeuDcS8sCK8eJkWuayL5JHzL+yAWpc2+m
- aioVITe8HJxg5VKF19qHdRr5Ts/Be/I8wo9ib7Y/ZLySp2ARnAUiNrYFaCP+tg+8LUZEo5mTOOD
- LgJTTcQ2Jq4jUWbP8sBM69SfD3ufJi0a4xlIzT95KPc/SNa44QglQo5S7cGGhFmuRreM/7egSOe
- 4R1CjuMIX7NnGndKMPI6UVdb6I03AH3mKds0VJLgJ7ijFWDZo0vF1e13SzERtAe4+Zk2K3PIWpS
- wXxjmGTMk5IEQR8R9wg==
-X-Proofpoint-GUID: j_M4P4I20Wa7obOlOzEQ7Zojw-XmbUse
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzNSBTYWx0ZWRfXwCizkw9byLNb
- 5P0lu3ZYNs3RoNDe/taAwMJdQ7VVB1tMF90/KflArztEd24iIgej9a+PwHry7A5M/tou3iyd5EO
- AIatMTVs8mPZ61PlhgAbBxWVRnAMCJw=
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Matt Coster <matt.coster@imgtec.com>
+netdev-bot+sashiko@kernel.org writes:
 
-Update the prefix for these defines from ROGUE to PVR as these do not
-depend on any specific GPU architecture.
+> [Severity: Medium]
+> xsk_mp_take_fill() moves up to PP_ALLOC_CACHE_SIZE entries from FILL
+> into pp->alloc.cache. xsk_mp_take_released() then tops up to
+> min(XSK_MP_RESERVE, PP_ALLOC_CACHE_SIZE), which is the whole cache on
+> 16K and 64K page kernels. When xsk_mp_alloc_netmems() then hands out
+> cache[n - 1], pp->alloc.count can be left at PP_ALLOC_CACHE_SIZE - 1.
+>
+> The page pool makes the cache twice PP_ALLOC_CACHE_REFILL so that a
+> refill leaves half of it free for direct recycling from NAPI. The
+> other refillers all stop at PP_ALLOC_CACHE_REFILL:
+> __page_pool_refill_alloc_cache(), the slow path, devmem and io_uring
+> zcrx.
+>
+> With the cache filled to the top, page_pool_recycle_in_cache() finds
+> it full after a single recycle. Every further XDP_DROP then goes to
+> the ptr_ring under its producer lock. For this provider that is the
+> hot path, because the core turns every verdict that would build an skb
+> or a frame into a drop.
+>
+> It also doubles the burst of dma_sync_single_range_for_device() calls
+> per refill on non-coherent devices.
+>
+> Was the full cache intended?
 
-The MIPS firmware is only present on Rogue cores, but is renamed to the
-PVR prefix for consistency.
+No, it should stop at PP_ALLOC_CACHE_REFILL like the others. I'll change
+it (if the numbers agree).
 
-Signed-off-by: Matt Coster <matt.coster@imgtec.com>
-Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
----
- drivers/gpu/drm/imagination/pvr_fw_meta.c  |  4 ++--
- drivers/gpu/drm/imagination/pvr_fw_mips.c  | 10 +++++-----
- drivers/gpu/drm/imagination/pvr_fw_riscv.c |  8 ++++----
- 3 files changed, 11 insertions(+), 11 deletions(-)
+[...]
 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-index 8f0bea285a84..328b8f4e6ca1 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-@@ -19,7 +19,7 @@
- 
- #include <drm/drm_print.h>
- 
--#define ROGUE_FW_HEAP_META_SHIFT 25 /* 32 MB */
-+#define PVR_FW_HEAP_META_SHIFT 25 /* 32 MB */
- 
- #define POLL_TIMEOUT_USEC 1000000
- 
-@@ -496,7 +496,7 @@ pvr_meta_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
- static int
- pvr_meta_init(struct pvr_device *pvr_dev)
- {
--	pvr_fw_heap_info_init(pvr_dev, ROGUE_FW_HEAP_META_SHIFT, 0);
-+	pvr_fw_heap_info_init(pvr_dev, PVR_FW_HEAP_META_SHIFT, 0);
- 
- 	pvr_dev->kernel_vm_ctx = pvr_vm_create_context(pvr_dev, false);
- 	if (IS_ERR(pvr_dev->kernel_vm_ctx))
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_mips.c b/drivers/gpu/drm/imagination/pvr_fw_mips.c
-index c884952bb92e..48cef08007aa 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_mips.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_mips.c
-@@ -12,9 +12,9 @@
- #include <linux/err.h>
- #include <linux/types.h>
- 
--#define ROGUE_FW_HEAP_MIPS_BASE 0xC0000000
--#define ROGUE_FW_HEAP_MIPS_SHIFT 24 /* 16 MB */
--#define ROGUE_FW_HEAP_MIPS_RESERVED_SIZE SZ_1M
-+#define PVR_FW_HEAP_MIPS_BASE 0xC0000000
-+#define PVR_FW_HEAP_MIPS_SHIFT 24 /* 16 MB */
-+#define PVR_FW_HEAP_MIPS_RESERVED_SIZE SZ_1M
- 
- /**
-  * struct pvr_fw_mips_data - MIPS-specific data
-@@ -41,7 +41,7 @@ pvr_mips_init(struct pvr_device *pvr_dev)
- 
- 	pvr_dev->fw_dev.processor_data.mips_data.fw_data = fw_data;
- 
--	pvr_fw_heap_info_init(pvr_dev, ROGUE_FW_HEAP_MIPS_SHIFT, ROGUE_FW_HEAP_MIPS_RESERVED_SIZE);
-+	pvr_fw_heap_info_init(pvr_dev, PVR_FW_HEAP_MIPS_SHIFT, PVR_FW_HEAP_MIPS_RESERVED_SIZE);
- 
- 	return pvr_vm_mips_init(pvr_dev);
- }
-@@ -187,7 +187,7 @@ pvr_mips_get_fw_addr_with_offset(struct pvr_fw_object *fw_obj, u32 offset)
- 
- 	/* MIPS cacheability is determined by page table. */
- 	return ((fw_obj->fw_addr_offset + offset) & pvr_dev->fw_dev.fw_heap_info.offset_mask) |
--	       ROGUE_FW_HEAP_MIPS_BASE;
-+	       PVR_FW_HEAP_MIPS_BASE;
- }
- 
- static bool
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_riscv.c b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-index 17ce3ff3c445..9a66602b973c 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-@@ -17,14 +17,14 @@
- #include <linux/ktime.h>
- #include <linux/types.h>
- 
--#define ROGUE_FW_HEAP_RISCV_SHIFT 25 /* 32 MB */
--#define ROGUE_FW_HEAP_RISCV_SIZE (1u << ROGUE_FW_HEAP_RISCV_SHIFT)
-+#define PVR_FW_HEAP_RISCV_SHIFT 25 /* 32 MB */
-+#define PVR_FW_HEAP_RISCV_SIZE (1u << PVR_FW_HEAP_RISCV_SHIFT)
- 
- static int
- pvr_riscv_wrapper_init(struct pvr_device *pvr_dev)
- {
- 	const u64 common_opts =
--		((u64)(ROGUE_FW_HEAP_RISCV_SIZE
-+		((u64)(PVR_FW_HEAP_RISCV_SIZE
- 		       >> ROGUE_CR_FWCORE_ADDR_REMAP_CONFIGx_SIZE_ALIGNSHIFT)
- 		 << ROGUE_CR_FWCORE_ADDR_REMAP_CONFIGx_SIZE_SHIFT) |
- 		((u64)PVR_MMU_CONTEXT_MAPPING_FWPRIV
-@@ -108,7 +108,7 @@ pvr_riscv_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
- static int
- pvr_riscv_init(struct pvr_device *pvr_dev)
- {
--	pvr_fw_heap_info_init(pvr_dev, ROGUE_FW_HEAP_RISCV_SHIFT, 0);
-+	pvr_fw_heap_info_init(pvr_dev, PVR_FW_HEAP_RISCV_SHIFT, 0);
- 
- 	pvr_dev->kernel_vm_ctx = pvr_vm_create_context(pvr_dev, false);
- 	if (IS_ERR(pvr_dev->kernel_vm_ctx))
+> [Severity: Medium]
+> xsk_mp_stop() waits in synchronize_net() every time, and all its
+> callers hold RTNL and the instance lock.
+>
+> On unregister, dev_memory_provider_uninstall() calls
+> xsk_mp_uninstall() for each bound queue. That is one grace period per
+> queue, after unregister_netdevice_many_notify() has already waited for
+> one.
+>
+> The NETDEV_UNREGISTER notifier then runs xp_clear_dev() and
+> xp_clear_dev_all(). Since xsk_mp_uninstall() leaves pool->mp set,
+> __xp_clear_dev() goes through xsk_mp_unbind() and xsk_mp_detach() into
+> xsk_mp_stop() again. It waits once more, even though mp->rxq and
+> mp->fq are already NULL by then.
+>
+> Now put a socket on each queue of a 64 or 256 queue NIC. Unregister
+> holds RTNL across two grace periods per queue. Closing the sockets
+> adds one more per queue in xp_release_deferred(), also under RTNL.
+> devmem, io_uring zcrx and the classic zero-copy teardown do not wait
+> for a grace period on these paths.
+>
+> Is the second wait needed only for readers of pool->mp in xsk_wakeup()?
 
--- 
-2.43.0
+Ya, rxq, fq and xs are already NULL by then. There's no need to wait
+twice. I'll free the provider with RCU instead.
 
+[...]
+
+> [Severity: Medium]
+> If netif_mp_open_rxq() fails, xsk_mp_detach() undoes the provider and
+> the DMA map. It does not clear the XDP_RING_NEED_WAKEUP bit that
+> xsk_set_rx_need_wakeup(pool) set in pool->fq->ring->flags a few lines
+> up, so that bit stays set.
+>
+> pool->fq is the socket's fq_tmp. On this error xsk_bind() only
+> destroys xs->pool, which leaves the socket in XSK_READY with its FILL
+> ring still attached.
+>
+> Now take a later bind of the same socket, say with a regular UMEM in
+> copy or classic zero-copy mode. It gets a fresh pool with
+> cached_rx_need_wakeup of 0, while the ring still advertises
+> NEED_WAKEUP. xsk_clear_rx_need_wakeup() returns early when
+> cached_rx_need_wakeup is 0, so the stale bit is never cleared. From
+> then on the ring flag and the cached state disagree.
+>
+> Should this error path call xsk_clear_rx_need_wakeup(pool) before
+> xsk_mp_detach()?
+
+Yes. A socket with its own UMEM can only rebind with explicit return,
+which sets the flag anyway. After a failed shared UMEM bind it can end
+up in copy mode with the flag stuck, though. I'll clear it.
+
+
+Bj=C3=B6rn
