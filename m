@@ -1,106 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.0
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797915618;
-	b=y8dyLsu+fJxPkyuzlYemXhalOxeshDZydbdG5e4vA8wxDA8Ogb6DO97oxPBOhA4eXsha
-	 H6Pwyncl88HjzC5GYjRkobqQfPDHldMHMdzvvV35dN02kPbJj27rDVBx3o5M6loQmZyyS
-	 HwYG0yibeQz+Z9F/eaxJYxHen/c5gGq98R2idMOZTYwywBWHzDZpJYlAgv+wUFDjo4jqX
-	 Mu6fxLxRqoPWdPwCYDz20E5QYseNGJRLrkhVaWMAKYx87S5WUnJipj9LGRuvQ6/4pH24M
-	 MSpTfzCSGqnln+MU1yA+bMCHsg3pwlgpcrwcf9zlRYR9hLux2R2aUmLgsjka/xqqWUw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797915618;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=A2aMdeC4x1W7pqkfEQtJdl+f0LkhQWmihDRl5apg3Pw=;
-	b=OP5RaIXfFybW8hA401smufxW30NedRU6XNR8JWNBvgZnb4QK9J3mQ//7pk1nepTx3R6q
-	 wuWNh33jcSPbuK+II2cbA/O4qCl1aJTCQTHUdldaDlsabxdyb0Vza/MGBHDv/2LQrYuNE
-	 Y7sz+ewgrwD03T8rkHN+OZWzOg7gAQAqXEUK4gfeRanGBMkANm3/UN4MUeAETUJdheqam
-	 3Bskn0O/vD0HO3tM7IZvDP6ZWwWnnxizhomuXC1Z1oktXqrg5SLFolS70pof7nCVjCNZz
-	 HQdjD73IqCufjXSYtqFU5nXThFyJU+ZONDC92rGt1d3h1mRJ2ewYNSCiLqyIthl7A/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=OlXU4U1R;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.0
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011000.outbound.protection.outlook.com [52.101.52.0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797915627;
+	b=EmtOeivHOjqft5vQ2i1jIMnzQBmXfFHigjitLYveiB4EpG1r9RtAST7SZ0kW+z6aUCFN
+	 2LtXbsM2aFuffVEbjW9AnJ+87KuZiryPvBRCLLQ3xDQn9cYyrAekiuRJNzH3YqRjfCEKQ
+	 Ih0pNoLF965VK/QYVOU6+Lb0zF4WOuGtbixp7rHXByeCS/aI76ePz7AaC7VrnD4ivaPVz
+	 Q6YdIITOcmGR4h0cGcQPoKJP03fgB5PmMbHRJGRQo9Dcc+Xna8iJwhVGccsPf7J3rDJ7k
+	 aGhrOqNEl3eqwBkTHuvIxqbphtrLrmpySb+EeogKr5vboSOVWKh8/DV2uVyUVD4lJhw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797915627;
+	h=DMARC-Filter:DKIM-Signature:Cc:Date:Content-Type:From:Message-Id:
+	 Subject:X-Mailer:X-Lms-Return-Path:Content-Transfer-Encoding:To:
+	 Mime-Version:X-Original-From;
+	bh=atTUFKKBWvohApCOe8qMwxM5fL1dlzsCCwz6YIQFrFI=;
+	b=ynad46/t1zwqGMIEVOcuNCV5ibxwgfx11VElKhmLvkcygmtKTLCevTW9LJR7AOq3C3kv
+	 0Zvrt08XONTSQDs8m5tqs+qrzxaul24UxXAr6BC1Z5hIpSsOG9V2kyelyn0nyON2TkU53
+	 cV+5F0Gva3+vRm7a5vNQ9NzRw3yelh7u1g4ovvLZRuOY5eys819Sa4wsEofwvdL/JB4Jt
+	 FrHHYTfGHSEhkYug0MVDff3XuDBwbYVffUIMNxESswPo4je8yJtb2n0gNK7LYRmR7Mpcg
+	 m+179OatCdi7wTgGmO8IEi9T3W0vEeS4CO/uWdCI144DZIHv7ZPbNqyIx30fVBwiOXA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="WL/jE1ZA";
+	arc=none smtp.remote-ip=209.127.230.112
+Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AAF3606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:00:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AAF3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 283FD606A336
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:00:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 283FD606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=OlXU4U1R
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=genFj1NbyHNURVq1ESFinFs17oedRQT21b8ZfLJsmLGBPCyC+9Jv4p2uiUVSFgK44N3joijqJjdYwacCSGV4t48F68YpqbTdfWlrc0QXeoBurMArV50wJPSmVE8ZpVNrb3+UhNuccp7bdUUQbJR+uRhomSS7KbS5R3hRVhHHNIQTSglsD1TGzsQpH8cxLwm9lJwlVM5acLOPjNTqA8DYviDfu6K2dxoD+THOuj58RLNV+wGMn1whEM1E4tZucuAFs6PcqGJFd7zhwppIKKkc+CiALrWa4iWTQLkV2asBGzN3MZOr87WzWyZjHSM0w5dGLQS24QAjMCIDKOg+AWa00g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=A2aMdeC4x1W7pqkfEQtJdl+f0LkhQWmihDRl5apg3Pw=;
- b=vU9D7p/nFzO9n0P22uRX+GvdPZhqH7L2kBWkCtaQku8VAkNcbo6gC9UDEqKaAjRp2GXyXfJa/lq0zmYkdWol/HjuJhznxe8L8VYtAVEgFRSdPuwTcWgEsHDZEwV2c68Pop7jYza8c6p/qgNAldJH9/2aFj8slT/HftDfZxFUSCnvAqJbUDcS7OqE7NvV6PFnnR9pEZo6lJBSqMATpjnZ9A5OxlNaaruxBKNsmwlGrWR4YIJCd13OBAPMm7pzZNbit5bIfRw1dWHpnEfT1xdxkrEhc5nLCVHlInG7FVWZb/zud6HPF5koUqgEgid0pxwsaGGZjMAHhI8kc60BkyV2CQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=linux.alibaba.com smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=A2aMdeC4x1W7pqkfEQtJdl+f0LkhQWmihDRl5apg3Pw=;
- b=OlXU4U1RskIWI7BEW6Ta0VE/WIURoobRvfRY9zOzTsaM2q0cKjJZALJQl+IRtaG8alSXkX9Y+9V586UVVfOs2C8/lrmbfBBGQ6c1YxJRbGadqZuw8xZLaaMvplkvsJVXI2S+FX0hheF1I1nMnGucL/NRr1Q+K3il24hHm5xU11Q=
-Received: from SJ0PR03CA0174.namprd03.prod.outlook.com (2603:10b6:a03:338::29)
- by SJ2PR12MB8183.namprd12.prod.outlook.com (2603:10b6:a03:4f4::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Tue, 22 Dec
- 2026 05:00:12 +0000
-Received: from SJ1PEPF000037AB.namprd03.prod.outlook.com
- (2603:10b6:a03:338:cafe::49) by SJ0PR03CA0174.outlook.office365.com
- (2603:10b6:a03:338::29) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 22 Dec 2026 05:00:12 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- SJ1PEPF000037AB.mail.protection.outlook.com (10.167.244.185) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 22 Dec 2026 05:00:12 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 21 Dec
- 2026 23:00:09 -0600
-Received: from amd.com (10.180.168.240) by Satlexmb09.amd.com (10.181.42.218)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
- Transport; Mon, 21 Dec 2026 23:00:07 -0600
-Date: Tue, 22 Dec 2026 05:00:04 +0000
-From: Ankit Soni <Ankit.Soni@amd.com>
-To: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-CC: <vasant.hegde@amd.com>, <iommu@lists.linux.dev>, <joro@8bytes.org>,
-	<linux-kernel@vger.kernel.org>, <robin.murphy@arm.com>,
-	<suravee.suthikulpanit@amd.com>, <will@kernel.org>
-Subject: Re: [PATCH v2] iommu/amd: Wait for the log to halt before restarting
- it
-Message-ID: <qlha626soutja3sivvtpvdtxxypysdkuydfyitwnmozjrven4r@r3jltgtx56lq>
-References: <b9244e37-3f0b-4dad-ad65-63fb4911d6e6@amd.com>
- <20261218154728.1309975-1-guanghuifeng@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=WL/jE1ZA
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797915620; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=atTUFKKBWvohApCOe8qMwxM5fL1dlzsCCwz6YIQFrFI=;
+ b=WL/jE1ZAcqoMI68c4miE6oTq79QR41NqNYiaIqOojmwIf9aYGJ9n4k9VOiCwo/bPisgtAJ
+ cpuEP/wHCGmDtKXNu3Zdb1o6HdnjeWtTKQP05FM61h0vxmzMBzStJroALFqRAEePefLJE5
+ Un274fDF8Vzjun4FioQd5+z685FHbIrM/kgVqtQ+jWhalkqPOIKyPG6xaPe0SnM6xkkIP3
+ NdTy4mMhDUZDdFf3Nd0PSl1DPIg434HLzWNx25umuVAU1VYAjnBS834DgLYxV2CY8g1wTb
+ cDUV0aBjN89N38XhBBQ4tGdf47qGu3u45dBe2vIfZx3k4FcrXEPv6ALdSKbp8A==
+Cc: "Laurence Oberman" <loberman@redhat.com>, 
+	<MPT-FusionLinux.pdl@broadcom.com>, <linux-scsi@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>, "Jia Zhu" <zhujia.zj@bytedance.com>
+Date: Tue, 22 Dec 2026 13:00:14 +0800
+Content-Type: text/plain; charset=UTF-8
+From: "Jia Zhu" <zhujia.zj@bytedance.com>
+Message-Id: <20261222050014.12237-1-zhujia.zj@bytedance.com>
+Subject: [PATCH v2] scsi: mpt3sas: Fix use-after-free when dead IOC removal races with hotplug
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+X-Lms-Return-Path: <lba+26b2a03e2+c465d8+vger.kernel.org+zhujia.zj@bytedance.com>
+Content-Transfer-Encoding: 7bit
+To: "Sathya Prakash" <sathya.prakash@broadcom.com>, 
+	"Sreekanth Reddy" <sreekanth.reddy@broadcom.com>, 
+	"Suganath Prabu Subramani" <suganath-prabu.subramani@broadcom.com>, 
+	"Ranjan Kumar" <ranjan.kumar@broadcom.com>, 
+	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>, 
+	"Martin K . Petersen" <mkp@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,147 +68,113 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261218154728.1309975-1-guanghuifeng@linux.alibaba.com>
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037AB:EE_|SJ2PR12MB8183:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8759a39d-966d-4700-6676-08df5fe875bd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|82310400026|1800799024|23010399003|376014|56012099006|11063799006|4143699003|5023799004|6133799003|18002099003|22082099003|261021121427099003|261021123027099003|261026140227099003|261028144727099003|261022113327099003|261022105027099003|261022075727099003|261102123227099003|261009223027099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	yg4aNRgNeKSIZUQZarWo8iXX/MwLnFtUNqffe1Q2KU4GzZ+RQ8hunYjV+DDQIGc/LxG6cZ/mdRk+dR5SgGOY6tovqYrVF9q/dlwjD4tP5lyQrFWAkyy6L+wFGvSPa7ujYveTQvIMLbpb9SWlYL8dkCc7KNDKvsEH0+3wqaa1jMBPJY4Fam4/ZG0ijsLrkhFH7SxTh46I53rPlyjMFuNZRKKw8SWLC//KLZYDQdSH7VK+ohRXbtT71Vm4utmi4XD2OlAL9LIargmbH/c27pW0nT5rYa2N7M+TohornXuHGOZtHe5zcNWUMLRMnmF2IzQxELjORbDfMAsqkONBocD3T8euBZqInXmRFFAybAVe1lnORUDbdWDGCG0OYYCpkEr0l2CypbKNDAfv+pnCPYxLqqa6BCVpxnjgd2J1ki8wb3IlPi9Bc3JX44QyHOFAvwqYNH3ZE9VzfLOhbgIEnmP4qWqzAsie7DdU2+IdNdDEQ2ikIMnDHdDSjnkcHefLQhF0Px66r0ZtwiT/0lBNeOVBLcBniXUxz2qDs63Frv1n4aRwpB6zSv5CgVXWbiLYFfiVbypTp3F7AqeSwH7lTYiazJ/7LV4VxFNRY39A0vAlVEw7QrRIdQ9yKMfBCE/OAxOryeLJ3OcuTmd/6LbtPTziTeksiIHKqzOT1DZJid/GZrdUqciC8r6ZOD5/MjjmyygtbkLco/+wSE4JdtHY8aP+CA==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(1800799024)(23010399003)(376014)(56012099006)(11063799006)(4143699003)(5023799004)(6133799003)(18002099003)(22082099003)(261021121427099003)(261021123027099003)(261026140227099003)(261028144727099003)(261022113327099003)(261022105027099003)(261022075727099003)(261102123227099003)(261009223027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	HKahqQSkj8b3Rly7f7M7lUA3g1JQ7ciT/bMMWkwwjxNkYxZCpgV1hUAwahvs2T3uJtv2qD7ApCzuWKjUl2Ak2NlGcVKIdS307hMc6HtlvX/ZBeIJQPVvuw+PVAT0WdajCCQ/fzOEgazUXDFN0qnAmMN1LusUsrOmjXk0ftfJIX9lbK+Z8a0SqhFiDtWXEup/BB95a+H4LftoAVLjD0CPWfyH35JJ+ElzVR9ys+CL8YRseV9UFdMVBd8sK5BCcbT9dlNfWXrJXwMZ/4l9GJ7rRT3wqHRwPk2CgAOwKFHGD41+dUJTnP0OKlcaMLpGRsvsQpEF15oWjKxVUygB3S9xN6dcQ54+kUZGOxkiDxgC0qIvLf3um8mruTqGGadbrNMp6tZW6LcgFJMzoEEfL+TUnWr5FWW8VsRmEHMnq6STElsgWkbQ9xn+gxTh5iEeLabQ
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 05:00:12.1590
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8759a39d-966d-4700-6676-08df5fe875bd
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF000037AB.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8183
+Mime-Version: 1.0
+X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
 
-On Fri, Dec 18, 2026 at 11:47:28PM +0800, Guanghui Feng wrote:
-> amd_iommu_restart_log() samples the status register once and returns
-> early if the Run bit is still set, while the spec's log restart
-> procedures prescribe "Wait until ...Run=0b ... as circumstances
-> allow" before the log registers are modified.  The Run-bit
-> descriptions (MMIO Offset 2020h) explicitly allow Run=1 while
-> overflow is set ("even when EventLogRun = 1b", likewise for PPRLogRun
-> and GALogRun).  If the single read sees Run=1 while the hardware is
-> still completing in-flight entries, the early return skips the whole
-> restart sequence: amd_iommu_handle_irq() has already cleared the
-> overflow bit, and GALOverflow raises no interrupt of its own, so
-> nothing re-enters the handler.  The early return can thus skip the
-> restart in that window, silently; for the GA log this loses wakeup
-> notifications for non-running vCPUs on that IOMMU.
-> 
-> Replace the single read with readl_poll_timeout_atomic() busy-waiting
-> for the Run bit to clear (10us poll interval, dedicated 100ms timeout
-> MMIO_LOG_RESTART_TIMEOUT), matching the Run-bit polling idiom used
-> when enabling the GA log and when disabling it for kdump, and safe
-> in atomic contexts.  In the common case Run is already clear and the
-> first read returns immediately, so the fast path is unchanged.  On
-> timeout, warn once and log a rate-limited error, then return without
-> touching the log registers.  The helper is shared by the Event, GA
-> and PPR overflow handlers, so this covers all three logs.
+The fault watchdog starts a kthread to remove a dead IOC. If PCIe
+hotplug removes the device first, scsih_remove() can free the SCSI host
+and its embedded IOC before the kthread uses them. The PCI device can
+also be freed. Module unload can free the driver's text while the
+kthread is still running.
 
-This patch does not cover PPR, please check
+Take references to the PCI device and the module before starting the
+kthread, and pass the PCI device as its argument. Check whether the
+device is still registered under the PCI rescan/remove lock before
+removing it. Release the references if thread creation fails or when
+the thread exits.
 
-fcb19734fd3c ("iommu/amd: Discard partial page requests when the PPR
-log overflows")
+Fixes: f92363d12359 ("[SCSI] mpt3sas: add new driver supporting 12GB SAS")
+Cc: stable@vger.kernel.org
+Tested-by: Laurence Oberman <loberman@redhat.com>
+Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
+---
+Changes in v2:
+- Drop the unneeded watchdog and remove_host changes (Laurence Oberman,
+  Sashiko).
+- Add Laurence Oberman's Tested-by tag from SAS3224 hardware testing.
+- Link to v1: https://lore.kernel.org/r/20261221140344.4310-1-zhujia.zj@bytedance.com
 
-> 
-> Fixes: 386ae59bd7db ("iommu/amd: Generalize log overflow handling")
+ drivers/scsi/mpt3sas/mpt3sas_base.c | 44 +++++++++++++++++------------
+ 1 file changed, 26 insertions(+), 18 deletions(-)
 
-Fixes should be
-
-Fixes: af47b0a24058 ("iommu/amd: Handle GALog overflows")
-
-> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-> ---
-> v2:
-> - Use a dedicated 100ms timeout (MMIO_LOG_RESTART_TIMEOUT) instead of
->   reusing MMIO_STATUS_TIMEOUT (2s), which the existing GA enable and
->   kdump loops use as an iteration count (Vasant).
-> - Drop the spec section numbers from the code comment (Vasant).
-> - Clarify the commit message: the Run-bit descriptions allow Run=1
->   while overflow is set, the restart procedures prescribe a wait
->   rather than a single sample, and the early return can skip the
->   restart silently in the in-flight window (Vasant).
-> 
->  drivers/iommu/amd/init.c | 21 +++++++++++++++++++--
->  1 file changed, 19 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
-> index 58f63298493b..57a751d0ab4e 100644
-> --- a/drivers/iommu/amd/init.c
-> +++ b/drivers/iommu/amd/init.c
-> @@ -782,6 +782,9 @@ static int __init alloc_command_buffer(struct amd_iommu *iommu)
->  	return iommu->cmd_buf ? 0 : -ENOMEM;
->  }
->  
-> +/* Timeout for waiting for the log to halt before restarting it (100ms). */
-> +#define MMIO_LOG_RESTART_TIMEOUT (100 * USEC_PER_MSEC)
-> +
->  /*
->   * Interrupt handler has processed all pending events and adjusted head
->   * and tail pointer. Reset overflow mask and restart logging again.
-> @@ -791,10 +794,24 @@ void amd_iommu_restart_log(struct amd_iommu *iommu, const char *evt_type,
->  			   u32 status_run_mask, u32 status_overflow_mask)
->  {
->  	u32 status;
-> +	int ret;
->  
-> -	status = readl(iommu->mmio_base + MMIO_STATUS_OFFSET);
-> -	if (status & status_run_mask)
-> +	/*
-> +	 * The IOMMU spec's log restart procedures require the Run bit to
-> +	 * be clear before the log registers can be modified safely;
-> +	 * changing the log base or length while Run is set leaves the
-> +	 * IOMMU behaviour undefined.  A single read may still see Run set
-> +	 * while the hardware completes in-flight entries, so wait for it
-> +	 * to clear instead of sampling once.
-> +	 */
-> +	ret = readl_poll_timeout_atomic(iommu->mmio_base + MMIO_STATUS_OFFSET, status,
-> +					!(status & status_run_mask), 10, MMIO_LOG_RESTART_TIMEOUT);
-
-The callers run in threaded IRQ context, so this path can sleep.
-Please use the non-atomic.
-
-> +	if (ret) {
-> +		WARN_ON_ONCE(1);
-> +		pr_err_ratelimited("IOMMU (ivhd%d) %s log failed to halt\n",
-> +				   iommu->index, evt_type);
->  		return;
-
-Here why WARN_ON + pr_err? IMO pr_err is enough for hardware errors.
-
-and
-
-The overflow bit is already cleared at this point, so on timeout the
-log still stays halted, same as today. So the patch does not change
-the outcome.
-
--Ankit
-
-> +	}
->  
->  	pr_info_ratelimited("IOMMU %s log restarting\n", evt_type);
->  
-> 
-> base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
-> -- 
-> 2.43.7
-> 
+diff --git a/drivers/scsi/mpt3sas/mpt3sas_base.c b/drivers/scsi/mpt3sas/mpt3sas_base.c
+index b33a3e49608dd..7d63511450b46 100644
+--- a/drivers/scsi/mpt3sas/mpt3sas_base.c
++++ b/drivers/scsi/mpt3sas/mpt3sas_base.c
+@@ -599,25 +599,21 @@ static void _clone_sg_entries(struct MPT3SAS_ADAPTER *ioc,
+ 
+ /**
+  *  mpt3sas_remove_dead_ioc_func - kthread context to remove dead ioc
+- * @arg: input argument, used to derive ioc
++ * @arg: PCI device to remove
+  *
+- * Return:
+- * 0 if controller is removed from pci subsystem.
+- * -1 for other case.
++ * Return: Does not return (the thread exits with status 0).
+  */
+ static int mpt3sas_remove_dead_ioc_func(void *arg)
+ {
+-	struct MPT3SAS_ADAPTER *ioc = (struct MPT3SAS_ADAPTER *)arg;
+-	struct pci_dev *pdev;
++	struct pci_dev *pdev = arg;
+ 
+-	if (!ioc)
+-		return -1;
++	pci_lock_rescan_remove();
++	if (device_is_registered(&pdev->dev))
++		pci_stop_and_remove_bus_device(pdev);
++	pci_unlock_rescan_remove();
+ 
+-	pdev = ioc->pdev;
+-	if (!pdev)
+-		return -1;
+-	pci_stop_and_remove_bus_device_locked(pdev);
+-	return 0;
++	pci_dev_put(pdev);
++	module_put_and_kthread_exit(0);
+ }
+ 
+ /**
+@@ -710,6 +706,8 @@ _base_fault_reset_work(struct work_struct *work)
+ 
+ 	doorbell = mpt3sas_base_get_iocstate(ioc, 0);
+ 	if ((doorbell & MPI2_IOC_STATE_MASK) == MPI2_IOC_STATE_MASK) {
++		struct pci_dev *pdev;
++
+ 		ioc_err(ioc, "SAS host is non-operational !!!!\n");
+ 
+ 		/* It may be possible that EEH recovery can resolve some of
+@@ -740,15 +738,25 @@ _base_fault_reset_work(struct work_struct *work)
+ 		 * take some time to execute.
+ 		 */
+ 		ioc->remove_host = 1;
+-		/*Remove the Dead Host */
+-		p = kthread_run(mpt3sas_remove_dead_ioc_func, ioc,
+-		    "%s_dead_ioc_%d", ioc->driver_name, ioc->id);
+-		if (IS_ERR(p))
++		pdev = pci_dev_get(ioc->pdev);
++		if (!pdev)
++			return;
++		if (!try_module_get(THIS_MODULE)) {
++			pci_dev_put(pdev);
++			return;
++		}
++
++		p = kthread_run(mpt3sas_remove_dead_ioc_func, pdev,
++				"%s_dead_ioc_%d", ioc->driver_name, ioc->id);
++		if (IS_ERR(p)) {
++			module_put(THIS_MODULE);
++			pci_dev_put(pdev);
+ 			ioc_err(ioc, "%s: Running mpt3sas_dead_ioc thread failed !!!!\n",
+ 				__func__);
+-		else
++		} else {
+ 			ioc_err(ioc, "%s: Running mpt3sas_dead_ioc thread success !!!!\n",
+ 				__func__);
++		}
+ 		return; /* don't rearm timer */
+ 	}
+ 
+-- 
+2.39.5 (Apple Git-154)
