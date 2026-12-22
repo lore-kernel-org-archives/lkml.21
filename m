@@ -1,133 +1,131 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797917792;
-	b=SjaA65JzgCB6WtzniqoBo+ktBeI9IijzKJn5XCzrAADQy9zZQFGc706uPimnaNbcIN2S
-	 zWf6A6kjio25gf0EWyfyoZFUyJ6n9aQlpNHvBW8hczg7xRZYENn53Hn32MsLfEi0EFGm0
-	 /3t19x9qK41/De1S8JbTtNwVWUFcLLw7n80smCFyU7IzHgnUFBvhZfSAbNAylmLf8RxQb
-	 Z95fgFu8FV8izqMP8e2FiCkkwx5C8T9exvHjAgpOwRuYx9EGg2MGvqEyBEV55HgZxUL9h
-	 0IDaAEOkwHwEDB/MvcjHUReTOnwX/cimSFL0k113krI0M8x3HQuX/AB/H728aeZNM0A==
+	t=1797917823;
+	b=m7sdQc0un9tFjPW3JkxjK7dAKLv5waEzkWjUKEWGbljliHaSGBvwAFcKVhOu246eBw1F
+	 2XZgHuHhgycSrbQxHcpywEL3qKhcip57n34z8RdSK82hTglC/hp7Zj5rQ4ADGlBrz2IVU
+	 WP3Gjen24HFVurNr8xNtMhcofpjpcNtIInw/9xufI9c0cStk80AEZR1WbZkEOXAeXcs7/
+	 HO2blZhc+4tSZQdQDIzsu2smuMocztTQON+46g91P09HbUA4J7Xa25Dfs/vUH/L/utZSZ
+	 /Dx+ECqcyKTuJ2N+KPfa9Ubruh5sloPrmhOu9JMcqzNaohuzslntum3BR4HSyZZx/Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797917792;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797917823;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=CinCDuyWsrjIrp8DwK0aWXiV11YpKCMDkFDemUJrmiI=;
-	b=jmv+uwvFDmvdNQiPxtvGTo2lt9QqMviKH65kkmeSKXQXP4ej//foL0gsep/HvvuWQ8w4
-	 afJMvwsn8YIwE50gK8KdptgmpsCjmynFAvklkdz2KTFaeaz+7TYZQguSn4QZDjxN998ZL
-	 GbN9P5wYZD5ABLT50HFD9JDyhRNeFFwY7v2Tr3yShqfNzavz60DzQmH5wotKG0EVcTU9/
-	 xfu/IiN5LshuDrvh2Hw+ofz/0xk+ALlHTl0/gfjKARWDTDF7xXw3LSVs1j9lkBugzaE+o
-	 gt27sfB5/oNIXS22Wvf1WEn1q5wYxjDKixvQ7A4imoejK4y5gtuYXWPUqM+xoCpItAQ==
+	bh=sKN/c/QCHaZ04+gZ/cDctZN/QwPytZcJ+fuGriiEmWw=;
+	b=HWnAc6HoofHX/mOgoQwN7XTCUXVlvQHozxPoqCU3fqKMu+Oe9WTZ/5IJ1JmA2KeE2lk2
+	 zZcxjcaBIZQF4XBXtPGY2lcshdnTkSVIazOubbo+YJJHDVqSZyUPs9xJmZ4CsvyUpd1L0
+	 c3ZX6VKOCr6QLJwQ6qOjte2XY8Y71TG5oG7Yrw0NllFAhm8Hw5cpy7j6tZgjx7JSVX0+a
+	 aGytZYkUdlkO+YI39lSNcNyQ8wS8Qcl3kuxJoa5otCS8OZVaKVYdYGmOBhnBmiT3VQWWd
+	 HsXeT8ma4bUJ8vpQQTPqK7wcoTNH3GoWVeretreI3HMUuN8gag0ygO57WQrnLlyU0ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gahingwoo.com;
 	spf=pass smtp.mailfrom=gahingwoo.com;
-	dkim=pass header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=mARUPKYn;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qZMjuuKf;
+	dkim=pass header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=ew4zNZut;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HnBj52fK;
 	arc=none smtp.remote-ip=103.168.172.145
 Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AA05606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:36:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AA05606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2AB3606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:37:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2AB3606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gahingwoo.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gahingwoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=mARUPKYn;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qZMjuuKf
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.phl.internal (Postfix) with ESMTP id BC72AEC029C
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 00:36:31 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Tue, 22 Dec 2026 00:36:31 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=ew4zNZut;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HnBj52fK
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.phl.internal (Postfix) with ESMTP id 1B6A5EC02A8
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 00:37:02 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Tue, 22 Dec 2026 00:37:02 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
 	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
 	:from:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1797917791; x=
-	1798004191; bh=CinCDuyWsrjIrp8DwK0aWXiV11YpKCMDkFDemUJrmiI=; b=m
-	ARUPKYnHcwtAZhRfOtmgTLOhEOQwcWnV3RB+ejgUcE8wWJZ7HvPXYEK8kOUVwFSw
-	djNWj5L0+TwEQzV8B1OItbcOFE/o+DVevFt4yVQoWtldfkeHXpXwoZyUwvo7OBj/
-	ylStOFPNKE4E0jzbRGgHlPUOX8x48aW8SUp1k6WQ9dmHVwYwifgWRhk815rk7pmF
-	i6mbMcBaoDL513YUYXAACaQAEVEYshWTwtrD/JWshYyuMw/o3j6c6eUwLd6tMoX/
-	iE3ZDEwyfyDFfXH4zJwJg9Vbv8O2z3IzNUeiJqzjBg4Q/4fpwCSVi3W9I4TDl5VJ
-	hr9aH8eN6p1EK8pXTHU4g==
+	:reply-to:subject:subject:to:to; s=fm3; t=1797917821; x=
+	1798004221; bh=sKN/c/QCHaZ04+gZ/cDctZN/QwPytZcJ+fuGriiEmWw=; b=e
+	w4zNZutDGEqdjWIJS8mc1/fBojio9ECJEhS6+sneYwVmj+tdO0i8es1aaqV5XL7r
+	vbx+acEv8CTDrh+//LprT+Ys8ZcFccs0atbDeu7eiqQvNpPvaweh3dIzVJ4zpwAG
+	xcyBOdW7jQEf5ssESBx4HchGgLolWJHIh+/2anW9AcknzHKlr2h3uex1OJYpgRTU
+	HNXTnKwg8NzR+GcpfJXrXRShwkil/3yRDn7A9biiAwe+Pe1LlabAu4LsD/m+Ydzo
+	VIFZELvNrYJTaw1HTQPwUgM4+9kTQpkvHkIDh8tcGKvXVUcjzfZLayLb+YsbZ6QS
+	xlrOCCYSPCa6fqYJmCCng==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797917791; x=1798004191; bh=C
-	inCDuyWsrjIrp8DwK0aWXiV11YpKCMDkFDemUJrmiI=; b=qZMjuuKfyuIx62VhT
-	99Wo/nzWaGaXISYTCRv2ePpaj4GW4YlZyLOvOBFCpK2PRY0tespik/SzOAoel4Ip
-	xrBK+mtORtW+4R3nSJj+nlBZyonzzHpgO8Kccj9C8nnxKqmUYpEojIOKyW1wZ6t3
-	FNhXuP2dIRv0/Ft9aoRM2bu/3cHepwa2JWaqCSh2Ep6uuIKWa8Zxpt4RFlTE2tqp
-	C6NBbciH8FxuUOubZVmZkJniDcSPSMl/pOl2v26cWC1Dqc/2oeIyixy+IH717fz/
-	IdzCj5xHktPqYo+yzmdjictXkL9owUeJEYDopcK4rmkhfsktdGBXZBSNOOaiwTJk
-	4FF3g==
+	:x-me-sender:x-sasl-enc; s=fm1; t=1797917821; x=1798004221; bh=s
+	KN/c/QCHaZ04+gZ/cDctZN/QwPytZcJ+fuGriiEmWw=; b=HnBj52fKGpgbFgwmX
+	eiEWI69P6fLo8VhpQZ09jmCLR47Imm84p/MwBSOHkNz3Lu9Q1F6pbyTqRCbbd/EZ
+	ZCqzSAQ3GC4dagrWIlr6t6Csv5SWc234RbeXUK3gBw37gic68YB5AdzM38lRt2Gn
+	VJz69+sJCaUuSqmRpKmu8W9Ifk2ZTsILXzqLwdWkDhUMLu5jwodvmZvaYpEvDzOj
+	gsqvyIK9rf9/ZHu/3vCxANAfBRYg80DEIAzKlGd8UOjek5Z6kee9j5EUIQYNTgAD
+	q/MbiiTy+qdCK7v9LJxLzTcAE1sQMzTftMS5wmM9B9IeksTJ1EmfZjx3SfTG+X8z
+	SL5ZA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=gahingwoo.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797917791; d=gahingwoo.com;
+DKIM2-Signature: i=1; m=1; t=1797917821; d=gahingwoo.com;
 	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
 	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:QlBU9FuXR/JDnBxveV/g/SUJ26BbH7cpK304ybhxGc7LeMr
-	Xj7vJMAfR8Xkrv2jaLFgeXSW4WKZuSdtXAyr9Il0LxFeyp8/qZwVJwuYoxN03q97
-	fyRHnWIdHZJ18ov7jwTCm+YktOz1n/G2SXZZAAjFEhMEbZoj3BnqM6pZIRbl7N3N
-	ONNbOTCWYImuSmpIwA74TBEftBGLdU+dbbC+ez5KRFfsBFU7ah6y0sh5+fX7qu79
-	AD9pkP7X4o+DSaX3ZuiavUp1tDsMaPJnS3XWvSo0cf0RJjiuGDESNjH7XoZNXW9I
-	oW5whkP6p8vhZM8pUctzEwBQOS85wDnbzfOhrhw==;
+	s=fm3:rsa-sha256:eJVaTmVkEmjKgrIX34oTbzHGl4z/E5AfTq0mSER69Wo84Ol
+	Xs9MK7B+OyP60Xkth6IpgNJIlTwcUTBKUmdO68SazenWUIhJonxFb1NYmoifbBNX
+	4WEg4TSPlEM96J7y1k+Ep6wja+iJybETs2IGadKKqFLd14JnZsxyNwzxwnwDw9UO
+	1aqKqIiuCt84YWztmBrhnL+56iyUEOpYz0H9D69H9vm5guZWJ/4JRgmiF/FKCPEd
+	M6wtwJaNNCr+WjIfpSI+hGVgNgZpLEP9ojE2irBaBA3o8LjZL1ALzpjMqEn03+4+
+	512U8nrppLk5w/TIc1r+FGO0e/2OcdP9yjCDHtQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Gmo1Du8ubwjcuPWfIFEl1RbriZdVVmbGBbvU/1W0Gys=:HBuTeh+XM51WN4MQGsfTkMJHup0vR1XJ1edosceLhPo=;
-X-ME-Sender: <xms:Xwwqa1wBA32YRyFGE6SeYAC1PsYG9TWmH1yqJr0uxSKJ4B98pc9pig>
-    <xme:Xwwqa-qHtscnlbpjPSxnZcleBHsVTpt4Q5qs5aSp2lvoXwvlG8zsoHlTSLbZcy7QV
-    cGI60O38dXwTcGJ3Nml-yl1NP_C8ccvjQ-av7e3SNG-9uV0TlC2Vfls>
-X-ME-Received: <xmr:Xwwqa31Yiw7P-CO1J3pLrS5fXQaxk5JjhPWwbL3qoWzBtWrUZzmXGA9m_8OLbj_hO7PURMluvvUjSO7BDGqB99OGYNgjViRT8AddBFYJIw>
-X-ME-Proxy-Cause: dmFkZTEjptFSMQNChIt2qBdJWbt98n/FSvtZSFO17O2fWA8zFFtt02N4vOnQ0btcg36Foq
-    MN8JD2wqHU8Bbp+uNeoGE93Z+27dO3O0gUHdJvAuGGgVGD1Y0vn6OMeApYC/rfEDce6dLu
-    /XobOHdbpHZzMGRthcZq2hi1HtxTyEWXLRvoiPxCLFiwTd11KvESV05OnNQAKml6eJpH9h
-    6lVcIxPIc5zilxUMMUjY7xs/eSw7J6HG3tk9dqYhH7ldnxqg3O85C2bizH9LKfGgUReYVY
-    fYWXeJGfL+OFqxGsg+rXLrMwI8/KQ0A0tvDgCbodUpla9SICInvnxzql3nhkFq+DoQyxNl
-    1XldbOPYeXFvpaUOxsTxYx8nJixZWZT4nXgjHlHTIgQSJN936Ne9WESoE04XH9XQIEPV+6
-    JPehGbBd1iSLyP109KiiNuFZiMv0dYL7pAmgvMs7KM3Ew4CYtC2Ct5h5ycDoMPZeFZA/wA
-    I0CFZfRp0Ld99bqY0wV1bw93XIInehg2dCiZYtF8yLWU3qIq2UC9P+6komb2UZLldwXtCf
-    OD6/pguJcExM4bbcU1E3sLe/9+vyJNDWBtVvoEp9pwxdW0m7jMO0PC8rCvCVMKNO3ivLma
-    lQKhTwKD/u6xgcBVCXoJE6JNOTCsjRuGKr6C9df2xCs/TYI9wULDjuEiGtSQ
-X-ME-Proxy: <xmx:Xwwqa3B5SZg9WTKBvUh9I73I8DmAdHat7GWR6nNZnRs6ef4AfTOgRA>
-    <xmx:Xwwqa4NaUMwWKmSQiKpbIDpR4DsMGwm8iBmPSgueyRqKqXKNP-p9hg>
-    <xmx:Xwwqa7QFzueJPwlhFM-pEPb-yJqxiQNU8xInzgt3NWBG0C37D_E_Eg>
-    <xmx:Xwwqaw7Ivd-a6kt_it_ScncwgALfxA-Cv9uqjbZflWuQb-amiJaXxg>
-    <xmx:Xwwqaz6UvXOYTISJWX4MlJl7NAeHifCQQ-2gHXSngNezaQ-g659L6BNv>
+Message-Instance: m=1; h=sha256:R4rv8JmpIZl944yXNsvgky9XWNm9UjDmm16a1snRIJ0=:sKN/c/QCHaZ04+gZ/cDctZN/QwPytZcJ+fuGriiEmWw=;
+X-ME-Sender: <xms:fQwqa67cb-r0q83ZiS_uCQL3pPKCCI-wMa_ycPfMQ4RJ-oXqlrcnWA>
+    <xme:fQwqa0DbCOl4yKAKSCd3AsyLRdXSxpTWpZ_H9YXAzTf-7ePmr1y8C794W4plT20oJ
+    2WusXLM6iPUxaEP2cqziQrqDyhwVVNHoU4nOr1PuEM1kKIoBrIhm925>
+X-ME-Received: <xmr:fQwqaw7v9VPAGRu89jzaRI9i0qJioffyi2GRSYb7gkNWke1hC93e3nYCByVCGIdDA4m87V0ajMLi0aLwr4kZCKH7N1PBOVbpynorxrFEEQ>
+X-ME-Proxy-Cause: dmFkZTFuhZnPc0uRJE3+b8OTlsYDAKq1NVRNSWoLMTzJvbyPGuWC1DfUfcrzEMGOhcjIc/
+    +j1Cn18TqZbu4JtCBff1VM3/Yokqqs/noKOknltmPwSdbKTr26sQfiCkJkAGziHhMT9uSB
+    wbquLUO30YR81or/QhCsyyM9QkcM5BawUJTpnr2BmKD5dGlVNEE7T5vJfI0YrCJLQimUA5
+    6NVgc8HO5VN5uX0tei8aT2RN2BcR6baCHg8wrmeaXo34mYISGB0s3Qrl7g7mkEbW8JDtQh
+    R1TW0rJgm4fBgrNzkjvRotIrf36rzAShRP2fsuou1WqMkaWIPCblZLXfa0bG0bsZO7zZN5
+    hqwQsbF/p6fZz5i4yAnVdwrzjUSn2X/XDLFPZ7expElZzHxcbmEsmRgc5i8jYmre4ybTrQ
+    0keZ1xDAb/CUPBnYlx2c1nF5SQ7LYf17zxthZd0Vu/0bcJ7M7Q0cvU/aIUhfNeRDuclpvn
+    DA7dqYZXZDFnk1Cj2q892LsjTiNeShkwxr77ZnuAdQ0hnMUWf6dqGdoOaeETuH/6WwPyue
+    zP8w/pF68xJYuQpzD+VIRLhzxaD9vgYlim9RW4R+yA3Znzwn2D90U5q94zTMjuREMVr9Hl
+    pcSXmco2zzbTTkI0Ru7CdlM6TfURRAjF8aa8MvX0uial+MRwxsKcNWunOHXQ
+X-ME-Proxy: <xmx:fQwqa9v8K-bLVA4Irqj7S_TiV6QpKIYLTxLGqubFNktklYgQVtGQMw>
+    <xmx:fQwqa16PMqWtatngxCJ3DCvCqQWkeEuVZ31nblzmo1QEUtE6DmkZEg>
+    <xmx:fQwqax2EKAZtAqgmDOBKg-xd71IhpVCJiAL6BJFMhWWxxOrgMrHxvQ>
+    <xmx:fQwqa4jBWCqIQMJ6UY-8Xe5g8kac72_c3LjzFHTXvxXNAtiDVfVfOA>
+    <xmx:fQwqayeh_IU-H0Khrx1KRkD0hIMMFzuY15zJwEY89x7Jz0FYqvTpduvN>
 Feedback-ID: i7a5e4b5f:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 00:36:27 -0500 (EST)
+ 22 Dec 2026 00:36:57 -0500 (EST)
 From: Jiaxing Hu <gahing@gahingwoo.com>
-To: Midgy BALON <midgy971@gmail.com>
-Cc: linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+To: Anton Sovetov <anton.sovetov@gmail.com>
+Cc: joro@8bytes.org,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	heiko@sntech.de,
+	tomeu@tomeuvizoso.net,
+	ddrake@baylibre.com,
+	sidong.yang@furiosa.ai,
+	chaoyi.chen@rock-chips.com,
+	iommu@lists.linux.dev,
 	linux-rockchip@lists.infradead.org,
-	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Oded Gabbay <ogabbay@kernel.org>,
-	Joerg Roedel <joro@8bytes.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Simon Xue <xxm@rock-chips.com>
-Subject: Re: [PATCH v11 08/09] accel: rocket: Return the error when a job of a submit fails
-Date: Tue, 22 Dec 2026 18:36:02 +1300
-Message-ID: <20261222.reply-v11-08-eintr@gahingwoo.com>
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iommu/rockchip: Disable paging on banks that still page before a force reset
+Date: Tue, 22 Dec 2026 18:36:33 +1300
+Message-ID: <20261221.reply-iommu-banks-anton@gahingwoo.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221115702.99742-9-midgy971@gmail.com>
-References: <20261221115702.99742-1-midgy971@gmail.com> <20261221115702.99742-9-midgy971@gmail.com>
+In-Reply-To: <CANLiQWot44KOq8A8dQGt0JNoX=BvH2T+HryMEV05qC6iLydidA@mail.gmail.com>
+References: <20261123235154.315460-1-gahing@gahingwoo.com> <CANLiQWot44KOq8A8dQGt0JNoX=BvH2T+HryMEV05qC6iLydidA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -139,21 +137,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Midgy,
+Hi Anton,
 
-My correction on v8 was wrong, sorry. drm_gem_lock_reservations()
-returns -EINTR on a pending signal, not -ERESTARTSYS, so the kernel does
-not restart the ioctl. The replay comes from drmIoctl() in libdrm.
+Sorry for the slow answer.
 
-Could you replace the second paragraph with this in the next version?
+On the RK3576 the MMU fails first, and only after a job timeout, which I
+force in the test. I have not seen a job that never runs there without
+one. As you found, this patch does nothing for a single-bank MMU.
 
-    Jobs before it have been queued already, as before. If the error is
-    -EINTR (a pending signal in drm_gem_lock_reservations()), drmIoctl()
-    in libdrm retries the ioctl with the same arguments and the queued
-    jobs run again. Avoiding that needs a two-phase submit (prepare and
-    lock the whole batch before pushing any job, as panthor does), left
-    as a follow-up.
+I have never recorded bit 0x10000 in INT_RAW_STATUS, so I don't know
+what it is.
 
-The code is fine as it is.
+Your symptom looks like what I found on an RK3566 (TaishanPi 1M). It
+counts the command stream in single entries, while rocket programs it in
+pairs, as on the RK3588, so the PC fetches only half of each task. With
+that changed, a 1x1 convolution went from a 524 ms timeout to 0.6 ms
+with correct output. The fix is 6/9 of Midgy's series, worth trying on
+your board:
+
+https://lore.kernel.org/all/20261221115702.99742-1-midgy971@gmail.com/
 
 Jiaxing
