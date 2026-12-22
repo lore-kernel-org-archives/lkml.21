@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797908256;
-	b=wApmLy4p91XlGW7jFMo3yWCAONU/AoRWvlGUOIg865RV3nEm+Lp+n4zTOV0WCsn3JW2P
-	 PS2niat/A3UGkfT9PuGDps7+sXxoJ/G1LSF6ihYnfcq+rhjByfbendQC7SIvUJYy2dd5K
-	 HLTKF26S1bcWOh6dB6lN2M3PeB+HW7knjAIac3ia/ToEmL/M8XJ/bZo71hDhjv1U4hSoC
-	 5rn9GYmNyP6ht+nLr7Xun+YDsqs8MMRLV3rKoxaE+MWCPKv/0HGYYacGzKQuGvP2RcKIz
-	 ua6htRe+yFdxM+XJf6jLIWsNs4RAYwPXpj9iTxQEWiZNzL0xDaBDMqI75frz39LL1PQ==
+	t=1797908262;
+	b=cOhtFw+GjFZq/cFevIgSO4eiRx+0wI58Y3JmOlU7zAvlWz0Hh1y3g5bMLlTU9d/mLOhy
+	 pKg3DQFoszS3D5J4Lewg7h8q+G2465YWpsZCGjyCwXcb27UWPi2Vu0SHezaZtzbMxJF7k
+	 oMkQKYtMZJ7gH46C4ktlN2o1gEyA5kqSjlWijB1NzdXfTyrcUadGHqMTrLyYAt34JLsxV
+	 +rvNWUhsWq7QyR43Rz3SN/b73TlNyB9P31BU2tW1W0Tv8nFNz5BIhGGIblYuVuv93yiCp
+	 bjlGL+T0x1s6o9DWIdsuvkNe0t4wV4jSVqJlW9lOUjRYHDPquTPL3YElzAQ1WOIH94w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797908256;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797908262;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
 	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=QCLJFkioX5piS8J8PQas38QNVh1mphMMZklfQk9kBa8=;
-	b=pRBDFSZAmPz0ccPTTvnYkOrmAbax1OU4kvWEqwUjbpLSR/8qh9zSl8IwE+YRj2iell2I
-	 ZDRRLkya6lJCpTw0JHcPstjvKF00EP7ZKMM3KonC9BPYeXuX7DY1D4nc/NnMNKf9qkLWn
-	 XBaOXCnlqS6cOYE4iZ6PPT+yVBNZGhzA35Ft/Auw7EsrjQgtDwO1tn3Hlb3tAGx9Yk8Ld
-	 HDN9PTILLbavWyEbS3Zu/aHh/SWh/Yer360qDEBLMxPca4nyODlkn8VrsJ9gcNlmpHx6b
-	 b0jFMsRx8n1qoY6pP6GxO5UN+GPDUsYxsh9WzAExGWZDTTOaEcRPKlLn6qyvsS7cgrw==
+	bh=z7tlUgQ2InjTWWXgNLednCUgSYBIUFqb4lJRNJeznd0=;
+	b=lMfdN2Q8iu6FuZmA7sFJprI+Pn4akVhU3CvsjarjXgJ5M2Lq/+eZ00ejpt+otrpujAF5
+	 dMPM0eA34ROi0k26f4p1IPLaEJm9uiJAJMdvM+eaYOzXPEevyIXFaG4vGbk3H33MVQndT
+	 uqWo+zoeWmEfwENWcKSFFajn4iNxOiKlyuWEtgKtHkxMqyoe3VE664+C/c4KKskN3y5G8
+	 YdIHoLW8b2F3MxyGkXhnxAWuQNht5jokLbNowfsOEmTeJqiNPs4NBN/A4Yf6l5mS9eIAS
+	 uiTa9IRVeKgnL8L9yvHZBs0YiZNAM7lQT7PjdhHFeU9NWTEAXGo1mP/EEiGDALms+yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=otcaix.iscas.ac.cn;
 	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
@@ -25,22 +25,22 @@ Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A86606A337;
-	Tue, 22 Dec 2026 02:57:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2A86606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42050606A33F;
+	Tue, 22 Dec 2026 02:57:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42050606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
 Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowADXN0EZ5ylr3nmSAA--.12527S2;
-	Tue, 22 Dec 2026 10:57:29 +0800 (CST)
+	by APP-05 (Coremail) with SMTP id zQCowADXN0EZ5ylr3nmSAA--.12527S6;
+	Tue, 22 Dec 2026 10:57:33 +0800 (CST)
 From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-To: Jianbo Liu <jianbol@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>
-Cc: Mark Bloch <mbloch@nvidia.com>, Leon Romanovsky <leonro@nvidia.com>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH net v2] net/mlx5e: use test_bit_acquire() in __flow_flag_test()
+To: Namjae Jeon <linkinjeon@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>
+Cc: ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] ksmbd: remove lockless waitqueue_active() check after atomic_dec()
 Date: Tue, 22 Dec 2026 02:54:20 +0000
-Message-ID: <179790806010.1290947.12869728784890870934@otcaix.iscas.ac.cn>
-In-Reply-To: <98adbad1-192e-44b8-a515-b7d09848746e@nvidia.com>
-References: <179782992658.3852368.2380872140482444780@otcaix.iscas.ac.cn> <98adbad1-192e-44b8-a515-b7d09848746e@nvidia.com>
+Message-ID: <179790806011.1290947.7545973987673546199@otcaix.iscas.ac.cn>
+In-Reply-To: <179782946959.3834726.17245384094853828538@otcaix.iscas.ac.cn>
+References: <179782946959.3834726.17245384094853828538@otcaix.iscas.ac.cn>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -52,67 +52,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowADXN0EZ5ylr3nmSAA--.12527S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxJry8Ww13Cw15Zr1UXr15XFb_yoW8trWrpF
-	48KFyUtFWvq3WDu3ykt3y8Z395Ca18ta45uF1fZw15XwnxtF47Grn5WFWjkFy5CrW8XF9I
-	yw4DZwn7AFyDJa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Yb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7Cj
-	xVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4UMxAIw28IcxkI7VAKI48JMxC20s026xCaFV
-	Cjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWl
-	x4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r
-	1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_
-	JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCT
-	nIWIevJa73UjIFyTuYvjxUcrcTDUUUU
+X-CM-TRANSID:zQCowADXN0EZ5ylr3nmSAA--.12527S6
+X-Coremail-Antispam: 1UD129KBjvJXoW7KFWUZrW3CryxJw18CFW8tFb_yoW8Ww1Upr
+	4fZFW09r4Fq397Gr48ZFnrZr4Uur1DuF17Gr48C3ZrKa1rtw4qyr18Kr1q9FyDJrn8Gry8
+	AF4DXws8uayUZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmIb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28C
+	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI
+	8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280
+	aVCY1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
+	AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0E
+	x4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262
+	kKe7AKxVWUAVWUtwCY02Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Y
+	z7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zV
+	AF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4l
+	IxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCw
+	CI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnI
+	WIevJa73UjIFyTuYvjxUk5r4UUUUU
 X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-__flow_flag_test() pairs test_bit() with smp_mb__after_atomic(). Because
-test_bit() is not an atomic RMW operation, smp_mb__after_atomic() does
-not provide hardware ordering on weakly ordered architectures such as
-arm64, riscv, and powerpc (see Documentation/atomic_t.txt).
+ksmbd_conn_try_dequeue_request() calls atomic_dec() followed by a
+lockless waitqueue_active() check without an intervening full memory
+barrier. On weakly ordered architectures, the waitqueue load can reorder
+before the decrement and cause missed wakeups.
 
-For example, the writer initializes the flow counter before setting
-OFFLOADED, and mlx5e_tc_update_neigh_used_value() checks OFFLOADED
-before accessing the counter. Without acquire ordering on the reader, a
-CPU could observe OFFLOADED while still seeing a stale counter pointer.
+Remove the unordered early wake_up() check and invoke wake_up_all() from
+both exit paths in ksmbd_conn_try_dequeue_request(), so the waitqueue
+lock orders the decrement against waiters.
 
-Use test_bit_acquire() directly to express the intended semantics and
-allow architecture-specific acquire optimizations.
+Found by static analysis and manual code review. Not triggered at
+runtime and not tested on real hardware.
 
-Found by static analysis scanning for smp_mb__before/after_atomic()
-paired with non-RMW atomic operations, followed by manual code review.
-Cross-compiled the two affected arm64 objects against net 8092f60a2062;
-the race has not been triggered at runtime or tested on real hardware.
-
-Fixes: 226f2ca3075a ("net/mlx5e: Change flow flags type to unsigned long")
+Fixes: 43fb7bce8866 ("ksmbd: fix broken transfers when exceeding max simultaneous operations")
 Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
 ---
 Changes in v2:
-- Use test_bit_acquire() instead of smp_rmb() per Jianbo Liu.
-- Explain the OFFLOADED vs flow counter ordering scenario.
-- Target net, add Fixes tag, note arm64 cross-compile, wrap to 72 cols.
+- Unify wake_up_all() on both exits and drop unordered pre-check.
+- Add Fixes tag and restore full maintainer Cc list.
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_priv.h b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_priv.h
-index 1ceebab4c..38556cfc0 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_priv.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_priv.h
-@@ -180,11 +180,8 @@ static inline void __flow_flag_clear(struct mlx5e_tc_flow *flow, unsigned long f
+diff --git a/fs/smb/server/connection.c b/fs/smb/server/connection.c
+index 0fcf90b87..6040fcceb 100644
+--- a/fs/smb/server/connection.c
++++ b/fs/smb/server/connection.c
+@@ -373,19 +373,17 @@ void ksmbd_conn_try_dequeue_request(struct ksmbd_work *work)
+ 	struct ksmbd_conn *conn = work->conn;
  
- static inline bool __flow_flag_test(struct mlx5e_tc_flow *flow, unsigned long flag)
- {
--	bool ret = test_bit(flag, &flow->flags);
+ 	atomic_dec(&conn->req_running);
+-	if (waitqueue_active(&conn->req_running_q))
+-		wake_up(&conn->req_running_q);
+ 
+ 	if (list_empty(&work->request_entry) &&
+ 	    list_empty(&work->async_request_entry))
+-		return;
++		goto wake;
+ 
+ 	spin_lock(&conn->request_lock);
+ 	list_del_init(&work->request_entry);
+ 	spin_unlock(&conn->request_lock);
+ 	if (work->asynchronous)
+ 		release_async_work(work);
 -
--	/* Read fields of flow structure only after checking flags. */
--	smp_mb__after_atomic();
--	return ret;
-+	/* Pair with the barrier before the writer sets the flag. */
-+	return test_bit_acquire(flag, &flow->flags);
++wake:
+ 	wake_up_all(&conn->req_running_q);
  }
- 
- #define flow_flag_test(flow, flag) __flow_flag_test(flow,		\
 
