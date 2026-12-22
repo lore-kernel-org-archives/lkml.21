@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797973829;
-	b=0ZkOHfghJRlgi5scU/OWw9qsylYtR5PP6gflgYEqRAaXRX5U8dILawoQymKimqCgrsBk
-	 kRsrtwn/9y/+oQvgrjP8b2p8VR7qKNqrGazHLIRFd38HPYU9Fqxs85t5Bf3aUOR1Wisbs
-	 yXTyDrmRJ65SGN6HhBLPcDtszU+Ed8NswI5NCpEYUp0qER+7E+08nVAdIAll35F4WEFgl
-	 gsW+/mk+cljA+7soR5qy52uWgWGmzAFFH24dWFcE5RnR7QaNxPmGKcUqE+JCEldksTRfA
-	 UcJi6zIPLRtScvBq13NhxwruuTkwBxOXQGN/81Cza/FrRoYMO0b52EoEREptkudkS/A==
+	b=j5zcChraLuAb18oWXBUluR3rvEgNrHbfmyO+t2U2mgNH1YRqTERY11wyCTZEswN9uCpg
+	 rhd1umP3i5nA3xpyL+90HhYplUW/Dqdf/QnwJi5Y+lvL49ZovvJaS8KlsnWPn8/Xa7H1q
+	 2EnlKMOm4Vms/9rTwMi5S6TBM14QYNKLoTSwXXwm5RZV1LVXEnBuW7R97BaxzKRAG5uAG
+	 X+g9asgG92ge8fQfbrxlXCKADV1KKLkzgzQr/YwdlNJwEX4W6Z2PY/uIJ+jH8ABHcam5i
+	 1LsZQt+dGLrvcvaIozALkBgGcCnS+rGYUGfgNDQwvQhGDWEvbH3eR/kFOVjIS8ThCkg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797973829;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cBonD4r8i2Xc+4iTcdX6Lqvd4kfLvjOvQQe/yvtF9Ig=;
-	b=QbZ7cHmhamCMIlvyG+ZBdv5RZ1lelXpN2Rhs2o2KZudrPNnvzH8DLFOQE++K0ROz+KLt
-	 G5AIOInJARWyXGdKWFtxy/O6kjjN0LhOD/mKPsqllnxWPfDvBNi43WKKKUCyrZyAyV3Gc
-	 YzAtsx537lWMRqZBx42esNcZWNnt6MQkjrPPC61UkqGHgOppDdHsujwWHNGj7A13AEcOY
-	 9CaKYLAoyKdKxLfhWznB4dAi144Dlf3u/U7VrtWz6256rVIRA1gSLRrntPpK6u61o6yZf
-	 RhiCfkFPeaLOxWyDV1cvrvdfRvRISacosSC/XQvCNXproIV/ysZtnKwlFCzs/iRsJ4g==
+	bh=2OZWp5afOuP21jD4UvPSVJhd0WC34g6GNYhl83DQtv8=;
+	b=gVxlbmSvNKj9scLEkI0FNvSxRX5SpcISh+qSLxOkSiHM7Xzro6/Grh3eKNdzdeoQBUXD
+	 acIPLOvcpzv7ediWq2J+4jjcXfV18JFXWYVsewhnVW8lqzqCPTFVVPuhVnNORZpfKLIQ2
+	 /oDjgyoXWy0wAlcpiHJylSOPDBWPBdBa0OXZKrnMj+kVjjnTXAO2qrnCZWNKY0xWqWuo4
+	 cl4CDuMV3kU51+uMh7o+1C8wXBGEx5vr0i12jHHD5ThSFysiTXeOKxwYhNPcmaoqTtEwr
+	 6bxow0C9f0ooJv5Ves8UJzI9vbfloqEqcvS/61Ga4CMACg3gEmAM4L73vlBYnjwtn2Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxdiDPb5;
-	arc=fail smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qzctc0me;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FBA760A3809;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FBC760A3811;
 	Tue, 22 Dec 2026 21:10:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxdiDPb5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qzctc0me
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797973828;
-	b=vxuigsiBexUTR0Ye3KKHzwzjJJgyuMw+AFA5pMSqeE/nWBeJk9hk7dkuuflls/pYequH
-	 nowNQFT5Qw3Dee/MB0Y6j9LFJ64I3GwNU3lMWTByuclSbKA3l6y5z0qhhadp1AhfuyQin
-	 U/bc4GnQeIe1UycGqIz9vjYRGpiSKNKthdPRfLfz4sQYswaMr6OxO9PV2vnbWSGblUlTg
-	 in8ycz5+xznk8dx8cb8vFPRhQ3qawyudJHu/XF8Pxlpp3RXH6oolx0WEIzD8+BIcd5UVb
-	 l7cSTsifiaVfDB3M+A07JTlmsCdQ50YMHDzxeCFOBVM8/vvCsROMUv4RexisKjryHAA==
+	b=RGx+wV7eMaq0SgpfnmLQ1yGoMONk02WgxQNhMqg9esBm+ItJ0IkjD+aDcVQ4fTof/ACH
+	 ZuypHcH1WNGUCBlP1KF4o5C51qqNPfLII4W40kDAOuBveKSKJQAB3Ic1hIrADXhioVkT6
+	 M3h/rrD6g0Rez2rRTFQGDCRaPNu0MVuHSOdcQ9gVsN3bptPpMrGe1vITCl4LKIuXcFS9q
+	 xksQmzbxoxgzNBW9P0LDuJ+vGBU7X4Zd2zs7qjXzE67M+zEJG2pTzTAKkOiKbQCZp/elz
+	 viRrWTNin4nFkLlDW9mHmleWIhxp7e6DSGZBUzm2f2QLJQ3W/0PyrK4sRiAZSa8ybcA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797973828;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cBonD4r8i2Xc+4iTcdX6Lqvd4kfLvjOvQQe/yvtF9Ig=;
-	b=ffqVP9Dr6G3Jq0fFsUSAADW+J5PdyK7JSxQoZcP/08mxBCxgmx7Y9fc/V3fbhG6Uh6pw
-	 uK51TEBNiX7GnoUCkSsCCNxSJxVZ8j+OECuuk67HFDI2pFmS5JyRTsWYJ9zWkwXoyduUN
-	 8rbVEpKoUQD4kl24lN3IOdqxkaXM6OZtJg2Cwr6akF1Kdrqs2RuIDxnGvZ1e5+r7LPNsB
-	 l03rsbfu0+dLAjr1T1TtGQnAJbrTqcmymy8JsJswZMyqQnNeJRRM65agYXUoQq5Oms759
-	 CrMN7hFRBrvMuDr1s71o7eAyOsbshgGhodjDVz6bMZpeYJ1FLDiefIZhMXUuKdUiZSw==
+	bh=2OZWp5afOuP21jD4UvPSVJhd0WC34g6GNYhl83DQtv8=;
+	b=oqQMROwqnTQJFirKFqHYEMASkqeK1C//9qbxqxj0OFaJTxTHin/wigK7R/fUD3JOlk6S
+	 3u0NZqqYRexNwmIInATWiV+CcoL+3MTyYPUT6vAND+F/bVoXDGwnUaHnkdxQ7nLz0JZVQ
+	 w5uysh+BsFffWiQ9JYorbhaoJz6QlLZV6U05ZUTnHQxeqNcWbifvrb6mVY+mTHFFfU5gI
+	 ZVhnzuQyyzvru26uHcFPFm4nIfb3yQiHZ0a8tmOVPpeOKPzccLKUVOpvrOOz7o4Nco6WL
+	 R0IimBFsZnzjzumfpFdvdd93e6RCMLMkp2fBDmLVcnF3CAh7SkmCD4F55NJGZGhrbnA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2BD7E1F000DA;
-	Tue, 22 Dec 2026 21:10:25 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 620441F00AF8;
+	Tue, 22 Dec 2026 21:10:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797973828;
-	bh=cBonD4r8i2Xc+4iTcdX6Lqvd4kfLvjOvQQe/yvtF9Ig=;
+	bh=2OZWp5afOuP21jD4UvPSVJhd0WC34g6GNYhl83DQtv8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lxdiDPb57ZhY0eZ31Y7wyv9EwA2VAz3Hvxugt3gW3ljLpEFtA9uDZje1Kxpp+hp+e
-	 MAcfPAm58RmnvdLvN3mfEPe7d2iZnOt2wUo3EerEaY8NVL+dKwjSMdV6wRzm+Z/Vym
-	 0B7gYJ17le+4MMpiUW2lFQ3B+dcZSKk5OEnHoFXdPrK/g3wXdduOq/eGz1V/ODegs5
-	 Qo4XOYeEVWuaFCDPSxQz8kM91oQ1km+rhGu3JXmgK+3WGedIQ7KEefQIzLfcabH7kg
-	 3UIYjdLOjv2mfJhnjQrqXpfET1H8e0WkAFoav6TM1RiTv2fUwpjJUJk5TGSHw5rK/2
-	 k4hlFdT+VaApg==
+	b=Qzctc0meB/wvmiUli6okLhgvE568N2HfaYtBECUPflEZebLxX9E3L4XqoWj+BUshb
+	 1GX6RaioLKHOSgTbQgsIUe4jsAYYl0Ag0Qt4KiNB8RHDBCeGmz6k3iZq/MTJyqUm7U
+	 KGBdqy/UVeQ8R6+f9pL0qkrPILQxRYknyfaFjBkRUrfFkxxGLbo0cOYY82wqsl7BY/
+	 EXhvzWwSKQ+m05gIJEvt9nsZ5qKDWUbk2BgZEm7SytdLQC08y373mhw5enmAFxjpfh
+	 97kNcnStcCVVM2c7LxEOJxcKiVPxmvUTY2dg6OfYvd57sCrXixMZmoTkXnUjbnnAeH
+	 CeRQhs3XmkUXQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A348756B22;
-	Tue, 22 Dec 2026 21:10:24 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id AE93556B30;
+	Tue, 22 Dec 2026 21:10:25 +0000 (UTC)
 From: Muzaffer Kadir via B4 Relay <devnull+muzafferkadir.mainlining.org@kernel.org>
-Date: Wed, 23 Dec 2026 00:08:01 +0300
-Subject: [PATCH v2 06/10] media: qcom: camss: vfe-4.1: Add Danger/Safe
- write
+Date: Wed, 23 Dec 2026 00:08:05 +0300
+Subject: [PATCH v2 10/10] arm64: dts: qcom: generalmobile-shamrock: Add
+ support for rear camera
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-msm8952-camss-support-v2-6-840b98d8183a@mainlining.org>
+Message-Id: <20261223-msm8952-camss-support-v2-10-840b98d8183a@mainlining.org>
 References: <20261223-msm8952-camss-support-v2-0-840b98d8183a@mainlining.org>
 In-Reply-To: <20261223-msm8952-camss-support-v2-0-840b98d8183a@mainlining.org>
 To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
@@ -102,11 +102,11 @@ Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
  linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Muzaffer Kadir <muzafferkadir@mainlining.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797973819; l=3716;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797973819; l=3295;
  i=muzafferkadir@mainlining.org; s=20260816; h=from:subject:message-id;
- bh=a8386kqyH0VBy24JUY+aPojircqftzOiwWHk4GDSYxg=;
- b=Ve2czT0WwhtHfzy8Z+ElUnMUNDEHJpQKeF5EsrX1khVui/aOcUVAvyooYRy8AL3RSHefChrlE
- cJYxYHKvAMADqhwujOaTO3pM8DYPFYpo4HjRfoTfhb0ODutcK3eHrgL
+ bh=4PM7Xdyqt9Kp0FTUJ4QTuhIZJqAr3O2YRw8Z4hCo8OQ=;
+ b=UE+DE+OxWhB0tBIcWJmxYrJSsm6vooS/75pZ5yvqsbw5cybGGS8wLn/xf0uEjr07B7d6IZUrl
+ 5FSgEPCb1kAA7eDN5ch643cIYLjq3RiDDsXv9Twn1crbXliqlkZl4fy
 X-Developer-Key: i=muzafferkadir@mainlining.org; a=ed25519;
  pk=4zkv4suQ3cYcO4Z7CrV8JSSjEGLBGepUtvQCFjgnYIU=
 X-Endpoint-Received: by B4 Relay for muzafferkadir@mainlining.org/20260816
@@ -117,91 +117,142 @@ Content-Transfer-Encoding: 7bit
 
 From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 
-The vendor kernel performs the Danger/Safe write sequence
-on the MSM8952 VFE.
-
-Replicate this sequence in the upstream driver to ensure the
-required register writes are performed during VFE initialization.
+General Mobile Shamrock has 2 camera, imx258 for rear and
+s5k3l2 for front.
 
 Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
 ---
- drivers/media/platform/qcom/camss/camss-vfe-4-1.c | 43 ++++++++++++++++++++++-
- drivers/media/platform/qcom/camss/camss-vfe.h     |  1 +
- 2 files changed, 43 insertions(+), 1 deletion(-)
+ .../dts/qcom/msm8952-generalmobile-shamrock.dts    | 89 ++++++++++++++++++++++
+ 1 file changed, 89 insertions(+)
 
-diff --git a/drivers/media/platform/qcom/camss/camss-vfe-4-1.c b/drivers/media/platform/qcom/camss/camss-vfe-4-1.c
-index 53ebc12c4526..bdfebaa4c84a 100644
---- a/drivers/media/platform/qcom/camss/camss-vfe-4-1.c
-+++ b/drivers/media/platform/qcom/camss/camss-vfe-4-1.c
-@@ -130,6 +130,26 @@
- #define VFE_0_BUS_BDG_QOS_CFG_7		0x2e0
- #define VFE_0_BUS_BDG_QOS_CFG_7_CFG	0x0001aaa5
+diff --git a/arch/arm64/boot/dts/qcom/msm8952-generalmobile-shamrock.dts b/arch/arm64/boot/dts/qcom/msm8952-generalmobile-shamrock.dts
+index d9ffdcf24634..7885e4f97ed7 100644
+--- a/arch/arm64/boot/dts/qcom/msm8952-generalmobile-shamrock.dts
++++ b/arch/arm64/boot/dts/qcom/msm8952-generalmobile-shamrock.dts
+@@ -7,6 +7,7 @@
+ #include "pmi8950.dtsi"
+ #include <dt-bindings/gpio/gpio.h>
+ #include <dt-bindings/leds/common.h>
++#include <dt-bindings/media/video-interface-devices.h>
  
-+#define VFE_0_BUS_BDG_DS_CFG_0		0x988
-+#define VFE_0_BUS_BDG_DS_CFG_0_CFG	0xcccc1111
-+#define VFE_0_BUS_BDG_DS_CFG_1		0x98c
-+#define VFE_0_BUS_BDG_DS_CFG_2		0x990
-+#define VFE_0_BUS_BDG_DS_CFG_3		0x994
-+#define VFE_0_BUS_BDG_DS_CFG_4		0x998
-+#define VFE_0_BUS_BDG_DS_CFG_5		0x99c
-+#define VFE_0_BUS_BDG_DS_CFG_6		0x9a0
-+#define VFE_0_BUS_BDG_DS_CFG_7		0x9a4
-+#define VFE_0_BUS_BDG_DS_CFG_8		0x9a8
-+#define VFE_0_BUS_BDG_DS_CFG_9		0x9ac
-+#define VFE_0_BUS_BDG_DS_CFG_10		0x9b0
-+#define VFE_0_BUS_BDG_DS_CFG_11		0x9b4
-+#define VFE_0_BUS_BDG_DS_CFG_12		0x9b8
-+#define VFE_0_BUS_BDG_DS_CFG_13		0x9bc
-+#define VFE_0_BUS_BDG_DS_CFG_14		0x9c0
-+#define VFE_0_BUS_BDG_DS_CFG_15		0x9c4
-+#define VFE_0_BUS_BDG_DS_CFG_16		0x9c8
-+#define VFE_0_BUS_BDG_DS_CFG_16_CFG	0x00000103
+ / {
+ 	model = "General Mobile GM 5 Plus";
+@@ -106,6 +107,16 @@ multi-led {
+ 		leds = <&red_status>, <&green_status>, <&blue_status>;
+ 	};
+ 
++	vreg_cam_vana_rear: regulator-cam-vana-rear {
++		compatible = "regulator-fixed";
++		regulator-name = "vreg_cam_vana_rear";
++		gpio = <&tlmm 133 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
 +
- #define VFE_0_RDI_CFG_x(x)		(0x2e8 + (0x4 * (x)))
- #define VFE_0_RDI_CFG_x_RDI_STREAM_SEL_SHIFT	28
- #define VFE_0_RDI_CFG_x_RDI_STREAM_SEL_MASK	(0xf << 28)
-@@ -784,7 +804,28 @@ static void vfe_set_qos(struct vfe_device *vfe)
- 
- static void vfe_set_ds(struct vfe_device *vfe)
- {
--	/* empty */
-+	if (vfe->res->has_ds) {
-+		u32 val = VFE_0_BUS_BDG_DS_CFG_0_CFG;
-+		u32 val16 = VFE_0_BUS_BDG_DS_CFG_16_CFG;
++		pinctrl-0 = <&cam_sensor_vana_default>;
++		pinctrl-names = "default";
++	};
 +
-+		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_0);
-+		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_1);
-+		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_2);
-+		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_3);
-+		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_4);
-+		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_5);
-+		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_6);
-+		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_7);
-+		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_8);
-+		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_9);
-+		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_10);
-+		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_11);
-+		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_12);
-+		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_13);
-+		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_14);
-+		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_15);
-+		writel_relaxed(val16, vfe->base + VFE_0_BUS_BDG_DS_CFG_16);
-+	}
- }
+ 	reserved-memory {
+ 		cont_splash_mem: cont-splash@83200000 {
+ 			reg = <0x0 0x83200000 0x0 (1080 * 1920 * 3)>;
+@@ -209,6 +220,70 @@ blue_status: led@3 {
+ 	};
+ };
  
- static void vfe_set_cgc_override(struct vfe_device *vfe, u8 wm, u8 enable)
-diff --git a/drivers/media/platform/qcom/camss/camss-vfe.h b/drivers/media/platform/qcom/camss/camss-vfe.h
-index c37526caf9a6..473226fe9942 100644
---- a/drivers/media/platform/qcom/camss/camss-vfe.h
-+++ b/drivers/media/platform/qcom/camss/camss-vfe.h
-@@ -142,6 +142,7 @@ struct vfe_subdev_resources {
- 	char *pd_name;
- 	bool has_vbif;
- 	char *vbif_name;
-+	bool has_ds;
- 	const struct vfe_hw_ops *hw_ops;
- 	const struct camss_formats *formats_rdi;
- 	const struct camss_formats *formats_pix;
++&camss {
++	vdda-supply = <&pm8950_l2>;
++
++	status = "okay";
++
++	ports {
++		port@0 {
++			reg = <0>;
++
++			csiphy0_ep: endpoint {
++				clock-lanes = <1>;
++				data-lanes = <0 2 3 4>;
++				remote-endpoint = <&rear_cam_ep>;
++			};
++		};
++	};
++};
++
++&cci {
++	status = "okay";
++};
++
++&cci_i2c0 {
++	camera@1a {
++		compatible = "sony,imx258";
++
++		reg = <0x1a>;
++
++		clocks = <&gcc GCC_CAMSS_MCLK0_CLK>;
++		assigned-clocks = <&gcc GCC_CAMSS_MCLK0_CLK>;
++		assigned-clock-rates = <24000000>;
++
++		pinctrl-0 = <&cam_sensor_rear_default>,
++			    <&camss_mclk0_default>;
++		pinctrl-names = "default";
++
++		reset-gpios = <&tlmm 36 GPIO_ACTIVE_LOW>;
++
++		vdig-supply = <&pm8950_l23>;
++		vana-supply = <&vreg_cam_vana_rear>;
++		vif-supply = <&pm8950_l6>;
++
++		orientation = <MEDIA_ORIENTATION_BACK>;
++		rotation = <90>;
++
++		port {
++			rear_cam_ep: endpoint {
++				data-lanes = <1 2 3 4>;
++				link-frequencies = /bits/ 64 <636000000>;
++				remote-endpoint = <&csiphy0_ep>;
++			};
++		};
++	};
++
++	/* actuator@18 dw9800w */
++	/* eeprom@a0 gt24c64 */
++};
++
++&cci_i2c1 {
++	/* front camera sensor s5k3l2 */
++	/* actuator@28 bu64297 */
++	/* eeprom@20 gt24c16 */
++};
++
+ &pm8950_spmi_regulators {
+ 	/* PM8950 S5 + S6 = VDD_APC supply */
+ 	pm8950_s5: s5 {
+@@ -383,6 +458,13 @@ &sleep_clk {
+ &tlmm {
+ 	gpio-reserved-ranges = <20 4>; /* Unknown, TZ Protected */
+ 
++	cam_sensor_rear_default: cam-sensor-rear-default-state {
++		pins = "gpio36";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
+ 	gpio_hall_sensor_default: gpio-hall-sensor-default-state {
+ 		pins = "gpio46";
+ 		function = "gpio";
+@@ -435,6 +517,13 @@ flash-pins {
+ 			bias-pull-down;
+ 		};
+ 	};
++
++	cam_sensor_vana_default: cam-sensor-vana-default-state {
++		pins = "gpio133";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-pull-down;
++	};
+ };
+ 
+ &xo_board {
 
 -- 
 2.56.1
