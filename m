@@ -1,101 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797958337;
-	b=1gjt4Mc9dEqKGaShC7XLiwwfB4LMy8PfDxCh3q403v8cl8jOdMEu4zioIjWC1U7Yr8F+
-	 foWE7czc2ic2AltLtB3ZX9vfXhct43iIq4RC++SwP6IhS+zpI4QijYYMgCX01Qy/wDLL5
-	 iAB6M/QDB/Mg9D3p3qBPHyT5QpjBSR6umT6Si6ublzwuivWv77zaHllkr9StfdMA+JnCS
-	 E68XGUzsOwhtW70i6a3Ex6q71Xq9n9ZaQ/tsQQhMcUfLIkdZ4/TYpzR9HfCu9iM/zGM+H
-	 1egLug2zzOYBAEv1avpzhj63zsQic/xRNoJVoKWaVaQhK4Z02dsjOflLPl8Gr3YI09Q==
+	t=1797958350;
+	b=i0n7qI8zmZv+07SJK82KGeYnXRGu2sJbRBs6Hn6sVnSTYkg4ueCYuGt3iO/a8FruXOYM
+	 LzfNaQxiTPMXUzb1gY9bm72nB68YDnZNEs56lht9RxbDKKfn7Cjj+4q6k+paxZPoyaUps
+	 YTE8XVp7yBuxK7U81xpPjVtW5+vp+49gfCVU7Hr7mCriLnAvJnYQtb0oiz/E6CmrGXSvu
+	 1BkXVTNc2ceJu1lQy7vyX3BRgIL01Qt27r5AZ8XNmKvxG0bxvD+T2pZMiADPSaea+LoXA
+	 bHNBv/vXPQ/Kj64orKQmXo9VEFVhYgaStrZU5aMC2LkB+ZHgCLflWWZ4SyMX+LT3QwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797958337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797958350;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=tgrxTVtuvSeE9X9uQO7/m+dyQ09ovDW+GYvsd1Vii/c=;
-	b=uML/3hAQibZ2T3XE+B/r567L1sFyx7QHakETVnuV9CNbhBxS+a5XWA22kkvzzj625NcW
-	 I7CC9DyqJPQNvg/9e3SNMrsDxQSo826hjvidWrEujrGFF6U1iJzoz73UCWH43CFJgcwzk
-	 2g6nZnwa8BjvQOj16lysR0zD5+/B53fycg/Cm8Qp2Z4IIi+T58+1U53+WPa6SA19mooLm
-	 HrT/cfA7oFGKJHJKoPosxE1PtHSsGRqryoDNY8/OJbvOQekVByraMuRoWAa1s2tj2/8X8
-	 DDhtoVJnPGD5y/CSQl659zk2hoH/T/+mFRJZe6UDcqDd03hvI4sqXLVKxfnEoQccmEg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CBMkHTygaUzJ9AaNegpkU2I/ulXSAvLBAMo+YqUvCZs=;
+	b=DBQbF/J9IKAM0S9UB71rItszhB0ksKaPq8qIpbgRAeAG9/1QK+eo4iE3wsIFszpLROIO
+	 4YHuQ+9kyXUmaE01p5wzXaOqYl5KC3bQmc0cluIxnKCP4kxcs3jjhC6zhvfv9QPcUN1yq
+	 lZ2eAYRni7s7ZRv/AQsrvq5HCH/bh/nXAytObbbrzRoHOktzslWOOYwGAUPWJ/4GDenfW
+	 vCq2GGCh6+8D0izftYMo3RteurXYW8CufEjpzZhvKinbzC8jZq6u5Vtjv3KH6E6RyoMYo
+	 ZFZPrH9GhRPgnnkb7cEaUVMAz9pBzyhBS8FXixXD9k4cuuOMSWzqrQG0Pfq2C0gjLQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vz+P6x3y;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rVrv+LIB;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8451D606A337
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:52:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8451D606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1284606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:52:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1284606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vz+P6x3y
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ccca948203aso433138a12.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:52:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rVrv+LIB
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f7309e15a4so8735925ad.3
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:52:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797958337; x=1798563137; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tgrxTVtuvSeE9X9uQO7/m+dyQ09ovDW+GYvsd1Vii/c=;
-        b=vz+P6x3yUYo+Tc07vwFWJrYobfNtIY4JOwmbnXnjM/arjBy3m5/e6pMoRYpDghx+0u
-         LFQ1t0lbDzmyi5iD9j0dQrNcq2AdYadMh24OxHOHVFCf2BKvp/BpxAjPkXqj8lzUqZzw
-         cFarHJ+N2Q71kKVrbc/QmtqhNdrhx69NAtEZ2cw0VOhFtICtHwvWCHnf74PFIHoAgURI
-         P1zC8uPmYXNsOc19ED3tdLDraq2KIpArwVqePEz54eHuYdy9iVGs8tUG+BgqpFR4WisG
-         1MwXCnEjOud2fFCIx5p5ciLxy1B5FdpD6p0j5wnR7sHoWFX73v1PshorxDpPhUWophkc
-         stMA==
+        d=gmail.com; s=20260707; t=1797958349; x=1798563149; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CBMkHTygaUzJ9AaNegpkU2I/ulXSAvLBAMo+YqUvCZs=;
+        b=rVrv+LIBPsLhfJrDlE4St9wMjftF6d4NsaQMihuW7JyuLgF5pw1PxKO0WZnE2sEaH7
+         Znz8KhE4w3fDAeSCRbx+1FAwW8eqhIsvMiywZ7wBvRTDiRYkOIMJkJMvawcpq2y6xwsE
+         THrj5z9Qy3tKrcuFYmBtihTf6iGsMHdGIAZtz738DTuvNrSo5kBpi63Wzs+EEmeJ61oN
+         y4zrGM/Uv4Erf6RXsr+fHF27nA4aSSWCY2hPV/Bm/3HOnzbhIJrO1KWGrCAa/9fr3UgV
+         y0krcHkqmHt11TEloZwsh98Q3VRUWMFlJtDzHoJ8rn6CmgQU8nUptXdiVk2KjMBx/iwM
+         dTrA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797958337; x=1798563137;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tgrxTVtuvSeE9X9uQO7/m+dyQ09ovDW+GYvsd1Vii/c=;
-        b=r4c7pgOinihUj1kxE0LucSsnJ3zuAoQDU1KndVwrqFGSSsDLsjtUpZX3PCkBNKtMic
-         RDGySMkzeOfbN89zTy4102WN9E6R+3AncUoU2e89VX6T9KR0QCvB5OR9QvSQ8HbMeiu8
-         xsa1Jb8nhVH90lf6AKfSVnd609V+I4NSPXXrnCINuiPaKXhq8z35iGLzYes27S6PMlqs
-         VnnSCkkkXz7ZOtTZZ4UCm/eruLVZlUEJeKLdebNtgx656Sq4gpojNfsaDMGsJQX07Z6s
-         Y2EhcxpIMetizRqqb61uvjckPqbBe1ag19rp8S4qvtP6h9HcXRxDUOZuX7glAuamTWig
-         1rTA==
-X-Forwarded-Encrypted: i=1; AL+hErEoeLnEn3ERCPk1Yz/Y69xrvDSlvln1cPWC5ksFiPsBljsrU9Phrm62R35pYk4MU1EDvFJ8NXAIMmtqFF4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrzlmjVJgwgoNOVcX5g3FOA1jJNzg2V3c1CzqZfLRD/6kaSPMx
-	WdyYPt82iRESbjNOJN6WXMmKyO+iwqirF2HN8KcS9mvfxWCtLkfeIxqg
-X-Gm-Gg: AZFdTZdVT7Qh9Hby2b4+BdeZ/pLiwXcbqrexhMxNgi6Bak4hZlO6JUP3FF1Xdp6na3S
-	c9R1w7Tzwd91RYdgvvvC+sh0zAhlTGr5oWeyN5uxUPtwmqmvuLsItpf4ZlQaYiLbh5tQN8G8jjm
-	GFn7slwX0CX/trjDETGOVSP88qNNBfdJxztM8Q+bw5BN1IZgus56Lh+zwN6VK9B3AHcRiJJQlA9
-	jqu70I8F/xeiu2Ar8XiokKb3l1M4IVBX4Ea/g6CV21qJfLeDroAzzBqJsqGSMrqAvVb6Ea+G0qD
-	GjLMaTzMHXi6afTpQ0+TPyAivYmTE6YINMC87Fv/ffFO5jeKau5UGZat0RPXvbZPaybAvO3wIWL
-	O6ecgdVv+3/xz0iQ0ce5aX/wfvFf6+rouMYiOUm8DjYHveHDIuM+NSeKJRH8mRIvm7HdNtXsy2W
-	KBzwvTccmeAwLt8+vYscQkMVEkG9ndmU2syxWBjCICy45ylGtsqOBdDm4A9e/acL9nyji/m7TyE
-	+eDH+qLz3CUL/jkSFHJ8/a4vMJWvpNrQhCiOlgqmQdD9icLmCxmkepsOobEO/e0xaI0ngeI27tg
-	t1gwjOPo3K7p8Dsu4DFFAQfYUqAJtyNJRoH+w2SEgK9jopDEgh8C09hcX+XgpZbUHE8EnUmbj60
-	LzKh2Got6XPP3js6w
-X-Received: by 2002:a05:6a20:7344:b0:42e:d66b:b1dd with SMTP id adf61e73a8af0-430dce38d75mr2760463637.18.1797958336858;
-        Tue, 22 Dec 2026 08:52:16 -0800 (PST)
-Received: from localhost ([2401:4900:1c2a:7122:b8eb:5770:4481:42a7])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce43c716caasm3720861a12.16.2026.12.22.08.52.12
+        d=1e100.net; s=20260707; t=1797958349; x=1798563149;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CBMkHTygaUzJ9AaNegpkU2I/ulXSAvLBAMo+YqUvCZs=;
+        b=Mdw4+AFUiQOL+b5xW/ss96hC5GB0WjwdaEvPGvD+eUJK8W0qZJXpZynlNsnH4pKPAm
+         cmGwoG+BA+GxQu5BSsjW63dG5HScS+oM7HvcTVO4E44Op69Saaqn3qgswgd2xE/BlS1/
+         fyI7MMMBLWvm4tDft1puvvWWJgb48auxAEJhtv9Yoxy2RoU1WYWogipxEdNcqXSoAYOR
+         ejbI1qP7g9Gf01wQ6KKrerkYE1cfD1vQYyFfMtVSt4Mk+DTuIWnKqyEHvVgw6sICZw9Z
+         BnB+woAe7YIj8n0FMzwKjqHLYR0+iB9EYbI3qxCoP18V7zOAOReClvbN8lDF3efCBrDt
+         ruPw==
+X-Forwarded-Encrypted: i=1; AL+hErETCkRQKe3KIWl1kPOj6TIkRRr0Y18dFZb3huZBdEvXatYj4lO+gLz+Xj+iNmOAKnuhJoocMuDbA/ajy+U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGL8OD1ybuIrejUVPzMEKQZM1VQxEAreBbRylg77P/p8AAgS2CD
+	3o4+kwbFq9+esmod1DblX+1qskORyj065vHFDhH+PzZnO32YnxNacpYhkbjL6w==
+X-Gm-Gg: AZFdTZf7mReO1rjNB73dpItWQRLirIGvWvEGjVtfBuzTO2W82KyaYkA9219PR3ARJid
+	wemYdVMoGUHuftlM3WLhEDhk2Wr+73YAo2uyMAEUwsldnmwuITL+zcA8TSOYj/x6sXGq5i1lzbT
+	p9h4VIPXzaiutBe6520v9xjXXbiugDXgKCyPfLuqaFff56UZk8RcpacJQxXPuZCQP2q3E/DcTle
+	z56e6zfCI4PNAtdZ4zt+C71Yx6YJK6ivPG/BrLWMPjAviOcyFp+PV6RB6E6sj6PIk0YISN5ob22
+	B2WwXcysff0hKRJVmEZDYm96iEy76w4YbTo5lvTaCSbt+R30Fl/jeLbNT4fr/YcW7w2ldpKn/G/
+	Pv9XRH0XS6cXFBSnrlIwzddbAGG88Sgl3VW7Fow7VwSxhoUpADRzfX+6CmiB1PURry5atG2ADMd
+	4gMsFNH0XFDYRv3uM186AevHZ72WfiqCl5Fd4ohbNGJ6cntH5Z61+ueyXe67q+ZRzvzoqLWaZlQ
+	YuY20JS6rHoRkwGVzxqTnd1acmC4q7lomt4x13n0v3aQzSsQ3/9Hs5QM7wL2NPUwMYDWS1BaoMV
+	DI50FB51Myht+Mk1x4NFuO6NrQEep/Z/8iTJBSZFCcSfCbzJzw==
+X-Received: by 2002:a17:902:ce01:b0:2f7:5d3d:43c2 with SMTP id d9443c01a7336-2f7722ffbf7mr24942355ad.13.1797958349141;
+        Tue, 22 Dec 2026 08:52:29 -0800 (PST)
+Received: from hs-server ([125.251.198.55])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f72aa4b2aesm50757535ad.36.2026.12.22.08.52.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:52:16 -0800 (PST)
-From: Punnay Sharma <punnaysharma805@gmail.com>
-To: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com,
-	endrigo.pinheiro@hp.com,
-	filipe.rodrigues@hp.com
-Cc: zhenwenliang@google.com,
-	meatuni001@gmail.com,
-	linux@weissschuh.net,
-	platform-driver-x86@vger.kernel.org,
+        Tue, 22 Dec 2026 08:52:28 -0800 (PST)
+From: Hyeonseok Seong <gustjr7297@gmail.com>
+To: vkoul@kernel.org,
+	Frank.Li@kernel.org
+Cc: djbw@kernel.org,
+	andriy.shevchenko@linux.intel.com,
+	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 4/4] platform/x86: hp-bioscfg: Fix use-after-free in sk_store() and kek_store()
-Date: Tue, 22 Dec 2026 22:20:40 +0530
-Message-ID: <20261222165040.276740-5-punnaysharma805@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261222165040.276740-1-punnaysharma805@gmail.com>
-References: <20261222165040.276740-1-punnaysharma805@gmail.com>
+	Hyeonseok Seong <gustjr7297@gmail.com>
+Subject: [PATCH] dmaengine: dmatest: Fix rate calculation for long runtimes
+Date: Tue, 22 Dec 2026 16:52:13 +0000
+Message-ID: <20261222165213.534173-1-gustjr7297@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,125 +100,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sk_store() and kek_store() keep a temporary copy of the key in a global
-pointer, but nothing stops two writes from running at the same time. So
-one write can free the key while the other is still reading it, and a key
-can also be leaked.
+When runtime exceeds UINT_MAX microseconds, dmatest_persec()
+halves the runtime while doubling the numerator, inflating the
+calculated rate by approximately a factor of four per iteration.
 
-Each copy is only needed during one write, so keep it in a local variable
-and drop the global pointers. For a single write, the data sent to the
-BIOS is the same.
+For example, 4300000 tests over 4300000000 microseconds are
+reported as 4000 IOPS instead of 1000 IOPS.
 
-Fixes: b2715aa2e135 ("platform/x86: hp-bioscfg: spmobj-attributes")
-Cc: stable@vger.kernel.org
-Reported-by: Zhenwen Liang <zhenwenliang@google.com>
-Closes: https://lore.kernel.org/20261126023542.4161884-1-zhenwenliang@google.com
-Signed-off-by: Punnay Sharma <punnaysharma805@gmail.com>
+Remove the scaling loop and use div64_u64() with the original
+64-bit runtime. The fixed-point numerator fits in u64 for all
+possible unsigned int values.
+
+The calculation is performed only when reporting the test
+summary, rather than for each DMA transfer.
+
+Verified the arithmetic with 14 userspace test cases and
+compiled dmatest.o for both arm64 and arm. No DMA hardware
+runtime testing was performed.
+
+Fixes: 86727443a04f ("dmatest: add basic performance metrics")
+
+Signed-off-by: Hyeonseok Seong <gustjr7297@gmail.com>
 ---
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.h  |  2 --
- .../x86/hp/hp-bioscfg/spmobj-attributes.c     | 33 +++++--------------
- 2 files changed, 8 insertions(+), 27 deletions(-)
+ drivers/dma/dmatest.c | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-index 8a3e21c7d483..d6251bb739bb 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-+++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-@@ -196,8 +196,6 @@ struct password_data {
- struct secure_platform_data {
- 	struct kobject *attr_name_kobj;
- 	u8 attribute_name[MAX_BUFF_SIZE];
--	u8 *endorsement_key;
--	u8 *signing_key;
- 	u8 *auth_token;
- 	bool is_enabled;
- 	u32 mechanism;
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/spmobj-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/spmobj-attributes.c
-index 09d92369a056..7d5274e518e9 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/spmobj-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/spmobj-attributes.c
-@@ -237,14 +237,14 @@ static ssize_t sk_store(struct kobject *kobj,
- 		length--;
+diff --git a/drivers/dma/dmatest.c b/drivers/dma/dmatest.c
+index 59001e833aa2..b6059f437a44 100644
+--- a/drivers/dma/dmatest.c
++++ b/drivers/dma/dmatest.c
+@@ -20,6 +20,7 @@
+ #include <linux/random.h>
+ #include <linux/slab.h>
+ #include <linux/wait.h>
++#include <linux/math64.h>
  
- 	/* allocate space and copy current signing key */
--	bioscfg_drv.spm_data.signing_key = kmemdup(buf, length, GFP_KERNEL);
--	if (!bioscfg_drv.spm_data.signing_key)
-+	u8 *signing_key __free(kfree) = kmemdup(buf, length, GFP_KERNEL);
-+	if (!signing_key)
- 		return -ENOMEM;
+ static bool nobounce;
+ module_param(nobounce, bool, 0644);
+@@ -494,17 +495,10 @@ static unsigned long long dmatest_persec(s64 runtime, unsigned int val)
+ 	if (runtime <= 0)
+ 		return 0;
  
- 	/* submit signing key payload */
- 	ret = hp_wmi_perform_query(HPWMI_SECUREPLATFORM_SET_SK,
- 				   HPWMI_SECUREPLATFORM,
--				   (void *)bioscfg_drv.spm_data.signing_key,
-+				   signing_key,
- 				   length, 0);
- 
- 	if (!ret) {
-@@ -252,9 +252,6 @@ static ssize_t sk_store(struct kobject *kobj,
- 		hp_set_reboot_and_signal_event();
- 	}
- 
--	kfree(bioscfg_drv.spm_data.signing_key);
--	bioscfg_drv.spm_data.signing_key = NULL;
--
- 	return ret ? ret : count;
- }
- 
-@@ -272,15 +269,13 @@ static ssize_t kek_store(struct kobject *kobj,
- 		length--;
- 
- 	/* allocate space and copy current signing key */
--	bioscfg_drv.spm_data.endorsement_key = kmemdup(buf, length, GFP_KERNEL);
--	if (!bioscfg_drv.spm_data.endorsement_key) {
--		ret = -ENOMEM;
--		goto exit_kek;
+-	/* drop precision until runtime is 32-bits */
+-	while (runtime > UINT_MAX) {
+-		runtime >>= 1;
+-		per_sec <<= 1;
 -	}
-+	u8 *endorsement_key __free(kfree) = kmemdup(buf, length, GFP_KERNEL);
-+	if (!endorsement_key)
-+		return -ENOMEM;
- 
- 	ret = hp_wmi_perform_query(HPWMI_SECUREPLATFORM_SET_KEK,
- 				   HPWMI_SECUREPLATFORM,
--				   (void *)bioscfg_drv.spm_data.endorsement_key,
-+				   endorsement_key,
- 				   length, 0);
- 
- 	if (!ret) {
-@@ -288,10 +283,6 @@ static ssize_t kek_store(struct kobject *kobj,
- 		hp_set_reboot_and_signal_event();
- 	}
- 
--exit_kek:
--	kfree(bioscfg_drv.spm_data.endorsement_key);
--	bioscfg_drv.spm_data.endorsement_key = NULL;
 -
- 	return ret ? ret : count;
+ 	per_sec *= val;
+ 	per_sec = INT_TO_FIXPT(per_sec);
+-	do_div(per_sec, (u32)runtime);
+ 
+-	return per_sec;
++	return div64_u64(per_sec, runtime);
  }
  
-@@ -347,13 +338,7 @@ static const struct attribute_group secure_platform_attr_group = {
- 
- void hp_exit_secure_platform_attributes(void)
- {
--	/* remove secure platform sysfs entry and free key data*/
--
--	kfree(bioscfg_drv.spm_data.endorsement_key);
--	bioscfg_drv.spm_data.endorsement_key = NULL;
--
--	kfree(bioscfg_drv.spm_data.signing_key);
--	bioscfg_drv.spm_data.signing_key = NULL;
-+	/* remove secure platform sysfs entry */
- 
- 	if (bioscfg_drv.spm_data.attr_name_kobj)
- 		sysfs_remove_group(bioscfg_drv.spm_data.attr_name_kobj,
-@@ -376,8 +361,6 @@ int hp_populate_secure_platform_data(struct kobject *attr_name_kobj)
- 	bioscfg_drv.pending_reboot = false;
- 	update_spm_state();
- 
--	bioscfg_drv.spm_data.endorsement_key = NULL;
--	bioscfg_drv.spm_data.signing_key = NULL;
- 	bioscfg_drv.spm_data.auth_token = NULL;
- 
- 	ret = sysfs_create_group(attr_name_kobj, &secure_platform_attr_group);
+ static unsigned long long dmatest_KBs(s64 runtime, unsigned long long len)
 -- 
-2.56.1
+2.53.0
 
