@@ -1,110 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934154;
-	b=cycGGGfCuBcnpzWG8rRjLvqZeghqF9wOrQvD4RJRbreRlZKP3gRCwq7hG8ALYvvbKyx2
-	 czdoltj6O6Q5SkPjWFjNmJOCDtaHBbt4tBV3CukmxfOT0vHSlNQLxgXvKnMiI8Gjz4mw1
-	 93JZxHMeM7EKAUxL5ITBJ/lL9lx8BSHMB+cIWNG+RSWY8h4fcpTb5KGcQubgwVil2JifG
-	 k8pUbaKebWlsxCQLqsfbbW6B463GtYf/yqRR3yMI1bcs7pL1fA2Rq6tskAZUe6LqjHf5m
-	 OeOqlz2vCBCiWlyjoUvpogXdGiHZnSCKSW0jMFOLKd7Hhnv+p9Eoki6mzUekQ6sUwXw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934154;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rdZI3xYzL02E4KSeqskT0C8iDUJafHtv8BC6IW7adsE=;
-	b=kGTJLhsYjR8P2GJvOh6WlrktoRqPsPap0nJijxrCqgOxq8Iu8PAcqylwP7lcwnQFfz+l
-	 zJyWfvoBG/Cpg7aLg3F+ejs3rpVY2bpsXlbMppGv8wMGjYJQ32GCknmw+KT3qIXkawYG7
-	 386t54n3OdPNbPmAm0WVhmdOTmPOGdSHaIAHqSKUQHxIxm0YTunl7XrDf4AH9iOl493qI
-	 XaoTVN0SA6igev/wWgsPFl441fhzbvmF2pCop4ID4AeyzrD9z/alri7XJ4QDoYNSNJOG8
-	 bsMVqT96pfOGrdo0TrnEIsmxYh/HIsJQ+VrqXT6KqVPidFUOs46WjHnn3+m1kwVmoig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KS85hYUm;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797934170;
+	b=xv1PDctcZ7mEDoEwNdBX/O23urIaTKbjUY1OxJW0AwzfrsrC5hozXLs15KIZ0hKav3Go
+	 8xcySZxPlHIMBSW0FHHFMCLk56B7hcrVqV57I0flnWDkAQDYSsKWj0v1J4opEpLLbQsQT
+	 XTdkjwLFWgDOdnam5NgcE9cdBoXTEU7jfgzC6YLzsqb0RNw/vFMPYrqqqt7hy5FIXUKjb
+	 kj9shAOT2DrWhyV/Bqi34ZfsCO3+0ZJHk2pUxkc3Ov6KpMHxd5GzyqnnPWgf+PSxaZ52l
+	 dYDjvg+/z2nsBgsRgGd1rXef4LSSRAfIzq+B6eXXlV9PiDrqYTN81gE0Wah2scEhgMg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934170;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=wH3g7r0tBOzrwcHtvHsrXgzmELQgOeOelDkmJXTprh4=;
+	b=Ssp78XSFhNrOonCgVVHeSNVsbAirz0jdpraLn1NFgH6jqd2R23YY4XQUA4OwG1CRZxre
+	 hkWe5yc+kNcoP+xDP7QdQ4boxNLQzH10gScY9Vn8taA3xKeTNBIHXOA55S1WyAMpX8Sgr
+	 jEZYrDFpmb26Wcc+dn5+Mi3kUep7c1tFVtOLaQubykowvxA+dFlxYGOcY4NXSTA+S/tkB
+	 GhFf1hZeJ8BTdzoAu+ZIRIWEaST64Npi7wKa//oK6bE8ar0kX+/F2QS3C/UBmTl1JvBvN
+	 5Gw3M1IIOicyV8dwMKzLbFhm2bxs/D0sYeKdA5hCh1Qdj0k16Qo4vp9+dZx/sSba4fQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HSiG0rtU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F26606A336
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:09:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73F26606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32517606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:09:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32517606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KS85hYUm
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso427716b3a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:09:14 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HSiG0rtU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797934154; x=1798538954; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rdZI3xYzL02E4KSeqskT0C8iDUJafHtv8BC6IW7adsE=;
-        b=KS85hYUmV6AnucMGx2vWdXD0zNGuEL4UrH5Jsi0odFftlIoMszUojGTpui78gLCC71
-         hSd6aDtYzyOIK8nPJZEL5P5LHx5u9IP/wPyvn2qeIzVzKx+0tO3W9xJzzSXZuCkXrGuv
-         kiTedYXDASrvYx9yO/jssYpU0MDmXQDH+S/GWwfuvXgTprjAnFB9INHWWnOK5Zqw/Ltc
-         s6JqFzE2dH0yWRmmQ0utOtw0mMPGWG/7i68CPSDTOtSYXcbDJxEp3licw+5vbCbMeulw
-         3FfreQFVkxNI0fzlJPhHBDA6sasA3RfuVW1deLTV4VicEATYlY3eIsZaYS4KSpnyTLKY
-         csgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797934154; x=1798538954;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rdZI3xYzL02E4KSeqskT0C8iDUJafHtv8BC6IW7adsE=;
-        b=VEIXCYX+XaW+PQZjtlGjpyehzhRfkVh0a5oS6AXTS7rGrOMx0hwzIV+nzi8k8bQGB5
-         QyCQyTm0Hi4E5oAFb9/MXY5zUBHpsA/XfWETAS9VzpoESWAiKVn08ZPK/zY56irhDMOE
-         xBqlRxU+uLIfRCtJfETZA8vevWDsntxBtUfZXUQEJZg+8n/17A+c+QsZQqeAzCHeYW0u
-         9Wuhl9X7A2oBUHSLXcJ+mjUtfriKynipkufrUG+OlTsF/HkXk6Tc3mFdCkLamSulvaGz
-         Ys18bIpV78/t3Qa4mjiFVQ5tMa5pSx0nGkbjr/bWtvJS6ZQITH/lJuqvKOlKGF0TyEf6
-         J80A==
-X-Forwarded-Encrypted: i=1; AL+hErGlAfOimaFBfxqw1R8oO1GtOnglJTQ1fv599lE2Ilq85lw9CJdvQo/RMuIA995LU5N2ZnKtVboSPh9Ccb8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+u1PwlbIZvyAitCZq7mBQ2k3mHtfmxUSQVa51JvsEY9kYN/OE
-	BnIA5lbQifWQ1pdo984719VXaUlXAsYBNE0INFIeWySsjHlYZMxI0kwr
-X-Gm-Gg: AZFdTZfxcjT4NOCx6Xi7ofmvddAFKPIYJ1r4V8vXlIMxed89mv04brN4m98UGiJOUHU
-	9cc+tfq1vKWn6V8MJ2cz7veKGxGOkiMcI3IMhEwpUWl4DQ7Ks1gUYmm+3aEJCfOsk9ZjWM60yst
-	LzSgc/l6bK0ACcLckAoL9Y4CNx4Y45YzQVvdzT9Wb5IxTqfDlGGwsaF3owkzJUFuh9yvdkIV6qi
-	WS/NY8LflYt50Iu9LO2x9vZGuk8WRGvzLkclypYJNyMkVMcb2tDmIflnSo2t/d4AUilQ/PMMsA5
-	ilOm1bRGX8ImXIHTIfVOrUkpt7mVvGR5kMA0pWek4Pgu02gqCcdEeoSn5t4t5fWhNMvaUCTGWSN
-	fwN8NFCDPuhpoWqjSavFqR1zHn+SwTefYDND5Ll1yF+vurSuL1IijEcirHUpxWnesLNleSQfnZE
-	LSxA7/cMp7CA57GS7i7lfNYRPuDJBYt11c957D6Sbr4KhDJxgT3pVYB9xQz+uMnDjlUN4GIsF9s
-	iTzSNM7f5w+GDPmq1d9hj08bMu3/S1d7jLeIkKgQNzPlnztdFBShgJeFc7u/W9HuF4+0u/G8VCy
-	KQrOF5nODEiPYn7Qe8qSvU5bLYAT+FfAwVvXYwiUxIo48aS6udDE1uqflrZapmJ/pB8FcxBGasY
-	80HQ=
-X-Received: by 2002:a05:6a00:4654:b0:8d8:35fe:f54 with SMTP id d2e1a72fcca58-8f274d7997cmr1607705b3a.32.1797934153320;
-        Tue, 22 Dec 2026 02:09:13 -0800 (PST)
-Received: from localhost ([2.27.148.108])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626801bsm7951244b3a.31.2026.12.22.02.09.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 02:09:12 -0800 (PST)
-From: Han Gao <rabenda.cn@gmail.com>
-To: Han Gao <rabenda.cn@gmail.com>
-Cc: "Junhui Liu" <junhui.liu@pigmoral.tech>,
-	"Guodong Xu" <guodong.xu@oss.qualcomm.com>,
-	"Yixun Lan" <dlan@kernel.org>,
-	"Rob Herring" <robh@kernel.org>,
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>,
-	"Conor Dooley" <conor+dt@kernel.org>,
-	"Paul Walmsley" <pjw@kernel.org>,
-	"Palmer Dabbelt" <palmer@dabbelt.com>,
-	"Albert Ou" <aou@eecs.berkeley.edu>,
-	"Troy Mitchell" <troy.mitchell@linux.spacemit.com>,
-	"Alexandre Ghiti" <alex@ghiti.fr>,
-	"Anup Patel" <anup@brainfault.org>,
-	"Inochi Amaoto" <inochiama@gmail.com>,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	"Guodong Xu" <guodong.xu@linux.dev>
-Subject: Re: [PATCH v2] riscv: dts: spacemit: k3: Mark the ACLINT SSWI and MSWI nodes as reserved
-Date: Tue, 22 Dec 2026 18:09:05 +0800
-Message-ID: <20261222100907.4023978-1-rabenda.cn@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261222100347.4022361-1-rabenda.cn@gmail.com>
-References: 
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797934171; x=1829470171;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=wH3g7r0tBOzrwcHtvHsrXgzmELQgOeOelDkmJXTprh4=;
+  b=HSiG0rtUhW7+oTf/NzoXGXc5hi9VxErXr3CVLssb7dIJ7rhALX1UcVab
+   Mr8cU5fXDIPXkCN73BNV4IHG+UBSW+jnjtx2MUY3qmN5wz1tFlTAugZnu
+   3VlyE6lhkj+2faJDJ7OM7XPTDQlfYab+I3rhsXtYFq6dCJKyXT5V6lcx8
+   y1J+KgvEZdh9yWJE5eDnVbwcmGYE8Xz+ZVvNm45YYEfe4OnEAhLOhoS50
+   1o5YT3/LDDuCtNA/bki0/QLl1QaLksT0vsGeGD0XZFWpqp5UE93Sp0riv
+   A4dabxlyGUcng1WsnO0K+yZqJb68pMZnm3bvdZ7Mdi/BkphNScX49vxOg
+   Q==;
+X-CSE-ConnectionGUID: FI2910HMRyKeL6Pc90DExQ==
+X-CSE-MsgGUID: dL5GwY6YTFeniiGygcTzPw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6923681"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="6923681"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 02:09:29 -0800
+X-CSE-ConnectionGUID: z6IvjaWYTKG5oNaS8cq1nQ==
+X-CSE-MsgGUID: eXz3BKaDTk+eBqZ1T+iCPA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="19254136"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+  by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 02:09:28 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 02:09:27 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Tue, 22 Dec 2026 02:09:27 -0800
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.32)
+ by edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 02:09:27 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KqkJwWvNnxKll7IXqO5Mgq/N9hzgFDPKDtSbczm8w1Gq/Mc70T1admfdKYyaWrfWXc8MzfG0hJnaIe+QD3mbSA+2xzWshsgikSRDvJH5yjPjU0VU885KyQjU2p71+t9lS4REPZJR1e9REN/yYeNswZpT5XdG3TfhClZJipGw89S38bXvU+bnvJFooUDTlu2NF0g+8KLJa7jlrAU8G/N91I7S79OxQJzdD+35TFkPRQWHno7Em469JWKQL9EN/FQRKc49oKBVCOKpLGVqekkoqT1OGnRp3UCHULF6LU7tyMXVEoHkAWFz0AlI4YIC+alJzzgsSVdi4bAjLUR3FO0Xrg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wH3g7r0tBOzrwcHtvHsrXgzmELQgOeOelDkmJXTprh4=;
+ b=U+tlIATtbw8sO7tbO0nysHpezvirNm/Dp6jRpqE1Q7NmpBnw26+qTbTEF9cwq9+H9o6fDrl6bucw+DkgJ2WMqyf1ZLFZ+utt8bjSYt1g6Ffm7V8lthVoMokYt+hWxIQG06LOpajIelGiGPIXhPs+VahIkcR1Q5IheYjU87OpuDUcGce+Ce+Vrd/u996LxUvIGanfymd22dPvff7tTJfX2YV/hEdil7GC/nZI8LL1xfLXVVpPOosYGQIU2DvexToYNyAZp3KGRJ24DrnocP0o11RuP9LeaNFLcZfnqSJXlAAmT0jC77X5+b3IF4WGFebAe8tmHAICEfzVxASDDQtgSA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from PH3PPF67C992ECC.namprd11.prod.outlook.com
+ (2603:10b6:518:1::d28) by DM4PR11MB8202.namprd11.prod.outlook.com
+ (2603:10b6:8:18b::6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 10:09:24 +0000
+Received: from PH3PPF67C992ECC.namprd11.prod.outlook.com
+ ([fe80::a673:e02e:5d92:5ee9]) by PH3PPF67C992ECC.namprd11.prod.outlook.com
+ ([fe80::a673:e02e:5d92:5ee9%8]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 10:09:24 +0000
+Message-ID: <2a95daca-f064-4a72-912c-822a8912c65f@intel.com>
+Date: Tue, 22 Dec 2026 15:39:12 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/xe/svm: Wait for unbind fence before unmapping
+ pages
+To: Li Sheng <wirsbf@gmail.com>, Matthew Brost <matthew.brost@intel.com>,
+	=?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	"Rodrigo Vivi" <rodrigo.vivi@intel.com>
+CC: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	<intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+	<linux-kernel@vger.kernel.org>
+References: <20261222095349.2614445-1-wirsbf@gmail.com>
+Content-Language: en-US
+From: Himal prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+In-Reply-To: <20261222095349.2614445-1-wirsbf@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA0PR01CA0022.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:b8::7) To DS4PPF691668CDD.namprd11.prod.outlook.com
+ (2603:10b6:f:fc02::2a)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,144 +137,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH3PPF67C992ECC:EE_|DM4PR11MB8202:EE_
+X-MS-Office365-Filtering-Correlation-Id: c634a587-96c6-4a82-98cc-08df6013a66e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|18002099003|22082099003|10067099003|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261026140227099003|261102123227099003|261009223027099003|6133799003|11063799006|56012099006|5023799004;
+X-Microsoft-Antispam-Message-Info: WjLqDtui44dvQ1+2h2TZhc7TbQJZvtS1737EfiHDc/gHLmOWqrje5xiVNFEiJ0pESka9nh9fx22gnDg9CKiS/rP5l9qylUPvawRyeY73po0JMOy1zDrqy9ic9B8cgdTYmEt7EhQYReWNnlzA8XusXw/TtfEjqBOH3E5iTXsIFWuxnCHu85501czp1oScuW8GG2MaVEECEjL61BMvQZmfeH1fvpjfqxbOGyS3PfgcFVl7VQyy9J/lJg97ldm2A3mDI/74yCbSTdb8UPCB3zf8mkYjQgqftLSikUkGswPKyAYOb3FMyOAmPKcX6ubUI5MC9RbY3ZZjBJCM6KD95rDsRr+YYRfuJ0TLItaKUWutLas2Jur80t1E5W4Mx1R3EG59HG5XRsAjM3n7PAgrK2u47dWGnmACBK9pWg+0a5tvkt/oPLWmH5eeAWE8+PJK+j3jYZ34yJS2r5LpH7hS5vPYjwcC9q0OIxdIc26g4KPXFYslrFUeEebypbCQtM7X8GqfXV3Lxul5RtyhXNvaHxU2K+ym3WQ5XbZir6SolBh8z4UeA4JFCj05gxjcrEi1YUgF8N4KxuQ2vzQsKwl/8OWjeFSBJfOWBT0R/zbyBwfszBE=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH3PPF67C992ECC.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(18002099003)(22082099003)(10067099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261026140227099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(56012099006)(5023799004);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Sng0aDBiYk1OcU9QMmZJRXpNa0F3c3lCaTN4ekwvV3ZLanpZdTZ2Vm1laTFZ?=
+ =?utf-8?B?VGZxbjZLd2duVGlEM29CZXg3dFJRVVBxWXBzUTJYNXJJay9ZWXZ0VGNidXFJ?=
+ =?utf-8?B?SGlOZ05PWk9FenhSQ25WWmdHUnJBZnNHN212QWorNlF2MGFWb1YvMXNXUnFM?=
+ =?utf-8?B?dHloT0RFY3VWUWs1aDFOSDZ2dnJCbGJPNzF2WjBBdnNsYnQ0NEdvbzMybUEx?=
+ =?utf-8?B?S3JJRVJxRXJZVFc3S1M1YXIrdTRDZFJnVDFsTzhGWUNXbC8rallQM1F2UVFt?=
+ =?utf-8?B?Z1Zac3FmMWxsbmpZWDR3Wjg3eUJXRFlRclp4N2hLMFhHY25ROWNObkFsVWli?=
+ =?utf-8?B?eENlSTBrK2J6MHFFL1lOS2h1YVBxc2VhR3Y1aG5LZEhtRDBkRjh5TXdhMzZn?=
+ =?utf-8?B?elVveWdlRFlKV090T0NZcndaNFBkZ1AxZmgwaFlwZDlFN2srZURuSmdWOStW?=
+ =?utf-8?B?dGxZQ1J5RVBKalhrbHI0VjZ3dTV2TjNpeEJvem1kM0lhRlYwUjg5NjdwRndN?=
+ =?utf-8?B?ekIrbUVqOTlVYW9kUWNpbDlGN3N5bzM0TjU3Zml0SlpIdW5EcmJOSTQ1aTdB?=
+ =?utf-8?B?UWZOeGVQQXRDenlPa0pPd2FBQmRsU2VWaElDVnFmZlUybXVMbUpXcVVvSzlI?=
+ =?utf-8?B?ckNCVkVXRlR6eWpIYjNJUnY2SWFhN3lCdGJDY1RYa3o2OUx3UllmVnZnM1NN?=
+ =?utf-8?B?Q01IQmlCRzdUL3ZKSXRidmhwQ0RzWFBramQ0NVA2MTYrSlJxZVpiNGFqRHVG?=
+ =?utf-8?B?VFYwazJWZ1pZQmt0UmVFWEdpYWlUbG9iTTIyWWFlLy9NRUpYVXlrS28rVG5o?=
+ =?utf-8?B?emV2aVRUVFR4cGY2cHphaUlKZmh4a0IzQURoSXlSQmVWa1RCVVpWU21VZTJW?=
+ =?utf-8?B?QSt5a3dMY1l3SktXeVQ3bUI4dVpsUk9aYjRTQXVQc0xhYi8zQjZsRUNoaVgr?=
+ =?utf-8?B?emw1WldBNjh1MUJqSEdmUi9IN1BYMzFQSDVkajRSRjRKZmE1cTUyaytRS3VH?=
+ =?utf-8?B?M3lOVUlqTThROGhZZjhlb0N3VkJPMllPUnVMUGsxclNSMzcrT3FuRDRuczhX?=
+ =?utf-8?B?YkdoVnZ5ZW54ZGo2aGlYa1d5aU9pK3NCMkJvZDVzTm5wb2tveXJUdFBTNmsv?=
+ =?utf-8?B?ZFQxQUY5cjVNMkIvaXRvdkRqdUVNeXpTQU4vNmNMWkxOMjhlTmRzR0xobkYz?=
+ =?utf-8?B?R0NvcEVNbm9xdE5sYXhsa3JiZFZvaUplb0E0NjgrYTlMcUdrNGt0SGtaLzMr?=
+ =?utf-8?B?cnFuYS9GR0t0OGRsWVQwdlJ2RTFWSGFpcVROUjRubmFRSjRYREw4MmJIT2oz?=
+ =?utf-8?B?cU55dEtXblB5OFl5T1B6NEZpNnlEOSt4UHFkNzR3UDFnYklocDFPSEpPNjBh?=
+ =?utf-8?B?NXhUajdSUDcza2R1Z09UOWsxRzNxSDVMTUlKV1N3UC8zNk9vemcwL0Z4UHhn?=
+ =?utf-8?B?Q3k1Z2Q5Q0tJSjUyRTQ1bUZER3pFaFMvL3pwOWxxOXF1K3B0NldrMHlMQTBM?=
+ =?utf-8?B?b2xieVQxVDNTNEZsLzM1SmJVSXQ1ellvamw1VEhqejdWWlROZEVmbGxUV2tm?=
+ =?utf-8?B?OGFRWVVURC84Sko4bDdjWE5EbnNNOVhzNEgyQVZUc2pQR2JvMng5T2JFbFo3?=
+ =?utf-8?B?eDBob0pYZWZrWFUrVUMxemZwRWRQMU9oSW9QbWUxZFQ1MDkrQTRBWUNISmxH?=
+ =?utf-8?B?RTc2U1lZdWNLclR3c2RWalhUcnU0ZE5wa1hvZ2dpaDZPZWh1ajcrZVFaek9K?=
+ =?utf-8?B?MkpGL2NyTGsxZ3pmekdxODJ0eU54VDlBS2x4YXBibDlxZUMyc0d1bGh2VlUx?=
+ =?utf-8?B?QXVIT2lLU3JUUllXZlA1MW4yVThxVUpEMlZOVmErZkdsZDNSR3lweS9NeUhj?=
+ =?utf-8?B?d1FBWVBSSUczWEphZmRGTytLZHVZVGphMTUxb2dNU2J2cmJMeVJjS1ZxMlNx?=
+ =?utf-8?B?U3dMOTZ6Zm9nVzY4SFAxaUVvN2ZrYUxHUkU0UVVQYVNFVENjK29BZWhUWis4?=
+ =?utf-8?B?cTd4ZStWbElUSk91T1RVcXpxTG9NSEszYXkraUNxZE1LYitEbjhVQUp6WjlM?=
+ =?utf-8?B?L2ZTdHk4bWpkQjkzWExacWM5WG1BU1ZIK1FzYWdsbEhYR0s3TFAwaDh4UmNO?=
+ =?utf-8?B?eUVHWVc0Y001Vjl0aWhsRkpSWDVwMm9sWENrQzB0akM5bCs1NDByZUJWTThw?=
+ =?utf-8?B?L3orMTY1UkU4cTBYWlFtOWZMTGUwSEZucUdEQnk0L1IyR3dqV2MzR21yTGhN?=
+ =?utf-8?B?NG1jTG5lbHE4alJ3VzB4UEF2ZkVvUy9HMmM1MFJ3TGQ5WC82dUd1bURQVzJF?=
+ =?utf-8?B?TWM5ZGpYdUI3bjYwM1BBd3BzbStxR3VRZzFvd3l0VUNwMDZ5Wmw5R3h4T2lF?=
+ =?utf-8?Q?ODVHYeQUNcwguTsc=3D?=
+X-Exchange-RoutingPolicyChecked: njl6cXyHbs2AvXL46N8i7a0CNfSOURVpJNCnj3SVJakpkhpXTHmDASaOK5dKx/tOAXGjMX7VjAlT7mByNSgU2H0rX9QmHsnh09Bj3JBX3kyrlbKmnzh3XbDtZUysUrtice9+aKUGVtXRexKlKZOxaWkSIoB9D4OEH0rTekRv7Lg1wEfbmJw+3afobSjHGD59pRoRAZvGeteA/dxqWYOqyfq+ZOW7etYm2vVQqx78Bg5+qX2IsuhtxVSadJ+off2VpavpQTJph7etKhoT+LPZCEKnclIevOrFD7qEz/FteTuNUWsHeH4FGuEvmm0+vw/Fsygxgf2p7va0+Oujay1MFA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: c634a587-96c6-4a82-98cc-08df6013a66e
+X-MS-Exchange-CrossTenant-AuthSource: DS4PPF691668CDD.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 10:09:24.3892
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 2R0LDZf7UYU5+1R5tTG8z9lY/LKAkn55/abwakwSHefxva8LrGbfUMz0G6uHHYQ9v4M/5cmsvvSZ8hjSQ33xxmEQr3PtoaDbBmdN7BzYgE4=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR11MB8202
+X-OriginatorOrg: intel.com
 
-On Tue, 22 Dec 2026 18:03:53 +0800 Han Gao <rabenda.cn@gmail.com> wrote:
 
-> Hi, Junhui
-> 
-> On Tue, 22 Dec 2026 16:51:46 +0800 "Junhui Liu" <junhui.liu@pigmoral.tech> wrote:
-> 
-> > Hi Han,
-> > 
-> > On Mon Dec 21, 2026 at 11:08 PM CST, Han Gao wrote:
-> > > On Sun, 20 Dec 2026 07:22:16 -0500 Guodong Xu <guodong.xu@oss.qualcomm.com> wrote:
-> > >
-> > >> The K3 has two IPI devices in each of S-mode and M-mode: the IMSIC, and
-> > >> the ACLINT SSWI or MSWI [1].
-> > >> 
-> > >> In S-mode the kernel uses the one whose node comes first in k3.dtsi.
-> > >> Today that is the IMSIC, and with the SSWI driver built in
-> > >> (CONFIG_ACLINT_SSWI=y) the SSWI probe fails on each boot:
-> > >> 
-> > >> [    0.000000] riscv-imsic: interrupt-controller@e0400000: providing IPIs using interrupt 1
-> > >> [    0.000000] irq_aclint_sswi: unable to create muxed IPIs
-> > >> [    0.000000] OF: of_irq_init: Failed to init /soc/interrupt-controller@f181c000 ((____ptrval____)), parent (____ptrval____)
-> > >> 
-> > >> With the two nodes swapped the IMSIC fails to initialize instead, and
-> > >> the devices behind it get no interrupt.
-> > >> 
-> > >> The IMSIC is the IPI device of the ratified AIA specification; the
-> > >> ACLINT SSWI specification was never ratified [2].
-> > >> 
-> > >> In M-mode the firmware uses the IMSIC: U-Boot sets the mimsic and
-> > >> maplic nodes to "okay" for OpenSBI [3], and with both the IMSIC and the
-> > >> MSWI enabled OpenSBI reports [4]:
-> > >> 
-> > >>   Platform IPI Device         : aia-imsic
-> > >> 
-> > >> Mark the SSWI and MSWI nodes as reserved, so that the IMSIC is the IPI
-> > >> device in both modes. The MTIMER node is not changed.
-> > >
-> > > Out of curiosity, why can't OpenSBI handle this dynamically via FDT fixup by
-> > > marking it as reserved?
-> > 
-> > I've not checked the OpenSBI code yet, but even if OpenSBI does this, users
-> > may provide a separate FDT for the kernel rather than reuse the one passed
-> > by OpenSBI. And U-Boot may not apply the same fixup to the kernel's FDT.
-> 
-> When this DT is passed to OpenSBI, what action should OpenSBI take?
-> Should it simply ignore the "reserved" ?
 
-My point is that OpenSBI should be the one to decide this, as whether it is
-accessible to S-mode can only be determined by OpenSBI at runtime.
+On 22-12-2026 15:23, Li Sheng wrote:
+> __xe_svm_garbage_collector() calls xe_vm_range_unbind() and immediately
+> drops the returned dma_fence without waiting for it to signal before
+> calling drm_gpusvm_unmap_pages().
+>
+> When __xe_svm_garbage_collector() was only invoked after
+> MMU_NOTIFY_UNMAP, xe_svm_invalidate() had already invalidated the GPU
+> TLBs and unmapped the pages. However, xe_svm_unmap_address_range() now
+> invokes __xe_svm_garbage_collector() directly from the madvise path on
+> ranges that still have valid GPU mappings. In that case
+> xe_vm_range_unbind() queues asynchronous page table unbind and TLB
+> invalidation fences, so dropping the fence allows
+> drm_gpusvm_unmap_pages() to tear down and free the IOMMU DMA mappings
+> while in-flight GPU accesses may still use them.
+>
+> Wait for the unbind fence before calling drm_gpusvm_unmap_pages() when
+> the range still has active DMA mappings. On the MMU_NOTIFY_UNMAP path,
+> xe_svm_invalidate() has already cleared has_dma_mapping, so skipping
+> the wait avoids serializing pipelined garbage collection unbinds.
+> Because range->lock is held, has_dma_mapping cannot transition from
+> false to true here; a concurrent invalidation can only clear it via
+> WRITE_ONCE() after completing TLB invalidation.
+>
+> Fixes: 6ad887f378c8 ("drm/xe: Allow CPU address mirror VMA unbind with gpu bindings for madvise")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Li Sheng <wirsbf@gmail.com>
+> ---
+> v1 -> v2:
+> - Only wait on the unbind fence when range->pages.flags.has_dma_mapping
+>   is set so MMU_NOTIFY_UNMAP garbage collection stays pipelined
+>   (Sashiko AI review).
+>
+> v1: https://lore.kernel.org/dri-devel/20261222092808.2602344-1-wirsbf@gmail.com/
+>
+> Compile-tested drivers/gpu/drm/xe/xe_svm.o (x86_64 gcc, W=1); not
+> tested on Intel Xe hardware.
+>
+>  drivers/gpu/drm/xe/xe_svm.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+>
+> diff --git a/drivers/gpu/drm/xe/xe_svm.c b/drivers/gpu/drm/xe/xe_svm.c
+> index 0a2e2f847..cd73ca603 100644
+> --- a/drivers/gpu/drm/xe/xe_svm.c
+> +++ b/drivers/gpu/drm/xe/xe_svm.c
+> @@ -310,6 +310,7 @@ static int __xe_svm_garbage_collector(struct xe_vm *vm,
+>  				      struct xe_svm_range *range)
+>  {
+>  	struct drm_gpusvm_ctx ctx = { .in_notifier = false, };
+> +	struct drm_gpusvm_pages_flags flags;
+>  	struct dma_fence *fence;
+>  
+>  	range_debug(range, "GARBAGE COLLECTOR");
+> @@ -327,6 +328,10 @@ static int __xe_svm_garbage_collector(struct xe_vm *vm,
+>  			drm_gpusvm_range_put(&range->base);
+>  			return PTR_ERR(fence);
+>  		}
+> +		/* Pairs with WRITE_ONCE in drm_gpusvm.c */
+> +		flags.__flags = READ_ONCE(range->pages.flags.__flags);
+> +		if (flags.has_dma_mapping)
+> +			dma_fence_wait(fence, false);
 
-> 
-> Thanks,
-> Han
-> 
-> > 
-> > Best regards,
-> > Junhui Liu
-> > 
-> > >
-> > >> 
-> > >> Suggested-by: Yixun Lan <dlan@kernel.org>
-> > >> Link: https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e14@pigmoral.tech [1]
-> > >> Link: https://lore.kernel.org/r/CAAhSdy3Rmhhv5uzOzCT_B3EzQiXgV1FejZQbc5sLpwwFOXd5cg@mail.gmail.com [2]
-> > >> Link: https://patch.msgid.link/20261116102653.36927-2-e@freeshell.de [3]
-> > >> Link: https://lore.kernel.org/r/DNIWWR161JUA.3ERM361S3S0A8@pigmoral.tech [4]
-> > >> Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
-> > >> ---
-> > >> Anup gave the same advice on Inochi's RFC for a priority among the IPI
-> > >> devices [5]: for IMSIC based IPIs, disable the ACLINT SSWI node.
-> > >> 
-> > >> The MSWI part is not tested on my boards: they run the vendor firmware,
-> > >> which has its own device tree. It relies on Junhui's test [4].
-> > >> 
-> > >> [5] https://lore.kernel.org/r/CAAhSdy3LxD2-yuvRfbuRxyZdYLQe74PjDi5yDqLpLMdFFq2-KA@mail.gmail.com
-> > >> ---
-> > >> Changes in v2:
-> > >> - Drop the RFC tag.
-> > >> - Use status = "reserved" and add a comment (Yixun).
-> > >> - Mark aclint_mswi as reserved too (Yixun, Junhui).
-> > >> - Commit message: updated to state that the node order decides which
-> > >>   device provides the IPIs. In v1 I mentioned an access fault with
-> > >>   irqchip.riscv_imsic_noipi, but it came from the vendor firmware and
-> > >>   is gone since v4.0.7 (Junhui).
-> > >> - Link to v1: https://patch.msgid.link/20261204-k3-dts-sswi-disable-v1-1-a852d915128f@oss.qualcomm.com
-> > >> ---
-> > >>  arch/riscv/boot/dts/spacemit/k3.dtsi | 4 ++++
-> > >>  1 file changed, 4 insertions(+)
-> > >> 
-> > >> diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
-> > >> index e89d2cc5ca8cc..93e10c15a6cba 100644
-> > >> --- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-> > >> +++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-> > >> @@ -1474,6 +1474,8 @@ aclint_mswi: interrupt-controller@f1810000 {
-> > >>  					      <&cpu2_intc 3>, <&cpu3_intc 3>,
-> > >>  					      <&cpu4_intc 3>, <&cpu5_intc 3>,
-> > >>  					      <&cpu6_intc 3>, <&cpu7_intc 3>;
-> > >> +			/* Not used: the M-mode IMSIC provides the IPIs */
-> > >> +			status = "reserved";
-> > >>  		};
-> > >>  
-> > >>  		aclint_mtimer: timer@f1814000 {
-> > >> @@ -1495,6 +1497,8 @@ aclint_sswi: interrupt-controller@f181c000 {
-> > >>  					      <&cpu2_intc 1>, <&cpu3_intc 1>,
-> > >>  					      <&cpu4_intc 1>, <&cpu5_intc 1>,
-> > >>  					      <&cpu6_intc 1>, <&cpu7_intc 1>;
-> > >> +			/* Not used: the IMSIC provides the IPIs */
-> > >> +			status = "reserved";
-> > >>  		};
-> > >>  	};
-> > >>  };
-> > >> 
-> > >> ---
-> > >> base-commit: 9606889b9da76bfb92eb711088e0b26902b72bdf
-> > >> change-id: 20261204-k3-dts-sswi-disable-ee9df877e306
-> > >> 
-> > >> Best regards,
-> > >> --  
-> > >> Guodong Xu <guodong.xu@oss.qualcomm.com>
-> > >> 
-> > >> 
-> > >> _______________________________________________
-> > >> linux-riscv mailing list
-> > >> linux-riscv@lists.infradead.org
-> > >> http://lists.infradead.org/mailman/listinfo/linux-riscv
-> > >> 
-> > >
-> > > Sent using hkml (https://github.com/sjp38/hackermail)
-> > 
-> > 
-> > _______________________________________________
-> > linux-riscv mailing list
-> > linux-riscv@lists.infradead.org
-> > http://lists.infradead.org/mailman/listinfo/linux-riscv
-> > 
-> 
-> Sent using hkml (https://github.com/sjp38/hackermail)
-> 
+LGTM.
 
-Sent using hkml (https://github.com/sjp38/hackermail)
+Reviewed-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+
+>  		dma_fence_put(fence);
+>  
+>  		drm_gpusvm_unmap_pages(&vm->svm.gpusvm, &range->pages,
+>
+> base-commit: 4c07419defdb41806bfb8d0d94264ac6e7ac76b9
+
