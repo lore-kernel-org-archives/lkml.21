@@ -1,79 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797931790;
-	b=rr2cfmnl7Xoo2iXf9kBmvSGstP4K1QqcE5M9u4nDUx0fZTEGdsGcyoxbKyaSATQVQyiS
-	 z5PoEdvj40ef3Qz1lmiVNYybXp6U5B0NV+o2ai49Rs0jeAV/EkDFaDmhDI4yNkkeSkLhe
-	 NsE0hExnZUvSjN8LsQSfyORn1XSDTheXPLQIHsjvpYCAepITj9PuGS89jXyp1wPkSAeRB
-	 cOY8wEuEjEdm7rVQ9tcreT0zEULL/Ty0EBUN/ZIGQZnwJNDXvCZCzqyIV65elkMXsq2+0
-	 eSD6FPHyzBPOe5YfBvmZZ9F5FV6xZc8xxs3rzy/gFe8nq+l5AQsGCUJD5J5H6cEcKOg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797931790;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wR73ciE/VRr9U7Z5BLNdg5nLgnBOsSNgYL2P5y5mNrI=;
-	b=Z2aaw3oqRt/StTjAcYPiQvDKh5eB3HCkqejd4LILe5Yr3FOAd41T7WZsv+Nsg5kD7EOf
-	 b3O10igoD+2uujDYi29ePyHP7oeLYa24K/WqJwchIg2J6CDBXMhxs0M/T/SDv7tIjShcL
-	 qWQ6sXtzmTsTbZq4khkV2acHfge68BO4ejs1fGbqZUYnsObAk+3nicj9pFUUyGWXdlpxw
-	 t1tWDhho6TNvwA0w0T/H6SicYRCnJWA7OvV1cgS7dZM7miAa1gstHxZDi1N/p3bFwP696
-	 fwZMRZOmvcqrkBOext2BG1nw3ulIJiQ4HSfCHNj6ennpoTdJYYqSlVgpbwHn6LaQRhg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AuSn24E2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C103606A334;
-	Tue, 22 Dec 2026 09:29:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AuSn24E2
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797931790;
-	b=t+T/w0epYYzBWRhM1WxrscatEAh+7bihfo/5cDM1Lnp17I///gKtMygmhKfb3IwMLnBT
-	 ApykyfE9ICwdRTdmXAjWNxii1NhSC8lqAMwapn0n6F1xF+EUmmY88sQPG/HpmFrLsFB9d
-	 s7NKHyLaAKRk/8I80ca7WZQ8CwHJgiGZfvqxcZQnMsE4q8/9JqVS349iD7UZipag1yFnF
-	 ozkK6cRGQstlKixm64xfri4IYCKlPRxPB7H5zFSJHmbz6L1/f0AAkmPafE43fWbCa5j++
-	 Syhr2qDZAKDxBMAKJpviAw6rzYIz/h61H55yn5RNqgO/ZwaSdw05XFcOxhnWs91mX9A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797931790;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wR73ciE/VRr9U7Z5BLNdg5nLgnBOsSNgYL2P5y5mNrI=;
-	b=q1V5Qg1HaDxZqrQhx8Pg60CaSR0cF88xoCaKR88YYKeyEU47CCcm3bzp3v7n35srSxtv
-	 JYyRcgEUv3e6uxoFAgfvaED1fVIXnvVXW01PGi0GfqfQ5xjQzNezA2PAg1t9fnBgMyEzu
-	 4VouxP+VjtNz73BBZOxKv1nAya5BQwStTjanh76dCvY0yLvVGyxwp5gEIjzJxp5xly9hy
-	 AUjwfli25hlsQDjcpNvu1gYmANrf0fE3SKLozF/9Iid+KSIO8ZsQ6ZEm/neTVzBjL4eck
-	 7bYClQC4EanEKZwtEIOd63qp+l28I0ckQ/OuYBynFuaI3bRbOUDA8Gsnc5lmu9Ja5yQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797931841;
+	b=1SRtuftPhiaTyuspQQuaQs/er85Da1Wj0c9/shnXnx4d20FaDb2TBGDyMyafWtCy7gOq
+	 h//I6NEj/0tV/sccSEkaJQ6l8W8Gov/yK2JwB/iBTozsik54gAvz4yhGFbwRxRP9gSSYY
+	 EDcynGhxwBcMvO7Fbf58cZILuUeZdobkjFjNksyolt/VgzoQmTrWVzfatJPtiCjCYT65S
+	 R/yy7eVr2EgX3iJIIO4SHReU0n1mjeAthx06hzYO/Mft/SFYvmpZSJJu0fmPQ2IOz16ZP
+	 63Ozh7RxKJMtSnhPH4A+eC/mLJEkl2SBdFlDhV8OFTrP+cE6i1Fryrgb6ubEHg8xMDw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797931841;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2Nkrs7+U7TuLL2jqCSP9vBBTwvAuCITKG/F1lFi5X+Q=;
+	b=ICFqUgEhLDSScVJJwodD+X7C2gWfIguDT74l2OjVyWnWA78I+TaGw19UO0yW/FfDIf45
+	 FYgpvWSWEaZl1oCM2AJ/l/xlqKrDusAAfOy0b8+e4fzCNwU5mu15DAeo69VT+L0718ZdJ
+	 mVRujJraIAGJUZIJZD+S3IVs9tw6rmyA2U2I0AIFNTa8y1/EMERb7xA93gztg9ReAp4lV
+	 VfsE28KZv+PlqH0C91hR0xTA3Wol6Gu9+5uvrNMT23hwv02TnE8hl5PqG5lkQxA0/I+NM
+	 m5m5xH12cjKVGTmff6LS2GniYY6JLXjO7zRb2Ncb3jd77/aPgK54FGZQ+bRZt52R7tw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b="u/USMmZI";
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A1BCE1F000DB;
-	Tue, 22 Dec 2026 09:29:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797931790;
-	bh=wR73ciE/VRr9U7Z5BLNdg5nLgnBOsSNgYL2P5y5mNrI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AuSn24E24jTrfNH847k4q2vApDjMPHTVDz19LdFEKUaFgXY3ntVRG6H3bnPfjr37e
-	 do7j3x3irofB7c0ZklYAZapeW4FENcSEyfmEyRy8N6KTyINU4jiibZ8CMSUoCaowH0
-	 hL24HVP8MZUcOc8LIqBMLCLxn3jvmVJCJrrZmepHkBJ0x01xaFIWhttEdDSzxwdR18
-	 QWVFz+OJdlIvFGwKjLvpaR98V6+fhH1SDL8aZ2DR+zuEZYgH3BiJh0429byJ6EDZbU
-	 wjmG5fLLA8yRdJN/Ub8uXYTIJiNs46LdrzIEfJMoF4Ckb2O6UgSklF3dyKj1Cvge1f
-	 e41/fCscprj7w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2D87C56710;
-	Tue, 22 Dec 2026 09:29:49 +0000 (UTC)
-From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 09:29:44 +0000
-Subject: [PATCH 2/2] Bluetooth: btrtl: Add support for RTL8822E with UART
- interface
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECFD4606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:30:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECFD4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=u/USMmZI
+Received: from [192.168.88.20] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 37F18981;
+	Tue, 22 Dec 2026 10:27:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797931664;
+	bh=fxwY1zjSLo/pHnTPTNgWmoNfolSF12sCn2M6GTpfyJY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=u/USMmZIUgwgEktJiG0TzkC45YOICNQbuYpg2RWuf5ipzurqWELGpvMJPDqOy7Yyq
+	 oHh1LilwTBWIFnPkb4VCU+WIs7mg59/el7HdvB/5XkkzE3d2gOg3Eo/sWXDY36CAh+
+	 17Q1SB2aaiVBlBUxIGPXuNWHGQTpiEC7AUNRUWRk=
+Message-ID: <14ae8240-f914-477f-9f87-ff54d22a4ee2@ideasonboard.com>
+Date: Tue, 22 Dec 2026 11:30:33 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,107 +54,202 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-rtl8822es-bt-v1-2-106cae069e73@gmail.com>
-References: <20261222-rtl8822es-bt-v1-0-106cae069e73@gmail.com>
-In-Reply-To: <20261222-rtl8822es-bt-v1-0-106cae069e73@gmail.com>
-To: Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Vasily Khoruzhick <anarsoul@gmail.com>, 
- Alistair Francis <alistair@alistair23.me>, Max Chou <max.chou@realtek.com>, 
- Hilda Wu <hildawu@realtek.com>, linux-bluetooth@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797931788; l=2855;
- i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
- bh=sKpYg639IrcPVfFudIu/WDU10g6B725lUKnas7XmdLs=;
- b=XQ9ivqRmQ+5hO/rGMLD4iICepD0NnYr3yNDFpJuezPdSrz0F32kZ0s+CnrdmibZOGkDxWbgqD
- 9mNq7c+P1sjCJPByBdUollxNdZWHQoXFWUsQfBstJs8d2oGd0hky1Ba
-X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
- pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
-X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
- auth_id=1898
-X-Original-From: Mayank Raut <msingh2127@gmail.com>
-Reply-To: msingh2127@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/bridge: lontium-lt8912b: Do not generate HFP
+To: Francesco Dolcini <francesco@dolcini.it>
+Cc: Max <max.oss.09@gmail.com>, Adrien Grassein <adrien.grassein@gmail.com>,
+ Andrzej Hajda <andrzej.hajda@intel.com>, David Airlie <airlied@gmail.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>, Jonas Karlman <jonas@kwiboo.se>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20250728150059.2642055-1-max.oss.09@gmail.com>
+ <5bae156e-feda-4c7e-9e6c-7b2f672b438f@ideasonboard.com>
+ <6f97318b1584081ba6fb6da2d98314ecf2706299.camel@gmail.com>
+ <b1d2964f-9fff-4a83-ba7f-43a75b23d294@ideasonboard.com>
+ <20261221164335.GA262087@francesco-nb>
+Content-Language: en-US
+From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Autocrypt: addr=tomi.valkeinen@ideasonboard.com; keydata=
+ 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
+In-Reply-To: <20261221164335.GA262087@francesco-nb>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Mayank Raut <msingh2127@gmail.com>
+Hi,
 
-The Bluetooth function of the RTL8822ES (SDIO Wi-Fi with UART
-Bluetooth) reports lmp_subver 0x8822 and hci_rev 0x000e. Its firmware
-patch has project ID 33.
+On 21/12/2026 18:43, Francesco Dolcini wrote:
+> Hello Tomi (hello Max!),
+> 
+> On Thu, Dec 17, 2026 at 02:42:33PM +0200, Tomi Valkeinen wrote:
+>> On 17/12/2026 14:26, Max wrote:
+>>> Am Donnerstag, dem 17.12.2026 um 12:43 +0200 schrieb Tomi Valkeinen:
+>>>> Hi,
+>>>>
+>>>> On 28/07/2025 18:00, max.oss.09@gmail.com wrote:
+>>>>> From: Max Krummenacher <max.krummenacher@toradex.com>
+>>>>>
+>>>>> The datasheet of lontium-lt8912b doesn't require blanking during
+>>>>> the HFP period. Thus use LP during HFP.
+>>>>>
+>>>>> Tested with a samsung-dsim (i.MX8 MM) and a tc358768 DPI to DSI bridge
+>>>>> as the DSI host.
+>>>>
+>>>> I'm a bit curious about this change. I started looking at this, as it
+>>>> broke output with Renesas' DSI (rcar-dsi).
+>>>>
+>>>> Studying the issue with a DSI analyzer showed me one issue with
+>>>> rcar-dsi: it didn't support MIPI_DSI_MODE_NO_EOT_PACKET, and always sent
+>>>> EoTp. lt8912b doesn't like EoTps, but looks like it didn't bother it
+>>>> when the EoTps are only in the vertical blanking. But when HFP was
+>>>> changed to LP blanking, we get EoTps after every line, and that wasn't
+>>>> ok with lt8912b.
+>>>>
+>>>> Adding EoTp support to rcar-dsi helped there. However, I still see blank
+>>>> screens with certain modes, and I can't see what's wrong with the DSI
+>>>> transmission. So a few questions:
+>>>>
+>>>> Where does the lt8912b datasheet say it supports LP-11 for horizontal
+>>>> blanking?
+> 
+> The datasheet says nothing specific on this regard, neither that is
+> supported, nor that is not supported. We know as a matter of facts it
+> supports it and the datasheet does not contradict this fact.
 
-btrtl already detects the 8822E through the vendor register read, but
-the IC table has no UART entry for it. It then sends the drop firmware
-command (0xfc66), which resets the controller and the H5 link. The
-next register read times out and setup starts over, in a loop.
+Everything that's not forbidden is allowed? ;)
 
-Add a UART 8822E entry with ROM version, configuration file and the
-MSFT extension, as for the 8822C, recognise project ID 33 in the
-firmware, and enable wideband speech for it.
+Yes, it works. I was just hoping that there was some text in the 
+datasheet I hadn't noticed which would explain in more detail what 
+lt8912b accepts and what not.
 
-Signed-off-by: Mayank Raut <msingh2127@gmail.com>
----
- drivers/bluetooth/btrtl.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+>>>> And last, why was this change made? I feel using LP-11 blanking in
+>>>> horizontal blanking is a bit tricky with DSI. It requires quite exact
+>>>> timing calculations, involving analog HS-LP-HS times that are not at all
+>>>> obvious on most platforms. Does it really help with saving power? How much?
+>>>
+>>> In the samsung-dsim case at least some modes didn't produce a
+>>> useful picture. IIRC the monitor showed output like it wasn't
+>>> able to sync.
+>>
+>> Do you mean that without this change, some modes didn't work, but with the
+>> change all modes (from your monitor) worked?
+>>
+>>> It for sure wasn't about saving power. I didn't do any measurements.
+>>
+>> Alright.
+>>
+>> Based on that, I'd almost lean towards reverting this change. lt8912b works
+>> fine with horizontal blanking packets. LP-11 blanking brings additional
+>> restrictions, not handled by rcar-dsi and, afaics (I haven't tested),
+>> samsung-dsim.
+>>
+>> The behavior you saw suggests to me that there's an issue with samsung-dsim,
+>> and, somehow, using LP-11 for HFP helped with this particular encoder. This
+>> is just a guess, of course.
+>>
+>> That said, the change is not wrong as such: lt8912b does support LP-11
+>> horizontal blanking, and possibly all the modes would work fine on rcar-dsi
+>> if the driver fell back to blanking packets when HFP gets small enough (but,
+>> I think, samsung-dsim would break if not improved similarly).
+>>
+>> But my feeling is that LP-11 blanking in general is just more risky (wrt.
+>> drivers supporting it correctly) than blanking packets, and its only point
+>> is to save power.
+> 
+> I have not a hard reason to push back on reverting this change, but I
+> think we should not trade a regression for another one, no matter when
+> this is coming from. I'd like to do some test to verify if the issue is
+> still there or not. I should be able to find a little time this week
+> before leaving for vacations.
+> 
+> If we revert it I would not backport it to stable.
 
-diff --git a/drivers/bluetooth/btrtl.c b/drivers/bluetooth/btrtl.c
-index 35a2c9d3380c..c3f1e8b1fc78 100644
---- a/drivers/bluetooth/btrtl.c
-+++ b/drivers/bluetooth/btrtl.c
-@@ -69,6 +69,7 @@ enum btrtl_chip_id {
- 	CHIP_ID_8852A = 18,
- 	CHIP_ID_8852B = 20,
- 	CHIP_ID_8852C = 25,
-+	CHIP_ID_8822E = 33,
- 	CHIP_ID_8851B = 36,
- 	CHIP_ID_8922A = 44,
- 	CHIP_ID_8852BT = 47,
-@@ -257,6 +258,15 @@ static const struct id_table ic_id_table[] = {
- 	  .cfg_name = "rtl_bt/rtl8822cs_config",
- 	  .hw_info  = "rtl8822cs" },
- 
-+	/* 8822E with UART interface */
-+	{ IC_INFO(RTL_ROM_LMP_8822B, 0xe, 0xc, HCI_UART),
-+	  .config_needed = true,
-+	  .has_rom_version = true,
-+	  .has_msft_ext = true,
-+	  .fw_name  = "rtl_bt/rtl8822es_fw",
-+	  .cfg_name = "rtl_bt/rtl8822es_config",
-+	  .hw_info  = "rtl8822es" },
-+
- 	/* 8822C with USB interface */
- 	{ IC_INFO(RTL_ROM_LMP_8822B, 0xc, 0xa, HCI_USB),
- 	  .config_needed = false,
-@@ -668,6 +678,7 @@ static int rtlbt_parse_firmware(struct hci_dev *hdev,
- 		{ RTL_ROM_LMP_8852A, 18 },	/* 8852A */
- 		{ RTL_ROM_LMP_8852A, 20 },	/* 8852B */
- 		{ RTL_ROM_LMP_8852A, 25 },	/* 8852C */
-+		{ RTL_ROM_LMP_8822B, 33 },	/* 8822E */
- 		{ RTL_ROM_LMP_8851B, 36 },	/* 8851B */
- 		{ RTL_ROM_LMP_8922A, 44 },	/* 8922A */
- 		{ RTL_ROM_LMP_8852A, 47 },	/* 8852BT */
-@@ -1311,6 +1322,7 @@ void btrtl_set_quirks(struct hci_dev *hdev, struct btrtl_device_info *btrtl_dev)
- 	/* Enable WBS supported for the specific Realtek devices. */
- 	switch (btrtl_dev->project_id) {
- 	case CHIP_ID_8822C:
-+	case CHIP_ID_8822E:
- 	case CHIP_ID_8852A:
- 	case CHIP_ID_8852B:
- 	case CHIP_ID_8852C:
-@@ -1549,6 +1561,8 @@ MODULE_FIRMWARE("rtl_bt/rtl8822b_fw.bin");
- MODULE_FIRMWARE("rtl_bt/rtl8822b_config.bin");
- MODULE_FIRMWARE("rtl_bt/rtl8822cs_fw.bin");
- MODULE_FIRMWARE("rtl_bt/rtl8822cs_config.bin");
-+MODULE_FIRMWARE("rtl_bt/rtl8822es_fw.bin");
-+MODULE_FIRMWARE("rtl_bt/rtl8822es_config.bin");
- MODULE_FIRMWARE("rtl_bt/rtl8822cu_fw.bin");
- MODULE_FIRMWARE("rtl_bt/rtl8822cu_config.bin");
- MODULE_FIRMWARE("rtl_bt/rtl8851bu_fw.bin");
+Right, I don't want to break samsung-dsim, so plain revert is not a good 
+idea. It's just that the patch is not quite right considering the 
+premise either...
 
--- 
-2.43.0
+If this is a WA for samsung-dsim, to "fix" blanking packets, then the 
+actual bug is still unfixed and samsung-dsim would not work on other 
+peripherals that use blanking packets.
 
+If samsung-dsim doesn't have any limits wrt. to LP-11 blanking, then 
+shorter blanking periods will cause failures. So, if the blanking 
+packets would work on samsung-dsim, this patch makes things worse for 
+samsung-dsim too.
+
+More generally, I think using LP-11 for blanking in panel drivers sounds 
+fine and safe, as the timings are fixed, and for a DSI panel we can 
+assume the blanking periods are long enough to allow LP-11. But for a 
+DSI->HDMI the timings are not DSI-friendly. Using LP-11 blanking in 
+lt8912b means that many standard video modes will require proper limits 
+and fallbacks to blanking packets in the DSI TX driver. And that seems 
+to be missing, at least in some.
+
+Thus my opinion is that we should stick to blanking packets for DSI 
+peripherals that need to accept various videomodes.
+
+>> And that said, if rcar-dsi doesn't support the LP-11 blanking limits
+>> correctly, maybe it should just ignore MIPI_DSI_MODE_VIDEO_NO_HFP (and the
+> 
+> In general, this to me looks like a reasonable approach. The tc358768
+> does just the opposite, because of similar HW constraints, and always
+> goes to LP.
+
+Hmm, what do you mean "because of similar HW constraints"? I don't quite 
+remember the history of tc358768, but I think it uses LP-11 for blanking 
+as that's what Toshiba docs give us. With a quick look I couldn't even 
+find a way to turn off the LP-11 blanking, even if the doc hints that it 
+would be possible. And looking at the code, I see I had trouble getting 
+the horizontal LP-11 to work. It tries to cope with the issue by 
+changing the timings, which is not so nice.
+
+> Does this proposal works for you, Tomi?
+I'll send the EoTp patch for rcar-dsi. That already gets many of the 
+modes working. I'll look at the LP-11 limits separately.
+
+  Tomi
 
