@@ -1,64 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962405;
-	b=ZuXAm0H8r8k3MTiYabzbs6N4Uc0xnikTNIEQct1E8jYfkg+C3BgjazW6hzwd5rjQh4AV
-	 8KxNyHEY0mjMfOTu1+uzhlIuzrEgfSX9gES5WiUvN9GBp6ne+JeagIooQ8O57HcR084aa
-	 iLpFbW3c7cXRH4FMwJToQtNdp1ES7xulXUQmvy+mCTrEzLfelF0wTFGx0M92UETNbLJai
-	 MnOYZ4D/c8fFxrkrqsRrxfCxljC1dbuaG2fCN7KFikvstgqiHYl6u8GfNzmmMPrABOd/2
-	 xC8fl0pRTIfvO+5AG+pnA2CYBkolbmY/mu5b8o9wrPYrlbzQVG0mW+hPuC6F40AbmwQ==
+	t=1797962407;
+	b=guKc/pk15M98/CYp7uPIntoUR1K+GExRWtjBTbUt+JOv+UNNXyLtOnsMYlaP5DL7JMTp
+	 s9KStucANeFomddtwmiYSQBWxSKFNzpyZirh2rlmMop+tmC97Wb0xdRbs+g9J/9vqJBTC
+	 4POIiJHv7virjTfngwI1js87MmhQx9sMc4vc0acmNBkbTszsBvvS3N/UUeIB/mamL+2qk
+	 /q+SIBBqoLBcNzi0PgEyn0uSv0Z3I/YCGTlZrGF802RaqBcsdcp19VFl/KJZ+BHBRMTnW
+	 WQ3pxiMZQr7iXZ+j36IMBP8istZfyhagZVquhzX+1iN1Mkam5326QSdll0yqHNTH+Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962405;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=f/6M+nbPZEy87i3bBy375E/r8lssxdx6J+/O1SuZyP8=;
-	b=ITN/JbrCQEC73JJ/00osySUOv+aZVEkpU5pTeZFN8hKyI05NXgqeA/Pg4T0RDX56NhEE
-	 pog2iXgoLbmIVIScHf8P2BCmRZhPQCppcHGz+hhVceSQqPrV3CEY9rePGd/J9aNLGk2+T
-	 hF3lD21tnHOUtD3DBi+aKGetPK2g9tUYQOSKLunp+sTPNVULp5mRQvDnlFpxpUz0T4rEA
-	 +fr3xywdkBapGHnnwUvHekFYtHAhXQgby7aP9zNFaESgNk7YYTzrE0pV7P4hH/6SONrdS
-	 vL/FQez8/SyRGfuSZJDqnAqOTMR8cfYq5DMiVSXFay6TUF+uPSxdN4YZOadLsgBFwAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797962407;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=2ufx+Xxa70TUdh4y017tjnTQOt6RtJ3AcMPEdsIXzR8=;
+	b=F5GMwZ8sXmVazr6nB3EoXCrNQGI6Bi9MYJIrow7PFKBllAiaBxynlcFRVGraTCR4ff4w
+	 +vhTT4QABObtLxItkpN1JwwiTpFsK1baY0YHROkoo0hKOigJy8kKUJOd+i0JDjJW6yi1/
+	 q9x2SPtg3vgU7BpYUdrVxTTvI2gQqQqQE5Ng0ChBT28NRmDiYHIq7y3BOdw4Pt6MyQbZf
+	 Yi56CtQvptCQ0G0TVGv+Vgru/su+BQJp0WAYiUENqoboJXge2W4mqH61xGtOifLwGa6lb
+	 FQ4HY8qxrplBuQdUaWd6w2NTJmxYWuu1MIsMf7epHpvKOHL7yqERt6/9AiNtWr3kjzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ancIg6ni;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWezdJ+j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EF12606A33C;
-	Tue, 22 Dec 2026 18:00:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47FE4606A6AA;
+	Tue, 22 Dec 2026 18:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ancIg6ni
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 085E81F000D9;
-	Tue, 22 Dec 2026 18:00:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWezdJ+j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C6771F000DA;
+	Tue, 22 Dec 2026 18:00:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797962405;
-	bh=f/6M+nbPZEy87i3bBy375E/r8lssxdx6J+/O1SuZyP8=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=ancIg6nimBV88VlR+9bh7FS8BFTnaZYnJwOmcwTn043Tnrv8X2J+7ig1UYd3ZfF8n
-	 58o6L56bvxbNClfYgfbfv/YtHGA5+z+UxHEsiO7a85jOCA1CqoYYT8SooSuik2ewGN
-	 4Itj37LGvKRfuH7HpnPKCKl61L1HTOmzJ6HNK4NS3XNJUuLLTcQR6g5EPQej6ycYHo
-	 jyFnrpGylFCYjtIZt7EVm7OlEm/2ZHK1DbEeZ+jxnDK8Wf+FRaJmtr9eJ7FziZAShQ
-	 m0YIJV9HXVVD01IAKfeSZK4UML3KdW5HGGJ80kcJ1zsBh+UCGLU9o8xn6zMMt2WCMu
-	 fTfczCQU9ppMg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9FA63808236;
-	Tue, 22 Dec 2026 18:00:04 +0000 (UTC)
-Subject: Re: [GIT PULL] ksmbd server update for 7.5-rc1
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <CAKYAXd_SxEL2Y095ffwni9q_ZNm6BoCub9V5TpbVU+rTte1aRg@mail.gmail.com>
-References: <CAKYAXd_SxEL2Y095ffwni9q_ZNm6BoCub9V5TpbVU+rTte1aRg@mail.gmail.com>
-X-PR-Tracked-List-Id: <linux-cifs.vger.kernel.org>
-X-PR-Tracked-Message-Id: <CAKYAXd_SxEL2Y095ffwni9q_ZNm6BoCub9V5TpbVU+rTte1aRg@mail.gmail.com>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/smb.git tags/ksmbd-for-7.5-rc1
-X-PR-Tracked-Commit-Id: 63882ae693398cf44d7f347929777aca846ef9dc
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: c633aa0004498a7045c0380d013d793166b85ab3
-Message-Id: <179796240364.1050280.11868397191773242967.pr-tracker-bot@kernel.org>
-Date: Tue, 22 Dec 2026 18:00:03 +0000
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, CIFS <linux-cifs@vger.kernel.org>
+	s=k20260515; t=1797962407;
+	bh=2ufx+Xxa70TUdh4y017tjnTQOt6RtJ3AcMPEdsIXzR8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KWezdJ+jaxTBqAjHzZpCiVL8VpjCR4yvnXZ0hmy6WS5G4WvwLx9X+tWul1DsDUYef
+	 QInuyz3oL/c+CjvEUeFb85hthBioUR8RLuNqCeuTD4i/ys2g3lYWr7dsG4AXsApcc1
+	 AC7Z+HYXfMRPL9eeAJF9jU7LgPoRHVGWoV81elpqdz72P45C0Yp9NrIWgHz4TMINq3
+	 y32bvaw4gj9e/eDWWoN51b5Vhc7urojMdGlldYuWfhh1xgLpxYWC5AHZfKxJYDIU7Q
+	 /8+DJaBgb0vNmVBotFTZ0R2sZ8tnvygXGvtjpUWGUDw6BXm3heakee9Iws9or41gbU
+	 uIhjze4i9q64A==
+From: Sasha Levin <sashal@kernel.org>
+To: Arbab Haider <arbabhaider649@gmail.com>,
+	stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	gregkh@linuxfoundation.org,
+	brauner@kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 6.6] qnx6: fix divide-by-zero and silent magic check in qnx6_mmi_fill_super()
+Date: Tue, 22 Dec 2026 12:59:49 -0500
+Message-ID: <2026-12-22-1-daily-reply-0012@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261222100558.87636-3-arbabhaider649@gmail.com>
+References: <20261222100558.87636-3-arbabhaider649@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +61,15 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-The pull request you sent on Sun, 20 Dec 2026 20:44:25 +0900:
+On Tue, Dec 22, 2026 at 10:05:58AM +0000, Arbab Haider wrote:
+> syzbot reported a divide error in qnx6_mmi_fill_super() when mounting an
+> all-zero block device with MS_SILENT and the "mmi_fs" mount option:
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/smb.git tags/ksmbd-for-7.5-rc1
-
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/c633aa0004498a7045c0380d013d793166b85ab3
-
-Thank you!
+Queued for 6.6, thanks.
 
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Thanks,
+Sasha
