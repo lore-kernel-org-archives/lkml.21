@@ -1,91 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797943630;
-	b=aGzOsqp7tdlOA/ahS3yAzpF3qBY242g+34cGsHWB9EbJrDOauKE6Wbco/AnElmcly8h7
-	 rePZIApjaSe9gQAU6/ahW6M465GFkTApD8WJ1a3HaxjO6ah+HactNU5v3OVWeA1aIEb3+
-	 GVvS9WzskANmQ15UPNYwI/UY92yJq0LpSbq3mqcAMjsKDCR+m+VhGwVFJhEYLHh1Kqpam
-	 jGJeXKNYN6tKgxKL+bskNllPAXq1d33d8XeaBGnRyDf4+VSGtae+Lo1DXOjr9vGT2qrnE
-	 HqXfqHcd/NKGp3ciB0jhZRy/VQ5S6WP//ekXuqSEwkW0SYKRbIpXzhxTaAt5rQqQebg==
+	t=1797943685;
+	b=2ZzE4wCyReashVthS6982lLmDvjtwsi1QOJykgEjg0dnbtpScYl1o/Aq7NGcePWz7GUc
+	 ANRVWvEgn/bn+GYtlnyeCOxuBfWFx91cOgfwXK2EFfM1/96qW7EiUIB63jaEseN2/aRUu
+	 +1KwOmNOCG64vaTns6FqQVAaSymzauOnxkZbTVv7OgRPnxL1kqD4dc+jOSNCLbVzA4m4g
+	 PhvYD+OlCjVcxuw/6vGPODSDAW90UtcTaF4at4ATnONyByeGcqxBOcOyTRVn2ppdXgYpy
+	 PFTPlhsnOyRRkubtqyJdGBj/vXjio716kD+TA2a6OG768vXwmCx28gcthUcG2WQNsYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797943630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797943685;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=yIWl0hOq3nCwa+ShozxNXLtSBChYaGq/T8XxTCRakLQ=;
-	b=p25mwI6Y/xOrGx+OZE0dhQee7vXkqrqy40AFJvYW3cEF1dz+X4CDLcaoM53LkwVvQkex
-	 3bui2+om98Dp1tuMoy/Ap49AITSvhXrKuU8Lv//A/TdJaLhb2b4VNJG1WaIeNgugqHhzw
-	 JPKufqgoWrLmcRnG+wdwgs4HmCt5c/hdQkp8FAV8mUA00q4xDg/GIk03YaR0xqAIQWLNK
-	 CpX9QfueYu4RZd6heQQ7/UQ5s9RPEPW+yc0WnW5w5bsaHs6OD3CCFzQAiVq0N6WnK8jcX
-	 05rpE3nvQuJhp55jhj9TcZWx4fMVDlMahCQh0hFJ6zO5vbj39+Xq3l/PfJvf4llbuuA==
+	bh=TTYtvIo/5bf8/3ap/Qw7gHJLECTA2bVJCCCVPnb9vpo=;
+	b=DiSGbnNYlwAeDmtbetMXZBan0WRA7aR0h4/Ta0DHW1wd5Hi9Hbfj4sqSkBDyuVkHdCAz
+	 L6s9KW34BrAIE3WaTq1pKHGynxBXUk8JdVowBKP95UvALN/lhoaQi5Uk8OscqeGJxRfi0
+	 WJ2f0F0cuGSNCmM6FIzt/v3phScrp/voJkb5Wik74GqSM/X0XH7h49xyBCf9m9C3w/gNu
+	 iMOs4NCIc1zz7tR0mjX8TZmiWVMByz2bZ0uG9OpE/+9kg9owtT8le+JrNHy1ssQyrA4MT
+	 d9d0btsI3kXHIV5kYIqQhqdwb/Vp7bex+wvaTyNrjhtO5hdiU32D5jzRaUabIYgy1HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tFM0nttT;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YtO6owPd;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 024B1606A334
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:47:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 024B1606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96148606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:48:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96148606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tFM0nttT
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c521de65d01so117036066b.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:47:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YtO6owPd
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f71743cfafso4808255ad.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:48:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797943628; x=1798548428; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yIWl0hOq3nCwa+ShozxNXLtSBChYaGq/T8XxTCRakLQ=;
-        b=tFM0nttT7EYZ/ZiuBm2uXKu3deXzpoXTUqyFm1E9alt3mFHFzWMeL87DVg188c9GZh
-         OWeDM0gMRFLy3XH2eJSrvpFqOPrZA8xX4bCHrjwBA3YbMYL6f3uOx0/5kucNXWpUkTiP
-         atrQF9m9FC1TZMueGf/rKmbPXU9X4QaWxEdW5g5UMmBiO030SIt4dqctOH9w3+EuVYOi
-         IFwVw6LIEB/YQ7a+SnwdQh/vTbYJ7BAP+bhHKE95SV7qlFXet6XwaLNRDoJtD8q6paKV
-         5qWSEcUOio1N77g3iSJ4gJGyggGeVoCM4E/Wf2l10VqHMCx9uTQ+ufPykf9xHMxhv6JK
-         mCyA==
+        d=gmail.com; s=20260707; t=1797943684; x=1798548484; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TTYtvIo/5bf8/3ap/Qw7gHJLECTA2bVJCCCVPnb9vpo=;
+        b=YtO6owPdKBI0FZdCDy3M9CtqboKl/kxFtZGaYKfg5kPcWYclhqqURI+qVBINRT9cTN
+         1KgUiFajvHm6PDbEb/7UxZrOq0K2k8qyLxGlVK82+3O77d/35DPxpr1bqesQODUlY/F9
+         x3gAZSq0HDsa6kF3gU/crPF2PKSN+L8j2XnIjcFQfFNHtIf2/goHtpmSJPnMOb3Rt8nS
+         5zhVwVyl3qL4Ixa1kI1yhJffM5PNLX2RCSFKs1hjybZHuIvVHncO432gQnwGH0qqhSYy
+         JOT6DO5PeSneuGegXTkqh1QghNM1P2Hh/7+iEAnbaOpEjbRiztXdH8bBqOICYdzp7pWt
+         jsVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797943628; x=1798548428;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797943684; x=1798548484;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yIWl0hOq3nCwa+ShozxNXLtSBChYaGq/T8XxTCRakLQ=;
-        b=P7LmIpcH54Zcpbv5VkNRSBLlCbMn/hvPykzhAtC9R87HARF+QW2J6HAMSa8WNUS2of
-         mB3eeVbACzbhUFu+jISTM4Bs08nJc/Xg2wtmNJ1UFDB8qjFapihU2CzI6jZ+2bIMFjCr
-         y7Ilf1fy3Ea0uuQLwnlJoxWW2EwQrNuTD6Ub4UKfQbhNjyTzU5+80ue+DUaNtgd9YEib
-         x+ti4rSmEs7LLEiJlajN6NrtLWJULX2YgGCvNeuJZF5bKuHET/72ZNmjivcFSeMbwONd
-         yAYTGo9pSyHKN0QqA/qpaHzn5oS4xzk8S2y2Aqpqs/VaU6yr/OlM50Bj/XHPgiihqfcR
-         MFfQ==
-X-Forwarded-Encrypted: i=1; AL+hErGS058FZSiISp/hnu/TMud8QQreeHh//FQlByHP8Ljng/0wl1bPwxTqinLjOhQFn86QE5BW+x6uTlqI7xo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uELYPwjYh4y+ZjPWJl1u3OqpmIRawbbuRK9wUXCAOMDvUDoOE6K
-	/981JCJXju5v65AaAlwKNSxLP4pGVz5OZ/3HcxDr7vFrkcBQr66noylJ
-X-Gm-Gg: AZFdTZdbH0hgPI4iaRR/IWgsmOoRWRKgYngs9yvlmdnQqrlwJH9AhBPwYDaTcbX9Wqe
-	mO5qNr2nF0J0e4PPtGKaTsWoznf7WXDe7gdGyAFKvlKq/5UruUGUi+BIHqXoS39V5Ah9Vf5g5cU
-	Nb5EoG7YpGXUcXu9GYkji6lJmibA8yvXSfATh5MNFJADVRTcgIRsv4S7itr6qOp0U0tORXWNiSk
-	rV4J40Dk9uxWvZhuVTdVWJzy5AYguhlP39QuuTnBcRj0tfob546yhqoaMgo/LWs04m6I5hDRg0c
-	MNETFE2/OIZDSSTqCdBWRN0lJAp5wU6t00oM9QLwgIDi1VqjC9lksjt0pxBZCmoy9u7CvgB4ohj
-	Zwp9KR57Qky7USIMahdPubDoLqMdSO5ybHAcOhEQNvemQJxKY36JH9jg43KZyfKvQIYHAJx/imS
-	pKn29axIX8s4qbs4tCG+5+WNEJbUxqnI9Sdwpi1mlGjjfCAqpJBlaPShJOCKY45Mqo1lLsK9OV5
-	6QTSiqEbaz7AdZgQwI3RlNAvD2QsmGUOou4/f2wWx+EjKh/aq8Xdh3Y9fds36fjvfq1QLNjeJln
-	DUe4s5yVBiDSqCpqFJnACRZUvGa2e9Cvsfa6cXNNquJsMk0znUFdDqNZ2+GOQbq2aEuTxvj+Tdk
-	ImDFIBn3B9hCIq1gYhrLZdgF6JeVxsgtfPCpNZhqE4ESr0sDqlMEhXjT7LrC/66YVO5qFDYT+Uf
-	VktQQZbAco9CuWW9bcsfSEibYlxEb57aFb5IoV87WfwznwT8iVOSR8M4kaeNOwgq2BF4FHnbg1e
-	SFe25z05yu1RA==
-X-Received: by 2002:a17:906:5188:10b0:c59:eebb:e70c with SMTP id a640c23a62f3a-c59eebbe8d0mr67125266b.49.1797943628154;
-        Tue, 22 Dec 2026 04:47:08 -0800 (PST)
-Received: from [192.168.100.100] (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a663265sm242013466b.84.2026.12.22.04.47.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 04:47:07 -0800 (PST)
-Message-ID: <33ec8288-729a-4251-aac1-b55d6ebe2b52@gmail.com>
-Date: Tue, 22 Dec 2026 13:47:07 +0100
+        bh=TTYtvIo/5bf8/3ap/Qw7gHJLECTA2bVJCCCVPnb9vpo=;
+        b=FbY7ZR7nYnoKkbsjf2d7PNlj8aqC0tIBHxKv+aJevYxIQvHqeVFchzFChMQReUq/7E
+         KgzQbmqNFQgW0CqN2IkQHe7HGUQhDXiKkpR08dffKtIMIRohPzsWrZ7Iu6Mrh6I/W1Um
+         Cu9thSg3gOudOCRcO4O3H8adagmWuDKvJsc3cARayyhFU5vwUZH4JsolFI1UL7yGndVA
+         4Xb70fJPGoXC9SjzmgBLxGu0UCJPKZiUVjEIXFPje32T0uyGT5OTVkBQ5NEMpG9Yi5Z3
+         wPql51pXxKbIfVCHaLjmqavAiqjGE13PEoYDlVdDvs3w7w3jkJonvnblt/iqK40kYf1M
+         jJ6w==
+X-Forwarded-Encrypted: i=1; AL+hErHsTST9IxMVmiZGJeCFqON7l4oSRVzv4xcArqFuXFtdvh35MOIOh40+J2+YBAoXfI2H/AQTOUi7MWGWguU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvSTO6Za4Woz9kqP8Q9zfAAsLQix1LwITtr7EeRzqgp1vSfMPG
+	6k23b7vPVNKmlCnYa0W3sXOtm98RkrQDMujIpUIQYLwpKmHt4cqXZzV7
+X-Gm-Gg: AZFdTZdJApsFHbn5sm1aoTG58n4mMpJdwzFwHl6TrVpgOYOPgGnNK9JwtMIdlE5F6Vs
+	5S5hPi9zBeST0dcjeOoASMZHQnasq0rAxmMPRm7rczD7bNOIhSiWfcnmTJYaY37CaSrjuuG6Jym
+	O8h0cOCCzAIydoAA6SYY1Bbh9SfOyzh74tOe96s9FNqx1v5F66WofmuL0hkFC6n+VR5PJZZu024
+	z24uE98WZvRLpJ/dFIFKG4BBXyUF7jvotkLaTeG1fXXMPcXQPr9/u3orgStH+5kd2QqHQqMRd/W
+	sHtmARxopd1ImYOHYvcn7npGqS8GYKjXHE3ePHwQh+JR1tiSX5NNQUaq/t5BVXQZluAac8Dverz
+	h57YLBFSJ3hu5uZjedRmB3hePmU60Kdcp/+yyESzBwVpPwQ+0OCgGNi4R9fLzekV+tSu85hhsdo
+	4dIPM2cQFc/OYXwbpy+0voK05APPWHkQ8Zl9Wabxyzezc2gwBo+BlUEVcSmpPs7k9l7jhdg+D2a
+	I6O+amlXG4XGZEkR9JFs+aeIzrLdFe9Pa4uLS6eYJMRQ7VtYQTI/xpqJyLn5bAtX2pB88Qn+Lve
+	WxpZSKF3Vt1YBsz3R0GNqkT5+2cN0kzAlB9RiRJSymoVbBvhQWLEp+Y94LsXNwy0remDAe9qh2t
+	z9Lrr0is=
+X-Received: by 2002:a17:903:3c0c:b0:2ed:3057:4f79 with SMTP id d9443c01a7336-2f77228e46fmr17214745ad.20.1797943683777;
+        Tue, 22 Dec 2026 04:48:03 -0800 (PST)
+Received: from localhost.localdomain ([14.139.187.130])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f74abc8134sm37908615ad.35.2026.12.22.04.48.00
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 22 Dec 2026 04:48:03 -0800 (PST)
+From: Sabari L R M <camponotus76@gmail.com>
+To: linux-nvme@lists.infradead.org
+Cc: kbusch@kernel.org,
+	axboe@kernel.dk,
+	hch@lst.de,
+	sagi@grimberg.me,
+	nareshgottumukkala83@gmail.com,
+	paul.ely@broadcom.com,
+	linux-kernel@vger.kernel.org,
+	Sabari L R M <camponotus76@gmail.com>
+Subject: [PATCH] nvme-fc: fix kernel-doc member descriptions
+Date: Tue, 22 Dec 2026 18:17:39 +0530
+Message-ID: <20261222124739.55661-1-camponotus76@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,44 +101,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] usb: gadget: f_mass_storage: use kern_path() and
- file_open_root()
-To: Alan Stern <stern@rowland.harvard.edu>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Neill Kapron <nkapron@google.com>, linux-usb@vger.kernel.org,
- Andrzej Pietrasiewicz <andrzej.p@samsung.com>,
- Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com,
- syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com, syzbot@lists.linux.dev
-References: <20261221145516.1166281-2-krystianmkaniewski@gmail.com>
- <b7c77bd2-766c-4535-976b-08fa08af6c1c@rowland.harvard.edu>
-Content-Language: en-US
-From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-In-Reply-To: <b7c77bd2-766c-4535-976b-08fa08af6c1c@rowland.harvard.edu>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/21/26 17:26, Alan Stern wrote:
-> Why doesn't the new code also require the sb_writers lock, given that 
-> it's doing basically the same thing as the old code?
-The extra sb_writers lock comes from looking up the last component of
-the path, not from opening the file itself. When filp_open() opens a
-file with O_RDWR and the last component is not cached, the slow lookup
-calls mnt_want_write(). This is the recursive lock in the report.
+Some descriptions in nvme-fc-driver.h do not match the structures
+they document:
 
-kern_path() resolves the path without taking that write lock. Then
-file_open_root(&path, "", ...) opens the path returned by kern_path().
-The empty name means there is no last component to look up, so the
-mnt_want_write() call is skipped.
+ - dev_loss_tmo is a member of nvme_fc_remote_port, not
+   nvme_fc_local_port.
+ - map_queues is a member of nvme_fc_port_template, not
+   nvmet_fc_target_template.
+ - poll_queue no longer exists.
 
-The same empty-name file_open_root() pattern is already used by the
-open_by_handle_at() code in fs/fhandle.c and by namespacefs in
-fs/nsfs.c.
+Move or remove them to fix the kernel-doc warnings. No functional
+change.
 
-The permission checks and the actual file open still happen. Only the
-lookup step that caused the recursive sb_writers lock is avoided.
+The mismatches were found with scripts/kernel-doc, and the fix was
+prepared with the help of an AI assistant (Claude).
 
-Thanks,
+Signed-off-by: Sabari L R M <camponotus76@gmail.com>
+---
+ include/linux/nvme-fc-driver.h | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
+
+diff --git a/include/linux/nvme-fc-driver.h b/include/linux/nvme-fc-driver.h
+index 9f6acadfe..8a826fdb2 100644
+--- a/include/linux/nvme-fc-driver.h
++++ b/include/linux/nvme-fc-driver.h
+@@ -266,9 +266,6 @@ enum nvme_fc_obj_state {
+  *             The length of the buffer corresponds to the local_priv_sz
+  *             value specified in the nvme_fc_port_template supplied by
+  *             the LLDD.
+- * @dev_loss_tmo: maximum delay for reconnects to an association on
+- *             this device. To modify, lldd must call
+- *             nvme_fc_set_remoteport_devloss().
+  *
+  * Fields with dynamic values. Values may change base on link state. LLDD
+  * may reference fields directly to change them. Initialized by the
+@@ -311,6 +308,9 @@ struct nvme_fc_local_port {
+  *             The length of the buffer corresponds to the remote_priv_sz
+  *             value specified in the nvme_fc_port_template supplied by
+  *             the LLDD.
++ * @dev_loss_tmo: maximum delay for reconnects to an association on
++ *             this device. To modify, lldd must call
++ *             nvme_fc_set_remoteport_devloss().
+  *
+  * Fields with dynamic values. Values may change base on link or login
+  * state. LLDD may reference fields directly to change them. Initialized by
+@@ -378,9 +378,6 @@ struct nvme_fc_remote_port {
+  *       hw queue should be torn down.
+  *       Entrypoint is Optional.
+  *
+- * @poll_queue:  Called to poll for the completion of an io on a blk queue.
+- *       Entrypoint is Optional.
+- *
+  * @ls_req:  Called to issue a FC-NVME FC-4 LS service request.
+  *       The nvme_fc_ls_req structure will fully describe the buffers for
+  *       the request payload and where to place the response payload. The
+@@ -427,6 +424,10 @@ struct nvme_fc_remote_port {
+  *       Entrypoint is mandatory if the LLDD calls the nvme_fc_rcv_ls_req()
+  *       entrypoint.
+  *
++ * @map_queues: This function lets the driver expose the queue mapping
++ *	 to the block layer.
++ *       Entrypoint is Optional.
++ *
+  * @max_hw_queues:  indicates the maximum number of hw queues the LLDD
+  *       supports for cpu affinitization.
+  *       Value is Mandatory. Must be at least 1.
+@@ -791,10 +792,6 @@ struct nvmet_fc_target_port {
+  *       LS received.
+  *       Entrypoint is Mandatory.
+  *
+- * @map_queues: This functions lets the driver expose the queue mapping
+- *	 to the block layer.
+- *       Entrypoint is Optional.
+- *
+  * @fcp_op:  Called to perform a data transfer or transmit a response.
+  *       The nvmefc_tgt_fcp_req structure is the same LLDD-supplied
+  *       exchange structure specified in the nvmet_fc_rcv_fcp_req() call
 -- 
-Krystian Kaniewski
+2.53.0
+
