@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907922;
-	b=TFhrwYGxLKrI21A3R/3j2OfpiqNBEaxsRDsbE2apZj0xKbtXTE/TnsFp3gIAvbsxvmKr
-	 SBkJBjtnFfbsfT9TfT4GffoKGYcwpT5QUm9/lFJlJ/qlCAQJVBUKDw9ZP77GAmJeIR1Nq
-	 Xk6gW2tOq2bG4A7Lv8p199UtNwN6E/KLiLnPvDDLIaALA3hhSrjQLMvLNvtM7X0bl1bmn
-	 LZUI4HrAAty+NsdVyMWBI3W78NcTJPrQqyObP7bjfuctL2uGh6sbPIIeX+oQ3AEhpIm6M
-	 jwPsJPcfajUTxwRb20xWIBBEqTDHevce31Dj8wboz2hqVt6rurX+PHcrQgqs3Up3WYA==
+	t=1797907928;
+	b=xGLmMokywG3UA4KLA3DU6dSbmudTeeRwShFIv/nKdzVPQeQekupgHnfBVby/jr5AEQdo
+	 VF6Ght+dXhiHYvb0p9lnzir4pCBgfTYtcGKgmLZDOj96QrzpfMaiR5+shSEgc8Zk5TcCV
+	 BRb7Sph1+55goMX1O13DwCRbB6LjPa5XFA3HD52cHgIrLWVyeP9A+2BTX3GUwvZgRy+m4
+	 ZuUM8Anvz6KQDFD/ecb2gtWHv2v6iORMrhzvJXKeNhACyXyK2RgN3BQOEW6AVQA97o9D2
+	 KGdUdXJA6kvrz9qDa00iRymJY8VpP+BFy6cOtJMq8MylhY0YXTYwM8nVGeQ/N/uAVEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907928;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=JbZz6Ogb5V0nrEmlsf64E6gceD7IIF5yMF0jetai+Yw=;
-	b=UJQcZSKf6uDF9TC5jowkCM1Vq335C6zPNkEBC8pciTVBFVGd4Jpec/MtqgRJUmM0UrZc
-	 eBZ+TNUMVViD8jDyEUphkczIxarnjmweyatczKywA0ijx+s25H/uVvlEj0jSJO4JEwDCE
-	 S6O9hpGJ9cef5kj+PD3s5t5R3teOgJLJw62WiRZV9bAxSPKuKBGhZJ6x3AyP9PhLsta+n
-	 deofXF4bO4IUSsAFo1Xovucw/0GW9GCT/vS3+2xf6OsTVDEuh+7TCMfyCt6POE7whdGx1
-	 zyP/zBUtB9fvpyB58eBtN2z099I7InxvgxVb1PN2ejfk91ghFp7nr2SPTCx5Yqok8nw==
+	bh=KLik/MOH8GvFYAhXZfoCurgJSmVEp/g3nvKxvIj61UE=;
+	b=x9PU6OSe3oXqTNKtzW8XaiZtydZMWKepZZAEQagAWwVLdpCdzXrwEJwPlttg991FbPTz
+	 BdqcsA8jof8X/EuAl97x7xgQfwUwVWHRwEow/wsQkXiAUrw47X97hGRN5eeBQhcD75vUG
+	 6tuobx2KmEqiWMJRUEb+TVotFGx4Ft+yHCeSb8uCaBpFDiCBF9jXuIQYMmP18hPQnPjr/
+	 xr1GPDPJXiY7EbC94iWwGPnFnVXiP6KMpgM80NW1LmQ2B/kvxYf8qkOATIdcI7qJDEZHg
+	 Oltk4sRNYV1J87e91XxdZ1DG6OrYM4gYkcCHLdegjYSxktpUSkYpk6Z+vsc3P+edXuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mz8sKFZH;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="I/c3sCYD";
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE59C606A334
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:52:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE59C606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8580606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:52:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8580606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mz8sKFZH
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b271e573adso154131b3a.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:52:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I/c3sCYD
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-89d6bd67045so176422b3a.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:52:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797907921; x=1798512721; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797907927; x=1798512727; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=JbZz6Ogb5V0nrEmlsf64E6gceD7IIF5yMF0jetai+Yw=;
-        b=Mz8sKFZHIqHkRyzFKhFpXpbbX96T9xOJRutrl7CgG91B/3REUP7zJToLVXDeWVG47W
-         pLMX+O97fdHSndqcY5shW4hOym4I+ltMWsaQ+4E1+o/xS4DjNCmX7Bv+OqI99hw/lDDD
-         9u75JxmU5QatI0Qk9TkdJWe4juHaQYtYTObKj2Yv6r42Z7mzF0D8r7vRkv4D8eb9pWSO
-         D9eCWMG71FjciNESBqqBexHVy/md25W33BkutrUjP61gPsXbaAvtw6Ymlr1ojdZXw4qR
-         uPlqIPmECEiWblH2ezbPjtjx6VxP6SoZvmL4gVpUcLdeKX4dQqGeqKlpwyqy7zeLlqXZ
-         lqgg==
+        bh=KLik/MOH8GvFYAhXZfoCurgJSmVEp/g3nvKxvIj61UE=;
+        b=I/c3sCYDYbcXVA8JvTPfqSZ1pqRXIYThbqpUoWOvHoEgIvVepngNAZwdiJ/Q0Ozpnu
+         0RFCXJel0E/E8mvNcxYTHAlzUuaiu6zhTXByCyzS5eLIYv3uPlUoxok+RzgtVHeaRtXw
+         endQg3EJtz4G1Yl7O1rE1swMarFP6YwMaGo0eINYyAb+T3UFlBTku0i9qwWB7I0D/Jsi
+         TSHesgm2SL3CcAHAMf05Vx+qSsX7aMXzZYo6rn4RvQNv+KxrAg0d1JxDpJE2FkkZnI7l
+         IoZqwRTiLF2xbfEoWjfs3u+VRUTTkO0RaYll5tTVdEOE+1O+LR9VeXlG0L9eyxPvVwaY
+         LdVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797907921; x=1798512721;
+        d=1e100.net; s=20260707; t=1797907927; x=1798512727;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=JbZz6Ogb5V0nrEmlsf64E6gceD7IIF5yMF0jetai+Yw=;
-        b=TMJuaKKFpUtmp+RKnIdTwXbLxzz+ZPWLj+U1ISzEHkhL4U7mACWJHvScsRY1iVp9eV
-         J2T0CersJniCWIDF+Pd5DXewZaxykxeMsi/oKZeETOZ41R5JEhlvOvf6JeF6TOKe7Oke
-         ejqmukTgHbU3PZUVLuv8AoVT5k5zVX5BA7oo8b62v4BPkMIlR7eAJBS95SfvPmr0R+Do
-         FK3n0bJulEcGXy9gb8ECuf02tTVthHmq36Jl05rD6Rt4clZFn0Jci3tNIRKrGOOxj9WL
-         g5XK0JOJu4l6kvOOG1fHplI0okvjOVFOjHSebEK7SPdtsGCwkC4sa0EawMj9OJNLTsog
-         svTQ==
-X-Gm-Message-State: AB4q+uEs4GQWm1mZ/x/EpkrkyUIO2Q+hL4KB9hknZYid9+wWbqU6JeNB
-	OHXXqeG/sGNcTEQY3oYAz0rhxk4MUS+P834Y0SZuQplLqVt82T/An8yy
-X-Gm-Gg: AZFdTZfpo5YjY8eeL1NCGOjtEyEDMIZ0Usre9v6lHge5w9N0Znhss2tGpGJOImqSZel
-	eJfhkRzK2EJAx4+AqrfBGlb8is9jrrw71G9OlMHdHZAt1PnnZYLoq6bdN82rWwN3J/gA72th3jl
-	2uHN8MX3uk68/GcJXSrBzzbCUUDTlOugJgF8YgzH1IK8EgUdL+8uLuUsUQveg1meRc3uVFKdNxj
-	eFi/lkdA6ueDzVbmi7O1nW7qI3aml9njd7hJujHJcJllfal6LcJ3bQXXMyBoJXnIhkEdGPPpzac
-	Omk1DKa5LpfxSz00+muH5LNyDur7nI9N+rJPbj68/Rr1wtJDmKKwugHoXgvKI1RgfKQCfPmJj0+
-	MvvEU54sMw+reyH1OjBgCDhdwnrEdv/6YhAGhNC/tqi5DUyceJqhAoXHTA2RtlbVarzVk0qA167
-	FfrK0lWAXPKmiF/XZy+BxUwrt5sgO+hGDdk2huspOpZHzfD/BQ76z6cHtx87wRz/Ws0WKfsu6w/
-	+epDe/EOaaXL+wVXMLx1GiUJJBRnm63eYw/AG0o5yl2KDKcDg15Ponz934lzXOiub9MqpOIz06j
-	MSN39RQkJGzkl6scAf7GiI9LfRhL8+Cc2FX1B9V7yCSG7lLL5gQaSBvAWYDLcrHISAScnoc9Luj
-	b0jdKTrA=
-X-Received: by 2002:a05:6a00:94f2:b0:8f2:2bc5:3ec9 with SMTP id d2e1a72fcca58-8f274c64f74mr556833b3a.15.1797907920858;
-        Mon, 21 Dec 2026 18:52:00 -0800 (PST)
+        bh=KLik/MOH8GvFYAhXZfoCurgJSmVEp/g3nvKxvIj61UE=;
+        b=iCfzV8wJB7CRpphKKhyIIpvfQnS/WXKMAe3itSaUAChH6zB4yD/OGkNoMC66aTOkYN
+         aVWEp6JKOZAVK80mQuacX1RCuseWYzh3r/SQw09uYgnzRw7+qpfsDuCTUPJ0YdgW/Utg
+         U8BncfVGWks+F9VCTI+OH+0Xc45UV0Kmx4e5AnBVofoy/kn9ODHHWN7uTuxT5ZLkdJ+2
+         HlzvK/DS7qez/AVKDVSW1Nz76pokptAeUTY6dIkjpeAjX7xdnRoLaxsow+31VE4glKQ2
+         OMTjOSaWOW/1cXpSFJkGA6m7UIGxVeQDUQa/L29czT/uCndyeMBfS06RqOvf+10+ZUHs
+         6Bfg==
+X-Gm-Message-State: AB4q+uGWA5GnLO3v+WG7ec1GHmKLIDscKBXEA2GS4YMskSzQVR+ubZTs
+	PnNq5QZEyAqxASl4kQuYEq57NPCv7q82T4YhfwIHlb0lPpapP+aywQ6d
+X-Gm-Gg: AZFdTZdKP9ZDe/6v7Yazy+vI8CsKWITD5IXL34Os9WUrQewo2q7uW9z4tyiJ0R6978a
+	QQnRwcTXDzohmMH3s8t69stHv+bkK3ZmsNf6HWZXEg7jlfUYXYFyG61tgW6V2WC0eDPEbCKt0wP
+	W7AcSKgixcJsdKCW+K0jRJUQAEhgXv0oVycsqNW+UfmSSvDjGwYPcNxz9ZOjkauHdef9h5JZovZ
+	owb65lQ7hry4CsRk+4npBF71/fRNzK4ZissU9jTVomS4bM5hNRAQc7xd0/77Lk+Ez7O3GUf2hTb
+	mJT0ddKG1VQ+d9ivaoPGBkoYpkvrkLg5tH3wkpavof4kdqgAh/DbTarT2eOFCbQ2xnYXmhXDh0c
+	z3YZNPUTTU63/n55yNmKNnExO3RlzEYROg/K+2jCWj9Yjdw2q8A/wjGT8sa9f3G+B5/ddHfcNN/
+	LAlwYJxNQTtC6UKo0cL/rHs+NL8PGeEtmTY/wiL1T39Qi0LuJm1TezK27lhIitS912s7umcpDpi
+	APJwwLmxXOVpKLvJ48PKCm5Zr70lLfcy6zRh0UEnXiLAxacXEGj5Y4EMLIahXXpVnjt79bbKFwc
+	eRBCPcnxv1NyVZYhKVW5DytH/+wLmHUdmQ7EGsPAZshn+BBTe5HwQTgUnVK7KqEiM7E/HCESXyV
+	btCJ2OlI=
+X-Received: by 2002:a05:6a00:2303:b0:8e2:80ca:5334 with SMTP id d2e1a72fcca58-8f274e1e1e6mr417797b3a.26.1797907926914;
+        Mon, 21 Dec 2026 18:52:06 -0800 (PST)
 Received: from HFGF46V04Q.bytedance.net ([203.208.189.14])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm7006605b3a.37.2026.12.21.18.51.55
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm7006605b3a.37.2026.12.21.18.52.01
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 18:52:00 -0800 (PST)
+        Mon, 21 Dec 2026 18:52:06 -0800 (PST)
 From: Lian Wang <lianux.mm@gmail.com>
 To: linux-mm@kvack.org
 Cc: linux-kernel@vger.kernel.org,
@@ -95,9 +95,9 @@ Cc: linux-kernel@vger.kernel.org,
 	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
 	Thomas Gleixner <tglx@kernel.org>,
 	linux-hardening@vger.kernel.org
-Subject: [PATCH v6 09/15] mm/swap: change back to use each swap device's percpu cluster
-Date: Tue, 22 Dec 2026 10:50:49 +0800
-Message-ID: <20261222102026.16f384397572-10-lianux.mm@gmail.com>
+Subject: [PATCH v6 10/15] mm/swap: avoid direct reclaim when populating swap cluster metadata
+Date: Tue, 22 Dec 2026 10:50:50 +0800
+Message-ID: <20261222102026.16f384397572-11-lianux.mm@gmail.com>
 In-Reply-To: <20261222102026.16f384397572-1-lianux.mm@gmail.com>
 References: <20261222102026.16f384397572-1-lianux.mm@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -112,395 +112,85 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Youngjun Park <youngjun.park@lge.com>
+Swap cluster population is entered from swap allocation and may itself
+need memory for slot metadata. Its fallback drops the device and cluster
+locks before allocating with GFP_KERNEL, which can reenter swap
+allocation through direct reclaim.
 
-This reverts commit 1b7e90020eb7 ("mm, swap: use percpu cluster as
-allocation fast path").
+Make this allocation boundary explicitly non-reclaiming so callers can
+retain outer synchronization without a recursive swap allocation.
+Clear __GFP_DIRECT_RECLAIM from the fallback request while retaining
+__GFP_HIGH and __GFP_NOMEMALLOC. The retry can still wake kswapd, but
+fails without direct reclaim when memory is unavailable.
 
-The global percpu cluster causes several issues:
+This can make metadata allocation fail earlier under memory pressure.
+Keep the existing isolated-cluster rollback and restrict this request
+without adding a task-wide PF_MEMALLOC scope.
 
-1) It prevents efficient swap allocation for users that do not want
-   the default swap device policy.  Because the cluster cache sits
-   above device selection, users that need a different policy must
-   bypass or replace the cache. This complicates incoming ideas like
-   swap tiering.
-
-2) It can bypass a caller's preferred device policy. Consider a future
-   policy with per-memcg device restrictions: memcg1 can access devices
-   A and B, where A has higher priority; memcg2 can only access B. Memcg2
-   can write the global percpu cluster with device B, then memcg1 takes B
-   in the fast path even though higher-priority device A is not exhausted.
-
-3) The fast-path / slow-path design bundled with the global per-CPU
-   cache is problematic: only the fast path uses the global cache,
-   and the slow path is forced to rotate the allocation list.  This
-   complicates consumers like discard.
-
-Revert to per-device percpu clusters first.  A later patch will
-introduce new infrastructure for a high-performance global
-allocation path.
-
-Suggested-by: Kairui Song <kasong@tencent.com>
-Co-developed-by: Baoquan He <bhe@redhat.com>
-Signed-off-by: Baoquan He <bhe@redhat.com>
-Signed-off-by: Youngjun Park <youngjun.park@lge.com>
-Signed-off-by: Kairui Song <kasong@tencent.com>
 Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
 Signed-off-by: Lian Wang <lianux.mm@gmail.com>
 Acked-by: Chris Li <chrisl@kernel.org>
 ---
- include/linux/swap.h |  13 +++-
- mm/swapfile.c        | 171 ++++++++++++++-----------------------------
- 2 files changed, 63 insertions(+), 121 deletions(-)
+ mm/swapfile.c | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/include/linux/swap.h b/include/linux/swap.h
-index 2aa48afa5ae3..d1dd28a84341 100644
---- a/include/linux/swap.h
-+++ b/include/linux/swap.h
-@@ -237,10 +237,17 @@ enum {
- #endif
- 
- /*
-- * We keep using same cluster for rotational device so IO will be sequential.
-- * The purpose is to optimize SWAP throughput on these device.
-+ * We assign a cluster to each CPU, so each CPU can allocate swap entry from
-+ * its own cluster and swapout sequentially. The purpose is to optimize swapout
-+ * throughput.
-  */
-+struct percpu_cluster {
-+	local_lock_t lock; /* Protect the percpu_cluster above */
-+	unsigned int next[SWAP_NR_ORDERS]; /* Likely next allocation offset */
-+};
-+
- struct swap_sequential_cluster {
-+	spinlock_t lock; /* Serialize usage of global cluster */
- 	unsigned int next[SWAP_NR_ORDERS]; /* Likely next allocation offset */
- };
- 
-@@ -263,8 +270,8 @@ struct swap_info_struct {
- 					/* list of cluster that are fragmented or contented */
- 	unsigned int pages;		/* total of usable pages of swap */
- 	atomic_long_t inuse_pages;	/* number of those currently in use */
-+	struct percpu_cluster	__percpu *percpu_cluster; /* per cpu's swap location */
- 	struct swap_sequential_cluster *global_cluster; /* Use one global cluster for rotating device */
--	spinlock_t global_cluster_lock;	/* Serialize usage of global cluster */
- 	struct rb_root swap_extent_root;/* root of the swap extent rbtree */
- 	struct block_device *bdev;	/* swap device or bdev of swap file */
- 	struct file *swap_file;		/* seldom referenced */
 diff --git a/mm/swapfile.c b/mm/swapfile.c
-index d1992a2456f7..4eb0adc6522e 100644
+index 4eb0adc6522e..ea378222cc11 100644
 --- a/mm/swapfile.c
 +++ b/mm/swapfile.c
-@@ -148,18 +148,6 @@ static atomic_t proc_poll_event = ATOMIC_INIT(0);
- 
- atomic_t nr_rotate_swap = ATOMIC_INIT(0);
- 
--struct percpu_swap_cluster {
--	struct swap_info_struct *si[SWAP_NR_ORDERS];
--	unsigned long offset[SWAP_NR_ORDERS];
--	local_lock_t lock;
--};
--
--static DEFINE_PER_CPU(struct percpu_swap_cluster, percpu_swap_cluster) = {
--	.si = { NULL },
--	.offset = { SWAP_ENTRY_INVALID },
--	.lock = INIT_LOCAL_LOCK(),
--};
--
- /* May return NULL on invalid type, caller must check for NULL return */
- static struct swap_info_struct *swap_type_to_info(int type)
- {
-@@ -526,9 +514,10 @@ static int swap_cluster_alloc_table(struct swap_info_struct *si,
- lock:
- 	if (!locked) {
- 		if (si) {
--			local_lock(&percpu_swap_cluster.lock);
--			if (!(si->flags & SWP_SOLIDSTATE))
--				spin_lock(&si->global_cluster_lock);
-+			if (si->flags & SWP_SOLIDSTATE)
-+				local_lock(&si->percpu_cluster->lock);
-+			else
-+				spin_lock(&si->global_cluster->lock);
- 		}
- 		spin_lock(&ci->lock);
- 	}
-@@ -613,9 +602,10 @@ swap_cluster_populate(struct swap_info_struct *si,
- 	 * Only cluster isolation from the allocator does table allocation.
- 	 * Swap allocator uses percpu clusters and holds the local lock.
- 	 */
--	lockdep_assert_held(&this_cpu_ptr(&percpu_swap_cluster)->lock);
--	if (!(si->flags & SWP_SOLIDSTATE))
--		lockdep_assert_held(&si->global_cluster_lock);
-+	if (si->flags & SWP_SOLIDSTATE)
-+		lockdep_assert_held(this_cpu_ptr(&si->percpu_cluster->lock));
-+	else
-+		lockdep_assert_held(&si->global_cluster->lock);
- 	lockdep_assert_held(&ci->lock);
- 
- 	if (!swap_cluster_alloc_table(si, ci, __GFP_HIGH | __GFP_NOMEMALLOC |
-@@ -628,9 +618,10 @@ swap_cluster_populate(struct swap_info_struct *si,
- 	 * the potential recursive allocation is limited.
- 	 */
- 	spin_unlock(&ci->lock);
--	if (!(si->flags & SWP_SOLIDSTATE))
--		spin_unlock(&si->global_cluster_lock);
--	local_unlock(&percpu_swap_cluster.lock);
-+	if (si->flags & SWP_SOLIDSTATE)
-+		local_unlock(&si->percpu_cluster->lock);
-+	else
-+		spin_unlock(&si->global_cluster->lock);
- 
- 	ret = swap_cluster_alloc_table(si, ci, __GFP_HIGH | __GFP_NOMEMALLOC |
- 					     GFP_KERNEL, false);
-@@ -752,7 +743,7 @@ static bool swap_do_scheduled_discard(struct swap_info_struct *si)
- 		ci = list_first_entry(&si->discard_clusters, struct swap_cluster_info, list);
- 		/*
- 		 * Delete the cluster from list to prepare for discard, but keep
--		 * the CLUSTER_FLAG_DISCARD flag, percpu_swap_cluster could be
-+		 * the CLUSTER_FLAG_DISCARD flag, there could be percpu_cluster
- 		 * pointing to it, or ran into by relocate_cluster.
- 		 */
- 		list_del(&ci->list);
-@@ -1107,12 +1098,10 @@ static unsigned int alloc_swap_scan_cluster(struct swap_info_struct *si,
- out:
- 	relocate_cluster(si, ci);
- 	swap_cluster_unlock(ci);
--	if (si->flags & SWP_SOLIDSTATE) {
--		this_cpu_write(percpu_swap_cluster.offset[order], next);
--		this_cpu_write(percpu_swap_cluster.si[order], si);
--	} else {
-+	if (si->flags & SWP_SOLIDSTATE)
-+		this_cpu_write(si->percpu_cluster->next[order], next);
-+	else
- 		si->global_cluster->next[order] = next;
--	}
- 	return found;
+@@ -589,13 +589,15 @@ static void swap_cluster_assert_empty(struct swap_cluster_info *ci,
  }
  
-@@ -1213,13 +1202,17 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
- 	if (order && !(si->flags & SWP_BLKDEV))
- 		return 0;
- 
--	if (!(si->flags & SWP_SOLIDSTATE)) {
-+	if (si->flags & SWP_SOLIDSTATE) {
-+		/* Fast path using per CPU cluster */
-+		local_lock(&si->percpu_cluster->lock);
-+		offset = __this_cpu_read(si->percpu_cluster->next[order]);
-+	} else {
- 		/* Serialize HDD SWAP allocation for each device. */
--		spin_lock(&si->global_cluster_lock);
-+		spin_lock(&si->global_cluster->lock);
- 		offset = si->global_cluster->next[order];
--		if (offset == SWAP_ENTRY_INVALID)
--			goto new_cluster;
-+	}
- 
-+	if (offset != SWAP_ENTRY_INVALID) {
- 		ci = swap_cluster_lock(si, offset);
- 		/* Cluster could have been used by another order */
- 		if (cluster_is_usable(ci, order)) {
-@@ -1233,7 +1226,6 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
- 			goto done;
- 	}
- 
--new_cluster:
- 	if (swap_prefer_free_cluster(si)) {
- 		found = alloc_swap_scan_list(si, &si->free_clusters, folio, false);
- 		if (found)
-@@ -1286,8 +1278,10 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
- 			goto done;
- 	}
- done:
--	if (!(si->flags & SWP_SOLIDSTATE))
--		spin_unlock(&si->global_cluster_lock);
-+	if (si->flags & SWP_SOLIDSTATE)
-+		local_unlock(&si->percpu_cluster->lock);
-+	else
-+		spin_unlock(&si->global_cluster->lock);
- 
- 	return found;
- }
-@@ -1440,41 +1434,8 @@ static bool get_swap_device_info(struct swap_info_struct *si)
- 	return true;
- }
- 
--/*
-- * Fast path try to get swap entries with specified order from current
-- * CPU's swap entry pool (a cluster).
-- */
--static bool swap_alloc_fast(struct folio *folio)
--{
--	unsigned int order = folio_order(folio);
--	struct swap_cluster_info *ci;
--	struct swap_info_struct *si;
--	unsigned int offset;
--
--	/*
--	 * Once allocated, swap_info_struct will never be completely freed,
--	 * so checking it's liveness by get_swap_device_info is enough.
--	 */
--	si = this_cpu_read(percpu_swap_cluster.si[order]);
--	offset = this_cpu_read(percpu_swap_cluster.offset[order]);
--	if (!si || !offset || !get_swap_device_info(si))
--		return false;
--
--	ci = swap_cluster_lock(si, offset);
--	if (cluster_is_usable(ci, order)) {
--		if (cluster_is_empty(ci))
--			offset = cluster_offset(si, ci);
--		alloc_swap_scan_cluster(si, ci, folio, offset);
--	} else {
--		swap_cluster_unlock(ci);
--	}
--
--	put_swap_device(si);
--	return folio_test_swapcache(folio);
--}
--
- /* Rotate the device and switch to a new cluster */
--static void swap_alloc_slow(struct folio *folio)
-+static void swap_alloc_entry(struct folio *folio)
- {
- 	struct swap_info_struct *si, *next;
- 
-@@ -1843,10 +1804,7 @@ int folio_alloc_swap(struct folio *folio)
- 	}
- 
- again:
--	local_lock(&percpu_swap_cluster.lock);
--	if (!swap_alloc_fast(folio))
--		swap_alloc_slow(folio);
--	local_unlock(&percpu_swap_cluster.lock);
-+	swap_alloc_entry(folio);
- 
- 	if (!order && unlikely(!folio_test_swapcache(folio))) {
- 		if (swap_sync_discard())
-@@ -2252,31 +2210,14 @@ void swap_put_entries_direct(swp_entry_t entry, int nr)
+ /*
+- * Allocate swap table for one cluster. Attempt an atomic allocation first,
+- * then fallback to sleeping allocation.
++ * Allocate swap table for one cluster. Attempt allocation under the locks
++ * first, then retry with the locks dropped without entering direct reclaim.
   */
- swp_entry_t swap_alloc_hibernation_slot(int type)
+ static struct swap_cluster_info *
+ swap_cluster_populate(struct swap_info_struct *si,
+ 			 struct swap_cluster_info *ci)
  {
--	struct swap_info_struct *pcp_si, *si = swap_type_to_info(type);
--	unsigned long pcp_offset, offset = SWAP_ENTRY_INVALID;
--	struct swap_cluster_info *ci;
-+	struct swap_info_struct *si = swap_type_to_info(type);
-+	unsigned long offset = SWAP_ENTRY_INVALID;
- 	swp_entry_t entry = {0};
- 
- 	if (!si)
- 		goto fail;
- 
--	/*
--	 * Try the local cluster first if it matches the device. If
--	 * not, try grab a new cluster and override local cluster.
--	 */
--	local_lock(&percpu_swap_cluster.lock);
--	pcp_si = this_cpu_read(percpu_swap_cluster.si[0]);
--	pcp_offset = this_cpu_read(percpu_swap_cluster.offset[0]);
--	if (pcp_si == si && pcp_offset) {
--		ci = swap_cluster_lock(si, pcp_offset);
--		if (cluster_is_usable(ci, 0))
--			offset = alloc_swap_scan_cluster(si, ci, NULL, pcp_offset);
--		else
--			swap_cluster_unlock(ci);
--	}
--	if (!offset)
--		offset = cluster_alloc_swap_entry(si, NULL);
--	local_unlock(&percpu_swap_cluster.lock);
-+	offset = cluster_alloc_swap_entry(si, NULL);
- 	if (offset)
- 		entry = swp_entry(si->type, offset);
- 
-@@ -3252,28 +3193,6 @@ static void free_swap_cluster_info(struct swap_cluster_info *cluster_info,
- 	kvfree(cluster_info);
- }
- 
--/*
-- * Called after swap device's reference count is dead, so
-- * neither scan nor allocation will use it.
-- */
--static void flush_percpu_swap_cluster(struct swap_info_struct *si)
--{
--	int cpu, i;
--	struct swap_info_struct **pcp_si;
--
--	for_each_possible_cpu(cpu) {
--		pcp_si = per_cpu_ptr(percpu_swap_cluster.si, cpu);
--		/*
--		 * Invalidate the percpu swap cluster cache, si->users
--		 * is dead, so no new user will point to it, just flush
--		 * any existing user.
--		 */
--		for (i = 0; i < SWAP_NR_ORDERS; i++)
--			cmpxchg(&pcp_si[i], si, NULL);
--	}
--}
--
--
- SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
- {
- 	struct swap_info_struct *p = NULL;
-@@ -3323,7 +3242,6 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
- 
- 	flush_work(&p->discard_work);
- 	flush_work(&p->reclaim_work);
--	flush_percpu_swap_cluster(p);
- 
- 	destroy_swap_extents(p, p->swap_file);
- 
-@@ -3344,6 +3262,8 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
- 	percpu_up_write(&swapon_rwsem);
- 	arch_swap_invalidate_area(p->type);
- 	zswap_swapoff(p->type);
-+	free_percpu(p->percpu_cluster);
-+	p->percpu_cluster = NULL;
- 	kfree(p->global_cluster);
- 	p->global_cluster = NULL;
- 	free_swap_cluster_info(cluster_info, maxpages);
-@@ -3691,7 +3611,7 @@ static int setup_swap_clusters_info(struct swap_info_struct *si,
- {
- 	unsigned long nr_clusters = DIV_ROUND_UP(maxpages, SWAPFILE_CLUSTER);
- 	struct swap_cluster_info *cluster_info;
--	int err = -ENOMEM;
-+	int cpu, err = -ENOMEM;
- 	unsigned long i;
- 
- 	cluster_info = kvzalloc_objs(*cluster_info, nr_clusters);
-@@ -3701,13 +3621,26 @@ static int setup_swap_clusters_info(struct swap_info_struct *si,
- 	for (i = 0; i < nr_clusters; i++)
- 		spin_lock_init(&cluster_info[i].lock);
- 
--	if (!(si->flags & SWP_SOLIDSTATE)) {
-+	if (si->flags & SWP_SOLIDSTATE) {
-+		si->percpu_cluster = alloc_percpu(struct percpu_cluster);
-+		if (!si->percpu_cluster)
-+			goto err;
-+
-+		for_each_possible_cpu(cpu) {
-+			struct percpu_cluster *cluster;
-+
-+			cluster = per_cpu_ptr(si->percpu_cluster, cpu);
-+			for (i = 0; i < SWAP_NR_ORDERS; i++)
-+				cluster->next[i] = SWAP_ENTRY_INVALID;
-+			local_lock_init(&cluster->lock);
-+		}
-+	} else {
- 		si->global_cluster = kmalloc_obj(*si->global_cluster);
- 		if (!si->global_cluster)
- 			goto err;
- 		for (i = 0; i < SWAP_NR_ORDERS; i++)
- 			si->global_cluster->next[i] = SWAP_ENTRY_INVALID;
--		spin_lock_init(&si->global_cluster_lock);
-+		spin_lock_init(&si->global_cluster->lock);
- 	}
++	const gfp_t gfp = (GFP_KERNEL | __GFP_HIGH | __GFP_NOMEMALLOC) &
++		~__GFP_DIRECT_RECLAIM;
+ 	int ret;
  
  	/*
-@@ -3980,6 +3913,8 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
- bad_swap_unlock_inode:
- 	inode_unlock(inode);
- bad_swap:
-+	free_percpu(si->percpu_cluster);
-+	si->percpu_cluster = NULL;
- 	kfree(si->global_cluster);
- 	si->global_cluster = NULL;
- 	inode = NULL;
+@@ -613,9 +615,11 @@ swap_cluster_populate(struct swap_info_struct *si,
+ 		return ci;
+ 
+ 	/*
+-	 * Try a sleep allocation. Each isolated free cluster may cause
+-	 * a sleep allocation, but there is a limited number of them, so
+-	 * the potential recursive allocation is limited.
++	 * Drop the device and cluster locks before retrying. Metadata allocation
++	 * must not recurse into swap allocation through direct reclaim: callers
++	 * can retain outer synchronization across cluster population. Restrict
++	 * this request instead of granting the task PF_MEMALLOC, which could
++	 * give allocator hooks and failure cleanup reserve access.
+ 	 */
+ 	spin_unlock(&ci->lock);
+ 	if (si->flags & SWP_SOLIDSTATE)
+@@ -623,8 +627,7 @@ swap_cluster_populate(struct swap_info_struct *si,
+ 	else
+ 		spin_unlock(&si->global_cluster->lock);
+ 
+-	ret = swap_cluster_alloc_table(si, ci, __GFP_HIGH | __GFP_NOMEMALLOC |
+-					     GFP_KERNEL, false);
++	ret = swap_cluster_alloc_table(si, ci, gfp, false);
+ 
+ 	/*
+ 	 * Back to atomic context. We might have migrated to a new CPU with a
+@@ -3159,9 +3162,8 @@ static int swap_device_disable(struct address_space *mapping,
+ 		return err;
+ 
+ 	/*
+-	 * The swap allocator doesn't take swapon_rwsem. Looping through every
+-	 * cluster lock after clearing SWP_WRITEOK ensures that allocators see
+-	 * the updated flag and that no allocation remains in flight.
++	 * Drain cluster-lock users after clearing SWP_WRITEOK, so swapoff
++	 * does not race with operations that started before the transition.
+ 	 */
+ 	for (offset = 0; offset < end; offset += SWAPFILE_CLUSTER) {
+ 		ci = swap_cluster_lock(si, offset);
 
