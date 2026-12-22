@@ -1,89 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797943386;
-	b=SI1K0s6I2fcU2fR4ubcDt1nmTmotXaCAOf35VM0kM0p/9sO8V6HT0DaMn2w5qB0ywnXh
-	 L2XBbS0rhYuiXhYf8uNTFeE6RuL/4cbYnWFQ6zqbNxxCs90YPCEe5vFa/IhRHuhel45iO
-	 vIR49gNUNIvGi09rB6Br8+rzwaQEW+rc4B47+QNqL11TXM79JtnxFWBChRsCiKnA/CL3W
-	 IHo09EQMazFuKyd9ecIHTOphOpHyhLZs29ionxO3ok9SYdfR1cJEMe/+/uMlGNMvGWIJu
-	 ahfXM+7KgdoGGvhWTNzHAUVjQyCiDPiWvt6wFaFYkI941URID/JokkbKJEJm+WkwOQQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797943386;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=7pvF58ID67h3niWwP2qgxE6hiP2WtUE/XyoHxhrIQmU=;
-	b=0GY49SlkP5HdRVJ+g99q7VJVuFg0r4qxq9S1WauINMRaFhLxE5vKVyFD6/m47cU6xsBH
-	 nt4ruBzOAiz3Q7ffknIWUfgJgPqNa+Y5w7aHmNjwwReGRdrEp6dBi/LhFHWFezFeOWg/E
-	 /Ipx9/D/wram/DwasDQrHiQEy61YGr3deZkLgR4gEy4gXEtx+G6K02faD8M25Gxa7JdMK
-	 K1I+H4Drnh6JtaA3Rv7uT13MSxIerXvq6MGNBjqhZp0G24hw+ZHTrR5puoNI9XcCUIVWv
-	 6mW3KujmlDVGu0jHxCjM9Ezk5T61qxcG67DkIXsEZOpYTHtxjsg6esaKJ73u1Efk9og==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKWaoalx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 901EA606A33A;
-	Tue, 22 Dec 2026 12:43:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKWaoalx
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797943386;
-	b=VjN1BrDggVWlraHoVTUzxJ2abWCzK3CuOUUyhM3tj9ORCMM1uO+KLgSRGEf+SPEjCNh8
-	 etfQdQTlc1/gy1lwfx05rCc43sZZmjLHscxFf4S/+Qc5L1kvQoS1CDKlQfD+Nx09G/YB6
-	 PnO7xd17nZ7MHurTaNdYnIzhVfrMMAM88vjjVWyo+V1iuBqTebX9qTlQEjKmGS8V0fU7x
-	 /bqC7CXSzZkjSnfg29OyBLs9Ogee1r0Ak6NF3UTnZfKWeUsj+elQdJuiHfe2SLrN8Mlat
-	 tnRlrOPmu7d5vnfuh+SrGjy0YBHisGsED1MLqfR0c07WL64oILkGuJcMkzOCDzvoVow==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797943386;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=7pvF58ID67h3niWwP2qgxE6hiP2WtUE/XyoHxhrIQmU=;
-	b=ckE3TEj+hPYRTerlZA+kdka3/vH3b1UeN0g8QuJlkPfyWbPHf4yWCAO2SYyN8lwTo/YX
-	 WIK7ANucTj8Iut/N5/1IiDHEJOIar11VGv9cqwBhA3YxM2G5CC0w+lLdej+4nziPF1YE3
-	 8hw/lfMyPo+5CxcLsYN7e2GsmgqFBXLRLqHI4NqyD0rxEYMlGBD+yeJSUxz+uKqlZs6gD
-	 JTJjQ5vA3Z1rachN04XIdl9uEoHc/HnnOl8UyUw7pfKnYb2Jb/LpEqIbQd1qsBD6KrVRp
-	 Rod7bHdS5OwbVXdLDQRxCLG+pyxYbTwq3yzRHaeOef/22QcmT/tTYqqIm7SoCyB7U/w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.104.111.113
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797943457;
+	b=DlmAyTqMeE67Gsb5DcmGXNBlPW7eVDg/nTeghmDwL8nveiIOo2h1gF07SgfTJWycmv7F
+	 5dCZ+PqWNKa/DF4M8sdJ+weqIqPUcJ+R12LLKNVUJjRsKYTXa0d6HPRjciZA1Xd7qVKbn
+	 R9lOTZV1NDYQUGADboo5hHC11EY2F/vvRoPfN2RZtm7VfdjrO5lbMSi7q1jhTWpFT5f+F
+	 MK1ALFwOwdNdC5Z6ytZI2wedqLmIcUUOl+KW732B9U+UQ2KL927/2QIQAdW4foOKfT1QM
+	 ktNxFU4GG1LOhb39qms+/zSdbb5n/Gg2JJveEEqusKPcllAJbllEsronKY2QTPA2MNA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797943457;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
+	bh=Dgpee6UCc3OJMMVwE+3uA8QbP7hs0OBE3PFgAURW+do=;
+	b=mnSFD2hOm4SFbUyjbtnCzGEJPPFE87vUwG/xS4CqCJGUaw168llGeoBOB/jn2kw7eL+e
+	 kMLpePEJLptymtJ1i8zMDYt5dWQWv8Z3tjffOgzff6FAUlsE3FhXXfnOlT9qIK3oS2wgy
+	 JhDSgeIMUpJ08VZB7mNlnN/BXYNwG5lyZuUocJbnSkeGwZxsvKuO60MIxcrndsoVtgBzx
+	 uTxhIp7GxgZOs57lT5DPunbWAdeeiSywPxh5Ly/C4cu65eFtuZO65xO7MNg/+qoeTYD6w
+	 QWis/n/y2paNOkhOpQcuw8A/pvEKZWEMfEUDzYH229EB5qLZERcgqDsyGRlfmpeWbBw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=toradex.com;
+	spf=pass smtp.mailfrom=toradex.com;
+	dkim=pass header.d=toradex.com header.i=@toradex.com header.a=rsa-sha256 header.s=toradex-com header.b=bEBryqu0;
+	arc=none smtp.remote-ip=194.104.111.113
+Received: from de-smtp-delivery-113.mimecast.com (de-smtp-delivery-113.mimecast.com [194.104.111.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6777F1F000DC;
-	Tue, 22 Dec 2026 12:43:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797943386;
-	bh=7pvF58ID67h3niWwP2qgxE6hiP2WtUE/XyoHxhrIQmU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=iKWaoalx25Z6qh2njpGmQifNlVA4tfJ78VO+Z06nq79/FrMl11J5LUcVL/g+kXsV/
-	 KCXIUc1qzSyHfpGOeWVgq/GZR7y7Gf5OLzq7iM+4tAkabUJd9687Vo4hRy3LuUBe/w
-	 R/aK017G/2Yy8CzkgsKZSjtXcuTxfvV5xFY6mO2qfd55BDNynZPtUgJ73BGqzaeqiv
-	 NQNrq2+Sm0kyKC6T2Ee896Q0Y1RO0+3tmVsAoWysVr+k6XyRc8VceX8Dw2ooBEi8k9
-	 P8GL27A6s+y1PjjcSnzoWI1k30CtbUaSPpY0V4efGf9Uha5YdV3vHdzwP9Gi0pF3yJ
-	 4QjLZThvcWOCQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E5B8F567A5;
-	Tue, 22 Dec 2026 12:43:04 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH 1/3] gpio: sim: serialize configfs dependency locking and
- reject hog while live
-Date: Tue, 22 Dec 2026 20:43:04 +0800
-Message-ID: <20261222124303.496-2-luob87709@gmail.com>
-In-Reply-To: <20261222124303.496-1-luob87709@gmail.com>
-References: <20261222124303.496-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA2F606A334
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:44:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AA2F606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=toradex.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toradex.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=toradex.com header.i=@toradex.com header.a=rsa-sha256 header.s=toradex-com header.b=bEBryqu0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=toradex.com; s=toradex-com;
+	t=1797943447;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Dgpee6UCc3OJMMVwE+3uA8QbP7hs0OBE3PFgAURW+do=;
+	b=bEBryqu0Hi4Xkj0OoX7QVGkEKNd1mfDbRm3i5eeO8o90dWQ4BoepBfqpKeWdgXBsN2KTDL
+	2GBYdGwFeJUs7jExEuBbrBV4ccqPdlFGqUSHtylDEr4YEWcsFSxKwzE4DxcCflAa4jEgld
+	c0ZX5dqE0dKZtIXiKXeudtf/h90jGaY=
+Received: from ZR1P278CU001.outbound.protection.outlook.com
+ (mail-switzerlandnorthazon11022093.outbound.protection.outlook.com
+ [40.107.168.93]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ de-mta-70--L20OzNQN9OBdDR0Q7u67Q-1; Tue, 22 Dec 2026 12:44:01 +0000
+X-MC-Unique: -L20OzNQN9OBdDR0Q7u67Q-1
+X-Mimecast-MFC-AGG-ID: -L20OzNQN9OBdDR0Q7u67Q_1797943440
+Received: from ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:2e::8) by
+ GVAP278MB753384.CHEP278.PROD.OUTLOOK.COM (2603:10a6:710:106::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 12:43:58 +0000
+Received: from ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+ ([fe80::88:6821:13f5:a5b2]) by ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+ ([fe80::88:6821:13f5:a5b2%3]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 12:43:58 +0000
+Date: Tue, 22 Dec 2026 13:43:56 +0100
+From: Francesco Dolcini <francesco.dolcini@toradex.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+	patches@kernelci.org, lkft-triage@lists.linaro.org,
+	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 6.18 000/336] 6.18.71-rc1 review
+Message-ID: <aypwjKxGZhG9s8kZ@francesco-nb>
+References: <20261221155103.306125005@linuxfoundation.org>
+In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
+X-ClientProxiedBy: ZR0P278CA0153.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:910:41::20) To ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:910:2e::8)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,261 +101,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797943383; l=7569;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=sf6pEYitwno1oeea3FB5v36Qbg6Ytt/A2YGINeW0qHo=;
- b=UarGQQtVhQXLBnQfkkTx8GKjwc7blCt27w5fcirsHbOiJFzGGirvpWzZPaDc+ZyArRlkBO/vp
- iifaCNSBK10D0o2zyGVRyLdMVkBKEuSB6IyiXN6UhYyUtkWD1OtveG6
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: ZRAP278MB0495:EE_|GVAP278MB753384:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6e22844d-c50a-466d-6f0c-08df60293f31
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|7416014|376014|366016|56012099006|18002099003|22082099003|10067099003|261026121527099003
+X-Microsoft-Antispam-Message-Info: +mW+bR9qt0Ml2Oa6YDYO5F6lQBXA4a1MXsEWqo7+wh4Is1YApwxZq9yjc1xEnYjptAj7jb0ZfzdcVJsrFvi8u6CAJUNewo9b7ixMzoO/NqjuQFs4k6dh0fscq3vhfMAJlhOjOO0FytsN3nVOne0XAw75qLTamK+jxety6zvNNMQO8/OaAmNH8fmdqrRN2zX/fR8+A7tKiFI0Vv8piPUhgffm9YcYy6jGG9bT/daTzBuQibwXta5E+B33IfB//LSke6+hms6YHZtJv2x5LzxOzbckjUoqliiX4zy9/B4xs4WNjpqCj169fqeb2X5jyu9jKIEBxqUjdf+ULCgzt/Kn1t+nCj2Ge7I2BgXQA0wU1Hn0rr8D0pKVVsAgQDn3eyGBZVJDHVjMBB4fU02PowseuAJfTIVq5ZTBb07ilP2ZvbiMiog1n8imEkCqNWZeoavWOSAI2x+Pc8uRTo+rZPJ8I/ZeVOFjjw4WE9fFpPeTV+HU+883w8nmj2NpqRQ4i9bpnzyHs9oXfMO5JN1U1tt2EWVfK3cJJCjmq8gdbV0kU9YQW/tJ4ruQZxH9s3ho5ybF3AGPiAFOIEf3WjPw+eY8V2Ce29CetN1hApp8GjB1ZBApmb1o8CSNZgM+5qXveSxLfRhywFGeqLRiqucfuRktKfHYJoKsZ/LO2B33ZWcxSXc=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(7416014)(376014)(366016)(56012099006)(18002099003)(22082099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1102
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?mOoIjOeHgh+XbUsTaGwfWsAmnr+QCzHCvjG7EnpP2Mn6sVpUa32N2aM6msS4?=
+ =?us-ascii?Q?+pzqqDIEp9BzQZxzHw10LGJ6RN71btHuv6TRRpeiAN959KcGr74uLorD0oVs?=
+ =?us-ascii?Q?KDH3wFOJUiIZyeS8Y9ltMQmGr3AyL20NVYKcmyTh0DByN4vpPW1fB1tBfQCp?=
+ =?us-ascii?Q?GnkcCfrnDeUz1RkT/Od58TqiJW2iZXQTtT7Chrte+HoUKgqodHRC+zCEu5+V?=
+ =?us-ascii?Q?zgw2qZl+r0aJf0jE3Nj8CYaG0E8rmeD8Rouqymr5h0BgCnXx/8BU6YLl7mQ3?=
+ =?us-ascii?Q?wElM0aAynGVRvGC9d18p5nydQgY/L5778zZfJBj3peFdbBvZ7cPfdtNCm8zL?=
+ =?us-ascii?Q?JdPsrs5ugq761AWEdnp30Gu0090DpAztGTL9Hg5Vxx1p6HFjgmFyXw4s1P16?=
+ =?us-ascii?Q?k9cFU1Qj6+DPRM51Kb1iDs9Aj6vMyLjpAWRRBCLe+yKcL7g8Dv4qZNPkQQ3m?=
+ =?us-ascii?Q?TfRIoOFrZ1ESHxyNNHNw3w+f3wXRGnc9KlN7VCQOKtetfEwxMVzYxG2s6bEG?=
+ =?us-ascii?Q?czn1CAc2DflEBozBCfG48WBzVhCEcH9XtLSPZNVU44gBzPT7dXEWr1e6yyw6?=
+ =?us-ascii?Q?xuG0HSlwX/UGTpJ2Mf7c/Dgg5uh37YnI6rpRpVPbX2tQVhV4lFL+dASfaH7N?=
+ =?us-ascii?Q?ZElOeFL2zmSNEILA0soz7ShIvqVOPttEHQAjnThXDj3pXEdwU4pq0wXfeQak?=
+ =?us-ascii?Q?qip35bVEgl6ExY0fAqC+2I4NOeUrKrElKiiHDWFO/GbCwt4eMdcOAtGrioNx?=
+ =?us-ascii?Q?+AHJogv8sPV7viTjPPdDMyKAjTdPmt799UjIj7HbA2+RklbbHshprX+aj6vM?=
+ =?us-ascii?Q?muJ5YYQD+IS2fkEvT4erQVdqA3c7lsy3WDPwzGjYGZH+5SJJ8YoJwsyC/C7P?=
+ =?us-ascii?Q?7l/OMlsPEhuaYSdp1PWIfHzkq9pp7JGtApxszEE8IpbDXQIHnBOwxPkBCzaf?=
+ =?us-ascii?Q?t5WcFCGxyIFH6JQoHQK6yD4theJuZjzoXyrhPBTCvrJwDs9m81u/AM/vV/kZ?=
+ =?us-ascii?Q?tWK+m6nyfDz479jRsFrs4m7KmoK3ngwrUj8/GYwGlMRuVYEiWHRdyaRDqVr0?=
+ =?us-ascii?Q?8qOmJ3QnT9penSqRZ8T1e3YifvtKUw1nXZQ5lV03UAwGpLOUq0xhXjk6WJXx?=
+ =?us-ascii?Q?RwA15Aap3azKHFRPVkBAyLRMlL2nmeinNNnsGBVWw8ceyTD1pcn0QAIpg/mx?=
+ =?us-ascii?Q?gwg2mpdWgQjErergjVrZpVfag99fgFCbNVDE/a2D2QW+pqKH5o6wTEKruVUr?=
+ =?us-ascii?Q?u+ivq1+fNoFX1ilqz7ne7UaTlFr++D597Prqm+JFS9ye/f/A4aGkYhvjNOiW?=
+ =?us-ascii?Q?l6zk1S/ZVQN3Yc2PUkFYEbhEbhq/ZMmzvIK1STeGrVp2Jbwpo9UDmypzwyr9?=
+ =?us-ascii?Q?V9qIyEnKSK9xw5kGzeSEQMe4cc4cxNsaWMLXvr3kLngzLviY6rD/TVagPxh/?=
+ =?us-ascii?Q?cxskHOfh9JnVw15LAjKWyuwNS2B2kbEkBt4tWI3DTGyTeXI3y3rHyvcTEUMh?=
+ =?us-ascii?Q?KgDl6qWxMzItjzxquBeEx/vorR12N/D3U1h9q0HoGSgxCEuWA/K1/h6YL9Vm?=
+ =?us-ascii?Q?uZpZj+/c9Tkk/c4TDNQhnCZqv8C1rPUmXNFqxYtAFOxPqd3Rhkif2hmpeC1u?=
+ =?us-ascii?Q?DLPS5DLSep+iSvcdUg6LKxDbf0rvyCN8LAx4upWm3EFSUgmcrFpj99QNm4aZ?=
+ =?us-ascii?Q?f3Z8KMYZBYDhiTjFeZtdTVrfzoiCoVy5NbkmcW0ClSqsYLhoo/oMbQtE5bq+?=
+ =?us-ascii?Q?5MxHcdKApKnLAgRUwY9xij20nbaGMDQ=3D?=
+X-Exchange-RoutingPolicyChecked: WrBEoahhtKFHbIWjIYKxB0QJDmQDRP6ZG6yRgoymPi9wqiq5slncn/Tn9KSp5tid/NP9y0zKWNSxwxcwn3l6VIiK2d3JYLDsj4zyq41FfXSYaZMG7uy7gbV1I7Dk2J6uUUTPPTn77cbOlyMMP1SjxekN9ZR9VX8uFhY5j9eNqsiZBW5JojAv7/EnAGMSZa9j3kE6SMM8XO81l9Hq9EvZfnjveUpOTU2YBHpj0WQXblqvwrcSfQyOXiJxzYQAQRaZv885Z46/PLlcENqFXGtI1QZzSiFIZU+Xp4Re6REh6qiB/tlm06bsQBnMtjByTIyk3KskNEXfEVourBPj/2rNBg==
+X-OriginatorOrg: toradex.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6e22844d-c50a-466d-6f0c-08df60293f31
+X-MS-Exchange-CrossTenant-AuthSource: ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 12:43:58.5935
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: d9995866-0d9b-4251-8315-093f062abab4
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: rtn5pxssbqYkxVkGVfytJRuATPihASeYNgOZbgRTf4Y/i1qjtvXb3rD+zJqCuVD+cVkFk7ohegbqD0q2v7nnR6fsLDXpkt4G5/Bk1o+i5l8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVAP278MB753384
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: dN7GP3ovFTMR4RRmzgnIYWaKX8zwB3ZokmsbTjuveXA_1797943440
+X-Mimecast-Originator: toradex.com
+Content-Type: text/plain; charset=WINDOWS-1252
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-From: Bin Luo <luob87709@gmail.com>
+On Mon, Dec 21, 2026 at 04:49:01PM +0100, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.18.71 release.
+> There are 336 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 
-gpio_sim_device_lockup_configfs() traverses dev->bank_list,
-bank->line_list, and line->hog outside dev->lock in
-gpio_sim_device_config_live_store(), while all configfs make_group(),
-make_item(), and release() callbacks mutate and free those entries under
-dev->lock.
-
-In addition, three related configfs dependency mismatches exist:
-
-1. Concurrent live_store() writes racing with mkdir/rmdir of bank, line,
-   or hog entries traverse unlinked or freed list entries without
-   synchronization, causing KASAN slab-use-after-free, list-poison
-   general protection faults, and configfs_depend_item_unlocked()
-   warnings or NULL ci_group dereferences.
-2. gpio_sim_line_config_make_hog_item() does not reject hog creation
-   while the device is live. Creating a hog after setting live=1 causes
-   the subsequent live=0 undepend pass to call
-   configfs_undepend_item_unlocked() on the newly created hog item whose
-   s_dependent_count is 0, triggering BUG_ON(sd->s_dependent_count < 1)
-   in configfs_undepend_item() while holding configfs_dirent_lock.
-3. Banks without any line subdirectories are skipped by
-   gpio_sim_device_lockup_configfs(), allowing rmdir of an active bank
-   while live=1.
-
-Serialize configfs dependency locking under subsys->su_mutex followed by
-dev->lock (matching configfs mkdir/rmdir lock order so target->ci_group
-cannot race with link_obj()/unlink_obj()), release su_mutex before
-calling gpio_sim_device_activate() while keeping dev->lock held, track
-depended items per bank/line/hog so partial lockup failures and
-activation failures roll back cleanly without undepending an undepended
-item, depend on empty bank groups as leaf entries, and reject
-gpio_sim_line_config_make_hog_item() with -EBUSY when the device is
-live.
-
-Fixes: 8bd76b3d3f3a ("gpio: sim: lock up configfs that an instantiated device depends on")
-Fixes: 015b7dae084f ("gpio: sim: lock hog configfs items if present")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/gpio/gpio-sim.c | 126 ++++++++++++++++++++++++++++++++--------
- 1 file changed, 101 insertions(+), 25 deletions(-)
-
-diff --git a/drivers/gpio/gpio-sim.c b/drivers/gpio/gpio-sim.c
-index 01ef8e2..8e10102 100644
---- a/drivers/gpio/gpio-sim.c
-+++ b/drivers/gpio/gpio-sim.c
-@@ -593,6 +593,7 @@ struct gpio_sim_bank {
- 	struct list_head line_list;
- 
- 	struct fwnode_handle *swnode;
-+	bool depended;
- };
- 
- static struct gpio_sim_bank *to_gpio_sim_bank(struct config_item *item)
-@@ -627,6 +628,7 @@ struct gpio_sim_line {
- 
- 	/* There can only be one hog per line. */
- 	struct gpio_sim_hog *hog;
-+	bool depended;
- };
- 
- static struct gpio_sim_line *to_gpio_sim_line(struct config_item *item)
-@@ -651,6 +653,7 @@ struct gpio_sim_hog {
- 	char *name;
- 	int dir;
- 	bool active_low;
-+	bool depended;
- };
- 
- static struct gpio_sim_hog *to_gpio_sim_hog(struct config_item *item)
-@@ -973,13 +976,58 @@ static void gpio_sim_device_deactivate(struct gpio_sim_device *dev)
- 	gpio_sim_remove_swnode_recursive(swnode);
- }
- 
--static void
--gpio_sim_device_lockup_configfs(struct gpio_sim_device *dev, bool lock)
-+static void gpio_sim_device_unlock_configfs(struct gpio_sim_device *dev)
-+{
-+	struct gpio_sim_bank *bank;
-+	struct gpio_sim_line *line;
-+
-+	lockdep_assert_held(&dev->lock);
-+
-+	list_for_each_entry(bank, &dev->bank_list, siblings) {
-+		if (bank->depended) {
-+			configfs_undepend_item_unlocked(&bank->group.cg_item);
-+			bank->depended = false;
-+		}
-+		list_for_each_entry(line, &bank->line_list, siblings) {
-+			if (line->hog && line->hog->depended) {
-+				configfs_undepend_item_unlocked(&line->hog->item);
-+				line->hog->depended = false;
-+			}
-+			if (line->depended) {
-+				configfs_undepend_item_unlocked(&line->group.cg_item);
-+				line->depended = false;
-+			}
-+		}
-+	}
-+}
-+
-+static int gpio_sim_depend_item(struct configfs_subsystem *subsys,
-+				struct config_item *item, bool *depended)
-+{
-+	int ret;
-+
-+	lockdep_assert_held(&subsys->su_mutex);
-+
-+	if (!item->ci_group)
-+		return -EBUSY;
-+
-+	ret = configfs_depend_item_unlocked(subsys, item);
-+	if (ret)
-+		return ret == -ENOENT ? -EBUSY : ret;
-+
-+	*depended = true;
-+	return 0;
-+}
-+
-+static int gpio_sim_device_lock_configfs(struct gpio_sim_device *dev)
- {
- 	struct configfs_subsystem *subsys = dev->group.cg_subsys;
- 	struct gpio_sim_bank *bank;
- 	struct gpio_sim_line *line;
--	struct config_item *item;
-+	int ret;
-+
-+	lockdep_assert_held(&subsys->su_mutex);
-+	lockdep_assert_held(&dev->lock);
- 
- 	/*
- 	 * The device only needs to depend on leaf entries. This is
-@@ -987,17 +1035,33 @@ gpio_sim_device_lockup_configfs(struct gpio_sim_device *dev, bool lock)
- 	 * instantiated, alive device depends on.
- 	 */
- 	list_for_each_entry(bank, &dev->bank_list, siblings) {
--		list_for_each_entry(line, &bank->line_list, siblings) {
--			item = line->hog ? &line->hog->item
--					 : &line->group.cg_item;
-+		if (list_empty(&bank->line_list)) {
-+			ret = gpio_sim_depend_item(subsys, &bank->group.cg_item,
-+						   &bank->depended);
-+			if (ret)
-+				goto err_unlock;
-+			continue;
-+		}
- 
--			if (lock)
--				WARN_ON(configfs_depend_item_unlocked(subsys,
--								      item));
-+		list_for_each_entry(line, &bank->line_list, siblings) {
-+			if (line->hog)
-+				ret = gpio_sim_depend_item(subsys,
-+							   &line->hog->item,
-+							   &line->hog->depended);
- 			else
--				configfs_undepend_item_unlocked(item);
-+				ret = gpio_sim_depend_item(subsys,
-+							   &line->group.cg_item,
-+							   &line->depended);
-+			if (ret)
-+				goto err_unlock;
- 		}
- 	}
-+
-+	return 0;
-+
-+err_unlock:
-+	gpio_sim_device_unlock_configfs(dev);
-+	return ret;
- }
- 
- static ssize_t
-@@ -1005,6 +1069,7 @@ gpio_sim_device_config_live_store(struct config_item *item,
- 				  const char *page, size_t count)
- {
- 	struct gpio_sim_device *dev = to_gpio_sim_device(item);
-+	struct configfs_subsystem *subsys = dev->group.cg_subsys;
- 	bool live;
- 	int ret;
- 
-@@ -1012,24 +1077,32 @@ gpio_sim_device_config_live_store(struct config_item *item,
- 	if (ret)
- 		return ret;
- 
--	if (live)
--		gpio_sim_device_lockup_configfs(dev, true);
-+	if (live) {
-+		mutex_lock(&subsys->su_mutex);
-+		mutex_lock(&dev->lock);
-+		if (gpio_sim_device_is_live(dev)) {
-+			mutex_unlock(&dev->lock);
-+			mutex_unlock(&subsys->su_mutex);
-+			return -EPERM;
-+		}
- 
--	scoped_guard(mutex, &dev->lock) {
--		if (live == gpio_sim_device_is_live(dev))
--			ret = -EPERM;
--		else if (live)
-+		ret = gpio_sim_device_lock_configfs(dev);
-+		mutex_unlock(&subsys->su_mutex);
-+		if (!ret) {
- 			ret = gpio_sim_device_activate(dev);
--		else
--			gpio_sim_device_deactivate(dev);
--	}
-+			if (ret)
-+				gpio_sim_device_unlock_configfs(dev);
-+		}
-+		mutex_unlock(&dev->lock);
-+	} else {
-+		guard(mutex)(&dev->lock);
- 
--	/*
--	 * Undepend is required only if device disablement (live == 0)
--	 * succeeds or if device enablement (live == 1) fails.
--	 */
--	if (live == !!ret)
--		gpio_sim_device_lockup_configfs(dev, false);
-+		if (!gpio_sim_device_is_live(dev))
-+			return -EPERM;
-+
-+		gpio_sim_device_deactivate(dev);
-+		gpio_sim_device_unlock_configfs(dev);
-+	}
- 
- 	return ret ?: count;
- }
-@@ -1405,6 +1478,9 @@ gpio_sim_line_config_make_hog_item(struct config_group *group, const char *name)
- 
- 	guard(mutex)(&dev->lock);
- 
-+	if (gpio_sim_device_is_live(dev))
-+		return ERR_PTR(-EBUSY);
-+
- 	hog = kzalloc_obj(*hog);
- 	if (!hog)
- 		return ERR_PTR(-ENOMEM);
--- 
-2.43.0
-
-
+Tested-by: Francesco Dolcini <francesco.dolcini@toradex.com>
 
