@@ -1,58 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797930040;
-	b=IE93tX7qMsj/jIH/AfoNoWxYxjrKcpdjEiA9/9VetdrNitaTNedYaOHUyOErfKcilBCL
-	 Mp3uqCrFf4QSvi56MIGab3G6HE3G5jlDNNcENNrOMbTnLubMy9vGe1lbU6EF4TuuvZ4aL
-	 T768MrwxRGKgA/TJ5xhAzwP9xZVaIKBp9JvqT4jO9+YJTUPtfMzDW9wbHfrnQYAmo9yNd
-	 f/XMTsnUBtnrCOnHdMfUM4mx+FzOjmCXtQSW4zJVytNS8g7j7+MmqxHmJ28tI1R99JuSH
-	 XA2N7lpeznHn5WxOyYRScwQ2kL1fqjxGITIb7vbLf/7m8ERKxeLLN3SwDCch496d1ew==
+	t=1797930063;
+	b=nNNKkMDKyRfDuHRa63f54cV/Bn4Ko91V0/2p5pwUF6G1RhfLlQnt5jbvSUi54vm/P9Zj
+	 nQdKFRIE6imv6JG5bKioZ+s9C1d9WiQSTGdG5LReoY7hpEr0rDEks1H8av2cNG5rMrxXB
+	 /vzu/Ix8x8PZmbkvIKufg/OXpicBRtegY/geelNxRaHA4mPW7za3UYpQUNNsqCFBtvTme
+	 KmdFojl4GcuezNjg5uSuSZoCHr67ohrkJ3R2ddyVvhXD4Q36+yzrnpwOGUW4IwMkf8vmh
+	 P70CW3YzNprgS7Yp0puBpluYtWRgqJ7mu0z/2jTMEGLSmS53re1zfI1MD1opKdLUR4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930040;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=AQBcJGusWw8pm5DlorClRGN4aAyqXyMgDkzE0gbntww=;
-	b=XrL8egkVYMQwTUe/WxohDExuxe8O8YKl+2Ymu+M4spcRx4dutQogDVOb+ZmRTfMDxdoY
-	 /tgXBLKZLAOAUSvjVIJYT77wGroxST5xA1GqyoCqEDStiO5fOmItw7kND5B/c9wuJz5ap
-	 GkuIF39jQJLNF2oXv8Evwb54EEEede0rTiCx6s15PhhcI8o4S1ogNd/ypgf1ors5rKwLR
-	 Juq4zpiKpRy8UYj6co+ovuXYyDTAeG9KZ1pAmA1gsNUyAVyTPLjeAYBwh6K7CrtqzS8Es
-	 61sfk9Hp1Dmkn5Ht29yed7F+XNM+zwC59fmyWsbpDqv02GfPWWXqZ/F48BfsYs0vN7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797930063;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=sElWTHU6BSS2smUPd+KOX4QDbMJi59jb85eDE5HgDG0=;
+	b=p2AuIE5/1haTl7PKb6ik6EgsYlpcUqPVUK+ar7tFgNiRr+TVtFKxG2vPvQfAi5G6WHR9
+	 Y8tjH+a2OV5sWm3VWq6Bx3sHS9sGZgNcLuulLuFL9/vE++nRhkIvnLa6lSkQPEgahZCks
+	 YLkWi5nnkHRUlCta9rSo4OjtTzbgYHfmPfsuaCdYWXW9YNpzedKiATH0tV2cDS4xntLOs
+	 P8p49I2nOa3A8DgEvJhnLoMZzV9BOH9CHyco5ebkjdvtrOx1FijVkVrE9AVK79OgboVJY
+	 5fNOS+f/dYj5T15g29Y6J9b70mPi6FqOQ+vLuN8GWrEh4xAPZ8NmbFWdPKhDeCe/DnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b="Vxr/qW39";
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krdwL8XK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39F55606A31A;
-	Tue, 22 Dec 2026 09:00:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39F55606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 916D6606A31A;
+	Tue, 22 Dec 2026 09:01:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=Vxr/qW39
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=AQBcJGusWw8pm5DlorClRGN4aAyqXyMgDkzE0gbntww=; b=Vxr/qW39XUyvVteqzulRoQFbjd
-	EmcvuuQSGj4up5nvhJE4eN7UEQUrXc31Jggq7v0xS9arq+zBkfAsQsucVaBokpoiM4S4+jqn44D5J
-	k+C6q1/HhyUDty2AiTF568XJE4/7dm4mPGQl+k9UKy7jfSN1cDq8UOPbJdS3jhcAtQ5Gief5QVGeK
-	O/x09pagwT6St7948yJwCvr+/bWlmsHA0ZuFq81QjQ0QIE3bvuqQivARqbRy+/rFt7MezoORoYDPa
-	oXUQfiFR8VJNfVNuKJlUoybQ3waRodetxIaNlj6Pm1i/kA8mT0RZe+qCiioUndqdA6aiQ/ukNzcEn
-	JZm4VaoA==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: joro@8bytes.org, will@kernel.org, Jiaxing Hu <gahing@gahingwoo.com>
-Cc: robin.murphy@arm.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, iommu@lists.linux.dev, devicetree@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: iommu: rockchip: describe the RK3576 NPU MMU
-Date: Tue, 22 Dec 2026 10:00:39 +0100
-Message-ID: <x6vCvcDSQ-2zSe1plZxVHg@sntech.de>
-In-Reply-To: <20261222041731.2543354-1-gahing@gahingwoo.com>
-References: <20261222041731.2543354-1-gahing@gahingwoo.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krdwL8XK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B76001F000DA;
+	Tue, 22 Dec 2026 09:01:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797930063;
+	bh=sElWTHU6BSS2smUPd+KOX4QDbMJi59jb85eDE5HgDG0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=krdwL8XKh/E4GIV0O+52lhwPVbeVUBcSmebWzGPwmK7LEHNbAXTNE89XYC/NHlVUT
+	 nZO+7rPRWRo2EgEnQMiKndK11xD7Brc1IW8PjuOl/lSb7cxXSYoAuuq0+yhdG+XR5Z
+	 AY0OOXvLRYNF/DdgnXpTIbdwbgbTa0/SgmCaKUs0x3Kv6mcHnUfrtY8PcaCrE+goxS
+	 XZ/0kyxUtbUgGEBAR8AbAnyt1we8WyO/ZoZJBMyk8HLrYXg2TQZ1jVZtpl9Gz7nn7I
+	 4IOzeNQsYFuhk8t/SvF1hfYzNhP7Le8hvY5SGTkJJIa/azbM1LQzgBUMQ0g4JVrbi4
+	 ClCc8QHgrw2pQ==
+Message-ID: <97b54e81-d704-4ba2-be8b-d089fcc2d2d0@kernel.org>
+Date: Tue, 22 Dec 2026 10:00:58 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,19 +51,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Subject: Re: [PATCH v7 1/4] iio: adc: xilinx-xadc: Add helper functions for
+ the device setup
+To: Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com>,
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Michal Simek <michal.simek@amd.com>,
+ Conall O'Griofa <conall.ogriofa@amd.com>
+Cc: linux-iio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, git@amd.com,
+ Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
+References: <20261221-togreg-v7-0-543f4ae2a589@amd.com>
+ <20261221-togreg-v7-1-543f4ae2a589@amd.com>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261221-togreg-v7-1-543f4ae2a589@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Am Dienstag, 22. Dezember 2026, 05:17:31 Mitteleurop=C3=A4ische Normalzeit =
-schrieb Jiaxing Hu:
-> The RK3576 NPU IOMMU is compatible with rk3568-iommu but needs four
-> clocks: aclk, iface and the two CBUF clocks. Without any one of them the
-> IOMMU reset fails and the NPU does not probe.
->=20
-> Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
-> Acked-by: Conor Dooley <conor.dooley@microchip.com>
+On 22-Dec-26 7:26, Dileep Kumar Nagavarapu wrote:
+> Refactor the platform driver probe function by extracting device
+> setup and configuration logic into reusable helper functions:
+> xadc_device_setup(): handles IIO device allocation and basic setup
+> xadc_device_configure(): handles device tree parsing and bipolar mask
+> configuration
+> 
+> Move the bipolar channel mask calculation immediately after
+> xadc_parse_dt(), as the channel information used to build
+> the mask is populated there and remains unchanged before it is consumed.
+> 
+> This refactoring reduces code duplication and prepares for sharing the
+> common setup logic between platform and I2C drivers.
+> 
+> Co-developed-by: Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
+> Signed-off-by: Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
+> Signed-off-by: Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com>
+> ---
+>  drivers/iio/adc/xilinx-xadc-core.c | 115 +++++++++++++++++++++++++------------
+>  1 file changed, 79 insertions(+), 36 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/xilinx-xadc-core.c b/drivers/iio/adc/xilinx-xadc-core.c
+> index 8463b6268c89..60aa4e6ef52d 100644
+> --- a/drivers/iio/adc/xilinx-xadc-core.c
+> +++ b/drivers/iio/adc/xilinx-xadc-core.c
+> @@ -899,7 +899,7 @@ static int xadc_read_raw(struct iio_dev *indio_dev,
+>  			return ret;
+>  
+>  		val16 >>= chan->scan_type.shift;
+> -		if (chan->scan_type.sign == 'u')
+> +		if (chan->scan_type.format == IIO_SCAN_FORMAT_UNSIGNED_INT)
 
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+I'd probably do a separate patch which changes sign to format. These changes aren't even
+mentioned in the commit message.
 
+...
 
+>  static void xadc_cancel_delayed_work(void *data)
+>  {
+>  	struct delayed_work *work = data;
+> @@ -1293,15 +1355,19 @@ static int xadc_probe(struct platform_device *pdev)
+>  
+>  	ops = device_get_match_data(dev);
+>  	if (!ops)
+> -		return -EINVAL;
+> +		return -ENODEV;
+
+Should be -ENODATA really.
+
+> +
+> +	indio_dev = xadc_device_setup(dev, sizeof(*xadc), ops->type);
+> +	if (IS_ERR(indio_dev))
+> +		return PTR_ERR(indio_dev);
+
+-- 
+Kind regards,
+Joshua Crofts
 
