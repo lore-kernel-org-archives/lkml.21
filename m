@@ -1,79 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.75
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797955790;
-	b=QZu6ATwnIxdQXZu4SJSVM+Y5B2wMxiNRPjgy5gos6ql/d9Vkdew5gbIXwhdHyCfgUjvl
-	 DKT0ggp7L3hsLRjm809lncI9vJkGMA2AdldxcEKdRS37sSQ/N3AG0tQ6cTkZKgf2pPU0x
-	 G9UZ6H1vpecTdAPb+LKCZteUAZvGmPmXrL7qbkMn78SexxyvIaVBSAJeLks8RpfTyPPSA
-	 1KgTgVsjLEI8VoGUmEorLQTvj6IIuNJvKayelR8b0ZXekpTg4zh7QCPGoEAPWm8ymiacg
-	 lv98MWukseca+sVuftZyTu8VRw3Tae0+V6ZcjvVHHdNAD/0XvLaPvZgl7/8WsyGAjLQ==
+	t=1797955791;
+	b=SZRexHoR534rL4bdHxkZsjSSWL/GqMJCWH2apPRKNc38oq+1uPL87v2UJJQ1ywWR7PwQ
+	 XClev5Hzdqdy9V6LrBG0fZ+nCKGmim0YUcafwBssefoPungBGC4txqAwjNusXgE2SJXOg
+	 MlJJDU/Tsiz5CS5/ln3PNQGzqZKuoLw/DMNQ+6UE6GOMwuNxqEVnMi0juF/4A+JofXJRP
+	 IWDdbjbtJv+hFQfwMqFzx9zpeX2zMbjlSiwxmivFKqCnBRiCZH7tP0NlMWsETqRBjKQrp
+	 P3tCqnUt0SQwPsqAYSwO87gLfRYCZQ43n2W3vRO+BSN9roNHagpefqoZQViWedu6uMw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955790;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pedXf3Zc45rjqfk7kvM+ZMc1UbpFBh6Zgznf0L76MS8=;
-	b=4728SkaSsBA2V2z1fobtj9BDNPFKdUrvWvBMPOHT395huryYMFCzrkQ+zdwGYo3zwS9U
-	 NmJxfveVDbbjDe33SJcv6cR947ZnL54J2X9+CRY1VIzpste/Y5LrqG2Y/rNGzF9UoegE8
-	 Tzxfvmw4khzarDk89Kj8SOjXq9EvNqQqtdAKPsMD8HEwpU35KQ7kB5sK5j8AFvMSwz6Vb
-	 xRD/r0noc/epGEiV2AmT3ocs5qnJNKCxlerMGK+6oRjuJsDEj16CCcfYmP5BC5g/jzGH8
-	 JSBZjF2EbcTG7UOYp52kxlTdNFEhCC7yB4Iu577l+baP/EXB5no6lR27ZmwmeDqxH6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955791;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=6Gbqh6sR/e/MUKOSrcFrzEx13Hisq+lV67MvEw5BMTY=;
+	b=MAP5f6IvIYSwRoo50m4hDit4d+Ye6gCrKcbzA9eAE0hINInoRsuMsWXPmOfj/ZPty41A
+	 YJqZNBfYQX536CufM+LCeTHvTxNhTw8hsTx6psR7T+unnHP5+U+rclYqtglR0+MDluYlD
+	 F23lpSJ00r40qGbjFb5F6Qq8G5mc4cyOYaEjlliGoVPin0me56GTt8HmAZq2F4cPoYj5G
+	 tbx3EXVbClKzpDPYLX+hIzcKtG8caFo83UPIU5PXqOWN0eaKc2ypPo7MLZZ1CZ+K9JgIP
+	 WaX6mUQpe6ShV/Gy554BW1Pe5ye8rC4fsQFd9tetN1jj02CHtAR8VNi7q8n7o5IJdvQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWXT4h+p;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69029606A68A;
-	Tue, 22 Dec 2026 16:09:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWXT4h+p
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797955790;
-	b=bg0tnWWJZh9LU0W5FDBnnPMlTEyx2tZUfRnn/EZj+xVMRpvlsotL9LXJ8Cf0OVLZ/WfI
-	 VhX/lbs2jcFqYjqAdj7Q/5jvUDfVV8y3zNpvY4Xw9t3OYY0e8+ib4lxqywsSFequdp8wM
-	 kArWVfCwxyZYXgJ03wJ/XH9cYdTwdMkTb1BEGuWIbWa10TLa2yekX52UbYtstXgZb6NE8
-	 HE5HMTCdhw8DdYouCQXVNaT0PPVymu2U6EDusUJNdkNOMYqImmaXCwPanGXDOm18KUwqE
-	 pc/kq06gt/3VPegVu3O/KNRsNRh4BYSNnGgqlOntvi0Kn9ejIyFXCIvmkIzaf5IHtPA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797955790;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pedXf3Zc45rjqfk7kvM+ZMc1UbpFBh6Zgznf0L76MS8=;
-	b=MROmPPhENNFBiwGxch3/bulkfClRd7Y/ki+IGnm32ZWgLtbUMiLxtIVtStKr+/YipFcj
-	 +UnUFzMfVzzuxeMfeUyOHGCV9uW5HEoqPgfCY4CqGV/pxzbNRX6TbHV9hN+R7Var5u4F4
-	 20NNPyjvWGunqd/rN4h/Mzt6F3COy8BDYfghqLRJ6yB+SLEJ3Ac+uOZYMfdkuOA442Xgr
-	 Tro78nISextVtk4Y8GyQjXiELhNyXl64uniijyeWNaBqwRrwEZEKmqqjKNjVK25LXBFd+
-	 aTuuj0pc3eu9vrHuc18WvM7ZUFqJg+wIsEao0tpmy/vHGc36NQFyWQ6biOWWj/dOWGw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aW49wG0y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.75
+Received: from mail-oa2-f11.google.com (mail-oa2-f11.google.com [74.125.231.75])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8533B1F000DC;
-	Tue, 22 Dec 2026 16:09:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797955790;
-	bh=pedXf3Zc45rjqfk7kvM+ZMc1UbpFBh6Zgznf0L76MS8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DWXT4h+pjXGBa2iWHNChmgozoUied3IGv8FNVCmAzf1IySkSrsSwt2JgtidcJ++hx
-	 glCKnwB+LPD8EEU0iTRPdVqzizi/WiSHONKWynwTI70DIAknR4XgEZvWkb1NVQsm6/
-	 EDilhzZOTdxhRtcdW1IO/ZN5zw4ipuOTMqH0szvMcteX3t4fOPKfuUcp4JMt4SeGoO
-	 XvmfaWO9wmbCS6OdPtOX5zoRRqxQU8LkBrabyUtyA+ZOukDaqO0QviOYi2XxygE159
-	 Bip9jc/qtauXt/eCtL6918CTgD6hMHYxq0gIinY70fFGkOiGOe8pU1XvGwxuy2SDPB
-	 nn++PTVN8PkWQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EFBFC5688A;
-	Tue, 22 Dec 2026 16:09:47 +0000 (UTC)
-From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Tue, 22 Dec 2026 16:08:06 +0000
-Subject: [PATCH v3 05/30] libceph: read from the primary of a tier, a pool
- with tiers or a dedup pool
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA4D6606A6B3
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:09:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA4D6606A6B3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aW49wG0y
+Received: by mail-oa2-f11.google.com with SMTP id 586e51a60fabf-4511f6a63edso109144fac.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:09:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797955790; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QhhesCQgUUh4BFk5F68HWSc5cMwzIgccVR6TxTKTueZTFfcicn2Suy+kZZlOX44bT5
+         RH9wfOvIu+YnflKw3MLwQFxFds2Eq6W9qKxvF7qbQ/2a0VWPiHKIRLaMmIolfMNWeJB9
+         uuu5PS2aFGhV4Cn+S7B2BOhhskrIEfmCp7YBQLxHWXNjPtyHattnHc0TrhfEW1iilxmR
+         IgddNAXmOJ0pw2+kkVuE5Eo7VW/RAmOoXtz3MkysGHJioQ/0UYFXuO9WWzU2ttG7TvDJ
+         8jSuL1qMukdSaLxczualIBkcNsEWRYM5N2tIGjz2jSpUJwlXrN16UazOGbmqd/nK77PG
+         tFpg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:references
+         :in-reply-to:dkim-signature;
+        bh=6Gbqh6sR/e/MUKOSrcFrzEx13Hisq+lV67MvEw5BMTY=;
+        fh=ggUe6FiYuYx8n/jRRGNh2OZEal6cRXVZeqeshsmzKRY=;
+        b=d6zKLB7x7BBXXrXCmYKEnDOwpDkNJBahyVtNamy55UIUld+hWNSSUrJQrK9ZgrPviG
+         ldoU2nFDmQRNR/GsCbDAu6dcqEcqRuu6EuUxWhZf8xjaItw1YI696V9oqikAZV/cAvgT
+         aAIwsl1UNKwpOj36Kc+m/gvLjn+tM2/sL2Gh6pt4C3HW7ULi6TUYcsBF5bRespE5aPrg
+         V3IofjMVTWaUdX21K1v4vURxNfCTYXWmwMX8LdHC6M+8SQ7NMX5ROhgA6raDFkm1qKsd
+         9kN2b604A3otX2o7+MrhnixJlUGzjL9tqf8x+NFbnWlEqaFAOsnbBRMzJbIw5qtBkw3G
+         O3/Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797955790; x=1798560590; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6Gbqh6sR/e/MUKOSrcFrzEx13Hisq+lV67MvEw5BMTY=;
+        b=aW49wG0y8xMQnPt8g3fUWUZXTQMFYbuK2ehsV+q7pPIW6EQT03k8niqeZ9Yg6OZzUR
+         VDTNVZQle+Ytw7ScNe6YmbB/lmNAz3Z6Nij+XQtCrwGCqDWStS09hZuRmwjXcQNHqCl+
+         O19OU7bFfix/k9tZgu6NsJj0y4WMp9sBXzWMjg3T+40iPFuXqC51rmIfMwd+U9xjUTzV
+         Q9hs3iPdZ3hiaCvLtbxB9M35tc4O/GDAu9PUDIduIycfQpp9MRNhvGTkqHjmOy/P1wqk
+         LasfPMy51adj3ovCzDUd7b3YZ2RHKI+EXkOhDeRsdTjeY+/pVFD3oTsdiLuxW2+DS0uQ
+         jH2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797955790; x=1798560590;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=6Gbqh6sR/e/MUKOSrcFrzEx13Hisq+lV67MvEw5BMTY=;
+        b=IAEH3uhTWKvyfzpeuSRbVcZIoExLzD/83Nc8SUlOMD9RYn/lH8V+ELzB9LXtaR/8np
+         jQL5LJy3TxEzV0/e0Tu5JTTeXPrIeKJfhjUZhoDFiZWTdARnP5q04aPpAeypXd/KITsQ
+         e8vi+JDIG2vWDvfAwJzO8se2xh4/5DmGurcLUY/xou4yJNLYRvhzMoMHVNiYLdJuzv42
+         k5a7Kr3hTr+XmSITaFMDn/CvdtESb/G75D8rWg/w1PIF7k+2WBox3MSpUhCatR15aH3n
+         MDsyHvX4q2H/sjgAuMrY0d7A1puCRDuE4kt2aKGNjlYS+XQYG4XwKbxh2lqb9sEFdwx4
+         nRpA==
+X-Forwarded-Encrypted: i=1; AL+hErGxC0XHT1x9rGMF5cKmjOhD0YKgI+k1eJJ00QitOkk5X5oTsECb3Hnve3ihZefT4D88jfZ/QZTM7ulf9Pw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHBy4fA/TKp06mFWeSYw4gLDskMgNEqFZJtdU8ZAcOYSXeSZW+
+	GjJX5MIFkx2JcCcLschUg2qnW+8A5Mx2CEI0tiBiDn/qcQQTDdC1d9BmKHVplNwGsPAyl1lyyhE
+	muaP4NU9mZN1gooFYycG1Khm+8/xldYo=
+X-Gm-Gg: AZFdTZeen8mFCW22vTP0XHkH0O4iFJ7O1NG5SRyhmO53Y3E9hsC/L0OrQaR2iKh653R
+	G7su5g3ylVPNc89xCZ3B9sjxlxv659sy30uLWjHOiwkpbUFueSCEnG880MqojaBzlSi3q/+jdOZ
+	KMwg5c9KvA2DuYfbFV9/RnPBfD4Ux97C19KkWjYAs1jwqLDhDHUzF32EkINSbHfqwyG5mZJQB+9
+	cvrWA7EX6gg8m09QGlYJwYCrKKAEKMRC4qAECKw12jA9UTTkmwSrxlkOZbknh4y2y7gEkX1bbdO
+	FQB3uwD+FIoIftqT4adH9hIE8cvxgIkoR7xliTnk4VNXJuUGqzF6NgtjRD77RU+6q+SdABvOw1f
+	OOASAJc3eM/SQuAglokPbpxedcJ1Yf76nVPkp7Rmwu/yVbZOrmZGyMfO2rA==
+X-Received: by 2002:a05:6870:c49:b0:519:92ce:7814 with SMTP id
+ 586e51a60fabf-51a79a87899mr2183516fac.57.1797955789720; Tue, 22 Dec 2026
+ 08:09:49 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Tue, 22 Dec 2026 08:09:49 -0800
+In-Reply-To: <20261221-therapeutic-amphibian-quokka-f5349e@quoll>
+References: <20261221-regulator-s2mpb02-v3-0-98160fd7eabf@gmail.com>
+ <20261221-regulator-s2mpb02-v3-3-98160fd7eabf@gmail.com> <20261221-therapeutic-amphibian-quokka-f5349e@quoll>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,90 +108,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-libceph-ec-direct-reads-pool-migration-v3-5-a0d2eba46bc1@uk.ibm.com>
-References: <20261222-libceph-ec-direct-reads-pool-migration-v3-0-a0d2eba46bc1@uk.ibm.com>
-In-Reply-To: <20261222-libceph-ec-direct-reads-pool-migration-v3-0-a0d2eba46bc1@uk.ibm.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- Alejandro Pacheco <ale@alepacheco.dev>, 
- Daolong Zhang <dlzhangak@isoftstone.com>, ceph-devel@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
- Alex Ainscow <aainscow@uk.ibm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797955783; l=2325;
- i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=vpW7p7rVT79XzdjOPCPHHDC09JasQFqX9TPJvrZpkPI=;
- b=dj81TdtJcW7Amq/O9Mm89IY+oeK8k+z7YCm0TDFZcWP+0J+7qMS9Z5uPw9CVULIRbnuAHMVoZ
- CWqVAYBeOgiANft1xTD8Cb0TKP22V8FEzGsZ+hVCasGIJ/pIMZmUbCu
-X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
- pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
-X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
- auth_id=1568
-X-Original-From: Alex Ainscow <aainscow@uk.ibm.com>
-Reply-To: aainscow@uk.ibm.com
-Content-Transfer-Encoding: 7bit
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Date: Tue, 22 Dec 2026 08:09:49 -0800
+X-Gm-Features: Aa3M54oh8jbjJxPL1FrLJU5nwPnjN819ToWCsnHPIlNetXECTf1lU9Fm6hxVsEc
+Message-ID: <CANiBRxfy6OV2x_axsYo=QWq45tKWxCQSxwwGNAS=U-oiW5rnJg@mail.gmail.com>
+Subject: Re: [PATCH v3 3/4] mfd: sec: Add support for Samsung S2MPB02
+To: krzk@kernel.org
+Cc: krzk+dt@kernel.org, andre.draszik@linaro.org, conor+dt@kernel.org, 
+	lee@kernel.org, broonie@kernel.org, lgirdwood@gmail.com, robh@kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
+	linux-samsung-soc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Alex Ainscow <aainscow@uk.ibm.com>
+Hi Krzysztof,
 
-A pool that is a cache tier, has tiers or has a dedup tier relies on its
-reads going to the primary, which applies the overlay and redirect
-logic.  A read that a replica or a shard answers goes without that
-logic and could return the wrong data.  With read_from_replica=balance
-or localize libceph sent reads to a replica all the same.
+> You should provide all the data of regmap or just re-use existing one.
 
-This is a data integrity guard, not support for such pools: cache
-tiering and dedup are not supported with reads from replicas or shards,
-so those reads are turned off for them.  Clear
-CEPH_OSD_FLAG_BALANCE_READS and CEPH_OSD_FLAG_LOCALIZE_READS in
-calc_target() when the pool a request is sent to doesn't allow reads
-from non-primaries, as Objecter does since ceph commit 52c64257587
-("osdc: Clear balanced and localized read flags for tiered and dedup
-pools in _calc_target"), or when libceph couldn't read its dedup tier.
+I reused the S2DOS05 configuration in v4, but that left a duplicate
+of the uncached S2MPU05 configuration and no upper bound. In my
+local draft I kept both existing configurations intact. S2MPB02
+has its own 8-bit regmap through LDO_DSCH3 (0x32), the end of the
+common register range [1]. The entry at 0x65 is variant-specific.
+INT1 at 0x01 is marked precious to avoid incidental reads.
 
-Found and fixed with the help of Claude Code, an AI coding assistant.
+[1] https://github.com/project289/android_kernel_samsung_universal7420/blob/cfd6a2f80d15ff7b8e71a8a3c85b4d174c4bf378/include/linux/mfd/s2mpb02-private.h#L26-L81
 
-Fixes: 117d96a04f00 ("libceph: support for balanced and localized reads")
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
-Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
----
- net/ceph/osd_client.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index a5f003a2dfa2..234bde5c667e 100644
---- a/net/ceph/osd_client.c
-+++ b/net/ceph/osd_client.c
-@@ -1609,6 +1609,12 @@ static int pick_closest_replica(struct ceph_osd_client *osdc,
- 	return best_i;
- }
- 
-+/* pg_pool_t::allows_nonprimary_reads() */
-+static bool allows_nonprimary_reads(const struct ceph_pg_pool_info *pi)
-+{
-+	return pi->tier_of < 0 && !pi->has_tiers && !pi->dedup_tier;
-+}
-+
- enum calc_target_result {
- 	CALC_TARGET_NO_ACTION = 0,
- 	CALC_TARGET_NEED_RESEND,
-@@ -1685,6 +1691,11 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 			force_resend = true;
- 	}
- 
-+	/* a tier, a pool with tiers and a dedup pool need the primary */
-+	if (!allows_nonprimary_reads(pi))
-+		t->flags &= ~(CEPH_OSD_FLAG_BALANCE_READS |
-+			      CEPH_OSD_FLAG_LOCALIZE_READS);
-+
- 	__ceph_object_locator_to_pg(pi, &t->target_oid, &t->target_oloc, &pgid);
- 	last_pgid.pool = pgid.pool;
- 	last_pgid.seed = ceph_stable_mod(pgid.seed, t->pg_num, t->pg_num_mask);
-
--- 
-Git-155)
-
-
+Best regards,
+Jiang Tianyou
