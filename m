@@ -1,63 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797909502;
-	b=nGoh0rn/4s1hGtAI3xSQL7tctf8GotnToHNgU4WvCz0z+ziQh/by/iKGEdLOP2sSv+NM
-	 picZvabkL+0eL2Jmgm1CLsl3vRVQYDZm399UY16czjZJaNktagjyiUBOw1QnG3lv18FVZ
-	 NetCwJRzAE7wDFV4HtOg69RdmLBWwodpKitT0ePQbVcqsyoai+Uk0RUt1KCxGpFHaNm3K
-	 0WkFT22NWWci8ymWse1EAS1XjjAK5t7bxk3r5mFY/j28WrGOIifmtrTBWaF294j6MD3Id
-	 18CR/IPgt/XX4KGFf+mIQE1/qIPuccwkoN+Sbe3nYnJdVIoUvxoIkdny3QalcFGcjtg==
+	t=1797909504;
+	b=yMHDB67ObPxcBODKu0YrnWgVXhyIGi+guZ0wtP2fhKRf0iBbEnUFP2hVQkpFxOqB1UnW
+	 bVOspa6XUVeth2ClyOWp3qhGVSZ4xj3nZ7Qh1JnTndJKR7tf2BQQ8L1tdMEjdQWgKM0di
+	 T4yP7Rd1M/gC/UGGLfI/Kt06fI8aCSM8iEpm3Hd0lRVwqY/N1smY851Fqoa3cBSaZlJmJ
+	 lYeKBKpUFQfgINNWDBVN1y6rSs61yoki4qyNdixW3q0T/07KFlF8DWA8Y9TTham+j0ZXK
+	 1NBoZRyQXzPYfOKolLdo1DVt4mJrQgw36KkOJ+Qaz3Q0TmHIWGdproMEkM/xuvPnk1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909504;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6m1rY+s+kwP5Ru9/4WzaHy5DiftikEqIewHu0UbjqB8=;
-	b=T1+u4NHS9iI3QavUdJNdB8j24WYAb3eayzkUoep4wsqrgdwtVxIKVZj0Y49IGnLiJMO2
-	 EkQy6F4KYOICrieBvE7exW3gGZ2JIhdlyNR2b8tlDwqekn/tLJ4LmbwWe7oF21f4GU1dH
-	 BNYcL8t+iaIVrrWVfIXTO8ZjQs95kDxnTfXDxJ1Jc3v7PkVZxdtPm2ICD1SvJiuTs6WrQ
-	 mWxHsFwB6C2dYBaOe2jcYoVJcw1s2R50B/op2BPcwktrlSAQ7n3EI3qYfk8SzxR6uwycB
-	 YNIuxZV31IP+8XooHJ+MlSg2RrD9fVXAfWyC259g19FmI/cIdLLiex9Vy1tGTWABASQ==
+	bh=mTYrFAes1Hod47V2otHPavKHygxSjVZtSNUdpKdhCaY=;
+	b=EbxoWvcD4Pc+gsE8tPcU47xiilJE/A05677wbtwXx1mUo7/n1alAd4K+cyfO/A99hcVx
+	 ZkPxIpTczJ86lGva5m96Y6v5TCFrL6C5cbQdl+WJd1FOKAiJcDnm8sM2x9ziSCnc61uxB
+	 hdMSOhqXUiwo6uY2FVxkeX/M59FKyD6qBWSFAWkpSqeX14Hf6CPYwshLdSEFjkPVzmWJn
+	 Xu8SjLaehcJU15Juhh6qj91G3Jik6vYQFUz9ETQREIOvl8xadcv4xvrs5cf4K/lSxc7N5
+	 VWFAtx2GC29j4bEZtqeDkf+XV+/iJ3rcfH4mbIXgX+ckdLQkyE+rq2kM5QLIozrwi1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ct1A3j9F;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E0WS0aRR;
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 478D160A263B
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:18:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 478D160A263B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74EFF60A3806
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:18:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74EFF60A3806
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ct1A3j9F
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E0WS0aRR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
 	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=6m1rY+s+kwP5Ru9/4WzaHy5DiftikEqIewHu0UbjqB8=; b=Ct1A3j9FPCnDZfmAgzQheKHOrG
-	ct3n2N8R3X91IDHVcxW/xvLC4IF6VnFFcmTNNvXR3bwhDeo1AcmHuFsqPdW4817OxKgSJUcG+GvND
-	QrtxMhYHkwV1OMXS0we1i1OC7SkVyJKYHlL9zyUVlfBQJ6gupKEVA3qVxu6vaSzZI1O/uhBRjwJrT
-	/CpmmJStfXlimTgKueIssh2QipPfRf4nQv6QQjIWviMTfwz/t9voPPqz8lYqLRxu+GvBqD6U5jUa+
-	ThcVbUpfsx8qA89MrhiCFpup9qVDBPC1HGvizYG4J5dau9IKS9AFXMDnEez1CV+DDEijVCNo5eifL
-	GCYmmNJQ==;
+	bh=mTYrFAes1Hod47V2otHPavKHygxSjVZtSNUdpKdhCaY=; b=E0WS0aRRStBTUG2Xv4WCDOk9Y7
+	FduasxFJYhYV6W+qH8SLKeUEkd3sOQq3314svWBYcFJI1J1nOkYJOlVGIto73tNvjN/WngC9HBp6E
+	myv3b6Tu6bIQlmJNK2kIfVTw88bhOzMexHF3POGW8cw/0HHoqCHtg3aPNSnz4wgrkKXowWE2MEYFh
+	slYT31twuNwdoyYMLGPHb+QC79Ol1TbsM6KWdEfBysiddEs4ToeE49ruFVz7JcF9JOj0UT0ockDGj
+	cW7BFyy8CZFHexGVaMzAymprVaXJskUwZ33hX4Dm002nmvJrcn+tcDKSU9n3ZZJDizXZw1gRnMrNi
+	o1pwAMSw==;
 Received: from [38.23.173.19] (helo=localhost)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfqOL-00000009Ynu-2I71;
-	Tue, 22 Dec 2026 03:18:21 +0000
+	id 1xfqON-00000009Yot-3ppT;
+	Tue, 22 Dec 2026 03:18:24 +0000
 From: "Liam R. Howlett (Google)" <liam@infradead.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: maple-tree@lists.infradead.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	"Liam R. Howlett (Google)" <liam@infradead.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>
-Subject: [PATCH 41/45] maple_tree: add mas_replace_entry() for in-place replacement
-Date: Mon, 21 Dec 2026 22:16:33 -0500
-Message-ID: <20261222031645.121343-42-liam@infradead.org>
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Pedro Falcato <pfalcato@suse.de>
+Subject: [PATCH 42/45] mm: use mas_replace_entry() in vma_iter_bulk_store()
+Date: Mon, 21 Dec 2026 22:16:34 -0500
+Message-ID: <20261222031645.121343-43-liam@infradead.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261222031645.121343-1-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
@@ -72,143 +77,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-During fork, every surviving entry in the duplicated tree is replaced in
-place with the new pointer without changing pivots, gaps, or marks.  Add
-mas_replace_entry() to update the active slot or root pointer directly
-without rewalking in mas_store().
+dup_mmap() is the only caller of vma_iter_bulk_store(), and it always
+replaces an already-positioned VMA slot in place.  Call mas_replace_entry()
+instead of mas_store(), and invalidate the iterator after erasing a
+VM_DONTCOPY VMA.
 
 Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 ---
- include/linux/maple_tree.h |  1 +
- lib/maple_tree.c           | 35 +++++++++++++++++++++++++++++++++++
- lib/test_maple_tree.c      | 19 +++++++------------
- 3 files changed, 43 insertions(+), 12 deletions(-)
+ include/linux/mm.h | 12 +++---------
+ mm/mmap.c          |  1 +
+ 2 files changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/include/linux/maple_tree.h b/include/linux/maple_tree.h
-index f733bbbacada6..fb4a3b41301ca 100644
---- a/include/linux/maple_tree.h
-+++ b/include/linux/maple_tree.h
-@@ -564,6 +564,7 @@ struct ma_wr_state {
- 
- void *mas_walk(struct ma_state *mas);
- void *mas_store(struct ma_state *mas, void *entry);
-+void mas_replace_entry(struct ma_state *mas, void *entry);
- void *mas_erase(struct ma_state *mas);
- int mas_store_gfp(struct ma_state *mas, void *entry, gfp_t gfp);
- void mas_store_prealloc(struct ma_state *mas, void *entry);
-diff --git a/lib/maple_tree.c b/lib/maple_tree.c
-index d89784927b232..847c5b385f5ff 100644
---- a/lib/maple_tree.c
-+++ b/lib/maple_tree.c
-@@ -5066,6 +5066,41 @@ void *mas_store(struct ma_state *mas, void *entry)
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index 94fe03e968d6a..be20ffbb9cbdf 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -1894,17 +1894,11 @@ static inline void vma_iter_free(struct vma_iterator *vmi)
+ 	mas_destroy(&vmi->mas);
  }
- EXPORT_SYMBOL_GPL(mas_store);
  
-+/**
-+ * mas_replace_entry() - Replace an existing non-NULL entry in place.
-+ * @mas: The maple state, positioned at the entry to replace.
-+ * @entry: The new non-NULL entry to store.
-+ *
-+ * Replaces the non-NULL entry at @mas's current position without changing its
-+ * range, gaps, or marks.  The caller must hold the write lock and have @mas
-+ * positioned at the existing entry (e.g. from mas_find()).
-+ */
-+void mas_replace_entry(struct ma_state *mas, void *entry)
-+{
-+	void __rcu **slots;
-+
-+	mas_lock_check(mas);
-+	trace_ma_write(TP_FCT, mas, 0, entry);
-+	if (unlikely(mas_is_ptr(mas))) {
-+#ifdef CONFIG_DEBUG_MAPLE_TREE
-+		MAS_WARN_ON(mas, !entry || (((unsigned long)entry & 3) == 2));
-+#endif
-+		rcu_assign_pointer(mas->tree->ma_root, entry);
-+		return;
-+	}
-+
-+#ifdef CONFIG_DEBUG_MAPLE_TREE
-+	MAS_WARN_ON(mas, !entry || !mas_is_active(mas) ||
-+		    !mte_is_leaf(mas->node) || mas->offset > mas->end);
-+#endif
-+	slots = ma_slots(mas_mn(mas), mte_node_type(mas->node));
-+#ifdef CONFIG_DEBUG_MAPLE_TREE
-+	MAS_WARN_ON(mas, !mas_slot_locked(mas, slots, mas->offset));
-+#endif
-+	rcu_assign_pointer(slots[mas->offset], entry);
-+}
-+EXPORT_SYMBOL_GPL(mas_replace_entry);
-+
- /**
-  * mas_store_gfp() - Store a value into the tree.
-  * @mas: The maple state
-diff --git a/lib/test_maple_tree.c b/lib/test_maple_tree.c
-index 0b157b3f30db1..21c24ab6473de 100644
---- a/lib/test_maple_tree.c
-+++ b/lib/test_maple_tree.c
-@@ -1998,7 +1998,7 @@ static noinline void __init check_forking_dontcopy(struct maple_tree *mt,
+-static inline int vma_iter_bulk_store(struct vma_iterator *vmi,
+-				      struct vm_area_struct *vma)
++static inline void vma_iter_bulk_store(struct vma_iterator *vmi,
++				       struct vm_area_struct *vma)
  {
- 	struct maple_tree src, newmt;
- 	struct rw_semaphore src_lock, newmt_lock;
--	void *val, *old;
-+	void *val;
- 	int i, ret;
- 	MA_STATE(mas, &src, 0, 0);
- 	MA_STATE(newmas, &newmt, 0, 0);
-@@ -2024,9 +2024,7 @@ static noinline void __init check_forking_dontcopy(struct maple_tree *mt,
- 			mas_pause(&newmas);
- 			continue;
- 		}
--		__mas_set_range(&newmas, i * 10, i * 10 + 5);
--		old = mas_store(&newmas, xa_mk_value(i + 1000));
--		MT_BUG_ON(&newmt, old != val);
-+		mas_replace_entry(&newmas, xa_mk_value(i + 1000));
- 	}
- 	mas_destroy(&newmas);
- 	mt_validate(&newmt);
-@@ -2056,11 +2054,10 @@ static noinline void __init check_forking_dontcopy(struct maple_tree *mt,
- 			__mas_set_range(&newmas, i * 10, i * 10 + 5);
- 			ret = mas_store_gfp(&newmas, NULL, GFP_KERNEL);
- 			MT_BUG_ON(&newmt, ret != 0);
-+			mas_pause(&newmas);
- 			continue;
- 		}
--		__mas_set_range(&newmas, i * 10, i * 10 + 5);
--		old = mas_store(&newmas, xa_mk_value(i + 2000));
--		MT_BUG_ON(&newmt, old != val);
-+		mas_replace_entry(&newmas, xa_mk_value(i + 2000));
- 	}
- 	mas_destroy(&newmas);
- 	mt_validate(&newmt);
-@@ -2111,8 +2108,7 @@ static noinline void __init check_forking_dontcopy(struct maple_tree *mt,
- 			mas_pause(&newmas);
- 			continue;
- 		}
--		old = mas_store(&newmas, xa_mk_value(i + 500));
--		MT_BUG_ON(&newmt, old != val);
-+		mas_replace_entry(&newmas, xa_mk_value(i + 500));
- 	}
- 	mas_destroy(&newmas);
- 	mt_validate(&newmt);
-@@ -2146,8 +2142,7 @@ static noinline void __init check_forking_dontcopy(struct maple_tree *mt,
- 	mas_set(&newmas, 0);
- 	mas_for_each(&newmas, val, ULONG_MAX) {
- 		MT_BUG_ON(&newmt, val != xa_mk_value(7));
--		old = mas_store(&newmas, xa_mk_value(42));
--		MT_BUG_ON(&newmt, old != val);
-+		mas_replace_entry(&newmas, xa_mk_value(42));
- 	}
- 	mas_destroy(&newmas);
- 	mt_validate(&newmt);
-@@ -2192,7 +2187,7 @@ static noinline void __init check_forking(void)
+-	vmi->mas.index = vma->vm_start;
+-	vmi->mas.last = vma->vm_end - 1;
+-	mas_store(&vmi->mas, vma);
+-	if (unlikely(mas_is_err(&vmi->mas)))
+-		return -ENOMEM;
+-
++	mas_replace_entry(&vmi->mas, vma);
+ 	vma_mark_attached(vma);
+-	return 0;
+ }
  
- 	mas_set(&newmas, 0);
- 	mas_for_each(&newmas, val, ULONG_MAX)
--		mas_store(&newmas, val);
-+		mas_replace_entry(&newmas, val);
+ static inline void vma_iter_invalidate(struct vma_iterator *vmi)
+diff --git a/mm/mmap.c b/mm/mmap.c
+index 43e2a1ede9b84..c0c2ebc99cd81 100644
+--- a/mm/mmap.c
++++ b/mm/mmap.c
+@@ -1749,6 +1749,7 @@ __latent_entropy int dup_mmap(struct mm_struct *mm, struct mm_struct *oldmm)
+ 			if (retval)
+ 				goto loop_out;
  
- 	mas_destroy(&newmas);
- 	mas_destroy(&mas);
++			vma_iter_invalidate(&vmi);
+ 			vm_stat_account(mm, mpnt->vm_flags, -vma_pages(mpnt));
+ 			continue;
+ 		}
 -- 
 2.47.3
 
