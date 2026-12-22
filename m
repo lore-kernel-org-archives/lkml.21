@@ -1,80 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797954874;
-	b=3xjpV79ZabKXbaIhpF6v7j0TISlGvMBDvr7UVUa8EKHLGS2TrNGO5DYDXYFYUnn9wZuM
-	 GepG+vO3ai6Kw9N6LHHiQOhS6f+H/THT0mOdlX9conD4ryh6dUPQRDCvJElbfu0uM8m1Q
-	 X9wbDMeSJ/yth912MmdMWSQRTBhs4GL4nDCtgBq9Dq7UNYW/90Wwpm29HoEju7/PlH7Z+
-	 ++U1ow/rCvj7pRqNdwhbg7BkW9l+mgHbQC4WVoyUeQg7Egk7+wSa1yB2DdDmlX+By1+BX
-	 02AhnxHsM+ecdUaShmjoL+RHBkCvNwAojNIFc/VpoOhjauHopkg+C+e7ObhOe4Ik9XQ==
+	b=XW9Z+jcvhzL8ZlmUY8wQKfsYXWm/nBJFHlnvQluaU1sBk3nwy78EmB77DRtPTGAcE2t3
+	 ev+Fr0I0ufE9gko0MRR6zEXfno2T9sVNCCWQ6x0msi40CUEOUOGL0E1Wp2bXcChlZtl75
+	 HJCBl0WRrQbR2hEw3VuphaCmPdwfj7CPaUV9MHIJ3Sq5fSCExg/nvcRVkX5pibVE/oXtB
+	 sZjAU5vvgBFS7umuJLZriskeS0e1bFtbAwbYgm3nxdy01m2KHIBSh/qG4BXOr3QM/PQ8/
+	 viVIdqB4SAsMIJZH8+/IUNmGXiM1VxeYGJTYN1s0OqEIK+x2qETuhILQ9jJuFcDjcfg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797954874;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=KXBQpwYNuT4zPzbCKUueBmGtMvBIeDZ9mtkBoNZanX0=;
-	b=cBh8Ah2Wo+j3m1/KnAI3Ilu9tCtkob5vamTDEPCVA2+5PpBhS01gzuPFNr5S4Ln0w3dR
-	 4j4TNKkS4+OePWKdO8LmO/DuPIlo4jq1oMK0YcToDZaR6udNb+L/ljnWXfFGbs774e+Hv
-	 vuh9sjBT0nKBliRn2FweQEUuu+tNv9zY6VYaFganx+gHfjIEGtYf7I9UIhtYyjrq2JYiK
-	 PJ7ctw/nm0mn13QrvSxUpTHIWsIkVTtQDan1TpgJ+lTxXMvUhTNZgnJX9ToRu80V/RmlB
-	 3wEj49RxsAhOCPpAGCOv8tLqrZLSHJo4K0ulIGNa96Hzd6isRT+/5LIPNv8vH5HHJ8Q==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pvR0X7bTqtgLPlKyJVWfmel+lsASFnXkRJH8GHhgF38=;
+	b=itMkM0rjpPqt96reiW+Y9I838wr6X530sAQBIESHCFjKQq1BSe973Am2puS5Uc4RwMBo
+	 5TV8s/Qp+AkWW/TBu7yK9EL296niPDriMwAKX7FlIpbFeBjJLHSg5DnH7FNiw7k1F34js
+	 Ux4aeGO0WS4uQidT1nnMcg5VFCk0bwXtSDzPxot6oMP7c8iFkG6h1MWx0XcU7/kZeg3f8
+	 Bmd+/oEqYJ5YvhAwnN0WPAxWh5YKu6mxwfYt6LIFT2gXriBT5vV8xPqCkgZMfVe5WyHiE
+	 AilAr6TcNQV5bIog36kjmmPWd/LB/0eI2QLscGVje3VpdHJuERKsSxX+DXlnLBLs1hg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZlWU0K7i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUXzKbaY;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25549606A333;
-	Tue, 22 Dec 2026 15:54:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC6B606A33D;
+	Tue, 22 Dec 2026 15:54:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZlWU0K7i
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUXzKbaY
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797954873;
-	b=zxwvy2PlfmTjT2qTvrGgxMU1OgUSwPNW0dbyTb9s7TMYN5f/yL9ehX9UYL7lYZh1EL0x
-	 yyuoYQiM5T95ThVjPvbeR/Q6bNt9XJwTRv6S+Sr8QRiWKLyEg4dtNxrzaxksyEL+eJpJ5
-	 QBCtvMScahgudpkO+3Ayy/vT8OUhki9I/hXi/kX/vLT78dflOh6+w2n9BMFIeH9YXQAEv
-	 fcDCLuTRthcjcw+4omYh4LV0kILOUjNr9eVKdDad4Oo0Gxo735Y2P6NQ7GP/akuz35RDs
-	 5bOh3Y9Der8c1Ihxjx4n/nDQaMQeivOZAHrGOLuR4JNGpdkSM+at8G4z59LpjyWNdWQ==
+	t=1797954874;
+	b=zZUY1RP5UHpZ6JbGNqHLaBwp6nTs5rzyYY7YYUmFHceUvS/BPQWTy2WoXGHNt5e1yPOi
+	 qo9rArvKps/jXkKfAXxSDnStFxluyTYGanaF/Kl5usG8LBKbbwPXc+22LcsHmgQh8GpGW
+	 aZvm28PudvvMENA5l02mmf/EeAUO5yx8pMpakwfINVQQ5OTwc5aseU9XPZsKm2xv6InUA
+	 EF3e4lII1q5jhiX8ysu0X3cqENn2hIH6y5juzjjr31fOZ5rKoBQ415uQ6wip0naa7cwZO
+	 t8jSWrhvGm/fjmALmFIr3k3vkWya43B5XSAv3ekHNqPIB0XC5X8NnUypSXde4yS+R6g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797954873;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=KXBQpwYNuT4zPzbCKUueBmGtMvBIeDZ9mtkBoNZanX0=;
-	b=1LTadrkOfqth5Ggj7TYeSO3WufXVSSac6bMJ82d4u4FvW+X3rJzFxljlIHAxUkr2v6Wz
-	 uypXhFUh4DnbCO3mvSGO3CpoOH/oDqPb1EkZ2PH7UJRcsqZ72PGFZkV81thYGKCKM/wwg
-	 yGPRFu8RW9dsmkofEyQ4vqDWwY+ln6Mxc5WWKGUOHGQ1cGF0lc3ihltXyOoW6Hjwq5w6g
-	 gynqTt5oba323TcJsR41EzkksrLeKi26EvV3CbE9shNqCYhiMc9uuqpq9h5QH1iFMOHjk
-	 v4s9s5zuwWIhDXxXs9JPxUt33VPFNScuEb+Ii5MsTAlsZGXXkDiFP4C+GZwgHSF3bVg==
+	c=relaxed/relaxed; t=1797954874;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pvR0X7bTqtgLPlKyJVWfmel+lsASFnXkRJH8GHhgF38=;
+	b=sAqhCdtLgiVPndcR4WN6V4ZQBU/elM5s44/Kb93SpeUsJ/ancD22LMp7FvPsezh0oXy9
+	 cllCFqjevomCgxxIMLsk4Be1sa2JjNtgrCldWZhdfaVTlO+CW41+l5Ee7EjZjvrWVanwV
+	 stjM/DiTtjVtDgKl4cCjZixX2M1ZYw0m8n7LiHTJMgJcGOtO1ZUMCJSQR0n9M+o61M6JM
+	 AbHsyTk2ZMK9o4YNSxon65TWhkMQGLCuSnw9z4sXFjon8IR9oPyGFEWRAraD/FOHFJmWH
+	 so3OHUrceutmyGau/0r/pnQaNpkbTNtHI5vegDm+Cv3w3u0IE17KbXTh/zvhkBTWC8Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 33B461F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id C70001F000E4;
 	Tue, 22 Dec 2026 15:54:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797954873;
-	bh=KXBQpwYNuT4zPzbCKUueBmGtMvBIeDZ9mtkBoNZanX0=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=ZlWU0K7ijI6tMCrU4TK9Mh7Dwn8KbimhwycRbDepbxwrf6Z92YQYQMkK2I4U6Kuy7
-	 3r/9XY3sSyWC0MuL/m3fS/fKDj6juyTljKXUuk6PjVU/8pU7W7Rpm6sUfzAWQvnnA8
-	 iQ8qvYfbI0rN9Tk2fTHVFRyxdpjcZcpG4tVVy0j9Rs3jb+l7cLRNnpDyFKyMSEmrnE
-	 +EFlqgBHyW6jsSTcq45HAO8Dl2Cw6ntS2GMI3EUTTo4gAgrpdhKMZPq0itifd6WI8V
-	 lnOCeatfD23XvlUpnDn1wOQ8SdDD8fcNpvHg3liu2ftUMML7O9850/ovQJ3Q4OPj7t
-	 V1hUc2qaBvdyw==
+	s=k20260515; t=1797954874;
+	bh=pvR0X7bTqtgLPlKyJVWfmel+lsASFnXkRJH8GHhgF38=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=kUXzKbaYdDwwfKsmkV95JnZW3qCUzwYlc7aQylXIZBQd3WNMwzV2qlT4Qw1Xag9Pn
+	 CW/dUwxvTOw8a0X9qFOTbqOMar3EM6VNKWdXdYEv1JJI6hLn9kXhqmbuaf3A7dSnp3
+	 TftbSyd23NOMdkL8UISRDaTVDa2+IQFLVmcSk2oQBx6u6vxxcbEXv6/TSWnE+UfI+m
+	 NcoPSz2K9/aoDzGu7rS2RYu8JldowiFesEwMh9h5xdliwpCAlBhLkFaxf+2mr4rvTQ
+	 v2+9aYONT9f5qW1d3vS4zOEN+bcqZZJyA1TMTIbAXswKlMErvt5jUZi+yX4Sy5gouw
+	 ll2UZqtoLHSpg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8740B5686A;
-	Tue, 22 Dec 2026 15:54:32 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4F7AC56872;
+	Tue, 22 Dec 2026 15:54:33 +0000 (UTC)
 From: Liu Changjie via B4 Relay <devnull+liuchangjie1228.gmail.com@kernel.org>
-Subject: [PATCH 0/3] ARM: dts: rockchip: Add Tronlong TL3506-MiniEVM
- support
-Date: Tue, 22 Dec 2026 23:54:26 +0800
-Message-Id: <20261222-b4-tl3506-minievm-v1-0-c48bdb63d136@gmail.com>
+Date: Tue, 22 Dec 2026 23:54:29 +0800
+Subject: [PATCH 3/3] ARM: dts: rockchip: Add Tronlong TL3506-MiniEVM
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,11 +83,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2N2wqDMBBEf0X2uQsm3rC/UnzIZa1balqSVATx3
- 5uoj2eYObNBIM8U4F5s4GnhwB+XQNwKMJNyT0K2iUGWshVSStQ1xnfVlC3O7JiWGTtDthd9ZZu
- 6g7T7ehp5PZyP4eTw0y8yMYtyQ6tAqL1yZsrR5TtSR2vE60zAvv8BHI3m9qEAAAA=
-X-Change-ID: 20261222-b4-tl3506-minievm-7ced9193d547
+Message-Id: <20261222-b4-tl3506-minievm-v1-3-c48bdb63d136@gmail.com>
+References: <20261222-b4-tl3506-minievm-v1-0-c48bdb63d136@gmail.com>
+In-Reply-To: <20261222-b4-tl3506-minievm-v1-0-c48bdb63d136@gmail.com>
 To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>
@@ -97,57 +93,301 @@ Cc: Jonas Karlman <jonas@kwiboo.se>, linux-rockchip@lists.infradead.org,
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797954870; l=1684;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797954870; l=7445;
  i=liuchangjie1228@gmail.com; s=20261130; h=from:subject:message-id;
- bh=CBJRXoQo6kN8NjUpdoNOE0mLUD/NeKhL62fzDjHnmvU=;
- b=J5OpX0ncNSzCKBvxJL/3hnNiA5AxXw7wctGs/velklT0EB3J72usaNLmAJ9MNiR6K0UV3er8P
- /MhEapIwx4oDxM2Wyt4sBsGe5COYgaGo2a0Hm4tdWQBqS2QOnJXCdFU
+ bh=wNee/Yxsf3Sn/V8ZxR+uP0cBBz8Qlug/NCltjFU4Ezg=;
+ b=O2lY+9Ib+x0Gp715v9DqpdlQzwP/wXXFlGpnFU5DR9Z0nnjYM8+/fVarf4l+T+yLmfr1xs7wm
+ UD1OmMW2RrmBsJlK+B9kqRsVZapkWFvYmq9UQEtfbXmU855X6kI9+NF
 X-Developer-Key: i=liuchangjie1228@gmail.com; a=ed25519;
  pk=i6BFrdiJNG0UOwuAiyXtF9ecxYEuqwWBjlQd1+CLrx4=
 X-Endpoint-Received: by B4 Relay for liuchangjie1228@gmail.com/20261130
  with auth_id=1931
 X-Original-From: Liu Changjie <liuchangjie1228@gmail.com>
 Reply-To: liuchangjie1228@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This series adds support for the Tronlong TL3506-MiniEVM with an
-RK3506J, 256 MiB of DDR3 and 256 MiB of SPI NAND. The patches are
-based on linux-next next-20261221.
+From: Liu Changjie <liuchangjie1228@gmail.com>
 
-I booted the board with the vendor U-Boot and a built-in initramfs.
-All three CPUs came online, Linux detected the SPI NAND, and the
-115200 baud console worked across a warm reboot.
+Describe the Tronlong TL3506-MiniEVM with 256 MiB of DDR3, 256 MiB of
+SPI NAND, a microSD slot and two 10/100 Ethernet ports. Enable both
+GPIO LEDs and the Maskrom and user buttons on separate SARADC channels.
 
-I wrote 32 MiB to a microSD card in SDR25 mode and verified the data
-after remounting the filesystem read-only. I tested both Ethernet
-ports by moving the cable from one to the other. Both negotiated
-100 Mbps full duplex and sustained over 93 Mbit/s in each direction
-with iperf3.
+With the default clock settings left by the vendor firmware, the
+console produces garbled output when the serial driver takes over.
+Set the fractional clock to 18.432 MHz for UART0 so the driver can
+derive the exact 1.8432 MHz needed for 115200 baud.
 
-I pressed the Maskrom and user buttons and verified KEY_SETUP and
-KEY_PROG1 events, respectively. I also saw the module and carrier
-LEDs alternate every two seconds.
+Enable SDR25 for 1.8 V signaling at 50 MHz. SDR104 tuning fails
+because the RK3288 fallback driver expects a ciu-sample clock that
+the RK3506 clock driver does not provide.
 
-I used OpenAI Codex to map the board wiring, draft the patches and
-commit messages, run builds and serial tests, and prepare this cover
-letter. I reviewed all three patches.
+Both YT8522H PHYs use address zero on separate MDIO buses. Each PHY
+uses its own crystal and supplies the RMII reference clock to its MAC.
 
+Link: https://www.tronlong.com/productinfo173.html
+Signed-off-by: Liu Changjie <liuchangjie1228@gmail.com>
 ---
-Liu Changjie (3):
-      dt-bindings: vendor-prefixes: Add Tronlong
-      dt-bindings: arm: rockchip: Add Tronlong TL3506-MiniEVM
-      ARM: dts: rockchip: Add Tronlong TL3506-MiniEVM
-
- .../devicetree/bindings/arm/rockchip.yaml          |   5 +
- .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
  arch/arm/boot/dts/rockchip/Makefile                |   3 +-
  .../rockchip/rk3506j-tronlong-tl3506-minievm.dts   | 238 +++++++++++++++++++++
- 4 files changed, 247 insertions(+), 1 deletion(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261222-b4-tl3506-minievm-7ced9193d547
+ 2 files changed, 240 insertions(+), 1 deletion(-)
 
-Best regards,
---  
-Liu Changjie <liuchangjie1228@gmail.com>
+diff --git a/arch/arm/boot/dts/rockchip/Makefile b/arch/arm/boot/dts/rockchip/Makefile
+index ef11b2b95..682d2e009 100644
+--- a/arch/arm/boot/dts/rockchip/Makefile
++++ b/arch/arm/boot/dts/rockchip/Makefile
+@@ -50,4 +50,5 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += \
+ 	rk3506-luckfox-lyra.dtb \
+ 	rk3506b-luckfox-lyra-ultra.dtb \
+ 	rk3506b-luckfox-lyra-zero-w.dtb \
+-	rk3506j-armsom-forge1.dtb
++	rk3506j-armsom-forge1.dtb \
++	rk3506j-tronlong-tl3506-minievm.dtb
+diff --git a/arch/arm/boot/dts/rockchip/rk3506j-tronlong-tl3506-minievm.dts b/arch/arm/boot/dts/rockchip/rk3506j-tronlong-tl3506-minievm.dts
+new file mode 100644
+index 000000000..cbac79467
+--- /dev/null
++++ b/arch/arm/boot/dts/rockchip/rk3506j-tronlong-tl3506-minievm.dts
+@@ -0,0 +1,238 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++
++/dts-v1/;
++
++#include <dt-bindings/input/input.h>
++#include <dt-bindings/leds/common.h>
++#include "rk3506.dtsi"
++
++/ {
++	model = "Tronlong TL3506-MiniEVM";
++	compatible = "tronlong,tl3506-minievm", "rockchip,rk3506";
++
++	adc-keys-0 {
++		compatible = "adc-keys";
++		io-channels = <&saradc 0>;
++		io-channel-names = "buttons";
++		keyup-threshold-microvolt = <1800000>;
++		poll-interval = <100>;
++
++		button-maskrom {
++			label = "MASKROM";
++			press-threshold-microvolt = <18000>;
++			linux,code = <KEY_SETUP>;
++		};
++	};
++
++	adc-keys-1 {
++		compatible = "adc-keys";
++		io-channels = <&saradc 1>;
++		io-channel-names = "buttons";
++		keyup-threshold-microvolt = <1800000>;
++		poll-interval = <100>;
++
++		button-user {
++			label = "USER";
++			press-threshold-microvolt = <18000>;
++			linux,code = <KEY_PROG1>;
++		};
++	};
++
++	aliases {
++		ethernet0 = &gmac0;
++		ethernet1 = &gmac1;
++		mmc0 = &sdmmc;
++		serial0 = &uart0;
++	};
++
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
++
++	leds {
++		compatible = "gpio-leds";
++		pinctrl-0 = <&som_led>, <&user_led>;
++		pinctrl-names = "default";
++
++		led-0 {
++			function = LED_FUNCTION_HEARTBEAT;
++			gpios = <&gpio0 RK_PA5 GPIO_ACTIVE_HIGH>;
++			linux,default-trigger = "heartbeat";
++		};
++
++		led-1 {
++			color = <LED_COLOR_ID_GREEN>;
++			function = LED_FUNCTION_INDICATOR;
++			gpios = <&gpio4 RK_PB3 GPIO_ACTIVE_HIGH>;
++		};
++	};
++
++	vdd_1v8_som: regulator-1v8-som {
++		compatible = "regulator-fixed";
++		regulator-name = "vdd_1v8_som";
++		regulator-always-on;
++		regulator-min-microvolt = <1800000>;
++		regulator-max-microvolt = <1800000>;
++		vin-supply = <&vdd_5v_main>;
++	};
++
++	vdd_3v3_main: regulator-3v3-main {
++		compatible = "regulator-fixed";
++		regulator-name = "vdd_3v3_main";
++		regulator-always-on;
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		vin-supply = <&vdd_5v_main>;
++	};
++
++	vdd_3v3_som: regulator-3v3-som {
++		compatible = "regulator-fixed";
++		regulator-name = "vdd_3v3_som";
++		regulator-always-on;
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		vin-supply = <&vdd_5v_main>;
++	};
++
++	vdd_5v_main: regulator-5v-main {
++		compatible = "regulator-fixed";
++		regulator-name = "vdd_5v_main";
++		regulator-always-on;
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++	};
++
++	/* The second RMII PHY shares the SD I/O voltage. */
++	vdd_adj_sd: regulator-adj-sd {
++		compatible = "regulator-gpio";
++		gpios = <&gpio0 RK_PD0 GPIO_ACTIVE_HIGH>;
++		gpios-states = <1>;
++		pinctrl-0 = <&sd_voltage>;
++		pinctrl-names = "default";
++		regulator-name = "vdd_adj_sd";
++		regulator-always-on;
++		regulator-min-microvolt = <1800000>;
++		regulator-max-microvolt = <3300000>;
++		startup-delay-us = <100000>;
++		states = <1800000 0>, <3300000 1>;
++	};
++};
++
++&fspi {
++	status = "okay";
++
++	flash@0 {
++		compatible = "spi-nand";
++		reg = <0>;
++		spi-max-frequency = <100000000>;
++		spi-rx-bus-width = <4>;
++		spi-tx-bus-width = <1>;
++	};
++};
++
++&gmac0 {
++	clock_in_out = "input";
++	phy-handle = <&rmii_phy0>;
++	phy-supply = <&vdd_3v3_main>;
++	pinctrl-0 = <&eth_rmii0_miim>, <&eth_rmii0_tx_bus2>,
++		    <&eth_rmii0_rx_bus2>, <&eth_rmii0_clk>;
++	pinctrl-names = "default";
++
++	status = "okay";
++};
++
++&gmac1 {
++	clock_in_out = "input";
++	phy-handle = <&rmii_phy1>;
++	phy-supply = <&vdd_3v3_main>;
++	pinctrl-0 = <&eth_rmii1_miim>, <&eth_rmii1_tx_bus2>,
++		    <&eth_rmii1_rx_bus2>, <&eth_rmii1_clk>;
++	pinctrl-names = "default";
++
++	status = "okay";
++};
++
++&mdio0 {
++	rmii_phy0: ethernet-phy@0 {
++		compatible = "ethernet-phy-ieee802.3-c22";
++		reg = <0>;
++		pinctrl-0 = <&rmii0_rstn>;
++		pinctrl-names = "default";
++		reset-assert-us = <20000>;
++		reset-deassert-us = <20000>;
++		reset-gpios = <&gpio0 RK_PC2 GPIO_ACTIVE_LOW>;
++	};
++};
++
++&mdio1 {
++	rmii_phy1: ethernet-phy@0 {
++		compatible = "ethernet-phy-ieee802.3-c22";
++		reg = <0>;
++		pinctrl-0 = <&rmii1_rstn>;
++		pinctrl-names = "default";
++		reset-assert-us = <20000>;
++		reset-deassert-us = <20000>;
++		reset-gpios = <&gpio0 RK_PC3 GPIO_ACTIVE_LOW>;
++	};
++};
++
++&pinctrl {
++	ethernet {
++		rmii0_rstn: rmii0-rstn {
++			rockchip,pins = <0 RK_PC2 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++
++		rmii1_rstn: rmii1-rstn {
++			rockchip,pins = <0 RK_PC3 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
++	leds {
++		som_led: som-led {
++			rockchip,pins = <0 RK_PA5 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++
++		user_led: user-led {
++			rockchip,pins = <4 RK_PB3 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
++	sdmmc {
++		sd_detect: sd-detect {
++			rockchip,pins = <0 RK_PB0 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
++
++		sd_voltage: sd-voltage {
++			rockchip,pins = <0 RK_PD0 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++};
++
++&saradc {
++	vref-supply = <&vdd_1v8_som>;
++
++	status = "okay";
++};
++
++&sdmmc {
++	cap-sd-highspeed;
++	cd-gpios = <&gpio0 RK_PB0 GPIO_ACTIVE_LOW>;
++	disable-wp;
++	no-mmc;
++	no-sdio;
++	pinctrl-0 = <&sdmmc_bus4>, <&sdmmc_clk>, <&sdmmc_cmd>, <&sd_detect>;
++	pinctrl-names = "default";
++	sd-uhs-sdr25;
++	vmmc-supply = <&vdd_3v3_som>;
++	vqmmc-supply = <&vdd_adj_sd>;
++
++	status = "okay";
++};
++
++&uart0 {
++	/* Provide an exact multiple of the UART0 baud clock for 115200. */
++	assigned-clocks = <&cru CLK_FRAC_UART_MATRIX0>;
++	assigned-clock-rates = <18432000>;
++
++	status = "okay";
++};
+
+-- 
+2.98.0
 
 
