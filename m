@@ -1,93 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797939954;
-	b=o8SnSOYrFgM3dHygxtnWKLdvxtdh4Cwlbr3s2GTwAVtkaZtdMfSRuF+/b8lLG3Dz4h1E
-	 cYzSj8BGP0TywrePJqX/TYBL8/JwRjDLauDz94TFWBBe2KtrkibVqqJas2HInxbsva6q/
-	 JB3aGILqznfJ3sJpjww1Bt7yhXfhg8yS7TTwTNVGvlfunGrSSJMy/PzoqKVLAGnDIT3IE
-	 5wfAsZIY+IWwNLS/n6iyxfppk0kZEr4b/PVSezHUsjWYzi/y1bdEVWxgi8OFYVi2pGgfg
-	 HPgnh0Q42V86AQfVtRF/SVHRolMVCMzk2xPQbR8BlzaP9RwBpNtgmR+UvLPpOYLtofA==
+	t=1797940043;
+	b=NjJpkQJX7aQf9bkx78H2E/AsdeJtGSvNt3clzB4NUQkctdpr0ngUCy/6sssLowlKxA37
+	 zxmnnpFZvuKdlxKkGCxrS9hhXoG9XfEvIE9NuZr1rfhN4+hUcPuZRbNucGf7HByDi8oMv
+	 qZYhy8vn0HFPBykruyRFM0JB8pv5yDnmhop4aQ80GKz2gXjHwHkj0tqh2fqf8wWZUxIBb
+	 fcdIGe56iwKBrSL9l18ClmYosKtSLsA1yqsTzuqX+M9qyckxHE16gsqR754F4+8/n/KvM
+	 IfiqRqBd0GdW9tNtu5pQmuu+5iups1LKZl3XT6OoN9ODgWdOJ/NquB/B6kbgvU6kySA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797939954;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6Y/wgqWF73bNFg2EV9C5HqFIR3ZwFEojbjKeVQJvOtU=;
-	b=h/dBSxM/NgKmx1D6uY5+Gs664Bk119ESLL+YdyeCrFczW1X06sKnqJ8dO/6I9Zn/2Y9n
-	 s88Wlpe1l6JCOlsjG2Met8rcR9Epawk/kzFVq7KbggcImSdGz8VBqcCjuctH6flweqoG4
-	 fZvLk0x9uK3n7SSC/hzD8mMFlimRyKW+W/lITBLRLDxEGHzhHMTS2pQZqyrx03PYnfkkU
-	 u5or6ECR3UCRP752wf+gJYtpBEAc8m1pygEpG7piDMTpDKfl16cB5CMkFrgaeQj3c7vlG
-	 Jj0GvDeAPeHTXLm3iRoY2kIid6UrR07mX1/m3cS8Vc66vq76Ld2zetM4EEORSdUROzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797940043;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7Y08/1RwJ1RW97pCnan84zMPtFI6W7V7atOsCySG5AI=;
+	b=r1Ng3vr42JGEf10RlhMDwU+xpm9m9lEwQp8t3JB/zcJNI0Vml+99WQb0GlSpWpuan8+c
+	 mwSh8GVDZLvrBTsOwt+wdZwDPeVCc9T6ObxUf5PqizmmHPcMzk0pF4HMaTdHNdXcsXCje
+	 KQs8kNkXUmArgCuLqW+Q6Jk7qHaxSAKd6qL5mqpaHiy3bONYVMF7vmRrUjfpvvcghvyqD
+	 faCDvU7DCIUGcG/87gJ4fe5Go6e4jiKLZ4uF7SkS1tWDlWCaXj/9zc7ZygcEqeGbq4juH
+	 /q1adshRV6EyFMlDyVFah99/OfikHIiXJf1rGCqI+q3sOvA6zL2icH/meZhq2bNi6Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zdh1z7Es;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=KM8hySe7;
+	arc=none smtp.remote-ip=203.205.221.221
+Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F91606A687
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 11:45:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88F91606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A63606A33B;
+	Tue, 22 Dec 2026 11:47:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21A63606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zdh1z7Es
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-387486ad5abso1346971eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:45:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797939951; x=1798544751; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6Y/wgqWF73bNFg2EV9C5HqFIR3ZwFEojbjKeVQJvOtU=;
-        b=zdh1z7EsKYNjxf4JXmEnLiPRa6A3Kysz8uP/RVZBmeRH7J41ou+a5wEmSIdLqOpttJ
-         UBvqJ7WkxW1YhiVZMdsUbt8GWsj4dXxOaDbPm53j0spf52lFlRiXZHO/hy3S6OD8BxCS
-         bii91ldSaHaalqdmFrmTl4AjgamUrf6yUtPEunOD9mSMI85ZLOkXnqaLn27/Hfq690+m
-         7nIOh7JLMaClgSPyrdMnvXyfu4ReDyThFDmHXbtwhPb+7dX7VQyzx4jwW92sTMNbxpzs
-         7sm1dhKh47QU6aobayFN4NUc+utMgIUHKI1oRM9/2Fc3AXA4YpdhH0uZLyl7LClooh95
-         SNYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797939951; x=1798544751;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6Y/wgqWF73bNFg2EV9C5HqFIR3ZwFEojbjKeVQJvOtU=;
-        b=laIfV026La7OQI4beS5wpE9ifSpWUQGzvoPWFeVNEM7d3BF0POewfp8Bj5kv93dGCh
-         QmJDy5p7iEBdBZ+ArVRs3nHN8ghZpci17Mss/Lrjr2FdrQb+smgBUEY8kD5JeTWntFPn
-         TonTAGljeqyv01ADUBgDD7dZ9fptndjiAR15nuFnbsVSL0PyECEpL6YdJoxCohR6H7GB
-         OnXA3VTN/TS2+ajl+nShhLs7oby5YlLbq1JpYKHIXQup7V0CY3iWKsnEBQeey9Lw9vgv
-         UM9UMNv8RGczzzKjYIHSTv+jpbZbDxszcoJfc2uJ5BaELvjvNyFiNHCRpgoslZ70xlLc
-         53/g==
-X-Forwarded-Encrypted: i=1; AL+hErHdg9x7PkXrRLNZMM+SO5286uTLBZ3JxOoBGHXuQ9f8Sh4m59FZB4PII1+pH7kn6nAz0he86QT6cQDUNcc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHVNOBpaJjHZCAgv0DTrz5jK3y6EquxZCnXcS57KLHYNwpTdPuF
-	atKk6TlIL07jbqkJ5kD05tlKsxQIMxtiwrt3jSPdyLHvn44y0dwvET9t
-X-Gm-Gg: AZFdTZe2VCH8kFdFOwLG3zxn/zOp/KxHpCDnH4A+TiHaLDZLO3/QkU667rWcJ5lBt5B
-	RRYqpqJKyq4+2og56AcQ7OmPgfRT36tjQQKsWXII6pKHA39O+uoUPJ733+NkvgCr4VOZzOSRA64
-	oefRHhU9s9KevErbT7LU8DPhj87RC+7W2u5ZbMbgw/SBULGew356wJMXme5m4UTX/PJKvNnCHOE
-	ekO0By0T+uacJXTJ5MPD95OXRjVETq4+GgnK1bRDR5vMf7o1ctJNNRCRg0sw5ctZl8GqTPhrrNP
-	PiOrZc3zu6AP6Zy9S4Jhw1hbqcHXMH+ZKOCU5Jw7QlmISSuji53E8ZmEZcG0rVpndWtFLX1LzVX
-	mcZItyTFT9rA1Ufb1xrmY5oR+0M35kDUBnb7m294ojh83xA9Wb8Qb4VAAL29/FaqTWoo/kcou+E
-	TuRUa0hzH+/WyPI5tyQU/fYpPkdGhaD2lJOTNjzR/tB6fqof0Iofef9tMM6VXhqBYnvtPVSpI6d
-	d2jnSODs7KQTYoaPfEprY2Ww/0yHHzs0WQULgHwaqwOt/cyj18sY1XLhI3vX/u9V01UdM5f5n4k
-	duPMyHYxMRaSLh9bxtCwYWgXjJs/2PCGF1SA0keePL+AvqI=
-X-Received: by 2002:a05:7300:8c2c:b0:38a:c617:8fdc with SMTP id 5a478bee46e88-38b142f9cd2mr2392489eec.0.1797939951379;
-        Tue, 22 Dec 2026 03:45:51 -0800 (PST)
-Received: from minseopkk ([183.109.0.156])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm1099051eec.29.2026.12.22.03.45.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 03:45:51 -0800 (PST)
-From: Minseop Kim <kimmins2003@gmail.com>
-To: Dave Kleikamp <shaggy@kernel.org>
-Cc: jfs-discussion@lists.sourceforge.net,
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=KM8hySe7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797940034; bh=7Y08/1RwJ1RW97pCnan84zMPtFI6W7V7atOsCySG5AI=;
+	h=From:To:Cc:Subject:Date;
+	b=KM8hySe7FrpdFxaD9Pp5N/1QrVZ6XmskCsJL5UAEi2Pk8pgiEMfO1pLHKyLx/2sMb
+	 +8hxXT0SQ2Zouet6DkLtvXLvHMyGmZmAZ/eWYO0QnSB9wAbHm4QhiFLZYxwP5MM4Qp
+	 ZRmEBVce8FKyzAvGP/3moRYW2PCZLXsKaIEeOvjk=
+Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id BC69D0EE; Tue, 22 Dec 2026 19:47:06 +0800
+X-QQ-mid: xmsmtpt1797940026t8a8pb08f
+Message-ID: <tencent_EF54380B21C1E7A0D1B5BC9F36B853E8EE0A@qq.com>
+X-QQ-XMAILINFO: NEMPemWw9Fvgi7+haoHMgrF2N5qiTeIEDNOttZB7yrLBoggM/JolDE8r8eWtas
+	 QTqMZ0LPcsCjVrv2piJo5XurTvnM5CTp5w4G/mQ0Jb/4xMFB5KwB1frTz4lHU1uh9Sa+LYw5CydO
+	 Iy4VjqAVS/6IxA6C1kJyxLHi7vyhl3Lyy6DjK1/pxZusqTuxtdFNDo0FV9W2LOi+K83a2wH4bl80
+	 jSvOTJJMZnJALWtZ+2B68nsGloLlPRu2HeHED8t0mdfelBbb2ioaX38SRWEqcVED8gmSmAEpqBcP
+	 b2cSU4SfYDKS8NzEalWshclGYKn5HG/Zeq2S3+5xoBYAyH5kVoChL0CgYklAjPueUYASRG3ZAAkQ
+	 ORijxwxAcpT7ldJf1/ezaldrHd9S3Jut5lLJa38vVAUicfgEzbM+/rt91+NOnuALnqfHUGEeqP2x
+	 2wMXpFlPLu88tqd7rg6IP1eVy45ZSwnUOeuOGtWYpiofL40QRHvD2t6V1UZRjo4MPqK1N5oHEOoR
+	 HxNgiFqPGHKBTVlQ7AsBEiC6esyt5uH4SMweHuiJx/1UvySpgODMlq1Hx9OfWsa4Z5mHAgirAt+i
+	 Fa5PCos6wHBQnS+RnjcVj9yWciZTQJ3lhk+swVirpi2tYR880/vUI5UFWd3BwVflFX4Ts2d/FSZG
+	 LMlQEYo7UWZamaY6oL8P+I+gPmlVcLb7PmI5xaB7E5UEAKgf/BzuX+CmPS4aVXPtkWkVZ+v+diQD
+	 cXnoW5ayYCJ75S+juPPe1ju847Gr9jhBmK2tBRlndCH82gUpHILDR6UhbHmWdpx6aCP8Hy6ZUJqt
+	 EYPWybejxU/oFTMJStiBqPWmUeH3/p+LIPxcqcE4JZNXf4Q9sLGkwxVkcz8MvratEazqIrcdcxz7
+	 j31b1tR4k8nAF80uX08XoyAAwDK5xPOBpp7Gy98usT6xSYHRmztHyyde1iWI0GIyr4V2beYD2HvH
+	 I3jD8QOyPkle0bBt5PD3UmJiu3nlKe6bhW4cyAQ50H2gPGLfCD7r0yClQe2fc+Xf99I/coOmgqME
+	 RxUIsOiFjpnwQg+2zOCLEQn0snaP9b6TE4NlzgsUIJIfiFrnbBc6jkXP2poO8GEJmWnSZ369Lwir
+	 DsttHJW/t2bx9tp58=
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+From: Jingyi Sun <1045704958@qq.com>
+To: "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K . Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	syzkaller-bugs@googlegroups.com,
-	syzbot+29eda1328acf6cf2dbfb@syzkaller.appspotmail.com,
-	Minseop Kim <kimmins2003@gmail.com>
-Subject: [PATCH] jfs: validate db_agfree in dbMount()
-Date: Tue, 22 Dec 2026 20:45:15 +0900
-Message-Id: <20261222114515.191966-1-kimmins2003@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	Jingyi Sun <1045704958@qq.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] scsi: core: avoid integer overflow in scsi_report_lun_scan()
+Date: Tue, 22 Dec 2026 19:47:04 +0800
+X-OQ-MSGID: <20261222114704.47393-1-1045704958@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,52 +82,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-syzbot reported a general protection fault in dbDiscardAG().
+In scsi_report_lun_scan(), the 32-bit LUN list length returned by the
+target in the first four bytes of lun_data is added to
+sizeof(struct scsi_lun) (8 bytes) without overflow checking:
 
-A corrupted image can store a negative per-AG free block count in
-dn_agfree[]. dbMount() copies it into db_agfree[] without any
-validation. With the reproducer, db_agfree[0] is -1.
+    if (get_unaligned_be32(lun_data->scsi_lun) +
+        sizeof(struct scsi_lun) > length) {
+        length = get_unaligned_be32(lun_data->scsi_lun) +
+                 sizeof(struct scsi_lun);
+        kfree(lun_data);
+        goto retry;
+    }
 
-dbDiscardAG() assigns this value to the u64 max_ranges, so
-max_ranges + 1 overflows to 0 and range_cnt becomes 0. Allocating
-zero objects returns ZERO_SIZE_PTR, which passes the NULL check, and
-the write to tt->nblocks faults.
+If a faulty or malicious target reports a length in [0xfffffff8,
+0xffffffff]:
 
-dbMount() already sanity checks the other AG fields. Also reject the
-mount if a per-AG free count is negative or larger than the AG size.
+  - On 32-bit architectures (where size_t is 32 bits), the addition
+    wraps modulo 2^32 to 0..7, which is less than the initial 4096-byte
+    buffer length.  The retry check is bypassed and num_luns is computed
+    as 0x1fffffff, causing the subsequent loop to read far out of bounds
+    past lun_data.
 
-Reported-by: syzbot+29eda1328acf6cf2dbfb@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=29eda1328acf6cf2dbfb
-Signed-off-by: Minseop Kim <kimmins2003@gmail.com>
+  - On 64-bit architectures (where size_t is 64 bits), the comparison
+    succeeds, but assigning the 64-bit sum into unsigned int length
+    truncates it to 0..7.  On retry, kmalloc(0) returns ZERO_SIZE_PTR
+    (or allocates fewer than 8 bytes), leading to an invalid pointer
+    dereference when lun_data->scsi_lun is read again.
+
+Read the reported length once into lun_len and use check_add_overflow()
+to detect overflow before comparing or retrying, falling back cleanly
+with ret = 1 when the reported length exceeds 32-bit bounds.
+
+Fixes: acd6d7382622 ("scsi: retry report-luns when reported LU count requres more memory")
+Link: https://lore.kernel.org/all/6785b8f2-e089-4e02-848d-6c3327f67750@gmail.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
 ---
-Tested locally with the syzbot C reproducer: the GPF in dbDiscardAG()
-no longer occurs and the mount now fails with -EINVAL. Freshly created
-jfs images (mkfs.jfs, 32M/64M/70M) still mount, accept writes and
-fstrim works. I could not use #syz test because it is currently
-disabled for email.
+ drivers/scsi/scsi_scan.c | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
- fs/jfs/jfs_dmap.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/fs/jfs/jfs_dmap.c b/fs/jfs/jfs_dmap.c
-index a841cf21d..14b3c1e41 100644
---- a/fs/jfs/jfs_dmap.c
-+++ b/fs/jfs/jfs_dmap.c
-@@ -298,6 +298,14 @@ int dbMount(struct inode *ipbmap)
- 	bmp->db_agsize = le64_to_cpu(dbmp_le->dn_agsize);
- 	bmp->db_maxfreebud = dbmp_le->dn_maxfreebud;
+diff --git a/drivers/scsi/scsi_scan.c b/drivers/scsi/scsi_scan.c
+index 52f3b525d2fd..1b8ddf3fa533 100644
+--- a/drivers/scsi/scsi_scan.c
++++ b/drivers/scsi/scsi_scan.c
+@@ -34,6 +34,7 @@
+ #include <linux/kthread.h>
+ #include <linux/spinlock.h>
+ #include <linux/async.h>
++#include <linux/overflow.h>
+ #include <linux/slab.h>
+ #include <linux/unaligned.h>
  
-+	for (i = 0; i < bmp->db_numag; i++) {
-+		if (bmp->db_agfree[i] < 0 ||
-+		    bmp->db_agfree[i] > bmp->db_agsize) {
-+			err = -EINVAL;
-+			goto err_release_metapage;
-+		}
+@@ -1448,7 +1449,7 @@ static int scsi_report_lun_scan(struct Scsi_Host *shost,
+ 	__must_hold(&shost->scan_mutex)
+ {
+ 	unsigned char scsi_cmd[MAX_COMMAND_SIZE];
+-	unsigned int length;
++	unsigned int length, lun_len, new_len;
+ 	u64 lun;
+ 	unsigned int num_luns;
+ 	int result;
+@@ -1570,16 +1571,21 @@ static int scsi_report_lun_scan(struct Scsi_Host *shost,
+ 	/*
+ 	 * Get the length from the first four bytes of lun_data.
+ 	 */
+-	if (get_unaligned_be32(lun_data->scsi_lun) +
+-	    sizeof(struct scsi_lun) > length) {
+-		length = get_unaligned_be32(lun_data->scsi_lun) +
+-			 sizeof(struct scsi_lun);
++	lun_len = get_unaligned_be32(lun_data->scsi_lun);
++	if (check_add_overflow(lun_len, sizeof(struct scsi_lun), &new_len)) {
++		sdev_printk(KERN_WARNING, sdev,
++			    "scsi scan: REPORT LUNS length %u too large\n",
++			    lun_len);
++		ret = 1;
++		goto out_err;
 +	}
-+
- 	/* release the buffer. */
- 	release_metapage(mp);
++	if (new_len > length) {
++		length = new_len;
+ 		kfree(lun_data);
+ 		goto retry;
+ 	}
+-	length = get_unaligned_be32(lun_data->scsi_lun);
  
+-	num_luns = (length / sizeof(struct scsi_lun));
++	num_luns = lun_len / sizeof(struct scsi_lun);
+ 
+ 	SCSI_LOG_SCAN_BUS(3, sdev_printk (KERN_INFO, sdev,
+ 		"scsi scan: REPORT LUN scan\n"));
 -- 
-2.34.1
+2.43.0
 
