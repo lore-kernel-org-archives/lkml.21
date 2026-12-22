@@ -1,110 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797944963;
-	b=Fn+BRnmxnzQRnn9sDEMJa4rwemhvfK/DRCFWPv1nU1JO/1V7rSI8wt+ScJneBhvMiTfN
-	 F0tSNiLclFIm7DfzYCIqRBJQjJxNLhNltQohfjCxXFyRdHzOYgTl9njo+7ZagH+QAGtqW
-	 BnsFf8kY67ol9E4HLnhDAb3fM5p2DRaLqD71C2uefUJeEtSmajgkjhDFdbCbDRuVNSvis
-	 pBM1oylft6/ccA+BEOzPMYZeBCBkBoVFI8XldwjQ2LCflc5VWdStQAYz4UCSwNFIGE4zP
-	 kXcCuL/KqGtslQauR/Dljt56LhpxD6mGYXpm/oLGSHTl4HA3IF3dTDzf4O4xKq7zs3w==
+	t=1797945001;
+	b=2kMxidI2N+0HAAJ5ZwRuGx/Ap0QdpeUKjbr3RftHm14ZyskbgewWDl9VxjVWXC8Y/O2s
+	 AusPxW1TTKLKxvuDNZMREqzMcFNU9ZT1nxhBx6uBvA+EXpIA7ji+QdRUQt46GDK7IWxiq
+	 7iDZwx+8BINFco7W/g8ctVvnJeEnH2mH8Q08JWVvzZteXI8rpiMxWhfpRa/CFm4/Ey19r
+	 OElQEDhGS30ALSN01biPDNghINFmt0hMkllz5yv6RUOQHGkwq5VatCjaFTC/mu3+pYH7R
+	 HwwS4kV134Y0sBRvHxD6WXE8FNHRAw8HIv13Od/UxKHl11cJYdb7RY9G3Q1p985maJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797944963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945001;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=pCqnSsMbZFjk6Cdc7C1x3TI9vXNCEgtbMjSNXWqtu7Q=;
-	b=NvoIf8r0uWD02IyvisIhd5VezKy+u8I5xGLIRUmXsR9tL+HPf6BP1hyd5k56C5dIKKAV
-	 z9+mqHS3vdRXVA2EB4SkPJlMVR6sXuQHxu54VvGKMj3FKCMKmV3G1YRJMJGQTf4VJzHrl
-	 K+htDg93v0WYikBKrnF8Rugfe3/mDy2moon47yjJEkEMDm/nUYMoDRqzj2bSibsD62hSv
-	 XyqFrUBZ7pxG+353HKjO1T14S8M/y0C8fxTsg/xwF6FXGQ5hGtwIJD5NayKhowIQXm+b7
-	 3Ur4HFUWKPcTdo/9Mg7oTMCe1A3KyasIb2WOiNp40+rC00Qj2EsetI1M+7CgLvn6dFQ==
+	bh=fVztejQl9XwNUmURvFFNzcwGNfw+J/RlBGBgpvHCAOU=;
+	b=Rfqe9Zr6s4sT9WYg7PDU2ZIsdge7SLeKowdQdzaixF7lT2kkny2ezP2+FuRvY4w42wFk
+	 fT/7qeQpyWYdW5pQiTcXFmSHnqGr34CUeSey6NSWqr7c6omH6n1wPt7rt/LV5yq5qo4l7
+	 hkssz0+kNamtrTndkjtWW+CGN+5DLA0dYuOMMd1sIje2VdZoH+TPX0nPq0/8Cjw2/ViIO
+	 eIS01BWuMJL06TrOyn3Ec7QbBxmGbk7E3CVuwpdTZP7XnodpjIiAf8fJ7vQwCrDPvOjs0
+	 awAU+8xekshCkKBq4cmTYmLhbAHDeTMtAJUCuBsSfeLEKqvp0FXsSbXTHcABkLS5FpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=pEmQ04c6;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="Z/jTE3rq";
-	arc=none smtp.remote-ip=202.12.124.149
-Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b="Nts75/aY";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PNyWmZiH;
+	arc=none smtp.remote-ip=202.12.124.138
+Received: from flow-b3-smtp.messagingengine.com (flow-b3-smtp.messagingengine.com [202.12.124.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F176606A337
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:09:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F176606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC4A9606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:10:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC4A9606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=pEmQ04c6;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Z/jTE3rq
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=Nts75/aY;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PNyWmZiH
 Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.stl.internal (Postfix) with ESMTP id 6AA121D00133
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:09:22 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Tue, 22 Dec 2026 08:09:22 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	by mailflow.stl.internal (Postfix) with ESMTP id 30CE213008D7
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:10:00 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Tue, 22 Dec 2026 08:10:00 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797944955;
-	 x=1798031355; bh=pCqnSsMbZFjk6Cdc7C1x3TI9vXNCEgtbMjSNXWqtu7Q=; b=
-	pEmQ04c6Sb+OK1ZM1PZLW4jxsriVyGCkbbaCuBjoo+vKTcoLdlFE9yBYj/5G8qZv
-	KFNle/jd6Gb3F7HMgeCBgbA0dg5ZFxk7ERhF9AbbJfLU8nXjxo134din8KDiWvBs
-	27pKJ700I6OOwECojPV3W0zCQpbWc0YW6t3rpMuutLT5BYcjOh8xBQcE380CSAv8
-	Yw1e14/YieGnnVkUvpZzKzvmR/p9WnzmgheD3O8AN3t6TPeSospo+Wh4MR9epJp+
-	7xCbg3E/keMxO40eKryPIQxC8jWWjCliWOOb+pGjzUUjThuJPH/aS1kMep1QNxZJ
-	1J9M82YJG5Pe81pXPkcdJA==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797944985;
+	 x=1797948585; bh=fVztejQl9XwNUmURvFFNzcwGNfw+J/RlBGBgpvHCAOU=; b=
+	Nts75/aYZcPPmCQlGhqC+HqySgZIfGi3NBWGb+wgwQScrhfvPUFQMiLaRgjWCC0f
+	l71XSYvTKC7n/nxe9Z4zlc0B2JeNkHvA2vKs1QV7soV80MC6Y2NkLc9aTP+huOlm
+	xPyxDfpdMBUnTWLMyA1TZcmH/gnKVxeybSifekE1mq6dQ7LWnBSk7A2eCw8y2TuQ
+	OrZ1Ydaz3gH+TXFBEPPmYvLVmpQqCKlqe5+EdaXKISs3Le3iPUIA4fMDx6yx9sYi
+	v8iayzR8IBLK4zROyQ0Cpz9Sb7tw2EdC8Gvyulp80rbKEVdOJVjjpRzpXe/KIgzm
+	OFUApQF8gIphPCb+pBJE3w==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797944955; x=
-	1798031355; bh=pCqnSsMbZFjk6Cdc7C1x3TI9vXNCEgtbMjSNXWqtu7Q=; b=Z
-	/jTE3rqV9PsUJnr/GLPsBVhvzIXa2Ccg5TEEphvhbwBBzVYGo2XSaBfWUf+LGhL/
-	XW4p7AiVaZ6l92vU8ztto9WXLW/49mnWqklnEmZ94DDUE4U3vFxcxxueaBmW5TDU
-	nEYaAR2wmikLqjT2TViOfGrgf8q7s6QcOOU7G7CSw/OiTFbhIORYrMIAH5TgESRm
-	6N+ZujFkUrXkm1fsL6i9fatCfVO8XtMP8RJm3E9P1DtG4FYeip+1vBHJ4Rw1Xltk
-	ozWCJoX5Pp53e/pB0JYghihciHJ7Mtad1yNLyrxBy4QuUKVo8E/iXwxO3tv7x0W7
-	EInvq3VP/krLWwhRxGiKQ==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797944985; x=
+	1797948585; bh=fVztejQl9XwNUmURvFFNzcwGNfw+J/RlBGBgpvHCAOU=; b=P
+	NyWmZiHsipG0hYxxTAEnhT9hFBMfDCTHeArsOviC1XuJo3AFvp45otkVys64g/fs
+	Yqx9CeYbCavk8qXM0R4hrERxWtIWnQRymCjv9RYu1WWCvn+EWITlfqnyPt+vOEKm
+	j5ZAMIClOc4XCnD3G5G+WI2KWSeHi2eoKss/fNHbazhgmU4HVTXzDsvM3Q8LVDEU
+	Mw4MzdF3MsESADDoQk3Twdrp8mi1fDjfpXAqGUzOesNnunxXibQlZtQa9bFypD8e
+	SAfoNe9vqqBK2GaUSL5SA/6/8/gTMOGsE9LvLl+iMSepQhESi7BTXnEELJ8VaDIN
+	ne1AsZDW40RK6h9Zyf7dw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797944955; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797944985; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
 	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:YEeqG8/WImCwi43aReGT8FDOiarKnQ1LchQw1AYjQmA7Ds9
-	TW5dOSVEAVZzfkSbRhDEt3mkHT81ljf9NpzvivJ0BSTOEcK9XodAZp0AiOHf1/gS
-	9dlCfr0yoFu/CyioqarZ0gifczDbYjiRjtWzXky23K/FXbsMCVHTxyRUEUXnlDsa
-	raBzPoBIlfoSJz1Ivozd2xncRXISlhrTMzAvgP5ijH2qhgtENJtmqfJ9p6sGI+JW
-	5ogPMi3UbjYb3ueFOywC3/Xj/lCvQcNFWPnD52mWegeoJi4OS3sbjy9J8m7J1bZq
-	+t9XkXAL2Fjn4eA+jT7JzB+kyItrjz9tOOlv7Kw==;
+	s=fm1:rsa-sha256:VlipgVCmUnOJ/HY6J0WK7jJewnnhNmfxU5tf4VsliwZxFhx
+	inzp1/T+0xPwJKnwxWQMoB79gA5AmzwAk5AUqbNVaQdCTUk718SKwL9ezc+JfMmr
+	U7QpHmTfpSyR+llYI6DLC1bE3GVlNr0/WuURWKRQw2lwA33ct95NANhxrSeXV1fZ
+	u991aFSVOb+Ub7zblBnLDpOO+rYe7E6K+9BkDrofnLZtzKKqSIdCgQaCDqhBEZhQ
+	ucLZswWZSm8fkbFg/JxQgBSNkogu8bFpeQDgsDQw/xN/B/8XNoi3b8Njc60mV02u
+	lsA3QlBo8xJDzVlh69Yx8VhZWLxMbKt3HcTCKyw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:5YNnufIuevRQAfBqqy/5xQvMedf4QdOc7XP71eVa954=:dKS1ZRvYc4uu3ASBHCmcyEfu/SP3uT4SRtcIuswR35w=;
-X-ME-Sender: <xms:dHYqa9AGA9gBPtqyIFQj0eFic_bk0Qhx_2yrAZ5OjO8PxwhWIr5x7g>
-    <xme:dHYqa2WatzTHDKaeTbDO-Lntd2BQiZOc2mLnbSOBTfm4obIepKgRjxZ-tnnOXKAZN
-    racKloS_cRdWRQUqlz6wMYrHGmvZyrYY-uuSN6uQ-FoqkeYn40ASF4>
-X-ME-Proxy-Cause: dmFkZTFWNbUdcPGjTe1gf8hr+z+OlNfWGnx92C3Wfpq6GfUmTOPpAnQ7gBP27NoSC8nN/O
-    sADQLilbccXLlLy+8722iJdsqofnxxStWkvYeCBXjBklF38rwnJV9i4OuRJypz0duu6sbp
-    iEaz+knA1sj6zBGs7OLqaCechX9LqR+zYwPFn7t7DqhvT8F8pdBTvIevh2mkV/Dj0CXkj3
-    pPX9EIYhNi8YOe5F9XWtN0NNCd7MF1osj6SQP/oeaLbCm1VLBqAX62OPICj6SR4dSOcZIy
-    RcUOXDa9s9dP+liS3lNnSTZ9ZFLjVDKQqBtMTV9mLyrEZx1ySqX5h/OdKNaSwjrUucAJPr
-    ZbCk5/HYdKrDXCupMnE26OJe7grA588naiCNOQhgz/nDnPcYH9aPS0mNWwCrXrlMYRj0jG
-    70Z4c2sHupFMnSrjAWbgpYvUT+ofIyBQTBiM+qaAQMCXiIkPvkrNQAP4aDE6hfS5zJNabe
-    soON5m/1Yjb0Tkm7dbvDqDC7FORlbe6+0xZuM84z8LNeOoVkyzamCPdkh9UdiXYGGNXYQT
-    ZqFieP5Z6fqzLW/FvaOXSjZoVy2p/WXYcIIDM3GIZL0zE9Y0T+cI2W+/4HYWwnlunp9jeI
-    KEnqsMBpXoUsvkuuP2oPJeBMVOfS/hnXkFY+Nakvr7K9+Wdn4+U382L1pvEg
-X-ME-Proxy: <xmx:dnYqayQwLUfPkwm6w3UF4APpbjGeRPV4njp7PZupwazkq9ED12KmWA>
-    <xmx:dnYqa-R2G-ZWe3Wsjd3chLLrc8ttY7DCuyn3nR5VTLtQ0uR_5ywVPg>
-    <xmx:dnYqa92BnJGzajLlzfAUt440qtBY-ylCC8a8n2_9rAHCVOQYCo4OUg>
-    <xmx:dnYqawwltgfiJWqSC0dNyxYV6GlcOKRn-pp82As3Lbp7g7jcP7bt8A>
-    <xmx:e3Yqa7JVGryMRCsaChoMdZBPFdjQPejSLYviQ6fdnmZkRIitn1MSPEpy>
-Feedback-ID: i56a14606:Fastmail
+Message-Instance: m=1; h=sha256:SzVZ5LomCLrGnR+fRJ28cUMR1toIJ5b3kSraK+c2Ytg=:5PrPOQESngV0tsJaXzuSnYWkvdMTSEBfXzfnwz5V7uQ=;
+X-ME-Sender: <xms:jnYqayFw13byrZf4kaipTiifPPxHN6bmkKSo5P4fiHdf99IRPcz3Kg>
+    <xme:jnYqa-I3cwCUHVHfxSwNlAPUYli9szfg54CEFRv34pSlUVKs8ySTE-13N51VNAd8L
+    AhnwlFxIhsYsCV03f3JmJ7V6US87zffsb9wL_hchDdyF0Z1wAi3gA>
+X-ME-Proxy-Cause: dmFkZTFxmtPlf8eMs6yXm0x4Ye/W/3cyq2RnFk+9hBoeVIvNyoBs+HJ/n+vMDY8ModaFmE
+    cllHf4Ud98FuXBoCa5jDVo1+D7OpBOedtNSNWfA5n1STp+cD2O2tUt1EgsypCwFc8jZWdD
+    PevfPMrJb/+s4quQTUYP9+djfBUh8xJA3JU6RgFyTFlrjUOGt9/0MOk0vtneQMBOF1an2Y
+    4ZlPRNgtFUzl1hF/unQaAMpFJ5WJ89Klv3N9M/kVE2tcY+1gCjDI/u0WlQff4o35acy4SH
+    GrNcbw6K6HiF0yCkfkElgY4/GK6JtNeNlatDrUL4hC+p5xx2/tqISTqfCFiZfu9OkOJzQ7
+    JZZBV3KoEnGD0h9nabA2bltr0BgmrMmnm+5GhIkhRCcQihbxLm+AvfI8u6FIR72jHdmDnl
+    IuE3/irBbJJ8rnmIrWKDd9L9N04+w2K99PbAufNIHD6WiLNKwZ4LFEFGNvpnUoedCJwZso
+    JWjc/el+xCSNy0imLUadBrcpuqyrg6K0W1T0FGfU7lRUucwwPFq/Z+ky8CpBz4Qr6ejHad
+    16FB7AbuFAL3a9ZVG39VSJtE/+xY0tqDYP2cyDro973E3gXQ9pWZYP+OlOmBWMbgpSVfJM
+    RtWOkHkYQaPys0PZiVMVfzlCSKUQaVNpzYiF9JFbAGchVIDIPrIzS9aG0aGg
+X-ME-Proxy: <xmx:knYqa22TUPQKFpIWLE6uPvvjJzmmSPsTTAu7S2FRDSr2kinRQd2yzw>
+    <xmx:knYqaxdMg0NoCPrz5zw33LflhJEfmZm3I-ENt4Yw7SdyYVtCrh49Zw>
+    <xmx:knYqaxFoPPdean5cw3mpbOXiYjSBV42bbx0M0HeS2b7MPWEcSLjA7g>
+    <xmx:knYqa_rGQSmVJQKtR8mZ1weTNm1Ks7wNwI9iuFxsuPtIxzQ6S40JfQ>
+    <xmx:mHYqa5YOlVB5hS-g3ysWMngPK7qxiAlIyO7fJe_eZcnhjt4-0iZGcC4_>
+Feedback-ID: ia0f84a9e:Fastmail
 Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 2E6E532A009E; Tue, 22 Dec 2026 08:09:08 -0500 (EST)
+	id 9698FF8009C; Tue, 22 Dec 2026 08:09:34 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -115,99 +115,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AdNYUOXBkpDo
-Date: Tue, 22 Dec 2026 14:08:46 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Geert Uytterhoeven" <geert@linux-m68k.org>,
- "Frank Li" <Frank.Li@oss.nxp.com>
-Cc: "Herbert Xu" <herbert@gondor.apana.org.au>,
- "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org,
- linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, imx@lists.linux.dev,
- "Vinod Koul" <vkoul@kernel.org>, "Frank Li" <Frank.Li@nxp.com>,
- "Dave Jiang" <dave.jiang@intel.com>
-Message-Id: <ae6d1b39-b5f4-4324-8ffd-148aead321dc@app.fastmail.com>
-In-Reply-To: 
- <CAMuHMdX=PpXyeDkY6Z2XtE856S37nnW-D6i4TiG0reCvQ39bKA@mail.gmail.com>
-References: <20261103-async_tx_dma-v2-0-3afc7c59362c@nxp.com>
- <20261103-async_tx_dma-v2-7-3afc7c59362c@nxp.com>
- <CAMuHMdX=PpXyeDkY6Z2XtE856S37nnW-D6i4TiG0reCvQ39bKA@mail.gmail.com>
-Subject: Re: [PATCH v2 7/7] async_tx: Mark as Deprecated in Kconfig
+X-ThreadId: AlSFCt_DZt2J
+Date: Tue, 22 Dec 2026 14:08:52 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Kai-Heng Feng" <kaihengf@nvidia.com>
+Cc: "Shuah Khan" <skhan@linuxfoundation.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>, "H. Peter Anvin" <hpa@zytor.com>,
+ "Rob Herring" <robh@kernel.org>, "Jon Mason" <mason@myri.com>,
+ "Jesse Barnes" <jbarnes@virtuousgeek.org>,
+ "Benjamin Herrenschmidt" <benh@kernel.crashing.org>,
+ linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ mochs@nvidia.com, "Jonathan Corbet" <corbet@lwn.net>,
+ "Bjorn Helgaas" <bhelgaas@google.com>, "Thomas Gleixner" <tglx@kernel.org>,
+ "Ingo Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "Lorenzo Pieralisi" <lpieralisi@kernel.org>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ "Manivannan Sadhasivam" <mani@kernel.org>,
+ "Marek Vasut" <marek.vasut+renesas@mailbox.org>,
+ "Yoshihiro Shimoda" <yoshihiro.shimoda.uh@renesas.com>,
+ "Magnus Damm" <magnus.damm@gmail.com>
+Message-Id: <a5e69860-940c-4e0a-998b-a3c2c323813e@app.fastmail.com>
+In-Reply-To: <20261222081254.35582-4-kaihengf@nvidia.com>
+References: <20261222081254.35582-1-kaihengf@nvidia.com>
+ <20261222081254.35582-4-kaihengf@nvidia.com>
+Subject: Re: [PATCH v2 4/4] PCI: Test pcie_bus_perf MRRS tuning with KUnit
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 22, 2026, at 12:38, Geert Uytterhoeven wrote:
-> Hi Frank,
->
-> On Tue, 3 Nov 2026 at 20:57, <Frank.Li@oss.nxp.com> wrote:
->> From: Frank Li <Frank.Li@nxp.com>
->>
->> The async_tx framework was introduced to support asynchronous RAID
->> memory operations and DMA offload engines that were common at the time.
->> Today, adoption is limited, most clients use DMAEngine interfaces
->> directly, and the framework's dependency-chaining and software fallback
->> features provide little value for new users.
->>
->> Maintaining async_tx adds an extra abstraction layer and ongoing
->> maintenance burden while serving a shrinking set of users. Deprecate the
->> framework and discourage new users in favor of direct DMAEngine APIs.
->>
->> Reviewed-by: Dave Jiang <dave.jiang@intel.com>
->> Signed-off-by: Frank Li <Frank.Li@nxp.com>
->
-> Thanks for your patch, which is now commit 05da8499983c6ec8 ("async_tx:
-> Mark as Deprecated in Kconfig") in dmaengine/next.
->
->> --- a/crypto/async_tx/Kconfig
->> +++ b/crypto/async_tx/Kconfig
->> @@ -1,6 +1,6 @@
->>  # SPDX-License-Identifier: GPL-2.0
->>  config ASYNC_CORE
->> -       tristate
->> +       tristate "Async tx core (DEPRECATED)"
->
-> As already pointed out by Eric Biggers on v1, this makes the symbol
-> visible to everyone, so now everyone is asked about this deprecated
-> feature when configuring their kernel?
->
-> It looks like adding a dependency on its users
->
->     depends on MD_RAID456 || DM_INTEGRITY || ASYNC_RAID6_TEST
->
-> instead seem to work, without complaints about depends/selects-cycles.
+Hi Kai-Heng,
 
-That still does nothing at all, since everything that might be
-using the helpers keeps selecting ASYNC_{MEMCPY,XOR,PQ,RAID6_RECOV}.
+On Tue, Dec 22, 2026, at 09:12, Kai-Heng Feng wrote:
+> Exercise bus configuration and later driver requests using synthetic
+> PCI configuration space. Start with a 512-byte MRRS and a 128-byte
+> MPS below a 256-byte Root Port. Check that performance mode raises
+> MRRS to 4096 and that other policies preserve the firmware MRRS.
+>
+> Pass the bus policy explicitly to private helpers so the tests can
+> exercise all five modes without changing the system-wide policy.
+> Use the public interfaces for the actual boot policy.
+>
+> Cover VMD-like domains, switch and Function limits, a conventional
+> Host Bridge sharing a Root Port slot, SR-IOV, partial hotplug passes
+> and failed configuration accesses. Isolate the effect of Mixed MPS
+> with a Root Port configured below its maximum supported payload.
+> Test the ARI Function 0 setting independently of the requester's
+> supported payload size. Cover stale and reserved local MPS values,
+> the smaller driver fallback and contention with a smaller sibling
+> Function. Combine an unreadable or reserved MPS with a device that
+> rejects all requests above 128 bytes. Check that a missing PCIe
+> capability cannot be mistaken for a valid 128-byte setting.
+>
+> Exercise both rejected and silently ignored MRRS writes through
+> enumeration and later driver calls. Check that a failure at the
+> original MPS cap still reaches the driver.
+>
+> On hosts that forbid MRRS increases, check both a prohibited
+> increase and an ARI request that succeeds at the requesting
+> Function's own MPS. Model the BCM5719 chip revision register to
+> test the A0 workaround, later revisions and recovery after a
+> failed revision read.
+>
+> Signed-off-by: Kai-Heng Feng <kaihengf@nvidia.com>
 
-I would suggest a simple revert of the patch for the moment, as it
-does the opposite of what it tries to do.
+Thanks for your patch!
 
-I do see that the PQ and XOR features are only available in a small
-number of older chips (Intel Skylake-X is from 2016, and Marvell CN91xx
-is from 2020, everything else is older):
+Where can I find v1? What has changed? No cover letter?
 
-drivers/dma/bcm-sba-raid.c:	dma_cap_set(DMA_PQ, dma_dev->cap_mask);
-drivers/dma/bcm-sba-raid.c:	dma_cap_set(DMA_XOR, dma_dev->cap_mask);
-drivers/dma/fsl_raid.c:	dma_cap_set(DMA_PQ, dma_dev->cap_mask);
-drivers/dma/fsl_raid.c:	dma_cap_set(DMA_XOR, dma_dev->cap_mask);
-drivers/dma/ioat/init.c:		dma_cap_set(DMA_PQ, dma->cap_mask);
-drivers/dma/ioat/init.c:		dma_cap_set(DMA_PQ_VAL, dma->cap_mask);
-drivers/dma/ioat/init.c:			dma_cap_set(DMA_XOR, dma->cap_mask);
-drivers/dma/ioat/init.c:		dma_cap_set(DMA_XOR_VAL, dma->cap_mask);
-drivers/dma/mv_xor.c:			dma_cap_set(DMA_XOR, cap_mask);
-drivers/dma/mv_xor_v2.c:	dma_cap_set(DMA_XOR, dma_dev->cap_mask);
-drivers/dma/ppc4xx/adma.c:		dma_cap_set(DMA_PQ, adev->common.cap_mask);
-drivers/dma/ppc4xx/adma.c:		dma_cap_set(DMA_PQ, adev->common.cap_mask);
-drivers/dma/ppc4xx/adma.c:		dma_cap_set(DMA_PQ_VAL, adev->common.cap_mask);
-drivers/dma/ppc4xx/adma.c:		dma_cap_set(DMA_XOR, adev->common.cap_mask);
-drivers/dma/ppc4xx/adma.c:		dma_cap_set(DMA_XOR_VAL, adev->common.cap_mask);
-drivers/dma/xgene-dma.c:		dma_cap_set(DMA_PQ, dma_dev->cap_mask);
-drivers/dma/xgene-dma.c:		dma_cap_set(DMA_XOR, dma_dev->cap_mask);
-drivers/dma/xgene-dma.c:		dma_cap_set(DMA_XOR, dma_dev->cap_mask);
+> --- a/drivers/pci/Kconfig
+> +++ b/drivers/pci/Kconfig
+> @@ -271,6 +271,17 @@ config VGA_ARB_MAX_GPUS
+>  	  Reserves space in the kernel to maintain resource locking for
+>  	  multiple GPUS.  The overhead for each GPU is very small.
+> 
+> +config PCI_MRRS_KUNIT_TEST
+> +	bool "KUnit tests for PCIe MRRS limits" if !KUNIT_ALL_TESTS
 
-What we could do in the next release is a patch that adds another
-Kconfig symbol "DMA_HAS_ASYNC_TX" that is selected by those six drivers,
-and make the feature available only when there is both a user and
-a dma driver for it. That would mean it is still available where it
-works today, but most kernels would not see it.
+Any specific reason this cannot be tristate?
 
-       Arnd
+> +	depends on KUNIT=y
+> +	default KUNIT_ALL_TESTS
+> +	help
+> +	  Use the KUnit kernel unit testing framework to check PCIe Maximum
+> +	  Read Request Size during enumeration and driver requests on
+> +	  synthetic PCI hierarchies, including performance mode.
+> +
+> +	  If unsure, say N.
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
