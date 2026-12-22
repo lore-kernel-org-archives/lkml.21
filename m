@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797941977;
-	b=CgHLDrhHnMR01PM9vj5Y+V8snJCuVmflDOe636wCkW/+y2rVqcp48HRDBs8amqNjgLi2
-	 SqbG4Hy5FiEn/wq0z2Cib1R5Ek0cW+a3KUnMAZGorPupk4Iqq32eYgEPbCPyB5On03oiV
-	 1iAieRHHTWhQecGcgIxlxL/uZf2waIirsY5zIoh7IzbZfDHpwvNAFQaS0esOrftG0FVuh
-	 QWvR39huxfUqyHZR6kei0CcgLP48WsIJAa3GB5iPP7K2YqAaYerDuDdeWMQPUYZkS3oKx
-	 OUIbJO6FAa2yJvrIzkRiKkA0oPHdHLLbc9eqaPi82b0O4IBbg2v/ZEFB74f7xKChHZw==
+	t=1797941980;
+	b=31DdxoWeFeiEIHZARZ8Ebd6feNk1shR2YkkmJjviur/gYoZ/3xVwufv8vx/EGcRasxe8
+	 yguJGMnA1GyWbB4cL9GNpg38Zubrhz1WZLER4fnb4CRHHnDvDqTBkJkd6huyxt2YAnKOP
+	 DkkHcQA5L91LuTz7LHnHB9NCBJ/3wgZKFOT4GvEUcRYBsIMPIGcU0AY21eo9/g8GdeU7g
+	 DUShSqnZIM+flDn29DJWSvstd6Jd0mK/1qLMs0PR/vFF9SdDKloHRkjXQAvMmMTb3za6Z
+	 qigYR09H0nJ+EKPYo03emWJSFbXXIsjLy9gSXNshkMnvy7zNkKxdeXgRUl3r9tg9RNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797941977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797941980;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:CC:
 	 In-Reply-To:References:Subject:Message-ID:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer:X-Originating-IP:
 	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
 	 X-Proofpoint-Spam-Info;
-	bh=v31rZ7q9VvXKS1IT2TaQnJnA9szf8IfMpRi9/85gToc=;
-	b=S5qzlysB8413gTDJ7LYFgmRcm34UpfSNEBnPhTdvcxYvHN2n4V4Wdr22P9rpN8+j4XT+
-	 OFzxmPzYWtgjgmUiCdumD1UXQut3WQvU2SoUgQ0fc5fhVAg5CjQedvmZikWvQwOj3yuGy
-	 S4xHOiSwOsr8O5xQ9ILD/aJIeY0MNRVegiXzAc/eCIyBt+2kRt3+GOkRkA23Gm6ytxipC
-	 FhyR+PX1WpwehASJLc5cemjKII2ltf9m8s2kh5mX2iUdl5/PbLEC+Bj5Ul/GPRV6I7p2L
-	 gjIl2ZJ7RxeqR6Y3KW0QlcxPvYWCgYazcsT99py6WjvNG0P0SD9OaLa6UzlKQKBykjA==
+	bh=wG9sLnYgV+ffpoQfjJgC+WFUgHXIjKTT6kmIirWbaRs=;
+	b=SjtUrIOHqXv2FgQc7eOXXMnQspBfE064DQPFLce+Cxq/BTmOikpDZiAgnDfqfkn09iU/
+	 +hZFRb16dD1RJnkZD6h0QFcEAqn+0Nyo37zfri+KVZ8fzVJIn46hQXVtOtR2vyRtX3ULN
+	 +usr3rhub7inlwC5mVH8L1bj2KK88Ylk7FFnbT1CGz5z0HPhpKg/CiwptlEVnDgPSiZBd
+	 beYVzysJ1PQaUVbE/XLC+G5i+mY80uL5sbWMrvxtnexYO6JokC4FAmbHTGTPDcqmCgumI
+	 X7Se0MkvMbfI4RAFEfeHRtIe6k5HHMhD2LSkXwUtnt0QvQWbAGHTeiMejsSgNoIOCJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=imgtec.com;
 	spf=pass smtp.mailfrom=imgtec.com;
-	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=lwdjdBga;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=LVcDTir1;
 	arc=none smtp.remote-ip=91.207.212.86
 Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE55E606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:19:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE55E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 214B7606A685
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:19:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 214B7606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=lwdjdBga
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=LVcDTir1
 Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
-	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BM7tjLo1858952;
-	Tue, 22 Dec 2026 12:19:06 GMT
+	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BM7tjLp1858952;
+	Tue, 22 Dec 2026 12:19:09 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=dk201812; bh=v
-	31rZ7q9VvXKS1IT2TaQnJnA9szf8IfMpRi9/85gToc=; b=lwdjdBga6nOu4idhS
-	yLVwBVNk2MNiYusStZjFK6chIEgGDmq7I/i646erONAf0Fw0IjWwOjrGJ1lbKR3l
-	of3YJISPNu6l0fQE47tEzBiRtwQanFjBV1y0Xtr7j+LHX/AQo6L694e0NT2UyFjJ
-	BcoWN05+W9gqnm5p87zmRXgnPElWfpdIBy4izRFcsvc8gJF+ZQErOXJuICN4Km3R
-	2FgKF9gU+WYc7I8JhqmgLePOwWCfC5W3mLkUoOl4xAZ62Ne37owdj+bvGCeBz5km
-	OQAiIYEiQ6orxIUMDPVnWo9J+Dkt+GAHITHDBlFxnygRKqgcrl6crafC1H0LyeeS
-	HTNug==
+	:message-id:mime-version:references:subject:to; s=dk201812; bh=w
+	G9sLnYgV+ffpoQfjJgC+WFUgHXIjKTT6kmIirWbaRs=; b=LVcDTir1gqJKCmOqj
+	flrviq6Vsz0cpASBGEVfaijsghcVsRdbdqTg9w9P0+4IEt6xT7QjHhjyuUNzAj1p
+	94KhanSy6dKmlp9EmVaHA2a3DP1fg8HzyDkQ2upbLCi8a9qBqSJTqLjDhhhht+gJ
+	Deo2FJfyUUnohfSFKoXJRUgGVsdK384s8vD3yVQCl9kYxDrNv4KtGK+IhycnzpMi
+	VHou+hUeBDTjRDsOrLqVA1vkQK2MDSl5DH2drPcJh0K/UxOd2Lph3v8lo36NKM9u
+	XO7LHjF/GZ+wuZ0Kk94la6NwbVcAz5RMl+OtKrHZ8/YbzJZzIPgcxs+end+fAL9a
+	jfrMg==
 Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jnh2wj0sm-1
+	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jnh2wj0sp-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Tue, 22 Dec 2026 12:19:06 +0000 (GMT)
+	Tue, 22 Dec 2026 12:19:08 +0000 (GMT)
 Received: from [127.0.1.1] (172.25.128.225) by HHMAIL01.hh.imgtec.org
  (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 22 Dec
- 2026 12:19:01 +0000
+ 2026 12:19:04 +0000
 From: Brajesh Gupta <brajesh.gupta@imgtec.com>
 To: Alessio Belle <alessio.belle@imgtec.com>,
         Luigi Santivetti
@@ -66,14 +66,20 @@ To: Alessio Belle <alessio.belle@imgtec.com>,
         Maxime Ripard <mripard@kernel.org>,
         Thomas Zimmermann <tzimmermann@suse.de>,
         David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Iker Pedrosa <ipedrosa@redhat.com>
-CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
-        <linux-kernel@vger.kernel.org>
-In-Reply-To: <20261218-b4-powervr-rogue-experimental-v1-1-9139831c19e9@redhat.com>
-References: <20261218-b4-powervr-rogue-experimental-v1-1-9139831c19e9@redhat.com>
-Subject: Re: [PATCH] drm/imagination: Add IMG BXE-2-32 as EXPERIMENTAL
-Message-ID: <179794194178.749137.842498556937904934.b4-ty@b4>
-Date: Tue, 22 Dec 2026 17:49:01 +0530
+        Paul Walmsley <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>,
+        Albert Ou <aou@eecs.berkeley.edu>, "Alexandre
+ Ghiti" <alex@ghiti.fr>,
+        Alexandru Dadu <alexandru.dadu@imgtec.com>
+CC: <linux-kernel@vger.kernel.org>, <imagination@lists.freedesktop.org>,
+        <dri-devel@lists.freedesktop.org>,
+        Matt Coster <opensource@mtcoster.net>
+In-Reply-To: <20261221-b4-simplify-mips-pte-defs-v11-0-09670c55065e@imgtec.com>
+References: <20261221-b4-simplify-mips-pte-defs-v11-0-09670c55065e@imgtec.com>
+Subject: Re: [PATCH v11 0/4] drm/imagination: Clean up MIPS firmware
+ interfaces
+Message-ID: <179794194471.749137.13513683082213125180.b4-ty@b4>
+Date: Tue, 22 Dec 2026 17:49:04 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,40 +92,46 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.16.0
-X-Proofpoint-ORIG-GUID: 6e3gC-hXcmLrQ8qhE7femwdQwNGP7Uc0
-X-Authority-Analysis: v=2.4 cv=KdNHIgYD c=1 sm=1 tr=0 ts=6b2a6aba cx=c_pps
+X-Proofpoint-ORIG-GUID: Mj5konKcdrRsPZaU9ahZv_TzCy6Cd5AS
+X-Authority-Analysis: v=2.4 cv=KdNHIgYD c=1 sm=1 tr=0 ts=6b2a6abc cx=c_pps
  a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
  a=HYrZrZQ_E1YA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
- a=r_1tXGB3AAAA:8 a=ZwJba-mg9yPPh6IBKvgA:9 a=QEXdDO2ut3YA:10
+ a=r_1tXGB3AAAA:8 a=nNCZruuGgsON-Y25DJoA:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
  a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzMiBTYWx0ZWRfX/DofpcvpOWHH
- x0OrwY2UB2+aFiTzLSppgQSEZk++bVi5SMPo/kKw9jMNOFd4eQwINFNmfVsEvXezZc4st009GSJ
- 2FGIfTOgS/U7LIxwS9Ho3DIohrpRuVbxenARzpERcDppvELCfitTpPtvxfdEynj14XoW4nP0L7r
- n0A0Mpuz79bFo0XRD6wFaKZkqbbY+Q47GtBSykYknyCS97Kop+/T8z0mNMOJIPdzUfuO8Kjuxa5
- SY2h36tw7Jx7iWVJiO871LyYFY5miTWApw7ycucD/ddbcE7c4KsacN5bY3/pExgOEaxyLsmwRGh
- yN1Q/bSIUDzUIYDRjYrTjFwuYqm22VbQxLRhcbwR2TsLw0W5jrDslOsWlkG6lybqwhlWq+kgAH+
- TjFaxgH1hqB5W1EUe0gKlq7YM8d0rgtPDvDAlP2IAODZ1/hTQz5sDUB1MTAJlXHLEgd9DvKaSyv
- J5WyGU/fPy9n4K+vDJA==
-X-Proofpoint-GUID: 6e3gC-hXcmLrQ8qhE7femwdQwNGP7Uc0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzMiBTYWx0ZWRfXyViahohqn6V3
- f4YHMI102G5u4j3q5pOLJR+wXwOw5poaxVpjJqyFP2DZ4DcLoK5cBrseZRdxsUvttkLbLbCHxiM
- QyjxnNzatScxwrRohigbszzBhSXN8iw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzMiBTYWx0ZWRfX63f+rivXd9zi
+ ZCJfFrWv6j31XKDmfzzVc/N6DyRvVEt5FwFN/p0IdIQ/ox+0gQgrVn3Ronum1XYB9YTueGanAZ/
+ I/oGyPUfMzk6baBWmHmyRSPktZa2Y9gITR4F9IMYTzKpemWce6btyiKlWevY3pmw0GQioI24vVj
+ oEyvzyhW0G3n5l2SrICSA8BFvsi3jKs1XRpOwAI3XCMwgOWacKRGAeC3R7h2RZC/Qx6gwz3dvb3
+ M+rqgsUmtelnxWjbZlfYpZ5rlsHaq17WT3CTpOtRX2q4+QbXVygOWHu/C40nuPWeQNgFMmzXAVz
+ BhbXXzuL0CzMAA/DAKzFhI4tiIgC+ofW92miyLSfxLm1ew+hpsZj8q10Dorp9UfyeHTd+RbHJh6
+ eYHRiyHxZD1Swkler4OUibSNxC4f5ONkwRdqd4dWKSvEcPG7ZUpH6K8/q20Lw9soJhw37sPpCyu
+ WK1GbBx8Fz/MTYC7PDQ==
+X-Proofpoint-GUID: Mj5konKcdrRsPZaU9ahZv_TzCy6Cd5AS
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzMiBTYWx0ZWRfX0E5/S72myDZi
+ eqXfHgydjhRgp3oKexcw7aLxrQVSPwo2usuXXtN91W5U4dCbkMHopMym9ycLXOZu47ZSlkKVL9g
+ yhyd5c+QOeDunxYUENLapDWH4Ume9u4=
 
-On Fri, 18 Dec 2026 11:23:50 +0100, Iker Pedrosa wrote:
-> Add support for the IMG BXE-2-32 (BVNC 36.29.52.182) found in
-> SpacemiT K1 SoCs as PVR_GPU_EXPERIMENTAL.
-> 
-> This allows the GPU to be recognized and used when users set the
-> exp_hw_support module parameter.
-> 
+On Mon, 21 Dec 2026 16:23:28 +0200, Alexandru Dadu wrote:
+> 1. Limits access to the MIPS firmware interface, keeping its state
+>    within the relevant implementation.
+> 2. Align MIPS firmware headers with the other processor headers and add
+>    "_fw_" component to the headers filename.
+> 3. Improved logging in error paths.
+> 4. Simplify MIPS PTE definitions.
 > 
 > [...]
 
 Applied to drm-misc-next, thanks!
 
-[1/1] drm/imagination: Add IMG BXE-2-32 as EXPERIMENTAL
-      commit: a31dfa66100fa485047d7e0794b98224f6a88640
+[1/4] drm/imagination: Limit access to the MIPS firmware interface
+      commit: e26d093338188215847bab6dcd826966e15e1aab
+[2/4] drm/imagination: Make the MIPS firmware headers arch-independent
+      commit: 47b2e0603e7cf1b4ba017b458d3bb62e364ded6c
+[3/4] drm/imagination: Improve some logging in error paths
+      commit: 13fb1cee62fc7610c174af87fe50c7526ad71427
+[4/4] drm/imagination: Simplify MIPS PTE definitions
+      commit: a5986f1885c3c30d2b923ed20bc0def730b0c4e4
 
 Best regards,
 -- 
