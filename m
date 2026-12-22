@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797915857;
-	b=kzTFx5yReiZdT7MoWOHBch9UlppvcWVapLliMFPOxNuthDdpxHDYZi91BO5BGw8GSc2s
-	 Z8RxmlnbkygWuO6pT97NQ1DzfOHMHJZ6HDDuq4E/B/dZ2PzEzRmC/qU/AdVKTHbuJwM+m
-	 1v0enElxemGCtV39X97LAesZoeU4a//gvY9cvkqjREwuIoxVIlLgclYQta3l16XmFpRsR
-	 LZI9F4/rAXclC+o5mhRZ1tYrPkd0SABcdkqElCKRDc62AR8Gt38Zs4WqDDcD+q/1PkgBr
-	 bchOMFribWkLIRlmmpN4/JwO0kFUh47P9sLAAr700GzwFI33pV2SMzKMM/f+dBN91vw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797915857;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kxOZM3AM2wdbCtf2tTxExVUMUpL2+P8BHXFmmdhDcgU=;
-	b=ejGyw5oNPGS1hIRqVYNlUcAHr3R/XUoHNvhsuH9Zvht6g39AuI6GdKWwE227sr8QYiSR
-	 eeE0KML/bH2HbwyD0OXOhJglV10J8gVCbFB3zAuFzqWUxUdzLSUy5XYYiJ6vha0BYNlMr
-	 4hZ2Mzr2TfQF4WYprKKmqzQxn4YNBk+vVFOm+ny9HZ2k/nMO+2Qi4No5EovYeqDtSmHgO
-	 HXNTZ8eBVqzbhyXwkZzhgAb4NCRszZ6kBBIxzHip4P7gwnmkhevKVhPnxUPqGP+iIpl8a
-	 KDBiSyS2rWKwKJoIKCcsJ/BviFMs2C5qn/5oYKMuiiEj5rJcB1pYpfPnRSe/m20RlkQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oTFTV8iw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3595D606A333;
-	Tue, 22 Dec 2026 05:04:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797916026;
+	b=LTDDnUW+vbPFiKub2jYDSIO01hLssaSyNvr0oenJ9AjcJ4aF5SFv8UShlVs3qONAo/VZ
+	 cP4oT38Kk62VT6lZmoLCMVfzXMLGH/cLrIP1kscvPAM9BACS4+SLLwo70QD0ik5nCTIk9
+	 aO7Pn8VgFNi5BSLzg857WynNaXpJURLEmnHPxO9YZ7NPLLh6kJQqAGwAmfpcH5EZp5oXJ
+	 gOsoGAe/vqcseL3Fi65sb0msPkONOH8d4Cip6eyU+8wpfPIWLYzmtMUkm88wP6n4G69Ax
+	 B508dh5GGGi0XDh4ljC4qxA1HSaTdle5GBSQmafIrOXwxeMmoZSv4H5kBaQ2CydSDFA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797916026;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=gc9HPezDGsPvzCnzYit9qIcAhYkvN6+eWd6Bh64Q/dE=;
+	b=dl/bvBJrMhf4eYeuCi89T28Bvafng5rWEHiR/PnV1KgZpbHcVY3pPM2Ash+4K23UT0X+
+	 C4bpphl3tgcqzMFCW2jQQmdTMMbq+BLdFkX1lDdNakHKdhUQXSFaBwUPGOvjIn7b+jVvN
+	 zLy903npdYbS+zTcB2lO1n95RdXpzQYwyz3x5fyqrt2mmWz2j8tOnoVY8DXbIOAreRUnO
+	 vVAmnOHAGv6DDIvcxLIt+dDt8TtmlgPKhWJdFN45tSMwEqDEo7S+65KUxR6G+yKbYW5vW
+	 XRSoOXNOkFVKuO3vrncNmyo9jS5WiD0sRSnS6DassiN1s7tgnRGXACTtou3LpjGxELA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=lWjQQfzc;
+	arc=none smtp.remote-ip=52.187.6.220
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 26A4A606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:07:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26A4A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oTFTV8iw
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797915856;
-	b=G47u+NXDQd8g2WM3klII2obiAfbb1RCIIqbWcMT7+95hZT2qJ56xfC4C/T/jE9VA5Quh
-	 00vARNQRGxhj/5+HnUReBFUPzTtMDnOwgDkimdWEr0PKYZhzPaTTOtGFzj8DFth3ST1dA
-	 I5ahS4O81h08cRSBglF/F8+MsSTHMcpDydchWwnoM7JqEBa/gStNm33XM/hXjaXCYyzqH
-	 k9n3wDVcViGlGgLeeN8o0aeWWHJxHhhhdqyfsM5xqZr2n0aPloBTDZBtpu/0uVG9orI3i
-	 +4VONiIcmx0ahWu6VOZ7V9K6eiSKd9u61AOdctrJHfzRPylTk8b/7swchLLotKrRh+w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797915856;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kxOZM3AM2wdbCtf2tTxExVUMUpL2+P8BHXFmmdhDcgU=;
-	b=JxD1WaLYt+hp9upQxHH0xoGPqSettjzcUWVpn47ckiAw5mQworJjR63t3x3ASg1KDfKR
-	 sa01iR4VPkTCk1cpZRM6aOMLVZw+r76GZmALdvBGMbubcbed6FRf1CNQgfC4RIdJi8vOf
-	 EKhvKZURNzDQydjzeq7lNeqzW/NHE5UyA+MjbMRBxkgqPtvx/H3JSGZGQm4eQT0TvKX7k
-	 GLZV5udCEgOeJPDrZHfwl/X3bcieNspuJGTpCOVdXbInJlBwBfbVjvAtnhwJoeWFbonPg
-	 TxQkBYYJV/0grOXUTbPkhxCiI5WL0n+MdLrMocMcSXhw1eq6CNRWoGOpQbNuyMM9zzg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4744C1F000DA;
-	Tue, 22 Dec 2026 05:04:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797915856;
-	bh=kxOZM3AM2wdbCtf2tTxExVUMUpL2+P8BHXFmmdhDcgU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=oTFTV8iwRQqEvIVMTZRdUJy958Jb4TSRLMwmv5PXbt3yH7tv5n3lBrYZcG9RZ8CAN
-	 AXUZY6HkwM2x8K5AVCFwwGh4X+qfHOSbjAPwZ9ABTiEe9F0H4HPfAaCy9EVFE6EVr5
-	 WZqikWv4GDgsZLXWs9/F4Vdcam7OF9QvRMsnxMSqwddcxbUZPSIrzFTneVolibL4JY
-	 Pv0sSgeis2pCPcOUTbxWw7OzbzlEFxr7OjtKqbJ4iPNpM8H7G2POje+Cc/wMiWsSsY
-	 Iw7tC1ir7eQ+PM068R07b4lpU1axLvbDNgtT8G+i8kd6IohMYBgfpqFegUGhyvuXU3
-	 XYUvIL5arVoiA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CD4B3565F3;
-	Tue, 22 Dec 2026 05:04:15 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Tue, 22 Dec 2026 05:04:09 +0000
-Subject: [PATCH v3 1/2] PCI: dwc: Let drivers set the advertised L0s exit
- latency
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=lWjQQfzc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=gc9HPezDGsPvzCnzYit9qIcAhYkvN6+eWd6Bh64Q/dE=;
+	b=lWjQQfzcCJJqfmYGkgRdvT+J2eBnCdNxFQPchOz6dK1JAgDySICxya4mFLm4qp
+	Vm+TU4NGCyIFtqzAYGJQ1FHj6ayM+mo/gCqIgeX5c118BdxECB4E6ka9fVCKxJuP
+	SueOpPxOM8sTWCgaA9hUEsFk/S9apkzpMW4br2YLz9rag=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgCnnBduBSprBUyMAA--.31448S2;
+	Tue, 22 Dec 2026 13:06:54 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+	by mtasvr (Coremail) with SMTP id _____wAXDl1sBSpraFkdAQ--.39121S2;
+	Tue, 22 Dec 2026 13:06:54 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Sebastian Reichel <sre@kernel.org>
+Cc: linux-kernel@vger.kernel.org
+Subject: [BUG] HSI: ssi_protocol: cancel_work_sync() under spin_lock_bh() and
+ softirq/reset races in ssip_reset()
+Date: Tue, 22 Dec 2026 13:06:53 +0800
+Message-ID: <179791601344.243262.7839839534328005311@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,101 +61,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-b4-pci-meson-n-fts-v3-1-5f84858b41d5@iav.lv>
-References: <20261222-b4-pci-meson-n-fts-v3-0-5f84858b41d5@iav.lv>
-In-Reply-To: <20261222-b4-pci-meson-n-fts-v3-0-5f84858b41d5@iav.lv>
-To: Yue Wang <yue.wang@Amlogic.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Heiko Stuebner <heiko@sntech.de>, Hanjie Lin <hanjie.lin@amlogic.com>, 
- Jingoo Han <jingoohan1@gmail.com>
-Cc: linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Lucas Tanure <tanure@linux.com>, 
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
- Shawn Lin <shawn.lin@rock-chips.com>, linux-rockchip@lists.infradead.org, 
- stable@vger.kernel.org, Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2311; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=CezJvCnTs4EPYKzdYibYcT4gv2YKZRPvvY3SRMcHOWc=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNlaLGc5ToesnGuiWnYw+s3FXt35WRU61cK7UqPXH1owN
- eV3clx6RykLgxgXg6yYIsuEQxq3MpZc/evvYf4AZg4rE8gQBi5OAZhI5F6GPzybVCd8FLxw8XN7
- Fc8KoZhaG2/vaSfkZJ89UO97rmvdd4aR4c/mBSedff+ukTtbHlXCkylSF2Eyi9Hk8eyrS0J3vHw
- YwAQA
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Reply-To: iav@iav.lv
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:Bw4BCgCnnBduBSprBUyMAA--.31448S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxXryDXrW7Xw1rZFy3Gw13XFb_yoWrZw4kpr
+	y3G343Xw48Jr9FyrsrXF47AF1rWr1rKa47Jr47Gr1fAFn0yFy7KF10qF4FyFW7GFy7Aa4I
+	9w47XwsxuF4qyr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkIb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
+	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8x
+	CEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0U
+	Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4AY6r
+	1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AG
+	Y7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2
+	IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXVWUAwCIc40Y0x0EwIxGrwCI
+	42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42
+	IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr1j6F4UJwCI42IY6I8E
+	87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUnXeOtUUUUU==
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQcJCGspRmUbYwAAse
 
-From: Igor Velkov <iav@iav.lv>
+Hi,
 
-A driver can raise N_FTS through struct dw_pcie, but the L0s Exit Latency
-in Link Capabilities stays at the hardware default.  A larger N_FTS makes
-the exit from L0s longer, so the advertised latency can end up too low,
-and the ASPM core relies on it to decide whether to enable L0s.
+During code inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
+deadlock and sleeping-in-atomic bug in drivers/hsi/clients/ssi_protocol.c
+where ssip_reset() calls cancel_work_sync(&ssi->work) while holding
+spin_lock_bh(&ssi->lock) and while executing in timer/completion
+contexts.
 
-Add l0s_exit_latency next to n_fts and program it in dw_pcie_setup().
-Zero keeps the hardware default, so nothing changes for the drivers that
-do not set it.
+I am sending this as a bug report rather than a patch because simply
+replacing cancel_work_sync() with cancel_work() inside ssip_reset() leaves
+state-machine and HSI submission races open against concurrent
+ssip_xmit_work() and ssip_pn_xmit() execution.
 
-Suggested-by: Shawn Lin <shawn.lin@rock-chips.com>
-Cc: stable@vger.kernel.org # 6.18.x
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
- drivers/pci/controller/dwc/pcie-designware.c | 9 +++++++++
- drivers/pci/controller/dwc/pcie-designware.h | 1 +
- 2 files changed, 10 insertions(+)
+1. Deadlock and atomic-context hazard in ssip_reset()
+-----------------------------------------------------
+In drivers/hsi/clients/ssi_protocol.c:385, ssip_reset() acquires
+spin_lock_bh(&ssi->lock) at line 400 and calls
+cancel_work_sync(&ssi->work) while holding that spinlock:
 
-diff --git a/drivers/pci/controller/dwc/pcie-designware.c b/drivers/pci/controller/dwc/pcie-designware.c
-index f7d22a7a1f4f..f6df5ba454ae 100644
---- a/drivers/pci/controller/dwc/pcie-designware.c
-+++ b/drivers/pci/controller/dwc/pcie-designware.c
-@@ -1270,6 +1270,7 @@ void dw_pcie_program_t_power_on(struct dw_pcie *pci, u32 t_power_on)
- 
- void dw_pcie_setup(struct dw_pcie *pci)
- {
-+	u8 offset;
- 	u32 val;
- 
- 	dw_pcie_link_set_max_speed(pci);
-@@ -1291,6 +1292,14 @@ void dw_pcie_setup(struct dw_pcie *pci)
- 		dw_pcie_writel_dbi(pci, LINK_WIDTH_SPEED_CTRL, val);
- 	}
- 
-+	/* Configure the advertised L0s Exit Latency */
-+	if (pci->l0s_exit_latency) {
-+		offset = dw_pcie_get_pcie_cap(pci);
-+		val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_LNKCAP);
-+		FIELD_MODIFY(PCI_EXP_LNKCAP_L0SEL, &val, pci->l0s_exit_latency);
-+		dw_pcie_writel_dbi(pci, offset + PCI_EXP_LNKCAP, val);
-+	}
-+
- 	if (dw_pcie_cap_is(pci, CDM_CHECK)) {
- 		val = dw_pcie_readl_dbi(pci, PCIE_PL_CHK_REG_CONTROL_STATUS);
- 		val |= PCIE_PL_CHK_REG_CHK_REG_CONTINUOUS |
-diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
-index f5ed1c16256e..90b45fde14cf 100644
---- a/drivers/pci/controller/dwc/pcie-designware.h
-+++ b/drivers/pci/controller/dwc/pcie-designware.h
-@@ -570,6 +570,7 @@ struct dw_pcie {
- 	int			num_lanes;
- 	int			max_link_speed;
- 	u8			n_fts[2];
-+	u8			l0s_exit_latency;	/* L0SEL, 0: default */
- 	struct dw_edma_chip	edma;
- 	phys_addr_t		edma_reg_phys;
- 	resource_size_t		edma_reg_size;
+  ssip_reset() (drivers/hsi/clients/ssi_protocol.c:385)
+  -> spin_lock_bh(&ssi->lock) (ssi_protocol.c:400)
+  -> cancel_work_sync(&ssi->work) (ssi_protocol.c:404)
 
--- 
-2.53.0
+Meanwhile, the work handler ssip_xmit_work() (ssi_protocol.c:961) calls
+ssip_xmit() (ssi_protocol.c:967), which acquires spin_lock_bh(&ssi->lock)
+at lines 578 and 594.  If ssip_xmit_work() is running or pending when
+ssip_reset() runs, cancel_work_sync() both sleeps in atomic spinlock
+context and AB-BA deadlocks with ssip_xmit() waiting on ssi->lock.
 
+In addition, ssip_reset() is called via ssip_error() (ssi_protocol.c:442,
+line 448) from timer softirq callbacks and HSI completion callbacks:
+
+  - Watchdog timers: ssip_rx_wd() (ssi_protocol.c:481 -> 487) and
+    ssip_tx_wd() (ssi_protocol.c:490 -> 496)
+  - HSI completion paths: ssip_rx_data_complete() (line 648),
+    ssip_rxcmd_complete() (line 823), ssip_tx_data_complete() (line 883),
+    ssip_rx_bootinforeq() (line 669), ssip_rx_waketest() (line 740),
+    ssip_rx_strans() (line 811)
+  - External reset event: ssip_reset_event() (line 1045)
+  - Network device stop: ssip_pn_stop() (line 954)
+
+2. Why replacing cancel_work_sync() with cancel_work() is unsafe
+----------------------------------------------------------------
+Replacing cancel_work_sync(&ssi->work) with cancel_work(&ssi->work) in
+ssip_reset() avoids sleeping in atomic context, but does not prevent an
+already-running ssip_xmit_work() -> ssip_xmit() from racing with the
+reset and port teardown:
+
+  - In ssip_xmit() (ssi_protocol.c:572), ssi->lock is dropped at line 586
+    after dequeuing dmsg, reacquired at line 594 to update ssi->txid and
+    call ssip_set_txstate(ssi, SENDING) (which arms ssi->keep_alive and
+    ssi->tx_wd), and dropped again at line 599 before calling
+    hsi_async_write(cl, msg) at line 604.
+  - If ssip_reset() runs concurrently (either via ssip_error() or from
+    ssip_pn_stop() before any post-reset cancel_work_sync()), it does not
+    wait for an in-flight ssip_xmit_work().  As a result, ssip_xmit() can
+    re-arm timers or submit hsi_async_write(cl, msg) after ssip_reset()
+    has already called hsi_flush(cl), hsi_stop_tx(cl), deleted timers,
+    and reset main_state/send_state/txid to 0 (or after ssip_pn_stop()
+    has started releasing the port).
+  - Likewise, ssip_pn_xmit() (ssi_protocol.c:970) checks
+    ssi->main_state under ssi->lock (line 1001), drops ssi->lock at line
+    1021, and calls schedule_work(&ssi->work) outside the lock at line
+    1022, which can re-queue ssi->work after cancel_work() in
+    ssip_reset().
+  - On module/device removal, ssi_protocol_remove() (ssi_protocol.c:1150)
+    calls unregister_netdev() and immediately frees cmds and ssi without
+    synchronously stopping timers or ssi->work if the netdev was not
+    active when ssip_reset_event() ran.
+
+3. Possible fix directions
+--------------------------
+1) Schedule a dedicated reset work item from ssip_error() (synchronizing
+   reset/error work, ssip_xmit_work(), and timers under a consistent
+   state flag and draining them in ssip_pn_stop() / ssi_protocol_remove()
+   outside ssi->lock).
+2) Guard hsi_async_write() and schedule_work(&ssi->work) consistently with
+   an active/resetting state check or serialization so no HSI transfers
+   or timers can be started once reset/stop begins.
+
+I have not reproduced this on hardware; it was found by code inspection
+against v7.4-rc4.  Maintainer guidance on the preferred synchronization
+design would be appreciated.
+
+Thanks.
 
