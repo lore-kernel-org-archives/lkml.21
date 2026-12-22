@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797966206;
-	b=wvDF0+E3BYPYVMBAwweYRSw75iWZz10UV1f3bmRBnjgzfTdKYHlKTmQrS/WtFmNihXhB
-	 UG2+orU+tR+/5hb+rrC7cmMeYRpLdGe7ZQYGkQ6Pv1c7Yq2LyCpHqLv78gNiBXXFislFK
-	 dNJdRV44Q3Oym75nH1VrJb9JgXPqmnYSiEYYu5ZKfbwHZdTWsXUmrj1QYirwPJZCKwbhI
-	 EnDxb22L10P4XIy/MfZZx99XP1pcd+8mb3UR1lR4MVGqQj8HRb3brS5mE22xDT0elRDU4
-	 DY2ewUieVb3Qw7LBo+cEihdJ1jBMJpjeEGUs/DprV2qupzU2pmucejzDkjeHGxrfY0g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966206;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797966238;
+	b=nq88ZZ+f3A2UUcsWGaJSqZ7FBz6dM1jqkkQLKiratsYpp8f7aP8jcFEkDFNyDRDYOCpx
+	 1I8eei7zP7PlrMyi0SqlAZWHayYUX3CVwHdErJkJ/Pn1NquS7eVegA9zvm18wmopUohg1
+	 EEgyBtOYwo9vCuNYh3Hsoyxf8h4nJgiJlHoSBzXbIcTk8WCRk4BoTsmzpfZc6H02dVi20
+	 dEShos68iIQf5qm698drgS5fV/F1PzYDn3xZTEH/qskVfISGb8CYGdRTb+c6JFJwwi/lx
+	 Tc2OdHWQbnC+NxgYBioKDWOMPESQGzlDYjU06Um/bkuolc6XqVmL+is5QqzMRUxH9ag==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797966238;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Z2r47HpYTx4Nx7XzMO5qdAbcujhZviheFciOkgnDU7c=;
-	b=sOIifk5ssSpL7KclJ7I6Xwz0/5wRY1Go82LV5QhSU9wBfFSx8ocHyBarwXrZT2ugbklW
-	 mbM+UxPJARV1nfXhDUC/gf1i67w8VvDx6LzUnXau3vliyRYVViINLRE64/Ejo5kOhrTm2
-	 StFLKiU+EJEbhepGWMBKlwh3REllVoQW53gmoP0FUbNvua4NIXbQV3AxfpEbSpRCzilSH
-	 U/yJT+lWgQegJ6mM0/az+86D7X6lKOy9bsq1stIaOUA3cExPSPlE7FdwClrmNxTcOvDNd
-	 w385aozSHbAhiM3mEyHhxmASZksuq3Eidm7R/u1Ppa+W1P3n7VqpxUGX4BH6xlognIg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GgHGHetM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
-Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jQi+ahgN3+shNXF2mMFgrL+xCbdEC0RS9WL0nDu+DbU=;
+	b=YzNnGyWi74pv4yiJrA5dVXkH/RnL4FFiYxbyJrnm0nunbqmCqpTGDtLawGCNxhEEyKEv
+	 lQCy6smHnBcJ3N+tpLOXOP+K4m/2syduKvfxhEKRNcdZGaJ0phkUlRQCs454QrmgNKfy8
+	 J12yNu/ILKhkOVRNAfHZ2ZUulvOIO/3Avx6v01MR+5Z59lHFKcJmCb9w9FLL8omzc1I2x
+	 jsSS3xRe0CWTtSWzMuxhs0MyaOaE6N37ZHEKENV6f8zT0/hG3+0O/etmCN8rjI24oNybL
+	 sYWRdr2g2dakdmIMB/ZQkrrbTAmfan5SoCnS2/hPXI72BqSUuUDOtgQbii2UFoLDQHQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="G/UOy1mo";
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 571AA606A336
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:03:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 571AA606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA88D606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:03:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA88D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GgHGHetM
-Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-680b9ae988fso1193845d50.2
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 11:03:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797966204; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UzRnIljIy55lS/6BWrT0kxQ7AJ+U8uQuvu04Wfz2ZnD4KNkjfR2ZWNN2KoZ4y6ai3b
-         btmhayxXZ2sYYbQrBRxL+qv/TZebFHl2Qgx8k+T30afi5vidLvROKdR3TplVmbQEjxPe
-         R6eMvkBP3GRWkdzD8rumjmn5NK2QJuskyPVsy177I8SJuI7vkaLe776nk9jOUp1J71cq
-         GzLODIJHl9LWr8mehW19m25/nasJG+NWWysbjyHyqVtdTRMFOg318vmILvGT1jECHJtV
-         ZEe1nI85Wuf5uaO2lpP8dtbScVx8nEngIV71U/2gZjIP7fQj7f9J2D76Aiw7ktaIB761
-         HTXg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Z2r47HpYTx4Nx7XzMO5qdAbcujhZviheFciOkgnDU7c=;
-        fh=cDVEmZfwzmVWFq6RTeDROJinhqRUlfJK6kE1jqOKjlc=;
-        b=E+W6vHWheCNUG+8vJwuSbR7V9KcnmJrikWK+5/7o0+ZKOPQHafEw4g/kD/3elw6rjR
-         cfE4kXLikMs9YnMgTiHVidOQYnAhjNQ9+Jf0bAXN8a5yX14Hj47Dkk6a19Ig+Y68cQZC
-         mq6pFJvif/GjJmhnkLAyy0Fjlk/5ia4Wt7XM6GtzHkughjS7tZxKesqyd+WdT62YweDt
-         YQ4Gj26GZ4haiW5QINnyF2zoLOk3Z0NIfXR0C5RNMBxhfd/kilJRjihbXmUL0cNXkN7i
-         yb2P1cOEjqazdu1zSBcOdEzLUrrUNKfIINnIW167i3/lCPOnyMLO4SEWzgce7gcPao2Y
-         SyXA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=G/UOy1mo
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6c9883dbd62so1455019a12.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 11:03:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797966204; x=1798571004; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Z2r47HpYTx4Nx7XzMO5qdAbcujhZviheFciOkgnDU7c=;
-        b=GgHGHetMn7cD4D35iEqGLtClBry5y05gusMHc6qM2b8lzgJALt3TJyDwCaFvIROWM2
-         05vKJxukBGOz0AU5YL02tsMCK2BKgYwDw/FUnueCrYZoDzhkw7FHhJFI0ihQCq5X164d
-         XBgtOqkpT6O9sMISQMBNqTeZw8FjkqOhSrcZQUOtiC18e9vQtsaI2FOH1uiq3sP2uT2O
-         fKUcHMF8Wp0XVyEh5EFqoCBtLV9r+cG3UuvYPJBILz74LSWX5rr4RODZQ3DN8e6wVD1D
-         8RNS1YelHMuwrrsgNheR+BrhiCB5UOOCzYiNO7Kd3gAE+jZN4ObJLaLymr4bfe+3KU1a
-         OecQ==
+        d=bairaktaris.de; s=google; t=1797966236; x=1798571036; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jQi+ahgN3+shNXF2mMFgrL+xCbdEC0RS9WL0nDu+DbU=;
+        b=G/UOy1moiIfuJqeIa1IOX/ynnzfczZb/oBnptIrN1GUDeDTIcuERGETkwTwe5x+5mv
+         wnDtPfwFxfcdK5YBP/t4oqoMVtpS6qk6gwoIaIwkZtBKFTyEL6kStcAepYmVZtVJLLq4
+         WelMQuT8LXwWKyi5N8pHHUnq2Ucdm1XTDzx4gCC1XEX68+LZVGw92upVdiGFGl98OlLd
+         WbV7GiKQdxlk56pPKoE57d7H2NnvcAJHrFq1eu5m6Dwlku5nu86GWZ7HnpjAE6WXxa/I
+         VnVZ0TO/dlkAdX/f6HG/WVE5aZ/zM4TFR6mf1esDPxLdujHP/S+j2UhGdSKqI9ZhBTKW
+         6FBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797966204; x=1798571004;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Z2r47HpYTx4Nx7XzMO5qdAbcujhZviheFciOkgnDU7c=;
-        b=s3X53XGYmNgMME1X7t7iCNsi8dzxe9N//OQ6HxF3CrfLcYz6KdmCVh9NAmCr1Ruy1F
-         c9SvTBW9ZANvfLWf+tAdhRLL/oZgCasuMrLA6nTZwhIgiZjS6rUfs5SgMDoia27SuI6E
-         nT12leySanAkI+8jS4xTS8obf/pq3iVjLArdAIfSWB8eXclcOl0zjLsfmYzIOe5lghkR
-         MBMTnXtWZYv2Qqy3KR92WlhGOwwOoOBHSa9uMzXzdew4u8HU7l/DCFg5ir4MAVk+0kyW
-         cKWOzJ3p02mJc7otoqVrskROlCjS0WUsGKLd2tAbMedgLB2leWQz90dHJ1/9v3BeBKCs
-         FkWQ==
-X-Forwarded-Encrypted: i=1; AL+hErEJDEGBB60loT+3dPotq6ujOQYwTQoGwGnbQ8PGKA1YTH7PkXoVtx+pdVPu0VK/kwwfylb4WEIgjvI7m3s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEPviFvFHRNFLH9MsfjZrIJBLv6MAaVFBixbulf6Ycjw5Ay6RHw
-	OTkwAycHT7ZSc4ELNpv4uXGEX73OWaO/zMFxhPqOixnkaGN4hlWEedMWPBCHi+8CoLH6xowx12A
-	03u/JfxPJapbAGVj4tuc8C6xkTNiDIHo=
-X-Gm-Gg: AZFdTZew/srDAFvzsM/wIJLPhEqu1v7B6CU75/m5UJDKF0Yw3g3UM1x3bbWEkoa8o1g
-	fy1Tgq6OghpuSzY5QbzS5+P6A/8DouevmwRyV+363xR77Vo6jBu8jO9/quvr5skVTJ79VKhZ+yy
-	m+7h7mPz/01iXZmCgri5U8GFApdbxWPhF8iNdd1dUuL8542wTRCQU9RiGkgINcGgXC9kSdJZgO6
-	1mETZRxnSpXQzDccmhaWweQGXxQDBFYGoTn+J53G681DzzqhQ/X3FiV1TH/7/2zJiCbYP4LDHvg
-	6G7HGqsrHJWgfEXvrCwC8wTe/mWC+/AQczS/sNeO/aH87E4+KbnN1DgRU44qloxVpxV7y5eayaa
-	KLgH6ltI6uZUuKFQh6pyLBtoTzo+xI/rNraFWfOr6OODs/7iHo94ptJ3KwjOVIfXRyPO2RzIaGN
-	YhgKrgJHDCOK8K
-X-Received: by 2002:a05:690e:138e:b0:680:abd7:d4ae with SMTP id
- 956f58d0204a3-6820eb9e6e0mr1017911d50.94.1797966204077; Tue, 22 Dec 2026
- 11:03:24 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797966236; x=1798571036;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jQi+ahgN3+shNXF2mMFgrL+xCbdEC0RS9WL0nDu+DbU=;
+        b=dtk8eplcyIyh/XjGqjyeP5xLmwMIg4kWLVEgeERzrQurqeP/pjUk05YXBsbCvtFlZz
+         6fbXttAqhwq2t/boI/bYi+1YCeKwj428eSQRjAwOcnk/idHFspdccmryZsxn9PHl328t
+         opHdqQYn0UoQGyGnyhBV8NcFLsYslgITNPZPuSo/uTtXb55wQwY/yf46mFCOJQVv2rwl
+         zNK4eFXU5kBk+qkwbReVsV8a+TvCZugn+LjqB7akZCeaG6hdMG1zrWyYNngedmBTjEec
+         Qpofn4SMv+vntCnUyNmwhpSgnnskf8oV1BFvSgJ/E0eYQAW7x9gR53rXUZrQesxtSRP6
+         Iw7Q==
+X-Forwarded-Encrypted: i=1; AL+hErGM/VEPekTDzTcY0MwR8KswiDe69+ZPl7ev+s2KOdxKXSidhtiQxlhiUWnCCNxBDrxiEnTdaY897HqCD5Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBdycNaeSVibOIXhNl5K4IV7xCZLBi4Jmko0PWt2f1aAM5FW4e
+	L31+lSQweKf6S6RC89H6X7vShGsux0iVI2RAt9vhmq/yLm110sZdsgaupTNA5T8osQ==
+X-Gm-Gg: AZFdTZfKORGGsW+/SpkznIbkgzvb2DAUoT8EVkh9vBPYL2i4sIA7tDH2K0qtUjrUDpR
+	EuIvNfimO3kCVsj5gCNC47zgQA4YXuPIz3FxDGZzO7a6TAh0dryinCsUaSim4cGYaR/iZWrVD+M
+	0I+Q69Xb0GQqQQQuqi1w8jLY+icuZ3Sc81VqxSMDsCxOYMfzKkG2+3tfaGjWsABR9c6Wp5ybkK9
+	Uh1wjdz7qocPe/dEc4mGxZ2K/5BhaONqkLiKWrzkD3+DRDDHfNsq5k9y11HaPxD2K/bUNi+pWwn
+	8zJWzUQLhzFEVqx56HJIteOjraxkK6Rb+RrYbATp1AnzDoqVOqm0g0bHk+EEWMRp2/CeLB5irYp
+	oNIAmN/TA9Zq7VE6yodwkUuTWOpRu2LjptFWATRTsKBa0GmUflpgsxaOzVU2f+YX+umlSW2GImv
+	OElBYkFQ9ysineesVU6KBNWIdIsOiiu4+uMYFWw5eKZln2Q6g2CV7v59hPS719LLhtYF6Asxppi
+	nvtTz9xPvoXv0HYU+Xf0pBIqLNPAeTjqYqlr90ExcdCEikih3Qsk7ywQUuwSaoS85q4XoW1pykm
+	3GISzjdmt+uIybvrr7jMCU6K6Yg46n2uqWIXPcxjH7aWW6282dz4cNqq2w8QhhLWFcONk5r+EFd
+	2WN0LrcQXOO3aff7f2ul4FbA0LY8XG8OYsAf2Keml07No6SEKWSCT0kmTG9u1Q/h8kVL8Z9wL9o
+	n1Lg6yG185A+ZQ9HdKIAWAA/q8cZ7Yjzsqzc1WBNKKJk19XkNhMGE97o5yfDPO9shRXoYA4gbYh
+	APBruraOuIQng4DzeEcwPM+xK/fjI5A4xpBG18YCy0e6P5tOy0kGqsBElj7C3uCfpYlSsdqee8O
+	1iBf7Af3JauUmKR54uEmXIQTIF4a/8w=
+X-Received: by 2002:a05:6402:4287:b0:6c8:7d56:a0dd with SMTP id 4fb4d7f45d1cf-6d2ff8cab24mr1820622a12.19.1797966235533;
+        Tue, 22 Dec 2026 11:03:55 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2b6931892sm966197a12.12.2026.12.22.11.03.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 11:03:55 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jacek Anaszewski <jacek.anaszewski@gmail.com>,
+	linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] dt-bindings: leds: Allow the mac80211 assoc, radio and tpt triggers
+Date: Tue, 22 Dec 2026 20:03:52 +0100
+Message-ID: <20261222190352.3196531-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,178 +105,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261111170528.495116-3-bestswngs@gmail.com> <20261115112058.GA3951124@shredder>
-In-Reply-To: <20261115112058.GA3951124@shredder>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Wed, 23 Dec 2026 03:02:47 +0800
-X-Gm-Features: Aa3M54qb3cY0ZuFwiwzFGVL0qZ8OEGrJQ4V65J7l3axEg6G7Ms2qILnvRNm-mPc
-Message-ID: <CANgPUi3ntQ=ni1kbr-krNw7C=UO2GxifQD1JwPYx1obfOybPnw@mail.gmail.com>
-Subject: Re: [PATCH net] net: initialize ICMP error queue opt_stats
-To: Ido Schimmel <idosch@idosch.org>
-Cc: "David S . Miller" <davem@davemloft.net>, David Ahern <dsahern@kernel.org>, 
-	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A . R . Silva" <gustavoars@kernel.org>, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
-	bpf@vger.kernel.org, Xiang Mei <xmei5@asu.edu>, stable@vger.kernel.org, 
-	co+beaa1ed2d7aaec16@bugs.sh
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 15, 2026 at 7:21=E2=80=AFPM Ido Schimmel <idosch@idosch.org> wr=
-ote:
->
-> On Wed, Nov 11, 2026 at 09:05:30AM -0800, Weiming Shi wrote:
-> > ip_icmp_error() and ipv6_icmp_error() clone a received ICMP skb before
-> > building its error queue entry.  skb_clone() preserves the complete con=
-trol
-> > buffer, while the IP receive paths initialize only the portion aliased =
-by
-> > sock_exterr_skb::header.  The two functions initialize ee, addr_offset,=
- and
-> > port, but leave the final byte containing opt_stats and unused untouche=
-d.
-> > A TCX classifier can leave bpf_skb_data_end::data_end across that byte,
-> > forging opt_stats and making __sock_recv_timestamp() pass skb->len byte=
-s
-> > from skb->data to put_cmsg().  For a non-linear ICMP skb, this reads be=
-yond
-> > its linear head.
-> >
-> > Initialize both bitfields in the two clone-based producers.  Do not cle=
-ar
-> > the whole sock_exterr_skb because the error receive paths consume the s=
-aved
-> > IP control-buffer header.
-> >
-> >   usercopy: Kernel memory exposure attempt detected from SLUB object
-> >             'skbuff_small_head' (offset 72, size 59964)!
-> >   kernel BUG at mm/usercopy.c:102!
-> >   Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
-> >   RIP: usercopy_abort (mm/usercopy.c:102)
-> >   Call Trace:
-> >    __check_heap_object (mm/slub.c:8146)
-> >    __check_object_size (mm/usercopy.c:258)
-> >    put_cmsg (net/core/scm.c:276)
-> >    __sock_recv_timestamp (net/socket.c:1061)
-> >    ip_recv_error (net/ipv4/ip_sockglue.c:550)
-> >    udp_recvmsg (net/ipv4/udp.c:2034)
-> >    inet_recvmsg (net/ipv4/af_inet.c:896)
-> >    sock_recvmsg (net/socket.c:1159)
-> >    ____sys_recvmsg (net/socket.c:2918)
-> >    ___sys_recvmsg (net/socket.c:2961)
-> >    __sys_recvmsg (net/socket.c:2993)
-> >    do_syscall_64 (arch/x86/entry/syscall_64.c:94)
-> >    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:130)
-> >   Kernel panic - not syncing: Fatal exception
-> >
-> > With HARDENED_USERCOPY enabled, the reproducer aborted the unpatched ke=
-rnel
-> > on its first packet.  With runtime usercopy checks disabled and KASAN l=
-eft
-> > in report mode, the same recvmsg() returned 59,964 control-message data
-> > bytes sourced past a 704-byte skb head.  Beyond offset 1,024, 58,932 by=
-tes
-> > differed from the prefilled userspace marker, including 6,288 nonzero
-> > bytes.  The patched build completed 2,000 packets under both configurat=
-ions
-> > without a forged SCM_TIMESTAMPING_OPT_STATS message or sanitizer report=
-.
-> > Networking selftests were not run.
-> >
-> > Fixes: 4ef1b2869447 ("tcp: mark skbs with SCM_TIMESTAMPING_OPT_STATS")
-> > Cc: stable@vger.kernel.org
-> > Reported-by: <co+beaa1ed2d7aaec16@bugs.sh>
-> > Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-> >
-> > ---
-> >  net/ipv4/ip_sockglue.c | 2 ++
-> >  net/ipv6/datagram.c    | 2 ++
-> >  2 files changed, 4 insertions(+)
-> >
-> > diff --git a/net/ipv4/ip_sockglue.c b/net/ipv4/ip_sockglue.c
-> > index a55ef327ec93..3ab84a4c31e5 100644
-> > --- a/net/ipv4/ip_sockglue.c
-> > +++ b/net/ipv4/ip_sockglue.c
-> > @@ -429,6 +429,8 @@ void ip_icmp_error(struct sock *sk, struct sk_buff =
-*skb, int err,
-> >       serr->addr_offset =3D (u8 *)&(((struct iphdr *)(icmp_hdr(skb) + 1=
-))->daddr) -
-> >                                  skb_network_header(skb);
-> >       serr->port =3D port;
-> > +     serr->opt_stats =3D 0;
-> > +     serr->unused =3D 0;
-> >
-> >       if (skb_pull(skb, payload - skb->data)) {
-> >               if (inet_test_bit(RECVERR_RFC4884, sk))
-> > diff --git a/net/ipv6/datagram.c b/net/ipv6/datagram.c
-> > index ca3605acb433..85f646f8d059 100644
-> > --- a/net/ipv6/datagram.c
-> > +++ b/net/ipv6/datagram.c
-> > @@ -330,6 +330,8 @@ void ipv6_icmp_error(struct sock *sk, struct sk_buf=
-f *skb, int err,
-> >       serr->addr_offset =3D (u8 *)&(((struct ipv6hdr *)(icmph + 1))->da=
-ddr) -
-> >                                 skb_network_header(skb);
-> >       serr->port =3D port;
-> > +     serr->opt_stats =3D 0;
-> > +     serr->unused =3D 0;
-> >
-> >       __skb_pull(skb, payload - skb->data);
->
-> How about [1] instead?
->
-> Allows us to avoid potential issues in the future.
->
-> [1]
-> diff --git a/net/ipv4/ip_sockglue.c b/net/ipv4/ip_sockglue.c
-> index e06c1f48ecad..096546727c3d 100644
-> --- a/net/ipv4/ip_sockglue.c
-> +++ b/net/ipv4/ip_sockglue.c
-> @@ -419,13 +419,12 @@ void ip_icmp_error(struct sock *sk, struct sk_buff =
-*skb, int err,
->                 return;
->
->         serr =3D SKB_EXT_ERR(skb);
-> +       memset_after(serr, 0, header);
->         serr->ee.ee_errno =3D err;
->         serr->ee.ee_origin =3D SO_EE_ORIGIN_ICMP;
->         serr->ee.ee_type =3D icmp_hdr(skb)->type;
->         serr->ee.ee_code =3D icmp_hdr(skb)->code;
-> -       serr->ee.ee_pad =3D 0;
->         serr->ee.ee_info =3D info;
-> -       serr->ee.ee_data =3D 0;
->         serr->addr_offset =3D (u8 *)&(((struct iphdr *)(icmp_hdr(skb) + 1=
-))->daddr) -
->                                    skb_network_header(skb);
->         serr->port =3D port;
-> diff --git a/net/ipv6/datagram.c b/net/ipv6/datagram.c
-> index ff7a7ffbf983..f932d5a0d618 100644
-> --- a/net/ipv6/datagram.c
-> +++ b/net/ipv6/datagram.c
-> @@ -324,13 +324,12 @@ void ipv6_icmp_error(struct sock *sk, struct sk_buf=
-f *skb, int err,
->         skb->protocol =3D htons(ETH_P_IPV6);
->
->         serr =3D SKB_EXT_ERR(skb);
-> +       memset_after(serr, 0, header);
->         serr->ee.ee_errno =3D err;
->         serr->ee.ee_origin =3D SO_EE_ORIGIN_ICMP6;
->         serr->ee.ee_type =3D icmph->icmp6_type;
->         serr->ee.ee_code =3D icmph->icmp6_code;
-> -       serr->ee.ee_pad =3D 0;
->         serr->ee.ee_info =3D info;
-> -       serr->ee.ee_data =3D 0;
->         serr->addr_offset =3D (u8 *)&(((struct ipv6hdr *)(icmph + 1))->da=
-ddr) -
->                                   skb_network_header(skb);
->         serr->port =3D port;
->
+mac80211 registers an assoc, a radio and a tpt trigger for each PHY next
+to rx and tx, but the binding accepts only the last two. dtbs_check
+rejects phy0tpt and phy1tpt on the ALFA Network AP120C-AC, phy0tpt on
+the Check Point L-50 and phy0assoc on the BeagleBone Blue.
 
-Hi Ido,
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+dtbs_check on these three boards reports the triggers four times without
+this patch and not at all with it.
 
-Sorry for the late reply. Using memset_after() looks good to me.
-I will send a v2 shortly.
+I used Claude (Anthropic) to help write these patches.
 
-Thanks,
-Weiming
+ Documentation/devicetree/bindings/leds/common.yaml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/leds/common.yaml b/Documentation/devicetree/bindings/leds/common.yaml
+index 2502e6f221f85..0234af45f86eb 100644
+--- a/Documentation/devicetree/bindings/leds/common.yaml
++++ b/Documentation/devicetree/bindings/leds/common.yaml
+@@ -146,8 +146,8 @@ properties:
+       - pattern: "^hci[0-9]+-power$"
+         # LED is triggered by SD/MMC activity
+       - pattern: "^mmc[0-9]+$"
+-        # LED is triggered by WLAN activity
+-      - pattern: "^phy[0-9]+(rx|tx)$"
++        # LED is triggered by WLAN activity, association or radio state
++      - pattern: "^phy[0-9]+(assoc|radio|rx|tpt|tx)$"
+ 
+   led-pattern:
+     description: |
+
+base-commit: 811324a0480318c72c662f66b2f895998ded4be7
+-- 
+2.53.0
+
