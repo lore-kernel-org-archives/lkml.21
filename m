@@ -1,47 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797940478;
-	b=syp/0Myx66gXodqv07Zj8FCvNl5ZYTvwpcOEGsC7VBJllsWQdxE9R3OnQwMmCqvjOrx4
-	 RyNZ4Y1M9FgqUtI7ur16kg3gYvWSNBtEDV3tfWZ8ySwNDgSlL6Y0V0lh1b4xCiJsq1IQW
-	 dquTBVwhEhSNbpeUKCbKbiKiBuI+KDvJZKlZV5UeHQB+ZINjLRYQvJpIAThFcJ1/zOF1/
-	 GygzgH59QvEsspioMcJbeidQmBM4lmYd3g1HRIV38FqLECaFkyIG6dKcORIqI6mhM6uij
-	 tnXkGKB+1mMtdzGQRlY8whGGaqa4xJPsk2F68xcu772J8KV6rxGOdPELuhfqgT2yijg==
+	t=1797940518;
+	b=oQP8yaEWYD168sgfYK7eISXgbBTyIkX2nswYeCw/20A2fE1BJ0aFOol6eryh/P28+SI8
+	 yw9aHaOgZKpdeYcFZwURlAvi29HBv3zvf/0/preAqwAgv5fxOBpUFcGiKMgdFTT8iI+at
+	 mBHTNvLN07/fzpbUom/eG48VI4Ekfuw1HK3J/vtMGEyR96bOddKZiy/uRQ16Vl4kiN8gi
+	 Z+J+JWbSGEgaEBYiH+WTiJv3RMdsLpBuq9RGCr4ri135NEFGc7/SSNEdcS2SZQvfOAI0h
+	 t7qnaxNpqcrqvpwa9IzpA0J9D04BgOJm2QH2P+eZAHGSLvt6BOw9aECven/IYSvGfAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940478;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KG5xUlWaVnEn2+oixSr708dfThw/WULgSX/81bH8Rww=;
-	b=Ol9pp7zaqLiA6p18ftAOQVkRGPWTveTSKwruFe3iykW/s8wPUkH6pp+cxG8IRIN/ngxy
-	 DPYMaOFbvj2iYXEOPzohZQLv21GXjpG4rMyjjHVK+3xItJHrSdRaTQ7Y1eudnCzFhwXBy
-	 ZU6XQkyhRj3yQeaC6MUii8Mpe3CjOQI5ikVh61RipK6wceM8+Fx4BdGOcyuUqyfor7CRE
-	 y7vR2uRmX0GdMqSqog3dB9KMWvpnhdQ/x+W/NsqbzKjCkSC8dDOm5MaVv9NFyk+O/mvOj
-	 XjbzUaJq36eqep8uQAePu0Da5Vj9m777eOlyqZ8GgK8clNyN31rYsenbNv3GXffkEMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797940518;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1AmtcjZB1ZSOS5GuwgVxE/UTigtmkNqMxiWZIbj1CK8=;
+	b=lcAzcGQXr7EptSt/PpdesGJhgkKpDa2GP31grJvlmqhoH0PKHLDNLb0L+PON0pv/w/QL
+	 610WKJAUVldROYH5i2uC1YS4K8Yy/rz66IAdfKBrbozHkwiaYDdszknRsMhqRDUWqo6ru
+	 fGLzpzs4wqat/0EFNdN1ye43hdSUvb0mgLOaEmxGvgBWkmBO1HKAkuvh/MWKT3J4yKGSd
+	 zk/h3OPLXiQ4Ku+1U4TIR7/2/0OhLRVrFVd6HCWWN1aANfFG6Rxg76HMdoSN1ojCoF+6r
+	 6Z7oN8zvu7ZjXkn8HRc69vPufJsNCMQZXSe/KFc/f+ChKpKoff1Bos9Cow3I3HOFIQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOEYX7St;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HPhrwhVU;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF45A606A337;
-	Tue, 22 Dec 2026 11:54:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A34606A33B
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 11:55:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23A34606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOEYX7St
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D27B1F000D9;
-	Tue, 22 Dec 2026 11:54:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797940478;
-	bh=KG5xUlWaVnEn2+oixSr708dfThw/WULgSX/81bH8Rww=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=NOEYX7StsmQY9UugFyPAxZ5+tF8zoqwlbY+cUCX2H/cmUMoQCKQykuleFFHPxPxZS
-	 0sULuzxKVk0HbV1ez+ojy59Dux35ByWmgRDEpPIm1ItY93x+tSZqfTSq2WHNIhm4tu
-	 y5eINMVM0ZopGcsD2Ug4MkCu3laChyplASHDoQrjMkC3Rmwf8sW3e/Yl/oV1Q1WBTc
-	 yLyu1srE/9ghvOiM479/bpW7buzgAXPy86kQ89+4eLiX6fKwMVZFl79VG/EvHMlogB
-	 iXd84QkIwC/VxGMHfs3Amd6tUkK1iG36wZ6+GPaef/fJ5iCdyQ5XsBGupDi/8PZFaV
-	 K/QBU1roGOd0Q==
-Message-ID: <823b72eb-304f-4844-880f-f906654755a5@kernel.org>
-Date: Tue, 22 Dec 2026 12:54:31 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HPhrwhVU
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so362265b3a.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:55:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797940516; x=1798545316; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1AmtcjZB1ZSOS5GuwgVxE/UTigtmkNqMxiWZIbj1CK8=;
+        b=HPhrwhVUip7Cw1KEbtObWHm/rSGv3ubON+/ZMLGac3Qdh12zIf3nR713K1+IaeB0Rj
+         GINElpbraMgm5MGwbeGoagDCbvZngG7JWFo6gx2PLer544lg2SZ/wypTy5NVKkPqH3wD
+         4mMEmJ/sYOgPJzjI/Q0GwZ3oGr7L6NCbBIxEKyTZR74JaeEFAE2QY/cchpt31M4qJNVf
+         7on40S/KnewMt+DHGNd9lgtoqnNIw1m8EJRJ+BwSks9K3SK96FQyVW4nKB9YkucMkflM
+         5zupjhgY2WLWtDQHJkuQue/GSYpSJ64zP8TeQh8FhVOWJDWLpNegQX7zDuwvApUzoToG
+         nrxg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797940516; x=1798545316;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1AmtcjZB1ZSOS5GuwgVxE/UTigtmkNqMxiWZIbj1CK8=;
+        b=L7zi4DY5ZeYYPXDmlH5N51h7Qo00FDgxQpwSjnERQBeIcs2pWyer+hva53ypeFuwUN
+         Yr1IK2zyGAq3QpIY6Azh5f4OByN3gnWDqtXltixnBUJYAGSIVdwFPah5+5bm+6W8yBI5
+         VNsZ41OCkP9o+wv6hYsHz9UFVUCviqtoT2DEert3ITpsfrars8RHnRyaue/X1hXknNE1
+         eHHEAjKaPVY+JtZTVG3E6cSqZno7DC90mQ90f5ByHtjr/aW8rGK1txjnXfpOLm4xdYZC
+         kaxhVbSrtn5i2Vyj81IncGbncd68J9E6ICOzEBVGePckJzN1JDDLo2y9gD8CSxZnOv6k
+         ck0A==
+X-Forwarded-Encrypted: i=1; AL+hErEOuDtuHnMdVx5JbkiD+20WmCrHyBrgkWZtoSJrDjf/4mnAetH0JHcQ2Gh0cG+yiWVJff6MN7q0FZMnU2M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHh7ejcSckIFEv7UBpSCfXY+s7NUCJJBHLpaeTcF+4StLN/M8Ey
+	cZQ7W+VeC8Ktb7z/bT00NqpX6Bq3EnNI5gZWSNNRPsBm4RJ42EVidddv
+X-Gm-Gg: AZFdTZe1v6x9id8GoBqkIkpt9zxH0EY8PiFU69zdkx0+Kr2zIkKCJcV1SBkBnARIVqc
+	mQ6SQB6J5HfTHDW2eXoQ9zT9xKcdVF+N7H9h1N4jA3la3Quc64FUFcuVqvTj/GIsstiXtgT3Ngt
+	uqAkzbm6bXSU2kqsgV7LWekNrIkUhd0i1kS5K3kgZoiwA6B8T0NfhksoiM3DX6TLDpDtKryPVRW
+	7j0x+blfOP9YEzdh6yOskeSA5lCrkkj3670eTGyfg4LGwX/yD2UU5DkuXtbVy5oAkER3+mimqRw
+	Lu4Kxwh4fZ2Dmj4f8663m9mOUEtg0WiKc4yFLfQ2s80HXDQtGQ8InObSX6kf3bBam8b+/gHBya3
+	cr0csnCXjwB1nvhC3rQzBFXn3KK16qtV2RsfUr80wLDXyH39EqIN6m9QfQkhffZ0siW/67qxzlx
+	1C+SWb+4tx2itxUZKB24n0xrcjD2ao6lNbZX/2MoNA4Z25iffc7nTboyEnXRSxRjbCiEiBND4DP
+	tDPPX1rGNa8XwM094U6tSTgkR/xCnzu4tr7vIsgHpirsKiY+8gIY1QRdXqlyG8UK3twZ/JYX/Af
+	tpAAoyq+lX/2R3/1jvMYSONjOXDrbQ752zn8JpDSzhHeS8ZFm2eAOBMIORGNty8pnAlFck7sOcz
+	3gmnf86xTq4UXFhZP7L4K
+X-Received: by 2002:a05:6a00:189a:b0:8e9:c1da:be4f with SMTP id d2e1a72fcca58-8f274e006a9mr1559695b3a.33.1797940516082;
+        Tue, 22 Dec 2026 03:55:16 -0800 (PST)
+Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628eef4sm8093229b3a.46.2026.12.22.03.55.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 03:55:15 -0800 (PST)
+From: Zong Cao <zong.carry@gmail.com>
+To: Eric Van Hensbergen <ericvh@kernel.org>,
+	Latchesar Ionkov <lucho@ionkov.net>,
+	Dominique Martinet <asmadeus@codewreck.org>,
+	Christian Schoenebeck <linux_oss@crudebyte.com>
+Cc: David Howells <dhowells@redhat.com>,
+	v9fs@lists.linux.dev,
+	netfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zong Cao <zong.carry@gmail.com>
+Subject: [PATCH] 9p: serialize setattr size updates against stat and writeback
+Date: Tue, 22 Dec 2026 19:55:10 +0800
+Message-ID: <20261222115510.83592-1-zong.carry@gmail.com>
+X-Mailer: git-send-email 2.49.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,87 +102,569 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH RFC net-next 0/2] vxlan: send the mark as GBP in collect
- metadata mode
-Content-Language: fr
-To: Vincent Jardin <vjardin@free.fr>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- Ido Schimmel <idosch@nvidia.com>, Nikolay Aleksandrov <razor@blackwall.org>
-References: <20261221-for-upstream-vxlan-gbp-src-v1-v1-0-66700760c020@free.fr>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261221-for-upstream-vxlan-gbp-src-v1-v1-0-66700760c020@free.fr>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Vincent,
+v9fs_vfs_setattr() and v9fs_vfs_setattr_dotl() hold inode->i_rwsem
+exclusively (via notify_change()) when handling ATTR_SIZE, but call
+truncate_setsize() and netfs_resize_file() without holding inode->i_lock
+and without serializing against concurrent v9fs_stat2inode[_dotl]() or
+v9fs_issue_write() updates.
 
-On 21/12/2026 23:37, Vincent Jardin via B4 Relay wrote:
-> Add micro segmentation using VXLAN GBP,so that the receiving VTEP can
-> filter properly.
+This causes three problems across all 9p cache modes:
 
-(...)
-> The iproute2 support of this option, "gbp_src mark", will be sent on
-> its own to iproute2-next. If missing, the selftest is skipped.
-> 
-> For Matthieu:
-> a branch with it and the uAPI header, for the CI:
-> 
->   https://github.com/vjardin/iproute2/tree/vxlan-gbp-src-v1+uapi
+1. Concurrent v9fs_vfs_getattr[_dotl]() or v9fs_refresh_inode[_dotl]()
+   (e.g. from lookup revalidation on open()) can receive a pre-truncate
+   server size and write it to inode->i_size under inode->i_lock while
+   v9fs_vfs_setattr[_dotl]() is inside truncate_setsize().  If that
+   lands between i_size_write() and pagecache_isize_extended(), the
+   inode size shrinks beneath the extension and hits
+   WARN_ON(to > inode->i_size) at mm/truncate.c:902:
 
-Thank you!
+     WARNING: mm/truncate.c:902 at pagecache_isize_extended+0x22e/0x370
+     Call Trace:
+      truncate_setsize+0x8d/0xb0
+      v9fs_vfs_setattr_dotl+0x581/0x970
+      notify_change+0x5ca/0x1340
+      do_truncate+0x1b5/0x210
+      do_ftruncate+0x386/0x680
 
-FYI, I added the two patches, but please note that RFC series are not
-included in the test branches validating the selftests.
+   A stale stat reply arriving after setattr also regresses i_size and
+   remote_i_size, while an early stat reply observing the new size during
+   the setattr RPC can make the iattr->ia_size != i_size_read(inode)
+   check skip truncate_pagecache(), netfs_resize_file(), and
+   fscache_resize_cookie().
 
-Cheers,
-Matt
+2. Commit 2c8f4742bb76 ("netfs: Fix potential for tearing in
+   ->remote_i_size and ->zero_point") requires all netfs filesystems to
+   hold inode->i_lock while updating i_size, _remote_i_size, or
+   _zero_point, because all three share inode->i_size_seqcount on 32-bit
+   SMP.  v9fs_stat2inode[_dotl]() and v9fs_issue_write() take
+   inode->i_lock, but truncate_setsize() and netfs_resize_file() in
+   v9fs_vfs_setattr[_dotl]() do not.
+
+3. v9fs_vfs_setattr[_dotl]() only starts writeback with
+   filemap_fdatawrite() instead of waiting for in-flight writeback to
+   complete, so an asynchronous v9fs_issue_write() completion can race
+   with a shrinking truncate and raise i_size and remote_i_size back
+   past the truncated size.
+
+Add an i_lock-protected odd/even sequence counter (size_seq) to
+struct v9fs_inode.  v9fs_vfs_setattr() and v9fs_vfs_setattr_dotl() wait
+for pending writeback via filemap_write_and_wait(), bump size_seq to odd
+before issuing the size-changing RPC, and on success call a shared
+v9fs_resize_inode() helper that updates i_size, _remote_i_size, and
+_zero_point atomically via netfs_write_sizes() under inode->i_lock,
+runs pagecache_isize_extended(), truncate_pagecache(), and
+fscache_resize_cookie(), and finally bumps size_seq back to even (or
+back to even on RPC failure).  v9fs_vfs_getattr[_dotl](),
+v9fs_refresh_inode[_dotl](), and v9fs_issue_write() snapshot size_seq
+before their RPC and skip updating the size fields if a resize was in
+flight or intervened.
+
+Observed on v7.4-rc7 during concurrent ftruncate(), open()/pread(), and
+mmap() on a 9p2000.L mount.  Compile-tested with KASAN and -Werror, and
+regression-tested over virtio-9p across cache=none, cache=readahead,
+cache=mmap, and cache=loose.
+
+Fixes: 059c138bc793 ("fs/9p: Use truncate_setsize instead of vmtruncate")
+Fixes: 2c8f4742bb76 ("netfs: Fix potential for tearing in ->remote_i_size and ->zero_point")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zong Cao <zong.carry@gmail.com>
+---
+Note: this complements the 2026-12-14 series
+'9p: fix i_size corruption with cached mounts' (which targets
+CACHE_WRITEBACK getattr/writeback ordering); the setattr vs stat
+and i_lock/i_size_seqcount races fixed here affect all 9p cache
+modes (including cache=none and cache=readahead) as well as
+v9fs_refresh_inode[_dotl]() from lookup revalidation.
+
+ fs/9p/v9fs.h           |  1 +
+ fs/9p/v9fs_vfs.h       | 22 +++++++++-
+ fs/9p/vfs_addr.c       | 34 ++++++++--------
+ fs/9p/vfs_inode.c      | 91 ++++++++++++++++++++++++++++--------------
+ fs/9p/vfs_inode_dotl.c | 65 +++++++++++++++---------------
+ 5 files changed, 133 insertions(+), 80 deletions(-)
+
+diff --git a/fs/9p/v9fs.h b/fs/9p/v9fs.h
+index 7603d0960689..46d081ca7d22 100644
+--- a/fs/9p/v9fs.h
++++ b/fs/9p/v9fs.h
+@@ -159,6 +159,7 @@ struct v9fs_inode {
+ 	struct netfs_inode netfs; /* Netfslib context and vfs inode */
+ 	struct p9_qid qid;
+ 	unsigned int cache_validity;
++	u64 size_seq; /* odd while setattr(ATTR_SIZE) is in flight; protected by i_lock */
+ 	struct mutex v_mutex;
+ };
+ 
+diff --git a/fs/9p/v9fs_vfs.h b/fs/9p/v9fs_vfs.h
+index 5e7b60042498..4d2be6f5db40 100644
+--- a/fs/9p/v9fs_vfs.h
++++ b/fs/9p/v9fs_vfs.h
+@@ -66,9 +66,10 @@ void v9fs_evict_inode(struct inode *inode);
+ #endif
+ 
+ void v9fs_stat2inode(struct p9_wstat *stat, struct inode *inode,
+-		      struct super_block *sb, unsigned int flags);
++		      struct super_block *sb, unsigned int flags, u64 size_seq);
+ void v9fs_stat2inode_dotl(struct p9_stat_dotl *stat, struct inode *inode,
+-			   unsigned int flags);
++			   unsigned int flags, u64 size_seq);
++void v9fs_resize_inode(struct inode *inode, loff_t new_size);
+ int v9fs_dir_release(struct inode *inode, struct file *filp);
+ int v9fs_file_open(struct inode *inode, struct file *file);
+ int v9fs_uflags2omode(int uflags, int extended);
+@@ -88,6 +89,23 @@ static inline void v9fs_invalidate_inode_attr(struct inode *inode)
+ 	v9inode->cache_validity |= V9FS_INO_INVALID_ATTR;
+ }
+ 
++static inline u64 v9fs_read_size_seq(struct inode *inode)
++{
++	u64 seq;
++
++	spin_lock(&inode->i_lock);
++	seq = V9FS_I(inode)->size_seq;
++	spin_unlock(&inode->i_lock);
++	return seq;
++}
++
++static inline void v9fs_bump_size_seq(struct inode *inode)
++{
++	spin_lock(&inode->i_lock);
++	V9FS_I(inode)->size_seq++;
++	spin_unlock(&inode->i_lock);
++}
++
+ int v9fs_open_to_dotl_flags(int flags);
+ 
+ #endif
+diff --git a/fs/9p/vfs_addr.c b/fs/9p/vfs_addr.c
+index 90756b2c3fdd..1d706c857513 100644
+--- a/fs/9p/vfs_addr.c
++++ b/fs/9p/vfs_addr.c
+@@ -56,6 +56,7 @@ static void v9fs_issue_write(struct netfs_io_subrequest *subreq)
+ 	struct p9_fid *fid = subreq->rreq->netfs_priv;
+ 	struct inode *inode = subreq->rreq->inode;
+ 	struct netfs_inode *ictx = netfs_inode(inode);
++	u64 size_seq = v9fs_read_size_seq(inode);
+ 	int err, len;
+ 
+ 	len = p9_client_write(fid, subreq->start, &subreq->io_iter, &err);
+@@ -64,23 +65,24 @@ static void v9fs_issue_write(struct netfs_io_subrequest *subreq)
+ 		bool set = false;
+ 
+ 		spin_lock(&inode->i_lock);
+-
+-		/* We can read the sizes directly as we hold i_lock. */
+-		i_size = inode->i_size;
+-		remote = ictx->_remote_i_size;
+-		zp = ictx->_zero_point;
+-
+-		if (end > i_size) {
+-			i_size = end;
+-			set = true;
++		if (!(size_seq & 1) && V9FS_I(inode)->size_seq == size_seq) {
++			/* We can read the sizes directly as we hold i_lock. */
++			i_size = inode->i_size;
++			remote = ictx->_remote_i_size;
++			zp = ictx->_zero_point;
++
++			if (end > i_size) {
++				i_size = end;
++				set = true;
++			}
++			if (end > remote) {
++				remote = end;
++				set = true;
++			}
++
++			if (set)
++				netfs_write_sizes(inode, i_size, remote, zp);
+ 		}
+-		if (end > remote) {
+-			remote = end;
+-			set = true;
+-		}
+-
+-		if (set)
+-			netfs_write_sizes(inode, i_size, remote, zp);
+ 		spin_unlock(&inode->i_lock);
+ 
+ 		__set_bit(NETFS_SREQ_MADE_PROGRESS, &subreq->flags);
+diff --git a/fs/9p/vfs_inode.c b/fs/9p/vfs_inode.c
+index 73776416902c..cc6aa9fcedfd 100644
+--- a/fs/9p/vfs_inode.c
++++ b/fs/9p/vfs_inode.c
+@@ -232,6 +232,7 @@ struct inode *v9fs_alloc_inode(struct super_block *sb)
+ 	if (!v9inode)
+ 		return NULL;
+ 	v9inode->cache_validity = 0;
++	v9inode->size_seq = 0;
+ 	mutex_init(&v9inode->v_mutex);
+ 	return &v9inode->netfs.inode;
+ }
+@@ -437,7 +438,7 @@ static struct inode *v9fs_qid_iget(struct super_block *sb,
+ 	if (retval)
+ 		goto error;
+ 
+-	v9fs_stat2inode(st, inode, sb, 0);
++	v9fs_stat2inode(st, inode, sb, 0, 0);
+ 	v9fs_set_netfs_context(inode);
+ 	v9fs_cache_inode_get_cookie(inode);
+ 	unlock_new_inode(inode);
+@@ -992,6 +993,7 @@ v9fs_vfs_getattr(const struct mnt_idmap *idmap, const struct path *path,
+ 	struct v9fs_session_info *v9ses;
+ 	struct p9_fid *fid;
+ 	struct p9_wstat *st;
++	u64 size_seq;
+ 
+ 	p9_debug(P9_DEBUG_VFS, "dentry: %p\n", dentry);
+ 	v9ses = v9fs_dentry2v9ses(dentry);
+@@ -1011,19 +1013,54 @@ v9fs_vfs_getattr(const struct mnt_idmap *idmap, const struct path *path,
+ 	if (IS_ERR(fid))
+ 		return PTR_ERR(fid);
+ 
++	size_seq = v9fs_read_size_seq(inode);
+ 	st = p9_client_stat(fid);
+ 	p9_fid_put(fid);
+ 	if (IS_ERR(st))
+ 		return PTR_ERR(st);
+ 
+-	v9fs_stat2inode(st, d_inode(dentry), dentry->d_sb, 0);
+-	generic_fillattr(&nop_mnt_idmap, request_mask, d_inode(dentry), stat);
++	v9fs_stat2inode(st, inode, dentry->d_sb, 0, size_seq);
++	generic_fillattr(&nop_mnt_idmap, request_mask, inode, stat);
+ 
+ 	p9stat_free(st);
+ 	kfree(st);
+ 	return 0;
+ }
+ 
++/**
++ * v9fs_resize_inode - update local inode sizes and pagecache after setattr
++ * @inode: inode being resized (i_rwsem held exclusively, size_seq odd)
++ * @new_size: new file size applied on the server
++ */
++void v9fs_resize_inode(struct inode *inode, loff_t new_size)
++{
++	struct v9fs_inode *v9inode = V9FS_I(inode);
++	struct netfs_inode *ictx = &v9inode->netfs;
++	loff_t old_size;
++	uoff_t zp;
++
++	lockdep_assert_held_write(&inode->i_rwsem);
++
++	spin_lock(&inode->i_lock);
++	old_size = inode->i_size;
++	zp = min_t(uoff_t, ictx->_zero_point, (uoff_t)new_size);
++	netfs_write_sizes(inode, (uoff_t)new_size, (uoff_t)new_size, zp);
++	spin_unlock(&inode->i_lock);
++
++	if (new_size > old_size)
++		pagecache_isize_extended(inode, old_size, new_size);
++	truncate_pagecache(inode, new_size);
++
++#ifdef CONFIG_9P_FSCACHE
++	if (new_size != old_size &&
++	    (v9fs_inode2v9ses(inode)->cache & CACHE_FSCACHE))
++		fscache_resize_cookie(v9fs_inode_cookie(v9inode),
++				      new_size, new_size < old_size);
++#endif
++
++	v9fs_bump_size_seq(inode);
++}
++
+ /**
+  * v9fs_vfs_setattr - set file metadata
+  * @idmap: idmap of the mount
+@@ -1040,9 +1077,6 @@ static int v9fs_vfs_setattr(const struct mnt_idmap *idmap,
+ 	struct v9fs_session_info *v9ses;
+ 	struct p9_fid *fid = NULL;
+ 	struct p9_wstat wstat;
+-#ifdef CONFIG_9P_FSCACHE
+-	uoff_t old_size = i_size_read(inode);
+-#endif
+ 
+ 	p9_debug(P9_DEBUG_VFS, "\n");
+ 	retval = setattr_prepare(&nop_mnt_idmap, dentry, iattr);
+@@ -1084,35 +1118,29 @@ static int v9fs_vfs_setattr(const struct mnt_idmap *idmap,
+ 
+ 	/* Write all dirty data */
+ 	if (d_is_reg(dentry)) {
+-		retval = filemap_fdatawrite(inode->i_mapping);
++		retval = filemap_write_and_wait(inode->i_mapping);
+ 		if (retval)
+ 			p9_debug(P9_DEBUG_ERROR,
+ 			    "flushing writeback during setattr returned %d\n", retval);
+ 	}
+ 
++	if (iattr->ia_valid & ATTR_SIZE)
++		v9fs_bump_size_seq(inode);
++
+ 	retval = p9_client_wstat(fid, &wstat);
+ 
+ 	if (use_dentry)
+ 		p9_fid_put(fid);
+ 
+-	if (retval < 0)
++	if (retval < 0) {
++		if (iattr->ia_valid & ATTR_SIZE)
++			v9fs_bump_size_seq(inode);
+ 		return retval;
+-
+-	if ((iattr->ia_valid & ATTR_SIZE) &&
+-		 iattr->ia_size != i_size_read(inode)) {
+-		truncate_setsize(inode, iattr->ia_size);
+-		netfs_resize_file(netfs_inode(inode), iattr->ia_size, true);
+-
+-#ifdef CONFIG_9P_FSCACHE
+-		if (v9ses->cache & CACHE_FSCACHE) {
+-			struct v9fs_inode *v9inode = V9FS_I(inode);
+-
+-			fscache_resize_cookie(v9fs_inode_cookie(v9inode),
+-					      iattr->ia_size, iattr->ia_size < old_size);
+-		}
+-#endif
+ 	}
+ 
++	if (iattr->ia_valid & ATTR_SIZE)
++		v9fs_resize_inode(inode, iattr->ia_size);
++
+ 	v9fs_invalidate_inode_attr(inode);
+ 
+ 	setattr_copy(&nop_mnt_idmap, inode, iattr);
+@@ -1126,12 +1154,13 @@ static int v9fs_vfs_setattr(const struct mnt_idmap *idmap,
+  * @inode: inode to populate
+  * @sb: superblock of filesystem
+  * @flags: control flags (e.g. V9FS_STAT2INODE_KEEP_ISIZE)
++ * @size_seq: size sequence snapshot taken before the stat RPC
+  *
+  */
+ 
+ void
+ v9fs_stat2inode(struct p9_wstat *stat, struct inode *inode,
+-		 struct super_block *sb, unsigned int flags)
++		 struct super_block *sb, unsigned int flags, u64 size_seq)
+ {
+ 	umode_t mode;
+ 	struct v9fs_session_info *v9ses = sb->s_fs_info;
+@@ -1169,11 +1198,13 @@ v9fs_stat2inode(struct p9_wstat *stat, struct inode *inode,
+ 	inode->i_mode = mode;
+ 
+ 	spin_lock(&inode->i_lock);
+-	netfs_write_remote_i_size(inode, stat->length);
+-	if (!(flags & V9FS_STAT2INODE_KEEP_ISIZE))
+-		i_size_write(inode, stat->length);
+-	/* not real number of blocks, but 512 byte ones ... */
+-	inode->i_blocks = (stat->length + 512 - 1) >> 9;
++	if (!(size_seq & 1) && v9inode->size_seq == size_seq) {
++		netfs_write_remote_i_size(inode, stat->length);
++		if (!(flags & V9FS_STAT2INODE_KEEP_ISIZE))
++			i_size_write(inode, stat->length);
++		/* not real number of blocks, but 512 byte ones ... */
++		inode->i_blocks = (stat->length + 512 - 1) >> 9;
++	}
+ 	spin_unlock(&inode->i_lock);
+ 	v9inode->cache_validity &= ~V9FS_INO_INVALID_ATTR;
+ }
+@@ -1359,8 +1390,10 @@ int v9fs_refresh_inode(struct p9_fid *fid, struct inode *inode)
+ 	struct p9_wstat *st;
+ 	struct v9fs_session_info *v9ses;
+ 	unsigned int flags;
++	u64 size_seq;
+ 
+ 	v9ses = v9fs_inode2v9ses(inode);
++	size_seq = v9fs_read_size_seq(inode);
+ 	st = p9_client_stat(fid);
+ 	if (IS_ERR(st))
+ 		return PTR_ERR(st);
+@@ -1377,7 +1410,7 @@ int v9fs_refresh_inode(struct p9_fid *fid, struct inode *inode)
+ 	 */
+ 	flags = (v9ses->cache & CACHE_LOOSE) ?
+ 		V9FS_STAT2INODE_KEEP_ISIZE : 0;
+-	v9fs_stat2inode(st, inode, inode->i_sb, flags);
++	v9fs_stat2inode(st, inode, inode->i_sb, flags, size_seq);
+ out:
+ 	p9stat_free(st);
+ 	kfree(st);
+diff --git a/fs/9p/vfs_inode_dotl.c b/fs/9p/vfs_inode_dotl.c
+index b224a0893177..ba0661f79979 100644
+--- a/fs/9p/vfs_inode_dotl.c
++++ b/fs/9p/vfs_inode_dotl.c
+@@ -125,7 +125,7 @@ static struct inode *v9fs_qid_iget_dotl(struct super_block *sb,
+ 	if (retval)
+ 		goto error;
+ 
+-	v9fs_stat2inode_dotl(st, inode, 0);
++	v9fs_stat2inode_dotl(st, inode, 0, 0);
+ 	v9fs_set_netfs_context(inode);
+ 	v9fs_cache_inode_get_cookie(inode);
+ 	retval = v9fs_get_acl(inode, fid);
+@@ -443,6 +443,7 @@ v9fs_vfs_getattr_dotl(const struct mnt_idmap *idmap,
+ 	struct p9_fid *fid;
+ 	struct inode *inode = d_inode(dentry);
+ 	struct p9_stat_dotl *st;
++	u64 size_seq;
+ 
+ 	p9_debug(P9_DEBUG_VFS, "dentry: %p\n", dentry);
+ 	v9ses = v9fs_dentry2v9ses(dentry);
+@@ -466,13 +467,14 @@ v9fs_vfs_getattr_dotl(const struct mnt_idmap *idmap,
+ 	 * whatever it supports
+ 	 */
+ 
++	size_seq = v9fs_read_size_seq(inode);
+ 	st = p9_client_getattr_dotl(fid, P9_STATS_ALL);
+ 	p9_fid_put(fid);
+ 	if (IS_ERR(st))
+ 		return PTR_ERR(st);
+ 
+-	v9fs_stat2inode_dotl(st, d_inode(dentry), 0);
+-	generic_fillattr(&nop_mnt_idmap, request_mask, d_inode(dentry), stat);
++	v9fs_stat2inode_dotl(st, inode, 0, size_seq);
++	generic_fillattr(&nop_mnt_idmap, request_mask, inode, stat);
+ 	/* Change block size to what the server returned */
+ 	stat->blksize = st->st_blksize;
+ 
+@@ -533,15 +535,11 @@ int v9fs_vfs_setattr_dotl(const struct mnt_idmap *idmap,
+ {
+ 	int retval, use_dentry = 0;
+ 	struct inode *inode = d_inode(dentry);
+-	struct v9fs_session_info __maybe_unused *v9ses;
+ 	struct p9_fid *fid = NULL;
+ 	struct p9_iattr_dotl p9attr = {
+ 		.uid = INVALID_UID,
+ 		.gid = INVALID_GID,
+ 	};
+-#ifdef CONFIG_9P_FSCACHE
+-	uoff_t old_size = i_size_read(inode);
+-#endif
+ 
+ 	p9_debug(P9_DEBUG_VFS, "\n");
+ 
+@@ -549,8 +547,6 @@ int v9fs_vfs_setattr_dotl(const struct mnt_idmap *idmap,
+ 	if (retval)
+ 		return retval;
+ 
+-	v9ses = v9fs_dentry2v9ses(dentry);
+-
+ 	p9attr.valid = v9fs_mapped_iattr_valid(iattr->ia_valid);
+ 	if (iattr->ia_valid & ATTR_MODE)
+ 		p9attr.mode = iattr->ia_mode;
+@@ -582,30 +578,26 @@ int v9fs_vfs_setattr_dotl(const struct mnt_idmap *idmap,
+ 
+ 	/* Write all dirty data */
+ 	if (S_ISREG(inode->i_mode)) {
+-		retval = filemap_fdatawrite(inode->i_mapping);
++		retval = filemap_write_and_wait(inode->i_mapping);
+ 		if (retval < 0)
+ 			p9_debug(P9_DEBUG_ERROR,
+ 			    "Flushing file prior to setattr failed: %d\n", retval);
+ 	}
+ 
++	if (iattr->ia_valid & ATTR_SIZE)
++		v9fs_bump_size_seq(inode);
++
+ 	retval = p9_client_setattr(fid, &p9attr);
+ 	if (retval < 0) {
++		if (iattr->ia_valid & ATTR_SIZE)
++			v9fs_bump_size_seq(inode);
+ 		if (use_dentry)
+ 			p9_fid_put(fid);
+ 		return retval;
+ 	}
+ 
+-	if ((iattr->ia_valid & ATTR_SIZE) && iattr->ia_size !=
+-		 i_size_read(inode)) {
+-		truncate_setsize(inode, iattr->ia_size);
+-		netfs_resize_file(netfs_inode(inode), iattr->ia_size, true);
+-
+-#ifdef CONFIG_9P_FSCACHE
+-		if (v9ses->cache & CACHE_FSCACHE)
+-			fscache_resize_cookie(v9fs_inode_cookie(V9FS_I(inode)),
+-					      iattr->ia_size, iattr->ia_size < old_size);
+-#endif
+-	}
++	if (iattr->ia_valid & ATTR_SIZE)
++		v9fs_resize_inode(inode, iattr->ia_size);
+ 
+ 	v9fs_invalidate_inode_attr(inode);
+ 	setattr_copy(&nop_mnt_idmap, inode, iattr);
+@@ -630,12 +622,13 @@ int v9fs_vfs_setattr_dotl(const struct mnt_idmap *idmap,
+  * @stat: stat structure
+  * @inode: inode to populate
+  * @flags: ctrl flags (e.g. V9FS_STAT2INODE_KEEP_ISIZE)
++ * @size_seq: size sequence snapshot taken before the getattr RPC
+  *
+  */
+ 
+ void
+ v9fs_stat2inode_dotl(struct p9_stat_dotl *stat, struct inode *inode,
+-		      unsigned int flags)
++		      unsigned int flags, u64 size_seq)
+ {
+ 	umode_t mode;
+ 	struct v9fs_inode *v9inode = V9FS_I(inode);
+@@ -656,10 +649,12 @@ v9fs_stat2inode_dotl(struct p9_stat_dotl *stat, struct inode *inode,
+ 		inode->i_mode = mode;
+ 
+ 		spin_lock(&inode->i_lock);
+-		netfs_write_remote_i_size(inode, stat->st_size);
+-		if (!(flags & V9FS_STAT2INODE_KEEP_ISIZE))
+-			i_size_write(inode, stat->st_size);
+-		inode->i_blocks = stat->st_blocks;
++		if (!(size_seq & 1) && v9inode->size_seq == size_seq) {
++			netfs_write_remote_i_size(inode, stat->st_size);
++			if (!(flags & V9FS_STAT2INODE_KEEP_ISIZE))
++				i_size_write(inode, stat->st_size);
++			inode->i_blocks = stat->st_blocks;
++		}
+ 		spin_unlock(&inode->i_lock);
+ 	} else {
+ 		if (stat->st_result_mask & P9_STATS_ATIME) {
+@@ -686,13 +681,15 @@ v9fs_stat2inode_dotl(struct p9_stat_dotl *stat, struct inode *inode,
+ 			inode->i_mode = mode;
+ 		}
+ 		spin_lock(&inode->i_lock);
+-		if (!(flags & V9FS_STAT2INODE_KEEP_ISIZE) &&
+-		    stat->st_result_mask & P9_STATS_SIZE) {
+-			netfs_write_remote_i_size(inode, stat->st_size);
+-			i_size_write(inode, stat->st_size);
++		if (!(size_seq & 1) && v9inode->size_seq == size_seq) {
++			if (!(flags & V9FS_STAT2INODE_KEEP_ISIZE) &&
++			    stat->st_result_mask & P9_STATS_SIZE) {
++				netfs_write_remote_i_size(inode, stat->st_size);
++				i_size_write(inode, stat->st_size);
++			}
++			if (stat->st_result_mask & P9_STATS_BLOCKS)
++				inode->i_blocks = stat->st_blocks;
+ 		}
+-		if (stat->st_result_mask & P9_STATS_BLOCKS)
+-			inode->i_blocks = stat->st_blocks;
+ 		spin_unlock(&inode->i_lock);
+ 	}
+ 	if (stat->st_result_mask & P9_STATS_GEN)
+@@ -958,8 +955,10 @@ int v9fs_refresh_inode_dotl(struct p9_fid *fid, struct inode *inode)
+ 	struct p9_stat_dotl *st;
+ 	struct v9fs_session_info *v9ses;
+ 	unsigned int flags;
++	u64 size_seq;
+ 
+ 	v9ses = v9fs_inode2v9ses(inode);
++	size_seq = v9fs_read_size_seq(inode);
+ 	st = p9_client_getattr_dotl(fid, P9_STATS_ALL);
+ 	if (IS_ERR(st))
+ 		return PTR_ERR(st);
+@@ -975,7 +974,7 @@ int v9fs_refresh_inode_dotl(struct p9_fid *fid, struct inode *inode)
+ 	 */
+ 	flags = (v9ses->cache & CACHE_LOOSE) ?
+ 		V9FS_STAT2INODE_KEEP_ISIZE : 0;
+-	v9fs_stat2inode_dotl(st, inode, flags);
++	v9fs_stat2inode_dotl(st, inode, flags, size_seq);
+ out:
+ 	kfree(st);
+ 	return 0;
+
+base-commit: 45cf2b26cf260ce66b89c390245579527ae60782
+-- 
+2.49.0
+
