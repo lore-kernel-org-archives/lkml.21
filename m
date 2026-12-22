@@ -1,79 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.139
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797955802;
-	b=5thy0iifEClUo8rXJBbw3tvAojHur0IeIK2U/ZDFSCP+/IZQf1sBGCW6NIOqNUWCCL9b
-	 +UqNDiI8ch3ylEjc/fv8D7x9c8C3ip9+sI9RuAkadTqPPTW6IWrSjJoyrJF5tfembbhFK
-	 OIHQmw8h8UNrOuCPKA+PAtlD8lePmxgGYeo2ufOGJEoLcZvjMTEK0kYdKOUbWL8uVOt+z
-	 ZxBooUzRA01ZyLYsUiQDLmj4eCI2zHIo9BTHoxPip5gPyUx5zUIZqNQIRvdKd83ab2JGo
-	 hImC6y5ohUJrGj6Wc4WCqQiKcCIHqAnJZNRBxwhYNPUG2ZlCSlubSnCq+bkejePOy6A==
+	t=1797955798;
+	b=GEPgSzFjI5RmJtCh+elz1SYTU3ojoUSxDt8CEBKpPLe+9h9t9pc81CxsCCxeWzW1C5Fd
+	 9mGhdZ2hOZCCIUNDyEQ+KA55W59vc8ifVp0aEh2mVOYUL1KGy3MZx8b3n851UygigCJFG
+	 9LP5OgLk3zH2HyPwVo6A7vy2EV1kChDAON7QLU2t1q4pl8dPxLbppM2X4yCSERsn52NXb
+	 M8CbQf/2LmnkKCcOD7ab8dxMt/to2QeeYrS82Hww7Th9cXFyDvP9rsaWkpb8OR4fqaMP4
+	 cTKne0eZd6GPfZANaIuhVD3KYXJhDLBd1BsBtXA0Lj/lDgH30aZaZzrGx+rOxgwBnaQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955802;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IpL6dtZC2p3KU/F0CUH8yknU5oCuBCSNA2euivTBGys=;
-	b=B7eRLiKjDMJnUyH/Fae91ykUmDPa5+NiYTo4jQEHS5CMRE1u/pePQXMRCzzltFHlxgTN
-	 d8UMkEX+DHXwpesPzCByPY66T2GTo2KCFpjhcZJVo6mwb1O8YHvFSrkpwJaBeyIW40TIb
-	 jekHoF8lcB/TmF9Aj54RL6pv5oBJXzJ6DmjhANTbflXoeW95tluz59WtLXHc+Letqc6aG
-	 1+gIkFl3cL58KmbqsIbwttOqBo9+SKW4n4l1gW4zf8uJcnuwCtGksJ56XBeXSnF5s8Rxz
-	 3DJla16Ex1FYu+W6TlV0vKUQSSTYyfQ+AjhK69jKC+iTDlUvydH0o/F13R1evN+owog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955798;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=JkQIV8LsGy6K2hKsEo/Li2M51L9WomPm9fSrKZDuXFI=;
+	b=tcRMCM5gL6F1Z3Czxiz5eeoeq9CGzekZ7yXmlBPiA00qI6IAXgFZRkDCAMXBrxAiDP6I
+	 NbzV/wZmpemmsa+fB4CmjeNkXmzXokwdcMMJI2eQsDa6k3Ussc1zRN3xqliFoFjj55Sue
+	 gYym8a5229Zyw9720vYb5/Mh3oKUeAP6Mr370lEPj97PG+BcbIn/YF+FIQMjSgNTocW7h
+	 iOu0Z+Fm0T/P3D49VxYOvmn0ZlcdkwFMb9MvHhwQrBuqKaDl+5yKF2ghZ+KnMl7sAHSNy
+	 Vz7hOU41KuEzp0Lj+pRiFoC9seh6SWfMotLe3GfrO6LHD7tmp8PiqkKRzf/4xqc5zBw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RpXvQDDX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28401606A69A;
-	Tue, 22 Dec 2026 16:10:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RpXvQDDX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797955802;
-	b=G7TVNZEPXlwa36OCH81BkjHEsPY2q6E11vGXT6Unh0dMH+1gnD3OSgUEJFGBwDXcDemJ
-	 wUDnWkJA7puvND8aK6ImGnF2UzoFW2cqkEQEhP2fRrYRhH3Z0hjJopgH9kjNjb3s7hGrW
-	 u24DJdZX0gKSSZ96VjkA1YT5ml+lPT22ys/95lK1gJBSXcixP4VF4yFzPJN0anz5dIaRj
-	 zs6JA2gcF4lQxsiUDaP538DrF2AQj/0Y8fApGOkNntbxEz1S8CDZLiSdsUl0MRbMrYcSl
-	 /Ysa94LIyrVe+qT/Zr0kkLXaiq3mwnwFQEKVZCmuIOu/DFNon5ZGFxlP7OPMKTHzdkA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797955802;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IpL6dtZC2p3KU/F0CUH8yknU5oCuBCSNA2euivTBGys=;
-	b=Ox4J1tkkURUROGJbl58qsZNvFjUtIFHsfsT0bChk+oyMjqFWTrlaV2qQF5tNBL8Xgh2h
-	 QTYZLNg6Deb6rg1JOcvrLeH/X+bqkNWbzgZpiq9dQH3GYPbe2DzzQZ0xOjDdXL7KQA7k8
-	 m8FKmJrQJT4u/5VTbXtubPTdMc4H8scMZQ4UZNzihJLC5tOHHry1M3XvM+yLyRCBl93mj
-	 3DSVuC6MD0WPE5M7PpKE7EqNKg5fbCL5alHwH8S0l7T+TR/h1SiQThrwplf+OgdpWz6rf
-	 ESSr52SifPZ+g80mswenKCzbDyQAZyVk7kbTHE8+5KtluuGx2hBq7PB04KSyL4WKSlg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jl10PWWh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.139
+Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 92AFA1F01810;
-	Tue, 22 Dec 2026 16:09:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797955801;
-	bh=IpL6dtZC2p3KU/F0CUH8yknU5oCuBCSNA2euivTBGys=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RpXvQDDXcyzYjIxlRjxzpWFKCO8nYqYXSPXK9diRkT2pbtN358n3xi9DbJ+0hGNig
-	 71CYRlRQpM4zSckDTtT7Kgt9ky2cksyiCJp6roeVmiM/06pPCA9mGwKBMC0o+Ryzcy
-	 /MTbtDL/itNGhaA78UOjpH6tDZFP0VKcwU8C8JcQksTE4da2NG2QPOXufzoeGMlIPf
-	 1/9BcdS56RB6sTTrngbR5Mp+olhrgXhBECV9NMmF5G1E14bQG22EWX2pseYVtsrrfn
-	 h3grZMNu5rDsiY2OMUAznuJMOLWsqou/ILsyXtwjkNUQYp/g1KTzqKo+cMK1WdgqLE
-	 MWrCJAhi2sjuA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DF124568D3;
-	Tue, 22 Dec 2026 16:09:52 +0000 (UTC)
-From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Tue, 22 Dec 2026 16:08:26 +0000
-Subject: [PATCH v3 25/30] libceph: count a migration target's full flags in
- ceph_pg_pool_flags()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A307E60A6F52
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:09:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A307E60A6F52
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jl10PWWh
+Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71baaabbbb1so326503eaf.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:09:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797955797; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VmyjSureSF+yDgsd1hNEJpgl4t6hgWPCkAmnDNfwm+omivS4UErINAY3mlqgUmfPNt
+         Atp0XAMrMp/oDc0CAtfN1xxyBk9Ymmrt921EPXv20MKcGZwk4raa339Y2sTaLF6HRP99
+         bzYQKFB30o3RxMm9Eex0xQqGRuRh4NtHIsoOIflcC9T63NI0GRRz8vtHbEPofQgE72iI
+         AHo6aS5xDQHrDn1L8uh7dg1lSZA2DZvRfCd+6JnzCBCWCOCf102Z8miPaCTkbzP0W0tC
+         r1Aod1vWWY/UexuQrMuRLK5JSEdSn/aIUhCOSvyryaZGIPrQZyOmWGI7Sl2mrOBWn5GU
+         N0iQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:references
+         :in-reply-to:dkim-signature;
+        bh=JkQIV8LsGy6K2hKsEo/Li2M51L9WomPm9fSrKZDuXFI=;
+        fh=8QGAevy/ct8x71Z/pg1ZytCgWP5SGcTYtFxejWL1Xes=;
+        b=DI7AKiB4ABSem1obYcjZsfxp5WQOtxqlH0R63qM3B5sRIZ6xP/hsnMOyuVXnrp9teS
+         JsFnLNZnD0z2Uhwo8oHo4HTCkrgNEmZMdWif/Yfg8n25KfY5zzXe0dXf7a49YtAhcF4A
+         UoaJXsg5ryQy3h7FUNCWqJTrBJgAaAcMj80HEz+vNNK3Y0sCBkamSsXbFsUgHDKtWkeu
+         mCsthtvHtfRfIyfkrFZY6r5VgBLAoCE2U8EyDzftq2WGmxjh3YUpnMRoO7HSHzOp6kl/
+         e04p4xZvoC94dGrY/h7BaSanK8w/SDj3pqVM0jwd8G6NvsnFPnHdJdLJZchb+gsjpaWs
+         SPoQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797955796; x=1798560596; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JkQIV8LsGy6K2hKsEo/Li2M51L9WomPm9fSrKZDuXFI=;
+        b=Jl10PWWhpHvScdf2p2htycLrqtWf6USzrw8oGGIxlk56HaBC4thBpkuUy3gT24Aq+U
+         8PUkM/1oH3EJJZC5lf9uZFub5VuZpotEyYeZmAQG3+6MyAVhIA5PBVhY5dbBLdl7v21x
+         tb1fFL45XnYdKHHomCzsO69Qemw+RcDpQNIRSIj3VItaFmPZVWRISkXTQDZFf0cbi9w8
+         ijopvnHWXW+bHMCCjoUaGI/wgoxYgm16H9GO1oPqoS2Cre3+nPey4vxAEmgBU7L+9ju8
+         dpXJyodkVIi2MBiHiAk5TQVE8a2I9bWwRMwbRw5XkhRRZR7je3w/OEUaO5TEZxKqIhO9
+         jRIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797955797; x=1798560597;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=JkQIV8LsGy6K2hKsEo/Li2M51L9WomPm9fSrKZDuXFI=;
+        b=jhQWeuPxETLNCXn190Lc/h0SUDrpHJfAL63Vk/N6mCzT6jNJCM0iQJw2EoW2qcnvoF
+         KKgHXj11wAHwdWgVxj41J7DL7WdiNN9UOZt7CvlEU/n9R/h89k76gaZLjrk/jFBVbaA3
+         Tryvkep8E/lKrHezxT9bs8w5d0TTO/3qtc9fhpLzUqHvBuyexZQLyz3z8QoW4cjSw/3C
+         nMG3C0xn6RphyBD/RuT+awPeFJ+Y7Jr+NCcilTRP8zblehvDXUteJj4UwRwFeag7OB4k
+         I3SAMp/gNvqfuDbiULXgex+RaA2SpC3uP7oP2TkU+JQtdP/UCp+AesqCWu01qrJXj7Pr
+         qs0w==
+X-Forwarded-Encrypted: i=1; AL+hErHbkoTF//15LrQgp7Xcv0LKXGgykmlS+A1LCoh09h3SRKsYSzfx5eVR35ueUFzm8TKCBRRX/T2wFz4fSyw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3DoF/FaWt8dVu49qDfrP38RfycPKGCnZTe/rQee2SyQURN7Ay
+	KSDYFpRr2YPDiD9Q3VV4P8jDcX4pJoazafbNcWy3b4c6Vp91dJhY1kzZYJ4QD+jldzOL/mOHyYI
+	YDa/Oe9UjTWP8aTsgwJDUuxNKcAjr2+4=
+X-Gm-Gg: AZFdTZfrmup/LGxMtb3CZYu7kT02Pr7633a6AZGcwvYeRTRm+bURiYvsq0A9MbXFKLe
+	gzwpYKRKGyWuNNsCH8BGa3sVZoU+BJ33E9AicBXLmuZkX7a2cfC3wMT0JjJrCU4LcEuavce6axn
+	mbIggeonJNCrZ9ZVYgL733v9nuygFoEnrS44B9rz98N226I5VQG1c9blt+aAn1m2frg0LY3OOTx
+	dzpY3qtLyFnpCta/30V8gHJaCMIeyQJTgE6jfFJ8iBqmIeUekxurzg2cKQECYvM4d0UgZ5CdkLo
+	cNlxfXHTBQF98CCby+9JkTqJ/+thzkfKmXnCn33EJTQnv0XnxnCbbX4EgIiY7XCv6G8fII1HKkx
+	kDIB6MRks0+RFtn3bunp+9BC+M2mOBKI/AQ9BwNtqiSfNXbJO1X+e8W3y
+X-Received: by 2002:a05:6820:c746:b0:71e:17e:50cc with SMTP id
+ 006d021491bc7-73ac6d3581amr1677164eaf.67.1797955796674; Tue, 22 Dec 2026
+ 08:09:56 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Tue, 22 Dec 2026 08:09:56 -0800
+In-Reply-To: <20261221-brilliant-cricket-of-mastery-6ee0dc@quoll>
+References: <20261221-clk-exynos7-peric-mct-aud-v3-0-b3c769a3b702@gmail.com>
+ <20261221-clk-exynos7-peric-mct-aud-v3-3-b3c769a3b702@gmail.com> <20261221-brilliant-cricket-of-mastery-6ee0dc@quoll>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,108 +108,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-libceph-ec-direct-reads-pool-migration-v3-25-a0d2eba46bc1@uk.ibm.com>
-References: <20261222-libceph-ec-direct-reads-pool-migration-v3-0-a0d2eba46bc1@uk.ibm.com>
-In-Reply-To: <20261222-libceph-ec-direct-reads-pool-migration-v3-0-a0d2eba46bc1@uk.ibm.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- Alejandro Pacheco <ale@alepacheco.dev>, 
- Daolong Zhang <dlzhangak@isoftstone.com>, ceph-devel@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
- Alex Ainscow <aainscow@uk.ibm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797955784; l=2673;
- i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=h9pwGjxazXqZO9b4iMQADtqK5ly6Ly7UBXafmit4EBc=;
- b=ZcRszPLKZqZ4Hpm/Ahyb9oJDSYtn7UgcIiQSjtpttWjrstTSn3yXXuAaEH+74cuqGm3dVIFWo
- cIpRXGjuyXmBpDr3NvEU0zy2Hqo2srk0QCpX0EfHhS4wxrjfmC316xh
-X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
- pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
-X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
- auth_id=1568
-X-Original-From: Alex Ainscow <aainscow@uk.ibm.com>
-Reply-To: aainscow@uk.ibm.com
-Content-Transfer-Encoding: 7bit
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Date: Tue, 22 Dec 2026 08:09:56 -0800
+X-Gm-Features: Aa3M54rxedAhtwNLBty6ItTza955OMhH8VezGc03ft6r4GZ78sEsbbUOOVpENgU
+Message-ID: <CANiBRxePiDPhM73EN3XRJhQcDhQO-gEe63y5mrcnWqSKTpZrNA@mail.gmail.com>
+Subject: Re: [PATCH v3 3/4] dt-bindings: clock: exynos7: Add MCT, AUD UART and
+ SRAM clock IDs
+To: krzk@kernel.org
+Cc: jbrunet+clk@baylibre.com, sboyd@kernel.org, s.nawrocki@samsung.com, 
+	bmasney+clk@redhat.com, robh@kernel.org, peter.griffin@linaro.org, 
+	cw00.choi@samsung.com, conor+dt@kernel.org, linux-samsung-soc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	alim.akhtar@samsung.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: Alex Ainscow <aainscow@uk.ibm.com>
+Hi Krzysztof,
 
-ceph_write_iter() fails a write with -ENOSPC up front, and makes it
-synchronous when near full, by the flags of the pool in the file's
-layout.  After a pool migration that pool is the source stub: it keeps
-its id but none of the data, and never gets a full flag, which the pool
-that holds the data now, the migration target, gets instead.  So while
-the target is full a buffered write still goes into the page cache and
-fails only at writeback, where on a pool that has not migrated write()
-fails.
+> I do not understand last sentence. How could you even change any IDs?
+> What is it about?
 
-Every stub of a migration chain names the newest pool as its migration
-target.  Add that pool's full flags to the stub's in
-ceph_pg_pool_flags(), whose only caller is that check.
+I was referring to appending IDs after the existing ones. That is
+already required by the DT ABI. The sentence suggested a change to
+existing IDs and I removed it. No existing ID is renumbered.
 
-Written with the help of Claude Code, an AI coding assistant.
+> Please rebase on https://patch.msgid.link/20261221-clk-samsung-nr-clks-v1-0-daab0fa130a0@oss.qualcomm.com
 
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
-Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
----
- net/ceph/osdmap.c | 27 ++++++++++++++++++++++++++-
- 1 file changed, 26 insertions(+), 1 deletion(-)
+I applied the four patches from that series, in order, on top of
+v7.4-rc7 and based v4 on the result. The header only adds the new
+IDs. The counts use CLKS_NR_PERIS and CLKS_NR_AUD in the driver.
+I should have replied here before posting v4. Conor has since Acked
+v4 3/4, and I'm holding a local v5 draft (which also completes the
+CMU_TOPC suspend save list and fixes the CLK_OF_DECLARE comment)
+until review settles.
 
-diff --git a/net/ceph/osdmap.c b/net/ceph/osdmap.c
-index 4cd5799e18dd..53745f7aa9f4 100644
---- a/net/ceph/osdmap.c
-+++ b/net/ceph/osdmap.c
-@@ -775,6 +775,21 @@ struct ceph_pg_pool_info *ceph_pg_pool_by_id(struct ceph_osdmap *map, u64 id)
- 	return lookup_pg_pool(&map->pg_pools, id);
- }
- 
-+/*
-+ * The pool that holds the data of pool @pi now: a pool migration source
-+ * stub keeps its id but none of the data, and every stub of a migration
-+ * chain names the newest pool as its target.
-+ */
-+static struct ceph_pg_pool_info *
-+migration_tip(struct ceph_osdmap *map, struct ceph_pg_pool_info *pi)
-+{
-+	struct ceph_pg_pool_info *tpi = NULL;
-+
-+	if (pi->migration_target >= 0)
-+		tpi = lookup_pg_pool(&map->pg_pools, pi->migration_target);
-+	return tpi ?: pi;
-+}
-+
- const char *ceph_pg_pool_name_by_id(struct ceph_osdmap *map, u64 id)
- {
- 	struct ceph_pg_pool_info *pi;
-@@ -804,12 +819,22 @@ int ceph_pg_poolid_by_name(struct ceph_osdmap *map, const char *name)
- }
- EXPORT_SYMBOL(ceph_pg_poolid_by_name);
- 
-+/*
-+ * The flags of pool @id, with the full flags of the pool that holds its
-+ * data if it has migrated: a file layout keeps the id of the pool it was
-+ * made for, which is then a stub that never gets full.
-+ */
- u64 ceph_pg_pool_flags(struct ceph_osdmap *map, u64 id)
- {
- 	struct ceph_pg_pool_info *pi;
- 
- 	pi = lookup_pg_pool(&map->pg_pools, id);
--	return pi ? pi->flags : 0;
-+	if (!pi)
-+		return 0;
-+
-+	return pi->flags | (migration_tip(map, pi)->flags &
-+			    (CEPH_POOL_FLAG_FULL | CEPH_POOL_FLAG_FULL_QUOTA |
-+			     CEPH_POOL_FLAG_NEARFULL));
- }
- EXPORT_SYMBOL(ceph_pg_pool_flags);
- 
-
--- 
-Git-155)
-
-
+Best regards,
+Jiang Tianyou
