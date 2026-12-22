@@ -1,97 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.104.111.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797943457;
-	b=DlmAyTqMeE67Gsb5DcmGXNBlPW7eVDg/nTeghmDwL8nveiIOo2h1gF07SgfTJWycmv7F
-	 5dCZ+PqWNKa/DF4M8sdJ+weqIqPUcJ+R12LLKNVUJjRsKYTXa0d6HPRjciZA1Xd7qVKbn
-	 R9lOTZV1NDYQUGADboo5hHC11EY2F/vvRoPfN2RZtm7VfdjrO5lbMSi7q1jhTWpFT5f+F
-	 MK1ALFwOwdNdC5Z6ytZI2wedqLmIcUUOl+KW732B9U+UQ2KL927/2QIQAdW4foOKfT1QM
-	 ktNxFU4GG1LOhb39qms+/zSdbb5n/Gg2JJveEEqusKPcllAJbllEsronKY2QTPA2MNA==
+	t=1797943497;
+	b=PsPweIBAxugq80o/S8Ii42TiDW+ClqpvWkGH7fzjZXTpowxua0lrjdg6BbWBB5SP39xT
+	 aw/MvIwC3EtZRUGzWDVC9ESPttzatZu1VeoMYx2jNc+3xrsOV9tSPZHIk0NYUp3TzgdDf
+	 kWG76nyjjOeoTdydsLp3nm/Jxx4OUieAqZfp4ciO5vD4LY0AM8orucRM7N/QNb6rRMq2G
+	 AT6x5xTtr+U7h6nZughC24x/MvPsX1hcM+5FJw+VwMdRgxAoBQfS5jahA0qUO72xuLARi
+	 Ry64DueZIxBu6hxeJI/KazITk6XESCP7PJvbgL85MFmElbwKKAG2nIRRRlGGlDle0dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797943457;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
-	bh=Dgpee6UCc3OJMMVwE+3uA8QbP7hs0OBE3PFgAURW+do=;
-	b=mnSFD2hOm4SFbUyjbtnCzGEJPPFE87vUwG/xS4CqCJGUaw168llGeoBOB/jn2kw7eL+e
-	 kMLpePEJLptymtJ1i8zMDYt5dWQWv8Z3tjffOgzff6FAUlsE3FhXXfnOlT9qIK3oS2wgy
-	 JhDSgeIMUpJ08VZB7mNlnN/BXYNwG5lyZuUocJbnSkeGwZxsvKuO60MIxcrndsoVtgBzx
-	 uTxhIp7GxgZOs57lT5DPunbWAdeeiSywPxh5Ly/C4cu65eFtuZO65xO7MNg/+qoeTYD6w
-	 QWis/n/y2paNOkhOpQcuw8A/pvEKZWEMfEUDzYH229EB5qLZERcgqDsyGRlfmpeWbBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797943497;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=3HLhk06DymifuEjwRKSkkrizKsp7elOzewJ8Ue91VDY=;
+	b=F9hctKHzAsQiX1WVYLoolHDW055EVL4on70Q7/93XoiVTDMaHK/JNn7K5DPym6/l9P1Z
+	 zHC477EqueRlYkSA3dCEOBJDjv8zj6S2+mLweGJq4wCtMbLeST3pAd5lIIWiV5msX2Yi3
+	 zSTkCKHc1dVL09Lg3oTAOWCY23XS7oBGNhpXfciUt+hzMRBjSOGYjsFKaq/VAwMUPXbAF
+	 /IuJqFqD8hugp2mQu1tzVavArI8IkPrmPOAHRmTtmPN+oaz7qhHxSiwlr+l6iPff453Q0
+	 A9XY05Rc8SuUdi4HChRn5GydDIKTTW67hp4o8lK+RBvrcnOdxRg2BoKwOHqYEGcvXAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=toradex.com;
-	spf=pass smtp.mailfrom=toradex.com;
-	dkim=pass header.d=toradex.com header.i=@toradex.com header.a=rsa-sha256 header.s=toradex-com header.b=bEBryqu0;
-	arc=none smtp.remote-ip=194.104.111.113
-Received: from de-smtp-delivery-113.mimecast.com (de-smtp-delivery-113.mimecast.com [194.104.111.113])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Gaa944oo;
+	arc=none smtp.remote-ip=113.46.200.217
+Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA2F606A334
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:44:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AA2F606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=toradex.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toradex.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9AE3606A31A;
+	Tue, 22 Dec 2026 12:44:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9AE3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=toradex.com header.i=@toradex.com header.a=rsa-sha256 header.s=toradex-com header.b=bEBryqu0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=toradex.com; s=toradex-com;
-	t=1797943447;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Dgpee6UCc3OJMMVwE+3uA8QbP7hs0OBE3PFgAURW+do=;
-	b=bEBryqu0Hi4Xkj0OoX7QVGkEKNd1mfDbRm3i5eeO8o90dWQ4BoepBfqpKeWdgXBsN2KTDL
-	2GBYdGwFeJUs7jExEuBbrBV4ccqPdlFGqUSHtylDEr4YEWcsFSxKwzE4DxcCflAa4jEgld
-	c0ZX5dqE0dKZtIXiKXeudtf/h90jGaY=
-Received: from ZR1P278CU001.outbound.protection.outlook.com
- (mail-switzerlandnorthazon11022093.outbound.protection.outlook.com
- [40.107.168.93]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- de-mta-70--L20OzNQN9OBdDR0Q7u67Q-1; Tue, 22 Dec 2026 12:44:01 +0000
-X-MC-Unique: -L20OzNQN9OBdDR0Q7u67Q-1
-X-Mimecast-MFC-AGG-ID: -L20OzNQN9OBdDR0Q7u67Q_1797943440
-Received: from ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:2e::8) by
- GVAP278MB753384.CHEP278.PROD.OUTLOOK.COM (2603:10a6:710:106::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 12:43:58 +0000
-Received: from ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
- ([fe80::88:6821:13f5:a5b2]) by ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
- ([fe80::88:6821:13f5:a5b2%3]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 12:43:58 +0000
-Date: Tue, 22 Dec 2026 13:43:56 +0100
-From: Francesco Dolcini <francesco.dolcini@toradex.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
-	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
-	patches@kernelci.org, lkft-triage@lists.linaro.org,
-	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
-	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 6.18 000/336] 6.18.71-rc1 review
-Message-ID: <aypwjKxGZhG9s8kZ@francesco-nb>
-References: <20261221155103.306125005@linuxfoundation.org>
-In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
-X-ClientProxiedBy: ZR0P278CA0153.CHEP278.PROD.OUTLOOK.COM
- (2603:10a6:910:41::20) To ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
- (2603:10a6:910:2e::8)
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Gaa944oo
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=3HLhk06DymifuEjwRKSkkrizKsp7elOzewJ8Ue91VDY=;
+	b=Gaa944ooSfPPb4X6r5PwNjSOCpeaH9laVP6Gpka/q96tUelxK5PO9ZwxUKqCIZ82fYUNLSVak
+	FIfGFV3M6BdyNjRlrnAiqGSXgJv6WrEqPyv8IIx5+6YoF3IxcOQ87pZd2wYpFfHmQxfGakPh+z/
+	VN0PVgjci1wkz8OMBSQKwiU=
+Received: from mail.maildlp.com (unknown [172.19.162.144])
+	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jtvt721sDzcZxt;
+	Tue, 22 Dec 2026 20:42:55 +0800 (CST)
+Received: from dggpemr500010.china.huawei.com (unknown [7.185.36.210])
+	by mail.maildlp.com (Postfix) with ESMTPS id DCEA14056D;
+	Tue, 22 Dec 2026 20:44:50 +0800 (CST)
+Received: from huawei.com (10.50.85.180) by dggpemr500010.china.huawei.com
+ (7.185.36.210) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 22 Dec
+ 2026 20:44:50 +0800
+From: Zhang Hongtao <zhanghongtao35@huawei.com>
+To: Bjorn Helgaas <bhelgaas@google.com>, <linux-pci@vger.kernel.org>
+CC: Zhang Hongtao <zhanghongtao35@huawei.com>, Alex Williamson
+	<alex.williamson@nvidia.com>, Alex Williamson <alex@shazbot.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Dan
+ Williams <dan.j.williams@intel.com>, Keith Busch <kbusch@kernel.org>,
+	<linux-kernel@vger.kernel.org>, <liuyongqiang13@huawei.com>,
+	<zhangqiuhao@huawei.com>
+Subject: [PATCH v3 0/3] PCI: Lock reset devices from a topology snapshot
+Date: Tue, 22 Dec 2026 21:01:07 +0800
+Message-ID: <20261222130110.2516381-1-zhanghongtao35@huawei.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261207125723.155345-1-zhanghongtao35@huawei.com>
+References: <20261207125723.155345-1-zhanghongtao35@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,69 +74,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: ZRAP278MB0495:EE_|GVAP278MB753384:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6e22844d-c50a-466d-6f0c-08df60293f31
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|7416014|376014|366016|56012099006|18002099003|22082099003|10067099003|261026121527099003
-X-Microsoft-Antispam-Message-Info: +mW+bR9qt0Ml2Oa6YDYO5F6lQBXA4a1MXsEWqo7+wh4Is1YApwxZq9yjc1xEnYjptAj7jb0ZfzdcVJsrFvi8u6CAJUNewo9b7ixMzoO/NqjuQFs4k6dh0fscq3vhfMAJlhOjOO0FytsN3nVOne0XAw75qLTamK+jxety6zvNNMQO8/OaAmNH8fmdqrRN2zX/fR8+A7tKiFI0Vv8piPUhgffm9YcYy6jGG9bT/daTzBuQibwXta5E+B33IfB//LSke6+hms6YHZtJv2x5LzxOzbckjUoqliiX4zy9/B4xs4WNjpqCj169fqeb2X5jyu9jKIEBxqUjdf+ULCgzt/Kn1t+nCj2Ge7I2BgXQA0wU1Hn0rr8D0pKVVsAgQDn3eyGBZVJDHVjMBB4fU02PowseuAJfTIVq5ZTBb07ilP2ZvbiMiog1n8imEkCqNWZeoavWOSAI2x+Pc8uRTo+rZPJ8I/ZeVOFjjw4WE9fFpPeTV+HU+883w8nmj2NpqRQ4i9bpnzyHs9oXfMO5JN1U1tt2EWVfK3cJJCjmq8gdbV0kU9YQW/tJ4ruQZxH9s3ho5ybF3AGPiAFOIEf3WjPw+eY8V2Ce29CetN1hApp8GjB1ZBApmb1o8CSNZgM+5qXveSxLfRhywFGeqLRiqucfuRktKfHYJoKsZ/LO2B33ZWcxSXc=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(7416014)(376014)(366016)(56012099006)(18002099003)(22082099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1102
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?mOoIjOeHgh+XbUsTaGwfWsAmnr+QCzHCvjG7EnpP2Mn6sVpUa32N2aM6msS4?=
- =?us-ascii?Q?+pzqqDIEp9BzQZxzHw10LGJ6RN71btHuv6TRRpeiAN959KcGr74uLorD0oVs?=
- =?us-ascii?Q?KDH3wFOJUiIZyeS8Y9ltMQmGr3AyL20NVYKcmyTh0DByN4vpPW1fB1tBfQCp?=
- =?us-ascii?Q?GnkcCfrnDeUz1RkT/Od58TqiJW2iZXQTtT7Chrte+HoUKgqodHRC+zCEu5+V?=
- =?us-ascii?Q?zgw2qZl+r0aJf0jE3Nj8CYaG0E8rmeD8Rouqymr5h0BgCnXx/8BU6YLl7mQ3?=
- =?us-ascii?Q?wElM0aAynGVRvGC9d18p5nydQgY/L5778zZfJBj3peFdbBvZ7cPfdtNCm8zL?=
- =?us-ascii?Q?JdPsrs5ugq761AWEdnp30Gu0090DpAztGTL9Hg5Vxx1p6HFjgmFyXw4s1P16?=
- =?us-ascii?Q?k9cFU1Qj6+DPRM51Kb1iDs9Aj6vMyLjpAWRRBCLe+yKcL7g8Dv4qZNPkQQ3m?=
- =?us-ascii?Q?TfRIoOFrZ1ESHxyNNHNw3w+f3wXRGnc9KlN7VCQOKtetfEwxMVzYxG2s6bEG?=
- =?us-ascii?Q?czn1CAc2DflEBozBCfG48WBzVhCEcH9XtLSPZNVU44gBzPT7dXEWr1e6yyw6?=
- =?us-ascii?Q?xuG0HSlwX/UGTpJ2Mf7c/Dgg5uh37YnI6rpRpVPbX2tQVhV4lFL+dASfaH7N?=
- =?us-ascii?Q?ZElOeFL2zmSNEILA0soz7ShIvqVOPttEHQAjnThXDj3pXEdwU4pq0wXfeQak?=
- =?us-ascii?Q?qip35bVEgl6ExY0fAqC+2I4NOeUrKrElKiiHDWFO/GbCwt4eMdcOAtGrioNx?=
- =?us-ascii?Q?+AHJogv8sPV7viTjPPdDMyKAjTdPmt799UjIj7HbA2+RklbbHshprX+aj6vM?=
- =?us-ascii?Q?muJ5YYQD+IS2fkEvT4erQVdqA3c7lsy3WDPwzGjYGZH+5SJJ8YoJwsyC/C7P?=
- =?us-ascii?Q?7l/OMlsPEhuaYSdp1PWIfHzkq9pp7JGtApxszEE8IpbDXQIHnBOwxPkBCzaf?=
- =?us-ascii?Q?t5WcFCGxyIFH6JQoHQK6yD4theJuZjzoXyrhPBTCvrJwDs9m81u/AM/vV/kZ?=
- =?us-ascii?Q?tWK+m6nyfDz479jRsFrs4m7KmoK3ngwrUj8/GYwGlMRuVYEiWHRdyaRDqVr0?=
- =?us-ascii?Q?8qOmJ3QnT9penSqRZ8T1e3YifvtKUw1nXZQ5lV03UAwGpLOUq0xhXjk6WJXx?=
- =?us-ascii?Q?RwA15Aap3azKHFRPVkBAyLRMlL2nmeinNNnsGBVWw8ceyTD1pcn0QAIpg/mx?=
- =?us-ascii?Q?gwg2mpdWgQjErergjVrZpVfag99fgFCbNVDE/a2D2QW+pqKH5o6wTEKruVUr?=
- =?us-ascii?Q?u+ivq1+fNoFX1ilqz7ne7UaTlFr++D597Prqm+JFS9ye/f/A4aGkYhvjNOiW?=
- =?us-ascii?Q?l6zk1S/ZVQN3Yc2PUkFYEbhEbhq/ZMmzvIK1STeGrVp2Jbwpo9UDmypzwyr9?=
- =?us-ascii?Q?V9qIyEnKSK9xw5kGzeSEQMe4cc4cxNsaWMLXvr3kLngzLviY6rD/TVagPxh/?=
- =?us-ascii?Q?cxskHOfh9JnVw15LAjKWyuwNS2B2kbEkBt4tWI3DTGyTeXI3y3rHyvcTEUMh?=
- =?us-ascii?Q?KgDl6qWxMzItjzxquBeEx/vorR12N/D3U1h9q0HoGSgxCEuWA/K1/h6YL9Vm?=
- =?us-ascii?Q?uZpZj+/c9Tkk/c4TDNQhnCZqv8C1rPUmXNFqxYtAFOxPqd3Rhkif2hmpeC1u?=
- =?us-ascii?Q?DLPS5DLSep+iSvcdUg6LKxDbf0rvyCN8LAx4upWm3EFSUgmcrFpj99QNm4aZ?=
- =?us-ascii?Q?f3Z8KMYZBYDhiTjFeZtdTVrfzoiCoVy5NbkmcW0ClSqsYLhoo/oMbQtE5bq+?=
- =?us-ascii?Q?5MxHcdKApKnLAgRUwY9xij20nbaGMDQ=3D?=
-X-Exchange-RoutingPolicyChecked: WrBEoahhtKFHbIWjIYKxB0QJDmQDRP6ZG6yRgoymPi9wqiq5slncn/Tn9KSp5tid/NP9y0zKWNSxwxcwn3l6VIiK2d3JYLDsj4zyq41FfXSYaZMG7uy7gbV1I7Dk2J6uUUTPPTn77cbOlyMMP1SjxekN9ZR9VX8uFhY5j9eNqsiZBW5JojAv7/EnAGMSZa9j3kE6SMM8XO81l9Hq9EvZfnjveUpOTU2YBHpj0WQXblqvwrcSfQyOXiJxzYQAQRaZv885Z46/PLlcENqFXGtI1QZzSiFIZU+Xp4Re6REh6qiB/tlm06bsQBnMtjByTIyk3KskNEXfEVourBPj/2rNBg==
-X-OriginatorOrg: toradex.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6e22844d-c50a-466d-6f0c-08df60293f31
-X-MS-Exchange-CrossTenant-AuthSource: ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 12:43:58.5935
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: d9995866-0d9b-4251-8315-093f062abab4
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: rtn5pxssbqYkxVkGVfytJRuATPihASeYNgOZbgRTf4Y/i1qjtvXb3rD+zJqCuVD+cVkFk7ohegbqD0q2v7nnR6fsLDXpkt4G5/Bk1o+i5l8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVAP278MB753384
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: dN7GP3ovFTMR4RRmzgnIYWaKX8zwB3ZokmsbTjuveXA_1797943440
-X-Mimecast-Originator: toradex.com
-Content-Type: text/plain; charset=WINDOWS-1252
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ dggpemr500010.china.huawei.com (7.185.36.210)
 
-On Mon, Dec 21, 2026 at 04:49:01PM +0100, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.18.71 release.
-> There are 336 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+A concurrent removal can leave a PCI device locked after a bus or slot
+reset.  The reset path walks bus->devices to take the locks and walks it
+again to release them.  If pci_destroy_dev() unlinks a locked device
+between the walks, the second walk misses it.  A bind or unbind that
+already holds a reference to the device can then wait indefinitely in
+device_lock().
 
-Tested-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+Record the devices in locking order under pci_bus_sem and take a
+reference to each one.  Use the same array to acquire and release the
+locks, including when a trylock fails partway through.  A reference keeps
+the pci_dev alive even if removal unlinks it from bus->devices.
+
+Patch 1 converts pci_bus_reset() and describes the AER reproducer.
+Patch 2 converts pci_try_reset_bus(), including its error path.
+Patch 3 converts both slot reset paths and removes the old lock walkers.
+
+Scope
+
+The snapshot fixes lock pairing.  It does not serialize hotplug with
+reset.  The set of devices to lock is now fixed before the first device
+lock is taken.  A device added later may be affected by the reset
+without its lock being held.
+
+The try paths still walk the live device lists to save and restore
+state.  A device added after the snapshot may be visited by either
+walk without its lock being held.  A device unlinked after its state
+was saved may be missed by the restore walk.  Concurrent changes to
+the lists during those walks remain a separate issue.
+
+Allocation failure
+
+If the snapshot cannot be built, the reset helper drops any references
+it acquired and returns -ENOMEM before resetting that bus or slot.
+Probing does not allocate a snapshot.  When pci_reset_bridge() resets
+several slots in sequence, earlier slots may already have been reset.
+If the error reaches aer_root_reset() via pci_bus_error_reset(), it
+results in PCI_ERS_RESULT_DISCONNECT.
+
+Changes since v2 [2]
+
+  - Use GFP_NOIO to avoid I/O during reclaim in error recovery.
+  - Grow the array with kvrealloc() and check the size calculation.
+  - Initialize the snapshot once and omit clearing it after freeing it.
+  - Clarify the scope of pci_bus_sem, the live save and restore walks
+    and the consequences of allocation failure.
+  - Update the Fixes tags for the try paths.
+
+Changes since v1 [1]
+
+  - Cover the try and slot paths and remove the old lock walkers.
+  - Collect device references in one pass and track the number of
+    locks acquired so a failed trylock can release exactly that prefix.
+  - Check reset eligibility under the same read lock as the snapshot
+    walk.  Handle slots on root buses without an upstream bridge.
+  - Split the series into three patches and drop the RFC tag.
+
+Testing
+
+I reproduced the hang on an unpatched kernel with QEMU Q35, an e1000e
+endpoint and an injected AER error as described in patch 1.  The Q35
+setup did not exercise the slot reset paths.
+
+[1] https://lore.kernel.org/all/20260821021626.1874602-1-zhanghongtao35@huawei.com/
+[2] https://lore.kernel.org/all/20261207125723.155345-1-zhanghongtao35@huawei.com/
+
+Zhang Hongtao (3):
+  PCI: Lock devices for bus reset from a topology snapshot
+  PCI: Lock devices for pci_try_reset_bus() from a topology snapshot
+  PCI: Lock devices for slot reset from a topology snapshot
+
+ drivers/pci/pci.c | 267 ++++++++++++++++++++++++++++++----------------
+ 1 file changed, 175 insertions(+), 92 deletions(-)
+
+-- 
+2.56.1
 
