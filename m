@@ -1,63 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797904614;
-	b=bvhgBGULU4GbkTjx0O2c+5CbJnQcmcMvSgRNeEAc56gJ728s6WVJzFA8aB8ovZ136cbU
-	 KJpG9i6++rGHJHJ1CTK+Oe3JDLyHZ0jbvL3INniDicX5diSwahGZwrA+SISkc2YlcE5wq
-	 uEUCaZnv0ionCK7z/CKVuJhUCidT6Z7V1yStRKtksUySDboB96UyNXWlv+3zRgClFxrDv
-	 en3dGgVXVi7q2xfHQMWS9F3sCqD0W2coQa2WWBDZU3YpHft20nYy6kBrXcSQ6b2OYTQYW
-	 jbjzeQe217I5SBVcW80R+0cRWwIFhuR4Pbbrv3rL1rfVzngzMGOAVVIcGg4qqNdDdpA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797904614;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=eIv59aHGVAwU+rdsACiQ7/nEdM5lCbTYwwJOdcdDRmY=;
-	b=AE8NICMAbaKtjBaeDKA715HySteO5kHBsDmjuRIjVOZrGXMf5E7BwA8KpYIxVvbtzGX5
-	 RcO99BPkElWBDHSbNB1AyWN6mG5w7F7srOB1/W03Om2lVHyfx0onymtiUzucnIue69V3z
-	 K4jXuuN9c+8ttCxT7Vz2OgGvcIr528ZXO1Z+GPNrwB5a6wJU04a0A2PSaF68DH/+Sjz+l
-	 D+X80h+meEEGEFGg6TJv/KiFlKX1vnLWmzT4x/8Vor9RTbBy01cBV/pfQ7GsbO5qhtupi
-	 pvJNajJpEnEWqyDrLfICPZiDQYPL4Jf4TCTjhuuduu5dINdsX62CeB13PAUvmq1zOBg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6iPse7c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797904620;
+	b=1UT1RRayzCd8lnGT1FN7WB82vWykf5N9uqbyxfKH74rjTP4iTg7FwNkGtxYpgEbyBaOE
+	 MCUxZKJhAKu28fG8QuGdx/NkhGzfsASIWF2SJetBU0Gh/iYdke+d7KmCSn5vocUQqxpRA
+	 H/k3C4WahNDTtbhRFGKynm2q74KGwjnNOpsOj5TJvnkQOEaLpph77PuKCwH9nVLIpo+wa
+	 6wpBls7gD5H9yb+nFYcff2zPeOrC9ljoVfjw87FE3lviLO5z5oZZbGFViy7prRfz/VMA8
+	 QXxOkHS3c6YyqhAhxPwSMthN2Pe8h5hK3uB70Vm0pXfmnRr6aOu7MjIpwgkg5x4BPHg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797904620;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=TExJg9KX1Y9xajlEsa6s7iSfNYNR729u2G220swyovY=;
+	b=5C00N1Roi56IDj+5qoYlzCSgCfAzhxyli6F3sMoZadCJZeCpvUuitJd6sP96EaAoRoeU
+	 frz4UqkctbSeatgs+nlLQyR4fn3cA2FCex7VMcNdXCm+K/fIQBCFNhYXNlIEIIttS9mhH
+	 3rgNEU59Pn45PHV7J4BupD0sPLKi84b9HuWwBMWwP9k4R7bA4Pixj3gkO444BF76C+uI7
+	 IHo8pvtXL8fkLiJGLupUJvo2qPf2uAHtS7grG2xQfs6JxxIsDkZIjayHenSSNQQfWtHKI
+	 V1LZhJExgCbL5vEKvib4MvhDbN4uymbCjrW++OYfxa0g97ZcnSxUv/2mvOMdUeERHRw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lMUO/k27";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.176
+Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64637606A31A;
-	Tue, 22 Dec 2026 01:56:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 534DE606A33C
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 01:57:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 534DE606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6iPse7c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54E321F000DA;
-	Tue, 22 Dec 2026 01:56:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797904614;
-	bh=eIv59aHGVAwU+rdsACiQ7/nEdM5lCbTYwwJOdcdDRmY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=l6iPse7cZJ+2uWH2WSjslhLpuwAeYA07T3LWYmrNDSIwxKndk1D+dZT6eMRW+2QEa
-	 YUFo7+XT5zK6pzje/z/ftj4XMaZXLDMWfIyEiorVCjJcR3S6sZA8wXPnrb4VylDo2c
-	 9MSEdngQFFvScLtLr0RfGT+orlhXwBFQEA0zkyvOZAT4OD941xhLhPLJABHlCIIuZb
-	 ttVGiayRh0fK5NeefN5Ulcgm0bFTx0enqWVEqRmoCNEilfPSmXBBNlf6H19VyS8qiC
-	 Y6z2NAqzcf0X1XJnrDYAExZ4BUe9C4rvQ5EXrLaCeY81M8PEzKiIydmF0rE46oIPxb
-	 4zdkxDrXbVRkQ==
-Subject: Re: [PATCH] net: wwan: t7xx: Serialize FSM notifier callbacks with
- unregistration
-From: netdev-bot+sashiko@kernel.org
-To: guomin16600@163.com
-Cc: chandrashekar.devegowda@intel.com, loic.poulain@oss.qualcomm.com,
- ryazanov.s.a@gmail.com, haijun.liu@mediatek.com,
- ricardo.martinez@linux.intel.com, johannes@sipsolutions.net,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- stable@vger.kernel.org, linux-kernel@vger.kernel.org, byu@xidian.edu.cn,
- 23159100078@stu.xidian.edu.cn
-Date: Tue, 22 Dec 2026 01:56:52 +0000
-Message-ID: <179790461285.3133.18189589304295891795@kernel.org>
-In-Reply-To: <20261218013857.65431-1-guomin16600@163.com>
-References: <20261218013857.65431-1-guomin16600@163.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lMUO/k27
+Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3be315bf329so3028571fa.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 17:57:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797904618; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Kx48dmXy3+DJW7MbTAf5t50qUTCLBReHDKwIJGjqukFEBx1GC3bR94Rm3jXwU5KDCa
+         DU9g7I487mZuLju1rsNnU4EreRTgBq5c/XJF//f3Ov8M4QPmILLEAEdtRG0qgiz4pLmZ
+         MzmR2iN1y8+T4KnbkY4ezPuiYSvEGEjsZDyRObbnfEhUCNCw6GlPDzAcwrbPA0iz0E/b
+         2eqiPSbfxuxMjKmivz9d4wLzJLIQxJGvMmjwbcDeb80QC6M9fiYJJGuT7HwVBMIYA7ma
+         BRfxuI/w3c1YvrjUbF7g6YJHHoySjs63PA5FN7ns9UAUZTYfTEXmv1gKP7Q3YcvqjNMS
+         rVWw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=TExJg9KX1Y9xajlEsa6s7iSfNYNR729u2G220swyovY=;
+        fh=uuYN2GqOWJ5XX1rs9VivSPESxqM48OtlRhyNfcPGV8Q=;
+        b=nM3aed3YOQHNnvln9mhol2IZh2czcjW6opk2Lhgnb7u0Rv4cmAO9HWr1/MeVPWhl3t
+         nVtpPUSeT/9Yb7MwDW7k6C1XOgwwU6oYTlltAaO7tMTfJzIy9fZaxYogQ5qtC2METDLP
+         pAEpPi8AiaLyNYujQBtUwSUys7ryiQKtP8aRJRzyrI6n5TU49H5JZMAn7DMm5oXPlTKQ
+         bGk7ClLcqAnAgnJicsN6LkD8Kfstle5RV+HxM9/Ku9Hc17trGV1JWX+tNKQtfw/h7wb4
+         ylKeLGk7ytbIeR7Zy9Gy6Tr5NIpv1kUL8vYJpEyWsz0y6JX0g7qPgpxD+UzjavQzqDwW
+         5wFg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797904618; x=1798509418; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TExJg9KX1Y9xajlEsa6s7iSfNYNR729u2G220swyovY=;
+        b=lMUO/k277H64/FleblYqpNtBDBphnFiDl4yx0cizs7qRDmCtcXuoClNKOiMT03qXlj
+         mSV4xCdtUnamyC4+HnhsIyszfHNioD9Lx/oLBA/VNsBTK6saVYT398/llzbxf6R+5Z+6
+         xNds6TZxJi9eKZIOEYnHZWpfqo5BhwVT7NzAg8d9aTj/7Ycqt7C8cUG1Cd0E9Ia6JSRE
+         EeDip1zIo02POhm9OnoMlgziK8B/Dgl4nz5dEdtjr1xJnNjzdSoyx9qKLZtYd4a90gYW
+         7XQ1aToRU4DmCFl0hozmjk75wRVxN5okjHlC+eiANyiNNFLUAQwwA2y96ZSBIFDA4IhA
+         UgPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797904618; x=1798509418;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=TExJg9KX1Y9xajlEsa6s7iSfNYNR729u2G220swyovY=;
+        b=FPxijnKO71kWL/ipSfx/Mr1zZfXfRQlKh6ZtnyPRO6abZBdOFHp6UvXEqRvwTOvLGu
+         qKjDQAoI+BCNGZZ0C6NptUF6aT6N4o0Wc6XxNeUNxQkHTw1e7mtXvO4vPWb2AtHKGKPJ
+         LQMeIQJB9xr7b8dTJuU6SkSjFAlpmXygUEZzshDZzBOx0PXaIkB0ejiZRU40V3UpbtKs
+         2wIYAyrscs+R2Z0LDAgpToGTfm0xBLq1nGrSirg8LIjzFH1fIKVoKdsIaeg32rTbPle4
+         Mlj/hPDil8C/U3Tw3/RClzNGoOB1j0q5TOvPp35xgOr5d0GpP/i/G/erkCGaacqVSslU
+         jqCg==
+X-Forwarded-Encrypted: i=1; AL+hErGDJi/L5gQaK3m10jxR+p+eEEj2A1GZbU5xmYUj4DJu6SwnEWGCCox6IzxDzluW08FiL3Z2ZoN1Fgg1aLc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOY2T39kq8jLK5dkVrSTo/mefOrnDWr6EuXXYlon7aVJxEtmbM
+	WoodZ5bvo0d4Zmwok1hc0KD/ZoZiyf+zxCh71GKfeHtM2KiAyADNWB8aEMaAmpHp3vFxlln3ZTw
+	zw2rtJqLAkj1jOKftvXszHCzmucCVUTJvqxSv06A=
+X-Gm-Gg: AZFdTZfpXQaRZName3fIB5DyrGvr3oLEmCXuMwkv6lOIO42bhFiaLc+sWp8+8HwBEgn
+	HjEoNmHpk78ndINcZM8rf07MZM9rWbbxoLp4CkfkZXk38uI8QGujRjNMddgSgShtY/x0wzvDi0b
+	3VmBydzo+U7kmhJPlKa+XGaqRWmLb9ZuOcuTEElea5l/aN7EXvUl5bPYFJvRkcS1uFkF3lVhXn9
+	Kpt1ePQgpcQVkF3GlwjZcPfnHOQlg1Jdu6Ffg/XhO7cnZkMdf11LL9GLX8M94UnSFxngrZqRRaQ
+	x8LQ5frFsg/GZHQUEaRq6rzRQyoaM4NKQsbObCOYrpWbxaF3k+7p7RJ/4bz+kciRgnkwS6frztq
+	J7+8Of2g9N6dGGeybXPLVwoUyCj2dYE3LkE0vHkwek9GiqiIZaYFdWa4V9pC2VuTjNtRogkilkq
+	p2J93BLCfGlWBZUEECjYY43elsWlXUPhTiVH6/
+X-Received: by 2002:a05:651c:1613:b0:3c0:dd7f:8a0c with SMTP id
+ 38308e7fff4ca-3c254e04dcdmr1388491fa.10.1797904618150; Mon, 21 Dec 2026
+ 17:56:58 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,163 +102,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+From: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+Date: Mon, 21 Dec 2026 20:56:47 -0500
+X-Gm-Features: Aa3M54oYGvFjuQ3lpcBs6l63NuHtoV1Qwgc7H4q2eMLRPoBKKWT02pY6fT8PMkM
+Message-ID: <CAESH5oc_rVt6LBOiY1-C-06B2=h54zVCX7KP1-mSeWGD=a91QQ@mail.gmail.com>
+Subject: [BUG] rust: opp: duplicate OPP insertion can cause a use-after-free
+To: nm@ti.com, Stephen Boyd <sboyd@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, vireshk@kernel.org
+Cc: linux-pm@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hello,
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+The Rust OPP abstraction assumes that a successful call to
+dev_pm_opp_add_dynamic() creates a new OPP.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+However, dev_pm_opp_add_dynamic() also returns success for an
+identical, already available OPP without acquiring an additional
+reference to it.
 
-- [High] The fix is incomplete.
-- [Low] The fault was found by QEMU Q35 fuzzing, so a reproducer
-  environment exists.
+Consequently, Data::add_opp() can create multiple owning tokens
+for the same OPP. Dropping these tokens can prematurely free
+the OPP while an ARef<OPP> still exists.
 
---
+On 7.1.0-rc4 (287afdc7671a), I reproduced a KASAN slab-use-after-free
+through safe Rust using the following sequence on a PCI device
+with no existing OPP table:
 
-net: wwan: t7xx: Serialize FSM notifier callbacks with unregistration
+    let freq = Hertz(1_000_000);
+    let volt = MicroVolt(1_000_000);
 
-This patch turns the t7xx FSM notifier_lock from a spinlock into a mutex.
-fsm_state_notify() now holds it across the whole notifier list walk and
-the callbacks, so t7xx_fsm_notifier_unregister() waits for any running
-callback to finish. The trigger was a fault in fsm_state_notify() seen
-during modem shutdown after a PRE_STOP timeout.
+    let first = Data::new(freq, volt, 0, false).add_opp(dev)?;
+    let second = Data::new(freq, volt, 0, false).add_opp(dev)?;
 
-> Hold a mutex across the list walk and callbacks so unregister waits
-> for both to finish. All callers run in task context and the CCMNI
-> callback can sleep without modifying the notifier list. Codex helped
-> analyze the logs and draft the fix. Testing was limited to x86-64
-> driver builds with W=1.
+    let table = Table::from_dev(dev)?;
+    let opp = table.opp_from_freq(
+        freq, Some(true), None, SearchType::Exact
+    )?;
 
-[Severity: Low]
+    drop(first);
+    drop(second);
 
-The fault came from QEMU Q35 fuzzing, so a reproducer environment exists.
-Was the fix run against that reproducer?
+    pr_info!("Frequency: {:?}\n", opp.freq(None));
 
-Documentation/process/coding-assistants.rst asks that AI-assisted fixes be
-checked either with the reproducer or by re-running a complete analysis.
-The commit message says only build testing was done, yet the patch carries
-Cc: stable and changes the locking in the shutdown path.
+KASAN reports:
+    BUG: KASAN: slab-use-after-free in dev_pm_opp_get_freq_indexed
+    Read of size 8
 
-Running the reproducer would also help check the wider teardown race
-described below.
+Dropping the remaining ARef<OPP> also triggers a reference count
+underflow warning.
 
-> diff --git a/drivers/net/wwan/t7xx/t7xx_state_monitor.c b/drivers/net/wwan/t7xx/t7xx_state_monitor.c
-> index 52c8f337aa8a2..182b4fab97089 100644
-> --- a/drivers/net/wwan/t7xx/t7xx_state_monitor.c
-> +++ b/drivers/net/wwan/t7xx/t7xx_state_monitor.c
+I wanted to report this finding, although I have not yet identified
+an appropriate fix.
 
-[ ... ]
-
->  static void fsm_state_notify(struct t7xx_modem *md, enum md_state state)
->  {
->  	struct t7xx_fsm_ctl *ctl = md->fsm_ctl;
->  	struct t7xx_fsm_notifier *notifier;
-> -	unsigned long flags;
->  
-> -	spin_lock_irqsave(&ctl->notifier_lock, flags);
-> +	mutex_lock(&ctl->notifier_lock);
->  	list_for_each_entry(notifier, &ctl->notifier_list, entry) {
-> -		spin_unlock_irqrestore(&ctl->notifier_lock, flags);
->  		if (notifier->notifier_fn)
->  			notifier->notifier_fn(state, notifier->data);
-> -
-> -		spin_lock_irqsave(&ctl->notifier_lock, flags);
->  	}
-> -	spin_unlock_irqrestore(&ctl->notifier_lock, flags);
-> +	mutex_unlock(&ctl->notifier_lock);
->  }
-
-[Severity: High]
-
-This serializes the list walk against unregistration. Does it also cover
-the PRE_STOP timeout named in the commit message?
-
-On timeout, t7xx_fsm_append_cmd() returns -ETIMEDOUT and leaves the
-command queued. t7xx_md_exit() ignores the return value and goes on with
-the teardown:
-
-drivers/net/wwan/t7xx/t7xx_modem_ops.c:t7xx_md_exit() {
-    ...
-	if (mode != T7XX_RESET && mode != T7XX_UNKNOWN)
-		t7xx_fsm_append_cmd(md->fsm_ctl, FSM_CMD_PRE_STOP, FSM_CMD_FLAG_WAIT_FOR_COMPLETION);
-	t7xx_port_proxy_uninit(md->port_prox);
-	t7xx_cldma_exit(md->md_ctrl[CLDMA_ID_AP]);
-	t7xx_cldma_exit(md->md_ctrl[CLDMA_ID_MD]);
-	t7xx_ccmni_exit(t7xx_dev);
-	t7xx_fsm_uninit(md);
-    ...
-}
-
-The only kthread_stop() of the FSM thread is in t7xx_fsm_uninit(), which
-runs after all of this. fsm_routine_stopping() and fsm_stopped_handler()
-never check kthread_should_stop(). So the thread can keep running the
-stop path at the same time as the teardown:
-
-fsm_routine_stopping()
-  t7xx_cldma_stop(md_ctrl)
-  fsm_stopped_handler()
-    t7xx_fsm_broadcast_state(ctl, MD_STATE_STOPPED)
-    t7xx_md_reset()
-      t7xx_cldma_reset(md->md_ctrl[CLDMA_ID_MD])
-      t7xx_cldma_reset(md->md_ctrl[CLDMA_ID_AP])
-        t7xx_cldma_late_release()
-      t7xx_port_proxy_reset()
-
-Can t7xx_cldma_late_release() then free the same rings and gpd_dmapool
-twice? Its check-then-free is unlocked:
-
-drivers/net/wwan/t7xx/t7xx_hif_cldma.c:t7xx_cldma_late_release() {
-	if (!md_ctrl->is_late_init)
-		return;
-    ...
-	dma_pool_destroy(md_ctrl->gpd_dmapool);
-	md_ctrl->gpd_dmapool = NULL;
-	md_ctrl->is_late_init = false;
-}
-
-It is reached from t7xx_cldma_exit() in t7xx_md_exit() and from
-t7xx_cldma_reset() in the FSM thread. Neither caller holds a lock, so
-both can see is_late_init == true.
-
-In the same way, t7xx_cldma_stop() in the FSM thread can flush the
-per-queue cldma_work while t7xx_cldma_exit() is destroying those
-workqueues.
-
-PRE_STOP can also time out while the FSM thread is in
-fsm_routine_starting(), which waits up to 60 seconds for the handshake.
-kthread_stop() cannot interrupt that wait.
-
-If the handshake completes after t7xx_port_proxy_uninit(), this happens:
-
-fsm_routine_ready()
-  t7xx_fsm_broadcast_ready_state()
-    t7xx_port_proxy_md_status_notify(ctl->md->port_prox, MD_STATE_READY)
-      t7xx_port_wwan_md_state_notify()
-        t7xx_port_wwan_create()
-
-Are the re-created WWAN ports then leaked? Their priv points into the
-devm-allocated port_prox, which is freed after remove returns.
-
-The t7xx_port_proxy_md_status_notify() call in t7xx_fsm_broadcast_state()
-also runs outside notifier_lock, so the new mutex does not cover it.
-
-In the exact ordering from the commit message, the follow-up accesses
-seem to hit devm memory that is still allocated. That ordering is the FSM
-thread in the CCMNI callback after t7xx_md_exit() has passed
-t7xx_cldma_exit(). md_cd_queue_struct_reset() only clears pointers, and
-the port md_state_notify handlers only act on MD_STATE_READY. The
-overlapping orderings above do not seem to be covered, though.
-
-Would it work better to quiesce the FSM thread before freeing anything it
-can reach? Two options are calling t7xx_fsm_uninit() before the port,
-CLDMA and CCMNI teardown in t7xx_md_exit(), or not continuing when
-PRE_STOP times out. Either way the notifier mutex would no longer be
-needed.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218013857.65431-1-guomin16600%40163.com
+Best,
+Georgios
