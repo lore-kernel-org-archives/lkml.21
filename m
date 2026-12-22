@@ -1,76 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797956598;
-	b=a8YYcqsgu4pGSCc3hwWwCEAlByRRRWECdf0qRBapIBFeKH5pDOW5JSoC1JZcsCWUKQJQ
-	 TwIsKmuONUDXGZLLZjPUGtnOfCQ8q7BViZc9qoUhxzrBSl2ovCRNYh1wn2K4ia8mwt20t
-	 yf7G0kKDYq4Ogf4mvOl1v4nEF0qrq8lbbBzxle1NOM0x6bNAxUXI/Sm+347AdEPG0lM1N
-	 o9jV0XmhLja1AepyVMXM71Y+qu0xOURIQ9F7+SfU+Qm7KywjrA7V5wJdYW9uanbWgsdgk
-	 AAT0ws0aMzkGBlNO8E9HQQ5Zr2gE7JvvAxXTxO5Jvkb3NIVjPEPUo65yC23pKJidZyQ==
+	t=1797956665;
+	b=GIbT82i7dBwnBkj1DmhtS5mUnAvqPn+MuWSYzkSKVh8QRez5FAVaF4WlciDFugN1yksj
+	 M2p6BwtCxxQtgbnfWzeWcURmZlyZ6bBwhcaQWbUh0mKu1ZDf/aSkL87QmFlNINuxeH4Lh
+	 UltqGtw4cYesfwTVBMXzDaFX67oRvgpdujYs3REHBEJP1WJR3yy6X+v7iX+LThnFa6JuL
+	 zJeW/aenCd1CL2mEFNEFhI/8PyOt/T+8bb9pmRij43i+AQf7ZeLYvy+Pey3ndoGlIL/MY
+	 Z6zw8dTU6WZoFfF5NrQ/ff+ekg50tDS9I9eYOsNyvSOyLiE6hCC9ytIId8s/hYhvPcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797956598;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+smeT4cHfHuOXcGZ9CUuohB+RipcfThkc1MqipK6zns=;
-	b=rjEdgigmkmSJyeSKACaBM6wrR11SJaVs6hXngZvmg8TDc125LRT8TB/vsfnfXb+lt2cc
-	 tf3JWzag1bXo/EbFtC391lAUkPxBamfWNtkGwEpXVsNjvGkuKGL16dxCPolucNu/Ii6mj
-	 dJQgnK16ovaHys9I2UNZibmAes0QjrPMXIREiiYQ+qMUry9MaYhK61RG703R1JnKR38KC
-	 vO3xBhAPyvToSnEVQXTyPMfd3d5yeHm47gAi8Z2x0JELMgmpv49o2qKgAddYCgS8y3Fd7
-	 4C9OIR0r8IOze3XDXGcZ+8Jj9VNCaIGLTo+eYlW8RUzE7yIPvQgw56qweMMZA3KkVNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797956665;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=HoiS7SL3DlJmRycmR/iauKo6A7SU1DBBrgxCIE1XQhUkT/LPLmHBq6/6VzlFE0r43KOD
+	 Vxi7Ulv4AmBKsEDLXXJVdgp91D9059xkdSsYmU0I5WqutqnaEPD/1QBEZlLquSAfnz4G0
+	 KpagjzBKziBBq+UxzeC50dQX3goIcsuFRl4CynO1rBR8DPt28svQhMrPpp2n9CRhwelii
+	 lbWXRBSfkXWyVQWnImMMcy5b9LBKYvia7vfMj0FL8xSlQQE6yb04SwXZEVguBcZmV8ENv
+	 by6gNY+cOyF79+y9n4zgLyU0DteKx+7EVaMCxWrU1uIx/e9ygIwMh04CPpb+vvTaYYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=JITtsDON;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=qWsKxPnj;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfpPigpX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0077606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:23:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0077606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9781606A31A;
+	Tue, 22 Dec 2026 16:24:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=JITtsDON;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=qWsKxPnj
-Date: Tue, 22 Dec 2026 17:23:14 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797956595;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+smeT4cHfHuOXcGZ9CUuohB+RipcfThkc1MqipK6zns=;
-	b=JITtsDONQqNqeZtZH0QgxHEA1yDJQXerrAreeUzPNm6FiQP+40UaO+vvfcQ2JES4NGG1Se
-	T/0xUlqHMqCo9H1/ISSgQ7Z/+EnbWTbxQ8xxlq8+4LJjX1ddN2qiiKpTmrM9N+k8dbOzzL
-	qhRjEteS9jACktdWUXEYzKi08pl78sDpjw1aiKMTGrSSucHacucSH+P2LTk0TuAdpiwosR
-	51tvXFo0qLNUl8FRFK6FZAf+WHHhbmo94sIeDriuttFuKNOexcWPgk+fTUvGsUfyqB0EPF
-	lWftZnKnoNOsWeULoUmOZSslnrNvS0grAfh71bQY/3+/XtAPveuO973efAjcKA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797956595;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+smeT4cHfHuOXcGZ9CUuohB+RipcfThkc1MqipK6zns=;
-	b=qWsKxPnjB4SK3otmGCYjV0me9otcfi1YWUamvPvW9AUbANvFNPy+g7bCkYeKl2jn2E0lIr
-	dfYgmkGjWC2XP6AA==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Jan Kiszka <jan.kiszka@siemens.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Thomas Gleixner <tglx@kernel.org>
-Subject: Re: [PATCH] irq_work: Spin until the IRQ-work is released
-Message-ID: <20261222162314.CpoUoeAf@linutronix.de>
-References: <20261222141211.AD2PhUB4@linutronix.de>
- <sashiko-outbox-284457@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfpPigpX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C83751F000D9;
+	Tue, 22 Dec 2026 16:24:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797956665;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=kfpPigpX2Be9N9plLMRZRZDJ/AyYT7No0TyOt0Ucf64dqDGRPWipbSxxIj41Fpgyj
+	 MkimVmZ9OzYqDEZloDCoELJrLRs92SRNJaJeaIq6BpLXQto/fWpX74MpMf3Y+4buQ6
+	 ub7yAzccmbnN0jCcKWbMGy+N0QtlMGHnfaP1ZYLWa3TDFnTT/3BNG/mT2h/1osxzdy
+	 TanNKJuz80JKb//AkHD/Q33K38xlRXkjQ0c9dq0RLu7QGn9o8di79EVKe42larrixB
+	 3/LGJL4OBl2PNG1TFEydhxMrUPTrkUiQKLamewSRVLJlSUXtkWj71d7nLaf6Gpnw68
+	 DTRwsQpbSOngQ==
+From: netdev-bot+sinfo@kernel.org
+To: Christian Marangi <ansuelsmth@gmail.com>
+Cc: Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew@lunn.ch>,
+ Heiner Kallweit <hkallweit1@gmail.com>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Lorenzo Bianconi <lorenzo@kernel.org>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, Daniel Golle <daniel@makrotopia.org>,
+ Zhengping Zhang <zhengping.zhang@airoha.com>
+Subject: 
+ Re: [PATCH net-next v27 00/15] net: pcs: Introduce support for fwnode PCS
+Date: Tue, 22 Dec 2026 16:24:23 +0000
+Message-ID: <179795666334.3287.16190290277626924491@kernel.org>
+In-Reply-To: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com>
+References: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,255 +76,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <sashiko-outbox-284457@kernel.org>
 
-On 2026-12-22 14:25:08 [+0000], sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 7 potential
-> issues to consider:
-=E2=80=A6
-> - [Critical] irq_work: concurrent re-claim during IRQ_WORK_LEAVING
->   causes deadlock and UAF
-> - [High] irq_work: UAF in irq_work_single() for kfree_rcu() callbacks on
->   PREEMPT_RT
-> - [High] irq_work: preemptible ABA UAF in irq_work_single() on
->   PREEMPT_RT
-> - [Medium] irq_work: missing acquire barrier in
->   irq_work_not_busy_and_left()
-> - [Medium] irq_work: IRQ_WORK_LEAVING leaked set when wake-up branch is
->   skipped
-> - [Medium] irq_work: missing IRQ_WORK_LEAVING in flags guarantees failed
->   CAS retry
-> - [Low] irq_work: commit message inverts irq_work_not_busy_and_left()
->   return value
-> --
->=20
-> [Severity: Low]
-> This isn't a bug, but the commit message inverts the return value:
-> irq_work_not_busy_and_left() returns false when IRQ_WORK_BUSY is set and
-> returns true once both IRQ_WORK_BUSY and IRQ_WORK_LEAVING are clear.
+Hi!
 
-I don't see that.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-> > diff --git a/include/linux/irq_work.h b/include/linux/irq_work.h
-> > index 7184e12739653..c41c47374d29b 100644
-> > --- a/include/linux/irq_work.h
-> > +++ b/include/linux/irq_work.h
-> > @@ -44,6 +44,20 @@ static inline bool irq_work_is_busy(struct irq_work =
-*work)
-> >  	return atomic_read(&work->node.a_flags) & IRQ_WORK_BUSY;
-> >  }
-> > =20
-> > +static inline bool irq_work_not_busy_and_left(struct irq_work *work)
-> > +{
-> > +	int flag;
-> > +
-> > +	for (;;) {
-> > +		flag =3D atomic_read(&work->node.a_flags);
-> > +		if (flag & IRQ_WORK_BUSY)
-> > +			return false;
-> > +		if (!(flag & IRQ_WORK_LEAVING))
-> > +			return true;
-> > +		cpu_relax();
-> > +	}
-> > +}
->=20
-> [Severity: Medium]
-> Does irq_work_not_busy_and_left() need atomic_read_acquire() on
-> work->node.a_flags?
->=20
-> Now that synchronize_rcu() is removed from irq_work_sync(), the non-sleep=
-ing
-> path through rcuwait_wait_event() only runs finish_rcuwait(), which uses
-> rcu_assign_pointer() (a store-release) and __set_current_state().  On
-> weakly-ordered architectures, loads after irq_work_sync() returns can be
-> reordered before the relaxed atomic_read() and see stale state written by
-> work->func(), such as pid_list->lower_list in trace_pid_list_free().
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-This wouldn't hurt.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-> [ ... ]
->=20
-> > diff --git a/kernel/irq_work.c b/kernel/irq_work.c
-> > index 73eabcbdcd50c..262ee62ca6e86 100644
-> > --- a/kernel/irq_work.c
-> > +++ b/kernel/irq_work.c
-> > @@ -223,13 +223,30 @@ void irq_work_single(void *arg)
-> > =20
-> >  	/*
-> >  	 * Clear the BUSY bit, if set, and return to the free state if no-one
-> > -	 * else claimed it meanwhile.
-> > +	 * else claimed it meanwhile. The LEAVING bit is set in case a waiter
-> > +	 * needs to be woken and stay around with the BUSY bit absent.
-> > +	 * Preemption is disabled to ensure the woken up task does not push us
-> > +	 * away.
-> >  	 */
-> > -	(void)atomic_cmpxchg(&work->node.a_flags, flags, flags & ~IRQ_WORK_BU=
-SY);
-> > +	guard(preempt)();
-> > +	if (!atomic_try_cmpxchg(&work->node.a_flags, &flags,
-> > +				(flags & ~IRQ_WORK_BUSY) | IRQ_WORK_LEAVING))
-> > +		return;
-> > =20
-> >  	if ((IS_ENABLED(CONFIG_PREEMPT_RT) && !irq_work_is_hard(work)) ||
-> > -	    !arch_irq_work_has_interrupt())
-> > +	    !arch_irq_work_has_interrupt()) {
->=20
-> [Severity: Medium]
-> Does this leave IRQ_WORK_LEAVING permanently set whenever the wake-up bra=
-nch
-> is skipped?
->=20
-> On non-PREEMPT_RT systems with arch_irq_work_has_interrupt() or for
-> IRQ_WORK_HARD_IRQ items on PREEMPT_RT, the branch below is not taken, so
-> IRQ_WORK_LEAVING is never cleared and guard(preempt)() runs unnecessarily=
- in
-> hardirq context.  Any caller of the public irq_work_not_busy_and_left()
-> helper on such an idle work item would spin forever.  Checking whether a
-> wake-up is needed using the local flags snapshot before setting
-> IRQ_WORK_LEAVING and entering guard(preempt)() avoids this.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Don't think it matters. The LEAVING bit remains set for
-IRQ_WORK_HARD_IRQ only and we don't use irq_work_is_busy() on those.
-
-> > +		/*
-> > +		 * First wake the irq_work_sync() waiter. It will spin and wait
-> > +		 * for the LEAVING bit cleared.
-> > +		 */
-> >  		rcuwait_wake_up(&work->irqwait);
-> > +		flags &=3D ~IRQ_WORK_BUSY;
-> > +		for (;;) {
-> > +			if (atomic_try_cmpxchg(&work->node.a_flags, &flags,
-> > +					       flags & ~IRQ_WORK_LEAVING))
-> > +				return;
-> > +		}
-> > +	}
->=20
-> [Severity: Medium]
-> Does the first iteration of this loop always fail atomic_try_cmpxchg()?
-
-I forgot to add LEAVING. Okay.
-
-> [Severity: Critical]
-> Can concurrent re-claim while IRQ_WORK_LEAVING is set cause a permanent
-> deadlock or a use-after-free?
->=20
-> irq_work_claim() only checks IRQ_WORK_PENDING, so another CPU can re-claim
-> and re-execute irq_work_single() before IRQ_WORK_LEAVING is cleared:
->=20
-> CPU0                              CPU1
-> irq_work_single(work)
->   cmpxchg: ~BUSY | LEAVING
->   rcuwait_wake_up(&work->irqwait)
->                                   irq_work_queue(work)
->                                     irq_work_claim() -> PENDING|BUSY|LEAV=
-ING
->                                   irq_work_single(work)
->                                     flags =3D atomic_read() // has LEAVING
->                                     atomic_set(flags & ~PENDING)
->   cmpxchg: clear LEAVING
->                                     work->func(work)
->                                     cmpxchg(flags, ...) // LEAVING mismat=
-ch
->                                     return;  <-- BUSY stuck set forever
->=20
-> Because CPU1's saved flags still has IRQ_WORK_LEAVING set after CPU0 clea=
-rs
-> it, CPU1's atomic_try_cmpxchg() fails and returns with IRQ_WORK_BUSY
-> permanently stuck, causing subsequent irq_work_sync() calls such as
-> _free_event() on event->pending_irq to sleep forever in TASK_UNINTERRUPTI=
-BLE.
-> If CPU0 clears IRQ_WORK_LEAVING between CPU1's atomic_read() and non-atom=
-ic
-> atomic_set(), CPU1 also resurrects the cleared IRQ_WORK_LEAVING bit.
->=20
-> In addition, because IRQ_WORK_LEAVING is a single bit rather than a refer=
-ence
-> count, if CPU1 finishes and clears IRQ_WORK_LEAVING while CPU0 is still in
-> rcuwait_wake_up() or the clearing loop, a third CPU in irq_work_sync() se=
-es
-> both bits clear and frees the work container (such as bpf_ringbuf_free()
-> calling vunmap(rb)), causing a use-after-free on CPU0.
-
-okay, okay.
-
-> > @@ -298,14 +315,13 @@ void irq_work_sync(struct irq_work *work)
-> > =20
-> >  	if ((IS_ENABLED(CONFIG_PREEMPT_RT) && !irq_work_is_hard(work)) ||
-> >  	    !arch_irq_work_has_interrupt()) {
-> > -		rcuwait_wait_event(&work->irqwait, !irq_work_is_busy(work),
-> > -				   TASK_UNINTERRUPTIBLE);
-> >  		/*
-> > -		 * Ensure irq_work_single() does not access @work
-> > -		 * after removing IRQ_WORK_BUSY. It is always
-> > -		 * accessed within a RCU-read section.
-> > +		 * Sleep until IRQ_WORK_BUSY is cleared and the IRQ-work is active.
-> > +		 * Spin until IRQ_WORK_LEAVING which is after the wake and
-> > +		 * irq_work_single() will not touch it anymore.
-> >  		 */
-> > -		synchronize_rcu();
-> > +		rcuwait_wait_event(&work->irqwait, irq_work_not_busy_and_left(work),
-> > +				   TASK_UNINTERRUPTIBLE);
-> >  		return;
-> >  	}
->=20
-> [Severity: High]
-> Can removing synchronize_rcu() and guard(rcu)() allow a preemptible ABA
-> use-after-free in irq_work_single() on PREEMPT_RT?
->=20
-> CPU0                     CPU1                     CPU2
-> irq_work_single(work)
->   clear PENDING
->   work->func(work)
->   <preempted>
->                          irq_work_queue(work)
->                          irq_work_single(work)
->                            clear PENDING
->                            work->func(work)
->   <resumed>
->   cmpxchg: ~BUSY|LEAVING
->   rcuwait_wake_up()
->   cmpxchg: clear LEAVING
->                                                   irq_work_sync(work)
->                                                     sees !BUSY && !LEAVING
->                                                   vunmap(rb)
->                            ... <-- use-after-free
->=20
-> On PREEMPT_RT, irq_work/%u is preemptible between work->func() returning =
-and
-> guard(preempt)().  When CPU0 resumes, work->node.a_flags matches CPU0's s=
-aved
-> flags (IRQ_WORK_BUSY | CSD_TYPE_IRQ_WORK), so CPU0 clears both IRQ_WORK_B=
-USY
-> and IRQ_WORK_LEAVING while CPU1 is still inside work->func().  CPU2 then
-> returns from irq_work_sync() and frees the container, such as
-> bpf_ringbuf_free() calling vunmap(rb), while CPU1 is still accessing it.
-
-bummer.
-
-> > @@ -316,7 +332,6 @@ EXPORT_SYMBOL_GPL(irq_work_sync);
-> > =20
-> >  static void run_irq_workd(unsigned int cpu)
-> >  {
-> > -	guard(rcu)();
-> >  	irq_work_run_list(this_cpu_ptr(&lazy_list));
-> >  }
->=20
-> [Severity: High]
-> Does removing guard(rcu)() from run_irq_workd() cause a use-after-free for
-> non-hard irq_work callbacks that free their container with kfree_rcu() on
-> PREEMPT_RT?
->=20
-> On non-PREEMPT_RT kernels, irq_work_single() runs in hardirq context, whi=
-ch
-> acts as an implicit RCU read-side section until it finishes touching work.
-> Without guard(rcu)(), irq_work/%u on PREEMPT_RT is preemptible after
-> kfree_rcu() and between work->func() returning and guard(preempt)().  A
-> callback such as bpf_task_work_destroy() in kernel/bpf/helpers.c calls
-> kfree_rcu(ctx, rcu) without irq_work_sync(), so preemption in that window
-> lets an RCU grace period complete and free ctx before irq_work_single()
-> accesses work->node.a_flags and work->irqwait.
-
-Sebastian
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
