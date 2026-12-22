@@ -1,129 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.65
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797939324;
-	b=EsfhXoNkXVsraA8w27p9cCIYmitIdMVSS71toScmz0XLJ9RE5PMnsrfUT25Mx9ugbvC0
-	 zMV7EYYVgRli81xKnqmmHETHQlhX9q0n4vWAqDfsjpW+jZ2YR6sF/qf1VxD9qEd2ehdKf
-	 EUG+pUNTTLPDr+681wQrIDSosZQyJ5MxnBaiyn9cvxMdJmyXOKmSuKzfbG0vNDdGdxVvw
-	 IzTh/s6BLCm5sJ/h/37LVXuNiDVttkgKpjVa7I6+h8DybiQSZpbeyaU9xUzuGHNOsOrNr
-	 dtcf7OsXEaVf2CL5wooA/NYjq9vwwvRybcsaqX7EziR0sCjPkstNPXA+cy4wMfsHpow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797939324;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-ClientProxiedBy:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=K+XDFZ7juIC0cfYVOoC8LhfJAoX0C5U7T3ROiTSu1O0=;
-	b=wNlMdtsvl1hYN85OeZfsqWaOUhyXerzqlxdsPcbxt88XqOmr6b3wetVTszZnrCuPKbv8
-	 KwJYC5FUaclZy2xFUVZfpnGEwIvji07cY/d+q5f5rwIpQ30M13yO2ycZMzqw0+6sP8kBI
-	 +qoFo9yms+PFmKm38qd+409jFFlAICGoUjLlvuzDUHty8xS/8ndKS65GkXuNU2d6pSfCn
-	 4MapjD6h8RtR4CQ32ISk4XRPteX653tZ4ere9KVDcqtVrZkjcwBd8Ug6Kg29vfJbC578l
-	 RqQcJIGdCYVzbLKS+UysiayEiTUdaUb4qE3EVjephGpDNtjdzZPJX+OXDDUSYNgsjzA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=PXqXVMni;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.65
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013065.outbound.protection.outlook.com [52.101.83.65])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797939354;
+	b=FeAPUFlKJ2W9u1LB3DS0SLjKLmei2Ojy57AxSECdb5F9AdgHPw10VnmyCfCnzmj1txll
+	 OMjZMV6ty55APH1iw6E77jRl2QvPrGczeVCiytIgUqAVGYbahbBiMHOiXZfwXENiQCvnK
+	 kitxP2QCkY2Xqyba2DKO7n+lJSbhEttV9Yolkx8ReGQppDhojyYL5UtZyH9YHDqBTemtn
+	 P/pxllDjst4muaKfDKP1sP7gDZMBHHsStdz90ey0u5VHBZP1Yty8tV1arDMFtDjTZz76M
+	 QBiTM8SByFbyykhZY/K1l96KGG0cucdAbS3pMxsNaVxVDetFeprF5kUWJHhmM3w0w5g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797939354;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
+	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=tuvfIMqfSLhhb3u6+jeksDS+D8+lzpkEKBCXipSd9Tk=;
+	b=vOyGWIl4Yoy4i8TTOtbPn7naXSE92RKIcdMRC1e1mmtQRJb7nynaNq0izaNmgPmCrvRC
+	 mZBX04ZXDV1kpmNKb33DfjmUWHDUuSke4voWBOovPCWLn8YYyP7gnGoDOXKS3Hy6thsKz
+	 wyzwABE9MwGyhVj5FAPXybOnb+QlJ4Y64wtPnuIf025bbalfJ9aCsIrnp5LdgEFlmKaUl
+	 dgvWsrp/CgcLouOUgf0BkEJ8rq/+axLBVECvDGvMpctyr6AqmgTXl6m+3ebFnzsZz/2PP
+	 mNqTkLy2l+me9RwtxI+38JMe13sTByCKcM+NVn11pc6zGSah0WTuYRg3GBgnhRlOLlQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="Ozm/6/Kp";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="3P/6/e9S";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="Ozm/6/Kp";
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="3P/6/e9S";
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C67606A6B9;
-	Tue, 22 Dec 2026 11:35:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82C67606A6B9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D2F606A68E;
+	Tue, 22 Dec 2026 11:35:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0D2F606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=PXqXVMni
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VOYAv9TN0UK4BKNnRJL9IhpfZxbIZUqZJU4Dw5AIZtbtd6Z5bAgICGp8lGVsBaARQ7MfRgZ+3I+td/m6WJhGHaYydeDBQr3sT3yR4EQXeo2ykVzDcyA9N1LUoeOyKULw8eyOw3wDnhXXh3NTKIVcvEflAJr/RjmG5KdFjLaSQdBNjsun12v6JXjLJoVFDggS288cK7AbyCzvfLE9dHHeiQAAORxMpGPuzvASmnCgwAysvg1T5hfqdWl7IF+04qVeUacgGA4h+CIaPOQiDG1a9Z4Wei+49vOWeUVDeyDTFBR5pFpzvznJFO7UEP4OVIag2fdUUwGwpfM3Bd3e2dyZ6w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=K+XDFZ7juIC0cfYVOoC8LhfJAoX0C5U7T3ROiTSu1O0=;
- b=OG90ksHzyy7cT+MxgM1Jzr1vemq4dRQZCLDh8ynuxddMLqMUwrcqR/NJMDjdqGe6PC9HxPUb2CEICH6FtJUrCCKz32BLYrkXYhugXxiccbLRazp+pmVSFnGgPv/nQeQtiYUO2AFzF1q0CjY6yQD/aLM0eUM17w8aYGbKvBiXK6Rqi7lgqAtQhnoSwQpvzTLqRRF5LRHBUWbHYfOsKIk9VSSeTdGxV6Juzz5jiteJl3SNibKaXAR1QDTW38uDXxkYLhf4z41afmoFQib3pGdFshsghySYEFOGtiYVD3e/Qc1iL/s8sTOZTiV9zI9AA+AScvV7OCRAia5NwyCJj8XZmA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=K+XDFZ7juIC0cfYVOoC8LhfJAoX0C5U7T3ROiTSu1O0=;
- b=PXqXVMnioEBVqgVtmQPD8hE81if+P+YeAAh8yc6ON/WsIuOnS3lMBx8CEEVZb5g8/uzGh3YdswmHU1d+pORkEfeC2MVFBFpBYTbyodotq83Y41Z9A5jO9yIu1fhaPxzr/810w9e7L7y54E2IQHJJAri2o+W5IkVKf1Miqhi4UGerPk9zqN1pkWt6uZRXl+7gE4+JxBuVT6HC8/M2KvFgdbvt2JmZ50EnOGTH443Iqsl+B6mD64jUWXbHNMiTUwzJK/ooD9jOuCd8ug74s4fouQRvmZO8bKssNLYHJ1t/AWzRUBiTxvvXvIvjf6E4sE7slv836pJUG2Dl2hEMzVoJsA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from GV2PR04MB12558.eurprd04.prod.outlook.com
- (2603:10a6:150:368::10) by PA1PR04MB11529.eurprd04.prod.outlook.com with HTTP
- via P2P; Tue, 22 Dec 2026 11:35:19 +0000
-Received: from GV2PR04MB12558.eurprd04.prod.outlook.com
- ([fe80::cd9f:102:ea58:4c49]) by GV2PR04MB12558.eurprd04.prod.outlook.com
- ([fe80::cd9f:102:ea58:4c49%3]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 11:35:19 +0000
-From: Larisa Grigore <larisa.grigore@oss.nxp.com>
-Date: Tue, 22 Dec 2026 12:34:05 +0100
-Subject: [PATCH v14 15/15] MAINTAINERS: Add NXP S32N7 UFS host controller
- entry
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-b4-ufs-s32n7-v14-15-3de35659645a@oss.nxp.com>
-References: <20261222-b4-ufs-s32n7-v14-0-3de35659645a@oss.nxp.com>
-In-Reply-To: <20261222-b4-ufs-s32n7-v14-0-3de35659645a@oss.nxp.com>
-To: Alim Akhtar <alim.akhtar@samsung.com>, 
- Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
- Stanley Jhu <stanleyjhu@google.com>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, 
- Pedro Sousa <pedrom.sousa@synopsys.com>, 
- Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>, 
- Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, Peter Wang <peter.wang@mediatek.com>, 
- Chaotian Jing <chaotian.jing@mediatek.com>, 
- Stanley Jhu <chu.stanley@gmail.com>, 
- Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
- Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Chunyan Zhang <zhang.lyra@gmail.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- imx@lists.linux.dev, devicetree@vger.kernel.org, clizzi@redhat.com, 
- aruizrui@redhat.com, eballetb@redhat.com, echanude@redhat.com, 
- Larisa Grigore <larisa.grigore@oss.nxp.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797939278; l=855;
- i=larisa.grigore@oss.nxp.com; s=20261114; h=from:subject:message-id;
- bh=9DvbSxS6qES+Ineb0CSnKVCm0GaO9wfsIa+Oz87tk94=;
- b=ts1w+MdiEBfB9iX0QLO2TvxYtjtsfhFNk3hN3MDGmUIC0vNbq7Ct45wjOryi2xNXbE59+0BRS
- P7O58TzGr44AbSL6EzHtKF9NGKW6Gn+0xbBc/ZDLgSbuhSdCDocV7rA
-X-Developer-Key: i=larisa.grigore@oss.nxp.com; a=ed25519;
- pk=Jpt52sb6ETKTtvWjUzhz5Sv5FjB9AEg9QKCcbpWFx3w=
-X-ClientProxiedBy: AS4P251CA0010.EURP251.PROD.OUTLOOK.COM
- (2603:10a6:20b:5d2::12) To GV2PR04MB12558.eurprd04.prod.outlook.com
- (2603:10a6:150:368::10)
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Ozm/6/Kp;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=3P/6/e9S;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Ozm/6/Kp;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=3P/6/e9S
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id B7E361F455;
+	Tue, 22 Dec 2026 11:35:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797939350; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=tuvfIMqfSLhhb3u6+jeksDS+D8+lzpkEKBCXipSd9Tk=;
+	b=Ozm/6/KpKkKNM/XSblQWDG0LckYNZIUteF856HRao2iFSDivpG8DNB+jpOFtH6g42W3VB2
+	bJe8Z79U0uSd7PYtfQFAee8dKK1/m/RiIjPSdblAF5VRm9BRV4kAYjcAhZaSne2u7vDb0t
+	Tf7p7Isj0io1ashvTf/J12c+kDA+ay8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797939350;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=tuvfIMqfSLhhb3u6+jeksDS+D8+lzpkEKBCXipSd9Tk=;
+	b=3P/6/e9SuL/x+ZIsk6u6ggQAb3cShNVdSneoRgf4Q9m8OhGJtT2+WRrfHZjQqdWKKrupEP
+	totmbXlVZMBKReDg==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b="Ozm/6/Kp";
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b="3P/6/e9S"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797939350; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=tuvfIMqfSLhhb3u6+jeksDS+D8+lzpkEKBCXipSd9Tk=;
+	b=Ozm/6/KpKkKNM/XSblQWDG0LckYNZIUteF856HRao2iFSDivpG8DNB+jpOFtH6g42W3VB2
+	bJe8Z79U0uSd7PYtfQFAee8dKK1/m/RiIjPSdblAF5VRm9BRV4kAYjcAhZaSne2u7vDb0t
+	Tf7p7Isj0io1ashvTf/J12c+kDA+ay8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797939350;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=tuvfIMqfSLhhb3u6+jeksDS+D8+lzpkEKBCXipSd9Tk=;
+	b=3P/6/e9SuL/x+ZIsk6u6ggQAb3cShNVdSneoRgf4Q9m8OhGJtT2+WRrfHZjQqdWKKrupEP
+	totmbXlVZMBKReDg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 93E8A13637;
+	Tue, 22 Dec 2026 11:35:50 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id VG6bIJZgKmuhFQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 22 Dec 2026 11:35:50 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 24B271C0F23; Tue, 22 Dec 2026 12:35:50 +0100 (CET)
+Date: Tue, 22 Dec 2026 12:35:50 +0100
+From: Jan Kara <jack@suse.cz>
+To: Xing Ma <maxing.lan@bytedance.com>
+Cc: Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, 
+	Yu Kuai <yukuai@fygo.io>, Tejun Heo <tj@kernel.org>, Josef Bacik <josef@bacik.io>, 
+	Jan Kara <jack@suse.cz>, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] blk-wbt: cap wb_recent_wait() boost to wb_normal
+ under close_io()
+Message-ID: <jcm7wiif6fanc7lm7ewnt4rolsafo2hnr6cnacyxbbozncxoer@y453ray2gkls>
+References: <20261222112038.1308046-1-maxing.lan@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -133,103 +113,180 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: GV2PR04MB12558:EE_|PA1PR04MB11529:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 3f6f8603-f9e0-4930-b431-3a8d47fc0a0c
-request-id: 00ebfcee-1b79-4993-ba74-08df601fa825
-X-MS-Office365-Filtering-Correlation-Id: 00ebfcee-1b79-4993-ba74-08df601fa825
-X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
-X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
- BCL:0;ARA:13230040|23010399003|7416014|376014|1800799024|19092799006|366016|18002099003|22082099003|921020|10067099003|261026140227099003|261021121427099003|261102123227099003|261022105027099003|261009223027099003|261028144727099003|261026121527099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
- tJ8blI8ttlaZBpo0Wc1wIlIngSacbwvlaTx/gfigkp8rgrwj4I6ZAk0iYUzpIcRx+Og3vaIMUa/BjBCceBPSQwNL4n82ay7HWdO18AC248Vn+UsQE/aIP7GKk6u8cTW8G6kk9+iYA7+WJoUx4E+Fj8keDps426LjMFcu/biv2RZfj3RrFy4O64gDy6FzsRTuDoyhWG93/atqdsfMu31D0RY5eOhAtVNkntlZV6hYJE2NI/a99JG1JPHuQo3JohEqgYC54JdEN/x1HC3ruTDh+Pont9Xua8GRdZWko0p03OP7SqaA5Q3lyyN6wxkZz3o2Jd6DRIqBNEGfCIW6PXQFMyeTo+zCDNvDhH1F+KAWkhZkN0JPuyx67nEBVEOYEUFXM3xoIGAMLEs5XJLxWeqPlgDXlmT13VqToVmmBOQG1sjYzXwPkzlpGIUCp1jrkb8MT6KZ7YkxboShp+JGa85gPwski/5EATdUOTuBp4mgfrXJFiNw/Gr/8OdgGVCg2R9HYZucKAcMbPMGYGns3DUIRWDYEmvkapjolTDXVIybshkxzs2McapCBSnrbsMgfBMrwyDouzgj7HrJ7O4qk+VmuDcWYcMm37vQtUbcvxfbmb0CXibQVwxk4SSXkrPBCmdbcqxU6Od7qwDwNLyzpxckkqWI6GocmPd0pdHvc6t3ck+H/QF6tzQ0ZKJxboCLimotyYeBrANi0/EkT8rOQqNXjg==
-X-Forefront-Antispam-Report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(1800799024)(19092799006)(366016)(18002099003)(22082099003)(921020)(10067099003)(261026140227099003)(261021121427099003)(261102123227099003)(261022105027099003)(261009223027099003)(261028144727099003)(261026121527099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
- =?utf-8?B?N1BnV3RpOUV2clhEdlYxWFVhbnZoeFU1WENqek9jNk9LRldSalluTVdYZE5L?=
- =?utf-8?B?eldzMkwvZ1hWL05pYW8vRnd4RkpaNENJQjAzMExuUk1uRjdJV0krdFM2enZj?=
- =?utf-8?B?dnpjbDRCOHJnUElVVStRWVBXaWFiNU0zQmYyVUZmM1ZFZ2hNMTd6dmNhTjVi?=
- =?utf-8?B?R1pwbFJucFRWWTkrQU92d1ZCQXZpT3lvNm5ieXhkK1JUSGtXNEd3MDJMYzg0?=
- =?utf-8?B?RmpjQi9GdGx2MnJCdkd1bVJ5NFpwVldpbGNhQnViVWpCZHQwOUdydjlYZnUx?=
- =?utf-8?B?RDRtYVR5SUkvU0NRRW1vNUJvRTJJYnF5NnBHekordzZ1Rjd4OXd6WWxHdUwr?=
- =?utf-8?B?M0xkcHJQVUJJRnBOSWdJUTlxY0MzYzBqM1ltYjJVK25sZ3ZqeXY5cDJLTm9O?=
- =?utf-8?B?d2ZEY0RSS2JBRTA3WG1maXRQanFvQmQ1eWlhOTRjM0RUS01ZeFlNTnBrZkU4?=
- =?utf-8?B?RGt0ZTN0YktyQU5sdUhvYUpUdXFJVDg0S0tqSXoxVFFuY3g2Uzg2YXZQN2xD?=
- =?utf-8?B?U240UU40OE9IS3l3RTdETkFZeTdIZGhjNWRDRGVadUg5eGUwd01XYlZ0UmZ3?=
- =?utf-8?B?YUsxK1JnRnd6UmFRbzFjMFpmNVhBYkFEOVp0NmU4RU14UlpCQ0J6TjZYaUow?=
- =?utf-8?B?VHl5cHFIUWhVOE5TWlZiSDJuSGc2N3NiZUp3blhPaHpOZ2k0OVNmOGlSOTQz?=
- =?utf-8?B?TTRUUEp1bWt4Y1lpN2FVWWVjOVhGeHBweFlmaUc5RUlGVHZSSDFmS2sxWnhh?=
- =?utf-8?B?Q3NsR0xCYURUOU91SDRnckxPVitSMXZ1cHdRQTdWYnpPdjFRRi9BUWNmaDRX?=
- =?utf-8?B?d29YejJ5czRhWWpYUU9pd0VvUS9ORTNpaDVSeUdvN0FXT1Jpd0FsS0FNZ1VB?=
- =?utf-8?B?VjJyeCtDVGxha0VxMlBQakV2SmJsS1FIclpCVFY4bU9BQnN2K0I3bFJKZXI4?=
- =?utf-8?B?T2d3ek90bnljYzJ0Vk81eEZ6Z0VmNTViV0pjZzhwems5d29TZTlZNGU5aUFN?=
- =?utf-8?B?THJGSmU5T3JmZFZXUFJwSUovUFJkMkk1YnpaSSs0OU1lWVZaeEVlTmtRZmZV?=
- =?utf-8?B?M1dvbk5BUm85RXlKRHVvczZmOEFNbklyc211MnR0SWRRYUMyTm5NdlBzMzJN?=
- =?utf-8?B?Z28walIySTQzRU9WNUw0LzN1cGkxWVFFbHdldytWWGpyWjBPSnlzTkZ2d29z?=
- =?utf-8?B?QnV4ZnpqdU9MVG0wTmxSNHArTSt0UlJyT2FKTFBnUDNCY1FaNDIyZUJGTDE1?=
- =?utf-8?B?NWdGSVlnTEZ5V3EraFBRUDhrbklNVlc5Q1h3UHZsc1RLNHgzbnM5dEFPbXlP?=
- =?utf-8?B?MEFNN0l2REtFaTdXMVk0QUkzRjlSRERUZURnR2NIMW16MHNmVk5FVU9Rc1hy?=
- =?utf-8?B?Q1dTMllJOURnVEJ5TDYraE4yUDZxaUp2UHVKMkNrOGdnT29Xc09XSmtIckpp?=
- =?utf-8?B?ckw1TjY4V0dnV1V6Ly9BQUJpOGhkVXJubFg1V2RPQzhOQ29vTTU1ajJtcjFo?=
- =?utf-8?B?QTZpcEVmMlpRTU4ybzRQYmhrN2UvUU1LbGxmOXFTa3ovaHUrQmh1NDcrUzhY?=
- =?utf-8?B?ZW0vaWZTZHVnK1V1TEFSdjgyNkxCK1kvdU9xaDZTYmY2eGNrekUzWnRmLzJr?=
- =?utf-8?B?QXN3cFY4VDU3b0FldDk1SmJBQ2dQMmZjZDFXOXFuVVR2djZhd2s3RXFkWEpa?=
- =?utf-8?B?STM5ZG9YTlkyc3lqbitVZm56eHdMcDBLS0Z4bm01Nmc2YU1sRU5VaS95Y2pI?=
- =?utf-8?B?SEk1eXpiT3BqZi80T0JOUEpjcDdkL2phUXBZVE5nK2EvNURrV0lmR2lMTFFR?=
- =?utf-8?B?a09CdmFoZ0M2UXp1Rk9qZjBkVHFIM2pPbWV6Q0U2cmRpeDN5WHVVaGM4a2w0?=
- =?utf-8?B?WGErdk8xQWhKSU9NNkhXcGtiOWlxa3d4R2hTOUVjb1hnV0Y2UVdDY0lnaWtJ?=
- =?utf-8?B?NEhJczIreWhGU2I5ekpUY1d3aWoxS0IwUXVtWjQzaUJvbHlnUnYzLzZFVXpK?=
- =?utf-8?B?SUFPSHlBcmpSYWQ2SFRndWdFb2ZuREZwMlV0WTc4NkVFNE5jbVpsMlhMeGRC?=
- =?utf-8?B?MGhJckpLcmxtc0FNdlc1dWhVOVpySkx0dllkQVlBQ3V1bVpGdS9xd3lwb2Rq?=
- =?utf-8?B?ekhUREROTzVxZXF0dHNaLy9ERngvRUxOa2l1c0kxMGdaZVZHVEh2bmNvbG1j?=
- =?utf-8?B?NVp0dDBjUkRpTVRTVndDb2FtOFhRNktHaEZkUUYxYzN6eEVJNmd0aWlDYllU?=
- =?utf-8?B?K3F1SmJXdTljZDY1aDVTbDdvTXMxcjROaFdHb3ViM3htSlZ1akVyYlhNRUMy?=
- =?utf-8?B?dlM1SVRFT00zQUFKSlRDY0hncVVYbmllYmpoNUkyM3lHVDlEa2NYUT09?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 00ebfcee-1b79-4993-ba74-08df601fa825
-X-MS-Exchange-CrossTenant-AuthSource: GV2PR04MB12558.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 11:35:19.2029
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: IHDQUj0rVIc78tZVAaR6/db/yec3NFFPa+1A42dxFzKLltTQPSvYhyRTWACBGXcj+O0GhPjYtaNRpPjuKBfraA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB11529
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222112038.1308046-1-maxing.lan@bytedance.com>
+X-Rspamd-Queue-Id: B7E361F455
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-9.21 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	SEM_URIBL(3.50)[bytedance.com:email];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	BAD_REP_POLICIES(0.10)[];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TO_DN_SOME(0.00)[];
+	ARC_NA(0.00)[];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
+	RCVD_COUNT_THREE(0.00)[3];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[9];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	R_DKIM_ALLOW(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_TLS_LAST(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	DKIM_TRACE(0.00)[suse.cz:+]
+X-Spam-Level: 
+X-Spam-Score: -9.21
 
-Add maintainer for S32N7 UFS host controller driver.
+On Tue 22-12-26 11:20:38, Xing Ma wrote:
+> In get_limit(), wb_recent_wait() currently shares the REQ_HIPRIO branch
+> and unconditionally raises the writeback depth limit to max_depth.
+> Under sustained buffered writes, foreground writers regularly sleep in
+> balance_dirty_pages(), keeping wb_recent_wait() (last_bdp_sleep + HZ)
+> true almost continuously.
+> 
+> When recent read activity is present (close_io(), within 100ms of a
+> read bio submission or completion), non-REQ_HIPRIO buffered writeback
+> therefore bypasses close_io() and receives max_depth (~2x wb_normal and
+> 4x wb_background) whenever max_depth > 2 -- for default_depth=16 and
+> blk_queue_depth() == 1023, that is 767 vs 384 at step -6, 31 vs 16 at
+> step -1, 16 vs 8 at step 0, 8 vs 4 at step 1, and 4 vs 2 at step 2.
+> 
+> Split wb_recent_wait() out of the REQ_HIPRIO branch in get_limit():
+> 
+> - Keep REQ_HIPRIO (REQ_SYNC | REQ_META | REQ_PRIO | REQ_SWAP) at
+>   max_depth.  As in the existing !wb_recent_wait() path, non-swap
+>   REQ_HIPRIO shares WBT_RWQ_BG with lower-limit async writeback (only
+>   REQ_SWAP uses WBT_RWQ_SWAP), so capping async writeback at wb_normal
+>   extends that wait-queue sharing to dirty-throttled writeback; giving
+>   REQ_HIPRIO its own wait queue is orthogonal.
+> - When wb_recent_wait() and close_io() are both true, cap the limit at
+>   wb_normal instead of max_depth.  Dirty-throttled writers retain ~2x
+>   wb_background depth while roughly halving async writeback depth
+>   competing with reads when max_depth > 2 (for default_depth=16,
+>   step 0..4 gives 8->4->2->2->1 since calc_wb_limits() sets
+>   wb_normal == max_depth for max_depth <= 2).  When reads stay within
+>   min_lat_nsec, LAT_OK still scales scale_step negative (up to
+>   wb_normal = 3/8 of queue_depth).
+> - When wb_recent_wait() is true and !close_io(), retain max_depth so
+>   buffered writeback without recent read activity is unchanged.
+> 
+> Leave wbt_rqw_done() unchanged: under wb_recent_wait(), it continues to
+> use limit = wb_normal (regardless of blk_queue_write_cache()) and wakes
+> waiters once inflight < wb_normal and wb_normal - inflight >=
+> wb_background / 2 (or !inflight).
+> 
+> Tested in KVM (8 vCPU, 8 GiB RAM, ext4 on virtual NVMe with
+> nr_requests=1023, wbt_lat_usec=2000, vm.dirty_background_bytes=128M,
+> vm.dirty_bytes=512M; strictly interleaved A/B pairs; paired delta is
+> median of per-pair ratios):
+> 
+> - 6000 MiB write-to-drain (2x 3000 MiB 512KB buffered psync over
+>   separate 1500 MiB files + end_fsync + sync) with concurrent 15 IOPS
+>   4KB direct randread (QD=1) and 20 IOPS 4KB fsync (5 pairs; 99-100%
+>   of wbt_timer windows in step <= 2):
+>   * write-cache=on: read mean 16.67 -> 9.08ms (paired -39.5%, 5/5),
+>     read P95 65.80 -> 42.73ms (-38.2%, 5/5); fsync P95 168.8 -> 135.3ms
+>     (-17.4%, 5/5), mean 43.3 -> 45.3ms (+4.9%); drain 5.36 -> 5.11s
+>     (paired 0.0%, range -4.6%..+4.7%), write P99 17.2 -> 16.9ms (-1.7%);
+>     wbt_timer inflight avg step -1: 19.9 -> 13.9, step 0: 10.2 -> 7.1.
+>   * write-cache=off: read mean 18.04 -> 11.21ms (paired -26.6%, 5/5),
+>     read P95 68.68 -> 57.93ms (-37.0%, 5/5); fsync P95 179.3 -> 141.6ms
+>     (-31.3%, 4/5), mean 46.7 -> 45.3ms (-2.7%); drain 5.36 -> 5.18s
+>     (paired +1.4%, range -23.0%..+5.3%), write P99 17.2 -> 17.8ms
+>     (+1.2%); inflight avg step -1: 18.4 -> 13.2, step 0: 11.9 -> 7.4.
+> - 15s-overlap write-burst then read (2x 512KB writers 0..23s, 4KB direct
+>   randread QD=8 rate_iops=400 8..23s, write-cache=on, 3 pairs):
+>   read mean 13.25 -> 10.83ms (-18.3%, 3/3), P95 78.12 -> 58.98ms
+>   (-24.5%, 3/3); device writes paired +1.2% (-4.7%..+7.8%).
+> - 30s trickle-read (15 IOPS) and 20s 4x 4KB random buffered writes +
+>   15 IOPS reads (write-cache=on, 3 pairs each):
+>   read mean 17.99 -> 10.96ms (-25.0%, 3/3) and 1.28 -> 0.93ms (-24.3%,
+>   3/3), P95 66.85 -> 47.97ms and 4.29 -> 2.80ms, at the cost of paired
+>   median device writes -6.1% (-8.8%..+0.7%) and -5.7% (-9.2%..+8.6%).
+> 
+> Signed-off-by: Xing Ma <maxing.lan@bytedance.com>
 
-Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
----
- MAINTAINERS | 9 +++++++++
- 1 file changed, 9 insertions(+)
+This makes some sense. But I'm wondering: Are you using blk-wbt somewhere
+in production? Because I thought it's mostly replaced by other finer
+grained IO controllers these days... Anyway feel free to add:
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 1656342c3780..2f20ad64f9f2 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -29020,6 +29020,15 @@ L:	linux-scsi@vger.kernel.org
- S:	Maintained
- F:	drivers/ufs/host/ufs-renesas.c
- 
-+UNIVERSAL FLASH STORAGE HOST CONTROLLER DRIVER S32N7 HOOKS
-+M:	Larisa Grigore <larisa.grigore@oss.nxp.com>
-+R:	NXP S32 Linux Team <s32@nxp.com>
-+L:	imx@lists.linux.dev
-+L:	linux-scsi@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/ufs/nxp,s32n79-ufshc.yaml
-+F:	drivers/ufs/host/ufs-nxp-s32n7.c
-+
- UNIWILL LAPTOP DRIVER
- M:	Armin Wolf <W_Armin@gmx.de>
- L:	platform-driver-x86@vger.kernel.org
+Reviewed-by: Jan Kara <jack@suse.cz>
 
+								Honza
+
+> ---
+> Changes since v1:
+> - Drop the wbt_rqw_done() change so write-cache devices do not fall back
+>   to limit = 0 drain-to-zero stalls while wb_recent_wait() is active.
+> - Drop the scale_step > 0 gate (rq_depth_throttled()) and blk-rq-qos.{c,h}
+>   changes; cap wb_recent_wait() at wb_normal whenever close_io() is true
+>   instead of introducing a cliff at scale_step 0 <-> 1.
+> - Re-measure with strictly interleaved A/B pairs across write-cache=on
+>   and write-cache=off, write-to-drain, fsync, write-burst, and random
+>   write workloads.
+> - Expand Cc list to active block/writeback reviewers.
+> 
+> v1: https://lore.kernel.org/linux-block/20261202003837.3486664-1-maxing.lan@bytedance.com/
+> 
+>  block/blk-wbt.c | 26 +++++++++++++-------------
+>  1 file changed, 13 insertions(+), 13 deletions(-)
+> 
+> diff --git a/block/blk-wbt.c b/block/blk-wbt.c
+> index 953d400fd0137..2d7e97c48b7df 100644
+> --- a/block/blk-wbt.c
+> +++ b/block/blk-wbt.c
+> @@ -542,22 +542,22 @@ static inline unsigned int get_limit(struct rq_wb *rwb, blk_opf_t opf)
+>  		return rwb->wb_background;
+>  
+>  	/*
+> -	 * At this point we know it's a buffered write. If this is
+> -	 * swap trying to free memory, or REQ_SYNC is set, then
+> -	 * it's WB_SYNC_ALL writeback, and we'll use the max limit for
+> -	 * that. If the write is marked as a background write, then use
+> -	 * the idle limit, or go to normal if we haven't had competing
+> -	 * IO for a bit.
+> +	 * At this point we know it's a buffered write. Allow REQ_HIPRIO
+> +	 * (sync, metadata, prio, or swap writes) up to max_depth.
+> +	 * When a task recently waited in balance_dirty_pages(), cap
+> +	 * non-hiprio writeback at wb_normal while close_io() sees recent
+> +	 * read activity so sustained buffered writes do not bypass read
+> +	 * protection, and keep max_depth otherwise.  For other writes,
+> +	 * use wb_background if marked REQ_BACKGROUND or under close_io(),
+> +	 * and wb_normal otherwise.
+>  	 */
+> -	if ((opf & REQ_HIPRIO) || wb_recent_wait(rwb))
+> +	if (opf & REQ_HIPRIO)
+>  		limit = rwb->rq_depth.max_depth;
+> -	else if ((opf & REQ_BACKGROUND) || close_io(rwb)) {
+> -		/*
+> -		 * If less than 100ms since we completed unrelated IO,
+> -		 * limit us to half the depth for background writeback.
+> -		 */
+> +	else if (wb_recent_wait(rwb))
+> +		limit = close_io(rwb) ? rwb->wb_normal : rwb->rq_depth.max_depth;
+> +	else if ((opf & REQ_BACKGROUND) || close_io(rwb))
+>  		limit = rwb->wb_background;
+> -	} else
+> +	else
+>  		limit = rwb->wb_normal;
+>  
+>  	return limit;
+> 
+> base-commit: 84b1d659bedade0187d08a00c316bd05a29a33e2
+> -- 
+> 2.39.5
 -- 
-2.43.0
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
