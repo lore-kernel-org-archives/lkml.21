@@ -1,115 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.241.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797919492;
-	b=V1BE4J5Tztu5z/K3rItrz6Xjgb4YKgh3DhlvryCn/9VJm8gAnarLf2twP1OebW4ONKph
-	 Ivz2c0hf+hIlGcrcYEDJrSe2QXxa08pTwUWOakN/L67pvEPwKoKfuPnxSFBWodyLwl7Bs
-	 mE2dZYNJhn05UxMkv8wyUQYOKHNIFvja1nR9dxPbTAH3P8nH1kkWvkQQTpUAsb1ShMxDj
-	 xFqBi0d3gJOMJOLOhvd7jaaGXbaG4BCItcmr1JX/p1h6zyHPBPDNwX8+bPBUgo23EBADL
-	 xWtqK0MNur9JW1cnQXBTQQnTOxIXAb7SoSGrREnzcK04gZosu2unaJkN0d3/22R8Dpw==
+	t=1797919838;
+	b=YgjvpGH71NdrIJzyDehOb/pg0KCq0Qz+PBv9RaDoCjFLo5ousuDi2x18CJ/kccnR5q4O
+	 ThhJs3LBSJTsNWvOejXUrK/kMvevQX/cVI9UPfiFWAjzQF8cZOdY7dTnliraiGcfvrn7n
+	 xGDG2D0rRiAHjutPoKmzjPcxcXtYp05VuM7yDfJXkf9HWijyHZsdMJhuwWp6aa/gjM4oY
+	 +BCRu5kch19Wtp0M8E15d2Ns3vuayvvzOhXlDjXezD8JXoHPKRg6wpNhj6CH/e+FnHQal
+	 BTyGoZfeTNGPVf9QCtiIonQa327Dp0Okb4b2oaMP6EChjM517io78vMyGawshKu1GQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797919492;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=LUyIXd5N3C9JcIADJwsHxSP++3yFJ2knpf69/cI2IzA=;
-	b=CUbx/oh1N80opiyTwiHLZ6jRiur4eYosjJ7+GSTKctdDvNTWICCcjWl/tiCIcOzgY2i8
-	 xQZEeo76NytxBeID1VA/R028b8P027/3+XWYTfn2Lt6IDRaGBIfhUE4PaLmQPQ/kYLpF1
-	 TcHZnAh2CrprvFk9ZAM9TOkI6ZPwarTCNXWh6mpgU/VhxS7ccEmv1wLlMigKpxjlN9Kig
-	 YlTm+uD8v8T33s0Jv73uusqZtHa0eyFnVEZPgJGTRA2MFBk1w0b3RrbpQrkWjyDpfC+J9
-	 EdaQOorOz1ywWgDODGsoTG6mZdXNpFZU/GaQGAcaCNb2V3HXKFA6mRVpdSnqBBuuKbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797919838;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=Ue18AAlwQd+vHiky/DKuHPB8wG+bGE4NV7EIuxhTWYQ=;
+	b=1mTWP/OfuDxUaMaA7AEz65XwsGVS8LGb2kgRt4QQdYV4fwsaR68hutgU4ZJrLTGJVErN
+	 BXyXu9QJ2F5VtI6bO1vJ3iPdMpXSCLZY4vtS46Ig8kQRrzyTj6UdRYX4DzqAaE5KPIpZ9
+	 tc/JoLP1Gz3Gj3qDS8t4J0AA4GcMjqEidLSn8H9EiQWYm3sBRJzISoqlN7iuiFIZhZu6u
+	 1hSqVMQNWH0RyS5bODh3ICaZY4CAqM+BI9XENleQEd15jJx0QAykmgvMfTtaiqtjapfwB
+	 xoUt9yNS/YjzD7P7wkmFOw0EI8mos5ArhRb2hNFeAgtF4BPns0Kn6svxovzVpqC5PNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=W52oa5zk;
-	arc=none smtp.remote-ip=106.10.241.166
-Received: from sonic306-46.consmr.mail.sg3.yahoo.com (sonic306-46.consmr.mail.sg3.yahoo.com [106.10.241.166])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=TtFdxAGd;
+	arc=none smtp.remote-ip=160.30.148.35
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D928606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:04:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D928606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC642606A31A;
+	Tue, 22 Dec 2026 06:10:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC642606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=W52oa5zk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797919489; bh=LUyIXd5N3C9JcIADJwsHxSP++3yFJ2knpf69/cI2IzA=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=W52oa5zkTy0Wa3b1lkB4VgzCUnil65atUX+at5s3dbrxPUCeqF3cHLHxDUmpIe5KlAPBwvpyxCP
- OuCfcpcFhgGgOGPCUh18ePBfBakfQV/Mam2pCCFWzfYd2SV7FKHIzclGnPSx08JoOzCJXVAtEQw8l
- E1yFXGwkntHZPRhHtqlNFI5B4f8tOXMqVUYc6C3hpvF6uPob5Kk0Tq5n5YC/aRZ/p22axSvKSSnnX
- FpiYILrqEtc/GBtpjvEGqJVAn9cGS53GNUvCDJRmOrwYQthJ48iPBtOorFRoxwDgEMbaXVRISE/Hg
- GvAJzzIVA5E+rKFHlJ/U5YBEgK3vrbLWMlyA==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797919489; bh=/VZ8iJf7cwBXPkyBbTomqdydzvT4US5ZgnxRFpsoYzR=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=tUdLmOPqnPt/n5DQuJkgUvAHlxR
- cajywiHFZUz+90Vfox1iHHonVzjkulkTdiI3eI1jbJ8RxWbqVwyffbt9Yn0hKiQ3hq+3jSY9TGweX
- f4286zw4ZClVv2y5Wshn43fPgSomg/dIpr3pqIeSs4SFoyqpV2x5XlQlksBP42tH/NgXlZ3PnJJgP
- STbqxmE6iMKaiPpcMnwIHVDYCbL2iECBRlm38Gr+mFbBM7ORumgaqvlqlTxs46d8ojFO1RzL0Z/Zw
- I1JhvAXUmveplmz65EPn8ZDTNy2vWrF8Ff4vjtP3PckmUDfN18dcqR2N2L6AprrVbD50wo2oNhIth
- ipRZSWQ==
-X-YMail-OSG: EgKH2rEVM1lKzpjrNC6rYyNXXq0s8JBzKTM6hRfNo8wx6lEEWZYogXyJ5BFz5E_
- 0Tm88OnZ0XoRnOzu.ZAfHnja1AwfLflYHMKgw7fkFECM7tBrSnw30Q4lCNGOt1JmJGGfoQ1wBp01
- LCS7iY9BDyfm2H4ZHILvdjzlAfneiJqPOFiFglZU3OJ3OE5fQ4Q636YGnaWDyb0vZ5PCHkBqNk1H
- OMTDN3AVfkbUGX2l67AOxyPfXBj4iBQ4mUiUUeImHkFCube5hz97NKXQSf.FBMIb7VjSmWN0f7W8
- J6Ef51T97xXWUCR8EJ8YpFld2X7AmLoAzINCmwA.Hn89830RTFvH8dL8as_8tr5.NvMCDEmXN67I
- vmfWRW3VRWQZC3hTG4QoC2Hk7hc0wndrBZzMl_6S0Rm__NZrQzxyCPo3gEp99EjNurpzAuzkg9cb
- 6_lDAyOS.azOmUo8XqL6UERN2XEvvaTBz47CnE1fq31BmhjbAQQiCk_Pp3BxL9OzPfTHf0IullNb
- HoC1nriWTh9TbZZLpG8dWPaV6x8cKQtSNoaof5ERkMaNUmNf6WvY2rMo_kd9OyCXqQyTiA9JX9Fk
- ZXkd8G0_yCRQ8njZCGfaJTJWbf1Pko2zzh7.7MAtn72tnrYdEHUzk4LcGYiF1_wrqQjqcbfEiCee
- I3MSi2MlhdNM5KwzNceovkM.F_yjPb.BaCkwl114ndpxxL9b5PFGnrNpEg13InY9PCkuOAlTM3eM
- IEiTsMBy8QB7Zf0n_E8lJ5XsH.YOsUHzCxYxL0kYpiDI0rT2EtV6Vx_GkXLscUeMmzyiHiUDBnNa
- a10u_KUH6swLxu9RYf6VktAgmp48WOf1etNWjIwTWI96Iife2P9S3o6heXd7ZX9pWNBXFUXlKUFB
- WenVsJdc7X_dGCF65bH6kU3ZfH3Mvqvc2QA_WkAV7iMH9QzqLzJTDEm9FFK_55xf1uqvCPSIhqNa
- l0E6bMK9U9fQFuTPIU.cpD3aVDez_183Vupl1IuHaESFw0ISeyeoEOboxfFaQwhC1umIkYgyLu_f
- C81Wxo5O6Dsl7oMfCAzv_qlzMCx08rUIXnTZnDht65w8zT0yh3ucJ8PQwL8miLUtfMv2nX3M9lPu
- hXZQhs4ZkNvYISyvPG2u738hMqIOYqLLk01YUMMFRAMpsIxW9jrFJ9hq946z.EbVEduj13XYGhk6
- vV02K7VQSaEP31IAXGNeje8jFrjObQ8XJsFd4KyhoJOYiUZ8oB9ngZti_QzskX_6MDdrusdaARhA
- 8GUnWT.o7w0ZI3fUGlzcrl6nIuUZsAUBbm336CWKko98gju9Ljb_hUfpx6dRo69d8vu.2H9JajAx
- Xs.ae3mPKsAvhtVJk87NG0mz_TnKM2zrJDMzjvkw_fgN2b4Z0sa0WrP0Prhtu.MJpRLRDcewfX1i
- u1FlqBpBSLgeVlCEfGZPzK.PMOYomr.LToZbT9tsOWsxAK9qrCFp1aEEKyAwIb3Eon0fkbzrMMiQ
- BenG8rMxV1_7E5QUGEvotrOSfKI.czGWqoLf0t5OVdK.oiyeNiyfCPHDYJ88UlxLnoroH.2YmxRB
- qGKq9tgGSbomod4mnZnpIh0wbzXk2eNfOURszJEnGbWPTWqVGbaHTtAjpeOTFV8eMIdyVdNZyDy3
- _XsYMc8pgWWCkNvwbnDnDc.qq0jskgGpAvps7JPZ2N2PKqfafDCf8_hE1UGhKE_Y1LfYPOvSNCHL
- HOGai1cZwJG5hOaWrOpZI18EPKPGhDyb2V_JMhhghI9d818bBbeJt736p.LRrk2ytD09qKTRYvUd
- QPvo4FWCOPlJEUsoiE6lhFC.S36Vwg4F6h_s9pdhikPXhgy0MZ0gs2HeIvpreww22Dx0siwZpqiK
- 1H1qalgbqD_wwwPg677Gt2fwHYzBY_TWujdRo_yN3BGOQadbXF4ejGosnmyiYO3aFIdRS36PucGf
- b2l656Yi2xcTRQZup7zrXxWygWsE5TSi6tz96weZfBg1WxzXNCaqGLwxWHCte8fxiTDNCI8hL.Uw
- 8qEn4urXjGZOJJEspBghyr2iP9hQYWwBzToHXVz1NxTCuFt7xyW1gp2jAhI_NvTsoIp1mjNIV1yS
- _gI6yVMIYx8tmjl0N6mUdEZk.UQY4Y1ongeYPFxheSavawmwLtmHF4b1kyCaBTQZR1qfsxzBUAyP
- f1J2ga42REj7vlwPrBJob5Ti.I9Oey2nIpmsnzIbP_J_YpNVXJ0ikekPERd8ByBCiPohN__Pe9fS
- 5QOO_3yqaWCvxyJJhR0Xo2DLVWvQimTLh5XS06dan8Cw5ZV4CUIQaGIVykvK9gJv1D9WivPrV21W
- 8W3yM2OGMqXcY96LDaDQcYJQCXIeQ7cHc0CR_ZUXF
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: e1d0fcd5-045a-4e77-bdfd-c6b6751ff35e
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic306.consmr.mail.sg3.yahoo.com with HTTP; Tue, 22 Dec 2026 06:04:49 +0000
-Received: by hermes--production-sg3-5ff9d6888d-6r2wm (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID fae496711518836824d7d5794d5230bd;
-          Tue, 22 Dec 2026 06:02:48 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Yong Wu <yong.wu@mediatek.com>,
-	Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	iommu@lists.linux.dev,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 0/4] iommu/mediatek: Add MT6983
-Date: Tue, 22 Dec 2026 11:32:36 +0530
-Message-ID: <20261222060238.34499-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <c742ec86-f7d9-4e5d-8131-e30034332af9@kernel.org>
-References: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com> <c742ec86-f7d9-4e5d-8131-e30034332af9@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=TtFdxAGd
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jtl9H6GXlz8XrrJ;
+	Tue, 22 Dec 2026 14:10:27 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1797919827;
+	bh=cSUUzhazBvnpfoJfYeui0sIVCDQd/Tgh9MJ/uBYAeVc=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=TtFdxAGdS45UZMvgB9zMiu0KEP8tdjioO/bob/9jZs+jMd8udQw0eNZKErnPj3uQI
+	 HmgHoqesRV89oKeDYbIAD6oK9U+kbLROLSxYimRffn6H4Nl9WwSHsyrCHXgwEdyUox
+	 2xL8ewNHG/AfrUB+i6xMg9UGB94/1BA1JDPz3dW00rG+wLBN0CPRlMJbcR5WSA1/My
+	 y3ogY6txwupAVgGKTAAc/vy5bg+yp54Sg5PTKX63xWh95rbtgub8ssKPNs/kFsfR0P
+	 jHjo8ble2Usm5r3e+ytPcL5pIa1OyueC9/TBlz2tqMEj6uiXMGPvGwjAtpMNJhcfXs
+	 O17Vqh/bIyKHw==
+Received: from xaxapp04.zte.com.cn ([10.99.98.157])
+	by mse-fl2.zte.com.cn with SMTP id 6BM6AIS4017033;
+	Tue, 22 Dec 2026 14:10:18 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp01[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Tue, 22 Dec 2026 14:10:20 +0800 (CST)
+X-Zmail-TransId: 2af96b2a144cc31-0559c
+X-Mailer: Zmail v1.0
+Message-ID: <20261222141020220SRK7hR1a_rruuYRcca6xz@zte.com.cn>
+In-Reply-To: <ayKLRbbR-WkBauwG@infradead.org>
+References: 20261215202321957gMPzwzHLKudZhnVRvhNPh@zte.com.cn,ayKLRbbR-WkBauwG@infradead.org
+Date: Tue, 22 Dec 2026 14:10:20 +0800 (CST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,13 +72,33 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <hch@infradead.org>
+Cc: <cem@kernel.org>, <linux-xfs@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: =?UTF-8?B?UmU6IFtQQVRDSF0geGZzOiBjbGFtcCBYRlNfSU9DX0ZTQ09VTlRTIGZyZWVkYXRhIHRvIHplcm8=?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6BM6AIS4017033
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Tue, 22 Dec 2026 14:10:27 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B2A1453.000/4jtl9H6GXlz8XrrJ
 
-On Mon, Dec 14, 2026 at 09:09:44AM +0100, Krzysztof Kozlowski wrote:
-> Any reason why two subsystems are clamped together into one patchset?
+> Overly long line.  But I think it would be good to factor this into a
+> single helper that also brings over the comments from the statfs side.
 
-No, only that the IOMMUs use the SMI at runtime. I'll split them in v2.
+Agreed. I'll send v2 with the clamp factored into a shared
+xfs_freecounter_available() helper and the statfs underflow comment moved
+into the helper.
 
-Best regards,
-Venkat
+> Also can you wire up your reproducer for xfstests?
+
+Yes. I'll send the reproducer as a separate xfstests test that checks
+XFS_IOC_FSCOUNTS freedata does not exceed the filesystem block count.
+
+Thanks,
+Shao
