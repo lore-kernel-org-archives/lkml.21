@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797960978;
-	b=MbtqTM3AO6MnfPd9lblGs9pROys3/SmximqymknpyDFr5HqiXar0XKuPUSajRnHWtRXB
-	 sUCug29A1bZprpnBc6hTk3Z7eA/HOddYMt/74P2P9E4Wi3WiKZAQKFoMOod9L5/UOpvcY
-	 zEAX/G+c5eiXHz2jex8svKxSBfTWUCmw6Y0Ut32fhzqC9IE+dErW6rzAT42LnhFGhQ1Dc
-	 8BrCzCSCnI+tQZKINFg/utVdFYJgftvmFfTZlWUPXyRfh1B1rbgVZQUxFnqAuUuUGOy4I
-	 hhIs8xp4fbU0LRb2SmDdtz64/zRxzSiWz94/k15zJFlj0KPN5z7Rm/2RF5NqBhuL71A==
+	t=1797961036;
+	b=bXStGNyCKZXQVnE5LCXUHlVlyxt75O49UgjXV+0s9oDDO65jrju/Bu7l1iGCBYe4jn4v
+	 xflG2mi4DbLWrJyGc1/Ywl1z+cz4NMKnv+R7vwhOvSIHFH2YBX/rkxbVwvO5LJVA+cuxV
+	 9c+KjerJmIGdPtNnWIQv+uzU9kbCt7QPntZ+vT5BZfLaXmOhwviy+W77TKXS72DfjaCc9
+	 UoUqTxpb4/h/J0z+Qv5akGwTIJk5aabYhACh4mk5gOaR3eHZJveddikthZ+do52ggvU/Y
+	 yKX8EEx3qXReo4L9UtoSHPYb2DgzGD8Tm/3by2J+hgrsNoxs/epA6SNPxG7wjGazadw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797960978;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=n3RHDFPhy27OVSnLbyf74n0s9Rj+DfmBgR3VtfYM2CE=;
-	b=sIiMu2QMG224DMD3CoF3U5S214fP+YZCJIH+tuN+tpAWwwjlK0g6Qx5lcAeDOroZk6yF
-	 KYOQ5XqDZkTJ5VvB3/3GUDjGx97o1PT6IZNHS0mwF1VrMDVEMC/JHtut09SR8GDd7S/sG
-	 mLPtoP+8N3fc8qYy+dBm4fBMSPsO7/gzpdNU6n8BauUZBZkTnygMi+PYi7J63aIem9KwI
-	 igXsHfS4ii9E/VlI5G/sQbXH6Pu1/e4qQgZYD52yY3v5sTHz7E1sNcYWPkAmjdoIpJFti
-	 Z6WN6YRNIoKz7sFAwSqmEScRTRWvmmndAwRvuzj55X8KZKZ4TZCSGB7XXbomTIcTVlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797961036;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=gttTlly2Q6IOyW8OL3ioAvp65o5VXJLgwc5Yi6HgLkM=;
+	b=b16H9tUYr82fJkXqBOdKVfxBGj0vJHCEnHp29aVfvIw0yNIaaqQQy+P+gRSaUoPqs2cq
+	 NwQ2OYSLBppwQNlvJVPpKk0OAxq00HTmawIq456Sr6d9HznYM21YZkLAEsLRpt++UNrhc
+	 m5ogDDI1tRpUyK+7NxQjaJIh32ia2QqsPeu/WOS1NBAkmUbCEuOb4RdLICY1as5Eb9yh3
+	 ghkF4UOfa3Qn8WVDvRuN0dVpjW8lsPyZfvKOzOWf7606FeszY8l7AlqjlB8QNmBZJGkvQ
+	 dIxIxS/mYWhLcqp/5UXAmhr1DAKYOXreRklWVfHBpMlyNZK5Jqi49sVWWgSRXVRLRYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HrcdoT+3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RxakikYC;
+	arc=none smtp.remote-ip=109.224.244.18
+Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E4C606A31A;
-	Tue, 22 Dec 2026 17:36:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42AB8606A334;
+	Tue, 22 Dec 2026 17:37:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42AB8606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HrcdoT+3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4CBE1F000D9;
-	Tue, 22 Dec 2026 17:36:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797960978;
-	bh=n3RHDFPhy27OVSnLbyf74n0s9Rj+DfmBgR3VtfYM2CE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HrcdoT+3uYKQLJHFfqxi52YDXsNXv8kOuyzUoyGd8EYuLz5lCuoALALtSxmhul47u
-	 GmVgQ79rsI7zSgjIcV/31y1Uq/Hb53RimRDx636kMfXe6RJQqf1Fs7PUERqErqeNlk
-	 /8Y90EjTIA+GEZ689UhebpZG1p1e1Bpesw5qyhV1TCAGNDDW8Jaocd1bi77LnNmOLf
-	 nPhJufF9ueDitZcAFB5p+wRctx/Ko4GrSCV4lAQn1zJsScQrOFSUurn7fwDWCQ0zdI
-	 r8IVRcBjKqXstLNz5Pc5Dk6VqAts5ZKXsRg1qSfmqYL4nxUGCqekgiy1rgRcoruURn
-	 qOiPKRAFn5A3A==
-Date: Tue, 22 Dec 2026 10:36:14 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>, Mark Brown <broonie@kernel.org>
-Cc: Greg KH <greg@kroah.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Markus Probst <markus.probst@posteo.de>,
-	"Rafael J. Wysocki" <rafael@kernel.org>
-Subject: Re: linux-next: manual merge of the tty tree with the driver-core
- tree
-Message-ID: <20261222173614.GA3797562@ax162>
-References: <axwLU9vcC7BlIzTi@sirena.org.uk>
- <DNPPLVQ5T61Y.15HGFYJZT0NGA@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RxakikYC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797961022; x=1798220222;
+	bh=gttTlly2Q6IOyW8OL3ioAvp65o5VXJLgwc5Yi6HgLkM=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=RxakikYCxBaQ/GqNc+3sYESDTmBHGBo4MaQX/BSKSyjvzRC9uTL8NxFJ75vB+BPJ/
+	 NSM4YjirS0FXPcQIqTBGERAfoIB8wRCXEGJIgz2sfVGvtaQsI3g+MWoGoebwFUrN1g
+	 WMvx/F2ke9SPcmnx4R+/QhtTkjUYoUxFKnJsIyCD0rG6Yyni7JBmBUPQpeBD4wl38d
+	 3sDIq8gYhp/WJAUaYW293Ni7AMDurzeXpnkf6oIfxdyFuYRKvYdoqf/k3WFq/qFU1W
+	 E2Oh+IdpBQhTKxwjAJ8Td/5KN8wsD4eTGsKmBSuKwXgLIEuHDG8vpcHDr1qFZ1CS+E
+	 lxfs54kSsMe/g==
+Date: Tue, 22 Dec 2026 17:36:57 +0000
+To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>, Herbert Xu <herbert@gondor.apana.org.au>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: "David S . Miller" <davem@davemloft.net>, keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
+Subject: [PATCH] crypto: asymmetric_keys - fix OOB read of PE section data in pefile_digest_pe_contents
+Message-ID: <20261222173631.2649876-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: c3b56bf05ce5264b11cc9e02c8c317a5af2ba0d4
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,96 +61,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNPPLVQ5T61Y.15HGFYJZT0NGA@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 20, 2026 at 05:43:55PM +0100, Danilo Krummrich wrote:
-> This resolution seems incorrect, please see below.
-> 
-> [...]
-> 
-> > diff --combined rust/kernel/serdev.rs
-> > index fd998b68b74f3,0cd10dedd171a..0000000000000
-> > --- a/rust/kernel/serdev.rs
-> > +++ b/rust/kernel/serdev.rs
-> > @@@ -81,6 -76,7 +76,6 @@@ unsafe impl<T: Driver> driver::Registra
-> >           unsafe {
-> >               (*sdrv.get()).driver.name = name.as_char_ptr();
-> >               (*sdrv.get()).probe = Some(Self::probe_callback);
-> >  -            (*sdrv.get()).remove = Some(Self::remove_callback);
-> >               (*sdrv.get()).driver.of_match_table = of_table;
-> >               (*sdrv.get()).driver.acpi_match_table = acpi_table;
-> >           }
-...
-> I think the correct resolution is to retain Self::remove_callback, so the
-> resolution I came up with is:
-> 
-> diff --cc rust/kernel/serdev.rs
-> index fd998b68b74f,0cd10dedd171..c60a2e9d4738
-> --- a/rust/kernel/serdev.rs
-> +++ b/rust/kernel/serdev.rs
-> @@@ -209,6 -172,24 +172,11 @@@ impl<T: Driver> Adapter<T>
->           })
->       }
-> 
-> +     extern "C" fn remove_callback(sdev: *mut bindings::serdev_device) {
->  -        // SAFETY: The serial device bus only ever calls the remove callback with a valid pointer
->  -        // to a `struct serdev_device`.
->  -        //
->  -        // INVARIANT: `sdev` is valid for the duration of `remove_callback()`.
->  -        let sdev = unsafe { &*sdev.cast::<Device<device::CoreInternal<'_>>>() };
->  -
->  -        // SAFETY: `remove_callback` is only ever called after a successful call to
->  -        // `probe_callback`, hence it's guaranteed that `Device::set_drvdata()` has been called
->  -        // and stored a `Pin<KBox<PrivateData<'_, T>>>`.
->  -        let private_data = unsafe { sdev.as_ref().drvdata_borrow::<PrivateData<'_, T>>() };
->  -
->  -        T::unbind(sdev, private_data.driver_data());
->  -
->  -        // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer to `serdev_device`.
->  -        unsafe { bindings::serdev_device_pause_rx(sdev.as_raw()) };
-> ++        // SAFETY: `sdev` is guaranteed to be a valid pointer to `serdev_device`.
-> ++        unsafe { bindings::serdev_device_pause_rx(sdev) };
-> +     }
-> +
->       extern "C" fn receive_buf_callback(
->           sdev: *mut bindings::serdev_device,
->           buf: *const u8,
+pefile_digest_pe_contents() hashes the data of each non-empty PE
+section using data_addr and raw_data_size taken from the section table
+of the untrusted image. The parser bounds the table itself but never
+the per-section fields, so a crafted PE can make the digest loop read
+up to ~4 GiB past the image buffer.
 
-This resolution requires undoing the removal of .remove in the first quoted
-hunk above, right? I see the following/warning error in next-20261221:
+Fixed by rejecting, with -ELIBBAD, a section whose data_addr is not
+inside the image or whose raw_data_size extends past its end.
 
-  error: associated function `remove_callback` is never used
-     --> rust/kernel/serdev.rs:174:19
-      |
-  126 | impl<T: Driver> Adapter<T> {
-      | -------------------------- associated function in this implementation
-  ...
-  174 |     extern "C" fn remove_callback(sdev: *mut bindings::serdev_device) {
-      |                   ^^^^^^^^^^^^^^^
-      |
-      = note: `-D dead-code` implied by `-D warnings`
-      = help: to override `-D warnings` add `#[expect(dead_code)]` or `#[allow(dead_code)]`
+The digest loop runs after the PKCS#7 signature check but before the
+computed digest is compared against the signed one, so the caller only
+sees the ordinary digest mismatch.
 
-  error: aborting due to 1 previous error
+Fixes: af316fc442ef ("pefile: Digest the PE binary and compare to the PKCS#=
+7 data")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+Reproduced on a v7.4-rc6 KASAN build with a test module that calls the
+in-tree pefile_parse_binary() and pefile_digest_pe() directly, bypassing
+verify_pefile_signature() and its PKCS#7 gate, on a crafted PE
+(pelen=3D0x400, one section with data_addr=3D0x3f0 and raw_data_size=3D0x10=
+0,
+so the section extends 240 bytes past the image).  The parser accepts
+the crafted section table and the digest loop hashes past the end of
+the image buffer, which KASAN reports as a slab-out-of-bounds read
+immediately past the allocation, and the call returns -EKEYREJECTED.
+With the patch applied, the same input is rejected with -ELIBBAD
+before the out-of-bounds bytes are hashed, and the KASAN report is
+gone.
 
-  make[4]: *** [rust/Makefile:839: rust/kernel.o] Error 1
+AI Disclosure: An AI assistant was used to assist with the
+analysis and testing. I have verified the issue, the fix, and the
+test results myself and take responsibility for this contribution,
+per Documentation/process/coding-assistants.rst.
 
-Applying this resolves it for me.
+ crypto/asymmetric_keys/verify_pefile.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/rust/kernel/serdev.rs b/rust/kernel/serdev.rs
-index 74a7fbbd4968..c60a2e9d4738 100644
---- a/rust/kernel/serdev.rs
-+++ b/rust/kernel/serdev.rs
-@@ -76,6 +76,7 @@ unsafe fn register(
-         unsafe {
-             (*sdrv.get()).driver.name = name.as_char_ptr();
-             (*sdrv.get()).probe = Some(Self::probe_callback);
-+            (*sdrv.get()).remove = Some(Self::remove_callback);
-             (*sdrv.get()).driver.of_match_table = of_table;
-             (*sdrv.get()).driver.acpi_match_table = acpi_table;
-         }
--- 
-Cheers,
-Nathan
+diff --git a/crypto/asymmetric_keys/verify_pefile.c b/crypto/asymmetric_key=
+s/verify_pefile.c
+index b83d1f1e19a3..a05788b91ee2 100644
+--- a/crypto/asymmetric_keys/verify_pefile.c
++++ b/crypto/asymmetric_keys/verify_pefile.c
+@@ -297,6 +297,12 @@ static int pefile_digest_pe_contents(const void *pebuf=
+, unsigned int pelen,
+ =09=09i =3D canon[loop];
+ =09=09if (ctx->secs[i].raw_data_size =3D=3D 0)
+ =09=09=09continue;
++=09=09if (ctx->secs[i].data_addr >=3D pelen ||
++=09=09    ctx->secs[i].raw_data_size >
++=09=09    pelen - ctx->secs[i].data_addr) {
++=09=09=09kfree(canon);
++=09=09=09return -ELIBBAD;
++=09=09}
+ =09=09ret =3D crypto_shash_update(desc,
+ =09=09=09=09=09  pebuf + ctx->secs[i].data_addr,
+ =09=09=09=09=09  ctx->secs[i].raw_data_size);
+
+--=20
+2.51.2
+
