@@ -1,107 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797977669;
-	b=J0pXznSlJXHHnXfbeNtJRwEQOWTPHiJWRTIHerPJBsolhbyIzaLneesUeyNcVIC0WK+4
-	 t8nUXqB43cv5lPnN/KkBPtMVAdr66m/BPQGTZKIBK9tmiV96BbvZtjgvCVn5lzFdMUAJa
-	 VfIzSz0lWtiHEsUv4fH1XrQsnrj2peo6oi1+ixIw18wsd5BDUZ7AoYvxAyRxWFu6EweOQ
-	 PpbedHcO8zGw9/YXUUPxS5Apq++gCj5NABXfwIa6fBeag1rWHGvOSWrwdSzOc1xPNUw3n
-	 PqD3E0sJtw82hbciLtqno6a+TwYmDmOTDhnV39Uf+KNsZedPM56elGFHcjofcA5lCFQ==
+	t=1797977700;
+	b=sPeEtujSi/ppS8PYOA71/f0QNIsfVbj5oQtKkDpjkWN6g/80QcV0glo4Lav1lRJMPTQS
+	 PHPkdf9UGIp/4pU0oKHyorIfqCn3fQ8y6pVplS4u/XpXxTrPvCpgro19KurjILNQwViOy
+	 11AqRiX44gVZA9lMj7GwYNRjOCwkTYe/EtKDb8PtZDTkJKeEX1npd0hRLTjv8OJvFWOsw
+	 X8q82/6i/VFqyBoP/lDaw0t/Ugragoy1/+mHeCVtJhI30omDsPchjteN65RTa5SCac9Jx
+	 mIdpB8fr/kNRuIssrzvvvtl8VQ6ONQ0xxi/AzzzwPqdWqGL2iqsmwaUri2GIXV5a+Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797977669;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=t2aHvh/CtE/KhutBgVM1pwskvXwSznThBLgwgvrvCyc=;
-	b=3REboSz9lvPkBZXPYvmkT9lYfacF63rKI5WGRCP2E9cqn//GTh3IN7I590RVktdUWVyK
-	 nqgcu6h36ODUxufgdCfRyImF7E0rJm6IyvnEXxHPbDWe5cmBq1CWsaOJtlaoZSGSs6EWV
-	 3ApmaZHvrFhzgRq43ct5r09I0fEsKP/tNKMBOfJxCVPef7JGRglF0D8cE/8S3SadEsvuk
-	 FIwvT/9Y1RAAZ22Cy9xa2XFHMFrkcwpkp9QJazOcBklRTYAh5OXlicx+udez+HRRerp49
-	 Sh1CBXMJj81sEA641F20/XdpgFfewBubno6sVaewL4R5Yd7MoV4U+8V05zifgqLRaug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797977700;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Fys/NJ6HlaUSExTP0Z2ihMmA0u8bZJ6hwtNlufXE5N4=;
+	b=Oom0m6MoCv2s7JoDs6ox5ljZh4/hZ8ZVaR5t2zCF6zbifzKVWyujSjxI3FH0CwKMbUOk
+	 o+cAFPQN7CQpufdITUiw4pDwGnTwNKEPeamDvEXDwQllpRmubgAXAKOoMkDQ+R6ttU65g
+	 hjCNeKs1HkZqFvigvATgZfX/xpUOc90656I1zNhUxvPsR4dMn6FRTD0G3KTPU9mu9W9DU
+	 yPUOcuunN5+Mkz5xOCg//+kV4oi59KSk+soyjYgbTSpxC1ML7wlCwR2M9WapT1uIeTQTB
+	 Dran/+/Z8I+ngttygWcB04FPA4uFeWpmRSM3mM3/vOIUaslKxeZLb0WRl9yMN04AekQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tle.id.au;
-	spf=none smtp.mailfrom=tle.id.au;
-	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=DHVfGQHM;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YdRIA9JI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A86FF606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:14:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A86FF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tle.id.au
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tle.id.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B2D606A31A;
+	Tue, 22 Dec 2026 22:15:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=DHVfGQHM
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f723cd65f8so7948185ad.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:14:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tle.id.au; s=google; t=1797977668; x=1798582468; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=t2aHvh/CtE/KhutBgVM1pwskvXwSznThBLgwgvrvCyc=;
-        b=DHVfGQHMH/Pyioed5xmvium16Otr0OjfAzRVV7kbyzc+IPO+mkS/22bM0GckQKn4jR
-         iASD2+mw2bfYC+VJ41xKIXqPamJAD9QXYCi76y7MhnjRBXd2qSYbf1iLjiGhj5rfh68C
-         juX0k1BoxejJMoYDrL9LdKLlK2au8wd2nBYh+Mx1WlFAQAYw5V+fEq17fJyt0gUpF9ns
-         Wga1Mx7R+eczDDMfbMAocLRbZFGQ1VWobtDVnvWprtvvU7lx+WGKnOnObpCGWZ0m4hUN
-         yYx1AFWtQfXyXSCRq6Re/JsYpTDE06WhnFeyhEIvTz2Ze3q+Bh+zaqI6h1LwStE13p0K
-         ZobQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797977668; x=1798582468;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=t2aHvh/CtE/KhutBgVM1pwskvXwSznThBLgwgvrvCyc=;
-        b=n1tVFPQtREF5BAx0LZwgncOQtCtO7UiK6vtYHQXTYEfCGAJK5udOwLpM0NyJqDd+PB
-         DnFVpjU8NTFkoYEcU6U1wtTdEfGLjVeow+c9hFh0KSbzGespZquPxKgiGANBrzzvjShz
-         QnMdacYqeCMCIKRry7Ty5Ys3pkVDX5VK1OsffczURQOu6UEsEi0F9OMZmwUBymk17Yxd
-         2v28HVNku7xwXrWd+R6dMtBTjn+pmc6rCLpaYkY9SaqsRZBkf2UtasUgGOUp8REu0z9I
-         jVpOxnNbPzoCivd9bd4JPBSERUcBz6VJuB14B3CcX6/PTLRF1nzdG+RgxkgU4GEgLa1y
-         qXkA==
-X-Forwarded-Encrypted: i=1; AL+hErF3vflRyR14El34j5291j9S4IAEKDauHhIRw1HneLUsGamZ4cMT1IpRWUoMiWhiN3F8ZgxYWmq2pohfBfE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQVvNCdcWpqVB2U4vvwaPU9ktFd3NsufErZZ7CBwJQI5Qn3jAG
-	5s8cv1s6QlVuhLeVk2nT5svxUPu/lMlZ6wIgza/IzVnowh+7smKjOYQywUynqkeeaFI=
-X-Gm-Gg: AZFdTZf1BmR3A0K12jiusCff7TH0vW6nuuo8zlKfarS5E1J5WkJWnG78FoRa7uFdgGq
-	01eLiiYRHWDROzrmvF4dGOrDXaZQO3uHL8nRM2+MdIVESsrt1Kzha+1I8mBu4ytWSxfaAbSVU0/
-	AbLr1FYRHDy+jgRzFS+uV9Thou3cAHfDJWVmEPjClgHaEK0VrQPoc5BgYzp9xLhJdi4e/7i2JDy
-	3eKXhhEnFJprxGGeCEwxGNz7xF6LzypJl1nq+yEztFFBAjNYykcE+MD+mjAkwRi6SUOpx3j7b5q
-	tAXUMF37I6qkNUe2/FWsqMIHy8QiLtFdbsYYCs2Pfh1HPo+25P6Hho/Zz3+8KVEBuVzdSyOOoDk
-	XZ0JS0JV6/0Pz9KCYvW2dyiDsW+p6VhXP7McupHdywp2xfcxDuDGs9L/CPTaEdxShPlFt1UOfJl
-	Cb5oOmXmKK/7FYwiwbjRHlP2zqBz1raOPs1o3PO5Pz7+IbHHNalFWtLVg65NljT5KqCFYm/V32k
-	T+Qiz1lygbrzAzdafy8e79o+bnECLyv7uaXXQOdlyQK1V/FZywyt1gsFEClTE3rtXU4QGxqXOoA
-	Usq8R0sCG7y7lHOnr81AkNv1ilOsYn46luop6Z1B/79b3wczeWok02c2Nk0sg+2hsf++wFrgxhj
-	FyRDAH/DzEHMbqDAQtwaSOA33BfVaj5Lc7IZNY2UIBEIBIIzGX4du/L8GlnRjP0c6VZCRsVoz7V
-	99AkhEg5nyyFAmtDw=
-X-Received: by 2002:a17:902:e746:b0:2f1:4a3:253f with SMTP id d9443c01a7336-2f7659e9d43mr31099715ad.31.1797977667780;
-        Tue, 22 Dec 2026 14:14:27 -0800 (PST)
-Received: from MacBookPro.lan (2403-4800-34cf-9200-a4e5-8a22-4475-4a35.sta.dodo.net.au. [2403:4800:34cf:9200:a4e5:8a22:4475:4a35])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f712e37061sm62775355ad.16.2026.12.22.14.14.22
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 14:14:27 -0800 (PST)
-From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-To: Arnd Bergmann <arnd@arndb.de>,
-	Christophe Leroy <chleroy@kernel.org>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Segher Boessenkool <segher@kernel.crashing.org>,
-	Julian Vetter <julian@outer-limits.org>,
-	Madalin Bucur <madalin.bucur@nxp.com>,
-	Sean Anderson <sean.anderson@linux.dev>,
-	Andrew Donnellan <andrew+kernel@donnellan.id.au>,
-	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-Subject: Re: [PATCH 1/2] powerpc/io: Use machine word accesses in the I/O block operations
-Date: Wed, 23 Dec 2026 09:14:17 +1100
-Message-ID: <20261222221417.35206-1-8@tle.id.au>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <f32dbfd8-f1f2-4f79-96c8-c68cb56f3420@app.fastmail.com>
-References: <f32dbfd8-f1f2-4f79-96c8-c68cb56f3420@app.fastmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YdRIA9JI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AE4F1F000D9;
+	Tue, 22 Dec 2026 22:14:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797977699;
+	bh=Fys/NJ6HlaUSExTP0Z2ihMmA0u8bZJ6hwtNlufXE5N4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=YdRIA9JInkYy9GTDsscYBXWSJ09HgdyPv7MmiSsJdUDdSzGrHkUy6ZzZj34kKyArp
+	 TGPQ+caND74XZNzR26xw/1IjXURYbdOhMLx6hotaQyx0ytXUH72ViUtrPwTjEZzm9D
+	 0BtYHhmvOVJzV57ZHblC7AfsvmNrddyNHlFXpvaDIozRu1GgS4upJXRVu2E7iCFMj7
+	 M5P3Ug/2oWZTi3ocsMFEThboXz+wvhr++Q4jiBrtZTQexoiNtvd/Jbm/NYEL65Nv8L
+	 NnNT4OkuVfHszF0jWhLd2UjaErkIOweJSz4zp6nA6Mx2DVr8oSQcLhrKI8WcYh7mxJ
+	 tb1Gmb8fX/XIQ==
+Date: Tue, 22 Dec 2026 14:14:58 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: "Rao, Nikhil" <nikhirao@amd.com>
+Cc: "Nikhil P. Rao" <nikhil.rao@amd.com>, Brett Creeley
+ <brett.creeley@amd.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Eric Joyner <eric.joyner@amd.com>, Abhijit
+ Gangurde <abhijit.gangurde@amd.com>, Allen Hubbe <allen.hubbe@amd.com>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH net v3 0/4] ionic: fix register reads racing the BAR
+ unmap on PCI reset
+Message-ID: <20261222141458.723e154a@kernel.org>
+In-Reply-To: <3373579d-4cc2-4189-ad9e-f97adae09012@amd.com>
+References: <20261214-b4-pr60-v3-0-2dacf1c4d348@amd.com>
+	<3373579d-4cc2-4189-ad9e-f97adae09012@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,51 +65,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 22, 2026, Arnd Bergmann wrote:
-> On Tue, Dec 22, 2026, at 20:44, Christophe Leroy (CS GROUP) wrote:
->> According to kernel documentation, memcpy_fromio() are guarantied to
->> copy data in order, see
->> https://www.kernel.org/doc/html/latest/driver-api/device-io.html
->>
->> So, unless we can make sure that this function is only used with guarded
->> memory, the eieio is needed to ensure ordering, no ?
->
-> - using ioremap() and memcpy_{from,to}io(), you get guarded (powerpc)
->   or device (arm) memory and the accesses are strictly ordered
->   internally and no write-combining or prefetching.
-> - using ioremap_wc(), you get a non-guarded (powerpc) or normal
->   uncached (arm) mapping, and you get the write-combining you
->   asked for.
+On Wed, 16 Dec 2026 16:39:36 -0800 Rao, Nikhil wrote:
+> On 12/14/2026 11:49 AM, Nikhil P. Rao wrote> Patch 1 clears and sets the 
+> device command registers under
+> > dev_cmd_lock and takes the lock in the two readers that did not.  
+> 
+> Patch 1 conflicts with 243b74542587 ("ionic: make the command timeout 
+> per device") in net-next, in ionic_vf_start().
 
-Thanks both. If I put the two together, what is left open is one
-question about the architecture, which I cannot answer: on powerpc, are
-accesses to a guarded mapping made in program order without an eieio
-between them?
-
-If they are, the eieio in _memcpy_fromio() is not needed for ioremap().
-For ioremap_wc() the order is not promised, and as I read the
-description of eieio it would not give one there anyway, since it
-orders loads and stores to storage that is caching inhibited and
-guarded. Then patch 2 is right.
-
-If they are not, patch 2 is wrong, and _memcpy_toio() and _memset_io()
-have the same problem today: they have no eieio between their stores,
-only the mb() at each end.
-
-One data point, for what it is worth: the eieio after each read costs
-the same on an ioremap() and an ioremap_wc() mapping of the same BAR.
-
-So that patch 1 does not wait for this, I will send it alone as v2. It
-keeps every barrier the code has now, the eieio after each read
-included, and only changes the access width. v2 also fixes a problem I
-found in v1: a block that starts or ends half way through a 64-bit word
-was accessed in single bytes there, where the current code uses a
-4-byte access. I will send patch 2 again, on its own, if the answer to
-the question above is that the eieio can go.
-
-Christophe, about twi/isync: understood, thanks. It is the sync in
-front of the access that I meant.
-
-Trung
+Please respin
+-- 
+pw-bot: cr
