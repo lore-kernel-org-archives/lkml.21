@@ -1,96 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962834;
-	b=nxNldfv3JAFIDYlq1mX4kvXoiisNQL//Fhy36O8Pp+qyGmH2+/82ps1JKj89KARF/v4I
-	 tGn3cUD3kWL2jU2h/3WMThVqrAEs4qNk4kFzFruLybOiegohXuxH2Azi5eKnOy1k3UqkA
-	 e2N7w282PEJqK9GtjMHNvRO+f6lqsPo610fAvn8GuMOUIcya0CGCWbG+1UEn6NlE2lQde
-	 8au2YF5QWhLlGAdeTBH7q/4Mq094es21IvD3l7+wvHSM0MMbf9gUa+1CLtdnH+wYva+MI
-	 BGYXSr1Bl+unzsrdc3eMZQwbvtgko1VxYgz2AU/zy+q+bd+rS9Nz5rgDw1epu5pszYg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962834;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797962869;
+	b=lSts9C8aEjtf1bDCES3fBe/Eiw2gZ54SR1mZZPKw04iyoNio95VuX4YQcOMCDAxp7ifI
+	 KC1EkXBl5lHJFluU8qr2+Hc943MFhW5ZiY3SwJQVPr6XVSg9EjChcxZgOMs2qghHpbYQ6
+	 /KpnveIFa7TyPnjyRa/6hyw2E1Z//y9YGMqESxxOQJW3PGj8JRMSOe9EubB02vt3Xf4lv
+	 XpPZgJd6JPrduuEnFNZjIsRI/rMoX5QPhjF572Gw0smeMiSoVHoH6YGyCwYmVqBLcfkzB
+	 UeF+gWJlP+T8NaAp3nMpto5sVd9w4pqzqaVp9jHBlqeuC3ayI79hDGMHaBKRPpkFNTQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797962869;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=QBBjsJaKj10i6edqWY8eKT/OqRRq0055JovIA9KuqSo=;
-	b=Dgs9Jl28Qpa/3w9LHoGyEBu/CdXuWC+TxOeYgcb5HNLzLZQtdT9163q2sW/N6VWEDvlg
-	 IiWBVkk1jElZ5Ct3h4RjPAnm2SvFr85nEk6t+C4gZiAhP2R6PbwJE89PwpiCVXx9mQPaB
-	 CU9OGDP1oV4YMnGGq3C7g/xILkA1yYwgklZ/sVK4ChXmyEWOfC6UKiCuwE+nhVwMG+Zhw
-	 52Rq962GyeziNqHglzi3oAk/k+gDp/ckkSd9P6p6aMPomfDU5v6ebLxL0JMxvAacE6LUa
-	 5tFReZbBvufHcVaJpZrm4nPYeDIc4uCn9ngocmjMdgc6hBo4aYtqjIINSDT/4lRt4TQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=woj+TeEVrF4O3hpntqSgl1YjlYNi4UDwUXzhCaXQCHM=;
+	b=vFZD0MgdEuOUTGitP5MYFllixN+Jae6mJHqZV1Mr1le5XD8Or8igX/JcrY01hJXvuBZV
+	 uS33aBA1/1Pnpv/F6Uj0aQEgEE7+7kzt6nc0q02ucZgg6TuCPo6mxuGbNDZGEAeVYt0QN
+	 6j51YCj4kYjgzE+qtzvq6mG7NALDK00xXADWgmI33en06AwsArEqHtm/MBkiqRrVXEWoA
+	 JeGlZllLz4C9GMbBiaLukv3CjAPzPJxmUaKRnCa8gHLTToh2KiiGopPbbOdhdES1swiP8
+	 xQ//DaOno0PNbktE6xgyVkysEG15iRlyN5nF6aNExjOKIT0sfVwiBKP9SqCzwyXOdJw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mfnQ8oo8;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KSdquRzQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.41
+Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com [209.85.217.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07811606A337
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:07:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07811606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FAE4606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:07:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FAE4606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mfnQ8oo8
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4efb90d8790so687754f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:07:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KSdquRzQ
+Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7db23484485so285044137.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:07:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797962868; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rrDl2CS7QSAXBDFBm/zxOixeSKQj3wkymFTsm9fRAy2mVz4PIb7SEp4fBQSzo8qj6H
+         c+FwlTIaqb5+5KlGoIp/oONezdQveT+oKUvSc6//yCzTfWEYGxWTtILky29jPGHFa34l
+         HZ8ADG2jHamdFohDH08u0lvNTnpJmTkjvauGivmXzxGEe5sijcbIrbzF7Q5V1CGg93DU
+         gRWGMTUlUq5MCcn12GEMAXnC8zFSltsV0dT9wKIOLzOOqsC1pV6TZV2zYTCc3ie4PCs0
+         qrtyqeWsWIFfnUtRheT9zbz1iefzLz8NvqojVRnj2SBre1p7sC1I1w2J8p/B0MKYY06K
+         w3Fg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=woj+TeEVrF4O3hpntqSgl1YjlYNi4UDwUXzhCaXQCHM=;
+        fh=1F02RNfuRXuYH/zDlYaVDeHRe/NA9x4+Bw/tnvDxsuI=;
+        b=AcjjnkPGcS8ogzIA9PBQ4gJ0Y8o8UVcrh5hwjDsGqMSDmTx+WwDEDMZHjh83EEInpU
+         hnd1TEgIHw4jG165DBrNGYeotEZ+TJPIEgdqsHDGiyNG0ImySPJusIjO6a/TlMeoHLKo
+         gU0JJvqaKWIzShvjh+x3Jc/11iD2X3gE897w5HIsqwgNa54JsfLrH1QexWeY0WPAInNE
+         /dVHaAdkvooP23ACnWZeYa2oj/+LYPwYba3glVJpyYkNeZ2ec2fPvCemer3OcSI3pnPA
+         iEJH9zgJiGQ5OEs3WY3Pn9FKDBYDfOFz/C2JdJYa8k6UGbHrQXVv3wx4cetD8oaEx+7M
+         78Pw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797962832; x=1798567632; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QBBjsJaKj10i6edqWY8eKT/OqRRq0055JovIA9KuqSo=;
-        b=mfnQ8oo8h3ZYgi1uRltbvmClmF87tZ6tJKkarqU4rhFJM6Y8BIz+Ob8uOZLW8hDPTm
-         9v0fJJ4SFFmtmFOT+HDKtiuQM/GU167V3oQlfc68m6RyTedBmYL1lgjitdwcvq+/xHPt
-         SFL6dN0t+D2FzaDdNPC2tRDgh0Q3wA9BW3UES1DC0/M4j1UUWPXMshA0PZ3UiCSId7oD
-         yEwy0/VDcfPd86MLtN/yi4YKCjuqN7mbYqK2T1VIZHNRVX+bORRhjV4PksHJOotae9iv
-         GeuLiK0NCfxZkqdUPwoSLxfy1p1wkDVKBtnKImuv72l2aHRwmBmIZDuY/a7e+KQqu2yY
-         DMCQ==
+        d=gmail.com; s=20260707; t=1797962868; x=1798567668; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=woj+TeEVrF4O3hpntqSgl1YjlYNi4UDwUXzhCaXQCHM=;
+        b=KSdquRzQt6p7eqsbUarWZUMrW+DAu02qi6KajkCRfmT80+GToTd24Dflqa7HvevPyY
+         Xkt2ydj37tLTXcG+MLv14Zo0FYIJvjzC0m5lxS5CvhoAoOGT0xtS3gplAsDmpLd3DhiH
+         wIFYtUN/PMQ6Urks9Uuo71/j2ojv+asF4+og0UQdjtGfZgAyIKOCV3BBX9V+b62ghBa4
+         khE52F5bsmIE6qSNPJ3wHkdiRmNQQZS3bh7QYvpWfNopjhjWbdWQ+QLtZkUEBOnnYSx+
+         s+RpD9s5wEzJNKW+CxzhmmyM6mcSWqnP33ujM79K5h+F6kkqxxdPaKUpCIBm2MD9cj6G
+         jtUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797962832; x=1798567632;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QBBjsJaKj10i6edqWY8eKT/OqRRq0055JovIA9KuqSo=;
-        b=KU2jtY6cjyF/CZnuEQ4x+FOitN7aI+HijJ9ZcbvMC7bEyCeC3gQt2UHRAlXiv7MlpK
-         mLx+8J8wrNlTULOypGnrXoYulhMG+et7s462GQz+j+5vTBIJrTyNdaB0dEpIEyMJMeMv
-         2VxUDIsqBa/q4yicu/gBKUQnVu2UwJRHznTn3KYBzV3GopRjDsWTaySEzQ3G17Crgm/k
-         4Sw12fK75Z1STZTmvic3IhoRPI440cr7WUpiy5aw7u1xNu/O5YYFSTdjH0/rVC+hkSLM
-         4BFbvWTWlU8NNuqhoBF9KSACUo+4e1VCLOkV1Ltzivj5iT77zoGJSPiexOR36TAuu1MH
-         nDdA==
-X-Forwarded-Encrypted: i=1; AL+hErFhIyywhvaLZjJwTFHaykDq0jYJo3syBRecSt1hBfRJllAU4tY5po1S1UDgqbvNJW7bRPqQdW+JVtt43lA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2kXcFDoym/Rdu4dkMPv/r5Ys7bL/eyKXXE8Cv37xzubs+ao0V
-	S8HCtI46i0jMJjep/VxcL5rDQCgVFtixccYP5Hw8cPqIm/YOt+UaX2glNMNzlvLvSQo=
-X-Gm-Gg: AZFdTZc3A2g3vGn+MZWJCBQYepZ8QrrUlX2YnhVuvbu6jBwn4OdmwCQjgQfwbMP3YV9
-	Xu3fZauFAIJ8VQcQKJ/xiePU3QY2RVa0Z4oLygJMWepOVHei9ZDMUsxrKt/hDUrktGFsGSnUmfH
-	2NRPrRkSFhCk9P7hNhu42xB6HLM3sGtqJJqy0z0Yyjsli3d+n/OIm6t4uNrNIbPbwIQFiyYIPn0
-	YicpWk8lUM1Sjg3tjENBhcmrMLG4NfwSgHElWZAtDOysh50X4C+0FNKg5Nas9hbnmK9wYuxUHGg
-	7RjqkXztpIj/a0uB80YoZdwNJzbeht1zkximSKLhM10wtSOTI+1dmmSAc6KgsYzwQoqd3SQsM+c
-	Wa8AzBxJzL7p6bQrwkn/ks7N4uwbyiNF0laZbN5oglB//ckNTl+qd1l0wePClQYvi948wQ6+cqj
-	6f0Vjm7gcommhdq8QBqEIgeqYojcSj0k9lQ5XlGhlpKsOll4owQCdxfTgukcLF1nOp20uU1sb4h
-	gGnuLjqfjDvzKpjcrih5Lrw+02A8gkZyEqEAyHO0HamopouspkxSaH4HxBRADBEFQa0w7QxlnHv
-	vNF1rRzdz6NLgTBjwQFEuMXx9FYKFj1CTK4+ibMnH+InxcJlGRPuCC8IycPUIfqvbOVa2A+dAaI
-	kahGtC3TMcX4zyRZwjfdCBpZw9n6HlXIqGiJzB175J4lBNQQ=
-X-Received: by 2002:a5d:5f42:0:b0:4eb:4466:be3f with SMTP id ffacd0b85a97d-4f00e1d930amr5065777f8f.48.1797962832307;
-        Tue, 22 Dec 2026 10:07:12 -0800 (PST)
-Received: from bazzite.cable.virginm.net (cpc158825-hari22-2-0-cust258.20-2.cable.virginm.net. [86.18.133.3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef56b43259sm24134810f8f.30.2026.12.22.10.07.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 10:07:12 -0800 (PST)
-From: David Melikidze <mezigore@gmail.com>
-To: Alex Hung <alexhung@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 2/2] platform/x86: intel-hid: Report power button taps on Acer Predator Atlas 8
-Date: Tue, 22 Dec 2026 18:07:01 +0000
-Message-ID: <20261222180701.46903-2-mezigore@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261222180701.46903-1-mezigore@gmail.com>
-References: <20261222180701.46903-1-mezigore@gmail.com>
+        d=1e100.net; s=20260707; t=1797962868; x=1798567668;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=woj+TeEVrF4O3hpntqSgl1YjlYNi4UDwUXzhCaXQCHM=;
+        b=zYV+1hu6wD2r2EGA3m6yqZeVfLJUJunCT/2Hpn3tKpvVAtcVBccks6jOn98rRFeHLy
+         tzlYHOuHCBnmLxy7cYDIpflb/dqg1lbkV6RHYUedcImCBo90ImCCsABtkQp1hux9q2KA
+         gX+kwyFx2b++1MYv1f93mXiYyH6YaEzyZiniNCNah7hxKsEsSp4tgvht97XYiDKXw8oh
+         qRYuwF7NdcbKCm3l87/Cledd3KiEEWMy9gibsKu494t0rNl9n4C0iR7nVcs+rKjV6snU
+         WakX8h53fGkQW58vnldI9WC/R0xVMvsWI+MkEL/uUELUchFhXNUpuI6RBrPvHjpNSjTp
+         btew==
+X-Forwarded-Encrypted: i=1; AL+hErE4YzBtqpxTKME29R14L9/XdTMuPSgzCmc3sux9c19yd1RDJ6X0zW2BNPa76E1VcCnobVt7kc/eO1vph0o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtufIuGQk3YfFvKq4INxL607SydzBsgclBUcZFc4otYTdkUkLO
+	kvEFWVtOBYrHibhCZVtU4X1KMXUZBJVr9lEvFEVX6tTz1h9rVh8Koe5gRirrcKnfkL4MgEBZ3pz
+	fuCCo2dmZ+rRP4gUfIPOAfw+fTVjmy6M=
+X-Gm-Gg: AZFdTZfls3ibTrGTv1/2Gt+ZfQedtLbrkncT5zUyHSLLfagQP98jaxUltybwI8ktxhr
+	vVe3hSkH4/vfiw5KDpBA9aQkFwogYpr/GeKyaMu22U7LMVnpSZ34IibW0IZ3h8hyNFrIgV7g0XR
+	ucJmpS1aNrGkvEyk7XgqL5rKOpoBlbWriKhS7O58YeiLxMPZaJSsmId4My4KZrmq2vaoh2Kw3Fy
+	WF9rD9U0vSwbY9KxkkO2b93NmoTY/ONIeLhfmYuvQi6g2R2IYqjgaC8hu9H68ReBO+SNXBzCTdz
+	lQB8kjHnvkv2e6/LdluiXKwf9y3bpF4SvDmA2oPZiHNa5MdGBDgZ+WxgXKyLBrNHYNcQ/J+kxjk
+	fSD2vEKEpa99DpxKBNfnUQwyP2v77mCdN4aOVxnvHjNp2XQSscCaVRY+uOyRrwUou/jmGvD6rt6
+	wLBG+yi9YEydqCHA==
+X-Received: by 2002:a05:6102:41a6:b0:7db:6b:d0e5 with SMTP id
+ ada2fe7eead31-7ddc0092c06mr1123197137.31.1797962868060; Tue, 22 Dec 2026
+ 10:07:48 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,183 +105,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261217141511.3973653-1-usama.arif@linux.dev>
+ <CAO9r8zOE0BgzA049Rq+QQibvxmyrhaRPqbd6U+1Ae4W2hH-uHw@mail.gmail.com>
+ <e897bb93-3cdd-44a3-b4b5-a9be122b47e0@linux.dev> <CAO9r8zMa_GvsSAN=3_4RNt_FAnDLAbmYiAEkmf-Z2FnNj-XwCQ@mail.gmail.com>
+ <e5cf78c9-35df-431a-82e4-bc06340d153e@linux.dev> <CAO9r8zP6ibRdzndW5HFm+i48Jekskh8rcQ1aDMG+J9bqQXTNRw@mail.gmail.com>
+ <347652fc-1c80-46a3-b9b3-06e98a2bd865@linux.dev>
+In-Reply-To: <347652fc-1c80-46a3-b9b3-06e98a2bd865@linux.dev>
+From: Kairui Song <ryncsn@gmail.com>
+Date: Wed, 23 Dec 2026 02:07:10 +0800
+X-Gm-Features: Aa3M54rfwJ_UWSinSgxGEX1iVjAaKed8qk6ttt9lfm4LJMubKq2wOeuxAFQvQrA
+Message-ID: <CAMgjq7CBsA5U7tvnpNHwa+FAjiDTQY7mtuigACsgdKW9wPzoag@mail.gmail.com>
+Subject: Re: [PATCH v3] mm, swap: prefer nonfull clusters when zswap is enabled
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Yosry Ahmed <yosry@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org, 
+	shikemeng@huaweicloud.com, nphamcs@gmail.com, baoquan.he@linux.dev, 
+	baohua@kernel.org, youngjun.park@lge.com, alex@ghiti.fr, hannes@cmpxchg.org, 
+	chengming.zhou@linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On the Acer Predator Atlas 8 the firmware sends no power button press
-(0xCE) when the button is only tapped, just the release (0xCF): five
-quick taps in a row gave five 0xCF and no 0xCE, and a tap while
-suspended gives a lone 0xCF too. Such a release is ignored, so a quick
-tap neither suspends nor wakes the system; the button has to be held
-for a moment instead.
+On Wed, Dec 23, 2026 at 1:49=E2=80=AFAM Usama Arif <usama.arif@linux.dev> w=
+rote:
+> On 18/12/2026 07:56, Yosry Ahmed wrote:
+> >>>>> zswap_pool_reached_full is transient, unlike the rest of the items =
+we
+> >>>>> check here. It could be a sign that zswap is heavily used, and even=
+ if
+> >>>>> it goes below the limit it may hit it again soon, but it's all very
+> >>>>> hand wavy tbh.
+> >>>>>
+> >>>>
+> >>>> It's transient, but while it's set zswap_store() rejects every folio
+> >>>> until usage drops to the accept threshold, so those folios go to the
+> >>>> device at swapout, and shrink_worker writes back stored entries at t=
+he
+> >>>> same time. The flag can stay set after usage drops, but only until t=
+he
+> >>>> next store rechecks it. In a VM with the pool always full, a cgroup
+> >>>> writing 192M to swap needed 244 write requests with free-first and
+> >>>> 19,623 without this check. With a small pool that fills and drains,
+> >>>> the check removed a third to a half of the extra requests.
+> >>>
+> >>> But do we often hit the pool limit in practice? I wonder if we should
+> >>> just only check the shrinker.
+> >>>
+> >>
+> >> Not often: on a given day about 0.4% of our zswap hosts hit it. But
+> >> the ones that do usually hit it thousands of times a day, across a mix
+> >> of workloads, and about half of their device swap writes happen while
+> >> the pool is full. They run with the shrinker off, so a shrinker-only
+> >> check would put those writes in nonfull clusters, which is what
+> >> 2ec6ad932675 avoids. That's the 244 vs 19,623 write requests case from
+> >> my last mail, so I'd rather keep it, but I can drop it if you feel
+> >> strongly.
+> >
+> > Yeah let's keep it if we have data to back it up. I thought you just
+> > included that check for completeness.
+> >
+> >>>>> I am generally not a big fan of this heuristic, but IIUC this is ju=
+st
+> >>>>> temporary until vswap lands, so it's probably fine, as long as we c=
+ome
+> >>>>> up with something reasonable and not too tailed for a specific
+> >>>>> situation.
+> >>>>
+> >>>> Yes, it's meant to hold until vswap. Once that lands, we won't need
+> >>>> this.
+> >>>>
+> >>>> Until then, hosts that only use zswap regress memory usage as soon a=
+s
+> >>>> they pick up 2ec6ad932675, for e.g. upgrading to 7.4 will result in
+> >>>> increased memory usage of ~180M without this patch within 2 hours
+> >>>> of running one of Meta's big workloads.
+> >>>
+> >>> I was gonna say let's revert 2ec6ad932675 instead, but apparently tha=
+t
+> >>> fixes a regression from 9a42aed48421, so we'd need to revert both. No=
+t
+> >>> sure how people would feel about that.
+> >>
+> >> Yes, as Alex said, reverting both wouldn't help zswap: before 9a42aed4=
+8421
+> >> every device was free-first, which is what 2ec6ad932675 gives non-sync=
+hronous
+> >> devices now, and it would bring back the zram mTHP swapout fallbacks
+> >> that 9a42aed48421 reduced. Reverting only 2ec6ad932675 brings back
+> >> Alexandre's regression for disk swap. zswap needs nonfull-first for
+> >> the folios it keeps, on a device that stays free-first for the ones it
+> >> writes.
+> >
+> > Yeah, it seems like we are stuck between a rock and a hard place, and
+> > the heuristic is probably the easiest way out of it. So I am not
+> > objecting to that.
+> >
+> > I am curious though, when did all of this start? The swap table
+> > rework? Or were we always doing something similar and it's just that
+> > new workloads started hitting that problem?
+>
+> The swap table rework. Before 6.18, swap_map and the swap cgroup array
+> were allocated for the whole device at swapon, so slot placement
+> didn't matter. Now the tables are per cluster and freed only when the
+> cluster is empty, so spreading slots costs memory: a fully populated
+> 256G swapfile needs 640M of tables, against 192M for the old arrays.
+>
+> 9a42aed48421 made allocation nonfull-first in the same release, so
+> free-first and per-cluster tables didn't meet until 2ec6ad932675.
 
-On this machine, report a release that follows no press as a tap, a
-press immediately followed by a release, and wake the system on it in
-suspend-to-idle. The release of a press that began before the system
-suspended, or of the press that woke it, is not a tap, so the system
-does not wake up or suspend again on its own. On other platforms the
-key events and wakeups stay as they are.
+Hmm so if we shrink the metadata down to ~1 byte per slot then we are
+also good? I have a series for that (discussed about that many
+times... plus the recent objcg_map) but considering the load of
+ongoing works in swap I deferred that swap table shrinking series on
+propose to avoid more conflict, and pushed on other parts first.
 
-A release lost while the notifications were off (S3, hibernation) would
-leave a press pending after resume and swallow the next tap, so forget
-the pending press when resuming from such a suspend. The press that
-woke the system stays remembered, as its release can still come after
-the resume. A new press in wakeup mode ends an older one.
-
-Tested on the Atlas 8 with 7.3.9 in Steam's Game Mode: four quick taps
-each suspended the system, and four quick taps each woke it after 1.3 s
-to 4.4 s of sleep, after which it stayed awake each time; holds of 1.8 s
-to 2.0 s were still reported as long presses. The previous version also
-woke on one tap after 24 min and 2 h 20 min of sleep. An earlier version
-on 7.3.8: three quick taps each suspended the system and three quick
-taps each woke it, a 0.12 s press suspended the system when the button
-was let go, and touching the fingerprint reader in the power button
-without pressing it sent no event.
-
-This patch was prepared with an LLM coding assistant (opencode with
-Claude Opus 5.5 and Claude Sonnet 5.5); I reviewed it and tested it on
-the device.
-
-Signed-off-by: David Melikidze <mezigore@gmail.com>
----
-Changes in v3:
-- Clear wakeup mode and the pending press in one critical section in
-  the resume handler; a press that came in between was wiped. The
-  .complete callback no longer releases a second time, which left
-  the press state inconsistent. (Sashiko)
-- Do not forget the press that woke the system when resuming. On a
-  platform that suspends to RAM its release could be taken for a tap.
-  (Sashiko)
-- Not changed: out-of-order 0xCE and 0xCF, see 1/2.
-
-v2: https://lore.kernel.org/r/20261219174024.240430-2-mezigore@gmail.com
-v1: https://lore.kernel.org/r/20261216184633.81278-2-mezigore@gmail.com
-
-Changes in v2:
-- A press (0xCE) in wakeup mode also ends a pending press, so the
-  release of the waking press is not mistaken for a tap after a missed
-  release. (Sashiko)
-- Forget the pending press and wake when the system resumes from a
-  suspend that turned the notifications off (S3, hibernation): a release
-  sent meanwhile is lost, and the next tap would have been swallowed.
-  (Sashiko)
-- A power button stuck pressed after an aborted suspend is released by
-  1/2 now. (Sashiko)
-
-Only the Atlas 8 is listed, as it is the only machine I could test.
-
- drivers/platform/x86/intel/hid.c | 63 ++++++++++++++++++++++++++++++--
- 1 file changed, 59 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/platform/x86/intel/hid.c b/drivers/platform/x86/intel/hid.c
-index bad41bdf1..63f353091 100644
---- a/drivers/platform/x86/intel/hid.c
-+++ b/drivers/platform/x86/intel/hid.c
-@@ -182,6 +182,21 @@ static const struct dmi_system_id button_array_table[] = {
- 	{ }
- };
- 
-+/*
-+ * On these platforms the firmware sends no power button press (0xCE) for a
-+ * short tap, only the release (0xCF).
-+ */
-+static const struct dmi_system_id power_button_tap_table[] = {
-+	{
-+		.ident = "Acer Predator Atlas 8",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Predator PA08-I51"),
-+		},
-+	},
-+	{ }
-+};
-+
- /*
-  * Some convertible use the intel-hid ACPI interface to report SW_TABLET_MODE,
-  * these need to be compared via a DMI based authorization list because some
-@@ -264,6 +279,9 @@ struct intel_hid_priv {
- 	struct input_dev *array;
- 	struct input_dev *switches;
- 	bool wakeup_mode;
-+	bool power_tap;
-+	bool power_down;
-+	bool power_woke;
- };
- 
- #define HID_EVENT_FILTER_UUID	"eeec56b3-4442-408f-a792-4edd4d758054"
-@@ -510,6 +528,10 @@ static int intel_hid_pl_resume_handler(struct device *device)
- 	scoped_guard(mutex, &priv->mutex) {
- 		priv->wakeup_mode = false;
- 		intel_hid_release_power_button(priv);
-+
-+		/* A release sent while the notifications were off was lost */
-+		if (!pm_suspend_no_platform())
-+			priv->power_down = false;
- 	}
- 
- 	if (!pm_suspend_no_platform())
-@@ -649,8 +671,23 @@ static void notify_handler(acpi_handle handle, u32 event, void *context)
- 		 * send notifies with the power button event code to this
- 		 * device object on power button actions while suspended.
- 		 */
--		if (event == 0xce)
-+		if (event == 0xce) {
-+			/* A new press; its release (0xCF) is not a tap */
-+			priv->power_down = false;
-+			priv->power_woke = true;
- 			goto wakeup;
-+		}
-+
-+		if (event == 0xcf) {
-+			/* A tap too short for the firmware to send 0xCE */
-+			bool tap = priv->power_tap && !priv->power_down &&
-+				   !priv->power_woke;
-+
-+			priv->power_down = false;
-+			priv->power_woke = false;
-+			if (tap)
-+				goto wakeup;
-+		}
- 
- 		/*
- 		 * Some devices send (duplicate) tablet-mode events when moved
-@@ -713,9 +750,24 @@ static void notify_handler(acpi_handle handle, u32 event, void *context)
- 	 * press (0xCE), so that user space can tell a long press from a short
- 	 * one.
- 	 */
--	if (priv->array && (event == 0xce || event == 0xcf)) {
--		sparse_keymap_report_event(priv->array, 0xce, event == 0xce,
--					   false);
-+	if (priv->array && event == 0xce) {
-+		priv->power_down = true;
-+		priv->power_woke = false;
-+		sparse_keymap_report_event(priv->array, 0xce, 1, false);
-+		return;
-+	}
-+
-+	if (priv->array && event == 0xcf) {
-+		if (priv->power_down) {
-+			priv->power_down = false;
-+			sparse_keymap_report_event(priv->array, 0xce, 0, false);
-+		} else if (priv->power_woke) {
-+			/* The release of the press that woke the system */
-+			priv->power_woke = false;
-+		} else if (priv->power_tap) {
-+			/* A tap too short for the firmware to send 0xCE */
-+			sparse_keymap_report_event(priv->array, 0xce, 1, true);
-+		}
- 		return;
- 	}
- 
-@@ -824,6 +876,9 @@ static int intel_hid_probe(struct platform_device *device)
- 			pr_err("Failed to setup Intel 5 button array hotkeys\n");
- 	}
- 
-+	priv->power_tap = priv->array &&
-+			  dmi_check_system(power_button_tap_table);
-+
- 	/* Setup switches for devices that we know VGBS return correctly */
- 	if (enable_sw_tablet_mode == TABLET_SW_AT_PROBE) {
- 		dev_info(&device->dev, "platform supports switches\n");
--- 
-2.56.1
-
+But anyway, having a smarter swap_prefer_free_cluster looks good to me
+at the moment, we can always simplify it later.
