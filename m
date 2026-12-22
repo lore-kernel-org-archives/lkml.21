@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797933916;
-	b=zcSsFvvqXC4mkYO0onEkE0RDw7hP4BRwreiH9TRQZqbB92l2PKVj3Wwm7sj/Wh8V8RWu
-	 fAAN4rxHgsaNX/rGv8ekIt0XlnGJc9gd9B1c7TVuJDg0T2bb/3zhtmndoCHMRNOeL/uVo
-	 IqQvbNKIPmNfrHsvSSlbTVl1S5ZzqAC3fR5oRHF0xSqINwZd4cuFTFaQ8/s8Z4AjBQwNU
-	 +ANOC80bI8ls/YycyCjZZFKgU8/Yg6kNQN5j2TZstAf2+th7lwhmnneJYKQq3urAJPlQS
-	 YicDPaWQBqGLGmRcSU5iP83OA1ze8PHTAxWsnNY8yKOKmNI0NjCG7hpHIfwKplk062w==
+	t=1797933963;
+	b=Nwlqsjf0E7pVKMav4ChICwyh1Ur0i0NQ6fxzFSCVZmxSdqHqROAKDKTdml5w4REqzswh
+	 hOooB7m6D7ZDbsFurQwEdvClelBNAe24BiDJumrvG41c1UW7REoMcOzRVXLyc36wUs5Uz
+	 ICUTYYQuM93F/db0df2AaE/sfE7Mjx3YUkQRJ4q5E5MR0DMp5+lhjq2rt1Vko/HSdR6fq
+	 eKZ6eEBInSZv4XJtZjhRIZd862R+pJ6zwy7RWx3/KN53bjBgI8yBgEp3LZg1bZ/4Q3bWH
+	 pOF+Uxc/imUtKgHGvay6O1+xZqnLMWXMwf2gkKMkwCpQzE3rUE93SzYN8CQJRJlblug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797933916;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797933963;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8xFTwxLnJmFMK1+0lR+r7D46J4g2PaZG8LEhl48fMCA=;
-	b=RBXJYaGCmyXkKaPBxLUYiHxSHFNXpRyfQ8jZnA+8EHawTN+mIOrwpF/stgSkPVTlaKir
-	 R6fq4l0wMtRLLFRlKkgg2G/4zupXQSdegCTFN+gK1/gEQyTXsN88jY7dDIQ/VD7UCB0wj
-	 X6t4ORtJtrMduQF+PpadeZ1meLaQ33kKbqKCQCLkj+n21jzNK/I5TsAEB9n/iaY9BZBZb
-	 Xzq5T1K6kNMBmLuMtTlXMBkryd3uBx7mCbCmqLCPAiPxNd/8uA/fJ4zMrAStC+lS1TBih
-	 7CQ4isLHOwKSaFkD0bJH8N9wx0thzWax5rivSpn1Jjj4VRTbRCElJ5wOlvmDsiIlB7Q==
+	bh=cudDhw5PYL6oTZi3RVe9i6HJ5+/NTlbH5Vnlowjmoew=;
+	b=4mxGTe9FM0PHBVr3lcxZ0A21lsFxrYN7sEbPeRcX3IjkVT7fXVAIoT5vSEeW79PG0a3u
+	 vkTCjmENLcSg1aQp1kobmWY2f/SS0n7nud4lzzbLKt/YoZfrr7ZAE7bLY5YrjoUkv7ivc
+	 qu4IrZiC2pdlDwC/wwOKTaWbcmymUHbXaGuCKj84lNbmJyVqWqjuGL0aXJytHMGoNN0bE
+	 bUWkGSBBYnQIKUW80D4ZZ4TZP3oN6LlQGdfT29sXC/DICRMcpTwH0M1VMkfDCuTwp5H0p
+	 kzt+3FSS6HpiHpzDRtfoU7hOpMMjWAmN+NwWzumBUGsKdD3ohl8b/U9wS7pBQ2u5QvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SIjM2fJ4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePYf7de3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC4FE606A31A;
-	Tue, 22 Dec 2026 10:05:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CEA606A31A;
+	Tue, 22 Dec 2026 10:06:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SIjM2fJ4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E1EA1F000DA;
-	Tue, 22 Dec 2026 10:05:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePYf7de3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ABFD1F000D9;
+	Tue, 22 Dec 2026 10:06:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797933916;
-	bh=8xFTwxLnJmFMK1+0lR+r7D46J4g2PaZG8LEhl48fMCA=;
+	s=k20260515; t=1797933962;
+	bh=cudDhw5PYL6oTZi3RVe9i6HJ5+/NTlbH5Vnlowjmoew=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SIjM2fJ4Ia2xUVIAz4/mpRKh7fjfDIgn27LZxYC1Udt9KntI8ggtGQObeOP1s/ZGy
-	 04vjAu9WM+Jnt/6nDc2xIwveviwAevIUUZNUnV/lcbNjkeQfxgwK9L6qqImxzVXy4A
-	 lpkEPpUaSQqOzkCNW++gxmCm8MlmIRWjw2y4J4ouV/VH3vpggWIT3bz/vE604CPJHV
-	 xeTpdgHnv+8fEZljfuzQjkj4ehipJ9KXW5Aa7gFUEPNXvO0M8ztaQ9kDSSwRsD677Y
-	 BjTzNyMZPaJE8tl7+tV52VSdwI+Q7IrgAVE1s6IcBL/diCZe5lImlQYP6jEjzMoFJc
-	 eV0o/bIuj0zsg==
-Date: Tue, 22 Dec 2026 11:05:13 +0100
+	b=ePYf7de3Q7OR37nMKpR+rLRdqR6vRr+9HfQeVFl9vqwYw3W0FlvtwGolFw7S/+0ca
+	 wKO/BTXs1zhpCg5hWSvMLYSUtvMQrrEem88McufvOm7t0pLYLx5LwIoaACM+dsqq2c
+	 x0tlI+XD2zlabyDkqcmhebskynppSI0TlkKOwthKeA5X6099tLyljUn7wXsd8hyef7
+	 +4xM/prEnyt1r13OUTCZde/tTJLyMc1h6M/JrzLDf+L/mXGPSSWaE5vMkHMr5JRe8d
+	 IVwXMzu6e9lf60tS5fwBViXzpU84td1mna6VpNZBbtZQyQ5+ycSPf0un2uX3tvpsPp
+	 EVXqFb4QBoVoQ==
+Date: Tue, 22 Dec 2026 11:05:59 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Icenowy Zheng <zhengxingda@iscas.ac.cn>
 Cc: Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
@@ -50,11 +50,11 @@ Cc: Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>,
 	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Han Gao <gaohan@iscas.ac.cn>, 
 	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
 	Icenowy Zheng <uwu@icenowy.me>
-Subject: Re: [PATCH 01/12] dt-bindings: mailbox: th1520: add compatibles for
- other mboxes
-Message-ID: <20261222-vague-black-urchin-de6250@quoll>
+Subject: Re: [PATCH 03/12] dt-bindings: mailbox: th1520: add definitions for
+ channel ACK poll flags
+Message-ID: <20261222-sloppy-satisfied-mussel-a17717@quoll>
 References: <20261214-mailbox-th1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn>
- <20261214-mailbox-th1520-add-a210-v1-1-248d1d2eb083@iscas.ac.cn>
+ <20261214-mailbox-th1520-add-a210-v1-3-248d1d2eb083@iscas.ac.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,49 +66,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214-mailbox-th1520-add-a210-v1-1-248d1d2eb083@iscas.ac.cn>
+In-Reply-To: <20261214-mailbox-th1520-add-a210-v1-3-248d1d2eb083@iscas.ac.cn>
 
-On Mon, Dec 14, 2026 at 02:31:13PM +0800, Icenowy Zheng wrote:
-> The TH1520 mailbox has a weird design: for the Nth mailbox, the overall
-> interrupt control registers is in the Nth 4K page, and the other 4K
-> pages are 3 individual channels, so mailboxes with different ID behave
-> differently. Figure 10-1 of the user manual[1] is explaining this
-> design.
+On Mon, Dec 14, 2026 at 02:31:15PM +0800, Icenowy Zheng wrote:
+> Add definitions for the channel ACK polling behavior for both sides.
 > 
-> As the user manual assigned names for all individual mailboxes, add
-> compatible strings for the previously unsupported mailbox with their
-> name at the end of the compatible string. The currently supported first
-> mailbox, called C910T, has its compatible string kept unchanged for
-> compatibility.
-> 
-> Link: https://git.beagleboard.org/beaglev-ahead/beaglev-ahead/-/raw/main/docs/TH1520%20System%20User%20Manual.pdf [1]
 > Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
 > ---
+>  include/dt-bindings/mailbox/thead,th1520-mbox.h | 17 +++++++++++++++++
+>  1 file changed, 17 insertions(+)
 
-So that is a v2. Always version your patches.
-
-
->  Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
-> index 0971fb97896ef..2d548abe8fd6f 100644
-> --- a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
-> +++ b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
-> @@ -17,7 +17,11 @@ maintainers:
->  
->  properties:
->    compatible:
-> -    const: thead,th1520-mbox
-> +    enum:
-> +      - thead,th1520-mbox # C910T
-> +      - thead,th1520-mbox-e902
-> +      - thead,th1520-mbox-c906
-> +      - thead,th1520-mbox-c910r
-
-My previous comments stand - I see no users of it, unless I missed some
-code in this patchset (I skimmed briefly). Which patch is the user?
-
+That's not a separate patch. Where did you add cells=2? This is the same
+change.
 
 Best regards,
 Krzysztof
