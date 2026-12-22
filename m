@@ -1,75 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962567;
-	b=eVjzROh5YPY8UfD5x13myftRhNDHWuFNWi+BeMw7okdyyFcDuVpe5eDEg0yY+YuTq2fs
-	 Bx8GBvtI27zRTsmsJvNuqYJaAtMxN78jBfM3Iu1sxXsfb/VrJ+zabU8oD4Zl5sUxwekVr
-	 bzD8kmybiWLPCl7UdphE06JzykrVNYS/LLLjhTVYyjssx07Gdi/LCFrIJvAPNqlnYvHcR
-	 k2BaQp+GSDj3agO/2tvSmbHByCAe30zY51oPBOY3HVy9hxII5sZE5ACeozO1Q4IXDPIBW
-	 7kCP8Fu5ah8dEvAWjBP4zbgks6qHQB66WLE4uhonhczMJL/QwaqpmwgPKPw8mOt63sw==
+	t=1797962597;
+	b=mSVZIEAFOL4jFxjvecOBqI2NZUIkK2SncedRx5fvuVU9e+mrLO34/mITDA126HDs/Y/+
+	 jcKKzjtqCIvBXxWrikq7aYAX6cQuiWXNPaKFLGaD6uLDSvsDhY2H6C0A1j+Iqer6QfHeW
+	 /ssyNbunnpYJMVA0Pec1FtTlTAzg14RZU57jd8Lzwc7+jhIDwjtMG9zZcV/a/CecnCWRx
+	 G/9/T7+fYKJu6pfNuncsyN/ZDToG4munm53dx1dHQ3UhIz4QORnxsQOEZY9mRsXCSyvcM
+	 gbLhqF/xd9eQSP4WRzJFD7Y514Gud6t6Zd2sW2smmXuzw2YrD45mcBmcBCEovRsjMjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962567;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=u1EzgeXb9pXUy4b41fHTjyupz8etw3HP6zW6A2APDg4=;
-	b=Cwj1R76SnIrZKcyFuExU3mHqfFYsKdwXXM9p58Phqhx9sOUMH4oUEo8/eEwzUsACKWot
-	 mZcQCZyWPFMMcRIEflKcWc5h7aQkYulBcKCxWPTws/qFjh/OQ7xOYx+binO70rSmOO6mi
-	 54cZa4rDSeKN0l4Na0UtzD7ScVqOLzzlmSQtHdcp5lJvxO312ONSY+yEboFXaUP8kzIK9
-	 3Pn2SNTPrU1XhjeBUtIWP8R/wELuQXY7uu4z9DpesU+npe6X4DcQvrMclHI8ZEUb95s5x
-	 JBvDafhbUwhCD6ThXjQiB/jlfK1lf0cCG/+0Li0F+yZFhPzCrGxLbjGRmW3C3OVdKlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797962597;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=EFPWNmWNtKPXOyx/yvCS51wb9xDkeYxtbq8mcDAzn7M=;
+	b=mRfV+DflFvWSHpOF9Ww9k7qVbS3gpTIO7PW9H6KMze30aOQFqT9yz4N77GFUAl1A8Hxq
+	 VRBp7B9G49/bWY5isAs6L+ssR/Vl58m2Gk9e7a/UvmitPOb91cF6jb5EUgHEhkIO6YNbY
+	 nXWNqUdqt04278JmR2C0sck9qCq/UJ+GpCwYR1ZdcrWTPovXPzE+RWES9di8MVp3c2I1u
+	 r2na4C5FyMReiWHKMKgOsP6X7vNElyevqUJRxxedZ9syHdxhdABiburkEV8jM/wPKEWxY
+	 bJQAlcsxvzUtj0wLwqzYRFdVI/WIkFkddVEg7dxepYFF7fRrRrsA8spD3pWNXuQ3FAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVsDstST;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YmQUJFAe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE40606A338
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:02:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1AA9606A339;
+	Tue, 22 Dec 2026 18:03:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVsDstST
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 470DF1F000D9
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:02:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YmQUJFAe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA8341F000DB;
+	Tue, 22 Dec 2026 18:03:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797962567;
-	bh=u1EzgeXb9pXUy4b41fHTjyupz8etw3HP6zW6A2APDg4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=fVsDstSTnE3T5WmVkSGth9PsXEhxXkn8U1H2NHqX/3rjAC1bFxeAmoCSnKQnwI2g0
-	 Zi1FGT6glfPRZKoAx+P+2JHgb8L2yToKml3aWn4047PQiPkOBoF1Ny2FusCuF9bicg
-	 iB+sx66eID1aBsyMYnUCCsnMr62n3ainrowLCLxyiN8CNoUXIwx15sWE8+VER1FeUX
-	 fnDJ6zL5oiCk0ONe1cyxXJUh74jKqOsjxzdOKVySFjpmh0mq8C+uSQq6KIdUOCVihf
-	 GxiWFlVU25gxcSh2WQlVpBKNOIf+8KBZudixbYM89nljYxojgrizRP4Ey+1pWFyZZ3
-	 jy3FQEkYsHHWg==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id C78DE198003A;
-	Tue, 22 Dec 2026 13:02:45 -0500 (EST)
-Received: from ams-frontend-01 ([10.64.2.36])
-  by ams-compute-02.internal (MEProxy); Tue, 22 Dec 2026 13:02:45 -0500
-X-ME-Sender: <xms:Rbsqa91yeAbCPB2V5MiY4xBuSDlfAfgODGG9o8CsrflknyBpkamosw>
-    <xme:Rbsqa-GTIPeJuEFF1agGbnMqmT-P_x5Kr6fuazj-1ZZpBcRHYP3P2VEQJVnAK7K8j
-    z8BcpblYleQBkjY9UV1x_b_d4UfRASrNCzAQgVxDr9CTERdLGMpXg8>
-X-ME-Received: <xmr:Rbsqa0irZReU6xcjBPU-lRnAO6xTtNebVjwEeucgk6LGp1bPpNRyLbv4_pAZx_JreVi1>
-X-ME-Proxy-Cause: dmFkZTEHe/Tn4FWJgxt1afY3gdc79gE1O0Rr09duQ3sDx7AMNYh/bh1tFfeTcVapAZUaXg
-    8AwJKsklQSFLHWCECQa/VB/PcnbK215uSbHFtEXyEhXRhC73pBpxr1qnoSnuJ5nhtQqTlU
-    FHvi0f9Vdl9eN7U0vQi0Oy+MRveGTAd5wiVfwjsCLOlnx4X0CzWwtvlEUzQWlg+t+Ojp/M
-    jtt2thHRbzQETvIZ0DaZuYRAwQ+fqPMR6AQtUgwT4TqyGQV72Jh7EwdYDSXejy/KK6OG9T
-    /dlHYE8lFu8vjSGhYDn22S6+OLxOstiaWny0fwZK/G+WKWc/0bURNQoUWtGe/XKeonm3Jp
-    MqOoAE4eWZL+a4Qy/3pOacDbOs/dxTwpZ3t65X14kkWFDIaWtvDlki0qiycoAJSPHM39nU
-    HVLRd2DbczDMLBedGblG/+ReIAXqAIsceCn3DNZaOsZPEy+hJieVKyFSEH9xF2twFRrnET
-    N2ZBsxjqSqhebj5PauOmOUO4L1/V4964ctCKxtfBzjLOxOaY2o4rEVuDfHFquw7aJZPGuJ
-    fY5drmbs3SWAwiodjo9nAlfYGn3xu7KIJxoE4Pt6E8YeN9vPdMEXM+XVEzvOt9Ywltp70E
-    SlhV1b6U9TuiU8F0vdyZQ0hTdZJ2tYujhriaAvYexqSSFMwc1eVqPZATeg7A
-X-ME-Proxy: <xmx:Rbsqa5CbRIXG32dCTtPS4_jy8EAphY5a6HbKVuzUz5mbjTU_Vov71w>
-    <xmx:Rbsqa-TsfC2ST2vr_VOZyETS9lIdscRNV6Kd7AjAUyHMEtb3Zymybw>
-    <xmx:Rbsqa2WV6edaFUg5XEJqsvX7Ed-NhIWVa9nSOMMd7EoxEmxogWaKbg>
-    <xmx:Rbsqa_cu53CN0laVbQB0qtjoIYXxBp3MgXdV1HBcDIyn42eyjLVHXg>
-    <xmx:Rbsqa6Ke4VFJpNd-P6l4nQCqtTET7LDaMwkBFgV51PoTpa6nHZIQqrHk>
-Feedback-ID: i78584a88:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 13:02:43 -0500 (EST)
-Message-ID: <f95b3457-bed0-4604-ba9f-d79b87f2083b@kernel.org>
-Date: Tue, 22 Dec 2026 19:02:42 +0100
+	s=k20260515; t=1797962596;
+	bh=EFPWNmWNtKPXOyx/yvCS51wb9xDkeYxtbq8mcDAzn7M=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=YmQUJFAe5EzpHVAQBaT6XcOP/m6q/YiC6V9vJPAKd4H2+OcZ59LQPQ4/NlUpNRj0z
+	 L3PIF9fVdm7CTmH6LW0ke3uGUlI/c/0TqWz6fPGVY6RhEB0r8gHtQti3tNICP4UxH5
+	 9t/PmyYgTMP8inGRgJ+4qiYjjFXUXDU2w8CvBNRwdCEUudoGHMTekYGUZMP4DzbxXh
+	 wjT1mHvHFwAY93oxsXkPUfFSBFQbm4tnwBUWnjPHEun0xewzKxcaKChWIZ1NJnKGnE
+	 ymgQm5SYlMMO+SOkmDWftTFPMP74j1I6ZCd4zZDVLuIWyNO5P+JFOYjYqqjrQgQq0p
+	 oyK7Fj6fqDOSQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id C0B243808236;
+	Tue, 22 Dec 2026 18:03:16 +0000 (UTC)
+Subject: Re: [GIT PULL] TPM DEVICE DRIVER changes for v7.5
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <axoe4HwRKtPink-1@kernel.org>
+References: <axoe4HwRKtPink-1@kernel.org>
+X-PR-Tracked-List-Id: <keyrings.vger.kernel.org>
+X-PR-Tracked-Message-Id: <axoe4HwRKtPink-1@kernel.org>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git tags/tpm-v7.5
+X-PR-Tracked-Commit-Id: 774f159e4cf14d775041371130d87c08c6fcbb5e
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 833be4f43dc4fbcfc42ff304fb4a6dfc86d6ffb4
+Message-Id: <179796259566.1050280.17806093423915432875.pr-tracker-bot@kernel.org>
+Date: Tue, 22 Dec 2026 18:03:15 +0000
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Peter Huewe <peterhuewe@gmx.de>, Jason Gunthorpe <jgg@ziepe.ca>, David Howells <dhowells@redhat.com>, keyrings@vger.kernel.org, linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,41 +67,16 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: linux-next: manual merge of the tty tree with the driver-core
- tree
-To: Nathan Chancellor <nathan@kernel.org>
-Cc: Mark Brown <broonie@kernel.org>, Greg KH <greg@kroah.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
- Linux Next Mailing List <linux-next@vger.kernel.org>,
- Markus Probst <markus.probst@posteo.de>,
- "Rafael J. Wysocki" <rafael@kernel.org>
-References: <axwLU9vcC7BlIzTi@sirena.org.uk>
- <DNPPLVQ5T61Y.15HGFYJZT0NGA@kernel.org> <20261222173614.GA3797562@ax162>
-From: Danilo Krummrich <dakr@kernel.org>
-Content-Language: en-US
-In-Reply-To: <20261222173614.GA3797562@ax162>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 12/22/26 6:36 PM, Nathan Chancellor wrote:
-> Applying this resolves it for me.
-> 
-> diff --git a/rust/kernel/serdev.rs b/rust/kernel/serdev.rs
-> index 74a7fbbd4968..c60a2e9d4738 100644
-> --- a/rust/kernel/serdev.rs
-> +++ b/rust/kernel/serdev.rs
-> @@ -76,6 +76,7 @@ unsafe fn register(
->          unsafe {
->              (*sdrv.get()).driver.name = name.as_char_ptr();
->              (*sdrv.get()).probe = Some(Self::probe_callback);
-> +            (*sdrv.get()).remove = Some(Self::remove_callback);
->              (*sdrv.get()).driver.of_match_table = of_table;
->              (*sdrv.get()).driver.acpi_match_table = acpi_table;
->          }
-Yes, this is correct.
+The pull request you sent on Thu, 10 Dec 2026 05:39:12 +0200:
 
-Thanks,
-Danilo
+> git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git tags/tpm-v7.5
+
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/833be4f43dc4fbcfc42ff304fb4a6dfc86d6ffb4
+
+Thank you!
+
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
