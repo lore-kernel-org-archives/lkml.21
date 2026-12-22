@@ -1,95 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797933271;
-	b=LKOJF8qgjSbPH8c6+hbSp8rSmmA7jnHJ5q5fUHP0ueQb37bdyRJdkLWdAjQgS1k2wRIw
-	 l3u9mgzk0U1Rgedqjmxp4kKymSsFyoNAHK4mUFpc8FEtpywiTHn45vYnDzN0V1ojIZ1cz
-	 xV2t8LYmobZcXVMcuZhghmaJ9DDdhVAEXJYwnBc0+GKLN12N4jrcdPopxcYFpf2TjXaZz
-	 ZbpbbMKIAAfoJiuCEq6ZK1YDDBo8Bab0+GKH9r+J3arCyoP3uQN8wYXiSvx2/F58yjtnQ
-	 aq2n2fu1ByPHoaQ8skC7PfG/KILmGPAPQonjLAlKnFs50LIGqgSWd1iyYjc0jUntEdQ==
+	t=1797933362;
+	b=H9+yK75EUfJI+pv/TKw2jOmdf8HCHHT87N6q0VNTfGg1+lODf2EQyNsXapPKBmQ18QZ8
+	 Ze1cWJVN+kWNeez7M6P6B62w16vnOCVBxHd3kanNZUwwePBWgnsd7QSP4oLE/Ef+31fAF
+	 OlMMEyJf+gVHbi0uclonUyORCEGaZavMr0a1naSk8/33CWfBAJzSitvYO0l0RwpYp4bIU
+	 Xf1YeDNQOGaaUISIfP7Uhqm3OxLEdaYrmFAN+MSIE3WoQst9/XW5BaJctOilah9D06zCw
+	 zam5PZaICvPmeXfj61lDjMKjykwAKujbNYwNjzkg9NebaRj+YVo6ea8yQAt5iSmFffQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797933271;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=awDqvIDekXSowHrleW/+BxDjAIgJC9wu84u8+MpA/BA=;
-	b=Adg+xzWaBl2BCiBic9FiJyt6EHJZwYn9EoPW3XndRrYLGbB7wKgVfOxvJlwOxoerUf84
-	 gGE38BeuUJgawsNFRVNLbfHaAiZhAyUwHkMYcKu+D2/qs2Fs1T4+wpcrgot/ag9Z6xI6W
-	 jPIbDE0LE7sR1cVXpaOgbfLX9o+HlaOKFGEOvBuAFYHnXpW3VZjEWJZKzrEkIhG+3Cmv2
-	 dpzxOinsNsxf1hvO4mV47cIySY/WH5jEbxT5z7o1XZYCRlcP953z4dj/AOZs8mLVZDEVP
-	 6IZLJgT2Qrij8RvaUdEClRlZwwzTajIboWOURO6gyayONh6c/HlJyqoRxf3qXIj2f8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797933362;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=RBpTdSISXyfuXIQFGxoha1BWg/Yxh1QBE32bVPBfXJM=;
+	b=45NJQPZtbDNa7J6ICg468E1MegtPAWp6eJkSesuNXjs2TjQb01KZyrMC0WtPEHivWVOG
+	 pLXGDW7d7Bu48WxesIc3OHX5Ou8mGmeNsZ3CMT1dCZhEHuBWGAAKoIGdAZuGSVQNOZSXB
+	 C6Zt1NHPllygdeRBmgC8bXWcgouqXE/H21PnOGGsp3o0HgSmpWGiOCd7CYdp3oVr1meEG
+	 n7FaKCEh8P16edb+U8Z7bri2YAU+ZqdqthADVdRRmfbs7tMdHL/rkAIp/pQQw2GS7E7mX
+	 JQ/StDsFqRkYCOazy5VxfdcV0L0fY/GP6xWN6BL08itmGlalJiwFDTrKfU2eCJoinOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hYiVfvSx;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C14Cjw6z;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F1D606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:54:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99F1D606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF07606A31A;
+	Tue, 22 Dec 2026 09:56:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBF07606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hYiVfvSx
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so6300445e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 01:54:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C14Cjw6z
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797933269; x=1798538069; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=awDqvIDekXSowHrleW/+BxDjAIgJC9wu84u8+MpA/BA=;
-        b=hYiVfvSxrGrmybvmliPoUSw1pygXUJWhvMRC7wieA/z6ngXmFyce8gVBABZWLl3sv5
-         6OSvt2bb/BIefd3lqr54SKhbAbo++MGycWs3nveBwdge9yweKTrheHFp/7ogmWWsLQxd
-         9+JqVYXcg6z3ZdwHBBaQ+0XT1eNTpT4DRtvp8074LAvA2ru5J/HepFmiogDJmGL1zYkX
-         gQX8A/Tz5/1S/kgu8PfWPDGgM2ysZPm9/RpWKnoBI+luU43cWTY4FvcIYPZwsYXm9pg1
-         Oo9Yy3TZfX4DaaGFXPHseCz3R6mQky/NdwQRwy1d3rBhuwxcSObH4ckHNVv+7q1QOuMt
-         WoOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797933269; x=1798538069;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=awDqvIDekXSowHrleW/+BxDjAIgJC9wu84u8+MpA/BA=;
-        b=S03eRw8lLDFRRmhX4c8X4/hefaxkO4FNkeFKeejkYgKD4IRSnaGNsRsSADYZMgEgLq
-         XAvw0Kp73mYfGXk202n8tkKjEwz71pDlp0GWXf6ZEmtCbjdmpkadRwFTqiVyXqmmobmz
-         4N6dANZtkeFFy3YRq7ICQjJTcetPmKvyk+Lv2rks1evBG5tPAKde88JuvIS4/mU3nBKH
-         gyF6ZgpfFfOB4ZyYTXFBgswIWwVG3aVZJIX0hdLMWZGwxtn6IfcfPWKTERNBefaBkyM9
-         okPdfiQJmr3Y4EiztPe6uGzAuFjXUVhGKtSmEstk/QlolsDPEU+VxEXKGlYPtlrkQ6kj
-         WkaA==
-X-Forwarded-Encrypted: i=1; AL+hErHlLV2gIlt/VQ1AIPKP6Vb+QGNCvXSCWFSF35BcitE/cP5hvsxnONvlxHOeckd/ZE7WNueGgx0J5n3kv+g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHXjzxDe1jjfJ+vr0cNvKPvCrMgxrCJISz0qZU1fWFKMJEctldy
-	kH4uiOVoT6iBMctvi1aEhskWtRVyWjbu6os6VL0Ta3vwKgDqY4AHwzlTN0hD+h+AAvSxqw==
-X-Gm-Gg: AZFdTZd6mxXsLGPR3BD0oZlQfYR3UszeymlRLr94uQJP9kA3DaeQY5Qr0ayLWjke0v0
-	ubC1y3Y3vVBkiObRP1JDxfsBkEAHXqm24BS9uPH7w+QEO1VDsw3OdJ7QMS2ofywcRdtivPi7mCD
-	ix4ye7XWB3Ub4/CnmbVVJ4zU/Zuhgz652o5LY0DvOjwTRer5zuj7wrgeX6VT12EZNLTyX+DeerD
-	xwRrJo/ymJMWgaimsOR3IvPmVf7By7TBydNGI2TcT4tsg9CZ8kWKVlLD9jPYAM5zgRJbIOryOcb
-	IVOyQpYZX2myB3fkaItLuuYnzirFPd6BUq1R5YeJdjy/HMM5MjEOb1BmfvQSPE/hqdQz3L5tsnQ
-	kH4SjZdUNug/BdGSB5J0lNK8bGZ7yr5swp7A0VGIN2PI5idOYoeyaAB9bKT8vUfXZDYG7If+6Au
-	aMem2+amcJCUXHQwRzI9GF72olcAxAJZKbNvMxPOh4fZtpByOYylNpk0k/PaYaTBfELFfEtdiID
-	2O+eYmNoHanMX5QYtETB4aut4Eg8pZS/HrZNtFlb3xS/+5ewBuMT8Zqy67YBGC6+jt/mlt1Mted
-	xNMrT1+HE3zyEK68OzgedyGkFYrER//tAZZTItbXJDa2ktbid8GU6qdHv4Q6xflehGA1nGsf+x+
-	qmBtgOg54jmZA
-X-Received: by 2002:a05:600c:a087:b0:4bd:999d:9a99 with SMTP id 5b1f17b1804b1-4bdcf895ad1mr26698425e9.8.1797933268944;
-        Tue, 22 Dec 2026 01:54:28 -0800 (PST)
-Received: from localhost.localdomain ([176.234.115.77])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm271484145e9.5.2026.12.22.01.54.27
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 01:54:28 -0800 (PST)
-From: Eren Sen <contact.sen.eren@gmail.com>
-To: rostedt@goodmis.org,
-	mhiramat@kernel.org
-Cc: mathieu.desnoyers@efficios.com,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Eren Sen <contact.sen.eren@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] tracefs: make the root inode a tracefs_inode
-Date: Tue, 22 Dec 2026 12:54:23 +0300
-Message-ID: <20261222095423.5255-1-contact.sen.eren@gmail.com>
-X-Mailer: git-send-email 2.54.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797933363; x=1829469363;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=RBpTdSISXyfuXIQFGxoha1BWg/Yxh1QBE32bVPBfXJM=;
+  b=C14Cjw6z7EHkcfYCEwmGWjWntZtGK1Zhp9ESByTj8kCJxc5emXePC37T
+   jIJmXyOJs9cpOr0VICgKlFQYQR1dOjTzeBfsSmQEeYb0lN+WRXcmj+kWU
+   ywhPf97GLEg8DXvK/FgxG7iat55jnDue+IVKC1TGw1BoXVk9dEZPxoX/b
+   XisiUBH1EIhxVygFbX0032Iv/6MACreJvIuDo2iCObqIDQHnt7Z+nFY+D
+   u7048OL4NpGLL4ofQZtAVKPdXUOB+7R6+ad+6n8aXWrezFRUA8rS3Ytws
+   IuQo75eeklhFkgvv8K/eCHktlnHxSfNHM5cRl1VPpa+mP3t5yxcrjp1Ez
+   w==;
+X-CSE-ConnectionGUID: NKaOMFX5TGyocCGV2bJ5aA==
+X-CSE-MsgGUID: e0FBx9hVSpuYxsEXH16Izg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7009520"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="7009520"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 01:56:01 -0800
+X-CSE-ConnectionGUID: BVmGLOZfTamp9+2K1PWlFA==
+X-CSE-MsgGUID: 85qZPNhHSZuvRu8P4tI5nw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="18934880"
+Received: from unknown (HELO [10.102.89.42]) ([10.102.89.42])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 01:55:59 -0800
+Message-ID: <1b767cb6-d8ff-402d-819a-c8cd01400a1e@linux.intel.com>
+Date: Tue, 22 Dec 2026 10:55:56 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,101 +72,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/3] ARM: dts: aspeed: jncrp: Add host BIOS SPI flash
+To: Tan Siewert <tan.siewert@9elements.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
+ Andrew Jeffery <andrew@codeconstruct.com.au>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, maciej.lawniczak@intel.com
+References: <cover.1797890769.git.dawid.glazik@linux.intel.com>
+ <ecd44fd4b62a07bb0d34b5c580cb1820fd4f50b8.1797890769.git.dawid.glazik@linux.intel.com>
+ <179789345360.504257.2224707241935657841.b4-review@b4>
+Content-Language: en-US
+From: Dawid Glazik <dawid.glazik@linux.intel.com>
+Organization: Intel Technology Poland sp. z o.o. - ul. Slowackiego 173, 80-298
+ Gdansk - KRS 101882 - NIP 957-07-52-316
+In-Reply-To: <179789345360.504257.2224707241935657841.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-tracefs_fill_super() calls simple_fill_super(), which allocates the
-root inode while sb->s_op is still the default, that is from the
-generic inode_cache, and only then switches s_op to
-tracefs_super_operations. When the superblock is shut down, the root
-inode goes through tracefs_drop_inode(), tracefs_destroy_inode() and
-tracefs_free_inode(). These treat it as a struct tracefs_inode: they
-access ti->flags and unlink ti->list beyond the end of the object, and
-free it into tracefs_inode_cachep.
+On 12/21/2026 11:50 PM, Tan Siewert wrote:
+>> Describe the host BIOS SPI flash connected to the SPI1 controller, so
+>> the BMC can update the host firmware.
+>>
+>> Signed-off-by: Dawid Glazik <dawid.glazik@linux.intel.com>
+>> ---
+>>   .../dts/aspeed/aspeed-bmc-intel-jncrp.dts     | 19 +++++++++++++++++++
+>>   1 file changed, 19 insertions(+)
+>>
+>> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts b/arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts
+>> index 8eae2b91feac..3cdb90ff999a 100644
+>> --- a/arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts
+>> +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts
+>> @@ -300,6 +300,25 @@ &sgpiom0 {
+>>   	status = "okay";
+>>   };
+>>   
+>> +&spi1 {
+>> +	pinctrl-0 = <&pinctrl_spi1_default>, <&pinctrl_spi1cs1_default>,
+>> +		    <&pinctrl_qspi1_default>;
+> 
+> You're enabling QSPI but then only set the bus-width to dual SPI? Are they wired
+> to the BMC or not? If not, then drop this pinctrl set, set the bus-width to 4 or
+> explain why you can't use bus-width 4 if they're wired.
+> 
+The flash is accessed in dual I/O mode on JNCRP so the QSPI1 group isn't
+needed. I will drop it in v2, together with SPI1CS1 since only chip
+select 0 is used.
 
-This is normally hidden because tracefs is pinned once the tracing
-code creates its files at boot. With lockdown=confidentiality on the
-kernel command line, tracing_init_dentry() is refused, nothing pins
-tracefs, and mounting and unmounting it as root oopses (arm64, master
-at c912c0c963de):
-
-  pc : tracefs_destroy_inode+0x3c/0x5c
-  lr : tracefs_destroy_inode+0x24/0x5c
-  ...
-  evict
-  iput
-  dentry_unlink_inode
-  shrink_dcache_for_umount
-  kill_anon_super
-
-Reproducer: boot with lockdown=confidentiality, then as root:
-
-  mount -t tracefs nodev /mnt && umount /mnt
-
-LTP's fanotify25 reaches the same path.
-
-Allocate the root inode with tracefs_get_inode() after s_op is set, so
-that it comes from tracefs_alloc_inode() like every other tracefs
-inode.
-
-Tested on arm64 with v6.18.70 and with master at c912c0c963de: without
-the patch the umount oopses under lockdown=confidentiality; with it,
-mount and umount succeed with and without lockdown.
-
-Fixes: ba37ff75e04b ("eventfs: Implement tracefs_inode_cache")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eren Sen <contact.sen.eren@gmail.com>
----
- fs/tracefs/inode.c | 31 +++++++++++++++++++++++++------
- 1 file changed, 25 insertions(+), 6 deletions(-)
-
-diff --git a/fs/tracefs/inode.c b/fs/tracefs/inode.c
-index e0832b2..5d6bc23 100644
---- a/fs/tracefs/inode.c
-+++ b/fs/tracefs/inode.c
-@@ -464,15 +464,34 @@ static const struct dentry_operations tracefs_dentry_operations = {
- 
- static int tracefs_fill_super(struct super_block *sb, struct fs_context *fc)
- {
--	static const struct tree_descr trace_files[] = {{""}};
--	int err;
--
--	err = simple_fill_super(sb, TRACEFS_MAGIC, trace_files);
--	if (err)
--		return err;
-+	struct inode *inode;
- 
-+	sb->s_blocksize = PAGE_SIZE;
-+	sb->s_blocksize_bits = PAGE_SHIFT;
-+	sb->s_magic = TRACEFS_MAGIC;
-+	sb->s_time_gran = 1;
- 	sb->s_op = &tracefs_super_operations;
- 	sb->s_iflags |= SB_I_NO_ATOMIC_MKDIR;
-+
-+	/*
-+	 * The root inode is dropped, destroyed and freed through
-+	 * tracefs_super_operations like every other inode of this
-+	 * filesystem, so it must come from tracefs_alloc_inode() too.
-+	 * simple_fill_super() would allocate it from the generic inode
-+	 * cache before s_op is set.
-+	 */
-+	inode = tracefs_get_inode(sb);
-+	if (!inode)
-+		return -ENOMEM;
-+	inode->i_ino = 1;
-+	inode->i_mode = S_IFDIR | 0755;
-+	inode->i_op = &simple_dir_inode_operations;
-+	inode->i_fop = &simple_dir_operations;
-+	set_nlink(inode, 2);
-+	sb->s_root = d_make_root(inode);
-+	if (!sb->s_root)
-+		return -ENOMEM;
-+
- 	tracefs_apply_options(sb, false);
- 	set_default_d_op(sb, &tracefs_dentry_operations);
- 
-
-base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
-
--- 
-2.54.0 (Apple Git-157)
+Regards,
+Dawid
 
