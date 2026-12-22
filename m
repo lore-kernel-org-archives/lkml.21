@@ -1,52 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.59
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797928470;
-	b=LIzUlg5fi5F2uv836AEnBmoJbe1Ub/rjvB2m5O+nYXZjNu/fkCsWz/B+8qf27AWLfPs6
-	 XqsijEbqDi2zJjlrnh9h4rkzLcZs7zfd7eRwkT5owlZD99wYPKvZwzJJr4NQqGSM2dYzr
-	 g/CKS9ssRsb/Uw5WJqzarGkLJ34/tJfukKyVojgFcHKVbj6XVR6B7ertfG0YjKnStvA8o
-	 HHHqSg+pcz4SbWNW+shCjJu2JVbpoURB3y+gRHj5gMxPGTVuKAs7A8+CXrC30fhH2Uw7m
-	 wefpi7DwtYTYQdtNE+vt5MhQ0LDlDbi3yO3rPvYCVfs89yBy5RCgBYZxxiw2R6yIf3Q==
+	t=1797928527;
+	b=2KBxG5hInHo24PCiBLpgvPkr9wnrv/SP0nH7hGSH9paASPM6KTacqXbKSrf40KnrMb6m
+	 yuAEdfeYA9wZWHSYx7QELXVC3rcsbaa6bFMR4BFSVvCCI/0DRmlld/Xrwg7yKx/om7fKZ
+	 ugM7/ZobkWoOOR20bD2vE8RNZINvZ4Nrj4alusIY9FPExJM7/AxPnR+h3aNYKqDzwqOjw
+	 FnfZSmyGlVg4OiW1uf4dnyUaLbiwzD50esJviemkhcL4AzvHQACXOwlg4QGDlSy5+Jzjs
+	 lj6xhLfNHdiFGSbWtAlq7+yD9f1pJgZB6/2usTTaAfCT+u4vWVCVQceBmS4vqGZILPQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928470;
-	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ZohoMailClient;
-	bh=lGIbXbJe1pg4xm3QtAGGVbuAp9I2vCd4fB6QPxxoGd8=;
-	b=0lYoOrVGSGRNU2IItpY1sQMiZMIZ9HD/c15TtcFa7+hrVx8u0YJJOcH5VoJLeTSxabDI
-	 EI0ijD6miD76jYTaOUV4MH3O8QFgm+W8w5+v1f0HopZwBJa1cvJErhAWd2NwPibJVV3vC
-	 kvEECK7Ni8Rjf2JCxHsYwPRDckGnApctQ12FNmz0F0PjMrKdzS4oxs8LTOUvRCJrH4btC
-	 POgxGuBOfs2sjPNinLAsDLIvtqST8RkRREAlvM6PJw0/TYWRMs8aDdNNT9O4gfb3u1w+/
-	 bNHpFhaAmpPgW+jEUAABHeYCH5VSEqduQkKt/472+pTAdbsQxl2Var9WSfJPAisVung==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928527;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=1bAeCLXvmscTDRbmIct9Rat2nhobJTdr8m2XQb1hpkw=;
+	b=QV/Qv72FxqbM8oKCcFBOXS0W0t+QeFNm60+9wFl4mDhN6aXFeOxHzMS6zmzrMke5kRDb
+	 jT8BhAJS+dxdTnEoy6pdSjwK33YzVOyy1XLJpdxuGUf/JAOB9XNARJeFhUm9S1jsVUZaW
+	 tVFXG4JCR1rU4RWK3TAic1z66Nd1qAQcK0Dhw6VYKEReAl3gnN6aNmgPZUzVK/z2qWBJe
+	 apHi6mdyBNitWGJ4nu0mlg5LE+B+oqiiFb7Cb0gW3OERMbdS5+RQPJY4UgTzSZwNEopfI
+	 eqwDP1dVH3QBlXMrgrJsCACs3kWkF9NbLHqavuYqZn9/wgRb93n5lsPPGFT4mBuxkbg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pigmoral.tech;
-	spf=pass smtp.mailfrom=pigmoral.tech;
-	dkim=pass header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=i2pE3gvj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+	dmarc=pass header.from=renesas.com;
+	spf=pass smtp.mailfrom=renesas.com;
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=EpbeF0bB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.59
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010059.outbound.protection.outlook.com [52.101.229.59])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37101606A333;
-	Tue, 22 Dec 2026 08:34:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37101606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pigmoral.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pigmoral.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B61D606A337;
+	Tue, 22 Dec 2026 08:35:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B61D606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=i2pE3gvj
-ARC-Seal: i=1; a=rsa-sha256; t=1797928436; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=gipsuux21T8BYcx9gjp6KiWI6TGywp9Ta/SNheU1QK9tqv2S5Ioas5d0DCjob13D3tK0CtQDVIQHbARo9tFM6YWrqh+VURt1YD8d6EfbHOuJpesVk8ZtFrGLa2sP1jIyA/mXGIuYBCMENyALF1GpEz6GVNK3aiRrCvc3G1OpWIY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797928436; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=lGIbXbJe1pg4xm3QtAGGVbuAp9I2vCd4fB6QPxxoGd8=; 
-	b=i5aoNoi/cY2RLDGjSH1j3hNew0INsYJ15LXExEkeayaE55P+RAsCPOUH4OZOULsccQD3hugbuL47LPAx5JvoeGxCimLA5R2Sv9db2YkxCiABXgbOlo1Q+RRQinq6PoK5+Q3PDC01/g/MmiXcH/E8QZD4eid5MZbIQJwKa0teo+I=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=pigmoral.tech;
-	spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
-	dmarc=pass header.from=<junhui.liu@pigmoral.tech>
-DKIM-Signature: a=rsa-sha256; b=i2pE3gvjjcx11U23AdGGdKg6wLK02OJYhQu8TWCkv+h+VKbk9nv9+GQMPfnBdw293GE074gVQ9mnL+qsIQgo302qiO0MFr7iFCwF5Qc4l/DLEPP3eY+4VrPyQVPFv/qKrJUImFGC50SNT4/xquOiODO0/zSCTAcFdAepIdcZTKk=; c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1; bh=lGIbXbJe1pg4xm3QtAGGVbuAp9I2vCd4fB6QPxxoGd8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797928434375893.4120337769833;
-	Tue, 22 Dec 2026 00:33:54 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=EpbeF0bB
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=t1KkBXbtRDCWbB0jKikde9XunzWTKogPY+gV/zX5qhup5t2RXdZ2t0ukW6KOYZSwDfSolFMZ+JgyeDuU12/ADnaCqltfdwljCTCxHKggFre5xDI/jY18vjWvEVegavC90WnCSjyx37yMPni5Ebv2u+rp+Lga9Hww/H0Hq86ha3tyBaLyM0CDLGlIBD9Fw20gvQLPHaX2cuAeaLpIGE26Wj4N2nodQ7IjywH2UfwGFXOZGveDIKnxEtp3p5Z919VgQlX6wwxQID5yjS9HA9P383RhRuFQD9EiDe3ZjtXcRFKNHweKprPm3INQKHilvRnH8utG3LMa+PbAdyAqjV51kA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1bAeCLXvmscTDRbmIct9Rat2nhobJTdr8m2XQb1hpkw=;
+ b=Eq5cbxjo1tk1YH2KlGDTgoNAu9H0cxUdhgoVinAyL5uNNaH2SqlQUZwUKUHfRzSCqOeLG8VPXpRFhoJ83YTJpN5jWlx23HxmqTTeqIcEmN3cQ1xI4GJZm2AFGVwKrj7T6adFNTSI8ViiMnUtG8nOuw/X20JMxpyE23UHRQKOyper5dbdktmVwq+eI7z5hNj1wwB7E68phU0p/pSuXO77fDPoAhipOKe269op1JaK2+fQrwg0rSnteMwX4KDVURt74lx9YBnWyZtxTkC3zl3EzxoikDLDyQHyd+mw5Vzh1KaS6DtRp57CY4gx1fyP7QnGWCq+KfKnD8LVKcPEGE8lAg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 8.62.32.50) smtp.rcpttodomain=bp.renesas.com smtp.mailfrom=renesas.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1bAeCLXvmscTDRbmIct9Rat2nhobJTdr8m2XQb1hpkw=;
+ b=EpbeF0bBs+2hORdfhc03IYlHfcuoe85+QLsg4NOjfVsxCwASq5XoQcxMKkBnPXJDA3ZhcM8GT0dtlyz0kVkzrJye3gv4eH9sCYfKZzVTU9DhI1WXe50qHAEKllyLgB0WdY1P+mSA+6OEmjp3Ycdx3YbTElLMRviS4Ue5AjI1wfs=
+Received: from TYCP301CA0001.JPNP301.PROD.OUTLOOK.COM (2603:1096:400:386::19)
+ by TYYPR01MB12940.jpnprd01.prod.outlook.com (2603:1096:405:15b::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 08:35:21 +0000
+Received: from TY2PEPF00005622.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:386:cafe::7b) by TYCP301CA0001.outlook.office365.com
+ (2603:1096:400:386::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Tue,
+ 22 Dec 2026 08:35:21 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=renesas.com;
+Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
+ 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
+ client-ip=8.62.32.50; helo=ejcrelay005p.adwin.renesas.com; pr=E
+Received: from ejcrelay005p.adwin.renesas.com (8.62.32.50) by
+ TY2PEPF00005622.mail.protection.outlook.com (10.167.240.53) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13
+ via Frontend Transport; Tue, 22 Dec 2026 08:35:21 +0000
+Received: from ramesh-linux-pc.Home (unknown [10.24.8.81])
+	by ejcrelay005p.adwin.renesas.com (Postfix) with ESMTP id 0E1063000241;
+	Tue, 22 Dec 2026 17:35:17 +0900 (JST)
+From: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+To: geert+renesas@glider.be,
+	magnus.damm@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	biju.das.jz@bp.renesas.com,
+	daniel.lezcano@kernel.org,
+	tglx@kernel.org
+Cc: cosmin-gabriel.tanislav.xa@renesas.com,
+	linux-renesas-soc@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/3] Add MTU3a support for RZ/G3L
+Date: Tue, 22 Dec 2026 08:35:13 +0000
+Message-ID: <20261222083516.148366-1-ramesh.shanmugasundaram.vt@renesas.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,147 +113,82 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 16:33:46 +0800
-Message-Id: <DNR4FOVSINRC.29R7J004SAWKG@pigmoral.tech>
-Cc: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "Alexandre Ghiti"
- <alex@ghiti.fr>, "Anup Patel" <anup@brainfault.org>, "Inochi Amaoto"
- <inochiama@gmail.com>, <devicetree@vger.kernel.org>,
- <linux-riscv@lists.infradead.org>, <spacemit@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>, "Guodong Xu" <guodong.xu@linux.dev>
-Subject: Re: [PATCH v2] riscv: dts: spacemit: k3: Mark the ACLINT SSWI and
- MSWI nodes as reserved
-From: "Junhui Liu" <junhui.liu@pigmoral.tech>
-To: "Guodong Xu" <guodong.xu@oss.qualcomm.com>, "Yixun Lan"
- <dlan@kernel.org>, "Junhui Liu" <junhui.liu@pigmoral.tech>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>
-X-Mailer: aerc 0.22.0
-References: <20261220-k3-dts-sswi-disable-v2-1-cbae055bbde6@oss.qualcomm.com>
-In-Reply-To: <20261220-k3-dts-sswi-disable-v2-1-cbae055bbde6@oss.qualcomm.com>
-X-ZohoMailClient: External
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TY2PEPF00005622:EE_|TYYPR01MB12940:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: 636ccd92-4ef5-4bb5-96a0-08df6006845a
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|82310400026|7416014|36860700016|376014|23010399003|11063799006|56012099006|260925022911599003|18002099003|260925021911599003|260925021311599003|10067099003|261009223027099003|261021121427099003|261102123227099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	VbecGv7NB0NgLpx+QkPke09IiS47xgX87a24St2c9yB8ErH+vD9SxNs/eAQE9tqVyiDauLCzsBIhqaXXB787N9q3ZoAt9S8euGzmrhb3J6wWGBFa3Yg2bd+JBwqc80SiLgqAQ+PTcugfBme3Yh/rPPgPLjLVaWf+2bhzt3rODV0yP666P+YrOjvcQP3US12ToXOaTEXS1Uz2dpvnGBQQ9oXYA8/qCeWy/KhDPgBIErnOF5y94abTA4FfyHmt1+rvvdD2713CHeOdeQGeMX54337GY9s5xFatZyn4uY9OefsJPQLLSWnDLrXFeTBCivAuAMoMvLI41b2YbZL+vVKAyGeMowLaRLNH2F1XaV+x8F7rZ/l/hhcYIH7Kfo8E1LQlxYuxxrShteBHnBBeIXtREdOMO9aoYXSL9Svnl36zAwKEyRFXHa4kP6Vqtw3S7azENozbfRusQA1nlCV6Gpqk5Q43grdYO9ern39Gg+gqbGZcM71s5hqZGBLpN7rdH8nB2TruJVPeOnJy9aAnpRnXIq/3Us9ZmjYNgtdHzw9VtiaQrRF6eYXp64+9sIMtcpluMwqgZ4Tm9zVdzkNhk2IWL1UNRaQLhOumIGpv030hxKga0F0bchLumc+/0DH/APhK2JDU33z9IE+5llibQFtRjVPOHZWBCMrM7l6S7IU9Aew=
+X-Forefront-Antispam-Report:
+	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay005p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(7416014)(36860700016)(376014)(23010399003)(11063799006)(56012099006)(260925022911599003)(18002099003)(260925021911599003)(260925021311599003)(10067099003)(261009223027099003)(261021121427099003)(261102123227099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	7XkygRkHCoeycP0T95nmGNAAo1fuv2C1MKXOm7uOlAQQ8nvpovbJUqgyUCgTFhYadxr3X6dBohxKFsG5K5Eds0Qcb8CikZ1XTSt0AF8lwT59nJ6OArRB+HSecUZaRlKWUJO7c+JMFdXDFgasVr8xxzcEjJY58ltaJSn+tPKBflDpfWJ0FcQu8QS/jfGu+7kVHzXUOpkJnogI8xsE8Pec0RwBJWYEs8bOqbkHgFhuyI3LgKkLZEYWMfgnI96W7Ko9yjmaPxRWBFqP3GiG1+QIdpPfNfcZU4FUvrk3ng+ftbqdk1G4qu4wsPLMlNstkJ7JJ5OzIYZuOc3+05fIUAvuzD5Y0bxMeLSnvsbZqussOWhqkZJKrKSpaM1R39rUcH8N00EFHyO/QHWniFnk9otYHS7B+L8fc8Pw8FHInFZ3sko0wQGHr58+ApshTClUye80
+X-OriginatorOrg: renesas.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 08:35:21.5994
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 636ccd92-4ef5-4bb5-96a0-08df6006845a
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay005p.adwin.renesas.com]
+X-MS-Exchange-CrossTenant-AuthSource: TY2PEPF00005622.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYYPR01MB12940
 
-Hi Guodong,
+Hi,
 
-On Sun Dec 20, 2026 at 8:22 PM CST, Guodong Xu wrote:
-> The K3 has two IPI devices in each of S-mode and M-mode: the IMSIC, and
-> the ACLINT SSWI or MSWI [1].
->
-> In S-mode the kernel uses the one whose node comes first in k3.dtsi.
-> Today that is the IMSIC, and with the SSWI driver built in
-> (CONFIG_ACLINT_SSWI=3Dy) the SSWI probe fails on each boot:
->
-> [    0.000000] riscv-imsic: interrupt-controller@e0400000: providing IPIs=
- using interrupt 1
-> [    0.000000] irq_aclint_sswi: unable to create muxed IPIs
-> [    0.000000] OF: of_irq_init: Failed to init /soc/interrupt-controller@=
-f181c000 ((____ptrval____)), parent (____ptrval____)
->
-> With the two nodes swapped the IMSIC fails to initialize instead, and
-> the devices behind it get no interrupt.
->
-> The IMSIC is the IPI device of the ratified AIA specification; the
-> ACLINT SSWI specification was never ratified [2].
->
-> In M-mode the firmware uses the IMSIC: U-Boot sets the mimsic and
-> maplic nodes to "okay" for OpenSBI [3], and with both the IMSIC and the
-> MSWI enabled OpenSBI reports [4]:
->
->   Platform IPI Device         : aia-imsic
->
-> Mark the SSWI and MSWI nodes as reserved, so that the IMSIC is the IPI
-> device in both modes. The MTIMER node is not changed.
->
-> Suggested-by: Yixun Lan <dlan@kernel.org>
-> Link: https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e14@pigm=
-oral.tech [1]
-> Link: https://lore.kernel.org/r/CAAhSdy3Rmhhv5uzOzCT_B3EzQiXgV1FejZQbc5sL=
-pwwFOXd5cg@mail.gmail.com [2]
-> Link: https://patch.msgid.link/20261116102653.36927-2-e@freeshell.de [3]
-> Link: https://lore.kernel.org/r/DNIWWR161JUA.3ERM361S3S0A8@pigmoral.tech =
-[4]
-> Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
+This series adds MTU3a support for RZ/G3L: the binding, the SoC DT node,
+and optional PMOD pins on the SMARC EVK. The MTU3a block is the same as on
+RZ/G2L, so no RZ/G3L specific driver change is needed. The board part is
+off by default (PMOD_MTU3 = 0).
 
-Tested on the SpacemiT K3 Pico-ITX with mainline U-Boot and OpenSBI.
+The clock and reset patch (v1 2/4) is not included, as Geert will queue it
+in renesas-clk. The MTU3a node needs it to probe. It is listed below as
+the prerequisite patch.
 
-OpenSBI uses the M-mode IMSIC as its IPI device:
+On RZ/G3L, the ICU INTPMSEL registers select whether each MTU3a interrupt
+reaches its GIC SPI, and 29 of the 43 SPIs are shared with GPT. None of
+the MTU3a interrupts reach the GIC at reset. The PWM and counter drivers
+use no interrupts, so this series lists the GIC SPIs directly and keeps
+the reset selection.
 
-  Platform IPI Device         : aia-imsic
+Tested on RZ/G3L SMARC EVK with PMOD_MTU3 = 1, on next-20261221.
 
-Without irqchip.riscv_imsic_noipi on the kernel command line, Linux
-uses the S-mode IMSIC for IPIs:
+v1->v2:
+ - Rebased on next-20261221.
+ - Dropped v1 patch 2/4, to be queued in renesas-clk (Geert).
+ - Collected Acked-by and Reviewed-by tags.
+ - PATCH 3/3: Added the SW_GPIO_PMOD switch macro, its description in
+   renesas-smarc2.dtsi, and a check for it with PMOD_MTU3 (Geert).
+ - PATCH 3/3: Set power-source to 1.8 V for the MTU3a pins (Sashiko).
 
-  [    0.000000] riscv-imsic: interrupt-controller@e0400000: providing IPIs=
- using interrupt 1
+v1: https://lore.kernel.org/r/20261216143034.135345-1-ramesh.shanmugasundaram.vt@renesas.com
 
-With irqchip.riscv_imsic_noipi, Linux sends IPIs through OpenSBI,
-which uses the M-mode IMSIC:
+Thanks,
+Ramesh
 
-  [    0.000000] riscv: providing IPIs using SBI IPI extension
+Ramesh Shanmugasundaram (3):
+  dt-bindings: timer: renesas,rz-mtu3: Document RZ/G3L SoC
+  arm64: dts: renesas: r9a08g046: Add MTU3a node
+  arm64: dts: renesas: r9a08g046l48-smarc: Enable MTU3a on PMOD
 
-Tested-by: Junhui Liu <junhui.liu@pigmoral.tech>
-Reviewed-by: Junhui Liu <junhui.liu@pigmoral.tech>
+ .../bindings/timer/renesas,rz-mtu3.yaml       |  2 +
+ arch/arm64/boot/dts/renesas/r9a08g046.dtsi    | 69 +++++++++++++++++++
+ .../boot/dts/renesas/r9a08g046l48-smarc.dts   | 39 +++++++++++
+ .../boot/dts/renesas/renesas-smarc2.dtsi      |  7 ++
+ 4 files changed, 117 insertions(+)
 
-> ---
-> Anup gave the same advice on Inochi's RFC for a priority among the IPI
-> devices [5]: for IMSIC based IPIs, disable the ACLINT SSWI node.
->
-> The MSWI part is not tested on my boards: they run the vendor firmware,
-> which has its own device tree. It relies on Junhui's test [4].
->
-> [5] https://lore.kernel.org/r/CAAhSdy3LxD2-yuvRfbuRxyZdYLQe74PjDi5yDqLpLM=
-dFFq2-KA@mail.gmail.com
-> ---
-> Changes in v2:
-> - Drop the RFC tag.
-> - Use status =3D "reserved" and add a comment (Yixun).
-> - Mark aclint_mswi as reserved too (Yixun, Junhui).
-> - Commit message: updated to state that the node order decides which
->   device provides the IPIs. In v1 I mentioned an access fault with
->   irqchip.riscv_imsic_noipi, but it came from the vendor firmware and
->   is gone since v4.0.7 (Junhui).
-> - Link to v1: https://patch.msgid.link/20261204-k3-dts-sswi-disable-v1-1-=
-a852d915128f@oss.qualcomm.com
-> ---
->  arch/riscv/boot/dts/spacemit/k3.dtsi | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/s=
-pacemit/k3.dtsi
-> index e89d2cc5ca8cc..93e10c15a6cba 100644
-> --- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-> +++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-> @@ -1474,6 +1474,8 @@ aclint_mswi: interrupt-controller@f1810000 {
->  					      <&cpu2_intc 3>, <&cpu3_intc 3>,
->  					      <&cpu4_intc 3>, <&cpu5_intc 3>,
->  					      <&cpu6_intc 3>, <&cpu7_intc 3>;
-> +			/* Not used: the M-mode IMSIC provides the IPIs */
-> +			status =3D "reserved";
->  		};
-> =20
->  		aclint_mtimer: timer@f1814000 {
-> @@ -1495,6 +1497,8 @@ aclint_sswi: interrupt-controller@f181c000 {
->  					      <&cpu2_intc 1>, <&cpu3_intc 1>,
->  					      <&cpu4_intc 1>, <&cpu5_intc 1>,
->  					      <&cpu6_intc 1>, <&cpu7_intc 1>;
-> +			/* Not used: the IMSIC provides the IPIs */
-> +			status =3D "reserved";
->  		};
->  	};
->  };
->
-> ---
-> base-commit: 9606889b9da76bfb92eb711088e0b26902b72bdf
-> change-id: 20261204-k3-dts-sswi-disable-ee9df877e306
->
-> Best regards,
-> -- =20
-> Guodong Xu <guodong.xu@oss.qualcomm.com>
 
---=20
-Best regards,
-Junhui Liu
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+prerequisite-patch-id: 0e11c00f225e22cf2284ab3e209dfe3bfa3e9ce1
+-- 
+2.53.0
 
