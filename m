@@ -1,79 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797921540;
-	b=3hHCT2gd6W+rWfyrfeWRH0sBzmcv1egWNrC7uWmWaip8zNEXzVKUAjidQe3caPa8zKdn
-	 f4xsW8gpzDr68j+CEZBnpXwo+ru0OHoVnSV+XBGJAFP4XH8Vsz6rvGoPLr5SBrM6SHnht
-	 +nn2hjlp7rYF6/rXawAQ41ju4f6t5cHznY+uhUSsTmPIemx2GpHiBGf/dHbxMsMuiFzey
-	 GKjxkooZTatHiQ4n/2OuQ0iTzRhQzZahiCYnQ2oov79vaMwrr0c0WZ0/T8NzZUg51neVB
-	 k31mBMr4Tc0qT3SP+DZerd663icWKTPzmhqiWDhMGWBHi5XDiLf1C1PlwETu50MtCwA==
+	t=1797921751;
+	b=J4shi4bzmcX+Vp/utKz1pPyAd+IgmvKbdjAC0a5BeS3lI4KUdndp4WBc2u5X5abLGNOo
+	 PyT3C3F/BnCPXrIYvnKK9Sv2EoL1+RuXIFlPdZ/zwi8kqE6YSzspz4DBo2NLHx5qD2GO0
+	 WnaZZaUibop7f2WvQ84enyM8F8+tWo38ELd1zDP4Sbr883pW3BAu6BN/yyCo9L1UOHSkZ
+	 c8ujG4xgxqs5OW7eZvZ6bgoyB/gGWvh8mI3jKKDInhi8E5Vxq24rRm9m+NOExz+YCr4Xt
+	 DzvY6flMtuVJPCYms0fqjG3UY8oNqv3WPwy5zqQfcNQqGQ9FwVeGCcDpYVRF/l37yqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797921540;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=an9rt5dRTrWD6EvGLLI0F8hZ4At97IOj8+WNrNEm02o=;
-	b=I6YYOo/c0qnM7pkSZSgsYFsENjdemBtKU8lbDzZ77s1NjxwwZbHGkegJYiXFTTFOBWbI
-	 ZLV9EnyE9njoQjiQ8JNjCfdWVzyR3wsw6gkgu4N+lamgtSdu0MVzyL86h/FElgHX+VaNI
-	 2ESwnlzGXOoppr5Rp883ew1eHQZ24hc5MpqumGdMKxkxdU0RmfoWOf50ODTDlv0pSA3mH
-	 8vx+BkudyxkTfjcwhvzf2wJ+s6rukKlTAGGe65ftCjKm7O6NI1UMNm/2m0A975tvfqsSJ
-	 68UTsSklUkcQybVGYok07yiPlDCng6MKFkjVqHFvEPPnZCXVTV2Ds0q8AbDmaJLR5bQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797921751;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=swVvURXuRhxIYryucrA3cRCbKLUD2WRCH3Dw1swEOHE=;
+	b=ZWDZOSbOf+NSAbk7VjATJnJqyn6uZa8Bh9CsP8TkXnldpH0M8MoRhBJddsd5QN6PI2bc
+	 AP5FGmFAgAXE3OFqcd99f9M7/9WBJ7b97rUSbS6Kp2aah788u3GVRRrVg6uXJL3dWhLSP
+	 SaziFapmmaXgSJY7CNGhT56vOf4iEPIkzV7cDRukIGLil5IyQZ11ti4y0QZ9MTDLFBMZD
+	 FWHUjehEQpf1uWYyARAye/U1cO7WsmFnwbGEGfJTXNVIvUV/CVeIEYT+hnBbm59INJyIu
+	 3kw8eQmhofSiN+a04UEZkhg/VszuStJaW1mKv+BncaLlgmFuQEq+91fkiLPISCpxuRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=bCVzjP7Q;
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gahingwoo.com;
+	spf=pass smtp.mailfrom=gahingwoo.com;
+	dkim=pass header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=RhB+BszO;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=G1rKgfit;
+	arc=none smtp.remote-ip=202.12.124.151
+Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB85D606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:38:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB85D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADC5606A336
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:42:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ADC5606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gahingwoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gahingwoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=bCVzjP7Q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=an9rt5dRTrWD6EvGLLI0F8hZ4At97IOj8+WNrNEm02o=;
-  b=bCVzjP7QTc2x+0r8lfN0O73sL4twdTNziu5pvP86R4t6mpbEyjOCO2Zu
-   FB3Nv76/4OmpKKsW8Fzisiy9/oVOF+Q8wy3QtQIT1XWRlrh1YHCzV0swn
-   m2r720SsvVwDo4ZzZ6KwfAMuNFvnC5Y1fr+FSVdg8+14sV6qqPvX9P/EV
-   A=;
-X-CSE-ConnectionGUID: EGwwV045QpazFsdUoXJoJA==
-X-CSE-MsgGUID: P0oWEB9jSp+DAdnniQkMNw==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,119,1794870000"; 
-   d="scan'208";a="166292165"
-Received: from nr-lil-536.grid5000.fr (HELO grappe-3.nancy.grid5000.fr) ([194.254.60.35])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 07:38:49 +0100
-From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-To: Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Barret Rhoden <brho@google.com>,
-	David Vernet <dvernet@meta.com>,
-	Josh Don <joshdon@google.com>,
-	Hao Luo <haoluo@google.com>
-Cc: sched-ext@lists.linux.dev,
-	Keisuke Nishimura <keisuke.nishimura@inria.fr>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=RhB+BszO;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=G1rKgfit
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.stl.internal (Postfix) with ESMTP id B4D2B1D00151
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 01:42:30 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Tue, 22 Dec 2026 01:42:30 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to; s=fm3; t=1797921748; x=1798008148; bh=swVvURXuRh
+	xIYryucrA3cRCbKLUD2WRCH3Dw1swEOHE=; b=RhB+BszOjZTrsGVJfV8N8+SCHv
+	BzRx8ss9dBlAVBinO3+Uhl4s61K9CUY78Rx+2icc2MwRjw+U/WHAu7FXyB2f7+pn
+	N8YiZnzKG2yUwrRGR4TjQR9zORBldylScfwGU7DQzDI2nW/kb2O7P8Rrlpr5kOJy
+	c8fD2oE9VbPYxIkjeXRPSrukNLBC+iW3cM7PQfzqP1oPej9iBjICuNlGw88xvw90
+	SGCM/PQDkM4hcBlvsnv0aSZpQHGyxsP5MJDV8rzZln9C3+5s21Dy7QSW83Jyl+yJ
+	mPw4FuH+IjlPdN9Ia9G/ZDvXjg5uE9n2cYVck7DQfQjBlktI2C/b/V6VjfTg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797921748; x=1798008148; bh=swVvURXuRhxIYryucrA3cRCbKLUD2WRCH3D
+	w1swEOHE=; b=G1rKgfitG1pgOnPJyvUJkpqBGlO8CCdSfPShwUai+dTpF67bpNT
+	WECxTIytL7pXN2LbRzR491D57oUzQ8Tn//uqiVAX2NpxGetJDXpgbWGpP1ZxpjK1
+	P5s+uXzB4sTgOxRKPU80hXdY0h92dQUvEfcGI/Ivzy1bVx0kfwNl4YhQ/O7fgudv
+	SPpCsFwdb8rFWRh/hLUPaBQWuM9jBpVkgsJ304IeAbSNgPoea6zQvQcwGxDLi0wL
+	jByI/n9gVPjYYXcB541KFPMBpl/36f8YQMGh3e0oV1XeiVrkeShqYvm4eWb+J55W
+	eALKHthzIK+8sStUQGgIOe0eabm1+6b9Now==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=gahingwoo.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797921748; d=gahingwoo.com;
+	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:FStYdzrPRAgru9L7yz74xpsDfTzG3Kqc3NPQYKnqhvLpZJO
+	iMARFxtrakzAQLWxmHAAxpDPzNYzrcHswdzB/crE9pRgHCnaw3YrUmfyq4lysWf4
+	3t0WRSC1FVO3wW5CEhYaP/eRs+0Uvj+uvCSXvSItoImxGIpgRF+s5qTFRIensDz3
+	7EMl/MQsEzi4nTLRM+79agLgQmwAcE7ViEYLcquboZ4dNTBeUQBIiKAvLY8ARM/l
+	1TV6n8BDl0h7cAa3MN29K8RUsTKVGIILTZIFVeRmbE68wRr3Xdsn1UzoO4d31Yjf
+	jCCEikxUsEBkGD9+PF1bajMArzHfz/zYvnrReCA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:HaRGVwfPxD1LXUaOvlLVSKX6wL3GAJikT6tldqWlCk8=:OinzkNyaJjTZgc/SjRprGZzRwZ8STd5RhJzrYoAy1H8=;
+X-ME-Sender: <xms:0xsqa2VHyW2PGIe2yexSZQOGGU1q4Mn0wx4GFyy8ncA6lQ6-KaL2ng>
+    <xme:0xsqa-aOJbkjA7UXzChThIB7F3wS-NdvZDsrSRCT_pUGXrzDvWA6e3uk40sYdGq3d
+    Ckjn3NdA2n_pCLbANEPfqXAF7Hs07GqyzRIhic6743o-9XoCFQbNwVQ>
+X-ME-Received: <xmr:0xsqa1y1uYtQwYVz3Cejvf2yTKSsQwdfMzxuZ5a8LjV7iaJ3wpU3GeT8Va_GJqVvsyX3CCWiWC6XOzVsBsz08rgfQwIAJWPEOm2CCVhYsg>
+X-ME-Proxy-Cause: dmFkZTFy25pPsOCw56xmkTA4yQ/mw5AdwsM0XkUrjAB1PVbDc9kUXKsVRJgHeUWDEe/WwR
+    FAD0R6S/ZvcrZtPLg5McNWeLN808FY8vXaOQCzHe3a19sGCxDQQWdugvLux+IwtAyOq4FJ
+    7BcHLe6gdQNX/eb11o5mQTQOsCb9FFPjxGooOO4I2suWmL/nYenBZxZJuPcqg+xa8kv9J3
+    37aJWFpazQlpnlseC+WrT/ZiNZM/cTGZAba7NduB8GKmXNzauzLuzTtriCdoH+rNQ029DO
+    svM2If9S5fUI87n01ziTb00mo/l9/zBeOLE6N34220rA6fnSJ8eWevB0HrMR4VVdaQ6mSG
+    XbytOo2aDG1eBivadEZpbfX2SqFE56ZA7090uSIJjHXq4/jJywtPDaVV6eLkTm5E5ncp5W
+    Y7nQ7Zdnmo/so4s2BSeQu+bzwlO6nx/v8UAA/eqmv9xCfXPeNTawe0TqjjQT+7VJyy6dIU
+    3GEEBFwttb68/O33G0KJaEZyybE+oAbM947jhzq5w9239dGcF8+P5RrNIwbaiCmAKMteQj
+    KC8h3WKK/uxXMzSF4vBfm2e/G/HiOXpyesa4aH+GfBp1TUP0mtb9WRYp284eEVjET769GR
+    zFosqFOfo6CndVjPdaMR5RilZieVcRgQIgLOlymp1nwhNzu20qsOkMqlKjnQ
+X-ME-Proxy: <xmx:0xsqa20dgYJEx9WfADg3PIXx6QHPdrUkmm5m4Sf7FcRmK86_uekbrg>
+    <xmx:0xsqa-kLcH4ZvvWJvMZPaWXjxvJn4R-8DwJPKvReckr6n0gv01S6YA>
+    <xmx:0xsqa985M7Q74H-Lb45Gv1Nkez-9tNhGPaTb_XfnqW87xVi7E3HBmA>
+    <xmx:0xsqa8IL-0S7RA2fIfHlK9w9OY0PlbPEwJZebw14o8mTS3FplWRz8Q>
+    <xmx:1BsqayaTGEG3mAzTjagZ4m2ngO_AmzmAHFxSG12kAwkirDmIToHuwwnn>
+Feedback-ID: i7a5e4b5f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 22 Dec 2026 01:42:24 -0500 (EST)
+From: Jiaxing Hu <gahing@gahingwoo.com>
+To: ulfh@kernel.org,
+	heiko@sntech.de
+Cc: sebastian.reichel@collabora.com,
+	shawn.lin@rock-chips.com,
+	finley.xiao@rock-chips.com,
+	zhangqing@rock-chips.com,
+	linux-pm@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] sched_ext: Sync cgroup weight when disabling cpu.idle
-Date: Tue, 22 Dec 2026 07:36:42 +0100
-Message-Id: <20261222063641.340607-1-keisuke.nishimura@inria.fr>
-X-Mailer: git-send-email 2.34.1
+Subject: [PATCH v2] pmdomain: rockchip: do not restore QoS that was never saved
+Date: Tue, 22 Dec 2026 19:42:01 +1300
+Message-ID: <20261222064201.2832725-1-gahing@gahingwoo.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,55 +130,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Writing to cpu.weight updates both tg->shares and tg->scx.weight to keep
-the cgroup weights of CFS and sched_ext in sync. However, disabling
-cpu.idle resets tg->shares to NICE_0_LOAD without updating
-tg->scx.weight, leaving sched_ext with the weight from before the cgroup
-became idle.
+rockchip_pmu_restore_qos() writes back what rockchip_pmu_save_qos() read
+on the last power-off. A domain that was off when it was registered has
+not been powered off by the driver yet, so on its first power-on the
+restore writes the zeroed save array over the QoS reset values.
 
-Call scx_group_set_weight() to update tg->scx.weight when disabling
-cpu.idle, so that it matches tg->shares.
+On RK3576 this is the GPU on every boot. Read back after the restore, its
+QoS is all zeros; with this patch it keeps the values it powers up with,
+priority 0x101, mode 3, bandwidth 0x80 and saturation 8.
 
-This issue was found through random testing. I used coding agents to
-help write this patch.
+Only restore after a save, with an is_qos_saved flag as in Rockchip's
+own driver.
 
-Fixes: 819513666966 ("sched_ext: Add cgroup support")
-Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+Fixes: 074c6a422d86 ("soc: rockchip: power-domain: support qos save and restore")
+Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
+Reviewed-by: Shawn Lin <shawn.lin@rock-chips.com>
+Reviewed-by: Finley Xiao <finley.xiao@rock-chips.com>
 ---
- kernel/sched/core.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+Changes in v2:
+- Rename the flag to is_qos_saved, as in Rockchip's own driver (Finley).
+- Rebased on next-20261218; add the Reviewed-by tags.
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 4d6353082339..5d6664d526ff 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -10328,14 +10328,22 @@ static s64 cpu_idle_read_s64(struct cgroup_subsys_state *css,
- static int cpu_idle_write_s64(struct cgroup_subsys_state *css,
- 				struct cftype *cft, s64 idle)
- {
-+	struct task_group *tg = css_tg(css);
- 	int ret;
- 
- 	guard(mutex)(&cpu_weight_mutex);
- 
--	ret = sched_group_set_idle(css_tg(css), idle);
--	if (!ret)
--		scx_group_set_idle(css_tg(css), idle);
--	return ret;
-+	ret = sched_group_set_idle(tg, idle);
-+	if (ret)
-+		return ret;
-+
-+	scx_group_set_idle(tg, idle);
-+
-+	/* Leaving idle resets the fair group weight to the default. */
-+	if (!idle)
-+		scx_group_set_weight(tg, sched_weight_to_cgroup(tg_weight(tg)));
-+
-+	return 0;
+v1: https://lore.kernel.org/all/20261101055633.101309-1-gahing@gahingwoo.com/
+
+ drivers/pmdomain/rockchip/pm-domains.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/rockchip/pm-domains.c
+index 44ad85baba05..85d5a6fbafb6 100644
+--- a/drivers/pmdomain/rockchip/pm-domains.c
++++ b/drivers/pmdomain/rockchip/pm-domains.c
+@@ -99,6 +99,7 @@ struct rockchip_pm_domain {
+ 	int num_qos;
+ 	struct regmap **qos_regmap;
+ 	u32 *qos_save_regs[MAX_QOS_REGS_NUM];
++	bool is_qos_saved;
+ 	int num_clks;
+ 	struct clk_bulk_data *clks;
+ 	struct device_node *node;
+@@ -482,6 +483,7 @@ static int rockchip_pmu_save_qos(struct rockchip_pm_domain *pd)
+ 			    QOS_EXTCONTROL,
+ 			    &pd->qos_save_regs[4][i]);
+ 	}
++	pd->is_qos_saved = true;
+ 	return 0;
  }
- #endif /* CONFIG_GROUP_SCHED_WEIGHT */
  
+@@ -489,6 +491,14 @@ static int rockchip_pmu_restore_qos(struct rockchip_pm_domain *pd)
+ {
+ 	int i;
+ 
++	/*
++	 * A domain that was off when it was registered has nothing saved yet,
++	 * and writing the zeroed array would replace the reset values the QoS
++	 * registers came up with.
++	 */
++	if (!pd->is_qos_saved)
++		return 0;
++
+ 	for (i = 0; i < pd->num_qos; i++) {
+ 		regmap_write(pd->qos_regmap[i],
+ 			     QOS_PRIORITY,
+
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
 -- 
-2.34.1
+2.43.0
 
