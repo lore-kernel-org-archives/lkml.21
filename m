@@ -1,77 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797958537;
-	b=am9WDW/HujRhhQ5PL+45kiRPrF8kxbEjomUqhVg3NLqGv5Xn2NXalVPqiCq1QMuY6oW0
-	 MgDTF82g4GuV4iT5EBZLIrkgm6zQM+Xppdpq5gwlKc0l9aG8yD4gxtZ2A9oWFUKUrqnC+
-	 3AefUk3BNCTwH5mUs9jIGPZTYKX3FLl22XguIgdtCmJlyWCzzDZLGKpfkgXPxxfQzGVt5
-	 UnAdz5RUhLTJu3tv70vyUzA14Cvhl5SpQ86B/MzcbFst5KfhSC3Ud2wbNRNgiJ9q9YF2A
-	 LOdH6ILDePXhPk5sIvBQyuCjzb/rIR9Oruh2HpcbkQYqYNo5i6r841OhUJmzTMYKHwQ==
+	t=1797958631;
+	b=Y+W24O/g+EosnxaUu788SE6BT8Q1NyHU7dMue786pK/ekbKnuUfA2fx8A3OHvonkcGBW
+	 admuQX5+CzMnbxl1MPqAp+17MfxeowwZOV1fdsKseO6rYRpU60ZP8S7qM8Kk38Gb9Rr6G
+	 8Crh18SsXDC0+4B/WzWAEP1zH8caSc3U3Mh8AmYbnvlqlrbqbiPz6e1F5CTciRxCt2q3F
+	 MupK3Bd+cvjQCbdzQKSR7112A5I7/tphQaiSG74SeM5vysdZOhPAvZNMiclrJopok23dm
+	 itsqPTnr5NNYVPR6V66Gn4DzQk8DANW3Iw1PrvadUIncjNwcIaOTIE6D6CxXu+zQ34w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797958537;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=50LqlZS0pS49i6dgV8EaR1Pvdo1Qusteoegm+E4jPzo=;
-	b=q2ZS57f69oX/nsybawlTnFLpAELYJ+PpRBsdJfAJoxlBS3l8Mm3jJPcbSt/+rRLS+HS9
-	 MJUMpgPwX1kUADdYkYUGtT/0Ls5dY3sYjKgKEM1hmwZhPSrHH/jqZ6rQfcE+u1SG88icA
-	 ZTwWu7kt5wc/rICsucL5A/nZznXyC0RxzV4vstUiaUBx7t1EY2dLSsXTY/X2Huj8+0vwJ
-	 7GNA1anTLvBFSs3zgsaD6T1n+lIep6R0zVwHfvAe7CrBsgDoxXfoj2UnURstLuvzSF69L
-	 bMu1Hl2nvOsmG76dH6I0a77OabfUakT6cYTkD5Ahvq/Kuvp/l47wJ3EG81hzxcsjHPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797958631;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=RQDybCBJzqdYHXZ2KMmfhH2iskoHX4emHV0K25xnKqA=;
+	b=Rn07chdK/xu73U9fqsBWzONtlLhex7Y7ov+wdwne0OVrmeiHedsn+9Vd9SkNdxzjoNjU
+	 3sZgFmR5uYqcEOCvXOd0SZslJtGB0zXvrTDZKXME9vySgASw6VZAFllYdYTwGgy9qV8Rl
+	 KUkGxj6vGWbCCpeiLf9s/uqAw+v/sVzDI8sqapNXqa/IEuC7KzkG5vZNejt+IrPq1RhR3
+	 8/ynaHC1H95HD1d4GOpfuOPxC9lQioABbMm4L2fdEynMlGmFBdkRoGPg7Dx7cvxn+uOIa
+	 lfVLQIUAnWl/ocvhJaQBES4kzSpo+3WZShPUEZCvo/a6XPg4ILlH/ziBEZtESFKOGPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=OVmBtkjG;
-	arc=none smtp.remote-ip=212.227.15.4
-Received: from mout.web.de (mout.web.de [212.227.15.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMxj04H7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38688606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:55:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38688606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C21B606A31A;
+	Tue, 22 Dec 2026 16:57:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=OVmBtkjG
-DKIM2-Signature:  i=1; m=1; t=1797958534;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:TZ07lHjn6uvTKQPxQQBhnPlB+edS
-   45wNFu+IlBdo31HiggBABXYJnffteTAP9k2axFK0+Qg0dd6tX8UXWpgJwxy77pmjHlaFNu6iCHB
-   82UeXyJtaldipoZk/iyjOozI+0LAqYSmrWiJ86t+b9QnlJ9inMci1N5GGUZ1m46hlJi6Z+4Lo0g
-   1l6PONnZzId62YtenzK8tWpV2a+L0nNBFIc8d/HmJAEFzuoY9/45G2v2AlEEvWjSw6JeJNXPNhE
-   22panSTx2ClkTW++MQ9icH6ZElwM9C89X+G3ClPKjjc/GgT+gxoKVG7fscJU68GCak8cfbYlQQ0
-   OB25kPMUJGbzBA==;
-Message-Instance:  m=1;
- h=sha256:
-   ipEtlTt8gn7cmtnIrRhcJfdlj3b/p2J9XDeI47NWxW0=:
-   50LqlZS0pS49i6dgV8EaR1Pvdo1Qusteoegm+E4jPzo=,
-  sha512:
-   dNoYHasPTCJ3otFirSgeTHuRlYogQtt1EPoVr6fAdVmPA4i/c5OADMXIhBEmGy0+cmmwLI/xHdRe7SDpnW47xQ==:
-   wtMZpdopnqdthXhY2pAji+SY0LBr1I3ebsl5X2vMyfre8tI3z1JmqK9WsKyTa2vKQqevrfDmZop9Z+lBfnHsLw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1797958522; x=1798563322; i=markus.elfring@web.de;
-	bh=50LqlZS0pS49i6dgV8EaR1Pvdo1Qusteoegm+E4jPzo=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=OVmBtkjG4Rl4q2zkfo3kJsjHhDZpc4KplcPq1JNUHUEthSUuskhTf8b2DjX6M64m
-	 RHRELuzpATInGKfRtiPy8hZ6qtb+7po+1ercPFK+up1GDo96jXoZJckO5nl9vMTus
-	 wpJkrcSE7l7o3Sw2rvxkE7/iWC3ElyjSiXhmvjV7t0GPAobu+sXtQX8tm0+oaeOaU
-	 9/ReOTXV5PRcCcCB0G6OY1jYaxwE2aLexmcSSxf90I4LA1sLL02kFR/gYGjhfbu5R
-	 ipYgO8QS43kFWsm7Gi01jvyZIt7lRIAORZFhgIl9nnaoY9HK2mr18CrSGx0GobYhq
-	 l9wduZDg/2l8jnU+xA==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb005
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1M4sbr-1xgsMH1OB5-006gxO; Tue, 22
- Dec 2026 17:55:22 +0100
-Message-ID: <80d9db4f-2a27-4f25-a04b-0d8a9e1c5a4c@web.de>
-Date: Tue, 22 Dec 2026 17:55:20 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMxj04H7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81D6D1F000D9;
+	Tue, 22 Dec 2026 16:57:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797958631;
+	bh=RQDybCBJzqdYHXZ2KMmfhH2iskoHX4emHV0K25xnKqA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eMxj04H7zWHDyUsspXJIA5PmceGOCq4HeSSo0OnbbamYTP90RDGaTVplJMjCAO9Eg
+	 9NQ+b6vk6e3yrR15bHPhmEMo6IjFL3oSF4smfeCPLpUb6mvmq0LHtWXmA0BnPXc1zX
+	 pd4MDGfhesmq8dm/ZWhZn5aYxzFxPUtmZvz8FJz0nvV09IldOXbVqB3klDsTVFzYmL
+	 Q6HLFkYRzqUTQ4BLe+GsIJM2/H+Tr3hZYlNFyja9nFS/pfuoFDm35ZrxdI3pIEyrC3
+	 JyTrkS8HFj4RNAl0zxk+3BfA8FvqiF0ztqHr8TZa+b88T0cicSuGCsPDsPNdFGBquH
+	 /e+tvacegIGhA==
+Date: Tue, 22 Dec 2026 17:57:08 +0100
+From: Frederic Weisbecker <frederic@kernel.org>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: Yiyang Chen <cyyzero16@gmail.com>, Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH] sched/cputime: Account for softirq preemption on
+ PREEMPT_RT
+Message-ID: <ayqr5O2W_lNdmbhN@localhost.localdomain>
+References: <61e7928eb0fd6d946528fd3d067e6a0446fd2b78.1796148059.git.cyyzero16@gmail.com>
+ <ayW51e97LOUj2bL2@pavilion.home>
+ <20261222084104.iyJ2x4-5@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,149 +70,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5] dmaengine: switchtec_dma: check ioremap() return value
-To: David Maximiliano Hermitte <davemadmaxxx@gmail.com>,
- dmaengine@vger.kernel.org, Kelvin Cao <kelvin.cao@microchip.com>,
- Logan Gunthorpe <logang@deltatee.com>, Vinod Koul <vkoul@kernel.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
- Frank Li <Frank.Li@kernel.org>, George Ge <george.ge@microchip.com>
-References: <CADy8qZhLv0iF16-qLUo45-_uwmt87WEVa9ce35Bd9sYLJDRGdg@mail.gmail.com>
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <CADy8qZhLv0iF16-qLUo45-_uwmt87WEVa9ce35Bd9sYLJDRGdg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:zpjfz1pHA7yWIRqxrWniGAQ3nkvh8lR1/nzjSq6CA9sh9a71gn1
- YPHBeLZYH6Wf7PL10dmJLC5o9COvxmzZq3G6bBdc0yn4lt9RQu1wMEKHo2AuX6GBAUu414q
- rCXpdz0fts5pQglQ1fhQywWnMlsC8ouI47gjxKqJYO6SEH/Nx66ZC0FgQ5xurWZh0FNi2VK
- XcQaZIqbLH8yZqhzDHBjQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:UMxBvx8y8Q0=;jmAEa4FC+2Yr3ZgHgFTha/kJMDI
- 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
- Nm65DXim18y4Mmodn5hdZqTY
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261222084104.iyJ2x4-5@linutronix.de>
 
-=E2=80=A6> Fixes: d9587042b50f ("dmaengine: switchtec-dma: Introduce Switc=
-htec
-> DMA engine skeleton")
+Le Tue, Dec 22, 2026 at 09:41:04AM +0100, Sebastian Andrzej Siewior a écrit :
+> On 2026-12-18 23:55:17 [+0100], Frederic Weisbecker wrote:
+> > Le Wed, Dec 02, 2026 at 02:06:42AM +0800, Yiyang Chen a écrit :
+> > > IRQ time accounting uses a per-CPU timestamp and assumes that a task
+> > > serving a softirq cannot be scheduled out. On PREEMPT_RT, softirq
+> > > execution is preemptible, so another task can run on the CPU without
+> > > an intervening irqtime update.
+> > > 
+> > > If the softirq task resumes without an intervening hardirq or softirq,
+> > > time spent in the other task is charged to CPUTIME_SOFTIRQ. Conversely,
+> > > if a hardirq arrives while the other task runs, IRQ entry sees that the
+> > > interrupted task is not serving a softirq and advances the timestamp
+> > > without charging CPUTIME_SOFTIRQ, losing the prior softirq time.
+> > > 
+> > > Account the elapsed softirq time on entry to __schedule(), before
+> > > update_rq_clock() reads the IRQ time total. Advance the timestamp
+> > > before local interrupts are re-enabled when resuming a task serving a
+> > > softirq. Do this also when the scheduler picks the same task, so that
+> > > time spent selecting it is excluded from softirq time.
+> > > 
+> > > Fixes: 8b1c04acad08 ("softirq: Make softirq control and processing RT aware")
+> > > Signed-off-by: Yiyang Chen <cyyzero16@gmail.com>
+> > > ---
+> > >  include/linux/vtime.h | 17 +++++++++++++++++
+> > >  kernel/sched/core.c   |  3 +++
+> > >  2 files changed, 20 insertions(+)
+> > > 
+> > > diff --git a/include/linux/vtime.h b/include/linux/vtime.h
+> > > index 82825e775499..d8fe56bc9af6 100644
+> > > --- a/include/linux/vtime.h
+> > > +++ b/include/linux/vtime.h
+> > > @@ -176,4 +176,21 @@ static inline void account_hardirq_exit(struct task_struct *tsk)
+> > >  	irqtime_account_irq(tsk, 0);
+> > >  }
+> > >  
+> > > +#ifdef CONFIG_PREEMPT_RT
+> > > +static inline void account_softirq_sched_out(void)
+> > > +{
+> > > +	if (unlikely(in_serving_softirq()))
+> > > +		account_softirq_exit(current);
+> > > +}
+> > 
+> > Right, but then irqtime_account_irq() discards that time
+> > if current is ksoftirqd.
+> > 
+> > Does that mean softirq time is never accounted on RT?
+> > 
+> > The comment states that:
+> > 
+> > 	/*
+> > 	 * We do not account for softirq time from ksoftirqd here.
+> > 	 * We want to continue accounting softirq time to ksoftirqd thread
+> > 	 * in that case, so as not to confuse scheduler with a special task
+> > 	 * that do not consume any time, but still wants to run.
+> > 	 */
+> > 
+> > Not sure that makes sense, but assuming it does, then what about softirqs
+> > executing at the end of threaded hardirqs through
+> > irq_forced_thread_fn() -> local_bh_enable() ?
+> > 
+> > And what about timerds ?
+> > 
+> > I think this patch fixes the problem outlined in the comment above and then
+> > the current == ksoftirqd condition should be removed from irqtime_account_irq()
+> > 
+> > It's a bit of a semantic change to irqtime though, but probably for the best
+> > given that it was broken?
+> > 
+> > Sebastian, what do you think?
+> 
+> On !PREEMPT_RT you have a task running, a hard-IRQ comes in. The task is
+> on CPU but is not doing "its" work but the hard-IRQ is served instead.
+> After that the softirq-IRQ comes in and the task does nothing while it
+> still on CPU. By looking at the time of a task we see how much time it
+> spent doing its thing and how much did it do other things such serving
+> hard- or soft-IRQ.
+> 
+> On PREEMPT_RT we don't have the same situation. Hard-IRQs are mostly
+> reduced to waking the IRQ-thread. This is accounted properly.
+> Soft-IRQs never run as piggy-back on a user-task. Soft-IRQs run either
+> at the end of the interrupt-thread or within ksofirqd/ktimers and
+> *never* within an actual user task. Soft-IRQ does not steal time from an
+> actual task that was on the CPU by chance.
+> 
+> Therefore I don't think this needs to be accounted somehow or we miss
+> something.
 
-Why did you repeat a tag formatting mistake?
+Ok but then timersd and IRQ threads need similar treatments.
 
-See also:
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Do=
-cumentation/process/submitting-patches.rst?h=3Dv7.4#n145
+Thanks.
 
-
-=E2=80=A6
-> ---
-> Changes in v5:
-> - Restore the v3 error handling, as requested by Logan Gunthorpe.
-> - Keep the formatting adjustments from v4.
-> - Point the Fixes tag to the initial unchecked mapping, as noted by Sash=
-iko.
-
-Further collateral evolution might be possible and become better supported=
- eventually.
-
-Regards,
-Markus
+-- 
+Frederic Weisbecker
+SUSE Labs
