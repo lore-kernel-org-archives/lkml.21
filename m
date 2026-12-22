@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797978752;
-	b=00KtGocRG2q8xQbaP6TzZE2OcukOZYSlsbJ5yyCXwt5RnNjjFTfKAQQS/rEG1Ar72V1a
-	 8Jmd4XyHyGyyyE1QIm0RZH0YOqckN//JDmKpOBQ7Kb9/04rhm0ZXrBDs1WQoJTbh9HxIL
-	 powDgPT2U+V4xyW15SULcc3pRgVRGbJ/25JZFgMHD7RIWq1JaJ8OS8g0KjkUjL0KAYOnC
-	 UZcmEntQV4U2XBPtjGWMKQsdQG+3DShjYCLcc83Xzuc8gyBAC4h5FS8XNqeMz/xdoOfu6
-	 ostkk3kOK7StSLn+pMvnuGds1LGvLQquasb8/qevZVhhTn/O/D0k75Q97fQyqqR9BkA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797978752;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=97QfWZbKeR99lnAFQ6s2OjiT9NIvaNyZYrwu8gDG4nk=;
-	b=fiNbNxmRDpbh9raeEZPklGhyRUDXODW1Sj9oi+6wiCqudxLtXOyr0GB2p/Rnsexsjmtv
-	 aIE4BdVuZyp1EvG0AMsg0gaZFS7YDDNm3Drn1iCAV8piE6lNDMkxeWo1eUnQGbK1nIk9G
-	 hRac8sl3P2HP2HaXcLbuX8l42h1b2+dobzd+s+K/NbFwR99XZZe52RZ/ZaWWlsbmtsAcU
-	 4Bsfm5mVNsOa9DmhdhdZqdiYkyeIaxoXbazbWj0Gaf9gTO/UwwU8LsoBDFvfydUNXifb1
-	 Ox8o7WtaLZppFpuNubUDH4f6l/LtoveiQz0IEmHcylDjZQHEfUFbkoftu08TDqAExUQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Um4sbZji;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9486B606A682;
-	Tue, 22 Dec 2026 22:32:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Um4sbZji
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797978752;
-	b=HPJ+fJ4j9qqpY5biwzGx7mbBOMRwAXY0EUwXhHriUMYnG9tkmtQ2U1zIY24I7b8aT6G2
-	 oj0uYZsr29iUpdW5wKr96ndxCs3XpSEv7WGS1s0p/cB+Gp8JFnil5QPhVOX3beh1CJWUs
-	 ZYSJ0R5UqurI+qljkJ/QOSJ/nDQYudhau7gpgqp5N2SWkJgT15CfJHY58zckxdbZ1ybol
-	 JTpwsz4TyKs+SRM4GCo2QADrV8pffudhd8zb8qIw7LkFTwZlIaOt7B87QJ/c1n/fgy06G
-	 01UmSOEoUpX0UPxDYRyS5Ku6coiofKfSpQ8GUwA3C1LNhJIqGaw60hmYMGiGWuUhUbw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797978752;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=97QfWZbKeR99lnAFQ6s2OjiT9NIvaNyZYrwu8gDG4nk=;
-	b=ALlUrBsFI41LuGw4XU0WQBIxGVv0W5tyoJWywj5j6LmVioGhNIf2jmczITU8qEE6B+Hp
-	 I7/f5cimHbmp1bSzDgclOrVmyv08Lbd8s2+VfJIsbmE6ffoFNuTVyN9kUeBAsA9u7nkPQ
-	 hcGGg25sSkUbw5zzFjDA0+p+iNwPUiMFDbjHReMw8YRR9nNOfR8RMParudZGNFo73cWUu
-	 6HttsCDzNNiiZEN4DYZ3K7fvola2EQ8z2MJjkVI8Rf39kLT4RI5Nt/MR7crBjoWxwuj6u
-	 n6wDt9EDpk5ScXVSyjrsLDnF7ByuphWsDMAQu2Co8uCmbEVkfTjKFDMsU06mPUaa0XA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797979181;
+	b=40TRnFa/nOnCrAx5VShT95qb92Cr4zGm4WZUe1Iop8Qv9XXIA3NrPcAcuJADKJxQpt/8
+	 jWmP4txYMeF2kzfg21zsReu1sYFEVBvR+hdh4Ks42oJflat1+jlVHP7Ac+wJQfdfBNuHV
+	 vQY2Bfet3FfMriTKy3sxEZCGrG1Jvspuddsjs8PrNgUUVg6a8cmIMCRa6vZo4jPOO6YlV
+	 CkiGGIcENgtQ4kHW9fBPUd+r7Y8jHcXTcMbGRKwAophdqY8xSHjcm6/5BbuDs6TbKveX2
+	 l7Ra22+iVoVGwSoJXGh6+8OCrDveQpMQJtdD8WCYyEykACEga91SG1ZnkDS0V3gDGOg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797979181;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=N0tmn3iAYg5SbJOcYp4h51R3UfRZEoxMCRaqCjRaBEs=;
+	b=e/VT4Y+FRkrKdQseuZDEh/uKQTcLxV9UIPKSb6akluz2TLo5UH0mTzKQJC+hJwK84S9A
+	 JfaxOjaVI7iQ5sEbWvoLBxAWI5NoJA6sT1tx0GuvyzkmY2Il2/jwAfeH5bbGXmWnoaE5i
+	 sJEv1Dr3HnYVy8XUSU0SeRmtKB2WZuz/hLF2mygEOJJjXRSL6MDbHMSLtT9bO4/lQ9JNu
+	 e1mpQa1bR6deUOpPGlLb1vYWnHZDENxkTSGV4wA6Hk/9gPAV0/jSD7MEQvVZIDGEGvlzI
+	 rTU4Kb4fnP1qaBrje/2JWmxMaL7ovsWXTFrihgyzeMhGX4ZNrB4965uU1x0MMy9Ucvg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xvFtBdip;
+	arc=none smtp.remote-ip=209.85.160.177
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 057911F000DC;
-	Tue, 22 Dec 2026 22:32:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797978752;
-	bh=97QfWZbKeR99lnAFQ6s2OjiT9NIvaNyZYrwu8gDG4nk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Um4sbZjiYo1tY/FIZskXGUGgLQwLCCmjARyWCVPF+cUa4R/8/Vs6JpCR/u6zFibul
-	 nY2+tYIFLIL7rYmuEQgGFLZIvYgRj/VqVdfvrplJCiUQCb/XIP4VF+1osljC6IYTmy
-	 2AreEr2s1xkTKADCSiSaExXlug0M4obqQeeU71vmandzalm12PfHTl19AYPPWAS8yD
-	 74bWSldOhuYiFEg186qbUvHLlhsmLciS9DMl7pCA9ecigEovFSss+fQVSS8KcfyIIF
-	 ERwL+vPWLEJ12mCT145B9mNXr2PgquWQGRMIwcNCkA2M467SEmjJs4CoM7eBtmerGE
-	 JoH5XEvCDZXEQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8323A56BB8;
-	Tue, 22 Dec 2026 22:32:30 +0000 (UTC)
-From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Tue, 22 Dec 2026 23:29:52 +0100
-Subject: [PATCH RFT 3/7] drm/meson: add legacy clkc provider lookup for old
- DTs
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72EC0606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:39:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72EC0606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xvFtBdip
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-56077e73778so11558551cf.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:39:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797979180; x=1798583980; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=N0tmn3iAYg5SbJOcYp4h51R3UfRZEoxMCRaqCjRaBEs=;
+        b=xvFtBdip5fnau2bvZ+usV6T+236Cg3c+4GkqTofs0RnJ5AqZHFyh8I1mB1TVDJu/6u
+         8lVONQonpDaxMWFGo3ykUhRfLHxpD3j3oq+JvZc9eIy+NrtlZrL4XXBlS4Vd69vmdFm9
+         /fSlHU+gpKn+nJ7bZr47tqwSLqScH6JvBmehBtvpofy1cL98tg6vtC1tZ/bckc5tO5WZ
+         mbEUOToKYmcjJctZtFt0qVkcmNzoyF01UMOaRz18ky6684F+7A37ertAG81C4NQKV1TD
+         oCevSQOF4cQgDzq9tzpjLnJ5Z+qk4nut8VXeTzV6r/5abikuHi//gzgbb86koxyWbaFT
+         7qZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797979180; x=1798583980;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=N0tmn3iAYg5SbJOcYp4h51R3UfRZEoxMCRaqCjRaBEs=;
+        b=180yqUdOW/9SuWZLfRQAn1QboKhmrdpoff6d+MqapP3Gmd/l+ksn97s1W2cSfXQJQj
+         gb1kHGLwN87n9xVoqeWRC9xH+amqP+JoKIH5pTc7YyElEmJFutnyxjoDBFKTqHpcy3VG
+         txieNg6e6aldatawJQDel7G3TCN8fF2QmzQVSC6X4iRia1/+Fhz/Owq0ua2rI5y6Jf6D
+         OBJ4x+PbbkQxtbO5enLGfbcrQps9V/M+VGPBfHt+C3geobNXxjmDW047aVtv9CNmDAGZ
+         VXKEyARM2goBUa64xlf8H2WhpRww53gMkqs3ac2gMSLYzClY1JOYzqbyLo2ob2o+QMvh
+         180A==
+X-Forwarded-Encrypted: i=1; AL+hErF8PPBWnuNrs2A6zcmftS8D4fqw65hb+aU+s4OY2B/s1XbzvkQW/DIE3tp2Km3OjkNK4+esEm3cBFQU84g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHX6R9PiTVmxXjMfWM2kvidX2FRYiv5PcDjt8+CClgKPiJGKbVO
+	RRy2KRfHsILiOwv0dkWRne5Mpq5scE7sKPJfKwDCGplk6f4akTGMkcKnCFATKp8K
+X-Gm-Gg: AZFdTZf9soilVjDeTAj5gBECyN8zipLcM0wBayypccLOa1EqMrnPIoPi5GcYP0NsoCc
+	inCATZraxzgNZ80FPv1acLX3wZh1qmGn4dILF9TRkUjpi28TbFXgzBeuNDr+XvpQGPLvOR+oVMQ
+	6H6KczMIBzwScSwQW7T89GpIxYpGi6dPcpZ44QGoxgomkrkCzit8UlFWvEBZCltZGJ0ut/F3TNX
+	SVjcG8yU4vAgf46uYFp9SgbhqsVNns5TuqwSg98iE/iXwQQAw2FLuUCAYpB0z1vyO+ptcDnpUB8
+	VK6SRXUK46XiKf8ag716aWtskQ3usR40ldbHL0BwdKVwcRhV1Bt50TGx6M6iUXtIZpUPDvtS9s/
+	bkW65oOvupSKngunzFFehyeCYhy4A4VMeudF/bg5HAFz32vS0IGPVUdGPW1AH6DfX5azbxyAav5
+	uSRv4gAVoAkap8XO0EW9xctWnTrRLkvNiC4zvPdsHMFYc0JYJies6/nEAzM40wjiK217lBM0pNX
+	VPPe3H2OPc/xz+wXa/Px0iDXA1uAnfw610tS6TKZcG7PyYBrsd/n4AeJUlj+ZAsP+DE9/Jvtl6l
+	05bFDggD4iM5mLcFWdRfohv3X0nE3ljOqq0q0Hmf1lnZj+BZHwwrMlm04Feey8R+BXp+IdrYKwl
+	hzrkJ7Q6xU0wtmqBlPDP4POLRIPt+UipzzlpI6OdjcwDr6BfYnNMnW9rGJcj49o7ult6bYvKurl
+	ab
+X-Received: by 2002:a05:622a:54a:b0:560:2779:5487 with SMTP id d75a77b69052e-5608f491608mr63466461cf.58.1797979180278;
+        Tue, 22 Dec 2026 14:39:40 -0800 (PST)
+Received: from FKXX2DL94F.bytedance.net ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5607e13a235sm67998351cf.17.2026.12.22.14.39.38
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 22 Dec 2026 14:39:39 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] PCI: Keep the size found in a bridge memory window as optional size
+Date: Tue, 22 Dec 2026 14:39:34 -0800
+Message-Id: <20261222223934.65512-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+In-Reply-To: <fda03a07-762a-aa5d-b9cb-de84eb9f67bc@linux.intel.com>
+References: <20261221221534.54405-1-evanfengff@gmail.com> <fda03a07-762a-aa5d-b9cb-de84eb9f67bc@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,337 +101,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-aml-drm-to-ccf-v1-3-da0a6effd5ab@aliel.fr>
-References: <20261222-aml-drm-to-ccf-v1-0-da0a6effd5ab@aliel.fr>
-In-Reply-To: <20261222-aml-drm-to-ccf-v1-0-da0a6effd5ab@aliel.fr>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
- Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: Lucas Tanure <tanure@linux.com>, dri-devel@lists.freedesktop.org, 
- linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Ronald Claveau <linux-kernel-dev@aliel.fr>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10093;
- i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=1z8kP7A/s1uuTYwbh559pjBinz/qxjmVx6blN4amWEQ=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bWr3Kj8jOHZB6vseV64PhOg8WZ4+CiE783KJ40/v4oU
- OnAuWkHOkpZGMS4GGTFFFn651qeeHf56Jmve9RTYOawMoEMYeDiFICJbFnHyHCUt0l+5+xVps9e
- zf7/NizY6XgGe2mA2BQJKfm/b+JuHWxh+J82Q1U+KqXsr3Ll0RkeHJFOWsb/bhrxdnX+85lyI/j
- XaV4A
-X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
- fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
-X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
- auth_id=744
-X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Reply-To: linux-kernel-dev@aliel.fr
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+On Tue, 22 Dec 2026, Ilpo Järvinen wrote:
 
-Device trees that predate the "clocks" and "clock-names" properties of
-the VPU node do not describe the video clocks. Keep such platforms
-working by looking the clocks up directly in the clock controller node
-when the properties are absent.
+> Kernel saw very much correctly that the window is unused. For future
+> hoptplug reserve, we've hpmemsize parameter. If that parameter doesn't
+> work in your case, then it should be fixed.
 
-Add a per-SoC table mapping each clock of the video clock tree to its
-clock controller ID (GX and G12A families), and the compatible string
-of the clock controller to search for. meson_drm_get_clks() first tries
-the clocks described in the VPU node, and falls back to the clock
-controller lookup with a warning otherwise.
+Thanks for the review. You are right, and the parameter does not work
+here. __pci_bus_size_bridges() adds the reserve only when
+is_hotplug_bridge is set, and nothing sets it for this bridge: it is a
+conventional PCI bridge whose slots are handled by acpiphp, and acpiphp
+sets the flag only in enable_slot(), for a bridge it finds in a slot.
+With pci=hpmmiosize=64M,hpmmioprefsize=256M,hpiosize=8K,hpbussize=8 the
+card fails in the same way.
 
-The GX and G12A clock controller bindings headers define the same
-CLKID_* names with different values, so the two ID tables live in
-separate compilation units.
+> This proposed change means a window can never shrink, doesn't it? Which in
+> turn means some other cases will break.
 
-This legacy path is only meant to keep old device trees (downstream,
-bootloader-provided) booting, and can be dropped once they are no
-longer a concern.
+It does. In my own test a 512 MiB BAR below a rescanned bridge is
+assigned without the patch and fails with it. Please drop this patch.
 
-Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
----
- drivers/gpu/drm/meson/Makefile         |  1 +
- drivers/gpu/drm/meson/meson_drm_g12a.c | 30 +++++++++++
- drivers/gpu/drm/meson/meson_drm_gx.c   | 30 +++++++++++
- drivers/gpu/drm/meson/meson_drv.c      | 95 +++++++++++++++++++++++++++++++++-
- drivers/gpu/drm/meson/meson_drv.h      | 17 ++++++
- 5 files changed, 171 insertions(+), 2 deletions(-)
+> Too little information to actually see the root cause. This is just
+> secondary effects and the root cause occurs earlier.
 
-diff --git a/drivers/gpu/drm/meson/Makefile b/drivers/gpu/drm/meson/Makefile
-index 43071bdbd4b9..17ec65379e43 100644
---- a/drivers/gpu/drm/meson/Makefile
-+++ b/drivers/gpu/drm/meson/Makefile
-@@ -3,6 +3,7 @@ meson-drm-y := meson_drv.o meson_plane.o meson_crtc.o meson_encoder_cvbs.o
- meson-drm-y += meson_viu.o meson_vpp.o meson_venc.o meson_vclk.o meson_overlay.o
- meson-drm-y += meson_rdma.o meson_osd_afbcd.o
- meson-drm-y += meson_encoder_hdmi.o meson_encoder_dsi.o
-+meson-drm-y += meson_drm_g12a.o meson_drm_gx.o
- 
- obj-$(CONFIG_DRM_MESON) += meson-drm.o
- obj-$(CONFIG_DRM_MESON_DW_HDMI) += meson_dw_hdmi.o
-diff --git a/drivers/gpu/drm/meson/meson_drm_g12a.c b/drivers/gpu/drm/meson/meson_drm_g12a.c
-new file mode 100644
-index 000000000000..8e31ece6b19a
---- /dev/null
-+++ b/drivers/gpu/drm/meson/meson_drm_g12a.c
-@@ -0,0 +1,30 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+
-+#include <dt-bindings/clock/g12a-clkc.h>
-+#include "meson_drv.h"
-+
-+const struct meson_drm_clk_ids g12a_hdmi_clk_ids = {
-+	.ids = {
-+		[MESON_CLK_VCLK_DIV] = CLKID_VCLK_DIV,
-+		[MESON_CLK_VCLK_DIV1] = CLKID_VCLK_DIV1,
-+		[MESON_CLK_VCLK2_DIV] = CLKID_VCLK2_DIV,
-+		[MESON_CLK_VCLK2_DIV1] = CLKID_VCLK2_DIV1,
-+		[MESON_CLK_CTS_ENCI_SEL] = CLKID_CTS_ENCI_SEL,
-+		[MESON_CLK_CTS_ENCI] = CLKID_CTS_ENCI,
-+		[MESON_CLK_CTS_ENCP] = CLKID_CTS_ENCP,
-+		[MESON_CLK_CTS_VDAC] = CLKID_CTS_VDAC,
-+		[MESON_CLK_HDMI_TX] = CLKID_HDMI_TX,
-+		[MESON_CLK_HDMI_PLL_DCO] = CLKID_HDMI_PLL_DCO,
-+		[MESON_CLK_HDMI_PLL_OD] = CLKID_HDMI_PLL_OD,
-+		[MESON_CLK_HDMI_PLL_OD2] = CLKID_HDMI_PLL_OD2,
-+		[MESON_CLK_HDMI_PLL] = CLKID_HDMI_PLL,
-+		[MESON_CLK_VID_PLL] = CLKID_VID_PLL,
-+		[MESON_CLK_VID_PLL_DIV] = CLKID_VID_PLL_DIV,
-+		[MESON_CLK_VPU_INTR] = CLKID_VPU_INTR,
-+	},
-+	.legacy_ids = {
-+		[MESON_CLK_VCLK_SEL] = CLKID_VCLK_SEL,
-+		[MESON_CLK_VCLK2_SEL] = CLKID_VCLK2_SEL,
-+		[MESON_CLK_CTS_VDAC_SEL] = CLKID_CTS_VDAC_SEL,
-+	}
-+};
-diff --git a/drivers/gpu/drm/meson/meson_drm_gx.c b/drivers/gpu/drm/meson/meson_drm_gx.c
-new file mode 100644
-index 000000000000..96d4e198ce1d
---- /dev/null
-+++ b/drivers/gpu/drm/meson/meson_drm_gx.c
-@@ -0,0 +1,30 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+
-+#include <dt-bindings/clock/gxbb-clkc.h>
-+#include "meson_drv.h"
-+
-+const struct meson_drm_clk_ids gx_hdmi_clk_ids = {
-+	.ids = {
-+		[MESON_CLK_VCLK_DIV] = CLKID_VCLK_DIV,
-+		[MESON_CLK_VCLK_DIV1] = CLKID_VCLK_DIV1,
-+		[MESON_CLK_VCLK2_DIV] = CLKID_VCLK2_DIV,
-+		[MESON_CLK_VCLK2_DIV1] = CLKID_VCLK2_DIV1,
-+		[MESON_CLK_CTS_ENCI_SEL] = CLKID_CTS_ENCI_SEL,
-+		[MESON_CLK_CTS_ENCI] = CLKID_CTS_ENCI,
-+		[MESON_CLK_CTS_ENCP] = CLKID_CTS_ENCP,
-+		[MESON_CLK_CTS_VDAC] = CLKID_CTS_VDAC,
-+		[MESON_CLK_HDMI_TX] = CLKID_HDMI_TX,
-+		[MESON_CLK_HDMI_PLL_DCO] = CLKID_HDMI_PLL_DCO,
-+		[MESON_CLK_HDMI_PLL_OD] = CLKID_HDMI_PLL_OD,
-+		[MESON_CLK_HDMI_PLL_OD2] = CLKID_HDMI_PLL_OD2,
-+		[MESON_CLK_HDMI_PLL] = CLKID_HDMI_PLL,
-+		[MESON_CLK_VID_PLL] = CLKID_VID_PLL,
-+		[MESON_CLK_VID_PLL_DIV] = CLKID_VID_PLL_DIV,
-+		[MESON_CLK_VPU_INTR] = CLKID_VPU_INTR,
-+	},
-+	.legacy_ids = {
-+		[MESON_CLK_VCLK_SEL] = CLKID_VCLK_SEL,
-+		[MESON_CLK_VCLK2_SEL] = CLKID_VCLK2_SEL,
-+		[MESON_CLK_CTS_VDAC_SEL] = CLKID_CTS_VDAC_SEL,
-+	}
-+};
-diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
-index 392f4f4ca08f..da685975a333 100644
---- a/drivers/gpu/drm/meson/meson_drv.c
-+++ b/drivers/gpu/drm/meson/meson_drv.c
-@@ -197,16 +197,82 @@ static const struct meson_drm_soc_attr meson_drm_soc_attrs[] = {
- 	},
- };
- 
--static int meson_drm_get_clks(struct device *dev, struct meson_drm *priv)
-+static void meson_clk_put(void *data)
-+{
-+	clk_put(data);
-+}
-+
-+static struct clk *meson_drm_get_clk(struct device *dev,
-+				     const struct of_device_id *clkc_match,
-+				     const unsigned int id)
-+{
-+	struct of_phandle_args args = { .args_count = 1, .args[0] = id };
-+	struct clk *clk;
-+	int ret;
-+
-+	args.np = of_find_matching_node(NULL, clkc_match);
-+	if (!args.np)
-+		return ERR_PTR(-ENODEV);
-+
-+	clk = of_clk_get_from_provider(&args);
-+	of_node_put(args.np);
-+	if (IS_ERR(clk))
-+		return clk;
-+
-+	ret = devm_add_action_or_reset(dev, meson_clk_put, clk);
-+	if (ret)
-+		return ERR_PTR(ret);
-+
-+	return clk;
-+}
-+
-+static int meson_drm_get_provider_clks(struct device *dev,
-+					    const struct of_device_id *clkc_match,
-+					    const struct meson_drm_clk_ids *clk_ids,
-+					    struct meson_drm *priv)
- {
- 	int i;
- 
-+	for (i = 0; i < MESON_CLK_COUNT; i++) {
-+		priv->clks[i].clk = meson_drm_get_clk(dev, clkc_match,
-+						  clk_ids->ids[i]);
-+		if (IS_ERR(priv->clks[i].clk))
-+			return PTR_ERR(priv->clks[i].clk);
-+	}
-+
-+	return 0;
-+}
-+
-+static int meson_drm_get_clks(struct device *dev,
-+			      const struct meson_drm_match_data *match,
-+			      struct meson_drm *priv)
-+{
-+	struct clk *vclk_sel, *vclk2_sel, *vdac_sel;
-+	int i, ret;
-+
- 	for (i = 0; i < MESON_CLK_COUNT; i++)
- 		priv->clks[i].id = meson_drm_clk_names[i];
- 
- 	if (of_property_present(dev->of_node, "clock-names"))
- 		return devm_clk_bulk_get(dev, MESON_CLK_COUNT, priv->clks);
- 
-+	/* DT legacy (downstream, U-Boot) */
-+	dev_warn_once(dev, "no clocks in DT, using legacy clkc provider lookup\n");
-+
-+	vclk_sel = meson_drm_get_clk(dev, match->clkc_match,
-+				     match->clk_ids->legacy_ids[MESON_CLK_VCLK_SEL]);
-+	vclk2_sel = meson_drm_get_clk(dev, match->clkc_match,
-+				     match->clk_ids->legacy_ids[MESON_CLK_VCLK2_SEL]);
-+	vdac_sel = meson_drm_get_clk(dev, match->clkc_match,
-+				     match->clk_ids->legacy_ids[MESON_CLK_CTS_VDAC_SEL]);
-+
-+	ret = meson_drm_get_provider_clks(dev, match->clkc_match, match->clk_ids, priv);
-+	if (ret)
-+		return ret;
-+	clk_set_parent(vclk_sel, priv->clks[MESON_CLK_VID_PLL].clk);
-+	clk_set_parent(vclk2_sel, priv->clks[MESON_CLK_VID_PLL].clk);
-+	clk_set_parent(vdac_sel, priv->clks[MESON_CLK_VCLK2_DIV1].clk);
-+
- 	return 0;
- }
- 
-@@ -273,7 +339,7 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
- 		goto free_drm;
- 	}
- 
--	ret = meson_drm_get_clks(dev, priv);
-+	ret = meson_drm_get_clks(dev, match, priv);
- 	if (ret)
- 		goto free_drm;
- 
-@@ -557,22 +623,47 @@ static void meson_drv_remove(struct platform_device *pdev)
- 	component_master_del(&pdev->dev, &meson_drv_master_ops);
- }
- 
-+static const struct of_device_id meson_gxbb_clkc_match[] = {
-+	{ .compatible = "amlogic,gxbb-clkc" },
-+	{ /* sentinel */ }
-+};
-+
- static struct meson_drm_match_data meson_drm_gxbb_data = {
- 	.compat = VPU_COMPATIBLE_GXBB,
-+	.clk_ids = &gx_hdmi_clk_ids,
-+	.clkc_match = meson_gxbb_clkc_match,
-+};
-+
-+static const struct of_device_id meson_gxl_clkc_match[] = {
-+	{ .compatible = "amlogic,gxl-clkc" },
-+	{ /* sentinel */ }
- };
- 
- static struct meson_drm_match_data meson_drm_gxl_data = {
- 	.compat = VPU_COMPATIBLE_GXL,
-+	.clk_ids = &gx_hdmi_clk_ids,
-+	.clkc_match = meson_gxl_clkc_match,
- };
- 
- static struct meson_drm_match_data meson_drm_gxm_data = {
- 	.compat = VPU_COMPATIBLE_GXM,
- 	.afbcd_ops = &meson_afbcd_gxm_ops,
-+	.clk_ids = &gx_hdmi_clk_ids,
-+	.clkc_match = meson_gxl_clkc_match,
-+};
-+
-+static const struct of_device_id meson_g12_clkc_match[] = {
-+	{ .compatible = "amlogic,g12a-clkc" },
-+	{ .compatible = "amlogic,g12b-clkc" },
-+	{ .compatible = "amlogic,sm1-clkc" },
-+	{ /* sentinel */ }
- };
- 
- static struct meson_drm_match_data meson_drm_g12a_data = {
- 	.compat = VPU_COMPATIBLE_G12A,
- 	.afbcd_ops = &meson_afbcd_g12a_ops,
-+	.clk_ids = &g12a_hdmi_clk_ids,
-+	.clkc_match = meson_g12_clkc_match,
- };
- 
- static const struct of_device_id dt_match[] = {
-diff --git a/drivers/gpu/drm/meson/meson_drv.h b/drivers/gpu/drm/meson/meson_drv.h
-index 5b34c159cace..1545eb5a3982 100644
---- a/drivers/gpu/drm/meson/meson_drv.h
-+++ b/drivers/gpu/drm/meson/meson_drv.h
-@@ -52,9 +52,23 @@ enum meson_drm_clk {
- 	MESON_CLK_COUNT,
- };
- 
-+enum meson_drm_legacy_clk {
-+	MESON_CLK_VCLK_SEL,
-+	MESON_CLK_VCLK2_SEL,
-+	MESON_CLK_CTS_VDAC_SEL,
-+	MESON_LEGACY_CLK_COUNT,
-+};
-+
-+struct meson_drm_clk_ids {
-+	unsigned int ids[MESON_CLK_COUNT];
-+	unsigned int legacy_ids[MESON_LEGACY_CLK_COUNT];
-+};
-+
- struct meson_drm_match_data {
- 	enum vpu_compatible compat;
- 	struct meson_afbcd_ops *afbcd_ops;
-+	const struct of_device_id *clkc_match;
-+	const struct meson_drm_clk_ids *clk_ids;
- };
- 
- struct meson_drm_soc_limits {
-@@ -199,6 +213,9 @@ struct meson_drm {
- 	struct clk_bulk_data clks[MESON_CLK_COUNT];
- };
- 
-+extern const struct meson_drm_clk_ids gx_hdmi_clk_ids;
-+extern const struct meson_drm_clk_ids g12a_hdmi_clk_ids;
-+
- static inline int meson_vpu_is_compatible(struct meson_drm *priv,
- 					  enum vpu_compatible family)
- {
+The setup is QEMU -M pc with an empty "-device pci-bridge" (00:03.0,
+bus 04). I remove the bridge through sysfs and rescan. The kernel then
+prints
 
--- 
-2.56.1
+  pci 0000:00:03.0: disabling bridge window [mem 0xfe200000-0xfe3fffff] to [bus 04] (unused)
 
+and an e1000 added to that bus later gets no memory for its BAR 0.
 
+> Don't you specifically ask for this problem to happen with hpmemsize=0
+> param (that no reserve is left by the kernel)?
+
+No, it happens without any pci= option. hpmemsize=0 was only needed for
+a second setup with PCIe root ports.
+
+> In addition, I actually would want to do realloc=off such that nothing is
+> released or downsized, it would just keeps the sizes as they are
+
+Would it be acceptable to set is_hotplug_bridge when acpiphp registers
+slots below a bridge, as quirk_hotplug_bridge() does for one bridge
+model, so that hpmemsize works there? Or is it better to wait for your
+pending changes? I can test them with this setup.
+
+Thanks,
+Yifan
