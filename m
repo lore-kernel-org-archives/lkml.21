@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797909456;
-	b=Hf7lY9Y55BgDdSUrL7euTyHOZODsoADoxvxhz/jl36qCELjojJcrrTPZie2JJbgaamzi
-	 X9KVhgWw0c34WaIbbIaZM//mwv/RS+iTOQK1Wb2IB3vUu+f7pUxnUlqKvd13lQDCy80qJ
-	 wBLKI2PIjHTz9rjd7H9TyHuYGvnPR71VMNXP33PTa+byWrG+ImKb5kpJSfrj9d6Fjoc9N
-	 ggHo7wER+WLiA4/dre+YnVihS6TkakhF8tPBgI5xfb8bWdq1f2QjOO0gUbdXz2+/4FFVU
-	 VXs0Mnlz4tMoLQolbMj2x2p9pG6ZRnHDQIIo83lcgla1/nI13ioeWOJCxKwSoTcPoCA==
+	t=1797909458;
+	b=aF3kvAeWq5EYFvN3VFZDtyTwQJI7fO9DS+62s64g4dvRY7Um9bxQA4Fwo+E4mkspZBxA
+	 tVYZtAG+QaHK6invZKxnpNeLvqOq6tBJD+AhZ2DaQzZrgN6EFDGgFC1WWmoFw6rl+Ou7n
+	 5hyN1IUpefzmYIPAWCSuUqmm8ZxNMsbzNAJdA0f9Ec3nQEqPUydj6IuqrS5P2RD08PH5M
+	 CTsvkLwvfxGX5OAusBjNrkeRTOywqxGa5aBvSdZuWxoJ/M/GE9QdiDiq2ME/MSL+FjjMq
+	 NmFRwSPCRuibGRoDTxSKRcZoSldX7z3W11M4tGaUd0wBWm/gGnIYnSHO59R7/esjJ/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909458;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZDY8b3A1oL5bfQZ2uKzWfxZZoYMamXUThZll67AyKiQ=;
-	b=0FjJDhVfsfrS7VPI2QUXD1urrXlcDAiQ+LiFyLGuEVTRoM0ugqkJGThA+JY0g/2wWUzd
-	 LKfJlv+HMqoPz8ljco02xf+c5sERfpbu+Ar1ngiOqTNs2k4DJ9Lo/cVugsnZDusAdi6hv
-	 Vkm4gbXTiPXYCXjIr2VE5WVj4veC7gVW20Xc30lQRYQN0Kr8ZQ2Nv2Aj/cXLmzDg1igXX
-	 ucHJTHOs3015qKD0troiOW/fGGvb6Qhx+vxhkq6DAqhYhKZ1O9Gz6RNT6BpdtYmEHUtt5
-	 XW+oqBu74l0/QkxME0d0nKgC2VjlmWwT2jWIwmKYLIK+w8cLle1bZPeYg69Actb4yAw==
+	bh=fg8g44dYsw0hTiNL8z4LaaFVKKcfrFeZloNSxCw7TNM=;
+	b=jPa/WgVvUVNnNXw3uW8QHeX7NY1K/BrEZH1TI0TjZpNVVtva8ZVkv+dibXATeGcTalAu
+	 eBezEbdF7zP2etkdl4LLuMWmGdos4r2NWkJdEvcQ+UgYTY9qmNY9khH3CbDC3F8e52j8j
+	 bDcH+lmO2FNOq5zkJHrPvy2sk7a6XLdB1s6KFek4R8GbWLqCMZlx/3j+pIeJRMKR3Q+Eb
+	 ox+ixsQSTnxMQIPWvORlhb3tZ+u2QWt47wWRCrFIxDVXR15a4tkImIVlEPdL/apbb5HQR
+	 lW6MRjUWiDrk3LOetDhG8EMWBTrrmMcn3U+3dpZ9w0EeidKFJYkGvfa75ic+TfRwByw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=enRVIEBL;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HyhRzXlS;
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 647E4606A68D
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:17:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 647E4606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F82E606A688;
+	Tue, 22 Dec 2026 03:17:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F82E606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=enRVIEBL
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HyhRzXlS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
 	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=ZDY8b3A1oL5bfQZ2uKzWfxZZoYMamXUThZll67AyKiQ=; b=enRVIEBLPHRRFFB8YRCaJWdhBu
-	wsiIX6cWSApFttG5HAdUr4lT3Q+R0iXJcad/+igojCSO1tmbj3a45rWSV22UfGj+yQ32ot0G4avav
-	yActtz1FlwxGJdwyivm1ZtkW0wrmyyfPgA/NaT+MDum50/oH054nag1Se8h1hqHUAe02v4j87BD87
-	Frf+sg50rf38m26XAyTZSFZxsvMrIq4pGWFGs2qQWfeGwbe1lZVNZR3SM49NOHKtW5XAv3j096bTP
-	eMGK8hPDU1GJzXpmXkBVdEbgpkdMhu98CX/zcBHrXW6xVqccxkgCDPvg4SA3mJ+5XLSx//sb45grP
-	MYbUOHZQ==;
+	bh=fg8g44dYsw0hTiNL8z4LaaFVKKcfrFeZloNSxCw7TNM=; b=HyhRzXlSKTvKbxj1cu4xzV71Dj
+	78rjmoWpY+vpQLVHwD2ohCXc//AyYcw5Bpoteg3aozMRCGKY8ut9AYyK7E5bHH5RdtI3LHOPt2VCD
+	dil7VED09XrXxQNmwlD+cw/RIuNzdZQSadVgpCFZTrjwvegfWP89Vx4nhZl4QqyLIM38BWGydxm8V
+	u4qk6qJB2G9eoDJwmx1Sjn/7r/7iMemnJvpv7HtX/3bMqC/FZsffs3+mfW8iGaa3rtvzQkGoNeBch
+	PhsCX5wMJNHFBjzaDoXgyGHYaHcPjtXDaYnFFhBm0sMXSs82PM7uhtzhO4dVkA5foXg37EWKIoltU
+	kS0AUZdg==;
 Received: from [38.23.173.19] (helo=localhost)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfqNb-00000009YVO-3atX;
-	Tue, 22 Dec 2026 03:17:36 +0000
+	id 1xfqNd-00000009YWU-4AZ8;
+	Tue, 22 Dec 2026 03:17:38 +0000
 From: "Liam R. Howlett (Google)" <liam@infradead.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: maple-tree@lists.infradead.org,
@@ -55,10 +55,11 @@ Cc: maple-tree@lists.infradead.org,
 	"Liam R. Howlett (Google)" <liam@infradead.org>,
 	Alice Ryhl <aliceryhl@google.com>,
 	Andrew Ballance <andrewjballance@gmail.com>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>
-Subject: [PATCH 19/45] maple_tree: empty tree when NULL store covers whole root leaf
-Date: Mon, 21 Dec 2026 22:16:11 -0500
-Message-ID: <20261222031645.121343-20-liam@infradead.org>
+	Matthew Wilcox <willy@infradead.org>,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH 20/45] maple_tree: test erasing a single-slot full-tree root leaf
+Date: Mon, 21 Dec 2026 22:16:12 -0500
+Message-ID: <20261222031645.121343-21-liam@infradead.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261222031645.121343-1-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
@@ -73,82 +74,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Erasing a single entry covering [0, ULONG_MAX] in a root leaf matches
-wr_exact_fit in mas_wr_store_type(), writing NULL into slot 0 instead of
-resetting mt->ma_root to NULL.  mtree_empty() then returns false and
-mas_empty_area() over [0, ULONG_MAX] returns -EBUSY.
+Verify that erasing a single [0, ULONG_MAX] root leaf entry empties the
+tree without allocating a node, while keeping allocation-free wr_exact_fit
+overwrites and full-space gap searches working.
 
-Check mas_is_whole_tree() in the NULL branch of wr_exact_fit so it drops to
-wr_new_root, and skip preallocating a node when wr_new_root stores NULL.
-
-Fixes: 54a611b60590 ("Maple Tree: add new data structure")
 Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 ---
- lib/maple_tree.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ tools/testing/radix-tree/maple.c | 52 ++++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
 
-diff --git a/lib/maple_tree.c b/lib/maple_tree.c
-index 91c71178f140d..4ed86af88f0cb 100644
---- a/lib/maple_tree.c
-+++ b/lib/maple_tree.c
-@@ -3045,6 +3045,11 @@ static inline void *mtree_lookup_walk(struct ma_state *mas)
- 	return NULL;
+diff --git a/tools/testing/radix-tree/maple.c b/tools/testing/radix-tree/maple.c
+index 787aa184faadd..220a57d6b6740 100644
+--- a/tools/testing/radix-tree/maple.c
++++ b/tools/testing/radix-tree/maple.c
+@@ -36195,6 +36195,56 @@ static noinline void __init check_erase_rebalance(struct maple_tree *mt)
+ 	mas_unlock(&mas);
  }
  
-+static inline bool mas_is_whole_tree(const struct ma_state *mas)
++static noinline void __init check_full_root_erase(struct maple_tree *mt)
 +{
-+	return !mas->index && mas->last == ULONG_MAX;
++	static const unsigned int flags[] = {
++		0, MT_FLAGS_ALLOC_RANGE, MT_FLAGS_USE_RCU,
++		MT_FLAGS_ALLOC_RANGE | MT_FLAGS_USE_RCU,
++	};
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(flags); i++) {
++		MA_STATE(mas, mt, 0, 0);
++
++		mt_init_flags(mt, flags[i]);
++		MT_BUG_ON(mt, mtree_store_range(mt, 0, ULONG_MAX,
++						xa_mk_value(1), GFP_KERNEL));
++		MT_BUG_ON(mt, mt_height(mt) != 1);
++
++		mt_set_non_kernel(0);
++		MT_BUG_ON(mt, mtree_store_range(mt, 0, ULONG_MAX,
++						xa_mk_value(2), GFP_NOWAIT));
++		MT_BUG_ON(mt, mtree_erase(mt, 0) != xa_mk_value(2));
++		MT_BUG_ON(mt, !mtree_empty(mt));
++		MT_BUG_ON(mt, mt_height(mt) != 0);
++
++		if (flags[i] & MT_FLAGS_ALLOC_RANGE) {
++			mas_lock(&mas);
++			MT_BUG_ON(mt, mas_empty_area(&mas, 0, ULONG_MAX, 1));
++			MT_BUG_ON(mt, mas.index != 0);
++			mas_reset(&mas);
++			MT_BUG_ON(mt,
++				  mas_empty_area_rev(&mas, 0, ULONG_MAX, 1));
++			MT_BUG_ON(mt, mas.index != ULONG_MAX);
++			mas_unlock(&mas);
++		}
++		mt_validate(mt);
++
++		MT_BUG_ON(mt, mtree_store_range(mt, 0, ULONG_MAX,
++						xa_mk_value(3), GFP_KERNEL));
++		mt_set_non_kernel(0);
++		mt_zero_nr_tallocated();
++		MT_BUG_ON(mt, mtree_store_range(mt, 0, ULONG_MAX, NULL,
++						GFP_NOWAIT));
++		MT_BUG_ON(mt, mt_nr_tallocated() != 0);
++		MT_BUG_ON(mt, !mtree_empty(mt));
++		MT_BUG_ON(mt, mt_height(mt) != 0);
++		if (flags[i] & MT_FLAGS_USE_RCU)
++			rcu_barrier();
++		mtree_destroy(mt);
++	}
 +}
 +
- static void mte_destroy_walk(struct maple_enode *, struct maple_tree *);
- /*
-  * mas_new_root() - Create a new root node that only contains the entry passed
-@@ -3062,7 +3067,7 @@ static inline void mas_new_root(struct ma_state *mas, void *entry)
- 	void __rcu **slots;
- 	unsigned long *pivots;
+ static noinline void __init check_mtree_dup(struct maple_tree *mt)
+ {
+ 	struct maple_tree new;
+@@ -36571,6 +36621,8 @@ void farmer_tests(void)
+ 	check_erase_testset(&tree);
+ 	mtree_destroy(&tree);
  
--	WARN_ON_ONCE(mas->index || mas->last != ULONG_MAX);
-+	WARN_ON_ONCE(!mas_is_whole_tree(mas));
- 
- 	if (!entry) {
- 		mt_set_height(mas->tree, 0);
-@@ -3118,7 +3123,7 @@ static void mas_wr_spanning_store(struct ma_wr_state *wr_mas)
- 	mas = wr_mas->mas;
- 	trace_ma_op(TP_FCT, mas);
- 
--	if (unlikely(!mas->index && mas->last == ULONG_MAX))
-+	if (unlikely(mas_is_whole_tree(mas)))
- 		return mas_new_root(mas, wr_mas->entry);
- 	/*
- 	 * Node rebalancing may occur due to this store, so there may be three new
-@@ -3696,7 +3701,7 @@ static inline void mas_prealloc_calc(struct ma_wr_state *wr_mas, void *entry)
- 		ret = mt_in_rcu(mas->tree) ? 1 : 0;
- 		break;
- 	case wr_new_root:
--		ret = 1;
-+		ret = entry ? 1 : 0;
- 		break;
- 	case wr_store_root:
- 		if (likely((mas->last != 0) || (mas->index != 0)))
-@@ -3736,13 +3741,16 @@ static inline enum store_type mas_wr_store_type(struct ma_wr_state *wr_mas)
- 
- 	/* At this point, we are at the leaf node that needs to be altered. */
- 	mas_wr_end_piv(wr_mas);
--	if (!wr_mas->entry)
-+	if (!wr_mas->entry) {
- 		mas_wr_extend_null(wr_mas);
-+		if (unlikely(mas_is_whole_tree(mas)))
-+			return wr_new_root;
-+	}
- 
- 	if ((wr_mas->r_min == mas->index) && (wr_mas->r_max == mas->last))
- 		return wr_exact_fit;
- 
--	if (unlikely(!mas->index && mas->last == ULONG_MAX))
-+	if (unlikely(mas_is_whole_tree(mas)))
- 		return wr_new_root;
- 
- 	new_end = mas_wr_new_end(wr_mas);
++	check_full_root_erase(&tree);
++
+ 	if (!MAPLE_32BIT) {
+ 		mt_init_flags(&tree, MT_FLAGS_ALLOC_RANGE);
+ 		check_rcu_simulated(&tree);
 -- 
 2.47.3
 
