@@ -1,91 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797967421;
-	b=S/0HHm6AkYyf1qQs5UX2K2Mv2SZakFVCVVDAT2xPQttngDWxCVPSxHo3IJ+qyaNOBnOF
-	 eBfLWZPKlkvvEbt+Zkxm5vpg4RtsgpTh2xL+KsBck4seOT0PwzBHlGEtn0Bh5tbaxHzb5
-	 WlzBH5M4uYxe3kJxEkCuVjwdNtIEt5f/+hYo9SjNkAaZO+emI9P0Mzdcatt0mPIw5VXy9
-	 Rai1KppvuDsbuRNMHlx7XclivPQoDhyKEQvvBvyoTW75mV7SWzlS8kthZrOYEAC1o8mXD
-	 sx9dYTc9w6wYRXoxNXpms2K/GoBrDuwpVKxFFChoSDNlS89WSFAPbnnKIrtuRutSytg==
+	t=1797967437;
+	b=ExhyjBSVtx/F5NdV1ljNT6wx3Q1M1BEZqRgRgbDQ8X0g16E7dDNo6y/XqpR2pDH96bFd
+	 8g3YB0ENRLwPRQiMSB4OSKmOvpHA4oMuB9njxm81kpTQ7CnA+6Yt2Y5F4Yv+13f/t83aX
+	 3Q9oUzLThsXM+s25/9cAFi0pOS1qzDd1DT5tttdvkJa8ycJgN48kWifJDaVXqfCoar5Jr
+	 S3dCBHGyx40hdNfu+HphnYnksqLiqqUNJYQ6LziXh/jz3pypFFbUtcfK3C2DyYBdszJdK
+	 rUokvE9fMSfAtxY+WAOPgJYzF7kLb0opthyAsqBg/gnvuwPh4RmKJEDbrLOiv+IrvkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797967421;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797967437;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=M/ZSIORuTTaOpnp6pTjBBYgoeMv2fvaTs1c5ETvYZws=;
-	b=QtOgFTFAHHB2xCQclAGCXhI2RvAbCOaNcfbOgYxILCkYg7mAfglke4KlJFRy6aaOKKoi
-	 HKc+vTg3N3j1b7X/OvoDqOAPDSQrXZ3kq2dif9pCVTGhVu5khfopnGyJDK9OIqrwy0QXg
-	 /h4kql4uYy3qpzvmfNJW2UL8viusH5++CRaVZAg6qUU/bj8mW+PxQ024YNoMKcX5KiYQT
-	 NXpiKT2O6WIQessV7w3BA9Xo9tMwAhDfMA6FcjqzJhwRyARBYza9heKpiALjMPbFwmdnL
-	 g7ZMkFsyBiXcx79oi/upCe3GKyY51T8YCUxhqRFwnLycSyf8iVEhV8i9TIQETDmrpyw==
+	bh=y0sZc7dk9Cr2pg41U8wtGihTpex2YW1RWIUah6nVmGs=;
+	b=rnThTOLRvdmFmzhgW/Ns8JY5MubpEifNOIm1tbZ4EVU405KBIfkUPFQhI9SZ1DCwDJrR
+	 8JcvrfBpejiIVCVD/fEMznWacEB0ylB0sPxmzbbHyTtaWS9OF48LWzopYriCR3NLBhzkS
+	 gWv/5wfVJ96eQ5kzX7QmwOM4lrVcx6wHSCxdo8MhVaAkOW8nFUHLQC9z5ETI5ETarskFM
+	 4grzyrT300ZpkqZw3B508iRri1qXa7t4btzm6FI6FVDdQdrjwbkN3DT8oF34DwgqR5bgH
+	 3RbfXWW2R5Ikkgn7Vh+4Si++pdEgEaBnKalFoa51TAmyzu03PQsi7aW7XfV5PkZXGvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CU2Eb6jY;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Mr/7eWHs";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E3CF606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:23:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E3CF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01DA5606A31A;
+	Tue, 22 Dec 2026 19:23:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CU2Eb6jY
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38af265f23cso1959551eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 11:23:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797967420; x=1798572220; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=M/ZSIORuTTaOpnp6pTjBBYgoeMv2fvaTs1c5ETvYZws=;
-        b=CU2Eb6jYbdPoTl2PVUKVPc5WZ8bH7yV9g40ltF1eDwQZuwiRThfg+MGl0q3spAUvgi
-         ceqdKHZ+rW5ToittTFCPqN8+MAMgAUGZ+aaqvB5g70ZdAhFRKD4afTANykPVYoCUWpAu
-         ls9t3PP2SCAe45YlJbQruw6oi7PZCh0deKv5VZ60vXDiPhPyyjzYB1SHj95Li0Vl7UIo
-         ixFmRPZ0lRUuO4gAhLiU3+5PFhql1hs+KSQxku4DsKi3o+xsyeJIH6BRIw/9mgDHpDd6
-         GX/yJEw0VEgG+aNjHaJeq+fVGm8IGRY1RZbHacqnR8hkE1KF66Nvm8Apdn6n7+4eqtO9
-         7cQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797967420; x=1798572220;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=M/ZSIORuTTaOpnp6pTjBBYgoeMv2fvaTs1c5ETvYZws=;
-        b=HDZ6YBiK0aIAYFc3gvnQWKoed9DyKu1ItTr1uOwBnXP8LgMBoSpmJKVrK5JgVME4Pq
-         tuW+DOw9l5wFTBiK2ycjZNqL+m22EVsCjWFGA3iLNURBNlretg2e1ZI1VQq0zanUYTwR
-         5VWKCisVmBaYJ9+AEbdbPCD2SRhaAHxCyaOfIYlm78aA1Phj217aVs9JrUFt5pm0CRcl
-         3RirUPkb2GhAZGjgXH5TwUKNPbxP09HeKZOnVE8xKEmnfQTHhSdIAujgfOQMbfNqHqKL
-         YfFWiTaS/8F6vONqvPmgXF+vywlZcT+UHhjgVLdVgp2gnILovt1IEC7EQD4iknUqud5t
-         +cbg==
-X-Forwarded-Encrypted: i=1; AL+hErHOH/YVVHmijX8DtdJkQveL/2+lfHQYKADxuURIPHzAPSUcJTWUK/bZzjyZX7jn9NZURSkJZQLnScWGKcc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6tl7Jrp+2tv/8AYsR0Tlgrdw/28B9jf4b0wbnkYGort3N2jgl
-	BfZQ9JkdyAJqPf4MiTfCVunk7u0EobS3JU+bOU3pNSAJsgrEr77JlcBKGHHR1g==
-X-Gm-Gg: AZFdTZdyDHR8qGfqTF7ptQOFAblESFThmioZHca2I6tFvoU/WW3vqyAb1TGYY4gz+3x
-	20veWIbiO7mTQKrnLmKqfs+7T8k+mGF4pU12Acyb7xPqRnwivYp9cwDVpS8V4coERaRM5dgjCfB
-	vVUslDU6I0x7tP9nHZRavJYXWUd4Jvq20IgdsSub7TxJa5VfRvnIl0rAONFLrCmui9VzW8KjeHB
-	zRJuy32t1JGtyyH9dz7xnvSPjWThDQz3vZbP/qdyeKWvk+Bf6pJi1SjeT09CazjmQ1X4Kh4njBp
-	kn4Jvl1lhuVfebHN5CkcXONCGyIR+XutzkkaD1A6sUtAMDIIHzdPZUyoARFeprD8Fd6D5bkcthK
-	QG+Rfi0ewvgMwbdRBJ+jeoiExwnll0qut8djtHz7lJij1jhu+4zNywOeojnret6X5jg8Os9S2PQ
-	2LcNCjqFNSuZDn291Tg8dFcyd0AXQEmPGsQRmvCtDxmjVT0eqpYTL0oSgFy7sCah7vkyn+CW4+N
-	uj+NwVZmOW0GFWA0Fe1iPfTvZhiOuTAneWRpWwDRuUE+atidxWlhIauzrtPYizFmpTrgSmRoobA
-	59gKTYkgPm4uTBnyIHzRRjB8KEXL46nUC6nPpEBBNTvr5TLiVW7E6TFWthEo9//rwIOdilbJ47r
-	X
-X-Received: by 2002:a05:7300:2306:b0:36e:aa5c:7851 with SMTP id 5a478bee46e88-38b27837dc3mr4526693eec.27.1797967420133;
-        Tue, 22 Dec 2026 11:23:40 -0800 (PST)
-Received: from operator.. ([202.148.63.232])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a300b51sm35604974eec.8.2026.12.22.11.23.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 11:23:39 -0800 (PST)
-From: Ashutosh Yadav <yadavxashutosh@gmail.com>
-To: Corey Minyard <corey@minyard.net>
-Cc: openipmi-developer@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ipmi: bt_sm: Replace deprecated strcpy with strscpy
-Date: Wed, 23 Dec 2026 00:52:42 +0530
-Message-ID: <20261222192243.67598-1-yadavxashutosh@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mr/7eWHs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68AF31F000DB;
+	Tue, 22 Dec 2026 19:23:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797967436;
+	bh=y0sZc7dk9Cr2pg41U8wtGihTpex2YW1RWIUah6nVmGs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Mr/7eWHs7zP4LjLvAML1olcCHPJiDS2xCpew4HUnNlUh0DZGmaahmxu3QZPMlatAZ
+	 ACRIUpUzeSUBB8R+esSTpj2qjiSplaQv/HY8qEH/+pupLfqBhyLVIbnnWxBGYq1Anh
+	 LMFVgD4wk7nh0EJR11Br5WaHh1GCtpdIEPeR2dP0oQRRREeUq3oIDSFHq0KJc1GOAC
+	 74/gBodj2/0udcHAag18csFjh/oouOPax1s6+AF6tigXcacPPq5Jy+cpKmvLbEEdN9
+	 bkGfWB2bldHrJY6fxh09/AOTVxd2CSwCAHYZIa2krtGpR2Wm/1DxL6C6Sv/L6gtifU
+	 LITYPBR1xIf5w==
+Date: Tue, 22 Dec 2026 11:23:55 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Abinash Ray <a-ray2@ti.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Nishanth Menon <nm@ti.com>, Santosh Shilimkar
+ <ssantosh@kernel.org>, <netdev@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+ <s-vadapalli@ti.com>, <u-kumar1@ti.com>, <srk@ti.com>, <danishanwar@ti.com>
+Subject: Re: [PATCH net-next 0/2] net: ethernet: ti: am65-cpsw: make ring
+ sizes configurable
+Message-ID: <20261222112355.5ec016fb@kernel.org>
+In-Reply-To: <20261221083115.2203565-1-a-ray2@ti.com>
+References: <20261221083115.2203565-1-a-ray2@ti.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,32 +63,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-strcpy has been deprecated from the kernel because it does not check
-destination size.
+On Mon, 21 Dec 2026 14:01:13 +0530 Abinash Ray wrote:
+> The am65-cpsw driver uses a fixed number of descriptors for its TX and
+> RX rings, and users have no way to change it. This series adds support
+> for setting the ring sizes with "ethtool -G". The default sizes are
+> unchanged.
 
-Replace it with two-argument form of strscpy with internally determines the
-size of destination.
+## Form letter - net-next-closed
 
-Signed-off-by: Ashutosh Yadav <yadavxashutosh@gmail.com>
----
- drivers/char/ipmi/ipmi_bt_sm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+net-next pull request for v7.5 has already been merged, and therefore
+the net-next tree is closed for new drivers, features, code refactoring
+and optimizations. We are currently accepting bug fixes only.
 
-diff --git a/drivers/char/ipmi/ipmi_bt_sm.c b/drivers/char/ipmi/ipmi_bt_sm.c
-index f41f78972b9c..36aa93a214b3 100644
---- a/drivers/char/ipmi/ipmi_bt_sm.c
-+++ b/drivers/char/ipmi/ipmi_bt_sm.c
-@@ -150,7 +150,7 @@ static char *status2txt(unsigned char status)
- 	 */
- 	static char buf[40];
- 
--	strcpy(buf, "[ ");
-+	strscpy(buf, "[ ");
- 	if (status & BT_B_BUSY)
- 		strcat(buf, "B_BUSY ");
- 	if (status & BT_H_BUSY)
+Please repost when net-next reopens after January 4th.
+
+See: https://www.kernel.org/doc/html/next/process/maintainer-netdev.html#development-cycle
 -- 
-2.43.0
+pw-bot: defer
+pv-bot: closed
 
