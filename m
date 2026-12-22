@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797927315;
-	b=DK3l3wuMZFEtHgu2yi+L5biLlRRwe1mUq1QM00T0DhEnDQ6iuU1mc42ZauPSKlbhOZl4
-	 XbL1vx2BBsAfUdU/q/Y1/4wMPNWF7V0Ki0dfca3lkSBALflBfbktF5YErveLUf9cxZ3bo
-	 77lxBOZ8R9loxJADmiwexuxPouZGUgRaAYvw+f2UMAxAOTFYRIQ8i4FXloGT4eLdaTfRc
-	 wi4uSVrDcepM+S7xZxEG8OgK24tOgT9NkRCcwsRzKyJx48HNNxK+jPJ89A5rPF3NtrANX
-	 b022V7kVtum3CvsnSxt3Vp5cDsoCNqAjhNqCEAJ/gq6DLOBaE/lS53iTIMNV7lM8mGw==
+	t=1797927317;
+	b=23/OYLZfpNShukLjsYYfqhy9bJCaCd/9b+lalrk0uqY2cN0TFxO5y+94BrlwjWhUzZfi
+	 cgq4tI4Btgbjq48jtfFfwDTAfmlMRniuWhvYCzw6lTLf2inPxen5Zk8Ny0YsOr4dyA6KH
+	 CaOSESxeQv9x+mWyQ8RA0svhHwDJWuUBvyHWqM6vGIHG3EBJBiO4u9RG2+a9zFmMzDMt2
+	 Gqz5L14Y8HzSmS3KqNtDOV/OG0Avqpm6qrz1TRC+aAFnj+qtfQOj+ejvoSGbcAsNMmmIH
+	 eKyJUonUkQGYR6KL7wSv/fk8kKuaP1dnS9KmDzzf/qqX8zJ5j97Zp/qxzgJZK6xikWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927317;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=QMT3hIA0YOUuxSC0wYYrBKRxYbzeVilV3Y8XjFL+Y1k=;
-	b=qnRE4W3KRvz/25whtdCpyBktIKBwMjuuabYQROmyGmoXeTY1q0FPeqD4mLtFZjUr8neN
-	 SaDLoVAaBPIdagoY0J8hOmSmBxG3T4+OfigJyw3uNhj+T+6E6gUnPubL6EnDykjNTwRlr
-	 McNWwAlagwPbxuybjeFtRE94Bf5+XTxsYbUav/ml6UIzBbm4PMHBza7vDGyQUzKkRLlko
-	 cIJx7nR7rqu9r0d6ZOGCgwqgi3y0xGxznXx40jwYPqGymykCEZ84yzbyAinCjNEmHACO5
-	 KRkMiCXjTD3cllvgFCQsb6R3b/SnzyVkA7j3PxPQlq9l+6v9XeSDWHT7T7X66GBN3ng==
+	bh=7E2gO2dcLm3Dv4HOAaY/NCTgjblDncyksUTyFesFuhs=;
+	b=ym+GWaK0NX5hVuJRbLEAmG765M6rKQ6lGDNZl7c3ebJMNjqCKKGXLHyAWc2RJHxSuBNv
+	 FFtjYZQm5RcfcVRRRnkV0sXc5gpSnOcN4iqCj8Wda+3zY6HsTAaZXL3N1X4tfR9qGmga5
+	 w7rMrYvaEzbeVHxloQyyqvD++5cB0RrBY42jQqByXnLK2FyoLsnj82SZVrqbZuK+Y0bX6
+	 YgIkPnG4k4mwHpVoLwUmNrtT2jtAXWyGBOGhD2XtArwItgGAswmLb9nrmPVsLNsJCmeI9
+	 mcmReUwAmhaBSWoxEgCGmiisSrH7FXhToZEZvosKyYXJ/4xQc0vjN5qrY80+uRZcuvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=fXeEw1MC;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=QPsQ2eG+;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1950606A33B;
-	Tue, 22 Dec 2026 08:15:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1950606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F5C606A686;
+	Tue, 22 Dec 2026 08:15:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71F5C606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=fXeEw1MC
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=QPsQ2eG+
 Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E49DEC51;
-	Tue, 22 Dec 2026 09:12:07 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id CB1F6177A;
+	Tue, 22 Dec 2026 09:12:10 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797927129;
-	bh=laiSqlcNe/7Ds3O7d13IcJnX5zBuONrERL5CiZYFjhk=;
+	s=mail; t=1797927132;
+	bh=CAeEUIpNmV+DzBdHFT0ji1HJI15nVBUu1dThimXNH3w=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=fXeEw1MCaFYhOlEJ+fi4+e9HJXIv8pdP8Vbn3mq/ieSaEQhI+ZouI6eAw47rH9IEL
-	 4Lhg8FvirYij2mf5/oj41AblFKcI22u9IRcAjboEios1TFq5ye69F6PtvRhiWDAzqQ
-	 St0oABosPfYpLp9HWaJN/LKbsf2CaPWKlxGxZWqM=
+	b=QPsQ2eG+KRLiwBJ7aGNJzY5+qqWiJv8sMS1K0/YfS4WX8idtuGae7ywLC08gPA5lY
+	 mdc+TILJHbHa2Yu5qh1j8C6LM8Iy7yy7VT5zaTOjZ7v7J7E0FVGd/Em6Oje+UcZJfC
+	 dD7ar6c1HJZjCE0KKJSpaElKgmV4EYqe9IMOiFx4=
 From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Tue, 22 Dec 2026 10:14:23 +0200
-Subject: [PATCH v8 06/11] drm/tidss: oldi: Use scoped helpers for the OF
- node references
+Date: Tue, 22 Dec 2026 10:14:25 +0200
+Subject: [PATCH v8 08/11] drm/tidss: Remove the global dispc_common_regmap
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,7 +57,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-beagley-ai-display-v8-6-fabb678aefee@ideasonboard.com>
+Message-Id: <20261222-beagley-ai-display-v8-8-fabb678aefee@ideasonboard.com>
 References: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
 In-Reply-To: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -77,173 +76,114 @@ Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
  Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
  Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4910;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3735;
  i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=laiSqlcNe/7Ds3O7d13IcJnX5zBuONrERL5CiZYFjhk=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrKjF5IXb0Gyj1B1ZlOChw222hBkvo9y9h/dQ/9
- H1Qgkw5lWiJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayoxeQAKCRD6PaqMvJYe
- 9QEQD/4x4AGUh52J7WJdtpKlzr9hIO/wnQqK5tAbd3xPEpxNdZwnJSe9QrLJpaY5RKyjXBVAekE
- rvtihujRezzDWCktmg3cQnl9fE7T4a8lg159bMJkSP+sOhxoUVBHdavo8T6Bogke3eN3gQ+pvUI
- q4fq/QRi+L+RadHfAL9sob/PzwO454SVakhiiClSu8M0asdb2Sh1tA1oF2kOy0PMp51u3Cm6qZK
- 877siizNIYKGx9++r/eQoDLhVazzz4t2vxvqki2ZCMO9RKLqarWNKtw44MQX0mSVyfuzI2yLb8F
- ts5IM0MbvSQkbunyXo2hvuOJWXhrwxZtuP71RBloNnIs7g65o/ufbjmBrPH8ZAMitok9bibZNav
- +CMg+ZONystmnejmQZMenfbObsyAShB2kjLgW/aLmIfrqh1B5utkEU5qx7njLocW+cI/R6S43a7
- ncosMKV9mtLnFNhWTs7tRHcuEC/rBzft9S2lz1xX6eRFRp6Zl5JjzViva+allTa5Olo+ZR57jWb
- gAkddPx6IjuKC60LzcwSbiKNQcJT8vPzRzBTnrt4+eUWGE5t93SWDEy+MsCvMfWNEBn58D/Pskd
- c1zt11ySllNOjUmNq+lwRaSsOSz4Sm54mZ903f/KdlSBA//o+Bk7HSYAFRWP4faPNxPFpJiLWI2
- s+ALqlD/gbEHybQ==
+ bh=CAeEUIpNmV+DzBdHFT0ji1HJI15nVBUu1dThimXNH3w=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrKjF6tSylTZ3o0gJdTNhnEk5MnkT1dpN3x0E93
+ w4x9pUDi/iJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayoxegAKCRD6PaqMvJYe
+ 9TRVD/4xF6gBILRNasmffVrhOYmhK4PdemTOa+MVfLkwI11s7ilYmQVpYWRdkaS4J5uuBwsOqhW
+ f9PghqBt9n4kVOBOdsvlqzdIQwJAu/7tYcavoGdmZ3BWoEArP/EaXRtffJ/PKxbdPpjdBoXD+l1
+ 18Vc5IwvsR6Ybhd+PPdRV4VatPZIKpkzsbNGJeSCDxh+04qPOGxlbDTVBltoEA1tGYDYO4I6h7M
+ /H/oK71KcnkQX8uPa0qbD717zzXGx5mdLN4L7GVuOXDJnSPjMRbe1F1KP+RQpHw6X2ZyS9U+BTG
+ 0kXDAE9iqf3Mz06LUDkEvG9pUciPailE3clPJRw3AOW3JAk2/FfJthwEd8OHEa2wfcKoYqIRhd6
+ qUBW0bG64skTYMvBhzU6psEanbPkOIW/NiN5KT2Yg/yvzRAhWeItngdWdc8AXTH+EcCGVKTK4a5
+ Ey19qI3lAPx7mqY9PlQXciIBtxE3OJ3vxY0xFdWt6VwfdcGihQmbDM0QDkzS57o2EvB/WpseBqB
+ IYWO9/H2ucSuhP1UAH5M8c7SYfLGgMNaxF6bxyTzY+jJaNa++BEDOpe9g+JS7vyZRay05DjK79e
+ RUNTj+XIs7g8+KNU8LoXoh9p2nFO+9+FT73uuTR0kjXllk17xemoWQSu1CPQaKPnzegsmJQp999
+ HxkJv16kazAqe+w==
 X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
  fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 
-The OLDI driver does quite a bit of manual OF node reference handling,
-with all the related error handling gymnastics.
+The offsets of the DSS common registers differ between the DSS versions,
+and the driver handles this with per-version offset tables. The table is
+stored in a global dispc_common_regmap variable, and set during probe.
+This has worked so far as there has only been a single DSS instance per
+SoC.
 
-Use __free(device_node) for the node references, and
-for_each_available_child_of_node_scoped() for the child loop.
+With AM62P, we have two DSS instances, and while they are identical IPs
+and thus have identical register maps, they both write the same
+dispc_common_regmap. This doesn't cause any issues, but it is rather
+ugly to store per-device data in a global variable.
 
-The initial assignment lines do become much uglier to my eye, but I
-think it still pays off.
+Clean it up by dropping the global variable, and using the common
+register map from the device's feature data (dispc->feat->common_regs)
+instead. Accessing the registers thus requires having access to the
+dispc_device, and to keep this change small, the register access macro
+is changed to access the struct dispc_device as a local variable
+'dispc'. The only case where a local variable named so is not already
+present is tidss_configure_oldi(), so that function needs a slight
+additional change.
 
 Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 ---
- drivers/gpu/drm/tidss/tidss_oldi.c | 73 +++++++++++++-------------------------
- 1 file changed, 25 insertions(+), 48 deletions(-)
+ drivers/gpu/drm/tidss/tidss_dispc.c      | 11 ++++-------
+ drivers/gpu/drm/tidss/tidss_dispc_regs.h |  8 ++++----
+ 2 files changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/tidss_oldi.c
-index f5af745d5de8..9345a10c13d6 100644
---- a/drivers/gpu/drm/tidss/tidss_oldi.c
-+++ b/drivers/gpu/drm/tidss/tidss_oldi.c
-@@ -356,8 +356,6 @@ static const struct drm_bridge_funcs tidss_oldi_bridge_funcs = {
+diff --git a/drivers/gpu/drm/tidss/tidss_dispc.c b/drivers/gpu/drm/tidss/tidss_dispc.c
+index 9705e25b4b6b..de218ccf918a 100644
+--- a/drivers/gpu/drm/tidss/tidss_dispc.c
++++ b/drivers/gpu/drm/tidss/tidss_dispc.c
+@@ -383,8 +383,6 @@ const struct dispc_features dispc_am62l_feats = {
+ 	.has_vp_control_dpienable = true,
+ };
  
- static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
- {
--	struct device_node *companion;
--	struct device_node *port0, *port1;
- 	u32 companion_reg;
- 	bool secondary_oldi = false;
- 	int pixel_order;
-@@ -366,7 +364,8 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
- 	 * Find if the OLDI is paired with another OLDI for combined OLDI
- 	 * operation (dual-link or clone).
- 	 */
--	companion = of_parse_phandle(oldi_tx, "ti,companion-oldi", 0);
-+	struct device_node *companion __free(device_node) =
-+		of_parse_phandle(oldi_tx, "ti,companion-oldi", 0);
- 	if (!companion)
- 		/*
- 		 * The OLDI TX does not have a companion, nor is it a
-@@ -374,16 +373,12 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
- 		 */
- 		return OLDI_MODE_SINGLE_LINK;
- 
--	if (of_property_read_u32(companion, "reg", &companion_reg)) {
--		of_node_put(companion);
-+	if (of_property_read_u32(companion, "reg", &companion_reg))
- 		return OLDI_MODE_UNSUPPORTED;
--	}
- 
--	if (companion_reg > (TIDSS_MAX_OLDI_TXES - 1)) {
-+	if (companion_reg > (TIDSS_MAX_OLDI_TXES - 1))
- 		/* Invalid companion OLDI reg value. */
--		of_node_put(companion);
- 		return OLDI_MODE_UNSUPPORTED;
--	}
- 
- 	*companion_instance = (int)companion_reg;
- 
-@@ -396,12 +391,11 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
- 	 * OLDI TX ports are connected to. If they are marked as expecting
- 	 * even pixels and odd pixels, then we need to enable dual-link.
- 	 */
--	port0 = of_graph_get_port_by_id(oldi_tx, 1);
--	port1 = of_graph_get_port_by_id(companion, 1);
-+	struct device_node *port0 __free(device_node) =
-+		of_graph_get_port_by_id(oldi_tx, 1);
-+	struct device_node *port1 __free(device_node) =
-+		of_graph_get_port_by_id(companion, 1);
- 	pixel_order = drm_of_lvds_get_dual_link_pixel_order(port0, port1);
--	of_node_put(port0);
--	of_node_put(port1);
--	of_node_put(companion);
- 
- 	switch (pixel_order) {
- 	case -EINVAL:
-@@ -437,26 +431,17 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
- 
- static int get_parent_dss_vp(struct device_node *oldi_tx, u32 *parent_vp)
- {
--	struct device_node *ep, *dss_port;
--	int ret;
-+	struct device_node *ep __free(device_node) =
-+		of_graph_get_endpoint_by_regs(oldi_tx, OLDI_INPUT_PORT, -1);
-+	if (!ep)
-+		return -ENODEV;
- 
--	ep = of_graph_get_endpoint_by_regs(oldi_tx, OLDI_INPUT_PORT, -1);
--	if (ep) {
--		dss_port = of_graph_get_remote_port(ep);
--		if (!dss_port) {
--			ret = -ENODEV;
--			goto err_return_ep_port;
--		}
+-static const u16 *dispc_common_regmap;
 -
--		ret = of_property_read_u32(dss_port, "reg", parent_vp);
--
--		of_node_put(dss_port);
--err_return_ep_port:
--		of_node_put(ep);
--		return ret;
--	}
-+	struct device_node *dss_port __free(device_node) =
-+		of_graph_get_remote_port(ep);
-+	if (!dss_port)
-+		return -ENODEV;
- 
--	return -ENODEV;
-+	return of_property_read_u32(dss_port, "reg", parent_vp);
- }
- 
- void tidss_oldi_deinit(struct tidss_device *tidss)
-@@ -615,31 +600,23 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
- 
- int tidss_oldi_init(struct tidss_device *tidss)
+ struct dss_vp_data {
+ 	u32 *gamma_table;
+ 	bool dpi_output;
+@@ -475,16 +473,17 @@ static u32 dispc_vp_read(struct dispc_device *dispc, u32 hw_videoport, u16 reg)
+ int tidss_configure_oldi(struct tidss_device *tidss, u32 hw_videoport,
+ 			 u32 oldi_cfg)
  {
--	struct device_node *child;
--	struct device_node *oldi_parent;
--	int ret = 0;
-+	int ret;
++	struct dispc_device *dispc = tidss->dispc;
+ 	u32 count = 0;
+ 	u32 oldi_reset_bit = BIT(5 + hw_videoport);
  
- 	tidss->num_oldis = 0;
+-	dispc_vp_write(tidss->dispc, hw_videoport, DISPC_VP_DSS_OLDI_CFG, oldi_cfg);
++	dispc_vp_write(dispc, hw_videoport, DISPC_VP_DSS_OLDI_CFG, oldi_cfg);
  
--	oldi_parent = of_get_child_by_name(tidss->dev->of_node, "oldi-transmitters");
-+	struct device_node *oldi_parent __free(device_node) =
-+		of_get_child_by_name(tidss->dev->of_node, "oldi-transmitters");
- 	if (!oldi_parent)
- 		/* Return gracefully */
- 		return 0;
+-	while (!(oldi_reset_bit & dispc_read(tidss->dispc, DSS_SYSSTATUS)) &&
++	while (!(oldi_reset_bit & dispc_read(dispc, DSS_SYSSTATUS)) &&
+ 	       count < 10000)
+ 		count++;
  
--	for_each_available_child_of_node(oldi_parent, child) {
-+	for_each_available_child_of_node_scoped(oldi_parent, child) {
- 		ret = tidss_oldi_init_one(tidss, child);
--		if (ret)
--			goto err_put_node;
-+		if (ret) {
-+			tidss_oldi_deinit(tidss);
-+			return ret;
-+		}
- 	}
+-	if (!(oldi_reset_bit & dispc_read(tidss->dispc, DSS_SYSSTATUS)))
++	if (!(oldi_reset_bit & dispc_read(dispc, DSS_SYSSTATUS)))
+ 		return -ETIMEDOUT;
  
--	of_node_put(child);
--	of_node_put(oldi_parent);
--
  	return 0;
+@@ -2937,8 +2936,6 @@ int dispc_init(struct tidss_device *tidss)
+ 
+ 	dispc->num_fourccs = num_fourccs;
+ 
+-	dispc_common_regmap = dispc->feat->common_regs;
 -
--err_put_node:
--	of_node_put(child);
--	of_node_put(oldi_parent);
--	tidss_oldi_deinit(tidss);
--	return ret;
- }
+ 	r = dispc_iomap_resource(pdev, dispc->feat->common,
+ 				 &dispc->base_common);
+ 	if (r)
+diff --git a/drivers/gpu/drm/tidss/tidss_dispc_regs.h b/drivers/gpu/drm/tidss/tidss_dispc_regs.h
+index 13ff00696c2e..d0dfc3ad326c 100644
+--- a/drivers/gpu/drm/tidss/tidss_dispc_regs.h
++++ b/drivers/gpu/drm/tidss/tidss_dispc_regs.h
+@@ -47,12 +47,12 @@ enum dispc_common_regs {
+ };
+ 
+ /*
+- * dispc_common_regmap should be defined as const u16 * and pointing
+- * to a valid dss common register map for the platform, before the
+- * macros below can be used.
++ * The offsets of the common registers differ between the DSS versions. The
++ * macros below look up the offset from the common register map, and they can
++ * only be used where 'struct dispc_device *dispc' is in scope.
+  */
+ 
+-#define REG(r) (dispc_common_regmap[r ## _OFF])
++#define REG(r) (dispc->feat->common_regs[r ## _OFF])
+ 
+ #define DSS_REVISION			REG(DSS_REVISION)
+ #define DSS_SYSCONFIG			REG(DSS_SYSCONFIG)
 
 -- 
 2.53.0
