@@ -1,99 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.83
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797914128;
-	b=gixSdB0EnbjfupG/N6YhdD1NhtNyk2QQQ8+TI318PQ+l1pSAq34TXmoVhLbfUHX+ukTO
-	 mCdjkzSXWwbeoQjqEhrHqmSDlK9oxbtO1sfPr88NYcgjhfibvsCIVvQog0ECpVmKwuNM+
-	 OVd75QVuiqziogV9rp8VpthQSTnLmW1u2VsLruX0WwM4Jbcsnl920T5K24vxXB49pXBgP
-	 kahmMy0HcZcOip4zFI33GjbBR33B5lw6tGDlhlgz4SYGHmVOWBTDq1jGj9wry8jQM/RDf
-	 hx+P942l9WrQVfL10kuk3ieKApCiI6CxvP5F0lsWkUG12QkNWB6pWRyOHsQ4WCZ/ghw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797914128;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZfRiYlpAQcs808kaZ0JjNtldEjOvSuv4IMpkyW3zb+o=;
-	b=YiOreLlQ7Pae389ePGcT6XoQGsOFdZcgVqfm3x7aKqArD9lvUNoBjDIyW0kTCmWMZlsf
-	 APkqJyQ5ZkRDWdTs1CIuclHEEuATaMuV/XoifSYDiXT+mBxExaROP0ih28B++QLdedbaM
-	 pjeCqYGOcKDmEIaEjHd90UGynOWWfVLirvtQdtszPlPN+InBOYbc9RrciVP4sMV37bc1A
-	 6J9/VXi6GULaARZztbdVAUXl8fpXC1Ts8E/EbTZwD2qexu4PpvJreqku+ZnurTbfRK0sE
-	 AVfJtkHpegZUm++hXaS2QGySyABomNQ2XH6V/3rSOTifT9O9MflPyx5/D9gm9ZFyBlA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=ogifIP6M;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.83
-Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023083.outbound.protection.outlook.com [52.101.127.83])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D7F606A31A;
-	Tue, 22 Dec 2026 04:35:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11D7F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=ogifIP6M
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eawXC5hdFRouUc0fbohOAwgXBFyz8Ex0qn2xjGkGgGT0JrgCp/x76JViXmUyR6TePCpSUJIps3uYfy5bdIl9RCV6FFFqSK6BjhsNTte68CRrU/XOisr5pHfmmZGufQfCQPoIVUhmz+s9sBw+JXcfvYFrna3jEVrIUlmA1TKgdri9WY59/WjT2VQslHay4S3RsFyBERAyg5SXYKNjE+rxNF6wOtBgpij+9lQBMGAZ/lin5glVPe9Xm0J2AG86efCYI5gGUv6ZMvdoruXh23bjksaYbJ8gAFt7RPW1jHRr5x53hII5dO4ooNL5b22FJ4v6q32DMtYDWuVTC/940DDW4w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZfRiYlpAQcs808kaZ0JjNtldEjOvSuv4IMpkyW3zb+o=;
- b=a5Vl+ZS/7allKhvds7zUGuvWZsbwrdmcLI0u5wsu9WTHogzkI1PvZxq/A0A3Uddj4Qla/6o3clPhK+LoCJtbrhdDaW6N/E4r5oNh0SiBGSDCPlR891Xi5vXbHleDYE0bj5ALV12exlbc8x79oSJRwGS7nanAm661eXCaTf6hFNlU1v5Y0m2b6/qnm1c1B6E7e27ygMnoyf9NcKBCun3uBFDhnq7CvjkX9NiUE8B29wpq5gYBAJ1ZE9lIR4dzXyAuWlPgHEmbQBBuAjyGOoE9eZDOmu7p8id5Etg1ddN/Mwk39EmlCACnMvpt2JLfyyr3peTYFytBtXqCfxGGgk+2aQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZfRiYlpAQcs808kaZ0JjNtldEjOvSuv4IMpkyW3zb+o=;
- b=ogifIP6MQTTOeHrDkMc9d4gdQWlb8aEatYGZyeUx8SXFr8+xt0N2YmCi8VW5s3fqesUY/g/BuPaVFgcWYt4e62St/+ykGIB7w13VQrutDBbPRZTkv9smLPTLmZZepdq8GO26ipwp+IfM7gjUbNPZpdc+2MdIVJdKcyvCUwUfUHZW72dAPtUYOSkRRAHe4Xe6DuMfEfS2/xzCI0qfqU58Q5irJkljhfXjXDdECokD0nDzSkXf2LUTJnZcj1ZK2aNg+MlaFbo4hZTcymrNkxUxpGmwzVxAXOhZFjDKY9X1Md2PooiPGZqi0Km0+rRl/ECKex8UjDC9bbWhH1o0xfnrAg==
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
- by KUXPR03MB9931.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 22 Dec
- 2026 04:35:23 +0000
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506%4]) with mapi id 15.21.0731.010; Tue, 22 Dec 2026
- 04:35:23 +0000
-Message-ID: <25249fa0-cb0c-4102-be2c-9e37f225ef1b@amlogic.com>
-Date: Tue, 22 Dec 2026 12:35:20 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] clk: meson: Add Amlogic SC2 support
-To: Mayank Raut <msingh2127@gmail.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Yu Tu <yu.tu@amlogic.com>, linux-amlogic@lists.infradead.org,
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261219-sc2-clk-v1-0-89127d2e7feb@gmail.com>
- <1jqzfc2exd.fsf@starbuckisacylon.baylibre.com>
- <CAEsGsFkTZiFM98McBHi2SJqmS_NOCCq=sDq-KZhAUSBYdEJi4A@mail.gmail.com>
- <e6eac847-05cb-4488-af21-0c9c62e297bf@amlogic.com>
- <CAEsGsFnzw3VU_bUnrABpxLD3zD8zVYiPEz8YSh-TyP-jb4EafQ@mail.gmail.com>
-From: Jian Hu <jian.hu@amlogic.com>
-In-Reply-To: <CAEsGsFnzw3VU_bUnrABpxLD3zD8zVYiPEz8YSh-TyP-jb4EafQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SI3PR01CA0004.apcprd01.prod.exchangelabs.com
- (2603:1096:4:296::15) To KL1PR03MB7149.apcprd03.prod.outlook.com
- (2603:1096:820:ca::7)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.89.151.119
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797914276;
+	b=plbD5flq7YHdyPZGFG6qBK9xfsHFKWqoL1nuo1QmYOq0kqI39stJQYJrZasmi2QbWSEL
+	 5USrVzXP6JpkOXU/tyw5Y+066bo2tltuiyDPiG14BVOQMxkFO9xZcNE1X0STo4kdHhZOS
+	 FsBFG0IwDZrIy6Z4SjX9LH0AxQFnff/NVfsrlyusNvRcytJf1tUfn4SrzvYsMgbgXygwg
+	 p5q8HELCPU+6+guUNI2QsLxefW4LRz1nIleELeRhm8ugkiPaIk5UUyaz4H44AMTA4JS4i
+	 SfYlsn4W0VMe2J9fhfUd8JNY2DEPZ4T3Plc1MQLIDCGT2edF241A/NXHl6OkpUIV+TA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797914276;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=v+8XxBwbvoHWjX7aEJVZ0ttwhABH8isMr8eWC/SL0Bs=;
+	b=GCVmzoLToUuN7HA5ZWqu4MsHry3hAS2HdsaKk5zwo21ezz4o0sIr27C5try6hgbx5Dn4
+	 CmOotfw5BrTG+7X40KHrPDA1C7ONgkxUCwUIKiYJGMOzerZjyxdrAVOrMf6WfuSv/ncK5
+	 eESsFm1hBKeIU23BAMEma3fSYxlLsftK8xS63+kuklsB3VYYcBBasUcx52p7xlqYuPHZt
+	 NGXM4Z4jM1qqzhDiBx4X+HVF2UwWsaojzHCiS/fSK8TpGzfoGzKjcT0SCqtBffUxKGQLR
+	 XSgO6C1dcZ8lI+V8RMRrYbDRoxFntVRX5HRwHnVb330DJszBG7NGnCam12ZV9B4S9zQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=159.89.151.119
+Received: from zg8tmtu5ljg5lje1ms4xmtka.icoremail.net (zg8tmtu5ljg5lje1ms4xmtka.icoremail.net [159.89.151.119])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B8460606A31A;
+	Tue, 22 Dec 2026 04:37:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8460606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=v+8XxBwbvo
+	HWjX7aEJVZ0ttwhABH8isMr8eWC/SL0Bs=; b=lRjuWwVM+G9eTfh9Ecuzm0gvcF
+	/ZvY23AEyW7E/L3VBBPwayELSQNIYMkOTneoDUUVcRgt0pqWV6JnybLXj0lxqDqL
+	I/kz1uRRhZDfjXAw7cpl99ZZI1qgpX6zxjtElFHpumoM94Qx9+8FWTY1SL2tG8Lg
+	6rQtOk/SlqY2zgQ1Y=
+Received: from LAPTOP-FRMFRHCN.localdomain (unknown [2408:8670:ae1:0:b7ac:941c:b2eb:8451])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkDGTQCL_ilrjUUZAA--.10198S2;
+	Tue, 22 Dec 2026 12:37:32 +0800 (CST)
+From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+To: dsterba@suse.com
+Cc: mason@kernel.org,
+	linux-btrfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+c435d32981ccbda358da@syzkaller.appspotmail.com,
+	25031212117@stu.xidian.edu.cn,
+	byu@xidian.edu.cn
+Subject: [PATCH] btrfs: keep relocation data inode alive with reloc control
+Date: Tue, 22 Dec 2026 12:37:29 +0800
+Message-Id: <20261222043729.116482-1-26031212468@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,123 +58,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|KUXPR03MB9931:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 3fb3686a-7b18-4238-8713-e580f4534086
-request-id: 1982b91c-9090-46f2-8461-08df5fe4fe57
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|18002099003|22082099003|10067099003|261021123027099003|261022105027099003|261021121427099003|261022075727099003|261009223027099003|261102123227099003|261026140227099003|261026121527099003|261028144727099003|6133799003|56012099006|5023799004|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	DX0wppRZ21xf4xCM1TejOiTAcEmGwYRJnXH3Qm5lyW+rqWx/Ma0RB9hYzku3EB9WVdR77AXJiZK325wjSu5VrpebFdryNAwClmYex6Um+zJjIvnGjRJYkN09q9QIefKZSCwALQrlMXMmaTFDgyf55TZLgifxA81hkTWZoc1IPKVYkXPxUcdrlVaFp+dHGssGV+Ny5qWQqL7mqNxuoQGKi9KHBs0X/6rcHZl/B6J60KOKL4hZEOe9ejxjiZYwI669VIIngPTqfooJRlTwcH/mIPW4bIH9WqeOGE7bfdaWFNMpJ76JZz6wEr8q9LlmkLB/aCt/qMCmV6s2g7N7/XYBNkVe8umA8QTN2mrimpCKSkDgg76LlwpD6zV4zpKeMoTvcxJqRE2HOEi1v7MfOb7MzWA/eIYsvGZKMK/6iVjY+qrxTcu3sJgoFMip2WA8S9ICpnG2PFEGOJK83tjERWktZCbnjAIRMZlD7KP7hpOASwTHBgtN3BGMScjkqTivPsc5FDwakeQHm55ZSpcFvVFOIQT64UVEYkwPxGpWP/2yDPKvDsfIOKubjJHSGkyGnIFfykxb/YhYHK3f6+dbc6nGfw8IvYWvfkB4J0NH6iLWI/beclDBVJnynQ96OcnYuG1Y
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(18002099003)(22082099003)(10067099003)(261021123027099003)(261022105027099003)(261021121427099003)(261022075727099003)(261009223027099003)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(6133799003)(56012099006)(5023799004)(4143699003)(11063799006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?VmlwYWRnWlFEekRYZm51Vm1UejUwaU1CeWVvSVUxeFhpMlRqaGtxNk82eCtS?=
- =?utf-8?B?MS94RlBIV3NMNmhsTXVBd0dOYWtXNUpPY2IvK2ZId1ZKNk95UVczT1F2OXBM?=
- =?utf-8?B?SkhFaVdYUjc3M0F1alRSV0R3ZkEvcG0zcUI4eXZzR0p2U1l1aUFLcFJIMStR?=
- =?utf-8?B?UDBISEk2V1NtNUlPME9qNmllaStxVlJ5WHdGYTkyTUNZOVNaTS9PRG14Nldx?=
- =?utf-8?B?OXRpQk4yM1J2S3Z1SWVZcW5HZHh3SGJhMmMrMVZqMHBGRUphMlRBNE1pZWJ1?=
- =?utf-8?B?dXFoeHlCM2ZwY0lzaEtGT2ROVEEyMjR2elVRaWpMMTFFNUtjb2M1cDhzOWRk?=
- =?utf-8?B?SHAzcFB6VUdxK0o1cU5XSXNPaktYZDBpYWhDUTN3RndxMVo3NE9NRDBJNFBS?=
- =?utf-8?B?cFJMdWlwTXFLWGZ5SlpQcUpraWYwVmI4ZkNTT3hLZGpUaGVub0hpVU1QUWdt?=
- =?utf-8?B?Z3FnTnNjLzhES1Uyci96bHpkSWwrVU00UERFU2ZvdFpCdE9wSHFNZG1yRnRz?=
- =?utf-8?B?N0VaWHBwR2Q2cjUrREd1KzlwdzNnV2dSN1FLNnhLNllSS1ZPNmNJWFJmNExV?=
- =?utf-8?B?UnFZdk9aTHhVT0d0S0xKVWd0bTNqaVlrZ2UwVlNCREdSbXVQeDIrWU1EbjdB?=
- =?utf-8?B?ZHY1VmQ4bzZsTi9OdjJ5Q09IaUZIeEE2UEZqd0RCREZaM3Z3djU0TFd3MmJy?=
- =?utf-8?B?QjZsMjZSS1Y2QnI5K2luMjdIdXdmT2Z5MlVxQ2tIOURrV1AxS1pvQlQvdHFM?=
- =?utf-8?B?MldkYzJhMmRWa3BnSzZ2ZHphZlFLMisyNnZPUzBsUXFCbnArV2w1K0l4VEtL?=
- =?utf-8?B?b0tybk5PQ0R2alp4SHFJNnNrSHVmTDZ2eWI1WVMvVFFwZm4rOCt0OEUyOEZk?=
- =?utf-8?B?ZDVRYWdxQjRmSm9TTmNkMzY0UldwNERyaURpY1VQdStLVlRXM2tKREdRYU1Y?=
- =?utf-8?B?VWk0cXBtTk9CUC9CUU8zRGJaNDRmNklUWXIrUk9ReHk5L1hwU0VmWS93QU1k?=
- =?utf-8?B?aHRvMU5QRVV6VFhRbXNVOTJzZUxNWGFqcmVOc2NyTlovbUk4Z0V5NUFzM1Bi?=
- =?utf-8?B?bkZBUDBCYWd4ci9kZUpxcSszM0VKWkFrVmhBS1FXUG5RaXc1cngxeWp0bTVU?=
- =?utf-8?B?SVlZSkJNZUUrL3J1VHZRNE1QVFYzdHNrSDVYaGpFc0NlRkxRYXVkcENDcC8y?=
- =?utf-8?B?WDdEZ2d6TFNaV01uRVg3MUdQWVNFUVQ2VU01a3M4RGNidTBEUnc4NnZHRXpM?=
- =?utf-8?B?aDBmYTYxUmJwak1YWTU4dWd3UVhIaGNpOHB1TWhFd3MySjdSSFJmUHVBZlJE?=
- =?utf-8?B?V3ZvQlZrS1Jxb1FJU3k3em42TWxrbnIyWmk2UiswMmNvU3NqejdmZlVrYTRB?=
- =?utf-8?B?emFxRjhnWEQvQUorUi96aUhNRXIvQ3I0OWZReHFpYS9GMjlLdlFqM2tlNk5D?=
- =?utf-8?B?OWVxRE1WY1QrYkh4YWRKODdSazE5M2g2bGYycnk4MmhSRW5ZaFlJbk9sSkJ0?=
- =?utf-8?B?TENuZG5uZVJRRUp3RWR0ZWtjRHVUb29WcXNJS0lnQnMvNmZHdW15cHg2UU16?=
- =?utf-8?B?ZUo5RTlVTVNEU1BWMUlqMW1peHhCR3UrWmZLbGpKQkdtVEgyd2xYOEhJL3Qv?=
- =?utf-8?B?ckE2dVEwbzB2b3N3QUhtclMxZjVvQkcyTW1TMWk3QjhxT2t5ekVyVkwra280?=
- =?utf-8?B?U2Z5ZEdkR2N3WU82U0dyQlozbmxNb0JVNlV0WjBqVUh1TGg3dVNkcmxtQlVx?=
- =?utf-8?B?bFdHditKcUxId1lzaWMrQzljaDIxNy9QTTJMdlUvSXJ0TER5emJKZ21GMVVQ?=
- =?utf-8?B?bW9pdnU5Z21pYjE5dGRtOHZ1Nk12UVhhalBzYkZGMEFoaXhTY2Y0c3V0dGRR?=
- =?utf-8?B?NENNcGpwQytlZlBwRFZvL0t6Zmo5RWFtS1JuemRkSVkyNTNNbFA1a1FmUEFH?=
- =?utf-8?B?YzdXNWdZMEE1TmptaDBnamhSUVNpK1AzWXFxRzZUQm80OEg3QWV0bUU0WkMy?=
- =?utf-8?B?MkhPSTRjTUdIQzVGWVdVbmNSOHN1RjFMSWdFNDcxdWpNQ2l6UEhaeTlsUE81?=
- =?utf-8?B?TS9LWVAxM3ZEYU1TN0NqWGRyNUlEOG5OU3ZmbU1TNkM5dlJwUTd6S1h0WGNl?=
- =?utf-8?B?VitxL1g5cDFxVnl2d3Ntd2ZvczQ1VzVyaTB4d3VCK0lYUlpJV2JjckZHMTJW?=
- =?utf-8?B?Z0Nia2NGUFpGYlhDS2lXY0pjckcvaTFlZE9lL1BlTk8wV29za2NYL2dOU3M1?=
- =?utf-8?B?a0Zkd1ZtcVpveDZQZFluTDNRZDVSakx1OUgzMWdjT3J3QU5CQ3pZVjJzUHM2?=
- =?utf-8?B?UU9UdVZ4ZlFONWNxYk1VQUJXcDBGV1pZVDZ0YTErK09qWUtlQ3NoQT09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1982b91c-9090-46f2-8461-08df5fe4fe57
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 04:35:23.6031
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: iF+NHOyMalE5HvwC8dK87Un4+tbkDuLm8yEj8AcF0FTc5sCSQsByMSdmyM1vc3UeUuEa3j437thy9z+rN92JCw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUXPR03MB9931
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkDGTQCL_ilrjUUZAA--.10198S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7CrWxtFW5uw1DXFykZrW7CFg_yoW8uw4kpF
+	srCw1UtayUtr1DKr4kKa1I9w1Sga1kW3y7G390kws7Z3Z3Aw1Fy340vr48uFyqvrZ7ArWj
+	vF9Ykr1UXa1DCF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBmb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
+	4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
+	rwACjI8F5VA0II8E6IAqYI8I648v4I1lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK6x8JMx
+	AIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_
+	Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwI
+	xGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8
+	JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcV
+	C2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxUILZcUUUUU
+X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAgUPEWspPeJbJgAAs5
 
+The relocation data inode is stored in rc and used by concurrent COW paths
+that hold a reference to rc. However, btrfs_relocate_block_group() drops
+the inode reference before dropping its reloc_control reference. If
+relocation exits with an error while a COW path still holds a reference to
+rc, replace_file_extents() can access the freed inode.
 
-On 12/21/2026 8:41 PM, Mayank Raut wrote:
-> Hi Jian, Jerome,
->
->> So the two controllers cannot just share one set of clock data; sc2
->> needs its own data while reusing the common code
-> Thanks, Jian, for comparing the two controllers. I'll keep separate
-> SC2 match data for both controllers and reuse the common clock
-> definitions where they match.
->
-> In particular, v1 incorrectly reuses the S4 HiFi PLL fractional base
-> of 100000. I'll use 2^17 for SC2 and check the system gates against
-> your list. I'll also drop the HDCP clocks from the SC2 table.
->
-> One detail I'd like to confirm: the SC2 vendor driver still lists an
-> HDCP22 gate at CLKCTRL_SYS_CLK_EN0_REG2 bit 10 [1]. Is that bit
-> unused on SC2, or does it gate a different block?
+Drop rc->data_inode from put_reloc_control() when the final rc reference is
+released. This keeps the inode alive until every user holding rc has
+finished. Use btrfs_add_delayed_iput() so the final release does not evict
+the inode synchronously from a COW or transaction context.
 
+Fixes: ae2eb64bfd97 ("btrfs: fix use-after-free after relocation failure with concurrent COW")
+Reported-by: syzbot+c435d32981ccbda358da@syzkaller.appspotmail.com
+Closes: https://syzbot.org/bug?extid=c435d32981ccbda358da
+Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+---
+ fs/btrfs/relocation.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Hi Mayank,
-
-About the HDCP22 gate question - I have to correct my earlier
-statement. Saying "s4 has hdcp, sc2 does not" was imprecise.
-I previously compared the SC2 and S4 vendor clock drivers.
-Comparing them against the hardware documentation is the only
-way to ensure accuracy.
-
-The HDCP22 hardware exists on SC2 as well:
-
-* SC2 has the same dedicated HDCP22_CTRL register block as s4
-   (CLKCTRL_HDCP22_CTRL), which holds the cts_hdcp22_esmclk /
-   cts_hdcp22_skpclk mux/div/gate. The vendor s4 driver models those
-   clocks, but the SC2 vendor driver does not. On SC2 the HDCP22_CTRL
-   register is written in HDCP/HDMI module. This is clearly not the
-   most accurate approach, which is a result of historical reasons.
-
-* The gate at CLKCTRL_SYS_CLK_EN0_REG2 bit 10 is not unused and does
-   not gate a different block. It is the HDCP22 system-level gate,
-   at the same bit position as on s4 (the s4 vendor driver defines
-   the same gate, s4_hdcp22, at REG2 bit 10). The SC2 vendor driver
-   exposes it as CLKID_HDCP22, though nothing in the vendor tree
-   currently claims it.
-
-So for the SC2: the REG2 bit-10 gate is real and worth keeping,
-while the hdcp22_esm/skp mux/div/gate should be added in SC2 table.
-
-> [1] https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/drivers/clk/meson/sc2.c#5432
->
-> Thanks,
-> Mayank
-
---
-
-Jian
+diff --git a/fs/btrfs/relocation.c b/fs/btrfs/relocation.c
+index 06f144e..c35a175 100644
+--- a/fs/btrfs/relocation.c
++++ b/fs/btrfs/relocation.c
+@@ -214,6 +214,10 @@ static void put_reloc_control(struct reloc_control *rc)
+ 	if (refcount_dec_and_test(&rc->refs)) {
+ 		struct mapping_node *node, *tmp;
+ 
++		/* Keep data_inode alive until the last reference to @rc is dropped. */
++		if (rc->data_inode)
++			btrfs_add_delayed_iput(BTRFS_I(rc->data_inode));
++
+ 		if (rc->extent_root)
+ 			ASSERT(rc->extent_root->fs_info->reloc_ctl != rc);
+ 
+@@ -5560,8 +5564,6 @@ int btrfs_relocate_block_group(struct btrfs_fs_info *fs_info, u64 group_start,
+ out:
+ 	if (ret && bg_is_ro)
+ 		btrfs_dec_block_group_ro(rc->block_group);
+-	if (!btrfs_fs_incompat(fs_info, REMAP_TREE))
+-		iput(rc->data_inode);
+ 	btrfs_free_path(path);
+ 	reloc_chunk_end(fs_info);
+ out_put_rc:
 
