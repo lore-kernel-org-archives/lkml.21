@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797961924;
-	b=u5vhR/1KJ6Rf9u9CO9CpjOtPVcbEWslEQfv+m9FUDpGLHw5XakBe0QdPLCGjlHBj8eEX
-	 KraNmv+g2IH93cNptTedQwLBrFqf3zP3chmCnjjnmtbpf+JAqjURVXogAvjiDYbZusHVt
-	 U2VHNNyv0iGdofek9LopxTVLkhabI1PE9SvkZHPsQTgKFjEyVFdHg5tsrbP5QuEb4c8sl
-	 0op86XZ2iZBsdUtch18y5P2hkSsYSMJgQufB8LGvbv6vlId/0hy7yqs0vdLZczv03Nscc
-	 HJtFOrIADyRa4sD8KPMJ4gzXz99MMeJ7QagR+eWLh4Mk69PWmWfs+9XNlj8aFehPWOA==
+	t=1797961932;
+	b=jeUcWNWwNWQJxxbOQsvvZKFA6tBVs5F4Co9mEDw9fmnTctqbY6q9S3rpCBUu45boN72I
+	 477Ur+cIaMWkhEl/ynZTU/FsJdl8DtNcRJSOIL5p4DLfvkyJgqss2vwNFBO/xXKIcm3BX
+	 NpJpK0baLekQdv7spQoSnHWExWEwlYVnSRotPI0+6HGeRNj8Xl6lOayrHk8LemyGk7a3l
+	 0xVNpLqm/GOlm7HmCxsfJy3jAGqKQMpzlhSX+ABb/2qEn61rGLJVOhLApBui/ot9cJfbb
+	 iJxsaoqFlL2n70fucd1o6f+e0Rl1dLIGzKmzfaNlS9URVdn6deQlNu++l1uG9bSQFfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797961924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797961932;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=d74AnfPQXbDLTogpRgM6Dqe7HbShCTo4emQPrbVzh1g=;
-	b=YAlwHUj0KQIAf8O083wN1cyNSH6U0moNr8xpj6zlUAz5hamfJEWVj3k+fuEDyPN2RZ3R
-	 3PMmOWsOx5XHX0qs2P6OniLpGtNhkzMLoyQCCyybOCOhv9cDPgmLza+DaTlNLYfNfH/AR
-	 EUqTkfiFtjRpcG8mL+xasmCU6rY3IxFML49Mmsw35ij/4nX5lfMxfFIWrEJZ5cA8hdHLs
-	 M0jxhUKs+hyY9Ump3DfObuhLB330G1zsO3I1h5ND3Beu1brtHov2gYmaXDKrgiTh6rnYe
-	 QuyT0ri40OUsQTKae5AzqhNFkogziZ2+ow11czNVfKoMkGdq9JNXgG3h6eLp+zSD8ww==
+	bh=l6FmKMUtgUawNSLO+lhHhgEQ9rN/tcUX8TkqUhBdlvc=;
+	b=n35SxaFUuy13MFUX5ABmKf742f3iDLCoM6mtnbwa5YbohRBjqrpI47me/qiludVkKV3u
+	 59nhjKsCSfd/OEiOfbUAOebrS0rfh1bdoDD9d0lmkqgVFj5nGeSDZpfAL5T7iZx9EDKUt
+	 19wQBN7nl6fuJh2fX6/UZ5CLaCvit4N7go2p9h0wPHmBFd/g5+y3l9NIcGMnG/hfW6p3o
+	 idYUms0m6zjHNDk9HHNRR1RMN5MH8hiLON7DIgTXLiGuD7hbnigga8Xk9AYZfc+cdeRg+
+	 S+a8IK11XvQnuf8JGm88llUwrWtqnV4q3wHIRof0svKtEpTH5lc6/jLCAbxoadlI1Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KFyWxd6m;
-	arc=none smtp.remote-ip=74.125.229.2
-Received: from mail-dy2-f2.google.com (mail-dy2-f2.google.com [74.125.229.2])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dmIN4Zzr;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5773C606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:52:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5773C606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4040606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:52:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4040606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KFyWxd6m
-Received: by mail-dy2-f2.google.com with SMTP id 5a478bee46e88-327b1d5824fso571925eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:52:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dmIN4Zzr
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-3117f9b9e64so75465eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:52:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797961923; x=1798566723; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797961931; x=1798566731; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=d74AnfPQXbDLTogpRgM6Dqe7HbShCTo4emQPrbVzh1g=;
-        b=KFyWxd6mdIADmZ6qnzATDYI/y+gwoRP83oQl5QF5b4Utd/BIeMxJN3L/e6UyYmULU9
-         7KulMLmtCm4Jphd+yyGgvG8P9uALFaixUSi2fV6e3m4pvIxOwsZX0/Cn7N+rG4c27oqa
-         A9aoAmqEpw/cshYWlMtwC5w05R+zDauVAxoLbidlNWsEgf+kMykZeFlwx5TKD0TxER7a
-         p0lDKa4lG1wQWFL5Jr2OaSBy9O2w2s5wGhQeHzY5gw8RjCLFZezA2p4w4NW9AQZqg6V0
-         KSMhD0WA/qDDd/xnlEDMEASyda64fuAb8VpoOU6ecUrKZhobOVhfkh4tbWjxWZ8S7XUt
-         WkRw==
+        bh=l6FmKMUtgUawNSLO+lhHhgEQ9rN/tcUX8TkqUhBdlvc=;
+        b=dmIN4Zzrn3pGKebrDr0lmGv2Zu/EB6AhIheNhPAIPTXaygJb6b96A6ugUfmfEFKWvs
+         o5otCpRXl4iOXWfhCNScNB/4zhj35YdVLIeIs8rqQ1z3Nj/L8z5mSSkE8TbcrzmuOiPi
+         1w3FZmaZ35DKOlqAHFt5UTt4NvIajD0/sOOjhP/zEzXAoo+JDQ6SmeQarJSUi0FKYF6z
+         uHetFxHJs8NlGngY1JnAFAPDACrpNOWNGnvGs9EeV7ZgNWLCjp1qR7XQHY/E6G3Kv7B1
+         VK71VtE6dGDJrfaCNmvvj8XDwBgrjZbzzZ5LpSKEOB5lSZH42aXssVcBf0bm+ZRJ/ipT
+         1XKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797961923; x=1798566723;
+        d=1e100.net; s=20260707; t=1797961931; x=1798566731;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=d74AnfPQXbDLTogpRgM6Dqe7HbShCTo4emQPrbVzh1g=;
-        b=ebBMtSa4rJwP3Guzwu7wzxLGVBffhiF26rynOb2mB630qTTFvqWDBy7uSr8ShE7qaG
-         GB3rslXM7Sd3C1sxnm38sg1zh12S5vC8p8Ncu2kTTBx+y+PBkjpiwBSZWMco9RblJDeF
-         WBXCsZeQqEI0Z59mOBDL+4YRbpbky70B7ZUJ0ErZ1XmKz7vh/CWkhAlVqTA0yhdSBk9U
-         hKX+ag4ZUarwhGMAG1APNzfdGYDhe/Ug7gyjqEOWsNaX//GP2plERUjvnHf0SJhO29ND
-         oRNRyA/H92GBCu2nmOeRoRhnrk+7mVy8L8yhoaD80+wXMxPwnQYnF1+jBMxEfuR8dfTC
-         BagA==
-X-Forwarded-Encrypted: i=1; AL+hErGMSMPccRiOZ3tzeDKXd5BGZW6SbSEEkuqQ8kGfaYSVCJfl9QHElqCdJW3PvGvElfvrhZnIkLevgiKAtcM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqMFkmvwuiojusQKAAo3LMb2TRGI3+yGTiWvOHZ7b4jb92P5U2
-	Ixh6ITK4qeb4wPBqtOvpsgCBA+RpCKuVV2tRODnj7SG3ychWo8MFqEKcroEwRrA=
-X-Gm-Gg: AZFdTZdvfREvproEKEiYWb5vs8R3UCM3Jji0fMEcfgNsibZ9qXMeQ3ITD9voXOWH8Ga
-	IegFUvr01BY/x6oSbEx+UEAWocPpSwTmhQxGfF4bdNScQNHdOvuUIrOWwag7tuK6VKUGY6DKGb/
-	HLoMfUiEoABZSi1GDzJ1+QGLW7d6kyBnzw8h1614uogYxkmfYPyYkD7EosrBFHSwRHxjozLXVKv
-	Pgg1aLGJSiHsmIjBHloc/muAF0NTPzaiZthdpd9LdRPu3zH8WmjjdIFhEy85LLb2zWfhh/vJvh3
-	1CkVTpUKSVkeJGcd+niWMcOzILzg+2E/s+mc12F0oM/Sq0suYHmof3de7ocYTVS+LkQrYeHtcEM
-	5YHrQ6TXOVKiXeWs3oPEVRvXC8rTlOnxvAz8gUIvTE+I0lI/GY37Zk84j6qRZdxGsG8HYF2s6I4
-	QG3jAhARj5QgiosgvfXSdBz+DUW5FdJ/oKWRvn5UkyKTir+waCM5B80LI9NnZPpWWvhwc1r3YqO
-	hLrc83Zu7NPoqdvwcIo+SW75bXGLi03GmveidISCxuj3Fp7PPiO6qNwI6Um6aX0ps6HhyIUc/TP
-	AFpkNL5aNDMFMwXSDNlnzgDAGznssfOUMmQwGi1FF2UiYJbzGY0L5SqVLKAAJsc=
-X-Received: by 2002:a05:7300:2207:b0:38a:b255:3ca6 with SMTP id 5a478bee46e88-38b18205e59mr3773176eec.10.1797961923410;
-        Tue, 22 Dec 2026 09:52:03 -0800 (PST)
+        bh=l6FmKMUtgUawNSLO+lhHhgEQ9rN/tcUX8TkqUhBdlvc=;
+        b=c2PzhhwCxnntU20UKfI9ZWB0CmDpqKVRFqNUpngg5DHK/4xuim6ATbcXyU71xLxNPh
+         XGvh9XSOl1cqp5rpAwFcsVeuzhYdnCm4rlO7zzsO3ebbBt8Qnkuy+mY2opBMjCXmj/Mj
+         vl64uHFHI1WcEAe6J90JlMucHImCk/blWqGm/+7eBX6+lXr8/U8anhW9092DTYXIotHH
+         QJc/LpbqCrtCMwmKW+8Gvv80b7p55+hcsoiavd7j6iauoIgFo8YjZcEvzqHsCWbzm7HT
+         +0kbannsvmtwTRRH+DIjjHejJvuPWUE+B3vBZvkNnm42wfEfumExzOkFod2M/PLcXYFa
+         P6oQ==
+X-Forwarded-Encrypted: i=1; AL+hErEGvDUcpT/+sy6mQCij5YNCKkot/U8LAdsJcY2fiTWvNuiDhipkCzzzSqTwEgXZOBVCK+w8C8dvLO2kfqY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGPuA6iJwUUSY6Bea3+k62ixqAhQ0Y0MIVevICAnZn5LMqVYf/7
+	5/VDPPnINFdZRcJQetvWtCv0wVzywfeKYr//ptp9wDXCZdS68phjdr4=
+X-Gm-Gg: AZFdTZeN7H0tp71qmXgeK5VozQO6YhdRDc8mz3R/kBxtp1T0p1gcSF1sxhBdyKGsgXn
+	GChGSxYRkaXUrXQKzP5RrkuEMlljRWpxNoxhOntNsBTT+wWlioCqTaucWmyB8EOe/JRdHtQx5ms
+	kHXmZv8KHNL9lfyGG9g7SSQskDEvm/1xpuSDJG5hqPg/8tcGa2VcRgvHLGVqnVCAQkVsr0+0OzS
+	UKBVHFndoGQHRBbds8RD2PcCo0oFWdmaWND7ScrHGZliEfHCtGD9drZkNatofdN41+9ryBNlVpu
+	iNDDu82cF3hAjmx/F+6DFRf1dfrKNn9wwiJNfXRx0lhIwi3ZeArcd7Ml4FTUpVMmkm8Eqftv/+s
+	IXR5O10tUGV4t6W9U69adDVup6jVDg9280TzXchTSMm/QBepKr0W6Fn7ueAzPVbHWM0bI+JOx8p
+	cnp3H1jbeu6UHIQ8Y252/7S6MBZ/A/1OguIGSCx3LBQpxYszVh58Q5IkmIrBAydtFJOdnSN9Bh+
+	YoFOABaHNvt/Smb30ILVhLDFjHqjcebn3Z3lHIb++Tkeetq4tyFt622K4c6vM3EJBWnDlzUeUug
+	RtLHLpiz94OAYmXxG6/v1ymM/u/bEY5Whu3KxoKe/w==
+X-Received: by 2002:a05:7300:6d22:b0:38a:cb9a:8a8a with SMTP id 5a478bee46e88-38b278ae65fmr4108521eec.3.1797961930730;
+        Tue, 22 Dec 2026 09:52:10 -0800 (PST)
 Received: from localhost ([2a09:bac1:36a0:40::2a5:84])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm9441980eec.15.2026.12.22.09.51.54
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm9441980eec.15.2026.12.22.09.52.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 09:52:03 -0800 (PST)
+        Tue, 22 Dec 2026 09:52:10 -0800 (PST)
 From: Murali Krishna <muralikrishna2444b@gmail.com>
 To: Harry Wentland <harry.wentland@amd.com>,
 	Leo Li <sunpeng.li@amd.com>,
@@ -94,11 +94,10 @@ Cc: Rodrigo Siqueira <siqueira@igalia.com>,
 	amd-gfx@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
-	Sashiko <sashiko-bot@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/4] drm/amd/display: Clean up the plane when color pipeline init fails
-Date: Tue, 22 Dec 2026 23:19:25 +0530
-Message-ID: <20261222175049.1212607-3-muralikrishna2444b@gmail.com>
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH 3/4] drm/amd/display: Fix uninitialized read in get_conv_frl_bw()
+Date: Tue, 22 Dec 2026 23:19:26 +0530
+Message-ID: <20261222175049.1212607-4-muralikrishna2444b@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222175049.1212607-1-muralikrishna2444b@gmail.com>
 References: <20261222175049.1212607-1-muralikrishna2444b@gmail.com>
@@ -113,45 +112,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When dm_plane_init_colorops() fails, amdgpu_dm_plane_init() returns
-without undoing drm_universal_plane_init(). initialize_plane() then frees
-the plane while it is still on the device's plane list. The failed probe
-later walks that list: drm_atomic_helper_shutdown() locks the freed
-plane, and drm_mode_config_cleanup() calls its destroy hook. The latter
-is what KUnit hits:
+get_conv_frl_bw() only writes its two outputs when it finds an FRL sink
+behind a converter, but always reads one of them back for its return
+value. compute_mst_dsc_configs_for_link() passes in uninitialized
+variables, so for any other sink the return value depends on stack
+contents.
 
-  BUG: KASAN: slab-use-after-free in drm_mode_config_cleanup+0x9db/0xb40
+This has no visible effect today, because the caller also checks
+dsc_dec_caps.is_frl, which is not set for MST sinks. But the variables
+are also reused for each stream, so an FRL sink's values could later be
+applied to the next stream.
 
-Call drm_plane_cleanup() on that path.
+Set both outputs to 0 first.
 
-This needs an allocation failure while the driver loads. It was
-reproduced in KUnit with failslab and KASAN. Not tested on AMD hardware.
+Tested with KUnit. Not tested on AMD hardware.
 
-Fixes: 71bcae3e7a8c ("drm/amd/display: Add bypass COLOR PIPELINE")
+Fixes: 5c9b8b27a883 ("drm/amd/display: Tie FRL support into amdgpu_dm")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-c73cfe01-2981-40a4-9f20-42eb58a1bc98
-Cc: stable@vger.kernel.org
+Closes: https://sashiko.dev/#/bug/linux-04300f5e-3be1-4eaf-ab02-d1aa2df32bb9
 Signed-off-by: Murali Krishna <muralikrishna2444b@gmail.com>
 ---
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
-index db07b6d9110c7..4486d4234ce91 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
-@@ -2324,8 +2324,10 @@ int amdgpu_dm_plane_init(struct amdgpu_display_manager *dm,
- 	dm_atomic_plane_attach_color_mgmt_properties(dm, plane);
- #else
- 	res = dm_plane_init_colorops(plane);
--	if (res)
-+	if (res) {
-+		drm_plane_cleanup(plane);
- 		return res;
-+	}
- #endif
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
+index 84d913b292111..6b5875ae37c23 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
+@@ -1243,6 +1243,9 @@ STATIC_IFN_KUNIT bool get_conv_frl_bw(struct amdgpu_dm_connector *aconnector,
+ 	unsigned int max_sink_bw_in_kbps = 0;
+ 	unsigned int dsc_max_sink_bw_in_kbps = 0;
  
- 	/* Create (reset) the plane state */
++	*bw_in_kbps = 0;
++	*dsc_bw_in_kbps = 0;
++
+ 	if (aconnector->dc_sink &&
+ 	    aconnector->dc_link->dc->caps.dp_hdmi21_pcon_support &&
+ 	    aconnector->mst_downstream_port_caps.bytes.byte0.bits.DWN_STRM_PORTX_TYPE == DOWN_STREAM_DETAILED_HDMI) {
 -- 
 2.43.0
 
