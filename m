@@ -1,64 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797954798;
-	b=kZV3aLEaHBMs1yDygRO7dI3annIKbyhsHRTMIPcxTgVzFBs61eUXT+1zxgLgPJ0APqO4
-	 nkRZxn5BvkzjDdq67ytSMpwuRLqIn1SHY7wB4KTlsh4dXnoO3b27wG4Q5xCCzQ/qFiZIK
-	 FvWpgnyOomTfMIwVB305a8eZujWxKd/LDK60Uenvtp9KDQCf8Nsecey26s0daJbigRKGc
-	 mDwL1oez3BR8krCXlN5oR7/NKl+aqypJoYHdJWuu/PqGLpqzaq1Y4Bck3yQdoWt6RmPOR
-	 7zMyLuAdHiO1clfhjfknk+MOsKFODTWP465xY3lmjAGAnx+7cxSJzdHyGVTaVBd5ytQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797954798;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Y/NijpdvIswVspht+Cnfp0Z8wFQqBmnd+h718BIUmAo=;
-	b=FM6LLMoRCbUFpj6Vtv8VQ5yepPG0Tf2WPVUEuYFVt9dtr9cNoSW9IJOt5n4RshRyq15G
-	 qYcIU5mS/VMaqfi/3dVxFrRrOG1jeUws3JgVQDPxa7WPJ1lret/olYbzZ43psOxpF5nbx
-	 vrPS7oF95jdkwbAdxrSEBCvLpj7qjsaMqtF2A1K6b3y3Tfo0709bfcXadCYKk43e6nUgp
-	 R7+X4RSDt0tAv2Nv1rW5m7FLVddL0nqxIjS0AYv2DuOxwdRsf/VkG7NOJsqL7EEDFEZE6
-	 zyvGsK21P5a8fgSPhUgT5xkKJlc0UsvlD9S3+5imgIO++09/9Qm6VS3gRs42/lX7AvA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Cv5c/iTu";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797954874;
+	b=3xjpV79ZabKXbaIhpF6v7j0TISlGvMBDvr7UVUa8EKHLGS2TrNGO5DYDXYFYUnn9wZuM
+	 GepG+vO3ai6Kw9N6LHHiQOhS6f+H/THT0mOdlX9conD4ryh6dUPQRDCvJElbfu0uM8m1Q
+	 X9wbDMeSJ/yth912MmdMWSQRTBhs4GL4nDCtgBq9Dq7UNYW/90Wwpm29HoEju7/PlH7Z+
+	 ++U1ow/rCvj7pRqNdwhbg7BkW9l+mgHbQC4WVoyUeQg7Egk7+wSa1yB2DdDmlX+By1+BX
+	 02AhnxHsM+ecdUaShmjoL+RHBkCvNwAojNIFc/VpoOhjauHopkg+C+e7ObhOe4Ik9XQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797954874;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=KXBQpwYNuT4zPzbCKUueBmGtMvBIeDZ9mtkBoNZanX0=;
+	b=cBh8Ah2Wo+j3m1/KnAI3Ilu9tCtkob5vamTDEPCVA2+5PpBhS01gzuPFNr5S4Ln0w3dR
+	 4j4TNKkS4+OePWKdO8LmO/DuPIlo4jq1oMK0YcToDZaR6udNb+L/ljnWXfFGbs774e+Hv
+	 vuh9sjBT0nKBliRn2FweQEUuu+tNv9zY6VYaFganx+gHfjIEGtYf7I9UIhtYyjrq2JYiK
+	 PJ7ctw/nm0mn13QrvSxUpTHIWsIkVTtQDan1TpgJ+lTxXMvUhTNZgnJX9ToRu80V/RmlB
+	 3wEj49RxsAhOCPpAGCOv8tLqrZLSHJo4K0ulIGNa96Hzd6isRT+/5LIPNv8vH5HHJ8Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZlWU0K7i;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2245B606A334;
-	Tue, 22 Dec 2026 15:53:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25549606A333;
+	Tue, 22 Dec 2026 15:54:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cv5c/iTu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F9241F000D9;
-	Tue, 22 Dec 2026 15:53:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZlWU0K7i
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797954873;
+	b=zxwvy2PlfmTjT2qTvrGgxMU1OgUSwPNW0dbyTb9s7TMYN5f/yL9ehX9UYL7lYZh1EL0x
+	 yyuoYQiM5T95ThVjPvbeR/Q6bNt9XJwTRv6S+Sr8QRiWKLyEg4dtNxrzaxksyEL+eJpJ5
+	 QBCtvMScahgudpkO+3Ayy/vT8OUhki9I/hXi/kX/vLT78dflOh6+w2n9BMFIeH9YXQAEv
+	 fcDCLuTRthcjcw+4omYh4LV0kILOUjNr9eVKdDad4Oo0Gxo735Y2P6NQ7GP/akuz35RDs
+	 5bOh3Y9Der8c1Ihxjx4n/nDQaMQeivOZAHrGOLuR4JNGpdkSM+at8G4z59LpjyWNdWQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797954873;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=KXBQpwYNuT4zPzbCKUueBmGtMvBIeDZ9mtkBoNZanX0=;
+	b=1LTadrkOfqth5Ggj7TYeSO3WufXVSSac6bMJ82d4u4FvW+X3rJzFxljlIHAxUkr2v6Wz
+	 uypXhFUh4DnbCO3mvSGO3CpoOH/oDqPb1EkZ2PH7UJRcsqZ72PGFZkV81thYGKCKM/wwg
+	 yGPRFu8RW9dsmkofEyQ4vqDWwY+ln6Mxc5WWKGUOHGQ1cGF0lc3ihltXyOoW6Hjwq5w6g
+	 gynqTt5oba323TcJsR41EzkksrLeKi26EvV3CbE9shNqCYhiMc9uuqpq9h5QH1iFMOHjk
+	 v4s9s5zuwWIhDXxXs9JPxUt33VPFNScuEb+Ii5MsTAlsZGXXkDiFP4C+GZwgHSF3bVg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 33B461F000D9;
+	Tue, 22 Dec 2026 15:54:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797954797;
-	bh=Y/NijpdvIswVspht+Cnfp0Z8wFQqBmnd+h718BIUmAo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Cv5c/iTuI0hVTvGmEFM30wqM15+GEzPq63i0kDn5Yl3AUb3InUqP1b6RXqFphj1V+
-	 oQs5meKyFTlJpCHNtVFlKtDHWrg89RAAECwnkIxa/Nq5yzP5/qGGFoyudeSUKF2Ovb
-	 aM4cBIdnx6r+NvrpXwaGha3G2AHylq8cizqQ246YCzY1FSAlPn4lVKjlTjAPW4iBLI
-	 UjxibXK6pihvqluZFoMtQfJ44XCuKnyWQB60hx7VDRJvq5uoRtI1tI/Mpw2IL8ub72
-	 +aIqqlaqCv7rGHOInP2/nd4GB+M5QA6osT4qrYxvqvI1Sct441wV7NtYDRs7q2yWCx
-	 v7LUR90mASg3w==
-Date: Tue, 22 Dec 2026 05:53:16 -1000
-From: Tejun Heo <tj@kernel.org>
-To: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>, Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Barret Rhoden <brho@google.com>, David Vernet <dvernet@meta.com>,
-	Josh Don <joshdon@google.com>, Hao Luo <haoluo@google.com>,
-	sched-ext@lists.linux.dev,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] sched_ext: Sync cgroup weight when disabling cpu.idle
-Message-ID: <ayqc7HXbXq5ZlAbc@slm.duckdns.org>
-References: <20261222063641.340607-1-keisuke.nishimura@inria.fr>
+	s=k20260515; t=1797954873;
+	bh=KXBQpwYNuT4zPzbCKUueBmGtMvBIeDZ9mtkBoNZanX0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ZlWU0K7ijI6tMCrU4TK9Mh7Dwn8KbimhwycRbDepbxwrf6Z92YQYQMkK2I4U6Kuy7
+	 3r/9XY3sSyWC0MuL/m3fS/fKDj6juyTljKXUuk6PjVU/8pU7W7Rpm6sUfzAWQvnnA8
+	 iQ8qvYfbI0rN9Tk2fTHVFRyxdpjcZcpG4tVVy0j9Rs3jb+l7cLRNnpDyFKyMSEmrnE
+	 +EFlqgBHyW6jsSTcq45HAO8Dl2Cw6ntS2GMI3EUTTo4gAgrpdhKMZPq0itifd6WI8V
+	 lnOCeatfD23XvlUpnDn1wOQ8SdDD8fcNpvHg3liu2ftUMML7O9850/ovQJ3Q4OPj7t
+	 V1hUc2qaBvdyw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8740B5686A;
+	Tue, 22 Dec 2026 15:54:32 +0000 (UTC)
+From: Liu Changjie via B4 Relay <devnull+liuchangjie1228.gmail.com@kernel.org>
+Subject: [PATCH 0/3] ARM: dts: rockchip: Add Tronlong TL3506-MiniEVM
+ support
+Date: Tue, 22 Dec 2026 23:54:26 +0800
+Message-Id: <20261222-b4-tl3506-minievm-v1-0-c48bdb63d136@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,32 +84,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222063641.340607-1-keisuke.nishimura@inria.fr>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2N2wqDMBBEf0X2uQsm3rC/UnzIZa1balqSVATx3
+ 5uoj2eYObNBIM8U4F5s4GnhwB+XQNwKMJNyT0K2iUGWshVSStQ1xnfVlC3O7JiWGTtDthd9ZZu
+ 6g7T7ehp5PZyP4eTw0y8yMYtyQ6tAqL1yZsrR5TtSR2vE60zAvv8BHI3m9qEAAAA=
+X-Change-ID: 20261222-b4-tl3506-minievm-7ced9193d547
+To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Jonas Karlman <jonas@kwiboo.se>, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797954870; l=1684;
+ i=liuchangjie1228@gmail.com; s=20261130; h=from:subject:message-id;
+ bh=CBJRXoQo6kN8NjUpdoNOE0mLUD/NeKhL62fzDjHnmvU=;
+ b=J5OpX0ncNSzCKBvxJL/3hnNiA5AxXw7wctGs/velklT0EB3J72usaNLmAJ9MNiR6K0UV3er8P
+ /MhEapIwx4oDxM2Wyt4sBsGe5COYgaGo2a0Hm4tdWQBqS2QOnJXCdFU
+X-Developer-Key: i=liuchangjie1228@gmail.com; a=ed25519;
+ pk=i6BFrdiJNG0UOwuAiyXtF9ecxYEuqwWBjlQd1+CLrx4=
+X-Endpoint-Received: by B4 Relay for liuchangjie1228@gmail.com/20261130
+ with auth_id=1931
+X-Original-From: Liu Changjie <liuchangjie1228@gmail.com>
+Reply-To: liuchangjie1228@gmail.com
 
-On Tue, Dec 22, 2026 at 07:36:42AM +0100, Keisuke Nishimura wrote:
-> Writing to cpu.weight updates both tg->shares and tg->scx.weight to keep
-> the cgroup weights of CFS and sched_ext in sync. However, disabling
-> cpu.idle resets tg->shares to NICE_0_LOAD without updating
-> tg->scx.weight, leaving sched_ext with the weight from before the cgroup
-> became idle.
-> 
-> Call scx_group_set_weight() to update tg->scx.weight when disabling
-> cpu.idle, so that it matches tg->shares.
-> 
-> This issue was found through random testing. I used coding agents to
-> help write this patch.
-> 
-> Fixes: 819513666966 ("sched_ext: Add cgroup support")
-> Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+This series adds support for the Tronlong TL3506-MiniEVM with an
+RK3506J, 256 MiB of DDR3 and 256 MiB of SPI NAND. The patches are
+based on linux-next next-20261221.
 
-Acked-by: Tejun Heo <tj@kernel.org>
+I booted the board with the vendor U-Boot and a built-in initramfs.
+All three CPUs came online, Linux detected the SPI NAND, and the
+115200 baud console worked across a warm reboot.
 
-Peter, how do you want to route this? I can take this through
-sched_ext/for-7.5-fixes.
+I wrote 32 MiB to a microSD card in SDR25 mode and verified the data
+after remounting the filesystem read-only. I tested both Ethernet
+ports by moving the cable from one to the other. Both negotiated
+100 Mbps full duplex and sustained over 93 Mbit/s in each direction
+with iperf3.
 
-Thanks.
+I pressed the Maskrom and user buttons and verified KEY_SETUP and
+KEY_PROG1 events, respectively. I also saw the module and carrier
+LEDs alternate every two seconds.
 
--- 
-tejun
+I used OpenAI Codex to map the board wiring, draft the patches and
+commit messages, run builds and serial tests, and prepare this cover
+letter. I reviewed all three patches.
+
+---
+Liu Changjie (3):
+      dt-bindings: vendor-prefixes: Add Tronlong
+      dt-bindings: arm: rockchip: Add Tronlong TL3506-MiniEVM
+      ARM: dts: rockchip: Add Tronlong TL3506-MiniEVM
+
+ .../devicetree/bindings/arm/rockchip.yaml          |   5 +
+ .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
+ arch/arm/boot/dts/rockchip/Makefile                |   3 +-
+ .../rockchip/rk3506j-tronlong-tl3506-minievm.dts   | 238 +++++++++++++++++++++
+ 4 files changed, 247 insertions(+), 1 deletion(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261222-b4-tl3506-minievm-7ced9193d547
+
+Best regards,
+--  
+Liu Changjie <liuchangjie1228@gmail.com>
+
+
