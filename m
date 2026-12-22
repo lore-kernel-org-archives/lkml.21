@@ -1,49 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797937746;
-	b=3KravV9xU2fAXIqe+5JSECNuAmX4qve+g7Qse6kk1DprA1cKbo/dEdzXTzgrwRVzp1It
-	 2Yis9RmpJlZY4X2eRa9G5bHMICz87AP0EZlvNTJo4ET9YmPiVt1fGDioc2att1BCJvBdf
-	 TTGHL2YNgp7VM8jUyd4UmLRfL9AiLFs27T/cin+ALoa5vTutWS5OZ3vZvlMaQrmA3gSER
-	 MYv9u6Lwy7+MJtQsQA482NDy76coX73GQZWxImJ0HsutPRxfIMYaykEU+A2FTbPz5ijjG
-	 6tKvLq8lSxoB0k+mX+wd7RCVLfaUDSQrgKFECz9n9rjaOF/vgP0Iu9D16Yp1LwEkHzw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797937746;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=x3DzaSckw0oubzVqvCXHlB/wIADd2NLaCm1DZiP2WM0=;
-	b=r4moSRRp0BXwKlfo9QEC3DgEJ2OxZCMX2nU6aKvAjFB610wBYnImMTtdSoa6iiVrx87h
-	 StTikxNC9AM/PH2J83buEfhHTqz4BoTI/MrWJh+8NZBsR4gzLGFdJzEUNuljNT+ZJxDwT
-	 mPsr8xuYzU+YdaBEWXAyepwl0cJhQZwGk6xrgVkJDRTUHB3eoe7HTXRtHJtp5I6KP5FnJ
-	 B4Usmyy2UNqb1rqmLJeMAzzfN0EiYT5YvjgqgTgG/qJdg4B6xhLUgU5upyP23KT9evjYM
-	 s3oeQvmR5g/U59pHeOWUqdp8DGbkEzcFBlx2GJgXaTFTn6t6opw4SRmEPxNw24cD98w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qCiw2HxI;
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797937852;
+	b=zOPjJLUQDjvOZJ2GPuf/ZUwHDLwJoLMxspn252fQTxD/hQyVV90mlUhBpn+N3RTYIPBh
+	 zFGRMfOlLvH5ytZ90go/fbrjuH6I1Fl/1Lb+JQC4qKzHA2eoEWrgkiHMHvbW5jsQkQVjJ
+	 en6eGgzNod0DbYMLeZm5a4DtxqMx2/QRevNNFEeT8s5CjDbUfsPr5YF58WtLe6GRIC+BM
+	 PDKoW+h6A5X1Ek4tEZCUv+Y0FeIL5xy/X4t4KWhIz1OU5Zu6P6/7pDMC9VhDH+zDl8+zN
+	 tekOYHhg0Wxohs79i6KcBmNRSL9Q2K0X2xMyP6n4+j6PfE0T4s50D+s4AX2A643kzqQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797937852;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=tpQvBOAjZTUVzKBvdvSBMKkSJxMeFdAricqA1ECWn+o=;
+	b=fVUpJ715EJvXrxAsLLHiVXuHhqA+d54TCT90IOjaD5QN4uglavZVgKKxy9zZEyxMH2fF
+	 iuVgloImoMGzXbHNSieJ9xLBrpw/taHFBosYVNUSnNoObWSb0TurKUl60OcKuS/Dp2b7u
+	 ZK1721TlElyGkVsPzgp+tQ1TmitJMQ4q29neT67So6FOa9DG8aTc39pMjxOv+9cmQScW1
+	 SVxfxNgPLC9Rw0DE+9teA1zXrPuyLU+UXiRWowMRY1J3hDQra3GQF+IxT/eWLiM0eJpLj
+	 HHgZcwHD58vsecaylij+lrUahj8zvseu5nuQRczj2pvC+yJel1AonJ6k7XawNhiU2tQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=p6ap7yS2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.53
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010053.outbound.protection.outlook.com [40.93.198.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5115606A338;
-	Tue, 22 Dec 2026 11:09:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5115606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD38606A31A;
+	Tue, 22 Dec 2026 11:10:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAD38606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qCiw2HxI
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797937736; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=x3DzaSckw0oubzVqvCXHlB/wIADd2NLaCm1DZiP2WM0=;
-	b=qCiw2HxINa5ANxv6NbprPTNudawLbRBH6XayPmcHuhrSNex03bN4kwx7QN/5EZYR/nCYVvjUrcO2Ysc7ZFLhDb2HxvKMDncIvuNw5CeNNTXxRVXZaS3j0XDOuKMaErl59MPcyIQpFR0MHZHybr1MjytVAoTLwPx7xNubKP+OD2A=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065140142;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=11;SR=0;TI=SMTPD_---0XI4rWBV_1797937734;
-Received: from 30.221.151.54(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XI4rWBV_1797937734 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 19:08:55 +0800
-Message-ID: <7474c47e-1eb9-4d02-a7eb-d128e97eb349@linux.alibaba.com>
-Date: Tue, 22 Dec 2026 19:08:54 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=p6ap7yS2
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zQqhOw1XeHhoNuSnmeQJCmWOXvGfRB9/FcJi3Ukt4eIKvRrt2M0Qf4HLd2kwZRJlJz4IfOe2QxwyVhDadFwAMWyKOKENhSD0ogzqWEz1VIzNCq2Qt+h3tg0C4a05RzFYo1F7HTLblEo+M7vbQ6ZXHuwt+Qm19TG15BVDv8YpDrcVXdm4bxJ6oLMPK172oM5Oo91UhGo2DX1gSyhsBSuUCIwqDi/zuaIWpR1AnTWKOq5aEmoX8XQv+UHTe4vRb7s/TbxD0trOjxDmrCjC/zjQWpW/nrNyXquaaXT8LclOPeJhkkNmpj3b2mZhwDeNXCTxK56Lh9McOWzXCga1fAAVPg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=tpQvBOAjZTUVzKBvdvSBMKkSJxMeFdAricqA1ECWn+o=;
+ b=bLESYLG1qmVdPbON+zEhot/TggukNAkrrRdwpCPSUyte49uLCxH73Bx1WJSKKYmsrsaDqI9+qDBaIF/wSAecoUD32GLC5NkOZHTv37ksHNz04d7fjtv6z/JXsmxESkAtsPSJtK1wrWXIBbJGXUEs6DqNaBgMIFw2wLo3f6yiKNivWVN3urVO3NuKZGDVjU/hG50rL4DDgsay/4p8Co2bQ57Web00vaGViFgIW2ITVYqd50rPktCtu7PRsr+MIhyF7xc1DdLJluPB5vuMK4IX39/xBJfjcCKnvqVG4M6ry3yAJCD2wTZkIHIOLzfM07LyM/BbTxICkuabNPItsmuiKQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=tpQvBOAjZTUVzKBvdvSBMKkSJxMeFdAricqA1ECWn+o=;
+ b=p6ap7yS2sfd+zgTfm5YwQGfv/I4KF67a9dtUoYlslPUagwzhx7xK7BHkaaZgsfwuadwVxtFmDXCL4Hj1kif0gBA89FAjYtlXOysPcaIJRhjY5WQyEtp8XIM0iecqH7EA/+N5bDXac+YdiXO7uJkhgjtRzhkR4IVYhTl/AbUt8ko=
+Received: from CH5PR04CA0009.namprd04.prod.outlook.com (2603:10b6:610:1f4::15)
+ by MW4PR12MB7432.namprd12.prod.outlook.com (2603:10b6:303:22d::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 11:10:47 +0000
+Received: from CH01EPF000BE947.namprd02.prod.outlook.com
+ (2603:10b6:610:1f4:cafe::10) by CH5PR04CA0009.outlook.office365.com
+ (2603:10b6:610:1f4::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Tue,
+ 22 Dec 2026 11:10:47 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ CH01EPF000BE947.mail.protection.outlook.com (10.167.244.139) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Tue, 22 Dec 2026 11:10:47 +0000
+Received: from dcsm-trdripper1.amd.com (10.180.168.240) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 22 Dec
+ 2026 05:10:43 -0600
+From: Akshay Gupta <Akshay.Gupta@amd.com>
+To: <linux-hwmon@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
+CC: <linux@roeck-us.net>, <robh@kernel.org>, <krzk+dt@kernel.org>,
+	<conor+dt@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
+	<rdunlap@infradead.org>, <arnd@arndb.de>, <gregkh@linuxfoundation.org>,
+	<naveenkrishna.chatradhi@amd.com>, <Anand.Umarji@amd.com>, Akshay Gupta
+	<Akshay.Gupta@amd.com>
+Subject: [PATCH v2 0/4] misc: amd-sbi: add DIMM thermal sensors to sbrmi
+Date: Tue, 22 Dec 2026 16:40:08 +0530
+Message-ID: <20261222111012.35092-1-Akshay.Gupta@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,84 +108,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] jbd2: fix NULL superblock deref and lost error on
- journal load failure
-To: Jan Kara <jack@suse.cz>
-Cc: Theodore Ts'o <tytso@mit.edu>, Andrew Morton <akpm@linux-foundation.org>,
- Heming Zhao <heming.zhao@suse.com>, Mark Fasheh <mark@fasheh.com>,
- Joel Becker <jlbec@evilplan.org>, linux-ext4@vger.kernel.org,
- ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
- Kun Hu <huk23@m.fudan.edu.cn>, stable@vger.kernel.org
-References: <20261219072958.1277992-1-joseph.qi@linux.alibaba.com>
- <ur7g5iyb7t4xncncyid4j75mikxfg5n5grb6datds5rg2fjqbd@esgioknac2bb>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <ur7g5iyb7t4xncncyid4j75mikxfg5n5grb6datds5rg2fjqbd@esgioknac2bb>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
+ (10.181.42.219)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH01EPF000BE947:EE_|MW4PR12MB7432:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8d1cc1d3-74d7-45fa-516d-08df601c3afe
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|11063799006|56012099006|6133799003|18002099003|261028144727099003|261026140227099003|261021123027099003|261026121527099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	QkIKm2rix+we2NnUzNOdAqc6xaJgKZJTUZKhyxjWNFTbJ5S5JsWI9YRbVh7LXkeWAwuUEl5xiRMjakRTRM6Qeqxk60oSRp2xjJaz/NKWmqZUpBzwapZkNdPBEHgx80jkc+fl04dUAIauZo3tt3kU5R8r/Ky0QmTagVqiNZQr7MopxrsSy2Md+o+T2hTzBwDgo5kUkk2AyV8PPxnx5c44mDd3OAGflrg2e6Ur+2U4WKDXv1sd94rvEIImX3FcGBIxe/XgOUwUPtAKbPABfb+4B5F9E1MmelQK5izXLxaKFEG7jyqT1XQ51/e3RkaijT/LHnIUBKh30TBSuDP3cE+lvq47uA/Jz6/n+fA8f8lAZnsLBNREOx9Tu2GrsDgA7MyMN4dwQHIAXhNUtfyyiZXDB4KQ3v1wMfK33UOjAf5pgGUJkV6sJMVz3OkrcfxlUqczFA1ZUzPXWAyKHUUIJild4WTdWBOISScjnvK4/sfS2cCReA60/gvdcJaAdFIkg+mpDUI89K/l1LxMM85BrCLaguKkml235J6gF5hXoW37ptVNOalKTs8QUkmIjO4xlj13poja+sJn1VaGFB/KIDyogYilPi9btbfJNjtTCntEkaLAjTcvq4z1trH1cSG0iACFWDCCEfiAl6mwW4xQfmvK61kwrNL94cS0ztSAFSGzgiN46VcNPalPWlaBzEm+iFxAy67HZn1UzPnC3oT4frqdsA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(11063799006)(56012099006)(6133799003)(18002099003)(261028144727099003)(261026140227099003)(261021123027099003)(261026121527099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	EsuXgRyGANDe+3qErPSGkipbu3i8iItzmlhudqeYdC3vNYTrhfTptErbUEvN+tQDihZFrXKZLirvHIWbvkFsX/VDrt/6p4Hyi5ha7tsXEFItu6Qb6dgvaWPlpYvoQpeOn3HyJda6JM4M0CxZrkvJ9pbHGPjYFVLKIjrpbL/JHBqlPfyzmXXI1GGLo0GQULUBmI5qm7QbOT9ABqjtS+XH/EPkvrtqHlznBasldExks9vtGtLvjoyML25dn1rfqJeVwVclsQKW0kQNzkhhtfkvguz61RyX4L10PHN+I6LFP/qPHZiFWbj2DV/6ICu2D2TfqcgWaucKbgL7ocBUP74SNWmEjMQmqJNzD4mM6mu6s/z8NnKmx+QAAWGt45r4quANBJYoDz/ouSk9aJx4Nny3lr+y1zuDUhVJyzCLC0j9W9Z5ohCdCadVQvjE5b5f4yxQ
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 11:10:47.4388
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8d1cc1d3-74d7-45fa-516d-08df601c3afe
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH01EPF000BE947.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB7432
 
+The sbrmi hwmon device reports socket power. SB-RMI can also read the
+TS0 and TS1 thermal sensors on each DIMM, which a BMC needs beside the
+power attributes. This series reports those sensors as temperature
+channels on the same hwmon device.
 
+The read is mailbox command 0x48 with a Mode 1 DIMM_ADDRESS:
 
-On 12/21/26 10:26 PM, Jan Kara wrote:
-> On Sat 19-12-26 15:29:58, Joseph Qi wrote:
->> journal_fail_superblock() clears journal->j_sb_buffer when the journal
->> superblock cannot be validated or reset, so that jbd2_journal_destroy()
->> will not write back a bogus superblock.  Two problems remain on that
->> path.
->>
->> First, jbd2_journal_destroy() calls jbd2_journal_abort() when
->> jbd2_check_fs_dev_write_error() reports a writeback error, before it
->> checks j_sb_buffer.  jbd2_journal_abort() -> jbd2_journal_update_sb_errno()
->> dereferences j_sb_buffer unconditionally, so a NULL j_sb_buffer crashes:
->>
->>   BUG: KASAN: null-ptr-deref in jbd2_journal_update_sb_errno
->>   Write of size 8 at addr 0000000000000000
->>   jbd2_journal_update_sb_errno (fs/jbd2/journal.c:2056)
->>   jbd2_journal_abort (fs/jbd2/journal.c:2628)
->>   jbd2_journal_destroy (fs/jbd2/journal.c:2179)
->>   ocfs2_journal_shutdown (fs/ocfs2/journal.c:1126)
->>   ocfs2_mount_volume (fs/ocfs2/super.c:1817)
->>
->> This is reachable when mounting a corrupted ocfs2 image:
->> ocfs2_journal_init() marks the journal loaded, then jbd2_journal_load()
->> -> journal_reset() fails with "Journal too short" and NULLs j_sb_buffer;
->> the mount error path destroys the journal and aborts it on a recorded
->> fs-dev writeback error.  Gating that abort on the fs-dev errseq, rather
->> than the checkpoint IO error flag, is what lets it fire on mount failure.
->>
->> Second, that writeback error is passed to jbd2_journal_abort() but not
->> to the return value, and the only other place setting err (-EIO) is
->> inside the if (journal->j_sb_buffer) block.  With j_sb_buffer NULL,
->> jbd2_journal_destroy() returns 0 even though it aborted the journal.
->> ocfs2_journal_shutdown() then treats the destroy as successful and calls
->> ocfs2_journal_toggle_dirty(osb, 0, 0), clearing the dirty flag so the
->> next mount skips recovery that should have run.
->>
->> Return early from jbd2_journal_update_sb_errno() when j_sb_buffer is
->> NULL (there is no superblock buffer to update; this also covers the
->> ext4 caller), and propagate the writeback error to
->> jbd2_journal_destroy()'s return value so the caller does not mark the
->> journal clean after a failed writeback.
->>
->> Reported-by: Kun Hu <huk23@m.fudan.edu.cn>
->> Link: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn/
->> Fixes: 62ec1707cb07 ("jbd2: replace journal state flag by checking errseq")
->> Cc: <stable@vger.kernel.org>
->> Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-> 
-> Yeah, even better. Still feel free to add:
-> 
-> Reviewed-by: Jan Kara <jack@suse.cz>
-> 
-> but my comment regarding BH_Verified still holds :)
-> 
-Thanks for your proposal.
+  bit[7]   1 (Mode 1)
+  bit[6]   sensor select (0 = TS0, 1 = TS1)
+  bit[5]   reserved
+  bit[4]   DIMM slot
+  bit[3:0] memory channel
 
-Yes, it is better for mainline, and jbd2_journal_update_sb_errno,
-jbd2_journal_update_sb_log_tail and jbd2_mark_journal_empty are all
-protected in a centralized guard.
+Up to 16 DIMMs are reported, two sensors each. DIMM n is temp(n+1)
+for TS0 and temp(n+17) for TS1. Each channel is labelled
+DIMM_TS<t>_UMC<n>. With one DIMM per channel, n is the memory channel.
+With two, n is channel * 2 + slot, and the addresses interleave
+(0x80, 0x90, 0x81, ...). The temp index is the DIMM number, so a DIMM
+keeps the same tempN when other sensors are left out of the map.
 
-I'll draft a patch based on your proposal once this is picked.
+DataOut[31:21] is an 11-bit two's complement value in steps of
+0.25 degC. The driver reports it to hwmon in millidegrees Celsius.
+
+Boards differ in how many DIMMs are fitted per memory channel and in
+which sensors are populated. Two optional firmware properties describe
+that:
+
+  amd,dimms-per-chan	DIMMs per channel, 1 or 2. The default is 1.
+  amd,dimm-ids		Mode 1 address of each sensor to expose. Only those
+                 	channels are visible. If the property is absent, all
+                 	32 channels are exposed, and a read of a sensor that
+                 	is not fitted returns the firmware error.
+
+The binding and the driver reject an address without bit[7], with the
+reserved bit[5], with the slot bit set when amd,dimms-per-chan is 1, with a
+memory channel above 7 when amd,dimms-per-chan is 2, or listed twice. An empty
+or unreadable amd,dimm-ids property is rejected as well. With one DIMM
+per channel the allowed values are 0x80-0x8f and 0xc0-0xcf. With two
+they are 0x80-0x87, 0x90-0x97, 0xc0-0xc7 and 0xd0-0xd7.
+
+The mailbox transaction and the existing hwmon registration both live
+in drivers/misc/amd-sbi, so the new channels are added there, on the
+hwmon device the driver already publishes.
+
+Patches:
+
+  1. Switch sbrmi_data->lock to guard(). No functional change. The
+     DIMM reads go through rmi_mailbox_xfer(), and this lets the error
+     paths in that function return directly. The patch stands on its
+     own.
+
+  2. Add amd,dimms-per-chan and amd,dimm-ids to the amd,sbrmi binding, and
+     mention the DIMM sensors in the title, description and example.
+
+  3. Report the sensors from rmi-hwmon: tempX_input and tempX_label,
+     visibility taken from the DIMM map, and the 0.25 degC conversion.
+
+  4. Document the temperature attributes and the DIMM-to-temp mapping
+     in Documentation/hwmon/sbrmi.rst, and point to it from the SB-RMI
+     section of Documentation/misc-devices/amd-sbi.rst.
 
 Thanks,
-Joseph
+Akshay Gupta
+
+Prathima Lk (4):
+  misc: amd-sbi: use guard() for data->lock mutex
+  dt-bindings: hwmon: add DIMM thermal sensor properties
+  misc: amd-sbi: add DIMM thermal sensor support
+  Documentation: hwmon: document DIMM thermal sensor channels
+
+ .../devicetree/bindings/hwmon/amd,sbrmi.yaml  |  57 ++++-
+ Documentation/hwmon/sbrmi.rst                 |  37 +++
+ Documentation/misc-devices/amd-sbi.rst        |   4 +-
+ drivers/misc/amd-sbi/rmi-core.c               | 148 ++++++-----
+ drivers/misc/amd-sbi/rmi-core.h               |  10 +
+ drivers/misc/amd-sbi/rmi-hwmon.c              | 236 ++++++++++++++++--
+ 6 files changed, 393 insertions(+), 99 deletions(-)
+
+-- 
+2.34.1
