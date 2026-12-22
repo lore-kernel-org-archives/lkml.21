@@ -1,102 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907596;
-	b=jhpkR+9AqiXKUPpMjRHv/sbugJD+JWhUVklxHTg/YxhrOHUm0VESvaE+4+oeDIGSYne1
-	 fhh2d0AzSsoVhTz931KQOmS3H2dS+4NSCli2Pajs3LD0vOiVi5PtjUOHAZmM4ILjwgExg
-	 Ti4hIZa2c0yHo7eNSKrQwMzsa2Wk5iAo2BCb/rhfwrq3m8UK+Zqtb3gW2b3c8BqVpMvf6
-	 g+1DCOHf2KVBUHlLhpckYc4/Rh02y5JU0oS2jjjAkFMMb9oayjxKPkAU8ZoHAgowxUVvA
-	 hXmYkSNztVjANx3RbzdH7dtHMMGf+Ft9T73WNleq/wtTNAqUtb018muDkbjJj5lLs0A==
+	t=1797907597;
+	b=fMt3r16HMvwdESp5kJXJKHPrxoGa8XzWsY/4A7gWGegH4xuJTday+9H7s8AXibBbhkzs
+	 kt/QWq+Ff1vtrA2X2u93TS2i8S3QHruWraclGsIIsM271gMr5roo0A0NHoi6CFbfTtTSV
+	 YAJlMy51MT0Lugxfq76iAw9vGSqNNWzdjw9vrjoAGi3QXYCJEHQ+/WnV3OVXlGiLY0F1q
+	 s1c8ThS8mWZzf5CY3DgzAtFzgdrr4Knfbx/+n5oAUrUmw+OaYVKdodUBQmWAIh03wSeIU
+	 BDVWrlG1JeKEzZCgIcrDzijV+HMunf3LL9oBGJIGurSBIP+qth5xQ1AwLCyCn9Bct+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907596;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907597;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=RE+PfoEivF9yfX4LeCD7Gw3MyEyImiHgaCcA68bzNss=;
-	b=fiZYpHQsnPfyLmjB/xBJaLxERleCWKDmUbz4XGVv0IdAh8aj0zpTQ//CZF0pGSRuySsV
-	 fvupveH4Q26+64v00fRsuYU8PIxWHr6QFBdFtQ0xeoXsYNAnH4vcD/ZZic4yLQDz3HBBO
-	 iSW8n8BjhmL/MOurTHOo4Lj/fLfyC7C9V43y1rVynu2jFy/PNGHmiyhazKKGS9aFlvY/E
-	 n59w9QwCkSJpvgs8lfuF+rbmv+JfgZ/mX5qfv7OM2WREde/UqKfTqMw+WQQzn6D652th0
-	 aQ9D9bXvPuqk9YjzbqGG2GxKcUp9HP/NLj7QNsdBDEP3nIv3a/Ir6V3gPy4/PbZHAJA==
+	bh=mJzf1k/Sfn0yswrpI5eAbt0J7KQEZsJ0ypYNrkknzMM=;
+	b=KB6fsc99n0yjK1YTxIpz5QvU0pedKIcCqBecL8gGbUIutqmzfppLUM7HvU+ePDI4VbJ8
+	 4E4AJOvDaJ72JxqXaLXZ0HxQwnuCHmKu9SptVfL+vq2stsepFS1eFk5EXPp3SVGlY9hrk
+	 n51Kg3aygeK2x0umg5lLn3Xl/lYUvfvy1a8tWzMA4AVAbHOIJfDNIJ6pMgVZBxj/m0eNt
+	 vMvc8RWjM+1zlzegmfLi1JwN2WrmPmF/anh3NWVpRgc1s1xwQlofxzrQRVhYwSZ8s+b8U
+	 0Bbwqg2cWEPDbVG6dLVumERi0bSCOG+S11SJmmiNiWUerr/hziFm7BFXuhgNFeQtajw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wkennington.com;
-	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b="ri8t1Wb/";
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SLL4nU6+;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E361E606A33A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:46:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E361E606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72D27606A689;
+	Tue, 22 Dec 2026 02:46:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72D27606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=ri8t1Wb/
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso177567a12.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:46:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SLL4nU6+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797907595; x=1798512395; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RE+PfoEivF9yfX4LeCD7Gw3MyEyImiHgaCcA68bzNss=;
-        b=ri8t1Wb/s4w76tS84HrqG+jnavI8SHCZNjrAqozE7TKiraR6u148fZFPMlfgXuSCT6
-         fVZJ4a2bAiKIcMCzQmMy9Dz16LVvBomHkTc/aGT4U4ngjI/tb7/J+W7k8Zpd7zC8c2V+
-         3b84lYigqy9YMb7l/WnMhJBkqNGCdUnzz7MR3HD/7h3MsX65nsvTUXAse9I+M7q4Y0Kg
-         iCPqrSmmv8TzXj8/kRpAWvaKWsPr3yuXhyiYPVlHfz+0BQspRPVWkohN0LcCPZk7VP65
-         8vfkumRWSxBEWsvYcBh1LXQCQuSdzY6Mb3Ryn79UxaDZM4udy4A7XmDmg4lWpn8lq25V
-         LyKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797907595; x=1798512395;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RE+PfoEivF9yfX4LeCD7Gw3MyEyImiHgaCcA68bzNss=;
-        b=NAX2Y3mqp6Eof/yvIXHVDv39vuUdM/8NGc1LIGy9XPOukmX6viz5pw/qq9+2rilEPd
-         tjxaBOIJSslU+IJGW60CcDMkJ2uEu4nM9X+/jM8Zv+pMlDpysV6ZmSosZUqWIOORRLJG
-         wIOHT3JSQAcwJ5pB+cxonDO3LWIGv+D6oDrsbAEKI6KsU4xIMF2DFtZ3UIuAgUPfpvZQ
-         VP8IiQ9ALRL2ozwJkQoIAZPWBBARsRHiXNY2I2JoZvV78xHBtYFAXmQ5krGKNXOLn+L5
-         8tf5Oba3LGtRKAUE33wOdYGTvb0z5Xzt7IymC58khPUiJuN3v8Ye5d6zZStUUMPRVIoa
-         AgkQ==
-X-Forwarded-Encrypted: i=1; AL+hErGtjs2PBoNfXdoGaklXU/Iv7bfsp+mpKxFz0BPIyq3HjeezF9Adpc8aDQqfYKAYtN5lh6hRMyn69I0fSHI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKSwxspLyI4KsLJlIMEtFI/M3hlh4+xLaGrfOEYIDutt/zhcW/
-	aQP/aRExFWRuyEnlIrOLmRzVvnK8lIywEf9gaddmplOobCOCAV/BETBDMLbNW5WINBg=
-X-Gm-Gg: AZFdTZfxPgvv+GSxMY7q1aSA0wfUz7zs23Dbh8JhhSRmKLIY3lN51ey+g9zlbCPoddc
-	PD3Wb+RF0gXEvf6r+8TUuV6sv9GHS5eRBkakwOrMRhPLy4fONiZPMeueikbip9y8BUZJTDGeGMd
-	hapeWmo/X4VpPGbkkA3K9w6MIpr6Yt9mIENK/++jU2Wo4pcdZVFZ+CYee90tokCvXHmwWaRHBi3
-	NH9UTQCeSgcqyPlXeZgpDfZLYyY7RWKeg+lt9IhTYd8jg1dcmR+S7feyiBgwq0k6C4/73PXTtFY
-	zzqKH8aWWsAhVTe7CJd5DJ+3fJKMcXKOsENtH7X20sXMPMD7TL0q+jcqhicSieh1XD/BwTM6Caz
-	krAJ7PxbeQ+8BNKE7mLhSbF0x1Hvrd6jQyvvKDrSFDBwXD2sPqOuNd9UuqSYiHLtEeVPmaduTaB
-	yu82HE/OD0MRIT+Fz05Ti2hwqOX8e4B3k9JM2HM6QpAwje1Ng9hgsOT+GM6P+qw6ZbMGpSoQlzU
-	mL3bHKprCSKRX7ulX1Y0qSMYqFH/plbLuMa1gq9VKzcqunijWVkP9tU6I3Ur6ovpuJI8oTxNBqO
-	ve9EtF0c+sK3HkESTcuBvHDaX6pzeQWPj383yW6o9ZtFKqyTy5kAZtqvBKHgtzCRJmw/Jt9uYZn
-	dDc4QPyraz7PAyWTq6y2YW4BryFbIk5b+nsQ=
-X-Received: by 2002:a05:6372:4590:b0:41c:d3a2:4d9f with SMTP id adf61e73a8af0-430dd12c578mr702583637.32.1797907595263;
-        Mon, 21 Dec 2026 18:46:35 -0800 (PST)
-Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34fc6csm7238965a12.23.2026.12.21.18.46.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 18:46:34 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>
-Cc: Patrick Venture <venture@google.com>,
-	Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	openbmc@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] arm64: dts: nuvoton: npcm8xx: Add stmmaceth resets to GMAC nodes
-Date: Tue, 22 Dec 2026 02:46:34 +0000
-Message-ID: <20261222024634.2155203-1-william@wkennington.com>
-X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797907598; x=1829443598;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=mJzf1k/Sfn0yswrpI5eAbt0J7KQEZsJ0ypYNrkknzMM=;
+  b=SLL4nU6+1Wx2vkjQZ0rtr6u4jjwtc0aBcnWNBQqsitL1rCp0cZoYGW4s
+   iznA98WUydCqgSyKfoUliM38T3pqD7sZQX8egIDY4Q8aXwq2mInUWyypI
+   48ZvlMww1rxwCS805G2e/LFkQz4zOcwFitAxazYRRNChKbHE7V66l0/YR
+   o3WXrAh6dPkgJzthkvf0Xd1/wZ4A2x2cj85l+lnXJit7Vb2MsytKD7DjQ
+   xDJkR89GZ3lJss/0opCOqMWj+UkBGEhnWNlgZCJmPW+wQwF1zZAkDTTbm
+   f2uT0tcG1W8//Zr9/mx1tl8sowUvMJk5mdvp88Unno2JFps1YShsOzHA3
+   g==;
+X-CSE-ConnectionGUID: hpNqI4hkTKWUyuBeBX48xQ==
+X-CSE-MsgGUID: DC/AssCiTbGHp27/Kt0HAw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6981055"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6981055"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:46:37 -0800
+X-CSE-ConnectionGUID: vj58NrDATu6o6QTkzXVn3g==
+X-CSE-MsgGUID: r6LjiGQTT9KO+ppxaQgHMQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18816337"
+Received: from linux-pnp-server-11.sh.intel.com ([10.239.176.178])
+  by orviesa003.jf.intel.com with ESMTP; 21 Dec 2026 18:46:33 -0800
+From: Wangyang Guo <wangyang.guo@intel.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	David Hildenbrand <david@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Zi Yan <ziy@nvidia.com>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Tim Chen <tim.c.chen@linux.intel.com>,
+	Tianyou Li <tianyou.li@intel.com>,
+	Pan Deng <pan.deng@intel.com>,
+	linux-mm@kvack.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Wangyang Guo <wangyang.guo@intel.com>
+Subject: [PATCH 2/2] mm: move zone->contiguous out of compaction cacheline
+Date: Tue, 22 Dec 2026 10:39:32 +0800
+Message-ID: <20261222023932.2685672-3-wangyang.guo@intel.com>
+X-Mailer: git-send-email 2.52.0
+In-Reply-To: <20261222023932.2685672-1-wangyang.guo@intel.com>
+References: <20261222023932.2685672-1-wangyang.guo@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,47 +99,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Wire the IPSRST1/IPSRST2 GMAC reset controls into the NPCM8xx gmac1,
-gmac2, and gmac3 nodes (IPSRST2 bit 25, IPSRST1 bit 6, and IPSRST1
-bit 21) so the stmmac driver resets each MAC on probe instead of
-relying on the bootloader to leave the controller initialized.
+zone->contiguous is read-mostly, but it currently shares a cacheline with
+frequently updated compaction fields such as compact_cached_migrate_pfn[].
+During concurrent compaction, isolate_migratepages() reads zone->contiguous
+on every pageblock via pageblock_pfn_to_page(), hitting false sharing.
 
-Signed-off-by: William A. Kennington III <william@wkennington.com>
+Move contiguous after pageset_batch into a read-mostly cacheline.  This
+fills an existing 4-byte hole on 64-bit, keeping sizeof(struct zone)
+unchanged.  Update Documentation/mm/physical_memory.rst to match.
+
+On the same 2-socket Intel Xeon 6767P workload (mean of 3 cold boots)
+compared against the previous patch:
+
+  fault-huge Amean:  -6.9%
+  System CPU:        -7.9%
+  Elapsed time:      -6.6%
+
+In perf cycles profile, isolate_migratepages() takes 21.1% of total cycles
+before this patch.  This change cuts its cycle count by 16.2%.
+
+Signed-off-by: Wangyang Guo <wangyang.guo@intel.com>
 ---
- arch/arm64/boot/dts/nuvoton/nuvoton-common-npcm8xx.dtsi | 6 ++++++
- 1 file changed, 6 insertions(+)
+ Documentation/mm/physical_memory.rst | 6 +++---
+ include/linux/mmzone.h               | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/nuvoton/nuvoton-common-npcm8xx.dtsi b/arch/arm64/boot/dts/nuvoton/nuvoton-common-npcm8xx.dtsi
-index 4d1f8b9..da4796e 100644
---- a/arch/arm64/boot/dts/nuvoton/nuvoton-common-npcm8xx.dtsi
-+++ b/arch/arm64/boot/dts/nuvoton/nuvoton-common-npcm8xx.dtsi
-@@ -65,6 +65,8 @@
- 			interrupt-names = "macirq";
- 			clocks	= <&clk NPCM8XX_CLK_AHB>;
- 			clock-names = "stmmaceth";
-+			resets = <&rstc 0x24 25>;
-+			reset-names = "stmmaceth";
- 			pinctrl-names = "default";
- 			pinctrl-0 = <&rg2_pins
- 					&rg2mdio_pins>;
-@@ -79,6 +81,8 @@
- 			interrupt-names = "macirq";
- 			clocks	= <&clk NPCM8XX_CLK_AHB>;
- 			clock-names = "stmmaceth";
-+			resets = <&rstc 0x20 6>;
-+			reset-names = "stmmaceth";
- 			pinctrl-names = "default";
- 			pinctrl-0 = <&r1_pins
- 					&r1err_pins
-@@ -94,6 +98,8 @@
- 			interrupt-names = "macirq";
- 			clocks	= <&clk NPCM8XX_CLK_AHB>;
- 			clock-names = "stmmaceth";
-+			resets = <&rstc 0x20 21>;
-+			reset-names = "stmmaceth";
- 			pinctrl-names = "default";
- 			pinctrl-0 = <&r2_pins
- 					&r2err_pins
+diff --git a/Documentation/mm/physical_memory.rst b/Documentation/mm/physical_memory.rst
+index 2e67e8b23a99..bf2d15fce89a 100644
+--- a/Documentation/mm/physical_memory.rst
++++ b/Documentation/mm/physical_memory.rst
+@@ -445,6 +445,9 @@ General
+   to decide if the Per-CPU Pagesets return pages to the buddy allocator in page
+   free process.
+ 
++``contiguous``
++  Set to true when the zone is contiguous (in other words, no hole).
++
+ ``pageblock_flags``
+   The pointer to the flags for the pageblocks in the zone (see
+   ``include/linux/pageblock-flags.h`` for flags list). The memory is allocated
+@@ -591,9 +594,6 @@ Compaction control
+   Set to true when compaction migration scanner and free scanner meet, which
+   means the ``PB_compact_skip`` bits should be cleared.
+ 
+-``contiguous``
+-  Set to true when the zone is contiguous (in other words, no hole).
+-
+ Statistics
+ ~~~~~~~~~~
+ 
+diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
+index 72ffb2959c4f..93b17948dd84 100644
+--- a/include/linux/mmzone.h
++++ b/include/linux/mmzone.h
+@@ -987,6 +987,8 @@ struct zone {
+ 	int pageset_high_max;
+ 	int pageset_batch;
+ 
++	bool contiguous;
++
+ #ifndef CONFIG_SPARSEMEM
+ 	/*
+ 	 * Flags for a pageblock_nr_pages block. See pageblock-flags.h.
+@@ -1161,8 +1163,6 @@ struct zone {
+ 	bool			compact_blockskip_flush;
+ #endif
+ 
+-	bool			contiguous;
+-
+ 	CACHELINE_PADDING(_pad3_);
+ 	/* Zone statistics */
+ 	atomic_long_t		vm_stat[NR_VM_ZONE_STAT_ITEMS];
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
+2.52.0
 
