@@ -1,69 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797975985;
-	b=uNfTxyfa035X8YQwfJS60qZrK+iYdbQaJLZv2NBGdlqgRt6g6Oq2cC6E3yLPfwUTbwwi
-	 qC41/8mnzU43HgqwB2uOb00oXvPj0jVtJwC5Xx/5R1ej/2F47uWiygtYMsJ69yF3/NvOP
-	 kRCKbgEBSvkrHlXrTKE11N/5eWgZ4YMcyqJh/wmdfFx9sqF8VERpqcHJkQd02mUIuFS1H
-	 Yn4Hg07XP5LSs6aKa9uuTf648xn1kA11Y10si+fM7EeWC/Toc7NbJ1Z1qaGd0yw/P+xsg
-	 AokPCaFI6i342bzyKkea0/3KWOAFARYc1a17jAWIXrfLk16rkWtVF86NS9UlacHkQ6w==
+	t=1797976002;
+	b=K8FDBl2hRU+3odIYF8a4FImknP+JGrTo8wz21HmquA+KPqrmq7jPFR9UoyHMMbnNamyO
+	 pN4QtnQFtHz8bdRgHy/cxf5xiuxY9qXQ90rdWYBDWrlaNobFLieKae2UWiCM2Jugzdnrs
+	 81rBRRah/j3M7tprC2avVBptmiEOXazoxLlhRYfHS3JFB0bhomvEqiMZ3ghPKDbDPsuMX
+	 P/xuE9mD6X5tc81EycYONboavANvTzFlqt54ICQRPKCWhqrVPBXRML/FuudHpZTuWxAWi
+	 CngaPVz61KtjQSuSmApMUrJ4sBhW3tgy6SX05jws0mvnB07NwtqkfvQFm6zqT06jqtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975985;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=KWwg9mVy9mKuerprlfZbPdr36G/wXsOrUQZTjUb3098=;
-	b=EbySnRsYNw/Dd3icgf3OL1X1QNoA9Dpodcc6ZSh6h9wMWyDQMkDtgO9Kr2iY8AmrUrYE
-	 D7/EnpQqsbd+p/ocs6mooFyynAC9s+1GisMsxsbMXy8rHuiIxnOoI1QMUXU3Jb3/cKhrV
-	 ujDyeCSVOfECD5WVpwDTa/LQiBRy7wwxa+BFWGC7n+tUfZKPj7K7jfUDcuw7jfKAJPhWG
-	 8vfSPVETkM0FmKAP3IkTqQuFJYDRu3oN/eUkDanl+hvEJbDPa6eFMnCnz8PWImEI3fAlc
-	 wOzqCmSOnrmkESv4G90eT7U+KmuR93N0dTXazwzfXM+l2hXs1hst7ppb7GoAkaIFsgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976002;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=L1O+YcUKdqBtb96/IZKcc29r04bSKwZbCrDPiez79+I=;
+	b=TzFjj2IzVQ3E7v27JbXOpr9wX8kzIfPAluYoroZMHsuYd/A17PkHAhtcuDqqXeQczVOd
+	 PYMlD675NTagRKLUAVcu+lVshNnbZGUu5oXPeg+fuoP/51izZ0T1P5azJbfsOBH62gftl
+	 ZLCjpNJuBY7ZXKuimyzIzaf4CHQ2ry8p1F3QsGletaRzKrjW1He3A5nq1Qg59y8y3ofA4
+	 J4dzQWAN54A9AoU+Cw01rabLf6DutsLUzidA2eFLFc3hTqBhuv6nhr50i5hKtIZI2u9hv
+	 lbvAWL/30Lo+m7oZZo/Q8X11RFeDz1B55vSMe8yomZS/DcImjNqNqONrwr9lQbZm5+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=OEcCOJzS;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcORtG59;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57E7C606A31A;
-	Tue, 22 Dec 2026 21:46:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57E7C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB47E606A31A;
+	Tue, 22 Dec 2026 21:46:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=OEcCOJzS
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=KWwg9mVy9mKuerprlfZbPdr36G/wXsOrUQZTjUb3098=; b=OEcCOJzSARRnFFU5vtOQzKxtyM
-	u9j32qXN9fz4MaGtN8TeO1uJCVWZlLnegirdnAAUXzue8hppE15c0XmNHkD85H4F0ZwxijeOlDLrD
-	JTSDtpDz3cdTj5LbjD3Blpvvr+6Lo+M2n9W3FVF/ycZ333bBIMPpaJlcnSIHrVNKSXCI=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xg7gL-006de2-Mp; Tue, 22 Dec 2026 22:46:05 +0100
-Date: Tue, 22 Dec 2026 22:46:05 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Michal Gorlas <michal.gorlas@9elements.com>
-Cc: netdev-bot+sashiko@kernel.org, verdun@hpe.com, nick.hawkins@hpe.com,
-	p.zabel@pengutronix.de, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	hkallweit1@gmail.com, ratbert@faraday-tech.com,
-	marcello.bauer@9elements.com, linux@armlinux.org.uk,
-	tan.siewert@9elements.com, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	georg.hackel@9elements.com
-Subject: Re: [PATCH net-next v4 4/6] dt-bindings: net: add HPE GXP UMAC
- Ethernet controller
-Message-ID: <d47172c8-6f0d-4c63-9c08-65e42ec20eae@lunn.ch>
-References: <20261217-umac-v4-4-5b09ed224277@9elements.com>
- <179787964602.3147.1865819792049186051@kernel.org>
- <DNQS97RVBW38.2T8Y0GJN7PB7Q@9elements.com>
- <e10fb559-4ef5-43d2-a1c4-c69caa7fe58e@lunn.ch>
- <DNRDFFK56LWU.3USPL92JU0SUK@9elements.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcORtG59
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F01491F000D9;
+	Tue, 22 Dec 2026 21:46:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797976002;
+	bh=L1O+YcUKdqBtb96/IZKcc29r04bSKwZbCrDPiez79+I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RcORtG59ZhnkGkt8TB70nlU3hwcetQ+0TyxAz9D7nnS8vHoWKeja80UBvWKHZIyGx
+	 oGkueBoC0i1rO7xqYJJuvUrpijfIZN7MAo+4x4NBSsFquoALcuyxFm+vQasekRZtUL
+	 otVgevvfBISNoC9mqGgmjS5WGeq58vNV68DNfU99GEIqfS4SmU80SxAlcbiIvL8G6P
+	 df3JWDmp2t/AB2z2tIjh8w0lsAx1t289Bp5MaBEpAtJNifxeylH1gpFSxfOu/TClsV
+	 vDmoV5kA8GVSgbgISCUMMtMorFI+FG4p+Z1fYtk8vxA/HP65x9RwgFyBBEZJlpwu0r
+	 0RP4+KPFZyDFg==
+Date: Tue, 22 Dec 2026 21:46:40 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: Harshal Dev <harshal.dev@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
+	Neeraj Soni <neeraj.soni@oss.qualcomm.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Sumit Garg <sumit.garg@oss.qualcomm.com>,
+	Selvam Sathappan Periakaruppan <selvam.periakaruppan@oss.qualcomm.com>,
+	Jens Wiklander <jens.wiklander@oss.qualcomm.com>,
+	Basant Kumar <basantk@qti.qualcomm.com>,
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	linux-crypto@vger.kernel.org, op-tee@lists.trustedfirmware.org
+Subject: Re: [PATCH v3 0/3] Add support for a TEE agnostic Inline Crypto
+ Engine service
+Message-ID: <20261222214640.GD1103432@google.com>
+References: <20261222-ice-migrate-tee-svc-v3-0-223c4c4d630b@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,47 +69,147 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <DNRDFFK56LWU.3USPL92JU0SUK@9elements.com>
+In-Reply-To: <20261222-ice-migrate-tee-svc-v3-0-223c4c4d630b@oss.qualcomm.com>
 
-> The MDIO as independent dev was how HPE's fork modelled these. Tho, the
-> reset line that is used for the umac also covers MDIO buses, thus I modelled
-> them as child nodes of UMAC.
-
-So it is not clear one way or the another. But a shared reset line is
-always a bad idea, and often forces you to make two otherwise
-independent blocks of hardware one logical device.
-
-[You should go talk to the hardware design crew and get it fixed for
-the next generation of the hardware.]
-
-> What I *believe* could silence the LLM is to allow
-> the nsci block to yield only the MDIO bus. Not sure if its good idea (my gut
-> tells me its kinda dirty). Do you think it makes sense? Or leaving it as is
-> woudl be fine with you?
-
-I would leave it as it is. As i said, there are other SoCs out there
-with one MAC providing a shared MDIO bus for two MACs. They do tend to
-be symmetrical, both MACs offer the same features, so if you ever only
-need one, you pick the one with the MDIO bus. I would leave it to the
-poor sole who has to support a board with the wrong MAC in uses.
-
-[I would also again go talk to the hardware design crew, tell them to
-stop penny pinching gates and make the two MACs identical in the next
-generation. The saved software NRE will probably be cheaper than the
-grains of sand needed for the silicon.]
-
-> > however extend the commit message, to try to give it more information,
-> > to avoid the comments. It is just a tool, so don't get
+On Tue, Dec 22, 2026 at 12:07:42PM +0530, Harshal Dev wrote:
+> Qualcomm platforms such as the IQ-9075 EVK now boot with both Qualcomm Trusted
+> Execution Environment (QTEE) and OP-TEE [1]. However, the Qualcomm Inline
+> Crypto Engine (ICE) driver currently only makes SCM calls into QTEE. With the
+> arrival of ICE support on OPTEE [2,3] for Qualcomm platforms, there is a need
+> for TrustZone (TZ) agnostic APIs which re-direct the call to the correct TZ at
+> runtime to request programming of the secure interfaces on the ICE hardware
+> block.
+>     
+> This patch series adds such TZ agnostic APIs to the ICE driver for requesting
+> secure services from either QTEE or OP-TEE depending on whether an SCM driver
+> back-end or a TEE client driver back-end is available at runtime.
 > 
-> Sure, I just didnt want to make the commit msg overly verbose. 
+> The ICE driver is an independent platform driver which polls on the
+> availability of a TEE interface (SCM driver) before checking if the ICE secure
+> service is supported by QTEE by querying qcom_scm_is_available(). The TEE
+> subsystem currently does not provide any equivalent function for querying the
+> availability of a TEE interface, i.e. whether QCOMTEE or OPTEE have probed.
+> Thus, this series also adds support for a tee_find_device() function to the TEE
+> subsystem to enable drivers such as ICE to query the availability of a particular
+> TEE interface. Without the introduction of tee_find_device() the ICE driver
+> would indefinitely defer probe until the OPTEE ICE Pseudo TA becomes available
+> on the TEE bus implying that for OPTEE builds without the ICE PTA enabled, the
+> dependent UFS/SDHC storage driver will fail to come online.
+> 
+> The TEE bus based client driver for ICE introduced in this series has an ABI
+> with OP-TEE that is 1-1 identical with the SCM driver's ICE ABI with QTEE.
+> This is because both TEEs implement logically similar drivers with the exception
+> that OP-TEE currently does not have Hardware Key Manager v2 support and so the
+> inline encryption functionality with OP-TEE is currently limited to Qualcomm
+> platforms with only Hardware Key Manager v1.
+> 
+> Validation:
+> This series has been validated by attempting file system encryption via the
+> fscrypt tool on LeMans IQ-9075 EVK device which boots with OP-TEE and Kodiak
+> Rb3Gen2 device which boots with QTEE.
+> 
+> Merge Strategy:
+> All patches in this series except one touch Qualcomm firmware and soc drivers.
+> Hence, it should go via the QCOM-SoC tree. Request the TEE subsystem maintainers
+> to provide an Acknowledgement for this.
+> 
+> [1] https://ldts.github.io/qcom-buildroot/index.html
+> [2] https://github.com/OP-TEE/optee_os/pull/7906 (In review)
+> [3] https://github.com/OP-TEE/optee_os/pull/8137 (Draft, depends on PR#7906)
+> 
+> Signed-off-by: Harshal Dev <harshal.dev@oss.qualcomm.com>
+> ---
+> Changes in v3:
+> - Removed circular dependency between ICE and ICE_TEE_SERVICE driver by
+>   directly exporting the required functions from ICE_TEE_SERVICE.
+> - Dropped patches 2 and 6 which introduced function pointer registration
+>   to qcom_scm and created circular dependency.
+> - Removed module_platform_driver() from qcom_ice_tee.c to avoid breaking
+>   modular builds.
+> - Fixed qcom_ice_tz_is_available() to use || instead of & which could have
+>   broken ICE on platforms with QTEE.
+> - Moved away from registering "optee" device on the platform bus via a
+>   tee_platform_device_register() API since it wasn't an acceptable
+>   abstraction and wasn't compatible with FF-A ABI.
+> - Introduced tee_find_device() function to the TEE subsystem to query the
+>   availability of a particular TEE back-end device.
+> - Updated qcom_ice_tee_wrapped_key_call() to avoid repeated tee_shm_va()
+>   calls and double clearing of out_buf.
+> - Link to v2: https://lore.kernel.org/r/20261111-ice-migrate-tee-svc-v2-0-29d19f6c92ab@oss.qualcomm.com
+> 
+> Changes in v2:
+> - Merged the furnctionality of the middleware ICE service into the ICE
+>   driver as requested by Eric.
+> - Introduced tee_platform_device_register() to fix the issue of indefinite
+>   probe defer in the ICE driver when ICE PTA is not enabled in OPTEE as
+>   pointed out by Eric.
+> - Fixed type "Psuedo" in ICE TEE back-end commit.
+> - Fixed space based indentation with tab in ICE back-end Kconfig.
+> - Ensure tee_shm_get_va() failure is checked and ERR_PTR() returned.
+> - Validate out_shm size everywhere in qcom_ice_tee.c
+> - Zero the memory holding the key when TEE invoke call fails.
+> - Check failure from qcom_ice_tz_ops_register() during probe.
+> - Cross-check out_size and lt_key_size in qcom_ice_tee_generate_key().
+> - Always return 0 when qcom_ice_tee_probe() is success.
+> - Did not collect tags from Abel since significant rework undertaken.
+> - Link to v1: https://lore.kernel.org/r/20261021-ice-migrate-tee-svc-v1-0-b035be7aab0a@oss.qualcomm.com
+> 
+> ---
+> Harshal Dev (3):
+>       drivers: tee: Add tee_find_device() to check for a TEE dev
+>       firmware: qcom: Add a TEE bus based ICE back-end
+>       soc: qcom: ice: Migrate to the TZ agnostic ICE APIs
+> 
+>  MAINTAINERS                                |   8 +
+>  drivers/firmware/qcom/Kconfig              |  10 +
+>  drivers/firmware/qcom/Makefile             |   1 +
+>  drivers/firmware/qcom/qcom_ice_tee.c       | 396 +++++++++++++++++++++++++++++
+>  drivers/soc/qcom/Kconfig                   |   1 +
+>  drivers/soc/qcom/ice.c                     | 142 +++++++++--
+>  drivers/tee/tee_core.c                     |  18 ++
+>  include/linux/firmware/qcom/qcom_ice_tee.h |  32 +++
+>  include/linux/tee_drv.h                    |  17 ++
+>  9 files changed, 604 insertions(+), 21 deletions(-)
+> ---
+> base-commit: 8f7df005a7564bd7ffa75da9c3085d5b996f1e16
+> change-id: 20261021-ice-migrate-tee-svc-a5cd6959ae36
 
-We have an interesting problem here. LLM generated commit messages
-tend to be way too verbose for a human and we ask for them to be
-shorter. Human written ones are sometimes too short, missing important
-details answering questions human reviewers have. And if the commit
-message is to keep an LLM happy, they often need to be more verbose
-due to the lack of context between reviews.
 
-The happy balance is hard to find.
+I still don't understand why we need a separate TEE client driver here.
 
-    Andrew
+As I suggested on v2, why can't qcom_ice call tee_client_open_context()
+and tee_client_open_session() directly and keep the TEE context and
+session in struct qcom_ice?
+
+The OP-TEE code can live in a separate source file compiled into
+qcom_ice, similar to how drivers/nvmem/stm32-romem.c handles its OP-TEE
+backend.
+
+That avoids adding tee_find_device(), avoids 'select QCOM_ICE_TEE'
+ignoring CONFIG_TEE dependencies, removes the global __ice_tee pointer,
+and eliminates synchronizing probe and removal between two separate
+drivers.
+
+In particular, tee_find_device() does not actually solve the probe
+ordering problem.  OP-TEE calls tee_device_register() before
+optee_enumerate_devices(), so tee_find_device() can succeed before
+qcom_ice_tee has probed. 
+
+Opening the ICE PTA session directly from qcom_ice avoids depending on
+enumeration altogether.
+
+Jens and Sumit, would that direct approach be acceptable from the TEE
+side?
+
+If so, the remaining question is how to distinguish OP-TEE not having
+probed yet from OP-TEE not being present at all, so we neither disable
+ICE prematurely nor defer storage probing forever. 
+
+For DT-based OP-TEE, stm32-romem.c checks for an enabled
+"linaro,optee-tz" DT node and defers only when it is present.
+
+Would checking DT for "linaro,optee-tz" and "qcom,scm" be sufficient for
+the platforms this series targets, or do we also need to handle FF-A
+OP-TEE without a DT node?
+
+- Eric
