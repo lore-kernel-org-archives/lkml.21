@@ -1,62 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797922378;
-	b=mtK2ToI6dQQnoVU8lkZbBEKeSwuGqHhKZSoxgeNlC1JAP0RwusFf2ZHV8AKx/R11rjE0
-	 7hnSSnpkPOq9X4nXXFP+ynjJsN/xqZrjk0mNvZFWakK2hYvl+PWgnxF7h2YGxyJVDCyxb
-	 1VKutGRWbC4jJuzLtV9WOCqpJuaYlV7tO4KW8ezWNOPc3OHMlzlj9mqvL0GR3qhKvKydb
-	 3BnFzp5dU+ubffsDPS2obqQtv3lbuY4giFm3hOzYQOyvcKlv4ht+jXYgY4zdW7CAq3fOe
-	 ZyHXluQHrFBRWm3aB1xek+FEAQW2a8W+W3W3IjL7wNpIaynfh8+LUjn0ExGG6jeyY0w==
+	t=1797922386;
+	b=EgAyqQvTV7vBYeaDBHtsYpWZGsxqK/GRaN1IvILYBVh3eCbe158LR4NDYoYwOhNXGHZm
+	 D3/jl9ingKwfStXPzoMlSTeaMiJqWnMoWeGiD9CZ+fs2PxHA4FHVxL9oEsoxIMC73FQqL
+	 XUVOUGyXnNrRGM5Bhc0rGFmmK1Yl8Q5bZ1HXE0A3DCB/1pABls2sNyOWJ0t43arWTEahJ
+	 nHC8FBN/WR1Kbe5rVHwkl0fI2vbMv1BJGz69Z/kH8PnwWPKlQD6EchvXw6OHq0QQulc1A
+	 vXJB4up0DhJpsnvA7FtEtkMEGhPydOVUWWR4IYYCkbyx5+O9UMSfoq8mu5kPpIoINGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797922378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797922386;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=jQmXf1yfS7T4wOSBALjk6AZGFfaQfZ/KlojtViZS6go=;
-	b=iQECkaMg5W3MalLw0lsYkxiZJZ8NLRn0MQWfdpkGmOo+kiRqcwV9dq7+iimTI+NvAqk2
-	 YQVumI41ISZNk+ZbK5YBa++8+5JD8MWvDI/kt6msH51QwDjM9uGrVAGV7upuR4M3RYf6E
-	 1Ue0Krk31Nk8Nvk/NjIHor0Suge8hRnUmWZTo7tREhzQsfo4NDdpOGPBl0n8fd/f7YWvm
-	 /d8AXRxvIldYc7vRAY31FI9S6Vpzi8E+KfQwD3lyZA42Fon5eEFdQKa6n4THCjURYEhzu
-	 mhFSDdwg7ONHoAiHwieA+1gZmj7gaw9Sm1OfwabGInCdk4gnpAgu3fWpc5hNrv9tkRw==
+	bh=Esmw9ahyTLCmI99u4vSS+RCD7A805aHD4pu3SSiM9ec=;
+	b=Zp1QLwbe2DLkGsylNa/84CtxHP06UVy45xrVEubNvHS6GC2SJLNchokpoC1hgeAYQDar
+	 hFBAq1o0edCP8vx1rKOIdW+x8+xta01vFeOLP3GBYPtwDpjmKSpmBHm1nqCWrm6oJBGwD
+	 OJKl+VW3stvM5cfcNDDNr8uV6XfAHYGw/wc2tiaHol8FUcATRPaJhEOcKssPOrddtXmPs
+	 UOcPmb6xIGgvDSaXMHv2fNa9I9/noqvZU8yYM09pZHa2lzoxQnC9hpLkJseK2cNtPAb+h
+	 Jq/d6YGPqYNEBJDhAzDLBdUOfubzG+3L49KUG7PskEPMmVHuhSLbBt1+13D8Jg0gnWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=whu.edu.cn;
 	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=B4AjoNbU;
-	arc=none smtp.remote-ip=162.243.161.220
-Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54096606A337;
-	Tue, 22 Dec 2026 06:52:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54096606A337
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SV0DXHAK;
+	arc=none smtp.remote-ip=207.46.229.174
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 44DBB606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:53:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44DBB606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=B4AjoNbU
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SV0DXHAK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
 	Date:Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=jQmXf1yfS7T4wOSBALjk6
-	AZGFfaQfZ/KlojtViZS6go=; b=B4AjoNbUXWwddoTvWotnYNwUqTSjoaRcdSPdG
-	fN83wSzdXiCybNRBoJo0ClKmE9QJzK1yheRuYgH+9UexkpWdy/f8goTXU7zDSpoC
-	vc1JWBVYxXQoCGWcuAQAqRw+7qj4ZEtcEdOfuVL5Ctt3qMGEDjy537mKbfUQl4W5
-	6zYzlY=
+	Content-Transfer-Encoding:MIME-Version; bh=Esmw9ahyTLCmI99u4vSS+
+	RCD7A805aHD4pu3SSiM9ec=; b=SV0DXHAKDzj7h0VIJ5NaWCX7sRdWBzzj4menb
+	uyrLc4wj4B8Xc2ptBRN2ROBruJddTh64wuF6YtTxiDflFj9b2k2S8sIP3mF99j7W
+	tiWKXlURumfwRtG/zV5JuegvDaLw2U9KQaW0Qg2/Xoi+aE6Q0IggY86gEExWRXFJ
+	wtlS/M=
 Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgAH_RdHHipr4mmMAA--.32796S2;
-	Tue, 22 Dec 2026 14:52:55 +0800 (CST)
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgBXjxpQHipr9GmMAA--.49960S2;
+	Tue, 22 Dec 2026 14:53:04 +0800 (CST)
 Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wBHTV0PHiprhIwdAQ--.15699S8;
-	Tue, 22 Dec 2026 14:52:53 +0800 (CST)
+	by mtasvr (Coremail) with SMTP id _____wBHTV0PHiprhIwdAQ--.15699S9;
+	Tue, 22 Dec 2026 14:53:02 +0800 (CST)
 From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: hidayath@linux.ibm.com
-Cc: Mahanta Jambigi <mjambigi@linux.ibm.com>,
- Sidraya Jayagond <sidraya@linux.ibm.com>,
- "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>,
- netdev@vger.kernel.org, linux-s390@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] net/smc: fix abort_work termination in smc_conn_free()
+To: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm/kmemleak: serialize scan_thread lifetime without
+ holding scan_mutex
 Date: Tue, 22 Dec 2026 14:51:56 +0800
-Message-ID: <179792231621.288180.17631965260692884054@whu.edu.cn>
-In-Reply-To: <20261006073550.1595003-1-hidayath@linux.ibm.com>
-References: <20261006073550.1595003-1-hidayath@linux.ibm.com>
+Message-ID: <179792231621.288180.2459939319253603120@whu.edu.cn>
+In-Reply-To: <aylaOYJgQz74oFxq@arm.com>
+References: <179782980660.186134.4965535990944003511@whu.edu.cn>
+ <aylaOYJgQz74oFxq@arm.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -68,65 +67,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgAH_RdHHipr4mmMAA--.32796S2
+X-CM-TRANSID:Bw4BCgBXjxpQHipr9GmMAA--.49960S2
 Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
 	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7tF1rKrWUCry5KF1kXFyUtrb_yoW8Cw4xp3
-	y3W343AayDt34FvFs8J3WkuFykuw1qgF4UCr45Jr1kJ3yrWr1SkrW8Zwn09F4jkwn29rnF
-	vrW8Wr95ua15A3DanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvvb7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
-	0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
-	7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMcvjeVCFs4IE7xkEbV
-	WUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE-syl42xK82IY
-	c2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s
-	026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_
-	Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW5JVW7JwCI42IY6xIIjxv20x
-	vEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv
-	67AKxVW8Jr0_Cr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73Uj
-	IFyTuYvjxUbT5lUUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcJCGspRzUfzAAAsn
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYd7k0a2IF6F1UM7kC6x804xWl1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2
+	x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVW8
+	Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26r
+	xl6s0DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2xSY4AK6svPMxAIw28IcxkI7VAK
+	I48JMxAIw28IcVCjz48v1sIEY20_GF4l4c8EcI0En4kS14v26r1Y6r17MxC20s026xCaFV
+	Cjc4AY6r1j6r4UMxCIbckI1I0E14v26r1Y6r17MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2Iq
+	xVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42
+	IY6xIIjxv20xvE14v26F1j6w1UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAI
+	cVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4UJVWxJr1lIxAIcVC2z2
+	80aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x0pRMrW7UUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgUJCGspRzUfzgAAsn
 
-Hi Hidayath,
+Hi Catalin,
 
-Mahanta suggested sharing these notes from a recent review of
-smc_conn_free() vs smc_conn_abort_work() on v7.4-rc4, in case they are
-helpful for the v3 rework:
+Thank you for the explanation! Using mutex_lock_interruptible() in
+kmemleak_scan_thread() together with kthread_stop()'s TIF_NOTIFY_SIGNAL
+(from a7c01fa93aeb) is much cleaner than introducing a second mutex, and
+fits nicely with your cleanup worker fix.
 
-1. Why dropping lock_sock(&smc->sk) inside smc_conn_free() is unsafe:
-   - Several handshake abort paths invoke smc_conn_abort() ->
-     smc_conn_free() while holding both lock_sock(&smc->sk) and a
-     pending lgr mutex:
-       * smc_connect_rdma() holds smc_client_lgr_pending across
-         connect_abort -> smc_conn_abort() (net/smc/af_smc.c).
-       * smc_listen_work() holds smc_server_lgr_pending across
-         smc_listen_rdma_init(), smc_find_rdma_v2_device_serv(), and
-         smc_listen_decline() -> smc_conn_abort().
-     Because both functions acquire lock_sock(&smc->sk) before
-     smc_{client,server}_lgr_pending, temporarily releasing and
-     re-acquiring lock_sock() inside smc_conn_free() inverts that lock
-     order.
-   - Dropping lock_sock() after setting conn->freed = 1 but before
-     smc_buf_unuse() and smc_lgr_unregister_conn() also exposes a
-     mid-teardown window where another lock_sock() holder can see a
-     connection still linked in lgr->conns_all with buffers still marked
-     used.
-
-2. Lifetime considerations with non-blocking cancel_work():
-   - If smc_conn_free() uses cancel_work(&conn->abort_work) and
-     smc_conn_abort_work() is already running (waiting on lock_sock()),
-     both the smc_sock (for lock_sock(&smc->sk) and conn->freed) and
-     any lgr/conn state touched before the conn->freed check must remain
-     valid until smc_conn_abort_work() returns, including on handshake
-     abort/retry paths where the socket may proceed to teardown or
-     re-use.
-   - Balancing the sock_hold() reference taken when queueing abort_work
-     whenever cancel_work() returns true (i.e. cancelled before running)
-     is also needed to avoid leaking the socket reference.
-
-Hope this is useful context for v4.
+I will drop my patch in favor of your upcoming series.
 
 Best regards,
 Keqin Zhang
