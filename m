@@ -1,78 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946380;
-	b=eij5mev5GSe6JDpt4qADlEqP9FBEO9UyN7YHzQe5g5e+EDOh9XoSVokNf3+eeA9UUPRM
-	 ivb87FSOFU6PxPKvVL2u8sTlR+3osH+WPtRuFSWETPRyoniWYDDsEOnA04JsOtei23P/F
-	 rLHSrstfkrx3SlbCU1TqBD2MEAqsUEIjSuPW61XkBNSSeS/WJInopVnK7RAE4G4IwI+BM
-	 5ngHUIewyjAIDn6jgoxF7PUyMRHy7FEURDs9U0MxrB0sasr2EaVd5+lN/mlm0+m4BD23o
-	 mAku4s0v82Yd+BPZgDfjlZU0simenJCKR7NP1lFHAGf0xxqM4U4YsXC58T1UKIwe7Aw==
+	t=1797946404;
+	b=YpGjZr/mrf//cVwpum4Hpr0pNaEF06eru07KfZ3hZCVcSWI5B/jLf+Hpu8WMevHYuYUY
+	 82Ajl5U/gzmi/XvdOH3QWDMftToUUaUSAl1DTnebm35jPcn5T5rv8d+xOTBZvwQMGYx4u
+	 GxfgbERDp2bwbeEIn3dXrR5wEZ6tCZXUK1Hmi/yhSqLmdgUwb2SK2bR/OtpxzEcpDHI4b
+	 8s9APtxNVCThYr54sNBnxh9w6ph1S8raRYWgDjBGKMvUvou0MyFpnmXTCem2xGA860iTf
+	 4vbvRuZ7yLsnRiM8/QHlbIr8wQAdjMuVPVPHO2pT2SrvOO5NxFuLUvgAOScsmgXurCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946380;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=08wAl1mhKdHfSDAUgiUe2N3GbFymcAvKCW1B5vVd1NE=;
-	b=iflQK++gmCXttAiY5hEYzmOOo4IPviEJVUoB2ghoVTjDh/vjxU+EH2kCwxDO1//uOAgY
-	 1exd7yft9nWWRCekalwNHfEAQ2h9CtxBo4crwZq/sBK9a6hVt0vbuLsdgkScfbHkb0SDI
-	 fToe3/gzdot9inrr/qlyyKdd5hR6zdrcNTrhabUSfqiMLP1alfsiLQnDaTLbbkuUnpbva
-	 2tlsE4Ww6d4IxmIDIzmLVaAjIWgOzNx4wZvQesNO76/LcXVEO3EdKrjX7AwAeGrw4lwgX
-	 wBOunjJpZctemwvDebaS/Cy7UljuTVWvDz3vfmNDmy0CM8mmy+1M1tqAuLSn8yPIxnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946404;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=O/9hUUjHUCCzWnXwcE2qYlSUf2rpz4kESVuGDp4FP7Q=;
+	b=UEhfivC+ODMIu38oLkskjfo/uopwyQ7I56rXE89IO0sz4Nj41DIwJtM+ck0l+VCio6kP
+	 3uXxErRMdGgpLohEFkqa4aURnm1WQQh2GwF9tRaCyAeHUUvi0hYNSgCuNXHkKeNa1ycf4
+	 S+zHEgmYaR5TaylFgKcpEH9ptHqLS4J+wouN4LteGsAUB68NnLL4F1GU3V1CtdxislKmf
+	 yESyOwsDzSndnQdec9vAnrCM9wZUa3ZZIffqol1xnxNQ/9Nd1wlPOLIz4cAhobmk/Sw8f
+	 4p8RM/BQoZKkk/ZTPSIpdoou8sa72C0N/aL0KOMY93SNY4LNlwPMBASvAlpY5zeR7FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ls5Iozfp;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BiMHHIT8;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA28606A31A;
-	Tue, 22 Dec 2026 13:32:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AA28606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2167606A336
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:33:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2167606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ls5Iozfp
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BiMHHIT8
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b9619b0d0bso412269a91.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:33:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797946379; x=1829482379;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=08wAl1mhKdHfSDAUgiUe2N3GbFymcAvKCW1B5vVd1NE=;
-  b=Ls5IozfptZAWPsQjF7Zw5vdr5/0RXyOhCSWadDkRon9RgDiuD3+Fg2t3
-   QYRT66rQVRlmQi7Cxm0t7OE3QYXY97/IPAwFbuXYpd9HgrC3eBBWm9sLU
-   7YP1tAc5b+joEfqYVlv72oH50V+7H08A1dqptv6nMiVADIgp6x26JcXIw
-   4v5A+z1MWqs3mCYxrowD9naSumBsde9iK4YHzDk4w7aPrtUPVLsSqjlpy
-   0Grpg8vFF1gMHmXcAW1+u9ghcVsmXtbtVQmU0aavFNvXohmeH9aIXuZhQ
-   LVEMWRCFyygTD52hlkYxxiGTItftur7pYncTZcLV/9Jn+fZ66J7ZrBjEg
-   w==;
-X-CSE-ConnectionGUID: 9UzYVdW1Tm+z0frG9mVGKw==
-X-CSE-MsgGUID: q7ik4/OuSMGyQ7ZvaXdBmg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6953046"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6953046"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:32:59 -0800
-X-CSE-ConnectionGUID: vMGtZjwgQf+p47ONzIwlDw==
-X-CSE-MsgGUID: PtZgmtbiR2iktNGdPoaYsw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="20995883"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.252])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:32:57 -0800
-Date: Tue, 22 Dec 2026 15:32:54 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Guanxin Li <202635561@mail.sdu.edu.cn>
-Cc: error27@gmail.com, dawei.feng@seu.edu.cn, hansg@kernel.org,
-	mchehab@kernel.org, sakari.ailus@linux.intel.com, andy@kernel.org,
-	gregkh@linuxfoundation.org, linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH v3 2/2] media: atomisp: Name the remaining ERR labels in
- sh_css.c
-Message-ID: <ayp8Bl2GmiG3FLcS@ashevche-desk.local>
-References: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn>
- <20261222014728.2002253-2-202635561@mail.sdu.edu.cn>
+        d=gmail.com; s=20260707; t=1797946403; x=1798551203; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=O/9hUUjHUCCzWnXwcE2qYlSUf2rpz4kESVuGDp4FP7Q=;
+        b=BiMHHIT8+6FRKerpyg8ZlYywi5/B76Y5PPfVissX/umjgkFh2V1InNYsUNpSxYAHJ1
+         r9BB1aR0G6GqzIf83H8X2zQ5sic/Ktg1QrQVieiAE8+mIhxGQu83+qRiK+hBNurYPyra
+         aqjYdwuH4OA4pjoegRcxmoe+oXlupjrQ/MbS+tyYwjZxaAPb8q86oRH/I0B1gIVMFj8G
+         /r9EL95BeLzvfASkSTKbueUxia0e9efqb0NLyrk6WnlmYfnTB63E6BlbZSdrnVfeSjHS
+         UoQ0gwub5A6If6Gj3Y/C1a+BVV7n0i2RvdX+TdKaS4BZ9fwejG+RBAA3X5qeWdXcBAH7
+         uwUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797946403; x=1798551203;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=O/9hUUjHUCCzWnXwcE2qYlSUf2rpz4kESVuGDp4FP7Q=;
+        b=GX+LYrbWaUDaTiT7jqWna+J9bL6o7ERLDqAkB24gHlrGImF2QDQWGDIkjtQ/x9doX4
+         IuJbNC0aCStLoJ7FyRSFNlBYoEFgWUmSkGKCfSMFB790NI2eUWEYs7A6fkuLwfMpNSpW
+         dQVYjyCdGGOTDuEANnwmJtTPhnO3VZ/ponSFENlojwG52ZCNZFsovbHKB80EDFJ6iPon
+         qh9LSEGHcuG+SOp69vpsZPVfqkCnXmqc22KykiRWmWWdLUNSR/O9IwSSq6cl0gi4MR4H
+         gPEY9sAIcx5k1u3Vjf1IagX0WMzzIhKzpeBJigwn8iwCQRRUDKfli6oEYR/jHvCKXAJZ
+         eBIg==
+X-Forwarded-Encrypted: i=1; AL+hErEws4KAqpdmTqRb6t5GS2jYEzksIWqYythrvjhVtrYi0q/9uVEVmIhLA5v8k+JN8YeL+8D8AhQzw2U2Luo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjEQu+bTFcNJzToqoIifxEPxmrVvI9se73oIuDcTDbr3t+XUa0
+	h77Ci2PuLK+3iVATkWFkESBzktSvNgzbNWB5qzZ5Iag3hT795U4/Dxbl
+X-Gm-Gg: AZFdTZc5hSXWeJ0PCoqJQJxlpEbzATjUAMLWFaHpZC3zME+El3d5u0Byd2tIRnB3K4Q
+	x6dd5HKsh8RIxmeb2F6hFDKyZDFbG3SZpZv/I5FLlvRHcN+S//r69j2HBSnIbyTRo1oi0Q1tgLZ
+	Ugh9obKmOcYhf46qqQHxkmg1ER25I3v5WLuzuR1XNYaMD8dM5YptgUE4sr5QnBCOzdfm05bQyRp
+	pyf4oPodhBe4Wd5meq+JaXuo0ER70a4g5+xHVkRqFiRYuWdohYrhbcVRzMTKKBflVIAAlDLKwoy
+	CrEXH5iOWLQ8U/v/vk0Wr/IsHqFP9M5CrWMkZS8IMz3Bwi4JXPo86BsNtRVQoAmTiexWE+D+3oT
+	O+2+yF3HVxMqAMpVxCzpH50B40B8dUxQUBdNFUfHYwnHxq0Ay0qbhaRVi4io5Ec6pe4plEwyJT0
+	KVRqvNEVZnYtFjrxN9fhrpKJIJZhq2z0CTe2d6erVIHzC/m7WZNDZwJ5COfRG44+KyJJonKff+t
+	O2o8MNMnLzVTLcYs7M0ZiLKpHn7lztakXXud1mlXeuu0OEWAVPZaGVKh3bLgGRdkVvrva4kwJT9
+	j28KYmNlNZBTO3WIbkxNaAm7ElRwZcNKY3S4DElFUidyNnlK4wRvGZV/xZ9x8IS+EF6tDjs+ovH
+	/n0aISHiVt3Zaw6ojCHXodpo2nVuoGOBGQS7aszJamd10U/9xWOexkts3L3iDFd3tYvHyHlfGm3
+	0htRiPWXmj6Ub0czEnJRsoGX2CfzYvfAK1wPHt3QA=
+X-Received: by 2002:a17:90b:3b8f:b0:3b5:dd3e:92a3 with SMTP id 98e67ed59e1d1-3bbbbbd1f99mr1900233a91.67.1797946402698;
+        Tue, 22 Dec 2026 05:33:22 -0800 (PST)
+Received: from gmail.com (61-228-86-194.dynamic-ip.hinet.net. [61.228.86.194])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6a30cf5sm18453235a91.2.2026.12.22.05.33.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 05:33:22 -0800 (PST)
+From: Kunwu Chan <kunwu.chan@gmail.com>
+To: Zhouyi Zhou <zhouzhouyi@gmail.com>
+Cc: Kunwu Chan <kunwu.chan@gmail.com>,
+	rostedt@goodmis.org,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	lance@osuosl.org,
+	rcu@vger.kernel.org,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] tracing: Prevent Tasks RCU stalls during trace event updates
+Date: Tue, 22 Dec 2026 21:33:07 +0800
+Message-ID: <20261222133308.2162799-1-kunwu.chan@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261218021005.3859623-1-zhouzhouyi@gmail.com>
+References: 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,42 +106,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222014728.2002253-2-202635561@mail.sdu.edu.cn>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 09:47:28AM +0800, Guanxin Li wrote:
+On Fri, 18 Dec 2026 02:10:05 +0000 Zhouyi Zhou <zhouzhouyi@gmail.com> wrote:
 
-Btw, you forgot a cover letter?
-
-> Several functions in sh_css.c jump to ERR to trace the return value.
-> The YUV post-processing loader also cleans up the scaler descriptor
-> when scaling is enabled. Stream creation registers a working stream
-> on success or destroys it on the other paths through its final block.
+> While running RCU torture.sh (QEMU without -enable-kvm) on PowerPC VM
+> at Oregon State University's Open Source Lab, I observed a Tasks RCU
+> stall. The kernel under test had KASAN and full preemption enabled.
 > 
-> Name these labels after the work performed at each exit.
+>   tools/testing/selftests/rcutorture/res/2026.11.25-01.47.53-torture/results-rcutorture-kasan/TREE01/console.log:
+>   [   33.880621][   T85] INFO: rcu_tasks detected stalls on tasks:
+>   [   33.884442][   T85] 000000000305f20d: .. nvcsw: 2/2 holdout: 1 idle_cpu: -1/0
+>   [   33.888292][   T85] task:kworker/u34:1   state:R  running task     stack:26784 pid:91    tgid:91    ppid:2      task_flags:0x4208060 flags:0x00000000
+>   [   33.898029][   T85] Workqueue: trace_init_wq eval_map_work_func
+>   [   33.903505][   T85] Call Trace:
+>   [   33.905300][   T85] [c000000007ca75c0] [c00000000031c7ac] nohz_balance_exit_idle+0x58/0x1e0 (unreliable)
+>   [   33.908446][   T85] [c000000007ca7610] [c0000000002aea3c] wq_worker_tick+0xac/0x418
+>   [   33.913225][   T85] [c000000007ca7690] [0000000000000000] 0x0
+> 
+> The eval map worker can spend several minutes walking the event list
+> in trace_event_update_all(). With CONFIG_PREEMPTION=y, cond_resched()
+> does not schedule. Preempting the worker does not count as a Tasks
+> RCU quiescent state, so a grace period can wait for the worker to
+> finish the entire list.
+> 
 
-...
+Thanks Zhouyi.
 
-> +out_cleanup_scaler_desc:
->  	if (need_scaler)
->  		ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
+> Use cond_resched_tasks_rcu_qs() after processing each event to report
+> a Tasks RCU quiescent state even when the worker does not voluntarily
+> switch out. 
+> 
 
-I would revisit this and check if we can use more than a single label to have
-less twisted cleanup flow.
+This looks familiar! ;-)
 
-...
+I just ran into a similar Tasks RCU stall while testing long bursts
+of expedited waits in rcutorture on x86 KVM. The writer was getting
+preempted in do_rtws_sync(), but Tasks RCU still listed it as a
+holdout.
 
-> -		goto ERR;
-> +		goto out_register_or_destroy_stream;
+I ended up making the same change in the writer loop, and the Tasks
+RCU stall went away in my tests.
 
-Especially in this case, try to split that label to have a better granularity
-of a cleanup.
+> Tested on PPC VM of the Open Source Lab
+> of Oregon State University.
+> 
+> Signed-off-by: Zhouyi Zhou <zhouzhouyi@gmail.com>
+> ---
+>  kernel/trace/trace_events.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+> index 49d135bc2fbf..876d40f86064 100644
+> --- a/kernel/trace/trace_events.c
+> +++ b/kernel/trace/trace_events.c
+> @@ -3770,7 +3770,7 @@ void trace_event_update_all(struct trace_eval_map **map, int len, struct module
+>  		/* If not updated yet, update field for sanitizing. */
+>  		if (!updated)
+>  			update_event_fields(call, NULL);
+> -		cond_resched();
+> +		cond_resched_tasks_rcu_qs();
 
--- 
-With Best Regards,
-Andy Shevchenko
+Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
 
+Thanks,
+Kunwu
+
+>  	}
+>  	up_write(&trace_event_sem);
+>  	mutex_unlock(&event_mutex);
+> 
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> 
 
