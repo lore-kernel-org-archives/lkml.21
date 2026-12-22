@@ -1,104 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797930482;
-	b=DNfXqoYRExYvYo8vA7ilOzgMuo/J6nnmlEc5q1Q2WbZguQ9Z1x7HV+gvyneNvN/nZ9+o
-	 wQPCUKwg1nvTCBvi23l/9SyuZsxRvRFq4HuN0QXQ8L2Xj0tU1roetrqSvroUMasL3RgBe
-	 Nn3QY0umSHl7IbZxzoOp9m8Rc4DzK1u5BsHEZhwSk87MKihT6VC/y5NwSNm7BhfsldahM
-	 pGjHYQr8V59FwWCQ2AkOygwZ2JGhpNge1rii0aKcuZ7qQAmMVZMEavAGtNQSo0f5CDg1U
-	 zFVBq0cjNDcawKtxeuF7GLUUqY+bI2vZBXhtMBRuKkP00J6FfBs8kS3oIk5+cnqa8rA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930482;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=7Trao/QNXZVTJH3gzZh5LEcFUMQFvu+/lp9zAm46bXk=;
-	b=gMv8drB8VWTPs5hlTOYE+I0ObSx5gBSQjhRIiGkOAEyUQIeGu/nxU2S/1JsZy/S4TM4g
-	 RzrT4tNlBK8XFEP2W7Z+TMPXALeGdQM3StYN8SuVyj+pB4Mks1GT8axTR/gqf8NUTrvS+
-	 aVcF5GlvEd8+lGDErR52bML+84RkVTq0f3pYZAYjFtn81gbpiumucspS3RPw6ZQvthyWE
-	 f14t8XMFCNois/ad66f4Q4HaQfN0h2Tp8iXeDY5V/E1GKar5ZkIsITBBccFi38NShr7c6
-	 civnCXfwBAdW64CzvGeDpEiyDRLN81l0Df+j8jPl0Kyh1W2bswVA9jEmqXt9pihTa7Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AbiRNkgY;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797930475;
+	b=zcKFRqAnes/t8UH55iVKPFRK9bXjHbwJ5rMG+6uzdPbOWvrD0OJDMcooXrd9idnhgfgL
+	 Xeis+gqeemehU0wLz5vn0UYKHvLRfVJLeTbL4DNivITtQuSYE1LvGynR/o1rUPXla5/Yw
+	 4GwcHhzFsILPe7M+mx55rXlz5ne5bP2ankc90Jxcmtme7ALNpC03OSooipBmJXknLMSSY
+	 dDMEoOwvRu/6zJgJkwSb1RxYmHncnHGTeSMHWvC0G+q/xL+lqqSZzaeC7dnvbaTrYWFi8
+	 lliuxuMycknX7GVC/lcc7Kf+GvICFSDZOkfyFjfKBuEWmDLMdRJy0N9TNdPOykIvAYg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797930475;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=r4PSK1xM6JHQRDUtTC6d+93c3vjMK8xxZ1FFYCfZmC0=;
+	b=jqhklwqcJjaBj+fd+HlsDU7GHq2flNNECUncB+6WS45O+NI1e1lelIq0CRPuB+AAnMpc
+	 yk7wQgFTZ0OSvL67gThxq15GXu00KZIWV1D3lA4m9bPXtm9PNe7Toqxy/arkkcD/vpe8l
+	 Eclf3ht8MseuIkVW4v1K4uNe4TLCZ/jHVzrzHsXH31mjBe7V1SQMM9xLZyxlL2RBRxjdr
+	 4m4chhERd8x5YTGrUZYXHJ9Uw7sOTevq98TJBkzZEzVDVxB3ZsqhDhZK1D97qFjQa0tWA
+	 9Duq+D7KhSNuPeeNbuNIfy8GcherE58cS9qR03VfjH1QBNhfDZxUL8sfEqCotPoibtg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSE+bHpt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA41606A333;
+	Tue, 22 Dec 2026 09:07:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSE+bHpt
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797930475;
+	b=e18D4is4fwe7EhHoyfWQZZR5XSWx1/CgUXkBig7xt2nS2nXLFmYkY+7rNj6G/2uu7M8M
+	 nIp5S4UTuZmdrCKHqoCT1KdDicukNvPS1+vhgGOgwkaT9TgUNj1mcy3t6vWMzxQ8pm+ZY
+	 JmcZBSU3cOB024y3qGj/bvwwTBrw5JgxPk+B5NpFZOeNhaVh5ANkVjM8SBjyK5MY6bIcF
+	 EtyH7F66U+/mvl1UWjF/GOPKRPrWu4h80JTWcyeJeoOmzBytfF7Iy9Hi5jOO6jlZPt0B0
+	 mB7zXFPwgRX19cD4TgEAVAk3h8/MMFGB0UgPB3qIDAoTrqZdQ2r4wj2jrFT2TR5rPNg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797930475;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=r4PSK1xM6JHQRDUtTC6d+93c3vjMK8xxZ1FFYCfZmC0=;
+	b=MsbwGKk65qF+PgDF+gYGIa/lNy2kEluTdpxqNm24+/++Q/ap6GfjqbdjxziYEp2NXBAz
+	 ttplFnXQW/FejyqOBHrpPctogtWuG2taRvISCswxlQH9QFQTzLAKRXiIdR39x8KhN3WLt
+	 9ZwJ68vQgOQ+1Lh9lW6kEy7PAlGlDzQ33m4woUpqT+Y/w1Cs3U8Ob4vJ4e5du4rrVz+gp
+	 p/zhFYDpDi+DGzgkPjVB/itt2y8OGgdDTsyvPK/+B10nggPttZeIZbDN6fFIzXnHdr4NG
+	 x9tJzDMOoggDyWyOI+XyDjbQPGCS3ojrJALzFNei9gcQOwLS6wagLZ7eGI/D1fgSY7w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C710B606A690
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:08:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C710B606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AbiRNkgY
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so263424b3a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 01:08:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797930481; x=1798535281; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7Trao/QNXZVTJH3gzZh5LEcFUMQFvu+/lp9zAm46bXk=;
-        b=AbiRNkgY3wqd6qiPFQ2PVj5zQXhJlrDOa1mC3MCpcgS1HDgjRxmrDQGp/XeSspSTFF
-         rIEwuUwfgRufyT/Wm9x6RsGr6GTiASbiI4nYgrptl6p2q5zM6puxkZAA4BhaABPkQn6J
-         6KBIT4mZWbBvUAFBjv8BzvQIB7wDBWb9YyimV0362N847sjhdUUUhQdf9TK+T+pTcgAx
-         Q3jOp4oNWpL33dvT/WWo4IGz3P9zjQW/RRxnVOxz2wLhJpwS5H+HKs4Gf8oa0LLAJsyR
-         /w11HeYZrSElLRU13WMcKV21M6hk3inRYL3U3gUvwgOjiId9b0OZjmXbV4uuW4ktkRTr
-         MmKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797930481; x=1798535281;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7Trao/QNXZVTJH3gzZh5LEcFUMQFvu+/lp9zAm46bXk=;
-        b=JM+aw3iR0AFUi04HyH4zBehghkQBMJmcONi4lLtZr+jCp38pjBVXaehEzMhyIhEbQH
-         fAlOWDizv5MNC28d6dAoIcDDT4UrWj4bK8hhVUWE2vHvY4FYFpxmybG35UvAqr8XpzAZ
-         daT81O2gmI68nSdPT8GNKZlk6DyLLc6eSFY4EGK+2WiJSG3eOUUQUiEl1PmqMie83YZF
-         o7xe5O/Ql8JI0zbte7fHQQ2vvgFPucYta3+BF4JIWVbcIxih5tlt1QkQKGrNanqediUT
-         cFccWt9m3IF2Sq0G1OHW2C9/X/2l7GDPQPaicD7qCTCkUiTWOAJ7Qcbq2ZaPo6R0Tx0G
-         APCA==
-X-Forwarded-Encrypted: i=1; AL+hErHzUWgb2ywl4TracJIhkfuqHcOdbfkk8dte3zhxSpqQ7jjBc7POFXM7yMG3R+V2NgUjLSnLWwgco7BqJOA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1Z3dM1v7+SDbWdzbKQ0RXQaJQ8UO6ji7inX006a2iBG5htQfo
-	EqZoAp8w/pHMVXdpET7D5C8UcP6CGy3S+SVB/uohWGIaFKqV1pqCPBUf
-X-Gm-Gg: AZFdTZdR9P8P140mg0K1i2NQ1Q3i0ueCRqhO+HwYoBxph6HIgW9TdKFEFENf9tBYhpM
-	gwRn6Tr7XZp2SV25l/pvH7X15G+QmxyMfxsEHD6iXH5Agtz74r3KiGFpQFor45Ru0+OcmiViWkc
-	zgwpERwp5XUgtLXh/VpSCd6rBlaqy8i7uAy6AM8yq5lJ8EtQwdIkhn8Z19rhFcAV+osCJTTDJkL
-	LM9CBYpz2YFrsCcPqNidqtXSzGyhskEPgxhvvWwlx9tjpAUFL0aeybUfWpu1d+YFbLZUKDU53KD
-	vFUZCdOmqMzUUdoKh/3DIkoje+nPZXFaSMSKNmcvjacheo44ZszpD1mhT7oYSw73/F6wP2Kcp/c
-	ZfmLxxB9RrGwuWkR6XprcPzySUhSuvVl+JeqFRJF8T7UoERaJOvacOwY+k1M15d7vxbP2pMYwKD
-	lGr/P0+7yHgryPHuXlOhJZXH40WJQcuh6DZTzf21I5Y8FIqUyYgPPbjLrxBQlUO35d+su7ILE1W
-	qzWeXR+7pl+eYAATl8w9URkYFnmWhy1KEKwiEByspvbB63cBsI9eIk+9jE3V46S6LFYSnksNZZs
-	pSeSCvDuojJF0qdFGSJc2Xbtbi8ANR9RD4bGyEy3U2YJhRSGe2W2CmRJRsMpkzfya2M52OE8LBI
-	XjOsToHU=
-X-Received: by 2002:a05:6a00:3d0d:b0:8e0:a955:34ec with SMTP id d2e1a72fcca58-8f274d8aee3mr1250720b3a.44.1797930481045;
-        Tue, 22 Dec 2026 01:08:01 -0800 (PST)
-Received: from HFGF46V04Q.bytedance.net ([203.208.189.11])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246258b96sm7759640b3a.29.2026.12.22.01.07.56
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 01:08:00 -0800 (PST)
-From: Lian Wang <lianux.mm@gmail.com>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Minchan Kim <minchan@kernel.org>,
-	Hongfeng Chen <hongfengchen@xiaomi.com>,
-	Hongfeng Chen <chenhongfeng0212@gmail.com>,
-	Barry Song <baohua@kernel.org>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when freeing
-Date: Tue, 22 Dec 2026 17:07:44 +0800
-Message-ID: <20261222090743.24057-2-lianux.mm@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261222023229.57936-2-lianux.mm@gmail.com>
-References: <20261211163954.2782889-1-yosry@kernel.org> <20261211163954.2782889-10-yosry@kernel.org> <ayIjmOQFqxfKdU8x@google.com> <20261217114002.82045-1-lianux.mm@gmail.com> <20261219080037.83640-1-lianux.mm@gmail.com> <20261219103917.15356-1-lianux.mm@gmail.com> <CAO9r8zM8N2mNL3kZnATcUSKhGbbOhFn2SAs=2tA5i+p4TKd8Cg@mail.gmail.com> <20261222023229.57936-2-lianux.mm@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id BFC9A1F000DD;
+	Tue, 22 Dec 2026 09:07:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797930475;
+	bh=r4PSK1xM6JHQRDUtTC6d+93c3vjMK8xxZ1FFYCfZmC0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=nSE+bHptlanwYomuC8em7DO9iJzwNfp6vwPGdDznam6uTF657s+xKXbG6g5Q4nfiJ
+	 h3mIw9KnxPZ9nZTzweOzSNALN9JOyh94lpIOkGL5PzoKKpZiRqzaVB5VNGWYckupHF
+	 GYp+bubS6XSARjTrPr6qohN5cRL8CRwBplS64iLr1o0+ohb+rtaFjRV33ktwxxLeXt
+	 E3SCiSOWLzSlKa0rQ8z0sof+fd0ah98S3MA+QwD98/gYwlN8mMKn8FrDQsdpZ4RHQ6
+	 TZ6j9VQUdgorrrUeHtIC4RuO9stdX5xB+nqJTMB6o5nY9VGKf5iBxW2yCfvoz1abg5
+	 gTob7QftzR4fQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4D79D566E1;
+	Tue, 22 Dec 2026 09:07:54 +0000 (UTC)
+From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
+Date: Tue, 22 Dec 2026 09:07:53 +0000
+Subject: [PATCH v2 1/4] dt-bindings: clock: amlogic: Add SC2 PLL and
+ peripheral controllers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,41 +83,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-sc2-clk-v2-1-028b71d9e1a6@gmail.com>
+References: <20261222-sc2-clk-v2-0-028b71d9e1a6@gmail.com>
+In-Reply-To: <20261222-sc2-clk-v2-0-028b71d9e1a6@gmail.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Yu Tu <yu.tu@amlogic.com>, linux-amlogic@lists.infradead.org, 
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Jian Hu <jian.hu@amlogic.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797930473; l=2142;
+ i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
+ bh=oMVQ14n/YKVKNiLRjovk4hUT1ARRXhxyu0Oy/m7iwkQ=;
+ b=Ao44Lem70Ecu/T/gJ6tgidMqBJd7GRWM7QkwXAG5x/61To2E6yHOqbN+q281q4uFRmdp1k04h
+ RDJsqkELYsQCp56/oQEdTWHQrJCqcuqQsvnOnAWJ5m3CYeBZIvlVUyc
+X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
+ pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
+X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
+ auth_id=1898
+X-Original-From: Mayank Raut <msingh2127@gmail.com>
+Reply-To: msingh2127@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Yosry,
+From: Mayank Raut <msingh2127@gmail.com>
 
-On Tue, Dec 22, 2026 at 10:32:12AM +0800, Lian Wang wrote:
-> I was wondering whether there is also an opportunity to batch
-> frees across non-consecutive ranges from the same pool when
-> the caller already has those entries available.
+SC2 shares the S4 clock indices for common clocks, but uses a different
+HiFi PLL fractional base and lacks the demodulator clocks. Give each
+controller its own compatible without an S4 fallback.
 
-One important detail I forgot to mention is that our production
-kernel is based on v5.15. Sorry for the confusion.
+Signed-off-by: Mayank Raut <msingh2127@gmail.com>
+---
+ .../devicetree/bindings/clock/amlogic,s4-peripherals-clkc.yaml      | 6 ++++--
+ Documentation/devicetree/bindings/clock/amlogic,s4-pll-clkc.yaml    | 6 ++++--
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
-The gaps I described were observed in swapcache_free_entries(),
-where the per-CPU slot cache can collect non-consecutive swap
-entries, and sorting by swap device can further disrupt their
-original order.
+diff --git a/Documentation/devicetree/bindings/clock/amlogic,s4-peripherals-clkc.yaml b/Documentation/devicetree/bindings/clock/amlogic,s4-peripherals-clkc.yaml
+index c229e4f0c1d9..6f8cc01ff2ed 100644
+--- a/Documentation/devicetree/bindings/clock/amlogic,s4-peripherals-clkc.yaml
++++ b/Documentation/devicetree/bindings/clock/amlogic,s4-peripherals-clkc.yaml
+@@ -5,14 +5,16 @@
+ $id: http://devicetree.org/schemas/clock/amlogic,s4-peripherals-clkc.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ 
+-title: Amlogic S4 Peripherals Clock Controller
++title: Amlogic S4 and SC2 Peripherals Clock Controller
+ 
+ maintainers:
+   - Yu Tu <yu.tu@amlogic.com>
+ 
+ properties:
+   compatible:
+-    const: amlogic,s4-peripherals-clkc
++    enum:
++      - amlogic,s4-peripherals-clkc
++      - amlogic,sc2-peripherals-clkc
+ 
+   reg:
+     maxItems: 1
+diff --git a/Documentation/devicetree/bindings/clock/amlogic,s4-pll-clkc.yaml b/Documentation/devicetree/bindings/clock/amlogic,s4-pll-clkc.yaml
+index d8932ec26ca8..72507384538a 100644
+--- a/Documentation/devicetree/bindings/clock/amlogic,s4-pll-clkc.yaml
++++ b/Documentation/devicetree/bindings/clock/amlogic,s4-pll-clkc.yaml
+@@ -5,14 +5,16 @@
+ $id: http://devicetree.org/schemas/clock/amlogic,s4-pll-clkc.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ 
+-title: Amlogic S4 PLL Clock Controller
++title: Amlogic S4 and SC2 PLL Clock Controller
+ 
+ maintainers:
+   - Yu Tu <yu.tu@amlogic.com>
+ 
+ properties:
+   compatible:
+-    const: amlogic,s4-pll-clkc
++    enum:
++      - amlogic,s4-pll-clkc
++      - amlogic,sc2-pll-clkc
+ 
+   reg:
+     maxItems: 1
 
-Looking at current upstream, I realize that this particular
-behavior no longer applies following commits
+-- 
+2.43.0
 
-  3b644773eefd ("mm, swap: reduce contention on device lock")
-  4f79384a25d5 ("mm, swap_slots: remove slot cache for freeing path")
 
-The current freeing path already passes contiguous ranges to
-swap_range_free(). So my earlier numbers regarding batching
-across gaps are specific to the older freeing path and shouldn't
-be extrapolated to current upstream.
-
-The question of how often size classes are interleaved within
-a contiguous range is still interesting.
-
-I'll repeat the measurements on a recent upstream kernel under
-higher concurrency to get more representative numbers for
-this discussion.
-
-Thanks,
-Lian
