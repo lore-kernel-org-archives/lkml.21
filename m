@@ -1,89 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797971231;
-	b=LOXf42CXl5eYpyLJCS3eZkeuAmNdAJCtN/XbJtg3lByN7XG8JQVipuk6SMkVtjhfdnNE
-	 gcFX8QpeZEKshliCcnj9HMu5AHrU6iEEj2rYkxVWKArjhngi0Lv9MG0YYeOdZ0/qtSvq8
-	 w5hsl4ozZsArqUAYAp3hJlmkMBHX4t7U0HzJkIYrZr6fCVwWOBpFkuKda/vHe0jxfBBYY
-	 JMgOSrLhCvxc1o8LGWTaYFdFdOVm/zz3svE9gvUe4XvuZSXRSFqLpIzJ5/LSwJTKgSFf6
-	 LePZTO+XRSdbISxZrtEy96ffXGjshtgl4clFUywmXmBDHeaPfcP1iqIWn8rMuc7SMiQ==
+	t=1797971247;
+	b=To4Uyuxce4HiF6eE5q7Be2f+NOIFtEWSuowW/zE/wjTPYT7hny242JwsGVCzCaJJiJqO
+	 EH8MBwLM9/r5V7SfqO5xCDOD8bds7PeOrsUXE+rMFeiUYaF12UtMKEbkoIge/rgt3cKVG
+	 NC7J1RzIahCj9M1lVZkbW+Tzcxj+Zos/95WwmDX1XnypwtKK7p1y0RgAM0ci36KTzs1kV
+	 mXG5ZkePGJLgV/db29B2xTVO/88h2J8GkqUPDDbLWjIReUYvIDoPsv4obuHOjhol6Nnx4
+	 6jsZY+WeWjFy/bxsyCwMgaaZRHRe/iQYu8bL8+uaPhtcIcDqiv1s/znLHbP2Edxa2+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797971231;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=tZu1a5QOVredXsYCg+janngWZaCbUI4cuf5qS+VxiK4=;
-	b=jR5cD/3deTuW1mDS2ptU983eD5JR33nYdEtrk0JZVSI2nFJJBn3ETSek/uOmFoZf+iyl
-	 Oe/JFNMSvYxc+KjbrBoqF5/xggVyLFDcEBliWlYtfim1fdYSACJTc0J8fV3y3BM0V9sFE
-	 YJa80dYJI9HGpbxYbAcEAaA5COVg1oz5LEK6P3SgVHwj6kjIApBJmGqAC9paOVAIXHKZj
-	 kfyJOtrrfKU2G3s25rx/AGBODAUfZiYJi+vWv+YdNF09myBtIfxjb9h8TSNE6B1CUKfoJ
-	 vqpfVWktVpkiGrfaeEzWpD+R7nnmGx/bTLuPBpU7o/J4sCEZ97E4RHMcrmH2HObY+fA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797971247;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gE/dq8n/urBXDU0tH/pLgxArZjrpClq/CBauSNeoTM8=;
+	b=nAZ+jgNtDvVaUkPxttKWYwmdRS5V1CAF4WHJYI+JKc+fsdofJG4d9rE9wdG1pzL5e5fk
+	 UFLirW7e3fu1KYE54wdzQPDBXd/icpr6w0UnPyW945MauR+eQMeDM5dP51f4SOITjMAbw
+	 sP9HbU2LLGOIXuYbCo6mkL2unYboY6lRKwfYLaKowXrS0UlIQte62al1+wH45lRWpm4md
+	 Yc/z5xjjF2Rd9DmcfUV270Kg0dnvdBuH6JEy1ha7Hpr3SDv6qL2VMPjN0Rc7F0yxVYCwb
+	 56nv38RY0o2JBztLYVVacq+7gX3MKBaPM6tzsQh4gr0wt6AREMxDRwCwpRb0UpIDfiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NXr8T5iN;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnmdAq1O;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A65C606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:27:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A65C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 459E6606A31A;
+	Tue, 22 Dec 2026 20:27:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NXr8T5iN
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8f2384e6587so539689b3a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:27:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797971230; x=1798576030; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tZu1a5QOVredXsYCg+janngWZaCbUI4cuf5qS+VxiK4=;
-        b=NXr8T5iNnEYWmXMaYtDDSf/zMIK/VPR2oJF86K7hmr2TjBXSWHZK2/WJRvbHSaVpgy
-         BLil/xb+be1BExt35l2dTSq4jEWfq5siC3KGg5/IeZL8OkK+1Q0Z8tiZ/gtzJpDduU20
-         pdrPi4jU2rF60LJDyVKoLutJbN1G9FmM5dlZ82PJyxC269EEKebnAVy2tYHNe8IWa/Ni
-         llL9Lzv4r2xIBXggZPj0kAg6J4sx2Wg+VkwA98SeJ1AY3/STkIWnYy8rlYaNHg4wKct1
-         WYU2t0+eyUmc4OhxPu9GNtkqBHRqkx5EWQpJH0TcagXS0KKxVjxH7etbB01gT1Jr27WF
-         QzpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797971230; x=1798576030;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tZu1a5QOVredXsYCg+janngWZaCbUI4cuf5qS+VxiK4=;
-        b=LjSqEQ4qTOyn+EQ5own24Pc1eTOBuC1JL52Xo+qyOse5uwgLxXB/ndy0JsYMeeKj4x
-         Zivn2X1mu1Ya8jhz9A82j0OZwRyHPzpYBqtx5BJWMlh6vCb3qycox01lIQbLW2mrwoe8
-         j9iyMszkva3tYESI9ugJCe6eFX3HNus3HI0/A+NLiyCwub7KaxUSSlfUoBRrO2TXp8kC
-         8p+Xz+MyDk/vrZKgUCWfTdfb2peZXTs27fEBXuAkXaWMU3mEnprEHFT4dFjd/5SPaUny
-         SFzjBnJ5lWYgBf2JWaSQ0u6fNqhRWXJeb87IN0bgPnXz+AxRQbKReY9/UVZ6g9Q0naAx
-         togQ==
-X-Gm-Message-State: AB4q+uGUwMrXA4Mzcyxm9mrqNED2PKTD+6L20mhoV8LXrSN0XKSPfW+z
-	dCvmpwJzu4pAjVLxxkv6IXJ8eeLwSSCQv6qcnh3Oz65piJ4iBwOXrCPo
-X-Gm-Gg: AZFdTZfdtQEvWkUIiWFa02HQPlI7JSOYO5hYRMTH1zN/hNFZn/rioKWWIqT0cJvKHg2
-	EsqbFe7iVGhUkpJZ0qeDYSycy6urTciF0aaE5dLELRp4/YhP6cWDMHiSID+vBx1tXObrJuCQPm2
-	BbRBiCzNq5QzM6fccRcAoIBzqmL7uRhw50rX5G/To3VojnkADy5QXeKnPlnqXX0D+WrZFZoR+1E
-	LtKHRrOgm8iJ/+UjF86spwiUjW2HXCROgcEa6gKT50WW4kyqkZ6OJSL/m80+ATzMOQGhAudhpkV
-	KV40bgvAYtExC13mT6IVtz6hJxMJt/8bzOvl/a7OWTe8woEHl46yT0Tq9weqNka3rdd6cJVQZio
-	NlENaZBKX23gaGWYxFw9vnXYkopWCl2JlSV19EFqH/nb6jjMaKefH7Ve/1w8qISndTOuols8ivK
-	8ArQhxcDKT7gQ7H88HtlMSEKd2D6JFO+PUyvgrT72JeejLpIZXMaYcuhzsA9BtzA5G6/MPOOPeL
-	5WSZwV1yCeQgeJtS3T0mBQpqQbfLMsJihBiYh1uFU4NqgYqbTPVhZPLNHl2X4736LINu/sU0D1J
-	7cUf7q1acE5oAuoh2/L3hFvypoEADNRwXg19T4qF1PIGwfMbCreL
-X-Received: by 2002:a05:6a00:4517:b0:8f2:272d:aa71 with SMTP id d2e1a72fcca58-8f274e08084mr2540503b3a.38.1797971230225;
-        Tue, 22 Dec 2026 12:27:10 -0800 (PST)
-Received: from operator.. ([45.118.105.89])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24629fbafsm9130769b3a.53.2026.12.22.12.27.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:27:09 -0800 (PST)
-From: Ashutosh Yadav <yadavxashutosh@gmail.com>
-To: Nishanth Menon <nm@ti.com>,
-	Santosh Shilimkar <ssantosh@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] soc: ti: knav_dma: Replace strcpy with strscpy
-Date: Wed, 23 Dec 2026 01:56:00 +0530
-Message-ID: <20261222202601.87568-1-yadavxashutosh@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnmdAq1O
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8FFFC1F000DB;
+	Tue, 22 Dec 2026 20:27:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797971247;
+	bh=gE/dq8n/urBXDU0tH/pLgxArZjrpClq/CBauSNeoTM8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HnmdAq1OfIuQFo7qEUrbH047ytAheBvPgDTQfhAOjyGngl25TUW5OtwsZez/jfKpw
+	 D/ASVTLEu5ocbzLIm0uub2HOoHPo+FrjASDGhNc5dDsmYHB0ARQ/N2v5Hl+zMu7bW+
+	 kG9bjsc3whlpf/zOahfY3Y+npaHHNvdF7ohKdLfL7FIS4lybQP/bf5rYQWvUXmq5lD
+	 QulPWg2HOU5NRZUWjhNDKH2sQkw/Ix7tL7+xZP6LM10SvzV6yX14bZo1AyNmAKsCkW
+	 3Z0YbDZJxFjcGWs3cQdOv9tcIf0FI+OBIwSAtWyF82sTyAarAqR7NGllMwFkcYshdY
+	 AATiYZLyf1OPg==
+Date: Tue, 22 Dec 2026 22:27:23 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: Peter Huewe <peterhuewe@gmx.de>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	linux-integrity@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>,
+	co+f1852cd9e7afa305@bugs.sh, stable@vger.kernel.org
+Subject: Re: [PATCH] tpm: ibmvtpm: Initialize waitqueue before enabling CRQ
+ interrupts
+Message-ID: <ayrdK_V5BGsc-SIc@kernel.org>
+References: <20261217184504.3315792-3-bestswngs@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,30 +66,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217184504.3315792-3-bestswngs@gmail.com>
 
-strcpy() is deprecated in the kernel.
+On Thu, Dec 17, 2026 at 10:45:06AM -0800, Weiming Shi wrote:
+> tpm_ibmvtpm_probe() registers the CRQ, installs ibmvtpm_interrupt(), and
+> calls vio_enable_interrupts() before initializing ibmvtpm->wq. A
+> VTPM_TPM_COMMAND_RES entry arriving in that window (such as a stale
+> completion after ibmvtpm_reset_crq() re-registers the queue across
+> kexec) makes ibmvtpm_crq_process() wake the zeroed waitqueue:
+> 
+>   BUG: Kernel NULL pointer dereference on read at 0x00000000
+>   Oops: Kernel access of bad area, sig: 11 [#1]
+>   NIP: __wake_up (kernel/sched/wait.c:106 kernel/sched/wait.c:132 kernel/sched/wait.c:153)
+>   Call Trace:
+>    ibmvtpm_interrupt (drivers/char/tpm/tpm_ibmvtpm.c:551 drivers/char/tpm/tpm_ibmvtpm.c:579)
 
-Replace it with strscpy() to avoid potential buffer overflows.
+I guess this would be enough, or?
 
-Signed-off-by: Ashutosh Yadav <yadavxashutosh@gmail.com>
----
- drivers/soc/ti/knav_dma.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+>    __handle_irq_event_percpu (kernel/irq/handle.c:209)
+>    handle_irq_event (kernel/irq/handle.c:246 kernel/irq/handle.c:263)
+>    handle_fasteoi_irq (kernel/irq/chip.c:768)
+>    generic_handle_irq (include/linux/irqdesc.h:188 kernel/irq/irqdesc.c:687 kernel/irq/irqdesc.c:702)
+>    __do_irq (arch/powerpc/kernel/irq.c:259)
+>    do_IRQ (arch/powerpc/kernel/irq.c:269 arch/powerpc/kernel/irq.c:308 arch/powerpc/kernel/irq.c:315 arch/powerpc/kernel/irq.c:313)
+>    hardware_interrupt_common_virt (arch/powerpc/kernel/exceptions-64s.S:1652)
+>    ---- interrupt: 500 at plpar_hcall_norets (arch/powerpc/platforms/pseries/hvCall.S:126)
+>    LR: vio_enable_interrupts (arch/powerpc/platforms/pseries/vio.c:1712)
+>    tpm_ibmvtpm_probe (drivers/char/tpm/tpm_ibmvtpm.c:655)
+>    vio_bus_probe (arch/powerpc/platforms/pseries/vio.c:1240)
+>    really_probe (drivers/base/dd.c:707)
+>    __driver_probe_device (drivers/base/dd.c:869)
+>    device_driver_attach (drivers/base/dd.c:1211)
+>    bind_store (drivers/base/bus.c:267)
+>    drv_attr_store (drivers/base/bus.c:125)
+>    sysfs_kf_write (fs/sysfs/file.c:145)
+>    kernfs_fop_write_iter (fs/kernfs/file.c:351)
+>    vfs_write (fs/read_write.c:575 fs/read_write.c:667)
+>    ksys_write (fs/read_write.c:719)
+>    system_call_exception (arch/powerpc/kernel/syscall.c:42)
+>    system_call_common (arch/powerpc/kernel/interrupt_64.S:289)
+>   Kernel panic - not syncing: Aiee, killing interrupt handler!
+> 
+> Initialize ibmvtpm->wq and crq_q->index alongside crq_q->wq before
+> registering the CRQ, which also avoids resetting crq_q->index after an
+> early interrupt advances it.
+> 
+> This change was developed with assistance from an LLM.
+> 
+> Fixes: 132f76294744 ("drivers/char/tpm: Add new device driver to support IBM vTPM")
+> Fixes: b56665027008 ("drivers/char/tpm: remove tasklet and cleanup")
+> Reported-by: <co+f1852cd9e7afa305@bugs.sh>
+> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+> Cc: stable@vger.kernel.org
+> ---
+>  drivers/char/tpm/tpm_ibmvtpm.c | 6 ++----
+>  1 file changed, 2 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
+> index 51c7e2add3d2..08efc48a5a5c 100644
+> --- a/drivers/char/tpm/tpm_ibmvtpm.c
+> +++ b/drivers/char/tpm/tpm_ibmvtpm.c
+> @@ -625,7 +625,9 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+>  	}
+>  
+>  	crq_q->num_entry = CRQ_RES_BUF_SIZE / sizeof(*crq_q->crq_addr);
+> +	crq_q->index = 0;
+>  	init_waitqueue_head(&crq_q->wq);
+> +	init_waitqueue_head(&ibmvtpm->wq);
+>  	ibmvtpm->crq_dma_handle = dma_map_single(dev, crq_q->crq_addr,
+>  						 CRQ_RES_BUF_SIZE,
+>  						 DMA_BIDIRECTIONAL);
+> @@ -658,10 +660,6 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+>  		goto init_irq_cleanup;
+>  	}
+>  
+> -	init_waitqueue_head(&ibmvtpm->wq);
+> -
+> -	crq_q->index = 0;
+> -
+>  	dev_set_drvdata(&chip->dev, ibmvtpm);
+>  
+>  	spin_lock_init(&ibmvtpm->rtce_lock);
+> 
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> -- 
+> 2.56.1
+> 
 
-diff --git a/drivers/soc/ti/knav_dma.c b/drivers/soc/ti/knav_dma.c
-index 96df3982e47b..a731d588e626 100644
---- a/drivers/soc/ti/knav_dma.c
-+++ b/drivers/soc/ti/knav_dma.c
-@@ -663,7 +663,7 @@ static int dma_init(struct device_node *cloud, struct device_node *dma_node)
- 	dma->max_rx_flow = max_rx_flow;
- 	dma->max_tx_chan = min(max_tx_chan, max_tx_sched);
- 	atomic_set(&dma->ref_count, 0);
--	strcpy(dma->name, node->name);
-+	strscpy(dma->name, node->name);
- 	spin_lock_init(&dma->lock);
- 
- 	for (i = 0; i < dma->max_tx_chan; i++) {
--- 
-2.43.0
-
+Br, Jarkko
