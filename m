@@ -1,98 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797925588;
-	b=fNJqlu+6j51ocrSUxKl1laHIdNi7oY13f5W6uZUR4f7g0oJQ57fT69GdQ+qF8F6ZnUJV
-	 co6J/NvwxyCPa5/CrBgqOWKzWON7F6sfp+X8uU0XO3eNuQbDTAhqzgVutn6HYGHMqlzO4
-	 HxGpE6Az+NCK5QXxSsknY4k5+qOEH+rsPsA9MIO/uHkq8rUmQtwxmodpQP7bSUKMqUMZi
-	 3SASqz78hU77eSy2Luw5KJFpzzNnrfiRx1VkHCgG8oHhAkFtLlhgOlr5Wtjiuqnt79Sbx
-	 2cUHeMlIiCVjbbbcy7x8MIT9IzePW8VJE5zm1PDfc7/pprC+D3OISeH03zQOWS+AbPg==
+	t=1797925632;
+	b=z+mLX4iZRQI9oJ16T5TcDW1IaytKNo8+p974BHHuDgHyekOye4WmpsHWO6Sp4vJ3xu65
+	 G5x91VGHNugTX5Saz3b8kq9xoxUt6UNvuNZMrIskiZ4iI4+1nLWLbtkZds2aZl+HnRB+C
+	 H58H7dvf4Fv5ZxKPOzEAU+Ao+W+mW+oKf13nrAq2FwtTZ7SLtizisUiNtFJuWvtwEyxvb
+	 O1IzZDVmsE1o9sTX3Xn6iXIN+H7n5dYNHiQoHuWY9emK5kfcs5qUI59PA6rMR+8iyY81m
+	 kzUOztCprrndlAKS/Lvu3N21lFJ7wmCQcW9DT8gma2dM0bY9evTvivslsDmu8WBwQXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797925588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797925632;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kdnVgn+ZAhpPzmjry/IMfsZPsVNkGa5FPGsGYhCw/LU=;
-	b=v0o/v7afcxlpftvaCdY8+TgRdXH07ZQchp6f6b+eKNznDFY3Cds3T8TV8TqjRlq4q23N
-	 8i8HkYbSFv7khyyW78AZweTioXuChpphqyL4r0kr0BV4Gztu9cY6ZnrmFx9MIVdCllXvN
-	 22HFQd6qRx7FvEyISXSHY4dhatpijJp1tnbgxVysj3r8R1hfiVRkO9Y57PFEwY3dbOMIE
-	 Oru8QoIC3B8cXd1GaKgW1zee0xQi04Wn/Y36rm0KGD2D57wlqokiZJW/KOP5g0m72u+v6
-	 WexQsU7CE/6FGb16tU3GMQJZfU2BGLksMNZsQKCAjRUs1XMzswosAqm35wTHXGCr4IA==
+	bh=iG7xYQq72AlE/vxGjqO9J35b+pmYY07veTJtAGtSkQY=;
+	b=jEMJZd33lyTghLR96k9m8ATVSZ2ABnDwr1JH02iXJKTFtELm1kmD1X4UxxIs/SxXuzS2
+	 mDvHFlyYgLMJHNIdZVtMBLVu5v8BoivmL2Lb9j9mrK6/byS/PdtfExuUY34VEqhlzaZ/e
+	 +ioO61zBoamyvkI0GQEj2JrQFqTQMqyea9mZyMi35j2JYQLNo8Q9yRAbjanyFcrkLqcxl
+	 RpLKMHWxYp4WMIuSBD81nzLbCz12zWi63ZyihdDlzg1ghIPAqgU8ER5dyvicTKSzbBl4m
+	 oCwQUEAARnR7reMQpXKasaMXRlDuJJiDvhOda6Akxmx+8ONvOtkU55nzABRbZO1jFPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FdLVJDx0;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Wt9lHV/X";
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75527606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:46:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75527606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 607FB606A334
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:47:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 607FB606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FdLVJDx0
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so5034505e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:46:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wt9lHV/X
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ec860521d9so335856f8f.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:47:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797925587; x=1798530387; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797925631; x=1798530431; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kdnVgn+ZAhpPzmjry/IMfsZPsVNkGa5FPGsGYhCw/LU=;
-        b=FdLVJDx0ihsnUYKQi39X0BxzIvo0u98AEo1hEqqauZy7giK8HB68Y6dFnqryYgfOfT
-         OiWqoZhgGTaalGRe4y+uTJF0DDOQrwNJgNOJQyAA59C7TA7HIHnCj5qGmiEvhIgaFPGr
-         Ux95o52QHL2848Q50xF2hpPByIV5ZiDHmB7iiT3YnV6i29LNn944WQwrSkOhO7k9x2yq
-         6CcdEriEGf6BOu/1lkYFlrL+FV8NxWOJWX0kDdD4uafcBI/yejuW5FCiE2smKNKbSF9H
-         9yCih61/aBGF4NKrn1lNlk7FTlsCphDznZy2w4tXk4v07rI1lTTPloPy//DUQXIa5J04
-         e2gQ==
+        bh=iG7xYQq72AlE/vxGjqO9J35b+pmYY07veTJtAGtSkQY=;
+        b=Wt9lHV/XYabdod4vzNFZPjQqRMlEGYv8No+cdHdOB7LehiZc+vCBXGdgmYkzvCI8f0
+         MiVFAI9yJ+26VKFn4YTROBFdny8OAod02ue5WjZVnoaZaWRGBOn5PtfOoFN+tIaAZXYA
+         3M65BPoXNPSMsb7feN9Co1q5R9lHir6T/uIalxXu+F3pVzZUy2zfcxsJ1Z/imrlkrLu5
+         coOW/TMRQVFxAmy3a9vfasv5Cu7vyr+XuT6RPuGk04z2lsbMjFJXeSdbW0WivoFZ/+v5
+         8k1hUvVtw2oGph8xvN60PFHMgSog77CkEAgqsPVZeHA0GASYIJ+boJrLGdJLoX61dPau
+         UPnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797925587; x=1798530387;
+        d=1e100.net; s=20260707; t=1797925631; x=1798530431;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kdnVgn+ZAhpPzmjry/IMfsZPsVNkGa5FPGsGYhCw/LU=;
-        b=dlNlg+gGp3UcfVzMZMyLCo7wNhqep1jB/GlHS9CDvM1YaImSGMXx7O8iZjPUYbr/w3
-         8V2ih+627czwJh/nPrcA25VzVy/kZS/q8u6dqSSiUP5ogFvIeQDzaeMZn+su9xOiDL2a
-         YdBoMreS3Ye2hPlaxp8pwLl4xl07oBUVJ1VH7vOEYIvoBJp4gHkr3+qQd9BqvxZCn6+g
-         KXsDmWyWDnYCfH/Nls3AAAXlt+Ee48OeVCqJdeODCagVotSJVVT2hOoUel6uc7XVTaPF
-         a6a6sKDQphQjosasLp7iFNtvkTGaYMsI7Vbw74TwZwCMUjcQfh641+AWpYz5V8l3W3nk
-         wKdg==
-X-Forwarded-Encrypted: i=1; AL+hErGoVCrEE5lckCmkpJcrO/+VcmHXAVIxkgidhtDLJORSpUMWmI3ABTjlicQvq8KreXTIY3uoFurmp4oVWo8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLJMgxWhAtpYSs3GY9Vvy09LsyDurvxfAXabFFpdR0Xk/s4Dna
-	BpoTTGgKWl821x054lmGTVDO/nBZPEKxZiL3InVXDTKWLYlED0sogX/L
-X-Gm-Gg: AZFdTZdvUmUJq1TPiP/mUe4GKMXtk0B39ddY03F3QRvK+ZeZFm8oCVSsJToaeglLzS0
-	p+h1Dc8y5746uTIbZ8i4aA+64x48VII95kc8pCNWlED+vws+MlwkxIx2PjtVviwS4rscZ754M97
-	KmLYPeKZ5uKXTsdItg1HTp/qt81yozau2UBqw0H8Wr2n1DnXA65sIUTklJUqvGKGvpcvpCsbiXU
-	5XYpPUcSoFOfgjwkG8z6h5ju9ueyZznTTxlFq/Q4WpmP797lT5j/03QlS5X5lHGQNuf9kFMG9R+
-	PNqwPknl5r893S6Uiqnxas2uyft5Q4BqoeguaHdX39Znmbe8a3ZzjfTmCO2rUclQjydwd6R8mt2
-	Q01KfP4aZJsI5/jnfGRzO1nyrjT4GHD+pEMQqZ68mzNxT8ETAPcaId7agjdcTRIEeS1zTyh5ztk
-	QUw+opE0e4W8LTDikShbVT3lfhzhBBSZIjL2wP67RhDmmx0p0odE7F0iMsyUw/mtt036kUXuf76
-	W/UyTHD7wVSXNRWsaJJI+yQR+GLCOw4Jk6DDeeWS9fdFUt35ZDhHoE7FaL4HiJwLv6h1+o5ONTa
-	IZKeMkMyCcQE5QaUeC6nqyOtZzuOYQ1Je/qLWswQXqzrlNPPauxRHmKz0j5+h2HvMUU2ow8JD/2
-	sAdqCKJ01bpqEvmgis1OrUTp4Rpo=
-X-Received: by 2002:a05:600c:4690:b0:4bd:bae4:b9cc with SMTP id 5b1f17b1804b1-4bdcf8ab6c0mr21383225e9.13.1797925586813;
-        Mon, 21 Dec 2026 23:46:26 -0800 (PST)
+        bh=iG7xYQq72AlE/vxGjqO9J35b+pmYY07veTJtAGtSkQY=;
+        b=dB/3839Q9YaghMHwRdY/eFWvoSpAAj/1t0rK4xK6lHoEqpT8SaDL54moAAsdyLCsCt
+         juJOmWrsE0IzZj/E865I7eo9LyYjaSg61RqSlDpZphlnOuCObHNHsI+qS7YpJ4GebC93
+         ySmCiJXbQm7+6O4TG1gqSIg2ePbbglJrUb7q2OEgptEv7l9wKHsiVGmOODW7cVpxo+fz
+         GmC+Rpu3wkktNa8mmeRht/dawUJ4NL2JBGRCae3TQuwxI5ZaG/xRAVXTmf6jSJ6QtiHR
+         ikDNwjW5+q/ojts0PZUBeY5KOhKQNwsOPQdIb/jYEPSpF3oxLAU/ZWQu4XBBxpg9vPfQ
+         LGng==
+X-Forwarded-Encrypted: i=1; AL+hErEPs5WcsHiggvpW3ctEmSjxtLrZU0bgZYmuAYov1eYWeDPKpJDc5kvMgs/1GVVV6RVNyiuRHnkc1oyRfiU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFHaLHLESYl1PYAbq6CpEdxud7B3U95AK39KY9A+1iIGBliDkv
+	As9oFzd1ZHHj6e70tv10LbFEHWZaGyk4I4Xrysa846MjSLR6RXFfTJzs
+X-Gm-Gg: AZFdTZfL6/dmACSzChLd35xgqqoUCNqDhxYfIWg97OkkZhAp4pFomTlNGrzqeG37nY/
+	Pmc7I+w+M11pxqX02GWZGOJMtJQ/57OZzT978GOzutFNSROQyIpv0VHJJs8akR9tlP0bVee2ybx
+	RofpGh5THlYrEiQIApzblpnhZMNMpJSBDsu/drQPAJu26hcSE9nX28mqAn+mK5tWR1SmiwtElXb
+	bS3w3jgy98nr2HlN8cgY31201NohIoHzgFumOMjATd/eWAbhp9puTD3G2Rf8iXCVEK3UqlsFJ/0
+	GR5WB9GozIVQr9e2Z9Wpo0u7dszAWVBJXw1OrCN0EPBnccQvyez5eihgyRd+izgNRkNlH4wwbOV
+	JWbc4UXoyzgac5tyATIQg8F4u1LY6WejM3iSR+ZmkvQe7sixIbWIQ9VID1qxUmtQo+epgrrQzhb
+	Jkz10K6HYaz7Lm4IFjLHrL3nZwNYCNwCY+e6tXwvlWZRnt04xdvYDD7F/cotaeXpXEzt1iHsKza
+	0FQTyGFb4ty8fXFBqqWvCYeUvDwQtf0m6CwLG1H/BKht42r9+M4MZOfFKD22e1sW0ucpVHaOY/m
+	lUwQ2WryJfaw60TnDNClu9aJm57aHsKzG//+J5iiiqx051ePYvUYlEQfS+yWVIKzq1WzD+2Wg4h
+	+LWi5YF+oVlozvkKRyPzF5f8dKg==
+X-Received: by 2002:a05:6000:2011:b0:4e3:a4e:4370 with SMTP id ffacd0b85a97d-4f00deea025mr1915284f8f.34.1797925630535;
+        Mon, 21 Dec 2026 23:47:10 -0800 (PST)
 Received: from raspberrypi.tail8df3e9.ts.net ([5.195.128.145])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d3a5f4sm217174045e9.15.2026.12.21.23.46.25
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm18540519f8f.19.2026.12.21.23.47.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 23:46:26 -0800 (PST)
+        Mon, 21 Dec 2026 23:47:10 -0800 (PST)
 From: Jizon S Arakka <asjizon@gmail.com>
 To: asjizon@gmail.com,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Neill Kapron <nkapron@google.com>,
-	Victor Krawiec <victor.krawiec@arturia.com>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] usb: gadget: f_midi: always set the interface string before binding
-Date: Tue, 22 Dec 2026 11:46:19 +0400
-Message-Id: <20261222074619.175142-1-asjizon@gmail.com>
+	Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] platform/raspberrypi: vchiq: Fix message and reference handling in the char device
+Date: Tue, 22 Dec 2026 11:47:03 +0400
+Message-Id: <20261222074705.175565-1-asjizon@gmail.com>
 X-Mailer: git-send-email 2.39.5
-In-Reply-To: <N>
-References: <N>
+In-Reply-To: <n>
+References: <n>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,59 +103,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-f_midi_bind() stores the configfs interface_string of the instance in
-the global midi_string_defs table only when one is set, and
-usb_gstrings_attach() copies that pointer for the gadget. The pointer
-then stays in the global table after the instance is gone.
+Two fixes in the VCHIQ character device found while reviewing it.
 
-When a MIDI function with an interface_string is removed (or its
-interface_string is changed) and another MIDI function without one is
-bound later, the second function gets the stale pointer to the freed
-string. The host reads it with the interface string descriptor:
+Patch 1: VCHIQ_IOC_AWAIT_COMPLETION releases the message of a
+completion and drops the reference held for a CLOSED notification
+before it copies the completion to userspace. If that copy fails, the
+same completion is handled again later, so the message is released
+twice and the reference is dropped twice.
 
-  BUG: KASAN: slab-use-after-free in strlen+0xa0/0xa4
-  Read of size 1 at addr ffff000001921e80 by task swapper/1/0
-  Call trace:
-   strlen+0xa0/0xa4
-   usb_gadget_get_string+0xb4/0x2c4
-   composite_setup+0x46c/0x6b60
-   configfs_composite_setup+0xd0/0x11c
-   dummy_timer+0x13d0/0x2b68
+Patch 2: VCHIQ_IOC_DEQUEUE_MESSAGE removes a message from the queue
+before checking that it fits in the user buffer. A message that does
+not fit, or that cannot be copied, is never released, so its slot
+leaks; a too-small buffer also triggers WARN().
 
-Even when the first instance still exists, the second function shows
-the interface string of the first one instead of the default.
+Both were found by code review with an AI assistant (Claude); I have
+reviewed the changes and the reasoning. They are build tested only
+(W=1, arm64 defconfig with VCHIQ_CDEV) on top of mainline (v7.4,
+commit c912c0c963de). I have not run them on hardware, so testing on a
+Raspberry Pi with the VCHIQ firmware interface would be welcome.
 
-Set the string on every bind, using the default "MIDI function" when no
-interface_string is configured.
+Jizon S Arakka (2):
+  platform/raspberrypi: vchiq: Deliver a completion before releasing it
+  platform/raspberrypi: vchiq: Do not lose a message in DEQUEUE_MESSAGE
 
-This was found by code review with an AI assistant (Claude). The KASAN
-report above is from a QEMU arm64 guest with dummy_hcd: bind a MIDI
-function with an interface_string, unbind and remove it, then bind a
-second MIDI function without one. With this patch KASAN stays quiet and
-the host reads "MIDI function" for the second function.
+ .../raspberrypi/vchiq-interface/vchiq_dev.c   | 57 +++++++++++++------
+ 1 file changed, 39 insertions(+), 18 deletions(-)
 
-Fixes: 1c93738177d3 ("usb: gadget: f_midi: allow customizing the USB MIDI interface string through configfs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jizon S Arakka <asjizon@gmail.com>
----
- drivers/usb/gadget/function/f_midi.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/usb/gadget/function/f_midi.c b/drivers/usb/gadget/function/f_midi.c
-index 48cda3439..a24a0a88f 100644
---- a/drivers/usb/gadget/function/f_midi.c
-+++ b/drivers/usb/gadget/function/f_midi.c
-@@ -888,8 +888,8 @@ static int f_midi_bind(struct usb_configuration *c, struct usb_function *f)
- 		goto fail_register;
- 
- 	opts = container_of(f->fi, struct f_midi_opts, func_inst);
--	if (opts->interface_string)
--		midi_string_defs[STRING_FUNC_IDX].s = opts->interface_string;
-+	midi_string_defs[STRING_FUNC_IDX].s = opts->interface_string ?:
-+					      "MIDI function";
- 
- 	/* maybe allocate device-global string ID */
- 	us = usb_gstrings_attach(c->cdev, midi_strings,
 -- 
 2.39.5
 
