@@ -1,131 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797917823;
-	b=m7sdQc0un9tFjPW3JkxjK7dAKLv5waEzkWjUKEWGbljliHaSGBvwAFcKVhOu246eBw1F
-	 2XZgHuHhgycSrbQxHcpywEL3qKhcip57n34z8RdSK82hTglC/hp7Zj5rQ4ADGlBrz2IVU
-	 WP3Gjen24HFVurNr8xNtMhcofpjpcNtIInw/9xufI9c0cStk80AEZR1WbZkEOXAeXcs7/
-	 HO2blZhc+4tSZQdQDIzsu2smuMocztTQON+46g91P09HbUA4J7Xa25Dfs/vUH/L/utZSZ
-	 /Dx+ECqcyKTuJ2N+KPfa9Ubruh5sloPrmhOu9JMcqzNaohuzslntum3BR4HSyZZx/Uw==
+	t=1797917906;
+	b=sWstdGFNq5XakqBME9tD2uzEEDXnP+j43G1PnAt69SMHYNBygToBQl8fZ1+E03jlwto4
+	 YGgPB72/0NoRhbKLDD8JM/3aC3SkYg4kQSjGHU3/4Gi5FLh/iXZeI+vm8q+7hbZULYcpc
+	 Jcdmw9O0QqgfBpPVQJ+7rbPFXUOixijyz1VY0DGBuMxWAHjIlQie7It+j7lVn/Ftn1I/3
+	 XHrMy47sNlyDydWiJaoSAFg0N3dsTd19rmpRa8iKgkTGq4otsVVthByuFDgbve2rbRxBZ
+	 d4h/oGrnAduxgE6i68aZXWM6shJexjKiRISjTOiF1wQWnSb1tvR+s2xTzOkt8h/sJdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797917823;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=sKN/c/QCHaZ04+gZ/cDctZN/QwPytZcJ+fuGriiEmWw=;
-	b=HWnAc6HoofHX/mOgoQwN7XTCUXVlvQHozxPoqCU3fqKMu+Oe9WTZ/5IJ1JmA2KeE2lk2
-	 zZcxjcaBIZQF4XBXtPGY2lcshdnTkSVIazOubbo+YJJHDVqSZyUPs9xJmZ4CsvyUpd1L0
-	 c3ZX6VKOCr6QLJwQ6qOjte2XY8Y71TG5oG7Yrw0NllFAhm8Hw5cpy7j6tZgjx7JSVX0+a
-	 aGytZYkUdlkO+YI39lSNcNyQ8wS8Qcl3kuxJoa5otCS8OZVaKVYdYGmOBhnBmiT3VQWWd
-	 HsXeT8ma4bUJ8vpQQTPqK7wcoTNH3GoWVeretreI3HMUuN8gag0ygO57WQrnLlyU0ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797917906;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=INoBPG0cPqBh2MWEJEeX1zzyj3QDBXqEFgMOXuvTb6A=;
+	b=jzbyBTPxOa91yYoZHsdAm0QcRJ4qng+LvZ9o7vZpQa9RBjb5uyLaNutOgF9sT7YSL6JR
+	 4fzZQ36NuWAQhvtaYsRL+Gnyvo6ocn4Wrmc2yFTFa7cSjFo61KM4L3N/adqHstOvxHa2r
+	 5k7UyL3VHK9qnBjOSJk5cTlyigxtT+0XXOuvG1UPo/J6mGmx3GfibDHCdxtFmSqDXqOlb
+	 jBtXktaZMkv1AazzK7c+4/bzny7w2WKhaldYNXkBK4QAF88jdmT9d7FDMiBTE99LFMJwQ
+	 +v3l+elwOetNvaYhWffB8llWjJpIWfFvoRf28wpbfTt3ekPfgHXBtUyJHBsDHX1Ls8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gahingwoo.com;
-	spf=pass smtp.mailfrom=gahingwoo.com;
-	dkim=pass header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=ew4zNZut;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HnBj52fK;
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jZG13Gku;
+	arc=none smtp.remote-ip=91.218.175.174
+Received: from mta0.migadu.com (out-174.mta0.migadu.com [91.218.175.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2AB3606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:37:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2AB3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gahingwoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gahingwoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E920606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:38:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E920606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=ew4zNZut;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HnBj52fK
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.phl.internal (Postfix) with ESMTP id 1B6A5EC02A8
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 00:37:02 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Tue, 22 Dec 2026 00:37:02 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
-	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1797917821; x=
-	1798004221; bh=sKN/c/QCHaZ04+gZ/cDctZN/QwPytZcJ+fuGriiEmWw=; b=e
-	w4zNZutDGEqdjWIJS8mc1/fBojio9ECJEhS6+sneYwVmj+tdO0i8es1aaqV5XL7r
-	vbx+acEv8CTDrh+//LprT+Ys8ZcFccs0atbDeu7eiqQvNpPvaweh3dIzVJ4zpwAG
-	xcyBOdW7jQEf5ssESBx4HchGgLolWJHIh+/2anW9AcknzHKlr2h3uex1OJYpgRTU
-	HNXTnKwg8NzR+GcpfJXrXRShwkil/3yRDn7A9biiAwe+Pe1LlabAu4LsD/m+Ydzo
-	VIFZELvNrYJTaw1HTQPwUgM4+9kTQpkvHkIDh8tcGKvXVUcjzfZLayLb+YsbZ6QS
-	xlrOCCYSPCa6fqYJmCCng==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797917821; x=1798004221; bh=s
-	KN/c/QCHaZ04+gZ/cDctZN/QwPytZcJ+fuGriiEmWw=; b=HnBj52fKGpgbFgwmX
-	eiEWI69P6fLo8VhpQZ09jmCLR47Imm84p/MwBSOHkNz3Lu9Q1F6pbyTqRCbbd/EZ
-	ZCqzSAQ3GC4dagrWIlr6t6Csv5SWc234RbeXUK3gBw37gic68YB5AdzM38lRt2Gn
-	VJz69+sJCaUuSqmRpKmu8W9Ifk2ZTsILXzqLwdWkDhUMLu5jwodvmZvaYpEvDzOj
-	gsqvyIK9rf9/ZHu/3vCxANAfBRYg80DEIAzKlGd8UOjek5Z6kee9j5EUIQYNTgAD
-	q/MbiiTy+qdCK7v9LJxLzTcAE1sQMzTftMS5wmM9B9IeksTJ1EmfZjx3SfTG+X8z
-	SL5ZA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=gahingwoo.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797917821; d=gahingwoo.com;
-	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:eJVaTmVkEmjKgrIX34oTbzHGl4z/E5AfTq0mSER69Wo84Ol
-	Xs9MK7B+OyP60Xkth6IpgNJIlTwcUTBKUmdO68SazenWUIhJonxFb1NYmoifbBNX
-	4WEg4TSPlEM96J7y1k+Ep6wja+iJybETs2IGadKKqFLd14JnZsxyNwzxwnwDw9UO
-	1aqKqIiuCt84YWztmBrhnL+56iyUEOpYz0H9D69H9vm5guZWJ/4JRgmiF/FKCPEd
-	M6wtwJaNNCr+WjIfpSI+hGVgNgZpLEP9ojE2irBaBA3o8LjZL1ALzpjMqEn03+4+
-	512U8nrppLk5w/TIc1r+FGO0e/2OcdP9yjCDHtQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:R4rv8JmpIZl944yXNsvgky9XWNm9UjDmm16a1snRIJ0=:sKN/c/QCHaZ04+gZ/cDctZN/QwPytZcJ+fuGriiEmWw=;
-X-ME-Sender: <xms:fQwqa67cb-r0q83ZiS_uCQL3pPKCCI-wMa_ycPfMQ4RJ-oXqlrcnWA>
-    <xme:fQwqa0DbCOl4yKAKSCd3AsyLRdXSxpTWpZ_H9YXAzTf-7ePmr1y8C794W4plT20oJ
-    2WusXLM6iPUxaEP2cqziQrqDyhwVVNHoU4nOr1PuEM1kKIoBrIhm925>
-X-ME-Received: <xmr:fQwqaw7v9VPAGRu89jzaRI9i0qJioffyi2GRSYb7gkNWke1hC93e3nYCByVCGIdDA4m87V0ajMLi0aLwr4kZCKH7N1PBOVbpynorxrFEEQ>
-X-ME-Proxy-Cause: dmFkZTFuhZnPc0uRJE3+b8OTlsYDAKq1NVRNSWoLMTzJvbyPGuWC1DfUfcrzEMGOhcjIc/
-    +j1Cn18TqZbu4JtCBff1VM3/Yokqqs/noKOknltmPwSdbKTr26sQfiCkJkAGziHhMT9uSB
-    wbquLUO30YR81or/QhCsyyM9QkcM5BawUJTpnr2BmKD5dGlVNEE7T5vJfI0YrCJLQimUA5
-    6NVgc8HO5VN5uX0tei8aT2RN2BcR6baCHg8wrmeaXo34mYISGB0s3Qrl7g7mkEbW8JDtQh
-    R1TW0rJgm4fBgrNzkjvRotIrf36rzAShRP2fsuou1WqMkaWIPCblZLXfa0bG0bsZO7zZN5
-    hqwQsbF/p6fZz5i4yAnVdwrzjUSn2X/XDLFPZ7expElZzHxcbmEsmRgc5i8jYmre4ybTrQ
-    0keZ1xDAb/CUPBnYlx2c1nF5SQ7LYf17zxthZd0Vu/0bcJ7M7Q0cvU/aIUhfNeRDuclpvn
-    DA7dqYZXZDFnk1Cj2q892LsjTiNeShkwxr77ZnuAdQ0hnMUWf6dqGdoOaeETuH/6WwPyue
-    zP8w/pF68xJYuQpzD+VIRLhzxaD9vgYlim9RW4R+yA3Znzwn2D90U5q94zTMjuREMVr9Hl
-    pcSXmco2zzbTTkI0Ru7CdlM6TfURRAjF8aa8MvX0uial+MRwxsKcNWunOHXQ
-X-ME-Proxy: <xmx:fQwqa9v8K-bLVA4Irqj7S_TiV6QpKIYLTxLGqubFNktklYgQVtGQMw>
-    <xmx:fQwqa16PMqWtatngxCJ3DCvCqQWkeEuVZ31nblzmo1QEUtE6DmkZEg>
-    <xmx:fQwqax2EKAZtAqgmDOBKg-xd71IhpVCJiAL6BJFMhWWxxOrgMrHxvQ>
-    <xmx:fQwqa4jBWCqIQMJ6UY-8Xe5g8kac72_c3LjzFHTXvxXNAtiDVfVfOA>
-    <xmx:fQwqayeh_IU-H0Khrx1KRkD0hIMMFzuY15zJwEY89x7Jz0FYqvTpduvN>
-Feedback-ID: i7a5e4b5f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 00:36:57 -0500 (EST)
-From: Jiaxing Hu <gahing@gahingwoo.com>
-To: Anton Sovetov <anton.sovetov@gmail.com>
-Cc: joro@8bytes.org,
-	will@kernel.org,
-	robin.murphy@arm.com,
-	heiko@sntech.de,
-	tomeu@tomeuvizoso.net,
-	ddrake@baylibre.com,
-	sidong.yang@furiosa.ai,
-	chaoyi.chen@rock-chips.com,
-	iommu@lists.linux.dev,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iommu/rockchip: Disable paging on banks that still page before a force reset
-Date: Tue, 22 Dec 2026 18:36:33 +1300
-Message-ID: <20261221.reply-iommu-banks-anton@gahingwoo.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CANLiQWot44KOq8A8dQGt0JNoX=BvH2T+HryMEV05qC6iLydidA@mail.gmail.com>
-References: <20261123235154.315460-1-gahing@gahingwoo.com> <CANLiQWot44KOq8A8dQGt0JNoX=BvH2T+HryMEV05qC6iLydidA@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jZG13Gku
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=8HzpeWB1zbrae4AQhcgmjjfX0zPNvkHKV5h0YiSY3NY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797917903; v=1; x=1798522703;
+ b=jZG13GkuKKbqvN6nXrpzMhLZr6Gy8difQAbojxcSFGHApQda3GkSDMngi2DutmO9i0DJokqC
+ alcfX6d/VKut8CL+Hp+dBsdVtMrfyxm6tvub53yEWmg0FVPhD5BdymSVzwJcW594Celws0XbaRH
+ ldU7tUoj2YT3I899Y2j9gw2g=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 184e6b4054604f89;
+	Tue, 22 Dec 2026 05:38:22 +0000
+X-Mizu-Trace-ID: 184e6b4054604f89
+X-Migadu-Flow: FLOW_OUT
+From: wen.yang@linux.dev
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Ong Boon Leong <boon.leong.ong@intel.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Wen Yang <wen.yang@linux.dev>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
+Subject: [PATCH net RESEND] net: stmmac: fix TX ring use-after-free during XDP reload
+Date: Tue, 22 Dec 2026 13:38:01 +0800
+Message-Id: <20261222053801.145181-1-wen.yang@linux.dev>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -137,24 +74,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Anton,
+From: Wen Yang <wen.yang@linux.dev>
 
-Sorry for the slow answer.
+stmmac_xdp_release() frees the descriptor rings  whiile the netdev is
+still up. It calls netif_tx_disable before stmmac_disable_all_queues,
+hrtimer_cancel, and stmmac_free_irq, so a concurrent stmmac_tx_clean
+or stmmac_tx_err can call netif_tx_wake_queue after the  queue was
+stopped. stmmac_xmit() then writes the freed tx_q->dma_tx in
+dwmac4_setr_addr()/dwxgmac2_set_addr().
 
-On the RK3576 the MMU fails first, and only after a job timeout, which I
-force in the test. I have not seen a job that never runs there without
-one. As you found, this patch does nothing for a single-bank MMU.
+Move netif_tx_disable() after NAPI, tx timers and IRQs are stopped,
+and wait for in-flignt XDP redirects before freeing the rings.
 
-I have never recorded bit 0x10000 in INT_RAW_STATUS, so I don't know
-what it is.
+Fixes: ac746c8520d9 ("net: stmmac: enhance XDP ZC driver level switching performance")
+Signed-off-by: Wen Yang <wen.yang@linux.dev>
+Cc: Kurt Kanzenbach <kurt@linutronix.de>
+Cc: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
+---
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Your symptom looks like what I found on an RK3566 (TaishanPi 1M). It
-counts the command stream in single entries, while rocket programs it in
-pairs, as on the RK3588, so the PC fetches only half of each task. With
-that changed, a 1x1 convolution went from a 524 ms timeout to 0.6 ms
-with correct output. The fix is 6/9 of Midgy's series, worth trying on
-your board:
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 889e3975fe1c..e4d243ada248 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -7354,9 +7354,6 @@ void stmmac_xdp_release(struct net_device *dev)
+ 	struct stmmac_priv *priv = netdev_priv(dev);
+ 	u8 chan;
+ 
+-	/* Ensure tx function is not running */
+-	netif_tx_disable(dev);
+-
+ 	/* Disable NAPI process */
+ 	stmmac_disable_all_queues(priv);
+ 
+@@ -7366,6 +7363,12 @@ void stmmac_xdp_release(struct net_device *dev)
+ 	/* Free the IRQ lines */
+ 	stmmac_free_irq(dev, REQ_IRQ_ERR_ALL, 0);
+ 
++	/* Ensure tx function is not running */
++	netif_tx_disable(dev);
++
++	/* Wait for in-flight XDP redirects */
++	synchronize_net();
++
+ 	/* Stop TX/RX DMA channels */
+ 	stmmac_stop_all_dma(priv);
+ 
+-- 
+2.25.1
 
-https://lore.kernel.org/all/20261221115702.99742-1-midgy971@gmail.com/
-
-Jiaxing
