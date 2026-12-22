@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797955712;
-	b=N4iovxLC61ktBuBS6wUGsYPUJL7gLEWQg+Fu+OfpsLT/ICp55FZInoElX5hd7yAIREpO
-	 rbLGaBqHqIMcnNDX6s4ydkMI+QB2sb+5ZWtRJ4lfCH/lApVMgDV3y36GCC52DsmV1J6zH
-	 ryGlolLso1x2ga78W8i7KpP5/GNX+sh7NRWAIgGRYh4bEUL1kYS4G868J94n/NpSGIx7D
-	 5EZY2uivGay0RixL7xF6usGpLpTQ/yFMuOmz09q+YGdseG4HF65QgG6lrHnedMUVgbc/S
-	 /3dNjX4PsRj2YlSk+HPGlrasjDK+UfqTbJvY2V1jT2ltSQTHOlymSU9j9t3tvHwHYEQ==
+	t=1797955708;
+	b=H00l3Wn305O2sO+JhPku7MF+4M6NvHNFa+vHAOJgJ/sgQwrWhPV0+6V/VN54LWZh0BV6
+	 KeXwp1btOZmxekqX7didpdfxCsgy2HGpNsu+MKwYR1OWpw7A9PujgkOp1VJlbFWzP9Phr
+	 vhOjWzjVyTTQ3bvY0+QFpvkre6OmprT37cTfPIxdBPZM8+rUe86Au3/sbGMrCnQP/G5+D
+	 oV0Kf4flQf0i8oom9nq+7gn7Oh5QmXMzOpwQ9i6DYdDdzBuzcu+9U50tNfWn9VCyOpBnP
+	 eePKeQYmvndp5XIXdKq0klZnd0nyaYm2i/fWNRVBdtAQX4hg67WNVuNfz/iZz+O+08w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955708;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4XDawZVSZXdiJH8tbKsEGV1fflSuiXraG0rRwty9dlU=;
-	b=qeU/o4kI6pnKdi3ImWSNCcw2DoD7Js9lqz9jigfGniXXqN8rFJtsu3i/wd59N4Thtkgd
-	 wM33LHYGZ2t7bNXh53btxM8c+j87q6TWSYF73kF53hiy6OrhjvVg8xbRsPbdzg1rOJP16
-	 UZx5rwEF92T/IkKM0tWj9aviivSS7gM83UEPc4qZKZ275hgKG9KZPXroMi8hOS3yyVOEa
-	 q/dZY7slJwthIS0ngwL8XCIlAxVvmJfx/Is3IEWYBkAq9FifCvx1GfIVXDPz/SLuia4U6
-	 h7VeS0ip4q7jnWJvoGKjPqewP/1IUECz6Wb09r4xoOXG8M58ylZT9hwqO8q6wAn3wHw==
+	bh=6VSFId3TJg0HfsSvrECqMOosPAMmWMM29v+A5OXKFwk=;
+	b=5L1/lR0gkVC813+cho8f+/YGyPinLtCNuXYXMppH/PWP4SaNRg73vQgRcbyiF1r6dGIy
+	 Mcb3v8vcOLkDkCp3GFOors83HUTu/dlnviEgrw5NOQdi93WlRDuUOgGAGA2Zs8JgGIWhz
+	 G30PZ0zH/bT/syoZK/tmn0f8YBsmHOEaQPjqFXqvbWx1DFGhMnXyfdE/k6KCl0zTnkAPy
+	 phGk76utexYNsDEJ7qU7ZjCGSa+DGZVnvBwII5gAImqJlQ6b6CazDJR23wUv485m5yy26
+	 q7Oz2gN78k4srHJd8Q4JvOZVhWako5PSCM8GVla4nuHPuaGeTLXAZBfUSfttDsTRpYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sp3pYrgR;
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P2elJqyZ;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6478360A5BD1
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:08:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6478360A5BD1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAD06606A688
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:08:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAD06606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sp3pYrgR
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so1026190a12.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:08:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P2elJqyZ
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c59a1620ef2so164404766b.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:08:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797955711; x=1798560511; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797955706; x=1798560506; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4XDawZVSZXdiJH8tbKsEGV1fflSuiXraG0rRwty9dlU=;
-        b=Sp3pYrgR1yXqDnbZiGuRghtJZtjx0/SLCw2565+JkSnzIl5Dwlsxq7ZeopVxOPEYLn
-         pJDlEF52rIFfqucYFRpxBEwPqaetYnly3ZYAnzCwD1w9YOsPP0y7GwOm2/US8/IJBmwx
-         4KK3A7fUwkToDmCYQIO5OhPEXJ/IQSLK5NOiNWVC4Jh5iirTQYWPjjt1QfcW3i3+kFyK
-         5wMb0qOAe3rmK5ZrShRsXKTY+xhIOebMRBVOexoGTL1inE2rrsfpmuIlTx//F3YO0e+l
-         kxD8BUt94IcxYkdiTPkgfcpJCw/chibwNLqmbcXjOQx0Tr35MdTmoO9S3ZelGk1VLCYW
-         xXng==
+        bh=6VSFId3TJg0HfsSvrECqMOosPAMmWMM29v+A5OXKFwk=;
+        b=P2elJqyZkqFstgJM8KXcKtgkRhsZOMMOgtlYyKJTXgGqDqjRgDgCRuGLeskV6z775a
+         JAPk6l6PU8uGgei8L2pFa2Gz93u5cD4sjXRiYtwVUXW/XJoMp9kwHBqWCB0cFNu2x2a0
+         QaEgHLu64iihnP794F8pT5ZusN52SFtS0e0Es+fs/tUCgJcDbYU4En0iULEUfJH3+xNB
+         1eyPcKRiNVXshVTrOqnTNzgFGM/a8EZUye8pOioYDsCV9RLLCVpz0ShSO++pfnh4e/Tz
+         rdDjozGhi600Zxl7/OwC/G1B2+rTfil/9Iyh1eGxoZYVYBUaPHcfH+KkCZEtzmVxKt8Z
+         rRhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797955711; x=1798560511;
+        d=1e100.net; s=20260707; t=1797955706; x=1798560506;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4XDawZVSZXdiJH8tbKsEGV1fflSuiXraG0rRwty9dlU=;
-        b=aolNTsslgSG5mYI5NcPFJi32XSZ+FG64fvCnnEwN+d8g2HWWVzOFsRhXu9944GisOR
-         nyL+99ODwyJyuqEwokuapGosb4t4EBXPkoN5nZmVkp09m7PS9TCYV5EWhJ2v4f3ZP72H
-         fpTzpvYe/dEV191T0rn5nVneK3gRZALjKMdzIcaHetvswDpJuaM5qSyts6cmSp707kPu
-         sfu7Whu7AsU/E/7KjV3qRrny0dMysz92FMPXggHovg7bu3n665OiopvQs2ZFYK8qNH0L
-         qP2OkEt0l4K8SlCQfHyO/5yr5joXpZlgIoNfgeZeRCFtmph1hrxxHHfMBGQxsDgHCII1
-         bvxg==
-X-Forwarded-Encrypted: i=1; AL+hErGnuWIIM6whapZWXpe67eNnI+WKoRSX1lnuuhh2VA+2o26d1IhYI21Tg7q7yjRcJcGpgkO61ElergatNPc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEaVQY+x281TBB+RrkEAnOd5TAF07O3fTY5CITdybG5TibdDeqV
-	P5zASDpsqLDP3zvae1UkXUTIS1aNcvdEp2r5k67NBMshR3GiUCnNN9sm
-X-Gm-Gg: AZFdTZepDFY3Ki8DkSZh1IsJqKaOcVN43HMMrAAkrvwjcWhXDb2mFMCEkpe1PjnEidH
-	9nWw3KgFg+8fuKzVBnVJL92t0Sn/Yxz7OJgEi6iKmji8+Cxo2i1VQREZIIWz/sUXa710o9PCdbM
-	qZCiqRSiGq4rOwh9SraIWycHxgn8PWc3Ln9OhVQLvhts0uWx4NTffFB6QxSrsdv6a7ZemOh876U
-	zY1Ebc7euiGSvt2albtO1I8cKNhgdfIrzU13ZsqkGsnbrRiip2FNvgsl9CCd/Z4vZ0NBtctAJ81
-	5+fhnaLwkQTzBtER5+J1RMyHAM2QLRdBMJ2r9bc+6hDpJu3E2eVoAGvvNjgKAv1MMxxbK3zoaX2
-	mkWMTY+tHjJhxB0uq9Z1ZLCLF/irIXMGKuXBJ3NyzFbigM+U9B4jHz4pl4m20Ormdlz9lVdfXvV
-	Gq/1v+TO2VtKaJtnn81xcGbq9qY9DsUrZdwfyJxOy/GQelWNYnLmMr9RlZok11xRyBc6PPF0Pr5
-	mXPRYr4yZx9rxVHo0BkV0v46Mms36tSvopaJtJsRX8c+9hXJvufTbEwiPEr33DrxhlHcZFLoZKC
-	Av3jHoaXH2k7FRRk9hKEeejbWpYuWADhh/Nnynj3X+6fdDJnQV0jP2WrEO04F5H5FnetWTJnl/Y
-	M
-X-Received: by 2002:a05:6402:11ce:b0:6d3:e9b:f3a5 with SMTP id 4fb4d7f45d1cf-6d30e9bfc30mr1310632a12.39.1797955710831;
-        Tue, 22 Dec 2026 08:08:30 -0800 (PST)
+        bh=6VSFId3TJg0HfsSvrECqMOosPAMmWMM29v+A5OXKFwk=;
+        b=TtyuJW05OE7xCDIFOeS2/ZXWz4JlN3jtUz54k2DJ1JZAcIoGxjJMXi1bp1abwDwdsK
+         8yPGuoL36UIRCxPnakBFcd0c+k13qdmqD/A377B0iKojrD6VwR4bbmhleeONVIUXJY/3
+         ASzLD5zTBqLcYmw+msKHRVlu+IpLTUk/vPYFNqI2JRN+AXDzFXiqPIDr2oVX+ZUf9+VF
+         co+tooBUIie9SdS4+liL/DhKB9yK4wdUXFDyLX4iA6ijb1uRDQSs1A4KMnQcyDjJveRi
+         Xc+Xy0pVqB+sewmKZUXF4nmQHYokJV3jqEzAcBs9LajjOOwsbdxGPzXL6XTdgdcbbRXm
+         Pg1g==
+X-Forwarded-Encrypted: i=1; AL+hErE4am4Axe86uiCSxL8GUMtYuZq6ksHQPIhoJ4ijWqQRTrgwpsWSKCox50Xo0EBzl7H73TWP8QPyQXQUBKI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHn2qC0meOPsGAYpyFDyERzK1V7+Ahf74H/5TLUNULIQE+gdCUY
+	66awwY/AvzrmfRvDJUe0mfgQD/FwpH5DGu4s1TTOAhxLNpwv4Xx1gbtL
+X-Gm-Gg: AZFdTZfXeJpZuqBMpQMQERvdkfOdEJiKToJhO/rU/iSgsPBYPwvzTjK+H9gm/Qz/QYt
+	jCa8JdEKS/DeOMpE4baLCfDXbxi3s7gXSPhQvyBj/8dBOHzXZ76rQE9PbkMUEE/DLSsbmUflG34
+	29ngvTELkbX1yAPnGsOsYA1fULl+YEFVxA1MzDurMzVZugPBTgwc4T4zrwmdlmCNnmt3umFQS8M
+	iw+1BlOfcufQO2RP/SsPb+qbTF5fXxSN9Adx4+2r9i7w1oOhaB25m1/9aVzDXJM6hTPrRUwCEn1
+	BiDD3Uelkof0QxZxHKnKsHoSTjqFlmQZMuf+w+FPuNVsy956A7bKuwkTbGMEngmRPt26ZUP8N34
+	xr3I1UHilq8rzCVBIXexs7YI2qtTTUvWdZuOtOXE+NcodRMJCP19yqkPWzlPpUkHPrD+lvDt8yC
+	ywo7rQi2ugrkIBNrBtc2C1SwZJhZtZTGidrIr9yY+4KHp6eLGc9V6Ht4cnrkrCKI6m3TE4UwRbl
+	vhBywoA1Qjm/lweeOCuYHh/+QrQt4bZZ5K1I2HsVb+7CDtNnAxdmJsFxtXK/F3svVZe/VSCZab7
+	Q3IhpiUz6zdydiAouUQjvcNZMeEpk5b71A/hWgyc9PyF5Q+tTglMvCMquTWhecfl+a77Q6xKOjL
+	lbA==
+X-Received: by 2002:a17:907:1611:b0:c52:bdbc:5860 with SMTP id a640c23a62f3a-c59ea7c03ecmr181857966b.12.1797955706105;
+        Tue, 22 Dec 2026 08:08:26 -0800 (PST)
 Received: from kordpc.lan ([80.248.138.39])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2c935e5a7sm793765a12.18.2026.12.22.08.08.30
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2c935e5a7sm793765a12.18.2026.12.22.08.08.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:08:30 -0800 (PST)
+        Tue, 22 Dec 2026 08:08:25 -0800 (PST)
 From: Kordian Chmielewski <kudzo51@gmail.com>
 To: linux-wireless@vger.kernel.org
 Cc: Arend van Spriel <arend.vanspriel@broadcom.com>,
 	brcm80211@lists.linux.dev,
 	brcm80211-dev-list.pdl@broadcom.com,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH wireless-next 13/13] wifi: brcmfmac: pcie: add the BCM43684
-Date: Tue, 22 Dec 2026 17:08:16 +0100
-Message-ID: <20261222160816.946121-14-kudzo51@gmail.com>
+Subject: [RFC PATCH wireless-next 06/13] wifi: brcmfmac: pcie: ring the doorbells of PCIe-IPC firmware
+Date: Tue, 22 Dec 2026 17:08:09 +0100
+Message-ID: <20261222160816.946121-7-kudzo51@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222160816.946121-1-kudzo51@gmail.com>
 References: <20261222160816.946121-1-kudzo51@gmail.com>
@@ -102,47 +102,359 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Everything the BCM43684 needs is in place now, so add it to the device
-table. Both radios of the TP-Link Archer AX6000 v1 have this device id.
-Broadcom's driver knows others that depend on the band, which I have not
-seen.
+PCIe-IPC firmware answers the host ready doorbell by enabling the implicit
+DMA engine of the PCIe core. After that it expects other doorbells:
 
-The driver needs the firmware as brcmfmac43684-pcie.bin and the NVRAM file
-of the board as brcmfmac43684-pcie.txt.
+- For most rings the indices stay in host memory, but the doorbell has to
+  tell which group of them the engine has to fetch.
+
+- The write index of the RxPost ring and the read indices of the Tx and Rx
+  completion rings do not go to host memory. They are part of the doorbell,
+  which hands them to the hardware accelerator of the rings (HWA).
+
+Wait for the firmware to enable the engine, and then ring the doorbells for
+everything posted so far. The answer took 35 us here, and Broadcom's driver
+waits for 5 ms at most.
+
+The ids of the flowrings start at 2, so they overlap with the ids of the
+common rings, and they do not fit in 8 bits. Give the flowrings their own
+callbacks, and make the id larger.
+
+The doorbell values are described in dhd_pcie.h of Broadcom's DHD driver
+(ISC license).
 
 Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
 ---
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c | 3 +++
- 1 file changed, 3 insertions(+)
+ .../broadcom/brcm80211/brcmfmac/pcie.c        | 192 ++++++++++++++++--
+ .../broadcom/brcm80211/brcmfmac/pcie_ipc.h    |  23 +++
+ 2 files changed, 201 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-index cc4bde5236b5..40986c83764d 100644
+index 751dfff12064..07e788f14e3d 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-@@ -71,6 +71,7 @@ BRCMF_FW_DEF(4365C, "brcmfmac4365c-pcie");
- BRCMF_FW_DEF(4366B, "brcmfmac4366b-pcie");
- BRCMF_FW_DEF(4366C, "brcmfmac4366c-pcie");
- BRCMF_FW_DEF(4371, "brcmfmac4371-pcie");
-+BRCMF_FW_DEF(43684, "brcmfmac43684-pcie");
- BRCMF_FW_CLM_DEF(43752, "brcmfmac43752-pcie");
- BRCMF_FW_CLM_DEF(4377B3, "brcmfmac4377b3-pcie");
- BRCMF_FW_CLM_DEF(4378B1, "brcmfmac4378b1-pcie");
-@@ -115,6 +116,7 @@ static const struct brcmf_firmware_mapping brcmf_pcie_fwnames[] = {
- 	BRCMF_FW_ENTRY(BRCM_CC_43664_CHIP_ID, 0xFFFFFFF0, 4366C),
- 	BRCMF_FW_ENTRY(BRCM_CC_43666_CHIP_ID, 0xFFFFFFF0, 4366C),
- 	BRCMF_FW_ENTRY(BRCM_CC_4371_CHIP_ID, 0xFFFFFFFF, 4371),
-+	BRCMF_FW_ENTRY(BRCM_CC_43684_CHIP_ID, 0xFFFFFFFF, 43684),
- 	BRCMF_FW_ENTRY(BRCM_CC_43752_CHIP_ID, 0xFFFFFFFF, 43752),
- 	BRCMF_FW_ENTRY(BRCM_CC_4377_CHIP_ID, 0xFFFFFFFF, 4377B3), /* revision ID 4 */
- 	BRCMF_FW_ENTRY(BRCM_CC_4378_CHIP_ID, 0x0000000F, 4378B1), /* revision ID 3 */
-@@ -3642,6 +3644,7 @@ static const struct pci_device_id brcmf_pcie_devid_table[] = {
- 	BRCMF_PCIE_DEVICE(BRCM_PCIE_4366_2G_DEVICE_ID, BCA),
- 	BRCMF_PCIE_DEVICE(BRCM_PCIE_4366_5G_DEVICE_ID, BCA),
- 	BRCMF_PCIE_DEVICE(BRCM_PCIE_4371_DEVICE_ID, WCC),
-+	BRCMF_PCIE_DEVICE(BRCM_PCIE_43684_DEVICE_ID, BCA),
- 	BRCMF_PCIE_DEVICE(BRCM_PCIE_43596_DEVICE_ID, CYW),
- 	BRCMF_PCIE_DEVICE(BRCM_PCIE_4377_DEVICE_ID, WCC_SEED),
- 	BRCMF_PCIE_DEVICE(BRCM_PCIE_4378_DEVICE_ID, WCC_SEED),
+@@ -10,6 +10,8 @@
+ #include <linux/vmalloc.h>
+ #include <linux/delay.h>
+ #include <linux/interrupt.h>
++#include <linux/iopoll.h>
++#include <linux/bitfield.h>
+ #include <linux/bcma/bcma.h>
+ #include <linux/sched.h>
+ #include <linux/sched/signal.h>
+@@ -143,6 +145,7 @@ static const struct brcmf_firmware_mapping brcmf_pcie_fwnames[] = {
+ 
+ #define BRCMF_PCIE_REG_LINK_STATUS_CTRL		0xBC
+ 
++#define BRCMF_PCIE_PCIE2REG_CONTROL		0x00
+ #define BRCMF_PCIE_PCIE2REG_INTMASK		0x24
+ #define BRCMF_PCIE_PCIE2REG_MAILBOXINT		0x48
+ #define BRCMF_PCIE_PCIE2REG_MAILBOXMASK		0x4C
+@@ -150,6 +153,8 @@ static const struct brcmf_firmware_mapping brcmf_pcie_fwnames[] = {
+ #define BRCMF_PCIE_PCIE2REG_CONFIGDATA		0x124
+ #define BRCMF_PCIE_PCIE2REG_H2D_MAILBOX_0	0x140
+ #define BRCMF_PCIE_PCIE2REG_H2D_MAILBOX_1	0x144
++#define BRCMF_PCIE_PCIE2REG_H2D_CH2_MAILBOX_0	0x160
++#define BRCMF_PCIE_PCIE2REG_H2D_CH2_MAILBOX_1	0x164
+ 
+ #define BRCMF_PCIE_64_PCIE2REG_INTMASK		0xC14
+ #define BRCMF_PCIE_64_PCIE2REG_MAILBOXINT	0xC30
+@@ -157,6 +162,8 @@ static const struct brcmf_firmware_mapping brcmf_pcie_fwnames[] = {
+ #define BRCMF_PCIE_64_PCIE2REG_H2D_MAILBOX_0	0xA20
+ #define BRCMF_PCIE_64_PCIE2REG_H2D_MAILBOX_1	0xA24
+ 
++#define BRCMF_PCIE2_CONTROL_IDMA_MODE_EN	0x800000
++
+ #define BRCMF_PCIE2_INTA			0x01
+ #define BRCMF_PCIE2_INTB			0x02
+ 
+@@ -287,6 +294,7 @@ static const struct brcmf_firmware_mapping brcmf_pcie_fwnames[] = {
+ #define BRCMF_H2D_HOST_D0_INFORM		0x00000010
+ 
+ #define BRCMF_PCIE_MBDATA_TIMEOUT		msecs_to_jiffies(2000)
++#define BRCMF_PCIE_IPC_START_TIMEOUT_US		100000
+ 
+ #define BRCMF_PCIE_CFGREG_STATUS_CMD		0x4
+ #define BRCMF_PCIE_CFGREG_PM_CSR		0x4C
+@@ -380,6 +388,7 @@ struct brcmf_pciedev_info {
+ 	bool have_msi;
+ 	bool wowl_enabled;
+ 	bool ipc;
++	bool ipc_ready;
+ 	u8 dma_idx_sz;
+ 	void *idxbuf;
+ 	u32 idxbuf_sz;
+@@ -406,7 +415,7 @@ struct brcmf_pcie_ringbuf {
+ 	u32 w_idx_addr;
+ 	u32 r_idx_addr;
+ 	struct brcmf_pciedev_info *devinfo;
+-	u8 id;
++	u16 id;
+ };
+ 
+ /**
+@@ -1306,6 +1315,119 @@ static int brcmf_pcie_ring_mb_ring_bell(void *ctx)
+ }
+ 
+ 
++/*
++ * PCIe-IPC firmware gets the write index of the RxPost ring and the read
++ * indices of the Tx and Rx completion rings with the doorbell. The indices of
++ * the other rings are in host memory, and the doorbell tells which group of
++ * them to fetch.
++ */
++static void brcmf_pcie_ipc_idma_bell(struct brcmf_pciedev_info *devinfo,
++				     u32 group)
++{
++	brcmf_pcie_write_pcie32(devinfo, BRCMF_PCIE_PCIE2REG_H2D_CH2_MAILBOX_0,
++				FIELD_PREP(BRCMF_PCIE_IPC_DB_TYPE,
++					   BRCMF_PCIE_IPC_DB_TYPE_IDMA) |
++				FIELD_PREP(BRCMF_PCIE_IPC_DB_GROUP, group));
++}
++
++static void brcmf_pcie_ipc_hwa_bell(struct brcmf_pciedev_info *devinfo,
++				    u32 type, u32 num, u16 index)
++{
++	brcmf_pcie_write_pcie32(devinfo, BRCMF_PCIE_PCIE2REG_H2D_CH2_MAILBOX_1,
++				FIELD_PREP(BRCMF_PCIE_IPC_DB_TYPE, type) |
++				FIELD_PREP(BRCMF_PCIE_IPC_DB_INDEX_NUM, num) |
++				FIELD_PREP(BRCMF_PCIE_IPC_DB_INDEX_VAL, index));
++}
++
++/* For the common rings. The ids of flowrings start at 2, in the same range. */
++static int brcmf_pcie_ipc_ring_bell(void *ctx)
++{
++	struct brcmf_pcie_ringbuf *ring = (struct brcmf_pcie_ringbuf *)ctx;
++	struct brcmf_pciedev_info *devinfo = ring->devinfo;
++
++	if (devinfo->state != BRCMFMAC_PCIE_STATE_UP)
++		return -EIO;
++
++	/* brcmf_pcie_ipc_start() rings for what was posted until then */
++	if (!READ_ONCE(devinfo->ipc_ready))
++		return 0;
++
++	if (ring->id == BRCMF_H2D_MSGRING_RXPOST_SUBMIT)
++		brcmf_pcie_ipc_hwa_bell(devinfo,
++					BRCMF_PCIE_IPC_DB_TYPE_HWA_RXPOST, 0,
++					ring->commonring.w_ptr);
++	else
++		brcmf_pcie_ipc_idma_bell(devinfo,
++					 BRCMF_PCIE_IPC_IDMA_GROUP_H2D);
++
++	return 0;
++}
++
++static int brcmf_pcie_ipc_flowring_bell(void *ctx)
++{
++	struct brcmf_pcie_ringbuf *ring = (struct brcmf_pcie_ringbuf *)ctx;
++	struct brcmf_pciedev_info *devinfo = ring->devinfo;
++	u32 group;
++	u32 idx;
++
++	if (devinfo->state != BRCMFMAC_PCIE_STATE_UP)
++		return -EIO;
++
++	idx = ring->id - BRCMF_H2D_MSGRING_FLOWRING_IDSTART +
++	      BRCMF_NROF_H2D_COMMON_MSGRINGS;
++	group = BRCMF_PCIE_IPC_IDMA_GROUP_H2D +
++		idx / BRCMF_PCIE_IPC_IDMA_GROUP_SIZE;
++	brcmf_pcie_ipc_idma_bell(devinfo,
++				 min(group, BRCMF_PCIE_IPC_IDMA_GROUP_MAX));
++
++	return 0;
++}
++
++static int brcmf_pcie_ipc_write_rptr(void *ctx)
++{
++	struct brcmf_pcie_ringbuf *ring = (struct brcmf_pcie_ringbuf *)ctx;
++	struct brcmf_pciedev_info *devinfo = ring->devinfo;
++	u32 num = ring->id - BRCMF_D2H_MSGRING_TX_COMPLETE;
++	u16 r_ptr = ring->commonring.r_ptr;
++
++	if (devinfo->state != BRCMFMAC_PCIE_STATE_UP)
++		return -EIO;
++
++	switch (ring->id) {
++	case BRCMF_D2H_MSGRING_TX_COMPLETE:
++		brcmf_pcie_ipc_hwa_bell(devinfo,
++					BRCMF_PCIE_IPC_DB_TYPE_HWA_TXCPL, num,
++					r_ptr);
++		break;
++	case BRCMF_D2H_MSGRING_RX_COMPLETE:
++		brcmf_pcie_ipc_hwa_bell(devinfo,
++					BRCMF_PCIE_IPC_DB_TYPE_HWA_RXCPL, num,
++					r_ptr);
++		break;
++	case BRCMF_D2H_MSGRING_CONTROL_COMPLETE:
++		devinfo->write_ptr(devinfo, ring->r_idx_addr, r_ptr);
++		brcmf_pcie_ipc_idma_bell(devinfo,
++					 BRCMF_PCIE_IPC_IDMA_GROUP_D2H);
++		break;
++	default:
++		devinfo->write_ptr(devinfo, ring->r_idx_addr, r_ptr);
++		break;
++	}
++	return 0;
++}
++
++static int brcmf_pcie_ipc_write_wptr(void *ctx)
++{
++	struct brcmf_pcie_ringbuf *ring = (struct brcmf_pcie_ringbuf *)ctx;
++
++	/* goes with the doorbell */
++	if (ring->id == BRCMF_H2D_MSGRING_RXPOST_SUBMIT)
++		return 0;
++
++	return brcmf_pcie_ring_mb_write_wptr(ctx);
++}
++
++
+ static int brcmf_pcie_ring_mb_update_rptr(void *ctx)
+ {
+ 	struct brcmf_pcie_ringbuf *ring = (struct brcmf_pcie_ringbuf *)ctx;
+@@ -1342,6 +1464,30 @@ static int brcmf_pcie_ring_mb_update_wptr(void *ctx)
+ }
+ 
+ 
++static void brcmf_pcie_ring_register_cb(struct brcmf_pcie_ringbuf *ring,
++					bool flowring)
++{
++	int (*ring_bell)(void *ctx) = brcmf_pcie_ring_mb_ring_bell;
++	int (*write_rptr)(void *ctx) = brcmf_pcie_ring_mb_write_rptr;
++	int (*write_wptr)(void *ctx) = brcmf_pcie_ring_mb_write_wptr;
++
++	if (ring->devinfo->ipc) {
++		if (flowring) {
++			ring_bell = brcmf_pcie_ipc_flowring_bell;
++		} else {
++			ring_bell = brcmf_pcie_ipc_ring_bell;
++			write_rptr = brcmf_pcie_ipc_write_rptr;
++			write_wptr = brcmf_pcie_ipc_write_wptr;
++		}
++	}
++
++	brcmf_commonring_register_cb(&ring->commonring, ring_bell,
++				     brcmf_pcie_ring_mb_update_rptr,
++				     brcmf_pcie_ring_mb_update_wptr,
++				     write_rptr, write_wptr, ring);
++}
++
++
+ static void *
+ brcmf_pcie_init_dmabuffer_for_device(struct brcmf_pciedev_info *devinfo,
+ 				     u32 size, u32 tcm_dma_phys_addr,
+@@ -1411,12 +1557,7 @@ brcmf_pcie_alloc_dma_and_ring(struct brcmf_pciedev_info *devinfo, u32 ring_id,
+ 				ring_itemsize_array[ring_id], dma_buf);
+ 	ring->dma_handle = dma_handle;
+ 	ring->devinfo = devinfo;
+-	brcmf_commonring_register_cb(&ring->commonring,
+-				     brcmf_pcie_ring_mb_ring_bell,
+-				     brcmf_pcie_ring_mb_update_rptr,
+-				     brcmf_pcie_ring_mb_update_wptr,
+-				     brcmf_pcie_ring_mb_write_rptr,
+-				     brcmf_pcie_ring_mb_write_wptr, ring);
++	brcmf_pcie_ring_register_cb(ring, false);
+ 
+ 	return (ring);
+ }
+@@ -1609,13 +1750,7 @@ static int brcmf_pcie_init_ringbuffers(struct brcmf_pciedev_info *devinfo)
+ 		ring = &rings[i];
+ 		ring->devinfo = devinfo;
+ 		ring->id = i + BRCMF_H2D_MSGRING_FLOWRING_IDSTART;
+-		brcmf_commonring_register_cb(&ring->commonring,
+-					     brcmf_pcie_ring_mb_ring_bell,
+-					     brcmf_pcie_ring_mb_update_rptr,
+-					     brcmf_pcie_ring_mb_update_wptr,
+-					     brcmf_pcie_ring_mb_write_rptr,
+-					     brcmf_pcie_ring_mb_write_wptr,
+-					     ring);
++		brcmf_pcie_ring_register_cb(ring, true);
+ 		ring->w_idx_addr = h2d_w_idx_ptr;
+ 		ring->r_idx_addr = h2d_r_idx_ptr;
+ 		h2d_w_idx_ptr += idx_offset;
+@@ -1843,6 +1978,31 @@ static void brcmf_pcie_down(struct device *dev)
+ 		pci_clear_master(devinfo->pdev);
+ }
+ 
++static int brcmf_pcie_ipc_start(struct brcmf_pciedev_info *devinfo)
++{
++	struct brcmf_bus *bus = dev_get_drvdata(&devinfo->pdev->dev);
++	u32 val;
++	int err;
++	int i;
++
++	/* the answer of the firmware to the host ready doorbell */
++	err = read_poll_timeout(brcmf_pcie_read_pcie32, val,
++				val & BRCMF_PCIE2_CONTROL_IDMA_MODE_EN,
++				1000, BRCMF_PCIE_IPC_START_TIMEOUT_US, false,
++				devinfo, BRCMF_PCIE_PCIE2REG_CONTROL);
++	if (err) {
++		brcmf_err(bus, "firmware did not enable the implicit DMA (0x%x)\n",
++			  val);
++		return err;
++	}
++
++	WRITE_ONCE(devinfo->ipc_ready, true);
++	for (i = 0; i < BRCMF_NROF_H2D_COMMON_MSGRINGS; i++)
++		brcmf_pcie_ipc_ring_bell(devinfo->shared.commonrings[i]);
++
++	return 0;
++}
++
+ static int brcmf_pcie_preinit(struct device *dev)
+ {
+ 	struct brcmf_bus *bus_if = dev_get_drvdata(dev);
+@@ -1853,6 +2013,9 @@ static int brcmf_pcie_preinit(struct device *dev)
+ 	brcmf_pcie_intr_enable(buspub->devinfo);
+ 	brcmf_pcie_hostready(buspub->devinfo);
+ 
++	if (buspub->devinfo->ipc)
++		return brcmf_pcie_ipc_start(buspub->devinfo);
++
+ 	return 0;
+ }
+ 
+@@ -2114,6 +2277,7 @@ brcmf_pcie_init_share_ram_info(struct brcmf_pciedev_info *devinfo,
+ 	brcmf_dbg(PCIE, "PCIe protocol version %d\n", shared->version);
+ 
+ 	devinfo->ipc = false;
++	devinfo->ipc_ready = false;
+ 	if (shared->version & BRCMF_PCIE_IPC_REV_BCA)
+ 		return brcmf_pcie_ipc_init(devinfo, sharedram_addr);
+ 
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie_ipc.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie_ipc.h
+index ec4e98a7f5df..4a5226070be5 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie_ipc.h
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie_ipc.h
+@@ -161,4 +161,27 @@ struct brcmf_pcie_ipc_hme {
+ 	struct brcmf_pcie_ipc_hme_user user[];
+ };
+ 
++/*
++ * Doorbells of DMA channel 2. Mailbox 0 makes the implicit DMA engine fetch a
++ * group of ring indices from host memory, mailbox 1 passes an index to the
++ * hardware accelerator (HWA), which serves the receive and completion rings.
++ */
++#define BRCMF_PCIE_IPC_DB_GROUP			GENMASK(3, 0)
++#define BRCMF_PCIE_IPC_DB_TYPE			GENMASK(7, 4)
++#define BRCMF_PCIE_IPC_DB_TYPE_IDMA		1
++#define BRCMF_PCIE_IPC_DB_TYPE_HWA_RXPOST	5
++#define BRCMF_PCIE_IPC_DB_TYPE_HWA_TXCPL	6
++#define BRCMF_PCIE_IPC_DB_TYPE_HWA_RXCPL	7
++#define BRCMF_PCIE_IPC_DB_INDEX_NUM		GENMASK(15, 8)
++#define BRCMF_PCIE_IPC_DB_INDEX_VAL		GENMASK(31, 16)
++
++/*
++ * Group 0 has the read indices of the D2H rings, the others the write indices
++ * of the H2D rings: 32 in each of them, and all that are left in the last one.
++ */
++#define BRCMF_PCIE_IPC_IDMA_GROUP_D2H		0
++#define BRCMF_PCIE_IPC_IDMA_GROUP_H2D		1
++#define BRCMF_PCIE_IPC_IDMA_GROUP_MAX		15
++#define BRCMF_PCIE_IPC_IDMA_GROUP_SIZE		32
++
+ #endif /* BRCMFMAC_PCIE_IPC_H */
 -- 
 2.56.1
 
