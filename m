@@ -1,78 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797930476;
-	b=AkDeIR1wRliW1z8URj00sS+gkSiDo6nCRZ8eRWV/5N/j35VZD7ZkSMzZrZbeZnfg7fXn
-	 TJquQv+2IO3k/p142uvtInrMRZDmO0s6eCGvDJ1pi2E5H8s5H/JtaRKD4wxK9yGoG0M6R
-	 Tl3jHpFClkAdVNJqeov1RcQH1DlQ73ETJ1m7pYFfBWctUUDgYXMtidQMNqm/+oOw+ntor
-	 hjo22BTHFfFs0uofL6mJxjTdIKPA2DW8rx8qnG+ib+HWm698qwBvHjw8iSCiv4anvEbyO
-	 VenbEpqHh1GAXD9fMf92Ldn7sNx8gNEwe/2dyz3hv18eOsLEgkwH51GMW+5xZ2IitGQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930476;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WP2DFKGU4mhgE1/nr+r+MAuAdjRzLdacdX3mHewsVXc=;
-	b=AmieXmA6X0s4y6I0u2N8lszowdr/GPFxGgmlBPlz4yrZDOmVKrTbwNqfVECiASKPxG8f
-	 UvoZ5pE9ZeiSyqIBeqWbmFlfpuuxp5DRnvfD6BXgWa4x3czPovl4WTYRQePtFmj7RXeIR
-	 N9/4+Sgy2d3EAutKcT8PcXZg4RkNnortTpmyv/gnCFim+jQR+zopELTQjUxcD3pzCXIgJ
-	 fiNMKKccFEsJFggxEj1Lq/UPpYxPlQWSocIOqEffZ0FB0ZcQRhu7OG648RjI70NPhA/Wr
-	 rSWIQ0Dj6RgM+JYmpoDDgoiyVxJDi9G7aB1cqqnYOhgFLxhWxacd+lx5wRMIBAspuBw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QoGmITt9;
-	arc=fail smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6066B606A684;
-	Tue, 22 Dec 2026 09:07:56 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QoGmITt9
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797930476;
-	b=ucdAJ5IXVxR7g3ueWTZhc3l1jFRgxYcDe1IqBlZXC+sEMcBgL3ZX2CwrtZAtk3lLWHSH
-	 2vxOOQM4QcaMRJ2LCetgi/MoK+Ye2asUrEQASp3BaabIenfQHCCS+x7Uv6V00Ie7lkz9l
-	 ETQpVHHLXZpP7TjfT4mV2zQHwLlevMQMdDdtd+qGAly6k4qUhLSRngjt5j0um1f424Dx/
-	 ECYP0TXFC8zLISbxP4WxM0q6A7iB4JGNaPwYfIl7pVMhORdgygt3lt/wGpmEv7YzyHs8H
-	 0Td+cV7ooP6Ja+X1CduGQxANAKDDdur2gtG2mrxcyFewizQBs+3RY6a8rk0S7vISU+Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797930476;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WP2DFKGU4mhgE1/nr+r+MAuAdjRzLdacdX3mHewsVXc=;
-	b=mveUH1Nognc6Gp7baAndjGIOy+rzDztbT+Zkhd4oF9PtFv3i5VsJu2J6IT5S8CxJ4Oer
-	 vGvSZUJLBhwEi9LxmL9QUhb1vmh/8XpN66xmkrgIhhUB1K0rTLrjQCrEf97xOERBkTZxk
-	 K7TVGqlW5TrZ1KFp7JXklGvEAj1IuXTdDs0Gbu3dC8deX8aD3TMnZgSJUf6vHI6PzZLl9
-	 T7iP7WdxV+kfJgPCJ2hy4hTLdp86WoGXDw7MkZ26CY7BRsT2sQWOhqEn38kuMCQacmInt
-	 bYc64q7nGYhT6TT7R8O5bTtkESXcSIsxfXwFTW2LW+723N8KHgxH8TdAlu5DXvHbYgg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797930482;
+	b=DNfXqoYRExYvYo8vA7ilOzgMuo/J6nnmlEc5q1Q2WbZguQ9Z1x7HV+gvyneNvN/nZ9+o
+	 wQPCUKwg1nvTCBvi23l/9SyuZsxRvRFq4HuN0QXQ8L2Xj0tU1roetrqSvroUMasL3RgBe
+	 Nn3QY0umSHl7IbZxzoOp9m8Rc4DzK1u5BsHEZhwSk87MKihT6VC/y5NwSNm7BhfsldahM
+	 pGjHYQr8V59FwWCQ2AkOygwZ2JGhpNge1rii0aKcuZ7qQAmMVZMEavAGtNQSo0f5CDg1U
+	 zFVBq0cjNDcawKtxeuF7GLUUqY+bI2vZBXhtMBRuKkP00J6FfBs8kS3oIk5+cnqa8rA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797930482;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=7Trao/QNXZVTJH3gzZh5LEcFUMQFvu+/lp9zAm46bXk=;
+	b=gMv8drB8VWTPs5hlTOYE+I0ObSx5gBSQjhRIiGkOAEyUQIeGu/nxU2S/1JsZy/S4TM4g
+	 RzrT4tNlBK8XFEP2W7Z+TMPXALeGdQM3StYN8SuVyj+pB4Mks1GT8axTR/gqf8NUTrvS+
+	 aVcF5GlvEd8+lGDErR52bML+84RkVTq0f3pYZAYjFtn81gbpiumucspS3RPw6ZQvthyWE
+	 f14t8XMFCNois/ad66f4Q4HaQfN0h2Tp8iXeDY5V/E1GKar5ZkIsITBBccFi38NShr7c6
+	 civnCXfwBAdW64CzvGeDpEiyDRLN81l0Df+j8jPl0Kyh1W2bswVA9jEmqXt9pihTa7Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AbiRNkgY;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7ECA51F000E8;
-	Tue, 22 Dec 2026 09:07:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797930476;
-	bh=WP2DFKGU4mhgE1/nr+r+MAuAdjRzLdacdX3mHewsVXc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QoGmITt9FPLrtjPJIhfCmoue24NPXYsmzw9Razz9lirK4A0xq6LRxRBmUWzjeQmtY
-	 RgRrAYOhJyuyqypnPoFh1nxk+Gjy5WxciL/zvoPFjD46kH9oLp+Ok3dPY5C/aOr+8G
-	 9iFW1mXWZAMdFrp0qojl49j2XFM7uh+pN5X8R/A6QCZL5MMsEoZzYEbH8w2DYcZVVH
-	 fn1nkYfgslxnjVHUCNJIdWijDiDazAv6gTDW4S7WcDTZjaJd2KUpSgG4B06ZjuRjsX
-	 2Rq+MNqL7pyOXcrpelvutOk2FJuLA8conLk1bDsJLep0LkkuT7RQpGITa1MdB7rhy2
-	 BqamAjGT6qRMQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 06D13566ED;
-	Tue, 22 Dec 2026 09:07:55 +0000 (UTC)
-From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 09:07:56 +0000
-Subject: [PATCH v2 4/4] clk: meson: s4: Add SC2 peripheral controller data
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C710B606A690
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:08:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C710B606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AbiRNkgY
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so263424b3a.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 01:08:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797930481; x=1798535281; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7Trao/QNXZVTJH3gzZh5LEcFUMQFvu+/lp9zAm46bXk=;
+        b=AbiRNkgY3wqd6qiPFQ2PVj5zQXhJlrDOa1mC3MCpcgS1HDgjRxmrDQGp/XeSspSTFF
+         rIEwuUwfgRufyT/Wm9x6RsGr6GTiASbiI4nYgrptl6p2q5zM6puxkZAA4BhaABPkQn6J
+         6KBIT4mZWbBvUAFBjv8BzvQIB7wDBWb9YyimV0362N847sjhdUUUhQdf9TK+T+pTcgAx
+         Q3jOp4oNWpL33dvT/WWo4IGz3P9zjQW/RRxnVOxz2wLhJpwS5H+HKs4Gf8oa0LLAJsyR
+         /w11HeYZrSElLRU13WMcKV21M6hk3inRYL3U3gUvwgOjiId9b0OZjmXbV4uuW4ktkRTr
+         MmKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797930481; x=1798535281;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7Trao/QNXZVTJH3gzZh5LEcFUMQFvu+/lp9zAm46bXk=;
+        b=JM+aw3iR0AFUi04HyH4zBehghkQBMJmcONi4lLtZr+jCp38pjBVXaehEzMhyIhEbQH
+         fAlOWDizv5MNC28d6dAoIcDDT4UrWj4bK8hhVUWE2vHvY4FYFpxmybG35UvAqr8XpzAZ
+         daT81O2gmI68nSdPT8GNKZlk6DyLLc6eSFY4EGK+2WiJSG3eOUUQUiEl1PmqMie83YZF
+         o7xe5O/Ql8JI0zbte7fHQQ2vvgFPucYta3+BF4JIWVbcIxih5tlt1QkQKGrNanqediUT
+         cFccWt9m3IF2Sq0G1OHW2C9/X/2l7GDPQPaicD7qCTCkUiTWOAJ7Qcbq2ZaPo6R0Tx0G
+         APCA==
+X-Forwarded-Encrypted: i=1; AL+hErHzUWgb2ywl4TracJIhkfuqHcOdbfkk8dte3zhxSpqQ7jjBc7POFXM7yMG3R+V2NgUjLSnLWwgco7BqJOA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1Z3dM1v7+SDbWdzbKQ0RXQaJQ8UO6ji7inX006a2iBG5htQfo
+	EqZoAp8w/pHMVXdpET7D5C8UcP6CGy3S+SVB/uohWGIaFKqV1pqCPBUf
+X-Gm-Gg: AZFdTZdR9P8P140mg0K1i2NQ1Q3i0ueCRqhO+HwYoBxph6HIgW9TdKFEFENf9tBYhpM
+	gwRn6Tr7XZp2SV25l/pvH7X15G+QmxyMfxsEHD6iXH5Agtz74r3KiGFpQFor45Ru0+OcmiViWkc
+	zgwpERwp5XUgtLXh/VpSCd6rBlaqy8i7uAy6AM8yq5lJ8EtQwdIkhn8Z19rhFcAV+osCJTTDJkL
+	LM9CBYpz2YFrsCcPqNidqtXSzGyhskEPgxhvvWwlx9tjpAUFL0aeybUfWpu1d+YFbLZUKDU53KD
+	vFUZCdOmqMzUUdoKh/3DIkoje+nPZXFaSMSKNmcvjacheo44ZszpD1mhT7oYSw73/F6wP2Kcp/c
+	ZfmLxxB9RrGwuWkR6XprcPzySUhSuvVl+JeqFRJF8T7UoERaJOvacOwY+k1M15d7vxbP2pMYwKD
+	lGr/P0+7yHgryPHuXlOhJZXH40WJQcuh6DZTzf21I5Y8FIqUyYgPPbjLrxBQlUO35d+su7ILE1W
+	qzWeXR+7pl+eYAATl8w9URkYFnmWhy1KEKwiEByspvbB63cBsI9eIk+9jE3V46S6LFYSnksNZZs
+	pSeSCvDuojJF0qdFGSJc2Xbtbi8ANR9RD4bGyEy3U2YJhRSGe2W2CmRJRsMpkzfya2M52OE8LBI
+	XjOsToHU=
+X-Received: by 2002:a05:6a00:3d0d:b0:8e0:a955:34ec with SMTP id d2e1a72fcca58-8f274d8aee3mr1250720b3a.44.1797930481045;
+        Tue, 22 Dec 2026 01:08:01 -0800 (PST)
+Received: from HFGF46V04Q.bytedance.net ([203.208.189.11])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246258b96sm7759640b3a.29.2026.12.22.01.07.56
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 22 Dec 2026 01:08:00 -0800 (PST)
+From: Lian Wang <lianux.mm@gmail.com>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Minchan Kim <minchan@kernel.org>,
+	Hongfeng Chen <hongfengchen@xiaomi.com>,
+	Hongfeng Chen <chenhongfeng0212@gmail.com>,
+	Barry Song <baohua@kernel.org>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when freeing
+Date: Tue, 22 Dec 2026 17:07:44 +0800
+Message-ID: <20261222090743.24057-2-lianux.mm@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261222023229.57936-2-lianux.mm@gmail.com>
+References: <20261211163954.2782889-1-yosry@kernel.org> <20261211163954.2782889-10-yosry@kernel.org> <ayIjmOQFqxfKdU8x@google.com> <20261217114002.82045-1-lianux.mm@gmail.com> <20261219080037.83640-1-lianux.mm@gmail.com> <20261219103917.15356-1-lianux.mm@gmail.com> <CAO9r8zM8N2mNL3kZnATcUSKhGbbOhFn2SAs=2tA5i+p4TKd8Cg@mail.gmail.com> <20261222023229.57936-2-lianux.mm@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,124 +108,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-sc2-clk-v2-4-028b71d9e1a6@gmail.com>
-References: <20261222-sc2-clk-v2-0-028b71d9e1a6@gmail.com>
-In-Reply-To: <20261222-sc2-clk-v2-0-028b71d9e1a6@gmail.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Yu Tu <yu.tu@amlogic.com>, linux-amlogic@lists.infradead.org, 
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Jian Hu <jian.hu@amlogic.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797930473; l=3718;
- i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
- bh=dNb/G9/+7d16Ldo3xiDbLO8doZ22+rj5Hb1PQDPIaP4=;
- b=sjmW7mrv2zSdvAhYx1SaQjh/mX5VMxBE/tQmRLq10joV9Lo9BquStqbziYVFvmYh/nR/5g1bU
- 3x90iUkM72cDL6L1q0sRTYiIhcx7didDBHGph6lCvd4URD8+yQYDP3L
-X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
- pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
-X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
- auth_id=1898
-X-Original-From: Mayank Raut <msingh2127@gmail.com>
-Reply-To: msingh2127@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
 
-From: Mayank Raut <msingh2127@gmail.com>
+Hi Yosry,
 
-SC2 lacks the demodulator control register (0x200), which on S4 also
-drives the external ADC clock. Keep the demodulator gate and both clock
-paths on S4 only, leave their IDs empty on SC2 and share the remaining
-definitions. This includes the HDCP22 gate and the HDCP22 ESM and SKP
-clocks, which SC2 has at the same registers as S4.
+On Tue, Dec 22, 2026 at 10:32:12AM +0800, Lian Wang wrote:
+> I was wondering whether there is also an opportunity to batch
+> frees across non-consecutive ranges from the same pool when
+> the caller already has those entries available.
 
-Only expose the common subset for initial SC2 support. SC2-specific
-peripherals can be added separately as their consumers are enabled.
+One important detail I forgot to mention is that our production
+kernel is based on v5.15. Sorry for the confusion.
 
-Link: https://lore.kernel.org/r/e6eac847-05cb-4488-af21-0c9c62e297bf@amlogic.com
-Link: https://lore.kernel.org/r/25249fa0-cb0c-4102-be2c-9e37f225ef1b@amlogic.com
-Signed-off-by: Mayank Raut <msingh2127@gmail.com>
----
- drivers/clk/meson/s4-peripherals.c | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+The gaps I described were observed in swapcache_free_entries(),
+where the per-CPU slot cache can collect non-consecutive swap
+entries, and sorting by swap device can further disrupt their
+original order.
 
-diff --git a/drivers/clk/meson/s4-peripherals.c b/drivers/clk/meson/s4-peripherals.c
-index 0d275628e78f..5742b8fec18a 100644
---- a/drivers/clk/meson/s4-peripherals.c
-+++ b/drivers/clk/meson/s4-peripherals.c
-@@ -2999,8 +2999,8 @@ static S4_PCLK(s4_pwm_ef,	CLKCTRL_SYS_CLK_EN0_REG3,  9, CLK_IGNORE_UNUSED);
- static S4_PCLK(s4_pwm_gh,	CLKCTRL_SYS_CLK_EN0_REG3, 10, CLK_IGNORE_UNUSED);
- static S4_PCLK(s4_pwm_ij,	CLKCTRL_SYS_CLK_EN0_REG3, 11, CLK_IGNORE_UNUSED);
- 
--/* Array of all clocks provided by this provider */
--static struct clk_hw *s4_peripherals_hw_clks[] = {
-+/* Clocks shared by S4 and SC2 */
-+static struct clk_hw *s4_peripherals_hw_clks[CLKID_ADC_EXTCLK_IN + 1] = {
- 	[CLKID_RTC_32K_CLKIN]		= &s4_rtc_32k_by_oscin_clkin.hw,
- 	[CLKID_RTC_32K_DIV]		= &s4_rtc_32k_by_oscin_div.hw,
- 	[CLKID_RTC_32K_SEL]		= &s4_rtc_32k_by_oscin_sel.hw,
-@@ -3211,7 +3211,6 @@ static struct clk_hw *s4_peripherals_hw_clks[] = {
- 	[CLKID_RSA]			= &s4_rsa.hw,
- 	[CLKID_CPU_DEBUG]		= &s4_cpu_debug.hw,
- 	[CLKID_VPU_INTR]		= &s4_vpu_intr.hw,
--	[CLKID_DEMOD]			= &s4_demod.hw,
- 	[CLKID_SAR_ADC]			= &s4_sar_adc.hw,
- 	[CLKID_GIC]			= &s4_gic.hw,
- 	[CLKID_PWM_AB]			= &s4_pwm_ab.hw,
-@@ -3230,6 +3229,10 @@ static struct clk_hw *s4_peripherals_hw_clks[] = {
- 	[CLKID_CDAC_SEL]		= &s4_cdac_sel.hw,
- 	[CLKID_CDAC_DIV]		= &s4_cdac_div.hw,
- 	[CLKID_CDAC]			= &s4_cdac.hw,
-+};
-+
-+static struct clk_hw *s4_peripherals_soc_clks[ARRAY_SIZE(s4_peripherals_hw_clks)] = {
-+	[CLKID_DEMOD]			= &s4_demod.hw,
- 	[CLKID_DEMOD_CORE_SEL]		= &s4_demod_core_sel.hw,
- 	[CLKID_DEMOD_CORE_DIV]		= &s4_demod_core_div.hw,
- 	[CLKID_DEMOD_CORE]		= &s4_demod_core.hw,
-@@ -3239,6 +3242,14 @@ static struct clk_hw *s4_peripherals_hw_clks[] = {
- };
- 
- static const struct meson_clkc_data s4_peripherals_clkc_data = {
-+	.hw_clks = {
-+		.hws = s4_peripherals_hw_clks,
-+		.num = ARRAY_SIZE(s4_peripherals_hw_clks),
-+		.soc_hws = s4_peripherals_soc_clks,
-+	},
-+};
-+
-+static const struct meson_clkc_data sc2_peripherals_clkc_data = {
- 	.hw_clks = {
- 		.hws = s4_peripherals_hw_clks,
- 		.num = ARRAY_SIZE(s4_peripherals_hw_clks),
-@@ -3250,6 +3261,10 @@ static const struct of_device_id s4_peripherals_clkc_match_table[] = {
- 		.compatible = "amlogic,s4-peripherals-clkc",
- 		.data = &s4_peripherals_clkc_data,
- 	},
-+	{
-+		.compatible = "amlogic,sc2-peripherals-clkc",
-+		.data = &sc2_peripherals_clkc_data,
-+	},
- 	{}
- };
- MODULE_DEVICE_TABLE(of, s4_peripherals_clkc_match_table);
-@@ -3263,7 +3278,7 @@ static struct platform_driver s4_peripherals_clkc_driver = {
- };
- module_platform_driver(s4_peripherals_clkc_driver);
- 
--MODULE_DESCRIPTION("Amlogic S4 Peripherals Clock Controller driver");
-+MODULE_DESCRIPTION("Amlogic S4 and SC2 Peripherals Clock Controller driver");
- MODULE_AUTHOR("Yu Tu <yu.tu@amlogic.com>");
- MODULE_LICENSE("GPL");
- MODULE_IMPORT_NS("CLK_MESON");
+Looking at current upstream, I realize that this particular
+behavior no longer applies following commits
 
--- 
-2.43.0
+  3b644773eefd ("mm, swap: reduce contention on device lock")
+  4f79384a25d5 ("mm, swap_slots: remove slot cache for freeing path")
 
+The current freeing path already passes contiguous ranges to
+swap_range_free(). So my earlier numbers regarding batching
+across gaps are specific to the older freeing path and shouldn't
+be extrapolated to current upstream.
 
+The question of how often size classes are interleaved within
+a contiguous range is still interesting.
+
+I'll repeat the measurements on a recent upstream kernel under
+higher concurrency to get more representative numbers for
+this discussion.
+
+Thanks,
+Lian
