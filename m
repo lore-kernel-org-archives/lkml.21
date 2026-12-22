@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797965335;
-	b=hxnXPq1vPiXc5jmibqaYebD2tlJnEFuB/RdLGBNzDfxflBaIp1jyCCgyDm6eQbKuoH7i
-	 wezTr7Q01NQdXZs5ztP+JiuvYa5S6rKcu8H/MeJLu6nGwwt6Be7YkwxhxVCiOMEiSZJPa
-	 SHkhv3BSXZTNH3wv7MJdpoycBWfYkbn97ET0SATOAQcjG4FkzGizRJKg3qfxu2jajrveP
-	 Z1ov0dgDnxEIav5pgafJVrk8R6zq6ibJEdDTDB96x9EFq7ulgNM3XsrCn7QhrcKKHu9HT
-	 bpnbipR9YKPWjvzykdAcLQHAG1xB1wlSahJ45T1hGRLKJ8FoAVIVh6t5QBIKH4FOpnA==
+	b=nfGjkJVkTm96DxRAswKzMYQQYGn++MwpdSWlslBEr6iKYC6EW7PT8SzNc6Ed4s1BdPqa
+	 gf0ZVB9EIYGvg6JQTvsZunzerX567TcMRmnSDPfGe8nLIxO3Fw2RulMakzYw50Q8b2bxN
+	 r2gE/+mcNObEz9KTqf7nN67kdwvv1b0X4XBkOGkf0lKiNoe1FnfZ5gVFclSyDW0zMEuh9
+	 4GYCz+H/OYVUcymbDsf3YhI0gSW/eQEvP54fHqmfNwZGftmvrmza1xPFgW3GM001PgxcH
+	 W+jWvOTigWECC4/2Re48RKs5X2mcJcoy67nkkqH9N0IWgYvDZFF0ufle4hDTS5sMqSg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797965335;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KC2LZo6K91WfNBsAMoX9nKIrdf6mPsf7aHjAGlRgSs8=;
-	b=rYZHGSRG0Q+0jdHnSmqVbRhQPIlNoNke74uoFr+SBGZhU+wXl/7o99FF33csvuja6pPT
-	 8qpdkudBm/UtI85nRKn/Su+sdrBQlIqZa+oGnetPwPDsjpK36Z5exZ9JPnbloHyqTRwBb
-	 05QkW6tM/WuBttxTYvM5gaUXmzIkURWPaLSYYmoirMixcufPoTZDolKbmQggsATKhzeHY
-	 znRFzaQfOpWv4+kj29xlIx3xeZbVn3X0HpP2Py4EJnPv2UEfPaiRADq0r7hG/TzlSbj05
-	 doe36nwVpxUGR5s+DnjMKTzPg8BNoy3qv797YvvC9qK4HQGpllNrA5+W1S3GKXakpfA==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=WrR0QBZMpfjdx0ERYsCTKtCuMlsr4QjrvBW+Au+WQIw=;
+	b=Z4laoJM1lC0FoxKsx614LQUu6HjXNAIWGDLVN7X5v5n4J0+nVLlfKYB4XeocJlNbu4Ao
+	 1y4Q4XBkak65AjD95kDzBggDsUBZ7zpEVkUSm8XxIjlRLTUhq3n8AcUrXHsV0RfRP40Cl
+	 HrzN0vC0dzruKz8ESbQqwz4x5AtJ2iY1Y746HI5zoTJughjeNHXAvYWu6+tbFEVWYFoM+
+	 B74p0yEQaYyss8Wcdln+vpaETMvI1pMoeeQZBZZW9yYFrN7x8yx/NgMYUbs/5R/2Vzdmi
+	 vjA2JSqm0BEMjgLGMmhDaJ2BzteiWPZQqprc6wsDutOMk63VXhilyy5J4wv+4IucmYA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCA58vX6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZgLfopC;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A11E606A33D;
-	Tue, 22 Dec 2026 18:48:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC9E606A339;
+	Tue, 22 Dec 2026 18:48:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCA58vX6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZgLfopC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797965335;
-	b=NRe3V8ZCYyOOMlJ/ZaEJcWLhnPlfMD1XvOzs2mFPB48PGQRd32FI7vQ3sRHtbZRscsNk
-	 fRNLAx6QvWgYv95ZQZsq6Uk2A18zTds4du/RGGL3DXDHXMBxdvjihZ0fcx1pmWG40uo7k
-	 nvioc5/FrSStPj5HHabT91sKk27vE+NlUcduJKH/LCXxoYK/ayH5rGMAI55PRqKJwOiBW
-	 uICCkkuncxfBpX12192NqbZwl8oJGVXZ1laFE+tg5Moog4dHZXcuNZ6txqEDPk44ZedBr
-	 83xgDLsU8chQL5xwBK+ioLdGBfkEJ0pYhzX6EjX1h4bWZijTJRh2A+SplkIwzX+N2WQ==
+	t=1797965334;
+	b=dG8FaJ2xEoFnn/pRhpQ7V7Q6AhSTvJ22vzVCOKzTibkcQxvzyH3ku4nyJHvsfhhmhHZZ
+	 bzkNE0yz2FCeFxO95VbbqiQChYKM6P1sut9vtbVe1FhJjsEAiqW0/OTD8QTwnB6KRGQEE
+	 Avf1EXg3KqQlbLYepYyrxoJeWFJRbl9LuWaMQi4ZeGBgvhmCIwGuZ0Q/9L45Gop8yThsR
+	 Scz+J1rAfK9+K2uDRsCjvxjxruXL43JMAzoA7FQhghcf7kEJX9ASedtdf3yoRMfdnxSBN
+	 FhqiF7TlDqCqbEOFZxV4ylww7fhb2J8N/B9W+jxHulOrYOdaSfYiJhVWnAJGvLo4NfQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797965335;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KC2LZo6K91WfNBsAMoX9nKIrdf6mPsf7aHjAGlRgSs8=;
-	b=O37GR+QLrFb7Uu8bAZncaWaX1Ep3N3aVF04Lg7OWS3WEw6PEnsHjUh0YgJGrTrpX9tA8
-	 GOf/xw+IypxlpbRelLe6WVjSgU4Xu4D36aabK4vHIlVVXyJUNfkdA576qXOPAixevBPYt
-	 OISJhII5AqKp9WlyJMVElTZ8mCHvN3OuwZIur70SftzrGBnBqaYWWk1C0/x34Rqbc+0iY
-	 FqvyFSBNIkbj1ZdngcqA14fHquQgBVCUT118y5CFD7oB4HT+4uMPH+ZsllepNTwPp1zim
-	 js7OglKlIWO/eO+ghKLNuRJysp63r7OA4tB3aDpact+4HEK8aU9BqOkpDXoxLdNTfhQ==
+	c=relaxed/relaxed; t=1797965334;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=WrR0QBZMpfjdx0ERYsCTKtCuMlsr4QjrvBW+Au+WQIw=;
+	b=QdmvRHOVWeSnS5km1hpvfw137CJSGG2nXiaQILafkv6x8qMLT24/hfUzGpri2H81Vpe5
+	 SJpsCxqlzwYJYVqrJJ3oiXyuY5QscLvifjLRHrTeJhTFBf6zux9+Tb9/opUsi26ZAmuMx
+	 aHj3OaxAKzM3vyZz35dIGUfuCYRVcBBq5FJqnJgMI5Yx+aXzaJkLI5wObNvNCoQiEROZ1
+	 oI8cKaHKZZrWfZatMKhMtkZfMHVTaTpQKPoJVb4XzTrrmdGjfu6b3f5jTG4M6sNNIAhr5
+	 hkfyPPfwgUHSQiAOkzZ0JBp0YeKfJ5Q1IYvOFzVcJ4Jc0AQD56UNVdgyHHOg6zmRalA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8BFFA1F000DB;
+	by smtp.kernel.org (Postfix) with ESMTPS id 0C0DA1F000D9;
 	Tue, 22 Dec 2026 18:48:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797965335;
-	bh=KC2LZo6K91WfNBsAMoX9nKIrdf6mPsf7aHjAGlRgSs8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FCA58vX6MCa12uW7lfg7jBUVpBw9ubngIgBcEa7ZFz0RwJDSEdh/1Jbp56lH0DiAD
-	 xDV5Ay+dWfo1a10I6q3bMuKcyHuxKYN8SDSC04R5b24+pYRe5IdECoGYp1w9ZJamqe
-	 P+UBINmgSQ4m2uPc0w8q9I84smiCrJ8QRIu7opPQt/YqvI6Xze5ZAN52cnzUU8m1lL
-	 Tq5aoVIP2T1WR5bw9X50s+RiJIKMVTTRc2K26D6ypeM7annjCR0W99rGoPkqBBfC2I
-	 pu5j3FuuIupyk6eGCl4uZzOwuYl0GBHSYjD4fspjGNWzdgvQZRHIEwOEJfxPApCF+X
-	 GF17wGT+2aD1Q==
+	s=k20260515; t=1797965334;
+	bh=WrR0QBZMpfjdx0ERYsCTKtCuMlsr4QjrvBW+Au+WQIw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=eZgLfopCw4xHubbnVE4L+mLCOvmpKg+LdFhLT4CK/8ff/jA3XE8DFSLtUA2UOrt5u
+	 G/BqIBAJV9nx7DR1FpdGY9SZ89FwFlYL0sppds+uhFmFChOmrwZ+urM5If2H4bji98
+	 Iiq0rUUgMYo91rVEqs+QdfK1wjqshX7vmjUyBY4Ok83xzdGDoF/xO+xcv+IxpGlK6w
+	 UaNZtU3zDpLgV5pNpx+Zu1gUeL1JO39OPZLux4eMYMl5ezoSZJt8UvLDMDZykGXFiP
+	 jbpmkAZQPNl2UGDINHOaFHAOfRSxcvEk57sDWYjTZY3lQHlYcHLCj8DQ4GuU0up6ZG
+	 vxK15eLxdXr4g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 18F9856A6C;
-	Tue, 22 Dec 2026 18:48:54 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 5F98A56A68;
+	Tue, 22 Dec 2026 18:48:53 +0000 (UTC)
 From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?= <devnull+erenozen.protonmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 21:48:51 +0300
-Subject: [PATCH 2/4] drm/dp_mst: Reject 10-bit and out-of-range I2C
- addresses
+Subject: [PATCH 0/4] drm/dp: Reject 10-bit addresses and SMBus block reads
+ on DP I2C adapters
+Date: Tue, 22 Dec 2026 21:48:49 +0300
+Message-Id: <20261222-dp-i2c-10bit-v1-0-f08a46b7f6ee@protonmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,9 +85,11 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-dp-i2c-10bit-v1-2-f08a46b7f6ee@protonmail.com>
-References: <20261222-dp-i2c-10bit-v1-0-f08a46b7f6ee@protonmail.com>
-In-Reply-To: <20261222-dp-i2c-10bit-v1-0-f08a46b7f6ee@protonmail.com>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqEMAwF0KuEvzbQRpg6vYq4qDXOZKPSigji3
+ QXfAd6FqsW0ItKFoodVWxdE8g0h/9PyU7YJkSBOPl5EeNrYJLN3o+3chW9I2YVZuhYNYSs62/l
+ 2/XDfD322udBeAAAA
+X-Change-ID: 20261222-dp-i2c-10bit-8797ac07f283
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
@@ -96,66 +99,59 @@ Cc: Tom Chung <chiahsuan.chung@amd.com>, dri-devel@lists.freedesktop.org,
  linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, 
  =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797965332; l=1781;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797965332; l=1856;
  i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
- bh=Qo/nvS5UYTZl2JJWeQPCDpKXjdMk3F+kJIMmgep01r4=;
- b=rI3Mz/rHTCglne/fOTibkmuQiD0Eu2ryN5IAIOjfiZLy3snZJ0mtdiypiE6+kfZ+7z6868nKO
- K1GUf2iCqVJC8/V08ez/SYMnDEwroGXmodhGSzMNeZBkbw8LzQZJckh
+ bh=7XdFg62uwB+jt41lmtzo5+qWfTQYhbhBz0ejkpfTkfI=;
+ b=HgQzHCIDcQysW9B7RsuU2eymd1pQP8RaQPNyJZ3DjToR4E9e5WaQpXxOD3tbMzq3L4ru4SA/6
+ ny4BztLGAPKBGUx52CKqCpzLm1FNAEO6ZkSQ6EDeKAZbviFUqtY4QBc
 X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
  pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
 X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
  auth_id=1479
 X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
 Reply-To: erenozen@protonmail.com
-Content-Transfer-Encoding: 8bit
 
-From: Eren Özen <erenozen@protonmail.com>
+The DP AUX and MST I2C adapters report I2C_FUNC_10BIT_ADDR, but their
+transfer functions ignore I2C_M_TEN and don't check the address.
+Patches 1 and 2 drop the flag and reject 10-bit messages and addresses
+above 0x7f. Both adapters also report SMBus block reads, which they
+can't do. Patch 3 drops those flags and rejects I2C_M_RECV_LEN
+messages. Patch 4 adds KUnit tests for the AUX adapter.
 
-drm_dp_mst_i2c_functionality() reports I2C_FUNC_10BIT_ADDR, but
-drm_dp_mst_i2c_xfer() ignores I2C_M_TEN and the sideband message
-encoder keeps only the low 7 bits of the address. A 10-bit access to
-0x050 and an access to 0x150 both end up at 0x50 on the remote I2C bus.
+Tom, on amd-staging-drm-next, amdgpu_dm_i2c_xfer() passes DDC transfers for
+DP sinks to the AUX adapter before your check in "drm/amd/display: Reject
+10-bit and out-of-range i2c addresses". Patch 1 covers that path.
 
-Stop reporting I2C_FUNC_10BIT_ADDR and fail the transfer with -EINVAL
-before anything is sent if a message has I2C_M_TEN set or an address
-above 0x7f.
+Without patches 1 and 3, all new tests except the 7-bit one fail.
+Patch 2 is only build-tested. I have no MST hardware.
 
-Fixes: ad7f8a1f9ced ("drm/helper: add Displayport multi-stream helper (v0.6)")
-Signed-off-by: Eren Özen <erenozen@protonmail.com>
+gma500's cdv_intel_dp.c has its own copy of the old DP AUX I2C code
+with the same problems. I left it alone.
+
+The series is based on amd-staging-drm-next and applies to drm-misc-next.
+Tested with the drm KUnit tests on UML (642/642), not on hardware.
+
+AI note: prepared with help from Claude (claude-opus-5-5); reviewed
+and tested by me.
+
 ---
- drivers/gpu/drm/display/drm_dp_mst_topology.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Eren Özen (4):
+      drm/dp: Reject 10-bit and out-of-range I2C-over-AUX addresses
+      drm/dp_mst: Reject 10-bit and out-of-range I2C addresses
+      drm/dp: Reject SMBus block reads on the DP and MST I2C adapters
+      drm/tests: Add KUnit tests for the DP AUX I2C adapter
 
-diff --git a/drivers/gpu/drm/display/drm_dp_mst_topology.c b/drivers/gpu/drm/display/drm_dp_mst_topology.c
-index 7ce9e212770a..9f5bfbf749a7 100644
---- a/drivers/gpu/drm/display/drm_dp_mst_topology.c
-+++ b/drivers/gpu/drm/display/drm_dp_mst_topology.c
-@@ -5941,7 +5941,12 @@ static int drm_dp_mst_i2c_xfer(struct i2c_adapter *adapter,
- 		container_of(aux, struct drm_dp_mst_port, aux);
- 	struct drm_dp_mst_branch *mstb;
- 	struct drm_dp_mst_topology_mgr *mgr = port->mgr;
--	int ret;
-+	int i, ret;
-+
-+	for (i = 0; i < num; i++) {
-+		if ((msgs[i].flags & I2C_M_TEN) || msgs[i].addr > 0x7f)
-+			return -EINVAL;
-+	}
- 
- 	mstb = drm_dp_mst_topology_get_mstb_validated(mgr, port->parent);
- 	if (!mstb)
-@@ -5964,8 +5969,7 @@ static u32 drm_dp_mst_i2c_functionality(struct i2c_adapter *adapter)
- {
- 	return I2C_FUNC_I2C | I2C_FUNC_SMBUS_EMUL |
- 	       I2C_FUNC_SMBUS_READ_BLOCK_DATA |
--	       I2C_FUNC_SMBUS_BLOCK_PROC_CALL |
--	       I2C_FUNC_10BIT_ADDR;
-+	       I2C_FUNC_SMBUS_BLOCK_PROC_CALL;
- }
- 
- static const struct i2c_algorithm drm_dp_mst_i2c_algo = {
+ drivers/gpu/drm/display/drm_dp_helper.c       |  12 ++-
+ drivers/gpu/drm/display/drm_dp_mst_topology.c |  14 +--
+ drivers/gpu/drm/tests/Makefile                |   1 +
+ drivers/gpu/drm/tests/drm_dp_helper_test.c    | 120 ++++++++++++++++++++++++++
+ 4 files changed, 138 insertions(+), 9 deletions(-)
+---
+base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+change-id: 20261222-dp-i2c-10bit-8797ac07f283
 
+Best regards,
 -- 
-2.56.1
+Eren Özen <erenozen@protonmail.com>
 
 
