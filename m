@@ -1,64 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797910099;
-	b=pcCvtm7G9YP60jTUVSOAtprTdwqRzSZsCgJvxrlkzD5TJ61Q3TtkmvsU7vx/rDxnIjry
-	 mdRNcRnw1W6jI08Ot1/n7eJYWM4AA7TP4hoydwDxN2Ki4A4ForeXccL0Wc4g+yzZ29F3R
-	 6wxgnQlmGjCK+FZmxG3UXaKkmd7HbBICjOZyRWp8YvyQjvllvTxb+7uQiOTXY1SgRGVxy
-	 guNiaAx2fdZ6H3lGfzfOLtK4CQOaStkAaARZ/otfuFWnVUzfWczL7ljXuGmbxrkv0AbeQ
-	 C9i7C97hZQRNTYQHUfwxE1Pku81/T0isjNyIgQW4g+w29p+M60WCOapr9vTA0+/uM4Q==
+	t=1797910182;
+	b=pRVLutIwVmmXfRuuSysvCS9x/BXN4cANNbSpCMQyQGmY8IPdIn+NZX/xTC0MQnZ9Iu1R
+	 ZJfcorLxtWtMdQuspEprkGMwpGweDZ/jou7wFtReFujdJqBZ/Jxvm7Zw9+ocR24Ho/xa1
+	 m70cJKiDIJnTf8KAMgltl+HwtAeeyw3jZfSjWYu/jQzRWbTRo1uJ3krW787GwMerNjT/I
+	 ayzobM/EaVF3O2b/sWz2VVKKuPubg6qhfqoVGMBplBXMurAEErMIRoL7ibxSoatVELFcE
+	 YCn70No4kUJe9Vb+BvlEPiHu0cngV4T9ISIvMaXPyGGveDGaiIaYlD49Zi8EzMZtHhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797910099;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Sl80hVb0HWRShlHouUnanBwWpxCXkjZGs7Ii4Y+GU7U=;
-	b=mW7HOyFaDnl9dYLlym+6ERQIND3OjwVPRT6zSdgDLvheSQ0xTlrJQ7ajH83ZtQCSgWfb
-	 oO6SaP9L6b4zDv7+gc3zPQirWx262HBXxs7OzhroFnoxLPElGtNmnbBGnZ+5XOjDwo/qQ
-	 DRtVfxTqSODOrSGltT6pzuOWQw5G8tvMH3/7D5Fmqbq5sqGZEGHBNeNK9OTm47jtiyp+P
-	 EnDSvo4mPGujRPkvsElp8mp4+BEKMyH9Qh18MWo020IejxjAM2sCypyZGKpMClMKqj7aW
-	 ztzNahCA7q6/BOKsptQMlb1DuR/AlwU/wI/ZCbN4qFpvHWvatRh1VxyOKFbEiteesWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797910182;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=PrgrqS8nbJTgz1Ih4u48Vy7OLW3op5yggHLp/a2fPnk=;
+	b=xfx09YHzGssJYOdK/8B83S/EEyIFB3zK9CsNgThT0JU/NmuJOcKbHAQloJHDNq37kxic
+	 vnNS37BYxQelYfzU8EHN8BZM6H65KiBqyP2S+RcC+7jIRlpbxSNwYoqd2l8NMrcsLp0w8
+	 9ploBQjrYu+MsaFM5+kgCxTTBSMbzEPNsAHygDUcuQhxXdmeQ/aT5xkc5ZY7QzmC0MZrC
+	 X3Gwp/cykD/EZhRB9kPw86Hvy4PbOvfZo/gVVtv9jm3TjYWedePv8qhn7Hos3s4/jN3TP
+	 WT7dZnCKMFYEo/sgxmSJC5rxooQemYIYpS5EHqs06rDui9DRPyA9mZki7V2LK8U3Orw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=XcNAaqgs;
+	arc=none smtp.remote-ip=113.46.200.223
+Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A432606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:28:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A432606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: b72169ecfdb711f19a56ed5b684f684d-20261222
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:38d09f00-b0e1-4d2b-b597-583ce260b6d8,IP:-15
-	,URL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
-	ION:release,TS:-40
-X-CID-INFO: VERSION:1.3.19,REQID:38d09f00-b0e1-4d2b-b597-583ce260b6d8,IP:-15,U
-	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-40
-X-CID-META: VersionHash:7db8b62,CLOUDID:9751d76e04b898022bfd743473e66c4b,BulkI
-	D:261222112533I8CSE35I,BulkQuantity:1,SF:19|66|72|78|102|127|865|898,TC:ni
-	l,Content:0|15|50|99,EDM:-3,IP:1,URL:0,File:nil,RT:nil,Bulk:40,QS:nil,BEC:
-	nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FSD,TF_CID_SPAM_IBB
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: b72169ecfdb711f19a56ed5b684f684d-20261222
-X-User: limuzi@kylinos.cn
-Received: from lmz-pc [(123.150.8.42)] by mailgw.kylinos.cn
-	(envelope-from <limuzi@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 647725626; Tue, 22 Dec 2026 11:28:11 +0800
-From: limuzi <limuzi@kylinos.cn>
-To: Sudeep Holla <sudeep.holla@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, Valentin Schneider <vschneid@redhat.com>
-Subject: [RFC PATCH] arch_topology: Keep MC/CLS masks within the NUMA node
-Date: Tue, 22 Dec 2026 11:28:09 +0800
-Message-ID: <179791008947.1338607.10600246842833046476@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E916606A333;
+	Tue, 22 Dec 2026 03:29:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E916606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=XcNAaqgs
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=PrgrqS8nbJTgz1Ih4u48Vy7OLW3op5yggHLp/a2fPnk=;
+	b=XcNAaqgsMjE5I3Q7fHb/UAHPw94XaCGZJdRB0v3cxN5H/t0UMUtYG0A6pLyWNFSqcvffc/C55
+	JDiX2E2pdZu0xrg3LyfPEsf94jr9wF5ChY/8yJtH2rb9rga8JBUvq5XBB+kfWAMRvA1jFQHdT90
+	3v1Wp+plSToWXPjQ02LqVYM=
+Received: from mail.maildlp.com (unknown [172.19.163.127])
+	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jtgYm0W1ZzmV6H;
+	Tue, 22 Dec 2026 11:27:56 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id DD95A40572;
+	Tue, 22 Dec 2026 11:29:38 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 22 Dec
+ 2026 11:29:37 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <babu.moger@amd.com>, <catalin.marinas@arm.com>, <will@kernel.org>,
+	<mark.rutland@arm.com>, <james.morse@arm.com>, <ben.horgan@arm.com>,
+	<reinette.chatre@intel.com>, <fenghuay@nvidia.com>, <jic23@kernel.org>,
+	<tan.shaopeng@jp.fujitsu.com>, <gshan@redhat.com>,
+	<linux-arm-kernel@lists.infradead.org>
+CC: <Dave.Martin@arm.com>, <arnd@arndb.de>, <ashish.kalra@amd.com>,
+	<binbin.wu@linux.intel.com>, <bp@alien8.de>, <corbet@lwn.net>,
+	<dapeng1.mi@linux.intel.com>, <darwi@linutronix.de>,
+	<dave.hansen@linux.intel.com>, <elver@google.com>, <enelsonmoore@gmail.com>,
+	<eranian@google.com>, <ewanhai-oc@zhaoxin.com>, <fustini@kernel.org>,
+	<hpa@zytor.com>, <kim.phillips@amd.com>, <kmehltretter@gmail.com>,
+	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<luiz.capitulino@linux.dev>, <mingo@redhat.com>, <nikunj@amd.com>,
+	<peternewman@google.com>, <peterz@infradead.org>,
+	<prathyushi.nangia@amd.com>, <prsampat@amd.com>, <rdunlap@infradead.org>,
+	<ricardo.neri-calderon@linux.intel.com>, <rppt@kernel.org>,
+	<seanjc@google.com>, <skhan@linuxfoundation.org>, <superm1@kernel.org>,
+	<tglx@kernel.org>, <thomas.lendacky@amd.com>, <tony.luck@intel.com>,
+	<x86@kernel.org>, <ruanjinjie@huawei.com>
+Subject: [PATCH 1/2] arm_mpam: resctrl: Extract the CDP CLOSID to PARTID mapping
+Date: Tue, 22 Dec 2026 11:29:40 +0800
+Message-ID: <20261222032941.1852316-2-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261222032941.1852316-1-ruanjinjie@huawei.com>
+References: <cover.1797449633.git.babu.moger@amd.com>
+ <20261222032941.1852316-1-ruanjinjie@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,174 +87,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-A QEMU guest can be started with 96 possible CPUs, 92 online CPUs,
-two sockets with 48 cores each, and two NUMA nodes covering CPUs
-0-45 and 46-91.  PPTT then describes socket0 as CPUs 0-47 and
-socket1 as CPUs 48-95, while SRAT describes node1 as CPUs 46-91.
-CPUs 46-47 therefore belong to socket0 but to node1.
+MPAM emulates CDP by giving one CLOSID the even and the odd PARTID for
+the data and the code fields of the MPAM_EL1 registers. The CLOSID to
+PARTID translation is open-coded in resctrl_arch_set_cdp_enabled(),
+resctrl_arch_set_cpu_default_closid_rmid() and
+resctrl_arch_set_closid_rmid().
 
-cpu_coregroup_mask() picks the smallest of the NUMA node, the
-package siblings and the LLC siblings for each CPU independently.
-For this topology it returns 0-45 for CPUs 0-45 (node fallback),
-46-91 for CPUs 46-47 (node fallback) and 48-91 for CPUs 48-91
-(package subset).  The MC masks 46-91 and 48-91 partially overlap,
-which topology_span_sane() rejects before building the sched
-domains.  build_sched_domains() then aborts, leaving the system
-without any sched domain and therefore without load balancing.
+Extract it into mpam_resctrl_closid_to_partids() so that a change to
+the translation only has to be made once. No functional change.
 
-Keep node-clipped copies of the MC and CLS masks for the scheduler.
-The intersection with the local NUMA node guarantees that non-NUMA
-masks are either identical or disjoint, while the sysfs topology
-still exposes the hardware package/cluster masks unchanged.
-
-Reproducer:
-  qemu-system-aarch64 -M virt,gic-version=3 -cpu host -m 4G \
-    -smp 92,maxcpus=96,sockets=2,cores=48,threads=1 \
-    -numa node,nodeid=0,cpus=0-45 -numa node,nodeid=1,cpus=46-91 ...
-
-Without the fix the guest warns in build_sched_domains
-(topology_span_sane), /proc/schedstat has no domain lines and 96
-busy loops all run on CPU0.  With the node-clipped masks the
-non-NUMA masks are 0-45, 46-47 and 48-91, so the sanity check
-passes and all 92 CPUs can take the load.
-
-Reproduced on Kylin V11 6.6.0-32.7; the patch was compile-tested on
-the Kylin V11 6.6.0-81.112 kernel and rebased onto mainline v7.4.0.
-The same logic was boot-tested on a downstream 4.19 kernel.
-
-Signed-off-by: limuzi <limuzi@kylinos.cn>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- drivers/base/arch_topology.c  | 70 ++++++++++++++++++++++-------------
- include/linux/arch_topology.h |  2 +
- 2 files changed, 47 insertions(+), 25 deletions(-)
+ drivers/resctrl/mpam_resctrl.c | 57 ++++++++++++++++++----------------
+ 1 file changed, 30 insertions(+), 27 deletions(-)
 
-diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
-index e51fc9f..9df0d27 100644
---- a/drivers/base/arch_topology.c
-+++ b/drivers/base/arch_topology.c
-@@ -702,29 +702,7 @@ EXPORT_SYMBOL_GPL(cpu_topology);
+diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
+index 548bfb336be5..572cb5f08fd8 100644
+--- a/drivers/resctrl/mpam_resctrl.c
++++ b/drivers/resctrl/mpam_resctrl.c
+@@ -62,6 +62,23 @@ static DEFINE_MUTEX(domain_list_lock);
+  */
+ static bool cdp_enabled;
  
- const struct cpumask *cpu_coregroup_mask(int cpu)
- {
--	const cpumask_t *core_mask = cpumask_of_node(cpu_to_node(cpu));
--
--	/* Find the smaller of NUMA, core or LLC siblings */
--	if (cpumask_subset(&cpu_topology[cpu].core_sibling, core_mask)) {
--		/* not numa in package, lets use the package siblings */
--		core_mask = &cpu_topology[cpu].core_sibling;
--	}
--
--	if (last_level_cache_is_valid(cpu)) {
--		if (cpumask_subset(&cpu_topology[cpu].llc_sibling, core_mask))
--			core_mask = &cpu_topology[cpu].llc_sibling;
--	}
--
--	/*
--	 * For systems with no shared cpu-side LLC but with clusters defined,
--	 * extend core_mask to cluster_siblings. The sched domain builder will
--	 * then remove MC as redundant with CLS if SCHED_CLUSTER is enabled.
--	 */
--	if (IS_ENABLED(CONFIG_SCHED_CLUSTER) &&
--	    cpumask_subset(core_mask, &cpu_topology[cpu].cluster_sibling))
--		core_mask = &cpu_topology[cpu].cluster_sibling;
--
--	return core_mask;
-+	return &cpu_topology[cpu].mc_sibling;
- }
- 
- const struct cpumask *cpu_clustergroup_mask(int cpu)
-@@ -734,10 +712,39 @@ const struct cpumask *cpu_clustergroup_mask(int cpu)
- 	 * cpu_coregroup_mask().
- 	 */
- 	if (cpumask_subset(cpu_coregroup_mask(cpu),
--			   &cpu_topology[cpu].cluster_sibling))
-+			   &cpu_topology[cpu].cls_sibling))
- 		return topology_sibling_cpumask(cpu);
- 
--	return &cpu_topology[cpu].cluster_sibling;
-+	return &cpu_topology[cpu].cls_sibling;
++/*
++ * With CDP enabled resctrl halves its CLOSID range and one CLOSID gets the
++ * even and the odd PARTID for the data and code fields.
++ */
++static void mpam_resctrl_closid_to_partids(u32 closid, u32 *partid_d,
++					   u32 *partid_i)
++{
++	if (!cdp_enabled) {
++		*partid_d = closid;
++		*partid_i = closid;
++		return;
++	}
++
++	*partid_d = resctrl_get_config_index(closid, CDP_DATA);
++	*partid_i = resctrl_get_config_index(closid, CDP_CODE);
 +}
 +
-+/*
-+ * The scheduler's non-NUMA domains (MC and CLS) must be either identical
-+ * or disjoint.  A package or cluster can straddle a NUMA node boundary
-+ * (e.g. PPTT describes socket0 as CPUs 0-47 while SRAT describes node1
-+ * as CPUs 46-91), which makes the per-CPU "smallest sibling mask"
-+ * selection return partially overlapping masks and makes
-+ * topology_span_sane() reject the topology.  Keep node-clipped copies
-+ * for the scheduler; the sysfs topology stays unchanged.
-+ */
-+static void update_mc_cls_masks(unsigned int cpu)
-+{
-+	struct cpu_topology *topo = &cpu_topology[cpu];
-+	const struct cpumask *node_mask = cpumask_of_node(cpu_to_node(cpu));
-+	cpumask_t llc_mask;
+ /*
+  * We use cacheinfo to discover the size of the caches and their id. cacheinfo
+  * populates this from a device_initcall(). mpam_resctrl_setup() must wait.
+@@ -200,9 +217,9 @@ static void mpam_resctrl_monitor_sync_abmc_vals(struct rdt_resource *l3)
+ 
+ int resctrl_arch_set_cdp_enabled(enum resctrl_res_level rid, bool enable)
+ {
+-	u32 partid_i = RESCTRL_RESERVED_CLOSID, partid_d = RESCTRL_RESERVED_CLOSID;
+ 	struct mpam_resctrl_res *res = &mpam_resctrl_controls[RDT_RESOURCE_L3];
+ 	struct rdt_resource *l3 = &res->resctrl_res;
++	u32 partid_d, partid_i;
+ 	int cpu;
+ 
+ 	if (!IS_ENABLED(CONFIG_EXPERT) && enable) {
+@@ -245,13 +262,11 @@ int resctrl_arch_set_cdp_enabled(enum resctrl_res_level rid, bool enable)
+ 	if (!cdp_enabled && mpam_resctrl_controls[RDT_RESOURCE_MBA].class)
+ 		mpam_resctrl_controls[RDT_RESOURCE_MBA].resctrl_res.alloc_capable = true;
+ 
+-	if (enable) {
+-		if (mpam_partid_max < 1)
+-			return -EINVAL;
++	if (enable && mpam_partid_max < 1)
++		return -EINVAL;
+ 
+-		partid_d = resctrl_get_config_index(RESCTRL_RESERVED_CLOSID, CDP_DATA);
+-		partid_i = resctrl_get_config_index(RESCTRL_RESERVED_CLOSID, CDP_CODE);
+-	}
++	mpam_resctrl_closid_to_partids(RESCTRL_RESERVED_CLOSID, &partid_d,
++				       &partid_i);
+ 
+ 	mpam_set_task_partid_pmg(current, partid_d, partid_i, 0, 0);
+ 	WRITE_ONCE(arm64_mpam_global_default, mpam_get_regval(current));
+@@ -306,21 +321,13 @@ void resctrl_arch_sched_in(struct task_struct *tsk)
+ 
+ void resctrl_arch_set_cpu_default_closid_rmid(int cpu, u32 closid, u32 rmid)
+ {
++	u32 partid_d, partid_i;
 +
-+	cpumask_and(&topo->cls_sibling, &topo->cluster_sibling, node_mask);
-+	cpumask_and(&topo->mc_sibling, &topo->core_sibling, node_mask);
-+
-+	if (last_level_cache_is_valid(cpu)) {
-+		cpumask_and(&llc_mask, &topo->llc_sibling, node_mask);
-+		if (cpumask_subset(&llc_mask, &topo->mc_sibling))
-+			cpumask_copy(&topo->mc_sibling, &llc_mask);
-+	}
-+
-+	if (IS_ENABLED(CONFIG_SCHED_CLUSTER) &&
-+	    cpumask_subset(&topo->mc_sibling, &topo->cls_sibling))
-+		cpumask_copy(&topo->mc_sibling, &topo->cls_sibling);
+ 	WARN_ON_ONCE(closid > U16_MAX);
+ 	WARN_ON_ONCE(rmid > U8_MAX);
+ 
+-	if (!cdp_enabled) {
+-		mpam_set_cpu_defaults(cpu, closid, closid, rmid, rmid);
+-	} else {
+-		/*
+-		 * When CDP is enabled, resctrl halves the closid range and we
+-		 * use odd/even partid for one closid.
+-		 */
+-		u32 partid_d = resctrl_get_config_index(closid, CDP_DATA);
+-		u32 partid_i = resctrl_get_config_index(closid, CDP_CODE);
+-
+-		mpam_set_cpu_defaults(cpu, partid_d, partid_i, rmid, rmid);
+-	}
++	mpam_resctrl_closid_to_partids(closid, &partid_d, &partid_i);
++	mpam_set_cpu_defaults(cpu, partid_d, partid_i, rmid, rmid);
  }
  
- void update_siblings_masks(unsigned int cpuid)
-@@ -778,6 +785,9 @@ void update_siblings_masks(unsigned int cpuid)
- 		cpumask_set_cpu(cpuid, &cpu_topo->thread_sibling);
- 		cpumask_set_cpu(cpu, &cpuid_topo->thread_sibling);
- 	}
+ void resctrl_arch_sync_cpu_closid_rmid(void *info)
+@@ -339,17 +346,13 @@ void resctrl_arch_sync_cpu_closid_rmid(void *info)
+ 
+ void resctrl_arch_set_closid_rmid(struct task_struct *tsk, u32 closid, u32 rmid)
+ {
++	u32 partid_d, partid_i;
 +
-+	for_each_online_cpu(cpu)
-+		update_mc_cls_masks(cpu);
+ 	WARN_ON_ONCE(closid > U16_MAX);
+ 	WARN_ON_ONCE(rmid > U8_MAX);
+ 
+-	if (!cdp_enabled) {
+-		mpam_set_task_partid_pmg(tsk, closid, closid, rmid, rmid);
+-	} else {
+-		u32 partid_d = resctrl_get_config_index(closid, CDP_DATA);
+-		u32 partid_i = resctrl_get_config_index(closid, CDP_CODE);
+-
+-		mpam_set_task_partid_pmg(tsk, partid_d, partid_i, rmid, rmid);
+-	}
++	mpam_resctrl_closid_to_partids(closid, &partid_d, &partid_i);
++	mpam_set_task_partid_pmg(tsk, partid_d, partid_i, rmid, rmid);
  }
  
- static void clear_cpu_topology(int cpu)
-@@ -794,6 +804,11 @@ static void clear_cpu_topology(int cpu)
- 	cpumask_set_cpu(cpu, &cpu_topo->core_sibling);
- 	cpumask_clear(&cpu_topo->thread_sibling);
- 	cpumask_set_cpu(cpu, &cpu_topo->thread_sibling);
-+
-+	cpumask_clear(&cpu_topo->mc_sibling);
-+	cpumask_set_cpu(cpu, &cpu_topo->mc_sibling);
-+	cpumask_clear(&cpu_topo->cls_sibling);
-+	cpumask_set_cpu(cpu, &cpu_topo->cls_sibling);
- }
- 
- void __init reset_cpu_topology(void)
-@@ -826,6 +841,11 @@ void remove_cpu_topology(unsigned int cpu)
- 		cpumask_clear_cpu(cpu, topology_llc_cpumask(sibling));
- 
- 	clear_cpu_topology(cpu);
-+
-+	for_each_online_cpu(sibling) {
-+		if (sibling != cpu)
-+			update_mc_cls_masks(sibling);
-+	}
- }
- 
- #if defined(CONFIG_ARM64) || defined(CONFIG_RISCV)
-diff --git a/include/linux/arch_topology.h b/include/linux/arch_topology.h
-index ebd7f89..c23c6ee 100644
---- a/include/linux/arch_topology.h
-+++ b/include/linux/arch_topology.h
-@@ -68,6 +68,8 @@ struct cpu_topology {
- 	cpumask_t core_sibling;
- 	cpumask_t cluster_sibling;
- 	cpumask_t llc_sibling;
-+	cpumask_t mc_sibling;
-+	cpumask_t cls_sibling;
- };
- 
- #ifdef CONFIG_GENERIC_ARCH_TOPOLOGY
+ bool resctrl_arch_match_closid(struct task_struct *tsk, u32 closid)
 -- 
-2.25.1
+2.34.1
 
