@@ -1,106 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.35
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797937877;
-	b=L492HGSaKD9u3EiW44bliju6ZfqYZdgXHbA8Zl2DIW3ly/o3/73lK922PuxZZRI/hOtD
-	 wVzWZybNrtc5CS5H/+a4uWDLjGSpM4zuH1ujjHhGfdd1wRH2WdaZwLukZqByAQWRZ/5fl
-	 SVTAVRwVL/hznK2fOooZVZldWftORVWWnVRSSyu1Vez3uiZ0H0ofCAgtbokUbtrviLWJJ
-	 Q8eBTZ0AxUhtLv+r6s1FuIV0l9Mqnwi4X01ElJLr88CpmIUd20YTGEQOBds77iiZxsh9f
-	 TuIOpnh3UvwKrjgCWRQIHrccCkpQ15vU4zh82dINCwS5RSboK2XiwPPLGYCb8dEkQkQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797937877;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zwfQ8JzA6p4oLhqboqv6MMLYuGutBuNNRZm57nfVSXY=;
-	b=BV/FdhH725pG2wyx7d/wSi/xSZD+MJBYdCRrP49BoiBIpMnXeseakaUmWq+0grevhGC0
-	 wDJKAk56C6W6nZYpgTMHOQfpn7s9Sb0RFk/eGxGoHY6RbgE2LM7h0dnUFXmBNqYZPwP39
-	 xR5KUg+Wrh2aHJGITv/Sw85AHgrutlOo8+DI5T7nBAyWWHOUNlBmvnwzjAITjibj7Jh9H
-	 rqZ3RuwHNMW1KO9TTTGuZZjuxMtdo2Q86S+vIxkaTpRwJayUmTKq8gNloygD6vknYFInn
-	 sgG8krB8IjJbrXzcpgnDv2w8DoxVErU/py9fNWAp+NIU/dWyfXUmF8PKvzd+Rew64Xw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vTcgbnXN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.35
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011035.outbound.protection.outlook.com [52.101.52.35])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797938212;
+	b=r1fMkcvCFK2O/0hr3yji48FmqwTXHzhDTg3gTpOYWRJzHPMFFmySo0r3czqL1sCj1z91
+	 YQNhNK7v+QbJwSftT7FhzjOMtbiU5N9pwnJaoBD+cvspQ1TGlMgaY9tyz0OhHIfkXtN/z
+	 8mIYOCo16dAhjuDyeEQYepglmcbQ4+DjYC2kG9k3+gjRxWO+M7/sL42vjZdlv/hEDf9RI
+	 ZnoubrESWI64pZodd0NRkxJTAJiIZPc5EHP1+1kYI+/LCCHxYEBcexXTiScjBO5WEe6Ip
+	 Xx6QilN2RJ4ofq0BjWM48BIi2z3aBFrCR2+wi6bDMP8nRKUlPJ1SRRLuaAM3RCyLwyg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938212;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=vOYA2dregQDR5TtEcPWK476roiOttZ7NwDQoyVfpV4E=;
+	b=GvWxJSEQq3keFWsrRRfOfU5ZWOztUiyqEotF/myoSd4bKE16h5qeX0I17pEMnkEq8IVw
+	 weComjL6NuU6nu2uXWhuYKofbtxqWxTAq7mHM0thbj8/68ufGwOy1xMIB1oVgETWeHIWd
+	 WnbDxiTHJihGuJyWr7ywCXiI4v95/hSHQXvncpNoN8XQwi0oump+nykBsZfCjBVvJ8v8G
+	 QVH2GGcQ/hCbq7DB/ISXjZJ5AH5/W3sfh2bsjH04VSTdCyp0u5kP/loEWih6f+9tnimdd
+	 cC8QonDKpufHJVK28yAmOVPxcyMbk7xxNPwLNL27ULPKocvbr0Mar6zjKR+dl9z2WDg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="ena/pxAh";
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7914C606A33C;
-	Tue, 22 Dec 2026 11:11:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7914C606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 025C4606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 11:16:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 025C4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vTcgbnXN
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XAhstaYSQ0JdeGn/f/kJ51jJ0SaGyjKAT8cus8emUNby6VUYfm3t4kMujZIxfMdBO5fKpiTaMpM3r1U2eIEaSFpI+ZeFlEvux5IH1L2Zt6NDdOHGq4Mh9jCZtBnPoxXV1aDiLgAvoTyeRcbIQj7so24bT0odDW/zdh6vKjMkYTVXcoGiVpYLGcZwVnHBoQNplWrKiS1OSKwR5EcyajG3UI+Iono7slT0Ti1UOfvLA0m3oQJ37G3RfFpT7oJNdbbFpLG2/q9VeVRrHWLpymoA/CmdQAQr5qcjQD81nTjkLS9HBEGkAVO8wI9OtipEDKxze8bsTPjfBG1lmGq7VolbDA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zwfQ8JzA6p4oLhqboqv6MMLYuGutBuNNRZm57nfVSXY=;
- b=P7TV9T8C2pQea1M3p49sKj0G5Wdc/rUODvvciw7uIPRV4FnYeQSdBY4wGW+0eFuV5dCL61EZ46OtLzwpinrfXD5PjdoX+37nraaPHhUGX2GkrB0kpKz/dUMfsMPNrnRa7X275gt5ImrMN5wRMTqDj39uuiT9Gb5XaEs1Pck1v4If0ABWfczPQrROgaltxmdqD7I/wTGM+HmLffRSq204QY3+QjfO3vDibYBco7IXgb0SMWoF3+e98z2OI/e0G15ScJZRZH9VNbr9hev9rt6OrCCuub5/KClIdtl4bPyrNBjwHTJn9h1kPQ5dUWjRYJD8J6hN4/NwGfl7mxXxcIMP5w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zwfQ8JzA6p4oLhqboqv6MMLYuGutBuNNRZm57nfVSXY=;
- b=vTcgbnXNa9Spi6e9RYsP3cVBmEulK/JQEN/ge7xeMghXa/qlQkskIIiMQXlK61XyDK+jq+ImuW9ozG2Uh8FwaA41pKX94nZFuTpUlXOs9l7wCRK1faj0mdkQ8yYfTQeGty4aS0A0/FH1cxBs5FMQsbx0VRBK1qyNLQHAT30gt+0=
-Received: from CH5PR04CA0017.namprd04.prod.outlook.com (2603:10b6:610:1f4::17)
- by IA1PR12MB6649.namprd12.prod.outlook.com (2603:10b6:208:3a2::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Tue, 22 Dec
- 2026 11:11:11 +0000
-Received: from CH01EPF000BE945.namprd02.prod.outlook.com
- (2603:10b6:610:1f4:cafe::59) by CH5PR04CA0017.outlook.office365.com
- (2603:10b6:610:1f4::17) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Tue,
- 22 Dec 2026 11:11:11 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- CH01EPF000BE945.mail.protection.outlook.com (10.167.244.137) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.13 via Frontend Transport; Tue, 22 Dec 2026 11:11:11 +0000
-Received: from dcsm-trdripper1.amd.com (10.180.168.240) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 22 Dec
- 2026 05:11:06 -0600
-From: Akshay Gupta <Akshay.Gupta@amd.com>
-To: <linux-hwmon@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
-CC: <linux@roeck-us.net>, <robh@kernel.org>, <krzk+dt@kernel.org>,
-	<conor+dt@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
-	<rdunlap@infradead.org>, <arnd@arndb.de>, <gregkh@linuxfoundation.org>,
-	<naveenkrishna.chatradhi@amd.com>, <Anand.Umarji@amd.com>, Prathima Lk
-	<Prathima.Lk@amd.com>, Akshay Gupta <Akshay.Gupta@amd.com>
-Subject: [PATCH v2 4/4] Documentation: hwmon: document DIMM thermal sensor channels
-Date: Tue, 22 Dec 2026 16:40:12 +0530
-Message-ID: <20261222111012.35092-5-Akshay.Gupta@amd.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ena/pxAh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=vO
+	YA2dregQDR5TtEcPWK476roiOttZ7NwDQoyVfpV4E=; b=ena/pxAh96aGcneSuz
+	r35efAkiAeF8eRAbkn7XM9w58DbqORlArlWj3gpANE2nVn18GoX/oTUcWDLKepy6
+	jraL/8veHfdgw0wb2TDbXgLRYCG9Yq3EJIg5aGaip6onUuKchYUX+yBjq5VzNr6x
+	G+CcyUsOJRFxb+Gb/4ebNmZTo=
+Received: from shaos.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgD3f40LXCprj5KjLw--.5520S2;
+	Tue, 22 Dec 2026 19:16:27 +0800 (CST)
+From: shaos <shawnq1@163.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Shawn Shao <shawnq1@163.com>,
+	Sungjong Seo <sj1557.seo@samsung.com>,
+	Yuezhang Mo <yuezhang.mo@sony.com>,
+	exfat@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4] exfat: skip vendor extensions when freeing clusters
+Date: Tue, 22 Dec 2026 11:16:26 +0000
+Message-Id: <20261222111626.216745-1-shawnq1@163.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261222111012.35092-1-Akshay.Gupta@amd.com>
-References: <20261222111012.35092-1-Akshay.Gupta@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,132 +63,58 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
- (10.181.42.219)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH01EPF000BE945:EE_|IA1PR12MB6649:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0a899420-b1de-4be9-c797-08df601c4916
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|1800799024|7416014|376014|36860700016|56012099006|11063799006|261009223027099003|3023799007|18002099003|22082099003|261026121527099003|261026140227099003|261102123227099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	Xf3+pXASL48No8RSpgdUSi0N9bbGOUNlcACpRKgz+dkn/wiS3tuzyOvGUbKttNW9BFfanmrqhfKwd3o2/pA9P/HivvrBbnI5IcxGpqa1+GBOSpXZF3Ncugpx9k4WSGOogHGm5cHY4qH4EiHuKHob89fMjwYO0iCS2SWfZeb3G6J15xXibK7Yr4GV3JbmW6Sr4FRXYNa4tdNYnhnKzFxpg+AHLDWISYjXKPfsPOA2udQYNJ3uFvmj7KM3y7QizvZIFnjed19lUebiMgC8MzXH/2ZclqOoF3k7TrVtLysQJkXey+jUyKRPoV+LS2gvpcKWebRA0zI8aU6EisFrpRWzRG281j92sLlMhZx1cMiGxuRXT4NGy/RXbgIHIOtq/60nKy5buikWBrOy3jOmrtmiRu5l4usGW9uoVHRyoOW23yw8AYDeXR69QZpcOdE1llfT0UICVgG0WfzUDc9gQTUNw0l1vTtVgSm/+YBG2xJeTpVhZrDL5jZCnOtbKPIGcIC+RmWIJ6nsYPD8qzhOHvM8m/04+yKcgxMip6BBlcnfdr5rrpawP6QEle3cRYl0WAZc1m5QIQnDKc2OSgstSyHNV5RkgI9ko2HJwVxknppV1zsLbeipkBRPya9kqqnFpFknk98NvjAaFIp/X7LP+4MIxkImh14NK1yfJEi6u6XM9Gxb/l5we7PTVGzX+1PG9Ng27dWH+yo0LwqLqPukle5kBA==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(1800799024)(7416014)(376014)(36860700016)(56012099006)(11063799006)(261009223027099003)(3023799007)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	wY+JEpZ9/QVZy0yDehewVStrmuBFxyV7YXXXheCJFns1R6z7kNdTVxe0HlmW1IWoJB+EvBsT7i4uqiAXhf+1ez1f0V9gtGpUTu7YaAr6yeRyauWfGth7dLSYyqlxz+DWn2fijiRQ089PIy5oXKSUIn6FNSHY/ZiW8xCQAyOOMc/juyX7A3wUUQp07a3CIceUaiPfMVFG1M42mSzcCgO9I9Th3OSEbdhTe1NPDzKnXjrtT/I5kRsYArGEhKASKYVMWhvXLdOrr0mnVbIjj8kVd4JWILr3vAu8Ju4cCR52SedMe28vJ/WLt0IhphdiIzPfgnqwnjM8syBQsJRbZpqj9Vb5mR+VrUMvDpahpvH4HUif+kVJxjhFeZXnwaN/WXdBMFvmFvFJzmbXGlwSWoPMpcY4l1+jWEdBdAdURYm5hojmo91Z2GUFlN1v1sU9hZWv
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 11:11:11.0927
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0a899420-b1de-4be9-c797-08df601c4916
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CH01EPF000BE945.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6649
+X-CM-TRANSID:PCgvCgD3f40LXCprj5KjLw--.5520S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJr18Aw1Dtw4UZrW3trWrXwb_yoW8ury3pF
+	s5K3WrGr1rWa45Aw4kZ3WUG34Yka1fWF4YkFyUK3409FZxtF10kr92kas8ZFykurs5K3ZY
+	qrWYqa1rZrsxA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pigTmsUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC0At+jGsqXAvL-QAA3J
 
-From: Prathima Lk <Prathima.Lk@amd.com>
+From: Shawn Shao <shawnq1@163.com>
 
-sbrmi.rst described only the power1_* attributes. Document the
-tempX_input and tempX_label attributes for the DIMM thermal sensors,
-the DIMM to temp index mapping for one and two DIMMs per channel, the
-DIMM_TS<t>_UMC<n> labels and the effect of amd,dimm-ids, and add a
-sysfs read example.
+exfat_free_benign_secondary_clusters() interprets fields in a benign
+secondary entry as a cluster number and size when AllocationPossible is
+set. A malformed Vendor Extension with AllocationPossible set is also
+classified as a benign secondary. The AllocationPossible check alone
+cannot establish that the entry contains allocation fields: a Vendor
+Extension payload does not describe a cluster allocation, but its fields
+can be interpreted as a cluster and size and clear unrelated bitmap bits
+when the entry set is removed.
 
-Also point to it from the SB-RMI section of
-Documentation/misc-devices/amd-sbi.rst, which listed only the power
-attributes.
+Return early for Vendor Extension entries in the cluster-freeing helper.
+This keeps the protection at the point that interprets the allocation
+fields and preserves the existing handling of other benign secondary
+entries.
 
-Signed-off-by: Prathima Lk <Prathima.Lk@amd.com>
-Signed-off-by: Akshay Gupta <Akshay.Gupta@amd.com>
+Fixes: 8258ef28001a ("exfat: handle unreconized benign secondary entries")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
 ---
-Changes since v1:
-- Rename the amd,dpc property to amd,dimms-per-chan, as requested in review
+Changes in v4:
+- Move the Vendor Extension type check into
+  exfat_free_benign_secondary_clusters(), as requested.
+- Keep the existing AllocationPossible, start-cluster, and size checks.
 
- Documentation/hwmon/sbrmi.rst          | 37 ++++++++++++++++++++++++++
- Documentation/misc-devices/amd-sbi.rst |  4 ++-
- 2 files changed, 40 insertions(+), 1 deletion(-)
+Tested: Full x86_64 KUnit-enabled bzImage build. The crafted-image QEMU
+trigger preserved the original file contents after entry removal,
+replacement allocation, and remount. The control mode reported CONTROL
+PASS. Both guests halted after completion; QEMU returned 124 because ACPI
+was disabled.
 
-diff --git a/Documentation/hwmon/sbrmi.rst b/Documentation/hwmon/sbrmi.rst
-index 296049e13ac9..2c4b4bf447f6 100644
---- a/Documentation/hwmon/sbrmi.rst
-+++ b/Documentation/hwmon/sbrmi.rst
-@@ -41,6 +41,8 @@ power on AMD platforms using mailbox command and resembles a typical 8-pin remot
- power sensor's I2C interface to BMC.
+ fs/exfat/dir.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/fs/exfat/dir.c b/fs/exfat/dir.c
+index 46514b13bebda..f9cce89970eb8 100644
+--- a/fs/exfat/dir.c
++++ b/fs/exfat/dir.c
+@@ -467,7 +467,8 @@ static void exfat_free_benign_secondary_clusters(struct inode *inode,
+ 	u64 size = le64_to_cpu(ep->dentry.generic_secondary.size);
+ 	unsigned char flags = ep->dentry.generic_secondary.flags;
  
- This driver implements current power with power cap and power cap max.
-+It also reports DIMM thermal sensor (TS0 and TS1) temperatures read with
-+the SB-RMI DIMM thermal mailbox command.
+-	if (!(flags & ALLOC_POSSIBLE) || !start_clu || !size)
++	if (ep->type == EXFAT_VENDOR_EXT ||
++	    !(flags & ALLOC_POSSIBLE) || !start_clu || !size)
+ 		return;
  
- sysfs-Interface
- ---------------
-@@ -57,6 +59,28 @@ power1_cap       RW    Power limit can be set between 0 and power1_cap_max
- power1_cap_max   RO    Maximum powerlimit calculated and reported by the SMU FW
- ================ ===== ========================================================
- 
-+DIMM thermal sensors are reported as temperature channels:
-+
-+================ ===== ========================================================
-+Name             Perm   Description
-+================ ===== ========================================================
-+tempX_input      RO    DIMM thermal sensor temperature in milli-degrees Celsius
-+tempX_label      RO    Channel label, ``DIMM_TS0_UMCn`` or ``DIMM_TS1_UMCn``
-+                       (n = 0..15)
-+================ ===== ========================================================
-+
-+Each DIMM has two sensors, TS0 and TS1. DIMM ``n`` (0-15) is reported on
-+``temp(n+1)_*`` (TS0) and ``temp(n+17)_*`` (TS1). With one DIMM per memory
-+channel (the default), ``n`` is the memory channel and the labels are
-+``DIMM_TS0_UMCn`` and ``DIMM_TS1_UMCn``. With two
-+(``amd,dimms-per-chan = /bits/ 8 <2>``), ``n`` is memory channel * 2 + slot,
-+the DIMM number on the board, with the same labels.
-+
-+The optional ``amd,dimm-ids`` firmware property lists the DIMM_ADDRESS of
-+each sensor (TS0 or TS1) and only those sensors are reported; without it,
-+all 16 DIMMs are reported. A read fails with an error if the DIMM or sensor
-+is not present or the firmware rejects the command.
-+
- The following example show how the 'Power' attribute from the i2c-addresses
- can be monitored using the userspace utilities like ``sensors`` binary::
- 
-@@ -77,3 +101,16 @@ Also, Below shows how get and set the values from sysfs entries individually::
-   # echo 180000000 > /sys/class/hwmon/hwmon1/power1_cap
-   # cat /sys/class/hwmon/hwmon1/power1_cap
-   180000000
-+
-+Reading the TS0 and TS1 sensors of the first DIMM without ``amd,dimm-ids``
-+(temperatures are in milli-degrees Celsius)::
-+
-+  # cat /sys/class/hwmon/hwmonN/temp1_label
-+  DIMM_TS0_UMC0
-+  # cat /sys/class/hwmon/hwmonN/temp1_input
-+  42000
-+
-+  # cat /sys/class/hwmon/hwmonN/temp17_label
-+  DIMM_TS1_UMC0
-+  # cat /sys/class/hwmon/hwmonN/temp17_input
-+  41750
-diff --git a/Documentation/misc-devices/amd-sbi.rst b/Documentation/misc-devices/amd-sbi.rst
-index 648d743903b7..a1ef4872c90f 100644
---- a/Documentation/misc-devices/amd-sbi.rst
-+++ b/Documentation/misc-devices/amd-sbi.rst
-@@ -34,7 +34,9 @@ among protocols as transactions may create race condition.
-    crw-------    1 root     root       10,  53 Jul 10 11:13 /dev/sbrmi-3c
- 
- apml_sbrmi driver registers hwmon sensors for monitoring power_cap_max,
--current power consumption and managing power_cap.
-+current power consumption and managing power_cap. It also reports the
-+TS0/TS1 DIMM thermal sensors as temperature channels; see
-+Documentation/hwmon/sbrmi.rst.
- 
- Characteristics of the dev node:
-  * Differnet xfer protocols are defined:
--- 
-2.34.1
+ 	exfat_chain_set(&dir, start_clu,
 
