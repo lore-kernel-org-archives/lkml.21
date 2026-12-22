@@ -1,118 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.244.238
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797918196;
-	b=wrxm1vwntb29Gowq3CJRI1CReQKWHJBzERQF8iwgD/hTLYkklZoJkZ8L4rdFLoUJkThD
-	 ImzYWHdnMi+UDGEmwCCNIyXANdeZ7yXjPFZxaItS/0lOVNIqW0lCf3K4O3OMY9P2HTZdb
-	 sX5mfeUVm1Vvgmx75A8H+MWeX4uElLAjZWlQ9zXLJxItL32oO1wbVK0CYnQlFACb5qpu9
-	 KeDXocBZk83GxiVTUwMHjNkNQVfDsXyx82Wl7yV2IDAMsYxBu0J7q2vSnUfawnUVUyh5Y
-	 xThTCTqXJjPmxIN27cFwn0teZHQyv0oFkRSCe3y6oHljUPiRMLn9F+58VeezRh6J+ww==
+	t=1797918255;
+	b=xldiLpmdQN8oj+h1nm3cX25LCXkW1TzQP2otq7+mB8UKfm3IJc+mrvxaNxxP92oiXJGl
+	 9aj97Kvr2eEMB8hoTX9wBHxeDLinfiM3PfZHWbrj9QcV3JtkvejXygjCT8hOJ2ZC2Ncus
+	 5Iqd4rOkbJoTyMPfMctXYRYRQxZR6w0tIEsDQNFINqyVMX/z+BVYdsGiPEGrBEbiUZT7J
+	 9GK2VCFgY0CiaSEusrZNrY0qox/20w0EZGpQVvflx+sOgeYwbyTTAUICyrp9O+SxQ+jDK
+	 Gtxx+DNROgx4OtRxb1adHwFvqLbpMgK/L6t8/TSNcZXrPFTRPqY21NkW1ChIc9FNXSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797918196;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pQAgPMse95IHw6x4yr1Ll8tA5poRgGa6C1lD6Qqx6fY=;
-	b=bbzzs7F+iYeEYlLg4ccHI8+/r7jfrfbH9ErTxm516nvOZlEJlCo8e7SvUAdGjUb3cmqu
-	 5ZLoaoOpa9MsGeGZxsCDbrIdiih6vTL6Dp1x76GW9K+rsM/CvuFLPybAf0yy+LPBsx59e
-	 7QcTSTNrj+Gcwp3nT6mDqycfENVBZIM+5gOpb7ciic0T2KydYOOdO7gGAfmnZdSrB+l9M
-	 ya0WVr0HPbYzUSBT5nid160VAgSxylh5akUx9W9/BStG8kPnylQL1X17NSqk0NNevT84D
-	 4cdcojk+I3bqFpVK8tVM2dZq0q1Df+B6wKvZhYYYYBui7Msmv1SCmOFGhJprbOxt1VA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797918255;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=t4u5/5QMS+XWUl4NPHWH3NRVxPalWQsqwgb4p0i1iBI=;
+	b=QpUwqYXfYkGJtsd35aNcbwm3+53hQHhzW5K3v5Y54wUHdZ4ROvwWvyeyehLNDVEkDaBU
+	 XxbyHpx5ggKDmQpgi8AoX/+ZLnLxf97VUMPGO4A9AklYwObwMFKg0TWcuJLbQzQPAHeCU
+	 ZVIreZS5p1x+ZorkxaNrrMkAPFxKfRxEB+miKmIiTTKlo8ESTe50+PWZcvmhSjf/n9WhU
+	 0fMVsN+1U3Z8Ojqk6C0OaUciMHu7XXjYs7m1Z6qZzeUqJrcbwYN7VkXDJRadm4qwH1Zdm
+	 4vzBOhBjrIdZggYrr3OrHNhpnOnftpwgesqCiTnPAVLu+E7IkOiioSORJ05HQKrG4Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=qGv1tv2Z;
-	arc=none smtp.remote-ip=106.10.244.238
-Received: from sonic312-48.consmr.mail.sg3.yahoo.com (sonic312-48.consmr.mail.sg3.yahoo.com [106.10.244.238])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HEzRT2uD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 422CD606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:43:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 422CD606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63429606A31A;
+	Tue, 22 Dec 2026 05:44:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=qGv1tv2Z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797918193; bh=pQAgPMse95IHw6x4yr1Ll8tA5poRgGa6C1lD6Qqx6fY=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=qGv1tv2ZIwMq0FXzfDMoNAbP2usa7OOiFSHCODDQ66flsD7xccwzzDDrIxv7DqgsKOiQXUvaoxV
- 8W+NjNZBcEmMcQp1JZjKDmMHMNle1n/DoYUzQxQQyhx6NpwLZrIj/zeXp5C8kshEq5/m7duwAtkvU
- Scgihjg5JkM2fLsdiaqfYHWUG78Im6/30uVsIs5PGq/VFar7XvOkwk67BHNBqf+2AIX17m64MfXrG
- iDNfVz7C4UCvXfdP4SC8fOeAU8BdpV7bGptXhiSnRTFtQPLDoe9gz1ud1nMQGREmae67EAeSzxk1M
- N9j88uzqJkms8SnyhxK4nCrJtcS3BrlyRM0g==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797918193; bh=hMTgUsWi4Ra2sp/yyZnjRAh+APSjKWad4YKLQFdsHdS=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=AIfFbz2t2CUL8gUh53iG2P3y0Sp
- JPECO6Fw29C+yS81aQzxYPW7teM32ehHYXlGCY7NxKf0bfyRhUmaoxYBIncc8aVU4nezVMY2DC0D7
- oBZd+HndGAkFzrhNXyIkfL1iRVQgX7JDp51MV4i15NPvr3T+j5S5r2bZZPLKmEgtDXgdDdmqPZfpU
- Y+K8jpCvDXEqr/612WdIQR3ZHU7rpgGBFBZtrPbJjO0WkoDS4JhaJdMDuM9pFLnHB0xtd415aXxDl
- 9/dFifPMyas/UqPdwco3PovGGz7t2JO0jCFAO2dVDMy0tGFCFRRzikOh+kfklpIOD3JvJ4j6wUErV
- ruiDiaA==
-X-YMail-OSG: RvBzc6UVM1mnjF06PMU3cQ2XS8QqA2NuBniYy21CTgZr5bVcmIjGfXlUUs5sKLS
- yuRkk4xqfmw.klQaWTI_FWA5pzN_SRSVK2jQ9qPNna3mj3fP8Q7tyUf4QFAePM67TsM4b0XFmzCe
- doWtDbf6D.odK6W6yHxigVIwQro9PvrrVWgdl_HYgaAs0A9h5xZG5xiG.cT2ITrDoSvpRUI1dg86
- QbkdqZzQnfchQuz1M9x8HF9tnD40FyPdLBgKNrjozXR_nA5JVl.6Uvcabe_.oucvwQPIviVZqWiG
- P6gOTrYRq.4B5xHU63T07DLRyfg_jonOVBz9SGTdHxmoDlg_uBh.i1yGOgX6Gn3m2cs_9xhw6lPx
- PxrfPM1y3CoI.hIliohWI64.1FRn8NT4GFjZ.pKXgNmKhCeyz_c2ZsDP61zfgxMJcSxPMMjlBEar
- moDkiI7VqgyFJuAfDp5o7U0ZN16YQrUPmx6A_9tKi1GVzNuIiSXYnCbOLXUHJv1OEMp_v0ePY2ix
- .AdqJDCtVOEQTvmWFC1w9VGl7pf.iOvX18JfZ3ohwR989I1Bt49ZOG7OYLytWE2bTOJ078bKTc3M
- 9tieEEX_SiJGDwK.n7.XMb4yef6Re1RF6rZehHYs7qCu66q9uhrEq0nj69HHDjp8MS.6E6h7lwId
- x3COiq0fkRHZGvpiCfNaIDJSRDaOGSEH3KbFNr63iD_6yMfI6DbJEWZiIb0maWsVIuzzVvBn0p0C
- GpW4jlOFABIvQpb9nxP_ZEUGK1tL2HXiLUhH1PrM6xaL4frkQDJVSjkX3LuGupXsHSSaY.zDIcH.
- DaBbMxYPvNNlaKpEI2.75LHg4TGr4MU2ogDsutzWw1BMI1wQYF37xl.NhFRtz6wOPVP9JGQMo6s6
- RsA1eTOUQarBbBb1uiFeXfPHnW4Jpuc.RHr86jaMo_WDLbHJVRomUmI2QfUqX_VKRRqs5KeyeahL
- hnOP579rRiL_0_se11HsUpBZCRifpALoLa3RPasxhlZii45Hdm27F5CgVB.QlnV5A_doK.S7egYQ
- QVw6PnohegrVmT0T3eUhhEkHo9LCBuW5wnfshT5pu1sE1g1VjjkzUyaWhHihqkYPz_hLy9K4gHwv
- Xfy8eNbOO.F2bOE3yqbTGWzOEWuDVXRY8yUqc2bSa1CWT5_U3xsmaf_R6HZZo_zvgY02FOODkHqk
- zQdR3U.UFT3IT2Vsgz8wQ43aq3zr8vWzDLaRWh5jD1SABaoML36kQsjztzwRRbZ_AlgAMGo1E_YQ
- O6Axczt3JZq6360UxT1e7TMgaIrSvozBhnBZ5OYtvLQuHSvoLOVdoByeNcfmwMdelcT46qOu2f9e
- kjpYBncC59cWoSEebeUx0TfyfN.Z9V6hBYGY31RqzSO8FyxAggmbn8mY7s9Wk3r3deVVMqy4UcqL
- ECYCY6pDngFMuU1PDzNpKL04KzjNWHymiMqbo3oT2pPLWJPYfD6dEBFigo66qTqaAhj5mEEmHR_3
- P2jGf9Wp7lAnINeFmW1XWcKC51oozr5yw2QVIO.cJ1sUKZttKtVpDf7zHzPvL_Re8bwkD29sXCJc
- toO2OEymVblGRtOI5nnaWXNkfHE_FdsdleCieqVs15Lm3lZa.bbeBLR40wwd3BJVVnFrbJCykCf6
- Hd_J9mtWSrItO_4nxcnkfidZ1ZK6WM0E6eXluSK42YD4bOssdCd_pW4NA1VOgb3cMMmquep05tTC
- aX_B.TKG2aBoQG4eNC702iWT.xM5D1S3IKAY1Ngfw1qfyayczGHO4YOM7v2IecWUSzilMnOSBSfm
- kkl_ip9c1Znn9qzJ8fJrWOcfddIHwD5ZwXChHL2vPWcCU51xCw5XJNGGsDdJXJjPN49JQA4B7eo9
- 3kpxzcKKmctAgzJG7sUbchscOOA1zNimKhfT2pAwkJFXZ73x2ekCoU0e999O8lKM3ICOor6nbaQ8
- atVG5pEoUMjZY1D82rJCWiiY1q.8Eqf7de1f.i9RPI1lNeOliVbh_B6Lj_kEwRy.uAFA0M4nefPs
- _zRAnlku0v._4zBmxfLCYgs8oRI2Fvxs0zzKHLFHnDTz4GTKccNj0R.7SvrWcaapmwIH5UY6VQ8L
- AxCIqyYd8Ua.it590.srmajhUZDUAmA8pb6J1sarUO69xEnOZ0V9oND9jb7F0HCOTExjsG_Yxnfx
- EfRuyEr.dVcI_x8TGX1YPSHVz.baH6Z8rNdrWiEL9kqs.AQivmcHSl04BDDKdE6lR0WSGSjD0DQN
- OieJN0RTx6V7j3tJa2UY1o2PQTHIKDFBelAX2jxwlpKrSMKA1LpmeglcLm5rVtayL15imnGsC9Rz
- vDzIpIjTKNUUSPka_331hJNE-
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: b808cf59-7841-42c0-a592-b263c8902e03
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic312.consmr.mail.sg3.yahoo.com with HTTP; Tue, 22 Dec 2026 05:43:13 +0000
-Received: by hermes--production-sg3-5ff9d6888d-46797 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID c2433d5a2063a9d5ae71f214afbe0e8d;
-          Tue, 22 Dec 2026 05:41:11 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Roman Vivchar <rva333@protonmail.com>,
-	Chunfeng Yun <chunfeng.yun@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Neill Kapron <nkapron@google.com>,
-	linux-usb@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 6/7] usb: mtu3: Support VBUS sensed outside the controller
-Date: Tue, 22 Dec 2026 11:10:59 +0530
-Message-ID: <20261222054106.34228-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <78485f6b-4af9-4205-8a2c-9a5d29cc6c68@collabora.com>
-References: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com> <20261213-aries-usb-v1-6-6760cea7bdb0@yahoo.com> <8ijoRCya5a6Ui6CO0cAqEi1rmh8EvrWV1gMYvhs0EnL1Um84ZcnJiI7j7J5h3IXQSvpiXqemjk93VbIDVGP6TeMqtuUlSwuFICyjjJK57cg=@protonmail.com> <78485f6b-4af9-4205-8a2c-9a5d29cc6c68@collabora.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HEzRT2uD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 952891F000DB;
+	Tue, 22 Dec 2026 05:44:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797918255;
+	bh=t4u5/5QMS+XWUl4NPHWH3NRVxPalWQsqwgb4p0i1iBI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HEzRT2uD6rgWI0QM5KgFw8zFZ1lIieJ7dYQE+4NmApaqBpp3d1ekExnw9DEvjL/eK
+	 yJNXnQZKZLdCatftjIVGiXWJxp/0NhAkA2SzGoYw9MYQDHIpi7gGbrSHjAtim6Lz/r
+	 FYfzp82JPqpMvcdteS5ahJsdmvBOOKDRAN/0e/3Y5C7L5R2JTs33FrCwVCaEYcS/dF
+	 ieD9C7UoDX/Ci/sxM0gMELqTQpduj5LZONBDRT/jZlbZ6mBlaH4p5tZ83NIYJGsI1h
+	 YIaPdRuKjKmsi09JkrmXrCP9aJJQNpTbFDNFcq/8m+6qE+aPby7dxIunK+94c90Nhd
+	 2IW89dN2D4Xow==
+Date: Tue, 22 Dec 2026 11:14:07 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Jiang Tianyou <jiangtianyou189@gmail.com>
+Cc: James.Bottomley@hansenpartnership.com, mkp@kernel.org, 
+	beanhuo@micron.com, linux-kernel@vger.kernel.org, stanleyjhu@google.com, 
+	linux-scsi@vger.kernel.org, alim.akhtar@samsung.com, bvanassche@acm.org
+Subject: Re: [PATCH v2] scsi: ufs: core: Clear clki->enabled on clock enable
+ rollback
+Message-ID: <ayoOCjIy30Rey-hg@debian>
+References: <20261218-ufshcd-clk-rollback-enabled-v2-1-0386b63a2954@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,27 +59,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261218-ufshcd-clk-rollback-enabled-v2-1-0386b63a2954@gmail.com>
 
-Hi Angelo,
+On Fri, Dec 18, 2026 at 03:48:23PM +0000, Jiang Tianyou wrote:
+> In ufshcd_setup_clocks(), if clk_prepare_enable() fails partway through
+> the clock list, the error path disables and unprepares all previously
+> enabled clocks but leaves clki->enabled set to true.
+> 
+> As a result, subsequent clock disable calls will disable those clocks a
+> second time, causing clock enable count underflow warnings, while
+> subsequent enable calls will skip re-enabling them.
+> 
+> Clear clki->enabled after calling clk_disable_unprepare() in the rollback
+> loop.
+> 
+> Fixes: c6e79dacd86f ("ufs: Add clock initialization support")
+> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-On Mon, 21 Dec 2026 13:01:51 +0100, AngeloGioacchino Del Regno wrote:
-> Roman, you got it mostly right - and I can confirm that the
-> mediatek,force-vbus property is a hack for making right the multiple
-> wrongs in the downstream kernel.
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-v2 [1] moves this from MTU3 to the XS-PHY: MTU3 only sets the PHY mode
-with the role, and the PHY forces a valid session in host and device
-modes, and an ended one in OTG mode.
-It still has mediatek,force-vbus, on the PHY port, for boards that don't
-wire VBUS to the SoC. On this one only the MT6375 senses it, and its
-TCPC driver sets the role switch.
+- Mani
 
-What would be the proper way here? I could drop the property and always
-force the session from set_mode(), but then ports with VBUS wired would
-no longer use the real signal.
-
-[1] https://lore.kernel.org/all/20261213-aries-usb-v2-0-0ed499698d2f@yahoo.com/
-
-Thanks,
-Venkat
+-- 
+மணிவண்ணன் சதாசிவம்
