@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797961036;
-	b=bXStGNyCKZXQVnE5LCXUHlVlyxt75O49UgjXV+0s9oDDO65jrju/Bu7l1iGCBYe4jn4v
-	 xflG2mi4DbLWrJyGc1/Ywl1z+cz4NMKnv+R7vwhOvSIHFH2YBX/rkxbVwvO5LJVA+cuxV
-	 9c+KjerJmIGdPtNnWIQv+uzU9kbCt7QPntZ+vT5BZfLaXmOhwviy+W77TKXS72DfjaCc9
-	 UoUqTxpb4/h/J0z+Qv5akGwTIJk5aabYhACh4mk5gOaR3eHZJveddikthZ+do52ggvU/Y
-	 yKX8EEx3qXReo4L9UtoSHPYb2DgzGD8Tm/3by2J+hgrsNoxs/epA6SNPxG7wjGazadw==
+	t=1797961109;
+	b=YU2ZCbVugrZZEfY/DhuwOpjm/Sgz0PVHbKH09KK4YPZqo82Dmba32nBbWTC5XOd567ZR
+	 XnV8A8gfj1GI+aIATCILapy2obdOBDUxa++b1mN86VkfedQ3mmThPKKMKqEQ8hJbU0HlC
+	 sIdyjd0sGeUup6GXOGXQ+8c8/aHqrdkRTKCvomSWNQbNKnIWTEF/mWcPY5N28qmXy7McR
+	 zyVp7xST9vzuyEkNpxzHxcXROOeoJl2pKhDfqd399h6s9MoRQO/J8XbPU5lPJyPJxwmgG
+	 sumYPSi+WMathNhKikAH8Hz/6GQUITpq4FX/cwhVuUzuFim9w+qigc/H+6NsYHXwMWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797961036;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797961109;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=gttTlly2Q6IOyW8OL3ioAvp65o5VXJLgwc5Yi6HgLkM=;
-	b=b16H9tUYr82fJkXqBOdKVfxBGj0vJHCEnHp29aVfvIw0yNIaaqQQy+P+gRSaUoPqs2cq
-	 NwQ2OYSLBppwQNlvJVPpKk0OAxq00HTmawIq456Sr6d9HznYM21YZkLAEsLRpt++UNrhc
-	 m5ogDDI1tRpUyK+7NxQjaJIh32ia2QqsPeu/WOS1NBAkmUbCEuOb4RdLICY1as5Eb9yh3
-	 ghkF4UOfa3Qn8WVDvRuN0dVpjW8lsPyZfvKOzOWf7606FeszY8l7AlqjlB8QNmBZJGkvQ
-	 dIxIxS/mYWhLcqp/5UXAmhr1DAKYOXreRklWVfHBpMlyNZK5Jqi49sVWWgSRXVRLRYA==
+	bh=7KsthPoRvabzDqoCDxfb1GylA/nc15U8s+lzwv5e3cY=;
+	b=2DIJ+LU8ZA0IBuE4/KfbggXgcwvXgJc7cpKSU3MAWi3rLkbT1/I2+x+53QH6UPWowTKM
+	 bn87m24rCHBZJRfJ1kv4Mz68kOPibNe8tzx1CS+iC7y9MRsQ4qaCeJm3hbgOByEHMH8gR
+	 a/kMxaCGH4VBHsk7Btxq+NIFTzimMQfb36lZrCkRLF1IUvHyZo4egWjgKCxrrVmCZM5O7
+	 QP3sQW7g6ifDYCbx5p40dgDdzHCgFL8sfYhUzMPwRHAMM2uTnZidI4MxTglnGImoWcck2
+	 CKVODKvdGa+ChNG9xBuXGwUmjnXjnh0G7HgO5+xqrvgYrynvdYiJcaKct8k2TSQAz0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RxakikYC;
-	arc=none smtp.remote-ip=109.224.244.18
-Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J2bNa5/l";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42AB8606A334;
-	Tue, 22 Dec 2026 17:37:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42AB8606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB08606A31A;
+	Tue, 22 Dec 2026 17:38:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RxakikYC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797961022; x=1798220222;
-	bh=gttTlly2Q6IOyW8OL3ioAvp65o5VXJLgwc5Yi6HgLkM=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=RxakikYCxBaQ/GqNc+3sYESDTmBHGBo4MaQX/BSKSyjvzRC9uTL8NxFJ75vB+BPJ/
-	 NSM4YjirS0FXPcQIqTBGERAfoIB8wRCXEGJIgz2sfVGvtaQsI3g+MWoGoebwFUrN1g
-	 WMvx/F2ke9SPcmnx4R+/QhtTkjUYoUxFKnJsIyCD0rG6Yyni7JBmBUPQpeBD4wl38d
-	 3sDIq8gYhp/WJAUaYW293Ni7AMDurzeXpnkf6oIfxdyFuYRKvYdoqf/k3WFq/qFU1W
-	 E2Oh+IdpBQhTKxwjAJ8Td/5KN8wsD4eTGsKmBSuKwXgLIEuHDG8vpcHDr1qFZ1CS+E
-	 lxfs54kSsMe/g==
-Date: Tue, 22 Dec 2026 17:36:57 +0000
-To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>, Herbert Xu <herbert@gondor.apana.org.au>
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: "David S . Miller" <davem@davemloft.net>, keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
-Subject: [PATCH] crypto: asymmetric_keys - fix OOB read of PE section data in pefile_digest_pe_contents
-Message-ID: <20261222173631.2649876-1-rc4d5a@protonmail.com>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: c3b56bf05ce5264b11cc9e02c8c317a5af2ba0d4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2bNa5/l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED83A1F000DA;
+	Tue, 22 Dec 2026 17:38:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797961109;
+	bh=7KsthPoRvabzDqoCDxfb1GylA/nc15U8s+lzwv5e3cY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=J2bNa5/lGY6qHrM5+mrneiVcJOOba6lvw02pPwRmcG7/YMqtwPbdC4be5EwDfsVUO
+	 EoaM9iew7BLbpSUY5R6K6UYzeEkfQTmdTaCGNalP/6bkRdFbQfn5doNumLNgvZHKyG
+	 SKaIAVhEhvq/NyKAc0c62yu1jUhyiCjeHFeBlEDmrjLYBtB63lnNzTgHenMSG9MBhs
+	 7/Y+Gs0y21ZdbCjA/+tDJr/L2WdTrU8Pp1HEqali+bQQKFnZqSjWt7JqL7C24k2nDj
+	 AkbcOBb1yIRl9rcPqyhWw8VEyslII3yeCeEOgYouNVyBCWdSVxukMDKyqNDBX5jSFD
+	 xp1YWlhGXUYKg==
+Date: Tue, 22 Dec 2026 17:38:20 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Ignacio Gallegos =?UTF-8?B?U8OhbmNoZXo=?= <igallaecus@gmail.com>
+Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, Jiri Kosina
+ <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+ linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] iio: hid-sensors: Apply the unit exponent to the
+ report interval
+Message-ID: <20261222173820.31f6c0cb@jic23-hlaptop>
+In-Reply-To: <20261222094123.30757-3-igallaecus@gmail.com>
+References: <20261222094123.30757-1-igallaecus@gmail.com>
+	<20261222094123.30757-3-igallaecus@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,67 +64,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-pefile_digest_pe_contents() hashes the data of each non-empty PE
-section using data_addr and raw_data_size taken from the section table
-of the untrusted image. The parser bounds the table itself but never
-the per-section fields, so a crafted PE can make the digest loop read
-up to ~4 GiB past the image buffer.
+On Tue, 22 Dec 2026 10:41:22 +0100
+Ignacio Gallegos S=C3=A1nchez <igallaecus@gmail.com> wrote:
 
-Fixed by rejecting, with -ELIBBAD, a section whose data_addr is not
-inside the image or whose raw_data_size extends past its end.
+> HID sensors can declare the report interval in seconds with a Unit
+> Exponent. HUTRR39b describes milliseconds that way, as seconds with an
+> exponent of -3. The code that handles seconds ignores the exponent, so it
+> would take an interval of 200 ms as 200 seconds.
+>=20
+> This doesn't happen today because HID_USAGE_SENSOR_UNITS_SECOND has the
+> wrong value and never matches such a descriptor. Reading the sampling
+> frequency fails instead, and writing it sets the interval to 0. Handle the
+> exponent before fixing the constant.
+>=20
+> The interval and the frequency are the inverse of each other, so use the
+> same calculation to read and write the sampling frequency. This replaces
+> simple_div(), which only kept one digit of the fraction. For example, an
+> interval of 300 ms is now 3.333333 Hz instead of 3.3 Hz.
+>=20
+> When limiting the interval on power on, set it through the sampling
+> frequency, so that the exponent is taken into account there too.
+>=20
+> An interval of 0 selects the default of the sensor. Until now it was also
+> written when the unit was not supported, or when the frequency was too
+> high to be expressed as an interval. Return an error in those cases. A
+> frequency of 0 still selects the default.
+>=20
+> Link: https://usb.org/sites/default/files/hutrr39b_0.pdf#page=3D67
+> Signed-off-by: Ignacio Gallegos S=C3=A1nchez <igallaecus@gmail.com>
+A small thing inline.
 
-The digest loop runs after the PKCS#7 signature check but before the
-computed digest is compared against the signed one, so the caller only
-sees the ordinary digest mismatch.
+Also sashiko failed to apply this. Probably a base issue or missing
+dependencies.
 
-Fixes: af316fc442ef ("pefile: Digest the PE binary and compare to the PKCS#=
-7 data")
-Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
----
-Reproduced on a v7.4-rc6 KASAN build with a test module that calls the
-in-tree pefile_parse_binary() and pefile_digest_pe() directly, bypassing
-verify_pefile_signature() and its PKCS#7 gate, on a crafted PE
-(pelen=3D0x400, one section with data_addr=3D0x3f0 and raw_data_size=3D0x10=
-0,
-so the section extends 240 bytes past the image).  The parser accepts
-the crafted section table and the digest loop hashes past the end of
-the image buffer, which KASAN reports as a slab-out-of-bounds read
-immediately past the allocation, and the call returns -EKEYREJECTED.
-With the patch applied, the same input is rejected with -ELIBBAD
-before the out-of-bounds bytes are hashed, and the KASAN report is
-gone.
+https://sashiko.dev/#/patchset/20261222094123.30757-1-igallaecus%40gmail.com
+> ---
+>  .../hid-sensors/hid-sensor-attributes.c       | 109 ++++++++++--------
+>  .../common/hid-sensors/hid-sensor-trigger.c   |  15 +--
+>  2 files changed, 68 insertions(+), 56 deletions(-)
+>=20
+> diff --git a/drivers/iio/common/hid-sensors/hid-sensor-attributes.c b/dri=
+vers/iio/common/hid-sensors/hid-sensor-attributes.c
+> index cb77136..dea05ed 100644
+> --- a/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
+> +++ b/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
+> @@ -5,7 +5,7 @@
+>   */
+>  #include <linux/module.h>
+>  #include <linux/kernel.h>
+> -#include <linux/time.h>
+> +#include <linux/math64.h>
+>  #include <linux/units.h>
 
-AI Disclosure: An AI assistant was used to assist with the
-analysis and testing. I have verified the issue, the fix, and the
-test results myself and take responsibility for this contribution,
-per Documentation/process/coding-assistants.rst.
+>  s32 hid_sensor_read_poll_value(struct hid_sensor_common *st)
+>  {
+>  	s32 value =3D 0;
+> +	u64 msecs;
+> +	int exp;
+>  	int ret;
+> =20
+>  	ret =3D sensor_hub_get_feature(st->hsdev,
+>  				     st->poll.report_id,
+>  				     st->poll.index, sizeof(value), &value);
+> =20
+> -	if (ret < 0 || value < 0) {
+> +	if (ret < 0 || value < 0)
+>  		return -EINVAL;
+> -	} else {
+> -		if (st->poll.units =3D=3D HID_USAGE_SENSOR_UNITS_SECOND)
+> -			value =3D value * 1000;
+> -	}
+> =20
+> -	return value;
+> +	if (hid_sensor_poll_exponent(st, &exp))
+> +		return value;
+> +
+> +	if (exp >=3D -3)
+> +		msecs =3D value * int_pow(10, exp + 3);
+> +	else
+> +		msecs =3D DIV_ROUND_UP_ULL(value, int_pow(10, -3 - exp));
+> +
+> +	return min_t(u64, msecs, S32_MAX);
 
- crypto/asymmetric_keys/verify_pefile.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+I think can just do
 
-diff --git a/crypto/asymmetric_keys/verify_pefile.c b/crypto/asymmetric_key=
-s/verify_pefile.c
-index b83d1f1e19a3..a05788b91ee2 100644
---- a/crypto/asymmetric_keys/verify_pefile.c
-+++ b/crypto/asymmetric_keys/verify_pefile.c
-@@ -297,6 +297,12 @@ static int pefile_digest_pe_contents(const void *pebuf=
-, unsigned int pelen,
- =09=09i =3D canon[loop];
- =09=09if (ctx->secs[i].raw_data_size =3D=3D 0)
- =09=09=09continue;
-+=09=09if (ctx->secs[i].data_addr >=3D pelen ||
-+=09=09    ctx->secs[i].raw_data_size >
-+=09=09    pelen - ctx->secs[i].data_addr) {
-+=09=09=09kfree(canon);
-+=09=09=09return -ELIBBAD;
-+=09=09}
- =09=09ret =3D crypto_shash_update(desc,
- =09=09=09=09=09  pebuf + ctx->secs[i].data_addr,
- =09=09=09=09=09  ctx->secs[i].raw_data_size);
+	return min(msecs, S32_MAX); as positive constant and a u64 as inputs.
 
---=20
-2.51.2
+Generally we try to avoid forcing types for these as they often end up wron=
+g.
+
+>  }
+>  EXPORT_SYMBOL_NS(hid_sensor_read_poll_value, "IIO_HID_ATTRIBUTES");
 
