@@ -1,74 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797958733;
-	b=UArPWPBk6dk0TV4QTgsuggLAj54lVoarDIf7nqZBuN0Bh0joeMHpK70kdZz1FVdD87d7
-	 XFP8W8+oUbmHbXDD6/XZRF7m6PNJSy6AtRbc62UIvvqiLUlaJuM4mSzyG7GAAObwi4+1w
-	 awIoPr4LSVxKkNsNPSym4QMGkf2f66Q8WNgvhpaZXvbcxiAeVfvQDa272C2hMBYuzKlNV
-	 1Wu82T33NYG8E35U4mePNU05gxTfCR7jegzAGV0WnGge2JYHlS+VuyMqCu0XBDJ6tbr6+
-	 y6gNhS1ffVnMkOYRAkRWQbYSwK2popPMUa+JNADB0mRKco053mEWUTz4Cwd4zUIM8hw==
+	t=1797958735;
+	b=gsyw8xDX1DL3ppVoPaIX6s95abOGvwhM+f3L6SJAi0BKoZo/t9op+lM2buTDsGDEWFKi
+	 kI6iWLZWObC7ncsIzGOrb1CQ48L3Ro9cab4Tvu+nAs/+G2hz6gUms9mIdVsBu7CAFP0wm
+	 LXr94gIVt8WyCj30BZeiFUnzqA0CbmwrA8nh9OqhAiPm6TitSHz9OaQjONh9wJn33SNPi
+	 9L1bU/qe5ulN72cmyA02lrjfbEOWybaHTW7x9fO+rBaKKGpot3OBEY4HOUHIs6BKrdGZA
+	 2dDkHPnUXqmPNfL040XXypl/E/ez1IlibRcAocClFo/y9XaANn3uimT7oOiWpts+Zwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797958733;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=M1QTcDa+Oi8abCV6E+0OqxMj7FhemEQyPD1HJVBf1Ys=;
-	b=B5RvOO/wgTTJgWX4r1IQDCpOg8+BdIKO6/shErxvgs108HKDHeA0rNuBsrByDNEbhhVJ
-	 KYSUJGFU3ssatVnytZbAZxHDToMIADGKKp2IMLimUyjzV2SZkalLOGlOsBqRYxYfvV3de
-	 0G/AelxqYWPFloFAuh9KPHc2xoeXzJIVMbRq6WbtwOIBkqVUJ5cfCPaPg75/iCWLGzrwG
-	 a2TKZcvgsIBUyBoK47HkS9Ado5DscBmLLMkqTDYT1dFbTDZuOjP9syiXOHX/HbP3tdI/5
-	 ogvg6iXojkKWCrBOqXx0TRyi8LMWN4zVOm4NcnXx/ldKxrQFzLzDOb7yRGGZ6BGJz+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797958735;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:User-Agent;
+	bh=k2xn48jVmrjYHA4Xx53Exf2DWdjxqJuV1pH1aCwuX64=;
+	b=Tt0oS9WY2upY3jr+LqUacmFttuoC+o+mSzKrtLFG7zT0rMLT0uf99Zw/s11AqXj9l74m
+	 tHOWxnyumrAKRnj00ph39Ue70VRY7C1leuaT8DYcy1h5ERYD5S6uzwin5rmplKmgd6jbS
+	 lGl4GwbjpMjHg/3NHdPji8OgdM9Wxaig9H3yn7tPel7cHi/8XGdo3rV77pTKOPeuaEi85
+	 lmv83q2+NEZxovwxuWhnfTlflFOzk3M9YrJhqf6c/h93NI6fYm0YcADC7aevm+aDrmOO4
+	 GPDEuQw8DmbAqYvbkzCdpoYL+L/zeNtoKlqmTffHG0HMd94b4Rxjsd8EoAmsL2oNw8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dolcini.it;
-	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=bNbqAR4V;
-	arc=none smtp.remote-ip=217.194.8.81
-Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="qWEzI/9J";
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D3CA606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:58:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D3CA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D954E606A33F
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:58:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D954E606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=bNbqAR4V
-Received: from francesco-nb (93-38-200-180.ip72.fastwebnet.it [93.38.200.180])
-	by mail11.truemail.it (Postfix) with ESMTPA id 2B71A1F93B;
-	Tue, 22 Dec 2026 17:58:41 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1797958722;
-	bh=M1QTcDa+Oi8abCV6E+0OqxMj7FhemEQyPD1HJVBf1Ys=; h=From:To:Subject;
-	b=bNbqAR4VChTuA18/4OOvcjK1G5pQ3Va2otrTkg8HsClz53Geluv6se3iBqTinbgmM
-	 mLr2YotIn1LmQFnqruTxvir2LjZz0sm1sv1A99p80b6cf8Kx5ubANQi44lGMhJF747
-	 dbrm40JxvnBlYypDfdSXfpBthhZi7MRznP5MPrM2rAr8tGGUyrbyZ2WfRAY6nKa6q1
-	 w0sILVuE47Szdq/mGPEBVZE0jwEUb8o/kTrhVvYaa8v00eFN9CtzGboshUI9jOH9Yl
-	 H4ZhpH3ZUOxDob9S9/QVcMhr8lXpladlICKCMlWeQYH41uqKKTWYYPkJeDcEDU8TQO
-	 wFsVbKCkO1N1g==
-Date: Tue, 22 Dec 2026 17:58:36 +0100
-From: Francesco Dolcini <francesco@dolcini.it>
-To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Cc: Francesco Dolcini <francesco@dolcini.it>, Max <max.oss.09@gmail.com>,
-	Adrien Grassein <adrien.grassein@gmail.com>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	David Airlie <airlied@gmail.com>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>, Simona Vetter <simona@ffwll.ch>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/bridge: lontium-lt8912b: Do not generate HFP
-Message-ID: <20261222165836.GA411432@francesco-nb>
-References: <20250728150059.2642055-1-max.oss.09@gmail.com>
- <5bae156e-feda-4c7e-9e6c-7b2f672b438f@ideasonboard.com>
- <6f97318b1584081ba6fb6da2d98314ecf2706299.camel@gmail.com>
- <b1d2964f-9fff-4a83-ba7f-43a75b23d294@ideasonboard.com>
- <20261221164335.GA262087@francesco-nb>
- <14ae8240-f914-477f-9f87-ff54d22a4ee2@ideasonboard.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qWEzI/9J
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-15ea896ddc8so1305037c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:58:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797958734; x=1798563534; darn=vger.kernel.org;
+        h=user-agent:references:in-reply-to:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=k2xn48jVmrjYHA4Xx53Exf2DWdjxqJuV1pH1aCwuX64=;
+        b=qWEzI/9JeaJf3OORVjYY2brrxSTA9IHzG5K9HxmkEW7zIOx7j73FEFVL+9Zt6oWqVf
+         RnUsSOGDMMg5O1sLYxWFS+S6IBgAOIY3PvPO1NIFdWbjNb8Ow2GqGZXgqe2SLIY8WuMw
+         lWk4UbNUQ1TAinklukWVD93JIYh7UNkeNDTy/gJsvzBTnnD+pkjTc6E7ZkQb6rGKnemP
+         SJA0Di6XyskieljkhVGsVGEbLrDIjD79DNvY9uqs7vsdsbFRiNH8Bpa3QlxEMMB4YOoa
+         q3hwO5aYT4lhMRfXXG/hhdbZ68ka+ubuc9MaWAbXcp5O9/Tb6B8PtjKuUkOhWHXazMQv
+         gIgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797958734; x=1798563534;
+        h=user-agent:references:in-reply-to:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=k2xn48jVmrjYHA4Xx53Exf2DWdjxqJuV1pH1aCwuX64=;
+        b=RzBzbojNn83czRt5FdRatQMrr+1eJe902pyaKlF1J90x+ChaMhmkCsd1UyrofOvLPS
+         tt4Plp0TQyPLU7fLNF0hwVhzpwEIn5MW8Qmp+n5AAyji/eufCSysSQSjZVZ/pXisBO83
+         zJwq6qvDEEejF2D3naBe7JJtncpndoAMOXy8JVhm98/l8rIb4W5PzfphKTEN1yCOn2xn
+         v9GnbGdLBx01AFwCmH7gO0IGazyiAKHc67V7fIeS/fQBKzHKIKCyRDsduIXRqMszzVZa
+         I7Lk7pE/dK+e2og8Ti844+o+D2rBmpv0ea9JzjH8rMI8XZDOrp++3q0dDGVh0eO1Q6FG
+         leVw==
+X-Gm-Message-State: AB4q+uFiCWH2RFQfjPxfDgOLL+fFHjR8e7mZic9cSsu0csZdGZ2Tj2LY
+	qF5oSbExEZDR/kwFlNstG+M8HsaXsTWULOMeFQ6O0n/8Ljgt9nfHJTQ+YZulBntZp04=
+X-Gm-Gg: AZFdTZe/NPGEepFmmaAyCh/ayozGdWmClgGX2YTy92UZbRLPlPNyc0yD7ox3lByenDJ
+	jRfX4JLM8fhtNXt7r9Sq0uVkDiLkEzNnjsnQdeGoF+1YEdrCwprp2+rBbgFHj7s+EejuOt0p+Yn
+	b51fALIBnsYfQK81wXE+9US058dET76SRlVUvIXQC5hFgcmtmRj0F+z05GnzRSreUBeKaQhvchL
+	JxPjk3DhRLPRa3skx4/6BOVnptEGj4VyJtudPAmwWts3+b7rwxtvpV5a/LvEuVv6L4npWuEmYNf
+	ipv+79uu3EAyA2eAZIZOt6akVSM9HdIEXAsvkyia6J1vIbiUzhmny/eY0+wTChjNzJBc2jX2YaC
+	2gPyUiWv7aV2dAtwUqAUFwzda6CZpOskJRmB5W2x21NO+lQ2Rit+JZGYLQ0jD9orJ97VXWcWFlw
+	e9Y+/03c/UZBqYWHe5dWxBaYL1Xxl9bTnRJ182CwF+KNInFzs8pYaRUGd69vaPiWhjWaWUUAZPl
+	RJjPiMtVRtMzEVnNbQbBkElPDTVDC2e/R5l6NDzZKMRNZKzGVCKi6X1RXAcWexrgAxegeI+5mA9
+	FD9KxzjYb+9K+xkVFxBC3GAO8g7SW3Geb+Q2Y2eAPi7o8X1ToCYjjQ33elDg0fXQSLm7dhxrtAF
+	M3+cW32q/FwJ9F79ajPLzoZqkhOVodTJaUCg/x5Ah
+X-Received: by 2002:a05:701b:4519:10b0:1c6:f29b:c3c with SMTP id a92af1059eb24-1c9b731bc18mr2302601c88.14.1797958733828;
+        Tue, 22 Dec 2026 08:58:53 -0800 (PST)
+Received: from asus-ux3405ca ([2400:9800:1f6:3a00:967b:ab4f:b587:c7f9])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm23811269c88.4.2026.12.22.08.58.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 08:58:53 -0800 (PST)
+Date: Tue, 22 Dec 2026 23:58:47 +0700
+From: Muhammad Huda Nugroho <mhudan21@gmail.com>
+To: Lee Jones <lee@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ Julius Bairaktaris <julius@bairaktaris.de>
+Subject: Re: [PATCH v3 2/5] thermal/drivers/qcom/tsens: Drop __init from
+ ops init callbacks
+Message-ID: <20261222165847.ahngT%mhudan21@gmail.com>
+In-Reply-To: <20261217162622.3203486-3-lee@kernel.org>
+References: <20261217162622.3203486-1-lee@kernel.org>
+ <20261217162622.3203486-3-lee@kernel.org>
+User-Agent: mail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,195 +102,51 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <14ae8240-f914-477f-9f87-ff54d22a4ee2@ideasonboard.com>
 
-Hello Tomi,
+Your commit message names deferred probe alongside rebind. Here is a field
+reproduction of that first case, with the trace, in case it is useful for
+the stable argument.
 
-On Tue, Dec 22, 2026 at 11:30:33AM +0200, Tomi Valkeinen wrote:
-> On 21/12/2026 18:43, Francesco Dolcini wrote:
-> > On Thu, Dec 17, 2026 at 02:42:33PM +0200, Tomi Valkeinen wrote:
-> > > On 17/12/2026 14:26, Max wrote:
-> > > > Am Donnerstag, dem 17.12.2026 um 12:43 +0200 schrieb Tomi Valkeinen:
-> > > > > Hi,
-> > > > > 
-> > > > > On 28/07/2025 18:00, max.oss.09@gmail.com wrote:
-> > > > > > From: Max Krummenacher <max.krummenacher@toradex.com>
-> > > > > > 
-> > > > > > The datasheet of lontium-lt8912b doesn't require blanking during
-> > > > > > the HFP period. Thus use LP during HFP.
-> > > > > > 
-> > > > > > Tested with a samsung-dsim (i.MX8 MM) and a tc358768 DPI to DSI bridge
-> > > > > > as the DSI host.
-> > > > > 
-> > > > > I'm a bit curious about this change. I started looking at this, as it
-> > > > > broke output with Renesas' DSI (rcar-dsi).
-> > > > > 
-> > > > > Studying the issue with a DSI analyzer showed me one issue with
-> > > > > rcar-dsi: it didn't support MIPI_DSI_MODE_NO_EOT_PACKET, and always sent
-> > > > > EoTp. lt8912b doesn't like EoTps, but looks like it didn't bother it
-> > > > > when the EoTps are only in the vertical blanking. But when HFP was
-> > > > > changed to LP blanking, we get EoTps after every line, and that wasn't
-> > > > > ok with lt8912b.
-> > > > > 
-> > > > > Adding EoTp support to rcar-dsi helped there. However, I still see blank
-> > > > > screens with certain modes, and I can't see what's wrong with the DSI
-> > > > > transmission. So a few questions:
-> > > > > 
-> > > > > Where does the lt8912b datasheet say it supports LP-11 for horizontal
-> > > > > blanking?
-> > 
-> > The datasheet says nothing specific on this regard, neither that is
-> > supported, nor that is not supported. We know as a matter of facts it
-> > supports it and the datasheet does not contradict this fact.
-> 
-> Everything that's not forbidden is allowed? ;)
-> 
-> Yes, it works. I was just hoping that there was some text in the datasheet I
-> hadn't noticed which would explain in more detail what lt8912b accepts and
-> what not.
+On an IPQ5018 CPE, driver built in: the first probe defers (the calibration
+nvmem cells come up late on this board) and the retry runs at about 9.4 s,
+after "Freeing unused kernel memory" at 8.68 s:
 
-Nothing more, at least, I could not find anything.
+  Unable to handle kernel paging request ... IABT, level 3 translation fault
+  pc : init_tsens_v1_no_rpm+0x0/0x118
+  lr : tsens_probe+0x12c
+  Workqueue: events_unbound deferred_probe_work_func
 
-> 
-> > > > > And last, why was this change made? I feel using LP-11 blanking in
-> > > > > horizontal blanking is a bit tricky with DSI. It requires quite exact
-> > > > > timing calculations, involving analog HS-LP-HS times that are not at all
-> > > > > obvious on most platforms. Does it really help with saving power? How much?
-> > > > 
-> > > > In the samsung-dsim case at least some modes didn't produce a
-> > > > useful picture. IIRC the monitor showed output like it wasn't
-> > > > able to sync.
-> > > 
-> > > Do you mean that without this change, some modes didn't work, but with the
-> > > change all modes (from your monitor) worked?
-> > > 
-> > > > It for sure wasn't about saving power. I didn't do any measurements.
-> > > 
-> > > Alright.
-> > > 
-> > > Based on that, I'd almost lean towards reverting this change. lt8912b works
-> > > fine with horizontal blanking packets. LP-11 blanking brings additional
-> > > restrictions, not handled by rcar-dsi and, afaics (I haven't tested),
-> > > samsung-dsim.
-> > > 
-> > > The behavior you saw suggests to me that there's an issue with samsung-dsim,
-> > > and, somehow, using LP-11 for HFP helped with this particular encoder. This
-> > > is just a guess, of course.
-> > > 
-> > > That said, the change is not wrong as such: lt8912b does support LP-11
-> > > horizontal blanking, and possibly all the modes would work fine on rcar-dsi
-> > > if the driver fell back to blanking packets when HFP gets small enough (but,
-> > > I think, samsung-dsim would break if not improved similarly).
-> > > 
-> > > But my feeling is that LP-11 blanking in general is just more risky (wrt.
-> > > drivers supporting it correctly) than blanking packets, and its only point
-> > > is to save power.
-> > 
-> > I have not a hard reason to push back on reverting this change, but I
-> > think we should not trade a regression for another one, no matter when
-> > this is coming from. I'd like to do some test to verify if the issue is
-> > still there or not. I should be able to find a little time this week
-> > before leaving for vacations.
-> > 
-> > If we revert it I would not backport it to stable.
-> 
-> Right, I don't want to break samsung-dsim, so plain revert is not a good
-> idea. It's just that the patch is not quite right considering the premise
-> either...
+No module and no rebind: an ops table pointing into init text plus a probe
+deferred past free_initmem() is the whole recipe, and it reproduced on every
+boot until the node was disabled. The board resets each
+time, and disabling the tsens node in DT was the only way to get a bootable
+system - which leaves the SoC with no thermal sensing at all.
 
-Yes, I see your point here.
+One caveat I would rather state than have someone discover: on this
+particular unit tsens calibration fails even under the vendor firmware
+("tsens calibration failed" in its own log), so the change does not give
+this board working thermal sensing. It turns a crash into a clean probe
+failure. I still think that argues for stable: a stock kernel should not
+fetch instructions from freed memory while booting, whatever the sensor
+goes on to report.
 
-> If this is a WA for samsung-dsim, to "fix" blanking packets, then the actual
-> bug is still unfixed and samsung-dsim would not work on other peripherals
-> that use blanking packets.
-> 
-> If samsung-dsim doesn't have any limits wrt. to LP-11 blanking, then shorter
-> blanking periods will cause failures. So, if the blanking packets would work
-> on samsung-dsim, this patch makes things worse for samsung-dsim too.
-> 
-> More generally, I think using LP-11 for blanking in panel drivers sounds
-> fine and safe, as the timings are fixed, and for a DSI panel we can assume
-> the blanking periods are long enough to allow LP-11. But for a DSI->HDMI the
-> timings are not DSI-friendly. Using LP-11 blanking in lt8912b means that
-> many standard video modes will require proper limits and fallbacks to
-> blanking packets in the DSI TX driver. And that seems to be missing, at
-> least in some.
-> 
-> Thus my opinion is that we should stick to blanking packets for DSI
-> peripherals that need to accept various videomodes.
+A Tested-by will take longer and I would rather not offer one I have not
+earned: confirming the fixed path here means re-enabling the node in DT and
+booting an image carrying the change. What is above is the failure, not a
+test of the fix. I am glad to do that run and send the tag separately if it
+helps.
 
-I am no DSI expert, I trust your judgement here. Here some data from my
-testing.
+One piece of housekeeping. I sent the same change on 2026-11-21, before
+your series:
 
-Verdin iMX8M Mini (i.MX8MM samsung-dsim) + lt8912b + DELL P2419H monitor,
-with plain v7.4 and with v7.4 + the revert of 9a56caf49525 ("drm/bridge:
-lontium-lt8912b: Do not generate HFP").
+  thermal/drivers/tsens: Drop __init from functions reachable from probe
+  <20261121113605.jDNtw%mhudan21@gmail.com>
 
-Each mode was set with kmstest ;-)
+It covers the same nine callbacks in the same four files and is still in
+patchwork as "new". Please take yours and mark mine superseded - yours has
+the Fixes:, the Closes: and the Cc: stable, and a tested tag on IPQ8074
+already. I mention it only so the two do not get applied on top of each
+other.
 
-  kmstest -c HDMI-A-1 -r 1280x720@60 -T smpte
-  kmstest -c HDMI-A-1 --dmt -r 1280x1024@75 -T smpte
-  kmstest -c HDMI-A-1 --cvt=v1 -r 1680x1050@60 -T smpte
-  kmstest -c HDMI-A-1 --cvt=v2 -r 1920x1080@60 -T smpte
-  kmstest -c HDMI-A-1 -r 148500000,1920/8/44/228/1,1080/4/5/36/1 -T smpte
-
-/sys/class/drm/card1-HDMI-A-1/edid:
-00 FF FF FF FF FF FF 00 10 AC DA D0 42 38 4A 33
-13 1E 01 03 80 35 1E 78 EA 05 65 A7 56 52 9C 27
-0F 50 54 A5 4B 00 71 4F 81 80 A9 C0 D1 C0 01 01
-01 01 01 01 01 01 02 3A 80 18 71 38 2D 40 58 2C
-45 00 0F 28 21 00 00 1E 00 00 00 FF 00 31 48 4E
-4D 50 33 33 0A 20 20 20 20 20 00 00 00 FC 00 44
-45 4C 4C 20 50 32 34 31 39 48 0A 20 00 00 00 FD
-00 38 4C 1E 53 11 00 0A 20 20 20 20 20 20 01 24
-02 03 17 B1 4C 90 05 04 03 02 07 16 01 14 1F 12
-13 65 03 0C 00 10 00 02 3A 80 18 71 38 2D 40 58
-2C 45 00 0F 28 21 00 00 1E 01 1D 80 18 71 1C 16
-20 58 2C 25 00 0F 28 21 00 00 9E 01 1D 00 72 51
-D0 1E 20 6E 28 55 00 0F 28 21 00 00 1E 8C 0A D0
-8A 20 E0 2D 10 10 3E 96 00 0F 28 21 00 00 18 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 3D
-
-mode                     HFP    in EDID  v7.4    v7.4 + revert
-1280x720@60              110px  yes      ok      ok
-1920x1080@60              88px  yes      ok      ok
-1280x1024@60.02           48px  yes      ok      ok
-1280x1024@75.02           16px  yes      ok      ok
-1024x768@60               24px  yes      ok      ok
-1680x1050@59.88 (CVT-RB)  48px  no       blinks  blinks
-1920x1080@60 (CVT-RBv2)    8px  no       ok      black
-1280x720@60 (CVT-RBv2)     8px  no       ok      black
-1080p60, HFP 8px           8px  no       ok      black
-1080p60, HFP 4px           4px  no       ok      black
-
-The last two are 1920x1080@60 with pixels moved from HFP to HBP.
-
-All the modes from the EDID work in the same way, with and without the
-revert.
-
-With the revert, every mode with an HFP of 8 pixels or less is broken,
-the CVT-RBv2 ones included.
-
-> > > And that said, if rcar-dsi doesn't support the LP-11 blanking limits
-> > > correctly, maybe it should just ignore MIPI_DSI_MODE_VIDEO_NO_HFP (and the
-> > 
-> > In general, this to me looks like a reasonable approach. The tc358768
-> > does just the opposite, because of similar HW constraints, and always
-> > goes to LP.
-> 
-> Hmm, what do you mean "because of similar HW constraints"? I don't quite
-> remember the history of tc358768, but I think it uses LP-11 for blanking as
-> that's what Toshiba docs give us. With a quick look I couldn't even find a
-> way to turn off the LP-11 blanking, even if the doc hints that it would be
-> possible. And looking at the code, I see I had trouble getting the
-> horizontal LP-11 to work. It tries to cope with the issue by changing the
-> timings, which is not so nice.
-
-Yes, exactly. It uses LP-11 no matter what the downstream bridge ask
-for, because this is the only option.
-
-Francesco
+Thanks,
+Muhammad Huda Nugroho
