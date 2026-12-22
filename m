@@ -1,75 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797974448;
-	b=T/v/6LrRXtQkS3B3dzx5kJsddN8I1ZWzR8d2yEOlN/NuerOyWzEvQGP+TEbetI7NVhHC
-	 8jYwdTkRzD/2nsdLybPw7Ke/ePxMmXn0ztkmwJ18IUawtdUppcTe0HA3QDhNHPEhEw/tK
-	 LvL3qIQLWcMlOGy9/g/3R/2Y23zH1KAi0fUqEQhG+Ljlsq5aiNL5sMuz0xWnlo8/XxU4+
-	 YerVLtA+5QjgdeO6v8LAvBJAIGnAEjO08zlYozBFQYZiTnZ4vAItSj/J3+hjg8HzrS9Xn
-	 b552l64gpH3WPOIiFtgxNkfMkiQNtONqyE9bpao41zuKp0QiHk+qicgtPa8cYQ3gInA==
+	b=J8UJ6S+w8kNeQ7+stTDtWhCqrRCChZYsTjKIBPUMIoVEAgf17Xb/SWgY5t1TI0QGb5/o
+	 tWGPVsONcIZxq5+XmFidctfbwd0t8N2A3xAf+NEwD575d4Yz80I50vitPpAYHmLs+sfF2
+	 GjniehhoUN33cG7YpK9RTpC3L66ZFn86fNIKVyByB4BWjWVNlklDFfA2WHeWCh1CeCjY9
+	 +tB2mzc86e4MH27qaMJA2W2GsOFLypftFIJA6wGalY7X734vcDW5Pc/Tnj3Hn96J4g6Oa
+	 V2DyYfqw04oUTjCngber/U6oD1h+30l5eIuFUt9MFkPfI90/TjCghLg8MJ9R05Gv2rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797974448;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=0X7GNLn91YjqviYS7SMC6Hrnh3ILNh5orBAaqQyP2ec=;
-	b=mhgXqgldvoDcgLUuO/248W8K/bFtz5NqIcU2USAIJC7rAGfb3GKX4L459omrqKuvqWIO
-	 Br6+ZfH5WNwfvRx0ktaMr7uG/cdrCDBN0HvF3ZXpufafy0eaXUV9U9XQufsr34T939PX/
-	 HXbtHaz2Qx5raFJX0Cbsu8Qoi8zYuatbo8wSS7gg/5MbrbWqueREGrz+B3ltyR6WUb4a9
-	 fDiqWvgtZAZ+/8lzzcHBciat5Kb+3Ul8yoNBxQcwRcPImUibUThHkfOqKn22Wanxp9Cw4
-	 PIQvTvgxY8LUFlvHjrK9wqJKmirJ6tRDKKN7dckDDHNUpCyM2522XZltDxHDdZEXNZg==
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-MIME-Autoconverted:Content-Type;
+	bh=wRp912NGVUuDvJNC3JXaXZ1fVHemzYWAZ+QaJ4D0bLM=;
+	b=bmwbs7M005FYlFhlpwkLKk2PBJ4Z/jfiLW1zHlOdPmKeXz4nUAsw5tMf2cE3WjpNrHTi
+	 HTg7AXnpQrPR586DU8G4nkSyXpxEaOgGIDa8VCWt5zgu679iBwBRSoA+GenTZ299K0k0G
+	 +ESGnMG3JusInxP8f4o8Gz1wUcOEpR5T7/0/guO880oeCPjqr0wUeX20AxaNr60BdundM
+	 nbKnchFSH1q1vBnjZRg4WddA55H2t1MfFp9FX0ud+3ncLW/7GFGLhyABX36AdDK2Yg8oC
+	 50LculNjUhFB38ofaC11YLgIFQzFPDlcl7psToYAyB72dUKnapunuUkBwfeEhD9rBOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=anzskgwa;
-	arc=none smtp.remote-ip=209.85.215.199
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=kmn.io;
+	spf=pass smtp.mailfrom=kmn.io;
+	dkim=pass header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail3 header.b="XKNQC5/b";
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=CbZTfLtY;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B689A606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD8E6606A33E
 	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:20:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B689A606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD8E6606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kmn.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kmn.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=anzskgwa
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cd66551e02cso1389897a12.2
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:20:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797974447; x=1798579247; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0X7GNLn91YjqviYS7SMC6Hrnh3ILNh5orBAaqQyP2ec=;
-        b=anzskgwa7pRXeNNDwJVAnat/l3cxgQq9j8rzTcg4T4z2UuO7ksg9O/Cm8CeQ13whv4
-         P76s8P7OGKK1RIT4A+a8l8UTw/9wnbQ0pTb8N0nGLnZ51dsCHSN0JjZbHRNDdInfF5Wj
-         I6NzCC/3vEHidgqFElGW0vvmc/+M9D2fB6CeOufdQ9KgzQXhLG6PgHxYrje97NYsa+wW
-         FMfqP82QL8BLs21bl3lQeMLRpzx1Y7wzoRYGz4PJiIzQJkY5d0ReGJfsQcWpLmoFca0R
-         mwwqa4j8qid3WYa4eGLBqyXIQJ5miZjluX5HrE2QOkq8h4jPAl5yb9yNV8aG7zEUGyvM
-         fmqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797974447; x=1798579247;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0X7GNLn91YjqviYS7SMC6Hrnh3ILNh5orBAaqQyP2ec=;
-        b=fTr2RPMNyxiJt2GpA68SwVwKH3JOKtROkhaVpdDZ6oD43coyuT+n0HPsOWR04wHUqa
-         /RQSkSBENu6mUxiZDVgNGbmz/vh6Oi+1n+xpbiUz2zf08Xk7CUdNK9nNdkHTPteQQ6zY
-         u2XVRg3nP2952hS8R+61Eh8Wlc+Xo7qK8b9Bplb64d/t06vY+8v9SlSdh+6jBKyvQ1Ht
-         KmQKR3sFbkEIYsuioFMzg4OV8nAuxkROXAOcfrQNUMZpfaH3GA3zatczsr9qR5Wpu5XB
-         KuFecECNfa5tw3x6pmiIVcUDVRAy28V8KTKlzwFlC8H4Mj4O9vVyGW/zTXZm0Mz/CLTT
-         ojbQ==
-X-Forwarded-Encrypted: i=1; AL+hErGWdbhVa6HGNqTGmqDBmT5BrZfjtWFlTAo56Tgfe57PFlMoYTWGnPlQMgRsHQlzZIjfs7ZUzJKQtLUyvD4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6g7i5IgszqUgvVrKQCnMXVa40TjGrWyLzyDkf3Ya+F0c76IFz
-	q6X+FhewndrcKo/UfauHj5cvYZbPriyfxEmXWWauVUhJ6hRFY2cuH+6qZ/BIvHmyS/P0f1OqYf5
-	cIv4BWG4XskHtv5xmY1KIOZzwy+We16GyDg==
-X-Received: from pgbeq14.prod.google.com ([2002:a05:6a02:268e:b0:ce4:3d55:2730])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6300:218d:b0:40a:4e99:50f6 with SMTP id adf61e73a8af0-430de5e872emr3396368637.69.1797974446922;
- Tue, 22 Dec 2026 13:20:46 -0800 (PST)
-Date: Tue, 22 Dec 2026 21:20:46 +0000
-In-Reply-To: <20261221-kbug-l2405-v2-1-cad4488f5af0@illinois.edu>
+	dkim=pass (2048-bit key, unprotected) header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail3 header.b=XKNQC5/b;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=CbZTfLtY
+DKIM-Signature: a=rsa-sha256; b=XKNQC5/bTLupIccM11g5usVulysGEfunx//JzYc2MgQYlQ09LJSP8tPjAhAQtiqE8BHkkPu1TP3CnApT8ybi6oFjeOXuGwV6hyClqAXkfRQcjDiYIFEatnoOd8l1r+e4spl+bf+Pg11/Xue65uFbXRIsc6XH3iK1QEz28U0+eshGU/8O33CXoWq/RrSBePY5cyYLDYm8dUuJzghRnpQZTjh483wlYKwkeKJaTsDxIety1fa7vhUNCqn+nguhntF/5v0SPmZRQ/CxwihjGqR0K20mMMk5gytVzOh2KsDtnPkeL9xemiZL1uEN/s4rDzBXTCF5a93Hrwvjgv4UFzJWZQ==; s=purelymail3; d=kmn.io; v=1; bh=G2TAe8R9eWAM4MwXYs8FkAKm2iGtWrI245m+zptT/NI=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=CbZTfLtYY18T+bujG5E7Z9yEAW10ojhB5mlK5X+JUm0bvvO0UE7H9K4OfQfNuyb/9/OCecZ8EvXuw8lkkgwwM4/uH68Edy11OeRUrt3BDDJbLRoMwcmZw1mTO9+hc14jnof/UKSzaKPQtu5Cxl7X13EXdIhOO0qyxizbDAjAG/7l/uQilEPgZ2bF1v+dDaXGsuf2qT8VYDDmvzWgcEcQCnf9GvM3HWOrjbVWeS70xh7nKAXbWoeMLoVO+gYaMl4iIsgRjfVGXtWF8Q0/GlGyzoHdXxya3uuUPbslTxdyEFbwiVrlPbo+l6JgEjs1ILzhUKPzgSWY7mh7F9luPD/dMg==; s=purelymail3; d=purelymail.com; v=1; bh=G2TAe8R9eWAM4MwXYs8FkAKm2iGtWrI245m+zptT/NI=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 79623:10953:null:purelymail
+X-Pm-Original-To: linux-kernel@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -598162944;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Tue, 22 Dec 2026 21:20:32 +0000 (UTC)
+From: Alexander Kamanin <alex@kmn.io>
+To: Patrik Jakobsson <patrik.r.jakobsson@gmail.com>,
+	dri-devel@lists.freedesktop.org
+Cc: maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	Dan Carpenter <error27@gmail.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 3/6] drm/gma500: clean up the Oak Trail HDMI connector on unload
+Date: Wed, 23 Dec 2026 06:20:15 +0900
+Message-ID: <20261222212018.3011767-4-alex@kmn.io>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261222212018.3011767-1-alex@kmn.io>
+References: <20261222212018.3011767-1-alex@kmn.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,30 +68,50 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261221-kbug-l2405-v2-1-cad4488f5af0@illinois.edu>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261222212046.604718-1-rathodpriyank@google.com>
-Subject: Re: [PATCH v2] efi: pstore: Skip variable names that do not fit the
- read buffer
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Weidong Wang <weidongw@illinois.edu>
-Cc: Ard Biesheuvel <ardb@kernel.org>, Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
-	linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
 
-Hey Weidong,
+oaktrail_hdmi_destroy() is empty, so the HDMI connector stays on the
+mode config connector list when the driver unloads, and its memory is
+leaked. On a Fujitsu STYLISTIC Q550 (Oak Trail) the unload warns that
+the connector list is not empty:
 
-On Mon, 21 Dec 2026 16:42:27 -0600, Weidong Wang wrote:
-> +	if (ucs2_strnlen(varname, DUMP_NAME_LEN) == DUMP_NAME_LEN ||
-> +	    ucs2_utf8size(varname) >= DUMP_NAME_LEN)
-> +		return 0;
+  WARNING: drivers/gpu/drm/drm_mode_config.c:755 at drm_mode_config_cleanup=
++0x28c/0x2e8 [drm]
+  Call Trace:
+   drm_mode_config_init_release+0xd/0x10 [drm]
+   drm_managed_release+0x7e/0x128 [drm]
+   devm_drm_dev_init_release+0x57/0x78 [drm]
 
-+1 on Sashiko's finding.
+Clean the connector up and free it, as the other gma500 connectors do.
 
-The length check itself (gating ucs2_utf8size() behind ucs2_strnlen() and
-rejecting >= DUMP_NAME_LEN) looks solid once that is addressed.
+Fixes: 1b082ccf5901 ("gma500: Add Oaktrail support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alexander Kamanin <alex@kmn.io>
+---
+ drivers/gpu/drm/gma500/oaktrail_hdmi.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Thanks,
-Priyank
+diff --git a/drivers/gpu/drm/gma500/oaktrail_hdmi.c b/drivers/gpu/drm/gma50=
+0/oaktrail_hdmi.c
+index 5a6132176086..50bd6f23072d 100644
+--- a/drivers/gpu/drm/gma500/oaktrail_hdmi.c
++++ b/drivers/gpu/drm/gma500/oaktrail_hdmi.c
+@@ -602,7 +602,10 @@ static void oaktrail_hdmi_mode_set(struct drm_encoder =
+*encoder,
+=20
+ static void oaktrail_hdmi_destroy(struct drm_connector *connector)
+ {
+-=09return;
++=09struct gma_connector *gma_connector =3D to_gma_connector(connector);
++
++=09drm_connector_cleanup(connector);
++=09kfree(gma_connector);
+ }
+=20
+ static const struct drm_encoder_funcs oaktrail_hdmi_funcs =3D {
+--=20
+2.56.1
+
