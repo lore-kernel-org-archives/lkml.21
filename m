@@ -1,86 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797928819;
-	b=husBp2dhRR02Q8sozBRlKIotiSVXOp2rjtXVEESgDwWW4WS64IwMqdEY0d57tQ+GwWqu
-	 zDalNSivbvTg5nLb2uEY3d1PXZ6yL4AXlK9rPJAJP612qYOmKVmJLuxlqqFCVop55/BKK
-	 INMSUHgiyzUTkWgmYV2H4+g/IUt35qQiU9q4sO55vpsmTih17sWT9eBuRJtaX6c0gkKGU
-	 wtV6O8BDm+ehE938vOgSAlbiHb/ziL4r8IlLqZa5tdRdOjz1vFUsGL40INg8kYBtSHMRI
-	 LabzrOutmS/0vYodQW3sso6fKeB7qer5Vi3ye8nc2MdWEeZf4n+B5et5/N3MST7XjKQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928819;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=JJnAkJLoNO3YYF97l1G3zR42qPuvy4ntHTuSb61kOjM=;
-	b=YYe5eczjz+FNrjZXqHjqS3SWqc9u79p7cmyckVZ7p2e7yO9AGczgcAorSVvtzrS9DqBQ
-	 eHzk1+cmT5UZmbob1d4csu0tdGsI6f4S/dAqGQ81s0Hit/NFHV20D/fSFYYdAw/NNnuPU
-	 QgWU0kNosqLKlOeARyVT8MGNiRBmkANXeucKdqvfXDQ/vNHaC9C0DpMM63+r8C9yOnlGd
-	 bsi6cFiCzQZKZtMk9jI1wUXcRQFAI7LbeLgB1zj5tlHlPnDrRh3beXLYDQJxXuB3CcVau
-	 IfhuQZLvsYTbMmFnZshCkCmQ1+VaQiiitFTYR6sliIZ5ZozG8vWNQQNV+vv+StrN21g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWlunCga;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D1F1606A333;
-	Tue, 22 Dec 2026 08:40:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWlunCga
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797928818;
-	b=og2W5lUiiNYtwAhUBv85tuDoNHAi+C8uJJ1KMv2vRg4t27n/JqYGRwTLqlArOXii9b7Z
-	 73T1UG8RlecA4mtUCR60jA9XT/3HEegIj3TNfbn7j/NlvXtb6IN/ubBCZDdliAqnIbTU3
-	 aIOL8Dwl26MjPZXbJoCX9cEsP5CsIWv067AZv5+dNowp2u/q4/Ax6KyalXaqe32YdWp6A
-	 MQOrYjPMm4wacRuMJFGgykUKKTv84UohDAB+luFYmDnucT9AjYgupuRp0QgrI+iFdaR1u
-	 r7eSSUJ6isWmc1fAKYa0ff0W7VYZTxAbDUJPlKw24rZYZpZN2/wBcAgo5ieZmPioS0w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797928818;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=JJnAkJLoNO3YYF97l1G3zR42qPuvy4ntHTuSb61kOjM=;
-	b=cxaG0OTi6+Bgx8dtrNt+qPxQqk4YbA2sOY+q+RxeTJNT3KoBuv2mTmW90py6frmVCcd2
-	 AtcI1ex7VaSKWzmiV3fbZQ8tPPQpEsWazz5+otI/+yze/NTP/5CU7g/Ldy7LTZUaBd+1G
-	 O+0tImrtNxqJF58CoRweAv7wv8dOxvlAZtUlJNMyZQNRzCkyyxk8cPNPCXvUbiZ1sNdY8
-	 wTXUKrYTNF4rI+urBccX96bYVUT4R/N/LtpuVnDOg2C7i8vCj6/7OLxwj4rOPIhu2Kt4m
-	 UFSzdCsrVYoKu4fefKf2GIJhCQ+LHL9FO/PEpHPWwC6+oZnt0ge1+uDwUG4xansUQ7w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.99
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797928861;
+	b=1AKkL0EsQxFxlygZJtyLIxFHzl/9l3UOrStOKPsV9CAKfW92QVdD5aVtBZF4yrfLcP+A
+	 VBtP4SUV8YGfs3Ku6E2UkxW+/EGSBI4rv//Kt64Z47++Th8YcR2Vj04r7qY4A0xOgeZnV
+	 kLmjDTK20lvebkqAs+r+nKVgpvDTxqj8izXY10W2OP3EoFKWUzDWfl7Kjl3kATrvbWPGs
+	 247lbLmNLhR1Q+Fb5SMGHTJl99NmuSlsss0tv8N3AINQqGLf6pBrzp2nLJcp8SibpSMIJ
+	 PRwpbv8yargTNXTFJA9Lq6vRjZ3XHialy4bCmE0KX0pGv5FvspGsfrNjuV8Jc0to9HA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928861;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=9kkdDEJoYnGAqmYBfZCmd7zHpC92wiSmil6pLwHfr9k=;
+	b=PV4IS2rzCqdf+gNq3T1POndVmCPBumAjXwNY/NjFMXNbfgrYMhQykU65Wsn0i7hA8pio
+	 WH7AJXhbEOdQHrL992ikblbQQTmcZ/w7D7Hw6XPdLZcRw7scXm8iD2IMBKlK6+e9/FuCC
+	 gbDEijNwv2uBB3N4ghEzahUunvANdn9E4ixOnB3a4s0JlAEQpzeOP+w7faih60YqcrS0a
+	 lOAn3ta+x7M2AHG7Gtl6LbycMVoekdm7b5co8eST578IPQFR/W37xTw1JhQqy+B6MNP7U
+	 OLSzeDV/+Kdl6RDH55rv0inNXYrJ3UiNC55bV7OPLs2C9LK9s33jh5RnUczS1KYfssg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kaihong.com;
+	spf=pass smtp.mailfrom=kaihong.com;
+	arc=none smtp.remote-ip=115.124.28.99
+Received: from out28-99.mail.aliyun.com (out28-99.mail.aliyun.com [115.124.28.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F7021F000D9;
-	Tue, 22 Dec 2026 08:40:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797928818;
-	bh=JJnAkJLoNO3YYF97l1G3zR42qPuvy4ntHTuSb61kOjM=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=AWlunCgappUh86GdkEMtpfisnIGRuBoiX/dw+KOEbZ7692Ylp9KvhXlhSJ89ABQaY
-	 xhkidbnx7yj+wP2okXGB+84vFBCj5/9CTPCTkq782OosPE6qhClooYHNfMQwSzUZm+
-	 cHhLWkIoKeCgy/FdYE2XSaG0ce/ahEMx7oUA49cHvrgtojjVyR5P/4GjvazzfEGMID
-	 J2+97z7fKKS4p7USuX6B5JKQruEPY6fM5D2icLdVr4EeoUxoo4HFKfzPknPcAPuZw8
-	 me5+kqXHVuPd5plIWqtHdzD6ZeF67MxyEdn0CA4mFf7Csvb3sSu2FTx/8D0qelAUTG
-	 VOg3Sn5H4ZiBQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B0C42566C3;
-	Tue, 22 Dec 2026 08:40:17 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Neill Kapron <nkapron@google.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH] usb: gadget: f_hid: use hidg->dev instead of
- func.config->cdev in file operations
-Date: Tue, 22 Dec 2026 16:40:16 +0800
-Message-ID: <20261222084016.399-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD77606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:41:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DD77606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436286|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.032594-0.00833758-0.959068;FP=10059264843503749872|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=yanghaoming@kaihong.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kTRRXds_1797928849;
+Received: from localhost.localdomain(mailfrom:yanghaoming@kaihong.com fp:SMTPD_---.kTRRXds_1797928849 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 16:40:50 +0800
+From: yanghaoming <yanghaoming@kaihong.com>
+To: sched-ext@lists.linux.dev,
+	tj@kernel.org
+Cc: void@manifault.com,
+	arighi@nvidia.com,
+	changwoo@igalia.com,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] sched_ext: Avoid queueing kick irq_work after CPU offline
+Date: Tue, 22 Dec 2026 16:40:26 +0800
+Message-Id: <20261222084026.40129-1-yanghaoming@kaihong.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,119 +53,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797928816; l=3893;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=mqOOmQre6PBe8wwkt4EU/I/gITE6nwPsO6Lod+Ly6nY=;
- b=fKjCgYKtqOqUEtAi8zKU0p2D/dBGNVFbVJFxHv7+Ivso+BFQi9l/qqVpJPOZW0X063LrkFgTj
- ci68Km95B+UCY3AsPAoL/Us2+UBlNFub3eDDYcpunCVfk1tyyASq3yK
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 8bit
 
-From: Bin Luo <luob87709@gmail.com>
+Under CPU hotplug stress, unloading a sched_ext BPF scheduler can hang in
+bpf_scx_unreg().  The unpatched kernel blocks in bpf_scx_unreg() while
+scx_flush_disable_work() waits for sch->disable_work to finish.  The
+disable path reaches scx_root_disable() -> free_kick_syncs(), where
+irq_work_sync() waits for a kick_cpus_irq_work that has become orphaned on
+an outgoing CPU.
 
-Since commit 89ff3dfac604 ("usb: gadget: f_hid: fix f_hidg lifetime vs
-cdev"), struct f_hidg is reference-counted via hidg->dev and intentionally
-outlives hidg_unbind() and hidg_free() while userspace holds /dev/hidgN
-open.
+scx_kick_cpu() is a valid helper for sched_ext callbacks, including
+ops.update_idle().  It queues kick_cpus_irq_work on the calling CPU, not on
+the CPU selected by the kick argument.  During CPU teardown, cpu_online is
+cleared in __cpu_disable() before smpcfd_dying_cpu() performs the final
+local irq_work_run():
 
-However, the character device file operations still dereference
-hidg->func.config->cdev (and through ERROR(), cdev->gadget->dev):
+    take_cpu_down()
+        __cpu_disable()
+            set_cpu_online(cpu, false)
+        smpcfd_dying_cpu()
+            irq_work_run()
 
-1. f_hidg_get_report() unconditionally loads
-   cdev = hidg->func.config->cdev on entry, and passes it to ERROR() when
-   copy_from_user() fails.
-2. f_hidg_write() passes hidg->func.config->cdev to ERROR() on its error
-   paths (NULL req, copy_from_user() failure, disabled in_ep).
+Work queued before this point is flushed by that callback.  However, a
+sched_ext callback or BPF program that executes after the final flush can
+still call scx_bpf_kick_cpu() and queue kick_cpus_irq_work on the outgoing
+CPU.  No local irq_work consumer remains after smpcfd_dying_cpu(), leaving
+the work permanently busy and causing free_kick_syncs() to wait forever in
+irq_work_sync().
 
-Once the gadget is unbound from the UDC, configfs_composite_unbind() clears
-cdev->gadget to NULL, so ERROR(cdev, ...) triggers a NULL pointer
-dereference in __dev_printk(). Once the configfs function symlink,
-configuration, and gadget are removed while /dev/hidgN remains open,
-hidg->func.config points to freed memory, so every
-GADGET_HID_WRITE_GET_REPORT ioctl triggers a slab-use-after-free even with
-a valid userspace buffer:
+Suppress new kick irq_work queueing once cpu_online() is cleared for the
+calling CPU.  Existing queued work remains covered by the final local
+irq_work_run(); this only prevents a later queue from creating work that
+has no consumer.
 
-  BUG: KASAN: slab-use-after-free in f_hidg_get_report.isra.0+0x3f1/0x460
-  Read of size 8 at addr ffff88800d0ce950 by task fhid_qa_test/98
-  Call Trace:
-   f_hidg_get_report.isra.0+0x3f1/0x460
-   f_hidg_ioctl+0xc8/0xf0
-   __x64_sys_ioctl+0x134/0x1c0
-  Allocated by task 98:
-   config_desc_make+0x1c1/0x5c0
-   configfs_mkdir+0x485/0xf20
-  Freed by task 98:
-   kfree+0x303/0x530
-   config_item_cleanup+0x115/0x190
-   configfs_rmdir+0x7e5/0xa10
+cpu_active() and scx_rq_online() cannot be used for this lifetime check.
+Commit d35a535d3e3e ("sched_ext: Fix CPU hotplug hang when a dying CPU's
+tasks sit in the BPF scheduler") deliberately keeps ops.dispatch() running
+while !cpu_active() && SCX_RQ_ONLINE so the dying CPU can drain its tasks
+and complete the RCU grace period.  Gating on either cpu_active() or
+scx_rq_online() would drop kicks needed in that drain window.  cpu_online
+remains set throughout that drain and is cleared only in __cpu_disable(),
+so it preserves the legitimate hotplug paths while closing the post-final-
+flush window.
 
-Log errors in f_hidg_write() and f_hidg_get_report() with dev_err() using
-&hidg->dev, whose lifetime is guaranteed for the duration of open character
-device file descriptors, and remove the stale cdev pointer lookup from
-f_hidg_get_report().
+Testing (Linux 7.4 tree, patched and unpatched images built from the same
+tree, CONFIG_SCHED_CLASS_EXT + KASAN): QEMU/KVM SMP=8.
 
-Fixes: 89ff3dfac604 ("usb: gadget: f_hid: fix f_hidg lifetime vs cdev")
-Fixes: a139c98f760e ("USB: gadget: f_hid: Add GET_REPORT via userspace IOCTL")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
+Chaos (scx_chaos chaos_f7 harness with -7 teardown: -d 120 -w 128 -f 16 -k
+32 -c 400 -r 8, 1800s host timeout, hung_task_timeout_secs=45; no separate
+kernel inject/diag modules on this tree): without this patch, one run hung
+during reload 3/8 in bpf_scx_unreg() while waiting for sch->disable_work.
+The corresponding disable path reaches free_kick_syncs(), where it waits
+in irq_work_sync() for an orphaned kick_cpus_irq_work.  This was
+probabilistic: other unpatched runs of the same profile passed.  With this
+patch, eight reload loops completed (CHAOS_RESULT=PASS, SCX_CHAOS_RC=0; no
+hung-task or irq_work_sync in dmesg).  Earlier 7.4-rc7 lab runs hit the
+same class of wait in free_kick_syncs() on offline CPUs.
+
+sched_ext kselftest (tools/sched_ext/runner in the same QEMU initramfs, on
+the patched image): 38 passed, 2 skipped (enq_blocked, nohz_tick), 1 failed
+(enable_cmask BPF load -EACCES from verifier arena/cmask policy; unrelated
+to the kick irq_work path).  hotplug, kick_immediate/lazy/coalesce/tick/
+invalid, reload_loop, and cyclic_kick_wait passed.
+
+Fixes: 8b75c71f23e5 ("sched_ext: Make the kick machinery per-sched")
+Cc: Tejun Heo <tj@kernel.org>
+Cc: David Vernet <void@manifault.com>
+Cc: Andrea Righi <arighi@nvidia.com>
+Cc: Changwoo Min <changwoo@igalia.com>
+Cc: sched-ext@lists.linux.dev
+Signed-off-by: yanghaoming <yanghaoming@kaihong.com>
 ---
- drivers/usb/gadget/function/f_hid.c | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+Changes in v2:
+- Gate new kick irq_work queueing on !cpu_online(cpu_of(this_rq)),
+  preserving legitimate kicks while a dying CPU is draining tasks, as
+  required by d35a535d3e3e.
+- Describe the post-final-flush orphan path accurately and remove the
+  incorrect scx_do_enqueue() comparison.
+- Add a Fixes tag for the per-sched kick machinery which added the
+  free_kick_syncs() flush.
+- Avoid an unlocked read of rq->scx.flags by using cpu_online(), which also
+  avoids the KCSAN concern in the earlier approach.
 
-diff --git a/drivers/usb/gadget/function/f_hid.c b/drivers/usb/gadget/function/f_hid.c
-index 428635e..48ca9ea 100644
---- a/drivers/usb/gadget/function/f_hid.c
-+++ b/drivers/usb/gadget/function/f_hid.c
-@@ -495,15 +495,14 @@ try_again:
- 	spin_unlock_irqrestore(&hidg->write_spinlock, flags);
+v1:
+https://lore.kernel.org/all/20261216054940.3383549-1-yanghaoming@kaihong.com/
+review:
+https://lore.kernel.org/all/sashiko-outbox-272263@kernel.org/
+---
+ kernel/sched/ext/ext.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index 2fed78e6928e..29285940913b 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -10938,8 +10938,14 @@ void scx_kick_cpu(struct scx_sched *sch, s32 cpu, u64 flags)
+ 	 * While bypassing for PM ops, IRQ handling may not be online which can
+ 	 * lead to irq_work_queue() malfunction such as infinite busy wait for
+ 	 * IRQ status update. Suppress kicking.
++	 *
++	 * scx_kick_cpu() queues kick_cpus_irq_work on the calling CPU. Once
++	 * cpu_online is cleared in __cpu_disable(), the final local
++	 * irq_work_run() in smpcfd_dying_cpu() may no longer consume a newly
++	 * queued kick. Do not queue another one after that point.
+ 	 */
+-	if (scx_bypassing(sch, cpu_of(this_rq)))
++	if (scx_bypassing(sch, cpu_of(this_rq)) ||
++	    unlikely(!cpu_online(cpu_of(this_rq))))
+ 		goto out;
  
- 	if (!req) {
--		ERROR(hidg->func.config->cdev, "hidg->req is NULL\n");
-+		dev_err(&hidg->dev, "hidg->req is NULL\n");
- 		status = -ESHUTDOWN;
- 		goto release_write_pending;
- 	}
- 
- 	status = copy_from_user(req->buf, buffer, count);
- 	if (status != 0) {
--		ERROR(hidg->func.config->cdev,
--			"copy_from_user error\n");
-+		dev_err(&hidg->dev, "copy_from_user error\n");
- 		status = -EINVAL;
- 		goto release_write_pending;
- 	}
-@@ -529,7 +528,7 @@ try_again:
- 	spin_unlock_irqrestore(&hidg->write_spinlock, flags);
- 
- 	if (!hidg->in_ep->enabled) {
--		ERROR(hidg->func.config->cdev, "in_ep is disabled\n");
-+		dev_err(&hidg->dev, "in_ep is disabled\n");
- 		status = -ESHUTDOWN;
- 		goto release_write_pending;
- 	}
-@@ -664,7 +663,6 @@ static int f_hidg_get_report_id(struct file *file, __u8 __user *buffer)
- static int f_hidg_get_report(struct file *file, struct usb_hidg_report __user *buffer)
- {
- 	struct f_hidg			*hidg = file->private_data;
--	struct usb_composite_dev	*cdev = hidg->func.config->cdev;
- 	unsigned long	flags;
- 	struct report_entry *entry;
- 	struct report_entry *ptr;
-@@ -676,7 +674,7 @@ static int f_hidg_get_report(struct file *file, struct usb_hidg_report __user *b
- 
- 	if (copy_from_user(&entry->report_data, buffer,
- 				sizeof(struct usb_hidg_report))) {
--		ERROR(cdev, "copy_from_user error\n");
-+		dev_err(&hidg->dev, "copy_from_user error\n");
- 		kfree(entry);
- 		return -EINVAL;
- 	}
+ 	/*
 -- 
-2.43.0
-
+2.34.1
 
