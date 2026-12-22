@@ -1,64 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797969420;
-	b=b5sDl/7QfgR7hWlhyN5Md3+7a+9YqYQqo30+IMppuOltmrlguo8ds8w7VSBzxGXRKi06
-	 ER2EoSacyEZ6XVTTPj9W/YAi6O3XtLEhG7ceiKwe2+0Ldgr0SzCW+5sIwM2MBn4FvgXFH
-	 fMSUEpBgp1WxA9qamd5hVUeNN9kAsVuG5yfOFKo4l3GT3rj6g3QHIisWUT67mNjukW1DG
-	 Js91oUIBAtm0DJAQ1TGFaHGke6aFLXyqoygORBU/84nz6qyIGGXq2yNaUDCsny4S3KhT0
-	 LUBya0LQLDgHczYXhwo8wCPk+M38lyvyC1kUOdB+J7MeAnEFdkuwfa4962RRSCqenbQ==
+	t=1797969468;
+	b=cM1w7F/Ra6i4i+yHnIPswI9DFtJ4lhysmF6Y9EkCYbY3UDfa/LXChNIKBArzoEc/3doN
+	 U8l/8xBM1+rJXsJE5n7EM2unJhMXdyWrj7TeCLsDBf92W6rk5C+Mnm/JnSykfhHalkMfW
+	 9EEn2HL5w+sfWNPSYulpt4rclEp8NDtcfcGdj4k0uoNvlbyJe4NoAaux919tKE1pyWlaH
+	 602rgXufvFboSJ8mzX8EfcFIbDlYIQApINgq0VL9xEBdYg9UDhFVB6Cy9fHIrao0jm5Uc
+	 z39y6c+kgXCq843HyA6bbYVRWpsph4el97fXMobdxg6QDFkTHTlrk3BwyCZYcIl0ISA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797969420;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=cYjBgsZ1vQlQDp8HSD+SGMjN1eEGRKHt6tDrHd1Idjc=;
-	b=DXhDUpkl+pAjAXyvGdFONxSyE1JnLEQSZ/jqMubggtDeaNgIl6/crdiuGV00NFtmnU9k
-	 kQpguEq/NBlXX076UYRfV7wJMoxErF0gZNBCIUeUoMTdobJHpCIUC44de0WnKVQ+cNFNv
-	 aw8gfj8YR+q0lzvxRuCQdW3kRaYUDH6on9lt32X+UOWXBg++MWujYpW9TJDi75qbtk6YG
-	 zqn4uzqcpmrKaiaxFRzcBRbNec3x9JYegaKd8Xi8ziEic6pPFPE5tZ2mi32L8A05mqib/
-	 e/bZGq8jmCC0WJV+YRqDIWpsU9P9qPBvutc2TeCh696tmz5UUQBsdaMmkG6g1xmD/3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797969468;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=f+tyCwCelFOHqUY70XjoFgN4UGLVZCJtTU/8yrJV3kI=;
+	b=P/vYsJQpbDXwYEGvMXVcHVU6LAv5+LI4a+lqfQSVXzMl3dq3g0MvKBBsL4mpUjZWKZ6A
+	 4p9JkBA/ciKD1cosvcuFHhj0pYK2W5S11TtWgWLgWmSd7/ZmhIbGcjmS2yW1h6yWghlw2
+	 ai2DSx7w/Lhiihm7iadEAhHC3DvDFLVwb3B0EAdXkZXw3b6Sp4WVr7mkSA/TzVB/S8KyJ
+	 SwAEpU586wM9Y1bgd+FbsRVmrs64kMZ8aRqKJ2xM+iJmjeV7nWBDFPUIoVCs37AflogLu
+	 QIPI76eQReyZrksZXN4DeUknsAQEhpoA6IBS8XFftYnEZ2bFK5idqxJPlCHLcQCdwRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/pj0H3S";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMIpo9BZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0AB4606A334;
-	Tue, 22 Dec 2026 19:57:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5695F606A336
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:57:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/pj0H3S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C20B1F000DA;
-	Tue, 22 Dec 2026 19:57:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMIpo9BZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D5791F000D9;
+	Tue, 22 Dec 2026 19:57:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797969420;
-	bh=cYjBgsZ1vQlQDp8HSD+SGMjN1eEGRKHt6tDrHd1Idjc=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=O/pj0H3SInrQFktAILOBMGkGNiRPaq88XD3e76IesN/zvCVTUBqtLFDGpBPrtjzIF
-	 u4Y9kNYwVW4nreFqrl6y8AlRWJpPJlVwUDCOJ+/AYKCbv1fFYhBDtqr+B72qQUxfMx
-	 8IuO2Sdqn4sOB6B6h+32xB2NyYx8B3m08ADBiPw+xiSdjtlv/vGLY3WVEz2lbDekr/
-	 hKHPtH8uVAxpewZJk2eEUMSRjK+UCUxB1L+LCcvLH3/DCxvmrRcbtCdvh/eajyYrCO
-	 GVDUma7+bJ4ZUg5Ht9m+6IKEjuwQEEbgPaaCk4WZwIF09mtiXvYuqKuJ9vO/n7SGiP
-	 MkTFaPWMo761g==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FABE3808236;
-	Tue, 22 Dec 2026 19:57:00 +0000 (UTC)
-Subject: Re: [GIT PULL] i2c for v7.5, part 1
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <aypT13gs1_xrGG-s@zenone.zhora.eu>
-References: <aypT13gs1_xrGG-s@zenone.zhora.eu>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <aypT13gs1_xrGG-s@zenone.zhora.eu>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/andi.shyti/linux.git tags/i2c-7.5-part1
-X-PR-Tracked-Commit-Id: 95793dd6f77dffe55ebc81c06df5880a5af88126
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 10810086dca85c9193a4dd5465615f7c30eff784
-Message-Id: <179796941892.1166485.2622705356386456856.pr-tracker-bot@kernel.org>
-Date: Tue, 22 Dec 2026 19:56:58 +0000
-To: Andi Shyti <andi.shyti@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, lkml <linux-kernel@vger.kernel.org>, linux-i2c <linux-i2c@vger.kernel.org>, Wolfram Sang <wsa+renesas@sang-engineering.com>, Andi Shyti <andi.shyti@kernel.org>
+	s=k20260515; t=1797969468;
+	bh=f+tyCwCelFOHqUY70XjoFgN4UGLVZCJtTU/8yrJV3kI=;
+	h=From:To:Subject:Date;
+	b=ZMIpo9BZ3l+lkk9PR4daDlryKK6JzGjlSJrm2FVnZK+egUBeaWHbpsBm2ckEvUR3n
+	 fhmA2ZDNEknZPP6wVyUGqmmDf+a7cSH6YVQIo2RgJVt79VtgH8FhrV0CegKH3a/+9c
+	 b1bEYTB1FrqoiQnGjL02yKamUswzGZ00/nvwafCsIO+ljUymXi9NUUSP5JVbhoT449
+	 bGT60eURWgsNj0ULNykSz6eFD9W6gr7/nxOYwhn/PXer9VmyeeV2wJN9QjxruvVxD9
+	 rQdOlaHMYC+IslrusLhE0XrWWQ0KmIZi23565u102J7IzsQMkLo85MagayspPvhfCA
+	 ZEQkr4/wNYKFA==
+From: Pasha Tatashin <tatashin@kernel.org>
+To: rppt@kernel.org,
+	akpm@linux-foundation.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	kexec@lists.infradead.org,
+	pratyush@kernel.org,
+	baoquan.he@linux.dev,
+	tatashin@kernel.org
+Subject: [PATCH] MAINTAINERS: remove Andrew Morton from KDUMP and KEXEC
+Date: Tue, 22 Dec 2026 14:57:45 -0500
+Message-ID: <20261222195745.1699770-1-tatashin@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +60,43 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-The pull request you sent on Tue, 22 Dec 2026 11:48:01 +0100:
+Kexec and kdump changes have been going through the dedicated liveupdate
+tree (git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git)
+for several cycles now.
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/andi.shyti/linux.git tags/i2c-7.5-part1
+Remove Andrew Morton from the KDUMP and KEXEC MAINTAINERS entries to
+conclude the handover. Thanks to Andrew for maintaining kexec and kdump
+and helping with the transition.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/10810086dca85c9193a4dd5465615f7c30eff784
+Acked-by: Andrew Morton <akpm@linux-foundation.org>
+Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+---
+ MAINTAINERS | 2 --
+ 1 file changed, 2 deletions(-)
 
-Thank you!
-
+diff --git a/MAINTAINERS b/MAINTAINERS
+index bbd8d7748bd7..bec10df2bb02 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -14423,7 +14423,6 @@ F:	lib/Kconfig.kcsan
+ F:	scripts/Makefile.kcsan
+ 
+ KDUMP
+-M:	Andrew Morton <akpm@linux-foundation.org>
+ M:	Baoquan He <baoquan.he@linux.dev>
+ M:	Mike Rapoport <rppt@kernel.org>
+ M:	Pasha Tatashin <tatashin@kernel.org>
+@@ -14772,7 +14771,6 @@ F:	include/linux/kernfs.h
+ F:	tools/testing/selftests/filesystems/kernfs_test.c
+ 
+ KEXEC
+-M:	Andrew Morton <akpm@linux-foundation.org>
+ M:	Baoquan He <baoquan.he@linux.dev>
+ M:	Mike Rapoport <rppt@kernel.org>
+ M:	Pasha Tatashin <tatashin@kernel.org>
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+2.98.0.rc2.307.g244b56dba8-goog
+
