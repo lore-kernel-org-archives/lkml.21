@@ -1,112 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797954509;
-	b=nhAiAF1+k/Uv5qbS5cIDE/LdVAnLlIRQV3QHHjsRbu6e8RUvDknl6ISAkVbcJfOll+jL
-	 70uoS1R/5kzLh4k1UVulWEXBYBvwWkLcqhK2bqFXPUjBpHFH0dlEE/zO8qiwGoahmo6JE
-	 9djgcsOLP2QWYKCzmqQl9YUc+Q2n5PT5h14v8xasqiWSLdTqBQc68+oXVROi3VwqrxQYd
-	 3ib4nhAFMLEnjxiRXAYQOGOCO7IYvK2JkCbRLsW9EqihesERMQcxlcwD6LQqqbhLvTCTp
-	 qkS5YlYOOYKqbT4hqahS1L7ciRYxC3Knhtt1LRd201jZVReG3p35kFBiFajPw4mbjHg==
+	t=1797954513;
+	b=ycjm5AUg8o2mLDTpZ6FaMDOI7KeMKVs9kjMK4Y1g+y5NG1TW2soj4mzML9WAMbnrKnSv
+	 Mx9yL3DPrVa6yAAIryqDwQNF8bLXDsTEKXX8GFEwovuNL3vRuXUjhU7cjLBMh/KyDB386
+	 pULAV9N5kZ4F1Mo+TlGJJHJOkL9v0/ov7lIDWOsGqEU/AzvfaD17jkMAiQ8LHjRUJFMwb
+	 MlK7Hi238Y6Z5zdGkfAFJDv+FTIuCf1QaCuwIHsFyi94bmVxFIByztEmhurli6WQaK7Dw
+	 SQNJsAxQrVgioAjVd3LqnQ0qWPSIibEuQRH6rgVEZeCWoJLfZVroMnKY5JLtquAgC6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797954509;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797954513;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=c5H8spxkoUniNfIGO9I/x67bKjc/ejEHqANxwEdFcdk=;
-	b=kK+IIBulFFuen7eDXwclzVG7O4pIktpX29TXnKTsQ/BQi0U7smHUWs5/kBR5paqTuOm/
-	 1XEY638TF1OTswbZ385QWci4u/knr8FkJkM+jE4fqRTC8BcMOySLXXXCatW0ikofsoN3h
-	 H2u9ziwG7Lj5qjjbzVsBbaysvgofuyZGB5edypfRDZ0nfyaNtmMUH5ipIUStRcb8JkRM9
-	 wFeaUGZatFjxkEgNJZIs/1HEUIYbcVxF7EP62t6hN4oT8MijhVYGPFX6UAVdMI8lOqpI3
-	 +1CbsuB8v18FLNGYQ83wRdbKkuF3bcGXXat1W7d1gZ55Jcr70Zr8dNuEG/XWzUGv5CQ==
+	bh=6lJQW3ifR09Gwbks1bjUiuAwOVsXEfd9cgFFqfv5afU=;
+	b=fIyESSCS/77McR738QvtVsbaDSeU9gEGrzUJfZ6R6UP7NPvKNEMzgZ0hQjM3jk7QNVNB
+	 6iKUkkDcD6XFeeA1/cFiLYEOR9uqLVKf7a0Ef/Kfdf+fgCe8w+cquD+I9Cmm0BLDfh64E
+	 Z9VibzK25qMynai1ZF+3tFeXXY++lRpBxhNuaBKFHRaCsPCldsVZJp6Hdapl9ZsRgczFj
+	 ZBIozG7yGaqKruvA6LQjjc/c1KRmqv+RPobdJLzpgvDddSwRiacZjiVT6KGln9qpbxC7d
+	 hN3NWLdxgIXWgvHnoiuDP/a/vGhM+9ivXhWp9ihaLz1YIy9Qlr+LUFAtp33RlfggyGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DsACpf1u;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fAmZ4Ksa;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Fspq2MD0;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M8mzflrJ;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 244A0606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:48:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 244A0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F18C4606A695
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:48:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F18C4606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DsACpf1u;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fAmZ4Ksa
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMELQps3716601
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:48:27 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Fspq2MD0;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M8mzflrJ
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMF6NEL3584557
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:48:31 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=c5H8spxkoUniNfIGO9I/x6
-	7bKjc/ejEHqANxwEdFcdk=; b=DsACpf1u7xg3GvWzYLIc1qUFWFyYbRP6td3Tkl
-	X0BB871iM8qBYHLa7d/RHYOrnKYFG27bLc/VzygxRd5deiScwxsLkWnDaXCix0nJ
-	AWD3H976W9N+yN/euqAnKwEwhKOgT4n45zhOaQGyoxlE3jhPDkwPkidH+iJm6OCy
-	r7DnCaF4jvepP3vmt49ylM1LMSA2PK/1hcc2p7ueDWtv3XMUH0vyK3lTKxziO7T/
-	Hwo0IKKYpQXbynUpIYZ8oP2san8dT4F/x+NhxNZJ4K8zjh6LYmM49QsfvdH+qqpN
-	7U8SX2jVqgD+woACYdw1C3VAjJmGiBzCBZoklixBAtxwI5CA==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqj29a9y4-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	6lJQW3ifR09Gwbks1bjUiuAwOVsXEfd9cgFFqfv5afU=; b=Fspq2MD0d7G9jlNF
+	bhasv49p6zjOfRsay8Baf82qYT1La/VpPWGXNpqMPT7/UclsgsmAafwxEVTYr/r0
+	5b7UsdJPSFJWAp/nkW7r+CP4lbYxoPBQvfmwPhLrEDAj520Fg8WCvvzxzPq6elZl
+	MpteO6ohwObKUF0GtQavSORz78SHzFlsfCopqiKwa/7h3jeF1MD/wohs6ls61Ph3
+	Ny2a/AhD6HEjbkvjSoSoSRbDBzm3gs21Xg/d5kI2zCdV5l/TcEOON4RMWrn6NuhY
+	OaJ2cgz/swNsjdbll5SjuRlcxJmRQcUui/b0w89KZ6yhn+Fq7PapZ8yejOJHX5PJ
+	ahCwXg==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqujb0541-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:48:26 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-9538d0fc59aso181986585a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:48:26 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:48:30 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-95306fbeb58so221543585a.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:48:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797954506; x=1798559306; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=c5H8spxkoUniNfIGO9I/x67bKjc/ejEHqANxwEdFcdk=;
-        b=fAmZ4Ksa2pgLACx6gqhiPVZboyZEjEgeCeHHc9Y6ilO8cgALP51jFAsxDBs6tD+/Sn
-         GoxnUohV+ZzhmK64fQJ56M4oVoSKxXUJbskp9DxZOsto2PYItwPv5FX7m4Pf+glDYIX/
-         DUWUMzYf02K8PHY6YkkMxsRuCQ7/5nsRCimjbj+/+CLxDnoVqoUeF8TxHl14btiNC5vl
-         T6+c197GHak2nMYv4UH+8KqB/GH8RdqSrgj4qlek1UQhCmkPDI3P7VmSk0pvn1pMPVW3
-         9A2BJFK1EiBKWu0HscO8BAVu8p13IvXL+AWnDEY07Qwh3/JpwH9yNjnXePLi8KJwpOj6
-         wGIA==
+        d=oss.qualcomm.com; s=google; t=1797954510; x=1798559310; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6lJQW3ifR09Gwbks1bjUiuAwOVsXEfd9cgFFqfv5afU=;
+        b=M8mzflrJHoJwEbyUywsfWiQ9X7lCa5jku4+0gQ3WjD1cdu3CEHsU9LqHp09MquW47m
+         odp9hlmtIkMIFVM9eqSnWy+i6awpnCMwSM3LTcp5riv/ErkBkCwhb8kfycHAAPpkvEIF
+         3x3oDAv/9F1dEsfaoWLg1iZ0/98WVDrKu8XYk7PA3bFFkpDSb32XRooBAoyTgx4BGywr
+         YMAT4YnZzl8HoBVh2VlrJOK/27EAkxcSPKWHSVNpW7WcWdHkfU/73U/FPJss4oC1X8t7
+         yzg7sUN+D0idoaY2XOHV0ksFw/oJ/KOm0ypCCy7q6b7rJ1HPyYhYv7kStxQH1SDe/Sd9
+         0dHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797954506; x=1798559306;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=c5H8spxkoUniNfIGO9I/x67bKjc/ejEHqANxwEdFcdk=;
-        b=HBhPl3ZqqiFgzEWreaaVtxwpvxdi6cWhg5ZtBxUBJ3F4hiq6MlOWAKhTYqd/2WqYkW
-         MIlUf0bOMqbk3zEcfpv4tRwme0+q4AZ7a6txMdfVOuu6gZKHkLUgJxfEDawmmgtHOepa
-         FYD/LK0h5w5HQxVXuXiwyMVX9yz8/yTVFeX5/ZueChj9jWvDT5GWAzD/oTf9d0vTK/pB
-         PJNuALMQuFMmVydLGQXmGc/nz08PbxDKXfD4vY8U+VECTjSOFRhVd6wPyv0MJf1Ni3zh
-         KcZuc6aPYbhLz8xsyJ7bU/misB/4yuZecaCanf7vYpetcxYKm21/UM2tkMI7ZQH+2qMJ
-         j7+Q==
-X-Forwarded-Encrypted: i=1; AL+hErEU/6EUkQ+PoFJge+c1m8Zr/KADS4gsDLpdPTYgrpLrgqCPXqC1KohUsgs16EDMmr/pyxE4JyFzdWL1G88=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQaTBqg42csaMFW/TfoL3hb24k6aDgvfwrktxR09O56miRiAQh
-	om4sAMYT7yt4QSt5ry+tQMOvQx/GabPzlvDE1qcUn162fGV6zkNTRhoBWNsM/QAXoWiTQgkk8XB
-	+EVpbCZalcNPwPtWwnnBXlFdXdCP4E/MVdedCNvrge98SRnem9wld1zSg/U3dOH12OPY=
-X-Gm-Gg: AZFdTZckS7VGdXKJhoUUw7d3uwJIxX/PwpdMAB04klE1zwB/CHYAgy9PUYpOY8eRe+Z
-	xV/lHMuLx+cY7+nSdZxnW1xKy04UD8FyG4Y3oyrngXHKbpM2hdx+koiF+scaK/MxLylbb7fm+bh
-	9/oL/foY8y7+kBJCR9Lp7lQ/oH2Az5yv9TNWhfEAnYOb0e6Eqcxfv8hPApRVSRjMMofpkU25KSA
-	vNnlca98VW03LNtqGXyK/a38vhvvIs8e1foixVkJVx/1pyUHKA0/mpaDRqFGgPsSo7kjvKnB+HN
-	ppT2ihY3cwcDoXe+Uk3jUQ6f7yeXKw0RYD6hKwo+QgQJe0LpAJMt84LKrFrpV7VDorvFnmlFyoo
-	ANA4rVDPjIKacVN/6nPeDD9TtgMCeFpIl9z3tY0cUf43u4vckX4cy5j4NoEXzIxnVDJJYrATLOb
-	9o4jLjJPzk/mv+Zg2xRHMIBxtExz3i6ZEu1g4pOj6dw6rkMDPaKsfELXpXIOSIS0tdQmk1zyEOD
-	KCKsYr8COgZaQ==
-X-Received: by 2002:a05:620a:44cd:b0:952:8cdb:3f72 with SMTP id af79cd13be357-9562c4d9455mr424273285a.65.1797954505806;
-        Tue, 22 Dec 2026 07:48:25 -0800 (PST)
-X-Received: by 2002:a05:620a:44cd:b0:952:8cdb:3f72 with SMTP id af79cd13be357-9562c4d9455mr424267685a.65.1797954505109;
-        Tue, 22 Dec 2026 07:48:25 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797954510; x=1798559310;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6lJQW3ifR09Gwbks1bjUiuAwOVsXEfd9cgFFqfv5afU=;
+        b=lz5jjKdJgeKAlb5CVU8honC+MNY2XhayqAjCaupDiiHWVEuy/MTUzEe8E885TXUX12
+         POEOqkRDKNzfiYH6A6L2Z1vIPYHxrjrBx418m71LYIFIfSci3gxxC5xAi3vdM7vrX8/h
+         n/VBF+sM7RZ/0oQD6gMoKmwGhHBpovxUlQ1IPg2k6QHTK92DhPTL9YUaeWIDcw4OeIYm
+         VkU7r8E5rz+LBcB+np6okApizhZjrog4L2r8KREZi7JTrjejj9YXL/8zDIA7yswAttGL
+         GrUoNyzzNDBGD9OTDLto0bz2cLyWRte/6tLClPY+lCb20iJHRdPgrrGDCSq2/ymO5+Zl
+         Arlg==
+X-Forwarded-Encrypted: i=1; AL+hErEwBwSaPieWJGqAsezuQnGmLL+Ohni69VbFPkxwKJx0dcXAED6oQ5I/fwfSGTlrzRnS/8DNJtDh8hMvIrI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHLgU6AgUWhCa8KZpTFqPbXNFMp4AM6hwynZa9Q9jjyyrYT/sZY
+	BMBRtsiWEbtrgXKvtf2pnp7h3/q9hx/9fK+85pL1hI1nfqaldw8tZMKS/dTH18ZvpkykU+A90eZ
+	H1bh5okVbR/bSvuuJqJRoCXGBnv+1jMUQ6/yJ0oV3AJh+2i5dKedxFizuBc1MfvQ6AA0=
+X-Gm-Gg: AZFdTZfKr4uYaK9pAmkbSpGaPvNtMdzaqJzA/iRAyanFMXWJOOgUroNkmWVklJA/WnW
+	jnCSWxTm1A0oaHe0o2HgBrS7A8P33ZXYexAQBmByS2SjdehL59NVJww3eW0YgUySWg982bdZCQU
+	oc8Td5rhWr9+ZvBDCMaM4byjsq1t7QaLvK+qA6Lgk6QkaG216dgbTTZB61keHsjhzDqUdk6C6Ar
+	23pgiUpm5HwVWe4WTuaLX2dmTI06o/CF9EiYksodFm2zshu+mfkuoSzgKG60PcH7pj1xTOYVqYj
+	zcnrpRQ2iPi24Mb/O/0gsLP9vk9kE+vSHZCeJN46Ont1dicmtxLlLaYy2o+nQHiGP1Se99ElB0r
+	/E/MsbtoaJr7P3RgRl02Maezyy6Rzi931s8xLmLQtCtPJuPvgFA2Nckj5AtGgF+o3jM/7gdlD2b
+	YWBJw98WDM+zEARvjoLzNqMmhiAUamnvNOqOwY0JDMgo/C/0fdoFi7m6NwPfL250ImwiixromNV
+	je98IFh3kTXUw==
+X-Received: by 2002:a05:620a:294c:b0:952:77e1:1d8a with SMTP id af79cd13be357-9562c003dbdmr396591485a.78.1797954509996;
+        Tue, 22 Dec 2026 07:48:29 -0800 (PST)
+X-Received: by 2002:a05:620a:294c:b0:952:77e1:1d8a with SMTP id af79cd13be357-9562c003dbdmr396584885a.78.1797954509445;
+        Tue, 22 Dec 2026 07:48:29 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:e0a:830:450:b245:c39b:c5be:3ca9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm256357305e9.1.2026.12.22.07.48.23
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm256357305e9.1.2026.12.22.07.48.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 07:48:24 -0800 (PST)
+        Tue, 22 Dec 2026 07:48:28 -0800 (PST)
 From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Subject: [PATCH v15 0/8] media: qcom: camss: CAMSS Offline Processing
- Engine support
-Date: Tue, 22 Dec 2026 16:48:20 +0100
-Message-Id: <20261222-camss-isp-ope-v15-0-ad8c9aa52cef@oss.qualcomm.com>
+Date: Tue, 22 Dec 2026 16:48:23 +0100
+Subject: [PATCH v15 3/8] media: uapi: Add CAMSS ISP configuration
+ definition
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,16 +118,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XS247bIBAG4FdZ+bpEzMBw2Ku+R9ULTm6Qkjg1u
- 1arVd69463UWHa5QQKJj5+Z+RhamWtpw+vLxzCXpbY63XgD9OVlSOdw+1FEzXwwoEQjNVqRwrU
- 1UdtdTPcidCRL41gSljzwnftcxvrrE/z2nffjPF3F23ku4akoVIDkUJ8QwAAJEJepptN9er+Ee
- vs6tXb6+R4uabpeT7ys7rm2t2n+/ZlzUav+1yLpdokWJaSIESQRWs2vHb012KKfiAW5RzQjBCh
- tkAp8dh2ENgjqPUKMFCtD1mNQPpUOYp6Il/sCL4YREz1Q9IlAQQexG4RLukMsI9ZGUJmFrHIHc
- RsEYY84RnKG5ExQyQXZQfwWUXvEM8KApZzARdfrDsitcvgPN0wKNIgaQCqdYo+BfwzIYxgAZmR
- Cryx4Qt9rM+CTYefA4FpeiUjaOD+Wbhq1ZY5p1slNmOIIxPMSe60GvWXMgVlnV/uk0aSMFug/z
- OPx+APu74I0+wMAAA==
-X-Change-ID: 20260427-camss-isp-ope-4b575ffec2ed
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261222-camss-isp-ope-v15-3-ad8c9aa52cef@oss.qualcomm.com>
+References: <20261222-camss-isp-ope-v15-0-ad8c9aa52cef@oss.qualcomm.com>
+In-Reply-To: <20261222-camss-isp-ope-v15-0-ad8c9aa52cef@oss.qualcomm.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>,
         Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
         Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
@@ -141,418 +136,285 @@ To: Mauro Carvalho Chehab <mchehab@kernel.org>,
 Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
         linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-hardening@vger.kernel.org,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-        Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
-        Hans de Goede <johannes.goede@oss.qualcomm.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
+        Hans de Goede <johannes.goede@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA0NiBTYWx0ZWRfX7rBvElODj6cM
- IbWZKoOBtfl+s6KaMVdgCymf0Qtkt0273ze2TkIBTzLG886JcSp+qe213LX+VbjGe7SWw7v42i1
- kO1VXbjYcOItso0tG1sl7tw0w+zk9jA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA0NiBTYWx0ZWRfX7yUT0t02iio1
- nqRF6E4IlFDAopeXUKSPgKDIHWrqgg/4RfUJWqraz0Ltfw5u0Jqsvt538cPkuDe4/O/m6EU/Gue
- qOgyspYSzhW47OaBtNU8phls+8TA4zJ1JB5wYOeKAFyPehTi3WrTv+5viQsah/plxHEYh9tReZC
- 75GuPAr91zix+b5OK6NV1zG9fZwf3ciuOQ3nDQ1sIeyG1qKXYkC9UYnc4iV8QG9hpYuSU++dL6E
- f1CV91bJvpHV7LQWKn0l/qPUUG+8IVlnW9cYHlLEyaJedVciB2YYxNZQYoItLRSOk8etY6xJgZp
- /ROuPQP5H81lSgeM/1ox3fjbxY19PTpLUNWKcRv/HDcPQVaxlAwxTJ/DrYA9VbcilS9r4URctOM
- ZpGskxj3bu69CLUUMR4HLLQm9pVRfN1JtcIOOSYInwmLJsoKjOfxW+51av+8Z7iGIX4dAKSyWel
- hdPy1P0dlqrIjobwHPg==
-X-Proofpoint-ORIG-GUID: 3iy3h3GHjmsZVSLgUrGs3Loupze61mBt
-X-Proofpoint-GUID: 3iy3h3GHjmsZVSLgUrGs3Loupze61mBt
-X-Authority-Analysis: v=2.4 cv=B9EsQ+tM c=1 sm=1 tr=0 ts=6b2a9bca cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-GUID: DKO5mfZGyTPCMRFgq8YuuCoxiLEKbE60
+X-Proofpoint-ORIG-GUID: DKO5mfZGyTPCMRFgq8YuuCoxiLEKbE60
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA0NiBTYWx0ZWRfX7qZTyFp6k5ET
+ W6m7TMoIQY/xd/IuaHOHLrZ10SmMzpEySmAPzfsidQP1os4FgQK3SxUu2tIvhp1f21igQnK46H8
+ T8+F4bca3BzRMEWcDkQ1fELxFTPxbPk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA0NiBTYWx0ZWRfX268EdmY3R2jx
+ WWIa2BErf/a4Grn5cDOUnB/ze+i5qKdbU0LCM+/res0oj9kMsoCBdIUyhV1swJmzi7GmFyzrznX
+ sgDGTdoQ8vLwQ0Yv8n4tjwhTZ9WJrhqsSpH6dAaGAEgDZ+21eDGSV2pCw5F58xtsLlcJLF3xlly
+ MqSLXAc9NuyNMnznqEqG/5MOJAT051unQaNW30BXDbE4cRJelzd8m+7L6wXjnyJnb5OnOcc5rFv
+ 3iRrw84IHRWAcn0+LHYzKouGR0VHRCG8dKzhS3897lz4L19qxwTje2Nd1ehD4N2nxwLOw+0tPRA
+ E1A6BDymSX5+QEgHQYzKsiO2zLVExy8X/V/+bFT5cR8RmXOziaGEO9BVp6r4ZiyaegG3OJclK54
+ WMIKYN49L0JoCdKkKkrezgIWRCDDMvBbZMBULAxt2I8HqCBGH6kTHMuvojJEyecREH6ZNRtOoWW
+ mUmAcAQKtrxIepkwgdg==
+X-Authority-Analysis: v=2.4 cv=KKrPn1Fo c=1 sm=1 tr=0 ts=6b2a9bce cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=NEAV23lmAAAA:8
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=KKAkSRfTAAAA:8 a=YhuJaQ0T9jPcTDh6e3cA:9
- a=MNzHe0nF5vuZTgz9:21 a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10
- a=IoWCM6iH3mJn3m4BftBB:22 a=cvBusfyB2V15izCimMoJ:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
+ a=TRsm40BarjwPlrPL6hgA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=NFOGd7dJGGMPyQGDc5-O:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_04,2026-12-22_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 clxscore=1015 adultscore=0 bulkscore=0 lowpriorityscore=0
- phishscore=0 spamscore=0 suspectscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220046
+ priorityscore=1501 clxscore=1015 malwarescore=0 suspectscore=0
+ impostorscore=0 adultscore=0 spamscore=0 lowpriorityscore=0 phishscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612220046
 
-This series introduces support for the Qualcomm CAMSS Offline Processing
-Engine (OPE), as found on Agatti-based platforms. Boards such as Arduino
-UNO-Q use this SoC family and will benefit from hardware-assisted image
-processing enabled by this work.
+Add the uapi header qcom-camss-config.h defining the ISP parameter
+structures used by the CAMSS Offline Processing Engine (OPE) driver.
+This includes structures for white balance, chroma enhancement and
+color correction configuration.
 
-This represents the first step toward enabling image processing beyond
-raw capture on Qualcomm platforms by using hardware blocks for
-operations such as debayering, color correction, and scaling.
+The block type enum is shared across CAMSS ISPs so that userspace only
+has to deal with a single set of block identifiers.
 
-The OPE sits outside the live capture pipeline. It operates on frames
-fetched from system memory and writes processed results back to memory.
-Because of this design, the OPE is not tied to any specific capture
-interface: frames may come from CAMSS RDI or PIX paths, or from any
-other producer capable of providing memory-backed buffers.
-
-The hardware can sustain up to 580 megapixels per second, which is
-sufficient to process a 9MPix (4K) stream at 60 fps or to handle
-four parallel 2MPix (HD) streams at 60 fps.
-
-The driver is designed to support multiple processing contexts. At
-present, however, only a single context is instantiated, which is
-created on the first media-pipeline open. This keeps the implementation
-simple while ensuring the design is ready for forthcoming multi-context
-support at the V4L2/media framework level.
-
-The OPE is a standalone device, independent from the CAMSS device. It
-manages its own clocks and power domains (CAMSS GDSC and CX), and does
-not require any change to the core CAMSS driver.
-
-Graph:
-ope_input ----+
-              +--> ope_proc --> ope_disp --> ope_disp_output
-ope_params ---+
-
-Compliance: v4l2-compliance has been executed without any error on
-the media and video devices.
-
-libcamera: Hans has been leading the userspace work and has submitted
-OPE ISP support to libcamera. An implementation is available at:
-https://github.com/jwrdegoede/libcamera/tree/master
-
-Testing: A camss-isp-m2m tool is available at
-https://github.com/loicpoulain/camss-isp-m2m-test
-The tool can be used to exercise and stress-test the OPE engine,
-as well as to observe performance and latency behavior under
-various operating conditions (resolution, format, buf count, etc).
-
-./camss-isp-m2m -s 3840x2160 -n 5
-
-  Name                            Device            Dir       Type
-  --------------------------------------------------------------
-  ope_input                       /dev/video10      output    video
-  ope_params                      /dev/video11      output    meta
-  ope_disp_output                 /dev/video12      capture   video
-  ope_proc                        /dev/v4l-subdev13  -        subdev
-  ope_disp                        /dev/v4l-subdev14  -        subdev
-
-Test: 3840x2160 RGGB -> 3840x2160 NV12  [5 frames]
-  Input   /dev/video10  3840x2160 RGGB  bpl=3840  size=8294400
-  Output  /dev/video12  3840x2160 NV12  bpl=5760  size=12441600
-
-Buffers:
-  /dev/video10    buf[0]  offset=0x00000000  length=8294400   VA=0xffffbcb87000
-  /dev/video11    buf[0]  offset=0x00000000  length=12441600  VA=0xffffbbfa9000
-
-Streaming  5 frames...
-  seq=0      buf: in=0 out=0   14.833 ms  (67.4 fps)
-  seq=1      buf: in=0 out=0   14.874 ms  (67.2 fps)
-  seq=2      buf: in=0 out=0   14.902 ms  (67.1 fps)
-  seq=3      buf: in=0 out=0   14.960 ms  (66.8 fps)
-  seq=4      buf: in=0 out=0   14.896 ms  (67.1 fps)
-
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Tested-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 ---
-Changes in v15:
-- OPE: Rework job scheduling: run each job synchronously on an ordered
-  workqueue, the IRQ handler only advances stripes (sashiko)
-- OPE: Take a runtime PM reference per job, with autosuspend
-- OPE: Fix PM, OPP/interconnect votes, IRQ handling and removal ordering
-  (sashiko)
-- OPE: Improve error recovery: job timeout, reset escalation, fail jobs
-  on hardware violations (sashiko)
-- OPE: Fix scaler/stripe limits, formats, crop/compose and colorspace
-  handling (sashiko)
-- OPE: Allow cache hints, raise the DMA max segment size
-- OPE: Kconfig dependencies, misc fixes and cleanups (sashiko)
-- pipeline/params: Fix unregister, buffer size and kernel-doc (sashiko)
-- dt-bindings: Make the CDM SMMU stream optional and drop it from the
-  agatti/shikra OPE nodes (Konrad, Bryan)
-- Update the libcamera link
-- Link to v14: https://lore.kernel.org/r/20261106-camss-isp-ope-v14-0-49c426cd2715@oss.qualcomm.com
+ include/uapi/linux/media/qcom/camss-config.h | 226 +++++++++++++++++++++++++++
+ 1 file changed, 226 insertions(+)
 
-Changes in v14:
-- uapi: Move the parameter definitions to
-  include/uapi/linux/media/qcom/camss-config.h, alongside the other ISP
-  configuration headers (Jacopo)
-- The changes below address the sashiko review of v13, except the last
-  four: https://lore.kernel.org/all/sashiko-outbox-196002@kernel.org/
-- probe: Request the interrupt before the first soft reset so that
-  ope->irq is always valid, and keep the CPU latency QoS request alive
-  until the v4l2_device release callback
-- ope_unregister(): Unregister the media device after the V4L2 device,
-  so the graph is invalidated only once the hardware is marked gone
-- ope_s_fmt_vid_out()/ope_s_fmt_vid_cap()/ope_s_parm(): Serialise on the
-  vb2 queue lock and refuse the call for the whole vb2
-  start_streaming()..stop_streaming() window
-- ope_state_is_busy()/ope_input_link_validate(): Tolerate the NULL
-  sd->v4l2_dev that the core leaves behind on teardown
-- ope_sched_cancel(): Clear hw_running under sched_lock before
-  synchronize_irq(), so a handler cannot restart the DMA across the
-  reset; complete the aborted job unconditionally rather than only on
-  reset timeout, and only clear curr_ctx when it is the cancelled one
-- ope_flush_hw(): synchronize_irq() before sampling curr_ctx
-- ope_adjust_power(): Skip the OPP lookup when no context is streaming,
-  so the vote is released instead of requesting 0 Hz
-- ope_stop_streaming(): Drop the bogus hardware reset on the params
-  queue, which has no job to abort, and adjust the power votes once the
-  queues are drained
-- ope_poll(): Use the exported vb2_poll() instead of open-coding the
-  done-list and event checks
-- ope_dqbuf(): Add the missing queue-owner check; ope_create_bufs():
-  only enforce it when count is non-zero
-- ope_enum_fmt_meta_out(): Reject a non-FIXED mbus_code;
-  ope_enum_framesizes(): report the real width and height steps instead
-  of 1
-- ope_fmt_try(): Require a 16-byte aligned capture bytesperline and cap
-  it so the write engine's 16-bit chroma stride cannot overflow
-- ope_open(): Refuse to open once the hardware is gone
-- ope_hw_reset_poll(): Restore the interrupt masks through
-  __ope_irq_init() instead of leaving OPE_TOP_IRQ_MASK cleared
-- DS_RESOLUTION(): Use unsigned constants
-- Pause the scheduler across system sleep instead of relying on
-  pm_runtime_force_suspend()/resume() alone
-- ope_run_job(): Publish hw_ctx/hw_running once the registers are
-  programmed and before the GO command, so that the work item owns the
-  stripe index and the gamma LUT state until the hardware is started.
-  This reverses the ordering introduced in v11
-- ope_ctx_destroy(): Invalidate the gamma LUT cache before releasing the
-  scheduler
-- ope_apply_params(): Ignore the params queue once it has stopped
-  streaming
-- Let the ope_proc -> ope_disp link use the default
-  MEDIA_LNK_FL_IMMUTABLE | MEDIA_LNK_FL_ENABLED flags
-- Link to v13: https://lore.kernel.org/r/20261103-camss-isp-ope-v13-0-c2cbf15a39b1@oss.qualcomm.com
+diff --git a/include/uapi/linux/media/qcom/camss-config.h b/include/uapi/linux/media/qcom/camss-config.h
+new file mode 100644
+index 000000000000..9f317906f5de
+--- /dev/null
++++ b/include/uapi/linux/media/qcom/camss-config.h
+@@ -0,0 +1,226 @@
++/* SPDX-License-Identifier: GPL-2.0-only WITH Linux-syscall-note */
++/*
++ * Qualcomm CAMSS ISP Driver - Userspace API
++ *
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef __UAPI_QCOM_CAMSS_CONFIG_H
++#define __UAPI_QCOM_CAMSS_CONFIG_H
++
++#include <linux/types.h>
++#include <linux/media/v4l2-isp.h>
++
++/**
++ * enum camss_params_block_type - CAMSS ISP parameter block identifiers
++ *
++ * Each value identifies one ISP parameter block layout. The value is placed
++ * in the @type field of &struct v4l2_isp_block_header.
++ *
++ * The name suffix is the generation and revision of the hardware IQ module
++ * the block describes, as reported by the GEN and REV fields of that module's
++ * HW_VERSION register.
++ *
++ * Blocks are keyed on the module version rather than on the engine embedding
++ * it, so any CAMSS engine carrying the same IQ module version consumes the
++ * same block.  A module revision with a different layout is a distinct block.
++ *
++ * @CAMSS_PARAMS_WB_GAIN_V1_4: white balance gains and offsets
++ *	(CLC_WB 1.4), &struct camss_params_wb_gain_v1_4
++ * @CAMSS_PARAMS_CHROMA_ENHAN_V1_2: RGB to YUV colour transfer matrix
++ *	(CLC_CHROMA_ENHAN 1.2), &struct camss_params_chroma_enhan_v1_2
++ * @CAMSS_PARAMS_COLOR_CORRECT_V1_3: colour correction matrix
++ *	(CLC_CC 1.3), &struct camss_params_color_correct_v1_3
++ * @CAMSS_PARAMS_GLUT_V1_5: per-channel gamma correction curves
++ *	(CLC_GLUT 1.5), &struct camss_params_glut_v1_5
++ */
++enum camss_params_block_type {
++	CAMSS_PARAMS_WB_GAIN_V1_4 = 1,
++	CAMSS_PARAMS_CHROMA_ENHAN_V1_2 = 2,
++	CAMSS_PARAMS_COLOR_CORRECT_V1_3 = 3,
++	CAMSS_PARAMS_GLUT_V1_5 = 4,
++};
++
++/* Number of entries in each CLC_GLUT 1.5 channel curve. */
++#define CAMSS_GLUT_SIZE_V1_5	256
++
++/**
++ * struct camss_params_wb_gain_v1_4 - White Balance gains
++ *
++ * Implements the CLC_WB 1.4 pipeline module. The pipeline applies three
++ * sequential operations per channel::
++ *
++ *   1. Subtract sub-offset (black-level subtraction)
++ *   2. Multiply by gain    (colour balance)
++ *   3. Add add-offset      (output pedestal)
++ *
++ * Gains are 15uQ10 (15-bit unsigned, 10 fractional bits). Offsets
++ * are 16-bit unsigned, normalised to full input scale (65535 = 1.0)
++ *
++ * @header:   block header; @header.type = CAMSS_PARAMS_WB_GAIN_V1_4
++ * @g_gain:   green channel gain (15uQ10, 1024 = 1.0)
++ * @b_gain:   blue  channel gain (15uQ10, 1024 = 1.0)
++ * @r_gain:   red   channel gain (15uQ10, 1024 = 1.0)
++ * @g_sub:    green sub-offset, subtracted before gain (16u)
++ * @b_sub:    blue  sub-offset, subtracted before gain (16u)
++ * @r_sub:    red   sub-offset, subtracted before gain (16u)
++ * @g_add:    green add-offset, added after gain (16u)
++ * @b_add:    blue  add-offset, added after gain (16u)
++ * @r_add:    red   add-offset, added after gain (16u)
++ * @_pad:     padding for 64-bit alignment, must be zero
++ */
++struct camss_params_wb_gain_v1_4 {
++	struct v4l2_isp_block_header header;
++	__u16 g_gain;
++	__u16 b_gain;
++	__u16 r_gain;
++	__u16 g_sub;
++	__u16 b_sub;
++	__u16 r_sub;
++	__u16 g_add;
++	__u16 b_add;
++	__u16 r_add;
++	__u16 _pad[3];
++} __attribute__((aligned(8)));
++
++/**
++ * struct camss_params_chroma_enhan_v1_2 - RGB to YUV colour transfer matrix
++ *
++ * Implements the CLC_CHROMA_ENHAN 1.2 pipeline module. All coefficients are
++ * signed 12-bit fixed-point Q3.8 (range roughly -8.0 to +7.996).
++ *
++ * RGB2Y - Luma (Y) coefficients::
++ *
++ *   Y = v0 * R + v1 * G + v2 * B
++ *
++ * RGB2Cb - Chroma (Cb) coefficients::
++ *
++ *   Cb = a x ((B - G) + b(R - G)) + KCb
++ *   with:
++ *     a = ap, when (B-G) + b(R-G) > 0; a = am, when (B-G) + b(R-G) ≤ 0;
++ *     b = bp when (R-G) > 0; b = bm when (R-G) ≤ 0
++ *
++ * RGB2Cr - Chroma (Cr) coefficients::
++ *
++ *   Cr = c x ((R - G) + d(B - G)) + KCr
++ *   with:
++ *     c = cp, when (R-G) + d(B-G) > 0; c = cm, when (R-G) + d(B-G) ≤ 0
++ *     d = dp when (B-G) > 0; d = dm when (B-G) ≤ 0
++ *
++ * @header:   generic block header;
++ *	      @header.type = CAMSS_PARAMS_CHROMA_ENHAN_V1_2
++ * @luma_v0:  R-to-Y coefficient (12sQ8)
++ * @luma_v1:  G-to-Y coefficient (12sQ8)
++ * @luma_v2:  B-to-Y coefficient (12sQ8)
++ * @luma_k:   Y output offset    (9s,  0 = no offset)
++ * @coeff_ap: Cb positive coefficient (12sQ8)
++ * @coeff_am: Cb negative coefficient (12sQ8)
++ * @coeff_bp: Cb positive coefficient (12sQ8)
++ * @coeff_bm: Cb negative coefficient (12sQ8)
++ * @coeff_cp: Cr positive coefficient (12sQ8)
++ * @coeff_cm: Cr negative coefficient (12sQ8)
++ * @coeff_dp: Cr positive coefficient (12sQ8)
++ * @coeff_dm: Cr negative coefficient (12sQ8)
++ * @kcb:      Cb output offset        (11s)
++ * @kcr:      Cr output offset        (11s)
++ * @_pad:     padding for 64-bit alignment, must be zero
++ */
++struct camss_params_chroma_enhan_v1_2 {
++	struct v4l2_isp_block_header header;
++	__s16 luma_v0;
++	__s16 luma_v1;
++	__s16 luma_v2;
++	__s16 luma_k;
++	__s16 coeff_ap;
++	__s16 coeff_am;
++	__s16 coeff_bp;
++	__s16 coeff_bm;
++	__s16 coeff_cp;
++	__s16 coeff_cm;
++	__s16 coeff_dp;
++	__s16 coeff_dm;
++	__s16 kcb;
++	__s16 kcr;
++	__u16 _pad[2];
++} __attribute__((aligned(8)));
++
++/**
++ * struct camss_params_color_correct_v1_3 - colour correction matrix
++ *
++ * Implements the CLC_CC 1.3 pipeline module.  The matrix computes::
++ *
++ *   Out_ch0 (G) = a0*G + b0*B + c0*R + k0
++ *   Out_ch1 (B) = a1*G + b1*B + c1*R + k1
++ *   Out_ch2 (R) = a2*G + b2*B + c2*R + k2
++ *
++ * The @qfactor member selects the fixed-point format of all coefficients::
++ *
++ *   0 = 12sQ7  (range ~-16.0 .. +15.992)
++ *   1 = 12sQ8  (range  ~-8.0 ..  +7.996)
++ *   2 = 12sQ9  (range  ~-4.0 ..  +3.998)
++ *   3 = 12sQ10 (range  ~-2.0 ..  +1.999)
++ *
++ * @header:  block header; @header.type = CAMSS_PARAMS_COLOR_CORRECT_V1_3
++ * @a:       G-input coefficients per output channel (12s;
++ *           a[0]=Out_G, a[1]=Out_B, a[2]=Out_R)
++ * @b:       B-input coefficients (12s)
++ * @c:       R-input coefficients (12s)
++ * @k:       per-output-channel offsets (typically 9s effective)
++ * @qfactor: Q-format selector (2u), see above
++ * @_pad:    padding for 64-bit alignment, must be zero
++ */
++struct camss_params_color_correct_v1_3 {
++	struct v4l2_isp_block_header header;
++	__s16 a[3];
++	__s16 b[3];
++	__s16 c[3];
++	__s16 k[3];
++	__u16 qfactor;
++	__u16 _pad[3];
++} __attribute__((aligned(8)));
++
++/**
++ * struct camss_params_glut_v1_5 - per-channel gamma correction curves
++ *
++ * Implements the CLC_GLUT 1.5 pipeline module, applied in the RGB domain.  It
++ * holds one independent lookup table per colour channel. Each table is a
++ * direct (not segmented) map of input level to output level.
++ *
++ * Each table has @CAMSS_GLUT_SIZE_V1_5 (256) entries of 16-bit unsigned
++ * output. The number of significant output bits follows the width of the
++ * engine's internal bus; the upper bits are ignored by the hardware.
++ *
++ * The module maps a 12-bit input to an 8-bit output: the top 8 input bits
++ * index the table and the low 4 bits are used to linearly interpolate
++ * between adjacent entries. Entry i therefore represents the output for
++ * input level i/255 of full scale.
++ * Output range: 0x00 = black, 0xFF = white.
++ *
++ * How to fill a curve (same on all three channels for pure luminance
++ * gamma; different curves per channel additionally shift colour balance)::
++ *
++ *   Identity (pass-through, gamma 1.0):
++ *     lut[i] = i;                                // i = 0..255
++ *
++ *   Encode with gamma g (e.g. sRGB-like, g = 2.2):
++ *     lut[i] = round(pow(i / 255.0, 1.0 / g) * 255.0);
++ *
++ * @header:  block header; @header.type = CAMSS_PARAMS_GLUT_V1_5
++ * @glut:    green channel gamma curve
++ * @blut:    blue  channel gamma curve
++ * @rlut:    red   channel gamma curve
++ */
++struct camss_params_glut_v1_5 {
++	struct v4l2_isp_block_header header;
++	__u16 glut[CAMSS_GLUT_SIZE_V1_5];
++	__u16 blut[CAMSS_GLUT_SIZE_V1_5];
++	__u16 rlut[CAMSS_GLUT_SIZE_V1_5];
++} __attribute__((aligned(8)));
++
++#define CAMSS_PARAMS_OPE_MAX_PAYLOAD			\
++	(sizeof(struct camss_params_wb_gain_v1_4)	+\
++	 sizeof(struct camss_params_chroma_enhan_v1_2)	+\
++	 sizeof(struct camss_params_color_correct_v1_3)	+\
++	 sizeof(struct camss_params_glut_v1_5))
++
++#endif /* __UAPI_QCOM_CAMSS_CONFIG_H */
 
-Changes in v13:
-- All the changes below address the sashiko review of v12:
-  https://lore.kernel.org/all/sashiko-outbox-193768@kernel.org/
-- Claim the job under sched_lock in ope_job_finish(), so a job is
-  completed exactly once even if a late interrupt races the cancel path
-- Replace ctx->started with a per-queue streaming flag: a job may
-  only start once both FRAME_IN and DISP_OUT are streaming, since vb2
-  queues buffers before calling start_streaming()
-- Read hw_running/hw_ctx under sched_lock in the interrupt handler,
-  and treat a negative pm_runtime_get_if_in_use() return as "registers
-  not clocked"
-- Complete the params buffer when the job starts, where it is
-  actually consumed, and return it with ERROR state when the blob is
-  rejected
-- Count the capture sequence separately from the output one, and
-  reset both on STREAMON
-- Abort the job in flight on runtime suspend and forget the
-  programmed register and gamma LUT state; restore the interrupt masks
-  and release the scheduler on resume. System sleep and unbind inherit
-  this through pm_runtime_force_suspend()
-- Validate the crop rectangle against the input format
-- Enforce an even height for chroma-subsampled capture formats
-- Clamp to the highest available OPP instead of requesting an
-  out-of-range rate
-- Move link_validate() to the ope_proc subdev, where the media core
-  actually calls it, and dispatch both of its sink pads
-- Return EPOLLERR from poll() on a non-streaming or errored queue,
-  like vb2_core_poll(), instead of blocking forever
-- Destroy the context only on the last close
-- Add the CPU latency QoS request before the video nodes are
-  published, and drop it on the probe error path
-- pipeline: Allocate the pads of every entity before registering any of
-  them, so a failure half-way unwinds consistently
-- pipeline: Allow entity_ops on subdev descriptors, fix kernel-doc
-- Kconfig: select VIDEO_V4L2_SUBDEV_API
-- Link to v12: https://lore.kernel.org/r/20261102-camss-isp-ope-v12-0-702254689feb@oss.qualcomm.com
-
-Changes in v12:
-- Switch OPE clock handling from pm_clk to the clk_bulk_data API (Nihal)
-- Add system sleep PM ops (pm_runtime_force_suspend/resume)
-- Update pad ops (set_fmt/get_selection/set_selection) for the new v4l2_subdev_client_info parameter
-- Fix probe/remove drvdata ordering to avoid stale drvdata on probe failure
-- Update libcamera support branch version (to v2.2)
-- Link to v11: https://lore.kernel.org/r/20261023-camss-isp-ope-v11-0-0c2937195298@oss.qualcomm.com
-
-Changes in v11:
-- Rework scheduler pause/resume
-- ope_sched_cancel(): synchronize_irq() unconditionally
-- Add reset_mutex to serialise reset register programming
-- Re-run __ope_irq_init() on RST_DONE, a SW reset wipes the IRQ masks
-- vb2_queue_error() every queue in ope_unregister() so blocked fds wake
-- Take a device reference for ope's lifetime (ope outlives the binding)
-- Collapse the three per-queue rdy_spinlocks into one queues_lock
-- Use div_u64() in DS_Q21()/DS_OUTPUT_PIX(); fixes the 32-bit build
-- ope_run_job(): publish hw_ctx/hw_running before programming the
-  hardware, take a typed ctx, drop the redundant resets on error paths
-- ope_release(): take ctx->vbq_lock instead of vdev->lock
-- Drop ope_adjust_power() from ope_s_parm()
-- Adapt to the renamed v4l2-isp API (v4l2_isp_buffer)
-- Expand the locking documentation
-- params: switch wb_gain coefficients to s16
-- Link to v10: https://lore.kernel.org/r/20260925-camss-isp-ope-v10-0-2622411034cb@oss.qualcomm.com
-
-Changes in v10:
-- ope: Split the input line evenly across stripes instead of filling
-  each one to the maximum. (sashiko)
-- ope: Reject VIDIOC_SUBDEV_S_FMT and VIDIOC_SUBDEV_S_SELECTION on the
-  active state with -EBUSY while a context is streaming. (sashiko)
-- ope: Validate the geometry when generating the stripes.
-- ope: Register the media device only once every entity and link
-  exists, so userspace cannot observe a partial graph. (sashiko)
-- ope: Add the missing MEDIA_CONTROLLER dependency. (sashiko)
-- Link to v9: https://lore.kernel.org/r/20260923-camss-isp-ope-v9-0-86a75dc18b83@oss.qualcomm.com
-
-Changes in v9:
-- ope: Release the vb2 queues owned by a file handle on close, so
-  buffers are not leaked when userspace exits without STREAMOFF.
-- ope: Clear vq->owner and the queue private data on teardown.
-- ope: Align the crop rectangle to the input packing unit (at least a
-  Bayer pair) and the compose rectangle to the output chroma
-  subsampling, so 10-bit MIPI unpacking and the UV plane stay valid.
-- ope: Factor the duplicated format lookups into ope_fmt_from_mbus_code().
-- Documentation: Fix the userspace example.
-- Link to v8: https://lore.kernel.org/r/20260921-camss-isp-ope-v8-0-dd1c86a3c8a0@oss.qualcomm.com
-
-Changes in v8:
-- uapi: Drop the OPE-specific infix from the shared parameter. (Bryan)
-- uapi: Describe the gamma LUT behaviour as a property of the block
-  rather than of Agatti OPE. (Bryan)
-- Documentation: Fix the description of the block enable semantics.
-- Documentation: Fix the userspace example. Zero each block before
-  filling it in rather than OR-ing flags into uninitialised memory.
-- dt-bindings: restore the blank line before the reg property
-- ope: Keep the OPE interrupt disabled until probe is complete (IRQF_NO_AUTOEN)
-- ope: Rework the scheduler state, drop prev_ctx and ctx->first_start
-- defconfig: Reword commit message to explicitely mention Qualcomm
-- Link to v7: https://lore.kernel.org/r/20260915-camss-isp-ope-v7-0-77b13d131d3d@oss.qualcomm.com
-
-Changes in v7:
-- Tie the driver context lifetime to the v4l2_device refcount
-- Free the MC pipeline from the v4l2_device release callback
-- Reorder unbind teardown
-- Refuse to start jobs or start streaming once the device is disconnected
-- Fix a permanent scheduler stall
-- Complete the job when a cancel reset times out
-- Make the reset-done interrupt terminal (no ctx/job rescheduling)
-- Drain the ready queues with the scheduler held off
-- Invalidate the gamma LUT cache when a context is destroyed
-- Factor the reset-and-wait sequence into ope_hw_reset_sync()
-- OPE node enabled by default, this is a pure SoC level feature
-- Link to v6: https://lore.kernel.org/r/20260907-camss-isp-ope-v6-0-6b915b9c5131@oss.qualcomm.com
-
-Changes in v6:
-- uapi: Rename include/uapi/linux/camss-ope-config.h to
-  qcom-camss-config.h and make the parameter enum/format generic.
-  (Hans, Gjorgji, Bryan).
-- videodev2.h: Drop "offline" from the V4L2_META_FMT_QCOM_ISP_PARAMS
-  comment as the format is generic to CAMSS ISP, not offline-only
-  (Gjorgji).
-- ope: Add gamma correction (CLC_GLUT) support: new
-  CAMSS_PARAMS_OPE_GAMMA block, camss_params_ope_gamma struct with
-  per-channel 256-entry LUTs, and double-banked LUT upload/programming
-  in the driver.
-- ope: Remove stale .wait_prepare/.wait_finish vb2 ops, which were
-  removed upstream and caused a build failure (Nihal).
-- doc: Add Documentation/userspace-api/media/v4l/metafmt-qcom-isp.rst
-  describing V4L2_META_FMT_QCOM_ISP_PARAMS, the OPE processing pipeline
-  (block order and input/output formats) and the uAPI data types.
-- Copy the params buffer into a kernel-only scratch buffer before
-  validating/parsing it.
-- Add locking around ope->ctx_list
-- Fuard a NULL/out-of-range stripe pointer
-- MAINTAINERS: Add the new metafmt-qcom-isp.rst doc and
-  qcom-camss-config.h uapi header to the CAMSS entry.
-- Link to v5: https://lore.kernel.org/r/20260724-camss-isp-ope-v5-0-e70ad4fa39ce@oss.qualcomm.com
-
-Changes in v5:
-- Make params definition ope specific (Bryan)
-- Add pipeline/params helpers to ope driver/subdir.
-- driver: fix COLOR_CORRECT base (0xa00, was 0x400) (Bryan).
-- driver: fix DEMO INTERP_COEFF lambda masks (G [7:0], RB [23:16]).
-- driver: map pipeline blocks individually, dump per-block HW_VERSION (Bryan).
-- driver: disp subdev is pass-through, mirror sink format to source
-  and make source read-only.
-- dt-bindings/dts: map the CDM register block and rename node to isp@5c42000 (Bryan).
-- Link to v4: https://lore.kernel.org/r/20260710-camss-isp-ope-v4-0-51207a0319d8@oss.qualcomm.com
-
-Changes in v4:
-- Made OPE a standalone device again, sibling of CAMSS rather than
-  a child node, following maintainer feedback (Bryan)
-- Aligned params with ones suggested by Bryan (when possible) (Bryan)
-- Correct usage of subdevice states for configuration (Hans)
-- Removed the bufq and scheduling helpers (now in ope driver) (Bryan)
-- Moved generic pipeline and params helpers to camms 'core'
-- Fixed Green hue with some downscaling factors (reported by Hans)
-- Fixed ope_enum_fmt_vid_cap (Hans)
-- don't hardcode DT assigned-clock-rates for AXI (Konrad)
-- Link to v3: https://lore.kernel.org/all/20260508-camss-isp-ope-v3-0-bb1055274603@oss.qualcomm.com
-
-Changes in v3:
-- Simplified camss_init_pm_clks()- no clk_get, no rate setting;
-- Added Assigned clock rate in devicetree for CAMSS AXI clock
-- Add Kernel Doc for camss-isp-bufq exported functions
-- Added description explaining the 2-cell for CAMSS bus
-- Reworked OPE media topology with intermediate ope_disp subdev
-- Support for crop and compose in ope_proc sink/source
-- Fixed Write Engine violation with some scaling config
-- Fixed input/output custom-stride issue (Hans)
-- Split uapi header (camss-config.h) into its own dedicated commit
-- Patch reordering to respect dependency in regards to ABI/dt-bindings introduction
-- Link to v2: https://lore.kernel.org/r/20260427-camss-isp-ope-v2-0-f430e7485009@oss.qualcomm.com
-
-Changes in v2:
-- Not an RFC anymore
-- Move from v4l2-m2m to multi-devices design
-- Support for parameters
-- Helpers for pipeline, job scheduling, buf-queues
-- OPE as a child node of CAMSS
-
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-To: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-To: Kees Cook <kees@kernel.org>
-To: Gustavo A. R. Silva <gustavoars@kernel.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>
-To: Bryan O'Donoghue <bod@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-media@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-hardening@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-
----
-Loic Poulain (5):
-      dt-bindings: media: qcom: Add CAMSS Offline Processing Engine (OPE)
-      media: uapi: Add CAMSS ISP configuration definition
-      media: Documentation: uapi: Add qcom-camss ISP params documentation
-      media: qcom: camss: Add CAMSS Offline Processing Engine driver
-      arm64: dts: qcom: agatti: Add OPE node
-
-Nihal Kumar Gupta (3):
-      dt-bindings: media: qcom,qcm2290-camss-ope: Document shikra compatible
-      arm64: dts: qcom: shikra: Add OPE node
-      arm64: defconfig: Enable Qualcomm CAMSS OPE driver
-
- .../bindings/media/qcom,qcm2290-camss-ope.yaml     |  155 +
- .../userspace-api/media/v4l/meta-formats.rst       |    1 +
- .../userspace-api/media/v4l/metafmt-qcom-isp.rst   |  154 +
- MAINTAINERS                                        |    2 +
- arch/arm64/boot/dts/qcom/agatti.dtsi               |   76 +
- arch/arm64/boot/dts/qcom/shikra.dtsi               |   76 +
- arch/arm64/configs/defconfig                       |    1 +
- drivers/media/platform/qcom/camss/Kconfig          |    2 +
- drivers/media/platform/qcom/camss/Makefile         |    2 +
- drivers/media/platform/qcom/camss/ope/Kconfig      |   21 +
- drivers/media/platform/qcom/camss/ope/Makefile     |    9 +
- drivers/media/platform/qcom/camss/ope/core.c       | 4395 ++++++++++++++++++++
- drivers/media/platform/qcom/camss/ope/params.c     |   78 +
- drivers/media/platform/qcom/camss/ope/params.h     |   98 +
- drivers/media/platform/qcom/camss/ope/pipeline.c   |  408 ++
- drivers/media/platform/qcom/camss/ope/pipeline.h   |  228 +
- include/uapi/linux/media/qcom/camss-config.h       |  226 +
- 17 files changed, 5932 insertions(+)
----
-base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-change-id: 20260427-camss-isp-ope-4b575ffec2ed
-
-Best regards,
---  
-Loic Poulain <loic.poulain@oss.qualcomm.com>
+-- 
+2.53.0
 
