@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797932525;
-	b=KCjRiVyKa0PbhUGMcPGx7Kb/WRX09uusdeHOoVN9e7wJl/sjk0XDXa5XsJw7A91GTVkL
-	 t5brQ5+YcD/owEuOduBJqN5oRQNs69tImnGg2vHBL0poEOExQhHVsKjp5FXvxJgZRU67l
-	 etb2hQTNWihjxnp5iqvJLNXaUMiUZvdgTQLqn+bh15b66zDamxPwUZABUAdq2anCxymF1
-	 1dvUqe2IkIwHM6Z+upMGjIrfN95Wkpief91UikGOB8o4z8j+S0hqc7BMZeFh1zH8XMgLO
-	 DQC9RcZLhy5yR5yEz1dz8hh2L1OccWf2/rratLgs985MyPaWwKGkRrTHAoYHYMKZzyQ==
+	t=1797932706;
+	b=Dbh9xxomuzbnYUZF41ONOn6XrPwgg78vqaRjozWFchsS9HjOeLjb8PIt19nWbblkro4q
+	 5/7peHoh3dPqx+4qFuJJVgVNgqfE1fCDLrMysgvvDgNhk/wy3jJI55S3zbG+x73lN3hFs
+	 qcDLBLgoXOc6uAJwD0EJovQ7+ApcDDQHN0Koev8AbZhDQoEoQRgFvKc0uo3U6D4CSthcD
+	 8uTb5e/CaKzfgQ0mDfkzq1XlazAtMdun5xBO3P1B1nBgasT10+0q+ygClfnM/uW7q9GcU
+	 Kaf20g+xRI5sc8R0u1T3b80y9YYVV2vEKzei2XkWUHnhYccU9TYWy+qybfJqDuWxLQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797932525;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3ZHyGsNu40Y/on/HwP/G7jjrn2a0N/nzbCNVgyEWAn8=;
-	b=ydhov9AXypWKgC7kMm3iFDMud7n9Xa2sHfPpnfQ71s6NmQYidVr7KQziz1RLBJfZRmGD
-	 hGQNUsYbBil75JBypVUrvzCjWfmbzJHWVvhGfR04p60n+0otgf76PfZUCSf28dji4N90F
-	 rKuf25UeUi6v+/UC4EsNt85zsBsCk2zBeJV0FOAgNK16mW26s+0YvngFLeq4kH0qwKAqf
-	 /B0W/QzqUgV6aPz3lsb3U0USu9G5NjbFlRr8Py0h3C76KY9X//oLSu1H5iDuiy90r9Tel
-	 CPH1FINvbIddNBxvlJBea8WkjdHlh3LHcuqObpIhPn1FczWYrjd8AbLJei/b5vHW96A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932706;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
+	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=KXChPSKcetTsqNthuAuON1CeYBAFhipFpqv874ORLGg=;
+	b=wQACvbHckaAPtFDeVa7d9p/cJyS8+hbDpua49gE0kxU8+swej4yFoEQHRFPBN9o41wzi
+	 QXg0Eb/mqanQZE1ZTm+wE3/FjSnOVjThGpUTN1WGZ/mNv18kqbOnRGrXrxatruARTwpXO
+	 FwnbQuGCvkmmM5y6DFsLRFIA6XBWkcVLMvrqHHoqrXVIiYBzt0/Obs1b3IZOzs6CD0qOw
+	 fChaBVdgDtrvRWuRlUSYIxg7g13T8iYnIMOaMDL99JdUw9OkfuafLN6akGF/M4ESgus2f
+	 zIF7NUApFhXgBg1zEY2z65c8xjSDoA8yql+fV63bqrEozwHJ9tSYUVrPz+Aow7r8JNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ioE7F6/k";
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="QkkZBMy/";
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7DA4606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:42:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7DA4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9207606A339
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:45:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9207606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ioE7F6/k
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so5164615e9.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 01:42:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797932523; x=1798537323; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3ZHyGsNu40Y/on/HwP/G7jjrn2a0N/nzbCNVgyEWAn8=;
-        b=ioE7F6/k+NwMpVvGOaka51Mv2DdXMkMAtYmJhIwQuIqzB77w6RjU/frQZok0ZpXjJc
-         BtoN6+WXrjLqdiLVKLZlWmQTIqIkSBujlbWtUfcLJ9sJOwlULkNkZ1UGULsdaNDAhNtC
-         z3+q9nbzMftQjHeo93iyrXt9NG4Var6AjgJGGWBaU+lmD3XEKjR9PNoSMr7K3QSMiX+g
-         RFeY7wewD0HXwIaeZr7a917F8MC0gRDQQn3clWY1H0eWplgjiwpu/QwlLs/NT5Nx/I+k
-         8zbX7eeYMvz5UHKApMlacW6T/f1z9WOvV1n9IzKdY7cn9d1uAfrUeAWcmMCeM/H10S+n
-         f5ng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797932523; x=1798537323;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3ZHyGsNu40Y/on/HwP/G7jjrn2a0N/nzbCNVgyEWAn8=;
-        b=zgLwTeYzeBkX+tu8R5zY1ErNgvRujEn1MEfZL5xqfWFTaGFnUiPywT9zjhUVUu+mPx
-         UdoLjQfjPcn0lgq2NsFUiwPLYAj5l7WJfjhq5++Sik4xIYXChm+RBU0ka+1Xo/nG9COx
-         l1LEc7r84VJ3UhuHArzRUgONnj+wKkL7ASfvwVYP7AR8Coh8jy268e/gUomVAOnv8IzG
-         90oLVnKWsAQ8BkQiM3kdLHkft3LXonSbmgJ4ARNbR2Ge32UHnxXs20gfKcV7Z3RcLwN2
-         JoSxCDDvR+/HdoVmPJm1ExDW4KhZ8W2+cmxYCdGNL3cMMbkNT1LZvn4tKfPYwzDn6pw0
-         TGYw==
-X-Forwarded-Encrypted: i=1; AL+hErEHTREpVmF/jTwnuSL0l/A0IjL7lMjaoq3yrUQpy0F3ZOSMlGlYoB68sQLfLwn58RuctVFsBEpTkzokQe4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF5tM/nzrkoySxS5W+hw9cNVbKMyK9ClbDNkj3z813uBPGchWTN
-	3Yb2BGRMiEYEJQwI3vI55L+qej291t1wTkQaanQFYotL7kfaVb+u4ZyW
-X-Gm-Gg: AZFdTZcc2KYW8IH2aO+sdmZ1FdaHK1xjBb/yShaN2U0feUVXlC1QsS5EN4t7jX3J6UE
-	mUbzQm2WayMRRWLKH/GT0duODZNqPERjgyUZwbHv2m/NSNNFoqwuXhMsn7dWFhNZqi8HavVcrQS
-	hj/7JRwrV0a5yy1HyfJ4LUqiGRahh4hggRmXGyXYCgfEFMs2cLmVoHKWKr1+uHfxR75rYcdglB1
-	gApYnwbyd/X8s2McOGtIozYIo5XdEA41UUoxdIYl2QeFMVfjexwxbbncaVSiLTNdj1Ar2AFVgfW
-	PDSiLv+y6wbR9ui/9KvWrTGmGDhuftrK3qs5O7TrR21xKzupIBceZvk0i1Vbq2WN4yzxSZuWUa9
-	rZXoaFolgt38ixfoVVUgSbg1mAqM6JzhZe2lufEfvQLckwunNnCMItH+rGhrn8u9oK+YOUCv/bJ
-	8lOEuewrAD2CSQ4X1WQApG/bfU25t92fzR6aN5Gkf2PmZQubfuLUVMXtH5rKBwlZubfNxG213sI
-	Ug4/Jwie1Np+KhGMYYiHErR37ZfI8v0chec1TC7ByuEDDpE6495+pEjIXZrn6bhuX3kqTUYeD27
-	9/3sis1mvhX1boVJ27KxVWEY7Dy44KFJaVfxX7IcFQ==
-X-Received: by 2002:a05:600c:37c7:b0:4bd:9fe0:fa2f with SMTP id 5b1f17b1804b1-4bdcf8dc9b0mr28439935e9.30.1797932523103;
-        Tue, 22 Dec 2026 01:42:03 -0800 (PST)
-Received: from mbp16 ([79.112.76.191])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm256601495e9.14.2026.12.22.01.42.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 01:42:02 -0800 (PST)
-From: =?UTF-8?q?Ignacio=20Gallegos=20S=C3=A1nchez?= <igallaecus@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Jiri Kosina <jikos@kernel.org>
-Cc: Benjamin Tissoires <bentiss@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	linux-iio@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] HID: hid-sensor-hub: Fix the values of the unit constants
-Date: Tue, 22 Dec 2026 10:41:23 +0100
-Message-ID: <20261222094123.30757-4-igallaecus@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261222094123.30757-1-igallaecus@gmail.com>
-References: <20261222094123.30757-1-igallaecus@gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QkkZBMy/
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id B7AB21A1BA7;
+	Tue, 22 Dec 2026 09:45:02 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 868D6602E5;
+	Tue, 22 Dec 2026 09:45:02 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2EB4F103C1A89;
+	Tue, 22 Dec 2026 10:44:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797932700; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=KXChPSKcetTsqNthuAuON1CeYBAFhipFpqv874ORLGg=;
+	b=QkkZBMy/Dz9SrifE/+puD3EOk/Aub1RJ9zVwhL8Nrsh5f3ZknedhEsUVDFpZIwH5l+Ma+m
+	8fchXTp/g6aWHn2S3UyV0wzeSaCm6sz3F/llG37oG54kKtG+/A31aqwulTqTzc1p5B8LLS
+	PMq772et9nWaxBYdwyHPXcwxk2i2t5kzXtHRKyUzS2K3UGcucd9W4Xl5Lt/LfF35v/far/
+	z8wlY3aYpESuwLxHYlE3wt4CqDCEmBhoZvfJZWdlZ5Yu974A5UsbLAxg+9y+VUcluBNOkC
+	AU5eit6Bywhd7dw7R1KlGQxQf3pV7pZSVXEzAIXrkF8i2piU3iGT7KUjXVTfcg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,101 +58,193 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Tue, 22 Dec 2026 10:44:47 +0100
+Message-Id: <DNR5Y28BQI4O.1C8YBPDNVFFBK@bootlin.com>
+Subject: Re: [PATCH v4 31/32] drm: drm_hotplug_helper: new helper to
+ implement bridge hotplug
+Cc: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Thomas
+ Zimmermann" <tzimmermann@suse.de>, "David Airlie" <airlied@gmail.com>,
+ "Simona Vetter" <simona@ffwll.ch>, "Andrzej Hajda"
+ <andrzej.hajda@intel.com>, "Neil Armstrong" <neil.armstrong@linaro.org>,
+ "Robert Foss" <rfoss@kernel.org>, "Laurent Pinchart"
+ <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman" <jonas@kwiboo.se>,
+ "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Inki Dae"
+ <inki.dae@samsung.com>, "Jagan Teki" <jagan@amarulasolutions.com>, "Marek
+ Szyprowski" <m.szyprowski@samsung.com>, "Jessica Zhang"
+ <jesszhan0024@gmail.com>, "Douglas Anderson" <dianders@chromium.org>,
+ "Marek Vasut" <marex@denx.de>, "Stefan Agner" <stefan@agner.ch>, "Frank Li"
+ <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix
+ Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>,
+ "Javier Martinez Canillas" <javierm@redhat.com>, "Dmitry Baryshkov"
+ <dmitry.baryshkov@oss.qualcomm.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>,
+ "Ian Ray" <ian.ray@gehealthcare.com>, "Thomas Petazzoni"
+ <thomas.petazzoni@bootlin.com>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <imx@lists.linux.dev>,
+ <linux-arm-kernel@lists.infradead.org>
+To: "Maxime Ripard" <mripard@kernel.org>, "Luca Ceresoli"
+ <luca.ceresoli@bootlin.com>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+X-Mailer: aerc 0.22.0
+References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
+ <20261125-drm-bridge-hotplug-v4-31-822722850492@bootlin.com>
+ <aw7m_cP9NsaKr2Vq@houat>
+In-Reply-To: <aw7m_cP9NsaKr2Vq@houat>
+X-Last-TLS-Session-Version: TLSv1.3
 
-The HID_USAGE_SENSOR_UNITS_* constants are compared with the Unit item of
-the report descriptor, which hid-core reads as little endian. All 18
-multi-byte constants where byte order matters are backwards. It looks
-like the bytes were copied from table 16 of HUTRR39b in the order they
-appear in the descriptor. For example, Pascal is listed as 66 f1 e1, so
-the value is 0xe1f1 and not 0xf1e1.
+Hi Maxime,
 
-Lux and degrees/s are also wrong, but swapping the bytes doesn't explain
-those two. They are defined as 0x01 and 0x15, while HUTRR39b gives
-0x010000e1 and 0xf014. The old values may come from the list of unit
-usages, where lux is 0x0941 and degrees/s is 0x0955.
+On Tue Dec 1, 2026 at 5:06 PM CET, Maxime Ripard wrote:
+> On Wed, Nov 25, 2026 at 06:50:44PM +0100, Luca Ceresoli wrote:
+>> Add a new helper to support cards implementing hotpluggable drm_bridges.
+>>
+>> drmm_hotplug_helper_init() registers to get notified of relevant events =
+and
+>> react by creating a bridge (if the pipeline is complete in the hardware)
+>> and destroying it on bridge removal.
+>>
+>> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
-A sensor that declares one of these units as described in HUTRR39b
-doesn't match any entry in unit_conversion[], so
-hid_sensor_format_scale() falls back to a scale of 1 without converting
-the unit or applying the Unit Exponent. This includes the ambient light,
-gyrometer and compass examples in HUTRR39b, which use lux, degrees/s and
-Gauss. Sensors that leave out the unit are not affected.
+...
 
-Use the values from HUTRR39b.
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -8219,6 +8219,14 @@ F:	Documentation/devicetree/bindings/npu/rockchip=
+,rk3588-rknn-core.yaml
+>>  F:	drivers/accel/rocket/
+>>  F:	include/uapi/drm/rocket_accel.h
+>>
+>> +DRM BRIDGE HOTPLUG HELPER
+>> +M:	Luca Ceresoli <luca.ceresoli@bootlin.com>
+>> +S:	Maintained
+>> +T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
+>> +F:	Documentation/devicetree/bindings/display/bridge/
+>> +F:	drivers/gpu/drm/display/drm_hotplug_helper.c
+>> +F:	include/drm/drm_hotplug_helper.h
+>> +
+>
+> I don't think we want to add a new maintainer entry for each new file we
+> create under drivers/gpu/drm.
 
-I ran into this on a MacBookPro16,1 with a T2 chip. Its ambient light
-sensor (USB 05ac:8262) declares lux with an exponent of -3. A raw reading
-of 43741 was exposed with a scale of 1, which gives 43741 lux indoors.
-With this patch the scale is 0.001 and the same reading gives 43.741 lux.
+I can drop this of course. But that'd mean I am not listed as maintainer of
+this file, potentially not receiving patches against it. Will that be OK?
 
-Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
-Link: https://usb.org/sites/default/files/hutrr39b_0.pdf#page=67
-Signed-off-by: Ignacio Gallegos Sánchez <igallaecus@gmail.com>
----
- include/linux/hid-sensor-ids.h | 40 +++++++++++++++++-----------------
- 1 file changed, 20 insertions(+), 20 deletions(-)
+...
 
-diff --git a/include/linux/hid-sensor-ids.h b/include/linux/hid-sensor-ids.h
-index 8a03d96..26fbed8 100644
---- a/include/linux/hid-sensor-ids.h
-+++ b/include/linux/hid-sensor-ids.h
-@@ -105,33 +105,33 @@
- 
- /* Units */
- #define HID_USAGE_SENSOR_UNITS_NOT_SPECIFIED			0x00
--#define HID_USAGE_SENSOR_UNITS_LUX				0x01
--#define HID_USAGE_SENSOR_UNITS_KELVIN				0x01000100
--#define HID_USAGE_SENSOR_UNITS_FAHRENHEIT			0x03000100
--#define HID_USAGE_SENSOR_UNITS_PASCAL				0xF1E1
--#define HID_USAGE_SENSOR_UNITS_NEWTON				0x11E1
--#define HID_USAGE_SENSOR_UNITS_METERS_PER_SECOND		0x11F0
--#define HID_USAGE_SENSOR_UNITS_METERS_PER_SEC_SQRD		0x11E0
--#define HID_USAGE_SENSOR_UNITS_FARAD				0xE14F2000
--#define HID_USAGE_SENSOR_UNITS_AMPERE				0x01001000
--#define HID_USAGE_SENSOR_UNITS_WATT				0x21d1
--#define HID_USAGE_SENSOR_UNITS_HENRY				0x21E1E000
--#define HID_USAGE_SENSOR_UNITS_OHM				0x21D1E000
--#define HID_USAGE_SENSOR_UNITS_VOLT				0x21D1F000
--#define HID_USAGE_SENSOR_UNITS_HERTZ				0x01F0
--#define HID_USAGE_SENSOR_UNITS_DEGREES_PER_SEC_SQRD		0x14E0
-+#define HID_USAGE_SENSOR_UNITS_LUX				0x010000E1
-+#define HID_USAGE_SENSOR_UNITS_KELVIN				0x00010001
-+#define HID_USAGE_SENSOR_UNITS_FAHRENHEIT			0x00010003
-+#define HID_USAGE_SENSOR_UNITS_PASCAL				0xE1F1
-+#define HID_USAGE_SENSOR_UNITS_NEWTON				0xE111
-+#define HID_USAGE_SENSOR_UNITS_METERS_PER_SECOND		0xF011
-+#define HID_USAGE_SENSOR_UNITS_METERS_PER_SEC_SQRD		0xE011
-+#define HID_USAGE_SENSOR_UNITS_FARAD				0x00204FE1
-+#define HID_USAGE_SENSOR_UNITS_AMPERE				0x00100001
-+#define HID_USAGE_SENSOR_UNITS_WATT				0xD121
-+#define HID_USAGE_SENSOR_UNITS_HENRY				0x00E0E121
-+#define HID_USAGE_SENSOR_UNITS_OHM				0x00E0D121
-+#define HID_USAGE_SENSOR_UNITS_VOLT				0x00F0D121
-+#define HID_USAGE_SENSOR_UNITS_HERTZ				0xF001
-+#define HID_USAGE_SENSOR_UNITS_DEGREES_PER_SEC_SQRD		0xE014
- #define HID_USAGE_SENSOR_UNITS_RADIANS				0x12
--#define HID_USAGE_SENSOR_UNITS_RADIANS_PER_SECOND		0x12F0
--#define HID_USAGE_SENSOR_UNITS_RADIANS_PER_SEC_SQRD		0x12E0
--#define HID_USAGE_SENSOR_UNITS_SECOND				0x0110
--#define HID_USAGE_SENSOR_UNITS_GAUSS				0x01E1F000
-+#define HID_USAGE_SENSOR_UNITS_RADIANS_PER_SECOND		0xF012
-+#define HID_USAGE_SENSOR_UNITS_RADIANS_PER_SEC_SQRD		0xE012
-+#define HID_USAGE_SENSOR_UNITS_SECOND				0x1001
-+#define HID_USAGE_SENSOR_UNITS_GAUSS				0x00F0E101
- #define HID_USAGE_SENSOR_UNITS_GRAM				0x0101
- #define HID_USAGE_SENSOR_UNITS_CENTIMETER			0x11
- #define HID_USAGE_SENSOR_UNITS_G				0x1A
- #define HID_USAGE_SENSOR_UNITS_MILLISECOND			0x19
- #define HID_USAGE_SENSOR_UNITS_PERCENT				0x17
- #define HID_USAGE_SENSOR_UNITS_DEGREES				0x14
--#define HID_USAGE_SENSOR_UNITS_DEGREES_PER_SECOND		0x15
-+#define HID_USAGE_SENSOR_UNITS_DEGREES_PER_SECOND		0xF014
- 
- /* Common selectors */
- #define HID_USAGE_SENSOR_PROP_DESC				0x200300
--- 
-2.56.1
+>> +/*
+>> + * True if the encoder bridge chain is complete, i.e. the last bridge i=
+n
+>> + * the chain is the last bridge expected in the hardware (e.g. a panel)=
+.
+>> + */
+>> +static bool drm_hotplug_helper_bridge_chain_is_complete(struct drm_hotp=
+lug_helper *hotplug_helper)
+>> +{
+>> +	struct drm_bridge *last_bridge __free(drm_bridge_put) =3D
+>> +		drm_bridge_chain_get_last_bridge(hotplug_helper->encoder);
+>> +	struct drm_device *drm =3D hotplug_helper->encoder->dev;
+>> +
+>> +	/* We expect at least one bridge */
+>> +	if (!last_bridge) {
+>> +		drm_dbg_driver(drm, "no bridges in pipeline (yet)\n");
+>> +		return false;
+>> +	}
+>> +
+>> +	struct drm_bridge *next_bridge __free(drm_bridge_put) =3D
+>> +		drm_bridge_get_next(last_bridge);
+>> +
+>> +	/* No next bridge expected, pipeline is complete */
+>> +	if (!next_bridge) {
+>> +		drm_dbg_driver(drm, "pipeline complete\n");
+>> +		return true;
+>> +	}
+>> +
+>> +	/* Next bridge expected but not there now, pipeline incomplete */
+>> +	if (next_bridge =3D=3D ERR_PTR(-ENODEV)) {
+>> +		drm_dbg_driver(drm, "pipeline not (yet) complete\n");
+>> +		return false;
+>> +	}
+>
+> I'd drop these yet. We don't know if it ever will be here, so I think
+> it's more confusing than anything.
 
+What would you drop exactly? The -ENODEV? The -ENODEV and the following?
+
+It's true that cases after the "return true" are not happening on my
+specific hardware, so I'm OK to drop them and re-add them later as needed
+for othe hardware. I'd just need to better understand what you mean.
+
+>> +	/* Unexpected error */
+>> +	if (IS_ERR(next_bridge))
+>> +		drm_warn(drm, "%s error %pe\n", __func__, next_bridge);
+>> +
+>> +	/* next_bridge is valid, but not (yet|anymore) in chain */
+>> +	return false;
+>> +}
+
+...
+
+>> +static int drm_hotplug_helper_handle_event(struct notifier_block *nb,
+>> +					   unsigned long event, void *data)
+>> +{
+>> +	struct drm_hotplug_helper *hotplug_helper =3D
+>> +		container_of(nb, struct drm_hotplug_helper, drm_event_nb);
+>> +	struct device *dev =3D hotplug_helper->encoder->dev->dev;
+>> +
+>> +	guard(mutex)(&hotplug_helper->event_mutex);
+>> +
+>> +	dev_dbg(dev, "received event %lu\n", event);
+>> +
+>> +	switch (event) {
+>> +	case DRM_BRIDGE_ADDED:
+>> +	case DRM_MIPI_DSI_ATTACHED:
+>> +		/*
+>> +		 * A bridges hot-plugged, try adding the
+>> +		 * drm_bridge_connector
+>> +		 */
+>> +		drm_hotplug_helper_try_complete(hotplug_helper);
+>> +		break;
+>
+> I'm still not quite sure why we need to special-case MIPI-DSI here. If
+> the bridge is added, then who cares about the bus it's using?
+
+The bus type does not matter indeed, but the event order matter.
+
+Consider this case:
+ - the last fixed bridge is a DSI host, e.g. samsung-dsim
+ - the first in the hot-plugged addon is the DSI device, e.g. ti-sn65dsi86
+
+Here the samsung-dsim calls drm_bridge_add() too early, when next_bridge is
+not set and thus the attach chain cannot complete. DSI attach happens
+later, when everything is in place.
+
+For more details, the event sequence is:
+
+ ti_sn_bridge_probe
+ -> mipi_dsi_attach
+    -> samsung_dsim_host_attach
+    .  -> drm_bridge_add
+    .  .  -> drm_hotplug_helper_handle_event(DRM_BRIDGE_ADDED)
+    .  .     -> tries to attach the hotplugged chain, but
+    .  .	-> samsung_dsim_attach()
+    .  .           finds next_bridge=3D=3DNULL -> -EINVAL
+    .  -> sets dsi->bridge.next_bridge =3D next_bridge
+    .  -> mipi_dsi_host_register
+    -> drm_hotplug_event_notifier_notify(DRM_MIPI_DSI_ATTACHED)
+       -> tries to attach the hotplugged chain, and now
+          -> samsung_dsim_attach() succeeds (next_bridgeis set)
+
+Other DSI host drivers, such as nwl-dsi, call drm_bridge_add() in their
+probe function, so a DRM_BRIDGE_ADDED is not emitted at all on hotplug, and
+DRM_MIPI_DSI_ATTACHED is the only emitted event.
+
+Does this clarify the need for this event?
+
+Luca
+
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
