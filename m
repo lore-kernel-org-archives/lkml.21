@@ -1,66 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797948826;
-	b=Z98sXO5wa8Ad8DZfg5JvbDndQsYDWUTZXi3Z046g3bzjWfCh9gYlg9kxflhDM9FBhLzK
-	 qNnOl9w94woxmbpVN08yaLsXIspTV2jZhbvhqv1pKwTAhH7bOrz5tTW7DmblIKMkd6zjV
-	 JfNKGHZ+D03ExX7q+kM2y3TUwBgeeY3kPAgm9zZrpLyrlipavs1RCIN6qQcTA4bluFFyA
-	 hXdrabOosrZA5Oko/S546z8KVxFQUygpZEhMDbDKjgc9HlB/1PbOy/hT1EHnDKR1K9YKN
-	 ZlxeG0Ncv8YJWDqE1CvPtor8JyfOEAF8l6kIJno/y6FDsNKY43iVXre6uf9OZmViAPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797948826;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YpGKXNlvQcjYpnq8OA81gLVFeK8uKjRBiu73jG6jiVQ=;
-	b=s64hkRLyZ2JiKLXb9bNbGh/Ls8og6nnJsJflZvedfnl1rwb5GtR0wJeu8pdj9he71ZWT
-	 kGOF5099tRMwHbgr7hs6PM1LDUYOIIdkN2IY5lHXmg8F37pQ9/kj2Ch0Ry3Gn3cQ3lEAz
-	 GH5/kYBI+GvIIkurMco2ey/qRb/epNiW4kXpTXXwcEVsCEhlMnv7Fdi4qcEPwOt4Ya+N9
-	 UiqQu8Rf1XsoYtYIFZGbpyhefLmRLdhmh5OBCAEGGI9ajsqXxgKRc+YPdn5TRKwPEjjOh
-	 OnQ/YjXhifs0wTvItksuhKYxs9hmp7xAL7PYWKuEAyoC7l3mAXna9F7Uz3ALYifjs+Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SRA9aeQU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.127
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797948980;
+	b=EPfVmM3BlmxjgygeP9oFdO1YdCaIyf85mqiWo+jNna9/+Jq4NH1IiUi08ChtZ4V96lnv
+	 h41btCagMAw4vWpdcMZDF8m96daMlRAdQEPeYlheP9kn1wZIhaIhUHTkzyTGI6nJQkEv8
+	 7j9G9E2tyGi4nKl9ZXgl8hG0Qqe+SWvYJmaqfEioHyxpqoS9A4OWz1WxTAoc/w5nZfkRM
+	 jAIBuRaOg10fFjSxjK2KpDXlefcqlE+mTABSz3lT9WYgcyOxB6DPuBwVbXFnceZxPN/JX
+	 zUmMPtSBZL4x9g5u51WYZCBU20Xs6aXrNrCUENxuM1I/TWH8wieaD3WNCgwgpazPL/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797948980;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Zva/T//FatGp2qzbOUVZa2V4PBPI6v5rbU3JVI6gd00=;
+	b=Zg2iyHGMCnG6e7HMrY32/gV++TM51Nnz9AsyZ1QgUwyWVDCPMPtVz4LetQ612fRP8BlV
+	 gkwy+7Jp+t9EYUH8pe2b6g/jUffuWqw10AuSLrvFKyypRxC3JCiDASPv8ora6aeEWLNe7
+	 pLgic1xVbe3Dms2uqy9xt3MU0qdcj8BgRtAAPGtgogaHYrbcwES22FmwvO0IcvU0nbkhX
+	 yvlViHo1CmfhzoFoTd9BoQ4ms8ieqsr9LGK4bTom//57Nv7dRrpLo0l96BJjZJnzMma0B
+	 LLcLeqhGv//zpWdtqYtu42HVT/GDFP1odUF14icCHK5/+I6e4UHg9rqiW/QedKGJDYQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=nWP2tL+G;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.127
+Received: from LO2P265CU024.outbound.protection.outlook.com (mail-uksouthazon11021127.outbound.protection.outlook.com [52.101.95.127])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE176606A31A;
-	Tue, 22 Dec 2026 14:13:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD573606A337;
+	Tue, 22 Dec 2026 14:16:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD573606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SRA9aeQU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B07F1F000DA;
-	Tue, 22 Dec 2026 14:13:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797948826;
-	bh=YpGKXNlvQcjYpnq8OA81gLVFeK8uKjRBiu73jG6jiVQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SRA9aeQU2/zjayMKLMr0CYcFaC8NaUryaemMSku+rgVh11Prn80iCJGLmB1cF3d7c
-	 haqp5iuQIcrsOKYq0mlTky5mi4aq+g8YutemYeFf3VffxTsiM/LEMhN9JAJqqDFexe
-	 OA9RVij38wPptdsjsWGcbttDzS+DjGC03aHTvlB1jXNB9rOtZEK5TNBO/ZUEE8zO6u
-	 4fgYlz8sjQG2LUCSd0IdRV7qg61HQTYKFRc6DgWTjBg19iEn8spb5XbZ9rBL25wKqI
-	 0Fm8VZLT+DntHCNpWugDynSyGe9NWlospTxEDM3rQQvhy6TLaVsORFgnT6VFfhI6HK
-	 wlFNNQSpxMmuw==
-Date: Tue, 22 Dec 2026 15:13:37 +0100
-From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: John Ericson <mail@johnericson.me>
-Cc: Alejandro Colomar <alx@kernel.org>, linux-man@vger.kernel.org, 
-	Ian Kent <raven@themaw.net>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
-	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
-	Alexander Aring <alex.aring@gmail.com>, autofs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, Andy Lutomirski <luto@kernel.org>, Jann Horn <jannh@google.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, David Laight <david.laight.linux@gmail.com>, 
-	Li Chen <me@linux.beauty>, Farid Zakaria <farid.m.zakaria@gmail.com>, 
-	Sergei Zimmerman <sergei@zimmerman.foo>, linux-api@vger.kernel.org
-Subject: Re: [RFC PATCH] man/man2/setns.2: Document FD_NULL_NS
-Message-ID: <aypr5ZHFV1RngefM@devuan>
-References: <20261222-null-mount-namespace-v1-0-72d42cfeb1f9@Obsidian.Systems>
- <20261222080027.3214231-1-mail@JohnEricson.me>
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=nWP2tL+G
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jHxzDTa1hUc+OZMIkql5E0kELR4+Noq9aZoEibuQIUGQ2PGzMHxXDcU7lJNIMo/BBu9JbxnXVS3XmgzsC/UlZRmyN3ykSqECMv0Xpan69/2D8oHBD5zlngxq2N0K8x7mVS23aAKGTYEgV/s4+eNXr1V/7Yb8nIuwo57yEM6mmZWGFlrMDyK5pPM7H6mmf9vlOx/gVz6j/tIzNWiRXDYZaC/BO4Fln3yrPg4qYj+n77xjpkO0orUC1B6UEQxvo+fgUvwWs8Fkjhm2oO/TF1903uyNbyuJNTgh5MMiXAUqqMDRZA6Vtc/Sq/VXbrrGUH5DLK1yBZj2dSY0jc61KsDhiQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Zva/T//FatGp2qzbOUVZa2V4PBPI6v5rbU3JVI6gd00=;
+ b=CmN03ixiPH8ug5bS6FjAq1Ne5CK622fkp6mEeIgz441QIJuDtTyb0dmIF5aVLLKHeWzGAiCtr2UnQBi5KF/Svu3H3o3Q36Iuq1LylG4XUsOQ76uWHXi7j+CIn0hx1b6U3CxIAE/4im1RKwVMeTs+SJ77D3lzJn9ejGJnImMg8HoD0cFPSlnt3x4j7C5T7FHymvzqJ7vivXMgzl0SKyOBqScPxPM4F8sJ0vBDcFUQbW/RN4PydRqmLGnsMJusz2kCu1XXGhViSmIIWodOWrLz+5+9CKe+feHQV5d95wNaO82sJGkR0ga68A58FFNiEyNAYa4tFgwT3raKacU86uXuow==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Zva/T//FatGp2qzbOUVZa2V4PBPI6v5rbU3JVI6gd00=;
+ b=nWP2tL+Gh36QYIpAs0o5SL/t1HVPjhCIRQ2o33sMMdGcJqI8tUpGRFt2/2DeEiiga96n3mM84b1wEqIIsNsdk9u54R0CRlOFF/cwA5LoBXJLyfC9XbrTPV0pztD3MOurcYTrvzyJLjoF8Gbguveh1WiMWiqGITOwdOcxdS3vbK4=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by CW1P265MB7964.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:212::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Tue, 22 Dec
+ 2026 14:16:14 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
+ 14:16:14 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 14:16:13 +0000
+Message-Id: <DNRBPVN5RORY.3R2KXWAZKQY2B@garyguo.net>
+From: "Gary Guo" <gary@garyguo.net>
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Gary Guo" <gary@garyguo.net>
+Cc: "Miguel Ojeda" <ojeda@kernel.org>, <a.hindborg@kernel.org>,
+ <abdiel.janulgue@gmail.com>, <airlied@gmail.com>, <aliceryhl@google.com>,
+ <apopple@nvidia.com>, <bjorn3_gh@protonmail.com>, <boqun@kernel.org>,
+ <dakr@kernel.org>, <daniel.almeida@collabora.com>,
+ <driver-core@lists.linux.dev>, <ecourtney@nvidia.com>,
+ <jhubbard@nvidia.com>, <linux-kernel@vger.kernel.org>, <lossin@kernel.org>,
+ <nova-gpu@lists.linux.dev>, <robin.murphy@arm.com>,
+ <rust-for-linux@vger.kernel.org>, <simona@ffwll.ch>, <tamird@kernel.org>,
+ <tmgross@umich.edu>, <ttabi@nvidia.com>, <work@onurozkan.dev>,
+ <zhiw@nvidia.com>, "Joshua Liebow-Feeser" <joshlf@google.com>, "Jack Wrenn"
+ <jswrenn@google.com>
+Subject: Re: [PATCH 3/8] gpu: nova-core: enable
+ zerocopy_derive_union_into_bytes
+X-Mailer: aerc 0.22.0
+References: <20261221-b4-dma-zerocopy-v1-3-9d65b236783c@nvidia.com>
+ <20261221145024.26126-1-ojeda@kernel.org>
+ <DNQYBGNXYNY4.5K4A4QSHVWN9@nvidia.com>
+ <DNRAGQ51MB8G.4A3PG926LPXA@garyguo.net>
+ <DNRAW1FPG8RW.1SYLBU3XEJI7Z@nvidia.com>
+In-Reply-To: <DNRAW1FPG8RW.1SYLBU3XEJI7Z@nvidia.com>
+X-ClientProxiedBy: LO6P265CA0011.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:339::17) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,424 +110,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="pjht6qbncldfjgc4"
-Content-Disposition: inline
-In-Reply-To: <20261222080027.3214231-1-mail@JohnEricson.me>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CW1P265MB7964:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5f28ee16-4649-4ca5-e68d-08df60362303
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|7416014|376014|1800799024|10070799003|366016|22082099003|18002099003|10067099003|261026140227099003|261028144727099003|261022075727099003|261021121427099003|261022105027099003|261102123227099003|261026121527099003|6133799003|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	dSDwYgHYvtl136UgEuz6OysGrf1ixS7Xwb4WtNr8Ty+snEFdrRpogTfnGCRrgS96iniOX6aCMm/QZdVqXnJbvcRqy2A61D2FTsTlh7kAnhipbMzGA93jQO3MrnCZ0da5OprwHuaP52QdFi/ODEyVE9lBF+CiPRKTPRa2mFLIgkAvpytT/7VGMv6j23chaNujHUJl6T7Qh3HWa3tT8YqgV8cNki8Q1/Y632zf82PTuFCP4nmWGMnaC3fQmJV3HU2MIJ5ncew85U2oMqAFoOePXCorIPdABNZyqSRmmZ70WM83rpgsNvvnIi9odrkh4CkVM2SVE5m/dw+tDc7vvexT40IPLWy+rMKdfBOdp8fc2bFwxVWQ9PI7n8mdsxQvFg7wro3wD599eeYkyLbe65vQoRPFMcn6WZGxBUIQAJYAR9IT/uOYz78p32v+562kKGCmDkqEqzON3eE/GGClQ0E1iar75DIcJHkunpLNn6bdNL3afHtINhCoHRUYUSLwI5Ki37Lj8/WaZJaU0TW65yDUlojvq4GiA5V4DAE2re+nNdd9K2QDxIqFRZYlxANLhh5CiooeFwZAC8M+Oo3ABgY+acx63Z0ZfJ9I9pRGob5HCJ09vGBkXrBjpesRiM5xGWiM9Sk12uf4gs5ThuIQKZ0Nul/qDC1tRFzDCJmHxDTaJcM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(1800799024)(10070799003)(366016)(22082099003)(18002099003)(10067099003)(261026140227099003)(261028144727099003)(261022075727099003)(261021121427099003)(261022105027099003)(261102123227099003)(261026121527099003)(6133799003)(4143699003)(56012099006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?YjloL09RMExaTFdJRFJTNXJ6alV6bHVqVE9tQTVzYmtaY2FnS3psdytHWGlK?=
+ =?utf-8?B?dTlrUldaeVErWFBFZFlqL2dCTEt4YXBYMUsrbHNiMlRqUjZoN3FOTHlkbWU0?=
+ =?utf-8?B?SnVnd0RmZk5lbDdGSW5rRkx3ejIwUzZpdVQ2NlFMVDAzY2FmR01rS01hMXhS?=
+ =?utf-8?B?OEVwL2ZIazQ2dnNmU0IwdkNnNVpVdHRWb203TUZNTHRvV3cvK1lldTM1clFE?=
+ =?utf-8?B?ZUpSUGNwdjJHZDlsME13Qzl6dE5uSlBUTHlQOXgwSFNocC9jaGdJTjZuSUpO?=
+ =?utf-8?B?eGpjOC9rQXNUV3phUU9mdC8wa1dlSlNNYVd0N2cvcENvL1RKQUswOVFneFh4?=
+ =?utf-8?B?bWpSOW1DejE3ekVwKzRJU0k0eVZoSFgyWThFUENuMjN1RDFMNzdtTzQ4Nmdj?=
+ =?utf-8?B?UmxOempZaEpvaDlXQW9mOHVXb0NhbE1xYTl0SXZRNng5Slhud2xlbUFidzhE?=
+ =?utf-8?B?cEJZKys0eisrVjdhMEdMQzI3aXF1bnJrVGhLcFlNMTNncHFHUHp0cHhiZmZW?=
+ =?utf-8?B?S1BsazQzZVdDUm9yVlBsKzRYZlBUakU3d3FuRm1wMTFlZTdSM3VobjduQnFE?=
+ =?utf-8?B?OFlmb3MrbHlPRmh2bTFXOUFCSG5Ea3oxcTJOUjAvOU5INTlTZTdtcUhJUlRD?=
+ =?utf-8?B?bkZVRTE1Y3JYcGxvVDl1ZHpqdkVqeE1MYXd2NzArZ0U4NEhXMExhdnhjV1dW?=
+ =?utf-8?B?T3ZibEYzcGp4MXFtVklxTHFvYVdUYXJoZ1I0WEhuZXI5YmprY2dSUitJTDR2?=
+ =?utf-8?B?WktVVnN2TUJWMzFKTnhMWlBEL0J4NlJ0cUxhYjg5OEh3c0pCZ2FJVk94bW5E?=
+ =?utf-8?B?TWJSSEV0cEVsKzRuaTdaaUZvY3h0Q1YyMnE1Z2N0amV1L0FmRkgyRS8zWStS?=
+ =?utf-8?B?SjJTakR4MTVLMEZZN1VyejhFSjdDbWRhNlRoa2QwcmJRbUh5bTIwUDRTMlFZ?=
+ =?utf-8?B?cGh5eUNPM3RERnpFemc4Z21iNVVBbDRiYTlsWEcrb3RXZXRIQkdZdEw3aGFN?=
+ =?utf-8?B?ei95ZXVxa3BSdnFxa1VkWE9YUnJGYUw2Uis3TUR3T0FCM1Q4dlJhbERva2ZX?=
+ =?utf-8?B?Qzc2NWRXMWFFRFFKZVkrU2NOWG5HL3F5OTRiTkVlblZoMnlaWlBnTnVlVTM1?=
+ =?utf-8?B?WGdQQ3BnQ0VsSGVweGNjRUNWWlFVTkZ2MmM5dmJiN3FteEpPNjZsOHlLS0Zp?=
+ =?utf-8?B?cExQcGFUUlduZ3pwdkMrbjE4OWYwWm81OEdiNlVmNHJXd3puTDdlZ2p1YkU0?=
+ =?utf-8?B?eHovbjZkdTdaMXJQY0RYN3BLcjhaeTROcXphUGRnUlhFQzRzZXlUMk9aR3d1?=
+ =?utf-8?B?WjlCczlGM3ovS2ZzRFpZdUN4dWJ3MmE3SytyZXY0TVY5dmpQY2JpVTRmM2du?=
+ =?utf-8?B?Y3FTTXNrM0FnV2paWTJ3WVNGWklQZk9UdVRUcU5KRXNGMXRwOGcyWllkblha?=
+ =?utf-8?B?RXVZSVNoQzk4K3pCb3lIL2hLOVN2V2NINzFqa0RoWjA2Z0xhK3orTHlQamlm?=
+ =?utf-8?B?dC9qbUFmRHNuV1VydXZVWUVTaFJESURVQ2x1eUJwSE5ONUJVVENmVFUwd29w?=
+ =?utf-8?B?NU9mTnNzVkVWTjh2Qy8yV2d5YjhaZWo2WElJQnkxQVc5aXJkdlMxS3d5eEwv?=
+ =?utf-8?B?cWJEU1gzOFRoOFlVdXVCbXlqaC8vd2ZnelA3bWhGUW1QeG5iVEdLd0syd3hH?=
+ =?utf-8?B?ZStRRFROaEd4NDlzNnFYTm9LR0lIZTFJVkhpdzZXQm1pZDRIdUJ3SzlDWk9V?=
+ =?utf-8?B?NjJZSVN4ZjMvdXVaS3ExY2VFbE51aGt6L2JjU0ZndHJveUptaDJzQnNYUDh5?=
+ =?utf-8?B?YTY5QkoxWjQ1ckJFOGJuMXd4dmxtL2hQSHUxc1dGa3ozRkp5TGdoM3BDWnlr?=
+ =?utf-8?B?MFVFdnJvMEpITEw2dGE5UGwya0VmWXlhRjNpRlVBSCtIbHBienRLT2tEaGpI?=
+ =?utf-8?B?V3R0MXdhOWZ5WFdQaDVJSjg4UW41c0pkMU84TlV4K3NMaUtLM0dQaG4zN2VK?=
+ =?utf-8?B?SER4Y2krR0Q4eEdlU3JseXlhV0NZM2hrQlZXdHBMcFQrZG0xSnNzR2dHSURI?=
+ =?utf-8?B?OC9tcjg5UXh0WkJvVm5vWXllUXFidE15TTE1VXg2eC9QUk5pN0FnZ3Eyb3Vy?=
+ =?utf-8?B?VTZmaXk0REUxd2lodTlMcTJQWFIvQThzRlVLNVZYdU16Vmk1eGpvcjJpL21V?=
+ =?utf-8?B?R0thU2cxeXNtL2ZiZlI5YUpCWjFNVzlUdnZYRmZLc0loNUFLcHcvWmtQRmNh?=
+ =?utf-8?B?V3Bhelk3NW1IeVh1ZUU5MVhQenFsMnBJd0Q0YXUvT1JqdHdZZUhqZ0hwUDh1?=
+ =?utf-8?B?UjFrWU93aVBHSmJTdEw4YjFuMzZmTE1IaWtTQ1ptdE14NnhSd0F4dz09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5f28ee16-4649-4ca5-e68d-08df60362303
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 14:16:14.4671
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: NBzWGpUxia4+qb52jEfxfbnju2cQxYSpwSCEtESp/WAgngk4bOyecwFfKPf+e7WJ907CpqsZI7eFH6XvJaCBWw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CW1P265MB7964
 
-
---pjht6qbncldfjgc4
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: John Ericson <mail@johnericson.me>
-Cc: Alejandro Colomar <alx@kernel.org>, linux-man@vger.kernel.org, 
-	Ian Kent <raven@themaw.net>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
-	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
-	Alexander Aring <alex.aring@gmail.com>, autofs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, Andy Lutomirski <luto@kernel.org>, Jann Horn <jannh@google.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, David Laight <david.laight.linux@gmail.com>, 
-	Li Chen <me@linux.beauty>, Farid Zakaria <farid.m.zakaria@gmail.com>, 
-	Sergei Zimmerman <sergei@zimmerman.foo>, linux-api@vger.kernel.org
-Subject: Re: [RFC PATCH] man/man2/setns.2: Document FD_NULL_NS
-Message-ID: <aypr5ZHFV1RngefM@devuan>
-References: <20261222-null-mount-namespace-v1-0-72d42cfeb1f9@Obsidian.Systems>
- <20261222080027.3214231-1-mail@JohnEricson.me>
-MIME-Version: 1.0
-In-Reply-To: <20261222080027.3214231-1-mail@JohnEricson.me>
-
-Hi John,
-
-> Date: 2026-12-22 03:00:27-0500
-> From: John Ericson <mail@JohnEricson.me>
+On Tue Dec 22, 2026 at 1:37 PM GMT, Alexandre Courbot wrote:
+> On Tue Dec 22, 2026 at 10:17 PM JST, Gary Guo wrote:
+>>
+>> I'm hesistant against global enablement. It's quite possible that the AP=
+I
+>> surface will change (perhaps by requiring a `#[zerocopy(unsafe(IntoBytes=
+))]` or
+>> something in the future as a way to promise that the safety invariant of=
+ the
+>> type to the library, so we should at least have an easy way of auditing =
+which
+>> code depends on this feature.
 >
-> setns(FD_NULL_NS, CLONE_NEWNS) moves the caller into the null mount
-> namespace, with root and cwd on failfs. This exact command, and the
-> concept of "not being in a mount namespace" are both described within.
->=20
-> The intent is that there will be more types of namespaces for which a
-> process doesn't need to be in a namespace of that type, in the future. The
-> docs are structured with this intent in mind.
+> Is a nova-core only enablement ok with you for now? I'd like to move to
+> zerocopy before we merge the vGPU code, and the next features will also
+> feature new messages that will need to use either it or the legacy
+> transmute module.
 
-Please keep the body of the commit message within 72 columns
-Also, please use 2 spaces after period in the commit message.
+I think targeted enablement is fine, I do think it's better to have the mac=
+ro
+checking for implicit padding than just unsafely asserting via manual
+implementation.
 
->=20
-> Signed-off-by: John Ericson <mail@JohnEricson.me>
-> ---
->  man/man2/setns.2 | 181 ++++++++++++++++++++++++++++++++++++++++++++++-
->  1 file changed, 180 insertions(+), 1 deletion(-)
->=20
-> diff --git a/man/man2/setns.2 b/man/man2/setns.2
-> index 9e9315b38..81162217d 100644
-> --- a/man/man2/setns.2
-> +++ b/man/man2/setns.2
-> @@ -34,6 +34,10 @@ directory (or a bind mount to such a link);
->  .IP \[bu]
->  a PID file descriptor (see
->  .BR pidfd_open (2)).
-> +.IP \[bu]
-> +the special value
-> +.B FD_NULL_NS
-> +(since Linux 7.6).
+It's ultimately Miguel's call, though.
 
-LGTM.
-
->  .P
->  The
->  .I nstype
-> @@ -149,6 +153,72 @@ setns(fd, CLONE_NEWUSER | CLONE_NEWNET | CLONE_NEWUT=
-S);
->  .EE
->  .in
->  .\"
-> +.SS fd is FD_NULL_NS
-> +Since Linux 7.6,
-> +.\" commit: nsproxy: let setns() enter the null mount namespace
-
-Let's remove this.  Please keep the commit reference in the commit
-message.  I don't like the existing references in comments too much, and
-would prefer keeping comments in commit messages, where git-blame(1) can
-show them.
-
-> +.I fd
-> +may be the special value
-> +.BR FD_NULL_NS ,
-> +which refers to the absence of a namespace.
-> +In this usage,
-> +.BR setns ()
-> +.I unsets
-> +the calling thread's
-> +.I nstype
-> +namespace,
-> +removing the thread from the namespace of that type it was in before,
-> +if it was in one.
-> +Threads not in any namespace of a given type
-> +are as isolated from each other
-> +as they are from threads in some namespace of that type.
-
-I think it might be more readable talking about a null namespace, rather
-than the absence of a namespace.  How about this?
-
-	.I
-	may be the special value
-	.BR FD_NULL_NS ,
-	which refers to a null namespace.
-	In this usage,
-	.BR setns ()
-	sets the calling thread's
-	.I nstype
-	namespace
-	to the null namespace.
-	Threads in the null namespace
-	are isolated from every other thread.
-
-The main issue with not being in any namespace is that, in most other
-contexts, not being in a namespace is equivalent to being in the global
-namespace (the root namespace).  I think that might cause confusion.
-
-> +For such a thread,
-> +the corresponding
-> +.B CLONE_NEW*
-> +flag of
-> +.BR clone (2)
-> +and
-> +.BR unshare (2)
-
-unshare(2) will now have UNSHARE_* flags instead of CLONE_* flags.
-Christian merged this a few weeks ago.  Thus,
-
-	the corresponding
-	.B CLONE_NEW*
-	flag of
-	.BR clone (2)
-	and the corresponding
-	.B UNSHARE_*
-	flag of unshare (2)
-
-> +has its usual requirements and side effects, but no main effect.
-
-Which side effects?
-
-> +It leaves the thread (or the new child)
-> +not in any namespace of that type,
-> +because there is no namespace to either clone or share in that case.
-
-If we change to talking about null namespaces instead of their absence,
-I'd change this to:
-
-	Unsharing a null namespace results in a null namespace.
-
-> +.P
-> +.B FD_NULL_NS
-> +must be paired with an
-> +.I nstype
-> +that explicitly names the type of namespace to be unset.
-> +An argument of 0 is rejected,
-> +because
-> +.B FD_NULL_NS
-> +does not refer to any type of namespace in particular,
-> +so there is no type to infer.
-
-It could mean to use all null namespaces.
-
-> +Currently, only
-> +.B CLONE_NEWNS
-> +is supported,
-> +but the intent is to support more types in the future.
-> +.P
-> +As an example of
-> +.B FD_NULL_NS
-> +usage,
-> +the following unsets the mount namespace of the calling thread,
-
-s/following/& code/
-
-> +without needing
-> +.B CAP_SYS_CHROOT
-> +(see
-> +.I "Not in any mount namespace"
-> +below):
-> +.P
-> +.in +4n
-> +.EX
-> +prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0);
-
-	prctl(PR_SET_NO_NEW_PRIVS, 1L, 0L, 0L, 0L);
-
-See PR_SET_NO_NEW_PRIVS(2const).
-
-> +setns(FD_NULL_NS, CLONE_NEWNS);
-> +.EE
-> +.in
-> +.P
-> +The meaning of not being in any namespace varies per type.
-> +It is therefore described under
-> +.I "Details for specific namespace types"
-> +below for each namespace type that supports it.
-> +.\"
->  .SS Details for specific namespace types
->  Note the following details and restrictions when reassociating with
->  specific namespace types:
-> @@ -195,18 +265,99 @@ and
->  capabilities in its own user namespace and
->  .B CAP_SYS_ADMIN
->  in the user namespace that owns the target mount namespace.
-> +If the caller also joins a user namespace in the same call
-> +(by specifying both
-> +.B CLONE_NEWUSER
-> +and
-> +.B CLONE_NEWNS
-> +with a PID file descriptor),
-> +.\" See kernel/nsproxy.c:validate_nsset()
-> +the caller's own user namespace
-> +(and not the one that owns the target mount namespace)
-> +is the one joined.
-
-This doesn't seem related to null namespaces, right?
-If you want to apply any refactors, please apply them in a separate
-patch, preceding the main one.
-
->  .IP
-> -A process can't join a new mount namespace if it is sharing
-> +A process can't join a new mount namespace,
-> +or leave its mount namespace,
-> +if it is sharing
->  filesystem-related attributes
->  (the attributes whose sharing is controlled by the
->  .BR clone (2)
->  .B CLONE_FS
->  flag) with another process.
->  .\" Above check is in fs/namespace.c:mntns_install() [3.8 source]
-> +.\" and, for leaving it, fs/namespace.c:mntns_install_null()
-> +.IP
-> +.\" See fs/namespace.c:mntns_install()
-> +Joining a mount namespace resets the caller's root directory
-> +and current working directory to the root of that namespace.
-> +This is only where they start:
-> +as usual, they may later be changed with
-> +.BR chroot (2)
-> +or
-> +.BR fchroot (),
-> +and
-> +.BR chdir (2)
-> +or
-> +.BR fchdir (2).
-
-This seems unrelated to null namespaces, right?
-
->  .IP
->  See
->  .BR user_namespaces (7)
->  for details on the interaction of user namespaces and mount namespaces.
-> +.RS
-> +.TP
-> +Not in any mount namespace
-> +A thread not in any mount namespace has no mount tree
-> +and can never change mount state, regardless of its capabilities.
-> +.IP
-> +When a thread leaves its mount namespace,
-> +its root directory and current working directory are reset
-> +to the root of
-> +.IR failfs ,
-> +on which every lookup fails,
-
-We should add a failfs(5) manual page.
-
-> +even if the thread was already not in any mount namespace.
-
-Do you mean that going from the null mountns to the null mounts causes
-this change?  It's weird to talk about leaving a mount namespace when
-you're meant to already not be in a mount namespace.  This seems to
-reinforce that we should talk about setting the null mountns.
-
-> +Without
-> +.BR CAP_SYS_CHROOT ,
-> +this is allowed under
-> +.I no_new_privs
-> +(see
-> +.BR PR_SET_NO_NEW_PRIVS (2const))
-> +when not in a
-> +.BR chroot (2).
-> +A root directory that is already
-> +.I failfs
-> +does not count as being in a
-> +.BR chroot (2)
-> +for this purpose.
-> +.IP
-> +.\" See fs/namespace.c:mntns_install_null()
-> +.B CAP_SYS_CHROOT
-> +is checked in the same user namespace
-> +as when joining a mount namespace.
-> +.IP
-> +When a thread not in any mount namespace calls
-> +.BR execve (2),
-> +set-user-ID and set-group-ID mode bits and file capabilities are ignored.
-> +This is actually not a special case,
-> +but follows from the general rule that they are ignored
-> +for any file on a mount
-> +outside the mount namespace of the caller.
-
-I'd entirely remove the paragraph above.  The page is growing too much,
-and this redundant information distracts from other information.
-
-You could keep it in the commit message, as a curious detail.
-
-> +.IP
-> +.\" See fs/namespace.c:copy_mnt_ns()
-> +Such a thread can't create an empty mount namespace either,
-> +since that contains a copy of the root mount
-> +of the current mount namespace
-> +(an empty, immutable directory),
-> +and there is no current root mount in this case.
-> +Concretely,
-> +.B CLONE_EMPTY_MNTNS
-> +and
-> +.B UNSHARE_EMPTY_MNTNS
-> +fail with the error
-> +.BR EPERM .
-
-We should add documentation for *_EMPTY_MNTNS.
-
-> +.IP
-> +Joining, via a PID file descriptor, the mount namespace of a thread
-
-Why via a PID file descriptor?  Can't we join the mount namespace of
-PID 42 by using an O_PATH of /proc/42/ns/mnt?  Doesn't it have the same
-consequences?
-
-> +not in any instead removes the caller from its own to match.
-> +.RE
->  .TP
->  PID namespaces
->  In order to reassociate itself with a new PID namespace,
-> @@ -305,6 +456,23 @@ is a PID file descriptor and
->  .I nstype
->  is invalid (e.g., it is 0).
->  .TP
-> +.B EINVAL
-> +.I fd
-> +is
-> +.B FD_NULL_NS
-> +and
-> +.I nstype
-> +is not
-> +.BR CLONE_NEWNS .
-
-Let's use generic wording here:
-
-fd is FD_NULL_NS, and nstype refers to a namespace type that does not
-have a null namespace.
-
-
-Have a lovely day!
-Alex
-
-> +.TP
-> +.B EINVAL
-> +.I fd
-> +is
-> +.B FD_NULL_NS
-> +and the caller shares filesystem
-> +.RB ( CLONE_FS )
-> +state with other processes.
-> +.TP
->  .B ENOMEM
->  Cannot allocate sufficient memory to change the specified namespace.
->  .TP
-> @@ -312,6 +480,17 @@ Cannot allocate sufficient memory to change the spec=
-ified namespace.
->  The calling thread did not have the required capability
->  for this operation.
->  .TP
-> +.B EPERM
-> +.I fd
-> +is
-> +.BR FD_NULL_NS ,
-> +the caller lacks
-> +.BR CAP_SYS_CHROOT ,
-> +and either it has not set
-> +.I no_new_privs
-> +or its root directory is neither the root of its mount namespace nor on
-> +.IR failfs .
-> +.TP
->  .B ESRCH
->  .I fd
->  is a PID file descriptor but the process it refers to no longer exists
-> --=20
-> 2.56.1
->=20
->=20
-
---=20
-<https://www.alejandro-colomar.es>
-
---pjht6qbncldfjgc4
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsqhYEACgkQ64mZXMKQ
-wqlV3w//ZBWbPdX1xHIRQo3z/5mylYizXjb8QPBu5ajeg6qzSK+oF+xr1orfEcpw
-wjtiHkxy3YlL/Ft/nxj0IoSk7CrYrOGcYh+JbAkal3mNGjme682uf2BA9i8VnkGZ
-hI5IZogIkOOxNjB/VvcyTLYUCBjYPHE+f7VkmFKdaz34lRV6xAzFMHP8JwMeESso
-hxwEeM8Js21AIHtdpGBxkkPsw3+kDwU64jV+0RCJBQC5Zp5GmicMJFfTyTi/H5Ha
-5EhSkthqpOhdCimMXYNvk5c1+W41+Tibjlx1wMwESkCFs0VCwSkqOi1vZshejdYr
-637A1EcHC2ptDpOVQfex3VwwYNYjthN8bZ90lKS92a2bmiyD6eEhdoq6K1JPdQuN
-t2wnAo8i6FTfV9VonNppAauyzUc2Ur9X0IY6Cav2x7t9vzkSizoqM9rntcYhQp5M
-5TZAoJxGi4RxlbN1EdttlnNxdW4RcK5O7R25sl2sN1bCYq9k/QHimWcpvK80pTW3
-p7Xuq0c5UrHuY42YQ2mRBcbatBmIFmrUa2SFcoA8u7iUYXFLJFLDLUkmY7qiGM33
-JH/oHRT+MJplfm6p7J0ScCl6S8FO2/AXQXd+WBRVeYLFNxpkAhiebPDJ2Zx7Cl2G
-NcO0Hm17dx/YOVm95p/YMh4u/ZW9bVWTxob6JDpBvsqxwwd3UCo=
-=zcRX
------END PGP SIGNATURE-----
-
---pjht6qbncldfjgc4--
+Best,
+Gary
