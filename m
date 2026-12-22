@@ -1,61 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797909419;
-	b=shxkNxuTYZ1+q7u98w+YDkZoV+Y1M6ELTZ4sX/Z6RRzr0uJHDlQTUJfDmPWWOtyEVJ2K
-	 iea//mwAOxTcz5KSpxU4Nc881tcOvohoNo4p6oSkXJcu8H414i6SJQ1Zvf8k5dIyfAnuD
-	 1+LpDWc0Vs1dpv8mDg9dUffYR0+TTIlcWwDVmFnilBJdBMZG+y7/zWGdPJU+g6R4OPUJn
-	 jtuF2D8ZmJLrDKBLa7iy0nzqPMUgVti2HSdeJrWcmnQc30JfBxDDm/3KnADhaTgExfQ4J
-	 nnbauwmDs8G5fOBVgeMxhbtbqK26MBAitz1DyK88w0L2ROlbrpJokIjy5SdS25yzknQ==
+	t=1797909421;
+	b=Qvq8ApZpjc9Fz4s8tRsL3mdyv2XnHvsk90YQkYsTdwDEADWqDZlTCAK1aIRpNV9Y1E66
+	 B7QKxlO7bWAD1ieNed3TbK1mO6So23Ui6HY/XZ1iKg8QZvt5LE2GX4eAfPKEA5erWRXxn
+	 t9sIABlxtFLel/LJadY1vscmNUvPzSSKgrdKWxu7VkZqXsmFimjiFB8ppJ/cwtbZ0vApu
+	 zS0F0ktKTPgAa9kFFl+4s8xh66hsR+rbZUJnrBvp+0QWNxGPrwtpGW2xlFUvoKYj6f572
+	 LQgNRnh8TUrgERpGD4jIfDe59GTsvkT2jEbiS2S+JDE1bqSODH405G8XQHulNWDz/QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909421;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Ej+WTo+y3xTkkktPLxd9ilx9EAswI39N7W0mnW651wA=;
-	b=2g7/yq+EGDC+2SXOdCbkYxYswyMIUTBw6Vn+p5kfcn7i7Kn9+z/78rKtKHgF/N16rYIv
-	 jGwYz8Lh9ox9eyJU8i8QgKJRR5NXAWYwXVEGzGiuZNM5OuAGlx/vtSKAmwUk9vIotAMas
-	 MASxf+Ztk2wukpVa0HmkTpEUur5GlqNIX7tx8bhmL5A/cdr3mUzSjasWZC1Iq+LQpeYVz
-	 0CaCvsle84b2YsOdUleMYnntDyTUyJnzfkq0gk5mzzSo/h+LNtDQAM5OznoiywxuaC8ze
-	 6H4qgw2lUku7xDjHfwvBBoWHMc73nznJIf9dKNFPxZnjPPmUdf3nLyNtAgeBkRszpKA==
+	bh=kSNqJiU9rhRtXCP3nDblGEj/F57EGySJrL39rARl5Jo=;
+	b=k5fCzdgSE/8ZG/7vEXoGL5MnBoH2U+QYfFDAlbZKoqyT5EDzKIDfi8xNU7/LBYhCqH0Q
+	 0psv3KoHme5/d1eAwjBaqKqzHJdFOG02bfg9bAOoPaUR4QqQHrKRKXx1RQTQzK6Twf0I7
+	 QoeFBMaMizhjwWi3M57k3kV6LjjS+XRrE3Ibsf1kT3bUO966E9sWbR6yT3KbcHycSyBv8
+	 qQfILttu53qUTAjArKUgNGv6t1Wqzl5LbwqyWYyZugqze3c3/2ihMnI5loKnqN6ID8Flh
+	 9DG3wZM9E+ZWcTZWZsTvka4xBmmOnOqP/+ihfDFhYDSQeVdta51cjrhDFzUGprWTQ4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pvYoz7s7;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mhgVDAbF;
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D29606A334
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:16:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4D29606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31A19606A683
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:17:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31A19606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pvYoz7s7
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mhgVDAbF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
 	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=Ej+WTo+y3xTkkktPLxd9ilx9EAswI39N7W0mnW651wA=; b=pvYoz7s78alJ6lJvyXVL3gGxpp
-	Li8wuBy0MLkc03oQU82JigrX3A4gPN6NFKQNLJQgiQnCbwxFXrgo81Pr3SwUev0hMrpZ6Jw9GE3Gd
-	arngjwPyjJtHw1aWWd1w3qeMIQDkJZ5GVRUapilDI9mhQaeoW/OVbI9VfRpTqVZm4SWGyLwOd8N1V
-	idKqdlBDYCQ8EUsiJa5b2p9hApaXvksWUH9nePvHG2W9im8tw2K2w/BfvMD40Mgov0NI4zEKHrmEA
-	4RbAJCAP2WNcfaNLrtjPpjumKwCxeVkbuuJzQo2ZP9nSKDloeuUGhdtqFEtpsErcbG8MfbT4Y0ApG
-	GDIXjF9w==;
+	bh=kSNqJiU9rhRtXCP3nDblGEj/F57EGySJrL39rARl5Jo=; b=mhgVDAbFWJqf/YEoZwNJl6ka4I
+	S2wyVjlsHN1thaP1lbrg8LO8Pem8ZaBHAfZ51e1dkpT2iM4SPzzfeJ5moCTM8S5LciYsXnb5wnH/U
+	WQ3B3b2omInyDIqw60jC5SJwS3jZKncJfvmTCzDCsu4nYfAHETB3/BkX+riEmsoF817DaqIHvJBKF
+	oS7G/6ODBIt0xI5YKJ/xkRdLajYdwP1jJdA3tX0dPdvOIWhG1ckbiZ8JvYd6+ns0su7SAyWhBnvXq
+	QSfR5uKVjNHP423HZU8a8hTM9xvWoNEnJlN7A5qb42infoBpSVT9frBwLhaETmHj5IkeUyXQVWfB0
+	ML458acA==;
 Received: from [38.23.173.19] (helo=localhost)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfqMz-00000009YH2-3uFH;
-	Tue, 22 Dec 2026 03:16:58 +0000
+	id 1xfqN2-00000009YHl-1X0k;
+	Tue, 22 Dec 2026 03:17:00 +0000
 From: "Liam R. Howlett (Google)" <liam@infradead.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: maple-tree@lists.infradead.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
-	"Liam R. Howlett (Google)" <liam@infradead.org>
-Subject: [PATCH 01/45] tools/testing/shared: take the word size from the compiler
-Date: Mon, 21 Dec 2026 22:15:53 -0500
-Message-ID: <20261222031645.121343-2-liam@infradead.org>
+	"Liam R. Howlett (Google)" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Pedro Falcato <pfalcato@suse.de>,
+	David Hildenbrand <david@kernel.org>
+Subject: [PATCH 02/45] tools/testing: build maple-shim and tests for the host's word size
+Date: Mon, 21 Dec 2026 22:15:54 -0500
+Message-ID: <20261222031645.121343-3-liam@infradead.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261222031645.121343-1-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
@@ -70,40 +75,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The harness defines CONFIG_64BIT or CONFIG_32BIT from LONG_BIT, which
-shared.mk reads from getconf when it is not set.  Where getconf is
-missing, the generated header says CONFIG_BIT and nothing selects a word
-size, so a 64-bit build takes the 32-bit slot counts with 8-byte pointers
-and every maple node comes out larger than 256 bytes.  The kernel test
-robot built the vma tests this way.
+maple-shim includes lib/maple_tree.c, which needs bit-length.h set to
+create the right size nodes.  Without including bit-length.h, the 32bit
+nodes will use 8 byte pointers and cause the nodes to be 512B, which
+will disagree with objects that do include the generated header.
 
-Ask the compiler instead: __SIZEOF_LONG__ is what the objects are built
-with, and it already follows -m32 for BUILD=32.  Stop with an error when
-the word size still cannot be determined.
+Include generated/bit-length.h in maple-shared.h and share the
+maple-shim.o rule in shared.mk so both tools/testing/vma and
+tools/testing/rbtree build with the host word size and depend on the
+generated headers.
 
 Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 ---
- tools/testing/shared/shared.mk | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ tools/testing/rbtree/Makefile       | 2 +-
+ tools/testing/shared/maple-shared.h | 1 +
+ tools/testing/shared/shared.mk      | 4 ++--
+ tools/testing/vma/Makefile          | 3 ++-
+ 4 files changed, 6 insertions(+), 4 deletions(-)
 
+diff --git a/tools/testing/rbtree/Makefile b/tools/testing/rbtree/Makefile
+index d7bbae2af4c78..782f6fe692583 100644
+--- a/tools/testing/rbtree/Makefile
++++ b/tools/testing/rbtree/Makefile
+@@ -26,7 +26,7 @@ rbtree-shim.o: $(DEPS)
+ rbtree_test.o:  ../../../lib/rbtree_test.c
+ interval_tree-shim.o: $(DEPS)
+ interval_tree-shim.o: CFLAGS += -DCONFIG_INTERVAL_TREE_SPAN_ITER
+-interval_tree_test.o: 	../../../lib/interval_tree_test.c
++interval_tree_test.o: 	../../../lib/interval_tree_test.c $(SHARED_DEPS)
+ interval_tree_test.o: CFLAGS += -DCONFIG_INTERVAL_TREE_SPAN_ITER
+ 
+ clean:
+diff --git a/tools/testing/shared/maple-shared.h b/tools/testing/shared/maple-shared.h
+index 5f827709773a0..b83e095f0dfd4 100644
+--- a/tools/testing/shared/maple-shared.h
++++ b/tools/testing/shared/maple-shared.h
+@@ -5,6 +5,7 @@
+ #define CONFIG_DEBUG_MAPLE_TREE
+ #define CONFIG_MAPLE_SEARCH
+ #define MAPLE_32BIT (MAPLE_NODE_SLOTS > 31)
++#include "generated/bit-length.h"
+ #include "shared.h"
+ #include <stdlib.h>
+ #include <time.h>
 diff --git a/tools/testing/shared/shared.mk b/tools/testing/shared/shared.mk
-index 5bcdf26c8a9d5..4d3c530617856 100644
+index 4d3c530617856..04d5c5e4c861c 100644
 --- a/tools/testing/shared/shared.mk
 +++ b/tools/testing/shared/shared.mk
-@@ -34,7 +34,12 @@ LONG_BIT := 32
- endif
+@@ -58,8 +58,8 @@ idr.c: ../../../lib/idr.c
+ xarray-shared.o: ../shared/xarray-shared.c ../../../lib/xarray.c \
+ 	../../../lib/test_xarray.c
  
- ifndef LONG_BIT
--LONG_BIT := $(shell getconf LONG_BIT)
-+LONG_BIT := $(shell $(CC) $(CFLAGS) -dM -E - </dev/null | \
-+		awk '/__SIZEOF_LONG__/ { print $$3 * 8 }')
-+endif
-+
-+ifeq ($(filter 32 64,$(LONG_BIT)),)
-+$(error cannot determine the word size; set LONG_BIT=32 or LONG_BIT=64)
- endif
+-maple-shared.o: ../shared/maple-shared.c ../../../lib/maple_tree.c \
+-	../../../lib/test_maple_tree.c
++maple-shim.o: CFLAGS += -include generated/bit-length.h
++maple-shim.o: $(SHARED_DEPS)
  
- %.o: ../shared/%.c
+ generated/autoconf.h:
+ 	@mkdir -p generated
+diff --git a/tools/testing/vma/Makefile b/tools/testing/vma/Makefile
+index ef6cc558afe10..4720603b6ceed 100644
+--- a/tools/testing/vma/Makefile
++++ b/tools/testing/vma/Makefile
+@@ -12,7 +12,8 @@ TARGETS = vma
+ # These can be varied to test different sizes.
+ CFLAGS += -DNUM_VMA_FLAG_BITS=64 -DNUM_MM_FLAG_BITS=64
+ 
+-main.o: main.c shared.c shared.h vma_internal.h tests/merge.c tests/mmap.c tests/vma.c ../../../mm/vma.c ../../../mm/vma_init.c ../../../mm/vma_exec.c ../../../mm/vma.h include/custom.h include/dup.h include/stubs.h
++main.o: main.c shared.c shared.h vma_internal.h tests/merge.c tests/mmap.c tests/vma.c ../../../mm/vma.c ../../../mm/vma_init.c ../../../mm/vma_exec.c ../../../mm/vma.h include/custom.h include/dup.h include/stubs.h $(SHARED_DEPS)
++shared.o: shared.c shared.h $(SHARED_DEPS)
+ 
+ vma:	$(OFILES)
+ 	$(CC) $(CFLAGS) -o $@ $(OFILES) $(LDLIBS)
 -- 
 2.47.3
 
