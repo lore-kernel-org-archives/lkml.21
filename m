@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797908262;
-	b=cOhtFw+GjFZq/cFevIgSO4eiRx+0wI58Y3JmOlU7zAvlWz0Hh1y3g5bMLlTU9d/mLOhy
-	 pKg3DQFoszS3D5J4Lewg7h8q+G2465YWpsZCGjyCwXcb27UWPi2Vu0SHezaZtzbMxJF7k
-	 oMkQKYtMZJ7gH46C4ktlN2o1gEyA5kqSjlWijB1NzdXfTyrcUadGHqMTrLyYAt34JLsxV
-	 +rvNWUhsWq7QyR43Rz3SN/b73TlNyB9P31BU2tW1W0Tv8nFNz5BIhGGIblYuVuv93yiCp
-	 bjlGL+T0x1s6o9DWIdsuvkNe0t4wV4jSVqJlW9lOUjRYHDPquTPL3YElzAQ1WOIH94w==
+	t=1797908263;
+	b=mdP29FFKOigGJE0i/gTALk4DKyGWk2C2fIu0DjQqq+c5+ACTn0LIIlXv6IkNkmmX7hVu
+	 8VitMBm+mwIDCiu0R9U0NJLfzJthbuP5+nbI/ReTBKhzCEemO2h6Rtm2Tq6ayKl+TfgIb
+	 4pc9n+wFoA9kkClarcN8ayPefdNFJn9pNcbjkU8MDzNB6icCig+5BTDp2keHk9bx0dUqW
+	 YgjgfcLNxBIfPZnvgwWG2Nd1OgA3C/3N3tNQ5GedrIq4h7l4zhl8nKezPxkwxBYFUq3SR
+	 XWhEuzZR7uTQ1NdjdDfRe0uUmA985CLU8tKAsVnu8vdwQq3TU6jJT4/By/0yNuREZHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797908262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797908263;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
 	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=z7tlUgQ2InjTWWXgNLednCUgSYBIUFqb4lJRNJeznd0=;
-	b=lMfdN2Q8iu6FuZmA7sFJprI+Pn4akVhU3CvsjarjXgJ5M2Lq/+eZ00ejpt+otrpujAF5
-	 dMPM0eA34ROi0k26f4p1IPLaEJm9uiJAJMdvM+eaYOzXPEevyIXFaG4vGbk3H33MVQndT
-	 uqWo+zoeWmEfwENWcKSFFajn4iNxOiKlyuWEtgKtHkxMqyoe3VE664+C/c4KKskN3y5G8
-	 YdIHoLW8b2F3MxyGkXhnxAWuQNht5jokLbNowfsOEmTeJqiNPs4NBN/A4Yf6l5mS9eIAS
-	 uiTa9IRVeKgnL8L9yvHZBs0YiZNAM7lQT7PjdhHFeU9NWTEAXGo1mP/EEiGDALms+yg==
+	bh=iDHwk4qrtZeh7jFs0gh5iZW0HYz/IqNcE70IDFQ8REU=;
+	b=jafUafCf9tTJwyrCr4j5Yn68hdwdiiIfJUNphxMBU1TTXH9lBXWTkhw34GcI7TFN72+S
+	 1mXIdUVderqe/NBcnnXK4ZEglpgIY7WbQR/BGv2TnYGogCEWdyX2EnxEMXl54k622taFu
+	 H6algpE/Po2p6ANito5zl9qgPv7q5MZsepKnvo5scZGaSYvGvubY3ue6Qx9L672eHtJGS
+	 hEDIywzucd5v568yKcvif0/WPcA1TG7Dv+bqB4qWHvsTRGr/vUhgcTLHotYoww+HIk2W5
+	 +dbs4W/tazvJMmiWwDQwsdJtqaoFbeTMPLUR42A7x3mt9nm7XcdCKEUhZ1HwpykHGPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=otcaix.iscas.ac.cn;
 	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
@@ -25,22 +25,22 @@ Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42050606A33F;
-	Tue, 22 Dec 2026 02:57:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42050606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6154E606A699;
+	Tue, 22 Dec 2026 02:57:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6154E606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
 Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowADXN0EZ5ylr3nmSAA--.12527S6;
-	Tue, 22 Dec 2026 10:57:33 +0800 (CST)
+	by APP-05 (Coremail) with SMTP id zQCowADXN0EZ5ylr3nmSAA--.12527S12;
+	Tue, 22 Dec 2026 10:57:40 +0800 (CST)
 From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-To: Namjae Jeon <linkinjeon@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>
-Cc: ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] ksmbd: remove lockless waitqueue_active() check after atomic_dec()
+To: Dennis Dalessandro <dennis.dalessandro@cornelisnetworks.com>, Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] RDMA/rdmavt: remove redundant smp_mb__before_atomic() in rvt_qp_is_avail()
 Date: Tue, 22 Dec 2026 02:54:20 +0000
-Message-ID: <179790806011.1290947.7545973987673546199@otcaix.iscas.ac.cn>
-In-Reply-To: <179782946959.3834726.17245384094853828538@otcaix.iscas.ac.cn>
-References: <179782946959.3834726.17245384094853828538@otcaix.iscas.ac.cn>
+Message-ID: <179790806013.1290947.2047155842901001176@otcaix.iscas.ac.cn>
+In-Reply-To: <20261221075408.GD15982@unreal>
+References: <179782992657.3852368.3396930963042413174@otcaix.iscas.ac.cn> <20261221075408.GD15982@unreal>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -52,68 +52,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowADXN0EZ5ylr3nmSAA--.12527S6
-X-Coremail-Antispam: 1UD129KBjvJXoW7KFWUZrW3CryxJw18CFW8tFb_yoW8Ww1Upr
-	4fZFW09r4Fq397Gr48ZFnrZr4Uur1DuF17Gr48C3ZrKa1rtw4qyr18Kr1q9FyDJrn8Gry8
-	AF4DXws8uayUZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmIb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+X-CM-TRANSID:zQCowADXN0EZ5ylr3nmSAA--.12527S12
+X-Coremail-Antispam: 1UD129KBjvJXoW7urWxWrW8KrykCF1fKFWUCFg_yoW8Jw18pF
+	4UXF4ayFZYqa17Aa9rXw42vrWSva17t345GF95K39rZan8t3WxuanYvr47uF1DJrs5A34I
+	vF48G34ku3WUGF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPIb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI
-	8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280
-	aVCY1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
-	AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0E
-	x4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262
-	kKe7AKxVWUAVWUtwCY02Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Y
-	z7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zV
-	AF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4l
-	IxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCw
-	CI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnI
-	WIevJa73UjIFyTuYvjxUk5r4UUUUU
+	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
+	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI
+	8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2
+	jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20x
+	vEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj
+	6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2xSY4
+	AK67AK6r4UMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8C
+	rVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtw
+	CIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r4j6ryUMIIF0xvE2Ix0cI8IcVCY1x02
+	67AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r
+	4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07bY
+	18QUUUUU=
 X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-ksmbd_conn_try_dequeue_request() calls atomic_dec() followed by a
-lockless waitqueue_active() check without an intervening full memory
-barrier. On weakly ordered architectures, the waitqueue load can reorder
-before the decrement and cause missed wakeups.
+The earlier patch proposed replacing smp_mb__before_atomic() in
+rvt_qp_is_avail() with smp_mb(). On closer inspection, the slow path
+already provides acquire ordering via smp_load_acquire(&qp->s_last) and
+the leading smp_mb__before_atomic() precedes non-RMW atomic_read() calls
+where it has no effect on weakly ordered architectures.
 
-Remove the unordered early wake_up() check and invoke wake_up_all() from
-both exit paths in ksmbd_conn_try_dequeue_request(), so the waitqueue
-lock orders the decrement against waiters.
+Remove the redundant smp_mb__before_atomic() call and its comment
+instead of strengthening it to smp_mb(). This is a cleanup only and not
+a confirmed runtime bug.
 
-Found by static analysis and manual code review. Not triggered at
-runtime and not tested on real hardware.
+Found by static analysis and manual code review. Not tested on RDMA
+hardware.
 
-Fixes: 43fb7bce8866 ("ksmbd: fix broken transfers when exceeding max simultaneous operations")
 Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
 ---
 Changes in v2:
-- Unify wake_up_all() on both exits and drop unordered pre-check.
-- Add Fixes tag and restore full maintainer Cc list.
+- Withdraw the full-barrier proposal and submit cleanup only.
+- Rewrite changelog per submitting-patches.rst.
 
-diff --git a/fs/smb/server/connection.c b/fs/smb/server/connection.c
-index 0fcf90b87..6040fcceb 100644
---- a/fs/smb/server/connection.c
-+++ b/fs/smb/server/connection.c
-@@ -373,19 +373,17 @@ void ksmbd_conn_try_dequeue_request(struct ksmbd_work *work)
- 	struct ksmbd_conn *conn = work->conn;
+diff --git a/drivers/infiniband/sw/rdmavt/qp.c b/drivers/infiniband/sw/rdmavt/qp.c
+index 3602b9ff2..201834011 100644
+--- a/drivers/infiniband/sw/rdmavt/qp.c
++++ b/drivers/infiniband/sw/rdmavt/qp.c
+@@ -1910,8 +1910,6 @@ static inline int rvt_qp_is_avail(
+ 	u32 avail;
+ 	u32 reserved_used;
  
- 	atomic_dec(&conn->req_running);
--	if (waitqueue_active(&conn->req_running_q))
--		wake_up(&conn->req_running_q);
- 
- 	if (list_empty(&work->request_entry) &&
- 	    list_empty(&work->async_request_entry))
--		return;
-+		goto wake;
- 
- 	spin_lock(&conn->request_lock);
- 	list_del_init(&work->request_entry);
- 	spin_unlock(&conn->request_lock);
- 	if (work->asynchronous)
- 		release_async_work(work);
--
-+wake:
- 	wake_up_all(&conn->req_running_q);
- }
+-	/* see rvt_qp_wqe_unreserve() */
+-	smp_mb__before_atomic();
+ 	if (unlikely(reserved_op)) {
+ 		/* see rvt_qp_wqe_unreserve() */
+ 		reserved_used = atomic_read(&qp->s_reserved_used);
 
