@@ -1,65 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797974444;
-	b=WuhV0e9OIdYVZgw/s6diRIWqc+pSdW3lUNaWRyfM/CsPFE9rgvp4sXDMlR/waw5ettAN
-	 AZk+EO21Hiy+mfvOZDk9SzvbTfxk90wkkw7CFK7WH751SXSbkBL3XEVOKu/ifQTihnGtB
-	 bvFox4laCmrIs5n6g5VS0nVxurIJHy8pHYMqh/Eve/xh0BQlXdYBQ1b3W6kuJkIBDTyFj
-	 dGjWvFulBphwW4zcDlom6vZ3qsiSPWqpivAOXMeBF3tQgDcymAJ1WkyNNrQTPg3yzz3+M
-	 8qupwZf5GthLL3vqEqzSLi/7IBvXVl1e1upDMY0OJlDQ3rCELiSFHl3Bap7z0nkygxA==
+	t=1797974468;
+	b=w3Y28FJQxG554sITQ3Dp1AvIwK4NBWcCWfIcruB/R/qkMJR0HTPSlc3gcsQg5Y+hhbAH
+	 8VvB1KLD2C0eDoRefOGxUVqrvyDQdRiRtVDyZzVTzABtPyplkj9hz/C9UYL6v3PfRUAD+
+	 8R/XRjpgL3SqPm+PPLLIJkBozNdT5MVg0iO0MPQTenAHrb2jzy9BPvTao3w5YpW8ntkis
+	 6m66PF57qZVC19fdVAeor3EWfOWBG4ojgh6cspjNWdcpFcFGhk5RV2JUpPKMXCxcvG2ts
+	 Hvot9JtHO6FCiUzNvKR/eD5fbA5ev2M6tyhF+tcWyE8IKIU+FG5JkfugZ5KXKd3+/jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797974444;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted:Content-Type;
-	bh=iDgE/4y1LPj60z3UYA4mqClq6My6OxIkD+awZVsIsCE=;
-	b=MElno9KSokmkWZ8YJ4MWgP8kmA8vyNWj01vpxJIdm0rnPvinhFn7QErerW2LdIZSWICk
-	 RN/5Dtb1dIb4FPLudB5RJz7BGxGDerSHjEkkhyfJ1sNXDUXYosywJTh0EPpsfyXwiwCKD
-	 tDB9V+8I5p5m9o4V6CrSPTnC+2gfVTcj+dJPWIAePivSxspCI8QPl33XhkrO6f7jBa5HY
-	 d01qUvjdLdWz+ecJhBeHpEcHwHLblxuyPB/4hBS3VEi04LTO7XucPqEKNnF4JFsF0Vapx
-	 S3bb7xXberNzD+BohMcfpoz+LBYnlcArhK66xNicSmjoBCyge9+9brVUWv12DKdUXMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797974468;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
+	bh=b8cFlflYB47kgC5wlfCaQyWuCAqvObLEptsEDwk1tFU=;
+	b=VzWBd/droXwnmX61bppQVaMX85MM+l4AERcl+lZwNRbjU8AgI/gA+6Z5to9aQyME+4TP
+	 FgqXn3vNjtMoSghdGKZM9t0PFsCx82N3X8zkXGjWsWHBQZDXtsiamv1IW9c36xNQy6Cb4
+	 DlETlYHbvIUzTwrda/eSx3+QeOOWGZrmg5TE3JumyE6gXotP35luZQTy+sKDNxAg/fBix
+	 bEjGOqS8UfetrJWqQ++laxfuSPbybuJSG3HOTjIlFnvsVy8VlZkyCd4v/jRpH24g7KaMV
+	 uT/WPvaRu70Jms2/Pqf5TSUTZrcUQGwPVbAJSrlyOTTMD2AfZFQSVULe2U410A/Q1xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kmn.io;
-	spf=pass smtp.mailfrom=kmn.io;
-	dkim=pass header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail3 header.b=lu4HzZi6;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=i2m36+cY;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CX6vZXA2;
+	arc=none smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DEE7606A682
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:20:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DEE7606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kmn.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kmn.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36EE3606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:21:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36EE3606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail3 header.b=lu4HzZi6;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=i2m36+cY
-DKIM-Signature: a=rsa-sha256; b=lu4HzZi6k/rlDxuYLrPCVktl555oiKqNujaab4InwEAwz+IG0GGHOGUTacqQhOr8uxSGIhDVmP9K6OVvDZv+frUYZuYl29/Blx7WTCv088j81bZO+fTCdimKQFofyhv20tqznz3xVfwzmNfMt6uVqWTic5DQPlN0SvkBUgWq9thn6Gaswd3dJ2dznJcGjlKVkuKPbVxqRDOAJGkbuowL7c+L/YCiVo9CkVfs8EpJnMG4g65pT5INfaUobBRi9ksV0Bgt63RgLjRdsOGMpdbpLTNU3EvdynGU9OxWpBcdrDu2riN/xBQjseh5rrCDAqA5DR6TE9CVpgrEZUcFE+hV6A==; s=purelymail3; d=kmn.io; v=1; bh=93fbA18gW9mKQgMD5iRtt6dN61NRz6lvs/k5cdNsK7U=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=i2m36+cYpoJdOIuILQfkkkx0cMuq8jEe/5dzXMEvVMYeHog3TgF5qi+ummGoYksIJ2Bdupwh6XVnF6o/gDFdNMn3yqLweJYtkOKNLKwA+9wZkYevMbfpGM7bB7kDTaQZnU1LrsaBynpzkSlunJqCr+Eqo0NZzcajUGjc8OaxeZipByrorjYM6VSMJnGU0XMMeUjnv351jcasSHom1eq7sNJEakZYGqOr2rDslYKX2ktGsun9qbIR3InBQvzTnvuhFRW+E4fQJg7A0dc66C6R/VU/lpKPbnvwtBFtXs+F4gwvvqOXSIL2+i9+MlqL5ILvsf6ayTNj14uRoGmIYxTnfA==; s=purelymail3; d=purelymail.com; v=1; bh=93fbA18gW9mKQgMD5iRtt6dN61NRz6lvs/k5cdNsK7U=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 79623:10953:null:purelymail
-X-Pm-Original-To: linux-kernel@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -598162944;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Tue, 22 Dec 2026 21:20:27 +0000 (UTC)
-From: Alexander Kamanin <alex@kmn.io>
-To: Patrik Jakobsson <patrik.r.jakobsson@gmail.com>,
-	dri-devel@lists.freedesktop.org
-Cc: maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	Dan Carpenter <error27@gmail.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/6] drm/gma500: don't tear down an Oak Trail HDMI I2C bus that never probed
-Date: Wed, 23 Dec 2026 06:20:13 +0900
-Message-ID: <20261222212018.3011767-2-alex@kmn.io>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261222212018.3011767-1-alex@kmn.io>
-References: <20261222212018.3011767-1-alex@kmn.io>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CX6vZXA2
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-92106d5371dso15070616d6.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:21:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797974467; x=1798579267; darn=vger.kernel.org;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=b8cFlflYB47kgC5wlfCaQyWuCAqvObLEptsEDwk1tFU=;
+        b=CX6vZXA2tA+gRp0ePFul+XUMTmZJ/dZ+yroXyxuDZELXYUmzl9S4j7O0EDX9Fi1jab
+         +wNxu3NEyh+/KAar6fuxmTJV/g+k5b35ugGfbDpAjW7SSxqDHk44xvYCs5IttgZ77Mk7
+         FIth60JTGDribc9UYr42+FmmDNS9o0N2aYblXkqa39M2K9Kv18zlHogz08/smNF2mW0D
+         8jZ8bwv12B1aHUVNyS7qw2Gq2RK1Q1CSfg6cMzPQJgJzPd1Rxnwnr0U7BaMlT035shOI
+         Y78fnemyLyF6UXBa3UCg5QictJ35NalO7XuJklialIg7e3MROeFWG/Y24A/4t0tVa9bp
+         B5xA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797974467; x=1798579267;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=b8cFlflYB47kgC5wlfCaQyWuCAqvObLEptsEDwk1tFU=;
+        b=THorZR4ycmkx+bpLW8RuqP6Ln0CFBOUqe/RA0RB3gy/tjBZ1Jwp42OsUjB7oQdzQlR
+         pNVnIoAExUsNDgGIkMwkYrrBo8ucPPvabTipBOc6MI8Shrqo5U4cLqmKAg1VJYtW4pz+
+         MnBDCi4oWLvbxe5wM2pta4v/KXstR/9IH/jkqjEr+FWtgUlSsq1t62nWJgPUoZcfum9H
+         BwlYmV9BpcQ41ssCI7/GuNXF3ZgYi5MYzslxIs2w+fWq9kNAIKCathiHI3mRB42KGL9A
+         3k7en+0I15MoZNok/Ucx6Wdc4lDm9+NZrCaZ13ja6fHjNzrMhuIHiR7h5HdVMlWYNxjI
+         HbCw==
+X-Forwarded-Encrypted: i=1; AL+hErHBvtJeGe6MYFmpjSNSM6cms/yHnPZ7zfb7fCgVAm9N3nfWDc/eL+Sp1Moc8xu5UHigaYrBD3oGuY2JDDM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHgLtpLcAAFhe1u6L1Twrgcl0PW2n8focOfkbFjBCDZTZaLcNHw
+	EjUl/RqkyOauxekrzVj/rUE/jUiEKvxcYZcJza0fST9+SZ/una+wDEjq
+X-Gm-Gg: AZFdTZcyHgtw/UX2xjuSOvM9RIKC/IZT6mT+hohW8m29y+Ij00gRCA3nXqIdiCXBKns
+	eDUkN11uTx5iEVYCxZ10Gl2qRh7TRxclRBmaNsYmZWJxbroOzV+/xIe/Wr8ojFhtuXG/r14CJrx
+	8gLQ5OJXb2fQBr9dVxTERs11RJ/m68iARSnXzUHdSm/mSfWeBON6bbrNnFCmBFGr2AuB7ifOZLO
+	C0py8fT0j9SnmG4oCp3JztsBaS7+FOVN6eCdl+fEtPlMZ+sO68UmeWaihFKgoLUpdokvvh6CYJR
+	3MoeqJAyqQ5nybIBvwLCuhHdcVcVchYACGr+KQCXo6R+EbUXzUrQqI3igml+t/va9EfrBlAGRbm
+	ZZJyRcnxOm1x67NZfLCcUNS3hcYKpCbLJVE3Np3sOPbmPuNxPjDAcXG5RgNxpXe+S4raSbmng9g
+	X8yO7FSShq6IIj7pPXnZpljs5i71riVY66esd9twAEuonoCQ7yflvqNKXOYL63cipqdQyF7OsZC
+	GuvnipZuEKRiSk8PuE2e7ZUCpuax6Po/diuMor1wN4RWaX6dRIkn2xKdt01aTbIxQH7/6vtuP02
+	pooCAxSNaBv0b0e+1UHg9Eq8jBFXlRE8Dn1r
+X-Received: by 2002:a05:6214:509b:b0:924:96fc:b148 with SMTP id 6a1803df08f44-9249d048c6dmr80774836d6.29.1797974467091;
+        Tue, 22 Dec 2026 13:21:07 -0800 (PST)
+Received: from localhost ([2620:10d:c091:500::5:ae6])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92478e771dbsm85426626d6.14.2026.12.22.13.21.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 13:21:06 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,82 +87,71 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 16:21:05 -0500
+Message-Id: <DNRKR6RLQVSH.KNPWAUBROKCG@gmail.com>
+Subject: Re: [PATCH iwl-next v2 11/14] idpf: psp: add support for psp tx key
+ deletion
+From: "Daniel Zahka" <daniel.zahka@gmail.com>
+To: "Stan Iliev" <stani@google.com>, "Tony Nguyen"
+ <anthony.l.nguyen@intel.com>, "Przemek Kitszel"
+ <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>,
+ "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Paolo Abeni" <pabeni@redhat.com>, "Andrew Lunn" <andrew+netdev@lunn.ch>,
+ <intel-wired-lan@lists.osuosl.org>
+Cc: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "David
+ Decotigny" <decot@google.com>, "Madhu Chittim" <madhu.chittim@intel.com>,
+ "Emil Tantilov" <emil.s.tantilov@intel.com>, "Sridhar Samudrala"
+ <sridhar.samudrala@intel.com>, "Brian Vazquez" <brianvv@google.com>, "Li
+ Li" <boolli@google.com>, "Alexander Lobakin"
+ <aleksander.lobakin@intel.com>, "Daniel Zahka" <daniel.zahka@gmail.com>,
+ "Willem de Bruijn" <willemdebruijn.kernel@gmail.com>, "Kees Cook"
+ <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ <linux-hardening@vger.kernel.org>
+X-Mailer: aerc 0.21.0-threadmapfix
+References: <20261216102331.1525250-1-stani@google.com>
+ <20261216102331.1525250-12-stani@google.com>
+In-Reply-To: <20261216102331.1525250-12-stani@google.com>
 
-The Oak Trail HDMI I2C adapter asks for the fixed bus number 3, but
-gma_intel_setup_gmbus() has just registered its adapters with dynamic
-numbers and normally owns that number already.
-i2c_add_numbered_adapter() then fails, and so does
-oaktrail_hdmi_i2c_init(). Its error path frees the hdmi_i2c_dev and the
-IRQ but leaves hdmi_dev->i2c_dev pointing at the freed memory.
-oaktrail_hdmi_i2c_exit() does not know about the failure: it frees the
-hdmi_i2c_dev a second time and frees the IRQ again.
+On Wed Dec 16, 2026 at 5:23 AM EST, Stan Iliev wrote:
+> Add support for deleting TX keys from the SADB:
+> - Introduce VIRTCHNL2_OP_PSP_DELETE_KEYS (562) and
+>   struct virtchnl2_psp_delete_keys_request/_response.
+> - Add the delete queue, filled by idpf_psp_queue_delete(): a list of
+>   the TX keys whose SA index (hw_idx) must be deleted, which holds a
+>   reference on them. No deletion is queued during a reset or remove,
+>   as the SADB is flushed then.
+> - Implement idpf_send_delete_psp_keys(), which deletes up to
+>   IDPF_PSP_DELETE_KEYS_MAX (1018) SA indexes per request:
+>   - the SA indexes of a request the CP failed, e.g. because of an
+>     invalid SA index, are retried once each on their own;
+>   - only the num_sa_indexes_deleted SA indexes of the reply are
+>     removed, the others are counted as lost;
+>   - a request that timed out is not sent again, as the CP may have
+>     processed it: its SA indexes are counted as lost. A late reply,
+>     passed by libie to idpf_recv_event_msg(), moves the deleted ones
+>     to removed, at most the SA indexes counted as lost. A late reply
+>     received while a request is in flight may be the reply of that
+>     request once it timed out: the SA indexes beyond the ones counted
+>     as lost are held back, and counted once the request settled if it
+>     timed out. The counters are reset under del_lock, as the mailbox
+>     task runs during the core init;
+>   - a request that couldn't be sent is queued again.
+>
+> Signed-off-by: Stan Iliev <stani@google.com>
 
-On a Fujitsu STYLISTIC Q550 bus number 3 was taken in every boot
-tested, and the first unload warned "Trying to free already-free IRQ".
-With slab_debug=3DFZPU the unload also reports the double free. By then the
-object had already been reused elsewhere, so the second kfree() can free
-memory that belongs to someone else:
+Acked-by: Daniel Zahka <daniel.zahka@gmail.com>
 
-  BUG kmalloc-64 (...): Object already free
-  Allocated in kernfs_fop_open+0x2e0/0x3b4
-  Freed in kvfree_rcu_bulk+0xda/0xe8
-  Call Trace:
-   kfree
-   oaktrail_hdmi_i2c_exit
-   oaktrail_hdmi_teardown
-   oaktrail_teardown
-   psb_driver_unload
-
-Clear the pointer on the error path and skip the teardown when it is
-NULL. Also free the IRQ before the hdmi_i2c_dev, which the handler
-dereferences.
-
-Fixes: 15ccc39b3aab ("gma500: clean up error handling in init")
-Fixes: 1b082ccf5901 ("gma500: Add Oaktrail support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alexander Kamanin <alex@kmn.io>
----
-
-Notes:
-    The fixed number itself is left alone: nothing uses this adapter today,
-    oaktrail_hdmi_get_modes() returns a built-in EDID. The path where the
-    adapter does register could not be tested, because it never does here.
-
- drivers/gpu/drm/gma500/oaktrail_hdmi_i2c.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/gpu/drm/gma500/oaktrail_hdmi_i2c.c b/drivers/gpu/drm/g=
-ma500/oaktrail_hdmi_i2c.c
-index a780643f25aa..24fee0b8028a 100644
---- a/drivers/gpu/drm/gma500/oaktrail_hdmi_i2c.c
-+++ b/drivers/gpu/drm/gma500/oaktrail_hdmi_i2c.c
-@@ -325,6 +325,7 @@ int oaktrail_hdmi_i2c_init(struct pci_dev *dev)
- free_irq:
- =09free_irq(dev->irq, hdmi_dev);
- free_dev:
-+=09hdmi_dev->i2c_dev =3D NULL;
- =09kfree(i2c_dev);
-=20
- =09return ret;
-@@ -336,9 +337,11 @@ void oaktrail_hdmi_i2c_exit(struct pci_dev *dev)
- =09struct hdmi_i2c_dev *i2c_dev;
-=20
- =09hdmi_dev =3D pci_get_drvdata(dev);
--=09i2c_del_adapter(&oaktrail_hdmi_i2c_adapter);
--
- =09i2c_dev =3D hdmi_dev->i2c_dev;
--=09kfree(i2c_dev);
-+=09if (!i2c_dev)
-+=09=09return;
-+
-+=09i2c_del_adapter(&oaktrail_hdmi_i2c_adapter);
- =09free_irq(dev->irq, hdmi_dev);
-+=09kfree(i2c_dev);
- }
---=20
-2.56.1
-
+> ---
+>  drivers/net/ethernet/intel/idpf/idpf_psp.c    |  44 ++++
+>  drivers/net/ethernet/intel/idpf/idpf_psp.h    |   3 +
+>  .../net/ethernet/intel/idpf/idpf_psp_def.h    |  30 +++
+>  .../ethernet/intel/idpf/idpf_psp_virtchnl.c   | 240 +++++++++++++++++-
+>  .../ethernet/intel/idpf/idpf_psp_virtchnl.h   |   1 +
+>  .../intel/idpf/idpf_psp_virtchnl_def.h        |  17 ++
+>  include/linux/net/intel/virtchnl2.h           |  30 +++
+>  7 files changed, 364 insertions(+), 1 deletion(-)
+>  create mode 100644 drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl_def=
+.h
