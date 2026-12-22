@@ -1,61 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.243.8.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797976861;
-	b=iTGJVLf1XWRd++jYMWggFWA1pPWOF91N5vzHPIp/fDc0Kjq/D2rPSl5qkFRb8AyMkwCR
-	 0+7595rFv7whHRaw1XsFAFU2lJxOL9gPpyLcjXBNQFLAvR6Ug7pNwRwbBgvS6h2nWaHZx
-	 PWgIUkTeN++UEDuhssioMrr3aIB+m3Z1rIxGmxnJU+opNqvs+/K5U60wEosZjOrRek5i9
-	 1FWms0V0QQcVAP+s+qmx1Z0wFHOAQWUiVH9aNSTyWUNUXvZ/bAX/i3d92aVbOcazDKesO
-	 vF7mo6XwLgpHoIjADbv4iFQnBr42hbDtXCt4S+2jXg1g2Ek9tdzgNzIDnND3Bv+qzrQ==
+	t=1797976925;
+	b=NqHA7pjbPOrciJ5JfdC0lr3FXykHf2C4+zPIbux5lTomiDHUZtMahQUNEbzri+vFmEVn
+	 s5S5G4wLD2hxX43Rn/n3XndiVQLyTj8Mi4WSGypzMJXUV49U5wQHus5xofxSzkWnYG7Br
+	 wvQ/rQPuOPyb21bZdtLYoo7rZaItFiKoezOGyf5DjJic8HDrkKrIVUAy3mtcQpK+iAgZk
+	 kk0J1JNMEQWjymdpREHL5pn0PF+1vrwcB/FFwsiJzwKTVkWoxvcOWncb+GvyRKXWjo/Tg
+	 WTJR8FVurymWhRFuZh8JX7QoFwph+IAlqyZNHDNE8NjJ8ZV2XWhGhe+SwwdWpf4rRew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976861;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=wYHYBbLo2TPFL9Os2BP6cLuic5i+IoLF2mf860yMyds=;
-	b=yqHupI2b0sDpUFATDxJ1sWTyJQnGW+cQ54wZnfwHvELhavviJs0iDnvvM6IiiGmE+b3y
-	 pz5qaIwJcOB5aceWFtsFm7xSRIanyr3AEolo1T8uqNijKtw8DGgj9So0ZOd2prEpqsVMZ
-	 AonMjWGCK2ns+MquIRnX62msbURiDrvptchet5Du+kG7uT9St2+dtSWwM06DTcWO12Qw3
-	 p+Za3aGG5gnh58IOQFuUOmd0Bd3H0MbdaV47y26m0rRaq+YSnzZKPvV5yqHbi4Afr2fdr
-	 eNuiX2c5ozy8herduBGgc7U//10CLWSKt2CFPsSBLrMfJ5StA5p9zQK0hJ5kCbQ61SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976925;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Organisation;
+	bh=BZu0qoaC3xQuZ6ya/kRl/UBEc0XRfXkSjMmWJlOClmk=;
+	b=GnndHMn2ac7ukxUD2Do1OZ+hRIMTmwSY6r8tJvK2pxoEEyekjeedxk2R7CDQjqpF+yyA
+	 eBsOWaXFEwYVIqybb09kK8h2H17DI77ptbJ4SszwrjdNKazV6egpEz7cJrWlxjHbTFw27
+	 RzpV4tdX3ru/ALUcsSgWznDv6MmCE+yKZPTC/WnYbkM/wYlphhzOgFHh69nAOnTXjocwA
+	 9Ls8vZWNc3Oz8rFNDc3ADfMIkKZ7Q4NgCEyvm3LLT3Qe9sEzWMq90Ls7eewVHPlRdgkcm
+	 6nSiADNgTnCdMpyDkAMGubzHa2fqu5AWktxe6i5pswCQk1OuPWPsb5vJfbCiCS5HJ9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=KvRhhnKd;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=fr.zoreil.com;
+	spf=pass smtp.mailfrom=fr.zoreil.com;
+	dkim=pass header.d=fr.zoreil.com header.i=@fr.zoreil.com header.a=rsa-sha256 header.s=v20220413 header.b=NzYg2Ipc;
+	arc=none smtp.remote-ip=92.243.8.30
+Received: from violet.fr.zoreil.com (violet.fr.zoreil.com [92.243.8.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 480F9606A31A;
-	Tue, 22 Dec 2026 22:01:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 480F9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FBA8606A31A;
+	Tue, 22 Dec 2026 22:02:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FBA8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fr.zoreil.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fr.zoreil.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=KvRhhnKd
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=wYHYBbLo2TPFL9Os2BP6cLuic5i+IoLF2mf860yMyds=; b=KvRhhnKddV0qpP764iAaMzHsQ0
-	T+pamG51l1KJr0tc0ehbfKBhCzLagPupzhk0gJL50zOEXTawdzI5ARh1BwEB0edVOjZyLUlj4STgv
-	/8TqMeMEeb0Cz9m982pizqdV+y+wRnl0FkaVztnqSmyLptO3o7TH2Y6t9p7Y7w2qtKKg=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xg7ug-006dme-O3; Tue, 22 Dec 2026 23:00:54 +0100
-Date: Tue, 22 Dec 2026 23:00:54 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Luyao Bai <bailuyao1997@gmail.com>
-Cc: Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: dsa: mv88e6xxx: free IRQs when g2 watchdog
- setup fails
-Message-ID: <3f837e25-9158-45bc-a305-53d65550bd38@lunn.ch>
-References: <20261222215135.2691026-1-bailuyao1997@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=fr.zoreil.com header.i=@fr.zoreil.com header.a=rsa-sha256 header.s=v20220413 header.b=NzYg2Ipc
+Received: from violet.fr.zoreil.com ([127.0.0.1])
+	by violet.fr.zoreil.com (8.17.1/8.17.1) with ESMTP id 6BMM1Xs5762299;
+	Tue, 22 Dec 2026 23:01:33 +0100
+DKIM-Filter: OpenDKIM Filter v2.11.0 violet.fr.zoreil.com 6BMM1Xs5762299
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fr.zoreil.com;
+	s=v20220413; t=1797976893;
+	bh=BZu0qoaC3xQuZ6ya/kRl/UBEc0XRfXkSjMmWJlOClmk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=NzYg2Ipc9WBOFX901ZpBGZGlcJeCqjK9vMtpz0+HrBK/ZjCZ9UGCb3tJExm9eRiMV
+	 u5hCiVLWIdopgq0PqlogPxxBO/4+33Cko8MLESkREz0DGyhJV5/vv9tTXZf1tpcS9E
+	 vqSXZ1j2Q6qRUrl4qCPo8YW6Y9KMwBdcOGAWU6Wk=
+Received: (from romieu@localhost)
+	by violet.fr.zoreil.com (8.17.1/8.17.1/Submit) id 6BMM1XcW762298;
+	Tue, 22 Dec 2026 23:01:33 +0100
+Date: Tue, 22 Dec 2026 23:01:32 +0100
+From: Francois Romieu <romieu@fr.zoreil.com>
+To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+Cc: Jedrzej Jagielski <jedrzej.jagielski@intel.com>, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2] net: sis190: replace smp_rmb() with
+ smp_mb__after_atomic()
+Message-ID: <20261222220132.GA762178@electric-eye.fr.zoreil.com>
+References: <179782946958.3834726.1650924786462437855@otcaix.iscas.ac.cn>
+ <PH0PR11MB59027BCD57E54E92FE0BBDD1F0592@PH0PR11MB5902.namprd11.prod.outlook.com>
+ <179790806013.1290947.7903106532099804083@otcaix.iscas.ac.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,31 +69,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261222215135.2691026-1-bailuyao1997@gmail.com>
+In-Reply-To: <179790806013.1290947.7903106532099804083@otcaix.iscas.ac.cn>
+X-Organisation: Land of Sunshine Inc.
 
-On Tue, Dec 22, 2026 at 09:51:35PM +0000, Luyao Bai wrote:
-> mv88e6xxx_g2_irq_setup() requests the threaded handler on
-> chip->device_irq and then returns the result of
-> mv88e6xxx_g2_watchdog_setup() directly. If the watchdog setup fails,
-> the device IRQ stays requested and the G2 IRQ domain and its mappings
-> are not removed. mv88e6xxx_probe() then goes to out_g1_irq, which
-> skips mv88e6xxx_g2_irq_free() and disposes the G1 mapping of
-> device_irq while the G2 handler is still attached to it.
+Yang Wang <wangyang25@otcaix.iscas.ac.cn> :
+> In sis190_start_xmit(), the queue-stop check executes netif_stop_queue()
+> followed by smp_rmb() and a re-read of tp->dirty_tx. Because
+> netif_stop_queue() sets the stop bit via an atomic RMW while the
+> following read is ordinary memory, a store-load ordering barrier is
+> needed rather than smp_rmb().
 > 
-> mv88e6xxx_g2_watchdog_setup() has the same problem one level down: if
-> the irq_setup() register write fails, the watchdog IRQ it just
-> requested is not freed.
+> Replace smp_rmb() with smp_mb__after_atomic() to match the standard
+> Dekker queue-stop protocol.
+> 
+> Found by static analysis and manual code review. Not triggered at
+> runtime and not tested on sis190 hardware.
 
-If a register write fails, you are lost, the hardware is dead. You
-don't really need to worry about unwinding, whatever you do is not
-going to work, the hardware is dead.
+I am not completely convinced.
 
-With this in mind, should we care?
+Can one of your analysis tools send a sample of real world generated
+machine code exhibiting a plausible inversion of netif_stop_queue and
+netif_wake_queue ?
 
-> Reproduced in QEMU with a test module that provides a software MDIO bus
-> answering like an 88E6352 and fails the write
+The barriers are here to sync the indexes read/write between different
+contexts.
 
-You must be board if you are modelling dead hardware. Please find some
-other way to entertain yourself and don't waste our time.
+smp_mb_after_atomic may be needed if some queue operation could be
+missed between different cpus but it would be a different problem.
 
-      Andrew
+-- 
+Ueimor
