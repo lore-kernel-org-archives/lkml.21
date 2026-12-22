@@ -1,45 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797904195;
-	b=AR1iT7enn2aKB+o/grOGACuXNJTTtZRKDSlvmXxLkipxucRBJ8FWjneXLYVTvRZK0ggm
-	 WLiaTmINEirL/P2fdMcBGk0N/+b9hbxl1N/vUW+r6dwuXr/zA+8iChy2wJsOZCVd+Np9q
-	 nab8Vpii44G3nabLOY9xwAI76mC5Ez0cLtnxG6xZedlA+W17ZLOfKpHnfWAkKjsEV9bOS
-	 LuVg2UrKdiue/ugVDe6HS2priIZYmD9MIIJJgfNPwr33MLh0Ky4cb9Ze2EE6pdSQw3WiK
-	 pqeMSycC6IaASh5melF11Q8tYQuMff24nXW5sMQuJrZGuOHqYng+htkzbgvbjltGtRw==
+	t=1797904322;
+	b=brsjSyekqYQyUKi1nKF6jZXfnjBoKwyfDf3PeLxfyI2qfcHGGVZJ18d9zuwIPcGzNpCj
+	 cvVgcPmKlQ8St8UVtxtFAFJcLw5VlSCM1MTqUS4sWq8LARpZRHEmIjZKycz3Bu5jEt6ge
+	 huZ+doNn6KdV0dWMbXxpROFC3O0jYd8IC3yqG+8typi3nONwDFk4dU0jEi4gZ3AG9tqMW
+	 Hr5+nuhTv84wcCF3N408D92kvPFMBEXEifzkegwCdOUWd6Gzx3MI6A5JzA+y40C4F9Ojn
+	 tIc8HaFKE4R6t3/6MkQRm6ZEQLe35xjEU47PXCoualWnHug/xhq99Q9+ANAk0+YuwQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797904195;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mt3NMdZpRg37cgTE6HTYlZf0z5TDP0ZOqgzoq0YKFfQ=;
-	b=qkSxX6dB5Dov9p+JLBILPPEoVjgHw5/yuF7C/aihgSR9Q0wVv/1jfsKGlchQb7kHgUl5
-	 GQvLzYKpl/3aeSJtcx+ha2jl4IRJ2QqLW8w/nOhPNUrpAHpUr4KR2a8OO82ldu5NtGfMf
-	 xd38klvwr/SQf9Z/pqUQwL7vxDul1Y/73/otOCo65+C0qiYby8XWLiOMnFpXUnUOIFWQ8
-	 e398n8D5cFjU7lWpXFW0tPzCwt1JyewHrIvFnb5YEyrt1Sd4wNgz0ix4mX0qd8C8Ksh4s
-	 +UCVQWI3vDBzlV87CFXgFLrUNxwMP/SMeq7VPgxEntJBfVrMJWx3grKJBaOnHq7BiGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797904322;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=gC2Jkzia32MLk8joD0qcTHguZUh5XNiU+De9ZLOGuoE=;
+	b=074lFkUIa+GJRZbbyBhZO5/KVysNU6ELT+nHlfVtSZ3byEGYIpe7kFgJ97xeJrawIB0Z
+	 emXGZ8hywNQPXckOamq5OZrfVObeqLPIRlv/qOFCfdwUGNoNHW9MFFXYCmUbB9bsAW4C6
+	 jWj2gs6C817TwVkYAxXjJY0DfavE1vR2bbny0ReRmgJ+ZecP2VLbsyMev5FKX7an3UwUM
+	 trr4Uxbi+OlUIPQqW2HnDLbDUjvjrINElz6SMEQFZMwqFdwBUORU/t9AY8eLU2ebZhfwf
+	 tHAwy3Bv0LfH8M465pgzHz2hthIqRo3R3zm65wYhIDqqz86yhj5nuPNkLCSoclk+pTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IOKri5Ep;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=semi.ac.cn;
+	spf=pass smtp.mailfrom=semi.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.21
+Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56DD4606A68E;
-	Tue, 22 Dec 2026 01:49:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IOKri5Ep
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4D751F000DB;
-	Tue, 22 Dec 2026 01:49:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797904195;
-	bh=mt3NMdZpRg37cgTE6HTYlZf0z5TDP0ZOqgzoq0YKFfQ=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=IOKri5EpSrCLIYssLrN4KxGFco1FT1Sn5S/TOqipuXwVLu5hwzOrvJ+XxMXr+M6v7
-	 w1ikLHMMazktCiVj3piW3PbBnuP/VEmwWZHkINU/7uvEDfNxONU4+e/J7rFDhtJnly
-	 3WMorCFe/NBemMSzLKbqccDavRSzR76KqfmX0R0rqTwC32yMkDei3HVtX2Gc+ZiN8p
-	 Tugb3An/fmRY6/8Rn0+6DMn9F3rbUWTWCCtOQWKOqvYSdI+5iPffoDxvp5K80seTvM
-	 G9DpEMqkKi0a/9iHidfS0XXDwsTApu0WQr8ZTI22ZyIrrmHB3JfkHGYAOnGgJjrPmf
-	 1AspjDz9NJhkw==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF05606A334;
+	Tue, 22 Dec 2026 01:52:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BF05606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=semi.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=semi.ac.cn
+Received: from localhost.localdomain (unknown [159.226.228.94])
+	by APP-01 (Coremail) with SMTP id qwCowAAn8O+x1ylrlGeJAA--.61410S2;
+	Tue, 22 Dec 2026 09:51:53 +0800 (CST)
+From: Gaobin Huang <huanggaobin23@semi.ac.cn>
+To: nvdimm@lists.linux.dev
+Cc: djbw@kernel.org,
+	vishal@kernel.org,
+	dave.jiang@intel.com,
+	alison.schofield@intel.com,
+	iweiny@kernel.org,
+	linux-cxl@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] libnvdimm/bus: flush async registration before kill_device() in ND_SYNC
+Date: Tue, 22 Dec 2026 09:51:43 +0800
+Message-Id: <20261222015143.80524-1-huanggaobin23@semi.ac.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,62 +56,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v9 18/18] iommufd/selftest: Add test to verify iommufd
- preservation
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Samiullah Khawaja <skhawaja@google.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
- Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- David Woodhouse <dwmw2@infradead.org>, YiFei Zhu <zhuyifei@google.com>, 
- Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>, 
- Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, 
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
- Pratyush Yadav <pratyush@kernel.org>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>, 
- David Matlack <dmatlack@google.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Pranjal Shrivastava <praan@google.com>, Vipin Sharma <vipinsh@google.com>, 
- Ankit Soni <Ankit.Soni@amd.com>, Nicolin Chen <nicolinc@nvidia.com>, 
- John Starks <dev@jstarks.net>, Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261214011648.1324877-19-skhawaja@google.com>
-References: <20261214011648.1324877-1-skhawaja@google.com>
- <20261214011648.1324877-19-skhawaja@google.com>
-Date: Mon, 21 Dec 2026 20:49:44 -0500
-Message-Id: <179790418429.2593083.339981878881971807.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=666; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=waWrdRQlHEQjHS4odXxKJzzepNCHzljzGUAP1e5SVpY=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKdc7TBJedUPDOAbg4J83BtHjYAx5bmjKiqtCf
- OX3Ng9navCJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaynXOwAKCRC7dyhM23N6
- 3lRfEAC4QFowbIJ1VDzEmhhfwOwuVfI62mRFr2YgLe9oJTh1rZnz2K0CpSb1+Z+FcB7LeFrG2kP
- EdfDllHvX9Th/EC+ZQGhAiiWrEn8H4XUVjwsKhLxwIkBNXiXLisprFCJGOtT9vs77atPkQu3HPJ
- 5mO631Ukpy4uSqK2yZIusvCT9nnm7WgyH/hgPj9jXxTovwkyjjTV6f6ZjDkreLQZjsyfZaaHyhv
- 3oxTyiuyn1eagqJrvN0cShsPYfyTciMH+WvG8ku/wM2vTyTiZbqGS/AAIaMVeAoAe1yaUwWDx3j
- F2/adb8DUw6Gyq4tDHdc/dUTBx8RLkB29B5lE/6RiV4Ir2FPK7vO35iWrTqV0BN5/O3NJmW5nXb
- 9Ydsw+cs/tZ70yxBoS29sQW9nP6KmuTcmCG19tuVtxpHuwibgJABi2fgFJW8GnNvyLaJVbPlyiK
- BL6ajmfHMKr29w/8kWjSH0j0Lp/bX88cLY/BhIrMfN/uM/aWWneYS8zA0jJqOQtbyY402U0k3Y3
- 2ZKMQm+I3zM2hm9isFe4j3M9Z2PxxEo8WSiPbhD7a0XEpotJROIhAKQU4kdeNZWssptOUtqCqdp
- 533lny99w0P5iRUg3brWEpXfp7mERLz0V0wIIPepGYmhFwJsy9ed+BmmPWXaweqJ+k4szZhT/bA
- CKdbswjS96rxwIg==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qwCowAAn8O+x1ylrlGeJAA--.61410S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxGrWUCryUZrWktr43WFWDtwb_yoW5Zw15p3
+	45Ja45GrWvgr4kua1xZrWxZFyru3WIkw4rZrWrt34Ikr95Jr90yrWFqFW7Xay8ArW7CF10
+	vr9xtrsYkr4UArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6w4l42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJbIYCTnIWIevJa73UjIFyTuYvjxUgYFCDUUUU
+X-CM-SenderInfo: xkxd0wxjdruxrqstq2xhplhtffof0/1tbiBgUJDGsp1fEGYwAAsF
 
-On Mon, 14 Dec 2026 01:16:48 +0000, Samiullah Khawaja <skhawaja@google.com> wrote:
-> Test iommufd preservation by setting up an iommufd with a HWPT and
-> preserving it across live update. The test takes the VFIO cdev path of a
-> device bound to the vfio-pci driver, binds it to the iommufd and attaches
-> it to the HWPT that is marked for preservation. It also checks that the
-> iommufd can't be preserved without its memfd or with hole-punched pages.
-> 
-> Add IOMMU_TEST_OP_LIVEUPDATE_PRESERVE_DEV to preserve the device, since
-> the vfio cdev preservation is not available yet.
-> 
-> [...]
+nd_device_register() schedules device_add(dev) asynchronously on
+nd_async_domain after device_initialize(dev), leaving dev->p == NULL
+until nd_async_device_register() runs device_add().
 
-Acked-by: Pasha Tatashin <tatashin@kernel.org>
+In nd_device_unregister(..., ND_SYNC), kill_device(dev) is currently
+called before nd_synchronize():
 
+	device_lock(dev);
+	killed = kill_device(dev);
+	device_unlock(dev);
+
+	if (!killed)
+		return;
+
+	nd_synchronize();
+	device_unregister(dev);
+
+If a parent tears down a newly created region or child device before
+nd_async_device_register() has executed device_add() (for example,
+binding and immediately unbinding a CXL PMEM cxl_region, which calls
+cxlr_release_nvdimm() -> nvdimm_region_delete()), kill_device()
+unconditionally dereferences dev->p->dead while dev->p is still NULL:
+
+	BUG: KASAN: null-ptr-deref in kill_device+0x4b/0xa0
+	Read of size 1 at addr 0000000000000108 by task sh/103
+	Call Trace:
+	 kill_device+0x4b/0xa0
+	 nd_device_unregister+0x58/0xc0
+	 nvdimm_region_delete+0x26/0x30
+	 devres_release_all+0xfb/0x150
+	 cxlr_release_nvdimm+0x73/0xb0
+
+Flush pending async registrations with nd_synchronize() before calling
+kill_device(dev), holding a temporary device reference across the
+synchronization in case a concurrent ND_ASYNC unregistration releases
+the device.  Also guard kill_device() on dev->p in case asynchronous
+device_add() failed before initializing dev->p, and synchronize again
+if another thread already claimed the kill state via ND_ASYNC so
+ND_SYNC still returns only after unregistration completes.
+
+Fixes: 8aac0e233891 ("libnvdimm/bus: Prevent duplicate device_unregister() calls")
+Cc: stable@vger.kernel.org
+Signed-off-by: Gaobin Huang <huanggaobin23@semi.ac.cn>
+---
+Tooling note:
+Surfaced during automated QEMU/KVM lifecycle testing.  An AI coding
+assistant helped draft the initial analysis, patch, and changelog;
+I reviewed all code changes and verified the fix under KASAN+LOCKDEP
+in KVM.
+
+ drivers/nvdimm/bus.c | 24 +++++++++++++-----------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/nvdimm/bus.c b/drivers/nvdimm/bus.c
+index 45b7d75..3189c58 100644
+--- a/drivers/nvdimm/bus.c
++++ b/drivers/nvdimm/bus.c
+@@ -571,21 +571,23 @@ void nd_device_unregister(struct device *dev, enum nd_async_mode mode)
+ 		break;
+ 	case ND_SYNC:
+ 		/*
+-		 * In the sync case the device is being unregistered due
+-		 * to a state change of the parent. Claim the kill state
+-		 * to synchronize against other unregistration requests,
+-		 * or otherwise let the async path handle it if the
+-		 * unregistration was already queued.
++		 * Flush any pending async registration so dev->p is
++		 * initialized before kill_device() inspects it. Hold a
++		 * reference across nd_synchronize() in case a concurrent
++		 * ND_ASYNC unregistration releases @dev.
+ 		 */
++		get_device(dev);
++		nd_synchronize();
++
+ 		device_lock(dev);
+-		killed = kill_device(dev);
++		killed = dev->p ? kill_device(dev) : false;
+ 		device_unlock(dev);
+ 
+-		if (!killed)
+-			return;
+-
+-		nd_synchronize();
+-		device_unregister(dev);
++		if (killed)
++			device_unregister(dev);
++		else
++			nd_synchronize();
++		put_device(dev);
+ 		break;
+ 	}
+ }
 -- 
-Pasha
+2.34.1
 
