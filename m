@@ -1,62 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797900831;
-	b=raX1oFvDXMrIMCNIzaRA3w5QA6KBG07qc7UZukgfk2zAmXOy5IKkiZxsS+1n/nvTqlJU
-	 p3U2L5NYGzgMzV/lg1TSMjZdvMt8pZ44dw3LuH/GNtqPEx2iTSTtGGYTTMPfmG1kHNmA/
-	 47JvwqYn6y7ufZfftp8ftan/QHQsrAt5hGjtNNXFRguyR4dBCAXEXoApG8YJh7Wnl09F1
-	 NSeNqT5JGON28ICKkSP6tMY135VQx/Ogb93JjY2cCSnJzQ0HYMVLlE6X6Ww8gt5IUN4H7
-	 qK8IXV1Y3WpPCNqVmik0Vr62LigWWlVZsf4+KXDMPHBzsglEgGhOGcai7Wu8SHFj7IQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797900831;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=7HLA4NXa8oPG+czia+AxeiQmH6Tw3VjI/wl2fTOi7Kg=;
-	b=0PHOzbXJY72Jgt5H1WSe9ygCl57sxm6wONXXOgHFmU37aCHqh24n+OJtK8JQ06TBCS7F
-	 9QuX4ZRadUhZ2QQBd/qSKh6g/zVrrX1W+6QSRASoyXbExaSs8i4sbpZ/RBZLxRj0F+Oln
-	 nlysulyNlQh2shQndig02kHPpzBHPgIaMVUF5bQiOJSmgfpkexCenv6/kliuQQqpW5Vp1
-	 0wocFwpRhVIXf7Y2eOJxbIhJRHtVzoW8zs+3gQuf13r9fFMPALVFROEYtSQ9KHplAijdn
-	 6jFDuBEu9wmd98vhWTfJZJGTuNrl6aZP8lhmZ4+W3M9zFp+XwK2NEXxtrCik5kPWp/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=zQQSAvNh;
-	arc=none smtp.remote-ip=109.224.244.106
-Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797900880;
+	b=0eePcCcr8DbrmJFB6ER7mHUjko0NVSy7j0OH4D4Yo/1CHW5DR2UvECKKtfOPb3k/KPhE
+	 yiC1Dyj2bAWUZ3v2G0df/mR8IM/wrlIOZyP4OkQer6mUHZDgi52xYrvCnqMwTeuoYxdns
+	 m1uePnlv3ZRzgBJO04jI8Y6T2zVPqwY9pt81oOJ0NrJNBOQlYd79Z1jULXM9Z7g1Bie3Y
+	 sh630vkEXCCjpBWXWOkExtFxdpRpykMalfdA4YdIIGu4tzXhLFaVh4nfCbTe+7chAUcM7
+	 BGoe9LuZyLkzq4VFPP1bovCMk/wh0KV8yzIrnD5VxSMJPZ8hgQrkEhgF/hivT5Po8Zw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797900880;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=UXPAwUYET7HXdfm9DdWa0qO920dOenSd+76FV6qY0f4=;
+	b=YG94u+edmQCN89ZSR35bU4mzR6SqS6xZt/b9LDOsY3kce13LBbDCfi8knYfVhCGRamkn
+	 wPWy9L0xgL1e+nDeiiFeBjhVuKvRT3yKF5ClUghYasANmTDhI80XfNbUCSbw0+zO9bPQF
+	 uR+QgsxqnZnVfKEuJveOEIluLqIKSk15wjcZn5DTOcGEBImvyCx+wwEjS87xfpZJzGNTl
+	 AUmSW/UlwA/PLRytN2/YdNq8OGXtwUapEmRw37PWfah6YoAvhm1raZXCVIWAtQzq22fnv
+	 K8CaR2SfKvrOC43Lh38q6qdtv1CbgMZymIPu3AL3TNmreTAyIev+rKKHsLqtX2CxKQA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nK94ckGh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.12
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011012.outbound.protection.outlook.com [40.93.194.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D90606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 00:53:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7D90606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6452606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 00:54:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6452606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=zQQSAvNh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1797900828; x=1798160028;
-	bh=7HLA4NXa8oPG+czia+AxeiQmH6Tw3VjI/wl2fTOi7Kg=;
-	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
-	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=zQQSAvNhW0lkWwHJhWPrvuTt33up+ewoiiLe+RrqaXQZNTns0nqXodXn+CbAXGrWP
-	 JKnFBzEtikwjkakyF/G3JiJ02HlJAjRdNsgRcZVeK5OCq1t0Iz3l1wZAScMCZ/P/Em
-	 KmpXtsOPBOz349ge40Spb03UtCfJjby8C0blshxJOLXE5MDIKJj8BBgaEX3TPwawXS
-	 G+Y0WLbdT6Hus75GcDJ2KGTqQUrXQwK4cbeDEklawoviCPtiqjDvpoFal/Ryv7t8Ra
-	 46veeUgqKNTjRbt5fCwlXAj5Qa0k8pULEB5JY/01gSI+4cuP4vvXcvtb2/ldE1dikn
-	 Ozi9Bp/C/OKdw==
-X-Pm-Submission-Id: 4jtc7q5plDz2ScQD
-From: Miroslav Cimerman <mc@raidlab.org>
-To: Jens Axboe <axboe@kernel.dk>,
-	Damien Le Moal <dlemoal@kernel.org>
-Cc: "Martin K. Petersen" <mkp@kernel.org>,
-	Hannes Reinecke <hare@suse.de>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Christoph Hellwig <hch@lst.de>,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4] block: handle zone write plug errors when the bio fails
-Date: Tue, 22 Dec 2026 00:53:26 +0000
-Message-ID: <20261222005327.375214-1-mc@raidlab.org>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nK94ckGh
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=PwoorGOQXGHVZWxnHXZBMTtX7rYafeACm6VtWSf3Mffym5Wdh8vuur4+qmRHaJ/JvxeQDSZdbJqTxgP/ZPtmfp1J248AGglt2tBgD99J1iZqV6D+vmD2kH8HZWWLueT/cZQAZlB1MpURutdwfGQoma6dX0uyC4kb26I5HCDBhtutKowXWcxKVu5VwU/oVbOZXZEuF1txtDTrYM2O6cYKtAl/mZwnZPIN7o3fZ272VZbHArEULYh2D3SHieOyxKLYCn1+DJ+wBsE/bxrA1lbbbIO58v1noh/1UW+Yjt9oS3S0rD4OwqymxNizq1btgDhlR7Cm8wFPjqQClREo4MVb6Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=UXPAwUYET7HXdfm9DdWa0qO920dOenSd+76FV6qY0f4=;
+ b=ZhAyrrvJFfrXRoDvvOuoaYN8Bx9YT7cf5+Zcy/g/vuK9yXsNio0GQ2CVY3z8gU+Cq3L/mSuIwNSGSC0P59G6ls39irUl2tJ8U6mlvkVq3HL217+PPOaoE9+6qsUm2hQv2VmxvaQWVL0DcxzWzwXVc2NJHkUpq+CWBHXVnGeAqgEmuhAD/jzbb4oGaoUo8mxIIu9W9PT8hISAZKgULZXiBRLIJghjbJ5WPcMF95rRXA4ag2BZtCj8L9yi/6Kx4DnuGCvgF/Sk0sx519yTHP1TW4+VoutlV03ISgQucCI4o9pxBU4EYs0AMVI07djm3TP8yZNfv6DUU0msTPYygvmXKA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=quicinc.com smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=UXPAwUYET7HXdfm9DdWa0qO920dOenSd+76FV6qY0f4=;
+ b=nK94ckGhd2qYFJ34vRmEFf8KItCo8vKJQGsv2Dk0M/lGx2b2/DY/fRKFr3t3a0ZApDhDT8viiAiASZfpgKEViirVCD4HZJ6wYDBiaCEmSCTu9GRm+kWZjpqpoeq8Ka5NzcUOCMgS8xcb+Qv+F+kIPA0MmufeqS6ux/EhEohO56M=
+Received: from BN9PR03CA0545.namprd03.prod.outlook.com (2603:10b6:408:138::10)
+ by DS0PR12MB503760.namprd12.prod.outlook.com (2603:10b6:8:4ec::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 00:54:35 +0000
+Received: from BN6PEPF00000076.namprd03.prod.outlook.com
+ (2603:10b6:408:138:cafe::14) by BN9PR03CA0545.outlook.office365.com
+ (2603:10b6:408:138::10) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
+ 22 Dec 2026 00:54:35 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ BN6PEPF00000076.mail.protection.outlook.com (10.167.248.203) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Tue, 22 Dec 2026 00:54:35 +0000
+Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 21 Dec
+ 2026 18:54:32 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
+ (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 21 Dec
+ 2026 16:54:32 -0800
+Received: from xsjdavidzha51.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Mon, 21 Dec 2026 18:54:31 -0600
+From: David Zhang <yidong.zhang@amd.com>
+To: <quic_jhugo@quicinc.com>, <karol.wachowski@linux.intel.com>,
+	<max.zhen@amd.com>, <lizhi.hou@amd.com>, <ogabbay@kernel.org>,
+	<dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
+CC: Nishad Saraf <nishad.saraf@amd.com>, <sonal.santan@amd.com>,
+	<mario.limonciello@amd.com>, <soham.donwalkar@amd.com>, David Zhang
+	<yidong.zhang@amd.com>
+Subject: [PATCH v2] accel/amdxdna: Use correct dpm_clk_tbl layout on AIE4
+Date: Mon, 21 Dec 2026 16:54:21 -0800
+Message-ID: <20261222005430.83754-1-yidong.zhang@amd.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <yidong.zhang@amd.com>
+References: <yidong.zhang@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,195 +117,129 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN6PEPF00000076:EE_|DS0PR12MB503760:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3f495f29-1c09-41d1-b055-08df5fc625cf
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|36860700016|23010399003|82310400026|22082099003|18002099003|10067099003|260925022911599003|260925021311599003|260925021911599003|261021123027099003|261021121427099003|261009223027099003|261022105027099003|261028144727099003|261102123227099003|261026121527099003|261026140227099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	DwffYCwVHUGApnPqWMuFcZp7/H6Ly+rXDjUL0Ol6pGvtKZ9IETqHAMo2TOGr1R6czHOPR6ndhiXzxWnlRn1gZzjX3yrvgPPHQXhsMhpjz72Hp6Oke7h+X4mTDuah5uZ+6Fs7eg00XkNfIggPTXu9n4PhpC3koujE0YhvAfIaxXISd4uKeVJllZRqm5U7FtkH0m25lBG/IKVW5nkVPzP556V4aHiT2nw+4OZZTyyMXuNBUfrxNT9uVFTIL0zopg910b15jCzxCS4OzEbC5KgRBhgjPxlL/2Z3NJ0CGIL+KbDJBtG5EYOLYta1o1RzxtTjX9v0TWNc5Ek70i68BAm0KCikydqDauBev70Gdql8h+L0+ZjFfTxufNospa8V1YohK0kZFSyyPX2XUZuX6MYST85oFond11GOCldy0nnIyWpsx1z6HUJqrHYq81bq1yqQg9G1JxNFmWe8oRXKbaIAIhf7sgZq6pjUmAIjbffnIi5EQaT/duHpRoT3ZcvEmQ0pZag+ck5RYAzlE0GlLsPSV9sZyqdOlX1wtxC6wuUGJRYFbutCuLA9I7rBH0NT/BFS8WRppUbJ1RxdQ4WTJJyNDWU78TpSMznHCIZLjt+licFlKRdcf5+AS+9WsWdmow20AXTStVefVS4QijUVH0wpEZVnbSW6NzQChnhGaefa8LP64aX12ZNBrncnNd1MqWSfuXd8Lf07xzGW2K25o6JVKg==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(22082099003)(18002099003)(10067099003)(260925022911599003)(260925021311599003)(260925021911599003)(261021123027099003)(261021121427099003)(261009223027099003)(261022105027099003)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	s4zc8KEiX6t3AYY6t/eby/QJ/zkeLmJZp1Y0aG5AmU3xdbNs/qBji9kyx2ok1FKs3+z0HKAD+VwDIptDWDHoCukjKd68spG6fk1m5aG1HexQgrS6k+AGob8CqjeEvjD6jFOm/UV6BrWgbAtMu8frTn4VuZ7THsWFsJTGkcoEEvJrTnPX1yKR8ySb/VY28YRjsc+daLqqjd3CX966YwzvfAN5TVzdB2vF+XVaOCnJYrs7cunv24nOImGUHrDQ/cyECxT9dqurxv+uRHLKEq7DcKOR7kD451HCE5qE8GCGhayUdJxc6dUmcS1t4k9ndVYgTKWLY3PuSHr43zrRj4IfiXp+ykHkGf+SjCcc6L/u7WWtn+gUVyKzwTvTnRC/jvitFB66c4vkpTjnwSQEjyn0hPKwf65qBqYhpV3s2am9aO9kCF1nKynbVO0pTJgtxXai
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 00:54:35.1999
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3f495f29-1c09-41d1-b055-08df5fc625cf
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN6PEPF00000076.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB503760
 
-A failed zone write aborts the plugged bios and sets
-BLK_ZONE_WPLUG_NEED_WP_UPDATE only when its bio ends. That can be long
-after the failure. For example, the original bio of a btrfs mirrored
-write also waits for its clones.
+From: Nishad Saraf <nishad.saraf@amd.com>
 
-On a blk-mq device, the next plugged bio is sent before the failed bio
-ends, even though the zone's write pointer is no longer known. If the
-zone is recovered before the failed bio ends, the late abort fails the
-bios plugged since then, and the zone refuses new writes again.
+Use dpm_clk_tbl[] on AIE4 as on AIE2:
 
-Handle the failure when it happens: in blk_update_request(), or in
-blk_zone_wplug_handle_write() if the plug refuses the bio. Keep the
-abort at the end of the bio only for bio-based devices, which have no
-request.
+          .hclk        .npuclk
+  AIE2    AIE clock    MP-NPU clock
+  AIE4    AIE clock    MP-NPU clock
 
-On a blk-mq device, two failures no longer abort the plugged bios or
-make the zone refuse new writes, because the zone write plug still has
-the correct write pointer:
-- an emulated zone append that completes partly without an error, if
-  the rest is then written
-- a failed postflush
-
-Found with FuzzyRAID, a fault injection tester for RAID.
-
-Fixes: dd291d77cc90 ("block: Introduce zone write plugging")
-Suggested-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+Fixes: 0cd98e7c8fa0 ("accel/amdxdna: Add clock, DPM frequency, and resource info queries for AIE4")
+Signed-off-by: Nishad Saraf <nishad.saraf@amd.com>
+Signed-off-by: David Zhang <yidong.zhang@amd.com>
 ---
-Changes in v4:
-- Split the error handling out of blk_zone_write_plug_bio_endio() into
-  the new blk_zone_write_plug_bio_failed(), based on Christoph's idea.
-- Handle a bio that the plug refuses in blk_zone_wplug_handle_write().
-  v3 handled it only when the bio ended.
-- On a blk-mq device, do not abort for a partial completion of an
-  emulated zone append without an error, or for a failed postflush.
-- New subject.
-- Dropped Reviewed-by from Bart.
+v2:
+- Drop the clock name rename in aie4_query_clock_metadata(); keep the
+  userspace-visible names consistent with AIE2 and the UAPI doc.
 
-Changes in v3:
-- New subject (Bart).
+ drivers/accel/amdxdna/aie4_message.c |  4 ++--
+ drivers/accel/amdxdna/aie4_pci.c     |  2 +-
+ drivers/accel/amdxdna/npu3_regs.c    | 18 +++++++++---------
+ 3 files changed, 12 insertions(+), 12 deletions(-)
 
-Changes in v2:
-- Call blk_zone_write_plug_bio_endio() when the request completes the
-  bio, instead of a new function in blk_update_request().
-
-v3: https://lore.kernel.org/linux-block/20261221023009.393071-1-mc@raidlab.org/
-v2: https://lore.kernel.org/linux-block/20261221001533.375825-1-mc@raidlab.org/
-v1: https://lore.kernel.org/linux-block/20261220213724.168533-1-mc@raidlab.org/
-
- block/blk-mq.c    | 10 ++++++++-
- block/blk-zoned.c | 53 ++++++++++++++++++++++++++++++++++++++++++-----
- block/blk.h       |  4 ++++
- 3 files changed, 61 insertions(+), 6 deletions(-)
-
-diff --git a/block/blk-mq.c b/block/blk-mq.c
-index b6b5012a644b..d507fbda01ec 100644
---- a/block/blk-mq.c
-+++ b/block/blk-mq.c
-@@ -1064,8 +1064,16 @@ bool blk_update_request(struct request *req, blk_status_t error,
- 		struct bio *bio = req->bio;
- 		unsigned bio_bytes = min(bio->bi_iter.bi_size, nr_bytes);
+diff --git a/drivers/accel/amdxdna/aie4_message.c b/drivers/accel/amdxdna/aie4_message.c
+index cb3135789398..1cecd8a7b6f3 100644
+--- a/drivers/accel/amdxdna/aie4_message.c
++++ b/drivers/accel/amdxdna/aie4_message.c
+@@ -213,10 +213,10 @@ int aie4_init_dpm_freq_table(struct amdxdna_dev_hdl *ndev)
  
--		if (unlikely(error))
-+		if (unlikely(error)) {
- 			bio->bi_status = error;
-+			/*
-+			 * After the data write of a flush sequence, no bytes
-+			 * are left. Its failure was already handled, and a
-+			 * failed postflush does not change the write pointer.
-+			 */
-+			if (bio_bytes && bio_zone_write_plugging(bio))
-+				blk_zone_write_plug_bio_failed(bio);
-+		}
+ 	memset(ndev->dpm_clk_tbl, 0, sizeof(ndev->dpm_clk_tbl));
+ 	for (i = 0; i < aie_levels; i++)
+-		ndev->dpm_clk_tbl[i].npuclk = resp.aieclk_table.values[i];
++		ndev->dpm_clk_tbl[i].hclk = resp.aieclk_table.values[i];
  
- 		if (bio_bytes == bio->bi_iter.bi_size) {
- 			req->bio = bio->bi_next;
-diff --git a/block/blk-zoned.c b/block/blk-zoned.c
-index 587b07997585..d7e3bbc15ab2 100644
---- a/block/blk-zoned.c
-+++ b/block/blk-zoned.c
-@@ -942,6 +942,18 @@ static void disk_zone_wplug_update_cond(struct gendisk *disk,
- 		zwplug->cond = BLK_ZONE_COND_ACTIVE;
- }
+ 	for (i = 0; i < npu_levels; i++)
+-		ndev->dpm_clk_tbl[i].hclk = resp.npuhclk_table.values[i];
++		ndev->dpm_clk_tbl[i].npuclk = resp.npuhclk_table.values[i];
  
-+/*
-+ * After a failed write, abort all plugged BIOs of a zone write plug and mark
-+ * the plug as needing a write pointer update.
-+ */
-+static void disk_mark_zone_wplug_need_wp_update(struct blk_zone_wplug *zwplug)
-+{
-+	lockdep_assert_held(&zwplug->lock);
-+
-+	disk_zone_wplug_abort(zwplug);
-+	zwplug->flags |= BLK_ZONE_WPLUG_NEED_WP_UPDATE;
-+}
-+
- /*
-  * Set a zone write plug write pointer offset to the specified value.
-  * This aborts all plugged BIOs, which is fine as this function is called for
-@@ -1687,7 +1699,15 @@ static bool blk_zone_wplug_handle_write(struct bio *bio, unsigned int nr_segs)
- 		goto queue_bio;
+ 	ndev->max_aieclk_level = aie_levels - 1;
+ 	ndev->max_npuhclk_level = npu_levels - 1;
+diff --git a/drivers/accel/amdxdna/aie4_pci.c b/drivers/accel/amdxdna/aie4_pci.c
+index 3222cc8b9255..571d2ba5f0f5 100644
+--- a/drivers/accel/amdxdna/aie4_pci.c
++++ b/drivers/accel/amdxdna/aie4_pci.c
+@@ -914,7 +914,7 @@ static int aie4_query_resource_info(struct amdxdna_client *client,
+ 	ndev = xdna->dev_handle;
  
- 	if (!blk_zone_wplug_prepare_bio(zwplug, bio)) {
-+		/*
-+		 * The BIO may end late, after a recovery of the write pointer.
-+		 * Handle the failure now. The BIO did not plug the zone, so
-+		 * detach it from the zone write plug.
-+		 */
-+		disk_mark_zone_wplug_need_wp_update(zwplug);
-+		bio_clear_flag(bio, BIO_ZONE_WRITE_PLUGGING);
- 		spin_unlock_irqrestore(&zwplug->lock, flags);
-+		disk_put_zone_wplug(zwplug);
- 		bio_io_error(bio);
- 		return true;
- 	}
-@@ -1858,6 +1878,27 @@ void blk_zone_append_update_request_bio(struct request *rq, struct bio *bio)
- 	trace_blk_zone_append_update_request_bio(rq);
- }
+ 	aie_update_counters(ndev);
+-	res_info.npu_clk_max = ndev->dpm_clk_tbl[ndev->max_npuhclk_level].hclk;
++	res_info.npu_clk_max = ndev->dpm_clk_tbl[ndev->max_aieclk_level].hclk;
+ 	res_info.npu_tops_max = ndev->aie.max_tops;
+ 	res_info.npu_tops_curr = ndev->aie.curr_tops;
+ 	/* Context accounting is populated in later patches in the series. */
+diff --git a/drivers/accel/amdxdna/npu3_regs.c b/drivers/accel/amdxdna/npu3_regs.c
+index 4d38aeaea6d0..0cae94b25db8 100644
+--- a/drivers/accel/amdxdna/npu3_regs.c
++++ b/drivers/accel/amdxdna/npu3_regs.c
+@@ -51,9 +51,9 @@ static const struct amdxdna_fw_feature_tbl npu3_cert_feature_table[] = {
  
-+/*
-+ * Handle a write error of a zone write plugged BIO before its request unplugs
-+ * the next BIO. The BIO may still wait for other I/O and end later, so leave it
-+ * unchanged.
-+ */
-+void blk_zone_write_plug_bio_failed(struct bio *bio)
-+{
-+	struct gendisk *disk = bio->bi_bdev->bd_disk;
-+	struct blk_zone_wplug *zwplug =
-+		disk_get_zone_wplug(disk, bio->bi_iter.bi_sector);
-+	unsigned long flags;
-+
-+	if (WARN_ON_ONCE(!zwplug))
-+		return;
-+
-+	spin_lock_irqsave(&zwplug->lock, flags);
-+	disk_mark_zone_wplug_need_wp_update(zwplug);
-+	spin_unlock_irqrestore(&zwplug->lock, flags);
-+	disk_put_zone_wplug(zwplug);
-+}
-+
- void blk_zone_write_plug_bio_endio(struct bio *bio)
- {
- 	struct gendisk *disk = bio->bi_bdev->bd_disk;
-@@ -1882,13 +1923,15 @@ void blk_zone_write_plug_bio_endio(struct bio *bio)
+ static const struct dpm_clk_freq npu3_dpm_clk_table[] = {
+ 	{  400,  400 },
+-	{  960,  576 },
+-	{ 1108,  576 },
+-	{ 1200,  847 },
++	{  576,  960 },
++	{  576, 1108 },
++	{  847, 1200 },
+ 	{ 1200, 1200 },
+ 	{ 1200, 1200 },
+ 	{ 1200, 1200 },
+@@ -75,9 +75,9 @@ static int npu3_set_dpm(struct aie_device *aie, u32 dpm_level)
+ 	aie_lvl = min(dpm_level, ndev->max_aieclk_level);
+ 	npu_lvl = min(dpm_level, ndev->max_npuhclk_level);
+ 
+-	aie->npuclk_freq = ndev->dpm_clk_tbl[aie_lvl].npuclk;
+-	aie->hclk_freq = ndev->dpm_clk_tbl[npu_lvl].hclk;
+-	aie->max_tops = NPU3_DPM_TOPS(ndev, ndev->dpm_clk_tbl[ndev->max_npuhclk_level].hclk);
++	aie->npuclk_freq = ndev->dpm_clk_tbl[npu_lvl].npuclk;
++	aie->hclk_freq = ndev->dpm_clk_tbl[aie_lvl].hclk;
++	aie->max_tops = NPU3_DPM_TOPS(ndev, ndev->dpm_clk_tbl[ndev->max_aieclk_level].hclk);
+ 	aie->curr_tops = NPU3_DPM_TOPS(ndev, aie->hclk_freq);
+ 
+ 	XDNA_DBG(aie->xdna, "MP-NPU clock %d, H clock %d\n",
+@@ -107,10 +107,10 @@ static int npu3_update_counters(struct aie_device *aie)
+ 		return -EINVAL;
  	}
  
- 	/*
--	 * If the BIO failed, abort all plugged BIOs and mark the plug as
--	 * needing a write pointer update.
-+	 * BIO-based devices have no request, so handle a failure here. For
-+	 * blk-mq devices, blk_update_request() already handled write errors.
-+	 * Handling them again here could abort BIOs that were plugged after a
-+	 * recovery of the write pointer.
- 	 */
--	if (bio->bi_status != BLK_STS_OK) {
-+	if (bio->bi_status != BLK_STS_OK &&
-+	    bdev_test_flag(bio->bi_bdev, BD_HAS_SUBMIT_BIO)) {
- 		spin_lock_irqsave(&zwplug->lock, flags);
--		disk_zone_wplug_abort(zwplug);
--		zwplug->flags |= BLK_ZONE_WPLUG_NEED_WP_UPDATE;
-+		disk_mark_zone_wplug_need_wp_update(zwplug);
- 		spin_unlock_irqrestore(&zwplug->lock, flags);
- 	}
+-	aie->npuclk_freq = ndev->dpm_clk_tbl[aieclk_level].npuclk;
+-	aie->hclk_freq = ndev->dpm_clk_tbl[npuhclk_level].hclk;
++	aie->npuclk_freq = ndev->dpm_clk_tbl[npuhclk_level].npuclk;
++	aie->hclk_freq = ndev->dpm_clk_tbl[aieclk_level].hclk;
+ 	aie->max_tops = NPU3_DPM_TOPS(ndev,
+-				      ndev->dpm_clk_tbl[ndev->max_npuhclk_level].hclk);
++				      ndev->dpm_clk_tbl[ndev->max_aieclk_level].hclk);
+ 	aie->curr_tops = NPU3_DPM_TOPS(ndev, aie->hclk_freq);
  
-diff --git a/block/blk.h b/block/blk.h
-index 851a1baf902b..6bdfe98a2721 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -556,6 +556,7 @@ static inline bool blk_req_bio_is_zone_append(struct request *rq,
- 	       bio_flagged(bio, BIO_EMULATES_ZONE_APPEND);
- }
- void blk_zone_write_plug_bio_merged(struct bio *bio);
-+void blk_zone_write_plug_bio_failed(struct bio *bio);
- void blk_zone_write_plug_init_request(struct request *rq);
- void blk_zone_append_update_request_bio(struct request *rq, struct bio *bio);
- void blk_zone_mgmt_bio_endio(struct bio *bio);
-@@ -620,6 +621,9 @@ static inline bool blk_req_bio_is_zone_append(struct request *req,
- static inline void blk_zone_write_plug_bio_merged(struct bio *bio)
- {
- }
-+static inline void blk_zone_write_plug_bio_failed(struct bio *bio)
-+{
-+}
- static inline void blk_zone_write_plug_init_request(struct request *rq)
- {
- }
-
-base-commit: b4157e095cd34c055d821541deaec9dab2d71209
+ 	return 0;
 -- 
 2.53.0
 
