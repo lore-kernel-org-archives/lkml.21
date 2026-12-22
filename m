@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797914750;
-	b=sLeaDE1B4NHic5NW+Xjau4z0lGvsNwcLpyoZgq3RLosvMb9sLkEAl/dyrPibsYcmX/zL
-	 pIRCFc6Ux8icyN6K8fgw33TnncXdxBPtlGGbfHQzU5NUhR/NELHCqdB54Pe8w9g9dF3jK
-	 Tv6XqO4fmT2YsumBYtMD+ADEuuG9soRw+9bzI8HgUpW4e6pHH4/ofYm7M5diF9OdPCWeA
-	 lVy+57RcCDi/I9GwgqYm2CoYoidedlT5/5wVF7YRP/k+xqmCoHhDtafr88RwyLGaGpxPG
-	 4AtYhgk0nAhAlqfcfTJMyHe5hPDMb2kIMZfhsG+ka6C3WI5v+HC16/M44thiHXm0EYQ==
+	b=qtwwLdOYiX2OkrqaMaujS07Me5aMwxV6T4etdlzl0pXT4GMTQAgn6FiFY1aviDUeR0Pj
+	 8FBHDk46I0MGnDnnsPULHI/YJcMOZtaYqUzJO+RFuPopL9Zph657Dq9P/M2+5n8yLVX7E
+	 mj0/dNu3hnn5YYGIAakRbW/RtHWGe18CdPoj7+PR1k9prt0YbFKyWdeTsmD6dEE2QZG8n
+	 ZaLVD/N5rQJdH4bljE2hXScT33G0d3nC5ntZCYjFkymDS62Sz3TSUtOhOJhDazQjjqkgG
+	 PsCHiMQwY8hjWHt6+mfN1s7JhhDn1oFFIDP4aChVZuKM78+ykiAry+mbKH3cLN8QUNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797914750;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=GBxZErY801asZNVm45qdV5Oe2br6xlDKskQpSaOV1no=;
-	b=Px4hAxcyQwqVnG/Zm45bukHkAR0S2T7IJdcxgNQ53+2JdO7Xnk4NQTh2/JgSHSS/9pBN
-	 0K9o6b6mHACmwvbzhfMeAjJFGqu09uTbbfHc9QLEcEmi6aJSPfWOBXYyO+ZC39CWDtZVW
-	 IQnUi0rCPAJ/EIWdtZmY3EyxnQWlpPm/nCMUZUTLqGkmY4MH7wQOOpbXif3P+9yq0g+LV
-	 UziZkpCgWAYXqtMNFf4MFkORDrkgMu+67PlzxMQmzx+ex6GKb1xQIP/UbxfG9joN5CohD
-	 P1b6ikxswxqtRW/QdvvAsIZGXoFnapq7ynDrJRTtMAYf+5OscIfSB/jAglQ3Ygey2Kg==
+	bh=1reQBa5HENvXVdwZnLJKwOVUm2r7saUUeXQTFibEmyE=;
+	b=idJv+V/0jmZDnMu/H/Hvkx+nZ7vt+gg+pTJC13BXekub3Bvm6nx5SokQGdM1DWAD+5U/
+	 Awyz9PQSSP79PGU/ZwOCy4+2EL5rvxGAPXPmnKco2vJjAwmjow7+WAqe6kP2YOAc0rJSf
+	 Aa+rrXJRx0PtsigPX5wL+pbWswkqqoqRXJliydA4zt46w0aFWujsRmovBxdNaznilWTFn
+	 NofIJogPRkG4ckC0Qj6T6BTrT4sQIWGwsSSo50l8P6M/haaOihjSqmpd94h9XfdP3TFHa
+	 62wWmEg3IQZqTABMInzuan1f8+WNF+ypucB+hOdz1mtzaSatncqhRrkbosCGDURmWMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KqWbDprV;
-	arc=none smtp.remote-ip=209.85.210.197
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BVxk+LeN;
+	arc=none smtp.remote-ip=209.85.215.199
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF235606A6A3
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:45:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF235606A6A3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 856ED606A682
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:45:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 856ED606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KqWbDprV
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8f250cd2241so265248b3a.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 20:45:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BVxk+LeN
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cd65070d3feso280851a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 20:45:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797914749; x=1798519549; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797914750; x=1798519550; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GBxZErY801asZNVm45qdV5Oe2br6xlDKskQpSaOV1no=;
-        b=KqWbDprVZ9v/naO6TcEcebG65z1DH61SDmvE8k5Fwuc9NUiT4hfh6e8Tvbwz9ODpqn
-         4FOfJvSjFa1kgIK13Glaz6tgDMzolBbOkO6bJuYwe2oKsfuDxF98BxFc2GoVfQ/Fui3f
-         H+zXCr8HhfC6YddGnr/WqhdFEeypCSItuR3zNnm2SsRe8qfzevjAI+1waDZShg7D2Hnv
-         84DQQTNqnmcnOVkoCJijYqF3Ip+569M98jdOrHUKwjhctlHdwwAdvUcFjV6JbDyK5p6K
-         W6UnT/tUJh1/qeyofRlL9WBg2zkdReB3UPLy2fDFss7fGLMdoxLQfMxZsKRIy4fhTygv
-         UYeA==
+        bh=1reQBa5HENvXVdwZnLJKwOVUm2r7saUUeXQTFibEmyE=;
+        b=BVxk+LeNpZrA2dtvYaG3+CQuVDnKz7+9CqHUxmgM95trY2F607yYwPc3PYY2wSM1Ko
+         1TLYheGvNmpWYV/VUEtPNek5PfAz17BLVUzPLO7dH8VJIJoyFF3QpSJOkiGKENkM/xfC
+         06q3GKbNkXEZ+DYekWnr61pygxMmXxsZz1GU3UQMQCQpfhR7Jd5P/9O0m3lNED+unJdi
+         beJcId4Ezoen5CTOfzMzBZUZ06yL+wJeCpvxxomtCIGryHV7gqjtr/Y6Cktkl0eR7rqr
+         13rxO1KqJIQP9MMNSePFXszRNCpxsGaIW6iwWd6G9i+ENf3/PNj4vwCZzg7lsQ/yoVj8
+         rYFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797914749; x=1798519549;
+        d=1e100.net; s=20260707; t=1797914750; x=1798519550;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GBxZErY801asZNVm45qdV5Oe2br6xlDKskQpSaOV1no=;
-        b=P0LIG3dInYG+akYRVyTOqKvfUUjuAlPs1dwmr7RRLB35iKkgYxQMQjaqojfsPwc/f5
-         MTeO6XgF8Mfz3X0y1qftjqYVQqUj4M4aZJDga5rgmquQSU6/SPP2kGQ6XCblezSgn6NK
-         bBmqhmjAknGlisy5izN25s32GPr4NsDZfQzRvBbiKD4Bm6FgKdYgaE2VL35PIX3uUaKl
-         qy1D02dyS36EnKVVcQPVM0NHT6SCf9sb4tGbIYZBmhzQ3ZQQBT4DZ9i+T7h3HkI+nJQZ
-         N2cpO4SULrnzhSro+//cnBh83qP/shB8JEbg2JDFqWF1Iou3gzo0RlcFUZiLSo+4WctA
-         4nJA==
-X-Forwarded-Encrypted: i=1; AL+hErFNxSQSmBOC5V0DSrcwpmt1p2vxyUgO6FMKRg8UMy8hM9hS48XLPFDJnlKtbvr27o9vqT6uifavL56XTUk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHrbsXBAGizWmwBeV95JM8ZOi6bhZNpxwHfHGShuTwXxAa/SVUh
-	MWyD4Rxdusj7xuJwFewYr6ssr5srWXqgJDXbMXfvpR64Te4feHGN7ioNkTPEvhPavtjJFndcWeo
-	M16Mmpupfq28nq1nb1oi/HFkeWtT0Im9fvg==
-X-Received: from pfbgq48.prod.google.com ([2002:a05:6a00:3bf0:b0:8f2:36e2:f6d7])
+        bh=1reQBa5HENvXVdwZnLJKwOVUm2r7saUUeXQTFibEmyE=;
+        b=0E6RhKhGGVufyR/Rf7WGDvZRBrDUwts7o4mk6YV+5/mYkd95s0yl846phtfgh/idXw
+         8ETusDSHRCeSbm9ohQW+kZ80q14Fr4tRrKKBZ83wWcGPamI5p3rGpNDsIUR5KfNxOHjv
+         3LBeH0P8U8sS1E4qEez9CSXqnnoq5IXutgHqZjTKk81PLFQyhX5d5+YxPsBIoHnHbI0U
+         cIO1h55n5HGvIQpdSVcYxgvFmpB9ae2MRHpfV7olI9ajsPlif2NlTi4Pp1BEKI6tp6CJ
+         Rq1Vc/pDWuacT/QbR2qcAPID4wy0r0IGdT6R8fGt9J1wtv58TDPJDU+VwQ5Kl3xCO7En
+         iCRA==
+X-Forwarded-Encrypted: i=1; AL+hErG3CPQM3Y8mviom6SvdWEqxny9Zy+WUuNRxkgkbQZLX0jLktNU/plRRg9ef3klOO2Nn6Cv+0qmYnTbNKzU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJfa8zMthpKF0C8cPsX0w/i0kkd8oT/bmbHrO76X01Q8rQOBiG
+	Th7AWLA++oRjLtD50Bez6aZCN4N7b+byC3sGGr28TICkpb4shdI/fsdrcduf2iim1vZpBZnofwt
+	GWoqHtI7eQ7o31AJz2mPTspLlxp8SMV7+yg==
+X-Received: from pltm4.prod.google.com ([2002:a17:902:6bc4:b0:2f0:40fe:b59])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:3d55:b0:8e0:467b:9b2c with SMTP id d2e1a72fcca58-8f274c64b72mr700689b3a.16.1797914748947;
- Mon, 21 Dec 2026 20:45:48 -0800 (PST)
-Date: Tue, 22 Dec 2026 04:45:46 +0000
+ 2002:a17:903:41d2:b0:2f4:9110:a41f with SMTP id d9443c01a7336-2f77213c98dmr5406215ad.10.1797914749707;
+ Mon, 21 Dec 2026 20:45:49 -0800 (PST)
+Date: Tue, 22 Dec 2026 04:45:47 +0000
 In-Reply-To: <cover.1797914708.git.rathodpriyank@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1797914708.git.rathodpriyank@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <bc7e631b38943f7f4f693c72fb82e74d146e1675.1797914709.git.rathodpriyank@google.com>
-Subject: [PATCH 5/6] PCI/PM: Skip restoring config state after failed power-up
+Message-ID: <dc4b6fe42398868a0a2a3bf710b6c91bfb9fac39.1797914709.git.rathodpriyank@google.com>
+Subject: [PATCH 6/6] PCI: Skip restoring saved state of disconnected devices
 From: Priyank Rathod <rathodpriyank@google.com>
 To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
 Cc: Mario Limonciello <mario.limonciello@amd.com>, Lukas Wunner <lukas@wunner.de>, 
@@ -90,95 +90,36 @@ Cc: Mario Limonciello <mario.limonciello@amd.com>, Lukas Wunner <lukas@wunner.de
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-pci_pm_power_up_and_verify_state() ignores pci_power_up() failures, so
-pci_pm_default_resume_early() and pci_pm_thaw_noirq() still call
-pci_restore_state() on devices that failed to reach D0 (PMCSR 0xffff or
-D3hot->D0 timeout). Because the device is not marked disconnected, those
-config and MSI-X MMIO accesses hit the unresponsive hardware.
+When pci_restore_state() is called on an already-disconnected device,
+pci_restore_pcix_state() still issues config reads via
+pci_find_capability() bus accessors, and pci_restore_pcie_state() still
+rewrites the upstream bridge's L1SS and LTR settings.
 
-Return an error from pci_pm_power_up_and_verify_state() when power-up
-fails or current_state ends up in PCI_D3cold (including !pm_cap devices
-left non-D0 by the platform). On failure, clear state_saved and skip
-pci_restore_state() and pci_pme_restore().
+Return early and clear state_saved when pci_dev_is_disconnected() is
+true. Keep pci_channel_io_frozen intact for callers such as
+eeh_dev_restore_state().
 
-Fixes: db288c9c5f9d ("PCI / PM: restore the original behavior of pci_set_power_state()")
-Fixes: 5839ee7389e8 ("PCI / PM: Force devices to D0 in pci_pm_thaw_noirq()")
 Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
 ---
- drivers/pci/pci-driver.c | 12 +++++++++---
- drivers/pci/pci.c        | 13 +++++++++++--
- drivers/pci/pci.h        |  2 +-
- 3 files changed, 21 insertions(+), 6 deletions(-)
+ drivers/pci/pci.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
-index 7efe808cdf0c..5290ea09e365 100644
---- a/drivers/pci/pci-driver.c
-+++ b/drivers/pci/pci-driver.c
-@@ -611,7 +611,11 @@ static void pci_pm_default_resume(struct pci_dev *pci_dev)
- 
- static void pci_pm_default_resume_early(struct pci_dev *pci_dev)
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index fbdab874a808..3c3c2cdd3d40 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -1861,6 +1861,11 @@ static void pci_restore_config_space(struct pci_dev *pdev)
+  */
+ void pci_restore_state(struct pci_dev *dev)
  {
--	pci_pm_power_up_and_verify_state(pci_dev);
-+	if (pci_pm_power_up_and_verify_state(pci_dev)) {
-+		pci_dev->state_saved = false;
++	if (pci_dev_is_disconnected(dev)) {
++		dev->state_saved = false;
 +		return;
 +	}
 +
- 	pci_restore_state(pci_dev);
- 	pci_pme_restore(pci_dev);
- }
-@@ -1181,8 +1185,10 @@ static int pci_pm_thaw_noirq(struct device *dev)
- 	 * in case the driver's "freeze" callbacks put it into a low-power
- 	 * state.
- 	 */
--	pci_pm_power_up_and_verify_state(pci_dev);
--	pci_restore_state(pci_dev);
-+	if (pci_pm_power_up_and_verify_state(pci_dev))
-+		pci_dev->state_saved = false;
-+	else
-+		pci_restore_state(pci_dev);
- 
- 	if (pci_has_legacy_pm_support(pci_dev))
- 		return 0;
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index e063fc88872e..fbdab874a808 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -3187,10 +3187,19 @@ void pci_d3cold_disable(struct pci_dev *dev)
- }
- EXPORT_SYMBOL_GPL(pci_d3cold_disable);
- 
--void pci_pm_power_up_and_verify_state(struct pci_dev *pci_dev)
-+int pci_pm_power_up_and_verify_state(struct pci_dev *pci_dev)
- {
--	pci_power_up(pci_dev);
-+	int ret;
-+
-+	ret = pci_power_up(pci_dev);
-+	if (ret < 0)
-+		return pci_dev->current_state == PCI_D0 ? 0 : ret;
-+
- 	pci_update_current_state(pci_dev, PCI_D0);
-+	if (pci_dev->current_state == PCI_D3cold)
-+		return -EIO;
-+
-+	return 0;
- }
- 
- /**
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 9336730dee91..adf23440d36a 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -290,7 +290,7 @@ void pci_dev_adjust_pme(struct pci_dev *dev);
- void pci_dev_complete_resume(struct pci_dev *pci_dev);
- void pci_config_pm_runtime_get(struct pci_dev *dev);
- void pci_config_pm_runtime_put(struct pci_dev *dev);
--void pci_pm_power_up_and_verify_state(struct pci_dev *pci_dev);
-+int pci_pm_power_up_and_verify_state(struct pci_dev *pci_dev);
- void pci_pm_init(struct pci_dev *dev);
- void pci_ea_init(struct pci_dev *dev);
- bool pci_ea_fixed_busnrs(struct pci_dev *dev, u8 *sec, u8 *sub);
+ 	pci_restore_pcie_state(dev);
+ 	pci_restore_pasid_state(dev);
+ 	pci_restore_pri_state(dev);
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
