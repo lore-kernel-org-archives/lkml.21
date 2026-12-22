@@ -1,61 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797922423;
-	b=pwas5xGN0DV/ke1ZAqx9xBbTvQnfPXDNPWt285UEQ4Z1ujCf4Dckbw5GqscVdWaU44LD
-	 P5Xa7mR6hmpuHcjKxfdgr/p/+LHSwZ1qHS0rZX0Drexew8jev5uip/bHQU4ox2jzYK8YO
-	 xG8+lQSD8XMSxxJIUWl7Bf/HHoBRQ0DohY1NYr91f65VWYEvH9W4gXCK0VAj0X0SPKzow
-	 BwTskg144/HhteuSNzDhIGBWhFYaonISxXou1p0G8FSIsBjNZSX1Yol+IPzPHL12f29CN
-	 CLe/vhWScRvyb+j6F+bvzvKPi+hsi6Kc7pzGhiJG50h+jJl0hXmqjX8Qvna8b65D0oA==
+	t=1797922418;
+	b=4rOoy1DV8RRuFj6e+hl3JSQbS6NaAjHR6nJmDdy1GsDoifYp4Nh98xRhGm5j1ebHMERq
+	 z/wBTHO80/5Jo0OeMB8fOfNQMNOR4z1C0fEIP73C2g7DOFGp7XkrCEuEmd53k34UKr0bW
+	 YkEmKfVTJac6qF5FZGBaTvo2GApUl83YACH03GWcDs2gGabyghTFobVi/cPQbxWEiB2OZ
+	 ciqDlQtqyEX3VHtc4B3mMQNNzJQE9l86G97UUq/VFZoWz4DrBCn9J1a0b+2iFItvSRMkX
+	 obukJ2vutf98xTd331DqaFY/LT2ONubQZPEaSQqqAl4oqwDkGXtoVZIPEaXvCirdZ0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797922423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797922418;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=SV1MCcFaXXpXewe2n6fQpkhovH0iXCkHRiqb2EMXaJ8=;
-	b=0a5wH6ohojz5ak41VutVZtehOoUOi5NI7+XhtHwLIVKYLwTiS32EsRwfFQYDbQ7agpqB
-	 BRWBwBDnIGZ9aqFNfZOrpp2TZn83uRo1Em4oxYepbJv0VQnYoCeBFttlHpltaHemrlVpW
-	 t1dAJNURonKFQ4udv29Q7aUGU/sbC2kfoG30b0JfCjT1WJQjfc8VlVTVbCQzirhwW+/XP
-	 D3f9EQWXCeNlVUHT71HTBeO8ZZiOYnrdz9XRhxJ/JZxvOkwu7OcRjMk8fk+PMIBHGo9ka
-	 NxGAi36vY04wh8Zm/oiWL8E+bbg/2atIrAjPWyIfjr7cFp9eosw/4/x3dMRvei4gO+w==
+	bh=BO+BoIFfJz+oYFSKJh+AT31h3hgM32VTiCFMRicNR/0=;
+	b=oikdP5GdmxnOBjEs3Jedvm9sXz+TFNT5ux7ZDK/pJgspqYQf0J34pPslbigEj3REAUQC
+	 VsrADCAPtTATwBsjg125pbJHe9oMgGyUthn2vtBi3Ko2zYL4WHuDsCOh7O+dV2RHYBTHz
+	 N4noSWDtC+sr6nf9JgYZDKlqfWfsxdw0ttFDBDHeVxmrUiys70eSR9YDwdZBxhsdbDtZP
+	 QcAxvQIzWj4n3lcU6Vb/L/eb5MkEOLOBEPTgCVN8fB0pMYWYc5ZRdq/dva/SVdcVXNOpZ
+	 YqNym2zdX7D7xk4iYGzyBfLy1axIgVtOc0/FHSqXUZRgt2l7J+hucLPVEKieWn3MW5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=whu.edu.cn;
 	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b="Tbb/YCEv";
-	arc=none smtp.remote-ip=52.187.6.220
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6D70606A333;
-	Tue, 22 Dec 2026 06:53:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6D70606A333
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mRsRU4PL;
+	arc=none smtp.remote-ip=132.226.202.154
+Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E4379606A31A;
+	Tue, 22 Dec 2026 06:53:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4379606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Tbb/YCEv
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mRsRU4PL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
 	Date:Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=SV1MCcFaXXpXewe2n6fQp
-	khovH0iXCkHRiqb2EMXaJ8=; b=Tbb/YCEvnW/zEh0hZ375GHyXHrBMPjH8CVh9j
-	7sxZF1S2A/jKSBnRf83oN3Df31wk1+epk7FU7BOcgUPMWu4QhTGvGmMyjKIzL8xh
-	84k0UwKzmyKBDbWLmjposHMJ3hImVKE6s15H530FFZjZwIvK1/bdIEElEhpVXD/6
-	PxQRig=
+	Content-Transfer-Encoding:MIME-Version; bh=BO+BoIFfJz+oYFSKJh+AT
+	31h3hgM32VTiCFMRicNR/0=; b=mRsRU4PLvqwvpZprC+RGo7QpQp8kleQxy6wxR
+	0Qf7OZ5mlQPfv9/qbiPnmML7qAjp32dcmQ1nDBFF/Wps/6z4XC1jvSy4eMjqBvG/
+	CPPqdL8yNO+vFpblMN9JmBLTYybFxkYRQbKPrHrxIaqFxGby5IVjqPzZGL+M9Ndt
+	zn5ugs=
 Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgCHeCBzHiprCiTAAA--.1014S2;
-	Tue, 22 Dec 2026 14:53:39 +0800 (CST)
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgD36xZpHiprIGqMAA--.54539S2;
+	Tue, 22 Dec 2026 14:53:29 +0800 (CST)
 Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wBHTV0PHiprhIwdAQ--.15699S13;
-	Tue, 22 Dec 2026 14:53:37 +0800 (CST)
+	by mtasvr (Coremail) with SMTP id _____wBHTV0PHiprhIwdAQ--.15699S12;
+	Tue, 22 Dec 2026 14:53:29 +0800 (CST)
 From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
- Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] backlight: qcom-wled: use disable_irq_nosync() for OVP
- IRQ under wled->lock
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH] usb: misc: uss720: release asynclock before unlinking URBs
 Date: Tue, 22 Dec 2026 14:51:56 +0800
-Message-ID: <179792231622.288180.7827423530621477032@whu.edu.cn>
-In-Reply-To: <179790943910.243262.4702627617872226981@whu.edu.cn>
-References: <179790943910.243262.4702627617872226981@whu.edu.cn>
+Message-ID: <179792231622.288180.12695664051143732518@whu.edu.cn>
+In-Reply-To: <179789966362.243262.3902460585785971597@whu.edu.cn>
+References: <179789966362.243262.3902460585785971597@whu.edu.cn>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -67,56 +65,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgCHeCBzHiprCiTAAA--.1014S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
+X-CM-TRANSID:Bw4BCgD36xZpHiprIGqMAA--.54539S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
 	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7uFyrAw48Kr1fWryfJw4Dtwb_yoW8Ww4xpa
-	yft34rJ3yrXF109FyUAw4UXryUWw48ArWUAr4kJ3y7X3s8ZFn3WFn7ZanIvFyUJrn3X3sI
-	9F98trs5ZF4UAFJanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBqb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+X-Coremail-Antispam: 1UD129KBjvJXoW7uFyrGr15uw4kAw1kuw45Jrb_yoW8WF43pr
+	W3W34jyF1UAF4IgFs7Ar4DCr18ZayfGrs8JF1rW3y3Ar90q3WDtF1Fqr1UZa98CFn7Cr9r
+	J34vqFs5Ja1DCaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkSb7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
 	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
 	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
-	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
-	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_Ar0_tr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI42IY
-	6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr1j6F4UJwCI42IY6I8E87
-	Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUerhL5UUUUU==
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUJCGspRmUg6wABsu
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
+	0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
+	7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMcvjeVCFs4IE7xkEbV
+	WUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8E
+	rcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI
+	8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIxkGc2Ij64vIr41l
+	IxAIcVC0I7IYx2IY67AKxVW7JVWDJwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMI
+	IF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8Jr0_Cr1UMIIF0xvE
+	x4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUjnYwUUUUU
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUJCGspRmUg6wAAsv
 
-Hi Lee, Daniel, Jingoo, and Helge,
+Hi Greg,
 
-Please ignore and drop this v1 patch; I am withdrawing it after finding
-two subtle races introduced by switching to disable_irq_nosync():
+Please ignore and drop this v1 patch; I am withdrawing it after catching
+two lifetime/race issues in the proposed fix:
 
-1. With disable_irq_nosync(), an in-flight wled_ovp_irq_handler() can
-   still be running wled_auto_string_detection() when a disable/re-enable
-   cycle (e.g. from wled_short_irq_handler()) schedules wled->ovp_work,
-   which runs enable_irq(wled->ovp_irq) 10 ms later without wled->lock
-   and can unmask the IRQF_ONESHOT line mid-detection.  (Taking
-   wled->lock inside wled_ovp_work() would in turn deadlock against
-   cancel_delayed_work_sync(&wled->ovp_work) under wled->lock.)
-2. Guarding wled_auto_string_detection() with !wled->disabled_by_short
-   && wled->brightness is not sufficient if wled_module_enable(wled,
-   true) fails in wled_short_irq_handler() (leaving MOD_EN cleared while
-   brightness is non-zero), and wled_ovp_irq_handler() reads
-   WLED3_CTRL_REG_FAULT_STATUS outside wled->lock, so an in-flight
-   handler can act on stale fault_sts during soft-start.
+1. In submit_async_request(), rq is added to priv->asynclist before
+   usb_submit_urb(), and if usb_submit_urb() fails it calls
+   destroy_async(&rq->ref_count) directly instead of releasing its
+   references via kref_put().  Taking a reference with
+   kref_get_unless_zero() in kill_all_async_requests_priv() therefore
+   does not prevent destroy_async() from freeing rq/rq->urb and
+   unlinking rq->asynclist concurrently, leading to use-after-free and
+   corruption of the local killed list.
+2. Detaching rq from priv->asynclist before usb_submit_urb() completes
+   can cause usb_unlink_urb() to return -EIDRM and orphan an active URB
+   from later timeouts or uss720_disconnect(), and draining
+   priv->asynclist into a local list also allows a concurrent
+   uss720_disconnect() to return while URBs are still being unlinked.
 
-The underlying AB-BA deadlock in v7.4-rc4 remains real:
-wled_update_status() and wled_short_irq_handler() hold wled->lock across
-wled_module_enable(wled, false) -> disable_irq(wled->ovp_irq), while
-wled_ovp_irq_handler() acquires wled->lock to run
-wled_auto_string_detection().
+The underlying self-deadlock on priv->asynclock (calling
+usb_unlink_urb() under spin_lock_irqsave(&priv->asynclock) when
+completion runs synchronously into async_complete() -> destroy_async()
+-> spin_lock_irqsave(&priv->asynclock)) still exists in v7.4-rc4, as
+does the direct destroy_async() call in submit_async_request().
+However, fixing both cleanly likely warrants converting the driver's
+in-flight URB tracking to struct usb_anchor (or refactoring the kref
+lifecycle), which I cannot safely validate without USS720 hardware.
 
-Since reworking the OVP IRQ / ovp_work / short-recovery state machine
-safely requires testing on Qualcomm WLED hardware that I do not have, I
-am withdrawing the v1 patch and leaving the deadlock report for your
-review.  Apologies for the premature v1 patch.
+Leaving this as a bug report for now; apologies for the noisy v1 patch.
 
 Best regards,
 Keqin Zhang
