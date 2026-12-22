@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797973422;
-	b=k90DuVBZpTcX2Tg7eYZxJvcy/jtqWYX4PJRex88S4r08lYnKi8yp+IQjZcbprAHJUkbH
-	 NpMkC/5yllQ3zJhXJPbKr+NfHHgH/2HmKv5Tp5gKMSL3FLGqjqkeEPpEtQ0Uk929V/YMt
-	 iFX8DGIMuVKb0LkXdqXVPph9eZjpJjsrCWAb0MJBTvoaM732FV7YATyWDCwuwq5BXp6HB
-	 hR8k1y+UIEUUudroTBviQWGI0IX2+X9eBS5tgCcMouph4syWdQFEf6VKs/MZw1GbtBoUw
-	 ZdYwu0Yu6k9TBp+39K9EAaxBP8DaABbmaYJMBjdwUo/xzIUd4Dc4OWL4WNiqAUlZoug==
+	t=1797973559;
+	b=5n/J/LKvxZxcarYmWE8KPZJVikxEvlaSIM85MYVEoBYfZBzZPQSqLkj0PbFsLwtfVYdL
+	 8KW4Ukm4ixIdk7RmvwNswgcwkDrTtf4SAg+C1i20wLKTjvIOHWWihgaHlQGMeGc9q3GYn
+	 1OWRZXngfchZchYF0jJfYQjkavGkAgEkky/lk0E1b/veteipNqALuntvGVnnWExw2Iw8U
+	 2hxwJBt8n9ozJ5TtKEINahlcwT4ugdIFUq7pwy957/8ULLau/4UkpTS2lvtpdMxh4UNWS
+	 PdMRTKHCEKdNvph6x/RdaiGfu4yquIMXDyplVmvotB4ZbLMBBxzaeEcDFJy02UQD7kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797973422;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
-	bh=26rENpPwmftPQqGlmR+hdupGlpxAFzX0jFWK4ZY6Y/c=;
-	b=HL4szBBkpeIIogaCYBGSpuPu4PR3jbQ6gcKntK2l+dz+WcTjiPCMh84N4EljZ5NF9YKY
-	 8u73jTivK50RJa0He7qDsZr2jmSEG9yMHSk6KXkrBNPRu/DfvmrFNkx5UkXZcOBno2SQl
-	 H8kt7Af7Xp8CXxnWrie5nfEqeHW2mRtobLOd5tSxEVL0sWynJKHiBvS9nzf0BUD6VdiUP
-	 JjG8uCpQtzOZcMDcqqPhk2pbWFBofv/TY1E1EdveWOkbXD6kFD5+JAFPfKXaKRS1zxjzE
-	 jITPZbZsZ6JsI8nZXEr67FC6pWWMCLH5wjh5KPDUijAZmyGixp//OHAFDxf1dw5smqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797973559;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=L8BQrgy2BnZEN3YA++b6rIXqhH6DUjJKx5sJ1f7ZB+E=;
+	b=znNXsKssrLTz6HkmMZ+g+1aHJSTfnfW9FXVd5pHGEc8VU3+w00+vKHEu5DKScihhHGx8
+	 5b2xBoaaGed7MVZAAbnGoX/NSnmdLF/fSkji6nOgatPJMZ506cp27Wd4c9qBuNmnI2aFZ
+	 t+plC725IIrgv8k74RicbCeBuHdlg31y+Xmykz7KlY/f+D4iLQPyDxS/Isfh1ipcZxJse
+	 J00B6qLhFTqxWhhzC8oqCaZygI/FsihMEX/KLyqEl4kLkbInnqXHLB3h1h26GzRKm3u5u
+	 vK7NoIfqvy/aMRJ8k8XcoPft5N1kX0pGiAzguikIfjWhMTJUC9WZ0UpHDYJZ65onIbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iH8VI2WP;
-	arc=none smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRshoy77;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E96C9606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:03:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E96C9606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 197E2606A333;
+	Tue, 22 Dec 2026 21:05:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iH8VI2WP
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-55e6cf94434so12923611cf.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:03:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797973421; x=1798578221; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=26rENpPwmftPQqGlmR+hdupGlpxAFzX0jFWK4ZY6Y/c=;
-        b=iH8VI2WPTJr1N2he5T97Jqsex1pIfJYxIkvs/7lBQEs7/Cul2fAu7FhoBI6MURWeFy
-         sUfldEP978Kz+OMf4oEolOrIfxSHbfT8mHQMKmEHyg+32yf/LwRAuZ8bSnRhMAXVxDgA
-         Z5lhv8Do+yuwbgY01yiFsH01Tr5dyzUk28KjPcI3XeTWYzvn31Bjqu5hxw9Nx2Elas1Z
-         3ch486XsU2t5aKWXmHDTZHIvK6APP48DsZ3GXxajlM5AzJYYaFLMUMVmXBIOV7RpxrxG
-         +ieL46pshKljpNGRv3V1QDU7/8/ZnBmOaFjpEhS5c4PpZnAl4pCLk2vVNGIeYlCJ4DSj
-         uMOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797973421; x=1798578221;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=26rENpPwmftPQqGlmR+hdupGlpxAFzX0jFWK4ZY6Y/c=;
-        b=Jf0En2VX+ymTRGoCKDORhVXoZp/ekmJxaeZd6GxDLjnfySEjEh+UxexK6VykBd5Moo
-         R2HBGhU3vLFn6kKwjqvH8/1t4htfH4MRmg3samHAZTDgk2cehll/rBOZYlu4LL5gjFHj
-         bVpEmnip5mxg0vQb5i5roe2/kBO9EApGP31Myb7VMCSbumNdkO25ll9w1OCZDgvebqkw
-         eNVu7di2bcSGSjueaO5LhkQBy8+FpDQIQ/Z67AHT1u0lY4OViXXd6d2hjL6BFa6yPp5a
-         Kv+K/fLPgP0iCYR+0tq+eGLrAtF6xTvp4v3gElDnuIlpmLvetOe3pNR9REQmn5DXxqsA
-         cM+w==
-X-Forwarded-Encrypted: i=1; AL+hErFrk1aGmPHAoIgVQQ97TmU/YhY+q6LdPGtciITEkRder9QLSSA4int/0m2ZaZlIsbl0D0eehgSf4ydmlwM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDAKzGIbAsZDUfV8TIj08NJs0FHQm7GeCcI5pJ8eIL9e1yevnE
-	H7uEOhwMnuO8Y2sd7Hg4mH4a/z2QWO1E+58UB+LZmfEo9Vw3zM0pCfzM
-X-Gm-Gg: AZFdTZcQXCCZbF0hupB3XD0zN5CSE4Qk7Yf6nzBUaKz9y0y5FrsHjUfBfNGq74VkLpQ
-	4CFYYZIx18mkYnSsH+eRVZr+gJTCrbJlWqbE2N4pI1wmPRQIoE/EuNC2XExAfYN7XVwGUXyQkrH
-	JpGrGZY1HgGwfr02eFKdIQm/SPoA5J0GVKHfvUbg7YCqxcVypYpPUNGF/Scjba1NwDNJag5ZClh
-	sHWDGKCyNm0gCloA58SDfjc2YTF2gYbIzZJ2vDM2fYAQTcz440VI3K0P/2+Q8z5MjFiq8/9fUPw
-	+5+/5HNpwhd8ftbpMoxBrMxiMjbLvdCzDlRnhhPXRMpXuJWIdb4071C+xF1tvvtoYZRvB6Ulx7U
-	aIEYuCWV9HtRTCIvbPr1SCyNRtm/TN50gaL6dqZlLFviWaPo/a5sQgJ09eQI9jfI4EHHpBCv4cw
-	Zl3/FcsLCAtdjl7ZYp7fI4NoDBBDYLVwxP7i/n52WYV1tQx95JDzeYhzfD8+SSpvVcxa0XOHlo3
-	qvZrnA27ENvMj1uhkKG2C3iW0sTwBaGPsZHuUAuDDhmA6FG8fHi66cnwRDzwCZ019ikKtt526rZ
-	yHtoz3SAXtb1oCXNpGgXMPOWoOgarFJg9+4qsg==
-X-Received: by 2002:a05:622a:506:b0:535:2283:20a3 with SMTP id d75a77b69052e-5608f4c3932mr66143871cf.33.1797973420693;
-        Tue, 22 Dec 2026 13:03:40 -0800 (PST)
-Received: from localhost ([2620:10d:c091:500::5:ae6])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a4cfcdbsm100060011cf.2.2026.12.22.13.03.39
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 13:03:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRshoy77
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A790E1F000DA;
+	Tue, 22 Dec 2026 21:05:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797973559;
+	bh=L8BQrgy2BnZEN3YA++b6rIXqhH6DUjJKx5sJ1f7ZB+E=;
+	h=From:To:Subject:Date;
+	b=IRshoy77g1vxLTcRGWTsZIvsQOpCADhoa99tc6FITN+u+7GZbth20Lwb97JMvxf7v
+	 S8JumJhMkaRV3rZDcoU6yBAx/F/NvAb+ZyvEIUVHm+rNdyDEeXSK9AIxYkxDxmGCyf
+	 1IbOE6YCGjvqcXj07CwDk6Cwx+ieKs2XUChdelKCjOSI/wHHBKcOCPrjOzacxgJtvv
+	 fkIabesDg1zVazTzPvrms//heSMi7Cq6COBEgcSCXaZKdCr7GzEqm0NK+GceDwn/YX
+	 /c35seIVPzVvMNKXI6DHnDUj25gMh7QfPkED24VCe+6cpVl8FLkcry0U5WU5Zm/7iw
+	 htcWlUocGYH/A==
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Pasha Tatashin <tatashin@kernel.org>,
+	Alexander Graf <graf@amazon.com>,
+	"Andersen, Tycho" <Tycho.Andersen@amd.com>,
+	Anthony Yznaga <anthony.yznaga@oracle.com>,
+	Baolu Lu <baolu.lu@linux.intel.com>,
+	Chris Down <chris@chrisdown.name>,
+	David Hildenbrand <david@kernel.org>,
+	David Matlack <dmatlack@google.com>,
+	"Heyne, Maximillian" <mheyne@amazon.de>,
+	James Gowans <jgowans@amazon.com>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pankaj Gupta <pankaj.gupta.linux@gmail.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Praveen Kumar <kpraveen.lkml@gmail.com>,
+	Sagi Shahar <sagis@google.com>,
+	Tarun Sahu <tarunsahu@google.com>,
+	Vipin Sharma <vipinsh@google.com>,
+	Vishal Annapurve <vannapurve@google.com>,
+	"Woodhouse, David" <dwmw@amazon.co.uk>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Jork Loeser <jloeser@linux.microsoft.com>,
+	Chenghao Duan <duanchenghao@kylinos.cn>,
+	Zhu Yanjun <yanjun.zhu@linux.dev>,
+	Sourabh Jain <sourabhjain@linux.ibm.com>,
+	Daniel Kiper <daniel.kiper@oracle.com>,
+	Dongli Zhang <dongli.zhang@oracle.com>,
+	Saravanan D <saravanand@crusoe.ai>,
+	Pranjal Shrivastava <praan@google.com>,
+	Ackerley Tng <ackerleytng@google.com>,
+	liveupdate@lists.linux.dev,
+	linux-mm@kvack.org,
+	kexec@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [Hypervisor Live Update] Notes from December 14, 2026
+Date: Tue, 22 Dec 2026 16:05:50 -0500
+Message-ID: <20261222210554.2712385-1-tatashin@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,60 +87,302 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 16:03:38 -0500
-Message-Id: <DNRKDTO717TB.2VPZERWSJWF7M@gmail.com>
-Subject: Re: [PATCH iwl-next v2 09/14] idpf: psp: add support for psp
- statistics
-From: "Daniel Zahka" <daniel.zahka@gmail.com>
-To: "Stan Iliev" <stani@google.com>, "Tony Nguyen"
- <anthony.l.nguyen@intel.com>, "Przemek Kitszel"
- <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
- "Paolo Abeni" <pabeni@redhat.com>, "Andrew Lunn" <andrew+netdev@lunn.ch>,
- <intel-wired-lan@lists.osuosl.org>
-Cc: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "David
- Decotigny" <decot@google.com>, "Madhu Chittim" <madhu.chittim@intel.com>,
- "Emil Tantilov" <emil.s.tantilov@intel.com>, "Sridhar Samudrala"
- <sridhar.samudrala@intel.com>, "Brian Vazquez" <brianvv@google.com>, "Li
- Li" <boolli@google.com>, "Alexander Lobakin"
- <aleksander.lobakin@intel.com>, "Daniel Zahka" <daniel.zahka@gmail.com>,
- "Willem de Bruijn" <willemdebruijn.kernel@gmail.com>, "Kees Cook"
- <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- <linux-hardening@vger.kernel.org>
-X-Mailer: aerc 0.21.0-threadmapfix
-References: <20261216102331.1525250-1-stani@google.com>
- <20261216102331.1525250-10-stani@google.com>
-In-Reply-To: <20261216102331.1525250-10-stani@google.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed Dec 16, 2026 at 5:23 AM EST, Stan Iliev wrote:
-> Add support for the PSP device statistics:
-> - Introduce VIRTCHNL2_OP_GET_PSP_STATS (566),
->   enum virtchnl2_psp_stats_type,
->   struct virtchnl2_psp_stats_request,
->   struct virtchnl2_psp_global_stats_response,
->   struct virtchnl2_psp_common_stats and
->   struct virtchnl2_psp_addon_stats.
-> - Implement idpf_send_get_psp_stats(): only the requested stat groups
->   present in the reply are reported as supported.
-> - Implement the get_stats PSP device op. The last statistics read are
->   kept in adapter->psp.stats and reported when they can't be read,
->   e.g. during a reset. They are cleared when PSP is negotiated again:
->   the next PSP device doesn't report the ones of the previous one. The
->   two stat groups are supported independently of each other. The CP
->   only reports device-wide counters: they cover the PSP packets of the
->   whole device, not only the ones of this function.
->
-> Signed-off-by: Stan Iliev <stani@google.com>
+Hi everybody,
 
-Reviewed-by: Daniel Zahka <daniel.zahka@gmail.com>
+Here are the notes from our Hypervisor Live Update call held on December 14.
+These notes are intended to bring those who could not attend up to speed
+and to keep the momentum going between meetings.
 
-> ---
->  drivers/net/ethernet/intel/idpf/idpf_psp.c    | 58 ++++++++++++++
->  .../net/ethernet/intel/idpf/idpf_psp_def.h    | 14 ++++
->  .../ethernet/intel/idpf/idpf_psp_virtchnl.c   | 52 +++++++++++++
->  .../ethernet/intel/idpf/idpf_psp_virtchnl.h   |  2 +
->  include/linux/net/intel/virtchnl2.h           | 75 +++++++++++++++++++
->  5 files changed, 201 insertions(+)
+----->o-----
+Announcements & Schedule
+
+* LSF/MM/BPF 2027: Call for Proposals is open for April 27-29, 2027 in
+  Porto, Portugal (invitation request deadline is January 27, 2027). KHO,
+  MM, and live update topic proposals can be submitted via the CFP thread:
+  https://lore.kernel.org/all/20261119-lsfmm-2027-cfp-b7edcf7eee48@brauner/
+
+* Dedicated Mailing List & IRC: The new liveupdate@lists.linux.dev mailing
+  list is active (moving live update discussions off kexec@lists.infradead.org
+  onto a dedicated list), alongside the #liveupdate IRC channel
+  (irc://irc.oftc.net/liveupdate) requested at the previous call.
+
+* Holiday Break: We are skipping the December 28 call for the holidays. The
+  next meeting will be on Monday, January 11, 2027 at 8am PST (UTC-8).
+
+----->o-----
+Upstream Review Overview (PCIe, tmpfs, IOMMU, KHO & LUO)
+
+* PCIe Core Selftests, tmpfs & Save State Refactor (David M):
+  - PCI Live Update Selftests (00/18 -> v2): Most discussion over the prior
+    two weeks centered on patch 1/18, which exports
+    liveupdate_register_file_handler() and
+    liveupdate_unregister_file_handler() for modules. Christoph Hellwig
+    argued the export is unsafe. Although the selftest driver itself could
+    be built in, iommufd and vfio-pci need the same exports. Pasha advised
+    keeping the patch in v2: KHO already exports preservation functions, and
+    if an attacker can load a malicious kernel module, the running kernel
+    (and thus kexec and live update) is already compromised and cannot
+    safely act as a bootloader for the next kernel:
+    https://lore.kernel.org/all/20261202003955.3607156-1-dmatlack@google.com/
+    (Post-call update: David posted v2 on December 14:
+    https://lore.kernel.org/all/20261214182938.3188494-1-dmatlack@google.com/)
+  - tmpfs File Preservation (v5 -> v6): Quiet since the previous call until
+    Pasha's December 13 review pass, which left only minor feedback:
+    tightening the naming of the new global helper functions so they clearly
+    reflect retrieve-only scope (rather than sounding like LUO can track or
+    claim arbitrary files anywhere) and folding tracking into that path with
+    a small tweak to the LUO arguments. David will prepare v6:
+    https://lore.kernel.org/all/20261123233924.3970932-1-dmatlack@google.com/
+  - PCI Capability Save State Refactor (v2 -> v3): Received thorough reviews
+    from Lukas Wunner on the PCI core side; David is preparing v3 for early
+    this week:
+    https://lore.kernel.org/all/20261106004218.604799-1-dmatlack@google.com/
+    (Post-call update: David posted v3 00/20 on December 15:
+    https://lore.kernel.org/all/20261215215406.985352-1-dmatlack@google.com/)
+
+* VFIO SR-IOV Preservation & Cross-Session Dependencies:
+  - Responding to Dongli Zhang's question on whether future SR-IOV
+    preservation belongs in PCI or VFIO, David Matlack and Vipin Sharma
+    confirmed changes are needed in both (as well as LUO):
+    * PCI core: Preserving a VF is currently rejected. Supporting it
+      requires dependency tracking to ensure a VF is only preserved while
+      its PF is also preserved, plus preserving the SR-IOV capability on the
+      PF (today SR-IOV is reinitialized during post-kexec enumeration).
+    * VFIO: Needs SR-IOV PF/VF enablement and preservation support
+      (including VF token handling), planned after noiommu mode lands.
+    * LUO cross-session lifetime: Samiullah Khawaja noted a PF and VF may be
+      preserved in different LUO sessions, risking the PF session closing
+      and unpreserving the PF while the VF stays preserved. Rather than
+      checking strictly at global kexec freeze, the group aligned on
+      checking at VF freeze time that the PF is already frozen. Pasha noted
+      that because early session freeze has both uncommitted (still closable
+      and unpreservable) and one-way committed modes, the PF must be both
+      frozen and committed.
+
+* IOMMU Persistence v9 -> v10, ATS, Hitless Switch & Target Release
+  (Samiullah Khawaja):
+  https://lore.kernel.org/all/20261214011648.1324877-1-skhawaja@google.com/
+  - v9 & Orthogonal Fixes: Samiullah posted v9 addressing prior reviews.
+    While preparing v9, he identified three separate orthogonal fixes and
+    cleanups to send outside the main series: a LUO race between module
+    registration and file handler registration (found by Sashiko), an i_size
+    race in memfd_pin_folios(), and an Intel VT-d cleanup. Initial Sashiko
+    reviews on v9 flagged documentation context, minor performance
+    improvements, and corner cases, which Samiullah plans to fold into v10
+    next week. (Post-call update: Samiullah posted the memfd_pin_folios()
+    fix and VT-d cleanup on December 14, and a separate LUO FLB file-count
+    serialization patch on December 16.)
+  - ATS Support: Answering Saravanan D, Samiullah confirmed ATS support was
+    intentionally excluded from this series to keep scope bounded; he has a
+    local implementation and will send it separately later.
+  - Hitless Page Table Switch vs. Adopting Old Page Tables: Testing
+    PCI/VFIO/IOMMU preservation in QEMU cpr-luo for a PF device, Dongli
+    Zhang asked whether—if kexec downtime were only 0-2 seconds—adopting the
+    preserved DMA page tables directly would outperform switching to newly
+    created ones. Samiullah and Pasha explained that the preserved IOMMU
+    mappings and DMA page tables remain active serving DMA across kexec and
+    during VMM bring-up until finish. Adopting them would require adopting
+    extensive prior-kernel software state, whereas userspace already
+    rebuilds its mappings, page pins, and HWPTs during VMM bring-up either
+    way. The hitless switch only updates hardware context entries (or stream
+    table entries) to point to the new page table—independent of VM memory
+    size (1 GB vs. 300 GB)—keeping switch downtime near zero (expected under
+    1 ms), even without the Caretaker.
+  - Target Kernel Release & iommufd Review: After initially mentioning 7.5
+    (possibly slipping to 7.6), Pasha and Mike Rapoport noted Linux 7.4 is
+    at -rc7 (with the 7.5 merge window over Christmas) and the Linux 7.6
+    cycle starts in early January. Maintainers will want a series of this
+    size soaking in linux-next early in the cycle, so the group targeted
+    January / Linux 7.6. Two major patches still lack Reviewed-by tags (with
+    only minor comments left). Although Will Deacon advised finishing
+    subsystem and driver tags before checking with Jason Gunthorpe on the
+    iommufd plumbing patches, Pasha encouraged Samiullah to ping Jason now
+    rather than waiting. (Post-call update: Mike sent the liveupdate-v7.5-rc1
+    pull request on December 20, including PCI Core Live Update and RISC-V
+    KHO:
+    https://lore.kernel.org/all/20261220-liveupdate-v7.5-rc1-80d52f3874f2@rppt/)
+
+* OrphanVM / Linux Caretaker RFC v2 (Pasha Tatashin):
+  https://lore.kernel.org/all/20261207040844.3940737-1-tatashin@kernel.org/
+  - Posted the updated RFC v2 design using a Linux kernel as the Caretaker
+    to host orphaned VMs while the main host kernel reboots. Internal
+    discussion with Sean Christopherson was positive on the overall approach
+    (noting it is clearly needed without expected conceptual pushback), with
+    advice to engage x86 maintainers early on CPU preservation where the
+    most scrutiny is expected.
+
+* KHO/LUO Observability, extmem, Bootmem Sizing & Distro Defaults (Mike
+  Rapoport, Pasha Tatashin):
+  - Tarun Sahu, Chris Down, and Pratyush Yadav were unable to attend, so
+    Tarun's items (kho_header_ser, CMA OOM RFC, memfd_luo OOM-killer
+    avoidance) were skipped for the call.
+  - KHO/LUO Observability (sysfs): Mike and Pasha aligned that sysfs is
+    reasonable for LUO (since it is tied to stable UAPI), while KHO should
+    avoid sysfs for now except possibly a minimal global enabled/disabled
+    indicator. Pasha will review Chris's next revision more closely:
+    https://lore.kernel.org/all/cover.1795857773.git.chris@chrisdown.name/
+    (Post-call update: Chris posted v3 0/8 on December 20:
+    https://lore.kernel.org/all/cover.1797802756.git.chris@chrisdown.name/)
+  - NUMA-Aware Boot Memory Carving (extmem): The command-line carve-out RFC
+    is currently stalled after pushback from both MM (David Hildenbrand) and
+    x86 (Dave Hansen) maintainers; waiting on a new approach:
+    https://lore.kernel.org/all/20261202001946.1226273-1-suseendranb@google.com/
+  - KHO Runtime Disable & Distro Defaults: Mike noted Avi Kivity's
+    runtime-disable v4 series will not fly. The root cause was Ubuntu not
+    merely compiling KHO in, but enabling KHO by default in 26.04 builds
+    (later disabled in 26.10, which will flow back to 26.04 via its kernel
+    update). That thread prompted Mike's patch clarifying that KHO is an
+    expert feature (applied for 7.5):
+    https://lore.kernel.org/all/20261210-kho-runtime-disable-v4-0-1cd6fb99a347@scylladb.com/
+    https://lore.kernel.org/all/20261210-kho-expert-docs-v1-1-5dc14bb88f7a@kernel.org/
+  - Bootmem Flexibility & hugetlb_cma: To minimize bootmem overhead, Pasha
+    suggested starting with a small pre-reserved region and growing it
+    dynamically (similar in spirit to deferred struct page initialization,
+    using the KHO tree on subsequent boots); Mike noted the core tradeoff is
+    guaranteeing contiguous memory while still keeping it usable as normal
+    memory, and said Pratyush or Chris may explore that direction. On
+    hugetlb_cma (Chris Down's RFC v2), both Meta and Google hit KHO
+    interactions with hugetlb_cma; Mike felt the current patches are not
+    there yet, though the direction is right and making them coexist cleanly
+    will remove several issues.
+  - Other Upstream Patches:
+    * Long Wei's memfd_luo post-preserve sealing v2: Pasha reiterated seals
+      should simply be disallowed while preserved, noting Pratyush's ongoing
+      memfd freeze work should align with this (deferred until Pratyush
+      returns):
+      https://lore.kernel.org/all/20261130023247.2728481-1-longwei27@huawei.com/
+      (Post-call update: Long Wei posted v3-v5 rejecting F_ADD_SEALS while
+      preserved.)
+    * Lorenzo Stoakes's MAINTAINERS cleanup v2 removed inactive KHO reviewer
+      Alexander Graf:
+      https://lore.kernel.org/all/20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org/
+    * Han Gao's RISC-V kexec_file CMA fixes were noted as general kexec work
+      outside live update scope.
+    * Sasha Levin's <termios.h> selftest fix and Nevzat Kutay Aydogdu's
+      KSFT_SKIP fix (applied by Pasha on December 13) were briefly noted.
+
+----->o-----
+AWS Collaboration: CPU Preservation, Spin-Wait RFC & Parallel Hotplug
+
+* Introduction & Proposal (Damian Dinoiu, AWS): Damian (AWS, Germany) joined
+  after reviewing OrphanVM RFC v2 and offered to contribute to parallel CPU
+  hotplug (including scheduler domain rebuild optimizations applicable to
+  normal kexec and CPU preservation) and to help fast-track CPU
+  preservation.
+
+* Spin-Wait Workload RFC: Damian plans to post an RFC this week implementing
+  a minimal spin-wait workload on top of a subset of Pasha's RFC v1 CPU
+  preservation patches. The goal is to avoid the firmware round-trip on ARM
+  and provide a small, useful workload for CPU preservation (potentially
+  usable with plain kexec without LUO) without waiting on the full
+  Caretaker.
+
+* Internal Progress & Performance: Pasha shared that Google's internal CPU
+  preservation implementation is significantly further along than RFC v1 and
+  working in testing, preserving ~500 physical CPUs in under 50 ms on x86
+  (Intel/AMD) and ARM (also bypassing firmware on ARM). Because standard CPU
+  hotplug APIs are fixed, parallelization is done inside LUO's CPU
+  preservation path while relaxing certain hotplug assumptions.
+
+* Upstreaming Scope & Collaboration: Pasha estimated the baseline CPU
+  preservation series at roughly ~4,000 lines of code (before
+  parallelization and hotplug optimizations, which will be a separate,
+  longer effort). Echoing Sean Christopherson's advice to line up reviewers,
+  Pasha welcomed cross-company review and collaboration across x86 and ARM,
+  and offered to connect Damian with the Google engineer leading CPU
+  preservation upstreaming.
+
+----->o-----
+Oracle Follow-Up & Linux Caretaker Management-Gap PF Handling
+
+* Oracle Follow-Up (Daniel Kiper, David M): Daniel Kiper (Oracle) noted that
+  Oracle internally decided to pick up an item from David Matlack's earlier
+  proposal (correcting himself after saying "PCI core") and asked David to
+  check his message on #liveupdate IRC to continue with details.
+
+* Mellanox PF Drivers During the Management Gap (Saravanan D, Pasha,
+  David M): Saravanan D (Crusoe) asked how VFs stay functional during the
+  Caretaker management gap when no host PF driver is running—specifically
+  citing Mellanox NICs, which have limited on-chip SRAM and issue
+  steady-state requests to the PF driver to allocate host memory and offload
+  state (e.g., when creating RDMA objects inside a VM). Pasha explained that
+  the Caretaker runs without PCI/VFIO subsystems or host drivers; VFs keep
+  operating via preserved DMA mappings and PCI BAR mappings exposed to an
+  enlightened VMM via the lc-dmabuf exporter in RFC v2. If a PF driver must
+  actively participate during steady state, that PF itself must be assigned
+  to a VM as well—noting this may not be trivial depending on driver and
+  firmware, though it is an approach previously worked out with NVIDIA.
+  (Post-call update: Saravanan followed up on the OrphanVM RFC v2 thread on
+  December 14 to continue the discussion on-list.)
+
+----->o-----
+Agenda Rotation for Next Meeting
+
+* Deferred Topics First: Because Pratyush Yadav, Tarun Sahu, and Chris Down
+  were unable to attend and the Upstream Review Overview plus open-floor
+  discussions (AWS CPU preservation collaboration, Oracle IRC follow-up, and
+  Caretaker management-gap PF handling) filled the session (ending ~10
+  minutes early), the rotating workstreams retain their order starting with
+  KHO & Boot Memory (including the KHO map RFC), PowerPC/LoongArch/RISC-V
+  KHO Support, Resource Accounting & Session Handover, and QEMU & Userspace
+  VMM Integration on the January 11 call.
+
+----->o-----
+Action Items & Next Steps
+
+David M:
+* Prepare and send PCI Live Update selftests v2, keeping patch 1/18
+  exporting LUO file handler registration symbols (posted post-call on
+  December 14).
+* Address Pasha's feedback on tmpfs file preservation v5 (tighten global
+  helper naming for retrieve-only scope and fold in tracking/argument
+  tweaks) and prepare v6.
+* Address Lukas Wunner's reviews on PCI capability save state refactor v2
+  and send v3 (posted post-call on December 15).
+* Check Daniel Kiper's message on #liveupdate IRC and share details on the
+  work item Oracle picked up.
+
+Samiullah:
+* Send the three orthogonal fixes/cleanups separately from IOMMU v10 (LUO
+  module vs. file handler registration race, memfd_pin_folios() i_size race,
+  and Intel VT-d cleanup; memfd_pin_folios() and VT-d patches posted
+  post-call on December 14, and FLB file-count serialization posted
+  December 16).
+* Address Sashiko's v9 findings (documentation context, performance, corner
+  cases) and send IOMMU persistence v10 next week, targeting Linux 7.6
+  (soaking in linux-next in January).
+* Ping Jason Gunthorpe now regarding review and landing strategy for the
+  iommufd plumbing patches rather than waiting for all subsystem/driver
+  tags.
+
+Pasha:
+* Connect Damian Dinoiu (AWS) with the Google engineer working on
+  upstreaming CPU preservation and parallelization.
+* Review the next revision (v3) of Chris Down's KHO/LUO observability series
+  closely once posted (v3 posted December 20).
+
+Damian:
+* Post the RFC for the minimal spin-wait workload built on a subset of
+  Pasha's RFC v1 CPU preservation patches.
+
+The Group:
+* Consider submitting live update, KHO, and MM topic proposals for
+  LSF/MM/BPF 2027 before the January 27, 2027 deadline.
+* Cc liveupdate@lists.linux.dev on new live update submissions.
+
+----->o-----
+
+Next meeting will be on Monday, January 11 at 8am PST (UTC-8), everybody is
+welcome!
+
+Join Here: https://meet.google.com/rjn-dmzu-hgq
+
+Please let me know if you'd like to propose additional topics for
+discussion, thank you!
+
+Best regards,
+Pasha
