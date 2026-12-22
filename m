@@ -1,88 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797962604;
-	b=tsCXLeXt5BJVcxdeAAzaEwwQITTuPfObxHE2D9mzI8VYAPBWj0bT4fhkJLyVmMaR1wQl
-	 2IGMZMh2Uv8NVvcQ0gZwV1xuDhCKb7oTF+xEFfxovtkcdAceHBXJZ3/+gp//EU4ocWyhm
-	 WnxtrM0/31HeXYVjsJnKT9wA6l5LiyHYYq0ZVnswxkRNwuC1Cw0IqIiY58NsIa1Scf6W2
-	 hpJ3FXj6k8/zl1AgUe1R0s+gmKRHUWxsUnSNSMEmcQ0txz2OWfzqDPIUCJuahQyDlzjoF
-	 FvNllvEdNCrY/+owz/a0pGE5Hy5HRJANh36b5e9XgiLLz/KhzcjKMBFHO9j2ihzUbiQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=LmlOyt6oDbem1q3XcuaUaT6RjD/jf6NYKnjXGsyPyyWru575Z2s/q5e2tlDpHeNkn6lB
+	 fzJW/Lo7gmrmO353PNcoNRln6pDIYpEXDwKojyz+ol301VAcP8sn1NN7m66geoTpBRLB9
+	 M3yyaCH0CTQySbtsiOhUidCK0BM8NEW5GZhyfGuHOsGak6y/lSBdaTRmZWv/DlMlhDjWa
+	 fI8wWEppsl1OEgjCQdH2f1pKndTPeDSbuyVvAFb7+Zd00reKbbc/2Owr6F9y2RNk6IwQI
+	 C4djhER4D3eM7vjhvRiF0JhYuTSpcGKVpDSw7hp6ZfCt5Jvoz07ZeIAQmFlb9anVekw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797962604;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=x3sAkSTzZRgQ00k0qZs1zOGblS25Suo3hqrjqlNbYoo=;
-	b=ZCRTAL2wKXplt0ZicLlUaPYEVcW1dqYFDyB2zqfV4C+RVyCajbsbHhda9OBHqhlbWZV4
-	 9idvfTGUeyfWDOjB4auGl1NqG3M/sMO6rA3JchOE5AHGgK8qMVo+jzzoFshkZw+X9cXsV
-	 EJKchv/kkSn8SciPRDrJG1zF/OL4OZBoBKj4rSJjZ3ixPtdN/JJXPAWPhXG2xJZKmpXib
-	 dBmB5ttuZtmyWDmuf1PInBoDJAARsUSHg9Aj+G8Es807YPnrUmYosXtS2hNxkKS90VANm
-	 Sj/FJ2qR7HbFlU7LYMXkEfHMCf35/O/ldG4dKxbryHaxdgRH1X6jdqEwrxnVmWCdM4g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g0XUGLXY;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=cQ00vmWCbqGzXDgxMLp0Xj9krdBJf0T+R04vTYNSF44=;
+	b=V5jeYr/xYHyaRExPnnzy2dv+sfkfzadC/4t9vAZzotHsY3Tb5wBqBuQ8TRkIDZ+F322N
+	 rPOfTbgpJA3CIGtZJzAnOFrc+LAZA16vISCTqO/xtM/DRsqtCIsqzbRTiJLDmq7PbkhD4
+	 M1Xs+Pr6pcwnATjDS4W96rGhBIDVjK6xj/LwY9PPSe4NbarwXCME3wEEfSwiBGsQfWUGq
+	 WVR2S43bMg5Aqec/z89IrTiXxDErtfTFK6d0zBbvzPSoh/X224IlXTZEBVDBS+k/AVvnx
+	 FcvCAGLhnd35oEL7v9HC6qTKnXFMzLOhBzZn4LPKSLNuqHhG0a+i6F/xsJ4dc1PuomQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B90W7K4L;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FCA7606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B65606A683
 	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:03:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FCA7606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09B65606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g0XUGLXY
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so10118825e9.3
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B90W7K4L
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-560713a86a8so321021cf.1
         for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:03:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797962603; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QG09yvoUuyFMcp7ebBGwHXngRlQ+xjPbUTVUlXZjxVAp+TfOoVBUbV+1mt28nEzSUa
+         jfIl7BXcGxgp8XcGgbKA/we4SJTab10nIuSZ4blUwkdos3i4QtGyKxfnMIn0DOvgJ9Iw
+         lnjSWtFU1cSgqomsDL6unO/Y+3fBv1DalisjemBC/IArSil/nAC94AB0KUMTY3Z2yHsX
+         OHDjyj4wsCKRK/RCW7KFSQxfxfYzXlrWEe9frhjYdxYhSbJnZQtflxRvrUy0blez9YXj
+         /DhGOd4cfx4gaU6XzedvTLxF19AT/Z9msDS0JkmK5WzOpFHSM3dQrUQxTjoPkX1/SbUl
+         C7uA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=cQ00vmWCbqGzXDgxMLp0Xj9krdBJf0T+R04vTYNSF44=;
+        fh=nNHtZ+UZMHhhx9yKtgafAm+tfYBB0tfq88LFFWzWaqg=;
+        b=W3jGRnCW2suXUL1Qhyq42JTsf88p2HVPpg4nBCyhoRfrkV91D+Qd7R46LqBHiVCCd2
+         9yz4VTWKSvVpki5SbiXdmsiIPb+DaaFYyPmR45gt5iPkORFWbwX5UeslCWQA0xZ+twDJ
+         DqjK7yJ2bWOQA8AH8ZkoRnN732s8ALQDQmxe4Fw1o72DcdJlhuG/bMwvtaPiKsxctFjz
+         NKfml7f3zBtnqcvl/i9HB+XYjoW693bisX+cxj4ptxtP6RQIwjmo5PG8VYmwNo4Hizfk
+         mXafyjOnD6Qae+1j3bkO/RS5gNRypmuGOiIcTZl/S1sAazgG4juI97HritxtCG2LYzek
+         wyDQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797962602; x=1798567402; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=x3sAkSTzZRgQ00k0qZs1zOGblS25Suo3hqrjqlNbYoo=;
-        b=g0XUGLXYS5tyCsrCRsL6T7sqzYO8ObmtsUQ4vkMdc51oGRSkCoYS+GqqsL3moFHRNh
-         u6aKzR9Af+YZQeDHOynoYjKkeGAhEAHCwMR2tD6j3OmIjGdzDsx3lN3Ms7MQVJ5XRRsj
-         EXU0hXUTZfu09baLZ6QJrtp1iwcliLUUY8UVYKbB+0hgkx7AmPOG/cnvPtX+41zgPkeI
-         kDZxJbVoaRMi6OwiXfj2TJSsBnLPFqcav1nXSqmfDboRDvMAwXSPPScapOPtkIGvJ4a4
-         gkq3rnqV/ZgmF0R+dkRWiDJRvinPXBUd3c9GZgm1lr8dvCMBK4zrRkTh6eunk20A0CyP
-         huFw==
+        d=google.com; s=20260707; t=1797962603; x=1798567403; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cQ00vmWCbqGzXDgxMLp0Xj9krdBJf0T+R04vTYNSF44=;
+        b=B90W7K4LVWNlDwlyM0kkS0fUJH2wY0yVJE2KObp7OIhTa0y590BzL44RS9bQcdi6no
+         n3gmcITYY9iXW1npGQXXwKjLgwcGcVmcsIWZRLEsM2YFrY+jjhPiZL7yEys1+ONq9nGi
+         sBhvy8AE0MygQyecJbdoCnTegR7xMgnous81oB69lol3LBZUtjNp1OKiYYTXjr1VR/uM
+         OjBrUmMCMNTpdwEwxLGtNLhC68g5uKh8rpx1tRxYw5zOgOyu+9Zc0XlbtiK95f89Z4Dk
+         P7mrdHCxVpxnKwEl/BoQp4PT0Pcd1un/ze+Rv4Bs2N2UoulaPCRA49pP0W3+N46V/GDH
+         SNuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797962602; x=1798567402;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=x3sAkSTzZRgQ00k0qZs1zOGblS25Suo3hqrjqlNbYoo=;
-        b=r5z7JAUQw97HkNY8BkN3CHw0z/I9z2r1E89IMuFecSJ2mW5XzBor3Me3bP7teSQc7p
-         tIx4934d79zksK1oboy5kwsiloZGS4eTbu8qdBaeH15NSwgo+Br/ga74+3pkgotBWmKf
-         UF+5yPYjLFAPGcloDqw8QVWYmgIg7iuckhEpn4dQgUHKkNpl6wN57/GUkfoFzTZwOFJL
-         CCUmp0bum683d+QY5SxgCRebJ6J78HYFFyZ6ovIGKEwQQfmbcoUNL4aBiC/hTYxsn3xf
-         zsc0YDRQONzIe3jouDbQMlFOSpV02fwHZ6SUdZRDHKJ3xlD9QTRGDiOpb2p8yxOnMtAv
-         Wh7A==
-X-Forwarded-Encrypted: i=1; AL+hErGRgZhHpPAX9tjtBwoc5VXqE46km7H2vyxi3lrmAh6eIf8mlagllSebbR2EKFeh4FAoNJjERJwvASREPFo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8VzBZDZRR+AHmhc3sqCO3g9EXPG3YpmW/XGLOdPWeGM7dvT1N
-	fR+h2uxFGx66wMVjyg+iDQ1f/btlwfnA3u4dkOfBFragaH0w/L35bPnn
-X-Gm-Gg: AZFdTZccaB2xywAzcupAcUcuQ0MxvzwM3zG9k10Y/mpVoQnI8M9E5zLc/5o//W0BUne
-	qcYa+lTuDu7AiaH6UV/t45QL2FPcgvdMWegAHOM167kYnGRuPO11g31EG44g/xJp2EwNBeck0hy
-	8GA54XKy9SyEtw5JUJGAok0wWIsyw0ma1/YwYtkOVl0vMJyS74qbNcCfABDsDMObF7ig98FSdOs
-	wPOg1WnHw4MFP9F2rtYzdChCqZBeBoCBjGuElvthplsSQkbPzXwFUBS+/zf5Stcw0P+eunZeV/1
-	BobB33amEtc0YtbUpDitKzeqPzM36y1J0VNu7Zifp3THP6ginU1OycHKbCgowNbqMvmexvWdsQo
-	tdcDic4BtkzNrV0T/10oBo6ITgwc+ijU0UPZGLhqjIM3XQaWXWtdVrCalIM1jVgrqU82F3SAGs8
-	JmA3psmAFmCZxsbNOen3U8NJ38z9VyJarvXu9WV9L7JP/i3FxcNwyCCSUbPHbiDXcGZVu4WGfVc
-	PBx3MUcJzCANYZOoZFtCvXe2NDmjhX8pUCN8yk7C8RdnrDUCHauKJqE1zb1aJ0SS27qIRCPbBtB
-	ho65VL6xpyxdtlsocRaPl9H0nc4zWBYNRI5uMEFmLxUPf5j9bXvfD555ka6GetUvnAhpeqrvdls
-	=
-X-Received: by 2002:a05:600c:3e87:b0:4bd:945e:e134 with SMTP id 5b1f17b1804b1-4bdcf8cfb56mr52527625e9.25.1797962601358;
-        Tue, 22 Dec 2026 10:03:21 -0800 (PST)
-Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32b42sm173649405e9.1.2026.12.22.10.03.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 10:03:21 -0800 (PST)
-From: =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
-Subject: [PATCH v4 0/7] landlock: Selftest fixes and cleanups
-Date: Tue, 22 Dec 2026 19:03:05 +0100
-Message-Id: <20261222-selftests-refactor-v4-0-b1eced66ad41@gmail.com>
+        d=1e100.net; s=20260707; t=1797962603; x=1798567403;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cQ00vmWCbqGzXDgxMLp0Xj9krdBJf0T+R04vTYNSF44=;
+        b=rnpTaejsHzA+1A0Ua4O/Q5Va2CfeGrPD2qPZfjONnTCv/ABqHfgnZz2guAwtWfkN5L
+         1LhCuuMcUT5DN8vGgrvyS0EyJaXESqYNfFkLA1Lf/qdEEIussYULH9x+EZM8MutcVjyU
+         Pv4nBXWvmdtdfex0+RtTUmDuBBtJ8t/R4PS5Ymmq8LDHIFrav7VpnikdOcsGgBNeNvBI
+         L5XTFscxwroleXAAvZ+bD/qDIPbgsp7jJ9ew+g4sX9U8MjckDYjsQy37ShxuYLMfLUmc
+         kgjyUG6PNsJUQiXLqQrTSMFj8KAeL36zSMZajxiIi1gqDACu9ZKrzTWw/REhb7/a7ucX
+         rQWg==
+X-Forwarded-Encrypted: i=1; AL+hErFuGXwV+fRePQlrL0m9zhVQ3wT8zdgTfCOWt/kUJLdv4x7oIW5yVQqy0achIcpMKipI/va7d7SAJMEerAE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2pMuNUfmUrsb6JxZtDWhGv5+KCfQ0c0qLEAIEcjpX4m41bGiK
+	bamC8y7nZ3xVk4UbjMrySgJA9avLYvq9RnXuTDVKandrCcWouObvsm+IOYD5ZkOo7TJYqplR3MC
+	6PJKscX6Mu/vpxpdSRoAS8cPIFlO/b9nQiBzGuQOs
+X-Gm-Gg: AZFdTZfDIcTYZ2eERfv3sn5ivt0orzXhgzT+1FwVmaKxbCbqV+GcWmAek6oe+vum6MQ
+	lcxk088WJqrXkIg2FOUWlIBZOv6Hi0Ss92ERpWN4Lc8qWHyoTzmRP0QgRi3ir9RiLNxXT/p1Ocw
+	sQvSoce+znHlJzgMMvOa51VuuodNmUBllY/39UhGbRXWxAGXblQQlQRs12TAfzrGGHc/M/ll2yS
+	PfC/iBspvzzREYYKHTuJTPbKvfq0yh2+H11y1bSzsa9kxlPb8A8R7AbRVyDlpCt3HMAZZYvGSkb
+	r68E+xdnfOMIRYCD/+2dkOVdj7ZabC4PMshYRTnvHiS2AUpyGJ+P3skVVqc1qN0g3kihEBaJW1h
+	UfwiuAV9zPsD5MFwU6xoRTPv4cVJvE8eHeWp8u558FDc3w6j9S3kgzm/kzgkjnY2eCu+9FuQywU
+	IIsXrF7goJq/DZY6hu9IYt0wzmRlfkE9VebAatsJzSCYOWFr80O7v6o+VNDtNawCVO+F5HEA==
+X-Received: by 2002:a05:622a:401a:b0:560:6ea9:5ea3 with SMTP id
+ d75a77b69052e-5608e523a15mr9584631cf.23.1797962602334; Tue, 22 Dec 2026
+ 10:03:22 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,155 +105,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XPwW7DIAwG4FepOM+VMTRpd9p7TD1QahK2JkxAo
- 01V3r3QHjJN7WHHX/B/ti8icfScxOvqIiJPPvkwlqBfVsL2ZuwY/LFkQUiNlKgh8cllTjlBZGd
- sDhF0q+WBURNrJ0rxq7z47xv6vr/ndD58sM1Vqj9cDAPkPrJZcMSt1NSgXqudxBYIujEY+6kQ8
- a0bjD+tbRhqu/epjP257TzJOuVfQl1poqX25KqJAMFuyJFyrWWl/hJqIUi2DwlVCEk7xdtjow1
- ufhPzPF8BPtlqq34BAAA=
-X-Change-ID: 20261104-selftests-refactor-4741be042e4f
-To: =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
- =?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
- Shuah Khan <shuah@kernel.org>, Christian Brauner <brauner@kernel.org>
-Cc: linux-security-module@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
-X-Mailer: b4 0.15.2
+References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
+ <9afaa6b5-851f-4df9-960c-7499ec84f885@kernel.org> <ayPzHjoPXMe8kEgT@KASONG-MC4>
+In-Reply-To: <ayPzHjoPXMe8kEgT@KASONG-MC4>
+From: Suren Baghdasaryan <surenb@google.com>
+Date: Tue, 22 Dec 2026 10:03:11 -0800
+X-Gm-Features: Aa3M54qaCPlQUpVGMurPSBd2CrmGb7dE9PcpswVvEcve9mC2K_GGF7e0xED7B9Y
+Message-ID: <CAJuCfpHYp0=KYgfjCxKcbMm3S8XWyP_G3sJq=02xEswGSd1b2Q@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 0/4] mm/mglru: walk page tables under per-VMA locks
+To: Kairui Song <ryncsn@gmail.com>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Chuanhua Han <hanchuanhua802@gmail.com>, 
+	Barry Song <baohua@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	Chuanhua Han <hanchuanhua@xiaomi.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Wei Xu <weixugc@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Michal Hocko <mhocko@kernel.org>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>, 
+	Kalesh Singh <kaleshsingh@google.com>, Hugh Dickins <hughd@google.com>, 
+	Ridong Chen <ridong.chen@linux.dev>, Zicheng Wang <wangzicheng@honor.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-A collection of Landlock Selftest fixes
-=======================================
+On Tue, Dec 22, 2026 at 8:25=E2=80=AFAM Kairui Song <ryncsn@gmail.com> wrot=
+e:
+>
+> On Thu, Dec 17, 2026 at 03:21:20PM +0800, David Hildenbrand (Arm) wrote:
+> > > Series layout> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > >
+> > >  1.   Preparation, no functional change: should_skip_vma() takes the
+> > >       VMA and the walk, so that the new walk can call it directly.
+> > >
+> > >  2.   Walk each mm under per-VMA locks instead of mmap_lock.
+> > >
+> > >  3.   Keep the PTE lock across a handoff at the PTE level, instead of
+> > >       dropping and retaking it for each VMA in the table.
+> > >
+> >
+> > There is a lot of hand-crafted VMA lookup+walking code in there that ma=
+kes me a
+> > bit uneasy.
+> >
+> > Does it really make sense that vmscan.c implements all that itself?
+> >
+> > I mean walk_trylock_next_vma, walk_mm_per_vma and get_next_vma_rcu.
+> >
+> > From a quick glimpse this is open-coding too much in vmscan.c
+> >
+> > VMA (lock) maintainers, please have a look if/how it should be done cle=
+anly.
+> >
+> >
+> > Last but not least, it was raised in the past that we don't want to mak=
+e MGLRU
+> > ever more special. What's the plan here?
+>
+> What I have in mind is, for the page table walking part, it can be
+> merged into the generic walker, and optimize the generic walker instead,
+> so others can benefit too, while de-bloating the code. I had a try locall=
+y
+> and it worked fine, with even better performance for some cases, while
+> removing the burden of re-implementing page table walking in vmscan.c
+> competely.
+>
+> Once mentioned this somewhere but not every one reads every lore
+> discussion...
+>
+> https://lore.kernel.org/all/CAMgjq7DzLFcznTqVaRneoN+qa9StPTvcBwHMdLM52Zbf=
+Z-ffEQ@mail.gmail.com/
+>
+> But I think it better be done after the recent cross memcg promotion
+> from Barry and PUD filter from Baoquan, there will be a lot of conflicts
+> with them, and the implementation may have to change a bit after that
+> two series.
+>
+> Also add Barry, Baoquan here, how do you think?
 
-This patch set is bundled together to be slightly less spammy,
-but the patches are mostly independent.  The commits are ordered
-such that the simpler and more orthogonal patches come earlier.
+Sorry for the delay. I went over the patchset and I'm also not happy
+with the amount of custom code used to walk the VMAs under VMA locks.
+We do such walks in other places with the difference that they fall
+back to mmap_lock while in here we just trylock. Have you tried making
+the fallback versus trylock behavior an attribute of the walk and
+reusing the same mechanism?
 
-The patch set is LLM-assisted (and that turned out to be very useful
-for spotting errors).  Needless to say, I have verified all commits by
-hand, and reworked them where necessary.
+Another detail that seems very fragile in this series is walking the
+VMA tree while dropping mm_users. AFAIK we never walk the VMA tree
+this way anywhere else and I think that conceptually doing this is
+wrong. You explain why it is safe today with regards to exit_mmap()
+path but this sounds like a side-effect of the current implementation
+and could easily break.
 
-The last few patches are a bit more cross-cutting and probably more
-prone to merge conflicts, as they correct cases where we have been
-using EXPECT and ASSERT in the wrong way (details in the commit
-messages).  I believe that the rationale for each of these is
-reasonable, but I am happy to discuss.
-
-Motivation
-==========
-
-LLMs (and humans ;-)) have an unfortunate tendency to pick up and
-replicate bad coding style patterns, so I hope that a broader cleanup
-of the test style will avoid this spreading further.
-
-–Günther
-
----
-Changes in v4:
-(all in response to comments from Mickaël):
-- Rebase on mic/next and drop the already merged patches.
-- Drop "Propagate EXPECT failures from forked children" (02/27 in v2):
-  TEST_F() shares _metadata with forked children (MAP_SHARED), so EXPECT
-  failures in these children are already reported, and exiting with
-  _metadata->exit_code could leak parent failures into the child's exit
-  status (pointed out by Sashiko on v3).
-- Patch "Assert helper results that are used afterwards":
-  - Use EXPECT_NE for cap_get_proc() call in _change_cap() after all.
-    The calls afterwards do not crash if cap_p is NULL -- they only
-    error.  Since this is used from teardown logic, teardown can
-    continue even when this fails.  (Either way, cap_get_proc() only
-    fails on malloc() failure.)
-  - Added missing ASSERT to cap_stacking.two_layers and matchingly
-    restructured surrounding code.
-- Patch "Assert audit_count_records()...":
-  - Continue using EXPECT in one case where later shutdown is needed.
-  - Create separate commit to use SOCK_CLOEXEC
-- Patch "Use ASSERT for syscall failures...":
-  - Revised some places to use explicit error checking and EXPECT, in
-    cases where later test teardown must be run and test teardown
-    would otherwise block.
-- Patch "Assert waitpid() and WIFEXITED()...":
-  - Assert the waitpid() success as well, for the same reason.
-- Patch "Use EXPECT for closing FDs..."
-  - Keep using ASSERT for the cases in tsync_test, where
-    pthread_cancel() must succeed so that pthread_join() and later
-    operations work.
-- Patch "Use EXPECT for checks that later steps do not need":
-  - Keep ASSERT in same_content_different_file test,
-    where later code has a dependency.
-  - Comment in non-obvious places where ASSERT had to be kept.
-- Link to v3: https://patch.msgid.link/20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com
-
-Changes in v3:
-- Rebased onto master (v7.4-rc7-58-gdb76e4b3b62c).
-- "Fix stale comment in audit.h" (was "Fix stale comments in common.h
-  and audit.h"): Dropped the common.h comment fix, which landed in
-  the meantime with commit 2c709fccbac5 ("selftests/landlock: Test
-  capability checks outside the capable hook").
-- "Use EXPECT for checks that later steps do not need": Use ASSERT for
-  a series of renames and exchanges which actually depend on each
-  other.
-- Link to v2: https://patch.msgid.link/20261104-selftests-refactor-v2-0-c52f23f7ce33@gmail.com
-
-Changes in v2:
-- Rebased onto master (v7.4-rc1-132-g05441d697f7f).
-- Dropped the "Assisted-by: LLM" trailers (not required any more).
-- Applied the same ASSERT/EXPECT rules to the test code that was added
-  in the meantime (cap_test.c and ns_test.c, plus new checks in
-  base_test.c and trace_test.c):
-  - "Assert tracefs_extract_field() results that are used": also the
-    new handled_permissions check in trace.create_ruleset.
-  - "Assert audit initialization in fixture setups": also the
-    cap_audit, ns_audit and ns_proc_open fixtures.
-  - "Assert audit_count_records() before using its result": also in
-    cap_test.c and ns_test.c.
-  - "Use ASSERT for syscall failures before errno checks": also in
-    cap_test.c and ns_test.c.
-  - "Use EXPECT for checks that later steps do not need": also the
-    errno and WEXITSTATUS() checks in cap_test.c and ns_test.c, and the
-    errno check in base_test.c's ruleset_with_unknown_permission.
-- Dropped the note about depending on Wang Yan's snprintf() fix, which
-  has landed as commit 8e4c736cffdd ("selftests/landlock: Fix snprintf
-  truncation checks in test files").
-- Link to v1: https://patch.msgid.link/20261008142604.39107-2-gnoack3000@gmail.com
-
-To: Mickaël Salaün <mic@digikod.net>
-To: Günther Noack <gnoack@google.com>
-To: Shuah Khan <shuah@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: linux-security-module@vger.kernel.org
-Cc: linux-kselftest@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-
----
-Günther Noack (7):
-      selftests/landlock: Assert helper results that are used afterwards
-      selftests/landlock: Assert audit_count_records() before using its result
-      selftests/landlock: Use ASSERT for syscall failures before errno checks
-      selftests/landlock: Assert waitpid() and WIFEXITED() before checking exit status
-      selftests/landlock: Use EXPECT for closing FDs and stopping threads
-      selftests/landlock: Use EXPECT for checks that later steps do not need
-      selftests/landlock: Do not inherit audit socket across execve
-
- tools/testing/selftests/landlock/audit.h           |    2 +-
- tools/testing/selftests/landlock/audit_test.c      |   57 +-
- tools/testing/selftests/landlock/base_test.c       |  188 +--
- tools/testing/selftests/landlock/cap_test.c        |   71 +-
- tools/testing/selftests/landlock/common.h          |    4 +-
- tools/testing/selftests/landlock/fs_test.c         | 1301 ++++++++++----------
- tools/testing/selftests/landlock/net_test.c        |   76 +-
- tools/testing/selftests/landlock/ns_test.c         |  131 +-
- tools/testing/selftests/landlock/ptrace_test.c     |   63 +-
- .../selftests/landlock/scoped_abstract_unix_test.c |   28 +-
- .../selftests/landlock/scoped_signal_test.c        |    6 +-
- tools/testing/selftests/landlock/scoped_test.c     |    2 +-
- tools/testing/selftests/landlock/trace_fs_test.c   |    8 +-
- tools/testing/selftests/landlock/trace_test.c      |    6 +-
- 14 files changed, 991 insertions(+), 952 deletions(-)
----
-base-commit: 72f1b2f6248c1dad29624e0eee904310fce09adf
-change-id: 20261104-selftests-refactor-4741be042e4f
-
-Best regards,
---  
-Günther Noack <gnoack3000@gmail.com>
-
+While looking at the series I also realized that trylock_next_vma()
+should have an end parameter so that we don't lock a VMA past our
+search range and then realize that we overshot only after the fact.
+I'll incorporate that in the next version.
+Thanks,
+Suren.
