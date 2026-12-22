@@ -1,70 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797927273;
-	b=GEoVhpJeKN/R63qQ2rMYnPAh2yKAlE6qsCi3/X0LptuMANI9BXMfKGS/ICJ9SBPCZkyW
-	 u42EdlSOLb5Zi7UjR9kvJAw3CZonBUmY5i+JHKLM74JC6lQY2CmhDNjthd+WHFibK2+07
-	 +Y/l/oXUuUP8K90eKxRyo290xgMV1yBVLHkoDvGdpRS4ERZpBUZeYDJoMBI8oHmsS6yCg
-	 RJ3lFxjupvUX+2y8fqyusC+Gv+AC3Xo/MEC/7d79iaxGQg1Ie5CoKg6DfvwvdrDiEKBzY
-	 53ml+1pABO4L8wLHWwuXhy+uZVvNKmwX2aGFZyejEs+uCfvuI/qA35aXICw4GustUgA==
+	t=1797927287;
+	b=zvYiUb+Uhzr2glNp273WM5iKkzlBaOl6ZbqwjZEyFoIvuRf1mYU1HHVbwuE5dd+rbGaH
+	 7RqWCqVu7HNpx4TG+1i/2h8ZlSSxuf9GwplA5r/e7t5cqnNF6HxIUej9Nk3gYGDYDi4Gv
+	 9eg2e9HYV+tr8aytJuK0by+FJviSHRana1r/IakhstLdrEBSkZZzzdYs2j0Rq9YH4Ygs1
+	 wTc1imvH9WSfObdWoaUanuzr6HxDUGzxhyd/L0wXaSTk3k/YP60+mxJc67TvruvRSlTL0
+	 F8GwHbkeg9CCAG1YHZsEbbFJEvTUAqMSY6d1fBXUd1WknSsT32njb4C06adEwTbVJuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927273;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 CC:In-Reply-To:References:Date:Message-ID:X-Mailer:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=dq2EmepDDRSFrgIPNVpUZCdMtrfPPYVxmMF799T+o1U=;
-	b=XUly46FBXnck20AXi0TBUBxV4tDNBdk6Mp7PiM1N3XmfARVem/YxDqLD8RcpEBnmFeNi
-	 DV7epph1Z0ngOdtWDdXEtA1qP3wdCkD7GCEMkyRM9S2gLQXCl2JeVLnoUp0HOF27Y2WPy
-	 +5Q17OIj4iE4SefKXTXkjG2TvnL+UxtalCSrEFCHmVYVY/VWNEl8HZfhsrU6M5IR9Q8FD
-	 JAOaRUgjixyksIUq/VOTW3sqLUK2yVJAcqytYru5+MGI60oB+EGPkITOtWXFTcOp5rDbW
-	 x3qqLJA0lWZ022OmH3ccrdxKopSr65PXH2SOBShIwanAm5DP4axVModPzea97MSBH/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927287;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=bXLu77BCl4bYK85FUH6bPDxPbnG11QT09PGa0mda1Zc=;
+	b=d7ckW4o6xnThOaEX14Wx7PbbyD3BdF08/N7d9+CNtn6qk9xz/WJgvjJ0Ow0gLB34ysk5
+	 P0fSd7jr913I+R4ndr2glBC7yt1gs3ZtS1UAbf6IyYh4tyj2BX7nD4/Uq/t0+YcxRHyVN
+	 ANK9F+8kUEh7/PPXs7Sb1iP56yoaYD+paQCDGMMgSqTe+IYsKXF1Wao4jByMrMSLIQaIE
+	 vGcocV+MN7Pwj/moxZ3+55w0GbW3pZu1MRyb66VpCD6nHi2DR3eeqCEoNoOQTKRud6mCp
+	 /jB/64o+VoEmPA3gvIJd8T86aDC/ajn0e8Xq+blkZQRhNqiy7wk47STbVLiF8mHkJLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="IQ6/+BLW";
-	arc=none smtp.remote-ip=52.26.1.71
-Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gahingwoo.com;
+	spf=pass smtp.mailfrom=gahingwoo.com;
+	dkim=pass header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=NMJuz1aG;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="L/5g1cW3";
+	arc=none smtp.remote-ip=202.12.124.146
+Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9981A606A689;
-	Tue, 22 Dec 2026 08:14:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9981A606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 194CB606A68A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:14:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 194CB606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gahingwoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gahingwoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=IQ6/+BLW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797927268; x=1829463268;
-  h=mime-version:content-transfer-encoding:subject:from:to:
-   cc:in-reply-to:references:date:message-id;
-  bh=dq2EmepDDRSFrgIPNVpUZCdMtrfPPYVxmMF799T+o1U=;
-  b=IQ6/+BLW3G9OAc0/097Ui8nv2OoZq3GyLWon5GDv1pJ0If2i2NRvqAdd
-   dPR3iahFjIrRQ6H87tUt3Xh2qSEAPr93cnmzZB9uR/0By9sQK072/i62u
-   PWfiLXdblklsm6BezU5ZD2GIl8x+8VV5foI0jVTTigHlarhSbF8R20JFE
-   ja5kHr7HwcnUdUkbLM1RqyMwwC0gjY+AlfAozlXv2nvpxY85//qC0xrp5
-   GOPQmRWU6cUolE7GJ+ysvbb7/1Oq3C2WI7xcuoyIDkkrjDv7gDwpYDm+J
-   KIkHJYqDd6+0qMBxrRXQMXh+35i1EhjD5rfo5dbQ6ViPWGHJlEKAG6CCq
-   A==;
-X-CSE-ConnectionGUID: qTVpkM77R/qgdsuwMAjGDA==
-X-CSE-MsgGUID: dTwC/nuvS92S2RT3MZ16Tw==
-X-IronPort-AV: E=Sophos;i="6.29,119,1794873600"; 
-   d="scan'208";a="37730423"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 08:14:26 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:28247]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.249:2525] with esmtp (Farcaster)
- id 96ece614-bd92-4fcd-ba04-040c78e3d473; Tue, 22 Dec 2026 08:14:26 +0000 (UTC)
-X-Farcaster-Flow-ID: 96ece614-bd92-4fcd-ba04-040c78e3d473
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 22 Dec 2026 08:14:25 +0000
-Received: from dev-dsk-giladben-1b-8ae09a52.eu-west-1.amazon.com (10.13.227.3)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 22 Dec 2026 08:14:23 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=NMJuz1aG;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=L/5g1cW3
+Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
+	by mailfout.stl.internal (Postfix) with ESMTP id 6DDD71D0013A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:14:45 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-08.internal (MEProxy); Tue, 22 Dec 2026 03:14:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm3; t=1797927284; x=
+	1798013684; bh=bXLu77BCl4bYK85FUH6bPDxPbnG11QT09PGa0mda1Zc=; b=N
+	MJuz1aGER7YvaeYrEHa03wuRth4TUWwaYbXn8ZRr45f49UdY80UOnWJ/OlqRklDc
+	qA0aMChMufvoZ2GUWtmZxJQUSXLWegDe5lgxtOBYvsbnml1vYrqWjlipqXsjey04
+	rs3arlXxqOFPCo21Te+3erazpGvjsG8UimMmyFtX+WZt7kMcWImSd0Zqb+R95UrH
+	Y9e8+DN0bRunozxZo+mVLfnD/tVWAJvwkA07wVLJv48VZFqv5sdMNxXDejmQNWe3
+	iJKMSYPzj6O/L1O2FpZ3/HAYMbbOkUI4kZrqqYTAtCjk0UacZW1AfA4bJjEKqnO6
+	oaskLx9uSbpleJ/eCu8sA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1797927284; x=1798013684; bh=b
+	XLu77BCl4bYK85FUH6bPDxPbnG11QT09PGa0mda1Zc=; b=L/5g1cW33db9d/cCu
+	cnywxkjF6Qb2ppPmnSRVN79Be8B73tAvqLESMCq53JM8mKMXkETv7TyNzcAAn7Vv
+	kbMXU77EEoc89zn70fc6sRjGdOSNlTbngU9VSOsUJ3+oDtc8+9ulNnqVmFnTbylQ
+	px34u8EZXKTcNBF0i7ikCeaN0r3wATT+ixTQ4OgCDlKvmfVeMasAHhNla4R/jUyL
+	ut/szB+2QoiuoLPvtt9hSyq19jmB5W54vsiTMQhFQ8FK3ZSnU86VWSVc8zjKVs2W
+	s+HWSKIsf9A2dgS2mAmCzq8oiACWZmHgrhlJkPKeY04sQcClFc04EMWpupjdRUm2
+	dNYlg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=gahingwoo.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797927284; d=gahingwoo.com;
+	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:mkqTevjFVUF5+N1p7yWmmB/qSVpAEUUFeHsIa5r9VvYd9iJ
+	E4D9aP3WPhGXbsLfgPdD0DxtQo4XODsOUWW/ZMmjqSHN1qvNMH7T982iNgRaEHSS
+	m+x0Ybuo+TYOP+t4lCNlb6vUOdqVDrO0twMzGbKaWv3V/JT6ZrcnV4mypO7TEFNt
+	0McPiXD7lnZVHo9Y9Xfjw75a1qEJfIudNEzjDiby05Un8B1bwq+Xkv35wj5+vRr4
+	SAWoIvzb1PnARBEctBRthk1aVdfM2aF+HBb9wZuSo2a2ZOs3DLchL01HsAH8j7dh
+	OBHcv7Ere6TVPHmcDiPKWG6f/cTIWrcZ9/QO0uA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:jVwNXhUOUXqN7rTs4JdPI+D1UvegbsIJ0f8+oVDkNUc=:bXLu77BCl4bYK85FUH6bPDxPbnG11QT09PGa0mda1Zc=;
+X-ME-Sender: <xms:dDEqayzmde3JAul8G71_uBiPJKCBtGMX5WehTt5MzGiyuYE27549yg>
+    <xme:dDEqa6NH06lUl-A1xrpR3PnFrAH-rdsBs4N9OcMHPgo4da-8RnlYUKSbP0TquJiNW
+    zrBfcEPikfX6fHtANRVqHByvwk6dXng0A33RBB47iEWQZByvMiIN54D>
+X-ME-Received: <xmr:dDEqa6eOd0jVDqHh99IxsIfjJmu4tP5NIaEUEHs7aMgDbLO9hxx-dwrEB6T4hnw2R8jrqMX2Q0fjaYPsQJ6uNrVl9LLn-vn2HMyZP9VEGg>
+X-ME-Proxy-Cause: dmFkZTGwaOaG4lHHJA/R+s8y6MG04C41uJEq2r/BJ6xMAn8qaBwULHgNBsZ4bEuy1qgrsl
+    wwnUUeNnLDwWKGiTax+GTaHQzcAYW4DQOKdICLehOCLof5X6g7D43iWKGdDYqfombVf3ae
+    3DnCPjGRzIDD7q4vhPHiyil5Iirll3yXP1iTW6HuGwTvVdRdnLyyxxtd7F3C8G/BGmN7zc
+    /AkwWjb7cktyGCk5ISh50UlINlp9anI7rdzBAhqAlpVUKphsGTtmNvcqifjbYOmiTWgBln
+    dGN9AkRrzo1llGFDs4hTTjCfSeZeS2tfRlIWFJjGn6qTH2M+jlFw09rUGIcc5zd1Dy/0IY
+    cB9+Oi2GT9c+oAdC8qjnFEq9q8rGg59XnEvOFrSQa2zPStcxrte7ai6MFDcdwiiXzOIXPZ
+    1YlYMqVgWW0hcsz74OH+YUgcKB8q6/tbdIyMPKdYPF86eDagBv9IBNDynGuQSGJLNcWNvL
+    74HurXoLaWNV2/qVL+d2sxe1CMv1bIss0uLT5TWkYIKNxXY4xFjmwVTkvG+/x5AI+wI7jz
+    xEx8smkueMYrLRJihbAGzBUlDeP01aW1z2ckrGkPO/zw+9088uYhBtSTxmeRO9DvJGjVVY
+    p1MZgPYsxpItQreMUiJvuwVAKAgm5qTFEY8AttS9pGKH1KfRrlHL4Po+YLYw
+X-ME-Proxy: <xmx:dDEqa-6fq7uL9tLKvNJYW48m6R0k7XuauDBmVhzFq6thdlwVbfhheA>
+    <xmx:dDEqayKf6vnh6b02gHQpmzRSmodstsXiwbEEvDVgnS-7V0G1jiz5sA>
+    <xmx:dDEqay7pXgChot4iD_gurub_42lrIK6qFzLqi_C2FmbwoG9ysuVJ2g>
+    <xmx:dDEqaxa875KfQ6upe5AOy1H-A-qrK_UhCZdl8pmKZ1eCORD0RB4ZtA>
+    <xmx:dDEqa7T2eK0NvS9owyeOAmwxN7vQIcdqo6UmGnDTgLKt1iu5n1JpZlTu>
+Feedback-ID: i7a5e4b5f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 22 Dec 2026 03:14:39 -0500 (EST)
+From: Jiaxing Hu <gahing@gahingwoo.com>
+To: Dragan Simic <dsimic@manjaro.org>,
+	Midgy BALON <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Oded Gabbay <ogabbay@kernel.org>,
+	Joerg Roedel <joro@8bytes.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Simon Xue <xxm@rock-chips.com>
+Subject: Re: [PATCH v11 02/05] arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU
+Date: Tue, 22 Dec 2026 21:14:18 +1300
+Message-ID: <20261222.reply-v11-dt02-rk3566@gahingwoo.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <e1a31f6b-4c24-3202-7256-36e02cbc17ed@manjaro.org>
+References: <20261221115714.99826-1-midgy971@gmail.com> <20261221115714.99826-3-midgy971@gmail.com> <e1a31f6b-4c24-3202-7256-36e02cbc17ed@manjaro.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,82 +138,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] net: ena: report a generic reason for unencodable
- resets
-From: Gilad Ben Yakov <giladben@amazon.com>
-To: <l1za0.sec@gmail.com>
-CC: <akiyano@amazon.com>, <darinzon@amazon.com>, <andrew+netdev@lunn.ch>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <vadim.fedorenko@linux.dev>, <horms@kernel.org>,
-	<itzko@amazon.com>, <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	Yihe Zhang <l1zao@zju.edu.cn>, <stable@vger.kernel.org>
-In-Reply-To: <20261219044056.3893997-1-l1za0.sec@gmail.com>
-References: <20261219044056.3893997-1-l1za0.sec@gmail.com>
-Date: Tue, 22 Dec 2026 08:14:21 +0000
-Message-ID: <179792726131.28453.10068065467947831204.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Transfer-Encoding: 8bit
 
-> The device control register has only four bits for a reset reason, but
-> RX_DESCRIPTOR_MALFORMED is 16. Shifting and masking that value reports a
-> normal reset to the device instead of an error.
-> 
-> Map reasons that do not fit the device field to the existing generic
-> reset reason. This retains a distinct driver-side reason while avoiding
-> an incorrect normal reset report, without inventing a device protocol
-> value.
-> 
-> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-> Fixes: b37b98a3a0c1 ("net: ena: Add validation for completion descriptors consistency")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
->
-> diff --git a/drivers/net/ethernet/amazon/ena/ena_com.c b/drivers/net/ethernet/amazon/ena/ena_com.c
-> index 9b14cddf4432..9f644f29fe66 100644
-> --- a/drivers/net/ethernet/amazon/ena/ena_com.c
-> +++ b/drivers/net/ethernet/amazon/ena/ena_com.c
-> @@ -2381,6 +2381,11 @@ int ena_com_dev_reset(struct ena_com_dev *ena_dev,
->  		return -EINVAL;
->  	}
->  
-> +	/* The device reset reason field is only four bits wide. */
-> +	if (reset_reason > (ENA_REGS_DEV_CTL_RESET_REASON_MASK >>
-> +			    ENA_REGS_DEV_CTL_RESET_REASON_SHIFT))
-> +		reset_reason = ENA_REGS_RESET_GENERIC;
-> +
->  	/* start reset */
->  	reset_val = ENA_REGS_DEV_CTL_DEV_RESET_MASK;
->  	reset_val |= (reset_reason << ENA_REGS_DEV_CTL_RESET_REASON_SHIFT) &
+Hi Dragan, Midgy,
 
-Hi Haocheng, Yihe,
+On Monday, December 21, 2026, Dragan Simic wrote:
+> The RK3566 also has an NPU
 
-Thanks for the report and the patch.
+Yes, and it works with this driver. On a TaishanPi 1M (RK3566) with
+Armbian's 7.3.9 kernel, which carries an earlier version of this series,
+int8 MobileNetV1 gives the same top-5 as the CPU. The compatible,
+registers, interrupt, clocks, resets and power domain are the same as in
+this patch. The IOMMU there uses rockchip,rk3568-iommu; I have not tried
+rockchip,rk3568-npu-iommu on it.
 
-Agreed, this is a real issue. Reason 16 is shifted out of the mask, so
-the device receives 0 (normal reset).
+Midgy, could the nodes go back to rk356x-base.dtsi, as in v8? They are
+disabled by default. The commit message also needs fixing: the RK3566 has
+an NPU, and rk3562.dtsi does not include rk356x-base.dtsi.
 
-The device does have a way to carry reasons above 15: an extended reason
-field, advertised through a device capability. We already handle this in
-our out-of-tree driver. The driver splits the reason into two parts and
-writes the upper part to the extended field when the device advertises
-the capability. Only when the device does not advertise it does the
-driver fall back to ENA_REGS_RESET_GENERIC. The change is in our public
-amzn-drivers repository:
-
-  https://github.com/amzn/amzn-drivers/commit/7975b2ed3235b243d6d012c3ee49ce28f1a18381
-
-With this patch, reason 16 is always reported as GENERIC, so the device
-never learns the real reason, even on devices that could carry it.
-
-Thank you for catching this and for sending a patch. We would prefer to
-fix it with the complete encoding instead of the GENERIC fallback, so
-that the device receives the real reason when it supports it. We are
-preparing that change for upstream and will send it soon
-
-Gilad
-
--- 
-Gilad Ben Yakov <giladben@amazon.com>
+Jiaxing
