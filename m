@@ -1,59 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797952458;
-	b=SRe9NPdNcYT8d4pcwro9FH1AVIEZ9arqKJQ+kqZ/dInatj/XxIxucxJYndKumAvtKvNi
-	 s4No9cWQCdWfPZZU9v5jhOTO1R17f7TRl9ZpdX1usnT5hmzSjpF2J+zPBI7V4wXPniU84
-	 6QVEXc2BEpW6tmqUzxw3OzRV+BXP4c8q3ga3jBod+/LvbSJgFxzvD1l7NK3earDycc7rK
-	 XGzZS+AvVE4bYZwz2dwnyX0VyQGEvAJbzOUw57FuF4IePcnvdr6xKG82KCSC6ayxAeC5E
-	 gcL5C/3MdO3FCU1QrrWdJ28Ejbj2gSn+NVRRleD76k4ov+IuEoaRrXF8S+vHvmc2IUw==
+	t=1797952491;
+	b=dQmPRcgSNdeX2jNW99nHrPqwqANmi9wvuevq6v7UHUntMAUGyvsBcur+iZQ6NxEgL/Ke
+	 fmHoNgOMUBCjco08yzdxxom15iaY+CVp93BHLynfM4bjbvbpsSLK7AQ8+9t6x947apxAI
+	 08SVjuZiF5YBH6Uif2Bwpqkyn4qlGRc6n24y/CaNO2FPcxvfq5yY0yI0onRnOPMLdrC6Y
+	 JJLJ4tG0F3B3eOyM8otmq/gkBPZmeCoLYzLCX0kvRr7LEcKC2ZmX4J7iUk++kAtE0SSlf
+	 /GDWPQwCZHkkeXHwhCIPxIwljH5sVwMylIMP1h3keD6jq9iT2HqxrAfOhkZ40a5CBsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797952458;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=ONlhrYa33q11PwOuSWMMlMGHcfq+YQ9W166ygHxn/JY=;
-	b=RHG3EX1/jKmTqU3w6Q1PhG1AIaLogyx1V5ClfsO3RgKi/xNXhKbSSwd1tzeSEtZneA7l
-	 wyjuqSoS8Sekugx3m71yWCb/LN4o+bXwgOX8YTxsNIgQwgLqLfP7Iln3xTZ9jfzk2TZe8
-	 A2rEDZ3Lb2J9AjP5u+FmsIABrb6mcIAln1Ypw4akOM82paHRa86JUnYQ2zuzFPFyuDcbn
-	 Gqs/Y08nUZrnDij9wzYq4xqLvGLtNknrQrwRQ5bY4gfkGFG7z0VahlWnsQwe8MtgOh4Cb
-	 T98f3Ke/P63PVtxOUye2YrGHnmcSuU3VMtfyRuW9+jTKWuWAjhBmxBOiYZ7GcHj2Cvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797952491;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
+	bh=Tc3c4eINn7lcGxICVe2/Kl24d3rJG2Zm0DWP7ih5HXU=;
+	b=yiwAStGYHklnoTexhtdLmekKiahdprkYdHIZRqMociCDNcTv+elhFMv09TWdX1kshzOw
+	 ZZ0x2p3cEQBaxH99sWzdfKJNBZyDbMyreu7doGXZifsWly+cincW09UvfD6A1S/gkBh2V
+	 Qj2ahvdZMffCSt5uFGbN1S2U8RCfHBEIOR+I2lWcEtPDnwPzc1VHer+IncfWx6qZPKYlY
+	 1UwsnVmjx9CNuFffdCv5FEFESB+2ilnZn1WOKTFQU4rWHjq4Ifm8zIHEDSKd9v8RFgCtr
+	 usd/lsFQqbdC7faNvoGbhPHGWC8QWMzzktRk9Qz+TcSoIt7QKf+A8W3IejOlevjtfyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rkH588wI;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=cispa.de;
+	spf=pass smtp.mailfrom=cispa.de;
+	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=bCsH3G44;
+	arc=none smtp.remote-ip=134.76.10.21
+Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42B2606A31A;
-	Tue, 22 Dec 2026 15:14:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E42B2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD5C606A31A;
+	Tue, 22 Dec 2026 15:14:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AD5C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rkH588wI
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=ONlhrYa33q11PwOuSWMMlMGHcfq+YQ9W166ygHxn/JY=; b=rkH588wIM34/M7InNiTb2WYseY
-	0mGGOZUoYevB6WtWj7xCHjGiuDYPjbEaL8gOzEE3xEyAe30vOpc5VsM+CtOhQWD2A9WmAp0hgN1HQ
-	iivcRREGVABoEvAj6mcK/Rdh5wWgDvSV7XYMfa12mYw5S+82Ap0HeVGNddHMIixzRacshD0xo7m2u
-	22qbtEuc4OuxQr7u7fBtxxuu5qUDxWXCju9YnpX32CBTVrK4msxlMKILvIn8Mwomce6VoTvYYwI1w
-	ZAPvV8ikUBl23siM3DCWMpXbCCCTX7uVuO/dCQCbguKfYfDM7aSW5AWRoi6Q400Yh25a3Ze3MS4xN
-	AlOUfrSA==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg1Z9-0000000Av9c-1t2V;
-	Tue, 22 Dec 2026 15:14:15 +0000
-Date: Tue, 22 Dec 2026 07:14:15 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: shao.mingyin@zte.com.cn
-Cc: cem@kernel.org, linux-xfs@vger.kernel.org, hch@infradead.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] xfs: clamp XFS_IOC_FSCOUNTS freedata to zero
-Message-ID: <ayqTxza_-Vk5DPEI@infradead.org>
-References: <202612221903222716fzZislvUzQS61FY1b0Ze@zte.com.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=bCsH3G44
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
+	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:
+	Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=Tc3c4eINn7lcGxICVe2/Kl24d3rJG2Zm0DWP7ih5HXU=; b=bCsH3G44XXdgf+dSnJWl7a83Wm
+	OslN915HrLZC7tQbo1Ap97jLzLFoSnIsg9v+KksPVbZIRvGuJ6XuctM++7OaH0jLOSZdX5pIAuqI5
+	pODja4eQAviPGT9g/+Vemjx4pntvsA1FYKb4CT5J19DkKhDF1gB4e/fbtZi9hSVr+fpMOX9m9vEgN
+	t/rS5T5TMyfl0GPuq67mRNgHLKdarQ1bWgLKmwbve3Q3Q76T6eXVrWNtBWtEgWLKafT+P1sijTraw
+	SytpILaywY5+rlBHV6GK47xDYZhaNjLJUGzPZpOR0rEI3xCKCvVjij9m//vlVbbX1Bb9nQm1tuGLO
+	HY1vf9/w==;
+Received: from mailer.gwdg.de ([134.76.10.26]:57769)
+	by mailer.gwdg.de with esmtp (GWDG Mailer)
+	(envelope-from <amirmohammad.eftekhar@cispa.de>)
+	id 1xg1Zc-008ti7-2p;
+	Tue, 22 Dec 2026 16:14:44 +0100
+Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
+	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
+	(GWDG Mailer)
+	(envelope-from <amirmohammad.eftekhar@cispa.de>)
+	id 1xg1Zc-00000000Tbm-3Lo7;
+	Tue, 22 Dec 2026 16:14:44 +0100
+Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
+ (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 22 Dec
+ 2026 16:14:44 +0100
+From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+To: <seanjc@google.com>, <pbonzini@redhat.com>
+CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <tglx@kernel.org>,
+	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
+	<x86@kernel.org>, <hpa@zytor.com>, <amirmohammad.eftekhar@cispa.de>,
+	<amirmohammadeftekhar@gmail.com>
+Subject: [PATCH] KVM: SEV: Don't trip the kvm->lock assertion if VM creation fails
+Date: Tue, 22 Dec 2026 16:14:31 +0100
+Message-ID: <20261222151431.2706998-1-amirmohammad.eftekhar@cispa.de>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,96 +80,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <202612221903222716fzZislvUzQS61FY1b0Ze@zte.com.cn>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: MBX19-GWD-05.um.gwdg.de (10.108.142.58) To
+ mbx19-gwd-01.um.gwdg.de (10.108.142.50)
+X-Virus-Scanned: (clean) by clamav
+X-Spam-Level: -
 
-On Tue, Dec 22, 2026 at 07:03:22PM +0800, shao.mingyin@zte.com.cn wrote:
-> From: Shao Mingyin <shao.mingyin@zte.com.cn>
-> 
-> xfs_ioc_fs_counts() computes freedata as the estimated free block count
-> minus the number of blocks that are unavailable for allocation.
-> xfs_estimate_freecounter() returns a signed value, but
-> xfs_freecounter_unavailable() returns uint64_t, so the subtraction is
-> performed in unsigned arithmetic and wraps around when the free block
-> counter is below the unavailable count.  The ioctl then reports a
-> freedata close to 2^64 instead of zero.
-> 
-> A filesystem can get into that state when the administrator reserves the
-> free space: XFS_IOC_SET_RESBLKS sets a reservation larger than the
-> available free blocks, leaving the free block counter at the unavailable
-> count.  Freed blocks then refill the reserve instead of the free block
-> counter, and subsequent freespace btree growth increases the unavailable
-> count without decreasing the free block counter.
-> 
-> Commit 85bcfa26f9a3 ("xfs: don't report reserved bnobt space as
-> available") changed the FSCOUNTS ioctl to subtract the unavailable block
-> count as statfs() does, but only statfs() clamps the result.  Commit
-> f0b9e58eee23 ("xfs: fix f_bfree underflow in statfs()") later restored
-> that clamp in statfs() after a refactor.  The FSCOUNTS ioctl, whose
-> freedata value is used by xfs_io statfs, xfs_quota free and xfs_scrub's
-> fscounters, still reports the wrapped value.
-> 
-> Factor the clamp into a shared helper used by both statfs() and the
-> FSCOUNTS ioctl, and clamp freedata to zero the same way statfs() does.
-> The 5.18-6.14 code uses percpu_counter_read_positive(&mp->m_fdblocks) -
-> xfs_fdblocks_unavailable(mp); backports to those series need the
-> equivalent clamp.
-> 
-> Fixes: 85bcfa26f9a3 ("xfs: don't report reserved bnobt space as available")
-> Cc: stable@vger.kernel.org # v5.18+
-> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-> ---
-> Changes in v2:
-> - Factor the free block clamp into a shared xfs_freecounter_available()
->   helper and move the underflow comment from statfs() there.
-> - Wire up the reproducer as an xfstests test (sent separately).
-> 
-> v1: https://lore.kernel.org/all/20261215202321957gMPzwzHLKudZhnVRvhNPh@zte.com.cn/
-> 
-> Tested on 7.4.0-rc5-next-20261204 (29beb21c21ad) with an x86_64 QEMU
-> guest and a 2 GiB XFS image.  The guest creates 3000 64 KiB files, fills
-> the rest of the filesystem with one large file until ENOSPC, reserves
-> 100000000 blocks with XFS_IOC_SET_RESBLKS, deletes every other small
-> file, syncs, and calls XFS_IOC_FSCOUNTS.  The unpatched and patched
-> kernels are separate builds of the same commit and configuration and
-> differ only by this diff.
-> 
-> On the unpatched kernel the ioctl reports a wrapped freedata instead of
-> clamping it to zero as statfs() does; the patched kernel returns zero:
-> 
->                             unpatched              patched
->   freedata (blocks)         18446744073709551578   0
->   f_blocks (blocks)         521728                 521728
->   f_bfree (blocks)          0                      0
-> 
-> The trigger uses the root-only XFS_IOC_SET_RESBLKS ioctl; the underflow
-> magnitude depends on how many freespace btree blocks are allocated while
-> the reserve is pinned (38 here).
-> 
->  fs/xfs/xfs_ioctl.c |  4 ++--
->  fs/xfs/xfs_mount.c | 18 ++++++++++++++++++
->  fs/xfs/xfs_mount.h |  2 ++
->  fs/xfs/xfs_super.c |  4 +---
->  4 files changed, 23 insertions(+), 5 deletions(-)
-> 
-> diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
-> index c76e36dadf95..ab73607b2425 100644
-> --- a/fs/xfs/xfs_ioctl.c
-> +++ b/fs/xfs/xfs_ioctl.c
-> @@ -1245,8 +1245,8 @@ xfs_ioc_fs_counts(
->  	struct xfs_fsop_counts	out = {
->  		.allocino = percpu_counter_read_positive(&mp->m_icount),
->  		.freeino  = percpu_counter_read_positive(&mp->m_ifree),
-> -		.freedata = xfs_estimate_freecounter(mp, XC_FREE_BLOCKS) -
-> -				xfs_freecounter_unavailable(mp, XC_FREE_BLOCKS),
-> +		.freedata = xfs_freecounter_available(mp, XC_FREE_BLOCKS,
-> +				xfs_estimate_freecounter(mp, XC_FREE_BLOCKS)),
+sev_guest() asserts that kvm->lock is held, with a waiver for VMs that are
+being torn down, i.e. whose users_count is zero.  That waiver doesn't
+cover a VM that is torn down because its creation failed.  If
+KVM_CREATE_VM fails after kvm_arch_init_vm(), kvm_create_vm() calls
+kvm_arch_destroy_vm() without kvm->lock and before it drops users_count,
+so sev_vm_destroy() triggers a false positive with CONFIG_PROVE_LOCKING=y:
 
-I think we should move the initial counter read into the helper as well.
-Currently the two path differ in doing a full _sum vs _read_positive,
-but we should probably stick to the more accurate and more expensive
-_sum for both given that statfs is the much more heavily used API
-anyway.
+  WARNING: arch/x86/kvm/svm/sev.c:131 at sev_guest+0x108/0x140 [kvm_amd]
+  Call Trace:
+   sev_vm_destroy+0x96/0x950 [kvm_amd]
+   svm_vm_destroy+0x1f/0xc0 [kvm_amd]
+   kvm_arch_destroy_vm+0x188/0x230 [kvm]
+   kvm_dev_ioctl+0xf45/0x1a10 [kvm]
+   __x64_sys_ioctl+0x147/0x1e0
+
+A signal is enough to get there: kvm_init_mmu_notifier() fails with
+-EINTR if one is pending in mm_take_all_locks().  The VM doesn't have to
+be an SEV VM, and the host doesn't have to support SEV.
+
+Use ____sev_guest() in sev_vm_destroy().  Skipping the assertion is safe
+there, as nothing else can reach the VM: either its last reference is
+gone, or it was never exposed to userspace.
+
+Fixes: ba903f738249 ("KVM: SEV: Assert that kvm->lock is held when querying SEV+ support")
+Signed-off-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+---
+Reproduced on 7.3.9 and on kvm-x86/next by sending signals to a task that
+calls KVM_CREATE_VM, 3/3 each.  With the patch, KVM_CREATE_VM still fails
+with -EINTR and there is no splat, 3/3.
+
+This was tested in a QEMU TCG guest (-cpu max), not on AMD hardware, and
+destroying an actual SEV VM isn't tested.  The patch is against
+kvm-x86/next 692aec42b449.
+
+ arch/x86/kvm/svm/sev.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
+index f91a477fbbbbb..16850b6ef63f4 100644
+--- a/arch/x86/kvm/svm/sev.c
++++ b/arch/x86/kvm/svm/sev.c
+@@ -3004,7 +3004,12 @@ void sev_vm_destroy(struct kvm *kvm)
+ 	 */
+ 	sev_free_have_run_cpus(sev);
+ 
+-	if (!sev_guest(kvm))
++	/*
++	 * Checking for SEV+ outside of kvm->lock is safe, nothing else can
++	 * reach the VM.  Don't use sev_guest(), users_count is still elevated
++	 * if VM creation failed.
++	 */
++	if (!____sev_guest(kvm))
+ 		return;
+ 
+ 	WARN_ON_ONCE(!list_empty(&sev->mirror_vms));
+
+-- 
+2.34.1
 
