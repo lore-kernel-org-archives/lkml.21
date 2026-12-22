@@ -1,67 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.245.243.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972386;
-	b=Fg1DVNHP+0AlYwyVT7jNNxEqWNAebkV5QblobFBhPDxw+f9/raXd+XUsMN34MZZOcYSB
-	 p30pKnszsRBi0DGUli+56/p/IIMxLrb+F0YURPjPqBN5NQP5URmYU4zoadQI/+qgsw27z
-	 U/x6Aq4K2ajystRA2uWbKSKJ8PdPHLQdToPPPIremPMGwgzXVHSzG+qsLVlirIeTvgp7B
-	 kN9Tp95w2YIz5KygGGn4ZS91U4GVeiE3gW+1CcWs3ymealGiiLAFwnUw0Q/EsdJMbvVir
-	 w+Kq2qwqa3UeAL89oLkcFl79dCvFi3eiibcMwFoNzzIACtrC3N4zP5/uLjuIsZhRYVA==
+	t=1797972517;
+	b=ZDpki6kyu/qG6H9I1QVoi4BFw9kGvP4tR11tUAAdtSAO0Y3qEBvgvEffhZJqvU4eIyeA
+	 QAvvp8h9EntVAZIR20Yuun9Otfspci8d3LltAWElK2TAWTDRdgUu2h8A5tGaPSA9UxtTJ
+	 fFhd3/IoXUWw2yOHuXZHnlfcaF8xjVtqsRDg0VcU8816OBm8HMZynhpkYaoMbGvbMJzvb
+	 uRcGzS7EkM4NxknyL7EqLQFA5bCcEfCAfq0xoz+rW7VHZqmJMMnNmckX6CctNd/GyUIWE
+	 xadb8uhG3tauc0DntGLnIwual1xUA1vgDt7jEaxJDUz61QrLASEM67ajMuGdUL2cvDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972386;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=sYBd8tASAdZKUp/+8192fo0MAb8Fze9QasH2A4jWIO8=;
-	b=KHshSd1F7o3JrsBIb4DXN/jc/FichnD8ID7KetVB7u5AOO62W9lJ/cXahgusi++a/Kc1
-	 WNgW1GJP6fO5I40sDGbcZR0gCZ6qcD2N387CxSDr5zmUufDiq7RoMF9gpzRp9D0ks3hUN
-	 je9rS8KLjsAGu1FQ6XPYS5KVEICsptg2HzOvILdIIbiHJeDVyedClAnQs4+48Hz9rM03D
-	 jKo56KvxJ68/NFQ/3yDPnIgsExah4tkEHQfh+OknuoAG9Epsgl7enO/evcIjdSCmirT6K
-	 ia3Ba3hv03DmHUVmSRhvOl5QOCzSTqWOwabqoV+G9zGgCfecQ6VFjroxA31G1DfeO5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972517;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=d7mpBOiHxUm4kb9vprXquClWDdZSbOYxuwFgjDXXJIA=;
+	b=EEKJpAQe9lsU+Tng6f3yoE+FOb7YZnGQfc1Np/51Ja4XMN52zminrhORQwkZZw7dVPUn
+	 YvEYiA82u19ZV0mkVIwjEqTtc61Z3NYjOBOSyei5OokGU9FoQgoz2VmkjmTPPYmi3y5/B
+	 jWOpLLZawuO1Crk1c7OyN6ppfOjFazxwRJYjw6tZcFmVnVhbqMEqgZT1T6lN7aqIRXf2Q
+	 Rmr/RyNggHvv7Mx/3c6OXU+1fLCB4uiplpSgFyRiE/8qKg7+9oijgWtdgphpHpR/J2jpJ
+	 AOxPuYIwom0AEx7AH6siOTreQWxBdq3d2ZhhL+0gfYY7zOdDKFbg39NIqY9KoxrYMUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FNAuL0dY;
-	arc=none smtp.remote-ip=91.218.175.219
-Received: from mta0.migadu.com (out-219.mta0.migadu.com [91.218.175.219])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Ak1UweND;
+	arc=none smtp.remote-ip=44.245.243.92
+Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 812B9606A680
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:46:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 812B9606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FF9606A31A;
+	Tue, 22 Dec 2026 20:48:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5FF9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FNAuL0dY
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=P0Jv63BcJJhf/Cy8srknQwX9epcb1YDwgtFPcG2h2N0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797972383; v=1; x=1798577183;
- b=FNAuL0dYpi8JkNg/RARn9SdfU2WJGxBJCdSndSJ40eImXhSorvzs68ybI4crdgxLL0gidsKc
- LpF1hSlGJHdbJcOTkO1Y7nOut8sRhcFugzRoEPWj+lAeJ8gL6lqufrEYZ3YwNhCgxpmIwpa5gbd
- G4yvtA3BFufmMK7IN4qlNvSw=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0102d67b1f525212;
-	Tue, 22 Dec 2026 20:46:23 +0000
-X-Mizu-Trace-ID: 0102d67b1f525212
-X-Migadu-Flow: FLOW_OUT
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>,
-	Mel Gorman <mgorman@suse.de>,
-	Jan Kara <jack@suse.cz>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Meta kernel team <kernel-team@meta.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+ec89757901b5d5e98965@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH] mm/vmscan: skip buffer_heads highmem promotion for DMA/DMA32 requests
-Date: Tue, 22 Dec 2026 12:46:12 -0800
-Message-ID: <20261222204612.2401034-1-shakeel.butt@linux.dev>
-X-Mailer: git-send-email 2.53.1
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Ak1UweND
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797972516; x=1829508516;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=d7mpBOiHxUm4kb9vprXquClWDdZSbOYxuwFgjDXXJIA=;
+  b=Ak1UweNDAf1OTw0vbaD2Mb4U3nHjXCcHXfMeFTKwJS2HUxAnHdNU3UPW
+   AR1ID4nLC3d8oWUCWl6I4bqaLtlATWGAIYd53/tfJmPxcuaiw0kfYqeps
+   0JFkRAhYYAt/ABBDaCfEWeK1VKP49sFdW2OH7KVaXqKebQV6whXHopkR3
+   wIKcOODkRUfylh52ArVhVNgHnDB3Ml4pTxXipP2jjL4f7h3eOPe3LS7v6
+   4i9WRoMiAsYDhussnHWzQxxZCyh5z/VRydQwV+GCFwPQAvErW70QBSRW8
+   nIqtPywDH0LJOPS8gVHEpSYPx5H4ic5NH5xrjJlno/hVtBgeC1Xi7Pn4u
+   w==;
+X-CSE-ConnectionGUID: MBPiPvHFR+aIzFGWBfQ+lQ==
+X-CSE-MsgGUID: /djjgIeNR3m2x7j5QmIylg==
+X-IronPort-AV: E=Sophos;i="6.29,121,1794873600"; 
+   d="scan'208";a="37239691"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 20:48:36 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:18337]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.172:2525] with esmtp (Farcaster)
+ id ee10545a-bc09-4a6f-8f3a-b699d91ac654; Tue, 22 Dec 2026 20:48:35 +0000 (UTC)
+X-Farcaster-Flow-ID: ee10545a-bc09-4a6f-8f3a-b699d91ac654
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 22 Dec 2026 20:48:35 +0000
+Received: from u34cccd802f2d52.amazon.com (10.106.178.20) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 22 Dec 2026 20:48:33 +0000
+From: Haris Okanovic <harisokn@amazon.com>
+To: Robin Murphy <robin.murphy@arm.com>, Will Deacon <will@kernel.org>, "Mark
+ Rutland" <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, "Ingo
+ Molnar" <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+CC: Haris Okanovic <harisokn@amazon.com>, Alexander Shishkin
+	<alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, "Ian
+ Rogers" <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, "James
+ Clark" <james.clark@linaro.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-perf-users@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v4 0/3] perf: Manage single-CPU PMU affinity in perf core
+Date: Tue, 22 Dec 2026 14:48:20 -0600
+Message-ID: <20261222204820.602207-1-harisokn@amazon.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261209204223.2830795-1-harisokn@amazon.com>
+References: <20261209204223.2830795-1-harisokn@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,98 +90,15 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-syzbot reported a VM_BUG_ON() in gfp_zone(), called from shrink_zones():
+Gentle ping on this series.  Any comments or suggestions?
 
-  kernel BUG at ./include/linux/gfp.h:137!
-  RIP: 0010:shrink_zones mm/vmscan.c:6665 [inline]
-  RIP: 0010:do_try_to_free_pages+0xf31/0x1500 mm/vmscan.c:6770
-  Call Trace:
-   try_to_free_pages+0x2a0/0x740
-   __alloc_frozen_pages_noprof+0x1057/0x31e0
-   alloc_pages_exact_nid_noprof+0x32/0xe0
-   __dma_direct_alloc_pages.isra.0+0x34e/0x510
-   dma_alloc_attrs+0x1b9/0x3e0
-   comedi_isadma_alloc+0x331/0x620
-   pcl816_attach+0x909/0xb30
+Thanks,
 
-When buffer_heads_over_limit is set, shrink_zones() adds __GFP_HIGHMEM
-to sc->gfp_mask and recomputes sc->reclaim_idx with gfp_zone(). This
-is for 32-bit HIGHMEM systems, where highmem page cache can pin
-buffer_heads in lowmem. But direct reclaim keeps the zone bits of the
-allocation, and __GFP_HIGHMEM cannot be combined with __GFP_DMA or
-__GFP_DMA32. Both combinations are in GFP_ZONE_BAD. So on
-CONFIG_DEBUG_VM kernels, any GFP_DMA or GFP_DMA32 allocation that
-enters direct reclaim while the flag is set hits the VM_BUG_ON(). Here
-the caller is comedi_isadma_alloc(), which sets a 24-bit DMA mask, so
-dma-direct allocates with GFP_DMA. The mask passed to the page
-allocator is valid: prepare_alloc_pages() and try_to_free_pages() pass
-it to gfp_zone() earlier without a problem.
-
-Without CONFIG_DEBUG_VM there is no crash, but gfp_zone() returns zone
-0 for a bad combination, which is ZONE_DMA on x86_64 and arm64. So
-while buffer_heads_over_limit is set, direct reclaim for GFP_DMA32
-requests skips ZONE_DMA32 and only scans ZONE_DMA. The allocator skips
-the OOM killer for such requests, so they rely on kswapd and may fail.
-
-Skip the promotion when the request has __GFP_DMA or __GFP_DMA32. Such
-requests cannot use highmem anyway. Other lowmem requests are still
-promoted. kswapd is not affected, because balance_pgdat() raises
-reclaim_idx directly.
-
-The bug dates back to v3.4. Commit 6b4f7799c6a5 ("mm: vmscan: invoke
-slab shrinkers from shrink_zone()") hid it in v3.19, and
-commit 7bf52fb891b6 ("mm: vmscan: reclaim highmem zone if buffer_heads
-is over limit") brought it back in v4.6. All maintained stable trees
-have it.
-
-Tested in a VM on next-20261221 (x86_64, ZONE_DMA and ZONE_DMA32). A
-test module filled ZONE_DMA (or ZONE_DMA32), set buffer_heads_over_limit
-to 1, and called dma_alloc_coherent() for 4 pages on a platform device
-with a 24-bit (or 32-bit) mask:
-
- - CONFIG_DEBUG_VM=y: without this patch both cases hit the same BUG,
-   with zone index 0x3 (DMA) or 0x6 (DMA32). With it, neither does.
-
- - CONFIG_DEBUG_VM=n, 32-bit mask, 1.3 GB of inactive file cache in
-   ZONE_DMA32: without this patch direct reclaim ran with
-   reclaim_idx=0 and scanned no LRU pages. With it, reclaim_idx was 1
-   and 82 pages were scanned.
-
-The module set the flag directly instead of creating buffer_heads, and
-comedi was not used.
-
-Reported-by: syzbot+ec89757901b5d5e98965@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6b2aaf04.730ae3bf.1c51ce.0029.GAE@google.com/
-Fixes: cc715d99e529 ("mm: vmscan: forcibly scan highmem if there are too many buffer_heads pinning highmem")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
----
- mm/vmscan.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index bd966d911f04..9db6f2fb93fd 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -7112,10 +7112,14 @@ static void shrink_zones(struct zonelist *zonelist, struct scan_control *sc)
- 	/*
- 	 * If the number of buffer_heads in the machine exceeds the maximum
- 	 * allowed level, force direct reclaim to scan the highmem zone as
--	 * highmem pages could be pinning lowmem pages storing buffer_heads
-+	 * highmem pages could be pinning lowmem pages storing buffer_heads.
-+	 * Leave requests for ZONE_DMA or ZONE_DMA32 alone: they cannot use
-+	 * highmem, and __GFP_HIGHMEM combined with __GFP_DMA or __GFP_DMA32
-+	 * is not a valid zone modifier combination for gfp_zone().
- 	 */
- 	orig_mask = sc->gfp_mask;
--	if (buffer_heads_over_limit) {
-+	if (buffer_heads_over_limit &&
-+	    !(sc->gfp_mask & (__GFP_DMA | __GFP_DMA32))) {
- 		sc->gfp_mask |= __GFP_HIGHMEM;
- 		sc->reclaim_idx = gfp_zone(sc->gfp_mask);
- 	}
 -- 
-2.53.1-Meta
-
+Haris Okanovic
+AWS Graviton
