@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938222;
-	b=BDwEmtjOzR0rQyzhlvDyXLopm2ZraMJ+jnoIO0rhA0zdrctzqUoY33p0nxEEMCekuazm
-	 sXUp4hn/Ed2xBaMSXDl7gApvunXunGxQ/FZOW4l4MsRvNXjSH+mT5FTU4ktZL/unyT7ZB
-	 98CRquu/tVob2bdGs6PJZY9puGNx/L/OyqfKuCAGRu3b31bAY/1B08BBlPEfLYhjDvXsE
-	 qpuQve+Eqc253vQUYz24y7/dgNLog5pYxuS1uwi97NYQbHOyNaRo6fxS1U24NAzuw/EIF
-	 js7+HdUeC5F2y/gdTagzv9/k27zhOSf1bl7IgdZe/FuJAjuYCgSzG7Q8sLosCyY6SeQ==
+	t=1797938241;
+	b=j79qRvEXCRe5RXyjoDn5KKiLi6V4mjEQxUF7lvEf1ZUXFIbmXAsMgrXKYuqL03oBDlmr
+	 QsHq9NJBvn1uYNsUfeeFfyWt0Fftnno3+tzIox8h/46T1O5xCd7aP7t9K8sc09FT3MbO+
+	 twERlkRXNMNTYFqkW/iUlvhKGf62c+bUfrllv9LDfyeAyhTPB+3B3pAKRce+R5cAN3/ob
+	 gTia/S+XS1joVhhWplQSlYAX0pP3/7b3kIc4ASG++EM5C+LPQyYCYN5RPoNj+x0hbuvzO
+	 UQdXdE+RKE0yC2/T92yl6yzbWgSfY4Q8PB7FRJmzWshZuXJf8A2cHCfk6qUeqSjlqAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938222;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938241;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
 	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
 	 X-CMS-RootMailID:References;
-	bh=xe6CRjmcM6LxHUwNixv7gal2yOokH2J1ETeP2aC2DxA=;
-	b=BAnMVeXX+acO6bsUdMUQXET/9EzXd1tqQDLxcPJzQlC6h3lhKk30BVo9K03LacudMf3b
-	 xDXsun6A7lbedpo1RP6sNrRczNG746fEHZbU7F6E2RWrkcJ98JQtKk/vNku5m4696WVve
-	 kK89SEWXXyG5Q0OPeC83SE/gYxTnG6vDoCU4MDUX1NVoNu8ko70B1xdQCoz9vYDXkIgiw
-	 Wo7FCxC0daLzgAdD0ifrRvH2/3q/yLKNe+PodlUqXncY+pAFsG9tTf5rEnqq1EHushDMC
-	 55GPZZB+Ivw1ESKlA6ef8bi4YPaYzHCzeID0DREHn0jX5JsxUJqiaJwPAN0H8Lfs2bA==
+	bh=E+vKtzFzNRzBbXEBaL+ViXb6AOJRe/Ch1uOBR4sYOlU=;
+	b=W0t9sqTflouHiOremEJuViVyYkIn09iiBBKDUWPJ+Rf/5zVY2MlQx7P8VbCYVRvX3oC8
+	 4FlSkjiZs1bnJ4k0bClqfxd/P2V0qFmQJkVa5rlAdP8upFBwgM24iwK+hpY1A98KP4+bH
+	 m+xLf6YemLgvp6pwwv0Wcva9XTG0QMXo0PJTt81B2WhQHj4yhfEJvLRXNE+bF90v/gIGI
+	 HqnSJUv7MfJTERLzRER/7qDj3r8BRCK2ie3Uz7CSM+kZ7MTxGFIAutRFYA1yILtlErRm6
+	 LyUgRM1e4TM3NvydFtZQTlbt+ze98Zwtkj+Weo5vVvnjd/GNsxTcSp3Q4sAeV+1QruA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=PoneLApR;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=kpRIfGiF;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BA10606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 11:17:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BA10606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D41DF606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 11:17:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D41DF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=PoneLApR
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261222111654euoutp026245fdeffd04b3a70e8bbcbb2c91fedb~zj0e3dyDl0243702437euoutp02s
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 11:16:54 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261222111654euoutp026245fdeffd04b3a70e8bbcbb2c91fedb~zj0e3dyDl0243702437euoutp02s
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=kpRIfGiF
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261222111719euoutp016203ee8a7b38c3f844599edef7640520~zj02R5eCZ0898008980euoutp01L
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 11:17:19 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261222111719euoutp016203ee8a7b38c3f844599edef7640520~zj02R5eCZ0898008980euoutp01L
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797938214;
-	bh=xe6CRjmcM6LxHUwNixv7gal2yOokH2J1ETeP2aC2DxA=;
+	s=mail20170921; t=1797938239;
+	bh=E+vKtzFzNRzBbXEBaL+ViXb6AOJRe/Ch1uOBR4sYOlU=;
 	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=PoneLApRR0JFnWJ6Eaus8odUJ2JCG0mLFjRF/RdbDCGmRgvd3MUVzQxg5JiwU3iBM
-	 qB44yVNpvv6ElnJmssjJ91D21EMlrpipl6p/SV2d6jPmedE5xREvfwDqy78fnO7ymH
-	 Z8ot/hTbJlnJYUjkLKfyhA15DgOj36Up6v35hhWI=
+	b=kpRIfGiF/HY3XXqKlylaT+6Bh4sQ0zQtOZ3BeUewBK81z4A3R/yRNjq2xOoRI7dSU
+	 xYOa6DW4RrRBZPXIq2xKF9CeLKLnePBSgsyt85oxsR+5/7y2tBCXMYyzcRcJKa0sAB
+	 lE6rM9cUbKImLe90/hIj98jWQ3DY+UGLDHZmF8Hk=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
 	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261222111654eucas1p1799aa0d0b83ada70af822022bfadff5d~zj0enOml_1694316943eucas1p1m;
-	Tue, 22 Dec 2026 11:16:54 +0000 (GMT)
+	20261222111719eucas1p1b5558bbb9f5c6a768ef410143a12c328~zj01411li1696416964eucas1p1K;
+	Tue, 22 Dec 2026 11:17:19 +0000 (GMT)
 Received: from [106.210.134.192] (unknown [106.210.134.192]) by
 	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261222111653eusmtip271665d72785759e36de4b01bff687861~zj0dzedE70965809658eusmtip2I;
-	Tue, 22 Dec 2026 11:16:53 +0000 (GMT)
-Message-ID: <e48dd012-0375-4633-9cc9-97954b7949b8@samsung.com>
-Date: Tue, 22 Dec 2026 12:16:52 +0100
+	20261222111718eusmtip29a9af207826fcfc80db1452dbd9dd0b9~zj01RBNVJ0844508445eusmtip2t;
+	Tue, 22 Dec 2026 11:17:18 +0000 (GMT)
+Message-ID: <80a78ce7-784c-4e12-ac60-72ec628a2df6@samsung.com>
+Date: Tue, 22 Dec 2026 12:17:18 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,8 +65,8 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH v3 1/5] media: videobuf2-dma-sg: do not skip the first
- sync of a new buffer
+Subject: Re: [PATCH v3 2/5] media: videobuf2-dma-contig: do not skip the
+ first sync of a new buffer
 To: jerome.berclaz@proton.me, Dmitry Osipenko <digetx@gmail.com>, Mauro
 	Carvalho Chehab <mchehab@kernel.org>, Thierry Reding
 	<thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>
@@ -77,85 +77,86 @@ Cc: Hans Verkuil <hverkuil@kernel.org>, Sergey Senozhatsky
 	Chehab <mchehab+huawei@kernel.org>
 Content-Language: en-US
 From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <20261219-tegra-vde-fixes-v3-1-4ea951c0f2e2@proton.me>
+In-Reply-To: <20261219-tegra-vde-fixes-v3-2-4ea951c0f2e2@proton.me>
 Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261222111654eucas1p1799aa0d0b83ada70af822022bfadff5d
+X-CMS-MailID: 20261222111719eucas1p1b5558bbb9f5c6a768ef410143a12c328
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261219221824eucas1p2d5a9d196ad14fd13532717558944f02d
+X-RootMTR: 20261219221824eucas1p1d46b83715c94ce21c30dcba65d088604
 X-EPHeader: CA
-X-CMS-RootMailID: 20261219221824eucas1p2d5a9d196ad14fd13532717558944f02d
+X-CMS-RootMailID: 20261219221824eucas1p1d46b83715c94ce21c30dcba65d088604
 References: <20261219-tegra-vde-fixes-v3-0-4ea951c0f2e2@proton.me>
-	<CGME20261219221824eucas1p2d5a9d196ad14fd13532717558944f02d@eucas1p2.samsung.com>
-	<20261219-tegra-vde-fixes-v3-1-4ea951c0f2e2@proton.me>
+	<CGME20261219221824eucas1p1d46b83715c94ce21c30dcba65d088604@eucas1p1.samsung.com>
+	<20261219-tegra-vde-fixes-v3-2-4ea951c0f2e2@proton.me>
 
 On 19.12.2026 23:18, Jerome Berclaz via B4 Relay wrote:
 > From: Jerome Berclaz <jerome.berclaz@proton.me>
 >
-> vb2_dma_sg_alloc() allocates the pages with __GFP_ZERO, which zeroes them
-> through the CPU cache, and maps them with DMA_ATTR_SKIP_CPU_SYNC, leaving
-> the sync to the first ->prepare(). Since commit dcf3bfe7c71d ("media:
-> videobuf2: do not sync caches when we are allowed not to"), that sync is
-> skipped when userspace queues the buffer with
-> V4L2_BUF_FLAG_NO_CACHE_CLEAN on a queue that allows cache hints. On a
-> non-coherent system the dirty lines from the zeroing can then be written
-> back over the data the device has written to the buffer.
+> Non-coherent MMAP buffers come from dma_alloc_noncontiguous(), whose
+> memory has to be synced with dma_sync_sgtable_for_device() before the
+> device uses it (Documentation/core-api/dma-api.rst). The direct mapping
+> allocator zeroes the pages through the CPU cache with memset() and does
+> not sync them. vb2_dc_prepare() does that sync, but skips it when
+> userspace queues the buffer with V4L2_BUF_FLAG_NO_CACHE_CLEAN, so on the
+> first QBUF the dirty lines from the zeroing can be written back over the
+> data the device writes.
 >
-> The flag tells vb2 that userspace has not written the buffer through the
-> CPU since the last sync; it cannot know about writes made by the kernel
-> at allocation time. Ignore the hint on the first ->prepare() after the
-> allocation, so that a new buffer gets the same sync as without the hint.
-> Later ->prepare() calls follow the hint as before, and queues without
-> cache hints are not affected.
+> As for videobuf2-dma-sg, ignore the hint on the first ->prepare() after
+> the allocation. Coherent buffers, USERPTR and DMABUF are not affected.
 >
-> Fixes: dcf3bfe7c71d ("media: videobuf2: do not sync caches when we are allowed not to")
+> Fixes: de27891f675e ("media: videobuf2: handle non-contiguous DMA allocations")
 > Signed-off-by: Jerome Berclaz <jerome.berclaz@proton.me>
 
 Reviewed-by: Marek Szyprowski <m.szyprowski@samsung.com>
 
+
 > ---
->  drivers/media/common/videobuf2/videobuf2-dma-sg.c | 11 ++++++++++-
+>  drivers/media/common/videobuf2/videobuf2-dma-contig.c | 11 ++++++++++-
 >  1 file changed, 10 insertions(+), 1 deletion(-)
 >
-> diff --git a/drivers/media/common/videobuf2/videobuf2-dma-sg.c b/drivers/media/common/videobuf2/videobuf2-dma-sg.c
-> index c80d3232436d..5fac1cd4f5b7 100644
-> --- a/drivers/media/common/videobuf2/videobuf2-dma-sg.c
-> +++ b/drivers/media/common/videobuf2/videobuf2-dma-sg.c
-> @@ -53,6 +53,13 @@ struct vb2_dma_sg_buf {
->  	struct dma_buf_attachment	*db_attach;
+> diff --git a/drivers/media/common/videobuf2/videobuf2-dma-contig.c b/drivers/media/common/videobuf2/videobuf2-dma-contig.c
+> index 94e00e6bc0fb..3a546be7b328 100644
+> --- a/drivers/media/common/videobuf2/videobuf2-dma-contig.c
+> +++ b/drivers/media/common/videobuf2/videobuf2-dma-contig.c
+> @@ -44,6 +44,13 @@ struct vb2_dc_buf {
 >  
 >  	struct vb2_buffer		*vb;
+>  	bool				non_coherent_mem;
 > +
 > +	/*
-> +	 * Set by vb2_dma_sg_alloc(): the pages were zeroed through the CPU
-> +	 * cache, so the first ->prepare() syncs them even if userspace
-> +	 * passed V4L2_BUF_FLAG_NO_CACHE_CLEAN.
+> +	 * Set for new non-coherent MMAP buffers, which have not been synced
+> +	 * for the device yet: the first ->prepare() syncs them even if
+> +	 * userspace passed V4L2_BUF_FLAG_NO_CACHE_CLEAN.
 > +	 */
 > +	bool				needs_initial_sync;
 >  };
 >  
->  static void vb2_dma_sg_put(void *buf_priv);
-> @@ -155,6 +162,7 @@ static void *vb2_dma_sg_alloc(struct vb2_buffer *vb, struct device *dev,
->  	buf->handler.put = vb2_dma_sg_put;
->  	buf->handler.arg = buf;
->  	buf->vb = vb;
-> +	buf->needs_initial_sync = true;
->  
->  	refcount_set(&buf->refcount, 1);
->  
-> @@ -203,10 +211,11 @@ static void vb2_dma_sg_prepare(void *buf_priv)
->  	struct vb2_dma_sg_buf *buf = buf_priv;
+>  /*********************************************/
+> @@ -126,7 +133,7 @@ static void vb2_dc_prepare(void *buf_priv)
 >  	struct sg_table *sgt = buf->dma_sgt;
 >  
+>  	/* This takes care of DMABUF and user-enforced cache sync hint */
 > -	if (buf->vb->skip_cache_sync_on_prepare)
 > +	if (buf->vb->skip_cache_sync_on_prepare && !buf->needs_initial_sync)
 >  		return;
 >  
+>  	if (!buf->non_coherent_mem)
+> @@ -138,6 +145,7 @@ static void vb2_dc_prepare(void *buf_priv)
+>  
+>  	/* For both USERPTR and non-coherent MMAP */
 >  	dma_sync_sgtable_for_device(buf->dev, sgt, buf->dma_dir);
 > +	buf->needs_initial_sync = false;
 >  }
 >  
->  static void vb2_dma_sg_finish(void *buf_priv)
+>  static void vb2_dc_finish(void *buf_priv)
+> @@ -220,6 +228,7 @@ static int vb2_dc_alloc_non_coherent(struct vb2_dc_buf *buf)
+>  		return -ENOMEM;
+>  
+>  	buf->dma_addr = sg_dma_address(buf->dma_sgt->sgl);
+> +	buf->needs_initial_sync = true;
+>  
+>  	/*
+>  	 * For non-coherent buffers the kernel mapping is created on demand
 >
 Best regards
 -- 
