@@ -1,88 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797965667;
-	b=pmK4krAlve1tZlDwZjqbV7Q1qFzMJ8fc8gvMznxndpEk13xH+wjzIp6nNfwSYqFAZ2OM
-	 QdEAKJJLaaNwtVaGkuSRtrY4bLIieUA5ckA7OI7YKCUB0koZW2Sy0iNNV5B9ilAVLkjkd
-	 6KGBz0RgOJBzyDtvB3OBcmdmDQPp2oz/q/EMzgdDAJ5gfkptq5McObmpij9l6L2oC7E0h
-	 7BDv1i5YHb+QqBcqmxyqAA19ZyjWmyJJ3i9gM/R/Z7wl4zRkoXZao05v3J79yVz42ZqEP
-	 grdYokNd1sAb0mkPTBdJpYkCpLIQ/tF0bLqL2LSdAI1TgpBAnuTd3u8nAmqgGHb3hhQ==
+	t=1797965821;
+	b=jBcsNH1mrxFyPAuLKcclHiDCrr5zppzMnfDdOx6onkgIAZDe/Y6KJsMpDB0oepAypHP7
+	 bxuU7XlY8aUvv53OgTc5vcGrCxwlQW5otu3lAFuBTT6vvKXWMGHeKMsX5b7n+UeROEjlH
+	 X4IMjC1P9OYESo2Ym6pefETOgtjlH+IdZjiY1LWXX0q6tRCX0qt+PO98JE7ZiLGLhdi6x
+	 CRcx5/UlwLAb1djS8wMMaNEi/TINKuCQHBvJneGXvKiu2WCtEKZrO6BCh47C5wzJspfF8
+	 +4LszoH8p4q3yS30rWPqa827YDxOXdFeo1lvUUvohGj14Sg5Kt5O1+8veh52JIRghXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965667;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=L/8koiTLTatl4tTXO9MFvW8/D+Jj/3Z6rTaG7GtVr6M=;
-	b=zl5fhFOMYBoO8vBFfCNvYlmf8HnxGnSE9OIVwGQbqAg0n5tr31z9bV6ZC2ldMIjgr73K
-	 2H6lxo8vPfpn3iIvheYlmwtGsk/D2Dz6rP6rkkzoEExgx5VnLVfScrwsQ6zzDSJlrRwLG
-	 5mg7E09kS87xcTby/XIA+WVyD/dNyFPs6DWsVVZVUyw1n9bqjMc8on38eRvu/UTTBjTBj
-	 e23sCdkOeFRYsZsrHhI0Ppjse8wAaV54259ZC869RYH/SH6aE25XM0PPIUBzV/+s9vlVL
-	 SLzaZsO1HUZlS2/wRgKE+JJsg+OXPIf5e8eq9piLVSLwzshaeRJQfvNVjbQHTlqEHmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797965821;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=LzdMerJuR8MfaZrjdAIQCIQH2augzSL6FIoUDMd2Io4=;
+	b=gErim/dv8ggzD8nmfw/u2UnxOsZKPrDWdly+Yg+/J2jsTINbutBLFh1jDr0wCxSopKd8
+	 67nk2OjIIfX7DwV9QJK+yUkLpD0qvKKN16AsbLl1/IuENK6GaiVaaXP4mUwqBoWKh413c
+	 HUwt/aoyAfmeEuf3U4nb8HX9AVA8LMbOFddo6jt+CqMLnBgQICS60nRbnuiqr7cEN2ytP
+	 RRXhW5lMxf78T8N7CVPqrNSXbbkpBmWEL4geAYEFqbdnFvSD6/sB9llmE75CgL7Cbol+Z
+	 Mv79Q1HpTG3ZMcKiHLEcQswaqVNYZwk3jShkby/G6rApVWUNK4mO3S+qWNsiI6QqInA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=fYHINo85;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 370C7606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:54:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 370C7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QhYv9AlK;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E82D5606A31A;
+	Tue, 22 Dec 2026 18:56:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E82D5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=fYHINo85
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c598f0c533fso169069066b.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:54:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1797965664; x=1798570464; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L/8koiTLTatl4tTXO9MFvW8/D+Jj/3Z6rTaG7GtVr6M=;
-        b=fYHINo85Tu6inLXZ6csYgIZ4KTNQkZKdYbrO3Yq7wdLNn99nsOlbQo0uHH9nnX6J2U
-         t4HQWMh871z8WPsKLcBh8PefQQb9ltOjSxsmCVykyz1mnj5RJToTKQmZSVtJOql/niBT
-         YPJjC3rzWYXkIh40Qbw0E1J4ov+mcddB/hZYA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797965664; x=1798570464;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=L/8koiTLTatl4tTXO9MFvW8/D+Jj/3Z6rTaG7GtVr6M=;
-        b=UtphUKg4ncSxaOAmSHScnqJm2hvxvg8AEHUrsASiVd2a0NpoMs/mG9uPT9SDAo+Swv
-         mhEERpsjl8yGdg4fFhOgqHAGGc4VI22yyN8ftYX5d7R5GZuweqa8cJExuXGcqY/Kyrf2
-         tDDpL9dRcmRfd8Su5WyzR4Y4eFXLkASmgGaY3VtYSetGjIAzrrNOyZKk8ZE26zDrBtGN
-         UCV41HCgKYBViJA6a0gysx/lZnJfPhLfgOf6YDEOgHvIu9rbgFmX9Czb/MG+5TBU6buc
-         wrjb5uAtIiXNKbzHhqUYey7LUIPJsn0BjqPGr7kqhEo12vHozT2P8lGRlk1uU6u3iUPf
-         vbOQ==
-X-Gm-Message-State: AB4q+uFlN/HEfgrFCa48nBkaPhVMboVTgfPyjnVNIHMEMqckOdRun9k0
-	5DipPuPNj8pBD3Oh5uHfDGcgmB4YvyWFBODaPg9o5oq+/lzgfAga8QSXFOly+zq903K/nRpbmPL
-	dQbvWLZo=
-X-Gm-Gg: AZFdTZcMrB+m7WnavxmBWLr7jdJ7ctkut+mz8vouCSvnLuGnnf1z/Uc9DamN0i2T9fx
-	iqWkzN4Jietjtxhtb3z+PyiBc3yc02IbWlAhxxkXth8OyVYBypWaXKAsZ5+EdMhfA3jXI3T323U
-	GYDgefDNHXYzs4AZHykb/nwkraxKZpsVQJ2DwSVh1VYF2rHT2VK/D531fdA+IUNSZWoHO4qc6qi
-	KZRCMIzsfZjfeM5sSugMD8vGVQkt6hIe5o1fVoEPLUL9x4J/YffHzwWrBEUULm1HtY4EsDYiXp6
-	VJqs+KPOPwduHmUWz+eIpU74s/NMlhsRxQhM6rbME6cI7juq2COFTKpaG4UlhRjx5yG9qp+xM0L
-	eBuNx8MrnpFZ/HkN9pWfouDLS/j6RsbC65zBoezJxVwRbrIo4W9GZaHDZ19wxq1X9D/TKJ88qyI
-	+OEP4PSyJIS7FXS+5VTLA1n6rjXxKt6e5n6QHHBOtnQHh6MZnEKL1molSRv+m0paG8q5ibKQol5
-	AFVLN4PKdJ6EE7RvP6fB7sjL+mqN6j1+JY/6Oimf2SMLfSL9WCGUux3D8JBMVVBZuVC0FK/lUTF
-	2kNtvGyn0MK9wgXyHEdbdQY/ykRfd/TSt0tK5qmQzRvFiTIRTMoexV843mcxfs3gZaeIT9GTLh9
-	msTgvaAHO18Vj6oLeCgXzheUg
-X-Received: by 2002:a17:907:60d2:b0:c59:a638:7767 with SMTP id a640c23a62f3a-c59ea8114femr194745266b.21.1797965664410;
-        Tue, 22 Dec 2026 10:54:24 -0800 (PST)
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com. [209.85.218.42])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a663265sm264383266b.84.2026.12.22.10.54.23
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 10:54:23 -0800 (PST)
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c598afac7ebso172262966b.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:54:23 -0800 (PST)
-X-Received: by 2002:a17:907:2d08:b0:c59:a41c:63cc with SMTP id
- a640c23a62f3a-c59ea810d39mr200116366b.20.1797965663608; Tue, 22 Dec 2026
- 10:54:23 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QhYv9AlK
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 196DC152B;
+	Tue, 22 Dec 2026 10:56:56 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EA1A53F628;
+	Tue, 22 Dec 2026 10:56:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797965818; bh=PVlvRUTwJs6SK5jCuDH6kYgBW+MPkMsTkbywscqmbII=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=QhYv9AlKA8niPXhkvCgEG6lyJCPaxavYBXEAYqqST+RBSqjW9WiWENGPC/pswRBa7
+	 FAR+aVw2YWGmfiJ5oZZQQVx3OvC9S1x5QA6xASNqlRQNfeHUMJtA+3Ophs6pLA5qDF
+	 QvxzVZZIjrP2jc3Pyl2KGJDPgsnycGMK/NdqaGcE=
+Date: Tue, 22 Dec 2026 18:56:49 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Odin Bjerke <od.bjerke@gmail.com>
+Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Mark Brown <broonie@kernel.org>, Dave Martin <Dave.Martin@arm.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] arm64: probes: Reset BTYPE when simulating an
+ instruction
+Message-ID: <ayrH3DEVrdq5HAlN@arm.com>
+References: <20261215104727.74721-1-od.bjerke@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,52 +66,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221113810.4cdac8dd@gandalf.local.home> <CAHk-=wiFwrt2p4CKfLLN-Z9yEuYBh6E9gwcQjRd_g3mSmuHUyQ@mail.gmail.com>
- <20261222134604.480a3fcd@robin>
-In-Reply-To: <20261222134604.480a3fcd@robin>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Tue, 22 Dec 2026 10:54:06 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wg_Rkup234eWg6DQ3k4htRqEDF7oa1+SMVTmTSX+BvUgg@mail.gmail.com>
-X-Gm-Features: Aa3M54pomjVespho-qnQNTprjbEJFh_ZQWCmrlQiYAilEwyXExiNG6b5tbaObew
-Message-ID: <CAHk-=wg_Rkup234eWg6DQ3k4htRqEDF7oa1+SMVTmTSX+BvUgg@mail.gmail.com>
-Subject: Re: [GIT PULL] eventfs: Updates for v7.5
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Anubhav Shelat <ashelat@redhat.com>, 
-	Youling Tang <youling.tang@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215104727.74721-1-od.bjerke@gmail.com>
 
-On Tue, 22 Dec 2026 at 10:46, Steven Rostedt <rostedt@goodmis.org> wrote:
->
-> I could require the perf capabilities on top of the permissions for
-> showing this. If perf can start it, then showing this gives it no more
-> information than the task already has. But right now, a task with perf
-> capabilities does not have access to this information. That was the
-> point of this code.
+On Tue, Dec 15, 2026 at 11:47:25AM +0100, Odin Bjerke wrote:
+> A simulated instruction leaves PSTATE.BTYPE unchanged. If it was
+> reached by an indirect branch and passes control to a guarded page at
+> an instruction that isn't a landing pad, the task gets SIGILL. For
+> example, a uprobe on an empty atexit() handler in a program built
+> without BTI kills it in exit() if libc is built with BTI.
+> 
+> Reset BTYPE where the simulate_*() handlers set the PC, as
+> arm64_skip_faulting_instruction() has done since commit 0537c4cd71e3
+> ("arm64: BTI: Reset BTYPE when skipping emulated instructions").
+> kprobes shares the handlers, but has no known trigger: with
+> CONFIG_ARM64_BTI_KERNEL, every indirect branch target is a BTI or
+> PACIxSP, which kprobes steps.
+> 
+> Fixes: 8ef8f360cf30 ("arm64: Basic Branch Target Identification support")
+> Cc: stable@vger.kernel.org
+> Link: https://lore.kernel.org/all/20261214184053.7427-1-od.bjerke@gmail.com/
+> Signed-off-by: Odin Bjerke <od.bjerke@gmail.com>
 
-I understand why you would want to do this. But at the same time I
-really don't want a root tracer to then show his hand to everybody
-else on the system.
+The patch looks fine to me, matches the Arm ARM (BTYPE becomes 0b00 for
+everything simulated here other than BR and BLR).
 
-Even if it's just the format information and is mostly entirely
-benign, it's the kind of information that people shouldn't have access
-to by default.
+Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
 
-On a desktop like mine, where I do
+(I guess if there are no other comments, Will should pick it up after
+holidays)
 
-   echo -1 > /proc/sys/kernel/perf_event_paranoid
-
-just so that I as a normal user can do kernel profiling, I'd
-*absolutely* make trace format information all world-readable for the
-same reason.
-
-But there's also a reason why perf_event_paranoid isn't -1 by default....
-
-So I don't know what the solution is, but it might be to make the
-default permissions be 0600 or something like that, and then let
-people say "I *want* to expose this" with a mount-time flag or
-whatever.
-
-But I'll drop this for now.
-
-             Linus
+-- 
+Catalin
