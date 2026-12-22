@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797959773;
-	b=uWgrLLT1wtlqTdS/3ApQWkih74pDmKetFdvnSgrQqvMcGhyq/H6NTOrsWhTVKcrSQSiI
-	 dR5b+pPZ+kwNP0K7dm9jBjgPzRCoWIcUYHApkOBjK58Hh1Zb2fBjNShx8MImW72170T0y
-	 z2gqbE6QDPhzI/Jk9TZjEU61rWD+W+ZOXebTGxomBHby0xtIBH7Vjt30JCq0QF7MQiwUX
-	 1tXYmWeve0B1tePR1YzD619EfE6wJSNpyO3AFDVzkbF+YPZiEJBKOM8U99F20VF+upvus
-	 pAIG3yud6oXM97Vy2E1yJusYUk5mobeZrSeX7ZynCqEIbZK7fnNC7K2BJ1izKkcUodg==
+	t=1797959779;
+	b=YHA3KpNpp/5pEMTfOvobYNNmY9uyNf9pLvCJ0Offtbj3Kh3QmGNCVudf0x2r8A0q9+W5
+	 uy1AnwGsReIccfc6V7fSgUFDyr4pKHeQJhJY0dbsThl8nqR396jw1EFitGni5N1/Z/BKg
+	 mpKI2pDG0h1wTQ/aNctcGSgbZ2dwteEOrLC8MhGqf4OqQZCvpxrtpFIOSlcz/vQFtqMu6
+	 zwUZTPKd20TFb3w55ZQSdFe4QuEuz+KkKhmijUWe01GfV1BuFGDt71lMNwPKoEsCvSq8m
+	 GfFSL48WTQRgpRahB9/Wuy1/cNSEnifXo1K+QS2G1rnW3v/c4awOmAiDGAKAR2E0kHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797959773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797959779;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
 	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
-	bh=covh9wh6FSZMCDsZH8rOm92Ha1WAiZYeYYwjv4+KVeU=;
-	b=ceJNohgy085GJ1vhBu6VIRIu5rqqPM9LOlMEEwqF2XnrFbCuZn/HY0Notb2cYCs1X7GF
-	 UJt6QAIWIKcY5dll5ltIfOgrdlZRFenqamp7bD9o+CVFKOJqJNr0Fc4Dv8k5chXv+Kt1A
-	 kOamNOLwKU1yQLZXpBeB9OId6LP4Iqphn0uN0QDK+IyyaYfJPharjkOjQSVBWoytC4+Yb
-	 NpE3I8pfl3T+KdSYl9JXJPB+acY3JOdDYgN6MsIpGkS3XhWWJldwaQMkrVJk3L7MlIK1Y
-	 kIWsw1UX8kgr7RphvKMrl5Ovn9KvWdpiHd9ddEms2Xa7PsjawD/WliYBLXx/RtLdoIA==
+	bh=uF8VPh6TlKKjGAVJhEZmrKntnftvmS6puj+3BWGDQ4o=;
+	b=ny+nBYyrjQGT6aip1ILoNgayjVeIoa8jj2CeGSaQJFxQRsc7pIXSmrzrdW9Jx8byZ0mJ
+	 Sn/Wt77qe+Yon8lJ9sLT90+edqPi+Wv4a+WrajOiUaHACB0Kwu8+Ec78WWXAjYtnpW/e0
+	 WsCIvu1IYCDKb4J0n2KfdPc5NFZddyM1z4KByq9Ymsf2JghQR33BuY6fRDNnpHwqwmjbJ
+	 na73lu0EmB3wchh1W77kM4bsQ3W5XP+bt28YFsQdUR193zQxcKvBh/HCGMhrsEH598qhU
+	 DaHyW/GjoW0rJH85Aj4URxAnkkoOL/A/TU34OYWYdMPIlq7sWQZxaP14f4oVQmB4sMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=viwbqnxL;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=U65oveBZ;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A0F2606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:16:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A0F2606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25678606A338
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:16:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25678606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=viwbqnxL
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=U65oveBZ
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id EB607C026E3;
-	Tue, 22 Dec 2026 17:16:10 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 64A9C4E41A00;
+	Tue, 22 Dec 2026 17:16:17 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 91D0B602E5;
-	Tue, 22 Dec 2026 17:16:11 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4388D103C1016;
-	Tue, 22 Dec 2026 18:15:59 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 38045602E5;
+	Tue, 22 Dec 2026 17:16:17 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 747D5103C18BB;
+	Tue, 22 Dec 2026 18:16:10 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797959765; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797959775; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=covh9wh6FSZMCDsZH8rOm92Ha1WAiZYeYYwjv4+KVeU=;
-	b=viwbqnxL28NDx1fNiUGzoO5UjPczAKVwzpM+vN9hL/VyaJsVGdtLP+FDHb915896auqf6S
-	Jl0geI9h6hJOUBYa79MEq+7709D/73l3XC4An6Iji4Hh/l1e1WDmRChIA1o33Ualzs/Ws6
-	HcXLuG+CvYqLI/hTOKxEIcCZiNn/6badqUOCW7IV4HoPpih9EB8Cm5UZRF4ekcK3MpiNB4
-	/ri9wX1xUMHDUjByAKzC9xCoi43QPfHCiDinSNofWp90PqN9hBdd9SxnBEYn0V9PxyLwpo
-	R1By0Vq3KmK6zJoajyn9czc3IRxmtARhpNI07XyuNPsR9K5N0M0eqGg2szGL5w==
+	bh=uF8VPh6TlKKjGAVJhEZmrKntnftvmS6puj+3BWGDQ4o=;
+	b=U65oveBZ1oUPwj4bOHW+qljReaiTZVJq3rRXtkbBBUrt8Zl2YGemHB09XmpkoVFbYIh+qM
+	filATwqPvlc8CVj1lQuWMHaJTypg8ruahZEZyB3f1qxym8cmEe/BcHNzft+EKZlWGZCi+5
+	W3hCFucw1ncLrfU54k3nbjC/ZamddYoDul7gqLZLOA6NZxkZemEJsldvY0aV0aKfj+HaP6
+	oX49diRj7+boWrgjvTxMmIcU1u/DNJRLAJlDAcurta25Su7XUem8r6IqzLoNtt6aw0bpcI
+	dCO+J1CBuumphP4in0syFG//LJ52RqZFFY3wlrNHcmuic/sduWhClCBoLekVLQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,8 +61,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/3] drm/bridge: inno-hdmi: Report hotplug through
- drm_bridge_hpd_notify()
+Subject: Re: [PATCH 3/3] drm/bridge: inno-hdmi: Don't give the DDC adapter
+ an OF node
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
 To: Michal Wilczynski <m.wilczynski@samsung.com>
 Cc: Andy Yan <andyshrk@163.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -81,28 +81,28 @@ Cc: Andy Yan <andyshrk@163.com>, Neil Armstrong <neil.armstrong@linaro.org>,
  Maud Spierings <maud_spierings@murena.io>, 
  Byron Stanoszek <gandalf@winds.org>, Dominique Belhachemi <db@domibel.de>, 
  Owen O'Hehir <oo.hehir@gmail.com>
-In-Reply-To: <20261127-inno-hdmi-ddc-of-node-v1-2-465622e1b7ad@samsung.com>
+In-Reply-To: <20261127-inno-hdmi-ddc-of-node-v1-3-465622e1b7ad@samsung.com>
 References: <20261127-inno-hdmi-ddc-of-node-v1-0-465622e1b7ad@samsung.com>
- <CGME20261127161907eucas1p1686924e9c6528a60f5a0f030b39c8436@eucas1p1.samsung.com>
- <20261127-inno-hdmi-ddc-of-node-v1-2-465622e1b7ad@samsung.com>
+ <CGME20261127161908eucas1p2fae4a07f1d72df6f675b1e4015727f13@eucas1p2.samsung.com>
+ <20261127-inno-hdmi-ddc-of-node-v1-3-465622e1b7ad@samsung.com>
 Date: Tue, 22 Dec 2026 18:15:35 +0100
-Message-Id: <179795973569.362218.9008216946341760711.b4-review@b4>
+Message-Id: <179795973570.362218.8589516864963480715.b4-review@b4>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri, 27 Nov 2026 17:19:00 +0100, Michal Wilczynski <m.wilczynski@samsung.com> wrote:
-> inno_hdmi_irq() passes hdmi->bridge.dev to drm_helper_hpd_irq_event(),
-> which dereferences it in its first statement:
+On Fri, 27 Nov 2026 17:19:01 +0100, Michal Wilczynski <m.wilczynski@samsung.com> wrote:
+> inno_hdmi_i2c_adapter() sets the DDC adapter's of_node to the HDMI
+> controller's node. When the adapter is registered, the I2C core then
+> tries to create an I2C client for every child of that node. On RK3036,
+> RK3128 and the JH7110 the only child is the OF graph 'ports' node, which
+> is not an I2C device, so each boot logs, here on the JH7110:
 > 
-> 	if (!dev->mode_config.poll_enabled)
-> 
-> bridge.dev is assigned only by drm_bridge_attach(), but inno_hdmi_bind()
-> unmutes the hotplug interrupt in inno_hdmi_init_hw() and installs the
-> handler well before it attaches the bridge:
+>   i2c i2c-7: of_i2c: modalias failure on .../controller/ports
+>   i2c i2c-7: Failed to create I2C device for .../controller/ports
 > 
 > [...]
 
-Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
 -- 
 Luca Ceresoli, Bootlin
