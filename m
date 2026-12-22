@@ -1,49 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797983410;
-	b=TbviI1kbMlf+Np+bYyw5y9iv9+VFlY+0R+DEiUqFvPyy0+xeQcUxuso/fAbGOLyaHc9W
-	 ooNZDRRFb/RR+CkUYb4QN92ng1R6LoyaQBOleg9GwhNpKaipNL//5+su/JqswenzP8FeM
-	 sfG8qjqVe5IB9NqN9iejjDdSfU349stsSRahVWI24dxR2fO/J/cTfy+UGoYg4CA/5zz3X
-	 co1SITHnfLOpfU7kqYBzd5qkEST9E1f+6D9NEIH5DUpmLKJqVVxO/xWUa0KkSijp4aOkC
-	 8IRmB33OJ8l2nz0KnExpqg9zQ2on/e7IX1tsEo28KrU+NEcwanOwOwdGRrS2V0SHc/A==
+	t=1797983695;
+	b=pDcHRZNuJpEL0G/XWGtXZhkk3qHdx0J0k4Y+/r6uqZyeG7YMHz7RN3HlkYK86MqhRxDV
+	 2gc45WWAoYH1at6xzDrwGe6+Yp1zpiYV20ZPJB6CA6GOalsodyIILSW7i2eEk3uDZrQ3G
+	 vxr65L15cGtFVS99YMsbnHjq36ex0XX8mg+Uf/aX/n4b+ko+qAZQZEE/2X3dmTdhdJwqv
+	 bZKwYRfP8kWNv8Fc9v/NgpC8j1Ey4jH9HeFNMfjm4ejWyPEyX6DtTRrs6AdhHqp3j8VSA
+	 3QtYdLAkPpwOfm1ebm+0+vhHPbDhCjNda2lkOFJfaYicWqNLzOc00pA/TZbaECehzCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797983410;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=wkSS2n2luSVGHlfKXBHn4PCnfTcrsMf7wA7dRCdkd7M=;
-	b=Ro3lJXUtkl7fs0mG3z+SuCB0NzVbHGH2wPgTliLnSKDEO+qV5jPTazinouV1UBqz7dCx
-	 MK04mQqowXF5b9xvAwu03sOJHX9KJQ0/NE9FwY8VMM2EAJ+3rQRYNER5TbzBNlUgImSxM
-	 u+kjFqpDNbNoq8H2cxZV02Yqu+2aeQj9un0VzTjj7MUBVgDqwys34pBNnGw9cQNy98Wiv
-	 CtZ1WibIcOeHmYIjD4PjtHNxwrlVvplKb6j9OVlf7tyIk/tt5cgL32Mf5cl6UbgzHqC2D
-	 W+hj6XAibuBhZPvuzp6qstVnRRmV1fdkVRGVX08+teMPk4dkIeBbIVpg0JgOZnltT2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797983695;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4C43DACcSRcB0y3IC/8Jg065PsXSpa81jsi9atVlS60=;
+	b=5nEyHGGsAuLATSxg1l+yddd0Z5/YplCWp3FZn48gRyI6ecQ0KlXIyfM8dCuRq4wLvRyO
+	 Tk4iASBSWPFh1ijuAWjJkoKoluJ28eDcU3gBgARkV7v4T5Z8z4WPBSp0A07dFeFY4+v7x
+	 EhgqDguG4tMA4tn3i+mzuFBn5XXOMyumbwxqf1X2IyNrcqaOYGt0/LqsnzwihTyge5S18
+	 Q1drzE7Xc1hZ+p1ljKQFif60hnYz5gqh3R0WIv3WnVpNtwXuvWyPb+GXSBmYGz7ODV/VM
+	 sH7gu4QB7LiOrsLsR9jvSKtfSSUP8Awuuq5OQbrm+h7ifTQIom6tPkMgWC9ab+Jl8TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a0ODr/j/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aygiaje3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2499A606A338;
-	Tue, 22 Dec 2026 23:50:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C53D606A31A;
+	Tue, 22 Dec 2026 23:54:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a0ODr/j/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2D491F000D9;
-	Tue, 22 Dec 2026 23:50:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aygiaje3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFFF01F000D9;
+	Tue, 22 Dec 2026 23:54:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797983410;
-	bh=wkSS2n2luSVGHlfKXBHn4PCnfTcrsMf7wA7dRCdkd7M=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=a0ODr/j/dhs5Mca7N6kUBedRiyvV87ml32rRriM/oonMteBjrodI7zS6QM0JF445X
-	 71LrYUMZy7408cBvnc2sFaagUGHpQv0j1c5z2jgVtKWLcwWeBcmwnvCm3lr2JlySzc
-	 2PIoezmVd14dylKWoOywJ9m73xd2UW++dK0+bqrMOjLjKu5yuOAeeTW87+9Wly+52P
-	 pV8xQ5xMCUoZ04syjihlBVtGRR7mJwPSdo/41df4Aru4m3+ZSooASbpmBD9JLOB1Fj
-	 sn8kqmM6va2/fXlYLzuXgl2pH27JkzJgGdngLu92+Xwf2y2RGeU2drlsdC77fftNyj
-	 5PMmRIb7lX3dw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9D4B3808236;
-	Tue, 22 Dec 2026 23:50:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797983694;
+	bh=4C43DACcSRcB0y3IC/8Jg065PsXSpa81jsi9atVlS60=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Aygiaje3NO7rzs0sBOTAlaUhiT0LLYgLI5oHbUosXZoyyD6PTFwtqwl3lLucdlxIz
+	 ucKJLy0/q0wP4Db7Us7EtyN6Y7SiFWI/trICbYaDiEYnRIq0/OOKdLrazrGj8Pk++6
+	 mNSmkG8nNcIAnzdcQuaPKfmfaCe1E68fSnhchYwuwq6AY2qyQZRLkjy35vhGGy04k1
+	 Gn06bKoLIg+a0QHKxSRxLQI7t7zcBkjO38FfYmO1VYGjYZ8Mwrwv+tzh7LczLx8Jhf
+	 TukpkmDVK1dWxAmlC4Jt0WndZJ254V+46fz/2NrIGbMW3Pz72i89najgSRXs4KHWL3
+	 Wpqj8xFBMhw0Q==
+Date: Tue, 22 Dec 2026 15:54:53 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Hanyang Zhou <justiceupholdyqm@gmail.com>
+Cc: netdev@vger.kernel.org, Potnuri Bharat Teja <bharat@chelsio.com>,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net v3] cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk
+ and NULL deref
+Message-ID: <20261222155453.4a022126@kernel.org>
+In-Reply-To: <CA+TLk-6xLtn=O2+pTAEgXi4sgYFfnamd0YNdZ4sfHpjO_CgZ6w@mail.gmail.com>
+References: <CA+TLk-6xLtn=O2+pTAEgXi4sgYFfnamd0YNdZ4sfHpjO_CgZ6w@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,46 +59,13 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net/sched: sch_fq: avoid signed overflow in band
- credit
- refill
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179798340849.1351173.12557704696227254261.git-patchwork-notify@kernel.org>
-Date: Tue, 22 Dec 2026 23:50:08 +0000
-References: <20261217171338.1107500-1-jbt24@mails.tsinghua.edu.cn>
-In-Reply-To: <20261217171338.1107500-1-jbt24@mails.tsinghua.edu.cn>
-To: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
+On Mon, 21 Dec 2026 18:08:13 -0800 Hanyang Zhou wrote:
+> cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Fri, 18 Dec 2026 01:13:38 +0800 you wrote:
-> Commit 29f834aa326e ("net_sched: sch_fq: add 3 bands and WRR
-> scheduling") refills int pband->credit in fq_dequeue() with
-> min(pband->credit + pband->quantum, pband->quantum) using fixed weights,
-> and commit 49e7265fd098 ("net_sched: sch_fq: add TCA_FQ_WEIGHTS
-> attribute") exposes signed 32-bit weights in [FQ_MIN_WEIGHT, INT_MAX].
-> If pband->credit > 0 and the sum exceeds INT_MAX (e.g.
-> weight >= 0x40000000, or on the next refill after lowering a weight from
-> INT_MAX via fq_change()), the addition wraps negative and min() selects
-> that negative debt instead of pband->quantum, starving the band.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net] net/sched: sch_fq: avoid signed overflow in band credit refill
-    https://git.kernel.org/netdev/net/c/e2f64e35adb3
-
-You are awesome, thank you!
+Patch is damaged, please try sending with git send-email
+or b4.
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+pw-bot: cr
