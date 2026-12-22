@@ -1,88 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797956492;
-	b=tu6ZQ65e+bRQ43MWYeTLcFDzRlPJQzQlrdEzknLr3kLdEo6SLOCpVINkd60rrSklPxMv
-	 Ep9O+JvEpBrkxaj2qxuZJ1vT4yMLinTv4IxdGUabtZqA5YsDtmBe0eEvhtCR0ykHAN/rX
-	 EKsYQTo4B2KeA/BfmoLIk501wdHJjPUln9gVGaj9I3S4J3WtajGU9fiqd8s7xBiT3KH8W
-	 pTkT9xDlCd9/j/ih5RYkzoOXK1eArxC8ZKFL/uCI7ILd2Nj/LdscnTwsKJYZffaAjtrPN
-	 rkd18FnglCGIDEGQB9om0hPih4FHRTlmzUQ30l0q1e3MxxM1qi21w0W6tJGGyMtS1Iw==
+	t=1797956564;
+	b=gJaUPQvmp0qQItj2Z5X9SPF3ZCbyqNxy/NMtRuKAWtwAhm2CBgfI79htj3oPVJ9fK5Ve
+	 mbwlFNtxCeGYuxI40/NzmSVooiMMCtmHUtoa40SS1RjDr3Tw/aPIqLbmyURFCPY2uYbbM
+	 vb2ylB7LLE3wEDMXeZb7nR78NbpZB/IimARnd3qjsVPZDYsO9V3eMRpSYYSTelS1gus7N
+	 bfGyeYNTKY83af4nXK9BNX/HMDR/fDcDatF8T52OfFbBQ4IkNN6GhX6pg9pKaNOwANxmU
+	 YpkbKFVu8yKw2o9XPOcSAZyUVfdTF0WcwbVTOs1x9ENoG6rHsxOF/BnrRMyEg7CKvOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797956492;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797956564;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Zit0dFd0cvuPtndiNXcR5QNh/ry57lt4URg0/41gzaQ=;
-	b=CCq0D9TeKieAo3gLuUTwUmBGku8R1HiiXsThtIWq+5+MPSyzhDawl6n+kqGgSRoUgvgj
-	 ZFl3BzWIsshKKB97AuirTnM7k3v/29ix/iVFc6T6eB0NHGWGE3UPP739H4EoqsFQvmODu
-	 wC3UERW0g1mXWRFGUfNNoAuFji64Gf6gPTjd6ayKvn/2ZnksdVuCBzzjbIZQgweA1RrXG
-	 r+MSLIfvdiqI89qcMVGBF+ONDoAODpSVtxrEUar+P4O70YvAs6xKPbngWnesibMe7olPC
-	 3tod/DJEaSu5+0iE9IVk+na2W9awpR1G2US405QIvH7jMUmOjS2E1hmmA4tZEdL5Ydg==
+	bh=KlIgyeYcGEor5esWmH0q/YePYTwh5k9xN8sMFtZZg0U=;
+	b=Y3DcYRQ6XMTlsxDShpBtMAu95FO+SnFSBod8WzV4Afpn02/OA2ZKxxpcY/895PycL/2A
+	 LdxzSQDRa1iMzu+1AQ8WgRLEOt86sTwjVcoodn4JwVelq1FVYZldLzPS6svk7gPmaraYt
+	 jizYiss9f+GQIk86Cy+eL9rT0Kg1XyHuufSuN8BzmP1upDT56mjXACUa4izdSXrjjgr39
+	 m9QAAD42sHU5cAQwnjLnXRp3CvLMPUMaYiz2HgvjWLj6Osd2qvSStm3wvZcQt7PtcFzst
+	 vRYH+SgGLNtDsDnS4DEgY/Pkav7LvzDQtk1loqu/8YboLPfHDgC905NPkCqy1uCs0kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=wElqPbcq;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=diPm8RVc;
+	arc=none smtp.remote-ip=74.125.229.132
+Received: from mail-dl2-f4.google.com (mail-dl2-f4.google.com [74.125.229.132])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDBC8606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:21:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDBC8606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E21606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:22:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40E21606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=wElqPbcq
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so748377f8f.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:21:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=diPm8RVc
+Received: by mail-dl2-f4.google.com with SMTP id a92af1059eb24-1b5e3f5d33eso548454c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:22:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1797956490; x=1798561290; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Zit0dFd0cvuPtndiNXcR5QNh/ry57lt4URg0/41gzaQ=;
-        b=wElqPbcqQ7BpWs/yr1Tn5lWzgdBi9rcf9s2MAMnfxGOgPfGRqIu5zURPFK2KkVdV66
-         1hkC5sNcBaarwQrfeu5DDIw3KulHaZkGGghrsl9k/FYO90VvC3v6281DbaAeEaRrczGl
-         JQa9qwTU49RNaSL9H1Y9+DNe+DExXOgWn5Nu7R+427UX8Rudq0d1BALmZPt4DGCq8uJD
-         ujOXrzhRSJv4nIvQnL2ePi+cKxMen7GHuPfsqmfQeFPMfkZZr1zf5Cbgg8N0lkyupkp7
-         GIJoEiU6k+SlWl78uN7yKNdDPGLBpRuEehzOLZQZ4pH8s1rrxkBPXLP9f80EqxhFd/3Y
-         gfHw==
+        d=gmail.com; s=20260707; t=1797956563; x=1798561363; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KlIgyeYcGEor5esWmH0q/YePYTwh5k9xN8sMFtZZg0U=;
+        b=diPm8RVcPLic7FW+L28oJk4AJzMjjvxcMnVp3Jf/nsdp8i2TOAs6l0+LDw4hIb8vD1
+         5HToARlAKU2cMPDKbjVpG1ggHsHcOnpHkVFIYM4R8qPf/dE0Ah70wF3Dczjj0RN1uw8h
+         +ZCIAOzpsR48p6JLk5RMdpRqP2cireXnDxEOXquF2rmnErBpa4pCpcXG+YStTSDspshK
+         +3h+rtON/CrqcupLWM1BZLT8SNYg4xe8Y4m1aNwjGLjBGIQ8/3YoOMBZsKN1a/x9GE2z
+         i95d58I3oPnecRIVPiGIN60T41OTZ7LABJwtzB80NK1Mtp5hkk/YLK/2WyJNV0+GvL/f
+         P1kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797956490; x=1798561290;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797956563; x=1798561363;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Zit0dFd0cvuPtndiNXcR5QNh/ry57lt4URg0/41gzaQ=;
-        b=IIHSUfl1eJlq2sZMwHq3WBylEw8utfPYCYEVZQXZm6bnUnS4apqFBsLlJGVTaICUS+
-         CdzMGWsDA/x8gkWCCD05JbcepOSx6xWgLD24Sw7x6isPhHQlIKKVVMyLQAm7r8QOXDqL
-         Ld5NDwP/kP5OUg9byr2A2q650cOGpdlJ6FF5gvfvCAM+1xn61MwOJ4Fy6o7pSWLdWSqS
-         J74RtQd5jwB7hPYkPnKQ8f6UZAd3ODlqEFBLiaQNWvMW1KtDeIlgvkw4cQJi15/zF4yJ
-         2TUqD/UeQNZRz5KsvO9yNYMwDx/wKFhIT/Dy+3DO0iASSpIwylojuRSnH0Sw/DVii0i9
-         2OpA==
-X-Forwarded-Encrypted: i=1; AL+hErGgNJqyH7OviM16Pe0AJXDHnY0LENKFCes9iFdYIw3u5IWclWyUhCvidiJMrXGMrzBeFOf7MOnFQz2tw10=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGeLr+oUEJcze3UpFwkiHFbBvngDF1dVWGyumLHNH3RPH+KXfam
-	ZJ8rieFwF+puCfx8hv1D74gdFYI2CqBh927T5R2DpP5zcpJhfM/GDDI=
-X-Gm-Gg: AZFdTZcibjrNMLUQXXcerKEk4WvkUPX409maklKxalJkGXK0XzfCo4hoBXGlm2w/crG
-	n9EL68nmCQolo4GiOYqygebErkRafDYt2vLz4pKaeX4YUiCay0Q5OZrrEgP/92w1xAvheBEfRAJ
-	Kycv2Y2oDnOjklroeOAKvIbA2ouU77DlUVbjfgJM3jPY3YM93+fzMZFVEVhW10DIlcLT4hYHtcB
-	mBMzyCMEYJJFp5fibbQdqL0tCrkqiQEfYWexcbSLihFcpvSzcmq11RXyI69v7S0HH0gZgow/i9Z
-	hbm3OcZxOgp1MVQlvyAXtAoS//noI6f7cyhUMslLf80V/Ix4LYBGWuguW88zYITL/FwRJ2Tc5fK
-	T56JsJkZhyHoAJ+VlMliBhUmHkzbIZXKai8qZROI71HSnuDAjMNhnFUq+oCtHCktuRSxoZNqYo+
-	ivrSWek1Lk7Q3NQer8U8W8O5B8eo3cKY6AcxZPVSL3+Fq5kM9PASY9+AklcegGL/U5TKSpU4TC5
-	TIERncuvrSecY/oC27b/7T1vLsGpajjnhw4lTna7jbTuudmBc28096F9AI2RjqInV6ZkVHKtHOi
-	sQzEgxu0ts4aKRt2ZqBlG5aJV55SERZdLM/h7xBxJXsIba6VnVXwQFYKPS5FF6lItpbX/EQKZjj
-	iJLs3AoVLyA==
-X-Received: by 2002:a05:6000:2dc7:b0:4a7:35af:c83c with SMTP id ffacd0b85a97d-4f00dc04f6fmr5165557f8f.43.1797956489679;
-        Tue, 22 Dec 2026 08:21:29 -0800 (PST)
-Received: from [192.168.1.3] (p5b2b4a5a.dip0.t-ipconnect.de. [91.43.74.90])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ddb8cb2sm378852f8f.28.2026.12.22.08.21.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 08:21:29 -0800 (PST)
-Message-ID: <c74d0ad7-3be8-4612-948f-305afc1337af@googlemail.com>
-Date: Tue, 22 Dec 2026 17:21:28 +0100
+        bh=KlIgyeYcGEor5esWmH0q/YePYTwh5k9xN8sMFtZZg0U=;
+        b=i2cjUC6fxtaEHXvHkl1p7jYXLWivRsggThRQyKvA2uG+B42B6OWIvJ8Gi839YxJL+c
+         mNUPQJGvvSqau7HMaSLc8W/DE9d9kxB5sGcf+VHrA4uzar+Ddmd1dfrVA7Uh+4M9r9T1
+         1RjJuuzni22ZyPEj4zi9XisraXRFu8s95J9pw3mc093kpn0jNhMgjd4ilSUYAv+p3xZu
+         nBCDNDVwVPUpuBp8BIucQtf/mjHdOY5A0mjyeCH3hKCQ65E9e1+gQuzysoeYamL9pRUM
+         kagxCCJeI+yXCE0DIKWxw3A+XYxMslI5LZlugh7ajNv7+9wy1NhfoMbp+716HEENZumI
+         hb9Q==
+X-Forwarded-Encrypted: i=1; AL+hErFWnfUtg6VXiILjSeZlDuH3ZFRnuKXn00Z6DKLwDaQZMas5Zxg06IBUEgAlpcqYSvfMdF+uBnYYgoV5srw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFld53IAulammTmAhi0HhGnOJo8BZlzT4iDQBjED6cTn3gmIuad
+	Z8DBvHXN3dVbNeQT3f1OyTSWeBfuGEa/YCfhhZc7iYhIbyHftpCgAem3
+X-Gm-Gg: AZFdTZc+P9hJRQ8eda0WrLUzAws8+jHBi2ZBtM+ilBjtt3BRgWYYXwQlTP+k+2SigRy
+	SOt4LVVc3rMyRB1Y+DvIJOXpisYDljhjPTtEqauNVUs4yoF9zty3gaYNS9X4/8JHGcZZ/2Hne0d
+	NDatOGjsSzxB7Eina5BH3qd1sN2R8YnWwcjKMlBrg+623KwAqMPPH5oiwuyTxh4U71tfedzqDN6
+	DS1zgrQ6LghzjyYxocT161gMT22PQuQKvuVHN5BtMlszLQWOmjz9ILA3gD0inShLzsBgPOr0pFs
+	aTf9wJB6ft1pDhk/l/mt95YOThIwFKtzGxugfWqWHp6yWsh/mfVQ8G1xOR2soHW4OaP3su2t1sL
+	AkZ+maHY2gJRwj0qPh6iKKBN4bSOXxyUD9EnlzG9fQ5DQYSB/mJofCXYURy3tXCDL1gtOvfWMaU
+	tvuxDOa3tLntenwwlRxy3wTqMAIyNgPvNIgH5l5cDWWAIKCKICxQuIbahmPkO2s78rcHdJrbUGx
+	4GPAMG6BHA4MM3tykSRXC/4AaxRH2J8SqsohNphOAnmWOfOWg+HAzxMMLY8Cv/AWTVsbyl4RW65
+	bswepUSIkFf5kTBP+RxMbSvJezL+sQElXg30JOnqgnQCmUKmsxp57wD1kRof/BsrQCECqHicMrV
+	PVQ==
+X-Received: by 2002:a05:701a:cc01:10b0:1b7:7f2d:b84f with SMTP id a92af1059eb24-1c9b6883c9dmr2613967c88.8.1797956563251;
+        Tue, 22 Dec 2026 08:22:43 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18dd03sm34838610c88.5.2026.12.22.08.22.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 08:22:42 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>
+Cc: Qu Wenruo <wqu@suse.com>,
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Hanxiang Xu <xuhx@hust.edu.cn>,
+	linux-btrfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] btrfs: annotate lockless accesses to the compression pool count
+Date: Tue, 22 Dec 2026 16:22:30 +0000
+Message-ID: <20261222162230.130548-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,204 +99,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH] drm/ast: Fix the DVO and RAMDAC enable writes in POST
-Content-Language: de-DE
-To: =?UTF-8?B?VHJ1bmcgTMOq?= <8@tle.id.au>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- Jocelyn Falempe <jfalempe@redhat.com>, Dave Airlie <airlied@redhat.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261222133045.18532-1-8@tle.id.au>
-From: Peter Schneider <pschneider1968@googlemail.com>
-In-Reply-To: <20261222133045.18532-1-8@tle.id.au>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Am 22.12.2026 um 14:30 schrieb Trung LÃª:
-> Commit a9fb41b5def8 ("drm/ast: Clear preserved bits from register output
-> value") made __ast_write8_i_masked() clear the bits of the output value
-> that are within preserve_mask. Before it, the value was OR-ed into the
-> register as a whole, and seven callers depend on that: their value lies
-> within the mask they pass, so they have not changed the register since.
-> 
-> - VGACRA3 is written with a mask of 0xcf and a value of 0x80 to enable
->    the DVO, in ast_2000_post(), ast_2100_post(), ast_2300_post(),
->    ast_2500_post() and ast_init_dvo(). Bit 7, the DVO enable, keeps its
->    old value.
-> - VGACRB6 is written with a mask of 0xff to enable the RAMDAC, in
->    ast_2000_set_def_ext_reg() and ast_2300_set_def_ext_reg(). The mask
->    preserves all of the register.
-> 
-> Pass masks that do not cover the bits to set. For VGACRA3 this is 0x4f,
-> which sets bit 7 and clears bits 5 and 4 as the code did before, and as
-> xf86-video-ast does with the same mask and value ("enable DVO,
-> single-edge"). For VGACRB6 it is the inverse of the value.
-> 
-> The writes are part of POST. The driver runs it at probe if VGA is not
-> enabled, at every probe of an AST2600 with ASTDP, and at every resume.
-> Nothing else in the driver sets the DVO enable, so a SIL164 transmitter,
-> or a DP501 with embedded firmware, is expected to get no signal after
-> POST. ast_2000_post() and ast_2100_post() can only reach the write at
-> resume: the chips they serve only detect a SIL164 when POST is not
-> needed at probe.
-> 
-> Tested on a Raptor Blackbird (AST2500, configured from the device
-> tree). VGA was disabled and the bits were cleared before loading the
-> driver, to make it run POST, and the registers were read back after it
-> had set a mode:
-> 
->                           VGACRA3   VGACRB6 & 0x24
->    v7.4                     0x08         0x00
->    v7.4 with this patch     0x88         0x24
-> 
-> With __ast_write8_i_masked() as it was before a9fb41b5def8, VGACRA3 is
-> 0x88 as well.
-> 
-> This covers ast_2500_post() and ast_2300_set_def_ext_reg(); the other
-> five writes are changed in the same way and are not tested. The
-> Blackbird's transmitter is an IT66121, for which the driver does not
-> enable the DVO, so the VGACRA3 values are from a driver changed to
-> select AST_TX_SIL164 for the test. The VGACRB6 values need no such
-> change. The effect on a display has not been observed: no machine with
-> a SIL164 was available.
-> 
-> Fixes: a9fb41b5def8 ("drm/ast: Clear preserved bits from register output value")
-> Cc: <stable@vger.kernel.org> # v6.12+
-> Signed-off-by: Trung Lê <8@tle.id.au>
-> ---
->   drivers/gpu/drm/ast/ast_2000.c  | 4 ++--
->   drivers/gpu/drm/ast/ast_2100.c  | 2 +-
->   drivers/gpu/drm/ast/ast_2300.c  | 4 ++--
->   drivers/gpu/drm/ast/ast_2500.c  | 2 +-
->   drivers/gpu/drm/ast/ast_dp501.c | 2 +-
->   5 files changed, 7 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/ast/ast_2000.c b/drivers/gpu/drm/ast/ast_2000.c
-> index 4cf951b3533d..9ba7a26c94ed 100644
-> --- a/drivers/gpu/drm/ast/ast_2000.c
-> +++ b/drivers/gpu/drm/ast/ast_2000.c
-> @@ -65,7 +65,7 @@ void ast_2000_set_def_ext_reg(struct ast_device *ast)
->   
->   	/* Enable RAMDAC for A1 */
->   	reg = 0x04;
-> -	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xb6, 0xff, reg);
-> +	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xb6, (u8)~reg, reg);
->   }
->   
->   static const struct ast_dramstruct ast2000_dram_table_data[] = {
-> @@ -139,7 +139,7 @@ int ast_2000_post(struct ast_device *ast)
->   	} else {
->   		if (ast->tx_chip == AST_TX_SIL164) {
->   			/* Enable DVO */
-> -			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
-> +			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
->   		}
->   	}
->   
-> diff --git a/drivers/gpu/drm/ast/ast_2100.c b/drivers/gpu/drm/ast/ast_2100.c
-> index 5cf8ad9c3446..6c73aecdc541 100644
-> --- a/drivers/gpu/drm/ast/ast_2100.c
-> +++ b/drivers/gpu/drm/ast/ast_2100.c
-> @@ -385,7 +385,7 @@ int ast_2100_post(struct ast_device *ast)
->   	} else {
->   		if (ast->tx_chip == AST_TX_SIL164) {
->   			/* Enable DVO */
-> -			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
-> +			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
->   		}
->   	}
->   
-> diff --git a/drivers/gpu/drm/ast/ast_2300.c b/drivers/gpu/drm/ast/ast_2300.c
-> index cbeac6990c27..1fcfd5be5ad9 100644
-> --- a/drivers/gpu/drm/ast/ast_2300.c
-> +++ b/drivers/gpu/drm/ast/ast_2300.c
-> @@ -69,7 +69,7 @@ void ast_2300_set_def_ext_reg(struct ast_device *ast)
->   	/* Enable RAMDAC for A1 */
->   	reg = 0x04;
->   	reg |= 0x20;
-> -	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xb6, 0xff, reg);
-> +	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xb6, (u8)~reg, reg);
->   }
->   
->   /* AST 2300 DRAM settings */
-> @@ -1320,7 +1320,7 @@ int ast_2300_post(struct ast_device *ast)
->   	} else {
->   		if (ast->tx_chip == AST_TX_SIL164) {
->   			/* Enable DVO */
-> -			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
-> +			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
->   		}
->   	}
->   
-> diff --git a/drivers/gpu/drm/ast/ast_2500.c b/drivers/gpu/drm/ast/ast_2500.c
-> index 03a67ec9684b..bafa31c0960d 100644
-> --- a/drivers/gpu/drm/ast/ast_2500.c
-> +++ b/drivers/gpu/drm/ast/ast_2500.c
-> @@ -566,7 +566,7 @@ int ast_2500_post(struct ast_device *ast)
->   	} else {
->   		if (ast->tx_chip == AST_TX_SIL164) {
->   			/* Enable DVO */
-> -			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
-> +			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
->   		}
->   	}
->   
-> diff --git a/drivers/gpu/drm/ast/ast_dp501.c b/drivers/gpu/drm/ast/ast_dp501.c
-> index 6d6ccfad1415..beb373c3e13a 100644
-> --- a/drivers/gpu/drm/ast/ast_dp501.c
-> +++ b/drivers/gpu/drm/ast/ast_dp501.c
-> @@ -408,7 +408,7 @@ static bool ast_init_dvo(struct ast_device *ast)
->   	ast_moutdwm(ast, AST_REG_SCU02C, scu02c);
->   
->   	/* Init VGA DVO Settings */
-> -	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
-> +	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
->   	return true;
->   }
->   
-> 
-> base-commit: 56077dbc85d0f998062d59b2ae44ca01bcfbe7d4
+btrfs_compr_pool_count() and the early check in btrfs_compr_pool_scan()
+read compr_pool.count without compr_pool.lock. All updates of the count
+are done under the lock, but with plain accesses. KCSAN reports these
+pairs, for example:
 
+  BUG: KCSAN: data-race in btrfs_alloc_compr_folio / btrfs_compr_pool_scan
+  read to 0xffffffff89c243d8 of 4 bytes by task 1 on cpu 2:
+   btrfs_compr_pool_scan+0x4e/0x210 fs/btrfs/compression.c:160
+   do_shrink_slab+0x32a/0x6e0 mm/shrinker.c:452
+   shrink_slab+0x21c/0x9c0 mm/shrinker.c:683
+   drop_slab+0x107/0x1f0 mm/vmscan.c:506
+   drop_caches_sysctl_handler+0xdf/0x1b0 fs/drop_caches.c:68
+  read-write to 0xffffffff89c243d8 of 4 bytes by task 3090 on cpu 3:
+   btrfs_alloc_compr_folio+0x12f/0x160 fs/btrfs/compression.c:195
 
-I applied the patch on top of 7.4, built and boot-tested it, and I did not find any regressions on my system (2-socket 
-Ivy Bridge Xeon E5-2697v2 server, Asus Z9PE-D16 server mainboard with an onboard ASpeed AST2300 VGA chip with 16MB VRAM 
-and Asus ASMB6 BMC).
+The races are harmless. A stale value at worst makes one scan call
+return early, or take the lock and find the list empty.
 
-Working fine.
+The early check in btrfs_compr_pool_scan() is meant to be lockless.
+Read the count there with READ_ONCE(), as btrfs_compr_pool_count()
+already does, and update it with WRITE_ONCE() under the lock to pair
+with these lockless reads.
 
-Tested-by: Peter Schneider <pschneider1968@googlemail.com>
+Hanxiang Xu reported the race with KCSAN and a trigger module.
 
+Reported-by: Hanxiang Xu <xuhx@hust.edu.cn>
+Link: https://lore.kernel.org/all/4cbd7a1f.28fd9.1a1e983f1b1.Coremail.xuhx@hust.edu.cn/
+Suggested-by: Hanxiang Xu <xuhx@hust.edu.cn>
+Suggested-by: Qu Wenruo <wqu@suse.com>
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+---
+Changes in v2, after the review by Qu Wenruo:
+- Keep the zero check in btrfs_compr_pool_scan() lockless and use
+  READ_ONCE() there, instead of taking the lock.
+- Drop the Fixes: tag, as the races are harmless.
+- Use Link: instead of Closes: for the report.
+- New subject, as the patch now only annotates the accesses.
+v1: https://lore.kernel.org/all/20261221061840.880495-1-zhangjiayi1014@gmail.com/
 
-[    0.000000] Linux version 7.4.0+ (root@linus.localdomain) (gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for 
-Debian) 2.44) #1 SMP PREEMPT_DYNAMIC Tue Dec 22 16:39:29 CET 2026
-[    0.000000] Command line: BOOT_IMAGE=/boot/vmlinuz-7.4.0+ root=UUID=3842ebdd-e37f-4e4e-afd4-d7eb79b41984 ro quiet 
-intel_iommu=on iommu=pt vfio-pci.ids=10de:1201,10de:0e0c
+The race reproduces on v7.4-rc6 (292ac9b693fa) with the reporter's
+setup. Tested in QEMU with 8 vCPUs and a btrfs filesystem mounted with
+compress-force=zlib. The reporter's module calls
+btrfs_alloc_compr_folio() and btrfs_free_compr_folio() from four threads
+while drop_caches runs every 20 ms. In 900 seconds with KCSAN, the
+unpatched kernel gave 75 reports on compr_pool.count. With KCSAN and
+lockdep, the patched kernel gave no reports in 900 seconds, with 1.1
+million allocations and as many frees. Built with GCC 8.5 and W=1
+without new warnings.
 
-...
+AI tools assisted with the analysis, the code and the changelog.
 
-[   86.016072] ast 0000:0a:00.0: vgaarb: deactivate vga console
-[   86.017656] ast 0000:0a:00.0: Using P2A bridge for configuration
-[   86.017659] ast 0000:0a:00.0: AST 2300 detected
-[   86.017721] ast 0000:0a:00.0: [drm] Using analog VGA
-[   86.018017] ast 0000:0a:00.0: [drm] Registered 1 planes with drm panic
-[   86.030368] [drm] Initialized ast 0.1.0 for 0000:0a:00.0 on minor 0
-[   86.195022] fbcon: astdrmfb (fb0) is primary device
-[   86.290785] ast 0000:0a:00.0: [drm] fb0: astdrmfb frame buffer device
+ fs/btrfs/compression.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-
-
-Beste Grüße,
-Peter Schneider
-
+diff --git a/fs/btrfs/compression.c b/fs/btrfs/compression.c
+index ad90e14..60e187c 100644
+--- a/fs/btrfs/compression.c
++++ b/fs/btrfs/compression.c
+@@ -157,14 +157,14 @@ static unsigned long btrfs_compr_pool_scan(struct shrinker *sh, struct shrink_co
+ 	struct list_head *tmp, *next;
+ 	int freed;
+ 
+-	if (compr_pool.count == 0)
++	if (READ_ONCE(compr_pool.count) == 0)
+ 		return SHRINK_STOP;
+ 
+ 	/* For now, just simply drain the whole list. */
+ 	spin_lock(&compr_pool.lock);
+ 	list_splice_init(&compr_pool.list, &remove);
+ 	freed = compr_pool.count;
+-	compr_pool.count = 0;
++	WRITE_ONCE(compr_pool.count, 0);
+ 	spin_unlock(&compr_pool.lock);
+ 
+ 	list_for_each_safe(tmp, next, &remove) {
+@@ -192,7 +192,7 @@ struct folio *btrfs_alloc_compr_folio(struct btrfs_fs_info *fs_info, gfp_t gfp)
+ 	if (compr_pool.count > 0) {
+ 		folio = list_first_entry(&compr_pool.list, struct folio, lru);
+ 		list_del_init(&folio->lru);
+-		compr_pool.count--;
++		WRITE_ONCE(compr_pool.count, compr_pool.count - 1);
+ 	}
+ 	spin_unlock(&compr_pool.lock);
+ 
+@@ -216,7 +216,7 @@ void btrfs_free_compr_folio(struct folio *folio)
+ 		do_free = true;
+ 	} else {
+ 		list_add(&folio->lru, &compr_pool.list);
+-		compr_pool.count++;
++		WRITE_ONCE(compr_pool.count, compr_pool.count + 1);
+ 	}
+ 	spin_unlock(&compr_pool.lock);
+ 
 -- 
-Climb the mountain not to plant your flag, but to embrace the challenge,
-enjoy the air and behold the view. Climb it so you can see the world,
-not so the world can see you.                    -- David McCullough Jr.
+2.53.0
 
-OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
-Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
