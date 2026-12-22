@@ -1,101 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797976706;
-	b=wzh54vOVoyt8L2rRqI6hILwgcTPs0CUxGb1dmo7hM/cz0wppJLpbEnAPrKDM0AWgkHna
-	 LaT/rzjKSKpBsxOVmmYI6c3bbBIerVsqzAX9tdB0iSz3EW6royxKmrpielNRGscO2fTPd
-	 pM5v1Ov6i5sdrLVviXgGFCALjmm+ztvcRgnKRHTDj0hdvqV+LFj1XaW7ycXEHOMxF0Xx4
-	 lejWYMFnuYfOb252ENKjY8IBfimyYUxNz/VuYN6fjotZC//Za786DEyoHBzZIGQrUPcvm
-	 ZdlBbam7hleQJ9FYxQ8vp+H1PDKaYedflIxBt5XFxtx0DYDWgauwPVMtd0boxX1LJSA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976706;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nSRP56E2Wvufy+fYADamp8Sj8Nng+wzgRDUNjgcODsg=;
-	b=yWcFEGT2YOF8Md6Y0MA9hFaigbrHkyXzwS/yLX/KWORioIjjKwNT2si6UNH4AOCJFdjU
-	 pvPYTk/eWFTs9/qghlEsKm1qw2ryHhb2Cm2aTEBA3l5LGLAI5E6+DySs9bk5KnhmZKk4Z
-	 v2hQyh1LG7yDeYo+Ku741m8gERvN2wp0y5xovtZH1tL3drIV76/N//KK6zN7NbDMRXr0E
-	 ITXCfXuoem8agrraGI8mtZsC36lmAAtvHL/8DWuMiG4O7e1eBHF2zLfk/3scPcWALLPNP
-	 oeJOPcChWHd2EmnLlo2Mfo7AcJ2cuYVtg3668IPus9w2yJbD1sMQ0CH0YpIwimDHqvw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ew6hRrFB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
-Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797976715;
+	b=CGWJtk7rLCncyv14O4t0ZBHWJQLbkFrX6Z2lC2esS9tMjPnNAO+Z7+M0pftHDwxvJ08Y
+	 AZ8XDrgtPfZCBCgHCqZolsKlN3mjXEnlMuVR9d8/gk0rub+iPSQm+PiSl+yvXlBMPdRh2
+	 M/u8yHCH3yqQkebBTsVsrHojhNGkaLzaiwVl1LtESOBc8OhjTKhuAyToIpk6dTXB2+/gD
+	 UVHDOkWgw5wL3Mt3ZLkCpZhrPwynnXgGb4M/CVjhr3uZ7uA1Wpqb6UZ7MQ8EYUaeqONs8
+	 zKLoD8j/bIQJTDvccluUw3vKFexE1SaNCNr8nnYyyOFmTbAkZhhojYziclFR2xrJS8Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976715;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=h5xbcg7t0k3zW3dqfcpucrzMXxXRFunhN4+gZ8QnjuA=;
+	b=R/qyKUbsDXQ3vOwo6jD7yQzE21jcIXH8U+1jEJvMVnXwrsgJntIeofiqnezsxDcE4EVF
+	 iEfVXv0Ocf0ufRCDnbEVh7bMY1gA7rKZhMWl6sfZcLwgESS0zvb2yklaREvHcJUpw6mEg
+	 4vDBmtgl/zF9Xm46JBJhrsVC9KhZ8eo5IbtQ9K4nmp8uxRDJ2tIIL69/fCKqUVmO68n1G
+	 RChh6lyYg7NzA5dCGbfSox3Smws7bOtwMuSJfGSYAqnHuTkAVEoIHxgIJdrEfB+dtVoE9
+	 guQIEkZHrX/Vl+6C/mWXyxV8EfXRxohN6bnbn5d8dRdub0IQQgJWgjCwQey/ilLmtRg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=qRHAYJsN;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40DE5606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:58:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40DE5606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7785A606A334
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:58:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7785A606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ew6hRrFB
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c5c2c93c16so206838e87.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:58:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797976704; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CNCaL6G/kPTOTRS36CA9MZyFMwwke8L4JykGNrqG4IhoBxXKnQlXnBPmO2OJ6Y1HQh
-         z7Bn9MEG4L5eEbfUhSl4HFWh/MCxHOZDntiS/05y417FPBwMxVEqPL8kgHvB/gfcSQ9+
-         vk/oT1E3icY33FqPSurRwS5j1lVyjjvTRJzPcn9cus6TT7MB47gYq+VMXB9jI3f3o54y
-         bPhx68rEVf2bZYF4aRZnVqK8AsZg5Czp9BkLNFDXEV5EyP4CjP7S9Pgg9nba4u9C3oXX
-         kWtpKf8SGgYZ3NeC+AmAv3vCB+mLv+LW0NFMrgYsnOh64RHs+AsTVEzlSw/PadMwxFjC
-         ssOQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nSRP56E2Wvufy+fYADamp8Sj8Nng+wzgRDUNjgcODsg=;
-        fh=g/DDIASo7COiUFFvv5r51Ss2venlpDNwsXQCiN7tcug=;
-        b=F2Gdj1i34/dd2xXRP67oQD1u+83xKvsw37wuJsNd6TYmPDG0HnKsf9lZLHAeV6uWUV
-         /beePDo740sp/CMtGJ/R6+E3iEZTch1la8TnBWop1ueU1WANcvQq0k0N6hdH3hwk4Xc1
-         DXTnyt8T6oBNV5HNDmj1NY3yktdd6d406xoksLCY/77Lp9C00Q55zDCuPdTexqA/a0IQ
-         eohm4sdg+mSQN/uXmGBj6+JcsktW8wlnuZuQorzgAW4mY7d48sqLVOxqybmezH20YZYC
-         63l26R7FxJzPSkTCwB7lvhic4y7wonszQHDwdawzeXmzMBowmi3aNVvFSQeasX2l2R+y
-         YKtQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797976704; x=1798581504; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nSRP56E2Wvufy+fYADamp8Sj8Nng+wzgRDUNjgcODsg=;
-        b=Ew6hRrFBhq815aG4D7P0XHbCG5oVEdo+2UJKXjv4kxs0dC3o6wmE8H8YQvlM7T+hII
-         kfCCTjVmJ/nEXBD4bX5MaxBacvwtVeX/UUFTDuJKJMG2yPSIxFX/DunIXH5epY1wCoin
-         CDuXf4HwsvVg3F9iKqBknqE4i9Shiv5FraoZudqdrZX9g9iBsKOUcvgW0eHHfYC1gWsC
-         1Mg0hye/tVOx/QHjOXrUPXUlQDtXgLzP+STNAsrZ5Re1fUraaiyXajQ1kSoAy19iqGuX
-         mGjj2E2YQfrYU8VtEA16Oe3ZSR2I+3Z6ZFZ61SGjWzh+1FAuKyqpeySj9z5bqhgFLs5+
-         g7iA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797976704; x=1798581504;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nSRP56E2Wvufy+fYADamp8Sj8Nng+wzgRDUNjgcODsg=;
-        b=htxEilHKB8N9GpN2yFCYxxvIyuVJOXsmhhPPqrtQtA40nepQLN8fQ31Glm440Onc9T
-         azVLpyTaV7rsyqjjpZVcWgde/fyKO1mnMMXCwHOZFhFEuX5cPwbekn1FmS9LcXcz4WVP
-         B7sZMskf6EeBecmOX8l7rQEAqtfMXXZ5JFcJ5iORHoO7bHXybxNfgMFDePKGDF9f4YhB
-         dE6RiA/Ru01Q8TQT4R3Blv81cshXp6iiV8eiy/edeqUhuUVGQnTbQ6w2HfFKC3ot1H1b
-         vxCcpW2/+elbH9y0rUa4M/a+lIYz0hYsP8j0bdcUtJx4has6smz6Lakfl3zqMpgaFeO1
-         JiVA==
-X-Forwarded-Encrypted: i=1; AL+hErHWNDv4sdPLX/3ycjjwrw+tCqU4G09y77C+GEtUdoCCf8QsDdol6PcNeVzzXWDV1/E/8oVAZkIipAjZmww=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH18SatjGAVfUxqVl6TgTvAQVYRCVR2KiADm8kcYs6YrPOcSpXS
-	7KS/tMD5/dmQVOvUEOL+M7uCvlPPFRTmeSB+Vo3tlPpUOctWNBEePWNn1x6X/etIj29V6f/GUhH
-	NFBs5IY07c1COKdx16drFWW+MoR63gMs=
-X-Gm-Gg: AZFdTZfdfxoRb/dkUHz+wRmdn7k7sTwtG5Bhqgz90meuosbgqc8+ws8Mgv50x4mrKXE
-	MtODXUExvQCahruEMTRbp/6KinAMW75fAGBzEbkFdq328TGZ9hXdnUndEf2XC4sFwF8h32l1u1r
-	NBYKuZe8q/V/VFy6c7xnf8l+4InadBla//UtjB3yb1nqRg6eSuPp+HhLd/nLkS2TtRh1cdO73wG
-	TBPZXlDPfEhL4aL5cQh1+R/pz63n/tFa9MTDVSUi1tXnSA5Mn9nsAhVIAjXv3P2D2CtNWd6OgPp
-	7YppOfhtTkmBC8CWksdkuyLNz4AEm3pDIjYl5/eURVc2VA6RIKBKezL8n9mb5a5CVdsAZ7pSFrW
-	sSPaYNMEWFUeWnVvunVqI27RIbzKiRM0qKuXnqBRmBqL+ZOMPMdfN7PGJx0rbT8neGXyVmwtuG3
-	tyGeQ=
-X-Received: by 2002:a05:6512:2286:b0:5c3:35fb:5679 with SMTP id
- 2adb3069b0e04-5c5a3d06b04mr658697e87.37.1797976704296; Tue, 22 Dec 2026
- 13:58:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=qRHAYJsN
+Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
+	by cmsmtp with ESMTPS
+	id g4ybxWaFDyb4Yg7sRxqhi5; Tue, 22 Dec 2026 21:58:35 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id g7sQxX0nSI1BWg7sQxPKhl; Tue, 22 Dec 2026 21:58:35 +0000
+X-Authority-Analysis: v=2.4 cv=a8Yw9VSF c=1 sm=1 tr=0 ts=6b2af28b
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=pGLkceISAAAA:8 a=bC-a23v3AAAA:8 a=_jlGtV7tAAAA:8 a=FlgjHuZR7zT5IdP5zA0A:9
+ a=CjuIK1q_8ugA:10 a=-FEs8UIgK8oA:10 a=FO4_E8m0qiDe52t0p3_H:22
+ a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=h5xbcg7t0k3zW3dqfcpucrzMXxXRFunhN4+gZ8QnjuA=; b=qRHAYJsNEWxMMFBUReQb2SPetn
+	2p/4aypzPdMcGQuQN+wd1fGAQY7hFTaTOJwyLl8deUtj+OrDWEtQyzxKVABjWucffFRA+kv0eSdr5
+	MerJIqqiFqwWsZTfCz2wzAS/NlTUzTrsZriNTWJp3/vdXPuXLRvxPTdBoo6WE5dOCtvpT6uOGfPNX
+	h3tsaFfJkfBZXM7i2w8t834OPcFTmLlUFBCHigUllduPSHDnMyFPd3cEay6xj0LnY8DdA2s2Z39Em
+	XSuFRYHtsDaQ+vRZcCmOlsoHnQgcnY1uyX1y1OMGZDRWyk3T701Y//RXh2gAz04YovN6MrMRx7j9D
+	SAdrlxdQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:39560 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xg7sQ-00000000QQK-1Fi5;
+	Wed, 23 Dec 2026 03:28:34 +0530
+Date: Tue, 22 Dec 2026 13:58:33 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Sasha Levin <sashal@kernel.org>
+Cc: patches@lists.linux.dev, stable@vger.kernel.org,
+	Qian Xiao <heyheyco@gmail.com>, jdelvare@suse.com, corbet@lwn.net,
+	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH AUTOSEL 7.3-6.1] hwmon: (asus_wmi_sensors) Reword BIOS
+ upgrade advice
+Message-ID: <a2571f4f-bdf8-4b08-b3a5-32084837f01a@roeck-us.net>
+References: <20261221171316.1184659-1-sashal@kernel.org>
+ <20261221171316.1184659-680-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,73 +87,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221064238.7333-1-kanchanapsridhar2026@gmail.com>
- <ayq3lrKLGJKSF6eq@google.com> <CACpmpofnM+VO8U6XbusUmezbbW7hi4Qz1TQnmTGPMbu1OTpRrw@mail.gmail.com>
- <CACpmpof3GSNBFZm03wOGsPh16cspDrTmqq1tt0XNgiC+Cf-EAA@mail.gmail.com>
- <CAO9r8zPnMrOodssRw2vw6DLW5R1S6sKOxan3g-ms3SOR=fEXyg@mail.gmail.com>
- <CACpmpoewrx1gjBJCJXk9-cYCuuUAZhKKcz_qGAzX3D6NaQ6ODA@mail.gmail.com> <CAO9r8zMAvxY50wEv9BRNGvTS6-+izXtA1DxVRE3LJKPrc5_xrA@mail.gmail.com>
-In-Reply-To: <CAO9r8zMAvxY50wEv9BRNGvTS6-+izXtA1DxVRE3LJKPrc5_xrA@mail.gmail.com>
-From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Date: Tue, 22 Dec 2026 13:58:10 -0800
-X-Gm-Features: Aa3M54qFPPkO2Q_FniiPGebSyLJY9heBnOqNMB2Y4Cz2OVHj9rS7-KTQjMeHBrM
-Message-ID: <CACpmpod2KGWfbiVc0vSWunuE4yzVpwMxn0F62MzaQ3hheYHUuQ@mail.gmail.com>
-Subject: Re: [PATCH v8 00/10] Batched zswap_store() framework with compression batching
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
-	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
-	davem@davemloft.net, linux-crypto@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
-	senozhatsky@chromium.org, baohua@kernel.org, 
-	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221171316.1184659-680-sashal@kernel.org>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xg7sQ-00000000QQK-1Fi5
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:39560
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 31
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfHEoJC9fny5XmV+gMRPV2Y6M3kaC5xklGDq4x6OkCG567ygXmK+t/YXPbuJNzR7Qmw52yCSnNCvSOO8QC5XFgxajYHGbWN4TdqBaMmE9w9yaBq8MUvEy
+ ZPdW473fkyGLcCMHS19gCFf70/Rp//H6s5Y5ZrDGiM+rGjXC8rPgz68KaWueVPFzYVFg9E+6joO2YjvVLltnU1zi8UTsGENru197o8p0s+yLeYsuvmFIbgOy
 
-On Tue, Dec 22, 2026 at 1:37=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> wrot=
-e:
->
-> > > > > Hi Yosry,
-> > > > >
-> > > > > Thanks for sharing this. A quick observation: there is a signific=
-ant
-> > > > > slowdown in base metrics, as compared to what I see. Are you fixi=
-ng
-> > > > > the CPU frequency, if so, can you share the frequency at which th=
-e
-> > > > > cores are running?
-> > >
-> > > CPU frequency was not fixed. I am not sure I have access to change CP=
-U
-> > > frequency on the host, it appears to be firmware-managed. I am not
-> > > sure if fixing CPU frequency would be representative of real setups.
-> >
-> > That explains it. For performance benchmarking, the gold standard** is
-> > to do all the following to generate reliable apples-to-apples data
-> > comparisons
->
-> I don't think people usually do this for performance tests, at least
-> not people sending patches to MM, but I might be wrong. I also don't
-> have more time to spend on this. I did reproduce (minor) improvements
-> in sys time with your series, but they came from patch 2. I don't
-> expect this to be different with CPU frequency fixing.
->
-> I won't discuss this any further. Drop patches 5-8 if you want to make
-> progress here.
+On Mon, Dec 21, 2026 at 11:59:55AM -0500, Sasha Levin wrote:
+> From: Qian Xiao <heyheyco@gmail.com>
+> 
+> [ Upstream commit 58d7d43e48044642d22c4c7afc4c5b99103dd684 ]
+> 
+> The Known Issues section suggests that upgrading to a BIOS with WMI
+> method version two or greater should rectify the problem. However, the
+> driver refuses to bind when the BIOS reports a version below two, so
+> every system using the driver already meets that condition and the
+> advice does not help.
+> 
+> Instead, suggest that upgrading to a more recent BIOS version might
+> help. While at it, fix a typo in the preceding sentence.
+> 
+> Link: https://lore.kernel.org/linux-hwmon/CAFGXJCm6ZWK0NsFhZ1_ycgYtTTT3nhqj9mose60t+Rrry1aPvw@mail.gmail.com/
+> Suggested-by: Guenter Roeck <linux@roeck-us.net>
+> Signed-off-by: Qian Xiao <heyheyco@gmail.com>
+> Link: https://patch.msgid.link/20261016163509.249020-1-heyheyco@gmail.com
+> Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-I don't think this is a logical or data-driven way to proceed, given
-that the v8 data I've posted is with a sound performance benchmarking
-methodology, whereas your data is generated from an unreliable
-performance validation methodology where CPU performance can vary
-unpredictably, which affects *everything* you are measuring here (for
-the reasons pointed out in my earlier response, based on the LLM's
-recommendations).
+I had previously asked for hwmon and watchdog subsystem patches to _not_
+be auto-selected for backports. Is there some formal way to request that ?
 
-I would like to get inputs from the other zswap/MM maintainers (Nhat,
-Johannes, Andrew). I would also like to understand if there are
-fundamental disagreements with my performance benchmarking
-methodology, as recommended by the LLM.
+Besides, I really don't see to point of backporting documentation changes.
 
-Andrew, are there published guidelines for performance benchmarking
-for MM patches?
-
-Thanks,
-Kanchana
+Guenter
