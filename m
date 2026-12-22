@@ -1,83 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797976715;
-	b=CGWJtk7rLCncyv14O4t0ZBHWJQLbkFrX6Z2lC2esS9tMjPnNAO+Z7+M0pftHDwxvJ08Y
-	 AZ8XDrgtPfZCBCgHCqZolsKlN3mjXEnlMuVR9d8/gk0rub+iPSQm+PiSl+yvXlBMPdRh2
-	 M/u8yHCH3yqQkebBTsVsrHojhNGkaLzaiwVl1LtESOBc8OhjTKhuAyToIpk6dTXB2+/gD
-	 UVHDOkWgw5wL3Mt3ZLkCpZhrPwynnXgGb4M/CVjhr3uZ7uA1Wpqb6UZ7MQ8EYUaeqONs8
-	 zKLoD8j/bIQJTDvccluUw3vKFexE1SaNCNr8nnYyyOFmTbAkZhhojYziclFR2xrJS8Q==
+	t=1797976728;
+	b=NeAbt9bMZD9oZbKC7/77xWN3RogIwQvuWfjdBDOpWyVmfgBJh+LN8QwiB39J3+L3qGYr
+	 lsXKSLy2LSpOhvn8GJOSg79d7ZZAz3GmvLOcRnKYEonI+OmTh6Ut1dd1Fe/nPxNKkhk+y
+	 xSP4tBLJAM58ypDppbDUxiFjN7SEpDtm1CgiVSg2nCzRlQDhLmT0HQpjo0Xl3Pddqd+PL
+	 V/rc8SqoqeVJ06nQbwpWaFy/k5xeYFOHmBkjQCMI/l2ef3P3nquqZNnVyIoD9OSFipLqe
+	 bQV/sx22rJ6+z6GrpcjsVg6J2YNIJlxIhCqmJBfH/dGa6eQuUMSQPw2cwtXCRylZOHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976715;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=h5xbcg7t0k3zW3dqfcpucrzMXxXRFunhN4+gZ8QnjuA=;
-	b=R/qyKUbsDXQ3vOwo6jD7yQzE21jcIXH8U+1jEJvMVnXwrsgJntIeofiqnezsxDcE4EVF
-	 iEfVXv0Ocf0ufRCDnbEVh7bMY1gA7rKZhMWl6sfZcLwgESS0zvb2yklaREvHcJUpw6mEg
-	 4vDBmtgl/zF9Xm46JBJhrsVC9KhZ8eo5IbtQ9K4nmp8uxRDJ2tIIL69/fCKqUVmO68n1G
-	 RChh6lyYg7NzA5dCGbfSox3Smws7bOtwMuSJfGSYAqnHuTkAVEoIHxgIJdrEfB+dtVoE9
-	 guQIEkZHrX/Vl+6C/mWXyxV8EfXRxohN6bnbn5d8dRdub0IQQgJWgjCwQey/ilLmtRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976728;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
+	 Message-ID:MIME-Version:Content-Type;
+	bh=wS9Ni/THMQH8oLZitH8xZl+mudP1aYQhRW37mdCs9/0=;
+	b=YCRCI7nx6cccvOObkpo4RozgOtckFKJG/NfXWoT246K/u5Rubel6IlEJ+tZAGugOo07q
+	 uy2L1y7SyspW2z9/mDOMBK6fwYJDkwIuLDiuhlshifkPJqTiUf2JfwAQBpWlOD1VfLmGl
+	 kg75ON9YXmio2CjuvHh4YN8Os3OiHpFZShs4PaZuIWjRSK9w493LQsgGPBHr5Xq0lUkS2
+	 +P2FhBa3/5vLmjxxDnA3MaF5hAGG20E2u5RbJhdYGhyGr/EZD7DdP7v0N9GnSBtwJuXSf
+	 r3mz6hapX3llmDdxiMvc+HwnaU44ObNMIFSqIUhknq6u+x3hmzzWJ8tPZF/FC+v3y5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=qRHAYJsN;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YAY839f2;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XT9vpgRi;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7785A606A334
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:58:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7785A606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8850C606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:58:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8850C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=qRHAYJsN
-Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
-	by cmsmtp with ESMTPS
-	id g4ybxWaFDyb4Yg7sRxqhi5; Tue, 22 Dec 2026 21:58:35 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id g7sQxX0nSI1BWg7sQxPKhl; Tue, 22 Dec 2026 21:58:35 +0000
-X-Authority-Analysis: v=2.4 cv=a8Yw9VSF c=1 sm=1 tr=0 ts=6b2af28b
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=bC-a23v3AAAA:8 a=_jlGtV7tAAAA:8 a=FlgjHuZR7zT5IdP5zA0A:9
- a=CjuIK1q_8ugA:10 a=-FEs8UIgK8oA:10 a=FO4_E8m0qiDe52t0p3_H:22
- a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=h5xbcg7t0k3zW3dqfcpucrzMXxXRFunhN4+gZ8QnjuA=; b=qRHAYJsNEWxMMFBUReQb2SPetn
-	2p/4aypzPdMcGQuQN+wd1fGAQY7hFTaTOJwyLl8deUtj+OrDWEtQyzxKVABjWucffFRA+kv0eSdr5
-	MerJIqqiFqwWsZTfCz2wzAS/NlTUzTrsZriNTWJp3/vdXPuXLRvxPTdBoo6WE5dOCtvpT6uOGfPNX
-	h3tsaFfJkfBZXM7i2w8t834OPcFTmLlUFBCHigUllduPSHDnMyFPd3cEay6xj0LnY8DdA2s2Z39Em
-	XSuFRYHtsDaQ+vRZcCmOlsoHnQgcnY1uyX1y1OMGZDRWyk3T701Y//RXh2gAz04YovN6MrMRx7j9D
-	SAdrlxdQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:39560 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xg7sQ-00000000QQK-1Fi5;
-	Wed, 23 Dec 2026 03:28:34 +0530
-Date: Tue, 22 Dec 2026 13:58:33 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Sasha Levin <sashal@kernel.org>
-Cc: patches@lists.linux.dev, stable@vger.kernel.org,
-	Qian Xiao <heyheyco@gmail.com>, jdelvare@suse.com, corbet@lwn.net,
-	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3-6.1] hwmon: (asus_wmi_sensors) Reword BIOS
- upgrade advice
-Message-ID: <a2571f4f-bdf8-4b08-b3a5-32084837f01a@roeck-us.net>
-References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-680-sashal@kernel.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YAY839f2;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XT9vpgRi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797976726;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wS9Ni/THMQH8oLZitH8xZl+mudP1aYQhRW37mdCs9/0=;
+	b=YAY839f2uTLHnCsbylXpBPp5h1qv83BmseHnFLTg5tgzueNQu6f08TrewVe0cG8LF6Iv9h
+	KUgGlaT98zUsseXaU3lRHvjGCTiKIWOGQ3R0EeRObK9vGNnwqBzFvtqnsUmf8wqpGUJ3O0
+	QkEBeF6tbQi405qvS5/6+5yoCh8p0LE=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-438-DwvymYwdPcSlksNp6ad9uA-1; Tue, 22 Dec 2026 21:58:44 +0000
+X-MC-Unique: DwvymYwdPcSlksNp6ad9uA-1
+X-Mimecast-MFC-AGG-ID: DwvymYwdPcSlksNp6ad9uA_1797976724
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a17741243eso7971835e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:58:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797976723; x=1798581523; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wS9Ni/THMQH8oLZitH8xZl+mudP1aYQhRW37mdCs9/0=;
+        b=XT9vpgRiz37r6r++9bjGH0f+s/m1IYWWMcSZ27y0namj0cd4A+pXsY3x21pnQ0ECh9
+         lSIgeh6XYhN0ap66BBLYfk7DfwxRZLdMxszqhErWSu8xh5Cmgrl7ObGw0mHMz12k9AIn
+         sPwGo5Tw2WDLQIuowT7HhrZKlwOk8cZSwAIWT4Jeeb6E9XnvpD5T+8x3H+oxn3K2XM+S
+         CXRv6fSvNnl9fCjEQ6+b1PQPqQGsKfRbdUnN+O4NXehhFm5c8j9p2uZD8H34iOo1ixCh
+         DO2/Uj9zzIyx2n2d0EGiayK4N5vHj1QAdhsdHJm9zBqs7E9GUP6XiHbpR9Nh40Yz586X
+         XVSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797976723; x=1798581523;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wS9Ni/THMQH8oLZitH8xZl+mudP1aYQhRW37mdCs9/0=;
+        b=OhdKO7xYWvLqFaM7KgczzldGWfyedv/5c9eqBGAHS88DXNyh4Yx0GZo0qv9Fyw8OJb
+         h8KFv5Xis3ix3IBto0x0c4HdoRuz5U7FjN+NEcOaHlHg0XznUD7+2Fd/GFQmunhApj0Q
+         hTtO3G5uUQgJPOxn7y3Y3bcIDfgSlT5dVO/9fNCrqSqdgAl1msWikBVPdLngTxDs3azJ
+         4i7PIKdfpkHcEcMFOlKX85Awghb1nXWbog2g3lKpdiBqlIi+H5ducvbtm0AAy7xJvd3b
+         D3Tx3uOIWpzLseABJpr45hTcxB5Bq3MAyyefsMokeO1FKP/scs6XSSchrQOWxaAnZfTH
+         6UMA==
+X-Forwarded-Encrypted: i=1; AL+hErEJsWz2hY6nyYsGpJkHK2kVSer9nO9XBcbP5CHu2sRhbMN4bMXLc8cFgYWfqfwmqd60727XHdYXL8jagNc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXufId5uXPxXfR+O/UT/+4hCE7z2Oa5JfijFJ5xcmedymI7VgJ
+	mqvBFpeIakTJNH790nML5414fMRVOudORJF2/qkVAq3geuCKMTBaAjbO5qVf+bnMzKEw1ygv63v
+	bcoiLtee8XdBeS9bdtc2tescB5rLoST4bqm7LIzXbvhPMfAiwtOTfz2oyD6KOYs2avw==
+X-Gm-Gg: AZFdTZeP8FaixPd3oJPIgFwZkItAJyFrqXzph7fm/53fYXVIhfrvcXAcn/vCh9GapMS
+	dxkFAlfjoXI7uYSgAUwW5pBVit/Aoofmip7JiQeWr6ptl1EB5Ta6rXdfN0FjAC1FgiU2Uj8y/f5
+	x3R2EpcsjLPXKqPFbhjCvaPnzqsXZfNnIw7I+GIGzrpI1UGJcGLLdwUJ+cskKRlasp6uq3+/nW1
+	o7Ym473RqWELPkocXC+wJ5ZUqcgdGO652qW60mJuvXKFySCucCX1EogBrJRLhfYYlkeSWvaKHZ1
+	WGvWM1D37v6RfqBDTAFeC593cSh8y54zeHz9o2Ppiz0hKHG5F/xkjs+0ZUTMjOBQo8g+MyG51CT
+	kqDAb1Nnv107Zs3B+p2FeB0BYkt3CL9xjqRZ57RHNzsYt7gunXQ79p/8Ulna9d1MVZHjAIcxYe9
+	ieSEptzYjlF9DNrOB6pU1A8i2/ioIeewTy/gGsIT1pzWpPdk46EA==
+X-Received: by 2002:a05:600c:a47:b0:4bd:b99b:cdc4 with SMTP id 5b1f17b1804b1-4bdcf85bd9cmr69063715e9.2.1797976723470;
+        Tue, 22 Dec 2026 13:58:43 -0800 (PST)
+X-Received: by 2002:a05:600c:a47:b0:4bd:b99b:cdc4 with SMTP id 5b1f17b1804b1-4bdcf85bd9cmr69063485e9.2.1797976723071;
+        Tue, 22 Dec 2026 13:58:43 -0800 (PST)
+Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdd83888d2sm7416595e9.4.2026.12.22.13.58.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 13:58:42 -0800 (PST)
+From: Javier Martinez Canillas <javierm@redhat.com>
+To: Fabio Piparo <holofermes@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David
+ Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Amit Barzilai
+ <amit.barzilai22@gmail.com>, Mario Limonciello
+ <mario.limonciello@amd.com>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Fabio Piparo <holofermes@gmail.com>
+Subject: Re: [PATCH v2 2/2] drm/ssd130x: Parameterize ssd132x family and fix
+ SSD1322 support
+In-Reply-To: <20261222145500.513462-3-holofermes@gmail.com>
+References: <20261222145500.513462-1-holofermes@gmail.com>
+ <20261222145500.513462-3-holofermes@gmail.com>
+Date: Tue, 22 Dec 2026 22:58:41 +0100
+Message-ID: <xlv1zetxm0z2.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,54 +121,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221171316.1184659-680-sashal@kernel.org>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xg7sQ-00000000QQK-1Fi5
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:39560
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 31
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfHEoJC9fny5XmV+gMRPV2Y6M3kaC5xklGDq4x6OkCG567ygXmK+t/YXPbuJNzR7Qmw52yCSnNCvSOO8QC5XFgxajYHGbWN4TdqBaMmE9w9yaBq8MUvEy
- ZPdW473fkyGLcCMHS19gCFf70/Rp//H6s5Y5ZrDGiM+rGjXC8rPgz68KaWueVPFzYVFg9E+6joO2YjvVLltnU1zi8UTsGENru197o8p0s+yLeYsuvmFIbgOy
+Content-Type: text/plain
 
-On Mon, Dec 21, 2026 at 11:59:55AM -0500, Sasha Levin wrote:
-> From: Qian Xiao <heyheyco@gmail.com>
-> 
-> [ Upstream commit 58d7d43e48044642d22c4c7afc4c5b99103dd684 ]
-> 
-> The Known Issues section suggests that upgrading to a BIOS with WMI
-> method version two or greater should rectify the problem. However, the
-> driver refuses to bind when the BIOS reports a version below two, so
-> every system using the driver already meets that condition and the
-> advice does not help.
-> 
-> Instead, suggest that upgrading to a more recent BIOS version might
-> help. While at it, fix a typo in the preceding sentence.
-> 
-> Link: https://lore.kernel.org/linux-hwmon/CAFGXJCm6ZWK0NsFhZ1_ycgYtTTT3nhqj9mose60t+Rrry1aPvw@mail.gmail.com/
-> Suggested-by: Guenter Roeck <linux@roeck-us.net>
-> Signed-off-by: Qian Xiao <heyheyco@gmail.com>
-> Link: https://patch.msgid.link/20261016163509.249020-1-heyheyco@gmail.com
-> Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fabio Piparo <holofermes@gmail.com> writes:
 
-I had previously asked for hwmon and watchdog subsystem patches to _not_
-be auto-selected for backports. Is there some formal way to request that ?
+> The SSD1322 has been in the match tables since commit fdd591e00a9c
+> ("drm/ssd130x: Add support for the SSD132x OLED controller family") as
+> a member of the ssd132x family, which was brought up on an SSD1327. The
+> two controllers share the 4-bit grayscale pixel format and many opcodes,
+> but the ssd132x path cannot produce an image on an SSD1322:
+>
+> - Command parameters travel on the data path, as on the SSD1351.
+> - Several opcodes differ (display normal, multiplex ratio, contrast,
+>   and precharge voltage).
+> - Each column address covers four Segments instead of two, pixel data
+>   requires a Write RAM command (0x5c), and pixel pairs pack
+>   high-nibble first.
+>
+> Keep the SSD1322 in SSD132X_FAMILY, parameterize the shared ssd132x
+> helpers through struct ssd130x_deviceinfo (keeping buffer sizing, pitch,
+> and packing at two pixels per byte), apply col_offset to the column
+> ranges, and add SSD1322 init and contrast helpers.
+>
+> The init sequence follows the Newhaven NHD-3.12-25664UCW2 datasheet,
+> including its analog settings for the module, with the default display
+> clock set in device_info, contrast applied through
+> ssd1322_set_contrast(), and dual COM line mode enabled only up to 64
+> rows per the datasheet.
+>
+> Signed-off-by: Fabio Piparo <holofermes@gmail.com>
+> ---
 
-Besides, I really don't see to point of backporting documentation changes.
+Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
 
-Guenter
+-- 
+Best regards,
+
+Javier Martinez Canillas
+Core Platforms
+Red Hat
