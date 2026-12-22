@@ -1,87 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797975065;
-	b=ZbpFjD/3aBYsr7bdfouB0dOJvZ5d3ilFiXC6W6DcdYFEAuYWVtvJKMc10/+LaJFyxxEi
-	 iBBCrHhLJVcQ/j85pv/4PKjkStOHx+ZXYS04eVpJzceGtvlQuXpY3CseT1yybEoNe2G91
-	 ECNqtLeMuQ+AgffTLlHFeYiB7digjWHwL6ghOg38ai/g95ZiEXHRyWu8aQAxTAX7tmYr0
-	 QvPiuf+qFWs+Dv8NIXioHX7mgTmdfYcv3xoDHRUffq618rsvMlUYDKUmaGlbHCSU1554f
-	 FgeNkbEz0h18+3iVaYEhkWJUKh2BFF/JJ5EuIkrxVompF6RuzNf/oHarwpQKN5C1g9w==
+	t=1797975161;
+	b=o+PV3040hVAYvCg83X96QUuJi9inveNpLqOfuImKoHYvqiPM3qbrxxboM/8QRqBDu62P
+	 hiIeyUYOru2Mp2d1SPuCfcVPzWvKkUTM5TJ/xWbRQqzGQA9aOMcXfNOmXcD/UdLOU/WAl
+	 4MTW+antAW2SjOqlWT7D52BrINTNCe6sNr++K9xNGQT6Y8wdJcaOGm2hK8px32HkGrWBZ
+	 mFv8mri+K9co4DmV29qhe650eHQcE5Nc0/BkK669kom0o3aKHHHi/EDCHZEgFkBDEtzRk
+	 MuiwA901WszEBuE4HYU7G9AM9702KPWsRyQzvsVnQlQ/PjLDRCy8HEQ8M/fHau2nj8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975065;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
-	bh=9ZwevVLUBE2CU2lt0LtueYR2WrQPR4hmcnEFejO7xHo=;
-	b=lfWYZxVJW9j1LyZIjMc3rcZLTZAEhxA8xyTMz4bnI7/O3aceCk2CRvcaMzAPRoOHZdaM
-	 IDHccwexGZbylfiMu3/0Iwv2376JnRhv/pyAdaUspsdNmlwPqEN/OhE6aHnuoHbnfsVdP
-	 BI94kmw5v/IOJ8JRQbeBwFIeK/JjNXTDz5bELaSboYLD2WiWk1+hqMIQkqvCnifR1rdmi
-	 PrS65pcLdDuHirNEmftIOs7t/zkGo+mhpdPfCe65y4X5tbvsaJxPdYFPv3XBw2JFIuRB3
-	 qk9vJRvwWrHbn2beuEkmZbYtR5pkDBmsIm/PCDwBdcUnpZEAxWJPhZoeFb2RbdRe2Xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797975161;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=R2DBDvwmm8P8DL9hcVDw286Gwm0fWj9okRdAWstNbaQ=;
+	b=OfcxK9o/7E4EItpjF5Tc4uBr6SWh9TL8sp8XBMjcJEP1im7ddqbcPxxGwTb0qE8mJ4Kr
+	 qfspSK5gjSZtwDGt+iljG3MaB3IQXYOYqEwokcQ8+wAgprvknu+YeRe1BqO/JTn9coYCX
+	 u6rtQE2mavN+Lz+CYQc+dVsIhD9gg2E+04Y3N97suWzpG8TzPaB9UjxJavZoXtb7ehge/
+	 cp9lz/eLnlB1VPhZYG7KI5hNJa4X9DMr4DgwJYNXh18O02WZ4B8c6ahRG+3AdVH0hCtd4
+	 J41AUk/zIpLddhI6WoxZ0DnqeDMWpe6fO2OlR6QqYvu1gbEouie/lmj1+N2HhVJfuFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ebaz7q76;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=jq7iqJfm;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=K22cZbTJ;
+	arc=none smtp.remote-ip=202.12.124.147
+Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B6E606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:31:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8B6E606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1352606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:32:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1352606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ebaz7q76
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso745776f8f.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:31:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797975063; x=1798579863; darn=vger.kernel.org;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9ZwevVLUBE2CU2lt0LtueYR2WrQPR4hmcnEFejO7xHo=;
-        b=Ebaz7q76sx6o61p4QfLXbsovECvWkcwi/x/mA3eh83Mf8vhXJFoar0g3hewXifMB5M
-         /PupeZ0dvkPgB2xR7bkkmCI8S2WdSHSAk98Z/mIKTdNngOjzdeYns6OE0tc9KAEqi+6B
-         r1hUcK3Oq1kNvfz4tSjTsDem1fKDKwHf2FVw4ombe5TtjI722BO3WjH3bfyDKoncBLkL
-         Na7+dRB6+P5Pnw7Pffmi+tFMwRP+KOPmIdgq2yU5o73eg3JdZ3fsNi8GaucPEprIBRzu
-         1HlAP4ByCdCAcgcCG4FWxZcBdNkKgR+KxKFq95+xn34jNmtmBqAM4QKjC+EyxYHcwLzi
-         z1KQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797975063; x=1798579863;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9ZwevVLUBE2CU2lt0LtueYR2WrQPR4hmcnEFejO7xHo=;
-        b=ORFnvWmlFhxDpyrBrm5+76lYKH17k364hY4QziKz/b9tNN6RIQ1P5PMqSkiiOEm5XW
-         QSVMah4bR1y2jbRjT7/JtVlskUVT0ju71JloLC3PiWyd7XsJN25IQPR2n6Y8nXQyLqQG
-         YX5gk5r2TAdIKkytizQZ+r4OsYfKGDQpELp+P2GTRj+2MHqwWOqyKzC/o88JSrg8Kw1M
-         +b+YdGES2rL7t0M5Kx4iUK5+ehIVH1Czyq2XnxDfusVnq3wiiSuncm0B50GOpNNU32qe
-         V5J8IAaRk5BOya1Umf8Zx+eRiakxv6qxfe6ZLWBahyVSgNZ+MjVPPEHwmYESumGcI73v
-         6VSQ==
-X-Forwarded-Encrypted: i=1; AL+hErGShYlZj1BHKsdMcWES0A3zSs5IaanjiDJBJ2j4SuSJdpJc3z9Lf9cfmK/NZtCoYHIC9LeOm5bSDTnefyU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFzMOvzW3zKBTHDcHmeAhReK+BN1nt3t5lrPapLUBi/2XcY2Qw4
-	uXge9bhTdiS97i4CGZ2kuDJEvr4n1qYzLzkN8UKLl6ZleBzYITP4IpfqMnw2jlYFzOk=
-X-Gm-Gg: AZFdTZfMRizEJkyQiYlcTtbGAF64+LDHtT2+OU4Eel2vZAVnHsCUMT4BxzTO7f7/izv
-	HmhPcB0oehh798eGxteu4MmiwV8EnyfEbigSeXsecCjKycRUBV1JwARgnVnrIfR+NsoCrTsys3H
-	YYY42e6GCrN30dfz7RwihctUJyxyjWH9un26jizqUJoTElYvFcYJBq6y8wMnXvAJUQAuHVnXT1V
-	IO2wiGpOKZfwFD8+SrUWBd1MAmviCeA+gluoVqURndQltyx/3XRA5KwBjxhF0CMQi79nBsPPwMP
-	533ivhort2UaVeEkJcvo71b4rf4qhw+1qALDQujIOOodPNqJWuvASq+sbBXCOOzgXFXcUJ0c0s2
-	JCW08Cy1YQhpJjGXPNsmKcGM5Axi/aylq8FPBbE/y1KtKsj817kj32/7YQjeNLgQEB3v1T88Qjc
-	XVzKXfLTZSC+b8WnAbaL8LsFZ0ebdBWpJxIpXIL0QkP3Sk2FqL81Ksn5yIcJX+CgvLsOapu9Cf/
-	VLF58Zj1/3gebWOJ2TPKg+iV3tTI1dKvgoXAmv/RPo/YZ8ODYGaYQPQmC7k7Kko2CqJWKNQm590
-	cSqddvG/j7suv2N+6MG3S159cRzrb74I5ql98IWh/2t8YHbQCVPtNJ4oGYvtOVfkiPennh/LY7i
-	sqj8n2yV1OgqJIurVxQis59sOvwVQ4+CR6R4YzuyxHWNlw7VAW+A3r3gz+2yxfZWj5xtOg2QbsT
-	tgVNINMw7qsnMxYG9txtw9f8Dab+HMVBizAbFSuflnKkI1MvQUzx46mXirDyUIAYIhQW2+ylUuS
-	SfISSyBTJSjIWWqAlXVP3pEHR/NCwQ0ySZ98BpSm6I+nlinX08UQjWFlhOZHj+MCAc=
-X-Received: by 2002:a05:6000:144d:b0:4ef:69d9:46b5 with SMTP id ffacd0b85a97d-4effbcba456mr6046445f8f.18.1797975063290;
-        Tue, 22 Dec 2026 13:31:03 -0800 (PST)
-Received: from localhost (cmbg-19-b2-v4wan-170160-cust746.vm17.cable.virginm.net. [94.175.82.235])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm21526312f8f.58.2026.12.22.13.31.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 13:31:02 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=jq7iqJfm;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=K22cZbTJ
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.stl.internal (Postfix) with ESMTP id B36FC1D00051
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:32:39 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Tue, 22 Dec 2026 16:32:39 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797975150;
+	 x=1798061550; bh=R2DBDvwmm8P8DL9hcVDw286Gwm0fWj9okRdAWstNbaQ=; b=
+	jq7iqJfmgg73PWEK51UaELuZSdxL9TRWDkWoEMhvBdd1UOqeyubqffms+Bg4U6mJ
+	w+xkfmPMsjC5fUTaUOqQ1v87wWRJYZUTmsXPLU0c7yMVKuyncOrdOFDG7XTKOkSB
+	PEHqvdjN3U9rVRJut4jvniD9ubCJBVgjRoTp7TTLHHCd0AJdwUoZGmxQsYBT0eoh
+	uR66H3i9yZmCj8U3mMN4OH3VzLLTRGXt0mwd0lm4/hV1IGaRxp0t3VoMH9hfvWLn
+	fPMUNu3pEe/szXGVAw9dX/S9+6FMJMXpzR8rPncVvF+/4uA9cWf2CC48y0jxYW0z
+	ni6vHkZqkziQwKsPyNrxbg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797975150; x=
+	1798061550; bh=R2DBDvwmm8P8DL9hcVDw286Gwm0fWj9okRdAWstNbaQ=; b=K
+	22cZbTJPswJjPjqpUIS4U6pLhMpWPo6ic42BZwW3tuKbGx75NOjMvIz0Fne6dd6P
+	q7bQPe72MwjCm/BNITmXE7lvkmaxUoBUe9cVl5hlYGZqAyHKLOUGUG5l/yjhIKpz
+	wMtL3/Z+cq3CfD8IFn9jwgEB1Ad1eIvWqnfgYecJ0O1iHfm9iPa6IZt2aR4dgcCi
+	5FsndLVHw3/4oBWovxwdR1rm9jeOKdC6I71DnZ9LQj/UCjYGkFBV3GIFy5v5xUlc
+	5PrsJu2WhFfJ5y38KT8Pn7q8+B23IKFrll0Hu4XiCd6Kp0us4pG3NBdUWv/XVubZ
+	D6U7/Fnc985nJBN4bZ0gw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797975150; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:K+++gv3/BgSZ6kcDGf9kf0wv/gjlQ8hdtHGEQT9IaOQlpct
+	vUxE0yd7b/0Do8n0EqHNCgzWyxaCCVOMSyemzXUZNqdoFXzT8hKyhSZhWmm1Q/6E
+	M8VgUTPD4kU4ClkgBAKV2OyF7fDf8fYgPsodwcETGqwaXPKHP2gFhztkW291UQqi
+	KJg8lqVkSaGzQeQR3DKVFc4h1plrzTz0vqvDN533Z0CvyyKK0qFiBs0fwsi8xVIt
+	aSa1Zbi/4roYZbwiodM4r2NYB3fUylFHdQi/+UFlFHyIjTSBVUv+0csIR1RTRelr
+	K5cS6g6sBeh2v3bsTWzf83TKrVZzGpePck8txHg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:g6V7AhBWVGS0gYkWtEk9fmyCTi6jDU9vfsJvJ35rg/Y=:kP1Eewd/C4mV4jYy3+bImTfHhE9eJZed9pHFT8VOLME=;
+X-ME-Sender: <xms:Zuwqa6K1w1KRF9BIeWSune9sA4OE0hbhdjbGOwPTFOpVPbaLUFNzpw>
+    <xme:Zuwqa8-1attSxA1DJGX9gvpqhVBPO62wzbSpISpB1E7jp1tHngjL7n6zC9oA196lp
+    lZymu3h3LP-N6AipiGwYgY-XueJ9m-ng0S3bqv2JH7twAHvWjQ0bCw>
+X-ME-Proxy-Cause: dmFkZTG2SYKkNUEmuXHJbWiFxpUsXDvTdrBU93741nN2YeoHZgqB9WQ3X9w1riYD+H1Ih5
+    MRGQYy/k6wrtbY1+SO0xFNPFyB/jgMtlRB4kAwcPBZtXK9HLJHIWXHtfVDuCQXSUz7QpA4
+    cBtLsJNxK9XkCh5QWD4/FXjRCdwfgdvItSaYeNitrnMmuKgAJ9qvMPQLaNpW+rD47w/USk
+    881kA5ldND2JbV0kTMwm7zkdopLXXELXGsKHxUN6ldelUK5hUhffNSU28P5mPqbrRj3lzC
+    mDGcQi3FRpsAqtbzSGaVh0wX/wQjsxEGp3WMIVA0mdrMgGURmM6+rflosVYZ7xyFmlxUg5
+    8YgeHcP/XN69OzDQPwba52tjWAwTLmnYBBWeVPTZwny0CDhfTCDUy+hBrkx9U3Tqmvpv1H
+    FGsKAs9q9U5UocuWvL90NnTY02bMesFkwgJTDJgnOTEXDMF9jWHqH/JJlvGd5Y++crvsqZ
+    TZL4PbAo/VcyU6HoiPW3T8LJFCZF2rkZhnuNxVcqbpT5CBhNZFkP/L/QJxhhJO1VSS1g6q
+    qNNS2lj7Ay/4X9QArQTrBpqAN1OPw2dUJHxXmek0lBXBDaP/JfElpULetsFvpFWwCSu8yg
+    BouMBfhbpqC21KpDiT8kjRfqQCh9gW45shecCtfRV/MovK1Vp5j6YjRHjbCw
+X-ME-Proxy: <xmx:aOwqazNARBPXEBkJMGuU-hL0ZPCKH9OPPBAqwm_y7viEnrNyjFjtqA>
+    <xmx:aewqaziHdKKlcMqTtwGDwJRC1H8Gp_pjRBjiT5OHPB8VodFu-i6eoA>
+    <xmx:aewqa71qCylSoPLcAbAYY6qBpimJAp8idXIpbcwx8tDsldSUvnzZQw>
+    <xmx:aewqa4l-hOerAvF0J6SXWeMAmPpS4yTHSG1PK0KrU7GFJL8lwDlW6A>
+    <xmx:buwqa308V93Er08vM4FmI8Ce0JaTJm0ltsIZZN6S3--fb62owJA3AnIg>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 180DF32A009C; Tue, 22 Dec 2026 16:32:22 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,87 +114,75 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+X-ThreadId: AH7sH3nyAnZF
+Date: Tue, 22 Dec 2026 22:32:01 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Christophe Leroy" <chleroy@kernel.org>,
+ =?UTF-8?Q?Trung_L=C3=AA?= <8@tle.id.au>
+Cc: "Madhavan Srinivasan" <maddy@linux.ibm.com>,
+ "Michael Ellerman" <mpe@ellerman.id.au>,
+ "Nicholas Piggin" <npiggin@gmail.com>, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ "Shrikanth Hegde" <sshegde@linux.ibm.com>,
+ "Segher Boessenkool" <segher@kernel.crashing.org>,
+ "Julian Vetter" <julian@outer-limits.org>,
+ "Madalin Bucur" <madalin.bucur@nxp.com>,
+ "Sean Anderson" <sean.anderson@linux.dev>,
+ "Andrew Donnellan" <andrew+kernel@donnellan.id.au>
+Message-Id: <f32dbfd8-f1f2-4f79-96c8-c68cb56f3420@app.fastmail.com>
+In-Reply-To: <47c28667-09f9-457e-83cc-9ab53d863e4f@kernel.org>
+References: <aeec8edc-bff3-4d0c-8b9b-0e7b49852cf6@app.fastmail.com>
+ <20261222142045.21101-1-8@tle.id.au>
+ <47c28667-09f9-457e-83cc-9ab53d863e4f@kernel.org>
+Subject: Re: [PATCH 1/2] powerpc/io: Use machine word accesses in the I/O block
+ operations
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 21:31:00 +0000
-Message-Id: <DNRKYRZNTI68.IAQUFTSOUNUQ@linaro.org>
-From: "Alexey Klimov" <alexey.klimov@linaro.org>
-To: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>, "Thomas
- Turner" <tturner@lineageos.org>
-Cc: <linux-arm-kernel@lists.infradead.org>,
- <linux-samsung-soc@vger.kernel.org>, <linux-clk@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, "Sam Protsenko" <joe.skb7@gmail.com>,
- "Krzysztof Kozlowski" <krzk@kernel.org>, "Sylwester Nawrocki"
- <s.nawrocki@samsung.com>, "Chanwoo Choi" <cw00.choi@samsung.com>, "Peter
- Griffin" <peter.griffin@linaro.org>, "Alim Akhtar"
- <alim.akhtar@samsung.com>, "Stephen Boyd" <sboyd@kernel.org>, "Brian
- Masney" <bmasney+clk@redhat.com>, "Jerome Brunet"
- <jbrunet+clk@baylibre.com>
-Subject: Re: [PATCH] clk: samsung: exynos850: keep APM RTC PCLK always on
-X-Mailer: aerc 0.21.0
-References: <20261214-clk-exynos850-rtc-pclk-v1-1-fe2c5f437a2e@gmail.com>
- <DNL8NDTLARJN.2DZ1YYGP5MCD6@linaro.org>
- <20261216200820.3705962-2-tadilhusrev@gmail.com>
-In-Reply-To: <20261216200820.3705962-2-tadilhusrev@gmail.com>
 
-(adding Thomas to "To" list)
-
-On Wed Dec 16, 2026 at 8:08 PM GMT, Adil H=C3=BCsrev Tepe wrote:
-> Hi Alexey,
+On Tue, Dec 22, 2026, at 20:44, Christophe Leroy (CS GROUP) wrote:
+> Le 22/12/2026 =C3=A0 15:20, Trung L=C3=AA a =C3=A9crit=C2=A0:
+>> On Tue, Dec 22, 2026, Arnd Bergmann wrote:
+>>
+>>> Not sure about the reasoning here: EEH is only used on memcpy_fromio=
+()
+>>> but not the two write-only functions,
+>>=20
+>> You're right, that sentence is wrong as written. Only memcpy_fromio()
+>> goes through eeh_memcpy_fromio(), which looks at the last four bytes
+>> read for all-ones. That check could wrap a generic copy as well, so E=
+EH
+>> is not a reason. I'll fix the message.
+>>=20
+>>> and I'm don't see why powerpc would need an ieieo() here when the
+>>> other architectures do not need any serialization.
+>>=20
+>> Patch 2 removes the eieio between the reads for that reason. What this
+>> series keeps is the mb() at each end of the block, and I kept it
+>> because I could not convince myself that it can go, not because I know
+>> that it is needed.
 >
-> On Tue, 15 Dec 2026 10:35:54 +0000, Alexey Klimov wrote:
->> Well, I don't see any data that confirms that APM is Cortex-M based.
->> It looks like Cortex-M though.
+> According to kernel documentation, memcpy_fromio() are guarantied to=20
+> copy data in order, see=20
+> https://www.kernel.org/doc/html/latest/driver-api/device-io.html
 >
-> Agreed -- I don't have a documentary source for the core type either, jus=
-t
-> the look of the firmware. I'll drop the specific claim and call it "the A=
-PM
-> microcontroller" in v2 so the comment doesn't assert something I can't ba=
-ck
-> up.
->
->> How to reproduce this?
->> Or did you manage to pull ACPM logs somehow?
->
-> It's deterministic on the XCover5 (SM-G525F):
->
->   - Leave gout_rtc_pclk gated (the stock state once rtc-s3c has probed an=
-d
->     disabled its unused pclk). Then power up any of the APM's coprocessor
->     peers -- WLBT (easiest: bring up the Wi-Fi stack), GNSS, CP or CHUB -=
--
->     and the whole SoC warm-resets about a second later, every time.
->   - With gout_rtc_pclk marked CLK_IS_CRITICAL (this patch) it's gone: the
->     coprocessors power up and stay up, and the 1 s reset never happens.
+> So, unless we can make sure that this function is only used with guard=
+ed=20
+> memory, the eieio is needed to ensure ordering, no ?
 
-Nice findings. I am too far to bringup smth from that list now on
-WinLink board but I think Thomas already was playing with Wifi on A21s.
+The same document also mentions that with ioremap_wc() "The CPU may
+eorder operations as long as the result is consistent from the program=E2=
+=80=99s
+point of view.", which I think is the intention here and it is how
+things work on Arm today:
 
-Thomas, have you observed/reproduced this? (there is also v2 of this
-patch on the list)
+- using ioremap() and memcpy_{from,to}io(), you get guarded (powerpc)
+  or device (arm) memory and the accesses are strictly ordered
+  internally and no write-combining or prefetching.
+- using ioremap_wc(), you get a non-guarded (powerpc) or normal
+  uncached (arm) mapping, and you get the write-combining you
+  asked for.
 
-> I couldn't get the APM to emit a log over any channel, so for the "why" I
-> traced it statically in the ACPM firmware image instead. The routine the =
-APM
-> runs for a coprocessor MIF/power-grant request does an APB read of the RT=
-C
-> CURTICCNT register before it issues the PMU grant. With gout_rtc_pclk gat=
-ed
-> that APB access has no clock and never completes; the APM spins there wit=
-h no
-> fault reported and its watchdog warm-resets the SoC ~1 s later -- which l=
-ines
-> up exactly with the behaviour above. (That 1 s reset is in fact what I'd
-> first misread as a coprocessor-side fault.)
->
-> I'm happy to share the exact image offset / the register access off-list =
-if
-> that's useful for confirmation, or to fold a trimmed version of the above
-> into the commit message for v2.
+This may need some more clarification in that document though.
 
-Yes, that would be interesting and useful.
-
-Best regards,
-Alexey
+     Arnd
