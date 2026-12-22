@@ -1,88 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797948128;
-	b=H+fBTLlmbVl7YKU4D8JF6dWdO1QfwPuYFF38OZuLblut0RlnX/u+u/ZcxyKj91KcKizj
-	 J7Bo6IG3U+wCn68CWFSoCfS69QSTRyy7eiAi+gyqWHzxR3ItuDHO9N/tw9WlvjdMUezYW
-	 0ToXLr8ewZX16d3Wm7S01597oEzBHb6wJV8/NULYCJsjlUXGnOSNdfhJonuuS5DVgewiZ
-	 8KSau2lAlYGdm9B4y/qAtqI/KNLBmOqT6i8GjoJIFjLHmsZApfpEDORJyyALYCNMmbnw+
-	 ocKDV1C2icTc0K3rti4NOUMAmslHi2SxUO+Hwk7YGTiOeG6cmnGJG2bRtCV6qSRH/QA==
+	t=1797948152;
+	b=cnmXKXriMmaLwhYPu/oavIqVT9l5TgVIxoQqmtBRCuHrLKDEwLC17ts/ANYrL/2sK5Ft
+	 tgfA8C0Vqi6DsoayUyIuQQZNSfhDGrsBg9LKglgeDhNWdPlLYUU4dfnrOETlUbVh54XLt
+	 GdpOwzsNqQnuYtPsnM1Sa3ndj/VxJF76j4XRzgCGfyZ2XeudkcpG8cndVvlLHMWBQIpAY
+	 P6x/pSCQGJG4dkYRR0O1a/pwytj0xAjurZoVcPbcAEsGIXd/8wZvRORYdP5cwB3lCa6mz
+	 Ekgv4214Z5qwPwhXTR7fSdPhqbLrYoslPZEEQ/wLi2DvjtyfEdakdO6Y2sQzih0gXMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797948128;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XmdS6mddDDr8IdaHFQCW+3QkpDxPDBxL2Lc8GYQUOT4=;
-	b=dKYEn5W1kWjS8G5gXNUns/+pielcewlxOhUHYCjuaF8vv9R8Cb1BDkhFVjKOmLuXR+19
-	 jCnufnxIMHmPuIMfMeuo6pujkTnI+hktxijPGdKrPk/aBWDjndEkPNJBhy/DX7rcysw7N
-	 LrUaOGKbjgO3WRRMxIQS4kmDSVTKn8nYXvGb/EgAWcBqX4QN5pcam7UvwIO3jWWrFuaDg
-	 jEieK1NfIaOujt+979sFBtrS7a7K+30Khl+/VYkFmasUKlsY0weaaYOgoplXpky5YKS0l
-	 EhogqlyoIQPRPCKrg1vdVbmAHASEciH7Bu5RfZTdE+HjDngEBryhPqhZQqCe5eigF0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797948152;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=y97GCYb8APLWAtjBXh/XI0CyvS/wjbet4tqm7ThSsfE=;
+	b=SriZrvmDGqRz/lQ0qdktHrQ2CjnNUHKMXhwvJWz2QOf09bypS4H6Cw+vgoSAxk/MeGbt
+	 bx5t7JAHkl+Au2dgVMHyz5qLgj/55EH5q0takZSjwGpDWd1y9++WqehG5GV++1OsprScd
+	 dLIL4Jq6oZ7D2qvyzLHTA8qItnEVq0GOfmV9K/w2cYsmwmFPTA6rppMTLLaihrcRywgW4
+	 yvVXqaRYJmWhxc60m+9XcGFTw0Lmh3b7u4ckCcJpYS7UHMLX+sLNwS9GlWCTazQ6q2+/d
+	 lzaLvRJyFffjlOieE+lHhLHuZR6epwb4GnYogSwwViIbnuQl6XhQaX6tTMTFvbDBClg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=wNHXOa6H;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B636E606A336
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:02:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B636E606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=lNOH50c6;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C21CC606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:02:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C21CC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=wNHXOa6H
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so6102175e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:02:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1797948126; x=1798552926; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XmdS6mddDDr8IdaHFQCW+3QkpDxPDBxL2Lc8GYQUOT4=;
-        b=wNHXOa6He/5OiYnJp6KZePqV3B3Rcs3s1MyK8TaDLXcFogO0fKi9101TKmm7D71mTI
-         Mp0AhUwsh37TjbRJC5QlwiGZaQDfiQSdOIBo2ixWlEhEApqNbREE2hYwm2YIgNz8J5h8
-         UagEaOllbT3Y1W2dmZ4Orai0+N9uPfvYFwQk2NHB7Xbq8lyi9BvbhIEGUJxn34B7D7xw
-         4OgVxlrw2xeFGvloLVcKrf5MgPcBCgTAHX3ksWSLd2uPxAaO3Slqh7Ue5Fjdroaw4ra3
-         zdCRQ4C/2/MKtetNJ4vwp9veomJzfskLUY2auZZ2Q3DLoqSMGIZ3Tp/KhqSw1iH+Z7DH
-         /HLw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797948126; x=1798552926;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XmdS6mddDDr8IdaHFQCW+3QkpDxPDBxL2Lc8GYQUOT4=;
-        b=qyZRv8JtaSgyW0eyvA8wdmB30JqZAwiJxLFq7LAgxvbtCNFeYcdRHGDJpKKKSWk36Z
-         sp+7ZD1BYdS9uuQBVrubxla/nemhWX891GK4KhLDbY3+1BhDXMj/E4Aq4oc41aUyPsea
-         S3pxrklgg8NOxHgCKH43h+mOmxk1tisM1tTlKxhrSwKpQncWBtdBlTM/o5SC1TH7qB//
-         /ljZet+dmyxN717xydaGUe+tHyI+eORNyl3XW7d4ED+weiJIwmuSe8YkT/cGjNfzIOrU
-         eHd+JDq97ckkyoRAkXKfr6Ff/LnMWhxhVZhVZpBhRuK3kPS62DXzvtA0h+h2BmkICNeY
-         rF+Q==
-X-Forwarded-Encrypted: i=1; AL+hErHsbJW4TU/EbINbWisW2A9c7NYPgDZOaxIVghiODrXi2IwsZ4rDe2S5jmlIZvLLxwHJiqpO64pEoY0AhtQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uESrXD1usblulW3QBgZMWQdBJDjg0245IaMPzWbOKJJsclQz+Qv
-	73KceHkMffBru1oJYLeMQjpQcW1neBg94TGxjaGYTD/iMoy/QulvLY4=
-X-Gm-Gg: AZFdTZdXiH4PN2ZHAvFeUGoPwlTdJgZSasijk5bApXjXfWaUGsXuzbWegkEd0Nxphz7
-	w7F5WLdh/WsnF532389a7t+CHL0kOnlsSWBFHpNnRk4aZGod5Ee9/5cM9JAC90hjeANLdo3ISGa
-	jPzQP2c0xWSbBoK3xSQkcB5OF7bfMHMu8ysheC2hn1ODruyYNT+lG6rz86Oeun/rFkYHdJ3KpMz
-	6P5Ejs0pp9pZ4f60vzlANoVg77Wg3O/M+w7Ei7gkz9JhUIXK0oX3BDKeLurQGMijMU0yFm+WI6T
-	gNWsUMeGxEm0cQp8qFqEQ84baFgV4cszb0lveB5WCLmie8rTqOlbXPSAZTf2O0uLjECSJRCeBBi
-	lYTBTcUOuzxMEP+26OBTIS67YBWtthjFn9WMBy5P4nXiMAHDOi5wsXI1weae7N9d9ZeG3H9n0WU
-	BVn28vFW2J+D/+0jGgiuyUwClp6YEmVMp4BRS6rh0IIRZcALmnEjz6y6GIo/fu1a38XNp0UI+Z4
-	/bZWLRf7+EcpDrAyZAgsm46tE8GK4vauFbWWEO7EWVqkr6TlMNM/dvObwXNGOwWZTP20EFCR7kR
-	/8Q2dn/UM3+dCY8XxD6wzeMM7johP2KY9ghzU2dyr3VF81LSyCO3b37Xwyn6l4fT28/66QgjHF1
-	czDcRqATkD2s5jyxLuESviqw8
-X-Received: by 2002:a05:600c:a00f:b0:4bd:c852:6e34 with SMTP id 5b1f17b1804b1-4bdcf8c1cf5mr45601815e9.17.1797948124385;
-        Tue, 22 Dec 2026 06:02:04 -0800 (PST)
-Received: from [192.168.1.3] (p5b2b4a5a.dip0.t-ipconnect.de. [91.43.74.90])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102afe0sm237470475e9.6.2026.12.22.06.02.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 06:02:04 -0800 (PST)
-Message-ID: <e736ab00-81f9-4c1f-a6f8-8923658eca4d@googlemail.com>
-Date: Tue, 22 Dec 2026 15:02:02 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=lNOH50c6
+Received: from [192.168.1.10] (unknown [52.172.102.219])
+	by linux.microsoft.com (Postfix) with ESMTPSA id ECF5520B7167;
+	Tue, 22 Dec 2026 06:02:28 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com ECF5520B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797948150;
+	bh=y97GCYb8APLWAtjBXh/XI0CyvS/wjbet4tqm7ThSsfE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=lNOH50c6xJG8h+ju4UoWjpETxAOdfq2VXw7e3aG/OtPV7pmanTkwjL6jatfHk+tjt
+	 X/iIZSX/RWwcrpJU+4Fb31uUG7qrxy1h1Ar0ymrpTFhwRMcAdm4Cw47tAU2HBLsphW
+	 yUbNWZBT9VLID+gZH/FaoC5khrK0KN0Q+9JnPboY=
+Message-ID: <c2e76410-8fc2-494c-9fff-655dbcc6a920@linux.microsoft.com>
+Date: Tue, 22 Dec 2026 19:32:27 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,43 +53,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH 7.3 000/359] 7.3.11-rc1 review
-Content-Language: de-DE
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261221155105.993400613@linuxfoundation.org>
-From: Peter Schneider <pschneider1968@googlemail.com>
-In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] scripts/coccinelle: add check for cpuhp state name
+ suffixes
+To: Julia Lawall <julia.lawall@inria.fr>
+Cc: linux-kernel@vger.kernel.org, cocci@inria.fr, nicolas.palix@imag.fr,
+ srivatsa@csail.mit.edu, tglx@kernel.org, peterz@infraded.org
+References: <20261215071648.2139421-1-ptsm@linux.microsoft.com>
+ <b57bd4ae-79c9-a468-9d73-7ce4bf4f1228@inria.fr>
+Content-Language: en-US
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+In-Reply-To: <b57bd4ae-79c9-a468-9d73-7ce4bf4f1228@inria.fr>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-
-Am 21.12.2026 um 16:48 schrieb Greg Kroah-Hartman:
-> This is the start of the stable review cycle for the 7.3.11 release.
-> There are 359 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-
-Builds, boots and works on my 2-socket Ivy Bridge Xeon E5-2697v2 server. No dmesg oddities or regressions found.
-
-Tested-by: Peter Schneider <pschneider1968@googlemail.com>
+Content-Transfer-Encoding: 7bit
 
 
-Beste Grüße,
-Peter Schneider
 
--- 
-Climb the mountain not to plant your flag, but to embrace the challenge,
-enjoy the air and behold the view. Climb it so you can see the world,
-not so the world can see you.                    -- David McCullough Jr.
+On 15-12-2026 12:54, Julia Lawall wrote:
+> 
+> 
+> On Mon, 14 Dec 2026, Prasanna Kumar T S M wrote:
+> 
+>> CPU hotplug state names passed to cpuhp_setup_state*() are exposed via
+>> /sys/devices/system/cpu/hotplug/states. Several callers pass phase
+>> suffixes that do not match the cpuhp_state phase they register under.
+>>
+>> Add a Coccinelle report-mode script to flag mismatches between the
+>> registered enum cpuhp_state and the state name suffix.
+>>
+>> There are several cpuhp_setup_state*() callers intentionally use
+>> descriptive names (such as scs:scs_cache or x86/splitlock) without a
+>> :<phase> suffix. Flagging every name that lacks a phase suffix produces
+>> false-positive noise in make coccicheck. So restrict the check to names
+>> that end with a known phase suffix that conflicts with the registered
+>> cpuhp_state.
+>>
+>> Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+>> ---
+>> Changes in v2:
+>> 1. Expanded the function names instead of using regexp. With this
+>> change, the script completes in ~14 seconds while v1 took ~13 minutes in
+>> my setup.
+>> 2. Suffix ":offline" is also accepted when teardown callback is
+>> available and startup is not available.
+>>
+>>   scripts/coccinelle/api/cpuhp_state_name.cocci | 78 +++++++++++++++++++
+>>   1 file changed, 78 insertions(+)
+>>   create mode 100644 scripts/coccinelle/api/cpuhp_state_name.cocci
+>>
+>> diff --git a/scripts/coccinelle/api/cpuhp_state_name.cocci b/scripts/coccinelle/api/cpuhp_state_name.cocci
+>> new file mode 100644
+>> index 000000000000..82d6d4c614d7
+>> --- /dev/null
+>> +++ b/scripts/coccinelle/api/cpuhp_state_name.cocci
+>> @@ -0,0 +1,78 @@
+>> +// SPDX-License-Identifier: GPL-2.0-only
+>> +/// Check that CPU hotplug state names match their cpuhp_state phase.
+>> +//
+>> +// Confidence: Medium
+>> +// Options: --no-includes
+>> +
+>> +virtual report
+>> +
+>> +@r@
+>> +expression state, label, invoke, startup, teardown, multi;
+>> +position p;
+>> +@@
+>> +(
+>> +  cpuhp_setup_state@p(state, label, startup, teardown)
+>> +|
+>> +  cpuhp_setup_state_cpuslocked@p(state, label, startup, teardown)
+>> +|
+>> +  cpuhp_setup_state_nocalls@p(state, label, startup, teardown)
+>> +|
+>> +  cpuhp_setup_state_nocalls_cpuslocked@p(state, label, startup, teardown)
+>> +|
+>> +  cpuhp_setup_state_multi@p(state, label, startup, teardown)
+>> +|
+>> +  __cpuhp_setup_state@p(state, label, invoke, startup, teardown, multi)
+>> +|
+>> +  __cpuhp_setup_state_cpuslocked@p(state, label, invoke, startup, teardown, multi)
+>> +)
+>> +
+>> +@script:python depends on report@
+>> +state << r.state;
+>> +label << r.label;
+>> +startup << r.startup;
+>> +teardown << r.teardown;
+>> +p << r.p;
+>> +@@
+>> +PHASE_SUFFIXES = (
+>> +    ":prepare",
+>> +    ":dead",
+>> +    ":starting",
+>> +    ":dying",
+>> +    ":online",
+>> +    ":offline",
+>> +    ":predown",
+>> +)
+>> +
+>> +s = state.strip()
+>> +n = label.strip()
+>> +if n.startswith('"') and n.endswith('"'):
+>> +    n = n[1:-1]
+>> +    expected = None
+>> +    if s.endswith(("_PREPARE", "_PREP")):
+>> +        expected = (":prepare",)
+>> +    elif s == "CPUHP_BP_PREPARE_DYN":
+>> +        su = startup.strip()
+>> +        td = teardown.strip()
+>> +        if su == "NULL" and td != "NULL":
+>> +            expected = (":dead",)
+>> +        elif su != "NULL":
+>> +            expected = (":prepare",)
+>> +        else:
+>> +            expected = (":prepare", ":dead")
+>> +    elif s.endswith("_DEAD"):
+>> +        expected = (":dead",)
+>> +    elif s.endswith("_STARTING"):
+>> +        expected = (":starting",)
+>> +    elif s.endswith("_DYING"):
+>> +        expected = (":dying",)
+>> +    elif s.endswith("_ONLINE") or s == "CPUHP_AP_ONLINE_DYN":
+>> +        su = startup.strip()
+>> +        td = teardown.strip()
+>> +        if su == "NULL" and td != "NULL":
+>> +            expected = (":offline", ":online")
+>> +        else:
+>> +            expected = (":online",)
+>> +
+>> +    if expected and n.endswith(PHASE_SUFFIXES) and not n.endswith(expected):
+>> +        coccilib.report.print_report(p[0],
+>> +            f"WARNING: cpuhp state {s} uses name \"{n}\" (expected suffix {expected})")
+> 
+> Hello,
+> 
+> What is all of the python code doing?  In particular, I wonder why you
+> need to use python to check for NULL.  And can't you use regexps in the
+> matching rule to take care of the various endswiths, etc?
 
-OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
-Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
+Thanks for taking the time to look into this, much appreciated.
+
+Python is not required for NULL check, it is used for 
+coccilib.report.print_report in report mode. But Python is not strictly 
+required.
+
+I used regexps in v1, as Nicolas pointed out it was very slow. Moving 
+away from regexps led to 60x reduction in time required for running this 
+script.
+
+Is Python usage not preferred for this? If so, I can redo this. I would 
+like to understand whether this cocci check is useful.
+
+> Maybe you could provide some examples that illustrate what you are trying
+> to match and what are the tricky cases?
+> 
+> thanks,
+> julia
+
