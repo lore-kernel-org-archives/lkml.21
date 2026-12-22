@@ -1,59 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.241.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797919296;
-	b=GsHcSTP5u/hgcCORIeGKUzk8Pe1rgXHwTQeg5lB1Dus8z2kdKbZ9MKfmREqMzo4vwGI1
-	 h8ofEES5RcGr24sCEsve1HwDvYqNU9NrNePxIWnkBAXZH/1ZeiX0nT/mndPDXmQzur9dm
-	 TXkKZxnv+0e07dEtzDdTiPfEGHPM3Jt/ldifFDIsINb0/BblYER5d0VLUw7wJaSFlCZhu
-	 u/1SNfNZSgNReWldEqSCPoDu8/JiAD0AMJxMn675UvsP/4PL2NxYF/Cd9M0yN1JjJbKMn
-	 g2D2/bW9DSoJ25j//yncCUbmmRs7L0Ahdu8Fcvpc4EyYvrU9L1X9Y6IuaaF8cxL98VA==
+	t=1797919492;
+	b=V1BE4J5Tztu5z/K3rItrz6Xjgb4YKgh3DhlvryCn/9VJm8gAnarLf2twP1OebW4ONKph
+	 Ivz2c0hf+hIlGcrcYEDJrSe2QXxa08pTwUWOakN/L67pvEPwKoKfuPnxSFBWodyLwl7Bs
+	 mE2dZYNJhn05UxMkv8wyUQYOKHNIFvja1nR9dxPbTAH3P8nH1kkWvkQQTpUAsb1ShMxDj
+	 xFqBi0d3gJOMJOLOhvd7jaaGXbaG4BCItcmr1JX/p1h6zyHPBPDNwX8+bPBUgo23EBADL
+	 xWtqK0MNur9JW1cnQXBTQQnTOxIXAb7SoSGrREnzcK04gZosu2unaJkN0d3/22R8Dpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797919296;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=pamvFHF2B2t6JmdJRQjVKVRmkQsoiAXavTMn6ch4JOg=;
-	b=01Fhfe0fch/OFiJNX4bhXvu2r+g7oBtfXTkYxTk6mLPESI7DA0J5tYxk76p186ciDIGD
-	 H+vPCBHsJpIUQsIIvyKp5zuE8cRvU590yfYOoRO4A31TkHvZxbZmR7VGMop5gkc0wlJhh
-	 ASS0mNuluHCSws1wuv6QX/I8arnTGQQsOpmAzmq1Nk8KfGX2YZqRpivxWgN85MQbMSlCP
-	 WM3sBwMik5MYaGH03AnW1ppbDLHqbL5hRsvh/yX0GT4YEUzu5YaIC76ggaDWhFE9KrRbl
-	 J74lLLKOeeVudxTAwEyrAI1fjegEDwq3GbRJL9X7lG8onb6RkSrQhQom15Z/OAg+qow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797919492;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LUyIXd5N3C9JcIADJwsHxSP++3yFJ2knpf69/cI2IzA=;
+	b=CUbx/oh1N80opiyTwiHLZ6jRiur4eYosjJ7+GSTKctdDvNTWICCcjWl/tiCIcOzgY2i8
+	 xQZEeo76NytxBeID1VA/R028b8P027/3+XWYTfn2Lt6IDRaGBIfhUE4PaLmQPQ/kYLpF1
+	 TcHZnAh2CrprvFk9ZAM9TOkI6ZPwarTCNXWh6mpgU/VhxS7ccEmv1wLlMigKpxjlN9Kig
+	 YlTm+uD8v8T33s0Jv73uusqZtHa0eyFnVEZPgJGTRA2MFBk1w0b3RrbpQrkWjyDpfC+J9
+	 EdaQOorOz1ywWgDODGsoTG6mZdXNpFZU/GaQGAcaCNb2V3HXKFA6mRVpdSnqBBuuKbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b="ev/Fw9wv";
-	arc=none smtp.remote-ip=132.226.202.154
-Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 64894606A31A;
-	Tue, 22 Dec 2026 06:01:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64894606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=W52oa5zk;
+	arc=none smtp.remote-ip=106.10.241.166
+Received: from sonic306-46.consmr.mail.sg3.yahoo.com (sonic306-46.consmr.mail.sg3.yahoo.com [106.10.241.166])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D928606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D928606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ev/Fw9wv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=pamvFHF2B2t6JmdJRQjVKVRmkQsoiAXavTMn6ch4JOg=;
-	b=ev/Fw9wvgEYDtcHeo3xSjQCg2WIP+jqjN8r1qqZ93+mo1AmWCdOKBbRj/RzYx0
-	VI4hR6aPieLYsPy7jzul7v1R3mb7n3nHpXU6bQ4mE5c9BxRsT2/E7JQAKy7+ohMQ
-	mp6Wp+glHMIqfcoHg/cB446Y5dVKpXSg5HyhdQmQ1NKAw=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgDXhR05Eiprjg7AAA--.38443S2;
-	Tue, 22 Dec 2026 14:01:29 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wAXDl02Eiprd3QdAQ--.39195S2;
-	Tue, 22 Dec 2026 14:01:28 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Dongdong Hao <doubled@leap-io-kernel.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [BUG] scsi: leapraid: deadlock between adapter_reset_mutex and
- leapraid_clean_active_fw_evt()
-Date: Tue, 22 Dec 2026 14:01:26 +0800
-Message-ID: <179791928684.243262.12331260322423663305@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=W52oa5zk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797919489; bh=LUyIXd5N3C9JcIADJwsHxSP++3yFJ2knpf69/cI2IzA=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=W52oa5zkTy0Wa3b1lkB4VgzCUnil65atUX+at5s3dbrxPUCeqF3cHLHxDUmpIe5KlAPBwvpyxCP
+ OuCfcpcFhgGgOGPCUh18ePBfBakfQV/Mam2pCCFWzfYd2SV7FKHIzclGnPSx08JoOzCJXVAtEQw8l
+ E1yFXGwkntHZPRhHtqlNFI5B4f8tOXMqVUYc6C3hpvF6uPob5Kk0Tq5n5YC/aRZ/p22axSvKSSnnX
+ FpiYILrqEtc/GBtpjvEGqJVAn9cGS53GNUvCDJRmOrwYQthJ48iPBtOorFRoxwDgEMbaXVRISE/Hg
+ GvAJzzIVA5E+rKFHlJ/U5YBEgK3vrbLWMlyA==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797919489; bh=/VZ8iJf7cwBXPkyBbTomqdydzvT4US5ZgnxRFpsoYzR=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=tUdLmOPqnPt/n5DQuJkgUvAHlxR
+ cajywiHFZUz+90Vfox1iHHonVzjkulkTdiI3eI1jbJ8RxWbqVwyffbt9Yn0hKiQ3hq+3jSY9TGweX
+ f4286zw4ZClVv2y5Wshn43fPgSomg/dIpr3pqIeSs4SFoyqpV2x5XlQlksBP42tH/NgXlZ3PnJJgP
+ STbqxmE6iMKaiPpcMnwIHVDYCbL2iECBRlm38Gr+mFbBM7ORumgaqvlqlTxs46d8ojFO1RzL0Z/Zw
+ I1JhvAXUmveplmz65EPn8ZDTNy2vWrF8Ff4vjtP3PckmUDfN18dcqR2N2L6AprrVbD50wo2oNhIth
+ ipRZSWQ==
+X-YMail-OSG: EgKH2rEVM1lKzpjrNC6rYyNXXq0s8JBzKTM6hRfNo8wx6lEEWZYogXyJ5BFz5E_
+ 0Tm88OnZ0XoRnOzu.ZAfHnja1AwfLflYHMKgw7fkFECM7tBrSnw30Q4lCNGOt1JmJGGfoQ1wBp01
+ LCS7iY9BDyfm2H4ZHILvdjzlAfneiJqPOFiFglZU3OJ3OE5fQ4Q636YGnaWDyb0vZ5PCHkBqNk1H
+ OMTDN3AVfkbUGX2l67AOxyPfXBj4iBQ4mUiUUeImHkFCube5hz97NKXQSf.FBMIb7VjSmWN0f7W8
+ J6Ef51T97xXWUCR8EJ8YpFld2X7AmLoAzINCmwA.Hn89830RTFvH8dL8as_8tr5.NvMCDEmXN67I
+ vmfWRW3VRWQZC3hTG4QoC2Hk7hc0wndrBZzMl_6S0Rm__NZrQzxyCPo3gEp99EjNurpzAuzkg9cb
+ 6_lDAyOS.azOmUo8XqL6UERN2XEvvaTBz47CnE1fq31BmhjbAQQiCk_Pp3BxL9OzPfTHf0IullNb
+ HoC1nriWTh9TbZZLpG8dWPaV6x8cKQtSNoaof5ERkMaNUmNf6WvY2rMo_kd9OyCXqQyTiA9JX9Fk
+ ZXkd8G0_yCRQ8njZCGfaJTJWbf1Pko2zzh7.7MAtn72tnrYdEHUzk4LcGYiF1_wrqQjqcbfEiCee
+ I3MSi2MlhdNM5KwzNceovkM.F_yjPb.BaCkwl114ndpxxL9b5PFGnrNpEg13InY9PCkuOAlTM3eM
+ IEiTsMBy8QB7Zf0n_E8lJ5XsH.YOsUHzCxYxL0kYpiDI0rT2EtV6Vx_GkXLscUeMmzyiHiUDBnNa
+ a10u_KUH6swLxu9RYf6VktAgmp48WOf1etNWjIwTWI96Iife2P9S3o6heXd7ZX9pWNBXFUXlKUFB
+ WenVsJdc7X_dGCF65bH6kU3ZfH3Mvqvc2QA_WkAV7iMH9QzqLzJTDEm9FFK_55xf1uqvCPSIhqNa
+ l0E6bMK9U9fQFuTPIU.cpD3aVDez_183Vupl1IuHaESFw0ISeyeoEOboxfFaQwhC1umIkYgyLu_f
+ C81Wxo5O6Dsl7oMfCAzv_qlzMCx08rUIXnTZnDht65w8zT0yh3ucJ8PQwL8miLUtfMv2nX3M9lPu
+ hXZQhs4ZkNvYISyvPG2u738hMqIOYqLLk01YUMMFRAMpsIxW9jrFJ9hq946z.EbVEduj13XYGhk6
+ vV02K7VQSaEP31IAXGNeje8jFrjObQ8XJsFd4KyhoJOYiUZ8oB9ngZti_QzskX_6MDdrusdaARhA
+ 8GUnWT.o7w0ZI3fUGlzcrl6nIuUZsAUBbm336CWKko98gju9Ljb_hUfpx6dRo69d8vu.2H9JajAx
+ Xs.ae3mPKsAvhtVJk87NG0mz_TnKM2zrJDMzjvkw_fgN2b4Z0sa0WrP0Prhtu.MJpRLRDcewfX1i
+ u1FlqBpBSLgeVlCEfGZPzK.PMOYomr.LToZbT9tsOWsxAK9qrCFp1aEEKyAwIb3Eon0fkbzrMMiQ
+ BenG8rMxV1_7E5QUGEvotrOSfKI.czGWqoLf0t5OVdK.oiyeNiyfCPHDYJ88UlxLnoroH.2YmxRB
+ qGKq9tgGSbomod4mnZnpIh0wbzXk2eNfOURszJEnGbWPTWqVGbaHTtAjpeOTFV8eMIdyVdNZyDy3
+ _XsYMc8pgWWCkNvwbnDnDc.qq0jskgGpAvps7JPZ2N2PKqfafDCf8_hE1UGhKE_Y1LfYPOvSNCHL
+ HOGai1cZwJG5hOaWrOpZI18EPKPGhDyb2V_JMhhghI9d818bBbeJt736p.LRrk2ytD09qKTRYvUd
+ QPvo4FWCOPlJEUsoiE6lhFC.S36Vwg4F6h_s9pdhikPXhgy0MZ0gs2HeIvpreww22Dx0siwZpqiK
+ 1H1qalgbqD_wwwPg677Gt2fwHYzBY_TWujdRo_yN3BGOQadbXF4ejGosnmyiYO3aFIdRS36PucGf
+ b2l656Yi2xcTRQZup7zrXxWygWsE5TSi6tz96weZfBg1WxzXNCaqGLwxWHCte8fxiTDNCI8hL.Uw
+ 8qEn4urXjGZOJJEspBghyr2iP9hQYWwBzToHXVz1NxTCuFt7xyW1gp2jAhI_NvTsoIp1mjNIV1yS
+ _gI6yVMIYx8tmjl0N6mUdEZk.UQY4Y1ongeYPFxheSavawmwLtmHF4b1kyCaBTQZR1qfsxzBUAyP
+ f1J2ga42REj7vlwPrBJob5Ti.I9Oey2nIpmsnzIbP_J_YpNVXJ0ikekPERd8ByBCiPohN__Pe9fS
+ 5QOO_3yqaWCvxyJJhR0Xo2DLVWvQimTLh5XS06dan8Cw5ZV4CUIQaGIVykvK9gJv1D9WivPrV21W
+ 8W3yM2OGMqXcY96LDaDQcYJQCXIeQ7cHc0CR_ZUXF
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: e1d0fcd5-045a-4e77-bdfd-c6b6751ff35e
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic306.consmr.mail.sg3.yahoo.com with HTTP; Tue, 22 Dec 2026 06:04:49 +0000
+Received: by hermes--production-sg3-5ff9d6888d-6r2wm (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID fae496711518836824d7d5794d5230bd;
+          Tue, 22 Dec 2026 06:02:48 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Yong Wu <yong.wu@mediatek.com>,
+	Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	iommu@lists.linux.dev,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 0/4] iommu/mediatek: Add MT6983
+Date: Tue, 22 Dec 2026 11:32:36 +0530
+Message-ID: <20261222060238.34499-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <c742ec86-f7d9-4e5d-8131-e30034332af9@kernel.org>
+References: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com> <c742ec86-f7d9-4e5d-8131-e30034332af9@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,112 +119,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgDXhR05Eiprjg7AAA--.38443S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxXryfKw1DXry5Jw4kKr17Jrb_yoWrAw17pr
-	Z3Jr17G34DtF9xZrs8Xa1jvF1rX3WrtF48Ar95Gw48Cws8CF1DGw4vkFyIgFyUtr97Zrya
-	9ryUX345u3W2kFDanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBab7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
-	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAaw2AFwI0_Jr
-	v_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF
-	0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY02Av
-	z4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7x
-	kEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I3I0E
-	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcV
-	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
-	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4UJVWxJr1lIxAIcVC2z280aV
-	CY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07jWeHgUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQcJCGspRmUdegABsA
+Content-Transfer-Encoding: 8bit
 
-Hi,
+On Mon, Dec 14, 2026 at 09:09:44AM +0100, Krzysztof Kozlowski wrote:
+> Any reason why two subsystems are clamped together into one patchset?
 
-During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
-deadlock between adapter->reset_desc.adapter_reset_mutex in
-leapraid_hard_reset_handler() and cancel_work_sync() in
-leapraid_clean_active_fw_evt().
+No, only that the IOMMUs use the SMI at runtime. I'll split them in v2.
 
-I am sending this as a bug report rather than a patch because simply
-skipping cancel_work_sync() during hard reset allows active firmware
-event work (including LEAPRAID_EVT_REMOVE_DEAD_DEV /
-leapraid_hardreset_async_logic()) to run concurrently with controller
-reset and topology scanning.
-
-1. Deadlock paths
------------------
-Thread A enters leapraid_hard_reset_handler()
-(drivers/scsi/leapraid/leapraid_func.c:6689) and holds
-adapter_reset_mutex across leapraid_clean_active_fw_evt():
-
-  leapraid_hard_reset_handler()
-  -> mutex_lock(&adapter->reset_desc.adapter_reset_mutex)
-     (leapraid_func.c:6696)
-  -> leapraid_clean_active_cmds() (leapraid_func.c:6743, :634)
-    -> leapraid_clean_active_fw_evt()
-       (leapraid_func.c:637, :3054)
-      -> cancel_work_sync(&fw_evt->work)
-         (leapraid_func.c:3071 on dequeued fw_evt, and
-          leapraid_func.c:3086 on adapter->fw_evt_s.cur_evt)
-
-Meanwhile, Thread B runs on the ordered workqueue
-adapter->fw_evt_s.fw_evt_thread in leapraid_run_fw_evt_work()
-(leapraid_func.c:2995) -> leapraid_fw_work() (leapraid_func.c:5112).
-Any firmware event handler that calls leapraid_hard_reset_handler() on
-command timeout or error recovery blocks on adapter_reset_mutex held by
-Thread A.  For example:
-
-  leapraid_run_fw_evt_work() (leapraid_func.c:2995)
-  -> leapraid_fw_work() (leapraid_func.c:5112)
-    -> leapraid_set_led() (leapraid_func.c:5151, :5039)
-      -> leapraid_send_enc_cmd() (leapraid_func.c:5058, :4987)
-        -> leapraid_hard_reset_handler() (leapraid_func.c:5030)
-          -> mutex_lock(&adapter->reset_desc.adapter_reset_mutex)
-             (leapraid_func.c:6696)
-
-Two paths in leapraid_clean_active_fw_evt() trigger this deadlock:
-1) Lines 3077-3088 explicitly take adapter->fw_evt_s.cur_evt and call
-   cancel_work_sync(&fw_evt->work) whenever cur_evt_task != current.
-   When cur_evt is blocked on adapter_reset_mutex inside
-   leapraid_hard_reset_handler(), Thread A deadlocks waiting for
-   cur_evt to exit.
-2) Even for items on fw_evt_list, there is a window after
-   fw_evt_thread starts executing leapraid_run_fw_evt_work() and before
-   leapraid_fw_work() assigns cur_evt under fw_evt_lock (:5118-5121)
-   where leapraid_next_fw_evt() (:3070) can dequeue fw_evt and call
-   cancel_work_sync(&fw_evt->work) (:3071) on the active work item.
-
-2. Why a simple change is non-trivial
--------------------------------------
-Skipping cancel_work_sync() on cur_evt during hard reset avoids waiting
-for a blocked event worker, but if cur_evt is already executing
-LEAPRAID_EVT_REMOVE_DEAD_DEV -> leapraid_hardreset_async_logic()
-(leapraid_func.c:5146, :4969) or another topology/device event, it
-would continue mutating sas_dev_list / raid_volume_list and
-shost_recover_async concurrently with leapraid_hard_reset_handler()'s
-post-reset topology rebuild (:6757-6766).  Conversely, checking
-shost_recovering before acquiring adapter_reset_mutex in
-leapraid_hard_reset_handler() introduces a TOCTOU race and breaks
-callers that rely on adapter_reset_mutex to wait for the active reset
-to finish.
-
-3. Possible fix directions
---------------------------
-1) Avoid calling leapraid_hard_reset_handler() synchronously from
-   fw_evt_thread (for example, queue an async reset request or bail out
-   when shost_recovering is already set and let the active reset finish
-   cleaning up), or
-2) During reset (as opposed to remove/shutdown where host_removing is
-   set and adapter_reset_mutex is not held), use non-blocking
-   cancel_work() on queued items and coordinate cur_evt completion
-   (especially LEAPRAID_EVT_REMOVE_DEAD_DEV) outside
-   adapter_reset_mutex.
-
-I have not reproduced this on hardware; it was found by code inspection
-against v7.4-rc4.  Maintainer guidance on the preferred synchronization
-design would be appreciated.
-
-Thanks.
-
+Best regards,
+Venkat
