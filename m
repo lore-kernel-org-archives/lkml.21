@@ -1,87 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797976517;
-	b=NcBWswvITxhDlOtSGJ9WQ1KTytiNGn6BWh6R5Nm3Qr8p0Hrw1WxfrNZYe2fafyL5S/OT
-	 g+6dP4dxYSGVWwQ87f/qjFMmGJfyNoYv26bpzt3yNG8OMXA1Div9wlKhDRkylwRCndagb
-	 Xh/wKtHsW4gOY/6VFeINaU9xe2m/Sw8bWqV9DCvmG0ucs5QoGaFJFKn7TUz6odaNQvOyc
-	 tvt0tbroVy/s6nLumNsBBXfckOHkS5DQ+HoTyF2mRJcbKniSrJtw5WLQgC2BGC1dhMUK0
-	 oFAmi1OkKXYFeqbYbE7KiriqsWrPTlh3GDZ9+aqlADuoaTlIAFkPY46WUd1drjVZGzg==
+	t=1797976518;
+	b=4j8GvmBD2ZwgAfnVZAJQ82n1BWSRQ4AsvLqZKR7f+vpo3QNFcw4oVXq/R05kNyPuemI7
+	 Yhv8rhY0Wf8rugAyLWe7IlvfMxOeFSn8l96TEvneEFZ4k9v1mmTYeoWZUVhRQImbKVtfO
+	 3kFiGdc4Zf0qMIycU4NKjH4/Inw22PZEvNWQ3iSiCz0V9IczN2cEyMLUJ+FNFxHMRhS/D
+	 E5uYi7gP1YkO3SxrQxqN0iJzd0adNCP5nhH3Oi3VtumfTjm5gaMoJOWKT3c6M288MO05J
+	 tdqcvQivInTTywcLAUdFG4x2HykHCVJWJIkgUC0ot62JznSna9kZJbVeGI67J4pHPyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976518;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zGyBtDwwpYcEwQ8ccPPekp5Mpm1UkxC8frMQC9qRr14=;
-	b=GCahDMXIUeBeH2zAHzox+ev1Oqao5215mPomlVfCflZT9JzpLmNI4N7eFubwRIkUf01/
-	 uwXougxE1cKeOSEpOkwlMPJA4GOcNBwSq+fIzn7Il4dcUuM3heUH1KM8m/yX0FKjuOhWc
-	 erd1qegRqGfQx5N6Aa3RwtBmzORKUDyW9zU6sl58WEOR9tQ73zAZeh2v7OK++OxDmQQGs
-	 sDHSXQKR4Tj6K2ndofioO8WLvS6L3M4kErdj0Kk3d4XH9bcu5DMhM2Na3oM9sR/HWqI2+
-	 p7/ZDYzZdQ2XXdEYnuv7Zbt+xLN/8Za4726igYX6Ei12qTUV3BzHyhlOyc5unxvuXBQ==
+	bh=I6Nzqv9NS8BKE32LjaIZi6ubHG9sq9Sw4ipQyRiO9MY=;
+	b=gggxuiu7jDxFyQ0bl2HJGSzm5vZOPsnNU8wdcXk8aZmk7LvzUZD11bbUgOYUSKoJsZyO
+	 l+V98DNO8BdNQXmHJ1qB1jcxfVuVOYOBd+F850mRjWW21tF0I5hHbRBziCE4baQvmbLzl
+	 dO65ZmVwyV576g/U7KcDs4fawCSQpYJyRlpe3XB/m4uiSFGDTmS9mwT7GHs5MU3omQ5ZV
+	 cx3U0XV12ECsUohAgpEG6PO8+HBLtmGiNWYXGFVerYkIi0N7XgX+Jd6mlUqRE/C2pJDYp
+	 YWY1Bs85V+8+wSW157FrmTc6GJ/n172ywiv2P0/3mPV4klf1dmm68QgwoAD73kkkQnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=rgCGay3U;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=PJdo+Vcr;
 	arc=none smtp.remote-ip=209.85.208.45
 Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 960F1606A698
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:55:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 960F1606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D85E606A33C
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:55:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D85E606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=rgCGay3U
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso1419661a12.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:55:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=PJdo+Vcr
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so1360047a12.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:55:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797976515; x=1798581315; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1797976516; x=1798581316; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zGyBtDwwpYcEwQ8ccPPekp5Mpm1UkxC8frMQC9qRr14=;
-        b=rgCGay3Ul1P8la/NbBcbnL4hPlo1utBEoIkEfroOp/p8zwyjDwAZ/XSNqfr9a9kVzf
-         /Y5Q43/TPV57lhJwyOk8qZqXKWMkdKZAtrf2ST3dMsawTLslmcy6ZnQb14G1kySLfj6I
-         IilLaL9DaqmZYIHXGwspn7kB/T5YDTByPyFlOxIqaaWQc0MelO85/ADN7iP1pDIOM4Z7
-         uywf62EnheE9WhkzZ1zIBF8CVA7hgAa5toznkjD4Ltdq4F7q1XrQJBcA0m1ktcIlsq6S
-         HWYyuH64+z9HuynrS0B5h+DeGVVnUHPEY4+wKHgVWmmuBQWkRCd2Y60fi4lLRfBj67/S
-         g1ig==
+        bh=I6Nzqv9NS8BKE32LjaIZi6ubHG9sq9Sw4ipQyRiO9MY=;
+        b=PJdo+Vcr8yDzRbcM+M7Yw4+eWnxPhlYPXPDdwaeDrloO4eropaUbhEgnVfXHnKsiLq
+         WMhM7mU8xVAfBZ5aUaBv6eqy7LgjivXLo8v2AH8HVeZD9ZW/6VdVOktQOHsmSIJG2dJ4
+         eB8+2WcqsYPfBkF56atKNTvtn+GCWoAvSpf2sm27/n1tPNhdc7Mys9ctbKjYlgaKejSC
+         FEjB/h1Mcfyycc/nQnOMhEQuyhZIT+K316Cn0ENtsKRolt//IzsGu6XvXmK8KGwIKmIQ
+         4RJR8La7EHE7ADfBwVzjr5IRF5uuVp+8IWijqRmx1hD0A3QSiFmcOHf498FCMv3veQwU
+         2SVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797976515; x=1798581315;
+        d=1e100.net; s=20260707; t=1797976516; x=1798581316;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zGyBtDwwpYcEwQ8ccPPekp5Mpm1UkxC8frMQC9qRr14=;
-        b=LEg26BrCqTqUHPROfCgvvmbTJ5iKm/DrpQT/Kk+ZncuHb3crQ+STXEh4JlKymUA9GX
-         N5zqL4gzf8vsxVq2FjRYq+0wePSsxk8u3pM0oSW0fjUYkp5tO2OlKk0UgVF1GO7EIAU1
-         qg2sT5YkKQtaJ1GvmbpoD4JROFtOQcu5S405WLiREoNqklw4NF+MJVxXjmHTHrNe2E3d
-         c6r1RoQEn+l77G3bxnI8qhLz+/Ws8gCgWr+tpWo/Wj+1QziruP03o1wnYGh7Uh8RkTXx
-         6BwE6jgvG/mQBdUR+18TnfhEezfTV8Q+8UCBdLnav0R7iuHwSxvmZnKkheHbbKEujLss
-         oLnw==
-X-Forwarded-Encrypted: i=1; AL+hErGTA9UO/MTz77kB1+vj59A487WkTEk6o/fEJQ8r9PlIq+SQG1ItigApBokSH2v3/uDImwrdUnrtYaFJ1ek=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtOCK55Ofj1O4/dt+YBnQhs9nyOho0BkuTrGfrBwpSixJMwxdA
-	d0j2CVNUjIhaAKgiqVIHyXmCEYqCrUYUfbWM0b4Vmmn6c4lsRQZAltIqZKXsE/065Q==
-X-Gm-Gg: AZFdTZdApa8xYelHGtIbXK+Fs1ykzF4ayusvNEM3r9oPtDiYsBvtK8j/g1xylef4ADv
-	prk7okvvchwmegTMCHZ5qfAfeB7UQL+hfmWJOPQ88+hhczaYN2Ty97IiQhjin+oaYRMKT/KDZl5
-	ZC+NrNACeHu7NsDQUlkkoFGfK5xhOTQj7RnPv4O+DtYaq2DixFYgeYZT5QZL8uLgPrYahl48nXF
-	RsDVrjsbA56F/qP7SrFzqEI6KwvgcIjVdR+v389QHdwtgGIYxYAqviLFG+f+YEtVoMiOH/eQdjD
-	ft0kGovDAzXQZqBXsXOCRpmosA3xeEl9QinWdzKS52ZvLKawptGAItVx6IqbDCzDx/NT6LX8X6m
-	j5HtK66ctNtlISXIA/+NwvB8nl0w1sv1lcyNaO7Lg0wQVdK24D2gh4u9Vjm7nrxr2aUjQj3Euro
-	Na3ZMUUizbGgzkDKt866yoK7vCIEQw0PLzjmDbKy4IzaWuiij+V/oOR2jfErPP9nClGeG5GVm6C
-	nK84CbMIeTylrA9Ulm+SZa1+fh009nwVZtTFJZJjp14oXO88t04EKTVke6GoSppezmuDawC3fOF
-	qdxfReje95Aa2BdmFmGn1hnxF56Sw4w4v6/LeDaPDpsTAvipM+VJ/vnhxuGZziN+CfGmsX7cEO+
-	vTRzOlYkEVU1JwXGeF5wHeip9MYn1VEcljLFRVccJtfaL9XHckzf9NbI2oQ1MPqLb2oAkhXSiUC
-	eOykQyZbYyXusAYTrc5ZFT4pG3+CRtCBs7sG+0W0pL91cKpalqRJHVe+Hr+3ONjrIQbOnBz5N86
-	6nzINiEfYIZxWtYbrRz9AFPccZhnd0MZrW/FqdojrirhuiTta9sLMhaQa+OHkz8br+vJBg0LzxS
-	iFoJy42avWVAlFB34qxUkgCQF5iIRpE=
-X-Received: by 2002:a17:907:2d92:b0:c55:90dd:4aa9 with SMTP id a640c23a62f3a-c59ea5e30ddmr252934066b.7.1797976515006;
-        Tue, 22 Dec 2026 13:55:15 -0800 (PST)
+        bh=I6Nzqv9NS8BKE32LjaIZi6ubHG9sq9Sw4ipQyRiO9MY=;
+        b=zYJXByEgw8eaAm2Hks8QYp9GRLmF1LtxEC90wk7prqMEuyRpFBXhx9PEu7VxVwemHV
+         peeR0zANSnfKwgVG6KSmm+K7WXlJ0bLbtWsOowjlJ3yNSDHCaNgxw3r4tAPVGxGXqcW7
+         sF01DBahhCUH9CnwsUyikcAMI3G0sStYjAEgKEjXCf40SOv0+BiNzTV8HAXp3aE+ssgw
+         OGVzClYEZt96BCsB9MJEtqkG+lISvBhiirvFiyt1N9ihXCDgtQN8fqCF5KlFlAlzozZo
+         0atdA8Kjlz7X0R6LOirpk9jJ/x5NzLKYjFgbtDYy61DNaAC7w2bpK5kBdbPo9ybZN+M2
+         8YWg==
+X-Forwarded-Encrypted: i=1; AL+hErFvlal+AbGkCwntCT8FoUTt71lrgjakoa9xIpqauJi1lBD8+V8pJvrihNf+7iVswVZbkvj+Dr8oVIiw0qo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uENvrOZ4pz0acGSO2ZPENKhSFM23s3dzThu9dF2Fbp1fjJ7ZSIN
+	bCX289jYRARN0jMfuRL4eX47907P3J4RmFIO0BB3wzmrx2a1DFsfsFmyPyFgbTOB7w==
+X-Gm-Gg: AZFdTZe+I6MrZGyaAlQW6ZeNPAFyBoFNgG7v90PnC/c4yqIdZI25mpbDtFVdmXlI+A/
+	zoE65fSoha3Dk9/iZuswXA+rcwj/fHP/eUcnU2dm/IGkYLNECLONCbFKDdJ2W5o6wFsQ1dimHDG
+	XrIPFEMvCEZiTXSJt1NpSZwxokSED7hEYeObPfBnC0wg7eWwnv0O4YAbU1GuCQScotcV2VfYnht
+	WkWWVApJdsJjo5oHyFA/aNC307sQYSJD0eFoEqnrkIeelPFReE0VI0HrBxynNC3J5c5czwNjbuh
+	0F8PIePd6GRnvZZrUPeJk0uY6M6VdabIR7r0N+4fo5KvprK8DRggUCOwexkIyGnfRXcYusuQuUi
+	tXs4s03C7WeJZAiTe+4Tn1hZ7ZCEclaO7IqZT1ip6MA8H2yUse6oyGLRnm6+b+TpzovM4HJ/mtE
+	qZUc4vZMn5pHU+37Lj4gF0DusObCMyvT91bTs5HON1sxaVVKmaq0Sfn5ab0R/Q7xkr65y52avCd
+	RP66/xzukLbFEsSt6BK5aGlt6DoVgvy7BhiSkwe9UmQnDf1nIG5Q14wR/qrJvdc83SVwFHkRxIR
+	Rz1uKKrd1giXVYzKC7gag99mgactXa7rZJ5RT9RXdT+yf5hvv5JZ8Es4MRDfeJRiFu1JxOn54QW
+	scAB47M2kshkE0fMdh5lpIw7zGnfOiGhrjZel9/M5/hx/7a0Ee1DZltMtxvvQLVavEgjLbKXCkQ
+	MMhBex4jVH3FPKK6/LScOKIA6EXpL4EAC/UbxPWyiItQv2C91ZxdlGnpmaXQ4KssGo2VhlzNcdV
+	l/CMB5R57MZh3zgzlatQfUhVjs1AdxR+9fssAPF8Xou9EjlfpmNDLSAO8jkPvX/w/EKowl5J17N
+	nP79CsBTV2AVhYR7+venqriIpt/Ds2B1
+X-Received: by 2002:a05:6402:11ce:b0:6b6:ef7f:600d with SMTP id 4fb4d7f45d1cf-6d2ff8cb660mr2157372a12.21.1797976516078;
+        Tue, 22 Dec 2026 13:55:16 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d05609ad59sm2051375a12.16.2026.12.22.13.55.13
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d05609ad59sm2051375a12.16.2026.12.22.13.55.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 13:55:14 -0800 (PST)
+        Tue, 22 Dec 2026 13:55:15 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: ath11k@lists.infradead.org,
@@ -106,9 +106,9 @@ Cc: ath11k@lists.infradead.org,
 	Muna Sinada <quic_msinada@quicinc.com>,
 	Shashidhar Lakkavalli <slakkavalli@datto.com>,
 	Julius Bairaktaris <julius@bairaktaris.de>
-Subject: [PATCH ath-next v5 08/15] wifi: ath11k: ahb: stop TX before WCSS is reset on a firmware crash
-Date: Tue, 22 Dec 2026 22:54:50 +0100
-Message-ID: <20261222215457.2646267-9-julius@bairaktaris.de>
+Subject: [PATCH ath-next v5 09/15] wifi: ath11k: release the QMI handle when the QMI service init fails
+Date: Tue, 22 Dec 2026 22:54:51 +0100
+Message-ID: <20261222215457.2646267-10-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222215457.2646267-1-julius@bairaktaris.de>
 References: <20261222215457.2646267-1-julius@bairaktaris.de>
@@ -123,232 +123,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Florian Maurer <fmaurer@disroot.org>
+ath11k_qmi_init_service() returns an error without releasing the QMI
+handle it initialised when alloc_ordered_workqueue() or qmi_add_lookup()
+fails. Its caller ath11k_core_soc_create() does not call
+ath11k_qmi_deinit_service() in that case, so the handle's socket,
+workqueue and receive buffer are leaked.
 
-On IPQ8074 a firmware crash is handled by remoteproc, which stops the
-remote processor and thereby resets WCSS. ath11k sets
-ATH11K_FLAG_CRASH_FLUSH, which stops the TX paths, only when it handles
-the QMI server exit event. That event results from the glink teardown
-in rproc_stop() and is handled asynchronously, so it can be processed
-after WCSS is already in reset. A TX in that window writes a ring head
-pointer to the reset block, which ends in an asynchronous SError:
+Release the handle on both error paths.
 
-  remoteproc remoteproc0: stopped remote processor cd00000.q6v5_wcss
-  SError Interrupt on CPU3, code 0x00000000bf000002 -- SError
-  pc : ath11k_dp_tx+0x45c/0x878 [ath11k]
-  Kernel panic - not syncing: Asynchronous SError Interrupt
-
-remoteproc sends a QCOM_SSR_BEFORE_SHUTDOWN notification with crashed
-set before it stops the processor. Register for it, like ath10k does on
-SNOC, set ATH11K_FLAG_CRASH_FLUSH there and wait with synchronize_rcu()
-for TX paths which have not seen the flag yet. ath11k_dp_tx() is called
-by mac80211 within RCU read-side critical sections or with BHs
-disabled. Check the flag in ath11k_ce_send() again under ce_lock, so
-that this also covers WMI and HTC.
-
-This stops new TX descriptors, for data and for everything sent through
-CE. Ring pointer updates from the RX and TX completion paths (NAPI, CE
-tasklets) are not stopped by this.
-
-A crash during the restart work of an earlier crash, after the QMI
-firmware start and before ath11k_core_qmi_firmware_ready() clears
-ATH11K_FLAG_CRASH_FLUSH after ath11k_dp_alloc(), is not covered yet:
-the flag set by the notifier is cleared again, and CE/HTC sends from
-the restart work can still reach the reset WCSS. mac80211 data queues
-are still stopped at that point. That window is a few milliseconds and
-will be addressed separately.
-
-The SSR subsystem name depends on the remoteproc driver, so add it to
-hw_params. Only IPQ8074 sets it for now. qcom_register_ssr_notifier()
-must be reachable from ath11k_ahb, so add the same Kconfig dependency
-on QCOM_RPROC_COMMON as ath10k SNOC has.
-
-Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
-
-Signed-off-by: Florian Maurer <fmaurer@disroot.org>
+Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
 Tested-by: Christopher Griffin <christophergriffin05@gmail.com> # IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146 (backport to 6.18)
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/Kconfig |  1 +
- drivers/net/wireless/ath/ath11k/ahb.c   | 59 +++++++++++++++++++++++++
- drivers/net/wireless/ath/ath11k/ahb.h   |  2 +
- drivers/net/wireless/ath/ath11k/ce.c    |  7 +++
- drivers/net/wireless/ath/ath11k/core.c  |  1 +
- drivers/net/wireless/ath/ath11k/hw.h    |  1 +
- 6 files changed, 71 insertions(+)
+ drivers/net/wireless/ath/ath11k/qmi.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/Kconfig b/drivers/net/wireless/ath/ath11k/Kconfig
-index 2b608d4ed2638..7dcc2c3543ebf 100644
---- a/drivers/net/wireless/ath/ath11k/Kconfig
-+++ b/drivers/net/wireless/ath/ath11k/Kconfig
-@@ -13,6 +13,7 @@ config ATH11K_AHB
- 	tristate "Atheros ath11k AHB support"
- 	depends on ATH11K
- 	depends on REMOTEPROC
-+	depends on QCOM_RPROC_COMMON || QCOM_RPROC_COMMON=n
- 	depends on RPMSG
- 	select QRTR
- 	select QRTR_SMD
-diff --git a/drivers/net/wireless/ath/ath11k/ahb.c b/drivers/net/wireless/ath/ath11k/ahb.c
-index 3ff7d5f27f5ea..893a3270394e6 100644
---- a/drivers/net/wireless/ath/ath11k/ahb.c
-+++ b/drivers/net/wireless/ath/ath11k/ahb.c
-@@ -20,6 +20,7 @@
- #include "pcic.h"
- #include <linux/soc/qcom/smem.h>
- #include <linux/soc/qcom/smem_state.h>
-+#include <linux/remoteproc/qcom_rproc.h>
+diff --git a/drivers/net/wireless/ath/ath11k/qmi.c b/drivers/net/wireless/ath/ath11k/qmi.c
+index aee32aec8732b..3ce7c4e5c51c2 100644
+--- a/drivers/net/wireless/ath/ath11k/qmi.c
++++ b/drivers/net/wireless/ath/ath11k/qmi.c
+@@ -3334,7 +3334,8 @@ int ath11k_qmi_init_service(struct ath11k_base *ab)
+ 	ab->qmi.event_wq = alloc_ordered_workqueue("ath11k_qmi_driver_event", 0);
+ 	if (!ab->qmi.event_wq) {
+ 		ath11k_err(ab, "failed to allocate workqueue\n");
+-		return -EFAULT;
++		ret = -EFAULT;
++		goto err_release_handle;
+ 	}
  
- static const struct of_device_id ath11k_ahb_of_match[] = {
- 	/* TODO: Should we change the compatible string to something similar
-@@ -832,6 +833,60 @@ static const struct ath11k_hif_ops ath11k_ahb_hif_ops_wcn6750 = {
- 	.ce_irq_disable = ath11k_pci_disable_ce_irqs_except_wake_irq,
- };
+ 	INIT_LIST_HEAD(&ab->qmi.event_list);
+@@ -3347,9 +3348,14 @@ int ath11k_qmi_init_service(struct ath11k_base *ab)
+ 	if (ret < 0) {
+ 		ath11k_warn(ab, "failed to add qmi lookup: %d\n", ret);
+ 		destroy_workqueue(ab->qmi.event_wq);
+-		return ret;
++		goto err_release_handle;
+ 	}
  
-+static int ath11k_ahb_ssr_notifier(struct notifier_block *nb,
-+				   unsigned long action, void *data)
-+{
-+	struct ath11k_ahb *ab_ahb = container_of(nb, struct ath11k_ahb, ssr_nb);
-+	struct ath11k_base *ab = container_of((void *)ab_ahb, struct ath11k_base,
-+					      drv_priv);
-+	struct qcom_ssr_notify_data *notify = data;
++	return ret;
 +
-+	if (action != QCOM_SSR_BEFORE_SHUTDOWN || !notify->crashed)
-+		return NOTIFY_DONE;
++err_release_handle:
++	qmi_handle_release(&ab->qmi.handle);
 +
-+	/* WCSS can be reset before the QMI server exit event sets the flag.
-+	 * ath11k_dp_tx() runs in RCU read-side sections or with BHs disabled
-+	 * and ath11k_ce_send() checks the flag under ce_lock, so after
-+	 * synchronize_rcu() no new TX descriptors are queued.
-+	 */
-+	ath11k_dbg(ab, ATH11K_DBG_AHB, "firmware crashed, stopping tx\n");
-+	set_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
-+	synchronize_rcu();
-+
-+	return NOTIFY_OK;
-+}
-+
-+static void ath11k_ahb_register_ssr_notifier(struct ath11k_base *ab)
-+{
-+	struct ath11k_ahb *ab_ahb = ath11k_ahb_priv(ab);
-+	void *handle;
-+
-+	if (!ab->hw_params.ssr_name)
-+		return;
-+
-+	ab_ahb->ssr_nb.notifier_call = ath11k_ahb_ssr_notifier;
-+	handle = qcom_register_ssr_notifier(ab->hw_params.ssr_name,
-+					    &ab_ahb->ssr_nb);
-+	if (IS_ERR(handle)) {
-+		ath11k_warn(ab, "failed to register ssr notifier: %ld\n",
-+			    PTR_ERR(handle));
-+		return;
-+	}
-+
-+	ab_ahb->ssr_handle = handle;
-+}
-+
-+static void ath11k_ahb_unregister_ssr_notifier(struct ath11k_base *ab)
-+{
-+	struct ath11k_ahb *ab_ahb = ath11k_ahb_priv(ab);
-+
-+	if (!ab_ahb->ssr_handle)
-+		return;
-+
-+	qcom_unregister_ssr_notifier(ab_ahb->ssr_handle, &ab_ahb->ssr_nb);
-+	ab_ahb->ssr_handle = NULL;
-+}
-+
- static int ath11k_core_get_rproc(struct ath11k_base *ab)
- {
- 	struct ath11k_ahb *ab_ahb = ath11k_ahb_priv(ab);
-@@ -1230,6 +1285,8 @@ static int ath11k_ahb_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto err_ce_free;
- 
-+	ath11k_ahb_register_ssr_notifier(ab);
-+
- 	ret = ath11k_core_init(ab);
- 	if (ret) {
- 		ath11k_err(ab, "failed to init core: %d\n", ret);
-@@ -1247,6 +1304,7 @@ static int ath11k_ahb_probe(struct platform_device *pdev)
- 	return 0;
- 
- err_ce_free:
-+	ath11k_ahb_unregister_ssr_notifier(ab);
- 	ath11k_ce_free_pipes(ab);
- 
- err_hal_srng_deinit:
-@@ -1288,6 +1346,7 @@ static void ath11k_ahb_free_resources(struct ath11k_base *ab)
- {
- 	struct platform_device *pdev = ab->pdev;
- 
-+	ath11k_ahb_unregister_ssr_notifier(ab);
- 	ath11k_ahb_free_irq(ab);
- 	ath11k_hal_srng_deinit(ab);
- 	ath11k_ahb_release_smp2p_handle(ab);
-diff --git a/drivers/net/wireless/ath/ath11k/ahb.h b/drivers/net/wireless/ath/ath11k/ahb.h
-index 8c1eb1e8e6b13..d7ea47f42edff 100644
---- a/drivers/net/wireless/ath/ath11k/ahb.h
-+++ b/drivers/net/wireless/ath/ath11k/ahb.h
-@@ -23,6 +23,8 @@ struct ath11k_base;
- 
- struct ath11k_ahb {
- 	struct rproc *tgt_rproc;
-+	struct notifier_block ssr_nb;
-+	void *ssr_handle;
- 	struct {
- 		struct device *dev;
- 		struct iommu_domain *iommu_domain;
-diff --git a/drivers/net/wireless/ath/ath11k/ce.c b/drivers/net/wireless/ath/ath11k/ce.c
-index af08a2a24c6d2..08fd0ab353e47 100644
---- a/drivers/net/wireless/ath/ath11k/ce.c
-+++ b/drivers/net/wireless/ath/ath11k/ce.c
-@@ -745,6 +745,12 @@ int ath11k_ce_send(struct ath11k_base *ab, struct sk_buff *skb, u8 pipe_id,
- 
- 	spin_lock_bh(&ab->ce.ce_lock);
- 
-+	/* Check again with BHs disabled, see ath11k_ahb_ssr_notifier() */
-+	if (test_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags)) {
-+		ret = -ESHUTDOWN;
-+		goto err_ce_unlock;
-+	}
-+
- 	write_index = pipe->src_ring->write_index;
- 	nentries_mask = pipe->src_ring->nentries_mask;
- 
-@@ -791,6 +797,7 @@ int ath11k_ce_send(struct ath11k_base *ab, struct sk_buff *skb, u8 pipe_id,
- err_unlock:
- 	spin_unlock_bh(&srng->lock);
- 
-+err_ce_unlock:
- 	spin_unlock_bh(&ab->ce.ce_lock);
- 
  	return ret;
-diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
-index d5212895ab924..f5dd0dd2e49b3 100644
---- a/drivers/net/wireless/ath/ath11k/core.c
-+++ b/drivers/net/wireless/ath/ath11k/core.c
-@@ -91,6 +91,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
- 		.coldboot_cal_mm = true,
- 		.coldboot_cal_ftm = true,
- 		.cbcal_restart_fw = true,
-+		.ssr_name = "q6wcss",
- 		.fw_mem_mode = 0,
- 		.num_vdevs = 16 + 1,
- 		.num_peers = 512,
-diff --git a/drivers/net/wireless/ath/ath11k/hw.h b/drivers/net/wireless/ath/ath11k/hw.h
-index 4996536fbd14f..ce52c61d661d6 100644
---- a/drivers/net/wireless/ath/ath11k/hw.h
-+++ b/drivers/net/wireless/ath/ath11k/hw.h
-@@ -191,6 +191,7 @@ struct ath11k_hw_params {
- 	bool coldboot_cal_mm;
- 	bool coldboot_cal_ftm;
- 	bool cbcal_restart_fw;
-+	const char *ssr_name;
- 	int fw_mem_mode;
- 	u32 num_vdevs;
- 	u32 num_peers;
+ }
+ 
 -- 
 2.53.0
 
