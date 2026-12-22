@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797909973;
-	b=lIYKRNkwZNRXyHWLopxPY94p7Tzmja7wGlI0obJ02INPE1/0Okp5urycknWTZnCGGJKB
-	 c3BpjfWgoV0Q3019D4swe5AnDoOJbxdwip0gZ4PL00soeZnMd3FcHoxWBTil0FdXU+9lH
-	 pbVlKJZ4XbqopAxieHqKurW1x3anDnx4SxVVaEVqhO1IFLxdGv8qffMx/iFvhr+rNapAE
-	 HedjUyD31qflOfX3CfqM0Hlsqsr5utGXO7y/vvxEfU9SDAHDgi6GH3T8cT5vNjSo3mxcE
-	 uQfqXJEws5RbEfT3ptoESHHdEa40mY9Af6YZwOhAu7rSTb5figixY8hm3x7vrLUcLHg==
+	t=1797909970;
+	b=CuDPi+t+8sqVm2JhYrzf88KZXXqhagLXmjTHUcQNBSq1fekMsfO62mQhfvlL5JOubBfB
+	 3hR6VVq/hMc0FPjzO+sYy2tBO1ICd+N1fJaKS5gAVq3rlZsgWCnXXjyqpzgEsmdpWUYTd
+	 GrWvruvRJTlKsO+Y49w2xMC2+1VJnM2l9EVHP39ZzNXdwrx8s+UH9Bv2YJlt1sNlLHekb
+	 jGU5Gjz7N96rSVEnuVhqwXMeOIA2R5EWtRef/EKkEZRYEXU1Ft4djYlE0cDcPVga1E0Bo
+	 is1TLHat+KAhCEmpwHHy5veiOaEr9K4zg0tWdNG46Qk8RG68pHg9gzsVKQxAxDcNe8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909973;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909970;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=YS3loSoN+NrWIJgMHf+VdqGYrSn92jcTAFbHzOJ1C2E=;
-	b=YK2wKsWLYR7i0YXipOpCGrI+oiDUOn2dtc4T2cRnYQnHrqkKvk9ij9kAQlj99MC9GWF+
-	 D5+OIYgXLvYRrsRz5RgmZFkFbbmRjeXKKPiRo2yxl/4fMg6H7CmUbyLPWVZZbx6Ne11aQ
-	 NVhjR227C9kLSO7nOkTtLC47VV8CIc1lcBHYKKpTWnTZLYawfNeKea92jeVPxBYjb4Kdy
-	 pYG7z3Sn/tbhImpxHUY2HTSoIllS2AZ/AMT5JlrYeLItgpaYSb/IYfy7+kpHV5U0CuUmJ
-	 9KKLPM007ak0UYhhz5qhTwQn8C69ZfZdqgiYECOaB6TekyOfSkbyfFAcqJVmljRaeFw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=u8TcnKXq3GCB4pZSWGyx1Upc0RTtFSO+kQLJwyvzxew=;
+	b=vWvM/3A0wos1f9qvdIHox5KSXdjw20fut36pvYzNsMEdqJSHszgRX8cSYK+Aufy2l8iu
+	 4He0OLdmL8c2NaNWqyD5Hj6jny1c4sDlkechV+J2Q934e0VK1N2ynwFkoJtC02bePCvGW
+	 /4a9OaJDbo773L9M7zmOEWnPAuV4N1JfIpMGodVpQEaiY8gbz2kOyEocLniGrlOLOLt7H
+	 M0c/4LEPdpzW0vAUACa+ucEUPt7mSmQ5qNxc5hPzxYN398NrbtxAZ/7+Ad6sSUcWzMR04
+	 HdEO7OCQc25dvSirWtj2InZbZ8WTJ+2KSsxroNDVH9ZN8UBJDSfy6mUFEdE9DHqaWbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McThHPPk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cz8UKXhL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FBA1606A339;
-	Tue, 22 Dec 2026 03:26:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0371E606A68F;
+	Tue, 22 Dec 2026 03:26:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McThHPPk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A59F11F000DC;
-	Tue, 22 Dec 2026 03:26:11 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cz8UKXhL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 362F51F000DA;
+	Tue, 22 Dec 2026 03:26:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797909972;
-	bh=YS3loSoN+NrWIJgMHf+VdqGYrSn92jcTAFbHzOJ1C2E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=McThHPPkVpNlptELz6sS2nJzIGEwmtExtD1lHehOOfeX0aP5INXCnrbkEzD7Ff1zy
-	 mi4hjjyGBd5JlMSN2EPgU5SOIN+lu3BkaQyz53X2auOSCf5eWFPEcnrExZZGOPzn5M
-	 lDwhw8TCc4M80wIO3uxR5v2rB7mDC/PcIUIJ18MZIxPx9mEOrcOKlaI/4ZLiwl3zKF
-	 XSqgGW92v6JRBgGDHCeUK60ieV7YUubGHIBSgZGNOCdJtdD9iNRyQ8MCoPneCsHFSQ
-	 TRrC5eopYw/bTnj1BM3lwRQgGelEW8Nu0ltV3+MA9Dfl52NB4o9c/aHF2VLdy+racY
-	 AgH5FIrweyaCg==
+	s=k20260515; t=1797909969;
+	bh=u8TcnKXq3GCB4pZSWGyx1Upc0RTtFSO+kQLJwyvzxew=;
+	h=From:To:Cc:Subject:Date;
+	b=cz8UKXhLiXhr2slBQHn8ya27Y61snMpphwTAAMwKt3MwCOiAoi6ojPNkwQFlPRQQE
+	 1YeH9FgwkF2GOmOaSGsz+wO/cAiDgLf2BeaotCTmdRBotiuOI2NKHXMJ610EK+Blk8
+	 s+Qa84AekKdFv6oXCN+RWoMaMxH9aQDLdPyLHkX3i/qGWZqln8qCgBT4dB8IXrBhM+
+	 ko933TVG3LfwozVUzF43eJmuTraEGnaCNoaLwfzENMG/SsQg8rpBdpCAoIB2gsxeLG
+	 PbUuE4Hhllu81WgB4bkpjFPRVW6kqAb6/sWPNMKwum4StpMkzTcZjoQokEEE3useDf
+	 7tjcUT8H7fFDw==
 From: Chao Yu <chao@kernel.org>
 To: jaegeuk@kernel.org
 Cc: linux-f2fs-devel@lists.sourceforge.net,
 	linux-kernel@vger.kernel.org,
 	Chao Yu <chao@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH 3/3] f2fs: reject segment_count_nat that overflows total node count
-Date: Tue, 22 Dec 2026 11:25:58 +0800
-Message-ID: <20261222032558.481855-3-chao@kernel.org>
+	stable@vger.kernel.org,
+	Kun Hu <huk23@m.fudan.edu.cn>
+Subject: [PATCH 1/3] f2fs: fix to do sanity check on ino in f2fs_recover_inode_cache()
+Date: Tue, 22 Dec 2026 11:25:56 +0800
+Message-ID: <20261222032558.481855-1-chao@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261222032558.481855-1-chao@kernel.org>
-References: <20261222032558.481855-1-chao@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,71 +63,70 @@ Content-Transfer-Encoding: 8bit
 
 From: Chao Yu <chao@kernel.org>
 
-Both init_sb_info() and init_node_manager() compute the total number of
-NAT entries in 32-bit unsigned arithmetic from raw_super->segment_count_nat
-without checking for overflow. For example, with 4 KiB blocks (455 NAT
-entries per block, 512 blocks per segment) and segment_count_nat set to
-36874, 18437 * 512 * 455 = 4295083520 wraps to 116224:
+During roll-forward recovery, find_fsync_dnodes() reads raw node blocks
+from CURSEG_WARM_NODE via f2fs_get_tmp_cache() and only checks the
+checkpoint version, fsync/dentry flags, and footer->nid == footer->ino
+before calling f2fs_recover_inode_cache().
 
-    mount
-    - f2fs_fill_super
-     - init_sb_info
-       : sbi->total_node_count wraps from 4295083520 to 116224
-     - f2fs_build_node_manager
-      - init_node_manager
-        : nm_i->nat_blocks = 9439744, nm_i->max_nid wraps to 116224
-      - init_free_nid_cache
-        : allocates 9439744 free_nid_bitmap slots for the huge NAT area
-        : while f2fs_check_nid_range() rejects valid nids >= 116224
+f2fs_recover_inode_cache() then passes ino directly to
+f2fs_get_node_info() without checking its range. On a crafted image, an
+out-of-range ino >= max_nid causes current_nat_addr() to read past
+nm_i->nat_bitmap via f2fs_test_bit(), triggering a KASAN
+slab-out-of-bounds read; a reserved ino < F2FS_ROOT_INO(sbi) also
+bypasses validation until the later f2fs_iget_retry() call:
 
-Mounting such a crafted 4 KiB image succeeds while allocating ~2.3 GiB
-(under KASAN) for the 9439744 free_nid_bitmap slots. Probing the wrapped
-max_nid boundary via open_by_handle_at() accepts 116223 (0x1c5ff) past
-f2fs_check_nid_range() (returning -ESTALE) and rejects 116224 (0x1c600):
+[   54.706854] BUG: KASAN: slab-out-of-bounds in f2fs_get_node_info+0x1314/0x15d0
+[   54.707064] Read of size 1 at addr ffff888155357e80 by task mount/440
+[   54.707070] CPU: 3 UID: 0 PID: 440 Comm: mount Not tainted 7.4.0-rc1+ #101 PREEMPT(full)
+[   54.707478] Call Trace:
+[   54.707480]  <TASK>
+[   54.707483]  dump_stack_lvl+0x84/0xd0
+[   54.707489]  print_report+0x153/0x4c6
+[   54.707656]  kasan_report+0xf6/0x1c0
+[   54.707666]  f2fs_get_node_info+0x1314/0x15d0
+[   54.707749]  f2fs_recover_inode_cache+0x16d/0x1000
+[   54.707759]  f2fs_recover_fsync_data+0x4f03/0xa510
+[   54.710282]  f2fs_fill_super+0x70be/0x9120
+[   54.710529]  get_tree_bdev_flags+0x328/0x610
+[   54.710546]  vfs_get_tree+0x8b/0x2f0
+[   54.710553]  fc_mount+0x18/0x220
+[   54.710798]  path_mount+0x87f/0x21c0
+[   54.710834]  __x64_sys_mount+0x20c/0x270
+[   54.710842]  do_syscall_64+0xeb/0x660
+[   54.711472]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[   54.711504]  </TASK>
+[   54.712013] The buggy address belongs to the object at ffff888155357e40
+[   54.712013]  which belongs to the cache kmalloc-64 of size 64
+[   54.712018] The buggy address is located 0 bytes to the right of
+[   54.712018]  allocated 64-byte region [ffff888155357e40, ffff888155357e80)
 
-[   95.784876] F2FS-fs (loop0): f2fs_check_nid_range: out-of-range nid=1c600, run fsck to fix.
+Call f2fs_check_nid_range() before f2fs_get_node_info() in
+f2fs_recover_inode_cache(), matching the existing node lookup paths.
 
-Compute the NAT entry count in 64-bit arithmetic inside
-sanity_check_raw_super() and reject superblocks whose count exceeds
-U32_MAX (so both sbi->total_node_count and nm_i->max_nid, as well as
-nm_i->nat_blocks, stay within 32 bits, while read_raw_super_block() can
-still fall back to the backup superblock).
-
-Fixes: aff063e266cb ("f2fs: add super block operations")
+Fixes: e05df3b115e7 ("f2fs: add node operations")
 Cc: stable@vger.kernel.org
+Reported-by: Kun Hu <huk23@m.fudan.edu.cn>
+Closes: https://lore.kernel.org/r/F06B2C06-0538-4362-B836-B7034AFA5BA5@m.fudan.edu.cn
 Signed-off-by: Chao Yu <chao@kernel.org>
 ---
- fs/f2fs/super.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ fs/f2fs/node.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
-index cf0fbcee080e..d72369f45e61 100644
---- a/fs/f2fs/super.c
-+++ b/fs/f2fs/super.c
-@@ -4139,6 +4139,7 @@ static int sanity_check_raw_super(struct f2fs_sb_info *sbi,
- 	block_t segment_count_nat, total_sections, blocks_per_seg;
- 	struct f2fs_super_block *raw_super = F2FS_SUPER_BLOCK(sbi, folio, index);
- 	size_t crc_offset = 0;
-+	u64 total_node_count;
- 	__u32 crc = 0;
+diff --git a/fs/f2fs/node.c b/fs/f2fs/node.c
+index 3ddf5d7adffe..49cb52b87b1a 100644
+--- a/fs/f2fs/node.c
++++ b/fs/f2fs/node.c
+@@ -2953,6 +2953,10 @@ int f2fs_recover_inode_cache(struct f2fs_sb_info *sbi,
+ 	struct f2fs_cached_block *ientry;
+ 	int err;
  
- 	if (le32_to_cpu(raw_super->magic) != F2FS_SUPER_MAGIC) {
-@@ -4220,6 +4221,15 @@ static int sanity_check_raw_super(struct f2fs_sb_info *sbi,
- 		return -EFSCORRUPTED;
- 	}
- 
-+	total_node_count = (u64)(segment_count_nat >> 1) * blocks_per_seg *
-+			   (BIT(le32_to_cpu(raw_super->log_blocksize)) /
-+			    sizeof(struct f2fs_nat_entry));
-+	if (total_node_count > U32_MAX) {
-+		f2fs_info(sbi, "NAT segment count (%u) overflows total_node_count (%llu)",
-+			  segment_count_nat, total_node_count);
-+		return -EFSCORRUPTED;
-+	}
++	err = f2fs_check_nid_range(sbi, ino);
++	if (err)
++		return err;
 +
- 	if (total_sections > segment_count_main || total_sections < 1 ||
- 			segs_per_sec > segment_count || !segs_per_sec) {
- 		f2fs_info(sbi, "Invalid segment/section count (%u, %u x %u)",
+ 	err = f2fs_get_node_info(sbi, ino, &old_ni, false);
+ 	if (err)
+ 		return err;
 -- 
 2.49.0
 
