@@ -1,86 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946853;
-	b=RyR2EHXClsmAcUK7gjIK5QWrS3tifuowOvE7Htq+qkJpmkJ+kO4D6QaPijKna4g5D1OC
-	 neUP6YeK9M1Ychz9ESRucG9wuMrUZCKSZAtCDjRWNZQ72orktYzTgb4l7KZ/LLg523izL
-	 l8TayoN4f2ARaSSxFxK5vn0kRjI7leJPror+rie76Hh/b4xLl2W2Jrd+UlINjUjhPFbqW
-	 M+hmPQ9VbAgFUm+WF3+pRghyxl1KU+0fKQYJCQWZ8neGxybL4/ehk+p4Sdhhq17NIURdg
-	 9+LO5GgRQ+ueUuSxizxsnwuGQ0/nUxjppjkwIbL4fkVfeWjV0LsgSGIqDDMCqntxVUw==
+	t=1797947077;
+	b=qiI0Ev2SQaE3Z6L5VhDPhbRGIkILfceOL4HpjIqHqG6HHRWGlRUFQkkAoBImzD3QM0GF
+	 ltGyOFCqOjkrjE5l7ipa2iMNmE7dKOBiC5dAv0aNdzZHOB7YFW55m0y/2dgQsJ0ZC7IGY
+	 ckmw63JUEPlNQv3Zu0C/O8T/GX1zFVzKfYIcO/jf8vzUIRxQYXYdnEUatIg+e8Goc6WPW
+	 vJJk/+NQdVgwgNnWJtq4hQ4BqpHMHWR3YBa5IePSJCy5OeJSD1MbAAs8bmLHEmvQcd19T
+	 hfdHoOSG+F4i48AfTOKxg1bGmsVKyM4TDEbXth8hFIw+eHgzIlGYL+gGzpM1QArLeXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797947077;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bQ+qRn0cQrCV7IAzm//uR7TqbWGMfHixJ8/mw/luRow=;
-	b=bgeEBIOKtXJSB4BGeMsCDLQEDo5XAydJsFuSa11+sLmpSUUfyNxoOlBHqGyFpepiZy3K
-	 ranyYO1qQwBoB3rbtkiVAv43mpBuu4imjq+J4oNmmAKwnVUBBkrBwJgcWLc4dD/w9y4Qz
-	 N+UUS9nuIh2/vW18wlx4KvPSRrZ4XYemDbZSd4LC3aBOhKU36sVsWJLEthLMpP0xjsrUB
-	 hKXIK+Q7lFSTzr0garr6qY8PrP0hBPM80xPQH31551at4XDyioB/HZdv7Seb3gMb2vu+x
-	 KGIDM3wja208rtAW/m2v48RJOnfk0Z9B9r25ssC3WCW9ASY0iHzjDXRjCaM0sPz5WUw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=CsfzhAC6yvycTyRtdMiA65fwCR+nHbtKBmj4hmHyixA=;
+	b=D0m/7V6WHE82sY0kUDgAvGAtyhTwc/dbhm8vHXPQy4JDpGzrXMv6lOYU8awrkKEAPf1a
+	 4m6E6mfmXqih7qQjGn9/TFNWjCDecrpNxXmHaHz8a7182X/yn4Ugw3m8lLTf+gJXPqG5f
+	 /6/JZeaDSA42eu3L5mZUlxIypDj2NpNba7UEwoNdvH/zkby4pRzxbjhTZCrKl+/gDKD+n
+	 VBIPTYO7t/k2Fm9eZzJOS4I3wxhhjdVE6BttqWLhxWzpnoNN1TzbWkLXrD7aKo621E8a3
+	 I/IqOTpEba8Wir2gdt8rPPiHpK0VZAsfMTGhIkyAuZYVhax1HwHxGEeEdjVwbGoeqew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ieee.org;
-	spf=pass smtp.mailfrom=ieee.org;
-	dkim=pass header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b="Zj/kDPcH";
-	arc=none smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xsgu/CNJ";
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB94E606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:40:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB94E606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ieee.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ieee.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4CF6606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:44:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4CF6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=Zj/kDPcH
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-86448194350so489952a34.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:40:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xsgu/CNJ
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ec69f21c42so563231f8f.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:44:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ieee.org; s=google; t=1797946850; x=1798551650; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bQ+qRn0cQrCV7IAzm//uR7TqbWGMfHixJ8/mw/luRow=;
-        b=Zj/kDPcHfkPD8OmWKzklVwO0arv5KZTXtxWAcqJZ67SWfyNwKhAJ5Oj8e+nXwOHK1d
-         ngHkzbWBj8liZBRMia5zGhYk3ci2vIpOl7uGAEujtXfjZyjZVpczpXFuJs0YPxjFgfBe
-         xX18xQmhg83DX0FgXo8EcgaYL2AAFP6KEFS6k=
+        d=gmail.com; s=20260707; t=1797947075; x=1798551875; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CsfzhAC6yvycTyRtdMiA65fwCR+nHbtKBmj4hmHyixA=;
+        b=xsgu/CNJXF193sAL2UQsgV8312SgHw9s270J25RD6R8ytLtnqKBbSYQHLzAaMKY7jI
+         3ATAA30Oe1bcMNTeCfjEfDBlUoOhLPzASGSgTt6YnvMOoz8tPONOGORIKIhqTafayPoS
+         m+196XQ/Sss+r+B2xS8jv3FCF+YEyKslxLoeyI6h96pil3VpQozHxywj7sFGCKX1hlQi
+         9Mo+2zAxQ8KqzFnB87i+9BX78a2+NUUdYgbZuVwWnPPtI+8FLe0JtsqRNzxeqQgogmAL
+         rKyR/l97qT5JbWNAYI0ZaQahGQAsstm7rXtevD0rXMOWWCSvo/0JpMPahiv7hBPlnnKp
+         HcAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797946850; x=1798551650;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797947075; x=1798551875;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bQ+qRn0cQrCV7IAzm//uR7TqbWGMfHixJ8/mw/luRow=;
-        b=ObNTK/UT2Fg9aU3MWqls4LXyM2Wey6KDYSP/tH79RNSF/spe+HZbAfS63f7tya1sVI
-         ZdMaSB4Be7Ta+sAdpFZS8BEJWt5NcfK/Nb+AUT+xcEtGGi2zK5073B5X0NyOy2U/GyOC
-         sbXRDBw/j4Wfj7hC4E7EbS6ZJ8RyvahyL54yTN6pMc2IhQFGjVoTX+iF53Xzl8VkVxKO
-         /1AV3c/YP3N0yGdpCF21GfvjZEfVyXz37Wcc1pnGYkxnbGf909idIKCL0Y2EbDmfvDWD
-         YhnBwfPwmXU35vAki8nROVDQG1l209y95JXQ1HI62YOuaqfc5ZqLVe4zAeE//dcy5D1Q
-         NjNg==
-X-Forwarded-Encrypted: i=1; AL+hErFu7waOaGj3l9bSr3i0g23QFvEwyILMGSc+OkqqRtr4toWZRFylTcbw0xc7VSgMjNrG9sFZNYSAW6ddOB4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcEa+G9N7fKDAC9TT0srJhwk7A/IcxYUlET83+vM2QznShfQER
-	zGGRU3BLCDZqWMq5x+n5sXYbLHXMTqQSbtgserrknAiA5cBm/5+RAO6Gi3pmFr8nOGb/YbgnRut
-	iUGZpnw==
-X-Gm-Gg: AZFdTZeURBxIRXBTl9K1uDioiN2pCZhuXu+wiceqN/aOjzaxyxJBJaUr+vj0okP2+Tv
-	AWeOsTQcEF64jE67gwsULXrUYPro/qXkaTDmR6ETJPt9M79P+6OR8es3TSJXBAGZr4mo9RGQFLX
-	aiz1Exak6bPny03f0idxEA3VRMVUQH3Owj3TXxQPdMSM7lI7TCoZ+v5vt1Szk27OqVC0tryaTH9
-	g8kUm0iXKlwh7P233FebI70e2Di/60uv+2mArF6b0144Eu8Q/pGd968CMwCJjg0nLKHiiES1/T2
-	XAYWoiggUyfiZFpqJwiMdA1OavbU91Jc+mJSxR6VM51VJPQHvDrdobWh2ucdOOjFcaUIIlFAP5r
-	hwv5v4bW69yc2bZNlboNfu2KDZVGbWMIovLoITx0sO1utN8Yf6jIPtfEo3wUxY0jKv3eFjWrUYR
-	2p4MEavpOVJQgx2FG/Uh+51jGUJ0Sih6VQ+7sxHCG/PNQ+FbfNiD2VdvtgEnbvqtr2F6PPID8+x
-	hBMMUUVlFSj8oM9LnV+uESIluZfjUVXiWOhF0AuyAhWglpsPzEZJzAlcnepQd5IWCgmw3Nn0sfz
-	HleGmjBloik0IEIfqJr9dQGPzQM7goNn1WivZjk7ogBZ6sai
-X-Received: by 2002:a05:6808:c2d1:b0:4d6:92d4:c804 with SMTP id 5614622812f47-5899ebcd5bfmr1676467b6e.60.1797946850611;
-        Tue, 22 Dec 2026 05:40:50 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.googlemail.com with ESMTPSA id 5614622812f47-585669e8674sm6879734b6e.13.2026.12.22.05.40.49
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 05:40:50 -0800 (PST)
-Message-ID: <4ca524d9-bfd7-4116-bbf4-d71d47f42e20@ieee.org>
-Date: Tue, 22 Dec 2026 07:40:49 -0600
+        bh=CsfzhAC6yvycTyRtdMiA65fwCR+nHbtKBmj4hmHyixA=;
+        b=H++r6NwbMd0nXPkkL4tfqKdTMshs8I4bWmDOua3gydShETiy1xEt1HbIrNkSD7GAam
+         aRqfSBvoNNAekzwR2UgnmZIdbUK6K0NVTnqmdX4OSmQxwuuxSED2lVTAyo5KnigKF6ze
+         rm1a+Qwy3O634kzWaB/JhsWLgopqrPRDkeR2jyBGoLO8APsxC6HSARIFG7k8TNjvvtzV
+         nosSIbJqMVEnSRUWA0rEmGt1vvry0kgfpkHXtrr8xMpRN0Ye8keT3vXT54TksetEehaf
+         axgZPnChMflxhthgbjV6OQaCXFCgyjNnnMO5z20av5lqzqWjCmBDRvzJait44XudxHnT
+         6leQ==
+X-Gm-Message-State: AB4q+uFGwEg5EyuvkKBsWdWggtBHZdFm44b9qXwnLMaAGiTz1QmBRIyh
+	g7IiVEmDLr2/6BskWoWr4xBqCQLWWBBbXrDYx/Wwp5/vSjm5Xhadmvw2opOJADUj
+X-Gm-Gg: AZFdTZevZk1b0hDaZC6OAR5ghdwzHSOnToYD/JJjTqcp8LdMtH+izJboB93e19s6259
+	refoRE9gcpnWZVVZcavDdVWsVBmjctc5niV0cPF49ytumud0OHKf09tKg4urioQefsJGU295tbJ
+	QoQlTzrStlxrrweMUSPu5Kp5R3H7V85VVXmpEhfIw2gaUrOca/bDDBmRtlFo7tuizppMhHNtEFc
+	WdJIzgUduMS5BoY1Gm7fbjjriiG2+BDrbViGQ8L4JfLWBW7ypyU8Q0A44cPCs1b7ps1EYrqZOVK
+	Dd8P4mxBx3OcuB9g3t9WjBY4v84Z3kK8rz2RnXBxtXbYYojXGyM3uy7wTFSAfCky4cUPYgyBLPJ
+	AaXEOiUIicKrcDLRN+q499hRNvt3NUC69l8ZZ2uU6PkBYNG+7c5QCMwVayubJyJLWOmavQA7PNe
+	x5D5qJcWe/FfX274sBfSAUY2Zhe1Cq+wYaSadn0YZtCGBvO43we2D3dNZTm7IeMmexn7OXDAhvO
+	+mFRJyenuj4uVVo32Y53brUg0Ox1Op4ySfRzwaiXYXt1Y7n7ELjyanGctSlhUiS4BC6v5bEOUtc
+	FwAmEEYWiy03lUBxL29hLt5lhjz8H7uvGHBhF8eMaClz2b8NGf/MVQEAo/sEArR6B4CCc+golvu
+	qMQyB0Fgkb8xqmI0Dalt1
+X-Received: by 2002:a05:6000:481c:b0:4aa:2afc:e63c with SMTP id ffacd0b85a97d-4f00deea051mr4207634f8f.38.1797947074740;
+        Tue, 22 Dec 2026 05:44:34 -0800 (PST)
+Received: from debian.tailb81abf.ts.net ([213.152.28.84])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa7a9f11sm4957654f8f.15.2026.12.22.05.44.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 05:44:34 -0800 (PST)
+From: Midgy BALON <midgy971@gmail.com>
+To: linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Oded Gabbay <ogabbay@kernel.org>,
+	Joerg Roedel <joro@8bytes.org>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Simon Xue <xxm@rock-chips.com>,
+	Jiaxing Hu <gahing@gahingwoo.com>,
+	Sidong Yang <sidong.yang@furiosa.ai>,
+	Midgy BALON <midgy971@gmail.com>
+Subject: [PATCH v13 00/08] RK3568 NPU support for the rocket accelerator (driver series)
+Date: Tue, 22 Dec 2026 14:44:25 +0100
+Message-Id: <20261222134433.120031-1-midgy971@gmail.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,39 +103,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] net: ipa: use atomic_set_release() for modem_state
- transitions
-To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-Cc: Alex Elder <elder@kernel.org>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <179784542789.438758.8435227566049237943@otcaix.iscas.ac.cn>
- <fdd75c02-0ace-436c-9630-3b54957c7084@ieee.org>
- <179790806014.1290947.1168991823500545336@otcaix.iscas.ac.cn>
-Content-Language: en-US
-From: Alex Elder <elder@ieee.org>
-In-Reply-To: <179790806014.1290947.1168991823500545336@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/21/26 8:54 PM, Yang Wang wrote:
-> Hi Alex,
-> 
-> Thanks for the review. I found this via static analysis scanning for
-> smp_mb__before/after_atomic() paired with non-RMW atomic operations,
-> followed by manual review of the ipa_modem_start()/stop() paths. As
-> noted, it was not reproduced on hardware.
-> 
-> Regards,
-> Yang Wang
+v13 of the RK3568 NPU support for the mainline rocket accelerator.
 
-You should include this kind of information in your commit message.
+This series contains ONLY driver code (drivers/accel/rocket +
+drivers/iommu); drivers do not depend on DTS. The dt-bindings and DTS
+changes are in the separate DT series ("[PATCH v13 00/05] RK3568 NPU
+device tree support"), which this series does not depend on.
 
-Please create version 2 that does so; you can include my Reviewed-by
-tag on that, and then the netdev maintainers can decide when they
-want to merge it.
+Changes since v12 (sashiko review of v12, 2026-12-22):
 
-This is a bug fix, so should be OK despite net-next being closed.
-   https://netdev.bots.linux.dev/net-next.html
+- 03/08: pc_data_amount_scale is now set for BOTH SoC data entries in
+  the commit that introduces the field and the ROCKET_MAX_REGCMDS(scale)
+  formula (2 on RK3588, 1 on RK3568).  v12 left rk3588_soc_data at 0
+  across the intermediate commits, which made rocket_copy_tasks()
+  reject every RK3588 task with -EINVAL and broke bisect.  The former
+  06/09 ("Count the RK3568 command stream in single entries") only
+  carried that one line and is folded into 03/08, so the series is now
+  8 patches instead of 9.
+- 03/08: the RK3568 PVTPLL compute clock (SCMI/TF-A managed) is now
+  programmed by the driver in its runtime resume callback (new
+  npu_clk_hz soc_data field) instead of DT assigned-clocks:
+  platform_probe() runs of_clk_set_defaults() before the PM domain is
+  attached, so an assigned SCMI rate can be lost while PD_NPU is still
+  off.  The DT series drops the SCMI entry from assigned-clocks
+  accordingly.
+- Commit message of 03/08 updated to describe the scale and clock
+  changes (sashiko Medium/Low).
 
-					-Alex
+checkpatch: the whole series was run through scripts/checkpatch.pl and
+scripts/checkpatch.pl --strict with 0 errors / 0 warnings (the
+remaining "Unknown commit id" notes on Fixes: tags are ignorable).
+
+Same base as v12 (v7.4-rc4; also applies cleanly on v7.4 final).
+
+Tooling disclosure: drafted with AI assistance (Mistral Vibe), then
+reviewed, modified and verified by the author on a ROCK 3B board; the
+submit-error patch and the PC_DATA_AMOUNT / clock / IOMMU-compatible
+changes are Jiaxing Hu's own work (Armbian build PR #11860).
+
+Jiaxing Hu (1):
+  accel: rocket: Return the error when a job of a submit fails
+
+Midgy BALON (7):
+  accel: rocket: Introduce per-SoC rocket_soc_data
+  accel: rocket: Derive DMA width and core count from match data
+  accel: rocket: Add RK3568 SoC support
+  accel: rocket: Reset the NPU before detaching the IOMMU on timeout
+  accel: rocket: Keep the IOMMU domain attached across jobs
+  accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+  iommu: rockchip: Keep RK3568 NPU IOMMU page tables below 4 GiB
+
+-- 
+2.39.5
+
