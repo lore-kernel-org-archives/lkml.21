@@ -1,68 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797916588;
-	b=BASaWcjnRMXSS1ep60piAkqkT9Kh8XMr18Eb6mKwyegSe3sCO5fJ0bwY8OIz5W6uiNXY
-	 Xjnjl/FmhBaEC20Hkh/KW5HITwyY2NxEk9nr+J4G4ju7WFdTt+M5B/MUkDd1B/3JzulI2
-	 FBd1WLxM+OarjOEjrrYHzuSfAwLADmzXRoreqmY3Hs5hb6UE45kyMQMzsQqYH5JjqaDGY
-	 hDhI4ZkfkPkEwe7vHxBnr9FgzQsdFtsdZX2cs8i9l91ztvmYSsMI/HI23diN4rbt5qxEP
-	 htrB7rXQEGQeZmKjh4aduNLVeZaIurOESUxM4xor2phyqnefXUbD+bpXpJGqDm2O+Pg==
+	t=1797916734;
+	b=4lHNkg6XG+fo254NHI5LCcBBAuM4y77AGuj/1ZQ8tUL5jSKpQzW+eMY6tkaDRnNj/s32
+	 bu5TiIIC2lrJbSFoHQ5N8GIFSxLx08KQ31rGiUZVyecksXBnr1KENU7i1HJSiNhofYKwi
+	 WAysqkOmdlPBiu8hi8vGw+j6YrS12XUx8uAtp4hSr+9DT02Fc1ZlPIe6Q4h4fexPKUaaS
+	 GtmdrW4cxpHCM9d7K6lifklf0VeNCKvhlHOU5cIzAlON0yvSy9WBSgRAqbqXFXfSgz1yO
+	 fy2DfR4WjPIm0RHhYDHC0rjGTW/F+feuSzCUjqjePUqMo0Q5/cY6SNyD3+THyBFqw8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797916588;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=no3oQCmrW+v34QP5pLvCswE7EffJK98fYMS07huDInY=;
-	b=LGg2li93SjjiKpA2qUeVeCFfh0yysrADfy07B2fUep/jkcSIwTNrN6DjdnFEqeF5LjYG
-	 jjzggrcoN48U2cPB1+zQZSGJNnPaaF4pHYhPsHULZ+oemFq/zc37GX610j3OKespknUA1
-	 JJ5pMBuoZbX59MKU31QnuKMUrXY8/OgCttZwhB/LUiF6cpiftvC3aISRZpQB2LqgQAvEF
-	 +goi9eMzBce7cnJAEvi0HtYIl2DSmlQlRysrG0lyjRAoZzITICah7G44cIEfzdMhRZziU
-	 5VqMm3eoDV6BwE3t2SCVGtn4Flaj5yQwxaNeyFwmwCp0IAb+CR3/AFRXCB5eUowYiDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797916734;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=F/5I5STObX5NwLb9Gwhk4+QoCOAPgkaCR/as3AeJ/7Y=;
+	b=jp34QQRtV+EiKu9EZAdJC+ybbP0usDctXtZq1F19rUEiP6KUoyTGo1yJkiFFGjlVCKPe
+	 zKzyRL1OikiPplyG43+qSVzqxUbm2b0W+29ubFCCYgLcQ/cN199NiQV7P9ql+L4EvDsBZ
+	 KNQT5dt2yXxxzKFOwx5QWHzI9R4SRbOYDocjB8lYHVeUffSPYIxGByr+n7ydT1F5GfRuk
+	 q8Elkquu0Uvu6ewbw3ZIKjkYm9VMHZRjjnTg6FHsCVyUJldaKk/FcrdWDnWcCCBy5ODQp
+	 U3y57Y7Iq3854c58sTH12J1upJqtVkAvooTZp3/BphJUiiiKDz4608NJHrkpUhOlRRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=smail.nju.edu.cn;
-	spf=pass smtp.mailfrom=smail.nju.edu.cn;
-	dkim=pass header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=IvuWjaQv;
-	arc=none smtp.remote-ip=54.254.200.92
-Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mb2X5Mi5;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5722B606A31A;
-	Tue, 22 Dec 2026 05:16:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5722B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=smail.nju.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=smail.nju.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42882606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:18:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42882606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=IvuWjaQv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
-	s=iohv2404; t=1797916511;
-	bh=no3oQCmrW+v34QP5pLvCswE7EffJK98fYMS07huDInY=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=IvuWjaQvkd4DYI+CfT3Vzr/rgETkKuRqFoCIOlDDZsuOjNUQ6noFi+9RhR753YNW4
-	 3QXHbg5ojVS+D4Cw5pwO0l85Yw1ljDQEq8UsnevD8sSlNSOQXREc7kY8Anl8eq4Q8o
-	 AQe9lh7J0aIK3LI/QHtJEmd+14/2vlhMmRQ5T3I0=
-X-QQ-mid: zesmtpgz7t1797916510t499f65a8
-X-QQ-Originating-IP: mbDjg6/WaTSs6oNsGPC1XZ5Mls2PyeflO282u64zB1A=
-Received: from hepeiyang-vm.wu.lxd ( [36.152.24.145])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 22 Dec 2026 13:15:05 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 1454236950665965106
-EX-QQ-RecipientCnt: 8
-From: Peiyang He <peiyang_he@smail.nju.edu.cn>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: linux-rdma@vger.kernel.org,
-	Chiara Meiohas <cmeiohas@nvidia.com>,
-	Yishai Hadas <yishaih@nvidia.com>,
-	linux-kernel@vger.kernel.org,
-	Peiyang He <peiyang_he@smail.nju.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH rdma-rc] RDMA/uverbs: Move UCAP FD parsing out of ib_init_ucontext
-Date: Tue, 22 Dec 2026 13:14:42 +0800
-Message-ID: <A668865D983CA06D+20261222051442.2809352-1-peiyang_he@smail.nju.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mb2X5Mi5
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3bb9fa383c0so27786a91.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 21:18:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797916733; x=1798521533; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=F/5I5STObX5NwLb9Gwhk4+QoCOAPgkaCR/as3AeJ/7Y=;
+        b=Mb2X5Mi5VC+XjTW7ZiDrMOOyRQ5VDz5vp1aEpVl2dEjArdND7JMHwYGKvopp/1hn6I
+         g+NwDrUHfAWfM3jfd6MoVOgZfvbTFNzOOemjXBzTLgQ2ORWoPpyPK/BZEjL1dnpEm3j2
+         CR8nQZwy3jWg5Ho1z3eDY6SY+NDCDwyPnihwy8dA0KHRui+U6Ziq9VyxRTAeZeHve9fv
+         sCiJ2esA3EVKDsYEgQZyFdUpOjNq2nNXIS+G305yWT3GEVW/wkS1MOxp96CSIYN2CaQb
+         cVeHGbLaOqhYgiWQKtiSWNRMleIIddLG5IcT7plDfPMePDwQKeFjARCwl8q+DiAe5Wnh
+         CjNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797916733; x=1798521533;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=F/5I5STObX5NwLb9Gwhk4+QoCOAPgkaCR/as3AeJ/7Y=;
+        b=hWtQtSqOntALB1PwT43bj55omwwDVM61g17mrjvIxEq6cD4w/c5a2SQLumAJ+y3x4R
+         qme+/bHJGEkFlRh0AQeS/sSFOXCWvpuFP/qCJIou3T6wJ/9z9CNqMv71k3Ad8jp0cdLc
+         jQv1+n7mqYbbKeaPxOP0JWi67b9kUMFF+wVyT6atjwFqye0lYRmJtTE3eLNwYq/N3u9w
+         /8YxOOmAAM6el+q24eSntV9JHxiZ9mFTq3r6dMu6vaNV1K2OJHp73Pke1JGUqKL2avZl
+         9ZPB2Ha0wIqSzFUBMrEI9qDTr/MXM9uyiiRgIdBupuoQS5j41CAl8108rhKgxxKxDdxW
+         kZSA==
+X-Forwarded-Encrypted: i=1; AL+hErEV6+ohnLfW70DyqKA27olNQ3uum1I6dItrj1mMOqCj3I5j07Al04LK0bKwbElIzUW8Y/P/ZGVUkTi7/8A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPjth4SAhueVU+kYe/Q/4AGN55UWPefuPN8GupfOX2oVTZ5c2Y
+	HB/B5m9I9ASzrrVLSP8Xs5RpKWhki2K1YS83iDIGtks81/nCRBhmGMdn
+X-Gm-Gg: AZFdTZdxM+8GDH49SbTzm7BS572uES5tyrTRdL+m5tpnrp5ZYffuvVRS27nupBsUMNQ
+	w4IvVbaRWZ56HInJnih3a9CGWtKjiyTG+/MENN/Ffw9IlXxZ0Gwa5Zl4CHic8v56twjCNmuBuxS
+	XfU1m503RUEorQH6tYP6FNLijL79wpaoXVmvKlgRuNqN0ioNT/RV+qL8RBET6V8Wt+cc+iVTt0N
+	VNGEy98rsN9YRVjte9UqcS8gpzOsnWUB9s7sGunsHe4a1ExKECF5/AICpaJys20ZaSKzy5PJYfM
+	gh8+cP7eqbpvBqlP6mr8XUvISK5Avs2BICsVJ8x9RhQ+9AvLVf/HEGr4Oq7E3ZuL3zY8a8g2GlC
+	uqHO95xIw7wBW5h7iUZ2xACeYkhi7HcLr9GHE0//+3/Z4fyeLSgmueHux8iLZykiXhEkk8T/ft3
+	e3FF7RnupYkMzhro7umq8u0Hoh4RpyiusV3krBztf4o9ZOZrsTsNAzCSs027XTyMUqIHJLgLKBB
+	VXu7JsD6ZScBzt7kAR6xJUHl1TiCIQh7Ykgv29Kn0vi5Mf/nC8P1gtYd1CQ6OpWVUVKDuyAcQYA
+	dvMOdSBJhd+wxYUvBHAX8igB3V/xvCjjt+z2SGtmH5JAytbWgvTxgv/RPzs6gJ4u2DY=
+X-Received: by 2002:a17:902:e5c4:b0:2f7:6c4b:e07e with SMTP id d9443c01a7336-2f771d4e23amr12187175ad.1.1797916733500;
+        Mon, 21 Dec 2026 21:18:53 -0800 (PST)
+Received: from [127.0.0.1] ([204.152.208.132])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f245d9c3a2sm7101311b3a.0.2026.12.21.21.18.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 21:18:41 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: Konstantin Sinyuk <ksinyuk@kernel.org>, Koby Elbaz <elbaz.koby@gmail.com>
+Cc: Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] accel/habanalabs: fix offset + size overflow in validate_export_params()
+Date: Tue, 22 Dec 2026 13:18:20 +0800
+Message-ID: <20261222051820.2519693-1-wirsbf@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,170 +93,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
-X-QQ-XMAILINFO: Ocns8ug84zPhOMQDmDyOJVswdJZWPK/J2uUxSj7fmDySml5tuWdu5wX8
-	QVL+E1Ci4E8ldA11ARSCQv1bAoetQhK1E2CYXIWlZpCBf7aSqq43GZdhHPgIAFIqLl8t3g8
-	38RqmAm9bzA3oQDmuO/2eji8SUUCN9J0LvXhmsApJheqNjW+35295lCLBEETTh9U6rbAP8u
-	jBsXndy/hBxIr7rrHGnnrEwefcEnCoHCuN7x4M5KOUetjedeKnXdh11nykMnMfwIslMOmCy
-	OF2DZeOgoIHVacpqNzlzEsqn9Q9cHgHfXcpydcVrhTIOroPztbCgO1gK2VSsPKUROcRojyL
-	ab0yLIFuWgsx/7mhR4YLfP6U3xSJNpEiw/fBvSc6ErZN9oy0pIl32MmMYUfdItJ+wRRecO9
-	0HADjZnO5L3F9rg2Y5QlBsyK8gP0qJ3vIkGXONeywStxOlgfFRX8UK4x4Wh1vJsUw/wBJgT
-	NYifaxNkJt7Ayg4bhiRmDp3G86luK2bO6pKGUAdg2kcJ6RGdnUkKGWZyQTwvpfPi5QQwXkw
-	17rqLN/bOnuI+mkYgWs43p+guCr8vGViJLI4GTlXFGx03m5zNE7OFXlJUC8JOiB8zVb2JDd
-	vA+OfAwjpcMfXBe9rSuMjhIhFbEGVLpgJBmjPX7JrPSg7QVF9Kpzn76lD5SC6qbTli5IemQ
-	nHRQ4SoKPjXqu8P2EBMGwo1Ss+xxacCFoIzMaXkY5CvQCeR4QyWkay2A8WcXNvd4F77xO2r
-	cKUuXK1vlGfE342QSDS7R4NX5YYyPtJsMfKQ4V3Njuwz9/XxvMZH7f9YXbj5NFmZwuOeRaU
-	pWe7SkbjxXpLvIzp1lwRaTJF1iA0PWBGt+waJoG3Nky49ml5B7LUmO+Pn67mGud0HuN7E0V
-	CFjigOvsU3rj//eQ7QO/vUX/L5zjH85LPsmOD1M4Um31Fbe1RjNgVrX9YYbWAOrh7R1T0Au
-	up6h6ljIGw717qNWwezEmVZdi+pOKx8oX1sb72kSmzuDwAlDB1fPhTQDKxo+PdDPzpwSvws
-	CQAZuv7Qu1ABxjC9ePjmxRgXP+q1T7a8PTWBPYPw==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-X-QQ-RECHKSPAM: 0
 
-RDMA uverbs allows userspace to invoke legacy write commands through the
-RDMA_VERBS_IOCTL ioctl using the UVERBS_METHOD_INVOKE_WRITE method. When
-that method is used to call IB_USER_VERBS_CMD_GET_CONTEXT, the kernel is
-supposed to create a legacy ib_ucontext and return async_fd and
-num_comp_vectors via UVERBS_ATTR_CORE_OUT.
+validate_export_params() checks (offset + size) >
+phys_pg_pack->total_size without checking for 64-bit unsigned addition
+overflow (unlike validate_export_params_no_mmu() right above it).
 
-Currently, ib_init_ucontext() is *shared* by both
-UVERBS_METHOD_GET_CONTEXT and ib_uverbs_get_context(). When called
-via UVERBS_METHOD_INVOKE_WRITE, the handler forwards the INVOKE_WRITE
-attribute bundle straight into ib_uverbs_get_context() and then into
-ib_init_ucontext(). Inside ib_init_ucontext(), the kernel checks whether
-UVERBS_ATTR_GET_CONTEXT_FD_ARR is present in the bundle.
+A page-aligned offset and size whose sum wraps modulo 2^64 (for example
+offset = 0xfffffffffffff000 and size = 0x2000) pass validation and reach
+alloc_sgt_from_device_pages(). There, the start_page loop runs until
+start_page == npages, causing page_size - offset to underflow, an 8-byte
+out-of-bounds read of pages[npages] at device_address = pages[curr_page]
++ offset, and a zero-length dma_map_resource() call with a corrupted BAR
+address before failing with -ENOMEM.
 
-The problem is that UVERBS_ATTR_WRITE_CMD and
-UVERBS_ATTR_GET_CONTEXT_FD_ARR both have attribute ID 2 in their
-respective enums. Since UVERBS_ATTR_WRITE_CMD is mandatory and always
-present in an INVOKE_WRITE bundle, the check succeeds by mistake.
-ib_init_ucontext() then reads the 8-byte UVERBS_ATTR_WRITE_CMD value,
-which is 0 for IB_USER_VERBS_CMD_GET_CONTEXT, as two 32-bit file
-descriptors {0, 0} and passes them to ib_get_ucaps().
+Use check_add_overflow(offset, size, &end) before comparing against
+phys_pg_pack->total_size.
 
-In a normal process, fd 0 is stdin rather than a UCAP character device,
-so get_devt_from_fd() fails with -EBADF. As a result, calling
-IB_USER_VERBS_CMD_GET_CONTEXT via UVERBS_METHOD_INVOKE_WRITE fails. Even
-worse, if fd 0 happens to be an open UCAP character device, ib_get_ucaps()
-silently grants that capability even though the caller never asked for it.
-
-Move the UVERBS_ATTR_GET_CONTEXT_FD_ARR check and ib_get_ucaps() call out
-of ib_init_ucontext() into UVERBS_HANDLER(UVERBS_METHOD_GET_CONTEXT). All
-other UVERBS_METHOD_GET_CONTEXT attributes are already handled there.
-Store the resulting bitmask in attrs->context->enabled_caps right after
-ib_alloc_ucontext().
-
-Fixes: fe9d7822baee ("RDMA/uverbs: Add support for UCAPs in context creation")
+Fixes: d70885800c4b ("habanalabs: modify export dmabuf API")
 Cc: stable@vger.kernel.org
-Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
+Signed-off-by: Li Sheng <wirsbf@gmail.com>
 ---
-We caught this bug while testing IB_USER_VERBS_CMD_GET_CONTEXT via
-UVERBS_METHOD_INVOKE_WRITE on rxe0. Before this fix, the ioctl
-consistently failed with -EBADF; after this fix, it succeeds as expected.
+Compile-tested drivers/accel/habanalabs/common/memory.o (x86_64 gcc, W=1);
+not tested on Habana hardware.
 
- drivers/infiniband/core/uverbs_cmd.c          | 19 -------------------
- .../infiniband/core/uverbs_std_types_device.c | 19 +++++++++++++++++++
- 2 files changed, 19 insertions(+), 19 deletions(-)
+ drivers/accel/habanalabs/common/memory.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/infiniband/core/uverbs_cmd.c b/drivers/infiniband/core/uverbs_cmd.c
-index d5d6fdeee6cc..4e9fc10d99c4 100644
---- a/drivers/infiniband/core/uverbs_cmd.c
-+++ b/drivers/infiniband/core/uverbs_cmd.c
-@@ -42,7 +42,6 @@
+diff --git a/drivers/accel/habanalabs/common/memory.c b/drivers/accel/habanalabs/common/memory.c
+index 361cff577..4be2e9b4b 100644
+--- a/drivers/accel/habanalabs/common/memory.c
++++ b/drivers/accel/habanalabs/common/memory.c
+@@ -9,6 +9,7 @@
+ #include "habanalabs.h"
+ #include "../include/hw_ip/mmu/mmu_general.h"
  
- #include <rdma/uverbs_types.h>
- #include <rdma/uverbs_std_types.h>
--#include <rdma/ib_ucaps.h>
- #include "rdma_core.h"
- 
- #include "uverbs.h"
-@@ -211,8 +210,6 @@ int ib_init_ucontext(struct uverbs_attr_bundle *attrs)
++#include <linux/overflow.h>
+ #include <linux/uaccess.h>
+ #include <linux/slab.h>
+ #include <linux/vmalloc.h>
+@@ -1957,14 +1958,15 @@ static int validate_export_params(struct hl_device *hdev, u64 device_addr, u64 s
+ 					struct hl_vm_phys_pg_pack *phys_pg_pack)
  {
- 	struct ib_ucontext *ucontext = attrs->context;
- 	struct ib_uverbs_file *file = attrs->ufile;
--	int *fd_array;
--	int fd_count;
- 	int ret;
+ 	struct asic_fixed_properties *prop = &hdev->asic_prop;
+-	u64 bar_address;
++	u64 bar_address, end;
+ 	int i, rc;
  
- 	if (!down_read_trylock(&file->hw_destroy_rwsem))
-@@ -228,22 +225,6 @@ int ib_init_ucontext(struct uverbs_attr_bundle *attrs)
- 	if (ret)
- 		goto err;
+ 	rc = validate_export_params_common(hdev, device_addr, size, offset);
+ 	if (rc)
+ 		return rc;
  
--	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_GET_CONTEXT_FD_ARR)) {
--		fd_count = uverbs_attr_ptr_get_array_size(attrs,
--							  UVERBS_ATTR_GET_CONTEXT_FD_ARR,
--							  sizeof(int));
--		if (fd_count < 0) {
--			ret = fd_count;
--			goto err_uncharge;
--		}
--
--		fd_array = uverbs_attr_get_alloced_ptr(attrs,
--						       UVERBS_ATTR_GET_CONTEXT_FD_ARR);
--		ret = ib_get_ucaps(fd_array, fd_count, &ucontext->enabled_caps);
--		if (ret)
--			goto err_uncharge;
--	}
--
- 	ret = ucontext->device->ops.alloc_ucontext(ucontext,
- 						   &attrs->driver_udata);
- 	if (ret)
-diff --git a/drivers/infiniband/core/uverbs_std_types_device.c b/drivers/infiniband/core/uverbs_std_types_device.c
-index 597213febed8..704e34b6dbab 100644
---- a/drivers/infiniband/core/uverbs_std_types_device.c
-+++ b/drivers/infiniband/core/uverbs_std_types_device.c
-@@ -10,6 +10,7 @@
- #include <rdma/uverbs_ioctl.h>
- #include <rdma/opa_addr.h>
- #include <rdma/ib_cache.h>
-+#include <rdma/ib_ucaps.h>
- 
- /*
-  * This ioctl method allows calling any defined write or write_ex
-@@ -248,6 +249,7 @@ static int UVERBS_HANDLER(UVERBS_METHOD_GET_CONTEXT)(
- 	u32 num_comp = attrs->ufile->device->num_comp_vectors;
- 	u64 core_support = IB_UVERBS_CORE_SUPPORT_OPTIONAL_MR_ACCESS;
- 	struct ib_device *ib_dev;
-+	u64 enabled_caps = 0;
- 	u32 ctx_flags;
- 	int ret;
- 
-@@ -265,6 +267,22 @@ static int UVERBS_HANDLER(UVERBS_METHOD_GET_CONTEXT)(
- 	    !(ctx_flags & UVERBS_ATTR_GET_CONTEXT_FLAG_ADVERSARIAL_SUPPORTED))
- 		return -EPERM;
- 
-+	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_GET_CONTEXT_FD_ARR)) {
-+		int *fd_array;
-+		int fd_count;
-+
-+		fd_count = uverbs_attr_ptr_get_array_size(
-+			attrs, UVERBS_ATTR_GET_CONTEXT_FD_ARR, sizeof(int));
-+		if (fd_count < 0)
-+			return fd_count;
-+
-+		fd_array = uverbs_attr_get_alloced_ptr(
-+			attrs, UVERBS_ATTR_GET_CONTEXT_FD_ARR);
-+		ret = ib_get_ucaps(fd_array, fd_count, &enabled_caps);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	ret = uverbs_copy_to(attrs, UVERBS_ATTR_GET_CONTEXT_NUM_COMP_VECTORS,
- 			     &num_comp, sizeof(num_comp));
- 	if (IS_UVERBS_COPY_ERR(ret))
-@@ -282,6 +300,7 @@ static int UVERBS_HANDLER(UVERBS_METHOD_GET_CONTEXT)(
- 	ret = ib_alloc_ucontext(attrs);
- 	if (ret)
- 		return ret;
-+	attrs->context->enabled_caps = enabled_caps;
- 	ret = ib_init_ucontext(attrs);
- 	if (ret) {
- 		rdma_restrack_put(&attrs->context->res);
+-	if ((offset + size) > phys_pg_pack->total_size) {
++	if (check_add_overflow(offset, size, &end) ||
++	    end > phys_pg_pack->total_size) {
+ 		dev_dbg(hdev->dev, "offset %#llx and size %#llx exceed total map size %#llx\n",
+ 			offset, size, phys_pg_pack->total_size);
+ 		return -EINVAL;
 
-base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+base-commit: 55a36ac33a2cf0f64477c5d51d10a70b7a7e39df
 -- 
-2.43.0
-
+2.56.1
