@@ -1,142 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797971616;
-	b=l42ua66eAV3HzYcO8gComF1Y/6sO/WXeaBcsY0shtepl2W4LPfZRKlYW84qtUwEa3b5O
-	 7KF7LTe4PiJLJl8nY/N/IpavK6zk990Q2Wego35pW6ErmXfExsb235yVFiTV1Ex2n+Vpc
-	 dLMu3iSQgokf58QM0ujQtvI7yVf8BfvUIPi4elNNd6wL4vE2CLAiEefEvHsrB1fYOk+XM
-	 Ho2UlA/KrbtAYMSj3/OV5gtD/g+Vp61Z1FdoRpb6B2NCRss1KCDxfBbwKgs4Z46qUz/DI
-	 Qe0QFeYuc58ND02rVa7OokIoTcYRinIQ3nf7u3wDFCxgxrVtQprTMBiqdmBOIS4IV5w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797971616;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=0LvXvf78b233JXL/9Bu5hFydSLvE1d+NHshj2g3p80Y=;
-	b=mDPeyfa75oqAG/eIT4PULU8rBX0c8bH6BSdukpszzDwTp8dou/j/VyC8gLDjnG7y5GfD
-	 HcfHIq1Z172z5QPN8I5X6SpqDMQry+OXsp+AMHKZGKrVU/+3sqckT6erD20fcJK0GK6A6
-	 HcXVDxmR4kpVuDEOxQ8temgUzvLUNTKtDiaOBBBfwg8zI5ooxXALQtP6BFJxYosT8bd6o
-	 TdTkktdZhbkt+DHhbJL5YMFth0giunHZse+gX3RuBJytQ815ebOsJLt7uVBJ2iI9Km+0o
-	 E1nHBTHxvbN6xq/m7q0pi5Z9sqxoZRibJUkQMAYzvFN+OPJ4fIob4jiqa4Cx+HNopPQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ti.com;
-	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b="V/qT082s";
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=ol0qcIZH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
-Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797971617;
+	b=rkELVc325FfPGn4G0dGaSDT6MFiV882kUnh7tdBq5GUIxkgUTkUoCQBAv9Ds3WmWIgh5
+	 5FOocxTp+TRE6feOxlJNc3PWN6ZGnSf+lOH3ETaiYdcLVxMOPBeRL9zdY/0ISDqChy7/C
+	 nCN3+aFS/pKrsE0EpfyC4BY2DeHbNOwIvcPmlDNPjmJbc6Ymvcenje8xL0qTOQawyaV5+
+	 Vx++2aTGdp3GQVGsaYQMHqlpAFV6Vk7uzhrtJwdCaHrXWiIpK3xum+X5r5nmJQ9d13nLc
+	 6eU0Tv/W4u1bFf57gtdnK10A0srDAqfMEvxutG2HJrhKDqPpB6VTdRRr6XX8Krq0Irw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797971617;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ixfwzF+XLgSK6SUPNRawromacKjPbK2rS9lKmmsO1VI=;
+	b=hPYlDNu7PdqyoXbs9D8xiSaoVVF4u2L+kqOL8sOVok7KjVyUxx8gTjl4AK0mZCGHwJ/z
+	 RxXTBVbv1Gt1mo1UdAB38zP8M+wKIg05A593ABtXoJfEUTT2Na9thcPhXQDx09WIio1ZX
+	 TI4oFcD9mQyq0VjLG8Mt67d1yAiGAl3z5+yicVcOtVKmko7ne/ZqMl13RRn/b/bMgiDsD
+	 hPa35fseAaFFU+x1lgVjghkXlKkoDU06Dx53x5L8FGZwUpyiUvuLjnW2Q6s1Ule01ODMW
+	 g6FuGriwvB6O3llHD18lASNm41vCT7IG8Z0UAHs9bvbGbFk35IZCo1U0NHSY/oTrlWQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=aw7QJ00L;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E86A606A696;
-	Tue, 22 Dec 2026 20:33:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E86A606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA29606A691
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:33:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBA29606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=V/qT082s;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=ol0qcIZH
-Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMJk2vi642685;
-	Tue, 22 Dec 2026 14:33:15 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=0LvXvf78b233JXL/9Bu5hFydSLvE1d+NHshj2g3p8
-	0Y=; b=V/qT082sVmJCYZvVZvpvGmn1eWhh/vMrtEK27Jn+hmCtlZ4GTjJj972qw
-	eI4uZ/DrZ0KuktX1bZyINazTqwknZFkpWi9qWtAzUu3dh0FEVOWRj0IkQfd2dcsO
-	4N76T0hq6I6E3a0thapo4kc74tDqb+pLlqeO/Ffabi15D7/RnO2knkYAFqrvfX0r
-	24oMaEcoJ3g9w/wEOH0rebNOP26zjpDN+eUqWIOVDb4MlikiGdoZFSOnGR1SFnJk
-	CN9tTMpfD02RK8SNAp2AWAKgXCbhTyBXfcYXWBtQe6+nTuVDQ1yBwt2PtrDypmIV
-	Lc8UF3o4mzP/4AV5dMYOrIDGMEG7g==
-Received: from dm1pr04cu001.outbound.protection.outlook.com (mail-centralusazon11010026.outbound.protection.outlook.com [52.101.61.26])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jqmv7uq9j-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 14:33:15 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GNlhYib40W41CBgwhifvofXpwzLRuRG88h9UeaRq7gb9B+5S84cDYBw2EZhiqeUvr4k+OSPIP/I/T0ICcorkUwJ8t9pFtJLcXyU7HnrK8GEsM+h6KI/8xJtZiISv6mLQjnKaXH2iHor+7VHHqPnDZJUM8alMz53/uDG6SqDcyItkMKaNDt9ZDOg/xGKc6QRiCLSPDiG7oCrOIiLv0cnPETMEweWYkKhsFROkFfx/LXunX93eKXcr6RHEuahKVNS+gqZQLy1KArqnYkTAxQXpZaVTEtcI2aXJMk+3W3XqdNyPmSzYnVPsyNSETpaX/nMTnOWObtYDKkiGBvjnYXoJow==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0LvXvf78b233JXL/9Bu5hFydSLvE1d+NHshj2g3p80Y=;
- b=henh4EghMA6nDdRiARN36de4wmvWcHuCqf2FpGAB8RbVgcztWrcCahYuBYN+iNmPwkNYlgtHjiIrlxY0VhBPbWzBuUNW1E3m5JtB52jTQXjbIWq6OwMjez1kBA/+GJWBO/6OQK3ZTi7FwNHdrYDoCBKMviR5TtBZVdY8HH0WDqO6y9wVkL7A+/qGXVZcGMWri0AaFvovDXk+xrZeYkbiCUmLDdoy9Dsd/1V4HlGBsET0j8V1lqYCHNoQCfnQFcOeqnFPApKdRB9r0gL4uoo4lArXpJ1L5NMwjomTgZW7oFjWC2DzkhPESneS6612TRVRGGUwKy0tJzt915qmH5RZFw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.194) smtp.rcpttodomain=kernel.org smtp.mailfrom=ti.com; dmarc=pass
- (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
- (message not signed); arc=none (0)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=aw7QJ00L
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c59a1620ef2so202697266b.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:33:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0LvXvf78b233JXL/9Bu5hFydSLvE1d+NHshj2g3p80Y=;
- b=ol0qcIZHRSwvKdQ6xuuJVHYBGO4nKaiDiFcUYzTPA6SlfjOlnmqsTrOA2Wau54Gzd8TjNXuI/TnoH0rEZbYrcMHEMjpb8fjNrOp8lB5STNpunt4qvoWinCw+Tj8g1smG0VB11Xw0y5gKyfPr4vDLvoX7ZcuLVXy2HZmWGf0Zcrs=
-Received: from DM6PR07CA0134.namprd07.prod.outlook.com (2603:10b6:5:74::17) by
- BLAPR10MB4948.namprd10.prod.outlook.com (2603:10b6:208:307::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Tue, 22 Dec
- 2026 20:33:13 +0000
-Received: from CY5PEPF00000E77.namprd02.prod.outlook.com
- (2603:10b6:5:74:cafe::9) by DM6PR07CA0134.outlook.office365.com
- (2603:10b6:5:74::17) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Tue,
- 22 Dec 2026 20:33:13 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
-Received: from lewvzet200.ext.ti.com (198.47.23.194) by
- CY5PEPF00000E77.mail.protection.outlook.com (10.167.247.39) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 22 Dec 2026 20:33:12 +0000
-Received: from DLEE201.ent.ti.com (157.170.170.76) by lewvzet200.ext.ti.com
- (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 22 Dec
- 2026 14:32:50 -0600
-Received: from DLEE213.ent.ti.com (157.170.170.116) by DLEE201.ent.ti.com
- (157.170.170.76) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 22 Dec
- 2026 14:32:50 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE213.ent.ti.com
- (157.170.170.116) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Tue, 22 Dec 2026 14:32:50 -0600
-Received: from santhoshkumark.dhcp.ti.com (santhoshkumark.dhcp.ti.com [10.24.50.21])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BMKVXAJ3774297;
-	Tue, 22 Dec 2026 14:32:44 -0600
-From: Santhosh Kumar K <s-k6@ti.com>
-To: <broonie@kernel.org>, <robh@kernel.org>, <krzk+dt@kernel.org>,
-        <conor+dt@kernel.org>, <miquel.raynal@bootlin.com>, <richard@nod.at>,
-        <vigneshr@ti.com>, <pratyush@kernel.org>, <mwalle@kernel.org>,
-        <takahiro.kuwano@infineon.com>, <grmoore@opensource.altera.com>,
-        <marex@denx.de>, <computersforpeace@gmail.com>
-CC: <linux-spi@vger.kernel.org>, <devicetree@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-mtd@lists.infradead.org>,
-        <praneeth@ti.com>, <sebin.francis@ti.com>, <u-kumar1@ti.com>,
-        <srikanth.boyapally@amd.com>, <m-shah@ti.com>, <s-k6@ti.com>
-Subject: [PATCH v12 11/19] spi: cadence-quadspi: refactor direct read path for PHY support
-Date: Wed, 23 Dec 2026 02:01:18 +0530
-Message-ID: <20261222203126.648930-12-s-k6@ti.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261222203126.648930-1-s-k6@ti.com>
-References: <20261222203126.648930-1-s-k6@ti.com>
+        d=bairaktaris.de; s=google; t=1797971615; x=1798576415; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ixfwzF+XLgSK6SUPNRawromacKjPbK2rS9lKmmsO1VI=;
+        b=aw7QJ00LlmFpWF98z0pKFC7JRXSXAdp8CwA0xGJyb25xSXmldNIZJLdWp00jNEw6fO
+         zE5N9Xr5jrMzM0zNPofS0+1HDmGDsoM+cho+N9rBV/65bSqqCS2HXQM3f8kSi2Au3irw
+         m6zn1pJMATfK9XtG7Xo00f/RvkyKFSyhdDjNwgx4BOL9MS//u9jduy/iZ1TJJTQMYIwx
+         lJy3bgUrXdv9lXHG5lLVByGrpA9J0Q076V6baqBCjJktZL6vGrJCudXDDgcU72MMGQHl
+         VuDXI60SMwPBrdmzYbZE/aNK7RtBuIOYYiGaVj4YaIrYGn9sQy2AZkCUszAI3hZgAFk8
+         mQFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797971615; x=1798576415;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ixfwzF+XLgSK6SUPNRawromacKjPbK2rS9lKmmsO1VI=;
+        b=fZ8EqfS9FWWXRFdQkoLbIdudyCax43oAzaFhHfT/qbLHKTXeD2qI2PqkmnGM5zHSdw
+         34XCQpvH85nVTPVgA5nzs/nDNHW4SqN7+IenyOTSFE6alo7X5Jt+ehbKdECwZ7mZxzPL
+         pM1Nah9jxs5+84vXiLZ3ezkT3IXVzUaihJN2SqbUHSGuMNqXXQgtTLGKr/Dgn8gUgzaz
+         wy1U9swsY7mwYgz9naI5kwbRUf8XQprHspmvs0ZXglzlqb7siM6WG/ayHpmbc8SHTm8b
+         tF5XhFnQvG1e0CBayKv1FkhcEcHiScYVqEkOqlqJLMGxsDBSfKxAk4/FOM7V4fq/V3JK
+         CKhw==
+X-Forwarded-Encrypted: i=1; AL+hErErS3pYWkdCCUgrWnnatZzXl9/P4upO24lKd0jyLUC070y7iVLsS2DtVohDHEIcS73+CypkkiCzMVAxlbc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF030p95W231PfNSTYvlf59iYJsfP9us4VKKLecMNOH2MM0nA3c
+	TeA5PwllbhKaas4/SN/JtKXSu4j+Ar1m1lzGTE16/j7T2m+uI/giiuFe7kPXiRU7Qw==
+X-Gm-Gg: AZFdTZcITUeCTcs9vK4KNA+GvrJw2uPdb0Hp8JWr8ctqWz6Arg6Gin9PvJGo8yB3Uhe
+	JYmB24gBAwvHILLQdR4GZ/itiPUCvipCe32T/KYNrkRqurXeeeLL1wjVQDnBQqutwCueijf836L
+	rxp5jp2HJP/g6H1L2fcy0d/ia1GGKC/aTKsZztSfjwTWs71JVF8Ut7rC5hrKQlCmk4RLVZbQw+W
+	te+PTA3HO0dfJS7hxhRGVjnMP9mA+tZ7FQzu2V4NGu1J1aL/mDgbLyeP+UY3CzT29Gs9LJ1Nc83
+	1eG9FDju/TqesfdnUZFq5GJycF4aAfhej7gP1PRmC6z5AQ5cUt9WU5XHpYCcHbNoVPikv9wJ5co
+	qRHWdNb3wCqYf/kl7VdIrJP0sFXpBK3WfVYfMz0rscN2QK+WTAYDKd+MG0rajaabQOojL7L/7xZ
+	I81Nn0jCWQWCiIe/zxIFq+eli7nfVe7x8A8vB79ewLHbwLr87LcozmKLBsBzU7wLNX2Vai4OqyA
+	j++9HRuD6vb/xmf86PJnv1j34AEUBn6Gh+dXmNovfVjDOWI4lgLFCoVo8M04Wgp8DtCn/GzHe7H
+	DiFLOJfM7ANKBPqwP6tDpxVX3rFBMeD2dUfF6wr6rmUIcg1CLw2+pTvKZZ+wnmoqGtBIz3PzFHT
+	7WU3Z/11ZFSwG79gSVaxlzaKdvPlqZLpIPpSSaEcPLBfUXfFUB7DWrG1ZW7n3Vx8mdL8MwDP3Ys
+	Gw6+ndTHBhlp/h7qRd4272aiNTs1ndunQtnj2jHaemy9lhIolqseXf8XZdSefSndKbEjJBxuO3D
+	l3caagwp6/GD8VgPFBYWi1UBVzoftSSjchPufJwsqp3uTqaX0VQ+nuYrtQYdqCyXD0Zlak6WNB6
+	O8rM7Jn5tuaIgQatFOrxaelzA+c6AAYK8npzyS1VZeny7XE5DabA
+X-Received: by 2002:a17:907:9610:b0:c40:b59:f with SMTP id a640c23a62f3a-c59ea92f4c7mr197286866b.47.1797971615304;
+        Tue, 22 Dec 2026 12:33:35 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a632c41sm272450066b.52.2026.12.22.12.33.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 12:33:34 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Semih Baskan <strst.gs@gmail.com>,
+	John Crispin <john@phrozen.org>,
+	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
+	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
+	Sven Eckelmann <sven@narfation.org>,
+	Pradeep Kumar Chitrapu <quic_pradeepc@quicinc.com>
+Subject: [PATCH ath-next v2 3/3] wifi: ath11k: select the hardware mode by machine compatible
+Date: Tue, 22 Dec 2026 21:33:27 +0100
+Message-ID: <20261222203328.2715260-4-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261222203328.2715260-1-julius@bairaktaris.de>
+References: <20261222203328.2715260-1-julius@bairaktaris.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -147,153 +111,155 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PEPF00000E77:EE_|BLAPR10MB4948:EE_
-X-MS-Office365-Filtering-Correlation-Id: b2cab854-73c9-45a7-b5d5-08df606accea
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|23010399003|36860700016|82310400026|1800799024|6133799003|921020|18002099003|22082099003|10067099003|3023799007|261009223027099003|261009221227099003|261028144727099003|261102123227099003|261021121427099003|261021135927099003|261021133027099003|261021130227099003|261026140227099003|261026121527099003|261022075727099003|261021123027099003|261026135527099003|261022115727099003|261022113327099003|261022105027099003|261026130827099003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	+HdnfDQC5Biyez7VPEmUZZHRrzCjlnCho+TjfBsmQ3ooMGCXI7kT+sdjY6xJ3D4mKnbmIt1YVILaA/JG1lgATGzcnU//de32hF+9pUNcWyzXhY169UCWIL3OKA817ktPBQEvJzYyEPuq9BI/e75fAaQa8ex2uUnVSkMm5xuI5v0ZGCkc6s7rJRVqiEuea2EwDyH2k258+rA+cuCb9b/S3MsWrdskSZzFt75y5zCTEAlF4OWthl4ulcyZZ6FZmAoDrTgSdhE4jbV7+kcG3//RLcxAqz7eQTYH24SVsQxqY0KGhqDQUNe5k5568YONz371QQQlF4ScIPL+c2cD4UtwvP35sw0524H07Bw8ksGl5fpwt//BHL1eBmcJMjgP93mgZ5rcSHs1qiBojT1uLMfVrVcdmS6/JBuocde3ZiDE949Az60IBdV3/WJMOWo2DrGTEUjpR7LIuQClBEMO1RT9SFIBgr9DIG6Gufw5x3/nXCOaU9FtX3SlfdR6hfCXGnyH+OJZBtS5cjf3/dIk2tESthqo0HWhL22sa0EiiaAummgurrq1KFymC+cSQ6gC6d5Enh2MfBWZi0MsIZPhi5LfbuHVhPobo/FUwGcxN46FJGu1jQ+4Ba7QYjQK0BFnWpPECD21Aq4Xv6dlUg6hXoApcZPK5GKyliA4/dYy95Iz7HFaHG0LuaOvlvgTJ0490vrvQsE3eoxJXvQC9zpnXxp40zhfZ9QGztVJFkRUX+GPx0xJ080XN0ycERiHEvXGOLnO
-X-Forefront-Antispam-Report:
-	CIP:198.47.23.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(36860700016)(82310400026)(1800799024)(6133799003)(921020)(18002099003)(22082099003)(10067099003)(3023799007)(261009223027099003)(261009221227099003)(261028144727099003)(261102123227099003)(261021121427099003)(261021135927099003)(261021133027099003)(261021130227099003)(261026140227099003)(261026121527099003)(261022075727099003)(261021123027099003)(261026135527099003)(261022115727099003)(261022113327099003)(261022105027099003)(261026130827099003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	1GbzKatUPRHRrd7T1tfm2lcDH/ra19aSzSeQMobtsUBEM+9NPxQvSaaGtCU59LO7pl9w3GOGnQx8x2ZS9fX2WA7RbEonXnutN3oN6j8AlICnisOJRwy7wzWrCRnW6uH/e3eizSV8IMcZfkWJ14V6vy+Mbz0/YRNAelYLqKScC9LV31shULx2FFaIexqitk659YYA3BTbsoW0ZgT5tT/LwM0eGUCC44QJ/mmainLgsZ28xDDT6U4D17q7BmWlO64+mAv6gw4Nj/5BzjtbmcuSZpkWZXLvQC9Lnha5fQkl83H+erRYFPjd1kkRMxdiWp4zffn6cOUZpMGACvgaIf9fZYlq3tywdlfz5AyKMHluL0Hkkvrd6dwP5iu5UVIOXQcL/DthMTFBLxeHfmHHPvaO3u9P27KH9Qaz+FFku6Et8VXJ/RF14MqZsAEBZY0Q0A/u
-X-Exchange-RoutingPolicyChecked:
-	dZAA44h49zx6+FrYyYdadHzviaGg+cEYWgQZ9svXEIpHCgyw9Uwov0DSshIVgtez3+KR2YtGWyvRvoWUCr7f5OI78TLfKwQE0Ljyk+MW8UUkRN2E91zP4BxI9geybPTLj/y4qb/5hdVDzLA/Um2nlPhk9e2xzNWAR4dn/HCMLG4u/0LQX3rg9c/M5szTHfSTGPdJv8a14Nd1x1Kyszw4kOFA/p8gab0BwDnPJE54kPL7jWnF7mG2LupAGiyF3qra6kx3FUtUqoSmmdDnN4UsV3cpKpDwLrp3osi47rekmqWqvJ7jRd59yZscPdgAstaFO7MXi9zZ61MjK6icajvfkA==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 20:33:12.9819
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b2cab854-73c9-45a7-b5d5-08df606accea
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.194];Helo=[lewvzet200.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CY5PEPF00000E77.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BLAPR10MB4948
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA2NSBTYWx0ZWRfXwFYAZzl5EYMg
- 6rqs6oCCnL55KmQ81MX3HbI4s8FQwKjfxwtub0KppojF0LO21lsqfEMNBGsOmpfg6hMU1c6zDrl
- XNPMsLHG75+SX2OzmF0C6dzef2SZ3G7HgmCFYBHD+22+hXrT+L9uhgD6SSntwnzubu7si9TDiCp
- /bAE2JdGpvj8BPv1TpH8HpO7C29YU3/7e4SMPPUWrQreB9je84YDhvVJDNvFO+Ypg6554530xNe
- WWb+HgS8uqGlhLMuO8v1O4Oq7NIMfZM/mbdwTP2KZ88MmG5/ly6uxxa/z16u1oOQGl0ayq4M0PT
- gYTukbXkJhKphL1hrgoISFOXHCiPQ7YATPWBis2h1QoqpqUiv4cBDNycZ8wsF8Pm2gtU5cL0QQq
- 7FsLYoeJnY9nKXGjVQhBFVhPRyxIbeDggcX01oRGEuIcT7FL2uEB060sM8OFMTJiXtaadU4sOST
- FZXN3orjgY/qw4e3GNw==
-X-Proofpoint-ORIG-GUID: 39f74X5scKsjR59c-2jtrTm_gMfhMO2j
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA2NSBTYWx0ZWRfX7hUQHJb4LMvu
- eIH5PK+ycGgrPxYr22atJuS+R8GcxLAClHU1bbsB1OuR/eahY+qbIVn1OzWH6w9/+SNphRGseG9
- UdFZL89gy9SzTxiJI7UzvXceVjtKT/s=
-X-Authority-Analysis: v=2.4 cv=HrjjiETS c=1 sm=1 tr=0 ts=6b2ade8b cx=c_pps
- a=MBvOscNZ4ImqL1nQClNoCg==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10
- a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
- a=fPAWb5peG099m5CrUpKH:22 a=sozttTNsAAAA:8 a=xq0fwjfUgkEghiwOwAYA:9
-X-Proofpoint-GUID: 39f74X5scKsjR59c-2jtrTm_gMfhMO2j
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_06,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 impostorscore=0 spamscore=0 phishscore=0 adultscore=0
- clxscore=1015 priorityscore=1501 suspectscore=0 bulkscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220065
 
-Extract the DMA transfer code from cqspi_direct_read_execute() into a
-new cqspi_direct_read_dma() helper.
+ath11k always uses the highest priority hardware mode the firmware
+advertises. On the Zyxel NBG7815 (IPQ8074) the firmware advertises DBS
+with phy_id_map 0x3 and DBS+SBS with phy_id_map 0x7, and ath11k takes
+DBS+SBS: three radios, with the eight 5 GHz chains split between a low
+and a high band radio, neither with a 160 MHz channel width. Zyxel
+specifies the board with one 8x8 5 GHz radio and 20/40/80/160 MHz in its
+datasheet (Link: below), which is what DBS gives.
 
-Change cqspi_direct_read_execute() to take the full spi_mem_op and
-post_config_max_speed_hz instead of separate buf/from/len parameters,
-matching the interface needed by the PHY-aware version in the following
-patch. Thread post_config_max_speed_hz from cqspi_mem_process() through
-cqspi_read().
+What the firmware reports does not tell the two apart: with the board
+data OpenWrt ships it advertises both modes, and both run on the board.
+The default_dbs_hw_mode_index of the service ready event does not name
+it either: it is 0 on the NBG7815 and on a Xiaomi AX3600. Qualcomm's
+qcacld-3.0 compares that value with the hw_mode_id of the firmware's MAC
+PHY capabilities (wma_get_rx_chainmask()), and as a mode ID 0 is
+WMI_HOST_HW_MODE_SINGLE, which neither firmware advertises. Which one
+the board uses is the vendor's choice, so list it per board.
 
-No functional change.
+Add a table of hardware revision, machine compatible and hardware mode,
+like ath11k_core_usecase_firmware_table[], with one entry that selects
+DBS for the NBG7815. If the firmware advertises the mode of the matching
+entry, use it; otherwise warn with the modes it does advertise and keep
+the default. Boards without an entry are not affected. The NBG7815
+device tree is in OpenWrt, not in mainline.
 
-Signed-off-by: Santhosh Kumar K <s-k6@ti.com>
+On the NBG7815 this gives two radios, the 5 GHz one with all eight
+chains and 160 MHz, at the first boot, after a Wi-Fi restart and after a
+reboot. A 160 MHz AP linked a 2x2 HE client at HE-MCS 11, and iperf3
+from the router to the client gave 1.63 Gbit/s with 4 streams (one 20 s
+run).
+
+Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
+
+Link: https://download.zyxel.com/Armor_G5_(NBG7815)/datasheet/Armor%20G5%20(NBG7815)_4.pdf
+Co-developed-by: Semih Baskan <strst.gs@gmail.com>
+Signed-off-by: Semih Baskan <strst.gs@gmail.com>
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/spi/spi-cadence-quadspi.c | 35 ++++++++++++++++++++++---------
- 1 file changed, 25 insertions(+), 10 deletions(-)
+ drivers/net/wireless/ath/ath11k/core.c | 30 ++++++++++++++++++++++++++
+ drivers/net/wireless/ath/ath11k/core.h |  2 ++
+ drivers/net/wireless/ath/ath11k/wmi.c  | 20 ++++++++++++++---
+ 3 files changed, 49 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/spi/spi-cadence-quadspi.c b/drivers/spi/spi-cadence-quadspi.c
-index ddb314eebb10..0e2f8203422c 100644
---- a/drivers/spi/spi-cadence-quadspi.c
-+++ b/drivers/spi/spi-cadence-quadspi.c
-@@ -1545,8 +1545,8 @@ static void cqspi_rx_dma_callback(void *param)
- 	complete(&cqspi->rx_dma_complete);
+diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
+index b58dce1332449..c481aa1e022c3 100644
+--- a/drivers/net/wireless/ath/ath11k/core.c
++++ b/drivers/net/wireless/ath/ath11k/core.c
+@@ -1074,6 +1074,36 @@ const char *ath11k_core_get_usecase_firmware(struct ath11k_base *ab)
  }
+ EXPORT_SYMBOL(ath11k_core_get_usecase_firmware);
  
--static int cqspi_direct_read_execute(struct cqspi_flash_pdata *f_pdata,
--				     u_char *buf, loff_t from, size_t len)
-+static int cqspi_direct_read_dma(struct cqspi_flash_pdata *f_pdata, u_char *buf,
-+				 loff_t from, size_t len)
- {
- 	struct cqspi_st *cqspi = f_pdata->cqspi;
- 	struct device *dev = &cqspi->pdev->dev;
-@@ -1558,11 +1558,6 @@ static int cqspi_direct_read_execute(struct cqspi_flash_pdata *f_pdata,
- 	dma_addr_t dma_dst;
- 	struct device *ddev;
- 
--	if (!cqspi->rx_chan || !virt_addr_valid(buf)) {
--		memcpy_fromio(buf, cqspi->ahb_base + from, len);
--		return 0;
--	}
--
- 	ddev = dmaengine_get_dma_device(cqspi->rx_chan);
- 	dma_dst = dma_map_single(ddev, buf, len, DMA_FROM_DEVICE);
- 	if (dma_mapping_error(ddev, dma_dst)) {
-@@ -1603,8 +1598,26 @@ static int cqspi_direct_read_execute(struct cqspi_flash_pdata *f_pdata,
- 	return ret;
- }
- 
-+static int cqspi_direct_read_execute(struct cqspi_flash_pdata *f_pdata,
-+				     const struct spi_mem_op *op,
-+				     u32 post_config_max_speed_hz)
-+{
-+	struct cqspi_st *cqspi = f_pdata->cqspi;
-+	loff_t from = op->addr.val;
-+	size_t len = op->data.nbytes;
-+	u_char *buf = op->data.buf.in;
++static const struct __ath11k_core_board_hw_mode_table {
++	u32 hw_rev;
++	const char *compatible;
++	enum wmi_host_hw_mode_config_type hw_mode;
++} ath11k_core_board_hw_mode_table[] = {
++	{ ATH11K_HW_IPQ8074, "zyxel,nbg7815", WMI_HOST_HW_MODE_DBS },
++	{ /* Sentinel */ }
++};
 +
-+	if (!cqspi->rx_chan || !virt_addr_valid(buf)) {
-+		memcpy_fromio(buf, cqspi->ahb_base + from, len);
-+		return 0;
++/**
++ * ath11k_core_get_board_hw_mode() - hardware mode the board is built for
++ * @ab: the device
++ *
++ * Return: the hardware mode listed for this device and machine, or
++ * %WMI_HOST_HW_MODE_MAX if none is listed.
++ */
++enum wmi_host_hw_mode_config_type
++ath11k_core_get_board_hw_mode(struct ath11k_base *ab)
++{
++	const struct __ath11k_core_board_hw_mode_table *entry;
++
++	for (entry = ath11k_core_board_hw_mode_table; entry->compatible; entry++) {
++		if (ab->hw_rev == entry->hw_rev &&
++		    of_machine_is_compatible(entry->compatible))
++			return entry->hw_mode;
 +	}
 +
-+	return cqspi_direct_read_dma(f_pdata, buf, from, len);
++	return WMI_HOST_HW_MODE_MAX;
 +}
 +
- static ssize_t cqspi_read(struct cqspi_flash_pdata *f_pdata,
--			  const struct spi_mem_op *op)
-+			  const struct spi_mem_op *op,
-+			  u32 post_config_max_speed_hz)
+ void ath11k_fw_stats_pdevs_free(struct list_head *head)
  {
- 	struct cqspi_st *cqspi = f_pdata->cqspi;
- 	const struct cqspi_driver_platdata *ddata = cqspi->ddata;
-@@ -1620,7 +1633,8 @@ static ssize_t cqspi_read(struct cqspi_flash_pdata *f_pdata,
+ 	struct ath11k_fw_stats_pdev *i, *tmp;
+diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
+index a0d725923ef24..9d8764ea49458 100644
+--- a/drivers/net/wireless/ath/ath11k/core.h
++++ b/drivers/net/wireless/ath/ath11k/core.h
+@@ -1293,6 +1293,8 @@ bool ath11k_core_coldboot_cal_support(struct ath11k_base *ab);
+ const struct firmware *ath11k_core_firmware_request(struct ath11k_base *ab,
+ 						    const char *filename);
+ const char *ath11k_core_get_usecase_firmware(struct ath11k_base *ab);
++enum wmi_host_hw_mode_config_type
++ath11k_core_get_board_hw_mode(struct ath11k_base *ab);
  
- 	if ((cqspi->use_direct_mode && ((from + len) <= cqspi->ahb_size)) ||
- 	    (cqspi->ddata && cqspi->ddata->quirks & CQSPI_NO_INDIRECT_MODE))
--		return cqspi_direct_read_execute(f_pdata, buf, from, len);
-+		return cqspi_direct_read_execute(f_pdata, op,
-+						 post_config_max_speed_hz);
+ static inline const char *ath11k_scan_state_str(enum ath11k_scan_state state)
+ {
+diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
+index 8dddba877aff1..3a152c4eddbda 100644
+--- a/drivers/net/wireless/ath/ath11k/wmi.c
++++ b/drivers/net/wireless/ath/ath11k/wmi.c
+@@ -4760,9 +4760,9 @@ static int ath11k_wmi_tlv_hw_mode_caps(struct ath11k_base *soc,
+ 				       u16 len, const void *ptr, void *data)
+ {
+ 	struct wmi_tlv_svc_rdy_ext_parse *svc_rdy_ext = data;
+-	struct wmi_hw_mode_capabilities *hw_mode_caps;
+-	enum wmi_host_hw_mode_config_type mode, pref;
+-	u32 i;
++	struct wmi_hw_mode_capabilities *hw_mode_caps, *board_caps = NULL;
++	enum wmi_host_hw_mode_config_type mode, pref, board_mode;
++	u32 i, modes = 0;
+ 	int ret;
  
- 	if (cqspi->use_dma_read && ddata && ddata->indirect_read_dma &&
- 	    virt_addr_valid(buf) && ((dma_align & CQSPI_DMA_UNALIGN) == 0))
-@@ -1648,7 +1662,8 @@ static int cqspi_mem_process(struct spi_mem *mem, const struct spi_mem_op *op)
- 		     !cqspi->disable_stig_mode))
- 			return cqspi_command_read(f_pdata, op);
- 
--		return cqspi_read(f_pdata, op);
-+		return cqspi_read(f_pdata, op,
-+				  mem->spi->post_config_max_speed_hz);
+ 	svc_rdy_ext->n_hw_mode_caps = 0;
+@@ -4776,6 +4776,8 @@ static int ath11k_wmi_tlv_hw_mode_caps(struct ath11k_base *soc,
+ 		return ret;
  	}
  
- 	if (!op->addr.nbytes || !op->data.buf.out)
++	board_mode = ath11k_core_get_board_hw_mode(soc);
++
+ 	for (i = 0; i < svc_rdy_ext->n_hw_mode_caps; i++) {
+ 		hw_mode_caps = &svc_rdy_ext->hw_mode_caps[i];
+ 		mode = hw_mode_caps->hw_mode_id;
+@@ -4783,6 +4785,10 @@ static int ath11k_wmi_tlv_hw_mode_caps(struct ath11k_base *soc,
+ 		if (mode >= WMI_HOST_HW_MODE_MAX)
+ 			continue;
+ 
++		modes |= BIT(mode);
++		if (mode == board_mode)
++			board_caps = hw_mode_caps;
++
+ 		pref = soc->wmi_ab.preferred_hw_mode;
+ 
+ 		if (ath11k_hw_mode_pri_map[mode] < ath11k_hw_mode_pri_map[pref]) {
+@@ -4791,6 +4797,14 @@ static int ath11k_wmi_tlv_hw_mode_caps(struct ath11k_base *soc,
+ 		}
+ 	}
+ 
++	if (board_caps) {
++		svc_rdy_ext->pref_hw_mode_caps = *board_caps;
++		soc->wmi_ab.preferred_hw_mode = board_mode;
++	} else if (board_mode != WMI_HOST_HW_MODE_MAX) {
++		ath11k_warn(soc, "hw mode %d not supported (modes 0x%x), using %d\n",
++			    board_mode, modes, soc->wmi_ab.preferred_hw_mode);
++	}
++
+ 	ath11k_dbg(soc, ATH11K_DBG_WMI, "preferred_hw_mode:%d\n",
+ 		   soc->wmi_ab.preferred_hw_mode);
+ 	if (soc->wmi_ab.preferred_hw_mode == WMI_HOST_HW_MODE_MAX)
 -- 
-2.34.1
+2.53.0
 
