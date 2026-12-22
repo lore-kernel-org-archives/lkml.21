@@ -1,99 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797912446;
-	b=b4LckvTF3+PaZsG89EyaNcRp3kbrfAHIDh99AooMd70XLAvgTbXkFX2R3ukcneVEgDmq
-	 fpwd8BAxmkCoxUaMYMuRKoZhyqb8bKH4DLUGiRXq5qERmAvYsPTeFNayg10qn9vuAgRft
-	 PFMYmQCnevMTOWjy3zN8TuHW0XXJvw69Yg0lL7XjW3tHmloQE7Sz/DJY2xx60n/YIr1XN
-	 NAoW9XAJjXJdL9oJyIy8ut0fqlhB2xQfwOlarSHh+rAF9jH+GjDlDwTQosW4sCrKtz+QE
-	 iZv8tANOaFe0ydH2aPpK630PxGvBWK41Ihjk5VtxGAedybVa8vjCDnWFcodNiy5UUPw==
+	t=1797912447;
+	b=2njOsBTCgU1ON8vUxAmt53XkaBG/6n0mjTfjaR3OJDa2PiAAqLazz6aIb6CeSD5lrgJx
+	 IwFPCBR00FpiQCnQTmrl4Nb37BCNWrYme0Wqt9mA/mxr0diDJ8GHuVyMC8UhQwQmpg014
+	 z7yI5C1sehisINLgt+ICU92NE95vKbAEsYEoKS/wpWCTRLQV5waiqksOKpqXDBzM9voUe
+	 rct7lF86y35wyO9t3Yyy5tnEgN2evNLsDJzaljl+lnI+XNEBsYRV1qNlLJrTi5IEwBsAw
+	 xEp/lLGjXq2jvLqK3MlbbFsPVZCKjZNCU3ybrH9rOI9r0tELYSadW97QjRzCbpoB+2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797912446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797912447;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=FxAw85yg5gs5uI08/NrPhuG3kIY6BQawzE1hv0DkgKg=;
-	b=0cIoFXHEqseP0V03wz2Bn6DlIAyehQxNtDZ1oCVJwC5jrkf7zu1Bc4UCiVQr9jpSH5C7
-	 4z4H64DzN87WliO6mC1TBb4ky4OpBW+DD9vW6puPsANegxpN/+PtGzVq+V9qG3q1ub9VY
-	 NoTtIy7K3nh5U84YHB9jLSMHPEkgcUKF3H0YdrIzOrJobHDPmNVfWxX0d8mMsgHtBkZn6
-	 bY7wp50ATLhNzhUd4JLQMtmUq5WsVmC+ispQtJGTCIp2tTRANwFQOTvADDo2CxjLrUPxe
-	 G5A6nTUe8NLYcjuhE2RDVtjo9hgbLHdR7YdFkndjGyUaW5OY7T28X6RzqGK3XWQlaVw==
+	bh=pxbg2CHxyKrYGAfwuBfemxvHoKNcTXaRcGzZWcX3HLc=;
+	b=QCXD4Uq83NZlrTkQnRVUByuOmUigx4YgT56KZVi69g+aHM8jfLXaVOw1tobO6YPABloj
+	 z0h3UpToS/pRym9hsBKQnsG2VZLqluikYY+tzSVpqg5Z+IUpwyZzdgMPA1zOCbFbf5vUT
+	 GRTNIyRmwOyiV46QTg0L6wxn5XVuNK0M0BwDMXz+MG9CKBwI+yG2/JwmEqFhwfPkK+MSA
+	 dzyxkMwmCKD51hxOT+Ck6+0no+TMlgdLceOSPgKRHUAcYx98DUvEA9aNgUIXsN5751JD0
+	 e6it73zwZUDmWlRp4JXofNXFlnubONlCxO9l+tejvQBSnTvw4wKY/SxUh86ibn6UlBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zPXBppnx;
-	arc=none smtp.remote-ip=209.85.167.173
-Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GM6OObk+;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6369E606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:07:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6369E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97E92606A69C
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:07:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97E92606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zPXBppnx
-Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-585faccec3dso183906b6e.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 20:07:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GM6OObk+
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-3678f64d078so432914eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 20:07:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797912439; x=1798517239; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FxAw85yg5gs5uI08/NrPhuG3kIY6BQawzE1hv0DkgKg=;
-        b=zPXBppnx2vLbLEsOpTSEkKt5nrnPAPgC0HvQgXTKF5oOpfs780/cyi40coolPeStwg
-         yPDbkQ9ruY6bNldn5ZSf1Kn8qhRyIj2lilGbDq1hUb7++tMiV1MkgwWjHjKcO6SxyO1m
-         AT7T9be+6FYG0nb+Goo5Xg1VFkniy6FS+kryZp1XBjdqfmINvEwq1U3uQvh8gJhP60Bj
-         svwbf/qragkXpZA6ugtjNnfU+otaR++YC3uIXgh4ZkWXBXfD98Ay7EvWMq6NXdJN4D7R
-         AUzQKqf5S4kBrFQrUwWlYtqUJNT7DPckHgtnSOSArVCFrDLY4dAjcj1s+gn72O/pgpYC
-         0SfA==
+        d=gmail.com; s=20260707; t=1797912447; x=1798517247; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pxbg2CHxyKrYGAfwuBfemxvHoKNcTXaRcGzZWcX3HLc=;
+        b=GM6OObk+PhTCYRD7T/LUEQ+cvYqkLi/coiNTl9MzKcIiTlaYdrxQgrHQmtW8o4Eab7
+         j0uvwloM9P5uUvY0FcYY9EUXtVhabsm3jcbGKeP8HCVPMKFVXDwZ4zT8EuHQuGqdEPtf
+         qefaDlIw96oWY1+gUkaD4LrI3VpvfuBTB3gQsYSRaxrHGsZkvXTR9WmDedlIlOZI45J0
+         D4UFgxg+11BLlX8mM3fNcj02n865uNAQ/12t0JMyigrYGZTAmDQv/1HAmZJfOe6wUZYQ
+         EQnCv6pXKsrnWluNs08dDXTN5ehuf2eDDVyO3x1zKBeQ70GQ8kVHldWxeDGXiMWiFopx
+         jdig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797912439; x=1798517239;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797912447; x=1798517247;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FxAw85yg5gs5uI08/NrPhuG3kIY6BQawzE1hv0DkgKg=;
-        b=o8FPYtn6gloaEZGSeH46xg2d6gyfGGl40GYEqgWoNq2cqJae/NiPlFVRXCJ6rK2wp7
-         4AAOGTr1Uu2NnLR8EzbfNrJs8489pQI6BMIMCv2fekB9qf0ax+KltPJLluEqHXmYCNiM
-         Dufm1Uz5LeKiGEZjHP102ErIUfpI3fpb6rU20nGaTgwpbj0FZkhnyuGBMtKIkdWpV51Y
-         1BD4bI45lZKugqlQnK1TfZY5pleXw94cFWqg3Jnz/mK7VFxCmcYp+Zk8wVseG+R7S4js
-         jNnwutxw5wHNMtiLx9PRODM57wAAfgCuDFlf6C6mE9d25FMr0xwl7KyZ01e28vk0cvRB
-         +Rkw==
-X-Forwarded-Encrypted: i=1; AL+hErFUb4KnES6AxFvAA7FOKB0G3GKNy97QIBKrWn2FOU3/RPRr5zpvkTe879A5sBA+dbysNUZHRSUf/tqIR4c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGghPKz0Y+k64BcArYTpuvBUAAaPY52AhNmS3J/lrOtP4CQOPY2
-	KfWtspLd5e+NbmVhEWM48FOeFh+CNZBnKocHV4D+bXxnmlZnCK+XGFco
-X-Gm-Gg: AZFdTZegLQ1YcgQjmx4Dlb3RRnoXyjLWMyZuI4rc1l3osVDyNVZjLbGFz/Tb1z8TYN4
-	g2oj9bzN7MC5fftldfxoJGeR0eEVsbyoNfDH0slzYqKHa/A1dxEdCmvMtlCOxiVwrHZwzyyM1iN
-	v7pJs+iLwv3uGgGsy5OQAoe9V5GEf5l4nYfezQCmdKEJGZ4YZBM6I5Tpma6/U3KEf+X33MOcb+9
-	XfN25cIuOosOUX487CFXNv5vkmSwBxF6TaHDmsvrxs0F3ozZJRtm5OZzbuN+tQSfjZp1OGyjNh5
-	aqZ6N8kYt+oIE2joTu/Odf05psjABxG/0sQOxE3QkbDbO72/MXMTJ6SaQVWuEkYnr0R9mFvCl/0
-	BgtyqnfDb7MDVJvmpYXFdasMrLkOMpCAZF4HtHSflSTm3PD0SQdiUR43E1Y6807EWmotGPetvwM
-	9ydU9TS0cQTtDKLqHDuNSBTd1BP48H/eLDXlD/dKFOB4+ZwlDiMXvPzTDCgeVUKmB0Y7EVJ+rhq
-	9bx50VVN+yEdCStjRlPlGTAIb4LcMKYKY75utRjVihaUgh7NRyblNuplK94is4LIca0bCOvd9NQ
-	IcvStoArVvp/RYHgaaGbcQvZ58otDea9CS7bgDf5H7tpJdUco3CF/qhL7+1OacfquJS4odkMjDX
-	9dseO4fwtj93qSZY/ZYIAOu7r9XBDBB4CigEDIgvHpaDFElMN0tdoTKMGltLRfNLKGBklsSaiEz
-	MY6P58qGNSa/P4
-X-Received: by 2002:a05:6808:2387:b0:571:b166:3d77 with SMTP id 5614622812f47-5899cabb9b2mr854221b6e.27.1797912439309;
-        Mon, 21 Dec 2026 20:07:19 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-587ffecfdc8sm2795919b6e.16.2026.12.21.20.07.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 20:07:18 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>
-Cc: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Michael Kelley <mhklinux@outlook.com>,
-	linux-scsi@vger.kernel.org,
-	linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH] scsi: storvsc: Destroy the error workqueue after closing the channel
-Date: Tue, 22 Dec 2026 04:07:11 +0000
-Message-ID: <20261222040714.1229230-2-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        bh=pxbg2CHxyKrYGAfwuBfemxvHoKNcTXaRcGzZWcX3HLc=;
+        b=PD2GbrZNBVUImncoEvR6ofnn+k1Gs5u6/JC9aR+CbSHWrIbag45SLkX6b6ZdkTYUCT
+         YVf8s5OY57ADWFydGzypQ3TL9K4XM+CpLKTB6fT2VmB/aVu1zyGeaudgMo2Uwv5czic/
+         6Vb1lKOinVYCwUStJb09kTKAHBzrJFW9RrYdb3RJ6yIThkTPRPEyvUq3Q2Qwwf06MteB
+         /sIELSA6YFJQx/0hOj1JSVxuR3HB+XJT8kTeFMz0DJ0RZADOfbHdtIKDG+cuT9e8AyPZ
+         J7pqBShXzyLQmfY8If020M8XnD8aRzPnwYOlUDkAlQ5kbyoUtpV/29D4qFZKJLpSctZ8
+         hk8w==
+X-Forwarded-Encrypted: i=1; AL+hErH6n/Dc8lgfURAKRBcqRAoPxAy58cQJZlbq9/hAy1tBYggmkPM9YVxSPvIqGcX/kiU2pepCaX6m9SkHMcE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJZedxWbl5kwAYzZ9BxbuKNNfF+sgEZQYmDtKw8h1qovfST2Yf
+	27ZwDqsr+rMAUly95ZKYb+JW1a/1//reCOYatbVCTocTE4vHpz2e3n3A
+X-Gm-Gg: AZFdTZdY6InVtbnb2tJwtZBcuSuJxTv3Sin11QEBM417hckTjZr8RfgawCAAesarDor
+	ejY/ZSb+Xj0lp0xkBXfoM/TuFtHnNkaKCOSQHJp59PZ8xiupSFK4Eia4bnY7SeV/5ENBMHmZDD+
+	hD62JNSdWB6RZUnDO2vFW6zCV5G80vJWJ700EGwHLdZ64i3YW7jeIuZ5rgd2/ata6k/GzuaSVrW
+	hcCDYdUEmp/4MXdusojLq1bUcRbXEFbooUvSSYN13XG8/jTpREssm2MGJcou9Thc9VbclCUAu4L
+	XkokhOPXWR/jB/1X6fyzAgEhV9cq9McKhlsxgKjdSXviGuUFxmpsUMMqmS9sxB7kClv1W40svcH
+	csfZhz1Z9R4nUjBK8kBtEQjJxXfvxWw32T4e5gVnlaQ45jPsuwCddbZJDEEVLUbwNCtHitS94kz
+	yqZV5PZXwkT4IwQd1qFezajVaHG2jFf/jADcqwjazJ+F9xZZWV/4i5LDNu1yCgAs3GH/FDiv07C
+	H0OJ5gcrw4ZJiFvRbGMIo2mykSGe7HFw/HG56fhSJVTf2/JN+epvCDHcD5bSL1/YWOfMDUnX5Zx
+	P/dT5jblNWqkMYf8uN5IiQhEr4JpFQjx3/YdLZpib7KQMr57x0HbYCh+V04hOjAypJZGlVb4eUv
+	7WMkqCu0E23fE5FZM+lw7079NUYjavYcTBsNNkbdcevBXYQxrg6SpZpA5kH4F8CXFX1UV99MCt8
+	J87M8lyyuJMKxOozm3IYPElyC4z8ns5Je0a7De8ccPFPBwJFF5biMSnA==
+X-Received: by 2002:a05:7301:2f9b:b0:38a:9f3c:3daf with SMTP id 5a478bee46e88-38b27894a29mr967452eec.16.1797912446578;
+        Mon, 21 Dec 2026 20:07:26 -0800 (PST)
+Received: from [192.168.1.16] (host-127-14.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.14])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38acc1ebbedsm8163844eec.2.2026.12.21.20.07.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 20:07:26 -0800 (PST)
+Message-ID: <0286fc71-fcb9-40df-a5e3-cd24a581b53e@gmail.com>
+Date: Mon, 21 Dec 2026 20:07:25 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,49 +94,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: Missing from stable Re: [PATCH net-next v3] net: starfire: fix
+ ioaddr sign-extension causing ioremap() failure
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: Simon Horman <horms@kernel.org>, Ivy Lopez <skunkolee@gmail.com>,
+ ionut@badula.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@google.com, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20260908124119.GW40544@horms.kernel.org>
+ <20260909002829.224639-1-skunkolee@gmail.com>
+ <20260910094328.GR40544@horms.kernel.org>
+ <62aa534e-718f-49fc-a9ec-ebe7dd22cd5f@gmail.com>
+ <20261217160024.205fbc9a@kernel.org>
+Content-Language: en-US
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+In-Reply-To: <20261217160024.205fbc9a@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-storvsc_remove() destroys handle_error_wq before storvsc_dev_remove()
-closes the VMBus channel, and the channel callback queues work on it
-until then: a host ENUMERATE_BUS or REMOVE_DEVICE packet, or a failed
-I/O completed during scsi_remove_host(), makes it call queue_work() on
-the freed workqueue.
+On 12/17/26 16:00, Jakub Kicinski wrote:
+> FTR the bugzilla report is from 10 years ago. I assumed Ivy just
+> pointed an LLM at bugzilla and doesn't actually care. Hence no stable@.
 
-Destroy the workqueue after the channel is closed.
+Hi, Jakub,
 
-Fixes: 436ad9413353 ("scsi: storvsc: Allow only one remove lun work item to be issued per lun")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
-There is no reproduction test. The race needs host packets during remove,
-and QEMU has no VMBus storage device.
+Good point.
 
-Late work cannot send I/O on the closing channel: scsi_remove_host()
-has left the host in SHOST_DEL, so scans are refused, scsi_host_get()
-fails and no devices are left to look up.
+I didn't notice that the error log was copied from the Bugzilla report 
+and assumed it was another report of the same problem (as we get 
+sometimes from people randomly deciding to see if old hardware still 
+works).
 
-Compile-tested only: make W=1 drivers/scsi/storvsc_drv.o on mkp
-7.5/scsi-queue 60a37fefc2cf (x86_64), no new warnings.
-
- drivers/scsi/storvsc_drv.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/scsi/storvsc_drv.c b/drivers/scsi/storvsc_drv.c
-index 625db97d1a03..52a10ff42ad0 100644
---- a/drivers/scsi/storvsc_drv.c
-+++ b/drivers/scsi/storvsc_drv.c
-@@ -2157,9 +2157,9 @@ static void storvsc_remove(struct hv_device *dev)
- 		fc_remove_host(host);
- 	}
- #endif
--	destroy_workqueue(host_dev->handle_error_wq);
- 	scsi_remove_host(host);
- 	storvsc_dev_remove(dev);
-+	destroy_workqueue(host_dev->handle_error_wq);
- 	scsi_host_put(host);
- }
- 
-
-base-commit: 60a37fefc2cf68f68b03a02f3e49d0b4a08e5e8e
--- 
-2.56.1
-
+Ethan
