@@ -1,64 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797974479;
-	b=MfI8n5Ow5p36T7Lidy3UqB2fa4FTfNKZIbEZTNnAjNJPkAHPDPxpcIZJUnqID28vq805
-	 rI3hGfxc5RdIJRekca4Cv4teH29mhMgqxm/BGyIP9znCTfokNDoF0SVE3SrQQZK5npQ7o
-	 YAESPPzipfYqL6W/4RH/E2qo3ZHCXiXcuSs9ZozOzk7Z2vrzIqrpL/mcwee9kkdmRveXE
-	 fDirx3BwPkrUgUGQL5UZEhmBas46dlj2XOJjoX9ndhEV+BSdCeHZ36DkIKUaXw5ieOvtA
-	 eBCX2I/bZkzESiKTFhem9u89/fqhSp9T9pl5mmFqtYvN3AVAzbt4BsrTxg7CYxWiW1w==
+	t=1797974480;
+	b=eGUO/tGZEnbCBb35DptwoUpLDGvZWqUHF+H5ghWO94w3rrSR3zWmRJ21E224AprDRCJu
+	 8csH7ndqpZM+TfjN72blpUW56H1fWunG8PhHeBq1rTiyJlBfgFSNmqc+ulhDWQs8cvj78
+	 suY4VfIXBX5/hMzzLkFvJ7WT/bIXXb/wnYZHbtflYePfl8JPCTOai6DOG6zRJqB0CNwWD
+	 0+e9TV96jph6W6ra4qqU78AHTi2r3lP0Aywk9AVJzvlbqcfmetzqluyWuPsENyXdNQKve
+	 vCNr44AJfU4Ck23aEM0oxjrErN8hUS7gb/yWNw2bW+H+MboJJSZuLhZ6mSpdhMnENWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797974479;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted:Content-Type;
-	bh=YM6jBohvaW3x77VX/FYi6hwM/v18lkpxe+3Zs4qTbOM=;
-	b=t0GzrG88INjv/x6SccMWF98pcZzfFIAW0vENSHesTIufFoam96LKv//S7/DUbjT0UENM
-	 xb0+WB9krtyimU3F2A3wRGPKH+3KJv35t2OxZrCMl6kPl164veoTZtRe2aBxvnxjXyxx7
-	 kt7Jt+PcU1esb3eDoihb1+EBJ++w3iYL8Jvpc+zzHY27bwUPJbMB4T+6pEKEjlNbdUoRu
-	 +2pY6W7VOEh38Rcha24DIoT0Y3WQM8o0Vzun+Zw4TUYk7Fb5jGsMOKLN/3zt/BLZETP7M
-	 y6SLU9j/GcpI/AB68CvzQiYJX3AZnVRyQ2NkjgAgKqhb9WZDLQUVudFbYV2Dg1Z+mlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797974480;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:To:Cc:X-Mailer;
+	bh=FhWFPAhlx3PkfOPSMdfzvg8lxyB1LM9Yi9ZslgJUh9M=;
+	b=gpkrkggjYYUvCOAv9xWQr3YVotg2n8b+cEGcanImrkPsBBWV6F0qJuj2bXEzsO/mUdmP
+	 7XcRLGEfVZOaJ2OStuObWhREo8V8VRuJ3UyZ9WVcsCC6I1aRDsDKyvjPnZlrzFrO1M0jU
+	 f1Kexyeb6nZFGKFeDSiJduhI87C4VYZk4AP/Es783rTtQ+utYcIS8NcJOvJHW5Sgjbvhs
+	 V5nm1NpkcHLtmiHUkwTpSszJWhNamoMB742k8IQP/ix73asBYSm7nL83FWR6rU25AjioW
+	 pYEMbK4zeYIvQwZA6zudNyijincPW9kT6nDpjc7wxjZX5ZMKR8qMzbe3Hz1qdMNVs+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kmn.io;
-	spf=pass smtp.mailfrom=kmn.io;
-	dkim=pass header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail3 header.b=cqUVqoCi;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=Jphm4c8A;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="HK/nDupe";
+	arc=none smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20235606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2F1D606A338
 	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:21:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20235606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kmn.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kmn.io
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2F1D606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail3 header.b=cqUVqoCi;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=Jphm4c8A
-DKIM-Signature: a=rsa-sha256; b=cqUVqoCiy2myadS4J7+KtCxPYkvWerQrXXNsYIbOAAfAhGIVsZHJ2SFlbnyc0GSEJ3/txNnyWXx0CCTFXwbt6et5KzH8YDV1c6wbVTTefTT8fGjGJjA0NbjNSfC+VvZ4twHqoxfPqL2iivbYb4JzNKOntYevzEJ3EE5iffcKhtOm5v51doDt8TSKiGZ5SFwf4IegqVv3b4c1VAV17q6gl5tNfsMkf142KbUgh5pSetlXqwmUgXDhLdaTKpzKovVtiM9c36NKE8neimkAQ8rnkJzqHZX1jXv+1tREgcyReSp1DhJlxd0obIhrljErpl0QFlM7qCuJv+U19Q9sW+9YEw==; s=purelymail3; d=kmn.io; v=1; bh=RJeJlYBe63pwLMVIJ2180AOawWZ5hKEybDqx0BLN7LQ=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=Jphm4c8AthqpUnnaeRFeES2tHr38P7+hvOQ8LlC6ugyPZK19WOiX/4c1SpLlwVU1l6jSe4U/MGjvzBY9jAcxg0+jBAJrHt69s8xQvEvUaHir+njkDjTPzP6wYPNONhK6hMjMW48Ee35Tz6A7bTufG3jpOFVNUhsXrb9oWoqB7UyO6jHb9xFC7y/uOV3MpB53MgvdLhkiHHWZI+q3hK9sLUN8YHFaR15dOSbojhesMARU3OciniMRU5N4KScX/hA7IavjpoUhOCePSleBCPFGzrcokzF0ihneuFXylZoGqfzsfEbBxasG2zRmrPTjUm2beaXXdw7YxqkLr3zG/10hbQ==; s=purelymail3; d=purelymail.com; v=1; bh=RJeJlYBe63pwLMVIJ2180AOawWZ5hKEybDqx0BLN7LQ=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 79623:10953:null:purelymail
-X-Pm-Original-To: linux-kernel@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 914503041;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Tue, 22 Dec 2026 21:21:08 +0000 (UTC)
-From: Alexander Kamanin <alex@kmn.io>
-To: Patrik Jakobsson <patrik.r.jakobsson@gmail.com>,
-	dri-devel@lists.freedesktop.org
-Cc: maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] drm/gma500: read the display power island port on Oak Trail
-Date: Wed, 23 Dec 2026 06:20:59 +0900
-Message-ID: <20261222212100.3012608-2-alex@kmn.io>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261222212100.3012608-1-alex@kmn.io>
-References: <20261222212100.3012608-1-alex@kmn.io>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HK/nDupe
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94b098d8ce5so87635585a.3
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:21:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797974479; x=1798579279; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=FhWFPAhlx3PkfOPSMdfzvg8lxyB1LM9Yi9ZslgJUh9M=;
+        b=HK/nDupeRwdOyhlRZCbZcDXXzqNVi3FnbCV4R7Q+1AFIUn+aT3+YKGUyj52XDdBklT
+         AnERu/BECMYLpIziqpv9CatJANsIhaOKWqtQ/sT/xsnM9ZlHoqtANt5zgfgiBv9vA6cL
+         VLPoD4Z7GaJ0bTOtKCezHAHA1qh0KoUpLBGyzgHHjelkfEZG5aE016Zomz1Z5j/SKaMf
+         VxlcCbWYL1cbSTF6WKPC1QKRkNjRCEmgtvjMVbNYhBhy0pbJhS+cRXzGVZdWJLCYqpvN
+         2VuQPU5UWUXX+8L+Qf4uKMvKnvtOBNJzxxTZnFcp4BJvalttvw142qwA9QVW3pt6irek
+         ic5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797974479; x=1798579279;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FhWFPAhlx3PkfOPSMdfzvg8lxyB1LM9Yi9ZslgJUh9M=;
+        b=vqbdA7wzs4u6IyfLb2QE6E/P9g5SUjesWyF2RSaCVih9ySGMfvV5+m2vvqLyAEUfbn
+         DfBFopbAoFZ8eBB35dOYk5vqqD+/4tMys7IsFkiCxBWkXcLP/1s6DhD0rv632Oqz4LGY
+         b6PEm3YH699sd9mC1RbOp5b0LNw7cf90hgeL9Y3s3pacQdKsAWbmKUesbVHmtznWJKVx
+         e0pAL9uFkDeLJto3fy8nAqJIX51S/irCuZwZXBbW133qB6XLhI7r/cCVNz8nh/110iFJ
+         PLoUespdUGZvCYMtI0WGok1cll2Jcw9Y4OmjPKdAj/2P8SGLCTVttoub/2fgksSkycPI
+         wcEQ==
+X-Forwarded-Encrypted: i=1; AL+hErF6/i8vqG5Moz6Fb/bFWUun6Hf08NFKe2gxbYuzGCmDwUYzkWY8P/Lxa2ZuGX4XZ0PrvO87sy04UYx3wO4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWlpi3oMVQYF88uo2m24mG95/Doz4js3A66NfR6OAvHMf4N8j5
+	YkEN0Toluh5gl+RfKVR9zYXsMYsSzFH9j7w/aTPvawXWm9ngT50qrKIo
+X-Gm-Gg: AZFdTZcmEMlXCQMWCyC7qvYyZxfOe1UUFBQe0UolChg0jizp/7LEJjAZcH2FzMxyvlU
+	QwWPcIiE8dGAvfOzSsfV9wTkxQiRab4TYm+q0KeexSOnZC2zyxIJrNF8iEHFvW/XIOI6Rz00drN
+	JeSgaOnAVhpI1SwjmfNsu3YD5vm3F1B7THuMjcAEUVkzdBcqwh17ByqQILgp6jMFKqzYZ598k2w
+	w3GZBbGMCr0y/BlGMWM7NHVInCfFH7XirMWDT5z/0cWrDLeojxJs8czl9iK1CIHCvqv3ijDi0pr
+	r4Y82DHssRw2uHX9+O6deQU4CU3OpLYDBEjxrFBXbRHrMNRmpSrRaNYKD5pK51QpNwVpQy1aBZP
+	hH09Q9Ita6phOkIHkYkvPDs390OkWTUZZQ3JJYebiLM5CEgeeHyJtpBkl8jN5ZGRXk5nPK3qD1+
+	q0oFV78CYf8PQs3tCIzvk4BwVTqrgOsiOd1HwJpNlM+vy474HjhB3UhHGoLcmweO9YcZx+Pzeum
+	0JYUu94J+xsyrw21eS0OjFERkjR8bgOp5y2RYU92vpSNztqI0d7++nRW9nzmg7CHLhG1R4Dt3Sr
+	v4IMS/Lomp8dMcxC/1OQgVIYGVL3gfOuB8LuSciRKtWA/TCiVuFRPw==
+X-Received: by 2002:a05:620a:198a:b0:94e:4830:40c1 with SMTP id af79cd13be357-9562e5cf656mr618359085a.68.1797974478477;
+        Tue, 22 Dec 2026 13:21:18 -0800 (PST)
+Received: from [127.0.1.1] ([187.15.141.23])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dfa050d1sm919120785a.27.2026.12.22.13.21.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 13:21:18 -0800 (PST)
+From: Nicholas Dudar <main.kalliope@gmail.com>
+Subject: [PATCH RESEND bpf-next 0/2] bpf, parisc: Add support for BPF_MOVSX
+ in the JITs
+Date: Tue, 22 Dec 2026 16:21:01 -0500
+Message-Id: <20261222-parisc_bpf_jit_movsx_20261112-v1-0-6ac19397562b@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,105 +92,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+To: Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ Helge Deller <deller@gmx.de>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org, 
+ linux-parisc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Nicholas Dudar <main.kalliope@gmail.com>
+X-Mailer: b4 0.16.0
 
-oaktrail_power_down() and oaktrail_power_up() switch the display power
-island through I/O ports relative to dev_priv->ospm_base. Only
-cdv_init_pm() ever sets that base, so on Oak Trail it is 0: suspend
-writes to port 0x20, the interrupt controller, and then polls port 0x30
-forever for bits that never get set. The machine hangs there: a Fujitsu
-STYLISTIC Q550 does not come back from its first suspend to RAM. With
-the poll bounded and the base still 0 the board does resume, but the
-write still goes to the interrupt controller, the island is never
-switched and every suspend logs:
+Both PA-RISC JITs compile BPF_MOV | BPF_X without looking at the
+offset, so a sign-extending move (offset 8, 16 or 32) is emitted as a
+plain move. This series adds the sign extension to the 64-bit and the
+32-bit JIT, one patch each. It follows the signed DIV/MOD series [1];
+the parisc32 gap was pointed out by Sashiko in review of that series
+[2].
 
-  [drm] *ERROR* display power island timed out, status 0x01010101
+Tested under QEMU on a 32-bit and a 64-bit kernel, with test_progs
+built as a static 32-bit binary with jit_insns only. jit_insns/movsx
+fails without and passes with the patch for the respective JIT, and no
+other jit_insns subtest changes. jit_insns/helper_calls is left out on
+the 64-bit kernel, where it does not complete with or without the
+series. Not tested on physical hardware. The commands and output are in
+the patches.
 
-Read the base from the PUnit at load, as Cedarview does, but with
-message opcode 0xD0, as mid_get_fuse_settings() does. Leave the island
-alone if there is no port.
+Claude Mythos 5.2 assisted with this patch series.
 
-Fixes: 1b082ccf5901 ("gma500: Add Oaktrail support")
-Cc: stable@vger.kernel.org # v5.16+
-Signed-off-by: Alexander Kamanin <alex@kmn.io>
+[1] https://lore.kernel.org/bpf/20260915022905.1535566-1-main.kalliope@gmail.com/
+[2] https://lore.kernel.org/r/20260717192714.25C241F000E9@smtp.kernel.org
+
 ---
- drivers/gpu/drm/gma500/oaktrail_device.c | 31 ++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+Nicholas Dudar (2):
+      bpf, parisc: Add support for BPF_MOVSX in the parisc64 JIT
+      bpf, parisc: Add support for BPF_MOVSX in the parisc32 JIT
 
-diff --git a/drivers/gpu/drm/gma500/oaktrail_device.c b/drivers/gpu/drm/gma=
-500/oaktrail_device.c
-index 2531959d3d77..5e224a23c736 100644
---- a/drivers/gpu/drm/gma500/oaktrail_device.c
-+++ b/drivers/gpu/drm/gma500/oaktrail_device.c
-@@ -10,6 +10,7 @@
- #include <linux/module.h>
-=20
- #include <drm/drm.h>
-+#include <drm/drm_print.h>
-=20
- #include "intel_bios.h"
- #include "mid_bios.h"
-@@ -341,6 +342,29 @@ static int oaktrail_restore_display_registers(struct d=
-rm_device *dev)
- =09return 0;
- }
-=20
-+static void oaktrail_init_pm(struct drm_device *dev)
-+{
-+=09struct drm_psb_private *dev_priv =3D to_drm_psb_private(dev);
-+=09int domain =3D pci_domain_nr(to_pci_dev(dev->dev)->bus);
-+=09struct pci_dev *pci_root =3D pci_get_domain_bus_and_slot(domain, 0, 0);
-+=09u32 val =3D 0;
-+
-+=09/* The firmware sets the I/O port base of the display power island */
-+=09if (pci_root) {
-+=09=09pci_write_config_dword(pci_root, 0xD0,
-+=09=09=09=09       0xD0000000 | PSB_PUNIT_PORT << 16 |
-+=09=09=09=09=09       PSB_OSPMBA << 8);
-+=09=09pci_read_config_dword(pci_root, 0xD4, &val);
-+=09=09pci_dev_put(pci_root);
-+=09}
-+
-+=09/* All ones is a failed read */
-+=09dev_priv->ospm_base =3D val =3D=3D U32_MAX ? 0 : val & 0xffff;
-+=09if (!dev_priv->ospm_base)
-+=09=09drm_warn(dev,
-+=09=09=09 "no power island port, display island stays on\n");
-+}
-+
- /**
-  *=09oaktrail_power_down=09-=09power down the display island
-  *=09@dev: our DRM device
-@@ -353,6 +377,9 @@ static int oaktrail_power_down(struct drm_device *dev)
- =09u32 pwr_mask ;
- =09u32 pwr_sts;
-=20
-+=09if (!dev_priv->ospm_base)
-+=09=09return 0;
-+
- =09pwr_mask =3D PSB_PWRGT_DISPLAY_MASK;
- =09outl(pwr_mask, dev_priv->ospm_base + PSB_PM_SSC);
-=20
-@@ -377,6 +404,9 @@ static int oaktrail_power_up(struct drm_device *dev)
- =09u32 pwr_mask =3D PSB_PWRGT_DISPLAY_MASK;
- =09u32 pwr_sts, pwr_cnt;
-=20
-+=09if (!dev_priv->ospm_base)
-+=09=09return 0;
-+
- =09pwr_cnt =3D inl(dev_priv->ospm_base + PSB_PM_SSC);
- =09pwr_cnt &=3D ~pwr_mask;
- =09outl(pwr_cnt, (dev_priv->ospm_base + PSB_PM_SSC));
-@@ -498,6 +528,7 @@ const struct psb_ops oaktrail_chip_ops =3D {
- =09.restore_regs =3D oaktrail_restore_display_registers,
- =09.save_crtc =3D gma_crtc_save,
- =09.restore_crtc =3D gma_crtc_restore,
-+=09.init_pm =3D oaktrail_init_pm,
- =09.power_down =3D oaktrail_power_down,
- =09.power_up =3D oaktrail_power_up,
-=20
---=20
-2.56.1
+ arch/parisc/net/bpf_jit_comp32.c | 41 +++++++++++++++++++++++++++++++++++++++-
+ arch/parisc/net/bpf_jit_comp64.c | 11 +++++++++++
+ 2 files changed, 51 insertions(+), 1 deletion(-)
+---
+base-commit: 0021f17128de5dc0b19f1a523f448df2440d8088
+change-id: 20261113-parisc_bpf_jit_movsx_20261112-b9d59d0871d1
+
+Best regards,
+-- 
+Nicholas Dudar <main.kalliope@gmail.com>
 
