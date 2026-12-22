@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797909461;
-	b=HtQF4D1rvtEMOK4IwVUQH+3xquv05u/RKa2LVuURPowbEKmQXOaRkFB06JJ9CdPVY+1N
-	 TYxmnywobQd4HWChtwhxfy3jtJsdNrJLt9Qfs/Nb5lIn7dfoFF82nz8+S3C1M5eULgl9S
-	 bD3LIAoe08PzHk5jDf4ByxaJyoWJmw/e8QgtZCAAAMFh4HJaoVV1wh/YBADIQWl24WI8D
-	 jtGzb2zBc8o5zoNJfKRAzAFrHpsbni+SNLI3tdcyCLUPBB/ndlbfsyoHXR+7Nk+1vqktD
-	 JB7dpQ6GnkocSBhpiF+/i6JcyPQyL1vNIAweFzxDB+ZshiHaxl9ta5/mwKRSCWm2Sog==
+	t=1797909462;
+	b=IZT6O4CNWkgJPMWiivSljs8kHlteW8inV83ijX09FvzYyPXBedRjQwAeKsVatfDEz/Uw
+	 bwsFR1yfj6RrXb4nz9v+Vq792BaAq3auYfL3CU2pyAzUt6nF90E6aF4/uQgfqMMb7xaCy
+	 L5JD9H0G6yYNviLZDgjF19Askpn1JBnsLL0a53/pQavY8HodFYXyyvt5P3mGAbReuy/Ul
+	 dXKiPK8oZXxiGO8ieWDVJfm6Tk1qZ1cx9AXGKCrgXL1t4IooLW6CZdXSq4PmZD8/0EGH6
+	 r9wviEu50Gg038eg8xOxNw70gaUA3qjxHudk6bw2woR8+dDPAA2A520++yv5OBSXlGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909462;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=5KnKu1FyQMuQ/qwYAhGvh1ZFexpqNuaB0bmbKk1wXX4=;
-	b=O8cki+VIAQqWF2vGbxu/hh+ctePGyY693+0a1g3ivv+11GtebVDy6vQ0IrV5AHckBi36
-	 KE57GF3rLYh9Cy7quS1WjynKKQkvzk7HZVeGz6E2GAIjVv9tLTzEpGUErKQTyViOlJrAK
-	 b49L0jaF2+Le+9BygRWJzbkjEBLSf+VShERC1tGBQBzy0rruHaqGQxe+ffwJ0YkN8kFiy
-	 9ieZAK/YaCN+tJ0RXWCBRitmyJcbIsB6kQYdySbCrCXE2mD+Mp6ZjCsSdsOMMQ0RcXu56
-	 k79bnHbmRZu3R2gv8PWGK1vrknQ1GQfmplhhiQo6Vzpl9gvXV4axFzAZjn9IuDiMzDg==
+	bh=TBsb23ZojJHPTqCe6DflkgKilftvxFdn9Ll9g2vdDWw=;
+	b=O32QmTwmG6JzwcAKKjsSdoCudmHtEABlFjPIDpPl14T2sWZnrsm4mYtuzH1jy6kg0mrB
+	 64c8h3U5bUt9X922ELHhnriskfgw7QGPxeHZyi/Xc6tmETOZKpflkTkwr+BpNE1SNiI5F
+	 ZKfPuGhEDldairIi1P2DfhciJRUbPM4IOzVpOYPkssu5UShtjwiPaXL+Xyltp1xATuzi9
+	 1KNNYIcP7Lk3xzVZOUODBttDxwGtZOuZ2vu0zY8YeYIx73ejBUuZ9Yg+SjuB8DpF8u1MT
+	 uwAT1BIR+jbE3SXpxPe3Y+pG3Xm7ubZG15jFe7tgW5g+W2muu9ObaqP1eEy+dJnEIBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AoCrUkqM;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B1uLw2lH;
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B37EB606A690
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:17:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B37EB606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A19E606A33A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:17:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A19E606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AoCrUkqM
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B1uLw2lH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
 	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=5KnKu1FyQMuQ/qwYAhGvh1ZFexpqNuaB0bmbKk1wXX4=; b=AoCrUkqMB89et6ikl1lv5c4YzI
-	1f7ZZM0qApExefzWG/gegzgSqkREN0W2VncSKUnG9qqCFg5YUmDNyHyjTgKvxfv6X8z3IBGp460tv
-	ypEA+ybTDH+5xQO6jREdNi9nkEJ4Y2rTgZRwptS/zN9qKD1k1TpFBfvfEPeY2nvOBYUna7KiNnucc
-	f4UzA8d1g93LXxFC9YeiP4DzHmDv4K/jFpg5dufLaaloWFG2rbtiqMVAmZadxTJhyKQmVzFRAKx5d
-	Q7S0oQa5cx4zdMkm/Rr0OOFBqjdfMQ1CquGY33dBmAhHOTXF2eTa47vBhJ20V3vFPoNJ0NntxyI7q
-	6E1qAXPQ==;
+	bh=TBsb23ZojJHPTqCe6DflkgKilftvxFdn9Ll9g2vdDWw=; b=B1uLw2lHUzJgYHIdvpuKshGTPC
+	JfAUpq4U7pXqgVV0q76xtDBrwp1Xj+uhUFvZM5YFQYqAvwSDry+H+NWtL+fYWh1OWJZA8WQZLGnkC
+	oY1a6eCRlIXdQz0Lu3Uq/UsqVtN0BlwT23dHj0bj2jgdLjBfMM1IBJ3jgJTHq7ntLU3YIIIVWXkrm
+	Kx8C7R1Jeq1Fupos3SidtajJ07vY9ALqCi2ACR+rEvp91KArVZ/mV/mx6SZWJ5P/NYgQe3iGSvQz2
+	jAisYMPbEk94epgKEdARyyJxF1cbt9QboNchM8kwJDMx6VjmEtYLkk/9dH16xVu7uyK2S6Axx34o1
+	yHnIm95A==;
 Received: from [38.23.173.19] (helo=localhost)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfqNg-00000009YXh-07b9;
-	Tue, 22 Dec 2026 03:17:40 +0000
+	id 1xfqNh-00000009YYM-45LO;
+	Tue, 22 Dec 2026 03:17:42 +0000
 From: "Liam R. Howlett (Google)" <liam@infradead.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: maple-tree@lists.infradead.org,
@@ -54,11 +54,10 @@ Cc: maple-tree@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	"Liam R. Howlett (Google)" <liam@infradead.org>,
 	Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>
-Subject: [PATCH 21/45] maple_tree: validate and rewind active state in mas_empty_area*()
-Date: Mon, 21 Dec 2026 22:16:13 -0500
-Message-ID: <20261222031645.121343-22-liam@infradead.org>
+	Andrew Ballance <andrewjballance@gmail.com>
+Subject: [PATCH 22/45] maple_tree: test active state reuse in mas_empty_area*()
+Date: Mon, 21 Dec 2026 22:16:14 -0500
+Message-ID: <20261222031645.121343-23-liam@infradead.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261222031645.121343-1-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
@@ -73,132 +72,179 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mas_empty_area() and mas_empty_area_rev() assumed any non-ma_start state
-was active on a leaf holding the search window and moving monotonically.
-Non-active states, windows outside [mas->min, mas->max], or rewinds within
-the same leaf skipped slots or walked out of bounds.  In particular,
-mas_empty_area_rev() stepped offset back by two instead of one, missing the
-slot immediately below offset.
+Extend empty-area tests to cover reusing states across leaves, reverse
+resume from low offsets, intra-leaf rewinds, cyclic wraps back to 0, and
+paused or error maple states.
 
-Filter pre-existing errors and reset non-active or out-of-node states in
-mas_empty_area_check(), and rewind to slot 0 or mas_data_end() when moving
-backwards within a leaf.
-
-Fixes: 54a611b60590 ("Maple Tree: add new data structure")
 Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 ---
- lib/maple_tree.c | 65 ++++++++++++++++++++++++++++++++----------------
- 1 file changed, 43 insertions(+), 22 deletions(-)
+ lib/test_maple_tree.c | 139 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 139 insertions(+)
 
-diff --git a/lib/maple_tree.c b/lib/maple_tree.c
-index 4ed86af88f0cb..19c2012238217 100644
---- a/lib/maple_tree.c
-+++ b/lib/maple_tree.c
-@@ -4372,6 +4372,9 @@ static bool mas_rev_awalk(struct ma_state *mas, unsigned long size,
- 		return true;
- 	}
+diff --git a/lib/test_maple_tree.c b/lib/test_maple_tree.c
+index 36b315a6811d6..5218b9e02651d 100644
+--- a/lib/test_maple_tree.c
++++ b/lib/test_maple_tree.c
+@@ -56,6 +56,13 @@ atomic_t maple_tree_tests_passed;
+ #define cond_resched()			do {} while (0)
+ #endif
  
-+	if (mas->last < mas->min)
-+		goto ascend;
-+
- 	pivots = ma_pivots(node, type);
- 	slots = ma_slots(node, type);
- 	gaps = ma_gaps(node, type);
-@@ -4644,6 +4647,21 @@ static inline int mas_sparse_area(struct ma_state *mas, unsigned long min,
- 	return 0;
++#define mas_is_ptr(x)		((x)->status == ma_root)
++#define mas_is_start(x)		((x)->status == ma_start)
++#define mas_set_err(x, err)	do {					\
++		struct ma_state *__mas = (x);				\
++		__mas->node = MA_ERROR(err);				\
++		__mas->status = ma_error;				\
++	} while (0)
+ #define mas_is_none(x)		((x)->status == ma_none)
+ #define mas_is_overflow(x)	((x)->status == ma_overflow)
+ #define mas_is_underflow(x)	((x)->status == ma_underflow)
+@@ -3875,6 +3882,136 @@ static noinline void __init check_rev_gap_first(struct maple_tree *mt)
+ 	mtree_unlock(mt);
  }
  
-+static inline int mas_empty_area_check(struct ma_state *mas, unsigned long min,
-+				       unsigned long max, unsigned long size)
++static noinline void __init check_empty_area_rev_resume(struct maple_tree *mt,
++							unsigned int flags)
 +{
-+	if (min > max)
-+		return -EINVAL;
++	MA_STATE(mas, mt, 0, 0);
++	unsigned long loc, next;
++	int i;
 +
-+	if (size == 0 || max - min < size - 1)
-+		return -EINVAL;
++	mt_init_flags(mt, flags);
++	for (i = 0; i < 120; i++) {
++		if (i == 5 || i == 31)
++			continue;
++		MT_BUG_ON(mt, mtree_store(mt, i * 2, xa_mk_value(i + 1),
++					  GFP_KERNEL));
++	}
++	mtree_lock(mt);
++	MT_BUG_ON(mt, mas_empty_area_rev(&mas, 0, 62, 1) != 0);
++	MT_BUG_ON(mt, mas.index != 62 || mas.last != 62);
++	MT_BUG_ON(mt, mas_empty_area_rev(&mas, 0, mas.index - 1, 1) != 0);
++	MT_BUG_ON(mt, mas.index != 61 || mas.last != 61);
++	mtree_unlock(mt);
++	mtree_destroy(mt);
 +
-+	if (mas_is_err(mas))
-+		return xa_err(mas->node);
++	mt_init_flags(mt, flags);
++	for (i = 0; i < 60; i++)
++		MT_BUG_ON(mt, mtree_store(mt, i * 2, xa_mk_value(i + 1),
++					  GFP_KERNEL));
++	mas_reset(&mas);
++	mas_set(&mas, 10);
++	mtree_lock(mt);
++	MT_BUG_ON(mt, mas_walk(&mas) != xa_mk_value(6));
++	MT_BUG_ON(mt, mas_empty_area_rev(&mas, 0, 9, 1) != 0);
++	MT_BUG_ON(mt, mas.index != 9 || mas.last != 9);
++	mtree_unlock(mt);
++	mtree_destroy(mt);
 +
-+	return 0;
++	mt_init_flags(mt, flags);
++	MT_BUG_ON(mt, mtree_store_range(mt, 2, 10, xa_mk_value(1),
++					GFP_KERNEL));
++	MT_BUG_ON(mt, mtree_store_range(mt, 20, 30, xa_mk_value(2),
++					GFP_KERNEL));
++	mas_reset(&mas);
++	mas_set(&mas, 2);
++	mtree_lock(mt);
++	MT_BUG_ON(mt, mas_walk(&mas) != xa_mk_value(1));
++	MT_BUG_ON(mt, mas_empty_area_rev(&mas, 0, 1, 1) != 0);
++	MT_BUG_ON(mt, mas.index != 1 || mas.last != 1);
++
++	/* Paused and error states. */
++	mas_pause(&mas);
++	MT_BUG_ON(mt, mas_empty_area(&mas, 0, 100, 1) != 0 || mas.index != 0);
++	mas_pause(&mas);
++	MT_BUG_ON(mt, mas_empty_area_rev(&mas, 0, 100, 1) != 0 ||
++		  mas.index != 100);
++	mas_set_err(&mas, -ENOMEM);
++	MT_BUG_ON(mt, mas_empty_area(&mas, 0, 100, 1) != -ENOMEM);
++	mas_set_err(&mas, -ENOMEM);
++	MT_BUG_ON(mt, mas_empty_area_rev(&mas, 0, 100, 1) != -ENOMEM);
++	mtree_unlock(mt);
++	mtree_destroy(mt);
++
++	mt_init_flags(mt, flags);
++	for (i = 0; i < 4; i++)
++		MT_BUG_ON(mt, mtree_store_range(mt, 2 + i * 10, 6 + i * 10,
++						xa_mk_value(i + 1),
++						GFP_KERNEL));
++	mas_reset(&mas);
++	mas_set(&mas, 32);
++	mtree_lock(mt);
++	MT_BUG_ON(mt, mas_walk(&mas) != xa_mk_value(4));
++	MT_BUG_ON(mt, mas_empty_area(&mas, 0, 20, 1) != 0 || mas.index != 0);
++	mtree_unlock(mt);
++
++	MT_BUG_ON(mt, mtree_store_range(mt, 0, 25, xa_mk_value(10),
++					GFP_KERNEL));
++	mas_reset(&mas);
++	mas_set(&mas, 32);
++	mtree_lock(mt);
++	MT_BUG_ON(mt, mas_walk(&mas) != xa_mk_value(4));
++	MT_BUG_ON(mt, mas_empty_area(&mas, 0, 20, 1) != -EBUSY);
++	mas_reset(&mas);
++	mas_set(&mas, 27);
++	MT_BUG_ON(mt, !!mas_walk(&mas));
++	MT_BUG_ON(mt, mas_empty_area_rev(&mas, 0, 60, 5) != 0);
++	MT_BUG_ON(mt, mas.index != 56 || mas.last != 60);
++	mtree_unlock(mt);
++	mtree_destroy(mt);
++
++	mt_init_flags(mt, flags);
++	MT_BUG_ON(mt, mtree_store_range(mt, 2, 10, xa_mk_value(1), GFP_KERNEL));
++	MT_BUG_ON(mt, mtree_store_range(mt, 20, ULONG_MAX - 2, xa_mk_value(2),
++					GFP_KERNEL));
++	MT_BUG_ON(mt, mtree_store_range(mt, ULONG_MAX - 1, ULONG_MAX - 1,
++					xa_mk_value(3), GFP_KERNEL));
++	next = ULONG_MAX - 1;
++	mas_reset(&mas);
++	mtree_lock(mt);
++	MT_BUG_ON(mt, mas_alloc_cyclic(&mas, &loc, xa_mk_value(4), 0,
++				       ULONG_MAX, &next, GFP_KERNEL) != 0);
++	MT_BUG_ON(mt, loc != ULONG_MAX || next != 0);
++	MT_BUG_ON(mt, mas_alloc_cyclic(&mas, &loc, xa_mk_value(5), 0,
++				       ULONG_MAX, &next, GFP_KERNEL) != 1);
++	MT_BUG_ON(mt, loc != 0 || next != 1);
++	mtree_unlock(mt);
++	mt_validate(mt);
++	mtree_destroy(mt);
++
++	mt_init_flags(mt, flags);
++	for (i = 0; i < 40; i++)
++		MT_BUG_ON(mt, mtree_store_range(mt, 100 + i * 10,
++						100 + i * 10 + 4,
++						xa_mk_value(i + 1),
++						GFP_KERNEL));
++	MT_BUG_ON(mt, mtree_store_range(mt, 1000, ULONG_MAX - 2,
++					xa_mk_value(900), GFP_KERNEL));
++	MT_BUG_ON(mt, mtree_store_range(mt, ULONG_MAX - 1, ULONG_MAX - 1,
++					xa_mk_value(901), GFP_KERNEL));
++	next = ULONG_MAX - 1;
++	mas_reset(&mas);
++	mtree_lock(mt);
++	MT_BUG_ON(mt, mas_alloc_cyclic(&mas, &loc, xa_mk_value(902), 0,
++				       ULONG_MAX, &next, GFP_KERNEL) != 0);
++	MT_BUG_ON(mt, loc != ULONG_MAX || next != 0);
++	MT_BUG_ON(mt, mas_alloc_cyclic(&mas, &loc, xa_mk_value(903), 0,
++				       ULONG_MAX, &next, GFP_KERNEL) != 1);
++	MT_BUG_ON(mt, loc != 0 || next != 1);
++	mtree_unlock(mt);
++	mt_validate(mt);
++	mtree_destroy(mt);
 +}
 +
- /*
-  * mas_empty_area() - Get the lowest address within the range that is
-  * sufficient for the size requested.
-@@ -4659,20 +4677,21 @@ int mas_empty_area(struct ma_state *mas, unsigned long min,
- 	unsigned long *pivots;
- 	enum maple_type mt;
- 	struct maple_node *node;
-+	int ret;
- 
--	if (min > max)
--		return -EINVAL;
-+	ret = mas_empty_area_check(mas, min, max, size);
-+	if (ret)
-+		return ret;
- 
--	if (size == 0 || max - min < size - 1)
--		return -EINVAL;
--
--	/* Continue from the node of the last result, two slots back. */
--	if (mas_is_start(mas))
-+	/* Continue from an active node covering @min, two slots back. */
-+	if (!mas_is_active(mas) || min < mas->min) {
-+		mas_reset(mas);
- 		mas_start(mas);
--	else if (mas->offset >= 2)
--		mas->offset -= 2;
--	else
-+	} else if (min < mas->index || mas->offset < 2) {
- 		mas->offset = 0;
-+	} else {
-+		mas->offset -= 2;
-+	}
- 
- 	/* Empty set */
- 	if (mas_is_none(mas) || mas_is_ptr(mas))
-@@ -4710,26 +4729,28 @@ EXPORT_SYMBOL_GPL(mas_empty_area);
- int mas_empty_area_rev(struct ma_state *mas, unsigned long min,
- 		unsigned long max, unsigned long size)
+ static noinline void __init check_empty_area_resume(struct maple_tree *mt)
  {
--	struct maple_enode *last = mas->node;
-+	struct maple_enode *last;
-+	bool fresh;
-+	int ret;
+ 	unsigned long i, loc, next = 0;
+@@ -4242,6 +4379,8 @@ static int __init maple_tree_seed(void)
+ 	check_empty_area_resume(&tree);
+ 	mtree_destroy(&tree);
  
--	if (min > max)
--		return -EINVAL;
-+	ret = mas_empty_area_check(mas, min, max, size);
-+	if (ret)
-+		return ret;
- 
--	if (size == 0 || max - min < size - 1)
--		return -EINVAL;
--
--	if (mas_is_start(mas))
-+	fresh = !mas_is_active(mas) || max > mas->max;
-+	if (fresh) {
-+		mas_reset(mas);
- 		mas_start(mas);
--	else if ((mas->offset < 2) && (!mas_rewind_node(mas)))
--		return -EBUSY;
-+	}
- 
- 	if (unlikely(mas_is_none(mas) || mas_is_ptr(mas)))
- 		return mas_sparse_area(mas, min, max, size, false);
--	else if (mas->offset >= 2)
--		mas->offset -= 2;
--	else
++	check_empty_area_rev_resume(&tree, MT_FLAGS_ALLOC_RANGE);
 +
-+	if (fresh || max > mas->last)
- 		mas->offset = mas_data_end(mas);
- 
-+	last = mas->node;
-+
- 
- 	/* The start of the window can only be within these values. */
- 	mas->index = min;
+ 	mt_init_flags(&tree, MT_FLAGS_ALLOC_RANGE);
+ 	check_rev_gap_first(&tree);
+ 	mtree_destroy(&tree);
 -- 
 2.47.3
 
