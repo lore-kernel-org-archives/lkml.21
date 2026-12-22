@@ -1,65 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797988305;
-	b=UCMV+b+MJB5mpxIhsYSmTTPqOoptFQI0Y0Qt1ctz+xVU2B6mk6fTFnY9RLvSZraXQJqu
-	 JcBTB/1mSj2beBOloy3cizUx0mY3vL8CrjmoEkEpzqtHzx7w7pI03XJlS7uGGzkTBOiwG
-	 UGp7qyrLLabGUPHrwSomFT5RDLwOOGfYoFg8KShi1UkUYZX7m+hwfXCvG0SBcUsAlaeGH
-	 heHcliqVgqAEGJwf2PRIbiup6Xcdx5mbPDLy3lvdMWA0LqXQ0gRJq2TjMzE4j2nqzB7VR
-	 DMVHg8czpdr+8oBj9KeEVtvuaYP+qHGZbiedpnwJ40UDxTAqCTJFYJWRLR1SlGB5PFQ==
+	t=1797988307;
+	b=ur0OS8WwmNvw2AoCz6rGCIYj56/+0GGehVwy9asLhoy6y2mFJ4YPt2Fg0KyT8QKn0JSS
+	 VPu3MF44050lmVf/LsDEz1ZwNJNnZ+j4SpevycK/kY1ta1VOrohdgrlwfzTfSTy8U2A8Z
+	 dimnu8zDGbMG2UbFZ0MabpQGb6ti2MZzMx3EtO/c8Z7uoAd/zh6fuGiP/TXbgZ1vajmir
+	 XlyyxFUxIFs+bq4Clp91H6lWWGRDjNOPoUyuJWYSq9bE1tA6/PR865ZWmGeqSW0cDNfuQ
+	 kh+xC41416CYi4suKtTQEpwZmzXFBxhD1IcDESHsz0I+ghM+tIgtwg/P8F21CL8saiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797988305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797988307;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=bbKkWR2xic9DYLR9iYfQa3zE+H9Ywc8d0eFkgJtspdc=;
-	b=rmU84HGnY68UpU7IRaQIZkVWObElaad5WoLkzzYB0l71PPsQkFhPkg1j+d0id5DbJmut
-	 xMEBdqHvNX3Eh4mQWF+Cm3+/hHblzBcblta5BiYzxC98YGpY4MaP6aihxUDLwin75jdNk
-	 aYjetBd6bHS4Y1jUPl6UIdW6gI5LgpstCO8Ml2LsWNUbYBZcZFhdz6B0U+/vgVI5PhLAA
-	 eMbjfeFG9c9X5oqUJglRRfYmPFsk6YZglqSlo4vberQhlAEaOWIde/nBYzUMd5Vpiu1K+
-	 5jF3n0MZ8Lx7yxL3vRVcFBH/jGMDkBA6efi6bI9UyAndZhP3CzhEiIi4t9wfTiaMc9A==
+	bh=yPl0VchVLD8O1H6kElFRZpFv0ztmLpHfZPXvJTTkLVU=;
+	b=r1WanZDX6Y+ss6sB8I3FWWYJo0e5WNu8JFwG0RQPJTAAVnS5CMqkMFPdo8P9xHTx+tp3
+	 kBVYFQ5yf04e0FB/tUk87nCOXHoD0tRV5NeV/z9tMPhynsRruQZnUUhwFDpPxKAJH+2Ni
+	 pdhKJw/anenf0E+5xehMijUCQgYK0iW9J++HlRwvxCADaBhaNSntBe2K6SzuIcUWGgFsk
+	 aJ+WCsvi/ipsD/3J311g1VpZIkHnMGW5Xv0SmV3OeWVxiKU25jPJ20Iezyggt7ZKYf49K
+	 FuJZHmx29sYFwqrGqPpGst/qyKhsZK81xDVENQOZhco7fEtCWnC6iSGplh6JftOpq1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5Hziaeb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yrcv3A8V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96A1F606A336;
-	Wed, 23 Dec 2026 01:11:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DC1606A338;
+	Wed, 23 Dec 2026 01:11:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5Hziaeb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 547691F000DA;
-	Wed, 23 Dec 2026 01:11:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yrcv3A8V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0CAF1F000D9;
+	Wed, 23 Dec 2026 01:11:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797988305;
-	bh=bbKkWR2xic9DYLR9iYfQa3zE+H9Ywc8d0eFkgJtspdc=;
+	s=k20260515; t=1797988307;
+	bh=yPl0VchVLD8O1H6kElFRZpFv0ztmLpHfZPXvJTTkLVU=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=E5HziaebHNU609TIS6q38Ddr/BwCsH6atV3ORdbSxGu8mXH5f4YyGkYYVNzTGxXzU
-	 W1MBPsWO1hVa3TudY/ppjS65V7F3vN1oLSSo59Rp7iXAuIA/OSRU3RrGlZHIVc0PFE
-	 Yj1pBikGCZQlYb5D0RcwBrOtoMufLoerFaICLn+MItrQTIwfGE3O47ZqRfPdKCbq7a
-	 o1TtfsRRA0dlZZY/kkeBz5npvFHhfw5N616jfih0Ev/T9eTSv3K7ZVTIvJeB6jZdck
-	 F2A36SpiW5qnHjG/lW8MSfc1U2Pvx4WWHzj+fyxHU4uqPXFJjC13etcbEHlkoRL+rP
-	 /UQ6tHrDSsAIQ==
+	b=Yrcv3A8VCLZ6GJDNO6RSRTj3oaSiO7negyGgHtASk6bsAPQUnHz42x64knqmf5YL+
+	 v9ezRFNTxxQnEgP2aOM9vIEyWwLkNdpuD8cqieLzldVIRAH0ZrEw8DPUQxxRYlewgA
+	 6ulcmVgbSFM7jvzjYeJn3MBsJeap+JP6vuU7YW9G7EuB+4rzTZJGv1fMaDS9gXM3MY
+	 Na0d+P+iRbe4Ipmm54NDmp8WTXrTkv3u6SWfZNFn7ZjZq5NS8NFBZWiYMjcmP5ZfTi
+	 J+Sjouze7Z0CH/LA8Iew761F56/ZuK+rxvdAJ7IHBm+7Itqz4j15mHlCOg/kTzqb0x
+	 GaJ0Kl1Cq3gkw==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 86B463AC6313;
-	Wed, 23 Dec 2026 01:11:43 +0000 (GMT)
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 0C6163AC6343;
+	Wed, 23 Dec 2026 01:11:45 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: Cezary Rojewski <cezary.rojewski@intel.com>, 
- Liam Girdwood <liam.r.girdwood@linux.intel.com>, 
- Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
- Bard Liao <yung-chuan.liao@linux.intel.com>, 
- Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Tim Helgeson <timrs2998@gmail.com>
-Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, amade@asmblr.net, 
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <94f943a5-3432-464d-8b22-d155a3998157@gmail.com>
-References: <94f943a5-3432-464d-8b22-d155a3998157@gmail.com>
-Subject: Re: [PATCH] ASoC: Intel: avs: Limit volume module lookup to the
- control's widget
-Message-Id: <179752971361.285774.7647821249493532580.b4-ty@b4>
-Date: Thu, 17 Dec 2026 17:48:33 +0000
+To: Mark Hasemeyer <markhas@chromium.org>, 
+ Frieder Schrempf <frieder.schrempf@exceet.de>, 
+ Boris Brezillon <bbrezillon@kernel.org>, 
+ "Kevin Hilman (TI)" <khilman@baylibre.com>
+Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261217-spi-mem-suspended-v1-1-5b765d3b8517@baylibre.com>
+References: <20261217-spi-mem-suspended-v1-1-5b765d3b8517@baylibre.com>
+Subject: Re: [PATCH] spi: spi-mem: reject operations once the controller is
+ suspended
+Message-Id: <179795022041.962067.5724153652723785511.b4-ty@b4>
+Date: Tue, 22 Dec 2026 14:37:00 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,26 +69,26 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1154; i=broonie@kernel.org;
- h=from:subject:message-id; bh=+ospYMw0CIts4JDwGVOazF313P1K1wu54jM7y08bbOY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLK15c8/DIvQ9Jtbcor9/geZW0dWbZ/HHXreq3Fe61VJk
- 32vVq4T6ShlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBErjoxMsx683H/oruWy5h1
- Yuf/iVo0//Npq/bP+U8tRHfujWgWuJ/C8FfqP3ONwQ7RlgaN7mf5f2yeeXwO3Dll12Hv08y5E2T
- 4PzMDAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1147; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=BZ+xU+Pk+xdjvfA7UZDcC5IO7Xd9HZyN8yxJQ34/YpI=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLK15S+Iil14fsd0ds/puJXO+QdevtrmEbBn7XuDqbPuH
+ 3gRVx5T1VHKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJbDBj+GdUr2ZSWiuY9UCC
+ x6d977WmEvUtBg+kchc6S4QrFkcn/GH4X7GqWyRBVfCOv8D/pYpN73XTPnJ3z9pZ59O2TfpzjNR
+ HLgA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, 16 Dec 2026 10:33:06 -0600, Tim Helgeson wrote:
-> ASoC: Intel: avs: Limit volume module lookup to the control's widget
+On Thu, 17 Dec 2026 10:54:17 -0800, Kevin Hilman (TI) wrote:
+> spi: spi-mem: reject operations once the controller is suspended
 
 Applied to
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
 Thanks!
 
-[1/1] ASoC: Intel: avs: Limit volume module lookup to the control's widget
-      https://git.kernel.org/broonie/sound/c/29f33ff14321
+[1/1] spi: spi-mem: reject operations once the controller is suspended
+      https://git.kernel.org/broonie/spi/c/8f4a659d329c
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
