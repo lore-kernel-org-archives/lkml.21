@@ -1,75 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797940072;
-	b=UG0xcaGz2c66QjubCz275RAbas2ysnzWKRGJHZq4sKQo65dRhydVGsqvWn3cUxGWBbMh
-	 ukBvP0DBbOeIte2ubgkQaA2XEi7NnYTz/VMQzhi7giriZVXwGNFrRR+h8Lk+ix8O8dI8b
-	 oey1ksh7HifHQfmedaDKV0RLrxguKu92K9Go621ML357bsVGDUFOvId3XD3+t91o36d+l
-	 q2J0fso1gOkThEEyXggLI3qlpeKQmL4j9J36qVJEdCeZs7bHV94Zb/DtE2FhF5XaRU8az
-	 L2MfzMSEqqavClBZgLC08Pxv6X/mK9ZOyDAMHl96WmOCQgDEVNFuMQWQeGs8iYfgeMQ==
+	t=1797940120;
+	b=zyf+OrWVmWkftnhHhEpRwCeldEEGc5olJXRAjr6oF8XGHWVstJqs0OnYChtaz0wFMT8j
+	 qYlxgGfcJdAwMdm2ALNq4o8UX/UrookA1MqdJQ2OK4O5Jy7DDnH+7M4x7VUuHhdiw5xUl
+	 5aqT18hEGIr9wSAeicHRFB08JOZ8uClqHDi3i/fc6vWsZ4iRyk+I7l234rrfE0kevzjA/
+	 z0M3pUYhsu6glVe//WfScrEpi/MUzmCydjDpr94smCkTwgYgslURkC6PUBvoJY2aKquyn
+	 zXPM1JkgEslYGxq3fBEt+EURT9xJHuYKVGYub4hiuULILE2ns9veZRZKbTtMmgOjtUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940072;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=QlZiiaRahvweldLFxQjmLRR8z5afBjLwa6CnlDXLkD8=;
-	b=0jRkPfJ4g9chp4x646mb0ZmctBYBwpl/4K6wShnbxI22Qqv6oDC/nzaI1kibcbln6KWm
-	 PuyZlhPKY5ktncGdFRxCFq6dXS2Hm8tbhm1ejrraGO3vv5+m9xZ9IIpKSMCxhZ08JQO0t
-	 yWwX1xmSeJQmxEyswFNAyQ/J6/3NCkkwZln1hGCYcNCqPhRWnYczrKV4gSbwNEu9/X+xV
-	 O6UCdft8dhAU27c0gpgvpdD4hEFNTs2IYZeFjqp8yV1jzmkVWF8TCrLDtxvpzW9JIHIF9
-	 UtR4u0h4VzadATzkAdvWk6bkJNN5/7RRhiH8UWMH3ffk/f4EOTuwtctk7WNz9e7dXNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797940120;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
+	bh=ZKvrL/jnqDyNwFH/0SypjsFx1MwadzK4dOEc+1OwuB0=;
+	b=IInvDe2goy0oXW7eKutZQ8w3yQhMv92GWKuiiI3N5T/WNuREBOB4V0X9p+MbQELDB2Bz
+	 W9Kp4j+Z2O7ewpBz9N8uR3SayPVmd9rQGdkeFE9WPZ9C7Ndex0ni335esyd1QtET/YOpN
+	 1afqlrgb1S3wRc/tezHPflSOIWwKZBQJU+Zi1Lv0bAD+sZlWdEcrhVIaYv7V61O/h6+fD
+	 Hpmqp0wpcYMzqB8QzlCbvfoAHNpycFTu591/P7UtKWtSlRS4VmIysU1Mx0GS8tTgTymnb
+	 tDAew0M+FGv1f9fx4HrkzAzYEC4CEbQuzJYkki99N0I1FthYpMW3S0aW7Ck3UeDxDnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="JumMKS/S";
-	arc=none smtp.remote-ip=203.205.221.242
-Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=cispa.de;
+	spf=pass smtp.mailfrom=cispa.de;
+	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=jFhg33Iz;
+	arc=none smtp.remote-ip=134.76.10.21
+Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E7D6606A69B;
-	Tue, 22 Dec 2026 11:47:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E7D6606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF0B7606A687;
+	Tue, 22 Dec 2026 11:48:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF0B7606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=JumMKS/S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797940067; bh=QlZiiaRahvweldLFxQjmLRR8z5afBjLwa6CnlDXLkD8=;
-	h=From:To:Cc:Subject:Date;
-	b=JumMKS/Suz0d7PYBidhLtSvNbmtkL9m526rVt52KfjuE7l78eZUPv4EoSVYEoGaYw
-	 984/sxyWCuQ/isychsGKq4nA6WTSY7sXvIARrnK63mTDGapTTamGrCIfFsGz22W3RO
-	 X3newEeIXoNyhIwkdHA6/X8vmCIuiGFy++F1O4Gw=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id BE9B6E86; Tue, 22 Dec 2026 19:47:41 +0800
-X-QQ-mid: xmsmtpt1797940061tgjizcwy0
-Message-ID: <tencent_E20A3C3B1A458BD0A9A77B832E4E85AB5006@qq.com>
-X-QQ-XMAILINFO: MRMtjO3A6C9XY1GaS899LaVhmKqyVOH5mV2GweDHEIol9VrCaefrmoE2LDzcUN
-	 2qbdNq8oWSiPhqAeMcH59MC/wFjrNmaPJ7huuVPh5f4BBvgXtJ3E0Y+EKpVdc6nm+/NCIUN4vSAl
-	 7MFPZRypW4YxYDJIOW1BE12a1+jmrgqcitNgxb90UhKZ/zuIT9JTOoK99yk/2bvxJT10PvwtYvh/
-	 4Tbo9cyUKQOW5NHMQyC/h8m3s9d5+gaUn2EkUV0HCcwNLNKuIRf0OWfAMb58kJMwIVRnel9hxj3c
-	 MRAnyt/swqQ8URH8f6yBBprm/HuIKFiPu6HtIVAzWWSZG1haAxF/pHT2KUgO8XTjKZK3BvdnDn/2
-	 97Bu9sSKv+NPLECECzALCw6a34Xw8FnoWwifkpwaCLGJqooO31J4s4CPhzzvkScq4ExykGXgFGC5
-	 hpCiyyOtOpnw5R/VlvKwV3BwYSiaFz0D532XAbXZ3nIfzecdqACl2790J0cyP9WcSKz6B3+MW1ih
-	 PEexrPIYYUF+sBbFgg3onlhvfsuXc8Hifkf8W2HnnUpKy9jK/byTjPMMRTJK0PfrVUDwlg0qMSSU
-	 senAGZ7yqWRUhbMzuplYkgN/2AcXBSszRzWADE+6fm6mLwQqq8IU7ZJv5QqdFRL6MUGayE1DU1ki
-	 /9BO/PNU7fG+zEWqF/2l+OyjC7F1B8EbE1s5lFVtmsW3ZwK4bLX7fl13GQ8GmgCdHPCtsSRlzP7W
-	 zPvETl4QBeeMl8S0KTbYGV/RK1LZLpuMUObD6iHsQ5HC9BE3ogwDnMpc5nBBQPiKlruqJnt3HQR9
-	 i0yrKkpCy2U+dEjje/pqoyKi1U0K5VzWKPysApEWJGm2dTMuwXqohV11uMqDoPCsdTOAWK/gFGiy
-	 SuXe5sXotycSuhROr5gx5LLjNaIRr6VyQ3axfsQIkZLP40UN5zUvAO/UZUUp5jVnp5OGxaDJsyb+
-	 B0E+yRGNAwUO7w2S3ICGI+lE/bTyMXz+GGa+OghkAxXUy67RMpzXPTZmNvAHCs12CTx8wnh+gyG8
-	 Pf7VC58s6r6YvMMW+tB5Qx7maXcnZBvdkKLY9udEWz6Hl6h27R/nf+0T9swPvgG9xOCTxzZ0inub
-	 gRQV4EbhvMWyHvwltO3JLMzwj/fd5bTcJDOSHSANE64e1KNFo=
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: Jingyi Sun <1045704958@qq.com>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Jingyi Sun <1045704958@qq.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] fs/ntfs3: avoid 32-bit overflow in index header bounds checks
-Date: Tue, 22 Dec 2026 19:47:40 +0800
-X-OQ-MSGID: <20261222114740.47440-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=jFhg33Iz
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
+	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:
+	In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=ZKvrL/jnqDyNwFH/0SypjsFx1MwadzK4dOEc+1OwuB0=; b=jFhg33Iz7FDDDZ21IB4j09/SwU
+	Q6iiUIEgpmb/Nnp8GMVso7yPS9fSHWyumN43vo4ro74m68UiRPrVBgslVsBI3Wj0WiX139b0p0d3f
+	Angl5aua4RdWv7a1NoUYVHHYwrgzrPo6p3uUp5rkcXATP8tdxjlYZ9rTVjTKs7M4sISW9EPN/WVVs
+	HzfQai3Q4sjliQa0VI6E/3Rm26pZ3rSniwCQNrD6f7I6LNXEOLpbbZj3BnVTEIc1P84umscss9sJK
+	76/T00kmx41an4ESDoaMFS2ZsBcvfS3xzuMRDAW1ud9J0bBUYwgh08vbwqCLnG9y82iLxpwE3188X
+	/ZJtxvHw==;
+Received: from mailer.gwdg.de ([134.76.10.26]:50652)
+	by mailer.gwdg.de with esmtp (GWDG Mailer)
+	(envelope-from <amirmohammad.eftekhar@cispa.de>)
+	id 1xfyM6-008kCd-2E;
+	Tue, 22 Dec 2026 12:48:34 +0100
+Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
+	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
+	(GWDG Mailer)
+	(envelope-from <amirmohammad.eftekhar@cispa.de>)
+	id 1xfyM6-00000000Oqm-2gzM;
+	Tue, 22 Dec 2026 12:48:34 +0100
+Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
+ (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 22 Dec
+ 2026 12:48:28 +0100
+From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+To: <seanjc@google.com>, <pbonzini@redhat.com>
+CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <tglx@kernel.org>,
+	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
+	<x86@kernel.org>, <hpa@zytor.com>, <shuah@kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <mlevitsk@redhat.com>,
+	<santosh.shukla@amd.com>, <yosry@kernel.org>, <jmattson@google.com>,
+	<amirmohammad.eftekhar@cispa.de>, <amirmohammadeftekhar@gmail.com>
+Subject: [PATCH v2 1/2] KVM: x86: Re-evaluate pending NMIs when entering SMM
+Date: Tue, 22 Dec 2026 12:48:16 +0100
+Message-ID: <20261222114817.2449710-2-amirmohammad.eftekhar@cispa.de>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261222114817.2449710-1-amirmohammad.eftekhar@cispa.de>
+References: <20261222114817.2449710-1-amirmohammad.eftekhar@cispa.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,92 +85,57 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: MBX19-GWD-05.um.gwdg.de (10.108.142.58) To
+ mbx19-gwd-01.um.gwdg.de (10.108.142.50)
+X-Virus-Scanned: (clean) by clamav
+X-Spam-Level: -
 
-In ntfs_read_hdr() and ntfs_dir_count(), the initial entry offset off is
-loaded directly from the on-disk u32 field hdr->de_off (which
-indx_get_root() does not validate) and checked using:
+KVM allows two NMIs to be pending while NMIs aren't blocked.  With vNMI,
+one of them sits in V_NMI_PENDING and the other in
+vcpu->arch.nmi_pending.  If an SMI is pending at the same time it gets
+injected first, and enter_smm() blocks NMIs while both are still
+pending.  On the next pass KVM can't move the software NMI into
+V_NMI_PENDING, so it requests an NMI window with NMIs blocked and hits
+the WARN in svm_enable_nmi_window().  After RSM the guest takes both
+NMIs, even though only one can stay pending while NMIs are blocked.
 
-    off + sizeof(struct NTFS_DE) > end   /* ntfs_read_hdr() */
-    off + sizeof(struct NTFS_DE) <= end  /* ntfs_dir_count() */
+A guest can get there with an SMI IPI and two NMI IPIs to a halted vCPU,
+and userspace with KVM_NMI and KVM_SMI.
 
-Similarly, indx_get_root() validates the on-disk root->ihdr.used field
-using:
+process_nmi() already limits pending NMIs to what the blocking state
+allows, including a pending vNMI.  Call it right after SMM entry.  Don't
+raise KVM_REQ_NMI instead: the request would stay pending if KVM_RUN
+returned to userspace before the next VM-Enter, and a stale KVM_REQ_NMI
+keeps vcpu_block() from blocking.
 
-    offsetof(struct INDEX_ROOT, ihdr) + le32_to_cpu(root->ihdr.used) >
-        le32_to_cpu(a->res.data_size)
-
-On 32-bit architectures where size_t is 32 bits, a corrupted disk image
-with hdr->de_off or root->ihdr.used >= 0xfffffff0 wraps the addition
-modulo 2^32 to a small value <= end (or <= data_size), bypassing the
-bounds check and leading to out-of-bounds reads via Add2Ptr(hdr, off).
-In ntfs_read_hdr() and ntfs_dir_count(), off + e_size > end can also
-wrap in 32-bit u32 arithmetic.
-
-Validate off <= end and compare against end - off in ntfs_read_hdr() and
-ntfs_dir_count(), and compare root->ihdr.used against
-le32_to_cpu(a->res.data_size) - offsetof(struct INDEX_ROOT, ihdr) in
-indx_get_root() (resident_data_ex() already guarantees data_size >=
-sizeof(struct INDEX_ROOT)).
-
-Fixes: 4342306f0f0d ("fs/ntfs3: Add file operations and implementation")
-Fixes: 08e8cf5f2d9e ("fs/ntfs3: Add length check in indx_get_root")
+Fixes: fa4c027a7956 ("KVM: x86: Add support for SVM's Virtual NMI")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
+Signed-off-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
 ---
- fs/ntfs3/dir.c   | 9 +++++----
- fs/ntfs3/index.c | 5 +++--
- 2 files changed, 8 insertions(+), 6 deletions(-)
+ arch/x86/kvm/x86.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/fs/ntfs3/dir.c b/fs/ntfs3/dir.c
-index 7ee1a5d4189e..deaddf91a194 100644
---- a/fs/ntfs3/dir.c
-+++ b/fs/ntfs3/dir.c
-@@ -420,12 +420,12 @@ static int ntfs_read_hdr(struct ntfs_sb_info *sbi, struct ntfs_inode *ni,
- 	u32 off = le32_to_cpu(hdr->de_off);
- 
- 	for (;; off += e_size) {
--		if (off + sizeof(struct NTFS_DE) > end)
-+		if (off > end || end - off < sizeof(struct NTFS_DE))
- 			return -EINVAL;
- 
- 		e = Add2Ptr(hdr, off);
- 		e_size = le16_to_cpu(e->size);
--		if (e_size < sizeof(struct NTFS_DE) || off + e_size > end)
-+		if (e_size < sizeof(struct NTFS_DE) || e_size > end - off)
- 			return -EINVAL;
- 
- 		if (de_is_last(e))
-@@ -689,11 +689,12 @@ static int ntfs_dir_count(struct inode *dir, bool *is_empty, size_t *dirs,
- 		end = le32_to_cpu(hdr->used);
- 		off = le32_to_cpu(hdr->de_off);
- 
--		for (; off + sizeof(struct NTFS_DE) <= end; off += e_size) {
-+		for (; off <= end && end - off >= sizeof(struct NTFS_DE);
-+		     off += e_size) {
- 			e = Add2Ptr(hdr, off);
- 			e_size = le16_to_cpu(e->size);
- 			if (e_size < sizeof(struct NTFS_DE) ||
--			    off + e_size > end) {
-+			    e_size > end - off) {
- 				/* Looks like corruption. */
- 				break;
- 			}
-diff --git a/fs/ntfs3/index.c b/fs/ntfs3/index.c
-index c06b36760448..1a3b931e0ede 100644
---- a/fs/ntfs3/index.c
-+++ b/fs/ntfs3/index.c
-@@ -1045,8 +1045,9 @@ struct INDEX_ROOT *indx_get_root(struct ntfs_index *indx, struct ntfs_inode *ni,
- 
- 	/* length check */
- 	if (root &&
--	    offsetof(struct INDEX_ROOT, ihdr) + le32_to_cpu(root->ihdr.used) >
--		    le32_to_cpu(a->res.data_size)) {
-+	    le32_to_cpu(root->ihdr.used) >
-+		    le32_to_cpu(a->res.data_size) -
-+			    offsetof(struct INDEX_ROOT, ihdr)) {
- 		return NULL;
- 	}
- 
+diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
+index 8633f92d4d64..b7fe767263d7 100644
+--- a/arch/x86/kvm/x86.c
++++ b/arch/x86/kvm/x86.c
+@@ -7768,6 +7768,15 @@ static int kvm_check_and_inject_events(struct kvm_vcpu *vcpu,
+ 			vcpu->arch.smi_pending = false;
+ 			++vcpu->arch.smi_count;
+ 			enter_smm(vcpu);
++
++			/*
++			 * SMM entry blocks NMIs.  KVM allows two NMIs to be
++			 * pending while NMIs are unblocked, e.g. one in hardware
++			 * via vNMI and one in software, so trim them to what the
++			 * new blocking state allows; otherwise KVM would request
++			 * an NMI window with NMIs blocked.
++			 */
++			process_nmi(vcpu);
+ 			can_inject = false;
+ 		} else
+ 			kvm_x86_call(enable_smi_window)(vcpu);
 -- 
-2.43.0
+2.34.1
 
