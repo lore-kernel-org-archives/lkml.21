@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797909496;
-	b=Z4gunjS4EnjmQjEKP0DZXRDqN/mNGlA5thaCryMTKcI3ExcEFE4+15dZ6P2U4jI6t+kr
-	 8ODP6TwMso2vKP+DNG72HFX3E5TQtGur+6Xhy2WNEXxsF1DQisyLj39xhivSdfEuV525e
-	 Q7CQWyfthe5MADNtKCZDAPLtIzrCjO+cBA4eX1fEDrbM5epOC4/tBEv3W5NaE2fAePXu5
-	 GHYD2uPxUaV7F7NFXoCZtcJrEtt6nH199v13HcNt6PPXtYoK6kx3uWlNR0r1shk7e1Q1F
-	 fDkpSFvgoxx07ERM/1j6T1mbWe/D0MlGuk090o3NwZDZ4lrCqYCkYydhpZeAKxaPoRg==
+	t=1797909498;
+	b=O/daT/P1usFub0p8UBtu94PgK0X4dXLbAmm9m06eIvg2QD6G2f1QvXqD7bv/7fk7zKez
+	 sqS/PS8evoW7uIGcjr1SdnTH73nEjEaPumG2pKie1D+yDtFbJF1GxkJgQDoPX+8MzhV7j
+	 8hO+EhnYkJB/AKQBV8g9kW8AyP+G9m2TVlI0dGoYbbiSlS9kzIpOBviMZb7ZrO8HOYuQP
+	 tbl4sJntSqGv6+4kRoINekJ/lZcaIPg6ho01c07Rml5uhpKAgLRZxuOxCrG3XZ1ctD0Qt
+	 kJXLpKssKyAx3kBp80iTQi0ZDdmjXmxvY5lMYhT9RO337RvIBUKfLP2a7/oXuAx6M6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909498;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Juemm/PzVNf8ZCUsbsaxL5pnTya/UpaM4L6u7Ho4ILE=;
-	b=ZrJik9F2joaArplLAfTa7cWNFiR8XcPVNwjTaLk0D0Q/vHe/899btBuc6T1NXqNbL4xl
-	 yzty7VlLS27izih7VTKylmF4otD7536d23FfgylXx1itH7CGUIe7nK66ufITF4n8/myep
-	 LK1B3lk6spjzcoe41Wg/NtNMA3EJQr3y1umH89XX4vhw3pE9eNWA9LMhbqFj6On+0ysBU
-	 op9UCNzL+8rEPXpBLuwQ5kTRu3/8HtNO0B/JlsqyiC1mv3xa3UFon5ZdLzIXk+0JiNSJA
-	 F/6tWuHmqdJDiNk3Szu7kN77PQ71mVTD+Y82GhrtAR5pqWy4Qykvg+LQ0wv0uM3eN4A==
+	bh=v/P1YziLUcSJUTrEXqGssQED0Sdcpoi2XiPKViwA4/U=;
+	b=R0GK8jJZL/SZepdvMqEHFW/e94nLCrpfLrhMuc+IADMMayufrRHuuITjLcGuRKgPdBU2
+	 jtt5UO7Uz9SDIUiyIui4cuJu+hhpwG+Z/n5kIwxUZRoPfe818Bg8tlO3Sz73PqHjSnx2r
+	 FsvgwjTK8WzzPkT54TM8qhXKBhdRUyfZfWr4yNOV432gC/HZjHiig4wJEvgJ9KJY9eNoW
+	 h26eF/wUXRYtSTaf8ppm2/qmefxKPw58+6fHHUH685ZkQ50OZOhCXkcvSMDvDsBVpGucR
+	 qfSNDS7RQ80rzEMZLt2hEUqVvaVWE8Ry83z1y4iLIGQCJOmB58aRlqADrg2U1SqS+eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tKtCMaeG;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qHqywMGb;
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CCA2606A6B3
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:18:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CCA2606A6B3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 108D5606A69B
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:18:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 108D5606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tKtCMaeG
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qHqywMGb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
 	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=Juemm/PzVNf8ZCUsbsaxL5pnTya/UpaM4L6u7Ho4ILE=; b=tKtCMaeGpEYx9KDDBWaDx2MPtG
-	WpQIiLET1TKIu9cYfNCK/wml8MxFTh72uQQNCPfQFvfpscMp1H36a3wt2vNMF98ZF4YLMPrAntsDz
-	0ZhKxG1dBA6i7vaHZ07mnxwWhIvoYSxtnxuZsy+ZHaXWcfvpbUciLvpgCdO7yWhfU4QiUI8e3LPWu
-	jCp1RbEhL8MPX/AUSin1aLeImeky3MD3iRz1Wh+nWY674KqtrHKLndsZkQ+nPVRn/52w/w3prDNGa
-	gbM5qOFhWHO0HaQB15FCA+ek0vw74OuHtW+u11eDKKEa8bbPIxFCpQTMBdj9sraOL3nQJhLJtMrrn
-	Quy1Tu2Q==;
+	bh=v/P1YziLUcSJUTrEXqGssQED0Sdcpoi2XiPKViwA4/U=; b=qHqywMGbHlZd5NIQ0A4fUgUA8B
+	Xy9ap4IhDdmavP0ZlZw/suMcPt9xYak2VyukyQxhFtXvYdObXCYI13QWPcwRv0x0n0mzKtfxTkPnj
+	9i0bY1NFdxyuXfWeo+qzPj/erite3Xjt05anjtPZ7bX0beWtJ0vth40LzkbN8y2ycmoI4G7Qockf1
+	pyOD17JTxBfC96GkVQ1xnFBmRAgHoFZeknn+rnfkzGb0s3/oOzkRtHHhctoc9aIpuBr2vDNb6CVsR
+	ANTt8UeuuxFxwkmGwmBzKU07r/krbnErSeK7CieEBN1/fyut9swGqc4A1iQdLKp+OZ8WwvCQ7JrZX
+	b7XPZCrg==;
 Received: from [38.23.173.19] (helo=localhost)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfqOF-00000009Yle-2TJ7;
-	Tue, 22 Dec 2026 03:18:15 +0000
+	id 1xfqOH-00000009Yma-22TU;
+	Tue, 22 Dec 2026 03:18:17 +0000
 From: "Liam R. Howlett (Google)" <liam@infradead.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: maple-tree@lists.infradead.org,
@@ -55,9 +55,9 @@ Cc: maple-tree@lists.infradead.org,
 	"Liam R. Howlett (Google)" <liam@infradead.org>,
 	Alice Ryhl <aliceryhl@google.com>,
 	Andrew Ballance <andrewjballance@gmail.com>
-Subject: [PATCH 38/45] maple_tree: avoid touching child leaves on non-RCU destroy
-Date: Mon, 21 Dec 2026 22:16:30 -0500
-Message-ID: <20261222031645.121343-39-liam@infradead.org>
+Subject: [PATCH 39/45] maple_tree: add VM_DONTCOPY forking tests
+Date: Mon, 21 Dec 2026 22:16:31 -0500
+Message-ID: <20261222031645.121343-40-liam@infradead.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261222031645.121343-1-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
@@ -72,112 +72,210 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When freeing nodes without RCU, SLUB frees the pointers in bulk without
-inspecting the node memory.  mte_dead_leaves() still dirtied every leaf's
-parent and type fields before freeing them, and mte_destroy_descend()
-checked mte_dead_node(slots[0]) even on leaves.
-
-Remove maple node encoding bits in the parent slot array with
-RCU_INIT_POINTER() when free == true and only check mte_dead_node() on
-non-leaf nodes.
+Extend check_forking() to exercise erasing entries mid-walk across leaves,
+root collapse, dense leaf collapse, and single-entry root pointers while
+replacing remaining entries with mas_replace_entry().
 
 Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 ---
- lib/maple_tree.c | 33 +++++++++++++++++++++++----------
- 1 file changed, 23 insertions(+), 10 deletions(-)
+ lib/test_maple_tree.c | 176 +++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 175 insertions(+), 1 deletion(-)
 
-diff --git a/lib/maple_tree.c b/lib/maple_tree.c
-index 4949428eb8155..3a998024758d7 100644
---- a/lib/maple_tree.c
-+++ b/lib/maple_tree.c
-@@ -4785,18 +4785,19 @@ int mas_empty_area_rev(struct ma_state *mas, unsigned long min,
- EXPORT_SYMBOL_GPL(mas_empty_area_rev);
+diff --git a/lib/test_maple_tree.c b/lib/test_maple_tree.c
+index 2cb24bd8c30f6..0b157b3f30db1 100644
+--- a/lib/test_maple_tree.c
++++ b/lib/test_maple_tree.c
+@@ -1987,6 +1987,177 @@ static noinline void __init bench_mas_prev(struct maple_tree *mt)
  
- /*
-- * mte_dead_leaves() - Mark all leaves of a node as dead.
-+ * mte_dead_leaves() - Mark all leaves of a node as dead, or untag for freeing.
-  * @enode: the encoded node
-  * @mt: the maple tree
-  * @slots: Pointer to the slot array
-+ * @free: true if freeing immediately without RCU
-  *
-  * Must hold the write lock.
-  *
-- * Return: The number of leaves marked as dead.
-+ * Return: The number of leaves in @slots.
-  */
- static inline
- unsigned char mte_dead_leaves(struct maple_enode *enode, struct maple_tree *mt,
--			      void __rcu **slots)
-+			      void __rcu **slots, bool free)
- {
- 	struct maple_node *node;
- 	enum maple_type type;
-@@ -4811,6 +4812,11 @@ unsigned char mte_dead_leaves(struct maple_enode *enode, struct maple_tree *mt,
- 		if (!node || !type)
- 			break;
- 
-+		if (free) {
-+			RCU_INIT_POINTER(slots[offset], node);
+ }
+ #endif
++/*
++ * Simulate dup_mmap() encountering VM_DONTCOPY VMAs: clearing entries mid-walk
++ * with mas_store_gfp(..., NULL, ...) reshapes the duplicated tree (leaf shifts,
++ * rebalances, spanning NULL merges, height collapse, and dense-leaf collapse)
++ * while surviving entries are overwritten in place via mas_store().
++ */
++static noinline void __init check_forking_dontcopy(struct maple_tree *mt,
++						   int nr_entries)
++{
++	struct maple_tree src, newmt;
++	struct rw_semaphore src_lock, newmt_lock;
++	void *val, *old;
++	int i, ret;
++	MA_STATE(mas, &src, 0, 0);
++	MA_STATE(newmas, &newmt, 0, 0);
++
++	init_rwsem(&src_lock);
++	init_rwsem(&newmt_lock);
++
++	/* Clear entries across leaves while replacing survivors in place. */
++	mt_init_flags(&newmt, MT_FLAGS_ALLOC_RANGE | MT_FLAGS_LOCK_EXTERN);
++	mt_set_external_lock(&newmt, &newmt_lock);
++	down_write_nested(&newmt_lock, SINGLE_DEPTH_NESTING);
++
++	ret = __mt_dup(mt, &newmt, GFP_KERNEL);
++	MT_BUG_ON(&newmt, ret != 0);
++
++	mas_set(&newmas, 0);
++	mas_for_each(&newmas, val, ULONG_MAX) {
++		i = xa_to_value(val);
++		if ((i >= 10 && i <= 45) || (i % 3 == 0)) {
++			__mas_set_range(&newmas, i * 10, i * 10 + 5);
++			ret = mas_store_gfp(&newmas, NULL, GFP_KERNEL);
++			MT_BUG_ON(&newmt, ret != 0);
++			mas_pause(&newmas);
 +			continue;
 +		}
++		__mas_set_range(&newmas, i * 10, i * 10 + 5);
++		old = mas_store(&newmas, xa_mk_value(i + 1000));
++		MT_BUG_ON(&newmt, old != val);
++	}
++	mas_destroy(&newmas);
++	mt_validate(&newmt);
 +
- 		mte_set_node_dead(entry);
- 		node->type = type;
- 		rcu_assign_pointer(slots[offset], node);
-@@ -4905,7 +4911,7 @@ static inline void __rcu **mte_destroy_descend(struct maple_enode **enode,
- 		type = mte_node_type(*enode);
- 		slots = ma_slots(node, type);
- 		next = mt_slot_locked(mt, slots, next_offset);
--		if ((mte_dead_node(next)))
-+		if (!mte_is_leaf(next) && mte_dead_node(next))
- 			next = mt_slot_locked(mt, slots, ++next_offset);
- 
- 		mte_set_node_dead(*enode);
-@@ -4926,10 +4932,13 @@ static void mt_destroy_walk(struct maple_enode *enode, struct maple_tree *mt,
- 	void __rcu **slots;
- 	struct maple_node *node = mte_to_node(enode);
- 	struct maple_enode *start;
-+	unsigned char len;
- 
- 	if (mte_is_leaf(enode)) {
--		mte_set_node_dead(enode);
--		node->type = mte_node_type(enode);
-+		if (!free) {
-+			mte_set_node_dead(enode);
-+			node->type = mte_node_type(enode);
-+		}
- 		goto free_leaf;
- 	}
- 
-@@ -4941,9 +4950,11 @@ static void mt_destroy_walk(struct maple_enode *enode, struct maple_tree *mt,
- 		unsigned char offset;
- 		struct maple_enode *parent, *tmp;
- 
--		node->slot_len = mte_dead_leaves(enode, mt, slots);
-+		len = mte_dead_leaves(enode, mt, slots, free);
- 		if (free)
--			mt_free_bulk(node->slot_len, slots);
-+			mt_free_bulk(len, slots);
++	for (i = 0; i <= nr_entries; i++) {
++		val = mtree_load(&newmt, i * 10);
++		if ((i >= 10 && i <= 45) || (i % 3 == 0))
++			MT_BUG_ON(&newmt, val != NULL);
 +		else
-+			node->slot_len = len;
- 		offset = node->parent_slot + 1;
- 		enode = node->piv_parent;
- 		if (mte_to_node(enode) == node)
-@@ -4965,9 +4976,11 @@ static void mt_destroy_walk(struct maple_enode *enode, struct maple_tree *mt,
- 	} while (start != enode);
++			MT_BUG_ON(&newmt, val != xa_mk_value(i + 1000));
++	}
++	__mt_destroy(&newmt);
++	up_write(&newmt_lock);
++
++	/* Collapse duplicated tree down to a root leaf mid-fork. */
++	mt_init_flags(&newmt, MT_FLAGS_ALLOC_RANGE | MT_FLAGS_LOCK_EXTERN);
++	mt_set_external_lock(&newmt, &newmt_lock);
++	down_write_nested(&newmt_lock, SINGLE_DEPTH_NESTING);
++
++	ret = __mt_dup(mt, &newmt, GFP_KERNEL);
++	MT_BUG_ON(&newmt, ret != 0);
++
++	mas_set(&newmas, 0);
++	mas_for_each(&newmas, val, ULONG_MAX) {
++		i = xa_to_value(val);
++		if (i < nr_entries - 2) {
++			__mas_set_range(&newmas, i * 10, i * 10 + 5);
++			ret = mas_store_gfp(&newmas, NULL, GFP_KERNEL);
++			MT_BUG_ON(&newmt, ret != 0);
++			continue;
++		}
++		__mas_set_range(&newmas, i * 10, i * 10 + 5);
++		old = mas_store(&newmas, xa_mk_value(i + 2000));
++		MT_BUG_ON(&newmt, old != val);
++	}
++	mas_destroy(&newmas);
++	mt_validate(&newmt);
++
++	for (i = 0; i <= nr_entries; i++) {
++		val = mtree_load(&newmt, i * 10);
++		if (i < nr_entries - 2)
++			MT_BUG_ON(&newmt, val != NULL);
++		else
++			MT_BUG_ON(&newmt, val != xa_mk_value(i + 2000));
++	}
++	__mt_destroy(&newmt);
++	up_write(&newmt_lock);
++
++	/* Collapse duplicated range leaf into a dense leaf mid-fork. */
++	mt_init_flags(&src, MT_FLAGS_ALLOC_RANGE | MT_FLAGS_LOCK_EXTERN);
++	mt_set_external_lock(&src, &src_lock);
++	mt_init_flags(&newmt, MT_FLAGS_ALLOC_RANGE | MT_FLAGS_LOCK_EXTERN);
++	mt_set_external_lock(&newmt, &newmt_lock);
++
++	down_write(&src_lock);
++	mas_set_range(&mas, 0, 0);
++	mas_store_gfp(&mas, xa_mk_value(0), GFP_KERNEL);
++	mas_set_range(&mas, 1, 2);
++	mas_store_gfp(&mas, xa_mk_value(1), GFP_KERNEL);
++	for (i = 3; i <= 30; i++) {
++		mas_set_range(&mas, i, i);
++		mas_store_gfp(&mas, xa_mk_value(i), GFP_KERNEL);
++	}
++	mas_set_range(&mas, 31, 35);
++	mas_store_gfp(&mas, xa_mk_value(31), GFP_KERNEL);
++	for (i = 40; i <= 200; i += 10) {
++		mas_set_range(&mas, i, i + 5);
++		mas_store_gfp(&mas, xa_mk_value(i), GFP_KERNEL);
++	}
++	mas_destroy(&mas);
++
++	down_write_nested(&newmt_lock, SINGLE_DEPTH_NESTING);
++	ret = __mt_dup(&src, &newmt, GFP_KERNEL);
++	MT_BUG_ON(&newmt, ret != 0);
++
++	mas_set(&newmas, 0);
++	mas_for_each(&newmas, val, ULONG_MAX) {
++		i = xa_to_value(val);
++		if (i >= 1 && i <= 8) {
++			ret = mas_store_gfp(&newmas, NULL, GFP_KERNEL);
++			MT_BUG_ON(&newmt, ret != 0);
++			mas_pause(&newmas);
++			continue;
++		}
++		old = mas_store(&newmas, xa_mk_value(i + 500));
++		MT_BUG_ON(&newmt, old != val);
++	}
++	mas_destroy(&newmas);
++	mt_validate(&newmt);
++
++	MT_BUG_ON(&newmt, mtree_load(&newmt, 0) != xa_mk_value(500));
++	for (i = 1; i <= 8; i++)
++		MT_BUG_ON(&newmt, mtree_load(&newmt, i) != NULL);
++	for (i = 9; i <= 30; i++)
++		MT_BUG_ON(&newmt, mtree_load(&newmt, i) != xa_mk_value(i + 500));
++	MT_BUG_ON(&newmt, mtree_load(&newmt, 31) != xa_mk_value(531));
++	__mt_destroy(&newmt);
++	__mt_destroy(&src);
++	up_write(&newmt_lock);
++	up_write(&src_lock);
++
++	/* Single-entry [0, 0] root pointer replacement. */
++	mt_init_flags(&src, MT_FLAGS_ALLOC_RANGE | MT_FLAGS_LOCK_EXTERN);
++	mt_set_external_lock(&src, &src_lock);
++	mt_init_flags(&newmt, MT_FLAGS_ALLOC_RANGE | MT_FLAGS_LOCK_EXTERN);
++	mt_set_external_lock(&newmt, &newmt_lock);
++
++	down_write(&src_lock);
++	mas_set_range(&mas, 0, 0);
++	mas_store_gfp(&mas, xa_mk_value(7), GFP_KERNEL);
++	mas_destroy(&mas);
++
++	down_write_nested(&newmt_lock, SINGLE_DEPTH_NESTING);
++	ret = __mt_dup(&src, &newmt, GFP_KERNEL);
++	MT_BUG_ON(&newmt, ret != 0);
++
++	mas_set(&newmas, 0);
++	mas_for_each(&newmas, val, ULONG_MAX) {
++		MT_BUG_ON(&newmt, val != xa_mk_value(7));
++		old = mas_store(&newmas, xa_mk_value(42));
++		MT_BUG_ON(&newmt, old != val);
++	}
++	mas_destroy(&newmas);
++	mt_validate(&newmt);
++	MT_BUG_ON(&newmt, mtree_load(&newmt, 0) != xa_mk_value(42));
++	__mt_destroy(&newmt);
++	__mt_destroy(&src);
++	up_write(&newmt_lock);
++	up_write(&src_lock);
++}
++
+ /* check_forking - simulate the kernel forking sequence with the tree. */
+ static noinline void __init check_forking(void)
+ {
+@@ -2027,8 +2198,11 @@ static noinline void __init check_forking(void)
+ 	mas_destroy(&mas);
+ 	mt_validate(&newmt);
+ 	__mt_destroy(&newmt);
+-	__mt_destroy(&mt);
+ 	up_write(&newmt_lock);
++
++	check_forking_dontcopy(&mt, nr_entries);
++
++	__mt_destroy(&mt);
+ 	up_write(&mt_lock);
+ }
  
- 	node = mte_to_node(enode);
--	node->slot_len = mte_dead_leaves(enode, mt, slots);
-+	len = mte_dead_leaves(enode, mt, slots, free);
- 	if (free)
--		mt_free_bulk(node->slot_len, slots);
-+		mt_free_bulk(len, slots);
-+	else
-+		node->slot_len = len;
- 
- free_leaf:
- 	if (free)
 -- 
 2.47.3
 
