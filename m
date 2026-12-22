@@ -1,95 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797944253;
-	b=SF7CE/3qLvmgWIYi7thi35ZqB8zxvioHJbQT68NC8OocOmVSlbJdi71z+M+RdPKYdvcr
-	 67S3puVs0KdsEupUSrJ/dZV0rrc9WhvsW/8gfKIuVZ4RB9ruOijZv5WbDgTswyzRhbpJF
-	 wRLnHIBhI8LGv50kGzOs7pJHbGjAGaBQyoArXUyi/Ko6UlJGUnM+L/C6jK9PQHZPMyPJ4
-	 dalQWO1eUdC9KfKH7N9xFm9cZevdueLY+6vdu8kBBNjogmtTjQhfNlrnuDhAzjoRFYX3u
-	 s9pWZhiPV1wPzpKGc+exuLCStJop+ob2/2UukspyyjI0tGqGvQEgozdc9w/8TMdu3hg==
+	t=1797944262;
+	b=xdZiEzZi3lZXt+DIe4AJgneSvwzInRh3w0nKJ7lBBBO8meyKa1SBEVwlQPz1Tn/pdmQt
+	 Lqkhxx0s6EFPWlK6wKqEVmoRUrer9mTHuRrer0EBzzjfgZ3db8k2HzLeObxMB0Y233q23
+	 oOJ1w6atD9I/I9Vh8Aag6Iy3zMrZwv1vR4dMSt2DFfc2CPv8Ky6xbSBVBAF09n12p5xta
+	 OBQ0QaFC1eb+uUHQte4OyQmNMCur+RMw5XLpukUtcgG83EMgT5dkeeDYeBJgvJt0NmiMB
+	 HbyllY+8asEflzMsV0D8M2kEb4F0DUEA2ZWxTuye83FMoSey+4OUXuCjqkyQv/qXQFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797944253;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+oQVP8oz4mHVap1FVvTmlHdhRjX5o0YPGDX+MKrE6Y4=;
-	b=UjpGchtbwTO02WF7ZZHUwJON5BzbQ2Zm8ux764RigJS3XtJd2gJ2o0pyNZQ13X6NMnW5
-	 D2XDlr31lZ+yVumi7TQrtgseXnPGbJ1NXusKXWzv1JAabaITh9XW5HtkwpFlKC5YfE25b
-	 XU5gzqd+VEC0dWZO9YNewPGHMB/k1uwITYZyTPapgFpUEOrSTDiUSkO2FE5d5Oaok7M0z
-	 XS3E7KCrP9TrEVcQTSUSohHdHzKizohZn98e/7U8ERMbedlHHNxaF+1hn84s6sllzdvuQ
-	 iMphfgekS4HGTyOJgc7BJtoO8XWo6+1C+AtIuwF23DjoTJuJfby+KUD6w3XISq7ClHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797944262;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:CC:Subject:User-Agent:In-Reply-To:References:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=1OuYC/+v3LQ4JvjR7q9WCH5VRW3IrayeGe9+5OAQxuM=;
+	b=osz9AhkXotUNuHBbOGycBMitd2oFp6dUTcV4G+IosAwyZj7MgmVRiEVGopSWQsUybdFc
+	 oGHg5XgLlFseG8jYuxg7KecnInzhxceEsWjgcz35Lww3qdmakq855glbhaR2uNAmBPX5T
+	 4/loWKOw3iDB31j72A7rtCSNss2lYLmlZ9QGjh+NjAj5NfsDqsvEn0HEB77gBlRNFaw0K
+	 GjBOFvdzMegvTcuDQg69TAqQUV8LXpC8pRrp7oufdmoPs9zJkucV5xKMZNtT51FzMbwHI
+	 80CLyliOvPQ6rJKYg56EL6Yo7jZuvvMxENNazsztUykQqBYWIhd3DQ4wThYm+9DmVgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l7QBp3rQ;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=j3UiN1B+;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11DA5606A336
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:57:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11DA5606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05117606A334;
+	Tue, 22 Dec 2026 12:57:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05117606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l7QBp3rQ
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8eeedbd7ae3so368312b3a.2
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:57:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797944252; x=1798549052; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+oQVP8oz4mHVap1FVvTmlHdhRjX5o0YPGDX+MKrE6Y4=;
-        b=l7QBp3rQ21iKubyJNibGbHcWW8r4/BFXZrpMQJ4axiUrhO25Euq/jU51MUhJXRdojd
-         HxqunhbQBzbGt2lQ1UGDVMck+ezItoWEUQcpscUZDBm9QXytMgSi+ORckhlFEp0dx7C0
-         LipXvA24UJDEVg8+eRt5mp46/wv27KMj+kFxqr3Vht4OWz9OdVIj7Dq3W0+MYb5mxAqE
-         6c03AuPHMTjhVQV6bzr8I4x3MfXWd+lHN7sjYF7nq4u+7ZQbler2hOScqfgSKuPflZgH
-         9yNcSyXiVXIjKdqKykp8nldNLsYn8DJKQhM820Vr6DwKrlXvaKVp/sdpx/e/bI34o6zi
-         Pvvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797944252; x=1798549052;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+oQVP8oz4mHVap1FVvTmlHdhRjX5o0YPGDX+MKrE6Y4=;
-        b=qPSWVPMpRncM1n0OvYCRlJLCGokQRcPCIAzsE/ZnJ/1hd5wRqIR1d0NrzGvib+X36D
-         M3ljIoDyH9tPYUywXuiIELtna/rT8qlK1vPQa078uOWF0lfbmULAOzkXJt/Hsb7cwRQG
-         16Q/EzzJA7l25N1ZtwevhZyIVL+RqzE74d2WAzpAzrOJXyH2cyhWt3ii8OtzZgz7NgYe
-         Uq5Ai9qkPsdJ52a2h+TJz9GyR+CmyIRatquJmXMaHyBf39snUOT0bW4pMpJNCuEwTIOk
-         k1KobTiTqmOdJIyLS0bt3kyQ1a1wRmtYa9hVO71BqKNGKDzxbQnH1ImEpbPZxF8sK3aE
-         pjjQ==
-X-Forwarded-Encrypted: i=1; AL+hErHFJtnRpDQOoiNCNKPRGGUlcAAH+iYBtN9q1eNc7YJsX+Owl25KpvJKzqzMssGwoNlrabNaNxvXe272X+s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGCt+QXtnpfr5/1yGZ+jfphRhqiCQZtzaOEC3Z07mcWs7ED7Y/Q
-	RDNB+FKFb26WE7qYR3fSnp9M97e1I9SzO8yVFprh78OuaSXYlxrxQ/M=
-X-Gm-Gg: AZFdTZecR2S1sneD0Tslamp+Y2uYg7J3VwNzaElFUo7dV3j3nADzP7hMmq/avnXUFsV
-	9XANOfFoG9lEl7a0EgPpKrGNMvuDfrhgPR+PcIvW808cpggHM1M0BU60setwXBqbTL83y1KWP9W
-	zdTauigKNMsztb3oe5fD+8ZmaS02UuwbmMWNyno3tcNN2pRZag12odYh2NhXII7x1E0pwqdjf+w
-	21U8zOpc74gIunNpgw/PVwO0mDS9M96EwGl58pxBlQHWZoXkZGEgTQW/7yOXp5mIkg1Fq3NEmHB
-	QoaPHE/fy4/9JRttUrWKw7/vqXrb0xKwhCdZdZ78ZwD05oyGyeHdo1jqAhbzXkqvFudvHKsjurp
-	+p+HMwztrqKCc7HFD6y5JTvNzWuOz42nJqBoErv0h50N6o8pVhWLC7uvPXa0SYI6LFzQiktue9W
-	i6gPzdbSK2s93xz+MXrar4K1xkOsra2JzMsorDgWFGIWUqA/9NxD2aurJpURnowe6MUM3b5I6Bb
-	T+2O1PiQPOJ3wT60+9yQTnU90LocLewtfkAlCrUzAFMTPV969ku1SLb0Z4JDcjtVBzEZS/umTyv
-	7HrgFytwP44OOxfuCwl82LY8xNXSgr0nMA1ON//vvuo4kufRET2NUXxYdA0mNQru9ZGdV8dZ+4H
-	a4GzgwYecSVSks3KO1iP9C5yxmSQztgKsVDE=
-X-Received: by 2002:a17:90b:2686:b0:3b9:8f72:7f03 with SMTP id 98e67ed59e1d1-3bbbbbc76e1mr1637190a91.56.1797944252090;
-        Tue, 22 Dec 2026 04:57:32 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:2dc7:b03b:1671:e534])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b0932a87sm16872084a91.16.2026.12.22.04.57.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 04:57:31 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	linux-serial@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] tty: hvcs: check the tty_port_get() result in hvcs_get_by_index()
-Date: Tue, 22 Dec 2026 20:57:26 +0800
-Message-ID: <rc-900-20261210-vc-427-50f92d8d8a3a@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (4096-bit key, unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=j3UiN1B+
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 4394940E0217;
+	Tue, 22 Dec 2026 12:57:33 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id amZ4tiTZul2a; Tue, 22 Dec 2026 12:57:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797944250; bh=1OuYC/+v3LQ4JvjR7q9WCH5VRW3IrayeGe9+5OAQxuM=;
+	h=Date:From:To:CC:Subject:In-Reply-To:References:From;
+	b=j3UiN1B+1Kyzq58C4O5eeXUhkYV0g1ahydH0ufs+QsF50xW/clPHI7DxYaG5Z2qU9
+	 BYQ+TKXxHZAe2mDRfqjSgkuG2mvwS8V1HhoH2euDTbbcXfHaskqnQTWLuhGYbVXlap
+	 9XSxQglruYS5kJUZAn45BlOXe1O1sK4pEIvWLgcP1B0qtgb0Ss+7UGlZJ2MwFPMxUo
+	 jVUltC3RyrMZ/wX3DSBrnehg8JtgYUnvOIV/x28jcojne/2qCtUonmMOsGqYjk2hdx
+	 N9SVBwAjpk1rAhoOPD0xDniI8/3YNNzcFDpqyHHns5OqhyiUAGT1cfYCs6uzIwZSgN
+	 gTnhPSyaEHITYVppu+pUTrAYs1ARaMRjwhI14a0z2VulxjRpAaSEaIxvGflTeiyS5A
+	 w+2T/a7RxziTeCcJlrxLfyWMauHT7Zh49EBJfgcLkVvLLyOGJ/ZbUsrBepr6TTQliG
+	 ewA08SaSzIfLJLKowbalJnmIv/5kOhCU5c/UN3HCIkbmBYlxp7vAssdEJ3yGhnvwuV
+	 I9JSsHQlbBCdMv0JljF0C9ZWczyfcNjBKkGqjNAeQm8PN74hlVEgxyn5UUWM7NHQMr
+	 5pfBCvWkSkJUoBvsAt4qfj+xv44tbijq9iqOzAMpSb1Hi7BjVxAv80mOROdXIrw3Bd
+	 8WJ0rz8b4OeNkJeIB+/5BBW4=
+Received: from ehlo.thunderbird.net (unknown [50.213.31.62])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 2D12240E00DC;
+	Tue, 22 Dec 2026 12:57:21 +0000 (UTC)
+Date: Tue, 22 Dec 2026 12:57:14 +0000
+From: Borislav Petkov <bp@alien8.de>
+To: linux-edac@vger.kernel.org, Shuo Qin <23159100078@stu.xidian.edu.cn>,
+ Tony Luck <tony.luck@intel.com>
+CC: stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
+ XinCheng Wang <26031212453@stu.xidian.edu.cn>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] EDAC/x38: Keep the MMIO mapping in private data
+User-Agent: Thunderbird for Android
+In-Reply-To: <179792493703.12556.8004515287966239268@stu.xidian.edu.cn>
+References: <179792493703.12556.8004515287966239268@stu.xidian.edu.cn>
+Message-ID: <9A66D660-610E-4F47-AB8F-15BA402DDACE@alien8.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,59 +82,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-hvcs_get_by_index() ignores the return value of tty_port_get(). An
-hvcs_struct is unlinked from hvcs_structs only in hvcs_destruct_port(),
-after its last port reference is gone, so an open that finds it in
-that window takes no reference. hvcs_install() then uses the
-hvcs_struct while hvcs_destruct_port() frees it, stores it in
-tty->driver_data and later drops a reference it never took. Root can
-hit this by removing a vty-server adapter (DLPAR or unbind) while
-/dev/hvcsN with the same index is being opened.
+On December 22, 2026 7:35:37 AM UTC, Shuo Qin <23159100078@stu=2Exidian=2Ee=
+du=2Ecn> wrote:
+>The X38 driver stores the MCHBAR mapping directly in mci->pvt_info=2E
+>The EDAC core releases that field with kfree(), so normal removal
+>passes an I/O mapping to the slab allocator after iounmap()=2E The
+>edac_mc_add_mc() failure path has the same invalid free=2E
+>
+>Allocate private data through edac_mc_alloc() and store the mapping
+>in a member instead=2E The driver continues to unmap the register
+>window, while the EDAC core frees only the private allocation=2E This
+>also preserves the existing probe failure cleanup=2E
+>
+>Fixes: 0bbb265f7089 ("EDAC/mc: Get rid of silly one-shot struct allocatio=
+n in edac_mc_alloc()")
+>Cc: stable@vger=2Ekernel=2Eorg
+>Co-developed-by: Bin Yu <byu@xidian=2Eedu=2Ecn>
+>Signed-off-by: Bin Yu <byu@xidian=2Eedu=2Ecn>
+>Signed-off-by: Shuo Qin <23159100078@stu=2Exidian=2Eedu=2Ecn>
+>---
+>Built the patched x38_edac=2Eo and edac_mc=2Eo with W=3D1 using GCC 11=2E=
+4
+>in x86_64 modular and i386 built-in configurations on Linux v7=2E4=2E
+>DEBUG_SPINLOCK and PROVE_LOCKING were enabled=2E Hardware testing and
+>runtime validation on an X38 controller are still needed=2E
 
-Return the hvcs_struct only if tty_port_get() succeeded, so that
-hvcs_install() fails with -ENODEV as it does for a missing adapter.
+Driver is an orphan and you're wasting your time=2E
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Compile-tested: powerpc64 (ppc64_defconfig), GCC 14.2, W=1, CONFIG_PPC64=y CONFIG_PPC_PSERIES=y CONFIG_HVC_CONSOLE=y CONFIG_HVCS=m (object only, no new warnings).
-Not runtime-tested.
-Trigger: an open of /dev/hvcsN racing the final tty_port_put() of the same hvcs_struct, e.g. root removing the vty-server adapter (DLPAR or unbind from hvcs); PowerVM LPARs hosting vty-server adapters only, narrow window, both sides normally need root.
-Found by our LLM-integrated static analysis tool under development.
-
- drivers/tty/hvc/hvcs.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/tty/hvc/hvcs.c b/drivers/tty/hvc/hvcs.c
-index b94d59fa3627..43179072fb47 100644
---- a/drivers/tty/hvc/hvcs.c
-+++ b/drivers/tty/hvc/hvcs.c
-@@ -1037,16 +1037,21 @@ static int hvcs_enable_device(struct hvcs_struct *hvcsd, uint32_t unit_address,
- static struct hvcs_struct *hvcs_get_by_index(int index)
- {
- 	struct hvcs_struct *hvcsd;
-+	struct tty_port *port;
- 	unsigned long flags;
- 
- 	spin_lock(&hvcs_structs_lock);
- 	list_for_each_entry(hvcsd, &hvcs_structs, next) {
- 		spin_lock_irqsave(&hvcsd->lock, flags);
- 		if (hvcsd->index == index) {
--			tty_port_get(&hvcsd->port);
-+			/*
-+			 * hvcsd stays on hvcs_structs until hvcs_destruct_port(),
-+			 * so its last reference may already be gone.
-+			 */
-+			port = tty_port_get(&hvcsd->port);
- 			spin_unlock_irqrestore(&hvcsd->lock, flags);
- 			spin_unlock(&hvcs_structs_lock);
--			return hvcsd;
-+			return port ? hvcsd : NULL;
- 		}
- 		spin_unlock_irqrestore(&hvcsd->lock, flags);
- 	}
-
-base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+--=20
+Small device=2E Typos and formatting crap
