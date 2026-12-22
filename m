@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797927408;
-	b=zTl7kU+XqtTua5PMWOzgJe1Vhjz5jt8sbMufl19C4JLCxE5gmGEqZ01FPmhuP9BoqiGz
-	 r3vsbxczAKwnlUrUiP+Nu3aR4lbGNKC0VGJArTo8fs8MBk4L9iXCZFcsXZhuYpvsnr1tA
-	 2BYwzZzeEi2L/RElrs04NHvsTSlb+jQDK3CM7UQunEQfT1oUywOWiph99917ZLvl07ApG
-	 8y0gUdjvH/Hu2sOKRvj8LRyrG0tEMwhmwvRtTTBB1XWg1DEcpUy3NxACorJWqFpWfQOf1
-	 4V0SrZDr5pZ0o5jDusosQOanabU2Ifgp7a11dE4BhDef/cUtoP0+7FxnsDdUal8MdDA==
+	b=x3Iv8L5jWNKy4xl7Cb0OV+UyJ3HVUhORtRWTpU3kIkhOLWo0llu6i1CMLw739AA9RKxt
+	 g6DPPX8MRqHqCTKhzPcWL7k5OdNnxF4j7CfTS+94CNCPlZ8IIE6w3A+SpeYXDYJSMdlXi
+	 Ixyxm6Aqh0nIJmN5XlRVEpqs5nFEt89Ncm/NnSSqwP5gKkXAXGbddwmx04asaEw59ATR2
+	 TJHk8GqMR2WguvnMFrNbD/p7yth2tlNtV50kqyPHLW4r91hCRas4YKGRZd8u7YbHp+j8j
+	 rg3i+Gt/YOpbUfr73xLWSGJdZv5qp8xHbt6vYn+RjueLuGJpjThADFkGA9vyE8+C9Ag==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797927408;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=qv9e+d49JUjtZeb5j2f8cBEdN/4HK7WrVpuKbjSPwcQ=;
-	b=lvswbJvimM/D+Oqk1L8St1DRWXcnlkt8fEWhiOLPqX6v9okvr3TfYyQPgZi0D8kPt9kL
-	 A8n2UX0HAENflpKnkIUReROiKS4DXgyWdzyPp9GsUoCnsFl9oh3rRNJ3NJlud30zX8Fr8
-	 6ORXxAtdGT+GBYKKxXLXmXDA3Vrkt/j7q75dE3uJlzkgLVq+1oqV1RClonbDu1alMEnn0
-	 SzvFyji5VPe8WynXWrVPA+BKky8wqVNgw1lHjNh5J3jE1emauCPOTYlje2ERigSRjo36h
-	 EnQUkzCaWsHwVZf6xahBKky8luWsH5EJl8SYbSpQYlxfJc0DRkSegoulxEakGFIqGdw==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/5/eSAHAtEg3hSv99wc/5JkkUZMN2Ywko2pst0CkMcw=;
+	b=30AeCTHJvwBiBKafUEgqRHBPpusQSuFuzWs/N4yME1tpF0VOod7gsS85hTi/y3gtHwqe
+	 5Pa+C1j3U9mDKX86oaQTT14YFp2NhVn/sMZ/nlvacmZr4p0CgGOhXlFe1gThTkvHdNxv9
+	 8pnLAmOHkcN/fY26DQmYCmhgyQHKHb///UHczLa15UpLNGgmkmS+Hk5lBs9ciS1ZIRFc8
+	 4ayv3T79K3/2FhwGGoXXgjnE3CoJniSCsKA+HI9BIwJ3XfNACE/eeLmqQsbFot4ckUpvu
+	 gmD7Zh/rojP1CPU/yq19kSkUvDqvNKKOkaA4xohEwu5Sg/jiqRp+DdKDa9WqKiKaASA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RplpuTZB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ga0iaSBo;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CC8A606A690;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C62C5606A6B5;
 	Tue, 22 Dec 2026 08:16:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RplpuTZB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ga0iaSBo
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797927408;
-	b=G5bcvarZNvrX+5cygkbRFTotWX5sYW3wxZsHjGFG/BtTDUmHtzDpbTOIXxnQ3FzmH2rY
-	 SwM5dtBt8wy8TZqj4Z+aR0wJ55BYinWJg8hWtq9dPemMPT3x/+pKj2PmiaVAHbRL6NAdb
-	 oeP8Z4vne6J0AfJI0OwNFw2ipKm6UhVRfFbaL0CQOk2f7iXlG6Q0pgn03FjSUR6ROlLBR
-	 EqutQ+UBsb9MjNziof1Z8G5p2RusVpzh8OstIUJa9DZ9Af7kpwQ2Srb7vnsKG3rvEeKiX
-	 y0DlgcefR5Fkt70KuwoI+oLUDG1nJKFOPUKgm+4RcZu7Z0kc0f3CP/oazVhoeZQPQUQ==
+	b=G041wpWB5cZ44C5WjXlOvnOzYqz00dsJaCZIxNSH/vuRsQUpNp3fLiPXeo093IPYjYCI
+	 oWZEsbTxwBbVMepiD/8hjAAw4t1aAQNUrjwRTidRiAtYXCJTO4f+7o/9xDBxfqtGkSmKe
+	 +bnfQo7nToA32Nn6MBvdKaKRWj+U10c+ZvUKVSkOFPGbvIg9xnkyphyokhSIIxvFLzO1b
+	 8/Ey1RyZKRsyeLi+xSdS614g5M6qDXuZ4TG0awAxp8knqy4/c/6FWaz9E+CFfmmjk0nsu
+	 HONL9XUCs8XwWLxpn/t8YiaP1rnRklJmLL72BKs6CIkosoIT4+T6y7cjj1gofVvGmfg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797927408;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=qv9e+d49JUjtZeb5j2f8cBEdN/4HK7WrVpuKbjSPwcQ=;
-	b=vNUf42igSvR8WN3sVU8Yxm76gcW+BEbiQyepvllyPbPX/Q19NZVS8oPHU/0NCYWAqyPG
-	 +5BceEZnjb8w5l0lHt2OgME9fuR/MwSR0lw1cbUeRi/FvCatWQf6i8fi1H13MrxPHXbjm
-	 i2P3oO7fc4FN8RxB8liK3gb7/Vfk3rzafhOfH4V3oZd11dlSATTkpwHn+5nUoFbjWxfM+
-	 Z7VDg8f883NcNILdUb6Zhu9MqY5DaVyoGHFq4cq6boy0W2qo1oTcN2fGREfgt9nLvpM0J
-	 1zpjKOILX/m+XKI15GwlC9ywCjy4u21ldxL66u9woBZVh9GVixqwHCcXPLc7FhOwH9g==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/5/eSAHAtEg3hSv99wc/5JkkUZMN2Ywko2pst0CkMcw=;
+	b=M9tnbTpbwDyTcNrLunYxvC3ePea2OseKsrmYpvFhGneTWmJwDOPYRUvEEU1i3gYAFWOP
+	 k0EH/xo+RNKNjj75ohYJ58giAwTHRi1HbTKZDw766OuVuOnA4qtOMqM9N4GAOa1CKUSW4
+	 n5df7P7uPdb3cwbgboAalI3Fz/eiNfzwRgzIhP8xHIJ7I7s9Me9F78UDpxiw9lbCgr4gm
+	 QkBHRpWuYN+sB0XS1AdG5AWPbyQJMd35Wz6bnEFsFWpywENDJX5LMVW7WU86q5/P09K0B
+	 Qrf9KHXyjaiGyw4ZUhOSF3sWipVk8KpF0h2U6eTmYUyr0Wq6FjY5tUk+/PSxhVT4Wgw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 06F431F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 4C8751F000DC;
 	Tue, 22 Dec 2026 08:16:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797927408;
-	bh=qv9e+d49JUjtZeb5j2f8cBEdN/4HK7WrVpuKbjSPwcQ=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=RplpuTZBd5V5l3WAIwPYneqOq7LucqqbtQK80WTATt32EoTgIhMKIbEYQKP4cZF05
-	 0Or4djcXY+VMo56vb5WE+tmrbmv6akbyEQe3yKtNryCH/Ec3q9tbGu2ekwMY3YPQOd
-	 2RYK+v2Vwspnonsn0qGdu77t32RBntALlnWlt2xR3rVagKxeHZlkDntLOe0DkI5RS5
-	 QAUgAmoAzQkF0kgyYyEY0S/lDVPscb4ZpYULpUqmSrBtaKidiiAGu58SGr/UPjS5r/
-	 1IRmr70TkkgoN9xukQpTB+gFkYWe5HNyi45k3sNV/tsvOwzHODuI8WfKsd7uKuj7cR
-	 YxjUkfrESscQA==
+	bh=/5/eSAHAtEg3hSv99wc/5JkkUZMN2Ywko2pst0CkMcw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Ga0iaSBoE7TKzdGRDP+PzAOFXKFkR9lbrgXinA9N/y0RHX6wx8pDAPQIMURlLNZtc
+	 0eWCEDAavjOvrjN98/74jgQ2GOvWVfM6xVjevqv6yOAyNXfVrEoDfYU8Eh2cCcsWec
+	 KtQ6MjzwBylZUe6cRZBatwObyE/ju9OW/FMIf+8ds90Ck51NES41qPxe9eXL7xu00M
+	 QFWTU0uV7u6l8CskJOsT/NVHLaOaoadihCtFh/OTa4HkP6JCr9GWe9z6A171uE+VXF
+	 Js4WEqqoD3VG2lMYGC6EhJrVoTHWIzvB7uTrhWvbpIV+xn+t84N1VPd6Lox7ijU/ul
+	 eLH6DEUzfsrgA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 58D0B5669B;
+	by lkml.kernel.org (Postfix) with ESMTP id C85A05669F;
 	Tue, 22 Dec 2026 08:16:46 +0000 (UTC)
 From: Muzaffer Kadir via B4 Relay <devnull+muzafferkadir.mainlining.org@kernel.org>
-Subject: [PATCH 0/9] Add Initial support for MSM8952 camss
-Date: Tue, 22 Dec 2026 11:16:13 +0300
-Message-Id: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
+Date: Tue, 22 Dec 2026 11:16:15 +0300
+Subject: [PATCH 2/9] dt-bindings: media: camss: Add MSM8952 Camss
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,13 +83,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/0WOwW6DMBBEfwX53K3A4MRGUZX/iHIwtiFbxYZ6D
- UKK8u81DUqPI715Mw9GLqIj1hYPFt2ChGPIofoomLnpMDhAmzPjJT9UvFLgyUslOBjtiYDmaRp
- jgoNVWtRdpYTqWe5O0fW4/nkv11emuft2Jm2ynYjuZ86D6YX977XFtlZKLgD9yoUEbS1kg0swT
- DjCpJO5gWlqaW0temVMuzSb1DsivTtO+2XxvowBE+r7+/RSlVBCc9RGyvKohOzOXmO4Zy4Mn2M
- cvjZnp8mBGb3H1BbBrQl2sWTX5/MXbgUVLEEBAAA=
-X-Change-ID: 20261219-msm8952-camss-support-6d9a53b1959f
+Message-Id: <20261222-msm8952-camss-support-v1-2-a709c141d393@mainlining.org>
+References: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
+In-Reply-To: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
 To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
  Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -106,65 +101,307 @@ Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
  linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Muzaffer Kadir <muzafferkadir@mainlining.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797927403; l=2578;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797927403; l=8578;
  i=muzafferkadir@mainlining.org; s=20260816; h=from:subject:message-id;
- bh=lMJC6WQHTv7ILvv7j0qlW/4vnJ2hBe+P/DVghHdBUhM=;
- b=w7TMJK+TFFEEU8ieO4vwXEOMZ8+6rx+Dusl535sw5lCM5ciSIV+Byt3KC+5fCh3ATPYzjYFnB
- A17xzjuEI0MA66BrtnuB06uccxFRquEJ2O2WlNQ75fxyoITtmtvAsH9
+ bh=CLSrV+xWStOY73TO1arR+O85Zc7fM3fqUDo7bhKfWDc=;
+ b=mrDkZ5RPtgaKnw1j9DWjyI5Oxb8Pb44OX08IHmKnOw72dP4UgyvarUMEMZvFk2haU+yc7bN23
+ Ljcl3NSL6knBzbc/SYpe8Aloz+WnM3GLe2Y4MlA4IskNWMLZaOD3LeU
 X-Developer-Key: i=muzafferkadir@mainlining.org; a=ed25519;
  pk=4zkv4suQ3cYcO4Z7CrV8JSSjEGLBGepUtvQCFjgnYIU=
 X-Endpoint-Received: by B4 Relay for muzafferkadir@mainlining.org/20260816
  with auth_id=954
 X-Original-From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 Reply-To: muzafferkadir@mainlining.org
+Content-Transfer-Encoding: 7bit
 
-Tested with qcam.
+From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 
-This series depends on initial MSM8952 series and imx258 patch:
-https://lore.kernel.org/all/20261215-msm8952-initial-support-v10-0-47ac8807958b@mainlining.org
-https://lore.kernel.org/all/20261219-imx258-add-reset-gpio-patch-v3-0-73b646022b18@mainlining.org
+Add bindings for qcom,msm8952-camss in order to support the camera
+subsystem for MSM8952.
 
 Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
 ---
-Muzaffer Kadir (9):
-      dt-bindings: i2c: qcom-cci: Document opp table properties
-      dt-bindings: media: camss: Add MSM8952 Camss
-      dt-bindings: i2c: qcom-cci: Document MSM8952 compatible
-      media: qcom: camss: Fix data-lane check
-      media: qcom: camss: vfe-4.1: Add support for ds write
-      media: qcom: camss: vfe-vbif: Add support for settings for vbif
-      media: qcom: camss: Add MSM8952 resources
-      arm64: dts: qcom: msm8952: Add camss and CCI support
-      arm64: dts: qcom: generalmobile-shamrock: Add support for rear camera
-
- .../devicetree/bindings/i2c/qcom,i2c-cci.yaml      |   6 +
  .../bindings/media/qcom,msm8952-camss.yaml         | 270 +++++++++++++++++++++
- .../dts/qcom/msm8952-generalmobile-shamrock.dts    |  89 +++++++
- arch/arm64/boot/dts/qcom/msm8952.dtsi              | 208 ++++++++++++++++
- drivers/media/platform/qcom/camss/camss-csiphy.c   |   1 +
- drivers/media/platform/qcom/camss/camss-ispif.c    |   7 +-
- drivers/media/platform/qcom/camss/camss-vfe-4-1.c  |  43 +++-
- drivers/media/platform/qcom/camss/camss-vfe-vbif.c |  12 +-
- drivers/media/platform/qcom/camss/camss-vfe.c      |   1 +
- drivers/media/platform/qcom/camss/camss-vfe.h      |  12 +
- drivers/media/platform/qcom/camss/camss.c          | 197 ++++++++++++++-
- drivers/media/platform/qcom/camss/camss.h          |   1 +
- 12 files changed, 838 insertions(+), 9 deletions(-)
----
-base-commit: a4dd24199129da616e98d6840b96b652bd7c2e9d
-change-id: 20261219-msm8952-camss-support-6d9a53b1959f
-prerequisite-change-id: 20260825-imx258-add-reset-gpio-patch-c438dd35f9cc:v4
-prerequisite-patch-id: 011ba1e43e9b2ed557d5197eb532852070127bb7
-prerequisite-patch-id: d390d4afec2fb84524cdfa39b3a65146e2f478cd
-prerequisite-message-id: <20261215-msm8952-initial-support-v10-0-47ac8807958b@mainlining.org>
-prerequisite-patch-id: 1bb2eced67a633c02bb5ff3c9d4b913879f17771
-prerequisite-patch-id: c49dbfd5e58352fc4422be22c610cd7524608d08
-prerequisite-patch-id: 7fc49f003018c3a4415afe8b4ede8cff2ad07a70
-prerequisite-patch-id: 89573e4521ea8576ed015f8859f18b5036d3fbb4
-prerequisite-patch-id: dee2a15994e1427cf5f3389ccf4c3de2c177a6fc
+ 1 file changed, 270 insertions(+)
 
-Best regards,
---  
-Muzaffer Kadir <muzafferkadir@mainlining.org>
+diff --git a/Documentation/devicetree/bindings/media/qcom,msm8952-camss.yaml b/Documentation/devicetree/bindings/media/qcom,msm8952-camss.yaml
+new file mode 100644
+index 000000000000..7298f5ba5ea6
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/qcom,msm8952-camss.yaml
+@@ -0,0 +1,270 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/qcom,msm8952-camss.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm MSM8952 Camera Subsystem (CAMSS)
++
++maintainers:
++  - Muzaffer Kadir <muzafferkadir@mainlining.org>
++
++description:
++  The CAMSS IP is a CSI decoder and ISP present on Qualcomm platforms
++
++properties:
++  compatible:
++    const: qcom,msm8952-camss
++
++  clocks:
++    minItems: 28
++    maxItems: 28
++
++  clock-names:
++    items:
++      - const: top_ahb
++      - const: ispif_ahb
++      - const: csiphy0_timer
++      - const: csiphy1_timer
++      - const: csi0_ahb
++      - const: csi0
++      - const: csi0_phy
++      - const: csi0_pix
++      - const: csi0_rdi
++      - const: csi1_ahb
++      - const: csi1
++      - const: csi1_phy
++      - const: csi1_pix
++      - const: csi1_rdi
++      - const: csi2_ahb
++      - const: csi2
++      - const: csi2_phy
++      - const: csi2_pix
++      - const: csi2_rdi
++      - const: ahb
++      - const: vfe0
++      - const: csi_vfe0
++      - const: vfe0_ahb
++      - const: vfe0_axi
++      - const: vfe1
++      - const: csi_vfe1
++      - const: vfe1_ahb
++      - const: vfe1_axi
++
++  interrupts:
++    minItems: 8
++    maxItems: 8
++
++  interrupt-names:
++    items:
++      - const: csiphy0
++      - const: csiphy1
++      - const: csid0
++      - const: csid1
++      - const: csid2
++      - const: ispif
++      - const: vfe0
++      - const: vfe1
++
++  iommus:
++    maxItems: 1
++
++  power-domains:
++    items:
++      - description: VFE0 GDSC - Video Front End, Global Distributed Switch Controller.
++      - description: VFE1 GDSC - Video Front End, Global Distributed Switch Controller.
++
++  power-domain-names:
++    items:
++      - const: vfe0
++      - const: vfe1
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++
++    description:
++      CSI input ports.
++
++    patternProperties:
++      "^port@[0-1]$":
++        $ref: /schemas/graph.yaml#/$defs/port-base
++        unevaluatedProperties: false
++
++        description:
++          Input port for receiving CSI data.
++
++        properties:
++          endpoint:
++            $ref: video-interfaces.yaml#
++            unevaluatedProperties: false
++
++            properties:
++              data-lanes:
++                minItems: 1
++                maxItems: 4
++
++              bus-type:
++                enum:
++                  - 4 # MEDIA_BUS_TYPE_CSI2_DPHY
++
++            required:
++              - data-lanes
++
++  reg:
++    minItems: 13
++    maxItems: 13
++
++  reg-names:
++    items:
++      - const: csiphy0
++      - const: csiphy0_clk_mux
++      - const: csiphy1
++      - const: csiphy1_clk_mux
++      - const: csid0
++      - const: csid1
++      - const: csid2
++      - const: ispif
++      - const: csi_clk_mux
++      - const: vfe0
++      - const: vfe0_vbif
++      - const: vfe1
++      - const: vfe1_vbif
++
++  vdda-supply:
++    description:
++      Definition of the regulator used as analog power supply.
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - clocks
++  - clock-names
++  - interrupts
++  - interrupt-names
++  - iommus
++  - power-domains
++  - power-domain-names
++  - vdda-supply
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/clock/qcom,gcc-msm8952.h>
++
++    camss: camss@1b0ac00 {
++        compatible = "qcom,msm8952-camss";
++
++        reg = <0x01b0ac00 0x200>,
++             <0x01b00030 0x4>,
++             <0x01b0b000 0x200>,
++             <0x01b00038 0x4>,
++             <0x01b08000 0x100>,
++             <0x01b08400 0x100>,
++             <0x01b08800 0x100>,
++             <0x01b0a000 0x500>,
++             <0x01b00020 0x10>,
++             <0x01b10000 0x1000>,
++             <0x01b40000 0x200>,
++             <0x01b14000 0x1000>,
++             <0x01ba0000 0x200>;
++        reg-names = "csiphy0",
++                    "csiphy0_clk_mux",
++                    "csiphy1",
++                    "csiphy1_clk_mux",
++                    "csid0",
++                    "csid1",
++                    "csid2",
++                    "ispif",
++                    "csi_clk_mux",
++                    "vfe0",
++                    "vfe0_vbif",
++                    "vfe1",
++                    "vfe1_vbif";
++        interrupts = <GIC_SPI 78 IRQ_TYPE_EDGE_RISING>,
++                     <GIC_SPI 79 IRQ_TYPE_EDGE_RISING>,
++                     <GIC_SPI 51 IRQ_TYPE_EDGE_RISING>,
++                     <GIC_SPI 52 IRQ_TYPE_EDGE_RISING>,
++                     <GIC_SPI 153 IRQ_TYPE_EDGE_RISING>,
++                     <GIC_SPI 55 IRQ_TYPE_EDGE_RISING>,
++                     <GIC_SPI 57 IRQ_TYPE_EDGE_RISING>,
++                     <GIC_SPI 29 IRQ_TYPE_EDGE_RISING>;
++        interrupt-names = "csiphy0",
++                          "csiphy1",
++                          "csid0",
++                          "csid1",
++                          "csid2",
++                          "ispif",
++                          "vfe0",
++                          "vfe1";
++        power-domains = <&gcc VFE0_GDSC>,
++                        <&gcc VFE1_GDSC>;
++        power-domain-names = "vfe0",
++                             "vfe1";
++        clocks = <&gcc GCC_CAMSS_TOP_AHB_CLK>,
++                 <&gcc GCC_CAMSS_ISPIF_AHB_CLK>,
++                 <&gcc GCC_CAMSS_CSI0PHYTIMER_CLK>,
++                 <&gcc GCC_CAMSS_CSI1PHYTIMER_CLK>,
++                 <&gcc GCC_CAMSS_CSI0_AHB_CLK>,
++                 <&gcc GCC_CAMSS_CSI0_CLK>,
++                 <&gcc GCC_CAMSS_CSI0PHY_CLK>,
++                 <&gcc GCC_CAMSS_CSI0PIX_CLK>,
++                 <&gcc GCC_CAMSS_CSI0RDI_CLK>,
++                 <&gcc GCC_CAMSS_CSI1_AHB_CLK>,
++                 <&gcc GCC_CAMSS_CSI1_CLK>,
++                 <&gcc GCC_CAMSS_CSI1PHY_CLK>,
++                 <&gcc GCC_CAMSS_CSI1PIX_CLK>,
++                 <&gcc GCC_CAMSS_CSI1RDI_CLK>,
++                 <&gcc GCC_CAMSS_CSI2_AHB_CLK>,
++                 <&gcc GCC_CAMSS_CSI2_CLK>,
++                 <&gcc GCC_CAMSS_CSI2PHY_CLK>,
++                 <&gcc GCC_CAMSS_CSI2PIX_CLK>,
++                 <&gcc GCC_CAMSS_CSI2RDI_CLK>,
++                 <&gcc GCC_CAMSS_AHB_CLK>,
++                 <&gcc GCC_CAMSS_VFE0_CLK>,
++                 <&gcc GCC_CAMSS_CSI_VFE0_CLK>,
++                 <&gcc GCC_CAMSS_VFE0_AHB_CLK>,
++                 <&gcc GCC_CAMSS_VFE0_AXI_CLK>,
++                 <&gcc GCC_CAMSS_VFE1_CLK>,
++                 <&gcc GCC_CAMSS_CSI_VFE1_CLK>,
++                 <&gcc GCC_CAMSS_VFE1_AHB_CLK>,
++                 <&gcc GCC_CAMSS_VFE1_AXI_CLK>;
++        clock-names = "top_ahb",
++                      "ispif_ahb",
++                      "csiphy0_timer",
++                      "csiphy1_timer",
++                      "csi0_ahb",
++                      "csi0",
++                      "csi0_phy",
++                      "csi0_pix",
++                      "csi0_rdi",
++                      "csi1_ahb",
++                      "csi1",
++                      "csi1_phy",
++                      "csi1_pix",
++                      "csi1_rdi",
++                      "csi2_ahb",
++                      "csi2",
++                      "csi2_phy",
++                      "csi2_pix",
++                      "csi2_rdi",
++                      "ahb",
++                      "vfe0",
++                      "csi_vfe0",
++                      "vfe0_ahb",
++                      "vfe0_axi",
++                      "vfe1",
++                      "csi_vfe1",
++                      "vfe1_ahb",
++                      "vfe1_axi";
++        iommus = <&apps_iommu 0x15>;
++
++        vdda-supply = <&pm8950_l2>;
++
++        ports {
++            #address-cells = <1>;
++            #size-cells = <0>;
++        };
++    };
+
+-- 
+2.56.1
 
 
