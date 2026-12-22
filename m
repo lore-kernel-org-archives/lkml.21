@@ -1,96 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797954071;
-	b=c2hqURXH7Rw1pEWQf1TGmnO7ZzUUyzlWvtGeu7JHmS6ymF3VPnWQPLPaovOgj3LH5udV
-	 EpB9saaE4o68jp1HEVNwcjgMlA6Wc+U/Hh5AJLtVL5jQsRVKizvisvehw/eqBROC/hUlI
-	 3xVbLcorjl5Uap4MeZkQU3IfAPMiT9kIWL760o4Xeev/CGh4JxBin2BGZjDbigmC4JwPy
-	 SuJWK0pdb8g1DDQARDuPHWk/Vhc9rnel9RI44HDJbEBYTjtBgYE9Wo/NrKPt/upWPS/UV
-	 5jG2ZiulNNZji6VmIwTJ+zDLNnCdL+Wl8IR+F2N0J8J8U14DXPpTnb8EZmWBv0fxlyg==
+	t=1797954177;
+	b=bLIdT4jYgIMps+33KZKGHxS6CaHYueyRvb93NufP/bo03D0I8tI63cxs6+ZqvrXH/lAo
+	 14tfEGlcNNEHCnA78Zwhf6B8uh1PXGiB17bkXnxJOvkAqDuS38w2sPjpsHdn3OK2ba0cR
+	 O5KHr1IZq41cCTHRtcteLUgeGTjjba+w//g00lCwvD2czi76x+XO7gB0TvWzZY/lPr8am
+	 8dHQew0MGCHo86lUpZGE0x7FflLxjnCnE89HvnGJHiZZuGbx8cEIgZMa4SsRDno40Vvpr
+	 chwsSmZP+tMxDtsgBkW+diIfKdJ6Sh84OHnz7kD19Anh6gKu+/wodBubG2bo6k2Na1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797954071;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=piIbmI3jgToC5CtG93jbm4ObMYyHp5XOBC963o4jssM=;
-	b=v9RtRSSDy5wC6EIm121MGSwLKVBCV+BkDylznMPKGjwlflKpzeJkomVTlUn2T7QM9HKZ
-	 E71Coi6oJuwgCmBTq13LisUYDEuBH+Juedl8SoUYQRI6JOIzXK7/QzT3eNhgjEcAjCANh
-	 tiY51P1GpqwE9ipSIUObDryhrceq6dkvGq+Xt+2mPzDXZwVAegIcKpv2ryJPQVZezfd47
-	 xUxr1dVHZHUM6805cXuo5+H0jYi+sYM53t90Zd6OqaFbEsxKQdbC5rwSh6z2YdqByXzZM
-	 2HAXTjs/cHzz+7qrxA/DVGhE+TLtSc+OeM/SGat03JvUMu34US3kYAD4TOfnkXKng/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797954177;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=d3DuoFltnO5GeL9w+y8ORnB3ZN1q97AcUdJFBbI23Lc=;
+	b=g4X79DSEEk7emq/9FLii9p0xQw0yXjmUpxUtfmQSPSyNDmuLJyL5RYP11vJGvZ2i5tV/
+	 HgXS1v+uFzDjo9J9laqMmaDpNDV6rzdgRCPDNOEQbVAKMqwX1ICZ9yldmenMG71xEKmbz
+	 paRUutioTFaATFatvSUs9f+Dpw6JBIpCZGxVJFbQUjLlHv8jqgQNE4nDGEzWBtK/nefVF
+	 FKkZ91dK4TW6ALROP4SDQKbD0uTZTrYjeYhCOu84d1oBSNOmlhEdOc1t/KJU8p33pSk8O
+	 m7hOUqsBn0XkucJCfFKAbf/93v+sG/9mn1mQmzSk+eRm0KRj7zN8k8hT6lg+9cgNOjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rqvb648I;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LLghWPll;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA550606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:41:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA550606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0406C606A31A;
+	Tue, 22 Dec 2026 15:42:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0406C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rqvb648I
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so7104445e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:41:10 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LLghWPll
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797954069; x=1798558869; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=piIbmI3jgToC5CtG93jbm4ObMYyHp5XOBC963o4jssM=;
-        b=rqvb648IiTlfo7VpfCzZGghQUsf2xsXsXoIJziaU/7ns1ayQsfBjplY4WWgJnEj+UE
-         Zg/BpaHZYfJ93B+IhoOQPbehCP2DtmEXP9fHRtYKPnM9prDgVEv+rRYmXAFuHARf2Iyf
-         +rp6Bz0CRrotY5HcLeSSMyVhYjklkjoqGZBzirmg9sRqZn1y6uZHHEAQJy33c6aU6UUd
-         nLmpGQVO8CkWoGvKFcWKhdqpu/wIXspHKGiEk1tqFjovBGsx2ba6fQEzcNSvPyOGPCHz
-         PerihnLgzBIbsKICqPjcNftFlYSnzARf2GNRxdSIo7T7frScT4VYEcor4p8uCJ6WX2mg
-         M44g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797954069; x=1798558869;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=piIbmI3jgToC5CtG93jbm4ObMYyHp5XOBC963o4jssM=;
-        b=ZLKw0ATlShoYOZ448uUkXtxEUtYrpe9Psau+LncdctJiKcU3nde9xcAD5pOB3SbICn
-         +eCb4MLol45XW6UPZdM3TWYpzUWjCvo2vsVTrWEeNqkuLF7tNxy08SX/P1OjndZba9WN
-         TWjpK/6RXQ8q76d54+6hXVl3QaoalnoHU/FNcfEYnAU+VxtzZ7idk6hpzfqp8CiWBb8g
-         7RtArRa1GePkw67AekODPYPzYs4pjikWMUyxJFrf2cz2wJyKCoZFbNai9XISfH4NXLWn
-         +0P1ODFqUKOMEGg4GZltXzXnizCD9hQUVS4EXPeT7DJ0Z8TSPsqJ4EsDCRB2xumKDcPT
-         cdgg==
-X-Forwarded-Encrypted: i=1; AL+hErFIeE65KAvp5zOJa5L9BByu7dWkuDjLfeYRqfo5WyF37eNW9+bznDCLKP1WE0XyQLwIDBmmy8svFwfdSb8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcgdO4ql223nquUMjqrk9fM7gcOdIznYzhKOfWqfcD/yIkWfKm
-	plk4Eox/FyEq77xvepfQYNJmTSj7kfPS6s65O9e7HV5+emzlor+XOvllXPfyXXodsQk=
-X-Gm-Gg: AZFdTZeN71dKG9phwGfIubZAHCDzu1d7PbG1iL1Xuw9kfmjr+9honhxOfkyk/ynVWRv
-	B359noRcvFD5NpfnYVIoTjnotDkVVGL6ksB8kMzPtEJxnelwr93W+ZY98kNJ0w8avCkygbSyqGh
-	zubdb0gR96BOEjS7XlpWvKHNSUiVRrbfj/Vxud92z7qoi2RGykaZ/OPYIV7h70g45rkL/gxnyZD
-	bkXifZeZcMfcqSLhNhz7e/JAKHfHM8ZZLJIhidnUlua7f5/gBogqIW3qEoNIaLyBiTZi4APE9Nf
-	iDk4QLxFQV+hXgtP8DUPQQ8S7scs8tfOsXZHcci4Dt8K7p9cmOYyAc3z/Fm4Zo+JaOMzT61Nf6H
-	bXZnrExKmfgpaIBbo/6YYWC561fIu0D7dhvwpq6CCQzYC0Q+PkxJGz1oixQSwUsc7A+Z174Az5X
-	uksooTMtrlGD5XXcJJDNYCkI0Ky59jZgd/lt3i5dkjtOOMzgGaN+uGMYWRnO54UYezChaR7MDNk
-	/2VVhQ6GLvbfFdqW8Q/rOID6owNbTxkt9LPsLmQJ5gehmoRmKwdDZdgYzSjmlaJUcIisotkn7z7
-	ydN/Y+kZQSJb3/C/KNSs7gwWNK3saHauEionBefyG5+UcQ3mjiFti4ANaByBt7hBYHtkzHQI4XF
-	1FIQNV2L9jW+8Z9L+81POPtMMpbr8Zwd4
-X-Received: by 2002:a05:600c:4e86:b0:4bc:316f:8cba with SMTP id 5b1f17b1804b1-4bdcf8cf3admr52408515e9.18.1797954069223;
-        Tue, 22 Dec 2026 07:41:09 -0800 (PST)
-Received: from lorenzcoder.home (217-149-165-214.nat.highway.telekom.at. [217.149.165.214])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm193398005e9.1.2026.12.22.07.41.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 07:41:08 -0800 (PST)
-From: Lorenz Barta <lorenz.b.barta@gmail.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	"Paul E . McKenney" <paulmck@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Shuah Khan <shuah@kernel.org>
-Cc: linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Lorenz Barta <lorenz.b.barta@gmail.com>
-Subject: [PATCH] selftests/rseq: slice_test: use %lu format specifier for unsigned long
-Date: Tue, 22 Dec 2026 16:41:00 +0100
-Message-ID: <20261222154100.65360-1-lorenz.b.barta@gmail.com>
-X-Mailer: git-send-email 2.53.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797954177; x=1829490177;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=d3DuoFltnO5GeL9w+y8ORnB3ZN1q97AcUdJFBbI23Lc=;
+  b=LLghWPlloWMltpDZgknp8mJS04rY+TF0aWi/wL7r3jfMYgTiGvU3I2s1
+   0oQ26hjs30AY2CD0bmQlkxZ08oAOZvCnIRU81Cfb6opIzQrKjmLOmH225
+   7CEW3RwAoz1qyOcggWXRWynryQrsnuXFMOq3A2qY5VshQ7ABXmpBrl8qu
+   7khiieYoi3HSltJzOiag3eOEc+Wkpr3D/K3qFkgK6yTCVu/gYAoJp6Mq9
+   DCU6Vc90xDLfRcleYqq1ltf5nVUxiik8nwduIeEwrLCtBwuwqkfSwGLWV
+   qvdCtS4+maKazZe+1sZUCSaLn6FQfKuqANF/PsE9WrVNI77m7CBAkq8oq
+   A==;
+X-CSE-ConnectionGUID: vS3UZ+P3SVK/Fe3K79Uplg==
+X-CSE-MsgGUID: t6T7F04YS56Au5QUE2dFfQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7036711"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="7036711"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 07:42:57 -0800
+X-CSE-ConnectionGUID: 9L0deYhyS3qqiJV01Hr9oA==
+X-CSE-MsgGUID: MOA8MJe1R9Gj3SNufyHS5A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="18848857"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.252])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 07:42:53 -0800
+Date: Tue, 22 Dec 2026 17:42:51 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: luob87709@gmail.com
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>, Nuno Sa <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] iio: buffer: protect iio_buffer_flush_hwfifo() with
+ info_exist_lock
+Message-ID: <ayqae2076puN6E8q@ashevche-desk.local>
+References: <20261222111101.389-1-luob87709@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,42 +81,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222111101.389-1-luob87709@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Use %12lu instead of %12ld when printing unsigned long statistics
+On Tue, Dec 22, 2026 at 07:11:01PM +0800, Bin Luo via B4 Relay wrote:
+> 
+> iio_device_unregister() disables all buffers and sets indio_dev->info to
+> NULL under iio_dev_opaque->info_exist_lock so that open file descriptors
+> cannot invoke driver callbacks after device removal.
+> 
+> However, iio_buffer_read() calls iio_buffer_ready() ->
+> iio_buffer_flush_hwfifo() without holding info_exist_lock. Even though
+> iio_buffer_ready() performs a lockless check on indio_dev->info and
+> iio_buffer_is_active(buf), a concurrent iio_device_unregister() can clear
+> indio_dev->info right before iio_buffer_flush_hwfifo() dereferences
+> indio_dev->info->hwfifo_flush_to_buffer:
+> 
+>   KASAN: null-ptr-deref in range [0x00000000000000a0-0x00000000000000a7]
+>   RIP: 0010:iio_buffer_ready+0x1e2/0x2b0
+>   Call Trace:
+>    iio_buffer_read+0x2ec/0x6c0
+>    vfs_read+0x16e/0xb70
+>    ksys_read+0xf4/0x1c0
+> 
+> For drivers that implement .hwfifo_flush_to_buffer, the same race also
+> allows the callback to run concurrently with buffer disable or after
+> iio_device_unregister() has returned and driver teardown has proceeded.
+> 
+> Serialize iio_buffer_flush_hwfifo() with info_exist_lock, checking that
+> indio_dev->info and its hwfifo_flush_to_buffer callback are still present
+> and that the buffer is still active under the lock.
+> 
+> iio_buffer_flush_hwfifo() is only reached from iio_buffer_read() in process
+> context with no locks held (iio_buffer_poll() passes to_flush = 0 and never
+> calls it), and driver hwfifo_flush_to_buffer callbacks only take
+> driver-private locks already nested under info_exist_lock.
 
-counters in slice_test.c to fix format specifier mismatches reported
+Write message yourself, use AI only for the translations and may be fixing
+style mistakes.
 
-by cppcheck.
+...
 
-Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
----
- tools/testing/selftests/rseq/slice_test.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Also have you checked if any similar fixes have been already sent to
+the mailing list earlier?
 
-diff --git a/tools/testing/selftests/rseq/slice_test.c b/tools/testing/selftests/rseq/slice_test.c
-index e402d4440b..e442ffc635 100644
---- a/tools/testing/selftests/rseq/slice_test.c
-+++ b/tools/testing/selftests/rseq/slice_test.c
-@@ -210,12 +210,12 @@ TEST_F(slice_ext, slice_test)
- 		clock_gettime(CLOCK_MONOTONIC, &ts_now);
- 	} while (!elapsed(&ts_start, &ts_now, variant->total_nsecs));
- 
--	printf("# Total     %12ld\n", total);
--	printf("# Success   %12ld\n", success);
--	printf("# Yielded   %12ld\n", yielded);
--	printf("# Aborted   %12ld\n", aborted);
--	printf("# Scheduled %12ld\n", scheduled);
--	printf("# Raced     %12ld\n", raced);
-+	printf("# Total     %12lu\n", total);
-+	printf("# Success   %12lu\n", success);
-+	printf("# Yielded   %12lu\n", yielded);
-+	printf("# Aborted   %12lu\n", aborted);
-+	printf("# Scheduled %12lu\n", scheduled);
-+	printf("# Raced     %12lu\n", raced);
- }
- 
- TEST_HARNESS_MAIN
 -- 
-2.53.0
+With Best Regards,
+Andy Shevchenko
+
 
