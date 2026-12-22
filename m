@@ -1,56 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797910918;
-	b=ZB9ZR8/ww5LLVX5tbQQ54fjuv1sYwG1PrpWX4/y1X1cUHbfG4M0w5FJAoI7SUYT5jo2Y
-	 p6X6ACvON28oYkVdusB4QKScI4N6xWK4eCsWjePT7MujmuGPbzSbrnd1QMyZKw3C603q6
-	 0vZKjAnyEgVfOKWe9ki9CVKODxvjhKIyTcecxU8lRsSRgwo/g/nkKW6MLoMw98Gp32vlK
-	 kKO2/opAFyv5up+LjS3hwyfLzDCA/8L+rrESmti+kVfChTgyNl/BPEYZmyxlgKOqNf1c2
-	 FgxeL879oRHM/Zog3+JGS3jEjtYQR6ivwGI9CShonNjub/0vCc0KJuNB2cqxudVjztQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797910918;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=U3dMdKv3IiISN9VjazxtwDN8idbmwyRza+DeLCj6rhQ=;
-	b=gzfoUbXnBr5gxfSWcoe8CU0mM3348FgVYqzRrkzdsjp0INen17fefD9O0yp/7tpEtZhH
-	 AvLArY/3+48F/ZeKNQv4dzljFy5w+r/MGNh0nqfLB8VPmM3UmtEbaisYdiWkyrKugMtEv
-	 R7F460A7ENYWilPMq+Eeg45mOrH52BuonsCljQGnkh4DycNrq71iBU6HD9PJrnLqs+GVI
-	 BkPbOs9WTG58F3HrR4qh0M4bTi6YGXxhtozyFRjyCRHHXzwfz1goQmSF20jZjLaNYA0xZ
-	 HlS8on7l5QymUxSh6gOSPnGXnFMuuQRp3z7UZ341MPlpd2gUb0QBvfGZre37G56971g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=inferno0230.in;
-	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=ZAgoQLbv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.52
-Received: from sender-of-o52.zoho.in (sender-of-o52.zoho.in [103.117.158.52])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797910984;
+	b=4WjwhDdOKrkaDyuqzPVjpfE1/l+QU9/gLygJ5KiAHgCkAIAzRdZwuaW0oIILIh6mSvh4
+	 BDEbPhG5SjBnoVjJyhv+noGT5MdK7LEmDcAbmqo2w2QNBKn2eT1JUsjnfwES1u1PBjSG6
+	 a8gsi/cHMUNuhI5SlTKg15bxU6lo3Z9bKB3of069hQnzlAqpJQZPxtQHZRuq120pZAYeQ
+	 9jYnZxCtdgiqqj/pLas5HTpw1q4bvU7O/nHuCk94Y9+RzXkeJqp4jdA/rNEh2tj1TNTn7
+	 U6Jw9b3MKO8gLyrXjzJ/YZp9KmcSgIx8NLwy5s8HNkb+iceAe3V8kLijIDcTdmqWiBA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797910984;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=QO5PHtJsQUrl8ns4hzzzmUhOMTFoNFnSG9rcIaK6U2Y=;
+	b=FaGLBzM9dPUlhCJrUCF0EDPvXUL3yzfXiG02Yc4S4rpcv66g+v2T9WaCj1atbnnqBnBG
+	 es0zCRYFjcjmiv3Xl0lB+u0q/lKAJWTSndixtDaLo5NzYq6+eYsauvZABSQ+XbQw087K4
+	 3dQTyne3eJwUCnEI4xSKjpiu9aTwSS6B8kNa5u9fiQgwRjmhXOHssCknrN9HGJX28bVMe
+	 qcvoKPpPwT5zba39u3uI6lDtztfz5YC8A5ucyEBW5mfLA1jS8fjir2wuq0QlGBsq99wCF
+	 HbDfVfZPuUWESuD3LA6y6YUtXhvnFN+97gjT8LhgXpNwH6saz4qZhHBYGgzwH41VbDw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNdVutkh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61621606A334;
-	Tue, 22 Dec 2026 03:41:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61621606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C5B606A31A;
+	Tue, 22 Dec 2026 03:43:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=ZAgoQLbv
-ARC-Seal: i=1; a=rsa-sha256; t=1797910882; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=BJ9tytnt8fnMajwnUzqZyWlTNVB+3H3g6ds5915O2A7a31yYlD0yxCo5ya95VuUwvh8s8R0XkyA1qajlyRLxsjKHr56Eig9xZgcwxHB63PTUu1o8wyJKVJmcxxwPAfmXUdBuOlEdeniJYUCIfL1VvLfqntVjDVxKtQOw+HPHS1E=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797910882; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=U3dMdKv3IiISN9VjazxtwDN8idbmwyRza+DeLCj6rhQ=; 
-	b=QzXtcDR9DmulfF2wUNH+pQ0RK7D2gH3ePfddyCpbSlA0i3DKnR23X6gUqKVmwng0VQlX5j8RrxTrFLYkBnpPU+KFxLHYnFsDYWk4BkWnQWP4/mi92VYSZQ9bQspQ80MNABeL+yd/QtY0HHm2q0wAlsbJQZy/VyqhDPpX0J5N4zE=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=inferno0230.in;
-	spf=pass  smtp.mailfrom=mail@inferno0230.in;
-	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=ZAgoQLbvV7sUyQVu7aKH86oImHwnilVqkifFiJ0ZyiggGAXUl66WKHnz91zj9rvjHIbTmq8SIFeUvaKb2eEe3Cy8aFuLeTL54hmip/vN5FsdkA73JFcTsf+sVCiJjgnWke7JGGGTA57ks3MvmhTYQ0kreXwc90C/iFFKdQNha0E=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=U3dMdKv3IiISN9VjazxtwDN8idbmwyRza+DeLCj6rhQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797910881617605.696805873076;
-	Tue, 22 Dec 2026 09:11:21 +0530 (IST)
-From: Aditya Choudhury <mail@inferno0230.in>
-Date: Tue, 22 Dec 2026 03:41:08 +0000
-Subject: [PATCH v3 5/5] dt-bindings: clock: qcom: document the Camano TCSR
- Clock Controller
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNdVutkh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABA891F000D9;
+	Tue, 22 Dec 2026 03:43:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797910984;
+	bh=QO5PHtJsQUrl8ns4hzzzmUhOMTFoNFnSG9rcIaK6U2Y=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=QNdVutkh4u0zuSFbsVSuk+qh+Uqerw/wMut9AO+rzf153YOHeNQhpoPsvFgC0WAL9
+	 EwrtOmkNLgOqkrZrUe9PMUsRLENTWRDzYJO+LMPJIWkssIsBIZE+bppHCWUHUwYPS9
+	 lDoeZJ5f2tEC9I7x4z2GeFqZ0rRdghjKRD3VAiYqM1GO625Jrl3FzDeA1Ia/pHw7qF
+	 2n9ssPC9zwP0/Vr5nO9wI7/FU7fLXMZpLz5eEG6+zT+9MleqMPiAGe/9EI14fNQLVm
+	 2I/11eqAecayvD+6pG8GJNQMgDjsRiZ7OX1A10NQmaVzoGfLsI1yFdG9sdm48B9Lpf
+	 zYdYj3o38dvag==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,47 +51,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-camano-clk-v3-5-da92da0af85d@inferno0230.in>
-References: <20261222-camano-clk-v3-0-da92da0af85d@inferno0230.in>
-In-Reply-To: <20261222-camano-clk-v3-0-da92da0af85d@inferno0230.in>
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Taniya Das <taniya.das@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Aditya Choudhury <mail@inferno0230.in>
-X-Mailer: b4 0.15.2
-X-ZohoMailClient: External
+Subject: Re: [PATCH 0/2] liveupdate: Check the ioctl number before reading
+ the user size
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, 
+ pasha.tatashin@soleen.com, Shuah Khan <shuah@kernel.org>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Pasha Tatashin <tatashin@kernel.org>, linux-kselftest@vger.kernel.org, 
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-api@vger.kernel.org, kernel-team@meta.com
+In-Reply-To: <cover.1796710977.git.chris@chrisdown.name>
+References: <cover.1796710977.git.chris@chrisdown.name>
+Date: Mon, 21 Dec 2026 22:42:59 -0500
+Message-Id: <179791097924.2593083.12834928084939828261.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=537; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=qd9x1LaNVLM7u2hbRdgUul9SC7L/ZBqpezBnavPgGVw=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfHGxqbnyNiJUgUPQRA6j4wVhJFXCee1iX7So
+ 8VMnoNrFB+JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaynxxgAKCRC7dyhM23N6
+ 3mcqD/9EEwLLfpLv8OtRvvAk7Fu+ROiTzFU9MMVNVDqMmHH1FGyU4qENdOYS5Ivcs1FhaFZL3ta
+ CaHfbJYrFcfyVATt6UzqIo0aTvpgqL08fETiOstfu5gmP20s74PWmliUH2QgAOiyxwSDhpa2ePB
+ P/NXcPwpOabvgr18yWshUa6+0Z6SD1goABIxdBpYQjb2UtWxd+qI5d2O/0pVyW98nAGbDriVAkx
+ rBPWR9yVNAjkLk/NRYnPtuodw86Mqnkg8eylt/wy41vinctXjpTAfvppkpPke2W73cJTcO2XqwY
+ dA482nBwtHAKWZFEwBqe6U4zBBgc0AL5OCNBzXA93CWmfjQIOGb1q8CRf36ewRphpEczE/DSbhW
+ xr/R/FVFkEgUSVH48iKv77V+S3niPvwVnNZlCjTGf5vXv8pS23AKvnw4ZRqfrwVzP8Izbobw/Op
+ QJuIZRnzyyZBQHxoGkovqH4s3Dj5THDSTL1PfSmh6l5OFyhHcBUmXayqdhvNAy3H9PRrGzsyyyz
+ gjXCu4uQGP2/AK9wk/bEaC5Yxn7cDbvceGT5IGqP9cDdlVx+37W4rhhBm7qm089hTzZvx3YhPZI
+ cEAe39Bq7NYdiUgjNjugpfad7nLIDh6r7V5UzwQaNsOB05fo1CADPhkRBajhh+Q/1jSNAyX6+Yt
+ QSQqbeNg3bASpRQ==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-Add bindings documentation for the Camano (e.g. SM7550) TCSR Clock
-Controller. It is fully compatible with the one found on SM8550, so use
-that as fallback.
+On Mon, 07 Dec 2026 22:23:26 -0800, Chris Down <chris@chrisdown.name> wrote:
+> liveupdate: Check the ioctl number before reading the user size
+> 
+> luo_ioctl() and luo_session_ioctl() read the size field from the
+> argument before they check that the command is one of theirs. So
+> another driver's command whose number falls inside their ioctl table
+> fails with EFAULT instead of ENOTTY when its argument is NULL, eg.
+> TCGETS on /dev/liveupdate.
+> 
+> [...]
 
-Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
----
- Documentation/devicetree/bindings/clock/qcom,sm8550-tcsr.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/Documentation/devicetree/bindings/clock/qcom,sm8550-tcsr.yaml b/Documentation/devicetree/bindings/clock/qcom,sm8550-tcsr.yaml
-index f199655790da..56f663379fa8 100644
---- a/Documentation/devicetree/bindings/clock/qcom,sm8550-tcsr.yaml
-+++ b/Documentation/devicetree/bindings/clock/qcom,sm8550-tcsr.yaml
-@@ -42,6 +42,11 @@ properties:
-               - qcom,maili-tcsrcc
-           - const: qcom,hawi-tcsrcc
-           - const: syscon
-+      - items:
-+          - enum:
-+              - qcom,camano-tcsrcc
-+          - const: qcom,sm8550-tcsr
-+          - const: syscon
- 
-   clocks:
-     items:
+Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 
 -- 
-2.56.1
+Pasha
 
