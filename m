@@ -1,64 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797949022;
-	b=Q0z5a6m7sBXoEursQCLRypSWrpcFfDbPtVloQDnyhuUROd32Dm/OVETXmAPR5III7VxI
-	 LNdcsxlbHQCXbazkVveaiqL9dE6n/j9SEmjLNk/L7VsNbUZuaarxM1L0m5USD/XYhu2To
-	 bipMhO3QRR+8TdYhz1oTQDbR32rAcpKZLoDNqWm13F1zGRNEO2tN0XTFAjpQcJnixmMdy
-	 UnTYXwtdxurUMgnHviYoI6eI7iXj/FlJ8FBI7zlxky4iEZgQg1LPlKuumYruUe8k71gGJ
-	 GCQVNOzDLM4K1A+e91F0MUWGallCWW/TWuVYqu/N3LutGiZmAMXd7gU1uvw5eYG4HSQ==
+	t=1797949042;
+	b=EIy46N+DMx62nxQQe9S5URP/6+rBKSARNIGYLlBL6FJyMdRpEkZc4FC4P3AXleBhk4s/
+	 Och2zbcwQKWCZacIxYh+/eohLEcjlG+sMhoFFcTnxRhLkV7+kKirYEns+AokwqEyl6yYy
+	 6zPPKMw+bKh0SEa6dOZ48yK9feCvN8KYrtWtDek6Lsw8ih6rAUmz9Pb9/vzXBoTMs9cP8
+	 SZWldt/3EhSrqk/IAxittl+0Ik3zT3EHcdsNKOFFRQblhDgDF3au4Cs3pS+tg+WU4Tr8J
+	 D7Ugg9XGPIuStPkj8F5AU1xZGP4/5xmZ+0mlngVxrvWO9ZOz1zhwTmMiRF1QPb7KcrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797949022;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=5rI8jQccNLpIRLGzRSlRTNbbTre3AM4r9FIG4Mz+KOI=;
-	b=vL6YXBIJJJ3acS2y2iFySMSEw2iIhm2wimZj9lNYQ+5CxdTTuonX1uUJD2/Gn+Ob4i0/
-	 Ox3iUS5KchKjSBfUc0wCwgfz6fY6arfCtWI6n8zNOe+9vVGuohPYN417WKde8Cd/kRTtL
-	 oUekfRv66dPa6EFezuEpjCp7e865rCHKj1frvf/7rqy2wMz9lyyih5GKYz0lD6L66Lu5y
-	 EibsNAQ9myuRpph90DoV+4iCNd6Ie5NmZZv/e5o67TrContaKQf1/jIK8zgW0zK5OiTw1
-	 FxnRNK0a7lAvgVlUllc9oRrldVtT/jqC4hqItRNujQrq63j8W104HjaEyOmyUI7LlUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797949042;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=kKkM0XxwqejX+X7g7I/errwG9ZpwEwdsd2CjRU8AyLI=;
+	b=tRLrPqtu77cMNR3TavbziEm4OCxHGW7T+v4KNGh7J8ex7SRE+Q7SZzSdOgXd3EstIQSv
+	 nTePRSZYa6ZEze0XE1UbJyIyoeisxgMqjDXWx8cJsW0vVsBIiSqx6pIyTEQB09efYwYCM
+	 ZfPI9oaNQT9t0QZhqcNC5r3O1xRJc4zZfsil/C3NoI2c2DaIFzaSn8Ni6lfiTJIE27ybD
+	 9YLKlsXW+w83GmnAXTN2xRR9tdcjQCOketI9wzuqmou+A7lCDFsX7zEMIUnbVADak8JPh
+	 h9JRZYDzAvIVGUHLUyq7gAITxpF6pt/Sj33QtmM4NIndB9O64nYOmyDDjLQl3V1s/wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EKIaSK22;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Jfy2un9I;
+	arc=none smtp.remote-ip=203.205.221.210
+Received: from out203-205-221-210.mail.qq.com (out203-205-221-210.mail.qq.com [203.205.221.210])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94159606A31A;
-	Tue, 22 Dec 2026 14:17:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94159606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 061DC606A31A;
+	Tue, 22 Dec 2026 14:17:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 061DC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EKIaSK22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=5rI8jQccNLpIRLGzRSlRTNbbTre3AM4r9FIG4Mz+KOI=; b=EKIaSK226iIZDOIi0KvaaKBQX+
-	u2iLYjSTqWuzmeEVJxCQxIymT/0xtwKajVOVqyvVDbfOQlLTWCos4sT13Eii5NSqLEIF8P+ZGyIoM
-	rhGQztUREO0C+kUgYhkKbFX9s2KFW8huXrIlx8TZfF/ZDvRu8YkI5XtX6fZm2wWL21d1fo2wYmWlA
-	SvQYb3Dzqt5RhJP1Zje9LYqdj0rWURS34i/Zg6gHTbQNnZr3y8deb9pMWDtD1nJR/fAnPEMZdUGAe
-	tWvmJSVO6CnfQrFCPgn89hZ8Aar2cE+e+mayKJGneZKHCIBLic4Ppw5zpHcIesUZmvJuP2laSNr7z
-	oAgNaR7w==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg0fj-0000000AqA2-3ul6;
-	Tue, 22 Dec 2026 14:17:00 +0000
-Date: Tue, 22 Dec 2026 09:16:52 -0500
-From: "Liam R . Howlett" <liam@infradead.org>
-To: Alexander Potapenko <glider@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Andrew Ballance <andrewjballance@gmail.com>, 
-	maple-tree@lists.infradead.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] maple_tree: fix out-of-bounds read in node_finalise()
-Message-ID: <fv3ethbtzofpzjjj53irztzfs3y5zbtiuuxohkr5fgxl3x5fvz@z7flirmwwmld>
-References: <20261220134402.1021531-1-glider@google.com>
- <oftmq5smv5qvrypgpuwquhlaatiomsl4qyhmfmsrimhqcvfphl@patxtuwrpep2>
- <CAG_fn=W6tFYVY_MJjDf6MYU8ZQJ1XsgBgm1Uqg4Gu8n+TKNGnA@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Jfy2un9I
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797949036; bh=kKkM0XxwqejX+X7g7I/errwG9ZpwEwdsd2CjRU8AyLI=;
+	h=From:To:Cc:Subject:Date;
+	b=Jfy2un9IUhIpifu2T1isOXSRflgLxQNm7Pg927DS0pOg0aTh23dQTVvOAgi6XS4WC
+	 SKSSUy5JSbvbYzqwLyy8I3ud75JpRWWhBxQEbrGqE0Dsy7c2QdmJ3iMGe6YiMJtnyQ
+	 4TfRqOdv+r5mbS2gd/8dsazILj8jVpomYeX9Oy40=
+Received: from server36.. ([2001:da8:b000:6213:a00f:43e9:a344:9fa6])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id 44D80CCC; Tue, 22 Dec 2026 22:17:13 +0800
+X-QQ-mid: xmsmtpt1797949033t7ycg0glh
+Message-ID: <tencent_567FF1E7BADB5A499E9CFD7884ABD0024106@qq.com>
+X-QQ-XMAILINFO: MDbayGdXPuoeaOtqbwSIIQPsO/sMOVMXtkvK4X4V3CZAFbvLZArYxk5sESDlkc
+	 t3tIys9/TdZYvhq3S2D8NdJKLY4dzCvjpsDmEN6RfL+OVCz9qXlVsVmMiyX6nBVd1V9A/7h9Yew9
+	 U/ljSKKF87a6rKFrRbekapaz36ZUlDgFPQIGk7s6v/fvxsvm1TKgU/nqVcKqrChPBeu03FpyxNlo
+	 VkibgyEbS9pY8XFsYb7oZR0u1RSzyaWF/I6xcuCTXsWdx/Lxjfhl1sFuOZ/d5A2MjgS5SgeBwx8j
+	 XGRBwYsHUXbLB4hSOmHcQEcEbBDwPFUAn58iSm9JNRbcjNb021C46nGrIdSigR7pni7uPpDJbFBJ
+	 5FI3XrmFXlxMZ0SC0zEhrOEntMZFSgylnVx/SHtJbHJVjAA3EhcyQ5SEp1ZO0Vyup1dOzIaHrTgV
+	 aezwF+aJRR3DUYJUCHmcNVa/wQ+sCWTPW4gBHEatNVKdaxLhdDhb+8C04APg2iFsn79bGJ+9vTfL
+	 S9DQMNdD5LlurCi7bMXpPPHFq8DoKu1RMRpKisjXqTgRo9sHoWKbXfw2i7tefDAP3T9dpKH0oLmW
+	 xwLbhHMHWIaNUxY+/5tM3gu9oFq51OJSxpHmnk2r9gC8ED9qXzCDwqyDkVma7cYywvZvLmA+hAaG
+	 xoh1VMYEA+lghCIGmh95Iumyp6OkZCQNkdNR92hj5HkUZ0QOIAT0Yap9zSwTHgd0bYcPTnykWqHM
+	 zY0tY1XxtqotNpVq5r70sDHvNz1guXqYAOcuWQY0QBbqaDgig4vEg1O76oDNu6XMkyHY08sJFoY+
+	 8xpJMzcuCO4ckRtKVvP+w7o6x34dhfruX/+Y9qftw0G7ugucgS/cGVlM/Jq7nxXZKt1O0XtD386k
+	 1SRWdWvv71sTHy4RKk446mgojFQUnUBtF6YW5angb1CIlNzzgEPa/3sR+F5m61Elh8hiwl2I8qMZ
+	 tUtmh9NTGUnLCqGJJGvmsfvT+JfS4iQu0Ln5FoWhT9JuKaIuS0zSCXJI/XVTY6wgMvaqJ7h7tcLY
+	 +A/c2aJqJqlavYg5H6fMvCFmpNUZhFSVOMEjgnlN3q4R+LG4tmLahS7cRbLqk1+epEXYrAHhLZMs
+	 tzu7efnDTbjnBEQIB0syNVvPLSbA==
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: Syh-Xiong <1850029304@qq.com>
+To: brauner@kernel.org,
+	ptikhomirov@virtuozzo.com
+Cc: alexander@mihalicyn.com,
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Syh-Xiong <1850029304@qq.com>
+Subject: [PATCH] nsproxy: fix pidfd setns() TOCTOU between access check and snapshot
+Date: Tue, 22 Dec 2026 22:17:11 +0800
+X-OQ-MSGID: <20261222141711.1392721-1-1850029304@qq.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,27 +80,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAG_fn=W6tFYVY_MJjDf6MYU8ZQJ1XsgBgm1Uqg4Gu8n+TKNGnA@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On 26/12/22 09:57AM, Alexander Potapenko wrote:
-> > I have the same fix in my branch.
-> >
-> > This does not affect any user - it is benign, as you stated in your
-> > description.  So we shouldn't be sending it to stable.
-> >
-> > My patch also changes the kernel doc to make it clean what end
-> > represents.
-> >
-> > I've been holding off sending out unnecessary fixes until after the
-> > holidays but this is the second one of my fixes that has been sent out
-> > recently.
-> 
-> Cool, thanks for taking care of it!
-> 
+validate_nsset() checks access to the target task with
+ptrace_may_access() and then snapshots the target's nsproxy, active pid
+namespace, and credential user namespace. These operations are not
+atomic:
 
-Thanks for reporting it.  I added you to the patch I sent as a reporter.
+- ptrace_may_access() only holds task_lock() for the duration of the
+  check. The target task can concurrently exec(), setns(), unshare(),
+  change credentials, or transition its LSM credentials between the
+  check and the snapshot.
+- nsproxy is sampled under task_lock(), while cred->user_ns and the
+  active pid namespace are read afterwards under RCU only. Credentials
+  and nsproxy can change independently, so the resulting namespace set
+  may combine state from different points in time.
+- pid_task(pid, PIDTYPE_PID) can return a different task if a non-leader
+  thread executes and takes over the thread-group PID in de_thread().
 
-Cheers,
-Liam
+As a result, the permission check may apply to a stale target state and
+the namespaces installed by commit_nsset() may never have belonged to
+the task state that was checked.
+
+Fix this by pinning the target's cred, nsproxy and active pid namespace
+before the access check, using the pinned credentials as the source of
+the user namespace, and verifying after ptrace_may_access() that the
+pinned objects are still the current state of the task. The pinned
+objects are immutable and cannot be recycled while references are held,
+so pointer identity proves that the check and the installation refer to
+the same task state. If a concurrent change is detected, fail with
+-EAGAIN so callers can retry against the new state.
+
+Fixes: 303cc571d107 ("nsproxy: attach to namespaces via pidfds")
+Signed-off-by: Syh-Xiong <1850029304@qq.com>
+---
+ kernel/nsproxy.c | 40 ++++++++++++++++++++++++++++++----------
+ 1 file changed, 30 insertions(+), 10 deletions(-)
+
+diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
+index 2dcf105e8ee2..2b2746cfd33f 100644
+--- a/kernel/nsproxy.c
++++ b/kernel/nsproxy.c
+@@ -14,6 +14,7 @@
+ #include <linux/nsproxy.h>
+ #include <linux/ns/ns_common_types.h>
+ #include <linux/init_task.h>
++#include <linux/cred.h>
+ #include <linux/mnt_namespace.h>
+ #include <linux/utsname.h>
+ #include <linux/pid_namespace.h>
+@@ -409,6 +410,7 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+ 	struct pid_namespace *pid_ns = NULL;
+ 	struct nsproxy *nsp;
+ 	struct task_struct *tsk;
++	const struct cred *cred;
+ 
+ 	/* Take a "snapshot" of the target task's namespaces. */
+ 	rcu_read_lock();
+@@ -418,11 +420,6 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+ 		return -ESRCH;
+ 	}
+ 
+-	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
+-		rcu_read_unlock();
+-		return -EPERM;
+-	}
+-
+ 	task_lock(tsk);
+ 	nsp = tsk->nsproxy;
+ 	if (nsp)
+@@ -433,13 +430,14 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+ 		return -ESRCH;
+ 	}
+ 
++	cred = get_task_cred(tsk);
++
+ #ifdef CONFIG_PID_NS
+ 	if (flags & CLONE_NEWPID) {
+ 		pid_ns = task_active_pid_ns(tsk);
+ 		if (unlikely(!pid_ns)) {
+-			rcu_read_unlock();
+ 			ret = -ESRCH;
+-			goto out;
++			goto out_unlock;
+ 		}
+ 		get_pid_ns(pid_ns);
+ 	}
+@@ -447,8 +445,26 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+ 
+ #ifdef CONFIG_USER_NS
+ 	if (flags & CLONE_NEWUSER)
+-		user_ns = get_user_ns(__task_cred(tsk)->user_ns);
++		user_ns = get_user_ns(cred->user_ns);
+ #endif
++	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
++		ret = -EPERM;
++		goto out_unlock;
++	}
++#ifdef CONFIG_PID_NS
++	if ((flags & CLONE_NEWPID) &&
++	    task_active_pid_ns(tsk) != pid_ns) {
++		ret = -EAGAIN;
++		goto out_unlock;
++	}
++#endif
++
++	if (pid_task(pid, PIDTYPE_PID) != tsk ||
++	    READ_ONCE(tsk->nsproxy) != nsp ||
++	    __task_cred(tsk) != cred) {
++		ret = -EAGAIN;
++		goto out_unlock;
++	}
+ 	rcu_read_unlock();
+ 
+ 	/*
+@@ -522,11 +538,15 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+ out:
+ 	if (pid_ns)
+ 		put_pid_ns(pid_ns);
+-	if (nsp)
+-		put_nsproxy(nsp);
++	put_nsproxy(nsp);
++	put_cred(cred);
+ 	put_user_ns(user_ns);
+ 
+ 	return ret;
++
++out_unlock:
++	rcu_read_unlock();
++	goto out;
+ }
+ 
+ /*
+-- 
+2.34.1
+
