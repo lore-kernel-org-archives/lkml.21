@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797899171;
-	b=5XnOQNWJzBs2P+6Rcq8yljCj4bTIPpVimWZE3dG2MaXzDptFEE7IWfuYWIz39vwSf7Sm
-	 QSINsToPdKeBEZeVv1YXUVMIW6XOlsP48kesr11NDJzy2VqWlfX3vBy1TolaXcWuacVLe
-	 Hzn0ZnP+FEPznANzFl1SorNS7o3Amn0ukBAvbieP33PNEG8jg1FA47Izk8JqfMBMwsbCb
-	 J+zk3V82h5mpVBcXH2NcaNgrGejRm1AVtPv64R7D+GIkm/y9COE87OVt8AT4fCp7W4Iqg
-	 zwcXnxiB8+tfNUMYbT19T8gi0Ed2O2uinQrEC1pBgDuCkUMhTjzLXaC23lgwxYed1eQ==
+	t=1797899225;
+	b=bC0orIp91MKJowDIfZJrMeAT+EmuVnxArEGCJCsjUSIsMdpi2QzN145Chk8xVyJcGw6g
+	 2Qn8XD5cAfQRClsKCKk6uQG6GTYClRkJWyUvdZBJvwnwYxd1XKditrDwtHiSpKXWgffAn
+	 7/hH3wFsoDATHevJmxnFSJ4MawRb4u6Or89T/jnJmyGDcs0EaW6b1v8XuPIdF8spBHJ07
+	 DA9f+duPU0vLlY95KbKppf0t8tBV07M64THXEAR8klm/TK/qsVS+e4cnUoHFwFT/dq2hi
+	 QKMBj36D/IFHheHztbBLXTCEl1BWq+ybeU7j2Ia+U/gvGgY3mZryKofL6aLQST/K9tA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797899171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797899225;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mz3g7hL7udwzoTkTgLjEK3uvRmsH0RVXkyjSWwVxzAs=;
-	b=TBP1byreuAUUWb5Gm4yEiMdlRDO8xgoPqlOEfEPeErMP4bdZ7e60tbN3hN9Y98FA4om0
-	 9CkCW03oTGa7rhoartIp7/bZfrrCBG7Fclj3JLk14F7IEYnVirGlnBuYT1aAelpZahRih
-	 GBHQi+oqhyL4+iR6WbLYu9vylCpnsGNaVY9ITRawXB2JLMruC/Pwa9QySEWcH1fOwZxlJ
-	 0QUvv3PXi1RdfsZfSgOoDeRFyXla+BU8+IeZEcWyjKXzeXHgSznbie0OrdeQECwTeX0Cm
-	 kc6e6o78C1zKuPtYAVOOaqp/a0Fm6WV1IEpJt2PhzWCAImfMPuN+iD1vA66VjXTVZSQ==
+	bh=5hMvmxTUBTcJqXRjba31dwIhoaWRs6GBlgtxpffeevc=;
+	b=VXf+osnA5DyYrQXwsAHQ4olX5VCIeFYRHrtZntFOhmGXV1gR02bN2aEWIJGAw8EJyEWk
+	 ZyaSc5KTyzmFj4Yfse8uB5umjoMufwGOj3RLN627KlJ0czkQ8Xuh6C/fU+B2ZAG6R0QJp
+	 HAhWkrwWXTGxjQ7TE7Z7OCoceVjWQg3q0AODF1Ld/Bo73vwOft8QO00mvVGQ3iP1X+lOp
+	 GqYxxaobF5+v8jtGarSYKjAuleLcN9YxgWD3A9+5KQWc85MOxrieDw/oJ0wfY8WG9vhVA
+	 UWGacmW1kh0bKS3QgrytOd0AXabk+BvH0tZUUoFQqaoB62v1nQFliWfjWu33dM+qaOw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7nwauWC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=To1RU+TZ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC41860A6F77;
-	Tue, 22 Dec 2026 00:26:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 487C0606A334;
+	Tue, 22 Dec 2026 00:27:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7nwauWC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=To1RU+TZ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797899171;
-	b=U6JX/yoFVvWP+QwPG78X8423i44R0wxzF7kSv/VdfSbn4bRT28M8b8Kj0PdSQWU+txFI
-	 Aav+AcRp1FQpUAFLqLDKQ511UkiumQNNYKEeeTGy1hCmCchuvo75gim1mBUX1CG8K68Me
-	 Wka35pl91or6o+OARU8xgU1vEOg+7V5XkpBKzwegoWOS0dTO6nU1PGYcknRTENcCwEbRI
-	 79e5zzuT31cQj3GYDyTRK2QNX+M+ei75G2pPZRRyeWi9XA/UoJMTK6Sa/eIF9NZQ2xGc0
-	 gz0TesckCl1g2tLEjtI5akhANMW3Xoz+exKplXuRZ2v6xeK8EaF3bFEvantXSHfEU0w==
+	t=1797899225;
+	b=MzlmPyA7W8YtL7s/CITvjZpnX4YmA1RNBTpdwSPwAI/VbLmdKVQ0ZceIPOq+OkwlBIkn
+	 U+QnTQDr6LzIM9Z84eNBU9+kKOXysfVGta6/C4ScKNZ0UquRAM1VkdtKTBx8DeeRwSztE
+	 fe6hdfoxp4Is5gqmRbu34QijjOXKHVvSsuD82iyNErtKOtENXqoi+ndFeJBLuXXHmG3W4
+	 wcEZ4TXqKl1yL7/9kIJxsAMTX8H8gFPDULvHzL46bU0dbQaQpU9fsJ6XqCzfAVdhkKVjC
+	 Y72QCpo4mrg7ybr4hlT7aNiYygMxdFR4EePolEpEC0vCsPwMcuqD2jI65HXSUq+oiaQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797899171;
+	c=relaxed/relaxed; t=1797899225;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mz3g7hL7udwzoTkTgLjEK3uvRmsH0RVXkyjSWwVxzAs=;
-	b=hgBM2oRZAVyS2uDU8BlLPO4nw0xwOHUZWjJpJwL8icH7sVnAkjvXUmRQM8Tg9hOYoqPQ
-	 fPayaD5jDkSZBLA31CrR193ODDE0n0tiWaU/4zp8XMlAs79ORci1DHE4xCSw3NDf8ET3z
-	 yUyDhfjqHsTinqMGmwnyXT0IvKdYBq9MqT1ouXzcC6feA6PfmxWHfQsBwZeoR+ejCGFfN
-	 Nz9S5fxhNHWG4NmsEqoLW/oRC81gLYBodcIIwY7Oe2xahMWILa818z77IuOEkAXvA+SId
-	 8egtJ39nT1hJ2rAnlm2P7B45jcvAfIkHj9NnFKCjL3Gq7p8jfr2Iy8Sfli51hEITzIQ==
+	bh=5hMvmxTUBTcJqXRjba31dwIhoaWRs6GBlgtxpffeevc=;
+	b=P8J2ej7j36KH5wJWZg+QivlgU4ZWzuTmsTEOI5hyHKY+7lTCSIqeXMrpKmWHhlyRMjSC
+	 1ZnAVRs+XA5Oz8qB7lCkoB7qwef/6HHz8ZuTv7IdN5je+Km5lZnMUJu+czan5ssCJWih8
+	 9mnwK4n5KUWIf/F+6qB61ghPV3v3gF90u0ux/ml5J3OcKxMmkxb1Hc/trdOO/yQUTen/V
+	 R7r16Rl/s4jYUMlvLtF03MoC3yLgDtnxuaCdzcKeTiH2jQcEb7MaFlQblygHYXC0DLwAU
+	 AUEbelXNROxK3hb4/wSBUZJMd8VWNOZUrlB5+T8aqJ87zwmO6YBKaSb5yYfBzBCMGPg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E3BBF1F00AEB;
-	Tue, 22 Dec 2026 00:25:59 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1922B1F000DA;
+	Tue, 22 Dec 2026 00:27:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797899171;
-	bh=mz3g7hL7udwzoTkTgLjEK3uvRmsH0RVXkyjSWwVxzAs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=b7nwauWCLqxDJJjnIKn2ooHd0+bvVpyvD5DAAM6VHCC/jb8OCebceQMVFbuigh9s5
-	 c3OwSGUBpQMOU9Rl8lrbfm3y8b9D2pOpO1f3A3jXIGMHiGO05+Ha6111ev+raSb0V1
-	 MqkEJfslvuGKlAeNoJMisrGloPqnq/odtiBICMiAVkEOKZgsBzLFNSaEPVgQ/2HBVh
-	 GPTptOeY4sg2RM4VKT98YDdpQnMAo9LT1kkK5BwQdnZ10myqHxqFXhW/yhOXY5CQlv
-	 3Wh9yDEXN20oBMLbYQlID4Xxw+Yalp/uXexdJskGWmeoB1zjbdIR8/1gbPP/JaKqkN
-	 X22oOqIYy4MEg==
+	s=k20260515; t=1797899225;
+	bh=5hMvmxTUBTcJqXRjba31dwIhoaWRs6GBlgtxpffeevc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=To1RU+TZQYgQ2GvJAHCyE0Q9AYU1AsXFUBjOtZfaZZvAN/k7H+KkZzIUNeTln2HgX
+	 gshA6LM8h9BY3YeAYejsj3XTKTooroshr9WRglu8fdEzAx7mn+iClo7qRin/47fw1B
+	 2hGioy3nvB3CLaVvD7MkCqpe2gXRwxkLqaDjxF2WBqxi3jUOhldLYNQXXHz5+Eq5tU
+	 pq8GuQRu5Tf9FpSMKZxEQEsRBQrMRA4W4ccFPgjFlIWelNN9rC9ikoLHMr/51uTly6
+	 B+ob4MQvy6LgDeNn3JYnYGSDOjx5iTHD/IhdpP0ETdm69d2gVjz4MvNxw9pC625+Qd
+	 tSPRLoNWGygxA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 15DE956591;
-	Tue, 22 Dec 2026 00:25:59 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Tue, 22 Dec 2026 01:26:05 +0100
-Subject: [PATCH v13 16/22] ntfs: write through the page cache when direct
- I/O hits a hole
+	by lkml.kernel.org (Postfix) with ESMTP id 9C94A5656E;
+	Tue, 22 Dec 2026 00:27:03 +0000 (UTC)
+From: Jez Ng via B4 Relay <devnull+jez.sfcompute.com@kernel.org>
+Date: Tue, 22 Dec 2026 00:27:03 +0000
+Subject: [PATCH v2] thermal: intel: hfi: Disable HFI left enabled by a
+ previous kernel
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,415 +84,233 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-b4-ntfs-delalloc-fixes-v13-16-6c1c5ef47a43@proton.me>
-References: <20261222-b4-ntfs-delalloc-fixes-v13-0-6c1c5ef47a43@proton.me>
-In-Reply-To: <20261222-b4-ntfs-delalloc-fixes-v13-0-6c1c5ef47a43@proton.me>
-To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Baolin Liu <liubaolin12138@163.com>
-Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
- "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
- stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=14678;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=oSOoy/sIFAot22gtQxSVgi9AQvlsxOiuVrn0uwEU8Pc=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzNwxP/pN39p+X/Vau4pj+zZU+o/xLBzod3q66eOsqV0
- 1R5KFSwo5SFQYyLQVZMkaXj/40Qn5Bvn5bFafXBzGFlAhnCwMUpABOZtYbhn0LE/elGP3cWzTGb
- Kd5U0zZ5fc4exX0JS9sndLQF5hU6TWb4p5X37K3Trfhrpj2JhRMnzUzPs18fs+X7xoPXFUMm+Pz
- S5wEA
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
+Message-Id: <20261222-hfi-kexec-v2-1-beb4b65626f3@sfcompute.com>
+X-B4-Tracking: v=1; b=H4sIANbDKWsC/02Nyw6CMBBFf4XM2ppSy0NW/odhYctURiMlbSEY0
+ n+3YExc3Zzk5NwVPDpCD022gsOZPNkhgThkoPvbcEdGXWIQXJQ5FxXrDbEnLqgZVlqqyhS1VAj
+ JHx0aWvbWtf2yn9QDddgCm9GTD9a997M537xft/7rzjnj7FyU4iQ7bZRQF2+0fY1TwGNaaGOMH
+ 9zVwHW4AAAA
+X-Change-ID: 20261027-hfi-kexec-e7c4b7f584be
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, 
+ Ricardo Neri <ricardo.neri-calderon@linux.intel.com>, 
+ Len Brown <len.brown@intel.com>, 
+ Stanislaw Gruszka <stanislaw.gruszka@linux.intel.com>
+Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, 
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Jez Ng <jez@sfcompute.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797899223; l=8551;
+ i=jez@sfcompute.com; s=20261027; h=from:subject:message-id;
+ bh=p1kRwbPkEI2ZhkLxnyu3TVklMLfd7mwZVmaXKLEHJro=;
+ b=/55jQgNleaCek0OHQRb3XMHgTFRLzt6zMkFCLfBRpirr0pl0t/A989y1dUleX7xGYM8C/Lz3Z
+ abwVoy2o8mJCS8OQ/I+Nz+PjPQUqKe924xvH/hPi7RCVuRUKhaI0UMK
+X-Developer-Key: i=jez@sfcompute.com; a=ed25519;
+ pk=e8QxvBomwv96udVoo4EZvgPDtnl1YbPysb3vNdKi8JA=
+X-Endpoint-Received: by B4 Relay for jez@sfcompute.com/20261027 with
+ auth_id=1337
+X-Original-From: Jez Ng <jez@sfcompute.com>
+Reply-To: jez@sfcompute.com
 Content-Transfer-Encoding: 7bit
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+From: Jez Ng <jez@sfcompute.com>
 
-A direct I/O write into a hole allocates the clusters
-in ntfs_write_da_iomap_begin_non_resident(): ntfs_attr_map_cluster()
-puts the new cluster numbers into the runlist, and the data reaches them
-only when the bios complete. Buffered reads that do not take the inode
-lock (page faults, splice()), and any read once an asynchronous write
-has dropped it, map the new clusters in that window and read what they
-held before, data of deleted files. The partial clusters at the start
-and the end of the write are zeroed on disk only after the runlist shows
-them, which opens the same window for the parts the write does
-not cover; a reader can leave the old data in the page cache there.
-initialized_size covers the write before it is issued, so appending
-writes are affected as well.
+Since commit b33f3d2677b8 ("thermal: intel: hfi: Enable HFI only when
+required"), the kernel only programs HFI when a thermal netlink client
+subscribes to events. Before that, the first CPU of each package to come
+online wrote a fresh table address and enabled HFI, which replaced any
+setup a previous kernel left behind.
 
-Reproducer: fill the free space of a volume with a marker pattern and
-delete it, create a sparse file, and fill its holes with O_DIRECT writes
-while other processes read the clusters being written through new
-mappings and splice() after dropping the page cache. The marker shows
-up within the first two writes, with 4 KiB and with 64 KiB clusters.
+Now, if the previous kernel left HFI enabled, for example across kexec,
+nothing touches it. Hardware keeps writing updates into the previous
+kernel's table, which is free memory in this kernel and can be allocated
+for anything. On dual-socket Sapphire Rapids systems kexec'ing from a 6.1
+kernel into 7.0, these writes corrupted the inode hash table and caused
+oopses in find_inode_fast().
 
-NTFS has no unwritten extents to hide the clusters until the data
-is there, so do what ext2 and gfs2 do: ->iomap_begin() returns -ENOTBLK
-for a hole instead of allocating, and ntfs_dio_write_iter() writes
-the rest of the request through the page cache with delayed allocation.
-That fallback was not reached before, and it had two bugs: it wrote back
-the wrong range, and when the buffered write failed it lost the bytes
-direct I/O had written. Return what both parts wrote, and write back
-and drop the whole edge clusters, which the buffered write zeroed
-in the page cache where it does not cover them. The fallback clears
-IOCB_DIRECT for the buffered write; set it again afterwards, so that
-the rollback of a failed write still writes back what it zeroes
-for direct reads.
-A NOWAIT write checks its whole range before the first mapping and gets
--EAGAIN when the range has a hole, since -ENOTBLK would make iomap wait
-for the bios it has already submitted. Overwrites of allocated clusters
-stay direct.
+Disable stale HFI first thing in intel_init_thermal(), which runs at CPU
+identify time: from start_kernel() for the boot CPU (SYSTEM_BOOTING) and
+from smp_init() for APs (SYSTEM_SCHEDULING). This also covers kernels
+built with CONFIG_INTEL_HFI_THERMAL=n. Since intel_init_thermal() also
+runs on post-boot CPU hotplug and resume, skip the check once
+system_state >= SYSTEM_RUNNING when CONFIG_INTEL_HFI_THERMAL is enabled
+so an incoming CPU does not disable an active HFI instance.
 
-A direct write that starts at or past the end of the file also stays
-direct, since the sizes can hide its clusters: raise initialized_size
-and i_size in ->end_io(), after the data is on disk, instead of before
-the write. This also covers clusters that were allocated before.
+A package with no CPU online at boot (e.g. with maxcpus= or nr_cpus=)
+keeps writing to the previous kernel's table until one of its CPUs comes
+online later. Keep a check in intel_hfi_online() to catch such a package
+when it first comes online; with the earlier check in
+intel_init_thermal(), that is the only case where intel_hfi_online() can
+find HFI enabled. Log a warning mentioning potential memory corruption in
+both paths, since writes may already have occurred. Only the previous
+kernel's syscore shutdown callback (commit 437ce3015e51 ("thermal: intel:
+hfi: Disable HFI on shutdown and kexec")) protects the window before a
+CPU in the package comes online; this covers previous kernels that do
+not.
 
-Direct I/O also still allocates the clusters of a delalloc run whose
-folios are gone (writeback failed to allocate it). Zero them on disk
-before the runlist shows them, like a write fault does, instead
-of zeroing only the partial clusters at the edges after they are mapped.
+If a thermal netlink client subscribes later, HFI is re-enabled with this
+kernel's table on processors that honor subsequent writes to
+MSR_IA32_HW_FEEDBACK_PTR (some processors ignore writes after the first
+one following reset and keep writing to the initial table).
 
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+Also update the kernel-doc of intel_hfi_online(), which still described
+it as always enabling HFI.
+
+Fixes: b33f3d2677b8 ("thermal: intel: hfi: Enable HFI only when required")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+Suggested-by: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
+Signed-off-by: Jez Ng <jez@sfcompute.com>
 ---
- fs/ntfs/attrib.c |   3 +-
- fs/ntfs/file.c   | 115 +++++++++++++++++++++++++++++++++++++++++++++----------
- fs/ntfs/iomap.c  |  91 +++++++++++++++++++++++++++++++------------
- 3 files changed, 162 insertions(+), 47 deletions(-)
+Changes in v2:
+- Rebase onto linux-pm/linux-next (7161004595a7) and drop patch 1 (applied
+  as commit 437ce3015e51).
+- Disable stale HFI early in intel_init_thermal() (guarded by
+  system_state >= SYSTEM_RUNNING when CONFIG_INTEL_HFI_THERMAL=y), keeping
+  the intel_hfi_online() check only for packages with no CPU online at
+  boot (e.g. maxcpus=/nr_cpus=).
+- Change pr_info() to pr_warn() mentioning potential memory corruption.
+- Qualify the re-enable sentence in the changelog for CPUs that ignore
+  subsequent writes to MSR_IA32_HW_FEEDBACK_PTR.
+- Retested on dual-socket Sapphire Rapids (Xeon Platinum 8462Y+, family 6
+  model 143 stepping 8, microcode 0x2b000650):
+  - Normal kexec from unpatched 7.0: stale HFI disabled on CPU 0 at 6.29s
+    and CPU 32 during smp_init() before 6.44s (ahead of ACPI init at
+    9.50s); post-boot CPU 1 offline/online left active HFI enabled.
+  - Kexec with maxcpus=1: CPU 0 disabled package 0 in intel_init_thermal();
+    post-boot online of CPU 32 hit the intel_hfi_online() fallback for
+    package 1.
+  - Verified on the same host that subsequent MSR_IA32_HW_FEEDBACK_PTR
+    writes are honored across two distinct mlocked pages (after clearing
+    HFI_UPDATED, hardware wrote fresh tables to each new address and left
+    prior pages untouched).
+- Link to v1: https://patch.msgid.link/20261028-hfi-kexec-v1-0-956234dcfb2b@sfcompute.com
 
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 92a66dabe24..2e41707373c 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -5513,6 +5513,7 @@ int __ntfs_attr_truncate_vfs(struct ntfs_inode *ni, const s64 newsize,
- 	return err;
+The v2 edits, testing, and changelog updates were done via Claude Code
+(Gemini 4 Neon), and I reviewed all of it.
+---
+ drivers/thermal/intel/intel_hfi.c   | 26 +++++++++++++++++++-------
+ drivers/thermal/intel/intel_hfi.h   |  4 ++++
+ drivers/thermal/intel/therm_throt.c | 27 +++++++++++++++++++++++++++
+ 3 files changed, 50 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/thermal/intel/intel_hfi.c b/drivers/thermal/intel/intel_hfi.c
+index ddecb2901ac3..651abd8b8797 100644
+--- a/drivers/thermal/intel/intel_hfi.c
++++ b/drivers/thermal/intel/intel_hfi.c
+@@ -51,7 +51,6 @@
+ 
+ /* Hardware Feedback Interface MSR configuration bits */
+ #define HW_FEEDBACK_PTR_VALID_BIT		BIT(0)
+-#define HW_FEEDBACK_CONFIG_HFI_ENABLE_BIT	BIT(0)
+ 
+ /* CPUID detection and enumeration definitions for HFI */
+ 
+@@ -418,13 +417,15 @@ static bool hfi_disable_if_enabled(void)
  }
  
-+/* The caller updates i_size. */
- int ntfs_attr_expand_locked(struct ntfs_inode *ni, const s64 newsize,
- 			    const s64 prealloc_size,
- 			   struct ntfs_inode *locked_ni)
-@@ -5553,8 +5554,6 @@ int ntfs_attr_expand_locked(struct ntfs_inode *ni, const s64 newsize,
- 		err = ntfs_resident_attr_resize(ni, newsize, prealloc_size,
- 						NVolDisableSparse(ni->vol) ?
- 						HOLES_NO : HOLES_OK);
--	if (!err)
--		i_size_write(VFS_I(ni), newsize);
- 	ntfs_debug("Return status %d\n", err);
- 	return err;
- }
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 5a430d681b8..198ae9b5d7e 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -775,6 +775,26 @@ static int ntfs_file_write_dio_end_io(struct kiocb *iocb, ssize_t size,
- 		return error;
+ /**
+- * intel_hfi_online() - Enable HFI on @cpu
+- * @cpu:	CPU in which the HFI will be enabled
++ * intel_hfi_online() - Set up HFI on @cpu
++ * @cpu:	CPU that is coming online
+  *
+- * Enable the HFI to be used in @cpu. The HFI is enabled at the package
+- * level. The first CPU in the package to come online does the full HFI
+- * initialization. Subsequent CPUs will just link themselves to the HFI
+- * instance of their package.
++ * The HFI is enabled at the package level. The first CPU in the package to
++ * come online does the full HFI initialization, including disabling HFI if a
++ * previous kernel left it enabled and no CPU in the package was online at
++ * boot. HFI is enabled only when there are thermal netlink clients.
++ * Subsequent CPUs will just link themselves to the HFI instance of their
++ * package.
+  *
+  * This function is called before enabling the thermal vector in the local APIC
+  * in order to ensure that @cpu has an associated HFI instance when it receives
+@@ -467,6 +468,17 @@ void intel_hfi_online(unsigned int cpu)
+ 	if (hfi_instance->hdr)
+ 		goto enable;
  
- 	if (size) {
-+		struct ntfs_inode *ni = NTFS_I(inode);
-+		loff_t end = iocb->ki_pos + size;
-+
-+		/*
-+		 * A direct append raises the sizes only now that its data is
-+		 * on disk, see ntfs_file_write_iter().  It waits for its I/O,
-+		 * so this is not a completion interrupt.
-+		 */
-+		if (end > ni->initialized_size) {
-+			struct ntfs_inode *mrec_ni = ntfs_base_inode(ni);
-+			int err;
-+
-+			lockdep_assert_held_write(&inode->i_rwsem);
-+			mutex_lock(&mrec_ni->mrec_lock);
-+			err = ntfs_attr_set_initialized_size(ni, end);
-+			mutex_unlock(&mrec_ni->mrec_lock);
-+			if (err)
-+				return err;
-+		}
-+
- 		if (i_size_read(inode) < iocb->ki_pos + size) {
- 			i_size_write(inode, iocb->ki_pos + size);
- 			if (ntfs_inode_is_named_stream(NTFS_I(inode)))
-@@ -792,6 +812,29 @@ static const struct iomap_dio_ops ntfs_write_dio_ops = {
- 	.end_io			= ntfs_file_write_dio_end_io,
- };
- 
-+/*
-+ * The rest of a direct append is written through the page cache: raise the
-+ * sizes that ntfs_file_write_iter() left for ->end_io() before the copy, as it
-+ * does for a buffered write.
-+ */
-+static int ntfs_dio_append_to_buffered(struct kiocb *iocb,
-+				       struct iov_iter *from)
-+{
-+	struct inode *vi = file_inode(iocb->ki_filp);
-+	loff_t end = iocb->ki_pos + iov_iter_count(from);
-+	int err;
-+
-+	if (i_size_read(vi) >= end)
-+		return 0;
-+
-+	filemap_invalidate_lock(vi->i_mapping);
-+	err = __ntfs_extend_initialized_size(vi, iocb->ki_pos, end);
-+	if (!err)
-+		i_size_write(vi, end);
-+	filemap_invalidate_unlock(vi->i_mapping);
-+	return err;
-+}
-+
- static ssize_t ntfs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
- 				   unsigned int dio_flags)
- {
-@@ -805,9 +848,11 @@ static ssize_t ntfs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
- 		goto out;
- 
- 	if (iov_iter_count(from)) {
--		loff_t offset, end;
-+		struct address_space *mapping = iocb->ki_filp->f_mapping;
-+		u32 cs = NTFS_I(file_inode(iocb->ki_filp))->vol->cluster_size;
-+		loff_t pos = iocb->ki_pos;
- 		ssize_t written;
--		int ret2;
-+		int err;
- 
- 		if (iocb->ki_flags & IOCB_NOWAIT) {
- 			if (!ret)
-@@ -815,7 +860,6 @@ static ssize_t ntfs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
- 			goto out;
- 		}
- 
--		offset = iocb->ki_pos;
- 		iocb->ki_flags &= ~IOCB_DIRECT;
- 
- 		/*
-@@ -824,23 +868,39 @@ static ssize_t ntfs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
- 		 */
- 		inode_dio_wait(file_inode(iocb->ki_filp));
- 
--		written = ntfs_file_buffered_write(iocb, from);
--		if (written < 0) {
--			ret = written;
--			goto out;
--		}
--
--		ret += written;
--		end = iocb->ki_pos + written - 1;
--		ret2 = filemap_write_and_wait_range(iocb->ki_filp->f_mapping,
--				offset, end);
--		if (ret2) {
--			ret = ret2;
--			goto out;
-+		written = ntfs_dio_append_to_buffered(iocb, from);
-+		if (!written)
-+			written = ntfs_file_buffered_write(iocb, from);
-+		/*
-+		 * Write the data back and drop it from the page cache, as
-+		 * direct_write_fallback() does, but with the whole edge
-+		 * clusters: the write zeroed the parts of them that it does
-+		 * not cover.
-+		 */
-+		if (written > 0) {
-+			loff_t start = round_down(pos, cs);
-+			loff_t end = round_up(iocb->ki_pos, cs) - 1;
-+
-+			err = filemap_write_and_wait_range(mapping, start, end);
-+			if (err) {
-+				iocb->ki_pos -= written;
-+				written = err;
-+			} else {
-+				invalidate_mapping_pages(mapping,
-+							 start >> PAGE_SHIFT,
-+							 end >> PAGE_SHIFT);
-+			}
- 		}
--		invalidate_mapping_pages(iocb->ki_filp->f_mapping,
--					 offset >> PAGE_SHIFT,
--					 end >> PAGE_SHIFT);
-+		/* What direct I/O wrote counts even when the rest failed. */
-+		if (written >= 0)
-+			ret += written;
-+		else if (!ret)
-+			ret = written;
-+		/*
-+		 * The caller's rollback writes back what it zeroes only for
-+		 * direct I/O, which a direct read would otherwise miss.
-+		 */
-+		iocb->ki_flags |= IOCB_DIRECT;
- 	}
- 
- out:
-@@ -1200,12 +1260,27 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	 * whose source may be a mapping of this file.
- 	 */
- 	if (end > old_data_size) {
-+		bool dio_append;
-+
- 		filemap_invalidate_lock(vi->i_mapping);
- 		ntfs_pagecache_zero_eof(vi, end);
- 		ret = ntfs_expand_for_write(ni, end);
-+		/*
-+		 * Nobody can read or fault in what a direct append writes until
-+		 * both sizes cover it, so it can allocate its clusters without
-+		 * zeroing them.  Raise the sizes only to its start, so that the
-+		 * gap it leaves is zeroed and written back, and leave the rest
-+		 * to ->end_io() after the I/O.
-+		 */
-+		dio_append = iocb->ki_flags & IOCB_DIRECT &&
-+			     NInoNonResident(ni) && !NInoCompressed(ni) &&
-+			     pos >= old_data_size;
-+		if (!ret)
-+			i_size_write(vi, dio_append ? pos : end);
- 		if (!ret && NInoNonResident(ni) && !NInoCompressed(ni) &&
- 		    end > old_init_size)
--			ret = __ntfs_extend_initialized_size(vi, pos, end);
-+			ret = __ntfs_extend_initialized_size(vi, pos,
-+						dio_append ? pos : end);
- 		filemap_invalidate_unlock(vi->i_mapping);
- 		if (ret < 0)
- 			goto out;
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index adbc593f4cc..04aec497964 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -742,6 +742,27 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
- /* Zero the clusters ->iomap_begin() allocates before mapping them. */
- #define	NTFS_IOMAP_FLAGS_ZERO_NEW	BIT(5)
- 
-+/*
-+ * Return true if clusters [vcn, end) of @ni are all allocated, false if a
-+ * hole, a delalloc run or a part of the runlist that is not mapped lies in
-+ * the range.
-+ */
-+static bool ntfs_range_is_allocated(struct ntfs_inode *ni, s64 vcn, s64 end)
-+{
-+	struct runlist_element *rl;
-+
-+	lockdep_assert_held(&ni->runlist.lock);
-+	rl = __ntfs_attr_find_vcn_nolock(&ni->runlist, vcn);
-+	if (IS_ERR(rl))
-+		return false;
-+	for (; vcn < end; rl++) {
-+		if (!rl->length || rl->lcn < 0)
-+			return false;
-+		vcn = rl->vcn + rl->length;
-+	}
-+	return true;
-+}
-+
- static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 		loff_t offset, loff_t length, unsigned int flags,
- 		struct iomap *iomap, int ntfs_iomap_flags)
-@@ -751,8 +772,8 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 			ntfs_base_inode(ni) : ni;
- 	struct ntfs_volume *vol = ni->vol;
- 	loff_t vcn_ofs, rl_length;
--	s64 vcn, start_lcn, lcn_count;
--	bool balloc = false, update_mp, zero_new;
-+	s64 vcn, end_vcn, start_lcn, lcn_count;
-+	bool balloc = false, update_mp, zero_new, dio_append = false;
- 	int err;
- 	s64 max_clu_count =
- 		ntfs_bytes_to_cluster(vol, round_up(length, vol->cluster_size));
-@@ -770,7 +791,36 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 	zero_new = (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
- 		    (offset | length) & vol->cluster_size_mask) ||
- 		   ntfs_iomap_flags & NTFS_IOMAP_FLAGS_ZERO_NEW;
 +	/*
-+	 * Direct I/O does not fill holes: the new clusters would be in the
-+	 * runlist, readable by buffered reads, page faults and splice(),
-+	 * before the data reaches them.  ntfs_dio_write_iter() writes the
-+	 * rest of the request through the page cache instead.  It can still
-+	 * allocate a delalloc run whose folios are gone (writeback failed to
-+	 * allocate it), so zero what it allocates before the runlist shows it.
-+	 * A direct append allocates its clusters: they are past the end of the
-+	 * file for readers until ->end_io() raises the sizes.
++	 * A previous kernel may have left HFI enabled across kexec.
++	 * intel_init_thermal() disables it on CPUs online at boot, so this
++	 * only catches a package that had no CPU online during boot (e.g.
++	 * with maxcpus= or nr_cpus=). Only the previous kernel's syscore
++	 * shutdown callback protects the time before that.
 +	 */
-+	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_DIO) {
-+		dio_append = round_down(offset, vol->cluster_size) >=
-+			     i_size_read(inode);
-+		zero_new = !dio_append;
-+	}
- 	down_write(&ni->runlist.lock);
-+	/*
-+	 * iomap submits the bios of each mapping before it asks for the next,
-+	 * so a NOWAIT write that met a hole after the first mapping would
-+	 * return -EAGAIN with that part written, and one that met a delalloc
-+	 * run would block to allocate it.  Check the whole range first.
-+	 */
-+	end_vcn = ntfs_bytes_to_cluster(vol, round_up(offset + length,
-+						      vol->cluster_size));
-+	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_DIO && flags & IOMAP_NOWAIT &&
-+	    !ntfs_range_is_allocated(ni, vcn, end_vcn)) {
-+		up_write(&ni->runlist.lock);
-+		mutex_unlock(&mrec_ni->mrec_lock);
-+		return -EAGAIN;
-+	}
++	if (hfi_disable_if_enabled())
++		pr_warn("HFI was enabled on package %u by a previous kernel; disabled it. Memory may be corrupted.\n",
++			pkg_id);
++
  	/*
- 	 * ntfs_writeback_range() checked the uncopied range under an earlier
- 	 * hold of this lock.  A write may have started since and made clusters
-@@ -785,11 +835,24 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 	}
- 	err = ntfs_attr_map_cluster(ni, vcn, &start_lcn, &lcn_count,
- 			max_clu_count, &balloc, update_mp,
--			ntfs_iomap_flags & NTFS_IOMAP_FLAGS_WRITEBACK, zero_new);
-+			ntfs_iomap_flags & (NTFS_IOMAP_FLAGS_WRITEBACK |
-+					    NTFS_IOMAP_FLAGS_DIO) && !dio_append,
-+			zero_new);
- 	up_write(&ni->runlist.lock);
- 	mutex_unlock(&mrec_ni->mrec_lock);
- 	if (err)
- 		return err;
+ 	 * Hardware is programmed with the physical address of the first page
+ 	 * frame of the table. Hence, the allocated memory must be page-aligned.
+diff --git a/drivers/thermal/intel/intel_hfi.h b/drivers/thermal/intel/intel_hfi.h
+index 325aa78b745c..6dfeec35e2d3 100644
+--- a/drivers/thermal/intel/intel_hfi.h
++++ b/drivers/thermal/intel/intel_hfi.h
+@@ -2,6 +2,10 @@
+ #ifndef _INTEL_HFI_H
+ #define _INTEL_HFI_H
+ 
++#include <linux/bits.h>
++
++#define HW_FEEDBACK_CONFIG_HFI_ENABLE_BIT	BIT(0)
++
+ #if defined(CONFIG_INTEL_HFI_THERMAL)
+ void __init intel_hfi_init(void);
+ void intel_hfi_online(unsigned int cpu);
+diff --git a/drivers/thermal/intel/therm_throt.c b/drivers/thermal/intel/therm_throt.c
+index 1688f6362f6f..6327b05e5d75 100644
+--- a/drivers/thermal/intel/therm_throt.c
++++ b/drivers/thermal/intel/therm_throt.c
+@@ -1382,12 +1382,39 @@ void __init therm_lvt_init(void)
+ 		lvtthmr_init = apic_read(APIC_LVTTHMR);
+ }
+ 
++static void intel_hfi_disable_stale(struct cpuinfo_x86 *c)
++{
++	u64 msr_val;
++
++	if (!cpu_has(c, X86_FEATURE_HFI))
++		return;
++
 +	/*
-+	 * ntfs_dio_write_iter() falls back to a buffered write, but not for
-+	 * an unaligned one, which iomap refuses for allocated clusters too.
-+	 * A NOWAIT write does not get here, the check above found the hole.
++	 * intel_init_thermal() also runs on post-boot CPU hotplug and resume.
++	 * Before SYSTEM_RUNNING (BSP in SYSTEM_BOOTING, APs in
++	 * SYSTEM_SCHEDULING), no netlink client can have enabled HFI.
 +	 */
-+	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_DIO && start_lcn == LCN_HOLE) {
-+		if ((offset | length) &
-+		    (bdev_logical_block_size(inode->i_sb->s_bdev) - 1))
-+			return -EINVAL;
-+		return -ENOTBLK;
-+	}
++	if (IS_ENABLED(CONFIG_INTEL_HFI_THERMAL) && system_state >= SYSTEM_RUNNING)
++		return;
++
++	rdmsrq(MSR_IA32_HW_FEEDBACK_CONFIG, msr_val);
++	if (!(msr_val & HW_FEEDBACK_CONFIG_HFI_ENABLE_BIT))
++		return;
++
++	wrmsrq(MSR_IA32_HW_FEEDBACK_CONFIG,
++	       msr_val & ~HW_FEEDBACK_CONFIG_HFI_ENABLE_BIT);
++	pr_warn("CPU%d: HFI was enabled by a previous kernel; disabled it. Memory may be corrupted.\n",
++		smp_processor_id());
++}
++
+ void intel_init_thermal(struct cpuinfo_x86 *c)
+ {
+ 	unsigned int cpu = smp_processor_id();
+ 	struct msr val;
+ 	int tm2 = 0;
  
- 	iomap->bdev = inode->i_sb->s_bdev;
- 	iomap->offset = offset;
-@@ -809,28 +872,6 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
++	intel_hfi_disable_stale(c);
++
+ 	if (!intel_thermal_supported(c))
+ 		return;
  
- 	iomap->addr = ntfs_cluster_to_bytes(vol, start_lcn) + vcn_ofs;
- 
--	if (balloc == true) {
--		if (flags & IOMAP_DIRECT) {
--			loff_t end = offset + length;
--
--			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
--					end < ni->initialized_size))
--				err = ntfs_dio_zero_range(inode,
--							  start_lcn <<
--							  vol->cluster_size_bits,
--							  vol->cluster_size);
--			if (!err && lcn_count > 1 &&
--			    (iomap->length & vol->cluster_size_mask &&
--			     end < ni->initialized_size))
--				err = ntfs_dio_zero_range(inode,
--							  (start_lcn + lcn_count - 1) <<
--							  vol->cluster_size_bits,
--							  vol->cluster_size);
--		}
--		if (err < 0)
--			return err;
--	}
--
- 	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
- 	    iomap->offset + iomap->length > ni->initialized_size) {
- 		err = ntfs_attr_set_initialized_size(ni,
 
--- 
-2.56.1
+---
+base-commit: 7161004595a766697526af856704f9cebad77ff6
+change-id: 20261027-hfi-kexec-e7c4b7f584be
+
+Best regards,
+--  
+Jez Ng <jez@sfcompute.com>
 
 
