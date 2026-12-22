@@ -1,92 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797970825;
-	b=dFpbiepYHJ5u022DdE0yAu91jx5QQhqiRUtHsi8Xg52t9xTA/fnlkqHqMXinCs2MixRT
-	 rDB2BG+Xjzb8deWNOtcWsFZfA8mKjAWymlvIdr77IM5Hp3X4MvEjgUDzmpA85jYZs6Zje
-	 XRLpks1k9cZTWPwUX7WcONlqfrp0SlTEdbL8JvjhcBgcaO5wOa05d9zfkY5ZBVIrADIIj
-	 RaJ0cx4B1jCZTJVNUY6GOuahsiaH1bCEsSbxrIqYzQPen3Ha1yvWgmYI5WVN8hOlMmppA
-	 38MUyMmk5ffingaA4LV7WTWTEjM9vVB7ySCnujiuWFKLzpzZlmkj3jan6iNdtS7ZMZw==
+	t=1797970831;
+	b=KHnFP1irWtVF/fF7rmA8r1nja/2o9832JwPL0L3ldY4tWotzVCWPmRpSTzg2A2/ECHAX
+	 UAS0HyXJnAfaas+/Qd7oCd3+a+SY++xs2Cpqcrhmcm+YiFSVnOHE0/lqNtR9FgnHR4ZKe
+	 s48R5T9AvR/bvRJkAljj2iyZ38rAUmDRIS6JvMuReHgsr8Mr06DiamjIlFUCIlY/Penkv
+	 E8wN4ZufmqxGM/QBl0mi/mavNoF8HtjFvpwS1I1prjex1MPMX6rEdTA6z3Tlzwli8PEDx
+	 fS+ZbPwGP05TioD5wY1qjgThnny8pHkUo0p1zXP0YeY/4FeAiRxULusQ1+1ahzMzzCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797970825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797970831;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mHpvCaVSu3fIp4Mgm3kxeCzjOo1/uGYyLK4x14A6qcg=;
-	b=UkcnO/eqyCRLzJmdOA7/Tll28SV7+7R92dFerp4z8FYXEhZdNV/D8JNpvnkfSTZH9b5f
-	 fB/ZtWcQ20dCB6XsRBgRr++g/erQEm+NXKkfLzmg8uf06E8mPB9O1/1ZfYtgLa+GxKBlz
-	 UwLbtt+AWWFUrqBOluy7dvW+hPsszUUKxVaEDeqkwMrAbW/NDCGTZeBkkgZagg8jfrPc2
-	 ye9dCNOJ+dm5i5UKzVfssvzsiEhK8rWLgnHUB/MrLvTBngu3u0bNffYkcSkKD7gHf6RuU
-	 Bg6d70jrj1fgMU751jeU6F4pCR56PjzmMMKqrMujDX6zVVD8D9e8byvOb6eS/So+jug==
+	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=xxRsW/Qdh0Zp5g0h8kMYhQLHhftyI+6MukUc6T3AWQE=;
+	b=cjj/O8OSvWIsjbsTM/rh5s0Rt+5A+Q5BpQrr2PtsP0MDLRdQL1a6HMlvsLDfE/N2EweL
+	 qNzNL7l07LMV1Oe4Eoo6uhvIs6XaQh+ntHYKQMX61YaxuIxpyd7B8z5qU8yPI0XbIPyeR
+	 IVVp5iigcWX18U6WMJ4I9a39jlAx7HweAbEZV67m3NEGxd4pgFEeSfepn/LjyO2tvmXZl
+	 MFgQfC9UaAUOt6qx7WzVuM2RPHeUZbdHDJRU+fNzaOO72+wCUtjOygtzuBL6+vjG4mNwm
+	 RZDRm97JO82hPHU2dHQNemOSKrqGjR4fj2Qk/BeOjJ6eC8AMXtoB82dNJW7Us9q/MVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="NwcQSHR/";
-	arc=none smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BGDDQVgX;
+	arc=none smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA538606A33C
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:20:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA538606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0A10606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:20:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0A10606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NwcQSHR/
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b8e3244f6cso12048807b3.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:20:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BGDDQVgX
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b903d98bf6so11964007b3.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:20:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797970824; x=1798575624; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mHpvCaVSu3fIp4Mgm3kxeCzjOo1/uGYyLK4x14A6qcg=;
-        b=NwcQSHR/VvkEy7/unrkLcnEhDEJ0rMLHSCpiCM8T4P0Amaurhj9DVzjL5JYeQYq5fs
-         hXa2pKD+tUWKCpnEFuHvFLYF12/tALKpT5C56d54WzYEsVyDS64Ct9Zrkyu68M6Qu8cZ
-         1GF8jcSqLXeq2D/y0ZxBhgkA53zXd6stRXgjdGK4VBjcHHMY7oQU4N6SSwXsGpsZg2hq
-         ZvRgSupbE4ryWKO40L4oQAhUJCVw7bWMqaXbtfV+lZu195SVlA6c8uIhumMPYIQNrYL6
-         A4ATp4OMftGnq8XKXFULsOCAgPpUcmZZlvWoUufGOba0Fgj6yjTAUFkHTNp+wjdzM5uX
-         rS1w==
+        d=gmail.com; s=20260707; t=1797970830; x=1798575630; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=xxRsW/Qdh0Zp5g0h8kMYhQLHhftyI+6MukUc6T3AWQE=;
+        b=BGDDQVgXiL9KLQg+FxWF+ta3m1QBsStHvn8m/unwP4NyzJOBYQsIBgLW2z2pkjhird
+         RdhkH+aQZ+vKIudK2WTaSEVw2zOlxfl+PhzudfASIc0JsTDRuuTswWJu5gxyA+vhk54/
+         +MGxDFmJijHxZYI7ehvjc7UiFHspo66LPUYrbpSbbBtGjV9i/JxTGGIaoF2jHWVcYbBy
+         GIvvp3GDcH2AP3PFjozL2Xplp9KGuSMpqdLOlugkOtDdBGXGiY4WCoL2UypfvM5Zhiw3
+         dalmgUf3fFJ3sRUlk2/gGbYzLvhvdestn7D5vmNjhV9HS1CQoL7XHBuHvLJGSgSBE+A7
+         tJag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797970824; x=1798575624;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mHpvCaVSu3fIp4Mgm3kxeCzjOo1/uGYyLK4x14A6qcg=;
-        b=qJg/7m/vH643aQhHBBLJhrgMIFmbo7FQrG5gpoRLvHzS4x19CumtkvwA5A22c5RXS9
-         b9g8E+e73752dUMtBVcuu5wjhmj26ADY48EivDW9KZc4UZnuOx2T4hVCx8hdn35JwJIB
-         zdTHI1IpBrbFRqGS2lixl2er0Shrg2WxY+CD8Hn709guOR9ZhJ65+lRiwnKDa2/M8JXr
-         LFGDOdCmZuFDbpWbRzvKFCNVUecPO0v5ApsUW0kHmrsxPxybvsDr9H4E1azQaS9JZ5ku
-         WqTUs/jPqMjh+mb5EdF2Y29cLf27ccnW6flRR29Jy73VyjPuokOVkkabNqIfbu5XbJ5H
-         T5hg==
-X-Forwarded-Encrypted: i=1; AL+hErE+BPnOF59BzRATjq6k2xz1QUFa6oNHdKUUHt6whlBZK2eGIOEpvVEU+nY48s3VJ36UU4rRrLCEzwLSXUw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCqU7r/yEdeGA8Azk9L7KznUyKc0pFiHd1WP7jVJLi7dd9fSrw
-	5+tfxDfIY8P/U4cRgkMFp9UrXigyncdLCgYUy9HyloFYR2E68B/6sZdu
-X-Gm-Gg: AZFdTZdUiIYnRsRgDjSB09pIFPMki5itUDFEUjUyiwjEg9u7MjwsL6ea8jfsGuP+zNS
-	xcEmwg/ZV7E8NRMwg4TqC4JNx5hgikkaXBN0/BHnfFQr2CffV3y7cK5yjmjH+3wKRrJvold0lAo
-	lOlQfcH5b4I5M7ctmbRpVL7UJ7N3ko3kLeLjh4cixTDB+hmRTvTEHDZBSFU74OvKXNHfHlDxbwv
-	ZAp/sFwdQLGddPJtP38Igg+3Nkb3Sgo4FrndISk1/LVQj0ZkqLvLkEUzPnPsn0Sed3LYYR7anG9
-	06Yjsl7EbDHY+gOvlICU2dsBjltNvb8CPOs40LqUCd/6eIwwq6n0G4yKAm+03zEoR7hbXL1kGiQ
-	Ddn5g/As8hcfkIYlKzaXKUMgxN6NBIqvU1rpaS8Zo5IC6z9hflEeACrDCEgPVT+pSP4EFJDM/VC
-	faMWtYDHAg+IedsLyvBndAar3p++N8Bgrj0TdRrLpPxrGdfmkrt0GZHWY0zN3RgvSF7ScKWw2rr
-	kSAwmUgLzc25XmSnRr3z+ewZcV+W4v2kxcYpcIPk0c8BrEa0l0uOOVlajD0rn22oC6lTHd7+cbX
-	wLyoY3+ieBQpvorETR+sq4PuM5Fg7KTEUL+Louq8Nyrh9AMbVOD2+h0E217jhewNooGPyKoyV05
-	XqmTQRmOaMHUf4jutLub2r6GjzJi9B8P1oyvtbGBUTfD3HVrDoRjLUN5pZuzLUQc=
-X-Received: by 2002:a05:690c:5c15:b0:8a8:7e5a:dc2f with SMTP id 00721157ae682-8b9192d4035mr9082247b3.12.1797970823910;
-        Tue, 22 Dec 2026 12:20:23 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797970830; x=1798575630;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xxRsW/Qdh0Zp5g0h8kMYhQLHhftyI+6MukUc6T3AWQE=;
+        b=BWvukvfiLs5qPqnyFh/oyxMkot4wheDOwP1Fl5vdnlrapl+nxygz8J/AAwWKSY8Qh2
+         WIUl9VcgMt6N7KlDC6AV74YHQDqiZ56OVKurvn2/yOomXBB7VZeo5mrZMGaaOsjM9Xdv
+         QBOcc9uYWJX09usrshyFLyd1O/6lud2ypoxAXmDUPmPfCjPLJuawr5xAmuTg6cUhr3TP
+         LreiA7L4WVIN4KT2PAEabLxX2BVrarzcKFq2Ret95hK+0vKRn5q3w3cBqdZpm+JIVikf
+         rvALy6BMOpnBDTRxTlc8xTZZ6y/FCrj5dVX6yvcZcbqH9BMHnrQBb/YfWuyCezJonPbf
+         QNBg==
+X-Forwarded-Encrypted: i=1; AL+hErHiKwswcugivAbtzXaUSPn1xRyI+Bssa21gf7mr1WGQyFiA2aUcVZRn0B+SP1oeL9x764tIy/vIb/mvPg8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHafbepjDR/sPLT7iGadk6CgtkWRN/54yrZ7Bk7qP+vYKyQdMIs
+	fl96whGXnV5/sw2nW5bQTxzLQA79/dm2JO3EbIWii4FkFGu0AioBr433FiAO/6ve
+X-Gm-Gg: AZFdTZcj879BSZ+/6SWyGF1LbxFN+I99uzYWo0OCILsQTX96Rj9yLQqBwusP8qzr4AD
+	Yb6t6kS08py5J9VymtRCuANgs7tYkKA3heeJneNAwCKHt/bQCcAZYffEhpAU6DbPlAolwMRf1k3
+	eq0mndRj0rFaTcwNab1KtlryAqehLLKB10kd2D8lFbu4K4/Jd5mbmmmxr8C1prwfXIaIrRA9Dwl
+	EGcAZL5x6ubFdimMzIrahzIC3axzvvs90KAnEYSBqxC608qr8auxf34D3CTEI39hR/MB+0JroQN
+	fuGFgLu0mqZ421JkRdiT3ZPxVHBKGodFHJ9lSbjYJkq9S43WIMtHnJOlCn+j6n1pyMqkMWksh8p
+	05O1otMYbfvHK67avA91cnJjhEhfkPO0XgiqoFPY8sfW/KsDqPYOp2rFfe+HnvioIsMxUqdSOW9
+	yjdpB267Yh/CS/AyfuSgnD8XqbvbNy66Ilalc3YK4iR9eMugbMoHBfJRvljJyCsyG4k3MW3uH/R
+	gps99mrjXBAnjpWbHafrtKuyTn2qcxPv/bz6yukkyxUevK/m/a8owMT+0NwQ5yM/JwAxxpiRaFo
+	VljQ1h2HYNU7hnJFlhDjrRLw+dkoyYhDFhrttR64Ntfepa3cUT6vbsFoz83fBsVv7lwzC6umFPd
+	r49YBUcdwtPAxFwaege+bBSJAtrgEXj2s2bIwLf9fqtUOIO0vGcqwmE+ek1pZgJo=
+X-Received: by 2002:a05:690c:c115:b0:8b3:4b5d:b27e with SMTP id 00721157ae682-8b9192e4586mr8634867b3.97.1797970829612;
+        Tue, 22 Dec 2026 12:20:29 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b92603ade3sm3619807b3.14.2026.12.22.12.20.21
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681e24219a8sm4071769d50.21.2026.12.22.12.20.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:20:21 -0800 (PST)
+        Tue, 22 Dec 2026 12:20:28 -0800 (PST)
 Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
 	by framework [203.0.113.13] (msmtpd) with ESMTP;
-	Tue, 22 Dec 2026 15:20:20 -0500
+	Tue, 22 Dec 2026 15:20:27 -0500
 From: Matt Turner <mattst88@gmail.com>
-Date: Tue, 22 Dec 2026 15:20:16 -0500
-Subject: [PATCH 5/5] drm/radeon: free saved ring contents with kvfree()
+Subject: [PATCH RFC 0/5] parisc, drm/radeon: make GTT buffers coherent on
+ PA-RISC
+Date: Tue, 22 Dec 2026 15:20:26 -0500
+Message-Id: <20261222-b4-parisc-radeon-coherency-v1-0-116577b78bd9@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,56 +99,103 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-b4-radeon-fixes-v1-5-874970a1e56d@gmail.com>
-References: <20261222-b4-radeon-fixes-v1-0-874970a1e56d@gmail.com>
-In-Reply-To: <20261222-b4-radeon-fixes-v1-0-874970a1e56d@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyMD3SQT3YLEosziZN2ixJTU/Dzd5PyM1KLUvORKXRMDM5CyVFNzQxM
+ loAEFRalpmRVgw6OVgtyclWJrawG75fe5cQAAAA==
+X-Change-ID: 20261220-b4-parisc-radeon-coherency-4062026e5714
 To: Alex Deucher <alexander.deucher@amd.com>, 
  =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Dave Airlie <airlied@redhat.com>, Wu Hoi Pok <wuhoipok@gmail.com>, 
- Thomas Zimmermann <tzimmermann@suse.de>
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ Helge Deller <deller@gmx.de>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
- stable@vger.kernel.org
+ linux-parisc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Matt Turner <mattst88@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1149; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=dspmvxJl/UwvccYpdJH9pn4KfyAaNBh70NgOqZkSibM=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1btdY+X/sXmiWyDn73aelt1/UC+mL/ul7vLPU6N7Td
- 28fqTev7ZjIwiDGxWAppsgSt16RZVbbjqU+p6V/wcxhZQIZIi3SwAAELAx8uYl5pUY6Rnqm2oZ6
- hkCGjhEDF6cATHXIDkaG2dEr9ofuuvfuZXbtld9qkduz39xQvVb29K1DaMceu6hoO0aGZcwXWDO
- 6441OaXzaY93w9/GJufKLnkV9MJjb9eJbV2kDHwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3601; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=CW2Cpb0P8aMqgaJvmaX6uxsKH32ohW1LeBDsmyxSGIU=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bnetCNu4h13d+pHeIb+s+df/P5LakvP1V+N71kfL2
+ c6obXRL7pjIwiDGxWAppsgSt16RZVbbjqU+p6V/wcxhZQIZIi3SwAAELAx8uYl5pUY6Rnqm2oZ6
+ hkCGjhEDF6cATHXnN4Y/HF36Nr88+w9Nm3/VXzY2vi1KZdLdMPmGd3VvNz/c9eKeDSPDSfHXvhk
+ tLed6zmfpGjJEMN8ozBQTePfMq+bnHMva94d4AQ==
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-radeon_ring_backup() allocates the copy of a ring's commands with
-kvmalloc(), and radeon_ring_restore() frees it with kvfree(). When the
-reset itself fails, radeon_gpu_reset() skips the restore and frees the
-copy with kfree(), which is wrong if it came from vmalloc(). The GFX
-ring is 1 MB, so the copy can be large enough for that.
+With these patches, a Radeon HD 4650 AGP (RV730) works in my HP C8000
+with Mesa's r600 driver. Without them, radeon fails its ring test.
 
-Found by reading the code; I have not seen the reset fail.
+On PA-RISC, DMA snoops the data cache at the address a page has in the
+kernel's linear map. The caches on PA8800 and PA8900 are virtually
+indexed, so if the CPU accesses the page through a vmap or a userspace
+mapping, its data can be in cache lines that the GPU doesn't snoop. TTM
+and radeon use both kinds of mapping for GTT buffers.
 
-Fixes: e5a5fd4df21b ("drm/radeon: Use drm_malloc_ab instead of kmalloc_array")
-Cc: stable@vger.kernel.org
+Patch 1 turns off write-combined GTT, because the GPU hangs on the first
+draw with it. Patch 2 makes the kernel write the ring and IBs through
+the linear map. Patches 3 and 4 flush the userspace mappings of every
+GTT BO in a command stream. For BOs the GPU only reads, patch 5 flushes
+only the pages userspace has written.
+
+I'm posting this as an RFC because I'm not sure about the approach:
+
+- Should this be in TTM or the DMA layer instead of radeon?
+  ttm_bo_kmap() could return the linear map address for contiguous
+  cached pages, and the flush could be an arch hook instead of an
+  #ifdef CONFIG_PARISC.
+
+- The flush happens only when a command stream is submitted. If
+  userspace reads a BO while the GPU is still writing to it, the cache
+  lines it loads go stale. Do we also need to flush before the CPU reads
+  the results, for example after the GEM wait ioctl?
+
+- Would it be better to map GTT BOs uncached into userspace on parisc?
+  I haven't tried it, so I don't know what it costs.
+
+- Patch 3 clears _PAGE_DIRTY under the PTE lock, but the TLB miss
+  handlers don't take that lock unless CONFIG_TLB_PTLOCK=y. A miss on
+  another CPU can leave a dirty TLB entry for a clean PTE, and we then
+  miss a flush. Is that acceptable, or should this depend on
+  CONFIG_TLB_PTLOCK? On the C8000 that option made no measurable
+  difference with one thread, but TLB misses took 6 to 7 times as long
+  with four threads in one process.
+
+Userptr BOs and BOs mapped through a dma-buf are not flushed. Mesa's
+r600 driver doesn't expose userptr on big-endian.
+
+The series applies on its own, but a C8000 also needs "parisc: iommu:
+fixes for large mappings and IOVA exhaustion", "drm/radeon: bug fixes
+found on an HP C8000" and big-endian fixes for Mesa's r600 driver. With
+those, my GPU reset series and a patch that clears new VRAM buffers, a
+full piglit run had 11652 passes, 6 warnings and no failures. The
+warnings are all from ext_framebuffer_multisample_blit_scaled. With only
+patches 1 and 2 of this series, texwrap and fbo-generatemipmap-formats
+fail.
+
+I used Claude to write these patches.
+
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- drivers/gpu/drm/radeon/radeon_device.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Matt Turner (5):
+      drm: disable write-combined GTT memory on parisc
+      drm/radeon: make ring and IB writes visible to the GPU on parisc
+      parisc: add flush_mapping_user_aliases()
+      drm/radeon: flush userspace aliases of GTT BOs in each command stream
+      drm/radeon: flush only written pages of GPU-read GTT BOs
 
-diff --git a/drivers/gpu/drm/radeon/radeon_device.c b/drivers/gpu/drm/radeon/radeon_device.c
-index 9e4dc4531c90..3bd9fe3ea2f0 100644
---- a/drivers/gpu/drm/radeon/radeon_device.c
-+++ b/drivers/gpu/drm/radeon/radeon_device.c
-@@ -1806,7 +1806,7 @@ int radeon_gpu_reset(struct radeon_device *rdev)
- 					    ring_sizes[i], ring_data[i]);
- 		} else {
- 			radeon_fence_driver_force_completion(rdev, i);
--			kfree(ring_data[i]);
-+			kvfree(ring_data[i]);
- 		}
- 	}
- 
+ arch/parisc/include/asm/cacheflush.h   |  3 ++
+ arch/parisc/kernel/cache.c             | 65 +++++++++++++++++++++++++++++
+ drivers/gpu/drm/radeon/radeon_cs.c     |  4 ++
+ drivers/gpu/drm/radeon/radeon_object.c | 75 ++++++++++++++++++++++++++++++++--
+ drivers/gpu/drm/radeon/radeon_object.h |  6 +++
+ include/drm/drm_cache.h                |  8 ++++
+ 6 files changed, 157 insertions(+), 4 deletions(-)
+---
+base-commit: 1fe77ae4352dad3841cca7eba06b14d7e08d4147
+change-id: 20261220-b4-parisc-radeon-coherency-4062026e5714
 
+Best regards,
 -- 
-2.56.1
+Matt Turner <mattst88@gmail.com>
 
