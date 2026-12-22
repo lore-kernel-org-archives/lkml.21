@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797965335;
-	b=igEEG2naDP3HJDYvP2NyYw+oS+SYS9ZQR4AJUPgi0IjWPj1lnTsyZREobA+MyqVVuPnz
-	 mNpKKii357wqSCZTyhXCGnZ9nnHdB3bpQYf0S4FhjC3hEunvynlUPS8YwTMe4c2SWS7B5
-	 jVQrveL28mJAbSAT8+aAT4eI1j9QaosJD3bWSCygUBnjgx/e1hYGg4ImGonoiuWAynews
-	 jYqgGmPtA5NHB1OAmCZ9ZARCGQFtEkPZjFGRHcAXZxDkJ+nLDmqHa0SfWk7IvDZZUgQVc
-	 KmIb0GxLIs0TGXR9lN54tG7qi7NQb1Tp7HAOSE6EExSJTOPBs7DxCus+31ZuW7Pw6FA==
+	b=DVVKbBuYeEeu8n2bwjyc1JXSusTbIcCdHa60qFUMxFs0ZAT4uyE087TT0qb99f2E4Eib
+	 54tzNPiDMAXeTLaZurMaPSP9g9unyPlZcEFXE5CoUvkqPKlaXQEGlBT9h+H1KgJ0z78uZ
+	 re67QPtQmBSYMyFRQydJl2OcXzivMS+DNn6TNvt6i4W73mCqY7xPuo+HS1PXPvpUHDMg5
+	 gLa8hHggXce3ckrCNAGUoRjwkFU3j6nTTsb4LAj9rxywUlF67wIJ7lFF+xJKem+5JNRbE
+	 WwDcgQLBsUJYd0L1zfHqFbXGMinKZ13nc/DZ0A77ta0zXehpoDFLL1JlPaW6+YF2XSw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797965335;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6JyiP9VtX1gkqSrjs2fTe+KdT5Xf72pzYH72C49B/3M=;
-	b=jvk92P86/W246qUoIkUoiNk5FIr6AaE43XJb+xRgJkmCjj+8xUHNVs7QrB573NAdpA8b
-	 eLtlxbkX5gZZ+ul1KMbN3Vc92MZr7QQ9gemQwyw+HnBNZ18pTuIjxneQHMcpFkXiMz9SB
-	 4O5oI56Cq1KVmenK/nv/+ubYM25/sr18uxFXpiA8of5TWS1CHZdleaQm921CWrPfNdh3Z
-	 RFPlTN+nWFWdrIobvBduoWmcTqRjodIDJONFov26Kq10CT+AJjWEGyOdYfwx+BFfIl2W9
-	 4v87tCfm6HCb/eT5zJXQlWA5onqVEL5IsGadCnAkEJM10SUOi+hMzDFWAgFgMmKIgxg==
+	bh=zKWbSgGRv+FKR3i0BFz1O/5qnk1kISMl5EMeH7+C/mQ=;
+	b=BQ5DYOmBL7uJBsMVv5iRBfIx/G2SfTge6D4XAjmxRdWlxa64AkzhXYWb2Q3yAu3c3kLT
+	 2xhPPv19wPfBhM/U/SKeGu0+b/5uUYF2Y3uNFw53B7lGSP8Gdu6uSpR8hGkQAPVT/+692
+	 VYR7Y+yrPWTJ8oyIyDMStSsNCfISCy+GKWAOCXRMK9f0pMMPqk0d9VxkUDZy/zrVjoxc8
+	 wWdcjTyKXbg/7oXibWfFsmfpi6/6rE2OiMT9wkGegUxtUE7O83xhX+fu7dduvJmqEhppp
+	 q6sLW3eCS5j8ZI783uCZ+QWvaGRMEmGMCB4QEpKTQZtHAt3XqarH04Ao125inDt2LEw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L6W/Vlh0";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1yg2bRA;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD38606A681;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E56606A688;
 	Tue, 22 Dec 2026 18:48:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6W/Vlh0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1yg2bRA
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797965335;
-	b=FkjrNGc2fdGY8QmbLtV+GKQhkD6Kzux8kuvAiiRY8TVE/OdmK8tFedwfe5XvWSskoL/S
-	 0EZhCmNzBJZ7XNwujTMQBx8rcCWD0ISqFDoQCckZSQvF5V8x7zhEaTDUKwyTH+bmJqN1I
-	 zb82g7tWvBoq8D6F3gioV+GLmN94MfBTTqOrLijrlKUpp/qWOzVwhtbzd9GBILHGyzk/y
-	 I/3nccwvulbrZIuZUO1tFbYw5j5VLHdIxEEZHqVBdGoeEUQuxgv1575bcOJKaHFkuwxft
-	 9BJ1kn8aJuo8kNkzRB1jDpvAfQTkHHuwgKzKtCpGwrgJwLwr4/MqGa3RqRbQ2gzJyBw==
+	b=ydiZqvrxkNVFcCFxCKcdW2L+XfiwcV+UUEr2gLOoScjxKTHhSjO+Kzo+ki4A0N3iECWu
+	 aWCv7cQrSDaGjGFTm6Yc7rkGNh4k7grMTv9Zzk5w7MGlWQvXjfi6GLJ4AGQd2KW6aX4Lv
+	 gSC3CNxs2kj9LhRBOF8Ro08Rfd1oxKCW7qMJUHUYyePx54q2rcq/fRRZ8JaFv6oOBxnXD
+	 OE1fnxHzk0rs27RbWfe7PK2dGRJZyA7OWmANi/lYMo5KvGtGbBChflL3T0+BUJObIfxUx
+	 To0NbAvze7ttFA730O0Vu7guQwAOA2X161f5fBRIxZ5aYSySgMNwXr5XpokCTT3upHg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797965335;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6JyiP9VtX1gkqSrjs2fTe+KdT5Xf72pzYH72C49B/3M=;
-	b=hvSrAlDdq+pQsH4ErgKHLurHl59mr1mWED+3qFA0ch2IoxcwZB7mAK7bL+LJtPTUzdem
-	 MY2fllqGRMdj17+8fa7V2FsJIxLh/iMe6zZWfXx1cZ1T2wkqcRZIJlzMf2Qk/AHi9lA5g
-	 U3mGQg4OiiSU6Jd6WjEqdWyMWSJzPoesaw3GBfn4G4XCvksbHtFCI7c3dcwc5bJbDyJTB
-	 5xxn5eyuYAoCDhXW5ZotiOHtexYNcXD7P6hIFT6F55dDZPQWdqP9458jf/Da0hUkeMEIz
-	 qIhUdY58Ke4Ic4Jrhl6KbTh3rLUmPDff4Gj/zhRdNVjRbX4+puM7wX2/65KeLYjsI/A==
+	bh=zKWbSgGRv+FKR3i0BFz1O/5qnk1kISMl5EMeH7+C/mQ=;
+	b=CWsRrssIrdH/qQKg73ymV4FYf0U6pvDN7zNIdYWoVZLuBFysWU28XtmjHI0hGC35e/gA
+	 hCc9SEFWke3JLkvE+oWBliD6ebOHviGV3Y30ScpogYp23duc+LPsqNEjlKywzyMBrCr51
+	 89WlvF5PyBcLUIM/QjVoGKwTqdTI5alxD0uLU02eWgGjs9KWrgshbY3dp9eAEnZNAm5kv
+	 aOJra8L6E6hda6XcNMxPi+pmrtKoewmv96RFE8rIpdYIp0QgbA1r4K3o7XQ4xnlxXSlvE
+	 JN1cDTRr9B3BVBrKadJA0IqUyBTxLml2k+XLwB/71vGWGCdWSOEUhW28+xUAVlZh93g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C5EBB1F000DD;
-	Tue, 22 Dec 2026 18:48:54 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0AD1E1F000DE;
+	Tue, 22 Dec 2026 18:48:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797965335;
-	bh=6JyiP9VtX1gkqSrjs2fTe+KdT5Xf72pzYH72C49B/3M=;
+	bh=zKWbSgGRv+FKR3i0BFz1O/5qnk1kISMl5EMeH7+C/mQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=L6W/Vlh0XzTB6C6atP/fXm17SmEB4s/BxCODJD2jncetChY1DYLrLGJ/W1BEaUE7O
-	 xA0hODpT6c9hrPP/YV5uAmGGbA0AuA1Ss5QfMnZGCRr1MrGnz9Ziu3nf4RbFjUASZ2
-	 Dl9FQhtLrGDiDN82kpiqvT9oXqMMVtXkh7lQOvbZryg6njvyRKbRSB/B5pbXuZalY7
-	 c9nRQ00ljIqMo7jgTrOM+O9qDIMM2b7ZCGCpC0KVxtJiVamPQMxo5uD4E3nkJ1w7iS
-	 sPew9/0xxvx1xTeT1HTJ2OtNJH8K13esHhciW39rxvL8ZTVI0N5RvSy1ZOo4JaflzY
-	 b4upGQQfQTPXw==
+	b=o1yg2bRAbNhJXc5Lx5s2kmFGf7Dlze/8wUGJfdrGHpQy49mExm1OCuzkCK+uaU7xt
+	 f39UaUnza3GxgZBt48folLppbWBnB5Z+xjXf6CF4NobE94j9dIs2DnDZfK2dIH76k1
+	 rbL8uW+izX35APC4R6RXnoW2LD+5lm4eENHY4sYU+xoHZS9bWL3WzMsV+KIjt10gXH
+	 grOCHW5HIrDyr7Uvsd+j94meIu7wwFeBlef5iv9dpnqvVnrw+/QSePvNbBG+BGAXSM
+	 eyZnnR9T1SKQURvdINo4LpMndk7OW0x9sP1sDiA7j14688HoTXK0g6OPn0rG7wUgDb
+	 q9ydsrgnu0Irw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5249756A70;
+	by lkml.kernel.org (Postfix) with ESMTP id 8C06556A74;
 	Tue, 22 Dec 2026 18:48:54 +0000 (UTC)
 From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?= <devnull+erenozen.protonmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 21:48:52 +0300
-Subject: [PATCH 3/4] drm/dp: Reject SMBus block reads on the DP and MST I2C
- adapters
+Date: Tue, 22 Dec 2026 21:48:53 +0300
+Subject: [PATCH 4/4] drm/tests: Add KUnit tests for the DP AUX I2C adapter
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-dp-i2c-10bit-v1-3-f08a46b7f6ee@protonmail.com>
+Message-Id: <20261222-dp-i2c-10bit-v1-4-f08a46b7f6ee@protonmail.com>
 References: <20261222-dp-i2c-10bit-v1-0-f08a46b7f6ee@protonmail.com>
 In-Reply-To: <20261222-dp-i2c-10bit-v1-0-f08a46b7f6ee@protonmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -96,11 +95,11 @@ Cc: Tom Chung <chiahsuan.chung@amd.com>, dri-devel@lists.freedesktop.org,
  linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, 
  =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797965332; l=3096;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797965332; l=5019;
  i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
- bh=M6rfpAvxoXtuaUKY7vu16/VP44ryHzHCX5xTn1ZZK+o=;
- b=VLep1f253K+sGD7zDQfKOOWRHs/XJnTAnVm/PS8GdRmsIVYTszyG5KaJDlrCrEsRer2HRtnYC
- Ub2kR129jh4D5GHjDK0qkazyal2BCd6LoYUteCJ1qxqbaj/mfQe8DE/
+ bh=HI+WAXHiGTLpC1v9fnqdl/ILeJjnfJKn4TVbrBYSR7k=;
+ b=CduErADolXypK6CHhfChDxUfGPvL7bykVNr1hjlkHCjhNGJbShbjie4a2Ks4QQneLKMcqVCdn
+ 17QQt/xd4OVBeSsFK0TM5NtHI/HfvsMLIWqouWg32ZOtAdu/d201RnP
 X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
  pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
 X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
@@ -111,75 +110,155 @@ Content-Transfer-Encoding: 8bit
 
 From: Eren Özen <erenozen@protonmail.com>
 
-drm_dp_i2c_functionality() and drm_dp_mst_i2c_functionality() report
-I2C_FUNC_SMBUS_READ_BLOCK_DATA and I2C_FUNC_SMBUS_BLOCK_PROC_CALL. The
-i2c core emulates both with a read message that has I2C_M_RECV_LEN set,
-which asks the bus driver to read the length byte first and then that
-many more bytes. Neither transfer function handles I2C_M_RECV_LEN, so
-both read only the length byte and the caller gets the length followed
-by zeros.
+Check that a 7-bit transfer reaches the AUX transfer hook with its
+address, and that 10-bit messages, addresses above 0x7f and SMBus block
+reads fail before anything is sent. Also check that the adapter does
+not report 10-bit addresses or SMBus block reads.
 
-Stop reporting the two flags. The i2c core and i2c-dev don't check them
-before passing an I2C_M_RECV_LEN message to the adapter, so also return
--EOPNOTSUPP for such messages. Nothing in drivers/gpu/drm does SMBus
-block reads on these buses.
-
-Fixes: 88759686c702 ("drm/dp: Allow registering AUX channels as I2C busses")
-Fixes: ad7f8a1f9ced ("drm/helper: add Displayport multi-stream helper (v0.6)")
 Signed-off-by: Eren Özen <erenozen@protonmail.com>
 ---
- drivers/gpu/drm/display/drm_dp_helper.c       | 6 +++---
- drivers/gpu/drm/display/drm_dp_mst_topology.c | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/tests/Makefile             |   1 +
+ drivers/gpu/drm/tests/drm_dp_helper_test.c | 120 +++++++++++++++++++++++++++++
+ 2 files changed, 121 insertions(+)
 
-diff --git a/drivers/gpu/drm/display/drm_dp_helper.c b/drivers/gpu/drm/display/drm_dp_helper.c
-index e7047cc6c9a1..84b5fbb9315e 100644
---- a/drivers/gpu/drm/display/drm_dp_helper.c
-+++ b/drivers/gpu/drm/display/drm_dp_helper.c
-@@ -1877,9 +1877,7 @@ EXPORT_SYMBOL(drm_dp_read_sink_count);
- 
- static u32 drm_dp_i2c_functionality(struct i2c_adapter *adapter)
- {
--	return I2C_FUNC_I2C | I2C_FUNC_SMBUS_EMUL |
--	       I2C_FUNC_SMBUS_READ_BLOCK_DATA |
--	       I2C_FUNC_SMBUS_BLOCK_PROC_CALL;
-+	return I2C_FUNC_I2C | I2C_FUNC_SMBUS_EMUL;
- }
- 
- static void drm_dp_i2c_msg_write_status_update(struct drm_dp_aux_msg *msg)
-@@ -2159,6 +2157,8 @@ static int drm_dp_i2c_xfer(struct i2c_adapter *adapter, struct i2c_msg *msgs,
- 	for (i = 0; i < num; i++) {
- 		if ((msgs[i].flags & I2C_M_TEN) || msgs[i].addr > 0x7f)
- 			return -EINVAL;
-+		if (msgs[i].flags & I2C_M_RECV_LEN)
-+			return -EOPNOTSUPP;
- 	}
- 
- 	dp_aux_i2c_transfer_size = clamp(dp_aux_i2c_transfer_size, 1, DP_AUX_MAX_PAYLOAD_BYTES);
-diff --git a/drivers/gpu/drm/display/drm_dp_mst_topology.c b/drivers/gpu/drm/display/drm_dp_mst_topology.c
-index 9f5bfbf749a7..e571e75e9542 100644
---- a/drivers/gpu/drm/display/drm_dp_mst_topology.c
-+++ b/drivers/gpu/drm/display/drm_dp_mst_topology.c
-@@ -5946,6 +5946,8 @@ static int drm_dp_mst_i2c_xfer(struct i2c_adapter *adapter,
- 	for (i = 0; i < num; i++) {
- 		if ((msgs[i].flags & I2C_M_TEN) || msgs[i].addr > 0x7f)
- 			return -EINVAL;
-+		if (msgs[i].flags & I2C_M_RECV_LEN)
-+			return -EOPNOTSUPP;
- 	}
- 
- 	mstb = drm_dp_mst_topology_get_mstb_validated(mgr, port->parent);
-@@ -5967,9 +5969,7 @@ static int drm_dp_mst_i2c_xfer(struct i2c_adapter *adapter,
- 
- static u32 drm_dp_mst_i2c_functionality(struct i2c_adapter *adapter)
- {
--	return I2C_FUNC_I2C | I2C_FUNC_SMBUS_EMUL |
--	       I2C_FUNC_SMBUS_READ_BLOCK_DATA |
--	       I2C_FUNC_SMBUS_BLOCK_PROC_CALL;
-+	return I2C_FUNC_I2C | I2C_FUNC_SMBUS_EMUL;
- }
- 
- static const struct i2c_algorithm drm_dp_mst_i2c_algo = {
+diff --git a/drivers/gpu/drm/tests/Makefile b/drivers/gpu/drm/tests/Makefile
+index e7193b49cf91..8c89107e7780 100644
+--- a/drivers/gpu/drm/tests/Makefile
++++ b/drivers/gpu/drm/tests/Makefile
+@@ -10,6 +10,7 @@ obj-$(CONFIG_DRM_KUNIT_TEST) += \
+ 	drm_cmdline_parser_test.o \
+ 	drm_connector_test.o \
+ 	drm_damage_helper_test.o \
++	drm_dp_helper_test.o \
+ 	drm_dp_mst_helper_test.o \
+ 	drm_exec_test.o \
+ 	drm_format_helper_test.o \
+diff --git a/drivers/gpu/drm/tests/drm_dp_helper_test.c b/drivers/gpu/drm/tests/drm_dp_helper_test.c
+new file mode 100644
+index 000000000000..64271769a45c
+--- /dev/null
++++ b/drivers/gpu/drm/tests/drm_dp_helper_test.c
+@@ -0,0 +1,120 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Test cases for the I2C-over-AUX bus of the DRM DP helpers
++ */
++
++#include <kunit/test.h>
++
++#include <linux/i2c.h>
++
++#include <drm/display/drm_dp_helper.h>
++
++struct drm_dp_i2c_test_aux {
++	struct drm_dp_aux aux;
++	unsigned int transfers;
++	unsigned int address;
++};
++
++static ssize_t drm_dp_i2c_test_transfer(struct drm_dp_aux *aux,
++					struct drm_dp_aux_msg *msg)
++{
++	struct drm_dp_i2c_test_aux *test_aux =
++		container_of(aux, struct drm_dp_i2c_test_aux, aux);
++
++	test_aux->transfers++;
++	test_aux->address = msg->address;
++	msg->reply = DP_AUX_NATIVE_REPLY_ACK | DP_AUX_I2C_REPLY_ACK;
++
++	return msg->size;
++}
++
++static struct drm_dp_i2c_test_aux *drm_dp_i2c_test_init(struct kunit *test)
++{
++	struct drm_dp_i2c_test_aux *test_aux;
++
++	test_aux = kunit_kzalloc(test, sizeof(*test_aux), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, test_aux);
++
++	test_aux->aux.name = "drm_dp_i2c_test";
++	test_aux->aux.transfer = drm_dp_i2c_test_transfer;
++	drm_dp_aux_init(&test_aux->aux);
++
++	return test_aux;
++}
++
++static void drm_test_dp_i2c_7bit_address(struct kunit *test)
++{
++	struct drm_dp_i2c_test_aux *test_aux = drm_dp_i2c_test_init(test);
++	u8 buf = 0;
++	struct i2c_msg msg = {
++		.addr = 0x50, .flags = I2C_M_RD, .len = 1, .buf = &buf,
++	};
++
++	KUNIT_EXPECT_EQ(test, i2c_transfer(&test_aux->aux.ddc, &msg, 1), 1);
++	KUNIT_EXPECT_EQ(test, test_aux->address, 0x50);
++}
++
++static void drm_test_dp_i2c_10bit_rejected(struct kunit *test)
++{
++	struct drm_dp_i2c_test_aux *test_aux = drm_dp_i2c_test_init(test);
++	u8 buf = 0;
++	struct i2c_msg msg = {
++		.addr = 0x50, .flags = I2C_M_TEN | I2C_M_RD, .len = 1, .buf = &buf,
++	};
++
++	KUNIT_EXPECT_EQ(test, i2c_transfer(&test_aux->aux.ddc, &msg, 1), -EINVAL);
++	KUNIT_EXPECT_EQ(test, test_aux->transfers, 0);
++}
++
++static void drm_test_dp_i2c_address_above_7bit_rejected(struct kunit *test)
++{
++	struct drm_dp_i2c_test_aux *test_aux = drm_dp_i2c_test_init(test);
++	u8 buf[2] = {};
++	struct i2c_msg msgs[] = {
++		{ .addr = 0x50, .len = 1, .buf = &buf[0] },
++		{ .addr = 0x150, .flags = I2C_M_RD, .len = 1, .buf = &buf[1] },
++	};
++
++	KUNIT_EXPECT_EQ(test, i2c_transfer(&test_aux->aux.ddc, msgs, 2), -EINVAL);
++	KUNIT_EXPECT_EQ(test, test_aux->transfers, 0);
++}
++
++static void drm_test_dp_i2c_block_read_rejected(struct kunit *test)
++{
++	struct drm_dp_i2c_test_aux *test_aux = drm_dp_i2c_test_init(test);
++	union i2c_smbus_data data = {};
++
++	KUNIT_EXPECT_EQ(test, i2c_smbus_xfer(&test_aux->aux.ddc, 0x50, 0, I2C_SMBUS_READ,
++					     0, I2C_SMBUS_BLOCK_DATA, &data), -EOPNOTSUPP);
++	KUNIT_EXPECT_EQ(test, test_aux->transfers, 0);
++}
++
++static void drm_test_dp_i2c_functionality(struct kunit *test)
++{
++	struct drm_dp_i2c_test_aux *test_aux = drm_dp_i2c_test_init(test);
++	struct i2c_adapter *ddc = &test_aux->aux.ddc;
++
++	KUNIT_EXPECT_TRUE(test, i2c_check_functionality(ddc, I2C_FUNC_I2C));
++	KUNIT_EXPECT_FALSE(test, i2c_check_functionality(ddc, I2C_FUNC_10BIT_ADDR));
++	KUNIT_EXPECT_FALSE(test, i2c_check_functionality(ddc, I2C_FUNC_SMBUS_READ_BLOCK_DATA));
++	KUNIT_EXPECT_FALSE(test, i2c_check_functionality(ddc, I2C_FUNC_SMBUS_BLOCK_PROC_CALL));
++}
++
++static struct kunit_case drm_dp_i2c_tests[] = {
++	KUNIT_CASE(drm_test_dp_i2c_7bit_address),
++	KUNIT_CASE(drm_test_dp_i2c_10bit_rejected),
++	KUNIT_CASE(drm_test_dp_i2c_address_above_7bit_rejected),
++	KUNIT_CASE(drm_test_dp_i2c_block_read_rejected),
++	KUNIT_CASE(drm_test_dp_i2c_functionality),
++	{ }
++};
++
++static struct kunit_suite drm_dp_i2c_test_suite = {
++	.name = "drm_dp_i2c",
++	.test_cases = drm_dp_i2c_tests,
++};
++
++kunit_test_suite(drm_dp_i2c_test_suite);
++
++MODULE_DESCRIPTION("Test cases for the DRM DP I2C-over-AUX bus");
++MODULE_LICENSE("GPL");
 
 -- 
 2.56.1
