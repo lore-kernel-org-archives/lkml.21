@@ -1,126 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797913086;
-	b=YecBm6sHiNuZKiPMgK2jn0FUwmOinTYZuXXN9fFTLSNPt5zAUYtokT+iJWwIdSOVWxgN
-	 j+zVR6td1KsXOh4pTiBTja20WcpZBK83hVqxSFaHAev0EXcFdVMfn7dJZYhW0EHMhAMJc
-	 TWNgmXpZQ04+tYcXrXtuIDm6OUIrtOrOsRFD6hofpcis2izNm2TBDDz32SMo/NztrOu6N
-	 DMJXjVn+nquuAF9MxDxPr50WME9DFdH+ooqlt5luGDGmaNPBv6VjElmsTRdo4z3I3oZ3G
-	 0Gscu18/ZHWMoYaMG6Djg5ZeAABllaIvtml3wNyKGPmGXERGeYLamg3ILj0UoxYCwxA==
+	t=1797913189;
+	b=oWv+tnOuVSpo5yuKGTn2+26ddS8qfbh/qbGCjxfTNTv4WrnANnIiVi+SW0cOi0fM8mP3
+	 ATzhXjpYW7qgp8y05Oi4vyiQH0uRVoLSAMiUQO26O+BWXujFnYYWlUD3GgDGH9dQtqepN
+	 zlN6dksDo02E8b6C3ozg85AZNyhZAeo+owYglAOh3iFd6Hdpxnx6a3BaLd1wEQCchPiA4
+	 2hzLWgt11wFc9TNvJuM947+bR+GcJlVyXJu1d7jiFNk/LmF6miIyUbbgNCqMQVq9/UsLJ
+	 fK1Yld96MoTeHb637cI48WfrlCbV83/NV5hRyu6ulYkKIfxOv9S9eid1yiNOxIcME9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797913086;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mRL85mc4ovpiAs56e/XPUorU0Ig5W0TjKVUnwuIcCJw=;
-	b=N/6Pc/ZwJXQZH7sejK46zRc2ndPY9jsdh8UuC3N5JmEB8y1Zeniufk1cDWnF9D4pHj2A
-	 fCg0+vPFnz9VqI+cdzlTMLUZDkAUgopp8D5G4fFVGNW03zGItVD+CnGM+eedWJ/54pSO/
-	 psi2uofUtO7VvLrUprxGQKx96MnCgCwV9w+1xDAIuzFQ8Z2Ygp75RRf/IHgprSMoz4Q/F
-	 znODJaYL/xY+SzvQ23PzjpAaZCcMeOeMXhuM3ZqUdrC0BIEFThzmGMcDoFsVoO0tdg7ZG
-	 24zxqKM8Lg4q0ct2TgzG8dVNAlK01JAWKQ6LuWukHJeSOc0G6BOCSwv58h/AqcJ9ILQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797913189;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=dbRkdh1n0xatI9xMv5AdKbhCJakiOGOvY+16O/dH0wg=;
+	b=cNH3n9xbLasUtr7QGI0SN9q4WCQG+Mivj5OOjJE1vvkysLKrLQJy9NFl/3LrcxFFOk/R
+	 mpsbESoerycWS74UEJwle/2YCDsDDcyDGvc9K8PpZmoeNveb8kSAaXBaCLUSJDMB2MMOs
+	 8QL5QWA5tZPOuAHRHKj45KtlSLIXDeYmqsV/H0Ks0nXNVyoHx5dy3sCQcWi/as6gEfKJK
+	 d/foWYyY4M0ylrBOpB8fQPrDy+pq4h6RbWezf19ohgh150ICZnZ0kYD6OCn2CmbF68WmB
+	 UaLlZS6RpDZxwHSSoEHYaTf24RlvZHkdFMggYszuQwbaLnntAWdoE8Gxi3S2sEluCaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gahingwoo.com;
-	spf=pass smtp.mailfrom=gahingwoo.com;
-	dkim=pass header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=Q9BlCe9n;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Qeof859s;
-	arc=none smtp.remote-ip=103.168.172.147
-Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.80
+Received: from mail-ot1-f80.google.com (mail-ot1-f80.google.com [209.85.210.80])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED543606A69D
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:18:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED543606A69D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gahingwoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gahingwoo.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=Q9BlCe9n;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Qeof859s
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.phl.internal (Postfix) with ESMTP id 453B1EC03A3
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:18:04 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Mon, 21 Dec 2026 23:18:04 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
-	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to; s=fm3; t=1797913084; x=1797999484; bh=mRL85mc4ov
-	piAs56e/XPUorU0Ig5W0TjKVUnwuIcCJw=; b=Q9BlCe9npOpHfdVrOkppQxJi6F
-	YnyrabtplzSfTGEakj9QMvoSafsrXOmfhgxOCQtYJLcAqITaorKfXg/QOwcglgjU
-	Y50mA9Whqw7p3qizra9mDn5prhjB61KpfUZIsmk02qSc8j8skJFB+WYD8A485pIs
-	wLcX0hPbrW+ZieVmAIgSZm1VndfKQFQY4uybAH/zpgD2XAlOJKWmACZYmNYaxY0K
-	bnVVuBd0z0LayY+0prwXQIVm/cQqTgGQvfVYOEAbZE0S3EuBw1z+NOhHoZMNZeGZ
-	sZOH/47cRk9fRbalhnmoDRDOdRYZUuX38QTzc/5MCL9OKccDkOuiYdVjM4Dg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797913084; x=1797999484; bh=mRL85mc4ovpiAs56e/XPUorU0Ig5W0TjKVU
-	nwuIcCJw=; b=Qeof859sXsF7lZ45NASgDBK2Aw3roY/9jLgyHFaG4QMk0Uaoop2
-	hXDE+WneXFXm1JnIGmCbBHU8KE2hEJmwjzj0QFvzkpmC2SUjr7UBApEzbgYLHPuG
-	fF63get49VTUYR6CD+4u42H0fYURUPyaM4+fsVgw5KhFBVtRzqbVglWgbzKg+lK5
-	PSRnOx4ztFsrWUsy/UdFv1l41/MfK6s9yqtrTreeLj25Lw6CYnewOFer+qSXz5Ho
-	7oDFeVfhcN7OkzcGHDjEJexJ03VKhoYWghrQkHoxC/hTKqDaacr0JvzL684Etq73
-	wsXUpsVIU/veHCsc3B16Wa/8PzpzhEqu9Pg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=gahingwoo.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797913084; d=gahingwoo.com;
-	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:QRtZfyDOLOFS3uIpxpxP3bRN2rTVRc8VljmZB+XmCaBbHNp
-	4ZGoaumMZh02vXHYxJEG7GCwfQWQvVuKIPXUNVKbw7LXlhAzrbJUDIDqlzc3ZxfM
-	jj4KdxnqFo4jWtZVBt7CZ62ZxoXca1bohZhtbt/X3/FtIRODjTzlMCyHaRLvA7Zz
-	J5Gf4NGMpQe8YWjg+fIan7i6wHByrjHcqyZbn2rKXADZLiTSnST33sj8EElJTJCj
-	+I5dV9XnJVJpZTh9JleyyG0Mr9Y2xtzlanPQo82/fHuL3BFz/6ATvAA9qTgpHzMM
-	qAWoRgrCx53LaFvikoHpsRKzg4dEQDKBXI+4hlA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:nhm3b5wbItr9y/aALWpIEwxfsKWJZtl2y4yjJXaTPUU=:2db+Ma2jtiUrFA34GkYnWg0xKsmqgrtm97V4kn7KG9E=;
-X-ME-Sender: <xms:-_kpa4KyZOXhQ5mguwH-NX8uR1lg14Q1vZw0Hi6KtGSIBGnRJmfLig>
-    <xme:-_kpa9UUmaDMb71TK4nj0rDH9PhKFMIMJOO1rCkpWEQvJSplgIw_RziAyEz6RGEAq
-    chBXvnjet-c7zd4Zo7pzsi8e7cXWmJ8-wvHdCj86unHFxAnOY4J5o1E>
-X-ME-Received: <xmr:-_kpa8HEq_PV8e7JPpID58IcM4aodguaLligv0FMGEoR4pE_NTyXvXfeNqOyxWLuJo3b7QakYuZCPzX8Pp1UwqH85fdM1hR7udymy41L7A>
-X-ME-Proxy-Cause: dmFkZTGLYLrQBEcRnL97q0J8DNyaDEsRX0EFgMWcCs7yCcjgTNzRBFjPQ5923wrk4hrhux
-    LQ/trBoaJSr1i0LYzP9r8VlQfKswax0WynQvGJKNB3aKfv3lfLITXxA3/B6LT5H5Zq5zgH
-    Oef/+ZVEhkF+vQWDL4q33DvMbq+z7SSA2rwY6xWLz3CGXsoaq0yMuiDqdU1RmmDlKGiWzr
-    2fl/LmC8tLyMtmV+/flvkBJ9naGTCpA3EedOXrRh8iYpswg2LXPngbHjuL8MfkB/QLoayv
-    i8xgSclIXAGkNU5/ETnPylRXMCmbEYnqEYLmXcYmqMaCyxiv5sZAoZ8fo+MmOHNePw4+j2
-    vKD4Ur+hLf+liVF+p7enhZ7YvFiNbvOOtpDVLX91+PpADUHxTAKRtQiW8Wt2nmE1muBr0F
-    5u6OjwB5v2bt9ULA7Yoyy/U9GNZwsGwx6oI+vx1pt3W1rUwOZnjkdEw/fPyFolPyDOseTM
-    1vIHq4xtE2ozq2LbJosQ2lCZyq20CoExm55D7zEpvRf6NaRKx5xuKeWBcOrj8R/hrN9+6C
-    1MEp/hp8s+3X7pPqgzTN5+z81GZrNm3OYjE4g3k7ll35B4lSDDAvY5O/FHMfHwrybmJk9D
-    w/snJuLR5t+uCwTxKxO/dhfb+dLztTuOGdpWFtTepFJCABRpQ5ONIU+297BQ
-X-ME-Proxy: <xmx:-_kpa05r8nCxW8mopYzFfW4j3YXozPH_ljTbdZuGff6Z51sAoESS0Q>
-    <xmx:-_kpa6dXA1bzjyXr-v9SR_589ZRoebl0vsDovPvYnuEgmHyH9FzadQ>
-    <xmx:-_kpawncAIG4rfOQNQZlYnRjY1kmlJ8lbQBN6AYzHdieIO4sTKBKAA>
-    <xmx:-_kpa_9WFZy7UOPNh2x2vKaZuMt1ttBsHhTEmNQWnPfoCAAGYiGpvQ>
-    <xmx:_Pkpa9gezGx7CMQDP2SUIqQtuBvTcBPWJjnQk2Hf3Le_0gI9lFzyd3m7>
-Feedback-ID: i7a5e4b5f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 21 Dec 2026 23:17:59 -0500 (EST)
-From: Jiaxing Hu <gahing@gahingwoo.com>
-To: joro@8bytes.org,
-	will@kernel.org,
-	heiko@sntech.de
-Cc: robin.murphy@arm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	iommu@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] dt-bindings: iommu: rockchip: describe the RK3576 NPU MMU
-Date: Tue, 22 Dec 2026 17:17:31 +1300
-Message-ID: <20261222041731.2543354-1-gahing@gahingwoo.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA4CA606A68F
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:19:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA4CA606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f80.google.com with SMTP id 46e09a7af769-863a494dddaso1098504a34.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 20:19:48 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797913188; x=1798517988;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dbRkdh1n0xatI9xMv5AdKbhCJakiOGOvY+16O/dH0wg=;
+        b=MD2ySTWsd+UKjtb5mbF3erhr0eEmSAd85Gwbe/fuFGibSvef1Yjw/dxytSIfGRjFOK
+         Zh7EXcQ+caCiOqOSTcavmyO/wC8fp1vkih7XjtknjLUqJE6Kb7rqMi5ZdiAF8EA33Zrp
+         AGFz1wwF8tNWPTGCOE5xud+Pt/laVLBU+ckpPy9TOkxE+eI9Nzytz/fTOahBaOzfkoru
+         Dme7rJ/zKD5tUXC6v61b1nmPU1qmG3C5hPndAamfCtKZV4PNU2oldXQ52HKsfwH9xpDE
+         wJaMfFky1O6+0DL78VCCa11829UMtEW5hBAmRDL2UwYLKbBIN0JWVQ+5Nv6y2YnfoEIq
+         AaAg==
+X-Forwarded-Encrypted: i=1; AL+hErGsWCVP3U6nscHqVoTR5ESgF93jsmpSWnCPTICxXmlm1ZJ/JhDSkihVw9ql7muE/Y+dZZoL0/vkjsgDrLA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAx/y5DIRtXsg/PTufFYk2+FN7yXllv82pJP8K30NjeXxX6YZE
+	eM11veRufgUnbzYZ8+3LWx5yZtNs0wTvHImfZDuPDo1xXWXAxfeGT2do9+m6oaMDonTWY8kL+f7
+	ZRKi0vkr2x5JVafQ9X8+Oa7fxZfTE0Q++R/m8s6U+yVYLYqBuMR1Ml/G6B14=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,83 +58,185 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:1903:b0:57f:dd4a:329a with SMTP id
+ 5614622812f47-5892d1904c9mr1617005b6e.24.1797913187924; Mon, 21 Dec 2026
+ 20:19:47 -0800 (PST)
+Date: Mon, 21 Dec 2026 20:19:47 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b29fa63.eb87b31e.378437.0007.GAE@google.com>
+Subject: [syzbot] [input?] WARNING in roccat_report_event
+From: syzbot <syzbot+f9e658c7d32bcc47bd92@syzkaller.appspotmail.com>
+To: bentiss@kernel.org, imv4bel@gmail.com, jikos@kernel.org, jkosina@suse.cz, 
+	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-usb@vger.kernel.org, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-The RK3576 NPU IOMMU is compatible with rk3568-iommu but needs four
-clocks: aclk, iface and the two CBUF clocks. Without any one of them the
-IOMMU reset fails and the NPU does not probe.
+Hello,
 
-Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
+syzbot found the following issue on:
+
+HEAD commit:    190437dbf86e usb: misc: onboard_usb_dev: Add Xiaomi Elish ..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git usb-testing
+console output: https://syzkaller.appspot.com/x/log.txt?x=157881ff980000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=8b8bf5eb8036c84b
+dashboard link: https://syzkaller.appspot.com/bug?extid=f9e658c7d32bcc47bd92
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=16849687580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=11d7c773580000
+
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/7bd8f5c44d0a/disk-190437db.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/371e38814ebb/vmlinux-190437db.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/f59e8f5985a3/bzImage-190437db.xz
+
+The issue was bisected by AI to:
+
+commit cacdb14b1c8d3804a3a7d31773bc7569837b71a4
+Author: Hyunwoo Kim <imv4bel@gmail.com>
+Date:   Sun Sep 4 19:31:15 2022 +0000
+
+    HID: roccat: Fix use-after-free in roccat_read()
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=0fda8b45-c5bd-47d7-ac7c-4519ab4565c1
+
+AI-generated root cause summary:
+roccat_report_event() in drivers/hid/hid-roccat.c is intended to be called from
+interrupt context (allocating with GFP_ATOMIC) and is invoked from USB URB
+completion handlers via HID raw_event callbacks such as savu_raw_event(), yet it
+acquires sleeping mutexes via mutex_lock(&device->readers_lock) and
+mutex_lock(&device->cbuf_lock). When a USB HID control or interrupt URB
+completes in softirq/IRQ context while the interrupted task is in a
+non-TASK_RUNNING state (such as TASK_UNINTERRUPTIBLE inside wait_event_timeout()
+in usbhid_wait_io()), __might_sleep() triggers the "do not call blocking ops
+when !TASK_RUNNING" warning. In general, acquiring a struct mutex from
+interrupt/softirq context violates atomic-sleep rules and risks scheduling while
+atomic, deadlock, and IRQ stack / wait-list corruption.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=f9e658c7d32bcc47bd92
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+f9e658c7d32bcc47bd92@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: cacdb14b1c8d ("HID: roccat: Fix use-after-free in roccat_read()")
+
+------------[ cut here ]------------
+do not call blocking ops when !TASK_RUNNING; state=2 set at [<ffffffff818fefbd>] prepare_to_wait_event+0x8d/0x770 kernel/sched/wait.c:312
+WARNING: kernel/sched/core.c:9164 at __might_sleep+0x94/0xc0 kernel/sched/core.c:9164, CPU#1: syz.3.17/4065
+Modules linked in:
+CPU: 1 UID: 0 PID: 4065 Comm: syz.3.17 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+RIP: 0010:__might_sleep+0x97/0xc0 kernel/sched/core.c:9164
+Code: 8b 94 24 c8 17 00 00 48 85 d2 75 14 48 83 c4 08 89 ee 48 89 df 31 d2 5b 5d 41 5c e9 33 fc ff ff 48 8d 3d 3c 74 b5 09 48 89 d1 <67> 48 0f b9 3a eb db e8 0d 45 a3 00 eb 9f 89 74 24 04 e8 32 45 a3
+RSP: 0018:ffffc900001d8898 EFLAGS: 00010086
+RAX: dffffc0000000000 RBX: ffffffff87ca44c0 RCX: ffffffff818fefbd
+RDX: ffffffff818fefbd RSI: 0000000000000002 RDI: ffffffff8b3b5470
+RBP: 000000000000026f R08: ffffffff861c7e92 R09: 00000000000000c0
+R10: ffffc900001d8a48 R11: ffffffff8100148a R12: ffff88810fab0000
+R13: 0000000000000000 R14: dffffc0000000000 R15: 0000000000000000
+FS:  00007f3e288dd6c0(0000) GS:ffff888268216000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f3e288dcff8 CR3: 000000011a848000 CR4: 00000000003506f0
+Call Trace:
+ <IRQ>
+ __mutex_lock_common kernel/locking/mutex.c:623 [inline]
+ __mutex_lock+0x10e/0x1c10 kernel/locking/mutex.c:821
+ roccat_report_event+0xc2/0x340 drivers/hid/hid-roccat.c:284
+ savu_report_to_chrdev drivers/hid/hid-roccat-savu.c:168 [inline]
+ savu_raw_event+0x2fc/0x340 drivers/hid/hid-roccat-savu.c:189
+ __hid_input_report.constprop.0+0x319/0x470 drivers/hid/hid-core.c:2175
+ hid_ctrl+0x4a4/0x560 drivers/hid/usbhid/hid-core.c:486
+ __usb_hcd_giveback_urb+0x38e/0x610 drivers/usb/core/hcd.c:1658
+ usb_hcd_giveback_urb+0x3ca/0x4a0 drivers/usb/core/hcd.c:1742
+ dummy_timer+0xdb5/0x3840 drivers/usb/gadget/udc/dummy_hcd.c:2051
+ __run_hrtimer kernel/time/hrtimer.c:2079 [inline]
+ __hrtimer_run_queues+0x448/0x9a0 kernel/time/hrtimer.c:2136
+ hrtimer_run_softirq+0x1ca/0x360 kernel/time/hrtimer.c:2153
+ handle_softirqs+0x209/0xa00 kernel/softirq.c:669
+ __do_softirq kernel/softirq.c:703 [inline]
+ invoke_softirq kernel/softirq.c:542 [inline]
+ __irq_exit_rcu+0x17a/0x220 kernel/softirq.c:786
+ irq_exit_rcu+0x9/0x30 kernel/softirq.c:809
+ instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1062 [inline]
+ sysvec_apic_timer_interrupt+0x8f/0xb0 arch/x86/kernel/apic/apic.c:1062
+ </IRQ>
+ <TASK>
+ asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
+RIP: 0010:__raw_spin_unlock_irqrestore include/linux/spinlock_api_smp.h:211 [inline]
+RIP: 0010:_raw_spin_unlock_irqrestore+0x31/0x80 kernel/locking/spinlock.c:221
+Code: f5 53 48 8b 74 24 10 48 89 fb 48 83 c7 18 e8 46 aa eb f9 48 89 df e8 ce 00 ec f9 f7 c5 00 02 00 00 75 23 9c 58 f6 c4 02 75 37 <bf> 01 00 00 00 e8 55 22 de f9 65 48 83 3d 84 36 a9 05 00 74 16 5b
+RSP: 0018:ffffc900019ef9f0 EFLAGS: 00000246
+RAX: 0000000000000006 RBX: ffff8881f5726340 RCX: 0000000000000040
+RDX: 0000000000000001 RSI: ffffffff89522b8b RDI: ffffffff87f37e60
+RBP: 0000000000000283 R08: 0000000000000001 R09: 0000000000000000
+R10: 0000000000000001 R11: 0000000000000000 R12: ffff8881f5726340
+R13: 0000000000000000 R14: 00000000ffffffff R15: ffff8881f5726388
+ __mod_timer+0x409/0xca0 kernel/time/timer.c:1140
+ add_timer+0x62/0x90 kernel/time/timer.c:1250
+ schedule_timeout+0x122/0x280 kernel/time/sleep_timeout.c:98
+ usbhid_wait_io+0x249/0x410 drivers/hid/usbhid/hid-core.c:648
+ usbhid_init_reports+0x1a7/0x390 drivers/hid/usbhid/hid-core.c:794
+ hiddev_ioctl+0xddb/0x15b0 drivers/hid/usbhid/hiddev.c:796
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:598 [inline]
+ __se_sys_ioctl fs/ioctl.c:584 [inline]
+ __x64_sys_ioctl+0x18e/0x210 fs/ioctl.c:584
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x119/0x730 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f3e28ac9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f3e288dd028 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: ffffffffffffffda RBX: 00007f3e28d56190 RCX: 00007f3e28ac9c99
+RDX: 0000000000000000 RSI: 00000000c018480b RDI: 0000000000000004
+RBP: 00007f3e28b5d203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f3e28d56228 R14: 00007f3e28d56190 R15: 00007fff683080d8
+ </TASK>
+----------------
+Code disassembly (best guess):
+   0:	8b 94 24 c8 17 00 00 	mov    0x17c8(%rsp),%edx
+   7:	48 85 d2             	test   %rdx,%rdx
+   a:	75 14                	jne    0x20
+   c:	48 83 c4 08          	add    $0x8,%rsp
+  10:	89 ee                	mov    %ebp,%esi
+  12:	48 89 df             	mov    %rbx,%rdi
+  15:	31 d2                	xor    %edx,%edx
+  17:	5b                   	pop    %rbx
+  18:	5d                   	pop    %rbp
+  19:	41 5c                	pop    %r12
+  1b:	e9 33 fc ff ff       	jmp    0xfffffc53
+  20:	48 8d 3d 3c 74 b5 09 	lea    0x9b5743c(%rip),%rdi        # 0x9b57463
+  27:	48 89 d1             	mov    %rdx,%rcx
+* 2a:	67 48 0f b9 3a       	ud1    (%edx),%rdi <-- trapping instruction
+  2f:	eb db                	jmp    0xc
+  31:	e8 0d 45 a3 00       	call   0xa34543
+  36:	eb 9f                	jmp    0xffffffd7
+  38:	89 74 24 04          	mov    %esi,0x4(%rsp)
+  3c:	e8                   	.byte 0xe8
+  3d:	32 45 a3             	xor    -0x5d(%rbp),%al
+
+
 ---
-This was patch 3/8 of v18 of the RK3576 NPU series. Heiko suggested
-sending it on its own. It is unchanged since v18:
-https://lore.kernel.org/all/f44a5cb03bf1ac543d35ff30a8411d1ee95525c3.1795478392.git.gahing@gahingwoo.com/
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
- .../bindings/iommu/rockchip,iommu.yaml        | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
-diff --git a/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml b/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
-index 6ce41d11ff5e..e40c9ac2b463 100644
---- a/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
-+++ b/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
-@@ -26,6 +26,7 @@ properties:
-       - items:
-           - enum:
-               - rockchip,rk3576-iommu
-+              - rockchip,rk3576-npu-iommu
-               - rockchip,rk3588-iommu
-           - const: rockchip,rk3568-iommu
- 
-@@ -42,14 +43,20 @@ properties:
-     minItems: 1
- 
-   clocks:
-+    minItems: 2
-     items:
-       - description: Core clock
-       - description: Interface clock
-+      - description: Convolution buffer core clock
-+      - description: Convolution buffer interface clock
- 
-   clock-names:
-+    minItems: 2
-     items:
-       - const: aclk
-       - const: iface
-+      - const: aclk_cbuf
-+      - const: hclk_cbuf
- 
-   "#iommu-cells":
-     const: 0
-@@ -72,6 +79,25 @@ required:
-   - clock-names
-   - "#iommu-cells"
- 
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: rockchip,rk3576-npu-iommu
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 4
-+        clock-names:
-+          minItems: 4
-+    else:
-+      properties:
-+        clocks:
-+          maxItems: 2
-+        clock-names:
-+          maxItems: 2
-+
- additionalProperties: false
- 
- examples:
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
--- 
-2.43.0
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
