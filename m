@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.123
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797965334;
-	b=UaFT532eAtFGhczd7vY1Yj49zr0xmJ4+bJpeF300xa6cr6T1ZO0t74DXOFuu63huTxHY
-	 qE0SCBC1HMeJJnKzREzevNnLyOzFX3zMi+E/MAOXWNsmtGmqdC5qkyWhnvYlY/TjZpwIV
-	 Qx8pplE0kjImcWdsoZEgp8GM3wkAQ3GpwNeNWaA/gRzXCPK9sl949vkWHiJYlLSKmxJIj
-	 RelQX3aTd8z+pRxidJYjK6l6ilZ+jIDCjlwqa3KZcuAq3QycgbTzxmdksq9sKNnkedlYC
-	 7AFffDqUVS5/uc1tZeSGSek2FJEqZ8rWKDDII2A4+UYtVrC0WICio9NlT3Fo4rfZLHg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965334;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=fZQ/uwOez7FaG9uYvhse5+MZJjIRvNxfz+hbtxGBDJw=;
-	b=aCI3Oda+3jt8mn4d+PMJrNXRdpSCBD92+Qax2V77LwHX2804CAsjvUwlBe94gZBvDZPC
-	 XjtD+4IexS1HpKk5b5wIQ3LAUd1MHFkZANVsCZUsayyDntdE28Q4RrvSezsZ6drJ5yB+G
-	 GVQZvGuJex8zFelYxQfHpNq5PGISkfX0rqy/fAI30XShLsknRd5A+mGQiqgP4B8p2isw+
-	 Ks7E5iRKVigrSLwX6LNtSho8CvkDWH1RCk9/mdIXKJk/UOUZxBpl8RAs20cMl24gUduBz
-	 EVlUlR5EBlXS4jp2Isln3oVW9JixPooNx+SKWmClX1BpkRv9FgB/n8D+Tp3db3+XC7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=qt0WwIgb;
-	arc=none smtp.remote-ip=109.224.244.123
-Received: from mail-244123.protonmail.ch (mail-244123.protonmail.ch [109.224.244.123])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797965335;
+	b=hxnXPq1vPiXc5jmibqaYebD2tlJnEFuB/RdLGBNzDfxflBaIp1jyCCgyDm6eQbKuoH7i
+	 wezTr7Q01NQdXZs5ztP+JiuvYa5S6rKcu8H/MeJLu6nGwwt6Be7YkwxhxVCiOMEiSZJPa
+	 SHkhv3BSXZTNH3wv7MJdpoycBWfYkbn97ET0SATOAQcjG4FkzGizRJKg3qfxu2jajrveP
+	 Z1ov0dgDnxEIav5pgafJVrk8R6zq6ibJEdDTDB96x9EFq7ulgNM3XsrCn7QhrcKKHu9HT
+	 bpnbipR9YKPWjvzykdAcLQHAG1xB1wlSahJ45T1hGRLKJ8FoAVIVh6t5QBIKH4FOpnA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797965335;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KC2LZo6K91WfNBsAMoX9nKIrdf6mPsf7aHjAGlRgSs8=;
+	b=rYZHGSRG0Q+0jdHnSmqVbRhQPIlNoNke74uoFr+SBGZhU+wXl/7o99FF33csvuja6pPT
+	 8qpdkudBm/UtI85nRKn/Su+sdrBQlIqZa+oGnetPwPDsjpK36Z5exZ9JPnbloHyqTRwBb
+	 05QkW6tM/WuBttxTYvM5gaUXmzIkURWPaLSYYmoirMixcufPoTZDolKbmQggsATKhzeHY
+	 znRFzaQfOpWv4+kj29xlIx3xeZbVn3X0HpP2Py4EJnPv2UEfPaiRADq0r7hG/TzlSbj05
+	 doe36nwVpxUGR5s+DnjMKTzPg8BNoy3qv797YvvC9qK4HQGpllNrA5+W1S3GKXakpfA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCA58vX6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A11E606A33D;
+	Tue, 22 Dec 2026 18:48:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCA58vX6
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797965335;
+	b=NRe3V8ZCYyOOMlJ/ZaEJcWLhnPlfMD1XvOzs2mFPB48PGQRd32FI7vQ3sRHtbZRscsNk
+	 fRNLAx6QvWgYv95ZQZsq6Uk2A18zTds4du/RGGL3DXDHXMBxdvjihZ0fcx1pmWG40uo7k
+	 nvioc5/FrSStPj5HHabT91sKk27vE+NlUcduJKH/LCXxoYK/ayH5rGMAI55PRqKJwOiBW
+	 uICCkkuncxfBpX12192NqbZwl8oJGVXZ1laFE+tg5Moog4dHZXcuNZ6txqEDPk44ZedBr
+	 83xgDLsU8chQL5xwBK+ioLdGBfkEJ0pYhzX6EjX1h4bWZijTJRh2A+SplkIwzX+N2WQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797965335;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KC2LZo6K91WfNBsAMoX9nKIrdf6mPsf7aHjAGlRgSs8=;
+	b=O37GR+QLrFb7Uu8bAZncaWaX1Ep3N3aVF04Lg7OWS3WEw6PEnsHjUh0YgJGrTrpX9tA8
+	 GOf/xw+IypxlpbRelLe6WVjSgU4Xu4D36aabK4vHIlVVXyJUNfkdA576qXOPAixevBPYt
+	 OISJhII5AqKp9WlyJMVElTZ8mCHvN3OuwZIur70SftzrGBnBqaYWWk1C0/x34Rqbc+0iY
+	 FqvyFSBNIkbj1ZdngcqA14fHquQgBVCUT118y5CFD7oB4HT+4uMPH+ZsllepNTwPp1zim
+	 js7OglKlIWO/eO+ghKLNuRJysp63r7OA4tB3aDpact+4HEK8aU9BqOkpDXoxLdNTfhQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24288606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:48:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24288606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=qt0WwIgb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797965330; x=1798224530;
-	bh=fZQ/uwOez7FaG9uYvhse5+MZJjIRvNxfz+hbtxGBDJw=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=qt0WwIgbaYx6dl+vV0NIflB6U4CbZlSTF1heAWmhbJ7bnL1erGwAWK6h8LfczQ9Rj
-	 0qwTMVpLbuIVnNd7uf7Up7SdYmCyL1KEdJnoJIPC6UNNJFF3hdbDM4DHALG/oQ39yz
-	 F2HXL0J7ViULys0VAi6Uvw7tMe74iDDSkT79BHFWQLAWSw1idFJ0AJdiHVUbMUykXf
-	 UCuO7+FsoNpHXZsbZKl8tLA6AmqOk0mFixiOh3PDU45+Cqolg8PI+b8ppxq54+bWYB
-	 oiQ/9PC2FqsraKvxWBT6C/Jd+x7ikEY6R2PS/EWOOOS/bXBAaPdVqKXyNRhG7vwh6z
-	 54igr5qJWI5lA==
-Date: Tue, 22 Dec 2026 18:48:44 +0000
-To: yaolu@kylinos.cn
-From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Cc: harry.wentland@amd.com, sunpeng.li@amd.com, alexander.deucher@amd.com, christian.koenig@amd.com, siqueira@igalia.com, amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] drm/amd/display: Fix dm i2c adapter lifetime on teardown
-Message-ID: <8A-eyMHUFadmZ4JfX95A88X9VphuV0jVtYGoExsQN5nFSHF9qojpZgryvbZSYN9vCQy_TfH0r5Ettbbs7Ro1OMQ-kJOjsNE5Py67YzJwIw0=@protonmail.com>
-In-Reply-To: <20261111021925.63610-1-yaolu@kylinos.cn>
-References: <20261110070204.307887-1-yaolu@kylinos.cn> <20261111021925.63610-1-yaolu@kylinos.cn>
-Feedback-ID: 19860221:user:proton
-X-Pm-Message-ID: acb0edc4d6773308a68b9d5944f880246484284d
+	by smtp.kernel.org (Postfix) with ESMTPS id 8BFFA1F000DB;
+	Tue, 22 Dec 2026 18:48:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797965335;
+	bh=KC2LZo6K91WfNBsAMoX9nKIrdf6mPsf7aHjAGlRgSs8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=FCA58vX6MCa12uW7lfg7jBUVpBw9ubngIgBcEa7ZFz0RwJDSEdh/1Jbp56lH0DiAD
+	 xDV5Ay+dWfo1a10I6q3bMuKcyHuxKYN8SDSC04R5b24+pYRe5IdECoGYp1w9ZJamqe
+	 P+UBINmgSQ4m2uPc0w8q9I84smiCrJ8QRIu7opPQt/YqvI6Xze5ZAN52cnzUU8m1lL
+	 Tq5aoVIP2T1WR5bw9X50s+RiJIKMVTTRc2K26D6ypeM7annjCR0W99rGoPkqBBfC2I
+	 pu5j3FuuIupyk6eGCl4uZzOwuYl0GBHSYjD4fspjGNWzdgvQZRHIEwOEJfxPApCF+X
+	 GF17wGT+2aD1Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 18F9856A6C;
+	Tue, 22 Dec 2026 18:48:54 +0000 (UTC)
+From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?= <devnull+erenozen.protonmail.com@kernel.org>
+Date: Tue, 22 Dec 2026 21:48:51 +0300
+Subject: [PATCH 2/4] drm/dp_mst: Reject 10-bit and out-of-range I2C
+ addresses
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,62 +83,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-dp-i2c-10bit-v1-2-f08a46b7f6ee@protonmail.com>
+References: <20261222-dp-i2c-10bit-v1-0-f08a46b7f6ee@protonmail.com>
+In-Reply-To: <20261222-dp-i2c-10bit-v1-0-f08a46b7f6ee@protonmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jani Nikula <jani.nikula@intel.com>, Thierry Reding <treding@nvidia.com>, 
+ Alex Deucher <alexander.deucher@amd.com>
+Cc: Tom Chung <chiahsuan.chung@amd.com>, dri-devel@lists.freedesktop.org, 
+ linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797965332; l=1781;
+ i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
+ bh=Qo/nvS5UYTZl2JJWeQPCDpKXjdMk3F+kJIMmgep01r4=;
+ b=rI3Mz/rHTCglne/fOTibkmuQiD0Eu2ryN5IAIOjfiZLy3snZJ0mtdiypiE6+kfZ+7z6868nKO
+ K1GUf2iCqVJC8/V08ez/SYMnDEwroGXmodhGSzMNeZBkbw8LzQZJckh
+X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
+ pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
+X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
+ auth_id=1479
+X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+Reply-To: erenozen@protonmail.com
+Content-Transfer-Encoding: 8bit
 
-Hi Lu Yao,
+From: Eren Özen <erenozen@protonmail.com>
 
-I tested this on amd-staging-drm-next (e7b61e848adb) in KUnit with
-KASAN, using a mocked DC. I have not run it on real hardware.
+drm_dp_mst_i2c_functionality() reports I2C_FUNC_10BIT_ADDR, but
+drm_dp_mst_i2c_xfer() ignores I2C_M_TEN and the sideband message
+encoder keeps only the low 7 bits of the address. A 10-bit access to
+0x050 and an access to 0x150 both end up at 0x50 on the remote I2C bus.
 
-I can reproduce both use-after-frees from your commit message without
-the patch. With it they are gone, and the adapters no longer leak. But
-I found three problems:
+Stop reporting I2C_FUNC_10BIT_ADDR and fail the transfer with -EINVAL
+before anything is sent if a message has I2C_M_TEN set or an address
+above 0x7f.
 
-1. When the driver is unbound, i2c transfers can now race with
-   dc_dmub_srv_destroy(). DC register accesses check dc->ctx->dmub_srv
-   without a lock (amdgpu_dm_exit_ips_for_hw_access()). Since
-   e4ae30a12aa9 the adapters were already gone at that point. With a
-   sleep added between the kfree() and the NULL store in
-   dc_dmub_srv_destroy() to widen the window, I get this for both HDMI
-   and DP:
+Fixes: ad7f8a1f9ced ("drm/helper: add Displayport multi-stream helper (v0.6)")
+Signed-off-by: Eren Özen <erenozen@protonmail.com>
+---
+ drivers/gpu/drm/display/drm_dp_mst_topology.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-     BUG: KASAN: slab-use-after-free in dm_read_reg_func+0x16a/0x270
+diff --git a/drivers/gpu/drm/display/drm_dp_mst_topology.c b/drivers/gpu/drm/display/drm_dp_mst_topology.c
+index 7ce9e212770a..9f5bfbf749a7 100644
+--- a/drivers/gpu/drm/display/drm_dp_mst_topology.c
++++ b/drivers/gpu/drm/display/drm_dp_mst_topology.c
+@@ -5941,7 +5941,12 @@ static int drm_dp_mst_i2c_xfer(struct i2c_adapter *adapter,
+ 		container_of(aux, struct drm_dp_mst_port, aux);
+ 	struct drm_dp_mst_branch *mstb;
+ 	struct drm_dp_mst_topology_mgr *mgr = port->mgr;
+-	int ret;
++	int i, ret;
++
++	for (i = 0; i < num; i++) {
++		if ((msgs[i].flags & I2C_M_TEN) || msgs[i].addr > 0x7f)
++			return -EINVAL;
++	}
+ 
+ 	mstb = drm_dp_mst_topology_get_mstb_validated(mgr, port->parent);
+ 	if (!mstb)
+@@ -5964,8 +5969,7 @@ static u32 drm_dp_mst_i2c_functionality(struct i2c_adapter *adapter)
+ {
+ 	return I2C_FUNC_I2C | I2C_FUNC_SMBUS_EMUL |
+ 	       I2C_FUNC_SMBUS_READ_BLOCK_DATA |
+-	       I2C_FUNC_SMBUS_BLOCK_PROC_CALL |
+-	       I2C_FUNC_10BIT_ADDR;
++	       I2C_FUNC_SMBUS_BLOCK_PROC_CALL;
+ }
+ 
+ static const struct i2c_algorithm drm_dp_mst_i2c_algo = {
 
-   Moving dc_dmub_srv_destroy() to right after your
-   devres_release_group() fixes it. Two more frees then have to move
-   with it:
+-- 
+2.56.1
 
-   - dmub_bo, because the IPS exit code uses shared_state in it
-   - dmub_notify, because after a failed init HPD work can still do
-     AUX transfers through DMUB and read it
-
-   destroy_workqueue(delayed_hpd_wq) should stay where it is, because
-   that work uses hpd_rx_offload_wq, which is freed after it.
-
-   This touches the same lines as my delayed_hpd_wq patch [1]. I can
-   rebase mine if yours goes in first.
-
-2. dm_test_create_i2c_oem and dm_test_create_i2c_hw_bus crash, as
-   sashiko-bot said. They pass with this in dm_test_create_i2c_setup()
-   and without the two kfree(i2c) calls:
-
-=09ctx->adev->dev =3D drm_kunit_helper_alloc_device(test);
-=09KUNIT_ASSERT_NOT_ERR_OR_NULL(test, ctx->adev->dev);
-
-3. devm_kzalloc_obj() is not in amd-staging-drm-next yet, so the patch
-   does not build there. I used devm_kzalloc() for the tests.
-
-With these changes the race is gone in my tests, and I see no new
-failures in the amdgpu_dm KUnit tests.
-
-Are you planning a v3? I can test it.
-
-I used an AI assistant (Claude) for the review and the tests.
-
-[1] https://lore.kernel.org/all/20261216-dm-fini-hpd-wq-v1-1-f81714843530@p=
-rotonmail.com/
-
-Thanks,
-Eren
 
