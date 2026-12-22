@@ -1,57 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797965175;
-	b=Ok/FMEcLmTsnz1giPZFketyqw7yDo9Ibw8X43eZdwS4gdddFU1nOMQK6fIVC9DNO3TgC
-	 iV3I7uQJvyx+q590e1/GOV0dz04U0rK+MdvllK9o+17MZ+CE45rgTanC9NiOlgOgMR6/g
-	 rwW6/y9mscvS6Y7F/jv/JU8Yk8O4g8P4lh6H/yh5EWDKQ0Ed3f2QnkD1Lz+2/4+uzEjDx
-	 zmxIh+ts92TEfPHWLxPysmthiKwqPjiw5eUTDJBHECPWHrjPn54UWXvYms5KEyX+2eKOO
-	 wL2gncKYf8Q7yYslPWv/sN1z6DhmAeQvdNWIFU9yciph1PvGPoUjmVP0TP0O2JSPwHw==
+	t=1797965180;
+	b=U1cbDAkz47KiR/mTcdSP3Mpd7jkStSUTqV/vcu41oAvAjjJIGAMispoaW0nT2dwiuDYZ
+	 emiM+qT0QRqA4ALHE1XWV7AUneKQv5wYHGND9F94p4jnjce8vdTlLe5QLUAsbkz+rHHDV
+	 mPWhBTjRacFp8kPaRmB8EmK2CENrtBmp0YV3RB0WPG/nXl/DUfDQVLph5YnKlHkKy4MWI
+	 DrGRXtHqONPAcOVwbeBa8qidoWbtNeRKsas3f5uPkYUi9dDHjkCaAMgePbB7QGR3KCgDF
+	 RWhrAx37adM0Zr+SqbCtP+bTno6O2AzV5Gtc/jDVVlCpoPDJSfm3E++ikS5oNXkRvYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965175;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=Dz0iQMlNi05ummfBYq7JE+QjsPAmP+YLPv1YolHsqpQ=;
-	b=VnOYg83oJDJu20Ig+j1GNDa/qnruq+S5mLNJCwBOp4o6sXXInSWdoeRClBDvtUwUMhXJ
-	 ISl5wDdFMh5abjaD17yb/nHldZNiikPs+6WBWWyJSZfCGuZl7Z+yzPXa6l1obz854f/vb
-	 fKzCp6NfYajHocXjd9feUtVTYEs3o9kXBAK7B0B3eVNSd9X+ryc3v8t4KOHYqqLQB2ged
-	 rRMfc1GokF1Y60SljMNI6BhJMwDneiKpoKAOqhBlYMWZSUVcLZf9vz2Sv+sCd2HGHJNNm
-	 jL7BltkyTgZouBNmu8ZwhdZr4m6H0EeFSexO7z66nj8C9KIHGgHBM7Y2bBIAHwLuT7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797965180;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=FJKNq9cZCf8PdBswktqz24+9Zzzz77L15DndS3d+KHc=;
+	b=erj4TL6YAh3SZUj9PVncHoIKbCfVl7cbqsYJ0x+WMAJ3REFtemfoPbMKilt3ekuHy/xF
+	 PTsJRIkVqC4JrG//4UsQnxxCnsxUOFXCnG4F/nW33/pSmfM/FobIGXZNClNys2BHgL1jq
+	 5NTd8XA0+YDKxX/auYEXmhtqU5j7ApT0zXgXVaGqBmku4O74VLxwrg1XdqBMKLMTvzTTO
+	 7KJRvmgxUPWjyG7h6W4pbxFMUjqyHqBujrKlWtzawkBScg0ureX7NgCluaiJKWvXnK7Qd
+	 hRcxIjXt67obNLW1xTRLHc6AGwcJMjYo6u+EjuemESIp3GgV7HQeZPnRXztXvQ9l3qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=UA75sumr;
-	arc=none smtp.remote-ip=216.40.44.14
-Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZSx93KC6;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5A77606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:46:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5A77606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73E53606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:46:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73E53606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=UA75sumr
-Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 6243014033D;
-	Tue, 22 Dec 2026 18:46:07 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id 6A78B20026;
-	Tue, 22 Dec 2026 18:46:05 +0000 (UTC)
-Date: Tue, 22 Dec 2026 13:46:04 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Anubhav Shelat <ashelat@redhat.com>, Youling Tang <youling.tang@linux.dev>
-Subject: Re: [GIT PULL] eventfs: Updates for v7.5
-Message-ID: <20261222134604.480a3fcd@robin>
-In-Reply-To: <CAHk-=wiFwrt2p4CKfLLN-Z9yEuYBh6E9gwcQjRd_g3mSmuHUyQ@mail.gmail.com>
-References: <20261221113810.4cdac8dd@gandalf.local.home>
-	<CAHk-=wiFwrt2p4CKfLLN-Z9yEuYBh6E9gwcQjRd_g3mSmuHUyQ@mail.gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZSx93KC6
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38ab8092b33so1752203eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:46:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797965179; x=1798569979; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FJKNq9cZCf8PdBswktqz24+9Zzzz77L15DndS3d+KHc=;
+        b=ZSx93KC6Ymc0ITqJo9IbI7FI1VR7TXWYrn3PRBVi2wlQlhWQr/XDk1qvMAt6bAOmOZ
+         lrk1T8IL5HzxNdGERrE7gsDUO4S0SLYRuMwPcydKVaiHs81Tz/x7r9i4O1PfjbaZ84SW
+         CsRA/O8XccVNJ9+q7d6kHAF/SOeS084yi2K8VeHDVtWKU6vfn+toMERkCTlIyIfau3WK
+         YidOvuRmkzkGDAPTNPn+xac1beb3LD96J8JlfItrLhhde5wlEKVaqsc3qnU/QIPGndb9
+         PTfzp1yW3ukBNPHBJrsznk4w5UfjZJy5QpkQJL2FAONg4qTqQZtiAR1fmbnAG/qUniER
+         Cqwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797965179; x=1798569979;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FJKNq9cZCf8PdBswktqz24+9Zzzz77L15DndS3d+KHc=;
+        b=w70rilLnEn70KN+OwuFxgje/y7AyNRoSKGU8/fj3SXvxz2B17P8CJco/Y/t39Bw9HY
+         NfqoO1HJQ3fYZKkLuJkHmVl7HxiGJ4NwszhD1O9KkBuz33hqzydgwjIzDUUqvzTJt3F0
+         tW5DQDn3QkvELeihA9ndIScqwl6NbYoS+Ct/+PCg2x7IInxWo07rWsPEXl8jYJc5Pmip
+         fhqhnNcdVPS3EUsJk9JVaSYNMca5Hc4++hH5gu2bd8Lxoq4OQ9H5kLgtTv2XI9WqrFYu
+         EdX/dvnOhmodHkTZi+Jp70WCGTG/+BDnxoo4dD8TY2b0i8cqtL3dY8uTMs7pz1QpKteb
+         W4Lg==
+X-Forwarded-Encrypted: i=1; AL+hErGU5H2H0mBjSk+/KFV/+ecYAqlXAgsboowfYoKJ7tspDsgTHPWpdXdW3aOLVs34zwhjlVsNZOuPxkB1P+o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG5BL6nkdComghKTK0HTcD8fZTtMw4PJBv0CmsxM/f+IaUAqazJ
+	iOAViTkP3HrtPx5wXzpAQ2+7ms9mnJt8pz2jzbyHgXe4IAbU2xe4wG3b
+X-Gm-Gg: AZFdTZfIE0qNS6V9VA2TXQyqt+dhOk+WnCg5gsWOfjohLPNcG0bD06qg3KrFsoVmglV
+	CDmNAgMKHMme1q3lF+BDqhINIoHJ3bhkjy64R5Fjgr3nHzrh5LJg3X5lhsilT3vuqg6X6h9n+Z8
+	NtvwB6+urfS6Ur4QGAM4T6i/M8lyoNguIxz2me4/HNl1XjT5v2Wh/ZSLfq/SBWlwW5jmW5Kwkuq
+	nMs1lQhnN8ly/tn8RqCa71L1eVZ86goczxq/miuTSvdMxJ8+pbKPPuSKWrt/bkSE+nweZuEt6Ff
+	Mf7bN36V+A+HDbDB2GU13ZM0yMPHMfjzp11n6bQ05i+mB+55H7Xq+ETfP/qjd10HZuR9QfiL9pI
+	7NvLdjb19bi4BDumWGwElkEDdWPucNirtPWjj4SIZskc/qgYnr5YMl/QBKUWVBVMyoysNh3qm7k
+	NHe/NqLbqFIB+lmTunbEXQoQKwgYAYPzqXTChcFC6EtkuXpS6PsA3QnCBMNNGVnxrZcKsuoUqVD
+	5FQgBEYDjq6okIw28XZy+F02V72MeF02h72zZMnQC3qrrx121i9CilnGgLZbwyyXVYDzw9JEUKQ
+	7Hnn+mTZedylDIFr9XEIdM5GFH++oztXBV9AaedHjVoAb3IEuQK0LgvposELAahaV1w9mcqEhVV
+	rAWBPMpv0gvsClvgsLcGa5wY=
+X-Received: by 2002:a05:7300:6ca8:b0:38a:5954:46c0 with SMTP id 5a478bee46e88-38b2787c109mr3685692eec.8.1797965179447;
+        Tue, 22 Dec 2026 10:46:19 -0800 (PST)
+Received: from taehyun-Inspiron-16-7610.. ([180.64.179.198])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366864sm34842904eec.21.2026.12.22.10.46.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 10:46:19 -0800 (PST)
+From: Taehyun Kim <taehyunkim.mail@gmail.com>
+To: Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	linux-kernel@vger.kernel.org,
+	Taehyun Kim <taehyunkim.mail@gmail.com>
+Subject: Re: [PATCH] sched/fair: Cap per-CPU group shares at tg->shares in calc_concur_shares()
+Date: Wed, 23 Dec 2026 03:42:01 +0900
+Message-ID: <20261222184201.108586-1-taehyunkim.mail@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222163945.101132-1-taehyunkim.mail@gmail.com>
+References: <20261222163945.101132-1-taehyunkim.mail@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,76 +107,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout05
-X-Rspamd-Queue-Id: 6A78B20026
-X-Stat-Signature: 5euhdmo6d5xjezscq8n39dx11wk9ygtc
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18lbH0LUr+aJh0ibkB0URXMiTkiT5leotM=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Dz0iQMlNi05ummfBYq7JE+QjsPAmP+YLPv1YolHsqpQ=; b=UA75sumrmkzV/urNhAxWb35+5fDACmKcyBit8aXc6a5mJi/9Ev7mfl6eVZaX9Ymv05j5ybCMLv4So/1iKsGwtJIREFXXiEgnq0MueyIU9D4+BlxVAcpgmH+UVMIdO8FcB/AyJQLzOUO3bmjjqWa2F8UPG+FHFuDym6GHix1L/n0=
-X-HE-Tag: 1797965165-958230
-X-HE-Meta: U2FsdGVkX1+3T02WQFKXVa9muqZChUXTfgvL005yKIYI8Llm4mTdWyiliCmW9qrhcYDAO2xpsY8iQPZtEjGyCtaGC+ktThQwSJOZ3HW0xvE30RJARSBYVFJ3WErPVBinO91rz0GICrv5NvF9B+di7yTiRjKlru2tsJZ9vXPExgLRB7NKN/j4a+lZvoMogF7We79MakBuBlr7262F8oVvI22gDZfXPwnr5I6gnL7BwSjvsIOkkMdyMYt3UrZnI3x3tpAI0hJnHg9WKFW62pPnhojwF5JNULRYt6P2bfByv/5FdS5R64xtkR2SOnbAntVx77tY5vFDFIGTxNqm1anXbnxx1GJmmw1rQHdqLwO+pbqMbEgkpybI77aHpyK2ykbBANbRC9UyVr5oAR9E5NfMsWdjnKvNFKoIK583P2z6SF+N/HCbQw/ABoNMhmLyDdIA
+Content-Transfer-Encoding: 8bit
 
-On Tue, 22 Dec 2026 09:27:46 -0800
-Linus Torvalds <torvalds@linux-foundation.org> wrote:
+Following up with a caveat found during non-adversarial workload testing
+(Linux v7.4 KVM, N=8 vCPUs, sibling cgroup v2 with cpu.weight 100:100,
+5 runs of 5s each):
 
-> On Mon, 21 Dec 2026 at 08:38, Steven Rostedt <rostedt@goodmis.org> wrote:
-> >
-> >   A new mount type called eventfs is created and a directory under
-> >   /sys/kernel/events which by default is readable by everyone. The only
-> >   files that exist in this directory are read only format files for the
-> >   events, perf ids for the events and BTF ids. None of it gives away KASLR
-> >   or other secret information.  
+Capping shares_max at tg->shares introduces a load-balancing regression
+for unpinned bursty nice-0 workers when a sibling group saturates all
+CPUs (1x busy coordinator on CPU 0 + 7x unpinned nice-0 workers doing
+5ms work / 20ms period vs. 8x busy nice-0 sibling):
 
-It's the format files only, which should not expose anything. But you
-are correct, it is possible for root to put in a hard coded address
-which would expose that. That is seldom (if ever) done, but yes, I agree
-that should not be shown. Sorry, I simply forgot about that use case,
-as it's not something people use. But because it can be done, this
-should not expose it.
+  staggered wakeups:
+    concur orig:    wakeup p99 1.41 ms, completion p99  9.75 ms,   0 overruns
+    concur patched: wakeup p99 4.51 ms, completion p99 18.02 ms, 469 overruns (>20ms, total across 5 runs)
+  synchronized wakeups:
+    concur orig:    wakeup p99 1.40 ms, completion p99 10.99 ms,   0 overruns
+    concur patched: wakeup p99 5.62 ms, completion p99 17.96 ms,   0 overruns
 
-> 
-> This looks completely wrong to me.
-> 
-> If I read this correctly - and admittedly maybe I am not - it means
-> that when root adds kprobes etc, any user can now see them.
+When 2+ unpinned workers transiently land on the same CPU, capping that
+CPU at tg->shares flattens the per-CPU load gradient (1 vs 2+ tasks look
+similarly weighted at the root rq, attenuating per-task h_load), which
+can cause sticky co-location similar to 'up' mode (where 3 workers stayed
+co-located in one run). This may be part of why calc_concur_shares()
+originally left shares_max uncapped.
 
-Yes, they can see them just as perf can then use them.
+For completeness, pinned bursty workers (completion p99 9.51 -> 9.51 ms),
+fork-join serial phases (mean 28.77 -> 28.68 ms), and cpuset-constrained
+groups showed no regression; intra-group nice asymmetry (1x nice-0 + 7x
+nice +10 vs. uniform sibling) traded -9.3% aggregate throughput (3.12 ->
+2.83 cores) for restoring CPU 0 sibling p99 (14.86 -> 5.26 ms).
 
-> 
-> That sounds completely broken by design. Making it "read-only" doesn't
-> fix anything. It's still completely wrong. Exposing *any* tracing
-> information to the world is crazy.
-> 
-> Tell me I am mis-reading it.
-> 
-> And Steven - if I am *not* mis-reading it: STOP DOING FILESYSTEMS!
+Feedback on whether this trade-off is acceptable or if a different
+direction is preferred for 'concur' mode would be appreciated.
 
-This is why this is a separate pull request.
-
-> 
-> You have an absolutely horrible track record here. The only reason I
-> looked at this is because your API's in this area have been
-> fundamentally broken in the past, and this looks like more of the same
-> complete "nobody thought this through for even a second".
-
-It's been out there for a while (since June) and I even asked for
-reviewers and nobody but Sashiko will review it.
-
-> 
-> Again, I may be completely wrong and I only skimmed this all, so maybe
-> there's some fundamental reason why it's fine. But it smells to high
-> heaven even from that very quick look.
-
-I could require the perf capabilities on top of the permissions for
-showing this. If perf can start it, then showing this gives it no more
-information than the task already has. But right now, a task with perf
-capabilities does not have access to this information. That was the
-point of this code.
-
-I'm fine if you don't pull this. It's completely separate from all my
-other changes. This was only to allow perf to be run without full
-access to the tracefs file system.
-
--- Steve
+Thanks,
+Taehyun Kim
