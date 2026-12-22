@@ -1,56 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797913220;
-	b=CeXjMcaNqu+R7z8e2ZqDj7XPHpFv9T17b/60UchSsTu+wtqXYa9NvJjJ7Xj3JiAuc1k+
-	 pP2t7Pdf/3ZxYRz560sPyVJqg48aaM7n1qdZ8gX8awgUXjDlYB1Ttr36V0ApBMa0FsFsp
-	 3bGhc2ydkq6Q8isZSF0vdKVFWDtU3otOSGKT4HeYljRVw1eHIswQhNoPCb4CfJLDwqu5Q
-	 W2DzLlodeGbQuRiRuK4MKDxytZC1l/6C06b7ul7HDHwUtQGjaEPC88Asyxibfnz1YHsx/
-	 rYBMUw92HJqZ2e3qQqAl5dhkF/EwBvlkbbgrpkYcMIDIkZUsbAIQnL8otj+/LEsZUqQ==
+	t=1797913360;
+	b=r0Y/ikFsBgfiMQCWfB5GplLmZYfwh4RQJQyld5gIoV26w7DZn1PJHtdNEC+VdJ+vMLxE
+	 Blk9bJ+wdzo5Q/x4pTfeaO5iNl3m0MJ/rtFvVLmQKg22CzhW46lwHJfT3R2k65MDF9/DZ
+	 xkl5MJPaTROkTH6Xb4lxo0xVga1SZuD/3JWUt+vGIsu2X8juV1zAM4LZwnFwHpGUqf7sN
+	 o3qbsJzsAjQ1mTZ2n9rC/syEVhxLbD0kLenccK7LLEBpuWBIvRf1G9Jwgt/8i1w7RnvfV
+	 cw6YDMfD86IneO2ETtjb5cBin1ExrpFSMdcYdhSFwI/DkQTn/Kxe5sdpemXO+Kf7YyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797913220;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=R0H5qqW/XGjnSAt+HDZOf696fIV7vghP6UarsCQZ+LU=;
-	b=oJlPmuiUYjE8v8AapWc5/C+dkLlA3WMDuvsYQKBAc79NPmqtPskwrfcAXplDLkys9Dka
-	 9IpCTkY5cSa4OegwlF5UvqaJVbnDs1IJj7EwaMNPmfrsHBQ/rWBKnGw/nhn28h8E4rAox
-	 d2BQpWfvHTWoU3uKPuRQVU51+9tNuT2P2y30jzoBGTRSUo/gNLqeU14cFIT68CTRvtcvQ
-	 RR7Qxsy8MCxgcQMtUfJ7bqW9HqsqraMWq22pX0Rj8SAo+YkpRNB/6t5Jenm2p3ahe84Ja
-	 6n3UUQT2K5TXwe8qQpbcLXV02mtU8OAdbsPH+gC5sNlnRLPRp6auEUE4KQPWLwtRrRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797913360;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=M1nKmQxgSyYzjxK56D5xoYY0AaAB8g5L980ObFLVgTw=;
+	b=079Y+sWAf/5VRnrYNn4WK3xp0Cj1DKYApbqiezEgfqPWy8tKZ+Kst7OJ3yfvXLeOeSVA
+	 74zL9OGB+Zd/gMploxgZDNJFsZ21n7Olisaf+bI8OTMkDHTvEFfzphC6UBOfzXJzlfYHW
+	 dbNNuvekIq2RVBEOehgVx1+wFB5OWTUZFcINynRaRVtOCCTsuvxAjP5rLVaPf8CUJO57n
+	 PBAv6vqY6qHFnNMyuhWv6h00EbpJBB6GyOJEFZyentAfo1zxwSGyXzp85WMHopyxIgG5p
+	 ibVtoefyKxx/XFiC2IOHKrbDwyQFts81bnM2TQDBpI/AJHhVSLhV1iFn7i1E3KHpavw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OEgSKV4Z;
-	arc=none smtp.remote-ip=162.243.161.220
-Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B8654606A69B;
-	Tue, 22 Dec 2026 04:20:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8654606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Er3cJG/2";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA02D606A334;
+	Tue, 22 Dec 2026 04:22:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OEgSKV4Z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=R0H5qqW/XGjnSAt+HDZOf696fIV7vghP6UarsCQZ+LU=;
-	b=OEgSKV4ZrlSssSZRXapGVQwOwC/Nl5d84A0YOWZTZxeBOQeWH9r2zFLz7CTXfe
-	WnwMii7xsski3fnq92/CduNqikoSNSud3BQRNiQsBadpkFeMMMEoVaqEEGWbaju4
-	LUtvvevSFNhtpTDbYxtvkY3OV0NjOjhEDYdtJBZWEwYl4=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgBnXRh++ilr_j+MAA--.37804S2;
-	Tue, 22 Dec 2026 12:20:15 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wAHD199+ilrRkYdAQ--.3326S2;
-	Tue, 22 Dec 2026 12:20:14 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] gpio: pca953x: disable IRQ outside i2c_lock during suspend
-Date: Tue, 22 Dec 2026 12:20:13 +0800
-Message-ID: <179791321332.243262.17363714643088895973@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Er3cJG/2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 802041F000DA;
+	Tue, 22 Dec 2026 04:22:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797913360;
+	bh=M1nKmQxgSyYzjxK56D5xoYY0AaAB8g5L980ObFLVgTw=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=Er3cJG/25zmjV7tHWuoEGpUXrAFpOZKbSe1R2E0jy7Ju53BiVrXSHFv5nzSDrTbtV
+	 mMoNNka+EH00nSk8IPAu5a06alS+G9KU8ezUg+Mle5ia07dxq2beRnws+yrTfwR+Rx
+	 q58dLHzEUPlDBgC2++sbrin4FZISePY1pW6FPwCLV1jkjJ709QAOEKDcKw1kVk0V61
+	 jcwPbvSmiW1gs6XPGH61DPKCIqJb/RyVkpTFHrM3K6PpW5EypmYPRZVgKFTYUQ92a8
+	 j6hOk6vFVa735QMLwN4N/o8hPRDHWcypOHduwFLONEIu5N/R2cXbSC5H7FMgLA3p28
+	 Av7SFd5qLBwiA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,120 +49,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgBnXRh++ilr_j+MAA--.37804S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxAw1xtw4UJFyfJF4rtrykGrg_yoW5AFy3p3
-	9xGr1qyw4kX3W09an8A3WFyF1rZry8KF45ua18K3Wxu3WqkFWaqF45AFW2vFy0qryDJw4a
-	ya12qFy8C3WDZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvlb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
-	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8x
-	CEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0U
-	Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lYx0Ec7CjxVAajcxG14
-	v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK
-	82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8Jw
-	C20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAF
-	wI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjx
-	v20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2
-	jsIE14v26r4UJVWxJr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvj
-	DU0xZFpf9x07jGCJQUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUJCGspRmUYZAACsa
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v6 02/27] vfio: Export various helpers from VFIO
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Vipin Sharma <vipinsh@google.com>
+Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, kvm@vger.kernel.org, linux-mm@kvack.org, 
+ linux-kselftest@vger.kernel.org, linux-pci@vger.kernel.org, 
+ ajayachandra@nvidia.com, alex@shazbot.org, amastro@fb.com, 
+ ankita@nvidia.com, apopple@nvidia.com, bhelgaas@google.com, 
+ chrisl@kernel.org, christian.koenig@amd.com, corbet@lwn.net, 
+ dmatlack@google.com, graf@amazon.com, jacob.pan@linux.microsoft.com, 
+ jgg@nvidia.com, jgg@ziepe.ca, jrhilke@google.com, julianr@linux.ibm.com, 
+ kees@kernel.org, kevin.tian@intel.com, leon@kernel.org, leonro@nvidia.com, 
+ lukas@wunner.de, mattev@meta.com, michal.winiarski@intel.com, 
+ parav@nvidia.com, pasha.tatashin@soleen.com, praan@google.com, 
+ pratyush@kernel.org, rananta@google.com, rdunlap@infradead.org, 
+ rientjes@google.com, rodrigo.vivi@intel.com, rppt@kernel.org, 
+ saeedm@nvidia.com, schnelle@linux.ibm.com, skhan@linuxfoundation.org, 
+ skhawaja@google.com, vivek.kasireddy@intel.com, witu@nvidia.com, 
+ yanjun.zhu@linux.dev, yi.l.liu@intel.com, 
+ Pasha Tatashin <tatashin@kernel.org>
+In-Reply-To: <20261102153656.1431701-3-vipinsh@google.com>
+References: <20261102153656.1431701-1-vipinsh@google.com>
+ <20261102153656.1431701-3-vipinsh@google.com>
+Date: Mon, 21 Dec 2026 23:22:25 -0500
+Message-Id: <179791334513.2593083.6833484114579500474.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=577; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=Y+jXxlTDWvBONe3hOUCAHauI2pkIaLP20+Gi180gXaU=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfsH7nSffwUcpRU4X+vQTyu0NAxMr9Rd+69CA
+ W+m2uacwUOJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayn7BwAKCRC7dyhM23N6
+ 3qyMD/41y6IAPah208zMdUJ6Kq97MXLGKsHId3kp2FAOi/V/59Bi0gtwgJT442CcH41IeZpOwK5
+ 1CVXetfI4XXG5ycl8SxVtzu4Gcm5yMgmMCRROJ6bueRe0+n3wJpnt/0T3Bjg94G3zVoc7hu7GlM
+ fL4XYzJ7GSlSmSw32/FgpbW+F7OnTG5HwS3IlXNWrSB+PnN6ukzWTDMzKSFOYJhiJulX7hqkzk/
+ h4yYMm6snT0HFlmUDQ9vbWFhc2GU9xunFa7LQXk1K53Mp3aWoCb1dfu4dCLu67qx49NKotq36e+
+ nqdNlt4h0wsKr9Dz2i7gPBKepiC0xKSGCODC+YlLnzptVFhGRbMDNGwJMFNJeqCCNrgCtJ2sNuO
+ fmw4Qf5aP3JB0Tlubo8Wiv4FuqamaLPg4BUIK0FmFPNERnBZ0W9XdAgaNZbNu82KogH3K1eRsGQ
+ mTHMmUWWza2vcegAPzO+Wh2SWRjUGQZW6cJZhgJinBAXJRcGPbcL1PeRoN47zJk59MI6gLXKhv7
+ mHW3ZSEgqmwuF5++2gGjMt5PVqek4g31jJ4t1Y5JXBWhmXGJbaIJszdBh6Fl2gS/jcLpUk8K/yw
+ QyAssP4jup5geaSTsrdxTYT55rfBjWQRI2COGp1wT57FBrMTBSQh8ogny1BjFsGcEYxG952KQf0
+ I/LYvxDw/5LlKJg==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-pca953x_save_context() acquires chip->i2c_lock and calls
-disable_irq(chip->client->irq) while holding it.  Meanwhile, the
-threaded IRQ handler pca953x_irq_handler() acquires chip->i2c_lock to
-read pending IRQ status.  If an interrupt is in flight during suspend,
-disable_irq() waits for pca953x_irq_handler() to complete while
-pca953x_irq_handler() blocks on chip->i2c_lock, causing a deadlock.
+On Mon, 02 Nov 2026 07:36:31 -0800, Vipin Sharma <vipinsh@google.com> wrote:
+> The upcoming VFIO live update feature needs to access various helper
+> functions for its logic which are not exported by default.
+> 
+> Export vfio_device_from_file() for other modules to use it, and make
+> vfio_pci_ops non-static so it can be accessed within the vfio-pci
+> module. Remove static from their declarations and add them in
+> include/linux/vfio.h and drivers/vfio/pci/vfio_pci_priv.h header files.
+> 
+> [...]
 
-Similarly, pca953x_restore_context() re-enables the IRQ while holding
-chip->i2c_lock and calls disable_irq() under chip->i2c_lock on the
-regcache_sync() error path.
+Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 
-Call disable_irq() before acquiring chip->i2c_lock in
-pca953x_save_context(), and enable the IRQ after releasing
-chip->i2c_lock on success in pca953x_restore_context(), avoiding both
-deadlocks while keeping IRQ disabled whenever regmap is cache-only.
-
-Fixes: 3e38f946062b ("gpio: pca953x: fix IRQ storm on system wake up")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
-
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
-
-Thank you very much for your time and review.
-
-Best regards,
-Keqin Zhang
-
- drivers/gpio/gpio-pca953x.c | 33 ++++++++++++++-------------------
- 1 file changed, 14 insertions(+), 19 deletions(-)
-
-diff --git a/drivers/gpio/gpio-pca953x.c b/drivers/gpio/gpio-pca953x.c
-index c90371eaa10c..7759829c4344 100644
---- a/drivers/gpio/gpio-pca953x.c
-+++ b/drivers/gpio/gpio-pca953x.c
-@@ -1386,37 +1386,32 @@ static int pca953x_restore_context(struct pca953x_chip *chip)
- {
- 	int ret;
- 
--	guard(mutex)(&chip->i2c_lock);
-+	scoped_guard(mutex, &chip->i2c_lock) {
-+		regcache_cache_only(chip->regmap, false);
-+		regcache_mark_dirty(chip->regmap);
-+		ret = pca953x_regcache_sync(chip);
-+		if (!ret)
-+			ret = regcache_sync(chip->regmap);
-+		if (ret) {
-+			regcache_cache_only(chip->regmap, true);
-+			return ret;
-+		}
-+	}
- 
- 	if (chip->client->irq > 0)
- 		enable_irq(chip->client->irq);
--	regcache_cache_only(chip->regmap, false);
--	regcache_mark_dirty(chip->regmap);
--	ret = pca953x_regcache_sync(chip);
--	if (ret)
--		goto err;
--
--	ret = regcache_sync(chip->regmap);
--	if (ret)
--		goto err;
- 
- 	return 0;
--
--err:
--	if (chip->client->irq > 0)
--		disable_irq(chip->client->irq);
--	regcache_cache_only(chip->regmap, true);
--
--	return ret;
- }
- 
- static void pca953x_save_context(struct pca953x_chip *chip)
- {
--	guard(mutex)(&chip->i2c_lock);
--
- 	/* Disable IRQ to prevent early triggering while regmap "cache only" is on */
- 	if (chip->client->irq > 0)
- 		disable_irq(chip->client->irq);
-+
-+	guard(mutex)(&chip->i2c_lock);
-+
- 	regcache_cache_only(chip->regmap, true);
- }
- 
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-2.43.0
+Pasha
 
