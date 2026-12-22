@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797942838;
-	b=2zwTJNRlkXRVDHvlkffxbAmmbaR94hpRH35NVGphseAdzuoPn9nvzs+f6Am2ENrQQJQr
-	 7jOy5WsEgb64rcQG8ojE9nphDK5whPGSQ8v2ach9ckHCiqslq4sRx8eeaGfaH8pMPqE0E
-	 HXguxX/45gbYQG58qo1E9y9JstD0fAMou9R3f+HTWoeWUJLQbAL6y5nzwMLGDzoAP8Y2M
-	 D047qCcDP+fq3CpNcs9e13ItjisL0gjYcnVEcQnOtxWKz/kHe7fzGJaPSWiTokHo0WgCP
-	 UxcyRgS+6z8hj0QR2PBDLBd8+5UJCDMnrBgZPcNB0OEr5pmFapb3nqREBgNAc4hyr4A==
+	b=gBDeYfKCiQznm6YZTXDns6wzN89tThRCvAtYTQq9sKr5O7HfWdsyrQQXY5OXOiIET+xV
+	 F2myseuVGJ2DYGChFesv4gQPjXCK3JaMXwaCHyBuIyZNM9L9okfiZCv9jD9AiYU2EKV22
+	 oHxtCrkl5REdZLEl4akpBKuY4R6HE7Omqvmg/NPl3xXmuuzeovxVN5y1rtkJ2+CLcxyCm
+	 dTBHg9GZ0sRUeE0mfZnAmpnDgTu0jz5MvLTT8AAPrsnVifdtcp3dSRbzX8QaSV/daiKq8
+	 JVPfcVWUIqbBeff1AmQxScp3fHhiGuYRIxWF/jHjUlb9mkIqEiH58BFzl9N7l0kIdew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797942838;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=562zGfT2OhOt13aLTpsJiMqud7A6tyeF+hvQgteAIvI=;
-	b=5lqQk52qsI9m0LkfdSIE30uToJUgEfkm+8z0kMNW2oojM4l1qUDkyJqeRx6KAteV+IDB
-	 fw+R/YhxMmMoxkG0JmxFhnjFeLtBzXf5bsHUlfx8eSnaDrzkxKEcoPp9QnfHe2Ytt97In
-	 EGI373S/gBcrvASnyf6e4uX/srYberCT7LnOdX3dOh+5ChE5iPAWviRhxe9E6UYMfVIhG
-	 VeRrdmIn2qK1lxgvxp7zxYfKcADgHPfQi3qhuMfK5tjT8GULTDbuZgTPENZPbaPSQnYSd
-	 FukIzp+ObSWjOjBxQHub7usRPGvgAQW8z/GMBnu2TeObF6y7S1ENUsZSnZQTz9gE6DA==
+	bh=p340duWlEgTkTTKST537EoKDjHhyim70S+KZk7gYEHE=;
+	b=yTEZ1gdUdoPgNlxrSQjseGUWoXiqsWVWF/IjQ838OtVUiIMg8XLdHe1aaQcl6XwwRK0M
+	 HrXmH/KqDtjJt261gUBLWmGGaFDzb1aA/G1RShuXOtBenLKp9iVK6VcXPpRaI11IqjAwy
+	 6wExffH+j8cw0won0l1ME1OK30s8t0Ks8LPBM1F2FiYVn8Xli9knBrx6pL1rkYI1tqc3E
+	 rAho42IgN8e046Cd5EIJjGLDigFKX+F6yxq0o0XHUUejk8c0ZIUT4NOK4bS8sKg3KHNf8
+	 oerbmGiF5E91mcESZjM4pQA93HmhLgsS05u6TtMNeSbXJpx3cxahXPWBM0RQxWOG3DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W0eXowtR;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="N/RNCnSl";
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE65606A6B0
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:33:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACE65606A6B0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F53760A263F
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:33:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F53760A263F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W0eXowtR
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so5639115e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:33:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N/RNCnSl
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so7253275e9.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:33:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797942836; x=1798547636; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797942837; x=1798547637; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=562zGfT2OhOt13aLTpsJiMqud7A6tyeF+hvQgteAIvI=;
-        b=W0eXowtRYuMkztzx8wt0HJOFV5V5n5vDvf1cMmMmGG1cqNAZmSvlBRlg7aGcm2zBjy
-         zX5NWMbAq5CUZCobAPx0lQWzl9fjF+itUFdYH+EzoCp54+zH0cHiWstQU8qW0ArQ5Kd5
-         SvtqGNypPCT6BToVF4U/UWM4tk5nh+np1EV7QO9atSUdkIxqRgGIYYZU8PPqJ6xiKSSI
-         RAIQGUnEv69fjVsLAtuy/5UV/cIv5fqcpBaDDzDO1u5rBwVVCy6tUV2Oi7Y6ZnXT3YAZ
-         D5EhHj2nXlcut9RvxqDLE84nwQv3iokbOIpV4rpsgJ8cQOPuaP6lJmxJCMUD6krG3X2B
-         UIVw==
+        bh=p340duWlEgTkTTKST537EoKDjHhyim70S+KZk7gYEHE=;
+        b=N/RNCnSlFJ2coTUUYEAHlwVJuVZz0ZJmzB5Kvu8IgKdQcLFQy8VamGPSX1k4vyNOi3
+         8u7U5FrFo121GOtPnZ6clTagKpRuQLsWMWMoC6qMhMA+T1r30NwCf2X8IlQUEC0CvAvK
+         E+VMBbnHnGSrCkaD6TqbMq/S4rEXkpqzW34Xh0HeUig+c7yE5PLPk5qk24zhNOqOQvT4
+         CMxqe5vIy/GQZ5IjFdWXnQ5kRjaFikb0I48mk3+Cn8vv+MbCoXS13WU3rlqRhoHzYAml
+         AETvoAvbUEEGYeXM4k2znc1COaQbd+KxbNqFVvOkq7UMCiPald52F6ubA1V3GfkESZSd
+         1VPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797942836; x=1798547636;
+        d=1e100.net; s=20260707; t=1797942837; x=1798547637;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=562zGfT2OhOt13aLTpsJiMqud7A6tyeF+hvQgteAIvI=;
-        b=K4YXlD5Fcj+UCqfev4dAsLP9YBy+fu4T9k6oAVT1pMhsdE4hUoH6ZPF8+N7yJc/Jqi
-         V1RdxjDNhw7/neSSPXzaPgG1jB5Xec6uxq5zjt499GrRxpNVh1vo/JeO8LiBqBqxwtBC
-         fnbJaUS/5t0uwfxmqPDGr1M1pOPhcgFa4XXpkl9sDHU065vnIBZOjLjFlCQMO9SdsOC2
-         2PbWYLvJYUuk3nC+kHLRO+tmen9yr2mBoiGzMYNU1pZV0Lu4O8cxeyHdUjBxRYFXhxMX
-         qbk3wDGhs8/KQDKs442U27D5ca6ZMVMnEf6LiLIy0zxEbdMXhg75b3/wvsJrJiyIebI9
-         2xoQ==
-X-Gm-Message-State: AB4q+uEZhgrUz6gfRr0tGyic2m8ltNyb08SsvdW80fRpGgmc9TZ7ojPY
-	KEKeC1oR5TcdOCjGkmbcBxax46cLXUtOnQuRyibk6rnVL6/rXamj7i73mMQ2Chep
-X-Gm-Gg: AZFdTZer+u25eJs3pO4QosmSj922+Vgr5MelDJsAe2q6EwvwQZqrlqFvRwYk5f9yt2o
-	I1L216sxAsaKXftlDyCU9G48DCmWYGA6eRa7bKOTqLuz5QhDCCLfhx725XxWsVcyoonqeenJgct
-	mK6Rz938i1zaVh60hdKGqErJm7ZxPURgRi6g8v/bO2VlGdTR1X5iCMqWFGXEHpqACRhNgTLPrWO
-	9uevtog5L85HehOr+RJgcmNrrqOZ5WCTd7k80CbDEZCg7XzylrZU74jNKUzYnGcILFWGaKiUwUk
-	JzRw/EHRgk7kFfrI4uu0BxsrKICWoY9UqsKWHx1ACDOvNoc6NIZgJJi3eWFvGSBmiw3P28slMw5
-	IUTOhSGIVyQXnVOdTxmO91kqfSvkaTq8Hgn3IGE1wV/01sGb15dxyD6xNTVhtBa0D2bsz2ws393
-	AsjvuP639iPGjayIqRZ17OPpGp6Jfms9/jsOaQpAYJ7/emI2ddtWaQOSiXObL5Yx0XbInwqEtIb
-	x+VW+4AvwKSWutCuH8UA2N2G+eYuFAQxpvJq9aOtBqQhj25jkbD83M78ygvLCDHDD/Nm4P7cvQF
-	FjuBmkxldyrC9Rap+1bhmje73M1Bn/Dq/YZzm/jPHa1PPrUQYtXX6elq0571Tf+XLTC0m9h+WFS
-	pEgPaMVQRgjpdEbMo2w3f
-X-Received: by 2002:a05:600c:3acf:b0:4bd:8956:753a with SMTP id 5b1f17b1804b1-4bdcf8b091emr39524495e9.24.1797942836067;
+        bh=p340duWlEgTkTTKST537EoKDjHhyim70S+KZk7gYEHE=;
+        b=N2Ok4MTJraDRIKgs/v5fMxA3fApzC0+QsjG5iulMyvHKC68CMBWw/Cdf9N4suu7DSY
+         pSOwOR+L3mz08BwoUTzY4IBa4c2mGxNbKBXcIOlS1zFY0W7HRxdoau7ldxSVMNY9lSxB
+         UrSWq0I9vq9vWbqQkLsYlarGAu7a//adQaXUmiLklDqUSVUTp6vSXbbfwsg3cZkpVkzP
+         nxzG2lGGM7Kz2SvrHeChbcQxqcn0H7jvSOvGSL4zUa8/7IqVnh8eQx7xII11E27eR3zH
+         OJNX1HdsKlI+dWrV6bJpdYDMMMP+CbU4zcNkPGUCO9unRFr0IX0svk1Pe9yZfOdwBkim
+         AuoQ==
+X-Gm-Message-State: AB4q+uGqYhTuDqFnbk+gd1bHFJ9GoojM9LkLpsOidS2WZUOldQ7ZYBth
+	NBF+vgQmnSISLSOwxuybbOHoOp7LY7Y0TpThDomBxfNKi79S/0qZeO4GUWJGwvNU
+X-Gm-Gg: AZFdTZdhpTf2PqY2pfG08rYZvsB0ElRtJjGKDA3y2SwiENCiLjipL2+s5434xrJvhll
+	S4GkUmPZ7InY0Y9VbstPqOnJ3pUVVZi0MhDw+14SOPW8kSmar8WfyD5T8sHxr+jQB+SssN37MMC
+	wYjbgSK80ZlllqExH7bvybY2cuM211l86h8ml+JPNJx3nMfwPqhZMBXqx94fCYKjbxJb24HG8wS
+	DAxxLItuBntQ+0951RGhhY0eFgChTepeTIXIqmiM+QwVd5TOhv8EbqcFOcv1NW4xuvCjSIHMKF4
+	IpuM4c04ZBuY+prdmWQBI2mL+c7O0Hn7vBmF+Mp8G0imesPZavRDlRvzNKMCGzyYk4kLgK3VjyP
+	JC9l5NxKCcgE3erJTGtBUQhG/AVpzcaFgnCgJuPvrYnMQah0IprC9PoVDya2Cwb90rzov/YJPcN
+	M7mipR+o2/H4n1vjK8g79CLnpaLCNkvH3qrgYJ9YBVyAek807/xpPg8o4Y1VVXBPfj+puTB2eFc
+	3i/l/GGAocbwgelG/zzDy6hRbpxgsNkaQQe7QlCOnoxEYPp60G2dKG/3DHWnVpjrjS9LI2Z9pPE
+	4CvCOue55mQnLAc51nh5gRXNmMoybR6B6iU3m+tqkHq1ngXmmkQOxQQqRV8sc3n/hz+TV26kgVp
+	P8wAtu8mJLIej0KykCabu
+X-Received: by 2002:a05:600c:c106:b0:4bd:bb06:c60a with SMTP id 5b1f17b1804b1-4bdcf8b93bemr28055865e9.7.1797942836695;
         Tue, 22 Dec 2026 04:33:56 -0800 (PST)
 Received: from debian.tailb81abf.ts.net ([213.152.28.84])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm266809355e9.14.2026.12.22.04.33.55
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm266809355e9.14.2026.12.22.04.33.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 04:33:55 -0800 (PST)
+        Tue, 22 Dec 2026 04:33:56 -0800 (PST)
 From: Midgy BALON <midgy971@gmail.com>
 To: linux-kernel@vger.kernel.org,
 	devicetree@vger.kernel.org,
@@ -89,11 +89,10 @@ Cc: Heiko Stuebner <heiko@sntech.de>,
 	Conor Dooley <conor+dt@kernel.org>,
 	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
 	Jonas Karlman <jonas@kwiboo.se>,
-	Midgy BALON <midgy971@gmail.com>,
-	Conor Dooley <conor.dooley@microchip.com>
-Subject: [PATCH v12 01/05] dt-bindings: npu: rockchip,rk3588-rknn-core: Add RK3568
-Date: Tue, 22 Dec 2026 13:33:50 +0100
-Message-Id: <20261222123354.89289-2-midgy971@gmail.com>
+	Midgy BALON <midgy971@gmail.com>
+Subject: [PATCH v12 02/05] arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU
+Date: Tue, 22 Dec 2026 13:33:51 +0100
+Message-Id: <20261222123354.89289-3-midgy971@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261222123354.89289-1-midgy971@gmail.com>
 References: <20261222123354.89289-1-midgy971@gmail.com>
@@ -108,53 +107,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The RK3568 carries a single core of the same NVDLA-derived NPU IP as
-the RK3588.  Add its compatible.
+The RK3568 has an NVDLA-derived NPU at fde40000 with its own IOMMU at
+fde4b000. Add both nodes (disabled by default) and the NPU power-domain
+child under the PMU power-controller, in its own VD_NPU group.
 
-The RK3568 NPU has no dedicated SRAM rail, so sram-supply is required
-only on RK3588 and disallowed on RK3568.  NPU power gating and NoC
-bus-idle are already handled by the RK3568_PD_NPU power domain, so no
-rockchip,pmu phandle is added to the binding.
+The nodes live in rk3568.dtsi rather than rk356x-base.dtsi. The RK3566
+has an NPU too and works with this driver (verified by Jiaxing Hu on a
+TaishanPi 1M), but its MMU is a v2 revision using the generic
+rockchip,rk3568-iommu compatible, while the RK3568 NPU MMU is an
+earlier v1 revision with 32-bit DTE/PT fetch (the NPU-specific
+compatible added later in this series); keeping the nodes here avoids
+giving the other SoCs sharing rk356x-base.dtsi an NPU node wired to the
+wrong MMU. (rk3562.dtsi does not include rk356x-base.dtsi.)
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pd_npu also gets PCLK_NPU_PRE: PD_NPU contains an APB NIU
+(SRST_P_NPU_NIU) that needs this gateable non-critical clock.
+
+Besides the SCMI compute clock, assign the CRU CLK_NPU to 200 MHz so the
+NPU AXI bus clock comes up at 200 MHz rather than the 12 MHz boot
+default (ACLK_NPU_PRE/ACLK_NPU are pure gates fed by CLK_NPU).  CLK_NPU
+is listed BEFORE SCMI_CLK_NPU on purpose: __set_clk_rates() applies
+assigned-clock-rates in order, and CLK_NPU is a writable mux, so
+writing it after the SCMI clock could reparent it away from its
+PVTPLL parent and clobber the firmware's clock configuration.
+
+The power-domain deliberately carries no pm_qos: qos_npu sits behind
+the NPU NoC, which is gated until the domain powers up.
+
 Signed-off-by: Midgy BALON <midgy971@gmail.com>
 ---
- .../bindings/npu/rockchip,rk3588-rknn-core.yaml   | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ arch/arm64/boot/dts/rockchip/rk3568.dtsi      | 38 +++++++++++++++++++
+ arch/arm64/boot/dts/rockchip/rk356x-base.dtsi |  9 +++++
+ 2 files changed, 47 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml b/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml
-index caca2a490..e5d093dad 100644
---- a/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml
-+++ b/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml
-@@ -21,6 +21,7 @@ properties:
+diff --git a/arch/arm64/boot/dts/rockchip/rk3568.dtsi b/arch/arm64/boot/dts/rockchip/rk3568.dtsi
+index 2f42bf26f..94ee0c6f7 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3568.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3568.dtsi
+@@ -8,6 +8,44 @@
+ / {
+ 	compatible = "rockchip,rk3568";
  
-   compatible:
-     enum:
-+      - rockchip,rk3568-rknn-core
-       - rockchip,rk3588-rknn-core
- 
-   reg:
-@@ -75,7 +76,19 @@ required:
-   - resets
-   - reset-names
-   - npu-supply
--  - sram-supply
++	/*
++	 * NPU and its dedicated MMU. The RK3566 has an NPU too and works
++	 * with this driver, but its MMU is a v2 revision using the generic
++	 * rockchip,rk3568-iommu compatible; the RK3568 NPU MMU is an
++	 * earlier v1 revision with 32-bit DTE/PT fetch (see the
++	 * rockchip,rk3568-npu-iommu compatible), so these nodes stay in
++	 * rk3568.dtsi and must not move to the shared rk356x-base.dtsi.
++	 */
++	rknn_core_0: npu@fde40000 {
++		compatible = "rockchip,rk3568-rknn-core";
++		reg = <0x0 0xfde40000 0x0 0x1000>,
++		      <0x0 0xfde41000 0x0 0x1000>,
++		      <0x0 0xfde43000 0x0 0x1000>;
++		reg-names = "pc", "cna", "core";
++		interrupts = <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;
++		clocks = <&cru ACLK_NPU>, <&cru HCLK_NPU>,
++			 <&scmi_clk SCMI_CLK_NPU>, <&cru PCLK_NPU_PRE>;
++		clock-names = "aclk", "hclk", "npu", "pclk";
++		assigned-clocks = <&cru CLK_NPU>, <&scmi_clk SCMI_CLK_NPU>;
++		assigned-clock-rates = <200000000>, <200000000>;
++		resets = <&cru SRST_A_NPU>, <&cru SRST_H_NPU>;
++		reset-names = "srst_a", "srst_h";
++		power-domains = <&power RK3568_PD_NPU>;
++		iommus = <&rknn_mmu_0>;
++		status = "disabled";
++	};
 +
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: rockchip,rk3588-rknn-core
-+    then:
-+      required:
-+        - sram-supply
-+    else:
-+      properties:
-+        sram-supply: false
++	rknn_mmu_0: iommu@fde4b000 {
++		compatible = "rockchip,iommu";
++		reg = <0x0 0xfde4b000 0x0 0x40>;
++		interrupts = <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;
++		clock-names = "aclk", "iface";
++		clocks = <&cru ACLK_NPU>, <&cru HCLK_NPU>;
++		power-domains = <&power RK3568_PD_NPU>;
++		#iommu-cells = <0>;
++		status = "disabled";
++	};
++
+ 	cpu0_opp_table: opp-table-0 {
+ 		compatible = "operating-points-v2";
+ 		opp-shared;
+diff --git a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
+index 1a4562df2..76ffb110b 100644
+--- a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
+@@ -512,6 +512,15 @@ power-domain@RK3568_PD_GPU {
+ 				#power-domain-cells = <0>;
+ 			};
  
- additionalProperties: false
- 
++			/* These power domains are grouped by VD_NPU */
++			pd_npu: power-domain@RK3568_PD_NPU {
++				reg = <RK3568_PD_NPU>;
++				clocks = <&cru ACLK_NPU_PRE>,
++					 <&cru HCLK_NPU_PRE>,
++					 <&cru PCLK_NPU_PRE>;
++				#power-domain-cells = <0>;
++			};
++
+ 			/* These power domains are grouped by VD_LOGIC */
+ 			power-domain@RK3568_PD_VI {
+ 				reg = <RK3568_PD_VI>;
 -- 
 2.39.5
 
