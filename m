@@ -1,57 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935236;
-	b=eVi+pyTtbmhuVqZdv+/OZzRxsZX2ryJEZOGV9RkZNunx3KS2j13Hmkq2znnsxbFSbiNV
-	 mUdf2lcz4CHGT3ViTtOG6R6wCb9NSxjGAGLsh8HP1l2LK71k5TsJEoAxgpP0YmQVtWtzJ
-	 zjoGfUJl4nfZjGb8oclmRB1S+HIUMtIucP2vVR7Gs37ApUt43wM7DYOGYSzOOToVpviz4
-	 J9L3wm873rW+YweE4HjfiDjEo4PupKCySX9dVpGd0KDuV51bXr8AZynv/KdUxwrU5LVjk
-	 NFr03J1c2+92Ow2u3lBcQChyUUlSCxGV0JMbT9yWEby/6wER+RrRSA4d41xvqgoqwyw==
+	t=1797935284;
+	b=qh/067rIcJKw0I0lgxlCpyYfGHNy3n1OykibsBTZ55Ka9tqF7H7iL/U51AFEht8XzUXI
+	 653XvRc9pkb5m0G9eKRTLbPxxpn0UL+s0kXnviRPj5o09OAXrMO6eTX8ODJqC31GO+JkJ
+	 2BPM7fsLRF/zuaKxpEZ14bCJpHXgrgEgdMTdTIY8Gj3+HCK1TJfGWBNPxtFR+sO9+pUZl
+	 WfQHm+CyWVanGl7TbShDYBmbA4S9yWnws7XtyPycGLnWLxiy6BXFE1Ws3+TSLcG7kIeni
+	 brlep2G9pa8f6GXK7ZBV/EYb+JuLTbVV0Z+sc85ykJjBPdYqxG/OrIk/kXE+6BepYfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935236;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6poFszGMHiF1nMGHaw0x875Trb98sRZqCPYMef4CTyU=;
-	b=BAkvBHg9YhLCwDL10xVLljG5x4iMhfbddkgFUPeubCt9wzpQLYGAGb82I7rBOKiamCPg
-	 ubewIqAOY8k/C9tZiEetuC58iBPvKe6jHT/c6Xu2zIHlBqI9AufGodroirZVxtMVlpNGy
-	 mExDlTzRtyUCjU+1MMepdgAiXobcmqsf1Ri6uy0x2tFhsZXMQ3B4SwurMmszRzwQ6cx/R
-	 9SLdJbmz2D76il4kwBAfOFjdFW1vtqyEi4tEg6IdSXu3XMwu/bFV9ZYZABFYdXfciLp8b
-	 GrTCud8ojzJu7U5rXxpetXdjhPuiOSbW138QaziSeTkBN1vgpKCqktVv7R6AXFL+vrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935284;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Ynw7MMxBp6Ku1k5OUU+CqR1oEuDFjrpg04ZZDqCCXqo=;
+	b=CMjy3TIA9aICOBdab0EyVmH7Sj2f2hB5pBC48VP+rMZ30bsqxDGkIuLhxxkQVDH6+eIJ
+	 9jPUGTBNHbzke3IRLbkK+PesLsi0WnalvUZHrzRGIND73ea2nV2BAWMmp5kQUrTU+w3n1
+	 482MKeFTeVj5yJnj6iY7MWqOS1zjE65Xkp5VpvtEVhcKMAyTqHh/QIbjcXzls33Dx79cT
+	 Gb/MlglEKN++oc7JwWFCt8LLDgK8k6pzSGQac7Ic3/9KY+ftZoLET1WJE3p5CiQpPJbg8
+	 6Cdc6J9RayzPQzkpugDeXdf8Pa9u48guBk1vljqg1Oq+dGlQ7lf/6SJp1ps4Y7AeZAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GfvoAxpD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=LrbuLk+n;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7954C606A31A;
-	Tue, 22 Dec 2026 10:27:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E688D606A31A;
+	Tue, 22 Dec 2026 10:28:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E688D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GfvoAxpD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9DCB1F000D9;
-	Tue, 22 Dec 2026 10:27:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797935236;
-	bh=6poFszGMHiF1nMGHaw0x875Trb98sRZqCPYMef4CTyU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GfvoAxpDqxmdw90LrF9GUuJ3+/od8M/cXhHwRR8vAmKZZQhe6iBlLQe7PwTHUyUdz
-	 2SWIVG26Rr+8xrRyaMyYb5KQn/7x8S6Vyq7d6XJwhBc5kiU77RJ0GE10ZOr/zBr5se
-	 LHbEr81RTQt92f55NO3mTBDH4jwAH/arnNZYnaxQiPEycELvmzWkU/A3laNI7i2Ml/
-	 AXx6jAC9xlIc9FHBanz/CF0smpQtvNrIPirhCtlf/IwvzscyOF/tWVdk1GJt3VADSH
-	 czw8haR8dULtDGzctrBM2dBPfcpNBMkkI0aPBoE3+6JmWH3f9FMPMe2IFyQk76OkYZ
-	 ocpgRnBF/xpWA==
-Date: Tue, 22 Dec 2026 11:27:13 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
-	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v1 1/2] dt-bindings: mailbox: Add ASPEED AST2600 SWVIC
-Message-ID: <20261222-antique-wolverine-of-abundance-e7ea67@quoll>
-References: <20261216032818.40643-1-prasanth.padarthi10@gmail.com>
- <20261216032818.40643-2-prasanth.padarthi10@gmail.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=LrbuLk+n
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=Ynw7MMxBp6Ku1k5OUU+CqR1oEuDFjrpg04ZZDqCCXqo=; b=LrbuLk+n0XiyKanX222K2bh2DM
+	dW7uGUyw9FsFr9lK/7RpPI+mgHBubV4o/vvTZFQPzXtuj/PxWJ8vaNticiwgJLZeHjXSSVa39hba9
+	+A81lJkzB9285GUw3n0KD2aDT2ofQBFBlCsgVs5zDP3pkYymvIhOAfbDQLDmsFM1mWyQ=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xfx60-006XxV-4o; Tue, 22 Dec 2026 11:27:52 +0100
+Date: Tue, 22 Dec 2026 11:27:52 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Michal Gorlas <michal.gorlas@9elements.com>
+Cc: netdev-bot+sashiko@kernel.org, verdun@hpe.com, nick.hawkins@hpe.com,
+	p.zabel@pengutronix.de, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	hkallweit1@gmail.com, ratbert@faraday-tech.com,
+	marcello.bauer@9elements.com, linux@armlinux.org.uk,
+	tan.siewert@9elements.com, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	georg.hackel@9elements.com
+Subject: Re: [PATCH net-next v4 5/6] net: ethernet: add HPE GXP UMAC driver
+Message-ID: <51e8987c-a0a8-48ae-a938-044446d2270e@lunn.ch>
+References: <20261217-umac-v4-5-5b09ed224277@9elements.com>
+ <179787964766.3147.16663954144813611385@kernel.org>
+ <DNQUBW9A0PT3.1JZ9BFTDCSHUJ@9elements.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,27 +70,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216032818.40643-2-prasanth.padarthi10@gmail.com>
+In-Reply-To: <DNQUBW9A0PT3.1JZ9BFTDCSHUJ@9elements.com>
 
-On Wed, Dec 16, 2026 at 08:58:17AM +0530, Prasanth Kumar Padarthi wrote:
-> +properties:
-> +  compatible:
-> +    const: aspeed,ast2600-swvic
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    minItems: 15
+> > If the reset also clears the PCS registers, would the management port
+> > keep reporting carrier at the old speed? Its PCS would stay at reset
+> > defaults until the external PHY link flaps.
+> 
+> It does not clear PCS regs. In the previous revision there was the same remark,
+> and I have checked that case on the board.
 
-You can drop minItems
+Maybe add a comment to the code, if there is not one already. Knowing
+the scope of a reset is something a human would also like to know when
+debugging issues.
 
-> +    maxItems: 15
+> Again, all boards "in the wild" are having two UMAC's (phy and ncsi).
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+That is not too strong an argument. Can you at least make a single
+instance design fail in an obvious way, an error message and return
+-EINVAL?  That should keep the LLM happy, if you care about that, but
+also make it clear to whoever designs such a board that they have some
+work to do to get it working correctly.
 
-Best regards,
-Krzysztof
-
+	Andrew
