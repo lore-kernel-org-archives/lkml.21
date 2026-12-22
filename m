@@ -1,45 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797954036;
-	b=ElJYA+qn6msLR0e7Z0fAuenhpSHkKhB0G0sV0WAV2w+3BSJp0l7Y56Rolcfzx+Zikm7u
-	 CHs5Hn4SMlUlftGUNy+S4SAsA6qffQVpT3EJcrBVl9m1rpQqnKMoHLpgmdK/fbX5hhQ3G
-	 zvCFTnY6HhYlOYrlLTekxICia+M0zD3ea56x/vZYq1wxAIl1S1yPOYvkEblZHZyNJg27R
-	 HbZo8p7qVYG0SgmvOI2lY690FuAihZnloOM5Yr1eNkSm9z5nYnOiLfKzNVC50u86FU/5E
-	 U9+oSC1EkZkGMSyIhZlgM+kxps9U/bInGA9HT1dPQwMxpdr82ra1tlfn9VT2TQ0+Zyw==
+	t=1797954055;
+	b=s2OiljW/x5uAM+Dfwtxj2M5I9dhhnwSJNMJJ49AWrJRirp4yr2BqsADFucViMU51MY7d
+	 HdG23lgT01V1HgOSTrRjJWq86TKa2mplvaQ3JnTA9U3W9XZsZbqnhuLYkBmby7Kfve2/Z
+	 u5zQtPRaR3WIJQmkpCYhmXaH0tu9l7T7vAhzfghIQfHPA/OnKI2fniRFS+4nW9fdqcesE
+	 Dx/CZv4KR1qzjZOPhM/kWwDqZ++teq1eddIfWtl5BojYoT7urZ1Q/KuE1E6Kb2QUW1Pba
+	 sT+6O+06yRMATbyCquK0sVeQTQhptlc9msYWhGohpd7fJ0kw0r809qmITEGOticeTfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797954036;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=RDsgmDLWdf+v80FL4fjz4IBJsHFjA3LdXwZlMF/V/Vk=;
-	b=zwHsEahtusXSnu9Dt39Ec14P8EtgqJNxXb9dIHOJD5efIYrU2pkvCkChImeeleAlj6Pd
-	 mm+cOlYNovP4ztlB8HbOssMZGO8jATBn6HSM7gGcBnApjg2L2Yd3w1AJ5ruiP5u7moiuP
-	 1B7M5zh3jkcPilXB8HoDyh9e4VjM5Kemqw9IEd6qNndsuUXy4s+RcDWbgbLO3VXx5Lfn0
-	 xwqB6NXY14FNEnfo/gToQJdGZ05xydYZPoe8nyclw3qQ5LHbK+gncvjG5MBHho5hmUv3P
-	 BSljmtNqdMbc9u7WoPaW4LwOQEdUIKPBLRI8HB6tfOFRtg6vzECG6U5pwR9ZkNwse4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797954055;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=z3qi2JCldri9RZ488XcW2aeVFCc7hXRAJcpOyTXAFQQ=;
+	b=HAMuAhaFCuXXoJpPdN6qArE6MR8lBcV5jAyDBsyl7i+Jkk6P9R/9ysp3eJCKMB8NIcwW
+	 fJZVIcFA5WJVZZxE7V+iKYx2x8e9uX0RQgyG4TBqUEKG6LZNcTxIs4Sif87H+xnvwmwl9
+	 FVZpfOb6c+2Zx+Gczt5lpVyEGgisa3CAxmwuL863hAR9jN0MP3KmdzUr1zRFQhacMxMPB
+	 lU8feA5il9a0AaOW14cbT/hH9s1VKWCy4UM+lwrtahvmbyxo2JSkwp4XsZfWe9uH/Axsm
+	 Eh7lqfEB30dsjZZbDLEmfPEYqTpSEygNArs4mY0olxAMPDl8yahtlsiYAUtRTErqCgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yho5mKc8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0N9z64B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 465FB606A31A;
-	Tue, 22 Dec 2026 15:40:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB01B606A334;
+	Tue, 22 Dec 2026 15:40:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yho5mKc8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FB2E1F000D9;
-	Tue, 22 Dec 2026 15:40:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0N9z64B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FC3C1F000DA;
+	Tue, 22 Dec 2026 15:40:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797954036;
-	bh=RDsgmDLWdf+v80FL4fjz4IBJsHFjA3LdXwZlMF/V/Vk=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Yho5mKc8G87GD5cSPpdwgaew5WYCCjp8K3JuezmxB/cfrEJ9C4AV10FCtLfTCdmOt
-	 +TKb7y7Hz7ZTSobOUg9yQwpyGP1meOoTq7Fi+ESJOyiRzk2HhlYlnibg/rBFkKqo5H
-	 HpkDyl3LZaudQlW7O97JjcCzaJfZmItTNT4mf4DujrIRyah1GsRU8xN8/s7RYU+hvJ
-	 FRrvqh8mi669o9mtsCQP4a07Pv5MSBz4LuNc7FZzeEO/nbOm3Twyu9D6u+Y8fwmkRZ
-	 kqVU/Al/709Q4WxM239xUQ2IXOPsEN3YR5Z02RrHuBnm8HAxhPVhkJhmAvYgjT4ClS
-	 Ej6BOYKwMl16Q==
+	s=k20260515; t=1797954055;
+	bh=z3qi2JCldri9RZ488XcW2aeVFCc7hXRAJcpOyTXAFQQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=d0N9z64BVHYD5kLKyVDsBjNy1q2BmjuW7JCGzwR5g2AeUS245nwfKW03fOl+Gevdk
+	 Co6639vfSLlVp0cRWmod85etgHXauYWGbkrbZ5YfGUenIVd+ZtwV2I5znB/NLoP1lb
+	 5zYOoVd764xAd32m9UJSFt/I0fv89vkFk2TIRZARvre26aW5i42CuZ7cxCOEHqK/v7
+	 OYKAu+It09wZXQywE9s1+bklYEaFJulKcb3IGmm59d1X7uRUVuEPsDmiQU7uuzQ1Rk
+	 zYbmzTj4mikZp+2EMSQ4gJNJJotGe1rOO3tew6Q6q4olDNZR6ZpnJwci6wYXKMsdmW
+	 eFffrV6d4LR/g==
+Message-ID: <eacd0723-6b46-46e6-9395-f3165ee13bb3@kernel.org>
+Date: Tue, 22 Dec 2026 16:40:51 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,45 +51,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net v2] mptcp: use refcount_inc_not_zero_acquire() in
+ token lookups
+Content-Language: fr
+To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ mptcp@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <179782946960.3834726.12831301698194498475@otcaix.iscas.ac.cn>
+ <179790806013.1290947.14951420235894334852@otcaix.iscas.ac.cn>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <179790806013.1290947.14951420235894334852@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 3/9] dt-bindings: i2c: qcom-cci: Document MSM8952
- compatible
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Muzaffer Kadir <muzafferkadir@mainlining.org>
-Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Bryan O'Donoghue <bod@kernel.org>, linux-arm-msm@vger.kernel.org, 
- linux-i2c@vger.kernel.org, phone-devel@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-media@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261222-msm8952-camss-support-v1-3-a709c141d393@mainlining.org>
-References: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
- <20261222-msm8952-camss-support-v1-3-a709c141d393@mainlining.org>
-Date: Tue, 22 Dec 2026 16:40:33 +0100
-Message-Id: <179795403328.221401.8609675583791434887.b4-reply@b4>
-X-Mailer: b4 0.17-dev
 
-On 2026-12-22 11:16 +0300, Muzaffer Kadir wrote:
-> Add Qualcomm MSM8952 SoC compatible to the CCI device tree bindings,
-> MSM8952 CCI is compatible with CCI v2 found on MSM8996 and MSM8953.
-> 
-> Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
-> ---
->  Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml | 2 ++
->  1 file changed, 2 insertions(+)
+Hi Yang Wang,
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+On 22/12/2026 03:54, Yang Wang wrote:
+> mptcp_token_get_sock() and mptcp_token_iter_next() call
+> refcount_inc_not_zero() and immediately inspect socket fields such as
+> msk->token and sock_net(sk). Using refcount_inc_not_zero_acquire()
+> expresses the required acquire ordering before reading those fields.
 
-Best regards,
-Krzysztof
+Thank you for this fix, it looks good to me:
 
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+
+
+@net maintainers: this can be directly applied in net (or net-next, it
+doesn't look urgent to me).
+
+
+@Yang: note that this fix has already been shared before, see:
+
+https://lore.kernel.org/tencent_BB8DA72524E32FD374B8B2950B247B62E207@qq.com
+
+So it would have been good to add at least:
+
+Reported-by: Hang Nan <2122295973@qq.com>
+
+(Maybe the net maintainers can add it?)
+
+
+While at it, next time:
+
+- Wait at least 24h before submissions, and ideally wait for Netdev
+  Sashiko review before sending a new version.
+
+- Cc all the maintainers, see ./scripts/get_maintainer.pl or use 'b4'
+  with "b4 prep --auto-to-cc".
+
+Cheers,
+Matt
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Sponsored by the NGI0 Core fund.
+
