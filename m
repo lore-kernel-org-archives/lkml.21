@@ -1,94 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797906885;
-	b=UIXv4AUwTkDv4vnjryq1kgk4n3gmOmvJv2ya10lDvD4zQ+4foFPHsSIYgMIFB5aSq9oE
-	 p4q5Hn1alRBRLzJSbEwIq6pRVncuRRKmT4ldF+dpw12s9bfHhaRGyeitlZFi9hSpiafux
-	 oFQFv2SJLn+QtRbrFa4jGcVPeg1yH86K7503GF5i4zvtopqjK1ZCMhjy8HKCRh2FUHZk5
-	 ldsa+bfNrk9loBcK3Kn1XR1h8S0t2s7hXxv2u3CU8zbFprCJ2UMRF4mVX1YJbT2pox5P4
-	 9hz1dmoT5KmEgivdcLGxDi03G6IUlfy5HJVPRsihuvqtKsv+DzmmV1NE+RmngUh0juA==
+	t=1797906935;
+	b=QPupdP+7eosB0M+t5fne671ZAED9FwX5wAJjlWJPdNshPvHuX6RbAma8r8trXNW1adeq
+	 G9zII6KZNlFI7BhK/L6p0HAc2RO+zeY+E79FES51htwa+QvuV4W+u+FBMvHf+xjXnsf5P
+	 NrxXcNqY4lhyGBHIJmHDCP59igULQtI3Njtrrr6+6Nea9JaU5P8RjVpKpCzuHO4UgrTI1
+	 +qqycnoOpBIBOAYKLT13V1fX/r5xw5CXyX4y/hKyhqO+emzF1ia88llkcOUFm9PCYrItN
+	 no0YNdJnieSglPQqY9J94PrFmDz6Lm3chDWS1HUJUpUK2n1LJBO2XPryxGdeOuFTv8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797906885;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0xdKBUJDeEUCvQxAk2VjdvRP0uQg6dC+PcjRC4wQWCU=;
-	b=OTJKab8lQ+xzfZF8Pqfi8ikdlIlboHz4D91q9pdRKWUPfFC+O+9F9ym8kih/RO0CLMXb
-	 GUQIwYjstXJLHDNUoG6jYFmJWQLHMwY/ZkbYt9JfAA6vIynj19JJNXdkrk+feI+5N2V1Q
-	 zOzaJG0tS/Td634CrEjroCt737gkFPs9RTDijaWLNaO+WLqxS85ViVR5GHuq9IOx9M27p
-	 ++NpYnY6qC3u5/RHJ+4/d78tzpV5UnsM3J3WjSisREX+vw3R+xx1K4gD6OR0MvRJU1Bsg
-	 LzetqTO25WiVvNqLv1RmAvctguJSF8tmi8Ay7cV3joTygVmbniLFxxCnyYrPOBF1pUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797906935;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=DI2UixZ9QQwi5NW1bNe4V79ZVx99ckgtdji5mRTdmdk=;
+	b=jYadQLBCQf62KzLZf0/j1XNTD7TduSg3NvxYH0SouP9WxT574CruudJMqKEV+WbK/n3/
+	 e2A0CiT+PlLQSMXqSjoXoe8hj2RDhawYSYYQeFwJFO7YfsZ5uVMomNGqDe4/hEdsXQ64l
+	 2Lg2E4bbmZM2WRZe/yuaoZsPYMuKwa0EJlkvKkIKjVGuJ4m+GBmiXAV4wDNwFtnaAT3Lv
+	 8Np7MfeJwcwQq/6PnvgMJvzNFxUsMTgvA79Gw6mucv7lxAVJWm7lyavJhM1s9DypW+/+5
+	 Mv3sDGTn3jjOVKy4vUv2Js5IWFhjjiXmhAXMkdk/ykyEtnW84pbBQRRKk8tpmvQloRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oBj6dZz0;
-	arc=none smtp.remote-ip=74.125.231.131
-Received: from mail-oo2-f3.google.com (mail-oo2-f3.google.com [74.125.231.131])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J+FJfTQX;
+	arc=none smtp.remote-ip=91.218.175.184
+Received: from mta0.migadu.com (out-184.mta0.migadu.com [91.218.175.184])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D05A606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:34:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D05A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E500C606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:35:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E500C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oBj6dZz0
-Received: by mail-oo2-f3.google.com with SMTP id 006d021491bc7-731620c118cso130331eaf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:34:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797906884; x=1798511684; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0xdKBUJDeEUCvQxAk2VjdvRP0uQg6dC+PcjRC4wQWCU=;
-        b=oBj6dZz0MuZcMX6QLq1sQyHjmCyp2uryrjTsIRj10q364SiVlqTAtmQBefxUAVRl7S
-         oTpl3CaoV0ZXEafbWoN4YzBArKccwcvbyubw8tBzWUmz75XwmcfQ2xlVcP9iGoU6anFZ
-         ws//wLnUYP7+cI0z+zU/EN5U57v3aBCdZyWu6gZTLkP6Pv4ot4/6EwLk3zTvih4fdS8j
-         5hbDn14iGafTvaPIrIPxjpsYqcayjDYOL7ua1KO2AHa8TNWJ8kkuqJ8cPaBRAXk/ZF4U
-         EX527dpJx/iuvmgUiSLD7IVS8g7y8VQruzDwKR0CBAwQ3d28brm0VnMSXt6pWVRa00SC
-         xh5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797906884; x=1798511684;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0xdKBUJDeEUCvQxAk2VjdvRP0uQg6dC+PcjRC4wQWCU=;
-        b=vg9QX/ghPgodfnIe3J+w1TsFYzp5Js3aqhXx1mKzEYqWemL+aaGz2Hiqs3CWABi8km
-         hYz9H6MXKFC/EII8b6MeN+VUz0tInSVPmbMClFd8OGVzZv0F5DJ3uxMW8cjg9r86Sfd1
-         7rOiO7W1HV2RVp3t0PtJfSTw//DWCNlfF4gWFn4c3S1j/3ghdIsfwsjgVREHgbQXSNWu
-         BtlH/F0Mm5ZuTG8cc+TZbf2VS40bce+MmUN/RiTTnzWfD0mnGwfHPPS6qoxtTIjRMhv5
-         Vn3rvTzmOmTf+puvCHMThuPQWCSPfxWgVb6lxt/NMgpISSczTKkInJbxkJYyDQZywBzz
-         NSlA==
-X-Forwarded-Encrypted: i=1; AL+hErG12v3WBFzdPOLzdc14PwOq+thBwLUgC13XK6yLSkqhB4J0nNbLAkGJ/IOPI2myCZwqXWK82X9ZiFtWBSM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHzZDqtF/BRoVsXUZ9xllw8gF3asTqC5UcXLu1QG9RnRBONKiiZ
-	o2oSQSW4UpiAoLNRaNuzkMMAwvgOAVVeMP8428ZQUiU1Liv/hq89lokq
-X-Gm-Gg: AZFdTZflyChlHrAGQnyfrZAI9G+fZr3AkdWF842IPhHpAHJTujqhQar+zgYxFJe2SKg
-	XGS2F3yXBEuSjRUxKpkz1sXAAmfWk1Ac19Vzf1SGiE3DNsXfizOikk6mxluMhnY1zTeIxSwAVCB
-	rQ3uuWH6Uq4CqdvKQ733nrbi+g5JGI2y3pH/NQLxcBDHTWhgK/0idfNmCbm+a8um5yZNnp4EJEL
-	WgH0sAwvrdxLc0Cy0CAZ6V5TFtM2Gd6ak9BVutA5LQuJ9RzPVg0HGJQ4tq+t296KoQbnOu0kRQz
-	or6Q9eh+bbAekYb4+2va0PrCnRGZlLcu2AvLM30EO+Sccc5O2sb98G2wrX8faQCtxTMa+k1lR2W
-	DEYeARwk1m5ddDCrl3XjthHAm31tvk0fXTXbyzHnZMusI8v4u9RbvigwALO3mSFi7TwTUjkp5Ee
-	Ep8/RzPw75o+NjoaJJckg3RdYnf6pWbyqOe2ATwCLfr8L0gMGyTpo716NBNhTck520rUuzGE2pK
-	ryerxJ9AAaG35/m03fjN9h/Nufr8qREYtzkZ3xPjQdPSk/pai1ZFLRcQBeFLt32ha0bLh+ce4w1
-	wT3lOMVv3IkttbYscmLRcs9RC+XasikSx+kCvIni1gMmVdpo+u+cKeKqmB2wrdCMIqUo1fPnCNZ
-	qFLgm9zuvRim8PhDWBbDr8KnmJlTEk2hecRVM0EBbY/Y3ubF8s9jVmCiOwQ==
-X-Received: by 2002:a05:6820:a65f:10b0:71a:e96b:d51a with SMTP id 006d021491bc7-73ac45c6239mr400676eaf.21.1797906884287;
-        Mon, 21 Dec 2026 18:34:44 -0800 (PST)
-Received: from seth-starch.home.local ([199.244.54.128])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6ba05220sm7288132eaf.14.2026.12.21.18.34.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 18:34:42 -0800 (PST)
-From: Seth Langer <langerseth15@gmail.com>
-To: nathan@kernel.org,
-	nsc@kernel.org
-Cc: masahiroy@kernel.org,
-	linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Seth Langer <langerseth15@gmail.com>
-Subject: [PATCH] kbuild: quote variable expansions in scripts/build-version
-Date: Mon, 21 Dec 2026 20:34:07 -0600
-Message-ID: <20261222023407.41401-1-langerseth15@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J+FJfTQX
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=uaAEX3WdxU0aQxmlXCocKk8ioU0HfujKveVeslPGmMM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797906932; v=1; x=1798511732;
+ b=J+FJfTQXRq1JG7LtjnO/XEVKKL8sP2QIjCPkYlI08f4u8WGOg4PJ82oLUhOVsgDBechjmnJY
+ DwYtPxtzo6++eWjoVnlIOYy6uguwsfGS4THUXBhoQOmfcsjsFZIn88vJax+sa5X+ldRMLAOTHNi
+ X3XInIsmHKOQ89e17OzK6458=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2617c108c3129519;
+	Tue, 22 Dec 2026 02:35:32 +0000
+X-Mizu-Trace-ID: 2617c108c3129519
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Mon, 21 Dec 2026 21:35:27 -0500
+Subject: [PATCH v2] tracing: Drop the grace period before resetting a ring
+ buffer
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,48 +60,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261221-feat-trace-reset-gp-v2-1-1ec5a783a1ab@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAO7hKWsC/32NTQ6CMBBGr0Jm7RhafqqsvIdhUcoUJjGFtLXBE
+ O5u5QAu30u+9+0QyDMF6IodPCUOvLgM8lKAmbWbCHnMDLKUrZCyREs6YvTaEHoKFHFa8W4N1ZV
+ qyqEdIS9XT5a3s/rsM88c4uI/50kSP/u/lwQKbAZ1q0mJShn5eLF7b9eREvTHcXwBvPlUJrYAA
+ AA=
+To: Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ Vincent Donnefort <vdonnefort@google.com>, 
+ Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-The script increments the build number stored in .version and
-falls back to 1 when the existing value cannot be incremented.
+tracing_reset_cpu(), tracing_reset_online_cpus() and
+tracing_reset_all_cpus() disable recording on the buffer and call
+synchronize_rcu() before handing it to the ring buffer reset helpers.
+Those helpers disable recording on each per-CPU buffer they reset and
+call synchronize_rcu() themselves, so that in-flight commits finish
+before the pages are reset.
 
-If .version contains the literal string '40 + 1', the unquoted
-expansion of prev_ver causes expr to interpret it as an arithmetic
-expression, producing 42 instead of falling back to 1.
+Every reset therefore waits for two grace periods back to back. An
+off-CPU profile of tracefs operations showed the time in both of
+them, and clearing the trace file, switching trace_clock, changing
+the tracer or removing a dynamic event that has been enabled all go
+through these resets, some of them once for the main buffer and once
+for the snapshot buffer. Tracing tools go through them on every
+session: Perfetto and atrace truncate the trace file when a session
+starts and again when it ends, and trace-cmd record clears the trace
+file of every instance it uses.
 
-Quote the variable expansions to prevent unintended word splitting
-and pathname expansion.
+Drop the outer synchronize_rcu(). The grace period in the ring buffer
+helper comes after recording is disabled on every per-CPU buffer
+being reset, so it already covers the writers the outer one waited
+for. Read time_start after the reset instead of before it, so that an
+event committed during that grace period on a CPU that went offline,
+and thus was not reset, still predates it.
 
-Testing confirmed that valid build numbers are incremented as
-expected and malformed inputs trigger the existing fallback.
+On a 32-vCPU guest, tracefs writes take (median of three boots of
+twenty runs each, range of the boot medians in parentheses; trace_clock
+x2 switches the clock twice, the kprobe event cycle adds, enables,
+disables and removes one event):
 
-The script was identified using shellcheck-batch (scbatch).
-ShellCheck reported the unquoted expansions (SC2086).
-Codex assisted with automated regression testing, and ChatGPT
-assisted with the commit message.
+  operation                     before (ms)           after (ms)  change
+  clear trace           14.94 (14.56-16.72)   10.09 (9.63-10.29)  -32.5%
+  clear instance trace  14.91 (14.84-16.77)    9.24 (8.97-10.85)  -38.0%
+  trace_clock x2        46.62 (46.41-47.64)  30.45 (30.00-31.86)  -34.7%
+  kprobe event cycle    51.68 (51.22-51.82)  45.66 (45.45-45.72)  -11.6%
 
-Signed-off-by: Seth Langer <langerseth15@gmail.com>
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
- scripts/build-version | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+V1 -> V2:
+- Read time_start after the reset so events left on a CPU that went
+  offline mid-reset stay filtered (Vincent Donnefort, Sashiko review)
+- Name the tracing tools that reset the buffer on every session
+  (Vincent Donnefort)
 
-diff --git a/scripts/build-version b/scripts/build-version
-index 537d45815083..69bb7104fa80 100755
---- a/scripts/build-version
-+++ b/scripts/build-version
-@@ -2,9 +2,9 @@
- # SPDX-License-Identifier: GPL-2.0-only
+v1: https://lore.kernel.org/r/20261220-feat-trace-reset-gp-v1-1-5b784e7137c2@linux.dev
+---
+ kernel/trace/trace.c | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+index f3d603b80a6e2..cb66edbe3d2f8 100644
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -1553,9 +1553,6 @@ void tracing_reset_cpu(struct array_buffer *buf, int cpu)
+ 		return;
  
- prev_ver=$(cat .version 2>/dev/null) &&
--ver=$(expr ${prev_ver} + 1 2>/dev/null) ||
-+ver=$(expr "${prev_ver}" + 1 2>/dev/null) ||
- ver=1
+ 	ring_buffer_record_disable(buffer);
+-
+-	/* Make sure all commits have finished */
+-	synchronize_rcu();
+ 	ring_buffer_reset_cpu(buffer, cpu);
  
--echo ${ver} > .version
-+echo "${ver}" > .version
+ 	ring_buffer_record_enable(buffer);
+@@ -1570,13 +1567,10 @@ void tracing_reset_online_cpus(struct array_buffer *buf)
  
--echo ${ver}
-+echo "${ver}"
+ 	ring_buffer_record_disable(buffer);
+ 
+-	/* Make sure all commits have finished */
+-	synchronize_rcu();
++	ring_buffer_reset_online_cpus(buffer);
+ 
+ 	buf->time_start = buffer_ftrace_now(buf, buf->cpu);
+ 
+-	ring_buffer_reset_online_cpus(buffer);
+-
+ 	ring_buffer_record_enable(buffer);
+ }
+ 
+@@ -1589,13 +1583,10 @@ static void tracing_reset_all_cpus(struct array_buffer *buf)
+ 
+ 	ring_buffer_record_disable(buffer);
+ 
+-	/* Make sure all commits have finished */
+-	synchronize_rcu();
++	ring_buffer_reset(buffer);
+ 
+ 	buf->time_start = buffer_ftrace_now(buf, buf->cpu);
+ 
+-	ring_buffer_reset(buffer);
+-
+ 	ring_buffer_record_enable(buffer);
+ }
+ 
+
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20261220-feat-trace-reset-gp-9fce43750b6d
+
+Best regards,
 -- 
-2.56.1
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
