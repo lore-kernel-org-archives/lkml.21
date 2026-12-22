@@ -1,126 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797949726;
-	b=tjNs0SlwsToGxGoInaPrNP1afoMtJn8U1qm3a/UZ99udVV+rT35FCzugDfmTYJ7jp9xI
-	 OUYycSLSd9cToaUPG1ZpM3bBT1apIOH9Q2TLrhEZxd3vLtCcrc9rcPuKkCJMLj3Er5vUW
-	 MfkR7zkqz3HN5LGDaAnXaFoYjw5cR5uQMANINhgr2CRkMdVWXrnqnE7530lAy9gW3A3J/
-	 9fSqwCEmp4H5XpYmMi/0xHeX4Tjjr/9jxd6UcOwG6sEwcEp8yNO4qXL9VeRLtNVZyne+u
-	 m82NDkxdQCYAkkg8LnE7Tn17vE/Na4FfqXc3J37RJLkd43iuHgRsjHTcPFkHeGFWCSg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797949726;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=luf7AbdmZU2ecirVWcbFUVPD7xq/thICJSlGWmk1U5s=;
-	b=xUjwJnpKMXjdoM2rM5QGkgHBVQKtPjrdg7pjwm5xf+tQ3f4bLhi4Lw0R0XGsZVe7jX5o
-	 2QWbH7xvX0qLuY5HccaMCqwwwhC8nEM1zdyE6DJRkCoe4yQlwRl4NUvcWRjDceAMbXY6E
-	 w8G4r6nqsBYEiOkTmvvd9WcMHPxp+yUnsSauCi6YOf9yQMWej3j2eyFgpWzVeaFwsECxc
-	 zRshm8ha+dGHqiHL0LNb2ekj7IyzPag3sTVYCsfA2h6w9ia5+Mac3Rrp44vQcK0bLaR8S
-	 1JmgdNRCrBzLcJJf+aJN/fX4HrLvZs+zknTrY85lXFMShDd1itwA/ZykC1c72cFN2Ag==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Mz3neklG;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Yx2dPCNw;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.27
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797949728;
+	b=Q+ki/OujqG0N7WPUbxp2sl/5UiwALNq8kATpBzWGsiaFPqV5REuUd0x3BpU4vXPS4M5T
+	 9P5qHE9IScOL5XQLfaYxCE80IOzzqFW92C21e8x4J7FYDUxXH4wHj7hPlcaSSm0s5f9B7
+	 i6lEIsLOSF5Mqo0j1rvftYozru67ItyxAXJwqmNfIZd7T/h4cgpoOSQMCI522SQcwkfHk
+	 wyRGM9D37HTC7VZ9v13IeLmBWhX6HjjEg/33Fd5Mi4Y6KhZfmu54F3b+bImDBs6Crq0qn
+	 vbOZAEB/42TVfVpc/UQvq6wKX9pX1zIG0BCxNrOEaVoCfUZTST+aTDjrRgIxDur4qqg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797949728;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:Cc:Subject:
+	 From:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=UU4udvPGs3k9RMHDgzJJbKvRR5hGDdJ5wjsM3HJSEN4=;
+	b=Ch2mXcHBeTW7xeCw1e74dSzWgBA+VnkjcpqIVqSGF6kVKFiA/tptB1HS1yXWGdcaGw/N
+	 06CdVXLeylbCmVD2s6HuPfv8m+3Lq2mzIGMFlfdAN3oLOP97dSPEH6rV+EM/uW4bs5zZo
+	 4n6pIWJ6QVjbZ/WCr6cyzARfdH8KnXyyWib5rDl3ycObiejbQmP8Okf9ityAqs7R4Ji4u
+	 A4M+SmbbJBWLyMg55dKoRFBkSmVRw1Kz6FX3+Rq/BEVe1zoiTN7JnXAowz86jYc4pkNLA
+	 bK4FA1ZnD0tVC2OJZ3khYJXTtjY9Xj5pTvdecKkEWMX2xNboobO+PcyyApKaePYEuKg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mQxmdgZG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.27
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010027.outbound.protection.outlook.com [40.93.198.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E053B606A334
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:28:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E053B606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DA20606A337;
+	Tue, 22 Dec 2026 14:28:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DA20606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Mz3neklG;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Yx2dPCNw
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMELX14465050
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:28:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=luf7AbdmZU2ecirVWcbFUVPD
-	7xq/thICJSlGWmk1U5s=; b=Mz3neklGEwpiYZhPvGW2OVC29t3KBWm9E7ju+Iph
-	ART4MSZCKN3QY6S6sYspqmFYSoFcqfJZUfSk0GyU2ocCTye5eEx1Y4HkRfsHHQ75
-	aaTEOoYhgtTIPP7tC0CkiYOFoU+T9JYjEsCGSLKNV8bSns8RNHiglvHii4A4vjjd
-	WZebRzQJJqzwOLmvnHQ1e44esAmVXY228mfAYBy1F9QUpnU6K2mKQJPGVy231OY5
-	PtiY0Yl3UEIjOCnmIpFAmuh9eeMBqwTN66ECI3GFrz3449O+vCNTkD8Cz5IhY8VT
-	CdGT0wULUq8GGcLsMmG3ThsXaM3F2iTmSLvCx7MmWj2xhw==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqm1thjrf-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:28:45 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f32050e72so134272685a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:28:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797949724; x=1798554524; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=luf7AbdmZU2ecirVWcbFUVPD7xq/thICJSlGWmk1U5s=;
-        b=Yx2dPCNwLAWu0m/hNDMLxMfRPJrxbzAwlaAj6QEhi0M+uK3SeL2zRXqiwOCkWzfPpJ
-         eSG3az7ylTedAZzywqcRRyhmNHzfpdLzv32WYNXb5F6F5FqDQOg2pXokGK1smrdyDk3h
-         rwyRUGD4BrSdYbGf3R44csFSV2vmQMMyMR2zRhqpGSTvF7ydC0U3xlJjGMy7gxSUiVtt
-         yugyOSix9BjqV+HbgWlCtVDiAlTuCrxS4IKFB8+8WR0rLhISagFG8p8Edr+8b1oHNCzS
-         iyqPpZlrnAtcEJJBYvNkMtMRH+9jnBTiIkf4MY4z7ogDGYsdiXkLdfmNE90SMT0geIP6
-         5fYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797949724; x=1798554524;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=luf7AbdmZU2ecirVWcbFUVPD7xq/thICJSlGWmk1U5s=;
-        b=yxPFfLxdgo0sbKp+ESscJbfSeYw3fTW/jKx2VXwsg8/MS58DInuvJB9KTBtBJOsZP/
-         Gtc2ER8ANkKEBr/eu46NJyCJ7lD4RY7do0pU/Aj2K8yuDpmonkU4Q1kDXdO9QfCbp/TH
-         3Tz+VUo0+4W9WkonGhnqUOeYB18Y1d1NF69yG6myMlAwah+OQoW5jTBQ+kUEB+xgyHQ5
-         Hsb9uHPb2elhHBHSpOis08ICJOydkFxg70PaDiDmV0GBe7juEpqgXxymks293PG/vOfy
-         ZluRxqk9Gv7KtzYlgViazviHIEYM60oPUy2ePJMD+/qrRC0beyZwerq/mLjE6xK7B2L3
-         6zIA==
-X-Forwarded-Encrypted: i=1; AL+hErGMC9A8zLXXzYZ94KGCfJuqQXDOMAIVi86ikzmpsyKRUSWwQuD/+hXNHnZYu7hv34u70nER+q1bEekearQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEif/JAqETIMUvHIMoaGd9sPBr6xZBD8ePJiljFl4ntXKSbHQPd
-	JyCxCLwinDDab4HD+JhCjP9KvbXzb5rJO0rQZgK15gtNeIby0B68f8ufDe/WGRHMzpoTQz6fBQR
-	4WnK4gxbHStFgTf5w/aSLr4xGgDbujWXpC25R22HoWaqpZl/0uSQcXPqKzW8lFHqeW3s=
-X-Gm-Gg: AZFdTZcl/s9VIY5AktysxsKj/ur3Gl3z4gF+dwXJdrdSDXMS8qpZ6Ob8qcRwnq4MyLt
-	a+TtCeHAZKhLl7FpqVK4cL9U3BzKSgNP2JSm79KySvqTLueszfXQIxC+UZzT066p+Zi8Nd2W9pt
-	BHJaisymz+0XjR6eDGS4Mry891NV2y/VmvlLI27yIgSlxUpgxgnUfgIBgqcccDFPatWNijhnArj
-	imNyWzM6dku+tDaB2AL79epMlHTbepPo01yyrgClq1+Otslcarrv6GAlHq738IFYkRVRXtROh5A
-	vdR4E2z8DnRlBw3mIY9t0BZ21o2EgRDnU3WEFkG7Y7xprL+XbRx2exGXJxD9E7kvpoZ48J7DqBO
-	/IMme58RZSIiVQVIUgIS2TTwqmU68tolOvme+a5sL+HvWB0CZKKczLRYGQCNi7fXQoGwolnPivH
-	9MdYKgqPg5N0xNf0rt5FvR9TTcz+gfoxoN6BUNzGWW5cUl0V3AP8kvG93Rx99PFe0uwi2FZ5Wu
-X-Received: by 2002:a05:620a:a10e:b0:94a:d268:9d76 with SMTP id af79cd13be357-9562c6ce883mr284043385a.68.1797949723914;
-        Tue, 22 Dec 2026 06:28:43 -0800 (PST)
-X-Received: by 2002:a05:620a:a10e:b0:94a:d268:9d76 with SMTP id af79cd13be357-9562c6ce883mr284036185a.68.1797949723331;
-        Tue, 22 Dec 2026 06:28:43 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c598cd683csm844702e87.41.2026.12.22.06.28.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 06:28:42 -0800 (PST)
-Date: Tue, 22 Dec 2026 16:28:40 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Karthik S <karthik.s@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-        Abel Vesa <abelvesa@kernel.org>, linux-sound@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/5] arm64: dts: qcom: shikra-iqs: Add LT9611UXD HDMI
- audio overlay
-Message-ID: <phnn44qsj4gztrri55i3v2jec7mqiylybctgaqzxsdwqybxq7o@asohpznatt2k>
-References: <20261222122256.2708126-1-karthik.s@oss.qualcomm.com>
- <20261222122256.2708126-3-karthik.s@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mQxmdgZG
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JyjCX/QoC2Fz9e5FHAh6vu1oJ+E9Ughguz99Swxk5c70YFq2CrsXjxcBTETMIP2OVnSaBwA/HIuT5b6/vVVwMMDzY3QPvAXn5sGrzjtAyegywyBgZB9rhohe1sq9bQjLyLZ9G43zDLH9j31Bce0IN91O9YO17jBKEWRjGucBZtrsD4VHwl0+RuLDpsrD6T7PXKA9kOzhMZ5Yvncta80SFFptvjJjHWrX2G0qcUsx12xGjfQmiay1cIPRSxBnSNcvrDoa58paBdnp9WUhtw/HijokmiY9GGuK1dqH4Bwnmh7D/bOHS63z/hVif04nDS+TUKgRld8bZPUlxoI/g4Kqwg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=UU4udvPGs3k9RMHDgzJJbKvRR5hGDdJ5wjsM3HJSEN4=;
+ b=Zge2/mR0jdslVVPsvLFMXOxg9ZQ6SJoyyrfsyUtLWwyMjCGhZYdkunyeFvBZoeIPfy2JqusYct3mcHXsbyZv9gvZ4/apkUtBR9XYxK7tkpbcDy5xCmHHDTxzKtJKajbeiVEWvH23wU+jJW5FwCVJhCtlV1I4GIaV9/IDSfi03Ne4XxNRNENzSWvHL/BhLD/83BvafQgpM+EoTKFj6Kab6zr6ny85AEaRYnyaaV/zy7W1zhmUdYLGuM3ciUSDM5VjEJ9TpHI7v4sfzxcL+GdYc2KgYaxDSF5AjpUmel95zW+FzokS6VPqZO1Q6Xx1uXk42Zbo1kiuClTxp75BkvqyoQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=UU4udvPGs3k9RMHDgzJJbKvRR5hGDdJ5wjsM3HJSEN4=;
+ b=mQxmdgZGEwOvwNNsUScHW7VDtf9yGxBUA6O1gWZuTZvitDHZgP/bkTLuIpao8xta7lxV0OL1VLwlTXD7gf7tcFDafYPSH5qb8oBScofHfLW5JJ2QmqZAnADwP1D19H6cPV2piRgi3LorKNkMjYAjO5G0OKl0Y2H8RUFNBuBZYNwaTyz+l6/1CLLsUMzU/W1eSo95xE6O4QkLJLEyq7ULaU4OINOAiZX21AEIxrdmpn7MY4lfzYUnBp6ew+F9MCqZDCvSQyQssnZuVwET4dzd5nh+DhKclcMOITlIsChiAVDGZixPLOBRaLh/BYYGnjdrLmfb6BVtXNe/1PO+p9XPKA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
+ by CH3PR12MB8996.namprd12.prod.outlook.com (2603:10b6:610:170::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Tue, 22 Dec
+ 2026 14:28:38 +0000
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 14:28:38 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 23:28:35 +0900
+Message-Id: <DNRBZCQDDPDP.8TZW3D0LM7IP@nvidia.com>
+To: "Peder Bergan via B4 Relay" <devnull+peder.bergan.gmail.com@kernel.org>,
+ "Eliot Courtney" <ecourtney@nvidia.com>
+Cc: <peder.bergan@gmail.com>, "Danilo Krummrich" <dakr@kernel.org>, "Alice
+ Ryhl" <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona
+ Vetter" <simona@ffwll.ch>, "Gary Guo" <gary@garyguo.net>,
+ <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+ <rust-for-linux@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] gpu: nova-core: mm: prepare one path per leaf page
+ table
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+References: <20261218-perf-nova-pt-prepare-v1-1-9802a38b1cc1@gmail.com>
+In-Reply-To: <20261218-perf-nova-pt-prepare-v1-1-9802a38b1cc1@gmail.com>
+X-ClientProxiedBy: TYZPR01CA0006.apcprd01.prod.exchangelabs.com
+ (2603:1096:400:361::19) To MW4PR12MB6873.namprd12.prod.outlook.com
+ (2603:10b6:303:20c::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,149 +101,177 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222122256.2708126-3-karthik.s@oss.qualcomm.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA0MSBTYWx0ZWRfX6hPpQKE3YqOn
- bEAidXuewcp4RSH6NdQcOy80VLPlcf+kr07s+eLyAmWgGE50fdFU6mU8bv3d7b2rvXiWN/30FXN
- BmVypZcGxqZmhqGfsp3vu6VcsIIdQPQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA0MSBTYWx0ZWRfXxJZZYXct47o9
- W2hHRrSGLQLBmCKFBjtjr8uZE881/L5PizRJdUNjrElkGBdH+Rte80xpTqeRZFbLIUFz1wMJgr6
- velr99AiWNTHtiRejeE3DhCV1ABM3437+01BWoqyl5GPH++Yj/mEGQ7lvbitllHFCAlUBo46pDR
- zVOrUht7uxZ1zmPMYfT/tfv4f41h0AFKnUZHpFPWZVnlM1B3CMBFuxaGEpF0vyWJvX09p7jNhsK
- 0VdOuC3LWUYpaxV3AQce36apoCPERkbI8NPglCAe+IxZhu7MnExAJr00+sEyjXbBUw+g4FofiM0
- eTF7Jz8bLAiNcZuhlPIpk+dP3pg6srjoqA5Lt8v17iAliMQCA35TIND4SLgmJ0GyGXR2CM5xn8Q
- vEMlTW8fORfPk+z+PrzxkC1hd7+O7CtKF1yu2BlQdUSmNMzJwXFrivBasKWA4bABQMer6YmBONj
- jg6N/KrUyMRAvKWYObg==
-X-Authority-Analysis: v=2.4 cv=FpuQbGrq c=1 sm=1 tr=0 ts=6b2a891d cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
- a=zXRWC6Fggt1yQqg9vnEA:9 a=CjuIK1q_8ugA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-GUID: S9EMvJ8gMkmioo2JPZEmDCn_tnqdQuhw
-X-Proofpoint-ORIG-GUID: S9EMvJ8gMkmioo2JPZEmDCn_tnqdQuhw
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_04,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 bulkscore=0 adultscore=0 malwarescore=0
- spamscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612220041
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|CH3PR12MB8996:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6d0048a1-239e-48c2-2c55-08df6037de9d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|10070799003|11063799006|56012099006|6133799003|18002099003|22082099003|261026140227099003|261022075727099003|261028144727099003|261021123027099003|261022113327099003|261021121427099003|261022105027099003|261022115727099003|261026121527099003|261102123227099003|261009223027099003|261021130227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	C/vXkF5JReh2azrcmD2uypaP1WR6lAP1XnZ/Pl0sxcPSll6RYRDpDtlkSCX38ydmk+d0VJrQH0K/J1vBhIcXaHd/Ahd5pSTOJPDx0SvdctydTs57vRLBuT0pfU/vNTx53XNlrfFWysu80eHulKDNPhsaq6N/l6+61LL6v4w86weKKnIZK0nKnN+hIYGqVOlzjqC7U+7jOyPoteIUGXlBgHunkrbMnmA9OPa98i+zVPhnZyhMpNJ2LwIKLmb1I2l6MqJnDbe9OoJamukExz4c/Q8BaZah8hNwJ17dJ6gtkLQc1asTa2dFkI2vMbToeVpHGz8XbxtvyzlBp6+eqn5AMxIXbNJ/VlBDd1O/PzwEOwUZH17pFXhpfzLAWvs4t5x27cDMT4RuLda92coV5vATjmDU78IPKZLt6ZdzAqfQciCpFMVEgUMKEAM+naWqYxF7TdLCVpKWdiYyDvhSK+uyLBQYFel/F5FHJGujKAXfdTxxM/XG1TDB10tgRdXOonF5x/jIRCY8UW+8ezhx80ZJn0Vo+0NgE3v1C5K2nr2FYH0WccsqRV6sd0W1aPLsVadqoZYMMTspeDRD73eWonxLQkxQ1rMnuVRbsKVhYLTOVx+mO9q1j11P0T2ujqGyjuytnViESRdj1rWrf77N0DKUtRI/6Aer6SfikpE9MnSMquQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(10070799003)(11063799006)(56012099006)(6133799003)(18002099003)(22082099003)(261026140227099003)(261022075727099003)(261028144727099003)(261021123027099003)(261022113327099003)(261021121427099003)(261022105027099003)(261022115727099003)(261026121527099003)(261102123227099003)(261009223027099003)(261021130227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?c1U2YThsTUhIcHE3eDg2L25kejEveGdHSGQrUnlXQWJ5R0d1WkNlT29md0s1?=
+ =?utf-8?B?bGVUQXJ0NEx2cUFZWDR1TS9hMWs3bzNvQlN3WE5YRko0TGRKVXViRlRZbzUr?=
+ =?utf-8?B?NGJkdGJkbUd0Q0Zwd0cyLzRQYXM2TTFGZzdFU1VZOGJNbE1WeTNpZ2kwZy9y?=
+ =?utf-8?B?WHQvUlY3eFQram9PVDlCdFZBa3lLeTdPQWw5WTRxUDYydzZSaEZzREV4aU1U?=
+ =?utf-8?B?K1VaSGRGU3BZSXg4NlZLZDE3ZHkvbG1QcUpGcXdkTitHVGJabnFKZE1LeG9n?=
+ =?utf-8?B?SCs5bFJtWDY1UnNYTkVHNThhOW1Gb2ZWUkpFK08wSjFtbE1uMllVQXFLZERE?=
+ =?utf-8?B?Y2Nucm9zVHRzMnNVTUtNdzJtZUJjUmtjRWI3WHVGd2ZhTlZ5RTNNSXorQ2hu?=
+ =?utf-8?B?Sk5DSkw4L0JZbE5WalRNREhjNVRZajRoVnVoSVRwVXNGNDM5djZJeUtCam1L?=
+ =?utf-8?B?N1BoWElNOUFnOTUxemgzamFhTzd5aTlDZHZxWjdFcE8xTXlyT1h6ckVta2Zl?=
+ =?utf-8?B?a0gyQXFIV1VSNVo1dE5lQWk0RTYwQ25KV0F3TmR0SFVCZXE4TFJHQmZZV2pZ?=
+ =?utf-8?B?VlVMTTBzREQ0dWg4Z3pySjk3NXIzZjNuODRLQmZjN05yTWRSdHdWZ2Q5VEJE?=
+ =?utf-8?B?OHg5UWM4V3RwTjczdzltME1iVjJHcDgyOUdBaExzSjRnMTFxY1dseGdNc01Z?=
+ =?utf-8?B?TUlDMTE3WlBqdWd6alJ1ZXQvVlk4OHVNUnZLR1NkdTJERW5PZ0UvcE1lV2tE?=
+ =?utf-8?B?cEcwTEVJdXdYZ2NpRTNzYi8rdlQzMDZ3Tkp2Sm1sc1BOeUtnS0dyUmFicll4?=
+ =?utf-8?B?WGVQUEFzWHVNMzNzMXNHanRPcVlGVm80TmpZOUtXMFUwSTNYanEzbk9lL2RO?=
+ =?utf-8?B?NERBVHNwNTdPRWg4MmNpNXBNdEV0R2RVS2dleTdUalZCUHBTWGU3NHFwSmNG?=
+ =?utf-8?B?SHJvYkZEQ1NVc0RvdW1qalZaWC9UbTRtbnU4KzVmTVVnRm45c1hUVXZONk1Y?=
+ =?utf-8?B?aXR2dzFManRPS0ptSTRPM2JjNklqWjRGVzlnUzNLT3R4S1pPRk9GYm5MajRG?=
+ =?utf-8?B?Q1dnYTF4WkxmblV6MjdNc0tLMU5RVXE1cmx0V2JrS3V4UlQzV3dycStpN3RP?=
+ =?utf-8?B?dlAwSmhoQlR6UVFjS2pVRUdKa0NGUzhzeENLSXVOak9OdE5sbS9WVnIweVpm?=
+ =?utf-8?B?Mkp2SnRFSmpVUmJDTldiaEZLM3VzbEV1cHlVbmdQdE5xa3V4SzE2bU1VaXZ6?=
+ =?utf-8?B?YXBHY2lOS3ljV1JkYkZHTnhsTDhWZHY4eCtaMTJ5SUZYcXBrUWVvVnFlRnlC?=
+ =?utf-8?B?bWRCNGRCUUUyRG1KWW1qZldCYSt0V0NzaW5EVDRzeUVySzZxbzdNZFQ1WG1N?=
+ =?utf-8?B?bGtqeDNMdG9nK2wwY0x6YlRXU201aWV4Q2JINmtsNFB1YXVsNUUvbUZON0ps?=
+ =?utf-8?B?Mnp4azlxNjlwUEtacmh6WlZGSWE1SDNQR3JyRGJPWlgxRkxkZFRFU21tVUJp?=
+ =?utf-8?B?T3ZIY2tlMXE0S1BRRmc3LzJoM3M3eWdNUEhmK1ErcVdCSjFCZWF4OXFkZi9v?=
+ =?utf-8?B?YnN4emFreUhaK2I3V3V4Vnh6Sm8rQm03SXNxdkRoT01La05TaUdjbXoyUTZU?=
+ =?utf-8?B?b0NMT0hvVkFHS0dFTGI4a0VjUkpQU0pWUEpnbmZOMVBtMG1FRGJBT1B1a0kr?=
+ =?utf-8?B?dDhGdU9xMTJxTWtiVDZxQUpEMnpSUVNVTjEzdU9sNTNQU2lWamIwYmlLeUtB?=
+ =?utf-8?B?NnB3elR0NzVQV3gxVWZ5cWRpN2YvaXZUUlFma1NhT2NxYUU1NnRSdXRsekJ6?=
+ =?utf-8?B?akY2QmdEckQzZWd4bFRLNHJhRmVydlNNQ0hzNW5wdnVuT25xMHVock15Tlhv?=
+ =?utf-8?B?NUpCRThMZnNhMzJKT0lhTEVsREFZalBOVDdVUm1vZ2wxcnRZb0NJeGdXQmpK?=
+ =?utf-8?B?ck9ZT0d2MGtQQ2k2ZFRRcDUxRlRMaVZKOTd0WkdKZW4zNHJUTVN0TmZZRXJ1?=
+ =?utf-8?B?NXNKTEpJUGMvYzBDYThNdGxzNTJLMDQycStBQy9IbzFPNnBXS1pmbjdaYmxB?=
+ =?utf-8?B?QU1EWDVNQ2ZZUmQ0VEdSdVFWb3ZINHcyMlYzRlFwdWlCcFpJTS9iWXcrOHV5?=
+ =?utf-8?B?Q1FKVGx3OEQ0ajRIcC9yRG5wQzBKSWkzWXp2R1o5dE1IT2wvVW9xcjExQ1d5?=
+ =?utf-8?B?SjdZVXIzRTQxSVYrTG9ZMjVZVTRLREZ3S0psTHZKcjMvby9RdmtHRGdOM3Fq?=
+ =?utf-8?B?Y3FLMlBpK2oxUm1hU0R6d2w0cTBZV2N5TlNteVpURlN4ZytWK2ZTTnljbUJ6?=
+ =?utf-8?B?cnZQZlNsdjJsRExtNER6bkJadmw2MWZ5WDlZUDZEbWltVjRlOXBxdmJONGMx?=
+ =?utf-8?Q?oNECGabddZxAvEEpmjHX83O6SeZ11lsKbkVLUdd59v0Jv?=
+X-MS-Exchange-AntiSpam-MessageData-1: ka0yxB/YwBScqA==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6d0048a1-239e-48c2-2c55-08df6037de9d
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 14:28:38.7108
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 6CVJsJZ+Tlam6Nq4bIcJGjX9Fy3diOkg1UnAwJqNQ4uSt30m8gl0caSPiK9eysN/IXFXNYqOdkXNyAbpXFM/ng==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8996
 
-On Tue, Dec 22, 2026 at 05:52:53PM +0530, Karthik S wrote:
-> Add a device tree overlay for Shikra IQS EVK boards that use the
-> LT9611UXD HDMI bridge as an I2S audio codec instead of the MAX98091.
+On Sat Dec 19, 2026 at 4:58 AM JST, Peder Bergan via B4 Relay wrote:
+> From: Peder Bergan <peder.bergan@gmail.com>
+>
+> Preparing a mapping walks the page directory hierarchy for each
+> virtual page. Each walk takes the PRAMIN lock and reads the directory
+> entries, even when the previous page used the same path.
 
-Why is it necessary?
+Wow, that's pretty bad, means we are taking the PRAMIN lock up to 512
+times more than necessary in the worst case.
 
-> 
-> The overlay reconfigures the sound card compatible to
-> qcom,shikra-iqs-lt9611uxd-sndcard, overrides the primary I2S playback
-> codec to LT9611UXD, disables the capture DAI link, and disables the
-> MAX98091 codec node.
-
-This comes from the first question, but do they conflict in the
-hardware? Why do you need to completely remove MAX98091? Is there a
-DIP-switch? Describe the reasons for the commit rather than describing
-the obvious changes.
-
-> 
-> Add a node label to the sound node in shikra-iqs-evk.dts to allow the
-> overlay to reference it, and wire up the new composite DTB in the
-> Makefile.
-> 
-> Signed-off-by: Karthik S <karthik.s@oss.qualcomm.com>
+>
+> All PTEs in a leaf table share the same directory entries. Prepare
+> the path for the first page in the range and advance to the next
+> leaf boundary after each call. This also covers ranges that start
+> partway through a table.
+>
+> For the 16 KiB block in the BAR1 self-test, mapping within one leaf
+> reduces calls to ensure_single_pte_path() from four to one (75%).
+> For a 2 MiB mapping aligned to a leaf boundary, the count drops from
+> 512 to one (99.8%). Missing directories still trigger retries within
+> each call.
+>
+> Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
 > ---
->  arch/arm64/boot/dts/qcom/Makefile             |  4 +++
->  arch/arm64/boot/dts/qcom/shikra-iqs-evk.dts   |  6 +++-
->  .../dts/qcom/shikra-iqs-lt9611uxd-evk.dtso    | 30 +++++++++++++++++++
->  3 files changed, 39 insertions(+), 1 deletion(-)
->  create mode 100644 arch/arm64/boot/dts/qcom/shikra-iqs-lt9611uxd-evk.dtso
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-> index 88230c4e00ea..ff60881bc923 100644
-> --- a/arch/arm64/boot/dts/qcom/Makefile
-> +++ b/arch/arm64/boot/dts/qcom/Makefile
-> @@ -376,6 +376,10 @@ dtb-$(CONFIG_ARCH_QCOM)	+= shikra-cqm-evk.dtb
->  dtb-$(CONFIG_ARCH_QCOM)	+= shikra-cqs-evk.dtb
->  dtb-$(CONFIG_ARCH_QCOM)	+= shikra-iqs-evk.dtb
->  
-> +shikra-iqs-lt9611uxd-evk-dtbs		:= shikra-iqs-evk.dtb shikra-iqs-lt9611uxd-evk.dtbo
-> +
-> +dtb-$(CONFIG_ARCH_QCOM)	+= shikra-iqs-lt9611uxd-evk.dtb
-> +
->  shikra-cqm-evk-imx577-camera-dtbs	:= shikra-cqm-evk.dtb shikra-cqm-cqs-evk-imx577-camera.dtbo
->  shikra-cqs-evk-imx577-camera-dtbs	:= shikra-cqs-evk.dtb shikra-cqm-cqs-evk-imx577-camera.dtbo
->  shikra-iqs-evk-imx577-camera-dtbs	:= shikra-iqs-evk.dtb shikra-iqs-evk-imx577-camera.dtbo
-> diff --git a/arch/arm64/boot/dts/qcom/shikra-iqs-evk.dts b/arch/arm64/boot/dts/qcom/shikra-iqs-evk.dts
-> index 368d56452701..3a6e654a622c 100644
-> --- a/arch/arm64/boot/dts/qcom/shikra-iqs-evk.dts
-> +++ b/arch/arm64/boot/dts/qcom/shikra-iqs-evk.dts
-> @@ -24,7 +24,7 @@ chosen {
->  		stdout-path = "serial0:115200n8";
->  	};
->  
-> -	sound {
-> +	sound: sound {
->  		compatible = "qcom,shikra-iqs-sndcard";
->  		model = "shikra-iqs-evk";
->  
-> @@ -113,6 +113,10 @@ max98091: audio-codec@10 {
->  	};
->  };
->  
-> +&lt9611uxd {
-> +	#sound-dai-cells = <1>;
+> I built nova-core with and without CONFIG_NOVA_CORE_SELFTESTS and
+> compared the old and new traversal loops in a standalone Rust test.
+> I haven't tested this on hardware.
 
-Move this to the lt9611uxd node itself.
+Normally we'd reject contributions that are not properly tested, but the
+issue is bad enough that I'm willing to overlook that for this patch...
+if you are willing to fix it the correct way (see below).
 
-> +};
-> +
->  &q6apmbedai {
->  	#address-cells = <1>;
->  	#size-cells = <0>;
-> diff --git a/arch/arm64/boot/dts/qcom/shikra-iqs-lt9611uxd-evk.dtso b/arch/arm64/boot/dts/qcom/shikra-iqs-lt9611uxd-evk.dtso
-> new file mode 100644
-> index 000000000000..d06fe86db9ff
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/shikra-iqs-lt9611uxd-evk.dtso
-> @@ -0,0 +1,30 @@
-> +// SPDX-License-Identifier: BSD-3-Clause
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +/dts-v1/;
-> +/plugin/;
-> +
-> +&max98091 {
-> +	status = "disabled";
-> +};
-> +
-> +&sound {
-> +	compatible = "qcom,shikra-iqs-lt9611uxd-sndcard";
-> +	model = "shikra-iqs-lt9611uxd-evk";
-> +	audio-routing = "VA DMIC0", "vdd-micb",
-> +		"VA DMIC1", "vdd-micb",
-> +		"VA DMIC2", "vdd-micb",
-> +		"VA DMIC3", "vdd-micb";
-> +
-> +	pri-i2s-playback-dai-link {
-> +		codec {
-> +			sound-dai = <&lt9611uxd 0>;
-> +		};
-> +	};
-> +
-> +	pri-i2s-capture-dai-link {
-> +		status = "disabled";
-> +	};
-> +};
-> -- 
-> 2.34.1
-> 
+>
+> OpenAI Codex assisted with coding and testing.
+> ---
+>  drivers/gpu/nova-core/mm/pagetable/map.rs | 17 ++++++++++-------
+>  drivers/gpu/nova-core/mm/vmm.rs           |  4 ++--
+>  2 files changed, 12 insertions(+), 9 deletions(-)
+>
+> diff --git a/drivers/gpu/nova-core/mm/pagetable/map.rs b/drivers/gpu/nova=
+-core/mm/pagetable/map.rs
+> index 3a2a96ab40b8cb..b3a1ad2f310b7a 100644
+> --- a/drivers/gpu/nova-core/mm/pagetable/map.rs
+> +++ b/drivers/gpu/nova-core/mm/pagetable/map.rs
+> @@ -160,8 +160,7 @@ fn ensure_single_pte_path(
+> =20
+>      /// Prepare page table resources for mapping `num_pages` pages start=
+ing at `vfn_start`.
+>      ///
+> -    /// Reserves capacity in `page_table_allocs`, then walks the hierarc=
+hy
+> -    /// per-VFN to prepare pages for all missing PDEs.
+> +    /// Reserves capacity in `page_table_allocs`, then prepares pages fo=
+r missing PDEs.
+>      pub(super) fn prepare_map(
+>          &self,
+>          mm: &GpuMm<'_>,
+> @@ -175,11 +174,15 @@ pub(super) fn prepare_map(
+>          let pt_upper_bound =3D M::pt_pages_upper_bound(num_pages);
+>          page_table_allocs.reserve(pt_upper_bound, GFP_KERNEL)?;
+> =20
+> -        // Walk the hierarchy per-VFN to prepare pages for all missing P=
+DEs.
+> -        for i in 0..num_pages {
+> -            let i_u64: u64 =3D i.into_safe_cast();
+> -            let vfn =3D Vfn::new(vfn_start.raw() + i_u64);
+> -            self.ensure_single_pte_path(mm, vfn, pt_pages)?;
+> +        // All PTEs in a leaf table share the same PDEs. Walk once per t=
+able,
+> +        // accounting for a range that starts partway through the first =
+one.
+> +        let entries: u64 =3D M::entries_per_page(M::PTE_LEVEL).into_safe=
+_cast();
+> +        let num_pages: u64 =3D num_pages.into_safe_cast();
+> +        let mut vfn =3D vfn_start.raw();
+> +        let end =3D vfn + num_pages;
+> +        while vfn < end {
+> +            self.ensure_single_pte_path(mm, Vfn::new(vfn), pt_pages)?;
+> +            vfn +=3D entries - vfn % entries;
 
--- 
-With best wishes
-Dmitry
+That's an immediate fix for the very problem described in the commit
+log. Typical of LLM work, but I have a few issues with it.
+
+First it looks like C code translated to Rust using a thesaurus, with
+mutable variables and all. We could do better with e.g. a range and
+`step_by`.
+
+`ensure_single_pte_path` is poorly named and poorly designed: by taking
+a `Vfn`, it invites callers to do exactly what the original code was
+doing. If we can change its argument from a `Vfn` to a type that
+describes a page table leaf (by e.g. stripping the last bits of the
+`Vfn`), we make that mistake impossible to express in the first place.
+
+Also, this is not the only place suffering from this problem:
+`install_mappings` and `invalidate_ptes` repeat the same wasteful page
+table walk once per page instead of once per leaf. I'd like a fix that
+addresses these as well.
+
+So I think this will require something like a page table leaf iterator
+type, created from a `Vfn` and a number of pages by an associated
+function of `MmuConfig`, that returns a PDE leaf and the range of
+consecutive entries covered. IIUC this should cover all 3 uses described
+above.
+
+I also know that Eliot was working on the MM code, not sure if he also
+caught this issue and had ideas for how to fix it; in any case, I'd like
+to hear from him on that too. But feel free to explore the idea I
+proposed above if you have the time and tokens.
