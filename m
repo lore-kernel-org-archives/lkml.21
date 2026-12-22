@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797969714;
-	b=qo0fqZtFSSYbcqSLrnYSqoQL/A6kE74hHw2wsXvQzWJK5gMPnwTGlHobtfQ8VIkfNQwF
-	 9UdTG7x+J9WBSmJUiJFM0CgbMqXYBhokApd4IchpCbGmEEgoLfYmM0K5C6dNgnbRXZ/Ha
-	 Qwt4UupfiyqQVjjMFfZF5B57Q7GTXyhQDBnwaRNXzidiPIVcaU4VfZCHAWr7YgX4eeogT
-	 mhbphxvGB/0dvNwxO1Ndc4Yp5APVF420bw5u7WirKIL80P4tIlIb/4nntrVbV3xr3Xmmo
-	 RI72Xcl74MPNC/B4sBUz1MattsOdK5DqnD/N0PJatT+ACGY+3RppMu2338zhdpkXWeg==
+	b=aAQU2AYT7p8QaS/mkeJUGZlS3lCTXYgkyFP3J7NmjoOWPAngedUZR2FAha2mBgRki246
+	 NzYY/7iWhHDplKTDYcs0nL53bzJ/31PUyUylUwIZjKo/6b4gYwEsKoUhvMcByrAHf42dq
+	 QvqGcaCesqbPYVYa9q3ZcHX4N9lo6J2q3AFeMHd7ANEJe2Ntv6NF77RB4itni0BOXITbH
+	 SqRlH6c1KnYFkiWIy4Hzci1HORe5ses2fQ6as9i/g1w3fjTfAQshvbHTZcmMRYmhHNpXF
+	 WhgUIsYILw1rqh+imq9Xo82ovBeA+rP8EAEmveHnVcaoqAxgPdfTevKBn1byj3Eh9NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797969714;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dS1T/jLJNZYfkV1vpX30ljE/BpN98ve8CKrckfgCsS4=;
-	b=C0xIJSJ7NLqA9Au6dS1hSzIp+QjYDC9poeCZdwFVxHroOatIA0YwIGAin/d4+cC2gU82
-	 UOL1sYRtExjJtuQDaFqUBBsYA/lX/Here9d/BF+35hGSKAsYB7IEK5hBYLMJ0xwjshKcB
-	 IRMDUwsZsirM7fmN09GkRRmpO1oxEUcCamMExMW9ilBTj1nDCGN9EbqwWTAXfgp74QQFQ
-	 DvWcNlGLxiRzjyzoNA5+36XcnUQe7dIT/jyvoNvPTIvebkpJwHMakdNsfJsMPo6QyiFvr
-	 Rb+SeN7vUbKzxGLrYDyEqMwiEo9aHRozDLoLyBCgox1YPxOBueNU/HAQZJSy2pRXqzA==
+	bh=LjwBw4pZjuvkXDjaIQOHt/kLFnjgejGdYuU3j/hYMwE=;
+	b=PD8+Ky4/LGor/o4Xd1WCKs6I9uV5SQDHIfbvyscGzboD2Dir8yEurKJ5pAOkZBQCbhTu
+	 taiVfyQbSM4LAekSih2Ci1jNbtRA0G2DrTpPAJFx8rbM04aWtmi4OTBqLnniiY29yvT0+
+	 O5uI8fHQFNJz2AMnHSMOnBMVjii7Ry05yQ5PFy6VsvBNkkDXUlWippkA0+m8idU2xGbWZ
+	 9u06Cpd6/nQ04Hs0ieM1Tlozj0jNAdVEcIOi7JgF2I3ymD4WX9HMKFonQo9EK0jtfs8tx
+	 7f7+WXFTh5xmY+fmwbWZTEftjJH6fnzKfmB42M5KucJTL04ERy+rFZywLz3GJ+4DW2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e1ScSxWS;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IQnXGvRN;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0805606A6B6
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:01:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0805606A6B6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5453E606A682
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:01:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5453E606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e1ScSxWS
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38adbe81e8dso1392064eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:01:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IQnXGvRN
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1a3c08d6928so1394033c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:01:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797969712; x=1798574512; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797969713; x=1798574513; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dS1T/jLJNZYfkV1vpX30ljE/BpN98ve8CKrckfgCsS4=;
-        b=e1ScSxWS6Znj7cr1a79kOhx9jdYJd4AqWB9wNmDPIEXIkOEkbHmEnyBfeL7a90Wwub
-         cYgbVUgK/M8hF09EIob9oFVXRFhQ47lTnjYIdccNbssR3V0Q1gEStDbUHJXUsRDwfmvR
-         uJSjvNAIDlUy/KVOI2AzHXd36soAxBF/3yAuOhqYs83RinkXoTz1v/7T+dWvXGtFugwj
-         cTniBm5V1P91QNzj4QAKFd6GyVNxf7PJhLt5nxgrRld0ZgnWv1dGFwUPvYYxAgtkm/S/
-         ZltkOvK8KD6j3Sl0fYKH+ebHXiEfihk8J6ZBzVO8GgPoqQ99PnUN07i+j+p0xA0kLJx1
-         pTCw==
+        bh=LjwBw4pZjuvkXDjaIQOHt/kLFnjgejGdYuU3j/hYMwE=;
+        b=IQnXGvRNq693oUWYG6my2j2eC8KzOT9mmIEm9NrvNdCeCZieQTzcgEzyHOYabxmrxh
+         e9WAcVHrvSEuAPbd2c2ZKBdZtUZvDc7Pt+7iBn6QLrTpc4erEr/W8G3QevATv5R/yadU
+         C5HruE4vTkojIvg6hxPfpZlAy8GLNPe394wtSdeYD8PYGb0CJ8AH1GRsIOJR73PaQ6tD
+         NUcSa0djlucTPE0l5u4B+ph71GlxMEQ5AsVu/8FEXq0q8EApbbIGO4iIMrnw4L0o2qtI
+         uHOpV2t4q6Z/IvN78Au6coZrg5MNt8dHkm5QCkKRvpY1g50+C9qQyWel4z1zs9a3tuZP
+         ZOQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797969712; x=1798574512;
+        d=1e100.net; s=20260707; t=1797969713; x=1798574513;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dS1T/jLJNZYfkV1vpX30ljE/BpN98ve8CKrckfgCsS4=;
-        b=zMbGLIrTM9sAJtscxJ4B1Re/LRj4TMTRUNkqL53fjaz53aHyCnpmgR7EeGFXdiGhUC
-         EG+gHFPx+V/RXEasAzOEDqJ7G7TGI8Fqgq6gcIvzV29CqpxGJ623eKhjNkDy41asoNg8
-         Arg1Z3DlpsaVOg7lyM3/zpEfDFAHnCRXDdtrCZM6HI7UezqkAgWQwiwfwjt8uYprZQYl
-         dNzsC826o7tefrWzS1AT/ogD7RzizoEkjzRQKAlvi3aXoieQPo0Q93mjCqjqoEYNsS0e
-         Huj1hbB2eFW+lO20YRvDtCq7+X9V2YBQg3YmLlqvMrGL8OL6i4So9sa5xEgYXoZdBQCK
-         ePBQ==
-X-Forwarded-Encrypted: i=1; AL+hErFRtXR7fTYfsKElMZ/sEFPTcuDeTZhzXtw2pahyJqBqdRnFlLVd8O68A/1WTH+zcXnZ1nq2lGJZnCXUvlg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNDopKQPUw1pIlf5zTQdx/HJnuGXEFtP8agcLD2t7L4YZKeEXh
-	Hflpw0Zxxy2Jf6WTsLueS4jWu06wEyJ2UokBnhKf+8/lbXRtJqxe0Zrb
-X-Gm-Gg: AZFdTZdk9nEwXETLfLcgK2p7+SUtfbpthLNlmwiEX7bpEt362LMxVyhnZ359lLd7gcI
-	JDRgw2hlz6WiSbsQ2kkcpcnLpnVk8JmwoUvRoPXDJBZTzcH/SbDcqKNS8zkWpG/3toceSxUY+Sy
-	SHgzdv9Nh/hTabc8ZMGhUPzQ0INLVU1rqct0iqSOLgviI08ghaCVb26d4afKuXPR3Y1sk8jiJQt
-	1MQeqVhLgHX8R0fntEKohcyWBd5+6WOzJcKLPCedYb24iyUoJdBi8BFxhOyx2SabATTJeiCQfdc
-	KABc8ZbeqUfa/Mu9HXiPCvmS77xg5wPqD90EKIhrCSS2YmVQgABqz+ekv8fMj8kH1w+LG97n1z2
-	O4R4PKKJISOQBMf2CMfsqGUMDrpmyXM8ElTngrYfQqOeFjsiFEpJV4Sjray78fdga0vN1dlass3
-	nQnbC3NU7FPSqc5QbEPCRlMZQrq81HhdJH16Aw3PIFGUk4UnUzrAEJ0mcJw4G+FxQvdUGBMx7eW
-	Znj8RBvEA7fySq+Bzn1IOj+VRbTib16MmusSkMeeGHzCbDNdzq4D+4j4GsNNkMQHP7cpu94M2c5
-	ZhMQ8Nw2ytiwnMUC7htx0GJ2kgWCODAPUV/KKfrQkAZ7zsWH/E8bMqvL4TsBbrGfyeGclxlj7od
-	AynEKguBH5By9xvLoDmmFrtMxk9n7LueImSSxjK9IaYxJkOrPwWdjCwb/b7pStpsLMrA=
-X-Received: by 2002:a05:7300:3210:b0:386:1e2e:ce0a with SMTP id 5a478bee46e88-38b2787ba02mr4485927eec.27.1797969712160;
-        Tue, 22 Dec 2026 12:01:52 -0800 (PST)
+        bh=LjwBw4pZjuvkXDjaIQOHt/kLFnjgejGdYuU3j/hYMwE=;
+        b=rVK7rQkl0o0Uz+WAWoMKFEVdR83mM4U4CeDquRNzVVKu+B5rwwapmPghBQM0N5Dl+c
+         sXvL2pNwyt5oCtg2nbgYVA/1dJMvpjv+J3o387dhcNqSU2j9x6CnJVVHWwqcQAcMkP0z
+         3aAfaOuZ19/l4TzelA7GmEL0rQz9fBTRcGdw+o4mqaTCWt2hWuR0pLuftTlS+gGGBCkn
+         Vcs6MgA9c25cb7CMQSZbinfTVPMjdq7QOnYagykI2s/WOQgk9rKkLFAqNlHv1k1ummwq
+         FesXP7MDYrkqLFwnZFvl6Ky5TD4gMiACQ74EJsKLJOh/EBx5X0EeWUNBVEa6Wh7j5G7m
+         zIbQ==
+X-Forwarded-Encrypted: i=1; AL+hErGi3TpKeACCB43D5PuecUVBgxRu3aaH/w+CvwfjDerhYn62yH13UdQTHkgLfFxgro9Yz2Aqj0OmiHmsHMo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJJRmbd7S08ZXEfps256NJ/8eih01a48sjMnnMdrU5aZYocFf7
+	wujn4wx7muhuq7JdJIdczVgp53pOdNbeYsQXIah2839o7V1IfBAai7J3
+X-Gm-Gg: AZFdTZcC9UDpfVrWNqTkRAXz/sG71Lu02Ad3m7o1G65f7SJSC0D3SNBMZIWiahfZHk0
+	WO96uQyuXydWAgWmNSMJKdJKZlqtW5zZmP4caD1bCweyjwQNCqB28i8WKpWbl6l0cweImMUVVhY
+	yp1Szt98ztuyscN2VzAijl8l20O0jvv9J6pBhGzawGMfxTPDzRbTG/lQ6kqBWyz+bjJCV2luW+U
+	01HziPi3H9UKWQp0l8F+O/lacrW1ifKv1/SsyWQT/JLN2ykYyIpyYZTP7j7KezNcCr2ntOHHBg8
+	ztFuhRUsMuFmEdXRRA4DRcuWZP1smUtD3nZEVT6VEC9a2Jc6XsTkPxVnwp/XW4pOKGUKteu8wD6
+	KQ9xBIdJvbitt0Nnkt1zDk3u9wj62RcK2OdxjpfH0Jru1wzcEYQiYuX+bKbPhGwJSOTLlZmMvte
+	zN5uJEoQzXeVNxOjwS5xxmtfoz7Tb7odD4cq7vCwkj2PpF85AN/WQEPAkuptk9ha4Bue4vUbDwc
+	MpazWs5mbqa9H1+LdNWgXyeTj3vUPQWEqlnmoAndEHh/ckNQTUYOwIt75WE/shlvJcKagP2lqVY
+	kuQ/GGF1fW9knUuq6PZXA8cUaprbjKUFQsl6TwJhqsJNRH9C3bZDXSW96aQygewLABSlE92c5Jc
+	iLL0ED1M7qDsQkpr3oaECcPzXmbRKZfyCk7pX1PkoB00wpJh3a9dLlGZYk7qyqoX9xQ4=
+X-Received: by 2002:a05:7023:e4b:10b0:1b6:2faf:17bc with SMTP id a92af1059eb24-1c9b6883ca8mr2858151c88.15.1797969713175;
+        Tue, 22 Dec 2026 12:01:53 -0800 (PST)
 Received: from l ([2603:8002:ea00:6800:97b3:7a8a:5d8f:b72a])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm25428100c88.2.2026.12.22.12.01.51
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm25428100c88.2.2026.12.22.12.01.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:01:51 -0800 (PST)
+        Tue, 22 Dec 2026 12:01:52 -0800 (PST)
 From: Dave Seddon <dave.seddon.ca@gmail.com>
 To: netdev@vger.kernel.org
 Cc: "David S. Miller" <davem@davemloft.net>,
@@ -101,9 +101,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	dave.seddon.ca@gmail.com
-Subject: [RFC PATCH net-next 3/6] inet_diag: add INET_DIAG_NETNS_COOKIE
-Date: Tue, 22 Dec 2026 12:01:44 -0800
-Message-ID: <20261222200147.131735-4-dave.seddon.ca@gmail.com>
+Subject: [RFC PATCH net-next 4/6] sock_diag: add opt-in host-wide TCP dumps
+Date: Tue, 22 Dec 2026 12:01:45 -0800
+Message-ID: <20261222200147.131735-5-dave.seddon.ca@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261222200147.131735-1-dave.seddon.ca@gmail.com>
 References: <20261222200147.131735-1-dave.seddon.ca@gmail.com>
@@ -118,115 +118,524 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add an attribute carrying the network namespace cookie of the reported
-socket, and emit it from the full, timewait and request socket fill
-paths when the dump state asks for it.
+Host TCP monitors discover namespaces through processes or bind mounts,
+open a diagnostic socket in each, and revisit shared hash buckets on
+each request. A namespace kept alive only by a socket can disappear
+from those discovery paths.
 
-Nothing sets all_netns yet, so no reply changes. The value comes from
-the dump state rather than from the socket: a later patch reports
-sockets from namespaces the dump holds no reference on, and reads the
-cookie while the hash bucket lock still pins the socket in the table.
+Allow a host administrator to dump one address family across namespaces
+on an init_net diagnostic socket. Check the opener and sender before
+dispatch. Include the namespace cookie on every record. Reject device
+filters and omit TCP-MD5 and ULP auxiliary data.
+
+Use a distinct message type so an older kernel rejects the operation.
+The local dump path ignores unknown request attributes and does not
+require every flag bit to be recognized. Either extension could return
+a successful local dump to a caller expecting host-wide coverage.
+
+Limit this command to TCP over IPv4 and IPv6. UDP has its own socket
+tables and diagnostic walker. Supporting it or another protocol would
+require reviewing its iteration, locking and namespace lifetime rules.
+
+Walk shared tables once. Visit private tables up to the largest
+published ID at admission. A lower ID published later can be visited
+if the cursor has not passed it. Resume a partial table at its ID, or
+the next eligible ID if it disappeared. Release the active namespace
+reference before returning to userspace.
+
+tcp_sk_exit_batch() purges minisockets before namespace storage is
+released. Capture the cookie under the bucket lock before filling the
+referenced minisocket. For a full kernel socket, sk_alloc() holds a
+passive reference. Take an active reference across its diagnostic fill
+and skip it if teardown has begun.
 
 Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 ---
- include/linux/inet_diag.h      |  5 +++++
- include/uapi/linux/inet_diag.h |  1 +
- net/ipv4/inet_diag.c           | 19 +++++++++++++++++++
- net/ipv4/tcp_diag.c            | 10 ++++++++++
- 4 files changed, 35 insertions(+)
+ include/linux/inet_diag.h      |   5 ++
+ include/linux/sock_diag.h      |   2 +
+ include/uapi/linux/sock_diag.h |   2 +
+ net/core/sock_diag.c           |  43 +++++++++++-
+ net/ipv4/inet_diag.c           |  51 ++++++++++++--
+ net/ipv4/tcp_diag.c            | 123 +++++++++++++++++++++++++++++----
+ security/selinux/nlmsgtab.c    |   1 +
+ 7 files changed, 207 insertions(+), 20 deletions(-)
 
 diff --git a/include/linux/inet_diag.h b/include/linux/inet_diag.h
-index 704fd415c2b4..ce9acfa5a4a4 100644
+index ce9acfa5a4a4..703805b8d38e 100644
 --- a/include/linux/inet_diag.h
 +++ b/include/linux/inet_diag.h
 @@ -43,8 +43,13 @@ struct inet_diag_dump_data {
  	bool cgroup_needed;	/* INET_DIAG_BC_CGROUP_COND present. */
  #endif
  	bool userlocks_needed;	/* INET_DIAG_BC_AUTO present. */
-+	bool all_netns;		/* Dump spans network namespaces. */
-+	u64 cur_cookie;		/* netns cookie of the socket being filled. */
++	bool dev_needed;	/* INET_DIAG_BC_DEV_COND present. */
+ 	bool all_netns;		/* Dump spans network namespaces. */
++	bool shared_done;	/* all_netns: shared tables walked. */
+ 	u64 cur_cookie;		/* netns cookie of the socket being filled. */
++	u64 net_limit;		/* Last private-table cookie eligible at admission. */
++	u64 net_cursor;		/* all_netns: exclusive lookup lower bound. */
++	u64 net_partial;	/* all_netns: netns cb->args[] refers to. */
  };
  
-+int inet_diag_put_netns_cookie(struct sk_buff *skb,
-+			       const struct netlink_callback *cb);
+ int inet_diag_put_netns_cookie(struct sk_buff *skb,
+diff --git a/include/linux/sock_diag.h b/include/linux/sock_diag.h
+index 110978dc9af1..fcb6f43417bb 100644
+--- a/include/linux/sock_diag.h
++++ b/include/linux/sock_diag.h
+@@ -16,6 +16,8 @@ struct sock_diag_handler {
+ 	struct module *owner;
+ 	__u8 family;
+ 	int (*dump)(struct sk_buff *skb, struct nlmsghdr *nlh);
++	int (*dump_all_netns)(struct sk_buff *skb, struct nlmsghdr *nlh,
++			      struct netlink_ext_ack *extack);
+ 	int (*get_info)(struct sk_buff *skb, struct sock *sk);
+ 	int (*destroy)(struct sk_buff *skb, struct nlmsghdr *nlh);
+ };
+diff --git a/include/uapi/linux/sock_diag.h b/include/uapi/linux/sock_diag.h
+index 5f74a5f6091d..bc6b258e0304 100644
+--- a/include/uapi/linux/sock_diag.h
++++ b/include/uapi/linux/sock_diag.h
+@@ -6,6 +6,8 @@
+ 
+ #define SOCK_DIAG_BY_FAMILY 20
+ #define SOCK_DESTROY 21
++/* TCP dump across all network namespaces, see INET_DIAG_NETNS_COOKIE. */
++#define SOCK_DIAG_BY_FAMILY_ALL_NETNS 22
+ 
+ struct sock_diag_req {
+ 	__u8	sdiag_family;
+diff --git a/net/core/sock_diag.c b/net/core/sock_diag.c
+index f67accd60675..3ab0266daf11 100644
+--- a/net/core/sock_diag.c
++++ b/net/core/sock_diag.c
+@@ -224,7 +224,8 @@ void sock_diag_unregister(const struct sock_diag_handler *hndl)
+ }
+ EXPORT_SYMBOL_GPL(sock_diag_unregister);
+ 
+-static int __sock_diag_cmd(struct sk_buff *skb, struct nlmsghdr *nlh)
++static int __sock_diag_cmd(struct sk_buff *skb, struct nlmsghdr *nlh,
++			   struct netlink_ext_ack *extack)
+ {
+ 	int err;
+ 	struct sock_diag_req *req = nlmsg_data(nlh);
+@@ -244,7 +245,9 @@ static int __sock_diag_cmd(struct sk_buff *skb, struct nlmsghdr *nlh)
+ 	if (hndl == NULL)
+ 		return -ENOENT;
+ 
+-	if (nlh->nlmsg_type == SOCK_DIAG_BY_FAMILY)
++	if (nlh->nlmsg_type == SOCK_DIAG_BY_FAMILY_ALL_NETNS && hndl->dump_all_netns)
++		err = hndl->dump_all_netns(skb, nlh, extack);
++	else if (nlh->nlmsg_type == SOCK_DIAG_BY_FAMILY)
+ 		err = hndl->dump(skb, nlh);
+ 	else if (nlh->nlmsg_type == SOCK_DESTROY && hndl->destroy)
+ 		err = hndl->destroy(skb, nlh);
+@@ -255,6 +258,35 @@ static int __sock_diag_cmd(struct sk_buff *skb, struct nlmsghdr *nlh)
+ 	return err;
+ }
+ 
++/* A host-wide dump reads sockets the requester's namespaces do not own. */
++static int sock_diag_all_netns_check(struct sk_buff *skb,
++				     const struct nlmsghdr *nlh,
++				     struct netlink_ext_ack *extack)
++{
++	const struct sock_diag_req *req = nlmsg_data(nlh);
 +
- struct inet_connection_sock;
- int inet_sk_diag_fill(struct sock *sk, struct inet_connection_sock *icsk,
- 		      struct sk_buff *skb, struct netlink_callback *cb,
-diff --git a/include/uapi/linux/inet_diag.h b/include/uapi/linux/inet_diag.h
-index 21f0d735fbae..0902e15bb363 100644
---- a/include/uapi/linux/inet_diag.h
-+++ b/include/uapi/linux/inet_diag.h
-@@ -170,6 +170,7 @@ enum {
- 	INET_DIAG_SK_BPF_STORAGES,
- 	INET_DIAG_CGROUP_ID,
- 	INET_DIAG_SOCKOPT,
-+	INET_DIAG_NETNS_COOKIE,	/* u64, in SOCK_DIAG_BY_FAMILY_ALL_NETNS replies */
- 	__INET_DIAG_MAX,
- };
++	if (!net_eq(sock_net(skb->sk), &init_net) ||
++	    !netlink_capable(skb, CAP_NET_ADMIN)) {
++		NL_SET_ERR_MSG(extack, "Requires host CAP_NET_ADMIN on an init_net socket");
++		return -EPERM;
++	}
++
++	if (nlmsg_len(nlh) < sizeof(*req))
++		return -EINVAL;
++
++	if (req->sdiag_family != AF_INET && req->sdiag_family != AF_INET6) {
++		NL_SET_ERR_MSG(extack, "Only AF_INET and AF_INET6 are supported");
++		return -EAFNOSUPPORT;
++	}
++
++	if ((nlh->nlmsg_flags & NLM_F_DUMP) != NLM_F_DUMP) {
++		NL_SET_ERR_MSG(extack, "Only dump requests are supported");
++		return -EOPNOTSUPP;
++	}
++
++	return 0;
++}
++
+ static int sock_diag_rcv_msg(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 			     struct netlink_ext_ack *extack)
+ {
+@@ -279,9 +311,14 @@ static int sock_diag_rcv_msg(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		}
  
+ 		return ret;
++	case SOCK_DIAG_BY_FAMILY_ALL_NETNS:
++		ret = sock_diag_all_netns_check(skb, nlh, extack);
++		if (ret)
++			return ret;
++		return __sock_diag_cmd(skb, nlh, extack);
+ 	case SOCK_DIAG_BY_FAMILY:
+ 	case SOCK_DESTROY:
+-		return __sock_diag_cmd(skb, nlh);
++		return __sock_diag_cmd(skb, nlh, extack);
+ 	default:
+ 		return -EINVAL;
+ 	}
 diff --git a/net/ipv4/inet_diag.c b/net/ipv4/inet_diag.c
-index 34b77aa87d0a..4119283480e5 100644
+index 4119283480e5..21861fa71e02 100644
 --- a/net/ipv4/inet_diag.c
 +++ b/net/ipv4/inet_diag.c
-@@ -206,6 +206,22 @@ static int inet_diag_get_protocol(const struct inet_diag_req_v2 *req,
+@@ -20,6 +20,7 @@
+ #include <net/ipv6.h>
+ #include <net/inet_common.h>
+ #include <net/inet_connection_sock.h>
++#include <linux/nstree.h>
+ #include <net/bpf_sk_storage.h>
+ #include <net/netlink.h>
  
- #define MAX_DUMP_ALLOC_SIZE (KMALLOC_MAX_SIZE - SKB_DATA_ALIGN(sizeof(struct skb_shared_info)))
+@@ -348,7 +349,9 @@ int inet_sk_diag_fill(struct sock *sk, struct inet_connection_sock *icsk,
  
-+/* The dump captured the cookie while it could still reach the socket's netns;
-+ * the socket may have outlived it by the time the record is filled.
-+ */
-+int inet_diag_put_netns_cookie(struct sk_buff *skb,
-+			       const struct netlink_callback *cb)
+ 	handler->idiag_get_info(sk, r, info);
+ 
+-	if (ext & (1 << (INET_DIAG_INFO - 1)) && handler->idiag_get_aux)
++	/* Host-wide dumps do not export TCP-MD5 keys or ULP data. */
++	if (!cb_data->all_netns &&
++	    ext & (1 << (INET_DIAG_INFO - 1)) && handler->idiag_get_aux)
+ 		if (handler->idiag_get_aux(sk, net_admin, skb) < 0)
+ 			goto errout;
+ 
+@@ -775,6 +778,7 @@ static int inet_diag_bc_audit(struct inet_diag_dump_data *cb_data,
+ 		case INET_DIAG_BC_DEV_COND:
+ 			if (!valid_devcond(bc, len, &min_len))
+ 				return -EINVAL;
++			cb_data->dev_needed = true;
+ 			break;
+ 		case INET_DIAG_BC_S_EQ:
+ 		case INET_DIAG_BC_S_GE:
+@@ -902,7 +906,36 @@ static int __inet_diag_dump_start(struct netlink_callback *cb, int hdrlen)
+ 
+ static int inet_diag_dump_start(struct netlink_callback *cb)
+ {
+-	return __inet_diag_dump_start(cb, sizeof(struct inet_diag_req_v2));
++	const struct inet_diag_req_v2 *req = nlmsg_data(cb->nlh);
++	struct inet_diag_dump_data *cb_data;
++	int err;
++
++	err = __inet_diag_dump_start(cb, sizeof(*req));
++	if (err || cb->nlh->nlmsg_type != SOCK_DIAG_BY_FAMILY_ALL_NETNS)
++		return err;
++
++	cb_data = cb->data;
++	/* Only TCP walks every table. An ifindex names a different device
++	 * in each netns, so a device condition has no host-wide meaning.
++	 */
++	if (inet_diag_get_protocol(req, cb_data) != IPPROTO_TCP) {
++		NL_SET_ERR_MSG(cb->extack, "Host-wide dumps require TCP");
++		err = -EPROTONOSUPPORT;
++	} else if (cb_data->dev_needed) {
++		NL_SET_ERR_MSG(cb->extack, "Device filters are namespace-local");
++		err = -EINVAL;
++	}
++	if (err) {
++		bpf_sk_storage_diag_free(cb_data->bpf_stg_diag);
++		kfree(cb_data);
++		cb->data = NULL;
++		return err;
++	}
++
++	cb_data->all_netns = true;
++	if (req->idiag_states & ~(TCPF_LISTEN | TCPF_BOUND_INACTIVE))
++		cb_data->net_limit = ns_tree_last_id(&net_ns_tree);
++	return 0;
+ }
+ 
+ static int inet_diag_dump_start_compat(struct netlink_callback *cb)
+@@ -984,7 +1017,8 @@ static int inet_diag_rcv_msg_compat(struct sk_buff *skb, struct nlmsghdr *nlh)
+ 	return inet_diag_get_exact_compat(skb, nlh);
+ }
+ 
+-static int inet_diag_handler_cmd(struct sk_buff *skb, struct nlmsghdr *h)
++static int inet_diag_handler_cmd_extack(struct sk_buff *skb, struct nlmsghdr *h,
++					struct netlink_ext_ack *extack)
+ {
+ 	int hdrlen = sizeof(struct inet_diag_req_v2);
+ 	struct net *net = sock_net(skb->sk);
+@@ -992,9 +1026,11 @@ static int inet_diag_handler_cmd(struct sk_buff *skb, struct nlmsghdr *h)
+ 	if (nlmsg_len(h) < hdrlen)
+ 		return -EINVAL;
+ 
+-	if (h->nlmsg_type == SOCK_DIAG_BY_FAMILY &&
++	if ((h->nlmsg_type == SOCK_DIAG_BY_FAMILY ||
++	     h->nlmsg_type == SOCK_DIAG_BY_FAMILY_ALL_NETNS) &&
+ 	    h->nlmsg_flags & NLM_F_DUMP) {
+ 		struct netlink_dump_control c = {
++			.extack = extack,
+ 			.start = inet_diag_dump_start,
+ 			.done = inet_diag_dump_done,
+ 			.dump = inet_diag_dump,
+@@ -1006,6 +1042,11 @@ static int inet_diag_handler_cmd(struct sk_buff *skb, struct nlmsghdr *h)
+ 				   nlmsg_data(h));
+ }
+ 
++static int inet_diag_handler_cmd(struct sk_buff *skb, struct nlmsghdr *h)
 +{
-+	const struct inet_diag_dump_data *cb_data = cb->data;
-+
-+	if (!cb_data->all_netns)
-+		return 0;
-+
-+	return nla_put_u64_64bit(skb, INET_DIAG_NETNS_COOKIE,
-+				 cb_data->cur_cookie, INET_DIAG_PAD);
++	return inet_diag_handler_cmd_extack(skb, h, NULL);
 +}
-+EXPORT_SYMBOL_GPL(inet_diag_put_netns_cookie);
 +
- int inet_sk_diag_fill(struct sock *sk, struct inet_connection_sock *icsk,
- 		      struct sk_buff *skb, struct netlink_callback *cb,
- 		      const struct inet_diag_req_v2 *req,
-@@ -250,6 +266,9 @@ int inet_sk_diag_fill(struct sock *sk, struct inet_connection_sock *icsk,
- 				     net_admin))
- 		goto errout;
- 
-+	if (inet_diag_put_netns_cookie(skb, cb))
-+		goto errout;
-+
- 	if (ext & (1 << (INET_DIAG_MEMINFO - 1))) {
- 		struct inet_diag_meminfo minfo = {
- 			.idiag_rmem = sk_rmem_alloc_get(sk),
+ static
+ int inet_diag_handler_get_info(struct sk_buff *skb, struct sock *sk)
+ {
+@@ -1057,6 +1098,7 @@ static const struct sock_diag_handler inet_diag_handler = {
+ 	.owner = THIS_MODULE,
+ 	.family = AF_INET,
+ 	.dump = inet_diag_handler_cmd,
++	.dump_all_netns = inet_diag_handler_cmd_extack,
+ 	.get_info = inet_diag_handler_get_info,
+ 	.destroy = inet_diag_handler_cmd,
+ };
+@@ -1065,6 +1107,7 @@ static const struct sock_diag_handler inet6_diag_handler = {
+ 	.owner = THIS_MODULE,
+ 	.family = AF_INET6,
+ 	.dump = inet_diag_handler_cmd,
++	.dump_all_netns = inet_diag_handler_cmd_extack,
+ 	.get_info = inet_diag_handler_get_info,
+ 	.destroy = inet_diag_handler_cmd,
+ };
 diff --git a/net/ipv4/tcp_diag.c b/net/ipv4/tcp_diag.c
-index 4aa2020b8262..a9317eded2e0 100644
+index a9317eded2e0..2863ce402d7b 100644
 --- a/net/ipv4/tcp_diag.c
 +++ b/net/ipv4/tcp_diag.c
-@@ -226,6 +226,11 @@ static int tcp_twsk_diag_fill(struct sock *sk,
- 		return -EMSGSIZE;
- 	}
- 
-+	if (inet_diag_put_netns_cookie(skb, cb)) {
-+		nlmsg_cancel(skb, nlh);
-+		return -EMSGSIZE;
-+	}
-+
- 	nlmsg_end(skb, nlh);
+@@ -280,6 +280,29 @@ static int tcp_req_diag_fill(struct sock *sk, struct sk_buff *skb,
  	return 0;
  }
-@@ -266,6 +271,11 @@ static int tcp_req_diag_fill(struct sock *sk, struct sk_buff *skb,
- 		return -EMSGSIZE;
- 	}
  
-+	if (inet_diag_put_netns_cookie(skb, cb)) {
-+		nlmsg_cancel(skb, nlh);
-+		return -EMSGSIZE;
++static int tcp_full_diag_fill(struct sock *sk, struct inet_connection_sock *icsk,
++			      struct sk_buff *skb, struct netlink_callback *cb,
++			      const struct inet_diag_req_v2 *r, u16 flags,
++			      bool net_admin)
++{
++	const struct inet_diag_dump_data *data = cb->data;
++	struct net *net;
++	int ret;
++
++	if (!data->all_netns || sk->sk_net_refcnt)
++		return inet_sk_diag_fill(sk, icsk, skb, cb, r, flags, net_admin);
++
++	/* sk_alloc() gives a kernel socket a passive net reference. Pin
++	 * the net across the full diagnostic fill, including protocol callbacks.
++	 */
++	net = maybe_get_net(sock_net(sk));
++	if (!net)
++		return 0;
++	ret = inet_sk_diag_fill(sk, icsk, skb, cb, r, flags, net_admin);
++	put_net(net);
++	return ret;
++}
++
+ static int sk_diag_fill(struct sock *sk, struct sk_buff *skb,
+ 			struct netlink_callback *cb,
+ 			const struct inet_diag_req_v2 *r,
+@@ -291,7 +314,7 @@ static int sk_diag_fill(struct sock *sk, struct sk_buff *skb,
+ 	if (sk->sk_state == TCP_NEW_SYN_RECV)
+ 		return tcp_req_diag_fill(sk, skb, cb, nlmsg_flags, net_admin);
+ 
+-	return inet_sk_diag_fill(sk, inet_csk(sk), skb, cb, r, nlmsg_flags,
++	return tcp_full_diag_fill(sk, inet_csk(sk), skb, cb, r, nlmsg_flags,
+ 				 net_admin);
+ }
+ 
+@@ -334,15 +357,19 @@ static bool tcp_diag_dump_table(struct sk_buff *skb, struct netlink_callback *cb
+ 				const struct inet_diag_req_v2 *r,
+ 				struct inet_hashinfo *hashinfo)
+ {
+-	bool net_admin = netlink_net_capable(cb->skb, CAP_NET_ADMIN);
+ 	struct inet_diag_dump_data *cb_data = cb->data;
++	bool all_netns = cb_data->all_netns;
+ 	struct net *net = sock_net(skb->sk);
+ 	u32 idiag_states = r->idiag_states;
+ 	struct sock *sk_arr[SKARR_SZ];
+ 	int num_arr[SKARR_SZ];
++	u64 cookie_arr[SKARR_SZ];
+ 	int i, num, s_i, s_num;
++	bool net_admin;
+ 	struct sock *sk;
+ 
++	/* Admission to a host-wide dump already required CAP_NET_ADMIN. */
++	net_admin = all_netns || netlink_net_capable(cb->skb, CAP_NET_ADMIN);
+ 	if (idiag_states & TCPF_SYN_RECV)
+ 		idiag_states |= TCPF_NEW_SYN_RECV;
+ 	s_i = cb->args[1];
+@@ -367,7 +394,7 @@ static bool tcp_diag_dump_table(struct sk_buff *skb, struct netlink_callback *cb
+ 			sk_nulls_for_each(sk, node, &ilb->nulls_head) {
+ 				struct inet_sock *inet = inet_sk(sk);
+ 
+-				if (!net_eq(sock_net(sk), net))
++				if (!all_netns && !net_eq(sock_net(sk), net))
+ 					continue;
+ 
+ 				if (num < s_num) {
+@@ -386,9 +413,11 @@ static bool tcp_diag_dump_table(struct sk_buff *skb, struct netlink_callback *cb
+ 				if (!inet_diag_bc_sk(cb_data, sk))
+ 					goto next_listen;
+ 
+-				if (inet_sk_diag_fill(sk, inet_csk(sk), skb,
+-						      cb, r, NLM_F_MULTI,
+-						      net_admin) < 0) {
++				if (all_netns)
++					cb_data->cur_cookie = sock_net(sk)->net_cookie;
++				if (tcp_full_diag_fill(sk, inet_csk(sk), skb,
++						       cb, r, NLM_F_MULTI,
++						       net_admin) < 0) {
+ 					spin_unlock(&ilb->lock);
+ 					goto done;
+ 				}
+@@ -426,7 +455,7 @@ static bool tcp_diag_dump_table(struct sk_buff *skb, struct netlink_callback *cb
+ 			}
+ 			spin_lock_bh(&ibb->lock);
+ 			inet_bind_bucket_for_each(tb2, &ibb->chain) {
+-				if (!net_eq(ib2_net(tb2), net))
++				if (!all_netns && !net_eq(ib2_net(tb2), net))
+ 					continue;
+ 
+ 				sk_for_each_bound(sk, &tb2->owners) {
+@@ -449,6 +478,8 @@ static bool tcp_diag_dump_table(struct sk_buff *skb, struct netlink_callback *cb
+ 					sock_hold(sk);
+ 					num_arr[accum] = num;
+ 					sk_arr[accum] = sk;
++					if (all_netns)
++						cookie_arr[accum] = ib2_net(tb2)->net_cookie;
+ 					if (++accum == SKARR_SZ)
+ 						goto pause_bind_walk;
+ next_bind:
+@@ -461,10 +492,12 @@ static bool tcp_diag_dump_table(struct sk_buff *skb, struct netlink_callback *cb
+ 			res = 0;
+ 			for (idx = 0; idx < accum; idx++) {
+ 				if (res >= 0) {
+-					res = inet_sk_diag_fill(sk_arr[idx],
+-								NULL, skb, cb,
+-								r, NLM_F_MULTI,
+-								net_admin);
++					if (all_netns)
++						cb_data->cur_cookie = cookie_arr[idx];
++					res = tcp_full_diag_fill(sk_arr[idx],
++								 NULL, skb, cb,
++								 r, NLM_F_MULTI,
++								 net_admin);
+ 					if (res < 0)
+ 						num = num_arr[idx];
+ 				}
+@@ -509,7 +542,7 @@ static bool tcp_diag_dump_table(struct sk_buff *skb, struct netlink_callback *cb
+ 		sk_nulls_for_each(sk, node, &head->chain) {
+ 			int state;
+ 
+-			if (!net_eq(sock_net(sk), net))
++			if (!all_netns && !net_eq(sock_net(sk), net))
+ 				continue;
+ 			if (num < s_num)
+ 				goto next_normal;
+@@ -534,8 +567,13 @@ static bool tcp_diag_dump_table(struct sk_buff *skb, struct netlink_callback *cb
+ 			if (!refcount_inc_not_zero(&sk->sk_refcnt))
+ 				goto next_normal;
+ 
++			/* Minisockets do not pin their netns. Read the cookie
++			 * here; the unlocked fill must not use sock_net().
++			 */
+ 			num_arr[accum] = num;
+ 			sk_arr[accum] = sk;
++			if (all_netns)
++				cookie_arr[accum] = sock_net(sk)->net_cookie;
+ 			if (++accum == SKARR_SZ)
+ 				break;
+ next_normal:
+@@ -546,6 +584,8 @@ static bool tcp_diag_dump_table(struct sk_buff *skb, struct netlink_callback *cb
+ 		res = 0;
+ 		for (idx = 0; idx < accum; idx++) {
+ 			if (res >= 0) {
++				if (all_netns)
++					cb_data->cur_cookie = cookie_arr[idx];
+ 				res = sk_diag_fill(sk_arr[idx], skb, cb, r,
+ 						   NLM_F_MULTI, net_admin);
+ 				if (res < 0)
+@@ -573,12 +613,69 @@ static bool tcp_diag_dump_table(struct sk_buff *skb, struct netlink_callback *cb
+ 	return false;
+ }
+ 
++/* Walk the shared tables once, then every private ehash. No netns reference
++ * is held across calls: a reader that stops reading must not delay teardown.
++ * A netns is published only after pernet init, so its hashinfo is valid.
++ */
++static void tcp_diag_dump_all_netns(struct sk_buff *skb,
++				    struct netlink_callback *cb,
++				    const struct inet_diag_req_v2 *r)
++{
++	struct inet_hashinfo *shared = init_net.ipv4.tcp_death_row.hashinfo;
++	struct inet_diag_dump_data *cb_data = cb->data;
++	struct net *net;
++
++	if (!cb_data->shared_done) {
++		if (!tcp_diag_dump_table(skb, cb, r, shared))
++			return;
++		cb_data->shared_done = true;
++		cb->args[1] = 0;
++		cb->args[2] = 0;
 +	}
 +
- 	nlmsg_end(skb, nlh);
- 	return 0;
++	/* lhash2 and bhash2 are never per-netns; cb->args[0] stays past them. */
++	while (cb_data->net_cursor < cb_data->net_limit &&
++	       (net = get_net_ns_after(cb_data->net_cursor, cb_data->net_limit))) {
++		struct inet_hashinfo *hashinfo = net->ipv4.tcp_death_row.hashinfo;
++		u64 cookie = net->net_cookie;
++		bool done = true;
++
++		if (hashinfo->ehash != shared->ehash) {
++			/* First visit, or the netns we stopped in is gone. */
++			if (cb_data->net_partial != cookie) {
++				cb->args[1] = 0;
++				cb->args[2] = 0;
++			}
++			cb_data->net_partial = cookie;
++			done = tcp_diag_dump_table(skb, cb, r, hashinfo);
++		}
++		put_net(net);
++		if (!done) {
++			/* Resume this ID even if a lower one is published
++			 * later. IDs are never zero.
++			 */
++			cb_data->net_cursor = cookie - 1;
++			return;
++		}
++
++		cb_data->net_cursor = cookie;
++		cb->args[1] = 0;
++		cb->args[2] = 0;
++		cond_resched();
++	}
++}
++
+ static void tcp_diag_dump(struct sk_buff *skb, struct netlink_callback *cb,
+ 			  const struct inet_diag_req_v2 *r)
+ {
++	struct inet_diag_dump_data *cb_data = cb->data;
+ 	struct net *net = sock_net(skb->sk);
+ 
+-	tcp_diag_dump_table(skb, cb, r, net->ipv4.tcp_death_row.hashinfo);
++	if (cb_data->all_netns)
++		tcp_diag_dump_all_netns(skb, cb, r);
++	else
++		tcp_diag_dump_table(skb, cb, r,
++				    net->ipv4.tcp_death_row.hashinfo);
  }
+ 
+ static struct sock *tcp_diag_find_one_icsk(struct net *net,
+diff --git a/security/selinux/nlmsgtab.c b/security/selinux/nlmsgtab.c
+index 655d2616c9d2..9e2e3ac6a920 100644
+--- a/security/selinux/nlmsgtab.c
++++ b/security/selinux/nlmsgtab.c
+@@ -99,6 +99,7 @@ static const struct nlmsg_perm nlmsg_route_perms[] = {
+ static const struct nlmsg_perm nlmsg_tcpdiag_perms[] = {
+ 	{ TCPDIAG_GETSOCK, NETLINK_TCPDIAG_SOCKET__NLMSG_READ },
+ 	{ SOCK_DIAG_BY_FAMILY, NETLINK_TCPDIAG_SOCKET__NLMSG_READ },
++	{ SOCK_DIAG_BY_FAMILY_ALL_NETNS, NETLINK_TCPDIAG_SOCKET__NLMSG_READ },
+ 	{ SOCK_DESTROY, NETLINK_TCPDIAG_SOCKET__NLMSG_WRITE },
+ };
+ 
