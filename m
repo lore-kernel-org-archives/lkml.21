@@ -1,73 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797906353;
-	b=QQjetoAmKORAGi2wcdGSROScssH9iOLWOXlI5qohuAXTJyLgchdTy5cUuv7EdbKHKAVs
-	 SCh6aJH0lYTqtIBvgb0P3Tew3G1wQfS937rqW7C7oB/QOHUArF2OmDqbhFU5ofqQW9VFT
-	 zvAsBYKNvgoD1RcMkiLnY6h2j5qThfdAyV8rNQB+W1X89m6X9g3DHzqsnDrvSoMkOxrpR
-	 AmK6LiXSvCwDdRxW7ve/WC76Zo6OJhjmz+l2ZBzr9bHH+x+Ypthauf9OK4ciOfJWO1AzL
-	 wbeCOSqimUykvrvIAHrQIon7eExpIRI0o2BVzu3wlW+aDe1oisdFQ6v7HL7yHTds7yQ==
+	t=1797906365;
+	b=foFFxWZxyi2uqc5Z5UM93RZ6QVg5XYAChmyJvGwE5UvfCsdd/13nMv1lKqIDbgXZsEmv
+	 eSfg85VISxez1UQYC72budQGdxdER2tKmp711UOsZVgw+cbrrVmFmw4y6ZWUsGsIUug7Q
+	 uyy/p81VECxziccw5ffROBzXLCe5m4/XddpNSZja2A3rcYRlWf4YbdLBb7zabrC5hsiDO
+	 E76kynT0q9AYLg4mv0PduE8EHOf4k/3A3b5XRYUd5yMDxLBZZ1DFJdjB4d2Ur94L+advX
+	 puivT8HHo+Xs2JphnEdKL/Q6mnK0y7GXkUQOY9p/Ct8lQNykWRZx0Rq+D5egOzscO5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797906353;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=eQuZjwpICc9L3m9k9ni+jKqHp978+Mq01ERKmUdoA0o=;
-	b=iBvUwkqNHHZfFz/EI3jv9pWl3m3APcNuoaBdSx+gIifKi+VIVIJ50DbXx37v5UmOpt5r
-	 Xz/bC9xQvuRtdNOxRSGeS6o4obtNmbF9cDM6vpYwKgqFQh8Y5Ydt5H9MueqHlqzKjASQ1
-	 ZnBzn5TGmMfQ/nefwW3eoQnP/hro3k3jG0wkUCX8toV58mBArMfkfmMkVppzvpyPPJl/q
-	 y2/Zq8H65i0Bw8qxJEaDGUm1+L+X6ap1iRgvOdrYL6zEJsMAQgWdqQV8htO17638Pv/mH
-	 3xZd+ZkJA+Y1sGnQWvhzJDCvDJkiImVImKm6kJTep71d9txWdO9SVk3wTa9guS9ELCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797906365;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=Xi3lrLaWIU9G6HPh0olZqMZzSnLUx8q34/tNSFL1u+U=;
+	b=UCwhgUs1bo2iHxt0rZTjcInit5dNk/ZaNXKRkDyHqhdARvYjhyO3V5mNS4TgO5zVlQcI
+	 KFDXrkKEN53ejf4lZVJ/5E+vqCOJkzYQt8gLk2aNn78DURqFGA3VY2HLnNG/NYwCCfE3N
+	 wW0TuSp+S8HhvfMqfZy41btsBJjuNhf4ac9iMYgKEfyltdw0QNK3Lp7fjdW6drygjthiS
+	 HtANV0ob+CnoVi+D4G9dBhMiC6JID9OvOhwizc6ttNQZBH+0on3vFjlZ4mqIljghqsSXw
+	 vQ85aLPnQ6Q5uY84GZXFfGe4chPA2rdfN/NNA9PsPHR1jUVIpmwyEDKfRr+1CRBZ7Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=RNWaNEWS;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J9+QAA84;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAC58606A687;
-	Tue, 22 Dec 2026 02:25:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAC58606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F41B5606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:26:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F41B5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=RNWaNEWS
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797906345; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=eQuZjwpICc9L3m9k9ni+jKqHp978+Mq01ERKmUdoA0o=;
-	b=RNWaNEWSYQlEtzAO3eylCqIpdBCNWHmokFtXim9xm84Mzp+Hdb1ePfdL8TSufzGy3i37C5Y1emTBBD0S4cGFY4ZWuIwlhwc9EmZ2K2xP/qAjxaZHmY+YfHe0ttoHSHg9i2CF+9r3nJ8WfIj37or89oVOk8NhdV62SWFJU0V/QZs=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R381e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=19;SR=0;TI=SMTPD_---0XI0dMgT_1797906338;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XI0dMgT_1797906338 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 10:25:43 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev
-Cc: bhelgaas@google.com,
-	joro@8bytes.org,
-	will@kernel.org,
-	robin.murphy@arm.com,
-	nicolinc@nvidia.com,
-	kevin.tian@intel.com,
-	jgg@ziepe.ca,
-	peterz@infradead.org,
-	mingo@redhat.com,
-	boqun@kernel.org,
-	longman@redhat.com,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v2 1/2] PCI: Block IOMMU activity during slot and bus resets
-Date: Tue, 22 Dec 2026 10:25:23 +0800
-Message-ID: <c3e6c556cc881fed77b4867a05298f80d18ed911.1797906038.git.jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1797906038.git.jiangtianfeng@linux.alibaba.com>
-References: <20261221010351.2458971-1-jiangtianfeng@linux.alibaba.com> <cover.1797906038.git.jiangtianfeng@linux.alibaba.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J9+QAA84
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38ac3fbf066so46381eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:26:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797906364; x=1798511164; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Xi3lrLaWIU9G6HPh0olZqMZzSnLUx8q34/tNSFL1u+U=;
+        b=J9+QAA84IK6ZOG0katI53+lvhpxmY3JOU25veJ2fmIMghvIdQWr7D6p2uHE/CG3j2y
+         fIhgguvng9RdsqdBLx2D6bMc6R0w9U5OA5ZAcqd6uQNW9OpRcGu5fowsn4iKgOqxyh02
+         aKJZYmcsw80COfwjcys9fMiv8vik5rvo3K4Ue3kZTaD2cx22oxuTBaO/SMn4+k8XaeAY
+         7aYtt03kCF+ezpkBkedX0/qG2R/2eDkO5qCwfNSNVJlEVS6aGv/4k5evxjWBFc9qnNqm
+         01K4n9yN+kVCuD+YNdKZUqyy3cAMb9QhnjYAHhsVFNMOetmNQa3pw2SIlvMFB8MG4tHh
+         pw9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797906364; x=1798511164;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Xi3lrLaWIU9G6HPh0olZqMZzSnLUx8q34/tNSFL1u+U=;
+        b=U5a4rwvY71zqrCpSFvGBniEeABE4XvzP5ufipA/6ht/X5eFKm1QMALzq6Xw1Jiqik4
+         2l7QCGPyOl8tCde8ODg5xwB8GU8Ns2xxDWjPWu9H5KshL/YK2qTlY6ZwUQNrNHUOiIOl
+         mCqoD5Hh5hVytKvrVTlcl17HZD9htUtkFcuh/XlNijwS8VuXvEWBBp0BTamR2BZid6pM
+         LnRMbE/ga73PycVdVMTlFtXkHrkIyYlFnTPxd3Y9UVANh9iOuyUSo60rXdJwUp0tDn8u
+         ORqMj6fxdWK2JkGEJjyKlI0AqLSTcaKLXkVoAgKKA6cueaeRIXb8yZ5ADvDv0q1aRPZf
+         KE9w==
+X-Forwarded-Encrypted: i=1; AL+hErEVWfpZQd/jmpGv+75VLCR0vJuyHxJciLLhB1I9eWLyLPURktYCQV5TYGpFhU8ATFCd6SZiuuA2VFizE8I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3VDXSPiaHbLXRg4q8FRDoA65pYhw46aVOan7TdHyxj35wrodh
+	RZqBlBY8U/lWxCpPDIa7BnMMj2hz0Omb5Y0L/ZJXWBbNh+TME//krSXo
+X-Gm-Gg: AZFdTZdi8P6J+Xw0769j8fvtEVsY246wG1ryq1GK0+6+AXfcAPx8IonDQXmE+hPka5b
+	3hnNjFDN0j+ULFBNnEH0/ANBIvn648vxecrAzcJse8DreVK9ygDwsYGIjmZ8Cy0Ihl6zAFqH1bb
+	1tFh1HcpP75EguUXONGBV64cGKPq6HDqbeZ6PPkGJtOCjW0J2wSRxooPDZOr/JIB/L7ixAtiPHD
+	wcxXfwUD0x5pfq2IdAnGghqMkGzolIeDGO1LZYodqOloUX2rJrTcQkj1qi0QDdM00SsO9DtnxUF
+	Pdhff870z9kuWDCIhuEC72OO+XxzkB8ge8iBID4X1xaJmfr/Q6ddxA655IlhFWtG5kPCf/Gc7+w
+	XjXcC4aUeh2acM+CpbSqwc6H2R2cB2y64W1HxLzCtVyB6ekXnUnE/p+ZURyYUIt1g5DNJ9a97VT
+	fYeCMDYikIBNKmkpwIxcUDs4NSGiGu9wrOK5sIPK6aEgE/9SLv0j/OzOObeCj6d8vmy2kn9F/N7
+	RKFIJp1O1EDPjNTr0P7gAvpFyTbANbTFx2VGmkNiDb0n+iQs+jK83UXBgk5vH3ToZR4z1zeyohw
+	0nznAoFynXqVwxZOK20UQ2UN6W9cFqs=
+X-Received: by 2002:a05:7300:1141:20b0:38a:b527:8597 with SMTP id 5a478bee46e88-38b27863d1dmr698769eec.2.1797906363960;
+        Mon, 21 Dec 2026 18:26:03 -0800 (PST)
+Received: from localhost.localdomain ([2602:f656:3::4d1])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a337c55sm28916438eec.10.2026.12.21.18.26.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 18:26:03 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: Felix Kuehling <Felix.Kuehling@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ Christian =?utf-8?q?K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH] drm/amdkfd: protect SVM range walk in kfd_criu_checkpoint_svm()
+Date: Tue, 22 Dec 2026 10:26:01 +0800
+Message-ID: <179790636185.778303.9930371178327367180@gmail.com>
+In-Reply-To: <20261212051511.208514-1-wirsbf@gmail.com>
+References: <20261212051511.208514-1-wirsbf@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,390 +103,11 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Slot and bus resets can reset several functions and subordinate buses.
-Each function can have IOMMU state, but the reset core saved and restored
-configuration without blocking IOMMU activity across the physical reset.
-That leaves a window in which DMA, ATS or PASID activity can use state
-that is being reset.
+Hi Felix, Alex, Christian,
 
-Prepare each affected device after saving its configuration and before
-the physical reset. Restore configuration first, then unblock IOMMU
-activity, and only then call the driver reset_done callback. Walk parent
-devices before children so that bridge state is usable before
-subordinate-device recovery. If preparation fails, restore every saved
-device but unblock only those devices whose preparation succeeded.
+Gentle ping on this patch. Please let me know if any changes or
+further feedback are needed.
 
-Hold the rescan/remove lock across topology inspection, preparation,
-reset and restoration so that device removal cannot change the reset
-scope. Recognize callers that already hold the lock to avoid recursive
-acquisition, and establish rescan/remove locking before pciehp reset_lock
-waiting. For multi-slot bridges, precheck every slot before resetting any
-of them.
-
-Check virtual buses so they cannot be missed. This series does not
-recover enabled SR-IOV configurations: VFs and PFs with enabled VFs are
-rejected with -EOPNOTSUPP before any physical reset. The AER
-pci_bus_error_reset() path uses PCI_RESET_NO_RESTORE and is unchanged.
-
-Qoder assisted with source analysis, implementation and validation.
-The human submitter is responsible for reviewing and signing the change.
-
-Fixes: f5b16b802174 ("PCI: Suspend iommu function prior to resetting a device")
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
----
- drivers/pci/hotplug/pciehp_pci.c |  12 ++-
- drivers/pci/pci.c                | 156 +++++++++++++++++++++++++++----
- kernel/locking/rtmutex_api.c     |   8 ++
- 3 files changed, 155 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/pci/hotplug/pciehp_pci.c b/drivers/pci/hotplug/pciehp_pci.c
-index 65e50bee1a8c..9f42cb219150 100644
---- a/drivers/pci/hotplug/pciehp_pci.c
-+++ b/drivers/pci/hotplug/pciehp_pci.c
-@@ -21,6 +21,14 @@
- #include "../pci.h"
- #include "pciehp.h"
- 
-+static void pciehp_lock_rescan_remove(struct controller *ctrl)
-+{
-+	/* Establish rescan_remove -> reset_lock ordering before waiting. */
-+	up_read(&ctrl->reset_lock);
-+	pci_lock_rescan_remove();
-+	down_read_nested(&ctrl->reset_lock, ctrl->depth);
-+}
-+
- /**
-  * pciehp_configure_device() - enumerate PCI devices below a hotplug bridge
-  * @ctrl: PCIe hotplug controller
-@@ -36,7 +44,7 @@ int pciehp_configure_device(struct controller *ctrl)
- 	struct pci_bus *parent = bridge->subordinate;
- 	int num, ret = 0;
- 
--	pci_lock_rescan_remove();
-+	pciehp_lock_rescan_remove(ctrl);
- 
- 	dev = pci_get_slot(parent, PCI_DEVFN(0, 0));
- 	if (dev) {
-@@ -104,7 +112,7 @@ void pciehp_unconfigure_device(struct controller *ctrl, bool presence)
- 	if (!presence)
- 		pci_walk_bus(parent, pci_dev_set_disconnected, NULL);
- 
--	pci_lock_rescan_remove();
-+	pciehp_lock_rescan_remove(ctrl);
- 
- 	/*
- 	 * Stopping an SR-IOV PF device removes all the associated VFs,
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 7c6f2aba8144..f376e4eab66e 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -5168,12 +5168,14 @@ static void pci_dev_save_and_disable(struct pci_dev *dev)
- 	pci_write_config_word(dev, PCI_COMMAND, PCI_COMMAND_INTX_DISABLE);
- }
- 
--static void pci_dev_restore(struct pci_dev *dev)
-+static void pci_dev_restore(struct pci_dev *dev, bool do_iommu)
- {
- 	const struct pci_error_handlers *err_handler =
- 			dev->driver ? dev->driver->err_handler : NULL;
- 
- 	pci_restore_state(dev);
-+	if (do_iommu)
-+		pci_dev_reset_iommu_done(dev);
- 
- 	/*
- 	 * dev->driver->err_handler->reset_done() is protected against
-@@ -5325,7 +5327,7 @@ int pci_reset_function(struct pci_dev *dev)
- 
- 	rc = __pci_reset_function_locked(dev);
- 
--	pci_dev_restore(dev);
-+	pci_dev_restore(dev, false);
- 	pci_dev_unlock(dev);
- 
- 	if (bridge)
-@@ -5367,7 +5369,7 @@ int pci_reset_function_locked(struct pci_dev *dev)
- 
- 	rc = __pci_reset_function_locked(dev);
- 
--	pci_dev_restore(dev);
-+	pci_dev_restore(dev, false);
- 
- 	return rc;
- }
-@@ -5391,7 +5393,7 @@ int pci_try_reset_function(struct pci_dev *dev)
- 
- 	pci_dev_save_and_disable(dev);
- 	rc = __pci_reset_function_locked(dev);
--	pci_dev_restore(dev);
-+	pci_dev_restore(dev, false);
- 	pci_dev_unlock(dev);
- 
- 	return rc;
-@@ -5565,15 +5567,18 @@ static void pci_bus_save_and_disable_locked(struct pci_bus *bus)
-  * for the entire tree.  Parent bridges need to be restored before we can
-  * get to subordinate devices.
-  */
--static void pci_bus_restore_locked(struct pci_bus *bus)
-+static void pci_bus_restore_locked(struct pci_bus *bus, struct pci_dev *last,
-+				   bool *do_iommu)
- {
- 	struct pci_dev *dev;
- 
- 	list_for_each_entry(dev, &bus->devices, bus_list) {
--		pci_dev_restore(dev);
-+		pci_dev_restore(dev, *do_iommu);
-+		if (dev == last)
-+			*do_iommu = false;
- 		if (dev->subordinate) {
- 			pci_bridge_wait_for_secondary_bus(dev, "bus reset");
--			pci_bus_restore_locked(dev->subordinate);
-+			pci_bus_restore_locked(dev->subordinate, last, do_iommu);
- 		}
- 	}
- }
-@@ -5600,21 +5605,78 @@ static void pci_slot_save_and_disable_locked(struct pci_slot *slot)
-  * for the entire tree.  Parent bridges need to be restored before we can
-  * get to subordinate devices.
-  */
--static void pci_slot_restore_locked(struct pci_slot *slot)
-+static void pci_slot_restore_locked(struct pci_slot *slot,
-+				    struct pci_dev *last, bool *do_iommu)
- {
- 	struct pci_dev *dev;
- 
- 	list_for_each_entry(dev, &slot->bus->devices, bus_list) {
- 		if (!dev->slot || dev->slot != slot)
- 			continue;
--		pci_dev_restore(dev);
-+		pci_dev_restore(dev, *do_iommu);
-+		if (dev == last)
-+			*do_iommu = false;
- 		if (dev->subordinate) {
- 			pci_bridge_wait_for_secondary_bus(dev, "slot reset");
--			pci_bus_restore_locked(dev->subordinate);
-+			pci_bus_restore_locked(dev->subordinate, last, do_iommu);
- 		}
- 	}
- }
- 
-+static bool pci_bus_reset_iommu_supported(struct pci_bus *bus,
-+					  struct pci_slot *slot)
-+{
-+	struct pci_bus *child;
-+	struct pci_dev *dev;
-+
-+	lockdep_assert_held(&pci_rescan_remove_lock);
-+	list_for_each_entry(child, &bus->children, node) {
-+		if (child->self)
-+			continue;
-+		if (!slot)
-+			return false;
-+		list_for_each_entry(dev, &child->devices, bus_list) {
-+			if (pci_physfn(dev)->slot == slot)
-+				return false;
-+		}
-+	}
-+	list_for_each_entry(dev, &bus->devices, bus_list) {
-+		if (slot && dev->slot != slot)
-+			continue;
-+		if (dev->is_virtfn || pci_num_vf(dev))
-+			return false;
-+		if (dev->subordinate &&
-+		    !pci_bus_reset_iommu_supported(dev->subordinate, NULL))
-+			return false;
-+	}
-+	return true;
-+}
-+
-+static int pci_bus_reset_iommu_prepare(struct pci_bus *bus,
-+				       struct pci_slot *slot,
-+				       struct pci_dev **last)
-+{
-+	struct pci_dev *dev;
-+	int rc;
-+
-+	lockdep_assert_held(&pci_rescan_remove_lock);
-+	list_for_each_entry(dev, &bus->devices, bus_list) {
-+		if (slot && dev->slot != slot)
-+			continue;
-+		rc = pci_dev_reset_iommu_prepare(dev);
-+		if (rc)
-+			return rc;
-+		*last = dev;
-+		if (dev->subordinate) {
-+			rc = pci_bus_reset_iommu_prepare(dev->subordinate,
-+							 NULL, last);
-+			if (rc)
-+				return rc;
-+		}
-+	}
-+	return 0;
-+}
-+
- static int pci_slot_reset(struct pci_slot *slot, bool probe)
- {
- 	int rc;
-@@ -5664,17 +5726,27 @@ EXPORT_SYMBOL_GPL(pci_probe_reset_slot);
-  */
- static int pci_try_reset_slot(struct pci_slot *slot)
- {
-+	struct pci_dev *last = NULL;
-+	bool do_iommu;
- 	int rc;
- 
-+	lockdep_assert_held(&pci_rescan_remove_lock);
-+	if (!pci_bus_reset_iommu_supported(slot->bus, slot))
-+		return -EOPNOTSUPP;
- 	rc = pci_slot_reset(slot, PCI_RESET_PROBE);
- 	if (rc)
- 		return rc;
- 
- 	if (pci_slot_trylock(slot)) {
- 		pci_slot_save_and_disable_locked(slot);
--		might_sleep();
--		rc = pci_reset_hotplug_slot(slot->hotplug, PCI_RESET_DO_RESET);
--		pci_slot_restore_locked(slot);
-+		rc = pci_bus_reset_iommu_prepare(slot->bus, slot, &last);
-+		do_iommu = last;
-+		if (!rc) {
-+			might_sleep();
-+			rc = pci_reset_hotplug_slot(slot->hotplug,
-+						    PCI_RESET_DO_RESET);
-+		}
-+		pci_slot_restore_locked(slot, last, &do_iommu);
- 		pci_slot_unlock(slot);
- 	} else
- 		rc = -EAGAIN;
-@@ -5711,17 +5783,26 @@ static int pci_bus_reset(struct pci_bus *bus, bool probe)
-  */
- static int pci_try_reset_bus(struct pci_bus *bus)
- {
-+	struct pci_dev *last = NULL;
-+	bool do_iommu;
- 	int rc;
- 
-+	lockdep_assert_held(&pci_rescan_remove_lock);
-+	if (!pci_bus_reset_iommu_supported(bus, NULL))
-+		return -EOPNOTSUPP;
- 	rc = pci_bus_reset(bus, PCI_RESET_PROBE);
- 	if (rc)
- 		return rc;
- 
- 	if (pci_bus_trylock(bus)) {
- 		pci_bus_save_and_disable_locked(bus);
--		might_sleep();
--		rc = pci_bridge_secondary_bus_reset(bus->self);
--		pci_bus_restore_locked(bus);
-+		rc = pci_bus_reset_iommu_prepare(bus, NULL, &last);
-+		do_iommu = last;
-+		if (!rc) {
-+			might_sleep();
-+			rc = pci_bridge_secondary_bus_reset(bus->self);
-+		}
-+		pci_bus_restore_locked(bus, last, &do_iommu);
- 		pci_bus_unlock(bus);
- 	} else
- 		rc = -EAGAIN;
-@@ -5731,6 +5812,17 @@ static int pci_try_reset_bus(struct pci_bus *bus)
- 
- #define PCI_RESET_RESTORE true
- #define PCI_RESET_NO_RESTORE false
-+static bool pci_bridge_reset_iommu_supported(struct pci_bus *bus)
-+{
-+	struct pci_slot *slot;
-+
-+	list_for_each_entry(slot, &bus->slots, list) {
-+		if (!pci_bus_reset_iommu_supported(bus, slot))
-+			return false;
-+	}
-+	return true;
-+}
-+
- /**
-  * pci_reset_bridge - reset a bridge's subordinate bus
-  * @bridge: bridge that connects to the bus to reset
-@@ -5754,6 +5846,11 @@ static int pci_reset_bridge(struct pci_dev *bridge, bool restore)
- 	if (list_empty(&bus->slots))
- 		goto bus_reset;
- 
-+	if (restore && !pci_bridge_reset_iommu_supported(bus)) {
-+		ret = -EOPNOTSUPP;
-+		goto unlock;
-+	}
-+
- 	list_for_each_entry(slot, &bus->slots, list)
- 		if (pci_probe_reset_slot(slot))
- 			goto bus_reset;
-@@ -5767,7 +5864,7 @@ static int pci_reset_bridge(struct pci_dev *bridge, bool restore)
- 		if (ret)
- 			break;
- 	}
--
-+unlock:
- 	mutex_unlock(&pci_slot_mutex);
- 	return ret;
- bus_reset:
-@@ -5788,9 +5885,22 @@ int pci_bus_error_reset(struct pci_dev *bridge)
- }
- EXPORT_SYMBOL_GPL(pci_bus_error_reset);
- 
-+static bool pci_rescan_remove_held_by_current(void)
-+{
-+	return mutex_get_owner(&pci_rescan_remove_lock) == (unsigned long)current;
-+}
-+
- int pci_try_reset_bridge(struct pci_dev *bridge)
- {
--	return pci_reset_bridge(bridge, PCI_RESET_RESTORE);
-+	int rc;
-+
-+	/* FINAL quirks can call back here while their caller holds this mutex. */
-+	if (pci_rescan_remove_held_by_current())
-+		return pci_reset_bridge(bridge, PCI_RESET_RESTORE);
-+	pci_lock_rescan_remove();
-+	rc = pci_reset_bridge(bridge, PCI_RESET_RESTORE);
-+	pci_unlock_rescan_remove();
-+	return rc;
- }
- 
- /**
-@@ -5813,8 +5923,16 @@ EXPORT_SYMBOL_GPL(pci_probe_reset_bus);
-  */
- int pci_reset_bus(struct pci_dev *pdev)
- {
--	return (!pci_probe_reset_slot(pdev->slot)) ?
-+	bool need_unlock = !pci_rescan_remove_held_by_current();
-+	int rc;
-+
-+	if (need_unlock)
-+		pci_lock_rescan_remove();
-+	rc = (!pci_probe_reset_slot(pdev->slot)) ?
- 	    pci_try_reset_slot(pdev->slot) : pci_try_reset_bus(pdev->bus);
-+	if (need_unlock)
-+		pci_unlock_rescan_remove();
-+	return rc;
- }
- EXPORT_SYMBOL_GPL(pci_reset_bus);
- 
-diff --git a/kernel/locking/rtmutex_api.c b/kernel/locking/rtmutex_api.c
-index eb18b094473c..111e524ece3e 100644
---- a/kernel/locking/rtmutex_api.c
-+++ b/kernel/locking/rtmutex_api.c
-@@ -4,6 +4,14 @@
-  */
- #include <linux/spinlock.h>
- #include <linux/export.h>
-+#include <linux/mutex.h>
-+
-+#ifdef CONFIG_PREEMPT_RT
-+unsigned long mutex_get_owner(struct mutex *lock)
-+{
-+	return (unsigned long)rt_mutex_owner(&lock->rtmutex);
-+}
-+#endif
- 
- #define RT_MUTEX_BUILD_MUTEX
- #include "rtmutex.c"
+Thanks,
+Li Sheng
