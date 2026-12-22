@@ -1,105 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907958;
-	b=U759Xv19oU6ItS9ZiNR1mih8UA6NTWmeCifMNHcdVKGq9bGH2MRzsI6m/tBxkcEts9yv
-	 ejCg6UXOLACrpx3aGdKARlaEFSeWCBWyd5QlOSyTTiE24eWY2/g1uBSMBR9F0L1+6rvcu
-	 J9rWkL9aqfeULMrxYIQ3HfI2WZgiKmyWncs49NueZgYe5H7qrwPLcEsgtU60h9Vbk2GUx
-	 Ca9AfE1MGtXxV0nd5nGyfqi8syBb86meDvHer1iw9r4X+7IyAySFj1yXTNd/oET5VaAuv
-	 rK1PTk0jPNJvDoG5ANmwAb36rJPW5PELCgr2FcoEwJlJ9WqY6898TqY3CIQ4l7kyhtA==
+	t=1797907965;
+	b=t7BA8tF/4/NbLBnVvfIb8jzXZHNvcb7EMty0ThdvzVmnZuH7h0jwpK+zpbR6ftQWzEH0
+	 l+1CezqCxCFjZReteFELQOAwlAN11tDb0Vpv/44TwcpyI1pWPVKkef/clb4hDKcsLJbY5
+	 fn5igBHYTDyM756NWinPMVz/wR/BL5eL2DGAucgQQxZcjCKaMeUYtneSzQ/swb6K7n3uV
+	 pt1zukJDhvHKOyLmPN8BnAMiWD54qH3Yiy2pY2uEV24vD/oa+YGz88/smCpdsfjf0dT+p
+	 ZOw/V0EUk1Rf7P3Uak5jKrP72m/9nZaYdPQKOzzErlAzyRHaiI3bqYIh9vnfBpHWOUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907958;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=vcjd1VGhrzEj7wxdvU6txwsCJPXEyIB6JZ4GqorAaO4=;
-	b=kTIRCXS9J42YIcrHcdME7RbTYV4bv0C2jmer/yl2+khw/CzrFrx9xXhyPRhuJQMCJb9F
-	 NrNVJlEtWQDVHH+/AyzZ7j4eNFfWXcJxeOYVezjpLhA6oaHiJnP0/KBIft/fH4jHX6/ok
-	 5aACQodQrBD7P4CImL+qxutxwaEGtShsC4HKN2mVwd6QGq2FywApsH+FB4zZMGt/j6qZU
-	 gt4IcCGj41Poebb9//zhSu5hlW04Ks7W4TvTfxO57umML52MjTmN1SGWOc9wR/k15uOO0
-	 8nXKpyGS3X/XpTrqp6fR1W3N5yxWL9JCMh/v/9h+XLMKm1DCNyqgaW1MzjBzdHYsf4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907965;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=kLhTIAv3KV2w+gbIXdzV2bu4EKusn8WGsQMvjvoiBiw=;
+	b=WtupZx92s5Y/o8J1zT13TKAP/xAxHfeuTCvhMM0PwtnSGPsfGg0tCSHXqoo9sMjp7EP2
+	 PTzCSFxErvtZS7LhxKoRiLvvyknxm+XDHS2/bUc8067SGN06D5o+v3ITHrm6OP3hF7P83
+	 nOayQ5t4XhKaGPS71bMgw6RLEUct64iOXwg/YgiyHTGRWj/f1tB5EvAsswE2g0U72MnPT
+	 luUtcwEt/TMVvGQxLjz0IAXGQk2um4ojt99wJCrntYBX+ShBgaQX8tG8Gb3sQ4XuAP+yD
+	 GsjtHzrL0gXIRBG8hmqmXc3DCYRzMtuPMaDPxkkmTwiw2c3N0AvTFKF3EHFxZ8DStGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0bkl5wr7;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.75
+Received: from mail-oa2-f11.google.com (mail-oa2-f11.google.com [74.125.231.75])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B5B3606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:52:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B5B3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0bkl5wr7
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so317827b3a.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:52:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797907957; x=1798512757; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vcjd1VGhrzEj7wxdvU6txwsCJPXEyIB6JZ4GqorAaO4=;
-        b=0bkl5wr7tqkffcObLIalVoHY0K/oIxdwVqVszu2KrsJRcvwaHNturc1aTHQLExJRzu
-         f/qvdhmlDL7QrZhE/Jua7OimS2WotErNGHSsGYe1oTnk45E/WaQOh/IBrBOjtFbaRy6f
-         k/iNUfLSuCoD5U88+oaicVq2vEB95Ne9MUnWJbFc8nDKiDGzhQRN0cbPxaVFEKuXGOkY
-         4EOpOlTn1Yf2lLAcgTXeF2G1xKxhuDO159HLdJfz2a3X0Pdftw6cjEJbUxlopjhNli3t
-         1LQZKKbwtPh6UuIL5/+SlQwAoAXcLu1KOn9uNHoacjJfKbDk5WtZOsSwQmZu4XC7YUna
-         E+8A==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A27CC606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:52:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A27CC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oa2-f11.google.com with SMTP id 586e51a60fabf-50b8c73eb35so149543fac.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:52:44 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797907957; x=1798512757;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797907963; x=1798512763;
+        h=content-type:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vcjd1VGhrzEj7wxdvU6txwsCJPXEyIB6JZ4GqorAaO4=;
-        b=xWr5jioGt0KXCo59DXvdW8r7ce1TDjGGT7972Ex2X3CFKpg5GMcJ81LhYqyA6FyA4l
-         Yyfpawinq9+0ZgeWDm0fjIIFFdlArzQGox92G895X/b8q/eyAKkIqRXybi3aJZEFE+V+
-         qfCV7ASCTvRjSFR8d11lSndOHiFZQ2gN8RMuLSPBLmamAXFePPHXseRixj16x8beMmsB
-         mrhVXROYgbXr1+TWoTjMQ2uKPlvpQ1Qw/TImnTs2/Sai+Dp5D+r7GaS1morRCnj5dIP8
-         bi1cNpxI/8ReKtK2SkfunwBdgYxYdSQPBh+D5RoWLSsWmah6j5tIppNyxxxlLymv6YLy
-         9xKg==
-X-Gm-Message-State: AB4q+uEmz25CvgpKqeR7EXDQ9YoW0vve5W070uJp84gow+/i9Lz/HX7D
-	05m/YaoyGeQT+vYNoNtNUHujF52OWtypTJY9zyDoWBMbn4nY1VFG4BcZ
-X-Gm-Gg: AZFdTZeW+nf7xA95cy8QvzoIWpIwqtmYixyPVKSm8qvJHOpVfUdoAI/eKryft/In2rX
-	wHcnLlHTqpselWwt1FOgn17gBxjH+SNfn/hEwroMYCi2ZGXhn+0u0tl5ITD5+x+cg57nhNrlO0K
-	YNuHvM3RO5qz4PqIbBekbxJfucj0XOot6XNkFCpJXSyg1hqQK4asDiGuCB5QLMS2iDidpFtnS87
-	RppShEdiTsjLSFypguS4g+35yX+uN52nMnWlTd1ChD1yDLBqhNfEr8BAE/m73xb1xbPribeCUEj
-	Q+oDI1n16R9xZ4qq/5Z3u56nSZODWQMz0iM2OpT4nMo5bi69iVQ2fvhJCKhgOljNA+q+pg5C/8E
-	gKMzmbYQiFunPW5fYtrJYxsPLT9Zg2dvC5g7FVuXjjKIGMkLhZ2Qs0BiCkV3aw4+TWfcpT9OV9z
-	WKzHDvRFNIkTADvTcI5jrDJD6OVNOgpm0OlIVOVuU5cG9BkAMZZyGmhMkyO3hTgJNKeuCPsPhCf
-	lhwPk/yp87X5LSWmD+OYqoaRvDZlExtIYxnpnjJJ0WPiGE8PVEZ8bFfQu2H22TPUHftAqyAWMiR
-	j+52Ej83d872tB5UtLXwwACoiJjwn86Qiqja6YSN6TDE4FD2IoWIiO7k1qUUIOY1K/nL6LUdd10
-	WJlnpy98=
-X-Received: by 2002:a05:6a00:a8d:b0:8e1:899b:ebf8 with SMTP id d2e1a72fcca58-8f274c09de1mr607282b3a.5.1797907957533;
-        Mon, 21 Dec 2026 18:52:37 -0800 (PST)
-Received: from HFGF46V04Q.bytedance.net ([203.208.189.14])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm7006605b3a.37.2026.12.21.18.52.31
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 18:52:37 -0800 (PST)
-From: Lian Wang <lianux.mm@gmail.com>
-To: linux-mm@kvack.org
-Cc: linux-kernel@vger.kernel.org,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Chris Li <chrisl@kernel.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Youngjun Park <youngjun.park@lge.com>,
-	Kairui Song <kasong@tencent.com>,
-	Jihan LIN <linjh22s@gmail.com>,
-	Kunwu Chan <kunwu.chan@linux.dev>,
-	Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	linux-hardening@vger.kernel.org
-Subject: [PATCH v6 15/15] mm/swap: bound synchronous discard to one cluster per swap type
-Date: Tue, 22 Dec 2026 10:50:55 +0800
-Message-ID: <20261222102026.16f384397572-16-lianux.mm@gmail.com>
-In-Reply-To: <20261222102026.16f384397572-1-lianux.mm@gmail.com>
-References: <20261222102026.16f384397572-1-lianux.mm@gmail.com>
+        bh=kLhTIAv3KV2w+gbIXdzV2bu4EKusn8WGsQMvjvoiBiw=;
+        b=QRAkKvQNHltDqw+NOIGb5k4vuOms3A2D7MahXat8lxDeROLGnmy+7vOZF+KHHOIi3H
+         ebrXU8hrSioDoJw1A1Le12JaPXzyexUP0p/VUZBSVt/elJm36qD1Iwv2p0Jg8l35YBjO
+         FnzxTt38hhAvpJzSKIVKWftgColvRUDAkN9eUMXAHfzHUH9csglvDOev5y54JuiPD3T/
+         lvW2vKNGwy3QwszUAvkmrY9wKrf8a+KEg3uLM9SBRQ3Y+mE1WLhlb7AbAk41Q+/eXEvB
+         muYZDDExQ3F0lhpJcmC8No6veVfZbxwHOcCx5l/dRspoSVlT2bXmY3tnV/PevY4DZ9D7
+         cT9w==
+X-Forwarded-Encrypted: i=1; AL+hErHbMVSj19NaeQzVTb00zQvaHovoAORp5S+g8E+ta8NPtSW++rl/P41P+r7ASzJ0oD9z5Y9MD6Zs4St2Qjs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYqkQfmbjAOX7mui03y7+R73nY8aDBXDIW4lISQ20WjwJKt1pq
+	BPf7BeeIVBilzkg/WH7yYq6TSWtyriamBzQTBNJHq7TBCXgLwv79VZH4jpjeU4rva7sj/tLMEGM
+	A1eLTRieX1ZrQydpcNsho0B6lHpTBc64BaLClzwqCRlevsC23bt6u1vAsmEc=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,153 +58,257 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6808:1524:b0:588:2622:1181 with SMTP id
+ 5614622812f47-589a3ea53ccmr658185b6e.59.1797907963637; Mon, 21 Dec 2026
+ 18:52:43 -0800 (PST)
+Date: Mon, 21 Dec 2026 18:52:43 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b29e5fb.7cdf59f4.3936dd.0001.GAE@google.com>
+Subject: [syzbot] [btrfs?] KASAN: slab-use-after-free Read in
+ replace_file_extents (2)
+From: syzbot <syzbot+c435d32981ccbda358da@syzkaller.appspotmail.com>
+To: dsterba@suse.com, fdmanana@suse.com, linux-btrfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mason@kernel.org, 
+	syzkaller-bugs@googlegroups.com, wqu@suse.com
+Content-Type: text/plain; charset="UTF-8"
 
-A failed order-0 allocation can drain a discard list while other
-tasks keep adding work. Process one cluster, then give the allocator
-a chance to use it. Let the worker drain the rest.
+Hello,
 
-Walk the priority-ordered array including full devices. Pin one
-candidate before dropping swapon_rwsem and recheck its list under
-the device lock. An empty list costs no discard budget. A returned
-cluster consumes that type's budget for this folio even if a peer
-takes the cluster first. Track types because queue indices may
-change while I/O runs.
+syzbot found the following issue on:
 
-Adapt the foreground bound from Kairui Song and Lian Wang's v5
-series to the flat swap queue.
+HEAD commit:    d36794e01533 nospec: hide the resulting array index mask f..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=13e7ca6b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=d4caaca205c5490b
+dashboard link: https://syzkaller.appspot.com/bug?extid=c435d32981ccbda358da
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-Link: https://lore.kernel.org/all/ed722bf572f44133ee44f5b2c3d90f53b99f38e2.1795439990.git.lianux.mm@gmail.com/
-Co-developed-by: Kairui Song <kasong@tencent.com>
-Signed-off-by: Kairui Song <kasong@tencent.com>
-Signed-off-by: Lian Wang <lianux.mm@gmail.com>
+Unfortunately, I don't have any reproducer for this issue yet.
+
+Downloadable assets:
+disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-d36794e0.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/8b496903b432/vmlinux-d36794e0.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/25b7069377a6/bzImage-d36794e0.xz
+
+The issue was bisected by AI to:
+
+commit ae2eb64bfd9762536f60b690840adcdf622cdcce
+Author: Filipe Manana <fdmanana@suse.com>
+Date:   Fri Jun 5 15:15:37 2026 +0000
+
+    btrfs: fix use-after-free after relocation failure with concurrent COW
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=6848afc5-f33d-4c99-96d1-2a12ceb85dc3
+
+AI-generated root cause summary:
+In btrfs, `btrfs_relocate_block_group()` allocates `rc->data_inode` and
+`prepare_to_relocate()` publishes `rc` via `fs_info->reloc_ctl`, allowing
+concurrent tree COW paths such as `btrfs_reloc_cow_block()` to borrow `rc` by
+incrementing `rc->refs` via `get_reloc_control()`. However, `rc->data_inode` is
+not tied to `rc->refs` and is not released in `put_reloc_control()`; instead,
+`btrfs_relocate_block_group()` unconditionally calls `iput(rc->data_inode)`
+before `put_reloc_control(rc)` without ensuring all borrowed `rc` references
+have been dropped. While `relocate_block_group()` calls
+`unset_reloc_control(rc)` followed by `btrfs_commit_current_transaction()`, an
+aborted transaction or early error causes `btrfs_commit_current_transaction()`
+(and `prepare_to_relocate()` error paths) to return without waiting for active
+transaction writers to finish. Consequently, `iput(rc->data_inode)` evicts and
+RCU-frees the orphan `btrfs_inode` while a `btrfs-endio-write` worker inside
+`btrfs_finish_one_ordered()` -> `btrfs_reloc_cow_block()` ->
+`replace_file_extents()` -> `get_new_location()` still holds a reference to `rc`
+and dereferences `BTRFS_I(reloc_inode)->root`, triggering a slab-use-after-free.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=c435d32981ccbda358da
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+c435d32981ccbda358da@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: ae2eb64bfd97 ("btrfs: fix use-after-free after relocation failure with concurrent COW")
+
+==================================================================
+BUG: KASAN: slab-use-after-free in get_new_location fs/btrfs/relocation.c:873 [inline]
+BUG: KASAN: slab-use-after-free in replace_file_extents+0x871/0x15e0 fs/btrfs/relocation.c:1019
+Read of size 8 at addr ffff8880471210a0 by task kworker/u4:0/13
+
+CPU: 0 UID: 0 PID: 13 Comm: kworker/u4:0 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+Workqueue: btrfs-endio-write btrfs_work_helper
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_address_description+0x55/0x1e0 mm/kasan/report.c:378
+ print_report+0x58/0x70 mm/kasan/report.c:482
+ kasan_report+0x117/0x150 mm/kasan/report.c:595
+ get_new_location fs/btrfs/relocation.c:873 [inline]
+ replace_file_extents+0x871/0x15e0 fs/btrfs/relocation.c:1019
+ btrfs_reloc_cow_block+0x504/0xe00 fs/btrfs/relocation.c:5914
+ btrfs_force_cow_block+0x9ea/0x1bf0 fs/btrfs/ctree.c:529
+ btrfs_cow_block+0x3f1/0xaf0 fs/btrfs/ctree.c:696
+ btrfs_search_slot+0xd6b/0x2d20 fs/btrfs/ctree.c:-1
+ btrfs_lookup_file_extent+0xe6/0x140 fs/btrfs/file-item.c:265
+ btrfs_drop_extents+0x444/0x29b0 fs/btrfs/file.c:170
+ insert_reserved_file_extent fs/btrfs/inode.c:3068 [inline]
+ insert_ordered_extent_file_extent fs/btrfs/inode.c:3168 [inline]
+ btrfs_finish_one_ordered+0x123b/0x2530 fs/btrfs/inode.c:3291
+ btrfs_work_helper+0x3a2/0xc50 fs/btrfs/async-thread.c:312
+ process_one_work kernel/workqueue.c:3512 [inline]
+ process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3595
+ worker_thread+0xa47/0xfb0 kernel/workqueue.c:3676
+ kthread+0x38b/0x480 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+ </TASK>
+
+Allocated by task 5355:
+ kasan_save_stack mm/kasan/common.c:57 [inline]
+ kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
+ unpoison_slab_object mm/kasan/common.c:354 [inline]
+ __kasan_slab_alloc+0x6c/0x80 mm/kasan/common.c:380
+ kasan_slab_alloc include/linux/kasan.h:257 [inline]
+ slab_post_alloc_hook mm/slub.c:4720 [inline]
+ slab_alloc_node mm/slub.c:5033 [inline]
+ kmem_cache_alloc_lru_noprof+0x29e/0x5f0 mm/slub.c:5066
+ btrfs_alloc_inode+0x58/0x370 fs/btrfs/inode.c:8028
+ alloc_inode+0x6a/0x1b0 fs/inode.c:338
+ iget5_locked_rcu+0x17f/0x220 fs/inode.c:1449
+ btrfs_iget_locked fs/btrfs/inode.c:5901 [inline]
+ btrfs_iget+0x12e/0x340 fs/btrfs/inode.c:5943
+ create_reloc_inode+0x455/0x790 fs/btrfs/relocation.c:3870
+ btrfs_relocate_block_group+0x44d/0xaf0 fs/btrfs/relocation.c:5523
+ btrfs_relocate_chunk+0x114/0x820 fs/btrfs/volumes.c:3771
+ __btrfs_balance+0x1b5f/0x29d0 fs/btrfs/volumes.c:4710
+ btrfs_balance+0xaa6/0x1180 fs/btrfs/volumes.c:5097
+ btrfs_ioctl_balance+0x3da/0x640 fs/btrfs/ioctl.c:3521
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:598 [inline]
+ __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:584
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Freed by task 13:
+ kasan_save_stack mm/kasan/common.c:57 [inline]
+ kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
+ kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:599
+ poison_slab_object mm/kasan/common.c:267 [inline]
+ __kasan_slab_free+0x70/0x90 mm/kasan/common.c:299
+ kasan_slab_free include/linux/kasan.h:239 [inline]
+ slab_free_hook mm/slub.c:2780 [inline]
+ slab_free mm/slub.c:6637 [inline]
+ kmem_cache_free+0x184/0x660 mm/slub.c:6764
+ rcu_do_batch kernel/rcu/tree.c:2650 [inline]
+ rcu_core+0x92e/0x1230 kernel/rcu/tree.c:2919
+ handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
+ __do_softirq kernel/softirq.c:703 [inline]
+ invoke_softirq kernel/softirq.c:542 [inline]
+ __irq_exit_rcu+0xc6/0x220 kernel/softirq.c:786
+ irq_exit_rcu+0x9/0x30 kernel/softirq.c:809
+ instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1062 [inline]
+ sysvec_apic_timer_interrupt+0xa6/0xc0 arch/x86/kernel/apic/apic.c:1062
+ asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
+
+Last potentially related work creation:
+ kasan_save_stack+0x3e/0x60 mm/kasan/common.c:57
+ __kasan_record_aux_stack+0xc5/0xe0 mm/kasan/generic.c:561
+ __call_rcu_common kernel/rcu/tree.c:3287 [inline]
+ call_rcu+0x86/0x300 kernel/rcu/tree.c:3395
+ destroy_inode fs/inode.c:392 [inline]
+ evict+0xa27/0xc20 fs/inode.c:853
+ btrfs_relocate_block_group+0x7b2/0xaf0 fs/btrfs/relocation.c:5564
+ btrfs_relocate_chunk+0x114/0x820 fs/btrfs/volumes.c:3771
+ __btrfs_balance+0x1b5f/0x29d0 fs/btrfs/volumes.c:4710
+ btrfs_balance+0xaa6/0x1180 fs/btrfs/volumes.c:5097
+ btrfs_ioctl_balance+0x3da/0x640 fs/btrfs/ioctl.c:3521
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:598 [inline]
+ __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:584
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+The buggy address belongs to the object at ffff8880471210a0
+ which belongs to the cache btrfs_inode of size 2000
+The buggy address is located 0 bytes inside of
+ freed 2000-byte region [ffff8880471210a0, ffff888047121870)
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0xffff8880471263c0 pfn:0x47120
+head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+memcg:ffff888047127cb1
+flags: 0x4fff00000000240(workingset|head|node=1|zone=1|lastcpupid=0x7ff)
+page_type: f5(slab)
+raw: 04fff00000000240 ffff8880416c4a00 ffff8880416cdb88 ffff8880416cdb88
+raw: ffff8880471263c0 00000002000f000c 00000000f5000000 ffff888047127cb1
+head: 04fff00000000240 ffff8880416c4a00 ffff8880416cdb88 ffff8880416cdb88
+head: ffff8880471263c0 00000002000f000c 00000000f5000000 ffff888047127cb1
+head: 04fff00000000003 fffffffffffffe01 00000000ffffffff 00000000ffffffff
+head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000008
+page dumped because: kasan: bad access detected
+page_owner tracks the page as allocated
+page last allocated via order 3, migratetype Reclaimable, gfp_mask 0xd20d0(__GFP_RECLAIMABLE|__GFP_IO|__GFP_FS|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 5355, tgid 5354 (syz.0.0), ts 87468169214
+ set_page_owner include/linux/page_owner.h:33 [inline]
+ post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1873
+ prep_new_page+0x22/0xb0 mm/page_alloc.c:1881
+ get_page_from_freelist+0x22a1/0x22e0 mm/page_alloc.c:3963
+ __alloc_frozen_pages_noprof+0x211/0x450 mm/page_alloc.c:5505
+ alloc_slab_page mm/slub.c:3384 [inline]
+ allocate_slab+0x7d/0x5e0 mm/slub.c:3499
+ new_slab mm/slub.c:3550 [inline]
+ refill_objects+0x2d5/0x350 mm/slub.c:7554
+ refill_sheaf mm/slub.c:2917 [inline]
+ __pcs_replace_empty_main+0x2c8/0x6c0 mm/slub.c:4811
+ alloc_from_pcs mm/slub.c:4887 [inline]
+ slab_alloc_node mm/slub.c:5021 [inline]
+ kmem_cache_alloc_lru_noprof+0x37e/0x5f0 mm/slub.c:5066
+ btrfs_alloc_inode+0x58/0x370 fs/btrfs/inode.c:8028
+ alloc_inode+0x6a/0x1b0 fs/inode.c:338
+ new_inode+0x1f/0x170 fs/inode.c:1192
+ btrfs_init_btree_inode fs/btrfs/disk-io.c:2003 [inline]
+ open_ctree+0x5e3/0x4140 fs/btrfs/disk-io.c:3462
+ btrfs_fill_super fs/btrfs/super.c:971 [inline]
+ btrfs_get_tree_super fs/btrfs/super.c:1956 [inline]
+ btrfs_get_tree_subvol fs/btrfs/super.c:2099 [inline]
+ btrfs_get_tree+0x10cf/0x1a00 fs/btrfs/super.c:2133
+ vfs_get_tree+0x92/0x2a0 fs/super.c:1881
+ fc_mount fs/namespace.c:1282 [inline]
+ do_new_mount_fc fs/namespace.c:3941 [inline]
+ do_new_mount+0x325/0xb00 fs/namespace.c:4017
+ do_mount fs/namespace.c:4381 [inline]
+ __do_sys_mount fs/namespace.c:4608 [inline]
+ __se_sys_mount+0x31d/0x420 fs/namespace.c:4585
+page_owner free stack trace missing
+
+Memory state around the buggy address:
+ ffff888047120f80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888047121000: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+>ffff888047121080: fc fc fc fc fa fb fb fb fb fb fb fb fb fb fb fb
+                               ^
+ ffff888047121100: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+ ffff888047121180: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+==================================================================
+
+
 ---
- mm/swapfile.c | 80 ++++++++++++++++++++++++++++++++-------------------
- 1 file changed, 50 insertions(+), 30 deletions(-)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/mm/swapfile.c b/mm/swapfile.c
-index 9ab45e3050e7..f27ef5649bbf 100644
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -905,22 +905,14 @@ static bool swap_device_discard_one_cluster(struct swap_info_struct *si)
- 	return true;
- }
- 
--static bool swap_do_scheduled_discard(struct swap_info_struct *si)
--{
--	bool done = false;
--
--	while (swap_device_discard_one_cluster(si))
--		done = true;
--	return done;
--}
--
- static void swap_discard_work(struct work_struct *work)
- {
- 	struct swap_info_struct *si;
- 
- 	si = container_of(work, struct swap_info_struct, discard_work);
- 
--	swap_do_scheduled_discard(si);
-+	while (swap_device_discard_one_cluster(si))
-+		cond_resched();
- }
- 
- static void swap_users_ref_free(struct percpu_ref *ref)
-@@ -1594,33 +1586,56 @@ static void swap_alloc_entry(struct folio *folio)
- }
- 
- /*
-- * Discard pending clusters in a synchronized way when under high pressure.
-- * Return: true if any cluster is discarded.
-+ * Return a referenced, discard-capable device in priority order. A full
-+ * device can have pending discards, so scan all devices in the queue.
-  */
--static bool swap_sync_discard(void)
-+static struct swap_info_struct *
-+swap_queue_get_discard_device(unsigned long skip_types)
- {
--	bool ret = false;
--	struct swap_info_struct *si, *next;
-+	const unsigned long flags = SWP_WRITEOK | SWP_PAGE_DISCARD;
-+	struct swap_info_struct *si;
-+	unsigned int i;
- 
- 	percpu_down_read(&swapon_rwsem);
--start_over:
--	plist_for_each_entry_safe(si, next, &swap_active_head, list) {
--		if (!(si->flags & SWP_PAGE_DISCARD))
-+	for (i = 0; i < swap_queue.nr_devs; i++) {
-+		si = swap_queue.devs[i];
-+		if (skip_types & BIT(si->type))
-+			continue;
-+		if ((READ_ONCE(si->flags) & flags) != flags)
-+			continue;
-+		/* Recheck under si->lock when removing the cluster. */
-+		if (list_empty(&si->discard_clusters))
- 			continue;
--		percpu_up_read(&swapon_rwsem);
- 		if (get_swap_device_info(si)) {
--			ret = swap_do_scheduled_discard(si);
--			put_swap_device(si);
-+			percpu_up_read(&swapon_rwsem);
-+			return si;
- 		}
--		if (ret)
--			return true;
--
--		percpu_down_read(&swapon_rwsem);
--		if (plist_node_empty(&next->list))
--			goto start_over;
- 	}
- 	percpu_up_read(&swapon_rwsem);
-+	return NULL;
-+}
-+
-+/*
-+ * Process at most one pending cluster. Track swap types across I/O since
-+ * queue indices can change while the topology lock is dropped. An empty
-+ * list only rules out that device for the current scan.
-+ */
-+static bool swap_queue_discard_one_cluster(unsigned long *discarded_types)
-+{
-+	unsigned long checked_types = *discarded_types;
-+	struct swap_info_struct *si;
-+
-+	while ((si = swap_queue_get_discard_device(checked_types))) {
-+		unsigned long bit = BIT(si->type);
-+		bool done = swap_device_discard_one_cluster(si);
- 
-+		put_swap_device(si);
-+		if (done) {
-+			*discarded_types |= bit;
-+			return true;
-+		}
-+		checked_types |= bit;
-+	}
- 	return false;
- }
- 
-@@ -1925,12 +1940,17 @@ int folio_alloc_swap(struct folio *folio)
- 		}
- 	}
- 
--again:
- 	swap_alloc_entry(folio);
- 
- 	if (!order && unlikely(!folio_test_swapcache(folio))) {
--		if (swap_sync_discard())
--			goto again;
-+		unsigned long discarded_types = 0;
-+
-+		/* Retry once per swap type that returned a cluster. */
-+		while (swap_queue_discard_one_cluster(&discarded_types)) {
-+			swap_alloc_entry(folio);
-+			if (folio_test_swapcache(folio))
-+				break;
-+		}
- 	}
- 
- 	/* Need to call this even if allocation failed, for MEMCG_SWAP_FAIL. */
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
