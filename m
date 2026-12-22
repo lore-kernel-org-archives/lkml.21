@@ -1,72 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797980686;
-	b=HtDei122Z5s4dWInCOTnaKb0a/LsIZgIYqCyLWirZjoOxSE5porzy/LhSzRiL7tY87jl
-	 gd/zFuwF5Oq2oTulZr0W0+9LLNYLLFDV+VkBEiWSpbPVOWlYt7/v56H7fhtSDeIGi9lIm
-	 GgpaCCRYPiUZwRRoqqYQSDGkm2YtWKOwXeO0O9QHnzU/FyndCs2hR+OX/aI4AzrqaPEWL
-	 p+u24L94DhDW6Ahdak4xVT53cwGPikTCvOvydenAX47dOyCxOgrh784CzAQfF4kDz3dii
-	 00UFoBrwKVqLSXTbF+GPIZ7z0JlGLRPdlEfKbBbVPSZN9IjEbJIeNfc8ojjPR9ohzDw==
+	t=1797980697;
+	b=t7W7wOIjfgquLqJY4E0VHHWXJG33FWyG9AtNDvejXZpM1oRmxOM/Rr3gNK4pOEXk3uEU
+	 NxxxD5H+eZ/Dfmonn0nQ8FFpJcX+wFSU1Dejxw7MuZvmkpruKXGwbg+YqWdruSApY3xoB
+	 /IDakVIWcDQt1hfiUqCBBjRQVtTygI73/tXfYv+2bxqx6qztC+jLdzETr/9mYNt0QyuLg
+	 Hte3scJgv6xMerLNlUorfDR0Llih/J6nicQaN6abLtqybvI/jz4Ha7pnIDNrMOS7r4dFs
+	 9v5gD0vVCC635c0sTmX4kWmhm76GmNQTzwAaMg4lQhAtG4ecyynhWPGKxNdfpVDcpsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797980686;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Date:
-	 Subject:Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797980697;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=BEi8G0+aC7Xwisj8wWAMkYulXk7kldU23uwneGFExWU=;
-	b=GaFIeZFjH1xaIbwUv09mh04lcoixk0Ur8bq8tMDr39Fffl3NGtdp/kKU5a5H5zZOn6cY
-	 tFBTTONl9CxbpJ53wciKwe4bSRp5YOgAp/9VRGxZDaRAf7HxYNoM15A6Ddf+KdyQ8UFLT
-	 q40YJFlqPMU7OSlVF5G+s3PdqO1/aUi+ZxAlQINVlq5KKsUWbupdP/glxfQ0AmFnsO/A/
-	 ETfKFiRNwyR47CjTm4sgl+nx9n+6gqPiF5fYuCBFhK3BFVjIhS+qVNnoXS2Hp/ag0p/Fm
-	 Ivt2FKfZoPO346YKlJsNvxpBxPJlKa0VJWnjcOaiouxhCO76bwWQhCh4hTbpnTuSAhQ==
+	bh=FeQIp03d+tPu8xRCPYxlX/Mo3UMlLNSYA3qT0X+fGBM=;
+	b=1mbl04Yq7vL3lzDQ66ytXeoxaU0R3Aajr2dyi50N6zTjTVl+OgiPXKtDsI+6MuRwqI42
+	 +iYQJZ+ZjNBZ/SpHn2mYn6hiA7C1FGKZvIYjLQrLyBaO/+NXUZb4sXB3zqudfGiVO79un
+	 iNyR8BifSfEhQM29Z6tgOtlXuH/79G8U2rqD6YCumrXypMF+detF85OE7JnLfimha8iw1
+	 7I903svxUdx98LOJclbBYq+XyOZbzE1x0L3xXN7fq+aO9+lNUPZYozrZleMCAd4s4ttW6
+	 o1gZ+c9/O0tED+Yjaa62ms18KkvsHsfhpJe5pAmyeFed5msStnzmgXcGLvGOou4HQdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="PtCnIxY/";
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=tle.id.au;
+	spf=none smtp.mailfrom=tle.id.au;
+	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=HLp6aQyF;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCCA8606A31A;
-	Tue, 22 Dec 2026 23:04:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCCA8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AEC4606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 23:04:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AEC4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tle.id.au
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tle.id.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PtCnIxY/
+	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=HLp6aQyF
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f59c999af7so10140965ad.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:04:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797980680; x=1829516680;
-  h=from:to:cc:date:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=BEi8G0+aC7Xwisj8wWAMkYulXk7kldU23uwneGFExWU=;
-  b=PtCnIxY/ab12jP+d5iBnVj/bS/w3jtdVW2njVz+BS6b5zmf8fH7itPkN
-   5hWVECLyQQC95oExiRWJ5Bu/ZWjOTfkK7I8Q35K4gvLJ1I56wlCv6vpTt
-   RMij3lSghv7eCJBfLUS8gG1U2ahXCFzhEi3Lx83mpmXLr2SyL3A38ATdp
-   rOJ/MdHHA0LN/iDiyFw8xRAmq3yDcQiu72mI7aQmdjAP3SAWfIBAT97ny
-   /XPTU+H94qDnevohapwQ5uDKAEz3m5RthCkYn35V6BHf/00Vph8qu92hu
-   LKabePxN5sXp4FjoDUxHXCQI6VNA2UyxTI+NUu1TRKyqVblly7wTYkYd2
-   w==;
-X-CSE-ConnectionGUID: pAq7N8E/QhKGq8G0co59oQ==
-X-CSE-MsgGUID: 4G24WYGORVeqHg76Z4aihw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6701135"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="6701135"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 15:04:37 -0800
-X-CSE-ConnectionGUID: J4Ubfl6QSCayMCaBQkmKcQ==
-X-CSE-MsgGUID: wjy+YrX+QMWWYj0aJ1VT7Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="19040681"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.138])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 15:04:34 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, PDx86 <platform-driver-x86@vger.kernel.org>, Hans de Goede <hansg@kernel.org>, Andy Shevchenko <andy@kernel.org>
-Date: Wed, 23 Dec 2026 00:53:41 +0200
-Subject: [GIT PULL] platform-drivers-x86 for v7.5-1
-Message-ID: <pdx86-pr-20261223005341-730918882@linux.intel.com>
+        d=tle.id.au; s=google; t=1797980696; x=1798585496; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FeQIp03d+tPu8xRCPYxlX/Mo3UMlLNSYA3qT0X+fGBM=;
+        b=HLp6aQyFS9Ix69mrcaHnmPHecTN3gqW+7v1qYtNt5uMooPSondPM93r52EBtkjmJp8
+         XlfmLQDdEJGaFQUT7PmDL9/zsb1gIcb8LRbd0+qBKcv4fbG/fukD+fmOwJLT/1GPP9O0
+         R2LDqShNaagBkFNX3gTPBvck/RpGtRz5hUzGnbfr+bOecwBszSHVusu1tkq0xvkK5A3C
+         OVhqBPob0WhMYLzp908+jmV0Fckhv8iJaV6tbJpiMEmEra8c94wQAQhq3BCw03rY++Vh
+         JQmSk3Z6wtQVrshcmcUWNFt4FaOVkPfR5L3gZlwlogX5NQepyeyDlgSO3yfI7OQZfGkO
+         zp3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797980696; x=1798585496;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FeQIp03d+tPu8xRCPYxlX/Mo3UMlLNSYA3qT0X+fGBM=;
+        b=rCf5FusLlT42QsfUerw07AJ+wFRMH+6csWiqCzLKDzYfyStm80CstXJD35KcgXUIwM
+         GQLI+VQyszSt03PGgMJ/8lQnUpa7qF9qNK+qCXTHyhGfG+IDIqU3ukd+xjWZYTfIsyUW
+         awXmG6kP7nQwvdVvBrSFZ/TmK/KDgKl4eB5+aVrkwfKvZYEJXnWCx4+1teX6Wstn9O4T
+         JjKAoYZayuDrCTpLA8EY5UkQ6DhgrieSOXy1fVnMduvGgb2ZRGbzy6iYBXsSHlVWsWLL
+         us3ANW8RZgl8IAo7WNdGJBCBkziWn+B9L4ab9n9jgl65lzkKOj76wR4CQP8MMnLmOuUF
+         1eHg==
+X-Forwarded-Encrypted: i=1; AL+hErEcPWir/H92RkKS5ehFTcbR3ye59e1AuvKiYSJ9WmKHTQ19ZOaAOLnIaoj/Gimhm9x9yKTNtSAy6SG5cjg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFlecWUa2/UL9NMaLde+QU1U87TjpTW6xpywmwSGZwmYdPxhzRl
+	asSvy06HW35ZKKqxCGbvXmBr95whbwvswRUMQqua2jCRx2CHJPvnb0Gw7Mh8/o0Escs=
+X-Gm-Gg: AZFdTZf8o8EGIHOCoh5E8wDfoWux2XPzTthEA+tweDi9IxWMH25aeeX+1Ul30nuoUuB
+	QRA6DxnW4tkbJb53JBZIspW7WH3jcz4dxxYSb2jzmopJ/8Bl0MSPTxN9fQ0vF/q8Uvw0ca8exgf
+	80wj/kH7tUmmGAfHqgPxZnL972gy0GCeiKPOClLkN+plZ+mNsVLiXgY/a9vM9pxciwp0yTiqWBK
+	yOsw92E6HknbFQojY3zXeoBmozCu3MpiIDqsR4INk+W+1w987nO9iODo9w27wWcRGEKCRRwx3+b
+	RYCDW1+Ad/tziQLofZ2424K9fYLPWNDUD9SkUW7AIY5Jjp3F92wRpicGAeIGjB1QEvhMZopkGjS
+	fjYsPsWjZRmweiEKZVlFXsUZCt7NT29IuLOrUfjMdsPX0WOVwI0af466EBwDc9rCRUDAE9ocrM1
+	H2skbV0F+Mg9qOVTcUEHZMmYu06NXTof63b0nTzbDQJEdFBnPCYqoSsFFBd5BkJDFSaQLKL6adR
+	/wYYPbkhf7Y2oQGvn2avBtYc4lGJxygG9IYkwawhlMjVohIF4I0/pAyWP+020SrVcgBYqxmpwnC
+	5USK5jejo1PE/xLxw5xQdMVPov/ywgQ/Fk+1R5g+GnxA2gEtoEXK87R//rJrnLpCwhrpQM6fIEH
+	upOCrByeKwe07d7NjQll0ce5JIlxQqfljCyFVPO/js+ecIExcuom+4ddfEAfwCdBbAaL3VTm4W9
+	4BssGNh0hd0oyYxak=
+X-Received: by 2002:a17:902:fda3:b0:2e9:5ed2:c3a3 with SMTP id d9443c01a7336-2f772334770mr31112435ad.37.1797980696373;
+        Tue, 22 Dec 2026 15:04:56 -0800 (PST)
+Received: from MacBookPro.lan (2403-4800-34cf-9200-a4e5-8a22-4475-4a35.sta.dodo.net.au. [2403:4800:34cf:9200:a4e5:8a22:4475:4a35])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm79063215ad.19.2026.12.22.15.04.51
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 22 Dec 2026 15:04:56 -0800 (PST)
+From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+To: linuxppc-dev@lists.ozlabs.org
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Laurent Dufour <ldufour@linux.ibm.com>,
+	Nathan Lynch <nathanl@linux.ibm.com>,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+Subject: [PATCH 0/6] powerpc/swsusp: Resume from hibernation in a radix pseries guest
+Date: Wed, 23 Dec 2026 10:04:39 +1100
+Message-ID: <20261222230445.35663-1-8@tle.id.au>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,643 +109,139 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Linus,
+Resume from hibernation (swsusp) does not work on 64-bit powerpc under
+radix. The low-level code dates from the PowerMac G5 and was not
+written for radix, for a guest, or for firmware that owns the timebase.
+
+This series fixes what is in the generic 64-bit resume path and in the
+pseries code. With it, a radix pseries guest using XICS hibernates,
+powers off, boots and resumes.
+
+It goes on top of two patches posted on their own:
+
+  powerpc/swsusp: Load restore_pblist through the right register
+  https://lore.kernel.org/linuxppc-dev/20261218063301.42146-1-8@tle.id.au/
+
+  powerpc/pseries: Unregister the DTL before the VPA on CPU offline
+  https://lore.kernel.org/linuxppc-dev/20261219015821.56939-1-8@tle.id.au/
+
+The first is the regression from v6.1 that stops every resume at the
+copy loop. The second is needed by patch 5.
+
+  1/6  tlbia and the SLB flush are for hash; a radix guest under TCG
+       traps on the tlbie
+  2/6  set PID for the task that resumes
+  3/6  restart the hard lockup watchdog's clock
+  4/6  copy the image back in real mode, so that pages the linear
+       mapping lacks (KFENCE) don't fault
+  5/6  stop the hypervisor writing the boot CPU's dispatch trace log
+       into the image's memory
+  6/6  do not write the timebase in an LPAR, and make up for the jump
+
+A guest stops at the mttbl until patch 6, so no kernel in the middle of
+the series resumes. That is the reason for the order: patches 4 and 5
+deal with what damages the memory of a guest that gets past that point,
+and patches 2 and 3 with failures that only show there. The numbers in
+the changelogs were measured with the one patch left out, on earlier
+versions of this series, before it was put in this order. The table
+below is from the series as posted.
+
+The series relies on something the existing code already relied on,
+and now relies on in more places: that the kernel which loads the
+image is the kernel in the image, booted the same way, so that what is
+allocated early in boot is at the same address in both. That covers
+where the kernel itself is loaded (the test configuration is
+RELOCATABLE), the paca (SPRG is not restored), the process table and
+the page tables used when translation is turned back on (patch 4), and
+the boot CPU's lppaca, which stays registered with the hypervisor
+(patch 5). check_image_kernel() makes sure the version and build are
+the same; nothing checks where things are. I would like to know
+whether that is acceptable, or whether powerpc should carry something
+to compare in the image, as arm64, riscv and x86 do with
+ARCH_HIBERNATION_HEADER.
+
+Testing
+
+QEMU 11.1.3 pseries guests only, ic-mode=xics, 4 CPUs, 4GB, with NVMe,
+e1000e and xHCI plus a USB disk, under KVM HV on a POWER9 (Raptor
+Blackbird) and under TCG with -cpu POWER9. Not tested on PowerVM. The
+kernel is powerpc/next at 18aa406c518c with Fedora 45's configuration,
+CONFIG_HIBERNATION, and so without STRICT_KERNEL_RWX. Userspace is a
+busybox initramfs, so the image is small: about 120MB. One cycle is:
+boot, swapon, hibernate in shutdown mode, boot again with resume=,
+resume, then check that all CPUs are online, that a counter left
+running in memory goes on counting, and that all three devices work.
+
+With the whole series, little-endian:
+
+  KVM, VIRT_CPU_ACCOUNTING_NATIVE=y, KFENCE off   6 of 6 cycles clean
+  KVM, KFENCE on                                  6 of 6
+  TCG, KFENCE on                                  2 of 2
+  TCG, VIRT_CPU_ACCOUNTING_NATIVE=y, KFENCE off   2 of 2
+
+and big-endian under KVM, one cycle each for ELFv2 and ELFv1, both
+clean; that kernel is a smaller pseries configuration without KFENCE.
+Clean means resumed, the checks above passed, and no panic, oops,
+warning, lockup, stall or KFENCE report during the resume.
+
+When the devices are thawed to write the image, every run logs
+"xhci_hcd: xHC error in resume, USBSTS 0x401, Reinit". The controller
+is set up again and the USB disk works. It was there in my first runs
+too, on 18 December, and I have not looked into it.
+
+Every commit builds without warnings with that configuration. The whole
+series also builds without warnings with PPC_RADIX_MMU=n, with
+PPC_64S_HASH_MMU=n (which needs POWER9_CPU, and KVM and the platforms
+that select hash switched off), and big-endian with both ABIs, and
+arch/powerpc/kernel/ builds with HIBERNATION enabled on
+corenet64_smp_defconfig, g5_defconfig and pmac32_defconfig (for the
+last, only the files the series touches were built).
+
+What this series does not do
+
+ - A guest using XIVE resumes, but its device interrupts are dead
+   afterwards (nvme: "I/O tag 25 QID 0 timeout, completion polled").
+   That was seen with an earlier version and not tried again with this
+   one.
+   The queues and routes the hypervisor has are those of the kernel
+   that loaded the image. That needs resume support in the XIVE code.
+
+ - PowerNV needs more than this: OPAL's memory must be kept out of the
+   image, the offline CPUs cannot be left where they are across the
+   copy, and XIVE and the PHBs have to be set up again. I have that
+   working in QEMU powernv9 and partly on a Raptor Blackbird, but not
+   reliably on the real machine, and will write about it separately.
+
+ - Taking the image with KFENCE enabled still produces false KFENCE
+   reports from copy_data_pages(), because kernel_page_present() is a
+   stub on powerpc. The image is correct.
+
+ - Hash is not tested at all, in a guest or on bare metal. Patch 1
+   leaves what hash executes on bare metal unchanged and takes the
+   tlbie loop away from a hash guest; under hash patch 4 only adds the
+   srr_regs_clobbered() call.
+
+ - HIBERNATION still excludes STRICT_KERNEL_RWX on ppc64.
+
+Trung Lê (6):
+  powerpc/swsusp: Don't run hash MMU flushes on resume under radix
+  powerpc/swsusp: Restore PID on resume under radix
+  powerpc/swsusp: Touch the hard lockup watchdog on resume
+  powerpc/swsusp: Copy the image back in real mode under radix
+  powerpc/pseries: Unregister the boot CPU's DTL across hibernation
+  powerpc/swsusp: Don't restore the timebase in an LPAR
+
+ arch/powerpc/include/asm/time.h       |  2 +
+ arch/powerpc/kernel/swsusp_64.c       | 32 ++++++++++-
+ arch/powerpc/kernel/swsusp_asm64.S    | 81 +++++++++++++++++++++++++--
+ arch/powerpc/kernel/time.c            | 23 +++++++-
+ arch/powerpc/platforms/pseries/lpar.c | 52 +++++++++++++++++
+ 5 files changed, 182 insertions(+), 8 deletions(-)
+
+
+base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
+prerequisite-patch-id: 174c8071bc0b89445b71dfd45e42618e90e512a0
+prerequisite-patch-id: 46fb33067bdafd044163890007a2393ea0c15b40
+-- 
+2.56.1
 
-Here is the main PDx86 PR for v7.5.
-
-There are two small conflicts, both caused by renames:
-
-- drivers/platform/x86/Kconfig:
-  ACPI_PLATFORM_PROFILE -> PLATFORM_PROFILE
-- drivers/platform/x86/uniwill/uniwill-acpi.c:
-  devm_battery_hook_register() -> devm_acpi_battery_hook_register()
-
-In addition, git does not flag two more selects of ACPI_PLATFORM_PROFILE.
-(ASUS_WMI in drivers/platform/asus/Kconfig and EMDOOR_INTEL_WMI in
-drivers/platform/x86/Kconfig).
-
-Outside of the platform drivers, the PR has two small power supply core
-changes and exports strnchrnul().
-
-Regards, i.
-
-
-The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
-
-  Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86.git tags/platform-drivers-x86-v7.5-1
-
-for you to fetch changes up to eab8db4c8fd6cf14372469c2103d80e13bb2327b:
-
-  platform/x86: hp-wmi: Add support for HP OMEN 16-ae0xxx (8CC0) (2026-12-19 02:03:19 +0200)
-
-----------------------------------------------------------------
-platform-drivers-x86 for v7.5-1
-
-The ASUS laptop drivers move from drivers/platform/x86/ to
-drivers/platform/asus/. Arm64 laptops have started to use the same WMI
-firmware interfaces as x86 laptops, and the move allows building the
-WMI-based ASUS drivers also on non-x86 architectures.
-
-The redmi-wmi driver is merged into bitland-mifs-wmi. Both drivers handled
-the same WMI device, driver binding depend on load order.
-
-New drivers:
- - emdoor-intel-wmi: fan speeds, platform profiles and hotkeys on Emdoor
-   based Intel laptops, such as the MECHREVO Wujie 14 2026
- - synology-x86: disk LEDs on Synology x86 NAS devices (DS411+II for now)
- - xiaomi-wmi-keys: extra function keys on some Xiaomi laptops
-
-New features in the existing drivers:
- - The automatic keyboard backlight mode can be selected from userspace on
-   Lenovo IdeaPad/Yoga laptops and ThinkPads
- - Keyboard backlight control on the Huawei MateBook X Pro 2020, and
-   control of more status LEDs on ASUS, HP and Lenovo laptops
- - Battery health and cycle count reporting on Uniwill-based laptops
- - AMD platform power management (PMF) for Family 1Ah Model 80h
-
-Suspend and hibernation fixes, including Intel laptops from Meteor Lake to
-Nova Lake missing the deepest idle state because of unused devices such as
-the NPU, and settings lost over hibernation on ASUS and Samsung laptops.
-
-The rest is the usual mix: enabling more models from Acer, ASUS, AYANEO,
-HP, Lenovo, Microsoft Surface, OneXPlayer, Xiaomi and others, hotkey and
-fan quirks, and many small fixes and cleanups.
-
-The following is an automated shortlog grouped by driver:
-
-acer-wmi:
- -  Add quirk for Predator PHN16-73
- -  Add support for Acer Nitro AN16-51
- -  Add support for Acer Nitro ANV16-71
-
-acer-wmi-battery:
- -  Add Predator PHN16-73 to health mode table
- -  Drop newline from force parameter description
- -  Enable health mode on more models
- -  Enable health mode on Predator PA08-I51
- -  Remove duplicate DMI entries
-
-acer-wmi:
- -  enable hwmon on Aspire A315-510P
- -  Keep Bluetooth powered on Aspire E5-573
-
-Add Emdoor Intel EWMI platform driver:
- - Add Emdoor Intel EWMI platform driver
-
-add Xiaomi WMI key driver:
- - add Xiaomi WMI key driver
-
-amd:
- -  Add missing includes to wbrf
-
-amd/hfi:
- -  Reject zero workload classes at probe
-
-amd/hsmp:
- -  Validate num_args before the fd-mode gate in hsmp_ioctl_msg()
-
-amd/pmc:
- -  Add Lenovo V15 G6 ARP to suspend delay quirk list
- -  Add LG Ultra PC 16U70Q to quirks list
- -  Add T14s Gen2 AMD (20XG) to s2idle quirk list
-
-amd: pmc:
- -  Check SMU command errors when fetching DRAM address
-
-amd/pmc:
- -  Delay suspend for HP EliteBook 845 G10
- -  Fix S2D message ID on Rembrandt
-
-amd: pmc:
- -  Release devres group before pci_dev_put()
-
-amd/pmf:
- -  Abstract static slider handling through sps_ops
- -  Abstract TA dispatch through ta_ops table
- -  Add 1AH_M80H static slider support
- -  Add custom BIOS input support for 1AH_M80H
- -  Add extended custom BIOS inputs for 1AH_M80H
- -  Add Smart PC builder support for 1AH_M80H
- -  constrain ACPI button linkage
- -  Fix ACPI buffer validation in APTS path
- -  Fix clamping of Q10 accumulator values
- -  Fix memory leak in NPU metrics query
- -  Fix use-after-free in amd_pmf_get_npu_data()
- -  Fix use-after-free in amd_pmf_set_ioctl()
- -  Get policy binary signature size from PSP header
- -  Remap metrics table on resume for 1AH_M80H
- -  Report extended custom BIOS inputs to userspace
- -  Share TA policy apply code between TA versions
- -  Skip legacy DRAM address commands on 1AH_M80H
- -  Use enum system_state for the TA system state action
-
-amd:
- -  send WBRF DSM payload as buffer
-
-apple-gmux:
- -  Fix max_brightness limit check in gmux_probe()
-
-arm64: huawei-gaokun-ec:
- -  Reject short I2C transfers
-
-arm64: lenovo-thinkpad-t14s:
- -  Keep the interrupt off while suspended
-
-arm64: lenovo-yoga-slim7x-gen11-ec:
- -  add the mic mute LED
-
-asus-armoury:
- -  add power limits quirk for FX707ZC4
- -  fix pending_reboot for grouped attributes
- -  fix sysfs_notify() of grouped attributes
-
-asus: asus-armoury:
- -  add power limits quirk for FX707VV
- -  add power limits quirk for G814FP
- -  add power limits quirk for GA403GM
-
-asus: asus-laptop:
- -  Use the GPS rfkill callback context
-
-asus: asus-wmi:
- -  Add quirk for on/off-only keyboard backlight
- -  Cycle platform profile on Fn+F (0x9d)
- -  Downgrade fan curve default warning to debug
- -  Fix rfkill hotplug workqueue lifetime
- -  Rename asus_hotk_* PM callbacks to asus_wmi_*
- -  Restore battery charge threshold after hibernation
- -  Restore mic-mute LED state after resume
- -  Skip keyboard backlight read-back on B9406CAA
-
-asus:
- -  Move ASUS platform drivers out of drivers/platform/x86
-
-asus-nb-wmi:
- -  Ignore unknown event 0xE5
- -  Ignore Windows key lock event 0x4F
-
-asus-wmi:
- -  Add user-status LED support
- -  Clamp keyboard backlight level from hotkeys
- -  Ignore unusable kbd backlight WMI device on ROG Strix G814FP
-
-ayaneo-ec:
- -  Add AYANEO NEXT 2 support
- -  Add KONKR FIT support
- -  Add SuiPlay0X1 support
- -  Enable charge control on Flip KB
-
-bitland-mifs-wmi:
- -  add profile support for Xiaomi TM2309
- -  Add quirks table
- -  Add Redmi G 2022 (TM2135) quirk
- -  Add Redmi mic-mute key entries
- -  Add Xiaomi Book Pro 14 quirk
- -  Cycle the platform profile on Fn+K
- -  Don't fail suspend or resume on profile errors
- -  Fallback to balanced platform profile if last performance profile is not available
- -  Fix TM2107 profile handling
- -  Merge the function of redmi-wmi into the bitland driver
- -  Support a separate profile value on battery
- -  use devm_blocking_notifier_chain_register()
-
-dell-laptop:
- -  Don't use an unread keyboard state at init
- -  Fix keyboard backlight timeout overflow
- -  Make the charge end threshold unsigned
-
-dell-lis3lv02d:
- -  Add Precision M4800
-
-dell-privacy:
- -  Fix Kconfig dependencies
-
-dell-smbios:
- -  Accumulate supported commands across 0xDA tables
-
-dell-smo8800:
- -  Don't include <linux/mod_devicetable.h>
-
-dell-uart-backlight:
- -  extract dell_uart_bl_receive_data() helper
- -  recover from stray EC response byte
- -  switch to devm_mutex_init()
-
-dell-wmi-sysman:
- -  replace deprecated strlcpy with strscpy
-
-docs: ABI: mlxreg-io:
- -  Drop the second shutdown_unlock entry
-
-Documentation: ABI: testing:
- -  Add emdoor-intel-wmi sysfs ABI
-
-eeepc-laptop:
- -  Clean up rfkill on hotplug setup failure
-
-hdaps:
- -  Hold hdaps_mtx when changing the axis inversion
-
-hp_accel:
- -  add support for HP Pavilion Gaming Laptop
-
-hp-bioscfg:
- -  Account for alignment padding in hp_get_integer_from_buffer()
- -  Avoid integer overflow in audit_log_entries_show()
- -  fix heap OOB in hp_enforce_single_line_input()
- -  Propagate negative instance ID on attribute store
- -  Store sysfs kobj only after sysfs_create_group()
-
-hp-wmi:
- -  Add DMI for OMEN 16-ap1xxx (8F06)
- -  Add HP HyperX OMEN 16-ap1xxx (8F21)
- -  Add HP Victus 15-fb1xxx (board 8C30) support
- -  Add OmniBook 7 14-fr0xxx to charge_behaviour quirks
- -  Add support for HP OMEN 16-ae0xxx (8CC0)
- -  Add support for OMEN Gaming Laptop 16-ap0xxx (8D24)
- -  Add Victus 16-r1xxx board 8C9A support
- -  Allow boards to skip the power limit refresh
- -  fix boot initialization order for Victus 15-fb0xxx (8A3D)
- -  fix fan freeze during load for Victus 15-fb0xxx (8A3D)
- -  fix platform profile values for Victus 15-fb0xxx (8A3D)
- -  handle active platform profile in s2idle on Victus 15-fb0xxx (8A3D)
- -  Ignore Dynamic SAR event (0x24)
- -  Ignore status bits in thermal profile query
- -  Move OMEN 15-en1xxx (board 88D2) to feature board list
-
-huawei-wmi:
- -  Add keyboard backlight support
-
-ideapad-laptop:
- -  Add IdeaPad 3 15ALC6 Ub to DYTC v4 list
- -  Add V14 G2 ITL to ideapad_dytc_v4_allow_table[]
- -  Decouple hardware & classdev brightness for keyboard backlight
- -  do not poke keyboard controller
- -  Enable ymc_ec_trigger for Lenovo Yoga 7 14ARP8
- -  Enable ymc_ec_trigger for Lenovo Yoga 7 14IRL8
- -  Factor out charge_types methods for internal use
- -  Fix unexpected charge_types on probe
- -  Fully support auto keyboard backlight
- -  Ignore keyboard backlight hotkeys
- -  Serialize keyboard backlight tracking
- -  Trigger the EC on YMC events following Windows behavior
- -  Unify keyboard backlight handling
-
-int1092: intel_sar.h:
- -  fix kernel-doc warnings
-
-intel-hid:
- -  Add H3C MegaBook 14 to dmi_auto_add_switch
- -  Enable 5-button array on Huawei MateBook HZ-W19
-
-intel_ips:
- -  remove trailing whitespace
-
-intel/pmc:
- -  Add Sunrise Point-H support
-
-intel/pmc/arl:
- -  Put devices in D3 during suspend
-
-intel/pmc:
- -  Don't truncate HW sleep time to 32 bits
- -  Fix mode check in pmc_core_lpm_latch_mode_write()
-
-intel/pmc/lnl:
- -  Put devices in D3 during suspend
-
-intel/pmc/mtl:
- -  Put devices in D3 during suspend
-
-intel/pmc/nvl:
- -  Put the NPU in D3 during suspend
-
-intel/pmc:
- -  Update NVL PCD-H LPM telemetry GUID
-
-intel/pmc/wcl:
- -  Put the NPU in D3 during suspend
-
-intel/pmt:
- -  Notify userspace when crashlogs complete
-
-intel_scu_ipcutil:
- -  Set .owner = THIS_MODULE in scu_ipc_fops
-
-intel/tpmi:
- -  Clean up CPU mappings on offline
-
-intel/tpmi/plr:
- -  Fix CPU selection on partitioned systems
-
-intel-uncore-freq:
- -  Don't remove entries which are not added
- -  Fix deadlock when removing attributes
-
-Introduce Synology x86 NAS LEDs driver:
- - Introduce Synology x86 NAS LEDs driver
-
-isst:
- -  drop members from isst_perf_level_info's kernel-doc
-
-ISST:
- -  Propagate def_ioctl errors to user space
- -  Set .owner = THIS_MODULE in isst_if_char_driver_ops
-
-lenovo-wmi-events:
- -  Modernize WMI event handling
-
-lenovo-wmi-other:
- -  Constify tunable_attr_01 variables
- -  Deconflict battery with thinkpad_acpi
- -  Eliminate attribute-specific callbacks
- -  Factor out tunable_attr_01 definition into a macro
- -  Hide unsupported attributes using is_visible() callback
- -  Retrieve private data from firmware_attributes device
-
-lenovo-ymc:
- -  Modernize WMI driver and factor out events
- -  Refresh posture on resume
- -  Serialize WMI event handling
- -  Use enumeration to represent device posture
-
-lenovo-yogabook:
- -  Free IRQ before yogabook_remove()
- -  Request IRQ after yogabook_probe()
-
-lenovo-yoga-tab2-pro-1380-fastcharger:
- -  cancel work on teardown
-
-lg-laptop:
- -  Fix input of super key
- -  Fix possible LED deadlock
- -  Improve keyboard backlight detection
-
-MAINTAINERS:
- -  Add list and ABI file to Intel WMI SBL entry
- -  Add maintainer entry of bitland-mifs-wmi driver
- -  add myself as reviewer for the HP BIOSCFG driver
- -  cover all files in drivers/platform/asus/
-
-mlxreg-io:
- -  Initialize the I/O lock before registration
- -  Size attribute tables from platform data
-
-msi-ec:
- -  Add MSI Pulse GL76 11UEK EC firmware
-
-nvidia-wmi-ec-backlight:
- -  Bound brightness values
-
-oxpec:
- -  add OneXPlayer X2 Mini (G3E) DMI entry
- -  Use the APEX charge registers on X2 Mini Pro
-
-panasonic-laptop:
- -  add pr_fmt
-
-power: supply: core:
- -  Add power_supply_has_property_direct()
-
-power: supply:
- -  Enable struct power_supply_ext to be construct dynamically
-
-redmi-wmi:
- -  Drop redmi-wmi driver
-
-samsung-galaxybook:
- -  Ignore ACPI notification 0x71
- -  Re-enable ACPI features on resume
-
-sony-laptop:
- -  Preserve defaults for empty brightness tables
-
-string:
- -  Export strnchrnul()
-
-surface: aggregator:
- -  Fix use-after-free in ssh_ptl_shutdown()
- -  Fix wrong completion list for pending packets
- -  Guard error-injection trace events
- -  propagate -EPROBE_DEFER from ssam_irq_setup()
-
-surface: aggregator_registry:
- -  Add Surface Pro 12 (Intel)
- -  Add thermal sensors and fan to Surface Pro 8
- -  Add thermal sensors to SL7 group
- -  Fix Surface Laptop 8th Edition compatible
-
-thinkpad_acpi:
- -  Add a keyboard backlight auto-mode trigger
- -  Add helper to read fan RPM registers
- -  Add "unrestricted_leds" module parameter
- -  convert hotkey_thread_data_mutex to a spinlock
- -  Default charge_stop to 100 when unsupported
- -  Detect auto-mode capability via MLCG
- -  Don't poke keyboard backlight's LED core brightness
- -  drop dead -ENXIO check in hotkey_init()
- -  drop redundant input device parent assignment
- -  Extract kbdlight notify helpers
- -  Fix fan speed reporting on X9 Gen 1
- -  Fix missing input event for TrackPoint double-tap
- -  guard hotkey open/close under HOTKEY_POLL
- -  remove early exit in hotkey_kthread()
- -  remove unused hotkey_poll_active flag
- -  Report auto keyboard backlight mode as off
- -  Restore keyboard backlight level ourselves
- -  simplify hotkey open/close and poll setup
- -  Update charge_stop only after it was applied
- -  update polling state in hotkey_user_mask_set()
- -  use scoped_guard() for hotkey config locking
-
-tools/wmi: dell-smbios-example:
- -  fix 1-byte stack buffer overflow in find_token()
-
-toshiba_acpi:
- -  fix UAF after IIO registration failure
-
-touchscreen_dmi:
- -  Add info for the Digma CITI 1804 tablet
-
-tuxedo:
- -  Handle LampUpdateFlags in LampRangeUpdateReport
-
-uniwill-laptop:
- -  Add MECHREVO JIAOLONG Series-X6xR55xK
- -  Add SLIMBOOK Executive (13th Gen Intel)
- -  Add support for MECHREVO WUJIE Series 15 X Pro
- -  Add support for MECHREVO Yilong15Pro
- -  Add support for XMG EVO 14 (E25)
- -  Add TUXEDO Stellaris 16 - Gen8 - Intel
- -  Expose battery health and cycle count on all devices
- -  Expose raw battery capacity to userspace
- -  Mark sysfs attributes as const
- -  Report battery cycle count
-
-uniwill-wmi:
- -  use devm_blocking_notifier_chain_register()
-
-wireless-hotkey:
- -  Add support for Pegatron airplane button
- -  Drive the HP airplane mode LED
-
-x86-android-tablets:
- -  Avoid use-after-free of adap->dev on error
- -  Put local pinctrl on error in Lenovo codec init
- -  use 4-argument i2c_smbus_read_block_data()
-
-----------------------------------------------------------------
-
- Documentation/ABI/stable/sysfs-driver-mlxreg-io    |  12 -
- Documentation/ABI/testing/amdpmf-interface         |   2 +
- .../ABI/testing/sysfs-bus-wmi-devices-emdoor-ewmi  |   7 +
- Documentation/ABI/testing/sysfs-class-intel_pmt    |  35 +
- .../ABI/testing/sysfs-driver-uniwill-laptop        |  11 +
- .../admin-guide/laptops/thinkpad-acpi.rst          |   9 +-
- MAINTAINERS                                        |  33 +-
- drivers/platform/Kconfig                           |   2 +
- drivers/platform/Makefile                          |   1 +
- drivers/platform/arm64/Kconfig                     |   5 +-
- drivers/platform/arm64/huawei-gaokun-ec.c          |   2 +
- drivers/platform/arm64/lenovo-thinkpad-t14s.c      |   8 +
- .../platform/arm64/lenovo-yoga-slim7x-gen11-ec.c   |  46 ++
- drivers/platform/asus/Kconfig                      | 160 +++++
- drivers/platform/asus/Makefile                     |  14 +
- drivers/platform/{x86 => asus}/asus-armoury.c      |  23 +-
- drivers/platform/{x86 => asus}/asus-armoury.h      | 133 +++-
- drivers/platform/{x86 => asus}/asus-laptop.c       |   3 +-
- drivers/platform/{x86 => asus}/asus-nb-wmi.c       |  44 ++
- drivers/platform/{x86 => asus}/asus-tf103c-dock.c  |   0
- drivers/platform/{x86 => asus}/asus-wireless.c     |   0
- drivers/platform/{x86 => asus}/asus-wmi.c          | 142 ++--
- drivers/platform/{x86 => asus}/asus-wmi.h          |   3 +
- drivers/platform/{x86 => asus}/eeepc-laptop.c      |   2 +-
- drivers/platform/{x86 => asus}/eeepc-wmi.c         |   0
- drivers/platform/mellanox/mlxreg-io.c              |  51 +-
- drivers/platform/surface/aggregator/controller.c   |  16 +-
- .../platform/surface/aggregator/ssh_packet_layer.c |   6 +-
- drivers/platform/surface/aggregator/trace.h        |  39 +-
- .../platform/surface/surface_aggregator_registry.c |   9 +-
- drivers/platform/x86/Kconfig                       | 204 ++----
- drivers/platform/x86/Makefile                      |  16 +-
- drivers/platform/x86/acer-wmi-battery.c            |  62 +-
- drivers/platform/x86/acer-wmi.c                    |  64 ++
- drivers/platform/x86/amd/hfi/hfi.c                 |   4 +-
- drivers/platform/x86/amd/hsmp/hsmp.c               |  10 +
- drivers/platform/x86/amd/pmc/mp1_stb.c             |   2 +-
- drivers/platform/x86/amd/pmc/mp2_stb.c             |   4 +-
- drivers/platform/x86/amd/pmc/pmc-quirks.c          |  34 +
- drivers/platform/x86/amd/pmc/pmc.c                 |  11 +-
- drivers/platform/x86/amd/pmf/Kconfig               |   1 +
- drivers/platform/x86/amd/pmf/acpi.c                | 102 +--
- drivers/platform/x86/amd/pmf/core.c                |  41 +-
- drivers/platform/x86/amd/pmf/metrics.c             |  26 +-
- drivers/platform/x86/amd/pmf/pmf.h                 | 327 ++++++++-
- drivers/platform/x86/amd/pmf/spc.c                 | 212 ++++++
- drivers/platform/x86/amd/pmf/sps.c                 | 194 ++++-
- drivers/platform/x86/amd/pmf/tee-if.c              | 260 ++++++-
- drivers/platform/x86/amd/pmf/util.c                |  95 ++-
- drivers/platform/x86/amd/wbrf.c                    |  73 +-
- drivers/platform/x86/apple-gmux.c                  |  45 +-
- drivers/platform/x86/ayaneo-ec.c                   |  24 +-
- drivers/platform/x86/bitland-mifs-wmi.c            | 582 +++++++++++----
- drivers/platform/x86/dell/Kconfig                  |   2 +
- drivers/platform/x86/dell/dell-laptop.c            |  50 +-
- drivers/platform/x86/dell/dell-lis3lv02d.c         |   1 +
- drivers/platform/x86/dell/dell-smbios-base.c       |   7 +-
- drivers/platform/x86/dell/dell-smo8800-ids.h       |   2 +-
- drivers/platform/x86/dell/dell-uart-backlight.c    |  56 +-
- .../x86/dell/dell-wmi-sysman/dell-wmi-sysman.h     |   2 +-
- .../x86/dell/dell-wmi-sysman/enum-attributes.c     |  25 +-
- .../x86/dell/dell-wmi-sysman/int-attributes.c      |  20 +-
- .../x86/dell/dell-wmi-sysman/passobj-attributes.c  |   5 +-
- .../x86/dell/dell-wmi-sysman/string-attributes.c   |  25 +-
- drivers/platform/x86/dell/dell-wmi-sysman/sysman.c |  18 +-
- drivers/platform/x86/emdoor-intel-wmi.c            | 549 ++++++++++++++
- drivers/platform/x86/hdaps.c                       |   2 +
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.c       |  12 +-
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.h       |  41 +-
- .../x86/hp/hp-bioscfg/passwdobj-attributes.c       |  32 +-
- .../platform/x86/hp/hp-bioscfg/spmobj-attributes.c |  11 +-
- .../x86/hp/hp-bioscfg/surestart-attributes.c       |  17 +-
- drivers/platform/x86/hp/hp-wmi.c                   | 152 +++-
- drivers/platform/x86/hp/hp_accel.c                 |   1 +
- drivers/platform/x86/huawei-wmi.c                  |  75 +-
- drivers/platform/x86/intel/hid.c                   |  13 +
- drivers/platform/x86/intel/int1092/intel_sar.h     |   9 +-
- drivers/platform/x86/intel/plr_tpmi.c              |  31 +-
- drivers/platform/x86/intel/pmc/arl.c               |  24 +-
- drivers/platform/x86/intel/pmc/core.c              |  28 +-
- drivers/platform/x86/intel/pmc/core.h              |   1 +
- drivers/platform/x86/intel/pmc/lnl.c               |  12 +-
- drivers/platform/x86/intel/pmc/mtl.c               |  12 +-
- drivers/platform/x86/intel/pmc/nvl.c               |  16 +-
- drivers/platform/x86/intel/pmc/spt.c               |   1 +
- drivers/platform/x86/intel/pmc/wcl.c               |  12 +-
- drivers/platform/x86/intel/pmt/crashlog.c          | 149 +++-
- .../x86/intel/speed_select_if/isst_if_common.c     |   9 +-
- drivers/platform/x86/intel/tpmi_power_domains.c    |  22 +-
- drivers/platform/x86/intel/tpmi_power_domains.h    |   2 +
- .../uncore-frequency/uncore-frequency-common.c     |  21 +-
- .../intel/uncore-frequency/uncore-frequency-tpmi.c |   3 +-
- drivers/platform/x86/intel_ips.c                   |   2 +-
- drivers/platform/x86/intel_scu_ipcutil.c           |   1 +
- drivers/platform/x86/lenovo/Kconfig                |   7 +
- drivers/platform/x86/lenovo/ideapad-laptop.c       | 797 +++++++++++++++++----
- drivers/platform/x86/lenovo/ideapad-laptop.h       |   9 +
- drivers/platform/x86/lenovo/thinkpad_acpi.c        | 489 ++++++++-----
- drivers/platform/x86/lenovo/wmi-events.c           |  38 +-
- drivers/platform/x86/lenovo/wmi-events.h           |   1 +
- drivers/platform/x86/lenovo/wmi-other.c            | 647 ++++++++---------
- drivers/platform/x86/lenovo/ymc.c                  | 118 +--
- .../x86/lenovo/yoga-tab2-pro-1380-fastcharger.c    |  14 +-
- drivers/platform/x86/lenovo/yogabook.c             |  22 +-
- drivers/platform/x86/lg-laptop.c                   |  42 +-
- drivers/platform/x86/msi-ec.c                      |   1 +
- drivers/platform/x86/nvidia-wmi-ec-backlight.c     |  39 +-
- drivers/platform/x86/oxpec.c                       |   9 +-
- drivers/platform/x86/panasonic-laptop.c            |   2 +
- drivers/platform/x86/redmi-wmi.c                   | 154 ----
- drivers/platform/x86/samsung-galaxybook.c          |  48 ++
- drivers/platform/x86/sony-laptop.c                 |   3 +
- drivers/platform/x86/synology-x86.c                | 200 ++++++
- drivers/platform/x86/toshiba_acpi.c                |   1 +
- drivers/platform/x86/touchscreen_dmi.c             |  23 +
- drivers/platform/x86/tuxedo/nb04/wmi_ab.c          |   3 +-
- drivers/platform/x86/uniwill/uniwill-acpi.c        | 321 ++++++---
- drivers/platform/x86/uniwill/uniwill-wmi.c         |  17 +-
- drivers/platform/x86/wireless-hotkey.c             |  80 ++-
- drivers/platform/x86/x86-android-tablets/core.c    |  12 +-
- drivers/platform/x86/x86-android-tablets/lenovo.c  |   2 +-
- .../x86/x86-android-tablets/vexia_atla10_ec.c      |   4 +-
- drivers/platform/x86/xiaomi-wmi-keys.c             | 134 ++++
- drivers/power/supply/power_supply_core.c           |  29 +-
- include/linux/platform_data/x86/asus-wmi.h         |   1 +
- include/linux/power_supply.h                       |   3 +-
- include/uapi/linux/amd-pmf.h                       |   3 +
- include/uapi/linux/isst_if.h                       |   2 -
- lib/string.c                                       |   1 +
- tools/platform/x86/amd/test-pmf.c                  |  15 +-
- tools/wmi/dell-smbios-example.c                    |  20 +-
- 131 files changed, 6153 insertions(+), 1842 deletions(-)
- create mode 100644 Documentation/ABI/testing/sysfs-bus-wmi-devices-emdoor-ewmi
- create mode 100644 drivers/platform/asus/Kconfig
- create mode 100644 drivers/platform/asus/Makefile
- rename drivers/platform/{x86 => asus}/asus-armoury.c (98%)
- rename drivers/platform/{x86 => asus}/asus-armoury.h (95%)
- rename drivers/platform/{x86 => asus}/asus-laptop.c (99%)
- rename drivers/platform/{x86 => asus}/asus-nb-wmi.c (94%)
- rename drivers/platform/{x86 => asus}/asus-tf103c-dock.c (100%)
- rename drivers/platform/{x86 => asus}/asus-wireless.c (100%)
- rename drivers/platform/{x86 => asus}/asus-wmi.c (97%)
- rename drivers/platform/{x86 => asus}/asus-wmi.h (97%)
- rename drivers/platform/{x86 => asus}/eeepc-laptop.c (99%)
- rename drivers/platform/{x86 => asus}/eeepc-wmi.c (100%)
- create mode 100644 drivers/platform/x86/emdoor-intel-wmi.c
- delete mode 100644 drivers/platform/x86/redmi-wmi.c
- create mode 100644 drivers/platform/x86/synology-x86.c
- create mode 100644 drivers/platform/x86/xiaomi-wmi-keys.c
