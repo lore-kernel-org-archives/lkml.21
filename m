@@ -1,100 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.135
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797923258;
-	b=PJ/Rwv1H3C3/ECcMa0iXR4xIBeEJ1ShLPLFvFn7qd/WCo++oJP+v8GWUsrzs0BPTWqmC
-	 RdmrYudHeZNSsAmC3Lje2yjBno83+BYPViiTt3g2onrISnbjwCo/xJOZUrNj9NMi1TPua
-	 /PCSz3SMAoam2WGdeN4RlMUg+wwvNtD/QTFnoutEdOwVJSstK2VH19IudkcUkHtn6BMEi
-	 RFx9+kJ3o0Fl+akqrC9KmFz626/SoWqQIJBwOaKxKBZjaTbdxc0YREFBUbkZLCt1kOGVG
-	 AKswpBYD+SWPW3T9Ky2AJIHWsdZvUZ8EGqqeMoDwatNf80mueYo9SDDhwmmWo4LEguA==
+	t=1797923282;
+	b=oqPIyFbx/F+XiPTG2MMXuuQVwXng6uXWYxAX6Be47odJWzxvYARmWjQZnZqoRrj7JZB1
+	 ZJuPn9+3OW4/hXkO3f3c68pQRvLvCAHA4CvEFb1ddUKRV/7lV6URsIImhsgXQzKd428bb
+	 28RbB7bJe3uJBMpHCFPaWZ6Nyqlbp3LOYHnX+fMhL86e30lyfOK37bEqRXuzKI2n2J4h9
+	 tuH1yRE2Vs9wXwuqP5WOSMx9cgZh6jFDXhKjywTlqH3oKueO58kqh3190AskT+BxNwrTO
+	 NjVG6pnMEg1/ZB/q+832o3QQtaP7/IDL3oKyHPOtr82H2SOFgJqggKUL4IkzDqXwIFg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797923258;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=7VCgnSIvc5lz/OtBwAWjnFsF0mxH96h7uOtEwwOneoM=;
-	b=HpzVNSEiJwNG01ds2VM3oX2CArQSxzWdJqncbyt+g3BrT2xgh006bker3wdJhRru01BB
-	 tsIK1SPzWsAuTncaLWW1CenaoFsUngtV2BeyOwj8Kac8Dc3xWDYWg6RcpIqN8n7Mo+k7k
-	 mtwgolamYsaWRJ4vWMJyQAbGKB0M2alacLxyZ/eHd32LEUeESnwEUc6wsY9kRTl5Evh28
-	 5r/xCgsjbrvVbpVv69JtP81i8hdpZoX9l826VxMKA1rPc9JhJVIJ++vLoivOX8SuyNa4D
-	 wwbfJKHG+ttuuNJXW0k300wE0pFX029m0BSUQRl9rMERbAFylJ4wLakLjVLCmqMuosA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797923282;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:CC:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=6XtEaK5CSX38t5UB9kBCw8mCAUgAUltlcrFF6VrQPdQ=;
+	b=hNmtrbZ7ZEtmXoaYckypJF81iWL2cMg50mtEu6kOJEhDDg0mEvfHkAXh4HGnJz+nfe14
+	 EDrOcXpHsG0S8GlnvcaNE20nZtDejB+vQQ92TBIZ9uLlG4yK4o65b/4SJpqY1/6I9wc8P
+	 XFfbZgaxMQrh0tojIR7iXEq7aaNlzxyvdczAGJdO7Dip3rPPmE4xtNFqiLPaZ3jqO/+GV
+	 jV8Q6rFn/yfxuT0NsLHckzzFWUgFPTUbKaKnD2SYpUW+WZYt9xTf7fJwRCfoQK5iEktAz
+	 oOAE24SkToH/VPMo2NIMjCMJUhgc2ba7PH1pa6iv2U5SYLRnOf1oaOf0AFB5ndIZMnw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p6NXGxTb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.135
-Received: from mail-yx2-f7.google.com (mail-yx2-f7.google.com [74.125.224.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ti.com;
+	spf=pass smtp.mailfrom=ti.com;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=QaU2k2X2;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=hT9VLfdE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88344606A33C
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:07:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88344606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F40EC606A333;
+	Tue, 22 Dec 2026 07:08:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F40EC606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p6NXGxTb
-Received: by mail-yx2-f7.google.com with SMTP id 00721157ae682-8b7eaa6aad2so1638007b3.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:07:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797923256; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jZdg1KTRQnrNr727LGPwCNkNXs6YcVQERhIBxseYQAT3fgRmXfN9KyrN9L7bmTjxf0
-         ZxnnFeUQkG7cUliDzR2oRdM1tTT4GMvc1t4tjEdrmBGHwuerlKvILcu6k0ElsESjjepE
-         gQrz3+hUbyljbqjg4vjovRhbWjTXlcVyYLks0DueYEfLQa7Xk+fMKm8q852Qu/pXR4SY
-         SiE/Gx92LRqzClSxtBwviEb3q154wqBCxRE+DbQq5+rUoRA0Bb4HL8+U8rmbdFUcJMSa
-         yzbvN0+5dDZOMzS3vTKPVuosCjFmM2HEkuWZ65hIk0xK5xez026pZ5lKeeM5PjQJX9M9
-         y9Cg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=7VCgnSIvc5lz/OtBwAWjnFsF0mxH96h7uOtEwwOneoM=;
-        fh=TQvJSKG0tB2exGbqRw5EHrV+rUtRxs/Mc4ln3P1cpcg=;
-        b=EZUJMCF0y5uUk2GXHQRrghN6xFVigR2fzG+vGsk79t/pfMsKvpijgDgWOvMK/wDtE+
-         eiXM7I+cct3unU/oqi/Q/7h9W/9ML8W0ruaXD/N2gnmLA5I+6tROj3nAcZDRoh2Q+iRR
-         /P2sM8uGiECbHV2awjq4vpVVbnbLjDM+FOohhMRjYGVmfJO02d1o0cuqHFjvWtxYxwqE
-         ea3jZ6+SLi+kt5e3kLq7fQhUaoRZsBb9E+zDlJfZttc6jvl0lTpEg9ftUMTeolYOLKU9
-         VymfHjdNdxZczLtqWXiDr9JRtzeEhm1K2XSgJT2Xgs7wJbrLihng6im9y8mzBZwjmVKW
-         Id+A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=QaU2k2X2;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=hT9VLfdE
+Received: from pps.filterd (m0380145.ppops.net [127.0.0.1])
+	by m0380145.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BM5Um722768019;
+	Tue, 22 Dec 2026 01:07:33 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=6XtEaK5CSX38t5UB9kBCw8mCAUgAUltlcrFF6VrQP
+	dQ=; b=QaU2k2X2DGpSISjP/Md9odgBr6Q4Mssfx5OkO7pRp6x1Vpb+4JujAGxZc
+	3uFgsXac0Zo5sJJo7JMuW7WRlx2njssPLYqxgkG7Zl7PFVh7DGl7hLma6A2FAGUc
+	CuzKZ1xfF+W+DN31Gy7ynwWBd3Bh70eLLwkf2FN13TR4MGKotS48r2RHhz6CNKEf
+	LcDo93/IfQ8Ffvize5RirR1NTg2tNdaW+HypXfTbvIT13Mceo4wMNijFyek8nOZ3
+	7bYW23hUAkp68YkaAJR+j1V1jDjXezfZJkw1BdUOx759GoFA4YV/cFa6u7bT4qUR
+	m1Eyq6fjxJUuWGWkqYpkIu3QO6Yeg==
+Received: from sn4pr0501cu005.outbound.protection.outlook.com (mail-southcentralusazon11011064.outbound.protection.outlook.com [40.93.194.64])
+	by m0380145.ppops.net (PPS) with ESMTPS id 4jq1bvnvn4-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 22 Dec 2026 01:07:33 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hn0nLPvzGie7o6JJKFeYzl2SJAU1bz0eTIpz8hW+cr8GSvIbXzuZicsQ9FRRRq28RXmnw8xW3oEfsHwEPQpYAJWQEx22jynplNAXTtPlb1hKZo6r9toYwUnnsnRA1axEU9Cf7/vvKEloQ0+2drmfawDOf5WPjybHcgIpm+VZTPkl4qVCxhOyD7y/FyvEZuW0tX/KKOoaC5anoqnyensWCMAiBhtYM68FxU1zwaGp9ivxjhzhfzNG1tOmg4n3xalYdQqh8DjFZakZqVPUHWYCrWW8xblXRZKPlNEGCQ6vwcdNKzHhQMqN1kzM6dTZDsK14oiSBIaTLeg/2pOZZn45RA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6XtEaK5CSX38t5UB9kBCw8mCAUgAUltlcrFF6VrQPdQ=;
+ b=oOhq694sMSGlAg9y0wqq0naW93UtTUdWTykBKbjpEqyXr3YUZY7Cg5I8r+b2EvmXOSKOftBknzZkh/rdPUh5TQr/lNDnn+BsqzCCs0a2VQL4HQxpdcMNigW37pTHIJNvMt53LCGBecxktcXzC1IZGd2Eg2bfA5Ood4m9LvQTRy1NnI2jjgkb9P6PTcO5nOZ78+OihJmmoRseVDF1GVuNjI0kzZoorJcWBfNyMEMnOcJonrC6sUx33Exnp/GyqyPu19Y97tYll969uyprFiVqNHsB7g47p1dUxqHzHQ2OW6REPsFRKano7aexdki26zFITq/u0YWc7+yMArM5w7TF9g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.21.194) smtp.rcpttodomain=kernel.org smtp.mailfrom=ti.com; dmarc=pass
+ (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
+ (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797923256; x=1798528056; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7VCgnSIvc5lz/OtBwAWjnFsF0mxH96h7uOtEwwOneoM=;
-        b=p6NXGxTbZjz7WE+yGdi0nHyQCLG4DeZ8x8wtScuhclwbuZvwbpoV80U7UZUmDFzMtw
-         KESw1/nO1fRhxSIjlcKsR+Ss34Wnbb10Dv0hzUeuJffBUw/Fy861NqBgACXP+uNSVdmV
-         6MSJjL1c5o4Kf3hc7iCi3jdEnKE59serUva6WvAUetH1KCSBtoGGhJ6TdKnqpN5ySENV
-         5WehqsRcT6G+jcKaKYCUc+du87Xld0duxA8P05aNM0TpXYI7pjUL3NWcLKx79n8iQxhT
-         3QG5LD4VVAIlLcbqIoJsnREliVE6BRgL1+r4v7cXJ3nZkDx+MMYipVuiPOgptOMgLS2h
-         PxVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797923256; x=1798528056;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7VCgnSIvc5lz/OtBwAWjnFsF0mxH96h7uOtEwwOneoM=;
-        b=V2c+Bmyg56Acz4L02Fkn+7pS1srIF0cH8vne4oucmngZq/fQB9UUUoq0IPIroqNG1q
-         a7p6aXH/7dMznI1j47Vdq5YT2WMhy9IJ2PZgFoEcuoHs56w/+zC6XDkXBpn0FTFh5F1x
-         4wAYwLTxwfthYc2W2pOrvT0c2EUQHjKB5DJAjkya6WCkmepssIc1BQyhtR+8hj9XYIQi
-         MkDbr36vsT8FF36hyk2xQ8XwouZDK3p1RBNtsE+AkLNn2WjuHTA1sHN3YvQ0Zo25EmhT
-         Wxy++5jS43BQUA6hbyrJ75Ck/7/IaOXUl720N1ttgkhR4snWzc+PVI/IgH4YpiLT6Dmc
-         /97g==
-X-Forwarded-Encrypted: i=1; AL+hErE+bjImTJjZmsdPFKG/QNw/FABbDwC86KZdyuqHgxgchJLoyqU7CbSiZBo1K8XB2DK+k/P3jQuRqppv4i8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFzp3iQSj9m0QY0mfnrnzCbixe/rEj19d5uSsBoy7SwJG4WMv8v
-	8evaGNVKOTCC+wMUcZ9BLkqv2ZGuR3Dh0HBRaFdGBOdpu0hbUGenjWCq1y8iVscB87crC24LNl5
-	/yuDXdDeVpjXKAwPR3bhYFYQzVYJmk4k=
-X-Gm-Gg: AZFdTZd6ASZH+nKmR6pXsSk9Onc4bL7jBTM2IgYrb8GlJLaygAlMkCg8nOIGJwQNBAP
-	62SP4fdcNYDScJjBPlGZvlRKUnOLWBC9j9gNaqHjXU7VEgWEuyqDGv0pZ2PFAJMMlAvv1/7HJTM
-	ytWwgWqYsq/KFFb9tT+bZ/L2b/uJtdVpB0mICLcpK1MIgcgxdw9ezo/5Koy/CRPvbwq91ATw9T5
-	+rSbZ3osvo2IFQmKWx9o5uU++gMk6ML1LsLFKxz+/tj899pge9aLZjTRF+zoRS5FALesQ31CeKq
-	XrrFY7R7z/mYVZEsRGkPjHcazJr5vuiD7emarVyY48tUYYSLRVl89TvOEVpQN+8x/5Xe/jPj9wu
-	ROIxov8gqS5rDgq9NlYcSgxhtYPcmotdVeaAWOAwwPFcmUwztb8d3aB3Xy1kp
-X-Received: by 2002:a05:690c:a65c:b0:8b5:3578:f44a with SMTP id
- 00721157ae682-8b91920a95bmr2469187b3.37.1797923256328; Mon, 21 Dec 2026
- 23:07:36 -0800 (PST)
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6XtEaK5CSX38t5UB9kBCw8mCAUgAUltlcrFF6VrQPdQ=;
+ b=hT9VLfdECdvqf3OcMtAx3/LUTd4gUA1EyMQq7JRHtjDVXmGKhmTV2fefMl6uzmKGvc9FKAZcgFBjC0pZpGJjpBfLWhRy3evPVBbDrXWvtISSVo548GeiCWja55AktGSkHPAsnM/+GFtiQAfgbn/XUcTfVRcCB0US2acOcmdw1ic=
+Received: from BN1PR13CA0017.namprd13.prod.outlook.com (2603:10b6:408:e2::22)
+ by SJ0PR10MB4464.namprd10.prod.outlook.com (2603:10b6:a03:2d0::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 07:07:29 +0000
+Received: from BN3PEPF00022BD4.namprd03.prod.outlook.com
+ (2603:10b6:408:e2:cafe::5c) by BN1PR13CA0017.outlook.office365.com
+ (2603:10b6:408:e2::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.8 via Frontend Transport; Tue, 22
+ Dec 2026 07:07:28 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
+Received: from flwvzet200.ext.ti.com (198.47.21.194) by
+ BN3PEPF00022BD4.mail.protection.outlook.com (10.167.248.102) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Tue, 22 Dec 2026 07:07:26 +0000
+Received: from DFLE205.ent.ti.com (10.64.6.63) by flwvzet200.ext.ti.com
+ (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 22 Dec
+ 2026 01:06:50 -0600
+Received: from DFLE206.ent.ti.com (10.64.6.64) by DFLE205.ent.ti.com
+ (10.64.6.63) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 22 Dec
+ 2026 01:06:49 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE206.ent.ti.com
+ (10.64.6.64) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Tue, 22 Dec 2026 01:06:49 -0600
+Received: from [10.24.50.21] (santhoshkumark.dhcp.ti.com [10.24.50.21])
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BM76ieK3527556;
+	Tue, 22 Dec 2026 01:06:44 -0600
+Message-ID: <d74f3c4c-726d-4192-b4d8-60f42365c05b@ti.com>
+Date: Tue, 22 Dec 2026 12:36:43 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,759 +133,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219044318.3905191-1-l1za0.sec@gmail.com> <20261219061005.GC989762@ZenIV>
- <20261219102809.1340911-1-l1za0.sec@gmail.com> <CAAwbnpdhhv4yr74P6QoK1qFj4mabe8T3EPRof9Rp1N08GyUDNg@mail.gmail.com>
-In-Reply-To: <CAAwbnpdhhv4yr74P6QoK1qFj4mabe8T3EPRof9Rp1N08GyUDNg@mail.gmail.com>
-From: Li Zao <l1za0.sec@gmail.com>
-Date: Tue, 22 Dec 2026 15:07:25 +0800
-X-Gm-Features: Aa3M54rfvWVRVm3etmS5nOoGE1KBVKc7G1Ot5ZpAM-KV_x8hilCj3vXkFOlYeBk
-Message-ID: <CAAwbnpfgpM1rVRJtNCrmBfWGN2DZEN1EB7w3MAy_YEwqbq3Q1Q@mail.gmail.com>
-Subject: Re: [PATCH v2] fs: defer filesystem inode freeing after
- initialization failure
-To: viro@zeniv.linux.org.uk
-Cc: brauner@kernel.org, jack@suse.cz, rostedt@goodmis.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v11 08/19] spi: cadence-quadspi: add PHY tuning support
+To: Mark Brown <broonie@kernel.org>
+CC: <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+        <miquel.raynal@bootlin.com>, <richard@nod.at>, <vigneshr@ti.com>,
+        <pratyush@kernel.org>, <mwalle@kernel.org>,
+        <takahiro.kuwano@infineon.com>, <linux-spi@vger.kernel.org>,
+        <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        <linux-mtd@lists.infradead.org>, <praneeth@ti.com>,
+        <sebin.francis@ti.com>, <u-kumar1@ti.com>,
+        <srikanth.boyapally@amd.com>, <m-shah@ti.com>, <s-k6@ti.com>
+References: <20261105105832.2134313-1-s-k6@ti.com>
+ <20261105105832.2134313-9-s-k6@ti.com>
+ <179476934046.140154.1891166104571142429.b4-review@b4>
+Content-Language: en-US
+From: Santhosh Kumar K <s-k6@ti.com>
+In-Reply-To: <179476934046.140154.1891166104571142429.b4-review@b4>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BD4:EE_|SJ0PR10MB4464:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2368849c-31a2-4634-19a7-08df5ffa3c70
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|1800799024|36860700016|23010399003|82310400026|22082099003|18002099003|10067099003|261021123027099003|261021121427099003|261009223027099003|261022105027099003|261028144727099003|261102123227099003|261026121527099003|261026140227099003|6133799003|56012099006|4143699003|5023799004;
+X-Microsoft-Antispam-Message-Info:
+	9zvsiPOd9j0SbhJZhHalKO2JHRmgTpP+FRFUMOajX6feuivIyONCkLWPUgP5CtDgidkVNZ4rlgAOBUUlRSdOE6Aoxb2iWD9B5Bp0Z7ZGEMnLn8WLOnlzLGVCSbYMbmosMwf3nJD6hsHcfkIa9XyHXNmWQBS+WCt4dDFsEll6J8mxBePLsEu8DHUp9ot2HQXiTQT5Ki743zgKcWnU+ih4SceH5QGdLRuP3O/2tlFpqfJqWLMYb/B3V3nElO/Kk6n3t32OfBof6qSGYyjrPM62HAQDZ6g22G2Xiu5lTyYta1Zw2EadnDW7w3RMdk34n8CS51bvWJiVoDt4cRYRspQ1ejETazmZpfI9GeKwHFLPPVryw0DLCftDxV5L3l9z8cOmxm4Cl96zB7VvfQUUYiFOFUib1vKjg/JWFCUuCFGNFGpe3ZIpm7vFkbTkSOnbfoBs0AHUp4Ehv9Gceo6ZKA4NB693m1AyspPjszcvnx7OkNx1GWEA6Jj9a2kz0ODKoz5siWBqni7fR20tHkxcPwABCOF3KPwjGsk6ybL5uyub9umXVmiPLjyObH5bvfAyspsYJTorkte9FPMMY/MWxI25A5Q2gUnAwnWUT5SaqVHnIut09g9dnyMfI4EBri20j7Xnnv4bzNTzoqReJO16vTbSvDVFPnaJnAgpiYn7gsOORTx/sthQeDqzDgCm3ZqVwoK9MvcVkGPTiNlW1Ua55CqIFQ==
+X-Forefront-Antispam-Report:
+	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(22082099003)(18002099003)(10067099003)(261021123027099003)(261021121427099003)(261009223027099003)(261022105027099003)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003)(6133799003)(56012099006)(4143699003)(5023799004);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	YBN2I+u5HLKLMB4WtL4UtW2twu0uy0GNxL/JWcwo+LzjZoQaJVFewmNi8MkKUNCsVMJL7+IiErqj8rocX9jjc4y/pEzguG2ysc1a5tv9/Qpb5bZhglegVeLNAPQ14P1CmeExyS4C8O9bzITetH1GwBZMr/ROGvUDCi1VcToabJ8TQiXaP+Rbd82vPJLTlxDJiqOe+nc5pCR7wxxiT6fM0v01OWT7Iz1e3+juJeCZrWAnhA3B4Rq/ckWhU/kP0jHq+x2YIWRcGidA4ur4imq0CSXeag6ja0WwTuIvdDVil4wuJq5U7LiC5xZwGaf7vPudstzE2mnvzRLmiyU+uODp5SY/aTLC6ZXkcN1Owy8Jd686RFqmdZzBB3KzDtAIpWLCB0uxdIRHB8qs1yS6hIs+bzBLyLQ02YJzgi5/O4mhyea0tfxXDQNjJ+CN61qNtnwx
+X-Exchange-RoutingPolicyChecked:
+	VPSnUcciYRSI2lcMoGCg54Ryhvh7VkvW2m0wF3hZkJl/1SPDU6ZnvzzhgMG/uuWhAydyhgYi9BmiaOz0z5bH0SmM23RaPnDJPVDMGg1P6mUG6wffPkUkDpbJN5a1oPWhYcX3JisG2u1krhnPiLJBT3PA2HpQ1f6xAN9Bz1AoOWy1YY5M+B5LEyIOA0urPurIesWPMbdkr02APAQ4le+BljeFIOPsHGnOR+mxLHjHDud227+z/SSWlgKX3TiPwPieFcHp8gWW4iqqNOc/aj6iihjcGOreacWLPcPJaBDxg9tazQbg+mk64iySze1NxLVfSJEI9ekIw81incIbfJXxZw==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 07:07:26.9106
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2368849c-31a2-4634-19a7-08df5ffa3c70
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN3PEPF00022BD4.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR10MB4464
+X-Proofpoint-ORIG-GUID: m7yBLrZdXiaSGD8XGt2Y3-y_e5vShnlR
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxNyBTYWx0ZWRfX1QddDKE0vcnL
+ EfrpYuQgwaf63nOC/4RejoqfIEgOzKS0JqXCEDf9Hp/m35uDgcJxfm0VMFCnfpyPNOkvapTXKKg
+ 3Tq+1DVlg/gOTyTPVZCHiuJo0VbOSDc=
+X-Proofpoint-GUID: m7yBLrZdXiaSGD8XGt2Y3-y_e5vShnlR
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxNyBTYWx0ZWRfX7DuGiWQcoAkv
+ KJjDWXSIwUwHKpt2oQckY/QyVqUlQ7jv/bX0i+uIufuBINfWEA+qJihsxPjJxhMZPvWVMeKnzwo
+ dNCv0HLpiI3hq30Sl2alrM09FaWQ130DjRLwqQw7qDJ8hodsOefom5o4a92SaScTdSXXfHrEKA5
+ sp6dP2tbqJ4hmQjZDlwXvHJ7k5iH2d/WT5sK3GLwuV4J1UzSTaQGrFgRaa3tiTJblNixSaLzGoE
+ AybjLgU1w2vXIi5rt1QLqQab0dWB41zbQIqfZHUE7pMevNMFsH8i1S/C6hDKf26LrNI8wuFYgw9
+ o+YFnIo07KXWIbas2JIxhhf5zboukgET3dujJSNcz6seethtZugr5sHts0p5INFp8owU7j5N7b1
+ IvhE4omycRrN02YRoJX1KuYaI5vBHcHtEqvaldC/09AfgBzrBBCqN3Itap5cm/k18Q/G+0dTMwr
+ fTHfxEEt6ln9U3UjzIw==
+X-Authority-Analysis: v=2.4 cv=CuMq4X4D c=1 sm=1 tr=0 ts=6b2a21b5 cx=c_pps
+ a=cAYAfY5XwGGlFG+HVYY7CQ==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
+ a=gO1vWkAQAl3rybz1DQOp:22 a=XhsTkPd36USV9i4dJOUA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_02,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 lowpriorityscore=0 clxscore=1015 suspectscore=0
+ malwarescore=0 priorityscore=1501 adultscore=0 phishscore=0 bulkscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612220017
+
+Hello Mark,
+
+On 16/11/26 00:32, Mark Brown wrote:
+>> The Cadence QSPI controller supports a delay-line PHY for high-speed
+>> operation. Without calibration the PHY is unused and read capture relies
+>> on a fixed delay, limiting throughput at frequencies above the base
+>> operating speed.
+> 
+>> +static int cqspi_am654_ospi_execute_tuning(struct spi_mem *mem,
+>> +					   struct spi_mem_op *read_op,
+>> +					   struct spi_mem_op *write_op)
+>> +{
+> 
+>> +	f_pdata->phy_read_op.max_freq = mem->spi->post_config_max_speed_hz;
+> 
+> Do we need to validate with the reference clock here?  AIUI in PHY mode
+> we bypass the divider we set in cqspi_configure() so we might be
+> overclocking things.  There's also an awful lot of Sashiko reports on
+> this, some of which looked plausible.
+
+Yes, correct: in PHY mode the flash runs at the ref clock regardless of
+the dividerm, so a post-config rate below the ref clock would be
+overshot, and nothing checks for that.
+
+execute_tuning() should refuse with -EOPNOTSUPP when the ref clock is
+above post_config_max_speed_hz, before any side effects. The opposite
+case can't happen, since the SPI core clamps post-config to the
+controller's max_speed_hz, which is the ref clock. I'll add this in v12.
 
-On Sun, Dec 20, 2026 at 3:30=E2=80=AFPM Li Zao <l1za0.sec@gmail.com> wrote:
->
-> On Sat, Dec 19, 2026 at 6:28=E2=80=AFPM Haocheng Yu <l1za0.sec@gmail.com>=
- wrote:
-> >
-> > A filesystem alloc_inode callback can publish its inode on an RCU
-> > protected list before inode_init_always() succeeds. For example, tracef=
-s
-> > adds the inode to tracefs_inodes, which remount traverses under RCU.
-> >
-> > If inode_init_always() fails, alloc_inode() calls the filesystem's
-> > destroy_inode callback to unlink the inode, but then invokes i_callback=
-()
-> > synchronously. The free_inode callback can therefore free the object
-> > while an RCU reader still holds it.
-> >
-> > Use call_rcu() unconditionally at the tail of this failure path, just a=
-s
-> > destroy_inode() does. This also defers generic inode freeing, avoiding =
-a
-> > special case on an already slow error path. Filesystems that handle
-> > freeing in destroy_inode without a free_inode callback still return ear=
-ly.
-> >
-> > Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-> > Fixes: 0b6743bd60a5 ("tracefs: Use generic inode RCU for synchronizing =
-freeing")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
-> > ---
-> > v2:
-> > - Use call_rcu() without testing ops->free_inode, as suggested by Al Vi=
-ro.
-> >   Keep the failure cleanup consistent with the tail of destroy_inode().
-> >
-> >  fs/inode.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/fs/inode.c b/fs/inode.c
-> > --- a/fs/inode.c
-> > +++ b/fs/inode.c
-> > @@ -349,7 +349,7 @@
-> >                                 return NULL;
-> >                 }
-> >                 inode->free_inode =3D ops->free_inode;
-> > -               i_callback(&inode->i_rcu);
-> > +               call_rcu(&inode->i_rcu, i_callback);
-> >                 return NULL;
-> >         }
-> >
-> >
-> > base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
-> > --
-> > 2.43.0
->
-> Please hold off on applying this patch for now. I need to properly reprod=
-uce
-> and verify the issue before resending it.
->
-> Sorry for the inconvenience.
+The issues reported by Sashiko will be fixed in v12 as well.
 
-Testing:
-Validated on Linux 7.4.0-rc7 at commit
-9e74372f2d5d53703018ea93805f0f3315399193 in a QEMU
-TCG x86_64 guest with KASAN, FAILSLAB, KPROBES, PREEMPT and the
-required debugging
-options enabled.
+> 
+>> @@ -1587,9 +3308,15 @@ static int cqspi_of_get_flash_pdata(struct platform_device *pdev,
+>>   		return -ENXIO;
+>>   	}
+>>   
+>> -	if (of_property_read_u32(np, "spi-max-frequency", &f_pdata->clk_rate)) {
+>> -		dev_err(&pdev->dev, "couldn't determine spi-max-frequency\n");
+>> -		return -ENXIO;
+> 
+> This is a bit surprising?
 
-The test uses failslab, restricted to lsm_inode_cache allocations in a
-thread creating tracefs instance
-directories, to make security_inode_alloc() fail with -ENOMEM after
-the inode has been published to
-tracefs_inodes. Concurrently, another thread repeatedly remounts
-tracefs with uid=3D/gid=3D options,
-traversing the list under RCU.
+It was intentional, but yeah, it doesn't belong in this series.
 
-To reliably expose the race, a test-only kprobe delays the reader by 2
-ms when it encounters an in-flight
-inode (i_ino =3D=3D 0). This only affects timing and does not modify
-kernel or list state. The probe also
-records whether the race window was reached.
+f_pdata->clk_rate is never read: the SPI core already parses
+spi-max-frequency into spi->max_speed_hz. Removing it also drops the
+driver's own requirement that the property be present, which is an
+unrelated change, and you're right to call out.
 
-Across ten fresh QEMU boots without the patch, every boot triggered a
-KASAN slab-use-after-free in
-tracefs_apply_options(). With the patch applied, twenty fresh boots
-produced no KASAN reports.
-The probe still observed in-flight inodes in every boot, and
-tracefs_destroy_inode() was still called on
-the failure path, confirming that the same execution path was
-exercised. The fix defers freeing through
-call_rcu(), keeping the inode alive until the RCU read-side critical
-section completes.
+I'll leave that code untouched here, and if the cleanup is wanted
+I'll send it separately. v12 won't include that hunk.
 
+> 
 
-=3D=3D=3D=3D=3D init.c =3D=3D=3D=3D=3D
+Thanks,
+Santhosh.
 
-#define _GNU_SOURCE
-#include <errno.h>
-#include <fcntl.h>
-#include <pthread.h>
-#include <sched.h>
-#include <stdarg.h>
-#include <stdatomic.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/klog.h>
-#include <sys/mount.h>
-#include <sys/prctl.h>
-#include <sys/reboot.h>
-#include <sys/stat.h>
-#include <sys/syscall.h>
-#include <sys/types.h>
-#include <time.h>
-#include <unistd.h>
 
-#ifndef ALLOC_THREADS
-#define ALLOC_THREADS 1
-#endif
-#ifndef READER_THREADS
-#define READER_THREADS 1
-#endif
-#ifndef ITER_PER_THREAD
-#define ITER_PER_THREAD 150
-#endif
-#ifndef ALLOC_CPU
-#define ALLOC_CPU 0
-#endif
-#ifndef READER_CPU
-#define READER_CPU 1
-#endif
-static atomic_int stop_flag;
-static atomic_long alloc_attempts;
-static atomic_long alloc_einval;
-static atomic_long alloc_enomem;
-static atomic_long alloc_success;
-static atomic_long alloc_other;
-static atomic_long remount_attempts;
-static atomic_long remount_ok;
-static atomic_long remount_fail;
-static atomic_int alloc_done;
-static atomic_int reader_done;
-
-struct thread_arg {
-long id;
-int cpu;
-};
-
-static long long now_ms(void);
-
-static void say(const char *format, ...)
-{
-char buffer[4096];
-va_list args;
-int length;
-
-va_start(args, format);
-length =3D vsnprintf(buffer, sizeof(buffer), format, args);
-va_end(args);
-if (length <=3D 0)
-return;
-if ((size_t)length >=3D sizeof(buffer))
-length =3D (int)sizeof(buffer) - 1;
-(void)write(STDOUT_FILENO, buffer, (size_t)length);
-}
-
-static int write_text(const char *path, const char *text)
-{
-int fd =3D open(path, O_WRONLY | O_CLOEXEC);
-ssize_t length =3D (ssize_t)strlen(text);
-int saved;
-
-if (fd < 0) {
-say("WRITE_OPEN_FAILED path=3D%s errno=3D%d\n", path, errno);
-return -1;
-}
-errno =3D 0;
-if (write(fd, text, (size_t)length) !=3D length) {
-saved =3D errno;
-say("WRITE_FAILED path=3D%s errno=3D%d\n", path, saved);
-close(fd);
-return -1;
-}
-close(fd);
-return 0;
-}
-
-static char *read_file(const char *path, size_t limit, size_t *length_out)
-{
-size_t capacity =3D 4096, used =3D 0;
-char *buffer =3D malloc(capacity + 1);
-int fd;
-
-if (!buffer)
-return NULL;
-fd =3D open(path, O_RDONLY | O_CLOEXEC);
-if (fd < 0) {
-say("READ_OPEN_FAILED path=3D%s errno=3D%d\n", path, errno);
-free(buffer);
-return NULL;
-}
-for (;;) {
-ssize_t got;
-
-if (used =3D=3D capacity) {
-char *grown;
-
-if (capacity >=3D limit)
-break;
-if (capacity * 2 > limit)
-capacity =3D limit;
-else
-capacity *=3D 2;
-grown =3D realloc(buffer, capacity + 1);
-if (!grown) {
-free(buffer);
-close(fd);
-return NULL;
-}
-buffer =3D grown;
-}
-got =3D read(fd, buffer + used, capacity - used);
-if (got < 0) {
-if (errno =3D=3D EINTR)
-continue;
-say("READ_FAILED path=3D%s errno=3D%d\n", path, errno);
-break;
-}
-if (got =3D=3D 0)
-break;
-used +=3D (size_t)got;
-}
-close(fd);
-buffer[used] =3D '\0';
-if (length_out)
-*length_out =3D used;
-return buffer;
-}
-
-static int count_substring(const char *haystack, const char *needle)
-{
-int count =3D 0;
-size_t needle_length =3D strlen(needle);
-
-if (!needle_length)
-return 0;
-while ((haystack =3D strstr(haystack, needle)) !=3D NULL) {
-count++;
-haystack +=3D needle_length;
-}
-return count;
-}
-
-static void mount_one(const char *source, const char *target, const char *t=
-ype)
-{
-int rc;
-
-(void)mkdir(target, 0755);
-errno =3D 0;
-rc =3D mount(source, target, type, 0, NULL);
-say("MOUNT type=3D%s target=3D%s rc=3D%d errno=3D%d\n", type, target, rc,
-   rc < 0 ? errno : 0);
-}
-
-static int load_module_file(const char *path)
-{
-int fd =3D open(path, O_RDONLY | O_CLOEXEC);
-int rc, saved;
-
-if (fd < 0) {
-say("PROBE_MODULE_OPEN_FAILED errno=3D%d\n", errno);
-return -1;
-}
-errno =3D 0;
-rc =3D (int)syscall(SYS_finit_module, fd, "", 0);
-saved =3D errno;
-close(fd);
-say("PROBE_MODULE_LOAD rc=3D%d errno=3D%d\n", rc,
-   rc < 0 ? saved : 0);
-return rc;
-}
-
-static unsigned long read_ulong_file(const char *path)
-{
-char *text =3D read_file(path, 4096, NULL);
-unsigned long value =3D 0;
-
-if (text) {
-value =3D strtoul(text, NULL, 10);
-free(text);
-}
-return value;
-}
-
-static int set_make_it_fail(void)
-{
-const char *path =3D "/proc/thread-self/make-it-fail";
-int fd =3D open(path, O_WRONLY | O_CLOEXEC);
-
-if (fd < 0)
-return -errno;
-if (write(fd, "1", 1) !=3D 1) {
-int saved =3D errno;
-
-close(fd);
-return -saved;
-}
-close(fd);
-return 0;
-}
-
-static void pin_cpu(int cpu)
-{
-cpu_set_t set;
-
-CPU_ZERO(&set);
-CPU_SET(cpu, &set);
-if (sched_setaffinity(0, sizeof(set), &set) !=3D 0)
-say("AFFINITY_FAILED cpu=3D%d errno=3D%d\n", cpu, errno);
-}
-
-static void *alloc_thread(void *arg)
-{
-struct thread_arg *t =3D arg;
-char path[128];
-long i;
-int fail_rc;
-
-(void)prctl(PR_SET_NAME, "inode-alloc");
-pin_cpu(t->cpu);
-fail_rc =3D set_make_it_fail();
-if (fail_rc !=3D 0)
-say("ALLOC_SET_MKFAIL_FAILED thread=3D%ld rc=3D%d\n", t->id,
-   fail_rc);
-for (i =3D 0; i < ITER_PER_THREAD; i++) {
-int rc, err;
-
-if (atomic_load_explicit(&stop_flag, memory_order_relaxed))
-break;
-snprintf(path, sizeof(path), "/t/instances/x%ld_%ld", t->id, i);
-errno =3D 0;
-rc =3D mkdir(path, 0755);
-err =3D errno;
-if (rc =3D=3D 0) {
-atomic_fetch_add_explicit(&alloc_success, 1,
- memory_order_relaxed);
-(void)rmdir(path);
-} else if (err =3D=3D EINVAL) {
-atomic_fetch_add_explicit(&alloc_einval, 1,
- memory_order_relaxed);
-} else if (err =3D=3D ENOMEM) {
-atomic_fetch_add_explicit(&alloc_enomem, 1,
- memory_order_relaxed);
-} else {
-long n =3D atomic_fetch_add_explicit(&alloc_other, 1,
-  memory_order_relaxed);
-if (n < 5)
-say("ALLOC_UNEXPECTED thread=3D%ld i=3D%ld errno=3D%d\n",
-   t->id, i, err);
-}
-atomic_fetch_add_explicit(&alloc_attempts, 1,
- memory_order_relaxed);
-}
-atomic_fetch_add_explicit(&alloc_done, 1, memory_order_relaxed);
-return NULL;
-}
-
-static void *reader_thread(void *arg)
-{
-struct thread_arg *t =3D arg;
-
-(void)prctl(PR_SET_NAME, "inode-reader");
-pin_cpu(t->cpu);
-
-while (!atomic_load_explicit(&stop_flag, memory_order_relaxed)) {
-int rc;
-
-errno =3D 0;
-rc =3D mount(NULL, "/t", NULL, MS_REMOUNT, "uid=3D1000,gid=3D1000");
-if (rc =3D=3D 0)
-atomic_fetch_add_explicit(&remount_ok, 1,
- memory_order_relaxed);
-else
-atomic_fetch_add_explicit(&remount_fail, 1,
- memory_order_relaxed);
-atomic_fetch_add_explicit(&remount_attempts, 1,
- memory_order_relaxed);
-}
-atomic_fetch_add_explicit(&reader_done, 1, memory_order_relaxed);
-return NULL;
-}
-
-static long long now_ms(void)
-{
-struct timespec ts;
-
-clock_gettime(CLOCK_MONOTONIC, &ts);
-return (long long)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
-}
-
-int main(void)
-{
-pthread_t alloc_t[ALLOC_THREADS], reader_t[READER_THREADS];
-struct thread_arg alloc_a[ALLOC_THREADS], reader_a[READER_THREADS];
-char *log;
-char *trace =3D NULL;
-size_t trace_len =3D 0;
-long long start_ms, first_start_ms, wait_elapsed_ms =3D 0;
-int i, kasan_seen =3D 0;
-long trace_in =3D 0, trace_written =3D 0;
-
-say("INODE_TEST_BEGIN\n");
-mount_one("proc", "/proc", "proc");
-mount_one("sysfs", "/sys", "sysfs");
-mount_one("debugfs", "/debug", "debugfs");
-mount_one("tracefs", "/t", "tracefs");
-
-        /* Only the lsm_inode_cache allocations of marked threads fail. */
-if (write_text("/debug/failslab/cache-filter", "1\n") ||
-   write_text("/debug/failslab/ignore-gfp-wait", "0\n") ||
-   write_text("/debug/failslab/task-filter", "1\n") ||
-   write_text("/debug/failslab/probability", "100\n") ||
-   write_text("/debug/failslab/interval", "1\n") ||
-   write_text("/debug/failslab/times", "-1\n") ||
-   write_text("/debug/failslab/verbose", "0\n") ||
-   write_text("/sys/kernel/slab/lsm_inode_cache/failslab", "1\n")) {
-say("SETUP_FAILED fault-injection configuration\n");
-goto out;
-}
-
-/* Record calls to the tracefs destroy_inode callback from alloc_inode. */
-write_text("/t/tracing_on", "0\n");
-write_text("/t/current_tracer", "nop\n");
-if (write_text("/t/set_ftrace_filter", "tracefs_alloc_inode\n") ||
-   write_text("/t/set_ftrace_filter", "tracefs_destroy_inode\n") ||
-   write_text("/t/current_tracer", "function\n") ||
-   write_text("/t/tracing_on", "1\n")) {
-say("SETUP_FAILED ftrace configuration\n");
-goto out;
-}
-
-if (load_module_file("/inode_window_probe.ko") !=3D 0) {
-say("SETUP_FAILED window probe module\n");
-goto out;
-}
-
-for (i =3D 0; i < READER_THREADS; i++) {
-reader_a[i].id =3D i;
-reader_a[i].cpu =3D READER_CPU;
-if (pthread_create(&reader_t[i], NULL, reader_thread,
-  &reader_a[i]) !=3D 0) {
-say("PTHREAD_CREATE_FAILED reader %d\n", i);
-goto out;
-}
-}
-/* Make sure the RCU-facing remount reader has entered its loop. */
-for (i =3D 0; i < 10000; i++) {
-if (atomic_load(&remount_attempts) > 0)
-break;
-usleep(100);
-}
-say("READER_STARTED attempts=3D%ld\n", atomic_load(&remount_attempts));
-
-start_ms =3D now_ms();
-for (i =3D 0; i < ALLOC_THREADS; i++) {
-alloc_a[i].id =3D i;
-alloc_a[i].cpu =3D ALLOC_CPU;
-if (pthread_create(&alloc_t[i], NULL, alloc_thread,
-  &alloc_a[i]) !=3D 0) {
-say("PTHREAD_CREATE_FAILED allocator %d\n", i);
-goto out;
-}
-}
-first_start_ms =3D now_ms();
-say("ALLOC_THREADS_SPAWNED=3D%d\n", ALLOC_THREADS);
-
-log =3D malloc(2 * 1024 * 1024 + 1);
-if (!log) {
-say("KLOG_MALLOC_FAILED\n");
-goto out;
-}
-while (atomic_load(&alloc_done) < ALLOC_THREADS) {
-int n;
-
-usleep(2000);
-n =3D klogctl(3, log, 2 * 1024 * 1024);
-if (n > 0) {
-log[n] =3D '\0';
-if (strstr(log, "BUG: KASAN") ||
-   strstr(log, "slab-use-after-free")) {
-kasan_seen =3D 1;
-break;
-}
-}
-if (now_ms() - first_start_ms > 60000) {
-say("WALL_LIMIT_REACHED\n");
-break;
-}
-}
-{
-long long waited_ms =3D now_ms() - first_start_ms;
-
-atomic_store(&stop_flag, 1);
-for (i =3D 0; i < 5000; i++) {
-if (atomic_load(&reader_done) >=3D READER_THREADS &&
-   atomic_load(&alloc_done) >=3D ALLOC_THREADS)
-break;
-usleep(1000);
-}
-wait_elapsed_ms =3D waited_ms;
-}
-/* Let the threaded printk console drain the KASAN report before
-* this thread writes its machine-readable summary to ttyS0. */
-sleep(3);
-
-trace =3D read_file("/t/trace", 8U * 1024U * 1024U, &trace_len);
-if (trace) {
-char *header =3D strstr(trace, "entries-in-buffer/entries-written:");
-
-if (header)
-(void)sscanf(header,
-    "entries-in-buffer/entries-written: %ld/%ld",
-    &trace_in, &trace_written);
-say("TRACE_BYTES=3D%zu\n", trace_len);
-say("TRACE_ENTRIES_IN_BUFFER=3D%ld\n", trace_in);
-say("TRACE_ENTRIES_WRITTEN=3D%ld\n", trace_written);
-say("TRACE_HAS_ALLOC_INODE=3D%d\n",
-   strstr(trace, "tracefs_alloc_inode") !=3D NULL);
-say("TRACE_HAS_DESTROY_INODE=3D%d\n",
-   strstr(trace, "tracefs_destroy_inode") !=3D NULL);
-say("TRACE_HAS_ALLOC_INODE_CALLER=3D%d\n",
-   strstr(trace, "tracefs_destroy_inode <-alloc_inode") !=3D NULL);
-}
-if (trace_len > 0)
-say("TRACE_DUMP_BEGIN\n%.*s\nTRACE_DUMP_END\n",
-   (int)(trace_len > 4000 ? 4000 : trace_len), trace);
-free(trace);
-
-{
-int n =3D klogctl(3, log, 2 * 1024 * 1024);
-
-if (n > 0) {
-log[n] =3D '\0';
-say("KLOG_BYTES=3D%d\n", n);
-say("KLOG_KASAN_BUGS=3D%d\n",
-   count_substring(log, "BUG: KASAN"));
-say("KLOG_UAF=3D%d\n",
-   count_substring(log, "use-after-free"));
-say("KLOG_TRACEFS_APPLY=3D%d\n",
-   count_substring(log, "tracefs_apply_options"));
-say("KLOG_EXYNOS_SET=3D%d\n",
-   count_substring(log, "tracefs_destroy_inode"));
-say("KLOG_FAULT_INJECTION=3D%d\n",
-   count_substring(log, "fault-injection"));
-}
-}
-free(log);
-
-say("ALLOC_THREADS=3D%d\n", ALLOC_THREADS);
-say("READER_THREADS=3D%d\n", READER_THREADS);
-say("ITER_PER_THREAD=3D%d\n", ITER_PER_THREAD);
-say("ALLOC_ATTEMPTS=3D%ld\n", atomic_load(&alloc_attempts));
-say("ALLOC_EINVAL=3D%ld\n", atomic_load(&alloc_einval));
-say("ALLOC_ENOMEM=3D%ld\n", atomic_load(&alloc_enomem));
-say("ALLOC_SUCCESS=3D%ld\n", atomic_load(&alloc_success));
-say("ALLOC_OTHER=3D%ld\n", atomic_load(&alloc_other));
-say("REMOUNT_ATTEMPTS=3D%ld\n", atomic_load(&remount_attempts));
-say("REMOUNT_OK=3D%ld\n", atomic_load(&remount_ok));
-say("REMOUNT_FAIL=3D%ld\n", atomic_load(&remount_fail));
-say("WAIT_ELAPSED_MS=3D%lld\n", wait_elapsed_ms);
-say("ELAPSED_MS=3D%lld\n", now_ms() - start_ms);
-say("KASAN_SEEN_BY_MONITOR=3D%d\n", kasan_seen);
-say("KPROBE_WINDOW_HITS=3D%lu\n",
-   read_ulong_file("/sys/module/inode_window_probe/parameters/window_hits")=
-);
-say("KPROBE_WINDOW_DELAYS=3D%lu\n",
-   read_ulong_file("/sys/module/inode_window_probe/parameters/window_delays=
-"));
-say("RESULT=3D%s\n", kasan_seen ? "KASAN_UAF" : "NO_KASAN");
-out:
-say("INODE_TEST_END\n");
-fflush(stdout);
-sync();
-(void)reboot(RB_POWER_OFF);
-for (;;)
-pause();
-return 0;
-}
-
-=3D=3D=3D=3D=3D inode_window_probe.c =3D=3D=3D=3D=3D
-
-/*
- * Timing-injection helper for the tracefs inode RCU probe.
- *
- * During tracefs remount, tracefs_apply_options() walks tracefs_inodes
- * under rcu_read_lock().  The probe is placed immediately after the loop
- * loads the next inode pointer.  If the pointer still refers to an inode
- * whose allocation is in progress (i_ino is cleared by inode_init_always()
- * and only assigned after successful allocation), the handler delays the
- * reader for a short interval.  This is a timing-only perturbation: it
- * does not modify list state, inode state, or any return value.
- */
-#include <linux/delay.h>
-#include <linux/fs.h>
-#include <linux/kernel.h>
-#include <linux/kprobes.h>
-#include <linux/module.h>
-
-#define WINDOW_SYMBOL "tracefs_apply_options.isra.0"
-#define WINDOW_OFFSET 0x301
-
-static unsigned long window_hits;
-static unsigned long window_delays;
-static unsigned int delay_us =3D 2000;
-
-module_param(window_hits, ulong, 0444);
-module_param(window_delays, ulong, 0444);
-module_param(delay_us, uint, 0444);
-
-static int window_pre_handler(struct kprobe *kp, struct pt_regs *regs)
-{
-struct inode *inode =3D (struct inode *)regs->bp;
-
-window_hits++;
-if (unlikely(READ_ONCE(inode->i_ino) =3D=3D 0)) {
-window_delays++;
-udelay(delay_us);
-}
-return 0;
-}
-
-static struct kprobe window_probe =3D {
-.symbol_name =3D WINDOW_SYMBOL,
-.offset =3D WINDOW_OFFSET,
-.pre_handler =3D window_pre_handler,
-};
-
-static int __init window_probe_init(void)
-{
-int ret =3D register_kprobe(&window_probe);
-
-pr_info("inode_window_probe: register_kprobe rc=3D%d addr=3D%px\n",
-ret, window_probe.addr);
-return ret;
-}
-
-static void __exit window_probe_exit(void)
-{
-unregister_kprobe(&window_probe);
-}
-
-module_init(window_probe_init);
-module_exit(window_probe_exit);
-MODULE_LICENSE("GPL");
-MODULE_DESCRIPTION("Timing-only probe at the tracefs inode RCU walk");
-
-=3D=3D=3D=3D=3D Kbuild =3D=3D=3D=3D=3D
-
-obj-m +=3D inode_window_probe.o
-
-=3D=3D=3D=3D=3D build.sh =3D=3D=3D=3D=3D
-
-#!/usr/bin/env bash
-# Build the static init, the timing-injection kprobe module and the initram=
-fs.
-set -euo pipefail
-
-here=3D$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-out=3D"$here/artifacts"
-stage=3D"$out/module-src"
-cc=3D${CC:-gcc}
-extra=3D${EXTRA_CFLAGS:-}
-kernel=3D${KERNEL_BUILD:?set KERNEL_BUILD to the prepared kernel build dire=
-ctory}
-
-mkdir -p "$out"
-# shellcheck disable=3DSC2086
-"$cc" -static -O2 -pthread -Wall -Wextra -Werror $extra -o "$out/init"
-"$here/init.c"
-file "$out/init"
-sha256sum "$out/init"
-
-rm -rf "$stage"
-mkdir -p "$stage"
-cp "$here/inode_window_probe.c" "$here/Kbuild" "$stage/"
-make -C "$kernel" M=3D"$stage" modules
-cp "$stage/inode_window_probe.ko" "$out/inode_window_probe.ko"
-sha256sum "$out/inode_window_probe.ko"
-
-root=3D"$out/initramfs-root"
-rm -rf "$root"
-mkdir -p "$root"
-cp "$out/init" "$root/init"
-cp "$out/inode_window_probe.ko" "$root/inode_window_probe.ko"
-chmod 0755 "$root/init"
-chmod 0644 "$root/inode_window_probe.ko"
-touch -d @0 "$root" "$root/init" "$root/inode_window_probe.ko"
-
-(
-cd "$root"
-find . -print0 | LC_ALL=3DC sort -z | cpio --null -o --format=3Dnewc --owne=
-r=3D0:0
-) | gzip -n -9 > "$out/initramfs.cpio.gz"
-sha256sum "$out/initramfs.cpio.gz"
-gzip -t "$out/initramfs.cpio.gz"
-rm -rf "$root"
-
-=3D=3D=3D=3D=3D run-qemu.sh =3D=3D=3D=3D=3D
-
-#!/usr/bin/env bash
-# Run one already-built kernel in a fresh networkless QEMU software guest.
-set -uo pipefail
-
-here=3D$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-kernel=3D${1:?missing bzImage}
-log=3D${2:?missing output log}
-extra=3D${3:-}
-limit=3D${QEMU_TIMEOUT_SECONDS:-90}
-
-mkdir -p "$(dirname -- "$log")"
-test -r "$kernel"
-test -r "$here/artifacts/initramfs.cpio.gz"
-
-set +e
-timeout --foreground --signal=3DTERM --kill-after=3D2s "${limit}s" \
-qemu-system-x86_64 \
--machine q35 -accel tcg -cpu max -m 1024M -smp 2 \
--kernel "$kernel" -initrd "$here/artifacts/initramfs.cpio.gz" \
--append "console=3DttyS0 rdinit=3D/init panic=3D1 loglevel=3D6 slab_nomerge=
- $extra" \
--display none -serial stdio -monitor none -no-reboot \
--nic none \
-</dev/null >"$log" 2>&1
-rc=3D$?
-set -e
-
-printf 'QEMU_EXIT=3D%s\n' "$rc" | tee -a "$log"
-exit "$rc"
