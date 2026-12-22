@@ -1,55 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797979605;
-	b=3phzPm4qzKEfU/xxaJXE2Sjjv0D0SMOqJ7tJUv+OZxkAFily06Oa53BY4cbV1F0Cg1Ls
-	 BpXsj7Zkif4Y2njsmiVi9QgJVDhj6xAU/G3GuLSQ5pESVaKui4OHbahHGHuwEQNUPXRF3
-	 Td6qsj9Kv47GsW9O5mlPKHWhRyQngCNu36+MUs6VGH9EHZq4iua9jsf3/SWBzsafzjzaj
-	 F0BO2Wz9TC9RmlHZ4FB6wAS6Ua+tpvlsQ0PbQTA1NOC4f7TYOUVQEc49ctiJvnHf85QQU
-	 M8AlBPb4L+uI1HE3Jyr6uV8U0jH6+GuAcvE9dfIoKIdIMxGnedXUBxVEg9DmF0xkDgQ==
+	t=1797979649;
+	b=fBvIj7F7GifHySf1VKfCGYTUio0C3ZqdByp/WbftKRcUJKyYLHnMt+HvB8BJ2iBbWirB
+	 N3LeobfSffAgBPLdcqZe//UvvT5ijoNeapiIed7FPihpvVb0y17wdtUlQw26bO9iqLnPu
+	 FSVlvOOZz0/AEb4GQLxKjG1UHCjihb0F82KaZ/+OV6hl8kEnCT4EsEhkVg3+ZsR2B74gP
+	 xRUW5OzpaB2kMf6iBuKRtq57H0B9GNMiSvqoNtJG1HyGmOAEDbi5X3zVde+UArxbob+HW
+	 uF6UBQfyV6+JJnFCyHiOs9IhqRGc/5AEqF8nP1btGySyM5gSlaQ31cmNsLOlnLp2aNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797979605;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=N7Y3HnGQaVKBzXpkzxX380scXPc8uC9681vmEX/7v6Y=;
-	b=wauTTOy75syb+JomtxZAKN2oJAmDEa3y8dngDGGSlHipN+jaQYQrD6mNtfB3J4/T6EkL
-	 2EN9BPJHM2HlHZI+SiicYk5xA8T/Q42UfaYv+5Jul4lE8PVy5oTtSFXEzxY7IIhRWE4A1
-	 LWsJKxStN0N98WisoDWrlWB9clCMuI4Z7aK5bGwdnKE3HbtHNwl5DPOhaTCdw3bHaf2yW
-	 QCXsrTvM6HyEOQhS8GYVSKeqCddQITuVPJlJZhjK/Kpc8ZX2PDR7AC258cmOG043QdafV
-	 4ph12F3du4rm3tWbdBx6DVa46RwnGeYwJCIe2ULXMCSSWEUDs82Cjbz7Oi/9BYVpscA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797979649;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=lE9v8Gej2gQtf9J8m6tShMavHaseHAjmP2zPrmAerk0=;
+	b=2dr3WuQ5Ec5N6Dmq+ELJRypLPEf4ej4HI6WcoTqjdHUJjICmXXluq75o/I7V5cE5aD4m
+	 jOKzFXQ1Pwe9SijCqlJLjObDwTcnbXjxH9nNEYTYR1nKf18CGADvcFq2CMMrxcEOyhK1U
+	 2nBp6Iy4AHVxIYRoxaWna0EesiYXUsZqh9JH3uzCFqrBv0e1Ov7WqFdSSboxUlYfHlIG+
+	 fCwfHtv2VfDZAoIGv2/tinsGdXDH55PvD4ikkbeTTx+6He1FulJ/4V8YOnlhcmNV3W/2o
+	 KEdRwN1TDH3I4x2LomMrz9f0H9IQNrGydWZ83SZg0vNK15G79q0/TTeE0Bsi4Yrq+4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouSocV9b;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=J4nDLtyQ;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E14606A33D
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:46:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C29606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:47:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2C29606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouSocV9b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC1F71F000DB
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:46:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797979604;
-	bh=N7Y3HnGQaVKBzXpkzxX380scXPc8uC9681vmEX/7v6Y=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ouSocV9bcXC5K8Pch031Jvv//FcGHrHNQkNTPh3asx1sza3GYbHYIdbQPEMs/8Ef7
-	 fXov1RDuxgFh6gw7tWfgQ1aQ/fSQHvq29NqflC4PycthNVaUI4nDMpCydJCpa/TeeL
-	 oqVOjRqTI9K+cjeNQEnbP50HdMcgv9gzhNNykf8ymT6bA136vg4i00eD+sAPis83MI
-	 COCfk9GHPzMvf2AYtGxbz+q53yspcrOf0xth5bbMyO89lDbWcNraYr9seZ0GQ5imip
-	 OaxxVYhYAmvC6Khpij76zSST8BSlpp1l4Vn9nZt9InsXOxJxL8YF+cTIyqp+UyDLlo
-	 DpSJZcmBQ9weQ==
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c599178442fso199716866b.2
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:46:44 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH2kOPJ6h8L+rdanba0IlQ41rEsWBD3C/YC0EyG8ZH/pFXD1YFeteO0cNzcEwNpk/WQkp/nYzcrvfVEUVM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJmPrM1zTA0R1T8PnJfb9CFwb1D95r3d/TmoZZKOVPkHeb5uR6
-	YkvUDAAEXJg+0HJLf+FYPgjDO7ffrg1UwCMVk7T3iNykvb2r6kikrHYN20MfrMCj9ym7r7NS7OT
-	Y8o4o3099qK0bsNdVYfFD9KiZWd6KF5Y=
-X-Received: by 2002:a17:907:daa:b0:c51:f492:3396 with SMTP id
- a640c23a62f3a-c59ea8193c2mr254547866b.19.1797979603459; Tue, 22 Dec 2026
- 14:46:43 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=J4nDLtyQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=lE9v
+	8Gej2gQtf9J8m6tShMavHaseHAjmP2zPrmAerk0=; b=J4nDLtyQ+Rc/mCFGtj2s
+	GlucHXN7+scA7YNb0O6YLoGrJFKVRM88mjkGWFKAaZuWrWKPvqiPNDIof7WuFUrk
+	paz2ehsgKvxAUM9zdkFAtFqaaEpQ1z2AKfjSf8SI/eTcyjWD4jlbjxc6ugsUZBka
+	G1RxberrP95PTXvOr5rb+tN9NBnkO5pllS1gjlIy2GqVBGxnFEISFXfH+oTkuiyO
+	EZx6++qOpsJyGKBnjCPGJG9BHKgywmWi1QPiGBfiCPYh/fVOsH5zhxmr595McI+A
+	FiiIDCsJycYLPXREbesRS7b5u7dMC+z2bfhW2moQhNksIIQ3/E1y8r4NDdYeIimw
+	zw==
+Received: (qmail 2222963 invoked from network); 22 Dec 2026 23:47:25 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 22 Dec 2026 23:47:25 +0100
+X-UD-Smtp-Session: l3s3148p1@5nkRwkBjIuwujnvT
+Date: Tue, 22 Dec 2026 23:47:25 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Biju Das <biju.das.au@gmail.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
+Subject: Re: [PATCH v7 1/3] mmc: renesas_sdhi: Add macros for RZ/G3L
+ SCC_HS400MODE1 TMPOUT values
+Message-ID: <ayr9-JEWxMDzZED6@shikoro>
+References: <20261217-sdhi_hs400-v7-0-16833f932065@bp.renesas.com>
+ <20261217-sdhi_hs400-v7-1-16833f932065@bp.renesas.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,40 +66,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222111626.216745-1-shawnq1@163.com>
-In-Reply-To: <20261222111626.216745-1-shawnq1@163.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Wed, 23 Dec 2026 07:46:31 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd8JSQkRfMNPjgD7H4oovA+z-LgJfUAGScvviULZB6yFiw@mail.gmail.com>
-X-Gm-Features: Aa3M54qLCfZTQI14-wZ8fduPuiTpzp8GaBUxc27oAcp6o_8ZsWf_Jdb2-T_UTfk
-Message-ID: <CAKYAXd8JSQkRfMNPjgD7H4oovA+z-LgJfUAGScvviULZB6yFiw@mail.gmail.com>
-Subject: Re: [PATCH v4] exfat: skip vendor extensions when freeing clusters
-To: shaos <shawnq1@163.com>
-Cc: Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, exfat@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Cvk8fVG0qEGv48n2"
+Content-Disposition: inline
+In-Reply-To: <20261217-sdhi_hs400-v7-1-16833f932065@bp.renesas.com>
+
+--Cvk8fVG0qEGv48n2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 22, 2026 at 8:16=E2=80=AFPM shaos <shawnq1@163.com> wrote:
->
-> From: Shawn Shao <shawnq1@163.com>
->
-> exfat_free_benign_secondary_clusters() interprets fields in a benign
-> secondary entry as a cluster number and size when AllocationPossible is
-> set. A malformed Vendor Extension with AllocationPossible set is also
-> classified as a benign secondary. The AllocationPossible check alone
-> cannot establish that the entry contains allocation fields: a Vendor
-> Extension payload does not describe a cluster allocation, but its fields
-> can be interpreted as a cluster and size and clear unrelated bitmap bits
-> when the entry set is removed.
->
-> Return early for Vendor Extension entries in the cluster-freeing helper.
-> This keeps the protection at the point that interprets the allocation
-> fields and preserves the existing handling of other benign secondary
-> entries.
->
-> Fixes: 8258ef28001a ("exfat: handle unreconized benign secondary entries"=
-)
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
-Applied it to #dev.
-Thanks!
+On Thu, Dec 17, 2026 at 06:39:36PM +0000, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
+>=20
+> Replace the magic values 0x0 and 0x1 written to
+> SH_MOBILE_SDHI_SCC_TMPPORT2 in renesas_sdhi_set_hw_adjustment_delay()
+> with named macros RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_3_3V and
+> RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_1_8V, making it clear that the value
+> selects the TMPOUT setting according to the signal voltage.
+>=20
+> No functional change.
+>=20
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+
+Tested with a Salvator-XS board (R-Car M3N) and its HS400-enabled eMMC:
+
+Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+
+
+--Cvk8fVG0qEGv48n2
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsq/fgACgkQFA3kzBSg
+KbZwXw/8DL/e67/tSFOGql07VXqlmZqtO3VjZsTSy4tt/FQC5jNqKTKxUBkl4HrV
++PWrnmlPXz5C150urt5KPIC3HN+RuGDHQxdiDUjYxf8aDxTMs4BS9tpoi4VXlQJA
+Wa6eRLJlgsjG9ZnA13UxEn6qyjaFum/x7yX2UJocPx7Km4W0B/KkS2bya9i+No1k
+Ca+yGOPdh7kPDN7gZaZZjeiC5m319j0W+kY4YJwvvbfx9vceZ2wgo1oodNDnwECT
+4/TpVKFVjF0qIaRLwzElfNeXCFJHd4JeQhcWlv4XiG3CovNYBJsoTcTwYEz08eyw
+jtLW2EKQ4WEDM2AJEeBvi8tqDrAW6SIR/BpxUspqSeQd/g32hqvVrCTUo8Ngmsm6
+9oTfe8mtNORRgwYC6MUXkJ2bB6HKo5RAUAgOlpWLqvD2I14uZ0YMyY26RZ90qGtR
+I6lgYNoHx3hAq5SmJwcx43FvAJK6BxHqg7WcFHYzVAYHQeVz/3OQeGtxPHqywb7T
+M0fPHQp0Kv3qUtyqA08ZrziNMc308uH37bYjJwp4jhKwjdyxSyDi9Jl1MHmWQ+Ys
+mjV6PuVUX2m+HN4+Fmqf/9+lUwilugd/aENs6uxtN8mH+90hAu9ftupAfOdqbqR6
+WIpVMEazfXQIGidexuORVDEnMEPBRghgctbbvIRzJp6T6ojPzJQ=
+=u09m
+-----END PGP SIGNATURE-----
+
+--Cvk8fVG0qEGv48n2--
