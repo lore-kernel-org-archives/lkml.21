@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.224.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797909848;
-	b=iVO8JXvrkAkP8YKDSyxtpVVx0J7JUb3/8vIdHqRJ01ukLmo+ZHhysYK6GrKx+86Sq2Vj
-	 siRJsxEBHb8O1JNhr4V5UeZiZxdr0TzcTCXkhPZgdl4xDOCsCMLduG2nxB1DO4B0We7m7
-	 PxtF0p5j6c8xAnCyhGNLdZXJwbDIQqoO5USpT6iEqTGFeeXTv04e27BGANG3TlOv7Ja9q
-	 tW5kAf/5h4kqg02QHoM0KnTYgXqkbKkTlFhky8bQ8HMCLpbnx1jOfxHbLyuTCApEimkQc
-	 fSzkgZ09O/0qTyp8ko4zStQNUs4mZ7zwVXHVYJRjhB4StvEyB/uQKMwydxBFV8LqNUQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909848;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nCAYxEHzfoHsoMkjndQhrPk1qWFlILjgafoMB6xjSco=;
-	b=x0VBs7VXYpP2S1/7xmkETDKBCpq2HhuXQg8+xsM9GDRW87NY3xxhEqVYv5eZik1Jhqvz
-	 0iVUClsOR7HfXiBh64lXHwQWb10EI4+sqBrOOVbvoPVAb1WwubmdzHmIk/PYkt6wzLCio
-	 Tq7SBdtWMaQbhqKffUy1bA70GbJCkvUlCldQsDYBZTGW7r/pAgnMDbo7LedCaNlpFoXOT
-	 f0qJIzvE6e4MURz4LTq+4PYd0G/K+7yZcBD95twbtkgdyjnsuAL/PR63DkYn4YvOC9FfR
-	 PH1DkIPob+MuXUZDOvJywqG53JQLLFno1fS+AQptc7fVn2RQlxh+ai/8TCaaiesdFag==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="saU9D/C8";
-	arc=fail smtp.remote-ip=74.125.224.48
-Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797909876;
+	b=mJnaNYDcwxE1IhoIY9M402suU/haqn+j574gpoMOsN4aFONskHML5VyyAz4dt/wPlJzx
+	 Xvyr5En6UuVSBWXr28FYCrh/7D1KBOi2hvle5ePYO4Jx9Z8c+vUTetljNQdUyv1DvUmFK
+	 sgOWIzJU66H61LvmYJjqDT7JfHlpxNAAdo1p2ppgWwqxEknSvphNJdk4OlgHIbNqcQ1gc
+	 NUvpetCKb/l3BjIHUUrDDM1jB6qNdzSpDPpe1DpGtYKqtkTQcCu2RnOv4UnT5qh7A+bWC
+	 GQHlE09a9dLIemm66W4xMupQrhVwMpkXUlPe5QeFpNWyzPZpQws9PdyE0+0B9wX70cg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909876;
+	h=DMARC-Filter:DKIM-Signature:To:Cc:From:Message-Id:Mime-Version:
+	 In-Reply-To:Content-Type:Subject:Date:X-Lms-Return-Path:
+	 X-Original-From:Content-Transfer-Encoding:References;
+	bh=o5zGjajqqAt3rE2pnTsS5NveXGp5k4tC27/r5KylT4c=;
+	b=DaOtk3gYfT3ZwmZrHgrpUz09xBfdDzP83zIHDXlmp5b26GknN3MJ6EIzmKPST6RCeNMc
+	 KLPKhajdBk1+Hi74ApVLDni77oxGIJB94qFbZUwQs1YYIrhYPYMPs13PfBSggcZV/piLf
+	 GTDPwKEuuRKvchlWckpRIa1zGNaWKdCrph9KnL40qsSOkHlFYAt/hLAWCUzdI8onBWYIF
+	 IY9RAtr2vkGN7Cr8lXAUIpRbyNRS7cMcLs1dN0dxndBd7H+3C01hkhM+EMK4OrlkB/CO7
+	 52ejJtKRwOK8lZ5KM1CFq3Y2Z72Oh9Q7xS/cDWLfBQFz9SwqLG9cRoBSDlTVbdSAPpw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=LvM4KxIs;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 643EB606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:24:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 643EB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E762A606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:24:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E762A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=saU9D/C8
-Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-6820c83584cso391766d50.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:24:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797909847; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IhhIMcCpqRpT3xleqet+o0JPmE8kPjB/0F0ysxjCGaNjwq+1GZwJaW/0C/F9kMEdAy
-         IPWcXXw4Vjc6LLIcyjlu4rTZ4VJ809qxIiNy8Hx6YhjxF6036hkX/ZW0fHSSulZlL/jk
-         4xKlC6/dryXgRXH1sxhbcxcPMG+AmbL3a6koPlCoITyBiU9rDyHv2gaBLucEanxIYOgd
-         dvN4QNA8Jq+h/wSig1WTmOo7xI7Rhca4GCRS/tAg2h78qQPbxtO421Ji0G/IBjDVP/VX
-         fjqLhtrQv8n5MN6w93S/W1Drsd7UB9UHtHgBnnPjbwyM0GY/VTjgV+JZT6WAwTgoU9GJ
-         vu3w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nCAYxEHzfoHsoMkjndQhrPk1qWFlILjgafoMB6xjSco=;
-        fh=B3ITPB5ijwb8rCVVgJlPOiQPJGRIykjoFIA+euEQkIw=;
-        b=rv+HYwrXoUlQPz+AvIYnUSanNrzAv4X/sukQnxTH8QGMrQnY5XDCD+m/qeKBQuJJ3P
-         ndPCrtisThtHVPwZPQm5BBHDfqgr7LTkLPvaiyJa4NzrlJf2F3mHsUB7z/0fBDqMQNqF
-         h8E1c8pEpDHCGNBHx0iKcpisk62UVcc0HdcGLg096ArXDsYOjvuBMkGY6+9qDRRTyLUP
-         YW5FYclxrOfNGZI2tgxtCNhr0nnpBWjb2sVK/21+8pthQ91ghMCmgGHwsjSXNpp2Zi39
-         fJAGub1MiiOAdqIR5/GMPua8K2Jz9CGHV12qsZsyQWtI4zcD0eq+29XtrQLtlFOKWwLx
-         Oozw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797909847; x=1798514647; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nCAYxEHzfoHsoMkjndQhrPk1qWFlILjgafoMB6xjSco=;
-        b=saU9D/C8EINlOZC1zCstqHPlGRgD5MfHsv7VLF8ZHBNJagznzF60trqJ9BHK0LNgvb
-         aNFGR71VbRwlNoyz+szhluIJ/U711AAS06PM7NFXHVh0tHeIYF+PqZNkDbzCxiQEvH+q
-         h99e0qbDDARYEsR5/CCGc1YTG59t/CEDIM/3cYhAktpTxAEl4au0MGcwqQ5TvmJxw0q+
-         tinqIYQ0ctiMMH2guD1OXLH5WHj891JHewD50uGQxaXGbTBz93Xgqxs9BTQIu1tP4DOK
-         0vIP9XwqvqyuXOCUCkhuOnoR25a4ScmC8PtLA2R+sk81Ru6wiwTRyHpB7NnEO8Wopmpa
-         NdLw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797909847; x=1798514647;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nCAYxEHzfoHsoMkjndQhrPk1qWFlILjgafoMB6xjSco=;
-        b=2vZT68f5KfYn2uWVg94tiJ+JwHml8npPvVMxmWGMxuaR019knQkcI9SJhVQQ1W3H6E
-         QP2Oe7eOej52tzAV4Ly952yKi4kYgUDy/N1+CZdJRluYzKIjjzL3kd29Ji1Nh/hXT2b4
-         ELbgcw0AbxEgbJ1pAhNxNJNTdzUU2X/bmaUJQcBK0KkyeFppDhbzVS2YNUAtlKVJ1D9C
-         ub7IXpedaPGmn4Mm0MRzjmRHuf4w9ZNwXu+hhZgsVQ9gH681Rp4ZLWE6qHXC8qRI2ruV
-         AJ/XvgBaXciGgiqZ2Y6c0AGE7yjavC+F8brVQ4i3CvLL6+EkBh8nZLcfAM8v7GVTSPEE
-         Jo7g==
-X-Forwarded-Encrypted: i=1; AL+hErE+bmg9TJxmyUBgvSQjr6IGPXlMDGD4SSIn6Ev3UI39J+aCbuBomjUStQdU7e263hxWBPh+//rY5MWEy/U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEo7Vok8MAcZ20Pync0ldipo8N2FMtB0uoRz9IVYr1PK/4UIIkX
-	0GsLGChO5TpxNtKiFmmZKJHnpg+ANQRGOqgxa4Bi4qGPkCZx9QN1An0mFW8IeV/X8OK4+KDvp43
-	Tnww83YEn7Czy/s+zXbIiPNY5AlVyF5Y=
-X-Gm-Gg: AZFdTZfTOFqTLwS90sKrUNn1wXH2edDGd2VATEtLxzdUE2r9a1Hj4V8e64x0AUtqzwn
-	oPFjpZWaIgbHIo/qFXEA+oLpqWF5cQqFY8uvWQf6EJxZZyxCuEXR4ZinYBmsn1RJvzhQJpfNJNJ
-	3OdtDyIxwPkn5p+ZP3ORIKjxKL5S7Yu0ge9KvNElRlpewZCv12uQs0PJBIl/s+hPGw3VCN4Urp7
-	paQcMaZYmDJ7CmOsDQxwDUNS6qEY1Z/a8OW1liOd2WTvxn0yCE3WzHnLNKiljQHjTSMZ3EtQWP3
-	lLatFhNxoiMaK6bccHHFnMLZvtpZDCu4ssRQigCiK0iYor318SciEs8RDgW2LR4CL28xYVPqVBo
-	FRZc9CObhGpKrMfVH257xJBCJEep8M4o6hK+Wztif1P5M/ecJoWm4j8DTS+aBwZqfL8soHIj0Nk
-	41cE19wiC2olUGhMTxAv96T3ZhB7KrZ6czFY5bk4Y5QbESfB5N
-X-Received: by 2002:a53:bf12:0:b0:67d:c305:ca24 with SMTP id
- 956f58d0204a3-6820eb774bemr130311d50.110.1797909847313; Mon, 21 Dec 2026
- 19:24:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=LvM4KxIs
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797909869; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=o5zGjajqqAt3rE2pnTsS5NveXGp5k4tC27/r5KylT4c=;
+ b=LvM4KxIs52XLzR6Gn82egVxW5/193IsZF81lckanHVzYg24NIAIQk7kduJsPDBULNt8h3t
+ 3URRKYJ/XIwjzRd5CSnwZIbIDP7FG09QjRa+I4qfESxemtj2qhT8P0RzmD9GISHOiEYuCJ
+ 4oJy+mY0rnRnEbtMfl27LCI6HSRwd9n1U009ph6sCCNq9o+Wf63OGAC3Ht6JRv0Gba58Jz
+ 78fMqylSNBYTLGnX2z96ztpVqIKSDzedvUdmo+Au+iyuVqRt6KMSKuegwCtAPGGXKDKJss
+ qOPbsndz6eQbx49MRyT9cM+C6664SQg06e0OnjRYknClFh4vHbxrrXEW7GK6HA==
+To: "Theodore Ts'o" <tytso@mit.edu>, "Jan Kara" <jack@suse.cz>
+Cc: "Zhang Yi" <yi.zhang@huawei.com>, 
+	"Baokun Li" <libaokun@linux.alibaba.com>, 
+	"Ojaswin Mujoo" <ojaswin@linux.ibm.com>, 
+	"Ritesh Harjani" <ritesh.list@gmail.com>, <linux-ext4@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+From: "Xing Ma" <maxing.lan@bytedance.com>
+Message-Id: <20261222112403.1344614-2-maxing.lan@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,232 +59,140 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261205-tle493d-v3-0-19fc44f81339@gmail.com> <20261205-tle493d-v3-2-19fc44f81339@gmail.com>
- <20261206235153.6fa0be86@jic23-hlaptop> <CAFkCdFz6-X9zJdpj0KtjbDL0HBDkx2A13iOy7-m3ZfB4eynYFw@mail.gmail.com>
- <20261220124342.1c1c4287@jic23-hlaptop> <20261220134334.678aa51e@jic23-hlaptop>
-In-Reply-To: <20261220134334.678aa51e@jic23-hlaptop>
-From: Viral Patel <viral8854@gmail.com>
-Date: Tue, 22 Dec 2026 08:53:55 +0530
-X-Gm-Features: Aa3M54rSWpojZSU-n3dCMAxtGF-FoNqtl1suNLpColhpM_cgUd0ia_W4v5G8pPQ
-Message-ID: <CAFkCdFw+n8gzK-qnixCxd4QacvHRU+tKRmqVK4YSU=dkbs3Ymg@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] iio: magnetometer: add Infineon TLE493D-W2B6 driver
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Dixit Parmar <dixitparmar19@gmail.com>, 
-	Victor Chernyakin <chernyakin.victor.j@outlook.com>, linux-iio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+In-Reply-To: <20261222112403.1344614-1-maxing.lan@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+Subject: [PATCH 1/3] ext4: propagate ext4_journal_stop() errors in fallocate helpers
+Date: Tue, 22 Dec 2026 11:24:04 +0800
+X-Lms-Return-Path: <lba+26b29ed6b+2ae9ff+vger.kernel.org+maxing.lan@bytedance.com>
+X-Original-From: Xing Ma <maxing.lan@bytedance.com>
+Content-Transfer-Encoding: 7bit
+References: <20261222112403.1344614-1-maxing.lan@bytedance.com>
 
-  On Sun, 20 Dec 2026 13:43:34 +0000
-  Jonathan Cameron <jic23@kernel.org> wrote:
+The unaligned path of ext4_zero_range(), along with ext4_punch_hole(),
+ext4_collapse_range(), and ext4_insert_range(), calls
+ext4_handle_sync(handle) when O_SYNC, O_DSYNC, or IS_SYNC(inode) is
+set, and then discards the return value of ext4_journal_stop(handle).
+When handle->h_sync is set on the outermost handle outside PF_MEMALLOC,
+jbd2_journal_stop() performs the synchronous transaction commit and
+returns any commit failure from jbd2_log_wait_commit(); on
+non-synchronous handles, __ext4_journal_stop() also returns errors
+recorded on handle->h_err.
 
-  > > > 1. [High] The broadcast reset in probe resets sibling sensors.
-  > >
-  > > I'd be tempted to not cover this one unless we have real platforms.
-  > > It might be possible to check for sibling sensors and just skip the r=
-eset
-  > > with a suitable warning message if that occurs. Maybe even add
-some tracking
-  > > to the driver so it resets only once for each bus.
+Every goto out_handle branch in these four helpers is already an error
+path (ret != 0).  Propagate the return value of ext4_journal_stop()
+when ret is 0 so synchronous commit failures and handle errors are not
+silently dropped.  This patch is scoped to the ext4_fallocate()
+helpers.
 
-  Agreed. I'll leave it until someone has a board with more than one
-  sensor on a bus.
+Verified in KVM (CONFIG_PROVE_LOCKING=y) with dm-flakey error_writes
+enabled before O_SYNC fallocate() across all four helpers (unaligned
+FALLOC_FL_ZERO_RANGE on a sparse range, FALLOC_FL_PUNCH_HOLE,
+FALLOC_FL_COLLAPSE_RANGE, and FALLOC_FL_INSERT_RANGE): on the unpatched
+kernel all four reach out_handle with ret == 0 and return 0 despite the
+failed journal commit in ext4_journal_stop(), whereas the patched
+kernel returns -EIO for all four operations.
 
-  > > > 3. [Medium] A torn read is possible with clock stretching disabled.
-  > >
-  > > If you aren't seeing this in practice with some long runs of data cap=
-ture
-  > > (24 ours or so) then maybe just treat it as a corner case that
-should never
-  > > happen?
+Fixes: a4bb6b64e39a ("ext4: enable "punch hole" functionality")
+Fixes: 9eb79482a971 ("ext4: Add support FALLOC_FL_COLLAPSE_RANGE for fallocate")
+Fixes: b8a8684502a0 ("ext4: Introduce FALLOC_FL_ZERO_RANGE flag for fallocate")
+Fixes: 331573febb6a ("ext4: Add support FALLOC_FL_INSERT_RANGE for fallocate")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xing Ma <maxing.lan@bytedance.com>
+---
+ fs/ext4/extents.c | 18 ++++++++++++------
+ fs/ext4/inode.c   |  6 ++++--
+ 2 files changed, 16 insertions(+), 8 deletions(-)
 
-  Makes sense. Once I have the board back I'll run a 24 hour capture
-  with the magnet held still, watching for outliers and parity errors,
-  and only come back to it if I see a bad sample.
+diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+index b65b0261ee5c..4a4c95602b6b 100644
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -4848,7 +4848,7 @@ static long ext4_zero_range(struct file *file, loff_t offset,
+ 	loff_t end = offset + len;
+ 	unsigned int blocksize = i_blocksize(inode);
+ 	unsigned int partial_zeroed = 0;
+-	int ret, flags;
++	int ret, err, flags;
+ 
+ 	trace_ext4_zero_range(inode, offset, len, mode);
+ 	WARN_ON_ONCE(!inode_is_locked(inode));
+@@ -4967,7 +4967,9 @@ static long ext4_zero_range(struct file *file, loff_t offset,
+ 		ext4_handle_sync(handle);
+ 
+ out_handle:
+-	ext4_journal_stop(handle);
++	err = ext4_journal_stop(handle);
++	if (!ret)
++		ret = err;
+ 	return ret;
+ }
+ 
+@@ -5748,7 +5750,7 @@ static int ext4_collapse_range(struct file *file, loff_t offset, loff_t len)
+ 	handle_t *handle;
+ 	unsigned int credits;
+ 	loff_t start, new_size;
+-	int ret;
++	int ret, err;
+ 
+ 	trace_ext4_collapse_range(inode, offset, len);
+ 	WARN_ON_ONCE(!inode_is_locked(inode));
+@@ -5835,7 +5837,9 @@ static int ext4_collapse_range(struct file *file, loff_t offset, loff_t len)
+ 		ext4_handle_sync(handle);
+ 
+ out_handle:
+-	ext4_journal_stop(handle);
++	err = ext4_journal_stop(handle);
++	if (!ret)
++		ret = err;
+ 	return ret;
+ }
+ 
+@@ -5857,7 +5861,7 @@ static int ext4_insert_range(struct file *file, loff_t offset, loff_t len)
+ 	struct ext4_extent *extent;
+ 	ext4_lblk_t start_lblk, len_lblk, ee_start_lblk = 0;
+ 	unsigned int credits, ee_len;
+-	int ret, depth;
++	int ret, err, depth;
+ 	loff_t start;
+ 
+ 	trace_ext4_insert_range(inode, offset, len);
+@@ -5966,7 +5970,9 @@ static int ext4_insert_range(struct file *file, loff_t offset, loff_t len)
+ 		ext4_handle_sync(handle);
+ 
+ out_handle:
+-	ext4_journal_stop(handle);
++	err = ext4_journal_stop(handle);
++	if (!ret)
++		ret = err;
+ 	return ret;
+ }
+ 
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 07a62d8569d3..33e6b78de79c 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -5359,7 +5359,7 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
+ 	handle_t *handle;
+ 	unsigned int credits;
+ 	unsigned int partial_zeroed = 0;
+-	int ret;
++	int ret, err;
+ 
+ 	trace_ext4_punch_hole(inode, offset, length, 0);
+ 	WARN_ON_ONCE(!inode_is_locked(inode));
+@@ -5461,7 +5461,9 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
+ 	if ((file->f_flags & O_SYNC) || IS_SYNC(inode))
+ 		ext4_handle_sync(handle);
+ out_handle:
+-	ext4_journal_stop(handle);
++	err = ext4_journal_stop(handle);
++	if (!ret)
++		ret = err;
+ 	return ret;
+ }
+ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_punch_hole);
 
-  > > > 4. [Medium] No power-up delay after enabling vdd.
-  >
-  > I'm not sure if leaving this one for now is a good idea.
-  > However, I did a little datasheet diving. Looks like there is a constra=
-int
-  > on the power up ramp, of 10usecs, but nothing to say when the device be=
-comes
-  > active after voltage is reached. The ramp is the regulator drivers prob=
-lem
-  > not the consumers. If you managed to find a time until device is powere=
-d up
-  > post rails reaching desired voltage, then point me to it!
-
-  The closest figure I found is in the same table as the ramp time.
-  Table 6, "VDD power up and power-cycle", on page 10 of the datasheet
-  (v1.2, 2019-04-09) lists:
-
-    tAPC Availability power cycle typ 150 us, max 400 us
-
-  with a footnote that it is verified by design and not production tested.
-  The datasheet doesn't describe it further, so I read it as the time until
-  the sensor is available after power is applied. If that reading is right,
-  waiting 400 us after enabling vdd covers it.
-
-  I'll send a small patch on top of testing that adds fsleep(400) after
-  devm_regulator_get_enable(), with a comment pointing at tAPC. If you'd
-  rather fold it into the driver commit while it's still in testing, I can
-  post just the diff here instead.
-
-  Thanks,
-  Viral
-
-On Sun, Dec 20, 2026 at 7:13=E2=80=AFPM Jonathan Cameron <jic23@kernel.org>=
- wrote:
->
-> On Sun, 20 Dec 2026 12:43:42 +0000
-> Jonathan Cameron <jic23@kernel.org> wrote:
->
-> > On Sun, 20 Dec 2026 10:20:28 +0530
-> > Viral Patel <viral8854@gmail.com> wrote:
-> >
-> > > On Sun, 6 Dec 2026 23:51:53 +0000, Jonathan Cameron wrote:
-> > > > Please take a look and reply here with a brief answer to each one s=
-o that
-> > > > we have it for the record.
-> > >
-> > > Thanks Jonathan. Brief answers to the four Sashiko points:
-> > >
-> > > 1. [High] The broadcast reset in probe resets sibling sensors.
-> > >    Valid. The user manual (section on reset) recommends the reset
-> > >    sequence after each power-up before configuring the sensor, as spi=
-kes
-> > >    during power-up can leave it in a wrong state, so probe sends it.
-> > >    But the 0xff/0x00 frames are not addressed, so with more than one
-> > >    TLE493D on a bus (up to four with the A0-A3 variants) probing one
-> > >    puts the others back to their reset configuration. A single sensor
-> > >    per bus is not affected, and that is the only setup I can test. I
-> > >    plan to handle it in a follow-up together with power-loss recovery=
-:
-> > >    when a measurement times out, re-init the sensor instead of failin=
-g
-> > >    until a rebind, which also covers a sibling that was reset.
-> >
-> > I'd be tempted to not cover this one unless we have real platforms.
-> > It might be possible to check for sibling sensors and just skip the res=
-et
-> > with a suitable warning message if that occurs. Maybe even add some tra=
-cking
-> > to the driver so it resets only once for each bus.
-> >
-> > >
-> > > 2. [Medium] No I2C bus lock across the reset frames.
-> > >    Valid. Fixed in v4: the four frames are sent with __i2c_smbus_xfer=
-()
-> > >    while holding the I2C_LOCK_SEGMENT lock.
-> > >
-> > > 3. [Medium] A torn read is possible with clock stretching disabled.
-> > >    Valid in principle. The driver waits out the typical conversion ti=
-me
-> > >    and then polls Diag, but a conversion that finishes during the 7-b=
-yte
-> > >    read can mix old and new bytes, and the single parity bit only
-> > >    catches some of them. The fix is to read the data once more after
-> > >    Diag shows the new frame. I would like to do that as a follow-up o=
-nce
-> > >    I can test on hardware again, unless you would prefer it in this
-> > >    series.
-> >
-> > If you aren't seeing this in practice with some long runs of data captu=
-re
-> > (24 ours or so) then maybe just treat it as a corner case that should n=
-ever
-> > happen?
-> >
-> > >
-> > > 4. [Medium] No power-up delay after enabling vdd.
-> > >    Valid. On my board vdd is always on, so I did not hit it. I will a=
-dd
-> > >    a delay based on the datasheet's power-up time in the same follow-=
-up.
->
-> I'm not sure if leaving this one for now is a good idea.
-> However, I did a little datasheet diving.  Looks like there is a constrai=
-nt
-> on the power up ramp, of 10usecs, but nothing to say when the device beco=
-mes
-> active after voltage is reached. The ramp is the regulator drivers proble=
-m
-> not the consumers.  If you managed to find a time until device is powered=
- up
-> post rails reaching desired voltage, then point me to it!
->
-> Jonathan
->
->
-> >
-> > Thanks,
-> >
-> > Jonathan
-> >
-> > >
-> > > v4 has Andy's changes and the fix for point 2.
-> > >
-> > > Thanks,
-> > > Viral
-> > >
-> > > On Mon, Dec 7, 2026 at 5:21=E2=80=AFAM Jonathan Cameron <jic23@kernel=
-.org> wrote:
-> > > >
-> > > > On Sat, 05 Dec 2026 12:51:25 +0530
-> > > > Viral Patel <viral8854@gmail.com> wrote:
-> > > >
-> > > > > Add a driver for a 3-axis Hall effect magnetometer with 12-bit
-> > > > > resolution and a built-in temperature sensor. Communication is vi=
-a I2C.
-> > > > >
-> > > > > The driver runs the sensor in master-controlled mode. As /INT is
-> > > > > combined with the SCL pin, the interrupt and clock stretching are
-> > > > > turned off.
-> > > > >
-> > > > > Communication uses raw I2C transfers rather than regmap. Once the=
- PR
-> > > > > bit has been set, a plain read always begins at register 0x00, an=
-d the
-> > > > > register address byte of a write also carries trigger bits.
-> > > > >
-> > > > > Channel data can be read through sysfs and through a triggered bu=
-ffer.
-> > > > >
-> > > > > Datasheet: https://www.infineon.com/assets/row/public/documents/3=
-0/49/infineon-tle493d-w2b6-datasheet-en.pdf
-> > > > > Datasheet: https://www.infineon.com/gated/infineon-tle493d-w2b6-u=
-sermanual-en_dc6d4e62-cde1-4d4b-87bb-c3368e25e35c
-> > > > > Signed-off-by: Viral Patel <viral8854@gmail.com>
-> > > >
-> > > > https://sashiko.dev/#/patchset/20261205-tle493d-v3-0-19fc44f81339%4=
-0gmail.com
-> > > >
-> > > > Some interesting comments.  Not sure there is much we can do about =
-all of them
-> > > > though given the unusual nature of this device!
-> > > >
-> > > > Please take a look and reply here with a brief answer to each one s=
-o that
-> > > > we have it for the record.
-> > > >
-> > > > Looked good to me btw, so with those minor tweaks Andy asked for v4=
- should
-> > > > be ready to merge.
-> > > >
-> > > > Thanks,
-> > > >
-> > > > Jonathan
-> > >
-> > >
-> > >
-> >
-> >
->
-
-
---
+base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
+-- 
+2.39.5
