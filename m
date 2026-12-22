@@ -1,55 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.41.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797956947;
-	b=Ei7J2hfXFylzLCHQDDzygwlsfNxjUGVYQnUyCF/TquzdtuR31HHCgNb8u31xzi4N97un
-	 7iCR50WA7tGrmCMAFQ4wEb9Wo2rsxeit5Qbll0EiwMSln11I0sTfAIp4HPuEor6pEtIWC
-	 hFfnb66CqnAWwmkTfsLD71uduu+VbqYcc6hf6thUSmnHM5SomzzN/Yo7jhJKn9LqV+mPL
-	 pwETjOioD2vTWN9yr2zluAEAugAIzARJ5vh9mYHqNgUNIEBnFyPTEah9/IH9hXH06lj+o
-	 jyJxQMuilvOET3VKIYUz/RzloTIjhybSfSGK7PaTpSljbToER3+yW5JBJC3olM+Rw/A==
+	t=1797957210;
+	b=HU1kHOUEheec7A3ZUwwULOi1w0SEoWLmYjfmUeiVjV/4LHDiUHTe2ARlGtMWlbuetvyf
+	 EW3gWXXEHtkyHEFILP7p74joFL9E1usPoDp6r9PcnnbOJzP9N23OnLZjA0Whkte3OYBJ8
+	 ZOtmpFY3qjwg+v36UwfWrklKN/FMr7MTwB5qkq89VzwkXKZfDvpp2HSZI6GHB/RhxqAjD
+	 mQoz0cU6rJ85IPlpZMdANMYCTer/ometCVI69gAlSiP4IFGc8h4hVEyWaNkc7vxZOoZ/r
+	 24ulki3008GrIFvCkHQ2+J9UIU1q8T01s8h6ZQzQKOn+oFyI5xERopAk2wpwnUlSfTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797956947;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Spam-Score:X-Spam-Bar:X-Spam-Report;
-	bh=vbaIY4JmNh52OlxmQNelwfNwNxdVPIBmtuqCh5sb47g=;
-	b=wjRYQzHEBYf+o/zSSTyDKXB6qJn3f6QLsuj0WqhwizGIBqdUH1UzX4DwuwzHnO6obbPq
-	 M/as+xpPIeK7ly84pYCnDSxW5AXfXV+oNbWCzipuHE1kIzP/N5YUa/iXAv9lmg5Ib84jx
-	 DVMlEwcZFqqx35AxxEMqIwxeY7clhQMw2wqkhv7Ba0VnjPWshguRvJUhu2udT9xAIbrLB
-	 Ds1u7RCLkyhI7o0pUiraACDkfuEmud8+UftnEYbZD86n2LbryXjO7doDMgYSGUGuKXAjz
-	 t6cBGvBvaBGLzPEJy8o/qDG2LO6k56JVULVWky5Wduhgmz2JMQKfW+tOu4ZRpDg9H/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797957210;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=Rg7KrA8P/11UupLz2gW5hq1w5uVf8e9ZN9+IUAmxN24=;
+	b=E3gfxkW7LfLJ0BoSlStzwnlIJVal8uSXGYGCPEmFCFrxv3+DTZiH3+/copWlF3fA3zEd
+	 +vjuqruVud9fKyVtc4l101Bq+VSWSPjWJ86mUnYW+9fZiWLsxHImLQDit1y1Oauqe858J
+	 KiIfyavGo4i58CsFG9kxHUh06YCRVjqVGNQ2DYwptyma4rCv9ii9K6a3p9PqR4onIr/64
+	 hMGaRnUqEbr7TOq4d1G8uKNPaU3azFLRrOvGCMTVHD20bEGk8ZpTn/dwZkTjl4+fM2BYD
+	 TqKlRu0B/D6oTUhLuGMh+Exfvv5sh66ThdxUFfJNuBHoiA8odlYW+4BbqxWS9bupkzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=emfend.at;
-	spf=pass smtp.mailfrom=emfend.at;
-	dkim=pass header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=gZVY5bxX;
-	arc=none smtp.remote-ip=168.119.41.54
-Received: from lx20.hoststar.hosting (lx20.hoststar.hosting [168.119.41.54])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXDqRldP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB17606A688;
-	Tue, 22 Dec 2026 16:29:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AB17606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=emfend.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=emfend.at
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07813606A336;
+	Tue, 22 Dec 2026 16:33:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=gZVY5bxX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=emfend.at;
-	 s=mail; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Subject:Date:From:Sender:Reply-To:Content-ID:Content-Description
-	:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=vbaIY4JmNh52OlxmQNelwfNwNxdVPIBmtuqCh5sb47g=; b=gZVY5bxXMvDs5Rx8AnkaeBp7go
-	pLMNYz8oF9dremLkvXprqTg30nY+cczCGxjCBeZ/Yxs3f9NcSPec33d70PCNB2SwHoRpE/w95DPHP
-	rma+ZhbVKVCSuaWUUNGBtdUrSWL8m3KhD17va42T846RHsC8oGlI4Yycg6sy/lDpPjII=;
-Received: from 194-208-226-106.tele.net ([194.208.226.106]:55464 helo=[127.0.1.1])
-	by lx20.hoststar.hosting with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.93)
-	(envelope-from <matthias.fend@emfend.at>)
-	id 1xg2jW-005SpA-NH; Tue, 22 Dec 2026 17:29:03 +0100
-From: Matthias Fend <matthias.fend@emfend.at>
-Date: Tue, 22 Dec 2026 17:28:56 +0100
-Subject: [PATCH RFC] media: nxp: imx8-isi: m2m: remove the start delay
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXDqRldP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9286E1F000D9;
+	Tue, 22 Dec 2026 16:33:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797957209;
+	bh=Rg7KrA8P/11UupLz2gW5hq1w5uVf8e9ZN9+IUAmxN24=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=NXDqRldPTBoFyDg8i6NSFflyAsrVuswXRPzdco+fjM3ml8DjGdXzIEZWQo+gbggSl
+	 3yd+JVtL9D4dg818qIuaPY/2UUJD8c9Og2Mar1uHCiLvjNZPhaFnf6OsTwevXpdfrG
+	 OdG3tINgp6fHkjAEGeFTEz09OVYGV+DYY9LKX9K2SwYDGeC4QkRuGO3ocGjLeAiN2K
+	 AvgNIL7yPLLhbGnG1VU556Xk5xa9kswF++QPFS2suFiPhq42dd97i+s2cxRwgtLxjY
+	 UhfdFigcCgej7FoAGovULmvY24GI2AKNVtmE62tY8D4+/6vsvopJu85QxsXPYqWnKF
+	 CdAbjxYPM4Xvw==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,78 +48,47 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-imx8-isi-m2m-start-delay-v1-1-3ef9785e9273@emfend.at>
-X-B4-Tracking: v=1; b=H4sIAEelKmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyMj3czcCgtdoDLdXKNc3eKSxKIS3ZTUnMRKXXNzc9OklBSDtGSDVCW
- g9oKi1LTMCrDR0UpBbs5KsbW1AG2AMWJvAAAA
-X-Change-ID: 20261222-imx8-isi-m2m-start-delay-7775bdd0fc0e
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>
-Cc: linux-media@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Matthias Fend <matthias.fend@emfend.at>
-X-Mailer: b4 0.14.2
-X-Spam-Score: 
-X-Spam-Bar: 
-X-Spam-Report: 
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 17:33:25 +0100
+Message-Id: <DNREMXDGVVNX.2MO9ZGSRTBJKT@kernel.org>
+Subject: Re: [PATCH] rust: pci: restore the adapter's remove callback
+Cc: <bhelgaas@google.com>, <kwilczynski@kernel.org>, <ojeda@kernel.org>,
+ <boqun@kernel.org>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
+ <a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
+ <daniel.almeida@collabora.com>, <tamird@kernel.org>, <acourbot@nvidia.com>,
+ <work@onurozkan.dev>, <linux-pci@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+To: "Gary Guo" <gary@garyguo.net>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261220174130.1567383-1-dakr@kernel.org>
+ <DNRD9076JC0N.1DFUPOAXE522C@garyguo.net>
+In-Reply-To: <DNRD9076JC0N.1DFUPOAXE522C@garyguo.net>
 
-When starting a mem2mem transfer, the driver sleeps for 300 us between
-clearing and setting READ_MEM. The delay has been there since the
-driver was added, without an explanation, and I couldn't find a
-requirement for it in the reference manual.
+On Tue Dec 22, 2026 at 4:28 PM CET, Gary Guo wrote:
+> It looks like you need this for serdev too. I am building linux-next toda=
+y and
+> get a warning=20
+>
+>     warning: associated function `remove_callback` is never used
+>        --> rust/kernel/serdev.rs:174:19
+>         |
+>     126 | impl<T: Driver> Adapter<T> {
+>         | -------------------------- associated function in this implemen=
+tation
+>     ...
+>     174 |     extern "C" fn remove_callback(sdev: *mut bindings::serdev_d=
+evice) {
+>         |                   ^^^^^^^^^^^^^^^
+>         |
+>         =3D note: `#[warn(dead_code)]` on by default
+>
+> and the the remove_callback `serdev_device_pause_rx`, which looks needed.
 
-As every frame is started this way, the delay limits the frame rate.
-Without it, converting YUYV 1920x1080 to NV12 1920x1080 runs at about
-214 instead of 196 frames per second (+9%).
+This is an incorrectly resolved merge conflict in linux-next; I did report =
+it in
+[1].
 
-As it seems to work without the delay, remove it.
-
-This was only tested on i.MX8MP.
-
-Signed-off-by: Matthias Fend <matthias.fend@emfend.at>
----
-This was only tested on i.MX8MP. Removing the delay seems to work, and
-no issues happened in my tests, including the mem2mem test tool [1].
-The tests were run on top of the series "media: nxp: imx8-isi: fix
-various issues" [2], as the test tool otherwise reports the issues
-fixed there. But it is unclear whether the delay is required, for
-example on other SoCs or in cases the tests don't cover.
-
-As the frame rate increase is significant, it would be worth checking
-whether the delay is really needed. Can anyone confirm, or does anyone
-have more input?
-
-[1] https://github.com/emfend/isi-m2m-test
-[2] https://lore.kernel.org/r/20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at
----
- drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
-index 6aa760ce36053c63c4f48d337ba3d99ed1e1ce80..498c6e47838974ba3f19364d2aeeb38d924dea1e 100644
---- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
-+++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
-@@ -86,8 +86,6 @@ void mxc_isi_channel_m2m_start(struct mxc_isi_pipe *pipe)
- 	val &= ~CHNL_MEM_RD_CTRL_READ_MEM;
- 	mxc_isi_write(pipe, CHNL_MEM_RD_CTRL, val);
- 
--	fsleep(300);
--
- 	val |= CHNL_MEM_RD_CTRL_READ_MEM;
- 	mxc_isi_write(pipe, CHNL_MEM_RD_CTRL, val);
- }
-
----
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-change-id: 20261222-imx8-isi-m2m-start-delay-7775bdd0fc0e
-
-Best regards,
--- 
-Matthias Fend <matthias.fend@emfend.at>
-
+[1] https://lore.kernel.org/linux-next/DNPPLVQ5T61Y.15HGFYJZT0NGA@kernel.or=
+g/
