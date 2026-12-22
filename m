@@ -1,83 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797971326;
-	b=dsK3/4OWpHj7AebHZ8pUrNKQEIx9s9zkh3kX3affDuAyUxpkd5LnJE583SHeFzutXYmo
-	 pSZ238816qfEJbQ8AVb9o/gJ4h6q3SezsS4QnHXw+SRg9DUjZEvzJFkhDg8wp0c8fHKc+
-	 rjGXXe7EzxSPX9z6Vav4/J4C6/2kMu+KPo1F3tO28zm0SPRTay2VXI43OEOy3Jqjr+eO9
-	 tHIG+zGz2xCL/cwcwFtTRdE/GNt+h+KI8ErEKBhT+1ZUZ0TTijRczQaxeUFeI8SC/scLy
-	 4TPFClagDSuHA4lwsOOxWdi/VHMaCRi6CCMMAARFH/V4JHN8BCKmKLpFpnZwVanOaPw==
+	t=1797971353;
+	b=Gns7TvxVR3AsxnCd6f0s/HIVyDiNiUdhMOnKeCR2yJFvTa9w5TX30IlbUT+BrEcOP/Sa
+	 ycMCgE7oA4Do5zdrd9Pyg5xxT/4/E8oQhQRHy611VIi+zkn37jzp5Vet/ccua9MplrVj7
+	 Hc8dcg7V+lgLXyKpVXCmvUh6tOUBvZvGcIe+cxl5f6GENi8qwsjsDForI9aZZWfNFV60T
+	 cY+5guaX6Ws9ukQtKYO41PWXDIFexbBoJtQHQd51ZythJFxuu9hhT5XNNIxYEdq3srxZX
+	 MoSBJYvhyhqhG0OoU50MUL3aq+CAUNmQD+0LNhP0DWZt30iE+9qEc6J2vFVaGXt0Gcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797971326;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=fEGVf4dn0nk//bfjO1I6qUftSqh89MDfzVieTy910xU=;
-	b=HCKp83UpJxQBID2nehlR4JDWv9NMvXpyruK14a8D1LQep8RLt84HkqdHoAXOEFx/GqOI
-	 KiWWIJnqebYzuqmRSUfowUF1gUSZ9pJIEBoW6FIRxX7QP00jP5LtjX/HTNmK1NoqCCV0g
-	 ZiFaKg7nEWKimntZrVy56bkUFwahqfH8IkjFFUOvIEax7DTOnse/dK62iWb6lEVR8LHy4
-	 6ghnXcagYgFpCrdLS9MT/oxoYNQ6H+w/KH0sBj3Cb4mQemYP/d1hKfp9ivHS4eGDOTr+x
-	 iS+u/IRFV9qmSktMJSEqVM/nrqUQf10SOmOXLT/QHwgjUALAmvLlW8odLlPZ3Xf2Yzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797971353;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+lpn1xktFO0s3J1tKEEmXfnt8jD40OwqsOcx79mXKtI=;
+	b=wVqqDqFq6FUxxTmIU5WvYUX1YaOnC+4smS0myIGL8kR7uooxtlatlDab/JtggEBQ4o07
+	 UaPgyvWDZv67hLPl9Y/eQqZJ/dqY7OgoLozjXI912/2v2mbAHPd/RrV9V1FGXb83GiW0W
+	 FCkjX1S8X0PtE9gF9WCn9EGPFuXjp3tKr8qENiCSNiNvmH+oLmmjO7ZpSTT9u/Dq2M2R6
+	 CD1EBZpasXXy4NvD+JwwobhmC4N8RNaXsoFAwW11qrB5o+B+Pck/2qrFGO0wb+nTxST5x
+	 eO8NOISj5hUODYuoRcSqvRdxlK/67Km3IRHVEKXiwX9d8DILa7VzQ66dqI6D4fKXC3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="oEQXf/cg";
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TfMHXYsV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CF84606A334;
-	Tue, 22 Dec 2026 20:28:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CF84606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 10A7E606A337;
+	Tue, 22 Dec 2026 20:29:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oEQXf/cg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797971326; x=1829507326;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=fEGVf4dn0nk//bfjO1I6qUftSqh89MDfzVieTy910xU=;
-  b=oEQXf/cgGNZPEjGaNRA3ERY0e4Ky/4pseocpYiufWwrMG228+3te9kRv
-   av2oOBppDKgHbDHzPaxtusAzqCTtFTfrOViJmbxpF1qYu5bi8+w1cyaFw
-   oN8roox84/lRxk9dXWWJydkFmZgqycoj4B1x6x3MyhcpoSjAs68LInkf8
-   Y6ZcBeR7f412oOXOQ/J3VpKyXc19Auoqvr8HD6E6LpqRlyro56wVZbwAh
-   Max6mQEbue74xs8UyXieC9MtBmCEz9pVA8R7XXtniixtH43xqdoEZ+pN/
-   MAje1I5exv08j5dPfoAcpQitNfg06fvyC+QJZzWvD3lAyTvyvp0OY0igj
-   g==;
-X-CSE-ConnectionGUID: B9Y3bvMcSRSjMt7Hj52IjA==
-X-CSE-MsgGUID: 9NBs75trTESQ3TKa+C3w2g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7049476"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7049476"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 12:28:45 -0800
-X-CSE-ConnectionGUID: f6Wyyf8oTyym7BDyyMLSkg==
-X-CSE-MsgGUID: tD3EXO0iRu6RBBS9YtlEMg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="19214351"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.118])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 12:28:42 -0800
-Date: Tue, 22 Dec 2026 22:28:40 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: development@redaril.me
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Peter Rosin <peda@lysator.liu.se>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-iio@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] drivers: core: platform: Add
- platform_get_match_data() helper
-Message-ID: <ayrdeIHpYq38XTc2@ashevche-desk.local>
-References: <20261221-iio_rescale_platform_ids-v3-0-e4e6dc9f15b3@redaril.me>
- <20261221-iio_rescale_platform_ids-v3-1-e4e6dc9f15b3@redaril.me>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TfMHXYsV
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 649C01F000D9;
+	Tue, 22 Dec 2026 20:29:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797971352;
+	bh=+lpn1xktFO0s3J1tKEEmXfnt8jD40OwqsOcx79mXKtI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TfMHXYsV2ugHl8u1JCgq+9iw7pA3R8KJyUQGAHUIYeEfUklC3hHYNrMVo+/FZ37Vt
+	 W8RUcWgjSMud2m31HMZOpRnK1T1cewknIjDCM8uFpX50jY1s+Uz7T3lDPQksAZrZkF
+	 qfHrUX86ch9HAptN+bm09a2qPFx3IWsRVD2IrJmYm0NsZ4KpLbWcanux6Espo2VOXA
+	 oQm8YK7DYvC7V7MkqZXfk8V+6+ZMBxjw/PeSYiI5Kx5EKVVf88e/QBLpTdxGQdlky1
+	 fuka/DiICfoFft7JB4nRL6Qb1ylyn/nbM2BbgDMUqEwDf8k6hB7YAb7X9Task48Anz
+	 5JfzKvfxFeYWQ==
+Date: Tue, 22 Dec 2026 22:29:09 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Guo Zihao <guozh23@xiaopeng.com>
+Cc: Peter Huewe <peterhuewe@gmx.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Matthew Garrett <matthewgarrett@google.com>,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3] tpm: efi: reject a final events table with an
+ oversized preboot log
+Message-ID: <ayrdlYw8mk4KiKWW@kernel.org>
+References: <20261218032848.791385-1-guozh23@xiaopeng.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,52 +62,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261221-iio_rescale_platform_ids-v3-1-e4e6dc9f15b3@redaril.me>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <20261218032848.791385-1-guozh23@xiaopeng.com>
 
-On Mon, Dec 21, 2026 at 10:30:53PM +0100, Fabio Forni via B4 Relay wrote:
+On Fri, Dec 18, 2026 at 11:28:48AM +0800, Guo Zihao wrote:
+> The preboot portion recorded in the main event log is subtracted from
+> the size of the final events table taken from the firmware:
 > 
-> device_get_match_data() retrieves driver data through the device's
-> fwnode. However, software nodes don't implement
-> fwnode->device_get_match_data(), so for a platform device that is
-> dynamically instantiated, device_get_match_data() is of no use.
-> platform_get_device_id() can be used instead, but this doesn't make the
-> driver code abstract enough.
+> /*
+>  * The 'final events log' size excludes the 'final events preboot log'
+>  * at its beginning.
+>  */
+> final_events_log_size -= log_tbl->final_events_preboot_size;
 > 
-> Add the platform_get_match_data() helper, so that driver data can be
-> retrieved from platform_device's fwnode *or* device_id as a fallback.
-> Similar helpers exist for other subsystems, like
-> spi_get_device_match_data() and i2c_get_match_data().
+> Both sizes come from EFI configuration tables and are not validated
+> against each other. A final events table claiming a preboot portion
+> larger than the table itself makes final_events_log_size go negative.
+> The size passed to the following devm_krealloc() is computed in
+> unsigned arithmetic and wraps, and the memcpy() that appends the final
+> events log uses the negative value as its length, running far past the
+> buffer.
+> 
+> This is not pure hardening. The subtraction is a regression from
+> 166a2809d65b: before that commit the preboot size was never subtracted,
+> so a malformed table was harmless. The same underflow is not
+> hypothetical either: commit 48cff270b037 ("tpm: efi: Use local variable
+> for calculating final log size") fixed it for the repeated-load case,
+> with an __memcpy() oops in the commit message, and went to stable with
+> the same Fixes tag. That change moved the size to a local variable but
+> kept the subtraction, so a single call with a self-contradictory table
+> still underflows. Firmware tables in this function have needed fixes
+> repeatedly (05c8c1ff81ed, b4f1874c6216, 80a6c216b16d), and nothing in
+> the TCG spec constrains the two sizes against each other.
+> 
+> The boot path has no way to fix up such a table, so fail the final
+> events log instead of appending from it. Warn before dropping it, so
+> a malformed firmware table leaves a trace instead of a silently
+> missing final events log.
+> 
+> Fixes: 166a2809d65b ("tpm: Don't duplicate events from the final event log in the TCG2 log")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+> ---
+> 
+> v3: Explain why this is a bug fix and not pure hardening, as asked by
+>     Jarkko Sakkinen. No code changes.
+> v2: Add a pr_warn() before dropping the final events log, as suggested
+>     by Ard Biesheuvel, so a malformed firmware table leaves a trace.
+> 
+> Sorry for the delay on this one: Jarkko's reply ended up in a mail
+> folder I do not watch, and I only found it when I went back over the
+> thread.
+> 
+>  drivers/char/tpm/eventlog/efi.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/drivers/char/tpm/eventlog/efi.c b/drivers/char/tpm/eventlog/efi.c
+> index 4e9d7c2bf32ee..76860f9a25de4 100644
+> --- a/drivers/char/tpm/eventlog/efi.c
+> +++ b/drivers/char/tpm/eventlog/efi.c
+> @@ -82,6 +82,13 @@ int tpm_read_log_efi(struct tpm_chip *chip)
+>  		goto out;
+>  	}
+>  
+> +	if (log_tbl->final_events_preboot_size > final_events_log_size) {
+> +		pr_warn("UEFI TPM final events table has an oversized preboot log: %u > %d\n",
+> +			log_tbl->final_events_preboot_size,
+> +			final_events_log_size);
+> +		goto out;
+> +	}
+> +
+>  	/*
+>  	 * The 'final events log' size excludes the 'final events preboot log'
+>  	 * at its beginning.
+> -- 
+> 2.50.1
+> 
 
-FWIW, this also makes sense for existing code that may be simplified
-when this lands mainline.
+LGTM
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-Please, update documentation (see below).
+I think it is good to discuss matters through in such a critical piece
+of code; down to be exactly sure whether it is a bug fix or not. Now
+we know.
 
-...
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-> +/**
-> + * platform_get_match_data - get match data from fwnode or device ID
-> + * @pdev: platform device to get data of
-> + *
-> + * Get match data from fwnode if available, otherwise get match data
-> + * from pdev's platform_device_id->driver_data. driver_data is
-> + * cast into a void* pointer.
-
-void* pointer --> constant void * pointer
-
-> + * Return: match data, or NULL if no match data is available.
-
-You also need to explain that if driver_data is 0, the call will return NULL
-and hence this kind of driver_data values can't be distinguished from data not
-found cases.
-
-> + */
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Br, Jarkko
