@@ -1,84 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797989501;
-	b=I30xtLlmaJtZBIpt6sBAMIT8IurowHpvCnJeHvQ6+Natkx8ycpwkcVsP/s0GpYt1SITo
-	 hfTbOkF2tAw+vIMbxGS7ipfCmvmkpJnzBMFFTh8ml01JZC4+XKzMIgpLSLpzItu+91yh+
-	 OrRs7LS3b4X36D3S9VMT0Vrf/5iGijRU2w0euO0X+UGzTUwtk0/IiOzgcTGBR5UtpFPEf
-	 O70LsF4zX4SCtiLBKMAnLYUk2Coz/JnK8Jf3myXpl1RzsjrIccB/lRiBk0qdwHhlh6fFD
-	 iz4T4ICWi56UkcuKMqi3TQmy+hAdhcVL316c4ssVOQsejEUy3CViOkG/N0hkxFPJXXA==
+	t=1797989698;
+	b=S6kxubHkzmWGCHRjkRfuMhjGWgLT9673Grr85abCNFJW5SjWkvCIPN78fbN6LPc6rSUz
+	 sNnyjc6Elu0OkuVUfSkd2mNJLITTYDia14VGTMUILNB2XnW9ws1rJlxp6yR9ayANDjKIt
+	 WMJRGqkQSSfY/Tqbsi6fV7FZVcmxEeREty+WS1RJBk+GJIiewjA0GL5CoKtoqK/lJiBOE
+	 X02wy9wXOk+rMcr9Q7dSi+xPSuObf7jYsv2VffjtOYWCVE1j6qJ6jQUUKtsXVOr8VKhdN
+	 Si3f0RhJyHkzc2L1EYdAadmAr6lqsxFrEV5M1CGHqAosfVak5tRFYipxXUYJwqZl4oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797989501;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=Cu1QYsIwNpwiq6Gl9QjiIeHajlGvDg0SaB6uGJ1pCIs=;
-	b=V3PVEa0Cum3Dh+XgwEuyOnReF09up4+k7T7bsUEO/CallJ8lcqdyYyL+VS9BWWxic+uE
-	 NEoKiYcJS07oiOCmEo9p46TiSb0efn7wxjKevkUjdPwbFqUQ/qqkwFcdBZPbjDU79f3vv
-	 zZ8prNrcBIDFbjBkzCcyM7WbZvgmNQLnrL06vm52soV4z56oYGNWqHCt4J0DTIrfWurie
-	 l8ajDFiofz7/csILFG1sPweC7LEPue05+tk/BzTfkR6i6vIFZvN5YYFgb0R784SJbLodW
-	 7LeHEwWw3Hh1QjkyquuKnXYugaHDjt3LzZE0PL27iRsurUE4EaRpkptyDPeRbfJj4yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797989698;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=T6Sc9S+9Li1cxnZRtzqLedIMUX1WIhaaWfCspBkdiws=;
+	b=eJpwT7Omjmi1FRvHuKtuB3COONmwi7gQD3cYTNRrMInlwY65+Siq4CBFyqRadjTRDUO4
+	 gUVVFCqgXMydUTPFPidm1VgFpiGTSEu0DP6xwn7iCr21fzL98LrZC0WZW5ZxZryvSN2/3
+	 AtgIFMpB8bV3IQr7I74btMAqK0eFbq7fB9Ofp1TdaFug5X9Pa3h8Ju80LkcFaI46EhLNN
+	 21i1yGfXTktSH7pPIHzOmdjS52fkfEej7PC/GsuDKy4xtnsQOtWVzLLz0FuNdsuR9Ztf4
+	 sNj5VDN/MwPEnDDJbGtfKlZaR+3YUNab7GM9md2ede+NysHt4dT9/hn73NpK/mdzLLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gbZdcnvF;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qb2bmVyw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67AA6606A333;
-	Wed, 23 Dec 2026 01:31:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67AA6606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82A33606A31A;
+	Wed, 23 Dec 2026 01:34:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gbZdcnvF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797989501; x=1829525501;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   in-reply-to;
-  bh=Cu1QYsIwNpwiq6Gl9QjiIeHajlGvDg0SaB6uGJ1pCIs=;
-  b=gbZdcnvFqBQytY+Om8QdmlnqqK+fy3dUUEr2lL5MC9RvbNTOiP5i4EiT
-   E4uYwkNa2txLGZaM4Z43T8p8AsUAAjb+qkgk89qUJ47meAOkBlsK9WCqB
-   7oq4BI3WhkRviqDC7IJfhm27nolKclFdMdgOuCa0AubqX4dju9nTNsuv1
-   uiZ/xC5NclRsO4SOEc33aon8YBDo3drL9lALY1Qkiv24w9YsxTD6zj+TX
-   2IxbnFW2lVx5+vg4ssg2/0jrwEBQ0z12sg0+oxkw+YSpWNCaYnra+QO64
-   wIwl0178eY+ryin1XTb9EZShLkZYUBwDv7atrYglmIqHVp3DczbyRb/k/
-   g==;
-X-CSE-ConnectionGUID: 3w6iHwy+TduFoj5lnMy+qw==
-X-CSE-MsgGUID: tshyPCkGQYiRfpAb9TRtWw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7165462"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7165462"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 17:31:32 -0800
-X-CSE-ConnectionGUID: 3fjqbmQRRA2wBuyUyZhTkA==
-X-CSE-MsgGUID: zrIFjuW4T7+2aifACOVC/A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="19256269"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 17:31:25 -0800
-Date: Wed, 23 Dec 2026 09:31:22 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Hungyu Lin <dennylin0707@gmail.com>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, jlayton@kernel.org, cel@kernel.org,
-	alex.aring@gmail.com, viro@zeniv.linux.org.uk, brauner@kernel.org,
-	jack@suse.cz, tytso@mit.edu, adilger.kernel@dilger.ca,
-	libaokun@linux.alibaba.com, ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com, yi.zhang@huawei.com, neil@brown.name,
-	okorniev@redhat.com, dai.ngo@oracle.com, tom@talpey.com,
-	rostedt@goodmis.org, mhiramat@kernel.org,
-	mathieu.desnoyers@efficios.com, mjguzik@gmail.com,
-	zhaogongyi@bytedance.com, hi@tychen.cc, linux-nfs@vger.kernel.org,
-	linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	dennylin0707@gmail.com, yi1.lai@intel.com
-Subject: Re: [PATCH v7 03/10] filelock: block new delegations after a
- recalled one is removed
-Message-ID: <20261223091541.29d0d150-lkp@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qb2bmVyw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AE281F000DA;
+	Wed, 23 Dec 2026 01:34:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797989698;
+	bh=T6Sc9S+9Li1cxnZRtzqLedIMUX1WIhaaWfCspBkdiws=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Qb2bmVywP8YQfWC2An6nuQFFydrGCq2bApM6QZmU1JF1lSa0kWX7jo/+ln89Ul1rD
+	 b41+oNSGM28VeZ5OIbGtdqcaSCLLhX0WvxLGGQfGYNR4B2uYsXFG7BO4FDVURLt5At
+	 G3W6L8oPe3uO7U+ECptNPO7qSyKWoX3sWHKXdU1h67tsZi9HP7aRJWD4Gt4o2T2IAO
+	 t3oqX4GvAywW5M1q/1OD/Fi4x+2IwObMfYnXSGeOtn+lv6SiS1wV/0e0XChb/zECds
+	 q/Z0sZSZVJzxV2CNN5SSPJk7MTYV77xdeIw+py5HFai1lYcDYra+18k4GpM8KkR607
+	 Hj5c53o8DL5mQ==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 51EE83AE1751;
+	Wed, 23 Dec 2026 01:34:56 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: linux-sound@vger.kernel.org, Niranjan H Y <niranjan.hy@ti.com>
+Cc: linux-kernel@vger.kernel.org, ckeepax@opensource.cirrus.com, 
+ lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
+ cezary.rojewski@intel.com, peter.ujfalusi@linux.intel.com, 
+ yung-chuan.liao@linux.intel.com, kai.vehmanen@linux.intel.com, 
+ pierre-louis.bossart@linux.dev, baojun.xu@ti.com, shenghao-ding@ti.com, 
+ sandeepk@ti.com, v-hampiholi@ti.com
+In-Reply-To: <20261218105833.11325-1-niranjan.hy@ti.com>
+References: <20261218105833.11325-1-niranjan.hy@ti.com>
+Subject: Re: [PATCH v1] ASoC: tac5xx2-sdw: fix vol down button detection
+Message-Id: <179794978365.962067.9219932062404553164.b4-ty@b4>
+Date: Tue, 22 Dec 2026 14:29:43 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,89 +66,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218104355.47010-4-dennylin0707@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1114; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=jsgeOnyWYshOIEC0khRH4rey+qsNujlzlr2jEyW0Kzs=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLK1VR1aN6xm/91QzPnu2MG8gDP3xb88+Rgdnphl+1CST
+ fXm/xOuHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZhIpTfDL6YPgYUH7bOKHsi/
+ dz311eCr+LRtG4060w4qWjRcPL8t6ivDPwX1ipVJb+yW6jaLbzY0rbmuG/Brz+WrFbLHxCYtE1A
+ XYAQA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
+On Fri, 18 Dec 2026 16:28:33 +0530, Niranjan H Y wrote:
+> ASoC: tac5xx2-sdw: fix vol down button detection
 
-Hello,
+Applied to
 
-kernel test robot noticed "xfstests.generic.787.fail" on:
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-commit: 7a2658c983213d0baa3ad879b17582451c4722c7 ("[PATCH v7 03/10] filelock: block new delegations after a recalled one is removed")
-url: https://github.com/intel-lab-lkp/linux/commits/Hungyu-Lin/filelock-move-nfsd-s-delegation-bloom-filters-into-file-locking/20261218-104346
-patch link: https://lore.kernel.org/all/20261218104355.47010-4-dennylin0707@gmail.com/
-patch subject: [PATCH v7 03/10] filelock: block new delegations after a recalled one is removed
+Thanks!
 
-in testcase: xfstests
-version: xfstests-x86_64-71641219-1_20261207
-with following parameters:
+[1/1] ASoC: tac5xx2-sdw: fix vol down button detection
+      https://git.kernel.org/broonie/sound/c/94986461ceca
 
-	disk: 4HDD
-	fs: ext4
-	test: generic-group-78
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-config: x86_64-rhel-9.4-func
-compiler: gcc-14
-test machine: 8 threads Intel(R) Core(TM) i7-6700 CPU @ 3.40GHz (Skylake) with 16G memory
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-(please refer to attached dmesg/kmsg for entire log/backtrace)
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/20261223091541.29d0d150-lkp@intel.com
-
-
-2026-12-22 14:45:52 cd /lkp/benchmarks/xfstests
-2026-12-22 14:45:53 export TEST_DIR=/fs/sda1
-2026-12-22 14:45:53 export TEST_DEV=/dev/sda1
-2026-12-22 14:45:53 export FSTYP=ext4
-2026-12-22 14:45:53 export SCRATCH_MNT=/fs/scratch
-2026-12-22 14:45:53 mkdir /fs/scratch -p
-2026-12-22 14:45:53 export SCRATCH_DEV=/dev/sda4
-2026-12-22 14:45:53 sed "s:^:generic/:" /lkp/benchmarks/xfstests/tests/generic-group-78
-2026-12-22 14:45:53 ./check -E tests/exclude/ext4 generic/780 generic/781 generic/783 generic/786 generic/787
-FSTYP         -- ext4
-PLATFORM      -- Linux/x86_64 lkp-skl-d07 7.4.0-rc7+ #1 SMP PREEMPT Tue Dec 22 22:23:42 CST 2026
-MKFS_OPTIONS  -- -F /dev/sda4
-MOUNT_OPTIONS -- -o acl,user_xattr /dev/sda4 /fs/scratch
-
-generic/780        [not run] /lkp/benchmarks/xfstests/src/file_attr not built
-generic/781        [expunged]
-generic/783         23s
-generic/786        [failed, exit status 1]- output mismatch (see /lkp/benchmarks/xfstests/results//generic/786.out.bad)
-    --- /lkp/benchmarks/xfstests/tests/generic/786.out	2026-12-07 18:54:58.000000000 +0000
-    +++ /lkp/benchmarks/xfstests/results//generic/786.out.bad	2026-12-22 14:47:04.042356510 +0000
-    @@ -1,2 +1,3 @@
-     QA output created by 786
-    -success!
-    +Server reported failure (7)
-    +(see /lkp/benchmarks/xfstests/results//generic/786.full for details)
-    ...
-    (Run 'diff -u /lkp/benchmarks/xfstests/tests/generic/786.out /lkp/benchmarks/xfstests/results//generic/786.out.bad'  to see the entire diff)
-generic/787        [failed, exit status 1]- output mismatch (see /lkp/benchmarks/xfstests/results//generic/787.out.bad)
-    --- /lkp/benchmarks/xfstests/tests/generic/787.out	2026-12-07 18:54:58.000000000 +0000
-    +++ /lkp/benchmarks/xfstests/results//generic/787.out.bad	2026-12-22 14:47:41.873823955 +0000
-    @@ -1,2 +1,4 @@
-     QA output created by 787
-    -success!
-    +ls: cannot access '/fs/sda1/dirdeleg': No such file or directory
-    +Client reported failure (14)
-    +(see /lkp/benchmarks/xfstests/results//generic/787.full for details)
-    ...
-    (Run 'diff -u /lkp/benchmarks/xfstests/tests/generic/787.out /lkp/benchmarks/xfstests/results//generic/787.out.bad'  to see the entire diff)
-Ran: generic/780 generic/783 generic/786 generic/787 Not run: generic/780
-Failures: generic/786 generic/787
-Failed 2 of 4 tests
-
-
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261223/20261223091541.29d0d150-lkp@intel.com
-
-
---
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks,
+Mark
 
