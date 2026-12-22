@@ -1,65 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797909441;
-	b=uLzFi7I0TGsFrtOp7H4GFbcic9dTpAP4RmSSt4Lb8YmvfPKVFvSbFQcf/7iYrSymb7Dy
-	 RGFx16Vm7KwQjcHm1h2JJx6U3ClqxOu8geiVN5MWTgwDmSAkTlXMF/rkO3JW6NrJg32fj
-	 ifwQxftnZMYiYrlwNOlFXeiDKOTw+DD2yD1KCOdaEDELZveTU6rAUtzCU1EjHoxt2ll+h
-	 afOU+P8x5VYBLp92LaE38OaN+rE0WIUUN0+miDPsMWWKTnkCax9lCGXqHpU1JN1Q/JbqQ
-	 nRh22VqimSPdCQ/rjsWSQylK5vHb55gXhj6AT+N9SXm1At6A1MJaNVJ+niNQGzx8R9Q==
+	t=1797909452;
+	b=LVwOViBw51IUdTpYMeC12p37WdcpKj7fimPVNBovWCAQJLKl3LMBsuUGkRmHScw9vFmq
+	 RcN2nLGWdM7UKd8pDOHD5pD/BJCGXCJ8bk3L6D/uzUl5oRnAEcxEOOlcyF1ggBBNWewtT
+	 KhjybiwjtmQViX4vDlJaDGI30MuXeIcMshvKdx7eqLIGLTtqYqp63kuzrDBBCdVo7kZjY
+	 br8QW42jV6Y6ZhT1RufzQC6BGCP6AjqzKGkOD2PBj+7RJ4UaYjdSGMyYQC/q6tx0FlCxt
+	 PhYbQdPBOt2roYyQnMlaRSGa+YxE7fQGM6bFFkZ9L00LuL3EYP3/lIhVHVphX6OQJpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909441;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909452;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=vLKzFD2HZw8hi3isWPIVh9ZLowdn4HR0OA3/LK3kEok=;
-	b=uQXW3xXkvNjdxFTC7ylDQDQ8EfQco5K1cG5VS19XwjOrJ+4eOqXRrvYMXMaCTxgKL56f
-	 fjoHXgpNkC1i7FmvPcH18w1Xp4lE0a2F0bdzhVluYTJv1/SdMsyVIZH+Yu09F/SWCg5Rr
-	 dGejmMP9Wqm0z0DxcB7LrHxq98wJgpanEUx0qTmzCUtXLdxGFA09Cpx1ImVxkpkI6EWbN
-	 xgvr8OssLMj0AE+Q2Wynon1lHaHvcJ3g20rvwcQsS124mcn2If7T5uPIPQBE09d4DcKCr
-	 9WpQVpNWR0Nh3EpPDd0XJpDLcMzjeGB5yfWx+tQFW05cNvk4XVwBy8H3mOtgkSwF3xQ==
+	bh=QIDsCKHnk1Gfn2bkY59CAlIbsd5H1V/WdboxYS4pDaQ=;
+	b=4wKE8JCsiQzuhSxshAWJpKj24vkd4f5HmrXnZyo1gD+6dCzzHqLE9G+mX4Vz0seElS6S
+	 E1uPH3kHIZ7Typn6SRtcfAp+E0ptLtaB7VpmXwnaplXb+tIZ33KM/+1TlyaNx0Ps2qMi8
+	 Zh2mjXXT5aOmmYxwObxlfUzA2ojSvtdvZMeecL0t2He5s86NfibZiny1voTNf7Ki+We55
+	 Ea8koho6mwcatrwZ50WLOCdsJ79G5a6aAyL0i8WaVQVfjuXaF5j1uGHYZOC4wQt6M6v+0
+	 USTbmrPU2oTjAxpiZDbyry+/oM6aiBXy0EmevGDVYis1ruv9JlPIFL2rllDQwWiyvwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cxMpSnOd;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="E3p9muQ/";
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77064606A686;
-	Tue, 22 Dec 2026 03:17:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77064606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 162AF606A68B
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:17:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 162AF606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cxMpSnOd
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E3p9muQ/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
 	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=vLKzFD2HZw8hi3isWPIVh9ZLowdn4HR0OA3/LK3kEok=; b=cxMpSnOdXGwSbX5PkxO3MKmb6D
-	g3EFG3VnVBGEnjsoKQXTaL3K8uGKePqtzPzCo/O/tqnPFfbpEBgCYT8JmsFddpaL0JHC0pIt7UjLe
-	5dYxH6j2qOVNiLjM7H753SC2ckg2vYUw3nNg6IHeKWRipqo+PJcbCsElTP2hg33cC3A9a2n1OoPHY
-	gsUlOAbvNxq+ivhN7RlFzq1Z+o7UpY7vohik9gESwz82uAAYKSARKsWQGVbQ5bwMpKuW0d62+XHWo
-	y6q4KFLmSjpvFhbWr9U0XHQKtbOW7ciMiQ2magX8rpTFe9k9wkmS8ZVz2rg6IjDPY1PERh9CbEc4y
-	TnoOeo1Q==;
+	bh=QIDsCKHnk1Gfn2bkY59CAlIbsd5H1V/WdboxYS4pDaQ=; b=E3p9muQ/cH28MqErFq1HH3SvJe
+	+D+mVu4oor1DDhEx7C303NS23ezZb7ogLZ0pWLKMdA/FTeuUZjop2r6H15xF5otHXs6m9FD8DipZS
+	+jnB7QbDqSwNAZtJH0EvlbIIJGBc8ixtifnv/1ZnbFhD7Y8IAh2WqIwmNbILzBaopeRRgxoc8zMYM
+	LnKLU+HOjY/yKyljDyrTOseb9WjoF8oyCC0VcZ8JnZdeYZEk9m+2ilLn+cTljzErtB3ft+xvYH91E
+	IkH38yEGx4yXRMf9enftG8wUS0bUIyYjlQcQrAdgySOjebJ2rnfM2MFxLl2gDr21dOOVIzXeNupNp
+	3eQ7jooA==;
 Received: from [38.23.173.19] (helo=localhost)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfqNM-00000009YP9-2yjO;
-	Tue, 22 Dec 2026 03:17:20 +0000
+	id 1xfqNX-00000009YTX-1sWD;
+	Tue, 22 Dec 2026 03:17:31 +0000
 From: "Liam R. Howlett (Google)" <liam@infradead.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: maple-tree@lists.infradead.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	"Liam R. Howlett (Google)" <liam@infradead.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH 12/45] maple_tree: Avoid 64B specific test on 32B
-Date: Mon, 21 Dec 2026 22:16:04 -0500
-Message-ID: <20261222031645.121343-13-liam@infradead.org>
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>
+Subject: [PATCH 17/45] mm: initialise VMA_ITERATOR() mas.last to match vma_iter_init()
+Date: Mon, 21 Dec 2026 22:16:09 -0500
+Message-ID: <20261222031645.121343-18-liam@infradead.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261222031645.121343-1-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
@@ -74,33 +76,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When running in 32B testing, avoid running a 64B test as it will fail
-validation.
+VMA_ITERATOR() left .last as 0.  Calling vma_iter_next_range_limit() on a
+fresh stack iterator hits a zero-width window unless vma_iter_set() ran
+first.
 
+Initialise .last to __addr in VMA_ITERATOR().
+
+Fixes: f39af05949a4 ("mm: add VMA iterator")
 Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 ---
- tools/testing/radix-tree/maple.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ include/linux/mm_types.h | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/tools/testing/radix-tree/maple.c b/tools/testing/radix-tree/maple.c
-index 9d1c6c83f325e..2d15951917c45 100644
---- a/tools/testing/radix-tree/maple.c
-+++ b/tools/testing/radix-tree/maple.c
-@@ -36384,9 +36384,11 @@ void farmer_tests(void)
- 	check_mtree_dup(&tree);
- 	mtree_destroy(&tree);
- 
--	mt_init_flags(&tree, MT_FLAGS_ALLOC_RANGE);
--	check_erase_rebalance(&tree);
--	mtree_destroy(&tree);
-+	if (!MAPLE_32BIT) {
-+		mt_init_flags(&tree, MT_FLAGS_ALLOC_RANGE);
-+		check_erase_rebalance(&tree);
-+		mtree_destroy(&tree);
-+	}
- 
- 	/* RCU testing */
- 	mt_init_flags(&tree, 0);
+diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
+index cd742c4dc5f39..b747b3c9a6421 100644
+--- a/include/linux/mm_types.h
++++ b/include/linux/mm_types.h
+@@ -1591,6 +1591,7 @@ struct vma_iterator {
+ 		.mas = {						\
+ 			.tree = &(__mm)->mm_mt,				\
+ 			.index = __addr,				\
++			.last = __addr,					\
+ 			.node = NULL,					\
+ 			.status = ma_start,				\
+ 		},							\
 -- 
 2.47.3
 
