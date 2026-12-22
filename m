@@ -1,96 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797906001;
-	b=yFb1R1r5vgU/D8iFxpMmw1fc0o3y8jdqLUSxaK779zzVCeXZ6zxPGWffLjUEXGHONeaZ
-	 mZpI3oQYVjaX1aeMQyDGGQUmlpfyGKW6m2JE96gDhu93EAZfK/iw1fMDUd9Wy9MlOhZQd
-	 +CJvZ5STIrmYTrPqbv+Kr7Zh77ueqyWMBEVUtipXgcwC5TSwAjNTCmXR1zSjNQwmUfzmj
-	 aWLl3oYs5b8JOhr8XOQPRE+7Jx9ncE9P4JO9ODsDrFABrTD6ib6jdzJloRLsrhrgood11
-	 ehTSobFaK+ahDwnx7nhBZNdW9ysD4qO9pIyJ9/Kdi+G0s6Dc54T0+3A9luw/pibBzpw==
+	t=1797906064;
+	b=kWAUwrx1IRXe72BCS/WutEOLwCskwR2rxwphySxZ4EWbKZaggf+sCg1KnuCnIuNSTnLN
+	 dht9AommPuOko++rIMIs/uK0jVmVOvzr+M28pBLRirvasfLX4iM5nncn1b0RZ3g3/klW7
+	 lKT7KbgzSflL7by34S+zNbRd7kpDiBvt50ziPfx40yvRT6mf9AH+2S/qMou1KJNqb2pNC
+	 x7HfbpnBKmowYAmoVdsUKLNX5VyFbUrGY4UphshXaRhBl2hOn7I5o3Ntdn4iQzB7INgvl
+	 TRT/dRDLbnsouQhasbdGfAsMTTVRRxRY8GopYxj9TnG/P7Cxnp4Ft3z1CwwZHq62XDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797906001;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797906064;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=aXC4omqZALV+A+PbKzb9HzPzTN+fYgYf7maqDTnbkT8=;
-	b=2I9ppCMayFGez+H9zSqOVdORYN3Bl1QoQ1bJuCQso2Nu2uX9lfcNd12/p/+MlDxBougx
-	 JXfW209+KedgsYu9FLlFAG+JVN598CSShWCdKV/Y062giVfLHYMLONRlirJmPxyEJKzSq
-	 1otyoJwp+hfmyGv1L6XVBCd7YhYotycqKVyFfmtpg+hbc/GBk4J6sUyvAv2rqRDxiSo00
-	 bwsns7/NTVSmd8Rv4HMy3nLEnQ1wJeRKuQqfPW0gYnsIWP71h5XDyIAo+RW/v/Z1JDGjq
-	 jtZTK8SGC50xco3HjLWEbKfi9/P8U8tLigEIzYIbauZGrPO1kF1hxPFUwRP1Udf2RvA==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=RZt25VOY1xKxDDU9EYT0bv8Op462U1B9FWYGtjugKNQ=;
+	b=GUY8lzcoH5NDfw/2Tig6ML4oq9kN5G6j8EWuoPKJ1kuetZUnI+orgpnZ2Nm5ojuiN5ow
+	 E1c+MRB7AIcRnKPA8POeYDPQEnrYo6kiIySRKA49MPrQ0ANglkKqWQudvpuGSYdbFOqGR
+	 9HDNHnxbW4DAD1v/zOaFCr3/YfibtJW+7PgMSOmFCc9HRv+3nASj0ZeLCYMuehXVkK+Jl
+	 BpEzHaT1KsFz+YPtRKn5R8QIjmXIoUf0BDZ8PQ7tDESEanJnetktZ7e2IH5Jgw6bF9lxY
+	 CZEjeZ6nsoudKNVAXjsX1lMbLOyPDCxQPcLxa8f9AM43IqdtrgpAjemA88OxBTkXnPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rfkRMM0k;
-	arc=none smtp.remote-ip=209.85.160.44
-Received: from mail-oa1-f44.google.com (mail-oa1-f44.google.com [209.85.160.44])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=ZzDAsU7H;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9023606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:20:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9023606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1065A606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:21:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1065A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rfkRMM0k
-Received: by mail-oa1-f44.google.com with SMTP id 586e51a60fabf-51ac98da823so62041fac.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:20:00 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=ZzDAsU7H
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bbb040e424so110610a91.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:21:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797905999; x=1798510799; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aXC4omqZALV+A+PbKzb9HzPzTN+fYgYf7maqDTnbkT8=;
-        b=rfkRMM0kwz9O9a4I5odLp1E9OMWZkn4JnAI49hEfKUIbF32Sc641B3wSN3aXoRVSn2
-         dsNTgFfu/WYEAD41ymJGESWz1RndNTe+Ntgkqw+x/VK+4tuHJIrzHy/XzxKjd+kU4EjS
-         wOeGIJ1oY12i4membiYzVbXP1khSD6hvEUrocjpPWCnJHuvNKCun0fSCj//s+1HF32Ig
-         HwXCACBowM3EreXcUuI5wvoOMo48JgTyey/Zcm0/WasU+IG4nkkbzQgd97Msv3oPZhHS
-         o0dpEjOWq3LM8833csh0eUjK43gcJVGN7cjHsv/KFOWqxE7kvkNoIv5c3KYeBIv6LOdD
-         eNJg==
+        d=bytedance.com; s=google; t=1797906063; x=1798510863; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=RZt25VOY1xKxDDU9EYT0bv8Op462U1B9FWYGtjugKNQ=;
+        b=ZzDAsU7H+s2DcV//4SN4gVlmliC1rJbbqgecHtpxJBQfALBjfhunvN2moV7HMYbvL4
+         fPSrHqNifCvSv8wcXfS1bqEZZdepU8wnUcjb3fLx+pcw5nhAgaWDCXE/7YELW4txmdOb
+         Csd2CxPSknrGwL6A1OqHcAUV4Oj7pFxOT/5h6iQ3moE2l2G1cwAclm/z6a3YEa7H1xsR
+         rJ8E/8CSUtc7XxZFDDhMtnZJQiFsuaghNGGNBxf2DbqgiimHlNgt1iMzDXg9JYSZyUzy
+         HeshTutYsRwki+ZMxVkRgvk2/iJ+h6Cs2E36eIxeetixn7FgNbnI+/NH/VATWOuWQtyv
+         zB5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797905999; x=1798510799;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aXC4omqZALV+A+PbKzb9HzPzTN+fYgYf7maqDTnbkT8=;
-        b=gFGW2RhqV6H7WQZKKTIegFngIzIa6o4l6jn9/IlvrkZDaLqq4MKrGi6FxB3MHrE/5n
-         hDKcgIbQpHaH6uS7Wm2ArLlb2wkppAaO5kQ2ON8Tc8JdvpkpYEtjIr8Aqx1/yiIOXb9v
-         VnGXdcLqcCo2yiUt+Y3rApOymj05Uafu0ePDSBN8WXQQhmevYrVpUAdlhmTYkqlZ1W9P
-         ks6fuH9KYd+ie6oc9GOtFu1iLn7mDu4ApGKbSVqqQfwxk0TlTzcAG8RoMROUshiS7506
-         di6i1FZAYfdvfYjq7ZLqQ07VrXyufNgcrMmPCPpKfci4shov3gIPmhZMR5SqBjmyrmOl
-         b9mw==
-X-Forwarded-Encrypted: i=1; AL+hErFlRAXB3qLM7ZbkcWwskGeUYCvkWltAsDMtYD8mxS7MzFeG6FyxFyNY0P3W1bt/r+9KVfkKeL5ulEOLg50=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGULSj24jOU3KzBG3KzCOd+9467qp14LSEE2zvLy3ZrMcXOlPTV
-	oyTjAO5Zlvg9G9QiyorWxzIertdz98koSh8AIpOd2zehIlvHe7zX9xcq
-X-Gm-Gg: AZFdTZfHB3tud5OEVA0FKYqqty/j1OufmEbpMfQcmQjg0LVzBA9NwAe23mGi9Fvl40z
-	LZpr5HE8nXvOLnqPTtqcyHIzswQ0+q35Fd6vi9KOvQ7tXFGUMDrvirK1GiReQUsJYyoF6BL75VC
-	qktRL3wJ6DNKyqOD84JA5sE+e3AKWrq4U794Tp6gerpqBfM4EC6/t3YVZJvVGggAd5MuSlG+uu4
-	xjbbuxmuM9092Mxj7F0ZxzPwp3eHXi4ZGr4S6iiVRyE7NEORIc3u0xR7zq2lbo2CPks5JTGUGiI
-	eSlXsT20TK3TglcC5+6ydXMH8RpQo192JdgTSeikpyfVwuaNVT+R4VRSMO1bhPY/+yj+LVyg2zm
-	DBHSacfi455XmRoFNiagucqX1bXidnUbEHRXajoOMM5uqFcNNLRzR504dlvKN8A+EnkF9qSi6zy
-	/RdL522gYPTvl4d1Fr4H98oOHvH9xWXhXO/M7q/hTlxPdep3YL6BlP6F6v2NtREhkjG5DuL3GJ3
-	CJjuZDTB02Kx+KsBrO52CfqTJu6846VNMAE86bRlbt9rDYvpkLV0dNx2PjYsNdt3/ZJ5fubXgUL
-	CYFudpcZYRkfXxaeb8KY9prCoB3yHEUIOIUuF10wZRyi1DGJxya5h78B3N+XhdyjAKx6zdT5Wwh
-	pvnUUUx+MXZ5mGhf3K3qCvEWlk1NreXgfW7iFfbwQ1O3gPZG9UTP85t6WyFIXM1GiE01/3SdwY3
-	+fgr3htKSmixoS
-X-Received: by 2002:a05:6870:e126:b0:50d:1b3f:daf0 with SMTP id 586e51a60fabf-51a76d41363mr446343fac.15.1797905999650;
-        Mon, 21 Dec 2026 18:19:59 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-512097ae65asm8448602fac.6.2026.12.21.18.19.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 18:19:58 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>
-Cc: Michael Kelley <mhklinux@outlook.com>,
-	linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH] hv_balloon: Disable the channel callback while removing the device
-Date: Tue, 22 Dec 2026 02:15:04 +0000
-Message-ID: <20261222021952.1156521-2-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1797906063; x=1798510863;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RZt25VOY1xKxDDU9EYT0bv8Op462U1B9FWYGtjugKNQ=;
+        b=j1gtr6kMmBpf4hxszcPK8HHqmuZ8PYCm49jP35ddSatubMg62Xa59HmH5b3J2n9bLw
+         tqD2hQoSGlH0BJPsNtJ28bTKDlEc0rcRPqUvaqCxjmEj4XeVrg3ekYQ5xdL3yFasRXac
+         nC9/AxdVXZNC0TFbTdP2X+kJDvWRq0Z2x74xVN5nxnfjZiIvQn7iTjHS6EaPyiIMr0/d
+         EMnnYZhS9srCZNMWTR7haEPeoDmNs+/eC/bSXIh0TUyteAiU6hQrh7JHaGBPYO7k2Vk3
+         r/G0oGfyS23xEJH5LZoX8EAZhBwKFqIsxKUfbFqIjEThnPBqzKryLZV2bwg9bAWqesu7
+         lYng==
+X-Forwarded-Encrypted: i=1; AL+hErGn+i5yfvDDX4xwVI8AvQ7DptZ1lhMX/Xj+jncYhHWeq/IvsX4BLVL/mW5wOGrUkG+v3aWmbTzkBuz3n/0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHhm9xfXoQA9AHBNswrD0RYzHU3B7kqpV5CvXn7GPtsfRS9ry0I
+	6k1alAIFPsvwOGCq58U/2H43nCWjds3LEuSQ5n5IdDolTvyENSL5wVm7tlt6h2Fxvt0=
+X-Gm-Gg: AZFdTZcI45GrfFEcZ3dT6GgZnQx6xnWuZZRItY6Y0nnqd9EgOHXqs+jCzqwaDY9mYz+
+	gLkz81qJYBmIXr6fHPIyg1sysrZw5w1YmoVUhXi0CAYJFaJ9y9wnsPGS31hWTEC1PG7GZobX2SY
+	yTNcGN+CdOXz8EjFaQ/nWqtQDOcv+cAVOWSUFuw0vbX1EXEMLlC0IVg0dWZFXNPMdiGVTrlS3I5
+	X+h6mtp29WZgJz+up4fZCR+HENBHfsg9XgCwy3R9xLNsyR4fdC87+8ezp+Etr0//d9Uclhvd4wO
+	hPZRAQAyyfnNm0qabJD+VmHhFohJeTa6ZXzxabzGlHyOKIsUex2q5Pcxc/KlOB44oSV6EKH3MGk
+	AXRFI+zC5YO2FmJ9TxCST191K7/jyL3H9QrbAczQ0bdxQrao94OaX9boSVcadjcP5VDs9099RKx
+	ahC/OvWbTRDjoJYQHEsTrJygXGUsUTks4EKysPMGcOX2/KW8gQId39OnIUGBKwdz9Qymppvyadq
+	0oVYWCoN0LZk8sdofChp3y1nhc8EBQl0rMFO8jrUY2ztVc3HCLiT4p48zo69yhyM6n5KQTYsBxD
+	pxpXNkEyUPGX2cccSPTFAfppD1SSsyc3fjOUsldgcjPc+BjjZx4K1L0Kex+9PlV3mZ544r1s2+P
+	ZhduzL6P/ijHxTJAUhQ==
+X-Received: by 2002:a17:90b:1847:b0:3bb:6693:8b6d with SMTP id 98e67ed59e1d1-3bbbbbca703mr540683a91.61.1797906063207;
+        Mon, 21 Dec 2026 18:21:03 -0800 (PST)
+Received: from [100.81.23.93] ([61.213.176.55])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b08d8900sm14052872a91.11.2026.12.21.18.20.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 18:21:02 -0800 (PST)
+Message-ID: <b6247df1-2781-458d-9324-73ace59f25f8@bytedance.com>
+Date: Tue, 22 Dec 2026 10:20:58 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,49 +91,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm: migrate: avoid blocking on folio_lock() for writeback
+ in MIGRATE_SYNC_LIGHT
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Wilcox <willy@infradead.org>,
+ Douglas Anderson <dianders@chromium.org>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Alistair Popple <apopple@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>,
+ Matthew Brost <matthew.brost@intel.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+References: <20261220131526.3409794-1-sunjunchao@bytedance.com>
+ <e4539b3c-bd18-4b8b-ad3a-0df5783aee58@kernel.org>
+From: Julian Sun <sunjunchao@bytedance.com>
+In-Reply-To: <e4539b3c-bd18-4b8b-ad3a-0df5783aee58@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-balloon_remove() cancels the balloon and hot-add work before it closes
-the channel, so a host message that arrives in between queues the work
-again. The work then runs while remove frees the hot-add regions, and
-it sends its reply on the closed channel.
+On 12/22/26 2:27 AM, David Hildenbrand (Arm) wrote:
+> On 12/20/26 14:15, Julian Sun wrote:
+>> Commit 4bb6dc79d987 ("migrate_pages: avoid blocking for IO in
+>> MIGRATE_SYNC_LIGHT") stopped MIGRATE_SYNC_LIGHT from blocking in
+>> folio_lock(src) on !uptodate folios during read I/O, but it does not
+>> check folio_test_writeback(src).
+>>
+>> In migrate_folio_unmap(), when folio_trylock(src) fails in
+>> MIGRATE_SYNC_LIGHT mode, the caller can still block in folio_lock(src)
+>> on a folio undergoing writeback, only to immediately return -EBUSY a few
+>> lines later once the lock is acquired because MIGRATE_SYNC_LIGHT does
+>> not wait for writeback.
+>>
+>> Check folio_test_writeback(src) before calling folio_lock(src) in
+>> MIGRATE_SYNC_LIGHT mode and return -EBUSY right away.
+> 
+> This is clearly something for after the holiday season [1].
+> 
+> [1] https://lore.kernel.org/all/78c81b25-b867-4825-babe-329090390415@kernel.org/
+> 
+Got it, thanks! I will hold off and send v2 after the holidays.
+Happy holidays!
 
-Disable the channel tasklet around the cancel and the close, as
-balloon_suspend() already does.
-
-Fixes: c51af826cf06 ("Drivers: hv: balloon: Execute hot-add code in a separate context")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
-Compile-tested only: make W=1 drivers/hv/hv_balloon.o on hyperv-fixes
-93204efc930b (x86_64), no new warnings.
-
- drivers/hv/hv_balloon.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/hv/hv_balloon.c b/drivers/hv/hv_balloon.c
-index 39c1b793a893..1f4ba43767f9 100644
---- a/drivers/hv/hv_balloon.c
-+++ b/drivers/hv/hv_balloon.c
-@@ -2017,6 +2017,8 @@ static void balloon_remove(struct hv_device *dev)
- 
- 	hv_balloon_debugfs_exit(dm);
- 
-+	tasklet_disable(&dev->channel->callback_event);
-+
- 	cancel_work_sync(&dm->balloon_wrk.wrk);
- 	cancel_work_sync(&dm->ha_wrk.wrk);
- 
-@@ -2036,6 +2038,8 @@ static void balloon_remove(struct hv_device *dev)
- #endif
- 	}
- 
-+	tasklet_enable(&dev->channel->callback_event);
-+
- 	guard(spinlock_irqsave)(&dm_device.ha_lock);
- 	list_for_each_entry_safe(has, tmp, &dm->ha_region_list, list) {
- 		list_for_each_entry_safe(gap, tmp_gap, &has->gap_list, list) {
-
-base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
+Thanks,
 -- 
-2.56.1
-
+Julian Sun <sunjunchao@bytedance.com>
