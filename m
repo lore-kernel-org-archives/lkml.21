@@ -1,54 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797979879;
-	b=jlyjhuE8sz+jnzl+gk/N0hCuuZ1NiQvs5s7cAxiRnEisxOCt/6iNxvwI239S5Px2GhNl
-	 Pqoy4UMvNFx05CTYKBmKPEyBAzQ7KaGE1VpUGDYWyTaAR9lLXpP2vxOOyMCFCOZRCi2YL
-	 M/2Cbs5bHfWddlRchLiA7yc0CMtaVoEkcYPMiKKWcn/N7wt1MmT1DIk4010KF/APZ5Lk4
-	 UDY6Xi06u6uNVBkBtr6M2UX/9vMJa/HT9Ww4u4VXi1fIHKAJJ+Vl7+4gJkAy9OQgxLdYN
-	 VdWMLCKqRwCFE6CDjAzvT8N8YFrzGK57ncumqSrVta0RluSO4MEQ6ZSd2UfdK+5Ylqg==
+	t=1797979981;
+	b=jQaNzy82pKylAPrJ6wJ7Cyq5g7I1zzKDr6+Ie1hCdX6zyDYSzuCkqDlLqbe81H3J8i/O
+	 d53DJOal6GoFP/NA7LitN21XU6scSOJqCABqoFhsXHaLkOzrt+Ib/JwS00AzTll51UzMR
+	 HDoluZ6sPFaigJdfNEJTGUHPQe4DrJTSO+h16hH6tlz3JUumNjnNFZu5hxiW58Br3nDEy
+	 GfDh7U7vFH3FYGk5ag6vgIgJzQ4aoER4suN2ON5XE/07lpWxPibahOtcVHOvHCrDjvZxO
+	 u03gxB2iziaVhc+kngeVI6Uf0LFWoaQ2WLor7lgQXOZRKPWO5ABIJkZnoijTQPkuVCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797979879;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3kfcteQOoZy+M4KTxYeXpp0yXHgUmo0y4ptfCE6KEpE=;
-	b=b+A4WUFd1fAnjj0hbiqVYdlWMTmQA8DyCkbmM1cT73QlgXlSsgO1TRxeq7Zhq+yXDgDH
-	 Z2rdWX8eCD2YwfEnxLdpWjwNDuNpTR8++9DRlqw7OpbF6r0xMbo1BRLr5JQU3ey6mxNjc
-	 nMnniza+IQsYZfKwP0xIBZdb+RIrjVLuKc9gKhODcoxUFt1w2ZEgUrVROA15Ny6vwUcbS
-	 TrU89lipT7/Vo6StX9NGAfsoHPDnLAMB3tY1li44hKVOJHutxmbKIRs3XO67L9v4N1AWr
-	 6L849cvTBGk0U4f11lcgoZiv8WFmqlqJTDZjFQdKVgvZDfIxNfMun1FfJdQ48WKRtgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797979981;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ntPTmhlpMAeowqByJeoGCBGcB2cNllOlVeHABnvlMck=;
+	b=zNYd8w/DVAO9dp3HLVVm2kyAYDOZDur6Za7LEvgxNIHODikqLeEZX9dgcRCPQdvGaN8n
+	 JfysYPzPvgsYA4F6WMaScnZZjhB04gyustISwkIpGDWXhk3kJosID6UYyq0TQqDsIRU5u
+	 ynDOROKuyST0HSluzKFrmbC314/S6pGjHEaL+5YJfrSyNE1sZszXjgYqhzB5n2xjFNB69
+	 ikUIpuWqhwarqdFp3/Y09nbLDT1va0cvLr6ZUj0tzGMI6kXbBD0+scDX1lZzSibD2wTbN
+	 6u14fc9Qkyx634nse2IZsUMoIaBqYc9Rhp3SdNgiZAs0gIgGpcA6e8cycu0Dga8IQDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LqyaU49g;
-	arc=none smtp.remote-ip=91.218.175.56
-Received: from mta0.migadu.com (out-56.mta0.migadu.com [91.218.175.56])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=U+QjAywq;
+	arc=none smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F5E606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:51:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F5E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 580FD606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:53:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 580FD606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LqyaU49g
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=MO3gDJhKvqKwCu+ScrjfCIrf0a/H9t48bXMwW4G/buY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797979876; v=1; x=1798584676;
- b=LqyaU49g2OugSS4GDmp5v7UJOtKCpjMvkfH0u0K/8/7+/Ss+oPEBbAqMQUJfoZOk6hfBGdJI
- /gtGguL8zr/nZdlEUfn/DLSEd0vfPUj51WrRDyOOkxLrUeyn6wS0AwVjqsltSGSR7DgZ4RFalRi
- lgOHUsZQVlLqRPxNEQN3fuYs=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2cc069afb8447558;
-	Tue, 22 Dec 2026 22:51:15 +0000
-X-Mizu-Trace-ID: 2cc069afb8447558
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <1e73b6d3-6eeb-4de7-a47f-6bd1838b9152@linux.dev>
-Date: Tue, 22 Dec 2026 14:51:07 -0800
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=U+QjAywq
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso1288042a12.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:52:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1797979978; x=1798584778; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ntPTmhlpMAeowqByJeoGCBGcB2cNllOlVeHABnvlMck=;
+        b=U+QjAywqzWgdHmBgowLs0aO8l9y9ZeKbdK8RlrPXk471IT8o6bvu+HC6iA0Obq5LVZ
+         fgqljwHeq/Rv6EAMjYNeJt49HN+VuNRXrGU+L9wJenflCuRt2p7ARX1Xa0xh2MdaM/2A
+         05eJ+EET4Nn02aJHNSH1bJV1FZBQJNO3FkKH5GKnBxMh4gGIVLlr5AcTA8dJL4z4lyEg
+         UhUZoZaMnD1afzDW/6igvlxDPrPWcY0ZI9VAOReW7S/6D02QQZmLXNbhj6mAElcDb5Jw
+         jjDzwJwhDjpcYq9l2bXSoRTntyX19k1tqQutT+aj2/CDPvhoKgQmbDo+WlpGcFGhkiGu
+         bhkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797979978; x=1798584778;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ntPTmhlpMAeowqByJeoGCBGcB2cNllOlVeHABnvlMck=;
+        b=m5U9imkMBDF8JM1a35EiZdANjTL4efUghBKddYOvqCZnl09sxESooLDK3NFMX+Z/+p
+         7wWmFUUwh6YqxHmoy5I1/ZAwEs4uX2L7xVOn16vGoBLGEOPmdnsvcFwQ02hMP5Wckn4b
+         RK6pyn0xdo1j5ja/Jgo6GDkDQc8BAYFyLKDBbJ/6h6i8UF3SdfozhR+ShjSgig7VQHQw
+         TntGJsyxRSUVx5T28EG6LdGQpk80vXsW2nemymJvFiC1CEKsBPctGw5wUqKs5lpb74CQ
+         DdJ+uKO0Xuyc2d4i02kRuX44IcF18MneR4xBGrnOCDgYkysJorDZmcNmu6nCw7X6gOCT
+         IUdg==
+X-Forwarded-Encrypted: i=1; AL+hErGavWPz8Dc6pzuLcMdPAUbL3Aynm87LcJ08bX8Q8wd37G5YoLs0O+aRzCX2xDAtLnneTZkv4E+CFjYkqtM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+id3j6TNEKw3c1kx1mQdbZBKQqaWa/5H23ZdsqMXS1BEK0poY
+	jay0vCaLnFDQ6OeW2Cv7KllMZAS0/271IK64Nnv6ngZy8YlqdbEm9XUseZNK7sA8fQ==
+X-Gm-Gg: AZFdTZffUx7VNvbYP2QQ1uRmQVJwmj9+IOHx4UCSCp85IwEfz5ZQ8UVhxuHW0C3mF1Y
+	s+H/3B8JBfKkXbL6a9lxlsSjGEcYR0KHUncsZGUTrsKWegBiYU8XKPSSXD+uyXA0WWHifeX7+Ab
+	MYmKRHGNaoz/TJ577NTYVPYV2KhO7hgMyqHZbDphVucvF5vXIQVucNbq7aE8DywlZq+Us0mJwMI
+	BmLxLmA6InE2ozoKDABXuasI9MGpr8maN+EqI65dVbswnc8cRR3mMT8vhbw4OT8QOSUbSAFBMkF
+	Kx36WdpPCHCz0ypliZn1s0RT7Dm8a0ujHlW7YxgOTTOWnX+aUeGQaGX1ZuhAh10NiDMARZgTA4n
+	3hunp2NoNglOGBkSFGhLHbxIT3py+M/tru3EXqlnKFm9+xKj8t+/wV0adSJe1VlIdyabWRwRjiJ
+	b71GQqvnIfBXD/vGpDS+Juy+nCfzvh0UWS1XGaPIpvbziwJoFaGDHkQJqDZnLBCrY4R5k4g/0Nf
+	IU55hqaYxEhttmUU/sxwHgtgiWw0zoFWYJr76VzJtXyo6WUfh6x8gFnIcnQddxz/tkuv63irtKR
+	rECsJglU35rPisrv2clwJPP7I6wRDqdwXF6ES4dcM1KylFW2mjistJvoR46SCUOPcMzb/RO3v7X
+	yRvP7uIoUcq2KKY1j1xfbwbPA/aA42GldOOINP3cWkSeNavkoNjjpIy9e/5+BpDbJUiumelc8ar
+	dTz0Fh7gZFPP/nyqhfqPfUkDfuufvamb/Ei2tkcnm9PvE0JlwE8fQZULdn5udcloUAV86Yy1Z9W
+	kqee7v7x5LM6k/RGsJa8EgfisN5e39Zd7i+ddKlRw2jDj5h48BkNihMyTps244Wos3lgVqfZSY7
+	+Ad0pQZ/Fn7WtuEBtmWC44oN5Omgf3E=
+X-Received: by 2002:a05:6402:4504:b0:6d3:46bb:719a with SMTP id 4fb4d7f45d1cf-6d346cab9c0mr1971076a12.41.1797979978592;
+        Tue, 22 Dec 2026 14:52:58 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d36e358512sm796509a12.13.2026.12.22.14.52.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 14:52:57 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: "John W . Linville" <linville@tuxdriver.com>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	ath11k@lists.infradead.org
+Subject: [PATCH wireless-next v2] wifi: mac80211: fix a restart requested during a reconfig
+Date: Tue, 22 Dec 2026 23:52:56 +0100
+Message-ID: <20261222225256.1828950-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,128 +100,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [External] [PATCH 0/7] drivers/perf: riscv: Fix various issues
- reported by sashiko in counter delegation
-From: Atish Patra <atish.patra@linux.dev>
-To: yunhui cui <cuiyunhui@bytedance.com>, Paul Walmsley <pjw@kernel.org>
-Cc: Anup Patel <anup@brainfault.org>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Charlie Jenkins <thecharlesjenkins@gmail.com>,
- linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- Atish Patra <atishp@meta.com>, Sashiko <sashiko-bot@kernel.org>
-References: <20261222-riscv-pmu-cdeleg-fixes-v1-0-180055bed085@meta.com>
- <CAEEQ3wnfO97pc5tTCjrw0H7aWEw9uCgEtvV2WhneHCC0nSE8EQ@mail.gmail.com>
- <821fcc22-5390-4dd1-a03a-46c18d257f04@linux.dev>
-Content-Language: en-US
-In-Reply-To: <821fcc22-5390-4dd1-a03a-46c18d257f04@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
+A driver can call ieee80211_restart_hw() while ieee80211_reconfig() is
+still running, e.g. mt7996 does when an MCU command times out. When the
+running reconfig then finishes, it clears in_reconfig and wakes the
+queues, so the second restart runs with TX and RX enabled. And if
+->add_interface() fails in the first one, all interfaces are shut down
+even though another restart is already queued.
 
+Set in_reconfig and stop the queues in ieee80211_restart_work() as well,
+under the wiphy lock, and end a reconfig early when another restart is
+queued. A request that comes in just before the reconfig finishes can
+still have the queues woken until ieee80211_restart_work() runs, but
+that is no different from the time before the driver notices a crash.
 
-On 12/22/26 11:47 AM, Atish Patra wrote:
-> 
-> On 12/22/26 2:38 AM, yunhui cui wrote:
->> Hi Atish,
->>
->> On Tue, Dec 22, 2026 at 5:33 PM Atish Patra <atish.patra@linux.dev> 
->> wrote:
->>> Address the issues reported by Sashiko's AI review [2-5] against the v10
->>> counter delegation series [1] currently in riscv/for-next, as noted in
->>> [6]. Most of the issues do not affect any regular functionality but 
->>> are needed
->>> for correctness and to avoid unintended side effects of 
->>> misconfiguration.
->>>
->> The seven Fixes tags point to v10 commits in riscv/for-next.
->> If v10 is reworked, those commit IDs could change. Is the idea
->> for the maintainer to fold the fixes into the corresponding v10
->> commits, or to send them upstream as separate commits alongside
->> v10? My understanding is the former.
-> 
-> I am fine with either way. The fixes tag are temporary because
-> I was not sure when Paul is going to send the the PR to Linus.
-> 
-> If this series misses the merge window, then the fixes go in RC
-> window and fixes tag will be updated as per the shas present in 7.5-rc1
-> 
->>
->> Since v10 can still be updated, could you send a v11 directly,
->> with these seven fixes and the earlier patch
->> "drivers/perf: riscv: Restore SBI PMU fixes lost in a rebase"
->> folded into the corresponding v10 patches? That would give the
->> maintainer a complete series to pick up and let us review and
->> test the version intended for upstream.
-> 
-> That's what I said below and sending v11 soon.
-> 
+Fixes: f2753ddbadb0 ("mac80211: add hardware restart function")
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+I used Claude (Anthropic) to help write these patches.
 
-The 7.5-rc1 PR is already merged in last hour. So I will squash the
-"drivers/perf: riscv: Restore SBI PMU fixes lost in a rebase"
+Tested with mac80211_hwsim changed to request a restart from inside a
+reconfig and to fail from there on, with KASAN and lockdep, 3 runs each:
+without the patch the AP goes down when ->add_interface() fails, and 74
+to 104 frames of a flood ping are given to the driver during the second
+restart. With it the AP stays up and there are none.
 
-and send v2 so that it can be sent for rc fixes.
+v2:
+ - rewritten and smaller: return early instead of going on with the
+   warnings disabled
+ - handle a failing ->start() like any other, local->started was wrong
+   otherwise (Sashiko)
+ - don't call ->reconfig_complete() if there's another restart (Sashiko)
+ - never return early in resume (Sashiko)
+ - return before IBSS and NAN are configured, that still warned
+   (Sashiko)
+ - return before the virtual monitor is freed, which leaked its channel
+   context (Sashiko)
+ - return before interfaces are rolled back, which broke the debugfs
+   directories of MLD links (Sashiko)
+ - return before an MLO station is reduced to one active link, the
+   others could stay off (Sashiko)
+ - not changed: a crash while channel contexts or stations are added can
+   still warn, and in the second case leave an MLO station with one
+   active link
+ - say in the commit message that the queues can be woken for a short
+   time (Sashiko)
+ - drop the kernel-doc, add Fixes
+v1: https://lore.kernel.org/r/20261206230433.619549-1-julius@bairaktaris.de
 
-> 
->> Thanks,
->> Yunhui
->>
->>> This series applies on top of riscv/for-next independently of [7].
->>> Pre-existing SBI PMU bugs (such as the unprivileged exclude_kernel
->>> bypass via config1) are left out intentionally and will be a part of
->>> a follow up series.
->>>
->>> The patches end up in a bit larger cleanup that I expected so I will
->>> squash these to v10 and send a v11 in case Paul prefer that approach
->>> as well.
->>>
->>> Tested in QEMU with OpenSBI across SBI and counter delegation modes
->>> (non-retentive idle, kdump, KVM with/without SBI PMU, and SBI v2.0).
->>> RV32 changes are compile-tested only.
->>>
->>> [1] https://lore.kernel.org/r/20261211-counter_delegation-v10-0- 
->>> f1cf3eba83ab@meta.com
->>> [2] https://lore.kernel.org/r/sashiko-outbox-263201@kernel.org
->>> [3] https://lore.kernel.org/r/sashiko-outbox-263247@kernel.org
->>> [4] https://lore.kernel.org/r/sashiko-outbox-263282@kernel.org
->>> [5] https://lore.kernel.org/r/sashiko-outbox-263325@kernel.org
->>> [6] https://lore.kernel.org/r/4ea46c9f-8b54-4d53-925a- 
->>> ca541548366d@linux.dev
->>> [7] https://lore.kernel.org/r/20261215-riscv-pmu-restore-sbi-fixes- 
->>> v1-1-c4fb790358e7@meta.com
->>>
->>> ---
->>> Atish Patra (7):
->>>        drivers/perf: riscv: Fix cyclecfg and instretcfg writes for 
->>> counter delegation
->>>        drivers/perf: riscv: Fix legacy user access with counter 
->>> delegation
->>>        drivers/perf: riscv: Reject raw event codes wider than hpmevent
->>>        drivers/perf: riscv: Fix counter state inherited across kexec/ 
->>> kdump
->>>        drivers/perf: riscv: Reprogram delegated counters after suspend
->>>        drivers/perf: riscv: Handle missing or pre-v3.0 SBI PMU with 
->>> delegation
->>>        drivers/perf: riscv: Unify counter mask lookup and fixed- 
->>> counter selection
->>>
->>>   drivers/perf/riscv_pmu_sbi.c | 279 +++++++++++++++++++++ 
->>> +---------------------
->>>   1 file changed, 144 insertions(+), 135 deletions(-)
->>> ---
->>> base-commit: 5789f030ad976beaa78f5231fca6a6c0409853ea
->>> change-id: 20261216-riscv-pmu-cdeleg-fixes-52a4d8d03a32
->>>
->>> Best regards,
->>> -- 
->>> Atish Patra <atishp@meta.com>
->>>
->>>
-> 
-> _______________________________________________
-> linux-riscv mailing list
-> linux-riscv@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-riscv
+ net/mac80211/main.c |  7 +++++++
+ net/mac80211/util.c | 18 ++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+
+diff --git a/net/mac80211/main.c b/net/mac80211/main.c
+index e03c2dbf4fb84..cdf51b5a5e065 100644
+--- a/net/mac80211/main.c
++++ b/net/mac80211/main.c
+@@ -483,6 +483,13 @@ static void ieee80211_restart_work(struct work_struct *work)
+ 	rtnl_lock();
+ 	/* we might do interface manipulations, so need both */
+ 	wiphy_lock(local->hw.wiphy);
++
++	/* an earlier reconfig may have undone this since the request */
++	ieee80211_stop_queues_by_reason(&local->hw, IEEE80211_MAX_QUEUE_MAP,
++					IEEE80211_QUEUE_STOP_REASON_SUSPEND,
++					false);
++	local->in_reconfig = true;
++
+ 	wiphy_work_flush(local->hw.wiphy, NULL);
+ 
+ 	WARN(test_bit(SCAN_HW_SCANNING, &local->scanning),
+diff --git a/net/mac80211/util.c b/net/mac80211/util.c
+index c8c9ee63c1103..3ba1e705e37d2 100644
+--- a/net/mac80211/util.c
++++ b/net/mac80211/util.c
+@@ -1927,6 +1927,13 @@ static void ieee80211_reconfig_ap_links(struct ieee80211_local *local,
+ 	}
+ }
+ 
++/* restart_work is queued again and will redo a reconfig that is not a resume */
++static bool ieee80211_reconfig_superseded(struct ieee80211_local *local,
++					  bool suspended)
++{
++	return !suspended && work_pending(&local->restart_work);
++}
++
+ int ieee80211_reconfig(struct ieee80211_local *local)
+ {
+ 	struct ieee80211_hw *hw = &local->hw;
+@@ -2037,6 +2044,8 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 		/* in HW restart it exists already */
+ 		WARN_ON(local->resuming);
+ 		res = drv_add_interface(local, sdata);
++		if (res && ieee80211_reconfig_superseded(local, suspended))
++			return 0;
+ 		if (WARN_ON(res)) {
+ 			RCU_INIT_POINTER(local->monitor_sdata, NULL);
+ 			synchronize_net();
+@@ -2054,6 +2063,9 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 		if (sdata->vif.type != NL80211_IFTYPE_AP_VLAN &&
+ 		    ieee80211_sdata_running(sdata)) {
+ 			res = drv_add_interface(local, sdata);
++			if (res &&
++			    ieee80211_reconfig_superseded(local, suspended))
++				return 0;
+ 			if (WARN_ON(res))
+ 				break;
+ 		}
+@@ -2096,6 +2108,9 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 
+ 	ieee80211_configure_filter(local);
+ 
++	if (ieee80211_reconfig_superseded(local, suspended))
++		return 0;
++
+ 	/* Finally also reconfigure all the BSS information */
+ 	list_for_each_entry(sdata, &local->interfaces, list) {
+ 		/* common change flags for all interface types - link only */
+@@ -2366,6 +2381,9 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 		}
+ 	}
+ 
++	if (ieee80211_reconfig_superseded(local, suspended))
++		return 0;
++
+ 	/*
+ 	 * If this is for hw restart things are still running.
+ 	 * We may want to change that later, however.
+
+base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
+-- 
+2.53.0
 
