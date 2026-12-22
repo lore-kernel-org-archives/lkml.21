@@ -1,79 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797915857;
-	b=yKpWUbKcX4ffZwWVhB2qe/HlLndSxyjRfG/jF9nLh9Pb3gaWAfPMnk48cNLLqrmbKQKh
-	 L94gNRWdaFjXV3jlP7ai34c5lXNRPBrt4i1B260vPacDgmMQibf0VQmE1YEBy6L80JxGa
-	 n2ZOrwwj0ztMu9UXIK342DVGmt11O7SW5agcQONGviLo/uIezwgvsJ9+8OCGq9pRati3U
-	 xoAtnoqSt5E42jh7hKbMnpEHPavCDK55rBJ0AsRYhxjirmdOFoRo+LDH1mT9P06la6GIz
-	 gnNI6Dd4+xaCxAnx3QY8I/NpXgr30ihK/IyTWOpDrNSJxGPdFYDGbvCE8uKopCRtNIQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797915857;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3WQQN0DOUMdv0tjRwqYZ9ONM38eMQ3raGSBlw38YqsU=;
-	b=WdYpxKwdjrmH9WXP0EJxtNEqIji3L+RVgOWrXgivKlIGS8zsOqieYSux53ghe8QeJp36
-	 DwLXoyntP3KcxYk0RgnG0hn5TzcNXbbheqOlU6LoGtK2iOlNRk5/8dcWI82biLzAkSHnB
-	 LiAd2hnm1W9Yw/f33577MI+/ICg+zS50V3Rkcbfyd0v201RciqQvhqPEZPSlOXZARCmui
-	 3XQjNbKZfFAztB58EUtSuY/aST3TwWMAq72h8WdugOuwX03/Q63HaEQQzTycaWVrdIJGr
-	 +fS4Qb8T6p0REquqVeeZ9modhawmSpW4dRC0ESncizShLO1uwE8X2t7zPk/Vz0IXI+g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+K5y2cD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 435C1606A338;
-	Tue, 22 Dec 2026 05:04:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+K5y2cD
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797915857;
-	b=yhwy14c7byEBEmSH8V3PWjH6tkse/saYV7jSD9Mq8zaJaooRMbvFoKPsvuVloy30JkWx
-	 4VND19Q4whe/desUJIxncdacHs9lWxagdaZp3NMkbSp2AwQ7qxLpuUzeLlT0qoisx9/+w
-	 a7gKQvjFSK9YskFkaIfjGkD5T94nyUOxKUohCW9y/E5Sic4RXuerpP6hyAlmkPBC64GdB
-	 xL/Qjb2092Jd+0whP8qU/wWsxYmtkPG7xXCUvRp+buihOZ0GDzChdMXB/sRZgl87pS1dY
-	 qHtB2KYWfMfZ+nV0irhgKTi8/MoKT07K9wTHyYGsKos3VFCy3+xuWAbaEn92Fbq4ziA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797915857;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3WQQN0DOUMdv0tjRwqYZ9ONM38eMQ3raGSBlw38YqsU=;
-	b=Hdb7fpBl/jOMBb0LTObldfblTuQ43UDefhKvzm8eUepRvT+U3tatNB7fOSJIOco3aRt9
-	 SAzkqVZMSZNYD4lnsel6C/Na4u6jcGaJNsSYJ3rmDEZ8dk0BQ0t924/AZu8ZvWTVYLRpL
-	 JbSuVmiX0YI/hXJcx/ln7A70y5HaudUrvadUxL6bl4OTT+TaL2/tfvT0JxrpE3obxgc3I
-	 sIgQOo4G7Ls0hCv5CsFksYTcvqsLOt1dxeS1+JjHzK9rMmFsMU6s1b3f81X+EkXxCGk1S
-	 eu63loDduzdR9AOJIgDQHhxciBQPQtmgP7sMZNvGhlxz98URgjDUQwPB9JXmjV+6B0w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.242.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797915865;
+	b=D+o0700BruSmBv+l+V2C7LN7HQZVJLFj9+evylckue5kZqWuJX2QULIDJV+fGs05sn4z
+	 M1F2MkHb7zZJDyZA652JnMaADBMu6YgzdoUbdVg8a/0Cx4EKE6EDYHKoy6bIda4Tg3v78
+	 MeeFyYubY8uPp4vfrMa//z7S0NEBbiZh5oFvM1citFgp8+NagvCD9QVOKJDoJqmm1tVKZ
+	 kjwOPU8BdJh5iw9rHuM+rz8fDi9zphF+fVv+ZxtUZFvnbqxNrvx9xo32Su7Ahfw35ogKI
+	 PwXPSBdDABEUyietHnM3jF+CKHE3xkKiAbjbLmKQWfRzvs17zQC0RQE6bz5S/BjKoxA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797915865;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9S9FdDRruUVysVlMQxhH34usYATMRH5D0H1+8EKrLSk=;
+	b=5lXiONCUn9ACdJb0TQKtTcdGncwAAwZJg+GUSZp5OR4Ob0SbofYApu5ZuyrJT0/MXogD
+	 uoOmkzDDTEVTDinR8/IpX3oqm5uZLtnsxzuVqAQl7i3T41ezWz/Yh1T/2cnIfrd0a4SHf
+	 yN0WYPPLFdz6Y/gseKHqnlH7n2KjLoBBxY700PTnO5W4Nij/hn9++UHHdl3ZVc12QJ2mM
+	 Do+FqNG9qvNmoWjUkRYR+Ybd4bEUf1Wz+Z8mtey1rUc3pwpsdppm7YU1SvGjwmexR7CY3
+	 Y7qK6c29QkB+YympnQNhnE2iWuUYLw3wKtErBNigooD3Lbu9r/M3EQhbfZJWl7sWRYQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=KkZ3EZw9;
+	arc=none smtp.remote-ip=106.10.242.179
+Received: from sonic303-2.consmr.mail.sg3.yahoo.com (sonic303-2.consmr.mail.sg3.yahoo.com [106.10.242.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7E6211F000DB;
-	Tue, 22 Dec 2026 05:04:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797915857;
-	bh=3WQQN0DOUMdv0tjRwqYZ9ONM38eMQ3raGSBlw38YqsU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=P+K5y2cDTjqBysT64aap6TZ54YLXtUAPQ+UzP4H9gaNVVRnEjf+CVvwAG/0S+iyLh
-	 j7vhOPgFFRX4+Dt1o3GdAKRb8pg8jUWjTsbmNMtIYCQGwEyvXSfDWeZ85o4eD/arso
-	 3fcNfsiOOvXJ2Plo8iK5dQ+cxXr8edbX/UTQVuFQbTCoinx/1qzMJwNHZ58Z/Q7Ka0
-	 4f2D823NAps3MH35rdO9CNheUNL3xBh8u21Z8X/rluRPlu4RFEryxFfLiXYCvgaedg
-	 qz5fllATN1c0opSiqQ2FK45cyPhUYNvR0ri5zWWH5Eec5PuOrUGJrl4K0VnCbwst+9
-	 BF53OYupj1+FA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0F97D56626;
-	Tue, 22 Dec 2026 05:04:16 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Tue, 22 Dec 2026 05:04:10 +0000
-Subject: [PATCH v3 2/2] PCI: meson: Raise N_FTS and advertise the matching
- L0s exit latency
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 508ED606A692
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:04:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 508ED606A692
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=KkZ3EZw9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797915862; bh=9S9FdDRruUVysVlMQxhH34usYATMRH5D0H1+8EKrLSk=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=KkZ3EZw93pc7Qdysf+kbdAwHNQAmM7vpYqQm6oxkgQ+bYYzxZPAwM66+3qjEDOtv7UuuGvt5pNl
+ HHOfMObWOSWRM2JSuDqCNEczVR5oB8LjFLMNX8CA7w5Yi2Njy/NBn4YAHDBoa2Pr56DAyABdn8VeP
+ Om4fdSSkUl7Iun0a/fun2XcpWloGRpy14wIhqnt26iU1ScuRe3REQ28jd06g9EkZ+ByrlpkGCFsKN
+ 699wm+uY3pGSiqSXKR5ZX60NG4PX5Src6FFV0NcdI5vsI2YOFqkvXfZeBAGjgsPmcHCHRTiHIcQ1/
+ UCWolBBId/N7VIdENefKv7EYC1JkGbqYoFbw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797915862; bh=8Jlf1Dik9HX6pTijf4ckeHo1LRQduLW+W4GB/B//o4V=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=txZFb9DAd3KWbejPEDKIFoLxga7
+ rY0m3SImJWunEgIz57ZCx/BezlGjT5llMplbNdbhX4dKX1QRO7RLScPdJwUQUUmTOzSvAt1wl1Deq
+ 9PafqwpPgwCEDSPiCVCownDJgPyc5INaF3ds3SPZfx8+lpHVCLGTk+cDY1C76AxbnD3DMQ6tCiL7u
+ 3WpRGsN4YrpKPt7azJ12szBYPgbtmi886U8xnwPvXJA9ol7+q6nXIH34l4NZ+elOhdCMKtrh9Jned
+ 4GRZH7tiT0ZvZKH/mbY/dIeyjc5lNsWxCJ53gQ5SAFi1lEJgA/truW/pFvjUjlbgkkXJq2xpR0av4
+ Tu7ZjHQ==
+X-YMail-OSG: VlTQMaEVM1mtPwAFrWu3uk.2BtZSD1xH4U7bCpXHDtqWf75uTv9cPj1pUE8aWZS
+ kWvs8hfDhbaUjyIuSlSw4uGUjs8EGHJs.X0SLqnL8I2C4iIZ7r47Ag4g_xtf170cD4BUR0VRISUk
+ i4obFWO48sUZEu5y7L2n2NwsUAlhL8AFQUdceQsbvaSawcTKENFHEgWUndTQzxVzOZvDUEq_Ot5j
+ POX4q.uyvdGej7uNpEleBr5EAYH.iTp2jgvXANSGxmHl5ZoUELfbdcVhCLqNuqX4ijDKj6S8H6XU
+ mRMl_p8rzZRulyHkQcI18CK6qu8JPDVoX4xRMPZpUwDG4PgLof0_2WXIBi_82xPBjHWH9TNS7.Y4
+ o6cbQ_p0L5jXKMHZGJoxgjqi9KKVx_jSCTkGVULgbK0GDhtH5Bbgf9GPloiEwV8q27m7WHvvBDiB
+ BD1UQK_V1r4bfLfgd7Yhq3Exu.C1XgIvao7az4tp.bnpHqQ6Oc9kggsT4zDxTfi8YXFNAvgTs52L
+ CzuXxYBzpnR.iPf.3lesUPTtnpJ3q.vPeP5nbzDAG1iDawmCBfj6aAViCz10fUuhT8PSYJBqEIik
+ MYyG8Z0xI3nKx9UBHj5jPrqsOA5fFEXSr42TcpfmguWJfGLjC1issMB9xzqSbS.nyRXCB5t5CN5k
+ 5XjkmVp92INLUHvZzCEpZJePrlwyqpE18pyTPUtsRqj3CEHfnzst7ycHU4SJeGG4ODzx0.ZylihR
+ 4EcUo43cPVNCcUMkcDPn5jy2qKK_._JwjGc4wl5kTtBbCRh3VHtHmbRXd8WNhfD2CPFse6SL6LLK
+ qAmRLGPUuK8904TTcA1QuxVnpu2mcmzcos2mwU4Zi5hKqtKuy2biXwbdPSmrrzzZOxRRzbs1MWoY
+ olgBwNngXExtXCvXfYqpj7KhkEjMZYNiceYhITLXMwFgXnvgxc2m._FugsRlNBTe94JX3odN0MR5
+ _WYWsdWbZyoy.BT8qMFXjt0f0GYSr8aQxh_C9jfxEP8rCPGeSvxCvxyWmVWMybEye3aTjhG0v7hH
+ idO.a_sBceKGP.CI5F3THdbyMPT4SzgQ9tuyjGJiUb3TecLyXqKWelIDWoa5mIdzKbqMxPQoeRnK
+ bZbCQFvzD_ShcZXBZUmt0hC4XtbJS3lPcQ21Bk3rubGGgUZbhr6pgQxLcFDPHBf3PoNaJ66gWE25
+ EqTczhnHlWcprWFQ7hejvQLjla43mA6RbxEhpnjlsbEPAa4lQ88itIxV1EfJJD4Swalj6uAta7Sd
+ YdYsVPqpPscEKiQnSUHD85j412TPjC4zj.zsGbZLNcfDTo_k62XEOMMOXKyQrPxC0Mwhg8NxHKl0
+ I_jo1XwAoATQX1nt8BqOpZOsS4KS9OTyjiwR_eOUhwYPO67iRJI50CkJOXKjoi3wU_t4LHCFG6we
+ J8NR5mZjY.OR0DgOUVfI2as4eJTxg_7zvxM65a8LM8rT6UfNnHbr0glYc1dOTDpUVyMy1x4hdC_R
+ JiYOfJLEE.WPSzxOKYzpHgWOeekAeXOagixbsx8Gewyd4ZchiQMv4loX.8h5BhD77wjpYYFXH6Ik
+ PmrZxT3DmX3u.5smwLnOlESe3qMip43HzslL1fcSjqHtG7PWT_GfqR1v5bEouULP0eyTfdf3H7J6
+ dnlkFkFwuwEl6SV5iIywRfUkzyV5jL6dpNEk95beEL3_9KCW0IL.8vUCq4kKWW3ccnHEzoyauuGT
+ 2PTOdJbr21Z.JyzIkHwp4ZUCNw_yFqQO.fV3Jkp8HNrqzJMBlKH.U9piPDtdRigS6j3mFJ.hkvlI
+ mmI..rrxWETctnc4Vn4bmeW.znDUKpGy_GCG8YN1RHEMt829K.1ePD2mfB8pK9be9wVHbUSfdXWZ
+ T7ht94XfO3GCOpklvU2A5nM1beao19zEYlEGRg_HvNd1UGSlog5TrLngAW7AzFWaMsMxGaPlq7fk
+ U1ydQ5osiFsJ.RAvCedZrF0q4xzAiCgjp29RfRAuv.ptNQm7umQ5NO38kli_BW45IeJw0d7Zf4jw
+ jkMfrJIlMetyspTcXKVbyl2Z20pUusE2tXpx0YHdxMDrZpF9XLlOK9VIAtKpEJmTrTPpFn99mxSg
+ GuLw89_ypcywmpKPyBqxrn7xmtn43R82HZcGXx21qIbBC3hAmoHzflwx4c35CwripwFobaWBohg_
+ DlM0XcQ2_LYcjVWczzdQ_doGCTBVg0NxSs6WKBXRSQ.V9bF9BvW4nJLBs0PBwvge7EbYBoluKFKb
+ iQFtZv3g9V7NSaUF8J5JHdLpUwimmAdwFVRZRasPl26dA.znbFpMt9p4j6GnclyEnjUwJr9eLClz
+ KCy2z9pP0g2rc1zj8Ky1V3Q--
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: 1026c5c5-44ea-4b25-b0d4-880a2e601b62
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic303.consmr.mail.sg3.yahoo.com with HTTP; Tue, 22 Dec 2026 05:04:22 +0000
+Received: by hermes--production-sg3-5ff9d6888d-l47bf (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 78e948768b4ee8ba6acdb04dabe20266;
+          Tue, 22 Dec 2026 05:02:21 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Cc: Chia-I Wu <olvaffe@gmail.com>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH] pmdomain: mediatek: mtk-mfg: Fix the size of the nvmem device
+Date: Tue, 22 Dec 2026 10:32:14 +0530
+Message-ID: <20261222050216.24322-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <xXEs2_9tQVCNntLLbwd9Og@collabora.com>
+References: <20261213-aries-mfg-nvmem-v1-1-9d0f6072312f@yahoo.com> <xXEs2_9tQVCNntLLbwd9Og@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,147 +113,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-b4-pci-meson-n-fts-v3-2-5f84858b41d5@iav.lv>
-References: <20261222-b4-pci-meson-n-fts-v3-0-5f84858b41d5@iav.lv>
-In-Reply-To: <20261222-b4-pci-meson-n-fts-v3-0-5f84858b41d5@iav.lv>
-To: Yue Wang <yue.wang@Amlogic.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Heiko Stuebner <heiko@sntech.de>, Hanjie Lin <hanjie.lin@amlogic.com>, 
- Jingoo Han <jingoohan1@gmail.com>
-Cc: linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Lucas Tanure <tanure@linux.com>, 
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
- Shawn Lin <shawn.lin@rock-chips.com>, linux-rockchip@lists.infradead.org, 
- stable@vger.kernel.org, Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3497; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=tSHGwHpFPgbDoh/UKMinpTWc8kGwBkG2M848fGaEmzo=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNlaLOd+hy6u9JuV9mKnn7i/A9u/wq/vdYNszGKXXww7E
- FtwOrOyo5SFQYyLQVZMkWXCIY1bGUuu/vX3MH8AM4eVCWQIAxenAEzkfxHD/5wZ+6t2l4kccI7d
- J6n0Pmh1tHkF84OguSf2PVszv06kQIrhf0Ht/9VLs85obHiZ0rxcePIb7aqI6qAPn7Rvc3/j6Fb
- /xwoA
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Reply-To: iav@iav.lv
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Igor Velkov <iav@iav.lv>
+Hi Nicolas,
 
-The driver leaves N_FTS, the number of Fast Training Sequences the Root
-Port needs to get out of L0s, at the hardware default of 44.  On
-ODROID-HC4 (SM1, ASM1061 SATA behind the port, 5 GT/s x1) the link then
-drops when ASPM L0s and L1 are both on: rebinding ahci, which resets the
-SATA ports, loses the ASM1061 after 2 to 17 rounds, and it stays lost
-until PERST#.
-Since v6.18 the ASPM core turns both states on by default on devicetree
-platforms if both ends of the link support them.
+On Mon, 14 Dec 2026 13:25:54 +0100, Nicolas Frattaroli wrote:
+> Plus, I don't see how you can get -ERANGE from a read from the
+> nvmem cell.
 
-More FTS make the loss rarer: it came in rounds 6 and 11 with 128, in
-round 101 with 192, and not at all in 1700 rounds with 255.  Set 255, the
-maximum, as pcie-dw-rockchip does.
+It's new in v7.4, from the commit Chia-I found: ae35ac13e1a5 ("nvmem:
+core: reject reads and writes beyond the device size"). The driver
+registers a 4 byte device with the cell at offset 0xd8, so every read of
+it is now rejected. It isn't related to the DT. Sorry, I should have
+named that commit in the patch.
 
-255 FTS take 4.08 us at 2.5 GT/s, but the Root Port advertises an L0s
-exit latency of 512 ns to 1 us.  Advertise more than 4 us, so that the
-ASPM core leaves L0s towards the Root Port off for any endpoint that sets
-a limit.  The ASM1061 accepts at most 1 us; ODROID-HC4 now runs with L1
-only.
+It's also queued for 7.3-stable, which has the same code here.
 
-Keep both values in match data, so that a controller that needs other
-ones can have them.
+For v2 I'd keep the size at 4, put the cell at offset 0 and read
+GF_REG_SHADER_PRESENT in the callback, so that the rest of the shared
+memory isn't exposed. Is that OK for you, or do you prefer this version?
 
-Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
-Cc: stable@vger.kernel.org # 6.18.x
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
- drivers/pci/controller/dwc/pci-meson.c | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
-
-diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
-index fcfdd032d925..a7c9bc31a0e5 100644
---- a/drivers/pci/controller/dwc/pci-meson.c
-+++ b/drivers/pci/controller/dwc/pci-meson.c
-@@ -9,6 +9,7 @@
- #include <linux/clk.h>
- #include <linux/delay.h>
- #include <linux/gpio/consumer.h>
-+#include <linux/of.h>
- #include <linux/pci.h>
- #include <linux/platform_device.h>
- #include <linux/reset.h>
-@@ -59,6 +60,11 @@ struct meson_pcie_rc_reset {
- 	struct reset_control *apb;
- };
- 
-+struct meson_pcie_of_data {
-+	u8 n_fts;		/* N_FTS for Gen1 and Gen2 */
-+	u8 l0s_exit_latency;	/* LNKCAP L0SEL that covers n_fts */
-+};
-+
- struct meson_pcie {
- 	struct dw_pcie pci;
- 	void __iomem *cfg_base;
-@@ -361,11 +367,16 @@ static const struct dw_pcie_ops dw_pcie_ops = {
- 
- static int meson_pcie_probe(struct platform_device *pdev)
- {
-+	const struct meson_pcie_of_data *data;
- 	struct device *dev = &pdev->dev;
- 	struct dw_pcie *pci;
- 	struct meson_pcie *mp;
- 	int ret;
- 
-+	data = of_device_get_match_data(dev);
-+	if (!data)
-+		return -EINVAL;
-+
- 	mp = devm_kzalloc(dev, sizeof(*mp), GFP_KERNEL);
- 	if (!mp)
- 		return -ENOMEM;
-@@ -373,6 +384,9 @@ static int meson_pcie_probe(struct platform_device *pdev)
- 	pci = &mp->pci;
- 	pci->dev = dev;
- 	pci->ops = &dw_pcie_ops;
-+	pci->n_fts[0] = data->n_fts; /* Gen1 */
-+	pci->n_fts[1] = data->n_fts; /* Gen2 */
-+	pci->l0s_exit_latency = data->l0s_exit_latency;
- 	pci->pp.ops = &meson_pcie_host_ops;
- 	pci->num_lanes = 1;
- 
-@@ -441,12 +455,21 @@ static void meson_pcie_remove(struct platform_device *pdev)
- 	meson_pcie_power_off(mp);
- }
- 
-+/* With the default N_FTS of 44 the link can drop with L0s and L1 on */
-+static const struct meson_pcie_of_data meson_pcie_data = {
-+	.n_fts = 255,
-+	/* More than 4 us: 255 FTS take 4.08 us at 2.5 GT/s */
-+	.l0s_exit_latency = 0x7,
-+};
-+
- static const struct of_device_id meson_pcie_of_match[] = {
- 	{
- 		.compatible = "amlogic,axg-pcie",
-+		.data = &meson_pcie_data,
- 	},
- 	{
- 		.compatible = "amlogic,g12a-pcie",
-+		.data = &meson_pcie_data,
- 	},
- 	{},
- };
-
--- 
-2.53.0
-
-
+Best regards,
+Venkat
