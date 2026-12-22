@@ -1,90 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946708;
-	b=iZ2BYzxGHUxRc/bA/dhtySYqSFWCD6lDWHGyPrwlDiZUwdKNALwiYJfi6sKcY47E1DJe
-	 3pNi/xTjmtse3/WMRtw1fN8W8R3SbJOqG7DPjr29QbQNumkBYacrEND7W84JfKL87zZqp
-	 LBZ6aCrtz70u9ZVTNqh0q3RMBgeNwUHO4L2MX9df5xUytV2IiOSgPFJ9ig2JuTTvTMrSa
-	 n2PWZjRphrFGi+xbfvj8fBDqEAM4A3LSsrJAEImd3eZrtPP1b2lEyqRZzfVLtCOksIsYu
-	 9lWdV7fc52t/ZcQCObr4qohHd13vD6x/VA2HqkJYCymmprk2v7qgR36Om1VjUIzv2Bg==
+	t=1797946758;
+	b=SvN1+7SfXtA/CNrxfCLVWYgXWadH5UDHP2nAsJkNLmbgnNN9A12ydbLKdJa15oQd2PEH
+	 OaC7nA42/1ld8FD9hsozOr2sNIaJ47mZzf5lUG8U1i9oJnvNzA3bWwkav4Nkodc7iZdot
+	 +bGoXg1KR05YQohD43l1xdrSLMnz9HLyw4Q+Fxk/eECCWuL5NCU9YJIt2f1T6yXtZPrpi
+	 nA2Xo/aeOHIte+UjUhm+hoTVGRTSK/QOmD33hLkoKERA1lcgTdv+I2Hzz0gzTAcfHD/oQ
+	 soDvXkkUD3PDpcT+jP7DpYY412K/7sjlorFYeO21h7TmzPdLd1jIXFuMkcsWEP9HLRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946708;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Tp54vPMpK6wS9yRQ+JijAjoJIF6MHPT89UFxsh+fjr0=;
-	b=ksXQ3e5+Rz9OyPfsUZbrMAm7wCPjPnpwqtlNF6xkCnW16JRK6BUzSO8V88bMGmn8Teoz
-	 1jjUYEfvLlYEaZtxDfJ8t0xhnYdAJ93B674BHBCVRqUvAI0iUhX47ZTbwL5FEmlnpVGmK
-	 P5Ht5eNqD5jrQIG2iSH9Y6ekwwHaXZ12gESLrLzgYVf9mG3g2tPEUxt5gJGivuXq7Hvz7
-	 vEFQZCsvpDJo58//IVkdMv8Hgo5XKZCp9MErCDFOJ74QZPIA/R4Wz/95DOOsCoJZTMUd8
-	 Ae3IvK4Yvz9pxemA2FHH2o3pFBmpp8xrdIbAcjB+/wkn4BzFUM5ekcKjv33wRamR3hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946758;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FX4COcV0KxetYYRZV3rVp9BrKqx4OAtCvW45NGx/AyY=;
+	b=zyXTkrp+X6ivepVcQlvi2sWyQt+zegA3/9JbjQRMgcxiNf5avIJUQ2iLRYd9zFPQlj9N
+	 78GvHwFv+Cm6/sjsNjdX5A00HNyhIlNlogJZ1IwZRcVEMrtjD3nYCkgly5AXKZeVXonvp
+	 n8KfFvt85dgm8RAec9q64xkW0gsEgEJjufUz8oxThjlpFIrB1gCjSNoWNC8Ip/m6BeoIv
+	 GGKovX8R9NgHa+3GnMi17tJZgBikY01bV3/JXLEW9nploDM7xMNkOAU6Sk15/svBbPOLK
+	 jxjo4tCZ/utM2HvFHdGdSW9n+ddhUW+NkhIejpt051hcaRKjxHA+m/IEYfmG6lq5RvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=I78eA95t;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nkCRkIn2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B127606A33D
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:38:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B127606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 27F2A606A31A;
+	Tue, 22 Dec 2026 13:39:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=I78eA95t
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMDXcYA585186;
-	Tue, 22 Dec 2026 13:38:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=Tp54vPMpK6wS9yRQ+
-	JijAjoJIF6MHPT89UFxsh+fjr0=; b=I78eA95t/fcAweZUOpFus/nLK1VcHT9i2
-	WCwSFUYsjyigSRRW8JnBDkxTGkhp1bQ39oC5y5qv5tJfWJ1HDkWw3lZYmWBxEkp6
-	GMlDa7k9lVRTSTHyWBkcw2sVQtjpq/ibdX/LZLyuvgT5I8SCy8BlI3Yxgsp671AW
-	6wd6OnXzjvLciLfTmtq9d9Pre5YFTOZTunRXCnpqVxbPnKgyz3aHHZdKMt3uARxq
-	RcKRvlMk9CtrxsWocy+CaA7X5oVPCi5rjFjah6KuzaML1sbv4usB2ycV70iyEQ9e
-	oBfPCu4sLtNpRhCqEjc69ArPFPpVzQ9nOuPEY7kbxgZJvsjwzz/rw==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jqeefjew1-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 13:38:16 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMDYQLT1948917;
-	Tue, 22 Dec 2026 13:38:15 GMT
-Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp5rh0uj5-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 13:38:15 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BMDcDke64881126
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 22 Dec 2026 13:38:13 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B8E3358056;
-	Tue, 22 Dec 2026 13:38:13 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 90D265803F;
-	Tue, 22 Dec 2026 13:38:10 +0000 (GMT)
-Received: from li-7bb28a4c-2dab-11b2-a85c-887b5c60d769.ibm.com.com (unknown [9.39.20.174])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 22 Dec 2026 13:38:10 +0000 (GMT)
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-To: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org
-Cc: sshegde@linux.ibm.com, christophe.leroy@csgroup.eu,
-        linux-kernel@vger.kernel.org, ritesh.list@gmail.com, npiggin@gmail.com,
-        mpe@ellerman.id.au
-Subject: [PATCH 11/11] powerpc/eeh: Remove unused eeh_addr_cache_print
-Date: Tue, 22 Dec 2026 19:07:26 +0530
-Message-ID: <20261222133726.206675-12-sshegde@linux.ibm.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261222133726.206675-1-sshegde@linux.ibm.com>
-References: <20261222133726.206675-1-sshegde@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nkCRkIn2
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2B6FD1F000D9;
+	Tue, 22 Dec 2026 13:39:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797946757;
+	bh=FX4COcV0KxetYYRZV3rVp9BrKqx4OAtCvW45NGx/AyY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nkCRkIn2zO2zWSSOgiO78jo4W2SOGuOUupj4JhUc/NvRZ1lb3jsKpIPsuFyazidhl
+	 KYSV4uPjUwv6tmN2gPPgGjxZSO0fNu9ixSSlIxzVhLHDydIfVgrMpln0Uw2Gk052bS
+	 y8Q13MZpW4lA+KkBK6FnhJ0+4cZsFIKeoXoKQa2PtOiNKv7RqqqHqLTurjayC4QonB
+	 dwPkiZl/C+z9r/ob1weaKzw6XZIFAvdKhPfgeoXD6twdZBSp7dYsNdboez+aKRoTsr
+	 C1ejUGPfCRxDninJh+NeOZzB3tZcjELt/+b3vTnQFGcPJtCPoERnQWWTjkl3cAVvYg
+	 bTqbYYdV6OmiA==
+Date: Tue, 22 Dec 2026 15:39:13 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Luyao Bai <bailuyao1997@gmail.com>
+Cc: Peter Huewe <peterhuewe@gmx.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] tpm: tpm_i2c_infineon: Fix locality leak on registration
+ failure
+Message-ID: <ayp9gRjZ3pPB14Wq@kernel.org>
+References: <20261221235609.1020626-1-bailuyao1997@gmail.com>
+ <ayp7748Hub-UlDy6@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,83 +58,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=d9NgWhjE c=1 sm=1 tr=0 ts=6b2a7d48 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8 a=N8Qx6X2r8MLMmU7sbF8A:9
-X-Proofpoint-ORIG-GUID: BwFjlBDMarPyUMaSTIIvEg_yUXeEKp4s
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzNyBTYWx0ZWRfX6AWJsvxfrDVe
- o1REMbhwA8tJnAhWGeAxNtGOAP8qUkETCKzuBpzGsaeU+QPK/gHtNz+dmjEz7OGHrhyFiJBbk6O
- chgUbmP74I47VOOcq9HHwtjjFCIyHLqjPR7nx0qquHF/cakDFuLae7sroXLTbniPXLr+Tqf/BCT
- LzsvRKKINF89343+GVjyguwCurpf/cH7IaNtnq+fjWhdhC/Baz3HAbL3NCGcI4uzL7fHSOtTBOj
- cpxqq2RoOTbky6u3pgZI5/e6G/yB+eeHHqkBRjjw6HSMUAnZqU39no9rhQehjvkbkQ2qLMp1LQW
- vxLXhwFfTXO4LQLYecfSiHbqOE3Ltr/xkQCVXxApx4uo+Qh18aHKqYolXJxHa1VjbMmJsWirryu
- h7Ip2yOM8ldrtLNUTpwLRTPV/n58R36OjpSju11zg6l6/Pw0mOlJoHX67ljtbEpZFzwyoibXFyC
- 9JFnM1ubJUST1O1Ik7w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzNyBTYWx0ZWRfX2imm1/XlHSXF
- tPrMnZjuAz4pt/TWw91UNZvzDeQVG+18pdFvE9anC97v1IIPBakYHH3vZqd/Mlj/9jDJ62cdRwl
- 6Bz4fE4IUEHeV0Z8SuIAf8phW21C8H0=
-X-Proofpoint-GUID: 71MWnxYc5lJoFI4nzKd47pL0Fh45qKvF
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_04,2026-12-22_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 adultscore=0 lowpriorityscore=0 phishscore=0
- suspectscore=0 priorityscore=1501 bulkscore=0 clxscore=1015 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220037
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayp7748Hub-UlDy6@kernel.org>
 
-eeh_addr_cache_print() is a debugging helper that prints the
-contents of the EEH address cache.
+On Tue, Dec 22, 2026 at 03:32:34PM +0200, Jarkko Sakkinen wrote:
+> On Mon, Dec 21, 2026 at 11:56:09PM +0000, Luyao Bai wrote:
+> > tpm_tis_i2c_init() claims locality 0 with request_locality() and gives
+> > it up again on the out_release path when a later step fails. The result
+> > of tpm_chip_register() is returned directly, though. If the
+> > registration fails, for example because the TPM does not accept the
+> > first command, the probe fails with locality 0 still active in the TPM.
+> > It stays active until some later probe of the device: the driver has
+> > no relinquish_locality callback that the TPM core could call, and
+> > remove() does not run after a failed probe.
+> > 
+> > Go to out_release when tpm_chip_register() fails.
+> > 
+> > This was found with an experimental script that looks for probe
+> > functions that return the result of their last registration call
+> > directly although an earlier failure path in the same function releases
+> > a resource. We wrote it for a research project that turns review
+> > feedback on earlier kernel patches into search rules. The hit was then
+> > checked by an AI code review agent, and I confirmed it by reading the
+> > code.
+> > 
+> > I have no Infineon I2C TPM. I tested in a QEMU guest on
+> > v7.4-rc7-58-gdb76e4b3b62c with a test module that registers an I2C
+> > adapter without hardware. The device on it answers TPM_ACCESS and
+> > TPM_DID_VID like an SLB 9645 but never reports commandReady in TPM_STS,
+> > so the unmodified driver claims the locality, recognises the chip, and
+> > tpm_chip_register() fails ("A TPM error (-62) occurred attempting to
+> > determine the timeouts"). Without this patch the driver does not write
+> > activeLocality to TPM_ACCESS, and locality 0 is still active after the
+> > failed probe. With this patch it is given up before the probe returns.
+> > Not tested on real hardware.
+> > 
+> > Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
+> > warnings.
+> > 
+> > Fixes: afb5abc262e9 ("tpm: two-phase chip management functions")
+> > Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
+> > ---
+> 
+> I think the change is right but please try to understand it yourself
+> and write a more brief and understandable description.
 
-eeh_addr_cache_show exists to print based on the debugfs eeh_addr_cache.
-One can write the similar code if really needed for debugging.
+I wrote a reproducer means:
 
-eeh_addr_cache_print has no callers, even when DEBUG is enabled.
-Remove the unused helper.
+1. I did not write the code.
+1. I did not read the code.
+1. I did not test the code (because LLM wrote the reproducer).
 
-Signed-off-by: Shrikanth Hegde <sshegde@linux.ibm.com>
----
- arch/powerpc/kernel/eeh_cache.c | 23 -----------------------
- 1 file changed, 23 deletions(-)
+That makes you an untrusworhy source for patches.
 
-diff --git a/arch/powerpc/kernel/eeh_cache.c b/arch/powerpc/kernel/eeh_cache.c
-index 57e5382f790a..d47b16d057c8 100644
---- a/arch/powerpc/kernel/eeh_cache.c
-+++ b/arch/powerpc/kernel/eeh_cache.c
-@@ -90,29 +90,6 @@ struct eeh_dev *eeh_addr_cache_get_dev(unsigned long addr)
- 	return edev;
- }
- 
--#ifdef DEBUG
--/*
-- * Handy-dandy debug print routine, does nothing more
-- * than print out the contents of our addr cache.
-- */
--static void eeh_addr_cache_print(struct pci_io_addr_cache *cache)
--{
--	struct rb_node *n;
--	int cnt = 0;
--
--	n = rb_first(&cache->rb_root);
--	while (n) {
--		struct pci_io_addr_range *piar;
--		piar = rb_entry(n, struct pci_io_addr_range, rb_node);
--		pr_info("PCI: %s addr range %d [%pap-%pap]: %s\n",
--		       (piar->flags & IORESOURCE_IO) ? "i/o" : "mem", cnt,
--		       &piar->addr_lo, &piar->addr_hi, pci_name(piar->pcidev));
--		cnt++;
--		n = rb_next(n);
--	}
--}
--#endif
--
- /* Insert address range into the rb tree. */
- static struct pci_io_addr_range *
- eeh_addr_cache_insert(struct pci_dev *dev, resource_size_t alo,
--- 
-2.52.0
+That is why it is important that you explain how you got it.
+
+Br, Jarkko
 
