@@ -1,85 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797941980;
-	b=31DdxoWeFeiEIHZARZ8Ebd6feNk1shR2YkkmJjviur/gYoZ/3xVwufv8vx/EGcRasxe8
-	 yguJGMnA1GyWbB4cL9GNpg38Zubrhz1WZLER4fnb4CRHHnDvDqTBkJkd6huyxt2YAnKOP
-	 DkkHcQA5L91LuTz7LHnHB9NCBJ/3wgZKFOT4GvEUcRYBsIMPIGcU0AY21eo9/g8GdeU7g
-	 DUShSqnZIM+flDn29DJWSvstd6Jd0mK/1qLMs0PR/vFF9SdDKloHRkjXQAvMmMTb3za6Z
-	 qigYR09H0nJ+EKPYo03emWJSFbXXIsjLy9gSXNshkMnvy7zNkKxdeXgRUl3r9tg9RNw==
+	t=1797942085;
+	b=R+6QxVBq+1QQPjb9TBvFP1xSmu7O4WCAG0FeCwNqqtOAidMwqDi8FQBv78H5fKWx3PPY
+	 3KMSg3VTmO+kN9/U7kTupzZGLYDJiGWmn3NqReBQ39ueS89gz3cdHhGy63sjlfUN+O7VX
+	 0jlcXRRKS5anBHTH1V0ZmEaiSw0BV82Yar3k3uQudaYuyqXbjVeXLSKJD+qWyF16I0fO/
+	 p8K3fOLwaoKbBc8FVTYjDVd8ai/Nc+sB40O/FAIMh4qtHIoftjfzaikmu2kHUmonYgvnU
+	 NFrLlWTWsnUhmdtmnF95wWwJSY0Uopo/hs7EOmWse3cOgZnKS0RaKK1Xt4AaH0LqeFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797941980;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:CC:
-	 In-Reply-To:References:Subject:Message-ID:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:X-Originating-IP:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info;
-	bh=wG9sLnYgV+ffpoQfjJgC+WFUgHXIjKTT6kmIirWbaRs=;
-	b=SjtUrIOHqXv2FgQc7eOXXMnQspBfE064DQPFLce+Cxq/BTmOikpDZiAgnDfqfkn09iU/
-	 +hZFRb16dD1RJnkZD6h0QFcEAqn+0Nyo37zfri+KVZ8fzVJIn46hQXVtOtR2vyRtX3ULN
-	 +usr3rhub7inlwC5mVH8L1bj2KK88Ylk7FFnbT1CGz5z0HPhpKg/CiwptlEVnDgPSiZBd
-	 beYVzysJ1PQaUVbE/XLC+G5i+mY80uL5sbWMrvxtnexYO6JokC4FAmbHTGTPDcqmCgumI
-	 X7Se0MkvMbfI4RAFEfeHRtIe6k5HHMhD2LSkXwUtnt0QvQWbAGHTeiMejsSgNoIOCJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797942085;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=3LOakSI20TDVreOB1IiR2kuLdwEKMGJKsD+JrqdDTRY=;
+	b=X/baq6IyiaVUfMZH6hTkxLrHnkpJhd6GnGCjmilTcmpmvY23BGSa3zzORYXkqVRiPldS
+	 2vtJQV9KtuzF9B8vGY9iQQR0dZL+NeXgqCclY4jtHU0YRrfao1d/5T2LeYLTsvInrQ9Qi
+	 jaCWfds1uHO6vavl8WYXfBXs2FC78f38HQP7+S4eb3kiqKgBdV+S9ZFzALiWOrR6+IJZy
+	 Joo27bqqhF0Dv1iiEwqI6F+pidGrMQPiehckxirWgmeAe1wHd88swbl4xsEkkOAxzkYk4
+	 ipmUipwpzpZOo03Sd4GbdI9C8XyGCHhnWMiqMKfDbRjbmVQqRyDafuwRlW4Noy02Mgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=imgtec.com;
-	spf=pass smtp.mailfrom=imgtec.com;
-	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=LVcDTir1;
-	arc=none smtp.remote-ip=91.207.212.86
-Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ae7IB4kL;
+	arc=none smtp.remote-ip=209.85.160.71
+Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 214B7606A685
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:19:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 214B7606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FE2606A334
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:21:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33FE2606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=LVcDTir1
-Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
-	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BM7tjLp1858952;
-	Tue, 22 Dec 2026 12:19:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=dk201812; bh=w
-	G9sLnYgV+ffpoQfjJgC+WFUgHXIjKTT6kmIirWbaRs=; b=LVcDTir1gqJKCmOqj
-	flrviq6Vsz0cpASBGEVfaijsghcVsRdbdqTg9w9P0+4IEt6xT7QjHhjyuUNzAj1p
-	94KhanSy6dKmlp9EmVaHA2a3DP1fg8HzyDkQ2upbLCi8a9qBqSJTqLjDhhhht+gJ
-	Deo2FJfyUUnohfSFKoXJRUgGVsdK384s8vD3yVQCl9kYxDrNv4KtGK+IhycnzpMi
-	VHou+hUeBDTjRDsOrLqVA1vkQK2MDSl5DH2drPcJh0K/UxOd2Lph3v8lo36NKM9u
-	XO7LHjF/GZ+wuZ0Kk94la6NwbVcAz5RMl+OtKrHZ8/YbzJZzIPgcxs+end+fAL9a
-	jfrMg==
-Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jnh2wj0sp-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Tue, 22 Dec 2026 12:19:08 +0000 (GMT)
-Received: from [127.0.1.1] (172.25.128.225) by HHMAIL01.hh.imgtec.org
- (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 22 Dec
- 2026 12:19:04 +0000
-From: Brajesh Gupta <brajesh.gupta@imgtec.com>
-To: Alessio Belle <alessio.belle@imgtec.com>,
-        Luigi Santivetti
-	<luigi.santivetti@imgtec.com>,
-        Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Paul Walmsley <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>,
-        Albert Ou <aou@eecs.berkeley.edu>, "Alexandre
- Ghiti" <alex@ghiti.fr>,
-        Alexandru Dadu <alexandru.dadu@imgtec.com>
-CC: <linux-kernel@vger.kernel.org>, <imagination@lists.freedesktop.org>,
-        <dri-devel@lists.freedesktop.org>,
-        Matt Coster <opensource@mtcoster.net>
-In-Reply-To: <20261221-b4-simplify-mips-pte-defs-v11-0-09670c55065e@imgtec.com>
-References: <20261221-b4-simplify-mips-pte-defs-v11-0-09670c55065e@imgtec.com>
-Subject: Re: [PATCH v11 0/4] drm/imagination: Clean up MIPS firmware
- interfaces
-Message-ID: <179794194471.749137.13513683082213125180.b4-ty@b4>
-Date: Tue, 22 Dec 2026 17:49:04 +0530
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ae7IB4kL
+Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-49e5451d6a5so640940fac.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:21:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797942084; x=1798546884; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3LOakSI20TDVreOB1IiR2kuLdwEKMGJKsD+JrqdDTRY=;
+        b=ae7IB4kL/Oit1+dUJTAekaPOAwxLcKa9FJIeOWq9H6fUi2fsISlVzFi+6v4yoi9Ru9
+         UR5rQPz4dvEPBMHH0CmzCGLT13psPBzhFmm5LTO2LNR43z/jGPc/Jryze0/heLdn/RAv
+         NdWhmkF4uVoBNlSNDgb2fqgFePrUFueZP6RamL64dArOkWvGu6+vZqIqjQayLS0eMRQF
+         qbGYBNhmlNoKgiAy8VVVhBCjgWSkSDTap9J7GuW6n7/tMs8GzQw3V+hEw0UTlBbaujXu
+         usTueAwsfN02+x0RCCt8CdxEEufYK4Dvw/jpwCv2gh+wjmjuWtbGub0UhGDHCNIu6ztg
+         r2kg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797942084; x=1798546884;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3LOakSI20TDVreOB1IiR2kuLdwEKMGJKsD+JrqdDTRY=;
+        b=ZZYsCiQSCH4KfMM5ZDYmgrgPyXVvs/GpGOGecZaLORQwcLkP7VwzauKv8PrN9aoIpS
+         pWf6Ei+4JuIQ1BD4o3STKNur5hD/xWIV4eFsXs2XCgPjcmSFlv34WDPs7o/Mw8ZZWRbz
+         P815NFfumJpKWXgYaAqmtb1HIsvdRvP5hH2MOppIH/4MmK7pG2XLRXAGhpf9KGznozka
+         r1Rz9WxXYS1GR4w9u+IIjRT+FzO5ezgxh4b0drl5pi9QEu5gK9D4tBqzifw/LEuJ6Rbl
+         ntB9U4ICYfkcl5B5dBO4wImW2aaeHWGwq22K0VUkybt+woNml591bJdZVwTpMVtmCdLl
+         Xn8w==
+X-Forwarded-Encrypted: i=1; AL+hErEp6osnKWtogJ+9EA45qJUxYG8Uu0nJxErVxMWh4pU8+ITzuAeV1uHBPiWeLyrg90EMuAqMIKK6jpqjQVI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6WHSBh/vHK6oemoXV/q1FJsFUFUPJyz3J4zfrwO2Wl6iBQMTi
+	GBUu3Akcgj5ICJO5X7mJQIcF8kmXYffYNZReRdol0YqAWvmQ3fKzzCLks8QfjbxddgIKJhhut6T
+	RX2izZGzoJVeVEQ==
+X-Received: from oall2.prod.google.com ([2002:a05:6870:40c2:b0:4ae:6ec3:fd95])
+ (user=powenkao job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6870:a11a:b0:516:642d:1e90 with SMTP id 586e51a60fabf-51a76d24706mr1308099fac.10.1797942083915;
+ Tue, 22 Dec 2026 04:21:23 -0800 (PST)
+Date: Tue, 22 Dec 2026 20:19:53 +0800
+In-Reply-To: <20261222122110.689729-1-powenkao@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,53 +78,93 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Proofpoint-ORIG-GUID: Mj5konKcdrRsPZaU9ahZv_TzCy6Cd5AS
-X-Authority-Analysis: v=2.4 cv=KdNHIgYD c=1 sm=1 tr=0 ts=6b2a6abc cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=HYrZrZQ_E1YA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
- a=r_1tXGB3AAAA:8 a=nNCZruuGgsON-Y25DJoA:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
- a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzMiBTYWx0ZWRfX63f+rivXd9zi
- ZCJfFrWv6j31XKDmfzzVc/N6DyRvVEt5FwFN/p0IdIQ/ox+0gQgrVn3Ronum1XYB9YTueGanAZ/
- I/oGyPUfMzk6baBWmHmyRSPktZa2Y9gITR4F9IMYTzKpemWce6btyiKlWevY3pmw0GQioI24vVj
- oEyvzyhW0G3n5l2SrICSA8BFvsi3jKs1XRpOwAI3XCMwgOWacKRGAeC3R7h2RZC/Qx6gwz3dvb3
- M+rqgsUmtelnxWjbZlfYpZ5rlsHaq17WT3CTpOtRX2q4+QbXVygOWHu/C40nuPWeQNgFMmzXAVz
- BhbXXzuL0CzMAA/DAKzFhI4tiIgC+ofW92miyLSfxLm1ew+hpsZj8q10Dorp9UfyeHTd+RbHJh6
- eYHRiyHxZD1Swkler4OUibSNxC4f5ONkwRdqd4dWKSvEcPG7ZUpH6K8/q20Lw9soJhw37sPpCyu
- WK1GbBx8Fz/MTYC7PDQ==
-X-Proofpoint-GUID: Mj5konKcdrRsPZaU9ahZv_TzCy6Cd5AS
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzMiBTYWx0ZWRfX0E5/S72myDZi
- eqXfHgydjhRgp3oKexcw7aLxrQVSPwo2usuXXtN91W5U4dCbkMHopMym9ycLXOZu47ZSlkKVL9g
- yhyd5c+QOeDunxYUENLapDWH4Ume9u4=
+Mime-Version: 1.0
+References: <20261222122110.689729-1-powenkao@google.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261222122110.689729-2-powenkao@google.com>
+Subject: [PATCH v2 1/9] scsi: ufs: core: Cancel flush recheck in PM error recovery
+From: Po-Wen Kao <powenkao@google.com>
+To: linux-scsi@vger.kernel.org
+Cc: Konstantin Vyshetsky <vkon@google.com>, Randall Huang <huangrandall@google.com>, 
+	Bart Van Assche <bvanassche@acm.org>, Brian Kao <powenkao@google.com>, stable@vger.kernel.org, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>, 
+	Stanley Jhu <stanleyjhu@google.com>, 
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>, Peter Wang <peter.wang@mediatek.com>, 
+	Can Guo <can.guo@oss.qualcomm.com>, John Garry <john.garry@linux.dev>, 
+	Hyeoncheol Jeong <hyenc.jeong@samsung.com>, Asutosh Das <quic_asutoshd@quicinc.com>, 
+	open list <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, 21 Dec 2026 16:23:28 +0200, Alexandru Dadu wrote:
-> 1. Limits access to the MIPS firmware interface, keeping its state
->    within the relevant implementation.
-> 2. Align MIPS firmware headers with the other processor headers and add
->    "_fw_" component to the headers filename.
-> 3. Improved logging in error paths.
-> 4. Simplify MIPS PTE definitions.
-> 
-> [...]
+From: Brian Kao <powenkao@google.com>
 
-Applied to drm-misc-next, thanks!
+When ufshcd_recover_pm_error() activates a suspended device via
+pm_runtime_set_active(), it bypasses __ufshcd_wl_resume(). If the prior
+runtime suspend set b_rpm_dev_flush_capable and scheduled
+rpm_dev_flush_recheck_work, both remain stale:
 
-[1/4] drm/imagination: Limit access to the MIPS firmware interface
-      commit: e26d093338188215847bab6dcd826966e15e1aab
-[2/4] drm/imagination: Make the MIPS firmware headers arch-independent
-      commit: 47b2e0603e7cf1b4ba017b458d3bb62e364ded6c
-[3/4] drm/imagination: Improve some logging in error paths
-      commit: 13fb1cee62fc7610c174af87fe50c7526ad71427
-[4/4] drm/imagination: Simplify MIPS PTE definitions
-      commit: a5986f1885c3c30d2b923ed20bc0def730b0c4e4
+- A later system suspend does not recompute b_rpm_dev_flush_capable
+  (updated only for UFS_RUNTIME_PM) and skips ufshcd_set_dev_pwr_mode(),
+  leaving the device active.
+- A later clean runtime suspend can clear b_rpm_dev_flush_capable
+  without cancelling the pending work, so __ufshcd_wl_resume() skips
+  cancellation and the work can fire during ufshcd_remove() after
+  hba->ufs_device_wlun is cleared.
 
-Best regards,
+Clear b_rpm_dev_flush_capable and call cancel_delayed_work() inside the
+wlun_dev->power.runtime_error branch when pm_runtime_set_active()
+succeeds, matching __ufshcd_wl_resume(). Anchoring cleanup directly to
+pm_runtime_set_active() avoids a lockless runtime status snapshot race
+and keeps the flag intact if activation fails. Cancel asynchronously so
+error handling cannot deadlock waiting on a worker blocked in
+ufshcd_rpm_get_sync().
+
+Fixes: c72e79c0ad2b ("scsi: ufs: Recover HBA runtime PM error in error handler")
+Cc: stable@vger.kernel.org # v5.10+
+Signed-off-by: Brian Kao <powenkao@google.com>
+---
+Note: On v7.3+ kernels (with commit eef1d74bf88f), failed W-LUN resumes
+leave runtime_error == 0, so this cleanup covers those failures once
+Patch 8 lands.
+
+ drivers/ufs/core/ufshcd.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+index 50476ef31160..0b3f3cf5a9ab 100644
+--- a/drivers/ufs/core/ufshcd.c
++++ b/drivers/ufs/core/ufshcd.c
+@@ -6926,6 +6926,7 @@ static inline bool ufshcd_err_handling_should_stop(struct ufs_hba *hba)
+ static void ufshcd_recover_pm_error(struct ufs_hba *hba)
+ {
+ 	struct scsi_target *starget = hba->ufs_device_wlun->sdev_target;
++	struct device *wlun_dev = &hba->ufs_device_wlun->sdev_gendev;
+ 	struct Scsi_Host *shost = hba->host;
+ 	struct scsi_device *sdev;
+ 	struct request_queue *q;
+@@ -6943,14 +6944,20 @@ static void ufshcd_recover_pm_error(struct ufs_hba *hba)
+ 		resume_sdev_queues = true;
+ 	}
+ 
+-	if (hba->ufs_device_wlun->sdev_gendev.power.runtime_error) {
++	if (wlun_dev->power.runtime_error) {
++		int ret;
++
+ 		/*
+ 		 * starget, parent of wlun, might be suspended if wlun resume failed.
+ 		 * Make sure parent is resumed before set child (wlun) active.
+ 		 */
+ 		pm_runtime_get_sync(&starget->dev);
+-		pm_runtime_set_active(&hba->ufs_device_wlun->sdev_gendev);
++		ret = pm_runtime_set_active(wlun_dev);
+ 		pm_runtime_put_sync(&starget->dev);
++		if (!ret && hba->dev_info.b_rpm_dev_flush_capable) {
++			hba->dev_info.b_rpm_dev_flush_capable = false;
++			cancel_delayed_work(&hba->rpm_dev_flush_recheck_work);
++		}
+ 		resume_sdev_queues = true;
+ 	}
+ 
 -- 
-Brajesh Gupta <brajesh.gupta@imgtec.com>
-
+2.98.0.rc2.307.g244b56dba8-goog
 
