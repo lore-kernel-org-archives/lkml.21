@@ -1,49 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797974902;
-	b=0wqzFGj46bGdQdDIlMRUbwQgVuaMRtbaYpMVbx0pMKCiAbPcuSqNnK5PGGP+o+W14Ea/
-	 /Erw1VpMuRlscJOYHQIORTUDX7bZCX7txdwOc12CD13CpdqdF8KXSrkPIQ76PXXfFOWfC
-	 Ikyp5OrhOHUcAySOdDe2qOlbNDXRRhbwjO1Vso5bbN5+kBqSs+AqvTWbTQ8d0rlVRST6W
-	 n5o8eZLI2VNkt43mDq10XFYPqDVYnnFPmnCha7UvDOVOC9T9p2wn7Lkqni+RwpaPLQPDQ
-	 BYSGfB19H9twRxZ+IaM1TObGK9PwL3idzKoz3Xgwqgncy4CD2yknkOlKNFXi/0OJRNA==
+	t=1797974966;
+	b=fTOZjBqajTar/YVzuNaaNrFDcA1S3E2IKyrx/7LRaFqoBFJtqEQ9o+eModpF8tSFTn0B
+	 n4MbR/Gb8FGihWjhKq4G+a22RCAXpQPr048eDx8a69345eLdWNGy/q7pIWKuIZOlzDsZb
+	 dpYttZgXVR3vuZ9BmeSb4pXC41Acsyson7PRaIhaJ9cb1NahgdEwhcvGuhD2964OmUVjS
+	 5V1Og3Ruc+/8La/yUYDnat+0k0BHVko/vXX3Ba+qJhcldh33Ra8FaxwFGdUk9cEYafqZf
+	 bpQc+nB+Iw+TziwQGL6OI5d98TTW99Hgle7W/o5jFqnrRU99k7/szQ4kWjMKKk75f2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797974902;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=bdfBNtDoH7mxFpU/Nr3zi+zkHYdbCt9afaIvxmuQ544=;
-	b=DgCGpdqd9+1rQ9D1auMzcOaAjn0wUP/ry4oWoQiqctcexSKks+moqvWsFq/A8E2+X1ry
-	 KNz3eb7lplUIJ+l8EJrs3D7H5q7EtohDWkNZorU9YedB9MUGNV6Pd9rWy2yMoNLfqaZN1
-	 5K0mK2LBQNNM7wO7sOmDt5bmyO7YSJjzcFJSTvUFINWQVnVd1JJrT5kVS2Pn2qXluUkMF
-	 WVFlo01yWIAJXlm2eQxz6BpNmtwgvWS1ZO5FLwIFl2IMMGPVphk0wzQZsxlnWKOfh8HPP
-	 JWFH5pcS2bYqxGMOsXaEa6vNYnPVzEunQUEW/VdiuUlh3fWXyIsHuF/KeCkZT4AHLDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797974966;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=utZAznVHN/Kd96AcdbrntYn6Au684gHaNDgSZcVfY7Q=;
+	b=CTIWsH0wHdJwC0KqZ6P6pLl2JSgWZNHdLRWoBoAAKsw+MrLYMNMoZl02xh0UAriuafB4
+	 3J6BFLomE3EzKIasKDFWy8ty/Luxq646K2kp9BX/Ayyh8K46ZxsQ23tvt945zrxUpT1VG
+	 d5552G5+d03/y8jEbZzZLKQ5t2aDAbrW1UC+puk6/3Ot1+jb00snTF5icDnSHN4KKTTuW
+	 tJRwqO2iw1K1ECjnXEPp+btr8JmWd8NjveZs9s17Y93wb2/nVyG5OWz0oUB/qWBNCgho1
+	 3W5qPucb7/s4YHAQ1M7mJUmiDw3ARPOf62/UYuTyDXbh97XR+UPmo+wsaaZymVLFV7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=lHujMlO+;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 49084606A31A;
-	Tue, 22 Dec 2026 21:28:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49084606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EAGGORLa;
+	arc=none smtp.remote-ip=95.215.58.52
+Received: from mta1.migadu.com (out-52.mta1.migadu.com [95.215.58.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0DC8606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:29:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0DC8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=lHujMlO+
-Received: from [10.0.0.239] (unknown [4.194.122.144])
-	by linux.microsoft.com (Postfix) with ESMTPSA id F220D20B7167;
-	Tue, 22 Dec 2026 13:28:11 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com F220D20B7167
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797974895;
-	bh=bdfBNtDoH7mxFpU/Nr3zi+zkHYdbCt9afaIvxmuQ544=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=lHujMlO+kwdDddQ7hlg6UOKvkbiDl/e8sPDs3h+XwGmIluTNXDPXFTI8yg26zgedb
-	 cS07avL0+6xlbhdUTu5dBQaH7TKa8gxx0426dtDrVXK0cZa7M0Ho9Gw7ZVuXq30DUm
-	 kxJskJ3lYfpMgPLUMYnSyid5G+h93YBRx0QwY7Ts=
-Message-ID: <217e7c38-d941-4a5c-98d6-08deefd02c18@linux.microsoft.com>
-Date: Tue, 22 Dec 2026 13:28:09 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EAGGORLa
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=y41PJnCh6avkLtcL8ISIKIxIV1s9TOYQNS1fvPngFWk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797974963; v=1; x=1798579763;
+ b=EAGGORLa4YqSi4KNjiwo13M9DwDqMHj82OP4JZuL1FA/pXov7ZjUTlycp/2cVYz4R+PF5sZH
+ EZOEHGdupfEpV11dSc0rq64ZY1G0ls8KrjLb59ZMsrB7GqEvqEOfbVtnANmgkBihJKwP0SxqbFb
+ 0huf5w3umSLPfXORSh689EOY=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 46a4fbd00eedf3ea;
+	Tue, 22 Dec 2026 21:29:23 +0000
+X-Mizu-Trace-ID: 46a4fbd00eedf3ea
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 22 Dec 2026 13:29:21 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Tejun Heo <tj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, 
+	"T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, 
+	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 0/8] cgroup: don't hold cgroup_mutex for cgroup.kill
+ and cgroup.freeze
+Message-ID: <ayrrKHpU4Ujs0zcN@linux.dev>
+References: <20261220020240.1706607-1-shakeel.butt@linux.dev>
+ <50e92efa2fbec41802a865ceec2c0a61@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,161 +71,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mshv_vtl: Manage per-CPU register page with its own
- hotplug state
-To: Michael Kelley <mhklinux@outlook.com>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>
-Cc: Naman Jain <namjain@linux.microsoft.com>,
- Saurabh Sengar <ssengar@linux.microsoft.com>,
- "linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <20261214213358.547122-1-hargar@linux.microsoft.com>
- <MN2PR02MB6863DC84E6E93D69EBE25E3AD45D2@MN2PR02MB6863.namprd02.prod.outlook.com>
-Content-Language: en-US
-From: Hardik Garg <hargar@linux.microsoft.com>
-In-Reply-To: <MN2PR02MB6863DC84E6E93D69EBE25E3AD45D2@MN2PR02MB6863.namprd02.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <50e92efa2fbec41802a865ceec2c0a61@kernel.org>
 
+On Tue, Dec 22, 2026 at 08:48:31AM -1000, Tejun Heo wrote:
+> Hello, Shakeel.
+> 
+> On Sat, Dec 19, 2026 at 06:02:32PM -0800, Shakeel Butt wrote:
+> > cgroup.freeze (patch 7) doesn't serialize its writers. New cgroups
+> > inherit the freeze state under css_set_lock. For each cgroup, the walk
+> > sets the freeze state from the cgroup's own cgroup.freeze and its
+> > parent's current state, and updates the frozen state, in one css_set_lock
+> > section, then sets each of its tasks to the state of the cgroup the task
+> > is in at that moment, and wakes the task up after dropping css_set_lock.
+> 
+> Two problems show up without cgroup_freeze_mutex. Both reproduce with a
+> sleep added before the walk:
+> 
+> - 7/8: A second write of the same value returns while the first writer is
+>   still walking. A second "echo 0 > A/cgroup.freeze" comes back right away
+>   with A/B still frozen and its tasks stopped.
+> 
+> - 8/8: P has no tasks of its own and its child C has cgroup.freeze set
+>   with a frozen task. On "echo 1 > P/cgroup.freeze", P reports frozen 1 at
+>   once. If "echo 0 > C/cgroup.freeze" comes in before P's walk reaches C,
+>   C's CGRP_FREEZING_PARENT isn't set yet, so C thaws, P goes back to
+>   frozen 0 and the task runs until P's walk gets to C. This doesn't happen
+>   at 7/8, which reads the parent's state under css_set_lock.
 
-On 12/17/2026 10:14 AM, Michael Kelley wrote:
-> From: Hardik Garg <hargar@linux.microsoft.com> Sent: Monday, December 14, 2026 1:34 PM
->> When the hypervisor provides an intercept page, mshv_vtl_alloc_context()
->> sets up a register page on each CPU as it comes online. If allocating or
->> enabling the page fails, it only warns, and the CPU comes online without
->> a register page. The global mshv_has_reg_page is set as soon as setup
->> succeeds on any CPU, and MSHV_CAP_REGISTER_PAGE returns it to user
->> space. One flag cannot describe an operation that can succeed on some
->> CPUs and fail on others. User space checks the capability once and then
->> maps the register page of every CPU, so it gets SIGBUS on a CPU without
->> one. Commit 874194a8de75 ("mshv_vtl: Check per-CPU register page before
->> mmap") turned the NULL pointer dereference on that path into SIGBUS, but
->> the capability still reports a register page that a CPU does not have.
->>
->> Move register-page setup to its own CPUHP_AP_ONLINE_DYN hotplug state
->> with startup and teardown callbacks, and track each CPU's overlay state
->> (disabled, enabled, or pinned):
->>
->> - While the driver loads, a hypervisor that provides the intercept page
->>   may still reject HV_X64_REGISTER_REG_PAGE, and user space can fall
->>   back to hypercalls. If setup fails on any online CPU, the hotplug core
->>   rolls back earlier CPUs via teardown, which disables their overlays.
->>   Pages whose overlays were disabled are freed while any page whose
->>   disable hypercall failed stays pinned, the state is removed, and
->>   mshv_has_reg_page stays false. Drop the WARN() calls on setup failure
->>   so unsupported hypervisors do not trigger panic_on_warn, and log a
->>   single message on fallback.
->> - Only when every online CPU succeeds is mshv_has_reg_page published.
->>   After that, the state stays installed, so a CPU brought online later
->>   fails to come online if its register page cannot be set up. Reuse
->>   per_cpu->run in mshv_vtl_alloc_context() so retrying a failed online
->>   does not leak the previously allocated run page.
->> - On CPU offline after enablement, teardown marks the page no longer
->>   ready for new faults before disabling the overlay, and retains
->>   per_cpu->reg_page so existing user mappings keep their backing page
->>   and a CPU coming back online can reuse the same page. When the driver
->>   is removed or fails later in init (hv_vtl_remove_synic()), wait for
->>   in-flight faults via synchronize_rcu() before freeing disabled pages
->>   across all possible CPUs.
->>
->> In mshv_vtl_fault(), check both mshv_has_reg_page and the per-CPU
->> enabled state (using acquire/release ordering) under an RCU read lock
->> before taking the page reference, and keep the NULL check for the
->> hotplug window.
+Yeah, I missed these. I will fix in next version.
 
-Hi Michael, thank you for the review. I agree that v1 got too complex. I'm 
-working on a v2 along the lines you suggest, with one exception explained below.
+> 
+> So, the mutex is needed after all. Can you bring it back with a comment
+> which explains why it's needed? The above should make that more obvious.
+> 
+> >  - Moves inside the tree: a migration, or a CLONE_INTO_CGROUP fork, bumps
+> >    a counter in every cgroup whose subtree holds both its source and its
+> >    destination. The kill walks again if its cgroup's counter changed
+> >    during a walk, until the writer has a fatal signal pending.
+> 
+> A writer inside the tree gets SIGKILL from its own first walk and doesn't
+> walk again, so a task which moves inside the tree during that walk
+> survives. With a sleep added after each cgroup's task walk, a task moved
+> from a cgroup which hasn't been walked yet to one which has is killed when
+> the writer is outside the tree and survives when the writer is inside.
+> 
+> Patching this up in the loop becomes nasty. Kill and freeze are doing the
+> same thing here: push a state down the subtree, apply it to the tasks and
+> catch the tasks which get in while it's in effect. How about unifying the
+> two instead of having kill piggyback on the freezer? ie. the cgroups get
+> marked as being killed the same way they get marked as freezing, a task
+> which gets into a cgroup which is being killed is killed on the spot, and
+> both go through the same walk under the same mutex. Then,
+> subtree_migrate_seq, the re-walk and the fatal signal test can go away.
+> 
 
-> This ended up being rather complex, so my comments are mostly some
-> thoughts about possible ways to simplify. I'm not super familiar with the
-> unspoken assumptions about the VTL2 environment and how they may
-> differ from VTL0, so my comments might be off-base.
->
-> My first question is about one of those assumptions.  mshv_vtl_fault()
-> currently has a comment about hotplug not being supported. This
-> patch removes the comment. Does removing the comment reflect a
-> change in this core assumption?  Such a change seems non-trivial, and
-> there are probably other places in the VTL code that would be affected.
-> If the intent is to change that assumption, that should be called out
-> clearly and the broader impact considered.  Or maybe that assumption
-> isn't changing now, but you expect it to change in the near future, so
-> you are writing this code to work in such an environment. If so, call that
-> out.
-
-No, and I shouldn't have removed the comment. OpenHCL never takes a CPU
-offline in VTL2, so v2 keeps the comment and has no offline path.
-What OpenHCL does do is bring CPUs online late: with the sidecar, it
-onlines a CPU in Linux only when it first needs to run work there. That
-is long after user space has checked MSHV_CAP_REGISTER_PAGE, so that is
-the case this fix needs to handle.
-
->
-> Second, if wonder if the reg page memory allocation could be simplified.
-> Instead of each vCPU allocating a page of memory in
-> mshv_vtl_reg_page_online(), what about allocating the memory for all
-> vCPUs up-front in hv_vtl_setup_synic()? 
-
-Yes, v2 does this. Each CPU gets a PAGE_SIZE slot rather than
-HV_HYP_PAGE_SIZE, since each page is mapped into user space on its own.
-
-> [assuming intercept_page_available
-> is true]  Do a vmalloc() as the pages don't need to be contiguous. Treat
-> the vmalloc'ed memory as an array that each vCPU can index into to find
-> its reg page. vmalloc_to_page() can get the PFN needed to pass to the 
-> hypercall.  The vmalloc() size would be nr_cpu_ids * HV_HYPERV_PAGE_SIZE.
-> With an upfront allocation, you don't have to deal with memory allocation
-> failures on a per-CPU basis, or the complexities in the cleanup paths.
->
-> [One might wonder why other per-CPU pages needed by Hyper-V guests
-> are not similarly allocated up front.  The reason is that historically, Hyper-V
-> reported many more possible CPUs than could actually appear in the guest,
-> resulting in nr_cpu_ids being overly large. This problem was fixed
-> in newer version of Hyper-V, and certainly any versions where VTL2
-> support is desired. As an unrelated work item, it would be interesting
-> to go back and simplify the allocation of other such per-CPU pages.]
->
-> Third, I'm unclear why mshv_vtl_fault() needs to synchronize on
-> whether mshv_has_reg_page is true. I'm guessing it is because your
-> approach delays publishing mshv_has_reg_page until all boot-time
-> online CPUs have completed reg page setup. But taking a more aggressive
-
-Yes, that's why.
-
-> approach to errors could really simplify things. If the memory allocation
-> happens up front, then the only setup failure could be the
-> set_vp_registers hypercall. What about just taking
-> intercept_page_available as the absolute truth? If the
-> set_vp_registers hypercall fails, prevent that CPU from coming
-> up, just like you describe for CPUs that are brought online later. You
-> mention that a hypervisor "may still reject HV_X64_REGISTER_REG_PAGE"
-> but is that just a theoretical possibility, or something that actually
-> happens?  If it's just theoretical, I'd take the more aggressive
-> approach and simplify the code.
-
-It does happen with OpenVMM's WHP backend, which runs OpenHCL on Windows
-for development and testing. It reports intercept_page_available [1]
-but fails HV_X64_REGISTER_REG_PAGE with HV_STATUS_INVALID_PARAMETER [2],
-and OpenHCL then uses hypercalls instead. Treating
-intercept_page_available as the absolute truth would stop the driver
-from loading there.
-
-Support depends on the hypervisor rather than the CPU, though, so v2
-checks it once. Before setting up the hotplug state, it tries to enable
-the page on the current CPU. If that fails, the driver runs without the
-register page and MSHV_CAP_REGISTER_PAGE reports 0. If it succeeds, v2
-takes your approach: a CPU whose page can't be enabled fails to come
-online. That decision doesn't change after init, so mshv_vtl_fault() no
-longer needs to synchronize.
-
-I'll send v2 once I've finished testing it.
-
-[1] https://github.com/microsoft/openvmm/blob/main/vmm_core/virt_whp/src/hypercalls.rs#L1518
-
-[2] https://github.com/microsoft/openvmm/blob/main/vmm_core/virt_whp/src/hypercalls.rs#L1689-L1697
-
-
-Thanks,
-Hardik
-
+Makes sense. Will follow this in next version.
