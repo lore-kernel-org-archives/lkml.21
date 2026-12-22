@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797983878;
-	b=okdJCVayjmYldEuO2rHYtVt2HokGi8UjO4cRSteJ/u33XW2CjTMCKjLA4MriSPsbZEh+
-	 3ji1M0qyTuRuF9SlAvoVUEA2wlCTRKgy9jf5O55QEmyd9vMX8fjBEkiAgnyx0aTa2V5xu
-	 ynhPjOZ9vQoVFUg0UPxsIfhqZVNnmIXTZXO/foW9pgd4oloJLF9p8MQc2sK6bjS5DTB0z
-	 htkJjoY2CNg3VXM/9HJzT/ohJUTCorc+1BZ+DnZ963ZrCulQVsUhto7oDDlZAYTsJx0JK
-	 S3Tf5++TRMgAwBITekK0e0USroo5erhqqBcrO0FtrpGuqONnLhaS4pmrrq6T3TG2P8Q==
+	b=oi7i2bg80joPtNkt63+qxRhSpv5psG52nkWqfXJwbFGNR8MSSscPfZ+b6GZfQTkYeKFS
+	 QZI6jasLvxAaXOdIeHt98neHR2L1z7Wub6KYQECqT4opNkNlxBU8R9DCJW8uggx3it4io
+	 9gCTZavR2Hvo69cB21Dx57krgFkwkQEJcmHDsjGHia3tN+FEbYK66LuLH/eUylDnW8tmk
+	 JPuZYPVBVFOBCwyFQqwbdkCr0pwMSXLg/Rnf3fBuP2fT6lUE4ATmfjVr5gxBkWOpR7kxU
+	 biof5OsicqpjgZhXxKZdgPsZQiiGCjt+JxY4ufR7S4BEVoEOSjPw1SYFBDlaFN9e1FA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797983878;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
+	 X-Mailer:Content-Type:Content-Transfer-Encoding:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rGi0lRMjgHr39uaghAWP1pqGTopu0hCXofV7d5+U9Zw=;
-	b=pEbhnM6E8Idf+os8U41nN1WpC4Cx3S7prOfI199nHO2tzibjNvu1l8aONIWABjN5pkGt
-	 4BW3QByhuSeCvJuw0KnULYtazVw0laeHONGxVtc/ISLZu17mxqyB32SQMpTUMTLVCtaDr
-	 qfT85iS9ZikMWqFIA2eiiDeS71C0BOk6L3gCYIMIgHKw95n/fEsRqe4vIxIuuwur2PAW/
-	 py36wpDnnQDpGJyZalMdS9PmAvW3+AghovM2dE5VTcuROsmu7XsjA8TYakVIeJcAqZTRa
-	 PonVfqjUTteMbSFix0hFDmObK+FHffSx55sOpo8eDugNArm3WpkBsbr3VeVdWTFwmFQ==
+	 X-Original-From:Reply-To;
+	bh=I+LUnb+A0qcC/cc97MO7yPIHAIk7cittVr7K3smtThI=;
+	b=BOjx4owYw1443WWouDfaE499lcahINRT8scUhnjcWtMUtIcuHNNUWltiY0PRaKqcJ8sU
+	 erTFZfOHTyo0FEt+3HZ7Yo5UhY0NTEfSu3WtrOYTB/8DVYrQKLxAQjPwbbhyTcxP+wRkc
+	 aRe13y5y4ANwW0zn/2w4WHokM4jYUBesJUk8Qg64f9Z/TiSVbw1PUpm8iVr3XQoh+FKIj
+	 pq3PQALsYH+GoHsklWQ8XFxcHEb1V0yrq3tHP3fsGn2czwfzqLUJzPIZf4Q1fNmXDgDKv
+	 T9X6cbt/t6iJkOmyPjI/1HwpCt4YvlFPOirBpOQgA55stLKTH9keIwIlYsFxP4c3kNQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PFeaLvEh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5NPkICb;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91BAC606A339;
-	Tue, 22 Dec 2026 23:57:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F307606A31A;
+	Tue, 22 Dec 2026 23:57:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PFeaLvEh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5NPkICb
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797983878;
-	b=A5BJ1BoaHlmmmMG0y7szzEvmFTQCxJqLMHPaTWTmkOB/GTBw9AIgRUTq9LEfoZMUWQu6
-	 b2XLKYLmVCycGsfhCG3aU/rT6oIxEidC6DKSxw7XWtxGlSQ4J1Wjsw74DF32+ltXBBIWP
-	 /ecNFhF2OR0WnXKzUQO3GOBtMkOYDUKRYsp4+RTqm1u0cqrcSp3pgX7kAfJzKeRV6UGla
-	 j2hhSmppqQ9Kznlan0+y3nSqcX1fM1JDgGqvl2J0hRkK54t1zN1EWu69f3BKTZAnfO6ts
-	 ep42unEelRJ4WmGeLk42w443z5auR9PuQlf+6Okuaap68oK0hWwUWG+42sfBXlbJ0Wg==
+	t=1797983877;
+	b=zk3zwevW8g5j9xtNe48lCTeQoIktocVX+HJSo1OvRJ8B1DtGsjAAtBqyVYbQKfOhfNNp
+	 XPM4aOF80AeEOZ1wrN1CK1cDfIJWC2seT7bdVF62xi3+mrqALCKnVagyAraF27JISdsqG
+	 W3roSWuY8hqFMKi0dCTZ6H8/7uMcP0I2lfqh+DoosvAbJwSJ9kSy/1ugcIEgj7Xmblh4T
+	 x0MlO0qxD37nXFUxm5ys7ce2y8/+OWyt2Lfa/ioaWPaeNFB9s6Hu4rBmYM3KSUvr+zctq
+	 xhMHpvdPiLBc25BrMMNjcsFSg+DA9jljpmdbhDidbZsHDtPTVwUR2hhp9iClDmn26Tg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797983878;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
+	c=relaxed/relaxed; t=1797983877;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rGi0lRMjgHr39uaghAWP1pqGTopu0hCXofV7d5+U9Zw=;
-	b=yqYuSJYNIW3almo6Q+FKOQeViiyoLaV6o2YdFPflIAJd55Q9QzWIdIUc7Bl63/OnqBeq
-	 NQfO4QHs7wWmcQXj1efC/NfDJE1rk9vRBTolb2FAVdT9YCQ0Nd0QBrFi4GWyzPTULKuUz
-	 yUNKeiB3J5XOM4aOopnR2CWfjzGitgmj/7fl69k/cyhu3v3LDoVCkpkFnc8z6SYcUZNQB
-	 dCuKq2jmbmzBevxXS4XEkXdyPFDDxpPJ0k8aVZ4UMoM4PwHYZBCgyVt6EGVyM4WjFh4VB
-	 YX9ud2UVChwT89zRR+jC/CWl3dntkAngSdzjNOMrm+8XWRCbmjsLG2IHZb7paQOobBg==
+	 X-Original-From:Reply-To;
+	bh=I+LUnb+A0qcC/cc97MO7yPIHAIk7cittVr7K3smtThI=;
+	b=l8v6Syk9Wr+xYLv5bOE3X8WJMih82HSXDV8b5GPRRobPx2KTp4ulxT7ADvMu3wRsDGxU
+	 zJcjDpr/VN3rpEFDQlWzAL9QBIxXWNTQcclZjXiAJOeTzJ/Puo8+z4te8Jk6BZk/f3Dn9
+	 DmvWx/8qHOdbJg0H2OGBNHj/8fEQedbaunFpRHUi2VPCGgEDV5TaiI8/9WbK+AJJiu5ZS
+	 y43E6NwDjQTA/kkHhONGDzd6LV9HUdwHfDqQuk1BbpJPOoQcfNaxDlG2qDWWRfMLH5m/T
+	 sFAVKpO/Txx/1A3INOXkjTuDeJ1et6CgTo2DN7u/4Qr+VYq/MGErh7akROyR9oOaqIg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7DB9F1F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 381221F000D9;
 	Tue, 22 Dec 2026 23:57:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797983878;
-	bh=rGi0lRMjgHr39uaghAWP1pqGTopu0hCXofV7d5+U9Zw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=PFeaLvEhe0U5yycN24pbKWJL/uJvbQSyGTMuz2qFBU7T2ZRsGKEsLVwFsPqjS8mya
-	 nv1+Tjsn3iW9oRFeGPGHXbFXMusZ+5T0JrZ+NdJiSXBWw/1V5E6tvGBFzaxQOilAxp
-	 cNvRm816pIeN0CGnf83jHXQ48yU1foYRueA/TeNKBh68VYEy498VHW8uTXsvAcFGaq
-	 e6o1HuoiWUCGs6N1YixCbGrYTzZE4mlNwlsWrQIB70lwOGUg64EvIx/0FAk6aFfUJc
-	 xWozWEC43WLT+bgYHQaScA3g2tJodFNKlMQX2A2lCWv5nWcbFEYy9oo+leDzzEhVpW
-	 PZ6HyUNKYpBYg==
+	s=k20260515; t=1797983877;
+	bh=I+LUnb+A0qcC/cc97MO7yPIHAIk7cittVr7K3smtThI=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=B5NPkICb0lCYJKPXrUKQjAA/doi8kMxX0Qfu8T5NYMcw/00N1oR6I3DuD4uvGEYN0
+	 F8TAPlOIsUDUJYUJXw81bPBMdihkqsGDyNR/GP+3eVz+QWwU7OGN5Zp/BC0HiNRARV
+	 c7wawS9M5baI+ojGRNQSUcg90v7Bi4Ys6ImrOWhNyZiZVNUAsG9DYXHdEl6R3BILre
+	 2PqPuc0SIkUlSalPSxMCeAmu8vfSUZAn7w8NPtVS2GK4TlVKV7vEe7L8lagOTsahC6
+	 B1U41xIAkSW65/EBjSe/pAJ2pA9emDBq2JklDPV+AvSYxQQfw5FxQXAe6ET3fkkPMx
+	 kxRcM/5vCJNcA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0BDB956C23;
-	Tue, 22 Dec 2026 23:57:57 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C14BE56C20;
+	Tue, 22 Dec 2026 23:57:56 +0000 (UTC)
 From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
 To: Srinivas Kandagatla <srini@kernel.org>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -78,15 +78,14 @@ To: Srinivas Kandagatla <srini@kernel.org>,
 Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, 
  Arnd Bergmann <arnd@arndb.de>, Jianping Li <jianping.li@oss.qualcomm.com>, 
  Markus Elfring <Markus.Elfring@web.de>, 
- Jialin Yang <zeshimengxin71453@gmail.com>, stable@vger.kernel.org
-Subject: [PATCH v4 1/2] misc: fastrpc: allocate reusable CMA heap before
- SCM assign
-Date: Wed, 23 Dec 2026 07:57:56 +0800
-Message-Id: <20261222-fastrpc-reusable-cma-v4-1-061ab02e6c56@gmail.com>
-In-Reply-To: <20261222-fastrpc-reusable-cma-v4-0-061ab02e6c56@gmail.com>
-References: <20261222-fastrpc-reusable-cma-v4-0-061ab02e6c56@gmail.com>
+ Jialin Yang <zeshimengxin71453@gmail.com>
+Subject: [PATCH v4 0/2] misc: fastrpc: fix Audio PD remote heap allocation
+ and warm reboot
+Date: Wed, 23 Dec 2026 07:57:55 +0800
+Message-Id: <20261222-fastrpc-reusable-cma-v4-0-061ab02e6c56@gmail.com>
 X-Mailer: b4 0.16.0
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,418 +95,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797983875; l=13709;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797983875; l=5177;
  i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
- bh=ltZ4lXNEUbI8hFWoSPWwgHCqQo03cAjCEfZY9HKiYs0=;
- b=2yzuEwYiJKurT24Hm/pBqOUckNa7i9p0r0NvcLHxB5wrbaFrlb5SbFUuHoqFeTSFtFJfsLDVJ
- 1fAYq5iyW8zDkKNwK5hXqsOYzWqYMqGE7s2gKGMVIgXVw+CeEyjAS4e
+ bh=KbNDcJ1/piFA5IKjHyyUEakYru/qiounP6HZzdrmj8g=;
+ b=T86vhFT15x0NjDj9uly9UZ+D84YUR5vCuSJWNYhyTFpuJwBsdEhHzz1El4kXBbJ+3QxPt2zUo
+ /YxI5fdy+EPAFeE6s+Xqk6bvbCQJuRshgBUQ8FFy/32mAKt6ljehqbS
 X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
  pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
 X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
  with auth_id=1923
 X-Original-From: Jialin Yang <zeshimengxin71453@gmail.com>
 Reply-To: zeshimengxin71453@gmail.com
-Content-Transfer-Encoding: 7bit
-
-From: Jialin Yang <zeshimengxin71453@gmail.com>
 
 Since commit 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved
-memory for Audio PD in probe"), fastrpc assigns the Audio PD
-reserved-memory region to the DSP at probe time without allocating it
-from the device's CMA pool.  For a reusable shared-dma-pool region, the
-pages remain free in the buddy allocator as MIGRATE_CMA while ownership
-has already been transferred to the DSP.  The HLOS can then allocate,
-migrate or map those pages through CMA, dma-heap or page migration and
-touch XPU-protected memory, which hangs the CPU.
+memory for Audio PD in probe"), the FastRPC driver assigns the Audio PD
+reserved-memory region to the DSP during rpmsg probe without allocating
+it from the device's CMA pool.  For reusable shared-dma-pool regions
+backed by CMA, the pages remain in the buddy allocator as MIGRATE_CMA
+while the DSP owns them; any HLOS access through CMA, dma-heap or page
+migration then touches XPU-protected memory and can hard-lock a CPU.
 
-For ADSP_DOMAIN_ID channels whose memory-region carries the DT
-"reusable" property, require devm_of_reserved_mem_device_init() to have
-succeeded (failing probe rather than SCM-assigning unallocated buddy
-pages on transient errors or when CONFIG_DMA_CMA is disabled), allocate
-and zero the entire region with dma_alloc_coherent() before calling
-qcom_scm_assign_mem(), and verify that the returned DMA address matches
-the reserved-memory range.  Cache the region and its coherent pointer
-only after the SCM assignment succeeds, and release them via a shared
-helper on probe errors and remove after returning the region to HLOS.
+Patch 1 handles reusable CMA regions for ADSP_DOMAIN_ID channels: when
+the channel's DT memory-region carries the "reusable" property, probe
+requires devm_of_reserved_mem_device_init() to succeed, allocates and
+zeroes the entire region with dma_alloc_coherent() before calling
+qcom_scm_assign_mem(), and verifies that the returned DMA address
+matches the reserved-memory range.  The region and coherent pointer are
+cached for ADSP_DOMAIN_ID only after SCM assignment succeeds and
+released on probe errors and remove.  no-map regions (including
+non-power-of-two shared-dma-pool regions) and SDSP channels are left
+untouched.  Reads of rpdev and remote_heap_addr/remote_heap_size in
+fastrpc_init_create_static_process() are guarded under cctx->lock,
+returning -EPIPE first after removal and keeping dev_err() outside the
+spinlock.
 
-Restrict the full-region allocation, caching and teardown strictly to
-ADSP_DOMAIN_ID and reusable CMA regions: no-map regions (including
-non-power-of-two shared-dma-pool regions whose size would fail
-__dma_alloc_from_coherent()'s get_order() rounding) keep their existing
-handling, and SDSP channels keep their per-invocation CMA pools for
-sid == 0 and shared-VMID lifetime untouched.
+Patch 2 handles warm reboot/power-off: driver remove does not run during
+reboot, so a probe-time SCM assignment stays in place if the Audio PD
+never received the heap.  Implement fastrpc_driver.drv.shutdown to
+return the unused region to HLOS and free the coherent CMA allocation
+for ADSP_DOMAIN_ID channels under device_shutdown() + device_lock(dev),
+avoiding a reboot notifier block in struct fastrpc_channel_ctx and
+closing the async probe-vs-reboot window.  A monotonic remote_heap_sent
+latch (in the existing padding after audio_init_mem) prevents shutdown
+from revoking a heap after an invoke attempt may have already delivered
+it to the DSP.
 
-Also guard reads of rpdev, remote_heap_addr and remote_heap_size in
-fastrpc_init_create_static_process() with scoped_guard(spinlock_irqsave,
-&cctx->lock), returning -EPIPE first when the rpmsg channel has been
-removed and keeping dev_err() outside the spinlock.  Set the DMA mask
-and channel lock before reserved-memory init.
+Base: char-misc-linus at <0c2bc7e77f8a46125d6da37a048612fe7dd4be24>.
 
-Fixes: 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved memory for Audio PD in probe")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
----
+Compatibility with char-misc-next: commit 5bdab8e3f765 ("misc: fastrpc:
+map ADSP remote heap into remoteproc IOMMU domain") adds an IOMMU
+mapping path and fastrpc_remote_heap_release(), and later char-misc-next
+commits replace of_platform_populate() in probe, so this series does not
+apply textually on top of char-misc-next.  When rebased, the
+dma_alloc_coherent() allocation must happen before
+fastrpc_remote_heap_map() as well, and the buffer must be freed after
+fastrpc_remote_heap_release().
+
+Compile-tested with CONFIG_QCOM_FASTRPC=m and W=1 on arm64 (clang) and
+x86_64 (gcc), with CONFIG_DMA_CMA enabled and disabled, both after patch
+1 alone and with the full series applied.
+
+The corresponding downstream fix was tested on Xiaomi Mi Pad 5 Pro
+(xiaomi-elish, SM8250, CSOT panel) with Linux 7.3.8:
+- Before the fix, accessing the 8 MiB reusable CMA adsp-rpc-remote-heap
+  region hung CPUs; bisect narrowed it to commit 9e47ad9c562e.
+- With the fix, the 8 MiB region at 0xff800000 is allocated from the
+  reusable CMA pool with zero allocation failures and clean stress runs.
+- Consecutive warm reboots succeeded cleanly (tested both with lockup
+  detectors/netconsole enabled and with default boot parameters).
+
 Changes in v4:
-- In fastrpc_init_create_static_process(), check !cctx->rpdev first
-  under cctx->lock and return -EPIPE so an ioctl after
-  fastrpc_rpmsg_remove() cannot dereference a freed fl->sctx->dev, and
-  moved dev_err() outside the spinlock.
-- Declared and initialized struct device_node *rmem_np __free(device_node)
-  inside the if (domain_id == ADSP_DOMAIN_ID) block per cleanup.h
-  conventions so its reference is dropped before qcom_scm_assign_mem().
-- v3: https://lore.kernel.org/r/20261220-fastrpc-reusable-cma-v3-0-7eae4da1d12b@gmail.com/
+- Addressed Sashiko AI review findings on v3:
+  - Replaced the reboot notifier with fastrpc_driver.drv.shutdown
+    (fastrpc_rpmsg_shutdown()), closing the probe-vs-reboot race under
+    device_shutdown() + device_lock(dev) and dropping reboot_nb from
+    struct fastrpc_channel_ctx.
+  - Checked !cctx->rpdev first under cctx->lock in
+    fastrpc_init_create_static_process() (returning -EPIPE before
+    touching fl->sctx->dev) and moved dev_err() outside the spinlock.
+  - Scoped __free(device_node) rmem_np to the ADSP_DOMAIN_ID block so
+    the node reference is released before qcom_scm_assign_mem().
+- v3:
+  https://lore.kernel.org/r/20261220-fastrpc-reusable-cma-v3-0-7eae4da1d12b@gmail.com/
 
 Changes in v3:
-- Restricted full-region allocation, caching and teardown strictly to
-  ADSP_DOMAIN_ID channels whose DT memory-region has "reusable"; fail
-  probe if devm_of_reserved_mem_device_init() failed on such a region;
-  switched to dma_alloc_coherent()/dma_free_coherent() to zero CMA
-  pages; adopted scoped_guard(spinlock_irqsave, &cctx->lock).
-- v2: https://lore.kernel.org/r/20261218-fastrpc-reusable-cma-v2-0-e7a1a8d46eef@gmail.com/
+- Restricted full-region allocation, caching, teardown and reboot
+  release strictly to ADSP_DOMAIN_ID and DT "reusable" CMA regions;
+  failed closed on reserved-memory init errors; switched to
+  dma_alloc_coherent()/dma_free_coherent(); added monotonic
+  remote_heap_sent latch; adopted scoped_guard(spinlock_irqsave, ...)
+  per Markus Elfring.
+- v2:
+  https://lore.kernel.org/r/20261218-fastrpc-reusable-cma-v2-0-e7a1a8d46eef@gmail.com/
 
 Changes in v2:
-- Removed redundant bool and all #ifdef guards; kept Fixes on one line.
-- v1: https://lore.kernel.org/r/CAJ5MVFLC4jO_y3jLg2GEfLiUfBrrajr1hdxc_zKnzdx+v8UNPA@mail.gmail.com/
+- Resent without mail-client line wrapping; addressed Greg's v1 review
+  comments (removed redundant bool and all #ifdefs, single-line Fixes).
+- v1:
+  https://lore.kernel.org/r/CAJ5MVFLC4jO_y3jLg2GEfLiUfBrrajr1hdxc_zKnzdx+v8UNPA@mail.gmail.com/
 
- drivers/misc/fastrpc.c | 214 ++++++++++++++++++++++++++++++-----------
- 1 file changed, 159 insertions(+), 55 deletions(-)
+Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index ca5af64..fa63c68 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -2,6 +2,7 @@
- // Copyright (c) 2011-2018, The Linux Foundation. All rights reserved.
- // Copyright (c) 2018, Linaro Limited
- 
-+#include <linux/cleanup.h>
- #include <linux/completion.h>
- #include <linux/device.h>
- #include <linux/dma-buf.h>
-@@ -324,6 +325,7 @@ struct fastrpc_channel_ctx {
- 	/* Audio PD reserved remote heap region */
- 	phys_addr_t remote_heap_addr;
- 	u64 remote_heap_size;
-+	void *remote_heap_virt;
- 	u32 dsp_attributes[FASTRPC_MAX_DSP_ATTRIBUTES];
- 	struct fastrpc_device *secure_fdevice;
- 	struct fastrpc_device *fdevice;
-@@ -1571,14 +1573,20 @@ static int fastrpc_init_create_static_process(struct fastrpc_user *fl,
- 		u32 pageslen;
- 	} inbuf;
- 	u32 sc;
--	unsigned long flags;
- 	bool sent_heap = false;
-+	bool has_remote_heap;
-+
-+	scoped_guard(spinlock_irqsave, &cctx->lock) {
-+		if (!cctx->rpdev)
-+			return -EPIPE;
-+		has_remote_heap = cctx->remote_heap_addr &&
-+				  cctx->remote_heap_size;
-+	}
- 
--	if (!cctx->remote_heap_addr || !cctx->remote_heap_size) {
--		err = -ENOMEM;
-+	if (!has_remote_heap) {
- 		dev_err(fl->sctx->dev,
- 			"remote heap memory region is not added\n");
--		return err;
-+		return -ENOMEM;
- 	}
- 
- 	args = kzalloc_objs(*args, FASTRPC_CREATE_STATIC_PROCESS_NARGS);
-@@ -1621,18 +1629,26 @@ static int fastrpc_init_create_static_process(struct fastrpc_user *fl,
- 	 * DSP. Subsequent attaches reuse the previously
- 	 * initialized memory pool.
- 	 */
--	spin_lock_irqsave(&cctx->lock, flags);
--	if (!cctx->audio_init_mem) {
--		pages[0].addr = cctx->remote_heap_addr;
--		pages[0].size = cctx->remote_heap_size;
--		cctx->audio_init_mem = true;
--		inbuf.pageslen = 1;
--		sent_heap = true;
--	} else {
--		pages[0].addr = 0;
--		pages[0].size = 0;
-+	scoped_guard(spinlock_irqsave, &cctx->lock) {
-+		if (!cctx->rpdev) {
-+			err = -EPIPE;
-+			goto err_invoke;
-+		}
-+		if (!cctx->remote_heap_addr || !cctx->remote_heap_size) {
-+			err = -ENOMEM;
-+			goto err_invoke;
-+		}
-+		if (!cctx->audio_init_mem) {
-+			pages[0].addr = cctx->remote_heap_addr;
-+			pages[0].size = cctx->remote_heap_size;
-+			cctx->audio_init_mem = true;
-+			inbuf.pageslen = 1;
-+			sent_heap = true;
-+		} else {
-+			pages[0].addr = 0;
-+			pages[0].size = 0;
-+		}
- 	}
--	spin_unlock_irqrestore(&cctx->lock, flags);
- 
- 	args[2].ptr = (u64)(uintptr_t) pages;
- 	args[2].length = sizeof(*pages);
-@@ -1651,9 +1667,8 @@ static int fastrpc_init_create_static_process(struct fastrpc_user *fl,
- 	return 0;
- err_invoke:
- 	if (sent_heap) {
--		spin_lock_irqsave(&cctx->lock, flags);
--		cctx->audio_init_mem = false;
--		spin_unlock_irqrestore(&cctx->lock, flags);
-+		scoped_guard(spinlock_irqsave, &cctx->lock)
-+			cctx->audio_init_mem = false;
- 	}
- 	kfree(name);
- err:
-@@ -2625,11 +2640,61 @@ static const struct of_device_id fastrpc_poll_supported_machines[] __maybe_unuse
- 	{},
- };
- 
-+static void fastrpc_release_reserved_mem(struct fastrpc_channel_ctx *cctx,
-+					 struct device *rdev)
-+{
-+	void *virt;
-+	phys_addr_t addr;
-+	u64 size;
-+
-+	scoped_guard(spinlock_irqsave, &cctx->lock) {
-+		addr = cctx->remote_heap_addr;
-+		size = cctx->remote_heap_size;
-+		virt = cctx->remote_heap_virt;
-+		cctx->remote_heap_addr = 0;
-+		cctx->remote_heap_size = 0;
-+		cctx->remote_heap_virt = NULL;
-+	}
-+
-+	if (!size)
-+		return;
-+
-+	if (cctx->vmcount) {
-+		u64 src_perms = 0;
-+		struct qcom_scm_vmperm dst_perms;
-+		int err, i;
-+
-+		for (i = 0; i < cctx->vmcount; i++)
-+			src_perms |= BIT(cctx->vmperms[i].vmid);
-+
-+		dst_perms.vmid = QCOM_SCM_VMID_HLOS;
-+		dst_perms.perm = QCOM_SCM_PERM_RWX;
-+
-+		err = qcom_scm_assign_mem(addr, size, &src_perms,
-+					  &dst_perms, 1);
-+		if (err) {
-+			/*
-+			 * Leave the allocation unreleased: returning pages the
-+			 * DSP still owns to the buddy allocator can hang the CPU.
-+			 */
-+			dev_err(rdev,
-+				"Failed to assign memory back to HLOS: addr %pa size %#llx err %d\n",
-+				&addr, size, err);
-+			return;
-+		}
-+	}
-+
-+	if (virt)
-+		dma_free_coherent(rdev, size, virt, addr);
-+}
-+
- static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
--				     struct device *rdev, u32 domain_id)
-+				     struct device *rdev, u32 domain_id,
-+				     int rmem_init_err)
- {
- 	struct resource res;
- 	u64 src_perms;
-+	void *virt = NULL;
- 	int err;
- 
- 	/* Only SDSP and ADSP domains use a reserved remote heap region */
-@@ -2647,21 +2712,71 @@ static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
- 	}
- 
- 	/*
--	 * Audio PD (ADSP) is a static PD: cache the region so its lifetime
--	 * is tied to the rpmsg channel instead of being controlled by
--	 * userspace.
-+	 * Audio PD (ADSP) takes the entire reserved region at probe time. If
-+	 * the region is a reusable CMA pool, its pages remain in the buddy
-+	 * allocator as MIGRATE_CMA until allocated; assigning them to another
-+	 * VMID while still allocatable lets the HLOS touch DSP-owned memory
-+	 * and hangs the CPU. Allocate and zero the pool before SCM assignment.
-+	 *
-+	 * Leave no-map regions (including non-power-of-two shared-dma-pool
-+	 * regions) and SDSP pools (which allocate per invocation for sid == 0)
-+	 * untouched.
-+	 */
-+	if (domain_id == ADSP_DOMAIN_ID) {
-+		struct device_node *rmem_np __free(device_node) =
-+			of_parse_phandle(rdev->of_node, "memory-region", 0);
-+
-+		if (rmem_np && of_property_read_bool(rmem_np, "reusable")) {
-+			dma_addr_t dma_addr;
-+
-+			if (rmem_init_err) {
-+				dev_err(rdev,
-+					"reusable reserved heap %pR has no DMA pool (%d)\n",
-+					&res, rmem_init_err);
-+				return rmem_init_err;
-+			}
-+
-+			virt = dma_alloc_coherent(rdev, resource_size(&res),
-+						  &dma_addr, GFP_KERNEL);
-+			if (!virt)
-+				return -ENOMEM;
-+
-+			if (dma_addr != res.start) {
-+				dev_err(rdev,
-+					"reserved heap allocated at %pad, expected %pa\n",
-+					&dma_addr, &res.start);
-+				dma_free_coherent(rdev, resource_size(&res),
-+						  virt, dma_addr);
-+				return -ENOMEM;
-+			}
-+		}
-+	}
-+
-+	if (cctx->vmcount) {
-+		src_perms = BIT(QCOM_SCM_VMID_HLOS);
-+		err = qcom_scm_assign_mem(res.start, resource_size(&res),
-+					  &src_perms, cctx->vmperms,
-+					  cctx->vmcount);
-+		if (err) {
-+			if (virt)
-+				dma_free_coherent(rdev, resource_size(&res),
-+						  virt, res.start);
-+			return err;
-+		}
-+	}
-+
-+	/*
-+	 * Audio PD (ADSP) is a static PD: cache the region only after SCM
-+	 * assignment succeeds so its lifetime is tied to the rpmsg channel
-+	 * instead of being controlled by userspace.
- 	 */
- 	if (domain_id == ADSP_DOMAIN_ID) {
- 		cctx->remote_heap_addr = res.start;
- 		cctx->remote_heap_size = resource_size(&res);
-+		cctx->remote_heap_virt = virt;
- 	}
- 
--	if (!cctx->vmcount)
--		return 0;
--
--	src_perms = BIT(QCOM_SCM_VMID_HLOS);
--	return qcom_scm_assign_mem(res.start, resource_size(&res), &src_perms,
--				  cctx->vmperms, cctx->vmcount);
-+	return 0;
- }
- 
- static void fastrpc_notify_users(struct fastrpc_user *user)
-@@ -2690,7 +2805,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- {
- 	struct device *rdev = &rpdev->dev;
- 	struct fastrpc_channel_ctx *data;
--	int i, err, domain_id = -1, vmcount;
-+	int i, err, rmem_init_err, domain_id = -1, vmcount;
- 	const char *domain;
- 	bool secure_dsp;
- 	unsigned int vmids[FASTRPC_MAX_VMIDS];
-@@ -2713,9 +2828,6 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 		return -EINVAL;
- 	}
- 
--	if (devm_of_reserved_mem_device_init(rdev))
--		dev_dbg(rdev, "no reserved DMA memory for FASTRPC\n");
--
- 	vmcount = of_property_read_variable_u32_array(rdev->of_node,
- 				"qcom,vmids", &vmids[0], 0, FASTRPC_MAX_VMIDS);
- 	if (vmcount < 0)
-@@ -2727,6 +2839,14 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	if (!data)
- 		return -ENOMEM;
- 
-+	rdev->dma_mask = &data->dma_mask;
-+	dma_set_mask_and_coherent(rdev, DMA_BIT_MASK(32));
-+	spin_lock_init(&data->lock);
-+
-+	rmem_init_err = devm_of_reserved_mem_device_init(rdev);
-+	if (rmem_init_err)
-+		dev_dbg(rdev, "no reserved DMA memory for FASTRPC\n");
-+
- 	if (vmcount) {
- 		data->vmcount = vmcount;
- 		for (i = 0; i < data->vmcount; i++) {
-@@ -2735,7 +2855,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 		}
- 	}
- 
--	err = fastrpc_init_reserved_mem(data, rdev, domain_id);
-+	err = fastrpc_init_reserved_mem(data, rdev, domain_id, rmem_init_err);
- 	if (err)
- 		goto err_free_data;
- 
-@@ -2748,10 +2868,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	kref_init(&data->refcount);
- 	atomic_set(&data->ctx_seq, 0);
- 
--	rdev->dma_mask = &data->dma_mask;
--	dma_set_mask_and_coherent(rdev, DMA_BIT_MASK(32));
- 	INIT_LIST_HEAD(&data->users);
--	spin_lock_init(&data->lock);
- 	idr_init(&data->ctx_idr);
- 	data->domain_id = domain_id;
- 	data->rpdev = rpdev;
-@@ -2809,10 +2926,15 @@ err_depopulate:
- 	spin_unlock_irqrestore(&data->lock, flags);
- 
- 	of_platform_depopulate(rdev);
-+	fastrpc_release_reserved_mem(data, rdev);
-+	rdev->dma_mask = NULL;
- 	fastrpc_channel_ctx_put(data);
- 	return err;
- 
- err_free_data:
-+	fastrpc_release_reserved_mem(data, rdev);
-+	rdev->dma_mask = NULL;
-+	dev_set_drvdata(&rpdev->dev, NULL);
- 	kfree(data);
- 	return err;
- }
-@@ -2836,25 +2958,7 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
- 		fastrpc_notify_users(user);
- 	spin_unlock_irqrestore(&cctx->lock, flags);
- 
--	if (cctx->remote_heap_size && cctx->vmcount) {
--		u64 src_perms = 0;
--		int err, i;
--		struct qcom_scm_vmperm dst_perms;
--
--		for (i = 0; i < cctx->vmcount; i++)
--			src_perms |= BIT(cctx->vmperms[i].vmid);
--
--		dst_perms.vmid = QCOM_SCM_VMID_HLOS;
--		dst_perms.perm = QCOM_SCM_PERM_RWX;
--
--		err = qcom_scm_assign_mem(cctx->remote_heap_addr,
--					  cctx->remote_heap_size, &src_perms,
--					  &dst_perms, 1);
--		if (err)
--			dev_err(&rpdev->dev,
--				"Failed to assign memory back to HLOS: addr %pa size %#llx err %d\n",
--				&cctx->remote_heap_addr, cctx->remote_heap_size, err);
--	}
-+	fastrpc_release_reserved_mem(cctx, &rpdev->dev);
- 
- 	of_platform_depopulate(&rpdev->dev);
- 
+Jialin Yang (2):
+  misc: fastrpc: allocate reusable CMA heap before SCM assign
+  misc: fastrpc: release unused remote heap on shutdown
+
+ drivers/misc/fastrpc.c | 234 +++++++++++++++++++++++++++++++----------
+ 1 file changed, 179 insertions(+), 55 deletions(-)
+
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
 2.56.1
 
