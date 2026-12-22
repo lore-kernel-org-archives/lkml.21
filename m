@@ -1,45 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797910599;
-	b=BVmybagTp1AoAWG213czyGkjkYPhs89Lyc4Yi1lysVm4KbsMqNg8IRiDYOmQHVDjvglD
-	 QbS6HcgdQOo5WC2GOJwJOqR2dsoScWV1FMjT5vdwsuCjiE6T5Jpt6A149ouJPCTyIZ3gi
-	 9CYcjRXFNkhmZv7EGE9oJieB5pfZQbqus3kD4e0ScGxGHru5MSvP6SSDCX9VSKOmpfKo+
-	 e6ZI94xN7jBeTt5MypU0npL//zgeM8lq+lL5PqJAVP4k1DmSzyeB3CSJQpnF4GOygrPs9
-	 ezxB1TMg8HBBoou3SYtsUkSh1YCETNDQNwXV5qxoD/M+Api+ieWFQTWIRqiRNtM6l/A==
+	t=1797910646;
+	b=zAy05UtRtyxZnFa/ri/DvojloBSJWMKwADk8arytKODsVr1qiCnXP6siExjutb2hxxtJ
+	 04KlLrvWDy83esqE8wa1mXfjKc7ZkLkuNN5HdnnyIkJFDkorGNodGqqpXuoZIEbn8fOcw
+	 OdxxSpqfxnifDMOzrYiVZM96egl1iCPaWz9aJhRI4EhikNH2fpIbcQSMYtYpBqY2H12Vp
+	 /JABkVXY/76sJjx/Hqc2wL0jmAKtCgeeEVdo9wRUR3sablMor7GahmWVI4KCgilggEpZP
+	 FXLdWGWzbpR6QfDhphY9Ta4uqXcNCXOL3wP9lA7ik1p01x6jpRlZN5lNyXfxINOYqEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797910599;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=gxP6U6KraS+z8PkWkyOXT9r6uo0RZImMnDa+dkEH2Gs=;
-	b=R2jDBpt01K6fpztr9dhJO78RTPNtq41UQ+xYUyf/62Lf9jZbNjfuAkJc33onuqhZFpQ9
-	 H9PAUVEga+PJl91ZZ0rPSfeuxZ/vpaYSuOdNA+BuVSI6jx+25e1J2fYyIsqNRYUt7/4oh
-	 s/cgmg3KC6Ht9aGBkYcCJFaKLM0EJqw5S2aljFatnvI/jjd5fpfsS+58R1AK8DgrL/t6Z
-	 KejwV2HTR4xlj1vHLFtD5GGVe00jdrrLvCEuTsZ/qkeoOZQ4FwNRv4VeNefLI877EhoDj
-	 Z/xmzsfxBXcBLeFIw+qKflghs7kPiEaICmdHDg3wOGcHhM76h5O7rQLF7XpEXdhKtSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797910646;
+	h=DMARC-Filter:DKIM-Signature:Date:Message-Id:Cc:Mime-Version:Subject:
+	 X-Original-From:X-Lms-Return-Path:To:From:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=ebyLK1fEYuBx70soU8AAqTOHdwA1trQ7MKXjJxviKqg=;
+	b=dunstnDCodLlIZwMqrZmvbvnt5Re5mH4QtJL6zHNGO5A/eOu71KtzoD/ENGsZNriNqhw
+	 tkkN/20DiDkzpyIUgv1xftPZkPEd1CAlvicpLlwe8821zlJ1Lo9U6tPGMurWpRhlJKlAV
+	 SQDi9Ji6NXLF/XJyAZGO5EMP+ZbwUmSbaKajgBWLZg+OXBvpFqgcM2hDoAyAk/nAGesO1
+	 eFwBAYnujVocUkdXp60VMBRCfCOuNbtKSrQdCFIUJcWe6ZR4SvTalBWTQCCgLE4WjolpW
+	 PpcGXpO+WilRPuF/k2Y4UNMqv2XzJ3R7yJQoA1glG/JIY9B1atwrjzqVOgn3kPAlHgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktGiv2jX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=H4GueSLt;
+	arc=none smtp.remote-ip=209.127.230.114
+Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE319606A31A;
-	Tue, 22 Dec 2026 03:36:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FD28606A33C
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:37:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FD28606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktGiv2jX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D5BF1F000D9;
-	Tue, 22 Dec 2026 03:36:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797910598;
-	bh=gxP6U6KraS+z8PkWkyOXT9r6uo0RZImMnDa+dkEH2Gs=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=ktGiv2jXp9suP3Uk5OKSy1u4mRcOeaEE09eS3EDTOvago//vR+AcGHPh6o9k2cVcC
-	 cI+W++Ux6bD4AFvBsPIE+ThmLutLfRnKphnYKcwgS5VkawK8IYbi8scvYcJGF+yBYR
-	 qlFLyQtKBu3LdO9ZgTK3KwWVaHQEYvl92/kNDaVyISTzymPsXp8A2Fj5LC1daR36Lc
-	 xanlCJjWlw2kiRBNDhYwcZ6v616PxEyuCkbpCJwQjM8DnA/zkrpx2/0akekch683A6
-	 AoByCxh5Ys7AtMvaQSOtt2fMWsiuaP0HYtYPyJVHZIQba0W7UdFr3yhI1URjK1oVrL
-	 VIN0ridZoQsIA==
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=H4GueSLt
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797910641; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=ebyLK1fEYuBx70soU8AAqTOHdwA1trQ7MKXjJxviKqg=;
+ b=H4GueSLtR/VlT4x7ZpmwLqb+v9HgWHJ06HMhmKDUt3NeCHIia3j23j3iGwYMW33MMteRdf
+ vKxS2Q9FnsT+q+4UHjvRcvpeteWflPtMgx2NbaSAhNrUB8V1fmHSGoqNQbG7UpwBIYDMbM
+ vJ1g9GwO7y34nXRdxHUaz1+jgweavkHEQ+fKrXy80ca37MhNpPkyB+PlRbpCHv8hW+jvKp
+ BhZYbqFOLg/IYu8BgXMNScud+9UdjWxE9+r/Z5DFrr8tZVGnW1wCpcrXnEsEhxaNQTmTlC
+ iYSUVA0szFkWzclT89QOrGFyl41ovfEWHGZXMQ7bAcfJxT3u9ft/m1X0mKnqWw==
+Date: Tue, 22 Dec 2026 11:37:06 +0800
+Message-Id: <20261222113706.1478467-1-maxing.lan@bytedance.com>
+Cc: "Zhang Yi" <yi.zhang@huawei.com>, 
+	"Baokun Li" <libaokun@linux.alibaba.com>, 
+	"Ojaswin Mujoo" <ojaswin@linux.ibm.com>, 
+	"Ritesh Harjani" <ritesh.list@gmail.com>, <linux-ext4@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,61 +58,123 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Mime-Version: 1.0
+Subject: [PATCH v4 0/4] jbd2, ext4: fix fast commit tracking and eligibility races
+X-Original-From: Xing Ma <maxing.lan@bytedance.com>
+X-Lms-Return-Path: <lba+26b29f06f+bfb078+vger.kernel.org+maxing.lan@bytedance.com>
+To: "Theodore Ts'o" <tytso@mit.edu>, "Jan Kara" <jack@suse.cz>
+From: "Xing Ma" <maxing.lan@bytedance.com>
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 1/3] x86/crash: Reserve crashkernel=size@offset at
- 1M-aligned offsets again
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
- Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>, 
- Pratyush Yadav <pratyush@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, linux-doc@vger.kernel.org, 
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
- kernel-team@meta.com, sashiko-bot@kernel.org, 
- Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <938034baad21299a511a209feb01dac97e8adb9e.1796764253.git.chris@chrisdown.name>
-References: <cover.1796764253.git.chris@chrisdown.name>
- <938034baad21299a511a209feb01dac97e8adb9e.1796764253.git.chris@chrisdown.name>
-Date: Mon, 21 Dec 2026 22:36:33 -0500
-Message-Id: <179791059379.2593083.4269672524436675885.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=503; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=LSMyy0z70ylhLF8Pzp5S4cfWMD/lAJX9rS2s6EAqCHc=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfBDFYwqLp7MazM2FkFoamHIKLNYSTQ+YArmz
- u8avalUqs6JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaynwQwAKCRC7dyhM23N6
- 3kq1D/9wrlHsxdd3NKflq+eXX2nVMqkfs/+GgFe82tnD1l+QfTyFqNnroO5DloOPM733YgW48On
- VKRwG2Sf3xV5yef8C5xS+Mla9Z5Ha8DnjVrHCsE/YIEM9JDagAz2VUB9ttq9r4U1Hm11UvRavde
- JdHIpOdowdqUwGtAoQbcVwqRpXBMALcxMf5aZM82nysKEQ1i8dVJgLq0SVAo7KmwSy7wkOI0gEv
- yGEajrqHpgo9YkmWVX8rU/jEAzmIDeU2OFsED+MvZCTU/LXKVh5pK8dtJsqCWxPlhMNa8zNfwHL
- Kz9T6ndmZ8PZGtUq2gFPF/LZsOd7piJP2GJLAUq/+MML6ikzT7E54Hv1hwO+KL2uYSq+WcOoFf2
- c3CGYfEzo8UyAlAQKFL3zowB3lmmOLM47oteM9rEEgO6AXWjIWoOsd8Nch2SkUVWYWv4Scm9b9l
- QZim07fe799A0TY3/bK1RVuuI34Xs0w+WIL6kp7KndVaway4FnY7iN1+Mu6ebiDG5dixlMgxX9+
- Y27jE0khonXCULVoZhG2+qqkMhL1kE0w0OwKW3ZGRiKUxGIfQsJWuKl1qDR6/3sXCmybCE4Y4zv
- /64vZFsQYVaWTZ+NAwF0cSDDGC1lyQkQwfV8Zjo1huw8mt1GX0JWHKSbVpJBl9PYWxWDMD91Nh8
- u+gWdxyo9/+1UBQ==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+Content-Type: text/plain; charset=UTF-8
 
-On Tue, 08 Dec 2026 16:38:11 -0500, Chris Down <chris@chrisdown.name> wrote:
-> Since x86 moved to the generic crashkernel reservation code in v6.7,
-> crashkernel=size@offset fails for any offset that isn't a multiple of
-> 16M. For example, on a 4G x86-64 guest booted with nokaslr, where we
-> easily have over 1G of free memory:
-> 
->     crashkernel=256M@1000M
->     crashkernel reservation failed - memory is in use.
-> 
-> [...]
+This series fixes three concurrency bugs in the jbd2/ext4 fast commit
+tracking and admission paths and adds KUnit coverage for them:
 
-Acked-by: Pasha Tatashin <tatashin@kernel.org>
+1. Clearing ongoing commit flags while holding s_fc_lock (Patch 1):
+   ext4_fc_cleanup() previously drained FC_Q_STAGING and released
+   s_fc_lock before jbd2 cleared JBD2_FAST_COMMIT_ONGOING /
+   JBD2_FULL_COMMIT_ONGOING, allowing concurrent writers to queue new
+   updates onto FC_Q_STAGING after the splice and strand them across
+   subsequent fast commits.
 
+2. Tracking fast commit batch tids in jbd2 (Patch 2):
+   Waiters blocked in jbd2_fc_begin_commit() on an ongoing fast commit
+   previously returned -EALREADY as soon as that commit finished, even
+   though their own updates may have landed on FC_Q_STAGING and were not
+   included in that commit.  Track monotonic u64 j_fc_running_tid and
+   j_fc_committed_tid counters in jbd2 so waiters only return -EALREADY
+   once a full commit covers their target tid or a newer fast commit
+   batch has completed.
+
+3. Moving fast commit ineligibility onto jbd2 transactions (Patch 3):
+   Storing ineligibility on the superblock allowed an ineligible
+   committing transaction to suppress tracking for a newer transaction,
+   and allowed cleanup to clear the flag before a fallback full commit
+   completed.  Move ineligibility to transaction_t->t_fc_ineligible
+   (with handle propagation via h_fc_ineligible across restarts and
+   reserved-handle attachment), drop stale staging entries covered by a
+   full commit, recheck eligibility under s_fc_lock during snapshot, and
+   mark resize/migrate/xattr handles before mutations or credit
+   extensions can restart them.
+
+4. KUnit coverage (Patch 4):
+   Add KUnit tests covering ongoing-flag cleanup and staging drain in
+   ext4_fc_cleanup(), concurrent leader/waiter follow-up commits with
+   TLV/CRC validation, 64-bit counter progression, journal abort wakeup,
+   reserved-handle ineligibility propagation, mixed-queue CREAT
+   fallback, stale staging cleanup, and linked-inode eviction.
+
+Changes in v4:
+- Patch 1: Removed the ext4_fc_clear_commit_ongoing() KUnit static-stub
+  wrapper, its declaration in fs/ext4/ext4.h, and its
+  EXPORT_SYMBOL_FOR_EXT4_TEST() export; ext4_fc_cleanup() now calls
+  jbd2_fc_clear_commit_ongoing() directly under s_fc_lock with zero
+  test-only wrapper in production code.
+- Patch 4: Removed stub_fc_clear_commit_ongoing() and its static-stub
+  counters; verified ongoing-flag clearing and staging drain directly
+  via observable post-cleanup state (jbd2_fc_commit_ongoing(), empty
+  FC_Q_STAGING, and subsequent tracking landing on FC_Q_MAIN) and
+  tracked cleanup invocations via atomic_t fc_cleanup_calls in the
+  existing j_fc_cleanup_callback test wrapper.
+
+Changes in v3:
+- Addressed Jan Kara's review feedback across Patches 1-3:
+  * Clear ongoing flags inside ext4_fc_cleanup() while holding s_fc_lock
+    via jbd2_fc_clear_commit_ongoing(), handling fallback and journal
+    abort safely without leaving stuck flags.
+  * Track monotonic u64 j_fc_running_tid / j_fc_committed_tid in jbd2
+    with single-lock entry sampling in jbd2_fc_begin_commit() and remove
+    the ext4-side s_fc_subtid retry loop.
+  * Move fast commit ineligibility onto jbd2's transaction_t (never
+    cleared during a transaction's lifetime) with h_fc_ineligible
+    propagation, JBD2_FAST_COMMIT_INELIGIBLE_NEXT for handleless/detached
+    callers, fcd_tid/i_sync_tid stale staging filtering on full commit,
+    and early handle marking in xattr/migrate/resize.
+- Added dedicated KUnit race coverage in Patch 4.
+- Standalone minimal backports for stable trees can be provided on
+  request if preferred over backporting the jbd2 refactor.
+
+Testing:
+- checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks on all 4 patches.
+- Build matrix on base aceadbccd428f (tytso/ext4.git dev): gcc-14 W=1
+  (KUNIT=n/y), per-commit bisect W=1 KUNIT=n (4/4), allmodconfig W=1,
+  LLVM=1 W=1, sparse C=2 __CHECK_ENDIAN__, ARCH=arm64 W=1, and
+  coccicheck (fs/ext4 and fs/jbd2: 0 new warnings).
+- UML PROVE_LOCKING KUnit: all ext4_* suites pass (562/562) and 20/20
+  iterations of ext4_fast_commit_test (11/11) pass; negative check
+  confirmed test_fc_cleanup_and_stats fails without Patch 1's cleanup
+  call.
+- KVM (KASAN + PROVE_LOCKING): ext4_fast_commit_test (11/11), functional
+  fast/nodelalloc/nofast + fsck (3/3), xfstests generic/001 013 023 455
+  (4/4), fc_info telemetry checks, and xattr + ea_inode functional and
+  unchanged re-set tests all pass with zero KASAN or lockdep
+  diagnostics.
+
+Xing Ma (4):
+  jbd2, ext4: clear ongoing flags while holding s_fc_lock
+  jbd2, ext4: track fast commit tids to preserve staging updates
+  jbd2, ext4: track fast commit ineligibility on jbd2 transactions
+  ext4: add KUnit coverage for fast commit tracking races
+
+ fs/ext4/ext4.h              |    9 +-
+ fs/ext4/fast_commit-test.c  | 1001 +++++++++++++++++++++++++++++++----
+ fs/ext4/fast_commit.c       |  237 ++++++---
+ fs/ext4/fast_commit.h       |    3 +-
+ fs/ext4/inode.c             |    5 +-
+ fs/ext4/ioctl.c             |   15 +-
+ fs/ext4/migrate.c           |    1 +
+ fs/ext4/namei.c             |    4 +-
+ fs/ext4/resize.c            |    5 +
+ fs/ext4/super.c             |   15 +-
+ fs/ext4/xattr.c             |   48 +-
+ fs/jbd2/commit.c            |   13 +-
+ fs/jbd2/journal.c           |  217 ++++++--
+ fs/jbd2/transaction.c       |   10 +
+ include/linux/jbd2.h        |   72 ++-
+ include/trace/events/ext4.h |   10 +-
+ 16 files changed, 1389 insertions(+), 276 deletions(-)
+
+
+base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
 -- 
-Pasha
-
+2.39.5
