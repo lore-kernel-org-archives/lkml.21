@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797974823;
-	b=YJP91IIv64wchbizO5hlaurpc+17VtMST8fKgJvJC09qt8ubEfCsO6ih84RHN8KRM9Ii
-	 LJ/1ZkeIQrifWqtNLmfaNnRFDqe2OaAEenmz+2lnz09h3bybA1tbou++Blhj0alpz+SQ8
-	 BlC36oqORbibkgD4Edj8+AwQuP21XnhiiaWoTz/DXS4rCNxtTY1DUxiE9s7Adl0AJY4py
-	 uP4S2eyZHHk0YOSd+iyvRR2FlE4z0zC/0g4z8T/XjjeSrCHXrSykomaCd6Z10YgYUq8/G
-	 3O9WJL9ugvmyEChMxbONrEeU8b7rMLtY7GA9YAx9S61NAUasonEVZuz6oIMQrUHFXDA==
+	b=1xBF2kISZJ8qUDD/GeKWh2DgwZBXs4hXMZ0/1BZACVLThYa54my/dZAP/Uk7piICZKef
+	 f72uLCgL0/nTL69PsvH1bWd0fz70C3jwrrwV6EA027ysbZx+o+/S61tCReyUvNvF2859J
+	 0Vogbse6BmDAPg5paEPgEVJZRqV/qUGon8NOev707n14a5vdbVXWGHFZYsX+wUPeP/lpL
+	 zaByzCL0o/suPfzjdwfiuXLqN7RucnRujq4tRb3rZ0PIHF0YgJIp/XQYve2Ds95uheZNv
+	 oLbAsXARS24wDkwNKMi2NpR64dMzRLtOC6JcxN3oWe5xhWHYLvF++3FrgGnX1xANfIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797974823;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
-	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=o7Gwd0UkjdXsSis5H6pTV0v+/eC7HEt/IxMVJsKiyMA=;
-	b=e83AefgNNJwDAxmonufRpLx04e4evRXDuw1P5M+8pjhe3MTIrHK4O3aeXq9CvdG7Wpkb
-	 yHx0M4vALWNt1CyS5/javVlElueUEc3b2dBP38jDeBWyZAf1lLxf4lDDyuwk1GbQc/UjY
-	 4PdHnObBrbdF/8W0rzLPWUZ6mBElgCxcld/qCJvoZUKNi5GZpExYlqpJWsiwiVL0TEagx
-	 fzOorTCU/ZgSRhXngAuVLz0RzAj86pddjJr49qvth0jkwd/K8iMofWxoJ77N6Gzp/ZR7G
-	 T+17qEVqFFRhoanIHT6a9O4QWTMEPEMe8fQlCqLHHewuyESDCBaW0KmfPSMwhaqnkgg==
+	 Cc:Subject;
+	bh=sbeEF5Z2WERZrvfsFLmFf1WQUFsRBQN+W+eB4eGg7Ns=;
+	b=LmS6oa2aIKk1lCvMciV7F4ijtJJ/eACDZuPq5Wh2Bzt+h4iX9N6LZfShk+FujRKdSDNC
+	 NjW/AKcbk0xjR5/1afqqIc97vvcG8RwerYTNX6mHdkM50pt7GTvglMj8xsQHjwY2amrkc
+	 voV4Y1wQbsC31Svvbhl600oGPRExAqW60qpbaNkrpPs/xiRnMB0PPSaaL/DPH3ygF4w5j
+	 Ec8WDOKg59QTmA58c3KfVvwTKFcsQppc4Ll8Xj7qimdqs5khhIPeR06fH+EP+c+xg320b
+	 uhW59ReG2x64JO/4sOOEaEGZN7pNVadyCeyTi/lzR0lJt5VCAGkPjLOP9TCHm3JbjOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E8m0KrzP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FVOHpSjY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F8A2606A33C;
-	Tue, 22 Dec 2026 21:27:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F859606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:27:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E8m0KrzP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C642B1F000DE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FVOHpSjY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9764F1F000DA;
 	Tue, 22 Dec 2026 21:27:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797974822;
-	bh=o7Gwd0UkjdXsSis5H6pTV0v+/eC7HEt/IxMVJsKiyMA=;
-	h=Date:From:To:Cc:Subject:References;
-	b=E8m0KrzPGgb2lyTZUDMyvvN5i8zo7JJ6nfyhMFwQ6AbvQ/Bt/F5cYh+hfcdZ7APWa
-	 FTgq23eoCD2gbcXwIs/lx/YAOzjeCzAgN/ljph6D6D/qe9iPW75giakDh65hA2UNUk
-	 ZIXaPJA+rberiQqDEE/4YZt2Up66tIC0jAiXYfTxwwg285PQYirSEeqGe2OXrISKZV
-	 z+l+Y/+JXlLKcGAhHbTixOYMBHYVlPhl2sLA5iJW32zIAG3idwr3I4ynB79ZGAvl+a
-	 o8FoZSWXE1hL9qQMn5qVi8PI96HiBaqQCqRQik2HufhkHg8l/7gwhYdLxrd0iIExwb
-	 iDRUP593p39nQ==
+	bh=sbeEF5Z2WERZrvfsFLmFf1WQUFsRBQN+W+eB4eGg7Ns=;
+	h=Date:From:To:Cc:Subject;
+	b=FVOHpSjYcwYtYQEmktwlpKNCssKXIJRafA18R26PdELbKbDFgqaGzjwR31YeovX/H
+	 85tbfGSbjCycMsBoxzDgrnHUEZDDqA7g0LZ0VS2YqU+PE5Kcsqlzs3hOgX25VE60BD
+	 1Vab8BhYFtrnIvvXA22wFPvDfUdmTXFUVpitVUl3cfv8OcJL++pocdVjDajtpSVeP3
+	 3OJ6IL5CfDnWzH52jIBpp6sPktMlEGZsPlgQ4DZlm96A0NisAHI+ixwT1z5w2JxFti
+	 /ZiGMAFtnZMxCzCMNDLf+xB3eq4M4tBTwdYP3Owy/bUV84pwKP6A6/jghx0xWEayp6
+	 WfCes8YyIt1PA==
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xg7Nu-00000008DGL-09uu;
-	Tue, 22 Dec 2026 16:27:02 -0500
-Message-ID: <20261222212701.848040379@kernel.org>
+	id 1xg7Nt-00000008DFj-3QMW;
+	Tue, 22 Dec 2026 16:27:01 -0500
+Message-ID: <20261222212037.838167876@kernel.org>
 User-Agent: quilt/0.69
-Date: Tue, 22 Dec 2026 16:20:38 -0500
+Date: Tue, 22 Dec 2026 16:20:37 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
-Cc: "John Warthog9 Hawley" <warthog9@kernel.org>,
- stable@vger.kernel.org,
- Steven Rostedt <skippy-the-bot@goodmis.org>
-Subject: [PATCH 1/5] [PATCH 1/5] ktest: Stop spinning when stdin reaches EOF
-References: <20261222212037.838167876@kernel.org>
+Cc: "John Warthog9 Hawley" <warthog9@kernel.org>
+Subject: [PATCH 0/5] ktest: Fix spins and leaks with closed stdin, patchcheck, reboot and get_version
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,49 +58,58 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 
-wait_for_input() select()s on STDIN as well as on the file it is
-waiting for, to copy what the user types to the console. When STDIN
-is at end of file (ktest run with </dev/null, from a script or cron,
-or after the terminal goes away), select() reports it readable every
-time, sysread() returns 0 at once, and the loop goes around again: it
-spins a CPU until the file has data or the timeout passes. Every
-run_command() waits in wait_for_input(), so it spins for the length
-of every build and every console wait.
+While working on my scheduler governors project, I asked Skippy (what I call
+my Claude agent) to use ktest.pl instead of creating its own test matrix. I
+gave it the prompt:
 
-A 5 second PRE_KTEST took 5.08 seconds of CPU with stdin on
-/dev/null, and takes 0.10 with this change.
+    Look into the tools/testing/ktest directory. ktest.pl is a perl program
+    that can build, install, boot and run tests of the Linux kernel. The
+    files in that directory and the examples directory that end with ".conf"
+    are configuration files that ktest.pl takes as a command line argument.
+    The config files tell ktest.pl what to do. The sample.conf file has
+    descriptions for what each argument does. Make a test-matrix.conf file
+    in the ~/git/tests/ktest directory that does everything your test matrix
+    does and start using that. Ask me questions if there's something you do
+    not understand.
 
-Stop selecting on STDIN once a read from it returns end of file or an
-error.
+Surprisingly, it mapped very well to what Skippy was doing for its test
+infrastructure. I then told it to fix any bugs it finds in ktest.pl, and
+this is the result.
 
-Cc: stable@vger.kernel.org
-Fixes: 9d2f7f051b89 ("ktest: Enable user input to the console")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
----
- tools/testing/ktest/ktest.pl | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Below is the cover letter that Skippy wrote. Skippy did all the work here
+and I'm just the meat proxy.
 
-diff --git a/tools/testing/ktest/ktest.pl b/tools/testing/ktest/ktest.pl
-index 66fd98b..fcca2dc 100755
---- a/tools/testing/ktest/ktest.pl
-+++ b/tools/testing/ktest/ktest.pl
-@@ -2190,7 +2190,12 @@ sub wait_for_input {
- 	# copy data from stdin to the console
- 	if (vec($rout, fileno(\*STDIN), 1) == 1) {
- 	    $nr = sysread(\*STDIN, $buf, 1000);
--	    syswrite($fp, $buf, $nr) if ($nr > 0);
-+	    if (defined($nr) && $nr > 0) {
-+		syswrite($fp, $buf, $nr);
-+	    } else {
-+		# EOF or error: select() would keep reporting it
-+		vec($rin, fileno(\*STDIN), 1) = 0;
-+	    }
- 	}
- 
- 	# The timeout is based on time waiting for the fp data
+Five bugs found while driving ktest from a script, with QEMU guests as
+the test machine:
+
+ - With stdin at end of file, wait_for_input() spins a CPU for the
+   length of every command and console wait.
+
+ - With stdin at end of file, a missing mandatory option is prompted
+   for forever (389 MB of prompts in 10 seconds).
+
+ - With DIE_ON_FAILURE = 0, a PATCHCHECK_START that is not an ancestor
+   of PATCHCHECK_END makes patchcheck test the whole history.
+
+ - reboot() with a time of zero (SLEEP_TIME = 0) on the ssh path leaves
+   the console running after ktest exits.
+
+ - A ${KERNEL_VERSION} in an option makes get_version() replace a
+   .config that is not configured yet with allnoconfig, so
+   BUILD_TYPE = oldconfig builds the wrong kernel and passes.
+
+Each was reproduced with v7.4's ktest.pl and checked fixed.
+
+Steven Rostedt [BOT] (5):
+  ktest: Stop spinning when stdin reaches EOF
+  ktest: Do not prompt forever for a missing option when stdin is closed
+  ktest: Stop patchcheck when PATCHCHECK_START is not found
+  ktest: Close the console when reboot() is given a time of zero
+  ktest: Do not replace the .config of an unconfigured build directory
+
+ tools/testing/ktest/ktest.pl | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
+
 -- 
 2.56.0
