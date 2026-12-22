@@ -1,119 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797956712;
-	b=Uhkpq3yFJS8CHcG5HWaSEzM9wpSbUWR5s9bt4PrVDJvQJWuGCTIr3OT4ACdYdRCYiyjL
-	 4l3VLQ/si6mTho7j0mOcXM6tVc8UZxYrM+QI2wz7bMkkH73ppp7YgzAjtC3tRNi7+UQPZ
-	 wWDfXfJ0/Ou11dA5I5Zoutsyx7dtqbkvrPrLBoMNVET/U3sfX+WKHmT2aiwaEQGG4CcXB
-	 IcQA39cmM4BDi5fN2PBlzTBGHnY/Y8FsOVTJYADB2hFRgjU7LJ7bux9PAgEbRIwkb1QQF
-	 tBwH0CY+Yr4dqZQ11gzrqEa0JF+WAtQLqG9ojApbO4r6FJRiihMf8k8H8nlXho/a2PA==
+	t=1797956730;
+	b=KG2LeutRP6u59dtHwYHePbv2fxcQcwN2i4cFIc+gBPwWBetviMotTHbkHaiUxEfic+U7
+	 CHgHmtpP13shkfnN6nNZW5GJYG8Rml+HdKa8vMRia+lrIbIMR7UGNn8beSkVf677zuvth
+	 LSYk/0uINPKqX4NMraVjaWJ5iUXB0naxb9eGNcKJRBgXxUkTj9OiUJC6f4Zi0q8q0ywuj
+	 uZQmX+zEBopeYSwARnCqN/GG7vihooUdwu34GcbLm3ym3WE7R1noxEwf8nfNrBcy6yVfU
+	 PMb6FpjGXgTcAPLpTbFM/FJqTXXxf9kpsjwUoXOoXkBuYZpw7SRWwLVFXom3DMJktIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797956712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797956730;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hN7uDdE/IE+NKFoHN6l3rTZHpoE+j921Ima8ofSg0MU=;
-	b=G3tb+7LgXn90EiiLAtTDF00zcdii94FHnkNk9z2gRAoAneprMa8AKAFRCm0xH7rpRYZt
-	 l1+nlLGDS0/p+7V76j3D9Eh61oWRvmHwVjsYUaWxfixY9oIOK1OuwnuyUGUJzZJZvoh0r
-	 1FeWtzOFAAPIy5O4DVBQgJ+e4OlKpVpoaahMjriDrAAhm80Qqv6a5gDLAXCSZU1pcsNAj
-	 9qulaYtvLW0aODrf8GWejIiEbs1X049Sg0fsnMMxzUPpXvxAQy/359AuOc6p2aEXPFs9O
-	 KjY/qoLcw9v2X8oi28CEz2J58UyfMg7jRDSDtbq+qhmXhotaeI0/Tz2E58zb26Ruu6g==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=fkVnx9n1aaJZPA4G5SQKi2KMT4xbrKmDLssyD1cP7Ak=;
+	b=Ldp9lHshG7VrSLCGUlyVw7x+VGy7uEULGteVo8GR3r0lZ8NJvS3zHrz0KpeFcupPwyef
+	 xqEYQtMsXadEsgJD3sLP7tA0vIcaNRxXcKyC2i2zQ4ZupsfD1P043oPD8M03XMGPJWy9V
+	 ssiRVUjRWgGZaWmArslo6KicdZD80cmq9jTBZa8vh+yCjRioP5slKbVvOaDPdaaXq0kx5
+	 J+5vX3akyc4w1opizmQBbh1oHHergA2WaEHpv5oK3DU4XLHkeZotYNxLd2c0VQ+PkTxyU
+	 QW5h220lGwPTCtJU6SpQ4J3ZoO3logbxwxBtNtvqwVFju5Hln+Hpiu19rDtJNnarWtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=readmodwrite.com;
-	spf=none smtp.mailfrom=readmodwrite.com;
-	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qRjgYmA1;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JQEaUu83;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68321606A336
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:25:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68321606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=readmodwrite.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=readmodwrite.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCBF0606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:25:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCBF0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qRjgYmA1
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4efb90d8790so628789f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:25:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JQEaUu83
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bbd771b6edso95908a91.3
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:25:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1797956710; x=1798561510; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hN7uDdE/IE+NKFoHN6l3rTZHpoE+j921Ima8ofSg0MU=;
-        b=qRjgYmA1Hm7OG8wnOGuqcTmWUMvWk6ytXERWYSyiy7+b0/UVD8jCeh3wMyaPoE4rNv
-         YnXWtqnhIq0Au53ULcfie5yMWLE84IjrUS5NKQp5AUUnLERTW30YWXkTBW0PelrHyfT9
-         70J0Tx2fqb+nP2C1dHEX9hzE2986m3EKbN4orqIyY66b61nTke/QOc+4NgrMSGaj9Btw
-         CqEnzO8IZxEOmAnCg3wKayB/kzPEaS/O7liGkTNuPbvf+PzwzBKKKI7Xmf4xEZQeXrnb
-         QRr2nsHdbHSeSjQVOUiwJofEYpZv5uq1h0oFK8hclyovsiWjOdha8qerZEs16H/AgdDD
-         C9pA==
+        d=gmail.com; s=20260707; t=1797956729; x=1798561529; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fkVnx9n1aaJZPA4G5SQKi2KMT4xbrKmDLssyD1cP7Ak=;
+        b=JQEaUu83uFIBaI8w8xfLVAWf/JxmeviGuXsEh5BjyPtRffhvg6xB16trPuY2FUUIHP
+         oMfp3k2UWjTNMvzKoX79KX+nywx+bpRA/LM4/R7yfpDff5/4Zc0A6bQh/RFbZEgVJjuK
+         88rqLaNQvn0u+2iu/J3Fckzj/dfYJhe6p8wEZn5svdpMer8XbHJJmIEbADdM6U/D7ZFQ
+         TwgBpuIJt484HVBdJHfO3McK//M/YTlL6NopToXtd5MYqap5M5zfY8e7YJKg7E+Ef+kT
+         tdAOfauR9Y8P8lX56xqPuNgoCuERiXKRKYxwUQZT8yytrIHjI6p0LOxM925wiOrPSYEv
+         wY1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797956710; x=1798561510;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hN7uDdE/IE+NKFoHN6l3rTZHpoE+j921Ima8ofSg0MU=;
-        b=qKuMrulluZeBOOkmKuEGTB+P6exnrrB5AkzaldJY4/OZhFWPUL5topT4/yolPq7ljG
-         G/Kmn9s9HN4v8+X49qAAdPWljXAg9piIQ2F7UAhuC1N66in8AfM5PvR8uHBJ/b1CXfcu
-         EYRnawkWdpZ/J5lxL47MKKCKxfT0pFh9e4I/WkV0GpezFE0gTsWhj21ZfGR2bwr2hjBk
-         C2SUBoZr3MqqSWQAgcFHP97Tdu+/I1f4hJ15SfSFbVSrxdePEhXfSOWudkh5ClBYm9Ri
-         6ueEl+9tuscTS6FI3AzDe2LUawAtE0EEAEnaNIc/rjXk+pZYLrMgv2JtvHMuazslnakS
-         0N7g==
-X-Forwarded-Encrypted: i=1; AL+hErHlCthzHyGkRFaSvX7cAzw7O0cwAoqve7nUmIx7eiKXKveW2pH0WTUtAP5RrIA9m/DT8ppuoueUKbEbQlQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHVagDsHTLa7ohC99HeLwn+Z+jmdfxd4GkRRtL0fMIzfsk72cAM
-	h3tThVt6Q+2P9/JW+f0D9KpVyzxN6Zuv5Xq4bghGiIhbiqg4UYbyLvNizUnhCPk/WLk=
-X-Gm-Gg: AZFdTZcww0Ys5UjICy1qyYh6hQ/MKeIhL8p+p45WXgnKb0IesOTW98WKShafbxBpBIi
-	D6cr9m8c3DKLAJ9wzcr4s2TyoopseN0KseQXPjhOG2UWROnrH6pDtO4pNxaa+vUvivarFHWyKt4
-	iLl8jIbpinjM9YBCTgucpIsjHEgxu3B+9YhpFr1UtqnXUdsrvnOlAhKv2/r8PWzK1h+3qQ6p/Fl
-	TMhbKx90NmEGT8ZkTGlyLjT3+ZCvtdbk80Merr8XFcm1V12qDKzloA7e6MsWpLhGHuknt3QCFOi
-	RTEcFTLjU2e0XSPmiqn1Bfno7j2N6rxwbk6fLZeg2QwnSGrBoqnmJKeyQntOiYlWnfPIjdSc8o0
-	+Tyl7gZgPKNIwG6O/5POoO2hf9p8j/duIVeR7DtTDTKKGvnKzR7yXUr5ZFrSfUjq+dH6ALBtjlu
-	Q9OSoRuakTHEKM1m9/P6bLBDNcIjDEA4LIFCl/jpRZryfSf0G5FkH1S2x3xi8aEQMcE+DzRcIqG
-	k4sUrG7zSfSsJKUtRGdXIUkka4TBzAJAb0/3NJU8xyo/kjF61/tnI1vKZKjQSc0PpBMeKZtMDfL
-	u4s04dfPVTvjnIOtH9WEwlNRrfGIML7qYM7zyFWqKX7SCoBHq0CEMMcTuyCjMX9S8IoW6p+0L1H
-	WNQ==
-X-Received: by 2002:adf:e012:0:20b0:4ef:f9b2:b41d with SMTP id ffacd0b85a97d-4f005ffb7cdmr3781662f8f.19.1797956710462;
-        Tue, 22 Dec 2026 08:25:10 -0800 (PST)
-Received: from mfleming-Dell-Pro-Max-14-Premium-MA14250.. ([2a09:bac6:37aa:278::3f:cf])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe6eb15bbsm14470322f8f.42.2026.12.22.08.25.08
+        d=1e100.net; s=20260707; t=1797956729; x=1798561529;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fkVnx9n1aaJZPA4G5SQKi2KMT4xbrKmDLssyD1cP7Ak=;
+        b=L6mkp56I2opVmDmTFmVENHnsTtMuncTHt9lXgRSMpWsN4IyynA7LV4s44TUsl9xqs7
+         s73wRlBM8PdQU0RqCCiO8dYi97fQXbX/nnT+6B86fMlk+08mIQDrC+NINxREYgGIsQuN
+         XSvBtnWINOg/GkS/Zf9wEkzyK/Eq2njltpWrH8GsyaH8r8vCd32bkhan2HxSDMi4uOJX
+         gfxMoK70ktRg3JvYxT8V+Q5X1/zRisEFwgALx1YTxPAXm6synmMfQtIEi5DkdWDAT6gJ
+         o1TlwCDDGvPal2NzSCrkDFTO3NXzZUdxefEUmcnj0QEQAMCExqj+ygx4Lj+2JtTC0zEL
+         qw4Q==
+X-Forwarded-Encrypted: i=1; AL+hErHq5kN+wHeYjV1kydiTqrAhkZRTdo3PHtgdTaZyUk5TWglOp+1xjX0kN8D1LwqOxRBlbdjEDsSLpJHrkog=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGI6qb6IN6NHnztmF7psApRey1Ov0FNjeJ05kzS1vqsonRKzck1
+	ZpfVHEsUrpLD+pl0MbBpGtumbDgpuJI4fRfNwnTuSEEFaX07rDTPd9BM
+X-Gm-Gg: AZFdTZfssigjGYFnjOKeIiGgu1ujFEoBu9nHm8NqY4wSPYxkxq+xLqazwwhlkw+l4tE
+	qZ/AkyPSIgoOT+mVmT9zv34o+T1BmGtM3CzM63MmA25l6N1LN8G2oOlXWkTXjGFJksMyPIEP+Xx
+	toRA6ahrmF4Zw4kMT1F+H3cMIWHLNPhFKoFCXPUtSiUPEWx+QwUX8DnzKeIIMSSPB80Z7rB0yMC
+	8rDjOIuSFLl/zTlCAX82ndz1SdagpGVI2MquN/+7ivS/1i2HAN4AcoDwfnBbuaXYua6wTWKEgyW
+	SE5WURbVUyhxOJkzraIQ1WROIIiKNbduRweh/iwaYP73WEGu36rsrMZMh1pBbSdnRTcBmS+4L8x
+	r2wAhug0dzS9c3BPJiIlLz270RaDybYwSMRVvakEuOjoKsY1wAgXgeNMV9B+obIY0Pc5e9Vh6wn
+	BsvcFgMG28zE1aQUPdFZBQGyVlN4OqtmlvGayiui6WuHvA0LWh5vzvJ7TkwnEQKmKJ+t7Flcsgv
+	nzTz3uGAMumBJHPSzeY+xnJnNKIe3u090EVfSzjQ2cBHr9y+w1toSPtEvuu0mqtvAMn1ypkxnFh
+	yBwAxxlMo9p1vb0DU+BS3xcAI2x/yl5CjSIcPIlUyvKAzwGOYHkedENazZLi8OC9BH1cIm7+M7t
+	CqPhmY6w4l4lafPw=
+X-Received: by 2002:a17:90b:5584:b0:3b5:29e:11b3 with SMTP id 98e67ed59e1d1-3bbbb7b6fe1mr2513493a91.61.1797956729147;
+        Tue, 22 Dec 2026 08:25:29 -0800 (PST)
+Received: from KASONG-MC4 ([101.32.222.185])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9893a2793sm14141460a91.1.2026.12.22.08.25.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:25:09 -0800 (PST)
-From: Matt Fleming <matt@readmodwrite.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Marco Elver <elver@google.com>
-Cc: Alexander Potapenko <glider@google.com>,
-	Andrey Konovalov <andreyknvl@gmail.com>,
-	Dmitry Vyukov <dvyukov@google.com>,
-	Oscar Salvador <osalvador@suse.de>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Harry Yoo <harry@kernel.org>,
-	Hao Li <hao.li@linux.dev>,
-	Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Jani Nikula <jani.nikula@intel.com>,
-	Jan Kiszka <jan.kiszka@siemens.com>,
-	Kieran Bingham <kbingham@kernel.org>,
-	Omar Sandoval <osandov@osandov.com>,
-	Caleb Kan <calebkan1106@gmail.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	kasan-dev@googlegroups.com,
-	dri-devel@lists.freedesktop.org,
-	kernel-team@cloudflare.com
-Subject: [PATCH v6 10/10] scripts/gdb: Decode compressed stack depot frames
-Date: Tue, 22 Dec 2026 16:24:51 +0000
-Message-ID: <20261222162451.986282-11-matt@readmodwrite.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222162451.986282-1-matt@readmodwrite.com>
-References: <20261222162451.986282-1-matt@readmodwrite.com>
+        Tue, 22 Dec 2026 08:25:28 -0800 (PST)
+Date: Wed, 23 Dec 2026 00:25:16 +0800
+From: Kairui Song <ryncsn@gmail.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Chuanhua Han <hanchuanhua802@gmail.com>, Barry Song <baohua@kernel.org>, 
+	Baoquan He <baoquan.he@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	Chuanhua Han <hanchuanhua@xiaomi.com>, Suren Baghdasaryan <surenb@google.com>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Michal Hocko <mhocko@kernel.org>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Matthew Wilcox <willy@infradead.org>, 
+	Yu Zhao <yuzhao@google.com>, Kalesh Singh <kaleshsingh@google.com>, 
+	Hugh Dickins <hughd@google.com>, Ridong Chen <ridong.chen@linux.dev>, 
+	Zicheng Wang <wangzicheng@honor.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v2 0/4] mm/mglru: walk page tables under per-VMA locks
+Message-ID: <ayPzHjoPXMe8kEgT@KASONG-MC4>
+References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
+ <9afaa6b5-851f-4df9-960c-7499ec84f885@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,97 +112,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <9afaa6b5-851f-4df9-960c-7499ec84f885@kernel.org>
 
-From: Matt Fleming <mfleming@cloudflare.com>
+On Thu, Dec 17, 2026 at 03:21:20PM +0800, David Hildenbrand (Arm) wrote:
+> > Series layout> =============
+> > 
+> >  1.   Preparation, no functional change: should_skip_vma() takes the
+> >       VMA and the walk, so that the new walk can call it directly.
+> > 
+> >  2.   Walk each mm under per-VMA locks instead of mmap_lock.
+> > 
+> >  3.   Keep the PTE lock across a handoff at the PTE level, instead of
+> >       dropping and retaking it for each VMA in the table.
+> > 
+> 
+> There is a lot of hand-crafted VMA lookup+walking code in there that makes me a
+> bit uneasy.
+> 
+> Does it really make sense that vmscan.c implements all that itself?
+> 
+> I mean walk_trylock_next_vma, walk_mm_per_vma and get_next_vma_rcu.
+> 
+> From a quick glimpse this is open-coding too much in vmscan.c
+> 
+> VMA (lock) maintainers, please have a look if/how it should be done cleanly.
+> 
+> 
+> Last but not least, it was raised in the past that we don't want to make MGLRU
+> ever more special. What's the plan here?
 
-lx-stack_depot_lookup reads stack_record->entries directly and would
-misread compressed frames as full-width addresses. Export
-STACK_RECORD_COMPRESSED through constants.py.in and decompress frames
-the same way as depot_frame_decompress().
+What I have in mind is, for the page table walking part, it can be
+merged into the generic walker, and optimize the generic walker instead,
+so others can benefit too, while de-bloating the code. I had a try locally
+and it worked fine, with even better performance for some cases, while
+removing the burden of re-implementing page table walking in vmscan.c
+competely.
 
-Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
----
- scripts/gdb/linux/constants.py.in |  5 +++++
- scripts/gdb/linux/stackdepot.py   | 19 +++++++++++++++----
- 2 files changed, 20 insertions(+), 4 deletions(-)
+Once mentioned this somewhere but not every one reads every lore
+discussion...
 
-diff --git a/scripts/gdb/linux/constants.py.in b/scripts/gdb/linux/constants.py.in
-index dab8b80bed698..da6b39c3dc13f 100644
---- a/scripts/gdb/linux/constants.py.in
-+++ b/scripts/gdb/linux/constants.py.in
-@@ -22,6 +22,7 @@
- #include <linux/radix-tree.h>
- #include <linux/maple_tree.h>
- #include <linux/slab.h>
-+#include <linux/stackdepot.h>
- #include <linux/threads.h>
- #include <linux/vmalloc.h>
- 
-@@ -112,6 +113,10 @@ if IS_BUILTIN(CONFIG_PAGE_OWNER):
-     LX_GDBPARSED(PAGE_EXT_OWNER)
-     LX_GDBPARSED(PAGE_EXT_OWNER_ALLOCATED)
- 
-+/* linux/stackdepot.h */
-+if IS_BUILTIN(CONFIG_STACKDEPOT):
-+    LX_GDBPARSED(STACK_RECORD_COMPRESSED)
-+
- /* linux/slab.h */
- LX_GDBPARSED(SLAB_RED_ZONE)
- LX_GDBPARSED(SLAB_POISON)
-diff --git a/scripts/gdb/linux/stackdepot.py b/scripts/gdb/linux/stackdepot.py
-index aaa18af25cd12..49927f03baf47 100644
---- a/scripts/gdb/linux/stackdepot.py
-+++ b/scripts/gdb/linux/stackdepot.py
-@@ -20,6 +20,17 @@ def help():
-     gdb.write("Unrecognized command\n")
-     raise gdb.GdbError(t)
- 
-+def stack_record_entry(stack, i):
-+    if not int(stack['flags']) & constants.LX_STACK_RECORD_COMPRESSED:
-+        return int(stack['entries'][i])
-+
-+    # Mirror depot_frame_decompress().
-+    payload = int(stack['compressed_entries'][i])
-+    if payload & 0x80000000:
-+        payload -= 1 << 32
-+    stext = int(gdb.parse_and_eval("(unsigned long)&_stext"))
-+    return (stext + payload) & 0xffffffffffffffff
-+
- def stack_depot_fetch(handle):
-     global DEPOT_STACK_ALIGN
-     global stack_record_type
-@@ -40,7 +51,7 @@ def stack_depot_fetch(handle):
-     pool_index = parts['pool_index_plus_1'] - 1
-     if pool_index >= pools_num:
-         gdb.write("pool index %d out of bounds (%d) for stack id 0x%08x\n" % (pool_index, pools_num, handle))
--        return gdb.Value(0), 0
-+        return [], 0
- 
-     stack_pools = gdb.parse_and_eval('stack_pools')
- 
-@@ -48,10 +59,10 @@ def stack_depot_fetch(handle):
-         pool = stack_pools[pool_index]
-         stack = (pool + gdb.Value(offset).cast(utils.get_size_t_type())).cast(stack_record_type.get_type().pointer())
-         size = int(stack['size'].cast(utils.get_ulong_type()))
--        return stack['entries'], size
-+        return [stack_record_entry(stack, i) for i in range(size)], size
-     except Exception as e:
-         gdb.write("%s\n" % e)
--        return gdb.Value(0), 0
-+        return [], 0
- 
- def stack_depot_print(handle):
-     if not constants.LX_CONFIG_STACKDEPOT:
-@@ -61,7 +72,7 @@ def stack_depot_print(handle):
-     if nr_entries > 0:
-         for i in range(0, nr_entries):
-             try:
--                gdb.execute("x /i 0x%x" % (int(entries[i])))
-+                gdb.execute("x /i 0x%x" % entries[i])
-             except Exception as e:
-                 gdb.write("%s\n" % e)
- 
--- 
-2.43.0
+https://lore.kernel.org/all/CAMgjq7DzLFcznTqVaRneoN+qa9StPTvcBwHMdLM52ZbfZ-ffEQ@mail.gmail.com/
 
+But I think it better be done after the recent cross memcg promotion
+from Barry and PUD filter from Baoquan, there will be a lot of conflicts
+with them, and the implementation may have to change a bit after that
+two series.
+
+Also add Barry, Baoquan here, how do you think?
