@@ -1,97 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797908579;
-	b=WV17P7zu0f26yQe7rCvKUisA8muDbDu28l6vBsuUmXQvCixUrvzZhoK4oRFD7Hg7i81N
-	 RyCKzwiVIRGGt4cHx2ZLoPVOvVXt1KKCerSev/MITILdvL9AKziD5B1iO+ebYpQyz+U2P
-	 DXbFCjPqG27nL7mS9+xQCS9PQCX0Jg+EuxK7kzaTGGQ8Brhz5RXJEp5lKUp/pPPtYqGgS
-	 CH6r3Yj6XLlbRstPFjs3zO1rBa6Me+1Ibv8bMX+uulUXB0M9yneQCWw9N79geenugI9sK
-	 miZvurjAml22IEGlbG8U8lYqIht1Jwd/AXexM+Ir7nH90EOxmN994rMI3HSe7u06Ecg==
+	t=1797908705;
+	b=y9pB1Q5X9sdG3LzRR2WM2vQ5uJhNhxWhS+q7d2usmzg8HbLgVo5+w6I5brMoFPbAg288
+	 0qX2v3CGiOH6XFAkQCHHdYKhRw/Ta7JZBMCDEyu67xkwIxNa8j4S4a24M4VetPMHsMXpW
+	 YsY0gcLmhCfzsQOmiBFmP1QRJYChwQroR83ReOZVSCkZ8iI98OYojIfHzPg33kvgA86Cb
+	 hUsDl4qt987vFfBeiJDsbKH0jv0j+SVo3yqgr7bBkJYlZQNIxCVqVJPkKRl1ezLHTa4Wm
+	 S2f69LV53dxPjM+TWorFazurKz0B9Dj/VvQsDcO8DE2cyxKo4pVIynfZVj5bmVetl1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797908579;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dcemvIzBmf05qhwlL5XBujQYgoZoIyL2CAIRuIHBBEM=;
-	b=EvR0RGFihxca35OLLOa8LbwaybpAWCoCtlyn55JsPCyqaiGu2PZ/DEYvtwYVZNqDUnyL
-	 uFEBc34BwAbsHtEUq5Yv7Fb5LQD9rgQVCNZeZOejAo6IMr3nKkNwOwgowEIywziEfvVEK
-	 xqSQbLeoicTk9jtsciIaa16mqnMZGBHOLp+Y2x8KoDTQr+rVPszulMpHaeynDF+0krYyJ
-	 jOWzA2vRODPFeQLeWOq8ijSWfKBlVM/87z1boMwhnHCKp7Jm/kMSQi6PIddkslpSf3ZAW
-	 BJCPg7CX2S+CDxHdt02M/5l90kItNq8DbBEglXh9/RMHaVAMGKL4Q7W1qi4xF+bLQhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797908705;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=iuySfn1n/AwlytCAfV9MNVHxVCIzGXYrJrGqMqQD7zg=;
+	b=HDYuH9pZKZyuC1/zNv6pdp9jn1PvWcYAefMoQ5hofpksuGqPULPQFmAYZKm1yaRX6wpB
+	 obzAbyT34319HvjwH9PlaQu5v2uC1ZS8FP7ynEW9CJv5Rq/Hb2vsFMci0SbrVKCmR/Zxm
+	 zHiQ/Tx/3OXrZBRavhP8EFeBteFFFQtJVuaamMzh5w4C4lH8yMLKSUOV7FbYnERgzzzUb
+	 m1f7DHcaoegl2ReFef4Z7SqFKZlJ7xtdDue0ZzKSCk2C2YPLXb87BtqYc3ZdcEgJ1IbgB
+	 V1/Rf+RX8m27WoRhosR+cUvSUX7tebgaovWR9Y5N0Cy3WtzQxSTSeSL2QU0s8006E8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=presceralabs.ai;
-	spf=pass smtp.mailfrom=presceralabs.ai;
-	dkim=pass header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=SyLNGJTV;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTh5UWSR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A1B7606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:02:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A1B7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=presceralabs.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=presceralabs.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABF47606A31A;
+	Tue, 22 Dec 2026 03:05:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=SyLNGJTV
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce1bc747a59so268719a12.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:02:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=presceralabs.ai; s=google; t=1797908579; x=1798513379; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dcemvIzBmf05qhwlL5XBujQYgoZoIyL2CAIRuIHBBEM=;
-        b=SyLNGJTVSC9lhlylrrzUcWdwhfmsAXlJuvzjiVZ5f65shrnTPePXlRA1sv9G31mtGf
-         AGQPWtS2EDr3G320UySlEpU89PvkDuQJUmw0uuJJCv0hLmRnVFb0Hj7eqn6WCtVuGoJL
-         XZQdPUFLamM+xkBHGnaRMM0LWBwntQSsbuH2x4/TN5d5o20oQYHb4v2I8W2+NjWWnpIo
-         GubdmkifBRBt2uN2bNjPYMJ30Hz80n+r1pxXkNwNVAMytVHGWwrQrIHQHMOvVSE1mDug
-         vYnPm2nbzM21ZHZlXU0NsWEN9N2nUBAxsw0dxqH/g5yPmlU1pr3Orj7g3hWAoB5sNZi+
-         rglg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797908579; x=1798513379;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dcemvIzBmf05qhwlL5XBujQYgoZoIyL2CAIRuIHBBEM=;
-        b=SIY0Ww20ahCN+uAwU6TGQyMQtzll7Eb0f08MYCjrs87BfPKlt3+rkURBvQqbMz1gyz
-         WGb9JTFFR2/06+m4dafYK/YnRHH1oWRSIDvnjwVSXeoGs98DLuR0/XRumGnLXbETVGvi
-         DtOKTxVLgh7EhuBDEgq9d3S1DljD7M4qTLm7e45GXRzTjo2EkpdPj5W2/LWbACBxltfE
-         PWbO7a3QLdsmpbep8o2vZisE2dPT6ohQukRsUuv+SpLV2SIOEllmLgIMJYdDb8sV+v5L
-         gsp+JL6g3oMmHSgvIbM8aYXUlGAvMRTn+bzB2DJ96bPL6v62D+qHphTjuaDlZ++n+O1Y
-         /lBA==
-X-Forwarded-Encrypted: i=1; AL+hErGKR/REI8fJiyxA06JklK6077RNRuQgmD+XbZdhDP14r83lSEBaNtt6uo6+mLCIK44IpJlb4X7JHD1sYwE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFruiP6U8rUKwx2ue4b58Oncq87oldlOdt69L01DwYG776/sT6S
-	3GEeUbOCopSJiurcuRCvf+VTloqOTFddM7d/zBIeWIz3BFQiwKHioUWfi3wfXTwQVdfO
-X-Gm-Gg: AZFdTZdRz5x67KKmz3+0QY8aD4NcJmd4IZinMd2vQQGWr/hXZAgBYcT72h32sG1Oj4U
-	VLRdrjSsk+RhQyJvayySHI2Tyz0qxir3tX8ScxudxMsiw2rRG/bX65H9pfDB4y9lC60oVQAVyuJ
-	dmeBQ3KfAI6A3yXOVqIYsJ3Qa04Ff6D2r4NuFRBk/5q7Kwm1SdSgRee28WlXxy1RMPZNgcjnECq
-	0mCwlZPj4xb7TbdU3ql+uBbkDBks/LAd7zcQ7Df/Hz9YSdzLzzqSBt2Yzt8uhqlsKsQJJTwI5ya
-	i+8EhXBS6M3DjsWR1hPXytKx7m5JjvZ1d5BbHUe4ztaxt6lm8WAnBbQ7U4r/2EOouaZY/k0Jru/
-	FuuAa/4Qizy6xsa8ppgSUYzyOTP+Vc6cBXjUOUTAkKvaaDQgc95Hl8jYwi48xu7vETHdREeUkq6
-	7hLfIWrHMmNjF+LYLEuQVOxOxdKzJKgUAovH3QDPvo5CxaTJuK/lD+04aG3qpabCRuJgTJlgRjX
-	GCglShYIXo8lRYNd+lwIKY1MCN+Y+XdqM4gE+sEa0erDgtewESFw0CvDlullWIKWtLIUgF8G6ER
-	1yfVoW6xmQlJptSwv0RTuH1GgrISiCcHt1KJ8BlpAG78nAg=
-X-Received: by 2002:a05:6a21:4eb2:b0:42e:cbae:8569 with SMTP id adf61e73a8af0-430ddd0b834mr747954637.53.1797908578670;
-        Mon, 21 Dec 2026 19:02:58 -0800 (PST)
-Received: from sparc01 ([106.51.126.61])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d1535a5sm7016595a12.18.2026.12.21.19.02.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 19:02:58 -0800 (PST)
-From: Piyus Kedia <piyus@presceralabs.ai>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	netdev@vger.kernel.org
-Cc: Simon Horman <horms@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>,
-	Sabrina Dubroca <sd@queasysnail.net>
-Subject: [PATCH net v2] net: fix KASAN out-of-bounds read of alloc_skb_for_msg() headers
-Date: Tue, 22 Dec 2026 03:02:52 +0000
-Message-ID: <20261222030252.588102-1-piyus@presceralabs.ai>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTh5UWSR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2F781F000D9;
+	Tue, 22 Dec 2026 03:05:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797908705;
+	bh=iuySfn1n/AwlytCAfV9MNVHxVCIzGXYrJrGqMqQD7zg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=FTh5UWSRGkKOt+JbNsh81fA6Z/NsdyU6y53/Hxy2C8IwazAgKrUEWxbIhXYYbLvkJ
+	 HsIV0jbsxg4FkadcJ7N1X7pPNFIQyiD//Ltaw3JVXRiF61xfvuvlZRviXHUvjz0K+k
+	 CM6UehI5BfE7FfHo6fyoYMmTqNXu0UVMkAIZCuWimpxOmvSXMSwSO8ePF3+u3D0ssv
+	 YxCbC+vSo48PS6ZYQaqmBq0BzyUi0vEMW5D+bbCqXprnGL5ybTEi2rjOAZiW5cXszs
+	 P0t2VGtaFBiHYC+4Z1M6tcmHolCvf2f9zRzOZPDp7wvt6AoSXaQtUQcNmWCK5GFzYG
+	 /mfo9SD5yYyqg==
+Subject: Re: [PATCH net] net: slicoss: make the firmware size checks match
+ what the loader reads
+From: netdev-bot+sashiko@kernel.org
+To: guozh23@xiaopeng.com
+Cc: LinoSanfilippo@gmx.de, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Tue, 22 Dec 2026 03:05:04 +0000
+Message-ID: <179790870439.3133.14765766115872567484@kernel.org>
+In-Reply-To: <20261218022405.136461-1-guozh23@xiaopeng.com>
+References: <20261218022405.136461-1-guozh23@xiaopeng.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,100 +63,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-When a stream message starts in an skb that has a frag_list, such as a
-TCP segment reassembled from IP fragments, strparser wraps that skb in
-a new empty one from alloc_skb_for_msg().  __copy_skb_header() gives
-the wrapper the header offsets of the first skb, but they are offsets
-from skb->head, and the wrapper's head does not hold those headers.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-espintcp then pulls the message into the wrapper and hands it to
-xfrm4_rcv_encap(), so the "IPv4 header" that xfrm finds there is
-stream data from the TCP peer.  It is used for the SA lookup, and when
-its ihl is larger than the room before skb->data, esp_input_done2()
-wraps the transport header and xfrm4_transport_input() calls memmove()
-with a length of -65476:
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-  BUG: KASAN: out-of-bounds in xfrm_input+0x3035/0x4090
-  Read of size 18446744073709486140 at addr ff1100004c414d10
-   xfrm4_transport_input (net/xfrm/xfrm_input.c:401)
-   xfrm_input (net/xfrm/xfrm_input.c:705)
-   xfrm4_rcv_encap (net/ipv4/xfrm4_protocol.c:84)
-   handle_esp (net/xfrm/espintcp.c:56)
-   strp_recv (net/strparser/strparser.c:301)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-A user in a user namespace can trigger this over loopback.  Without
-KASAN the memmove() overwrites the memory after the skb until it
-faults, and the machine goes down.
+- [High] slic_load_firmware() in
+  drivers/net/ethernet/alacritech/slicoss.c still lets the section-size…
+- [Medium] The new check in slic_load_firmware()
+  (drivers/net/ethernet/alacritech/slicoss.c, lines 1160-1161) rejects…
 
-Copy the first skb's headroom into the wrapper, so that the copied
-offsets lead to the same headers, and its mac_len, as __skb_clone()
-does; count the new head in the wrapper's truesize.  ESP-in-TCP
-messages that start in such an skb are then also decrypted with their
-real addresses; today they are dropped.
+--
 
-Fix it here rather than in espintcp, which cannot tell the wrapper from
-strparser's usual clone of the first skb.  The other strparser users,
-KCM, sockmap and ovpn, do not read these headers; for them the copy is
-a small cost, paid only when a message starts in such an skb.
+net: slicoss: make the firmware size checks match what the loader reads
 
-This was found with syzkaller driven by an AI agent; the fix and this
-changelog were drafted with Claude Code and reviewed and tested by us.
+This patch tightens the firmware size checks in slic_load_rcvseq_firmware()
+and slic_load_firmware() so they cover the bytes the loaders actually read.
+It also changes datalen from unsigned int to size_t so the section-size sum
+in slic_load_firmware() does not wrap.
 
-Fixes: e27cca96cd68 ("xfrm: add espintcp (RFC 8229)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@presceralabs.ai>
----
-v2: copy mac_len too, which xfrm uses to rebuild the mac header, so IP-TFS
-needs no change; add to truesize instead of replacing it (Sashiko review).
-v1: https://lore.kernel.org/r/20261217093204.1095823-1-piyus@presceralabs.ai/
+> diff --git a/drivers/net/ethernet/alacritech/slicoss.c b/drivers/net/ethernet/alacritech/slicoss.c
+> index 9456ffd5067e8..bc0bf5fbcba26 100644
+> --- a/drivers/net/ethernet/alacritech/slicoss.c
+> +++ b/drivers/net/ethernet/alacritech/slicoss.c
 
-Tested with KASAN on net/main 8092f60a2062: our fuzzer's program reported
-in 3 of 3 runs before and none of 6 after.  With v1, tunnel-mode and
-IP-TFS decap of such a message lost its Ethernet header, and IP-TFS
-wrote ETH_P_IP over the inner source address; v2 keeps both intact.
-Reproducer available on request.
+[ ... ]
 
- net/core/skbuff.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+> @@ -1112,7 +1112,7 @@ static int slic_load_firmware(struct slic_device *sdev)
+>  	u32 sectstart[SLIC_FIRMWARE_MAX_SECTIONS];
+>  	u32 sectsize[SLIC_FIRMWARE_MAX_SECTIONS];
+>  	const struct firmware *fw;
+> -	unsigned int datalen;
+> +	size_t datalen;
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 81d101efb8ce..17be88856a33 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -1642,19 +1642,28 @@ static struct sk_buff *__skb_clone(struct sk_buff *n, struct sk_buff *skb)
-  */
- struct sk_buff *alloc_skb_for_msg(struct sk_buff *first)
- {
-+	unsigned int headroom = skb_headroom(first);
- 	struct sk_buff *n;
- 
--	n = alloc_skb(0, GFP_ATOMIC);
-+	n = alloc_skb(headroom, GFP_ATOMIC);
- 	if (!n)
- 		return NULL;
- 
-+	/* __copy_skb_header() copies the header offsets of @first, which
-+	 * point into its headroom.  Copy the headroom as well, so that the
-+	 * offsets still lead to its headers.
-+	 */
-+	skb_reserve(n, headroom);
-+	memcpy(n->head, first->head, headroom);
-+
- 	n->len = first->len;
- 	n->data_len = first->len;
--	n->truesize = first->truesize;
-+	n->truesize += first->truesize;
- 
- 	skb_shinfo(n)->frag_list = first;
- 
- 	__copy_skb_header(n, first);
-+	n->mac_len = first->mac_len;
- 	n->destructor = NULL;
- 
- 	return n;
+[Severity: High]
+
+Does this type change stop the wrap on 32-bit kernels? size_t is 32 bits on
+i386 and ARM32. SLICOSS only depends on PCI, so those builds are supported.
+
+The sum is still built from unchecked u32 values taken from the image:
+
+	datalen = numsects * 8 + 4;
+	for (i = 0; i < numsects; i++) {
+		sectsize[i] = slic_read_dword_from_firmware(fw, &idx);
+		datalen += sectsize[i];
+	}
+
+Take numsects = 1, sectsize[0] = 0xFFFFFFF8 and fw->size = 64. Then datalen
+is 12 + 0xFFFFFFF8, which wraps to 4. The new check evaluates as
+4 > 64 || 60 < 4, which is false, so the image is accepted.
+
+The first pass then runs with ssize = 0xFFFFFFF8 >> 3 = 0x1FFFFFFF:
+
+	for (addr = 0; addr < ssize; addr++) {
+		...
+		instr = slic_read_dword_from_firmware(fw, &idx);
+		...
+		instr = slic_read_dword_from_firmware(fw, &idx);
+	}
+
+Can this read gigabytes past the end of fw->data, and overflow the int idx
+along the way?
+
+The commit message says the check now works "without wrapping", and the
+patch is tagged for stable. Would any of these also cover 32-bit kernels:
+doing the sum in u64, using check_add_overflow(), or checking each
+sectsize[i] against fw->size before adding it?
+
+>  	const char *file;
+>  	int code_start;
+>  	unsigned int i;
+> @@ -1157,10 +1157,11 @@ static int slic_load_firmware(struct slic_device *sdev)
+>  	}
+>  
+>  	/* do another sanity check against firmware size */
+> -	if (datalen > fw->size) {
+> +	if (datalen > fw->size ||
+> +	    fw->size - datalen < 4 * numsects) {
+
+[Severity: Medium]
+
+Could this reject real firmware images that the old check accepted? Before,
+any image with fw->size >= datalen passed, meaning the header plus
+contiguous section data. Now the image also needs 4 * numsects bytes of
+slack after that.
+
+The extra 4 * numsects comes only from the per-section read in the
+SLIC_WCS_COMPARE pass, which advances idx:
+
+	for (sect = 0; sect < numsects; sect++) {
+		unsigned int ssize = sectsize[sect] >> 3;
+
+		instr = slic_read_dword_from_firmware(fw, &idx);
+		base = sectstart[sect];
+		...
+
+This driver was ported from drivers/staging/slicoss/slicoss.c (as of
+60c140df15db). That version read this word without advancing the index:
+
+	instruction = *(u32 *)(fw->data + index);
+
+The pass that programs the device reads at most datalen + 4 bytes, and its
+last read is a look-ahead dword that is never used.
+
+Suppose slicoss/gbdownload.sys or slicoss/oasisdownload.sys in
+linux-firmware is exactly datalen bytes long, or has less than
+4 * numsects bytes of trailing slack. Then slic_load_firmware() now returns
+-EINVAL. slic_init() calls it at probe and fails through dev_err_probe(),
+so the card would never get its microcode.
+
+Whether this happens depends on the real sizes of those files, which I have
+not checked. The commit message only mentions synthetic test images. Were
+the real images checked against the new bound?
+
+Would it be safer to stop the compare pass (and the trailing look-ahead)
+from reading past the section data, rather than requiring images to be
+padded to fit the current read pattern?
+
+>  		dev_err(&sdev->pdev->dev,
+> -			"invalid firmware size %zu (expected >= %u)\n",
+> -			fw->size, datalen);
+> +			"invalid firmware size %zu (expected >= %zu)\n",
+> +			fw->size, datalen + 4 * numsects);
+
+[ ... ]
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218022405.136461-1-guozh23%40xiaopeng.com
