@@ -1,64 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797933506;
-	b=GAMUG8Eat/QIQYLORFQf3Lt1u29I3JHnkeYNhWVvnH4+qR+cssRr6zbZuM9MzkDqW9sl
-	 fEaUkIQdNBEqxLCe4B+53LGBNeS4w7ZWJ+NG8NSyRCJZnrEhu2CbA0O8Rs1aTxmSr9/um
-	 bc6P+wizjG4y3RDYGr9t0DbVxWig9IJbQo2mxkrTgZSHMLlhfHm3bE992dllMIUSG5Ofs
-	 XZLB1wXdMDjcPRlWy/k+dB1Q/PP2XTSqkyGb/EW1GC0B1po5SfzjryI3OiV6QuEaEut9N
-	 VCa+W7SsgNtRycYpzVIP59QpQ4sb1rPnWD6lTrYIMT86mwQXGhnvbfos6BzaOxvFk6Q==
+	t=1797933558;
+	b=lJGmH6Ul1uhgfy4OCNnGGdFE83TdEunfrLgCigLmqOzMrcMkvv2gEmG7O7M6k0O7VA4d
+	 Mwh0gBOLKjLjxlNpRXFO0WJ90vVLLtfXLLlKGiv1yPbbvtkjzw8aa9Yeab8/+8CxKWC6Q
+	 mJpigauMf9xyIrY5aJeLBhFuNvRq55y4a07LHVHaIFtlI9XeV6s4xZ7Ef5XIY6nIsWC+k
+	 DUMNIfr8N4m2kiuEXjOWLyuacOeI7O+XiAK1yercaKYz/xbNJsrz+60RtCq+DkcPgHq4K
+	 5DwPmLmHmzpDjC3MAy2GXFNenXGyH5uxnBPIg2uGqXK9xAaZ0h2eJZGqzRyInjoO3fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797933506;
-	h=DMARC-Filter:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
-	 X-CM-SenderInfo;
-	bh=AYt3b9gvgAbuYS9C0tiilDf3sLTU/OGGDQaKzsGpWi8=;
-	b=opho6YBY7pN+g82MCAKTkw/CxQxn5l2/4ELfhW28P7xTcr7roZsgEXpzneyRv5O/TNAm
-	 su7S+bPaJziuDR51xwky91B1rcPNn4yPN9JbSpZiA4LTlDHqAY9VIzn0aLSu1ZvkyRmlB
-	 5ToX9GHD54iPNz+wmDIjmHQvOosjE8kbSzI37VT6JguOy/H752rS7dMvwSb0A3gw+dhtX
-	 Agox4t1rik3ohPLI0bMWI8rmzoC9hxKa8vPG5a9E+eVG+QEBFqCoKqEt0tRyKhWyb7gpT
-	 NtmgbjsCSueyhNNeu+7Yl9YF55zb9Bts3WhFKfQ67RRiKjlEeEv+yWPXkC+Qc/gOEHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797933558;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=QeWdJ+umtoVe9MnglHnSIu/xXOQ/cL994X4kPbHMKzQ=;
+	b=2YA4DqG2LZJqZjF9R9rxipulVlI5C2GRtOp5CpFSidLQ+iSbtE537clkLXVAbODfKd53
+	 LN3VR9SZkNs7RNzU1k0Cc9StB8NQkyFSyMABxUYm/R/Me+rVZsfYATltwoI9LmdAf07ph
+	 NGhA/Lf2/LhHjRUjiJ/lvTX07h4KDw6aMjLqRrX7rpyu3gciERKgvs/KAkspcN84ILbRh
+	 O//vVGVcUJKs0fnXd16MYwnl4ncL8Mx+00wbzRMyd0tXAI5aao7XRbRQASM6cRlxvUQzX
+	 HnD6goJ0F+Mjv/1V+BmRxMWQjtxKezLCzKhXhpXRdPpSdRbRFFgdBfuIq45nCWLtFmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.21
-Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CMdqZ17r;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YauNXTbd;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1196606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:58:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1196606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from edelgard.fodlan.icenowy.me (unknown [112.94.103.63])
-	by APP-01 (Coremail) with SMTP id qwCowABHDe22SSprOlyPAA--.64748S2;
-	Tue, 22 Dec 2026 17:58:14 +0800 (CST)
-Message-ID: <03cfc459d30aa08b97d3fa7dff346be766114e1d.camel@iscas.ac.cn>
-Subject: Re: [PATCH v1] drm/verisilicon: add StarFive PCIe-attached DC8000
- driver
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-To: Shanlong Li <shanlong.li@starfivetech.com>, Maarten Lankhorst
-	 <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- "linux-kernel@vger.kernel.org"
-	 <linux-kernel@vger.kernel.org>, "dri-devel@lists.freedesktop.org"
-	 <dri-devel@lists.freedesktop.org>
-Date: Tue, 22 Dec 2026 17:58:14 +0800
-In-Reply-To: <BJXPR01MB06774DD2939F6199B73C380292582@BJXPR01MB0677.CHNPR01.prod.partner.outlook.cn>
-References: <20261030061521.4117-1-shanlong.li@starfivetech.com>
-				 <2e87dbc38ef1486ad301e2e6acb07f57dcf8dd30.camel@iscas.ac.cn>
-				 <BJSPR01MB067525562C88433473E9A2EB92722@BJSPR01MB0675.CHNPR01.prod.partner.outlook.cn>
-			 <b6c373ecdf61b0f4465faf492542b446723d74c6.camel@iscas.ac.cn>
-			 <BJSPR01MB06755A6C332FF5A258C6BC4E92782@BJSPR01MB0675.CHNPR01.prod.partner.outlook.cn>
-		 <88a4b9c5cb7cdf1fc06e8acfd3f1482445933357.camel@iscas.ac.cn>
-		 <BJSPR01MB067563C3EC76BD133764DCF992532@BJSPR01MB0675.CHNPR01.prod.partner.outlook.cn>
-	 <2d43ad53a2dc40cd5d4f39806067d9594ec8e803.camel@iscas.ac.cn>
-	 <BJXPR01MB06774DD2939F6199B73C380292582@BJXPR01MB0677.CHNPR01.prod.partner.outlook.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 579C4606A68A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:59:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 579C4606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CMdqZ17r;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YauNXTbd
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM9B4no1076116
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:59:17 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	QeWdJ+umtoVe9MnglHnSIu/xXOQ/cL994X4kPbHMKzQ=; b=CMdqZ17rRRsHVpah
+	PE4QrtafyVv3EEtR0k90h6xHSo7yucbXXuMRhj1cYGR7350yC+J/KjxQXn9577uq
+	Hy9WqjYCzUZrUU/10qEwNo2IOABEz5pn4yr+Q4luMF41+6VYjnFoUT3BqvzOhhid
+	pjo84/D5XCsKbk8njSzXuhFRIBQ0/fVJEd846vIVXPJjPqO2m9uv/7kZdORcK5Nq
+	iVZ1ipBew0/q7olxZR6JwGKY4Mls4MsbLnGqjBOCKbNmD2pqTUaRsbsrsJQvqtFq
+	UhPtLwzVnyeUO702yHtx7vUDl+EsaIZEDDmUoUByttfjd/rkLhgLSo/U08seDNm/
+	oAwfJA==
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqa0uarkq-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:59:17 +0000 (GMT)
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5f0e191so381733c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 01:59:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797933557; x=1798538357; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QeWdJ+umtoVe9MnglHnSIu/xXOQ/cL994X4kPbHMKzQ=;
+        b=YauNXTbdznApa+zyF+SNzucD4fTQ96qV63VTfZD10/WRqokF3sGS6zoOZrGnUIZ4hi
+         2WvEXDddqpluJrcV13kaZwf2vEHkqSTD0s0wuU9NkEX/WgEadwTpqiP2hOa8XnXi7PVS
+         CqyHGs/905Lcw0DK+BZZCoB5+o1uWlIZjSMRnRf0W8NU8WTxxOwylY0bYVDDRCFgEfth
+         +JaBf9Hrz1fKgNUeEVBZSThXflO8mGXaqELGsqPJmfpCDX8kSC7HFSjB0Hz6dh82ax43
+         IKloK4/mXJowpXfdYSA4BrdwJCSymlJj2KrVfBZAJXRyUfcQPaymVSPQIRRscfnS1Mck
+         /c+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797933557; x=1798538357;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QeWdJ+umtoVe9MnglHnSIu/xXOQ/cL994X4kPbHMKzQ=;
+        b=nk5cnDHo4Yn4M8tSLaZ8Ou2BXKvJK3q+J8FaMXa3flIN6d1l9Hv1IJjrKPtPTHsV0u
+         BbD2TneYzI+AUDT2rr8h6yzh5/9GnXTY+54BlHAAtXky7Dj5vAGAdf4yCY8Dvnwi5+hd
+         JQGthF/FGIwZk8VbwV0wCW9ydH15NeaBJD/9M+jqvLQMiA0Hc6rVW/0eRJmRKz+0yWVR
+         H2JR/khXrtQalL98g72huSSPyLMXUFWtCwGWMa1TmSxZc3KPUhKZHvhWfvwVxFV2aRKc
+         xPZsdPrRHzovCbQVWs2OBZt6O38/MvopHPJwHlH+7Qmg+65NI8hsAKnsPAJzBeUSRXM/
+         /CeQ==
+X-Forwarded-Encrypted: i=1; AL+hErEedLIZQB9EcodWQC5Bn47jFEq8JhMOP01wn9NMnUxk1XeJbKAobf2HrMZSkxPYf2ucNumtKNHLapVFB9w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBlMIJhapSsdEx+KqBVz7OgQLmXtiWGfFchBXMTxLtzQ1l9L1F
+	it9C7Xi8wPGbA+THi4UA3bkr+7fSA3VA+jDo7TTtgYmtYZwDthuJ2eP4cfNRO8tUerLbGiem+Fa
+	83l/n+QfHzZQ/eMAzmESOAeM2g2F7xexSwJDt4D+V00KEO63zX9Ivut7WWm3JLDPO3Q==
+X-Gm-Gg: AZFdTZe7vKU/goi0gRtEpDwOyGOat6RMPPwNIczttpVf3tn7oTI9S1ciFilhHObWbti
+	efPOqoUd7qobua6l3OhTqQ6U3xcBXUJZCjVwWnyS3wjeBrlLxbfuewUtbvS5oTnd0vHdMMt5aHc
+	EVginOsKQY23YHXsRBkLmZjZV41xl3AwnzRzJdTfdO2EECeErOVfVRt5EOifzula4grDdMJoFd/
+	0rwZc00p/DF+cwKuQakG/TdRmRjLQCy83ikyH0jh/uuxL+j97QHyEoqmuRC7cFT+G5qwYZAfvrA
+	1bMug9L/FaxPGq1tjnn2Jv56NCqvcHiXW8IifIvvNbCpIkQjXG/hDvLiwJ+b1ZFdjS7erUAsrAg
+	JgNzJCT7wNVUOUSjp/6OL2o5Bo/bFULU951NgfxcR/TmDR67YxrH4r15a70X67dwKjthEgPmWPU
+	47NduQpHhoZnFQ
+X-Received: by 2002:a05:7023:e53:20b0:1c4:6b9b:82fc with SMTP id a92af1059eb24-1c9b96cd61fmr1394865c88.32.1797933556774;
+        Tue, 22 Dec 2026 01:59:16 -0800 (PST)
+X-Received: by 2002:a05:7023:e53:20b0:1c4:6b9b:82fc with SMTP id a92af1059eb24-1c9b96cd61fmr1394833c88.32.1797933556155;
+        Tue, 22 Dec 2026 01:59:16 -0800 (PST)
+Received: from [192.168.1.9] ([183.83.141.68])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm31537634c88.14.2026.12.22.01.59.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 01:59:15 -0800 (PST)
+Message-ID: <52a31537-4625-4f75-bf7a-676873dee95e@oss.qualcomm.com>
+Date: Tue, 22 Dec 2026 15:29:08 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,456 +114,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:qwCowABHDe22SSprOlyPAA--.64748S2
-X-Coremail-Antispam: 1UD129KBjvAXoW3KrykJFy8Gr1DWF1DWw1UGFg_yoW8WrWrGo
-	WfJw1fJw1Utr1UC3WUA347J3W5X3WDGr1kArWjyr1UArW5ta4UJry5Jry5XFWayry8CrWU
-	Jw18tFyrAFWUJF1fn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UjIYCTnIWjp_UUUY87k0a2IF6w4kM7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0
-	x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj4
-	1l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0
-	I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwV
-	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
-	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
-	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4kS14v26r126r1DMxAI
-	w28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr
-	4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxG
-	rwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8Jw
-	CI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2
-	z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5k9NDUUUUU==
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+User-Agent: Mozilla Thunderbird
+From: Faruque Ansari <faruque.ansari@oss.qualcomm.com>
+Subject: Re: [PATCH v3 2/3] arm64: dts: qcom: add Monaco Draco AC SoM
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Richard Cochran <richardcochran@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+        Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
+        Khalid Faisal Ansari <khalid.ansari@oss.qualcomm.com>,
+        Dipa Mantre <dipa.mantre@oss.qualcomm.com>,
+        Sravani Tella <tella@hu-tella-hyd.qualcomm.com>,
+        Monish Chunara <monish.chunara@oss.qualcomm.com>,
+        Ajinkya Inchure <ainchure@qti.qualcomm.com>,
+        Kishor Buchi <kbuchi@qti.qualcomm.com>
+References: <20261126-monaco-draco-v3-0-0b603afa1328@oss.qualcomm.com>
+ <20261126-monaco-draco-v3-2-0b603afa1328@oss.qualcomm.com>
+ <48b1e361-abb5-467a-a9d9-1bd70d923c3d@oss.qualcomm.com>
+ <3e69ddec-b96f-4c3d-b299-c92bfc1bb645@oss.qualcomm.com>
+ <a813a0f9-080b-44f7-b9c6-7d4b5474db76@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <a813a0f9-080b-44f7-b9c6-7d4b5474db76@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: zokGhlTkTi22rZiEBrdwlzRzSQHP8tMD
+X-Authority-Analysis: v=2.4 cv=XNil2ghE c=1 sm=1 tr=0 ts=6b2a49f5 cx=c_pps
+ a=bS7HVuBVfinNPG3f6cIo3Q==:117 a=hswsA6fJItMrYz/mdkBbDQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=wyrbVMBTnxhzxqbEHcAA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=vBUdepa8ALXHeOFLBtFW:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAyMyBTYWx0ZWRfX4QbF9CotEsHN
+ nCK6aCzQ+c0mAL51crv4HWbMIFSqBshEiMaBXAyKpBlFdWPHIIB8GYqWFn9YinB7L+FjpZ1F1le
+ l7BX+C88eoErA1cOlU4n6rdRfqVGvwI=
+X-Proofpoint-GUID: zokGhlTkTi22rZiEBrdwlzRzSQHP8tMD
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAyMyBTYWx0ZWRfX7w8X1Hk8OCLm
+ y5bYXnmTj9LyB5TfQKfj4JSpsn1GwE5zqX6EnGk9Yy0wm8vqihcgj6oZLcQnMXRDaNl0LTMBNOf
+ Q6fbRqppjgl9g7Z7bb/7pd+ngiMpPJ+6PNSN2kUG3icXTrxmOx5ni0n8FR9jgFndJWCqFz0vE2Y
+ Ujg4d5taypuGjb3cTmQ0QYV9AHAkHMbvS551gCIg7oZQCgu0CyRSkVDpPx+quwi9eE0nUQ4xFA3
+ 76TxpwZ1RlcKhBL0JlPrZxlGGeRXpXLeZqkOb5dWiMI0ioUKtGLXsivbWlF/cO/uqrlweY4PZKp
+ 3z/9IyydLMltdqd8m6thaz0VHEJuNhdqG4JUVznVGvMqzkfqXg5zZ88goM0Zpj7dldPD4h4A9Q6
+ KdGey2MaQHg07R+EfRbscWitr5xWG+8Ps+orXSGCIWuvjLXuk3HKTRY+ODLFNPQMNImY+BqiAl5
+ xZwVCijYAE39f5HH6eQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 impostorscore=0 adultscore=0 phishscore=0 clxscore=1015
+ lowpriorityscore=0 priorityscore=1501 malwarescore=0 bulkscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612220023
 
-=E5=9C=A8 2026-12-22=E4=BA=8C=E7=9A=84 09:27 +0000=EF=BC=8CShanlong Li=E5=
-=86=99=E9=81=93=EF=BC=9A
->=20
-> > -----=E9=82=AE=E4=BB=B6=E5=8E=9F=E4=BB=B6-----
-> > =E5=8F=91=E4=BB=B6=E4=BA=BA: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-> > =E5=8F=91=E9=80=81=E6=97=B6=E9=97=B4: 2026=E5=B9=B412=E6=9C=8811=E6=97=
-=A5 17:03
-> > =E6=94=B6=E4=BB=B6=E4=BA=BA: Shanlong Li <shanlong.li@starfivetech.com>=
-; Maarten Lankhorst
-> > <maarten.lankhorst@linux.intel.com>; Maxime Ripard <mripard@kernel.org>=
-;
-> > Thomas Zimmermann <tzimmermann@suse.de>
-> > =E6=8A=84=E9=80=81: David Airlie <airlied@gmail.com>; Simona Vetter <si=
-mona@ffwll.ch>;
-> > linux-kernel@vger.kernel.org; dri-devel@lists.freedesktop.org
-> > =E4=B8=BB=E9=A2=98: Re: [PATCH v1] drm/verisilicon: add StarFive PCIe-a=
-ttached DC8000 driver
-> >=20
-> > =E5=9C=A8 2026-12-11=E4=BA=94=E7=9A=84 08:26 +0000=EF=BC=8CShanlong Li=
-=E5=86=99=E9=81=93=EF=BC=9A
-> > >=20
-> > > > -----=E9=82=AE=E4=BB=B6=E5=8E=9F=E4=BB=B6-----
-> > > > =E5=8F=91=E4=BB=B6=E4=BA=BA: Icenowy Zheng <zhengxingda@iscas.ac.cn=
->
-> > > > =E5=8F=91=E9=80=81=E6=97=B6=E9=97=B4: 2026=E5=B9=B411=E6=9C=8820=E6=
-=97=A5 20:18
-> > > > =E6=94=B6=E4=BB=B6=E4=BA=BA: Shanlong Li <shanlong.li@starfivetech.=
-com>; Maarten Lankhorst
-> > > > <maarten.lankhorst@linux.intel.com>; Maxime Ripard
-> > > > <mripard@kernel.org>; Thomas Zimmermann <tzimmermann@suse.de>
-> > > > =E6=8A=84=E9=80=81: David Airlie <airlied@gmail.com>; Simona Vetter
-> > > > <simona@ffwll.ch>; linux-kernel@vger.kernel.org;
-> > > > dri-devel@lists.freedesktop.org
-> > > > =E4=B8=BB=E9=A2=98: Re: reply: [PATCH v1] drm/verisilicon: add Star=
-Five
-> > > > PCIe-attached DC8000 driver
-> > > >=20
-> > > > =E5=9C=A8 2026-11-20=E4=BA=94=E7=9A=84 10:51 +0000=EF=BC=8CShanlong=
- Li=E5=86=99=E9=81=93=EF=BC=9A
-> > > > >=20
-> > > > > > -----=E9=82=AE=E4=BB=B6=E5=8E=9F=E4=BB=B6-----
-> > > > > > =E5=8F=91=E4=BB=B6=E4=BA=BA: Icenowy Zheng <zhengxingda@iscas.a=
-c.cn>
-> > > > > > =E5=8F=91=E9=80=81=E6=97=B6=E9=97=B4: 2026=E5=B9=B411=E6=9C=881=
-0=E6=97=A5 18:26
-> > > > > > =E6=94=B6=E4=BB=B6=E4=BA=BA: Shanlong Li <shanlong.li@starfivet=
-ech.com>; Maarten
-> > > > > > Lankhorst <maarten.lankhorst@linux.intel.com>; Maxime Ripard
-> > > > > > <mripard@kernel.org>; Thomas Zimmermann
-> > <tzimmermann@suse.de>
-> > > > > > =E6=8A=84=E9=80=81: David Airlie <airlied@gmail.com>; Simona Ve=
-tter
-> > > > > > <simona@ffwll.ch>; linux-kernel@vger.kernel.org
-> > > > > > =E4=B8=BB=E9=A2=98: Re: =E5=9B=9E=E5=A4=8D: [PATCH v1] drm/veri=
-silicon: add StarFive
-> > > > > > PCIe-attached
-> > > > > > DC8000 driver
-> > > > > >=20
-> > > > > > =E5=9C=A8 2026-11-10=E4=BA=8C=E7=9A=84 10:04 +0000=EF=BC=8CShan=
-long Li=E5=86=99=E9=81=93=EF=BC=9A
-> > > > > > >=20
-> > > > > > >=20
-> > > > > > > > -----=E9=82=AE=E4=BB=B6=E5=8E=9F=E4=BB=B6-----
-> > > > > > > > =E5=8F=91=E4=BB=B6=E4=BA=BA: Icenowy Zheng <zhengxingda@isc=
-as.ac.cn>
-> > > > > > > > =E5=8F=91=E9=80=81=E6=97=B6=E9=97=B4: 2026=E5=B9=B410=E6=9C=
-=8830=E6=97=A5 15:11
-> > > > > > > > =E6=94=B6=E4=BB=B6=E4=BA=BA: Shanlong Li <shanlong.li@starf=
-ivetech.com>; Maarten
-> > > > > > > > Lankhorst <maarten.lankhorst@linux.intel.com>; Maxime Ripar=
-d
-> > > > > > > > <mripard@kernel.org>; Thomas Zimmermann
-> > > > <tzimmermann@suse.de>
-> > > > > > > > =E6=8A=84=E9=80=81: David Airlie <airlied@gmail.com>; Simon=
-a Vetter
-> > > > > > > > <simona@ffwll.ch>; linux-kernel@vger.kernel.org; Mason Huo
-> > > > > > > > <mason.huo@starfivetech.com>; Changhuang Liang
-> > > > > > > > <changhuang.liang@starfivetech.com>
-> > > > > > > > =E4=B8=BB=E9=A2=98: Re: [PATCH v1] drm/verisilicon: add Sta=
-rFive
-> > > > > > > > PCIe-attached
-> > > > > > > > DC8000 driver
-> > > > > > > >=20
-> > > > > > > > =E5=9C=A8 2026-10-30=E4=BA=94=E7=9A=84 14:15 +0800=EF=BC=8C=
-shanlong.li=E5=86=99=E9=81=93=EF=BC=9A
-> > > > > > > > > From: Shanlong Li <shanlong.li@starfivetech.com>
-> > > > > > > > >=20
-> > > > > > > > > StarFive BMC SoCs contain a Verisilicon DC8000 display
-> > > > > > > > > controller
-> > > > > > > >=20
-> > > > > > > > So you really downgraded from DC8200 to DC8000 in a new SoC=
-?
-> > > > > > > Yes. This is a BMC SoC it only needs one output for the host
-> > > > > > > console / remote KVM and a single-pipeline DC8000 was chosen
-> > > > > > > instead of the DC8200.
-> > > > > > > >=20
-> > > > > > > > BTW DC8000 support is being done by Joey Lu, in the form of
-> > > > > > > > MA35D1 DCUltraLite support (it has the same register layout
-> > > > > > > > and basic functionality as the DC8000 controller I seen on =
-Eswin
-> > EIC7700).
-> > > > > > > Thanks for the pointer, I was not aware of that series. So I
-> > > > > > > need rebase on top of it instead of carrying my own DC8000 re=
-gister
-> > code?
-> > > > > > > If that's the case, where can I view his current submission? =
-I
-> > > > > > > will adapt my DC driver based on his modifications.
-> > > > > > > BTW i need to wait until his upstream work is completed befor=
-e
-> > > > > > > I can submit my next version?
-> > > > > > > >=20
-> > > > > > > > > which
-> > > > > > > > > is exposed to the host over PCIe, much like the VGA of
-> > > > > > > > > ASPEED BMCs.
-> > > > > > > > > The
-> > > > > > > > > host owns the display pipeline (primary, overlay and
-> > > > > > > > > cursor planes, CRTC, gamma), scans out of the PCIe memory
-> > > > > > > > > BAR of the device and relays EDID, hotplug, mode and pixe=
-l
-> > > > > > > > > clock requests to the BMC firmware through a mailbox loca=
-ted in
-> > the CSR BAR.
-> > > > > > > > >=20
-> > > > > > > > > The DC8000 and the two-pipeline DC8200 served by the
-> > > > > > > > > existing verisilicon-dc platform driver share a common
-> > > > > > > > > register layout, but the PCIe variant needs a different
-> > > > > > > > > GEM backend (VRAM/TTM instead of GEM
-> > > > > > > >=20
-> > > > > > > > Adding a PCIe glue for dedicated IP cores is always a
-> > > > > > > > challenge in drivers/gpu/drm.
-> > > > > > > >=20
-> > > > > > > > It might be interesting to thinking of different practices,
-> > > > > > > > although creating yet another DRM driver with another GEM
-> > > > > > > > backend seems to be a choice.
-> > > > > > > >=20
-> > > > > > > > > DMA), a BMC-backed virtual connector instead of OF graph
-> > > > > > > > > bridges and
-> > > > > > > >=20
-> > > > > > > > I wonder whether DRM bridge facility could be used inside a
-> > > > > > > > PCI device
-> > > > > > > > -- one of the DRM drivers with me as a reviewer
-> > > > > > > > (drm/loongson) suffers from a similar (but more severe)
-> > > > > > > > problem. On that device, the DRM driver should enumerate
-> > > > > > > > external I2C-controller bridges via its DDC bus from the in=
-formation
-> > of their proprietary VBIOS.
-> > > > > > > >=20
-> > > > > > > Yes, I think it fits, the OF graph is only how vs_bridge.c
-> > > > > > > discovers its next bridge.
-> > > > > > > On the PCI device the topology is fixed, so the PCI front end
-> > > > > > > can hand
-> > > > > > > vs_bridge_init() the downstream bridge directly.
-> > > > > > > Our case is simpler than the drm/loongson one you describe:
-> > > > > > > there is no external I2C transmitter to discover, the firmwar=
-e
-> > > > > > > behind the mailbox is the only "bridge", so no VBIOS or I2C
-> > > > > > > enumeration is needed.
-> > > > > >=20
-> > > > > > BTW I wonder how the "virtual connector" thing coexist with a
-> > > > > > real display connector.
-> > > > > >=20
-> > > > > They do not coexist, the "virtual" connector is a proxy for the r=
-eal one.
-> > > > > The DC8000 output goes to dp/vga on the BMC side, and the BMC
-> > > > > firmware owns that transmitter and its DDC bus. The host only see=
-s
-> > > > > the result through the mailbox: sink present/absent, the EDID the
-> > > > > firmware read, and a hotplug interrupt. The host never programs t=
-he
-> > transmitter itself.
-> > > > >=20
-> > > > > > What output interface is configured by this driver? DPI/DP (DP
-> > > > > > is a bus type called by Verisilicon, not related to DisplayPort=
-)
-> > > > > > or a writeback to
-> > > > memory?
-> > > > > >=20
-> > > > > It's dp, dc support writeback but we didn't use it
-> > > > >=20
-> > > > > > The VCE thing looks quite confusing, it seems to be only sendin=
-g
-> > > > > > the main plane instead of fully composited display content (wit=
-h
-> > > > > > multiple planes)? Have you checked that hardware overlay /
-> > > > > > cursor is
-> > > > working with it?
-> > > > > >=20
-> > > > > You read is correctly. our vce support capture mode and fetch
-> > > > > mode=EF=BC=8Ccapture mode support the fully composited display co=
-ntent,
-> > > > > not include cursor, but fetch mode only support the primary plane
-> > > > > frame buffer,
-> > > > this is a limitation of our vce.
-> > > > > The cursor info will be send by ethernet to host client,this is
-> > > > > vce func
-> > > >=20
-> > > > How about overlay planes? Although the mainline drm/verisilicon
-> > > > currently doesn't support overlay planes, I think this needs to be
-> > > > considered and at least leave a note to prevent registering overlay=
- planes
-> > when they're added.
-> > > >=20
-> > > Agreed, We once tried to test overlay =EF=BC=8Calso noticed that main=
-line
-> > > doesn't support overlay planes=EF=BC=8C In v2 the VCE fetch path only=
- follows
-> > > the primary plane, and i will add some comments to explain it=E3=80=
-=82
-> > >=20
-> > > > In addition, I didn't see any code sending the cursor information
-> > > > via VCE, only the address of the primary plane.
-> > > >=20
-> > > > P.S. I cannot understand how the fully composited display content
-> > > > WITHOUT the cursor is acquired either.
-> > > >=20
-> > > My wording was misleading, sorry. under fetch mode, the kernel driver
-> > > does not send any cursor information, and the VCE does not carry it
-> > > either. The dc driver implements only fetch mode, which passes the
-> > > address, size, stride, and format of the primary plane buffer to the
-> > > BMC; the VCE then reads this buffer and performs encoding. The cursor
-> > > handling in KVM and it's follows: the remote PC reads the position of
-> > > the hardware cursor via KVM and sends it to the BMC over Ethernet as =
-a
-> > > separate data stream. The BMC then forwards the cursor information to=
- the
-> > host, which synchronizes the cursor information in KVM. Therefore, in f=
-etch
-> > mode, the contents of the cursor plane are not part of the fetched imag=
-e.
-> > >=20
-> > > The capture mode I mentioned is another type of VCE input. It samples
-> > > the pixel stream from the dc output to the BMC internal bus, therefor=
-e
-> > > sees the blended output of the dc that composites the video layer and
-> > > the cursor layer. The kernel driver does not need to perform any oper=
-ations in
-> > this mode, so it is not covered in this series.
-> >=20
-> > So why is fetch mode implemented here? All advanced features of the DC =
-would
-> > be lost in this mode, and need to be masked off by the kernel in such c=
-ase.
-> >=20
-> > Is there any advantage of fetch mode over capture mode?
-> >=20
-> No=EF=BC=8Cour vce support this feature=EF=BC=8Cwe just try to support it=
-=EF=BC=8C
-> It is not a required feature, but simply an additional optional one.
 
-Then I suggest not to support it at least in a "Verisilicon DC" driver,
-because this would bypass all DC features, and leave a gap between what's
-displayed via the physical connector and what's displayed on the BMC remote
-control.
+Hi Konrad,
+On 16-12-2026 05:22 pm, Konrad Dybcio wrote:
+> 12/10/26 7:53 AM, Faruque Ansari wrote:
+>> Hi Konrad,
+>>
+>> On 03-12-2026 05:55 pm, Konrad Dybcio wrote:
+>>> On 11/26/26 11:34 AM, Faruque Ansari wrote:
+>>>> Introduce the device tree for the QCS8300-based Monaco Draco AC
+>>>> SoM. The Monaco Draco AC SoM is a compact compute module integrating
+>>>> the QCS8300 SoC, two PMM8654AU PMICs, eMMC, UFS storage, an Adreno
+>>>> 623 GPU, USB and UART interfaces, designed to mount on carrier
+>>>> boards.
+>>>>
+>>>> The initial SoM device tree includes basic support for:
+>>>>
+>>>>    - RPMH regulators for two PMM8654AU PMICs
+>>>>    - QUP firmware paths (qupv3_id_0/1)
+>>>>    - Remoteproc instances (ADSP, CDSP, GPDSP) with firmware paths
+>>>>    - Console UART (uart7, serial0) and secondary UART (uart6, serial2)
+>>>>    - eMMC storage
+>>>>    - UFS storage
+>>>>    - USB1 in peripheral mode with HS PHY and QMP SuperSpeed PHY, and USB2
+>>>>      with HS PHY
+>>> Why does the SoM DTSI limit the mode to peripheral? And what happened
+>>> to USB0?
+>> Thanks for the review.
+>>
+>> There's no usb_0 on this SoC. QCS8300 instantiates only two DWC3
+>> controllers — usb_1 (usb@a600000, SuperSpeed-capable) and usb_2
+>> (usb@a400000, high-speed only) — both defined in the SoC dtsi
+>> (monaco.dtsi), with the numbering starting at 1 as on the existing
+>> qcs8300 SoC DTSI. "USB1 and USB2" therefore covers both
+>> controllers the SoC exposes, nothing was dropped.
+> Got it.
+> 
+> What about the other question?
+> 
+
+Port's mode is determined by usb-role-switch (and, on the EVK, the 
+CYPD6229 Type-C PD controller).
 
 Thanks,
-Icenowy
-
->=20
-> > Thanks,
-> > Icenowy
-> >=20
-> > > > >=20
-> > > > > > In addition, I wonder whether the connector should be advertise=
-d
-> > > > > > as a DisplayPort one instead of a Virtual one. On my PC with
-> > > > > > AST2500, the display connector is advertised as a VGA one (even
-> > > > > > when I didn't plug in any VGA cable because I added an extra
-> > > > > > graphics card for desktop
-> > > > usage).
-> > > > > >=20
-> > > > > Agreed. We can advertised it as a DisplayPort. But we have vga an=
-d
-> > > > > dp So I used to think that virtual was more appropriate choice.
-> > > >=20
-> > > > Is there any call that could decide which physical encoder is
-> > > > enabled? If there's one, exposing the real connector type could be =
-better.
-> > > >=20
-> > > Yes, I found a way to distinguish based on the reported status . I=E2=
-=80=99ve
-> > > been verifying that it works during this period, and I=E2=80=99ll upd=
-ate this logic in the
-> > next version.
-> > > > > > >=20
-> > > > > > > > However, even in a worst situation, it would be just a new
-> > > > > > > > vs_bridge.c variant combining the output programming logic
-> > > > > > > > of the DC and on-chip display bridges into one source file.
-> > > > > > > >=20
-> > > > > > > > > a
-> > > > > > > > > different plane set with scaling, blending, gamma and de-=
-gamma.
-> > > > > > > > > Keep
-> > > > > > > > > the two front ends separate: the SoC platform driver stay=
-s
-> > > > > > > > > where it is and the PCIe driver goes into a new pci
-> > > > > > > > > sub-directory. Each is selectable through its own Kconfig
-> > > > > > > > > symbol, so a kernel can be built for either or both
-> > > > > > > > > platforms, and the two drivers do not share any global
-> > > > > > > > > symbol so they can also
-> > > > both be built in.
-> > > > > > > > >=20
-> > > > > > > > > Signed-off-by: Shanlong Li <shanlong.li@starfivetech.com>
-> > > > > > > > > ---
-> > > > > > > > > =C2=A0MAINTAINERS=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0 |
-> > > >  7 +
-> > > > > > > > > =C2=A0drivers/gpu/drm/Makefile=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0=C2=A0 1 +
-> > > > > > > > > =C2=A0drivers/gpu/drm/verisilicon/Kconfig=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0=C2=A0 2 +
-> > > > > > > > > =C2=A0drivers/gpu/drm/verisilicon/Makefile=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0=C2=A0 2 +
-> > > > > > > > > =C2=A0drivers/gpu/drm/verisilicon/pci/Kconfig=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 30 +
-> > > > > > > > > =C2=A0drivers/gpu/drm/verisilicon/pci/Makefile=C2=A0=C2=
-=A0=C2=A0=C2=A0 |=C2=A0=C2=A0=C2=A0 6 +
-> > > > > > > > > =C2=A0drivers/gpu/drm/verisilicon/pci/vs_crtc.c=C2=A0=C2=
-=A0=C2=A0 |=C2=A0 393 +++++
-> > > > > > > > > =C2=A0drivers/gpu/drm/verisilicon/pci/vs_crtc.h=C2=A0=C2=
-=A0=C2=A0 |=C2=A0=C2=A0 65 +
-> > > > > > > > > =C2=A0drivers/gpu/drm/verisilicon/pci/vs_dc.c=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0 |=C2=A0 895
-> > > > > > > > > +++++++++++
-> > > > > > > > > =C2=A0drivers/gpu/drm/verisilicon/pci/vs_dc.h=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0 |=C2=A0 138 ++
-> > > > > > > > > =C2=A0drivers/gpu/drm/verisilicon/pci/vs_dc_hw.c=C2=A0=C2=
-=A0 | 1502
-> > > > > > > > > ++++++++++++++++++
-> > > > > > > > > =C2=A0drivers/gpu/drm/verisilicon/pci/vs_dc_hw.h=C2=A0=C2=
-=A0 |=C2=A0 426 +++++
-> > > > > > > > > =C2=A0drivers/gpu/drm/verisilicon/pci/vs_drv.c=C2=A0=C2=
-=A0=C2=A0=C2=A0 |=C2=A0 264 +++
-> > > > > > > > > =C2=A0drivers/gpu/drm/verisilicon/pci/vs_drv.h=C2=A0=C2=
-=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 79 +
-> > > > > > > > > =C2=A0drivers/gpu/drm/verisilicon/pci/vs_plane.c=C2=A0=C2=
-=A0 |=C2=A0 379 +++++
-> > > > > > > > > =C2=A0drivers/gpu/drm/verisilicon/pci/vs_plane.h=C2=A0=C2=
-=A0 |=C2=A0=C2=A0 62 +
-> > > > > > > > > =C2=A0drivers/gpu/drm/verisilicon/pci/vs_type.h=C2=A0=C2=
-=A0=C2=A0 |=C2=A0=C2=A0 70 +
-> > > > > > > > > =C2=A0drivers/gpu/drm/verisilicon/pci/vs_virtual.c |=C2=
-=A0 531
-> > > > > > > > > +++++++
-> > > > > > > > > =C2=A0drivers/gpu/drm/verisilicon/pci/vs_virtual.h |=C2=
-=A0=C2=A0 47 +
-> > > > > > > > > =C2=A019 files changed, 4899 insertions(+)
-> > > > > > > > > =C2=A0create mode 100644
-> > > > > > > > > drivers/gpu/drm/verisilicon/pci/Kconfig
-> > > > > > > > > =C2=A0create mode 100644
-> > > > > > > > > drivers/gpu/drm/verisilicon/pci/Makefile
-> > > > > > > > > =C2=A0create mode 100644
-> > > > > > > > > drivers/gpu/drm/verisilicon/pci/vs_crtc.c
-> > > > > > > > > =C2=A0create mode 100644
-> > > > > > > > > drivers/gpu/drm/verisilicon/pci/vs_crtc.h
-> > > > > > > > > =C2=A0create mode 100644
-> > > > > > > > > drivers/gpu/drm/verisilicon/pci/vs_dc.c
-> > > > > > > > > =C2=A0create mode 100644
-> > > > > > > > > drivers/gpu/drm/verisilicon/pci/vs_dc.h
-> > > > > > > > > =C2=A0create mode 100644
-> > > > > > > > > drivers/gpu/drm/verisilicon/pci/vs_dc_hw.c
-> > > > > > > > > =C2=A0create mode 100644
-> > > > > > > > > drivers/gpu/drm/verisilicon/pci/vs_dc_hw.h
-> > > > > > > >=20
-> > > > > > > > Anyway, it looks that you're just adding a dedicated driver
-> > > > > > > > without reusing the current code, and your driver even
-> > > > > > > > contains the badly written, magic number flooded code from
-> > Verisilicon.
-> > > > > > > Yes, it derived from the vendor code, May I ask which specifi=
-c
-> > > > > > > "magic number" are, Is it something like the " horKernel[]" ?
-> > > > > >=20
-> > > > > > Nearly every register field isn't documented in the vendor code=
-.
-> > > > > > Things like horKernel isn't so bad, but the register fields are=
- bad.
-> > > > > >=20
-> > > > > > And even if this copy of code is properly written, it's still
-> > > > > > code duplication unwanted by the mainline Linux.
-> > > > > >=20
-> > > > > Understood. So now, should I make the modifications based on the
-> > > > > current version I have submitted, or should I modify it based on
-> > > > > the dc8000
-> > > > driver version provided by Joey Lu?
-> > > >=20
-> > > > Based on the Joey Lu patchset; although it might need some rebase.
-> > > >=20
-> > > > Thanks,
-> > > > Icenowy
-> > > >=20
-> > > > >=20
-> > > > > > Thanks,
-> > > > > > Icenowy
-> > > > > >=20
-> > > > > > > I will make adjustments based on joye hu's revisions.=C2=A0 M=
-aybe
-> > > > > > > Try to provide an explanation, Or drop it
-> > > > > > > >=20
-> > > > > > > > Don't forget that your former workmate, Keith Zhao, worked
-> > > > > > > > for months on this bad driver and still failed to get it up=
-streamed.
-> > > > > > > >=20
-> > > > > > > > NAK on this.
-> > > > > > > >=20
-> > > > > > > > Thanks,
-> > > > > > > > Icenowy
-> > > > > > > >=20
-> > > > > > > > > =C2=A0create mode 100644
-> > > > > > > > > drivers/gpu/drm/verisilicon/pci/vs_drv.c
-> > > > > > > > > =C2=A0create mode 100644
-> > > > > > > > > drivers/gpu/drm/verisilicon/pci/vs_drv.h
-> > > > > > > > > =C2=A0create mode 100644
-> > > > > > > > > drivers/gpu/drm/verisilicon/pci/vs_plane.c
-> > > > > > > > > =C2=A0create mode 100644
-> > > > > > > > > drivers/gpu/drm/verisilicon/pci/vs_plane.h
-> > > > > > > > > =C2=A0create mode 100644
-> > > > > > > > > drivers/gpu/drm/verisilicon/pci/vs_type.h
-> > > > > > > > > =C2=A0create mode 100644
-> > > > > > > > > drivers/gpu/drm/verisilicon/pci/vs_virtual.c
-> > > > > > > > > =C2=A0create mode 100644
-> > > > > > > > > drivers/gpu/drm/verisilicon/pci/vs_virtual.h
-> > > > > > >=20
-> > > > > > > Thanks,
-> > > > > > > Shanlong.li
-> > >=20
-> > >=20
-> > > Thanks,
-> > > Shanlong.li
->=20
-> Thanks=EF=BC=8C
-> Shanlong.li
+Faruque Ansari
 
