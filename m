@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797909469;
-	b=pTzPE5T0VwsZeC2lv9tr6LB/FVb/xr2ev4imV59KYCjc4FuANhD/+e6kPzFGTbbDEMMF
-	 H+57SP6Tz6PXSkpQ/KtxYz87sX1kr28j4bwZ2oZmLzOH+hFgN+Jmw9Ln2uAF8Nr316hO+
-	 ROpn3157EMFply3DOIzhGXMyMBpy45BjzR+SqPLZiYMoykH3FeutagunwjdYsQdoBCmAr
-	 gGgmojKDi/8q/UrMRZjQ4wJ/hFfBMP5LPtT4jif4Km6GKUFabpgq2hIY3tkv+f5in8dXR
-	 BdxTId60XrMsXj42wBh1pR5TOXPa5pu4iB5z/1pdinYMqelCIb030sx3/QVnT9B/K1Q==
+	t=1797909471;
+	b=X+yiqm8U3z50IycF691xEJQEANiR0hZuGrPwGLrFjtIkCWJoE/WfOHZk8R7wjwUrqG9Z
+	 0F8eGkjUHxlSHUgx5ZHtAd0rao5KOB3ZD/oj/ItQytTVX8vzQtNfpFO6AXv2495WSOl/n
+	 heDfhcEjfxB+lbi7O1H6mXSWIr3kHTU1fXKxNesaEhecwPu0J+IojGAXGbWkirwfVZbjZ
+	 3Coe2G/W5ZOAqNYksQ4BGiP+Q+82ktnF5Moq8UiO3/Zx1UjgQe13MeTQRVmBDpPsf5fH4
+	 7ypeKA1z5EVe5EZkuaBr8diQjp04u4MO8l4JU7Op4hGSFQOgpIYRqfK3S+XmpriT6CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909471;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Dta9qJpebIMu1k2jBRplvvLDeKAfGU1Vi8qygffTicw=;
-	b=2il2EskCgnwDebou7rihaegl4/KB1q1a7e+mdrfuryBrP2HjvKQni2jxi9UtSSY6MKXx
-	 5YqMa6er0jLfHv8GAKFdacXgWjU/P/ihCgsCI2XWJTW7qSCA3lHi7VG18HPRloMSxJhpI
-	 ANoAvahY1Ef+lQe57hdCi+Y56Kd+sRf4fDAh57RPkLYTcFx2giKsQVkmjwc6Eqk8PmCbY
-	 9MR5yPOi9Oj5NGecFeeR0Sh6gEmagjFq0wJQy51drIENlNJg1zIa4hsGkOqhyzJRkFL8w
-	 zEpwnGh/gfj0Q0b/g0kptsDQD0JvvUY4vjbdxtnXBSiPs1ozWseAC/Kf2z5Sa/MVTIw==
+	bh=eLjysP5QicOKGjOdsigGQ9KZhFYi8MPaAStjJOSEoHY=;
+	b=i5MqF9AO5Gv297ALMlt8PSNIdFcH/K/rPUX1j81BcahtG4epLanCwklfCiBctxmANk6V
+	 lEEbvACCg4uw3DKFo4M/ns3LSJubY9B8SaBTKHzRit8EvbJo0NzpjUWa+Mue0UxCcqMl6
+	 SfML5kIoFW6AqfgUsvkPF+pq4RpizKGG3LTR+6GSoa5GCtDQbx/ldP62A9LuUQBqeJYLA
+	 kKGIiuqgZ6S4C0oJD92rAWvEQxs7T/6WFXy9WCsc5Pr2JVQPWYCYqwe84DI3g1Jb1fjpL
+	 TZVlE+l1wXNsLK8tLi+QdEh449/9SAPYttJrx0WgdtORxLzkEAEu8rIMBp2bG4nX3Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gEx9avK4;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j+eyjn2v;
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7647B606A68A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:17:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7647B606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E31EB606A33F;
+	Tue, 22 Dec 2026 03:17:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E31EB606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gEx9avK4
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j+eyjn2v
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
 	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=Dta9qJpebIMu1k2jBRplvvLDeKAfGU1Vi8qygffTicw=; b=gEx9avK4/nZkCTmkCTBPWQgYSm
-	2msMGPlwgNcryVgYEyuqFIpWXI1HZ3Kk6zVtf/Bf4sqkx/q1NZVG9XDXB41m8i5RydQlbba4hue+p
-	G/KH2tGRaNUXHL99sh/wd/XfPRxlvh2ATVV/VCV2VNJDmBvDkAJP/RFg+gsDJsmPP54SxlRClFqqJ
-	drXnEt8L2WmjUJpSsQcPbj1kcVccHtwKrHjmeJWenCqc/ry5UkExg4ukAuZEL+OrHXmn63ny0mEbW
-	dUyuD+1RFYtQzWk7RtDovByi7SRkIgrAg2/dYDMmM7FAOk3pu0f/sgApepye5/L/Js9zgt9ndnnYG
-	V0z7W4yA==;
+	bh=eLjysP5QicOKGjOdsigGQ9KZhFYi8MPaAStjJOSEoHY=; b=j+eyjn2vcmjILCIYNZOhReG5Jv
+	8BuDpCeVAnpj5qm37uH58KqvPRks4ZDXgi7STBynI/a+k7Az4YfJJiKrTVfS5tFgoBiLc/AR+tVIs
+	hiZmHzUZFz7AAf+vtIp7MrBbN806eSF+Vb8Zn+4ffuLJJFvobDF5x6vAumqtg3YCs/6wnlWM+hBqb
+	NAETBKCI5yRfBfsieu/BV70sIuIHZ/AJwY/M0/V64zhAZChLwAn94Vd/s/mL9X3LRfrrFID2zIRPW
+	0rO5o7hRkVDUIkbZRf3Wgbf4KmUwbCc72Y+h9f9WsCoRjoT6o/s7wYqfEYypn9XQxXF6k6O4XDzYX
+	gsrqLl8g==;
 Received: from [38.23.173.19] (helo=localhost)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfqNo-00000009YaI-13NN;
-	Tue, 22 Dec 2026 03:17:48 +0000
+	id 1xfqNq-00000009YbK-1ZRf;
+	Tue, 22 Dec 2026 03:17:50 +0000
 From: "Liam R. Howlett (Google)" <liam@infradead.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: maple-tree@lists.infradead.org,
@@ -55,10 +55,11 @@ Cc: maple-tree@lists.infradead.org,
 	"Liam R. Howlett (Google)" <liam@infradead.org>,
 	Alice Ryhl <aliceryhl@google.com>,
 	Andrew Ballance <andrewjballance@gmail.com>,
-	Vlastimil Babka <vbabka@kernel.org>
-Subject: [PATCH 25/45] maple_tree: stop mas_nomem() retrying on failed sheaf refill
-Date: Mon, 21 Dec 2026 22:16:17 -0500
-Message-ID: <20261222031645.121343-26-liam@infradead.org>
+	Matthew Wilcox <willy@infradead.org>,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH 26/45] maple_tree: test sheaf refill failure in check_nomem()
+Date: Mon, 21 Dec 2026 22:16:18 -0500
+Message-ID: <20261222031645.121343-27-liam@infradead.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261222031645.121343-1-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
@@ -73,42 +74,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Clear mas->node_request when mas_alloc_nodes() reuses an existing
-mas->alloc, and have mas_nomem() return false if mas->node_request is
-still non-zero so GFP_NOWAIT callers do not loop when a smaller sheaf
-cannot be refilled.
+Verify that mas_alloc_nodes() clears mas->node_request on reuse and that
+mas_store_gfp(..., GFP_NOWAIT) returns -ENOMEM when refilling a smaller
+sheaf fails.
 
-Fixes: 6bf377b06c08 ("maple_tree: Add single node allocation support to maple state")
 Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 ---
- lib/maple_tree.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ tools/testing/radix-tree/maple.c | 42 ++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
 
-diff --git a/lib/maple_tree.c b/lib/maple_tree.c
-index 19c2012238217..a08e10162d920 100644
---- a/lib/maple_tree.c
-+++ b/lib/maple_tree.c
-@@ -1047,8 +1047,10 @@ static inline void mas_alloc_nodes(struct ma_state *mas, gfp_t gfp)
- 		if (mas->sheaf)
- 			goto use_sheaf;
+diff --git a/tools/testing/radix-tree/maple.c b/tools/testing/radix-tree/maple.c
+index 9183243480a24..e0b06f739cfb1 100644
+--- a/tools/testing/radix-tree/maple.c
++++ b/tools/testing/radix-tree/maple.c
+@@ -35813,6 +35813,33 @@ static noinline void __init check_nomem_heights(void)
+ 	mt_set_private(NULL);
+ }
  
--		if (mas->alloc)
-+		if (mas->alloc) {
-+			mas->node_request = 0;
- 			return;
-+		}
++static noinline void __init check_nomem_sheaf_refill(struct maple_tree *mt)
++{
++	MA_STATE(ms, mt, 10, 500);
++	int i;
++
++	mt_init_flags(mt, MT_FLAGS_ALLOC_RANGE);
++	for (i = 0; i < 60; i++)
++		MT_BUG_ON(mt, mtree_store_range(mt, i * 10, i * 10 + 4,
++						xa_mk_value(i + 1),
++						GFP_KERNEL));
++	mtree_lock(mt);
++	MT_BUG_ON(mt, mas_preallocate(&ms, xa_mk_value(999), GFP_KERNEL));
++	mtree_unlock(mt);
++
++	for (i = 60; i < 6000; i++)
++		MT_BUG_ON(mt, mtree_store_range(mt, i * 10, i * 10 + 4,
++						xa_mk_value(i + 1),
++						GFP_KERNEL));
++	mtree_lock(mt);
++	mas_set_range(&ms, 10, 50000);
++	MT_BUG_ON(mt, mas_store_gfp(&ms, xa_mk_value(777),
++				    GFP_NOWAIT) != -ENOMEM);
++	mas_destroy(&ms);
++	mtree_unlock(mt);
++	mtree_destroy(mt);
++}
++
+ /* Checking for no memory is best done outside the kernel */
+ static noinline void __init check_nomem(struct maple_tree *mt)
+ {
+@@ -35850,6 +35877,21 @@ static noinline void __init check_nomem(struct maple_tree *mt)
+ 	mtree_unlock(mt);
+ 	mas_destroy(&ms);
+ 	mtree_destroy(mt);
++
++	mt_init_flags(mt, 0);
++	MT_BUG_ON(mt, mtree_insert(mt, 0, xa_mk_value(1), GFP_KERNEL));
++	mtree_lock(mt);
++	mas_set_range(&ms, 5, 5);
++	MT_BUG_ON(mt, mas_preallocate(&ms, xa_mk_value(2), GFP_KERNEL));
++	MT_BUG_ON(mt, ms.node_request != 0 || !ms.alloc);
++	ms.node_request = 1;
++	mas_alloc_nodes(&ms, GFP_KERNEL);
++	MT_BUG_ON(mt, ms.node_request != 0);
++	mas_destroy(&ms);
++	mtree_unlock(mt);
++	mtree_destroy(mt);
++
++	check_nomem_sheaf_refill(mt);
+ }
  
- 		mas->alloc = mt_alloc_one(gfp);
- 		if (!mas->alloc)
-@@ -5823,7 +5825,7 @@ bool mas_nomem(struct ma_state *mas, gfp_t gfp)
- 	 * not happen as we try our best to reclaim.  The user would need an
- 	 * external lock with a non-blocking gfp in a low memory situation.
- 	 */
--	if (!mas->sheaf && !mas->alloc)
-+	if (mas->node_request || (!mas->sheaf && !mas->alloc))
- 		return false;
- 
- 	mas_reset(mas);
+ static noinline void __init check_locky(struct maple_tree *mt)
 -- 
 2.47.3
 
