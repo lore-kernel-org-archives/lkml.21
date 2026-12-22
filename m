@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797979576;
-	b=csFVoud/H8ZIpXxtHYni737G2OSKONX9V08tzrUjh+JN3plYf2GJNo5v2/aVTRN9QyKV
-	 dasiMSP9hsX4+7rFGMzEa7p4wBi8btfJfKTbq+lFs8/ayquEoK8EFFQrW2M1X81ENQgN9
-	 OQBPeeiFEv09Mk36D6u/4hT/XhRJHQwc9DSs/YjV+I0LTDQl0dtT7TuskO3nz2tJSD1PS
-	 UQvE2zgp+RGo8fwTWa4lu9p7C13D8ZtrEXugt22RXseh/9vQGNj1Ylcdrv2srn097daNO
-	 yVqK4mvkXOSr3oHbErIwDDCJwtO3l0vJ8cNcx8D9dVLhx65eIt1Fp+QoXn8S3qH7Cpg==
+	t=1797979605;
+	b=3phzPm4qzKEfU/xxaJXE2Sjjv0D0SMOqJ7tJUv+OZxkAFily06Oa53BY4cbV1F0Cg1Ls
+	 BpXsj7Zkif4Y2njsmiVi9QgJVDhj6xAU/G3GuLSQ5pESVaKui4OHbahHGHuwEQNUPXRF3
+	 Td6qsj9Kv47GsW9O5mlPKHWhRyQngCNu36+MUs6VGH9EHZq4iua9jsf3/SWBzsafzjzaj
+	 F0BO2Wz9TC9RmlHZ4FB6wAS6Ua+tpvlsQ0PbQTA1NOC4f7TYOUVQEc49ctiJvnHf85QQU
+	 M8AlBPb4L+uI1HE3Jyr6uV8U0jH6+GuAcvE9dfIoKIdIMxGnedXUBxVEg9DmF0xkDgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797979576;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zwGI70tkgDhQuaLbbxR23jPDcbYM7EMyJRWWBlAt6Yk=;
-	b=kcKwQSDBS7AYevD8QESTInnBpfvw1rPmgbc+Ar6xj4SupDsjcHtlKt8MM/RwKZGZetiV
-	 yG03ug5MN2+bsv+rYo098kvHDAr0bc5xZ7K4/he2mKXFCKPYpyPuns/7Q68rc9k6lq2ZS
-	 OvokrQervPKk+bap2U/goNjVXPu8OTo1j9F2sNcCdfu/CnURD8heUZGGDyt+sP6r86hUy
-	 fTU9L9TMhwDMi/WwqJK9ZyhGxWUtLdhkfoRVNsjCBk1xx20OK3iLTHi1IoRJ4G3yhWyCZ
-	 oLPUYT1Oo+pBnc4ynbK1bT/gaylDMfonI+m75zDXom4NaPcngUfuJ3i8yO2dh6uRUkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797979605;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=N7Y3HnGQaVKBzXpkzxX380scXPc8uC9681vmEX/7v6Y=;
+	b=wauTTOy75syb+JomtxZAKN2oJAmDEa3y8dngDGGSlHipN+jaQYQrD6mNtfB3J4/T6EkL
+	 2EN9BPJHM2HlHZI+SiicYk5xA8T/Q42UfaYv+5Jul4lE8PVy5oTtSFXEzxY7IIhRWE4A1
+	 LWsJKxStN0N98WisoDWrlWB9clCMuI4Z7aK5bGwdnKE3HbtHNwl5DPOhaTCdw3bHaf2yW
+	 QCXsrTvM6HyEOQhS8GYVSKeqCddQITuVPJlJZhjK/Kpc8ZX2PDR7AC258cmOG043QdafV
+	 4ph12F3du4rm3tWbdBx6DVa46RwnGeYwJCIe2ULXMCSSWEUDs82Cjbz7Oi/9BYVpscA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hIdEFM/h";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouSocV9b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE19606A31A;
-	Tue, 22 Dec 2026 22:46:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E14606A33D
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:46:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hIdEFM/h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F00B01F000D9;
-	Tue, 22 Dec 2026 22:46:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouSocV9b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC1F71F000DB
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:46:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797979576;
-	bh=zwGI70tkgDhQuaLbbxR23jPDcbYM7EMyJRWWBlAt6Yk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hIdEFM/h2wIosdRqXnGhvacYpA56KbN86RKGpR6oXtBoFVvyes8zMYPKKmNumtM9/
-	 +x0jgSFPOlxHtktTHDVnUHXuEzz13ELxVo4AifGSt0vmk4haAPMfLPIkUUzE7TihEi
-	 1TJTxcVCfw8yq5VCCkHzOhoNAoq5qwe2Feh+Cczs+jCQsIKt21eKp9n0RzPJhQKGEf
-	 1c5cbuams3NYUWcID/QN4op/PC8dJk6TcW59if/57oQ+t4DtEmwRPXpKiGUGS8xsQV
-	 1oZs6cpOJs62elobp5kx7oh4VpslvqgdP351tjPwgx+A1WexrMR4IYw28ZVAynHW9W
-	 nGcK4gnjjmTLg==
-Date: Tue, 22 Dec 2026 15:46:12 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Seth <langerseth15@gmail.com>
-Cc: nsc@kernel.org, masahiroy@kernel.org, linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] kbuild: quote variable expansions in
- scripts/build-version
-Message-ID: <20261222224612.GA210245@ax162>
-References: <20261222023407.41401-1-langerseth15@gmail.com>
- <20261222170241.GA3243299@ax162>
- <CAAY2dPnmPEUNg1kh5b=jDiDe+hEhwC-kraNekMLwTK+B18Dyyw@mail.gmail.com>
+	s=k20260515; t=1797979604;
+	bh=N7Y3HnGQaVKBzXpkzxX380scXPc8uC9681vmEX/7v6Y=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ouSocV9bcXC5K8Pch031Jvv//FcGHrHNQkNTPh3asx1sza3GYbHYIdbQPEMs/8Ef7
+	 fXov1RDuxgFh6gw7tWfgQ1aQ/fSQHvq29NqflC4PycthNVaUI4nDMpCydJCpa/TeeL
+	 oqVOjRqTI9K+cjeNQEnbP50HdMcgv9gzhNNykf8ymT6bA136vg4i00eD+sAPis83MI
+	 COCfk9GHPzMvf2AYtGxbz+q53yspcrOf0xth5bbMyO89lDbWcNraYr9seZ0GQ5imip
+	 OaxxVYhYAmvC6Khpij76zSST8BSlpp1l4Vn9nZt9InsXOxJxL8YF+cTIyqp+UyDLlo
+	 DpSJZcmBQ9weQ==
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c599178442fso199716866b.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:46:44 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH2kOPJ6h8L+rdanba0IlQ41rEsWBD3C/YC0EyG8ZH/pFXD1YFeteO0cNzcEwNpk/WQkp/nYzcrvfVEUVM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJmPrM1zTA0R1T8PnJfb9CFwb1D95r3d/TmoZZKOVPkHeb5uR6
+	YkvUDAAEXJg+0HJLf+FYPgjDO7ffrg1UwCMVk7T3iNykvb2r6kikrHYN20MfrMCj9ym7r7NS7OT
+	Y8o4o3099qK0bsNdVYfFD9KiZWd6KF5Y=
+X-Received: by 2002:a17:907:daa:b0:c51:f492:3396 with SMTP id
+ a640c23a62f3a-c59ea8193c2mr254547866b.19.1797979603459; Tue, 22 Dec 2026
+ 14:46:43 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,41 +59,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAAY2dPnmPEUNg1kh5b=jDiDe+hEhwC-kraNekMLwTK+B18Dyyw@mail.gmail.com>
+References: <20261222111626.216745-1-shawnq1@163.com>
+In-Reply-To: <20261222111626.216745-1-shawnq1@163.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Wed, 23 Dec 2026 07:46:31 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd8JSQkRfMNPjgD7H4oovA+z-LgJfUAGScvviULZB6yFiw@mail.gmail.com>
+X-Gm-Features: Aa3M54qLCfZTQI14-wZ8fduPuiTpzp8GaBUxc27oAcp6o_8ZsWf_Jdb2-T_UTfk
+Message-ID: <CAKYAXd8JSQkRfMNPjgD7H4oovA+z-LgJfUAGScvviULZB6yFiw@mail.gmail.com>
+Subject: Re: [PATCH v4] exfat: skip vendor extensions when freeing clusters
+To: shaos <shawnq1@163.com>
+Cc: Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, exfat@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 22, 2026 at 11:28:57AM -0600, Seth wrote:
-> Hello Nathan,
-> 
-> > .version is fully controlled by this script, which
-> > ensures .version is always just a number.
-> 
-> That's a fair point. I viewed this patch as serving two
-> purposes: handling unexpected input and defensively quoting
-> the variable expansions. Together I thought they provided
-> enough value to justify the change.
-
-I don't mind silencing static checker warnings. If the justification had
-been something like:
-
-  XYZ, a static checker, warns about variables being unquoted, which can
-  cause unexpected behavior in the general case:
-
-  <warning>
-
-  While this is not a problem in practice for this particular script
-  because .version will only contain numbers, it is simple enough to
-  silence it by quoting the variables.
-
-I would consider taking it because it is a little more honest. We have
-been getting flooded with AI assisted patches to these scripts lately
-and a lot of the justification is just bogus because they come from
-contrived scenarios that do not happen in practice. These scripts are
-not working off of arbitrary input, it is typically quite controlled.
-Otherwise we would have found these issues already, most of these
-scripts are quite old.
-
--- 
-Cheers,
-Nathan
+On Tue, Dec 22, 2026 at 8:16=E2=80=AFPM shaos <shawnq1@163.com> wrote:
+>
+> From: Shawn Shao <shawnq1@163.com>
+>
+> exfat_free_benign_secondary_clusters() interprets fields in a benign
+> secondary entry as a cluster number and size when AllocationPossible is
+> set. A malformed Vendor Extension with AllocationPossible set is also
+> classified as a benign secondary. The AllocationPossible check alone
+> cannot establish that the entry contains allocation fields: a Vendor
+> Extension payload does not describe a cluster allocation, but its fields
+> can be interpreted as a cluster and size and clear unrelated bitmap bits
+> when the entry set is removed.
+>
+> Return early for Vendor Extension entries in the cluster-freeing helper.
+> This keeps the protection at the point that interprets the allocation
+> fields and preserves the existing handling of other benign secondary
+> entries.
+>
+> Fixes: 8258ef28001a ("exfat: handle unreconized benign secondary entries"=
+)
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+Applied it to #dev.
+Thanks!
