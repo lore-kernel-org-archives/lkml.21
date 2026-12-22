@@ -1,112 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797922008;
-	b=S4YZD9mFoCn1O+pX57ou5INcT4Q07KkqrVlu+sTI69NZBij4ScizvbXRPTHPCqGKYyuJ
-	 A/P2efrjE4OMmwFR1tBkmkmKqHF+U5SdQ/muQSiZ5HqzdOfhVU2J6lkUrfB/5nUCgiToy
-	 a+CXHdb0+r4UVLgA6rZEL27FuItt2Cb/wVIlzinu2sdOWjIaBJWUs6gU8iUl/lEp4tvM0
-	 1KITfYRHqkbEmMkOLNVnpua4bJANk9sRuf45iWpsS1/43uawsHLWXOvq1cnAPOqCz6uIq
-	 WnZNhQ4ksQ24wmbbn31mbu3BdESY/zGvRT9sPXd0B+7rAh4S9MYEvegkjuAfwqCaT1Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797922008;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=oezvs69KpPzmifwoIidRQGE8hy7i0ZoYS9OObo7FBgI=;
-	b=Z9zK9k/45KgxEa06ukLYs16rdYayQqPC4v9r03v9CyNtj4uFc45AjRfY714DLuWGmUaL
-	 Am7Ng2vIICze8n/7LNVJgmVSjiMuypNgcduz0p9ZnzKgsgUEMqYZ6r/JHGloMc32JPpES
-	 ddLpMjgCR8xr0Qn0TKHhobPASO2tcvZzdw3SyKqBlUpcgDskAF6rv90eCt9rfGNLHKptt
-	 PQpNCQ+KXiIJDHzW4gZOB7hJ+iJsh3DItnwFJM9wmjRPUL8bNYt1Cr+FrgnDI9AJKdLjT
-	 1g94Az/4LKhwyT+ssl1HwhDb2argDaHCunK/bkl6DlWnjAOOyFiR7ITkYP+9FdOy6ig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kD610viV;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PK2XHjAD;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797922015;
+	b=AyBFIedrEkjcnj7iIKNMTCCsrB7sOu+AqvLMi0CLbtJNQ7qUKY3Px+Y2QAs70fqSaZCb
+	 Hd2wi/HxOtF/483kqkfRIn9TYN5xtqO7rVwszH1Gb1k5lrr4LGRSbO3WeKaiDbMKmTOmH
+	 laGOtI07JOJ/8uFE/iPKIQPgIQaBl6fxhviBcMzMRja5opmO3Wvq/2vAP+zdJ4xORrwoH
+	 layrp4rpIU6ZDVExZINeQvpqsQZW3CF8Wl3EG0OU960+9CSv4fleCsAi2OjpdzoKAmZoK
+	 bVEb3U3rlOWdLlNUnsz4JcUDzfHtYYlUMzghmQfpbVAwoJ66KeP1ud/Xai70NcU/t6Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797922015;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2MYwaaNZBZMHnFpsDWpHI26y7kzFAw0GWo5+je8oECo=;
+	b=g/9K8a4VBuS4RH38G0ujx8nEt84RPF75pLsxCeh/3W+fLNs1ZuGK18+7TN/G8dkPDnlX
+	 H6Fuj3JZgXTJngniMWvTQVvVmqVbTW7E2mqCy6TmsUhEf+5FSJ0vPRCKwZsCPepZ8H7Ck
+	 esyzy5tKc8Jmsq7O6XTy5HR2f2Fe4aKFCXFlTYqB7n+Oavk4oH5rXxwOnSv2NrMMHU2Uk
+	 0pxn6PEkh2nrAmTLH0cEGYLoClFry0GYcZNSg7Qg5a0DU+XuTJPinyv4gK8FFtuGSjSUB
+	 gJ48gvBpgbSFMDsO6BxINgjR47ALpribDoc+uyhj+kNJsy+rgK2Jbkdj08Sht3fLEXQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBDgC5bs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A24606A339;
+	Tue, 22 Dec 2026 06:46:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBDgC5bs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797922015;
+	b=18zndpOfG6yiBI0WPoNHms9VuY58IXrwavKh8w3fp17I5JLmbX8Eqq0vY0jiR7Knqgl+
+	 uZcpmct5O7bMyhbCb6XuB71k080ARPsY7U+IReCAZguRwyghIdLU5n5HVoKa9DbtV9Z1V
+	 ZyFTybWfxa4mzgs7Me650WPAG6Q85Nk/XCK3QERB1LHPN1tToA0D1q3PHGyFxXqOqZZTy
+	 fVekqmETpnaFEDyQ48Pm+2AnCjMeFYmbbEs3JnxWerhEBesgkw4ZRcgNVeE56Bb1siWDg
+	 9CHlLAHWCfMg6BpeDmEgJVgjSoL4YpdO/Nl/IN6k2aKLWAJSCtX6HVGeYu5+WrqZirQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797922015;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2MYwaaNZBZMHnFpsDWpHI26y7kzFAw0GWo5+je8oECo=;
+	b=UQtpSsFpb0lg0RFqJXhu3UpzADv0roboa1lBPypgDRnWLHfm5Y9tBKbUXNQBL4T97Ssi
+	 FJNIzMXnBRddpo/FBf3V1bMb9QLNVdJEnO04TS5iR54qhMzoYwgvEiNbYe9GngpVqqNbk
+	 Le0s1HpIinFGrU26zcNfwxnBcb1emaX8cDHgBvL7+ehkOMxM2IPvD84KLxCMGwS388wyK
+	 TFqMLG58as7AazR7JVPZWl/KZNoybxdiGOcl/KzL0OugyqoqWVcyjvdplaemHpdd+PPFY
+	 4RfWCe1wiu7clE2LUII1h6Q5DgMrQpda/cniP7mNlmynA/eru69+8vOqB2ys9d4ZxDg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF98606A33E
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:46:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EF98606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kD610viV;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PK2XHjAD
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM5VHQH1682186
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:46:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	oezvs69KpPzmifwoIidRQGE8hy7i0ZoYS9OObo7FBgI=; b=kD610viVg7/gcSBy
-	C44IJpzlD/bUn/1L63tdaLLNpDuwNeMwUzaUd9Agt/JS/5gVvNXT8lG1GF4EBu0j
-	yo17VnVC/bWRD1mNY6vs+yFupraqU5Kku8wN3Bwby7S3B5ba58IkJd3t5WTIPhoK
-	IBZlQFwWN3Fgr9Z0tYq6QqXLJB20CGmf8qB5zCrz6OaYu/qR2jRoJ6G5+UGZ7ipa
-	eTURo8uzCQN54Fm9Dhy46RGfX8vj9u5e9daFwWYlu6jEZqq7Obndm9DuqivzCwpw
-	L1p0e9B5nG9H+gXd94MWCNqOXy8+TqS7jsdX2PswLHq39EQN0EcX+DVWcVUAmAPx
-	lqnU9A==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq2wykqr0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:46:46 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8f250cd2241so327424b3a.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:46:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797922006; x=1798526806; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oezvs69KpPzmifwoIidRQGE8hy7i0ZoYS9OObo7FBgI=;
-        b=PK2XHjADVEJuCGPiQPDYY5Vzy6aBg833PQvDJjQ6wLCDo02oGgES9ZlkcdZ0llQXEB
-         76ZQKDhAmtdt2cblwu6TIEWzx7DQzMZyvd+oGhwpZcgbZKYIa+2/QB8Ayz7SI4JKrPO8
-         RyixbLg5vtR8nHXXsDRq++XPwhg0ptPOz5mDQxcsInfth6sLAxvuqKYE185quZPcHbVF
-         uK8oQZpzwBtzO3qZWaBlBC8MHuKkN8fteRNp8UnLcSJxTpgdWuyW+I+M2LcoNvt2JNGh
-         ctb1ybf9HK/uKwRxVRAxJ5COKbbFv+ULsGzAsvrsi+kZbEgMhM7c+KQ8isYQVLQN51fG
-         R29w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797922006; x=1798526806;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oezvs69KpPzmifwoIidRQGE8hy7i0ZoYS9OObo7FBgI=;
-        b=OisHw9KJMXATYkCtQ3khiqErbaTtaHr1aK3WL9Y3+UjolvLybe/14Vhw5QnoiZK15A
-         8HOwdx1B5rrvU3por3QuibxUrzN1SeVriPCmTKKTERDj9eJD8jcBeVv/4aZwDli/cQYJ
-         R07qgn3GCm3zUDXLeC2OSg2uVca5taDZjermKO3z//2+YYlO1zQoawCZdQNYRFXsGtfR
-         BN2kCOB40rAZ3boWBXWbP9MuX98AtgQuOxAXe/+BCNQUfh3tU6hK3pbHdYMmigNNCRTZ
-         R2M3DiAIj49AjL0loGkczX6NpNBB3JtZflQUSCtlmahyiEkZCnHICPHzg+yUDBcjha5s
-         fPuw==
-X-Forwarded-Encrypted: i=1; AL+hErGzt5hjY4NiXO1IxIPleWVpF6fyqXwZSjGSlkzysWPFSCXpRYBrFpXO++aRFViUNEYLM8FDIwC+d2D0wpg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgi84kWq3G9GhnGCODUh2CY8W22neln7ytg1+21CkuQwz1VZVY
-	kR5K/nNtnGrHQZepF48owa3hd5dXXwb0p1cdpV3O8vzsfhqZ4SUhrfz1CNYC+s/Nv0+lKuB/n/2
-	fVCUSG/dg5ulZ2JYzokBc70b5anDftGdQr/kzQg1KRlQaF+A2TMcUJUpr5BiCYGfmJy4=
-X-Gm-Gg: AZFdTZeWsalDp6IG48WGv8pjTfhr+Vi+g/TMUlIYdzHqwkeDMsQQ8NLkv2Zz5J1i9li
-	VYidpGWa6UIJ8oitmwcQ5LQ0jz3XnZB6XUhNLUfC0N81rCa7/KkTN0WQOE21kKXVvSnnkd/hYkc
-	z0OKgu8o750C2/c7F5DeqM2Rp0T8RAQpgQjndCUwsTM/9tuyo4/jBefm/N23V5la5V7fOEVRbPB
-	WP9tnJ6tGL06PVYVfOiiTyVufZo1MwErmLPpRWF+dYr6qNh8Q6o1p1K2QikgKysHzW0vf6pgkoj
-	m+JGG2QPXzaCHgSgiXqgKcjAvYX7mGvOwNx3bYJVTcfff9QoJuvzE2Qwk3NT7Ie/VMuxEMf9Mly
-	i+QvDStfd8CneqzWOmafGBCirtW1wONxwnULbR4DdvGOCqfAcbOob6xR5W2UM2RcsurXRNm2rk4
-	t+KAgh+nP/YAFSBQ==
-X-Received: by 2002:a17:90b:3811:b0:3bb:72b1:2444 with SMTP id 98e67ed59e1d1-3bbbbbce227mr907893a91.62.1797922005815;
-        Mon, 21 Dec 2026 22:46:45 -0800 (PST)
-X-Received: by 2002:a17:90b:3811:b0:3bb:72b1:2444 with SMTP id 98e67ed59e1d1-3bbbbbce227mr907884a91.62.1797922005337;
-        Mon, 21 Dec 2026 22:46:45 -0800 (PST)
-Received: from [192.168.0.6] ([183.82.184.176])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7aa48546sm5753469a91.0.2026.12.21.22.46.39
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 22:46:44 -0800 (PST)
-Message-ID: <c2edaa0f-543b-4d45-af4d-051f5c6d2e2a@oss.qualcomm.com>
-Date: Tue, 22 Dec 2026 12:16:38 +0530
+	by smtp.kernel.org (Postfix) with ESMTPS id 984891F000DD;
+	Tue, 22 Dec 2026 06:46:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797922015;
+	bh=2MYwaaNZBZMHnFpsDWpHI26y7kzFAw0GWo5+je8oECo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=VBDgC5bsg4l7REVA7JnFGcnz3ZLCb7ghO+LCw8kVmQNiGdzP6wn1LjRSUepCEyhqp
+	 YX1RpSh3HiQ21wqnBGnaOSn9aufmAFiwOqz8x1yKA/i9MK1LSaKA/+g/YsLP7cS4PK
+	 cs6a6DxK5TZr9X3e0OEaHQOJduKO7D9yrRKrjzjUgQurChomtLdS6OTbOozlqMf+Ln
+	 3Y53XqxTBlURMTP1sOBiv9iCzB9fLFLBvvGekcB6mtvu2lYhx/CL9rTJavm0fdb0/F
+	 UnKUdbu3NC9c/EToKFF3Tio5EQ4+XZgJ4au8Wc9pZkIrPyq3jNlCScRBbtqs5J+Qcw
+	 c51TM0ZNqRZ4A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2AA7B56643;
+	Tue, 22 Dec 2026 06:46:54 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Date: Tue, 22 Dec 2026 07:46:50 +0100
+Subject: [PATCH 1/3] dt-bindings: media: qcom: Document MSM8937 Venus
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,153 +82,156 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/4] media: iris: Tear the core down when the firmware
- does not become ready
-To: Bryan O'Donoghue <bod@nxsw.ie>, Bryan O'Donoghue <bod@kernel.org>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Stefan Schmidt <stefan.schmidt@linaro.org>,
-        Hans Verkuil <hverkuil@kernel.org>,
-        Vedang Nagar <quic_vnagar@quicinc.com>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261203-iris-core-open-error-fixes-v1-0-c932ddcee73a@oss.qualcomm.com>
- <20261203-iris-core-open-error-fixes-v1-1-c932ddcee73a@oss.qualcomm.com>
- <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
- <cbb2db67-457d-4c38-b200-b45c810d79f0@nxsw.ie>
-Content-Language: en-US
-From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
-In-Reply-To: <cbb2db67-457d-4c38-b200-b45c810d79f0@nxsw.ie>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxNyBTYWx0ZWRfX5aC1m7xUkosk
- 1gpexqW468+W4nlBXpWm04NNiOB5OHzjghRsp7b+GwxIyfDvA+YrIgbEfpUvXFbIyKJyZegt1eG
- Ncmipe/qbtTEn1o9j4HdkaI5Q9h4dwo=
-X-Proofpoint-GUID: Kl_FcyOmfwR-ntgdEuphtB0BZOi38xxc
-X-Authority-Analysis: v=2.4 cv=Wre+otfv c=1 sm=1 tr=0 ts=6b2a1cd6 cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=XMoqhDnEokvW6Sy6JsM86g==:17
- a=XJtRj4mt7WzImJDa:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EOM3JW6gwmp4ylKL19MA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxNyBTYWx0ZWRfX0jsfKwQncCuC
- B0MT/muUpeyO/TVrbo5S/fNhPq/NeoATK8PPOewh0hFnldYOc96ZJlMYV2kFQaxoriTRo/K38Zk
- eeAkgrpq57GRBNGdfp+5UFEZ6+bs5kmETq1f4S/b1gxcSg3Cu0QzBLRfJvzfbEqARvLAVJ3zyKz
- KlN78eRNBs1kkdeu5izzikasn7+R30LLLvB2DpoudrLT/siVjEZ1ChVU9ubkK2Jmnnh4ClXivhF
- E70TNJbyhy8FNsOF2cnRX3hvXKJ91e8JjsQDGskXa6/R6UB6kP1AQt7IvS2RqD4fGw6ff525O5Y
- aeUVyT4hRO/6LAGaqeBFFY4ClFb0uaHAFv8CcRdBKiXsFIiMEQ161GHyG6m0ncyVLFTpXxVlEuv
- eELfXtNSJIcys/RBXS0brr7QlWVis+CRoEYdBW/8B6HJjk5uH3Cakpsjkw5RXP+ZPii68i34eNF
- /X58Icj8k/5L9Ec0gxQ==
-X-Proofpoint-ORIG-GUID: Kl_FcyOmfwR-ntgdEuphtB0BZOi38xxc
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_02,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 clxscore=1015 suspectscore=0 spamscore=0
- priorityscore=1501 phishscore=0 adultscore=0 bulkscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220017
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-b4-msm8937-venus-v1-1-269c86b48b28@proton.me>
+References: <20261222-b4-msm8937-venus-v1-0-269c86b48b28@proton.me>
+In-Reply-To: <20261222-b4-msm8937-venus-v1-0-269c86b48b28@proton.me>
+To: Bryan O'Donoghue <bod@kernel.org>, 
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797922010; l=3322;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=q4zPEnR3rOVxnStObGuPoud5CaSZxn464j9myfbsRHM=;
+ b=6Jp9cJwPwmtIxDTUqxNTt+VBq3mIg4OzZn15RPXQiEtD2af/Zb0qVp2lMcdbVpLwLOrXn+fsc
+ uFa0lphyS7wAmHUDjavvWZVn/nZHLyKvAl8Gb9KNPJ8XOYml8AX3Rpm
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
+Content-Transfer-Encoding: 7bit
 
-On 12/11/2026 5:56 AM, Bryan O'Donoghue wrote:
-> On 11/12/2026 00:18, Bryan O'Donoghue wrote:
->> On 11/12/2026 00:13, Bryan O'Donoghue wrote:
->>> BTW it looks extremely dodgy to unlock the mutex resume and get lock the
->>> mutex and then deinit.
->>
->> Ah I mean this has to be wrong
->>
->> {
->>          int ret;
->>
->>          ret = pm_runtime_resume_and_get(core->dev);
->>
->>          mutex_lock(&core->lock);
->>          if (core->state != IRIS_CORE_DEINIT) {
->>                  iris_fw_unload(core);
->>
->>                  if (!ret)
->>                          iris_vpu_power_off(core);
->>
->>                  iris_hfi_queues_deinit(core);
->>                  core->state = IRIS_CORE_DEINIT;
->>          }
->>          mutex_unlock(&core->lock);
->>
->>          if (!ret)
->>                  pm_runtime_put_sync(core->dev);
->> }
->>
->> static int iris_wait_for_system_response(struct iris_core *core)
->> {
->>          int ret;
->>
->>          if (core->state == IRIS_CORE_ERROR)
->>                  return -EIO;
->>
->>          ret = wait_for_completion_timeout(&core->core_init_done,
->>
->> msecs_to_jiffies(HW_RESPONSE_TIMEOUT_VALUE));
->>          if (!ret) {
->>                  core->state = IRIS_CORE_ERROR;
->>                  return -ETIMEDOUT;
->>          }
->>
->>          return 0;
->> }
->>
->> struct iris_core {
->>          enum iris_core_state                    state;
->> <snip>
->>          struct mutex                            lock; /* lock for core 
->> related operations */
->> };
->>
->> So... is core->state, the literal state variable for the whole core 
->> protected by this mutex or not ?
->>
->> This code looks pretty racy to me right now.
->>
->> ---
->> bod
-> 
-> There should be _one_ state transition function whose job it is in life 
-> is to own the state transition and it should _require_ holding the lock.
-> 
-> I realising I'm ranting but nonetheless we have
-> 
-> - mutex_unlock(&core->mutex);
-> - wait_for_system_response()
->    modifies the state for the system, no locking
-> - deinit();
->    Takes the lock again, modifies the state
-> 
-> ?
-> 
-> I realise its not specifically the bug you're fixing but it highlights 
-> some pretty broken locking here, your patch highlights it.
-> 
-> ---
-> bod
+From: Devon Openheim <devopenm@proton.me>
 
-Yes, iris_core_deinit() unloads firmware, powers the VPU off and frees
-the queues. That is intent, so next open starts clean. I will reword
-commit message to say it in v2.
+Add a device tree binding schema for the Venus video encode and decode
+accelerator on Qualcomm MSM8937, modeled on qcom,msm8939-venus.yaml with
+4 clocks (core, iface, bus, vcodec0_core), 2 power domains (venus,
+vcodec0), iommus, memory-region, operating-points-v2, and optional
+interconnects.
 
-The unlock before wait is needed, as firmware response is handled in IRQ
-thread which takes core->lock. The resume before lock in deinit is
-needed too, as runtime PM callbacks take core->lock. That order is
-already in iris_core_deinit(), this patch only calls it from one more place.
-
-Good point on core->lock and core->state, a proper look of what they
-protect would help. Vishnu's unbind and IRQ series are already touching
-them, so it may be best to do that as separate series once those are in.
-
+Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
-Gourav
+ .../bindings/media/qcom,msm8937-venus.yaml         | 101 +++++++++++++++++++++
+ 1 file changed, 101 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/media/qcom,msm8937-venus.yaml b/Documentation/devicetree/bindings/media/qcom,msm8937-venus.yaml
+new file mode 100644
+index 000000000..18fd77d86
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/qcom,msm8937-venus.yaml
+@@ -0,0 +1,101 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/qcom,msm8937-venus.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm MSM8937 Venus video encode and decode accelerators
++
++maintainers:
++  - Devon Openheim <devopenm@proton.me>
++
++description:
++  The Venus IP is a video encode and decode accelerator present
++  on Qualcomm platforms.
++
++allOf:
++  - $ref: qcom,venus-common.yaml#
++
++properties:
++  compatible:
++    const: qcom,msm8937-venus
++
++  power-domains:
++    maxItems: 2
++
++  power-domain-names:
++    items:
++      - const: venus
++      - const: vcodec0
++
++  clocks:
++    maxItems: 4
++
++  clock-names:
++    items:
++      - const: core
++      - const: iface
++      - const: bus
++      - const: vcodec0_core
++
++  iommus:
++    maxItems: 1
++
++  interconnects:
++    maxItems: 2
++
++  interconnect-names:
++    items:
++      - const: video-mem
++      - const: cpu-cfg
++
++  operating-points-v2: true
++
++  opp-table:
++    type: object
++
++required:
++  - compatible
++  - iommus
++  - power-domain-names
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/qcom,gcc-msm8917.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    video-codec@1d00000 {
++        compatible = "qcom,msm8937-venus";
++        reg = <0x01d00000 0xff000>;
++        interrupts = <GIC_SPI 44 IRQ_TYPE_LEVEL_HIGH>;
++        clocks = <&gcc GCC_VENUS0_VCODEC0_CLK>,
++                 <&gcc GCC_VENUS0_AHB_CLK>,
++                 <&gcc GCC_VENUS0_AXI_CLK>,
++                 <&gcc GCC_VENUS0_CORE0_VCODEC0_CLK>;
++        clock-names = "core",
++                      "iface",
++                      "bus",
++                      "vcodec0_core";
++        power-domains = <&gcc VENUS_GDSC>,
++                        <&gcc VENUS_CORE0_GDSC>;
++        power-domain-names = "venus", "vcodec0";
++        iommus = <&apps_iommu 0x16>;
++        memory-region = <&venus_mem>;
++        operating-points-v2 = <&venus_opp_table>;
++
++        venus_opp_table: opp-table {
++            compatible = "operating-points-v2";
++
++            opp-166150000 {
++                opp-hz = /bits/ 64 <166150000>;
++                required-opps = <&rpmpd_opp_min_svs>;
++            };
++
++            opp-360000000 {
++                opp-hz = /bits/ 64 <360000000>;
++                required-opps = <&rpmpd_opp_turbo>;
++            };
++        };
++    };
+
+-- 
+2.56.1
+
 
