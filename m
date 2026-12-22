@@ -1,52 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797929545;
-	b=QYcJ3hovCRSMAP/rJWbIELybnxcx7pSX6mwbUwO6vVv1THkVUGp1wEz/WELYNx0yAF/L
-	 JE8PkD6kpKU1kq6uLLIz1do5wzHQfAcNgOTKECHheMcsSW0TYpdFWAQ9VxnPM2j1pHFx6
-	 S04yoZ9GMYDAud/etNxGPBvtvuc0jYl+TeNYQmvmo2R4ANw21LT+FpQK/tHh5IUdUc9O5
-	 V0BmdUDnw/p8bYCKwdanOPG0Mhw5U2fghYPv0YAth4stEFBk7Zv/f5+9+yl95YxUOodsW
-	 qkHHA3Lz+QBMN9mU/IMI3HdslhsHsFW2R+wM2eFfxoyRTosmx4bOVr/sDhtecRcpgrw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797929545;
-	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
-	 Subject:X-Mailer:References:In-Reply-To:X-ZohoMailClient;
-	bh=x+yvyhT8eIrZ7RwsqZ7ll7ZCLZsY8Q9MvAAnIFPp6p4=;
-	b=K7oP3FzSgNT3H5+6OngMQxe6PzhYAytG7dIUJTiJlUPjFAOjU0XGjDUUOJXE8IFqePvX
-	 9RPFLMiB0X1BLFftWK91caYIiKAqLwPIhJsBDNJkXWOEXrmEsubD03+O3PGnuX+kB+gIp
-	 qGgG4zmBhBqIhVidcGpjmd1HxQDvHu1nt7m2i3QNRvFOJLwqZzjRpooPWMSwu44ADPdu2
-	 yjHYzbT9JGmAFJntUOoOFXSz8kTwpwa8tymP5bPoCWzFsKbHtvqTDNcFhLsAhatb4BVt6
-	 uzc4JMoTgd8sIf68mZjiP2ABoz/G7dbk2xXDGTRH0yqcuMgv6qhjBM7CKSp71FT6JJg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pigmoral.tech;
-	spf=pass smtp.mailfrom=pigmoral.tech;
-	dkim=pass header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=YL6s9Wdv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797929722;
+	b=xaJoHf1Iv3gAKqxM/K07UaMDjcacPsnRnl94wumA5G7TJLIl8fBNCH1e2wDRsYJO/cdu
+	 4j8yZYMNtos4RJ6taz2i4CMRfRot6O/T5gSRvJmXWdcZg7vq3lUbV2MfGHNVHLwE0+l38
+	 CrgYFwg40XseKMof449VcULsGt2iRikfD6lkAbbeKfDH8/sVye8YdtxbH9SpsCJTxoRy7
+	 rT8Hd9BXJZ4rih+4+mNR+/Qztm/7yu4ADk5QDuNt7zpYuwHpg+5cozOGmn3BVw1f5ftrp
+	 KMUCuCBKmARncli0vLguui9kygDeV6jrxVSr75E18Vooct4lU8GdH1XJq8ZBmWSGrqg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797929722;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ig5sEc0g0EhVgdV1d8TcN+igdhHHy8yslyBrhzSztbU=;
+	b=MhX37aDEjMybLj0qYoWAYrG57n6vGFIDfF3j3WER3g3wnGyLO9FeCGSUPvyVjl+W8NYK
+	 GMv42tqnWXuvOzAjYny348LDGet4HZe8VaZgrISAgm2Aaj1xwc8nIFEUQOok859BkyL06
+	 Bylz1P4SiGucyMcxOr3B3NzB71KxlSOaMj+8pQrPCNikDZ5Ba/eoPph6QEDFshm5bQqKg
+	 5buM/q8Wh726jfa4UjkFibLxWG6LvLED5yf/+K1wY/e26g9ph0ArU/MHvhy0+V1tUNOhf
+	 SUxWC1CGmv6iuLBxvskuMj82EcDwrOcX6lm/5i1A+DIv209fgz74z7FtIsZbvCkiNpA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="H/jB4czQ";
+	arc=none smtp.remote-ip=91.218.175.14
+Received: from mta0.migadu.com (out-14.mta0.migadu.com [91.218.175.14])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A3A4606A333;
-	Tue, 22 Dec 2026 08:52:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A3A4606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pigmoral.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pigmoral.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E925606A334
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:55:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E925606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=YL6s9Wdv
-ARC-Seal: i=1; a=rsa-sha256; t=1797929515; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=ZyCpotvC7Ld2F408dj2Yhqu/ViAa+pP+8AV98DKxrb7BmuGYBzUrE0e9OtPmA+uQ2CVkRVKaXT62Z4B3TO1z1cR7es+rCIR1DQM2g1VJK5Lk/UXPrRSZ6ihZLUYby+xKwSKtyX4f+AXe/y/kRoA4X2peWIEfjivclR8K4QKzah4=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797929515; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=x+yvyhT8eIrZ7RwsqZ7ll7ZCLZsY8Q9MvAAnIFPp6p4=; 
-	b=GNxMz/CbiYsM8K6K0MvQeb68U3jvJ7d6qpqJZrTAnptjw77ZzMYnVlJZ0XAl4MG5ouzuANSXnInfqk4tjhgAe7nbZGVrBxbnFRm5trl7+p7BFPVIeOkOXcjKcEtg+cCZOvjb7UpVZW7dab9ga/43ecDNuBQ0QCtoIXrhWEXEVv4=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=pigmoral.tech;
-	spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
-	dmarc=pass header.from=<junhui.liu@pigmoral.tech>
-DKIM-Signature: a=rsa-sha256; b=YL6s9WdvOLYV2dyVZQIDvPOVvKNQpTgrOH21m0Aj0cxFsosCZ50SVxrgx9TauJrdvMnOMwq6L56VfcBJhYSzQADoCfkd4kmtSWnu/5MVuK9atab87NaUaw0jxN6UWsGA0UAgU5BhwGxnfonHabvCaGNVc7JrXcGfDmVwZTSCtBs=; c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1; bh=x+yvyhT8eIrZ7RwsqZ7ll7ZCLZsY8Q9MvAAnIFPp6p4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797929513838370.46363781947775;
-	Tue, 22 Dec 2026 00:51:53 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=H/jB4czQ
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=+k2TeY09NGpuauTd3dDOj6SwHsj9qa6KFw6Qq5B8O6s=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797929719; v=1; x=1798534519;
+ b=H/jB4czQ+aLRCfblPR7uG/niQJtSDwhr2RgiUSCZpjRVVaM6IuVbqBGcQ2pPbmHRxPlrPsZ7
+ ChrA4Lb6ngJQpsEmoJNiaSLFTtZ+GXBJUrGjgRkBdr5KEAsRkiNlVpcvnYW+v2VPkTsyXr09lgZ
+ 9hs0a22MPYbSQ4T91jDEjzLY=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f40ea4b5b7cb7ed2;
+	Tue, 22 Dec 2026 08:55:14 +0000
+X-Mizu-Trace-ID: f40ea4b5b7cb7ed2
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <49c32a27-5bc5-4ec3-af9e-3aaf9eb71f0b@linux.dev>
+Date: Tue, 22 Dec 2026 16:55:02 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,149 +57,172 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 16:51:46 +0800
-Message-Id: <DNR4TGXE1NZ7.WR72U65FO9I4@pigmoral.tech>
-From: "Junhui Liu" <junhui.liu@pigmoral.tech>
-To: "Han Gao" <rabenda.cn@gmail.com>, "Guodong Xu"
- <guodong.xu@oss.qualcomm.com>
-Cc: "Yixun Lan" <dlan@kernel.org>, "Junhui Liu" <junhui.liu@pigmoral.tech>,
- "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
- <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Paul Walmsley"
- <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert Ou"
- <aou@eecs.berkeley.edu>, "Troy Mitchell"
- <troy.mitchell@linux.spacemit.com>, "Alexandre Ghiti" <alex@ghiti.fr>,
- "Anup Patel" <anup@brainfault.org>, "Inochi Amaoto" <inochiama@gmail.com>,
- <devicetree@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
- <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>, "Guodong Xu"
- <guodong.xu@linux.dev>
-Subject: Re: [PATCH v2] riscv: dts: spacemit: k3: Mark the ACLINT SSWI and
- MSWI nodes as reserved
-X-Mailer: aerc 0.22.0
-References: <20261220-k3-dts-sswi-disable-v2-1-cbae055bbde6@oss.qualcomm.com> <20261221150835.1678794-1-rabenda.cn@gmail.com>
-In-Reply-To: <20261221150835.1678794-1-rabenda.cn@gmail.com>
-X-ZohoMailClient: External
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: hongfu.li@linux.dev, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>,
+ "Gregory Price (Meta)" <gourry@gourry.net>, Dave Airlie
+ <airlied@redhat.com>, dri-devel@lists.freedesktop.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ iommu@lists.linux.dev, linux-mm@kvack.org, kexec@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Hongfu Li <lihongfu@kylinos.cn>,
+ Luca Boccassi <luca.boccassi@gmail.com>, jackyli@google.com
+Subject: Re: [PATCH 0/3] iommufd: charge memfd folios to the mapping owner's
+ cgroups
+To: Ackerley Tng <ackerleytng@google.com>, Mike Rapoport <rppt@kernel.org>,
+ "David Hildenbrand (Arm)" <david@kernel.org>
+References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
+ <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
+ <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
+ <31673a10-a223-40c4-8800-fa4ffaca0741@kernel.org>
+ <ayPy3eSzEWcAfZCw@kernel.org>
+ <CAEvNRgF_rv2-bd2fQK7a+UP+fp60tqCOHFP=9E+KvkdKwD4wqQ@mail.gmail.com>
+From: Hongfu Li <hongfu.li@linux.dev>
+In-Reply-To: <CAEvNRgF_rv2-bd2fQK7a+UP+fp60tqCOHFP=9E+KvkdKwD4wqQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Hi Han,
 
-On Mon Dec 21, 2026 at 11:08 PM CST, Han Gao wrote:
-> On Sun, 20 Dec 2026 07:22:16 -0500 Guodong Xu <guodong.xu@oss.qualcomm.co=
-m> wrote:
+在 12/18/26 00:12, Ackerley Tng 写道:
+> Mike Rapoport <rppt@kernel.org> writes:
 >
->> The K3 has two IPI devices in each of S-mode and M-mode: the IMSIC, and
->> the ACLINT SSWI or MSWI [1].
->>=20
->> In S-mode the kernel uses the one whose node comes first in k3.dtsi.
->> Today that is the IMSIC, and with the SSWI driver built in
->> (CONFIG_ACLINT_SSWI=3Dy) the SSWI probe fails on each boot:
->>=20
->> [    0.000000] riscv-imsic: interrupt-controller@e0400000: providing IPI=
-s using interrupt 1
->> [    0.000000] irq_aclint_sswi: unable to create muxed IPIs
->> [    0.000000] OF: of_irq_init: Failed to init /soc/interrupt-controller=
-@f181c000 ((____ptrval____)), parent (____ptrval____)
->>=20
->> With the two nodes swapped the IMSIC fails to initialize instead, and
->> the devices behind it get no interrupt.
->>=20
->> The IMSIC is the IPI device of the ratified AIA specification; the
->> ACLINT SSWI specification was never ratified [2].
->>=20
->> In M-mode the firmware uses the IMSIC: U-Boot sets the mimsic and
->> maplic nodes to "okay" for OpenSBI [3], and with both the IMSIC and the
->> MSWI enabled OpenSBI reports [4]:
->>=20
->>   Platform IPI Device         : aia-imsic
->>=20
->> Mark the SSWI and MSWI nodes as reserved, so that the IMSIC is the IPI
->> device in both modes. The MTIMER node is not changed.
+>> On Thu, Dec 17, 2026 at 10:33:28AM +0100, David Hildenbrand (Arm) wrote:
+>>> On 12/17/26 09:36, Hongfu Li wrote:
+>>>> 在 12/17/26 16:05, David Hildenbrand (Arm) 写道:
+>>>>> On 12/15/26 11:29, Hongfu Li wrote:
+>>>>>> A memfd mapped with IOMMU_IOAS_MAP_FILE remains unpopulated when its
+>>>>>> IOAS has no iommu_domain attached. An IOAS that only serves emulated-IOMMU
+>>>>>> devices, such as an mdev, has no such domain, so the first access can come
+>>>>>> from a kernel thread instead, for example vfio_dma_rw() in the i915 GVT-g
+>>>>>> worker.
+>>>>>>
+>>>>>> memfd_alloc_folio() then allocates the missing folios, and the hugetlb
+>>>>>> reservation and folio charges resolve their target cgroups from
+>>>>>> current->mm. For a kernel thread current->mm is NULL, so the memcg charge
+>>>>>> lands in root_mem_cgroup and the hugetlb cgroup charge in the worker's own
+>>>>>> hugetlb cgroup (usually root), instead of the mapping owner's cgroups. A
+>>>>>> process confined to a hugetlb or memory cgroup can then bypass
+>>>>>> hugetlb.<size>.rsvd.max, hugetlb.<size>.max and memory.max.
+>>>>>>
+>>>>>> The series makes the folio charges use the mm that owns the mapping:
+>>>>> Is that only a hugetlb problem or also an ordinary memfd->shmem problem?
+>>>> It is also an ordinary shmem memfd problem. Patch 1 handles the hugetlb
+>>>> case, and patch 2 handles the shmem memfd case.
+>>> Ah, I missed that piece, thanks.
+>>>
+>>>>> Charging to the owner is just like what we do during ordinary GUP, right?
+>>>> Yes, charging to the owner is what ordinary GUP/faults do: when a
+>>>> fault or GUP faults in a page for an mm, the charge is resolved from that
+>>>> mm (vma->vm_mm / mm->owner), not from the task that triggers it.
+>>>>
+>>>> The memfd folios are populated without going through a VMA fault, so the
+>>>> series uses the mapping owner's mm recorded in iopt_pages->source_mm:
+>>>> patch 1 passes it down for the hugetlb charge, and patch 2 sets the active
+>>>> memcg to the memcg of its owner for the shmem charge.
+>>> Ok, so the general idea of not charging the caller makes sense to me.
+>>>
+>>> ... but passing in an MM to memfd_pin_folios for charging purposes? That looks a
+>>> bit odd to me. Why not pass in a memcg?
+>>>
+>>> But I also wonder: shouldn't we have a different mechanism to set/remember who
+>>> the memcg of a memfd is?
+>> It gets even more interested if memfd is sent with SCM_RIGHTS. The memcg
+>> charge remains behind which is an issue for systemd's fdstore AFAIU.
+>> Adding Luca as well.
+>>
+> +1 Google does have this issue too, in the context of guest_memfd (or
+> guest memory in general).
 >
-> Out of curiosity, why can't OpenSBI handle this dynamically via FDT fixup=
- by
-> marking it as reserved?
+>>> I have the faint recollection that this was raised before by Ackerley regarding
+>>> guest_memfd. Let me CC him if he remembers what I have in mind.
+>>>
+> Yes, thanks for reaching out! Jacky and I raised a subset of this
+> issue.
+>
+> == How we had this issue with guest_memfd
+>
+> * guest_memfd is used for guest (VM) memory
+> * We want allocations to be charged to the guest's memcg instead of the
+>    VMM's memcg
+> * We initially did the allocations in thread configured with the guest
+>    memcg, only to find that it still gets charged to the thread group
+>    leader's memcg (in our case the VMM's memcg)
+> * Why: all threads share the same mm, filemap_get_folio() charges
+>    current->mm's memcg, which is the VMM's memcg
+>
+> == Why I think this issue exists
+>
+> I agree with David, I think memfd_pin_folios()'s oddness begins with
+> mem_cgroup_charge(), which accepts mm instead of the memcg directly.
+>
+> This nudges callers to make allocations in the entire thread group to go
+> to the thread leader's memcg. filemap_get_folio() also got nudged to do
+> charge to the thread leader's memcg. guest_memfd uses
+> filemap_get_folio() so gmem also charges the thread leader's memcg.
+>
+> set_active_memcg() could be a workaround but that seems awkward.
+> (Looking at get_mem_cgroup_from_mm(), maybe the part that considers the
+> active memcg should be refactored out of get_mem_cgroup_from_mm().)
+>
+> For shmem, is charging the thread leader and ignoring the configured
+> memcg a bug or feature? Now that shmem has already been charging the
+> thread leader, is changing that okay or is it a userspace breaking
+> change?
+>
+> == Sending fds is a problem for us too
+>
+> We have exactly the issue wrt sent fds that Mike raised. Continuing the
+> scenario from above, we always want the guest to be charged for the
+> allocations even if the other process (a little like virtio-vsock),
+> touches the memory first.
+>
+> I think for IOMMU_IOAS_MAP_FILE it is a bit more obvious that the file
+> being mapped by IOMMU_IOAS_MAP_FILE doesn't really belong to the
+> mapper. When the fd is sent, it isn't that clear to the kernel who the
+> owner is.
+>
+> == Fixing this...
+>
+> I would prefer all fds (memfd, tmpfs, HugeTLB, guest_memfd, etc), to
+> have the same way to handle this charging.
+>
+> Jacky (IIRC) had the idea of storing the memcg at fd creation time.
+>
+> When this was discussed at the guest_memfd biweekly, David raised the
+> issue that if we were to track the memcg, there will be extra complexity
+> since coming from memcg offlining.
 
-I've not checked the OpenSBI code yet, but even if OpenSBI does this, users
-may provide a separate FDT for the kernel rather than reuse the one passed
-by OpenSBI. And U-Boot may not apply the same fixup to the kernel's FDT.
+Hi Ackerley,
 
+Thanks for the detailed explanation.
+
+Are you, or Jacky, already working on a fix for this issue? Or perhaps
+you already have a better approach in mind. If so, I'd be happy to drop
+my patch series and let you take this forward, so we don't duplicate
+effort.
+
+>>> --
+>>> Cheers,
+>>>
+>>> David
+>> --
+>> Sincerely yours,
+>> Mike.
+
+-- 
 Best regards,
-Junhui Liu
-
->
->>=20
->> Suggested-by: Yixun Lan <dlan@kernel.org>
->> Link: https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e14@pig=
-moral.tech [1]
->> Link: https://lore.kernel.org/r/CAAhSdy3Rmhhv5uzOzCT_B3EzQiXgV1FejZQbc5s=
-LpwwFOXd5cg@mail.gmail.com [2]
->> Link: https://patch.msgid.link/20261116102653.36927-2-e@freeshell.de [3]
->> Link: https://lore.kernel.org/r/DNIWWR161JUA.3ERM361S3S0A8@pigmoral.tech=
- [4]
->> Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
->> ---
->> Anup gave the same advice on Inochi's RFC for a priority among the IPI
->> devices [5]: for IMSIC based IPIs, disable the ACLINT SSWI node.
->>=20
->> The MSWI part is not tested on my boards: they run the vendor firmware,
->> which has its own device tree. It relies on Junhui's test [4].
->>=20
->> [5] https://lore.kernel.org/r/CAAhSdy3LxD2-yuvRfbuRxyZdYLQe74PjDi5yDqLpL=
-MdFFq2-KA@mail.gmail.com
->> ---
->> Changes in v2:
->> - Drop the RFC tag.
->> - Use status =3D "reserved" and add a comment (Yixun).
->> - Mark aclint_mswi as reserved too (Yixun, Junhui).
->> - Commit message: updated to state that the node order decides which
->>   device provides the IPIs. In v1 I mentioned an access fault with
->>   irqchip.riscv_imsic_noipi, but it came from the vendor firmware and
->>   is gone since v4.0.7 (Junhui).
->> - Link to v1: https://patch.msgid.link/20261204-k3-dts-sswi-disable-v1-1=
--a852d915128f@oss.qualcomm.com
->> ---
->>  arch/riscv/boot/dts/spacemit/k3.dtsi | 4 ++++
->>  1 file changed, 4 insertions(+)
->>=20
->> diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/=
-spacemit/k3.dtsi
->> index e89d2cc5ca8cc..93e10c15a6cba 100644
->> --- a/arch/riscv/boot/dts/spacemit/k3.dtsi
->> +++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
->> @@ -1474,6 +1474,8 @@ aclint_mswi: interrupt-controller@f1810000 {
->>  					      <&cpu2_intc 3>, <&cpu3_intc 3>,
->>  					      <&cpu4_intc 3>, <&cpu5_intc 3>,
->>  					      <&cpu6_intc 3>, <&cpu7_intc 3>;
->> +			/* Not used: the M-mode IMSIC provides the IPIs */
->> +			status =3D "reserved";
->>  		};
->> =20
->>  		aclint_mtimer: timer@f1814000 {
->> @@ -1495,6 +1497,8 @@ aclint_sswi: interrupt-controller@f181c000 {
->>  					      <&cpu2_intc 1>, <&cpu3_intc 1>,
->>  					      <&cpu4_intc 1>, <&cpu5_intc 1>,
->>  					      <&cpu6_intc 1>, <&cpu7_intc 1>;
->> +			/* Not used: the IMSIC provides the IPIs */
->> +			status =3D "reserved";
->>  		};
->>  	};
->>  };
->>=20
->> ---
->> base-commit: 9606889b9da76bfb92eb711088e0b26902b72bdf
->> change-id: 20261204-k3-dts-sswi-disable-ee9df877e306
->>=20
->> Best regards,
->> -- =20
->> Guodong Xu <guodong.xu@oss.qualcomm.com>
->>=20
->>=20
->> _______________________________________________
->> linux-riscv mailing list
->> linux-riscv@lists.infradead.org
->> http://lists.infradead.org/mailman/listinfo/linux-riscv
->>=20
->
-> Sent using hkml (https://github.com/sjp38/hackermail)
+Hongfu
 
