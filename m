@@ -1,46 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797942755;
-	b=S8TJTfI7AbK+m8ICxQKPqXhUvQjPBLuJKPWSbsPiMgxIdnectR++kMOaGiDWytBtEyjt
-	 VeWLnj7YgRnDc4xO7iC5gz2LzYVNckrOuQ8lUE8yt0wrY6PvQTkywq1kJCkS71xV64itX
-	 82WAVY4VJQFv9qfga7lFtD8RdP/VHfl2msoRRDcASNq0SjNh4RW780KNE4O0kc/OBBLgD
-	 PdQyIhbr3Nihpp6Q+8y2+S8NsNywpwfkkeDxXNYCneAohgaOBCFBL2JEguI0Jge7uEpra
-	 CDB4OMi8GGaHJIDJL1KsDPB4xSeqghpkNGNJHGb5D5lzFEXtNPVtJyEkdHylHcWChDg==
+	b=tNhNvxsvS3VXeyLL9yBxb5OPAe6XUFq0kAaN7kvjt5+uDjqvujFZwHO+8AP2lDDlKIhp
+	 7DJMko+Yy2dQVZj0yvCGFi1GyuyWZSiSLdTbX3B1JMkMLUR84veMvGH7nBQaP9UKDb54f
+	 dv2Bv10dwLIMPvC8vd8VCyrL6JS02DsAilFOQxPWTrlgmim5UVhO6NZieFxNbK4uDPmS8
+	 XRrLhLns6hAAV5LsVMmx6Kkv7wbbHMhyXRI3s7OCANrm1jUc2oCwfGYnBqlA1F2e2ydKg
+	 +/iEAd2j6au5/Vpm32OFK6UQ1h4rLgBJRAn8Ffv2rbCy5lDajf3CqsRHMbXfrkISmBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797942755;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=Jq9soo6v7VPC2W88I/VXJ0A1RgE2qLlxJpXtefoUyvY=;
-	b=NUEr0Lhl+oM7E+Qe51/clBjTQLpWABHatY4kLFl0h0YLM66jYEDF8WKCYmHUu3brvrfM
-	 qDX1uL2i+m/tEtuzlw9MisJHT7a06nv1MXmOaybVnSjK6oq4AD1Mh30Y7mhhCV4jWofW9
-	 w7T0Tdi4pihjjlmyNQ27erlE24kXls3WSxMcJJ1IGq/2Tt06y4ud0SdZNOVeovA0Cw8Qp
-	 //Nnz8xuqNhp3HLRTtYrrZyS+tA55wURyIxstvcP1Kf+wjG+VlkioOwXBPKKTCpgAmQ2s
-	 Fk2jK/4bBBXbQx9j4VrJlKG02dmbpLyP3GJXA+7iLomHxvyu8cfTTZFX7SehyId+RBQ==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=yabVprym/G9Yf1jyicgm6Q93vxwQK3hhOdJArxgZNCo=;
+	b=LlEHrp4TBmvj3FsBNe5v0/toVDixIDX2S/rDk5ZL+8OyItscFgfOC0X+b0E4s+OuJOFd
+	 hRdhrWUrxtBnndWYjs9f0VT6FVrvgwsQWHWMlS3gHbhISS86d0oYa0VpJDbBZc1ruXXM6
+	 yruOtuXkcIajm1KhXjUvbmtPn69ZqVNJv3Sea898zEIXpp9/cIA/kUbsTTCNUZqy+VLoH
+	 RkLywS3BS2Q5Rt39Dqj/zHIhKRaMh08SLoWhfizGn6NsIDZ8W9kRiA78wXjH1nKFAX2ln
+	 WO0T9wN+RMPelK+FdD1krbJ16kDkjhI4f2r4NGW8Ot6U0fLX2Qp81cRHFZqrBF/kAYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.ustc.edu.cn;
 	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=uzMaKY7E;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Chz2URc4;
 	arc=none smtp.remote-ip=202.38.64.46
 Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E3D8A606A333;
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E3DE4606A336;
 	Tue, 22 Dec 2026 12:32:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3D8A606A333
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3DE4606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=uzMaKY7E
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Chz2URc4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=Jq9soo6v7VPC2W88I/VXJ0A1RgE2qLlxJp
-	XtefoUyvY=; b=uzMaKY7ER3bLWJ5cJlj1dzMU/90QtXH/Z3CFa5I2JeQDRF1asM
-	j2B+bv9IyOlGJVTKnH80GnSmLzOuDfI15H/KneumQGnsb4TLp1p5t1j6ofijug7E
-	+2RNdv7yci4rLEuFvdijKqA1E/53W/WS0e+XgOAmNbRiv3DzXJtngdEAE=
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=yabVprym/G
+	9Yf1jyicgm6Q93vxwQK3hhOdJArxgZNCo=; b=Chz2URc4KyQnQpzJyN4JOYmPg7
+	L9YNm2+DeeDFalEOQv/kJxiLc4XqYh8UIksGKy5S4HlUVvn4F/5W0zdW0vdfJsm7
+	kNUCBSHoWpCo5gzosoftW/I9MlUdbTOho+SEl9DMaUuE01tAzlmmdcOa0XpFlnQP
+	TQuBKMzEAwHzRFCaY=
 Received: from xuqianhui.ustc.edu.cn (unknown [114.214.182.109])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgA3w0fNbSprd9GLAQ--.65S5;
-	Tue, 22 Dec 2026 20:32:16 +0800 (CST)
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgA3w0fNbSprd9GLAQ--.65S2;
+	Tue, 22 Dec 2026 20:32:13 +0800 (CST)
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 To: broonie@kernel.org
 Cc: marco_giunta@outlook.it,
@@ -53,12 +52,10 @@ Cc: marco_giunta@outlook.it,
 	linux-sound@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 03/11] ASoC: codecs: aw88461: support boards without an RSTN line
-Date: Tue, 22 Dec 2026 20:32:05 +0800
-Message-ID: <20261222123213.1311302-4-xiaqinghuan@mail.ustc.edu.cn>
+Subject: [PATCH v3 00/11] ASoC: aw88461: fixes and cleanups on top of the applied series
+Date: Tue, 22 Dec 2026 20:32:02 +0800
+Message-ID: <20261222123213.1311302-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222123213.1311302-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261222123213.1311302-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,138 +66,75 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgA3w0fNbSprd9GLAQ--.65S5
-X-Coremail-Antispam: 1UD129KBjvJXoWxCryUXw4rCF4kCw1rXF4xJFb_yoWrurWkpr
-	13GFn0kFyqgr45ZrW5tF4xAa4FyrWftFWruFZ7Ww1UA3Z8XrZ0yFW5KayjqrW3Cr97KFyY
-	qF43W3yruF4jyr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPGb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUWwA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv
-	6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c
-	02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE
-	4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7
-	CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l
-	x2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14
-	v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IY
-	x2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87
-	Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIF
-	yTuYvjxU2TKZDUUUU
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sptqZQbQAosZ
+X-CM-TRANSID:3pYKCgA3w0fNbSprd9GLAQ--.65S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxJFy7AFykJFWkuFyktFyrZwb_yoW5GrWUpF
+	s8Was8tF4qgas8Ars5Aw18Aa40vrWxtan8Zr1kJ34fA3WYgay0kFs8Ka1rJFy3Crn2k345
+	uFsFgr95ZF4YyFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvCb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY
+	04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r
+	1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CE
+	b7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0x
+	vE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAI
+	cVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kf
+	nxnUUI43ZEXa7IU56yI5UUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sptqZQbQAlsU
 
-RSTN can be tied high on a board, in which case there is no reset GPIO to
-request.  Take the GPIO as optional, and skip the reset pulse in the probe
-path when the line is absent; without that guard the probe would sleep
-through a pulse that never happens for every amplifier on such a board.
-The fault bits of SYSST are sticky in the chip: with a reset line pulse
-it, and without one still replay the ACF register sequence, which starts
-with the chip's software reset, restoring the I2S format computed in
-hw_params() because a reset drops it.  Parking the amplifier on a fault
-stays as before.
+Board test: same tree and .config as the running kernel, booted from RAM
+so nothing is written to storage.  Both amplifiers probe, and with no
+dvdd-supply node the log says "supply dvdd not found, using dummy
+regulator" instead of failing.  Two playbacks over hw:0,0 returned 0;
+dmesg had no start, PLL-lock or fault messages.
 
-The same applies at shutdown: with a reset line the amplifier is held in
-reset, but without one that call is a no-op and the transmitter and the
-class-D stage would be left running across a reboot.  Run the stop
-sequence instead, which is the only path that disables them in order.
+What changed since v2:
+- the binding patch only makes reset-gpios and firmware-name optional for
+  the AW88461 and keeps rejecting awinic,sync-flag, since the part has no
+  phase-sync input.
+- reset recovery without RSTN: aw88461_recover() no longer returns early,
+  so the software reset and profile replay in aw88461_apply_seq() and the
+  I2S format restore still run when there is no reset GPIO.
+- probe reset sequence: the reset pulse and its two delays now sit in
+  aw88461_hw_reset(), which returns early without a reset GPIO, and the
+  devm reset action is only registered when the descriptor exists.
+- the volume control patch carries Fixes: e316e097ee60; the delays are
+  named after the step they belong to and the usleep_range() slack is
+  named too.  Values are unchanged.
 
-Fixes: e316e097ee60 ("ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver")
+Not in this series: profile get/set and a "Playback Switch" control,
+full rate/format support, set_tdm_slot(), the 48fs I2SBCK mapping for
+24-bit slots and CCO_MUX.  Moving start/stop off the trigger work item
+needs a hardware check on PLL lock vs BCK start from DAPM alone.
+
+Qianhui Xu (11):
+  ASoC: dt-bindings: awinic,aw88395: drop unneeded AW88461 constraints
+  ASoC: codecs: aw88461: fix the I2SCTRL1 field writes
+  ASoC: codecs: aw88461: support boards without an RSTN line
+  ASoC: codecs: aw88461: fall back to a default ACF file name
+  ASoC: codecs: aw88461: enable the DVDD supply
+  ASoC: codecs: aw88461: give the volume control a TLV and the usual
+    name
+  ASoC: codecs: aw88461: use named delays and poll timeouts
+  ASoC: codecs: aw88461: simplify the profile loader
+  ASoC: codecs: aw88461: use dev_err_probe() in the probe path
+  ASoC: codecs: aw88461: keep the stop error paths uniform
+  ASoC: codecs: aw88461: name registers and masks consistently
+
+ .../bindings/sound/awinic,aw88395.yaml        |  13 +-
+ sound/soc/codecs/aw88461.c                    | 385 ++++++++++--------
+ 2 files changed, 224 insertions(+), 174 deletions(-)
+
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
 *** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  The
+This series was prepared with the help of an LLM coding assistant.  The
 author reviewed every line, checked every quoted claim against the tree,
-and ran the gates quoted in the cover letter; the design decisions and
-any errors are the author's.
----
- sound/soc/codecs/aw88461.c | 47 ++++++++++++++++++++++++++------------
- 1 file changed, 32 insertions(+), 15 deletions(-)
+and ran the gates quoted below; the design decisions and any errors are the
+author's.
 
-diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index c1a8cf14157e..92d5e13351f1 100644
---- a/sound/soc/codecs/aw88461.c
-+++ b/sound/soc/codecs/aw88461.c
-@@ -78,6 +78,20 @@ static void aw88461_reset(void *data)
- 	gpiod_set_value_cansleep(amp->reset, 1);
- }
- 
-+/*
-+ * RSTN is optional: a board may tie it high, in which case there is no line
-+ * to pulse.
-+ */
-+static void aw88461_hw_reset(struct aw88461 *amp)
-+{
-+	if (!amp->reset)
-+		return;
-+	gpiod_set_value_cansleep(amp->reset, 1);
-+	usleep_range(1000, 1200);
-+	gpiod_set_value_cansleep(amp->reset, 0);
-+	usleep_range(2000, 2500);
-+}
-+
- static int aw88461_apply_seq(struct aw88461 *amp)
- {
- 	struct regmap *map = amp->aw_dev.regmap;
-@@ -147,17 +161,16 @@ static int aw88461_down(struct aw88461 *amp, int error)
- }
- 
- /*
-- * The fault bits of SYSST are sticky in the chip, so a hardware fault needs a
-- * reset; the ACF register sequence and the I2S format computed in hw_params()
-- * are replayed afterwards because the reset also drops them.
-+ * The fault bits of SYSST are sticky in the chip.  With an RSTN line, pulse
-+ * it; without one, replay the profile through its software reset, which is
-+ * the only reset path left.  After either reset the ACF register sequence and
-+ * the I2S format computed in hw_params() are replayed because the reset
-+ * drops them.
-  */
- static int aw88461_recover(struct aw88461 *amp, unsigned int status)
- {
- 	dev_err(amp->aw_dev.dev, "amplifier fault, status %#x\n", status);
--	aw88461_reset(amp);
--	usleep_range(1000, 1200);
--	gpiod_set_value_cansleep(amp->reset, 0);
--	usleep_range(2000, 2500);
-+	aw88461_hw_reset(amp);
- 	amp->powered = false;
- 	if (aw88461_apply_seq(amp))
- 		return -EIO;
-@@ -609,15 +622,16 @@ static int aw88461_probe(struct i2c_client *client)
- 	amp->aw_dev.regmap = devm_regmap_init_i2c(client, &aw88461_regmap_config);
- 	if (IS_ERR(amp->aw_dev.regmap))
- 		return PTR_ERR(amp->aw_dev.regmap);
--	amp->reset = devm_gpiod_get(&client->dev, "reset", GPIOD_OUT_HIGH);
-+	/* RSTN can be tied high on a board, so the line is optional. */
-+	amp->reset = devm_gpiod_get_optional(&client->dev, "reset", GPIOD_OUT_HIGH);
- 	if (IS_ERR(amp->reset))
- 		return dev_err_probe(&client->dev, PTR_ERR(amp->reset), "reset GPIO unavailable\n");
--	ret = devm_add_action_or_reset(&client->dev, aw88461_reset, amp);
--	if (ret)
--		return ret;
--	usleep_range(1000, 1200);
--	gpiod_set_value_cansleep(amp->reset, 0);
--	usleep_range(2000, 2500);
-+	if (amp->reset) {
-+		ret = devm_add_action_or_reset(&client->dev, aw88461_reset, amp);
-+		if (ret)
-+			return ret;
-+	}
-+	aw88461_hw_reset(amp);
- 	ret = regmap_read(amp->aw_dev.regmap, AW88461_ID, &id);
- 	if (ret)
- 		return ret;
-@@ -639,7 +653,10 @@ static void aw88461_shutdown(struct i2c_client *client)
- 
- 	aw88461_cancel_work(amp);
- 	guard(mutex)(&amp->lock);
--	aw88461_reset(amp);
-+	if (amp->reset)
-+		aw88461_reset(amp);
-+	else
-+		aw88461_stop(amp);
- }
- 
- static const struct of_device_id aw88461_of_match[] = {
--- 
 2.53.0
 
