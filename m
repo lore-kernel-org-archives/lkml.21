@@ -1,57 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797910081;
-	b=YIheiaCzWMcVhpsp0kyibcbqlYIlVYK39HXFgY3YUDT1984jESqll+P8rbO86OXu8Yj7
-	 tVLY0g/wqU0+kmxuC580kd/xpx4/XE3iNyncfY/ScaiJZ7O4Kapl6w7L5FFKePZqo+MQC
-	 pBBKDKVBe82VLbLAnpHrm8IakxL5VrWDJqybAQle+PZu+AHzFGpKTL0A6YC3NUO2Kut/j
-	 hgBZb4uDRTZIOlscSdWoXOaCsRd4R4UxbiixcCSHVvK9EWS89xIkB/OuUKonTnnWmvUyc
-	 wqWSITXKLmFXF6bIcQ8QWgKZwt8ZBf0GzF/XSXGDSfjYoufVfbmg6gJVwbmPR0RLc3w==
+	t=1797910099;
+	b=pcCvtm7G9YP60jTUVSOAtprTdwqRzSZsCgJvxrlkzD5TJ61Q3TtkmvsU7vx/rDxnIjry
+	 mdRNcRnw1W6jI08Ot1/n7eJYWM4AA7TP4hoydwDxN2Ki4A4ForeXccL0Wc4g+yzZ29F3R
+	 6wxgnQlmGjCK+FZmxG3UXaKkmd7HbBICjOZyRWp8YvyQjvllvTxb+7uQiOTXY1SgRGVxy
+	 guNiaAx2fdZ6H3lGfzfOLtK4CQOaStkAaARZ/otfuFWnVUzfWczL7ljXuGmbxrkv0AbeQ
+	 C9i7C97hZQRNTYQHUfwxE1Pku81/T0isjNyIgQW4g+w29p+M60WCOapr9vTA0+/uM4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797910081;
-	h=DMARC-Filter:DKIM-Signature:Cc:From:Subject:
-	 Content-Transfer-Encoding:Message-Id:Mime-Version:Content-Type:To:
-	 Date:X-Original-From:X-Lms-Return-Path;
-	bh=J592Vsk9fuoNOv6hk+jFzxxGSqVDZbSyUjwqo8PEbc0=;
-	b=bcV4BkQKCuv2OB5Hes4DPNUYMD01EMgPvOF5GPBnd3tQaYY93x0Cn+M6kn1Yg2k70oc5
-	 1aa0r3TJaaTmDY9+CljW2SxWcCmLlkUxZUk6WbyNQf8q6u8cj72KY4JcFzIngrolD77rE
-	 sLVBNxagt9HPUmrkjVfqWqmIrymjb4OcCv88fNVH+IKF74ZCDIrbvgIPCzDtd7ZQ7wGnE
-	 6yW3DfN1Tzb9kKFUi2LlaZrcigMp2hM4KaXlUILEbSMOnPK7zylUL1J6meyRIobFlUrYP
-	 MB/sQwF9SvzwqIUMHwlgGM49ClxTF5mJGXZWsKh3ZGuu1j2PZSkDEOK42Vsmv+FYMhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797910099;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
+	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Sl80hVb0HWRShlHouUnanBwWpxCXkjZGs7Ii4Y+GU7U=;
+	b=mW7HOyFaDnl9dYLlym+6ERQIND3OjwVPRT6zSdgDLvheSQ0xTlrJQ7ajH83ZtQCSgWfb
+	 oO6SaP9L6b4zDv7+gc3zPQirWx262HBXxs7OzhroFnoxLPElGtNmnbBGnZ+5XOjDwo/qQ
+	 DRtVfxTqSODOrSGltT6pzuOWQw5G8tvMH3/7D5Fmqbq5sqGZEGHBNeNK9OTm47jtiyp+P
+	 EnDSvo4mPGujRPkvsElp8mp4+BEKMyH9Qh18MWo020IejxjAM2sCypyZGKpMClMKqj7aW
+	 ztzNahCA7q6/BOKsptQMlb1DuR/AlwU/wI/ZCbN4qFpvHWvatRh1VxyOKFbEiteesWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=qTazTeTH;
-	arc=none smtp.remote-ip=209.127.230.115
-Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A0B606A339
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:28:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9A0B606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=qTazTeTH
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797910075; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=J592Vsk9fuoNOv6hk+jFzxxGSqVDZbSyUjwqo8PEbc0=;
- b=qTazTeTHqwCFjqF5U6phJmIEoXwc2Of3FHjHHN/1aQkH77wIXor2tOzxz543IRsvwjvzXL
- CsUBGhOb94GDtUGcA2w7vHWjVey67RbeR5YHPlf8TsKUmJk5tB0LLFUWbkqJpov9M9/bZ0
- bizdfso3nEaHD0As6J9iuTwIDCEjCVRjYZzeCpvgpyxQeItnQhXOW3yueXrQgGL+ceczIg
- zRT6itzRe2IUy50XDjS8SpV8XMROMw8pVdz4qbyxqhQkfmvDQrqywxOKDlBt4QYdW4W31X
- pT0K48LiTFDgZADkbvreLIL/Fh/BY5sr42Qd2pjUYgfVQsnDjcZ5zNWa2Ulz0A==
-Cc: "Jan Kara" <jack@suse.cz>, "Zhang Yi" <yi.zhang@huawei.com>, 
-	"Baokun Li" <libaokun@linux.alibaba.com>, 
-	"Ojaswin Mujoo" <ojaswin@linux.ibm.com>, 
-	"Ritesh Harjani" <ritesh.list@gmail.com>, <linux-ext4@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>
-From: "Xing Ma" <maxing.lan@bytedance.com>
-Subject: [PATCH] ext4: preserve cache_es unless reclaimed during shrink
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222112741.1386496-1-maxing.lan@bytedance.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A432606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:28:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A432606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: b72169ecfdb711f19a56ed5b684f684d-20261222
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:38d09f00-b0e1-4d2b-b597-583ce260b6d8,IP:-15
+	,URL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
+	ION:release,TS:-40
+X-CID-INFO: VERSION:1.3.19,REQID:38d09f00-b0e1-4d2b-b597-583ce260b6d8,IP:-15,U
+	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:-40
+X-CID-META: VersionHash:7db8b62,CLOUDID:9751d76e04b898022bfd743473e66c4b,BulkI
+	D:261222112533I8CSE35I,BulkQuantity:1,SF:19|66|72|78|102|127|865|898,TC:ni
+	l,Content:0|15|50|99,EDM:-3,IP:1,URL:0,File:nil,RT:nil,Bulk:40,QS:nil,BEC:
+	nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FSD,TF_CID_SPAM_IBB
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: b72169ecfdb711f19a56ed5b684f684d-20261222
+X-User: limuzi@kylinos.cn
+Received: from lmz-pc [(123.150.8.42)] by mailgw.kylinos.cn
+	(envelope-from <limuzi@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 647725626; Tue, 22 Dec 2026 11:28:11 +0800
+From: limuzi <limuzi@kylinos.cn>
+To: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, Valentin Schneider <vschneid@redhat.com>
+Subject: [RFC PATCH] arch_topology: Keep MC/CLS masks within the NUMA node
+Date: Tue, 22 Dec 2026 11:28:09 +0800
+Message-ID: <179791008947.1338607.10600246842833046476@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,147 +67,175 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-To: "Theodore Ts'o" <tytso@mit.edu>
-Date: Tue, 22 Dec 2026 11:27:41 +0800
-X-Original-From: Xing Ma <maxing.lan@bytedance.com>
-X-Lms-Return-Path: <lba+26b29ee3a+18f061+vger.kernel.org+maxing.lan@bytedance.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-es_reclaim_extents() unconditionally clears ei->i_es_tree.cache_es at
-the end of each inode scan, even when nr_shrunk is 0 (for example, all
-scanned extents were still marked REFERENCED) or when the reclaimed
-extents did not include tree->cache_es.
+A QEMU guest can be started with 96 possible CPUs, 92 online CPUs,
+two sockets with 48 cores each, and two NUMA nodes covering CPUs
+0-45 and 46-91.  PPTT then describes socket0 as CPUs 0-47 and
+socket1 as CPUs 48-95, while SRAT describes node1 as CPUs 46-91.
+CPUs 46-47 therefore belong to socket0 but to node1.
 
-Because ext4_es_lookup_extent() does not update tree->cache_es on an
-rb-tree hit (unlike __es_insert_extent() and __es_find_extent_range()),
-clearing tree->cache_es when the cached extent survives forces
-subsequent ext4_es_lookup_extent() calls targeting that extent to walk
-the rb-tree instead of skipping the tree search via cache_es, until a
-later insert or range-find repopulates it.
+cpu_coregroup_mask() picks the smallest of the NUMA node, the
+package siblings and the LLC siblings for each CPU independently.
+For this topology it returns 0-45 for CPUs 0-45 (node fallback),
+46-91 for CPUs 46-47 (node fallback) and 48-91 for CPUs 48-91
+(package subset).  The MC masks 46-91 and 48-91 partially overlap,
+which topology_span_sane() rejects before building the sched
+domains.  build_sched_domains() then aborts, leaving the system
+without any sched domain and therefore without load balancing.
 
-Clear tree->cache_es inside es_do_reclaim_extents() right before
-rb_erase() and ext4_es_free_extent(), and only when it matches the
-extent being freed.  Because es_do_reclaim_extents() is the sole shrink
-reclaim path under the ei->i_es_lock write lock held by __es_shrink(),
-this avoids unnecessary invalidation without allowing tree->cache_es to
-dangle.
+Keep node-clipped copies of the MC and CLS masks for the scheduler.
+The intersection with the local NUMA node guarantees that non-NUMA
+masks are either identical or disjoint, while the sysfs topology
+still exposes the hardware package/cluster masks unchanged.
 
-Add a KUnit test verifying that cache_es is preserved when the cached
-extent is scanned while REFERENCED (nr_shrunk == 0) and when an
-unrelated extent is reclaimed, and is cleared when the cached extent
-itself is reclaimed on wrap-around while another shrinkable extent
-remains in the tree.
+Reproducer:
+  qemu-system-aarch64 -M virt,gic-version=3 -cpu host -m 4G \
+    -smp 92,maxcpus=96,sockets=2,cores=48,threads=1 \
+    -numa node,nodeid=0,cpus=0-45 -numa node,nodeid=1,cpus=46-91 ...
 
-Signed-off-by: Xing Ma <maxing.lan@bytedance.com>
+Without the fix the guest warns in build_sched_domains
+(topology_span_sane), /proc/schedstat has no domain lines and 96
+busy loops all run on CPU0.  With the node-clipped masks the
+non-NUMA masks are 0-45, 46-47 and 48-91, so the sanity check
+passes and all 92 CPUs can take the load.
+
+Reproduced on Kylin V11 6.6.0-32.7; the patch was compile-tested on
+the Kylin V11 6.6.0-81.112 kernel and rebased onto mainline v7.4.0.
+The same logic was boot-tested on a downstream 4.19 kernel.
+
+Signed-off-by: limuzi <limuzi@kylinos.cn>
 ---
- fs/ext4/extents_status-test.c | 63 +++++++++++++++++++++++++++++++++++
- fs/ext4/extents_status.c      |  3 +-
- 2 files changed, 65 insertions(+), 1 deletion(-)
+ drivers/base/arch_topology.c  | 70 ++++++++++++++++++++++-------------
+ include/linux/arch_topology.h |  2 +
+ 2 files changed, 47 insertions(+), 25 deletions(-)
 
-diff --git a/fs/ext4/extents_status-test.c b/fs/ext4/extents_status-test.c
-index 825d12513e4a..2aea84c41712 100644
---- a/fs/ext4/extents_status-test.c
-+++ b/fs/ext4/extents_status-test.c
-@@ -1575,6 +1575,68 @@ test_es_shrinker_skips_precached_inode_until_last_resort(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, ctx->ei->i_es_shk_nr, 0U);
+diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
+index e51fc9f..9df0d27 100644
+--- a/drivers/base/arch_topology.c
++++ b/drivers/base/arch_topology.c
+@@ -702,29 +702,7 @@ EXPORT_SYMBOL_GPL(cpu_topology);
+ 
+ const struct cpumask *cpu_coregroup_mask(int cpu)
+ {
+-	const cpumask_t *core_mask = cpumask_of_node(cpu_to_node(cpu));
+-
+-	/* Find the smaller of NUMA, core or LLC siblings */
+-	if (cpumask_subset(&cpu_topology[cpu].core_sibling, core_mask)) {
+-		/* not numa in package, lets use the package siblings */
+-		core_mask = &cpu_topology[cpu].core_sibling;
+-	}
+-
+-	if (last_level_cache_is_valid(cpu)) {
+-		if (cpumask_subset(&cpu_topology[cpu].llc_sibling, core_mask))
+-			core_mask = &cpu_topology[cpu].llc_sibling;
+-	}
+-
+-	/*
+-	 * For systems with no shared cpu-side LLC but with clusters defined,
+-	 * extend core_mask to cluster_siblings. The sched domain builder will
+-	 * then remove MC as redundant with CLS if SCHED_CLUSTER is enabled.
+-	 */
+-	if (IS_ENABLED(CONFIG_SCHED_CLUSTER) &&
+-	    cpumask_subset(core_mask, &cpu_topology[cpu].cluster_sibling))
+-		core_mask = &cpu_topology[cpu].cluster_sibling;
+-
+-	return core_mask;
++	return &cpu_topology[cpu].mc_sibling;
  }
  
-+static void test_es_shrinker_preserves_unreclaimed_cache_es(struct kunit *test)
-+{
-+	struct es_test_ctx *ctx = test->priv;
-+	struct inode *inode = &ctx->ei->vfs_inode;
-+	struct shrink_control sc;
-+	struct extent_status es;
-+	struct extent_status *cached;
-+	unsigned long shrunk;
-+	static const struct expected_es remaining[] = {
-+		{ .lblk = 30, .len = 2, .pblk = 300,
-+		  .type = EXTENT_STATUS_WRITTEN },
-+	};
-+
-+	/*
-+	 * Insert [20, 22), [30, 32), and [10, 12) last so cache_es points to
-+	 * [10, 12).  Mark [30, 32) and [10, 12) as REFERENCED right after each
-+	 * insert so both survive their first scan.
-+	 */
-+	es_insert_extent(inode, 20, 2, 200, EXTENT_STATUS_WRITTEN, false);
-+	es_insert_extent(inode, 30, 2, 300, EXTENT_STATUS_WRITTEN, false);
-+	KUNIT_ASSERT_EQ(test,
-+			ext4_es_lookup_extent(inode, 30, NULL, &es, NULL), 1);
-+	es_insert_extent(inode, 10, 2, 100, EXTENT_STATUS_WRITTEN, false);
-+	KUNIT_ASSERT_EQ(test,
-+			ext4_es_lookup_extent(inode, 10, NULL, &es, NULL), 1);
-+
-+	cached = ctx->ei->i_es_tree.cache_es;
-+	KUNIT_ASSERT_NOT_NULL(test, cached);
-+	KUNIT_ASSERT_EQ(test, cached->es_lblk, 10U);
-+	KUNIT_ASSERT_TRUE(test, ext4_es_is_referenced(cached));
-+
-+	/*
-+	 * Scan 1: visits [10, 12) (cache_es itself), clears REFERENCED without
-+	 * reclaiming it (nr_shrunk == 0). cache_es must be preserved.
-+	 */
-+	sc = (struct shrink_control){ .nr_to_scan = 1 };
-+	shrunk = es_shrinker_scan(ctx, &sc);
-+	KUNIT_EXPECT_EQ(test, shrunk, 0UL);
-+	KUNIT_EXPECT_PTR_EQ(test, ctx->ei->i_es_tree.cache_es, cached);
-+
-+	/*
-+	 * Scan 2: reclaims unrelated cold [20, 22). cache_es must survive.
-+	 */
-+	sc = (struct shrink_control){ .nr_to_scan = 1 };
-+	shrunk = es_shrinker_scan(ctx, &sc);
-+	KUNIT_EXPECT_EQ(test, shrunk, 1UL);
-+	KUNIT_EXPECT_EQ(test, ctx->ei->i_es_shk_nr, 2U);
-+	KUNIT_EXPECT_PTR_EQ(test, ctx->ei->i_es_tree.cache_es, cached);
-+
-+	/*
-+	 * Scan 3: ages [30, 32) and wraps around to reclaim [10, 12).
-+	 * cache_es must be cleared even while shrinkable [30, 32) remains
-+	 * in the tree (i_es_shk_nr == 1).
-+	 */
-+	sc = (struct shrink_control){ .nr_to_scan = 2 };
-+	shrunk = es_shrinker_scan(ctx, &sc);
-+	KUNIT_EXPECT_EQ(test, shrunk, 1UL);
-+	KUNIT_EXPECT_NULL(test, ctx->ei->i_es_tree.cache_es);
-+	KUNIT_EXPECT_EQ(test, ctx->ei->i_es_shk_nr, 1U);
-+	assert_es_tree(test, inode, remaining, ARRAY_SIZE(remaining));
+ const struct cpumask *cpu_clustergroup_mask(int cpu)
+@@ -734,10 +712,39 @@ const struct cpumask *cpu_clustergroup_mask(int cpu)
+ 	 * cpu_coregroup_mask().
+ 	 */
+ 	if (cpumask_subset(cpu_coregroup_mask(cpu),
+-			   &cpu_topology[cpu].cluster_sibling))
++			   &cpu_topology[cpu].cls_sibling))
+ 		return topology_sibling_cpumask(cpu);
+ 
+-	return &cpu_topology[cpu].cluster_sibling;
++	return &cpu_topology[cpu].cls_sibling;
 +}
 +
- static void test_es_seq_shrinker_info_show_formats_stats(struct kunit *test)
- {
- 	struct es_test_ctx *ctx = test->priv;
-@@ -1630,6 +1692,7 @@ static struct kunit_case extents_status_test_cases[] = {
- 	KUNIT_CASE(test_es_shrinker_ages_referenced_and_keeps_delayed),
- 	KUNIT_CASE(test_es_shrinker_cursor_advances_and_wraps_around),
- 	KUNIT_CASE(test_es_shrinker_skips_precached_inode_until_last_resort),
-+	KUNIT_CASE(test_es_shrinker_preserves_unreclaimed_cache_es),
- 	KUNIT_CASE(test_es_seq_shrinker_info_show_formats_stats),
- 	{}
- };
-diff --git a/fs/ext4/extents_status.c b/fs/ext4/extents_status.c
-index b7fb8502f9d4..76560fed8881 100644
---- a/fs/ext4/extents_status.c
-+++ b/fs/ext4/extents_status.c
-@@ -1954,6 +1954,8 @@ static int es_do_reclaim_extents(struct ext4_inode_info *ei, ext4_lblk_t end,
- 			goto next;
- 		}
- 
-+		if (tree->cache_es == es)
-+			tree->cache_es = NULL;
- 		rb_erase(&es->rb_node, &tree->root);
- 		ext4_es_free_extent(inode, es);
- 		(*nr_shrunk)++;
-@@ -1988,7 +1990,6 @@ static int es_reclaim_extents(struct ext4_inode_info *ei, int *nr_to_scan)
- 	    start != 0)
- 		es_do_reclaim_extents(ei, start - 1, nr_to_scan, &nr_shrunk);
- 
--	ei->i_es_tree.cache_es = NULL;
- 	return nr_shrunk;
++/*
++ * The scheduler's non-NUMA domains (MC and CLS) must be either identical
++ * or disjoint.  A package or cluster can straddle a NUMA node boundary
++ * (e.g. PPTT describes socket0 as CPUs 0-47 while SRAT describes node1
++ * as CPUs 46-91), which makes the per-CPU "smallest sibling mask"
++ * selection return partially overlapping masks and makes
++ * topology_span_sane() reject the topology.  Keep node-clipped copies
++ * for the scheduler; the sysfs topology stays unchanged.
++ */
++static void update_mc_cls_masks(unsigned int cpu)
++{
++	struct cpu_topology *topo = &cpu_topology[cpu];
++	const struct cpumask *node_mask = cpumask_of_node(cpu_to_node(cpu));
++	cpumask_t llc_mask;
++
++	cpumask_and(&topo->cls_sibling, &topo->cluster_sibling, node_mask);
++	cpumask_and(&topo->mc_sibling, &topo->core_sibling, node_mask);
++
++	if (last_level_cache_is_valid(cpu)) {
++		cpumask_and(&llc_mask, &topo->llc_sibling, node_mask);
++		if (cpumask_subset(&llc_mask, &topo->mc_sibling))
++			cpumask_copy(&topo->mc_sibling, &llc_mask);
++	}
++
++	if (IS_ENABLED(CONFIG_SCHED_CLUSTER) &&
++	    cpumask_subset(&topo->mc_sibling, &topo->cls_sibling))
++		cpumask_copy(&topo->mc_sibling, &topo->cls_sibling);
  }
  
-
-base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
+ void update_siblings_masks(unsigned int cpuid)
+@@ -778,6 +785,9 @@ void update_siblings_masks(unsigned int cpuid)
+ 		cpumask_set_cpu(cpuid, &cpu_topo->thread_sibling);
+ 		cpumask_set_cpu(cpu, &cpuid_topo->thread_sibling);
+ 	}
++
++	for_each_online_cpu(cpu)
++		update_mc_cls_masks(cpu);
+ }
+ 
+ static void clear_cpu_topology(int cpu)
+@@ -794,6 +804,11 @@ static void clear_cpu_topology(int cpu)
+ 	cpumask_set_cpu(cpu, &cpu_topo->core_sibling);
+ 	cpumask_clear(&cpu_topo->thread_sibling);
+ 	cpumask_set_cpu(cpu, &cpu_topo->thread_sibling);
++
++	cpumask_clear(&cpu_topo->mc_sibling);
++	cpumask_set_cpu(cpu, &cpu_topo->mc_sibling);
++	cpumask_clear(&cpu_topo->cls_sibling);
++	cpumask_set_cpu(cpu, &cpu_topo->cls_sibling);
+ }
+ 
+ void __init reset_cpu_topology(void)
+@@ -826,6 +841,11 @@ void remove_cpu_topology(unsigned int cpu)
+ 		cpumask_clear_cpu(cpu, topology_llc_cpumask(sibling));
+ 
+ 	clear_cpu_topology(cpu);
++
++	for_each_online_cpu(sibling) {
++		if (sibling != cpu)
++			update_mc_cls_masks(sibling);
++	}
+ }
+ 
+ #if defined(CONFIG_ARM64) || defined(CONFIG_RISCV)
+diff --git a/include/linux/arch_topology.h b/include/linux/arch_topology.h
+index ebd7f89..c23c6ee 100644
+--- a/include/linux/arch_topology.h
++++ b/include/linux/arch_topology.h
+@@ -68,6 +68,8 @@ struct cpu_topology {
+ 	cpumask_t core_sibling;
+ 	cpumask_t cluster_sibling;
+ 	cpumask_t llc_sibling;
++	cpumask_t mc_sibling;
++	cpumask_t cls_sibling;
+ };
+ 
+ #ifdef CONFIG_GENERIC_ARCH_TOPOLOGY
 -- 
-2.39.5
+2.25.1
+
