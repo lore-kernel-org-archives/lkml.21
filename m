@@ -1,81 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797968416;
-	b=Dy+YjFytNCXHt5s2MFCSIgX+BFZ/6n6WXg9aCVF5J4xVvizT1ZPfg2a0gvZeURHjcj+l
-	 fi+HpaAgcI+qdZKnAZncBC6p8Lgt8QvUUe/0u7DDGDvutlLv9cMgxR/g9J1wSS/Cbq8VB
-	 Vi4tnxjtFN2qaCLMaaMbkJVj7ny5B/amsdOBtcSdNedv7uSKgVLbz/8Jc39Thl01hPZ8G
-	 hM5i5tUKPh0VLfthowHtfnnXjp+zLoPE1OvtLJtcCKkZeNzN3M1+PgqVLW61sxcMBoGNB
-	 9mmhYsdsLouESWuvehaGvzL/33ls7z4tebBZe7Uex/zlRDdzrIoyMzaq+pEmzHpaR2A==
+	t=1797968665;
+	b=aIKT68/ue4ydjpN8QCog21wFziH6G/7AGRs+g3VeLKpA7BGlRbCRSI63Gj/chznJb5B9
+	 Y/B/Vgd2KdLgHyqD66ov8uk3dFmclpqRVS0dsENoWH0DPMMUyQ7XcwIAYA6w73fE1C+H/
+	 XX6M+IvML9Ult171cisHRXovXgeB7APrz78CQsgGG7rrec848/YbN8huJV5RV123UgfzY
+	 cWTk5wVyNe0suqSxfTrlAxdG0Xu7V7QySdyJ5NYoyYpgx4ezm0o0tK/nys23gliLhj+kr
+	 4ZskehJM18V6rg4IlNPPtgZ74qVPXT/Vl085RV7RBEiKYFretbSbl/soOomWrMtet5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797968416;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=s3+s1Tm5JEa6DMaq8HFD07RU7RojfVkapONqLkNMbvs=;
-	b=cSlK5AYYuaJTyM0oT0+FOCFsHxZPh4D+CA52jxq2nxUQmbioslvvkt5ZSHT2vTRdgf/i
-	 qNJcL1bvEOBisqltZ0LwjMc3tsL7W0vzIHzQlHY9LPAXUBrQrHiVSSCnOm9wOw4BDDabY
-	 SXJ+zJaWGDPYAdLLHDBAYqcaTCW9KcGBQTSKVfuGTrRqAT+L4g8TJEHUprAXyqZJk6AUD
-	 id0u+HWT5F5PZ/CIID5X2QQBL0jrf62Ud6MpLkifl+pNMWaDNa2/FAkDSqavhMjcXwi8B
-	 oW/c2sP23j1koF8jVU3hfJ3CwbKvjn43bF8ABtiLnGkowDGqzIySG3ffJIZeBpNM94Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797968665;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=F2O4udRsxgfnaOk4vWxn5mg5dp60kXN/ZXr+q9e5Y7k=;
+	b=OfM/CjQcoqAzfbO7T7c9xw+166mgaGY5ijweS8YXjH3hDgRqBNhZik8bF5orWndtAdDu
+	 A4Ki/w1sdfQyCRvcGCsl0wvh6Yr93wQ+ZXQeekqV7dAUsAKAZXGDbSQBWkNPmb28XEQe/
+	 QruhJjOsAzuN/afBN+vxav1C/PdmRn5cqGtRDIwEBn7jhXCbl8x+Hzwe61diV+pWe55Tl
+	 X2whxcSkCeFbt2poisRhX731gM3QRsa+Fq4BXNypsvogaxnq2qWsp/vQflMr6D0skBj1v
+	 zb8sqAF9gJAJIoA6c9vYGrCBfDnk4NHZuTsKVhxB3EbDltTYqI9T5yWwT3WPQq+6zMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YZ4IX95Y;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6u5FkBT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E5DF606A333;
-	Tue, 22 Dec 2026 19:40:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E5DF606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3128606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:44:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YZ4IX95Y
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797968415; x=1829504415;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=s3+s1Tm5JEa6DMaq8HFD07RU7RojfVkapONqLkNMbvs=;
-  b=YZ4IX95Y3gVACh/GxSByk1KytDLahRav4TLFAPobslQDKtKLlv8YxMlN
-   FMLN7iCQr1pxrJVDDXp8C+NCUYH/rAB4TTCuToV8q2oEG4bhlONmTRjjT
-   QhbYH/swYkxdOL/n9AOqtZzWo2Bk6RaHdwV7EcTCalCUwo4SBxfi/WJBK
-   QU655Rkw2frB6D3IxK8406Xtp63XAiILTRU1AdvF3y+sEMpmF0W8Tt0gY
-   wO0tVXBjXkNc+RYx481cJnnb9GbTecAlOwimcE3VAp1FUSnUA4ex33Pi1
-   bFoLvdWNe2KvahUutUWZrh+zf0mSDo5m6yzO1DEZn6UmIib0xfNzPEUOF
-   A==;
-X-CSE-ConnectionGUID: mouQx2WRQL+Nc3gLwuBnug==
-X-CSE-MsgGUID: 1T7pZcrfRGGFtvWci5rJyQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7000396"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7000396"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 11:40:14 -0800
-X-CSE-ConnectionGUID: UK6b09A9Ro2fqmcN4XUlwQ==
-X-CSE-MsgGUID: +0f4euHKQoWzPPvdcFr2lQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="16255032"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.118])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 11:40:13 -0800
-Date: Tue, 22 Dec 2026 21:40:10 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
-	Lee Jones <lee@kernel.org>, correctmost <cmlists@sent.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v1 1/1] mfd: =?iso-8859-1?Q?int?=
- =?iso-8859-1?Q?el-lpss=3A_Register_dummy_IRQ_handler_for_I=B2?=
- =?iso-8859-1?Q?C?= host controllers
-Message-ID: <ayrSGhUsPeXS50BG@ashevche-desk.local>
-References: <20261219083932.1005277-1-andriy.shevchenko@linux.intel.com>
- <ayqAdy3n4ja5jHew@black.igk.intel.com>
- <ayqRWE6cOwM7aAoB@ashevche-desk.local>
- <ayqt1RxC7gRdh4qc@black.igk.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6u5FkBT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFA191F000D9;
+	Tue, 22 Dec 2026 19:44:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797968665;
+	bh=F2O4udRsxgfnaOk4vWxn5mg5dp60kXN/ZXr+q9e5Y7k=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=E6u5FkBTP46XuTzAtPO54vSiw/43OzHEZmzAM7mGOwMQqVsxYpkjBwaLVpn/DFPXu
+	 USONNUnvXCrpaeQaLtbUP7qvDxaa26Cv+RiyTAniMtisS2eKjkf/sZGps23nVegU/p
+	 xBwvWmzquDJD2sGUNnKQlF11TW7vO8cnJt7mj/EReHU/RqXi7Pv5s5cNF1MpsLTR7Z
+	 s2VtovpCLzRt5fBh4pcwCN2nfUh/soSF+NBkO9vRJoj8LFQ43y3iqDV5iorAz0d96X
+	 xNAn00i4GdBztXD4ecPuaMMyc1Hotxr/I5iDRTIwtOxFA6Gv4nKtufsOte+Vri5wro
+	 6qcx7oLVQqdgA==
+Message-ID: <47c28667-09f9-457e-83cc-9ab53d863e4f@kernel.org>
+Date: Tue, 22 Dec 2026 20:44:17 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,63 +51,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] powerpc/io: Use machine word accesses in the I/O
+ block operations
+To: =?UTF-8?B?VHJ1bmcgTMOq?= <8@tle.id.au>, Arnd Bergmann <arnd@arndb.de>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+ Ritesh Harjani <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Segher Boessenkool <segher@kernel.crashing.org>,
+ Julian Vetter <julian@outer-limits.org>,
+ Madalin Bucur <madalin.bucur@nxp.com>,
+ Sean Anderson <sean.anderson@linux.dev>,
+ Andrew Donnellan <andrew+kernel@donnellan.id.au>
+References: <aeec8edc-bff3-4d0c-8b9b-0e7b49852cf6@app.fastmail.com>
+ <20261222142045.21101-1-8@tle.id.au>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <20261222142045.21101-1-8@tle.id.au>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayqt1RxC7gRdh4qc@black.igk.intel.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Tue, Dec 22, 2026 at 06:05:25PM +0100, Heikki Krogerus wrote:
-> On Tue, Dec 22, 2026 at 05:03:52PM +0200, Andy Shevchenko wrote:
-> > On Tue, Dec 22, 2026 at 02:51:51PM +0100, Heikki Krogerus wrote:
-> > > On Sat, Dec 19, 2026 at 10:39:32AM +0200, Andy Shevchenko wrote:
-> > > > Some firmware leaves the GpioInt() pad of an I²C connected device, such
-> > > > as a touchpad, configured in Direct IRQ mode, i.e. routed directly to
-> > > > the IO-APIC line used by the LPSS I²C host controller. Until the consumer
-> > > > driver reconfigures the pad, the idle level on it is seen as an asserted
-> > > > interrupt that none of the LPSS child device drivers claims. When the
-> > > > consumer driver probes late enough, the kernel detects an interrupt storm
-> > > > and disables the line, which leaves the I²C host controller, and hence
-> > > > the touchpad, non-functional.
-> > > > 
-> > > > Before the commit 9140ce47872b ("idma64: Don't try to serve interrupts
-> > > > when device is powered off") the problem was hidden by the idma64 driver
-> > > > that blindly claimed all interrupts on the line.
-> > > > 
-> > > > Work around this by registering a dummy shared IRQ handler for the LPSS
-> > > > I²C host controllers before adding the MFD child devices, so the line is
-> > > > never disabled. All of the faulty cases observed so far are with I²C
-> > > > connected devices, hence limit it to the I²C host controllers.
-> > > 
-> > > Instead of working around the problem like this, why not just disable
-> > > the Direct IRQ mode with the pads used as GpioInt()?
-> > 
-> > How? I would like to see problem solved this way, but I have no idea how
-> > to achieve that without ugly hacks all over the kernel.
+
+
+Le 22/12/2026 Ã  15:20, Trung LÃª a Ã©critÂ :
+> On Tue, Dec 22, 2026, Arnd Bergmann wrote:
+>> The changes look good to me
 > 
-> Why would we need to touch anything else except the pin controller
-> driver?
-
-Because the interrupt storm happens as soon as intel-lpss enables IRQ for a
-device in question (that has the same RTE, but uses Interrupt() resource for
-it). Here is the i2c host controller that has the very same RTE. If you want
-to have the quirk in the pin control, you must load it before any of
-intel-lpss. Which simply makes no sense to have as modules.
-
-> I can take a look at pinctrl-intel.c. I'm pretty sure we can solve
-> this in a generic fashion for platforms that have the pads described
-> in ACPI.
-
-Oh, oh, would be so nice!
-
-> > Note, this has to be done _before_ pin control driver is even considered.
+> Thanks for looking at this.
 > 
-> I don't understand? Why?
+>> Not sure about the reasoning here: EEH is only used on memcpy_fromio()
+>> but not the two write-only functions,
+> 
+> You're right, that sentence is wrong as written. Only memcpy_fromio()
+> goes through eeh_memcpy_fromio(), which looks at the last four bytes
+> read for all-ones. That check could wrap a generic copy as well, so EEH
+> is not a reason. I'll fix the message.
+> 
+>> and I'm don't see why powerpc would need an ieieo() here when the
+>> other architectures do not need any serialization.
+> 
+> Patch 2 removes the eieio between the reads for that reason. What this
+> series keeps is the mb() at each end of the block, and I kept it
+> because I could not convince myself that it can go, not because I know
+> that it is needed.
+
+According to kernel documentation, memcpy_fromio() are guarantied to 
+copy data in order, see 
+https://www.kernel.org/doc/html/latest/driver-api/device-io.html
+
+So, unless we can make sure that this function is only used with guarded 
+memory, the eieio is needed to ensure ordering, no ?
 
 
--- 
-With Best Regards,
-Andy Shevchenko
+> 
+> readl() and writel() here are "sync; load; twi; isync" and "sync;
+> store", so each accessor orders itself against what came before. With
+> the leading mb() gone, a writel() that tells a device to fill a buffer,
+> followed by memcpy_fromio() of that buffer, has nothing between the
+> store and the first load. I don't know whether that matters in
+> practice; someone who knows the architecture better than I do would
+> have to say. The trailing mb() looks redundant to me, since whatever
+> accessor comes next starts with a sync.
 
+As far as I know, the twi/isync sequence is an historical debuging 
+remainder from the past, it is there because otherwise you may not know 
+exactly which instruction triggered a fault, see check_io_access()
+
+Christophe
+
+> 
+>> The way these are defined they are only meant for memory behind MMIO
+>> windows, not for registers,
+> 
+> That is the other thing I was wary of. lite5200_pm.c and fsl_lbc.c call
+> _memcpy_fromio()/_memcpy_toio() directly to save and restore blocks of
+> registers. fman clears registers with memset_io(), and ocxl reads an
+> AFU's global MMIO area with memcpy_fromio().
+> 
+> If the powerpc maintainers think the mb() can go, I'm happy to move
+> powerpc to lib/iomem_copy.c, keeping the EEH check on reads and
+> converting those two callers. I would rather do that as a follow-up
+> than in this patch, which only changes the access width. Or would you
+> prefer the conversion instead of this?
+> 
+> Trung
 
