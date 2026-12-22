@@ -1,118 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797949491;
-	b=Iq9tKqpXF6Qzza0n9mOU56nFHsxsFU0NQHjFPpU9MQDc81OCRxe80pB3iSmK6RoHTiak
-	 7yxfBCO/1wEJDcCD7Ie3YTb24a0Frm3+5IeUd0UuWISuLP1Ohl81ZIFwmffq8xaWHRCNa
-	 s05S6LOPsnrYEYJPJN2+cWGHvKRFGaUKEKzH3kNyA/rwZJ3OvmC/5iRhdVDaYhSbsPVhb
-	 YtjCprYlixtQYxjQZ+VDBdbEOhcjXK2+pPoKN5KBXaX9Aze7WxVT8tIE+7O/YcRtyzMPr
-	 iXP6q4oCBsaem2R9mfnRUmxkqlj6u+yRWU8tQapA3iqScW+7cH41MdYRpNMoiY/5xBQ==
+	t=1797949509;
+	b=QWeJO73WahzT+piiRNJE4sR7yW8c/0eHjtM5ZGV9kDreKGRTHFRL3yfHFQsvxh5lN3yG
+	 ceqkGftbwruwJCPBb5mkyVufW7sCHmmoVGmDK+XVFCw97YLf9AGnJCIcz7Kc5rvdWHq3f
+	 dV5y6TA9FPnlcrddxJtHXLj9AfHXBlob/SCJy/GLGIWmv/u/5bWWCDW7aZ5XoQLtcHklG
+	 WD+LIaLs0UjIX8vWlRJMV9VTvWKr18xFx6JEEfgnuZbdMAIMvH2tSsE+64iwIQ9f/euXx
+	 fzsc6NN2xaaJJONA/NfIvDYVdJCfdsKbXTD43GCk3yuP1PqG4AWe1k9RzVdJt1YaksQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797949491;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=IrJ9Fih6Ceyq57cG3rpDC++S+1GjcerwYAbTgqUuHb4=;
-	b=07jmcF83oX6f4exZ2wvijtA8N8zKtAgXidnlVg1p2kSmyjFW4dGb5mOvdHIG3QtrDk9Y
-	 E56hiUvt3bungUWC4GQFU5LVZL0B76mM8smKvoOvh1BYUfwsE6+61AZMkYMSXKBMnwKVL
-	 tL6QGiOTuO+RaIdyozB+S3Irv1YnGzQsfJrMng9XLVeotPiWOsfQHr2yWTrnYdhEr/GAb
-	 x502pD/d22XpD+Bvw+XLvn3fV8cfMJmqMHKdLnq6LokviIY/UIFRK+8wbBZqUhcvZ7b8P
-	 5UJTcFFuz2iMULgQK/hXcKNvoXEqVsJTpXlpUH00k//qWuGfBAwMWL48B0yEfCwybSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797949509;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Mgal1PNsrP2AAl2bUb6gR/QIC0EigxO9ysEJEeVb+DE=;
+	b=15H/T5ntJ/QvsfLjyHmVEnHyW9DOUytvXGx5kM7rFrK7V7Ppg9Myh76Hqg1HwxATmg7f
+	 xkL5Rqu/RbC9JDmrbqA6gbHFDtrnrC+HgJ6/Y3XlAIrANavbRc/76pvmVRFyA3TZSrbih
+	 4AhSI9y5Yfvq0NOcIpL3EaTDVg2emUkQV7sfdsaMN6eyMvazSA4aOogooGAxl18RN1iGX
+	 /b4bmNJWOrAda8C8uXmqYrIXXxb59qCeprkBEgiqQuOTwhr9ihHEJCd0lzlvrbpA9xgM9
+	 HX9fOiz3uUSpekGNsO+goQJnpmsNFMUVYgYFA7nl5UT6KEjFc6/0jbZpbWi/8fycWlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VVBOtU8i;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=H4XIaF3B;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXJ4qE+s;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB70606A695
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:24:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BB70606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E86606A31A;
+	Tue, 22 Dec 2026 14:25:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VVBOtU8i;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=H4XIaF3B
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMELofv1304641
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:24:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=IrJ9Fih6Cey
-	q57cG3rpDC++S+1GjcerwYAbTgqUuHb4=; b=VVBOtU8iXXMki9QbnU0oqPklklT
-	4TTqVcI8aag2dm7zhAaN7476VH2+7E5UpRVjptxL9iUplWOFyqgluEokyJvg9HLi
-	/XyhY5OmTZpWbJcxABifplbawtFdzoklhjbOzYI0xruMrOi05GWJFn5P0U01l8zt
-	hsmp+RbnrGqmixUqsRLu8N92NvHZMOonXgWXZrpJKyfujJ2p2dZnPJ32yLS0UFG1
-	VNVcCSB3eam3ihiL8HVjXMdzphXVrMYFNvgAsrSxauLom9ayWyYOzw54kDPsUhdm
-	d01IDkK/GIEpxePjmL8Msdofp00REzdWEcHdyVTX+a57Hmx94MtKE5bKU5A==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqj5t9yej-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:24:50 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b9c4f48a79so978027a91.2
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:24:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797949489; x=1798554289; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IrJ9Fih6Ceyq57cG3rpDC++S+1GjcerwYAbTgqUuHb4=;
-        b=H4XIaF3BBLql1KPklL4VYLp0+4ffRYqyLvDVUtW2cIVIiEUFgkVsBgrQpdX3HqJfpk
-         v3cRn2MIqmz3EbfuhWNEM3BNH085VixYzI0TSORqga6NgZ26mUY9B+n2kR4HgIqVQaM0
-         ifGhhziGvGuAvmmh37i2mVHrQ2PhPkHanze7lQufv5Y7xkSZDrno2Z6E2op70Mz3UY3V
-         nbt0NbeMRoRISi4rzi3LUmFPkgphJriuASnfhSn/jJZIvjvzvuJHFryzfQHXU9hh73fF
-         GuGpeeA4d3RbTKwpOXDhS4J6HbTghVaFWubEcsaegczPlUR/Ef/2zKfDOU+SsGAnEoyX
-         2tyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797949489; x=1798554289;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IrJ9Fih6Ceyq57cG3rpDC++S+1GjcerwYAbTgqUuHb4=;
-        b=CZgBQ9pu744SsayMpicd1DaPYZ1Cbjexp89lrVgrPJn4jsuycLOoDuftd0twI1jMbs
-         Zy5Yv/ohPYqJnSTkhQraP0iJgt/xRQbj5hBcSvMMAqUHUziDLZ7wtihI/tJiQ9nCxOSC
-         ybLoQGnvJYIb+NthdUdKuK7zkUnPLqatyZLMhd/2hwDyzzN+iJywg0E+/BtXhhOmk3+p
-         JsRrByhbNth053/m4F1UQGGRZsZjBNQPzbCRC2Tb/ZN3X8p+9jXDKSgAa3zIvpP2eHFQ
-         8Il65C88RLiHHUCDIiS0mVl+czisfpXTJiE/ORWEWwviJoR/maPlTz1bUx8H8ox5UiFP
-         A0Hg==
-X-Forwarded-Encrypted: i=1; AL+hErFVLQBDCH6hlhW5oMLSUmcBos+FC1DadgFTSqep3mWx5vignGKt7RAIm2aJlrqhuZ3iXMfS7szya/6OqvM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvlcP34UizmmpiDw95bAU9JOWHE6sJb0zaaWmXSmSuB1ZOLcT9
-	+R/vuuLMNmN1c9dgEOEN7zTOe57wkFPjV3AJaLnmYWLHNX5mm/0Yugv9hWKXTDSUt7z71F9mGfN
-	Rxlq2uCLo7TxjBRPcfConx90mH4Pf62266Xxr9Mo1qne0fd8I7cIdHMtmA6CuqL0Dq5M=
-X-Gm-Gg: AZFdTZdL6rw0XnEc95BHsm/RdK+bPd3HZwR5OWXWjELC9OeK+Ajy7+Svn9gpqBpzapb
-	e/oC/GSuC2ZpG8aD5GxSB1D+flJgN6RyaunStVUa0pbfo1koD2Rele/ZNpsgmfBP9N//a2siee2
-	nDPg08OHyKBaG9wqabbgcZ7UMRlZV7JV4QKdmLTvpDqmaj1GtM/ylo2DL6pOl5nsGU/MDkBWp75
-	XC/06ljRFmybS4hdJimElio74SbZgPduN9UeLd66yqxk5zsoJc/zZIKAuO4WhN3jFnprhYRW0mZ
-	0rn21+D14+ZwrLTThFPGT87aITw0oZdEBmedU1Hk5tRlM2AjBbE6PxpE1OeMlOmdD3zKsbhebz5
-	5zEwIpcvUj/Y8v/sAx9TIcy74yofjPgL1Rzn8l8ky4F9idqF7rv2XYnpe/XOrZty1MMQd0peFcT
-	6M/mAKPd8+inR9Auf2
-X-Received: by 2002:a17:90b:384b:b0:3b9:b9e2:2c84 with SMTP id 98e67ed59e1d1-3bbbb452ce1mr1971744a91.18.1797949488703;
-        Tue, 22 Dec 2026 06:24:48 -0800 (PST)
-X-Received: by 2002:a17:90b:384b:b0:3b9:b9e2:2c84 with SMTP id 98e67ed59e1d1-3bbbb452ce1mr1971722a91.18.1797949487943;
-        Tue, 22 Dec 2026 06:24:47 -0800 (PST)
-Received: from hu-faisalh-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm13124863a91.5.2026.12.22.06.24.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 06:24:47 -0800 (PST)
-From: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-        faisal.hassan@oss.qualcomm.com
-Subject: [PATCH v4 2/2] usb: dwc3: gadget: linearize SG requests that exceed the TRB cache
-Date: Tue, 22 Dec 2026 19:54:38 +0530
-Message-Id: <20261222142438.3231920-3-faisal.hassan@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261222142438.3231920-1-faisal.hassan@oss.qualcomm.com>
-References: <20261124111321.2731905-1-faisal.hassan@oss.qualcomm.com>
- <20261222142438.3231920-1-faisal.hassan@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXJ4qE+s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C45731F000D9;
+	Tue, 22 Dec 2026 14:25:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797949508;
+	bh=Mgal1PNsrP2AAl2bUb6gR/QIC0EigxO9ysEJEeVb+DE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VXJ4qE+sMFEYvCn0pCMLMeqQiOnBv1pX4oF9mfarlUl5MXj/czQLFwg2wrX2iE4oB
+	 spacagSoF/+6CdAQMrq7BwytpEP+sl1UJCOMnafMlx/rlNPmBZAUbrsw8w9pc/zy4p
+	 WiMV79K6jVO++xBRuIDprN0i1sZHAcgjb8ZS4+WHH1qiyiKxA1wyQWyNYk8mwJpkVu
+	 NzJS/vCZSvKkO6o9T6QDxMGjhfe6yEvbWGb+rRRQ0+uOm6BwiygOxRpXnnW5spOnKI
+	 Ezacva5aGhGaZWsEaVcZ72jtvv9UEo44hjfyz2caoTBzCUqO65lfKHvrTKUtegf1Sn
+	 W3DZhKTTzkpRQ==
+Message-ID: <sashiko-outbox-284457@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] irq_work: Spin until the IRQ-work is released
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, linux-rt-devel@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org
+In-Reply-To: <20261222141211.AD2PhUB4@linutronix.de>
+References: <20261222141211.AD2PhUB4@linutronix.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,297 +59,250 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=XewcX455 c=1 sm=1 tr=0 ts=6b2a8832 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=r0VfYQjOtzJjFwKkR1sA:9 a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-GUID: rYJvRiHhYAXjMtiHxgLt34gzatTVt8-U
-X-Proofpoint-ORIG-GUID: rYJvRiHhYAXjMtiHxgLt34gzatTVt8-U
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA0MSBTYWx0ZWRfX37sWFvBy/ekX
- huTJUAzwIcp63a1uqLuZsrYrfBwqApvbzf7pSW1+QYzOM0hMFf5tAWufNfafW1gmTgSgmxOIwYy
- rBAcMJvfkINk2AXCa/a5VaCoSjlvWFU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA0MSBTYWx0ZWRfX7DTBPa94kcOX
- CwQ1xuK9VeuxUhR6uZnbUjaUy2WpCFBP3ZRnPZ8dkuxQhcIggQTf0ULYqpu/SUNZ8e1GzHbDPOT
- qBcru98hMpbz7GA+BR+SKdJdt851TIWOBNmDEMeWR3WuDtdTALg4el/xL5oxYdfvT5xivDqOiGx
- tH+YtTYfVCU/CymeuQEUcAOctgUWDVpLX6GCw9WHFZqg80bvVB6nJvoTGRLzK4d7ELxi7KIJ8RZ
- 0gK6F7TLEAdaTHN+KY8AKtb9ojU+mwhD0o3K3SjDaxazCCcHpXrCsYvvH9q1KzodYOse2dadkEa
- W2maQZxwhCzXexKhOMeQWpKz29XRwv8S0WCDfwp6V+d2IPhnLFJHu8ueDOzJDdaxkCsyhPNHuVi
- nwUkGeMbiYSbEqNWm4LhFaGl4no5ThqjdcPbTYP/x0BuqHX738iFqaXNQ2a5/CNJlNwJEyFE1GU
- e5UJH6CBMqCP7TuCtfA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_04,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 phishscore=0 clxscore=1015 malwarescore=0
- adultscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220041
+Date: Tue, 22 Dec 2026 14:25:08 +0000
 
-The controller prefetches the TRBs of a transfer into an internal cache
-that holds a fixed number of TRBs, determined by the core configuration or
-15, whichever is smaller. The DWC_usb3 3.30a and DWC_usb31 2.10a
-Programming Guides (section 4.2.3.3) and the DWC_usbx_ctl (DWC_usb32) 1.32a
-User Guide (section 8.2.3.3) require that the number of chained TRBs needed
-to construct a single packet never exceeds the configured cache size minus
-one, where the -1 accounts for a Link TRB when a transfer wraps the TRB
-ring.
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Critical] irq_work: concurrent re-claim during IRQ_WORK_LEAVING
+  causes deadlock and UAF
+- [High] irq_work: UAF in irq_work_single() for kfree_rcu() callbacks on
+  PREEMPT_RT
+- [High] irq_work: preemptible ABA UAF in irq_work_single() on
+  PREEMPT_RT
+- [Medium] irq_work: missing acquire barrier in
+  irq_work_not_busy_and_left()
+- [Medium] irq_work: IRQ_WORK_LEAVING leaked set when wake-up branch is
+  skipped
+- [Medium] irq_work: missing IRQ_WORK_LEAVING in flags guarantees failed
+  CAS retry
+- [Low] irq_work: commit message inverts irq_work_not_busy_and_left()
+  return value
+--
 
-The configured cache size is reported in GHWPARAMS4[5:0], so the usable
-budget is min(GHWPARAMS4[5:0], 15) - 1 data TRBs per packet. The guides
-state this rule for IN endpoints only.
+commit 4f1e6d5fd07962b35f9c774ca8ea0a13f89046e6
+Author: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
-Each scatter-gather entry of a request is queued as one TRB, so a gadget
-function driver that hands down an IN request whose entries are smaller
-than MaxPacketSize can exceed that budget with no way of knowing it. On
-a SuperSpeed bulk IN endpoint, a 1024-byte request scattered across 16
-pages of 64 bytes needs 16 chained TRBs for its single packet, more than
-the budget allows: the controller never assembles the packet, the
-endpoint keeps responding NRDY and the request never completes. The same
-request runs fine at High-Speed, where the 512-byte MaxPacketSize splits
-it into two packets of 8 TRBs each.
+irq_work: Spin until the IRQ-work is released
 
-Walk the scatter-gather list of IN requests when they are queued,
-counting the TRBs each packet would be built from, and copy the request
-into a single contiguous buffer when a packet would exceed the budget.
-Doing it at queue time lets a failed allocation or a scatter-gather list
-shorter than the request length be returned to the function driver from
-usb_ep_queue(), instead of leaving a request on the pending list that can
-never be started. The original usb_request fields are restored on
-completion, so function drivers stay independent of the controller
-limitation. A request whose scatter-gather list was already mapped by the
-function driver (sg_was_mapped) cannot be bounced and is left as is.
+This commit replaces the RCU read-side section in run_irq_workd() and
+synchronize_rcu() in irq_work_sync() with an IRQ_WORK_LEAVING flag that
+irq_work_sync() spins on until irq_work_single() finishes waking waiters.
 
-The host side already applies the equivalent workaround unconditionally
-for every dwc3 instance through XHCI_SG_TRB_CACHE_SIZE_QUIRK. A request
-that trips this check cannot be transferred at all, so applying the
-workaround unconditionally can only turn a stalled endpoint into one
-extra copy. That copy is a GFP_ATOMIC allocation of the request length,
-which reaches order-4 for a 64 KiB request, but it is only reached by
-requests that would otherwise never complete.
+> Introduce irq_work_not_busy_and_left() as rcuwait_wait_event() condition
+> to return true if BUSY is set, otherwise spinning until LEAVING is
+> cleared.
 
-Fixes: eeb720fb21d6 ("usb: dwc3: gadget: add support for SG lists")
-Cc: stable@vger.kernel.org
-Signed-off-by: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
----
- drivers/usb/dwc3/core.h   |  10 +++
- drivers/usb/dwc3/gadget.c | 132 ++++++++++++++++++++++++++++++++++++++
- 2 files changed, 142 insertions(+)
+[Severity: Low]
+This isn't a bug, but the commit message inverts the return value:
+irq_work_not_busy_and_left() returns false when IRQ_WORK_BUSY is set and
+returns true once both IRQ_WORK_BUSY and IRQ_WORK_LEAVING are clear.
 
-diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
-index 294d2736cd28..f3fcc5c4d04d 100644
---- a/drivers/usb/dwc3/core.h
-+++ b/drivers/usb/dwc3/core.h
-@@ -389,6 +389,7 @@
- #define DWC3_GHWPARAMS3_FSPHY_IFC_ENA		1
- 
- /* Global HWPARAMS4 Register */
-+#define DWC3_GHWPARAMS4_CACHE_TRBS_PER_TRANSFER(n)	((n) & GENMASK(5, 0))
- #define DWC3_GHWPARAMS4_HIBER_SCRATCHBUFS(n)	(((n) & (0x0f << 13)) >> 13)
- #define DWC3_MAX_HIBER_SCRATCHBUFS		15
- 
-@@ -717,6 +718,7 @@ struct dwc3_event_buffer {
- #define DWC3_EP_DIRECTION_RX	false
- 
- #define DWC3_TRB_NUM		256
-+#define DWC3_TRB_CACHE_MAX	15
- 
- /**
-  * struct dwc3_ep - device side endpoint representation
-@@ -961,6 +963,10 @@ struct dwc3_hwparams {
-  * @trb: pointer to struct dwc3_trb
-  * @trb_dma: DMA address of @trb
-  * @num_trbs: number of TRBs used by this request
-+ * @sg_trb_cache_sg: scatter-gather list replaced by a linear bounce buffer in
-+ *			request.buf, NULL when the request is not linearized
-+ * @sg_trb_cache_num_sgs: number of entries in @sg_trb_cache_sg
-+ * @sg_trb_cache_orig_buf: request buffer replaced by the bounce buffer
-  * @direction: IN or OUT direction flag
-  * @mapped: true when request has been dma-mapped
-  */
-@@ -988,6 +994,10 @@ struct dwc3_request {
- 
- 	unsigned int		num_trbs;
- 
-+	struct scatterlist	*sg_trb_cache_sg;
-+	unsigned int		sg_trb_cache_num_sgs;
-+	void			*sg_trb_cache_orig_buf;
-+
- 	unsigned int		direction:1;
- 	unsigned int		mapped:1;
- };
-diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index 623a6b0e316a..5c127f0b5fcf 100644
---- a/drivers/usb/dwc3/gadget.c
-+++ b/drivers/usb/dwc3/gadget.c
-@@ -191,6 +191,18 @@ static void dwc3_ep_inc_deq(struct dwc3_ep *dep)
- 	dwc3_ep_inc_trb(&dep->trb_dequeue);
- }
- 
-+static void dwc3_gadget_restore_sg_trb_cache_buf(struct dwc3_request *req)
-+{
-+	if (!req->sg_trb_cache_sg)
-+		return;
-+
-+	kfree(req->request.buf);
-+	req->request.buf = req->sg_trb_cache_orig_buf;
-+	req->request.sg = req->sg_trb_cache_sg;
-+	req->request.num_sgs = req->sg_trb_cache_num_sgs;
-+	req->sg_trb_cache_sg = NULL;
-+}
-+
- static void dwc3_gadget_del_and_unmap_request(struct dwc3_ep *dep,
- 		struct dwc3_request *req, int status)
- {
-@@ -207,6 +219,8 @@ static void dwc3_gadget_del_and_unmap_request(struct dwc3_ep *dep,
- 					req->direction);
- 	req->mapped = false;
- 
-+	dwc3_gadget_restore_sg_trb_cache_buf(req);
-+
- 	req->trb = NULL;
- 	trace_dwc3_gadget_giveback(req);
- 
-@@ -1503,6 +1517,119 @@ static int dwc3_prepare_last_sg(struct dwc3_ep *dep,
- 	return num_trbs;
- }
- 
-+/*
-+ * Each scatter-gather entry is queued as one TRB, so an IN request backed by
-+ * entries smaller than MaxPacketSize can need more chained TRBs to construct a
-+ * single packet than the controller is able to cache. Section 4.2.3.3 of the
-+ * DWC_usb3 and DWC_usb31 Programming Guides and section 8.2.3.3 of the
-+ * DWC_usbx_ctl User Guide limit the chained TRBs a single packet may be built
-+ * from to (CACHE_TRBS_PER_TRANSFER - 1), where the -1 accounts for the single
-+ * Link TRB the controller walks as part of the chain when a transfer wraps the
-+ * TRB ring. The cache itself never holds more than DWC3_TRB_CACHE_MAX TRBs, so
-+ * clamp the cache size for cores built with a larger parameter before
-+ * reserving the Link TRB. The guides state the rule for IN endpoints only.
-+ *
-+ * Requests whose scatter-gather list was mapped by the function driver cannot
-+ * be bounced here and are left alone.
-+ *
-+ * Walk the scatter-gather list up to the request length, as the TRBs are built
-+ * no further, counting the TRBs each packet would be built from, and report
-+ * the requests that exceed that budget.
-+ */
-+static bool dwc3_gadget_sg_exceeds_trb_cache(struct dwc3_ep *dep,
-+					     struct dwc3_request *req)
-+{
-+	struct dwc3 *dwc = dep->dwc;
-+	struct scatterlist *sg;
-+	unsigned int cache_depth;
-+	unsigned int max_trbs;
-+	unsigned int maxp;
-+	unsigned int remaining = req->request.length;
-+	unsigned int fill = 0;
-+	unsigned int trbs = 0;
-+	int i;
-+
-+	if (!req->direction || !req->request.num_sgs)
-+		return false;
-+
-+	if (req->request.sg_was_mapped || req->request.length == 0)
-+		return false;
-+
-+	cache_depth = DWC3_GHWPARAMS4_CACHE_TRBS_PER_TRANSFER(dwc->hwparams.hwparams4);
-+	if (cache_depth < 2)
-+		return false;
-+
-+	max_trbs = min_t(unsigned int, cache_depth, DWC3_TRB_CACHE_MAX) - 1;
-+
-+	/*
-+	 * A list no longer than the budget cannot exceed it, whatever the
-+	 * individual entry sizes are.
-+	 */
-+	if (req->request.num_sgs <= max_trbs)
-+		return false;
-+
-+	maxp = usb_endpoint_maxp(dep->endpoint.desc);
-+
-+	for_each_sg(req->request.sg, sg, req->request.num_sgs, i) {
-+		unsigned int len = min_t(unsigned int, sg->length, remaining);
-+
-+		remaining -= len;
-+		trbs++;
-+
-+		while (fill + len >= maxp) {
-+			len -= maxp - fill;
-+			if (trbs > max_trbs)
-+				return true;
-+
-+			fill = 0;
-+			trbs = len ? 1 : 0;
-+		}
-+
-+		fill += len;
-+
-+		if (!remaining)
-+			break;
-+	}
-+
-+	/* The transfer may end with a short packet. */
-+	return fill && trbs > max_trbs;
-+}
-+
-+static int dwc3_gadget_linearize_sg_request(struct dwc3_ep *dep,
-+		struct dwc3_request *req)
-+{
-+	void *buf;
-+	size_t copied;
-+
-+	if (!dwc3_gadget_sg_exceeds_trb_cache(dep, req))
-+		return 0;
-+
-+	buf = kmalloc(req->request.length, GFP_ATOMIC | __GFP_NOWARN);
-+	if (!buf)
-+		return -ENOMEM;
-+
-+	copied = sg_pcopy_to_buffer(req->request.sg, req->request.num_sgs,
-+			buf, req->request.length, 0);
-+	if (copied != req->request.length) {
-+		kfree(buf);
-+		return -EINVAL;
-+	}
-+
-+	dev_dbg(dep->dwc->dev,
-+		"%s: linearize SG request len=%u num_sgs=%u exceeding TRB cache\n",
-+		dep->name, req->request.length, req->request.num_sgs);
-+
-+	req->sg_trb_cache_sg = req->request.sg;
-+	req->sg_trb_cache_num_sgs = req->request.num_sgs;
-+	req->sg_trb_cache_orig_buf = req->request.buf;
-+
-+	req->request.buf = buf;
-+	req->request.sg = NULL;
-+	req->request.num_sgs = 0;
-+
-+	return 0;
-+}
-+
- static int dwc3_prepare_trbs_sg(struct dwc3_ep *dep,
- 		struct dwc3_request *req)
- {
-@@ -2023,6 +2150,7 @@ static int __dwc3_gadget_start_isoc(struct dwc3_ep *dep)
- static int __dwc3_gadget_ep_queue(struct dwc3_ep *dep, struct dwc3_request *req)
- {
- 	struct dwc3		*dwc = dep->dwc;
-+	int			ret;
- 
- 	if (!(dep->flags & DWC3_EP_ENABLED) || !dep->endpoint.desc ||
- 	    !dwc->pullups_connected || !dwc->connected) {
-@@ -2040,6 +2168,10 @@ static int __dwc3_gadget_ep_queue(struct dwc3_ep *dep, struct dwc3_request *req)
- 				dep->name, &req->request))
- 		return -EINVAL;
- 
-+	ret = dwc3_gadget_linearize_sg_request(dep, req);
-+	if (ret)
-+		return ret;
-+
- 	pm_runtime_get(dwc->dev);
- 
- 	req->request.actual	= 0;
--- 
-2.34.1
+> diff --git a/include/linux/irq_work.h b/include/linux/irq_work.h
+> index 7184e12739653..c41c47374d29b 100644
+> --- a/include/linux/irq_work.h
+> +++ b/include/linux/irq_work.h
+> @@ -44,6 +44,20 @@ static inline bool irq_work_is_busy(struct irq_work *w=
+ork)
+>  	return atomic_read(&work->node.a_flags) & IRQ_WORK_BUSY;
+>  }
+> =20
+> +static inline bool irq_work_not_busy_and_left(struct irq_work *work)
+> +{
+> +	int flag;
+> +
+> +	for (;;) {
+> +		flag =3D atomic_read(&work->node.a_flags);
+> +		if (flag & IRQ_WORK_BUSY)
+> +			return false;
+> +		if (!(flag & IRQ_WORK_LEAVING))
+> +			return true;
+> +		cpu_relax();
+> +	}
+> +}
 
+[Severity: Medium]
+Does irq_work_not_busy_and_left() need atomic_read_acquire() on
+work->node.a_flags?
+
+Now that synchronize_rcu() is removed from irq_work_sync(), the non-sleeping
+path through rcuwait_wait_event() only runs finish_rcuwait(), which uses
+rcu_assign_pointer() (a store-release) and __set_current_state().  On
+weakly-ordered architectures, loads after irq_work_sync() returns can be
+reordered before the relaxed atomic_read() and see stale state written by
+work->func(), such as pid_list->lower_list in trace_pid_list_free().
+
+[ ... ]
+
+> diff --git a/kernel/irq_work.c b/kernel/irq_work.c
+> index 73eabcbdcd50c..262ee62ca6e86 100644
+> --- a/kernel/irq_work.c
+> +++ b/kernel/irq_work.c
+> @@ -223,13 +223,30 @@ void irq_work_single(void *arg)
+> =20
+>  	/*
+>  	 * Clear the BUSY bit, if set, and return to the free state if no-one
+> -	 * else claimed it meanwhile.
+> +	 * else claimed it meanwhile. The LEAVING bit is set in case a waiter
+> +	 * needs to be woken and stay around with the BUSY bit absent.
+> +	 * Preemption is disabled to ensure the woken up task does not push us
+> +	 * away.
+>  	 */
+> -	(void)atomic_cmpxchg(&work->node.a_flags, flags, flags & ~IRQ_WORK_BUSY=
+);
+> +	guard(preempt)();
+> +	if (!atomic_try_cmpxchg(&work->node.a_flags, &flags,
+> +				(flags & ~IRQ_WORK_BUSY) | IRQ_WORK_LEAVING))
+> +		return;
+> =20
+>  	if ((IS_ENABLED(CONFIG_PREEMPT_RT) && !irq_work_is_hard(work)) ||
+> -	    !arch_irq_work_has_interrupt())
+> +	    !arch_irq_work_has_interrupt()) {
+
+[Severity: Medium]
+Does this leave IRQ_WORK_LEAVING permanently set whenever the wake-up branch
+is skipped?
+
+On non-PREEMPT_RT systems with arch_irq_work_has_interrupt() or for
+IRQ_WORK_HARD_IRQ items on PREEMPT_RT, the branch below is not taken, so
+IRQ_WORK_LEAVING is never cleared and guard(preempt)() runs unnecessarily in
+hardirq context.  Any caller of the public irq_work_not_busy_and_left()
+helper on such an idle work item would spin forever.  Checking whether a
+wake-up is needed using the local flags snapshot before setting
+IRQ_WORK_LEAVING and entering guard(preempt)() avoids this.
+
+> +		/*
+> +		 * First wake the irq_work_sync() waiter. It will spin and wait
+> +		 * for the LEAVING bit cleared.
+> +		 */
+>  		rcuwait_wake_up(&work->irqwait);
+> +		flags &=3D ~IRQ_WORK_BUSY;
+> +		for (;;) {
+> +			if (atomic_try_cmpxchg(&work->node.a_flags, &flags,
+> +					       flags & ~IRQ_WORK_LEAVING))
+> +				return;
+> +		}
+> +	}
+
+[Severity: Medium]
+Does the first iteration of this loop always fail atomic_try_cmpxchg()?
+
+When the earlier atomic_try_cmpxchg() succeeds, local flags is unchanged and
+still has IRQ_WORK_LEAVING clear.  Because flags &=3D ~IRQ_WORK_BUSY does n=
+ot
+set IRQ_WORK_LEAVING, the first iteration compares against the wrong expect=
+ed
+value and forces a second full-barrier atomic operation on every uncontended
+wake-up.  Setting flags =3D (flags & ~IRQ_WORK_BUSY) | IRQ_WORK_LEAVING, or
+using atomic_fetch_andnot_release(), avoids the guaranteed retry.
+
+[Severity: Critical]
+Can concurrent re-claim while IRQ_WORK_LEAVING is set cause a permanent
+deadlock or a use-after-free?
+
+irq_work_claim() only checks IRQ_WORK_PENDING, so another CPU can re-claim
+and re-execute irq_work_single() before IRQ_WORK_LEAVING is cleared:
+
+CPU0                              CPU1
+irq_work_single(work)
+  cmpxchg: ~BUSY | LEAVING
+  rcuwait_wake_up(&work->irqwait)
+                                  irq_work_queue(work)
+                                    irq_work_claim() -> PENDING|BUSY|LEAVING
+                                  irq_work_single(work)
+                                    flags =3D atomic_read() // has LEAVING
+                                    atomic_set(flags & ~PENDING)
+  cmpxchg: clear LEAVING
+                                    work->func(work)
+                                    cmpxchg(flags, ...) // LEAVING mismatch
+                                    return;  <-- BUSY stuck set forever
+
+Because CPU1's saved flags still has IRQ_WORK_LEAVING set after CPU0 clears
+it, CPU1's atomic_try_cmpxchg() fails and returns with IRQ_WORK_BUSY
+permanently stuck, causing subsequent irq_work_sync() calls such as
+_free_event() on event->pending_irq to sleep forever in TASK_UNINTERRUPTIBL=
+E.
+If CPU0 clears IRQ_WORK_LEAVING between CPU1's atomic_read() and non-atomic
+atomic_set(), CPU1 also resurrects the cleared IRQ_WORK_LEAVING bit.
+
+In addition, because IRQ_WORK_LEAVING is a single bit rather than a referen=
+ce
+count, if CPU1 finishes and clears IRQ_WORK_LEAVING while CPU0 is still in
+rcuwait_wake_up() or the clearing loop, a third CPU in irq_work_sync() sees
+both bits clear and frees the work container (such as bpf_ringbuf_free()
+calling vunmap(rb)), causing a use-after-free on CPU0.
+
+> @@ -298,14 +315,13 @@ void irq_work_sync(struct irq_work *work)
+> =20
+>  	if ((IS_ENABLED(CONFIG_PREEMPT_RT) && !irq_work_is_hard(work)) ||
+>  	    !arch_irq_work_has_interrupt()) {
+> -		rcuwait_wait_event(&work->irqwait, !irq_work_is_busy(work),
+> -				   TASK_UNINTERRUPTIBLE);
+>  		/*
+> -		 * Ensure irq_work_single() does not access @work
+> -		 * after removing IRQ_WORK_BUSY. It is always
+> -		 * accessed within a RCU-read section.
+> +		 * Sleep until IRQ_WORK_BUSY is cleared and the IRQ-work is active.
+> +		 * Spin until IRQ_WORK_LEAVING which is after the wake and
+> +		 * irq_work_single() will not touch it anymore.
+>  		 */
+> -		synchronize_rcu();
+> +		rcuwait_wait_event(&work->irqwait, irq_work_not_busy_and_left(work),
+> +				   TASK_UNINTERRUPTIBLE);
+>  		return;
+>  	}
+
+[Severity: High]
+Can removing synchronize_rcu() and guard(rcu)() allow a preemptible ABA
+use-after-free in irq_work_single() on PREEMPT_RT?
+
+CPU0                     CPU1                     CPU2
+irq_work_single(work)
+  clear PENDING
+  work->func(work)
+  <preempted>
+                         irq_work_queue(work)
+                         irq_work_single(work)
+                           clear PENDING
+                           work->func(work)
+  <resumed>
+  cmpxchg: ~BUSY|LEAVING
+  rcuwait_wake_up()
+  cmpxchg: clear LEAVING
+                                                  irq_work_sync(work)
+                                                    sees !BUSY && !LEAVING
+                                                  vunmap(rb)
+                           ... <-- use-after-free
+
+On PREEMPT_RT, irq_work/%u is preemptible between work->func() returning and
+guard(preempt)().  When CPU0 resumes, work->node.a_flags matches CPU0's sav=
+ed
+flags (IRQ_WORK_BUSY | CSD_TYPE_IRQ_WORK), so CPU0 clears both IRQ_WORK_BUSY
+and IRQ_WORK_LEAVING while CPU1 is still inside work->func().  CPU2 then
+returns from irq_work_sync() and frees the container, such as
+bpf_ringbuf_free() calling vunmap(rb), while CPU1 is still accessing it.
+
+> @@ -316,7 +332,6 @@ EXPORT_SYMBOL_GPL(irq_work_sync);
+> =20
+>  static void run_irq_workd(unsigned int cpu)
+>  {
+> -	guard(rcu)();
+>  	irq_work_run_list(this_cpu_ptr(&lazy_list));
+>  }
+
+[Severity: High]
+Does removing guard(rcu)() from run_irq_workd() cause a use-after-free for
+non-hard irq_work callbacks that free their container with kfree_rcu() on
+PREEMPT_RT?
+
+On non-PREEMPT_RT kernels, irq_work_single() runs in hardirq context, which
+acts as an implicit RCU read-side section until it finishes touching work.
+Without guard(rcu)(), irq_work/%u on PREEMPT_RT is preemptible after
+kfree_rcu() and between work->func() returning and guard(preempt)().  A
+callback such as bpf_task_work_destroy() in kernel/bpf/helpers.c calls
+kfree_rcu(ctx, rcu) without irq_work_sync(), so preemption in that window
+lets an RCU grace period complete and free ctx before irq_work_single()
+accesses work->node.a_flags and work->irqwait.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222141211.AD2P=
+hUB4@linutronix.de?part=3D1
