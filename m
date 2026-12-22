@@ -1,91 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797923246;
-	b=EYnrTHQbXJ8Woh1QnMl3LqEEhYS2oljXkBLl15+mg2f8H9zTom6MaDFdYHMJRKBbN/ju
-	 pZJTq5OscNFIun41/QKO6bXbR/xv8VZj2oo8cCQaxsSoj5lS9+lVIkV+qKHh9yDvqZpsa
-	 +nJg2iIafEQ1TcOzeprfcOo9oy5CbdZa7rPAsTmDogylySfF7HH1iPe0wErl041Xts1qI
-	 Ex3Scg3kotdp7OMscLLDhXE3S9/gEkx83mWpoYXRsbJW1ao80vq95AkcigHF+JdhRLwS4
-	 AALmN0qOxpKkaw9nTdg0cv0zgq91KqBNVP64LtHBLy/dFfqeVEnXcLXiwBvob9VXILw==
+	t=1797923257;
+	b=IubFjFy5xEXn8jezALs9aaYB0u8ypjB0g+EWGmBN/vkI+yQMZNUy6av08EG189Urd+Lz
+	 TXdkEjzjtk9Lnvua12xoPyvfKoOcn1N/mTwnAk5OghRnUppGhEcQNNxbsdY4Y2c//7EK9
+	 pJMJBlHxR8HqrkzJrN0kXADsOS+NNTpDEEyTu+vyJS9/NZarX0ESMZf5IWcLV57pD+VwQ
+	 XZ8WulX4Esy9RGzN+MeihH0xv61uDFTRPmMjWphtjhe2V0GaHvTHA6FGkPgr15Icme2dE
+	 qIfiF2btaQs/GHANVC+Ln5tOFm1X3BZZmDL0ydnXdWGoKcoAjE0qPcaasbtz3Py0iTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797923246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797923257;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=PrpJ0gH3K2ffGCTwv73z6P3DzXoqyCKILcof0/RBAUY=;
-	b=Ylz/VbEEIVqwX+ZKHgXZS8C4iFvBu+2xb3/SVL8LgD5M6Zqn9aE9WmEo79Im5NRCWT/B
-	 a9t0TOJrDjLv5Vg2F8Wqx7qTD7+hANKhpVI8bXrvaoBQBOKro7vZ5crlzyv2TklC4i9DZ
-	 sx8Thsnx0+1xoQJwOIHhHEN3D4lTB/FQPvY1IC95I+RS1/vhkEi6xTbJ41ySCupp2J8Bh
-	 rv3XGeIV3YuykmhFnPb5MUek9upzPmn6SAB62bTuBZkGZafzuQfL318tYgOogzVdZWgh3
-	 UWOPO/RA/hhevpkVOXsNg6cl/jJ0S5xTtABUfh4HV3fm02TcQUdhUJzQcUz9lf5QiiA==
+	 Sender:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=6lb8ijaEUgbPRpkR5iv/nuj9djc5WvwAO4mWlCFozQw=;
+	b=SKdAbVjYw3JcSrrEiXICcEhOPmsj1Hqlh7LlLwlFB2qZAQcnjiX8VHQPQoViVuKBpvUA
+	 5vIHb2eRFKj0W1n1x8pFFv+XmSwSCITLd6QZsjp+2fGFGPNcJ2Bs6qd9X2oXu6f0nb3hw
+	 NBMiwmuwqnT7rp82klb1MQncIZQCnadC+PXQC1RRg9cczmYYklfsMXpIzK+fd1j1J25QU
+	 XCFwNyr6gDG7lo6tpSCyxkZj9S9eu1ez3g7HyRKI6C6ebVAgq8AV57UF2qNqBcyXVO1Dk
+	 bG9P+QIOpEotO3GP3hko2T+ksdrH6TTJr42fb5sUcRAtj/M+FopDZ9lOkeXxvDIMb6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TJRc4XZ5;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rl9Dot6/";
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4861C606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:07:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4861C606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29333606A33A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:07:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29333606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TJRc4XZ5
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce3fbd1c7a1so204892a12.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:07:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rl9Dot6/
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8f23caebb97so324373b3a.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:07:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797923246; x=1798528046; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:sender:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PrpJ0gH3K2ffGCTwv73z6P3DzXoqyCKILcof0/RBAUY=;
-        b=TJRc4XZ5VT+6l5E09JCYlaLv2gJGZrTdujE39G16qjFBt4PO1ePxgJsLmvXr2d1kk0
-         zlhtqOOgxA9FAzfpPxYhozlqbLtBtDjKiKbtVOiKQZXvxN2VTy5ZX43YqpcrgH46AfrR
-         MkQdHoeztrMjsw20N4Zk9NbBWx6hSyPH+vSfL9/jyIfRp7Zhm++GVeGZKs0OTAO2zCnY
-         iY28DDA3Bqfr1tN9K9VBTgFzcXQLTKchYejp89QmsPW7f1y8TrU3OHfGmKrfrtk0ArPK
-         9wIVYOsLNRB4wqhN3tY6cDaS3sa3z8LuUp+9qEWgtcBbFzsFTJK8kz1nykOxqX/Ax+Wj
-         k9Fg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797923246; x=1798528046;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc
+        d=gmail.com; s=20260707; t=1797923256; x=1798528056; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:sender:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=PrpJ0gH3K2ffGCTwv73z6P3DzXoqyCKILcof0/RBAUY=;
-        b=H9p4D60Q8lEmnf9/Xi8x64t/dFcGrZghnMzfcqApUs1TTRjyrkmJDK8oq4v2QvC30c
-         lnN32wTgwTyc5mrM39H6/Ppgyy+VuDEiA3YlHfa/DPhBmk7XN9BLV8ihnb64xgVEfdIt
-         R9K+VuNpuT+wQDPXZJcwxjr93Rjr67YRudvDk2IoPqCKTqHoD9J07QWvBRZAz91VfC3o
-         UifXC1ZqhCXlVsggy2UjwsURAFedqGQb8Ho1iIGD3gQs4fBKPwjjAusePbjDUwahQzWU
-         TC0brwl5o5l1cgD0yCeHVxXCqVv3gUOTIJ1BuFOjcvMBiPRME9TAFBC48rEnl/OfOzB3
-         4kEQ==
-X-Forwarded-Encrypted: i=1; AL+hErHX7/gYRjzwvX8v757jjgmCKCbrrXXcS2xBgffvYkHGhefjFstiJz1YgsZrcD8nV2VWdrUOc6r2GzcL6+0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHaxUZqR2yYpfUusQfAaKM+0RuJDdQyJY9+/AYHiW/fNw299hQN
-	XQly4iQAeKqK/hEVqMnGzQLs7ztuysEDXGd1STTFjZFCfgwTYoBm1oAZczzWrA==
-X-Gm-Gg: AZFdTZcV+b/odbwVOic+i0tiFVZGaSc56ESGhQLjfUrhj+zj10gWbviVeXh8FEjM6dQ
-	4siUoCqLVl+RG4UWVEpkl3nlQEZLi9SbBc7WE9XVjdf62Kbm4SBHtcjQBG+sFwmaNvXnPSHKKPC
-	FwQzKyo1PduEUkHM959tXHhEuDH1lthJBhEWkBWXk8J0/liF2CFfucHE1PZSLe0St0oTYw5ccMm
-	YWjwbJeDvOhczzvIsQ+gUG/eYyLZ1OrIsq47AsBJXcqewv6vQly8DX4qR1QADT4PmUH0iR0kXJd
-	vis17ekfkfnZ6b+uHzN4Gabo0u6pdnpqtOPbWnscxBO1yvgpKQGSysnXqJG1H6CkEDjYOnqA7n9
-	FlOwAcF7RgKmSnijztEMBYjzKi+7m7E4QuDn4aLO+Uu7dnjsnJiz8ljfZgdOVv9U7TJ7vAPzuDc
-	/XQFz0noIgjKkjVCr/Jt9/RoMycNRT8UhcqTtssDAe+5MqM/mnhpB1nf7aj+/Ty4KdceQDpV4T3
-	59OUTxixc//gdoC9tf+AocIRqEkw1EwN80bhPJWkM64Qz/etRSwsP67ii3XL7HOIBiOg//JuCwe
-	p+RfF/K+fiuvqXzD4gt8vcuopY9evJXPidyOi/PK2BfFf1ryPIn1ZEGnSPVEkIkRyuxxM0bL4B6
-	xFVY9VhwWSPbwIADh8w==
-X-Received: by 2002:a17:90b:4b89:b0:3bb:aac9:f8ad with SMTP id 98e67ed59e1d1-3bbbaf8e6admr1038046a91.7.1797923245571;
-        Mon, 21 Dec 2026 23:07:25 -0800 (PST)
+        bh=6lb8ijaEUgbPRpkR5iv/nuj9djc5WvwAO4mWlCFozQw=;
+        b=rl9Dot6/QYbkF4pyiPHQDCg2f3qUrCMn4YYtDwKBmXO22Gx2YFR/VsKdvA/lXt5ncg
+         UdAMk/JgB/pgp3AWYsd8oslmlwNLFGyr/6V3xGEgycZA7LO/5nHPc0yDhpbGcp0yONGM
+         /delG+a5T+X10BNuv/Vv8kIAbiJWf9VB46lCFYBPj4WiMKWjNVaX2JJ6957nXwKZWuXS
+         bb9EqRRHoEAlFbcAJzcb/esxjlSLhtCTKDI6CWa2kcmQv/TXsEmlcTaRp1cBGJRGj0qS
+         IlmzZLnnwutSBZJ1izhwfEFM04vjWv+riSITi1yFZ12pUDdaSTz2/jlRjOig/C2KB/Xx
+         3hJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797923256; x=1798528056;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6lb8ijaEUgbPRpkR5iv/nuj9djc5WvwAO4mWlCFozQw=;
+        b=Qwycnrbhes5rEfP6t/AikUt49dP6guKfQsDlsfQuVrlrs0b9TedpSDMH+ZQT3VDZFN
+         Jlce9+XCZVBnURNFXgIoR40U+71LcY4Z6qw3gJJR3Dhv81ENQEbhUIBt5Rdnnd3MMYjw
+         68aYWuEDr4tRZ8BITPX5KzNWoEAiWJxOyrIbhmSKQX6XgtZnOYt1Gzv2IacubMH3t468
+         TQPPbLgP87LpCR60TBU0+DFY/jqEu+7+EeTBBb8sg2wGHHw6t9Tawpvevwq63O3/kDgy
+         z1YivkQZxivmkHl4aO7e023eeHtJDkdz4olDRjFGkTcysABOXzziY5VLn9nsnfUBZMi6
+         UEwA==
+X-Forwarded-Encrypted: i=1; AL+hErHhU6NxNAsaMYlWXQeybOOH/aobIxnimagCY8JU37FgHlNa1yweCJx54PFMcU6x6aQ0Ic+rqyez+80sUsU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfUCgJn42YYC+1WDESIfWaEwnKhNDEFobamxoVi4nQK/xNUuyE
+	lWPGK4sWAtKa3jjHDieNjFZuZb0jJAFyvtTBIoHifT4EsKvCjWVKLaPcz0h+Yo1Q9o0=
+X-Gm-Gg: AZFdTZekFeltgyhnUHpf0iaysCjnPGefGBuQItzA26ZG2rIupbOvqTRz/Q93NRLqoVc
+	X5oLUyb3WA38ZZFqKoWjKq0Gr1gdhUqbeNWDOMIkb21rdoLj6BFFeZ0l3X37s+aq4WcW8oP/hhj
+	pLBsjp/AvuuqdMJBmcSEB867jWRjsUn289iSHF1CKTb2dNN5i1HknwuWgtUHeTTVr7jTcRGV1Hd
+	CS353SZlZNBG1JiDNFM6zv4i7wX9o8ZFW1/D8wm/vxK8zQ6WwcuX+Uq7kCiYCkdzlkogjHgcz4j
+	OtgfeHjiL2tfRq1jImgr4EThDbLShAAFWPhcxhekO69W8Oh8aoSynimbXlbRcv+53DIVUS1DHTT
+	QYpUAJWO/tErZ2ktMJRTcm/lU2mz/aNAOilEKjllgoUn/sxVcRqGRwzs59wtQE4gC83BqSpik5O
+	TpEKTPI3jZD5z27vcfP5HBjQIG4ycwUI4LAhcBUDapaK2VIvOvQNPKUh2AvaUK/8dbqfi72lV4G
+	1mT5fUQ5WGXbIa6G9AFdy/lE04S8EFdbM/kUL3ygzckOnKrOxzxiNZu4K4ZcAYNpUxUZNQjh1lG
+	BXSEL0xESqE6soRfbo3r8g9Lkp1g+doaF7J2L4WvNY//LI2BpycMd/z63enTL2GyAAjSUNaO6mz
+	HemELQY7MTAHEUfIqO/Q=
+X-Received: by 2002:a05:6a00:92a7:b0:8e9:cfd7:adb6 with SMTP id d2e1a72fcca58-8f274e39953mr1045675b3a.54.1797923256458;
+        Mon, 21 Dec 2026 23:07:36 -0800 (PST)
 Received: from nb-x1-03 ([181.120.128.18])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ae221f3esm15569305a91.0.2026.12.21.23.07.23
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462529bbsm7482483b3a.23.2026.12.21.23.07.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 23:07:25 -0800 (PST)
+        Mon, 21 Dec 2026 23:07:36 -0800 (PST)
 Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
 From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
 To: Martin K. Petersen <mkp@kernel.org>
 Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] scsi: target: core: Two persistent reservation fixes
-Date: Tue, 22 Dec 2026 04:06:40 -0300
-Message-ID: <3b6ef252-c1c7-4f71-8c40-0acdf84a8c7b@gmail.com>
+Subject: [PATCH 2/2] scsi: target: core: Reject malformed ISIDs in iSCSI TransportIDs
+Date: Tue, 22 Dec 2026 04:06:42 -0300
+Message-ID: <709c8c0b-cb8e-4a42-8246-2d1f8a9681a1@gmail.com>
+In-Reply-To: <3b6ef252-c1c7-4f71-8c40-0acdf84a8c7b@gmail.com>
+References: <3b6ef252-c1c7-4f71-8c40-0acdf84a8c7b@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,38 +101,69 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two independent fixes found while testing the I_T nexus series [1] on an
-iSCSI ramdisk LUN with two initiators.
+iscsi_parse_pr_out_transport_id() accepts a format 01b iSCSI TransportID
+as long as at least eight bytes and a NUL follow the ",i,0x" separator.
+It does not look at the ISID itself, so an empty ISID (a NUL right after
+the separator) or one that is not twelve hex digits is accepted. The
+registration that SPEC_I_PT or REGISTER AND MOVE then creates has
+isid_present_at_reg set and a binary ISID that target_isid_to_bin() makes
+up from the text: zero for an empty ISID, and for other malformed text a
+value that no iSCSI session reports.
 
-Patch 1: under a Write Exclusive reservation, a registered non-holder
-gets RESERVATION CONFLICT for no-data commands (VERIFY, START STOP UNIT,
-SYNCHRONIZE CACHE, SEEK) that an unregistered non-holder may issue.
-Tagged for stable.
+The field carries the hexadecimal digits converted from the binary iSCSI
+initiator session identifier (T10 03-203r2, the TransportID update for
+SPC-3), and the ISID is six bytes (RFC 7143, section 11.12.5). Twelve
+digits is the form that preserves all six bytes, the one in which
+lio_sess_get_initiator_sid() reports the ISID of a session and
+iscsi_get_pr_transport_id() returns it in READ FULL STATUS, and since
+commit fb8fd1da808f ("scsi: target: core: Compare all six ISID bytes
+when identifying a nexus") the only form that can match a session.
+Reject any other ISID, so that the command fails with INVALID FIELD IN
+PARAMETER LIST as for the other malformed TransportIDs. Registrations
+restored from APTPL metadata do not go through this parser and are not
+affected.
 
-Patch 2: a format 01b iSCSI TransportID is accepted with an empty ISID or
-one that is not twelve hex digits. SPEC_I_PT and REGISTER AND MOVE then
-create registrations that no session can match; REGISTER AND MOVE even
-moves the reservation to such an I_T nexus.
-
-Both were reproduced on v6.12.113 and tested there with the fixes ported,
-with the different- and same-initiator PR suites from [1] unchanged.
-drivers/target compiles with W=1 and no new warnings after each patch.
-
-The same testing found a reference count underflow in REGISTER AND MOVE
-to a destination that is not yet registered; a fix for it will follow
-separately.
-
-[1] https://lore.kernel.org/all/362d9b46-7a57-41e6-baf8-d281479beced@gmail.com/
-
-Ciro Iriarte (2):
-  scsi: target: core: Fix no-data commands from Write Exclusive
-    registrants
-  scsi: target: core: Reject malformed ISIDs in iSCSI TransportIDs
-
+Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+---
  drivers/target/target_core_fabric_lib.c | 17 +++++++++++------
- drivers/target/target_core_pr.c         | 24 ++++++++++++------------
- 2 files changed, 23 insertions(+), 18 deletions(-)
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
+diff --git a/drivers/target/target_core_fabric_lib.c b/drivers/target/target_core_fabric_lib.c
+index ccfeba6451..150832cb7a 100644
+--- a/drivers/target/target_core_fabric_lib.c
++++ b/drivers/target/target_core_fabric_lib.c
+@@ -299,6 +299,7 @@ static bool iscsi_parse_pr_out_transport_id(
+ 	u32 tid_len;
+ 	int i;
+ 	u8 format_code;
++	u8 isid[6];
+ 
+ 	/*
+ 	 * The 4-byte iSCSI TransportID header (FORMAT CODE + 2-byte ADDITIONAL
+@@ -373,13 +374,17 @@ static bool iscsi_parse_pr_out_transport_id(
+ 		}
+ 		/*
+ 		 * The registration code reads the ISID as a C string, so
+-		 * require a NUL inside the rest of the descriptor.  Keep the
+-		 * existing minimum of 8 bytes after the separator: a valid
+-		 * ISID is twelve hex digits, and target_isid_to_bin() falls
+-		 * back to the first eight characters of anything else.
++		 * require a NUL inside the rest of the descriptor.  The ISID
++		 * is six bytes (RFC 7143) carried as the twelve hex digits of
++		 * its value.  Reject anything else, an empty ISID included:
++		 * it would be registered with isid_present_at_reg set and a
++		 * binary ISID that target_isid_to_bin() makes up from the
++		 * text (zero for an empty one).
+ 		 */
+-		if (buf + tid_len - p < 8 || !memchr(p, '\0', buf + tid_len - p)) {
+-			pr_err("Incomplete or unterminated ISID in iSCSI Initiator port TransportID\n");
++		if (!memchr(p, '\0', buf + tid_len - p) ||
++		    strlen(p) != 2 * sizeof(isid) ||
++		    hex2bin(isid, p, sizeof(isid))) {
++			pr_err("Malformed ISID in iSCSI Initiator port TransportID\n");
+ 			return false;
+ 		}
+ 		*port_nexus_ptr = p;
 -- 
 2.55.0
 
