@@ -1,47 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797925268;
-	b=svikoiueBSj3Pi+vvnE7FrJg8R7c9I5L59SCgemuZe+zS2v6Fa5FXijCldPt0HAYmQTB
-	 8ssTntiIgUS/rsuQ5p5dpmXk0KXAEEr6GoMAWK4MsPx48hz7uk54HCYi1aPANpsTuW0N5
-	 HNeoNlFaC2Mwnb42yHeFKdfHtb8s0EfBKrP26bwGQ9hzSjNL3bqZP2nPAOF5SFyIsZl0B
-	 EbWB9oVEcllKo2Ix4WBckAvaVj4REIfAJpywRcoQQo+JN+rqb1fKWahZPlpwgu7JuWY9p
-	 4oazpPBXvgQqtGlqR4RQ8wGUeSXaLvpIZ3OtpIJRX3F4U7AbNQvdElAlGc5leu4ca/g==
+	t=1797925483;
+	b=gStXuBzAibYOGTBC+lLQLPUA13ANmoeOZ4bUWKq4y2k5fwsMtIXnwk9PCyzi/b+4Cppj
+	 PXXyUyR2layUO6t6M0BE8OIa+QR411sKBdFGNWRISJsGt0ybVuQxz+BvBuzjWaHxkONLN
+	 qzAjX3U1bgMhCfOdT0FjeNdsFjOZzoUDelPoRkCfU6/KE4NBSkemzUg2Xp0k0jBvomDmo
+	 IVMrWFrwaCjXmTYYAeqwmyRfSVVBQYxvmj2Ex7m83m4XQwGMPqLa31t72+QCwrmOx4yLb
+	 Db7YQjqCqXtsbYl3pTKaLlb3fIuq4Anjkn+8UP5DyQB/qpuJqBspk7mxj3alpM3LbbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797925268;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
-	b=EtgZ95cB4NjZeXZVcRCIhqrDIiZZKROQzAbWdbkcRtAOc1yUAPkqlfTqsf1r/Q4U7P40
-	 hBRgpiSabzbAciFcbgW+ZPhLUmCqoGY29ZVlsr5Wh/1sZ27SIY6ZIGuFDAvlmgnXv+tu1
-	 77qVu7LgTuPSudGrwldQ5Qo7/jAVnv9K6fB0PzkraWswwF6YkU5fb8mGnxOv4NwsjgG/P
-	 4BkwdeTlM+YGmUbwPNRVNnLqd5p4qxfA66hinX5IyUy3jjrCOcj11AoqluGtJfLGvuAwJ
-	 B+5EaX6kG8MoXJ0JP7rEAFGMbMaBw0xjCWQKoUcIiSXPgizIJ32bzziX7cCupd5/fqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797925483;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jlwKogzsu04oOuGtVFEP1l2ouwnr45u940INQ6VMAig=;
+	b=SnTGtse9S8ojHiWhUaoSJofca4i0oY+0TU7hV2HYMUjP26hP3pKL+VolIMrFLLqovwSI
+	 i5sK0dboEI51wfuXlY+LdvRD4buw3X0o0V4rl7oWOtG1wKCs1DgX4+GvP+HbJx3dxDeH/
+	 XHtD6nHiYyjw1IDnI7urLaHppNN1tD1f2EMPrb6OczkO7TpshXI+5oYhOcIs8x3OVkDth
+	 Ph/ZIOmE9tNKrocHDSpyZE0dWL3qWTLn43OC0s9Mi6E6wjLcDp/VlPJTGriDr6FkufWEs
+	 JrhOurPfgpTARbwXeFasCiBYfQYNBSKu1VcfN5yXgBRByLi7iCRoMgNg9lmZabYUUMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GIDVqB/q";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B16D5606A31A;
-	Tue, 22 Dec 2026 07:41:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B16D5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id CFD1068D1C; Tue, 22 Dec 2026 08:41:04 +0100 (CET)
-Date: Tue, 22 Dec 2026 08:41:04 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: VeroFess <coderzeng@gmail.com>
-Cc: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
-	Christoph Hellwig <hch@lst.de>, Piyus Kedia <piyus@iiitd.ac.in>,
-	Kapil Vaswani <kapil@presceralabs.ai>,
-	Werner Kasselman <werner@verivus.com>, linux-nfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 4/4] pnfs/blocklayout: Bound recursive volume expansion
- during deviceid parse
-Message-ID: <20261222074104.GC9653@lst.de>
-References: <20261214104059.215469-1-coderzeng@gmail.com> <20261214104059.215469-4-coderzeng@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF31F606A333;
+	Tue, 22 Dec 2026 07:44:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIDVqB/q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD1EC1F000D9;
+	Tue, 22 Dec 2026 07:44:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797925482;
+	bh=jlwKogzsu04oOuGtVFEP1l2ouwnr45u940INQ6VMAig=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GIDVqB/qqc3CF5xVWV7cSkT2IN7bmlrfkbor5aTHp4W31bXUTbf5AioZM1JHXyCij
+	 z9vGISNd1DP4FoB2d9g5RwLpf0HzIg/aWDRQrCFLuS+xSuKWiJeyJClA12juFpTLQx
+	 M6UCfnOrHUgJArlrrcwau6Dd3wbXS2vRTaLCnerYlSB+nTjsHqDmc/DCrWiVLm3Ldq
+	 iXI9Vu7viRPHlM7T7hq8s57aASYopZq0P1aQ/B5oWgC5dF6+0ui35W4phTqRYnBK5B
+	 Ut60b8xBfUxAfB4HvJo6sJe+Jpl36Zfoim8BEBzF9WmKxF9Q3IpN3laMhXkBqG6i3P
+	 ea8dd/EhQXXHg==
+Date: Tue, 22 Dec 2026 08:44:39 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+	Ajit Pandey <ajit.pandey@oss.qualcomm.com>, Imran Shaik <imran.shaik@oss.qualcomm.com>, 
+	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-pwm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/4] dt-bindings: pwm: Add Qualcomm Shikra PWM
+ controller
+Message-ID: <20261222-sloppy-strict-booby-a2a07a@quoll>
+References: <20261221-pwm_qcom_shikra-v2-0-128cf98b2ad6@oss.qualcomm.com>
+ <20261221-pwm_qcom_shikra-v2-1-128cf98b2ad6@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,12 +63,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214104059.215469-4-coderzeng@gmail.com>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+In-Reply-To: <20261221-pwm_qcom_shikra-v2-1-128cf98b2ad6@oss.qualcomm.com>
 
-Looks good:
+On Mon, Dec 21, 2026 at 11:34:11PM +0530, Taniya Das wrote:
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/qcom,shikra-gcc.h>
+> +
+> +    / {
+> +        #address-cells = <2>;
+> +        #size-cells = <2>;
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+This will fail, drop the node.
+
+Best regards,
+Krzysztof
 
