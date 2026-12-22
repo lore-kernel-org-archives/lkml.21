@@ -1,79 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797944183;
-	b=tql7GUVr0VHiU4SEHYQYewdfKlst3rRrs7og+JO/Z7FeerHtVw/udopB8qvCubtP7bOF
-	 7yiOovCBToDL7xgRVwZZzIrCWfZKXmwzP8C1NZMW+8If3tW6gqxSGXSsDXrrYqDAh39Ai
-	 PEw1Q6jWFp08zhYhLzwnjufUpXCWZvDUPQ6BtDW9XB9djl5aQEAL7wiOeMMkYAUsJkPlg
-	 IgtY24nGBiV35C2gaJ2fgwAzejHjx3P0wWTZJ7/cbS3yNNhY6JU4Dj3tDV5ozpd+X61Fb
-	 XPxXJqyFXzmRPAEx5IzDERW1ejgYyGS7U0eQMeFCiZkwfTnajwQucH95+X+CFhPndRA==
+	t=1797944253;
+	b=SF7CE/3qLvmgWIYi7thi35ZqB8zxvioHJbQT68NC8OocOmVSlbJdi71z+M+RdPKYdvcr
+	 67S3puVs0KdsEupUSrJ/dZV0rrc9WhvsW/8gfKIuVZ4RB9ruOijZv5WbDgTswyzRhbpJF
+	 wRLnHIBhI8LGv50kGzOs7pJHbGjAGaBQyoArXUyi/Ko6UlJGUnM+L/C6jK9PQHZPMyPJ4
+	 dalQWO1eUdC9KfKH7N9xFm9cZevdueLY+6vdu8kBBNjogmtTjQhfNlrnuDhAzjoRFYX3u
+	 s9pWZhiPV1wPzpKGc+exuLCStJop+ob2/2UukspyyjI0tGqGvQEgozdc9w/8TMdu3hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797944183;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797944253;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=taVWfQrcz9kjom92WE9uiNBMXb95C5wpxMOxOBjAb9E=;
-	b=caA5J40/IdO+oHJb0b46TRYdM13T2Y+TnEQgVA72hnGtZ4W3wUuEEDa/sS3Tw28Cr7u+
-	 FMgsdEiNoY5SinUM0nHfrmg4oo+jjNX9Kb9pPnrBJd+bqPTiyJHUfReZd05EchPWCeSEL
-	 sVl5S4wCn8eXJONYYYuYcy3g9KlcexYvcYazmjhv38WfrN+/Y7gweggmMabZXvdrquLhv
-	 t5ZOy61ntVLgzGa0wxH+7u6YovAM6srySCHq485cobmPKcE2SY4hq2tL985r5EKqs7gPd
-	 Pjs4VmMKVqIGNlOYop3MIuNsiHS9vpzIi3yG4+OQ8+Yyeazuucr7tHgALGBeDEtrcBg==
+	bh=+oQVP8oz4mHVap1FVvTmlHdhRjX5o0YPGDX+MKrE6Y4=;
+	b=UjpGchtbwTO02WF7ZZHUwJON5BzbQ2Zm8ux764RigJS3XtJd2gJ2o0pyNZQ13X6NMnW5
+	 D2XDlr31lZ+yVumi7TQrtgseXnPGbJ1NXusKXWzv1JAabaITh9XW5HtkwpFlKC5YfE25b
+	 XU5gzqd+VEC0dWZO9YNewPGHMB/k1uwITYZyTPapgFpUEOrSTDiUSkO2FE5d5Oaok7M0z
+	 XS3E7KCrP9TrEVcQTSUSohHdHzKizohZn98e/7U8ERMbedlHHNxaF+1hn84s6sllzdvuQ
+	 iMphfgekS4HGTyOJgc7BJtoO8XWo6+1C+AtIuwF23DjoTJuJfby+KUD6w3XISq7ClHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l7QBp3rQ;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21EC9606A334
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:56:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21EC9606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 10be3404fe0711f19a56ed5b684f684d-20261222
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
-	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NAME
-	IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED, SA_EXISTED, SN_TRUSTED
-	SN_EXISTED, SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS, CIE_BAD
-	CIE_GOOD, CIE_GOOD_SPF, GTI_FG_BS, GTI_RG_INFO, GTI_C_BU
-	AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:ebe8b638-cdef-44c1-aca8-b99330bf31e5,IP:10,
-	URL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:5
-X-CID-INFO: VERSION:1.3.19,REQID:ebe8b638-cdef-44c1-aca8-b99330bf31e5,IP:10,UR
-	L:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:5
-X-CID-META: VersionHash:7db8b62,CLOUDID:4313bc7b48f4777949e33c0efa170865,BulkI
-	D:261222205616GPA1AGOA,BulkQuantity:0,SF:10|66|78|102|127|136|153|865|898,
-	TC:nil,Content:0|15|50|99,EDM:-3|-100,IP:-2,URL:0,File:nil,RT:nil,Bulk:nil
-	,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:
-	0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 10be3404fe0711f19a56ed5b684f684d-20261222
-X-User: sunshaojie@kylinos.cn
-Received: from sunshaojie-pc [(114.244.3.119)] by mailgw.kylinos.cn
-	(envelope-from <sunshaojie@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1632094948; Tue, 22 Dec 2026 20:56:12 +0800
-From: Shaojie Sun <sunshaojie@kylinos.cn>
-To: Tejun Heo <tj@kernel.org>
-Cc: David Vernet <void@manifault.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	sched-ext@lists.linux.dev,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11DA5606A336
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:57:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11DA5606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l7QBp3rQ
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8eeedbd7ae3so368312b3a.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:57:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797944252; x=1798549052; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+oQVP8oz4mHVap1FVvTmlHdhRjX5o0YPGDX+MKrE6Y4=;
+        b=l7QBp3rQ21iKubyJNibGbHcWW8r4/BFXZrpMQJ4axiUrhO25Euq/jU51MUhJXRdojd
+         HxqunhbQBzbGt2lQ1UGDVMck+ezItoWEUQcpscUZDBm9QXytMgSi+ORckhlFEp0dx7C0
+         LipXvA24UJDEVg8+eRt5mp46/wv27KMj+kFxqr3Vht4OWz9OdVIj7Dq3W0+MYb5mxAqE
+         6c03AuPHMTjhVQV6bzr8I4x3MfXWd+lHN7sjYF7nq4u+7ZQbler2hOScqfgSKuPflZgH
+         9yNcSyXiVXIjKdqKykp8nldNLsYn8DJKQhM820Vr6DwKrlXvaKVp/sdpx/e/bI34o6zi
+         Pvvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797944252; x=1798549052;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+oQVP8oz4mHVap1FVvTmlHdhRjX5o0YPGDX+MKrE6Y4=;
+        b=qPSWVPMpRncM1n0OvYCRlJLCGokQRcPCIAzsE/ZnJ/1hd5wRqIR1d0NrzGvib+X36D
+         M3ljIoDyH9tPYUywXuiIELtna/rT8qlK1vPQa078uOWF0lfbmULAOzkXJt/Hsb7cwRQG
+         16Q/EzzJA7l25N1ZtwevhZyIVL+RqzE74d2WAzpAzrOJXyH2cyhWt3ii8OtzZgz7NgYe
+         Uq5Ai9qkPsdJ52a2h+TJz9GyR+CmyIRatquJmXMaHyBf39snUOT0bW4pMpJNCuEwTIOk
+         k1KobTiTqmOdJIyLS0bt3kyQ1a1wRmtYa9hVO71BqKNGKDzxbQnH1ImEpbPZxF8sK3aE
+         pjjQ==
+X-Forwarded-Encrypted: i=1; AL+hErHFJtnRpDQOoiNCNKPRGGUlcAAH+iYBtN9q1eNc7YJsX+Owl25KpvJKzqzMssGwoNlrabNaNxvXe272X+s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCt+QXtnpfr5/1yGZ+jfphRhqiCQZtzaOEC3Z07mcWs7ED7Y/Q
+	RDNB+FKFb26WE7qYR3fSnp9M97e1I9SzO8yVFprh78OuaSXYlxrxQ/M=
+X-Gm-Gg: AZFdTZecR2S1sneD0Tslamp+Y2uYg7J3VwNzaElFUo7dV3j3nADzP7hMmq/avnXUFsV
+	9XANOfFoG9lEl7a0EgPpKrGNMvuDfrhgPR+PcIvW808cpggHM1M0BU60setwXBqbTL83y1KWP9W
+	zdTauigKNMsztb3oe5fD+8ZmaS02UuwbmMWNyno3tcNN2pRZag12odYh2NhXII7x1E0pwqdjf+w
+	21U8zOpc74gIunNpgw/PVwO0mDS9M96EwGl58pxBlQHWZoXkZGEgTQW/7yOXp5mIkg1Fq3NEmHB
+	QoaPHE/fy4/9JRttUrWKw7/vqXrb0xKwhCdZdZ78ZwD05oyGyeHdo1jqAhbzXkqvFudvHKsjurp
+	+p+HMwztrqKCc7HFD6y5JTvNzWuOz42nJqBoErv0h50N6o8pVhWLC7uvPXa0SYI6LFzQiktue9W
+	i6gPzdbSK2s93xz+MXrar4K1xkOsra2JzMsorDgWFGIWUqA/9NxD2aurJpURnowe6MUM3b5I6Bb
+	T+2O1PiQPOJ3wT60+9yQTnU90LocLewtfkAlCrUzAFMTPV969ku1SLb0Z4JDcjtVBzEZS/umTyv
+	7HrgFytwP44OOxfuCwl82LY8xNXSgr0nMA1ON//vvuo4kufRET2NUXxYdA0mNQru9ZGdV8dZ+4H
+	a4GzgwYecSVSks3KO1iP9C5yxmSQztgKsVDE=
+X-Received: by 2002:a17:90b:2686:b0:3b9:8f72:7f03 with SMTP id 98e67ed59e1d1-3bbbbbc76e1mr1637190a91.56.1797944252090;
+        Tue, 22 Dec 2026 04:57:32 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:2dc7:b03b:1671:e534])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b0932a87sm16872084a91.16.2026.12.22.04.57.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 04:57:31 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	linux-serial@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
-	Shaojie Sun <sunshaojie@kylinos.cn>
-Subject: [PATCH] sched_ext: Document SCX_SUB_MAX_DEPTH
-Date: Tue, 22 Dec 2026 20:55:44 +0800
-Message-ID: <20261222125544.345111-1-sunshaojie@kylinos.cn>
+	stable@vger.kernel.org
+Subject: [PATCH] tty: hvcs: check the tty_port_get() result in hvcs_get_by_index()
+Date: Tue, 22 Dec 2026 20:57:26 +0800
+Message-ID: <rc-900-20261210-vc-427-50f92d8d8a3a@gmail.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -86,41 +101,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-SCX_SUB_MAX_DEPTH limits how deep sub-schedulers can nest, but the
-constant carries no comment explaining its meaning or the fact that the
-limit includes the root scheduler. This makes the off-by-one semantics
-easy to misread.
+hvcs_get_by_index() ignores the return value of tty_port_get(). An
+hvcs_struct is unlinked from hvcs_structs only in hvcs_destruct_port(),
+after its last port reference is gone, so an open that finds it in
+that window takes no reference. hvcs_install() then uses the
+hvcs_struct while hvcs_destruct_port() frees it, stores it in
+tty->driver_data and later drops a reference it never took. Root can
+hit this by removing a vty-server adapter (DLPAR or unbind) while
+/dev/hvcsN with the same index is being opened.
 
-The root scheduler is at level 0 and a sub-scheduler's level is its
-parent's level + 1. scx_sub_enable_workfn() rejects attaching a
-sub-scheduler at level SCX_SUB_MAX_DEPTH or deeper with -EINVAL, so the
-hierarchy holds at most four scheduler levels in total: the root plus up
-to three levels of sub-schedulers.
+Return the hvcs_struct only if tty_port_get() succeeded, so that
+hvcs_install() fails with -ENODEV as it does for a missing adapter.
 
-Comment the constant to document this.
-
-Signed-off-by: Shaojie Sun <sunshaojie@kylinos.cn>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
 ---
- kernel/sched/ext/types.h | 6 ++++++
- 1 file changed, 6 insertions(+)
+Compile-tested: powerpc64 (ppc64_defconfig), GCC 14.2, W=1, CONFIG_PPC64=y CONFIG_PPC_PSERIES=y CONFIG_HVC_CONSOLE=y CONFIG_HVCS=m (object only, no new warnings).
+Not runtime-tested.
+Trigger: an open of /dev/hvcsN racing the final tty_port_put() of the same hvcs_struct, e.g. root removing the vty-server adapter (DLPAR or unbind from hvcs); PowerVM LPARs hosting vty-server adapters only, narrow window, both sides normally need root.
+Found by our LLM-integrated static analysis tool under development.
 
-diff --git a/kernel/sched/ext/types.h b/kernel/sched/ext/types.h
-index 943d8d429a2c..4fc93dfb12be 100644
---- a/kernel/sched/ext/types.h
-+++ b/kernel/sched/ext/types.h
-@@ -55,6 +55,12 @@ enum scx_consts {
- 
- 	SCX_REENQ_MAX_REPEAT		= 256,
- 
-+	/*
-+	 * Maximum nesting depth of the sub-scheduler hierarchy, including
-+	 * the root. The root is at level 0 and each sub-scheduler is at
-+	 * parent level + 1; attaching at level SCX_SUB_MAX_DEPTH or deeper
-+	 * fails with -EINVAL.
-+	 */
- 	SCX_SUB_MAX_DEPTH		= 4,
- };
- 
--- 
-2.50.1
+ drivers/tty/hvc/hvcs.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
+diff --git a/drivers/tty/hvc/hvcs.c b/drivers/tty/hvc/hvcs.c
+index b94d59fa3627..43179072fb47 100644
+--- a/drivers/tty/hvc/hvcs.c
++++ b/drivers/tty/hvc/hvcs.c
+@@ -1037,16 +1037,21 @@ static int hvcs_enable_device(struct hvcs_struct *hvcsd, uint32_t unit_address,
+ static struct hvcs_struct *hvcs_get_by_index(int index)
+ {
+ 	struct hvcs_struct *hvcsd;
++	struct tty_port *port;
+ 	unsigned long flags;
+ 
+ 	spin_lock(&hvcs_structs_lock);
+ 	list_for_each_entry(hvcsd, &hvcs_structs, next) {
+ 		spin_lock_irqsave(&hvcsd->lock, flags);
+ 		if (hvcsd->index == index) {
+-			tty_port_get(&hvcsd->port);
++			/*
++			 * hvcsd stays on hvcs_structs until hvcs_destruct_port(),
++			 * so its last reference may already be gone.
++			 */
++			port = tty_port_get(&hvcsd->port);
+ 			spin_unlock_irqrestore(&hvcsd->lock, flags);
+ 			spin_unlock(&hvcs_structs_lock);
+-			return hvcsd;
++			return port ? hvcsd : NULL;
+ 		}
+ 		spin_unlock_irqrestore(&hvcsd->lock, flags);
+ 	}
+
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
