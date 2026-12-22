@@ -1,112 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797957359;
-	b=VVs/0lmAduOH3cgU9vtypSZYUHzbCPLW5kMVTajCNJoj3VGJMbrBznN/e5w/ed0+z62H
-	 9YaFxrNwPuGogQYwYgHMC/OY2dreUeF+oDR7MudCSvjzzOMENd7NDzhT+eF6G29oreO1c
-	 sYFl7tUISge80oPR2jEWONQMc383eBahgJPrtHLESraLoGG9Xred3i3FCz/s33zS28USr
-	 zRR2u8zR0l9pEyd/6aApyhCgwvJKeXnSE2Ko3xlGn4+4wkdlV4Pnp8EvxOizwa3+etLcj
-	 HF2v4Fh1/Ungbt7Q5OdVP8cnYjiGbe0Lrael0il16E2Qh+y41AG1flaDSZecv4TglbQ==
+	t=1797957460;
+	b=a/8/WzeqiatebOocXFAmC0BEh2JXQSv6fVBCYYRtWsnOgX24t8d/Fn0dT6aIQtkvF5ea
+	 cCQTWNI8XUhr7N2ZQZ57pkJYo912O+sh7tpfiGW05eDYMK72XsYDt8A5heKu9pP+zsZ6K
+	 HCvwiUBXiQzB4+kepyo947OYQH/W3xMInRYvFezpJv7L4oOFSBlWUVxiajlQIMcpZiYi5
+	 BfMUMJMvag8xx2Q3CUbFPUoDGgr5/qjXYpzABRRXjQK6fhBnpBZ3qYQCGNMBxmElE8qT9
+	 ZWbPs9UcPVm+X3aH9q5QmunxPJSofNOYRaPoDwGw+CZ2YLjstMVRJ/CF+Hm6q31E7sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797957359;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Y6cdlKLsEegPBO+fD53rgECqK+2jwnl4uGi9BFKKtyI=;
-	b=i8LpGK8gYhHTbaGYKblQRFgxlUBbSEc3rpaB1zLADGDcXD7uvAiM7cpo/U0OJipCL8ba
-	 iU1b6+usfluv/4NlCSkmOor2v18dcjLb8svp0kvf5w5JmTymau6ko/qeJ0+z2nFCzidND
-	 fEUTgt7GtaWgyRgtByNO6GKOZhHQ9NBeVSoJ9I1X5996SBZVQLi6S4Wo+I+KYC1Zd+cXj
-	 SSdje6b6myU58MU+4Pzg/8PFF9U001+AfgYd9P3b80EXBTnmJz2cjRpJGzzJ4zASrAPF4
-	 CeKN+6uF7RGN6P+/tqH9ehuPphLHtUjp5wA7l3kO3DCHwcxFzvG3KTylKblzdkYBeyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797957460;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=doG9fBLtVE7NQdbhscUYC3KLTXpKOdMRJkbx+L+gaJY=;
+	b=k5pe9sj8ilMzNakJScQMXkb6NWlKo4BaSydPTL9u2DVuCcy//BJF0SA5GomfMqtzy6WY
+	 eCiMtGxteLA1kHhqLT+9/fYQYyGQCWoWrK3L26NCuWIngD2flJyNJITm/Bnh1zqJYtGdh
+	 i56sDbe7iriyHQstGXKX9SI34Jfo4+aigYiOjx1WivX+Pl2ohaQaog+kPV/DxDwC9fkZT
+	 sMukGpkCIDQ6EhuONbo9S1J3mkMfagbf+VxTnNzfFOf/n4zPe7xwMT/gsnR2rgBRGCtKQ
+	 L1TIoxE7cXUdmNWWsrlBy6uFHM9yvuLQAn62tkM+PMPrMc/zmuY0pA6A6rWElpo196w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iMnunJw4;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iHGigiHk;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kDFbUn1v;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 617F7606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:35:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 617F7606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C96606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:37:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51C96606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iMnunJw4;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iHGigiHk
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMELNo71773710
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:35:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Y6cdlKLsEegPBO+fD53rgECqK+2jwnl4uGi9BFKKtyI=; b=iMnunJw4Ty4frJr8
-	G7ILXIheQT8IDYcxAr6eTE3ajnYG92XtMAe5Pwtxeypu/LcvZeuCEK3KhijwA77c
-	acnByp6VHDD9IlGmZ7oriBmJp7j5nAYDm8E8gmgLqLX7eSIyJIE8If84ifkpigkM
-	K0NP081+TcpnmRWJweI7EnP978wS0XEURbTT0Hr61oaL9A3WBGUlXyHChsSt3fpl
-	CmfUx/i4wHeXAaCKmczj6VyeukDYhCuwfOE1GxmhKINsPkO5j0QTQXNoHxh8T60Y
-	tFE3WfBwfafWOfOPWmRgznyLhoQKBqmJEDZyzsgNaIdOQARXUZt9GFGkdJeOuVA0
-	BfRLUQ==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqtmqrj0p-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:35:58 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f76729f505so10585885ad.2
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:35:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kDFbUn1v
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797957358; x=1798562158; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Y6cdlKLsEegPBO+fD53rgECqK+2jwnl4uGi9BFKKtyI=;
-        b=iHGigiHkMpcFdzCDSNuqQCW9aUl+W3igZoVikpb0qNaBMcUZxl02RwjRuhDVgtKrph
-         8pGabQE5PIyxzOz7iwRePavuLXYZrzv5KyAkOV+kelCkSr0SeFBkxBCf7P6P8QeBgEm7
-         vZ3RlU9VVwyQHjnuojUX5DT8p11U7KBC3WyTMy/RnZriKYM5QuhsIaT4eAlLwEAQDXz6
-         g9Zkt6MMt5NnmSSDX3rlCqrsJZ3FPseuumoYugP9cWRlK42x1zDtpfY+bT7QrC3swR7F
-         b2h5oAS7yorIPVzynYwGg8WbmSli75ZUYJoOtdqcGK5no7ZQMqjMmwXoNnDpuZfYJgJv
-         8UOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797957358; x=1798562158;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Y6cdlKLsEegPBO+fD53rgECqK+2jwnl4uGi9BFKKtyI=;
-        b=gM8DQ72dkc5xHtMpTDh6piqMIYrJ5wu8JxMWiSLdNZvnJ4vgwwysyNp5ckBM+OXeUH
-         ccisFkCJeMv+ePM2/ptL63SEhQ5XbQ4uI/peFvcvKxbJ2RtDAkNkB/NYWwKJNq8SQCwQ
-         GeYiTHUbgZsJS1E2MV6kGPYSrSS7LuH+WZ7LJRvdBDaTJSfe3d6WCJQkrresBxAArX9N
-         ViPVh8sqh7KLJYjYyJiz4SeTQIZzxXi5lXcCoY96PFpdJ0iH1GSh1L6Nlmo352vxTy6D
-         aGhcj5EpZutWIOCXAAw1fqQZOnDjSXG67A8CHO9DnmSESVs3D2LVKcQPHGg2WDc+ReAE
-         /MTg==
-X-Forwarded-Encrypted: i=1; AL+hErEGirj0IUJczCqHlssydHh/4INwy0630Fu7lRfGnrudjcLmJeU5p2e/Z1HUNt25ShJynYuQJovXfTSB2E4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2enn3WQzNePL4pFQZlb58FMmnoDVtbNmWzLbc6GavOTREoPWd
-	ZS1/doyJSEdGDLBYOVK/8F+j8t4CyPgXsmmzVVCMroxwpgCHyZ4F/3ObRhNsvdzBNin7hAeWnH5
-	obAt3KbfWguJHC15KyB2B90y+iV9EBp4PGlug8AIH3lrpNNG5gT0aJau09LAGZ/viyaM=
-X-Gm-Gg: AZFdTZet6xqevbOia7q4qYKaL1CIPLNNkiVhQ92VedEWNwFdbKsXBqpRdx3ioJuMj4i
-	yRrDJaZ/RBNaxMKg3iBfoOYwx2xHxteiPybRU5poGClTStKUZaWGVdec0yixR8FR7akLm7XrFTF
-	iPHSwANSB06CiFMS7yecNyupUkt6gtPjZk4L8bvV/pRZV0S2dLsftZzyDpxmNkfYHxX7JbLVL5S
-	Ur5+I/7uGGve9D3TS/BRbmTGUBglRlia+DnmbNnjv6vKS+xmhje9MRuzZnRgyJOckHpAqyhGGH4
-	qaZxKtnSXAGa4/RmfcX4RjDkQ0zel9DcctcZDDScZvwZz7sdjtTh2LS0Nzd3nZoGPbHcKd92CnW
-	dgri3N9Ejd3Wshh5UcXgR0r1auhCBiLgnoiyOo1MiW+vNC0aoRm7NrT6xqjCJctHuKrbHq1x97J
-	Oy/aVDXtY+MI1azQoogQ==
-X-Received: by 2002:a17:903:2301:b0:2f7:41d6:23a6 with SMTP id d9443c01a7336-2f772327f91mr23798015ad.41.1797957357551;
-        Tue, 22 Dec 2026 08:35:57 -0800 (PST)
-X-Received: by 2002:a17:903:2301:b0:2f7:41d6:23a6 with SMTP id d9443c01a7336-2f772327f91mr23797905ad.41.1797957357068;
-        Tue, 22 Dec 2026 08:35:57 -0800 (PST)
-Received: from [192.168.1.9] ([106.222.231.138])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21297asm18555445ad.18.2026.12.22.08.35.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 08:35:56 -0800 (PST)
-Message-ID: <b36c252d-69a4-42e7-8495-b3bba46ebc58@oss.qualcomm.com>
-Date: Tue, 22 Dec 2026 22:05:50 +0530
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797957460; x=1829493460;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=doG9fBLtVE7NQdbhscUYC3KLTXpKOdMRJkbx+L+gaJY=;
+  b=kDFbUn1vbG5ecmvfTI2b61VZqDFOZhSUTRpvBxpC8Nm7h/6kbs3kssCV
+   m+Ex3zCRTKMHtInBmdDPZ/4zJ6wqpEwNb+81h/gMwO5adhmTI6xzVp1JU
+   d0XltiwFWbay9LJJTz/7JVbVUOcQ4AP02R5igvAFtE0/Y5ff8LjSivXL3
+   Q7VDmireYuP9HZjJZTQWRio+RYNXxxaZ6bei5qhNP4azLZRaVfjoQWVDH
+   zOwQW3QxKJgdmj6Le67F3fj4O0oYIExNhlzFDVrn+pK8LAc/1GiAt7Vds
+   2CPAHHSVSkVxbio884IxGYFNH3nvNRepoazGPLZ6zSuW8rdXqdZODTLHd
+   g==;
+X-CSE-ConnectionGUID: XqwFGQaRQOSSwITbNhb8wA==
+X-CSE-MsgGUID: /aZYb3mxR8WZKhHa8zNOHA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7093422"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="7093422"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 08:37:39 -0800
+X-CSE-ConnectionGUID: 3531jes+SQyvW3/S++zgOQ==
+X-CSE-MsgGUID: UVwkem6/TK6vRI8/Kc+0Tg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="19401796"
+Received: from smtp.ostc.intel.com ([10.54.69.131])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 08:37:38 -0800
+Received: from ray2.sr71.net (unknown [10.125.111.39])
+	by smtp.ostc.intel.com (Postfix) with ESMTP id 5E82E601D;
+	Tue, 22 Dec 2026 08:37:38 -0800 (PST)
+From: Dave Hansen <dave.hansen@linux.intel.com>
+To: torvalds@linux-foundation.org
+Cc: x86@kernel.org,
+	linux-kernel@vger.kernel.org,
+	Dave Hansen <dave.hansen@linux.intel.com>
+Subject: [GIT PULL] x86/tdx for 7.5-rc1
+Date: Tue, 22 Dec 2026 08:37:16 -0800
+Message-ID: <20261222163716.3466311-1-dave.hansen@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,86 +82,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 1/3] dt-bindings: i3c: Add support for Qualcomm I3C
- controller
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
-        Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, mukesh.savaliya@oss.qualcomm.com,
-        linux-i3c@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261221-i3c-qcom-geni-sdr-mode-support-v8-0-592e26a7bb26@oss.qualcomm.com>
- <20261221-i3c-qcom-geni-sdr-mode-support-v8-1-592e26a7bb26@oss.qualcomm.com>
- <20261222-glittering-chinchilla-from-eldorado-6e5c27@quoll>
-Content-Language: en-US
-From: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
-In-Reply-To: <20261222-glittering-chinchilla-from-eldorado-6e5c27@quoll>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: 6yZf8sL9CTzjHohLGABDgrbqOFCp5Qw8
-X-Authority-Analysis: v=2.4 cv=S+NMU4sP c=1 sm=1 tr=0 ts=6b2aa6ee cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=c3rLT8g5qVy6DGLczvto+A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=4MzuqnXuDWUKXF-DoV8A:9 a=QEXdDO2ut3YA:10 a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-ORIG-GUID: 6yZf8sL9CTzjHohLGABDgrbqOFCp5Qw8
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA1MCBTYWx0ZWRfXwYccMwSvLdPo
- Yjp/HLjJP9EvpwaCVdNjaEwPmxx2bEQaLhajIUeet5+TaG4rroY7szOJHKi7ylsCxKDEQKNNpla
- +GfPnH7PfvDydXqog2XQD92A6D3DI+M=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA1MCBTYWx0ZWRfX9P51tLU4PG7G
- rKTp+F/KOKplZa2xI9aEjBF0JSibsDU+iXATiNYSKMxs9QvalNn+vp3bf5L62Wq9xaIfRFBFXN2
- yrwS7QGC0f2j9X+59aMp+OMlRbvctc9+8rLu/oAhTMW8eWuVX8qlAXXWc75GEXtSmmDBE8Kg1OY
- 0hf9nRD9rRj2JPUd3SiWo35QIHvra75O6NXwvdcmPINzQZHjbwt6NtAlhxDweO6MulTL0cjlt0j
- 6gPZJRSqVNwY6nG2f1Y0GY3YIKqZi2c0MH2oJtvR9NNxFTFrUO1ayl1lQ+iI3Zsuu3tAq/mG/vy
- S685XzMxcNkX/Yr/6sekj96QN3O8dndkV8IdcrnqbzkbYXyrnKnaJibkrEQrWjNGofZ0D60/zG6
- WoZLsZAyVtZqJoaph97ZVHxBZHZUuvEVBcqc0T0AjJJfudhh+ZSbk0P5dxZtCFrevH1Z10BPk+u
- 5KCL/pnOBw5t+uvvqXw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_04,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
- suspectscore=0 phishscore=0 clxscore=1015 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220050
+Content-Transfer-Encoding: 8bit
 
+Hi Linus,
 
+Please pull some x86/tdx changes for 7.5-rc1.
 
-On 12/22/2026 1:36 PM, Krzysztof Kozlowski wrote:
-> On Mon, Dec 21, 2026 at 06:49:29PM +0530, Viken Dadhaniya wrote:
->> +properties:
->> +  compatible:
->> +    const: qcom,geni-i3c
->> +
->> +  reg:
->> +    items:
->> +      - description: SE (Serial Engine) register address space
->> +      - description: IBI controller (IBI_C) register address space
->> +
->> +  clocks:
->> +    maxItems: 1
->> +
->> +  interrupts-extended:
-> 
-> I don't get why correct binding is being changed that way.
-> 
-> Best regards,
-> Krzysztof
-> 
+First, TDX modules are growing fast as new features are added and they
+have already outgrown the capacity limits of the original ABI.  Add
+support for the new ABI. Despite grumbling about the ABI designers
+having inadequate crystal balls, the new ABI is not horrible and is
+fully compatible with the old one -- at least until the "old" 32MB
+module limit is hit. (It hasn't been hit by any publicly-released
+modules.)
 
-IBI_C initialization is required by QUPv3 GENI firmware for the I3C
-address phase, including standalone SDR transfers. Without it, SDR does
-not work.
+The other thing is adding a special earlyprintk=tdx mode. Today,
+a single INB/OUTB in a TDX guest exits to the TDX module which
+decodes the instruction, delivers a #VE exception, reenters the
+guest, reads the decoding and then makes a hypercall up to the TDX
+host. It's *insane* and not the kind of dirt simple flow needed for
+early debugging. earlyprintk=tdx makes hypercall directly instead of
+jumping through the TDX module and exception handler.
 
-Earlier revisions described these resources but did not initialize IBI_C;
-v8 fixes that. interrupts-extended is needed because the SE IRQ uses GIC
-while the IBI_C manager IRQ uses PDC.
+--
 
-Thanks,
-Viken
+The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
+
+  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git tags/x86_tdx_for_7.5-rc1
+
+for you to fetch changes up to 6cde7747bc26c0a2c0597dc81fd64184737e7cd7:
+
+  x86/early_printk: Add earlyprintk=tdx to drive the UART with TDVMCALLs (2026-12-11 09:25:31 -0800)
+
+----------------------------------------------------------------
+ * Handle loading larger TDX module update images
+ * Give TDX its own earlyprintk=tdx mode
+
+----------------------------------------------------------------
+Chao Gao (8):
+      x86/tdx/seamldr: Add helper for module limit
+      x86/tdx/seamldr: Move to new loading ABI on old P-SEAMLDR
+      x86/tdx/seamldr: Introduce SEAMLDR tail pages
+      x86/tdx/seamldr: Rework structure assertions
+      x86/tdx/seamldr: Comprehend tail pages in module size limit calculation
+      x86/tdx/seamldr: Add tail page population for larger modules
+      x86/tdx/seamldr: Add space for tail pages
+      x86/tdx/seamldr: Support multiple sigstruct pages
+
+Dave Hansen (1):
+      x86/tdx/seamldr: Add a container structure for module images
+
+Vishal Verma (3):
+      x86/tdx: Remove the early #VE handler
+      x86/tdx: Move port I/O definitions to a shared header
+      x86/early_printk: Add earlyprintk=tdx to drive the UART with TDVMCALLs
+
+ Documentation/admin-guide/kernel-parameters.txt |   8 ++
+ arch/x86/boot/compressed/tdx.c                  |   4 +-
+ arch/x86/coco/tdx/tdx.c                         |  59 +++++-----
+ arch/x86/include/asm/shared/tdx.h               |   6 +
+ arch/x86/include/asm/tdx.h                      |   8 +-
+ arch/x86/kernel/early_printk.c                  |  20 ++++
+ arch/x86/kernel/head64.c                        |   3 -
+ arch/x86/virt/vmx/tdx/seamldr.c                 | 148 ++++++++++++++++++++----
+ 8 files changed, 196 insertions(+), 60 deletions(-)
