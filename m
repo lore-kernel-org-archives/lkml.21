@@ -1,45 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797910984;
-	b=4WjwhDdOKrkaDyuqzPVjpfE1/l+QU9/gLygJ5KiAHgCkAIAzRdZwuaW0oIILIh6mSvh4
-	 BDEbPhG5SjBnoVjJyhv+noGT5MdK7LEmDcAbmqo2w2QNBKn2eT1JUsjnfwES1u1PBjSG6
-	 a8gsi/cHMUNuhI5SlTKg15bxU6lo3Z9bKB3of069hQnzlAqpJQZPxtQHZRuq120pZAYeQ
-	 9jYnZxCtdgiqqj/pLas5HTpw1q4bvU7O/nHuCk94Y9+RzXkeJqp4jdA/rNEh2tj1TNTn7
-	 U6Jw9b3MKO8gLyrXjzJ/YZp9KmcSgIx8NLwy5s8HNkb+iceAe3V8kLijIDcTdmqWiBA==
+	t=1797911053;
+	b=J8Om7j1MfDb6MrSVfB7jH6Dj42k1GzvnQTGb2WzycvX2TBPeJ03V9K9Ea/zH1ghTqZTY
+	 7d5IePlncDpxEIR9ENlMWLbTGeyGzoPFsYM0mqbkBKLGjr30PVIu7AGuk9CExNvkOyDAy
+	 aHL3GwrTM0SixkW4D7vtg51tQyRUzKXuDLK9vlRXTWwoj3GSgxIRALnx89UGhJx0OkiFc
+	 2HrG1PbKyWkKcZGfZSk0uWgndiZPJBEC8ozAh2fWiBjMQjEn4GchwkaDc+Vo8ucMtSApk
+	 WA0dIvU4kB5051dkuMIAP9i3hMHkXQhbYUbaL8zJ0pxEOnF7/ginYr19D3/1dyMPzeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797910984;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=QO5PHtJsQUrl8ns4hzzzmUhOMTFoNFnSG9rcIaK6U2Y=;
-	b=FaGLBzM9dPUlhCJrUCF0EDPvXUL3yzfXiG02Yc4S4rpcv66g+v2T9WaCj1atbnnqBnBG
-	 es0zCRYFjcjmiv3Xl0lB+u0q/lKAJWTSndixtDaLo5NzYq6+eYsauvZABSQ+XbQw087K4
-	 3dQTyne3eJwUCnEI4xSKjpiu9aTwSS6B8kNa5u9fiQgwRjmhXOHssCknrN9HGJX28bVMe
-	 qcvoKPpPwT5zba39u3uI6lDtztfz5YC8A5ucyEBW5mfLA1jS8fjir2wuq0QlGBsq99wCF
-	 HbDfVfZPuUWESuD3LA6y6YUtXhvnFN+97gjT8LhgXpNwH6saz4qZhHBYGgzwH41VbDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797911053;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=rWo2AOxbCIL56ds+eUEAEji81K9gVuVkrrbfE8OnaHY=;
+	b=zQfB4usUHbyZMzd/DD9AXhED4xbaSCrVjpjUfqxl7aPC2FsqO+db8D+bCWpD8QoYgR7d
+	 hCZ4qqKbHQyY5C6QnIR3aHF4VCPzDxN8cHTk2W6ehFM6s/ssk403cbTO4RAUyLv6+INdg
+	 oHHN+zuGd/cwFFU5zBp3Xo+h+zKOBMxMy25JtoWB8vM+JZniGf63dsRNJi4+cPqzbX9+m
+	 JIkstEshWDt+snXDN+Ip4KE39IWWp1mefFjjzVgho7l4AGjxlwH3HfsriOOhGDeHFtjWG
+	 rkzoqaJ0N2nti3CYYOQYiifQed+tol7LIpIVWCQKGMeNseWL9CJ0uo6kjfurlneyNuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNdVutkh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AzXMUZir;
+	arc=none smtp.remote-ip=209.85.161.50
+Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C5B606A31A;
-	Tue, 22 Dec 2026 03:43:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3F33606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:44:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3F33606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNdVutkh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABA891F000D9;
-	Tue, 22 Dec 2026 03:43:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797910984;
-	bh=QO5PHtJsQUrl8ns4hzzzmUhOMTFoNFnSG9rcIaK6U2Y=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=QNdVutkh4u0zuSFbsVSuk+qh+Uqerw/wMut9AO+rzf153YOHeNQhpoPsvFgC0WAL9
-	 EwrtOmkNLgOqkrZrUe9PMUsRLENTWRDzYJO+LMPJIWkssIsBIZE+bppHCWUHUwYPS9
-	 lDoeZJ5f2tEC9I7x4z2GeFqZ0rRdghjKRD3VAiYqM1GO625Jrl3FzDeA1Ia/pHw7qF
-	 2n9ssPC9zwP0/Vr5nO9wI7/FU7fLXMZpLz5eEG6+zT+9MleqMPiAGe/9EI14fNQLVm
-	 2I/11eqAecayvD+6pG8GJNQMgDjsRiZ7OX1A10NQmaVzoGfLsI1yFdG9sdm48B9Lpf
-	 zYdYj3o38dvag==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AzXMUZir
+Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-722d0f567c5so268179eaf.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:44:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797911052; x=1798515852; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rWo2AOxbCIL56ds+eUEAEji81K9gVuVkrrbfE8OnaHY=;
+        b=AzXMUZir1RnjwaegW8DNCTLvCGg//vTuSZEAUpYuUCmjXF+ODJmQit+O9OFOYl8YQk
+         fhlKVsJaxKj52wUmAGyY9t9BB1LlPTLGHP0ZKCVvlBt5KjyFZkH3sp4Y4WFwehV3z0uW
+         1T7TPk4FuRwg2hIimPBx1sX6YXFQJMzSM++PsWaUK9zOSfVHU3nzpQ6VxTI1Gfe0e9Um
+         MTldQTtZ6L9EHX5ecOufcSeNSlcBxVpINKC6GESErUKtpbJdCDYdudrjzJobogNqSQEH
+         ydJR4HdWu0ZvEyqzKGDf25GdouTw2n5Xg47+W1A5USrW7syS4vRuTEIEa/VErtOm2Kts
+         BQJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797911052; x=1798515852;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rWo2AOxbCIL56ds+eUEAEji81K9gVuVkrrbfE8OnaHY=;
+        b=IdU4Ow5OgpxIo+cR6JGypYNiuMYPmFc4b2mKlq4fRyNF8WTjbiJoTxCpsgiSRBez1Q
+         NZiCY6UGUDCJ5tlZOEwvq6OXyIPgGF1b0kdiyhC91iA4CpG8+K6BHcX8lWPZ8D+pzGKb
+         BEGuJ9Gu3RndOzc0ZnVyL6pMjHM3P5dBP4qtj6JTvP4qTMz7UUSlETXIIw8UzTvPKq9L
+         nl9NbtUodNDtCyaU0xbHoXlDTQF4Gcwx1N4hUbtGCUlRlY2Ywo9mOLyba2WSZ8DGADWE
+         nm2Jc0vUqAnscFy85+XhJ2M5OP1yZ7Nm67YzR/LTrQWE8dE+NhbMA8X4v/oK4d5yWQHS
+         GMNA==
+X-Forwarded-Encrypted: i=1; AL+hErEuZHEqgGhBkfxEiWhfnbq8MRegIYg1PjytsQ+CRSkqNHyrLuWxttlBUflzgzH7pui2I3XvaiRL3CvBGgA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHttaH3IdTi15XFk/ABU9LN9bIsUI0V+B81IYkzdatNIPqQCsX9
+	rfzKOMpb70rM32p7mTeWEI3/82pojb+tnuvKmpXi5oV6XhKS80xBRhNV
+X-Gm-Gg: AZFdTZdvroD0gOnuXIKE2q576fTbpHkqafdShjgj0BZXsgsxLD+YmX1tPD60ggBitXw
+	l/rwAD87VnhcBDw0dXgAHJaXdSOVTrxbNmpgMQEXDXZUoRfucbS3tTDV8/ZkqmQqSxQUB5i6Dg6
+	msugUYxtxluw1sBDRTs8iueATtnB0abFXDaFz4NusWpTFuJddaEShB1Srh2aXgMEX+mND+Y1HxT
+	KidTdE8Mt7nvN6LgTQQZCvz8YffujaMO3wmS9SF2vTArHJIjJWb/AqZi2Bdn3NUb+i4UGBNGU9M
+	hh/2EQ0uMWOsQM37xnmNw3++uW7KW9xRgRvZK8hs0eCE5tJmUShqZHAUq4zwVwGWxwQiqCKXANS
+	OdcgA0j7ikr9mlHjr+AH/7EXJAsTQjmV3goLwwvavXASoEHXfd487K2PQPe2gBJMjub2ceMRgCS
+	fImI28+bJfrO2Qteh+qpjJhpG78L/kgGFclRFyP7B+dYDMjzmD1/nMM7LGFjsCgurlY/SktwRrF
+	seaeGEZIsnV9kfTcdyXHmov9//ElFMoTy78b568y2CjEy4ICJ6zOIq1ImnD337jVWZq97vu/4ro
+	rZlVkzsGTZ2O101MH6psZuGqrcTxHrdiMjp+NCiMu52dSHfRB4UULyFs3XRmK/ypK8jGj7jepyV
+	AwNZ7u7t3wH/JEF+UfmFwxrrZugOR7+r7obuUmnH0S7C4lIRWrJEJVVKv+3Yc9Jdv6t+tREbWfC
+	jQaRc+3erYPPNc
+X-Received: by 2002:a4a:ee0a:0:b0:71c:8173:62a2 with SMTP id 006d021491bc7-73abcd629camr586332eaf.1.1797911051710;
+        Mon, 21 Dec 2026 19:44:11 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-513118217e4sm8215210fac.5.2026.12.21.19.44.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 19:44:11 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: linux-remoteproc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH] rpmsg: virtio: Set vdev->priv before finding the virtqueues
+Date: Tue, 22 Dec 2026 03:44:01 +0000
+Message-ID: <20261222034407.1212056-2-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,53 +98,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 0/2] liveupdate: Check the ioctl number before reading
- the user size
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, 
- pasha.tatashin@soleen.com, Shuah Khan <shuah@kernel.org>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Pasha Tatashin <tatashin@kernel.org>, linux-kselftest@vger.kernel.org, 
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-api@vger.kernel.org, kernel-team@meta.com
-In-Reply-To: <cover.1796710977.git.chris@chrisdown.name>
-References: <cover.1796710977.git.chris@chrisdown.name>
-Date: Mon, 21 Dec 2026 22:42:59 -0500
-Message-Id: <179791097924.2593083.12834928084939828261.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=537; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=qd9x1LaNVLM7u2hbRdgUul9SC7L/ZBqpezBnavPgGVw=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfHGxqbnyNiJUgUPQRA6j4wVhJFXCee1iX7So
- 8VMnoNrFB+JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaynxxgAKCRC7dyhM23N6
- 3mcqD/9EEwLLfpLv8OtRvvAk7Fu+ROiTzFU9MMVNVDqMmHH1FGyU4qENdOYS5Ivcs1FhaFZL3ta
- CaHfbJYrFcfyVATt6UzqIo0aTvpgqL08fETiOstfu5gmP20s74PWmliUH2QgAOiyxwSDhpa2ePB
- P/NXcPwpOabvgr18yWshUa6+0Z6SD1goABIxdBpYQjb2UtWxd+qI5d2O/0pVyW98nAGbDriVAkx
- rBPWR9yVNAjkLk/NRYnPtuodw86Mqnkg8eylt/wy41vinctXjpTAfvppkpPke2W73cJTcO2XqwY
- dA482nBwtHAKWZFEwBqe6U4zBBgc0AL5OCNBzXA93CWmfjQIOGb1q8CRf36ewRphpEczE/DSbhW
- xr/R/FVFkEgUSVH48iKv77V+S3niPvwVnNZlCjTGf5vXv8pS23AKvnw4ZRqfrwVzP8Izbobw/Op
- QJuIZRnzyyZBQHxoGkovqH4s3Dj5THDSTL1PfSmh6l5OFyhHcBUmXayqdhvNAy3H9PRrGzsyyyz
- gjXCu4uQGP2/AK9wk/bEaC5Yxn7cDbvceGT5IGqP9cDdlVx+37W4rhhBm7qm089hTzZvx3YhPZI
- cEAe39Bq7NYdiUgjNjugpfad7nLIDh6r7V5UzwQaNsOB05fo1CADPhkRBajhh+Q/1jSNAyX6+Yt
- QSQqbeNg3bASpRQ==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+Content-Transfer-Encoding: 8bit
 
-On Mon, 07 Dec 2026 22:23:26 -0800, Chris Down <chris@chrisdown.name> wrote:
-> liveupdate: Check the ioctl number before reading the user size
-> 
-> luo_ioctl() and luo_session_ioctl() read the size field from the
-> argument before they check that the command is one of theirs. So
-> another driver's command whose number falls inside their ioctl table
-> fails with EFAULT instead of ENOTTY when its argument is NULL, eg.
-> TCGETS on /dev/liveupdate.
-> 
-> [...]
+rpmsg_recv_done() and rpmsg_xmit_done() take vrp from vdev->priv, but
+rpmsg_probe() sets it only after virtio_find_vqs() and after posting
+the RX buffers. A device that raises a used-buffer interrupt in that
+window makes the callbacks dereference a NULL vrp.
 
-Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
+Set vdev->priv before virtio_find_vqs(), after the wait queue and
+locks the callbacks use are initialized.
 
+Fixes: bcabbccabffe ("rpmsg: add virtio-based remote processor messaging bus")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+---
+An LLM helped write and run and the reproduction test.
+
+Tested on mainline f0457033b41d (x86_64, KASAN), which has the same
+probe code, with a minimal virtio-rpmsg device and a test-only QEMU
+hook that completes a never-posted TX buffer and raises the interrupt
+as the TX queue is enabled. Without the patch, 3/3 runs:
+    BUG: KASAN: null-ptr-deref in _raw_spin_lock_irqsave+0x82/0xf0
+    Write of size 4 at addr 0000000000000090 by task swapper/0/1
+     __wake_up+0x1c/0x60
+     vring_interrupt+0x204/0x560
+     vp_vring_interrupt+0x83/0xf0
+     ...
+     vp_modern_find_vqs+0x7f/0xd0
+     rpmsg_probe+0x2c0/0x1360
+With the patch, 3/3 runs probe with no reports. make W=1
+drivers/rpmsg/virtio_rpmsg_bus.o: no new warnings.
+
+With priv set first, an early TX callback only wakes sendq and an
+early RX callback gets no buffer from virtqueue_get_buf(). This is
+independent of my earlier "rpmsg: virtio: Reset device before deleting
+virtqueues on probe failure"; the two apply in either order.
+
+ drivers/rpmsg/virtio_rpmsg_bus.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/rpmsg/virtio_rpmsg_bus.c b/drivers/rpmsg/virtio_rpmsg_bus.c
+index ab960057ab30..003a657b3012 100644
+--- a/drivers/rpmsg/virtio_rpmsg_bus.c
++++ b/drivers/rpmsg/virtio_rpmsg_bus.c
+@@ -903,6 +903,8 @@ static int rpmsg_probe(struct virtio_device *vdev)
+ 	mutex_init(&vrp->tx_lock);
+ 	init_waitqueue_head(&vrp->sendq);
+ 
++	vdev->priv = vrp;
++
+ 	/* We expect two virtqueues, rx and tx (and in this order) */
+ 	err = virtio_find_vqs(vdev, 2, vqs, vqs_info, NULL);
+ 	if (err)
+@@ -958,8 +960,6 @@ static int rpmsg_probe(struct virtio_device *vdev)
+ 		WARN_ON(err); /* sanity check; this can't really happen */
+ 	}
+ 
+-	vdev->priv = vrp;
+-
+ 	rpdev_ctrl = rpmsg_virtio_add_ctrl_dev(vdev);
+ 	if (IS_ERR(rpdev_ctrl)) {
+ 		err = PTR_ERR(rpdev_ctrl);
+
+base-commit: e4a3ce840f78363d281bf1ff4da1961b63b58bd1
 -- 
-Pasha
+2.56.1
 
