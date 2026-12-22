@@ -1,55 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797930559;
-	b=aLdTmL8EScWhSgkcWHzRVqQxAfaP7yLmu9TtvemOYV7t47v4lQWj07ejlFDOjK8t+/65
-	 Pap4j2jTufwOtih+Y9EFv+GMjeiWNkoj4cBFGBrCJxy+rQAX2CgaMHFFBatro/z7mqHjt
-	 Tk35jK8XIhsR/WTOEDqk9Q22Kjs2jyFuFZaL5GHaInVw3B93li4zdWy9qgPnRLxNF7v5a
-	 I8UhmP4FbZk7PIyvU47TQmgmDk4Cv4O3KRZuNnmTZ9it9GWlH/1Eu1Gz9i/qgcy23aVBo
-	 AgKvDRW1dkXyc48iyh0Rnd0ryiLHfU+9gZccYsh1Ntq83TDbKzJ+EncohAMlUHMf3hg==
+	t=1797930761;
+	b=TxTVbvKOyB+vXSm3SVyRF5M1poPzNdHIeoSq0qoapGjmlgj51wUjaM/VoRT+mmjoeNrB
+	 SbjDFFeMfJ3pR8p1x3yGwwC5gVKkb08yoHi+b0RyWpzN+fZG+1dZGhJz0F2DJG3reM37X
+	 5uLKAGdwKSG2y/Hd0JpPRL5LhfaP1kB+ptj7FLw+24iSxa7HjNmF4nGFNBOnFNDqL0EPz
+	 RoL6731dAUXjK2fOhg1HwLFDc/lWqtQ4FmmE1XNO7e4QW6fWDs8vcbhEJx2bQwbufjUIN
+	 Im7xqkLdgyzTt5LY1P/1Iw2RmxbOGBXnFA5Ng6PM6so12MSDdOrwHzb7fuR7wEtbKig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930559;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
-	bh=te38pLEyneUzH8z+0Dr5FEnSABKB66ArRui0i/+vcxM=;
-	b=sKU8Z0cuxGSf+GCh3k5AVC0J21D+SzzKQ7lYHjjDLHu6cEHFFVWmPcuumB2O2PcDcGli
-	 6WaLLes6aqytq80OpiVvjYDtgAUN9CQmFboUIOrVx6iarvieabew6n1IbGxFELxOSu+TC
-	 VK+4EYX+5NFJKoXXNph2+PF/cT76NVSr6VUHcqFXOvDb0v3lJSDxYcj00DgLgnYg5NEGu
-	 BlSEqmYrJOIEa1e0KUdNoPK7C3ToBQQ4gRHujUxfSrnOcxmCxv1TakmsdW/Nd6XkFHCyD
-	 mR2frunubaQO8EqkPlaVGG61llh82gaC4M+afuBhuZRbs1cq0yw89qBe1GQ6h1HKAXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797930761;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=X5trllQQagvuB5ZRZrE967Yx1Pdq6owGAWWHHLh++wI=;
+	b=eS+cGnBnaA1ozJrRowhvPq12wAwTrGcYwt9u5TfmQdYr3NbvRtlqhZ4gR/9kxL6BRvPw
+	 hc5TJXpOVUmtB6oZ4NhCNfut1zZ9QpJ2WkKLtptk4Hrnud1IOgHrY0QMbMObb1ZoZrelI
+	 xxChaVwDr9cdECFcfqFuMdWafCYeRQ8KPP2AG45a6HYrf4ACajwhDx4WGlZj5Qr26xDrL
+	 iCcX+EpLv1JDwqmZ0QWsrCKls1+xznvUgQvIOfGX+rhZVEvPU6uhFDge7ulASPJI0zAcb
+	 QfsZTED3bP/DEEsSSBQUQPBTLDyZM8zIWBPBbNgsM8LDSc8iJMYYkyICpwmqZWObu6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=2W7XweQP;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=w6rz.net;
+	spf=pass smtp.mailfrom=w6rz.net;
+	dkim=pass header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=EhsxKL1W;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02BD4606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:09:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02BD4606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33666606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:12:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33666606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=w6rz.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=w6rz.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=2W7XweQP
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 9FBCD1A1BA7;
-	Tue, 22 Dec 2026 09:09:17 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 70289602E5;
-	Tue, 22 Dec 2026 09:09:17 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CC52E103C2048;
-	Tue, 22 Dec 2026 10:09:06 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797930555; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=te38pLEyneUzH8z+0Dr5FEnSABKB66ArRui0i/+vcxM=;
-	b=2W7XweQPEwVh/5cizOPJ91tKjEj/KVf4/NN/u+0JRU4vhp3re80AHazngeLCMqLGdWkM87
-	lZ7O8wbDFfpV1fHelahhg7VVinN4GzB3p1wixbjJpoa+Nk71PZR+Db3/VdO0f3gB6nvvHm
-	0uAOs6F8RWSHorbIFjfPrZlEPizCEqK9avCTUVuFEmzmf5qwz+p1DuHEBaduyc35ENURoz
-	5LrtrFf9qi4ZJZoRj7tUj09bumIJQ0cO8lCQkypWTijWgRE7eapkhiQv2JXVGNdGcsp4ev
-	wS7n6nCEcnBwMlzqmVuu6PXXn2OeM51mbR3wA1AXki4I5vGsSosOfJmtsV4ccA==
+	dkim=pass (2048-bit key) header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=EhsxKL1W
+Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
+	by cmsmtp with ESMTPS
+	id fumyxS6axV16IfvvDxjNLt; Tue, 22 Dec 2026 09:12:39 +0000
+Received: from box5620.bluehost.com ([162.241.219.59])
+	by cmsmtp with ESMTPS
+	id fvvCxYWpwdTimfvvDxc4k1; Tue, 22 Dec 2026 09:12:39 +0000
+X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b2a3f07
+ a=30941lsx5skRcbJ0JMGu9A==:117 a=30941lsx5skRcbJ0JMGu9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=7vwVE5O1G3EA:10 a=VwQbUJbxAAAA:8
+ a=HaFmDPmJAAAA:8 a=5d8ouf6VY2zo9kNVMBcA:9 a=QEXdDO2ut3YA:10
+ a=nmWuMzfKamIsx3l42hEX:22 a=L5EjiQpGQaFGZdqT14z7:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=w6rz.net;
+	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
+	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=X5trllQQagvuB5ZRZrE967Yx1Pdq6owGAWWHHLh++wI=; b=EhsxKL1WRO9PJnEynPmA1lMdLz
+	28DdrKZv/7HR8bTuzCcRlx2fjfTslYuE5mJ0gTiPN4BHVv05rELb5Sm7aNyDM4hnNDjP7uM2yYIaA
+	WK6nshTa3kQhnA/JgD/wv8fox70LXVvND9XNBceQ+5VhpqlQ9y3k7WtSmmJ+uLR76YcyFZOfwnJ+E
+	Nv9y/XayaiCrk0Vy5Ow7HvboAzy9NadNB6YNHeRDL/X9YAvTiD/1b2MatlOflh0WsA0oeFG4oA3WM
+	CPyXTosVJn9qVB9594Jf/PavUWKcW22BH5Kd6GSe+CDG+wHoGCG0ht1qsHhbfWd5JXsncaO9JRE+3
+	w5rUbW4Q==;
+Received: from c-73-162-206-103.hsd1.ca.comcast.net ([73.162.206.103]:44902 helo=[10.0.1.180])
+	by box5620.bluehost.com with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(Exim 4.100.3)
+	(envelope-from <re@w6rz.net>)
+	id 1xfvvC-000000000Bh-0kwP;
+	Tue, 22 Dec 2026 02:12:38 -0700
+Message-ID: <dc6d6aa5-ede5-4482-befb-7b1dc0cbb97b@w6rz.net>
+Date: Tue, 22 Dec 2026 01:12:36 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,47 +76,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.18 000/336] 6.18.71-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261221155103.306125005@linuxfoundation.org>
+Content-Language: en-US
+From: Ron Economos <re@w6rz.net>
+In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/1] drm: bridge: samsung-dsim: Add platform-specific
- data for the imx7d soc
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Jan Kuliga <jan.kuliga@camlingroup.com>
-Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, 
- Andrzej Hajda <andrzej.hajda@intel.com>, David Airlie <airlied@gmail.com>, 
- Inki Dae <inki.dae@samsung.com>, Jagan Teki <jagan@amarulasolutions.com>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, Jonas Karlman <jonas@kwiboo.se>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- linux-kernel@vger.kernel.org, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- Maxime Ripard <mripard@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Jugunu George <jugunu.george@camlingroup.com>
-In-Reply-To: <20261221162728.916533-2-jan.kuliga@camlingroup.com>
-References: <20261221162728.916533-1-jan.kuliga@camlingroup.com>
- <20261221162728.916533-2-jan.kuliga@camlingroup.com>
-Date: Tue, 22 Dec 2026 10:09:03 +0100
-Message-Id: <179793054351.362218.17167319402517637515.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - box5620.bluehost.com
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - w6rz.net
+X-BWhitelist: no
+X-Source-IP: 73.162.206.103
+X-Source-L: No
+X-Exim-ID: 1xfvvC-000000000Bh-0kwP
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: c-73-162-206-103.hsd1.ca.comcast.net ([10.0.1.180]) [73.162.206.103]:44902
+X-Source-Auth: re@w6rz.net
+X-Email-Count: 37
+X-Org: HG=bhshared;ORG=bluehost;
+X-Source-Cap: d3NpeHJ6bmU7d3NpeHJ6bmU7Ym94NTYyMC5ibHVlaG9zdC5jb20=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfCuALdpQs+JHZ9dFdS9iCU0HCcKHtVTn8Z9xflzgd7XRlXEyqufMdh1aJtT/w+0nhKygf7CGXWNZIGPjcTq3Gx0yAYEkIYpZwfSVSMZivX8p/i3cgMhR
+ KlnVjkLkcJ6BLNMZGzuna4goDrLC5PLtf3JcOc19CSS9ohdj7tBs6aiU2pEEWEzrNW6NvrufgXLevQ3eU97hvak5+uFBqufJs20=
 
-On Mon, 21 Dec 2026 17:27:28 +0100, Jan Kuliga <jan.kuliga@camlingroup.com> wrote:
-> According to the NXP support, the D-PHY bridge residing in the imx7d soc
-> is basically the same as the one in the imx8m{m/p} socs. Therefore, its
-> driver can be properly reused for imx7d soc just by providing required
-> imx7d-specific data and handling several, similar to the imx8mm platform,
-> hardware configuration differences in the video source LCDIF IP block.
-> 
-> 
-> [...]
+On 12/21/26 07:49, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.18.71 release.
+> There are 336 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+>
+> Responses should be made by Wed, 23 Dec 2026 15:50:31 +0000.
+> Anything received after that time might be too late.
+>
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.71-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
+> and the diffstat can be found below.
+>
+> thanks,
+>
+> greg k-h
 
-Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Built and booted successfully on RISC-V RV64 (HiFive Unmatched).
 
--- 
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Tested-by: Ron Economos <re@w6rz.net>
 
