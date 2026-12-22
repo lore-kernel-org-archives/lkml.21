@@ -1,78 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797927408;
-	b=k3ScCAqe6Xs+deio65K+NfKw9HY1OwBGk5DNddYzpoME8nHhvDIYBco4nR5yEAWVUE13
-	 XzESPFM5UIfJBmrsfhxb63Pmd2SGhuq9WTtrzBx8nPQmpPfulvb4YYQ3I0SYbZXB7xqEb
-	 18m7FDPPnjziaszN1IycTI2l1iEk6h+Qwz+Bu6D8LbZnBOVxtCcwvLyCyq4fvWu7QGsZk
-	 YPjZU28O7YqaHCu4lhsS73cOmbLSCFYXdpS7Sk4lO1fuNmjkgXB49cloJ0wUpdAUdWH1D
-	 FfQNfOJWhC76+2ZlppuduVNmv6fxQhSeiayZEEZjZX1hAXJ+MQTFirqycMu2wqTfwcg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927408;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xksNdAccYTUKKzapc2t3Z/JxpOHHgVW6nRffAKRtzfc=;
-	b=CKtiG3neNM+oS0GzaqvmYGsGNW+HqNRwRYkz+zXjz20oosjd9QpDdOEk7VtSKhzDiX5I
-	 zC446AFHr8Dwf1Sg2q3/hGjipxXDQ8iPediGwytUmbsAtryRUZMvh5ZwVjpuNU7r6cBXt
-	 nCUhlt0B/xh8w4uWvjj0ge7rwYlFyyHAMv8LNPr8WkJQBmtfgBi4DITFKxq+HKxTmI5mJ
-	 UGccQ+qWfyLjMk3xiONT6WNU/H0X3D4pAyAM4aFfHYAbd+ghWr+oApM8c2y7syCMWiJ1K
-	 Ly1999UYRiiFDW9lvYMgd9XtVqjU/UYGXd12SZYWhBLudtltjjHqflcdyW9mXmagTEA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cCKa6PQz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87F3E606A6A0;
-	Tue, 22 Dec 2026 08:16:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cCKa6PQz
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797927408;
-	b=reeheK6SaZ3QdG9vaLxorb5XSwqUe7N6YrD2kM8c2MZe/M5V6LIEclsKkIf+kCf42Ana
-	 dDpWyz4AC8RecrCfgYL2UAi0JtGUR+i+mutSAakEETNIocDoCJuZIMt3pjfpq/G8JnZsn
-	 qRbTQwuul/TjDHVG0vH+u4D5+m6TtA4dVU4o70fABZkT3Zhs9u7BJX67BpMuyStqeKLP1
-	 J6Xvzs1qq5fOE8AakP6Jx3fDG/wvTBVMdNmHRwEWcNAQiUtimtnYfarMma+9OyiLj9qFY
-	 a237I8O8EjqpIGdsxXoWDDSl4Eu71zJagBAHQF0XGBMZtvOeE0zwHONrNpCM8l/F95g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797927408;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xksNdAccYTUKKzapc2t3Z/JxpOHHgVW6nRffAKRtzfc=;
-	b=c0mREQxScyLwy9CG0vMzKCjzE8YvigwJEZOkvA/cBpm+bBtSnwSSHJGFn7jZXr0bwlNj
-	 G9Khaw6qETYM/p0+aFX7VRthuNdEKMtzszsFA/05rI7aOx+QnMZXGnD8vCnbZ6oDdXd+T
-	 zyFjff8ufx+G99YzmwUicb044qXlq9GOUJ0EmbAvItuNdMJP8Y8SxBWVM7UQ8GM2PsT9V
-	 99pb9dP0skkXhWQYRc9MaQnf+PMYMLH4TByDBcVC2JF6LkDDHq4KwKiuS9cr1Yf+kgNm6
-	 gcWS11VHZaPBpiW0l5fl+Rb5F/DPPlVLUITviH/OjB8jKCU2KtkU6GfUlL0AswetlnQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797927505;
+	b=zj29KWIBsRQIKDGh3ezWxOCK/wm/TT8quFMi/uJH5kzVOxeuWbOxk5ySI5O7cpOu+21Z
+	 zFdAzk8PC6Iy+qRVd24692i8ylwU6h5RmVxELP922qQvlZlMk7iKpGpw941mvqX6XcduK
+	 LmtG3x91Y28XxgFUUzyP58fHi1sX+5BLAS4klUy95SnaAv8L5zy+kSBYa9zFObEwABaBc
+	 grXKj5BPfeYmoBXgD+rd+qVC8f0o8Z8FQvQvdMIYQpjeyaJhxhRCmOgrZLtkuDDpnRZEG
+	 39Xi97w7WLQzc5SyPfQMf+jwkyibVfHRSPiLWkhDg5WwZbFEAAykKdfKt307JWPVDIg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927505;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info;
+	bh=PE4fgo9XA8ZN7jc25Ztk5P3MCSwiBpKOVBmu6m/vy+A=;
+	b=DAfxpw7Jyeu0DRy98NqdS5iYZeWIPxAWcA0bWjXBPVTY3DA12RHSQijnPeYi1NuuDV9j
+	 l5smxO9jIZ2dnK8Sghez9Hi/QHxeRbG/eQAvHMOLW78/5WnAiGEfW+sWN5NJSxrrJ1G18
+	 czzTwx24mDBTEwhn+1EYAE8ArUyhORNEd7Ry74aZ/f1gozrQvGMkHf9x98lQmYU6oq+Pu
+	 p5MVOfiLljB269RGs6adQGJgWgC+QCND2KS2UGrYHgAYJ7zRvPlKW/wnGNWydMjhtJYFa
+	 PeChX6/K6uiU9SsCc9BhXkizbitVxWp1JuU4fG8kIIR0LsD78h5+h2jgxiiQRBydj3Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=J6sLmvW8;
+	arc=none smtp.remote-ip=91.207.212.86
+Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B655A1F000DE;
-	Tue, 22 Dec 2026 08:16:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797927408;
-	bh=xksNdAccYTUKKzapc2t3Z/JxpOHHgVW6nRffAKRtzfc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cCKa6PQzPQgF8e3ARYlC/BY8IGsSal1EMm1ffFsC0MLp+pY01RCcnRxwRGLJzTO/L
-	 aFvkkqy2G2w+GBVSD9McJesh1v0g5FZ/fnI+6tnw1A+ym8IUVTEJz5Q3bdyugzv+eY
-	 0qhKNtvWPz6zf4tXwDxTby+cgrhf2xoIEO5OHZnED+J5ZTrA5NyWtx/0mz95VmlP1W
-	 RcE9vv56aJds1zKuJu+iha+NYym4Wye2wQu8HsEHNFCFYEum664DRNXqj22wWJBJLc
-	 hlaHhQOJaDxsOHhgbqFKEpnr1wTCQzW5cLhpvmJFHiyISZP3Hzqb8lWwDePdE7gyLP
-	 nRPvt+j49bm5Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3E8BA566A7;
-	Tue, 22 Dec 2026 08:16:47 +0000 (UTC)
-From: Muzaffer Kadir via B4 Relay <devnull+muzafferkadir.mainlining.org@kernel.org>
-Date: Tue, 22 Dec 2026 11:16:17 +0300
-Subject: [PATCH 4/9] media: qcom: camss: Fix data-lane check
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F249B606A337
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:18:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F249B606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=J6sLmvW8
+Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
+	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BM8BlEf1889011;
+	Tue, 22 Dec 2026 08:18:07 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=dk201812; bh=P
+	E4fgo9XA8ZN7jc25Ztk5P3MCSwiBpKOVBmu6m/vy+A=; b=J6sLmvW8mAvrBUR7B
+	etFu9JyaQAi6VBTcGUIi5e3JuBiYGYp07aQ8ejFPyIq3VDReqnOx7KByhgwT92q8
+	gzWJqlSBi+w45/rK62h65etvcvIvq6A/n26tBfSpTQZc3j8ygQazq4mzsKDRmgyh
+	9vxnf4HQbEmE6uomwm8HMR/HDjGsKO03thnZZNRi56ajze5pgjlEY1oJIySfTvfZ
+	tB9gmUYxvAgjS2Qt6Qex+GbSFzyJxJOW38o/WCwlqGTMgJ4ZQYCMoQ+Qz97pNmb9
+	+d2TR0hRlHis4+woACvo9mWyifH25xMqebRWD37QHujC6y7n5pffIoJIV+0r+x05
+	XEcCQ==
+Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jnh2whva6-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Tue, 22 Dec 2026 08:18:07 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 22 Dec
+ 2026 08:18:06 +0000
+From: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Date: Tue, 22 Dec 2026 10:17:44 +0200
+Subject: [PATCH v3 2/7] drm/imagination: Make common firmware interface
+ header arch-independent
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,62 +72,119 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-msm8952-camss-support-v1-4-a709c141d393@mainlining.org>
-References: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
-In-Reply-To: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Bryan O'Donoghue <bod@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org, 
- phone-devel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Muzaffer Kadir <muzafferkadir@mainlining.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797927403; l=985;
- i=muzafferkadir@mainlining.org; s=20260816; h=from:subject:message-id;
- bh=/+yPV7JZ04pG3l/MmQQzSt+RendELEkFu7hJ+1MXwdM=;
- b=zAlb96pm6zYBKV8yEZbPjDaOmwtYcEcHd0/n8ArAmxdOOb2R7QAj4jqOlq6N3NsoLYU8rhKEJ
- RG7Z1hWrnKJCaEyp3gBsEt/3jFCDss/Y3PXSU/CjvSzb20P7Ll+nO4X
-X-Developer-Key: i=muzafferkadir@mainlining.org; a=ed25519;
- pk=4zkv4suQ3cYcO4Z7CrV8JSSjEGLBGepUtvQCFjgnYIU=
-X-Endpoint-Received: by B4 Relay for muzafferkadir@mainlining.org/20260816
- with auth_id=954
-X-Original-From: Muzaffer Kadir <muzafferkadir@mainlining.org>
-Reply-To: muzafferkadir@mainlining.org
 Content-Transfer-Encoding: 7bit
+Message-ID: <20261222-prep-ddkopsrc-2574-drop-remaining-rogue-prefixes-v3-2-b62ef6c09a6d@imgtec.com>
+References: <20261222-prep-ddkopsrc-2574-drop-remaining-rogue-prefixes-v3-0-b62ef6c09a6d@imgtec.com>
+In-Reply-To: <20261222-prep-ddkopsrc-2574-drop-remaining-rogue-prefixes-v3-0-b62ef6c09a6d@imgtec.com>
+To: Alessio Belle <alessio.belle@imgtec.com>,
+        Luigi Santivetti
+	<luigi.santivetti@imgtec.com>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-kernel@vger.kernel.org>,
+        Alexandru Dadu <alexandru.dadu@imgtec.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797927483; l=2514;
+ i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
+ bh=rHl3ltm3EhF4Nj5cv0aFDhx8psWw3qMGrFoEECp7JQk=;
+ b=hmgIG46D+oXQIXufp41TFstwsx2UJ2st42YMhCYwiaswyYx6kWdkllTOSRypS17/q2q03DsUc
+ wQhZ1JHUWDqDl/8PVOxEybjOCgIBDuhFMb1s/bHHOXL4tQZafFN4E5y
+X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
+ pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
+X-Proofpoint-ORIG-GUID: ZkLLiYhbDUGzKIpj3RH-lKHPBJOOHX-R
+X-Authority-Analysis: v=2.4 cv=KdNHIgYD c=1 sm=1 tr=0 ts=6b2a323f cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
+ a=r_1tXGB3AAAA:8 a=dqRXL2eRIRetNl9ipnQA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxOCBTYWx0ZWRfX763GfDYBXAyG
+ 4XJgVFcFhXLQQv+6nQYDZNuYCnG/YmG5PJ1QOzoxOCPTngqrqIPFxs/zFOCXTHJhfWw98gekvAZ
+ m+/T4Js3JOBFE5Z7fIpgqnkz1xtaO+Z2pwocRK7Id6ltRROdA2aMesuwCLOriBNOqQavM1hpZaT
+ +dtoHXo277FgQFK0RQWUxVcCgP7Z6leWX5Tqt1BM4eC5pFcN7peTwARKRqttzQxgqeVJFxShZKp
+ DBu0aGRM96GJZrOT6Hp3qXZ/5UE46PC2K9UK3355ij0ZQCc5kOUFAzodRWUDEXO6RB/9y4iL0Kx
+ 4sWW1PQBlz3nVB778eZZjx1G/iBHdr85mb/4Eu0v6gKe8ltCOWyTD/F6scPIHES8JW2Y1heqkHM
+ nalDcKcOQyOXe/H5xMlnoAG3XQCaigQQrEgHRD1Gkg1EjDpPAr8NHcFbPpFgnUuhzGGc2zFqYxN
+ 6jab2itusP0ei6aYStA==
+X-Proofpoint-GUID: ZkLLiYhbDUGzKIpj3RH-lKHPBJOOHX-R
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxOCBTYWx0ZWRfXzQwcrKcvEU2t
+ ZNvZH2g3McXinQSvrw6T6+6DsmmrYwT/+Q+ltu02nG5gbmZTrCby67d3/4e0QBk6jnbss3nZgWN
+ ISEu/1FkiCvI5Qym3Y0buWzaJek9iIs=
 
-From: Muzaffer Kadir <muzafferkadir@mainlining.org>
+From: Alessio Belle <alessio.belle@imgtec.com>
 
-Some devices can use lane 4 in data-lanes.
+This header file contains definitions common to all PowerVR
+architectures starting from Rogue, so rename both the file and its
+contents to reflect this.
 
-Fixes: ba5752445d3dd69c772560330c812ccb99ad6e18 ("media: qcom: camss: Use data-lanes starting at 1 for new CSIPHY mode")
-Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
+Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
+Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
 ---
- drivers/media/platform/qcom/camss/camss.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/imagination/pvr_context.c                           | 2 +-
+ .../drm/imagination/{pvr_rogue_fwif_common.h => pvr_fwif_common.h}  | 6 +++---
+ drivers/gpu/drm/imagination/pvr_rogue_fwif.h                        | 2 +-
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
-index 189f4bada15a..17185a0e8467 100644
---- a/drivers/media/platform/qcom/camss/camss.c
-+++ b/drivers/media/platform/qcom/camss/camss.c
-@@ -5290,7 +5290,7 @@ static int camss_parse_endpoint_node(struct device *dev,
- 	for (i = 0; i < lncfg->num_data; i++) {
- 		u8 lane = mipi_csi2->data_lanes[i];
+diff --git a/drivers/gpu/drm/imagination/pvr_context.c b/drivers/gpu/drm/imagination/pvr_context.c
+index 406e0758e860..4ef1ef4744dd 100644
+--- a/drivers/gpu/drm/imagination/pvr_context.c
++++ b/drivers/gpu/drm/imagination/pvr_context.c
+@@ -5,11 +5,11 @@
+ #include "pvr_context.h"
+ #include "pvr_device.h"
+ #include "pvr_drv.h"
++#include "pvr_fwif_common.h"
+ #include "pvr_gem.h"
+ #include "pvr_job.h"
+ #include "pvr_power.h"
+ #include "pvr_rogue_fwif.h"
+-#include "pvr_rogue_fwif_common.h"
+ #include "pvr_rogue_fwif_resetframework.h"
+ #include "pvr_stream.h"
+ #include "pvr_stream_defs.h"
+diff --git a/drivers/gpu/drm/imagination/pvr_rogue_fwif_common.h b/drivers/gpu/drm/imagination/pvr_fwif_common.h
+similarity index 94%
+rename from drivers/gpu/drm/imagination/pvr_rogue_fwif_common.h
+rename to drivers/gpu/drm/imagination/pvr_fwif_common.h
+index 6ebb95ba98a6..ef3d60f04b20 100644
+--- a/drivers/gpu/drm/imagination/pvr_rogue_fwif_common.h
++++ b/drivers/gpu/drm/imagination/pvr_fwif_common.h
+@@ -1,8 +1,8 @@
+ /* SPDX-License-Identifier: GPL-2.0-only OR MIT */
+ /* Copyright (c) 2023 Imagination Technologies Ltd. */
  
--		if (lane < lane_base || lane - lane_base >= MSM_CSIPHY_MAX_DATA_LANE) {
-+		if (lane < lane_base || lane - lane_base > MSM_CSIPHY_MAX_DATA_LANE) {
- 			dev_err(dev, "invalid data-lane %u\n", lane);
- 			return -EINVAL;
- 		}
+-#ifndef PVR_ROGUE_FWIF_COMMON_H
+-#define PVR_ROGUE_FWIF_COMMON_H
++#ifndef PVR_FWIF_COMMON_H
++#define PVR_FWIF_COMMON_H
+ 
+ #include <linux/build_bug.h>
+ 
+@@ -57,4 +57,4 @@
+  */
+ #define PVR_MAX_NUM_REGISTER_PROGRAMMER_WRITES 128U
+ 
+-#endif /* PVR_ROGUE_FWIF_COMMON_H */
++#endif /* PVR_FWIF_COMMON_H */
+diff --git a/drivers/gpu/drm/imagination/pvr_rogue_fwif.h b/drivers/gpu/drm/imagination/pvr_rogue_fwif.h
+index 2f8daa93c9e6..b8cb34403568 100644
+--- a/drivers/gpu/drm/imagination/pvr_rogue_fwif.h
++++ b/drivers/gpu/drm/imagination/pvr_rogue_fwif.h
+@@ -10,8 +10,8 @@
+ #include <linux/kernel.h>
+ #include <linux/types.h>
+ 
++#include "pvr_fwif_common.h"
+ #include "pvr_rogue_defs.h"
+-#include "pvr_rogue_fwif_common.h"
+ #include "pvr_rogue_fwif_shared.h"
+ 
+ /*
 
 -- 
-2.56.1
-
+2.43.0
 
