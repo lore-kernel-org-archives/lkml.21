@@ -1,96 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797976318;
-	b=oALcBUdPpZMwJch6vfm80dxLupM73ckd6mB5Hf9VD5ZDOg7d9iIirzmfmrRxERaN/ibO
-	 z90QsqE3qLTO/tLsfigrDb3Sssz00A18jQljdMsQrvz7i5UByJBix8J67d6dWubSfnGqI
-	 CAVvqMQtnt1K2zMQGi0TBFplCEvGl4B0tUL75BJF9ImK+8uAIpnSXtaGSKrTL5bSmY6BQ
-	 QjchfB8PQ3MVgfA3YAj+rYh/EdLOR7ubIiXzRIeaU8TtaYIKb/gfplsW8EAMFZUXpv4Hb
-	 EC0e/ifnG/ohUTTagRhATh4kydnrp5qpT8Y4kNW0VzDYhf+FRQatGqTaZcSw0bhTy+A==
+	t=1797976322;
+	b=mZO0UGWxqPiM8nI7DVEvc+vyvPs2SNHb1qAh8b6KIbfbxTA53vAZVsGEgfR6kqvcQHcL
+	 qAX5ui1PNWFQdjTSXwTCU0iHVpX0ZZ+S1xQa0sutgbPuCzw1g2iWyzj3ZJay4LfK8RVC2
+	 AWsGNs7WA5Fm1nfMDnaeMdnWi8C+AegDOlimM9qlIddm7TftFxkI13r/nsqDMNyK6nL4U
+	 MCPXo6PhbmLWkOxKFe8FkRNtXcfKWwsSqS2AW1HWuSLYGVkznGhQKm62+a31+o0XJN6ga
+	 EmW4I7fg1/teUS2oeYoelCpBF2Ah3PHxcY+rereelAJZUeTNfvsHow3unW7xMsCGMSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976322;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=cJ5FNEkEdotO1K6XXtH4jjr6+lhVqpHUrqJpszjKQ4o=;
-	b=S/qaxj53Y+PsTc0xpgr1LPwvYRd1w+nfdgXbNlkjvVoH4xvxahrDT9kuKLXggvi7If6Y
-	 4hvJMOK4+R7J+/Vinx3N56BO8fC1oM8WLCjSp4h1iuyZHmaPn36gcuVljPMI2r5DlBFqv
-	 Dn9LaFFwOcyg9lGVl/ulm+Kfu+zO8Mw0Je8CmSMIe6SFSmeXxPJ1kuBOmKiTxnDNQ16d3
-	 p2SFKdkS2tl+1hoJpAszD2HmB9xK1erZzGZZdk0c8hpZjd14rKMXNoekjpcX+8AF4fMBV
-	 sZt5L11Dj0nOGvDGuxP2d/KBud4vcbnV6q6D9uPKtK5ZwZw6JqtUCiMvJzWQxmBsV7Q==
+	bh=KllvYQhdpEtF1T7bZHbTYUUuk+DCow0Xa6pPe54FLC4=;
+	b=f+01Wi6YXqPKjzy+hf4LFl6+xj9hkWUhmJALni0P624l8MzCN2Ngc7gBSMK4lOIxPSec
+	 NSidXWiGRRQEyJTxZxdNrov12MSh8v5sPd3BmZ6SkJvlTEAPJtOwGyBLb+2r2Y2ZMnxUm
+	 s4t0kIJX5r5cRwDPi2E2wz1k0MZX3pt2ZrenkBvRZKfqT0Ly5ceWFgqMMxk+/t9YxHyjn
+	 EfQAkyCBPNFJb1aJXkJUgNPJeTUW1IqpioK3xqAHe4DW0w5RxKO2+bWiHkKBxm5kuvG9A
+	 SVZrRCRJgRqqST+xCNii2S8jaM5Wy34caZDAvI1fz3ekh3IS95o6igCDSiqKzmymlGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DofN6JFj;
-	arc=none smtp.remote-ip=209.85.210.47
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AL9C7RRl;
+	arc=none smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF767606A68B
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:51:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF767606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D7C5606A33C
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:52:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D7C5606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DofN6JFj
-Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-8668ee26fc7so354725a34.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:51:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AL9C7RRl
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-7324cbf4783so821306eaf.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:52:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797976317; x=1798581117; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797976320; x=1798581120; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cJ5FNEkEdotO1K6XXtH4jjr6+lhVqpHUrqJpszjKQ4o=;
-        b=DofN6JFjv6eb25GdTtLHqSvkENUH0PTcDxT+j47m/j4BezKgG74zVrzslQnLSVkhIi
-         bxKOLXEoiBJSx6ND71TUoaa6wZEpgoT+OYXFPBoA/ReDQU1wEY6jNWp8CNO+C7Nq9DT9
-         yw5srKbrP1pbLZNBpu0+JZIrj+m1aDSwTIM2zPbPteCYuLh6Z02rYhksdexhW6701jHP
-         UfBen/YqR7AIdHJfic4tpL08ZXQvzKcreJgyB2Mdjla1v45Y8ySfXiqs0zyXPsevc/wX
-         oVUmimTIWqsJATOJwDVU5rMtm7Mf4jOb0ktbFHx4z7BxpT12HYuIv4M2rfCfYmqBx+OA
-         VDGA==
+        bh=KllvYQhdpEtF1T7bZHbTYUUuk+DCow0Xa6pPe54FLC4=;
+        b=AL9C7RRlIzaHpiQG3L7K4Aj8eFbfo6HMNotX0FEgNsN7EQJ1z2vMM2hCyjSa+Ttu2T
+         TzP3H2IIfUdBfoSIRfeLinH/ptnkwwgbuXNw+SdKjfWlGjYk3fJY6Rlv4Ez7gZ4cJnvE
+         TdP+TnczA4Qt81HgkvafwtGD/uzrXr+pqP4k45ZILCxpAkKcY6K4eUI552fOhurjpcPY
+         p9ovexAn/RH4VIVrHAGiBKNF1CtIjP3T1NMFOnolku27B8rDk75m7n9l8PgCTeuSYh1D
+         iFYOcFdWsJcPLLhmszcKTG4mphaKZA76IR9IHXmwYrbxnznmqfYhW8BxIUgyWZJGvvq1
+         CeKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797976317; x=1798581117;
+        d=1e100.net; s=20260707; t=1797976320; x=1798581120;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cJ5FNEkEdotO1K6XXtH4jjr6+lhVqpHUrqJpszjKQ4o=;
-        b=d865q0X/1X02LW7MdcFaoFmUJF8NtIVVvp1+Xf71UTkYQlIvEl2DlTdY948gUvfdAs
-         i84qBtm6tX6QU6KwW9CAnKLyebLxdT/vmy73Yjm6jnGUPQVS9k9zBL1wF2WGzaQNPhaG
-         w9Pz0NMFgYgLhgM5WD36JgwnUzsKHshLhkJmb9/LQZ2Eb747glpBTi5kUWkop0NO2+7E
-         QVowxrC3xbqTED6ENnEogDJUysp6NvlHxUz3K9aSwapFJrBsmB43pgmQjbvao/hs/ggo
-         kBsxcFgw5K5opcqDVeTl7SQqegrYDA2TJIYsdUTZ646ziopWgosJlXeO00zZy17LGXUv
-         n1MQ==
-X-Forwarded-Encrypted: i=1; AL+hErEBBeALumbm5Sj5R/5yKNT+hyGK7NNZdJuSgSNRajd5nodL0/90w2y+751pr4km5KpTDk2qcPe0jn6/mx8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uErIjrw/UooCOf30wGjFw55atCEr4zXML+15LZf/+YZOQqhKC/0
-	Rmy8EqiyrJ3A2euPP4rbBxmhE5x8yhAHuZij1awX8gjiNH8cZYuaIjFE
-X-Gm-Gg: AZFdTZdlh4zgevVqIwUljD49XskhYvBaNngig0nQYfDLy9fDMSdFe2udvtd9OOcdsMw
-	f1SA7f7W9K/iM35wOuaoca3tHt0T+G+GVaDO7OLXUkFwiNoWw/3CEXvtOjcdhL+mdypp8Fyp5Jf
-	qTpbElaDapYBnW1KhN5yRUIR7ByxPFXACZiO0yjNvu4j4mKLZ6exZdxykNmi/rFsoDyO5I1+NLA
-	jutLWM+A5ve6VquSEl81giUJ1QNnxIC+vECVFuHnoRKUO5wrZNH6Y8bODIzxQAg8M4STk6uixVa
-	5H0SsnsuTb+YRMag1eZW/jNjvfNto2TTxBC/QEmSmECKiUSY9EpNtI1+kLw80E/Nwb44JqdNvtE
-	DYLtflUTbMdYxLlwc0dhiM8jfQvb/H0hXFWK6D31DH7zBe2baGKGL3eUJLKDU9m003hMCYHE65y
-	PUaEtfhiRvTabjkr+8uwFs2okhTPg1Y/5qg3W9IVQ4YbljKk6/YPjUypqL1HNonkdYVAi3Fi8Z4
-	rHhNVMUCAugD2s6CHZv9xHhkWv9trOVkl8h6EAbZP3OP8fnAQKrpQvJr3No5pOK1zYo1q5IP1EH
-	+LpPFo5spYm6oQzfvBPe5bCPFvhh8XkpxGEhHRzQ30OpFxO0+LGc9CSom3rM3eC+kpcGHgPyUT8
-	Zj8/jwzfZz274ImfMnEIVwpPkUTphmlyj1rM+NSQ=
-X-Received: by 2002:a05:6820:3385:20b0:716:bbb5:feb with SMTP id 006d021491bc7-73abd9e1011mr2393994eaf.7.1797976316648;
-        Tue, 22 Dec 2026 13:51:56 -0800 (PST)
+        bh=KllvYQhdpEtF1T7bZHbTYUUuk+DCow0Xa6pPe54FLC4=;
+        b=YATqcbBw0DHZJADTBAz4lY2FKPjQnovtjxRPBGycpjzod8GjH0XMehah8CGweWwhSa
+         5QKm4CRuZBfOw+7irKWebs8aBrpH6H4wtQ4jr8ZLXiClaGEtKmShuAoNTGzrS7NFnDkS
+         5VTFsUYKIznOtVtWYYLsHwQHn9dtHmMWgVB7l1t5YQgx4BpHhR5whm7wHyGyA/W6Cydy
+         P9dtKIYBK9kgNQ/ebhZBGms4jKyffHik6a8a7v2uFG4xN8JE8U0+dRCk0f4MgtMHHjge
+         DC/ca+gNjDsy4BxMksGfKpQu52eTlyTcIyN+SOLK3sCOFZDW6qZHgLa1lQElnl68cg2c
+         +FRw==
+X-Forwarded-Encrypted: i=1; AL+hErGsR46ojVu6CxxW+Vk06k3Pf/QXL/TOMlX480vjyHk2c9bJMKYClLSxr2eCDz9b7uZEfL9yxjvef1dhT+w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEnCh3AvguSnLh8z8gE7MPC4sG4Fia/ng4BJLYTDO7VicejQ8FP
+	Do4Zd5of9p9J24vtdU7mIVBJ26RA0tRxb1/As2ZZjV3f4lb7HUfTI3wxl2ko3f5G
+X-Gm-Gg: AZFdTZdKTgCvGcqNvBdQLHR42eg1igM8DkIhdvaiB99OWiqsfBjQ/U4Pt0ridtmLSYa
+	bTdtajm7afGvrvtgdUueitdXZHhvZRFWd2aIKmQVHGVDPmIOnpu/6ekSMFi9euJhh3hcbSAK4Xy
+	SBZwemPNyi+tzZTulTPBPygnY80ucjmKARZYn2dq6W0sae/waRHTHnJaUXga1vPzl2rniPosi8g
+	mnIb3yBqdvd1cwrRixlPRxO6GtR2yWAx6In+IzH9ld+0//YohLDgVHSR9evgQn1q8q7PSE5E0hf
+	rfhmar7bXHcjNgNptAJH8oAqcrXxhzrh2+87TAsGE5/EjBD1dIEsPp4cqLj5XUWJsKe08CKx3p1
+	AerY5AAPZ8RSXiznJVPlJFh1q/5e97J8SlHyM3zen/MDz+bATHDVVx6RKwmz56S1LJvXwDZMPVB
+	igoXFja13Gw39QEeqUzvW4q7wyedNyWrb6VmQmbYZ/U44IyV4eYqKFuehPeUD4a4HgsvqKOJGJL
+	mt2V78/CDd4C2ScByH6j6MOy2tRPgwlmmtwLbRzhy/ATfpDltzf1IcD7rIQvBCkDgPPIfvL01wC
+	qDvagYJXzfeDofZMXjBW/Pv4FVy6LuKkJMdumnE9lSoOj00K+uLOhBodGXfesOSyXjeTrUNULyc
+	MY/Tt1/MMCWou/yTcUS7wTv482dLJ+24XdzUrqMU=
+X-Received: by 2002:a05:6820:1786:b0:71a:ce08:baeb with SMTP id 006d021491bc7-73ac61acc6fmr2499413eaf.49.1797976320149;
+        Tue, 22 Dec 2026 13:52:00 -0800 (PST)
 Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665b79ebdbsm9879068a34.9.2026.12.22.13.51.55
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-512097ae65asm10638914fac.6.2026.12.22.13.51.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 13:51:56 -0800 (PST)
+        Tue, 22 Dec 2026 13:51:59 -0800 (PST)
 From: Luyao Bai <bailuyao1997@gmail.com>
 To: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Ben Greear <greearb@candelatech.com>,
 	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Ayala Beker <ayala.beker@intel.com>,
-	Shahar Tzarfati <shahar.tzarfati@intel.com>,
-	Ally Heev <allyheev@gmail.com>,
-	Daniel Gabay <daniel.gabay@intel.com>,
-	Benjamin Berg <benjamin.berg@intel.com>
+	Luca Coelho <luciano.coelho@intel.com>
 Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH wireless] wifi: iwlwifi: mld: clear resuming flag if resume alloc fails
-Date: Tue, 22 Dec 2026 21:51:53 +0000
-Message-ID: <20261222215153.2691465-1-bailuyao1997@gmail.com>
+Subject: [PATCH wireless] wifi: iwlwifi: pcie: unmap TX buffer on bounce workaround errors
+Date: Tue, 22 Dec 2026 21:51:56 +0000
+Message-ID: <20261222215156.2691527-1-bailuyao1997@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -103,59 +100,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-iwl_mld_wowlan_resume() sets mld->fw_status.resuming before it
-allocates resume_data.wowlan_status. If that allocation fails, the
-function returns -ENOMEM directly, skipping the out label that clears
-the flag again.
+When a TX buffer crosses or ends at a 4 GB boundary,
+iwl_txq_gen2_set_tb_with_wa() copies it into a workaround page and, if
+the caller asked for the TB to be unmapped later, maps that page with
+dma_map_single(). The caller's own mapping of the buffer (oldphys) is
+not added to the TFD, so the callers' error paths, which only unmap the
+TBs already in the TFD, never release it; this function has to.
 
-Nothing else clears fw_status.resuming, so until iwl_mld_wowlan_resume()
-runs again, iwl_mld_add_key_to_fw() and iwl_mld_remove_key_from_fw()
-return early without sending SEC_KEY_CMD, and keys installed or removed
-by mac80211 never reach the firmware. The direct return also skips the
-err path, so in_hw_restart is not set and mac80211 is not asked to
-restart the device as it is for the other resume failures.
+Two error paths in the workaround do not:
 
-Jump to the err label instead, like the other failures in this
-function.
+- If mapping the workaround page fails, the function returns -ENOMEM
+  directly and skips the unmap label.
+
+- If iwl_txq_gen2_set_tb() fails after the copy, oldphys is overwritten
+  with the new mapping and meta is cleared, so the unmap label unmaps
+  only the new mapping.
+
+In both cases the caller's mapping is leaked when unmap is true.
+
+Jump to the unmap label on a mapping failure. On a set_tb failure,
+unmap the new mapping directly and leave oldphys and meta alone, so the
+unmap label releases the original mapping as it does on success.
 
 This was found with a static analysis script. The hit was then checked
 by an AI code review agent, and I confirmed it by reading the code.
 
-Tested in QEMU with a test module that registers a mac80211 device with
-the driver's private data and a software transport, and calls
-iwl_mld_resume() with the allocation of wowlan_status made to fail.
-Without this patch fw_status.resuming stays set, and a following key
-removal and key addition return 0 without a command reaching the
-transport. With it the flag is cleared and both commands are sent. The
-iwlwifi KUnit suites pass before and after.
+Tested in QEMU with an emulated IOMMU and a test module that sends
+frames through iwl_trans_tx() with the frame data mapped so that it ends
+at the 4 GB boundary, once with more fragments than the TFD can hold and
+once with the mapping of the copy made to fail. Without this patch
+DMA-API debugging shows the original mapping still present after the
+frame is freed in both cases. With it the mapping is gone.
 
 Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
 warnings.
 
-Fixes: 8580be27e2cd ("wifi: iwlwifi: mld: don't remove all keys in mcast rekey")
+Fixes: c4a786b32621 ("iwlwifi: pcie: work around DMA hardware bug")
 Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 ---
- drivers/net/wireless/intel/iwlwifi/mld/d3.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/wireless/intel/iwlwifi/pcie/tx-gen2.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 The fix, this changelog and the test code were drafted with an AI coding
 assistant and checked by a separate AI review pass; I reviewed the
 analysis and the change before sending. The test code is not part of
 this patch; I can send it if that is useful.
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/d3.c b/drivers/net/wireless/intel/iwlwifi/mld/d3.c
-index ce959363f62c..28dbaad29701 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/d3.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/d3.c
-@@ -2281,7 +2281,7 @@ int iwl_mld_wowlan_resume(struct iwl_mld *mld)
+In the test the page allocated for the workaround copy stays allocated
+and mapped after either failure, with and without this patch. This
+looks like a separate leak on the same paths (the error path of
+iwl_txq_gen2_build_tx() does not call iwl_pcie_free_tso_pages() as the
+A-MSDU path does). It is not changed here.
+
+diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/tx-gen2.c b/drivers/net/wireless/intel/iwlwifi/pcie/tx-gen2.c
+index b235a4539d7c..fdd440c3321f 100644
+--- a/drivers/net/wireless/intel/iwlwifi/pcie/tx-gen2.c
++++ b/drivers/net/wireless/intel/iwlwifi/pcie/tx-gen2.c
+@@ -118,8 +118,10 @@ static int iwl_txq_gen2_set_tb_with_wa(struct iwl_trans *trans,
+ 	if (unmap) {
+ 		phys = dma_map_single(trans->dev, page_address(page), len,
+ 				      DMA_TO_DEVICE);
+-		if (unlikely(dma_mapping_error(trans->dev, phys)))
+-			return -ENOMEM;
++		if (unlikely(dma_mapping_error(trans->dev, phys))) {
++			ret = -ENOMEM;
++			goto unmap;
++		}
+ 	} else {
+ 		phys = iwl_pcie_get_tso_page_phys(page_address(page));
+ 		dma_sync_single_for_device(trans->dev, phys, len,
+@@ -128,9 +130,9 @@ static int iwl_txq_gen2_set_tb_with_wa(struct iwl_trans *trans,
  
- 	resume_data.wowlan_status = kzalloc_obj(*resume_data.wowlan_status);
- 	if (!resume_data.wowlan_status)
--		return -ENOMEM;
-+		goto err;
+ 	ret = iwl_txq_gen2_set_tb(trans, tfd, phys, len);
+ 	if (ret < 0) {
+-		/* unmap the new allocation as single */
+-		oldphys = phys;
+-		meta = NULL;
++		/* unmap the new allocation, the original one is unmapped below */
++		if (unmap)
++			dma_unmap_single(trans->dev, phys, len, DMA_TO_DEVICE);
+ 		goto unmap;
+ 	}
  
- 	if (mld->netdetect)
- 		resume_data.notifs_expected |= IWL_D3_ND_MATCH_INFO;
 
 base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
 -- 
