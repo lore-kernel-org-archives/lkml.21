@@ -1,92 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.239
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797912721;
-	b=HfTRXwv/n9VOy3jNl8M7zVuDtmrV+s6dZfgz+g05hYPsVR28GGARbkmJKKgkzDZVcRdm
-	 CQvnpwDdeU9U1g1UH5er2pFqlq6ljuRYg1UToC1R1ymx0IkxeKGgRxIqtwTAOYnx/D6r0
-	 b7ZoUjHJu4UP+MjYKDB/XbG+yRm7Rn3GzSCG3ZdFqIPf+4wEw03eqjEvl38eoCa8bgvfU
-	 shFsiV5FPzni5GC515vXA1AX/WySazRaiwK1gTZzicVXPMMrVLxNQG6EwjIsiBSvZTFmA
-	 Mm0rVLW2hNHEitbVNcxU8krw0iscBtjdCBGupoLakFwDo1wO75sU7KgUA4UIGJ8P1sw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797912721;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Date:From:To:Cc:Subject:X-OQ-MSGID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Te2JsvfOah/CCYWx3KY6AMuoAs5yYfMsRnFRXsTGHhA=;
-	b=qN6KJv0rb3VEr/pBk6YBgn7AMsLbKlLjgy/nnYQY7x66OsksIYhc+HBRt3m+n40VRZjR
-	 ZuqnXg4+C9oG28Kfhi7ykBD/FsA8KKnDHaJtsZ8XTEztnImUvWddvYdyqhQ+Hwkbmvp3y
-	 XB/x5+biK9O/rOVUxGT/todfaAY52MIIsv3s9Bri9pRgLic7PAKZFzEANSri+fo22Qq4i
-	 XiKZWTO44ttNtOdg0KI5jCAFK1jVK0zIVOzMqQZuurewm85oGkKQ4WcCh8doq8g58/mlV
-	 Cco+BuFvUlA+YvdTKyKCLYqNV5imDDOpmrCThWJ+7Qixc2xKS+8ZcuzUXcJpRCWnDww==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yosoro.hk;
-	spf=none smtp.mailfrom=yosoro.hk;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=FQpUcCXQ;
-	arc=none smtp.remote-ip=203.205.221.239
-Received: from out203-205-221-239.mail.qq.com (out203-205-221-239.mail.qq.com [203.205.221.239])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.227.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797912942;
+	b=i9Et0QnDqDBo5MJ8rC7C3W9lsEjiwDhxo+1Nos85dmjDzSg4Rivsg+fjo/O76CdoUSK7
+	 3PkIZGeTbrCnQBDd6Pn6EtUnaUcQ6CAwptYqoVLgzVfKKc/vtaZ6H/Te44QbCUX/jLA22
+	 SFNklSmfhtIKBvr0gtjZkyPAsv8/mllLMmRIDyPeHHRDuQwbzfFXgTyrxZeqXwHwqB49M
+	 3KFFcBJecJ9+8aD7C3pSayKBVYqwqVXMQEqnxx+XeG7LLWOHbqyDqixxrbh0O54SCxDcR
+	 FaYmTfJ+IyfDWSSAid75TcCNLPStS1NPloXOvoWJ7m7Sf94rIqXFGLQi1VBE3sQNXQQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797912942;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=cLeO7FnoDyCW+k8UiSFg/rOEMQdaeKjOXQTLcUovXRU=;
+	b=Ph9PL9aFnQxvgCnM9tGWWXC6Pbigq6BtEskUR7V1wJExCY8XDrWe2XJnuv81OTVc7a/A
+	 rJ4ypHE30SH38ysV/eWdhNMC2b+o1EywNXqhOdS5Bk3sOVj7X2KAbgISsXS6ivLkZaZDG
+	 +QFi8EHdrxSoqtpPQ6WBa+xDAYDkG6DSUNqgJ7biBzldjQ9tWNChy78RFOVqz+zPnDuA+
+	 Vabu64SqEZMrzzqnAdGyCWppiOB4n/HWHQ0CSvOqVcQ454nnPI3BV+Ju5hQsljwrmXild
+	 yLY/HubJDw0xIhc87J251qBLi7aFO674+iRZ04de2LQ3cwDKZ2Y2cOVeLth9b/1Xy9Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vFeCTKP8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.227.131
+Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D9B0606A6AA;
-	Tue, 22 Dec 2026 04:11:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D9B0606A6AA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yosoro.hk
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yosoro.hk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5899606A69E
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:15:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5899606A69E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=FQpUcCXQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797912710; bh=Te2JsvfOah/CCYWx3KY6AMuoAs5yYfMsRnFRXsTGHhA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=FQpUcCXQIpdhRtTIDR9+8UcSm4Kf1sqWNS9eFsOsfim+1IoweKFl0k21LAinSR/r+
-	 +VvTKwXaScdI9cp/K63pahcz3Z1b+CGw+QyqRlazqRtPyVvyfyIrSaZSiMrK3Tz0Bl
-	 pHQbd6fXRqSmQVpJNRKSHSLTku0cW9Bh0YPwW8KM=
-Received: from fedora ([122.191.224.171])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 2EF3C200; Tue, 22 Dec 2026 12:11:47 +0800
-X-QQ-mid: xmsmtpt1797912707t2lcd5541
-Message-ID: <tencent_7F16A95F00D7851E444C03872B9CA2648108@qq.com>
-X-QQ-XMAILINFO: OATpkVjS499uS+y0BFaTUnCNaagV6wztcaHXJUxRRlLTUeWwBcp9h3e62590cE
-	 VOe+4bjqh5KRjCUIxqwtVh2mLKlFpaTjfAf2MueU3cd2gVHEmJg9aJL0k2nob4E+9IU2PfXaMJXw
-	 ufffBV2/E8+odgRbXA/ClGMTT26EiSlBPKuDu7AB/z/3irlp+V48NEHuonNpp38C8HsR87LKUTJn
-	 UUljxnUWvteRrFOq71xkIuHkfNd7vPPmZVadDnTHVAF1Wbjva7HKylF6W5N/o6kEZOFlvqzNJvIn
-	 vDFiFsnZNeEIZTb1DxPlhNsD6x03iI5x9KNB5W4VUfk7DW3EtWMNYrMjf718qvyx/7VZJzWcs3FM
-	 Osj6PsEc53rx66dDecQpihg8YfrfPWcbzllB/EZI3YL39WWSag2/MqiTkbB5OReQKVBzDfTlVHh0
-	 aYcs87ANNsispYX2lgQpB1uQo+bSZm6Q8/NcQ2WoKAi++FHafoFA1XKS0/dPPi8G5ZlNquWPULOu
-	 6ToUr893Ke882oYa38tmxnaJ6zkIGjt3FZnK0D/CHMWxPLlWzqEr7f1TP1kk/71g/+8jCZ7lTrNC
-	 /ufNrmFREsvgGV5mWLT9sp0Y4RLMor6pGyJhICY0HlnoU3NrbZ3j2FRKgP3y6LL56Nn6ZczQ65W3
-	 t4q0eFgqztQnCm3jbR8DcUOfEpQOC8Dvg5c3ZqmDcorhoyBmUMZTenu/DJcDF6e6jxSSQ8JeyPBV
-	 VqK3vW9ZzIKfegM3IACIbXbu8o8uTJJ7LvTR9kPUwHsTfY60wlPNxOm8EXQkmJ2Ma+gvRVFS1DpV
-	 IHFWDvinFqfdOB1Mica+BFKwgi0rbvspV4aR02j4hn/m0IQLKJxfWoXs2prcWCrMZlWghlb9+vrh
-	 tFSbUUUlTg9Z2TdeZtc0VTHxFL/T5+v7HN/qSjmEdEl/pWldLNLtkL7Iv3osWWsg0ZlrfcWnoFGb
-	 PONKSMUlZuGeujXdb99EYWYV2PoYvIUJ/SwQ00bNNwfdjFBdNUBOQQENXMpLJO617C4trnEPN0ho
-	 P4GcoQ7lPU9O/tERAAhtncQ+ea2vy92KaklnSgbEaArZd2x8cI5s46DFMtaLuc3/ns87hx6Ezws2
-	 3T7tQK
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-Date: Tue, 22 Dec 2026 20:11:39 +0800
-From: NanamiKite <nanami@yosoro.hk>
-To: Conor Dooley <conor@kernel.org>
-Cc: Joshua Crofts <crofts@kernel.org>, Krzysztof Kozlowski
- <krzk@kernel.org>, Jonathan Cameron <jic23@kernel.org>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Siratul
- Islam <siratul.islam@linux.dev>, Uwe =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?=
- <u.kleine-koenig@baylibre.com>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
-X-OQ-MSGID: <20261222201139.7b14b6e2@fedora>
-In-Reply-To: <20261221-umbilical-oboe-77f809496043@spud>
-References: <20261221-arcane-termite-of-prestige-81caa6@quoll>
- <tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
- <5f1fa5d5-f929-4825-a434-8aff0d90e2f6@kernel.org>
- <tencent_0710390C1CAF1C895E0462A5C2008015AE0A@qq.com>
- <f67e8ef4-0a97-4a36-a877-0885bb7c2beb@kernel.org>
- <tencent_2F206AAA1C8068A13B91C6C0D0CA97284606@qq.com>
- <df04ae86-f86e-4939-a9e0-41fd955c608f@kernel.org>
- <tencent_B1C0002485A14434034B2B1EA2CB819AA908@qq.com>
- <b933737b-8511-482c-ad7c-bf2fc2d3194c@kernel.org>
- <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
- <20261221-umbilical-oboe-77f809496043@spud>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vFeCTKP8
+Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b9c205ddb2so80448a91.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 20:15:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797912941; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dqVC/BAwWrJxypS2qM0HmM2gxN3uYz977zqRxDo5sl7g5ll4qC3SbuthwbVttJ/+v0
+         zYvnNyqe5tF7JYNCp5MryODyHHfqC2bsCtA6tLht/BuG+H+Rb5x88dLP9s1nCUU+qTXH
+         P7SwT8wUfuMaWtdZORmb8k3DP9N+vuyF3PM6Y7KoW2a2z1WqnIrya0Y87l3Q7eMaUorX
+         Bq4vz3LhWJr9iXPVAD2AG/R8JmvMa7kW+WSc8ca3IToA+ZoyBtnuFw4+NYK2T/9hyDne
+         PxDIQ2AaQovouSadxZ946A1IgKUzZfBykneIr7mtKcX++yjo9po1UYimF45g+JKH58wN
+         JtqQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=cLeO7FnoDyCW+k8UiSFg/rOEMQdaeKjOXQTLcUovXRU=;
+        fh=tUG0WF9lAue2QZpkMVd2mjvLujPeDrHtAt7O4kTUNhw=;
+        b=A6vj9i0uOjnXYVsOikXyCji6EQevWfhr5YjSTwxld7/G1qt4eRYrSy2NIW2pk7Qa5A
+         82vMRAXGKD6M/ybsSnRWFxMqsxaHMeEfls2wmxOuq3elaYBU9XXqxYShngElnnzU7AWp
+         Tv0WJtBqfCt8tXOnvxtikfteOPSS+mQALYNQRAkbqj2PD0+JwN1GdM6g4chXXNk5jNcZ
+         7VsVHVD9qte7mVt0aC4Nw6TQ77BBlzE97tmWiF8SL84GH9wxLGF5bd/fPU0MQJRY8E+3
+         ll3Q1ofTkNwRXD7DGfqojQmifOrPHmVLicPtqOoWXHLSkcxdcp4kMTtr3psJ8cH6wSSx
+         FFnw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797912941; x=1798517741; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cLeO7FnoDyCW+k8UiSFg/rOEMQdaeKjOXQTLcUovXRU=;
+        b=vFeCTKP8JFahT3SFA2iT1HjHQFYCtUX2vJA47jJJwMZUEjPQf1XrgiYJk9Lxd/Hasp
+         dE7D6OW3HnTFk5kiT57huk+TSQzSId87k8t6MBT264fivKY8oU3TPAILH7cdbkIHwV4o
+         0SyoY8f2nD6Of9XCfrSdM96eJ3UvphMhPZaRlb2IB71ttQsNrC3GzZqhcchnFnGSHMQu
+         8tp0m/FCKVXqn1PGAzx3qRPJBKsFkx2AHP7+mZgKJO/FtUEDIXyVx97mqAO+g9hLUn33
+         oRh8k/X5okxa6HkiNud9YxpZ7hP4j+8vMt9n1fhBJQCCza4wOwOWVyH/3ymMZ2xg4XPn
+         L06g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797912941; x=1798517741;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cLeO7FnoDyCW+k8UiSFg/rOEMQdaeKjOXQTLcUovXRU=;
+        b=seXyMzV6H6Fs1Kyz14jxD7uRsyvkx81OIem+l496qTr+BOjhOrIXr6PD082ZXBkbHA
+         gWElItnVqAQZ8AQYVpy+uGtVW+piJWpEu9Ogu+cVAhtK8J+j/YLqUfvEzvP6GU4mVOB9
+         cMB3MQqVDR2yiblyas7yFS2jXybMGpwuCDnu0zCtj4nJuAT20xGAD9C7JgCdIc1iInT4
+         rgNfPHd8VjlhTEPDlziLKml1n5KQoR7RlDxY+NB6FVu/k9cnAFsinObXCocMaixOkzDz
+         LFn2kOFEklblc2ttWPlZQaci3PnQq5GW//h8GLoGPd3SEoR/uoO+5a4k+oKCf1zZzn/x
+         osLg==
+X-Forwarded-Encrypted: i=1; AL+hErHQRlzlaWIJLVbratl88Q297qDbAueSdA7t/qgKQTjbZD2kyuVOWDZbeP/oOlOtQT6Ol4v1eRNoqQNQZUA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHLBAQV+J0uC1dTIGIBNdHI52xXLBGbNZHMnka3K+YQWv/ltVVL
+	F9bu+FAuuCu2vBaYJhCn9vFoeUz+bX6iP4BhEl92ICWbnZNF52SO93ctmaAjoIw1+hhuF++6eBL
+	j/1mCprIFwVTiWZIYBS59NPfoqIJoX+M=
+X-Gm-Gg: AZFdTZfYq+02R/jBlswI7lx1Cgvw4OKbTkuQN5KECOVZHC76brvvhzJ6mRl2TjSJB+y
+	Ct0IIxhutj61vVf9yqP5xJZY70JVHA6jwi9Cw+fSJZGr7r9OJU7Z5gI/QFTyoxVuzZtITVe/O+P
+	jdpyqlniAVA/vB4mz1VScl0vWM2TZUQQeqEiO6OWTZKiiO+FRmVeeg4A4iRQ7w9cvbrCReXE0OZ
+	ZB6kKl4c/eAOFiwacYG0Q9Meh+LH2vfphWRMJvXyYbiKET7qELkrxPgUcoT463pA/9PIEUlwx/l
+	6iFWwl+XjPhYqzeK+WkgnLVBcN4wRMfNJYDrgUWUe2kDxYFeI5h5rLmMMIHnsdqus1JSX8+5ym2
+	2bh9Nen/YT72NHPSgynBvJGDk7RmCtwycdkMoJJ5L/Awa1P8oyBHIuSTdu1p2WxWnTV8x
+X-Received: by 2002:a17:90b:1f84:b0:3b0:9deb:d994 with SMTP id
+ 98e67ed59e1d1-3bbbb7ddd34mr711701a91.64.1797912940681; Mon, 21 Dec 2026
+ 20:15:40 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,14 +104,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-v1-0-69cfb2ec7e8f@gmail.com>
+ <dbe26a7de00fa862c09386a507959ddf@kernel.org>
+In-Reply-To: <dbe26a7de00fa862c09386a507959ddf@kernel.org>
+From: Pavee <pavee.zheng@gmail.com>
+Date: Tue, 22 Dec 2026 12:15:29 +0800
+X-Gm-Features: Aa3M54rDKzMTEtsk_FZU3PUnjDbYz44eigt5V9vQxvC4OxzxBfpjx879tPPKeIQ
+Message-ID: <CA+razEPW-VLb=_YFXBMi1dxLQOaT-ygF4t_eJVssTEddR3KBww@mail.gmail.com>
+Subject: Re: [PATCH 0/2] sched_ext: Fix two lockdep-invisible fork/hotplug deadlocks
+To: Tejun Heo <tj@kernel.org>
+Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
+	Changwoo Min <changwoo@igalia.com>, Ingo Molnar <mingo@redhat.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Cheng-Yang Chou <yphbchou0911@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, 
+	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-mm@kvack.org, 
+	Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 21 Dec 2026 19:07:49 +0000
-Conor Dooley <conor@kernel.org> wrote:
-> I'm not willing to ack patches submitted under online handles unless
-> someone I think is credible has vouched for them.
+Hello, Tejun.
 
-Understood, I'will use my real name in v4.
+On Mon, Dec 21, 2026 at 08:48:37AM -1000, Tejun Heo wrote:
+> I don't think this one is right. Can we instead set the locking order to
+>
+>   cgroup_mutex -> cpus_read_lock() -> scx_fork_rwsem
+>
+> and follow that everywhere? Then, the key can keep being flipped under
+> scx_fork_rwsem.
 
+Makes sense, that's much cleaner than what I did. Thanks.
 
+One thing I ran into: scx_cgroup_lock() also write-locks
+scx_cgroup_ops_rwsem, and tg_set_bandwidth() takes cpus_read_lock()
+before read-locking it. So I think cpus_read_lock() needs to go between
+cgroup_lock() and scx_cgroup_ops_rwsem:
+
+  cgroup_mutex -> cpus_read_lock() -> scx_cgroup_ops_rwsem -> scx_fork_rwse=
+m
+
+Please let me know if I'm missing something.
+
+> The direction looks right but picking the class twice is rather nasty
+> and sched_cgroup_fork() becomes a misnomer. How about something like the
+> following?
+
+Sounds good, I'll rework v2 along those lines, including the single
+cancel site in copy_process().
+
+Thanks,
+Pavee
+
+On Tue, Dec 22, 2026 at 2:48=E2=80=AFAM Tejun Heo <tj@kernel.org> wrote:
+>
+> Hello, Pavee.
+>
+> On Mon, Dec 21, 2026 at 06:29:32PM +0800, Pavee Zheng wrote:
+> > This 2-patch series fixes two lockdep-invisible deadlocks in sched_ext
+> > between scx_fork_rwsem, CPU hotplug (kthreadd creation via completion),
+> > and cgroup_mutex:
+>
+> Thanks for tracking this down. It's a subtle problem. Given that CPU
+> onlining depends on fork making progress, moving scx_fork_rwsem inwards i=
+n
+> the locking order makes sense to me.
+>
+> > 1. Patch 1 moves static_branch_enable(&__scx_tid_to_task_enabled) out o=
+f
+> >    the scx_fork_rwsem write section in scx_root_enable_workfn() so
+> >    static_branch_enable() -> cpus_read_lock() cannot deadlock against
+> >    _cpu_up() -> kthread_create_on_cpu() -> kthreadd -> scx_pre_fork().
+>
+> I don't think this one is right. Can we instead set the locking order to
+>
+>   cgroup_mutex -> cpus_read_lock() -> scx_fork_rwsem
+>
+> and follow that everywhere? Then, the key can keep being flipped under
+> scx_fork_rwsem.
+>
+> > 2. Patch 2 defers scx_pre_fork() from sched_fork() to
+> >    sched_cgroup_fork() (re-evaluating p->sched_class under
+> >    CONFIG_SCHED_CLASS_EXT, scx_fork_rwsem, and p->pi_lock) and reorders
+> >    all four sched_ext writer paths (root/sub enable and disable) to tak=
+e
+> >    scx_cgroup_lock() before percpu_down_write(&scx_fork_rwsem).
+>
+> The direction looks right but picking the class twice is rather nasty and
+> sched_cgroup_fork() becomes a misnomer. How about something like the
+> following?
+>
+> 1. Rename sched_fork() to sched_pre_fork() and sched_cgroup_fork() to
+>    sched_fork() so that they line up with sched_post_fork() and the
+>    scx_*_fork() hooks. No functional change.
+>
+> 2. Move the class selection from sched_pre_fork() to sched_fork() so that
+>    it's picked once there with __setscheduler_class(), along with whateve=
+r
+>    else can be moved. AFAICS, nothing in between looks at p->sched_class.
+>    What has to stay in sched_pre_fork() is the resetting of the sched
+>    fields copied from the parent, TASK_NEW, the prio and reset-on-fork
+>    handling and the -EAGAIN for deadline.
+>
+> 3. Establish the locking order.
+>
+>    - Fork: Move scx_pre_fork() to sched_fork() so that scx_fork_rwsem is
+>      read-locked after cgroup_can_fork() and thus nests inside cgroup_mut=
+ex
+>      for CLONE_INTO_CGROUP. As the class selection is already there after
+>      the previous patch, it stays under the rwsem.
+>
+>    - copy_process(): Add bad_fork_cancel_sched right above
+>      bad_fork_cancel_cgroup and drop bad_fork_sched_cancel_fork. When
+>      sched_fork() fails, can copy_process() jump to the new label instead
+>      of the function calling scx_cancel_fork() itself? The current code
+>      already cancels through the error label in that case and it'd keep a
+>      single cancel site.
+>
+>    - Root and sub enable and disable: Take scx_cgroup_lock() before
+>      scx_fork_rwsem as in this patch.
+>
+> 4. In scx_root_enable_workfn(), take cpus_read_lock() between
+>    scx_cgroup_lock() and scx_fork_rwsem, leave the
+>    __scx_tid_to_task_enabled flip where it is and switch it to
+>    static_branch_enable_cpuslocked().
+>
+> Thanks.
+>
+> --
+> tejun
