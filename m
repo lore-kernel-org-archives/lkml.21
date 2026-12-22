@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797933689;
-	b=MvccSJ9VqcKQsMPfAxErjQiyF9x+9hRoIJ01OUAiMzxYmT2LIksK2Kem9AMZ/lEth7tB
-	 xZ1izlc0edEVYpohC2/pDRovw6i612SAzJW0cL1+3eR2aMXlX0jcYzZJldPGT1sYgAA+r
-	 qGqXZ9XGbj0mcEokTmoao7lC5si0h9wdAqHgL2+yMBE3Ip8TvEQQcwjrlnDUHxOLdsAej
-	 Ek9hBlWPiMf2o8C9nbz3drH4zrGWx4SNMUY12x7/roo2pwPFMAqCMxWOW5JzvIEN7IYBE
-	 gCuo4KjcjV2obZZUaPrDgAffVJos/mWzTO7ydIsldUe4IV9Spa1Qm7VTC4RFtDOWc5g==
+	t=1797933728;
+	b=DA3xlBDDmpF7Uu5SrRV15K+i2bhZSsl6MgBy+Oqte1btMGrOnLKrt/b8ScArW8KwRF/w
+	 NhA+Gq9ShRK1TI1DaU5m+99Z0/h20wOCyWLiFwuSUMSmX6ZTjBbSrFifLMOUu2n4sVkMM
+	 7vx48/I9dpWHfj6J91SXOnokkqgXXVcBdkL0d3uajQ/mS8eHlrKUxN3bbat3jS5kIKARu
+	 jJBhLtB1m51RJR26ZcQuFKKSgeljm1sf32x1xjY6fWDLdzgYKD/WNfqv7uE3lxLmEqe6w
+	 JA7+3F1fnqzPZXLtQndMGO0rVfAWU6TOniCC8Fx2DW+2RM6FIeQJ0Z/YjYGfWXtiajQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797933689;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797933728;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=218i03rmUEg5epxDuDVKGOJKTDjTh+Nd/AlwaBDG+gg=;
-	b=Vcy1nIvM8qMlfZIRmW3LPtkI9Htphj6e221KEaN0OCASNGu3K91vJRg2h3YD/tja6XlW
-	 eMblnCZyZKaZcBeDgIbDEHcHv9WZCo1Q7rCiNUI2JFQEojKO61yOz4qhL/Wfq8w7/hO7Q
-	 uLXDsKPQcO70A694VVNC57WPidGdxjqZb7huKBJ4xpg89BPcbpnJeQnSkf5Ma2hxztwEt
-	 +2Ar6zYAuYrHkJ7kIBkZeQfWJX3EaS9PG/rQ2EZrrpM79qIFrb7JJPwYn9KQ8/3so4plY
-	 WFwRO0gCT+xCU+SjfI/gceeJq9F+QvaYPyAE/DJO9aJZ4KJ3f3ZKqIkAteJHo0TWydQ==
+	bh=Cl7BD+sAVsRYhJuHSe8CGOhbODdqbGlT/KyTT0+q0QY=;
+	b=yB1th8j3r8+SoqSQfLxgviv3V5e//A/3ygnXWiyTjiUxsrMS90zKG/znH/SQTsbKYt6w
+	 69oMzF3s+mipNtoNBgS+wtG5TmnupXKghVyVfCPfz/Mtyu4r1C5iShDVCmt1X3f+8Kbuq
+	 pd0opUIaTTAepMsIvOdmC81AyVYVzJailvbablFutE/bTY5iWT5Bjme3a/sSgRCQ7cCJ4
+	 XJjfU53BecGae2jDA3vDTZRq/tedpdLJ+KxWUygv0QrMzwXykHlzBRoCMQR3QHddaceLX
+	 tjHF6PKGV/hIMmgrLLntHWlRQwanfsVBKGIOMFsCAePFB1aHiTUglVdmVdWq0wZCVuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=ggq1j7hn;
-	arc=none smtp.remote-ip=115.124.28.74
-Received: from out28-74.mail.aliyun.com (out28-74.mail.aliyun.com [115.124.28.74])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=vhplOyj6;
+	arc=none smtp.remote-ip=115.124.28.173
+Received: from out28-173.mail.aliyun.com (out28-173.mail.aliyun.com [115.124.28.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A981E606A33D;
-	Tue, 22 Dec 2026 10:01:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A981E606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D59C5606A31A;
+	Tue, 22 Dec 2026 10:02:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D59C5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=ggq1j7hn
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=vhplOyj6
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797933680; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=218i03rmUEg5epxDuDVKGOJKTDjTh+Nd/AlwaBDG+gg=;
-	b=ggq1j7hnlYDwL/7kdwjV7O4ckj7KQo6Lcfxpsukl8k7esAkJM7V17Fi9qfs2xrWfLF0DXIxw194zK76yVNdiC8eBoC9R8dCrtDtRv+GTxkwaDK9Wg308Naj20a2GH16OKcvtIU0mhEkdFqPv9/3duxuBgBZZHFN/dtT5T3oc2lQ=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04436344|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00435553-6.99049e-05-0.995575;FP=18326245828818175203|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kTWGPV4_1797933679;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kTWGPV4_1797933679 cluster:ay29)
+	t=1797933721; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=Cl7BD+sAVsRYhJuHSe8CGOhbODdqbGlT/KyTT0+q0QY=;
+	b=vhplOyj62iFpwhF2T1ohYe0hOztjPiWz3ClsF4xoNJAX+5I1XhxfZbuISRAk5rhiLyOaik5n5YEPDQ+z0lwTUnjFI3NUfHE7ob12MWaHsLIdacwYTKnPDVgXmQF8hQ1JP66FN1WeoSOFj0RAIuKIvvakfCfhCbV5r3LNe85kdbU=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06620047|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00221049-0.000679208-0.99711;FP=13607479473000705223|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045023102;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kTdpwC-_1797933720;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kTdpwC-_1797933720 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 18:01:20 +0800
+          Tue, 22 Dec 2026 18:02:01 +0800
 From: Fang Xieyan <fangxy@xiaopeng.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>,
 	Richard Weinberger <richard@nod.at>,
@@ -49,13 +49,11 @@ To: Miquel Raynal <miquel.raynal@bootlin.com>,
 Cc: linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	Liu Chao <liuc63@xiaopeng.com>
-Subject: [PATCH 2/2] mtd: rawnand: nuvoton: reject invalid BCH error addresses
-Date: Tue, 22 Dec 2026 18:01:16 +0800
-Message-ID: <20261222100116.76262-3-fangxy@xiaopeng.com>
+	Lin Qiaojie <linqj@xiaopeng.com>
+Subject: [PATCH] mtd: rawnand: nuvoton: only check BCH status of configured ECC steps
+Date: Tue, 22 Dec 2026 18:01:59 +0800
+Message-ID: <20261222100159.78793-1-fangxy@xiaopeng.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261222100116.76262-1-fangxy@xiaopeng.com>
-References: <20261222100116.76262-1-fangxy@xiaopeng.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,76 +65,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ma35_nfi_correct() takes the error byte address straight from the
-controller (NANDECCEAx & 0x07ff, up to 2047) and only classifies it by
-position.  An address in the padding between the three redundancy bytes
-and the parity code, or at or past ecc.size + padding_len, is not a
-byte of the codeword, yet the code still folds it into the parity
-offset below:
+The NANDECCESx registers hold four 8-bit status fields each, one per
+ECC step.  The number of registers examined (nvtnand->eccstatus) comes
+from chip->ecc.steps, so a 2 KiB page with 1024-byte sectors gives
+steps = 2 and a single register.  The spare status fields of the
+register do not correspond to configured ECC steps.  However, the loop
+examines all four fields unconditionally.
 
-        corrected_index -= (chip->ecc.size + padding_len - parity_len);
+The spare fields get index 2 and 3 from j * 4 + i.  A correctable status
+in one of them calls ma35_nfi_correct() with index >= chip->ecc.steps:
+addr += index * chip->ecc.size points to or past the end of the page
+buffer, and the parity offset lands past the OOB area, so the
+correction is written out of bounds.  A non-0x01 value in a spare
+field aborts the read as uncorrectable.
 
-        offset = (readl(nand->regs + MA35_NFI_REG_NANDRACTL) & 0x1ff) -
-                (parity_len * chip->ecc.steps) +
-                (parity_len * index) + corrected_index;
-
-The subtraction underflows for an address in the padding gap.  For BCH
-T12 (512-byte field, padding_len 32, parity_len 23), address 515
-makes corrected_index wrap to 0xfffffffa.  The subsequent offset
-calculation can then wrap to an unrelated OOB offset, causing the
-read-modify-write to corrupt a byte outside this field's parity area.
-
-An address past the codeword end remains large: with BCH T8, four
-steps and a 64-byte OOB area, address 0x7ff gives offset 0x61f,
-past the 0x600 bytes available after NANDRA0 in the 0x1000-byte
-register window.
-
-Check all the addresses of the step before applying any correction,
-and return -EBADMSG for such an address, so no bit is corrected with a
-bogus offset and the read is reported as failed.  Also correct the
-comment in the same branch: the last parity code is at field size +
-padding size - 1, not at field size + padding size.
+Stop the inner loop when j * 4 + i reaches chip->ecc.steps, so only
+fields that belong to a configured ECC step are examined.
 
 Fixes: 5abb5d414d55 ("mtd: rawnand: nuvoton: add new driver for the Nuvoton MA35 SoC")
 Cc: stable@vger.kernel.org
-Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
 Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
 ---
- .../mtd/nand/raw/nuvoton-ma35d1-nand-controller.c  | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c b/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
-index 5a4952a494e5..91628fb20ac0 100644
+index 1a285cd8fad6..b8b9314773bb 100644
 --- a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
 +++ b/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
-@@ -343,6 +343,17 @@ static int ma35_nfi_correct(struct nand_chip *chip, u8 index,
- 	/* pointer to begin address of field that with data error */
- 	addr += index * chip->ecc.size;
+@@ -400,6 +400,9 @@ static int ma35_nfi_ecc_check(struct nand_chip *chip, u8 *addr)
+ 			continue;
  
-+	/* validate all error byte addresses before correcting */
-+	for (i = 0; i < err_cnt; i++) {
-+		u32 corrected_index = temp_addr[i];
+ 		for (i = 0; i < 4; i++) {
++			if (j * 4 + i >= chip->ecc.steps)
++				break;
 +
-+		if (corrected_index >= chip->ecc.size + padding_len)
-+			return -EBADMSG;
-+		if (corrected_index >= chip->ecc.size + 3 &&
-+		    corrected_index < chip->ecc.size + padding_len - parity_len)
-+			return -EBADMSG;
-+	}
-+
- 	/* correct each error bytes */
- 	for (i = 0; i < err_cnt; i++) {
- 		u32 corrected_index = temp_addr[i];
-@@ -363,7 +374,8 @@ static int ma35_nfi_correct(struct nand_chip *chip, u8 index,
- 			 * for wrong parity code in redundancy area
- 			 * ERR_ADDRx = [data in field] + [3 bytes] + [xx] + [parity code]
- 			 *                               |<--     padding bytes      -->|
--			 * The ERR_ADDRx for last parity code always = field size + padding size.
-+			 * The ERR_ADDRx for the last parity code always =
-+			 * field size + padding size - 1.
- 			 * The first parity code = field size + padding size - parity code length.
- 			 * For example, for BCH T12, the first parity code = 512 + 32 - 23 = 521.
- 			 * That is, error byte address offset within field is
+ 			if ((status & ECC_STATUS_MASK) == 0x01) {
+ 				/* Correctable error */
+ 				cnt = (status >> 2) & ECC_ERR_CNT_MASK;
 -- 
 2.50.1
 
