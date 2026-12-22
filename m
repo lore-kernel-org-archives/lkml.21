@@ -1,84 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797974468;
-	b=w3Y28FJQxG554sITQ3Dp1AvIwK4NBWcCWfIcruB/R/qkMJR0HTPSlc3gcsQg5Y+hhbAH
-	 8VvB1KLD2C0eDoRefOGxUVqrvyDQdRiRtVDyZzVTzABtPyplkj9hz/C9UYL6v3PfRUAD+
-	 8R/XRjpgL3SqPm+PPLLIJkBozNdT5MVg0iO0MPQTenAHrb2jzy9BPvTao3w5YpW8ntkis
-	 6m66PF57qZVC19fdVAeor3EWfOWBG4ojgh6cspjNWdcpFcFGhk5RV2JUpPKMXCxcvG2ts
-	 Hvot9JtHO6FCiUzNvKR/eD5fbA5ev2M6tyhF+tcWyE8IKIU+FG5JkfugZ5KXKd3+/jA==
+	t=1797974479;
+	b=MfI8n5Ow5p36T7Lidy3UqB2fa4FTfNKZIbEZTNnAjNJPkAHPDPxpcIZJUnqID28vq805
+	 rI3hGfxc5RdIJRekca4Cv4teH29mhMgqxm/BGyIP9znCTfokNDoF0SVE3SrQQZK5npQ7o
+	 YAESPPzipfYqL6W/4RH/E2qo3ZHCXiXcuSs9ZozOzk7Z2vrzIqrpL/mcwee9kkdmRveXE
+	 fDirx3BwPkrUgUGQL5UZEhmBas46dlj2XOJjoX9ndhEV+BSdCeHZ36DkIKUaXw5ieOvtA
+	 eBCX2I/bZkzESiKTFhem9u89/fqhSp9T9pl5mmFqtYvN3AVAzbt4BsrTxg7CYxWiW1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797974468;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
-	bh=b8cFlflYB47kgC5wlfCaQyWuCAqvObLEptsEDwk1tFU=;
-	b=VzWBd/droXwnmX61bppQVaMX85MM+l4AERcl+lZwNRbjU8AgI/gA+6Z5to9aQyME+4TP
-	 FgqXn3vNjtMoSghdGKZM9t0PFsCx82N3X8zkXGjWsWHBQZDXtsiamv1IW9c36xNQy6Cb4
-	 DlETlYHbvIUzTwrda/eSx3+QeOOWGZrmg5TE3JumyE6gXotP35luZQTy+sKDNxAg/fBix
-	 bEjGOqS8UfetrJWqQ++laxfuSPbybuJSG3HOTjIlFnvsVy8VlZkyCd4v/jRpH24g7KaMV
-	 uT/WPvaRu70Jms2/Pqf5TSUTZrcUQGwPVbAJSrlyOTTMD2AfZFQSVULe2U410A/Q1xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797974479;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-MIME-Autoconverted:Content-Type;
+	bh=YM6jBohvaW3x77VX/FYi6hwM/v18lkpxe+3Zs4qTbOM=;
+	b=t0GzrG88INjv/x6SccMWF98pcZzfFIAW0vENSHesTIufFoam96LKv//S7/DUbjT0UENM
+	 xb0+WB9krtyimU3F2A3wRGPKH+3KJv35t2OxZrCMl6kPl164veoTZtRe2aBxvnxjXyxx7
+	 kt7Jt+PcU1esb3eDoihb1+EBJ++w3iYL8Jvpc+zzHY27bwUPJbMB4T+6pEKEjlNbdUoRu
+	 +2pY6W7VOEh38Rcha24DIoT0Y3WQM8o0Vzun+Zw4TUYk7Fb5jGsMOKLN/3zt/BLZETP7M
+	 y6SLU9j/GcpI/AB68CvzQiYJX3AZnVRyQ2NkjgAgKqhb9WZDLQUVudFbYV2Dg1Z+mlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CX6vZXA2;
-	arc=none smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=kmn.io;
+	spf=pass smtp.mailfrom=kmn.io;
+	dkim=pass header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail3 header.b=cqUVqoCi;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=Jphm4c8A;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36EE3606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:21:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36EE3606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20235606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:21:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20235606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kmn.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kmn.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CX6vZXA2
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-92106d5371dso15070616d6.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:21:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797974467; x=1798579267; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=b8cFlflYB47kgC5wlfCaQyWuCAqvObLEptsEDwk1tFU=;
-        b=CX6vZXA2tA+gRp0ePFul+XUMTmZJ/dZ+yroXyxuDZELXYUmzl9S4j7O0EDX9Fi1jab
-         +wNxu3NEyh+/KAar6fuxmTJV/g+k5b35ugGfbDpAjW7SSxqDHk44xvYCs5IttgZ77Mk7
-         FIth60JTGDribc9UYr42+FmmDNS9o0N2aYblXkqa39M2K9Kv18zlHogz08/smNF2mW0D
-         8jZ8bwv12B1aHUVNyS7qw2Gq2RK1Q1CSfg6cMzPQJgJzPd1Rxnwnr0U7BaMlT035shOI
-         Y78fnemyLyF6UXBa3UCg5QictJ35NalO7XuJklialIg7e3MROeFWG/Y24A/4t0tVa9bp
-         B5xA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797974467; x=1798579267;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b8cFlflYB47kgC5wlfCaQyWuCAqvObLEptsEDwk1tFU=;
-        b=THorZR4ycmkx+bpLW8RuqP6Ln0CFBOUqe/RA0RB3gy/tjBZ1Jwp42OsUjB7oQdzQlR
-         pNVnIoAExUsNDgGIkMwkYrrBo8ucPPvabTipBOc6MI8Shrqo5U4cLqmKAg1VJYtW4pz+
-         MnBDCi4oWLvbxe5wM2pta4v/KXstR/9IH/jkqjEr+FWtgUlSsq1t62nWJgPUoZcfum9H
-         BwlYmV9BpcQ41ssCI7/GuNXF3ZgYi5MYzslxIs2w+fWq9kNAIKCathiHI3mRB42KGL9A
-         3k7en+0I15MoZNok/Ucx6Wdc4lDm9+NZrCaZ13ja6fHjNzrMhuIHiR7h5HdVMlWYNxjI
-         HbCw==
-X-Forwarded-Encrypted: i=1; AL+hErHBvtJeGe6MYFmpjSNSM6cms/yHnPZ7zfb7fCgVAm9N3nfWDc/eL+Sp1Moc8xu5UHigaYrBD3oGuY2JDDM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHgLtpLcAAFhe1u6L1Twrgcl0PW2n8focOfkbFjBCDZTZaLcNHw
-	EjUl/RqkyOauxekrzVj/rUE/jUiEKvxcYZcJza0fST9+SZ/una+wDEjq
-X-Gm-Gg: AZFdTZcyHgtw/UX2xjuSOvM9RIKC/IZT6mT+hohW8m29y+Ij00gRCA3nXqIdiCXBKns
-	eDUkN11uTx5iEVYCxZ10Gl2qRh7TRxclRBmaNsYmZWJxbroOzV+/xIe/Wr8ojFhtuXG/r14CJrx
-	8gLQ5OJXb2fQBr9dVxTERs11RJ/m68iARSnXzUHdSm/mSfWeBON6bbrNnFCmBFGr2AuB7ifOZLO
-	C0py8fT0j9SnmG4oCp3JztsBaS7+FOVN6eCdl+fEtPlMZ+sO68UmeWaihFKgoLUpdokvvh6CYJR
-	3MoeqJAyqQ5nybIBvwLCuhHdcVcVchYACGr+KQCXo6R+EbUXzUrQqI3igml+t/va9EfrBlAGRbm
-	ZZJyRcnxOm1x67NZfLCcUNS3hcYKpCbLJVE3Np3sOPbmPuNxPjDAcXG5RgNxpXe+S4raSbmng9g
-	X8yO7FSShq6IIj7pPXnZpljs5i71riVY66esd9twAEuonoCQ7yflvqNKXOYL63cipqdQyF7OsZC
-	GuvnipZuEKRiSk8PuE2e7ZUCpuax6Po/diuMor1wN4RWaX6dRIkn2xKdt01aTbIxQH7/6vtuP02
-	pooCAxSNaBv0b0e+1UHg9Eq8jBFXlRE8Dn1r
-X-Received: by 2002:a05:6214:509b:b0:924:96fc:b148 with SMTP id 6a1803df08f44-9249d048c6dmr80774836d6.29.1797974467091;
-        Tue, 22 Dec 2026 13:21:07 -0800 (PST)
-Received: from localhost ([2620:10d:c091:500::5:ae6])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92478e771dbsm85426626d6.14.2026.12.22.13.21.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 13:21:06 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail3 header.b=cqUVqoCi;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=Jphm4c8A
+DKIM-Signature: a=rsa-sha256; b=cqUVqoCiy2myadS4J7+KtCxPYkvWerQrXXNsYIbOAAfAhGIVsZHJ2SFlbnyc0GSEJ3/txNnyWXx0CCTFXwbt6et5KzH8YDV1c6wbVTTefTT8fGjGJjA0NbjNSfC+VvZ4twHqoxfPqL2iivbYb4JzNKOntYevzEJ3EE5iffcKhtOm5v51doDt8TSKiGZ5SFwf4IegqVv3b4c1VAV17q6gl5tNfsMkf142KbUgh5pSetlXqwmUgXDhLdaTKpzKovVtiM9c36NKE8neimkAQ8rnkJzqHZX1jXv+1tREgcyReSp1DhJlxd0obIhrljErpl0QFlM7qCuJv+U19Q9sW+9YEw==; s=purelymail3; d=kmn.io; v=1; bh=RJeJlYBe63pwLMVIJ2180AOawWZ5hKEybDqx0BLN7LQ=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=Jphm4c8AthqpUnnaeRFeES2tHr38P7+hvOQ8LlC6ugyPZK19WOiX/4c1SpLlwVU1l6jSe4U/MGjvzBY9jAcxg0+jBAJrHt69s8xQvEvUaHir+njkDjTPzP6wYPNONhK6hMjMW48Ee35Tz6A7bTufG3jpOFVNUhsXrb9oWoqB7UyO6jHb9xFC7y/uOV3MpB53MgvdLhkiHHWZI+q3hK9sLUN8YHFaR15dOSbojhesMARU3OciniMRU5N4KScX/hA7IavjpoUhOCePSleBCPFGzrcokzF0ihneuFXylZoGqfzsfEbBxasG2zRmrPTjUm2beaXXdw7YxqkLr3zG/10hbQ==; s=purelymail3; d=purelymail.com; v=1; bh=RJeJlYBe63pwLMVIJ2180AOawWZ5hKEybDqx0BLN7LQ=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 79623:10953:null:purelymail
+X-Pm-Original-To: linux-kernel@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 914503041;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Tue, 22 Dec 2026 21:21:08 +0000 (UTC)
+From: Alexander Kamanin <alex@kmn.io>
+To: Patrik Jakobsson <patrik.r.jakobsson@gmail.com>,
+	dri-devel@lists.freedesktop.org
+Cc: maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] drm/gma500: read the display power island port on Oak Trail
+Date: Wed, 23 Dec 2026 06:20:59 +0900
+Message-ID: <20261222212100.3012608-2-alex@kmn.io>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261222212100.3012608-1-alex@kmn.io>
+References: <20261222212100.3012608-1-alex@kmn.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,71 +67,106 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 16:21:05 -0500
-Message-Id: <DNRKR6RLQVSH.KNPWAUBROKCG@gmail.com>
-Subject: Re: [PATCH iwl-next v2 11/14] idpf: psp: add support for psp tx key
- deletion
-From: "Daniel Zahka" <daniel.zahka@gmail.com>
-To: "Stan Iliev" <stani@google.com>, "Tony Nguyen"
- <anthony.l.nguyen@intel.com>, "Przemek Kitszel"
- <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
- "Paolo Abeni" <pabeni@redhat.com>, "Andrew Lunn" <andrew+netdev@lunn.ch>,
- <intel-wired-lan@lists.osuosl.org>
-Cc: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "David
- Decotigny" <decot@google.com>, "Madhu Chittim" <madhu.chittim@intel.com>,
- "Emil Tantilov" <emil.s.tantilov@intel.com>, "Sridhar Samudrala"
- <sridhar.samudrala@intel.com>, "Brian Vazquez" <brianvv@google.com>, "Li
- Li" <boolli@google.com>, "Alexander Lobakin"
- <aleksander.lobakin@intel.com>, "Daniel Zahka" <daniel.zahka@gmail.com>,
- "Willem de Bruijn" <willemdebruijn.kernel@gmail.com>, "Kees Cook"
- <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- <linux-hardening@vger.kernel.org>
-X-Mailer: aerc 0.21.0-threadmapfix
-References: <20261216102331.1525250-1-stani@google.com>
- <20261216102331.1525250-12-stani@google.com>
-In-Reply-To: <20261216102331.1525250-12-stani@google.com>
 
-On Wed Dec 16, 2026 at 5:23 AM EST, Stan Iliev wrote:
-> Add support for deleting TX keys from the SADB:
-> - Introduce VIRTCHNL2_OP_PSP_DELETE_KEYS (562) and
->   struct virtchnl2_psp_delete_keys_request/_response.
-> - Add the delete queue, filled by idpf_psp_queue_delete(): a list of
->   the TX keys whose SA index (hw_idx) must be deleted, which holds a
->   reference on them. No deletion is queued during a reset or remove,
->   as the SADB is flushed then.
-> - Implement idpf_send_delete_psp_keys(), which deletes up to
->   IDPF_PSP_DELETE_KEYS_MAX (1018) SA indexes per request:
->   - the SA indexes of a request the CP failed, e.g. because of an
->     invalid SA index, are retried once each on their own;
->   - only the num_sa_indexes_deleted SA indexes of the reply are
->     removed, the others are counted as lost;
->   - a request that timed out is not sent again, as the CP may have
->     processed it: its SA indexes are counted as lost. A late reply,
->     passed by libie to idpf_recv_event_msg(), moves the deleted ones
->     to removed, at most the SA indexes counted as lost. A late reply
->     received while a request is in flight may be the reply of that
->     request once it timed out: the SA indexes beyond the ones counted
->     as lost are held back, and counted once the request settled if it
->     timed out. The counters are reset under del_lock, as the mailbox
->     task runs during the core init;
->   - a request that couldn't be sent is queued again.
->
-> Signed-off-by: Stan Iliev <stani@google.com>
+oaktrail_power_down() and oaktrail_power_up() switch the display power
+island through I/O ports relative to dev_priv->ospm_base. Only
+cdv_init_pm() ever sets that base, so on Oak Trail it is 0: suspend
+writes to port 0x20, the interrupt controller, and then polls port 0x30
+forever for bits that never get set. The machine hangs there: a Fujitsu
+STYLISTIC Q550 does not come back from its first suspend to RAM. With
+the poll bounded and the base still 0 the board does resume, but the
+write still goes to the interrupt controller, the island is never
+switched and every suspend logs:
 
-Acked-by: Daniel Zahka <daniel.zahka@gmail.com>
+  [drm] *ERROR* display power island timed out, status 0x01010101
 
-> ---
->  drivers/net/ethernet/intel/idpf/idpf_psp.c    |  44 ++++
->  drivers/net/ethernet/intel/idpf/idpf_psp.h    |   3 +
->  .../net/ethernet/intel/idpf/idpf_psp_def.h    |  30 +++
->  .../ethernet/intel/idpf/idpf_psp_virtchnl.c   | 240 +++++++++++++++++-
->  .../ethernet/intel/idpf/idpf_psp_virtchnl.h   |   1 +
->  .../intel/idpf/idpf_psp_virtchnl_def.h        |  17 ++
->  include/linux/net/intel/virtchnl2.h           |  30 +++
->  7 files changed, 364 insertions(+), 1 deletion(-)
->  create mode 100644 drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl_def=
-.h
+Read the base from the PUnit at load, as Cedarview does, but with
+message opcode 0xD0, as mid_get_fuse_settings() does. Leave the island
+alone if there is no port.
+
+Fixes: 1b082ccf5901 ("gma500: Add Oaktrail support")
+Cc: stable@vger.kernel.org # v5.16+
+Signed-off-by: Alexander Kamanin <alex@kmn.io>
+---
+ drivers/gpu/drm/gma500/oaktrail_device.c | 31 ++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+
+diff --git a/drivers/gpu/drm/gma500/oaktrail_device.c b/drivers/gpu/drm/gma=
+500/oaktrail_device.c
+index 2531959d3d77..5e224a23c736 100644
+--- a/drivers/gpu/drm/gma500/oaktrail_device.c
++++ b/drivers/gpu/drm/gma500/oaktrail_device.c
+@@ -10,6 +10,7 @@
+ #include <linux/module.h>
+=20
+ #include <drm/drm.h>
++#include <drm/drm_print.h>
+=20
+ #include "intel_bios.h"
+ #include "mid_bios.h"
+@@ -341,6 +342,29 @@ static int oaktrail_restore_display_registers(struct d=
+rm_device *dev)
+ =09return 0;
+ }
+=20
++static void oaktrail_init_pm(struct drm_device *dev)
++{
++=09struct drm_psb_private *dev_priv =3D to_drm_psb_private(dev);
++=09int domain =3D pci_domain_nr(to_pci_dev(dev->dev)->bus);
++=09struct pci_dev *pci_root =3D pci_get_domain_bus_and_slot(domain, 0, 0);
++=09u32 val =3D 0;
++
++=09/* The firmware sets the I/O port base of the display power island */
++=09if (pci_root) {
++=09=09pci_write_config_dword(pci_root, 0xD0,
++=09=09=09=09       0xD0000000 | PSB_PUNIT_PORT << 16 |
++=09=09=09=09=09       PSB_OSPMBA << 8);
++=09=09pci_read_config_dword(pci_root, 0xD4, &val);
++=09=09pci_dev_put(pci_root);
++=09}
++
++=09/* All ones is a failed read */
++=09dev_priv->ospm_base =3D val =3D=3D U32_MAX ? 0 : val & 0xffff;
++=09if (!dev_priv->ospm_base)
++=09=09drm_warn(dev,
++=09=09=09 "no power island port, display island stays on\n");
++}
++
+ /**
+  *=09oaktrail_power_down=09-=09power down the display island
+  *=09@dev: our DRM device
+@@ -353,6 +377,9 @@ static int oaktrail_power_down(struct drm_device *dev)
+ =09u32 pwr_mask ;
+ =09u32 pwr_sts;
+=20
++=09if (!dev_priv->ospm_base)
++=09=09return 0;
++
+ =09pwr_mask =3D PSB_PWRGT_DISPLAY_MASK;
+ =09outl(pwr_mask, dev_priv->ospm_base + PSB_PM_SSC);
+=20
+@@ -377,6 +404,9 @@ static int oaktrail_power_up(struct drm_device *dev)
+ =09u32 pwr_mask =3D PSB_PWRGT_DISPLAY_MASK;
+ =09u32 pwr_sts, pwr_cnt;
+=20
++=09if (!dev_priv->ospm_base)
++=09=09return 0;
++
+ =09pwr_cnt =3D inl(dev_priv->ospm_base + PSB_PM_SSC);
+ =09pwr_cnt &=3D ~pwr_mask;
+ =09outl(pwr_cnt, (dev_priv->ospm_base + PSB_PM_SSC));
+@@ -498,6 +528,7 @@ const struct psb_ops oaktrail_chip_ops =3D {
+ =09.restore_regs =3D oaktrail_restore_display_registers,
+ =09.save_crtc =3D gma_crtc_save,
+ =09.restore_crtc =3D gma_crtc_restore,
++=09.init_pm =3D oaktrail_init_pm,
+ =09.power_down =3D oaktrail_power_down,
+ =09.power_up =3D oaktrail_power_up,
+=20
+--=20
+2.56.1
+
