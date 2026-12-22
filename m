@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.208
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797937560;
-	b=31lhYNLziXGtXnjMq9885GYdCKX51d4qa49Rn/xo6rRZIKTh2sX7jgrrHhyXJIGCrkaY
-	 hLjC2uk71WD7agvtDZhK9px/tByfQHnu6Xg5o1nF3I8iAduGTPWdWA2Lx8woWMQP+AJrq
-	 jswUwznoqq11EYURhVPKbGWKcsJTqc8aqwcM563dr4Umk+wR1E1xqoSHOcTY0+KiS9KBy
-	 WW0whwIPjbFrNcmqu0kKFqIPRIhAJY2ARS3kDKPlqGhoNjnws2MpdbMVfcaHs0NSn1maD
-	 wZnkqNBWKmktNhVvKm/ZOuq+a4v7rCuDfAyG0cVJSQLbYc3p7pUX+GkaQGokdcbscoQ==
+	t=1797937611;
+	b=C/GFMkiYKeCfOZEZM8QtVPWMFEPwEjYfyCy9a6gzsw7TIkjCHTKGOQhf/XE3XCz7PPz3
+	 oocvqW8Ysp4dR0/eBBoXsi8e8Lqqv8QZFSEb1Wcc99y/mzgJ/XY/gWrz3QOT7rfgBF0l/
+	 339xLkIP2wUWUxs+9ZnbOHKRTa/tfvIHi5K3zYDK9YwcdTFSYxbeQK/8AQQRJT3RO9YdC
+	 UPx5FVgWaxeGvcJ9PsrmO5wPiS0s0PMV3Hbbby8v5AKA9m0/ebgZ7Nma7RIShJVMoTh2A
+	 0qiP7rXvWIpuWQUv2FNliEdHAtaG5hjMFU5Mkthq0K8enzCI4rEtj/tO36Zp0TnYnXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797937560;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5d1oC+aZqEkHhoyPOPYsraezXufpKwlPTMrNeJyTyyE=;
-	b=Bxvx3WRqjPY6dDAI4l3Wghzntcgg5e30SvNroOXu6Dk1QkPNTAVqotoU2A7m7pO+Tac2
-	 IxZAZcpjLee2K67BHhgb2AsgxYXf0Q4ncLrRReLvWK6tYnrCEHOmxSA0yOuvvD5ExEuB5
-	 4zETM0FKt8Dla3hQEFTxgU8Iq8PWx4MAKulHlKfdSky16XQqIMpzCeDpzXq2rWMyYV7Bj
-	 DlOuNf1IS6rWCcV1DEcTXIZbpY1uX2WcfJkqSEk+ZOKfnX0XaYKZUdpsK1KKfG15nGRNc
-	 zZDRt9MvkmrzYn++Xyidfp6psoeqwUPN5PkX0H3IFwuR/4e/qz0lN1pMX2mw6zjpFYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797937611;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type:Content-Transfer-Encoding;
+	bh=8wscOAXAcguxlF5bu1uIAklO/RL7Pn4Dj0JS33IkllE=;
+	b=pXSOqvkyMFxOJnzk0Eopp/BRPz1JNTloIBsjMo92vNfEs5apy3XEjaxKuCwtlRpRlHJV
+	 Raucy/UL2FEDnPo7xLaK18mpueTtuw4bveQRgUdsKldtkKSECuuss1AhMyCxKI4YkeOyW
+	 J+H7RnNF4O79xfyG50mYUhStkZoh4B2UbakV6ihRA0huhVUg9dVzX/MndyIHJb5xKu0Tl
+	 Lck+nkqczQC3Ycq0dEhpTs8aoDiT72jxqf+GR9Y9lvX8Vx8b5T9rdzLiU/no3laj3nfTf
+	 O219oZxY5ICKo8RXdQMUP+1RY1ZknoaZydVcd4HyoZjVYmUW4g7vJMoEu1Li7wptiKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b="T2B9yS/p";
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.208
+Received: from mail-oi1-f208.google.com (mail-oi1-f208.google.com [209.85.167.208])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 538D1606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 11:05:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 538D1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=T2B9yS/p
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4efb90d8790so387979f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:05:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797937558; x=1798542358; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5d1oC+aZqEkHhoyPOPYsraezXufpKwlPTMrNeJyTyyE=;
-        b=T2B9yS/pPoHd0ly2YckSbPSssGBzOqmRH76M4C5JbApLXRLB77X1f9VxIveoPEsuMQ
-         fxbbI5zjmkmM0jdmAHcMVWJNJE2DqM9G/ZY777RHcH18DE0KSvNBeeY3BGF+hR/bWRoW
-         A2875s9eW+JmIHD7lOMwNOkXJElUwIWqRsP3KNcPVWxX3jya+MHBbsiis36WwAK0nYPK
-         CQ2eQWDP1nSYE6soUa6KO3O5sbLYAqTb50oxkG59/KxuXwPeZSWnUFgQGqXdsc1lYkTr
-         gDGGT/319yUqr+fv8zb9ypGjaS043BSzJI86Q7yoO7EeUushgVERksAriMNASly5oOd8
-         3n8Q==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6293606A336
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 11:06:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6293606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f208.google.com with SMTP id 5614622812f47-4eb0b989f0eso781754b6e.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:06:50 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797937558; x=1798542358;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797937609; x=1798542409;
+        h=content-transfer-encoding:content-type:to:from:subject:message-id
+         :date:mime-version:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5d1oC+aZqEkHhoyPOPYsraezXufpKwlPTMrNeJyTyyE=;
-        b=SHFUO5ijqoRBqPyjpijPyKj+iBjB9Mu9oAo0/EuFfYYi6G6bEgfuxiNFpLg+ZOsbJ3
-         lcgCaSUL+PMpVTgY0TyL2ajqfxs0TUE+SjLOwqd7N8Oz+e+dLyeAw3JRMRAymNh7Bed5
-         g3PbK4QZnDitkg57ETzPORTQe6LICTQ+Z18mfEJw+NALpJEFHe86JJWnbs0c6Vu9O5W/
-         ABn9qYa0Eb1eBFNQdhTArqsGRQbvvRiGC+J5+5JNlHUlYzQ3aQYR9OViAPydPMg8CUil
-         qTWl+SC+UFWvjJ8gO+0G+8heVzS7jDDq0pDTLT7kOy6fLBAU+Jz0zYmj5/A8Mp/vbumx
-         IkWw==
-X-Forwarded-Encrypted: i=1; AL+hErFvIafR8Qtan0WondW2oO9rPSxs2QGR5iwPdtUBaAM2LgtA56lHa2QhQxUUKlV6+RNpev4gIVs6uwkz+TQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQxwMqBnY/K16dAXYR5o3nLlUMR9DYlXgconNnge1VTEfAChBN
-	JNerDrqR/sssHT4Cfx6zMgkJS6EQvnS/Myl/7YGfe1R495APPie5jET5UEJ6CaTnXk0=
-X-Gm-Gg: AZFdTZekbua4z2NcOnW389IF9crdVqX70XiBaknvIqBfaz41akDpJ4kus4t26XnWuDi
-	0JaWOtewHX/IfuOkwyREjKz0L1VX17Ngqp+R/Bb0JIHSnXQNJanp3SlUmTQq2bzXFgal1oQpoZl
-	1yjCd1ggFsRByUgs94/+apRAQ5RiB/FeEYrga8EYxxK1yUK/fx3sj7VoQbOl2jzEg2uBEphFLGj
-	3CnRpxgfzF/1lHVeGZ78/nXJcq8s4q6IkjvphfuRJbKWF0qmt1yzg/5/+hYsYGaAvAaRBOsmPgk
-	LP+DJkpgGC+V82wrmrWGYmN1iGeLFfnF8euHjZqFJMvJ3NP/9zjcMatxUBfBH+BzOaomjOwx5Aj
-	Cv9Vkf+KtmLHvGf3ssrD00kejYQovXenK+vAxMKFkeQNxMF93h1d8N7oZHRiKlcPVb9uyA09rQu
-	S9pEMBcml6DA/qCdkVy4eKb/xJm35A4p3RX+ct/mPf2UyK6PBzRsqhqFUktjj2pIZ82EX3JG0mz
-	9KoELrB7gxKarwnbTbSvExe+kQd3775GOJN4XyyahA/TpN9qBHliQ1GcAlaaL99P86nLDlwTGIZ
-	5gjFGK9rh+iXKo7lQyNn1XXvatmmQCNpg7ALekKVgjcGmHxXGReOzlBkxOeC6Y/bWnzznPle9CV
-	uKPjImM22hFHkH5g8YRUBf7sahhqyNrx49KjsyHkYwHmB9avOOUMu1iMTsmHpTwxlFBSFsMzp/4
-	jvWkjx1dx+
-X-Received: by 2002:a05:600c:3b92:b0:4bd:d10f:feee with SMTP id 5b1f17b1804b1-4bdd10fffd6mr30831575e9.31.1797937557661;
-        Tue, 22 Dec 2026 03:05:57 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad16esm66224735ad.60.2026.12.22.03.05.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 03:05:56 -0800 (PST)
-Message-ID: <ba4dfbd1-16db-477a-8ed9-68b7029cd169@clyso.com>
-Date: Tue, 22 Dec 2026 12:05:50 +0100
+        bh=8wscOAXAcguxlF5bu1uIAklO/RL7Pn4Dj0JS33IkllE=;
+        b=R15cHZYTlugSwu7P2JrhqOulVjVnvlhZU0XnpjmeGua9sZEyX6qKmXLeaJ4xyC2351
+         ANa1uRQiq/9tdTCdaK6WjMUt8bFz11yTDfQpunnRzWIwlANUUe2/G+nQ6bbw8QiVTLxj
+         DY0JPXZ9v3iAQUNFSh8omUooFYnTkC1kPlBsCNOq0mCUlvoZ4AytT+zoeLSB17lx50O1
+         6KOBkbeiG/hWC7+2mcUpIWSa/nVwiNQaxDjLixFumc83NLsEJWDAKF0xEBSpkHwA0EMC
+         uR3HMyQYTEPwT31fdIBrjroPijsAE22sNMLuDrAL2uqrjrDGkssbOsMJB894dZ/LX11I
+         LkQA==
+X-Forwarded-Encrypted: i=1; AL+hErEt68Wowxe5TWOQKkUVhTtK6BspCBs8iALn9Gf542ypxC87fJAqHNj7qq/eJnGpbnlq2hmHhOnjcKT4Ivo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUCPwSIyGoCFguVKeEqxnNEn7kPD/60NiNd9UWC+hp0uxbU9m1
+	1MdRDejng+7eL+TvA7C/JMBrLWedi93EDEyhjbOIB9bZwWDU1ab8DRnYC2FMS6EEU2KayB7QPkN
+	C6Z47UKp86yG0bIxBFas+/i7Zp2MVwLA7tNNKhMQjgD/nmSir6+OXya0pxqs=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,41 +58,148 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 00/64] ceph: fix a split deadlock and the handling of
- corrupt snap messages
-To: Max Kellermann <max.kellermann@ionos.com>, idryomov@gmail.com,
- amarkuze@redhat.com, ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261221075220.308494-1-max.kellermann@ionos.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261221075220.308494-1-max.kellermann@ionos.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6808:5086:b0:568:195a:3bb0 with SMTP id
+ 5614622812f47-5892d1906afmr1798088b6e.23.1797937609709; Tue, 22 Dec 2026
+ 03:06:49 -0800 (PST)
+Date: Tue, 22 Dec 2026 03:06:49 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2a59c9.2b5b5d80.356c7.0a17.GAE@google.com>
+Subject: [syzbot] [exfat?] KCSAN: data-race in copy_folio_from_iter_atomic / fat_time_unix2fat
+From: syzbot <syzbot+76cd21d4c2f8abc1ab77@syzkaller.appspotmail.com>
+To: akpm@linux-foundation.org, baolin.wang@linux.alibaba.com, david@kernel.org, 
+	exfat@lists.linux.dev, hughd@google.com, linkinjeon@kernel.org, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, sj1557.seo@samsung.com, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Max,
+Hello,
 
-I tested v6 on top of ceph-client testing (52117d176e39) with KASAN
-and lockdep enabled, on vstart clusters with 3 active MDS ranks and 2
-or 3 standbys.  Test-only hooks injected delays, allocation failures and
-corrupt MDS input, and counters on the changed statements showed that
-the tests reach all 64 patches, including their error paths.
+syzbot found the following issue on:
 
-Both problems I reported for v5 are fixed: a delegated number that is
-in use gives a message instead of a WARNING, and an unsafe reply that
-races with the teardown no longer leaves its request behind.
+HEAD commit:    015013480955 Merge tag 'riscv-for-linus-7.4-rc8' of git://.=
+.
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=3D137308ed580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=3D56904b035e217f5=
+a
+dashboard link: https://syzkaller.appspot.com/bug?extid=3D76cd21d4c2f8abc1a=
+b77
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-Two patches need a change; details are in the replies to them:
+Unfortunately, I don't have any reproducer for this issue yet.
 
-- 30/64: if the target session of an EXPORT is evicted while the EXPORT
-   is handled, the dirty caps move to a session whose MDS doesn't know
-   the cap, and syncfs() hangs.
-- 35/64: an EXPORT without a usable target now discards dirty data that
-   the base kernel keeps and writes back later, e.g. when the client's
-   MDS map lags behind an increase of max_mds.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/9fc7ea5478db/disk-=
+01501348.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/6176813a0b9b/vmlinux-=
+01501348.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/4c1ae3d93c81/bzI=
+mage-01501348.xz
 
-For these patches, the tests fail or misbehave on the base kernel and
-pass with v6, or the patch only prepares for others.
+AI-generated root cause summary:
+`__fat_write_inode()` in `fs/fat/inode.c` reads the directory block via
+`sb_bread()` and modifies the `struct msdos_dir_entry` fields (including
+timestamps via `fat_time_unix2fat()`) in `bh->b_data` without acquiring
+`lock_buffer(bh)` or waiting for in-flight writeback. When the underlying b=
+lock
+device's writeback path (`blkdev_writepages()` -> `__block_write_full_folio=
+()`)
+has already locked `bh` (`BH_Lock`) and submitted it for asynchronous
+writeback=E2=80=94which is read in software by the `loop` driver via
+`copy_folio_from_iter_atomic()`=E2=80=94CPU 0 reads `bh->b_data` concurrent=
+ly with CPU
+1's updates in `__fat_write_inode()`.
 
-Thanks
-- Xiubo
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3D76cd21d4c=
+2f8abc1ab77
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit=
+:
+Reported-by: syzbot+76cd21d4c2f8abc1ab77@syzkaller.appspotmail.com
+
+loop8: detected capacity change from 0 to 512
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+BUG: KCSAN: data-race in copy_folio_from_iter_atomic / fat_time_unix2fat
+
+read to 0xffff888123c4e600 of 512 bytes by task 4653 on cpu 0:
+ memcpy_from_iter lib/iov_iter.c:85 [inline]
+ iterate_bvec include/linux/iov_iter.h:123 [inline]
+ iterate_and_advance2 include/linux/iov_iter.h:306 [inline]
+ iterate_and_advance include/linux/iov_iter.h:332 [inline]
+ __copy_from_iter lib/iov_iter.c:261 [inline]
+ copy_folio_from_iter_atomic+0x73a/0x1050 lib/iov_iter.c:491
+ generic_perform_write+0x36a/0x580 mm/filemap.c:4435
+ shmem_file_write_iter+0xc5/0xf0 mm/shmem.c:3726
+ lo_rw_aio+0x6e9/0x7a0 drivers/block/loop.c:-1
+ do_req_filebacked drivers/block/loop.c:-1 [inline]
+ loop_handle_cmd drivers/block/loop.c:1847 [inline]
+ loop_process_work+0x569/0xb00 drivers/block/loop.c:1882
+ loop_workfn+0x31/0x40 drivers/block/loop.c:1906
+ process_one_work kernel/workqueue.c:3512 [inline]
+ process_scheduled_works+0x583/0xa90 kernel/workqueue.c:3595
+ worker_thread+0x56c/0x770 kernel/workqueue.c:3676
+ kthread+0x248/0x2a0 kernel/kthread.c:436
+ ret_from_fork+0x146/0x330 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+write to 0xffff888123c4e6b6 of 2 bytes by task 11761 on cpu 1:
+ fat_time_unix2fat+0x1c5/0x2a0 fs/fat/misc.c:276
+ __fat_write_inode fs/fat/inode.c:937 [inline]
+ fat_write_inode+0x40e/0x580 fs/fat/inode.c:965
+ write_inode fs/fs-writeback.c:1634 [inline]
+ __writeback_single_inode+0x33a/0x7f0 fs/fs-writeback.c:1877
+ writeback_single_inode+0x182/0x430 fs/fs-writeback.c:1952
+ sync_inode_metadata+0x6e/0xa0 fs/fs-writeback.c:3127
+ writeback_inode fs/fat/inode.c:1928 [inline]
+ fat_flush_inodes+0x77/0x150 fs/fat/inode.c:1948
+ fat_truncate_blocks+0x53f/0x5b0 fs/fat/file.c:429
+ fat_write_failed fs/fat/inode.c:221 [inline]
+ fat_write_end+0xc7/0x170 fs/fat/inode.c:250
+ generic_perform_write+0x3bc/0x580 mm/filemap.c:4438
+ __generic_file_write_iter+0x9e/0x120 mm/filemap.c:4534
+ generic_file_write_iter+0x77/0x1f0 mm/filemap.c:4560
+ new_sync_write fs/read_write.c:575 [inline]
+ vfs_write+0x57a/0x9b0 fs/read_write.c:667
+ ksys_write+0xdc/0x1a0 fs/read_write.c:719
+ __do_sys_write fs/read_write.c:730 [inline]
+ __se_sys_write fs/read_write.c:727 [inline]
+ __x64_sys_write+0x40/0x50 fs/read_write.c:727
+ x64_sys_call+0x154e/0x2550 arch/x86/include/generated/asm/syscalls_64.h:2
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Reported by Kernel Concurrency Sanitizer on:
+CPU: 1 UID: 0 PID: 11761 Comm: syz.8.2191 Not tainted syzkaller #0 PREEMPT(=
+lazy)=20
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Goo=
+gle 12/15/2026
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
