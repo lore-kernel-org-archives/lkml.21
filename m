@@ -1,104 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.72
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797955690;
-	b=uIPM52bnzlU2AMXzouopo7rSUFoFaFWY2qeERHKaXZKu/5HQ+MKSay+siS4Bhg5kr8Ag
-	 28NYhhR5PcxDB/2u4kn0R2R4/4MnvPPI6eM+ZZR6aMdnLVn8Bl0Lzjuhk1U+DBvRZzld7
-	 1ffr5HYBvzWde9cvoW7UBNwSiLbFUZ79pCMbsoPRhDIN7bPvAY1JS509qJelaat44v8+d
-	 ekxzbaR/25qPyEFJuzp0TBxwQqFjjx9WCvbXGwOqtww/CBUPj41bFugAdaVGdHhr5Cs0E
-	 uUKu1z1CjZTOkBj3JlRlRaZ1amGD/hscxR0Yj/8ajClJekefKF6gHA+c/ukQrs38tuw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955690;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797955704;
+	b=Upu1cwhiaEOnsbjdBeYkm7NC6Qx2+NF/KcJcGaDJzi0BjQ/Qr5q1Llm656ptMr2yM0Qn
+	 OG6udORbNQCKIHemKMdn+snISiU/WaAeY7ebaeCAUq/bZ6/xsDWmPawVhMOGF3KG9mIMq
+	 FPCYHLWe56R3RKc5gCDccpktmkHl73kAO5s5aXfoWob/F7fsSAgM8GYIohUNLl3LOCNT9
+	 Y8z5q0cZjZf/KglVjNHBjRIONVlgBQ2pr7AxeyDEM7XAEHTiRL0Fk3aV4XNjyZP4DSpY1
+	 ULPaSyjvKgut4jd/JXaEahKChhvLpaqVU+rc/AIYuoCiC46FIS7IvvpEc1YcDq9WmTg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955704;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=CjktddRfJ4tRCihE+JlKVSmd+yPlvDIjfE3G4UojJ8k=;
-	b=XLXkgF2DbHbnRvKZF3crha2eN+vaaqn7uwbt148KEqSFgydamMbAiJdSOY6ICB96u8z2
-	 VbM1c/s2CJh4QB5wojrOwerBJPomFGdSNfbO0ZWCN4QRNFcITLC7y8LbM4xRzKng+lJVo
-	 VM03vA7f5X1bVk0GudVaW0ilasujT7eMcLSuJV/3DXAOhLwfrxYhnXHqC128TIXEf2DBG
-	 04xXEAk7/zkVnKdIJHbDPsrT7Fvx/rZNEvMuRlqptkDqmuLhTN1dW8htcq+Nonls6WavQ
-	 kKlwuYdD+n0d+jC36yEJPKTuzU2peG9PZRuD8I89M6+i+Me+5vY1TQDy7J58jfnjT0w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=d44tKESvuoqenokVVy53y4oAwwirYPfR/3CJ3+j/evc=;
+	b=jlj2zatL2EsOhHuYUUXy9GSFWTyCVR3ArBdOCBsOH0x6T4TsZ5usekOlfDiflq+phw8a
+	 t/IRBejMZkFQTY0SSrYqU74ZaCJaSek+dmI6QTXXD/IsFXAEKDixzo6ZOnEFGpZVwKDe7
+	 XsoHmrst+R4qKBIOsXlaZQoeud5tMNV90SEGBkMGwyf+J+XonZLJ5K+RsInjFZbg/ck74
+	 nJMRVu9CqqQLq3JBi9mSt0OBwfmL6RQgJhLzBKt9ZYr1GEZncTWjmpnJakOAJJ8dNfvN6
+	 p/3LKuEioBF+rF+TpDXn85/4WbdqT6n1NFFCS1ob+0GSreI1CCB6HSQpqZBMOIEASyg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pmzP4daG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.72
-Received: from mail-oa2-f8.google.com (mail-oa2-f8.google.com [74.125.231.72])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bBwyIIOX;
+	arc=none smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88EDB606A334
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:08:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88EDB606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D7E5606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:08:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D7E5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pmzP4daG
-Received: by mail-oa2-f8.google.com with SMTP id 586e51a60fabf-51972b23235so463004fac.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:08:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797955689; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kFbQ/ihGfFhCk+v5oBIMwiz7BQeJntogz2jOEzSmYSlWPQdNpsGx6Iu9/5S1aG2uZJ
-         r6U3eXhzV3bap+24urvNNSrIg5CacMpJwcYujX9YVjX0e10+cEXWK+lvSiF0/yRR8wPi
-         U+N/ahVCq2xcSVZYbTpNLmKI8OaMxAjMFQSb95epvjMwJEIhnbr+w1l15u1iTrMwoRqa
-         whxVIpSZfDWWcb4c7d2qPN/h7UFuoax5JUmCjvzp3Ex542p5J+0AQ90+5VKHTpSyQSCV
-         qP2wocUyZWJZZJ8nQmcW9IRCGlU+2QHgnL0e7zXUW5nGP2QLMwrGeVM4K4p1P7bz4BQ7
-         YQXA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=CjktddRfJ4tRCihE+JlKVSmd+yPlvDIjfE3G4UojJ8k=;
-        fh=SyUKL7fA+mp3RQjipxkkIgf8maAI4Q85UozIcNrMt78=;
-        b=Cx3AoLHRsHU0eRnnMCXFas2OY6HyTSViZ07pmjDlhj9D2rkISATdYveNwfD42Hx6ah
-         wMC9ercyr01ToCF/AoLjTI71sgywjqXBZB2Z4JOQ7/b4f1pb87HCqvfcmC/pKRapLsMZ
-         vrZWX9D+s1szuFBzGvv5HfopvgLggYM9J1veVG/SzvZvW78nI8LLAhrI6dCEcXPQmam2
-         ODisXyJ3X3qtAz5cPOopHIws6CY/eAqXav3XAutcrVnELXhbf8d4VltQgKDP/nxQNC7f
-         CPGxWjt1cRVx7uxcVYDeYuAfC0lx1riB9MBB5YLmqXTb5KcCRcZxDIF4aD1+SnXBU+I5
-         YJlw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bBwyIIOX
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6c930481f2cso1206226a12.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:08:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797955689; x=1798560489; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CjktddRfJ4tRCihE+JlKVSmd+yPlvDIjfE3G4UojJ8k=;
-        b=pmzP4daGsKfBcUawc5flEmoEvonuM3/aNx10AP1jMtDQEOodHfP06S6mPgVJ9o/LyK
-         vDgUi7SDbXN+ieW8xcVtgaVRS4DTveKdhZW3zYWW1KWuVbsdLeB62lP8eReOl95SbFwX
-         dDYMeEF6hxoDZMUHqUoLf6tdVHTpTGidzWbrip/UFw/O5W6mTeWJno+kvUv1BeONHCz7
-         j/ttgOUARmmFeXUbebPGrOE1j1uyGe8UW1o9ybcoAVu8dmi9WDUCy+tKNXVsuVnzipQq
-         75qQFVI9wCICJc8dSaLGFd2ex8TtkF4Z3lvl1qaFjiq6InniU/5tpl2GvCm74bDk27R0
-         lAxQ==
+        d=gmail.com; s=20260707; t=1797955702; x=1798560502; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d44tKESvuoqenokVVy53y4oAwwirYPfR/3CJ3+j/evc=;
+        b=bBwyIIOXIASdFDicgpBwtvRGOnRLUjSoxPutyIrMkeQYdvPZr2gqO1cl5Uf6370DK0
+         5AQkfl2Z8v75Jq11K/qvJ31+xxzy6e15oj7cjEEL88Fsnry8CNz0E42v0SwpQa3o7ZDz
+         kZ38ue4rCkT1XJWqCO+V+gg8v5MK55dBpNn7QVsqrjZz/r3gH17esTU3tJRAitQlecf/
+         tQIiQ0uPJSUlY8iNCIyv0LLJ0LSoSpir5uD47g65/n0UZV2UoHwL8mHJjx5wE0NbNqN6
+         AlMoSImj3bw0864qyoORA5gI1voSIAOPVVD/018xTOJkAh18phwB0EhVRQU6p+MVhUFd
+         vXdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797955689; x=1798560489;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=CjktddRfJ4tRCihE+JlKVSmd+yPlvDIjfE3G4UojJ8k=;
-        b=CPuYjbFk1xEuzSIzSbhILsqWgd8F4QI5Aimqxsj9qnKSm3pA532Y4yiNWcSwSv6sYv
-         njDJnHjv8KirnHY+r6amdyFdnu1DbuAj3kxempyQ4/KYn4hbxgjK+z+Ucej9L3w1E7dP
-         T0Sp1gnyDjJFwUCbdo0lfMglFd6iOl1mjmVwyQtwo4mpDdryMorsYEafHaydczmmlsJ5
-         w8BPguCy/kA31NnDFNxEssy/jrKyAftds5Mv5I0bYuVCa9n2nNCAhtFJKo4TBjHNbLO3
-         iqha/MGD3QPzUkFbwh0bKW9frxxPbyYjLqPiwRQUXcmglMKsJjxlcv9k5uN+3Fjnsupi
-         5YDQ==
-X-Forwarded-Encrypted: i=1; AL+hErEQdIW/wqVWz98JwQXD0z9xf8EpCwTniRhjyNBiV0cohc2JLRh8Xz9uVTEp8dUvZ589QLdqtEhSpYfMF+o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHnc9f3lJdBErvYhmaTuhj+vvN797BOcFsDkWwraUN4JprSmvLF
-	h5eoGLkb1/HE85fCQEMOge/p/rOLKyI35ecCJHQekd8TMOneRQKmUxUqt0SxlnIjNTPR6xt1gVj
-	/qvxs7ZPDN8Azhm7RDhNxl3ba64Wx0/g=
-X-Gm-Gg: AZFdTZdTunMZZT//m8g/ATM63n9NZAWpPjZvI1hVJ8uLFxrmJ3jKvD7cn7249bPj5Ti
-	DK53MKiS4cf6m11uKgp+3eXUXsooOh+DhSOPwYhN5aVbREWkOiXH+JMHp+O122KX7WR8PGm974o
-	E+rdv6xj4aBhqCZiLn4FqIWto0vq1wZhYfmqV0yeZaAng5GqBGjH2Tv/3xsR3Y7hX2oFYuS1UBY
-	LYZt35eDQcoY2/2o4LQE04ugnf3WGhQtGHJBiiLqCAqEqbJ9TjsMVZyg7Ed6An8aAbWMiVCdAsj
-	yeHySuTzNG6ZzpmyIhCGx1/CVMdC+YV3EyvXBwpE467IuprL+vbqFTx/DyQQVwSpuo20yjjpTGx
-	s0ox3Q5i4yK10BhjZWd79S8cUuKwZuuGwJwi62rA6AF0yTrOb9BxbXR02
-X-Received: by 2002:a05:6870:5cc7:b0:519:8e28:1dee with SMTP id
- 586e51a60fabf-51a71ae233dmr2222272fac.3.1797955689512; Tue, 22 Dec 2026
- 08:08:09 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 22 Dec 2026 08:08:08 -0800
-In-Reply-To: <20261221-debonair-voracious-guppy-3f323f@quoll>
-References: <20261221-regulator-s2mpb02-v3-0-98160fd7eabf@gmail.com>
- <20261221-regulator-s2mpb02-v3-1-98160fd7eabf@gmail.com> <20261221-debonair-voracious-guppy-3f323f@quoll>
+        d=1e100.net; s=20260707; t=1797955702; x=1798560502;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d44tKESvuoqenokVVy53y4oAwwirYPfR/3CJ3+j/evc=;
+        b=gytsPbvPABYoKd+8DSt+pLn5A4GmPno7UAkHO6A6R6DMnhKOKiaSw6ZrKREfjAAUIC
+         WoVi1kut72GsTt8BzaZufwhmvOav++5jHMhKmwvLRNIGMt21JVU6sbYJqBKTm2XhTCOI
+         ImCjUfGq3Eh/VbdWWLApm3N9sZpUGc2yFcJEscIE6l2jieT/YVRGe3ZgGj9mjQBI008j
+         Z3Kpbs5mrgOKlId5I4fzc8SQnghaa/kqnKJlADKUdEF+bO5E2zYkvRPKGOj3xCy0HVzK
+         atnr15Rdask2c1pUp+yDPToVddvEYn4j6uJctM2cC23SKK9huf70nffzrq4F1Py4boF+
+         ubbw==
+X-Forwarded-Encrypted: i=1; AL+hErEUwqo+2Y8E0vI2znbx84RtJ1yep6pxTiLoHrVagqGthobJa9WOKn6vRHhK2Z6uhNV1AUGBqQKU3m8BcAE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9LWx/SEfRfzzCQzhuhuW5aFNVY6k3LJMQYIe1FJgzAD0LSFuy
+	AJThMiR0WHw6SN/7I/7RKWomkYVCX28eh3fcdZw8HL9TAJFbXN6og3LQ
+X-Gm-Gg: AZFdTZcStbzQd1WV4kUpkm1GNGzaL9HXYmYKfTXkV0tZxzmJoig+Lk9TwMdtoLgNPQt
+	LDC1rG/Lnm6jzzgJIkS4hRCnWq4i3GuZ+FagIPnsksrtsiGg2eMGlAWB9NTnifcWpinFC3ZYl7e
+	poGGye7wifbqUl5YW5dSb2xkBLULwk1R4bjZcjBcy1UtLf6eIdlcR/7UON/q/zBG90vux9mnYfS
+	FJFOLKYCnBdYGwEy2b6/wfSiXihfUrHboKdE/r6qNOFxrfpYuhpQJqbZ2OeOqmYLdFGS04CBVBa
+	4W/BacZ//CEn6yxf1tScUzvUaisme7lUogz42bpgUI8ry2EAIXsFKyt+qpqF00RELmr2NpH85V0
+	kslzoq2mDmCSncoUumVrs/0klb8wF9z/vcLY8OwykB1X2og9XIlfxU7yGfNrSRpaCup2YrimIm9
+	T2YRClSC4iAhc/+oR4/51TWTHbfllVxpcPkI3rqHd/te8CJw++6Dcnd3C6NfxATuuYTGdy9IlR7
+	UvUkWqm5w2droDBbrbWlqymzLUk4IWaQWM3+9zQznfgEncNC066Tfy3dPqjzX1EWMq557RjF0S/
+	kRLjxa4Lwtm6kRkhaU/xaOsxaia8AbkhQFdJv1EkFwQHM0U9QYWl27nwDHJHJepZD4UY/VA6DkM
+	3
+X-Received: by 2002:a05:6402:1ed3:b0:6d3:e9b:f3a4 with SMTP id 4fb4d7f45d1cf-6d30e9bfb5cmr1387374a12.40.1797955702197;
+        Tue, 22 Dec 2026 08:08:22 -0800 (PST)
+Received: from kordpc.lan ([80.248.138.39])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2c935e5a7sm793765a12.18.2026.12.22.08.08.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 08:08:21 -0800 (PST)
+From: Kordian Chmielewski <kudzo51@gmail.com>
+To: linux-wireless@vger.kernel.org
+Cc: Arend van Spriel <arend.vanspriel@broadcom.com>,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH wireless-next 00/13] wifi: brcmfmac: add the BCM43684
+Date: Tue, 22 Dec 2026 17:08:03 +0100
+Message-ID: <20261222160816.946121-1-kudzo51@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,60 +97,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Date: Tue, 22 Dec 2026 08:08:08 -0800
-X-Gm-Features: Aa3M54oodZfcg-Bymlj7d9qYsrfYF2vNRkCkj38gfzrLZQGhm_KzvNIR6vj70OY
-Message-ID: <CANiBRxf_CsJNT5==gTqA3hzzvgBR=RkFC_=iLC1UXVnu_y1n=w@mail.gmail.com>
-Subject: Re: [PATCH v3 1/4] mfd: sec: Skip IRQ handling during sleep without
- an IRQ chip
-To: krzk@kernel.org
-Cc: krzk+dt@kernel.org, andre.draszik@linaro.org, conor+dt@kernel.org, 
-	lee@kernel.org, broonie@kernel.org, lgirdwood@gmail.com, robh@kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-samsung-soc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Krzysztof,
+This series adds the BCM43684, Broadcom's 4x4 802.11ax chip for routers,
+to brcmfmac.
 
-> This does not look like right commit. It did not touch the seq-irq file,
-> no?
+This is meant as a first look. wireless-next is closed, and the results
+below are for 2.4 GHz only. I have only had a short look at 5 GHz so far.
+After the holidays I will send a version with results for it, and with the
+changes that come out of this one. Until then I would like to know whether
+the approach is right.
 
-You're right that bf231e5febcf added the S2DOS05 device support
-without changing sec-irq.c. I also got the no-IRQ path wrong in the
-v4 commit message.
+The chip needs little support itself, but its firmware has a newer host
+interface that Broadcom calls PCIe-IPC, and that is what most of the
+series is about:
 
-At that revision sec_irq_init() returned 0 when no IRQ was supplied.
-The PM callbacks could then call disable_irq(0) and enable_irq(0).
-With an IRQ supplied, S2DOS05 hit the default case and returned
--EINVAL. Only in that second case did ignoring the error matter.
+- patch 1 is a small fix for all chips that the data path builds on
+- patch 2 adds the chip itself
+- patches 3 to 6 set up the shared memory, the rings, the host memory
+  that the firmware asks for, and the doorbells
+- patches 7 to 10 are the data path
+- patch 11 handles the events that stop and start the receive ring
+- patch 12 adds the scan parameters of this firmware
+- patch 13 adds the device id
 
-> Honestly, also 360d15d6ef6f is not buggy I think because each device had
-> an IRQ that time.
+Almost everything depends on a flag that is only set for this kind of
+firmware. Apart from patch 1, other chips see these changes: the limit for
+the RAM size is higher (patch 2), the request to create a flowring is
+cleared before it is filled in (patch 7), and the receive ring is processed
+under a mutex (patch 11). I could not test another chip that uses msgbuf, so
+for those I have only checked the changes by reading.
 
-I went back to the tree at 360d15d6ef6f. The I2C buses were enabled
-on Origen and SMDK5420, but neither the S5M8767 nor the S2MPS11 node
-specified an interrupt [1][2]. irq_of_parse_and_map() returned 0 in
-that case. sec_irq_init() accepted it, and the DT parser left wakeup
-clear [3][4].
+I kept the series to what one access point per radio needs, with WPA2 and
+on channels without radar. WPA3, several networks on a radio, 160 MHz,
+radar detection and setting the country also work here, in an OpenWrt
+tree, and can follow later. Where others already have patches on the list,
+such as the ones for HE capabilities, I would rather add to those.
 
-Before 360d15d6ef6f both calls were inside device_may_wakeup().
-Moving them outside the check exposed IRQ 0 on these non-wakeup DT
-paths. That's why I'd keep 360d15d6ef6f for this case and drop
-bf231e5febcf. The hardware having an interrupt doesn't by itself
-give the driver a mapped IRQ. This is from reading the code and
-DTs. I haven't reproduced the suspend issue on a board.
+Tested on a TP-Link Archer AX6000 v1 (BCM4908 with two BCM43684) with
+firmware 17.10.188.75. Mainline has no PCIe node for the BCM4908 yet, so I
+ran the driver of wireless-next with this series as modules on a 6.18
+kernel from OpenWrt, with wrappers for the cfg80211 operations that have
+changed since. My other brcmfmac patches were applied as well, see below.
+On wireless-next itself the series is compile-tested, each patch with W=1
+on arm64 and x86, and all of it with sparse.
 
-In my held local v5 draft I kept Fixes: 360d15d6ef6f, dropped
-bf231e5febcf, omitted child regmap IRQ resources when no IRQ domain
-exists, tracked enable_irq_wake() success before calling
-disable_irq_wake() on resume, and removed the three stale kernel-doc
-entries in struct sec_pmic_dev.
+- Both radios are ready 0.3 s after the module is loaded.
+- An access point on 2.4 GHz (20 MHz, WPA2-PSK) with an AX200 station:
+  213 Mbit/s TCP to the station and 151 Mbit/s from it, with 7 to 11 %
+  load over the four CPU cores. 60 Mbit/s UDP without loss. TCP with eight
+  different DSCP values, which end up in five TIDs, all at about the same
+  speed. The station reconnected five times in a row.
+- The station left six times while the router was sending it more UDP than
+  the link can carry, and came back each time. Without the fix for queued
+  frames that is mentioned below, the kernel crashed in this test.
+- Scans while the access point is up.
+- Unloading and loading the modules, also with an access point under
+  traffic.
+- Three bus resets through debugfs, under traffic. They need one more fix
+  for all chips, which I will send separately: without it, the driver
+  registers the wiphy again with the old bands, which it has freed.
 
-[1] https://github.com/torvalds/linux/blob/360d15d6ef6f/arch/arm/boot/dts/exynos4412-origen.dts#L193-L206
-[2] https://github.com/torvalds/linux/blob/360d15d6ef6f/arch/arm/boot/dts/exynos5420-smdk5420.dts#L161-L172
-[3] https://github.com/torvalds/linux/blob/360d15d6ef6f/drivers/mfd/sec-irq.c#L350-L361
-[4] https://github.com/torvalds/linux/blob/360d15d6ef6f/drivers/mfd/sec-core.c#L208-L225
+Not tested yet: suspend and resume, station mode with traffic, and other
+boards.
 
-Best regards,
-Jiang Tianyou
+Things to know:
+
+- The firmware raises an MSI for its completions, and the interrupt handler
+  that is in wireless-next now copes with it as it is. On the BCM4908,
+  MSIs only reach the CPU with a change to pcie-brcmstb that I am going to
+  send to linux-pci.
+- The series applies without my other brcmfmac patches. Those fix problems
+  of all chips, but this chip needs two of them in practice. Without [1],
+  the firmware does not read the broadcast flowring any more after an access
+  point has been restarted, and its queue fills up. The other one is the fix
+  for the crash when a station leaves while frames are queued for it. It
+  follows after [1], and so does one that adds barriers between the ring
+  items and the indices in host memory. [2] is for the case that all
+  flowrings are in use.
+- When a station leaves under traffic, the log shows "timed out waiting for
+  txstatus" and then many times "Flowring creation failed, code 1". Frames
+  that still come for the station ask for a new flowring, and the firmware
+  does not know the station any more.
+
+Questions:
+
+1. There is no firmware for this chip in linux-firmware. I use the one from
+   a Netgear RAXE500 image, which I cannot submit. Arend, is there a chance
+   that Broadcom publishes one? I can test any version.
+
+2. The driver only accepts revision 0x85 of the interface. The images of
+   other routers have firmware with 0x81 to 0x83, which differs in the
+   host memory and in the scan parameters. Is it fine to leave that out?
+
+3. Is pcie.c the right place for the PCIe-IPC code, or should it have a file
+   of its own?
+
+[1] https://lore.kernel.org/all/20261215144412.31778-1-kudzo51@gmail.com/
+[2] https://lore.kernel.org/all/20261218154100.558614-1-kudzo51@gmail.com/
+
+Kordian Chmielewski (13):
+  wifi: brcmfmac: msgbuf: forget the memory of a deleted flowring
+  wifi: brcmfmac: chip: add the BCM43684
+  wifi: brcmfmac: pcie: recognize PCIe-IPC firmware
+  wifi: brcmfmac: pcie: set up the common rings of PCIe-IPC firmware
+  wifi: brcmfmac: pcie: provide host memory to PCIe-IPC firmware
+  wifi: brcmfmac: pcie: ring the doorbells of PCIe-IPC firmware
+  wifi: brcmfmac: msgbuf: use compact work items with PCIe-IPC firmware
+  wifi: brcmfmac: msgbuf: build the LLC/SNAP header for PCIe-IPC
+    firmware
+  wifi: brcmfmac: flowring: use one flowring per TID with PCIe-IPC
+    firmware
+  wifi: brcmfmac: msgbuf: do not free flowring memory with PCIe-IPC
+    firmware
+  wifi: brcmfmac: handle the RxPost ring events of PCIe-IPC firmware
+  wifi: brcmfmac: add the version 2 scan parameters of PCIe-IPC firmware
+  wifi: brcmfmac: pcie: add the BCM43684
+
+ .../broadcom/brcm80211/brcmfmac/bca/core.c    |  10 +
+ .../broadcom/brcm80211/brcmfmac/bus.h         |   7 +
+ .../broadcom/brcm80211/brcmfmac/chip.c        |  11 +-
+ .../broadcom/brcm80211/brcmfmac/commonring.c  |  13 +
+ .../broadcom/brcm80211/brcmfmac/commonring.h  |   1 +
+ .../broadcom/brcm80211/brcmfmac/flowring.c    |   4 +-
+ .../broadcom/brcm80211/brcmfmac/flowring.h    |   1 +
+ .../broadcom/brcm80211/brcmfmac/fweh.h        |   9 +-
+ .../broadcom/brcm80211/brcmfmac/fwil_types.h  |  24 +
+ .../broadcom/brcm80211/brcmfmac/msgbuf.c      | 455 +++++++++++++---
+ .../broadcom/brcm80211/brcmfmac/msgbuf.h      |  13 +
+ .../broadcom/brcm80211/brcmfmac/pcie.c        | 499 +++++++++++++++++-
+ .../broadcom/brcm80211/brcmfmac/pcie_ipc.h    | 187 +++++++
+ .../broadcom/brcm80211/brcmfmac/scan_param.c  |  76 +++
+ .../broadcom/brcm80211/include/brcm_hw_ids.h  |   2 +
+ .../wireless/broadcom/brcm80211/include/soc.h |   1 +
+ 16 files changed, 1220 insertions(+), 93 deletions(-)
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie_ipc.h
+
+
+base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
+-- 
+2.56.1
+
