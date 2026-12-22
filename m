@@ -1,55 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946855;
-	b=z+09WQ13t2I++/XaHkcGseB4ywvnyrMp0/JY4AAdKe096/JXIrChdFbfaxWMCsg6LSDy
-	 8fFijisLE4eUS17O7BDv7stOa89HjRgx154ZRCtRDTF4sJbSG4V+2AsZ458BFEG7ip0gA
-	 +84mfedYZDVzyD2f/lg26teKzi1Yv2rFX+55fsWJPlaZc5YMAadCYxu9pv1ZwDGiuwJz+
-	 CZWWdvqguDzFHvzDN5cpXiBUlWsymCgOi8g+vSzoWQxJ6rfF8i5VRmXl57tsAOnfpf5pZ
-	 IZXHlrh5DniLFubrBkc+STm8JgP11NpmemJEznFV9Ugpf7+nTxJ3pLUqB1BpZoNznfA==
+	t=1797946853;
+	b=RyR2EHXClsmAcUK7gjIK5QWrS3tifuowOvE7Htq+qkJpmkJ+kO4D6QaPijKna4g5D1OC
+	 neUP6YeK9M1Ychz9ESRucG9wuMrUZCKSZAtCDjRWNZQ72orktYzTgb4l7KZ/LLg523izL
+	 l8TayoN4f2ARaSSxFxK5vn0kRjI7leJPror+rie76Hh/b4xLl2W2Jrd+UlINjUjhPFbqW
+	 M+hmPQ9VbAgFUm+WF3+pRghyxl1KU+0fKQYJCQWZ8neGxybL4/ehk+p4Sdhhq17NIURdg
+	 9+LO5GgRQ+ueUuSxizxsnwuGQ0/nUxjppjkwIbL4fkVfeWjV0LsgSGIqDDMCqntxVUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946855;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MZgGRsXmC+eme7m+4LMnVpeY0Tp8fE3V2yNsCIIHy04=;
-	b=D3/+yb0OR3YqZowZ49xaWCXgfVUUoRsdb/Ts9klOuSwaZtdyA1ylSQU1EFqulZHUdcc/
-	 Cb/j2v6YGEeBjWUkT/sFRVa96cB1NyDbwntva+A6H0KDe03EGhSnS3Xbw/7V3uy8ndQAe
-	 oTscG8YA/aQYnCZ4QQtNvkbWlhPeSAhfXBRXkdksMnSAShRRKOmXytY5ib6iDIouhGViD
-	 UDIN/UyZKhl83S0I9WJmiBw02W4vllwnc4P7cJRyFHRrDXqU2K+u9+5MF/g/6YtFfX1To
-	 luYMLsGd8GQ4nyw5tBwmYZPtpaGyZPfByI1O40grF9h4blwh7Eb2jVqLWycaF8GpHmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946853;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bQ+qRn0cQrCV7IAzm//uR7TqbWGMfHixJ8/mw/luRow=;
+	b=bgeEBIOKtXJSB4BGeMsCDLQEDo5XAydJsFuSa11+sLmpSUUfyNxoOlBHqGyFpepiZy3K
+	 ranyYO1qQwBoB3rbtkiVAv43mpBuu4imjq+J4oNmmAKwnVUBBkrBwJgcWLc4dD/w9y4Qz
+	 N+UUS9nuIh2/vW18wlx4KvPSRrZ4XYemDbZSd4LC3aBOhKU36sVsWJLEthLMpP0xjsrUB
+	 hKXIK+Q7lFSTzr0garr6qY8PrP0hBPM80xPQH31551at4XDyioB/HZdv7Seb3gMb2vu+x
+	 KGIDM3wja208rtAW/m2v48RJOnfk0Z9B9r25ssC3WCW9ASY0iHzjDXRjCaM0sPz5WUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+DyO8lL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=ieee.org;
+	spf=pass smtp.mailfrom=ieee.org;
+	dkim=pass header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b="Zj/kDPcH";
+	arc=none smtp.remote-ip=209.85.210.42
+Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9AE8B606A334;
-	Tue, 22 Dec 2026 13:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB94E606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:40:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB94E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ieee.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ieee.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+DyO8lL
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B26431F000D9;
-	Tue, 22 Dec 2026 13:40:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946855;
-	bh=MZgGRsXmC+eme7m+4LMnVpeY0Tp8fE3V2yNsCIIHy04=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=V+DyO8lL6hOMQIN0qciISUGWPZ7T95hgBOyHHrvH+c3avZeE+WF/jv1zJ1OWgcmrG
-	 Y0JKtMC6sX0jBcUUd6uvaDxTgqDd0rryyUsBOrFbErYOACFzeZUzqGbofWV0vXVpiA
-	 Q0t/kkIOhoE3Q2QoRH7l5gThc0i6sU9Kyp5h9pPHbTz9y6aS5sWTvs4kvbDcK/Uo3L
-	 X0bdaCziabauf7Naq+DTdxogvQTOTmvUZn/y3Io0lJ+aE7x/Rh3Jvniq3u6NFLTtai
-	 9JDNs6iVi2wgxyP+Q/hc2gkBNC/glTrkjKNQQhbhgwrS1BH7Tuze3Cw86l80WR+yj+
-	 CRjEF/Ec7UlJg==
-Date: Tue, 22 Dec 2026 15:40:51 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Luyao Bai <bailuyao1997@gmail.com>
-Cc: Peter Huewe <peterhuewe@gmx.de>, Jason Gunthorpe <jgg@ziepe.ca>,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] tpm: tpm_i2c_infineon: Fix locality leak on registration
- failure
-Message-ID: <ayp947BTCCqDGtYQ@kernel.org>
-References: <20261221235609.1020626-1-bailuyao1997@gmail.com>
- <ayp7748Hub-UlDy6@kernel.org>
- <ayp9gRjZ3pPB14Wq@kernel.org>
+	dkim=pass (1024-bit key) header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=Zj/kDPcH
+Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-86448194350so489952a34.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:40:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ieee.org; s=google; t=1797946850; x=1798551650; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bQ+qRn0cQrCV7IAzm//uR7TqbWGMfHixJ8/mw/luRow=;
+        b=Zj/kDPcHfkPD8OmWKzklVwO0arv5KZTXtxWAcqJZ67SWfyNwKhAJ5Oj8e+nXwOHK1d
+         ngHkzbWBj8liZBRMia5zGhYk3ci2vIpOl7uGAEujtXfjZyjZVpczpXFuJs0YPxjFgfBe
+         xX18xQmhg83DX0FgXo8EcgaYL2AAFP6KEFS6k=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797946850; x=1798551650;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bQ+qRn0cQrCV7IAzm//uR7TqbWGMfHixJ8/mw/luRow=;
+        b=ObNTK/UT2Fg9aU3MWqls4LXyM2Wey6KDYSP/tH79RNSF/spe+HZbAfS63f7tya1sVI
+         ZdMaSB4Be7Ta+sAdpFZS8BEJWt5NcfK/Nb+AUT+xcEtGGi2zK5073B5X0NyOy2U/GyOC
+         sbXRDBw/j4Wfj7hC4E7EbS6ZJ8RyvahyL54yTN6pMc2IhQFGjVoTX+iF53Xzl8VkVxKO
+         /1AV3c/YP3N0yGdpCF21GfvjZEfVyXz37Wcc1pnGYkxnbGf909idIKCL0Y2EbDmfvDWD
+         YhnBwfPwmXU35vAki8nROVDQG1l209y95JXQ1HI62YOuaqfc5ZqLVe4zAeE//dcy5D1Q
+         NjNg==
+X-Forwarded-Encrypted: i=1; AL+hErFu7waOaGj3l9bSr3i0g23QFvEwyILMGSc+OkqqRtr4toWZRFylTcbw0xc7VSgMjNrG9sFZNYSAW6ddOB4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEcEa+G9N7fKDAC9TT0srJhwk7A/IcxYUlET83+vM2QznShfQER
+	zGGRU3BLCDZqWMq5x+n5sXYbLHXMTqQSbtgserrknAiA5cBm/5+RAO6Gi3pmFr8nOGb/YbgnRut
+	iUGZpnw==
+X-Gm-Gg: AZFdTZeURBxIRXBTl9K1uDioiN2pCZhuXu+wiceqN/aOjzaxyxJBJaUr+vj0okP2+Tv
+	AWeOsTQcEF64jE67gwsULXrUYPro/qXkaTDmR6ETJPt9M79P+6OR8es3TSJXBAGZr4mo9RGQFLX
+	aiz1Exak6bPny03f0idxEA3VRMVUQH3Owj3TXxQPdMSM7lI7TCoZ+v5vt1Szk27OqVC0tryaTH9
+	g8kUm0iXKlwh7P233FebI70e2Di/60uv+2mArF6b0144Eu8Q/pGd968CMwCJjg0nLKHiiES1/T2
+	XAYWoiggUyfiZFpqJwiMdA1OavbU91Jc+mJSxR6VM51VJPQHvDrdobWh2ucdOOjFcaUIIlFAP5r
+	hwv5v4bW69yc2bZNlboNfu2KDZVGbWMIovLoITx0sO1utN8Yf6jIPtfEo3wUxY0jKv3eFjWrUYR
+	2p4MEavpOVJQgx2FG/Uh+51jGUJ0Sih6VQ+7sxHCG/PNQ+FbfNiD2VdvtgEnbvqtr2F6PPID8+x
+	hBMMUUVlFSj8oM9LnV+uESIluZfjUVXiWOhF0AuyAhWglpsPzEZJzAlcnepQd5IWCgmw3Nn0sfz
+	HleGmjBloik0IEIfqJr9dQGPzQM7goNn1WivZjk7ogBZ6sai
+X-Received: by 2002:a05:6808:c2d1:b0:4d6:92d4:c804 with SMTP id 5614622812f47-5899ebcd5bfmr1676467b6e.60.1797946850611;
+        Tue, 22 Dec 2026 05:40:50 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.googlemail.com with ESMTPSA id 5614622812f47-585669e8674sm6879734b6e.13.2026.12.22.05.40.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 05:40:50 -0800 (PST)
+Message-ID: <4ca524d9-bfd7-4116-bbf4-d71d47f42e20@ieee.org>
+Date: Tue, 22 Dec 2026 07:40:49 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,69 +90,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayp9gRjZ3pPB14Wq@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] net: ipa: use atomic_set_release() for modem_state
+ transitions
+To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+Cc: Alex Elder <elder@kernel.org>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <179784542789.438758.8435227566049237943@otcaix.iscas.ac.cn>
+ <fdd75c02-0ace-436c-9630-3b54957c7084@ieee.org>
+ <179790806014.1290947.1168991823500545336@otcaix.iscas.ac.cn>
+Content-Language: en-US
+From: Alex Elder <elder@ieee.org>
+In-Reply-To: <179790806014.1290947.1168991823500545336@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 22, 2026 at 03:39:18PM +0200, Jarkko Sakkinen wrote:
-> On Tue, Dec 22, 2026 at 03:32:34PM +0200, Jarkko Sakkinen wrote:
-> > On Mon, Dec 21, 2026 at 11:56:09PM +0000, Luyao Bai wrote:
-> > > tpm_tis_i2c_init() claims locality 0 with request_locality() and gives
-> > > it up again on the out_release path when a later step fails. The result
-> > > of tpm_chip_register() is returned directly, though. If the
-> > > registration fails, for example because the TPM does not accept the
-> > > first command, the probe fails with locality 0 still active in the TPM.
-> > > It stays active until some later probe of the device: the driver has
-> > > no relinquish_locality callback that the TPM core could call, and
-> > > remove() does not run after a failed probe.
-> > > 
-> > > Go to out_release when tpm_chip_register() fails.
-> > > 
-> > > This was found with an experimental script that looks for probe
-> > > functions that return the result of their last registration call
-> > > directly although an earlier failure path in the same function releases
-> > > a resource. We wrote it for a research project that turns review
-> > > feedback on earlier kernel patches into search rules. The hit was then
-> > > checked by an AI code review agent, and I confirmed it by reading the
-> > > code.
-> > > 
-> > > I have no Infineon I2C TPM. I tested in a QEMU guest on
-> > > v7.4-rc7-58-gdb76e4b3b62c with a test module that registers an I2C
-> > > adapter without hardware. The device on it answers TPM_ACCESS and
-> > > TPM_DID_VID like an SLB 9645 but never reports commandReady in TPM_STS,
-> > > so the unmodified driver claims the locality, recognises the chip, and
-> > > tpm_chip_register() fails ("A TPM error (-62) occurred attempting to
-> > > determine the timeouts"). Without this patch the driver does not write
-> > > activeLocality to TPM_ACCESS, and locality 0 is still active after the
-> > > failed probe. With this patch it is given up before the probe returns.
-> > > Not tested on real hardware.
-> > > 
-> > > Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
-> > > warnings.
-> > > 
-> > > Fixes: afb5abc262e9 ("tpm: two-phase chip management functions")
-> > > Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
-> > > ---
-> > 
-> > I think the change is right but please try to understand it yourself
-> > and write a more brief and understandable description.
+On 12/21/26 8:54 PM, Yang Wang wrote:
+> Hi Alex,
 > 
-> I wrote a reproducer means:
+> Thanks for the review. I found this via static analysis scanning for
+> smp_mb__before/after_atomic() paired with non-RMW atomic operations,
+> followed by manual review of the ipa_modem_start()/stop() paths. As
+> noted, it was not reproduced on hardware.
 > 
-> 1. I did not write the code.
-> 1. I did not read the code.
-> 1. I did not test the code (because LLM wrote the reproducer).
-> 
-> That makes you an untrusworhy source for patches.
-> 
-> That is why it is important that you explain how you got it.
+> Regards,
+> Yang Wang
 
-Alternative option:
+You should include this kind of information in your commit message.
 
-1. I create the same change.
-2. Write why it works to commit message.
-3. Put reported-by from your.
+Please create version 2 that does so; you can include my Reviewed-by
+tag on that, and then the netdev maintainers can decide when they
+want to merge it.
 
-Either works but I'm fed up dealing with the garbage.
+This is a bug fix, so should be OK despite net-next being closed.
+   https://netdev.bots.linux.dev/net-next.html
 
-Br, Jarkko
+					-Alex
