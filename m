@@ -1,101 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.202
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797920244;
-	b=TdFB+Xq8BDhm+EsbTm+B6uQa/EbnBhwHVamKkE4EVBR1CQ3Xo5NA1uz3SkApUxlAPK5i
-	 pZSR43sKDzb2t9ArIdgP1xEwatFyZSHH43zCeOvseWVFb8oHwLMQHSmHfK7R+Ni71Law8
-	 LzKCLXfUR6BIGZba19ETkGNhKiJ/Bs+53SyeOaqBbttjCOqjUk3CNtWx/0OMt4L7I+WOy
-	 4OGnQGMhxSvwNQR5zqpctibxtE7Ug9aqJJQoxxmxnuTD0zG/c/8f3/6zC4YnicSXub6sT
-	 L5qxGXC1CpE4En/PGJ920EEYfhkcNnKiJCnLu895+2GGVZINRwylv0EoBe9be1f0mNQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797920244;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SZtMc0g4HORNRdlrKJcjGIIhj18wSbzP78hBqwJBVHw=;
-	b=MNueElSHeXeEzDryo/9SsLr0e5q/pa4MJ5ca5Okvq/chLOWkYH87GdRi6GHd6qi0B90i
-	 oXBUUviMhcKv4QSkiOnor8dGBfqfJsAAIqNGcP6zUH5+bv3Pw8p1pym1/VwqWoFeX4cNM
-	 zaKXleOX3DHjWtT7XqmFLAMu+e4Eicd/rzL7Q/AIP1UncjEF6Hl7fj7KHeK/9/bVEHTcE
-	 LneodoqvykkDEmnt1TxSSEnIyvNFINra70kumDQphtb7XizOWVCUKeo1xEk7oLOUIX5en
-	 YHlchDPzCdhBy8aLbGX9YD0/kLXDV7FQGOmcge8FiBIalIWAuRrzGaMg06F6DT1bxsQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mnIH5kC2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.202
-Received: from mail-oi2-f10.google.com (mail-oi2-f10.google.com [74.125.231.202])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30DE8606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:17:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30DE8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797920720;
+	b=II+i9nCf18orVZpYhTUzbJPszyJcfJFiLOSARxTZtzyeCvViy3QmR9s+FKWQrXsdV1PB
+	 dlQHIS6mSg3nod7OjH5pkVRTLP0z2JoCv384geB3n4xqDAOolouEwjHOZSW3hrouzTAdV
+	 aZ3gVsy/jbKbz+N5epRYxQqGJSozHWumF8lsWxe5/W2TYS2VwvF0gJWrA0VQxJ5/XVyGy
+	 IKslnrZ4lk8+U3zHHPyXO8R1Fyqa5iJFiyq5+Si+7MVZRH4QiiCb4TW5AErQQgFzUwN8k
+	 QL1xWIrtXcC0K22Tr0vL5jMnfmVY1MvSD7EQe45R8LTc/jNSKHY8RPCj0hypKpwA+3w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797920720;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=X36Q3Ah5bBW8z+rCOhuITP0jo2CWqQzOYzk61CU8l6I=;
+	b=Aq5RhKWZ7QBHMETXiFQT+XCf7fkv53PdFfgQjusbjzP9+NkT6b57P6BcIYbw/clFNxx9
+	 a5AQMoDFk7dRu3TdeMwyZoZ+1z5kksL/aLN0l3DOzrka0cNe7RE46MIjOxKvYfqTt2Mix
+	 q4cVyAwZ/Hf4wXcyMU8temP0QNjSD7sr+n19zzOmLPrM4BY0Vq4Vz39c3vLEJfRraxSgl
+	 gYv1iiI0D6jm3gKKsm6ukkRDyYn72XHhAxBWlaPt+vJ3MLwTaWJzn74RFeRdKzSD3uQVF
+	 fj0CX+8sq4JMQoYKwCC9uyB3RKlwWZFMMXRDCcdxHzuzj22WgwA4rb0AIUyd9UpgamQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=UqWjc4Fq;
+	arc=none smtp.remote-ip=206.189.79.184
+Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0F203606A31A;
+	Tue, 22 Dec 2026 06:25:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F203606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mnIH5kC2
-Received: by mail-oi2-f10.google.com with SMTP id 5614622812f47-5803be34d75so165585b6e.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:17:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797920243; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nqH9TvF89TMVBmczpatRE+lTp1VHHidM2+pHc/Tt0I3qsX9p68rqR01AqSHQCzI36Q
-         Gfgx36Q56zsV+POTAY29Yf1GbMeoHsRmFDtmw6rIejE54YnQ5tctvdIlE2HAPeF1cFaZ
-         3opvzkngvk6Kx/8cipLyKuiBzNr4nv9FlShMLIBm50aho0L0xOFQepO6wPiDWu1Xf1It
-         tSjX7MbacZLZZlsGp2sgRP4m8dIL0DnD11eRgE7dfNmG95wZPItB+fOGGbaR1Id3AlIC
-         eTX7zUWS3dPuotuoPhwROlSU+cH7UARDo1I5Zox615RwNEzTbgx1VOeQ/sOWrEoc8Sn/
-         ktow==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SZtMc0g4HORNRdlrKJcjGIIhj18wSbzP78hBqwJBVHw=;
-        fh=0VTcn95P+8QxLhaXrVs0BUi7ngy+XVGb4bhlp8wUl0w=;
-        b=Zi0PkVUMt/hb8Jppek5PT7TjQiENAasa6yMCqPDOdpf0ZkccD7l5PRcXvqbLtuRvGB
-         F5wYaKmMoPLH9l0bap0LukCQdwIxUPDNkBB1JduOujhHhWiEmV2fTk4hRzoYnzO703aT
-         Louv86UGTZwFqzzV/+KOLitfzdJ/zlE6haGlhQao5pOkarqFtmhjQV/kB4X0Kri0OMcY
-         KaydX2bQxcuqc9lGYu7fqq+spfEWjT9ZmzBlGouulU6EBGndO5xqeO8U46gXrcWn26yM
-         6WR+RdPW8E4cqd+aHH3GORL/K4o2dzotppEu69/m1+kUjGwMSfIsvTBnnnn1c5juThK6
-         uhHw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=UqWjc4Fq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797920243; x=1798525043; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SZtMc0g4HORNRdlrKJcjGIIhj18wSbzP78hBqwJBVHw=;
-        b=mnIH5kC2wFmSnqX855ftbdxf/o25kf6eETuZlgsBe2kX3TA5viEa+UILjxdC3ImTbN
-         c1t7PD3IwTZWH0WNkbfqaJODGe557KfKMW/ExvqXJ9cChKwcgl+zY+4Y4EcIAAXNTG1J
-         BDfH5Rsi1vYLHIP97aMJzvA1rg7cSZz71TvKYywXAmOSKRZCJ20Nd75j+mX3CV0iEUy0
-         FcErE7ZOxIHvnysypVwW2PvqwziBgxGP2EddVBpRQRalOLeS5WiTmaIah/AcXW0QS3c0
-         F/WeQjGJcX0+Uy6BKmUhE5RmtTU1QefTngkc88lFJKDq6D8v7luLGWqhYX194c0hnKHT
-         L5sQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797920243; x=1798525043;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SZtMc0g4HORNRdlrKJcjGIIhj18wSbzP78hBqwJBVHw=;
-        b=XS041Xr2eK23tCxfzs8jbb9pRtcVkoP6oxRnK05SHvYrmIrHqgLU9HiumEH77AWH9z
-         uARELNgeeub+Y6Cs5JmLFkMgpUEnoJyVwiyHPc1hMydw/l51o5ncCFjj03JB+f8w8Q7/
-         I5zdNqKa1aybgphk+jp2d7qzeUw2tKs/BsDGEFluVW48y2+m0NypN0+H7a6WrQmVR8SX
-         KO9g83M5dJ5G7tFlnF2WxjMGCPMIkyt6fpAMZAZ4qiLYf83i9z8jOkAEDwSxk0hrRkrN
-         Ghyzk+lkmECmnMdntTnKY2NY5xr8mi+I5BgSY71/Jltyv1J2y+VBs2GgFHx7I+f2Zxad
-         5xuQ==
-X-Forwarded-Encrypted: i=1; AL+hErEJFD82WqN4njuHWp2rNf3CphrqmLYVG88mEb0T+89DjiaSvexvpVMno1R3OpatkelSl2Rfb7CznhAq1iQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH3n78oH3Xr4qtrfFdFUNgLmbvgQqD8a+WntNA4/E8dz3cRWHeA
-	37LX14NgXbVgh8utwc/w1k+fPPOo359rbcQ+f38ZZy7gwUdI1R8Z8kip9xIo/gOR+BTi0v4mzG8
-	UDSKXdij/i2x/P3lwa63dUqqtgSxHIKs=
-X-Gm-Gg: AZFdTZc0NKsY2v9zL3m0dF2fHzfgE+MKEdyEMSG7D+fF1OLn4E5HhmuhJAnSI/eHG9J
-	ccOehh9u0nmPvK655lkTd0fGomTSooNB5yG2hv04x9OioXeoFSMvGtGgqbiPTXA2CqojD47u22j
-	orbd+wvroC6MTaAe9sF1U/Hya5QRk5ukfgE1X8qOVW4N/Xa4hnjzQlogHuc253G8J0iXiKiPGna
-	IV4nH0ibxzljgGgCCg77ccqjx16yqxCFe7u1BOH8+AKp3uu7BXPi3AXroXYiNEf1uNqboaTvj/3
-	1cpZkXxSZ1/GwHCjYk5afMB0ACjRcJdczB3dbLWofrPhh0hn2Hb7LGN3AmatFhBrkgbGLCTg/0X
-	B6LflyjE96ehYx0guVLN49R3r8VmOFBbv7EKU99ytYjI7l6U+sF66kZ9mV7n4lFlpGxMQDPbd7V
-	aW4VB9QIo1vPH8TW/SVntwP2klaEnsiAANtR4Pqjf3j6CV8VbY
-X-Received: by 2002:a05:6808:1b0a:b0:57e:e1fd:f9e0 with SMTP id
- 5614622812f47-5899e4ba965mr970131b6e.41.1797920242984; Mon, 21 Dec 2026
- 22:17:22 -0800 (PST)
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=X36Q3Ah5bBW8z+rCOhuITP0jo2CWqQzOYzk61CU8l6I=;
+	b=UqWjc4FqHCZMoHzy+BERPcZs9zH2iheso8hVT0TECVzseBil6E/swtbqatgtCO
+	5YgDWXzodsr+m0DqYJtkAmPusI144ObGzaPJiKfg1o0HOT5UfqqGGv2GVHGob1se
+	OIE329c2WCD7kE/PqqvP+zXiNqmmG9N8Os/Jn0SjqlIK4=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgC3rRjGFypr+mCMAA--.37551S2;
+	Tue, 22 Dec 2026 14:25:10 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+	by mtasvr (Coremail) with SMTP id _____wCHQt3EFypr3n4dAQ--.53092S2;
+	Tue, 22 Dec 2026 14:25:09 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Srinivas Kandagatla <srini@kernel.org>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: codecs: wcd-mbhc-v2: cancel mbhc_plug_detect_work
+ outside mbhc->lock
+Date: Tue, 22 Dec 2026 14:25:09 +0800
+Message-ID: <179792070902.243262.14130061504374307064@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,33 +64,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221-mm-mglru-clear-idle-v3-1-536e215b2909@gmail.com> <c72a2803-6123-4a31-a46b-5476dd557073@kernel.org>
-In-Reply-To: <c72a2803-6123-4a31-a46b-5476dd557073@kernel.org>
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Tue, 22 Dec 2026 17:17:12 +1100
-X-Gm-Features: Aa3M54okEFy8rCwko3f_TTBfpyQT5FjIiuqc2uuLuFSpMM8w3cX_FPrNDXZaT3k
-Message-ID: <CANOyQmF1SE5-JCf+D83=dp+8xhsaG6VVSQ_=o6_Q6jpX3xJUUA@mail.gmail.com>
-Subject: Re: [PATCH v3] mm/mglru: clear the idle flag on folio accesses
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Barry Song <baohua@kernel.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Brian Geffon <bgeffon@google.com>, damon@lists.linux.dev, 
-	Johannes Weiner <hannes@cmpxchg.org>, 
-	"Jan Alexander Steffens (heftig)" <heftig@archlinux.org>, Kairui Song <kasong@tencent.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Lian Wang <lianux.mm@gmail.com>, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, Michal Hocko <mhocko@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Oleksandr Natalenko <oleksandr@natalenko.name>, Qi Zheng <qi.zheng@linux.dev>, 
-	Ridong Chen <ridong.chen@linux.dev>, Mike Rapoport <rppt@kernel.org>, Kairui Song <ryncsn@gmail.com>, 
-	sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev, 
-	Shakeel Butt <shakeel.butt@linux.dev>, SJ Park <sj@kernel.org>, 
-	Steven Barrett <steven@liquorix.net>, Suleiman Souhlal <suleiman@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Yu Zhao <yuzhao@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-CM-TRANSID:Bw4BCgC3rRjGFypr+mCMAA--.37551S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW7Zr4rZw4UAF47ArW5XrWDJwb_yoW8tr4xp3
+	9Iq3s8trWUCFyv9w4vyF1DGFW093s5G398GFyUJFWUAwn3WF1UXa18G3WqvFyjyrWxXanI
+	qr4qvryrCF4rGF7anT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBab7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
+	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAaw2AFwI0_Jr
+	v_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF
+	0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY02Av
+	z4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7x
+	kEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I3I0E
+	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcV
+	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
+	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4UJVWxJr1lIxAIcVC2z280aV
+	CY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07jWeHgUUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYJCGspRmUfKgAAsS
 
-On Tue, Dec 22, 2026 at 5:23=E2=80=AFAM David Hildenbrand (Arm)
-<david@kernel.org> wrote:
+In wcd_mbhc_deinit(), cancel_work_sync(&mbhc->mbhc_plug_detect_work) is
+called while holding mbhc->lock. However, mbhc_plug_detect_fn()
+acquires mbhc->lock at entry, creating an ABBA deadlock if the work item
+is running or queued when wcd_mbhc_deinit() executes.
 
-> Is this urgent? If not, it shall be ignored [1].
- Feel free to do that. Happy holiday :)
+Additionally, mbhc_plug_detect_fn() can schedule mbhc->correct_plug_swch
+via wcd_mbhc_adc_detect_plug_type(), so cancelling mbhc_plug_detect_work
+after wcd_cancel_hs_detect_plug() could allow correct_plug_swch to be
+re-armed during teardown.
+
+Cancel mbhc_plug_detect_work before acquiring mbhc->lock and before
+calling wcd_cancel_hs_detect_plug(). All IRQs have already been freed at
+this point, and wcd_cancel_hs_detect_plug() handles dropping and
+reacquiring mbhc->lock around its own cancel_work_sync().
+
+Fixes: 0c105997eefd ("ASoC: codec: wcd-mbhc-v2: add support when connected behind an USB-C audio mux")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
+
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
+
+Thank you very much for your time and review.
+
+Best regards,
+Keqin Zhang
+
+ sound/soc/codecs/wcd-mbhc-v2.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sound/soc/codecs/wcd-mbhc-v2.c b/sound/soc/codecs/wcd-mbhc-v2.c
+index 850be84d65ce..2fcb5c4fe17e 100644
+--- a/sound/soc/codecs/wcd-mbhc-v2.c
++++ b/sound/soc/codecs/wcd-mbhc-v2.c
+@@ -1622,9 +1622,9 @@ void wcd_mbhc_deinit(struct wcd_mbhc *mbhc)
+ 	free_irq(mbhc->intr_ids->mbhc_btn_press_intr, mbhc);
+ 	free_irq(mbhc->intr_ids->mbhc_sw_intr, mbhc);
+ 
++	cancel_work_sync(&mbhc->mbhc_plug_detect_work);
+ 	mutex_lock(&mbhc->lock);
+ 	wcd_cancel_hs_detect_plug(mbhc,	&mbhc->correct_plug_swch);
+-	cancel_work_sync(&mbhc->mbhc_plug_detect_work);
+ 	mutex_unlock(&mbhc->lock);
+ 
+ 	kfree(mbhc);
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
+
