@@ -1,88 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946515;
-	b=yFryEcNPK+w7cxw1vUjlX5+ceZEfizkxKMuifLG6/M0o4ZoLkU7z7bPqn2S8Ne/LW1dn
-	 WcTRHRlezs8SAC3kedkdsM53k1c4I0L1+udYhquM9kaaZVIjabVFaosN0gcigyMuUo5Uf
-	 9MyknunrXcEe1DwjnR95iwvdvcE0bu8ZrhP1EVX4uxc4LbWKP7qc1wI2v6e2yRbeSxvGo
-	 vVyaMiwl9XImmuUbB+bsAcpTkKHUZddseN1wiOgeOuEviXt17WkeHY17vMTMxRpbN3o3x
-	 CKvqQM6wx0GhlTqizGEJzoS3uhTi464cvBojz4dLTlinZ5AHNnKt7gM5e27wA2RxqwQ==
+	t=1797946619;
+	b=pS4f2iWTkziVTM24BjFYd5lqd+yGD9+CC6MxxY1pGe5iZ3jXsIxx+D3Gn5CQmGmXQfel
+	 TGA2xuovmYKLaW2T2dSpHwRgquMoK/EtUABsGXKhIunVVB01QO4bsPjJXzhm9XFXfD6QQ
+	 HXAIFCGlSH2OjvAlf5iVP1yumXN8DarxcW1uyIDVieU7Tzr49g0AtfqGFy2w0EDWEF4AO
+	 8SLO/KZacv+NbU6el7PAPlrgAaZGO5pP/5CfPnG+5e28feX1+e74jIK47JMrCSxGVJ1OB
+	 gxJBNvJtXjD5rB5dfQZONQaQLjR4KLXRtOSFwd90jkSmR2+xAhKRqi0a1uwBeJx++Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946515;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=t6YsZ7gniXDsLuCKdXebH9i1IWehaUfUAZfCDuOrKkY=;
-	b=yeol/GBSik7aejZ56PVuwmBfJ9qzKIJQtyITtaEteVs79X/loYnlS4wUMwm9p0qCkIkc
-	 6xRS0oGE0b0z5NwUQDJeNWGGH+delhIHmR1pNgE3ZPNTHSCslBryKY9vgdgP5yzf1n3+W
-	 I2dNgliXnrNB1x+/aTJMIzNCNbYpg6nnwJgIRUGAQWZSMqYDp5hjifNEyY4ETHDys0uHN
-	 Fu+t/pdeBDn9oUHSjyx/himpNO7KxrnGnCmmmA00DovBaVRLdeAkeJHC/zIpC3E5b7f15
-	 6budRWbFPuOfHVYUdFcqUm1IAFsHUzyUIalUm8U1pHkSZByPm/sO2Y7QdsuFq7sBQjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946619;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=aOKU98v0Q0//xU68R5apRmITOjyt8QN0rIJ/PJlWNM0=;
+	b=TAfjC7Qx42UJZJVdEBA0Rojqq2ryd+KvcExzqhNr2IqIi2N154koPomJWP/kdqs6agT0
+	 OEOBdnOiCW1wAPoMqgvCdPEhPHmz4Zc9Hnn8tKijA9xR9yxDoNlii/nKRfzT7Y8oaIGXS
+	 DIKU7iB+u+m9cxL/WG2ROONfJhxUZ7WsaZ1l36H/11DeWuHcKn1GyQ0PQJFzKIX0Tgh9t
+	 nk97bhajfG22B8c6CFxmiNr/RiJ9imxAg66st18FoPcBeVd0Ue4M5eI2Czh2EEiA+F4C+
+	 tXLa0UzKGwtUOh6r01kJbOTguat1UxLb9xkYw20WvJLGd1WaKlm27mhzXjbvcNwWPhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvMUeU3F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="T61/Pwvw";
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11EFE606A68D;
-	Tue, 22 Dec 2026 13:35:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E5E9606A31A;
+	Tue, 22 Dec 2026 13:36:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E5E9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvMUeU3F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DF1A1F000DC;
-	Tue, 22 Dec 2026 13:35:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946514;
-	bh=t6YsZ7gniXDsLuCKdXebH9i1IWehaUfUAZfCDuOrKkY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OvMUeU3FZfVb3gWRuH0fEawALeqSAe0sQ9pri+R/+bfzCAizRqTuGU61axhhyxzFw
-	 NgmegD+NAct7+LOIuM2PhQ0ZQJsKS52xrQIw424WKVnguSntkBi3rLnaxxFbCcAXnA
-	 Z4wWR1Nx7mpEGxjeId7+rC+vNGE+VfLk0HX+mtKh0UXgB0hR8s2OfX9BqC8jZoPMv3
-	 JxC5pWgMVhjNukAMUU5NYwjpcEgqE2JQHFs5pqV0CTudZh3Z0HGBaAGFtFygkajS4t
-	 eXoAcS7VxbNT0G+3aslcXDFU3Nm2Luhap50SqpvTI3zmhq6A5ax9BrxEiYKAWWjUY3
-	 xux5ydB6oAzKA==
-From: Puranjay Mohan <puranjay@kernel.org>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: Puranjay Mohan <puranjay@kernel.org>,
-	"Paul E . McKenney" <paulmck@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	rcu@vger.kernel.org,
-	Boqun Feng <boqun@kernel.org>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Matthew Wilcox <willy@infradead.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Andrea Parri <parri.andrea@gmail.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	David Howells <dhowells@redhat.com>,
-	Jade Alglave <j.alglave@ucl.ac.uk>,
-	Luc Maranget <luc.maranget@inria.fr>,
-	Akira Yokosawa <akiyks@gmail.com>,
-	Daniel Lustig <dlustig@nvidia.com>,
-	linux-arch@vger.kernel.org,
-	lkmm@lists.linux.dev
-Subject: Re: [RFC PATCH v2 15/15] samples: Add a cache on RCU pseudo-transactions with a lock per node
-Date: Tue, 22 Dec 2026 05:34:20 -0800
-Message-ID: <20261222133421.1669848-16-puranjay@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261219155230.1085431-16-mathieu.desnoyers@efficios.com>
-References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-16-mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T61/Pwvw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797946618; x=1829482618;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=aOKU98v0Q0//xU68R5apRmITOjyt8QN0rIJ/PJlWNM0=;
+  b=T61/PwvwQqn6YXd4G01zLpHjUwrlp3HLpyclpAUtasK/d51ciH5++fmD
+   8K2S2YZ/rP3wjSN4G48kJk+4j4PCZbDC710I45vSY0XF6SXanANKwXqAO
+   ZD7KY2vJ/suD+jJTv/t9qIg08mlYfq9oqs3qCoA0Qwutx1ElvJOZlHK2w
+   RTC0FB4iq2PAEyc245KuTlCj453KCouFDtalQKUaYUwMcD2kSaSoiB1/D
+   JTzyiHyFM5/wG6fddarbKN6aLRqGFIObvRgfeR7dAcIn8FYmQTA9TGuBW
+   QsjBx0ITaPszDHBtoFCIFMrLUSJ0X3U4KtHvsz/DmYLYAj/gXjBqFDL0U
+   w==;
+X-CSE-ConnectionGUID: lk7s7aJnS8yl+UdHIP6vdg==
+X-CSE-MsgGUID: hlq/HBiyTtyswR6LOSBQZg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6967200"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="6967200"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:36:57 -0800
+X-CSE-ConnectionGUID: WH/urcu4SOCG6trEJQ2cmw==
+X-CSE-MsgGUID: 0MCLfSwCR+yjLc4pIduY8A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="19219963"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.252])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:36:54 -0800
+Date: Tue, 22 Dec 2026 15:36:52 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: "yangyang.8776" <yangyang.8776@picoheart.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Petr Mladek <pmladek@suse.com>,
+	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
+	Hugo Villeneuve <hvilleneuve@dimonoff.com>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	yang.yicong@picoheart.com, geshijian@picoheart.com
+Subject: Re: [PATCH] serial: 8250: Clear and disable FIFO before clearing
+ interrupts to avoid PSLVERR on reading empty RX FIFO
+Message-ID: <ayp89Eg0QnUJaxbc@ashevche-desk.local>
+References: <20261222120842.67051-1-yangyang.8776@picoheart.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,97 +86,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222120842.67051-1-yangyang.8776@picoheart.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sat, Dec 19, 2026 at 10:52:28AM -0500, Mathieu Desnoyers wrote:
-> Show RCU pseudo-transactions under fine-grained locking.  The sample is
-> the cache of the mutex sample, with a spinlock in every entry, every
-> bucket and the head of the list.  A writer holds the lock of every node
-> whose links its transaction changes, except a new entry, which no other
-> writer can reach yet.  So deletions and updates of entries that are not
-> neighbours, in a bucket or in the list, run in parallel.  Insertions,
-> evictions and second chances still meet at the head of the list.
+On Tue, Dec 22, 2026 at 08:08:39PM +0800, yangyang.8776 wrote:
+> In serial8250_do_startup(), serial8250_initialize() writes LCR.
+> For DW UART, when the UART is busy, LCR writes can be silently dropped.
+> dw8250_check_lcr() retries the LCR write up to 1000 times until the UART
+> becomes idle. This retry path calls dw8250_force_idle() ->
+> serial8250_clear_and_reinit_fifos(), which programs FCR to 0x81 and
+> enables the UART FIFO early.
+> 
+> The second serial8250_clear_interrupts() call within
+> serial8250_do_startup() then unconditionally reads RBR.
+> On DW UART with PSLVERR_RESP_EN=1, reading RBR while RX FIFO is empty
+> (LSR.DR = 0) triggers PSLVERR. This causes a RISC-V badaddr exception
+> and kernel panic.
+> 
+> Fix it by calling serial8250_clear_fifos() before clearing interrupts,
+> which disables the FIFO so empty RBR read will not trigger PSLVERR.
 
-On the workload it ships, the per-node-lock cache is slower than the
-single mutex at every writer count.  7/8 of the writes are insertions
-or updates, and with 512 keys over 128 entries most of those are new
-keys going into a full cache.  Each of those is up to CACHE_CHANCES + 2
-separate commits (the second chances, the eviction, the link), each
-with its own plan, lock and validate, and all of them take
-cache_lru.lock.  Writes per second, nr_lookups=2, 5 s per point, a
-kernel without debug options, in a 32-vCPU arm64 KVM guest:
+...
 
-  writers   mutex   node_lock
-     1      1.12M     283K
-     2       998K     322K
-     4       828K     326K
-     8       811K     305K
-    16       830K     266K
+> Signed-off-by: yangyang.8776 <yangyang.8776@picoheart.com>
 
-Even one writer is 4x slower, and from two writers on it retries more
-plans than it completes writes (1.89M retries for 1.61M writes in 5 s
-at two writers).
+Use your full name here, please.
 
-The protocol does pay off on a workload the sample doesn't run.  With
-12 hash bits, 4096 keys and CACHE_SIZE 4096, nothing is evicted and
-most writes (78%) are updates in place; there it wins, 3.84M against
-1.84M writes/s at two writers, 6.36M against 1.52M at four, and 3.69M
-against 1.44M at 16.
+...
 
-Since the cover letter points at this sample for fine-grained locking,
-could the report print writes per second, the defaults (or module
-parameters for the key space, the size and the insert/update/delete mix)
-pick a workload where per-node locking helps?  A short comparison like
-the above in the cover letter would back the claim better than the
-sample alone.
+>  	/*
+> +	 * Clear and disable FIFO before clearing interrupt registers.
+> +	 * This guarantees subsequent UART_RX reads happen with FIFO disabled,
+> +	 * preventing invalid read side-effects such as PSLVERR.
+>  	 * Clear the interrupt registers again for luck, and clear the
+>  	 * saved flags to avoid getting false values from polling
+>  	 * routines or the previous session.
+>  	 */
 
-On "entries that are not neighbours ... run in parallel": deleting A
-and C from A -> B -> C both take B's lock (A's next, C's prev), and the
-same holds in a bucket through pprev and hnext.  "Entries whose lock
-sets are disjoint" is what holds.  The
-comment at the top of the file and rcu_txn.rst say the same.
+So, just make a separate comment, no need to group comments and then leave
+the code with a few calls, it's much harder to maintain and read.
 
-[...]
+> +	serial8250_clear_fifos(up);
+>  	serial8250_clear_interrupts(port);
 
-> +static void cache_lock_init(spinlock_t *lock)
-> +{
-> +	spin_lock_init(lock);
-> +	lock_set_cmp_fn(lock, cache_lock_cmp, NULL);
-> +}
+-- 
+With Best Regards,
+Andy Shevchenko
 
-The cmp_fn lives in the lock class, and every cache lock is of the one
-class of this spin_lock_init() call site, so the bucket locks set up in
-cache_init() already set it for all of them.  As is, every insertion
-pays an irqs-off class lookup under PROVE_LOCKING, and it reads as if
-the order were set per lock.  One call at init, with a comment that it
-covers the class, would be clearer.
 
-[...]
-
-> + * A writer does each operation in four steps.  The operation is one RCU
-> + * read-side critical section, from the plan to the commit.
-
-An insertion into a full cache is several sections (one per
-cache_evict() round, then cache_link()), so this holds per
-transaction, not per operation.  "Each transaction, from its plan to
-its commit, is one RCU read-side critical section" matches the code,
-and the lifetime argument only needs that.
-
-[...]
-
-> + * that the writer drops.  An insertion is dropped when another writer inserted
-> + * the key first.  An update is dropped when another writer removed the entry
-> + * first.
-
-An update goes by key (want == NULL), so if another writer deletes the
-entry and inserts the key again, the update replaces that new entry
-and counts as an update.  "When the writer no longer finds the key" is
-what the code does.
-
-The points from my reply to patch 14 apply here too: cache_init()
-returns 0 whatever the checks found, the run sits in module_init(),
-the thread names drop the index (and clang W=1 fails the same way),
-and the thread counts are clamped silently.
-
-Thanks,
-Puranjay
