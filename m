@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797929846;
-	b=oo1DYvRGkJ/qqcWK7IGw/zQYZLi4v6fWwOxqBBkK58eQGnY3YDEr6KyIrY8xDIyCwKLS
-	 62C+XXNro6IWmB/6tGWRWqvO92hAIzK4BgEfVxHV1MAJBBkjCS8rI2waiGDOi+KWgghXU
-	 SzgmJpmU7hpNNSSMPjdHEPRtMs0VORMV92ri8Y7RtpxPRDHMLqmJDSvVxtG0QHlxA7t7p
-	 xqicxgfjGWUZ5fDxCH9ZNQxfzsaFv2fo88hcROn2S7AxUgkJM4DCDDFZN9xQt23nfQ9FL
-	 FEKFgZ5Yr7ENdxuhQkNsScTzOajMnAnj6xu9hMo1ILYP5mThqEhcrM5nvfCueB+ZokA==
+	t=1797929862;
+	b=qU4CGf79qxeYy33lLZ75P+78puVz6hUiV9Vc701TdUSWj71GBKFZxu1k4xOiHBU0zxOd
+	 ixEa7MDYiRkF+v9wAZ3IpTm42wfkUymuE2dAaqS0E6rMCshM42c0hDv2McDijI+ZyLFyx
+	 PWS7giSak89JAhUTA+RFgaZ4527WUjuP7uCc64KxPgEgvDqWhU18kMKVTfmLTzS2dhPCb
+	 +La97g05GbFKAOOkBN3uYyh/vKxHO+meZFlcTZdCKlC+YA/eeRpS0Zx3sQHm+dj3GTzHX
+	 GWjSH2eY7Hek9jf6NZDq3Z54i0/jtBmB34Jxv3uJuDBslqYKzPGZVL6yEJC5XNOjqtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797929846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797929862;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pp0+EK9qT+2x97VpWV+18OgYEVa59SzBods16eP9daY=;
-	b=Iyka0kvueE5gQg9Nr7bDTJzfo3sb1np91/LQGrm5jdKtUJQmiAeFhoyPEnbNenyyrabp
-	 Ne9GFBgPdpA1+67YAqFR6oOyKmERGRdpyQA+x9tlWGzfxm3feM28ZnLhg3k8ZosIi0xOn
-	 CHX5tEKcptKcEoE9Sj2nvKnZNFcG8gxzM1CQyzSxmY0qXMg6W8enhcy5HLOe2xm9Vn7G8
-	 CF9VYB7Db2x06t0cK6fIshrEM+xs7TmFHg/VtacA36B6MTHiqXktfA6zkLPkQxlRkMZ1E
-	 vGtJx0I2wKNetccQ+h0Hw9sdIrL83mLR7Yiuc458boEkZcM2anO49IQOlGJ2hqtDjww==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=d7vTMXl5+RLH4m3Rxb3PHxnol5HQ/ud0VSGa7ufFkxY=;
+	b=OfJjUU6+BT/0fStSnHHJblonDPA8olyRDy6WOzlpLjxpY4wwu+BonlPqM1YzAzJ+pGXo
+	 9dL9TiQCuqB1zoPiY5i2kCGc2k8ol7TBR+saCadRidQ6YoPl+zXkcxLP91PDrTwoT2B3C
+	 n7VBGON59g3M6TAbeOlVe/0URTgcxmeFIuLT6EBzKg8cWYwQeS4YnQOAHiG63T0ZbtY3l
+	 k0NL5NMFY98AaPfCZDd00q1+9gQyqh0hpFcAHH/vokFiUjQB7GyJm8u5TvphsBR93fDD3
+	 B3FczT9rL9dQERbT8NL35EPnhfRIXTn6+YrQXwNEnFHAgXX3TOKy74RGcE4F25DHY+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBGNRESn;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ebCqEERl;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E8A606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:57:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74E8A606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0388C606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:57:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0388C606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBGNRESn
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso4539155e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 00:57:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ebCqEERl
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso5380995e9.3
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 00:57:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797929844; x=1798534644; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pp0+EK9qT+2x97VpWV+18OgYEVa59SzBods16eP9daY=;
-        b=kBGNRESnPKpPVcmiBoGwu2WSrJJ5vEVDfBebL8FYzwyjgOHGgD+0eZMgCRbVW1U8KZ
-         e9G5qJPHaave4doqy35TgQHmif4Hj5TeiXUZ+H+DTrOW72r/McAu5CAbSqYlEwfLK3a5
-         AZ3/kgitUr/sI7FG7nKMPKnUP8DdDhJpAl0D/ufhijpdpV2MMWOBt3f8qAiCaMmJUoN0
-         FYeEo+lK/4kmx1H5b9kHuvGW5NF/ttPk9NmGLRefEYKxoalRZBqCnsotdto4xgucO+1t
-         qKaWXVJT4NcQEjdyXMuMdmbT5sCobELDXW7Xu4Y0JwVxfKvBQur7rM3tgBOX4SylVSFz
-         H47Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797929844; x=1798534644;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797929859; x=1798534659; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pp0+EK9qT+2x97VpWV+18OgYEVa59SzBods16eP9daY=;
-        b=p7mYMtsC6KNVUGCZU0MRb/bcodipkvV8T/mAs67MB+Gk19qOVBDv23KoK5UCmJLniL
-         sUw366kteX/DThmD6uDe5dXCZOfJAYCDOhYhW6G1X+aUkLanUvwM7G2h8ZhFGOtNKrpb
-         l6aZkJxTgu+sngcyvy5wbockpEXGcfmO1hv9uPedSwS19EEbQwbhjrelSZuqo/Yi0UvF
-         bjdTWshWAhkLjk2KmfX1kpEpNCxlXTl56zKfLKi9ehYR/3BoHUZfGUHWfZrSe1+Bnvhl
-         Al30rtHIpOXH8zOX4/tVsMctig/+TBWKtTIDMnvrS1CzTwtJVND+7fV0MFywxhkV6FMM
-         odnA==
-X-Forwarded-Encrypted: i=1; AL+hErGvP/sc6vvxQB9+dsQPldLu+/dDDCmU33jq9KBmNd8NAuYRsx9DGgoW4BnCM5oyWj6RrOJ8UJSg3m/m+qM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHORod7yAZNBCtaRUNUBEuWxoeHwrp6lB+fCpZO5Y8QdrJMUEQm
-	8RE2x61QNSVMCe5H6dLjISG/fETcpnIWgKFoPTvgP8HelHbVVkmzV2lv
-X-Gm-Gg: AZFdTZeuJ4d+tOLoDlPdu75jRowmtcnhGFrF8HV0bovb9l7bkQfdCFTgEiW2pFOaBG6
-	zKycs1dgamdv7+xKtcJWPE5aJlwrl6gZfnLv3dR3wOlulGUk90g2OnQk/LX/uPaBb9ycTgzo5Jq
-	o2qlgzOzFCE3cezs1JjbEOSRJ0YCj9QumrIRE7HwD2u8fnIj77WXIVrpXdnR2n0WU0YzerdQ4Ry
-	CscRxsvQU3QQl155iPYXETB8K3hF0+9JTWu46tE3oOrG64RtGAi/cxFtLl4pcacD8eNpFW8+HX5
-	HEDO+sdCVg0o9NOnyj39SSOJ9Q7FaqFkMKNZH01PpUubNeoQBdWiTI6FsjvkpsaujvjD1FhyB2U
-	5rtOeHjgVNslIHH9spdS51IArtpIICIv5ITDBT4t+Gud7cHPJIErkkFbdvqftWy2kHpNE0EabSS
-	d5FgEfgn62ib6p4EoI/ZjQaLkQFgZGGZC/RZ3nzJcmVs1BVXChwFXmp2JnPh0QXQ85xcZo43C8z
-	Lt36LhmmKhS4DsU2M322ml537G7QAyhKOPWeb2BwihHahh0pWgNu2P/YPAaK3sz2p873aOU7YYj
-	m2G0UW8KTazbPlx7p466ON1GuuKA35v09Nz40XqWt2pjDdWRH9yNhDTTy1I/XPFpAi7qhmsjwAs
-	Yj1ycRRmIuqlhNbXopHbDy+VwUTB8GVXF+A==
-X-Received: by 2002:a05:600c:e41a:b0:4bd:c354:3892 with SMTP id 5b1f17b1804b1-4bdcf85bb6fmr21524885e9.2.1797929843743;
-        Tue, 22 Dec 2026 00:57:23 -0800 (PST)
+        bh=d7vTMXl5+RLH4m3Rxb3PHxnol5HQ/ud0VSGa7ufFkxY=;
+        b=ebCqEERlkN4lnphks70YakBaWfGYwPZZL4/TLRXaTQ2Jz+yHL5TE1KVzKZHoPKAdWG
+         xUf+0gBUS4AvHtdROcErFNnL2GErdpGNOq37HPSedIDbHUrwdkMXzIJh5bA+FkHkyfki
+         6/xFhqOjReao9hlgrnNawtQ7UaPkGny8T9l+RiSaDUusRdbJgBTLqWi/cxinz0SiYPNx
+         O1cVZvR6I58IVTTzJ9JMdV8Fi9qnO1obx2dMz/xcsng/e3hiCtMAj9Zi8kKpJ4L72vey
+         cAox4q8MZ5YRiQUgi4LUvGZ4e0dYaC6YF0K/ufvMBv+SQ6egOr4xOQssC/8RP26PIbra
+         fbCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797929859; x=1798534659;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d7vTMXl5+RLH4m3Rxb3PHxnol5HQ/ud0VSGa7ufFkxY=;
+        b=aDSTkxpCfVK7h3HIjI7j3jA2UV189TbI3l4RDkSj8RDXa3fhkq+cxEiJD5qZZLqfyx
+         8QiMwnyNwXKIV3BWeR9PbxhRPl0Vrok5ew8AQDamYX5iiDiDOMPKtSKd6kAT5MZNZpjn
+         cv5ZNd0RziYUh48IpTwvw8H+Jb/fElWBVx/M1qRFjwmAyu+2oDa6qTZc5hzyTbYynw+6
+         cFZ2JoIub4sf8i1Ry/u7G4f5OgfdHW4wPKBIv0jT5dtQ7ffq0eszd0aizyds1NvQRINn
+         Ydu3S+ezhc0jOW7pAIT/SVxA/dqPGrI2ofUMPssW9Bn4mE3s7cfup0otQZ7rDkrdMhcL
+         NbxA==
+X-Forwarded-Encrypted: i=1; AL+hErHkuYLMVEUi27YLYWjGamGlE33AnKCpu61jURHOXBZEHxsp2LgvXelq0XzFVX99t1s2B89FjGk6EnFx3fg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3PJ3NXmjSBNrJxRABNelSf4kloAaQojIvZjGh3ViSQ/anJsID
+	dslAeuwVIcXE4S4saIt9AeDn2BzsPqj8Zd3vh8K9rhS/7o7OWH+XrgUb
+X-Gm-Gg: AZFdTZciBL8ZOcCagUWCZVvUQriE6mQz1TX1Iv74n7TbgkxAVZjwsO+4zHEypyp7CQa
+	JiJl41FQhxwuVacvpZoFCKZJq04AgngQEeXwog98TffmVzTp+m9w1N0vKVeEXXVRaO/eq9ha4qw
+	4uGSSpsD6NurJAAPSHWlsMeXJ7oVdKUOMnuiY3puVIGzHvxWKo+hYdUB4A2Rt+SsMs7rzui8Io6
+	WQZlPZX7OnRgdQb7Z/eXf2+AMyRhNZq9lbDlPAIxTVQZtzE8J6QKHrH/yaF9Ebqt4S37yfzA7jA
+	mK9ocqJSqhxNnyn4ZHIlAqgdgVF9cucCkvwwrpk3R0WzYErmq5xN193LmtAQ/u6eVdwo3S7ZU4B
+	NdKKeB2KuDGX/cN4Z7k0xTTZlz7a8AtQT/uZQrSqzeLoSM5Obzl7D9lbK54dWo1gWVv7fLxDgBr
+	VVdpjps3PCj1/kUoUDB0SDICwse6DmUNanGDr1XAF8CB57XlQDnahvyBf0vAfkviQLfI3eJlg+9
+	9KnQLKcFAiyF8+mqcCQYPz9ZOaxkqQ9z2LQVwAWoaQTJcKK289dutsDYoJPgwJX1I1Xzve6dwPW
+	BB/5te4uwOsMLBOPzPUV/AbTEFnPjZhPQK+lLdFUkXyo70/+YLHfDIb/nE6yoXAdkXPDLrhafJq
+	76c+fgVpA2wWZ45PWq2zQ6y1HZx+U5P6LAw==
+X-Received: by 2002:a05:600c:4684:b0:4bd:9135:5a95 with SMTP id 5b1f17b1804b1-4bdcf85c88dmr26399275e9.2.1797929859415;
+        Tue, 22 Dec 2026 00:57:39 -0800 (PST)
 Received: from MacBookPro.tailc5ff58.ts.net ([2001:16a4:13:60fb:f46a:92ce:2d9a:7e74])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm209992535e9.7.2026.12.22.00.57.18
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm209992535e9.7.2026.12.22.00.57.28
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 00:57:23 -0800 (PST)
+        Tue, 22 Dec 2026 00:57:39 -0800 (PST)
 From: Mohammed Alquraini <mohammed.saad.alquraini@gmail.com>
 To: Eric Van Hensbergen <ericvh@kernel.org>,
 	Latchesar Ionkov <lucho@ionkov.net>,
@@ -90,10 +91,12 @@ Cc: Christian Schoenebeck <linux_oss@crudebyte.com>,
 	linux-kernel@vger.kernel.org,
 	Mohammed Alquraini <mohammed.saad.alquraini@gmail.com>,
 	stable@kernel.org
-Subject: [PATCH 1/2] 9p/xen: don't read the ring order back from the shared page
-Date: Tue, 22 Dec 2026 11:57:12 +0300
-Message-ID: <20261222085713.34698-1-mohammed.saad.alquraini@gmail.com>
+Subject: [PATCH 2/2] 9p/xen: don't read the grant references back from the shared page
+Date: Tue, 22 Dec 2026 11:57:13 +0300
+Message-ID: <20261222085713.34698-2-mohammed.saad.alquraini@gmail.com>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261222085713.34698-1-mohammed.saad.alquraini@gmail.com>
+References: <20261222085713.34698-1-mohammed.saad.alquraini@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,24 +108,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-xen_9pfs_front_alloc_dataring() publishes the data ring order to the
-backend in the shared intf page, and the frontend reads it back from
-there: XEN_9PFS_RING_SIZE() uses it to size and mask the in and out
-rings, and xen_9pfs_front_free() uses it to bound the grant revocation
-loop and to size the free of the data pages. The intf page is granted
-to the backend with write access, so a malicious or buggy backend can
-change the order after the rings have been allocated.
+xen_9pfs_front_alloc_dataring() publishes the grant reference of each
+data page to the backend in the shared intf page, and the frontend
+reads them back from there: xen_9pfs_front_free() and the error path of
+xen_9pfs_front_alloc_dataring() pass intf->ref[] to
+gnttab_end_foreign_access(). The intf page is granted to the backend
+with write access, so a malicious or buggy backend can replace the
+references.
 
-With a larger order, p9_xen_request() can write and p9_xen_response()
-can read past the end of the data pages, at offsets the backend can
-choose through the ring indexes in the same page. At teardown,
-xen_9pfs_front_free() can read and write past the end of the intf page,
-and free_pages_exact() frees pages beyond the end of the allocation.
+The frontend then ends grants that it does not own, which can revoke
+access given elsewhere in the guest and put a reference on the grant
+table free list twice. gnttab_end_foreign_access() does not check the
+reference against the size of the grant table, so an out-of-range
+value can make it read and write out of bounds. The data page grants
+whose references were replaced are never ended, but free_pages_exact()
+still frees the pages, so the backend keeps access to them after they
+are returned to the page allocator.
 
-Keep a private copy of the order in struct xen_9pfs_dataring and use it
-instead.
+Keep a private copy of the references in struct xen_9pfs_dataring and
+use it to end the grants and to reset the entries afterwards.
+xen_9pfs_front_init() caps the order at XEN_9PFS_RING_ORDER, so a
+fixed-size array is enough.
 
-Fixes: 36f9967531da ("9p/xen: increase XEN_9PFS_RING_ORDER")
+Fixes: 71ebd71921e4 ("xen/9pfs: connect to the backend")
 Cc: stable@kernel.org
 Signed-off-by: Mohammed Alquraini <mohammed.saad.alquraini@gmail.com>
 ---
@@ -130,53 +138,47 @@ Signed-off-by: Mohammed Alquraini <mohammed.saad.alquraini@gmail.com>
  1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/net/9p/trans_xen.c b/net/9p/trans_xen.c
-index 690d941236b6..9c02aab53584 100644
+index 9c02aab53584..91fc90355c6f 100644
 --- a/net/9p/trans_xen.c
 +++ b/net/9p/trans_xen.c
-@@ -22,7 +22,7 @@
+@@ -48,6 +48,8 @@ struct xen_9pfs_dataring {
+ 	struct xen_9pfs_data data;
+ 	wait_queue_head_t wq;
+ 	struct work_struct work;
++	/* intf->ref[] is backend-writable */
++	grant_ref_t refs[1 << XEN_9PFS_RING_ORDER];
+ };
  
- #define XEN_9PFS_NUM_RINGS 2
- #define XEN_9PFS_RING_ORDER 9
--#define XEN_9PFS_RING_SIZE(ring)  XEN_FLEX_RING_SIZE(ring->intf->ring_order)
-+#define XEN_9PFS_RING_SIZE(ring)  XEN_FLEX_RING_SIZE((ring)->ring_order)
- 
- struct xen_9pfs_header {
- 	uint32_t size;
-@@ -38,6 +38,8 @@ struct xen_9pfs_dataring {
- 
- 	struct xen_9pfs_data_intf *intf;
- 	grant_ref_t ref;
-+	/* intf->ring_order is backend-writable */
-+	unsigned int ring_order;
- 	int evtchn;
- 	int irq;
- 	/* protect a ring from concurrent accesses */
-@@ -299,7 +301,7 @@ static void xen_9pfs_front_free(struct xen_9pfs_front_priv *priv)
- 		cancel_work_sync(&ring->work);
- 
- 		if (ring->data.in) {
--			for (j = 0; j < (1 << ring->intf->ring_order); j++) {
-+			for (j = 0; j < (1 << ring->ring_order); j++) {
+ /* One per 9pfs share */
+@@ -304,9 +306,9 @@ static void xen_9pfs_front_free(struct xen_9pfs_front_priv *priv)
+ 			for (j = 0; j < (1 << ring->ring_order); j++) {
  				grant_ref_t ref;
  
- 				ref = ring->intf->ref[j];
-@@ -307,7 +309,7 @@ static void xen_9pfs_front_free(struct xen_9pfs_front_priv *priv)
- 				ring->intf->ref[j] = INVALID_GRANT_REF;
+-				ref = ring->intf->ref[j];
++				ref = ring->refs[j];
+ 				gnttab_end_foreign_access(ref, NULL);
+-				ring->intf->ref[j] = INVALID_GRANT_REF;
++				ring->refs[j] = INVALID_GRANT_REF;
  			}
  			free_pages_exact(ring->data.in,
--					 1UL << (ring->intf->ring_order +
-+					 1UL << (ring->ring_order +
- 						 XEN_PAGE_SHIFT));
- 			ring->data.in = NULL;
- 			ring->data.out = NULL;
+ 					 1UL << (ring->ring_order +
 @@ -380,6 +382,7 @@ static int xen_9pfs_front_alloc_dataring(struct xenbus_device *dev,
+ 		if (ret < 0)
+ 			goto out;
  		ring->intf->ref[i] = ret;
++		ring->refs[i] = ret;
  	}
  	ring->intf->ring_order = order;
-+	ring->ring_order = order;
- 	ring->data.in = bytes;
- 	ring->data.out = bytes + XEN_FLEX_RING_SIZE(order);
- 
+ 	ring->ring_order = order;
+@@ -400,7 +403,7 @@ static int xen_9pfs_front_alloc_dataring(struct xenbus_device *dev,
+ out:
+ 	if (bytes) {
+ 		for (i--; i >= 0; i--)
+-			gnttab_end_foreign_access(ring->intf->ref[i], NULL);
++			gnttab_end_foreign_access(ring->refs[i], NULL);
+ 		free_pages_exact(bytes, 1UL << (order + XEN_PAGE_SHIFT));
+ 		ring->data.in = NULL;
+ 		ring->data.out = NULL;
 -- 
 2.50.1 (Apple Git-155)
 
