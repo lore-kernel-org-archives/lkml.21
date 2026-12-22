@@ -1,73 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797968844;
-	b=BLxqFI8WEIysItdgHXPyXFWJ1gdaGp1Eo92mZ8bVq3M3xvkPBiaDZyUDxQLvSs7W83Jj
-	 xlGjnNOVfZ+Mg214Zg0+yHHTrPLZ879sl3Iaagc+rm2+fml9VCd0WPA5yWmm4THd+Ugxk
-	 Hrt+RdABMrxw8PdjpOVc3795avXmJbPjMGSKxyAAmIleIKTqsV7hWIFZ0i4vQcRfpwPKG
-	 3W63tEeHlonnIVic9c8iAjH15dUGVAqLF1bj5lN/i8EisY2oVPNkEy5lMLTs4TF5s1CeJ
-	 ceOPkUOiNKtbdWHjAQoFn+Eh4RgGIKbTiXDSRjadgKlGDs13h4Z2WHJoyW14lfIOxGg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797968844;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=Jna05UEuSL7dooeQSm4CkYUW+cpU9OHL1OU09cPv3cc=;
-	b=nfZXffbIt666YGYU17Do4RGUTow1m75fZyrPt+8JfI/Ecp4XMA4Q+g4cYor1pdaN/n3O
-	 spSLy+CFfvLuWYuuwyzDVubTtft58kH1o6yRjEdGIfz33WN7/EptMACI4VKnjHcQNBkYq
-	 3IlcgN5wjb36EVa88rc9yREgOsQyHYatRa9rBshj+yuX0/mD1xtf2CZbgNuvjEXa+sdCq
-	 Z7jAc8HzeJ4PjOfohKhiKg78pDf0Fdz4TyZEWL28SgNEy2B8BPNjf8xPHgtPkvAzwE2B8
-	 VseOgabNb+wk8WKdwxhLpe9PSib7/70V1V6mqEA8i+oe0+HN2lozeO9kQoz8S29D2qg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZgzgucVd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.13
-Received: from sender5-op-o13.zoho.com (sender5-op-o13.zoho.com [165.173.182.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.164
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797968901;
+	b=w6dgmIf2vwDSWY3ZpAR6wtB4dO7zVuMiotOCkOO4MJYRsFVduBGmPomO4fmUZFULHRJ/
+	 Ba0avXiecmK+cwPYO/wzroKltzSIptLNIFdSaDYnsdR0veUK9VRrjEnYFS3/yF2BzPUGl
+	 By1pEjGOpjKQe6aYlJRrYNv9t7Lqc9G/vTqxTPN4c4l0axK4NCorPDwiYI8zxY+RWJrpW
+	 GpeJGYbwqAhDIVbeBZ63Z654Weh9iS72Rrdf6CelUCyJBa0QaeLKlxz0xUkBgho9dDxAF
+	 ryXiKhzx3Erps/TBi4BWtkM0zuLmJrRlpevM/ycJN714dTwtTnRkBSsdXWVLUcBQ7Iw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797968901;
+	h=DMARC-Filter:Received:Received:Received:Received-SPF:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-PPP-Message-ID:X-Rspamd-Queue-Id:X-Rspamd-Server:X-Rspamd-Action:
+	 X-NC-CID:X-MORS-Enabled:X-MORS-DOMAIN:X-MORS-HOSTING:X-MORS-USER;
+	bh=rafBIpfsoTX4cquEtQ9zb4FC+C0SzEHND5rDJk6Dhdc=;
+	b=o6IUdgSiCtKeo+RzmmXIeLgh5D8M2Uc07yDvHRU3Xw/SJd/JknAFs5N+TGQlkIzmeTVb
+	 3/3KJH09SHv6QupCCbBTw7WOP6Lx6blYxsi83ayGp97ltozqvudTZ7GvBVaTW3txA/Zjn
+	 LxN34RO0v5c59/RP/DW3JJ/ORuLslij3gEKP+TktZGyC0cevsicix+vzgqyzXn81O/oQU
+	 rnFhERFfkOYrP0Eywn0sjwG0Q03wgYFemR6Kfc17Nxh6BEWSjFpEaLlAbMU23p3LiofQK
+	 Y2CTeEhr9bFiH20U3KeOji0tASm9TNPeQL//+t33v5Dl1tTcg8Rnjv4kmpam7awR/Rg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goerisch.eu;
+	spf=pass smtp.mailfrom=goerisch.eu;
+	arc=none smtp.remote-ip=188.68.63.164
+Received: from mors-relay-8202.netcup.net (relay.yourmailgateway.de [188.68.63.164])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52255606A33B;
-	Tue, 22 Dec 2026 19:47:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52255606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZgzgucVd
-ARC-Seal: i=1; a=rsa-sha256; t=1797968824; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=lsL2BjLsgLZLcpJpWAG4Nv11+xsOuhlLxsf9epUk6WkoDVdTr4oFzzZ9HSgfKsUb9LQw7lg004tiKxJ8jEm6OGmdyyevp9X/LYcoC776TdGDL4TGIT4eXN2xB0oscRgJ1eYif11V3/7Qqb/dlhPKShAJrFBMPcAXtMqAyQ6A/OY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797968824; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Jna05UEuSL7dooeQSm4CkYUW+cpU9OHL1OU09cPv3cc=; 
-	b=Q0bP+AmgxFdbd1CLk718pNqp4Uizewiuu0lOO1+HBqe2qjo0wRCOxKPS0RHgJTW+LXfW7Ag5GJt0N/unpJf72ya1k+ekvcLJc5rXf5x/ajrxf5hxsAe5DfCz9+CuRKf+e5x71o8gW2sUVsQPEGSjQPzA3PeO8gLptzfKHZRy9Y8=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
-	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=ZgzgucVdNv8SuV85tFK72oYtST84VTIjvvIp/r3ZNGjjbeVLhJ9P7jrvVysfj5jIkInD9AA8reZuFwLZtDnIrF/HAY+5+DD4cackXvk8fOIotZok5bI/+u8uu0tcjH1uqqbJS4yC28Pp969Lz1Dk356ueV4lFuEsP4OwoOXr9PY=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=Jna05UEuSL7dooeQSm4CkYUW+cpU9OHL1OU09cPv3cc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797968823468377.147854690995;
-	Tue, 22 Dec 2026 11:47:03 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-To: Matthew Brost <matthew.brost@intel.com>,
- Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>,
- Christian =?UTF-8?B?S8O2bmln?= <ckoenig.leichtzumerken@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Boris Brezillon <boris.brezillon@collabora.com>,
- Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, phasta@kernel.org
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- kernel@collabora.com, intel-xe@lists.freedesktop.org, stable@vger.kernel.org
-Subject:
- Re: [PATCH v2 1/2] drm/sched: Prevent wqueue from restarting during teardown
-Date: Tue, 22 Dec 2026 20:46:57 +0100
-Message-ID: <dWdUCvx1SzyNCnOz2fM-Zw@collabora.com>
-In-Reply-To: <8c5d81f1db2d31428593c8890cf17b9db3dbd446.camel@mailbox.org>
-References:
- <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
- <LbUgZsVORuuoWKAUIr3UGQ@collabora.com>
- <8c5d81f1db2d31428593c8890cf17b9db3dbd446.camel@mailbox.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F1F606A31A;
+	Tue, 22 Dec 2026 19:48:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F1F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=goerisch.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goerisch.eu
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jv5Js4LTVz4PFd;
+	Tue, 22 Dec 2026 20:48:13 +0100 (CET)
+Received: from mxe80c.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jv5Jq5dw3z8sjR;
+	Tue, 22 Dec 2026 20:48:11 +0100 (CET)
+Received: from [IPV6:2a02:908:c211:cd18:eeea:fbc1:69b7:1f6e] (unknown [IPv6:2a02:908:c211:cd18:eeea:fbc1:69b7:1f6e])
+	by mxe80c.netcup.net (Postfix) with ESMTPSA id 57BA81C1539;
+	Tue, 22 Dec 2026 20:48:10 +0100 (CET)
+Authentication-Results: mxe80c;
+        spf=pass (sender IP is 2a02:908:c211:cd18:eeea:fbc1:69b7:1f6e) smtp.mailfrom=goetz@goerisch.eu smtp.helo=[IPV6:2a02:908:c211:cd18:eeea:fbc1:69b7:1f6e]
+Received-SPF: pass (mxe80c: connection is authenticated)
+Message-ID: <31c3a87e-d061-4ea6-bf7e-f2b510dc0d11@goerisch.eu>
+Date: Tue, 22 Dec 2026 20:48:09 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,195 +58,207 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC net-next v3 15/15] docs: networking: add ipxlat guide
+To: Ralf Lici <ralf@mandelbit.com>, netdev@vger.kernel.org,
+ netfilter-devel@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+ Willem de Bruijn <willemb@google.com>,
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, coreteam@netfilter.org,
+ linux-kernel@vger.kernel.org, =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?=
+ <toke@kernel.org>, Beniamino Galvani <bgalvani@redhat.com>,
+ =?UTF-8?Q?Daniel_Gr=C3=B6ber?= <dxld@darkboxed.org>,
+ Antonio Quartulli <antonio@mandelbit.com>,
+ Xavier Hsinyuan <XavierHsinyuan@outlook.com>,
+ =?UTF-8?Q?David_H=C3=A4rdeman?= <david@hardeman.nu>,
+ Alberto Leiva Popper <ydahhrk@gmail.com>,
+ =?UTF-8?Q?Maciej_=C5=BBenczykowski?= <maze@google.com>,
+ ipv6@lists.monostack.org
+References: <cover.1796635693.git.ralf@mandelbit.com>
+ <023c678a7edc75fc3fbea2fb253f193e1b99e11f.1796635693.git.ralf@mandelbit.com>
+Content-Language: en-US, de-DE, en-GB
+From: Goetz Goerisch <goetz@goerisch.eu>
+In-Reply-To: 
+ <023c678a7edc75fc3fbea2fb253f193e1b99e11f.1796635693.git.ralf@mandelbit.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179796889123.510537.12266690545874355579@mxe80c.netcup.net>
+X-Rspamd-Queue-Id: 57BA81C1539
+X-Rspamd-Server: rspamd-worker-8403
+X-Rspamd-Action: no action
+X-NC-CID: PiPdZvNNNpG3ky1/tH5IUI/ad9V5HW35XMsQxCsAp0js
+X-MORS-Enabled: yes
+X-MORS-DOMAIN: goerisch.eu
+X-MORS-HOSTING: hosting158205
+X-MORS-USER: hosting158205
 
-On Monday, 21 December 2026 13:21:54 Central European Standard Time Philipp=
- Stanner wrote:
-> On Thu, 2026-12-17 at 17:53 +0100, Nicolas Frattaroli wrote:
-> > On Thursday, 17 December 2026 13:54:11 Central European Standard Time P=
-hilipp Stanner wrote:
-> > > On Wed, 2026-12-16 at 16:51 +0100, Nicolas Frattaroli wrote:
-> > > > a single atomic register does not a mutual exclusion primitive
-> > > > make.
-> > >=20
-> > > Hm, what does that mean?
-> >=20
-> > That making pause_submit alone atomic would not fix the issue with the
-> > approach taken in this patch, and the SRCU is needed to make sure any
-> > concurrent starts that haven't seen the new atomic value are done.
->=20
-> What I was hinting at is that the sentence's grammar is broken /
-> confusing ;)
+Hi Ralf, Antonio, and Daniel,
 
-It's a snowclone based on a (calque of a) statement by Aristotle:
-https://en.wiktionary.org/wiki/Appendix:Snowclones/X_does_not_a_Y_make
-https://en.wiktionary.org/wiki/one_swallow_does_not_a_summer_make#English
+Thanks for the thorough documentation.
 
-So, not broken, just a high-brow cultural reference because I'm a dork.
-
->=20
-> > > The print tries allocate?? O=C3=B4
-> >=20
-> > AFAIK generally yes, kprint may allocate. I've been told off before for
-> > having them as part of -ENOMEM paths for this reason.
->=20
-> Who said that? Code?
->=20
-> A kprint prints into the statically allocated ringbuffer, always
-> overriding the oldest entry. Prints are used all over the place, also
-> in interrupt handlers and so on, so=E2=80=A6
-
-I don't have the conversation handy because this was ages ago, but on the
-off-chance I'm misremembering/misinterpreted, I'll assume printing on ENOMEM
-makes sense and I'll generalise the print to a %pe error print.
-
-=46WIW, I'm fairly sure print behaviour depends on the context it's called
-from, which is why print flushing is a thing.
-
->=20
-> >=20
-> > > Maybe this could be a separate cleanup patch. Tvrtko has sent a few of
-> > > these in the past.
-> >=20
-> > In my opinion, it would not make sense to change the wording of the pri=
-nt
-> > in this patch to not assume ENOMEM, just to then get rid of it altogeth=
-er
-> > in a subsequent patch.
->=20
-> My point is that your removal of the print is unrelated to the bug
-> you're addressing.
->=20
-> > > The semantic meaning of -1 did not get clear to me.
-> > >=20
-> > > What do you need the third state for? Shouldn't true and false be
-> > > sufficient?
-> >=20
-> > No. We need to ensure wqueue_start does not see running=3D=3D0 and deci=
-de
-> > to restart it, we need to have a state other than 1 and 0 for the
-> > cmpxchg to do its job and return early on starts where it's already
-> > started as well as starts where teardown is indicated, but *not*
-> > return early on stops where teardown is indicated (but return early
-> > when it's already stopped).
-> >=20
-> > So, for wqueue_stop:
-> > - Entering with running=3D=3D0  -> exit early without touching queues
-> > - Entering with running=3D=3D1  -> normal, disable the queues
-> > - Entering with running=3D=3D-1 -> normal, disable the queues
-> >=20
-> > and for wqueue_start:
-> > - Entering with running=3D=3D0  -> normal, re-enable and queue
-> > - Entering with running=3D=3D1  -> exit early without touching queues
-> > - Entering with running=3D=3D-1 -> exit early without touching queues
->=20
-> Let's take a step back here. The bug you're addressing, where does it
-> occur?
-
-drm_sched_fini(). work_tdr can reset the drm_sched, which calls
-drm_sched_wqueue_start. This means work_free/work_run are running
-during drm_sched_fini()'s remainder, and will Oops once drm_sched_fini
-starts NULLing things. The NULL pointer dereference occurs in
-drm_sched_run_job_work, but since the scheduler is undergoing teardown
-at that time, adding more checks to drm_sched_run_job_work is a fruitless
-and racey endeavour since it should not be running at all during that time.
-
-work_tdr isn't the only theoretical culprit though: on SMP systems,
-pause_submit simply does not work as intended, so any other unlucky kthread
-running on a different CPU core can still drm_sched_wakeup() and requeue the
-work items because it didn't see the new state of pause_submit. Those cases
-could theoretically be classified as driver bugs because they're the ones w=
-ho
-called drm_sched_fini(), but ideally drm_sched_fini() managed to actually
-stop its work items correctly without relying on the driver to synchronise
-this, so that we can avoid bugs like this in the future.
-
->=20
-> > the idea is. The core idea though is that we preserve the
-> > >=20
-> > > > +	/* Wait for all concurrent starts that haven't seen the teardown =
-flag */
-> > > > +	synchronize_srcu(&sched->srcu);
-> > >=20
-> > > I think the comment would be unnecessary if 'srcu' had a better name.
-> > > 'is_running_srcu_syncer' or sth, and running -> is_running?
-> > >=20
-> >=20
-> > It allows drm_sched_fini to synchronise_srcu() to ensure that no
-> > drm_sched_wqueue_starts are occurring that still operate based on
-> > running !=3D -1. It is *the* mutual exclusion primitive used to make
-> > this entire thing sound.
->=20
-> I don't like the sound of this. Are you saying that the driver is
-> trying to kick a scheduler which itself has terminated?
->=20
-> // Thread A
-> drm_sched_wqueue_start(sched);
->=20
-> // Thread B
-> drm_sched_fini(sched);
-> kfree(sched);
->=20
->=20
-> Then the srcu would not only address a work item being restarted, but
-> also work around the driver having broken lifetime handling.
-
-The drm sched core does this thanks to work_tdr.
-drm_sched_fini() does:
-1. drm_sched_wqueue_stop(); // doesn't actually guarantee it's stopped,
-                            // because work items cancelled, not disabled
-2. wake_up_all(&sched->job_scheduled); // presumably before work_tdr for a =
-reason
-3. cancel_delayed_work_sync(&sched->work_tdr);
-
-If work_tdr's work function runs after drm_sched_wqueue_stop() (or, even, d=
-uring)
-then drm_sched_wqueue_stop(); was entirely ineffective, because work_tdr's =
-work
-function just restarted it.
-
-I don't think we can reorder work_tdr's cancellation to before wake_up_all()
-because I suspect the woken up jobs will still need to time out properly if
-they're stuck.
-
->=20
-> > > But in general we're going to the right direction here, thx for worki=
-ng on it
-> >=20
-> > Fwiw Boris disagrees with the direction, he pointed out that since wque=
-ue_start
-> > can never make the queue disables less than 0, a reordering to disable =
-work_tdr
-> > before then disabling the other two work items such that we know we're =
-one
-> > disable above whatever the driver is doing with wqueue_start/stop is en=
-ough.
-> > This would rid us of the need for srcu entirely. That's an alternate ap=
-proach
-> > that may ultimately be simpler.
->=20
->=20
-> Is there a link or was this an off-list discussion?
-
-This was off-list, sorry.
-I can submit an implementation of that in January to more clearly
-demonstrate what the idea is. The core idea though is that we use disables,=
- but
-preserve the drm_sched_wqueue_start/drm_sched_wqueue_stop behaviour of allo=
-wing
-unbalanced starts/stops by having a check to ensure disable depth of 1 isn't
-exceeded, then in drm_sched_fini deliberately exceed disable depth of 1 by
-using the disable_work_sync functions directly without checking the counter.
-
-Kind regards,
-Nicolas Frattaroli
-
->=20
->=20
-> P.
->=20
+I reviewed the guide against two active IETF v6ops 
+drafts—draft-ietf-v6ops-claton-16 [1] and 
+draft-ietf-v6ops-nat64-wkp-1918-14 [2]
+and have a few inline suggestions regarding WKP behavior, checksum 
+neutrality, and host-side CLAT usage.
+Both drafts are already in the RFC editor queue.
 
 
+...
 
+> +RFC 6052 prefix
+> +---------------
+> +
+> +``pref64`` embeds the 32 bits of an IPv4 address into an IPv6 prefix, the
+> +prefix NAT64 deployments advertise as Pref64. With a /96 prefix the IPv4
+> +address forms the last 32 bits::
+> +
+> +    pref64 2001:db8:64::/96
+> +    192.0.2.33 <-> 2001:db8:64::c000:221
+> +
+> +The prefix must have length /32, /40, /48, /56, /64 or /96 and no host bits
+> +set. Shorter prefixes place the IPv4 address around bits 64 to 71, the
+> +reserved "u" octet, which a /96 prefix must leave zero.
+> +
+> +RFC 6052 restricts the Well-Known Prefix ``64:ff9b::/96`` to global IPv4
+> +addresses. ipxlat drops a packet whose translation would use the Well-Known
+> +Prefix for a non-global IPv4 address, such as a private or a documentation
+> +address, and reports it with an administratively prohibited ICMP error.
+> +Local-use deployments can use ``64:ff9b:1::/48`` or a more-specific prefix as
+> +described by RFC 8215, or a network-specific prefix. The examples below use a
+> +network-specific prefix since their documentation addresses are not global.
+> +
+
+draft-ietf-v6ops-nat64-wkp-1918-14 updates RFC 6052 Section 3.1 to lift 
+this restriction so non-globally reachable IPv4 addresses are reachable 
+using 64:ff9b::/96 (and public DNS64).
+Specifically, the draft mandates that CLATs translate non-globally 
+reachable IPv4 addresses under the WKP by default, while PLATs must 
+provide a configuration toggle to allow or drop them.
+
+Before freezing the netlink UAPI, consider making this behavior 
+configurable on the ipxlat object (e.g., via an optional flag to allow 
+non-global IPv4 addresses under 64:ff9b::/96) rather than hardcoding the 
+drop in the kernel.
+
+...
+
+> +CLAT
+> +----
+> +
+> +An RFC 6877 CLAT gives IPv4 clients on ``lan0`` connectivity over the
+> +IPv6-only uplink ``wan0``. The LAN is NATed to the CLAT address ``192.0.0.2``,
+> +which an EAM maps to a dedicated IPv6 address, and every remote IPv4 address
+> +is embedded in the PLAT's prefix ``2001:db8:64::/96``::
+> +
+> +    # dedicated, for example one more SLAAC address
+> +    ip -6 addr add 2001:db8:1::c1a7/128 dev wan0 preferred_lft 0
+> +    ip route add default dev wan0
+> +    sysctl -w net.ipv4.ip_forward=1
+> +
+> +    nft -f - <<'EOF'
+> +    table inet clat {
+> +        ipxlat clat0 {
+> +            pref64 2001:db8:64::/96
+> +            eam 192.0.0.2/32 : 2001:db8:1::c1a7/128
+> +        }
+
+Per Section 6.2.1 of draft-ietf-v6ops-claton-16, when acquiring a 
+dedicated CLAT IPv6 address via SLAAC, the node SHOULD choose an 
+Interface ID that is checksum-neutral with the local CLAT IPv4 address 
+(per RFC 6052 Section 4.1).
+Mentioning this here , or under "Control plane", would help userspace 
+implementers avoid checksum recalculation overhead and allow 
+checksum-agnostic protocols to work out of the box.
+
+
+> +
+> +        chain nat44 {
+> +            type nat hook postrouting priority srcnat; policy accept;
+> +            oifname "wan0" ip saddr 192.168.1.0/24 snat ip to 192.0.0.2
+> +        }
+
+Since draft-ietf-v6ops-claton-16 heavily targets end-hosts 
+(desktops/laptops) running CLAT without downstream LAN clients, and 
+given existing eBPF host CLAT implementations for NetworkManager and 
+Android, that ipxlat can eventually replace,
+it might be worth adding a brief note that single-host setups can assign 
+192.0.0.2/32 (with a 255.255.255.255 netmask per Section 6.1 of the 
+draft) directly to a local interface and omit the nat44 chain altogether.
+
+> +        chain xlat46 {
+> +            type filter hook postrouting priority srcnat + 10; policy accept;
+> +            oifname "wan0" meta nfproto ipv4 ipxlat name "clat0" drop
+> +        }
+> +
+> +        chain xlat64 {
+> +            type filter hook prerouting priority dstnat + 10; policy accept;
+> +            ip6 daddr 2001:db8:1::c1a7 ipxlat name "clat0"
+> +        }
+> +    }
+> +    EOF
+...
+> +Overhead and MTU
+> +----------------
+> +
+> +The IPv6 header is 20 bytes larger than an IPv4 header without options, and
+> +28 bytes larger when the translated packet needs a Fragment Header, so an IPv4
+> +packet that fits its path may not fit after translation. A packet with DF set
+> +then gets Packet Too Big feedback, which ipxlat translates into Fragmentation
+> +Needed with the MTU reduced accordingly, while a packet with DF clear is
+> +fragmented by IPv6 output at the translated route's MTU. RFC 7915 suggests
+> +fragmenting such packets to a configurable size, 1280 bytes by default, since
+> +their sender expects no feedback. ipxlat does not implement that size; an MTU
+> +metric on the route, described below, is a coarser workaround, since it also
+> +applies to packets with DF set and to native IPv6 traffic using the route.
+> +
+> +If Packet Too Big feedback is lost on a known path, configure an MTU metric on
+> +the translated-family route. It acts as an administrative ceiling while still
+> +allowing Path MTU Discovery to learn a smaller value::
+> +
+> +    ip -6 route replace 2001:db8:64::/96 via 2001:db8:1::1 dev wan0 mtu 1280
+> +
+> +A CLAT can also advertise a smaller IPv4 MTU to its clients, for example with
+> +the DHCP interface-MTU option, and TCP MSS clamping is another workaround.
+
+Section 8 of draft-ietf-v6ops-claton-16 recommends presenting IPv4 
+applications with an MTU 28 bytes smaller than the IPv6 uplink MTU.
+Mentioning MTU directly on the local IPv4 default route here would cover 
+the end-host CLAT case alongside DHCP for downstream clients.
+...
+
+> +UDP without checksum
+> +--------------------
+> +
+> +IPv4 permits a UDP checksum of zero while IPv6 does not. ipxlat computes the
+> +missing checksum of an unfragmented datagram. A fragmented one cannot be
+> +completed: its first fragment is dropped with an administratively prohibited
+> +error, and the remaining fragments never reassemble. To drop all checksum-less
+> +UDP instead, as RFC 7915 allows, add a rule ahead of the translation rule::
+> +
+> +    meta nfproto ipv4 udp checksum 0 drop
+
+RFC 7915 Section 4.5 specifies computing the checksum for unfragmented 
+packets as the default behavior while allowing translators to offer a 
+configuration option to drop them instead.
+Clarifying that ipxlat's default matches the RFC 7915 default, and that 
+the nftables rule serves as that optional drop policy, makes the 
+compliance framing even clearer.
+  It is also worth noting that recalculating rather than dropping 
+zero-checksum UDP packets is important in practice, as dropping them can 
+break services like Wi-Fi Calling ([3] draft-ietf-v6ops-6mops-16, 
+Section 7.4.6).
+
+Thanks again for the great work on this series!
+
+Goetz
+
+
+[1] https://datatracker.ietf.org/doc/draft-ietf-v6ops-claton/
+[2] https://datatracker.ietf.org/doc/draft-ietf-v6ops-nat64-wkp-1918/
+[3] https://datatracker.ietf.org/doc/draft-ietf-v6ops-6mops/
 
