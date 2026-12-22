@@ -1,64 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.98.171.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797950465;
-	b=TFaDLARGcJSA/A5/qiU8ooK5xTwQxsTkaOK/CB8irczECiAjE/R2Q15O/sNhlO0iunv1
-	 6fcOECLMWBdZLjPiBg+JKEhRrNCq0cwKxKxn8GVbV9JEAztfY5ewPns6eFp+EWbYoHRjT
-	 BV8i93icivDz4mnwTLIcsKZ68D58a1d+vThyxifvkYllJTM+WCJICxOuKHUhmIxpxM1lb
-	 0X2Bf7FxdvrAQwG+nImT7in4NxvzrgB3mvI7GqQnE20McGZzsW7Eez8rEzL9DAS4et2qu
-	 9ssOS8ETLVRK9bo90vJzW0KrhkeGDi/bJoeqev4P/pMxvvV2R0t1v5BREyEJdXiraCQ==
+	t=1797950501;
+	b=GIq4e3zbJciATkg8TMTD/6itKcI+F/bRWvZIG11YDKdSS8t+a6DAxN2Hk7NibCURPgWb
+	 8Fs61aSwsdg34GuSpHmK+FLFP2l2/cy0AcI9MGzUb7EC58r8qor366sx+Z9MBy9TFIhtT
+	 FM0j8d5njvXHVok2HUMSEL8S3GWe+ZGacQazgxhmFLFWWcuLxL0VX5PHCQ6euR5434LVm
+	 uKcy437MsTjr1KELzLcDiDxz2acCMM8CJcSnLdDcO8tpUF18LlGf0+Ein9r0KtpvzQxCj
+	 BKPUoG9xkkphOkqTANZ5bwRvkEjzQ7LfO8k6UgoaJ4ZJBswygx7CQO81x1DoenTM6Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797950465;
-	h=DMARC-Filter:X-Spam-Status:X-DinaScanner-From:
-	 X-DinaScanner-SpamCheck:X-DinaScanner:X-DinaScanner-ID:
-	 X-DinaScanner-Information:Received:DKIM-Signature:Message-ID:From:
-	 Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:To:
-	 Cc;
-	bh=6VhW+wOt1nL0jJlyw9Wel3hV6xavYXWk4ernBfa91Rw=;
-	b=vjD5vMhtALXGTe77/gwtdjvL1NAGqTsC8doG9J82zzkNotq/GklLyJYkVVqjL7BScTpr
-	 zGLzUl04HQZEzIh3onoZ4NYHGRFWl6FKjSDuFwSsXGHgOr8RO65dPUZEvy2f+WoZk1Cy3
-	 haZ9mEbtmTzqS9VDzxkIJfXCgUCXPR4oV30sLp6ew0r9WE7U2Ll0pgDXcc+zVkvDEjgx0
-	 JwYxlHhuJ0yeLbZYxUJ0uR9rb5vdAjI/JYbW4BaF3XN84d+MPuz4kq08+7VN0IPmUSL5h
-	 2EuQ+J3VqgBJg6WsDQWC70a+uHhAYqrioASvVH0N6bna5PFKcd/sZe15RTKQzkcG/xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797950501;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+Gf662L3/3fu0mARt9JEOzr0Y47IjItGsBxkAOZ19Pk=;
+	b=FtHqDZVfPNGzhCZhHJU14jU6jYqCTWibZ4QNHmbXUQdDVHb/e0HUzMJqt15thpix9HD2
+	 mX983PiS9SiIFJOaktREkdXzybPL8YCZc+ztQDlnrG1QjvtZtS9ynGHvVzaEL7Uoh6BFd
+	 SNoqvwTVI+stmSZvbkANZIJCB6iVR9IfQsgDPMTJvXQ6VcIdT7VsQ2HTTq9aDhY+I4M3+
+	 7S6IoY+55fO/FPBm+B8jwRR8ezzbB6w+SPV1WFdaiYZND+SSFrAu1C8ftiZYUUUll7dfB
+	 z/MOaY6Vk3ngs+t7cE9XkAKoqNJ5dmWnaL/ag7g59QVOAVCXyRWFiqEX+8p40mF2fuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=capes.es;
-	spf=pass smtp.mailfrom=capes.es;
-	dkim=pass header.d=capes.es header.i=@capes.es header.a=rsa-sha256 header.s=default header.b=pksaUrwk;
-	arc=none smtp.remote-ip=82.98.171.34
-Received: from hl1180.dinaserver.com (hl1180.dinaserver.com [82.98.171.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=GXrOFccW;
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 988D7606A31A;
-	Tue, 22 Dec 2026 14:41:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 988D7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=capes.es
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=capes.es
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78ECD606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:41:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78ECD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=capes.es header.i=@capes.es header.a=rsa-sha256 header.s=default header.b=pksaUrwk
-X-DinaScanner-From: francisco@capes.es
-X-DinaScanner-SpamCheck: 
-X-DinaScanner: Libre de Virus
-X-DinaScanner-ID: 07DF84644EE4.A81E6
-X-DinaScanner-Information: DinaScanner. Filtro anti-Spam y anti-Virus
-Received: from [127.0.0.1] (unknown [205.147.16.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
-	(No client certificate requested)
-	(Authenticated sender: francisco@capes.es)
-	by hl1180.dinaserver.com (Postfix) with ESMTPSA id 07DF84644EE4;
-	Tue, 22 Dec 2026 15:40:54 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=capes.es; s=default;
-	t=1797950455; bh=/XHfJsKMwuwzeFUHP6/Kp/iQtIkaGjTLK4hrx8bCAn4=;
-	h=From:Date:Subject:To:Cc;
-	b=pksaUrwkDOugLX/LLf/yYQ1mp1B4F3lneNnenlxgEo55yuQOfgMTBp1FhwS1JjQX5
-	 QlIQtX59AQ1hRR0Dxc6WPLR1abyxlJl1jv2A6lQMvEZ3zER09B13CapZ4HfoGWQ3jI
-	 +qePvKmdzMgXCvA1bZ9/eJv5ZRbC8MBSoJGjwE/w=
-Message-ID: <b9f0f494ae511c826e29d1c4f65dde49d2b4dc07.1797950454.git.francisco@capes.es>
-From: =?UTF-8?q?Francisco=20J=2E=20Camacho=20P=C3=A9rez=20de=20Sevilla?=
- <francisco@capes.es>
-Date: Tue, 22 Dec 2026 15:40:53 +0100
-Subject: [PATCH] platform/x86: hp-wmi: Add charge_behaviour quirk for Pavilion
- x360 14-dw1
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=GXrOFccW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=+Gf662L3/3fu0mARt9JEOzr0Y47IjItGsBxkAOZ19Pk=;
+  b=GXrOFccW2XxFJfe1U8m516v66kcEfUKG6GvTOHeqfp4SHz8moO5XfBU6
+   ALh683zFUCqU1lfcaP+Nz8UrfRYsH+uu84tUWpujGbT7gGbKeytqz5MFX
+   BnOopuBvhaEpZ7XQMrD/+CpdL5/blJp/sgi/N6qFYvD3mHFwZlGmbfG+m
+   k=;
+X-CSE-ConnectionGUID: OHgG5OpTTBqEssYYX5mAdw==
+X-CSE-MsgGUID: x4/sjQwPQTmb8hNnUpb6GQ==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,119,1794870000"; 
+   d="scan'208";a="166330302"
+Received: from nr-lil-536.grid5000.fr (HELO gros-99.nancy.grid5000.fr) ([194.254.60.35])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 15:41:38 +0100
+From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+To: Tejun Heo <tj@kernel.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Waiman Long <longman@redhat.com>,
+	Lai Jiangshan <jiangshan.ljs@antgroup.com>
+Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] workqueue: Fix use-after-free of wq->rescuer in destroy_workqueue()
+Date: Tue, 22 Dec 2026 15:38:56 +0100
+Message-Id: <20261222143857.389204-1-keisuke.nishimura@inria.fr>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,71 +69,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-To: hansg@kernel.org,
-    ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org,
-    linux-kernel@vger.kernel.org
 
-The HP Pavilion x360 Convertible 14-dw1xxx (board 87F4) implements the
-same battery charge mode interface (GBCO/SBCO, WMI command 0x2b) as the
-Spectre x360 boards supported since commit 929433336e0a ("platform/x86:
-hp-wmi: add charge_behaviour support for Spectre 8C15/8C17"). The SBCO
-method in its DSDT handles the three values the driver writes: 0x00 for
-auto, 0x02 for force-discharge and 0x05 for inhibit-charge.
+destroy_workqueue() stops and frees a rescuer without holding
+wq_pool_mutex, while the workqueue is still on the list, and clears
+wq->rescuer only afterwards. A concurrent update to the unbound
+workqueue cpumask can therefore cause a use-after-free:
 
-Add the board to hp_wmi_charge_control_quirks.
+  CPU0                         CPU1
+  destroy_workqueue()
+    kthread_stop(...)
+    kfree(wq->rescuer)
+                               cpumask_store()
+                                 mutex_lock(&wq_pool_mutex)
+                                 workqueue_apply_unbound_cpumask()
+                                   if (wq->rescuer &&
+                                       !wq->rescuer->pool)  /* UAF */
+    wq->rescuer = NULL
 
-Tested on the Pavilion x360 14-dw1xxx (BIOS F.56) with AC connected, by
-the change in the battery's energy_now:
-- auto:            +1652 mWh in 3 min, status Charging
-- inhibit-charge:     +0 mWh in 6 min, status Not charging
-- auto:            +1513 mWh in 3 min, status Charging
-- force-discharge:  -993 mWh in 4 min, status Discharging
-- auto:             +670 mWh in 2 min, status Charging
+Clear wq->rescuer under wq_pool_mutex before stopping and freeing the
+rescuer.
 
-This patch was prepared with an AI coding assistant (Claude Opus 5.6, by
-Anthropic). It read the disassembled DSDT, wrote the change, the test
-script and this description, and ran the test on my laptop at my request.
-I reviewed the change and the test results.
+This issue was found through random testing. I used coding agents to
+help write this patch.
 
-Signed-off-by: Francisco J. Camacho Pérez de Sevilla <francisco@capes.es>
+Fixes: d64f2fa064f8 ("kernel/workqueue: Let rescuers follow unbound wq cpumask changes")
+Fixes: 6d90215dc015 ("workqueue: Don't rely on wq->rescuer to stop rescuer")
+Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
 ---
+ kernel/workqueue.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-Notes:
-    Tested with the mainline hp-wmi.c plus this entry, built out of tree for a
-    7.3.6 distribution kernel (devm_kzalloc_obj() mapped to devm_kzalloc()).
-    The patch is against pdx86 for-next, which I have not booted. Whether
-    inhibit-charge persists across a reboot on this board was not tested.
-    
-    It touches the same table as the "Add charge_behaviour quirk for OmniBook
-    Ultra 14" patch posted on 2026-11-12, so whichever is applied second needs
-    a trivial rebase.
-
- drivers/platform/x86/hp/hp-wmi.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
-index d4b840bf8..cae700fdc 100644
---- a/drivers/platform/x86/hp/hp-wmi.c
-+++ b/drivers/platform/x86/hp/hp-wmi.c
-@@ -715,6 +715,13 @@ static const struct dmi_system_id hp_wmi_charge_control_quirks[] __initconst = {
- 			DMI_MATCH(DMI_BOARD_NAME, "8E3B"),
- 		},
- 	},
-+	{
-+		/* HP Pavilion x360 14-dw1xxx */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "87F4"),
-+		},
-+	},
- 	{}
- };
- #endif
-
-base-commit: eab8db4c8fd6cf14372469c2103d80e13bb2327b
+diff --git a/kernel/workqueue.c b/kernel/workqueue.c
+index 114325ec59c4..eda54f304811 100644
+--- a/kernel/workqueue.c
++++ b/kernel/workqueue.c
+@@ -6437,6 +6437,7 @@ static bool pwq_busy(struct pool_workqueue *pwq)
+ void destroy_workqueue(struct workqueue_struct *wq)
+ {
+ 	struct pool_workqueue *pwq;
++	struct worker *rescuer;
+ 	int cpu;
+ 
+ 	/*
+@@ -6454,11 +6455,14 @@ void destroy_workqueue(struct workqueue_struct *wq)
+ 	drain_workqueue(wq);
+ 
+ 	/* kill rescuer, if sanity checks fail, leave it w/o rescuer */
+-	if (wq->rescuer) {
++	mutex_lock(&wq_pool_mutex);
++	rescuer = wq->rescuer;
++	wq->rescuer = NULL;
++	mutex_unlock(&wq_pool_mutex);
++	if (rescuer) {
+ 		/* rescuer will empty maydays list before exiting */
+-		kthread_stop(wq->rescuer->task);
+-		kfree(wq->rescuer);
+-		wq->rescuer = NULL;
++		kthread_stop(rescuer->task);
++		kfree(rescuer);
+ 	}
+ 
+ 	/*
 -- 
-2.56.1
+2.34.1
 
