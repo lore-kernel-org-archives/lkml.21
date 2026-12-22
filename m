@@ -1,62 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797965821;
-	b=jBcsNH1mrxFyPAuLKcclHiDCrr5zppzMnfDdOx6onkgIAZDe/Y6KJsMpDB0oepAypHP7
-	 bxuU7XlY8aUvv53OgTc5vcGrCxwlQW5otu3lAFuBTT6vvKXWMGHeKMsX5b7n+UeROEjlH
-	 X4IMjC1P9OYESo2Ym6pefETOgtjlH+IdZjiY1LWXX0q6tRCX0qt+PO98JE7ZiLGLhdi6x
-	 CRcx5/UlwLAb1djS8wMMaNEi/TINKuCQHBvJneGXvKiu2WCtEKZrO6BCh47C5wzJspfF8
-	 +4LszoH8p4q3yS30rWPqa827YDxOXdFeo1lvUUvohGj14Sg5Kt5O1+8veh52JIRghXw==
+	t=1797965932;
+	b=WqTYaXv5reHxO5qFzw1ljzUL3DUPbGSAXi7N4w4580qWbmkV4PEv9JDLIu4YZbsKLyCa
+	 yn+R+pPNTc6M5gmIzuzC1iiiPO4epTYC4bFicU1ZgHHksDBSSWY6m3TrRQ8KL7ddj7bJK
+	 +qF2J8wrHnUf+Grw9ApgWARtdUxqG06rgj1HliK7dz7DqPo4k8QpZmY2HbHzAOVgxULSj
+	 UhCV4EpjMgO+gqruh8oDA9TL81WZG9XHV80zGd/ZgYXSDt+a30nw1YJTXUircVcscYgRx
+	 KsvGcFq5sHs2cd55alqE+lSDqrzbtaISypLYFRCZraGZI11ulNmgTPBCKxf8YYOsJnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965821;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=LzdMerJuR8MfaZrjdAIQCIQH2augzSL6FIoUDMd2Io4=;
-	b=gErim/dv8ggzD8nmfw/u2UnxOsZKPrDWdly+Yg+/J2jsTINbutBLFh1jDr0wCxSopKd8
-	 67nk2OjIIfX7DwV9QJK+yUkLpD0qvKKN16AsbLl1/IuENK6GaiVaaXP4mUwqBoWKh413c
-	 HUwt/aoyAfmeEuf3U4nb8HX9AVA8LMbOFddo6jt+CqMLnBgQICS60nRbnuiqr7cEN2ytP
-	 RRXhW5lMxf78T8N7CVPqrNSXbbkpBmWEL4geAYEFqbdnFvSD6/sB9llmE75CgL7Cbol+Z
-	 Mv79Q1HpTG3ZMcKiHLEcQswaqVNYZwk3jShkby/G6rApVWUNK4mO3S+qWNsiI6QqInA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797965932;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=ib1/7idG23RCYgVuWTIcJ8zkf/UpMVzFy50opsZPra8=;
+	b=OTGscc9AMsPVu4+W+2B4wbq8twjJQzgi0axeYMEXUWUGSQKBEZMB1IKV5P85gj4qoUMn
+	 GtuJCpzIrWV5YCu2qY5bExyqNG6xOUl5ZLLwx2A8aqVjKNuAm4qZ54Y+TBGsYfQf88F3K
+	 nfDQW8qED1JqZZFTq0xBD6AA9gDE4PbsbOSerE9uA5CCuEE8VfhsdeSr/LvAUNBWvc1hh
+	 5ekmdcthWPIVhhpO5YHKrLWTAp8b0+Dxie70wVj3AUtonAvivL5cmv2oGf3PaDYxmzxkH
+	 6hThm6AT7M+QgrCXXsfrSB6bPIqMOn+gJCXZXoDWk/zT/kuORRmEZi20aQmEqy93Kbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QhYv9AlK;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E82D5606A31A;
-	Tue, 22 Dec 2026 18:56:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E82D5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o1QTfFaA;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E541606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:58:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E541606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QhYv9AlK
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 196DC152B;
-	Tue, 22 Dec 2026 10:56:56 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EA1A53F628;
-	Tue, 22 Dec 2026 10:56:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797965818; bh=PVlvRUTwJs6SK5jCuDH6kYgBW+MPkMsTkbywscqmbII=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=QhYv9AlKA8niPXhkvCgEG6lyJCPaxavYBXEAYqqST+RBSqjW9WiWENGPC/pswRBa7
-	 FAR+aVw2YWGmfiJ5oZZQQVx3OvC9S1x5QA6xASNqlRQNfeHUMJtA+3Ophs6pLA5qDF
-	 QvxzVZZIjrP2jc3Pyl2KGJDPgsnycGMK/NdqaGcE=
-Date: Tue, 22 Dec 2026 18:56:49 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Odin Bjerke <od.bjerke@gmail.com>
-Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Mark Brown <broonie@kernel.org>, Dave Martin <Dave.Martin@arm.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] arm64: probes: Reset BTYPE when simulating an
- instruction
-Message-ID: <ayrH3DEVrdq5HAlN@arm.com>
-References: <20261215104727.74721-1-od.bjerke@gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o1QTfFaA
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3bba05c1250so1474372a91.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:58:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797965931; x=1798570731; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ib1/7idG23RCYgVuWTIcJ8zkf/UpMVzFy50opsZPra8=;
+        b=o1QTfFaACUypejR5wT51C+ogxNGcY8IVSSWDje1+aXUh4OCrj7ea8OPGeUc26dFl8D
+         QtUbcA5Igaj72dix+yspR5iT7GW2jamSFdnTuomGyhOO/h6P1/yMjepZYMQ2eF9SGlG4
+         4lXqQ470/ec/3ZXeMvnouCjSgRJsve77V4UZ7g7slVBrTlY77hj8aKSr6pey/TL410FA
+         na8N9tCWtYStXNAH2HJKxny9A9fDxBYdUNG2GOB4su5PwxyBYJziypbiyL5bHwPYc2KS
+         JxIkpFAlc9acu+l0SrGtyTNtlnyn5XAZKMXDN63fdmNmg3nm9O/+xh/hui16txqSDwuH
+         pvHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797965931; x=1798570731;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ib1/7idG23RCYgVuWTIcJ8zkf/UpMVzFy50opsZPra8=;
+        b=zJlYk/Srp3D3zxkpS+mjcUUkmf4RiXGKwrzTut6ENrpmbZOdDCsAdsG5I9hyekg+N3
+         Vk2q0uCtFImSAD6Kd/XPn/h3eExG4FyzLd184i+NiZPFNGBWOQKtG086RCg3pB9AGGRQ
+         Ps6MKowGHhQP0bNUExkkRkjYPlPKz0bVWuuCyzx9fPl615OyRlvtKziYBmd0BaCcNK8E
+         EJxM/pw19IRKyIhYGlQti1NEjVh2D09L8+AbE0/KPeFDmhHcDEFfUJAtPhLwzjXfxn2L
+         YOgIExscN4UMteEanNUoGSEL9gz0xrk+jpqidKOXDRGaVSwaYotXE9lOJsHK9pb35b6+
+         ua9w==
+X-Forwarded-Encrypted: i=1; AL+hErHdXUhmWSENH66UUc5Zz5T8CXNdTRVHn72Zvl6mUdUDVAFEmY1XIPfiQrsOEHruWah1RadMCFiGyzFIJwo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAAJCAJew+NT8OQg6WBU3FbSogTggnaTVZN0tgvEHrK0yfoStf
+	02xMcm9rnh765uWoCeD3HrJx4Q8jX90XNQi3C194QC1wCKttxKfq2NhG+d/sitJzUUsnwrHyeoV
+	aHRSInZm+QyCtnRxd7dqZ0TvYSZ6/rxkY8A==
+X-Received: from pfbkt22.prod.google.com ([2002:a05:6a00:4bb6:b0:896:c545:14b])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:2784:b0:3b3:cde6:d8c8 with SMTP id 98e67ed59e1d1-3bbbb7daaa1mr2796248a91.46.1797965931350;
+ Tue, 22 Dec 2026 10:58:51 -0800 (PST)
+Date: Tue, 22 Dec 2026 18:58:47 +0000
+In-Reply-To: <20261222111803.35010-1-loy.christoph@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,37 +78,27 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215104727.74721-1-od.bjerke@gmail.com>
+Mime-Version: 1.0
+References: <20261222111803.35010-1-loy.christoph@gmail.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261222185847.321391-1-rathodpriyank@google.com>
+Subject: Re: [PATCH] PCI: hotplug: Assign bridge windows when rescanning
+ non-hotplug bridges
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Christoph Loy <loy.christoph@gmail.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 15, 2026 at 11:47:25AM +0100, Odin Bjerke wrote:
-> A simulated instruction leaves PSTATE.BTYPE unchanged. If it was
-> reached by an indirect branch and passes control to a guarded page at
-> an instruction that isn't a landing pad, the task gets SIGILL. For
-> example, a uprobe on an empty atexit() handler in a program built
-> without BTI kills it in exit() if libc is built with BTI.
-> 
-> Reset BTYPE where the simulate_*() handlers set the PC, as
-> arm64_skip_faulting_instruction() has done since commit 0537c4cd71e3
-> ("arm64: BTI: Reset BTYPE when skipping emulated instructions").
-> kprobes shares the handlers, but has no known trigger: with
-> CONFIG_ARM64_BTI_KERNEL, every indirect branch target is a BTI or
-> PACIxSP, which kprobes steps.
-> 
-> Fixes: 8ef8f360cf30 ("arm64: Basic Branch Target Identification support")
-> Cc: stable@vger.kernel.org
-> Link: https://lore.kernel.org/all/20261214184053.7427-1-od.bjerke@gmail.com/
-> Signed-off-by: Odin Bjerke <od.bjerke@gmail.com>
+Hey Christoph,
 
-The patch looks fine to me, matches the Arm ARM (BTYPE becomes 0b00 for
-everything simulated here other than BR and BLR).
++1 on all of Sashiko's findings.
 
-Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
+Note this also conflicts on pci/next after commit c72fca32f8d1 ("PCI:
+Add pci_bus_size_and_assign_resources()") updated
+acpiphp_native_scan_bridge(), and acpiphp_sanitize_bus(bus) in
+enable_slot() only walks &bus->devices rather than dev->subordinate if
+child BARs end up reset.
 
-(I guess if there are no other comments, Will should pick it up after
-holidays)
-
--- 
-Catalin
+Thanks,
+Priyank
