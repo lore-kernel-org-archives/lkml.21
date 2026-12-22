@@ -1,78 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.245
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797922622;
-	b=Hoc3Rphrc5YhNufLUYgJ70k6RJWVIvU2nwfzANn6z0diKyvjb/EV9WvKlvmu7IdxlFSg
-	 dYX10NDMsFlB29A0bigqzc8jQC2eWU3yojXYD7h8QRQFFo4O46ZoJjayibuhcZfigWUAk
-	 HbJEXUH7co3eyIBW5JIEg5QpWb7sLwzrt6k5raOqMw+984gvoMLPYDQD0qZQzhKZ3BHC8
-	 aA1snZyhhUl2ml3MlDGuc4BwfprA28oWKly8CcSIG/xgsRJAmbszrpYTyiDAL+YcxH34X
-	 vnDE0tykKKQzboTKwUSe0kEF4iwVj6mQYCcQrGDgmPazU84rPrmvYFikNVySYINSHYA==
+	t=1797922665;
+	b=oE+l2B9iIFsnU9ThuS21ihgzhwE9OVZ8/rTwONS1r0l02Wf4FnmiqUpBir0fgp4Df2Be
+	 UbeJxYWvdFDNl9w106KXGl2ToWSd9MB04vYQ1rv34pyWrZZd1wx0J0N/7Wxm84g1lHQHj
+	 CRl1lmLzm7vRTCKSovPgU0qP2yAgJ/DeaDG9255XVy79V6GKLHC/+F67Ft7EFyyQfcIWl
+	 eoC3pLK7ZoAfujM4/jnMGT6rawJz8hZb+yRe/wuvGvkNZqfD5Zgyh/FZQh+OmaVXrPDjG
+	 ZA3zE0KIAe4SYnGMz9HhxmzsPOLTvPfgMqhGxCcN3n0O9siJh/r6FaB03I970P1b0Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797922622;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=WrNDQ/0RbxlPArEcMovnGWUX0jZo/K50P7aTxMgILlI=;
-	b=zUJt82fqpp4kwLuYLJUBaS5N8QRZhrr7njB1+G0bgU/+nSCPMw9f1yrmxXRcxWvckGf4
-	 FtojokKrl0PO2XDb0uAf673VBVutAzw3jZ0BJ7u7/vg91O8PmxicyG64GLrwlvGnUUggd
-	 OPCvxCNk/nCJpgBHp/udWdm40BvHF5SP2eQS5ggK0FYVF1L8b4zoTu0JXrTzJBUuLr23e
-	 ZOKybciBE+IG2JMR2sK7CU2Ah4HBtqnPjWygW0MXlCCHVCAtt0fp/jNawI5KRuS8k5Nse
-	 kkTmVWgLfK6iMVB3fcRbpbFaLh6QS1RF9xzWeHZvrmCSTANdtkZP0leMEurZd9JHKHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797922665;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OotUAnZpXDgPF8d3a8rslcAoVWpuTlYZrm1/UCH1zBU=;
+	b=LbbREk1kIrIhkezad5GYYSf/to3uDGR5sVz1b6fJy0Q8wzXal7mrWayDpuWDAY7mhhSc
+	 24BC0Ofp7uLqB7zgKt7cYaFkSdvPZAiivDVnjgi3O/wKbbMfEyTwuXphV9noJQsHwch6q
+	 gYymqq9UUZavb98Ri6aeuXfu55GJbFRyDgqA0f8bm/RN+1LFHLvoRyONly8/NhaokpUQm
+	 m9baEUzF5o8Dgup+anPWqK3HpPcuARaerokAjfPbNnqg9ATjY2FNs+27MTlyl5D0LB8tC
+	 YsVouClS6fxrMzN8IJiW1T8qNA3aVWPl2W7VhwQsXWpDFo0bY2E1LGBJH6+g4dFPzlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="rryt3di/";
-	arc=none smtp.remote-ip=203.205.221.245
-Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1109E606A31A;
-	Tue, 22 Dec 2026 06:56:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1109E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=rryt3di/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797922612; bh=WrNDQ/0RbxlPArEcMovnGWUX0jZo/K50P7aTxMgILlI=;
-	h=From:To:Cc:Subject:Date;
-	b=rryt3di/SF3igQdlQ7zJLTrMNMC2WMxx43lfvtY9oX4jxMxsDPoKqtURZcp6wYZTT
-	 17iV4U25NN4acCaNdOpnl/h+D0u5F8oOy08ycS6uTXVdW4xzgzNYns7+r7ql9j6Kwj
-	 cgvBLn3GL5nwwFxK7CY3q3BLfx6f4m0aVmHA1pdg=
-Received: from tom-RLEFG-XX.. ([219.143.23.94])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id E31B06B2; Tue, 22 Dec 2026 14:56:49 +0800
-X-QQ-mid: xmsmtpt1797922609te3d4hhag
-Message-ID: <tencent_AC1AB2DD6441651A3BCC3FE70422381A4608@qq.com>
-X-QQ-XMAILINFO: OVFdYp27KdlJL/PxbpW93z1qd+UadhSQ6dxJ7gqJKv0g0YOUt+c203IEcA9QE5
-	 MnxaT65o+y4KUYvwm/vDUvxhupEfyo9LpSCdpYMtebK7wqjye9v5MWxmzN5XoSVccJUVFle50XTC
-	 Xtt7IR9tT48GG7Az3K1bi/E5TXVDSEolQ4mfICL2ReV1BQKCsrItrdMlQp4D842UT8R5njbLYYzt
-	 K0fR2ugN9ekEjZBfWifLIBtAVU5bwrFgUT1oB17twalWFGL+zbl0HBKu2sng01Fk3qPxICddLW0Z
-	 5RRdHGANDmhkj/FrXWHfMvFUvoJE9Dxv1JrdMz4sJK1umiucXTj9/vwOixP5/m3zXISopnL1Wjc4
-	 2lQyqg6XIB5+LQlsFpdqMaFUsTB6gMFRtCXRXJStWUyqZmz2YT1RjxJe/6W5PI/h22513cpzx5NY
-	 Mm8knfkdfPqoPPtMVW0vM+8IO/BxsmzkwRg80ZM45akIYcPfe3W/OIM7zpcvuM/1y+xoo2UxAdHb
-	 b9wRgezCQXa432M+mxFUNtpfC2eVyQjfrAD9T14wQ4GbP2E55z+nY4QBCAB7htGv/Y+ULmH/ej9N
-	 JSblBiWvHz0eZBKkGIpeL/TnOxziF9W9zYDKZpkbZHXc8Pa1OgH0ioQlHOyyLeeT6SF8PZHxkvZC
-	 gieeiEJZKxjdEm4gsFq7JgUWvyuKFfK5asvgLBxY3MZOK/iWP+stRu4OSY1GfHxxN+O0jhdSBqp0
-	 y5KnR2BCUrYRZyy/iuIrt/zEYr9cMhs6XDQdUZwGhWtHCq4H7EyUC4xHAJNpTS+n4ECQ5ZcYP4xe
-	 z1Hh9iX5T2v3PVbgpG2oN5ozea6prETVWyYZ/0QbidLZOPgDq/Z2EY2c2EI2hAPGLeBMIXn7uLAX
-	 BmaRJW650kkJ7MN8ThnNX13XHxBIzYUZCIgUpdThQRV437DJHRYjuuOsByfneDSDm4hiGj0mnEoz
-	 qeWjISHB8CHmAxhkCV4PnuzO/3DGWAZk6anBN0WGS1SK4uW551BhCZuXDKskpb38rfS4t5JBF6eE
-	 m4OWBnSkBbSzaKHgB00HlgHEgQ8Ad94KHD7ZIvD0LOgtYxzeL9QPz+onl2M2JDISPind1hlofzWo
-	 y7JE3to2f/kQQCB69p649LtDWT6gFavORHFtFi2josuSMern4jLcuFUlkXprVwC66REFAji6QlXh
-	 h5+rJzK0eGaEUJeIrsqrXChygW
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Dave Tian <3474749622@qq.com>
-To: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>
-Cc: Mark Brown <broonie@kernel.org>,
-	linux-sound@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE286606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:57:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE286606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: fa3418a2fdd411f19a56ed5b684f684d-20261222
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:7efdca60-e33c-416b-926e-3ee1acb967ac,IP:0,U
+	RL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:25
+X-CID-META: VersionHash:7db8b62,CLOUDID:246d4d0dbf39dbc225c859700a5c3baf,BulkI
+	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:5,IP
+	:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,
+	LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: fa3418a2fdd411f19a56ed5b684f684d-20261222
+X-User: yanglinlin@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <yanglinlin@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1942485870; Tue, 22 Dec 2026 14:57:39 +0800
+From: Linlin Yang <yanglinlin@kylinos.cn>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Simona Vetter <simona@ffwll.ch>,
+	David Airlie <airlied@gmail.com>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Jerry Han <hanxu5@huaqin.corp-partner.google.com>,
+	Douglas Anderson <dianders@chromium.org>,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
-	Dave Tian <3474749622@qq.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ALSA: usb-audio: us144mkii: Verify interface 0 driver on probe
-Date: Tue, 22 Dec 2026 14:56:36 +0800
-X-OQ-MSGID: <20261222065636.217132-1-3474749622@qq.com>
-X-Mailer: git-send-email 2.34.1
+	Linlin Yang <yanglinlin@kylinos.cn>
+Subject: [PATCH 0/4] drm/panel: Use mipi_dsi_*_multi() in four panel drivers
+Date: Tue, 22 Dec 2026 14:57:17 +0800
+Message-Id: <20261222065721.401338-1-yanglinlin@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,78 +78,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In tascam_probe(), when probing interface 1, the driver looks up
-interface 0 via usb_ifnum_to_if() and fetches its private data with
-usb_get_intfdata(intf_zero) without verifying that interface 0 is
-actually bound to tascam_alsa_driver.
+This series converts four panel drivers to the MIPI DSI multi-context
+helpers, as suggested in Documentation/gpu/todo.rst.
 
-If interface 0 was bound to another driver (for example, snd-usb-audio
-with a struct snd_usb_audio * as intfdata), tascam_probe() treats that
-pointer as struct tascam_card * and writes tascam->iface1 = intf,
-corrupting chip->card (at the same offset in struct snd_usb_audio) with
-a struct usb_interface pointer. On disconnect, usb_audio_disconnect()
-passes this corrupted pointer to snd_card_disconnect(), triggering a
-spinlock bad magic error and a KASAN slab-out-of-bounds read:
+The deprecated calls converted per driver:
 
-  BUG: spinlock bad magic on CPU#2, kworker/2:1/28689
-  BUG: KASAN: slab-out-of-bounds in spin_bug+0x17d/0x1d0
-  Read of size 4 at addr ffff8880167e1920 by task kworker/2:1/28689
-  Call Trace:
-   spin_bug+0x17d/0x1d0
-   do_raw_spin_lock+0x1f7/0x270
-   snd_card_disconnect.part.0+0x24/0x540
-   usb_audio_disconnect+0x1e3/0x2a0
-   usb_unbind_interface+0x197/0x860
+  innolux-p079zca      4 (set_display_off, enter/exit_sleep_mode,
+                          set_display_on)
+  boe-himax8279d      7 (write_buffer init table, set_display_off,
+                          enter/exit_sleep_mode, set_display_on)
+  khadas-ts050        10 (dcs_write init commands, exit_sleep_mode,
+                          set_tear_on, set_display_on)
+  samsung-s6e63j0x03   9 (write_buffer wrapper, set_display_off,
+                          enter/exit_sleep_mode, set_column_address,
+                          set_page_address, set_display_brightness,
+                          set_tear_on, set_display_on)
 
-Fix this by verifying that intf_zero->dev.driver matches
-&tascam_alsa_driver.driver and that its intfdata is non-NULL before
-storing it on interface 1.
+Each patch preserves the command sequences and transaction
+boundaries of the original code. The error handling follows the
+accum_err model: the first failed command stops subsequent
+transfers and its error is propagated through the existing cleanup
+paths, instead of checking each return value separately. Where the
+original code attempted a second command after the first one
+failed, accum_err is cleared between the commands to preserve that
+behavior.
 
-Fixes: dee1bcf28a3d ("ALSA: usb-audio: Add initial driver for TASCAM US-144MKII")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dave Tian <3474749622@qq.com>
----
- sound/usb/usx2y/us144mkii.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+The innolux-p079zca unprepare() path now always completes its
+power-off sequence instead of returning early when ENTER_SLEEP_MODE
+fails; the per-patch commit messages describe this in detail.
 
-This issue was found via Intel PT coverage-guided Syzkaller fuzzing.
-The fix and this changelog were drafted with an AI coding assistant; I
-reviewed the analysis and code change before sending. Compile-tested
-only (sound/usb/usx2y/us144mkii.o).
+The _multi helpers log command failures, so the per-call dev_err()
+messages are dropped.
 
-diff --git a/sound/usb/usx2y/us144mkii.c b/sound/usb/usx2y/us144mkii.c
-index 58ef23146..36f94bdc3 100644
---- a/sound/usb/usx2y/us144mkii.c
-+++ b/sound/usb/usx2y/us144mkii.c
-@@ -29,6 +29,8 @@ static char *id[SNDRV_CARDS] = SNDRV_DEFAULT_STR;
- static bool enable[SNDRV_CARDS] = { 1, [1 ...(SNDRV_CARDS - 1)] = 0 };
- static int dev_idx;
- 
-+static struct usb_driver tascam_alsa_driver;
-+
- static int tascam_probe(struct usb_interface *intf,
- 			const struct usb_device_id *usb_id);
- static void tascam_disconnect(struct usb_interface *intf);
-@@ -422,13 +424,14 @@ static int tascam_probe(struct usb_interface *intf,
- 	if (intf->cur_altsetting->desc.bInterfaceNumber == 1) {
- 		struct usb_interface *intf_zero = usb_ifnum_to_if(dev, 0);
- 
--		if (!intf_zero)
-+		if (!intf_zero ||
-+		    intf_zero->dev.driver != &tascam_alsa_driver.driver)
- 			return -ENODEV;
- 		tascam = usb_get_intfdata(intf_zero);
--		if (tascam) {
--			usb_set_intfdata(intf, tascam);
--			tascam->iface1 = intf;
--		}
-+		if (!tascam)
-+			return -ENODEV;
-+		usb_set_intfdata(intf, tascam);
-+		tascam->iface1 = intf;
- 		return 0; /* Let the core handle this interface */
- 	}
- 
+None of the four panels has been tested on hardware.
+
+Build tested with W=1 on arm64; checkpatch reports no errors or
+warnings for all patches.
+
+Linlin Yang (4):
+  drm/panel: innolux-p079zca: Use mipi_dsi_*_multi() functions
+  drm/panel: boe-himax8279d: Use mipi_dsi_*_multi() functions
+  drm/panel: khadas-ts050: Use mipi_dsi_*_multi() functions
+  drm/panel: samsung-s6e63j0x03: Use mipi_dsi_*_multi() functions
+
+ drivers/gpu/drm/panel/panel-boe-himax8279d.c  |  80 +++----
+ drivers/gpu/drm/panel/panel-innolux-p079zca.c |  36 ++--
+ drivers/gpu/drm/panel/panel-khadas-ts050.c    |  65 +++---
+ .../gpu/drm/panel/panel-samsung-s6e63j0x03.c  | 198 +++++++-----------
+ 4 files changed, 144 insertions(+), 235 deletions(-)
+
+
+base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
 -- 
-2.34.1
+2.25.1
 
