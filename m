@@ -1,199 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=3.74.81.189
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797980645;
-	b=RDdZqU61TS4Y1CCwyNlPU3bXfw5ctE+SAwS/9QcY0kGlphyTnVl9BWBgEivevSlJc0D/
-	 MEBFvKti+mUmdHKmnKn7aF90M+nljjRl8mG0Q7XwfYdL14teyBvNezivHpvfFzVAzRt9X
-	 xqy+WRYFE1wYQHr1d7+VDTxB3txxRS4uyz+krOxngQPq1Z8txw7x+038RkJifnDoQ/iPq
-	 cwI9KnVH74PmZnHLSwv9R/J4wVPiA+xWAXpel7of7/J6KdgME4KVBG0ILyShnbTKjT63q
-	 Zwgn684JuXlX4JwZamjrhaXwRnMoJWqV9oOSDl7X6KdMtV31ecGwcUImCrhZz8A+raw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797980645;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797980686;
+	b=HtDei122Z5s4dWInCOTnaKb0a/LsIZgIYqCyLWirZjoOxSE5porzy/LhSzRiL7tY87jl
+	 gd/zFuwF5Oq2oTulZr0W0+9LLNYLLFDV+VkBEiWSpbPVOWlYt7/v56H7fhtSDeIGi9lIm
+	 GgpaCCRYPiUZwRRoqqYQSDGkm2YtWKOwXeO0O9QHnzU/FyndCs2hR+OX/aI4AzrqaPEWL
+	 p+u24L94DhDW6Ahdak4xVT53cwGPikTCvOvydenAX47dOyCxOgrh784CzAQfF4kDz3dii
+	 00UFoBrwKVqLSXTbF+GPIZ7z0JlGLRPdlEfKbBbVPSZN9IjEbJIeNfc8ojjPR9ohzDw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797980686;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=KMxgXD9vfCox8kyySrt4lyHHnn7D5oDqQh0z/KkvLKs=;
-	b=prG0MrIm67+mvw5qzAvObdXAcdUaIKUUiyACY3SI0EIrMtZYVdkcX3og6KrsPYc5Oq7/
-	 83iSAcn81jYek5WutHksDHVP7kNhZeOEECnovGMDXxRJABbtWQ2nvB0ln0E2Jyj9PpDkF
-	 K8rdu1UZOcLoZZrICdOD60ou4itAHJ5maPvWKKwktXK+IZJDj2SVWvQWz2VFmCAvhOJ1h
-	 VXjfvx6HLkeh2EoIsWyhG3EzytfaALDcXqmPruQzyThk4Pw1AuqzMY3Wo7GOXf7Hs28sG
-	 a0zgxakcivBJ0rT4RzL3uhCRu9nKG2ynds+y+pMDXFFjtEm9SgUZIlX+FqzMuqz9HWA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.de;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=UGFBg7AB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=3.74.81.189
-Received: from fra-out-004.esa.eu-central-1.outbound.mail-perimeter.amazon.com (fra-out-004.esa.eu-central-1.outbound.mail-perimeter.amazon.com [3.74.81.189])
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Date:
+	 Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BEi8G0+aC7Xwisj8wWAMkYulXk7kldU23uwneGFExWU=;
+	b=GaFIeZFjH1xaIbwUv09mh04lcoixk0Ur8bq8tMDr39Fffl3NGtdp/kKU5a5H5zZOn6cY
+	 tFBTTONl9CxbpJ53wciKwe4bSRp5YOgAp/9VRGxZDaRAf7HxYNoM15A6Ddf+KdyQ8UFLT
+	 q40YJFlqPMU7OSlVF5G+s3PdqO1/aUi+ZxAlQINVlq5KKsUWbupdP/glxfQ0AmFnsO/A/
+	 ETfKFiRNwyR47CjTm4sgl+nx9n+6gqPiF5fYuCBFhK3BFVjIhS+qVNnoXS2Hp/ag0p/Fm
+	 Ivt2FKfZoPO346YKlJsNvxpBxPJlKa0VJWnjcOaiouxhCO76bwWQhCh4hTbpnTuSAhQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="PtCnIxY/";
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D68606A333;
-	Tue, 22 Dec 2026 23:03:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63D68606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCCA8606A31A;
+	Tue, 22 Dec 2026 23:04:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCCA8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=UGFBg7AB
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PtCnIxY/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1797980639; x=1829516639;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-id:content-transfer-encoding:
-   mime-version;
-  bh=KMxgXD9vfCox8kyySrt4lyHHnn7D5oDqQh0z/KkvLKs=;
-  b=UGFBg7ABGdYUMUEiRrJogE91Z+iIUeJMxFdpSHnBgpPKqLyHIVbwJu/k
-   YEx9kshb442c3XS/rjZCPRyWcye+lIPOpFEmiYqyC36VbzJIXvdeVeqj6
-   oyePoiOtNMZ8yrsuk+FvLJIdiGc4YD3ekK+FeQYv0xv1G6nu1gjFDdI/9
-   1Ryy6r0SD4nGXEECpMWwx/xiDF80OXjwilMerJSUIBvntjY4ta2XYgeQT
-   qg4gLqND0IE6QXnCG3moVov5Kox4GTnfVi1P+TPQBDvHUX3gxkQzfLg3r
-   1koeO+rmh+o/i9CqHDcQZwRyRDwTx+mTfHR78NaSyQc1jL/XzRawmgc/A
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797980680; x=1829516680;
+  h=from:to:cc:date:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=BEi8G0+aC7Xwisj8wWAMkYulXk7kldU23uwneGFExWU=;
+  b=PtCnIxY/ab12jP+d5iBnVj/bS/w3jtdVW2njVz+BS6b5zmf8fH7itPkN
+   5hWVECLyQQC95oExiRWJ5Bu/ZWjOTfkK7I8Q35K4gvLJ1I56wlCv6vpTt
+   RMij3lSghv7eCJBfLUS8gG1U2ahXCFzhEi3Lx83mpmXLr2SyL3A38ATdp
+   rOJ/MdHHA0LN/iDiyFw8xRAmq3yDcQiu72mI7aQmdjAP3SAWfIBAT97ny
+   /XPTU+H94qDnevohapwQ5uDKAEz3m5RthCkYn35V6BHf/00Vph8qu92hu
+   LKabePxN5sXp4FjoDUxHXCQI6VNA2UyxTI+NUu1TRKyqVblly7wTYkYd2
    w==;
-X-CSE-ConnectionGUID: s0cViV35S36xjSoecPB0HQ==
-X-CSE-MsgGUID: npy/s3iCTuaA2YsRq2SOzw==
-X-IronPort-AV: E=Sophos;i="6.29,121,1794873600"; 
-   d="scan'208";a="25136285"
-Received: from ip-10-6-3-216.eu-central-1.compute.internal (HELO smtpout.naws.eu-central-1.prod.farcaster.email.amazon.dev) ([10.6.3.216])
-  by internal-fra-out-004.esa.eu-central-1.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 23:03:55 +0000
-Received: from EX19MTAEUA001.ant.amazon.com [54.240.197.233:29167]
- by smtpin.naws.eu-central-1.prod.farcaster.email.amazon.dev [10.0.28.237:2525] with esmtp (Farcaster)
- id df7f8303-bcb5-499f-879c-6f4d9f17897d; Tue, 22 Dec 2026 23:03:54 +0000 (UTC)
-X-Farcaster-Flow-ID: df7f8303-bcb5-499f-879c-6f4d9f17897d
-Received: from EX19EXOEUC002.ant.amazon.com (10.252.51.145) by
- EX19MTAEUA001.ant.amazon.com (10.252.50.192) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 22 Dec 2026 23:03:54 +0000
-Received: from FR6P281CU001.outbound.protection.outlook.com (10.252.50.44) by
- EX19EXOEUC002.ant.amazon.com (10.252.51.145) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57
- via Frontend Transport; Tue, 22 Dec 2026 23:03:54 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=x8Ufh/XaXoFctPgB3i6bkkdir6YfFcBCAp1cSyi7EFrXeXlHAdOSnY+1PDL1wU3+GLW4TJCDqZ/BF+mk828g7VRC3lVPVwVloByyK3g7VnqsgYztcdnMwTrJgVjQ2g+pBsbcErh51iiuMkm70pBNBgOpxnDArzENi5WjreTTNNvl1zeMTptl3xQAKQg6X+xkww1UIzq2/3iUwF1fdYERAGt7gKIY1DRlwzJezPIGyIzGQbqFDp+90qFgmIsUuzBbxz9EWMI7RY/C6x9N0fhzBJkbOdH86xJOAR1qhI82TdrY2eb/d8dKdC7ubnOnnheK5y9y/Vph2+5+lbC5Y1fd1g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KMxgXD9vfCox8kyySrt4lyHHnn7D5oDqQh0z/KkvLKs=;
- b=Ub20tGz2JO8beNo1bEAaGBZJ51V75k2zj+qdHCCIleuB9TgAPCmKyXcSGX6YwYFB1SsshFV0+PzjUCxQTBS+aXfCCFWm8GuNSQ6Adpd4hPgbphPKWYv8H08kM8XFQKqr+wjmsuU3BItVoZI0lDDI3k+L75IyOt2zHWnv52SjalfNJtL7eVc6GujsdTQcw24RxvSB40MkiHpe3veXtxm80KJcyY7ICzwQ/az+BDoCBLah+lR4mNTpRmjXXZTSG08pE2C8MHX0lWL5dlWa4By3E488MBd65N/Z1VyLQYCRQzGciJaoFkOVWEzcozgqPXzB3tCpCqVZKJpNhB33q/hNdw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amazon.de; dmarc=pass action=none header.from=amazon.de;
- dkim=pass header.d=amazon.de; arc=none
-Received: from FRVP281MB744463.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:20d::13) by FRVP281MB228547.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:20f::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 23:03:52 +0000
-Received: from FRVP281MB744463.DEUP281.PROD.OUTLOOK.COM
- ([fe80::7b1c:7a5d:c405:6c4d]) by FRVP281MB744463.DEUP281.PROD.OUTLOOK.COM
- ([fe80::7b1c:7a5d:c405:6c4d%6]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
- 23:03:52 +0000
-From: "Graf (AWS), Alexander" <graf@amazon.de>
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-CC: "Wise, Jasper" <jaspwise@amazon.co.uk>, "mst@redhat.com" <mst@redhat.com>,
-	"jasowangio@gmail.com" <jasowangio@gmail.com>, "eperezma@redhat.com"
-	<eperezma@redhat.com>, "xuanzhuo@linux.alibaba.com"
-	<xuanzhuo@linux.alibaba.com>, "virtualization@lists.linux.dev"
-	<virtualization@lists.linux.dev>, "nh-open-source@amazon.com"
-	<nh-open-source@amazon.com>, "stefanha@redhat.com" <stefanha@redhat.com>,
-	"pbonzini@redhat.com" <pbonzini@redhat.com>, "parav@nvidia.com"
-	<parav@nvidia.com>, "pasic@linux.ibm.com" <pasic@linux.ibm.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"airlied@redhat.com" <airlied@redhat.com>, "kraxel@redhat.com"
-	<kraxel@redhat.com>, "dmitry.osipenko@collabora.com"
-	<dmitry.osipenko@collabora.com>, "gurchetansingh@chromium.org"
-	<gurchetansingh@chromium.org>, "olvaffe@gmail.com" <olvaffe@gmail.com>,
-	"maarten.lankhorst@linux.intel.com" <maarten.lankhorst@linux.intel.com>,
-	"mripard@kernel.org" <mripard@kernel.org>, "tzimmermann@suse.de"
-	<tzimmermann@suse.de>, "simona@ffwll.ch" <simona@ffwll.ch>,
-	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
-	"axboe@kernel.dk" <axboe@kernel.dk>, "linux-block@vger.kernel.org"
-	<linux-block@vger.kernel.org>, "pankaj.gupta.linux@gmail.com"
-	<pankaj.gupta.linux@gmail.com>, "nvdimm@lists.linux.dev"
-	<nvdimm@lists.linux.dev>, "rusty@rustcorp.com.au" <rusty@rustcorp.com.au>
-Subject: Re: [PATCH v3 00/14] virtio: support devices that own their virtqueue
- memory
-Thread-Topic: [PATCH v3 00/14] virtio: support devices that own their
- virtqueue memory
-Thread-Index: AQHdkmi2ycpXsvSUHUKkYYHy6bbSFQ==
-Date: Tue, 22 Dec 2026 23:03:52 +0000
-Message-ID: <40be8809-4248-43ce-8a88-2a5395baa8fb@amazon.de>
-References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
- <OS3PR01MB10251716E797CDB6D391C33DFE75C2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
- <2cfc89b9-a1cb-415e-9c0a-914fa142f081@amazon.com>
- <OS3PR01MB102519DDDA4F1757086445F91E75B2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
- <21826db3-e3a8-4fe6-bc87-a6b336f7bd25@amazon.de>
- <OS3PR01MB1025187B814F1FDDAF5D696EDE758A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-In-Reply-To: <OS3PR01MB1025187B814F1FDDAF5D696EDE758A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amazon.de;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: FRVP281MB744463:EE_|FRVP281MB228547:EE_
-x-ms-office365-filtering-correlation-id: af34c693-bd42-4b34-b1df-08df607fd8ba
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|7416014|366016|376014|23010399003|1800799024|10067099003|13003099007|6133799003|261026121527099003|261102123227099003|261021121427099003|261022113327099003|261028144727099003|261022105027099003|261021135927099003|261009223027099003|261022075727099003|261026140227099003|4143699003|5023799004|56012099006|11063799006|38070700021|18002099003|22082099003;
-x-microsoft-antispam-message-info: Puuh5oqn6YOsqtac0hox4aL3fjJWIUGKXuCbD/d6ORD9SQVXpqjljYweqt77a049FSEmqdot9jcrgLiPy4YlxiyfEAY3wm3MtMp9+XD2V3Iqy/btVJ0sD3mW8OG4IU8GnIrlhBv0YQ96j9G3vFT20VXDC4Xk5fBptqQmytQvdt+mdcQ34u3vVs8J0yW1G5BKD58Lq4ZDFFGXE5GWw/OAmbbo5WS9u25wSP89baznnm9trRsesleowqrj6VNLrLvn89QO3QCTY3mH8upYQEEmBg5j29u3/5nv8pZQmy+D0Qxkh2TO1H583rk2zAPbD+XTSZmV8Kh07IgT6SQAalsodKnEcOjWM4oZMjotU0s990ro+qQbCMDsmBYUkSefRa+ynH1A+MxLM17CgB98LrxDPQgxrRh43lI+15RZUf2nR9smRpi43MFx8T5NaFd3WsU71j5VUT0U3HO18Geb7EAqu1meLGHtnSid4Rm3WECxXIZLyYdfdFP7qmJzI4b4mK8xdvTj4UCS9IVMIhCwRxr02OwNuK/FzyOJzuww1NTUlCBqzRiL+n7gBolaUjmqZqo2tgCk1dNXqdq5HNrbY0iMUmEz9yDTOVAULNz5wuUYAYbpKc9nEUZ4KB6knl1mK4j40jQas2TpWUcsaZuyuL23Ufrom0KSD1JNj8ajpbLOZB4=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:FRVP281MB744463.DEUP281.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(366016)(376014)(23010399003)(1800799024)(10067099003)(13003099007)(6133799003)(261026121527099003)(261102123227099003)(261021121427099003)(261022113327099003)(261028144727099003)(261022105027099003)(261021135927099003)(261009223027099003)(261022075727099003)(261026140227099003)(4143699003)(5023799004)(56012099006)(11063799006)(38070700021)(18002099003)(22082099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?a3hZNmxhMWY4THB3TDBOWnFPNW4vV2lDcy9oeERhemZRUjJlUzB6b3BiNzZp?=
- =?utf-8?B?UnE2ODluOG9jakNnVXJmMSt4QVNTRmIxMlpVSWMxb2IxazR3WWtkTGxNMHp6?=
- =?utf-8?B?Zi9DV3lWZlpSZ0NqcFVodzlFOWNyT0hOdTFobk5yZis2UE4wbFViUlg2Vzdr?=
- =?utf-8?B?K01DaTlmN2hPZDF0bEFYd1VCNDduSmxGaWpWK1JTRlErSkdGZDhBMWE4NEQx?=
- =?utf-8?B?VHNSeThrVVByQjhXWUtDVm5lNlNQbFVEeWRQUXJXUGhtckJ4bnpvazQ0Vm0z?=
- =?utf-8?B?dzIrRmpraXVuc1BEcGpmc1pjOW80S0hHdHp2Y2o2cG5JTkdiT2V4Zi9qWkN3?=
- =?utf-8?B?WnRvWlBFQ0FIQ1BHVGgyaVpQOUVaQUllV3pHQk50WGJHRHUzWUJaK0FxUGFQ?=
- =?utf-8?B?cE1IL2Vab0VNVGdDQVkvYnhEOEJHR2sydnR1WWIvSHNvNW80bm1oMUxmRm9l?=
- =?utf-8?B?NWdpb0NGU0liVjZGTmsxOWdIR3lCb2hBSDFnUlZ2L2xucWxJTjNhMS9wUFA1?=
- =?utf-8?B?TG1ZbXlqQWtub2xKck5MdUJobGswMFR3eW9KWTFjSC9jMHI0YU82MUF0a212?=
- =?utf-8?B?TllVd2JDTW8rUHdDUTJVbUk2V21YbFdOaDlrTWJtaG1qVDRWWGprdHRpMnlG?=
- =?utf-8?B?VUU0ZkRQQk1YbWZ0b0Q3U2cybzBkdDRpMSthcVFwYmcrWnZESWtRVytHNWMx?=
- =?utf-8?B?OWl6ZFhqMzVpVk83VVZRQVBBUkFaaHFKVVlHYk5HUHFjbC9qZFYvbFJBR0JD?=
- =?utf-8?B?VkxJTDloOTlCUTBvT1RwMUVLY25oV1JtQTRlNFEzbW5SZW9TR21iaE1WOTkz?=
- =?utf-8?B?MVZJOW5YQVRSY0t0U0pnM3Ryd1g1Z3J2bVAvRTdHVExaTEh4Y2VaQ3JoaVUv?=
- =?utf-8?B?MWVrVGk3ZUhDbyt4aE5maXNlVy84TmFwRDZoUTNmWkdVOHBmSm1sWCtZNVJi?=
- =?utf-8?B?M2d2dzVXWCtsTys2QnJEVGMxNEIzRTk1ZU5Xck9mSUVaV2FJRDZIN2JRMGtr?=
- =?utf-8?B?NFgwbEF2TGRvcG9Vbk52ZmtOeHlRR3RmRVNmcjgrRGxsQjM2MzVpck95Uzlp?=
- =?utf-8?B?dUsvU29zM1Zlb2xQTlNDbytlZVFDOGhyYnpTVDlVMEJUZk5STElqZEJvNlRl?=
- =?utf-8?B?eWpFQ1doZThzdFV0SWZocWZEVVRGeWo2LzhYVVo0eFRZRGNnV09hMkhVL3cv?=
- =?utf-8?B?RmViR0dHYzd2WHF4eE0vUTNTOTJUQXdHNFIzLzBMaW9JTlRqbTRQMDQ1V1Vk?=
- =?utf-8?B?Nk9tNzlmS3hhaC9FeEtnMW9PdE1udDIvK2IraVEwWmJXWGEzeFROZmYyS0ov?=
- =?utf-8?B?UlpoOXcyV0RadEpXYWRxOGxpWmFmNDY1VnFkMS9ZTDgzYm1uSVc4b2U4cXps?=
- =?utf-8?B?L0VLdUdPVzdnQlU3VGxoTlJycENUbGMyZDIvUFB1WE1nUEdlZnBNRTdrbFha?=
- =?utf-8?B?VllyMTdsdm82RjJKcTZyZGJXMVRIZHJVS25xUkRQNVRIRTl1WUpVWWVtMGdD?=
- =?utf-8?B?UDdNSFNtZVk4anZsNko4OEhEN0lxM3g3MGxBMCtTd2JzVXB4MnBxS3N4NXEz?=
- =?utf-8?B?ek5xL0E0NXZkQ3JKZDhzNnF4c2ZtNFhGOHhUUHZtbmYvQytvQS9vL095eFhK?=
- =?utf-8?B?Y2NKQmh2d3dhSGpkTUFQSGVYdytEa3ROeFdya0JacjUxV3lzT2dzamNvOWVQ?=
- =?utf-8?B?UUMxaE5GUTNPcmJwZ0h2RDJ3NHFvbUFyNGwyU3N5d1ZvTVV5aXdSNE8yZ0s1?=
- =?utf-8?B?V0g3ME5UZndqc2cxREhzWDJVSWRFenRUdCtwaEtQVWNDMXlnSGFFMkVsMHZa?=
- =?utf-8?B?b0tvRVQxUG4wVk5Yby81aWJheUVIWVQ5bnMwTmk1cWE3MjBuekliMStiN0Rs?=
- =?utf-8?B?NTRyeFFXb2pNMEZZeTQva25SNk1UOXQ5ZDBxN1NldUVieUJVTU9JNUJGbFNR?=
- =?utf-8?B?RWN5WjRjaFNwSkp5dDhKRkxsU1RQVUVNekpHQXU0UGUya0tsa2tvQTVIMDBy?=
- =?utf-8?B?TEpCci9WRjI3VTRsVGxRMGhHcmN0RndUQ2dBWlVpT0tQWjdKY3pWSnNKRXNs?=
- =?utf-8?B?NTJBSkhWNWJ3UUgvVk5rUlFnNmdGTC9Eem02Zmt1aytLRnZqcGNkV2dZV3ZM?=
- =?utf-8?B?Nmk2N294UU9Ta2xEN3U1UjV4OHRidk1tQ21UcGE4MXB4UDlWZmdCZjN4ek1H?=
- =?utf-8?B?ZEpnT0lXT0VjTWJkYmVSZWF3MU1yUVo5YUlnTk85OXUvZE1VMkVqSFVJK25t?=
- =?utf-8?B?blVqcDEyMS90SzhDM3lUeTdFeHU2NWloZGpRT09Zc05CUDFuS0R1a293T2VH?=
- =?utf-8?Q?DjHLq7mHzLPhTOz40r?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <3B8FF9DDC73025469EB6C4CE7AA8A854@DEUP281.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: base64
+X-CSE-ConnectionGUID: pAq7N8E/QhKGq8G0co59oQ==
+X-CSE-MsgGUID: 4G24WYGORVeqHg76Z4aihw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6701135"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="6701135"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 15:04:37 -0800
+X-CSE-ConnectionGUID: J4Ubfl6QSCayMCaBQkmKcQ==
+X-CSE-MsgGUID: wjy+YrX+QMWWYj0aJ1VT7Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="19040681"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.138])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 15:04:34 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, PDx86 <platform-driver-x86@vger.kernel.org>, Hans de Goede <hansg@kernel.org>, Andy Shevchenko <andy@kernel.org>
+Date: Wed, 23 Dec 2026 00:53:41 +0200
+Subject: [GIT PULL] platform-drivers-x86 for v7.5-1
+Message-ID: <pdx86-pr-20261223005341-730918882@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -203,198 +76,646 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: RRWrnjYYcQkxYSRM+XT2jtfnVzZABDkuzUjVxxRjbdaEI0B07cCk2840Q4tSTo7+FTW2if71TtHR+P0sp8vUgJyGd6WzY99qP3LSBj8MEX5AvuGUnnfjOabn6ezDhGCxKFC/mmRY3Cyz6D3X9lOMj97bzEI5cKEMjELoDeXHLAIx7W12YpkWCFMz4xnercx6p3NDR/7E12A4gXc6JMWxtUmT2vpWnkr0W1GARR6LNalxuHXfrUc6avyNeFwq/exI3cvZ8WNSg+rrez5ICn+pOwie6VDnXZzJKbpVMBsyL6trHJz3if7ZjOUmhb4UQBUkZYcEEduBaY5nEhtzNbBzZw==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: FRVP281MB744463.DEUP281.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: af34c693-bd42-4b34-b1df-08df607fd8ba
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 23:03:52.2835
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 5280104a-472d-4538-9ccf-1e1d0efe8b1b
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: S5ATg3MVjaWd2oVo+4uTs0tX8/xQ2QNH3xtj5+XFhCCUEs1xfQ8MNe8H1j9jeLv4
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FRVP281MB228547
-X-OriginatorOrg: amazon.de
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-DQpPbiAyMi4xMi4yNiAxNjo0NiwgSmlhbWluZyBGYW4gd3JvdGU6DQo+PiBPbiAxOS4xMi4yNiAw
-NTo0NywgSmlhbWluZyBGYW4gd3JvdGU6DQo+Pj4+IEhpIEppYW1pbmcsDQo+Pj4+DQo+Pj4+IE9u
-IDE4LjEyLjI2IDE1OjUzLCBKaWFtaW5nIEZhbiB3cm90ZToNCj4+Pj4+PiBWaXJ0aW8gZHJpdmVy
-cyB1c2UgZ3Vlc3QgbWVtb3J5IHRvIGJhY2sgdmlydHF1ZXVlcyBhbmQgdGhlaXIgYnVmZmVycy4N
-Cj4+Pj4+PiBUaGF0IG1lYW5zIGEgVk1NIG5lZWRzIHRvIGJlIGFibGUgdG8gbWFwIGd1ZXN0IG1l
-bW9yeS4gVGhhdCBpcyBvayBpbiB0aGUNCj4+Pj4+PiBub3JtYWwgdmlydCBjYXNlLiBJdCBnZXRz
-IGlja3kgd2l0aCBjb25maWRlbnRpYWwgY29tcHV0aW5nICh3aGVyZSB3ZSB1c2UNCj4+Pj4+PiBz
-d2lvdGxiIGFzIHdvcmthcm91bmQpIGFuZCBpdCBkZWZlYXRzIHRoZSBwdXJwb3NlIG9mIGlzb2xh
-dGVkIHZob3N0LXVzZXINCj4+Pj4+PiBiYWNraW5nIGRldmljZXMsIGJlY2F1c2UgdGhleSBlbmQg
-dXAgd2l0aCBmdWxsIFJBTSBhY2Nlc3MgdG8gdGhlIGd1ZXN0Lg0KPj4+Pj4+DQo+Pj4+Pj4gU28g
-aW5zdGVhZCwgdGhpcyBzZXJpZXMgcHJvcG9zZXMgYW4gZXh0ZW5zaW9uIHRvIHZpcnRpbyB3aGlj
-aCBhbGxvd3MgaXQNCj4+Pj4+PiB0byBnaXZlIGVhY2ggdmlydGlvIGRldmljZSBpdHMgb3duIGRl
-ZGljYXRlZCBtZW1vcnkgcmVnaW9uIHRvIGNvbW11bmljYXRlDQo+Pj4+Pj4gd2l0aCB0aGUgaG9z
-dCwgY2FsbGVkIERNQiAoRGV2aWNlIE1lbW9yeSBCdWZmZXIpLiBBIHRydXN0ZWQgaHlwZXJ2aXNv
-cg0KPj4+Pj4+IGNhbiBmb3JjZSBETUIgdG8gYmUgcHJlc2VudCwgd2hpY2ggdGhlbiBlbmFibGVz
-IHNhZmVyLCBtb3JlIGlzb2xhdGVkIGFuZA0KPj4+Pj4+IHJlc2lsaWVudCBjb21tdW5pY2F0aW9u
-IGJldHdlZW4gZ3Vlc3QgYW5kIGhvc3QuDQo+Pj4+Pj4NCj4+Pj4+PiBXaXRoIERNQiwgdGhlIGRl
-dmljZSBwcm92aWRlcyBhIHNoYXJlZCBtZW1vcnkgcmVnaW9uIHRoYXQgYm90aCBwYXJ0aWVzDQo+
-Pj4+Pj4gYWdyZWUgaXMgdGhlIGZ1bGwgbWVtb3J5IG1hcCBib3RoIGhhdmUgYWNjZXNzIHRvLiBB
-bGwgbWVtb3J5IG9mZnNldHMNCj4+Pj4+PiB0aGF0IHByZXZpb3VzbHkgd291bGQgaGF2ZSBiZWVu
-IGludG8gZ3Vlc3QgUkFNLCBhcmUgdGhlbiBvZmZzZXRzIGludG8NCj4+Pj4+PiB0aGlzIHNoYXJl
-ZCBtZW1vcnkgYnVmZmVyIHJlZ2lvbi4gT25lIG5pY2UgcHJvcGVydHkgb2YgdGhpcyBpcyB0aGF0
-IGl0DQo+Pj4+Pj4gaXMgYSBnZW5lcmljIG1lY2hhbmlzbSBpbiB0aGUgdmlydGlvIHRyYW5zcG9y
-dCBsYXllciwgc28gaGlnaGVyIGxldmVsDQo+Pj4+Pj4gZHJpdmVycyB3b3JrIHVubW9kaWZpZWQu
-DQo+Pj4+Pj4NCj4+Pj4+PiBUaGUgb25lIGV4Y2VwdGlvbiBpcyB2aXJ0aW8tZ3B1LCB3aGljaCBh
-dHRhY2hlcyBndWVzdCBwYWdlcyB0byBhIHJlc291cmNlDQo+Pj4+Pj4gYXMgaXRzIGJhY2tpbmcu
-IHY2IG9mIHRoZSBzcGVjaWZpY2F0aW9uIHJlcXVpcmVzIHRoYXQgbWVtb3J5IHRvIGxpZSBpbg0K
-Pj4+Pj4+IHRoZSByZWdpb24sIHNvIHBhdGNoIDExIGhhcyB0aGUgZHJpdmVyIGRlY2xpbmUgdGhl
-IGZlYXR1cmUuDQo+Pj4+Pj4NCj4+Pj4+PiBTd2lvdGxiIGNvdWxkIGJlIHVzZWQgaW5zdGVhZCB0
-byBjcmVhdGUgaW5kaXZpZHVhbCBwb29scy4gQnV0IHRoYXQNCj4+Pj4+PiBhcHByb2FjaCBoYXMg
-bXVsdGlwbGUgZG93bnNpZGVzOg0KPj4+Pj4+DQo+Pj4+Pj4gMS4gU3dpb3RsYiBpcyBhbiBPUyBw
-cmltaXRpdmUgd2hpY2ggaXMgbm90IGF2YWlsYWJsZSBpbiBhbGwgT3BlcmF0aW5nDQo+Pj4+Pj4g
-U3lzdGVtcy4gRE1CIGhvd2V2ZXIgbGl2ZXMgaW4gdGhlIHZpcnRpbyB0cmFuc3BvcnQgbGF5ZXIs
-IHdoaWNoIG1lYW5zIHdlDQo+Pj4+Pj4gY2FuIGFkZCBzdXBwb3J0IGZvciBpdCBpbiBhbnkgT1Mg
-aW5kZXBlbmRlbnQgb2YgZ2VuZXJpYyBsYXllcnMuIFRoaXMNCj4+Pj4+PiBoZWxwcyB3aXRoIFdp
-bmRvd3Mgc3VwcG9ydC4NCj4+Pj4+Pg0KPj4+Pj4+IDIuIFdlIG11bmdlIERNQSBzcGFjZSB0b2dl
-dGhlci4gRE1CIHByb3ZpZGVzIGEgc2VwYXJhdGUgRE1BIHNwYWNlIHBlcg0KPj4+Pj4+IHZpcnRp
-byBkZXZpY2UuIFRoaXMgbWVhbnMgd2UgY2FuIGZvciBleGFtcGxlIGltcGxlbWVudCBhIGRldmlj
-ZSBpbg0KPj4+Pj4+IHZob3N0LXVzZXIgYW5kIGdpdmUgdGhlIGltcGxlbWVudGluZyBwcm9jZXNz
-IG9ubHkgdmlzaWJpbGl0eSB0byB0aGUgRE1CDQo+Pj4+Pj4gcmVnaW9uLCBub3QgYWxsIG9mIGd1
-ZXN0IG1lbW9yeS4gVGhhdCByZWR1Y2VzIHRoZSBleHBvc3VyZSB0aGUNCj4+Pj4+PiB2aG9zdC11
-c2VyIHByb3ZpZGVyIGhhcywgaW1wcm92aW5nIHNlY3VyaXR5Lg0KPj4+Pj4+DQo+Pj4+Pj4gMy4g
-RGV2aWNlcyBjYW4gb3B0LWluLiBBIGh5cGVydmlzb3IgY2FuIGNob29zZSB0byB1c2Ugc3RhbmRh
-cmQgdmlydGlvDQo+Pj4+Pj4gc2VtYW50aWNzIGZvciBzZWxmLWltcGxlbWVudGVkIGRldmljZXMg
-KGUuZy4gTlNNKSwgd2hpbGUgcmVxdWlyaW5nIERNQg0KPj4+Pj4+IGZvciBkZXZpY2VzIGltcGxl
-bWVudGVkIGJ5IGxlc3MgdHJ1c3R3b3J0aHkgcHJvdmlkZXJzLiBUaGUNCj4+Pj4+PiBub24tdHJ1
-c3R3b3J0aHkgZGV2aWNlcyBkbyBub3QgZ2V0IGFueSB2aXNpYmlsaXR5IGludG8gdGhlIHRydXN0
-d29ydGh5DQo+Pj4+Pj4gb25lcywgZXZlbiB3aXRoIERNQiBpbiBwbGFjZSBmb3IgYm90aC4NCj4+
-Pj4+Pg0KPj4+Pj4+IEFub3RoZXIgb3B0aW9uIGlzIHZpcnRpby1pb21tdS4gVG8gcmVzdHJpY3Qg
-RE1BIHZpc2liaWxpdHksIHZpcnRpby1pb21tdQ0KPj4+Pj4+IGFsbG93cyB0aGUgZ3Vlc3QgdG8g
-b3BlbiBzcGVjaWZpYyB3aW5kb3dzIGludG8gZ3Vlc3QgbWVtb3J5IHRvIHRoZQ0KPj4+Pj4+IGRl
-dmljZSwgYnV0IGl0IGNvbWVzIHdpdGggaXRzIG93biBiYWcgb2YgcHJvYmxlbXMsIHN1Y2ggYXMg
-ZHluYW1pYw0KPj4+Pj4+IGFsbG9jYXRpb25zIGFuZCBjb21wbGljYXRlZCBkZXZpY2UgPC0+IGlv
-bW11IGNvbm5lY3Rpb25zIHRoYXQgbmVlZCB0byBiZQ0KPj4+Pj4+IHJlcHJlc2VudGVkIHJlbGlh
-Ymx5Lg0KPj4+Pj4+DQo+Pj4+Pj4gPT0gTGltaXRhdGlvbnMgPT0NCj4+Pj4+Pg0KPj4+Pj4+ICAg
-ICAgLSBPbmx5IFBDSSBpcyB3aXJlZCB1cC4NCj4+Pj4+PiAgICAgIC0gRmVhdHVyZSBiaXQgNDQg
-YW5kIHRoZSB0d28gcmVnaXN0ZXJzIGF0IG9mZnNldHMgMHg0MCBhbmQgMHg0MiBvZiB0aGUNCj4+
-Pj4+PiAgICAgICAgUENJIGNvbW1vbiBjb25maWd1cmF0aW9uIGFyZSBwcm92aXNpb25hbDogdGhl
-IE9BU0lTIHRlY2huaWNhbA0KPj4+Pj4+ICAgICAgICBjb21taXR0ZWUgaGFzIHRoZSBzcGVjaWZp
-Y2F0aW9uIGFuZCBoYXMgYWxsb2NhdGVkIG5vbmUgb2YgdGhlbS4NCj4+Pj4+Pg0KPj4+Pj4+ICAg
-ICAgaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvdmlydGlvLWNvbW1lbnQvMjAyNjExMDkxNDM0NTEu
-NjA1NTgtMS1qYXNwd2lzZUBhbWF6b24uY28udWsvDQo+Pj4+Pj4NCj4+Pj4+PiA9PSBUZXN0aW5n
-ID09DQo+Pj4+Pj4NCj4+Pj4+PiBUaGlzIHdhcyBydW4gYWdhaW5zdCBkZXZpY2VzIHRoYXQgb2Zm
-ZXIgRE1CIGFuZCBub3QNCj4+Pj4+PiBWSVJUSU9fRl9BQ0NFU1NfUExBVEZPUk0sIHdpdGggYSAx
-NiBNaUIgcmVnaW9uIG9uIGVhY2ggZGV2aWNlLiBBIGtlcm5lbA0KPj4+Pj4+IHdpdGhvdXQgcGF0
-Y2ggMTIgZmluZHMgdGhlIHJlZ2lvbiBhbmQgdGhlbiBoYW5ncyB3aXRoIG5vdGhpbmcgaW4gdGhl
-IGxvZzsNCj4+Pj4+PiB3aXRoIGl0LCAxNTM2IE1pQiBvZiBPX0RJUkVDVCBibG9jayByZWFkcyBh
-bmQgMTYwIE1pQiBvZiBUQ1AgdHJhZmZpYw0KPj4+Pj4+IGJldHdlZW4gdHdvIHZpcnRpby1uZXQg
-ZGV2aWNlcyBnbyB0aHJvdWdoIHRoZSByZWdpb25zIHdpdGggbm8gYWxsb2NhdGlvbg0KPj4+Pj4+
-IGZhaWx1cmUuDQo+Pj4+Pj4NCj4+Pj4+PiBXaXRoIHBhdGNoIDExIHJldmVydGVkLCB2aXJ0aW8t
-Z3B1IGFjY2VwdHMgdGhlIGZlYXR1cmUgb24gc3VjaCBhIGRldmljZQ0KPj4+Pj4+IGFuZCB0aGUg
-ZGV2aWNlIHRoZW4gZmFpbHMgZXZlcnkgcmVzb3VyY2UgY29tbWFuZDsgd2l0aCBpdCwgdGhlIGRy
-aXZlcg0KPj4+Pj4+IGRlY2xpbmVzIHRoZSBmZWF0dXJlLg0KPj4+Pj4+DQo+Pj4+Pj4gUGF0Y2hl
-cyAxIHRvIDUgZG8gbm90IG5lZWQgdGhlIHJlc3Qgb2YgdGhlIHNlcmllcy4gUGF0Y2ggMSBtYWtl
-cw0KPj4+Pj4+IHZpcnRpby1wY2kgcmVwb3J0IHRoZSBjYXBhYmlsaXR5IGxlbmd0aCBpdCBhY3R1
-YWxseSBtYXBwZWQsIGFuZCBwYXRjaGVzIDINCj4+Pj4+PiB0byA1IHJlbW92ZSBhbiBBUEkgbm8g
-ZHJpdmVyIGNhbGxzIGFuZCBhIHN0YWxlIHdvcmtlZCBleGFtcGxlIGluIGEgdmRwYQ0KPj4+Pj4+
-IGNvbW1lbnQuIFBhdGNoIDEgYW5kIHBhdGNoIDUgY2FycnkgRml4ZXM6OyBwYXRjaCA1J3MgYXJl
-IG9sZGVyIHRoYW4gdGhpcw0KPj4+Pj4+IHNlcmllcywgYSBmYWlsZWQgbWFwcGluZyBhcnJpdmlu
-ZyBmcm9tIGEgcGFja2VkIHJpbmcgYXMgLUVJTywgd2hpY2ggZmFpbHMNCj4+Pj4+PiBhbiBJL08g
-dGhhdCBvbiBhIHNwbGl0IHJpbmcgaXMgb25seSBiYWNrLXByZXNzdXJlLg0KPj4+Pj4+DQo+Pj4+
-Pj4gVGhpcyBzZXJpZXMgd2FzIHdyaXR0ZW4gd2l0aCBhbiBBSSBjb2RpbmcgYXNzaXN0YW50LCB3
-aGljaCBkcmFmdGVkIHRoZQ0KPj4+Pj4+IGNvZGUsIHRoZSBjaGFuZ2Vsb2dzIGFuZCB0aGlzIGNv
-dmVyIGxldHRlci4gQWxsIG9mIGl0IHdhcyByZXZpZXdlZCBhbmQNCj4+Pj4+PiByZXdvcmtlZCwg
-YW5kIGV2ZXJ5IGNvbW1pdCBjYXJyaWVzIGFuIEFzc2lzdGVkLWJ5OiB0cmFpbGVyLg0KPj4+Pj4+
-DQo+Pj4+Pj4gSmFzcGVyDQo+Pj4+Pj4NCj4+Pj4+PiB2MjogaHR0cHM6Ly9sb3JlLmtlcm5lbC5v
-cmcvYWxsLzIwMjYwODE4MjExNDI1LjkxMDA5LTEtZ3JhZkBhbWF6b24uY29tLw0KPj4+Pj4+IHYx
-OiBodHRwczovL2xvcmUua2VybmVsLm9yZy9hbGwvMjAyNjA4MDkxODIwMTAuMzI5MzEtMS1ncmFm
-QGFtYXpvbi5jb20vDQo+Pj4+Pj4NCj4+Pj4+PiB2MiAtPiB2MzoNCj4+Pj4+Pg0KPj4+Pj4+ICAg
-ICAgLSBBZGQgQWNrZWQtYnkgb24gcGF0Y2hlcyAyIHRvIDUgKEV1Z2VuaW8pDQo+Pj4+Pj4gICAg
-ICAtIERyb3AgdGhlIEZpeGVzOiBmcm9tIHRoZSB2ZHBhIGNvbW1lbnQgcGF0Y2ggKEV1Z2VuaW8p
-DQo+Pj4+Pj4gICAgICAtIFJlcG9ydCB0aGUgY2FwYWJpbGl0eSBsZW5ndGggYWN0dWFsbHkgbWFw
-cGVkIChTYXNoaWtvKQ0KPj4+Pj4+ICAgICAgLSBEZWNsaW5lIFZJUlRJT19GX0RNQiBpbiB2aXJ0
-aW8tZ3B1DQo+Pj4+Pj4gICAgICAtIFVwZGF0ZSBjb21tZW50cyBhbmQgbWVzc2FnZXMgdG8gdjYg
-b2YgdGhlIHNwZWNpZmljYXRpb24NCj4+Pj4+PiAgICAgIC0gUmV0aXRsZSB0aGUgRE1BIHF1aXJr
-IHBhdGNoLCB2NiBtYWtpbmcgdGhlIHR3byBmZWF0dXJlcyBpbmRlcGVuZGVudA0KPj4+Pj4+ICAg
-ICAgLSBSZXNldCB0aGUgaGlnaC13YXRlciBtYXJrIHRvIHplcm8sIGFzIHN3aW90bGIgZG9lcyAo
-U2FzaGlrbykNCj4+Pj4+PiAgICAgIC0gU2tpcCByZW1vdmluZyBkbWIvIG9uY2UgdGhlIGRldmlj
-ZSdzIGRlYnVnZnMgZGlyZWN0b3J5IGlzIGdvbmUNCj4+Pj4+Pg0KPj4+Pj4+IHYxIC0+IHYyOg0K
-Pj4+Pj4+DQo+Pj4+Pj4gICAgICAtIFJlbW92ZSB0aGUgdW51c2VkIG1hcCBzeW5jIEFQSSAoTWlj
-aGFlbCkNCj4+Pj4+PiAgICAgIC0gRHJvcCB0aGUgc3luYyBvcGVyYXRpb25zIGZyb20gdmlydGlv
-X21hcF9vcHMgKE1pY2hhZWwpDQo+Pj4+Pj4gICAgICAtIERyb3AgdGhlIHN0YWxlIG1hc2sgZXhw
-YW5zaW9uIGluc3RlYWQgb2YgY29ycmVjdGluZyBpdCAoTWljaGFlbCkNCj4+Pj4+PiAgICAgIC0g
-VHJlYXQgVklSVElPX0ZfRE1CIGFzIGltcGx5aW5nIFZJUlRJT19GX0FDQ0VTU19QTEFURk9STQ0K
-Pj4+Pj4+ICAgICAgLSBSZWFkIHRoZSByZWdpb24ncyBtZW1vcnkgdHlwZSBhbmQgYWNjZXB0IG9u
-bHkgYSBjb2hlcmVudCBvbmUNCj4+Pj4+PiAgICAgIC0gUmV3cml0ZSB0aGUgcmVnaW9uIGFsbG9j
-YXRvciBvdmVyIGdlbl9wb29sDQo+Pj4+Pj4gICAgICAtIFJldHVybiAtRU5PTUVNIGluc3RlYWQg
-b2YgLUVJTyBmcm9tIGEgZmFpbGVkIHBhY2tlZCByaW5nIG1hcHBpbmcNCj4+Pj4+PiAgICAgIC0g
-RHJvcCB0aGUgcGF0Y2ggdmFsaWRhdGluZyBwcmVtYXBwZWQgYWRkcmVzc2VzIHRocm91Z2ggdGhl
-IG1hcA0KPj4+Pj4+ICAgICAgLSBEcm9wIHRoZSBwYXRjaCByZXBvcnRpbmcgYSBib3VuZGVkIHBv
-b2wncyBleGhhdXN0aW9uIGFzIC1FTk9TUEMNCj4+Pj4+PiAgICAgIC0gRHJvcCB0aGUgcmFuZ2Ug
-d2l0aGhlbGQgZm9yIGEgdmlydHF1ZXVlJ3MgZmlyc3QgZGVzY3JpcHRvciBjaGFpbg0KPj4+Pj4+
-ICAgICAgLSBEcm9wIHRoZSAucnN0IGFuZCBkZXNjcmliZSB0aGUgcmVnaW9uIGluIHRoZSBoZWFk
-ZXJzIGluc3RlYWQNCj4+Pj4+IFRoZSB2MSBjb3ZlciBsZXR0ZXIgcmVwb3J0ZWQgYSBsaXZlbG9j
-ayBhbmQgc3RhcnZhdGlvbiB3aXRob3V0IHRoZXNlIHR3byBwYXRjaGVzLg0KPj4+Pj4gaHR0cHM6
-Ly9sb3JlLmtlcm5lbC5vcmcvYWxsLzIwMjYwODA5MTgyMDEwLjMyOTMxLTEtZ3JhZkBhbWF6b24u
-Y29tLw0KPj4+Pj4NCj4+Pj4+IEJ1dCBpdCBzZWVtcyB0aGVzZSB0d28gcGF0Y2hlcyB3ZXJlIGRy
-b3BwZWQ/DQo+Pj4+Pg0KPj4+Pj4gc28sIHdoYXQgcHJldmVudHMgdGhhdCBmcm9tIGhhcHBlbmlu
-ZyBpbiB2Mz8NCj4+Pj4gVGhlc2UgZml4ZXMgd2VyZSBvbmx5IG5lY2Vzc2FyeSB3aGVuIHRoZSBE
-TUIgcmVnaW9uIHdhcyBzaXplZCB0b28gc21hbGwsDQo+Pj4+IGJ1dCB3ZSB0aGVuIHRyeSB0byBw
-cmVmaWxsIG1vcmUgdGFyZ2V0IGJ1ZmZlcnMgaW5zaWRlIHRoYXQgcmVnaW9uIHRoYW4NCj4+Pj4g
-aXQgY2FuIGhvbGQuIFRoZSBuZXQgZWZmZWN0IGlzICJkZXZpY2UgaXMgbm90IGZ1bmN0aW9uYWwi
-LCB3aXRoIG9yDQo+Pj4+IHdpdGhvdXQgdGhlIHBhdGNoZXMuIFNpbmNlIHRoZXkgb25seSBjaGFu
-Z2VkIHRoZSBmYWlsdXJlIG1vZGUsIHdlDQo+Pj4+IGRyb3BwZWQgdGhlIHBhdGNoZXMuIChzZWUg
-dGhlICJEcm9wIHRoZSAuLi4iIGxpbmVzIGFib3ZlIG9uIHYxIC0+IHYyKS4gSQ0KPj4+PiBleHBl
-Y3QgeW91IHNob3VsZCBzZWUgdGhlIHNhbWUgdHlwZSBvZiBiZWhhdmlvciB3aXRoIGEgdG9vIHNt
-YWxsIHNpemVkDQo+Pj4+IFNXSU9UTEIgd2l0aG91dCBETUIuDQo+Pj4+DQo+Pj4+IFRoZXJlIGFy
-ZSBwcm9iYWJseSB3YXlzIHRvIGhhbmRsZSB0aGlzIGNhc2UgbW9yZSBncmFjZWZ1bGx5LiBCdXQg
-SSBhbHNvDQo+Pj4+IGRvbid0IGtub3cgaWYgdGhpcyBpcyBhIHJlYWwgd29ybGQgcHJvYmxlbT8N
-Cj4+PiBNYXliZSB3ZSBzaG91bGQgZG8gdGhpcyB0aGUgb3RoZXIgd2F5IGFyb3VuZC4NCj4+Pg0K
-Pj4+IFNob3VsZG4ndCB0aGUgZHJpdmVyIGFkanVzdCB0aGUgbnVtYmVyIG9mIFJYIGJ1ZmZlcnMg
-dG8gZml0IHRoZSBETUIsIHJhdGhlciB0aGFuIGV4cGVjdCB0aGUgZGV2aWNlIHRvIGd1ZXNzPw0K
-Pj4+DQo+Pj4gQW5kLCBJIHdvbmRlciBpZiBETUIgY2FuIHJlYWxseSBtYWtlIHRoaXMgY29tcGxl
-dGVseSB0cmFuc3BhcmVudCB0byB0aGUgZHJpdmVycy4NCj4+DQo+PiBUaGUgc2l6aW5nIG9mIFJY
-IGJ1ZmZlcnMgdG9kYXkgZGVwZW5kcyBvbiBSQU0gc2l6ZS4NCj4gU29ycnksIEkgaGF2ZSBub3Qg
-Zm91bmQgdGhlIGxvZ2ljIHVzZWQgdG8gY2FsY3VsYXRlIHRoZSBSWCBwcmUtYWxsb2NhdGlvbiBz
-aXplIGJhc2VkIG9uIHRoZSBSQU0uDQo+DQo+IGhhdmUgSSBtaXNzZWQgc29tZXRoaW5nPw0KDQoN
-CkhtLCB5b3UncmUgcmlnaHQuIEkgcmVtZW1iZXJlZCB0aGUgc29ja2V0IGJ1ZmZlciBsaW1pdHMg
-KHRjcF9tZW0sIA0KdGNwX3JtZW0pLCBidXQgdGhvc2Ugb25seSBraWNrIGluIGFmdGVyIGEgcGFj
-a2V0IHdhc8KgcmVjZWl2ZWQsIG5vdCBmb3IgDQp0aGUgcHJlZmlsbC4NCg0KDQo+DQo+PiBXaXRo
-IERNQiwgYnV0IGFsc28NCj4+IHdpdGggU1dJT1RMQiBvciBhbnkgb3RoZXIgbWVjaGFuaXNtIHRo
-YXQgcmVzdHJpY3RzIHRoZSBzaXplIG9mIERNQSdhYmxlDQo+PiBtZW1vcnksIHRoYXQgbWF0aCBz
-aW1wbHkgZG9lcyBub3Qgd29yaywgeWVzLg0KPj4NCj4+IFNvIEkgYWdyZWUgLSBtYXliZSB0aGUg
-YWN0dWFsIHNvbHV0aW9uIHRvIGFsbCBvZiB0aGlzIGlzIHRvIGhhdmUgdGhlDQo+PiBuZXR3b3Jr
-IGRyaXZlciAodmlydGlvLW5ldCBpbiB0aGlzIGNhc2UpIGV4cG9zZSBhbiBvcHRpb25hbCBwcm9w
-ZXJ0eSB0bw0KPj4gdGhlIHVuZGVybHlpbmcgbmV0d29yayBzdGFjayB0aGF0IGluZGljYXRlcyB0
-aGUgYW1vdW50IG9mIG1lbW9yeSBpdCBoYXMNCj4+IGxlZnQgdG8gZmlsbC4gQW5kIHRoZW4gdGhl
-IFJYIGJ1ZmZlciBwcmUtYWxsb2NhdG9yIGNhbiBjb25zdW1lIHRoYXQuDQo+IEknbSBub3Qgc3Vy
-ZSB0aGlzIGJlbG9uZ3MgaW4gdGhlIGBuZXR3b3JrIHN0YWNrYCB0aG91Z2guDQo+DQo+IERNQiBp
-cyBhIGdlbmVyaWMgcHJvYmxlbSwgbm90IGp1c3QgYSBuZXQgb25lDQo+DQo+IEFuZCBsaW1pdGVk
-IERNQSBtZW1vcnkgaXMgYWxzbyBub3Qgc3BlY2lmaWMgdG8gbmV0d29ya2luZywgcmlnaHQ/DQoN
-Cg0KWWVzLCB0aGUgdmlydGlvIHByZWZpbGwgaXMgdmlydGlvIGRyaXZlciBzcGVjaWZpYyBhbmQg
-aGVuY2UgZXJlY3RpbmcgDQpsaW1pdHMgb24gaXQgcHJvYmFibHkgYmVsb25ncyBhcyBjb21tb24g
-aG9vayBpbnRvIHRoZSB2aXJ0aW8gY29yZSwgc28gDQp0aGF0IHZpcnRpbyBkcml2ZXJzIGNhbiBs
-aW1pdCB0aGVpciBwcmVmaWxsLg0KDQpJJ20gbm90IHN1cmUgaG93IHdlIHdvdWxkIGlkZW50aWZ5
-IHRoZSBzaXplIHdpdGggc3dpb3RsYi4gQXQgbGVhc3Qgbm90IA0KY2xlYW5seS4gRm9yIERNQiwg
-aXQncyBmYWlybHkgc3RyYWlnaHQgZm9yd2FyZC4NCg0KDQo+DQo+PiBXb3VsZCB5b3UgYmUgaW50
-ZXJlc3RlZCB0byB0cnkgYW5kIGJ1aWxkIHN1Y2ggbG9naWM/DQo+IFN1cmUsIEknZCBiZSBoYXBw
-eSB0byBsb29rIGludG8gdGhpcy4NCg0KDQpDb29sISBQbGVhc2UgQ0MgbWUgd2hlbiB5b3Ugc3Vi
-bWl0IDopDQoNCg0KPg0KPj4gR2l2ZW4gdGhhdCBpdCdzDQo+PiByZWFsbHkgb25seSBhbiBhY3R1
-YWwgcHJvYmxlbSB3aGVuIHRoZSBidWZmZXIgcmVnaW9uIGlzIHNpemVkIHRvbyBzbWFsbCwNCj4+
-IEknZCBjb25zaWRlciBpdCBhIG5pY2UtdG8taGF2ZSBwaWVjZSBvZiBpbmZyYXN0cnVjdHVyZSB0
-aGF0IG1ha2VzIExpbnV4DQo+PiBtb3JlIHJlc2lsaWVudC4gSXQncyBhIGJpdCBsaWtlIGNhc2Vz
-IHdoZXJlIHlvdSBwcm92aWRlIHRvbyBsaXR0bGUgUkFNDQo+PiB0byB5b3VyIFZNIGFuZCBpdCBk
-b2Vzbid0IHdvcmsuDQo+IEkgYWdyZWUgdGhhdCdzIGFuIGFjdHVhbCBwcm9ibGVtIHdoZW4gdGhl
-IGJ1ZmZlciByZWdpb24gaXMgc2l6ZWQgdG9vIHNtYWxsLg0KPg0KPiAgIEFuIHVuZGVyc2l6ZWQg
-RE1CIGxlYXZpbmcgdGhlIGRldmljZSB1bnVzYWJsZSBpcyB1bmRlcnN0YW5kYWJsZSwgdGhhdCdz
-IGluZGVlZCBhIGNvbmZpZ3VyYXRpb24gaXNzdWUuDQo+DQo+IEhvd2V2ZXIsIGZhaWx1cmUgdG8g
-YnJpbmcgdXAgYSBkZXZpY2UgYW5kIGNvbnRpbnVvdXNseSBjb25zdW1pbmcgQ1BVIHdpdGhvdXQg
-bWFraW5nIHByb2dyZXNzIGFyZSB0d28gZGlmZmVyZW50IGZhaWx1cmUgbW9kZXMuDQo+DQo+IFNv
-LCBJcyB0aGUgbGl2ZWxvY2sgZGVzY3JpYmVkIGluIHRoZSB2MSBjb3ZlciBsZXR0ZXIgc3RpbGwg
-cG9zc2libGUgd2l0aCB2Mz8NCg0KDQpZZXMsIGl0IGlzLiBXaGVuIHRoZSByZWdpb24gY2FuIG5v
-dCBob2xkIHRoZSBSWCBidWZmZXJzLCB0aGUgbWFwcGluZyANCmZhaWxzIHdpdGggLUVOT01FTSwg
-dHJ5X2ZpbGxfcmVjdigpIGFza3MgZm9yIGEgcmV0cnkgYW5kIE5BUEkgcG9sbHMgDQphZ2FpbiBy
-aWdodCBhd2F5LiBUaGF0IGNvbnRpbnVlcyB1bnRpbCB0aGUgcmVmaWxsIHN1Y2NlZWRzLCB3aGlj
-aCB3aXRoIGEgDQp0b28gc21hbGwgcmVnaW9uIG1heSBiZSBuZXZlci4NCg0KQXMgd2UgaXRlcmF0
-ZWQgYWJvdmUsIHRoaXMgaXMgbm90IGEgRE1CIHNwZWNpZmljIHByb2JsZW0uIFlvdSBnZXQgdGhl
-IA0Kc2FtZSB3aXRoIFNXSU9UTEIuIEkgc3Bhd25lZCBhIFZNIHdpdGggdmlydGlvLW5ldCBvbiBh
-IDEwMjQgZW50cnkgUlggDQpxdWV1ZSBhbmQgYSAxIE1pQiBTV0lPVExCIChzd2lvdGxiPTUxMixm
-b3JjZSkuIEl0IHNwZW5kcyAxMDAlIG9mIG9uZSBDUFUgDQppbiBORVRfUlggYXMgc29vbiBhcyB0
-aGUgaW50ZXJmYWNlIGlzIHVwLCB3aXRob3V0IHJlY2VpdmluZyBhIHNpbmdsZSBwYWNrZXQuDQoN
-Cg0KQWxleA0K
+Hi Linus,
+
+Here is the main PDx86 PR for v7.5.
+
+There are two small conflicts, both caused by renames:
+
+- drivers/platform/x86/Kconfig:
+  ACPI_PLATFORM_PROFILE -> PLATFORM_PROFILE
+- drivers/platform/x86/uniwill/uniwill-acpi.c:
+  devm_battery_hook_register() -> devm_acpi_battery_hook_register()
+
+In addition, git does not flag two more selects of ACPI_PLATFORM_PROFILE.
+(ASUS_WMI in drivers/platform/asus/Kconfig and EMDOOR_INTEL_WMI in
+drivers/platform/x86/Kconfig).
+
+Outside of the platform drivers, the PR has two small power supply core
+changes and exports strnchrnul().
+
+Regards, i.
+
+
+The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
+
+  Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86.git tags/platform-drivers-x86-v7.5-1
+
+for you to fetch changes up to eab8db4c8fd6cf14372469c2103d80e13bb2327b:
+
+  platform/x86: hp-wmi: Add support for HP OMEN 16-ae0xxx (8CC0) (2026-12-19 02:03:19 +0200)
+
+----------------------------------------------------------------
+platform-drivers-x86 for v7.5-1
+
+The ASUS laptop drivers move from drivers/platform/x86/ to
+drivers/platform/asus/. Arm64 laptops have started to use the same WMI
+firmware interfaces as x86 laptops, and the move allows building the
+WMI-based ASUS drivers also on non-x86 architectures.
+
+The redmi-wmi driver is merged into bitland-mifs-wmi. Both drivers handled
+the same WMI device, driver binding depend on load order.
+
+New drivers:
+ - emdoor-intel-wmi: fan speeds, platform profiles and hotkeys on Emdoor
+   based Intel laptops, such as the MECHREVO Wujie 14 2026
+ - synology-x86: disk LEDs on Synology x86 NAS devices (DS411+II for now)
+ - xiaomi-wmi-keys: extra function keys on some Xiaomi laptops
+
+New features in the existing drivers:
+ - The automatic keyboard backlight mode can be selected from userspace on
+   Lenovo IdeaPad/Yoga laptops and ThinkPads
+ - Keyboard backlight control on the Huawei MateBook X Pro 2020, and
+   control of more status LEDs on ASUS, HP and Lenovo laptops
+ - Battery health and cycle count reporting on Uniwill-based laptops
+ - AMD platform power management (PMF) for Family 1Ah Model 80h
+
+Suspend and hibernation fixes, including Intel laptops from Meteor Lake to
+Nova Lake missing the deepest idle state because of unused devices such as
+the NPU, and settings lost over hibernation on ASUS and Samsung laptops.
+
+The rest is the usual mix: enabling more models from Acer, ASUS, AYANEO,
+HP, Lenovo, Microsoft Surface, OneXPlayer, Xiaomi and others, hotkey and
+fan quirks, and many small fixes and cleanups.
+
+The following is an automated shortlog grouped by driver:
+
+acer-wmi:
+ -  Add quirk for Predator PHN16-73
+ -  Add support for Acer Nitro AN16-51
+ -  Add support for Acer Nitro ANV16-71
+
+acer-wmi-battery:
+ -  Add Predator PHN16-73 to health mode table
+ -  Drop newline from force parameter description
+ -  Enable health mode on more models
+ -  Enable health mode on Predator PA08-I51
+ -  Remove duplicate DMI entries
+
+acer-wmi:
+ -  enable hwmon on Aspire A315-510P
+ -  Keep Bluetooth powered on Aspire E5-573
+
+Add Emdoor Intel EWMI platform driver:
+ - Add Emdoor Intel EWMI platform driver
+
+add Xiaomi WMI key driver:
+ - add Xiaomi WMI key driver
+
+amd:
+ -  Add missing includes to wbrf
+
+amd/hfi:
+ -  Reject zero workload classes at probe
+
+amd/hsmp:
+ -  Validate num_args before the fd-mode gate in hsmp_ioctl_msg()
+
+amd/pmc:
+ -  Add Lenovo V15 G6 ARP to suspend delay quirk list
+ -  Add LG Ultra PC 16U70Q to quirks list
+ -  Add T14s Gen2 AMD (20XG) to s2idle quirk list
+
+amd: pmc:
+ -  Check SMU command errors when fetching DRAM address
+
+amd/pmc:
+ -  Delay suspend for HP EliteBook 845 G10
+ -  Fix S2D message ID on Rembrandt
+
+amd: pmc:
+ -  Release devres group before pci_dev_put()
+
+amd/pmf:
+ -  Abstract static slider handling through sps_ops
+ -  Abstract TA dispatch through ta_ops table
+ -  Add 1AH_M80H static slider support
+ -  Add custom BIOS input support for 1AH_M80H
+ -  Add extended custom BIOS inputs for 1AH_M80H
+ -  Add Smart PC builder support for 1AH_M80H
+ -  constrain ACPI button linkage
+ -  Fix ACPI buffer validation in APTS path
+ -  Fix clamping of Q10 accumulator values
+ -  Fix memory leak in NPU metrics query
+ -  Fix use-after-free in amd_pmf_get_npu_data()
+ -  Fix use-after-free in amd_pmf_set_ioctl()
+ -  Get policy binary signature size from PSP header
+ -  Remap metrics table on resume for 1AH_M80H
+ -  Report extended custom BIOS inputs to userspace
+ -  Share TA policy apply code between TA versions
+ -  Skip legacy DRAM address commands on 1AH_M80H
+ -  Use enum system_state for the TA system state action
+
+amd:
+ -  send WBRF DSM payload as buffer
+
+apple-gmux:
+ -  Fix max_brightness limit check in gmux_probe()
+
+arm64: huawei-gaokun-ec:
+ -  Reject short I2C transfers
+
+arm64: lenovo-thinkpad-t14s:
+ -  Keep the interrupt off while suspended
+
+arm64: lenovo-yoga-slim7x-gen11-ec:
+ -  add the mic mute LED
+
+asus-armoury:
+ -  add power limits quirk for FX707ZC4
+ -  fix pending_reboot for grouped attributes
+ -  fix sysfs_notify() of grouped attributes
+
+asus: asus-armoury:
+ -  add power limits quirk for FX707VV
+ -  add power limits quirk for G814FP
+ -  add power limits quirk for GA403GM
+
+asus: asus-laptop:
+ -  Use the GPS rfkill callback context
+
+asus: asus-wmi:
+ -  Add quirk for on/off-only keyboard backlight
+ -  Cycle platform profile on Fn+F (0x9d)
+ -  Downgrade fan curve default warning to debug
+ -  Fix rfkill hotplug workqueue lifetime
+ -  Rename asus_hotk_* PM callbacks to asus_wmi_*
+ -  Restore battery charge threshold after hibernation
+ -  Restore mic-mute LED state after resume
+ -  Skip keyboard backlight read-back on B9406CAA
+
+asus:
+ -  Move ASUS platform drivers out of drivers/platform/x86
+
+asus-nb-wmi:
+ -  Ignore unknown event 0xE5
+ -  Ignore Windows key lock event 0x4F
+
+asus-wmi:
+ -  Add user-status LED support
+ -  Clamp keyboard backlight level from hotkeys
+ -  Ignore unusable kbd backlight WMI device on ROG Strix G814FP
+
+ayaneo-ec:
+ -  Add AYANEO NEXT 2 support
+ -  Add KONKR FIT support
+ -  Add SuiPlay0X1 support
+ -  Enable charge control on Flip KB
+
+bitland-mifs-wmi:
+ -  add profile support for Xiaomi TM2309
+ -  Add quirks table
+ -  Add Redmi G 2022 (TM2135) quirk
+ -  Add Redmi mic-mute key entries
+ -  Add Xiaomi Book Pro 14 quirk
+ -  Cycle the platform profile on Fn+K
+ -  Don't fail suspend or resume on profile errors
+ -  Fallback to balanced platform profile if last performance profile is not available
+ -  Fix TM2107 profile handling
+ -  Merge the function of redmi-wmi into the bitland driver
+ -  Support a separate profile value on battery
+ -  use devm_blocking_notifier_chain_register()
+
+dell-laptop:
+ -  Don't use an unread keyboard state at init
+ -  Fix keyboard backlight timeout overflow
+ -  Make the charge end threshold unsigned
+
+dell-lis3lv02d:
+ -  Add Precision M4800
+
+dell-privacy:
+ -  Fix Kconfig dependencies
+
+dell-smbios:
+ -  Accumulate supported commands across 0xDA tables
+
+dell-smo8800:
+ -  Don't include <linux/mod_devicetable.h>
+
+dell-uart-backlight:
+ -  extract dell_uart_bl_receive_data() helper
+ -  recover from stray EC response byte
+ -  switch to devm_mutex_init()
+
+dell-wmi-sysman:
+ -  replace deprecated strlcpy with strscpy
+
+docs: ABI: mlxreg-io:
+ -  Drop the second shutdown_unlock entry
+
+Documentation: ABI: testing:
+ -  Add emdoor-intel-wmi sysfs ABI
+
+eeepc-laptop:
+ -  Clean up rfkill on hotplug setup failure
+
+hdaps:
+ -  Hold hdaps_mtx when changing the axis inversion
+
+hp_accel:
+ -  add support for HP Pavilion Gaming Laptop
+
+hp-bioscfg:
+ -  Account for alignment padding in hp_get_integer_from_buffer()
+ -  Avoid integer overflow in audit_log_entries_show()
+ -  fix heap OOB in hp_enforce_single_line_input()
+ -  Propagate negative instance ID on attribute store
+ -  Store sysfs kobj only after sysfs_create_group()
+
+hp-wmi:
+ -  Add DMI for OMEN 16-ap1xxx (8F06)
+ -  Add HP HyperX OMEN 16-ap1xxx (8F21)
+ -  Add HP Victus 15-fb1xxx (board 8C30) support
+ -  Add OmniBook 7 14-fr0xxx to charge_behaviour quirks
+ -  Add support for HP OMEN 16-ae0xxx (8CC0)
+ -  Add support for OMEN Gaming Laptop 16-ap0xxx (8D24)
+ -  Add Victus 16-r1xxx board 8C9A support
+ -  Allow boards to skip the power limit refresh
+ -  fix boot initialization order for Victus 15-fb0xxx (8A3D)
+ -  fix fan freeze during load for Victus 15-fb0xxx (8A3D)
+ -  fix platform profile values for Victus 15-fb0xxx (8A3D)
+ -  handle active platform profile in s2idle on Victus 15-fb0xxx (8A3D)
+ -  Ignore Dynamic SAR event (0x24)
+ -  Ignore status bits in thermal profile query
+ -  Move OMEN 15-en1xxx (board 88D2) to feature board list
+
+huawei-wmi:
+ -  Add keyboard backlight support
+
+ideapad-laptop:
+ -  Add IdeaPad 3 15ALC6 Ub to DYTC v4 list
+ -  Add V14 G2 ITL to ideapad_dytc_v4_allow_table[]
+ -  Decouple hardware & classdev brightness for keyboard backlight
+ -  do not poke keyboard controller
+ -  Enable ymc_ec_trigger for Lenovo Yoga 7 14ARP8
+ -  Enable ymc_ec_trigger for Lenovo Yoga 7 14IRL8
+ -  Factor out charge_types methods for internal use
+ -  Fix unexpected charge_types on probe
+ -  Fully support auto keyboard backlight
+ -  Ignore keyboard backlight hotkeys
+ -  Serialize keyboard backlight tracking
+ -  Trigger the EC on YMC events following Windows behavior
+ -  Unify keyboard backlight handling
+
+int1092: intel_sar.h:
+ -  fix kernel-doc warnings
+
+intel-hid:
+ -  Add H3C MegaBook 14 to dmi_auto_add_switch
+ -  Enable 5-button array on Huawei MateBook HZ-W19
+
+intel_ips:
+ -  remove trailing whitespace
+
+intel/pmc:
+ -  Add Sunrise Point-H support
+
+intel/pmc/arl:
+ -  Put devices in D3 during suspend
+
+intel/pmc:
+ -  Don't truncate HW sleep time to 32 bits
+ -  Fix mode check in pmc_core_lpm_latch_mode_write()
+
+intel/pmc/lnl:
+ -  Put devices in D3 during suspend
+
+intel/pmc/mtl:
+ -  Put devices in D3 during suspend
+
+intel/pmc/nvl:
+ -  Put the NPU in D3 during suspend
+
+intel/pmc:
+ -  Update NVL PCD-H LPM telemetry GUID
+
+intel/pmc/wcl:
+ -  Put the NPU in D3 during suspend
+
+intel/pmt:
+ -  Notify userspace when crashlogs complete
+
+intel_scu_ipcutil:
+ -  Set .owner = THIS_MODULE in scu_ipc_fops
+
+intel/tpmi:
+ -  Clean up CPU mappings on offline
+
+intel/tpmi/plr:
+ -  Fix CPU selection on partitioned systems
+
+intel-uncore-freq:
+ -  Don't remove entries which are not added
+ -  Fix deadlock when removing attributes
+
+Introduce Synology x86 NAS LEDs driver:
+ - Introduce Synology x86 NAS LEDs driver
+
+isst:
+ -  drop members from isst_perf_level_info's kernel-doc
+
+ISST:
+ -  Propagate def_ioctl errors to user space
+ -  Set .owner = THIS_MODULE in isst_if_char_driver_ops
+
+lenovo-wmi-events:
+ -  Modernize WMI event handling
+
+lenovo-wmi-other:
+ -  Constify tunable_attr_01 variables
+ -  Deconflict battery with thinkpad_acpi
+ -  Eliminate attribute-specific callbacks
+ -  Factor out tunable_attr_01 definition into a macro
+ -  Hide unsupported attributes using is_visible() callback
+ -  Retrieve private data from firmware_attributes device
+
+lenovo-ymc:
+ -  Modernize WMI driver and factor out events
+ -  Refresh posture on resume
+ -  Serialize WMI event handling
+ -  Use enumeration to represent device posture
+
+lenovo-yogabook:
+ -  Free IRQ before yogabook_remove()
+ -  Request IRQ after yogabook_probe()
+
+lenovo-yoga-tab2-pro-1380-fastcharger:
+ -  cancel work on teardown
+
+lg-laptop:
+ -  Fix input of super key
+ -  Fix possible LED deadlock
+ -  Improve keyboard backlight detection
+
+MAINTAINERS:
+ -  Add list and ABI file to Intel WMI SBL entry
+ -  Add maintainer entry of bitland-mifs-wmi driver
+ -  add myself as reviewer for the HP BIOSCFG driver
+ -  cover all files in drivers/platform/asus/
+
+mlxreg-io:
+ -  Initialize the I/O lock before registration
+ -  Size attribute tables from platform data
+
+msi-ec:
+ -  Add MSI Pulse GL76 11UEK EC firmware
+
+nvidia-wmi-ec-backlight:
+ -  Bound brightness values
+
+oxpec:
+ -  add OneXPlayer X2 Mini (G3E) DMI entry
+ -  Use the APEX charge registers on X2 Mini Pro
+
+panasonic-laptop:
+ -  add pr_fmt
+
+power: supply: core:
+ -  Add power_supply_has_property_direct()
+
+power: supply:
+ -  Enable struct power_supply_ext to be construct dynamically
+
+redmi-wmi:
+ -  Drop redmi-wmi driver
+
+samsung-galaxybook:
+ -  Ignore ACPI notification 0x71
+ -  Re-enable ACPI features on resume
+
+sony-laptop:
+ -  Preserve defaults for empty brightness tables
+
+string:
+ -  Export strnchrnul()
+
+surface: aggregator:
+ -  Fix use-after-free in ssh_ptl_shutdown()
+ -  Fix wrong completion list for pending packets
+ -  Guard error-injection trace events
+ -  propagate -EPROBE_DEFER from ssam_irq_setup()
+
+surface: aggregator_registry:
+ -  Add Surface Pro 12 (Intel)
+ -  Add thermal sensors and fan to Surface Pro 8
+ -  Add thermal sensors to SL7 group
+ -  Fix Surface Laptop 8th Edition compatible
+
+thinkpad_acpi:
+ -  Add a keyboard backlight auto-mode trigger
+ -  Add helper to read fan RPM registers
+ -  Add "unrestricted_leds" module parameter
+ -  convert hotkey_thread_data_mutex to a spinlock
+ -  Default charge_stop to 100 when unsupported
+ -  Detect auto-mode capability via MLCG
+ -  Don't poke keyboard backlight's LED core brightness
+ -  drop dead -ENXIO check in hotkey_init()
+ -  drop redundant input device parent assignment
+ -  Extract kbdlight notify helpers
+ -  Fix fan speed reporting on X9 Gen 1
+ -  Fix missing input event for TrackPoint double-tap
+ -  guard hotkey open/close under HOTKEY_POLL
+ -  remove early exit in hotkey_kthread()
+ -  remove unused hotkey_poll_active flag
+ -  Report auto keyboard backlight mode as off
+ -  Restore keyboard backlight level ourselves
+ -  simplify hotkey open/close and poll setup
+ -  Update charge_stop only after it was applied
+ -  update polling state in hotkey_user_mask_set()
+ -  use scoped_guard() for hotkey config locking
+
+tools/wmi: dell-smbios-example:
+ -  fix 1-byte stack buffer overflow in find_token()
+
+toshiba_acpi:
+ -  fix UAF after IIO registration failure
+
+touchscreen_dmi:
+ -  Add info for the Digma CITI 1804 tablet
+
+tuxedo:
+ -  Handle LampUpdateFlags in LampRangeUpdateReport
+
+uniwill-laptop:
+ -  Add MECHREVO JIAOLONG Series-X6xR55xK
+ -  Add SLIMBOOK Executive (13th Gen Intel)
+ -  Add support for MECHREVO WUJIE Series 15 X Pro
+ -  Add support for MECHREVO Yilong15Pro
+ -  Add support for XMG EVO 14 (E25)
+ -  Add TUXEDO Stellaris 16 - Gen8 - Intel
+ -  Expose battery health and cycle count on all devices
+ -  Expose raw battery capacity to userspace
+ -  Mark sysfs attributes as const
+ -  Report battery cycle count
+
+uniwill-wmi:
+ -  use devm_blocking_notifier_chain_register()
+
+wireless-hotkey:
+ -  Add support for Pegatron airplane button
+ -  Drive the HP airplane mode LED
+
+x86-android-tablets:
+ -  Avoid use-after-free of adap->dev on error
+ -  Put local pinctrl on error in Lenovo codec init
+ -  use 4-argument i2c_smbus_read_block_data()
+
+----------------------------------------------------------------
+
+ Documentation/ABI/stable/sysfs-driver-mlxreg-io    |  12 -
+ Documentation/ABI/testing/amdpmf-interface         |   2 +
+ .../ABI/testing/sysfs-bus-wmi-devices-emdoor-ewmi  |   7 +
+ Documentation/ABI/testing/sysfs-class-intel_pmt    |  35 +
+ .../ABI/testing/sysfs-driver-uniwill-laptop        |  11 +
+ .../admin-guide/laptops/thinkpad-acpi.rst          |   9 +-
+ MAINTAINERS                                        |  33 +-
+ drivers/platform/Kconfig                           |   2 +
+ drivers/platform/Makefile                          |   1 +
+ drivers/platform/arm64/Kconfig                     |   5 +-
+ drivers/platform/arm64/huawei-gaokun-ec.c          |   2 +
+ drivers/platform/arm64/lenovo-thinkpad-t14s.c      |   8 +
+ .../platform/arm64/lenovo-yoga-slim7x-gen11-ec.c   |  46 ++
+ drivers/platform/asus/Kconfig                      | 160 +++++
+ drivers/platform/asus/Makefile                     |  14 +
+ drivers/platform/{x86 => asus}/asus-armoury.c      |  23 +-
+ drivers/platform/{x86 => asus}/asus-armoury.h      | 133 +++-
+ drivers/platform/{x86 => asus}/asus-laptop.c       |   3 +-
+ drivers/platform/{x86 => asus}/asus-nb-wmi.c       |  44 ++
+ drivers/platform/{x86 => asus}/asus-tf103c-dock.c  |   0
+ drivers/platform/{x86 => asus}/asus-wireless.c     |   0
+ drivers/platform/{x86 => asus}/asus-wmi.c          | 142 ++--
+ drivers/platform/{x86 => asus}/asus-wmi.h          |   3 +
+ drivers/platform/{x86 => asus}/eeepc-laptop.c      |   2 +-
+ drivers/platform/{x86 => asus}/eeepc-wmi.c         |   0
+ drivers/platform/mellanox/mlxreg-io.c              |  51 +-
+ drivers/platform/surface/aggregator/controller.c   |  16 +-
+ .../platform/surface/aggregator/ssh_packet_layer.c |   6 +-
+ drivers/platform/surface/aggregator/trace.h        |  39 +-
+ .../platform/surface/surface_aggregator_registry.c |   9 +-
+ drivers/platform/x86/Kconfig                       | 204 ++----
+ drivers/platform/x86/Makefile                      |  16 +-
+ drivers/platform/x86/acer-wmi-battery.c            |  62 +-
+ drivers/platform/x86/acer-wmi.c                    |  64 ++
+ drivers/platform/x86/amd/hfi/hfi.c                 |   4 +-
+ drivers/platform/x86/amd/hsmp/hsmp.c               |  10 +
+ drivers/platform/x86/amd/pmc/mp1_stb.c             |   2 +-
+ drivers/platform/x86/amd/pmc/mp2_stb.c             |   4 +-
+ drivers/platform/x86/amd/pmc/pmc-quirks.c          |  34 +
+ drivers/platform/x86/amd/pmc/pmc.c                 |  11 +-
+ drivers/platform/x86/amd/pmf/Kconfig               |   1 +
+ drivers/platform/x86/amd/pmf/acpi.c                | 102 +--
+ drivers/platform/x86/amd/pmf/core.c                |  41 +-
+ drivers/platform/x86/amd/pmf/metrics.c             |  26 +-
+ drivers/platform/x86/amd/pmf/pmf.h                 | 327 ++++++++-
+ drivers/platform/x86/amd/pmf/spc.c                 | 212 ++++++
+ drivers/platform/x86/amd/pmf/sps.c                 | 194 ++++-
+ drivers/platform/x86/amd/pmf/tee-if.c              | 260 ++++++-
+ drivers/platform/x86/amd/pmf/util.c                |  95 ++-
+ drivers/platform/x86/amd/wbrf.c                    |  73 +-
+ drivers/platform/x86/apple-gmux.c                  |  45 +-
+ drivers/platform/x86/ayaneo-ec.c                   |  24 +-
+ drivers/platform/x86/bitland-mifs-wmi.c            | 582 +++++++++++----
+ drivers/platform/x86/dell/Kconfig                  |   2 +
+ drivers/platform/x86/dell/dell-laptop.c            |  50 +-
+ drivers/platform/x86/dell/dell-lis3lv02d.c         |   1 +
+ drivers/platform/x86/dell/dell-smbios-base.c       |   7 +-
+ drivers/platform/x86/dell/dell-smo8800-ids.h       |   2 +-
+ drivers/platform/x86/dell/dell-uart-backlight.c    |  56 +-
+ .../x86/dell/dell-wmi-sysman/dell-wmi-sysman.h     |   2 +-
+ .../x86/dell/dell-wmi-sysman/enum-attributes.c     |  25 +-
+ .../x86/dell/dell-wmi-sysman/int-attributes.c      |  20 +-
+ .../x86/dell/dell-wmi-sysman/passobj-attributes.c  |   5 +-
+ .../x86/dell/dell-wmi-sysman/string-attributes.c   |  25 +-
+ drivers/platform/x86/dell/dell-wmi-sysman/sysman.c |  18 +-
+ drivers/platform/x86/emdoor-intel-wmi.c            | 549 ++++++++++++++
+ drivers/platform/x86/hdaps.c                       |   2 +
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.c       |  12 +-
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.h       |  41 +-
+ .../x86/hp/hp-bioscfg/passwdobj-attributes.c       |  32 +-
+ .../platform/x86/hp/hp-bioscfg/spmobj-attributes.c |  11 +-
+ .../x86/hp/hp-bioscfg/surestart-attributes.c       |  17 +-
+ drivers/platform/x86/hp/hp-wmi.c                   | 152 +++-
+ drivers/platform/x86/hp/hp_accel.c                 |   1 +
+ drivers/platform/x86/huawei-wmi.c                  |  75 +-
+ drivers/platform/x86/intel/hid.c                   |  13 +
+ drivers/platform/x86/intel/int1092/intel_sar.h     |   9 +-
+ drivers/platform/x86/intel/plr_tpmi.c              |  31 +-
+ drivers/platform/x86/intel/pmc/arl.c               |  24 +-
+ drivers/platform/x86/intel/pmc/core.c              |  28 +-
+ drivers/platform/x86/intel/pmc/core.h              |   1 +
+ drivers/platform/x86/intel/pmc/lnl.c               |  12 +-
+ drivers/platform/x86/intel/pmc/mtl.c               |  12 +-
+ drivers/platform/x86/intel/pmc/nvl.c               |  16 +-
+ drivers/platform/x86/intel/pmc/spt.c               |   1 +
+ drivers/platform/x86/intel/pmc/wcl.c               |  12 +-
+ drivers/platform/x86/intel/pmt/crashlog.c          | 149 +++-
+ .../x86/intel/speed_select_if/isst_if_common.c     |   9 +-
+ drivers/platform/x86/intel/tpmi_power_domains.c    |  22 +-
+ drivers/platform/x86/intel/tpmi_power_domains.h    |   2 +
+ .../uncore-frequency/uncore-frequency-common.c     |  21 +-
+ .../intel/uncore-frequency/uncore-frequency-tpmi.c |   3 +-
+ drivers/platform/x86/intel_ips.c                   |   2 +-
+ drivers/platform/x86/intel_scu_ipcutil.c           |   1 +
+ drivers/platform/x86/lenovo/Kconfig                |   7 +
+ drivers/platform/x86/lenovo/ideapad-laptop.c       | 797 +++++++++++++++++----
+ drivers/platform/x86/lenovo/ideapad-laptop.h       |   9 +
+ drivers/platform/x86/lenovo/thinkpad_acpi.c        | 489 ++++++++-----
+ drivers/platform/x86/lenovo/wmi-events.c           |  38 +-
+ drivers/platform/x86/lenovo/wmi-events.h           |   1 +
+ drivers/platform/x86/lenovo/wmi-other.c            | 647 ++++++++---------
+ drivers/platform/x86/lenovo/ymc.c                  | 118 +--
+ .../x86/lenovo/yoga-tab2-pro-1380-fastcharger.c    |  14 +-
+ drivers/platform/x86/lenovo/yogabook.c             |  22 +-
+ drivers/platform/x86/lg-laptop.c                   |  42 +-
+ drivers/platform/x86/msi-ec.c                      |   1 +
+ drivers/platform/x86/nvidia-wmi-ec-backlight.c     |  39 +-
+ drivers/platform/x86/oxpec.c                       |   9 +-
+ drivers/platform/x86/panasonic-laptop.c            |   2 +
+ drivers/platform/x86/redmi-wmi.c                   | 154 ----
+ drivers/platform/x86/samsung-galaxybook.c          |  48 ++
+ drivers/platform/x86/sony-laptop.c                 |   3 +
+ drivers/platform/x86/synology-x86.c                | 200 ++++++
+ drivers/platform/x86/toshiba_acpi.c                |   1 +
+ drivers/platform/x86/touchscreen_dmi.c             |  23 +
+ drivers/platform/x86/tuxedo/nb04/wmi_ab.c          |   3 +-
+ drivers/platform/x86/uniwill/uniwill-acpi.c        | 321 ++++++---
+ drivers/platform/x86/uniwill/uniwill-wmi.c         |  17 +-
+ drivers/platform/x86/wireless-hotkey.c             |  80 ++-
+ drivers/platform/x86/x86-android-tablets/core.c    |  12 +-
+ drivers/platform/x86/x86-android-tablets/lenovo.c  |   2 +-
+ .../x86/x86-android-tablets/vexia_atla10_ec.c      |   4 +-
+ drivers/platform/x86/xiaomi-wmi-keys.c             | 134 ++++
+ drivers/power/supply/power_supply_core.c           |  29 +-
+ include/linux/platform_data/x86/asus-wmi.h         |   1 +
+ include/linux/power_supply.h                       |   3 +-
+ include/uapi/linux/amd-pmf.h                       |   3 +
+ include/uapi/linux/isst_if.h                       |   2 -
+ lib/string.c                                       |   1 +
+ tools/platform/x86/amd/test-pmf.c                  |  15 +-
+ tools/wmi/dell-smbios-example.c                    |  20 +-
+ 131 files changed, 6153 insertions(+), 1842 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-bus-wmi-devices-emdoor-ewmi
+ create mode 100644 drivers/platform/asus/Kconfig
+ create mode 100644 drivers/platform/asus/Makefile
+ rename drivers/platform/{x86 => asus}/asus-armoury.c (98%)
+ rename drivers/platform/{x86 => asus}/asus-armoury.h (95%)
+ rename drivers/platform/{x86 => asus}/asus-laptop.c (99%)
+ rename drivers/platform/{x86 => asus}/asus-nb-wmi.c (94%)
+ rename drivers/platform/{x86 => asus}/asus-tf103c-dock.c (100%)
+ rename drivers/platform/{x86 => asus}/asus-wireless.c (100%)
+ rename drivers/platform/{x86 => asus}/asus-wmi.c (97%)
+ rename drivers/platform/{x86 => asus}/asus-wmi.h (97%)
+ rename drivers/platform/{x86 => asus}/eeepc-laptop.c (99%)
+ rename drivers/platform/{x86 => asus}/eeepc-wmi.c (100%)
+ create mode 100644 drivers/platform/x86/emdoor-intel-wmi.c
+ delete mode 100644 drivers/platform/x86/redmi-wmi.c
+ create mode 100644 drivers/platform/x86/synology-x86.c
+ create mode 100644 drivers/platform/x86/xiaomi-wmi-keys.c
