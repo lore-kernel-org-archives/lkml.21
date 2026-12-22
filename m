@@ -1,61 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.125
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907080;
-	b=kq6FOh2Ey3CdHGrLmw7SnzbxvmEwnUPAIuqvFZARSyIyZvSn5cLoDrO2W4zCrxUHqsrk
-	 sArSI80rVgJAh/dE7+cIAWudZRcY/zvSleEsK6F8Rl/jbDE6/dpC8ehXiLLgGCtQ/DKQY
-	 4DczrkkZEh6LahxWEb3gjVicOVd5tmCH7g62vKyLyndCCksiDxY+CUHYX7iHgkZsaB7uX
-	 QJVE/bwC2eFb3B8qKhQSGg5koLSHNQscFPyGfsA0HKMO9QdbjIyTs1ZUzOEVe6QJv5EBK
-	 haxNvC4t4pxtDLfEm4tSee8MPuSjBHZUeZgyTzhK8NNaVHQZ+gocj+pM58PaKY95mmw==
+	t=1797907096;
+	b=DmY88CSme+CsHYEPMcq479nJVIRdT6l1mQEsiiKbUo5DhDcvSBR2XqGPH3YY5R0K9L08
+	 f6PEGUPvqpKkfrbpT7/LQ5HyTqbRAzPzyVWnpXofYtIgjSjUCu3j9ecHnxFcLWQflERXF
+	 WhB6XaCIE8tvfg+c2mB0WYT/KK4Z6vTpBGe23OqDXHvg+1gKmnyi3lf5lSsa8GTE/KukU
+	 4isDIJT4d6DdyfWAV79G1WbnL5btSq9CK1UTCpeuhh0aQPFNGUO3zym6DVYzTu2oqkEBI
+	 nnTrn9Z6SUeuaq0e6kRqJuuhuBBN1u4/8cTqg0GQG8RjtGgWRRZcECETbDyvdk9lTpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907080;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=EaFEzRcWLbBZqDNqm10N8Q4O6NmDKFlgPGofgsmZit8=;
-	b=4vAfCxq+d0rI23Pujf/RO4FHsdj96M7CVmgwFMWvES4ZF8KLxYO68ttZjDMp3qPXkm3Y
-	 1ob5jYqrcPv7HAbOJjw5yDSJQ4DqustEzJujIYcKiJEmosLW1ANfAXGlAoHGzVqnjvghI
-	 DZ8Iqf4dBu3PeGU351ENQxuMg/DUTh2Olo4Qn3V9Hy6+vb6dHMGa1lQ6t4dHQFZe75vsm
-	 qdcAE1sDGCaVnKE7mWjzcKIKgBFF5IaibSSDpu3W8CJALmnnB5mehrlDgIfb1cT4Akyr/
-	 /7zGKek14Mte06TiqlSbCHpvo3/wtafz4in2TVGPlxbVnTvDtd0vSkuudZp5mODePVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907096;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=kDJS8hatQVVzkDZvXE5o9claiwodpC/JklS0vTTcL0M=;
+	b=gogEbLlgyBbJyDEqdCNBEq5+SUAHnRKI1k4tOzo3zu0CVngo6uXc4r2zFdit+XtHG9iA
+	 KWMw2Nrq6f0iMADLF4Z8TAyNcKvjK9EZ4hTaIDTUy84c5d8+E2YiAu/0R1wAYvVd/8t65
+	 /pn1talFOuSJ+/xV1uM+hcQNWtMOiitvpuYlMqXHD9Pb2JTYawSpMJP3Af88yIECA0G8M
+	 wzdjmnMtVb1Tlr3LTvRaMjZMUe4GAiT4SmkstcxfLSkdu8eU7z0OPPV1GI0u14/9rBaR5
+	 /gRph/Z5K5Sw1R+IzHTkKmzv3VCeoGpke1GRuadF69hwJgApiNxNkqpfMWLM/f8/LDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=CN6Abn02;
-	arc=none smtp.remote-ip=115.124.28.125
-Received: from out28-125.mail.aliyun.com (out28-125.mail.aliyun.com [115.124.28.125])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oyRXeohL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F888606A337;
-	Tue, 22 Dec 2026 02:37:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F888606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD4A8606A31A;
+	Tue, 22 Dec 2026 02:38:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=CN6Abn02
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797907070; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=EaFEzRcWLbBZqDNqm10N8Q4O6NmDKFlgPGofgsmZit8=;
-	b=CN6Abn02fyRxlGB4/uiEGtgp2AzXHLgX6vyL4GsOY20IbIy3R/hgEg9645l0XMJaY7btxvGWnhsKD2scw/5IPKAH2nG1QYOWn6tDokePXJR+M6UuYfvvrk4xizBPkCedYCFg8h6nlxsTh8kCLBQl02c9DvoKcQv47xKyaTCC7z8=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436283|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.658815-0.00653276-0.334652;FP=15442640907855811444|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kTJY0FZ_1797907069;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kTJY0FZ_1797907069 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 10:37:50 +0800
-From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: ardb@kernel.org
-Cc: linux-efi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	rathodpriyank@google.com,
-	Liu Weibin <liuwb@xiaopeng.com>,
-	fangxy@xiaopeng.com,
-	stable@vger.kernel.org
-Subject: [PATCH v3] efi/cper: check the context information record before its size is used
-Date: Tue, 22 Dec 2026 10:37:49 +0800
-Message-ID: <20261222023749.299493-1-zhugl3@xiaopeng.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214082234.52772-1-zhugl3@xiaopeng.com>
-References: <20261214082234.52772-1-zhugl3@xiaopeng.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oyRXeohL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C8C91F000D9;
+	Tue, 22 Dec 2026 02:38:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797907096;
+	bh=kDJS8hatQVVzkDZvXE5o9claiwodpC/JklS0vTTcL0M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oyRXeohLKGeMfm1P08kVdDaqPkYzV/wgSDAOJQNtAbiXvMhWK/eXrqLAWm+IynTYa
+	 x+/hGYGwwm2ebHQAuihwH9C5b+UhRrfLm5HtMLBd3/RlzaHrLSYLd6YoFV0qjXJ8qF
+	 pTuU9/DO5H7owTqPJcxANsBU9yvoYh5tQBxImK9FD20NpOKh2mxoNRMt2jhacN1UNB
+	 WMUfcqaq+h2PFsB/1bFl96KqJ6OOnyEXko/CV2zfax0M1tUip1EM8apDAUpoZi/9At
+	 cZhhugITZak+urSv2+y5FmMm1MjJ9jEyk0/0CdWQYQcZX7AyKP75RULbyd++S7Bs3F
+	 4w+2K5LPE0Xvg==
+Message-ID: <sashiko-outbox-283635@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] PCI: Add KUnit tests for slot and bus reset
+ IOMMU handling
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>, linux-pci@vger.kernel.org
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <18b762669bd5f6c664b130426678a5b489f1e18d.1797906038.git.jiangtianfeng@linux.alibaba.com>
+References: <20261221010351.2458971-1-jiangtianfeng@linux.alibaba.com>
+ <cover.1797906038.git.jiangtianfeng@linux.alibaba.com>
+ <18b762669bd5f6c664b130426678a5b489f1e18d.1797906038.git.jiangtianfeng@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,82 +62,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 22 Dec 2026 02:38:15 +0000
 
-From: Liu Weibin <liuwb@xiaopeng.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] PCI: pciehp: UAF calling kthread_stop() on self-exiting test
+  worker
+--
 
-cper_print_proc_arm() walks the context information records of a
-processor error section and takes the size of each one from the record
-itself:
+commit d5946db156a5b7662ba39a1797fbbc5d623178ae
+Author: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 
-    for (i = 0; i < proc->context_info_num; i++) {
-            int size = ALIGN(sizeof(*ctx_info) + ctx_info->size, 16);
+PCI: Add KUnit tests for slot and bus reset IOMMU handling
 
-            printk("%sContext info structure %d:\n", pfx, i);
-            if (len < size) {
+This commit adds in-tree KUnit tests for PCI slot and bus reset IOMMU
+handling along with a pciehp lock-ordering test, using static stubs for
+low-level PCI and IOMMU boundaries.
 
-The length that is left in the section is only compared afterwards, so a
-record whose count says there is one more entry than the section holds
-makes the driver read the size field past the end of the section, and the
-size is then used to advance the pointer through the record.
+> diff --git a/drivers/pci/hotplug/pciehp_pci.c b/drivers/pci/hotplug/pcieh=
+p_pci.c
+> index 9f42cb2191507..29d5d8845ef39 100644
+> --- a/drivers/pci/hotplug/pciehp_pci.c
+> +++ b/drivers/pci/hotplug/pciehp_pci.c
+> @@ -147,3 +147,105 @@ void pciehp_unconfigure_device(struct controller *c=
+trl, bool presence)
 
-Check that the header of the record is inside the section, and that the
-register block it describes fits as well, before either is used.  The
-check is done in size_t arithmetic against the length rounded down to
-the 16 byte record granularity, so that the aligned size of a record is
-never computed from a size that overflows the signed comparison.
+[ ... ]
 
-Fixes: 2f74f09bce4f ("efi: parse ARM processor error")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
-Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
----
- drivers/firmware/efi/cper-arm.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+> +	complete(&ctx->rescan_held);
+> +	deadline =3D jiffies + HZ;
+> +	while (time_before(jiffies, deadline) && !kthread_should_stop()) {
+> +		if (down_write_trylock(&ctx->ctrl.reset_lock)) {
+> +			ctx->write_acquired =3D true;
+> +			up_write(&ctx->ctrl.reset_lock);
+> +			break;
+> +		}
+> +		cond_resched();
+> +	}
+> +out:
+> +	pci_unlock_rescan_remove();
+> +	return 0;
+> +}
+> +
+> +static void pciehp_test_reset_lock_order(struct kunit *test)
+> +{
+> +	struct pciehp_test_lock_ctx ctx =3D {};
+> +	struct task_struct *worker;
+> +
+> +	init_rwsem(&ctx.ctrl.reset_lock);
+> +	init_completion(&ctx.rescan_held);
+> +	down_read(&ctx.ctrl.reset_lock);
+> +	worker =3D kthread_run(pciehp_test_lock_worker, &ctx,
+> +			     "pciehp-lock-test");
 
-v3: do the check in size_t, round the length down to the record
-granularity and fold the two adjacent checks into one (Priyank), which
-also drops the duplicated error block (Sashiko).
+[ ... ]
 
-Compiled in an arm64 allmodconfig build, zero warnings.  Exercised
-with a userspace replica of the loop under ASan, with the records in a
-heap block of exactly their declared length: a record header that lies
-past the end of the section is a heap overflow on the current code and
-is rejected here, and a size of 0x7ffffff8 with a matching length makes
-the current code's ALIGN() wrap to a negative value and dump from beyond
-the block, which is rejected here as well; the new check was compared
-against a size_t computation of the aligned record size for every length
-up to 1024 and thirteen sizes without a difference.  Records that fit,
-including one that fills the section exactly, are still printed.
-Requires a firmware-generated APEI record with an ARM processor error
-section; not exercised at runtime.
+> +	pciehp_lock_rescan_remove(&ctx.ctrl);
+> +	kthread_stop(worker);
 
-diff --git a/drivers/firmware/efi/cper-arm.c b/drivers/firmware/efi/cper-arm.c
-index b21cb1232..6cb8645b5 100644
---- a/drivers/firmware/efi/cper-arm.c
-+++ b/drivers/firmware/efi/cper-arm.c
-@@ -313,14 +313,18 @@ void cper_print_proc_arm(const char *pfx,
- 	ctx_info = (struct cper_arm_ctx_info *)err_info;
- 	max_ctx_type = ARRAY_SIZE(arm_reg_ctx_strs) - 1;
- 	for (i = 0; i < proc->context_info_num; i++) {
--		int size = ALIGN(sizeof(*ctx_info) + ctx_info->size, 16);
-+		size_t size;
- 
- 		printk("%sContext info structure %d:\n", pfx, i);
--		if (len < size) {
-+		if (len < ALIGN(sizeof(*ctx_info), 16) ||
-+		    ctx_info->size > ALIGN_DOWN(len, 16) - sizeof(*ctx_info)) {
- 			printk("%ssection length is too small\n", newpfx);
--			printk("%sfirmware-generated error record is incorrect\n", pfx);
-+			printk("%sfirmware-generated error record is incorrect\n",
-+			       pfx);
- 			return;
- 		}
-+		size = ALIGN(sizeof(*ctx_info) + ctx_info->size, 16);
-+
- 		if (ctx_info->type > max_ctx_type) {
- 			printk("%sInvalid context type: %d (max: %d)\n",
- 				newpfx, ctx_info->type, max_ctx_type);
--- 
-2.43.0
+[Severity: Medium]
+Can kthread_stop(worker) trigger a use-after-free on worker's task_struct?
 
+kthread_run() does not take an extra task_struct reference for the caller,
+and pciehp_test_lock_worker() returns on its own without waiting for
+kthread_should_stop().  On the normal path, the worker unlocks and exits
+while the test thread is still waking up in pciehp_lock_rescan_remove():
+
+test thread                          pciehp-lock-test
+pciehp_test_reset_lock_order()
+  kthread_run(...)
+  pciehp_lock_rescan_remove()
+    up_read(&ctx.ctrl.reset_lock)
+                                     down_write_trylock(...)
+                                     up_write(&ctx.ctrl.reset_lock)
+                                     pci_unlock_rescan_remove()
+                                     return 0  (exits, task_struct freed)
+    mutex_lock(&pci_rescan_...)
+    down_read(&ctx.ctrl.reset_lock)
+  kthread_stop(worker)               <-- use-after-free
+
+The same race applies to the timeout paths, where kthread_stop() on a freed
+task_struct can crash boot-time KUnit runs.  Using kthread_create() with
+get_task_struct() and kthread_stop_put(), or waiting for
+kthread_should_stop() before returning, would keep worker alive.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797906038.gi=
+t.jiangtianfeng@linux.alibaba.com?part=3D2
