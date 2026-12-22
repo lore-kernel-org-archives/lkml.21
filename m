@@ -1,59 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797909447;
-	b=vPbYL9RzffTSOu0bVOGM4bCewBFu+8IzBCgWMS3KdT9LG4lsGIcoKdxBL2pONH+Xo8Ut
-	 ACccOJdwjJr7mMOZQ/TxZLOqInlf4oMvByrAqoW5G6tO14tbJ39EqVQHNg5u+HuR/L5zE
-	 I1WoLKBoHdP0Nzkwu9OYX8Ur1THkWEuKHdc5MgWWY6QZWtOhQ8mZxuH8bzsYrvJiME27r
-	 p/cPW8jrjTvhClGkaOS+uA5cDTD3C46leqhpl6bkc6hHw9rqxzU78x1APqdUZrPJga3lw
-	 d688l9eWXRTQcYWeUGauCmODm1J4K/VlZgGCPv5jyRo4Vn2OZ8/XJ+CdTU7rx0gEenw==
+	t=1797909454;
+	b=SX0jrL30W09p0ao43EmqfOCVeRVGdMCQGtIFAr31Wsow/OPmh4B8jAzb5FCxLPvyAVsU
+	 i2lxO8X6qn6S5EusLBxCAipR/4FBI4Wl+xYZVz9e2PNwm9NkSSNnBQwmmx3LF+uSmRkoP
+	 lxCZic7FMphlIAzqoiZjcXEUKdDtMYLVn9eCxOlFGpuDmUPIEjuyq1yGSC0UZM/J04lK+
+	 NoZJ4nAN0YU8NkutcuFvaS2mwQHvlnYfZupgS8xvU8QnDLdhCde0ds58o6udqHgwGRQ90
+	 QNxC9ngqYLwvfLoAv5Pg3ya9ou7Jk23WpPHkg0nrIdQxSsOBg2dTrk76yR1XkqVPPBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909447;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=guI7kIhqOWa2KW131Izi4Acu5K8RB9c+LUs9RyQ91oE=;
-	b=U0XN2+6JCeCLAbrSomNbRhash2PlpV1onDZ2HxEIwPsATr0362DF88iBJ8WQEtYWhnNJ
-	 mmtyX8yOoLJbjNsFZ4YRVG6Ok62sb8ToWWZIWlnQq7ngdMBW9hc3cK40fH7Feo98aysz/
-	 t8x0SwssfZHknEQ8DH0GvZQYdNpCobuDAqxx1EpmRQOXkwIFw1a3+jhDx352E3J43DFnE
-	 6fFUm1dOaYKVUNl85W6wFVCWjPw842K1+fnzUeDV44oYC45Eyf3GX4qvxBzTQh5Ut+iLh
-	 6ezDy34g774WJNlqtQDtYqA+B5DJGjhcxAnulOLbqYK4+RXBpWkga+7Bhz8hpIiF/WA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909454;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=m/XCJ9Auug9upkO2H2pfZOyXLo7xjHPrrbQZtwq89FU=;
+	b=uO7V1YU3zCsq5gK6zyoszOSrIqlZ3b7meAegg1+Vj4ZTu3QWkeKZI4h7fi4bcDobYVkr
+	 tUZ/yyUISVKSMNEsbs/ySUJNaxK9bGoUAB7AhD8HRHQofI1XwQojO+JjWIKibihJqIoqb
+	 9LXkZNoodZrL2kkUycFOHonidT+PYwx+VWlXbC/jJYeRzsemf84TBDVV2IzVNADFXYarX
+	 Dh+6Z2cbMR4v8pKFzyN2VVW0vRxNWmoiJef7RqmPoBmEOhtzmIFf/zdA/py45MzKqmK9S
+	 VhhVyr57yNSkubFEIlyoTdmERbYaWA/0So2mlVNb4hyLakFoRwpOHeo6uSSldCrzyeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=eXwOOtSr;
-	arc=none smtp.remote-ip=207.46.229.174
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11976606A33E;
-	Tue, 22 Dec 2026 03:17:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11976606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P5O4i2hq;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F45606A698
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:17:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80F45606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=eXwOOtSr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=guI7kIhqOWa2KW131Izi4Acu5K8RB9c+LUs9RyQ91oE=;
-	b=eXwOOtSrUKuUDQKb8Z62K6N3a7ealergyZPP2Uy7yKdbbhKtRWVNJugOfeNXQy
-	zasal6dxzgBGYTtN/iWK6u+zb75J75UwUICn1BJWsaCwAxibCdWET7/V52soNpjX
-	85gVibb7Q5Ie0+KY6Hmkimh4+nxoayeu0bJni8nvXMXgY=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgBnnxrC6ylrBC6MAA--.49618S2;
-	Tue, 22 Dec 2026 11:17:22 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wDXkt2_6ylrwiIdAQ--.53121S2;
-	Tue, 22 Dec 2026 11:17:20 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
- Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] backlight: qcom-wled: use disable_irq_nosync() for OVP IRQ
- under wled->lock
-Date: Tue, 22 Dec 2026 11:17:19 +0800
-Message-ID: <179790943910.243262.4702627617872226981@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P5O4i2hq
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-Type:Content-ID:Content-Description;
+	bh=m/XCJ9Auug9upkO2H2pfZOyXLo7xjHPrrbQZtwq89FU=; b=P5O4i2hqej3eS6OaiIWlRiNJRH
+	zYDFcI/f0P7HgPUHz90Uz12KqPwfmF4z+R7KY9WA5r6H7VgY6gOU0in96vEYMkbOHSlCiTcZWOLYF
+	wOFGRtV5ihqlIT2PqDcW1pMMILO2Awelty0V7bxmYw0a/crMSbu06DTHBs/EOneUqHJMXnAynT1kP
+	DJQoyvWC/+T0g9m0MMf0P7ps7Q3wjXhOFiIi/P/MBCe5UDtRg3E5gIVGg+JVgXxb8TDbUunUGpkeA
+	yCpdvVHo7MSm4jksryj3fANB1ldRQJcqizkHPKyCZISIcj6vaCQD0GJVnqripI9tumyCfzOcHKky4
+	g9bsFSHA==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfqNZ-00000009YUZ-3GRi;
+	Tue, 22 Dec 2026 03:17:33 +0000
+From: "Liam R. Howlett (Google)" <liam@infradead.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: maple-tree@lists.infradead.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	"Liam R. Howlett (Google)" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Pedro Falcato <pfalcato@suse.de>,
+	David Hildenbrand <david@kernel.org>
+Subject: [PATCH 18/45] tools/testing/vma: test VMA_ITERATOR() initial range
+Date: Mon, 21 Dec 2026 22:16:10 -0500
+Message-ID: <20261222031645.121343-19-liam@infradead.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261222031645.121343-1-liam@infradead.org>
+References: <20261222031645.121343-1-liam@infradead.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,94 +73,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgBnnxrC6ylrBC6MAA--.49618S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxGFykJw4xJFyDtr18uw47CFg_yoW5XrW8pa
-	yay34Yy3yFqr1v93W8AF1UZryru3y8GrW7GryxJa47Zwn8ZFn3WF1xZa4S9FWUJrykJ39I
-	9FyDZF4ruF48uw7anT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBSb7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
-	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
-	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8Jr0_Cr1UMIIF0xvEx4A2js
-	IEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxU8a0PUUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcJCGspRzUVwAAAsh
+Content-Transfer-Encoding: 8bit
 
-wled_module_enable() is called with wled->lock held from both
-wled_update_status() and wled_short_irq_handler().  When disabling the
-WLED module, if ovp_work is not pending, wled_module_enable() calls
-disable_irq(wled->ovp_irq) while still holding wled->lock.
+Sync VMA_ITERATOR() in tools/testing/vma/include/dup.h and verify that it
+matches vma_iter_init() and stops immediately when max <= addr.
 
-Meanwhile, the threaded interrupt handler wled_ovp_irq_handler()
-acquires wled->lock before running wled_auto_string_detection().  If an
-OVP interrupt is in flight when wled_module_enable(wled, false) calls
-disable_irq(), disable_irq() waits for wled_ovp_irq_handler() to finish
-while wled_ovp_irq_handler() blocks on wled->lock, causing a deadlock.
-
-Use disable_irq_nosync() in wled_module_enable() instead, and guard
-wled_auto_string_detection() in wled_ovp_irq_handler() under wled->lock
-against !wled->disabled_by_short and wled->brightness so an already
-in-flight OVP handler will not re-enable the module after it has been
-disabled.
-
-Fixes: 8663c188beea ("backlight: qcom-wled: Add auto string detection logic")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 ---
-Hi maintainers,
+ tools/testing/vma/include/dup.h |  1 +
+ tools/testing/vma/tests/vma.c   | 29 +++++++++++++++++++++++++++++
+ 2 files changed, 30 insertions(+)
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
-
-Thank you very much for your time and review.
-
-Best regards,
-Keqin Zhang
-
- drivers/video/backlight/qcom-wled.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/video/backlight/qcom-wled.c b/drivers/video/backlight/qcom-wled.c
-index a95eb6736642..b404de9787d0 100644
---- a/drivers/video/backlight/qcom-wled.c
-+++ b/drivers/video/backlight/qcom-wled.c
-@@ -366,7 +366,7 @@ static int wled_module_enable(struct wled *wled, int val)
- 			schedule_delayed_work(&wled->ovp_work, HZ / 100);
- 		} else {
- 			if (!cancel_delayed_work_sync(&wled->ovp_work))
--				disable_irq(wled->ovp_irq);
-+				disable_irq_nosync(wled->ovp_irq);
- 		}
- 	}
+diff --git a/tools/testing/vma/include/dup.h b/tools/testing/vma/include/dup.h
+index 62b6451eb53c8..fc67c232e90ca 100644
+--- a/tools/testing/vma/include/dup.h
++++ b/tools/testing/vma/include/dup.h
+@@ -434,6 +434,7 @@ struct vma_iterator {
+ 		.mas = {						\
+ 			.tree = &(__mm)->mm_mt,				\
+ 			.index = __addr,				\
++			.last = __addr,					\
+ 			.node = NULL,					\
+ 			.status = ma_start,				\
+ 		},							\
+diff --git a/tools/testing/vma/tests/vma.c b/tools/testing/vma/tests/vma.c
+index e973e0a6d1a82..3480cfb8bce85 100644
+--- a/tools/testing/vma/tests/vma.c
++++ b/tools/testing/vma/tests/vma.c
+@@ -681,6 +681,34 @@ static bool test_vma_flags_count(void)
+ 	return true;
+ }
  
-@@ -916,11 +916,11 @@ static irqreturn_t wled_ovp_irq_handler(int irq, void *_wled)
- 			int_sts, fault_sts);
- 
- 	if (fault_sts & WLED3_CTRL_REG_OVP_FAULT_BIT) {
--		if (wled->wled_auto_detection_required(wled)) {
--			mutex_lock(&wled->lock);
-+		mutex_lock(&wled->lock);
-+		if (!wled->disabled_by_short && wled->brightness &&
-+		    wled->wled_auto_detection_required(wled))
- 			wled_auto_string_detection(wled);
--			mutex_unlock(&wled->lock);
--		}
-+		mutex_unlock(&wled->lock);
- 	}
- 
- 	return IRQ_HANDLED;
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
++static bool test_vma_iterator_init(void)
++{
++	vma_flags_t vma_flags = mk_vma_flags(VMA_READ_BIT, VMA_WRITE_BIT,
++					     VMA_MAYREAD_BIT, VMA_MAYWRITE_BIT);
++	struct mm_struct mm = {};
++	VMA_ITERATOR(vmi, &mm, 0x5000);
++	VMA_ITERATOR(vmi_clean, &mm, 0);
++	struct vma_iterator vmi_init;
++	struct vm_area_struct *vma;
++
++	vma_iter_init(&vmi_init, &mm, 0x5000);
++	ASSERT_EQ(vmi.mas.index, vmi_init.mas.index);
++	ASSERT_EQ(vmi.mas.last, vmi_init.mas.last);
++
++	vma = alloc_and_link_vma(&mm, 0x4000, 0x8000, 4, vma_flags);
++	vma_set_anonymous(vma);
++
++	ASSERT_EQ(vma_iter_next_range_limit(&vmi, 0x3000), NULL);
++	ASSERT_EQ(vma_iter_next_range_limit(&vmi_init, 0x3000), NULL);
++	ASSERT_EQ(vmi.mas.status, ma_overflow);
++	ASSERT_EQ(vmi.mas.index, vmi_init.mas.index);
++	ASSERT_EQ(vmi.mas.last, vmi_init.mas.last);
++	ASSERT_EQ(vma_iter_addr(&vmi), 0x5000);
++
++	cleanup_mm(&mm, &vmi_clean);
++	return true;
++}
++
+ static void run_vma_tests(int *num_tests, int *num_fail)
+ {
+ 	TEST(copy_vma);
+@@ -697,4 +725,5 @@ static void run_vma_tests(int *num_tests, int *num_fail)
+ 	TEST(vma_flags_and);
+ 	TEST(append_vma_flags);
+ 	TEST(vma_flags_count);
++	TEST(vma_iterator_init);
+ }
 -- 
-2.43.0
+2.47.3
 
