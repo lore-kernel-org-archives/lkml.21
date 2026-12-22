@@ -1,63 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797909897;
-	b=Xbm/vppfvvwenPpoMNC7/L013DuDkunUGdj2jNagHY0OFncyFOSFURbNJA+4vTxRNcG2
-	 CXMfr09YTGVIdI+O7ha9rmNKiA3TzRknp9u1SL8EXTKcBK60n7j+TPSO7RQk7hhk2V/+S
-	 88wbBwDcG3KNM/19NmItl6YDQPm7e1k8yqx6e9X6ryHsZK+nfaJBk61pV8B7kLbueSuoo
-	 E/08TNG4ctOhOwU+8T8O5l/KjFWyoA/n/nVxreCWaouc+xq8OjMoPpFxWtbopjy0QcS8g
-	 wIx+VSPuTRH4aYHRoPE9yo9TjwCNT30STOUPjaDwy0tKxoTh6KaADQf9RkKv0dzby7A==
+	t=1797909947;
+	b=FdYg0N0tvRhwZnUiGjEWHvy7xpgp79lg0PMmF2d2Gq8Zr9mEc+w/Ck1tAwQNab5jjIDC
+	 e5uCHA1OkW8eAELHbFi6C1qi3jLN9EFAE9Ot3znGtnGrrwr0XIPDZsfrspWMJSpCMVVMA
+	 2fnkwVyLw2Y/dmrg0gPkvwqRr0se0qEXXMMHY88yBmfE3bhOWOHBVVp4VD0Y55ZZENXDQ
+	 FaTtHl/EMWYkfCOBG0dauZjNOSTx4zbKxXAfKENIy0CPA16M7LhF0AkKl9tXoA2gdGv/C
+	 39LZWNDXG2uh8pvg3T3HqRDWpq/x3F0jeTeSJ6zFGAq1FQatVtNnuJOENW1uz/VDwng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909897;
-	h=DMARC-Filter:DKIM-Signature:Content-Type:In-Reply-To:To:Cc:Subject:
-	 Date:X-Original-From:From:X-Lms-Return-Path:Content-Transfer-Encoding:
-	 Message-Id:Mime-Version:References;
-	bh=yWFz5Af29rE6A+9Zw0+nsVXCyPW+fxajWE0sZejt+4I=;
-	b=MLw4sdZy2p8QSqgZzZwBuK6uaia7fluJrBOlqGMwahMle+NAWe4LjFqBfsrU6rwxMyHg
-	 9jONDST/X4ApSO0wqu92Ue03Fdb+gB/rShoSp51/PK8hpgTkk3G3z3+nBGbnmGu3XxW5N
-	 LG2AUR8mIb3V4uKeXmbbBIT639/rWkklNchazejC+WZHrA2xD2n1hSo4V3YE4NUcOAOM8
-	 5JVghFT/EzUr3fPiNDTfW9qaBCwXekFjkQY4iIDOrUgJIcYRLzGzlhnQJhmAoZHjvAlU4
-	 t3esewf61Fy5P5ewF7BO7aD/RrgKYhci9DxLtkme6XlGU75oooeURIRtWaYYGiiKMhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909947;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
+	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
+	 From:To:Cc:Cc:Cc:Cc:Cc:Cc:Cc:Cc:Cc:Cc:Cc:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Sl80hVb0HWRShlHouUnanBwWpxCXkjZGs7Ii4Y+GU7U=;
+	b=APkkyxCnavhVvsdw+2QkJuY3g6tUiv7rlnQxTqymGFaXcv3OxR8zDoY1guxQ+c2UKgyZ
+	 HpIaEgA7IJzuuOOnz3U9u9kuTydggPr2sa63Kuwmn/gs6TapJTTGeFhZOdCQuoUM8smmu
+	 cOLc2yu8nSKuMq9vbZ2S6LYudem4Y/fEb7HSaL/RTezYCf2SXLdCmsCA5HVd/JbBHR9Y4
+	 8V1kr0rvrQFYzLsD9dGmhjxlf4Y5WfLgPNB0E75enIEalbxRECXEoB51nq1rGhfwkmNj1
+	 9aCZ+vK0Z7ssaNR4P6iB6Q/P4TKS7RFuEcjisCwVMsChlTBMvwwz6/IwqQSRyJGUQBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=FArg09Tj;
-	arc=none smtp.remote-ip=209.127.230.114
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D679C606A336
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:24:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D679C606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=FArg09Tj
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797909892; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=yWFz5Af29rE6A+9Zw0+nsVXCyPW+fxajWE0sZejt+4I=;
- b=FArg09TjKaEMjB17oYDLu1LDj4CDHLkupb+PEzhX004uAJLx0cTDDeuweadw1OrKJZqqgH
- NJjpY9W100vKj+1cwFcxwuyOmOhGF+47DlJQQiz+bB+ZOThYL6hZBYE5XfS9Yk3LVHAUub
- +3bTRiPDac0FqtLoDfN0OwktOanLfyhco1YfoQw39PuVA5iebi0MxEEjTgv6rv5z9/YlNR
- Zu57e2YU6w6zLaOows+nQ9BLNv0YEm/6UJ+4ACFNLFWIBhvXjmgQkQ2diwhyXMCJ2AV6OP
- u/YJCXbQpblKXO+4UzU6EO1fdw2eYvdwV3n/SpG7O/eqlvQRzL7DfkeSwQRzfw==
-Content-Type: text/plain; charset=UTF-8
-In-Reply-To: <20261222112403.1344614-1-maxing.lan@bytedance.com>
-To: "Theodore Ts'o" <tytso@mit.edu>, "Jan Kara" <jack@suse.cz>
-Cc: "Zhang Yi" <yi.zhang@huawei.com>, 
-	"Baokun Li" <libaokun@linux.alibaba.com>, 
-	"Ojaswin Mujoo" <ojaswin@linux.ibm.com>, 
-	"Ritesh Harjani" <ritesh.list@gmail.com>, <linux-ext4@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: [PATCH 3/3] ext4: commit transaction on block-aligned O_SYNC ext4_zero_range()
-Date: Tue, 22 Dec 2026 11:24:06 +0800
-X-Original-From: Xing Ma <maxing.lan@bytedance.com>
-From: "Xing Ma" <maxing.lan@bytedance.com>
-X-Lms-Return-Path: <lba+26b29ed82+917a5d+vger.kernel.org+maxing.lan@bytedance.com>
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222112403.1344614-4-maxing.lan@bytedance.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A6F8606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:25:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A6F8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 57728832fdb711f19a56ed5b684f684d-20261222
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:a2d1e335-66c6-4477-952b-d7aca7d31bc0,IP:-15
+	,URL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
+	ION:release,TS:-40
+X-CID-INFO: VERSION:1.3.19,REQID:a2d1e335-66c6-4477-952b-d7aca7d31bc0,IP:-15,U
+	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:-40
+X-CID-META: VersionHash:7db8b62,CLOUDID:7a2194aea7de5086b1715d8ca03c4dc4,BulkI
+	D:261222112533I8CSE35I,BulkQuantity:0,SF:19|66|72|78|102|127|865|898,TC:ni
+	l,Content:0|15|50|99,EDM:-3,IP:1,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC
+	:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FSD,TF_CID_SPAM_IBB
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 57728832fdb711f19a56ed5b684f684d-20261222
+X-User: limuzi@kylinos.cn
+Received: from lmz-pc [(123.150.8.42)] by mailgw.kylinos.cn
+	(envelope-from <limuzi@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 417308380; Tue, 22 Dec 2026 11:25:31 +0800
+From: limuzi <limuzi@kylinos.cn>
+To: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Will Deacon <will@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Juri Lelli <juri.lelli@redhat.com>
+Cc: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
+Cc: Valentin Schneider <vschneid@redhat.com>
+Subject: [RFC PATCH] arch_topology: Keep MC/CLS masks within the NUMA node
+Date: Tue, 22 Dec 2026 11:25:28 +0800
+Message-ID: <179790992896.1337878.12157455470055895687@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,168 +78,175 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261222112403.1344614-1-maxing.lan@bytedance.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Commit c174e6d6979a ("ext4: fix transaction issues for ext4_fallocate
-and ext_zero_range") added an early return in ext4_zero_range() when
-neither end of the range has a partial block, because
-ext4_alloc_file_blocks() already updates i_size, i_disksize, and
-i_sync_tid.  While that change added jbd2_complete_transaction() for
-O_SYNC in ext4_fallocate() (later converted to ext4_fc_commit()), it
-omitted waiting for transaction commit on the aligned early-return path
-of ext4_zero_range().
+A QEMU guest can be started with 96 possible CPUs, 92 online CPUs,
+two sockets with 48 cores each, and two NUMA nodes covering CPUs
+0-45 and 46-91.  PPTT then describes socket0 as CPUs 0-47 and
+socket1 as CPUs 48-95, while SRAT describes node1 as CPUs 46-91.
+CPUs 46-47 therefore belong to socket0 but to node1.
 
-As a result, on journaled ext4 filesystems, block-aligned
-FALLOC_FL_ZERO_RANGE and FALLOC_FL_WRITE_ZEROES calls on synchronous
-files return success while extent conversions and i_size updates remain
-uncommitted in the journal, and direct zeroout writes on external
-journals lack a data-device flush barrier.
+cpu_coregroup_mask() picks the smallest of the NUMA node, the
+package siblings and the LLC siblings for each CPU independently.
+For this topology it returns 0-45 for CPUs 0-45 (node fallback),
+46-91 for CPUs 46-47 (node fallback) and 48-91 for CPUs 48-91
+(package subset).  The MC masks 46-91 and 48-91 partially overlap,
+which topology_span_sane() rejects before building the sched
+domains.  build_sched_domains() then aborts, leaving the system
+without any sched domain and therefore without load balancing.
 
-Record EXT4_I(inode)->i_sync_tid in ext4_zero_range() under
-inode_lock() and filemap_invalidate_lock() when ret == 0 and O_SYNC
-(which includes O_DSYNC) or IS_SYNC(inode) is set on a journaled
-filesystem, then wait for completion in ext4_fallocate() after
-releasing both locks (matching ext4_sync_file()'s unlocked commit
-context).  Check jbd2_trans_will_send_data_barrier(journal, sync_tid)
-when JBD2_BARRIER is set before calling
-jbd2_complete_transaction(journal, sync_tid), and issue
-blkdev_issue_flush(inode->i_sb->s_bdev) if needs_barrier is set and the
-commit succeeded (skipping the device flush when commit already failed
-with an error).  This avoids an extra flush in the common
-internal-journal running-transaction case while ensuring direct
-data-device writes (ext4_iomap_sync_zeroed_eof(),
-ext4_split_extent_zeroout(), and FALLOC_FL_WRITE_ZEROES) are flushed on
-external journals before fallocate() returns.
+Keep node-clipped copies of the MC and CLS masks for the scheduler.
+The intersection with the local NUMA node guarantees that non-NUMA
+masks are either identical or disjoint, while the sysfs topology
+still exposes the hardware package/cluster masks unchanged.
 
-Use jbd2_complete_transaction() rather than ext4_fc_commit(): in
-addition to matching the full-commit semantics of the unaligned
-ext4_zero_range() path, ext4_fc_commit() can currently return 0
-(EXT4_FC_STATUS_SKIPPED) if a concurrent fast commit advances
-s_fc_subtid while this inode's update is still in FC_Q_STAGING (or
-after a concurrent aborted full commit advances j_commit_sequence),
-which would also invalidate jbd2_trans_will_send_data_barrier().
-Aborted journals return -EIO via the preceding
-jbd2_complete_transaction() fix.
+Reproducer:
+  qemu-system-aarch64 -M virt,gic-version=3 -cpu host -m 4G \
+    -smp 92,maxcpus=96,sockets=2,cores=48,threads=1 \
+    -numa node,nodeid=0,cpus=0-45 -numa node,nodeid=1,cpus=46-91 ...
 
-Note for stable backports: external-journal data-device flushing via
-jbd2_trans_will_send_data_barrier() relies on commit aac45075f6d7
-("jbd2: add a missing data flush during file and fs synchronization"),
-commit b8e62a68c59f ("jbd2: check return value of blkdev_issue_flush()
-when committing"), and (for journal_async_commit) commit 9e3cb03d3933
-("jbd2: check return value of blkdev_issue_flush() for async commits").
-Pre-existing nojournal O_SYNC durability across ext4_fallocate()
-(matching ext4_do_fallocate()), unaligned external-journal
-direct-zeroout flushing, and mid-block old-EOF writeback under
-nobuffered_iomap (shared with ext4_do_fallocate(), including
-data=ordered with data_err=ignore) are outside the scope of this
-change.
+Without the fix the guest warns in build_sched_domains
+(topology_span_sane), /proc/schedstat has no domain lines and 96
+busy loops all run on CPU0.  With the node-clipped masks the
+non-NUMA masks are 0-45, 46-47 and 48-91, so the sanity check
+passes and all 92 CPUs can take the load.
 
-Verified in KVM (CONFIG_PROVE_LOCKING=y, 0 lockdep warnings):
-- On scsi_debug (lbpws=1, write-back cache) with an external journal
-  and block:block_rq_issue tracing during aligned O_SYNC
-  FALLOC_FL_WRITE_ZEROES on an existing written 8192B file: unpatched
-  issues WZS on the data device with no data-device flush and no
-  journal commit; patched issues WZS on the data device, then FF
-  (FLUSH) on the data device (via jbd2_trans_will_send_data_barrier()
-  setting t_need_data_flush on the running transaction), then journal
-  metadata/commit writes and flushes on the external journal before
-  fallocate() returns.  When sync_tid has already passed
-  T_COMMIT_DFLUSH, the post-commit blkdev_issue_flush() fallback
-  ensures the data device is flushed before fallocate() returns.
-- With dm-flakey drop_writes enabled after fallocate() returns,
-  followed by unmount, reload without drop_writes, and remount (testing
-  post-return metadata commit persistence across simulated crash),
-  across data=ordered (^fast_commit and +fast_commit), data=journal,
-  and external-journal data=ordered mounts:
-  - In-place aligned O_SYNC ZERO_RANGE (0..8192 on an 8192B file):
-    unpatched reverts all 8192 bytes; patched preserves st_size=8192
-    and 8192 zeroed bytes.
-  - EOF-extending aligned O_SYNC ZERO_RANGE (0..16384 on an 8192B file,
-    isolated mount): unpatched reverts st_size to 8192 with 8192 old
-    non-zero bytes; patched preserves st_size=16384 and 16384 zero
-    bytes.
-  - KEEP_SIZE aligned O_SYNC ZERO_RANGE (0..16384 on an 8192B file):
-    patched preserves st_size=8192, 8192 zeroed bytes within EOF, and
-    the 8192..16384 FIEMAP_EXTENT_UNWRITTEN extent beyond EOF (verified
-    via FS_IOC_FIEMAP).
-  - O_DSYNC, IS_SYNC (chattr +S), unaligned, and partial-block cases
-    all pass byte-level readback and e2fsck -fn clean after remount.
-- With dm-flakey error_writes enabled before block-aligned O_SYNC
-  ZERO_RANGE, unpatched returns 0 whereas patched returns -EIO across
-  both ^fast_commit and +fast_commit mounts.
+Reproduced on Kylin V11 6.6.0-32.7; the patch was compile-tested on
+the Kylin V11 6.6.0-81.112 kernel and rebased onto mainline v7.4.0.
+The same logic was boot-tested on a downstream 4.19 kernel.
 
-Fixes: c174e6d6979a ("ext4: fix transaction issues for ext4_fallocate and ext_zero_range")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xing Ma <maxing.lan@bytedance.com>
+Signed-off-by: limuzi <limuzi@kylinos.cn>
 ---
- fs/ext4/extents.c | 25 ++++++++++++++++++++++---
- 1 file changed, 22 insertions(+), 3 deletions(-)
+ drivers/base/arch_topology.c  | 70 ++++++++++++++++++++++-------------
+ include/linux/arch_topology.h |  2 +
+ 2 files changed, 47 insertions(+), 25 deletions(-)
 
-diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-index 4a4c95602b6b..de3c647c700a 100644
---- a/fs/ext4/extents.c
-+++ b/fs/ext4/extents.c
-@@ -4840,7 +4840,8 @@ static int ext4_collapse_range(struct file *file, loff_t offset, loff_t len);
- static int ext4_insert_range(struct file *file, loff_t offset, loff_t len);
+diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
+index e51fc9f..9df0d27 100644
+--- a/drivers/base/arch_topology.c
++++ b/drivers/base/arch_topology.c
+@@ -702,29 +702,7 @@ EXPORT_SYMBOL_GPL(cpu_topology);
  
- static long ext4_zero_range(struct file *file, loff_t offset,
--			    loff_t len, int mode)
-+			    loff_t len, int mode, tid_t *sync_tid,
-+			    bool *need_sync)
+ const struct cpumask *cpu_coregroup_mask(int cpu)
  {
- 	struct inode *inode = file_inode(file);
- 	handle_t *handle = NULL;
-@@ -4931,8 +4932,14 @@ static long ext4_zero_range(struct file *file, loff_t offset,
- 	}
- 
- 	/* Finish zeroing out if it doesn't contain partial block */
--	if (IS_ALIGNED(offset | end, blocksize))
-+	if (IS_ALIGNED(offset | end, blocksize)) {
-+		if (!ret && ((file->f_flags & O_SYNC) || IS_SYNC(inode)) &&
-+		    EXT4_JOURNAL(inode)) {
-+			*sync_tid = EXT4_I(inode)->i_sync_tid;
-+			*need_sync = true;
-+		}
- 		return ret;
-+	}
- 
- 	/*
- 	 * In FALLOC_FL_WRITE_ZEROES mode, edges that have been partially
-@@ -5035,6 +5042,8 @@ long ext4_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
- {
- 	struct inode *inode = file_inode(file);
- 	struct address_space *mapping = file->f_mapping;
-+	bool need_sync = false;
-+	tid_t sync_tid = 0;
- 	int ret;
- 
- 	/*
-@@ -5100,7 +5109,8 @@ long ext4_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
- 		break;
- 	case FALLOC_FL_ZERO_RANGE:
- 	case FALLOC_FL_WRITE_ZEROES:
--		ret = ext4_zero_range(file, offset, len, mode);
-+		ret = ext4_zero_range(file, offset, len, mode,
-+				      &sync_tid, &need_sync);
- 		break;
- 	default:
- 		ret = -EOPNOTSUPP;
-@@ -5110,6 +5120,15 @@ long ext4_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
- 	filemap_invalidate_unlock(mapping);
- out_inode_lock:
- 	inode_unlock(inode);
-+	if (!ret && need_sync) {
-+		journal_t *journal = EXT4_JOURNAL(inode);
-+		bool needs_barrier = (journal->j_flags & JBD2_BARRIER) &&
-+			!jbd2_trans_will_send_data_barrier(journal, sync_tid);
-+
-+		ret = jbd2_complete_transaction(journal, sync_tid);
-+		if (!ret && needs_barrier)
-+			ret = blkdev_issue_flush(inode->i_sb->s_bdev);
-+	}
- 	return ret;
+-	const cpumask_t *core_mask = cpumask_of_node(cpu_to_node(cpu));
+-
+-	/* Find the smaller of NUMA, core or LLC siblings */
+-	if (cpumask_subset(&cpu_topology[cpu].core_sibling, core_mask)) {
+-		/* not numa in package, lets use the package siblings */
+-		core_mask = &cpu_topology[cpu].core_sibling;
+-	}
+-
+-	if (last_level_cache_is_valid(cpu)) {
+-		if (cpumask_subset(&cpu_topology[cpu].llc_sibling, core_mask))
+-			core_mask = &cpu_topology[cpu].llc_sibling;
+-	}
+-
+-	/*
+-	 * For systems with no shared cpu-side LLC but with clusters defined,
+-	 * extend core_mask to cluster_siblings. The sched domain builder will
+-	 * then remove MC as redundant with CLS if SCHED_CLUSTER is enabled.
+-	 */
+-	if (IS_ENABLED(CONFIG_SCHED_CLUSTER) &&
+-	    cpumask_subset(core_mask, &cpu_topology[cpu].cluster_sibling))
+-		core_mask = &cpu_topology[cpu].cluster_sibling;
+-
+-	return core_mask;
++	return &cpu_topology[cpu].mc_sibling;
  }
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_fallocate);
+ 
+ const struct cpumask *cpu_clustergroup_mask(int cpu)
+@@ -734,10 +712,39 @@ const struct cpumask *cpu_clustergroup_mask(int cpu)
+ 	 * cpu_coregroup_mask().
+ 	 */
+ 	if (cpumask_subset(cpu_coregroup_mask(cpu),
+-			   &cpu_topology[cpu].cluster_sibling))
++			   &cpu_topology[cpu].cls_sibling))
+ 		return topology_sibling_cpumask(cpu);
+ 
+-	return &cpu_topology[cpu].cluster_sibling;
++	return &cpu_topology[cpu].cls_sibling;
++}
++
++/*
++ * The scheduler's non-NUMA domains (MC and CLS) must be either identical
++ * or disjoint.  A package or cluster can straddle a NUMA node boundary
++ * (e.g. PPTT describes socket0 as CPUs 0-47 while SRAT describes node1
++ * as CPUs 46-91), which makes the per-CPU "smallest sibling mask"
++ * selection return partially overlapping masks and makes
++ * topology_span_sane() reject the topology.  Keep node-clipped copies
++ * for the scheduler; the sysfs topology stays unchanged.
++ */
++static void update_mc_cls_masks(unsigned int cpu)
++{
++	struct cpu_topology *topo = &cpu_topology[cpu];
++	const struct cpumask *node_mask = cpumask_of_node(cpu_to_node(cpu));
++	cpumask_t llc_mask;
++
++	cpumask_and(&topo->cls_sibling, &topo->cluster_sibling, node_mask);
++	cpumask_and(&topo->mc_sibling, &topo->core_sibling, node_mask);
++
++	if (last_level_cache_is_valid(cpu)) {
++		cpumask_and(&llc_mask, &topo->llc_sibling, node_mask);
++		if (cpumask_subset(&llc_mask, &topo->mc_sibling))
++			cpumask_copy(&topo->mc_sibling, &llc_mask);
++	}
++
++	if (IS_ENABLED(CONFIG_SCHED_CLUSTER) &&
++	    cpumask_subset(&topo->mc_sibling, &topo->cls_sibling))
++		cpumask_copy(&topo->mc_sibling, &topo->cls_sibling);
+ }
+ 
+ void update_siblings_masks(unsigned int cpuid)
+@@ -778,6 +785,9 @@ void update_siblings_masks(unsigned int cpuid)
+ 		cpumask_set_cpu(cpuid, &cpu_topo->thread_sibling);
+ 		cpumask_set_cpu(cpu, &cpuid_topo->thread_sibling);
+ 	}
++
++	for_each_online_cpu(cpu)
++		update_mc_cls_masks(cpu);
+ }
+ 
+ static void clear_cpu_topology(int cpu)
+@@ -794,6 +804,11 @@ static void clear_cpu_topology(int cpu)
+ 	cpumask_set_cpu(cpu, &cpu_topo->core_sibling);
+ 	cpumask_clear(&cpu_topo->thread_sibling);
+ 	cpumask_set_cpu(cpu, &cpu_topo->thread_sibling);
++
++	cpumask_clear(&cpu_topo->mc_sibling);
++	cpumask_set_cpu(cpu, &cpu_topo->mc_sibling);
++	cpumask_clear(&cpu_topo->cls_sibling);
++	cpumask_set_cpu(cpu, &cpu_topo->cls_sibling);
+ }
+ 
+ void __init reset_cpu_topology(void)
+@@ -826,6 +841,11 @@ void remove_cpu_topology(unsigned int cpu)
+ 		cpumask_clear_cpu(cpu, topology_llc_cpumask(sibling));
+ 
+ 	clear_cpu_topology(cpu);
++
++	for_each_online_cpu(sibling) {
++		if (sibling != cpu)
++			update_mc_cls_masks(sibling);
++	}
+ }
+ 
+ #if defined(CONFIG_ARM64) || defined(CONFIG_RISCV)
+diff --git a/include/linux/arch_topology.h b/include/linux/arch_topology.h
+index ebd7f89..c23c6ee 100644
+--- a/include/linux/arch_topology.h
++++ b/include/linux/arch_topology.h
+@@ -68,6 +68,8 @@ struct cpu_topology {
+ 	cpumask_t core_sibling;
+ 	cpumask_t cluster_sibling;
+ 	cpumask_t llc_sibling;
++	cpumask_t mc_sibling;
++	cpumask_t cls_sibling;
+ };
+ 
+ #ifdef CONFIG_GENERIC_ARCH_TOPOLOGY
 -- 
-2.39.5
+2.25.1
+
