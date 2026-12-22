@@ -1,104 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.136
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797955801;
-	b=Wdb9gzHD6lfy1f9vgwE4jjkLGygN4MxAci3X7eTywc423yOdQpY0ovdsxmFv83Klh+1e
-	 /De8MspCtH3wOAmqn7mVKxQdFj4NJuX6GneXDYvNjIQaiC6NFgleKqbmFLcrtGUOa9ldD
-	 ELnwFp3Kg4yo6iemJ63DudmfpbXBpk5IE4tNSwuVbPkWRrcrHvqu4+MD0UdEJdYeQ249x
-	 iCbEIF2tNi18GCGopB2t3RlGEkIqv6iFwp7zwW1IOSAVyUTXJ+/abQB0w4OZZ6EHqIZpA
-	 r7xcObnQSTR3qxE+ihr0L2Am87E95Iy7b0qrP5Icd6UpZwUm3V0Z7CG9XypC+nBU9iQ==
+	b=NKcjsnYo4/5UmqQxOexdA7WcW2yUvoN2g9+ycJHy3V7AnLno8e2bB57zPCBqYi7Tiht5
+	 uZn5UcspTfRZYYnim3xHD5pnLt+X1kLqUqfJPhj/NCBIsdhThXOt4Ghi58ZmqqkTVEzWf
+	 EA8vjkg6gpTclu+6TWqrj2lkguZneoEjKbhy5sahxGMMqtsicrJFlrqBQjkQb1anhmxHe
+	 DKrbS4OSHWiD1hfr1nVAWSC+zxoKclIbkStn2xypcXdsHBV0MwdJsLG0Kdo03FwaUpuVl
+	 rYOB5UQzV32yrUUERIUbRs1ZJR3GaHHC3GoJp7xZnhOhNaU2aHDyFFKdO6W0nSBIW2Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797955801;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=YfX0qDTEUyAZ2PQy2pl1AkUMigtj2msOAYrkbbZFGY4=;
-	b=0+o8RHyRm6LWWUgFt0V5AbCyBQN5yDw8CIS8GkF7g1O6IOIwjHFrWS+w0MWyf0ESVsaF
-	 DW9QPFuDeR3/q0hmCQBaAZAQ4ZeMmp8OjL86GfDNADsSulWmVkkZiWawnQVwobVlrqK33
-	 JjyHifZxFVPHrCJhJb/gvIqRwSS6ESdakJUM0MobtAYmfHQiokKciUBQHi6RtbOrlK3PJ
-	 veVQZ3r2FkSt5Nc387pgejBws1ZYp5Pjc4kd7KIhSoYUeU5G+cW8Sraa6cG/aYXHCS3gO
-	 SRuMV7nMhQYHyL170PSpJdGsR3YbniniQwUXQ9Ju+tnYNfXkdVwFLMdG0qB6td7IIYA==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TkHS4Brgk5SV44JTuEVWoysjKiZcz0USseU6SEfavgc=;
+	b=GxSpbbUzwplXL82xnvV51Mv9XI0UwLIgRcLrzsnJcgAcCabpdJ9a+fW2x9lAOgmuUolQ
+	 FqUTKDR/ApiAC5b6AHOvbwbg9LEfXKnydrmvsB9UaAhIA6QtofRY+2sgCiYPAU/F/dlA9
+	 a8syTRx0iA8DvhH/1U/GDQJs9yhR/6HtxNZ1lpKH6Szr0aX9oLRI23tvhU/crmILa0p9T
+	 sAkRai2+GExDEVPgUvWCih6Qp0V1YeIkk5ABxtQGFtfKExRcllz9aT5ZSLbZvgkbzizX5
+	 PvPt8lNnTHUn8FYLAKKMtyNhS6cYvO4m2pAoHRimOo0Lxfe0u1QfWlPma03SnfWQRrg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="OH4u9lK/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.136
-Received: from mail-oo2-f8.google.com (mail-oo2-f8.google.com [74.125.231.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krHHIjrT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C966860A260E;
+	Tue, 22 Dec 2026 16:10:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krHHIjrT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797955801;
+	b=W3hZ1XEHqmjipY6wJlK//mSkrfbxxRPZO392HAo1kWPSAnPUs6BORrDrQhwuwDZNsF/Q
+	 7QQZyWQHQMqzitBy5Gm1U7eYmKuolulY8NyAVlkagifpWHkF3q59EvuBIwydIYtSBvfxG
+	 8bFyHkGksYKfKeaxsyREZXyE4byA5VYL65r7UUo8gnzDezJErBR+qF78LgS5FAfAR+q4u
+	 +Y4sxqAFSHxsbBKolbmGCH8Lka4D5x8Qn7s8+5k5lBc/mc8QHYc6wScYkE5XwrugX/Bga
+	 ddCqPvIX0aAWd8zMbIfJSNKFssCQ8r65dTifKu9J2ATUrNMMAdAXV4iHhpScrbCnzUA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797955801;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TkHS4Brgk5SV44JTuEVWoysjKiZcz0USseU6SEfavgc=;
+	b=MC7mSvNATV8yS1MyZ4ZPPjCOz/ozb9157T7lShP+TY029sISe1LNA5LzYN+1N6YSjNYD
+	 q/D73LEim2yqPD/HDdMgN4tX2O+GFKNzP7FCs7FD/oajZOm2fhHEmi3EECXkBrq0ZuqQp
+	 Fzf4YOitbs7vxsLZvUElaM4FZmM0m28wX5qKiIfUzcca0RN/9qP7JT8m8yYvJxFhR8ZTY
+	 Y08KXuqUkBQ4geOLo4TiTDRmBVbF2Be1oz/uh8uIdyKvB/Bg5ps7mihuSZf9cQzJb60Ne
+	 S48fmYz+C5D9JQRGCPOlF8HmCv+v62KpMEG4723N5A7SpUey+sYHqB3TXTrh5hS5eXA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58095606EF36
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:10:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58095606EF36
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OH4u9lK/
-Received: by mail-oo2-f8.google.com with SMTP id 006d021491bc7-731ddb224feso433479eaf.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:10:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797955800; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DgzKJ6HsCxplB2NL2fF7nORxsGsNcUNLWyaA6T0M/pMAlthIYoWvwTvgRNSCiHSGv6
-         07lkiuvSis62ozHRIdAaFACHXVN+L56bGWdAyp+OP5HqiFzFC63qV/il7dRPVvNDQmxz
-         t6ZsNMCQgxNGhcx80BpjXeS/5THUk7kMqOOCnt+cNlaev0ASlHLHlX2V7R4CDwH7EXfx
-         jmSqGU+vrPKjwpzoZ0NSSt+rsav9gN6Bzyp4XXErMlSMCoNYenvLDgQl2Zkl1g3oxv2B
-         B8fyIMqli1OSjr3MN97XuwsW5EMdeMsRQ4n1KbXVZrisCcXNgcGzJ0lKYPw0QJSMPUej
-         6WdQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=YfX0qDTEUyAZ2PQy2pl1AkUMigtj2msOAYrkbbZFGY4=;
-        fh=+D/w0Fg0jGtFRU7jqVmMh5/ap0082pje15igrsQUhyI=;
-        b=F84bK58h/7rEL8aK9oLO2Afcb0G33w/W5UalUNsyNThdPLz6TVmE3zbK9CSzM9pfGZ
-         wZYMhuT4VMPBYkWOmyGVNh32BGfai4XaLZ1+pk4O8QoDvttBGxneYUKz3cPuyrZnP5dD
-         DdvxgmYHidupC3p15EiW5DWKSJczUpnxUr7+nMOxFaJkRAF1U8IRSJLbK4R2jsXIeRDZ
-         vAiItnSQ5BAb9eAZ+kSqY5Y1K5M6eqrPwh8slQ6A3DA2M52r6EMF7r8eLcKxlMsmNQqa
-         OAFiofy9NXsB7zu1MYRwgpfFFww6nuRoxkEjweyNxB9DzMD/Bh6Md8QWczIO1VxNjSR0
-         fsVg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797955800; x=1798560600; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YfX0qDTEUyAZ2PQy2pl1AkUMigtj2msOAYrkbbZFGY4=;
-        b=OH4u9lK/22wdrgBv0Uoo5hjvQKM9aWPXGnsbfNeeQZvLGGA/udsI1OZz++7Q9wyf8P
-         66dbbVWWC2RlEa85Y2tG9WKxvkuHW17jKuXC3HZrZjce6QPt2tGJFW3Nr3qfhED9oTdY
-         QHEPcjop9dJpXtjAP3qhy932yWQZaJHwV1rNW6N7LDejwnC5ivsUWmx174z2I9T5QhES
-         1M4y0wYmmHDLmymRxapbkJootX7Uw/cterDZ1bXG+wrx/HRB/zfKJbI+VhB+BElk9xso
-         D3QqHLdNT5BWiKyyGk2LC4DTP78dZDqRf2Rulg0vf3BFy9VKG4QbQaaIWuQmPjRhp6Gq
-         nf/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797955800; x=1798560600;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=YfX0qDTEUyAZ2PQy2pl1AkUMigtj2msOAYrkbbZFGY4=;
-        b=ykVlZdbHcXa8mpbPyR3/YFg3HsmorTYsHV8Sq7Gwzp3Tt9iZlxCv38FOB2qz7J60y3
-         B3orxV7o0EQDcG7ebAm6wdH9aMJyw2vNOtgmpUGejiH3M5/Y7FlUTG/0UCFqJL2JFuQN
-         pup8ks3vJ8X5KIomgXIY89WuPEq0/w6xVXyr7AyDBJwzkvXBkG4/weo3c+etHcghCEQR
-         6EHgrep8nhXSaoWei3igDTC6ETIxHjSHa457wt2vHHP0a0aycBEpLzAozL57qT+Olqub
-         cKCBkya81+ih35TuPr1N8BONQVP2BK8r3LgFNFqoirJh34/jRoJbQpNBmPHtjuRGB9s7
-         7MIw==
-X-Forwarded-Encrypted: i=1; AL+hErGCRlfxrk26bsOmGC2kdaqchBvksC+tfg10ni086iVjT8yDpMEVYoWZcJvlk5KbXayXC7/ZyvkkJx1FLqg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvIclXtqEg89+iADazcIdLkF8bBFCD+jWyODGpQi+gR5AEpC6s
-	ERQoUcTRmStofAUliWu2b/fPI00rbJrXokc5zaNhtEdFCZzxO05f+6malKBA2jA9qJjTvvb2LlT
-	znl+zwqkQvJPLg8Zqo6/sVGMGPxaGURU=
-X-Gm-Gg: AZFdTZeBAy8Skx4Jb9jYSr4mgR/QivNw7PwP/uDhQe2a48KF9ugTrqSnFdWhFHWHIrG
-	GgH6DOi34/dypRoZSFbSllulvxtHLowESFi1PIWFnN1dAVXRmzLK6535/M/G7qblQvoECuMckos
-	vFp7z+oOFhp2uS2kWoYllTUybTzHc5x5SZ9cRXhsc+KMerTXyKwdiX5eEx19xPEPBbNI14UAito
-	l4gTPb1ewKc+wH14zR2CPztcbqwbPomzJML3q73xMQIYqtOm7eLNBiAKEasYujQLpIT26IlqFxc
-	3OMi9sD/oHp5C5A128zNdp9sOsvb/5gr8s/OhRvQQqfzreLq2YRjX7T22o0JPyEpnetkCMVRaSa
-	mt8UlLK72nzLitfyo8sNljNTrTB603muYn5bsEgeSWCC2DyTaMUjLUyRdhQ==
-X-Received: by 2002:a05:6820:c0cc:10b0:733:37b6:8d01 with SMTP id
- 006d021491bc7-73ac68683c1mr1402492eaf.66.1797955800408; Tue, 22 Dec 2026
- 08:10:00 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 22 Dec 2026 08:10:00 -0800
-In-Reply-To: <20261221-educational-stirring-meerkat-a06aea@quoll>
-References: <20261221-phy-samsung-usb2-exynos7420-hsic-v3-0-e13d378aa7ba@gmail.com>
- <20261221-phy-samsung-usb2-exynos7420-hsic-v3-1-e13d378aa7ba@gmail.com> <20261221-educational-stirring-meerkat-a06aea@quoll>
+	by smtp.kernel.org (Postfix) with ESMTPS id A61251F00AE7;
+	Tue, 22 Dec 2026 16:09:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797955801;
+	bh=TkHS4Brgk5SV44JTuEVWoysjKiZcz0USseU6SEfavgc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=krHHIjrTY4Vqr7+rEak8BvDwVkoorw6N0LMjad/rlWCMT7bl99AxEABHLYjjB44cW
+	 PFEIUwq09G+Uu8nIO7ryWDeqWIFeM3KEky+jhAtm5Cw/eY+f5BWsYZlLwvWBFr+26R
+	 PWgoDK1fHZewYR0zOx/SU4xDNTVyygpNXLzxvBFsPl9gdXEYLRKRks4Cq4ciOuVdHU
+	 ulNtP5eQIAnR30YwhOhsAnwmIVJ/bQ2A869x0TUogMRmk6QFoZ7WkR3GtssUDnxfL5
+	 9gFUqAQyEgVNlfTRqgBPEt4Yo31DQba/qJGvwvUhnbPgYinT2nXuXHmXa04xRTbvbp
+	 bg4mjckolQdjA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3592A5688E;
+	Tue, 22 Dec 2026 16:09:48 +0000 (UTC)
+From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
+Date: Tue, 22 Dec 2026 16:08:07 +0000
+Subject: [PATCH v3 06/30] libceph: define SERVER_OCTOPUS through
+ SERVER_UMBRELLA feature bits
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,51 +83,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Date: Tue, 22 Dec 2026 08:10:00 -0800
-X-Gm-Features: Aa3M54qVRkNcrMZ2_BqEtiU9VVUPSJ9pdHu7cbdOPTAl6Iv7RquY-EqL4WGoxmM
-Message-ID: <CANiBRxcXOGJFZf8=NEG+PE0jk+2OKfND=h=0ogYN5iw9-coPHg@mail.gmail.com>
-Subject: Re: [PATCH v3 1/2] dt-bindings: phy: samsung,usb2-phy: Describe
- Exynos7420 HSIC
-To: krzk@kernel.org
-Cc: robh@kernel.org, s.nawrocki@samsung.com, peter.griffin@linaro.org, 
-	conor+dt@kernel.org, krzk+dt@kernel.org, vkoul@kernel.org, 
-	devicetree@vger.kernel.org, neil.armstrong@linaro.org, 
-	linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org, 
-	m.szyprowski@samsung.com, linux-kernel@vger.kernel.org, 
-	alim.akhtar@samsung.com, mani@kernel.org, linux-samsung-soc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-libceph-ec-direct-reads-pool-migration-v3-6-a0d2eba46bc1@uk.ibm.com>
+References: <20261222-libceph-ec-direct-reads-pool-migration-v3-0-a0d2eba46bc1@uk.ibm.com>
+In-Reply-To: <20261222-libceph-ec-direct-reads-pool-migration-v3-0-a0d2eba46bc1@uk.ibm.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ Alejandro Pacheco <ale@alepacheco.dev>, 
+ Daolong Zhang <dlzhangak@isoftstone.com>, ceph-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
+ Alex Ainscow <aainscow@uk.ibm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797955783; l=3172;
+ i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
+ bh=b1UggSh1piOGnDn+OOuPr5oHj68nl9qgcGvADpR0htg=;
+ b=2/lbB3PciZJi5OXNib4GGSu0QIQkP40OsWVaWcWNCSSuFwjJQuDzVsGsEdP/iefYz3LXqNGc/
+ Lv3mNhMWqKzCn7/Y3EKDGKYt3MMZPOz3RH76lDEa242doz9NWuQFOlz
+X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
+ pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
+X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
+ auth_id=1568
+X-Original-From: Alex Ainscow <aainscow@uk.ibm.com>
+Reply-To: aainscow@uk.ibm.com
+Content-Transfer-Encoding: 7bit
 
-Hi Krzysztof,
+From: Alex Ainscow <aainscow@uk.ibm.com>
 
-> Does it? Where?
+Mirror ceph.git: add the server feature bits from Octopus through
+Umbrella and retire the old meanings of bits 31, 50, 52, 53 and 54, as
+ceph.git did.  None of these bits is advertised yet.
 
-I meant the downstream exynos7420.dtsi [1]. The EHCI, OHCI and USB2
-PHY nodes all list gates 5020 through 5028. I should have cited the
-file directly in reply to your question.
+Written with the help of Claude Code, an AI coding assistant.
 
-> Drop "(12 MHz on Exynos7420)"
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
+Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
+---
+ include/linux/ceph/ceph_features.h | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-I removed that parenthesis in v4.
+diff --git a/include/linux/ceph/ceph_features.h b/include/linux/ceph/ceph_features.h
+index 1e4dce93a8a1..69b655543b8a 100644
+--- a/include/linux/ceph/ceph_features.h
++++ b/include/linux/ceph/ceph_features.h
+@@ -92,6 +92,7 @@ DEFINE_CEPH_FEATURE_RETIRED(14, 1, OMAP, HAMMER, JEWEL)
+ DEFINE_CEPH_FEATURE(14, 2, SERVER_KRAKEN)
+ DEFINE_CEPH_FEATURE(15, 1, MONENC)
+ DEFINE_CEPH_FEATURE_RETIRED(16, 1, QUERY_T, JEWEL, LUMINOUS)
++DEFINE_CEPH_FEATURE(16, 3, SERVER_OCTOPUS)
+ 
+ DEFINE_CEPH_FEATURE_RETIRED(17, 1, INDEP_PG_MAP, JEWEL, LUMINOUS)
+ 
+@@ -99,6 +100,7 @@ DEFINE_CEPH_FEATURE(18, 1, CRUSH_TUNABLES)
+ DEFINE_CEPH_FEATURE_RETIRED(19, 1, CHUNKY_SCRUB, JEWEL, LUMINOUS)
+ 
+ DEFINE_CEPH_FEATURE_RETIRED(20, 1, MON_NULLROUTE, JEWEL, LUMINOUS)
++DEFINE_CEPH_FEATURE(20, 3, SERVER_PACIFIC)
+ 
+ DEFINE_CEPH_FEATURE_RETIRED(21, 1, MON_GV, HAMMER, JEWEL)
+ DEFINE_CEPH_FEATURE(21, 2, SERVER_LUMINOUS)
+@@ -118,10 +120,12 @@ DEFINE_CEPH_FEATURE_RETIRED(28, 1, OSD_HBMSGS, HAMMER, JEWEL)
+ DEFINE_CEPH_FEATURE(28, 2, SERVER_MIMIC)
+ DEFINE_CEPH_FEATURE(29, 1, MDSENC)
+ DEFINE_CEPH_FEATURE(30, 1, OSDHASHPSPOOL)
+-DEFINE_CEPH_FEATURE(31, 1, MON_SINGLE_PAXOS)  // deprecate me
++DEFINE_CEPH_FEATURE_RETIRED(31, 1, MON_SINGLE_PAXOS, NAUTILUS, PACIFIC)
++DEFINE_CEPH_FEATURE(31, 3, SERVER_REEF)
+ DEFINE_CEPH_FEATURE_RETIRED(32, 1, OSD_SNAPMAPPER, JEWEL, LUMINOUS)
+ 
+ DEFINE_CEPH_FEATURE_RETIRED(33, 1, MON_SCRUB, JEWEL, LUMINOUS)
++DEFINE_CEPH_FEATURE(33, 3, SERVER_QUINCY)
+ 
+ DEFINE_CEPH_FEATURE_RETIRED(34, 1, OSD_PACKED_RECOVERY, JEWEL, LUMINOUS)
+ 
+@@ -148,12 +152,15 @@ DEFINE_CEPH_FEATURE(47, 1, MDS_QUOTA)
+ DEFINE_CEPH_FEATURE(48, 1, CRUSH_V4)
+ DEFINE_CEPH_FEATURE_RETIRED(49, 1, OSD_MIN_SIZE_RECOVERY, JEWEL, LUMINOUS)
+ DEFINE_CEPH_FEATURE_RETIRED(49, 1, OSD_PROXY_FEATURES, JEWEL, LUMINOUS) // overlap
++DEFINE_CEPH_FEATURE(49, 2, SERVER_SQUID)
+ 
+-DEFINE_CEPH_FEATURE(50, 1, MON_METADATA)
++DEFINE_CEPH_FEATURE_RETIRED(50, 1, MON_METADATA, MIMIC, OCTOPUS)
++DEFINE_CEPH_FEATURE(50, 2, SERVER_TENTACLE)
+ DEFINE_CEPH_FEATURE(51, 1, OSD_BITWISE_HOBJ_SORT)
+-DEFINE_CEPH_FEATURE(52, 1, OSD_PROXY_WRITE_FEATURES)
+-DEFINE_CEPH_FEATURE(53, 1, ERASURE_CODE_PLUGINS_V3)
+-DEFINE_CEPH_FEATURE(54, 1, OSD_HITSET_GMT)
++DEFINE_CEPH_FEATURE_RETIRED(52, 1, OSD_PROXY_WRITE_FEATURES, MIMIC, OCTOPUS)
++DEFINE_CEPH_FEATURE(52, 2, SERVER_UMBRELLA)
++DEFINE_CEPH_FEATURE_RETIRED(53, 1, ERASURE_CODE_PLUGINS_V3, MIMIC, OCTOPUS)
++DEFINE_CEPH_FEATURE_RETIRED(54, 1, OSD_HITSET_GMT, MIMIC, OCTOPUS)
+ DEFINE_CEPH_FEATURE(55, 1, HAMMER_0_94_4)
+ DEFINE_CEPH_FEATURE(56, 1, NEW_OSDOP_ENCODING)
+ DEFINE_CEPH_FEATURE(57, 1, MON_STATEFUL_SUB)
 
-> I have doubts these clocks really are inputs to this device.
+-- 
+Git-155)
 
-I can't establish that from the downstream list. I also overstated
-what the power sequence does. HOSTEHCICTRL is at offset 0x30 in the
-PHY register window. Accessing it doesn't show that the PHY needs
-the host controller's AHB, AHB-to-AXI or AXI upsizer clocks.
 
-The upstream EHCI and OHCI drivers enable usbhost before powering
-on the PHY and power off the PHY before gating usbhost on suspend.
-That ordering is relevant to the 48 MHz host clock too. In my held
-local draft I fixed the misleading <&host_aclk> example phandle to
-<&phy_aclk>, and I'm holding the binding while checking actual
-hardware clock-gating dependencies on the board (there is no public
-Exynos7420 TRM). Once I have that evidence, would moving ahb,
-ahb2axi, axius and usbhost onto the EHCI/OHCI bindings and drivers
-be the direction you prefer before freezing any PHY ABI?
-
-[1] https://github.com/project289/android_kernel_samsung_universal7420/blob/cfd6a2f80d15ff7b8e71a8a3c85b4d174c4bf378/arch/arm64/boot/dts/exynos7420.dtsi#L1127-L1155
-
-Best regards,
-Jiang Tianyou
