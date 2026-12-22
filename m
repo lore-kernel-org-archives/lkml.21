@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797927138;
-	b=cIFl0NMZoN07stNzfiJwHtbBA5rtwNbh2M7maaQdL/Mrc3+16rstHi2ek98GuM/yWeWY
-	 CYMed4jLV4lSdzn7M5df+I2dMJOQxwxuGGXiooE3LU3fif0Ror1eE074P5jruk7gHQucE
-	 cCXqWLHOtqW7jCKfeG5joy5i7/eA77p4xWHjZ3X/+Z1Mia7/2W8FZMD3+z/IRc61PeWgV
-	 g9argFpc3sk3NjVXRUhl0Q7j0xT17DFROdTdGKelGam2v1r+D6NF/YgqJYrQNBZ9fj/Be
-	 oeMMe9pSYgQ6Z7yiSyyzPKLes0Atu6HLsALLucBcqEIiz1iKN8zTXWZGaNTosRD6i+A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927138;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fZ+ceda8tCO2GpEuv3yLhBPabneFZRRs4N3xT148bDI=;
-	b=lYWtHxKbmVBfnIo/YwKm6gvdSQ9n93Y/rdix+Ik4vx93eng4VqUmTFhFGCpbQUiicuqq
-	 R7c2EUUc+x+ixrbdL9LIftlCPIEsF4+pydxVVMV1lc1MK2I5tLDICRhA2qDbmoIP+aD2E
-	 2YToMcT2f4xZZCD4B2NQfZAesaYLuLb34ubLGFcj/ElZFzhIXc9al7PBD/dEFAr+qv1bH
-	 Ug+iVEXiyNSnnbHlDIeeCwqAMjnYckgJzdPMVPAug2Y3N0jmsHuy2rxIIqG8Zf3tS4a/Z
-	 lqCi5Xcuk5iOFp7OoCsnBgb7TrWdd3LGSUKHGUjpNxpq9qb0XVIua210t1n5FdVlKCg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gfb7HV0X;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8928A606A336;
-	Tue, 22 Dec 2026 08:12:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797927183;
+	b=2JfYacr1N2/zMwQt0VPJitv2AZGbB3HzHqQjG7vEr21TQ8FY54HoVWrGycRPE6wih1mV
+	 Q4r8XW6IVEcAT0GDqOW9Rqpp0DG1JbPfZuU5U1/ag7mAiu9I6E4zmMSkRmYzxFfRl5jUC
+	 lsfTO+j9lxPZLcfrZiljt4AevC/TQe2ZB8BbsU2+h+u9mMcuH0Ou72Jr1K1ka+THazl/E
+	 nLLHhbPt/CCZgzz/JHXj5zPyD6HYB26zwrEKFniTDnHBnsJQVzB6XVXG11cLHdbkWDO2l
+	 tyFIKosb3XsLFWM39raNKOQT/uZKRxKEpFCUL0xyWwB6cEe73hDoA5kTm/T5KnrdC2w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927183;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=fBvJ1GQV3pNKRTAIG9lx7V5xU6q/DVPei1k7KW29Nlo=;
+	b=IhP7xQRfZDaT/CGosP5p1XHrr6s7NcwEZQNaP1Md6ZjMCQ64bv3DCVCe72D4etZPQWwa
+	 tcKEqDwE5yXM4eMwxXwyNgV14maxQcPcSgqHrkbWQq/5+jIERS3Zn819By8rl9qaxkO3F
+	 3S+eS/8VUsZDfVGEa4tFzYfCCQ7Jx4kbNcfQUDirnmxA8GzTir++EGB+2a17rFr7iQf7+
+	 IfVctF6fTPG63btEGvTwsKvR72hdr8MntqLARxPLxwbWaOyaiKciAO2UvaTrMqQd5jKUT
+	 DEdbGf/bWzVJ2OmiAZw06CLJc+HaZ/LObgU9A9x6dvB5vPyPrk/4PoWPSs8kGeT/X9A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=kytp6JC2;
+	arc=none smtp.remote-ip=207.46.229.174
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EBD30606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:13:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBD30606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gfb7HV0X
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797927138;
-	b=0YTKTwKHW9NpJaY5dZsP+0YhcDavNoASEOpjm4gTb1Y3e2A2mtT/KQYh1fckaNLk46uB
-	 sS85b4XxiLftq0U+264+8eJ+kgURFCPyC7g92mLgXrhB7BTIpIB6xcLKAUzXwZqSNjTYs
-	 NW6PrL7poIvxI+ne9VZBLSdYATJkg6FZKbJ3bDZY+DpW+wZroJetRSOiXr/qiPDofNpzk
-	 w2bGKHsagHBlUaWc6cIdyCds/Yuj8dSbkPVm4g0VyiPh65B6/ogQQiUQbkFEMZlZZYSsU
-	 vadniFLzEB6VuswjM5lGMa6FRSUd5YtXrRzG3hUWQpfgot65TC+azdIwkMubkZRGsCg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797927138;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fZ+ceda8tCO2GpEuv3yLhBPabneFZRRs4N3xT148bDI=;
-	b=zDqeMmRb8/7FHCn22iWuMKeFNE75s0k9qktUwZj+AdogJ7IbBgZcUEWjaFAzidYrqizc
-	 IhFI6MhyaaIHXHNNzEZ/NyDCLqT9MzWPRcGvCJfILRJtSM1Pk1PKYuy/crE5I1bnGQ/fo
-	 alDE9CXICuvSpre/scdHZ2Iq9gKNdiuSYG2NSejMcqmhB+TpE9lFIN3UlOVzyjs4vEy+x
-	 Edc62UZCUTcDst3G4x4m/Grn/a8WzYcXJVMBNtQx53RI4d6qJb1gyDPM/G0TCJjQGg88n
-	 ymsr2Ik0Dea8ibPXu3D7J0OtRn+cWzxzOR7y7JmwM7rnSegBQEPg+KYs6bAJc9uhpLQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 944CD1F000DA;
-	Tue, 22 Dec 2026 08:12:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797927138;
-	bh=fZ+ceda8tCO2GpEuv3yLhBPabneFZRRs4N3xT148bDI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=gfb7HV0X8XDTFsvt3H+6CEwxjocAp6ByyWgBx605UnoTPGgXmyNJr+cJyzCCJaXy8
-	 Apn0e5a8Zwq8E/7HfbmHqtFDJBhqb+oHj2PU/YUDbcvXeeBMp2X96CGhG4hANjGDyO
-	 nkXwAX4mYgDeJLodaD+sK16dd1SRk+Wz7yqdOmEe75NWHSi6anXIc7enyTAD9dFM8J
-	 z8H5u2LkfDt5q1xnbjcgDbEJ6BD7wuAVc6+UAQSlbt8sBUHt7u+I+7g3ISFowIvDyb
-	 4MBFBQvmxVNcoCyu6fsoRkf9OjZ3jRyBf2PpF8DLLvgNG7vHJHmJ6c5RF/BMJeiMro
-	 JIJrCXZhKUMag==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DC95556695;
-	Tue, 22 Dec 2026 08:12:16 +0000 (UTC)
-From: =?utf-8?q?Andr=C3=A9_Jerleke_via_B4_Relay?= <devnull+andre.nadox.se@kernel.org>
-Date: Tue, 22 Dec 2026 09:12:17 +0100
-Subject: [PATCH v2] thunderbolt: icm: Keep the domain powered while an
- event is handled
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=kytp6JC2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=fBvJ1GQV3pNKRTAIG9lx7V5xU6q/DVPei1k7KW29Nlo=;
+	b=kytp6JC2TOfOcZDElzl/lj21MP2Vej0JH8WT//kEJ4Xn6VkbYfbo+hYPcDO2wF
+	3oc9vLP95a0D4MObyxgNvqvIAO2OKB0NxbIGKuSCPe7VZrRfA437CHHDnmFvjBxl
+	7LoP929I0qj5mBNqG4gSckJ1Yl2CCHrug96CnTMbxnLWA=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgAnXxoKMSprQ4OMAA--.50547S2;
+	Tue, 22 Dec 2026 16:12:58 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+	by mtasvr (Coremail) with SMTP id _____wBXXl4HMSprprUdAQ--.2293S2;
+	Tue, 22 Dec 2026 16:12:57 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To:
+ Juergen Gross <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>
+Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+ xen-devel@lists.xenproject.org, linux-kernel@vger.kernel.org
+Subject: [BUG] xen/pvcalls: deadlock in backend_disconnect() holding
+ socket_lock across destroy_workqueue()
+Date: Tue, 22 Dec 2026 16:12:56 +0800
+Message-ID: <179792717634.243262.9598188321358830915@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,143 +63,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-icm-rpm-v2-1-d747f6617ece@nadox.se>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNQQrDIBRErxL+upYoVKWr3qNkYfWn+YVo0FRSg
- nevpssyqwdvZnZIGAkTXLsdImZKFHwFcerATsY/kZGrDKIXkgt+YWRnFpeZcaNQWCX1qCVUe4k
- 40nYs3Ycfp/fjhXZt9WZMlNYQP8dV5s37X82c1Tht0XCFrtc3b1zYzglhKKV8AR6mjlyvAAAA
-X-Change-ID: 20261215-icm-rpm-1a7e2c768f86
-To: Andreas Noever <andreas.noever@gmail.com>, 
- Mika Westerberg <westeri@kernel.org>, 
- Yehezkel Bernat <YehezkelShB@gmail.com>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Jerleke?= <andre@nadox.se>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797927136; l=4410;
- i=andre@nadox.se; s=20261214; h=from:subject:message-id;
- bh=+x26ozn3ZjdnquwP097jiy7L1uTrC0DB6O0/tRwl5UM=;
- b=Yzs3N2FebCz9zVRcJcQXSJy5s4j++wjOYa7ijjrDZ2knLuVUhpO1VL/zDUWCboa8RM78688Ev
- XHuYuHzaAM8CHfr8jfTukYcuGxuVn/5G3/7Srf6aApGq9OJBchy39jN
-X-Developer-Key: i=andre@nadox.se; a=ed25519;
- pk=zdBmHvbvz6IHNfuYxvu6VS/9FTpJ+Am188Habh4YLsQ=
-X-Endpoint-Received: by B4 Relay for andre@nadox.se/20261214 with
- auth_id=1879
-X-Original-From: =?utf-8?q?Andr=C3=A9_Jerleke?= <andre@nadox.se>
-Reply-To: andre@nadox.se
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:Bw4BCgAnXxoKMSprQ4OMAA--.50547S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxXrykAFyrAr1UCFy8GFy7trb_yoWrKw4DpF
+	y3Gr43tr4kArn3Zr9rAa1xWryUZw47Kw13Gw1UGF9ayrsFkr4Yq3yjya1FyrWUKF9rAF4U
+	Jw4xKry7CFnFk3JanT9S1TB71UUUUj7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBSb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	126r1DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
+	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
+	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
+	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
+	vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
+	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8Jr0_Cr1UMIIF0xvEx4A2js
+	IEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUf0edUUUUU
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgYJCGspRzUlQQAAsR
 
-From: André Jerleke <andre@nadox.se>
+Hi,
 
-icm_handle_notification() runs from the domain workqueue and sends
-requests to the ICM, for example icm_ar_get_route() when a device is
-connected. It doesn't hold a runtime PM reference, and
-icm_fr_device_connected() only takes one for the parent switch after
-get_route() has returned. So the NHI can runtime suspend while that
-request is still queued. tb_domain_runtime_suspend() then calls
-tb_ctl_stop() with the request in the queue:
+During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
+deadlock in the Xen pvcalls backend driver when backend_disconnect()
+tears down passive socket mappings while holding fedata->socket_lock.
 
-  thunderbolt 0000:07:00.0: dangling request in request_queue
-  WARNING: drivers/thunderbolt/ctl.c:760 at tb_ctl_stop+0x64/0xe0
-  Workqueue: pm pm_runtime_work
-   tb_domain_runtime_suspend
-   nhi_runtime_suspend
+I am sending this as a bug report rather than a patch because simply
+dropping fedata->socket_lock around teardown while fedata->irq is still
+bound opens concurrent request-ring races, whereas moving
+unbind_from_irqhandler() earlier conflicts with work items still calling
+notify_remote_via_irq(fedata->irq).
 
-and when the request times out:
+1. Deadlock between backend_disconnect() and __pvcalls_back_accept()
+--------------------------------------------------------------------
+In drivers/xen/pvcalls-back.c:1003, backend_disconnect() acquires
+fedata->socket_lock via down(&fedata->socket_lock) at line 1014 and
+iterates fedata->socketpass_mappings (lines 1020-1032), calling
+pvcalls_back_release_passive() (line 1030) while still holding
+fedata->socket_lock:
 
-  list_del corruption. prev->next should be ffff88c0843f1468, but was ffff88c08c1b95c8. (prev=ffff88c08c1b95c8)
-  Workqueue: thunderbolt0 icm_handle_notification [thunderbolt]
-   tb_cfg_request_dequeue
-   tb_cfg_request_sync
-   icm_request
-   icm_ar_get_route
-   icm_fr_device_connected
-   icm_handle_notification
+  backend_disconnect() (drivers/xen/pvcalls-back.c:1014, holds fedata->socket_lock)
+  -> pvcalls_back_release_passive() (pvcalls-back.c:467)
+  -> destroy_workqueue(mappass->wq) (pvcalls-back.c:478)
 
-Take a runtime PM reference on the domain in icm_handle_event(), when
-the event is queued, and drop it at the end of
-icm_handle_notification(). The software connection manager holds the
-domain in tb_handle_hotplug() for the same reason. Taking the
-reference when the event is queued also means that the domain can't
-runtime suspend before the event is handled. Otherwise an event from
-before the suspend could be handled after icm_runtime_resume() has
-called icm_complete().
+Meanwhile, pvcalls_back_accept() (pvcalls-back.c:754) queues
+mappass->register_work (__pvcalls_back_accept) onto mappass->wq.
+__pvcalls_back_accept() (pvcalls-back.c:522) calls
+pvcalls_new_active_socket() (line 567), which attempts to acquire
+fedata->socket_lock:
 
-Seen once on a ThinkPad X1 Carbon Gen 6 (Alpine Ridge) with a ThinkPad
-Thunderbolt 3 Dock, when the dock was plugged in right after resume
-from S3.
+  __pvcalls_back_accept() (drivers/xen/pvcalls-back.c:567)
+  -> pvcalls_new_active_socket() (pvcalls-back.c:316)
+  -> down(&fedata->socket_lock) (pvcalls-back.c:372)
 
-To reproduce it, I added a test-only 3 s delay after the first request
-of each ICM event was queued, set the NHI autosuspend delay to 100 ms,
-and plugged the dock in after everything had runtime suspended. The
-NHI resume takes about 1.4 s, so the delay keeps the request queued
-after the resume is done. Without this patch I got the warning and the
-list corruption in 3 of 5 tries. With it, the control channel stayed
-running in all 5 tries, with no warnings.
+If __pvcalls_back_accept() is pending or running on mappass->wq when
+backend_disconnect() calls pvcalls_back_release_passive(),
+destroy_workqueue(mappass->wq) waits for __pvcalls_back_accept() while
+__pvcalls_back_accept() blocks on fedata->socket_lock held by
+backend_disconnect().
 
-I worked this out together with an AI assistant, Claude Code. It was
-used for debugging, for reading the logs, and for writing the patch and
-this text. I made the decisions, reviewed the code myself, and tested it
-on my laptop.
+Note also that backend_disconnect() currently drains
+fedata->socket_mappings (lines 1015-1018) before
+fedata->socketpass_mappings (lines 1020-1032), so any active
+sock_mapping created by __pvcalls_back_accept() during passive
+teardown would be added to fedata->socket_mappings after active sockets
+were already drained.
 
-Fixes: 2d8ff0b586fb ("thunderbolt: Add support for runtime PM")
-Signed-off-by: André Jerleke <andre@nadox.se>
----
-Changes in v2:
-- Take the runtime PM reference in icm_handle_event(), when the event
-  is queued, instead of in icm_handle_notification(), so that an event
-  from before a runtime suspend isn't handled after the resume (Sashiko)
-- Add a Fixes tag (Sashiko)
-- Link to v1: https://patch.msgid.link/20261215-icm-rpm-v1-1-1d8cea17ed08@nadox.se
----
- drivers/thunderbolt/icm.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+2. Why a simple lock-drop in backend_disconnect() is unsafe
+-----------------------------------------------------------
+In backend_disconnect(), unbind_from_irqhandler(fedata->irq, dev) is
+called at line 1035, after the socket teardown loops and up(&fedata->socket_lock)
+at line 1033.
 
-diff --git a/drivers/thunderbolt/icm.c b/drivers/thunderbolt/icm.c
-index 3237ac54b..a08fdf73a 100644
---- a/drivers/thunderbolt/icm.c
-+++ b/drivers/thunderbolt/icm.c
-@@ -1755,6 +1755,9 @@ static void icm_handle_notification(struct work_struct *work)
- 	struct tb *tb = n->tb;
- 	struct icm *icm = tb_priv(tb);
- 
-+	/* icm_handle_event() took the runtime PM reference */
-+	pm_runtime_resume(&tb->dev);
-+
- 	mutex_lock(&tb->lock);
- 
- 	/*
-@@ -1793,6 +1796,9 @@ static void icm_handle_notification(struct work_struct *work)
- 	kfree(n);
- 
- 	tb_domain_unregister_unplugged_xdomains(tb);
-+
-+	pm_runtime_mark_last_busy(&tb->dev);
-+	pm_runtime_put_autosuspend(&tb->dev);
- }
- 
- static void icm_handle_event(struct tb *tb, enum tb_cfg_pkg_type type,
-@@ -1813,6 +1819,14 @@ static void icm_handle_event(struct tb *tb, enum tb_cfg_pkg_type type,
- 	INIT_WORK(&n->work, icm_handle_notification);
- 	n->tb = tb;
- 
-+	/*
-+	 * Keep the domain powered until the event is handled. The
-+	 * handlers send requests to the ICM, and runtime suspend stops
-+	 * the control channel under them. Taking the reference here,
-+	 * not in the work, also keeps an event from before a runtime
-+	 * suspend from being handled after icm_runtime_resume().
-+	 */
-+	pm_runtime_get_noresume(&tb->dev);
- 	queue_work(tb->wq, &n->work);
- }
- 
+1) Dropping fedata->socket_lock while fedata->irq is still active:
+   Releasing fedata->socket_lock around pvcalls_back_release_passive() /
+   pvcalls_back_release_active() allows the threaded IRQ handler
+   pvcalls_back_event() (pvcalls-back.c:896) -> pvcalls_back_work()
+   (pvcalls-back.c:868) to run concurrently and call pvcalls_back_bind()
+   (line 667), pvcalls_back_connect() -> pvcalls_new_active_socket()
+   (line 372), pvcalls_back_accept() (line 734), or pvcalls_back_poll()
+   (line 782).  New entries can be inserted into socketpass_mappings or
+   socket_mappings after backend_disconnect() finishes draining them and
+   before kfree(fedata) (line 1039), causing leaked sockets/workqueues
+   and use-after-free of fedata.
 
----
-base-commit: e0bc59811c86cfeacf85c25f794c5893504d4658
-change-id: 20261215-icm-rpm-1a7e2c768f86
+2) Moving unbind_from_irqhandler(fedata->irq, dev) before teardown:
+   Simply unbinding fedata->irq before draining passive sockets is also
+   unsafe because __pvcalls_back_accept() (pvcalls-back.c:584-591) and
+   pvcalls_pass_sk_data_ready() (pvcalls-back.c:612-624) write to
+   fedata->ring and call notify_remote_via_irq(fedata->irq) before
+   mappass->sock is released and mappass->wq is destroyed.
 
-Best regards,
---  
-André Jerleke <andre@nadox.se>
+3. Possible fix directions
+--------------------------
+1) Quiesce incoming frontend requests first (e.g. disable_irq(fedata->irq)
+   or mark fedata as disconnecting under socket_lock so pvcalls_back_event()
+   stops dispatching new commands), then tear down passive sockets
+   (releasing socket_lock around pvcalls_back_release_passive()) before
+   active sockets (releasing socket_lock around
+   pvcalls_back_release_active()), and finally call
+   unbind_from_irqhandler(fedata->irq, dev) before unmapping the ring and
+   freeing fedata.
+2) Ensure pvcalls_back_accept() / pvcalls_back_poll() / pvcalls_back_listen()
+   also do not race with sockpass_mapping lookup-then-unlock against
+   pvcalls_back_release() while the event IRQ is active.
 
+I have not reproduced this on hardware; it was found by code inspection
+against v7.4-rc4.  Maintainer guidance on the preferred teardown order
+would be appreciated.
+
+Thanks.
 
