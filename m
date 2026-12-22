@@ -1,108 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797966378;
-	b=OyoQ8sz7R+h0G34rd7tsyPjFtj4cS3TmqV5Z2oKGYsUuQwi8BRLFzZjz7eTb9EooyV9L
-	 rDLOETtZcmWKLqhuEnnEAYc2lVBlcBASWUcO8aJXmhieW/thoQDzyAgYgp+9YQSo95Qm1
-	 wP5FMwAHlo6+mRfmSAY+oC1nTcJeWIszWTCyF5BEqN2ddyEmoDgkAPzqD5iw9SjcgvVXs
-	 +vNmZi1dXRVaEFZCFKsQXnqBUjR/zTqSKiEEAshvICw+3/+QQjaKW4YMLsF8SVqocmYQV
-	 CHzgeDWNzXG/egXPMs6Hq3Zt0uoyR4UkzlGTi4K4vQzM9GLgiVIbPZGPUW32XQyquzw==
+	t=1797966385;
+	b=aA7iaAqtFpQQL0IfXA/SHjkIH4Uw1/KAv3OUwK2t6MtYsT9y6vfDG8MAU65KEpzpcVX7
+	 wjY/QqPDqWAmMh4bUUs87qIirMVcdopjbh/BCDAyWVFF+BYKoBF0C0Flkr9Fhr/O5sARV
+	 v+W7Baeb9UX2wTpfdPYdp5gh2BINb5Af299w7cLJK6f4PwlnkhCrJ+g9kZAjNiSOXQhWQ
+	 1bwPuTP210PIN2a6UjebWIoWBsKQI0OnJCCQ7mtbwXl1CCqaGZI85mn4LMd10VKbFOHiJ
+	 h0xWSiGB6nmljwYUZBbFg0CDglqTXxeINJE/lXmeKLDrhQzDMPVM5znd74WGS7ED98A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797966385;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=dQ2sXXulVae0+inDxydBg0wSiXH5gq7+lN2RgblKqHE=;
-	b=Xivzqp58FMJJ4nBcb4kQTnpARX9raQzyBDaNQao8+wv8MIkemiGiJKGx2JwR/m88ECfH
-	 aKkGU0Lw5qGq2WKP4bjf1JKvggPmrZGanjBctDr9udjP5dVUOUbwpwxLvBpXxHp8Ojk+w
-	 aw2lL86ffMw1vKYKrJNA5CtQuv9E1HqmXIjiVTXxaXlP2wpndEyaGmGciRPoVOWxAgtQG
-	 e522uLLAg+mYNccCZCvAoiZ25WEWnxIzqk2agNwWAFqBr+WUg7oy5Wo/bZCiUOpd5MjY2
-	 XP1s7EHV3xATmZgD+LihQyzYvSjYhYzPhUc5tB7JVw2r4abyPRTkKxh9vjaG41/jV9Q==
+	bh=GG31t7akhBb0VMmIhheHOgwOzZKYWS1ecXAUJ1Xe5TM=;
+	b=HSS9cdPPubk9XDQVnZhhOcy5OzDONrvJfQe48WJlzkZedT5G9fhcxf98DiyLmqHOswVW
+	 Aly2pWDuby7Bd6Fb/WYL8v8wVs96VgVWdBcC76/zwye9kysDdQX2USbl9o2wcFMhND40W
+	 dwF+Z9LGdIJ0+gYkT/les+FzgILBwrapgnVKGI5sLdOF6296sfYPuUFy7J8Efyt/Tf3Lp
+	 nmevqjlBA2w6PRQHzWahzguaXQtfgAjPpjWnnByj0a9JsgQxsu95pb9mV3KZI+oi/r9oB
+	 2ZDj1ZpR5xo/QX32PonUqZFfu2tsHWAAADCHtiHjRz39+gF5SDXdPLrDmOoGSXEoqDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t3q535St;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QYW1uPNU;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA2F4606A337
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:06:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA2F4606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DC0F606A338
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:06:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DC0F606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t3q535St
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38adaf3b69aso1172197eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 11:06:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QYW1uPNU
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c56ac34384bso197009166b.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 11:06:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797966377; x=1798571177; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797966383; x=1798571183; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dQ2sXXulVae0+inDxydBg0wSiXH5gq7+lN2RgblKqHE=;
-        b=t3q535StB26MsM70bfOyOxr2njIEFsXy2+JiI9kc0x5vWLYUMzT8eLkQ/5p9aegOIl
-         CEQDSGngl4s3kOVDL5OZfehnlf70w91MWG88A1xPjM6mmkZpGbaWk6cp4ci7bpnm9exH
-         /25NK9Trq9RqqTgo0CBIbVLlc53xdYf0HpLr5ZnP3aeDawdzwjet7RRXZZ/zs7m4eWou
-         81eqmfrr5kk+AAOf1H5JNcX2szBJBxGLc2Egn4oFm7/eEToNMeijCaDEqeAp9dMUEVac
-         YLN0E7QoX9o3p9Le/xlT+Ngq5zJnOjx/H4m1JhTn0Ri0tPlXI6jCdvAvLknV8hVdV8Ee
-         wi6g==
+        bh=GG31t7akhBb0VMmIhheHOgwOzZKYWS1ecXAUJ1Xe5TM=;
+        b=QYW1uPNU7yFiTJrtksweMfA5SfAViHyv8STxRVoVXLxa4CLhzG/spDxoKZ13SQdl6v
+         EpfF8262JuP7jL2eiU3N3f+XGvB9ARC74o3zRfjTAV9krvLi2//L/ru2Hrw5JOLeqI++
+         iyuoPliLHNVT1JGVmWe7WO+0WReWU9HFXmKh/M+ZiDKC2uC67ZeOG9Pkrg3QLYCERL2Q
+         28GfUvyLxEohndTsAdFe9Q+dIrTdHtMZmO0ExSmzQSuBM35pkPUhjWACXnwkcJoZ/nnE
+         6hQAkbD8nyInv0V0OTagSk+hyG/jKSRz6QXm9AEIISO/prvkZUY/ezFv9/DVDUjzHdjH
+         as2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797966377; x=1798571177;
+        d=1e100.net; s=20260707; t=1797966383; x=1798571183;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dQ2sXXulVae0+inDxydBg0wSiXH5gq7+lN2RgblKqHE=;
-        b=Yrl93ydK+AZ0vIWR+o+7alqCFZfUWzA/E1kHl6CZaWvoZUHOBtIF3CEZuPzJEUPJyJ
-         KEKL1YBCxRLHSO+JrmKNScEYWpfDRuPa7heqTKJSK3Ed4gmfGVKFGIAnIjiz5s3Kw2/4
-         xD3nig5gx8k40takLFxfu6xvVuDGMHaiJirZvhVRnPHWTXHeLtwqOl//euUYnNDC8F18
-         xROCrLvWAKuWrgk32N176fSdbC7MAJ0w3zLENdQ+jyUTWGKVlshnanNloz7y9IR3HzDn
-         WGSQfsedREPMnmTZWY8Di+14NV6ZUXArVWiIGtIdLbQl+LBNprakLKwLV2dZaPshCaro
-         h5TQ==
-X-Forwarded-Encrypted: i=1; AL+hErFxqo5TrTApw7QT28VlmEYILPxXThw1d6/T50+fVsXZQCI1uhIw5trH0P98QeE8EnbBGdbnowwQMtjsHEc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHt0HIl+c2VpUsnU+WOTxErUmeHLesUAEkns5mfmyOTi2EWKsnS
-	1PgnJ5CrRklCOOiMs3qknRcW2szRBE0J5H79mvv0Wk/MXZbhHg2/7EQE
-X-Gm-Gg: AZFdTZez7Zk88MEM6sgfcNRr+iWU/aUNyEviRvHCylPrEXny2mWlVXhXg67U9EVVZro
-	IT3RGhkOMntGiFScVVgeLewSUTTypvh1Bjkq31IlN3+a98VFdI2G2/1ghQyZVBCgakfVHUegwVm
-	iEz246h2L4ouQHmnoYuclbAIaV2W/ppur+cgGEhonyXd8Ue6nyJXc816x64EuK+PkDjJhze2vlV
-	nK2PJR2UtRvn96MRfp47cISb+h+3Jcqv62i2I4s/82TV9wJS8MeT8GhUXPYIRRo30NIZnhvmWez
-	8Y25qM9Mnk1vBJcQeVWF/mb0/cIuD+eyXnRZlD322pBhxEHBi6TEQ10ra5JP9NNU/XiUxxAoTcw
-	JUy87xjKJZBmAZKOWg7wAkZ95HkqBGQvs5Cw2Y8qhoJsI5yTIEmDxavtEzgiF2F7d4Qh2hG3bOA
-	6NPGC4cy/TvUZ8vR+xLL/chVuzprifixd10Bxc/p7Y3cHPBpTTsCYiUsgXw8FqoEXB+eUMRA9zX
-	uRd3IqSr4Trit901zDjhallR9zaxUIS4fILa/vxAFymaxN6SQ3mSfUWFKUPNwebMAE6qm0uv4Ef
-	uf9Abi9WRbPVbPs6mXNdkxAp1LEyJLSrknv49+vnzWn/CqtxUauU4iSJqcBGKL/x57iH4A4Cv7J
-	9IMHI1xjg0MMKf8RcsO6m1Tk=
-X-Received: by 2002:a05:7300:fe0b:b0:38a:5399:166e with SMTP id 5a478bee46e88-38b1830dd23mr3577069eec.24.1797966376620;
-        Tue, 22 Dec 2026 11:06:16 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm9843551eec.15.2026.12.22.11.06.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 11:06:16 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Kees Cook <kees@kernel.org>,
-	"Gustavo A . R . Silva" <gustavoars@kernel.org>
-Cc: netdev@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	bpf@vger.kernel.org,
+        bh=GG31t7akhBb0VMmIhheHOgwOzZKYWS1ecXAUJ1Xe5TM=;
+        b=Mb0kXOQsuTFOErtuVbW70CfH8BH0brsKvC/xn67lEOr/8hq+Ggv8lXgTH8+4zjX6Lf
+         F1SwOdY3c+clfB1pxrmJeGIyEEzPMD/Li8KF5iM1M+S1R4AKvR6tHIYjIsvxIvLwAYZp
+         aXjB4u/kFMbNguZbYPSY8SS983JjikZM3lKn7GrHLNhEslAyOjf4irX6NITHw/QPQnnf
+         fEht+uWMPAMod3ppYHuexEIKBRxCvK6MAZfLSOJR5VcE6Ne9LgRJlkU4z1hyp3z644Jy
+         DybvJIlTrNmwH3iUNVbmeJkYzg/PJQ/nKFOBcPvzCsR+kZS2Q/5M7/6Htu1Sg4f+pon5
+         N+cg==
+X-Forwarded-Encrypted: i=1; AL+hErHKoYLfV5xeKkgjqHctKzABzccynuHbcllkXTWxPtAZgtEb6FqGj0BYpHcUZwbB+/Cb59rH/MzT77LUuJI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdg1K+pTfl/XHOlGXofZ0SiVmBmCaXU3/FTMNF0/OX/NvDd3Qv
+	S1r3uj0xLs63f83IMKoIOUqcwK+Y8CuWdelfl50ujTOE/xUVNf5SBxva
+X-Gm-Gg: AZFdTZc+87YZF0Dmnj3lkGbMfT0dELYaCwdUFzwJM/zYf9WuDv/HufidbapWz4qS0zh
+	9Ido67/X8wD4vDn76NL636FerdP7EXORriyyigrOmiwgf0HB1MK0SJV38Ma9dsSHdVYeuBggpPd
+	9nnua5wSYy8+7V6SCgVojUZE/vITV3ilC4RaVY4kM1RcItiZNy1fuFJc2M+s8KlDt5Qa8nZieoa
+	K1vrkx1AnIIBNizEfV0gdCqyoQuyriQjFo3rLKbzreBo/6r1mZikGfpLnF3iz9STWeAms+q0kfF
+	+et2OEp+0+PlQCpuIRXAFnnD43SCyZPxUdtqMbBmFVPag3jJklhvTY7hHjeLsNlTtVQssWrElzD
+	mXg+h30+zy1DkMSo3kPeNrU7EoIAKTaeKmdFWK2KKj66gDkfEvXALknl4gBRwK3QLkXhmsswBeg
+	37dclbGZxSq1KZT4yaKkpd5JPiIQWgllc0Ed7hcRCERqs22PhkRPovgvlV5ew5jCj/x99H/dS7P
+	KSPFbt2zoZlljEZvRUU4ndcqIgXsl2TetD3EbuRGEKZZSo3KVAU7NfP/m5MSuEVTIFbpA9kV+cR
+	P1MeVrwDDo/fcrHy/MaAId5U5Fx1GKVTvHaZbYPgUWBIYnjWu2Csx2zhXShi6UmuEcoRBGh5DzU
+	kHZ++VmP7I8L7TdWJI6XlcaHDNIfVwkVnOG867ImdPYg=
+X-Received: by 2002:a17:907:9688:b0:c55:36c9:5907 with SMTP id a640c23a62f3a-c59ea7f87d6mr225938466b.10.1797966382373;
+        Tue, 22 Dec 2026 11:06:22 -0800 (PST)
+Received: from MacBookPro ([193.69.138.50])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f293esm266119966b.33.2026.12.22.11.06.19
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 22 Dec 2026 11:06:21 -0800 (PST)
+From: Vegard Hagen <veghag@gmail.com>
+To: linux@roeck-us.net,
+	jdelvare@suse.com
+Cc: linux-hwmon@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	co+beaa1ed2d7aaec16@bugs.sh,
-	Ido Schimmel <idosch@idosch.org>,
-	Hangbin Liu <hangbin.liu@linux.dev>,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
+	yahoo@perenite.com,
+	jerome.tollet@gmail.com,
+	brian@bmak.me,
+	Vegard Hagen <vegard@stonegarden.dev>,
 	stable@vger.kernel.org
-Subject: [PATCH net v2] net: initialize ICMP error queue opt_stats
-Date: Tue, 22 Dec 2026 11:00:15 -0800
-Message-ID: <20261222190014.1231546-2-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+Subject: [PATCH] hwmon: (it87) Select register bank 0 on IT8613E
+Date: Tue, 22 Dec 2026 20:06:03 +0100
+Message-ID: <20261222190603.2223-1-veghag@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,103 +103,220 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ip_icmp_error() and ipv6_icmp_error() clone a received ICMP skb before
-building its error queue entry.  skb_clone() preserves the complete control
-buffer, while the IP receive paths initialize only the portion aliased by
-sock_exterr_skb::header.  The two functions initialize ee, addr_offset, and
-port, but leave the final byte containing opt_stats and unused untouched.
-A TCX classifier can leave bpf_skb_data_end::data_end across that byte,
-forging opt_stats and making __sock_recv_timestamp() pass skb->len bytes
-from skb->data to put_cmsg().  For a non-linear ICMP skb, this reads beyond
-its linear head.
+From: Vegard Hagen <vegard@stonegarden.dev>
 
-Use memset_after(serr, 0, header) in both functions to zero everything
-after the saved IP control-buffer header, and drop the now-redundant
-zeroing of ee_pad and ee_data.
+The IT8613E has several register banks, selected by bits 7:5 of register
+0x06. The driver only uses registers in bank 0, but never selects it. The
+BIOS of the Hardkernel ODROID-H5 leaves bank 2 selected. The chip ID
+register then reads 0x7f instead of 0x90, and the probe fails with -ENODEV
+without a message. No hwmon device is created:
 
-  usercopy: Kernel memory exposure attempt detected from SLUB object
-            'skbuff_small_head' (offset 72, size 59964)!
-  kernel BUG at mm/usercopy.c:102!
-  Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
-  RIP: usercopy_abort (mm/usercopy.c:102)
-  Call Trace:
-   __check_heap_object (mm/slub.c:8146)
-   __check_object_size (mm/usercopy.c:258)
-   put_cmsg (net/core/scm.c:276)
-   __sock_recv_timestamp (net/socket.c:1061)
-   ip_recv_error (net/ipv4/ip_sockglue.c:550)
-   udp_recvmsg (net/ipv4/udp.c:2034)
-   inet_recvmsg (net/ipv4/af_inet.c:896)
-   sock_recvmsg (net/socket.c:1159)
-   ____sys_recvmsg (net/socket.c:2918)
-   ___sys_recvmsg (net/socket.c:2961)
-   __sys_recvmsg (net/socket.c:2993)
-   do_syscall_64 (arch/x86/entry/syscall_64.c:94)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:130)
-  Kernel panic - not syncing: Fatal exception
+  it87: Found IT8613E chip at 0xa30, revision 12
+  it87: Beeping is supported
 
-With HARDENED_USERCOPY enabled, the reproducer aborted the unpatched kernel
-on its first packet.  With runtime usercopy checks disabled and KASAN left
-in report mode, the same recvmsg() returned 59,964 control-message data
-bytes sourced past a 704-byte skb head.  Beyond offset 1,024, 58,932 bytes
-differed from the prefilled userspace marker, including 6,288 nonzero
-bytes.  The patched build completed 2,000 packets under both configurations
-without a forged SCM_TIMESTAMPING_OPT_STATS message or sanitizer report.
-Networking selftests were not run.
+Select bank 0 before accessing the chip, and restore the previous bank
+afterwards in case the firmware depends on it. Do this in the same places
+where SMBus accesses are disabled and enabled again.
 
-Fixes: 4ef1b2869447 ("tcp: mark skbs with SCM_TIMESTAMPING_OPT_STATS")
+With this change, fan2_input on the ODROID-H5 matches the value read
+directly from the tachometer registers, about 1230 RPM.
+
+The problem was found, and the fix written and tested, with the help of
+Claude Code, an AI coding assistant.
+
+Fixes: 600a85f556b7 ("hwmon: (it87) add IT8613E support")
 Cc: stable@vger.kernel.org
-Reported-by: <co+beaa1ed2d7aaec16@bugs.sh>
-Suggested-by: Ido Schimmel <idosch@idosch.org>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Signed-off-by: Vegard Hagen <vegard@stonegarden.dev>
 ---
-v2:
-  - Use memset_after(serr, 0, header) and drop the redundant ee_pad and
-    ee_data zeroing (Ido Schimmel).
-v1: https://lore.kernel.org/bpf/20261111170528.495116-3-bestswngs@gmail.com/
 
- net/ipv4/ip_sockglue.c | 3 +--
- net/ipv6/datagram.c    | 3 +--
- 2 files changed, 2 insertions(+), 4 deletions(-)
+Tested on one ODROID-H5 (Intel N300, BIOS 1.02), with it87.c from mainline
+built as an external module on Debian's 7.3.4 kernel, because I have not
+booted a mainline kernel on it. devm_kzalloc_obj() was replaced with
+devm_kzalloc() for that build.
 
-diff --git a/net/ipv4/ip_sockglue.c b/net/ipv4/ip_sockglue.c
-index 90d0b5bee68b..baf90e063ae0 100644
---- a/net/ipv4/ip_sockglue.c
-+++ b/net/ipv4/ip_sockglue.c
-@@ -419,13 +419,12 @@ void ip_icmp_error(struct sock *sk, struct sk_buff *skb, int err,
- 		return;
+- Without this patch: no hwmon device, 3 of 3 module loads.
+- With this patch: fan2_input reads 1222 to 1231 RPM. The bank register is
+  back at its original value (0x42) after unloading.
+
+I don't have a datasheet. Bank selection in register 0x06 is how the
+out-of-tree driver at https://github.com/frankcrawford/it87 does it for
+other ITE chips, and reading the ODROID-H5 this way gives the expected chip
+ID and fan speed. I only know that the IT8613E needs it, so FEAT_BANK_SEL is
+not set for other chips.
+
+This conflicts with "[PATCH v2 0/9] hwmon: (it87) Add IT8696E support, MMIO,
+and fan control fixes", which adds functions with the same names around the
+same calls. I also tested the change ported on top of that series, and it
+works there. it87_temp_is_visible() still reads the sensor type without
+selecting the bank. Patch 2/9 of that series fixes that, so I left it out.
+I can rebase if that series goes in first.
+
+ drivers/hwmon/it87.c | 68 ++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 60 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
+index d0bfc8e..4d0597f 100644
+--- a/drivers/hwmon/it87.c
++++ b/drivers/hwmon/it87.c
+@@ -221,6 +221,10 @@ static bool fix_pwm_polarity;
  
- 	serr = SKB_EXT_ERR(skb);
-+	memset_after(serr, 0, header);
- 	serr->ee.ee_errno = err;
- 	serr->ee.ee_origin = SO_EE_ORIGIN_ICMP;
- 	serr->ee.ee_type = icmp_hdr(skb)->type;
- 	serr->ee.ee_code = icmp_hdr(skb)->code;
--	serr->ee.ee_pad = 0;
- 	serr->ee.ee_info = info;
--	serr->ee.ee_data = 0;
- 	serr->addr_offset = (u8 *)&(((struct iphdr *)(icmp_hdr(skb) + 1))->daddr) -
- 				   skb_network_header(skb);
- 	serr->port = port;
-diff --git a/net/ipv6/datagram.c b/net/ipv6/datagram.c
-index a6fd6bafe9dc..524e8da31db4 100644
---- a/net/ipv6/datagram.c
-+++ b/net/ipv6/datagram.c
-@@ -330,13 +330,12 @@ void ipv6_icmp_error(struct sock *sk, struct sk_buff *skb, int err,
- 	skb->protocol = htons(ETH_P_IPV6);
+ #define IT87_REG_CONFIG        0x00
  
- 	serr = SKB_EXT_ERR(skb);
-+	memset_after(serr, 0, header);
- 	serr->ee.ee_errno = err;
- 	serr->ee.ee_origin = SO_EE_ORIGIN_ICMP6;
- 	serr->ee.ee_type = icmph->icmp6_type;
- 	serr->ee.ee_code = icmph->icmp6_code;
--	serr->ee.ee_pad = 0;
- 	serr->ee.ee_info = info;
--	serr->ee.ee_data = 0;
- 	serr->addr_offset = (u8 *)&(((struct ipv6hdr *)(icmph + 1))->daddr) -
- 				  skb_network_header(skb);
- 	serr->port = port;
++/* Register bank selection, on chips with FEAT_BANK_SEL */
++#define IT87_REG_BANK          0x06
++#define IT87_REG_BANK_MASK     0xe0
++
+ #define IT87_REG_ALARM1        0x01
+ #define IT87_REG_ALARM2        0x02
+ #define IT87_REG_ALARM3        0x03
+@@ -340,6 +344,7 @@ struct it87_devices {
+ #define FEAT_FANCTL_ONOFF	BIT(23)	/* chip has FAN_CTL ON/OFF */
+ #define FEAT_NEW_TEMPMAP	BIT(24)	/* PWM uses extended temp map */
+ #define FEAT_11MV_ADC		BIT(25)
++#define FEAT_BANK_SEL		BIT(26)	/* Chip has multiple register banks */
+ 
+ static const struct it87_devices it87_devices[] = {
+ 	[it87] = {
+@@ -529,7 +534,7 @@ static const struct it87_devices it87_devices[] = {
+ 		.features = FEAT_NEWER_AUTOPWM | FEAT_11MV_ADC | FEAT_16BIT_FANS
+ 		  | FEAT_TEMP_OFFSET | FEAT_TEMP_PECI | FEAT_FIVE_FANS
+ 		  | FEAT_FIVE_PWM | FEAT_IN7_INTERNAL | FEAT_PWM_FREQ2
+-		  | FEAT_AVCC3 | FEAT_NEW_TEMPMAP,
++		  | FEAT_AVCC3 | FEAT_NEW_TEMPMAP | FEAT_BANK_SEL,
+ 		.reg_pwm = IT87_REG_PWM_8665,
+ 		.num_temp_map = 6,
+ 		.peci_mask = 0x07,
+@@ -652,6 +657,7 @@ static const struct it87_devices it87_devices[] = {
+ 						     FEAT_11MV_ADC))
+ #define has_fanctl_onoff(data)	((data)->features & FEAT_FANCTL_ONOFF)
+ #define has_new_tempmap(data)	((data)->features & FEAT_NEW_TEMPMAP)
++#define has_bank_sel(data)	((data)->features & FEAT_BANK_SEL)
+ 
+ struct it87_sio_data {
+ 	int sioaddr;
+@@ -688,6 +694,7 @@ struct it87_data {
+ 
+ 	u8 smbus_bitmap;	/* !=0 if SMBus needs to be disabled */
+ 	u8 ec_special_config;	/* EC special config register restore value */
++	u8 saved_bank;		/* Bank register restore value */
+ 
+ 	unsigned short addr;
+ 	const char *name;
+@@ -986,6 +993,51 @@ static void it87_write_value(struct it87_data *data, u8 reg, u8 value)
+ 	outb_p(value, data->addr + IT87_DATA_REG_OFFSET);
+ }
+ 
++/*
++ * All registers used by this driver are in bank 0, but some BIOSes leave
++ * another bank selected. Select bank 0 and remember what was selected.
++ *
++ * Must be called with data->update_lock held, except during initialization.
++ * Must be called with SMBus accesses disabled.
++ */
++static void it87_select_bank0(struct it87_data *data)
++{
++	if (!has_bank_sel(data))
++		return;
++
++	data->saved_bank = it87_read_value(data, IT87_REG_BANK);
++	if (data->saved_bank & IT87_REG_BANK_MASK)
++		it87_write_value(data, IT87_REG_BANK,
++				 data->saved_bank & ~IT87_REG_BANK_MASK);
++}
++
++/* Undo it87_select_bank0(). The same locking rules apply. */
++static void it87_restore_bank(struct it87_data *data)
++{
++	if (has_bank_sel(data) && (data->saved_bank & IT87_REG_BANK_MASK))
++		it87_write_value(data, IT87_REG_BANK, data->saved_bank);
++}
++
++/* Must be called with data->update_lock held, except during initialization. */
++static int it87_start_access(struct it87_data *data)
++{
++	int err;
++
++	err = smbus_disable(data);
++	if (err)
++		return err;
++
++	it87_select_bank0(data);
++	return 0;
++}
++
++/* Undo it87_start_access(). The same locking rules apply. */
++static void it87_end_access(struct it87_data *data)
++{
++	it87_restore_bank(data);
++	smbus_enable(data);
++}
++
+ static void it87_update_pwm_ctrl(struct it87_data *data, int nr)
+ {
+ 	data->pwm_ctrl[nr] = it87_read_value(data, it87_reg_pwm(data, nr));
+@@ -1048,7 +1100,7 @@ static int it87_lock(struct it87_data *data)
+ 	int err;
+ 
+ 	mutex_lock(&data->update_lock);
+-	err = smbus_disable(data);
++	err = it87_start_access(data);
+ 	if (err)
+ 		mutex_unlock(&data->update_lock);
+ 	return err;
+@@ -1056,7 +1108,7 @@ static int it87_lock(struct it87_data *data)
+ 
+ static void it87_unlock(struct it87_data *data)
+ {
+-	smbus_enable(data);
++	it87_end_access(data);
+ 	mutex_unlock(&data->update_lock);
+ }
+ 
+@@ -1071,7 +1123,7 @@ static struct it87_data *it87_update_device(struct device *dev)
+ 
+ 	if (time_after64(get_jiffies_64(), data->last_updated + HZ + HZ / 2) ||
+ 	    !data->valid) {
+-		err = smbus_disable(data);
++		err = it87_start_access(data);
+ 		if (err) {
+ 			ret = ERR_PTR(err);
+ 			goto unlock;
+@@ -1178,7 +1230,7 @@ static struct it87_data *it87_update_device(struct device *dev)
+ 		}
+ 		data->last_updated = get_jiffies_64();
+ 		data->valid = true;
+-		smbus_enable(data);
++		it87_end_access(data);
+ 	}
+ unlock:
+ 	mutex_unlock(&data->update_lock);
+@@ -3769,14 +3821,14 @@ static int it87_probe(struct platform_device *pdev)
+ 
+ 	mutex_init(&data->update_lock);
+ 
+-	err = smbus_disable(data);
++	err = it87_start_access(data);
+ 	if (err)
+ 		return err;
+ 
+ 	/* Now, we do the remaining detection. */
+ 	if ((it87_read_value(data, IT87_REG_CONFIG) & 0x80) ||
+ 	    it87_read_value(data, IT87_REG_CHIPID) != 0x90) {
+-		smbus_enable(data);
++		it87_end_access(data);
+ 		return -ENODEV;
+ 	}
+ 
+@@ -3842,7 +3894,7 @@ static int it87_probe(struct platform_device *pdev)
+ 	/* Initialize the IT87 chip */
+ 	it87_init_device(pdev);
+ 
+-	smbus_enable(data);
++	it87_end_access(data);
+ 
+ 	if (!sio_data->skip_vid) {
+ 		data->has_vid = true;
+base-commit: 19a5241d15ae20c422520e241d77c6bf4ce1f675
 -- 
-2.56.1
+2.54.0 (Apple Git-157)
 
