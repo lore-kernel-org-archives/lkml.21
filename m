@@ -1,64 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797904045;
-	b=oxQLsSkRMM1WOJuUz4ACHFHCh8EaXkuMdbrTrQWi0Gq+FntOIvIym+vktxFLWpsxhxW3
-	 bdUf3zxUmsQFTDKnON/Xzjhxe8pDoYqrTzCc2FpZfG644/wYUEQ6BxabQfrTmYU1Ev/qw
-	 irds+fC3XAF8BLdokdaI4Q0GBiPwUYz9S8SoLB7jaywkoNtLg7u6pBnt4qfoXDPboyDEY
-	 ILNU2xFheGcdfR4EJAdsiSMsnTrd5QljWKi4dot2+Bb0NJcKctHLHWd66x9IskuMmO9QE
-	 eopu8/SwupGjueJc1XHo4bOxerfWLOzbd0XFpGI2qewrhMj50drLLP2ybo0IfnLJO8w==
+	t=1797904058;
+	b=AaYu0F39mwDwOAp+BcZlHW+LPrHbS7D9CBfLpTTO5hmt+hc5cZcheSDLVosTs1HsL2ca
+	 shw58ldxsomwMnLQh20XMI5PyhhH+i87t3j1vstNVtqmS680RXSkxAn8NlRVITG9rRvNp
+	 6goBkc0Z7tyNwrJeDqupEi6R+3b5ieEijPFYgd1c0c99JwBRe2uPapm83KdDwBEFeGy4s
+	 z/YdpoxyDoBl/xLNh+1TZcQRmd+oFVSJOtyB+Lfktqo7krilK34i16zNQYGEuH99B8Pjs
+	 j7w9Xu8rs3ki+yPE6dNP6sHWAiBuHmDrIvhq5zahEIuDpc5Fq22ccHyO8XyBXwD9g9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797904045;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=rypb/uto5Cwz9WdoYvKsGnlE0P9ZH2x6nFgZKoJv8aQ=;
-	b=OF5YVFaP+p4jklVZ14FJAEQurdh8U4YN1Xph7t3115a5mrRqw5F+oSrQ6U9ykGFsjrbu
-	 oBuTiz5O2zdLbtxVbhmvXxpY7Flsxucgty/syOUo6zPsVYzE2YNBOTVG0ZcGizcQzrsUd
-	 jixqb6UifXGaA7DJrRYBfpCOjhVVx/qpqm0KLdsWdiLKaGw76wxC0y+Ekdgg5JRjaNboV
-	 61j6ZGa7kRtEmhDZnlPNGP3xWbSkNDSM3+379KkxdfzgnozaLd0TKu21YcWgQQrLrp9qU
-	 4ppG4AJybmCTQ35x6LQsuBywMkg10CXR0kaeeyzps3vvboIuOsYQnPY+h/IvDl/lZWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797904058;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=B7dihcTL2DnXlPGXcvFjui2QMPwakFekm5ajBrTcCTo=;
+	b=btHvXWlMjsQG1/iGwqfnqjDFfd7z1hXrsv0HJFc3ivQOhKJ3KifIR1CpP+VwIHaV7ALp
+	 YLr/jbW0Dmcj+PYGAM3Dc0rht7wGK5+kwtKYNFrlSlfNLU/vmhj7+28TkqUxwEQu+VI4C
+	 GM/YF9HQ2LUsMa/O66/NUZAeRxagaPGYBcb/SGs7viWkaViZDsQBrX6SJr0t9bs12eBpp
+	 o+oWNRHook2ku18K85Wgo8cVROFf5V8SP9mKPkAvz1WyJtWKL+8aNLcCFdW769CJiuFDU
+	 5/+rlKScP1tMB0hsSZqU03j4c2VwunSl/iddTUsvteProv2X7BtQu/yKUfgzMPtMqzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDnmZuZF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=PuAwkAs6;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C3D1606A334;
-	Tue, 22 Dec 2026 01:47:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D57606A333;
+	Tue, 22 Dec 2026 01:47:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31D57606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDnmZuZF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A5B81F000D9;
-	Tue, 22 Dec 2026 01:47:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797904045;
-	bh=rypb/uto5Cwz9WdoYvKsGnlE0P9ZH2x6nFgZKoJv8aQ=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=DDnmZuZFV4BBNl+kz5ybex8PDBcr+tn46gc2nEbSM8X1wnzjvFsRF0zLs28d+cMJL
-	 1kdqwky6UrG4KtO4X7zojWfLnMVt3RQIM1vbkFNYQhzDJf4EompmTGcpEqNHWK6nIp
-	 agR45CZdcxOSdPBlI8/CccMED+PHjQRQAUY4+0PuqoNR3QJOCShUclgHR2JdJcwld0
-	 tfs+RY8Bzoudr//LhdWyrdWx/E8x/x5sKXBB7YB7pI6Q3X8w4s6CYwcaXfE9KhCFp1
-	 AJmu2UxXirqr/gqZDRHPp5BMhYdIwz1vME99BG258B0jwX4sIzPAoI4HhPWSUUnje+
-	 GIc2dcXgGP81w==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB403808236;
-	Tue, 22 Dec 2026 01:47:25 +0000 (UTC)
-Subject: Re: [GIT PULL] hwmon updates for v7.5-rc1
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261219003854.4015637-1-linux@roeck-us.net>
-References: <20261219003854.4015637-1-linux@roeck-us.net>
-X-PR-Tracked-List-Id: <linux-hwmon.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261219003854.4015637-1-linux@roeck-us.net>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git hwmon-for-v7.5-rc1
-X-PR-Tracked-Commit-Id: cc857992480e1d4a9a945bbdcc3c63770cac488e
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: ba1c4b7c652d19279b8e3166ef0ccfc8dc7ceb61
-Message-Id: <179790404402.524093.18217881246267898354.pr-tracker-bot@kernel.org>
-Date: Tue, 22 Dec 2026 01:47:24 +0000
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=PuAwkAs6
+Received: from LSSP.. (unknown [IPV6:2001:da8:7001:22:849:2643:8365:5f18])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71c2a1d0d;
+	Tue, 22 Dec 2026 09:47:32 +0800 (GMT+08:00)
+From: Guanxin Li <202635561@mail.sdu.edu.cn>
+To: andriy.shevchenko@intel.com
+Cc: error27@gmail.com,
+	dawei.feng@seu.edu.cn,
+	hansg@kernel.org,
+	mchehab@kernel.org,
+	sakari.ailus@linux.intel.com,
+	andy@kernel.org,
+	gregkh@linuxfoundation.org,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	Guanxin Li <202635561@mail.sdu.edu.cn>
+Subject: [PATCH v3 1/2] media: atomisp: Fix scaler descriptor leaks on setup failure
+Date: Tue, 22 Dec 2026 09:47:27 +0800
+Message-ID: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +61,232 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa29b6eafb003a1kunm6b4b2f3611a07b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHkJMVk5ITx1IQkJPGkhKGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJS0tKQR8aQ0FMS0tKQUlJQUNPQkFJTU9IQUNITU5BTh1KQ1
+	lXWRYaDxIVHRRZQVlPS0hVSktJSE5DQ1VKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=PuAwkAs6xLohIKeN7zONcNuIu26pW7PkuJeDK+gzNpqPrXZtBmGpXNGEokVRAmXBLlUINlWtV6AYEuTP5cT67mdQXEZhm8EnPrDldoz6IN/mFeWsdxTf/2kGkIbrJ83fMnqoK1Jcw7csfML5iQpbQPUFQAGI3SoCYYhW/yqDyi4=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=B7dihcTL2DnXlPGXcvFjui2QMPwakFekm5ajBrTcCTo=;
+	h=date:mime-version:subject:message-id:from;
 
-The pull request you sent on Fri, 18 Dec 2026 16:38:50 -0800:
+If allocation of a single-output scaler descriptor fails, the arrays
+allocated so far are leaked. The video and primary capture loaders
+can also return after a scaler allocation or binary lookup fails
+without destroying their local descriptor.
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git hwmon-for-v7.5-rc1
+Unwind the constructor allocations in reverse order. Destroy the
+descriptor on failure in both loaders and free the video output-stage
+array first if the binary lookup failed. Clear the capture scaler
+count if its binary array could not be allocated, so that the unload
+path does not index a NULL array.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/ba1c4b7c652d19279b8e3166ef0ccfc8dc7ceb61
+Fixes: a49d25364dfb ("staging/atomisp: Add support for the Intel IPU v2")
+Signed-off-by: Guanxin Li <202635561@mail.sdu.edu.cn>
+---
+Changes in v3:
+ - Unwind the constructor allocations in reverse order and use named
+   cleanup labels in the video and primary capture loaders.
+ - Move the remaining ERR label renames into a separate follow-up.
 
-Thank you!
+Changes in v2:
+ - Consolidate post-construction cleanup and correct the Fixes tag.
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+An experimental static analyzer flagged the error paths. The findings
+were reviewed manually. The leak has not been reproduced at runtime and
+the change has not been tested on AtomISP hardware.
+
+ drivers/staging/media/atomisp/pci/sh_css.c | 68 ++++++++++++++--------
+ 1 file changed, 43 insertions(+), 25 deletions(-)
+
+diff --git a/drivers/staging/media/atomisp/pci/sh_css.c b/drivers/staging/media/atomisp/pci/sh_css.c
+index 4a182dc..195f8c1 100644
+--- a/drivers/staging/media/atomisp/pci/sh_css.c
++++ b/drivers/staging/media/atomisp/pci/sh_css.c
+@@ -4443,6 +4443,7 @@ ia_css_pipe_check_format(struct ia_css_pipe *pipe,
+ 
+ static int load_video_binaries(struct ia_css_pipe *pipe)
+ {
++	struct ia_css_cas_binary_descr cas_scaler_descr = { };
+ 	struct ia_css_frame_info video_in_info, tnr_info,
+ 		       *video_vf_info, video_bds_out_info, *pipe_out_info, *pipe_vf_out_info;
+ 	bool online;
+@@ -4516,8 +4517,6 @@ static int load_video_binaries(struct ia_css_pipe *pipe)
+ 	/* we build up the pipeline starting at the end */
+ 	/* YUV post-processing if needed */
+ 	if (need_scaler) {
+-		struct ia_css_cas_binary_descr cas_scaler_descr = { };
+-
+ 		/* NV12 is the common format that is supported by both */
+ 		/* yuv_scaler and the video_xx_isp2_min binaries. */
+ 		video_bin_out_info.format = IA_CSS_FRAME_FORMAT_NV12;
+@@ -4535,13 +4534,13 @@ static int load_video_binaries(struct ia_css_pipe *pipe)
+ 		if (!mycs->yuv_scaler_binary) {
+ 			mycs->num_yuv_scaler = 0;
+ 			err = -ENOMEM;
+-			return err;
++			goto err_destroy_scaler_desc;
+ 		}
+ 		mycs->is_output_stage = kzalloc_objs(bool,
+ 						     cas_scaler_descr.num_stage);
+ 		if (!mycs->is_output_stage) {
+ 			err = -ENOMEM;
+-			return err;
++			goto err_destroy_scaler_desc;
+ 		}
+ 		for (i = 0; i < cas_scaler_descr.num_stage; i++) {
+ 			struct ia_css_binary_descr yuv_scaler_descr;
+@@ -4554,11 +4553,8 @@ static int load_video_binaries(struct ia_css_pipe *pipe)
+ 							     &cas_scaler_descr.vf_info[i]);
+ 			err = ia_css_binary_find(&yuv_scaler_descr,
+ 						 &mycs->yuv_scaler_binary[i]);
+-			if (err) {
+-				kfree(mycs->is_output_stage);
+-				mycs->is_output_stage = NULL;
+-				return err;
+-			}
++			if (err)
++				goto err_free_output_stage;
+ 		}
+ 		ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
+ 	}
+@@ -4734,6 +4730,13 @@ static int load_video_binaries(struct ia_css_pipe *pipe)
+ 	}
+ 	IA_CSS_LEAVE_PRIVATE("");
+ 	return 0;
++
++err_free_output_stage:
++	kfree(mycs->is_output_stage);
++	mycs->is_output_stage = NULL;
++err_destroy_scaler_desc:
++	ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
++	return err;
+ }
+ 
+ static int
+@@ -5004,6 +5007,7 @@ static int set_num_primary_stages(unsigned int *num,
+ static int load_primary_binaries(
+     struct ia_css_pipe *pipe)
+ {
++	struct ia_css_cas_binary_descr cas_scaler_descr = { };
+ 	bool online = false;
+ 	bool need_pp = false;
+ 	bool need_isp_copy_binary = false;
+@@ -5096,8 +5100,6 @@ static int load_primary_binaries(
+ 						 pipe_out_info->res);
+ 
+ 	if (need_extra_yuv_scaler) {
+-		struct ia_css_cas_binary_descr cas_scaler_descr = { };
+-
+ 		err = ia_css_pipe_create_cas_scaler_desc_single_output(
+ 			  &capt_pp_out_info,
+ 			  pipe_out_info,
+@@ -5111,16 +5113,15 @@ static int load_primary_binaries(
+ 		mycs->yuv_scaler_binary = kzalloc_objs(struct ia_css_binary,
+ 						       cas_scaler_descr.num_stage);
+ 		if (!mycs->yuv_scaler_binary) {
++			mycs->num_yuv_scaler = 0;
+ 			err = -ENOMEM;
+-			IA_CSS_LEAVE_ERR_PRIVATE(err);
+-			return err;
++			goto err_destroy_scaler_desc;
+ 		}
+ 		mycs->is_output_stage = kzalloc_objs(bool,
+ 						     cas_scaler_descr.num_stage);
+ 		if (!mycs->is_output_stage) {
+ 			err = -ENOMEM;
+-			IA_CSS_LEAVE_ERR_PRIVATE(err);
+-			return err;
++			goto err_destroy_scaler_desc;
+ 		}
+ 		for (i = 0; i < cas_scaler_descr.num_stage; i++) {
+ 			struct ia_css_binary_descr yuv_scaler_descr;
+@@ -5133,10 +5134,8 @@ static int load_primary_binaries(
+ 							     &cas_scaler_descr.vf_info[i]);
+ 			err = ia_css_binary_find(&yuv_scaler_descr,
+ 						 &mycs->yuv_scaler_binary[i]);
+-			if (err) {
+-				IA_CSS_LEAVE_ERR_PRIVATE(err);
+-				return err;
+-			}
++			if (err)
++				goto err_destroy_scaler_desc;
+ 		}
+ 		ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
+ 
+@@ -5257,6 +5256,11 @@ static int load_primary_binaries(
+ 	}
+ 
+ 	return 0;
++
++err_destroy_scaler_desc:
++	ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
++	IA_CSS_LEAVE_ERR_PRIVATE(err);
++	return err;
+ }
+ 
+ static int
+@@ -5823,31 +5827,31 @@ static int ia_css_pipe_create_cas_scaler_desc_single_output(
+ 				      descr->num_stage);
+ 	if (!descr->in_info) {
+ 		err = -ENOMEM;
+-		goto ERR;
++		goto out_trace;
+ 	}
+ 	descr->internal_out_info = kmalloc_objs(*descr->internal_out_info,
+ 						descr->num_stage);
+ 	if (!descr->internal_out_info) {
+ 		err = -ENOMEM;
+-		goto ERR;
++		goto err_free_in_info;
+ 	}
+ 	descr->out_info = kmalloc_objs(*descr->out_info,
+ 				       descr->num_stage);
+ 	if (!descr->out_info) {
+ 		err = -ENOMEM;
+-		goto ERR;
++		goto err_free_internal_out_info;
+ 	}
+ 	descr->vf_info = kmalloc_objs(*descr->vf_info,
+ 				      descr->num_stage);
+ 	if (!descr->vf_info) {
+ 		err = -ENOMEM;
+-		goto ERR;
++		goto err_free_out_info;
+ 	}
+ 	descr->is_output_stage = kmalloc_objs(*descr->is_output_stage,
+ 					      descr->num_stage);
+ 	if (!descr->is_output_stage) {
+ 		err = -ENOMEM;
+-		goto ERR;
++		goto err_free_vf_info;
+ 	}
+ 
+ 	tmp_in_info = *in_info;
+@@ -5897,7 +5901,21 @@ static int ia_css_pipe_create_cas_scaler_desc_single_output(
+ 		}
+ 		tmp_in_info = descr->internal_out_info[i];
+ 	}
+-ERR:
++	goto out_trace;
++
++err_free_vf_info:
++	kfree(descr->vf_info);
++	descr->vf_info = NULL;
++err_free_out_info:
++	kfree(descr->out_info);
++	descr->out_info = NULL;
++err_free_internal_out_info:
++	kfree(descr->internal_out_info);
++	descr->internal_out_info = NULL;
++err_free_in_info:
++	kfree(descr->in_info);
++	descr->in_info = NULL;
++out_trace:
+ 	ia_css_debug_dtrace(IA_CSS_DEBUG_TRACE_PRIVATE,
+ 			    "ia_css_pipe_create_cas_scaler_desc() leave, err=%d\n",
+ 			    err);
