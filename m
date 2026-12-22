@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.82.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797929879;
-	b=nSM9iQlbTDu1REqHqkS5DjuwZKOmD40prKj94eZeN/whzWjMpHy0ssW8H4Z1WVyvRe9X
-	 Vkt91jdsKOHbORt2eu0zTI2EarD3f/E3nAZCY/ZUfy4rotl8HxAwnpbCEr+bV2Mepr35K
-	 p1vIHtxcFuKFKckwDHynAnMd8MrhVE97zIOnfqwfqMrUzd1rI4KSbweCgxdMdVpnhBqfd
-	 CdaxTT7tdT0Es9fG9RMAvC6fqaKq2SVOhSSLwGqgIlJMUQ8gY3ukTrcWIiuZ9PANiZR/x
-	 qxw92/DbJHOddI9eoi6yZ0G6ZGS7EwPSQGI3WQM5CxCx4gt60zmbozYxB1goiUVIyNQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797929879;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=M1xn3yaYe4Kdca1N6e0TyqkuQwqVyTj+x8HoTzc9CNU=;
-	b=uhpCWo+ksz5tZIFHh9w8AeNmz3S1dd29RA7VAsFqaAyLkEKjpVBOmDfBB39/x21I1t/f
-	 uF9tJJr2YdpawLPTv7AjA9OBFdyhwRO8ZX8CFLrpmnrtWbEfkQgIXrejeZcjLUStkmTYT
-	 ReXQzOyPQAX23HllBpeW1sPv2ch20HRgfFD7SddpTHYUtepFHj/OkYyjk35jdIa3kDqXq
-	 f6cLDwJ/OP35HJtv69Zi5pEe+OrVLynFRaCtosBPB1W9uvcv0sqTRjJ9irfhE4UH91kOr
-	 yeP4gzvkAUIhg69a6nHLSzgs3XzTjdVR2aesCbf+sFvRUoxrXpkzEGllptKR3/jHTnA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ou6PNccn;
-	arc=fail smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797929891;
+	b=O6ZDh4AxB4AnDW113LnkEJPBYh7J5vg0Xs+VzPfU4C8hV9q/2WDQGypXm8tzrgZMcNOK
+	 oGftsMOizun4tdShUfRHXwriB5c9bczHpJGMNE2HjECQhNbj23u1pFRoYDygqCwhKXXSS
+	 xhvxF7/eRMmaiE/pq12G3W+Yuv1fpHj5RoJ+uV3+sqRL5wWE4FJ43YLDEuI2jsDLPObb8
+	 Arx3ehUfeTDPgEolEiw0c4NKmeDLfHNV2UyMjBCuLAJL76mTawybLdnZZqIB/meqX2hrL
+	 yEcEQGnY9Mo5ILUEWMfJboZcefiJa2+VffdemZ/KlNwGtI3ZpWgYrZi1mdOQweRdz3A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797929891;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=HSLQJ3GaaVTVjNxvwA6gIAh4hO8lPfP3kPBBbOiHEhY=;
+	b=hLyNEqKYUDP6CBBSdG1alCmi8wFKRafbrrF1lLfQBPi+ttQY6KoV7XCqyENji1pp3nE9
+	 rwzAw8m+J0rdUuzzff4ckHPkn5umDBlBL7c/dWzPIT09aZpDCVF/9b2UbETKfab7qVWB8
+	 pIU9PzSr8ocZRBqkInSrfR/fd/pNFxo+RMkDLlfrI3iCevwOTyMr6F6D8xR8iHO0tU8s8
+	 +eksz0UJR9N6Hb8JVwijNpBT1KTjeC7R2J1eOSmK87jyoN8/QhPPXKV/sNX+wMuz9foZz
+	 22LYSOc49PWFdKXOUZ019mIA7Gs6AINs555crImgTDmtyTw+NHCvUVLXEKcv1ULUG8A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=SXLOg43P;
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE970606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:57:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE970606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F260A606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:58:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F260A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ou6PNccn
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1a3c08d6928so659005c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 00:57:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797929878; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kTWUufwqe7MMfJc2xb9rTifzWyhUB+z0LhuqDZWhmpKmxD2Wa+AEBF/2Xl1WP9iyE+
-         QusuZRvZMg4aTlysK3ZHWcHk+oDt7wRP1CH6LHI3M+gYJqfWc7WS4W2AWfhSudh5U1sH
-         HfCDZvV8ctp5B/L3LKPw9HwN1OHpw6NjcwQYhj7ksNYzwUbmgLxk1fpdKPpSEP0mmAaA
-         Rq5lwIHaSFPqGgdfD4yrXzQMApn3Htbsx3JtldS4dWuqB+smqx49pJEROS3oi+iv77YU
-         I9FJwihSepiWcRIdAdg7WildkSadj535pK/H6eLe3kGOcPCiv2IvkVAqOgF5Rt9CqV1S
-         1WIQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=M1xn3yaYe4Kdca1N6e0TyqkuQwqVyTj+x8HoTzc9CNU=;
-        fh=m0PCWfYjEN02yNi+A3oncr1XcvAb+WMooNjly+uxpkA=;
-        b=f+LvsoM/At+YHtWJ+5b5HJMiVwqtA+kNwrMW8QBJrKYrz8oEa6a6cVuUT5Y2xv6aTp
-         ikmZBkoqw1IdiXoO3c8hxqE/8DB36bkQ6G+4nuoBmEqCDdttIDItI1zoDeLWTd/LkvoZ
-         8LsbxvYx+LFRAOeOiMW5rLUpUYVtEc1M7Pc2cf8AbpQTt+8Y9IC/IQ0HJGq843Fqb1ov
-         qcpyHVy3rRzmU6dG/DjlVZsYVsp5V413Pt4EKhkNLVhhqTFwWG3uSpgzVlfPjqCg275f
-         qw5LiDjlzgTOSBB/CKMP6Os00bMbTHpINM5pMZCDJEwCnAWt8ztF/jEXeDTykMLLRGZB
-         UEqA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=SXLOg43P
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797929878; x=1798534678; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=M1xn3yaYe4Kdca1N6e0TyqkuQwqVyTj+x8HoTzc9CNU=;
-        b=ou6PNccnAJpkDkMZ5xhPJd76m/lB5j/htNwdrgiaXFp6cQRnAiHI+CyASHHHJqqOgz
-         OtSQ66wZOLPS10CCK3Ca2QwJVY3nhA4y/8E/RwSN8GzZfoFxxDPAULKINpqvc1me3E2E
-         ceRQB0lY4EI1IbeDeB2iDZv7n5JEhVYBwJwxtf8Q76AdJ8FX9DWiQQiHzOz7Bg76ysKM
-         kXQqYTIn1XmmnZayKL4MU1/o50Bs0kTSgGv4rPUPzujiB8FC8uh5CLJaFaTaDC2xJQzO
-         Paiebmv/tJXWRnAhCjrwUFSwX15n/bYF9WYKLm7xCIVolGs3lK7ui2uW7HUcygOZRFFs
-         Rw5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797929878; x=1798534678;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=M1xn3yaYe4Kdca1N6e0TyqkuQwqVyTj+x8HoTzc9CNU=;
-        b=SJ47PRWs46y1OynP0szyl4khplPZqADE/tdLia/2X5QhRIMe9JRrmBBH6itDL4VjMr
-         /o8dC0LYuZohIqYWrT7VG+26r4BdGMfJMa7F4dLMjnJsqWznNQWe8Vs1kqko07Zn5G6+
-         glJ4z5QxdNl1lsSvLgLInlJFBn4lwnv7IyFhCwC0+eo1NpdoNoE2sgYLnUDYPb0/R6KF
-         BmGR8VjtTCKqKXB/LdaIr5ejinQTfIlhRqO9EO5UX/49FF0u8SjjwmnpfVjVH9rlt6yG
-         uaqAuBxhHwWki5SVoQbUYGp8/waAjfcMHiPSYgD9GBuSlJPmy3OH0EACMn9wZWgFqWGG
-         EX5A==
-X-Forwarded-Encrypted: i=1; AL+hErGtOi9Wi2Dk6E/f1+j26TXb+AZOu8cDP3tSIVlz3xWLvv1ZP/m0DqzcAwkv8lNGjHaXxC3Ju6d5QwkvU9Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEb7oll2/6yYHap1ZLbS7OeWdYbDH9XmdaVHsZIFivzD5P6QoYt
-	NuHI6gh1hr2PVeSVtK7E6EBHoZxEYWyfgE/sbAWNC5UXxdjJDWI1UrlLY8oBO2+wmeX0TVdgnb5
-	XNGIcUz7SccDUIUwCWE7ROjADkeH0ono0ye4h5iJc
-X-Gm-Gg: AZFdTZc9B3GgPXmwuF8U1wVonB3KwaYS6VVv+d2u4obFdXAGpZj8xKV5F1AHERLq2hu
-	xdp8VvtcD2kbp69vsJMZTYX7dk6FOcxGAx8ZTc/jDTK8vdWuOyee684tSZmbqD4C8VGBTJDJOYN
-	bUgegLpL8NrGW/mR+PhAqZztMbvGHalPxT3uGbfFzw+tMQ1p47aXi+yEU5lNDfFPONwK6CM07kV
-	4xqwzcZcjW3qcvlHGnwh4YCj5UGxzoLM23xx+ZVzgssFEbBtDGuPBdmZsbBmsj44K/dKC5R6W0X
-	dqEn7hSw08RBbb4Rdt7x8To27gV9NYPTJiTeYGt0yHW4X3kZTYxWAMaG8GNxjBdSYMAPXCHxqqI
-	6fhVfzv05JZo6v0JsvG6ywmaG37np1MjkkkH77b3HJopW7e6fkD6SK6kV2aOWGEMK1bm28miJRa
-	7ON/0OlhKf9x/L
-X-Received: by 2002:a05:701b:418a:20b0:151:2e62:fe6d with SMTP id
- a92af1059eb24-1c9b731b855mr1320806c88.22.1797929877085; Tue, 22 Dec 2026
- 00:57:57 -0800 (PST)
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=HSLQJ3GaaVTVjNxvwA6gIAh4hO8lPfP3kPBBbOiHEhY=;
+  b=SXLOg43PK/AeVgMzc12pEiOUiURbsOsVmq3I+yZCvW55zGXORfPt52em
+   /Tvm57tFwsMLV6BvgOQQMO2ZeJNAu4iJ9XH9X8tcURLyoiHTIt8XF0btS
+   hvS7xDaDiPB8H+lIcUqKidl6RomwEfdxGTc5UVikJuNf/oiRV78Z5vgDC
+   s=;
+X-CSE-ConnectionGUID: DSpy7O6fTCu1x+kTfdn1LQ==
+X-CSE-MsgGUID: u6mkMu9zQpKxnB4V8K47Sw==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,119,1794870000"; 
+   d="scan'208";a="166300786"
+Received: from dt-lawall.paris.inria.fr ([128.93.67.65])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 09:58:08 +0100
+Date: Tue, 22 Dec 2026 09:58:07 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Xu Rao <raoxu@uniontech.com>
+cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org, 
+    Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Subject: drivers/usb/typec/hd3ss3220.c:221:37-39: opportunity for
+ str_enable_disable(on) (fwd)
+Message-ID: <5547dcc5-cda5-eca2-c040-e8235df36194@inria.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,29 +64,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261220134402.1021531-1-glider@google.com> <oftmq5smv5qvrypgpuwquhlaatiomsl4qyhmfmsrimhqcvfphl@patxtuwrpep2>
-In-Reply-To: <oftmq5smv5qvrypgpuwquhlaatiomsl4qyhmfmsrimhqcvfphl@patxtuwrpep2>
-From: Alexander Potapenko <glider@google.com>
-Date: Tue, 22 Dec 2026 09:57:19 +0100
-X-Gm-Features: Aa3M54oPMaSgJj7O8YljHRdSSqMs6WcgBFp-xNY95SaKcFSzrW79cCepye7qVGU
-Message-ID: <CAG_fn=W6tFYVY_MJjDf6MYU8ZQJ1XsgBgm1Uqg4Gu8n+TKNGnA@mail.gmail.com>
-Subject: Re: [PATCH] maple_tree: fix out-of-bounds read in node_finalise()
-To: "Liam R . Howlett" <liam@infradead.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Andrew Ballance <andrewjballance@gmail.com>, maple-tree@lists.infradead.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
 
-> I have the same fix in my branch.
->
-> This does not affect any user - it is benign, as you stated in your
-> description.  So we shouldn't be sending it to stable.
->
-> My patch also changes the kernel doc to make it clean what end
-> represents.
->
-> I've been holding off sending out unnecessary fixes until after the
-> holidays but this is the second one of my fixes that has been sent out
-> recently.
 
-Cool, thanks for taking care of it!
+
+---------- Forwarded message ----------
+Date: Tue, 22 Dec 2026 09:52:50 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/usb/typec/hd3ss3220.c:221:37-39: opportunity for
+    str_enable_disable(on)
+
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Xu Rao <raoxu@uniontech.com>
+CC: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   c912c0c963de8cfd561de2f7711a06eb3a623f6c
+commit: 10ff55ff552b3bf1dadba03fcc430ea205fa2761 usb: typec: hd3ss3220: fix VBUS regulator error message
+date:   4 months ago
+:::::: branch date: 8 hours ago
+:::::: commit date: 4 months ago
+config: sparc64-randconfig-r2111-20261222 (https://download.01.org/0day-ci/archive/20261222/20261222095024.7YWZbugm-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 16105a325d310780517beb33f5376a812e6c4bc2)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 10ff55ff552b ("usb: typec: hd3ss3220: fix VBUS regulator error message")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261222095024.7YWZbugm-lkp@intel.com/
+
+cocci warnings: (new ones prefixed by >>)
+>> drivers/usb/typec/hd3ss3220.c:221:37-39: opportunity for str_enable_disable(on)
+
+vim +221 drivers/usb/typec/hd3ss3220.c
+
+642b1017dc4371 Heikki Krogerus 2019-11-04  206
+27fbc19e52b9a7 Jan Remmet      2026-01-15  207  static void hd3ss3220_regulator_control(struct hd3ss3220 *hd3ss3220, bool on)
+27fbc19e52b9a7 Jan Remmet      2026-01-15  208  {
+27fbc19e52b9a7 Jan Remmet      2026-01-15  209  	int ret;
+27fbc19e52b9a7 Jan Remmet      2026-01-15  210
+b3f9d6e491fda7 Jan Remmet      2026-02-06  211  	if (regulator_is_enabled(hd3ss3220->vbus) == on)
+b3f9d6e491fda7 Jan Remmet      2026-02-06  212  		return;
+b3f9d6e491fda7 Jan Remmet      2026-02-06  213
+27fbc19e52b9a7 Jan Remmet      2026-01-15  214  	if (on)
+27fbc19e52b9a7 Jan Remmet      2026-01-15  215  		ret = regulator_enable(hd3ss3220->vbus);
+27fbc19e52b9a7 Jan Remmet      2026-01-15  216  	else
+27fbc19e52b9a7 Jan Remmet      2026-01-15  217  		ret = regulator_disable(hd3ss3220->vbus);
+27fbc19e52b9a7 Jan Remmet      2026-01-15  218
+27fbc19e52b9a7 Jan Remmet      2026-01-15  219  	if (ret)
+27fbc19e52b9a7 Jan Remmet      2026-01-15  220  		dev_err(hd3ss3220->dev,
+10ff55ff552b3b Xu Rao          2026-08-12 @221  			"vbus regulator %s failed: %d\n", on ? "enable" : "disable", ret);
+27fbc19e52b9a7 Jan Remmet      2026-01-15  222  }
+27fbc19e52b9a7 Jan Remmet      2026-01-15  223
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
