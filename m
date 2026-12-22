@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797971353;
-	b=Gns7TvxVR3AsxnCd6f0s/HIVyDiNiUdhMOnKeCR2yJFvTa9w5TX30IlbUT+BrEcOP/Sa
-	 ycMCgE7oA4Do5zdrd9Pyg5xxT/4/E8oQhQRHy611VIi+zkn37jzp5Vet/ccua9MplrVj7
-	 Hc8dcg7V+lgLXyKpVXCmvUh6tOUBvZvGcIe+cxl5f6GENi8qwsjsDForI9aZZWfNFV60T
-	 cY+5guaX6Ws9ukQtKYO41PWXDIFexbBoJtQHQd51ZythJFxuu9hhT5XNNIxYEdq3srxZX
-	 MoSBJYvhyhqhG0OoU50MUL3aq+CAUNmQD+0LNhP0DWZt30iE+9qEc6J2vFVaGXt0Gcg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797971353;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+lpn1xktFO0s3J1tKEEmXfnt8jD40OwqsOcx79mXKtI=;
-	b=wVqqDqFq6FUxxTmIU5WvYUX1YaOnC+4smS0myIGL8kR7uooxtlatlDab/JtggEBQ4o07
-	 UaPgyvWDZv67hLPl9Y/eQqZJ/dqY7OgoLozjXI912/2v2mbAHPd/RrV9V1FGXb83GiW0W
-	 FCkjX1S8X0PtE9gF9WCn9EGPFuXjp3tKr8qENiCSNiNvmH+oLmmjO7ZpSTT9u/Dq2M2R6
-	 CD1EBZpasXXy4NvD+JwwobhmC4N8RNaXsoFAwW11qrB5o+B+Pck/2qrFGO0wb+nTxST5x
-	 eO8NOISj5hUODYuoRcSqvRdxlK/67Km3IRHVEKXiwX9d8DILa7VzQ66dqI6D4fKXC3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TfMHXYsV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797971402;
+	b=mNA4ncEyvk19Or+CzUiYLmmx9zk2NNUF8hd7D9f1p3T7T4r1y/G70zAeBgwDEPJJ6ZFi
+	 TIsZFPIQF8+X7SFuRVDWEzCHgR7m414dL9F196DF1JL0s3l/JJGvAp8P5UejCgW+dC9ts
+	 eIFRFnzEyfhmf3Q2waLkfH/Xa3VUucGnvgr/QB5zC+htRlSr5LKUk/0fht90prs0DyYwp
+	 30pHGby+6zekrmXpyF1dCYPxo57ctWxIWIh7DviCworl9woGPg1ewI8rY5kggrl50cihI
+	 ZMSnwGWQ/TbuAN6DFDpNtmRk69H92hxheEEMRL3qpRuUnuutdFV35GzyiVEds5sCOnw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797971402;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=V2Ckf2xCJ9ZE8RAT2EVpniQ9VSWDwUTK9zhAbmgrMHI=;
+	b=LXbkmtQ5cj7Buk8wbjJcgAk0CRPDhdS99z+3riTcgCFlv2/Z1tQhH3fGnoHgk3ujRsx+
+	 HcIy1Cn7ro4dSnpLfv+9HKc/yNW6jRJbmeM/KUzE/9QNLX+7B9BwkGmkulaIJZgvKmGyE
+	 Cm7hoIPVdnwYmTXtrJWbZV9jQ/3DE4jF48IF9Wj8RsuyJhC6bq8UYgoc3m1fDjDs7hxeT
+	 9EXndF/1XLhxxF9ekXY7CpChU9n/TbWQNbNaPtcdiZEAAjuRe0aCe4KjReIpKjo8VwyTR
+	 AqTPbPnvKonrou6Os3fSWBxJwby2UBU2/KqULD56WJnLTe52HKUN3GzkOE8mcf3zbiw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ionos.com;
+	spf=pass smtp.mailfrom=ionos.com;
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=V5DGDKs3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 10A7E606A337;
-	Tue, 22 Dec 2026 20:29:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E3A606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:30:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55E3A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TfMHXYsV
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 649C01F000D9;
-	Tue, 22 Dec 2026 20:29:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797971352;
-	bh=+lpn1xktFO0s3J1tKEEmXfnt8jD40OwqsOcx79mXKtI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TfMHXYsV2ugHl8u1JCgq+9iw7pA3R8KJyUQGAHUIYeEfUklC3hHYNrMVo+/FZ37Vt
-	 W8RUcWgjSMud2m31HMZOpRnK1T1cewknIjDCM8uFpX50jY1s+Uz7T3lDPQksAZrZkF
-	 qfHrUX86ch9HAptN+bm09a2qPFx3IWsRVD2IrJmYm0NsZ4KpLbWcanux6Espo2VOXA
-	 oQm8YK7DYvC7V7MkqZXfk8V+6+ZMBxjw/PeSYiI5Kx5EKVVf88e/QBLpTdxGQdlky1
-	 fuka/DiICfoFft7JB4nRL6Qb1ylyn/nbM2BbgDMUqEwDf8k6hB7YAb7X9Task48Anz
-	 5JfzKvfxFeYWQ==
-Date: Tue, 22 Dec 2026 22:29:09 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Guo Zihao <guozh23@xiaopeng.com>
-Cc: Peter Huewe <peterhuewe@gmx.de>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Matthew Garrett <matthewgarrett@google.com>,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3] tpm: efi: reject a final events table with an
- oversized preboot log
-Message-ID: <ayrdlYw8mk4KiKWW@kernel.org>
-References: <20261218032848.791385-1-guozh23@xiaopeng.com>
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=V5DGDKs3
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c55ca0025c1so201785666b.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:30:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797971400; cv=none;
+        d=google.com; s=arc-20260327;
+        b=M2MXhh3i9UY7j77n6dc4ylpThqX9/K0ZKABwbaQI8334PeVgdE9rvQwnAKYG1cPS8Y
+         UGupEi8EprPoyPajgPk/Y0zOfxOgZQL/6z5GQvTWAVgfFmo7FAFgn26gMeh2N2N0EfVx
+         LxwKOciTsh0MTahonsppWa2oCkXAqXDGXO7ZqMyUO5xwjljCfrzW3VGM/Rm7Pc8vYG71
+         4M/8Xqh/uDUkxDTdfdGrggR81dWVZlVvmZ9rKXN3VQODu3PNjggY1fBb9j0gNAUGzzH8
+         tBlbyNPG8ME4xI0AIICUZlChug8EE97vMlAK5C487tF8S9q260ETU3LKj4A6FXKSIQMB
+         XkMQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=V2Ckf2xCJ9ZE8RAT2EVpniQ9VSWDwUTK9zhAbmgrMHI=;
+        fh=uSy+hGTVW42LcYlT7ivgeGHy6L0SufWX3iuQUuXwbu4=;
+        b=OAKBCEg+DD/flH9AW04MzvwWHyy7ITYuon2wmlJCrjtBJD03Sugk956AcSj4DDbbCL
+         27/Y8f9U4YSRxwrP7mAVky8h9In7Wd+oZaWIEdMSBrCuZ8CxDAkipoT3yW1o5wqBPwkv
+         s3xl6LYm3denjC+e3fHHi0QXfqqlOWMejVPT0DWFjMWZ+reU78+QI41PTcMEq6gJaaOR
+         NAFgH+byZ4JNsD0E6DoAQcVhqYOZRqlfzuX4L2i2NHEiZVM+7lHvu8oOTr27dspqrgUF
+         D+rLfR7nHF4eMKnIk70riwVaCWR9pOIZNcV5oMcFgLTP7Fv0v+rzmmLA+5sVBbLxZlLQ
+         i3KA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ionos.com; s=google; t=1797971400; x=1798576200; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=V2Ckf2xCJ9ZE8RAT2EVpniQ9VSWDwUTK9zhAbmgrMHI=;
+        b=V5DGDKs3DOK/cQEWDZWQai4dhXnFYQueWGRM5upfLpyzhr7S5A2QCyAJF8EKwjaUxs
+         rGiLdXP+wE109Yv3KafT1Ht+C/T4TBhs2POhv85TRF0oXIYTZj02eBv5tG3hX2dTRGso
+         89IUe8f0uk54H/lMi5GG960zMWDfQsbM9A7I5W3D0kw8dbkuqqQ0Xk6X42CM4RKqyUv/
+         ifGxolylDJAhWKWHdJhaQgjy684wXiWHDU3drr8i5Zuxc+0SOv/Hqy2f6lDY4fLVOSBe
+         /ukadzZPHeWw03631tPvXByBwxt31r7T5l8pSUvyw6T7OjFUdhQCsNxY132fVOnvSL7j
+         D8Gw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797971400; x=1798576200;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=V2Ckf2xCJ9ZE8RAT2EVpniQ9VSWDwUTK9zhAbmgrMHI=;
+        b=TReXi3A8gBbmaiy1A651IZNQrwcuZNBZIcDuy97Ni2dtHU7D5+Gnzf1WYOSFjMNhCH
+         ktqYW8lPNvGqCVuDZ1Fxzcz9AHChdOcZtxzdtd5sKQt65WX6QV6n0Vw9r1VMjsCOnPAS
+         H9GUdZ9jQl0HRq9fz/EE9zIq0TY1QK6W62RkHD4a3I+gg6d6IgnJ2OlOu094xN8O5vg/
+         opFKOF8YSD1dYgqUY3rx0rdtMf71xZo1NG37ZjG9O4hX8pFOMlvHyKq/H9L3j5uJh1CD
+         WGHXDjVxtM3LEDi4cwIKzps8A9OVBnGPeJEfdHjDAYN5/3QuJ/Mkvo69sSAMyloysRX+
+         lY4w==
+X-Forwarded-Encrypted: i=1; AL+hErFWlWYQG5tL3kTdq4KzrCy8SmxnD+UN/o03E6xP5nCi6+dMhv9cKdI0QnoMAxZd/cZQ7HxKZKzDuWlm3y0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEYkv02JFysvFAKAzpHoahkq9OuRVY1Jg9DHim7x+a385uXOceH
+	lYcedz/mqtJ3poUNPgckj0cC8UDXpQiZY8IW3hGkRi2szZYMBgAfhc9gDhqZe+vSP0Pb/qV1dIj
+	wqVP/Q/lemA9KHVRyzejHkROBdfL+cu8cMtjA290gPw==
+X-Gm-Gg: AZFdTZciH7xXBeNfDS2zq+UlZDLwzaaPtf6ESvDFysZhvKbz8/1XbyIzPYvjYcPsZtp
+	DZ4uinCYnBirKAD8FXGHSngWndr5flg/Gy+rXM1C+GaZUqS5PfnbJBh49EtBP066NpdWB1sgn7j
+	BUsj9iMRnAZQS49G7b1IkUc+CnBT7Bpee3nuJaGZOX3dq7BvTnswK5M1fPvmG1e1tVk5wcFMnS1
+	HVcY9reOQLaDHzDrPP/8BB2ZqZFqul9EpB8CmmYtHFke3ya5gHSEEUgg9kcwMLoBsrOn7mUgaUJ
+	yyU67NfNnM7YGkwcoDVBggLFHvttGTYBK8O0FzAWJAQ7fA5odkfSnYXq4hLm7GsKWASWinNN0jZ
+	wD8NaM4oYoW5/M1R01NrAHug+mxXDu3pgUfDSHbJpuSuuJhCt001gzfXfopukoDQJpuDFOJMbXL
+	WlsJutxUU/STs=
+X-Received: by 2002:a17:907:86a1:b0:c51:5589:355f with SMTP id
+ a640c23a62f3a-c59ea5e33f7mr243327566b.5.1797971399788; Tue, 22 Dec 2026
+ 12:29:59 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,90 +105,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218032848.791385-1-guozh23@xiaopeng.com>
+References: <20261221134958.810317-1-max.kellermann@ionos.com> <20261222183434.26197968@pumpkin>
+In-Reply-To: <20261222183434.26197968@pumpkin>
+From: Max Kellermann <max.kellermann@ionos.com>
+Date: Tue, 22 Dec 2026 21:29:48 +0100
+X-Gm-Features: Aa3M54o-C5kFPvZOo7RcedwBarH_wvU0IXVtoskuE3VsfbVZfSVyidmdxzgi1cY
+Message-ID: <CAKPOu+_1YsTfGH+nFFc2bw2oCMjUZ91ZLoAXEWvZD0Gm_cMY8w@mail.gmail.com>
+Subject: Re: [PATCH 0/3] ceph: clamp the MDS reply result in the async callbacks
+To: David Laight <david.laight.linux@gmail.com>
+Cc: idryomov@gmail.com, amarkuze@redhat.com, xiubo.li@clyso.com, 
+	ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 11:28:48AM +0800, Guo Zihao wrote:
-> The preboot portion recorded in the main event log is subtracted from
-> the size of the final events table taken from the firmware:
-> 
-> /*
->  * The 'final events log' size excludes the 'final events preboot log'
->  * at its beginning.
->  */
-> final_events_log_size -= log_tbl->final_events_preboot_size;
-> 
-> Both sizes come from EFI configuration tables and are not validated
-> against each other. A final events table claiming a preboot portion
-> larger than the table itself makes final_events_log_size go negative.
-> The size passed to the following devm_krealloc() is computed in
-> unsigned arithmetic and wraps, and the memcpy() that appends the final
-> events log uses the negative value as its length, running far past the
-> buffer.
-> 
-> This is not pure hardening. The subtraction is a regression from
-> 166a2809d65b: before that commit the preboot size was never subtracted,
-> so a malformed table was harmless. The same underflow is not
-> hypothetical either: commit 48cff270b037 ("tpm: efi: Use local variable
-> for calculating final log size") fixed it for the repeated-load case,
-> with an __memcpy() oops in the commit message, and went to stable with
-> the same Fixes tag. That change moved the size to a local variable but
-> kept the subtraction, so a single call with a self-contradictory table
-> still underflows. Firmware tables in this function have needed fixes
-> repeatedly (05c8c1ff81ed, b4f1874c6216, 80a6c216b16d), and nothing in
-> the TCG spec constrains the two sizes against each other.
-> 
-> The boot path has no way to fix up such a table, so fail the final
-> events log instead of appending from it. Warn before dropping it, so
-> a malformed firmware table leaves a trace instead of a silently
-> missing final events log.
-> 
-> Fixes: 166a2809d65b ("tpm: Don't duplicate events from the final event log in the TCG2 log")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
-> ---
-> 
-> v3: Explain why this is a bug fix and not pure hardening, as asked by
->     Jarkko Sakkinen. No code changes.
-> v2: Add a pr_warn() before dropping the final events log, as suggested
->     by Ard Biesheuvel, so a malformed firmware table leaves a trace.
-> 
-> Sorry for the delay on this one: Jarkko's reply ended up in a mail
-> folder I do not watch, and I only found it when I went back over the
-> thread.
-> 
->  drivers/char/tpm/eventlog/efi.c | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/drivers/char/tpm/eventlog/efi.c b/drivers/char/tpm/eventlog/efi.c
-> index 4e9d7c2bf32ee..76860f9a25de4 100644
-> --- a/drivers/char/tpm/eventlog/efi.c
-> +++ b/drivers/char/tpm/eventlog/efi.c
-> @@ -82,6 +82,13 @@ int tpm_read_log_efi(struct tpm_chip *chip)
->  		goto out;
->  	}
->  
-> +	if (log_tbl->final_events_preboot_size > final_events_log_size) {
-> +		pr_warn("UEFI TPM final events table has an oversized preboot log: %u > %d\n",
-> +			log_tbl->final_events_preboot_size,
-> +			final_events_log_size);
-> +		goto out;
-> +	}
-> +
->  	/*
->  	 * The 'final events log' size excludes the 'final events preboot log'
->  	 * at its beginning.
-> -- 
-> 2.50.1
-> 
+On Tue, Dec 22, 2026 at 7:34=E2=80=AFPM David Laight
+<david.laight.linux@gmail.com> wrote:
+> If the value is likely to be bogus isn't it also likely to be something
+> other than a linux errno value?
+> IIRC they aren't even the same across all architectures.
 
-LGTM
+True. The most common errno values are the same on all archs (those in
+errno-base.h), but some are different, e.g. ESTALE=3D116 on x86 and ARM,
+but is 70 on Sparc/Alpha, 151 on MIPS. Same problem with EDQUOT,
+ECANCELED, ENOTEMPTY and ENAMETOOLONG and probably countless others.
+If you try to port Ceph to completely different operating systems,
+you'll notice that the Ceph protocol embeds the layout of Linux's
+sockaddr_storage (which is not supposed to be portable).
+At least for errno, the Ceph server has src/common/freebsd_errno.cc
+and others, but some of these are incomplete, and of course they
+hardcode Linux's x86 errno numbers.
 
-I think it is good to discuss matters through in such a critical piece
-of code; down to be exactly sure whether it is a bug fix or not. Now
-we know.
+The Ceph protocol is a mess that falls apart when you leave x86 and
+ARM. (But that's a general weakness, orthogonal to my patch set.)
 
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+--=20
+Max Kellermann
+Principal Architect
+Hosting Technology
 
-Br, Jarkko
+cm4all | Im Mediapark 6a | 50670 K=C3=B6ln | Germany
+General information about the company can be found here:
+https://www.cm4all.com/impressum
+A member of the IONOS Group
