@@ -1,63 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797898384;
-	b=bneEqpls4qg+1R5wEnPo2bdpgv8MjXe2d/ohMRKUUU1Kx/DsZ/oXyWEnrDziySz8Q/qu
-	 V6Pv5WE5G08kUqptkLJsGoJ+EPB1p8jYvQruK9f/BsSSTRWh+JGgFRKia/MEdwlvnAj1f
-	 vWHcMvchshc1RWLzpit5WPKI9BO9s1/8bWX9bkBUsWFu3Es+qCY+cnytMOrJnORFQfqmV
-	 YZVlCn7RnQmJUmWMlVZxrUJFJPxy1iT2yY8zYxV+UJbvgef97KjKqYb1UCp2h/XMrXcxr
-	 wE9xcUgIumN78sgSBWcHk9ZbHryf2YaRuQmL2b4P0VO+DWdzm7JpH+0HFF3ZguqE55w==
+	t=1797898463;
+	b=JMo2ip4BArYKfBQ6buCwQBz3o0+OqpET8G8A3mbeFFgJaFaq6Po1yCZxqvq+G/ydgv2+
+	 zHYuLvFIMnl2MoUJGJaGwWFUuneWZwmt6eDVyxUe7NnE+SmrZJxJ3MJZlQvU4yMij9+Rb
+	 4bv+cwqMmuNdPsU3ghuNkA8T2RgpQ7vXlQWdMkDciIiaBS4v9lK2Ej3vXWm4F66to71Qe
+	 baKXVqNLNo56a1jsX9onFkCVo5AOTBYwQn6be6FMa5fRgKq4maYiUb2bWjQOBgkS3k+sO
+	 cjq8PEjzR/yALkNbEhXeMOfxzuj7mY1heAgDzS0moXWnJEQ54sKw2C8R+6j8otZslTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797898384;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=JkZeuLuiJuoVwFuUBJ54QOBWIrWrC/T0IZzk9pLM9dQ=;
-	b=DrI8HbL6JSWXYFtEV5gDENc39vap8DrPF0tFWmpND2fBWnsxnuUq3vCzFurxN4gueHTf
-	 1xzGvbmCYKCfvXqbZiobQF8s4CKcuJ1Bh/9hKfHSHaRyMjghl58L3BRyt2oREZsN1TQ4o
-	 BafirfwE2oRdUfl38nHcX3YCqKyCHirERBBx+szAS/DZKc71KJj4pMPPD7buc3uDAZDjY
-	 yRI9o+exDFen/p2HR9rV1LWjMbXg0oCXNxFm/J6jH1g1NMx7vZ+6/b/rZigX+wvQ7Ibe9
-	 APWHqJqXz+bfdd71VRvNZcmwlPlBfQzl8Au+q4S7YdBn6m4uZc8ND2IsXGHDqNZI/mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797898463;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=eh5duoE3jXveRhwNn/3WG2yAkrKsiU4a0dsV36c3qKU=;
+	b=LLxkBvHznsmtRSYjvW5D8BofZ+VCZ6BRGCFLDJwtckslgRUbv0WH6SIdhxIOGA8/gmWc
+	 I2AU4lvy/3L5UH12uzX8B9DYPORboeZ4qSUqrXklYfVbHiLhFcWUv6PMKZZEZPDDhv6Ga
+	 sn7WyLLIntXLxvRfL9TN9ZGCkk/viao8bmRRFn5kBNybRuUdu6K8q159IDO8PgVYRLvhY
+	 NQZIcoCMe8C12ezNzMZp0TrWUovc3sDtlfgoIj2U9Dogzafy6I0GhMbm70TUThCkmQY8i
+	 Uz4OK9oai2nxLGJ3ilJay+dsfKnGg1X+8jY2EYMUcNSj0uHqazGA+jB9Bs7rvbB2ADw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ipAcxgBq;
-	arc=none smtp.remote-ip=13.76.78.106
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 77DD6606A31A;
-	Tue, 22 Dec 2026 00:13:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77DD6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mMz9neRM;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ED97606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 00:14:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ED97606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ipAcxgBq
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mMz9neRM
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38ab915dc72so287304eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 16:14:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=JkZeuLuiJuoVwFuUBJ54QOBWIrWrC/T0IZzk9pLM9dQ=;
-	b=ipAcxgBqX23sL1KYalZ4Y+GQa6qGb2AMILRrMLUBWNZOV8WyP05HHuiZ25dO8p
-	QTPnGTkMWmf6w7ro2dM83DAJTJ3v99XoUNFQony7JYS2b5WfD+F82ogjohpP5eeO
-	xVl/fJmdFHmsZTCbU0cWkJJaCFT8H4FeowxvwB4hMaXTs=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgC3rRiKwClrFPGLAA--.36706S2;
-	Tue, 22 Dec 2026 08:12:58 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wAXxFmGwClro4gzAQ--.48067S2;
-	Tue, 22 Dec 2026 08:12:56 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Sathya Prakash <sathya.prakash@broadcom.com>,
- Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
- Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>,
- Ranjan Kumar <ranjan.kumar@broadcom.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: MPT-FusionLinux.pdl@broadcom.com, linux-scsi@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [BUG] scsi: mpt3sas: deadlock between reset_in_progress_mutex and
- _scsih_fw_event_cleanup_queue()
-Date: Tue, 22 Dec 2026 08:12:54 +0800
-Message-ID: <179789837450.243262.13690781014341372178@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=google.com; s=20260707; t=1797898462; x=1798503262; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eh5duoE3jXveRhwNn/3WG2yAkrKsiU4a0dsV36c3qKU=;
+        b=mMz9neRMQO3LvzKe3NIAj4k1fHubucK8u9i8sCMKR6i4XziTCBO+xvHKY/UExI0RP9
+         2GfQrnxDfdmJW7N+0BrAeD2SYlVYYS70W9Y+qvnjCY1Kp9+EbURu35TiJ/sKgAKj5qT3
+         e3gF7o77BynZi6ZZmWfCV/7J0uPcn7iblfMnizsl0Rhvv/XLUIbnkT8kb6K0OYQrQZAl
+         ZZpYk2/X+cjmq40Xyke1MVJOPzUdBY91A/CfRDA5aG5BgivC+aViBmJa3WnviDCCWxe+
+         fTbYTBuK1NBy6X20KdKznWNEYgqLwpSA8rzWqzHn+RK4zoerzD/vsmw4EJzIm5Pg/4lX
+         qoGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797898462; x=1798503262;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eh5duoE3jXveRhwNn/3WG2yAkrKsiU4a0dsV36c3qKU=;
+        b=2c8BYLVvxJ4uKhc2Jxr2S77j5KgeH1bLCOMgXzu8/dUxhc6ix7gBSCg1vQDXT8u9h0
+         9ufufvXamBVWw0zktUt53RfDFxljPqGhlTZMS8/HQJNp3IktSV86jfDMlFXBQKk8Qb6D
+         uVYxtLiIbs6ZFrRrh0ZomAsf/a4RiZVU82GT+WLrsKQIM7UOE8sI4cXA2bNK5+uYSukY
+         5WOzMd3u1vew9K67lbbxpkK4bXM1uOpzMrSIdUy4fxEClRdv3Y2CccAEQOhzf1W68eJo
+         yemfr4274XrNzB5ck4QDYUk79wOZSmlTZ6jC8SIVd3+FcAwKQjb94b0k9l2AWMry45nq
+         pOTg==
+X-Forwarded-Encrypted: i=1; AL+hErET3j7MbJSH2IQOIIFHsSTBJRAiNl234Y9uueUnojlh4NQOgBYrM430P+LFTsuz6FA7o6ErjHGMeANTs/Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFD/wR348tk4yf1QQqUiTvVnEe59GXotPCtDRm6cWqqALZW4h+j
+	GeRjC+mnmX5IpC0K1jmh7XoBWEJg9RpM4vIMvs9oFuVNDGHX3ZcUAheoF6NATZ00mFbhV0TlACO
+	H0PNUHA==
+X-Received: from dybry4.prod.google.com ([2002:a05:7301:4d04:b0:386:9a0b:1f64])
+ (user=weihsu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:72cd:b0:378:1191:43ca
+ with SMTP id 5a478bee46e88-38b182dd204mr313412eec.18.1797898461456; Mon, 21
+ Dec 2026 16:14:21 -0800 (PST)
+Date: Tue, 22 Dec 2026 00:14:19 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,122 +75,90 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgC3rRiKwClrFPGLAA--.36706S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxXrykGF1xZw4xtw1DCFWrAFb_yoWrKw1kpr
-	ZxJF9xtF4DCw1IqrsrWw4UAw4UZr1rKF4DJr40qFs5Zw45AryvqFWIkF4F9FyrCr97Aana
-	q39FgrWS9FWUAFJanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBab7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4UJVW0owA2z4x0Y4vE
-	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAaw2AFwI0_Jr
-	v_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF
-	0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUtVW8ZwCY02Av
-	z4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7x
-	kEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I3I0E
-	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcV
-	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
-	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4UJVWxJr1lIxAIcVC2z280aV
-	CY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07jJvtZUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYJCGspRmUKAgAAsv
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261222001419.2966196-1-weihsu@google.com>
+Subject: [PATCH] ARM: Enable 64-bit freelist cmpxchg for lockless SLUB
+From: Wei-chung Hsu <weihsu@google.com>
+To: Russell King <linux@armlinux.org.uk>, Vlastimil Babka <vbabka@kernel.org>
+Cc: Harry Yoo <harry@kernel.org>, Christoph Lameter <cl@gentwo.org>, 
+	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Hao Li <hao.li@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, bpf@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Wei-chung Hsu <weihsu@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+Commit 5063e7758899 ("bpf: Use kmalloc_nolock() universally in local
+storage") switched all BPF local storage allocations (socket, inode,
+task, and cgroup storage) to kmalloc_nolock(), joining bpf_timer and
+bpf_wq allocations in kernel/bpf/helpers.c.
 
-During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
-remaining deadlock between ioc->reset_in_progress_mutex in
-mpt3sas_base_hard_reset_handler() and cancel_work_sync() in
-_scsih_fw_event_cleanup_queue() on ioc->firmware_event_thread.
+On 32-bit ARM, mm/slab.h leaves system_has_freelist_aba undefined unless
+both system_has_cmpxchg64 and CONFIG_HAVE_ALIGNED_STRUCT_PAGE are
+enabled, so SLUB clears __CMPXCHG_DOUBLE and __kmalloc_nolock_noprof()
+unconditionally returns NULL on non-debug caches. That breaks
+kmalloc_nolock() callers (including BPF_MAP_TYPE_SK_STORAGE, bpf_timer,
+and bpf_wq) on 32-bit ARM.
 
-I am sending this as a bug report rather than a patch because avoiding
-cancel_work_sync() unconditionally during reset conflicts with the
-back-to-back reset serialization invariant for
-MPT3SAS_REMOVE_UNRESPONDING_DEVICES documented in commit e2fac6c44ae0
-("scsi: mpt3sas: Fix deadlock while cancelling the running firmware
-event").
+ARMv6K and ARMv7-A (CONFIG_CPU_32v6K && !CONFIG_CPU_V6 && CONFIG_AEABI)
+already provide lock-free hardware 64-bit ldrexd/strexd compare-exchange
+via arch_cmpxchg64_relaxed() in arch/arm/include/asm/cmpxchg.h and
+already select ARCH_HAVE_NMI_SAFE_CMPXCHG. Guarding with
+CPU_32v6K && !CPU_V6 && AEABI matches the exact inverse of
+CONFIG_GENERIC_ATOMIC64 in arch/arm/Kconfig.
 
-1. Deadlock paths
------------------
-Thread A (e.g., _base_fault_reset_work() at
-drivers/scsi/mpt3sas/mpt3sas_base.c:695) enters
-mpt3sas_base_hard_reset_handler() (mpt3sas_base.c:8945):
+Define system_has_cmpxchg64() and select HAVE_ALIGNED_STRUCT_PAGE under
+CPU_32v6K && !CPU_V6 && AEABI so SLUB enables __CMPXCHG_DOUBLE and
+native NMI-safe kmalloc_nolock().
 
-  mpt3sas_base_hard_reset_handler()
-  -> mutex_lock(&ioc->reset_in_progress_mutex) (mpt3sas_base.c:8965)
-  -> _base_clear_outstanding_commands() (mpt3sas_base.c:8992, :8807)
-    -> mpt3sas_scsih_clear_outstanding_scsi_tm_commands()
-       (drivers/scsi/mpt3sas/mpt3sas_scsih.c:11889)
-      -> _scsih_fw_event_cleanup_queue()
-         (mpt3sas_scsih.c:11907, :3795)
-        -> cancel_work_sync(&fw_event->work) (mpt3sas_scsih.c:3857)
+struct page size impact (measured on ARMv7 multi_v7_defconfig):
+- CONFIG_MEMCG=n, CONFIG_SLAB_OBJ_EXT=n: sizeof(struct page) stays
+  32 bytes (already 8-byte aligned; 0 bytes overhead).
+- CONFIG_MEMCG=y or CONFIG_SLAB_OBJ_EXT=y: sizeof(struct page) grows
+  from 36 to 40 bytes (+4 bytes per 4 KiB page, or +1 MiB per GiB RAM).
 
-Meanwhile, Thread B runs on the ordered workqueue
-ioc->firmware_event_thread in _firmware_event_work()
-(mpt3sas_scsih.c:12069) -> _mpt3sas_fw_work() (mpt3sas_scsih.c:11943)
-and can invoke mpt3sas_base_hard_reset_handler() ->
-mutex_lock(&ioc->reset_in_progress_mutex) (for example via
-_scsih_sas_ir_config_change_event() at :12030 -> _scsih_ir_fastpath() at
-:10150, :10228, or via config/TM helpers during event handling).
+Tested on ARMv7 (QEMU virt cortex-a15, 4 CPUs) with
+CONFIG_SLUB_KUNIT_TEST=y: slub_test passes (9 passed, 0 failed, 3
+skipped; test_kmalloc_nolock_and_friends_kprobe: 16029/16029
+kmalloc_nolock() allocations succeeded, 0 failures, 0 slab errors).
+Compile-tested mm/slub.o across ARMv7 (ARM, Thumb-2, UP, with/without
+CONFIG_MEMCG), ARMv5 (multi_v5_defconfig), and OABI (assabet_defconfig).
 
-Even with commit e2fac6c44ae0 skipping cancel_work_sync() when
-fw_event == ioc->current_event and event !=
-MPT3SAS_REMOVE_UNRESPONDING_DEVICES (mpt3sas_scsih.c:3829-3834), two
-deadlock paths remain:
+Fixes: 5063e7758899 ("bpf: Use kmalloc_nolock() universally in local storage")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wei-chung Hsu <weihsu@google.com>
+---
+ arch/arm/Kconfig               | 1 +
+ arch/arm/include/asm/cmpxchg.h | 4 ++++
+ 2 files changed, 5 insertions(+)
 
-1) Window before ioc->current_event is set:
-   When a worker on firmware_event_thread dequeues &fw_event->work and
-   starts _firmware_event_work() -> _mpt3sas_fw_work(), it has not yet
-   assigned ioc->current_event = fw_event (mpt3sas_scsih.c:11945) or
-   removed fw_event from ioc->fw_event_list (:11946).  If
-   _scsih_fw_event_cleanup_queue() calls dequeue_next_fw_event()
-   (:3812) in this window, fw_event != ioc->current_event, so it calls
-   cancel_work_sync(&fw_event->work) while holding
-   reset_in_progress_mutex.  Once _mpt3sas_fw_work() reaches
-   mpt3sas_base_hard_reset_handler(), both threads deadlock.
-
-2) MPT3SAS_REMOVE_UNRESPONDING_DEVICES is still cancelled synchronously:
-   When ioc->current_event->event ==
-   MPT3SAS_REMOVE_UNRESPONDING_DEVICES, line 3830 explicitly proceeds to
-   cancel_work_sync(&fw_event->work) while holding
-   reset_in_progress_mutex.  Once _mpt3sas_fw_work() moves past the
-   shost_recovery loop (:11962-11971) into
-   _scsih_remove_unresponding_devices() (:11972) or
-   _scsih_scan_for_devices_after_reset() (:11977), any config read or
-   reset trigger that invokes mpt3sas_base_hard_reset_handler() blocks
-   on reset_in_progress_mutex and deadlocks with Thread A.
-
-(As a side note, _scsih_fw_event_cleanup_queue() also calls
-cancel_work_sync(&fw_event->work) on events requeued with
-_scsih_fw_event_requeue() at :3702, which use delayed_work rather than
-work.)
-
-2. Why a simple change is non-trivial
--------------------------------------
-Skipping cancel_work_sync() for MPT3SAS_REMOVE_UNRESPONDING_DEVICES
-during reset breaks the back-to-back host reset invariant explained in
-mpt3sas_scsih.c:3821-3827 (concurrent or back-to-back execution of
-_scsih_remove_unresponding_devices() against device-list rebuilds).
-Conversely, checking shost_recovery before acquiring
-reset_in_progress_mutex in mpt3sas_base_hard_reset_handler() leaves a
-TOCTOU window and violates callers expecting reset completion
-synchronization.
-
-3. Possible fix directions
---------------------------
-1) Never call mpt3sas_base_hard_reset_handler() synchronously from
-   firmware_event_thread (e.g., schedule fault_reset_work or return when
-   reset is already active), or
-2) Mark an in-flight firmware event before queueing / under
-   fw_event_lock (closing the current_event assignment window) and use
-   non-blocking cancel_work() / cancel_delayed_work() during
-   shost_recovery while synchronizing MPT3SAS_REMOVE_UNRESPONDING_DEVICES
-   outside reset_in_progress_mutex or via an explicit state check.
-
-I have not reproduced this on hardware; it was found by code inspection
-against v7.4-rc4.  Maintainer guidance on the preferred approach would
-be appreciated.
-
-Thanks.
+diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
+index 0cc289a71..fb65649eb 100644
+--- a/arch/arm/Kconfig
++++ b/arch/arm/Kconfig
+@@ -82,6 +82,7 @@ config ARM
+ 	select GENERIC_SMP_IDLE_THREAD
+ 	select HARDIRQS_SW_RESEND
+ 	select HAS_IOPORT
++	select HAVE_ALIGNED_STRUCT_PAGE if CPU_32v6K && !CPU_V6 && AEABI
+ 	select HAVE_ARCH_AUDITSYSCALL if AEABI && !OABI_COMPAT
+ 	select HAVE_ARCH_BITREVERSE if (CPU_32v7M || CPU_32v7) && !CPU_32v6 && BITREVERSE
+ 	select HAVE_ARCH_JUMP_LABEL if !XIP_KERNEL && !CPU_ENDIAN_BE32 && MMU && (!PREEMPT_RT || !SMP)
+diff --git a/arch/arm/include/asm/cmpxchg.h b/arch/arm/include/asm/cmpxchg.h
+index 9beb64d30..35e86ea2d 100644
+--- a/arch/arm/include/asm/cmpxchg.h
++++ b/arch/arm/include/asm/cmpxchg.h
+@@ -280,6 +280,10 @@ static inline unsigned long long __cmpxchg64(unsigned long long *ptr,
+ 
+ #define arch_cmpxchg64_local(ptr, o, n) arch_cmpxchg64_relaxed((ptr), (o), (n))
+ 
++#if defined(CONFIG_CPU_32v6K) && !defined(CONFIG_CPU_V6) && defined(CONFIG_AEABI)
++#define system_has_cmpxchg64()		1
++#endif
++
+ #endif	/* __LINUX_ARM_ARCH__ >= 6 */
+ 
+ #endif /* __ASM_ARM_CMPXCHG_H */
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
