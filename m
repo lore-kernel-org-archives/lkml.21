@@ -1,69 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797944923;
-	b=k1KYFfycDxtuptlCb+gjtrtxXm+MOrxQnUwMmuLgm8fhaMSgiDdDq9GJN/tjQJeZB8pI
-	 pm3NAaHjXtNxBm3TkhZKBe8bdR/KpROd0BvJbHNHTOqQBbIT8gYsSADfT1N0fPHXrKhyl
-	 pWZ1KQMs0FYmGtcTBnnjCZPM2HmoxvyM34Tvn/aefKldksfsYM2iAbnfOK9/eZOGFPLJe
-	 nLfyS7gLAkbVSszmTZ+fLD6ctaZ8n6PwI3WBA7J4LRoI2Jgd0W2/tn7NIof4L+vtn8s/c
-	 jicQd2RMcXm6/9+FiUTrz//bUwufHhshhzLdKOUrKJhxSUm8zQq/9iohoIE+Q5+smAg==
+	t=1797944963;
+	b=Fn+BRnmxnzQRnn9sDEMJa4rwemhvfK/DRCFWPv1nU1JO/1V7rSI8wt+ScJneBhvMiTfN
+	 F0tSNiLclFIm7DfzYCIqRBJQjJxNLhNltQohfjCxXFyRdHzOYgTl9njo+7ZagH+QAGtqW
+	 BnsFf8kY67ol9E4HLnhDAb3fM5p2DRaLqD71C2uefUJeEtSmajgkjhDFdbCbDRuVNSvis
+	 pBM1oylft6/ccA+BEOzPMYZeBCBkBoVFI8XldwjQ2LCflc5VWdStQAYz4UCSwNFIGE4zP
+	 kXcCuL/KqGtslQauR/Dljt56LhpxD6mGYXpm/oLGSHTl4HA3IF3dTDzf4O4xKq7zs3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797944923;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3kRROiWjQYdSlI/egzWqBks6eLkM2IypRJk6m1CS7jk=;
-	b=rt33xSjhak3b7t/lms5YCsiMZmnQHNVE+jfsz1MjhKwlgf1SfHo0bJzOb8WeGhPDN7lJ
-	 /iVqsRrED9YvESsPzoZKrn+U6A7k0xtV/KMSlVzQCkse4lylJ8yepDIwadNTCCNzASvys
-	 Ne1bCAgpkRBtx+h5VEL322YwudjjX2UVavI6OC4eLmKk189PobY/R57x2iW7j51DLsZ+k
-	 NDMdAr8yewMBq/tJATpFyGLYHoibV98PFLt1a0wBiaKlefIkZSvpilV8p21dFOZFAD9XF
-	 gRJblglTxsuXyQTHh/m7f6/iEGPDjzvicZJXgS4/K60JxQ0+WNEuUDmPkthlSGIvYxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797944963;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=pCqnSsMbZFjk6Cdc7C1x3TI9vXNCEgtbMjSNXWqtu7Q=;
+	b=NvoIf8r0uWD02IyvisIhd5VezKy+u8I5xGLIRUmXsR9tL+HPf6BP1hyd5k56C5dIKKAV
+	 z9+mqHS3vdRXVA2EB4SkPJlMVR6sXuQHxu54VvGKMj3FKCMKmV3G1YRJMJGQTf4VJzHrl
+	 K+htDg93v0WYikBKrnF8Rugfe3/mDy2moon47yjJEkEMDm/nUYMoDRqzj2bSibsD62hSv
+	 XyqFrUBZ7pxG+353HKjO1T14S8M/y0C8fxTsg/xwF6FXGQ5hGtwIJD5NayKhowIQXm+b7
+	 3Ur4HFUWKPcTdo/9Mg7oTMCe1A3KyasIb2WOiNp40+rC00Qj2EsetI1M+7CgLvn6dFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0CWTKaY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=pEmQ04c6;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="Z/jTE3rq";
+	arc=none smtp.remote-ip=202.12.124.149
+Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27473606A31A;
-	Tue, 22 Dec 2026 13:08:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F176606A337
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:09:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F176606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0CWTKaY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4379B1F000D9;
-	Tue, 22 Dec 2026 13:08:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797944922;
-	bh=3kRROiWjQYdSlI/egzWqBks6eLkM2IypRJk6m1CS7jk=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Z0CWTKaYCYjE1VrI29gld83/TtqKFG4SQUZ16AyPzzCTAvZsizWEaim/eroUl9l4l
-	 u1mK4ciK1iME75Q5EEkHNlKb21XK6NkRCfFWYGHki52oKHzWicjaRWU4Jl+esBdiEx
-	 HvWkZNZvGZTn5EnxZ0h31K2ye8qWAij/d0B6XgDO3/Rs/d1sSqeELQ38Hk2pV6tjUQ
-	 npjKaITw4EhXOo+zKFA0z1zKHQyCaJTassCe7hpXHEWiC7v3j8GkPE7pAoAOMlo9iz
-	 wZ5YQWBkzsiERk/PKgUJ2Yh8bUTrAy7Ba64B1hyu5YLrUvS9arINbyBaOwRUlbI0UV
-	 JeCtLC9HRSQNA==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, donald.hunter@gmail.com,
- magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, corbet@lwn.net,
- saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- andrew+netdev@lunn.ch, alexanderduyck@fb.com, daniel@iogearbox.net,
- razor@blackwall.org, hawk@kernel.org, ilias.apalodimas@linaro.org,
- ast@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
- eddyz87@gmail.com, memxor@gmail.com, netdev@vger.kernel.org,
- bpf@vger.kernel.org, stuclar@meta.com, ripatel@wii.dev, horms@kernel.org,
- sdf@fomichev.me, almasrymina@google.com, dtatulea@nvidia.com,
- skhan@linuxfoundation.org, rdunlap@infradead.org, kernel-team@meta.com,
- martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
- jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next v3 05/15] xsk: Back a queue's page pools with
- UMEM chunks
-In-Reply-To: <179788554348.3133.15115888943748036040@kernel.org>
-References: <20261218133846.1145413-6-bjorn@kernel.org>
- <179788554348.3133.15115888943748036040@kernel.org>
-Date: Tue, 22 Dec 2026 14:08:40 +0100
-Message-ID: <87tsk5laxz.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=pEmQ04c6;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Z/jTE3rq
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.stl.internal (Postfix) with ESMTP id 6AA121D00133
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:09:22 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Tue, 22 Dec 2026 08:09:22 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797944955;
+	 x=1798031355; bh=pCqnSsMbZFjk6Cdc7C1x3TI9vXNCEgtbMjSNXWqtu7Q=; b=
+	pEmQ04c6Sb+OK1ZM1PZLW4jxsriVyGCkbbaCuBjoo+vKTcoLdlFE9yBYj/5G8qZv
+	KFNle/jd6Gb3F7HMgeCBgbA0dg5ZFxk7ERhF9AbbJfLU8nXjxo134din8KDiWvBs
+	27pKJ700I6OOwECojPV3W0zCQpbWc0YW6t3rpMuutLT5BYcjOh8xBQcE380CSAv8
+	Yw1e14/YieGnnVkUvpZzKzvmR/p9WnzmgheD3O8AN3t6TPeSospo+Wh4MR9epJp+
+	7xCbg3E/keMxO40eKryPIQxC8jWWjCliWOOb+pGjzUUjThuJPH/aS1kMep1QNxZJ
+	1J9M82YJG5Pe81pXPkcdJA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797944955; x=
+	1798031355; bh=pCqnSsMbZFjk6Cdc7C1x3TI9vXNCEgtbMjSNXWqtu7Q=; b=Z
+	/jTE3rqV9PsUJnr/GLPsBVhvzIXa2Ccg5TEEphvhbwBBzVYGo2XSaBfWUf+LGhL/
+	XW4p7AiVaZ6l92vU8ztto9WXLW/49mnWqklnEmZ94DDUE4U3vFxcxxueaBmW5TDU
+	nEYaAR2wmikLqjT2TViOfGrgf8q7s6QcOOU7G7CSw/OiTFbhIORYrMIAH5TgESRm
+	6N+ZujFkUrXkm1fsL6i9fatCfVO8XtMP8RJm3E9P1DtG4FYeip+1vBHJ4Rw1Xltk
+	ozWCJoX5Pp53e/pB0JYghihciHJ7Mtad1yNLyrxBy4QuUKVo8E/iXwxO3tv7x0W7
+	EInvq3VP/krLWwhRxGiKQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797944955; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:YEeqG8/WImCwi43aReGT8FDOiarKnQ1LchQw1AYjQmA7Ds9
+	TW5dOSVEAVZzfkSbRhDEt3mkHT81ljf9NpzvivJ0BSTOEcK9XodAZp0AiOHf1/gS
+	9dlCfr0yoFu/CyioqarZ0gifczDbYjiRjtWzXky23K/FXbsMCVHTxyRUEUXnlDsa
+	raBzPoBIlfoSJz1Ivozd2xncRXISlhrTMzAvgP5ijH2qhgtENJtmqfJ9p6sGI+JW
+	5ogPMi3UbjYb3ueFOywC3/Xj/lCvQcNFWPnD52mWegeoJi4OS3sbjy9J8m7J1bZq
+	+t9XkXAL2Fjn4eA+jT7JzB+kyItrjz9tOOlv7Kw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:5YNnufIuevRQAfBqqy/5xQvMedf4QdOc7XP71eVa954=:dKS1ZRvYc4uu3ASBHCmcyEfu/SP3uT4SRtcIuswR35w=;
+X-ME-Sender: <xms:dHYqa9AGA9gBPtqyIFQj0eFic_bk0Qhx_2yrAZ5OjO8PxwhWIr5x7g>
+    <xme:dHYqa2WatzTHDKaeTbDO-Lntd2BQiZOc2mLnbSOBTfm4obIepKgRjxZ-tnnOXKAZN
+    racKloS_cRdWRQUqlz6wMYrHGmvZyrYY-uuSN6uQ-FoqkeYn40ASF4>
+X-ME-Proxy-Cause: dmFkZTFWNbUdcPGjTe1gf8hr+z+OlNfWGnx92C3Wfpq6GfUmTOPpAnQ7gBP27NoSC8nN/O
+    sADQLilbccXLlLy+8722iJdsqofnxxStWkvYeCBXjBklF38rwnJV9i4OuRJypz0duu6sbp
+    iEaz+knA1sj6zBGs7OLqaCechX9LqR+zYwPFn7t7DqhvT8F8pdBTvIevh2mkV/Dj0CXkj3
+    pPX9EIYhNi8YOe5F9XWtN0NNCd7MF1osj6SQP/oeaLbCm1VLBqAX62OPICj6SR4dSOcZIy
+    RcUOXDa9s9dP+liS3lNnSTZ9ZFLjVDKQqBtMTV9mLyrEZx1ySqX5h/OdKNaSwjrUucAJPr
+    ZbCk5/HYdKrDXCupMnE26OJe7grA588naiCNOQhgz/nDnPcYH9aPS0mNWwCrXrlMYRj0jG
+    70Z4c2sHupFMnSrjAWbgpYvUT+ofIyBQTBiM+qaAQMCXiIkPvkrNQAP4aDE6hfS5zJNabe
+    soON5m/1Yjb0Tkm7dbvDqDC7FORlbe6+0xZuM84z8LNeOoVkyzamCPdkh9UdiXYGGNXYQT
+    ZqFieP5Z6fqzLW/FvaOXSjZoVy2p/WXYcIIDM3GIZL0zE9Y0T+cI2W+/4HYWwnlunp9jeI
+    KEnqsMBpXoUsvkuuP2oPJeBMVOfS/hnXkFY+Nakvr7K9+Wdn4+U382L1pvEg
+X-ME-Proxy: <xmx:dnYqayQwLUfPkwm6w3UF4APpbjGeRPV4njp7PZupwazkq9ED12KmWA>
+    <xmx:dnYqa-R2G-ZWe3Wsjd3chLLrc8ttY7DCuyn3nR5VTLtQ0uR_5ywVPg>
+    <xmx:dnYqa92BnJGzajLlzfAUt440qtBY-ylCC8a8n2_9rAHCVOQYCo4OUg>
+    <xmx:dnYqawwltgfiJWqSC0dNyxYV6GlcOKRn-pp82As3Lbp7g7jcP7bt8A>
+    <xmx:e3Yqa7JVGryMRCsaChoMdZBPFdjQPejSLYviQ6fdnmZkRIitn1MSPEpy>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 2E6E532A009E; Tue, 22 Dec 2026 08:09:08 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,91 +115,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: AdNYUOXBkpDo
+Date: Tue, 22 Dec 2026 14:08:46 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Geert Uytterhoeven" <geert@linux-m68k.org>,
+ "Frank Li" <Frank.Li@oss.nxp.com>
+Cc: "Herbert Xu" <herbert@gondor.apana.org.au>,
+ "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, imx@lists.linux.dev,
+ "Vinod Koul" <vkoul@kernel.org>, "Frank Li" <Frank.Li@nxp.com>,
+ "Dave Jiang" <dave.jiang@intel.com>
+Message-Id: <ae6d1b39-b5f4-4324-8ffd-148aead321dc@app.fastmail.com>
+In-Reply-To: 
+ <CAMuHMdX=PpXyeDkY6Z2XtE856S37nnW-D6i4TiG0reCvQ39bKA@mail.gmail.com>
+References: <20261103-async_tx_dma-v2-0-3afc7c59362c@nxp.com>
+ <20261103-async_tx_dma-v2-7-3afc7c59362c@nxp.com>
+ <CAMuHMdX=PpXyeDkY6Z2XtE856S37nnW-D6i4TiG0reCvQ39bKA@mail.gmail.com>
+Subject: Re: [PATCH v2 7/7] async_tx: Mark as Deprecated in Kconfig
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-netdev-bot+sashiko@kernel.org writes:
+On Tue, Dec 22, 2026, at 12:38, Geert Uytterhoeven wrote:
+> Hi Frank,
+>
+> On Tue, 3 Nov 2026 at 20:57, <Frank.Li@oss.nxp.com> wrote:
+>> From: Frank Li <Frank.Li@nxp.com>
+>>
+>> The async_tx framework was introduced to support asynchronous RAID
+>> memory operations and DMA offload engines that were common at the time.
+>> Today, adoption is limited, most clients use DMAEngine interfaces
+>> directly, and the framework's dependency-chaining and software fallback
+>> features provide little value for new users.
+>>
+>> Maintaining async_tx adds an extra abstraction layer and ongoing
+>> maintenance burden while serving a shrinking set of users. Deprecate the
+>> framework and discourage new users in favor of direct DMAEngine APIs.
+>>
+>> Reviewed-by: Dave Jiang <dave.jiang@intel.com>
+>> Signed-off-by: Frank Li <Frank.Li@nxp.com>
+>
+> Thanks for your patch, which is now commit 05da8499983c6ec8 ("async_tx:
+> Mark as Deprecated in Kconfig") in dmaengine/next.
+>
+>> --- a/crypto/async_tx/Kconfig
+>> +++ b/crypto/async_tx/Kconfig
+>> @@ -1,6 +1,6 @@
+>>  # SPDX-License-Identifier: GPL-2.0
+>>  config ASYNC_CORE
+>> -       tristate
+>> +       tristate "Async tx core (DEPRECATED)"
+>
+> As already pointed out by Eric Biggers on v1, this makes the symbol
+> visible to everyone, so now everyone is asked about this deprecated
+> feature when configuring their kernel?
+>
+> It looks like adding a dependency on its users
+>
+>     depends on MD_RAID456 || DM_INTEGRITY || ASYNC_RAID6_TEST
+>
+> instead seem to work, without complaints about depends/selects-cycles.
 
-> [Severity: Medium]
-> xsk_mp_take_fill() moves up to PP_ALLOC_CACHE_SIZE entries from FILL
-> into pp->alloc.cache. xsk_mp_take_released() then tops up to
-> min(XSK_MP_RESERVE, PP_ALLOC_CACHE_SIZE), which is the whole cache on
-> 16K and 64K page kernels. When xsk_mp_alloc_netmems() then hands out
-> cache[n - 1], pp->alloc.count can be left at PP_ALLOC_CACHE_SIZE - 1.
->
-> The page pool makes the cache twice PP_ALLOC_CACHE_REFILL so that a
-> refill leaves half of it free for direct recycling from NAPI. The
-> other refillers all stop at PP_ALLOC_CACHE_REFILL:
-> __page_pool_refill_alloc_cache(), the slow path, devmem and io_uring
-> zcrx.
->
-> With the cache filled to the top, page_pool_recycle_in_cache() finds
-> it full after a single recycle. Every further XDP_DROP then goes to
-> the ptr_ring under its producer lock. For this provider that is the
-> hot path, because the core turns every verdict that would build an skb
-> or a frame into a drop.
->
-> It also doubles the burst of dma_sync_single_range_for_device() calls
-> per refill on non-coherent devices.
->
-> Was the full cache intended?
+That still does nothing at all, since everything that might be
+using the helpers keeps selecting ASYNC_{MEMCPY,XOR,PQ,RAID6_RECOV}.
 
-No, it should stop at PP_ALLOC_CACHE_REFILL like the others. I'll change
-it (if the numbers agree).
+I would suggest a simple revert of the patch for the moment, as it
+does the opposite of what it tries to do.
 
-[...]
+I do see that the PQ and XOR features are only available in a small
+number of older chips (Intel Skylake-X is from 2016, and Marvell CN91xx
+is from 2020, everything else is older):
 
-> [Severity: Medium]
-> xsk_mp_stop() waits in synchronize_net() every time, and all its
-> callers hold RTNL and the instance lock.
->
-> On unregister, dev_memory_provider_uninstall() calls
-> xsk_mp_uninstall() for each bound queue. That is one grace period per
-> queue, after unregister_netdevice_many_notify() has already waited for
-> one.
->
-> The NETDEV_UNREGISTER notifier then runs xp_clear_dev() and
-> xp_clear_dev_all(). Since xsk_mp_uninstall() leaves pool->mp set,
-> __xp_clear_dev() goes through xsk_mp_unbind() and xsk_mp_detach() into
-> xsk_mp_stop() again. It waits once more, even though mp->rxq and
-> mp->fq are already NULL by then.
->
-> Now put a socket on each queue of a 64 or 256 queue NIC. Unregister
-> holds RTNL across two grace periods per queue. Closing the sockets
-> adds one more per queue in xp_release_deferred(), also under RTNL.
-> devmem, io_uring zcrx and the classic zero-copy teardown do not wait
-> for a grace period on these paths.
->
-> Is the second wait needed only for readers of pool->mp in xsk_wakeup()?
+drivers/dma/bcm-sba-raid.c:	dma_cap_set(DMA_PQ, dma_dev->cap_mask);
+drivers/dma/bcm-sba-raid.c:	dma_cap_set(DMA_XOR, dma_dev->cap_mask);
+drivers/dma/fsl_raid.c:	dma_cap_set(DMA_PQ, dma_dev->cap_mask);
+drivers/dma/fsl_raid.c:	dma_cap_set(DMA_XOR, dma_dev->cap_mask);
+drivers/dma/ioat/init.c:		dma_cap_set(DMA_PQ, dma->cap_mask);
+drivers/dma/ioat/init.c:		dma_cap_set(DMA_PQ_VAL, dma->cap_mask);
+drivers/dma/ioat/init.c:			dma_cap_set(DMA_XOR, dma->cap_mask);
+drivers/dma/ioat/init.c:		dma_cap_set(DMA_XOR_VAL, dma->cap_mask);
+drivers/dma/mv_xor.c:			dma_cap_set(DMA_XOR, cap_mask);
+drivers/dma/mv_xor_v2.c:	dma_cap_set(DMA_XOR, dma_dev->cap_mask);
+drivers/dma/ppc4xx/adma.c:		dma_cap_set(DMA_PQ, adev->common.cap_mask);
+drivers/dma/ppc4xx/adma.c:		dma_cap_set(DMA_PQ, adev->common.cap_mask);
+drivers/dma/ppc4xx/adma.c:		dma_cap_set(DMA_PQ_VAL, adev->common.cap_mask);
+drivers/dma/ppc4xx/adma.c:		dma_cap_set(DMA_XOR, adev->common.cap_mask);
+drivers/dma/ppc4xx/adma.c:		dma_cap_set(DMA_XOR_VAL, adev->common.cap_mask);
+drivers/dma/xgene-dma.c:		dma_cap_set(DMA_PQ, dma_dev->cap_mask);
+drivers/dma/xgene-dma.c:		dma_cap_set(DMA_XOR, dma_dev->cap_mask);
+drivers/dma/xgene-dma.c:		dma_cap_set(DMA_XOR, dma_dev->cap_mask);
 
-Ya, rxq, fq and xs are already NULL by then. There's no need to wait
-twice. I'll free the provider with RCU instead.
+What we could do in the next release is a patch that adds another
+Kconfig symbol "DMA_HAS_ASYNC_TX" that is selected by those six drivers,
+and make the feature available only when there is both a user and
+a dma driver for it. That would mean it is still available where it
+works today, but most kernels would not see it.
 
-[...]
-
-> [Severity: Medium]
-> If netif_mp_open_rxq() fails, xsk_mp_detach() undoes the provider and
-> the DMA map. It does not clear the XDP_RING_NEED_WAKEUP bit that
-> xsk_set_rx_need_wakeup(pool) set in pool->fq->ring->flags a few lines
-> up, so that bit stays set.
->
-> pool->fq is the socket's fq_tmp. On this error xsk_bind() only
-> destroys xs->pool, which leaves the socket in XSK_READY with its FILL
-> ring still attached.
->
-> Now take a later bind of the same socket, say with a regular UMEM in
-> copy or classic zero-copy mode. It gets a fresh pool with
-> cached_rx_need_wakeup of 0, while the ring still advertises
-> NEED_WAKEUP. xsk_clear_rx_need_wakeup() returns early when
-> cached_rx_need_wakeup is 0, so the stale bit is never cleared. From
-> then on the ring flag and the cached state disagree.
->
-> Should this error path call xsk_clear_rx_need_wakeup(pool) before
-> xsk_mp_detach()?
-
-Yes. A socket with its own UMEM can only rebind with explicit return,
-which sets the flag anyway. After a failed shared UMEM bind it can end
-up in copy mode with the flag stuck, though. I'll clear it.
-
-
-Bj=C3=B6rn
+       Arnd
