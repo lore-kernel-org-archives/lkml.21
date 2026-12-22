@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797903181;
-	b=jZ1Egy/thJFzqi/M7quytX9c3J+aoeRK5o7h2XhAf6/PCv99uuHC0ooIiVhFzllcVm0k
-	 jFdPVrYSvNSXaZwKyUqivnZ1WVvPekQZTSEf+8Qk7Jl3HRqpmaSkgTMdqJTXABwtnM/wh
-	 Tv8qLw+0ncT8UyzS39Pc7NgOZhD+kfp4KPR2ys3u+W5m1CXRnSgRwgTs0hRBZwLP3Ee2L
-	 HH2EQiTKm0KLEocnRKm+xSuwfsg2DhqSEWXIDpLHZ/U2UF6JdumSBk5JH+cSsu1cDOyUc
-	 R5KtpuhsqOBtM6CeV/nl+F28jljukxHHouFZyMpH2k3m8Xbb+g2SaUnUEaY0L4pgkjA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=w840rD9S71u4Nqk6cCidxU5cf28lK5c2X4p5dLlSQXD7wAfu/TftQWj9QctbTDTCmjrd
+	 p51hmxT/0Eg31UNC/qe2vkMWlk64P8y9HuYhumXTmH6O5IB5tqrWC07gRVcjLZfwa2gEc
+	 JV4rkrweHbmMJJbohOJQTsCoVzXH+YaZA/Z7g7dq+PxJzHkjXjeoYkaygXsdaSc1c9bMV
+	 lw7lvTiWLYMpHUrWF3VTVh79DtlO4ryHXMyvZf90NE2HFTTGgNQ27kpUQvZGbjLzATZ9G
+	 pFrDmzziHXWxiD1h6QyIBlcefrlNOVDL79pQZlBq2uIz+N9gd1+/Ipq2RwqeksR9bkg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797903181;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=ws2f8jEEQuELA+rPkJ6PPmyOC7LswRcAWodYMetUs1c=;
-	b=bGhWwO2ZHHwl+4yXPTQsg/ifjE+88qJYIbrRdsNd0EoCRPELtSHjCDQsijMLGOZAwheJ
-	 x8bHDMm+5mzck9F1wXp/SeBw0VX6tt9+iy5DOq9JdLNlFMqRz5ZpQ67jwkzpcwiMOsKsW
-	 7HbKJGtD/01Rhy2axhadW8/Lg6cgQkuBv1YsCnXd1enEJkX9LDZOlvLKf6RFJW4mJR5lK
-	 jaMVS8tUceTlHS2B0mb+5itB7iAYewU/Q7SH+XSJ3/8Xm88KWWhxQEz4GSNSHLsX1zYss
-	 ryx6xzITmNwbuTxZccqKctLq1hARBXRQx4EMtTNmOHSsIpvRX/gcQRnE/aw1rocVLug==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=PNCWfFSr;
-	arc=none smtp.remote-ip=162.243.161.220
-Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7E197606A31A;
-	Tue, 22 Dec 2026 01:32:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E197606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ApArB23hwYhY8Mz2HV6xFVJpUXW2d7THdIYHNZSwYCI=;
+	b=ElaDCI8NENBrOLyz9oiZ+V71U7lpPV3WsPYoyzWQZc5+Fv+vZP1tIOq3DpCQppwHvF3y
+	 3nx9D3ZmEU9xwQreOse7+9zwR84XG9VlnuJnHYJiuSe5+vuriiV8NFW3ocgEZSfReRSFe
+	 eNRDUZRr5opjh98dwfSGSzVCH8xk1/1Db4Ib7dpRO7EK0VtFOV0LbVNFkJWBjhcNk+4EL
+	 S64Whf6poESkfZk3eHtEsuVEEsoD8N+i6FSw55FlfZRun9XA+WHIDSDoctLCliG8I7EEQ
+	 VZYK9XR0SZv8jDSzBI3eII1MIXXzjr5H5Z0Sve9Mpo8HOrE9TQlw0UFzlyYiogn0AUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kj5dcAWD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.131
+Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D931D606A334
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 01:33:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D931D606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=PNCWfFSr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kj5dcAWD
+Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b8f92dbd76so1153247b3.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 17:33:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797903180; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LN/5Ec9l/oSOdHYyPe6WQbBDengy7AG2ZztQ/bz7BttRfQCyKg0I5NQOC/OYBNXRnB
+         SRwpvBx3VQ4Q18VPyawlf7W7faG7tLi0ly1GJBXdDDZraABJEQNTsKjHBrz5lI4Jqb9S
+         5AGddz+2XflODZPr0l0/xeahZXO6f9UB8CL/GyHFcZx9b4HDBfd1OaiIaQtg3TXxCZ71
+         FJLQH4do/fIstEv/QwuHqM555RuZalPvNsAUnlX39MbisTYJd/Ta/Sw72lddrpuXQC6B
+         aaq4a7GLxrbKsyhf86YPlA+4pBzxvkCr68pCmne4RHg4Rdrb5GZtNNv3jk0QVblkcOOt
+         evqg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ApArB23hwYhY8Mz2HV6xFVJpUXW2d7THdIYHNZSwYCI=;
+        fh=bwDgCMLH8QBtqQZLWpsglBr2Nt4KpdAWfxsN41qhL9E=;
+        b=QRftxw4y7EWkHsD6S0rcOzzCCRmxwFND0RSEoZL2xxbR1K07xILCLXwNT0dx8nJHpr
+         VMNPgymHF/e0mOesWRwinQJ9oaWQB65rwht2eHf1OSntlpGMzBNTPZwII89X+uoZQjMR
+         +DkeVY5yaqjCRc9FXlOItgXRTcPwIACYMlxqCyDy65ScuGGDNCTMLt2gG8Pciv5j1rK2
+         suwdEGeYQhjfKF8c3w6LGdIACa/BnbRiV4QAfjhiVZVUVql889dLiqKzpae6oZeX8VpN
+         0q9FEkBeYJbvgLIfIyMCehazAjEzX7jssRdcqB2L7tFnSgyig9pi9EFLkjA4V8htC0iU
+         o5Ng==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=ws2f8jEEQuELA+rPkJ6PPmyOC7LswRcAWodYMetUs1c=;
-	b=PNCWfFSr5C/cS0mQvVKw54C5hKB/2MlqO7Lqa9kUMaWsw9DFoV/qpZTV5j2aXo
-	QeBS0uvi5pM2sMv1A8D/31UUFKabz3MwLSt4to+FqtmOF+m0dDxwYqF0WJ233Yav
-	79xB5PcsaE3Hh9p6/bhAvNDWkehEUMLGkeMz91BLtG3Uw=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgDXhh5I0ylrbai_AA--.45137S2;
-	Tue, 22 Dec 2026 09:32:56 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wDHzl5F0ylr_+YcAQ--.2827S2;
-	Tue, 22 Dec 2026 09:32:54 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Sudeep Holla <sudeep.holla@kernel.org>
-Cc: Cristian Marussi <cristian.marussi@arm.com>, arm-scmi@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] firmware: arm_scmi: fix state_mtx deadlock in reboot notifier
-Date: Tue, 22 Dec 2026 09:32:53 +0800
-Message-ID: <179790317337.243262.6633818325144936239@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=gmail.com; s=20260707; t=1797903180; x=1798507980; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ApArB23hwYhY8Mz2HV6xFVJpUXW2d7THdIYHNZSwYCI=;
+        b=Kj5dcAWD5L6+siJ33SoLNbpENm70IBJiUS//LExVQTRBfO1ctHK2n6VtTpoEvCmoLe
+         4zr//AD36gvzxw6AOz341+QR4U+EDlYjbvQ3Lcl6HeCF2cErypqOT4vTelwlnv3VVYJe
+         15KzYJilwVV5/2aRv9wgV1gygf0tYVbSLIduwNMnDUaE93+bXg0NgGlcoawcaWcDenwV
+         z2Sx5ot/E16uoxthB+MLXPxMgxWmRLD9kA84x9mv9xmjvzAuJ+Ny7NDW3a7fP4Ek+GZk
+         MOMss8Ab4VxK+RArA2p+F4HWyj6oK7/uOZ7Z17aAIH956l7QMiN2iC+8mNZuRbLG7MHg
+         Gs1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797903180; x=1798507980;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ApArB23hwYhY8Mz2HV6xFVJpUXW2d7THdIYHNZSwYCI=;
+        b=fUSNLQjuG5M/Xf126jr2Z4H1m7AjC49x/FkPdHhBiUAkjrOE4p+QkPAAZ7a91GUW3W
+         ORfa8g2HFNSrJYc2xtOWPv6BIP4W7SidfkRZhLDzaI6qshzVs8+258HYViTu8kxk1THL
+         WFrhw3SAzltHgS0+vnsv69zAdq5fOeg65Owttzs5Fp1ieRFwDG1aix5jmlJL/aDoRYyR
+         RfeM6saAj3pB9JjF8KszEphUarSJZJ22TOqUmLJQ/ByUpEh82T9OYxaNoEXT1OgNlH6c
+         P4LyC021I3BDdA5cwiHQ82lls+wrSfVWLLyczJQxPDw7P28yYJpcPRXpZdwc9HLmXqrm
+         DyaA==
+X-Forwarded-Encrypted: i=1; AL+hErGwSSQltLcR0qs20t8ZAyz2oLNTaf/cNKy9Tlizq9YEtPCflCGaXDrlybU4Hd4X9ttDx4ngZU934M+llDU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIGBmRvwoBXreFlLYj3kGK6h0vcRD7+Lb6t2r1dZ3g56OGl2Tl
+	Zyw4KgCaoJtocq+0/Y0oiP4/DK89mvwWM3ta/yP3PxaU63Z00uAT2DxOuCg5NQRfTzcSCPp/i1l
+	TeUdHFuafKjoZcMCk6djMH0tP4gpqdf0=
+X-Gm-Gg: AZFdTZdCNnBQxbPXcCbnx7Yx0uaHCGX2fO086Ip9i3E70fRNS053g5UQELzMRBoAG7j
+	u1E1gEnu76Nly2XoQo766Lp5Pp25wP4OBWKP7yplis4jJWrcoiN3teUEVUA3g6+DVL9GjxbKNNG
+	6ukDX27rXqs6Trx8STFR8QJQ0rxmxlyD7D5GD79g7OTAOhgyW1EJcdFwEMu0nIIxB3AheYXTZxy
+	EhlfAtWDvgdIuWKKNC2gxSD5s9UHDujh3ObLptAmI8LPf7f9qqkhNTkyrEZR5gIKtDoFiOr309d
+	uo/ShGseREMcfuef7KaYuViNxFfI5nuntLDHAfonNjncmCHRxhs2j99gpxVI9sMLQ9KisZ04vem
+	wFqp1ljdyzFWGDzc0BBfAWzCkJHbGrzVXEWWqed8KZ/b3gTtBwLw0xaNH0FOY7511nKEC4b+mB+
+	sIwkkC
+X-Received: by 2002:a05:690c:6f85:b0:8b9:2a4:373 with SMTP id
+ 00721157ae682-8b9192ca520mr1582687b3.39.1797903179900; Mon, 21 Dec 2026
+ 17:32:59 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,145 +105,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgDXhh5I0ylrbai_AA--.45137S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxGw13CFyxJFyxZw43tF1kKrg_yoWrZFWxp3
-	Z5Ga9rJwsYq3y5Xr9Ivr4UZFy0gFnrGw4DAryfGasrZan8trnxK3y8KFyrKa15Grn2qryS
-	qw48X34kCr45CaUanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBSb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
-	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
-	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8Jr0_Cr1UMIIF0xvEx4A2js
-	IEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUfGNtDUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcJCGspRzUN-QAAsE
+References: <20261221112817.585657-1-l1za0.sec@gmail.com> <87a4lyiyc1.fsf@bytheb.org>
+In-Reply-To: <87a4lyiyc1.fsf@bytheb.org>
+From: Li Zao <l1za0.sec@gmail.com>
+Date: Tue, 22 Dec 2026 09:32:48 +0800
+X-Gm-Features: Aa3M54rZ1GL88snHPz9RTG9fpyx_jy2gsaAwD8qQMz5jeeF3-UtYc1hXQQOUsy8
+Message-ID: <CAAwbnpeK=LsF65W1o5SpF86tTnt4FDhG3RKhD8fa4t9XODXsYQ@mail.gmail.com>
+Subject: Re: [ovs-dev] [PATCH v2] net: openvswitch: only export ND data for
+ zero ICMPv6 code
+To: Aaron Conole <aconole@ovn.org>
+Cc: "l1za0.sec--- via dev" <ovs-dev@openvswitch.org>, aconole@redhat.com, echaudro@redhat.com, 
+	i.maximets@ovn.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org, 
+	dev@openvswitch.org, linux-kernel@vger.kernel.org, 
+	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-scmi_reboot_notifier() acquires sc->state_mtx and, upon matching a
-reboot or power-off notification, calls
-cancel_delayed_work_sync(&sc->forceful_work) while still holding
-sc->state_mtx.  Meanwhile, scmi_forceful_work_func() acquires
-sc->state_mtx before calling unregister_reboot_notifier() and
-scmi_request_forceful_transition().  If forceful_work begins executing
-before scmi_reboot_notifier() cancels it, both paths deadlock on
-sc->state_mtx.
+On Mon, Dec 21, 2026 at 8:59=E2=80=AFPM Aaron Conole <aconole@ovn.org> wrot=
+e:
+>
+> "l1za0.sec--- via dev" <ovs-dev@openvswitch.org> writes:
+>
+> > From: Haocheng Yu <l1za0.sec@gmail.com>
+> >
+> > The packet parser initializes the neighbor discovery fields only for
+> > solicitation and advertisement messages with code zero. The netlink
+> > serializer currently emits those fields based on the type alone, so an
+> > upcall for a nonzero code can expose uninitialized key data.
+> >
+> > Use the same neighbor discovery predicate as the parser when deciding
+> > whether to emit the ND attribute.
+> >
+> > Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+> > Fixes: 7c988176b6c1 ("net: openvswitch: fix overwriting ct original tup=
+le for ICMPv6")
+>
+> This is only partially right.  It is what was explicitly zeroing the
+> data fields, but the actual issue where we aren't checking ICMP6 code
+> value is much older, all the way to
+> ccb1352e76cf ("net: Add Open vSwitch kernel components.") in
+> `ovs_flow_to_nlattrs()`.  I think it is probably worth flagging (I don't
+> think you need to make any changes) since it isn't strictly-speaking
+> correct behavior.
+>
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+> > ---
+>
+> Thanks.  I think we similarly have a point in the netlink parser where we
+> don't care about having the code =3D=3D 0 as well, but I'm not as concern=
+ed
+> about that since it is just checking predicates, and it won't
+> meaningfully change anything.
+>
+> In future, if no code is being changed, and there isn't a need to
+> rebase, it probably doesn't make sense to post a new version.  Just
+> posting a new version to include a reproducer that won't be used in tree
+> is excess load on the CI infrastructure.  You can just post a follow up
+> email with the reproducer.
+>
+> Reviewed-by: Aaron Conole <aconole@ovn.org>
 
-In addition, scmi_reboot_notifier() runs under the reboot notifier
-chain's read lock, while scmi_forceful_work_func() calls
-unregister_reboot_notifier(), which takes the chain's write lock;
-calling unregister_reboot_notifier() unconditionally from forceful_work
-while scmi_reboot_notifier() waits in cancel_delayed_work_sync() would
-also deadlock on the notifier rwsem.
+Understood. I'll keep this in mind for future patches.
 
-Transition sc->state from SCMI_SYSPOWER_IN_PROGRESS to
-SCMI_SYSPOWER_REBOOTING under sc->state_mtx in both paths, release
-sc->state_mtx before calling cancel_delayed_work_sync(), and only
-unregister the reboot notifier and trigger the forceful transition when
-scmi_forceful_work_func() performs the state transition itself.
-
-Fixes: 2c4b97fee94a ("firmware: arm_scmi: Add SCMI System Power Control driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
-
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
-
-Thank you very much for your time and review.
+Thanks for your review and feedback!
 
 Best regards,
-Keqin Zhang
-
- .../firmware/arm_scmi/scmi_power_control.c    | 32 +++++++++++++------
- 1 file changed, 23 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/firmware/arm_scmi/scmi_power_control.c b/drivers/firmware/arm_scmi/scmi_power_control.c
-index e791a206768c..86b33655cf2e 100644
---- a/drivers/firmware/arm_scmi/scmi_power_control.c
-+++ b/drivers/firmware/arm_scmi/scmi_power_control.c
-@@ -121,28 +121,35 @@ static int scmi_reboot_notifier(struct notifier_block *nb,
- 				unsigned long reason, void *__unused)
- {
- 	struct scmi_syspower_conf *sc = reboot_nb_to_sconf(nb);
-+	bool cancel_work = false;
- 
- 	mutex_lock(&sc->state_mtx);
- 	switch (reason) {
- 	case SYS_HALT:
- 	case SYS_POWER_OFF:
--		if (sc->required_transition == SCMI_SYSTEM_SHUTDOWN)
-+		if (sc->required_transition == SCMI_SYSTEM_SHUTDOWN &&
-+		    sc->state == SCMI_SYSPOWER_IN_PROGRESS) {
- 			sc->state = SCMI_SYSPOWER_REBOOTING;
-+			cancel_work = true;
-+		}
- 		break;
- 	case SYS_RESTART:
--		if (sc->required_transition == SCMI_SYSTEM_COLDRESET ||
--		    sc->required_transition == SCMI_SYSTEM_WARMRESET)
-+		if ((sc->required_transition == SCMI_SYSTEM_COLDRESET ||
-+		     sc->required_transition == SCMI_SYSTEM_WARMRESET) &&
-+		    sc->state == SCMI_SYSPOWER_IN_PROGRESS) {
- 			sc->state = SCMI_SYSPOWER_REBOOTING;
-+			cancel_work = true;
-+		}
- 		break;
- 	default:
- 		break;
- 	}
-+	mutex_unlock(&sc->state_mtx);
- 
--	if (sc->state == SCMI_SYSPOWER_REBOOTING) {
-+	if (cancel_work) {
- 		dev_dbg(sc->dev, "Reboot in progress...cancel delayed work.\n");
- 		cancel_delayed_work_sync(&sc->forceful_work);
- 	}
--	mutex_unlock(&sc->state_mtx);
- 
- 	return NOTIFY_OK;
- }
-@@ -181,6 +188,7 @@ static void scmi_forceful_work_func(struct work_struct *work)
- {
- 	struct scmi_syspower_conf *sc;
- 	struct delayed_work *dwork;
-+	bool force = false;
- 
- 	if (system_state > SYSTEM_RUNNING)
- 		return;
-@@ -190,11 +198,17 @@ static void scmi_forceful_work_func(struct work_struct *work)
- 
- 	dev_dbg(sc->dev, "Graceful request timed out...forcing !\n");
- 	mutex_lock(&sc->state_mtx);
--	/* avoid deadlock by unregistering reboot notifier first */
--	unregister_reboot_notifier(&sc->reboot_nb);
--	if (sc->state == SCMI_SYSPOWER_IN_PROGRESS)
--		scmi_request_forceful_transition(sc);
-+	if (sc->state == SCMI_SYSPOWER_IN_PROGRESS) {
-+		sc->state = SCMI_SYSPOWER_REBOOTING;
-+		force = true;
-+	}
- 	mutex_unlock(&sc->state_mtx);
-+
-+	if (force) {
-+		/* avoid deadlock by unregistering reboot notifier first */
-+		unregister_reboot_notifier(&sc->reboot_nb);
-+		scmi_request_forceful_transition(sc);
-+	}
- }
- 
- /**
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
--- 
-2.43.0
-
+Haocheng, Yihe
