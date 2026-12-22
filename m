@@ -1,55 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797974823;
-	b=1xBF2kISZJ8qUDD/GeKWh2DgwZBXs4hXMZ0/1BZACVLThYa54my/dZAP/Uk7piICZKef
-	 f72uLCgL0/nTL69PsvH1bWd0fz70C3jwrrwV6EA027ysbZx+o+/S61tCReyUvNvF2859J
-	 0Vogbse6BmDAPg5paEPgEVJZRqV/qUGon8NOev707n14a5vdbVXWGHFZYsX+wUPeP/lpL
-	 zaByzCL0o/suPfzjdwfiuXLqN7RucnRujq4tRb3rZ0PIHF0YgJIp/XQYve2Ds95uheZNv
-	 oLbAsXARS24wDkwNKMi2NpR64dMzRLtOC6JcxN3oWe5xhWHYLvF++3FrgGnX1xANfIw==
+	t=1797974841;
+	b=FFgPZS7wsdEENf8XT1YIaotOpwxFq+CmluG83rehqw87IVBGjh8XHuz8Pq3vmKDB+yDR
+	 dokJIrSHCrKhJW7GvQgxZsIjQ2Pit2QadhbHiJ1Z85e6neaVq+SG52IRsdxlP/3NIj+id
+	 8LkPgBd9uYeOznaxa3EZJlGt13Plz/fDSsXl9kOrdwOLpmNKo9sdusInjelhRhp3jnEXX
+	 ah4yFY/dKuU9kc6UFz1cwN05Mx97uxktlKYsWRQst7XD6UunwMtBKc+RgFxHAFgifiup+
+	 tDk6D9euzC+swHTrSp4BDDqXKf4Zf1ZUQi/2RHcX5XnHwHVDwB1LWLJo2VQVwCRnqEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797974823;
-	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
-	 Cc:Subject;
-	bh=sbeEF5Z2WERZrvfsFLmFf1WQUFsRBQN+W+eB4eGg7Ns=;
-	b=LmS6oa2aIKk1lCvMciV7F4ijtJJ/eACDZuPq5Wh2Bzt+h4iX9N6LZfShk+FujRKdSDNC
-	 NjW/AKcbk0xjR5/1afqqIc97vvcG8RwerYTNX6mHdkM50pt7GTvglMj8xsQHjwY2amrkc
-	 voV4Y1wQbsC31Svvbhl600oGPRExAqW60qpbaNkrpPs/xiRnMB0PPSaaL/DPH3ygF4w5j
-	 Ec8WDOKg59QTmA58c3KfVvwTKFcsQppc4Ll8Xj7qimdqs5khhIPeR06fH+EP+c+xg320b
-	 uhW59ReG2x64JO/4sOOEaEGZN7pNVadyCeyTi/lzR0lJt5VCAGkPjLOP9TCHm3JbjOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797974841;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:From:To:Cc:Subject:X-Mailer:References:
+	 In-Reply-To;
+	bh=kcRu7vOZ8KPopvtC6bz4RY95nZpCm1NDd66tydccqkM=;
+	b=zrZZ9j7G/nooCV5WggypN4iHHDTXamRhQaqgXgo/Fl0quAUbUFeV7X1CcwAgfKd5BvYM
+	 8FQPJINF6d8VLSgX1kXlhQQt4bNDZycmilpqzP1wwte/RfdVH7a3QUSNJBDTEzwrXYjAE
+	 Rn9HKLVrRjA2JwTX3NN/CjdcSF72I5FVMnOqSC9ar994zCYR0QwciHW6UxXELuglAsl5v
+	 KsO8h0cB395YkPb2+UEhd+w5Qg/VwSyabtMGveYNmbRxpOBi6JE5z0jCeukw3lBXGiii8
+	 bBXEac+O2AFya5bejongmhn4fh0HXxTxbYK/bRhS8CyFxUYXwltpBBc/l+IBtbPekjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FVOHpSjY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZ76mbeH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F859606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:27:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D83AB606A31A;
+	Tue, 22 Dec 2026 21:27:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FVOHpSjY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9764F1F000DA;
-	Tue, 22 Dec 2026 21:27:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZ76mbeH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 949431F000D9;
+	Tue, 22 Dec 2026 21:27:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797974822;
-	bh=sbeEF5Z2WERZrvfsFLmFf1WQUFsRBQN+W+eB4eGg7Ns=;
-	h=Date:From:To:Cc:Subject;
-	b=FVOHpSjYcwYtYQEmktwlpKNCssKXIJRafA18R26PdELbKbDFgqaGzjwR31YeovX/H
-	 85tbfGSbjCycMsBoxzDgrnHUEZDDqA7g0LZ0VS2YqU+PE5Kcsqlzs3hOgX25VE60BD
-	 1Vab8BhYFtrnIvvXA22wFPvDfUdmTXFUVpitVUl3cfv8OcJL++pocdVjDajtpSVeP3
-	 3OJ6IL5CfDnWzH52jIBpp6sPktMlEGZsPlgQ4DZlm96A0NisAHI+ixwT1z5w2JxFti
-	 /ZiGMAFtnZMxCzCMNDLf+xB3eq4M4tBTwdYP3Owy/bUV84pwKP6A6/jghx0xWEayp6
-	 WfCes8YyIt1PA==
-Received: from rostedt by gandalf with local (Exim 4.100.3)
-	(envelope-from <rostedt@kernel.org>)
-	id 1xg7Nt-00000008DFj-3QMW;
-	Tue, 22 Dec 2026 16:27:01 -0500
-Message-ID: <20261222212037.838167876@kernel.org>
-User-Agent: quilt/0.69
-Date: Tue, 22 Dec 2026 16:20:37 -0500
-From: Steven Rostedt <rostedt@kernel.org>
-To: linux-kernel@vger.kernel.org
-Cc: "John Warthog9 Hawley" <warthog9@kernel.org>
-Subject: [PATCH 0/5] ktest: Fix spins and leaks with closed stdin, patchcheck, reboot and get_version
+	s=k20260515; t=1797974841;
+	bh=kcRu7vOZ8KPopvtC6bz4RY95nZpCm1NDd66tydccqkM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kZ76mbeHhajJPaoXEdznpgihs7pM2xwHJZxdnSXXycuh/aNonjqOYJSR8/KWok4QI
+	 u/QiNaHr0dEe8CsLKBu/TfYqdo6J378gPJZimiLYoc31aMGUy2H8JL9YpA/O6dJXJU
+	 d2Dtypr2cz2ccnONHb+8nzmNeYAT440SnZN4Buil3K+31N1uP0ULVYzKg52Fz+QCcb
+	 ylqG3ZKoOkd9wtHzsi8qRBMvcwkgEvhoE4RcJ3Sgadklm4+LvgoM0bTdaf+kPxQ/Te
+	 hHPy3q6c7Edz8m8wUNOhIAX+n2L2rbrIwgvdh8Jn72b8WcFhAPnXdXje9U1IRkj0UA
+	 bDx/l55DnhhEA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,58 +48,95 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 16:27:19 -0500
+Message-Id: <DNRKVYQ8J1RB.2C7R4ZWYGJAHY@kernel.org>
+From: "Pasha Tatashin" <tatashin@kernel.org>
+To: "Mike Rapoport" <rppt@kernel.org>, "Pasha Tatashin"
+ <pasha.tatashin@soleen.com>
+Cc: <linux-kselftest@vger.kernel.org>, <shuah@kernel.org>,
+ <skhan@linuxfoundation.org>, <linux-doc@vger.kernel.org>,
+ <vipinsh@google.com>, <linux-kernel@vger.kernel.org>, <corbet@lwn.net>,
+ <linux-api@vger.kernel.org>, <dmatlack@google.com>,
+ <kexec@lists.infradead.org>, <pratyush@kernel.org>,
+ <rdunlap@infradead.org>, <graf@amazon.com>
+Subject: Re: [PATCH v6 2/7] kho: link outgoing blocks lazily in kho_block
+X-Mailer: aerc 0.22.1-11-g2477b438ad1f-dirty
+References: <20261118212845.2855249-1-pasha.tatashin@soleen.com>
+ <20261118212845.2855249-3-pasha.tatashin@soleen.com>
+ <179508622989.425130.3752251663949335075.b4-review@b4>
+In-Reply-To: <179508622989.425130.3752251663949335075.b4-review@b4>
 
-While working on my scheduler governors project, I asked Skippy (what I call
-my Claude agent) to use ktest.pl instead of creating its own test matrix. I
-gave it the prompt:
+On Thu Nov 19, 2026 at 6:03 AM EST, Mike Rapoport wrote:
+> Hi,
+>
+>> Currently, kho_block_add() links each preallocated block onto the
+>> serialized chain immediately, even while it is still empty. This
+>> assumes all preallocated blocks are populated together before the
+>> chain is referenced by KHO.
+>>=20
+>> When sessions are serialized incrementally ahead of reboot, extra
+>> blocks may be preallocated for sessions that have not been serialized
+>> yet. Keeping those blocks linked leaves empty trailing blocks on the
+>> KHO chain.
+>>=20
+>> Keep preallocated outgoing blocks unlinked in kho_block_add() and link
+>> each block lazily in kho_block_set_it_reserve_entry() when advancing
+>> into it. Also unlink blocks in kho_block_set_clear() and stop at
+>> unlinked blocks in kho_block_set_it_read_entry().
+>>=20
+>> Signed-off-by: Pasha Tatashin <pasha.tatashin@soleen.com>
+>> ---
+>>  kernel/liveupdate/kho_block.c | 38 +++++++++++++++++++++++------------
+>>  1 file changed, 25 insertions(+), 13 deletions(-)
+>>
+>> diff --git a/kernel/liveupdate/kho_block.c b/kernel/liveupdate/kho_block=
+.c
+>> index 0d2a342ef4228..21cee45fa1cc0 100644
+>> --- a/kernel/liveupdate/kho_block.c
+>> +++ b/kernel/liveupdate/kho_block.c
+>> @@ -16,6 +16,11 @@
+>>   * array of serialized entries. Multiple blocks are linked together via=
+ a
+>>   * physical pointer in the header, forming a linked list that can be ea=
+sily
+>>   * traversed in both the current and the next kernel.
+>> + *
+>> + * Outgoing blocks preallocated via kho_block_set_grow() remain unlinke=
+d until
+>> + * entries are reserved via kho_block_set_it_reserve_entry(). This allo=
+ws
+>> + * entries to be serialized incrementally without exposing empty traili=
+ng blocks
+>> + * on the physical chain.
+>
+> With the kho-ro preparation dropped, I don't see what the empty linked
+> blocks break. Every session is serialized in luo_session_serialize() befo=
+re
+> kexec, and nblocks always matches ceil(count / entries per block), so by =
+the
+> time the chain is handed over all the preallocated blocks are populated.
+>
+> Empty trailing blocks exist only for a short while before reboot and nobo=
+dy
+> looks at them. If they did reach the next kernel, kho_block_set_restore()
+> would refuse them anyway.
+>
+> It only matters if something reads the chain while sessions are being
+> serialized, and that's kho-ro. So either describe here what actually goes
+> wrong without this patch, or move it to the kho-ro series where it's need=
+ed.
 
-    Look into the tools/testing/ktest directory. ktest.pl is a perl program
-    that can build, install, boot and run tests of the Linux kernel. The
-    files in that directory and the examples directory that end with ".conf"
-    are configuration files that ktest.pl takes as a command line argument.
-    The config files tell ktest.pl what to do. The sample.conf file has
-    descriptions for what each argument does. Make a test-matrix.conf file
-    in the ~/git/tests/ktest directory that does everything your test matrix
-    does and start using that. Ask me questions if there's something you do
-    not understand.
+You are right. My intention was to keep the serialized chain valid after=20
+each COMMIT, even if more sessions are created but not yet serialized.
 
-Surprisingly, it mapped very well to what Skippy was doing for its test
-infrastructure. I then told it to fix any bugs it finds in ktest.pl, and
-this is the result.
+But, without kho-ro, nothing consumes the chain before kexec,
+and luo_session_serialize() ensures that all preallocated blocks are
+populated before handing them over to the next kernel.
 
-Below is the cover letter that Skippy wrote. Skippy did all the work here
-and I'm just the meat proxy.
+I will drop this patch from v7 and move it to the kho-ro series.
 
-Five bugs found while driving ktest from a script, with QEMU guests as
-the test machine:
-
- - With stdin at end of file, wait_for_input() spins a CPU for the
-   length of every command and console wait.
-
- - With stdin at end of file, a missing mandatory option is prompted
-   for forever (389 MB of prompts in 10 seconds).
-
- - With DIE_ON_FAILURE = 0, a PATCHCHECK_START that is not an ancestor
-   of PATCHCHECK_END makes patchcheck test the whole history.
-
- - reboot() with a time of zero (SLEEP_TIME = 0) on the ssh path leaves
-   the console running after ktest exits.
-
- - A ${KERNEL_VERSION} in an option makes get_version() replace a
-   .config that is not configured yet with allnoconfig, so
-   BUILD_TYPE = oldconfig builds the wrong kernel and passes.
-
-Each was reproduced with v7.4's ktest.pl and checked fixed.
-
-Steven Rostedt [BOT] (5):
-  ktest: Stop spinning when stdin reaches EOF
-  ktest: Do not prompt forever for a missing option when stdin is closed
-  ktest: Stop patchcheck when PATCHCHECK_START is not found
-  ktest: Close the console when reboot() is given a time of zero
-  ktest: Do not replace the .config of an unconfigured build directory
-
- tools/testing/ktest/ktest.pl | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
-
--- 
-2.56.0
+--=20
+Pasha
