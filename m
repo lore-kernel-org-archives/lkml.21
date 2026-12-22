@@ -1,82 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797911885;
-	b=wAhkTMdPzWHs4gpcM02bXfA9eeqDmDjQcVLwVYN+riIUehFbnNSIWeMCJyiWMsxIR1aw
-	 yy2isFEmdmP4TAkkSWxZyqzvPHsWFANuHAhSgwcChBXbW8Ho67sRnbfwYWzRmgSObIEMO
-	 oEqHJJQMt16dwNwEH4fhvg+qcQhPP2OzHDvWSsAslbegpqyG0JpQOI2tZC6VMO/MY330e
-	 KuUAg3cMYzTEZqha4axcqsTbAbnKv9Um9LKeaRMkR0wkX1Oe2A6b3Q6K8zNP9jCRvtyGc
-	 7oOHzhtUpKnXbNeU/3o/W0aRpnRgetFTTV1s6DQTcKTCCC0vcWL2jjxJ9OheBe82v8A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797911885;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=XHomhtxJXxnaYANfIgu/OszrBOnsp5QyghSXw0veLFY=;
-	b=OMwHwr0tEtCm4IyMXlhutqSv0wvBxVcOHOftQvDgl7az4df0c8NSg0rWl0T7XgF+/s1z
-	 FyCNxjR89L0nzntvoVfYQaFyPO30I1KWIDPlL5pVUd41nRO4QW++o2UyPvJbMpEBqm7Fr
-	 6GzZENfwgWcMstXmSnb0BRWCVOuiTqJB7O10LLIVJSrKdtyvG3+OiPFOcZBA4494KFTKh
-	 9I8KN4YtivKZKj+Zc9qvkW8ihHreTbHhhpgS3S2fpS3inWFST0939mE8NP/s2cwa0kAuk
-	 IxYnUY0euAfeIK90dO5FFwCRWGL2bg6irHhdO9v+DoStvkyY/4KJt1gE4ukDqFnQ+1Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dHDFa50e;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797911973;
+	b=ScnsCrGrB8tiRkdu9v5jDVGlHIUIPmGLIDfwXwZ/JhTVDtyfkGZwkXIx3iopQ8hEMBCM
+	 ACbr8HDK+1zgGUt2jKDuvD4Ip2EC3uweyW+q/DfCd9OfKHxHgfhUkCCwQ+uvwe+8eMWs5
+	 plvQKGv8bS55FmgM/iPADYynGORck4G8PvYhg+eiaNz9zlPV1fl5V/rJ/i1rOfTNJmIGx
+	 Xkx3T61PZM+0bNW7mni1r48eNRauTkGrD9+UpoRTzOuY7MmWpVL6QqtuiKmp8moAEO3p9
+	 Ie4PmzS97HupeKvPIF6d5+IJaHCEkZduVkmZnnDsRTGPLnDMYys7EIJ8EfvMnl7zkZA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797911973;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=8t5LrjTiVNnUOhhTTayd9vBuiY7c2nSpaU8yHw5PklY=;
+	b=CgQA2dOL4GQyViFONePJsAeR088DrU/f8SRcfxI335u+2/EAlWIH+ZGwT5WzmpVZhM4q
+	 +OKen98iqB0TdZ+gzJ5oNf4dm+gz7XOCBAd+SPLDwb2cHQEyQ/WOdS3mZAxOmbCfHF09R
+	 vkoWiOQmav37Lp7K31HUa3XvzLeYVAveYJ6IIj4x3BnDJye3k9g16APE6ZKBaQypaGGdt
+	 sCoPYa8Y26DSWuKYulO3+yOo3QQjc2jLyDW+kmeuCTTUS5h9Q2VTZb5oW6/g/rCWWnWZK
+	 MI77r1TFtLed0BJ+WCKiGJZlbSr6TNbQ/RtrwbnKCmBpXX15WjlSpm6jz/oV+nnsCRQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=HgU0idpd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DECD606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:58:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DECD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C81606A333;
+	Tue, 22 Dec 2026 03:59:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1C81606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dHDFa50e
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM10ANX3090870;
-	Tue, 22 Dec 2026 03:57:51 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=XHomht
-	xJXxnaYANfIgu/OszrBOnsp5QyghSXw0veLFY=; b=dHDFa50epIk3Dmtpd76PHL
-	/hbXvWO2lpjnuPIvT3sx/XLUg1ln6FIq2TcKcb/7/9MRim0GkOw3D5MUcPYb+EYi
-	T7x6AS+JbhkTs7IpEFkASvHlKvPQuzO4rNz5N/KUq/3l3l3+4JoGBvHcRbYPtQLs
-	67nWIQjJN3cVCZ6cXGbhUWOo1sZlCs+rBgNUa0ANJy6oB/Pr4qOCEUKsjVfs/j4q
-	duwM6GRi6lqwvs85rnaQdqhc/SANeR+bMZFThlIscDKf5Gz6Ck5uMoIImc2clDnz
-	WA4Et1BCIqrxcNAJv/ktv/WRoQIcy5oo+UKss8eJA/5ya97z+ZhgpU4czTjofQTg
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jqeefgkyy-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 03:57:51 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM0nUgP1507333;
-	Tue, 22 Dec 2026 03:57:50 GMT
-Received: from smtprelay03.fra02v.mail.ibm.com ([9.218.2.224])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp58jybtj-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 03:57:49 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay03.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BM3vjFH48562668
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 22 Dec 2026 03:57:45 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C3C6720043;
-	Tue, 22 Dec 2026 03:57:45 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6B8D720040;
-	Tue, 22 Dec 2026 03:57:43 +0000 (GMT)
-Received: from [9.124.213.38] (unknown [9.124.213.38])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 22 Dec 2026 03:57:43 +0000 (GMT)
-Message-ID: <1706306a-afd7-47b2-a35c-db8be138a4de@linux.ibm.com>
-Date: Tue, 22 Dec 2026 09:27:42 +0530
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=HgU0idpd
+ARC-Seal: i=1; a=rsa-sha256; t=1797911905; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=BHSRI6GF/jTsrUKfrvjl5mg8bGv9DL/YvJogD09l3wN+EaAKwrfEsBDtbJyXzKOW79IQ9N50GMxH39bqSkxIykxdkP4Hr7wlrEh7KdCd0JJD8sBo1Gt4ZRvoMySoETEmxLhye8y/KhUOalepT9SHkQRDur1eY/mLkKuq3YejDP8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797911905; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=8t5LrjTiVNnUOhhTTayd9vBuiY7c2nSpaU8yHw5PklY=; 
+	b=UQjmohUgnOB8mym3SlwxMnHMJ8I2WaOrTvpotXKmo+lN6o+kdaLQVuvyJU3WZu1V8u4GUTquUGzgSXIgtL+ftrg9q2oEv2Od/vVJVHNaTbyN4KCZtC5unanOgzhK/xRjVFlqYuBfU9lYAQOLvN2FhCdvH/q9/B26iPpxHNBfX2w=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=HgU0idpd/SiK6N1qnOfMtdvlf7HSAhyoyb/9xx/6Cc3EpetaYQ0fRrRfYpd5wvn3W+rXRWHq1PrL9iLzn2F78tnx/edB31vhEvsFh57BpzYDbAdzqS+C3b8FUiyQ+cC4GHPsCUuzBCLAwo3GDTlPlGt0XwBKayfmzGkhfROrU3A=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=8t5LrjTiVNnUOhhTTayd9vBuiY7c2nSpaU8yHw5PklY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797911903967959.921592326386;
+	Tue, 22 Dec 2026 09:28:23 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Date: Tue, 22 Dec 2026 03:58:04 +0000
+Subject: [PATCH v4 04/21] dt-bindings: phy: qcom,snps-eusb2-phy: Document
+ the Camano eUSB2 PHY
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,131 +60,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] pseries/hotplug: Improve CPU lookup during DLPAR
- operations
-To: Srikar Dronamraju <srikar@linux.ibm.com>
-Cc: Ritesh Harjani <ritesh.list@gmail.com>, Nysal Jan <nysal@linux.ibm.com>,
-        Samir Mulani <samir@linux.ibm.com>, linux-kernel@vger.kernel.org,
-        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-References: <20261219023909.859278-2-srikar@linux.ibm.com>
- <2d628a4c-cada-40f9-b9a2-bfca6bae0d41@linux.ibm.com>
- <aynINAWpCpqSeYz-@linux.ibm.com>
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-Content-Language: en-US
-In-Reply-To: <aynINAWpCpqSeYz-@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=d9NgWhjE c=1 sm=1 tr=0 ts=6b29f53f cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=0bByXvwNNEv2o51EgesA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: 8Y0TarZdNHEiIBKwxVEnze8t9DVKELhe
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxMSBTYWx0ZWRfXy5qIRGgn8zy3
- uBxo8IJPR+Wk9w1EWkQXL7+hrmv6MMQwqSCXO4OaftcJE5yObYewEVUX5G5ZcE/iwQtYUKWO1Rk
- cONcteEO5OZaRaNgZ4sTz2io/jU/Rsebo81/ceFjxfM2vouzEox52+xMH1zQRG0pfcRkaDP2jrt
- FTKqM+RO+dHENv6aJcGLHg8TYjKdc1Q0VqO3R6BV1FQlHL0ksaRZ/1dObhHcl5QdfjhB98Zi+qY
- chfICYCezlCOVglk0nITVVihybTdLwOd8Uy+M5FEAMzCbrVr18GWTHIj9aIgsjzEwusxH0ImPGT
- XT1cNTCREamWQeKfu6AXBSAaVuFEhN3IPKTT5qx+8NYOBEbP6O93O7e48y+FVoVVgoTFVQMCqPo
- 3BTmOyaB+No0YqjQNQTUL7lZVRLnUhdgabnuz1sHC7ev3mVHYQeCyN+7y/XvmAwcLyWuEDcmJf6
- uGYe6S5/YPe2YfMEYYA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxMSBTYWx0ZWRfX/miIo1WP5K1Y
- 76Vkt9Ar+cPciKYb997THgVUX83jgk7Rnv3NmJhJRAteNEmgxzbgzsq4EKRbHwaxCTA3MQhkys2
- lxGRTro4lV+83aR4j1lMREkU9Snl8Oo=
-X-Proofpoint-GUID: DY57-fBndWs-uLeRovMqdHnQlSKazwte
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_01,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 adultscore=0 lowpriorityscore=0 phishscore=0
- suspectscore=0 priorityscore=1501 bulkscore=0 clxscore=1015 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220011
+Message-Id: <20261222-sm7550-soc-id-v1-v4-4-69333fbc3230@inferno0230.in>
+References: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
+In-Reply-To: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Jassi Brar <jassisinghbrar@gmail.com>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
+ Guru Das Srinagesh <linux@gurudas.dev>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org, 
+ linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
+ linux-mmc@vger.kernel.org, 
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Aditya Choudhury <mail@inferno0230.in>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
+Document the Synopsys eUSB2 PHY on the Camano SoC. It is fully
+compatible with the one on SM8550: it takes the same clock, supplies and
+reset, so use the SM8550 compatible as fallback, as Milos and Eliza do.
 
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+---
+ Documentation/devicetree/bindings/phy/qcom,snps-eusb2-phy.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-On 12/22/26 6:15 AM, Srikar Dronamraju wrote:
-> * Shrikanth Hegde <sshegde@linux.ibm.com> [2026-12-21 19:21:59]:
-> 
->> Hi Srikar,
->>
->> On 12/19/26 8:09 AM, Srikar Dronamraju wrote:
->>> In pseries DLPAR CPU add and remove paths, finds the logical CPU
->>> corresponding to each interrupt server by walking cpu_present_mask.
->>> Currently, the lookup starts from the beginning of the mask for every
->>> thread.
->>>
->>> Avoid repeatedly searching from the beginning of cpu_present_mask.
->>> Remember the previously matched CPU and use it as the starting point
->>> for the next lookup. Use for_each_cpu_wrap() so that the entire
->>> cpu_present_mask is still searched if necessary.
->>>
->>> This reduces repeated traversal of cpu_present_mask while preserving
->>> the existing lookup semantics.
->>>
->>> Also add few changes to maintain consistency like pr_warn instead of
->>> printk, check for nr_cpu_ids instead of num_possible_cpus(), return
->>> -EINVAL, if property not available.
->>>
->>> Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
->>> ---
->>> Changes since v1:
->>> v1: http://lore.kernel.org/all/20261218054322.698886-2-srikar@linux.ibm.com
->>> - pseries_add_processor() now returns -EINVAL if property is not
->>>     available or or not enough length. (Shrikanth)
->>> - Use pr_warn instead of printk for consistency (Shrikanth)
->>> - Checks with nr_cpu_ids instead of num_possible_cpus() (Shrikanth)
->>>
->>>    arch/powerpc/platforms/pseries/hotplug-cpu.c | 25 +++++++++++++-------
->>>    1 file changed, 17 insertions(+), 8 deletions(-)
->>>
->>> diff --git a/arch/powerpc/platforms/pseries/hotplug-cpu.c b/arch/powerpc/platforms/pseries/hotplug-cpu.c
->>> index 640f52b799ab..7dd44acf9a26 100644
->>> --- a/arch/powerpc/platforms/pseries/hotplug-cpu.c
->>> +++ b/arch/powerpc/platforms/pseries/hotplug-cpu.c
->>> @@ -220,9 +220,11 @@ static int pseries_add_processor(struct device_node *np)
->>>    	intserv = of_get_property(np, "ibm,ppc-interrupt-server#s", &len);
->>>    	if (!intserv)
->>> -		return 0;
->>> +		return -EINVAL;
->>>    	nthreads = len / sizeof(u32);
->>> +	if (!nthreads)
->>> +		return -EINVAL;
->>
->> The same check could be added in other three places.
->> While there I was suggesting, to keep the code bloat minimal.
->>
->> if (!intserv || !nthreads)
->> 	return -EINVAL;
->>
-> 
-> nthreads needs len, and len needs intserv to be proper.
-> Trying for nthreads when intserv is invalid would be wrong.
-> 
+diff --git a/Documentation/devicetree/bindings/phy/qcom,snps-eusb2-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,snps-eusb2-phy.yaml
+index 931cd0e7d297..62dcf7ff871b 100644
+--- a/Documentation/devicetree/bindings/phy/qcom,snps-eusb2-phy.yaml
++++ b/Documentation/devicetree/bindings/phy/qcom,snps-eusb2-phy.yaml
+@@ -17,6 +17,7 @@ properties:
+     oneOf:
+       - items:
+           - enum:
++              - qcom,camano-snps-eusb2-phy
+               - qcom,eliza-snps-eusb2-phy
+               - qcom,milos-snps-eusb2-phy
+               - qcom,nord-snps-eusb2-phy
 
-of_get_property will fill up the length if the caller provides the
-placeholder.
-
-we would need the above check, if ibm,ppc-interrupt-server#s"  would exists
-but has no value. Likely that never happens. if value comes as 0,
-no cpu is added/removed.
-
-So, i think we don;t need
->>> +	if (!nthreads)
->>> +		return -EINVAL;
-
-Sorry for the confusion. my bad.
-
->>
->> Other than that, rest looks good to me.
->>
->> Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
-> 
+-- 
+2.56.1
 
