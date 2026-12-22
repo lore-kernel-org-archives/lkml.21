@@ -1,113 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797960060;
-	b=AdqCAZ4XPcE+svyMXe83S0rJWvpLce41SlaljbuLdi38ggB0IMGyftr9iQXR79LxqC7o
-	 qY6Pt2fcT0hUJtfP8f7vCFOELuRspSCzodBGlS88KQW/XgWUCXI9gfcDGSdorZMtwADYP
-	 Ul25JIRZh/nUzxTE7RjOVEt9iuNVkpfvR+2aGiQ+iuZgDHior/LaI1NLpu4xgAH9Ph3kF
-	 0NNRV3feu699PoRFtD7aRXHZHGAyBoUtuwugOY5CPVVki67BYNaNzUby61rdmiyvOxmMe
-	 6EyJSIFnLc7egGYiyG9/1ZOyujCC95JKmfP8dCArbdtFRELp2yHoE3ZvemRRvFAyXwQ==
+	t=1797960068;
+	b=MGJscRHR8RCunvg80Oy6PMK9EyshrGvdt3WAE3CVmP4xZevnCuoVzSze1oMjCNl8Ne2L
+	 nrz+oA2kX1ro7sS28sNgDGD90MeR76UFPstgaI0GbKuhDZodU50GiZQSnF+P0BDmKkIUv
+	 ZjW1J+FxBXB+66oVGiJeDwBR01OGr3xfy7BH81tZIb1rGkzRZCoozNP8xQn9jEFwA/70v
+	 TDMrzaE3Nq+EzK67jbmG0p8YiM2+ny/adAK9PPiwAsAq1lLXbkXUS4cPauYegZ0ECouIu
+	 GJfDiYn75Pl/+Udjegqk0kNw2U6m0fz6HCVwzqVSJFE57Tq8xuo8vmXiP+u2LtQqnqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797960060;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=deKb2IT0tq81aZFByLjkXv8Z/OXX/1RCn4hhYOqR1gE=;
-	b=Y7PoCQyt0rQfSF76Ih2K1s2Gsmp9Te4oxXv/bHfwumto8kgiTLr25nj3zG588djVC3RV
-	 j/gwQQmtiWKSYJbj9d01cbuyZdHtMInP4K1SlQyhrsFTy7eTMDOd+8acKqb7lOJTYiz/8
-	 3AbNNujD8kE4VMIiY2+nzPN/c4AswK62fDVnULdmHL/za9ZTye9c1BNGcN8Hb0Opr6yXN
-	 io2tgD3HSG7hGiJhlThOhzimX/OBFwFQ7fKDGx34qoTksktj8V1RwGYTz0ChfmeM2ca1R
-	 hwqCC8kg4f5c2t5OFTnUeGroIu3SvMzkIVDPHBlJo5V24R05LhehaYrG5hfGtc3YcsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797960068;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=s5O63hQWzMCUD1vfpkOFxz2maTAR6Wg6dYizzaTRk6U=;
+	b=JY42BjDppLXAUTM/VZRpJS/Wcw3qFAcUADaiSnXWWV/hF0RTnP5kloVnWgd0zDFzWa5H
+	 yjWGto6VDyL2nKrIjQ3PrNkN+oP0TuxRfJ5K8QhZhOHzSAt39K1EAKt33kFy1oJVK19Px
+	 O3c2HZl+jE0m9sfeieFg8dTEAhN1a+giVlTj2Lz5jBWwvPEN8QOS0Zw9aRBda59lwPlsn
+	 IaLMQA8Cue8919ylOci4+9uS+iD4mmqA2mCfVzjrvkPjVbh+csDl+PnQ2uhuRedvdEFEL
+	 cIEO4L5/XtHpFsNTY+nU4zRzyK82yjTQAkdjumr0UZspyEIeRJXfUFPAM3U52Xfndsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OGyfqoqd;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d51z0+QD;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IYbCBpL8;
+	arc=none smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C418606A338
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:20:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C418606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C91F5606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:21:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C91F5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OGyfqoqd;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d51z0+QD
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMH4ZN63034418
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:20:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	deKb2IT0tq81aZFByLjkXv8Z/OXX/1RCn4hhYOqR1gE=; b=OGyfqoqd2XLjOieB
-	bcGeEHu0ZJbRlL8mbMXRet8VYAT9iAkOneOeR1Lb/arB2VV0841hTI5MMyP1O7qC
-	OWx5lIZ5LCLAWfW8cBRe4QL8Q3eBFM1KRC8gO5tjyTXuNlc3ymDgwtDM739/xPBy
-	U8T6TwnhAU8GwcB83IOaz+fuiCxOZSDcbTyGJgUzP+pFa+bR3Rrpl+96uKcx7MDN
-	8g2142aA0POCREH6NGXJnqOPB3/JariPI63QjH8+K0q7QnyXdC0n2kBNlt7RGK3u
-	Wi4N5wFAZama9UiQif4NFnT0V4tKReka/shOod2KVVXziA6okPEUNs9WZhfQ1yTV
-	5lISjg==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqr3098f8-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:20:58 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b9b67a813aso1119606a91.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:20:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IYbCBpL8
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-5608e3fb9f5so11728911cf.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:21:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797960058; x=1798564858; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=deKb2IT0tq81aZFByLjkXv8Z/OXX/1RCn4hhYOqR1gE=;
-        b=d51z0+QDOuy0nAFvyaDqtJHfccxhq9kv7pJEN3U5FbtRZZAe+UEM2Mz8loOCgnxraT
-         VcuPMBp5/G2IVPNj2VaNgRzGiIetiMPavksEDVFu6tYxFtrcEgCMN5NlEhSsxK+HygLI
-         tdoSUHxWMJICcg9MOi1qQa53EYVYd/X9k72/RLAolVGrraW0SY0BQu2Go1UpApbavx1w
-         XwRHFHI6ot6LC31oIOgt1YlfWUtMoSEFkUGMK96/XKQTAnNnc0AoCWkz8JUArVKxdZWN
-         zH1WZz5glofd2u1jpzu6Tv4vQ3FuVO7wZYJjmV20u/8KWmdAmcvw91GXMFo65TGRa9xr
-         L1Kw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797960058; x=1798564858;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797960067; x=1798564867; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=deKb2IT0tq81aZFByLjkXv8Z/OXX/1RCn4hhYOqR1gE=;
-        b=RtI6S/WJRbBGzMsWjiZtWxFrSeT8WoOehJv4YqCuKr22N67b6jznnn8S71pBWsiRS4
-         qVdMJQvfyXtYD99/wNmw0tqYTgiCSXEuVqeegasK+5ipiB4uarsNveZYfTne6cTbXZhF
-         pj2Hexr9S9n7bWiy8XA+pt/CbWCtACMfX6hRDvduVF7K/triPqTYrl0UuDSuSXeb0Jec
-         GSRmS5PbVnS/shJiseG7aKqgaOWolW9DZkUraash/n8R3ka+L+UEbTKkoy8UkrAVtQWm
-         fgLm5ee2VSV91zdqpXE+D3I/FbK9GNPWcAK6ooScmJ0oDKGg9HYF6ehAe1cNaCpVifr8
-         hL/g==
-X-Forwarded-Encrypted: i=1; AL+hErEANvv58KCZi1VO7VNjnmHPKJBH9oCxUCPRU8gK53+QLF9GDC7kjuW37IQlty4zwdRabwkHiXV8ISFhxo8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0n586XA7sz+31kr1ChH9NSzovv5pUZ2c6Xm3HVXr6mxq2QaZe
-	hZsXNb3VCUzHIV+LJnvJaqfeIZI56MBk8ei8Fpa5tCoLNsba5PwZOoBF6qJ8TGq0jR01+5Mgl0v
-	BQzlIx8s7l0tpasNectLsFpxyWNxNWdC/0UGyVciw/uhC50uZrS6aoPS35y33cv5zlsA=
-X-Gm-Gg: AZFdTZcsl5NCdquzNm5KAJlr3rYGdet3e3pnFMDyTWjcaIDAFeJWhpiIWvSdGocL6CV
-	Inm5M6cuC1qBLU3NmS9RmdsYDOJMkQVbotIriPrQZoEKupiIsCWimE5lCQAN6HlVvwGSqVGpKc+
-	SZlYVYlfxPGOWMSp87wG6xJj3BygIwU/YoHxIsNDI3NZTpJUKJv861elnbqJqEwonFtldv2DA7o
-	RpBtKj/2Oq9EUMvZrgCqQ3Kw5+WISQOtc7QrlCFfZQSDjYEb+oQ1TaU77nSal/o4DI2alEUCaO2
-	CBQH5lFW9Ch+ywQP71L14ti9gfDHEr30GAWZxG8cOnh3x0+AdS/QZ+/0UmWpWpprj8wNFZTS1yZ
-	uX+CIlmEaqtEYUofWazy47ZX4NeYet81V35Co4UFLEJj15DGf1Q9nArrdrI8qRU1da9/mfX6/d4
-	rcAq68vQpS8PpRkg==
-X-Received: by 2002:a17:90b:5109:b0:3bb:96bb:d146 with SMTP id 98e67ed59e1d1-3bbbbbd6d7cmr2611660a91.67.1797960057492;
-        Tue, 22 Dec 2026 09:20:57 -0800 (PST)
-X-Received: by 2002:a17:90b:5109:b0:3bb:96bb:d146 with SMTP id 98e67ed59e1d1-3bbbbbd6d7cmr2611617a91.67.1797960056946;
-        Tue, 22 Dec 2026 09:20:56 -0800 (PST)
-Received: from hu-mohdayaa-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm14187433a91.17.2026.12.22.09.20.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 09:20:56 -0800 (PST)
-From: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Date: Tue, 22 Dec 2026 22:49:48 +0530
-Subject: [PATCH RFC net-next v2 02/11] net: pcs: xpcs: make media
- capability tables optional
+        bh=s5O63hQWzMCUD1vfpkOFxz2maTAR6Wg6dYizzaTRk6U=;
+        b=IYbCBpL8EwsUcMx1yZfKK+G9bL498lDlHjqr4aUj3tdaBx5pf/wFENvb1blSA8zzAh
+         3u+CBH+IfJ8lu8OalUqKyyiyo+P5Ywe5NJgJDKI4iTomVyHfGBZYH+MoZlPvcbrkK59Z
+         /kxOsFCAWB0pzAajGf6/cTTvvD08JgMWJEIexlSblGra6zyCyK3DiUO2lNO70v7fA8PL
+         PKZJRlfZXnQMZJTPF++En4fMXE5Z33LaXBBI6g0vM2gRqelt5ffV/efeHmGxr0/2ujtS
+         W/pFVC/N4FlAuD2tgghWhOKMXOYQZWTr+jl7vpU4GQwKyEuciWzdmuJOiX3xUWcj1gD0
+         0SoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797960067; x=1798564867;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=s5O63hQWzMCUD1vfpkOFxz2maTAR6Wg6dYizzaTRk6U=;
+        b=ee3YgTITlSyDqFhaycveHVVnipLqLeOU46onCOzLYH6D/IvBEaxooLBqnzVzDmkwRW
+         eOfL3UEzI+H/i0/TjPYS1bU/9JHS/7947dC4Tp+VpkYM0MV0ARivO/T4ofGIbHFrwrw4
+         dN/kyDywZXlxylvvyawOVPwraRUXEy5jcBxplOvf1ZEVhRg07PnqKB6/wvUWRBL0BLdG
+         lokarHFTzTjb6dgsNCj+3GeAbic0uSzD5pb75VfeaNAM9M7aX6CNqCVCF5c6LTerd/7+
+         zmIgYXUqGMBZFacY/p/0JR7ZTBDTHVMkLaxAY6lwzhUSxiawZc97gTVKl9z3ymXanA4Y
+         sxMA==
+X-Forwarded-Encrypted: i=1; AL+hErEUy8T5AjjfKgM13pUPUoLU21QOIHvj4qdkS7icxejH2Fmh891UDS2ag1uQvb74xzwowzQmiv5mMajJSbQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLudN565vqnNQbPSB0omKUQArOy2CB4CazhcCHmbePoj04lS2B
+	PE0SWfQXKnc0aH2GdZp5T5kYrTn7UCA/I6aYeVRtG6KuqzqLutLWMd8N
+X-Gm-Gg: AZFdTZe/d9bdG2FSuvyaFqW9PDEunjcgnLCHuh9ifUdDu9JRScWrT9QunKE4A8si8HE
+	n0te1T26z25UZ/NFGZKQ/ae/xjoe+8PdmtQLVVR2U9rFeJOsi9ZS8hKXf8dEFgv32uVXAJvM1Ff
+	Sz8cuTBINfzw1uNBFM2K7m/bTR0635/UA//eJryj+BYDJCVhcrNuPVBALozOPCdy0Y2wHHAO5ao
+	kpc3JuYM4TsfhbOry0Z3LlKfCu2PjVQmLWhmdjxVfT3LfoU10Mi33Wjx1uegyI/lbhGFCLk8gKE
+	EkIVC8SdR3xQ1DOw6enY950Igsde2KCCDOlRvXeR2mFgLw3r+PV/kYbY1VkKXpQ4IrSnylyEIf/
+	gVIUfYRg2R25FKO7sJyQB1gTPoU33GLIDSJCChVmZFAYmaccVe65sxmMu3MGaCVXsEGDLQb61qM
+	g/0w3LZYH7Er6Gkv/DJlufVBndBZM1t6Y09by2smtx7a6XxAkyDk1EZv5CgcaV779iA45aUq/Jh
+	oO7/sw4IQAxmVS5V6r3sfSL54NeIDk5ksMn1pFFtWKOu5OnDBO/HqoOzS7Q/xaBWPAARB++MtN6
+	JEuS62aafcEow2DiiUGMXRuNL8tEfDW01omLaBVSM2YWg4um61q6UnuryJZGWrzh17Gcty68PP3
+	xCA==
+X-Received: by 2002:a05:622a:1aa8:b0:560:6bdb:193b with SMTP id d75a77b69052e-5608f46fd3cmr50178471cf.56.1797960066383;
+        Tue, 22 Dec 2026 09:21:06 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-9545394e5dfsm498484385a.4.2026.12.22.09.21.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 09:21:05 -0800 (PST)
+Message-ID: <a6b3e834-63f3-4bc7-ae89-c3be8db4f00a@gmail.com>
+Date: Tue, 22 Dec 2026 09:21:01 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,140 +93,363 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-qcom_xpcs_nord_emac-v2-2-8c0578d96f8a@oss.qualcomm.com>
-References: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
-In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Serge Semin <fancer.lancer@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
-        Heiner Kallweit <hkallweit1@gmail.com>,
-        Russell King <linux@armlinux.org.uk>,
-        Richard Cochran <richardcochran@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
-        Jose Abreu <joabreu@synopsys.com>,
-        Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-        Eric Dumazet <edumazet@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
-        Eric Dumazet <edumazet@kernel.org>
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
-        Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>,
-        linux-rockchip@lists.infradead.org,
-        bcm-kernel-feedback-list@broadcom.com,
-        Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797960026; l=2609;
- i=mohd.anwar@oss.qualcomm.com; s=20250907; h=from:subject:message-id;
- bh=DInQwjmVVMjQnu3fYR9HkqTLUIHfs/4tUdsNIZ/1nUY=;
- b=KATOKLrvFIYwwXGqgUJ/0cI9H9amzN3l0k9NAG4HkywjDAvvgUf+/NqS93WUEgGDfIvKOgYnX
- heO58hXxlMFDWu7CZ2b/716GESUs0FILdGDNWGvXlGxUN6kDif+4GYR
-X-Developer-Key: i=mohd.anwar@oss.qualcomm.com; a=ed25519;
- pk=7JNY72mz7r6hQstsamPYlUbLhQ5+W64pY4LgfSh9DJU=
-X-Proofpoint-ORIG-GUID: q-5-OTcjrmM7H-72IilcpWKHamHphZqj
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA1MSBTYWx0ZWRfXytzhH+WBt5bl
- DnyBs0i6EZ0+MeTlCip+0W88bjY2ML0/rg6kZDmvbYnZZH5vm+qZV3TEIuWFA+BTEdSF7Slu0Ny
- oKqYe6b9Z6wWW3189hHYGZVtXcBgWoM=
-X-Proofpoint-GUID: q-5-OTcjrmM7H-72IilcpWKHamHphZqj
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA1MSBTYWx0ZWRfX9pl/4ga9CmF/
- K7uGOMuDPwwJ8/HMfCcuZyIj4Vz7RaPkgPdQzrMefFWiElmNdrFKtqjMYOlkc01WG5eltrswkRA
- sCzFtRV7kzN9leVeHnowsvISK/0i1byXFlvH1KOfVj1IeutrXaIlE2wSa5Rl6NArOwlfK70hsIy
- sHmo8YxtgJ+JUU+2+L7lSAdOJjooG9QAcnepqZLVbTlX2yAL2SDbBIJHyzEk8llX9nr27QqyBMn
- TSPrH3pVCDMN2gXhJ8awKhAhF9peZ23pzn9782mdAPnqfLA45WFXfdYXSt73DXrhqI2Jhc6i4Hb
- EqFS1EF2WS7naD4D/5v9UvFrre6aH8+4xa8cKT2oSG86GsiPvdcYhe+iHW0BL7YlNgiG+jxJHG2
- fTliT2bYTA40Z2tdL0QCc1mJ9zS9xQDp4AKGeKvYVi3bl0jpdqIUN3HWbrE2PykP4ZRQz26v3/l
- gX3nuwbk0uP0cagUwJQ==
-X-Authority-Analysis: v=2.4 cv=CLu/zhrD c=1 sm=1 tr=0 ts=6b2ab17a cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=W_hVwo6RvvueX7s0cYsA:9 a=QEXdDO2ut3YA:10
- a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_05,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 impostorscore=0 malwarescore=0 suspectscore=0 spamscore=0
- phishscore=0 adultscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220051
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v7 09/10] net: au1000: keep the MAC stopped until the
+ PHY link is ready
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ shaojijie@huawei.com, runyu.xiao@seu.edu.cn, mmyangfl@gmail.com,
+ hvr@gnu.org, danny.kukawka@bisect.de, mugunthanvnm@ti.com,
+ sebastian.hesselbarth@gmail.com, linux-kernel@vger.kernel.org,
+ manuel.lauss@gmail.com
+References: <20261215040455.33732-10-f.fainelli@gmail.com>
+ <179753432981.3147.4646278788598639214@kernel.org>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <f.fainelli@gmail.com>
+In-Reply-To: <179753432981.3147.4646278788598639214@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-A PCS on the host side of an external PHY has no visibility of, or
-restriction on, the PHY's line-side media. Phylink already limits link
-modes by the host interface and MAC capabilities after pcs_validate(),
-so a media list in such an entry only encodes a particular board's PHY.
-Allow compatibility entries to omit the supported media-mode array.
+On 12/17/26 11:05, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 2 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] net: phy: unpaired second phy_suspend() on error in
+>    phy_init_hw_and_resume()
+> - [Medium] net: au1000: au1000_suspend() aborts system suspend on -EBUSY
+>    from phy_suspend()
+> - [Low] The subject "net: au1000: keep the MAC stopped until the PHY link
+>    is ready" names a MAC/PHY ordering fix in one driver.
+> 
+> --
+> 
+> net: au1000: keep the MAC stopped until the PHY link is ready
+> 
+> This commit changes au1000 open and resume so the PHY is initialized and
+> resumed before the MAC is set up. MAC RX/TX stays disabled until the
+> link-up callback runs. The commit also adds system sleep callbacks to the
+> driver, marks every PHY on the bus as mac_managed_pm, and adds a new
+> exported phylib helper, phy_init_hw_and_resume().
+> 
+>> net: au1000: keep the MAC stopped until the PHY link is ready
+> 
+> [Severity: Low]
+> This isn't a bug, but could this be split into several patches?
+> 
+> The subject only describes a MAC/PHY ordering change in au1000. The commit
+> carries a Fixes: tag, and it also includes:
+> 
+> - a new phylib core export, phy_init_hw_and_resume(), added to
+>    drivers/net/phy/phy_device.c with EXPORT_SYMBOL_GPL and declared in
+>    include/linux/phy.h. It changes how phydev->suspended is handled after
+>    a failed reset or resume.
+> 
+> - new system sleep support in a driver that had none before. This covers
+>    au1000_suspend(), au1000_resume(), au1000_pm_ops with
+>    pm_sleep_ptr(&au1000_pm_ops), and the detach and IRQ masking logic
+>    driven by the new pm_suspended and irq_suspended fields.
+> 
+> - a probe-time loop in au1000_probe() that turns off phylib MDIO bus PM
+>    for every PHY on the bus, including PHYs that are never attached:
+> 
+> 	mdiobus_for_each_phy(aup->mii_bus, phydev)
+> 		phydev->mac_managed_pm = true;
+> 
+> The body describes each of these. Still, phylib reviewers who filter on
+> a "net: phy:" prefix could miss the new helper. Stable backports would
+> also take all of this in as a single fix.
+> 
+> Would it make sense to send phy_init_hw_and_resume() as its own
+> "net: phy:" patch ahead of the driver change? The suspend/resume support
+> could either go in its own patch or be mentioned in the subject.
 
-Terminate compatibility lookup and interface enumeration on
-PHY_INTERFACE_MODE_NA instead of the supported pointer so an entry
-without a media table remains discoverable. Return success from PCS
-validation without changing the supplied mask when that table is absent.
+Yes. I've split v7 patch 9 into three patches in v8.
 
-Existing entries, where the XPCS faces the medium, retain their media
-arrays, preserving validation and advertisement behavior.
+       09/12 net: phy: add helpers for MAC-managed PHY power transitions
+       10/12 net: au1000: keep the MAC stopped until the PHY link is ready
+       11/12 net: au1000: stop the MAC before PHY suspend during system 
+sleep
 
-Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
----
-I would love to have some feedback on this. As I understand it, the PCS
-should not have to always add a media compatiblity list. Especially in
-this case where its a MAC-side PCS and has no visibility of the
-physical media used in the link to the external PHY.
----
- drivers/net/pcs/pcs-xpcs.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+The MAC ordering commit now explicitly names the companion patch "net: 
+phy: smsc: wait for LAN83C183 power-down recovery".
 
-diff --git a/drivers/net/pcs/pcs-xpcs.c b/drivers/net/pcs/pcs-xpcs.c
-index dfdbde37538d..34307fe689a7 100644
---- a/drivers/net/pcs/pcs-xpcs.c
-+++ b/drivers/net/pcs/pcs-xpcs.c
-@@ -173,7 +173,8 @@ xpcs_find_compat(struct dw_xpcs *xpcs, phy_interface_t interface)
- 	if (!test_bit(interface, xpcs->pcs.supported_interfaces))
- 		return NULL;
- 
--	for (compat = xpcs->desc->compat; compat->supported; compat++)
-+	for (compat = xpcs->desc->compat;
-+	     compat->interface != PHY_INTERFACE_MODE_NA; compat++)
- 		if (compat->interface == interface)
- 			return compat;
- 
-@@ -659,6 +660,12 @@ static int xpcs_validate(struct phylink_pcs *pcs, unsigned long *supported,
- 	if (!compat)
- 		return -EINVAL;
- 
-+	/* No additional PCS media restrictions; phylink applies the
-+	 * interface and MAC capability limits.
-+	 */
-+	if (!compat->supported)
-+		return 0;
-+
- 	/* Populate the supported link modes for this PHY interface type.
- 	 * FIXME: what about the port modes and autoneg bit? This masks
- 	 * all those away.
-@@ -702,7 +709,8 @@ static void xpcs_get_interfaces(struct dw_xpcs *xpcs, unsigned long *interfaces)
- {
- 	const struct dw_xpcs_compat *compat;
- 
--	for (compat = xpcs->desc->compat; compat->supported; compat++)
-+	for (compat = xpcs->desc->compat;
-+	     compat->interface != PHY_INTERFACE_MODE_NA; compat++)
- 		__set_bit(compat->interface, interfaces);
- }
- 
+All 43 host PM tests pass under ASan and UBSan. The failure and WoL 
+cases used simulated PHY callbacks. I did not test RTL8211F hardware.
 
+> 
+>> Fixing the reproduced hang requires both the
+>> LAN83C183 recovery delay and the MAC/PHY ordering in this patch.
+> 
+> This sentence doesn't name the commit that adds the recovery delay. Could
+> it reference "net: phy: smsc: wait for LAN83C183 power-down recovery"
+> directly?
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+>> --- a/drivers/net/phy/phy_device.c
+>> +++ b/drivers/net/phy/phy_device.c
+>> @@ -2141,6 +2141,42 @@ int phy_resume(struct phy_device *phydev)
+>>   }
+>>   EXPORT_SYMBOL(phy_resume);
+>>   
+>> +/**
+>> + * phy_init_hw_and_resume - initialize and resume a stopped PHY
+>> + * @phydev: PHY device to bring up
+>> + *
+>> + * The caller must serialize this with other power transitions and keep
+>> + * the PHY state machine stopped. On failure, try to suspend the PHY again
+>> + * before the caller removes access to the MDIO bus.
+>> + *
+>> + * Return: Zero on success or the original setup error.
+>> + */
+>> +int phy_init_hw_and_resume(struct phy_device *phydev)
+>> +{
+>> +	int ret, err;
+>> +
+>> +	ret = phy_init_hw(phydev);
+>> +
+>> +	mutex_lock(&phydev->lock);
+>> +	if (!ret)
+>> +		ret = __phy_resume(phydev);
+>> +	/* Even a failed reset or resume may have powered up the PHY. */
+>> +	if (ret)
+>> +		phydev->suspended = false;
+>> +	mutex_unlock(&phydev->lock);
+>> +
+>> +	if (ret) {
+>> +		/* Checking WoL in phy_suspend() can take phydev->lock. */
+>> +		err = phy_suspend(phydev);
+>> +		if (err)
+>> +			phydev_warn(phydev, "failed to suspend after setup error: %d\n",
+>> +				    err);
+>> +	}
+>> +
+>> +	return ret;
+>> +}
+>> +EXPORT_SYMBOL_GPL(phy_init_hw_and_resume);
+>> +
+>>   /**
+>>    * phy_reset_after_clk_enable - perform a PHY reset if needed
+>>    * @phydev: target phy_device struct
+> 
+> [Severity: Medium]
+> Can this call phydrv->suspend() twice in a row without a resume in
+> between?
+
+Yes. With a suspended PHY, no soft_reset callback and a failing 
+config_init(), I reproduced two suspend calls and zero resume calls in a 
+host harness. V7 cleared phydev->suspended even though it never reached 
+__phy_resume().
+
+V8 preserves the state left by phy_init_hw() on error. If the PHY is 
+still suspended, cleanup skips the driver callback. If a reset has 
+cleared the flag, cleanup can still power the PHY down. This also covers 
+genphy_soft_reset() clearing the flag before reset polling times out.
+
+The helper now clears the flag itself only if __phy_resume() was called 
+and failed, since the callback may already have powered up the PHY. 
+Cleanup runs after dropping phydev->lock and preserves the original 
+setup error.
+
+> 
+> If the PHY was suspended on close or system suspend,
+> phydev->suspended is true on entry. Now suppose phy_init_hw() fails
+> before any reset runs. One example is a driver with no soft_reset
+> callback whose config_init(), phy_scan_fixups() or config_intr()
+> returns an error.
+> 
+> In that case __phy_resume() is skipped and phydrv->resume() never
+> runs. This path still clears phydev->suspended, so the following
+> phy_suspend() gets past its suspended guard and calls
+> phydrv->suspend() a second time.
+> 
+> au1000 itself only sees the LAN83C183, but phy_init_hw_and_resume()
+> is exported as a generic phylib helper. Some PHY drivers expect
+> suspend and resume to be paired. RTL8211F has no soft_reset, and
+> rtl821x_suspend() calls clk_disable_unprepare(priv->clk) on every
+> successful suspend. A second suspend without rtl821x_resume() in
+> between would unbalance the clock enable and prepare counts and
+> trigger clock framework warnings.
+> 
+> phy_init_hw() already clears phydev->suspended after a successful
+> soft_reset. Could the forced clear here be limited to the cases where
+> a reset or __phy_resume() was actually attempted? A failure before
+> either of them would then leave phy_suspend() as a no-op.
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
+>> --- a/drivers/net/ethernet/amd/au1000_eth.c
+>> +++ b/drivers/net/ethernet/amd/au1000_eth.c
+>> @@ -947,31 +988,105 @@ static int au1000_open(struct net_device *dev)
+>>   	return 0;
+>>   }
+>>   
+>> -static int au1000_close(struct net_device *dev)
+>> +/* The IRQ and TX queue must be quiescent before resetting the rings. */
+>> +static void au1000_stop(struct net_device *dev)
+>>   {
+>> +	struct au1000_private *aup = netdev_priv(dev);
+>>   	unsigned long flags;
+>> -	struct au1000_private *const aup = netdev_priv(dev);
+>> +	bool wait;
+>>   
+>> -	netif_dbg(aup, drv, dev, "close: dev=%p\n", dev);
+>> +	/* phy_stop() need not deliver a link-down callback. */
+>> +	spin_lock_irqsave(&aup->lock, flags);
+>> +	wait = aup->mac_enabled && au1000_disable_rx_tx(dev);
+>> +	spin_unlock_irqrestore(&aup->lock, flags);
+>> +	if (wait)
+>> +		usleep_range(10000, 11000);
+>>   
+>>   	if (dev->phydev)
+>>   		phy_stop(dev->phydev);
+>> +	au1000_reset_mac(dev);
+>> +}
+>>   
+>> -	spin_lock_irqsave(&aup->lock, flags);
+>> -
+>> -	au1000_reset_mac_unlocked(dev);
+>> -
+>> -	/* stop the device */
+>> -	netif_stop_queue(dev);
+>> +static int au1000_close(struct net_device *dev)
+>> +{
+>> +	struct au1000_private *aup = netdev_priv(dev);
+>>   
+>> -	spin_unlock_irqrestore(&aup->lock, flags);
+>> +	netif_dbg(aup, drv, dev, "close: dev=%p\n", dev);
+>>   
+>> -	/* disable the interrupt */
+>>   	free_irq(dev->irq, dev);
+>> +	if (!aup->irq_suspended) {
+>> +		netif_stop_queue(dev);
+>> +		au1000_stop(dev);
+>> +	} else {
+>> +		/* Stay detached during sleep, but allow ifup after a failed resume. */
+>> +		aup->irq_suspended = false;
+>> +		if (!aup->pm_suspended)
+>> +			netif_device_attach(dev);
+>> +	}
+>>   
+>>   	return 0;
+>>   }
+>>   
+>> +static int au1000_suspend(struct device *device)
+>> +{
+>> +	struct net_device *dev = dev_get_drvdata(device);
+>> +	struct au1000_private *aup = netdev_priv(dev);
+>> +	int ret = 0;
+>> +
+>> +	rtnl_lock();
+>> +	if (netif_running(dev) && !aup->irq_suspended) {
+>> +		netif_device_detach(dev);
+>> +		/* Drain TX after the last IRQ that could wake the queue. */
+>> +		disable_irq(dev->irq);
+>> +		aup->irq_suspended = true;
+>> +		netif_tx_disable(dev);
+>> +		au1000_stop(dev);
+>> +	} else {
+>> +		/* Down or still stopped after a failed resume. */
+>> +		if (dev->phydev)
+>> +			ret = phy_suspend(dev->phydev);
+>> +		au1000_reset_mac(dev);
+>> +		if (ret)
+>> +			goto out;
+>> +
+>> +		/* Block opens until resume, including on a PHY-less MAC. */
+>> +		netif_device_detach(dev);
+>> +	}
+>> +	aup->pm_suspended = true;
+>> +out:
+>> +	rtnl_unlock();
+>> +	return ret;
+>> +}
+>> +
+>> +static int au1000_resume(struct device *device)
+>> +{
+>> +	struct net_device *dev = dev_get_drvdata(device);
+>> +	struct au1000_private *aup = netdev_priv(dev);
+>> +	int ret = 0;
+>> +
+>> +	rtnl_lock();
+>> +	aup->pm_suspended = false;
+>> +
+>> +	/* A close during sleep may have freed the IRQ. */
+>> +	if (aup->irq_suspended) {
+>> +		ret = au1000_start(dev);
+>> +		if (ret)
+>> +			goto out;
+>> +
+>> +		enable_irq(dev->irq);
+>> +		aup->irq_suspended = false;
+>> +		if (dev->phydev)
+>> +			phy_start(dev->phydev);
+>> +	}
+>> +
+>> +	netif_device_attach(dev);
+>> +out:
+>> +	rtnl_unlock();
+>> +	return ret;
+>> +}
+>> +
+>> +static DEFINE_SIMPLE_DEV_PM_OPS(au1000_pm_ops, au1000_suspend, au1000_resume);
+>> +
+>>   /*
+>>    * Au1000 transmit routine.
+>>    */
+> 
+> [Severity: Medium]
+> Does this abort system suspend when the PHY reports WoL?
+
+Yes. I reproduced -EBUSY with the interface down and on a subsequent 
+suspend after a failed resume.
+
+V8 adds phy_suspend_for_pm() so phylib can return success at the point 
+where it decides to keep the PHY awake for WoL. This lets au1000 gate 
+the MAC clock, detach the netdev and complete suspend.
+
+A blanket exception for -EBUSY in the MAC driver would also hide real 
+driver errors. In particular, a PHY_ALWAYS_CALL_SUSPEND driver stillgets 
+its callback and any error it returns is propagated. Existing callers of 
+phy_suspend() retain the original behavior.
+
+
+> 
+> phy_suspend() returns -EBUSY when phydev->wol_enabled ends up true and
+> the driver does not set PHY_ALWAYS_CALL_SUSPEND. The flag comes from
+> phy_may_wakeup() or netdev->ethtool->wol_enabled. A PHY driver whose
+> get_wol() reports WoL as enabled, for example from strap or bootloader
+> settings, is enough to set it. That -EBUSY is the normal signal that
+> the PHY has to stay powered, not a failure.
+> 
+> In the running branch the same condition is harmless. au1000_stop()
+> calls phy_stop(), and _phy_state_machine_post_work() ignores the
+> return value of phy_suspend().
+> 
+> This branch handles an interface that is down or still stopped after
+> a failed resume. Here the -EBUSY is returned from the dev_pm_ops
+> suspend callback, so the PM core aborts the whole system suspend.
+> netif_device_detach() and pm_suspended = true are skipped as well,
+> even though au1000_reset_mac() has already gated the MAC.
+> 
+> mac_managed_pm now keeps the MDIO bus PM path from handling the PHY.
+> Given that, should -EBUSY here be treated as the PHY staying awake for
+> WoL and let suspend continue? Or is there a reason a down interface
+> must fail suspend in that case?
+> 
+
+pw-bot: cr
 -- 
-2.34.1
-
+Florian
