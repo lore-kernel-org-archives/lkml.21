@@ -1,90 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797908528;
-	b=qNucJp1NyoQHJmYdBT0FSbNdj+B09yKTrDD0wsckMK3hNQqzEQk14/If1hPPJ0PU24lb
-	 djWIyWhrg+6OsNfR/nezBbQLWJrdfZvX2QJr5WcwpUSrJ2fByZq/BvMRksJwWgrlGd/1r
-	 O6prSJjw9JJG47k9KJpOnjHWz0AN0JskDfMA0HkDRaBhC2uQnWPFzGm8boKnD8RrroJjF
-	 HLN377DLiP+RgK17DNNWNcfVc5/pC+mDkhdyrGAyQyIm5OaPL35w7PL3xUaQCHqfG+RRc
-	 rZX2K3Y7YFzUv+slW0+eLFtOEeR5e8RLeHRD947PgtwJwp5jyLvVxUIrGqPun4gqzbQ==
+	t=1797908579;
+	b=WV17P7zu0f26yQe7rCvKUisA8muDbDu28l6vBsuUmXQvCixUrvzZhoK4oRFD7Hg7i81N
+	 RyCKzwiVIRGGt4cHx2ZLoPVOvVXt1KKCerSev/MITILdvL9AKziD5B1iO+ebYpQyz+U2P
+	 DXbFCjPqG27nL7mS9+xQCS9PQCX0Jg+EuxK7kzaTGGQ8Brhz5RXJEp5lKUp/pPPtYqGgS
+	 CH6r3Yj6XLlbRstPFjs3zO1rBa6Me+1Ibv8bMX+uulUXB0M9yneQCWw9N79geenugI9sK
+	 miZvurjAml22IEGlbG8U8lYqIht1Jwd/AXexM+Ir7nH90EOxmN994rMI3HSe7u06Ecg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797908528;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797908579;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=E7+Tdj4yzaTtQhQyjYzgRIWTusiyuZmAGkPm+2xbalc=;
-	b=pcJbUz3D/3R+K/7Bwh+3F9+IIoRXAuJzEjlEsI/UdncCZ6tEnGXY60ftNOtfsePVDurX
-	 us/745pbznr2eAadj1ukdZlkT2w77kOTIzd7aR14tKyxsBEziEQaWiHmcz6NH6SvzX5qv
-	 fyqHT8XUDAzcdPh0RJjx+msQhMyysyMhe9oXLuhWpliCHG1evOgDvnshrRoX0tV/8cR1u
-	 57x7lQ8dgkTDkyhS/dDar+m2cXMhn3EGgO9cqEPoUb96oznbCHXUyk2gCrzjO/1srUHxE
-	 skrDbL+oA2jpVUjLv9tNivNMKGWuN5ew1XI99acUPPaw1h6YnJVQA6c7+SKCRvbBqPg==
+	bh=dcemvIzBmf05qhwlL5XBujQYgoZoIyL2CAIRuIHBBEM=;
+	b=EvR0RGFihxca35OLLOa8LbwaybpAWCoCtlyn55JsPCyqaiGu2PZ/DEYvtwYVZNqDUnyL
+	 uFEBc34BwAbsHtEUq5Yv7Fb5LQD9rgQVCNZeZOejAo6IMr3nKkNwOwgowEIywziEfvVEK
+	 xqSQbLeoicTk9jtsciIaa16mqnMZGBHOLp+Y2x8KoDTQr+rVPszulMpHaeynDF+0krYyJ
+	 jOWzA2vRODPFeQLeWOq8ijSWfKBlVM/87z1boMwhnHCKp7Jm/kMSQi6PIddkslpSf3ZAW
+	 BJCPg7CX2S+CDxHdt02M/5l90kItNq8DbBEglXh9/RMHaVAMGKL4Q7W1qi4xF+bLQhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fVyJhImy;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	dmarc=pass header.from=presceralabs.ai;
+	spf=pass smtp.mailfrom=presceralabs.ai;
+	dkim=pass header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=SyLNGJTV;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9082606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:02:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9082606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A1B7606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:02:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A1B7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=presceralabs.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=presceralabs.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fVyJhImy
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-95270c9b52eso28086285a.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:02:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=SyLNGJTV
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce1bc747a59so268719a12.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:02:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797908527; x=1798513327; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=E7+Tdj4yzaTtQhQyjYzgRIWTusiyuZmAGkPm+2xbalc=;
-        b=fVyJhImy8boMIQLkP3Leq/UiChmq25zdB+sC9y//lYMKA6uGdIWtR7AdmVprqQgyJP
-         WiOk+sJOBbgeKkM8gsS+ei1rXTZDRRLDnOl/+LrSLHbwDdTuNa0GxdaF3Bzfwczt99vi
-         aVbD2ACo9JwYHhR9OX2FSS5HU3XnigvZKjucHAI+SXSS3YffKfJmK9hpjG/GWMdhwAK7
-         5JgGobOFUCL6ilwpYUMN+oXdL1A6D98CvMUPPhB/jxoLodCP+gmSc3/0CAA9Qqaew025
-         S27RJOOzG4kjRI5cxDFDEDWIrsHjiWJWiWrXQJtqlCCMFU+OCoXjD9g6SwTzc8oY81uL
-         qHBA==
+        d=presceralabs.ai; s=google; t=1797908579; x=1798513379; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dcemvIzBmf05qhwlL5XBujQYgoZoIyL2CAIRuIHBBEM=;
+        b=SyLNGJTVSC9lhlylrrzUcWdwhfmsAXlJuvzjiVZ5f65shrnTPePXlRA1sv9G31mtGf
+         AGQPWtS2EDr3G320UySlEpU89PvkDuQJUmw0uuJJCv0hLmRnVFb0Hj7eqn6WCtVuGoJL
+         XZQdPUFLamM+xkBHGnaRMM0LWBwntQSsbuH2x4/TN5d5o20oQYHb4v2I8W2+NjWWnpIo
+         GubdmkifBRBt2uN2bNjPYMJ30Hz80n+r1pxXkNwNVAMytVHGWwrQrIHQHMOvVSE1mDug
+         vYnPm2nbzM21ZHZlXU0NsWEN9N2nUBAxsw0dxqH/g5yPmlU1pr3Orj7g3hWAoB5sNZi+
+         rglg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797908527; x=1798513327;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797908579; x=1798513379;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=E7+Tdj4yzaTtQhQyjYzgRIWTusiyuZmAGkPm+2xbalc=;
-        b=HP6OicMnlubM+KzjGT5JohrhgOcCRd/fUFCmGVDZTElB0Hd9RUEVokY9P/4um43Pd+
-         H02mG440OwctChniG1HLUStBctu80SHyBmlnmXfbYt7TeWrXQMFHhcs546SCgvD3+s8s
-         76t0vceaEITwXikRsby8F5j+xbQuiVm009tpXrf86u0wrv8BU6jg9/Q/my+UWIyfqkKD
-         iV1prTuL8bPi03iMtnnlwZnobRC0env20F8ErWIQOwge1/5QPc7797LYIvcsSzQC7j3c
-         bCc7TWsRjwKC9G4XClvC5tI1VxZaYf1yWDyIbDb5kbKH++jOvkyeZZl3CxkhoG6XvnaK
-         lE7A==
-X-Forwarded-Encrypted: i=1; AL+hErH2oqlIk5J0DQpnn9okuQbV764iZ1lbdEXQTPc99PN0C216SZzFkEUn2wmnqGiRt6oFABjh3ry+bLddTlE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXgbdUhL13kRTgK8PFS0sKOGkqJbwUXOj4tlOTkDIf+p30GwHx
-	5j0ZHLUSdOlySBZ7cr7SN9kS8U6tN3OZdOROPui+q+5ZJMkfW4qhNC0w
-X-Gm-Gg: AZFdTZcQN9Zyw1RGwk3JrlnI8LqZkBpGRrNnUBI9JbkVgPCDlzPKPl6zakwbJxRNeVq
-	xoOKThdvewZBGTLryVjBucu1W83WS6rsi+Z6QIMnuYg9gON13JhF7F+VVJsdf8n2eA7q4ITRi2r
-	7mjll+v+mVmL8KTrDMG5w5yfbi5joMEmVbAcKTnEznSbkZdf1/35RUh+rbe8sPdoXbZs7CnqnSU
-	8AXNHf7P1QVxLkd9WvpRvSRrXkzki0IlZLrjbaKjb5sjS8GtKrZ86tzpzBNvpzvgm6jBa9dGptp
-	HGSPTujcoBKDxNLjg6gQ97iqZuqW3PNOyNgrGa7dIZr2n93c2zbrNAmZ4DNwO3twZvxNgPkBZkV
-	QMXuAIraBBiebMO9ScjyJkM+030JiCaGMvO5My5KxXod9DFjvOzNb1I5R8aAdpITlB51i8CdFfp
-	8yX0mg2PGQfzr+SVHhw5cGx9ffhP7V9Kn11cucjwq35i3gT+JpXFSyKntFe1viTdrnByIGJfC9z
-	nzGJYOO+jtEilmTXuKp2rYDAjEl6EwhUogzFmsXjAGSbgSyujC9U6qK1Qx0ggT6gQxOOzUya209
-	N53NFvx1UYlOm/u4zvuZl+DgclyQ57mNwHfFRyx+xG8jrUcynPwlwYDyoDEBEWUc2F+JHUYpGY+
-	avIHiYRsCBSdeOXD18Nv+cv20MD7+Q3Qoq6v1+Gi6KNH3+22C8kiVEc3AEPzxzM7xpqt6bb7Evw
-	==
-X-Received: by 2002:a05:620a:7301:20b0:94a:10ce:64b4 with SMTP id af79cd13be357-95627c1ed59mr77162885a.7.1797908526599;
-        Mon, 21 Dec 2026 19:02:06 -0800 (PST)
-Received: from ?IPV6:2600:4040:5abf:f200::9dd? ([2600:4040:5abf:f200::9dd])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92493a954bdsm29502016d6.23.2026.12.21.19.02.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 19:02:06 -0800 (PST)
-Message-ID: <c76f866e-aae3-4e17-900b-528ae0cccf19@gmail.com>
-Date: Mon, 21 Dec 2026 22:02:05 -0500
+        bh=dcemvIzBmf05qhwlL5XBujQYgoZoIyL2CAIRuIHBBEM=;
+        b=SIY0Ww20ahCN+uAwU6TGQyMQtzll7Eb0f08MYCjrs87BfPKlt3+rkURBvQqbMz1gyz
+         WGb9JTFFR2/06+m4dafYK/YnRHH1oWRSIDvnjwVSXeoGs98DLuR0/XRumGnLXbETVGvi
+         DtOKTxVLgh7EhuBDEgq9d3S1DljD7M4qTLm7e45GXRzTjo2EkpdPj5W2/LWbACBxltfE
+         PWbO7a3QLdsmpbep8o2vZisE2dPT6ohQukRsUuv+SpLV2SIOEllmLgIMJYdDb8sV+v5L
+         gsp+JL6g3oMmHSgvIbM8aYXUlGAvMRTn+bzB2DJ96bPL6v62D+qHphTjuaDlZ++n+O1Y
+         /lBA==
+X-Forwarded-Encrypted: i=1; AL+hErGKR/REI8fJiyxA06JklK6077RNRuQgmD+XbZdhDP14r83lSEBaNtt6uo6+mLCIK44IpJlb4X7JHD1sYwE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFruiP6U8rUKwx2ue4b58Oncq87oldlOdt69L01DwYG776/sT6S
+	3GEeUbOCopSJiurcuRCvf+VTloqOTFddM7d/zBIeWIz3BFQiwKHioUWfi3wfXTwQVdfO
+X-Gm-Gg: AZFdTZdRz5x67KKmz3+0QY8aD4NcJmd4IZinMd2vQQGWr/hXZAgBYcT72h32sG1Oj4U
+	VLRdrjSsk+RhQyJvayySHI2Tyz0qxir3tX8ScxudxMsiw2rRG/bX65H9pfDB4y9lC60oVQAVyuJ
+	dmeBQ3KfAI6A3yXOVqIYsJ3Qa04Ff6D2r4NuFRBk/5q7Kwm1SdSgRee28WlXxy1RMPZNgcjnECq
+	0mCwlZPj4xb7TbdU3ql+uBbkDBks/LAd7zcQ7Df/Hz9YSdzLzzqSBt2Yzt8uhqlsKsQJJTwI5ya
+	i+8EhXBS6M3DjsWR1hPXytKx7m5JjvZ1d5BbHUe4ztaxt6lm8WAnBbQ7U4r/2EOouaZY/k0Jru/
+	FuuAa/4Qizy6xsa8ppgSUYzyOTP+Vc6cBXjUOUTAkKvaaDQgc95Hl8jYwi48xu7vETHdREeUkq6
+	7hLfIWrHMmNjF+LYLEuQVOxOxdKzJKgUAovH3QDPvo5CxaTJuK/lD+04aG3qpabCRuJgTJlgRjX
+	GCglShYIXo8lRYNd+lwIKY1MCN+Y+XdqM4gE+sEa0erDgtewESFw0CvDlullWIKWtLIUgF8G6ER
+	1yfVoW6xmQlJptSwv0RTuH1GgrISiCcHt1KJ8BlpAG78nAg=
+X-Received: by 2002:a05:6a21:4eb2:b0:42e:cbae:8569 with SMTP id adf61e73a8af0-430ddd0b834mr747954637.53.1797908578670;
+        Mon, 21 Dec 2026 19:02:58 -0800 (PST)
+Received: from sparc01 ([106.51.126.61])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d1535a5sm7016595a12.18.2026.12.21.19.02.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 19:02:58 -0800 (PST)
+From: Piyus Kedia <piyus@presceralabs.ai>
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	netdev@vger.kernel.org
+Cc: Simon Horman <horms@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>,
+	Sabrina Dubroca <sd@queasysnail.net>
+Subject: [PATCH net v2] net: fix KASAN out-of-bounds read of alloc_skb_for_msg() headers
+Date: Tue, 22 Dec 2026 03:02:52 +0000
+Message-ID: <20261222030252.588102-1-piyus@presceralabs.ai>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,57 +101,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] arm64: dts: qcom: Add Surface Pro 11 5G (LCD and
- OLED)
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Dale Whinham <daleyo@gmail.com>,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261207-sp11-5g-dt-v1-0-d42a76be08b5@gmail.com>
- <20261207-sp11-5g-dt-v1-2-d42a76be08b5@gmail.com>
- <20261221-petite-icy-ibis-dd0e9e@quoll>
-Content-Language: en-US
-From: Haipeng Lin <jimmie.lin@gmail.com>
-In-Reply-To: <20261221-petite-icy-ibis-dd0e9e@quoll>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/21/26 5:23 AM, Krzysztof Kozlowski wrote:
-> On Mon, Dec 07, 2026 at 08:33:01PM -0500, Haipeng Lin wrote:
->> diff --git a/arch/arm64/boot/dts/qcom/x1e80100-microsoft-denali-oled-5g.dts b/arch/arm64/boot/dts/qcom/x1e80100-microsoft-denali-oled-5g.dts
->> new file mode 100644
->> index 000000000000..dd34e7abf320
->> --- /dev/null
->> +++ b/arch/arm64/boot/dts/qcom/x1e80100-microsoft-denali-oled-5g.dts
->> @@ -0,0 +1,13 @@
->> +// SPDX-License-Identifier: BSD-3-Clause
->> +/*
->> + * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
->> + */
->> +
->> +#include "x1e80100-microsoft-denali-oled.dts"
->> +#include "x1-microsoft-denali-5g.dtsi"
-> 
-> I don't think this is manageable - final DTS is consisting of completely
-> three independent paths: SoC DTSI, Denali DTSI and now this Denali 5G
-> DTSI. This should be still maximum two, especially that "Denali 5G" is
-> not a separate component, which would justify mapping hardware to DTSI.
-> 
-> Best regards,
-> Krzysztof
+When a stream message starts in an skb that has a frag_list, such as a
+TCP segment reassembled from IP fragments, strparser wraps that skb in
+a new empty one from alloc_skb_for_msg().  __copy_skb_header() gives
+the wrapper the header offsets of the first skb, but they are offsets
+from skb->head, and the wrapper's head does not hold those headers.
 
-Thank you for your feedback. v2 drops the x1-microsoft-denali-5g.dtsi
-and instead the modem regulator, pcie5 supplies, and pins are now
-described in x1-microsoft-denali.dtsi with status = "disabled";
-(for vreg_wwan explicitly in the denali dtsi, others inherited from SoC)
-and only enable in the 5G board files.
+espintcp then pulls the message into the wrapper and hands it to
+xfrm4_rcv_encap(), so the "IPv4 header" that xfrm finds there is
+stream data from the TCP peer.  It is used for the SA lookup, and when
+its ihl is larger than the room before skb->data, esp_input_done2()
+wraps the transport header and xfrm4_transport_input() calls memmove()
+with a length of -65476:
 
-Link to v2: 
-https://lore.kernel.org/lkml/20261221-sp11-5g-dt-v2-0-88a5dc3ecf74@gmail.com
+  BUG: KASAN: out-of-bounds in xfrm_input+0x3035/0x4090
+  Read of size 18446744073709486140 at addr ff1100004c414d10
+   xfrm4_transport_input (net/xfrm/xfrm_input.c:401)
+   xfrm_input (net/xfrm/xfrm_input.c:705)
+   xfrm4_rcv_encap (net/ipv4/xfrm4_protocol.c:84)
+   handle_esp (net/xfrm/espintcp.c:56)
+   strp_recv (net/strparser/strparser.c:301)
 
-Best,
-Haipeng
+A user in a user namespace can trigger this over loopback.  Without
+KASAN the memmove() overwrites the memory after the skb until it
+faults, and the machine goes down.
+
+Copy the first skb's headroom into the wrapper, so that the copied
+offsets lead to the same headers, and its mac_len, as __skb_clone()
+does; count the new head in the wrapper's truesize.  ESP-in-TCP
+messages that start in such an skb are then also decrypted with their
+real addresses; today they are dropped.
+
+Fix it here rather than in espintcp, which cannot tell the wrapper from
+strparser's usual clone of the first skb.  The other strparser users,
+KCM, sockmap and ovpn, do not read these headers; for them the copy is
+a small cost, paid only when a message starts in such an skb.
+
+This was found with syzkaller driven by an AI agent; the fix and this
+changelog were drafted with Claude Code and reviewed and tested by us.
+
+Fixes: e27cca96cd68 ("xfrm: add espintcp (RFC 8229)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@presceralabs.ai>
+---
+v2: copy mac_len too, which xfrm uses to rebuild the mac header, so IP-TFS
+needs no change; add to truesize instead of replacing it (Sashiko review).
+v1: https://lore.kernel.org/r/20261217093204.1095823-1-piyus@presceralabs.ai/
+
+Tested with KASAN on net/main 8092f60a2062: our fuzzer's program reported
+in 3 of 3 runs before and none of 6 after.  With v1, tunnel-mode and
+IP-TFS decap of such a message lost its Ethernet header, and IP-TFS
+wrote ETH_P_IP over the inner source address; v2 keeps both intact.
+Reproducer available on request.
+
+ net/core/skbuff.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 81d101efb8ce..17be88856a33 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -1642,19 +1642,28 @@ static struct sk_buff *__skb_clone(struct sk_buff *n, struct sk_buff *skb)
+  */
+ struct sk_buff *alloc_skb_for_msg(struct sk_buff *first)
+ {
++	unsigned int headroom = skb_headroom(first);
+ 	struct sk_buff *n;
+ 
+-	n = alloc_skb(0, GFP_ATOMIC);
++	n = alloc_skb(headroom, GFP_ATOMIC);
+ 	if (!n)
+ 		return NULL;
+ 
++	/* __copy_skb_header() copies the header offsets of @first, which
++	 * point into its headroom.  Copy the headroom as well, so that the
++	 * offsets still lead to its headers.
++	 */
++	skb_reserve(n, headroom);
++	memcpy(n->head, first->head, headroom);
++
+ 	n->len = first->len;
+ 	n->data_len = first->len;
+-	n->truesize = first->truesize;
++	n->truesize += first->truesize;
+ 
+ 	skb_shinfo(n)->frag_list = first;
+ 
+ 	__copy_skb_header(n, first);
++	n->mac_len = first->mac_len;
+ 	n->destructor = NULL;
+ 
+ 	return n;
+-- 
+2.53.0
+
