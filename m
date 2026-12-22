@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797908265;
-	b=MCvMp5UQGuVapB7aeNUserPbQbZfS0CWfjuBu30VtjOT5ag95KgTj6lnpJ8TgzCNEhSE
-	 oSZ5qfE0ejiOCcWUviaWHRfVuF5C51JKlQ9v9VlGmxC6Dhui5Z3Jbu2k7cvnS8KHZwaFC
-	 aqwdNqi+zGX0JMBbTK4meXMcFd+F7FjcjG+YwOs0wf7vCDR3jOXoSKtkBKRiuTy4lXj6y
-	 nhbZA7xHLkkm7urhA+W38sQd954iB/nEJHDOxa4VhhwplYuZ6sJRhrmNQZByQYGVzh9sv
-	 gKKYK3AYZK2sVlgBY0DUjB98C65qPrR1oUNQBmPTCOhbcOD08QOKCQVdxHJ5Jr0GTbw==
+	t=1797908270;
+	b=CFSVYFmryTskLF8E0HWEp6ZO5EkPRS5fSrUeF3iCfCaWg9V7jCui6Gds75lgnzfieHJL
+	 PsDHypOS/aO+OKe7Rj2dmmjPVbIWvwGklY/IYJ9ikiYQ7HiV4vhmcuYLyx2/vNZH8zsn0
+	 UCVQVjHXvyyC/sDWBl3MPRjrEZ6afhcX2rnUYNfIWLXke9W1bT+nW/kGlUhBIcn03QEVp
+	 NEWzvJWwp4vrNwuy3xZ2Ushpcr3JcIHldiueF/ra8UbLmDKbFDygLRxXE/witFBsnOGGY
+	 8Lo3X9PwV649eNHcCW48zrnWdV1sEl36fgXbmI3CtRI3ztlgPeh9zOVA0SP08oTNL4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797908265;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797908270;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
 	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=fF5FM7mG9+PkuuqkMlp1pFhjIAkRqV8TAGw4fIWsjxU=;
-	b=g9KcIN+A/TGSd3S9c6uhRNLwOO70Jhnz3FPWKRma8JvtoJ4j+Xx9TQtktDPFX0KmZ3NU
-	 2JoS2M+j72ixJdT1rNOjzrvImAUubcAIOnTwxz3RAFhGNR1c4O/P3g15WyXEn+HkH+efh
-	 RmV4d0iqp0UC7KFHfT5kSJj7ziB3TFf8aPIpQqA97hTShgtGKdF1cFGoRZmPWz9pnW8Dj
-	 bad7mDLPgOtlQIPupCJtMf/P6/ijTxBBnhKT2AjXpXFnXHk63cZ4JXy0qx+V2ZoHPrENa
-	 dBqr5OR3ytz1ujMvSgG8gDFDkhHvgGWEcY9/hFVGH/eBG0JiDUx0tuwNDMbwqi9dWGw==
+	bh=Fjr1c6SHZL5nsJ/ulluCpi/QOL92ADcdWsZGPyBKA7Y=;
+	b=pIbC7tyvtM1iyOL+bUmTOf+xE5LHUHyzj3D3y2b6eK8eIIkE/ByNXNnKreqb5vA3dNnb
+	 J8ahRuyDzhoHp4v6rQiNJWlurfU/hoEwX8fVxZ7Oi5HeGWurlBLQ1qjuDAd8spN75DcIB
+	 jNLxC3GgjL93x6/oBrreRTmxvT2YRrV9MRmi3ufqO0/6O4FoiYPuTorMVC/gh9TKifkCR
+	 o05CV5kwesUzWnqKCUDcsSwqdf+paqDFGh4ae7LukjimVICeS9U7xNbHoL4UjlE5woZLY
+	 eHtuUioOxU/bvyHK0KKFF6WvR2kwWLoRQ9Ac9JGQxH+BR3vfpcZqR83xHCYZVR5mswg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=otcaix.iscas.ac.cn;
 	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
@@ -25,22 +25,22 @@ Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F8D606A69A;
-	Tue, 22 Dec 2026 02:57:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45F8D606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54D4A606A333;
+	Tue, 22 Dec 2026 02:57:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54D4A606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
 Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowADXN0EZ5ylr3nmSAA--.12527S11;
-	Tue, 22 Dec 2026 10:57:39 +0800 (CST)
+	by APP-05 (Coremail) with SMTP id zQCowADXN0EZ5ylr3nmSAA--.12527S15;
+	Tue, 22 Dec 2026 10:57:43 +0800 (CST)
 From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-To: Mat Martineau <martineau@kernel.org>, Matthieu Baerts <matttbe@kernel.org>, Geliang Tang <geliang@kernel.org>
-Cc: mptcp@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH net v2] mptcp: use refcount_inc_not_zero_acquire() in token lookups
+To: Horia Geanta <horia.geanta@nxp.com>, Pankaj Gupta <pankaj.gupta@nxp.com>, Herbert Xu <herbert@gondor.apana.org.au>
+Cc: Sahil Malhotra <sahil.malhotra@nxp.com>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] crypto: caam/qi - use acquire/release for ctx->drv_ctx[type]
 Date: Tue, 22 Dec 2026 02:54:20 +0000
-Message-ID: <179790806013.1290947.14951420235894334852@otcaix.iscas.ac.cn>
-In-Reply-To: <179782946960.3834726.12831301698194498475@otcaix.iscas.ac.cn>
-References: <179782946960.3834726.12831301698194498475@otcaix.iscas.ac.cn>
+Message-ID: <179790806013.1290947.11020447000302545424@otcaix.iscas.ac.cn>
+In-Reply-To: <179782913186.3824460.109159275563005244@otcaix.iscas.ac.cn>
+References: <179782913186.3824460.109159275563005244@otcaix.iscas.ac.cn>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -52,62 +52,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowADXN0EZ5ylr3nmSAA--.12527S11
-X-Coremail-Antispam: 1UD129KBjvJXoW7KrW8Jry3XrW8tF1DCF4UArb_yoW8Xr18pr
-	ZrCrW3Gr1Iyryakw4kAay8ZryrWrn8J3y8G34vkrySvanxWw1UA3y3KFy7Ca43CFs8trWk
-	ZrW5W39rt3ZrZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmIb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+X-CM-TRANSID:zQCowADXN0EZ5ylr3nmSAA--.12527S15
+X-Coremail-Antispam: 1UD129KBjvJXoW7Kr1kKw4Dur1kXFW7uF4fGrg_yoW8Cr4xpr
+	48Xw45K3yjyaykGFy7tw4xWrySga4ftry5Jr1rWw1aka1UWr1rAay7KrZrAF1xAr18JFyU
+	XrWqqw4Fkr1kAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmqb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
 	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI
-	8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280
-	aVCY1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
-	AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0E
-	x4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262
-	kKe7AKxVWUAVWUtwCY02Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Y
-	z7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zV
-	AF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1l
-	IxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCw
-	CI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnI
-	WIevJa73UjIFyTuYvjxUcS_MUUUUU
+	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI
+	8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2
+	jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082
+	IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv
+	7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I
+	0En4kS14v26r126r1DMxkIecxEwVAFwVW8JwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE
+	7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI
+	8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5
+	JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJV
+	WUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIY
+	CTnIWIevJa73UjIFyTuYvjxUg9jbDUUUU
 X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-mptcp_token_get_sock() and mptcp_token_iter_next() call
-refcount_inc_not_zero() and immediately inspect socket fields such as
-msk->token and sock_net(sk). Using refcount_inc_not_zero_acquire()
-expresses the required acquire ordering before reading those fields.
+get_drv_ctx() uses double-checked initialization of ctx->drv_ctx[type]
+without memory ordering between initializing drv_ctx->op_type and
+publishing the pointer, or on the lockless fast-path load. On weakly
+ordered architectures, another CPU can observe a non-NULL drv_ctx
+pointer before its fields are visible.
 
-Found by static analysis and manual code review. Not triggered at
-runtime and not tested on weakly ordered hardware.
+Pair smp_store_release() when publishing ctx->drv_ctx[type] with
+smp_load_acquire() on the lockless read.
 
-Fixes: 2c5ebd001d4f ("mptcp: refactor token container")
-Fixes: 96d890daad05 ("mptcp: add msk interations helper")
+Found by static analysis and manual code review. Cross-compiled
+caamalg_qi.o on arm64 against mainline; not tested on CAAM hardware.
+
+Fixes: b189817cf789 ("crypto: caam/qi - add ablkcipher and authenc algorithms")
 Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
 ---
 Changes in v2:
-- Name both lookup functions and add Fixes tags.
-- Restore Geliang Tang in To and thread under v1.
+- Pair smp_store_release()/smp_load_acquire() with Fixes tag.
+- Restore Sahil Malhotra in Cc and thread under v1.
 
-diff --git a/net/mptcp/token.c b/net/mptcp/token.c
-index e0f2823f9..3429b43a9 100644
---- a/net/mptcp/token.c
-+++ b/net/mptcp/token.c
-@@ -309,7 +309,7 @@ struct mptcp_sock *mptcp_token_get_sock(struct net *net, u32 token)
- 		    !net_eq(sock_net(sk), net))
- 			continue;
+diff --git a/drivers/crypto/caam/caamalg_qi.c b/drivers/crypto/caam/caamalg_qi.c
+index 2f2682c8b..992b6c4a1 100644
+--- a/drivers/crypto/caam/caamalg_qi.c
++++ b/drivers/crypto/caam/caamalg_qi.c
+@@ -841,7 +841,8 @@ static struct caam_drv_ctx *get_drv_ctx(struct caam_ctx *ctx,
+ 	 * known at compile time. Invalid arguments are not expected and
+ 	 * thus no checks are made.
+ 	 */
+-	struct caam_drv_ctx *drv_ctx = ctx->drv_ctx[type];
++	/* Pair with the release after context initialization below. */
++	struct caam_drv_ctx *drv_ctx = smp_load_acquire(&ctx->drv_ctx[type]);
+ 	u32 *desc;
  
--		if (!refcount_inc_not_zero(&sk->sk_refcnt))
-+		if (!refcount_inc_not_zero_acquire(&sk->sk_refcnt))
- 			goto not_found;
+ 	if (unlikely(!drv_ctx)) {
+@@ -862,7 +863,8 @@ static struct caam_drv_ctx *get_drv_ctx(struct caam_ctx *ctx,
+ 			if (!IS_ERR(drv_ctx))
+ 				drv_ctx->op_type = type;
  
- 		if (READ_ONCE(msk->token) != token ||
-@@ -370,7 +370,7 @@ struct mptcp_sock *mptcp_token_iter_next(const struct net *net, long *s_slot,
- 			if (num <= *s_num)
- 				continue;
+-			ctx->drv_ctx[type] = drv_ctx;
++			/* Publish the initialized context to the lockless reader. */
++			smp_store_release(&ctx->drv_ctx[type], drv_ctx);
+ 		}
  
--			if (!refcount_inc_not_zero(&sk->sk_refcnt))
-+			if (!refcount_inc_not_zero_acquire(&sk->sk_refcnt))
- 				continue;
- 
- 			if (!net_eq(sock_net(sk), net)) {
+ 		spin_unlock(&ctx->lock);
 
