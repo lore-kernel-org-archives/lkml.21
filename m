@@ -1,59 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797965358;
-	b=Qxa8/lq5v7+R0KkLDr0z9Im9jPdu6wpZEKYWxaaJ8Zo/KYbu17Sh2EXuYVIAyss56eNw
-	 Av/ViKGQRiias6NVRu22pjlbX53zoWugWBbGCf0/cLcDy0lU+A0YtKF3uCRE+M1Hx7CnR
-	 SqcePn0r/QO9MCTwgcvSLdx+CNqc4MBMaCXlI3hdOWiYeL2L035rud5xH7fL5041HLE4a
-	 qA1irWlu3rBrSLKihHkvNGoBcS5H+cWN6dlOOnUYuzPmYVAhlMSCXyBH3QgqP4hGrug0X
-	 tNX8XKlFgoeRbc9JQsAfWONhqeplr+JMrHcrHdM5vbn4qOMfbXIzOVUReTpBQddhOOw==
+	t=1797965385;
+	b=P7YWCKNaNSt+AezbSMLLkIh97J6DwIvU9ZaFFvVpUId279XVHbwD+tgJno+vX62VnzU8
+	 nCmB37x6Z3p4sMlhGevFzw39uNfYMPGNSZthUyB2fvVJ4gs5R5ROkObF8kuMVsEAY7nrY
+	 6nWj6FFs7L0JB6PjgoyLpUWjVge2PSqQjPlBAdnwFLRNJBkTUqAU2E+/07rH5GkOz/9T+
+	 x2miIuLLn90rRr9zKKK58+Ffzu9Nr4EmyOFDKPhWVaFmYxNVm1HmfNmAplLg3eTFOWWkx
+	 sFuKuVfrvuP6aErC7GSZOx/jo4gYrc8gEtbh4Xdg98vrvN6ETV55H8584BsDgHT3PdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965358;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797965385;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XovJvOq9sIL4GU1sRuZaGlBC3bcWT9fIWeb4+agisVA=;
-	b=YDX+DOAAG8RRCIgWfisdSk3hw+64T44ZZvJil3NWvEO/aXxdEwVmW3U22MurdENnvLM8
-	 +GAmQyujGLVHEynctBVMpSfSqN/UeiP17u2fetPkp0rWCV22zJCoWVIBP4QbwxBvLOzXO
-	 mN5PWLq1EeVl+pDF6HhsRHWsnEVdp8reZXDbaVkWYJPtg49BxeeKwbtrXOUjAHOs/KlkU
-	 vhhx+zxOfu+w9pwBJkw5LUojS5D6Rw2LhGsCDuM2n7ud4JsrKng+3oklqyGAVMOeYDvo+
-	 QgPKjbhBKgef+YmxyW4H8LbFj/9x4VPLdVXE08SsY+ekIpcMWen9CUDkhyxkZfZYr7Q==
+	bh=/aLRHH1sbDw1Z7YEAhtlXLhPO8/9x5Nv+Es7YQPyUy0=;
+	b=QBbUsXUo01bZB0OgdGDHB5eamfKSrH7H9vYLfX8Xbwwo2ap7DFk2YFEFm5OKNsV4ieRW
+	 uribS8oaSPFmlzZI1cq/ln6/zQcsWjooXp/DQw6ol4UXobGz4uC/DDGB6Zc5fWDRjYNXZ
+	 6nj1w9SOLJGs67OCBAE0f1UAP5aivus6yIAfmnByxK1zKhlhehJ5d/4+3P7YQ/1u8FO4S
+	 qiFwMlB/2VUYj/oJysmgmvzMr05CCZvCthteyOVslI/lXMuYLo3P6nGiMAbtSWUlCjHPk
+	 GUrH7dQuRKdGngre7gsz5n7s8f9/MNozMdfzd38BPRPfDaR8YexKLRo4h/rWpLsxycw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6p9dVRT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NJ7UbsQU;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAEB5606A333;
-	Tue, 22 Dec 2026 18:49:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6229606A33A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:49:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6229606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6p9dVRT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E94BA1F000D9;
-	Tue, 22 Dec 2026 18:49:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797965358;
-	bh=XovJvOq9sIL4GU1sRuZaGlBC3bcWT9fIWeb4+agisVA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=O6p9dVRTuhk8qd4qy8QLaK027POMHEdR6lxXKFF+Ktm/oLh5NnV3KajyfEjuCZCOh
-	 G4u5Zt1iPkUgXSxBWJpzj7IBpdMQQzVwe0lnw9TI6H5Xr6DkUG+fFecJgi3Q/7TGLb
-	 9MFS/QOaUfwoTlIMYLTIud9yu/Kq+GifDivBY1LnfVMjd2yJeLnlM2XNDiZSdxwwzv
-	 0HtZR/m95ZRFFhOdtZkkCcUzGdaqvtwQpjkAelvZZUASSMtCOI0oVLLy2XI40AIbIO
-	 rMidGZjgt0kMhQGmzgj+U7QAMjsRV+cnmn6jOc3IqeOrkVrp2hPTJpa/QQv/Ex8GOt
-	 /riQss4Qzu/Cw==
-Date: Tue, 22 Dec 2026 10:49:17 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Christian Marangi <ansuelsmth@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lorenzo Bianconi
- <lorenzo@kernel.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH net-next v3 0/2] net: airoha: npu: add OPP table
-Message-ID: <20261222104917.0fe02059@kernel.org>
-In-Reply-To: <20261222153711.369425-1-ansuelsmth@gmail.com>
-References: <20261222153711.369425-1-ansuelsmth@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NJ7UbsQU
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so10278925e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:49:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797965383; x=1798570183; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/aLRHH1sbDw1Z7YEAhtlXLhPO8/9x5Nv+Es7YQPyUy0=;
+        b=NJ7UbsQUKTtHhDBu4KKCJf7hD/Wx+zH/dGyqzdypRaJAXuYxBQ37pqlHfZMB2gukKo
+         UN/xcXvNEVlQPSU1lDNWSAhYrFnvazKFHK4tTBkKYQHKQlHESJjhn1TafupfWCiIveAh
+         8xM5cZeNKHN4L7fXLlrf6J7ijLk+uFNyY+V+QlLJlnZlykYva5ObePahDYiTQXNtIzPO
+         /nCNw175+fpJfxMZhJDwW4/OixvgTVsUl47aYDt6aEAXXFeFmMhMZw175Pw8Oazu7mZL
+         iRZoUw66ULrho+9xicYucBxTqsGeT8zvt+ahH4SVNVFbzrPFHzTwD+ZUnoJiKD+v2n3A
+         Z8ag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797965383; x=1798570183;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/aLRHH1sbDw1Z7YEAhtlXLhPO8/9x5Nv+Es7YQPyUy0=;
+        b=kQZ+08OwTUxs/i2xIUIXEtNQLH5Jbh7v2TzsU0fWUYEhzrMzdOS79oDOvotb88cyHh
+         Ql6KWm2uLW+Twrv9bg38uq6NtSfRiKThxuK4AzSz8mGn7dIpnieoVCILxS0U3cbYqJel
+         fsQMksgXmK+oxDSHAFdrdPIm99eV5KZiuOUHd6wPnOClu4DoKWaeAQLnGEMmd6tVZoOb
+         t2g3F2/OCkrvSmAEQe/5MhIpelbKDlRAF4EvBMMQMDQz8FO9sNHK+kP6+h4BYH2ZGGiV
+         n6mwLQiI63eDAzK/eXh1Q/1ro+wNiGjy87UuCM5C1DCwLQbPShG3TfadmRzYgwjcrLvU
+         t7rw==
+X-Forwarded-Encrypted: i=1; AL+hErHbbKNOjhqa6FgVqhuMQ7NlnLQDnBWU8k/jTCkzcWLW8cgIFOC1Bc3B28Mbtt8GCcNQ5Y1XebcziCz03ms=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHH+xpUuY9i1L8BOEDP6PXI2t0vnUZv3+Swfwrz+bLdGVwy8VeV
+	Iv6s+wVuayvB6vhkFKndlodbnlSB7zgXkxBBQ1fFe73bBpHAl7No1UED
+X-Gm-Gg: AZFdTZfONicn5nQ0G7nH+m7DUFplpWbpMarn6rXfJ3y24+JDzo6ViaEQouGMC64ujk3
+	v3DFGRhXBg7DGg5RUOwzI63trIqDJrTGoBmyuyRkih74UprCI+da+XEbjqkZxMVL4xbaYchytMc
+	svjeizLOI5nbujmZ6s17UdYvzuVm/qQjytiGm3ULVutn/IXOu/Lsanim45kl4aXZy50Idhooted
+	buKFZL14zLxewtzweuseOpg49TAdS5MLOng8OwqEc96r1ye2eWJ5FyZfU+zwFSoOgWXe72rfh+0
+	ehJIkcAmKibILNoeBG8RwaPUowkwnDgsOaaWACCa+YcetrNRL0YGbgwHQmMMlLK+pmFuqSVN/Fc
+	ruBba2OcTA4/k1hiz3R+rJUiZFDYb0uG+oX7Q/ZCaFV5OfsiZPDL165PmzyEtA2hh/l+l/0+grr
+	rkAODrTt2oFZrc253CWDpLgV80LxDlJDkLrgkqf18oFXjQAnYJQ1RSDdMzg8+cOi0Ypj7z6OFOt
+	rqydw4Un9I2UwcrGAmwhU8jzDY6XI6fU5/kKeQo/j0MpXxKrcbn2zlv+SSL0KWKCDvNNFctWJL4
+	M1Z2nqnwVrUzFqG927zw83D/XGvVsgeo5ixoevoQ6BHScHLWao3UBqsQmTUKYm/TvBZ77xY4vas
+	3EcoP1cqee/3N1ntT+fsUqY7H+t84RKHJ3/y4Pe3wbC798L6mhYoRnaXqyryaxC1cTYgikHPO0N
+	pO/i/KGHcOVKxcs0cM1g1wnQSZAfG5tBGp5w==
+X-Received: by 2002:a05:600d:11:b0:4bd:8192:6e4c with SMTP id 5b1f17b1804b1-4bdcf8976abmr46995605e9.13.1797965383184;
+        Tue, 22 Dec 2026 10:49:43 -0800 (PST)
+Received: from kali (adsl-218.176.58.241.tellas.gr. [176.58.241.218])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb734a072sm236573835e9.8.2026.12.22.10.49.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 10:49:42 -0800 (PST)
+From: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org
+Cc: Rosen Penev <rosenp@gmail.com>,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
+Subject: [PATCH] usb: fsl-mph-dr-of: don't fail probe without a vbus-supply
+Date: Tue, 22 Dec 2026 13:49:37 -0500
+Message-ID: <20261222184937.70785-1-lefteris.koutrakis@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,15 +100,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Tue, 22 Dec 2026 16:37:07 +0100 Christian Marangi wrote:
-> The NPU can scale to different operating state from idle to normal to
-> turbo. Attach a passive devfreq that will scale the NPU frequency with the
-> CPU with the use of OPP table and opp-required properties.
+Since commit babf965320a6 ("usb: fsl-mph-dr-of: add regulator support")
+the probe calls devm_regulator_get_enable_optional() and gives up on any
+error. That function returns -ENODEV when the device tree has no
+vbus-supply, and none of the PowerPC device trees in the kernel have
+one. So with CONFIG_REGULATOR=y, USB stops working on these boards:
 
-net-next is closed
-limit of outstanding patches is 15
+  fsl-usb2-mph-dr ffe22000.usb: error -ENODEV: failed to get vbus regulator
+
+Use devm_regulator_get_enable() instead. Without a vbus-supply it just
+gets a dummy regulator and the probe carries on as before. Boards that
+do have one still get it enabled.
+
+I ran into this on a WatchGuard Firebox T30 running OpenWrt, which
+carries the same regulator patch on 6.18. This change fixed USB there.
+
+Fixes: babf965320a6 ("usb: fsl-mph-dr-of: add regulator support")
+Cc: stable@vger.kernel.org
+Suggested-by: Rosen Penev <rosenp@gmail.com>
+Signed-off-by: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
+---
+ drivers/usb/host/fsl-mph-dr-of.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/usb/host/fsl-mph-dr-of.c b/drivers/usb/host/fsl-mph-dr-of.c
+index 7d46586e2e21..f2bfbcde1881 100644
+--- a/drivers/usb/host/fsl-mph-dr-of.c
++++ b/drivers/usb/host/fsl-mph-dr-of.c
+@@ -247,7 +247,7 @@ static int fsl_usb2_mph_dr_of_probe(struct platform_device *ofdev)
+ 		}
+ 	}
+ 
+-	err = devm_regulator_get_enable_optional(&ofdev->dev, "vbus");
++	err = devm_regulator_get_enable(&ofdev->dev, "vbus");
+ 	if (err)
+ 		return dev_err_probe(&ofdev->dev, err, "failed to get vbus regulator\n");
+ 
 -- 
-pw-bot: defer
+2.53.0
+
