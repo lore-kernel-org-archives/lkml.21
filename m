@@ -1,68 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797905239;
-	b=KQPXW+5BmN3DPAZaaKI/9QWEsAlNuqqvFTCNmpfflvm0jwWBodGGoKn+9z6OM8D5XfUa
-	 Kp3fezxcWqwlht8WZqYeprauKZwyr3xaQs7ShNQcaCBQ4ARqV6B9elvDCuPWWpznefxyN
-	 RIypl4Hf1IsuiuDS6tNpdqSqcmKHUXaF4XFPXfTEBoLzJepq4DIiZd4RetuJVFbk7QmrZ
-	 N03Q/VG09ntEtOf2TCNLM46BPI4DmhBz3oLVq2OcvBV2f8L5zXnKVHSPubGjv1aAN4WCU
-	 gCg03ZNeKRDuwSyUo8yD+G+aBnS+zHcT8hB7v+aaQ3OZZQmG1eoojfqV1n8suZN55Og==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797905239;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=vhU43FLe5Zu/sQFintYEFwey3qgJt7szTFsCG74T8yc=;
-	b=3w5vvPOHhKbmKB5ZB//yNkA6gyb+n8cfandDApjzpfqip7XVfyiRwZcpnn81TRG2grPx
-	 WEZ5Uc2gdf8RhLgwY2X3LS41edpEIquX1HN+oDsyH+gw74bLKDTbuyR/PHT4FrRxHsKRv
-	 q5e5ZVImAwWZu+etNvlXpe3qlKWnmiXqBGUBQGj+EB5f2zdauZd4X0gcGfPVyC2YbyTad
-	 mrYkxwFH/RKDHoDft0Pg8DjOlCumXgtVwf8mC3tljgMx/UW1tE7oWZKOxKbh1m9VyD42o
-	 EzQwAuusx/g+pP464stw6PAxd+4qYVuEAxZX0PA+S/nQQhKItLpUSdSc3os6nTtrnnw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EfcPKPNJ;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797905295;
+	b=Pdc+t0IrH/rv7irUCy8FgCELjbBw+fac8JoDx0DAEwNzI4lnFztpXBIvITbFnvsXVV2L
+	 7zo4p6bLOIVgGokj3RM6X6v057jhZKcYJuMWT7zRq7xt54DIvNO6hIGImhGR3p6NK3+AJ
+	 D0g13FsZWLXziEFZYLQ8E8A/4kao6IsgNjLOyMqW67dcQOgrDcUpI105OJyixlUub9sKr
+	 w/gTfpfOJ1p3L98hmwQpW+pwZmal/MyfNYyL9Qi7X/En50oFZSWkdXWn7D3fokYDtQ9Nx
+	 BYVR+T0HF7lurSfs4f7jKaalDbNnr0V7C3n5Xan9YfLICgttbWuaUcGZSS0LuFIk+bQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797905295;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=VWhl3O4E6ng5QiXkQ1ThCmGtZ/TLamKmRdXMRC2JYEM=;
+	b=Iym8V2ZGxt6m6AOZSoFmQTl1nxoCGLfOs9Br/BG8zNQkYnjVfoVZfcnc417FnNc/XHR8
+	 ud0VpEv9ozjQXdQUqvK7r/hn67nxEDNfkCXYOMYI4Jr1yHsFf9XL1xwy2g+UUz65Z2rbn
+	 BOwtsLUaapsCoUewyQZpI0Kem0Y4TxTwFNFpDOMnaz+zjkBPxpIidb5iYR7IJ95OplFFT
+	 3nmf9OQ/ejgf7U5tL0ZJJoHYthIQVZ+6wrMNoR2lTbvliadqLQ7Gvxpt7TJLXVj4KS45R
+	 fp9KigKOj+kMXnfwpIxzd3Xg7Dbp5q8j1wJiXxLEhFvfnYC209mD2nff/xSu155KF2g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xb1Oj9Kj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C1C6606A333;
-	Tue, 22 Dec 2026 02:07:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C1C6606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC64B606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:08:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC64B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EfcPKPNJ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xb1Oj9Kj
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so263533c88.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:08:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797905294; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hGv0W7TWNT+kvZNGsSHy3E3f2U2+4TnQacIjUTrlLYUF7oJ3w59ZYMtKEqm6kLCN25
+         Cvfwz+9/64rFppJ9YeNPyRl46a2X1TcDZxTLXXb4X3VKWdnfh7MpPNHDn5Asol745Xi5
+         eldGEPzC2Ry+1jOCD3QN15v3TXUPidXylwBAYqxPsOO+p+aUXd7tb9szJ3BmJ806IiC9
+         EGVkiTY12GyQq3J+8h5aOF/qIZes+fc/zyD4DRjwKTxn+AXVPxKbadPbtbJ+nbQfvqk/
+         w/Bzkcy69aCRRxHu/uB/vFLGtyU/WDeiEqOgDNNonfrGEtPnDGdgsR2xh5jc2ja4pYuS
+         J8eg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=VWhl3O4E6ng5QiXkQ1ThCmGtZ/TLamKmRdXMRC2JYEM=;
+        fh=6L2ymujAA4nxDZjpH/l5A1eKScAeaMHEVILNhD2+wEw=;
+        b=Fi7oEy4I6GtQdht9tqoq2FQrkFeNGGTpbNgiWXzo7hVIa4AlFaG+KpwsMKPXByBJfV
+         6JcatACU9xJkNNTOnAP8Ho4QV6URend04udoTbRQMXmVjBlHnEXydZ+mqI73igSRoiOu
+         B+DWKKPZlJtl6yoIneMLyIx+Pd9Eq/WVCabVBTsUhx4XXy9Vg+35MsLR4Udns9iBorY/
+         ri5LrTH2sFrAg8ghRuKCmB+LaiQd9UfKzRmMXecJ0eX7vUePEN19Ir0XUABtreN7k5mb
+         9BRyCy8FVJWzSK3yCVXkGQlj87e8bN0Jz9EaVKNbm4l5Dje1VEQf1RMBO3wvCY/RZ03K
+         2W3g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797905239; x=1829441239;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=vhU43FLe5Zu/sQFintYEFwey3qgJt7szTFsCG74T8yc=;
-  b=EfcPKPNJJR7u/uJnP6jmXrALQMoFppIDrh/k6u4OGNpAhztjx+LE/3iW
-   JgteKWigQ/aMdr1zpGhF6enpDXpmYMcXBqFSqaVIsLnfREfbg2QpkY+y/
-   jNLmW0Mo7sFy5kawgKAm/8ehfXNjr0wq92JtiHX7JJGHRjPjSYu2OP4Bs
-   5UQc4GoTBwGWpIcNEWF5t7seVeriIPnj95MOyc9ofAmr0Ip6aDvx3YspG
-   2nK7nCcGcNXxt7DoIVaIhRjBAFP/iLvrQ4Jtid70IuJSHAMklgrp7R/Af
-   btculI5RyvAApL7xzM896QvntpiGOeN/Hv5YH/E2bcKLxyPa407haqIf3
-   A==;
-X-CSE-ConnectionGUID: uNTLH/DFSkaeJkDKN7MpdA==
-X-CSE-MsgGUID: dxnfgZ/6TKKahX69noRNuw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7006326"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="7006326"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:07:18 -0800
-X-CSE-ConnectionGUID: RDmoKP3eQdWYb7146z7A6g==
-X-CSE-MsgGUID: 8ic+5oM5SSK74/aPUmCudw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18959791"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:07:12 -0800
-Message-ID: <fbc2dc00-ff1d-4a8e-86c4-a4be987bd1e4@linux.intel.com>
-Date: Tue, 22 Dec 2026 10:07:10 +0800
+        d=gmail.com; s=20260707; t=1797905294; x=1798510094; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VWhl3O4E6ng5QiXkQ1ThCmGtZ/TLamKmRdXMRC2JYEM=;
+        b=xb1Oj9Kjk6KFuO06REnXhoC2wNbV7ksDHtVimf+mkpLei0B51ytMQOKLwVqN2B737G
+         XK9SRH4zAY1Aqaj6Uy2o1M4+7SgZ2G4NXtdNGUypW8w9X5Q4qpA9anFN2W8LTprb8uNR
+         JkOfjvLlPPVE4sDOBtWYkCHjYzWQhTAhgjG4AmorA9Ru8pvw6SxxiNxeTSTemviWfo6o
+         MRbbCvcAYWaqgCW8fhYO0/GebU9nocS04hSTI8t1RqbJB7nvsDTf/tkwSbvgRPrW+lLi
+         nlWfkNav76c8eu4EdHGZmtSBIX0j9TOYW5p3fzeUg6k311ybNkG4EKmQWSbsJ5DGkqOr
+         BkYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797905294; x=1798510094;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=VWhl3O4E6ng5QiXkQ1ThCmGtZ/TLamKmRdXMRC2JYEM=;
+        b=TR0nMRbS4e09y6Ls3xyaDi7H4xf+HK8puEmaFJ/RUVQ3Q5LojG64Mc7ApyfNDNzxr3
+         rWeYlTNqF747L9g8lx/AW2swopN7lHdEZhfWCfXo26woPr3FyMaFpKcy1JNLnFZxtrWh
+         7/GlOj8pEwkOg1tvIlaspwtRKdfvlim3nnD+gKv54tGbfCrOibhu75bE7IgqNXVeTxVs
+         7FkQzhrxJRdxnZW2dxqiVEAwSAsBu7dkbwJ3iOiiFB96vVU7HcemEc3I2oTzFK1ko7nl
+         W+AHzpiG/0vRVF2pjO1FwtJT7xdewN3f7MtFQuhgVuaniGMVhugbsDIE/1S++5j3f/20
+         wGDw==
+X-Forwarded-Encrypted: i=1; AL+hErFUZxhMiByv5lCZSVhTe9eS1jYMO9VR5qW36jNRvGQm8yYo9RQmhR4rBjSLOws6TOsANybVvv/pF7ddWT0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/L1PuVbuJfIUfcJeejbdykQWhrYUGRYikzBOA1R+HtNZx8HO7
+	zJBGv7m5xTmy0Pgo8tOwJ1m5lohOCxyvec7Dnd+EpHzLdd/A8T/fMKxE/5sMu6UGnp7zyz7PcoO
+	UftbHd5zCgp+I4eBPcFlZXatUqKowjNw=
+X-Gm-Gg: AZFdTZcBdGiNo1vKiAM6OSjESLy9FtWOs8JjxCPoX1qrLppAMCMv42i5EZmrgcvvmah
+	6dkAiCRCcYP37P2KIiEZFdA297dEOmpETBxbCVtbsHr2j/CCI+uk4cGztHkexs6ijSAAl/w8C0F
+	n8emLQlLK4NnZAV/tHzcw3yESTEeka2Tcoc4yJI4GQkPoBHBIVsePw8nSehlqANmkpMUDuN2Pcj
+	c9YgOuG6wCJAIaja7H9qGgkatbloUO4v6PukD9UwcwgVHjYWDHPQcYsg07LNoRFtbsPTan861h+
+	LsHwCaAn39+aOrNSmBhIrjXHpgBmntibX8w3/Bwqcc9/O2HV4d6rZr1wEovmjCoDYcKsQxMlIEN
+	nYpwnraY/Xf4RaaToh7ZovsNlspNLxVN9K/HnF1fGhvDkx7owUQRNboakGw9/TRJAt9MielfwrK
+	H79ke5Etku/X4=
+X-Received: by 2002:a05:7022:b186:10b0:1a4:4194:fc04 with SMTP id
+ a92af1059eb24-1c9b96c9116mr499774c88.28.1797905293932; Mon, 21 Dec 2026
+ 18:08:13 -0800 (PST)
+Received: from 407408718192 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 21 Dec 2026 18:08:13 -0800
+From: Hanyang Zhou <justiceupholdyqm@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,172 +105,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Hansen, Dave"
- <dave.hansen@intel.com>,
- "dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
- "robin.murphy@arm.com" <robin.murphy@arm.com>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "binbin.wu@linux.intel.com" <binbin.wu@linux.intel.com>,
- "mingo@redhat.com" <mingo@redhat.com>, "kas@kernel.org" <kas@kernel.org>,
- "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
- "Tian, Kevin" <kevin.tian@intel.com>, "joro@8bytes.org" <joro@8bytes.org>,
- "will@kernel.org" <will@kernel.org>, "hpa@zytor.com" <hpa@zytor.com>,
- "tglx@kernel.org" <tglx@kernel.org>, "Gao, Chao" <chao.gao@intel.com>,
- "bp@alien8.de" <bp@alien8.de>, "jgg@ziepe.ca" <jgg@ziepe.ca>,
- "x86@kernel.org" <x86@kernel.org>
-Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
- stack setup
-To: Xu Yilun <yilun.xu@linux.intel.com>,
- "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-4-baolu.lu@linux.intel.com>
- <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
- <732aae60-24d7-4425-8580-3411437ce315@linux.intel.com>
- <d6f53817380cf149684937097cc8b4d527464031.camel@intel.com>
- <ayIMB+bbJw+jVQ4a@yilunxu-OptiPlex-7050>
- <51b1dbc373ef477cb65b57eec5aac6e458ac593b.camel@intel.com>
- <ayVz7vTG8lGPJsrp@yilunxu-OptiPlex-7050>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <ayVz7vTG8lGPJsrp@yilunxu-OptiPlex-7050>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Date: Mon, 21 Dec 2026 18:08:13 -0800
+X-Gm-Features: Aa3M54pOgisKo6zkZNZA8v62sRLVSARrlQthDtUGByD_KnIY-sY8SR0hGkzgG-w
+Message-ID: <CA+TLk-6xLtn=O2+pTAEgXi4sgYFfnamd0YNdZ4sfHpjO_CgZ6w@mail.gmail.com>
+Subject: [PATCH net v3] cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
+To: netdev@vger.kernel.org
+Cc: Potnuri Bharat Teja <bharat@chelsio.com>, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/19/2026 1:57 AM, Xu Yilun wrote:
-> On Wed, Dec 16, 2026 at 02:32:53PM +0000, Edgecombe, Rick P wrote:
->> On Wed, 2026-12-16 at 11:56 +0800, Xu Yilun wrote:
->>>>
->>>> So struct tdx_iommu_mt_param can be broken up into two registers that point
->>>> at
->>>> different page array lists.
->>>
->>> Compared to "x pages of 4K", does "x pages of order y" have much use
->>> cases?
->>
->> It was intended to address this tdx_iommu_mt_param, where the length is encoded
->> the page list elements. Basically it can cover the case of passing larger
->> physically contiguous chunks of variable length.
->>
->>>   At least the kernel doesn't have helpers of this kind. So I doubt
->>> if we really need to define an ABI like that.
->>>
->>> TDH.IOMMU.SETUP is the only case that requires 2 pages of order y. As
->>> the starter, can we just use 2 registers, instead of one register pointing
->>> to one container page?  something like:
->>>
->>> 	rdx:	invalidation queue,		a page of order y
->>> 	r8:	invalidation queue metadata,	a page of order y
->>> 	r9:	other IOMMU metadata,		HPA_LIST_INFO
->>
->> Hmm, yea that works too. But as a "one struct to meet every use case" thing, it
->> might be worth making it flexible. Or at least mark some bits reserved so we
->> could make it flexible in the future.
-> 
-> OK. I think we can extend the HPA_LIST_ENTRY. Define some
-> now-reserved0-bits to indicate the page order, so that it is a superset
-> of the current order-0 HPA_LIST_ENTRY, and can hold future ord-y pages.
-> 
-> The IOMMU_MT is already heading this way, but it defines the bits as
-> "number pages", not page-order:
-> 
-> 	HPA and size of the 1st contiguous buffer page:
-> 	Bits 0-11: NUM_PAGES
-> 	Bits 12-N: HPA
-> 
-> Change the NUM_PAGES fields to PAGE_ORDER (maybe 5 bits are enough),
-> make it the generic HPA_LIST_ENTRY definition. Then TDH.IOMMU.SETUP
-> could use HPA_LIST_INFO as the argument too.
+cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
 
-Agreed. That requires some small tweaks to the current HPA_LIST support:
-moving struct tdx_hpa_list into asm/tdx.h so that users outside the TDX
-core can build such lists, and adding tdx_hpa_list_entry() to encode an
-entry with its page order.
+get_rxnfc() implements ETHTOOL_GRXCLSRLALL by collecting filter
+locations until the caller's array is full.  rule_cnt is the array
+capacity on entry, not the number of filters installed on the port.
 
-What do you think of the following change?
+The old loop incremented index unconditionally and ignored every error
+from cxgb4_ntuple_get_filter().  Past the end of the filter table the
+helper returns -ERANGE, count never grows, and the loop keeps running
+with RTNL held.  The command is available to unprivileged users, so a
+caller that passes a rule_cnt larger than the port's filter count can
+stall the kernel on a cxgb4 port.
 
-diff --git a/arch/x86/include/asm/tdx.h b/arch/x86/include/asm/tdx.h
-index 69ad796d13b3..c0b80bedd63b 100644
---- a/arch/x86/include/asm/tdx.h
-+++ b/arch/x86/include/asm/tdx.h
-@@ -163,6 +163,25 @@ struct tdx_td {
-  	int tdcx_nr_pages;
-  };
+adap->ethtool_filters is also dereferenced without a check.  It stays
+NULL when init_one() takes the fw_attach_fail path, when tid_init()
+fails, or when cxgb4_init_ethtool_filters() fails, while the port
+netdevs remain registered.  A plain "ethtool -n ethX" from an
+unprivileged user then oopses on ETHTOOL_GRXCLSRLCNT or
+ETHTOOL_GRXCLSRLALL.
 
-+#define TDX_HPA_LIST_MAX_NR_PAGES	(PAGE_SIZE / sizeof(u64))
-+#define TDX_HPA_LIST_ENTRY_ORDER	GENMASK_U64(4, 0)
-+
-+/*
-+ * TDX module in-memory ABI to specify the memory being added to the TDX
-+ * module. An array of HPAs, each element points to a naturally aligned
-+ * chunk of 2^order 4K pages, with the order in the low bits.
-+ */
-+struct tdx_hpa_list {
-+	u64 phys[TDX_HPA_LIST_MAX_NR_PAGES];
-+};
-+
-+static_assert(sizeof(struct tdx_hpa_list) == PAGE_SIZE);
-+
-+static inline u64 tdx_hpa_list_entry(phys_addr_t pa, unsigned int order)
-+{
-+	return pa | (order & TDX_HPA_LIST_ENTRY_ORDER);
-+}
-+
-  #define TDX_IOMMU_MT_IQ_NR	2
-  #define TDX_IOMMU_MT_MAX_PAGES	(PAGE_SIZE / sizeof(u64) - 
-TDX_IOMMU_MT_IQ_NR)
+Walk the filter table once, bounded by nentries.  Skip empty slots
+(-ENOENT) and propagate any other error.  Return -EAGAIN up front while
+CXGB4_FULL_INIT_DONE is clear, as the set and delete paths already do,
+so a device that is going down does not report an empty list as
+complete.  Return -EMSGSIZE when the caller's buffer is too small, so a
+truncated list is not reported as complete either.  Do not dereference
+a filter table that failed to initialize.
 
-diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
-index 293a37041373..a55709015921 100644
---- a/arch/x86/virt/vmx/tdx/tdx.c
-+++ b/arch/x86/virt/vmx/tdx/tdx.c
-@@ -1218,28 +1218,16 @@ static __init int init_tdmrs(struct 
-tdmr_info_list *tdmr_list)
-  	return 0;
-  }
+Fixes: 27ee29936443 ("cxgb4: add support to fetch ethtool n-tuple filters")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hanyang Zhou <justiceupholdyqm@gmail.com>
 
--#define TDX_HPA_LIST_MAX_NR_PAGES	(PAGE_SIZE / sizeof(u64))
--
--/*
-- * TDX module in-memory ABI to specify the memory being added to the TDX
-- * module. An array of HPAs, each element points to a 4K page.
-- */
--struct tdx_hpa_list {
--	u64 phys[TDX_HPA_LIST_MAX_NR_PAGES];
--};
--
--static_assert(sizeof(struct tdx_hpa_list) == PAGE_SIZE);
--
-  #define HPA_LIST_INFO_FIRST_ENTRY	GENMASK_U64(11, 3)
-  #define HPA_LIST_INFO_PFN		GENMASK_U64(51, 12)
-  #define HPA_LIST_INFO_LAST_ENTRY	GENMASK_U64(63, 55)
+---
+v3:
+ - return -EAGAIN up front while CXGB4_FULL_INIT_DONE is clear, so a
+   device that is going down cannot report an empty list as complete
+ - describe the unprivileged NULL pointer dereference in the message
+ - correct the testing note; the subject now covers both fixes
 
--static __init u64 to_hpa_list_info(struct tdx_hpa_list *hpa_list,
--				   unsigned int nr_pages)
-+static u64 to_hpa_list_info(struct tdx_hpa_list *hpa_list,
-+			    unsigned int nr_entries)
-  {
-  	return FIELD_PREP(HPA_LIST_INFO_FIRST_ENTRY, 0) |
-  	       FIELD_PREP(HPA_LIST_INFO_PFN, PFN_DOWN(__pa(hpa_list))) |
--	       FIELD_PREP(HPA_LIST_INFO_LAST_ENTRY, nr_pages - 1);
-+	       FIELD_PREP(HPA_LIST_INFO_LAST_ENTRY, nr_entries - 1);
-  }
+v2:
+ - propagate errors other than -ENOENT instead of ignoring them
+ - return -EMSGSIZE when the caller's buffer is too small
+ - align From and Signed-off-by on the sending identity
 
-  static __init int tdx_ext_mem_add(struct tdx_hpa_list *hpa_list,
-@@ -1327,7 +1315,8 @@ static __init int tdx_ext_mem_setup(void)
-  		unsigned int i;
+Correction to the v1 note: the hunk context only exists after
+8d90593fd539 (ETHTOOL_GRXFH moved to cxgb4_get_rxfh_fields()) and
+ceec168d03db (ETHTOOL_GRXRINGS moved to get_rx_ring_count()), so this
+diff does not apply to v5.15; stable backports will need a rebased
+version.  v3 was checked with patch --dry-run against the
+cxgb4_ethtool.c from net at 3caa9b7e43fc (2026-12-14), and was not
+built here.  No cxgb4 hardware is available, so the hang and the oops
+are verified by code inspection only.
 
-  		for (i = 0; i < chunk_pages; i++)
--			hpa_list->phys[i] = page_to_phys(chunk + i);
-+			hpa_list->phys[i] =
-+				tdx_hpa_list_entry(page_to_phys(chunk + i), 0);
+ drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-  		ret = tdx_ext_mem_add(hpa_list, chunk_pages);
-  		if (ret) {
--- 
-2.53.0
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+index c72c0bcd45c80..320f791292534 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+@@ -1801,19 +1801,31 @@
 
-Thanks,
-baolu
+ 	switch (info->cmd) {
+ 	case ETHTOOL_GRXCLSRLCNT:
++		if (!adap->ethtool_filters)
++			return -EOPNOTSUPP;
+ 		info->rule_cnt =
+ 		       adap->ethtool_filters->port[pi->port_id].in_use;
+ 		return 0;
+ 	case ETHTOOL_GRXCLSRULE:
+ 		return cxgb4_ntuple_get_filter(dev, info, info->fs.location);
+ 	case ETHTOOL_GRXCLSRLALL:
++		if (!(adap->flags & CXGB4_FULL_INIT_DONE))
++			return -EAGAIN;
++		if (!adap->ethtool_filters)
++			return -EOPNOTSUPP;
+ 		info->data = adap->ethtool_filters->nentries;
+-		while (count < info->rule_cnt) {
++		if (adap->ethtool_filters->port[pi->port_id].in_use >
++		    info->rule_cnt)
++			return -EMSGSIZE;
++		for (index = 0; index < adap->ethtool_filters->nentries &&
++		     count < info->rule_cnt; index++) {
+ 			ret = cxgb4_ntuple_get_filter(dev, info, index);
+ 			if (!ret)
+ 				rules[count++] = index;
+-			index++;
++			else if (ret != -ENOENT)
++				return ret;
+ 		}
++		info->rule_cnt = count;
+ 		return 0;
+ 	}
