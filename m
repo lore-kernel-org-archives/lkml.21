@@ -1,102 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797951500;
-	b=N6TS5JFGB13rsQFSenskzczD4NcNgq0qKJ3cWCjeuHDrvHB7WZmjuWrQQvWA/T6QenJt
-	 CceiaLBL1+2EMqMmXzY/XHD9leq5y30CAfUvXPfS2GktOEFZxKGb4TsaC9RzSV/fK8wX+
-	 i9v9mIPposvwCl/clsZbwmUzjVEqonMvLaWakqXqgv4qVAY7yvWGY9ctks8hLM0QnFkOU
-	 3g4ud6doJwEe3SdaDBPdxQaDAaAA+yh8HgW39rzAPybR7cybDpMT9Vtva/C5ANc0fuxcE
-	 weEnAasgUC8zRkTwgkDvOmt58sf9KbzW2N45dNSGQ3ajKLMlyDtC/N0fZj3+M/iYJZQ==
+	t=1797951577;
+	b=P4+bwTkQ+dXjzdrX2SLSDWrjXa7NQPykpo7wcu3d/DmgNUlRsNUd94XVRn3QKxTfJaeA
+	 4z/Q5Zk7I9TTl8qPi8n940NfAfHrl6jOd3ViwdLYML0Grsx9mdLdy8SclRymsPdCaJNqj
+	 1kpLG7NidfEBCQZ4qPrym89pruxByUQ0Z8ARYZSWrOPGPnCuhkkI4bbIVYuzU/sY0sxlq
+	 s4BHre1suSpRCMo63F6w/dTdU+c+PXTaw+m6pijDHCo8sDI3dxd51GYWtm4wc9sWZb1oJ
+	 qQ+JLnzzZHnYi+mND0vqypsSPVkMej/EGSODTj+OqZj7Icxfourwwo49C4NYHA0vrEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951577;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Um2bSZZtRoLraJppfI79Kq9KcpdUbh6mVrL7qSYoUhg=;
-	b=xaM/manEMbG4aMyAr2UpV7WVNNwugvzSM5kVq3jPbnzVT/uDesi6702nuWbxGbDMJGGx
-	 CQNyh6+SOd15UjJf12IeeugyCcqU4Qi8vyWCr+sBjYMhlYx0S557doBK7Ky4DO2+W/rx4
-	 MDZmCODE7OlatZmEHr+WUF5O4B07BX4/hq8xGuWzS07Jx4X82B8eV3u4YeXgX4wymJhQO
-	 bb5APFW4kd9PXzJGZzv9DCGCkUML4DAopOg2GhjWTlnnbIWy3io7CDB0ssDifosvld+RQ
-	 1kdKAZ8ikqEo7DI6OpCAL1c5s/iVeBK1goT1gsha48iVMEPXZaDrVWvF8UmZh2R0ETw==
+	bh=qTkS1aT+M3ucI8L3Om1eobT+3XLsKupvr6EJS++MZDk=;
+	b=oo3JgXriOMQSKiVRRRyH/IctRMFtWlKsuCtxJoBPBwVyf21anBluzojkdLCQ2OpGr4l8
+	 YTGBG2gUI2oKqdQNkiIltpv9PVPGU93DQApwrsRerBSKvRJ8FmE9/DFrCJGuOLRl9fE/9
+	 /aj6GkWP3L5pVuRZ1hKXJb/K2uBiVVGAZ3mpwno1O/VhMkV8hli0cHgyWIJI1UqOqBOOx
+	 hy9jv+fz9b8hS4/P3mvdUlh7CS0hz6OTLlx+laXs2JewYV2SY05keDBY+6YHkMJdqvCbI
+	 jzlXA7R8NIjJhVBVtHTrR69MhJ2YNG4Fa9joU/QcEV3qiiYK2LT0678WGa6oB+LggdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Iu3wcC7X;
-	arc=none smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prg6ENrG;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20403606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:58:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20403606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 223B4606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:59:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 223B4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Iu3wcC7X
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-924234c90b7so8187076d6.2
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:58:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prg6ENrG
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce1b9b956ecso441301a12.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:59:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797951499; x=1798556299; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797951576; x=1798556376; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Um2bSZZtRoLraJppfI79Kq9KcpdUbh6mVrL7qSYoUhg=;
-        b=Iu3wcC7XNj4AO/ngFSM+jea2KLqAUFEZLXmIUmOJS3BrI4ZpQM+Gsl/ir9ce/oRYm3
-         /xh1qHJQjFUAKrfWvF5GA6cnTW/aFLdNwnkVQNYIUJ0RXyQ7Z1pkHn6bhdS/o/UoFh0v
-         5ygH/bFt+CwyVZ6QCMDp1HmU7TqpzZCjeyG68huJzjekJ0/NNHqsPk8bx54pDHGFIuXH
-         FgXTGTgy9wIOkCZpQLAuBiKvXbCZ/TtYrecOK7J44stXRcFqcS6s14NqtP3STCQb34LC
-         bVH9p5YS5Q9K0atrSZ3RkrPNSGxuqFkVKz2bdm8S2uJVddd0jqNeVLr7MASYP7692tN4
-         g2aA==
+        bh=qTkS1aT+M3ucI8L3Om1eobT+3XLsKupvr6EJS++MZDk=;
+        b=prg6ENrGAp+6sWsp9+ziGGMfTr61szhtj9U0FNUdgPeW14oRAmN7Re6+h1fC27DF6I
+         dxHUkzeejsRBvsjw+kp03lHU40JRaa1WYq/RsgyYOvFEOK/B1GqU5pwi+W+xyWmDeylM
+         Xyy4PETVQ2XVjwgAthxUX2mqVAzKDCUDiDq8UmVwM8Z3UHmjf7mBq5g691X2e6gZef0z
+         g/xKqOFp1um6zKuK7gJeX2s7V6zOlo/wz72s4LtDyQkW2/mig/uLvtFld/cbSw29czFn
+         YNOj1nqaE90K2VUcmAMbLULSIA+8aS2Lew57LETHPGLVyYnOGhsb/TgoMEkti3I6P9Ic
+         +Wdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797951499; x=1798556299;
+        d=1e100.net; s=20260707; t=1797951576; x=1798556376;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Um2bSZZtRoLraJppfI79Kq9KcpdUbh6mVrL7qSYoUhg=;
-        b=BNjlz1abFbmp5+v9mvF55gNv5pHg21tI5cVtekShPu26dkasObWKnFViWmxfWcbarh
-         f2raT9DHqPRsCxu6Y97zCVlxgYZprMuFfDd0dqzcKZcjjeU6tlR758io1LGo+Cwu2zg2
-         6iiyr/78qdJEQUrAW+9o0bJB/Ovv6oBpovLrijglmoReZjtsrMOJZsxFxjDeQaC2iV5r
-         AMdKH995w6uBYLUEGttf+spKR+A16IMAIaqgjGewKYzhuoTXGk0bIWofk4071OO4tvqk
-         1lOxfyYcN3kZtnxjqmWMq0NNvGyIqSpIPFa1uB9f54nCSs+2yvn5eMfXhj4qXloC/kX1
-         gn4Q==
-X-Forwarded-Encrypted: i=1; AL+hErF/nseEuY2b9k4epYlA0PAO0+hZV81/e70BjqAO6dl0TE5owxDZOW6Ec+SbRAV6W0V9MKpIzb3py+DKbIw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmCUKIIWR84r0KfOgoLK3Xx7GFPaqNZFZaB4Ke32s1uS8Z32Qb
-	bzvIvlP1qb7p6KFdKWEYrbLj0b1Vee/yAzA4jv0rGwHetvO5cUs1ZMT2
-X-Gm-Gg: AZFdTZes1inMRe0g2ezCA/bvKKe3Z+JBvZZsjy6oA5nuzPklYrOFE5oXo6wuZGF6QgA
-	FSt6TopZ09EpbikTtDu+dC8Wp5MfnZLNEOP/Tl7dS+KPpGj5VNhZyH8IMaPTwjAa3YrJ7ohg1NV
-	loHH6gSXrXMeJJydRrCbp3I26u3K1Y3O7xQWICiJ7FebsgpNT3zPBwXcrjc2S4ZGHZT4XL240lF
-	17sxf+MumtYF1OKEG41N9IRKp1MekSA9xhiV7CXQi1fYKM8BQleZliZ9tqpBNoWVRRd3WatJRGh
-	yKuZggFSmbmFUKrDbDF5MC6wPBk+O01LnXMiM4IVLRWqvaE/gP21G0U5TSsArpD+bjVk3EgUsvD
-	NhIxJDpHnPvUQwbKu2sH5sbDQAUYrHfluAdAGpUarmViQ97pHLPVUCWQ/gNUFGyaT+VCaudRqbo
-	wKV9myVzXif9xKrEOqG6b9aWZMe0wzVcB6+K464uFdGyk+ugh/zl3Q4sZ0s0Psozxf+gVfVcRrv
-	t7CL3kngxxPMZe4WI8SqsTjZwI3wDnFU5wSJNd5g3jSGtjJYFVDuBPI3FjT2yEeB9/wBD+LWav8
-	JsZWlBKnkQgYP2Bip3xqkGnkGxvOt3PJox6SQYteR3G+GJv2xM7tFVt/C4DjG8Oz/NrYjfX7/A6
-	HDuU/07GgOY53cWLC47lyFs/ddPYv
-X-Received: by 2002:a05:6214:440d:b0:924:8db4:2242 with SMTP id 6a1803df08f44-9249fc5ac48mr39882576d6.8.1797951499111;
-        Tue, 22 Dec 2026 06:58:19 -0800 (PST)
-Received: from holowork.tail3176d.ts.net ([71.104.86.121])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef4244asm83032346d6.41.2026.12.22.06.58.18
+        bh=qTkS1aT+M3ucI8L3Om1eobT+3XLsKupvr6EJS++MZDk=;
+        b=ywFp+eqTNvuvN9xqsQ/6YfMFKCOkvYwsznlkBxWQ4SgDPifDMT7lzSwGCLMY1tdHjO
+         arc9BvTh8vjiTSnf2mYYN90eI88lDGjYNZpzrnN9AEpEodshsEuiGWQntMUTCJosDAhe
+         2Pks3iv4uY8QkTtqIXYsEss7nfBYGhMEHu8eDRE2fC5lZwt4zKqfj7d0oyuPfQN5zP1P
+         zaJ47Q9ayHPgPhLNZQ1kPCxlst8SzWtcYCqfDj8qtxS3xH7Z4OokPnQpatFmzlTFrMXh
+         lUzVUtGG5yvKG9pYW7d1KQk5CgrdknjTCBgBKXUxwAVdV0Kvtk9mKaNadZl5SJ2MwC5C
+         0hpQ==
+X-Forwarded-Encrypted: i=1; AL+hErGSieEjnw9LRvWHCUSfoa8dikX/fosH7Yi08gs5mRrn/NZlI0GFFgjbzFk8S+U5zWqIXxCoevsx6vL4O9c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSX5dfheiATqkGOBAl1gir+HaCqvL3Zq4GrlJCfuL4pU8a1dun
+	NYy68ppt+3AAdheTdCAI7swVVyQmlqOMlC6z9vFD3n3AehFc68ZZ3vUS
+X-Gm-Gg: AZFdTZcHLq9NT+A63rDrhbUSyIytiWGi0IeTXzJk29sNE/RJW+ximKCcGhphpqzsLRQ
+	t+kogryB1sddh7kHL/mdVxlyS8HRKoKJE19yXDAkZdWf207GJir48MaTv9FJRa7lCdgSWN0ETnA
+	Tso/NZFpniAzav0+ikKwGswmAunqsSNw7nnBq9u5d3wuUofnUqnPDOcwml7LE/KWTBGxLJnQ3GC
+	hVDV+vXF0+DmM5LLFH3Yie+ELlVnVgQlpGxhT6b2oOldIGLM24MDaRmesEVaNAMvlS8WejA87Ae
+	9xJpSJYYVCY14vmNgCr54d0qe9diUWy9cpDazVw22a5s5G7oFjkoIYHFIeU+IrIxiugBg10Ilv1
+	TGX499O1JqyA/+KiTVEC8nkhiHn5ubx/vh4lR9Cfiy1A1DAq81pb0WS8EfmcbQ1iW7IALBsa/79
+	EdGRTtLllifNDj6R5DMvfBO10oYcznaS9feuhdvbzGaT6uO4pZJOJpFlKRLJLXgnBlbkwQLKUq7
+	NJNDx0L860x638HLkbPU2+s1RfYTNBN2Z0GjK6Sr6NDFVX4MZm32cBylmB1j2V8byptB9fg0mCp
+	gv76G3EPGTJ1R5LvgeSqbI19szlh7Yb+RjnDMTWfid7NnAcZp4KHf8s+W07PwCm018waodhj2CQ
+	kRbg+NtCqXDrdaA==
+X-Received: by 2002:a05:6a21:2c03:b0:3e0:dc12:8908 with SMTP id adf61e73a8af0-430de2ed222mr2044116637.81.1797951576378;
+        Tue, 22 Dec 2026 06:59:36 -0800 (PST)
+Received: from penguine-hp-laptop15 ([157.15.89.51])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d129e96sm9019721a12.6.2026.12.22.06.59.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 06:58:18 -0800 (PST)
-From: Fabio Piparo <holofermes@gmail.com>
-To: Javier Martinez Canillas <javierm@redhat.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Amit Barzilai <amit.barzilai22@gmail.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	dri-devel@lists.freedesktop.org,
+        Tue, 22 Dec 2026 06:59:36 -0800 (PST)
+From: Swapnil Shinde <shindeswapnil028@gmail.com>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Johan Hedberg <johan.hedberg@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Fabio Piparo <holofermes@gmail.com>
-Subject: [PATCH v2 2/2] drm/ssd130x: Parameterize ssd132x family and fix SSD1322 support
-Date: Tue, 22 Dec 2026 09:55:00 -0500
-Message-ID: <20261222145500.513462-3-holofermes@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222145500.513462-1-holofermes@gmail.com>
-References: <20261222145500.513462-1-holofermes@gmail.com>
+	Swapnil Shinde <shindeswapnil028@gmail.com>
+Subject: Re: [PATCH bluetooth-next v6] Bluetooth: btusb: Fix RTL8723DE warm reboot
+Date: Tue, 22 Dec 2026 20:29:31 +0530
+Message-ID: <20261222145931.9386-1-shindeswapnil028@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213210926.10751-1-shindeswapnil028@gmail.com>
+References: <20261213210926.10751-1-shindeswapnil028@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,364 +103,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The SSD1322 has been in the match tables since commit fdd591e00a9c
-("drm/ssd130x: Add support for the SSD132x OLED controller family") as
-a member of the ssd132x family, which was brought up on an SSD1327. The
-two controllers share the 4-bit grayscale pixel format and many opcodes,
-but the ssd132x path cannot produce an image on an SSD1322:
+Hi Luiz,
 
-- Command parameters travel on the data path, as on the SSD1351.
-- Several opcodes differ (display normal, multiplex ratio, contrast,
-  and precharge voltage).
-- Each column address covers four Segments instead of two, pixel data
-  requires a Write RAM command (0x5c), and pixel pairs pack
-  high-nibble first.
+Gentle ping on v6 of this patch, which addresses the Sashiko review points
+(scoping the shutdown quirk to 0x0bda:0xb009, keeping runtime autosuspend
+disabled across probe, serializing hdev->shutdown() under hci_req_sync_lock(),
+and canceling pending work/urbs).
 
-Keep the SSD1322 in SSD132X_FAMILY, parameterize the shared ssd132x
-helpers through struct ssd130x_deviceinfo (keeping buffer sizing, pitch,
-and packing at two pixels per byte), apply col_offset to the column
-ranges, and add SSD1322 init and contrast helpers.
+It has been hardware-verified on RTL8723DE across Linux 6.12 LTS and 7.3
+kernels (tested on Arch/Omarchy, Debian 13, Fedora 45, Linux Mint 22.3,
+and Zorin OS 18.2). Please let me know if any further changes are needed.
 
-The init sequence follows the Newhaven NHD-3.12-25664UCW2 datasheet,
-including its analog settings for the module, with the default display
-clock set in device_info, contrast applied through
-ssd1322_set_contrast(), and dual COM line mode enabled only up to 64
-rows per the datasheet.
-
-Signed-off-by: Fabio Piparo <holofermes@gmail.com>
----
- drivers/gpu/drm/solomon/ssd130x.c | 163 +++++++++++++++++++++++++-----
- drivers/gpu/drm/solomon/ssd130x.h |   9 ++
- 2 files changed, 148 insertions(+), 24 deletions(-)
-
-diff --git a/drivers/gpu/drm/solomon/ssd130x.c b/drivers/gpu/drm/solomon/ssd130x.c
-index c430146f05c..7ed9d3bbcae 100644
---- a/drivers/gpu/drm/solomon/ssd130x.c
-+++ b/drivers/gpu/drm/solomon/ssd130x.c
-@@ -14,6 +14,7 @@
- #include <linux/bits.h>
- #include <linux/delay.h>
- #include <linux/gpio/consumer.h>
-+#include <linux/log2.h>
- #include <linux/math.h>
- #include <linux/property.h>
- #include <linux/pwm.h>
-@@ -46,7 +47,7 @@
- 
- #define SSD130X_PAGE_HEIGHT 8
- 
--#define SSD132X_SEGMENT_WIDTH 2
-+#define SSD132X_PIXELS_PER_BYTE 2
- 
- /* ssd13xx commands */
- #define SSD13XX_CONTRAST			0x81
-@@ -121,6 +122,28 @@
- #define SSD130X_SET_VCOMH_VOLTAGE		0xbe
- #define SSD132X_SET_FUNCTION_SELECT_B		0xd5
- 
-+/* ssd1322 commands */
-+#define SSD1322_WRITE_RAM			0x5c
-+#define SSD1322_SET_DISPLAY_NORMAL		0xa6
-+#define SSD1322_EXIT_PARTIAL_DISPLAY		0xa9
-+#define SSD1322_SET_DISPLAY_ENHANCE_A		0xb4
-+#define SSD1322_SET_PRECHARGE_VOLTAGE		0xbb
-+#define SSD1322_SET_CONTRAST_CURRENT		0xc1
-+#define SSD1322_SET_MASTER_CONTRAST		0xc7
-+#define SSD1322_SET_MULTIPLEX_RATIO		0xca
-+#define SSD1322_SET_DISPLAY_ENHANCE_B		0xd1
-+#define SSD1322_SET_COMMAND_LOCK		0xfd
-+
-+/* ssd1322 remap first byte (data of SSD13XX_SET_SEG_REMAP) */
-+#define SSD1322_SET_REMAP_NIBBLE		BIT(2)
-+#define SSD1322_SET_REMAP_COM_SCAN		BIT(4)
-+/* ssd1322 remap second byte (data of SSD13XX_SET_SEG_REMAP) */
-+#define SSD1322_SET_REMAP_B_RESERVED		BIT(0)
-+#define SSD1322_SET_REMAP_DUAL_COM		BIT(4)
-+
-+#define SSD1322_CLOCK_DIV_MAX			1024
-+#define SSD1322_DUAL_COM_MAX_HEIGHT		64
-+
- /* ssd133x commands */
- #define SSD133X_SET_COL_RANGE			0x15
- #define SSD133X_SET_ROW_RANGE			0x75
-@@ -550,9 +573,12 @@ static int ssd130x_init(struct ssd130x_device *ssd130x)
- 
- static int ssd132x_init(struct ssd130x_device *ssd130x)
- {
-+	unsigned int columns = DIV_ROUND_UP(ssd130x->width,
-+					    ssd130x->device_info->segment_width);
- 	const u8 cmds[] = {
- 		2, SSD13XX_CONTRAST, 0x80,
--		3, SSD132X_SET_COL_RANGE, 0x00, ssd130x->width / SSD132X_SEGMENT_WIDTH - 1,
-+		3, SSD132X_SET_COL_RANGE, ssd130x->col_offset,
-+		   ssd130x->col_offset + columns - 1,
- 		3, SSD132X_SET_ROW_RANGE, 0x00, ssd130x->height - 1,
- 		/*
- 		 * Horizontal Address Increment
-@@ -579,6 +605,71 @@ static int ssd132x_init(struct ssd130x_device *ssd130x)
- 	return ssd130x_run_cmd_seq(ssd130x, cmds);
- }
- 
-+static int ssd1322_set_contrast(struct ssd130x_device *ssd130x, u32 brightness)
-+{
-+	return ssd130x_write_cmd(ssd130x, 2, SSD1322_SET_CONTRAST_CURRENT, brightness);
-+}
-+
-+static int ssd1322_init(struct ssd130x_device *ssd130x)
-+{
-+	unsigned int columns = DIV_ROUND_UP(ssd130x->width,
-+					    ssd130x->device_info->segment_width);
-+	/*
-+	 * Horizontal address increment, nibble remap and reversed COM scan
-+	 * direction. Rotation is not supported, so the remap bytes are fixed.
-+	 */
-+	const u8 remap = SSD1322_SET_REMAP_NIBBLE | SSD1322_SET_REMAP_COM_SCAN;
-+	const u8 remap_b = SSD1322_SET_REMAP_B_RESERVED |
-+			   (ssd130x->height <= SSD1322_DUAL_COM_MAX_HEIGHT ?
-+			    SSD1322_SET_REMAP_DUAL_COM : 0);
-+	const u8 *cmds;
-+	u8 dclk;
-+	int ret;
-+
-+	if (!is_power_of_2(ssd130x->dclk_div) ||
-+	    ssd130x->dclk_div > SSD1322_CLOCK_DIV_MAX) {
-+		drm_err(&ssd130x->drm, "Invalid display clock divisor %u\n",
-+			ssd130x->dclk_div);
-+		return -EINVAL;
-+	}
-+
-+	dclk = SSD130X_SET_CLOCK_DIV_SET(ilog2(ssd130x->dclk_div)) |
-+	       SSD130X_SET_CLOCK_FREQ_SET(ssd130x->dclk_frq);
-+
-+	cmds = (const u8[]) {
-+		/* Unlock the controller */
-+		2, SSD1322_SET_COMMAND_LOCK, 0x12,
-+		1, SSD13XX_DISPLAY_OFF,
-+		3, SSD132X_SET_COL_RANGE, ssd130x->col_offset,
-+		   ssd130x->col_offset + columns - 1,
-+		3, SSD132X_SET_ROW_RANGE, 0x00, ssd130x->height - 1,
-+		2, SSD132X_SET_CLOCK_FREQ, dclk,
-+		2, SSD1322_SET_MULTIPLEX_RATIO, ssd130x->height - 1,
-+		2, SSD132X_SET_DISPLAY_OFFSET, 0x00,
-+		2, SSD132X_SET_DISPLAY_START, 0x00,
-+		3, SSD13XX_SET_SEG_REMAP, remap, remap_b,
-+		2, SSD132X_SET_GPIO, 0x00,
-+		2, SSD132X_SET_FUNCTION_SELECT_A, 0x01,
-+		3, SSD1322_SET_DISPLAY_ENHANCE_A, 0xa0, 0xfd,
-+		2, SSD1322_SET_MASTER_CONTRAST, 0x0f,
-+		1, SSD132X_SELECT_DEFAULT_TABLE,
-+		2, SSD132X_SET_PHASE_LENGTH, 0xe2,
-+		3, SSD1322_SET_DISPLAY_ENHANCE_B, 0xa2, 0x20,
-+		2, SSD1322_SET_PRECHARGE_VOLTAGE, 0x1f,
-+		2, SSD132X_SET_PRECHARGE_PERIOD, 0x08,
-+		2, SSD130X_SET_VCOMH_VOLTAGE, 0x07,
-+		1, SSD1322_SET_DISPLAY_NORMAL,
-+		1, SSD1322_EXIT_PARTIAL_DISPLAY,
-+		0,
-+	};
-+
-+	ret = ssd130x_run_cmd_seq(ssd130x, cmds);
-+	if (ret < 0)
-+		return ret;
-+
-+	return ssd1322_set_contrast(ssd130x, ssd130x->contrast);
-+}
-+
- static int ssd130x_set_contrast(struct ssd130x_device *ssd130x, u32 brightness)
- {
- 	return ssd130x_write_cmd(ssd130x, 2, SSD13XX_CONTRAST, brightness);
-@@ -759,15 +850,22 @@ const struct ssd130x_deviceinfo ssd130x_variants[] = {
- 	},
- 	/* ssd132x family */
- 	[SSD1322_ID] = {
-+		.default_dclk_div = 2,
-+		.default_dclk_frq = 9,
- 		.default_width = 480,
- 		.default_height = 128,
-+		.segment_width = 4,
-+		.cmd_params_are_data = true,
-+		.needs_write_ram = true,
-+		.nibble_hi_first = true,
- 		.family_id = SSD132X_FAMILY,
--		.init = ssd132x_init,
--		.set_contrast = ssd130x_set_contrast,
-+		.init = ssd1322_init,
-+		.set_contrast = ssd1322_set_contrast,
- 	},
- 	[SSD1325_ID] = {
- 		.default_width = 128,
- 		.default_height = 80,
-+		.segment_width = 2,
- 		.family_id = SSD132X_FAMILY,
- 		.init = ssd132x_init,
- 		.set_contrast = ssd130x_set_contrast,
-@@ -775,6 +873,7 @@ const struct ssd130x_deviceinfo ssd130x_variants[] = {
- 	[SSD1327_ID] = {
- 		.default_width = 128,
- 		.default_height = 128,
-+		.segment_width = 2,
- 		.family_id = SSD132X_FAMILY,
- 		.init = ssd132x_init,
- 		.set_contrast = ssd130x_set_contrast,
-@@ -907,12 +1006,13 @@ static int ssd132x_update_rect(struct ssd130x_device *ssd130x,
- 			       struct drm_rect *rect, u8 *buf,
- 			       u8 *data_array)
- {
--	unsigned int segment_width = SSD132X_SEGMENT_WIDTH;
--	unsigned int col = rect->x1 / segment_width;
-+	unsigned int segment_width = ssd130x->device_info->segment_width;
-+	unsigned int col = ssd130x->col_offset + rect->x1 / segment_width;
- 	unsigned int row = rect->y1;
- 	unsigned int width = drm_rect_width(rect);
- 	unsigned int height = drm_rect_height(rect);
- 	unsigned int columns = DIV_ROUND_UP(width, segment_width);
-+	unsigned int pitch = DIV_ROUND_UP(width, SSD132X_PIXELS_PER_BYTE);
- 	unsigned int rows = height;
- 	struct drm_device *drm = &ssd130x->drm;
- 	u32 array_idx = 0;
-@@ -929,10 +1029,9 @@ static int ssd132x_update_rect(struct ssd130x_device *ssd130x,
- 	 * Each Segment has a 4-bit pixel and each Common output has a
- 	 * row of pixels. When using the (default) horizontal address
- 	 * increment mode, each byte of data sent to the controller has
--	 * two Segments (e.g: SEG0 and SEG1) that are stored in the lower
--	 * and higher nibbles of a single byte representing one column.
--	 * That is, the first byte are SEG0 (D0[3:0]) and SEG1 (D0[7:4]),
--	 * the second byte are SEG2 (D1[3:0]) and SEG3 (D1[7:4]) and so on.
-+	 * two Segments (e.g: SEG0 and SEG1) stored in the lower and
-+	 * higher nibbles of a byte, or the reverse when nibble_hi_first
-+	 * is set. Each column address covers segment_width Segments.
- 	 */
- 
- 	/* Set address range for horizontal addressing mode */
-@@ -944,20 +1043,27 @@ static int ssd132x_update_rect(struct ssd130x_device *ssd130x,
- 	if (ret < 0)
- 		return ret;
- 
-+	if (ssd130x->device_info->needs_write_ram) {
-+		ret = ssd130x_write_cmd(ssd130x, 1, SSD1322_WRITE_RAM);
-+		if (ret < 0)
-+			return ret;
-+	}
-+
- 	for (i = 0; i < height; i++) {
- 		/* Process pair of pixels and combine them into a single byte */
--		for (j = 0; j < width; j += segment_width) {
-+		for (j = 0; j < width; j += SSD132X_PIXELS_PER_BYTE) {
- 			u8 n1 = buf[i * width + j];
--			u8 n2 = buf[i * width + j + 1];
-+			u8 n2 = j + 1 < width ? buf[i * width + j + 1] : 0;
- 
--			data_array[array_idx++] = (n2 & 0xf0) | (n1 >> 4);
-+			if (ssd130x->device_info->nibble_hi_first)
-+				data_array[array_idx++] = (n1 & 0xf0) | (n2 >> 4);
-+			else
-+				data_array[array_idx++] = (n2 & 0xf0) | (n1 >> 4);
- 		}
- 	}
- 
- 	/* Write out update in one go since horizontal addressing mode is used */
--	ret = ssd130x_write_data(ssd130x, data_array, columns * rows);
--
--	return ret;
-+	return ssd130x_write_data(ssd130x, data_array, pitch * rows);
- }
- 
- static int ssd133x_update_rect(struct ssd130x_device *ssd130x,
-@@ -1088,13 +1194,15 @@ static void ssd130x_clear_screen(struct ssd130x_device *ssd130x, u8 *data_array)
- 
- static void ssd132x_clear_screen(struct ssd130x_device *ssd130x, u8 *data_array)
- {
--	unsigned int columns = DIV_ROUND_UP(ssd130x->width, SSD132X_SEGMENT_WIDTH);
-+	unsigned int columns = DIV_ROUND_UP(ssd130x->width,
-+					    ssd130x->device_info->segment_width);
-+	unsigned int pitch = DIV_ROUND_UP(ssd130x->width, SSD132X_PIXELS_PER_BYTE);
- 	unsigned int height = ssd130x->height;
- 	int ret;
- 
--	memset(data_array, 0, columns * height);
-+	memset(data_array, 0, pitch * height);
- 
--	ret = ssd132x_set_col_range(ssd130x, 0, columns);
-+	ret = ssd132x_set_col_range(ssd130x, ssd130x->col_offset, columns);
- 	if (ret < 0)
- 		return;
- 
-@@ -1102,8 +1210,14 @@ static void ssd132x_clear_screen(struct ssd130x_device *ssd130x, u8 *data_array)
- 	if (ret < 0)
- 		return;
- 
-+	if (ssd130x->device_info->needs_write_ram) {
-+		ret = ssd130x_write_cmd(ssd130x, 1, SSD1322_WRITE_RAM);
-+		if (ret < 0)
-+			return;
-+	}
-+
- 	/* Write out update in one go since horizontal addressing mode is used */
--	ssd130x_write_data(ssd130x, data_array, columns * height);
-+	ssd130x_write_data(ssd130x, data_array, pitch * height);
- }
- 
- static void ssd133x_clear_screen(struct ssd130x_device *ssd130x, u8 *data_array)
-@@ -1171,12 +1285,13 @@ static int ssd132x_fb_blit_rect(struct drm_framebuffer *fb,
- 				struct drm_format_conv_state *fmtcnv_state)
- {
- 	struct ssd130x_device *ssd130x = drm_to_ssd130x(fb->dev);
-+	unsigned int segment_width = ssd130x->device_info->segment_width;
- 	unsigned int dst_pitch;
- 	struct iosys_map dst;
- 
- 	/* Align x to display segment boundaries */
--	rect->x1 = round_down(rect->x1, SSD132X_SEGMENT_WIDTH);
--	rect->x2 = min_t(unsigned int, round_up(rect->x2, SSD132X_SEGMENT_WIDTH),
-+	rect->x1 = round_down(rect->x1, segment_width);
-+	rect->x2 = min_t(unsigned int, round_up(rect->x2, segment_width),
- 			 ssd130x->width);
- 
- 	dst_pitch = drm_rect_width(rect);
-@@ -1737,14 +1852,14 @@ static int ssd132x_crtc_atomic_check(struct drm_crtc *crtc,
- 	struct ssd130x_device *ssd130x = drm_to_ssd130x(drm);
- 	struct drm_crtc_state *crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
- 	struct ssd130x_crtc_state *ssd130x_state = to_ssd130x_crtc_state(crtc_state);
--	unsigned int columns = DIV_ROUND_UP(ssd130x->width, SSD132X_SEGMENT_WIDTH);
-+	unsigned int pitch = DIV_ROUND_UP(ssd130x->width, SSD132X_PIXELS_PER_BYTE);
- 	int ret;
- 
- 	ret = drm_crtc_helper_atomic_check(crtc, state);
- 	if (ret)
- 		return ret;
- 
--	ssd130x_state->data_array = kmalloc_array(columns, ssd130x->height, GFP_KERNEL);
-+	ssd130x_state->data_array = kmalloc_array(pitch, ssd130x->height, GFP_KERNEL);
- 	if (!ssd130x_state->data_array)
- 		return -ENOMEM;
- 
-diff --git a/drivers/gpu/drm/solomon/ssd130x.h b/drivers/gpu/drm/solomon/ssd130x.h
-index c0d2397dd4e..44d61e781e0 100644
---- a/drivers/gpu/drm/solomon/ssd130x.h
-+++ b/drivers/gpu/drm/solomon/ssd130x.h
-@@ -56,6 +56,8 @@ struct ssd130x_deviceinfo {
- 	u32 default_dclk_frq;
- 	u32 default_width;
- 	u32 default_height;
-+	/* Number of horizontal pixels per column address (ssd132x family) */
-+	u32 segment_width;
- 	bool need_pwm;
- 	bool need_chargepump;
- 	bool page_mode_only;
-@@ -64,6 +66,13 @@ struct ssd130x_deviceinfo {
- 	 * instead of as further command bytes.
- 	 */
- 	bool cmd_params_are_data;
-+	/* Whether a Write RAM command precedes pixel data (ssd132x family) */
-+	bool needs_write_ram;
-+	/*
-+	 * Whether 4-bit grayscale bytes pack the leftmost pixel in the high
-+	 * nibble instead of the low nibble (ssd132x family).
-+	 */
-+	bool nibble_hi_first;
- 
- 	enum ssd130x_family_ids family_id;
- 
--- 
-2.53.0
-
+Best regards,
+Swapnil
