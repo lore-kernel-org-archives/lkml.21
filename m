@@ -1,91 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.2.88.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797976161;
-	b=K1i15AGjQ5KaXnuycztd8cObjgY4kglTSFfxLB9QMsM1Hx+wTYCrFIyftqZLfOJpOZ95
-	 vCdKbdUXD8Lzz1bQj5xdWEh6Nk/iGBlsZqfc6LUyRUJeCUOm3zDjTxpqFWgtQ46KNR9Eg
-	 Bz3PhCobycf3NSSd/sCw3GGJMwykvusdAYmsx6T6V+woHOsil/cgi32RL6YcYJrt7ZBqS
-	 YaeiSM8wLQy3S5AZrzjog7ADhd44CCGzWM0ZBTi4H9JkrAiixYeaOtNnojpIkFYT+xPxs
-	 88KAxFrs2MPgq8cAXK4tfyz02Ic7NDjpwqZhFRKwRpls/W2tihBNbrFQHW2gMu/C7kQ==
+	t=1797976306;
+	b=bWGEmUF7Dd0GFiJMW4gVk7QJl/buH786RQiOJXzIkJZeYwp1qavcnC8047AdTeWb7/iS
+	 i+cPdFp1ZkhiZH9ltOfpEcG2DcCPutzMHUf/85FZ1YMGJoL5pG5nO53GxoRYIFyQdFyKG
+	 n4t6UZbqLN91DuyyEGI9KMXEGIMbCL4E3G2XC3OyIFdprvLHj6hAGtFMKpupxXxWh4PLt
+	 dNmilGNDjkVjw8iUpwU5+bWH07xZ+ABxUgh9W4JkGMRHM2Xf3y8INX1aq8tApYZCfYo25
+	 khnlVrv1+AdjjMlCIGO8f3/XpoaJyznAmGG0tjPAnDh59pp370j2d2FDWZcJB3CqaIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976161;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 To:Cc:References:Subject:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=+Ix84KyN4iuLhO7N2+SB3AYqMp3+mvzxPySMtqFmjvw=;
-	b=UqZk0jACh9wG3eAEi5sv1+V3dxGcdOAFHSxpjqG90fB17DnAHjtTQHrzzWz6/uw+Ya9a
-	 E2GadbTY1NfzKVzugAGjaJIXFXLvOfBS0WkLLaL3QqG7zVoEp1rDnbbbrFyilL/e2kKeh
-	 eWRRD/M8aF0oJvW89EqIs9UtjJ7v23iJuEAK2Rmp3DGhxMaenpfLdjDyB/S/E8+tLBmJi
-	 /1r2EGHlI8WOp6bchEpPLIxENK5BEk7HFHHLD/qplpH+2DOQLjLLDnxnRi5AZWZ4Whd+f
-	 l8WgNpvUqJrecIJAUWt7MifFld7F1H4crFTVLSBiExWLRasE+Hu0n+h1Ey0bMrovWbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976306;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=E5zMWNMmPCwo9fxyjGIUlK7DcKc2SVwrI4DgJCni6Dk=;
+	b=jNYNGZqf6NKrGSLAA4nUVVqCd4M1F5jpYMM1B6u1ldO7Mm6AGiFcGv098ssJIDxg7Gzq
+	 1BH/A9QdSWyjZLBurvGwX6DM+LE1ROprH9b2bRDT56FmXbVC6PHKl7kx9rVxRIuIP+EfD
+	 eH/XvfFozeB1JTUozNYHDl8XHsGN2p+vkJc1k1UH9Af4o75wsfFBBgv7e8xqyV9ulQIM8
+	 VaHIaK7u23OdWqHeuCToWVY6YKAnquYCQGk1S1LDTBFjxLtY0rbZngJY5jTgD+GR0qlF3
+	 9nHEW3QbCeXlhCtfIx20PXTgh7+FciNCQ9OaizbvpIOfTN/vgmkj4xlSBo8G7XHz2Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=hnJjjWeC;
-	arc=none smtp.remote-ip=34.2.88.16
-Received: from sonic.asd.mail.yahoo.com (sonic-euwe9-0017.asd.mail.yahoo.com [34.2.88.16])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pU5QVpoL;
+	arc=none smtp.remote-ip=209.85.161.49
+Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83F86606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:49:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83F86606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74FCA606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:51:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74FCA606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=hnJjjWeC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797976158; bh=+Ix84KyN4iuLhO7N2+SB3AYqMp3+mvzxPySMtqFmjvw=;
- h=Date:To:Cc:References:Subject:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
- b=hnJjjWeCz4ZmV4+Q3iYssSaMNl+1Ie7/rWvthkcdzTLBmw7303PiuS9Zp89KcARX3no6vVBoemT
- U7zUEC7gHGs65gmrsQoKfS/pTbS2H9fbzyNrBP4iaX/Si5RwIoSjsxYJ7uLvdARwLOfF0mWS0xoat
- BLF5Jvnsp01k20IQb2+GKWb/0SOSD/Z1MVBrC/tXbRDYzqY2s6ScrT9aQ1NTG0SAvyWf1Dia4nbzq
- 0fzeJh2bxlSeG6G3faBlJJ8iJpRi6IpVr+Xhq1aPnfyyNlklLig0xQ3qKnmQnp0XPMUjPx/7JTVIA
- styepQuMzYt+fAmuH0iOdVLbLLTEE1lvEXDA==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797976158; bh=82X+XOxMCi9PSi/duCrToEuzT0c1YJMFc3HZrhY7ERR=;
- h=X-Sonic-MF:Date:To:Subject:From:From:Subject; b=JtSVeJWHtHrJJlOon7Fxcx4oBT2
- /hlp7MBHf/wDSMIppp2wjwQHC4Ym1z2wanOPRg6gVnF3cPV6THkAIzVyU8jmcOz9/tJnqre4KPyLE
- dNL1xn2vGOEQG5NjjufihscisyE2mdh/5SlPlC5UGe9uWfB9qjV+9BRprUqmPlASK5gzarWTyE8A1
- V61AnkY3nw88vd0LqeGdBK32EsFGqMcYftDnP69aXvdb3FYkGss1rzoH6siC9fjSjamlbrIc4Hgib
- 4ScsFb6QYaMTeEMINZRcuAmarkJ0GV6aDu53wslMvVxBDbS3g0agI15AEnyKBj6n4y+0Hve958FAH
- qQfr8+A==
-X-YMail-OSG: GoxkDFQVM1nVltnzKzKKx4Z3JvqsaceAURS_S_sLTtuQzwBfiod_h8FhSowOLvf
- .45pj1LjmhN.9vy64Fru.aj1ts9QQJJ5qVQ3hwPvUI9D7T0lHsgOTi0hBRUOvipebYhizR4r4j9u
- R7qJgFMw1P.bYhDe_eQjI17Sui2M_Qtj.92k.y0QQLl.UWvfyzytOi68TH4jT1q9bcevL7F2zbhX
- AKPqlD_0gUqX0u8czkHf4NmQKYHYhZMreVLBeyai.TgiZmkMT5bjvwIqWuD7ZCuFtsZws05.w7et
- sUVs1FJtOQYAuwF68J6UF_5Vpyfuj_eNtBJTD2KrxkQHaYtL8fUYdBJMS51SOlBSBJtRVuhVObag
- XIJNZY5jciK61PrAfq7wSY99hXFeFPjqfCU26sC5ZjKJS7NazK2JzfSC.mt.otUDfViSMUSCyS6P
- arSNDMX.PFB6rrHMVGoReYwC4ufmQuFWRPyVKr_kqrbfNH.NK27mesEpxS05XUVeGNLU3_dAzOFX
- MXCwBuU4vyhMrvwV3cUusjMne5NtN8kkVKZq14gxeaWViq2YDoR3J7m5BYdCjBhe7QeSFPMnb9I3
- By_Wn8XFRvxwv.7PF4KkMkQwQJzLEZntwhlkrE.do3Yh3YZDsNyjv9Ue6IJoWKH00WGMbKOmhF3T
- 6QpjhOhYtLKYYHYEvNtQwNA_Oc1eNhbWDMmQLBvf9eExUW06PLruMilxBlVj4TMv75B5wbQI.JM7
- wMIeQc6iGdldtd0fVrfevJs3kAyEDqvH2ewulxyBvl.iZNrbxaT2i01uSDJ0xA.gSXlNK.WK2U0p
- yd.fFgojaGdYKhhafdUzL95Qjp6n1stTIRyWj5dzMvL4BXvPONwcS6uZi.ALbhEoT9ZXCn16Qpre
- wiFYvKIcfy91tP1yl_4YGiibx3t_KdwQ2Sn0ZZQXqNpwsubO3xiuNHCDK1cIwQ9TDESGcMCdcfZY
- XpVGy_l1tU76rA_ZHbGnfrlGpobIVNK6LcTLKlWEEO4caHBKmFI7lvtjsrWAAVkfxDWR9m.U1gCl
- SVSaEGWn0GDwgkQcxyVRS6pK2cA4slaiOpLZvCwx_YiaYVlJWTq7ue3wjMl5VNwMlA4L3ipbpb.a
- RBzMqd4_qYYwilB2vagWlPGmIm9cKMArjQpFj5jgI5TkK7w_M.GLI8MUw10QafBUNgX96ao7y5Km
- 7kwBSA2SA9T.Hsnjw3eDLg2ZW9kOwtBtH1EMtJBaGbtxE6_DPu9zPcR9oZGO27LE1SmNZyq4V8kY
- HHIwjpMir3jjbiFpdromfDlMRUnGU3wo6xfXWUjbo9reBm0XWedNfJ8SSUxke63dsFyaao.ytDw9
- EIPEAjbzhLPTDbHl8PQ0lfx2g7NdCDkf_0kRFZ8hrHO4hrP.byPqU1yh9R1WrZ4FBSarBwmf8a36
- OomrKZcgM0OWJBfwrzpWmRw_B886JYswkikYIIQFzt.t7ZazxbTNx3DLa3gQKmvwcYwpMOF3H8ln
- mBGRKUtm5LUUCwr2rKdGVGz2L9iaTyF4NBDTe_35WTSumi6PeWdXL6inocEIU6dH3fe414RCuX1l
- c17medbWvD8UOdKi8zWn2YqiU9WiLv8RUrFH94CLzrRrjdNjZSmN6_It_kWcBrLYjB_a69OdwL2t
- 4S.fMJNHR3ck.zUqdyjAP4O26gVpIIZGcHu3VHmnictlXoAPXjUjVOx6fDyB1vUNxbF4aAOkoYip
- TjmWDQKIMvb6JBMJ9pjoGtpG1JGRngt7PbAtTGX52p8Ya0RClyKCJhmpw70Qcuv2u4qzQN9M6N8S
- Wjs_CxeNeE7nDdgMr7bR0p1_VN5PHdDi.T71R0QI7XzxHBtKoOeFOATLdPX1zGIB36lNRcbtrSVk
- jguQRvkMvc0DVg8DB3QXTeJO6X9ouEuQy6DIMYf7s86xivvs1Azq6NwETaFipoh7kN.Krd3ka9Bc
- Z4qrRNF6lfkUKqwQnd39Go3dAyZlwso9_7OvjOuNH_iwCwIbNONutX2efK.eFxIF.PwJfMO6DKy0
- -
-X-Sonic-MF: <serdeliuk@yahoo.com>
-X-Sonic-ID: 5494ab9c-c024-42ce-8cbe-2ee5b9260ab3
-Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe9-prod-sonicconsumer-svc-102 with HTTP; Tue, 22 Dec 2026 21:49:18 +0000
-Received: from dip17.lsn.bf1.yahoo.com ([67.195.177.26])
-          by hello (SMTP) with SMTP ID 9e7d101108391f79991e6b9ded6c9ecf;
-          Tue, 22 Dec 2026 21:49:16 +0000 (UTC)
-Message-ID: <09776596-680b-43e7-a3e3-254993a86717@yahoo.com>
-Date: Tue, 22 Dec 2026 22:50:18 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pU5QVpoL
+Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-7321702c4f9so747885eaf.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:51:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797976305; x=1798581105; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=E5zMWNMmPCwo9fxyjGIUlK7DcKc2SVwrI4DgJCni6Dk=;
+        b=pU5QVpoLi/nuCBXFxmd2FxLsKLBNjDYFZnRB44/IEb2M34qCpbB0g4MRbeK9ty5iNB
+         ui9QNBId+WxxGeDT20z6SM9FeiUOrwRB+aI5jQDFwIfyx895OWrdVSR46KI+/7nU54Sy
+         qmoTggkob3k9+AA9f2/ibZfevtc/YwxiWCSIOgfyYhodr0TRI275SMMvhR4hXG/d8igf
+         rtQCryI8G2+d0O1/BfOhSou/qGfQ62b8RpZcFOx7Hda8/thSNzzY5dv2O8fx9eSKaUJ9
+         vAVa9inot5l57sQXbuPd6VZd179QrFzRi2kUCpmSI/lalgMMhPJDo06fUFD7JOShPHUK
+         29MQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797976305; x=1798581105;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=E5zMWNMmPCwo9fxyjGIUlK7DcKc2SVwrI4DgJCni6Dk=;
+        b=k7OOoee5ZFYJbh/HbQ3N1T3B1h2/QFpGU0Obh6IMyBC6w63ApO0Msfzccrf3eFFBZ3
+         Ym7gNZAff6LJKwJDxmpznVYx9Scl3thH5BYtiKSMnLq3jUZWktEUuoFsnWflrRiPUXEy
+         WGqBzIZkziS+4IHqLhujj/UYgnR4HhlcHpeT9YGc7tX9mlQImo9YOzDlzEuqE4pbke2q
+         jqh9ZwUpIHGDCaDgMMA30Dcu/N98S6ctiCb3gcT+xVdoqEb4uJLRPq8xS10S5DmqeABQ
+         fRUqnh4izjKTqfLJmirHVZH0fu4s0WyzG48slqJzsOb6AW6ccAT7xeHeBGgJZ/d/fkXL
+         Sotg==
+X-Forwarded-Encrypted: i=1; AL+hErGYLTmuHo1+SfYJDLSTWrOO1bqX+0GQ/aWmarX8ie05Z1WWNYnzE0YgyXFOKTUE4AIp/wahd9ZpVy3ss/4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGQFYOjU/Yg8CwYcM83h6JETThgwSvtF03K7WL3iiPAYYWGkKT
+	M9iEt1pYdCGV+6oOtGVXixRfkTQKU9Rf6EQu/LElkMRxblCVVZudM2Lh
+X-Gm-Gg: AZFdTZdeCdr3SMttKVi1xBgU/aZm9O8cXrzRDXUsgFMfF+bciQ8syW07cymGVwfUJSr
+	52D6BvWS27thDsrFnKMo9g4kF8gXGuItzbZ/4MdauynuXV59Z7eAUIfsjZo0qPyt8GwC6GX4BfP
+	1XjUoGHaWex+FUdCcL4g9m1ttoZRURuBv19aiYUWsjwpKNuDv/LA9TAcYQIZlJbnAVizZ7K6DDk
+	NWijrSIoYqbimVYhngkzOF5QZLXaWqdyOQvejkZLROmJqV/iQSJgea3Xy07ICsmS5S+TG6iDjbn
+	I4iGMC7tRciXkKp856miRaslF4LVsQ7Ok6RYlGmz+DmX1J48Zw9Y40b29KvjAu94DJZTLfSLguf
+	ZGRM1tH7s01yZ840cvrWnmbzmkiouZbWy4m47BQOInC7T+53mf/Jc/EBuE7KtD71SHnAaZw5Vu0
+	hwL/z15BVJk0tmR9ca3wY/WIXsZWvtGtAyUltC9YUApuNrA8QCxNOREq82v/p7ZG6askqeUTn4M
+	vt0MeGAS9yWLqj+EcbnwXGyvTH+tbT9Inh10wsYxkCJ1uDdEF5epwwA3C/zRpkCflpeuc6IZpwS
+	08zWZxcLYaYBoCNSu+xCZTSQe8URFnDjPTfa/Y3mOok5Y6kvideB+uD/e0oRvnWNRfWZHDU/y6o
+	Ys0ohU9Krbv00UKDYhJT5/r0bbtF/29SFZ0rl16fm
+X-Received: by 2002:a05:6820:216:b0:6b6:5bf3:e22e with SMTP id 006d021491bc7-7396a71e735mr3116090eaf.10.1797976305338;
+        Tue, 22 Dec 2026 13:51:45 -0800 (PST)
+Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-512098aed69sm10336154fac.4.2026.12.22.13.51.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 13:51:44 -0800 (PST)
+From: Luyao Bai <bailuyao1997@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] net: dsa: mv88e6xxx: free IRQs when g2 watchdog setup fails
+Date: Tue, 22 Dec 2026 21:51:35 +0000
+Message-ID: <20261222215135.2691026-1-bailuyao1997@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,54 +100,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: bartosz.golaszewski@oss.qualcomm.com
-Cc: Frank.Li@kernel.org, agross@codeaurora.org, andersson@kernel.org,
- bartosz.golaszewski@linaro.org, brgl@kernel.org, corbet@lwn.net,
- davem@davemloft.net, dmaengine@vger.kernel.org,
- dmitry.baryshkov@oss.qualcomm.com, herbert@gondor.apana.org.au,
- konrad.dybcio@oss.qualcomm.com, konradybcio@kernel.org,
- kuldeep.singh@oss.qualcomm.com, linux-arm-kernel@lists.infradead.org,
- linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, lumag@kernel.org,
- mani@kernel.org, mdalam@qti.qualcomm.com, michal.simek@amd.com,
- mukesh.savaliya@oss.qualcomm.com, neil.armstrong@linaro.org,
- peter.ujfalusi@gmail.com, quic_utiwari@quicinc.com,
- stephan.gerhold@linaro.org, thara.gopinath@gmail.com, vigneshr@ti.com,
- vkoul@kernel.org
-References: <20261209-qcom-qce-cmd-descr-v25-0-06fa78ed43f7@oss.qualcomm.com>
-Subject: Re: [PATCH v25 00/11] crypto/dmaengine: qce: introduce BAM locking
- and use DMA for register I/O
-Content-Language: en-US
-From: Alexandru Serdeliuc <serdeliuk@yahoo.com>
-In-Reply-To: <20261209-qcom-qce-cmd-descr-v25-0-06fa78ed43f7@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Mailer: WebService/1.1.27227 mail.core.serving.mcws.prd.acl:role.token.mcws.jsmtp.yahoo
 
-Hi Bartosz,
+mv88e6xxx_g2_irq_setup() requests the threaded handler on
+chip->device_irq and then returns the result of
+mv88e6xxx_g2_watchdog_setup() directly. If the watchdog setup fails,
+the device IRQ stays requested and the G2 IRQ domain and its mappings
+are not removed. mv88e6xxx_probe() then goes to out_g1_irq, which
+skips mv88e6xxx_g2_irq_free() and disposes the G1 mapping of
+device_irq while the G2 handler is still attached to it.
 
-I tested this series on an ASUS Zenbook A14 (UX3407QA), X1P42100.
-The base was v7.4-rc6 with the QCE commits from next-20261209, the
-v17 core split and Allen's tasklet to BH series v5.
+mv88e6xxx_g2_watchdog_setup() has the same problem one level down: if
+the irq_setup() register write fails, the watchdog IRQ it just
+requested is not freed.
 
-What works:
-- qce-core binds the crypto node and sync_state finishes
-- the engine reports version 5.7.1
-- with qcrypto.do_register_algos=1 all 8 algorithms pass
-   CRYPTO_SELFTESTS_FULL
-- outputs match the CPU drivers for CBC and SHA-256 up to 4 MB and
-   for XTS up to 512 KB, with one contiguous buffer per request
+Free the watchdog IRQ when irq_setup() fails, and free the device IRQ
+and fall through to the existing cleanup of the G2 domain when
+mv88e6xxx_g2_watchdog_setup() fails.
 
-One problem: a single contiguous 1 MB xts-aes-qce request never
-completes. The caller stays in crypto_wait_req() in D state and the
-machine does not shut down cleanly after that. 512 KB works fine.
-CBC and SHA-256 at 1 MB to 4 MB work. I did not test without this
-series, so I don't know if it is new.
+This was found with a static analysis script. The hit was then checked
+by an AI code review agent, and I confirmed it by reading the code.
 
-Tested-by: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com> # ASUS Zenbook 
-A14 (UX3407QA)
+Reproduced in QEMU with a test module that provides a software MDIO bus
+answering like an 88E6352 and fails the write to the watchdog control
+register, so that the driver probes the switch and
+mv88e6xxx_g2_irq_setup() fails. Without this patch every failed probe
+leaves two interrupt threads and 16 interrupt descriptors behind and
+prints a "remove_proc_entry: removing non-empty directory" warning, and
+reading /proc/interrupts afterwards oopsed in two of three runs. With it
+nothing is left and there is no warning.
 
-Thanks,
-Marc
+Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
+warnings.
+
+Fixes: fcd25166d950 ("net: dsa: mv88e6xxx: Add watchdog interrupt handler")
+Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
+---
+ drivers/net/dsa/mv88e6xxx/global2.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+The fix, this changelog and the test code were drafted with an AI coding
+assistant and checked by a separate AI review pass; I reviewed the
+analysis and the change before sending. The test code is not part of
+this patch; I can send it if that is useful.
+
+diff --git a/drivers/net/dsa/mv88e6xxx/global2.c b/drivers/net/dsa/mv88e6xxx/global2.c
+index 30a6ffa7817b..013a739aecd6 100644
+--- a/drivers/net/dsa/mv88e6xxx/global2.c
++++ b/drivers/net/dsa/mv88e6xxx/global2.c
+@@ -1010,6 +1010,8 @@ static int mv88e6xxx_g2_watchdog_setup(struct mv88e6xxx_chip *chip)
+ 	if (chip->info->ops->watchdog_ops->irq_setup)
+ 		err = chip->info->ops->watchdog_ops->irq_setup(chip);
+ 	mv88e6xxx_reg_unlock(chip);
++	if (err)
++		free_irq(chip->watchdog_irq, chip);
+ 
+ 	return err;
+ }
+@@ -1180,8 +1182,14 @@ int mv88e6xxx_g2_irq_setup(struct mv88e6xxx_chip *chip)
+ 	if (err)
+ 		goto out;
+ 
+-	return mv88e6xxx_g2_watchdog_setup(chip);
++	err = mv88e6xxx_g2_watchdog_setup(chip);
++	if (err)
++		goto out_free_irq;
+ 
++	return 0;
++
++out_free_irq:
++	free_irq(chip->device_irq, chip);
+ out:
+ 	for (irq = 0; irq < 16; irq++) {
+ 		virq = irq_find_mapping(chip->g2_irq.domain, irq);
+
+base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
+-- 
+2.43.0
 
