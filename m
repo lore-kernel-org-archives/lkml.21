@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797982981;
-	b=ydy3uA6Kxqsh6ivmcqTuD0VvPZrfcYttBw6hHQWobUPFZUqf3oKeLBS7rjb5upQ+Q659
-	 ijL+5IUIY+1O0e/7cLuYfwAPY4iQ+mMJOnnQdLHrygJEXDv3M8uStAxtI6KJ1p/arERdb
-	 lHtoJThuJjQ0FKH9b8+FSlFingfvAf/3igm3JdD1yaqCfVsSr31ib4yWfvz/i2BN5RjNf
-	 u+nN1R4cPSqz9BMBmwemeANJIPtv3ufaMKSjjml4gqdzdoY/Dw2k0F2C75IQNdVZ8MzmO
-	 ThzTsidNLaBtLDhoqvp9IS4si3olVh73dHgSloKVjAALM8Qtc1VOn0N+y58PC5iCECw==
+	t=1797982982;
+	b=SFtZUC0YWdtmII0MLv0mvTF80CEpk6sjngy0ZhnlJJU2aDy8bRFhU8d/cCtkBS0orOZd
+	 Bt0o111feSpsx8ydw2iGGrixTaiuilynMZjVvM0xjymlYCP5NfbdIMDDfnPdDP8WvWpx5
+	 S6W5BcAOcNcCPtqg+w4FltEBFDpA/4TvCHDAKlbWlbKxM1XkeZWbCrNrl+3u//oHic/eq
+	 BMLk+wRjci4Ipq1AbRss82gIT/TahsxgL0f6KmIjgEkYMXXJRLdkOWare69+9KiTfi5p5
+	 zUGG4UZvuW31KeLr73JE0P7sq7GNxUhVrjsyfG1uXcnjbyah2m6uidzyxNkM+ApIicg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797982981;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=q5u7Aa4BUfp3KCBC6DlNBb2AS5w3y5E1A14xYAaG0bw=;
-	b=Ax112qND3LJySLtuj29iDdVgw02QEZMPlbpv9yyB50/NgOWosAsJI7EdLlcXa0U0VKTp
-	 VS3p0VHsIFwEw3usAGKPaYmjlM8BMYY0s2FdjmmDiS9U7mOkXjEgJRB2Wdv0hPFfUU3Fz
-	 WTiiqT72d3FurN+pg0x5+ddntyzp5rUpRoI85u5K+ccdwNqJ0cinYOEjFMvZ6Y+bMB9CH
-	 7yYaUSeq9uP7kVEQbviMKspOM1v7CEPdy7IBOa+/qjryP6h+t0iXmCuVy9CH1erAVMAOK
-	 FktPuaMpjXmbDyZkfsev+nekZRz0tMnZFX2K9tB83FxLywlC8tckMg2DCMHNalkxZSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797982982;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FEfWlj4VI4RwSW4jUYgHGt/d31JEib/4fDTmnDt3AjU=;
+	b=m6a6l/pPPSWeNaLc8UnY3tFoYh2LxnvWzneVUXv1XFsdbxjYaIXtzCtBkV7APYSejlLh
+	 0JdrKfSEoLrMa8dARHqdqrNtNStQLUhCT8mZ2mQ1748VGbBTFS4izv2jhSyOov67cHvhJ
+	 ggChvz+Y0RhNbaQ6HNmfPxgX2PWjjvNywf6VK19Z2M1hQgYWntH2uYOdSt7wrmXkJSwHA
+	 8PcwHPB6ME5IgzTG/OtUgUiXXyfGWlIMMMPKaFmgJt8BVGOdUSkrPaGswlXlGQxFA9LuB
+	 JToqjLHpLvboJimfW4JpnSFp0mt9AFLStjP1Cnm0IroMNs2rODlj5m+d524AvUqXV7Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+RNg3P8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njRo+xaF;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D25C606A337;
-	Tue, 22 Dec 2026 23:43:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 494AC606A693;
+	Tue, 22 Dec 2026 23:43:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+RNg3P8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njRo+xaF
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797982980;
-	b=y77ltX1jzsjTzUuNsSrltrvEV8Pm0Rek7bC8oKT8tBqPM6yfka45vUc8dkgQsb61wrkr
-	 /gEeKvbXo7P+kW1GTAtm1DaSycDmlr8CN9EjbMgsg6/Y8CbT3gV4ts6e1Nr6n5sdNxsPh
-	 1ThgUANebKI6nuePpEs4VdqotVYYxDi/4BE+23aPfAWTEHE6RNPXm6QvwVPjwRAYX+ncI
-	 LsB9xxtFv2hj7Eq8ad1r8TKhBew+hSc1RpQkr5rkvviNouzfawwe/vkaKRp7ONH3D33HB
-	 uEJgIymmdT7Qgei284+7Q9I1tpDe+kaVAunwonraQBt+ggXN1DkZp7DZ7U7norhySTg==
+	t=1797982982;
+	b=RUa9yil3xWG1HWqhTglbUzjufiGiXgws9OSK64p0nADisKGxvCRg49EeFpEoQNJ0ZWTb
+	 ANQXUxfHeai5OB8bShzyd0PoervULGSz8hJyOYxPBkqppBdwz3F02g7Re5JvTpWO9sQb5
+	 VZSYrD+YcYobDJTxuGCLPkdiHEERtThFjq3ujD0BWtiugLe3ABPaEvz/0FxnfV2jvQH3l
+	 yFAgMuHldwJF6CW0BUzQ8o9ernZ3r1tquBdBH7qo0H8BrosGArQzvOEXbLEbTpkJObwsa
+	 Uckw9yX+SvOHwJiGXKK9T7HkolWs+5viABHI4a0yUqF2hi8nuvL6+AY7OA41AasAT9A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797982980;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=q5u7Aa4BUfp3KCBC6DlNBb2AS5w3y5E1A14xYAaG0bw=;
-	b=noB+DOo5cggF481JVSe3M5iwimYN3cTVdt3mqNuxlUc02N3PnBw2/Gp4rjagurWe6FrS
-	 Xy0e1drrSWXcRJdUTjEE6HWzQ7PRpq8lBmlVFl6pmvypi3phwkx4A978RGfjly2h1ShYu
-	 J0OIDdoZX9Q/EfonE5rZySofQJiVQXKCaMAMA4ZMRz0CoeuWu4TwYWQsqM0aQ22fZxTxg
-	 /UUrr5K6ekzOBMhH+0JOJot2ybpSpAKq1c3mrN3z2exeC5OyvYkkiKzcRGzIxGkF/sn3c
-	 EaICOcFDvoG4xIQN2ga9PhsFx56xNEZZ//i+r027D3BTV7HOM4InEazDSvrIcREXnHw==
+	c=relaxed/relaxed; t=1797982982;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FEfWlj4VI4RwSW4jUYgHGt/d31JEib/4fDTmnDt3AjU=;
+	b=ZjhuQ6MOMOHlIdp7LKlQYtJO1egxh/BOXdN4X7/Fm2gtHNJxrrsgPB4GcX7VA76la+d3
+	 mKikA2kN4OFftfzIoIwOaYR3kP/SLDWo//NZLyR7m3DqchDaG5OM1UGOgO7vCl+vyhOS5
+	 hQhE5SiV0IkI9VbI/z9jfVFvzxeZ/guaN2gZeO2k8Hv1eczULZkbmryFPKHpVzqnBSw1f
+	 XTAcN3PcMh7RDLjoHEknnFLXziRiLNPJy5VLl/Oqrm5Pgprgxj5Z5E2nNblpySlKD6Mf9
+	 Zh0OoTkuYpBuACQBAQflmrepksWPp1TMkR5ly1Ygiho6tiyG74AdODp5IChqAj+i+7g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5E2DF1F000DB;
-	Tue, 22 Dec 2026 23:43:00 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 648921F000DC;
+	Tue, 22 Dec 2026 23:43:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797982980;
-	bh=q5u7Aa4BUfp3KCBC6DlNBb2AS5w3y5E1A14xYAaG0bw=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=e+RNg3P8o6+b3I1hMpvlfq24xwH6uUS7I4SzwD/Le4xvCB+p99HFbrXs5XIt3whsR
-	 Y7+x9X4YN2LP41KrZYg+/ZHX0kQtb7VCua66cyg/GROHuw2QpBQdcp2hdTwHQBioUq
-	 3tr4aZpx4LF1QgYoATRXCD8biebTldCcBxV5RyyyqS1l3cnmTTEwcvej+zQWFpunTj
-	 sswkm9xkTslsAQRGM5FxNC2iiJ2Do3LAme0yA4Sz/QbrrNKAYdyYGnZoD629jgb4wG
-	 H1TUjsIYAkTEdGAl/DIAqsO/3DIN5gaK0jhsk21wAMdRptdeazvaJp1qgBvP8U9Pwn
-	 OUBJx2O8CVgUg==
+	s=k20260515; t=1797982981;
+	bh=FEfWlj4VI4RwSW4jUYgHGt/d31JEib/4fDTmnDt3AjU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=njRo+xaFkwu3nmvPKLgdig9G0XuMYml5GufwW5BM2K+OufPSTz8a11NS9HZyCgoFo
+	 lka0+Q6dnxcHvFOHhQwDN+SX6YINUiZ9bTdSaVMsf8DNn3hCMok1t7T1P6dynsBC4H
+	 n7Ruf9fSJslO9wY6NdbxDz+ffUFqyfADy4u+TpgwdLqI7Crn7yfKxxIfBHdKTBuyXu
+	 5SzoHUnVN04nAVVoY4oJXIAXf0XMTIF8XB7qp2e55/GmKJlIR5P9e8itcnUiTAp0Qb
+	 2b+IwDeiAO4z+eBBhZN8VN1GZCbH+WGG9Fftx9jsroV/ZzV1MRbJVmu+LTXniHqKo9
+	 CTsVJFCEbHPHA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B410A56C02;
-	Tue, 22 Dec 2026 23:42:59 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id EA10656C06;
+	Tue, 22 Dec 2026 23:43:00 +0000 (UTC)
 From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Subject: [PATCH v3 0/4] ARM: dts: qcom: msm8974-hammerhead: Fix IMU,
- battery status and Wi-Fi
-Date: Tue, 22 Dec 2026 23:42:55 +0000
-Message-Id: <20261222-b4-hammerhead-imu-mount-matrix-v3-0-46aa9bf73c9d@enser.io>
+Date: Tue, 22 Dec 2026 23:42:57 +0000
+Subject: [PATCH v3 2/4] ARM: dts: qcom: msm8974-hammerhead: Fix the IMU
+ mount matrix
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,13 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42PQU7DMBBFr1J5zdB63KSBFfdALMbJpB4kO8h2o
- qAqd8cOC9i1yzf6ev/PTSWOwkm9Hm4q8iJJplDAPB1U7yhcGWQorPCErdaIYM/gyHuOjmkA8TP
- 4aQ4ZPOUoKxhL1KG5XJqGVJF8RR5l3QveP345zfaT+1ytNWEpMdhIoXf1VPEYeM2wVyLqGnKS8
- hS/95mLrrKHFy0aNIxkuqbVA7/09MahPP0sk6qDFvyzlbK7Niw20xKb7nTuRsR/tm3bfgCTHGN
- UUAEAAA==
-X-Change-ID: 20261122-b4-hammerhead-imu-mount-matrix-3baa8237755a
+Message-Id: <20261222-b4-hammerhead-imu-mount-matrix-v3-2-46aa9bf73c9d@enser.io>
+References: <20261222-b4-hammerhead-imu-mount-matrix-v3-0-46aa9bf73c9d@enser.io>
+In-Reply-To: <20261222-b4-hammerhead-imu-mount-matrix-v3-0-46aa9bf73c9d@enser.io>
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>
 Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -101,64 +96,52 @@ Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797982979; l=2215;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797982979; l=1214;
  i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=8bE1vqnDVQ5d8jhjpjF+lcMylHxn0jItsFG11WNVILU=;
- b=EsZJRcZSIKUPqV8wfj5hMlY+Bi5cl2Cgs6BqtygYr0vQ/9tFc/cujgbX7ZQImAenl7g83CAOp
- BivyN8EiBo+CFEs06a6p5xXthGKVF9tm1+rMA1J0XcI8pF7B8KweBoH
+ bh=YAwQitI+dYCBe+7GFD+uJ40iJnV1uMcMH8QY02rYXw4=;
+ b=4QMoeJbKDzvQMsDmiizFzIfjOIXVp83ZzvJmuc1HwWzluFOhc3svzJiPLuOkpwt4KWEy6KKoc
+ AOf2nsGnFMHCQ4uCcObB5RNYr+FZnZrOeuCS3jc50djRTbme0vVRT9Y
 X-Developer-Key: i=emcp@enser.io; a=ed25519;
  pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
 X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
 X-Original-From: Erik Peterson <emcp@enser.io>
 Reply-To: emcp@enser.io
+Content-Transfer-Encoding: 7bit
 
-Four fixes for the LG Nexus 5: the IMU probes and has the
-right orientation, the battery status follows the charger, and Wi-Fi
-survives system suspend.
+From: Erik Peterson <emcp@enser.io>
 
-Tested on a Nexus 5 (D820) with next-20261221. 1/4 was tested with only
-device tree changes on top. The other results are from a kernel that also
-had the pending MSM8974 IOMMU series [1], which the display needs, and
-fixes for other Nexus 5 problems that I will send separately.
+All three axes of the accelerometer are inverted: held upright, the
+phone reads -1 g on y, and userspace shows the screen upside down.
 
-      without                        with
-1/4   probe fails with -ENXIO        MPU6515, AK8963, BMP280 register
-2/4   lying on its left side,        same pose, x = +9.0 m/s^2; upright,
-      x = -9.0 m/s^2                 y = +9.8; face up, z = +9.4
-3/4   battery Unknown while the      battery Full, as the charger
-      charger is Charging
-4/4   no Wi-Fi after the first       Wi-Fi works after 10 of 10 short
-      s2idle                         s2idle cycles (1 to 6 s)
+LG's device tree maps the axes as x = y_raw, y = x_raw, z = -z_raw. The
+matrix here is the negative of that, a reflection, which no mounting can
+produce. Use LG's mapping.
 
-dtbs_check reports no new warnings for this board.
-
-[1] https://lore.kernel.org/r/20261219-msm8974-iommu-upstream-v2-0-12882002dc07@oss.qualcomm.com
-
+Fixes: 73c9729f0fb5 ("ARM: dts: qcom: msm8974-hammerhead: add mount matrix for IMU")
+Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
-Changes in v3:
-- Tested on linux-next instead of a 6.16-based kernel (Krzysztof)
-- Sent as one series instead of separate patches (Krzysztof)
-- Moved the test notes out of the commit messages (Konrad)
-- New patch 1/4: the IMU did not probe on linux-next without it
-- New patch 4/4
-- Link to v2: https://lore.kernel.org/r/20261221-b4-hammerhead-imu-mount-matrix-v2-1-36ae38048f22@enser.io
-- Link to v2: https://lore.kernel.org/r/20261221-b4-hammerhead-gauge-supply-v2-1-6dd427d1acd4@enser.io
+ arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-Erik Peterson (4):
-      ARM: dts: qcom: msm8974-hammerhead: Power the IMU from lvs1
-      ARM: dts: qcom: msm8974-hammerhead: Fix the IMU mount matrix
-      ARM: dts: qcom: msm8974-hammerhead: Link the fuel gauge to its charger
-      ARM: dts: qcom: msm8974-hammerhead: Keep the Wi-Fi card powered in suspend
+diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts b/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts
+index f26111628c24..04da683bd79e 100644
+--- a/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts
++++ b/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts
+@@ -214,9 +214,9 @@ mpu6515@68 {
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&mpu6515_pin>;
+ 
+-		mount-matrix = "0", "-1", "0",
+-				"-1", "0", "0",
+-				"0", "0", "1";
++		mount-matrix = "0", "1", "0",
++				"1", "0", "0",
++				"0", "0", "-1";
+ 
+ 		i2c-gate {
+ 			#address-cells = <1>;
 
- arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261122-b4-hammerhead-imu-mount-matrix-3baa8237755a
-
-Best regards,
---  
-Erik Peterson <emcp@enser.io>
+-- 
+2.56.1
 
 
