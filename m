@@ -1,94 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797958350;
-	b=i0n7qI8zmZv+07SJK82KGeYnXRGu2sJbRBs6Hn6sVnSTYkg4ueCYuGt3iO/a8FruXOYM
-	 LzfNaQxiTPMXUzb1gY9bm72nB68YDnZNEs56lht9RxbDKKfn7Cjj+4q6k+paxZPoyaUps
-	 YTE8XVp7yBuxK7U81xpPjVtW5+vp+49gfCVU7Hr7mCriLnAvJnYQtb0oiz/E6CmrGXSvu
-	 1BkXVTNc2ceJu1lQy7vyX3BRgIL01Qt27r5AZ8XNmKvxG0bxvD+T2pZMiADPSaea+LoXA
-	 bHNBv/vXPQ/Kj64orKQmXo9VEFVhYgaStrZU5aMC2LkB+ZHgCLflWWZ4SyMX+LT3QwA==
+	t=1797958445;
+	b=qxd68NJ2Ky+p5FbIzOHqXgC/ZynP3WsKIQjLSXA7adujjEgaT1n3DfgkEpRwX4qdJfTZ
+	 y5fWP7o2+erB9ZTdegpotR8tsElB9LxLwoNYx+x7kiFLknoM85gxn6v49r86UCK/ttQBe
+	 EjfO6Gx4+lX3TFS8NAY+ieJmFi8cXS+kvH/5C4KIJApvth4URVMA6NBOWJD3pRJoKBer8
+	 ATOiZKdtnH5vw0wlXe9sRL4fsjW1/UsVJASx7cicoTaA31dc77RszScF0Er2koxTPh8Yw
+	 N3W4AqwnDuEaO0BiYJ8qJmg7FTseyyOneqQTY5PthGTeRYQq+cTptw0ifoz14GRPQvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797958350;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=CBMkHTygaUzJ9AaNegpkU2I/ulXSAvLBAMo+YqUvCZs=;
-	b=DBQbF/J9IKAM0S9UB71rItszhB0ksKaPq8qIpbgRAeAG9/1QK+eo4iE3wsIFszpLROIO
-	 4YHuQ+9kyXUmaE01p5wzXaOqYl5KC3bQmc0cluIxnKCP4kxcs3jjhC6zhvfv9QPcUN1yq
-	 lZ2eAYRni7s7ZRv/AQsrvq5HCH/bh/nXAytObbbrzRoHOktzslWOOYwGAUPWJ/4GDenfW
-	 vCq2GGCh6+8D0izftYMo3RteurXYW8CufEjpzZhvKinbzC8jZq6u5Vtjv3KH6E6RyoMYo
-	 ZFZPrH9GhRPgnnkb7cEaUVMAz9pBzyhBS8FXixXD9k4cuuOMSWzqrQG0Pfq2C0gjLQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797958445;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=akkQRBk9A70qN1TmNaEy7Pxxmaunt8Xp4p7g+CdghO8=;
+	b=wQ0IQckQxVlENHWLJEu5eJu9iyXZbOvwBfZhas+wv5d4AnjbB7lK3b1o7d8D2y7lPEqK
+	 qtnQZvUliqaAtZCB29EcicHMB023D4aIOBhlPenZw6ujOLVT52TjdYVBIF2Fi40eBxRYZ
+	 X5rFe5lG8VslWuTMxSWCrsjkAmRahZY7KbhVWcLg5e5eqkMYtX3dJk5NKy8+drRIOAwop
+	 cM6mVaiQ37j5AVS8PFC2xJUpQBNc9KzVOfAvqTfqhtNHrQCLrsd+rw/hhyDLn7+LurnmN
+	 HEtVJVAfztzUjRyaPR/NA+zOhO1h8Lq5hE8ORy8myEAX8524ABXwty3QhYm3e8UGGzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rVrv+LIB;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfZsL7NU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1284606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:52:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1284606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1134606A31A;
+	Tue, 22 Dec 2026 16:54:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rVrv+LIB
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f7309e15a4so8735925ad.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:52:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797958349; x=1798563149; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CBMkHTygaUzJ9AaNegpkU2I/ulXSAvLBAMo+YqUvCZs=;
-        b=rVrv+LIBPsLhfJrDlE4St9wMjftF6d4NsaQMihuW7JyuLgF5pw1PxKO0WZnE2sEaH7
-         Znz8KhE4w3fDAeSCRbx+1FAwW8eqhIsvMiywZ7wBvRTDiRYkOIMJkJMvawcpq2y6xwsE
-         THrj5z9Qy3tKrcuFYmBtihTf6iGsMHdGIAZtz738DTuvNrSo5kBpi63Wzs+EEmeJ61oN
-         y4zrGM/Uv4Erf6RXsr+fHF27nA4aSSWCY2hPV/Bm/3HOnzbhIJrO1KWGrCAa/9fr3UgV
-         y0krcHkqmHt11TEloZwsh98Q3VRUWMFlJtDzHoJ8rn6CmgQU8nUptXdiVk2KjMBx/iwM
-         dTrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797958349; x=1798563149;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CBMkHTygaUzJ9AaNegpkU2I/ulXSAvLBAMo+YqUvCZs=;
-        b=Mdw4+AFUiQOL+b5xW/ss96hC5GB0WjwdaEvPGvD+eUJK8W0qZJXpZynlNsnH4pKPAm
-         cmGwoG+BA+GxQu5BSsjW63dG5HScS+oM7HvcTVO4E44Op69Saaqn3qgswgd2xE/BlS1/
-         fyI7MMMBLWvm4tDft1puvvWWJgb48auxAEJhtv9Yoxy2RoU1WYWogipxEdNcqXSoAYOR
-         ejbI1qP7g9Gf01wQ6KKrerkYE1cfD1vQYyFfMtVSt4Mk+DTuIWnKqyEHvVgw6sICZw9Z
-         BnB+woAe7YIj8n0FMzwKjqHLYR0+iB9EYbI3qxCoP18V7zOAOReClvbN8lDF3efCBrDt
-         ruPw==
-X-Forwarded-Encrypted: i=1; AL+hErETCkRQKe3KIWl1kPOj6TIkRRr0Y18dFZb3huZBdEvXatYj4lO+gLz+Xj+iNmOAKnuhJoocMuDbA/ajy+U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGL8OD1ybuIrejUVPzMEKQZM1VQxEAreBbRylg77P/p8AAgS2CD
-	3o4+kwbFq9+esmod1DblX+1qskORyj065vHFDhH+PzZnO32YnxNacpYhkbjL6w==
-X-Gm-Gg: AZFdTZf7mReO1rjNB73dpItWQRLirIGvWvEGjVtfBuzTO2W82KyaYkA9219PR3ARJid
-	wemYdVMoGUHuftlM3WLhEDhk2Wr+73YAo2uyMAEUwsldnmwuITL+zcA8TSOYj/x6sXGq5i1lzbT
-	p9h4VIPXzaiutBe6520v9xjXXbiugDXgKCyPfLuqaFff56UZk8RcpacJQxXPuZCQP2q3E/DcTle
-	z56e6zfCI4PNAtdZ4zt+C71Yx6YJK6ivPG/BrLWMPjAviOcyFp+PV6RB6E6sj6PIk0YISN5ob22
-	B2WwXcysff0hKRJVmEZDYm96iEy76w4YbTo5lvTaCSbt+R30Fl/jeLbNT4fr/YcW7w2ldpKn/G/
-	Pv9XRH0XS6cXFBSnrlIwzddbAGG88Sgl3VW7Fow7VwSxhoUpADRzfX+6CmiB1PURry5atG2ADMd
-	4gMsFNH0XFDYRv3uM186AevHZ72WfiqCl5Fd4ohbNGJ6cntH5Z61+ueyXe67q+ZRzvzoqLWaZlQ
-	YuY20JS6rHoRkwGVzxqTnd1acmC4q7lomt4x13n0v3aQzSsQ3/9Hs5QM7wL2NPUwMYDWS1BaoMV
-	DI50FB51Myht+Mk1x4NFuO6NrQEep/Z/8iTJBSZFCcSfCbzJzw==
-X-Received: by 2002:a17:902:ce01:b0:2f7:5d3d:43c2 with SMTP id d9443c01a7336-2f7722ffbf7mr24942355ad.13.1797958349141;
-        Tue, 22 Dec 2026 08:52:29 -0800 (PST)
-Received: from hs-server ([125.251.198.55])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f72aa4b2aesm50757535ad.36.2026.12.22.08.52.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:52:28 -0800 (PST)
-From: Hyeonseok Seong <gustjr7297@gmail.com>
-To: vkoul@kernel.org,
-	Frank.Li@kernel.org
-Cc: djbw@kernel.org,
-	andriy.shevchenko@linux.intel.com,
-	dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hyeonseok Seong <gustjr7297@gmail.com>
-Subject: [PATCH] dmaengine: dmatest: Fix rate calculation for long runtimes
-Date: Tue, 22 Dec 2026 16:52:13 +0000
-Message-ID: <20261222165213.534173-1-gustjr7297@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfZsL7NU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A321C1F000D9;
+	Tue, 22 Dec 2026 16:54:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797958445;
+	bh=akkQRBk9A70qN1TmNaEy7Pxxmaunt8Xp4p7g+CdghO8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kfZsL7NUt1pz74K0fi+ZqTWAQYwsQlDfxjt9bsJifv4sZy2QXzBUrc2o2tq8P63BG
+	 ghoOERxzKLcSJvV3dskN4cSiwxmaaC8LpQ2J/EKOGwclTEWpMhbA2D1tzMw8eDPEG1
+	 rYidxmKZptw/YriJDrwsx/XittdktdYrcehDrSlyv7EvtM2cis1FkdOEbHYOm2CmE+
+	 MlX+E2BK3HMlQZhcy9DjO4dBYWthBurQYhS6aJLlPkKlJZDMon+SBtiKR3xRy0zgcu
+	 lXT5sRyPog6UmZQ9zbIKBQaCH7ihQwjlemmdd4LLuP4DfoK8nDnXNaZZ2j3p8Xcwy6
+	 SBWuz+0jP4nrA==
+Date: Tue, 22 Dec 2026 17:54:02 +0100
+From: Frederic Weisbecker <frederic@kernel.org>
+To: Yiyang Chen <cyyzero16@gmail.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH] sched/cputime: Account for softirq preemption on
+ PREEMPT_RT
+Message-ID: <ayqrKnVnbY8e63cY@localhost.localdomain>
+References: <61e7928eb0fd6d946528fd3d067e6a0446fd2b78.1796148059.git.cyyzero16@gmail.com>
+ <ayW51e97LOUj2bL2@pavilion.home>
+ <CAD_b050L0MX-3P2OBOFo14nJLdptLLBVtDsk_E0A+90n1GiBHA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,64 +71,128 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAD_b050L0MX-3P2OBOFo14nJLdptLLBVtDsk_E0A+90n1GiBHA@mail.gmail.com>
 
-When runtime exceeds UINT_MAX microseconds, dmatest_persec()
-halves the runtime while doubling the numerator, inflating the
-calculated rate by approximately a factor of four per iteration.
+Le Tue, Dec 22, 2026 at 03:03:01AM +0800, Yiyang Chen a écrit :
+> Hi Frederic, Sebastian,
+> 
+> On Sat, Dec 19, 2026 at 6:55 AM Frederic Weisbecker <frederic@kernel.org> wrote:
+> >
+> > Le Wed, Dec 02, 2026 at 02:06:42AM +0800, Yiyang Chen a écrit :
+> > > IRQ time accounting uses a per-CPU timestamp and assumes that a task
+> > > serving a softirq cannot be scheduled out. On PREEMPT_RT, softirq
+> > > execution is preemptible, so another task can run on the CPU without
+> > > an intervening irqtime update.
+> > >
+> > > If the softirq task resumes without an intervening hardirq or softirq,
+> > > time spent in the other task is charged to CPUTIME_SOFTIRQ. Conversely,
+> > > if a hardirq arrives while the other task runs, IRQ entry sees that the
+> > > interrupted task is not serving a softirq and advances the timestamp
+> > > without charging CPUTIME_SOFTIRQ, losing the prior softirq time.
+> > >
+> > > Account the elapsed softirq time on entry to __schedule(), before
+> > > update_rq_clock() reads the IRQ time total. Advance the timestamp
+> > > before local interrupts are re-enabled when resuming a task serving a
+> > > softirq. Do this also when the scheduler picks the same task, so that
+> > > time spent selecting it is excluded from softirq time.
+> > >
+> > > Fixes: 8b1c04acad08 ("softirq: Make softirq control and processing RT aware")
+> > > Signed-off-by: Yiyang Chen <cyyzero16@gmail.com>
+> > > ---
+> > >  include/linux/vtime.h | 17 +++++++++++++++++
+> > >  kernel/sched/core.c   |  3 +++
+> > >  2 files changed, 20 insertions(+)
+> > >
+> > > diff --git a/include/linux/vtime.h b/include/linux/vtime.h
+> > > index 82825e775499..d8fe56bc9af6 100644
+> > > --- a/include/linux/vtime.h
+> > > +++ b/include/linux/vtime.h
+> > > @@ -176,4 +176,21 @@ static inline void account_hardirq_exit(struct task_struct *tsk)
+> > >       irqtime_account_irq(tsk, 0);
+> > >  }
+> > >
+> > > +#ifdef CONFIG_PREEMPT_RT
+> > > +static inline void account_softirq_sched_out(void)
+> > > +{
+> > > +     if (unlikely(in_serving_softirq()))
+> > > +             account_softirq_exit(current);
+> > > +}
+> >
+> > Right, but then irqtime_account_irq() discards that time
+> > if current is ksoftirqd.
+> >
+> > Does that mean softirq time is never accounted on RT?
+> >
+> 
+> It is accounted on RT. In the tick-based accounting path with IRQ
+> time accounting enabled, irqtime_account_process_tick() charges all
+> the CPU time it attributes to ksoftirqd to both CPUTIME_SOFTIRQ
+> and ksoftirqd's stime via account_system_index_time(), even if the
+> tick hits outside handle_softirqs().
 
-For example, 4300000 tests over 4300000000 microseconds are
-reported as 4000 IOPS instead of 1000 IOPS.
+Ah you're right, I missed that.
 
-Remove the scaling loop and use div64_u64() with the original
-64-bit runtime. The fixed-point numerator fits in u64 for all
-possible unsigned int values.
+> What seems odd to me is that the accuracy of CPUTIME_SOFTIRQ depends
+> on which thread runs the softirq. If ksoftirqd wakes up, handles a
+> batch of softirqs and goes back to sleep between two ticks, the tick
+> path misses the whole batch, whereas in ktimerd or a forced IRQ
+> thread we measure the elapsed time directly.
 
-The calculation is performed only when reporting the test
-summary, rather than for each DMA transfer.
+Right. Also accounting softirq on ksoftirqd also increase ksoftirqd->stime.
+But not when accounting softirq on hardirq thread or timersd.
 
-Verified the arithmetic with 14 userspace test cases and
-compiled dmatest.o for both arm64 and arm. No DMA hardware
-runtime testing was performed.
+> 
+> > The comment states that:
+> >
+> >         /*
+> >          * We do not account for softirq time from ksoftirqd here.
+> >          * We want to continue accounting softirq time to ksoftirqd thread
+> >          * in that case, so as not to confuse scheduler with a special task
+> >          * that do not consume any time, but still wants to run.
+> >          */
+> >
+> > Not sure that makes sense, but assuming it does, then what about softirqs
+> > executing at the end of threaded hardirqs through
+> > irq_forced_thread_fn() -> local_bh_enable() ?
+> >
+> > And what about timerds ?
+> 
+> Both cases bypass the ksoftirqd exception in irqtime_account_irq()
+> and are affected by the preemption issue addressed by this patch.
+> 
+> That also raises an interesting question about whether ktimerd
+> should get scheduler runtime for the softirqs it handles, just
+> like ksoftirqd does.
 
-Fixes: 86727443a04f ("dmatest: add basic performance metrics")
+Exactly. Probably p->stime should always add softirq time to current->stime
+in PREEMPT_RT since it's always threaded.
 
-Signed-off-by: Hyeonseok Seong <gustjr7297@gmail.com>
----
- drivers/dma/dmatest.c | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+> 
+> >
+> > I think this patch fixes the problem outlined in the comment above and then
+> > the current == ksoftirqd condition should be removed from irqtime_account_irq()
+> 
+> I was wondering if we could account for ksoftirqd's softirq time
+> directly in irqtime_account_irq() as well, charging it to both
+> CPUTIME_SOFTIRQ and the thread's stime, while avoiding double
+> accounting in the tick path.
 
-diff --git a/drivers/dma/dmatest.c b/drivers/dma/dmatest.c
-index 59001e833aa2..b6059f437a44 100644
---- a/drivers/dma/dmatest.c
-+++ b/drivers/dma/dmatest.c
-@@ -20,6 +20,7 @@
- #include <linux/random.h>
- #include <linux/slab.h>
- #include <linux/wait.h>
-+#include <linux/math64.h>
- 
- static bool nobounce;
- module_param(nobounce, bool, 0644);
-@@ -494,17 +495,10 @@ static unsigned long long dmatest_persec(s64 runtime, unsigned int val)
- 	if (runtime <= 0)
- 		return 0;
- 
--	/* drop precision until runtime is 32-bits */
--	while (runtime > UINT_MAX) {
--		runtime >>= 1;
--		per_sec <<= 1;
--	}
--
- 	per_sec *= val;
- 	per_sec = INT_TO_FIXPT(per_sec);
--	do_div(per_sec, (u32)runtime);
- 
--	return per_sec;
-+	return div64_u64(per_sec, runtime);
- }
- 
- static unsigned long long dmatest_KBs(s64 runtime, unsigned long long len)
+I guess we can try that. And generalize that to all threads in PREEMPT_RT.
+
+> 
+> I think the time ksoftirqd spends handling softirqs should continue
+> to count towards its sum_exec_runtime. Simply dropping the check
+> would exclude that time from its runtime even if ksoftirqd is never
+> preempted. See commit 25e2d8c1b9e3 ("sched/cputime: Fix ksoftirqd
+> cputime accounting regression").
+
+Ok sounds good.
+
+Thanks.
+
 -- 
-2.53.0
-
+Frederic Weisbecker
+SUSE Labs
