@@ -1,108 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.237.72.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797904745;
-	b=Ow17HDh0n04UuprXUOep6i46RH+KvziKy2RyvQMy6WiH7fpkvk8adN83hX7+vfGhb0dG
-	 PRWpEnTsdT5062tevzIBtOtHt0rNZVHvWx4fIck7bhiP88R2HOr33pbEQNqbMKOndJUSL
-	 74AEDpWcpsGOkungC1LIafWzaM+L/8O5ipRJIuDlBDJdfrg45PphF2jroJfSrR2pzhpjw
-	 CrDt8XdTsciCyXOH5sf7S6tfD/gzZ/1bV2ADv0IXUiacqnIHHqEWIWCfX7kh+0plbTo4d
-	 c96gzIkA7wHOuhjKyMi4el8g2DDjsCNSmNMUwQLuJKleBhr1arAuk7ajkiwTQAUFL4w==
+	t=1797904949;
+	b=f+Oz+whFyFujr2MtlMamAS6pHwsF1yEfW798CusM6ZlTnXMP3wUdMpByASUUTqtojwHf
+	 IXk81AqJfG3JfokT93qtTKDBdQ1iVuiEUOjnJ59oufqEjQWm+U4LmsuAPHhhhWbZGcFqm
+	 UWT7V1BfUUq4V56ktQNSocOEByyRTs9mqjjLbPO4lX56q9/u2U+PfvBPQKJKaDxyoW8Vz
+	 D7YOmmCud/xTO+LYMCiWa03IOolgbGurUPqOpyPo+1YbP7eLVubm68Za/7EEUZYnHb2dI
+	 FkmKYfbgzs3gfEHaMwi6O2NPDFYnX3YqAZl2LB1DzuHuc5zD5bv+58LzsRNcPyYgqbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797904745;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=R9hinrfGLTIubYSuemmEMiPlb//OvWffYgluPOQAGt0=;
-	b=r/44iIITF7UYuEPuPVMNXVgcBrJUcNQIV5J26z9h3jm2K7/LhwMQ5+DNrhiYequv0k0C
-	 ui1oX/RDODtvrzIKAZPVyP97HFV7HKiSiKk9e3tqtgQOoHwzgQNRUa0i0cgo3YWnIwzVg
-	 A5nR8cvbhQxT4T9lTYH93lmw9NFbFBRrbWt2IWaL9UL6PCiJ+zrjMKbOEVcRP3hzP2c03
-	 WqdhYuZ//2smFTKxkeNrtoC7FrtYP0N2gOzMkAtFQwsIUb4DxvY5HVwLtgqstgWJlhO1f
-	 yVA9y6YkYPVp5lj0nRqupadiwGt0Rq2YeIwajYzO3jz3XaZbofyYmuOj/no6puxWKQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797904949;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
+	 Date:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=aq987IJKK21teUwDE623BTYMqZOmx1PujCm+Ssk3vmY=;
+	b=yb1y90VmEk24X7HyxUZNf/X76mTMpl9sHaKDo4PqO1isCslnKukNsfGKWjVJfY0ZEu7g
+	 MMOLY0nvxqpFr0lExrDZUa1YMCH5NUINMvBlZlgX4PzeaJASTas3vUGvEGvJMaPh1rcUz
+	 fLJWYgYfdEhBjDaDh8ALBbuZ/uLiIK+t3SwbhKwFxsj+2kzBN5xmnjdH2+ABP3LKhkT0L
+	 8IZ8ODWRZ2fDSBjwz+5ahl7cVzwrg/e4Wc+DYdPnlOQpcP6AM8P9bITkIzqcPSzc5woo9
+	 FIjGcmvPyImZlJG0hoWQCApR+pTGOlLjUG9lgE6MV1hy5BhQgKWCfofll8BCHXwdgkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EQcd3Dpl;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFB30606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 01:59:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFB30606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EQcd3Dpl
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-387486ad5abso666280eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 17:59:04 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=52.237.72.81
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.237.72.81])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CED0B606A31A;
+	Tue, 22 Dec 2026 02:02:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED0B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797904744; x=1798509544; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=R9hinrfGLTIubYSuemmEMiPlb//OvWffYgluPOQAGt0=;
-        b=EQcd3DplXCg2dvKmCKgN/Wk8jTMrro3gRMO7fDEgV14B9HLSVsNEYq05kPaBtVw2LG
-         4/DD9dbF1jKXhzwZa/kBsMyFdpTyx509cVac41nCL9A4oX17oErW7Nb1g1zVWTmPwZjG
-         AFvFJWkY9tdg2RSsy+/TyJQhHaF0mINHl4ZTpD0RqrVHK3w4569e8F9MKeecdaTLvDJM
-         Vc44AaF8EOpa1RXrZA5ZR8nlaApRE6Z202SjObcvJD5fFZprbODl3RzgqkNilAbh1s9f
-         9Ml2nLe3HY81afZrw40OMJtBXMA91n5ZGknGybj5Ejh0kjI/GP5rp4hSFxg3TQwl/PUA
-         X66g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797904744; x=1798509544;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R9hinrfGLTIubYSuemmEMiPlb//OvWffYgluPOQAGt0=;
-        b=NRlOYy8+MvYqIJm7pmh3N4c3T8II1glR9wbwmC8JrIW540jP2qxadndhUaqm+hpLac
-         4Bcp4ascf7pB4u8RCSciLm2LwK60oBt1sB7x3AtwpwOTSpT7BmGsI/m26IwHBGI0yf9I
-         wib8CWuJAL/OfpuSNxkorver1d9lmxnfOAzH1wQJa7KHo4RpICv0SMIFLsI+/BPGcw1p
-         wO8Og/vQXypAyQZUGoG+cm++UR1Oc7TD2TOyqQw+RpabDJ7GLkomyWNgr6VZjAeaHtxO
-         QNOYRACF8Fs009S7sDDshu2jVGGtsDz2sxAi4XkAh6QxS+VPQmNyuKvyB2yAy0gsDFpt
-         ymhQ==
-X-Forwarded-Encrypted: i=1; AL+hErFWr4VO3f0mZFLdwNZ6Fb1My8WD6CXxlwjBXLBke3XGLSAMZ7kiBYDhgDCWKF85gBGATUet5FBY8pBDUhI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbSnVdET31pKqIJrjF8xToT2ZzPuqnycWEfKCwLUHH7qWELUY9
-	OiUgVyHeiDO5bLsJlo+uRx2/lSIA9tRRocwE5KeCmS7AGaOeIGSkBbWY
-X-Gm-Gg: AZFdTZf2fB+o1xSYF9nWUIiUc8EoId9Qyaw5ZvlE2wbNBNOLn4g2gDAgbnJK6wbq/ne
-	6pMXywUu6rSWTxOQ91oc0pUrBL7op3ddz8QlM7NldvIGIuysKmNwpGoJvvn2xRtHoflORBzPkvy
-	sDROuuXDROrhw7PUreBnZCF+JquWgGvZCAMiVpUgr03bEsj2B5RzrDMWSMQCRDUdxbXJpYUQnVM
-	cl44ID5DWDxkTZtakVNfzzcQ/wBkwCfUeVgvjMxmjrEM4SFZT/QIfFbXVGGRJX6hJLpbjW60BnE
-	x+0ayO/6KotAdLEbHR42FQhvrowY4wMSN0u/qr42Sa8xr1pR9buXozzbXPlGDXM30u/DOiT8n1W
-	0AEcVbLZArbYSeM9aRM6wCGmTQdnvUwyqznQZf2oszhb9sVctwJc3x46YwSAfIQO1viVnkQBLmu
-	K8XvGx1AV7qhYU8Ap9p83jPdXTeTJy71ZlA+s5qB7AQ13wyErG/85GhCOVm9rJ5dHRGNS+YLiqU
-	uIYTpR9LI8jTD7eEsQ+YPIlHyUI2xXWmjKqxZlElVZZAq7qJV62OSmnLTt+rOk43dmfunGKlbqL
-	XY2sYmTa6azLsvhvVcmYoCEAE8+wKqUF1x4//gtQauT5DU9JMH8=
-X-Received: by 2002:a05:7300:d0e:b0:38a:4b1b:19e with SMTP id 5a478bee46e88-38b27839b8cmr676741eec.24.1797904743910;
-        Mon, 21 Dec 2026 17:59:03 -0800 (PST)
-Received: from dell-xps ([179.218.228.110])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3376d4sm30446933eec.13.2026.12.21.17.58.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 17:59:03 -0800 (PST)
-From: Fabricio Akio <fabricioakio@gmail.com>
-To: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>,
-	Will Deacon <will@kernel.org>
-Cc: Fabricio Akio <fabricioakio@gmail.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Val Packett <val@packett.cool>,
-	linux-arm-kernel@lists.infradead.org,
-	iommu@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v5 02/21] iommu/arm-smmu: Add interconnect bandwidth voting support
-Date: Mon, 21 Dec 2026 22:58:42 -0300
-Message-ID: <20261222015853.1089366-1-fabricioakio@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201-smmu_interconnect_addition-v5-2-4d22c4b85e30@oss.qualcomm.com>
-References: <20261201-smmu_interconnect_addition-v5-2-4d22c4b85e30@oss.qualcomm.com>
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Message-ID:Date; bh=aq987IJKK21teUwDE623BTYMqZOmx1PujCm+Ssk3vmY=;
+	b=G0QOfaSCx1qxpKZt2iJKuWBr4KQTLUjui664/2TCH3kDM6j5ZXUlpyd3o5Q9rf
+	4czOUJ8UnsI40vL52zYPjwCexrI3dLVVX9UdLfQMWSHeczASkZdb1kV3KtJjOZLH
+	DeuXlJEP7+5TawYa8m5ky+d0vdH8T+VeDoPrLxbYou8BA=
+Received: from [127.0.0.1] (unknown [113.200.174.23])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBW3gAa2ilrZKwXAA--.533S2;
+	Tue, 22 Dec 2026 10:02:04 +0800 (CST)
+From: XinCheng Wang <26031212453@stu.xidian.edu.cn>
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+    "Martin K. Petersen" <mkp@kernel.org>
+Cc: John Garry <john.garry@linux.dev>,
+    Jason Yan <yanaijie@huawei.com>,
+    linux-scsi@vger.kernel.org,
+    stable@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    Bin Yu <byu@xidian.edu.cn>,
+    Shuo Qin <23159100078@stu.xidian.edu.cn>
+Subject: [PATCH v3] scsi: libsas: Bound the host name copy in manufacturer
+ information
+Message-ID: <179790490708.12556.8714176506819604150@stu.xidian.edu.cn>
+Date: Tue, 22 Dec 2026 10:01:47 +0800
+X-CM-TRANSID:BrQMCkBW3gAa2ilrZKwXAA--.533S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxJFW8ury8tF4xCF45ZryfXrb_yoW5GF17pF
+	Z3C39Fga4UJry8GanrWw1xua4rAa18JFyUKFWUGwn5urW8WF97ArWvkF45tF98t3Z2grWU
+	AF4vqF98ua15A3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9S14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j
+	6r4UM28EF7xvwVC2z280aVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIF
+	xwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r
+	4UYxBIdaVFxhVjvjDU0xZFpf9x0JUmLvtUUUUU=
+X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUPBWspPeI+OQAAsX
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,25 +75,63 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 09:01:32PM +0530, Bibek Kumar Patro wrote:
-> @@ -659,6 +699,8 @@ static const struct arm_smmu_impl qcom_adreno_smmu_500_impl = {
->  	.alloc_context_bank = qcom_adreno_smmu_alloc_context_bank,
->  	.write_sctlr = qcom_adreno_smmu_write_sctlr,
->  	.tlb_sync = qcom_smmu_tlb_sync,
-> +	.runtime_resume = qcom_adreno_smmu_runtime_resume,
-> +	.runtime_suspend = qcom_adreno_smmu_runtime_suspend,
->  	.context_fault_needs_threaded_irq = true,
->  };
+The SMP REPORT MANUFACTURER INFORMATION response copies eight bytes
+from the SCSI host template name. For short names, the fixed-size
+copy can read beyond the end of the string, as reported by KASAN.
 
-In fc543b428340 as applied, and in next-20261221, these two lines are in
-qcom_adreno_smmu_v2_impl, not in qcom_adreno_smmu_500_impl. The hunk's
-context is the same in both structs, and git apply of this mail on
-fc543b428340^ puts it in the first one (offset 27, the other hunks 33
-and 37).
+Use memcpy_and_pad() to limit the copy to the vendor ID field and
+fill any unused bytes with spaces. The product ID currently ends in
+a NUL and the unused product revision field contains four zero bytes.
+Space-pad these fields too, as required for the left-aligned ASCII
+fields in this response.
 
-So qcom_smmu_500_impl0_data gets the path in icc_init and
-qcom_adreno_smmu_500_impl never votes on it. I have no SMMU-500 board
-to test.
+Fixes: b98e66fa0b68 ("[SCSI] libsas: add host SMP processing")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: XinCheng Wang <26031212453@stu.xidian.edu.cn>
+---
+Changes in v3:
+- Martin K. Petersen asked about space padding. Since kzalloc()
+  leaves zeros, use memcpy_and_pad() again to bound the vendor ID
+  copy and pad it with spaces.
+- Apply the same rule to the product ID and revision. Replace the
+  product ID's trailing NUL with a space and fill the four unused
+  revision bytes with spaces.
+- Omit John Garry's Reviewed-by from v2 because the padding on
+  the wire has changed.
+
+Changes in v2:
+- Use memcpy() with min(strlen(...), SAS_EXPANDER_VENDOR_ID_LEN)
+  instead of memcpy_and_pad() since resp_data is already zeroed,
+  as suggested by John Garry.
+
+v2: https://lore.kernel.org/linux-scsi/179764674802.5948.15185438668387031531@stu.xidian.edu.cn/
+v1: https://lore.kernel.org/linux-scsi/179758374445.5948.6748716032853142323@stu.xidian.edu.cn/
+
+ drivers/scsi/libsas/sas_host_smp.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/scsi/libsas/sas_host_smp.c b/drivers/scsi/libsas/sas_host_smp.c
+index 2ecb8535634c1558b53772423daaec75fe6ee247..dc87a5938b4bf3e4579778e0945f13e673b4b32d 100644
+--- a/drivers/scsi/libsas/sas_host_smp.c
++++ b/drivers/scsi/libsas/sas_host_smp.c
+@@ -267,10 +267,11 @@ void sas_smp_host_handler(struct bsg_job *job, struct Scsi_Host *shost)
+ 
+ 	case SMP_REPORT_MANUF_INFO:
+ 		resp_data[2] = SMP_RESP_FUNC_ACC;
+-		memcpy(resp_data + 12, shost->hostt->name,
+-		       SAS_EXPANDER_VENDOR_ID_LEN);
+-		memcpy(resp_data + 20, "libsas virt phy",
++		memcpy_and_pad(resp_data + 12, SAS_EXPANDER_VENDOR_ID_LEN,
++			       shost->hostt->name, strlen(shost->hostt->name), ' ');
++		memcpy(resp_data + 20, "libsas virt phy ",
+ 		       SAS_EXPANDER_PRODUCT_ID_LEN);
++		memset(resp_data + 36, ' ', SAS_EXPANDER_PRODUCT_REV_LEN);
+ 		reslen = 64;
+ 		break;
+ 
+-- 
+2.34.1
+
