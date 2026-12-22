@@ -1,55 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797922155;
-	b=FRNF3mpgxekK/VnJUEagvmS85jSdCefxQcVplFi+UPN554lqLIHaJ7ItrfqEhDyLmh9r
-	 Ejd57a2QQYci/d+5iP2nVT+SbwmboZB12nthoMPvyKejh1fgCucVTORIH+NklH+nGH7+y
-	 urpRB+DpHmvBN/DT2L9p11r3QPygbm1EfsVky8oh0RKGMTlJdyZ4veZs6Pcm5tNHqalWQ
-	 30JJz5qAiIbILcKFBRb0eN/5pDPpJi9jWCjBsmi0dlXEfOEHtF/2iKp8oH3Ci5SOHRTxy
-	 BeFeDYTxaqLSr/zsdkuyrYTZLS9bOd1K9IAtHVT6EptGWQyTOJK7UFz3nzS/f87eU0A==
+	t=1797922326;
+	b=LXr7jfmz1UUfRJtxECOzllBMrdTqto5mIsXvZIF57D8yWjZrRl97xeUJK0FZNIVd3e6q
+	 2JiXOs8D6CALVQ4XSygogNzBvqvYz3eJCGLcLGvF5piHTFIpJItQd2wEVfEpjGpwJyGTU
+	 Xb0NWEledtUBgQkkIl6QkTpdtxHQW6SVqik1kfDSZpccTX9iUK5XD9y+l3ATFzz30kOaP
+	 WZ4X1VMpA3HFskNe/pDZuLYO2eHiuTBivuQFKCCZxnHFNZqEjpk5gYpFbJC0JLgoiyn1P
+	 UtR/7MzCsoUdkLb4+B1RH7nQgCMyUMegcMbx3axHk8+oepqiGD/e+aCRzqvprTqUVrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797922155;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iUAI+qeMStiAlegE+w5FTrHTdFJWEbDP1APmK4+pKCg=;
-	b=zpJKNE9dUo6kZ953CgNOjTq4qjR1nEl0B//A+S6VJqA7yAgg9Xt0ps3YJth168lrHG7O
-	 HzLkrtJay2GgZ27GjWvSwVNzLd6jk2JSSl90/jIiwZF9vcd5tX0cd1MSjNAPD7nbe04fz
-	 wFHYo135XKjRtYjepISDVHNaUHe5T0tESsA52cR6+ZJ+BF02nlG1VK2HRljlC6Rc/Rh/k
-	 saK95TrWH15hEkNAqJ0U0AOyPM4y/o6etaHlKGM91c8GguITIvBARpmTvi4b5phkSSG1c
-	 VEbmasmT9jODWWh8D0O+N+S4TDQE+vHBfSqCT5hcqtQDd+T4p5kAGH4BhBTHfLlScHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797922326;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=t5RBE7jM87/oMA/ut3DkzzP6bl8lD1M1zjH0wNbz//s=;
+	b=ATY8XLhJPuVUorgR73HAidULNGMGAehGTq0BxDt5VFVJw7qUNLCpX3rrOzB8tf12modK
+	 bs8hXbV+nYKEWQh0zKVfn5SFCeAIzjZKsI5WHPIrJNPLP4v1f8nAuPerOJ6eewHPilkVh
+	 3fMyxexJxfuSFJsrfBF27ziHa9AqCfBRk9aLuk34RxoQgscd7OzTqtk+fdW7YJ8Rw0/he
+	 PxEvfq5UrvDSOl6NU9yuuXz9pNaSTFWLN5oJuDLBtnY62yAfrYyJ5YP/llyPia4oiDnSd
+	 oriTQnD1CVwUcuxtNoPisSmWNGF5kfT32UvZQxdi5pbnHrYYleHBKRG7Q85uWpQq8lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnT5F6KW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6888606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:49:15 +0000 (UTC)
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=e6bilp7m;
+	arc=none smtp.remote-ip=13.76.78.106
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 136E5606A31A;
+	Tue, 22 Dec 2026 06:52:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 136E5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnT5F6KW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 843241F008B3
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:49:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797922155;
-	bh=iUAI+qeMStiAlegE+w5FTrHTdFJWEbDP1APmK4+pKCg=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=PnT5F6KWzm0A8evNdznZqxvjYltAMEhVNbuXoB1yhRMowTJKViMsSYxM0fxkNCBM+
-	 qD6hpcKQMA7iO9ho+Qw4pEcJLvR7YTy1Ygyzrd1mZgDjT/Pj0/ueUQxJPLhuYT+IwH
-	 /DtGS7u2Z6RmVzM04Qkgn/6dmVTj0calNzfmGGG+a18O5EXBtdHtCMwyA68+tOAecW
-	 OZdLRQrYiSxmwBSyuEIIffc0fhHmEmsF88vYMNn9SvM22970FYnPw+Y21W6U1DHfj4
-	 MGCIlrMEMUUUL3SEvlaD80Na2zXJtXgErAgZKjJ3DfvV1BSSWhrQoMNVABSgnK6Ipi
-	 CzmqEwiS40/6A==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c3a343c47bso272311e87.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:49:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG6IdzswNUajcbiDTSA3ZVnkaxgCji3Apncvy+9nUHVXa7tghzrWpQ8WnXQDGTuCGzLvsNia3B1LBNhcu0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGH/AkJYCNL7fsqaPRpxPtWFaJ8palwpeRQwA+TfvdeiNKvycxB
-	HmKw8ZDQQdEh4ndU8ASxhYPdHBUXHkDo6ZcC29mN8JZx2Mj5e7CXJaXVMlRBgIIwOnePkUrYJ6z
-	5Rqz4YrK3LT70XWS0Wao6Jgz49qXX238=
-X-Received: by 2002:a05:6512:4017:b0:5c5:6d79:7a6 with SMTP id
- 2adb3069b0e04-5c5a3cfdcf3mr242218e87.35.1797922153852; Mon, 21 Dec 2026
- 22:49:13 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=e6bilp7m
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=t5RBE7jM87/oMA/ut3Dkz
+	zP6bl8lD1M1zjH0wNbz//s=; b=e6bilp7mxyQ3Nfy3dr4koWDqmCHFMdQJJT5c1
+	OwUKH90IwEw4eFm0JiK3+rc/++chV2MyhCTB4R+p6PM7suBprRn9ZhOhEtV7yTq+
+	xPogfpCSyUkyFKkKJmORQZfVNDLIMLuvMoN8nwTFuQk/sfm0lEqZlMt1SzPX0w4q
+	FonlCY=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgB3rxoRHipre2mMAA--.48976S2;
+	Tue, 22 Dec 2026 14:52:01 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+	by mtasvr (Coremail) with SMTP id _____wBHTV0PHiprhIwdAQ--.15699S2;
+	Tue, 22 Dec 2026 14:52:00 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Jeremy Kerr <jk@codeconstruct.com.au>,
+ Matt Johnston <matt@codeconstruct.com.au>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH net v2] net: mctp: i3c: separate per-bus device list lock from
+ busdevs_lock
+Date: Tue, 22 Dec 2026 14:51:56 +0800
+Message-ID: <179792231619.288180.4602136242679614453@whu.edu.cn>
+In-Reply-To:
+ <9bd2071733d61474a029ac6ce471d6c3aa1a06e6.camel@codeconstruct.com.au>
+References: <179787429364.243262.16531032434996920426@whu.edu.cn>
+ <9bd2071733d61474a029ac6ce471d6c3aa1a06e6.camel@codeconstruct.com.au>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,73 +71,194 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261220222937.3460442-1-alastair@d-silva.org>
- <20261220222937.3460442-4-alastair@d-silva.org> <ayjgGTXc-0aznhDa@monoceros>
-In-Reply-To: <ayjgGTXc-0aznhDa@monoceros>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Tue, 22 Dec 2026 14:49:00 +0800
-X-Gmail-Original-Message-ID: <CAGb2v64pxzWX9Rt1HY=9=g35c1H6z8q3o1YD+L3SHcrWoGpYGQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rhHT4x862QejXeAOXXX3-cDDz21B2N8ZuwN6DQ1sRSWUmdC4tI6NiOSc0
-Message-ID: <CAGb2v64pxzWX9Rt1HY=9=g35c1H6z8q3o1YD+L3SHcrWoGpYGQ@mail.gmail.com>
-Subject: Re: [PATCH 3/4] pmdomain: sunxi: Add Allwinner A733 MSI-Lite power
- domain driver
-To: =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: "Alastair D'Silva" <alastair@d-silva.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, Stephen Boyd <sboyd@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Junhui Liu <junhui.liu@pigmoral.tech>, 
-	Andre Przywara <andre.przywara@arm.com>, linux-sunxi@lists.linux.dev, 
-	linux-clk@vger.kernel.org, linux-pm@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-CM-TRANSID:Bw4BCgB3rxoRHipre2mMAA--.48976S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW3Gw18tF45trWDAr1DXr4fZrb_yoW7tF15pr
+	n0gFWIyry8WrsrWF4kCF17uwn5Gw4j9a1rt3s2gw1akF1qy3W0qFy8AFy5Zry5KrZrAa90
+	yF12y34rArWFyF7anT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBSb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	126r1DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_Jw0_GFylc2xS
+	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
+	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
+	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0x
+	vE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE
+	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8Jr0_Cr1UMIIF0xvEx4A2js
+	IEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUTfHjUUUUU
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUJCGspRmUguQAAs9
 
-On Mon, Dec 21, 2026 at 4:20=E2=80=AFPM Uwe Kleine-K=C3=B6nig
-<u.kleine-koenig@baylibre.com> wrote:
->
-> Hello,
->
-> On Mon, Dec 21, 2026 at 09:29:36AM +1100, Alastair D'Silva wrote:
-> > +#include <linux/mod_devicetable.h>
-> > +[...]
-> > +#include <linux/platform_device.h>
->
-> Please don't include <linux/mod_devicetable.h> as that introduces many
-> definitions (and thus build dependencies) that you don't need in this
-> driver. <linux/platform_device.h> already provides of_device_id, so you
-> can just drop <linux/mod_devicetable.h>.
->
-> > [...]
-> > +static const struct of_device_id sun60i_msi_lite_of_match[] =3D {
-> > +     { .compatible =3D "allwinner,sun60i-a733-msi-lite" },
-> > +     {}
->
-> Most of these structs use { } instead of {}.
->
-> > +};
-> > +
-> > +static struct platform_driver sun60i_msi_lite_driver =3D {
-> > +     .probe =3D sun60i_msi_lite_probe,
-> > +     .driver =3D {
-> > +             .name =3D "sun60i-msi-lite",
-> > +             .of_match_table =3D sun60i_msi_lite_of_match,
-> > +             /* Power domains cannot be removed if in use. */
->
-> Is that something that the subsystem should enforce without every driver
-> having to set this flag? Is this a good enough excuse not to have a
-> .remove() callback?
+mctp_i3c_bus_remove_all() and mctp_i3c_notify_bus_remove() acquire
+busdevs_lock and invoke mctp_i3c_bus_remove() -> mctp_unregister_netdev()
+-> mctp_i3c_ndo_uninit() -> mctp_i3c_bus_free(), which calls
+kthread_stop(mbus->tx_thread) while busdevs_lock is still held.
+Meanwhile, mctp_i3c_tx_thread() calls mctp_i3c_xmit() ->
+mctp_i3c_lookup(), which also acquires busdevs_lock, causing a deadlock
+during bus removal or module unload if a packet is being transmitted.
 
-I imagine many of the critical subsystems could have this set by default.
-clk, pinctrl, reset, pmdomain, regulators, anything that hands out a
-reference to a critical resource.
+Introduce a per-bus devs_lock mutex on struct mctp_i3c_bus to protect
+mbus->devs so mctp_i3c_lookup() only acquires mbus->devs_lock, which is
+not held across kthread_stop(mbus->tx_thread) in mctp_i3c_bus_free().
+Document the resulting lock hierarchy alongside busdevs_lock.
 
+Also read i3cdev_get_drvdata() under busdevs_lock in mctp_i3c_remove() so
+access to the device drvdata is serialized against concurrent bus removal,
+and keep __must_hold(&busdevs_lock) on mctp_i3c_add_device() and
+mctp_i3c_remove_device() alongside __must_hold() for devs_lock.
 
-ChenYu
+Found by code inspection and compile-tested only (no I3C hardware
+available for runtime or CONFIG_PROVE_LOCKING testing).
 
-> > +             .suppress_bind_attrs =3D true,
-> > +     },
-> > +};
-> > +builtin_platform_driver(sun60i_msi_lite_driver);
+Fixes: c8755b29b58e ("mctp i3c: MCTP I3C driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi Jeremy,
+
+Thank you for the review and helpful feedback!
+
+To answer your questions honestly: I have not hit this in production or
+run it under CONFIG_PROVE_LOCKING -- it was found by code inspection on
+v7.4-rc4 and compile-tested only, as I do not have I3C hardware
+available.
+
+Changes in v2:
+- Document the busdevs_lock -> mbus->devs_lock -> mi->lock hierarchy
+  alongside busdevs_lock and update the busdevs_lock comment to cover
+  i3c_device drvdata (per Jeremy Kerr).
+- Reword the commit message to explain that holding busdevs_lock across
+  i3cdev_get_drvdata() serializes access to device drvdata.
+- Keep __must_hold(&busdevs_lock) on both mctp_i3c_add_device() and
+  mctp_i3c_remove_device() alongside __must_hold() for devs_lock.
+- Add the net target tree prefix and note compile-testing status.
+
+ drivers/net/mctp/mctp-i3c.c | 37 ++++++++++++++++++++++++++-----------
+ 1 file changed, 26 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/net/mctp/mctp-i3c.c b/drivers/net/mctp/mctp-i3c.c
+index 5f225999d715..6e212c54caab 100644
+--- a/drivers/net/mctp/mctp-i3c.c
++++ b/drivers/net/mctp/mctp-i3c.c
+@@ -43,7 +43,9 @@ static const char *MCTP_I3C_OF_PROP = "mctp-controller";
+ 
+ /* List of mctp_i3c_busdev */
+ static LIST_HEAD(busdevs);
+-/* Protects busdevs, as well as mctp_i3c_bus.devs lists */
++/* Protects busdevs list and i3c_device drvdata.
++ * Lock ordering: busdevs_lock -> mctp_i3c_bus.devs_lock -> mctp_i3c_device.lock
++ */
+ static DEFINE_MUTEX(busdevs_lock);
+ 
+ struct mctp_i3c_bus {
+@@ -65,8 +67,10 @@ struct mctp_i3c_bus {
+ 	u64 pid;
+ 
+ 	struct i3c_bus *bus;
+-	/* Head of mctp_i3c_device.list. Protected by busdevs_lock */
++	/* Head of mctp_i3c_device.list. Protected by devs_lock */
+ 	struct list_head devs;
++	/* Protects devs list */
++	struct mutex devs_lock;
+ };
+ 
+ struct mctp_i3c_device {
+@@ -254,6 +258,7 @@ static int mctp_i3c_setup(struct mctp_i3c_device *mi)
+ static int mctp_i3c_add_device(struct mctp_i3c_bus *mbus,
+ 			       struct i3c_device *i3c)
+ __must_hold(&busdevs_lock)
++__must_hold(&mbus->devs_lock)
+ {
+ 	struct mctp_i3c_device *mi = NULL;
+ 	int rc;
+@@ -301,7 +306,9 @@ static int mctp_i3c_probe(struct i3c_device *i3c)
+ 		/* probably no "mctp-controller" property on the i3c bus */
+ 		rc = -ENODEV;
+ 	} else {
++		mutex_lock(&mbus->devs_lock);
+ 		rc = mctp_i3c_add_device(mbus, i3c);
++		mutex_unlock(&mbus->devs_lock);
+ 	}
+ 	mutex_unlock(&busdevs_lock);
+ 
+@@ -310,6 +317,7 @@ static int mctp_i3c_probe(struct i3c_device *i3c)
+ 
+ static void mctp_i3c_remove_device(struct mctp_i3c_device *mi)
+ __must_hold(&busdevs_lock)
++__must_hold(&mi->mbus->devs_lock)
+ {
+ 	/* Ensure the tx thread isn't using the device */
+ 	mutex_lock(&mi->lock);
+@@ -329,16 +337,20 @@ __must_hold(&busdevs_lock)
+ 
+ static void mctp_i3c_remove(struct i3c_device *i3c)
+ {
+-	struct mctp_i3c_device *mi = i3cdev_get_drvdata(i3c);
++	struct mctp_i3c_device *mi;
++	struct mctp_i3c_bus *mbus;
+ 
+-	/* We my have received a Bus Remove notify prior to device remove,
++	mutex_lock(&busdevs_lock);
++	mi = i3cdev_get_drvdata(i3c);
++	/* We may have received a Bus Remove notify prior to device remove,
+ 	 * so mi will already be removed.
+ 	 */
+-	if (!mi)
+-		return;
+-
+-	mutex_lock(&busdevs_lock);
+-	mctp_i3c_remove_device(mi);
++	if (mi) {
++		mbus = mi->mbus;
++		mutex_lock(&mbus->devs_lock);
++		mctp_i3c_remove_device(mi);
++		mutex_unlock(&mbus->devs_lock);
++	}
+ 	mutex_unlock(&busdevs_lock);
+ }
+ 
+@@ -348,14 +360,14 @@ mctp_i3c_lookup(struct mctp_i3c_bus *mbus, u64 pid)
+ {
+ 	struct mctp_i3c_device *mi = NULL, *ret = NULL;
+ 
+-	mutex_lock(&busdevs_lock);
++	mutex_lock(&mbus->devs_lock);
+ 	list_for_each_entry(mi, &mbus->devs, list)
+ 		if (mi->pid == pid) {
+ 			ret = mi;
+ 			mutex_lock(&mi->lock);
+ 			break;
+ 		}
+-	mutex_unlock(&busdevs_lock);
++	mutex_unlock(&mbus->devs_lock);
+ 	return ret;
+ }
+ 
+@@ -487,9 +499,11 @@ __must_hold(&busdevs_lock)
+ 	}
+ 
+ 	/* Remove any child devices */
++	mutex_lock(&mbus->devs_lock);
+ 	list_for_each_entry_safe(mi, tmp, &mbus->devs, list) {
+ 		mctp_i3c_remove_device(mi);
+ 	}
++	mutex_unlock(&mbus->devs_lock);
+ 
+ 	kfree_skb(mbus->tx_skb);
+ 	list_del(&mbus->list);
+@@ -598,6 +612,7 @@ __must_hold(&busdevs_lock)
+ 	mbus = netdev_priv(ndev);
+ 	mbus->ndev = ndev;
+ 	mbus->bus = bus;
++	mutex_init(&mbus->devs_lock);
+ 	INIT_LIST_HEAD(&mbus->devs);
+ 	list_add(&mbus->list, &busdevs);
+ 
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
+
