@@ -1,101 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797953769;
-	b=EbebZm8Uxe/XDRgsQztNmOW55rE0G0fbaR8qffb5chcHSwwhxp+3R04TycL51Kz+rB4/
-	 vfbsd5i1qKa1AEAi2HMSiji7XZJiYVN0zWXDSFD8USxCHdZW2rZNOP3o/vzfYJfLxKjn8
-	 OFGH1FMusYKdjbAgyMK9Cme1KDW7Iqo7Ou4uTRcffszfT+IcLVgruTEQGpUVCvbWWNjhI
-	 AEWyYyK0S4lO82LgFBCjBAcm2VRnVpnJvJ7Cl3mRIxpFWQBNbO7iIrmEwPijBUpKD2nLO
-	 b5Wgp+qWN1AGhLKwP4MdwWThVd0bUJxSv+aHAMjraYibvEAxhO29g0uWwY/q10g9rWA==
+	t=1797953801;
+	b=ju9W0RtTDC5tFgr83lfrnh6cjqOpAZq/CE1l/LYHJxnYcc+Xo1ckGFfK+LjtBpWJWbGg
+	 T42HOve8Uq0U8aemZFE1Zd12tCQoZqhJ1vzYjK0bwVwK9SVBcdkpeU+pQnK8ErsLl+nXx
+	 CPtkCh4ewJFCCIeCJvLOuqAL11W7g8fA0DVuRGWHiFQF5SxIv+XmIlYnuarw7lgcDZYT4
+	 BJwGo1ca5BF6O8MwnRihWd1ANJ9dvd2lEJldvv0ma+bSeTvk2D3N/mSTMFnrG3IBb1KXC
+	 HAuFoIkg19frtzQzM64a/5FNTdobafYa8Gugr1sgN88PSO2Sj+tp+PLDSsGNUhTch5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797953769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797953801;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Q6jOIz5TOi2zK6KGlo4H4khyrhYnu9aEIxDSJnTgV+A=;
-	b=AP44jws/XwicKDYRtCMnIwLrdzGNQ4gfN44xemzB0LSaMork1YWF+0CxVAshp6AwwtH9
-	 +7drwCRrS7yIse26VAffIf6GYlHgEAJpt+lD6/izO5jbZg1w06v81VlcbhGoy6WqJpCEn
-	 bhDpjRGp/1CwZqTQaSj741wSaU7i20uWhwnPRwBPZTCW0zYMfOdbTcxtlToRUGaBIE7W4
-	 t+BAAdqzmfqIytBiy/uoFZSLEMO7DzX8zmTXzGotiV9BSLFmXZ/YyuXK3QgpmCEeab54x
-	 TubjjqCZl2RC4jA2DI5wDJZdhFIF1V4KMSxhRQGoaNd9QQz1yGnmMCvO1t4SHbOzXAw==
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=XFy82n+R2n3pL1TtR4emaEhh+Ycv6d0WT2tdlKLliO8=;
+	b=WzesTKiftSNlgiU5PUz02ksJObEXfdNBdRkc7y7ruLy37LxFGBMtVd/txVxNYWqMBi2q
+	 WgUbYcbwbq8+0JWMhSPBHepvxtzErWuwYZ2rGT7aoK8WRmRNKKs0oaOuc4haOg259vfY+
+	 B3bc1cqabl2c9qnNdMNcbzE04s75pfax5GuRsTpHG5TJmbW9wP3ExmKkt4xtbvBJzpk70
+	 M2WzYpW3MQjSuoWaYKbx0V31OMtSK3rw9GQtpYKc0zzLvsx8rB9bCDKA8y19kTxI+a5Si
+	 VnOso9lfplJqdjY++ZSLz0VTaKHr1/9tVTG0u5scckmhTvxk3roBROH3K1KY89CqOJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b="VLHD4Fy/";
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	dmarc=pass header.from=9elements.com;
+	spf=pass smtp.mailfrom=9elements.com;
+	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=NwPL6Rtm;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76982606A334
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:36:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76982606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C91606A334
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:36:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5C91606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=VLHD4Fy/
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94c9138f7edso94413785a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:36:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=NwPL6Rtm
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4f06b3122d6so561150f8f.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 07:36:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1797953768; x=1798558568; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Q6jOIz5TOi2zK6KGlo4H4khyrhYnu9aEIxDSJnTgV+A=;
-        b=VLHD4Fy/20tU4ZagWzUYbR197cCzLRwhWns2hcQ6GJgZsHgD3MVxEm7d/6VhcNYwTk
-         gvApURaJeqRAuWoH32qG32wit8bzqpT/Rk12MdeK3xsWi+SFuwAAJAvrn2O4RfCI0+ib
-         nP6XO7YM8m0FEAglw41/yAfjs17Fz6bf7HFkcTN3NbjasMtf5gb4IEOxNXWy/HqhnPmp
-         6wNYW0cBg5hk0CHHPotf9bGaCJ8Fhme9sdDZpc6BEIQA2n77CAfRQZo75RsSTiN5qTJ7
-         H1323ydafoEPLdjNYxAEaYT+X2Ij6SAzfhPShHwGZuUM2m+UkhV0ua8oo2wLLMU799/F
-         l28g==
+        d=9elements.com; s=google; t=1797953799; x=1798558599; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=XFy82n+R2n3pL1TtR4emaEhh+Ycv6d0WT2tdlKLliO8=;
+        b=NwPL6Rtm5ZYd3aX+RmZ2lLNNhiM8hvBdRqj7ooAaz0ekJRmymrisIFF2kJ8bJDKE4y
+         2pmtE4ZnyV7S844ElQ474pb9rhgBKG4/W6MI9jRG9eqN+ODZbEwy8JjJbce7oy1OJkC4
+         vz3LEtpANU13XAAmZduKZQE2EtJQlsCDxIxjWouzk1dlYVhjdOastdBWsa9LhBXu0bDe
+         Ty55FY0aUqb6KNMvybTPRwVzC/eekyUfwMEgXGWZgfbuMiuH0GTdhFxOOLNVFlAdEeeJ
+         7JqTNHkjTTK2f22nLH7+CREKXITfRBpaLEmopeOHcG1tgeJYG6EsjscePYv/0Vd5X+04
+         l/CA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797953768; x=1798558568;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797953799; x=1798558599;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Q6jOIz5TOi2zK6KGlo4H4khyrhYnu9aEIxDSJnTgV+A=;
-        b=g1OtuSVJSW1dDVdYttpiJdYfGnbTPronFWUkplEf9OgcJ/BVwJuUp00BZcdJmAMOQS
-         Fv6xmgg2xKh+NnBgKjoINexJVEGcV8ApCDnPhZYYM4S3HuC2UTPQSSQzAaDIYh5KfpC3
-         pLHbnfAi2gNCehFqDAakZTBtcjpOUjBXZnwPFlHWB4p0RSimWgLjETLSGEIAp258tLfP
-         LPN14iuc1reUOjkIfJ5oSRKnL37jdWF+seZhv0ImSXAO7mFhSNkeASgRAJoFGDSPXxE7
-         8wfz7syGB56nOAe9sM4TZga62N3/7imSnXSdeYIU1SjVev8EJ7A8b1f+4OJe5S2BzAlj
-         lvCA==
-X-Forwarded-Encrypted: i=1; AL+hErF+mVeNlKSWPS5Vg6R9jfSw/+hDLBlTfN1YEmA3U0lsSIwUxrofGutdzBDBQA1vlsZ5ko6zgeVh165QjMA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGW2w3aDf4imCUj5s4OgLJV0rt1utM/W5ewuCCffl7PyQ/SkEV3
-	29sCSwAOBW7mvhH1L+B6mHHNL/0bPFtpSBrFAm1OC30+9H1eyBYoANJ2KVTZGv4/3w==
-X-Gm-Gg: AZFdTZeyGmtXDd/l0reVX6p/hskVW30XKV53NU8GFO4BXV9zuL3sKR+45uP7IRzx7nq
-	g6m3ClnLPmZaSY6dgKhNhh730VyF2SWTCWoW+JWFodW7xOrW4JNYVcKtcTiqO09jqm5Y4jXEX1U
-	aijr0Sl+de8lil398Ko8qjcQo25wOpu3EBTCN46z+5UDPEqtw20YXYrOHQPHJLaQ9dQVzxJgDRj
-	V/QnTc97vHB2hMJ1Ck3QuWnfaLe4lJS0TkOJqXV1Vwz8wwCVxy14hVkq8PSwqPGheIK3zUQ3jqC
-	ppCG6r7DFdDBrCEg0qkwc/1mHuYK7kXwg9th4G9C/Ibq8R5w6UncYu1r+Zhdnrn440UJ1LDW/F6
-	4tqd0IycEQrycRl7GJ6nbDrbXmDQHTfQyqpRNIMwYATiq5KjHzH+RVTO6NHxkHLYqa5Mot9y3vl
-	LOFtWziiDJZ0KsTN+IjRc/1jSga0OSbOTj9EJ83hZ/0NMo8qzw1DiC0wujFAmM6OeWhBhFgTKP+
-	Y9Na5EfX3sK9XiXwSMLBbFnXKZgNA1sncF+Gv6mE3hU+1mBb/Vm24L3z3d8vw4+IIwKQbHbI9YU
-	dD7dryRl8HojbxznwBDM8vv+DPatI4AeE2dyU5ziGqVPQRKu/oo=
-X-Received: by 2002:a05:620a:410c:b0:947:9410:f076 with SMTP id af79cd13be357-9562be1223cmr436522885a.55.1797953768270;
-        Tue, 22 Dec 2026 07:36:08 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-9529c19192dsm732919885a.33.2026.12.22.07.36.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 07:36:07 -0800 (PST)
-Date: Tue, 22 Dec 2026 10:36:05 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Neill Kapron <nkapron@google.com>, linux-usb@vger.kernel.org,
-	Andrzej Pietrasiewicz <andrzej.p@samsung.com>,
-	Christian Brauner <brauner@kernel.org>,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzkaller-bugs@googlegroups.com,
-	syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com,
-	syzbot@lists.linux.dev
-Subject: Re: [PATCH v2] usb: gadget: f_mass_storage: use kern_path() and
- file_open_root()
-Message-ID: <b2f6dc55-7c79-4d46-8c1a-e94c41cca331@rowland.harvard.edu>
-References: <20261221145516.1166281-2-krystianmkaniewski@gmail.com>
- <b7c77bd2-766c-4535-976b-08fa08af6c1c@rowland.harvard.edu>
- <33ec8288-729a-4251-aac1-b55d6ebe2b52@gmail.com>
+        bh=XFy82n+R2n3pL1TtR4emaEhh+Ycv6d0WT2tdlKLliO8=;
+        b=ihy/j21V5Iayp1ttSjYf6xiz7yvG8zxXoh+D+j3qzA/cKjRwsjRn6gzrgBHlW1dyL7
+         YmsSX0sepLVAKDj+Mg/l0XSmqTFGmewIF10jgaRx7HCJxcFkwcJBnUwHB2NRAGGi8M74
+         xJjFRbGj8xKUBHT3IFEoUCnYGtRyk64h0zvnHaTgSFBCD9bTGfD5bRUXpcZPj1X6vSCH
+         Dg0cNylMJfL2CBeUE+wNXo8rxtZqnbGXw8bPaIHHr0VPi+7BlyNLe8jnM/D93JwIvzbI
+         2BmHRKSPWSA+hv3SgPrtJw33B6C16zVM1qFmUCp1cVm1peG4Od5ITNdT42kEdEcIFs/F
+         2XuQ==
+X-Forwarded-Encrypted: i=1; AL+hErFnHm3+15AKkTPdsF1+rNcXBasge0xxvUjZQ4P/DA/uJHY7y64vzxdsLHdquQo6q9y1mcdenmJTKGINRVM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvLnhMRtBeKUmSNJXnQ5GUc9TYCpiaO2w8p681zFPvsbo4kprq
+	gGht3p5ATUBCJ6cSF4iSAEdmIwlrMdW358sjJZQna3DIJ7RNYD0qn43os13nymGW3Q==
+X-Gm-Gg: AZFdTZeTCDUy+wvQhgpwOqw+I66u4wm8To3a0vDV7tSu55l+E3Oql2OrdaRByZGXEtE
+	+bJJLJxEEd5/R6pUPo287kFhcCZUHg7YFy+3+M3ES41LE0UD3x1/pqsK1M2AJF+XBBBew3YebGY
+	+GkLQocOkO8eXiwvilGXcBlyj9TA/Hp+80sF1UvBRVEOEgXRNanajPmrxq0shp2n+gMjcTIRNuT
+	40xQqxakbnjP0IaiOg8FBZdrD4Gv3/aQWFHhFYxJ0h/9fp74mA4ZXH241SGIaDVXPIzDBmu7NuC
+	o2JpH02wzBniksAGwMn9IofDF/Fd8pw3lPPfmrFMssLcyH36ULW3KIhnjIry0tEoU/pqIsCyrCx
+	ZGvSYOdh/0KuoRLus7dfrn4jidsflz3bIs4brBirYudCqbWY1W0Yl2nuNqfpgIDaEvfDVL2NgAy
+	Iub84eNd0lin27AuRfY/pIQJu51PT9oykzBVVnHJUG40ougBpKpNH3f9yPDZ6Rj+aa5uzeeUZ1A
+	3zKBM1Su4vmrw5+IO97m8givegeUwW8rD/ZDcZ9kWjszhP/HQ9BDcYkshfIXfYFNQ/DWIoAn7Ne
+	F04gzDs4H3cJ8OTkDsCpvq7uD77Gcelb0GjJVhVW9V4o/rd22JNvhg2bMwdbNb3V7glhIA==
+X-Received: by 2002:a05:6000:41de:b0:4ef:21d8:f24b with SMTP id ffacd0b85a97d-4effb7a2484mr5486235f8f.3.1797953798981;
+        Tue, 22 Dec 2026 07:36:38 -0800 (PST)
+Received: from localhost (c131-94.icpnet.pl. [85.221.131.94])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0a61d2a20sm4025418f8f.7.2026.12.22.07.36.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 07:36:38 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,42 +87,99 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <33ec8288-729a-4251-aac1-b55d6ebe2b52@gmail.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 16:36:36 +0100
+Message-Id: <DNRDFFK56LWU.3USPL92JU0SUK@9elements.com>
+Cc: <netdev-bot+sashiko@kernel.org>, <verdun@hpe.com>,
+ <nick.hawkins@hpe.com>, <p.zabel@pengutronix.de>, <robh@kernel.org>,
+ <krzk+dt@kernel.org>, <conor+dt@kernel.org>, <andrew+netdev@lunn.ch>,
+ <davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+ <pabeni@redhat.com>, <hkallweit1@gmail.com>, <ratbert@faraday-tech.com>,
+ <marcello.bauer@9elements.com>, <linux@armlinux.org.uk>,
+ <tan.siewert@9elements.com>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
+ <georg.hackel@9elements.com>
+Subject: Re: [PATCH net-next v4 4/6] dt-bindings: net: add HPE GXP UMAC
+ Ethernet controller
+From: "Michal Gorlas" <michal.gorlas@9elements.com>
+To: "Andrew Lunn" <andrew@lunn.ch>
+X-Mailer: aerc 0.22.1
+References: <20261217-umac-v4-4-5b09ed224277@9elements.com>
+ <179787964602.3147.1865819792049186051@kernel.org>
+ <DNQS97RVBW38.2T8Y0GJN7PB7Q@9elements.com>
+ <e10fb559-4ef5-43d2-a1c4-c69caa7fe58e@lunn.ch>
+In-Reply-To: <e10fb559-4ef5-43d2-a1c4-c69caa7fe58e@lunn.ch>
 
-On Tue, Dec 22, 2026 at 01:47:07PM +0100, Krystian Kaniewski wrote:
-> On 12/21/26 17:26, Alan Stern wrote:
-> > Why doesn't the new code also require the sb_writers lock, given that 
-> > it's doing basically the same thing as the old code?
-> The extra sb_writers lock comes from looking up the last component of
-> the path, not from opening the file itself. When filp_open() opens a
-> file with O_RDWR and the last component is not cached, the slow lookup
-> calls mnt_want_write(). This is the recursive lock in the report.
-> 
-> kern_path() resolves the path without taking that write lock. Then
-> file_open_root(&path, "", ...) opens the path returned by kern_path().
-> The empty name means there is no last component to look up, so the
-> mnt_want_write() call is skipped.
+On Tue Dec 22, 2026 at 11:20 AM CET, Andrew Lunn wrote:
+>> > [Severity: Medium]
+>> > How would this binding describe a board that uses only the dedicated-P=
+HY
+>> > UMAC and has no NC-SI wiring?
+>>=20
+>> Already answered in the previous revision, there exists no such board.
+>
+> The review bot tends to consider what is possible, and is not limited
+> to what has been done so far. Are there BMCs without NC-SI? Would the
+> magic smoke escape from this BMC is such a board were to be built?
 
-I have to wonder why the lookups in filp_open() and kern_path() behave 
-so differently, even though they do pretty much the same thing.  This 
-seems like something that should be fixed in the VFS subsystem (although 
-I don't know anything about how it works so my feeling doesn't count for 
-much).
+Yeah, I get the idea.
 
-> The same empty-name file_open_root() pattern is already used by the
-> open_by_handle_at() code in fs/fhandle.c and by namespacefs in
-> fs/nsfs.c.
-> 
-> The permission checks and the actual file open still happen. Only the
-> lookup step that caused the recursive sb_writers lock is avoided.
+>
+>> > The PCS for the PHY-connected UMAC can only be described as an
+>> > ethernet-pcs@N child of the other UMAC's mdio subnode. The MDIO bus ha=
+s no
+>> > node of its own.
+>> >
+>> > The if/else above also requires every enabled UMAC node to either set
+>> > use-ncsi or provide phy-mode, phy-handle and pcs-handle.
+>> >
+>> > Suppose such a board sets status =3D "disabled" on ethernet@c0005000. =
+Its
+>> > mdio child and int_pcs0 are then never populated.
+>>=20
+>> *If* such board would exists then, this assumption makes sense. I believ=
+e that
+>> I have described in cover that this layout is a consequence of the "weir=
+dness"
+>> of hardware design, i.e. the internal SGMII PCS instances are both reach=
+able
+>> only through the MDIO controller of the second UMAC block.=20
+>
+> I'm not unhappy with this, there are some FEC based systems which have
+> two MACs sharing one MDIO bus etc.
+>
+> But what i think it wants is something like having the MDIO bus as a
+> totally independent device, so it can be instantiated without the
+> MAC. All Linux requires is a phandle pointing to the PCS or PHY. It
 
-Okay, that's fine.  Please resubmit the patch, including this 
-explanation of how it works in the patch description.  Also, add a very 
-brief comment in the code, explaining why the two-step lookup and open 
-is needed (i.e., to avoid locking problems if the file being opened is 
-in the same configfs filesystem as the parameter file).
+The MDIO as independent dev was how HPE's fork modelled these. Tho, the
+reset line that is used for the umac also covers MDIO buses, thus I modelle=
+d
+them as child nodes of UMAC. What I *believe* could silence the LLM is to a=
+llow
+the nsci block to yield only the MDIO bus. Not sure if its good idea (my gu=
+t
+tells me its kinda dirty). Do you think it makes sense? Or leaving it as is
+woudl be fine with you?
 
-Alan Stern
+> does not care how the MDIO bus was instantiated. That could give you a
+> cleaner architecture for the oddness of the hardware.
+>
+> The LLM does not keep context from one review to another. So don't be
+> surprised if it brings the same points up again and again. You can
+
+Was not sure that this is the case, but it makes perfect sense.
+
+> however extend the commit message, to try to give it more information,
+> to avoid the comments. It is just a tool, so don't get
+
+Sure, I just didnt want to make the commit msg overly verbose.=20
+
+> upset/frustrated by it.
+>
+> 	Andrew
+
+Best,
+Michal
