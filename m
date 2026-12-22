@@ -1,100 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797935930;
-	b=KM3FNDvijMbA2oly4yCXjSx+BtcZ8HHvw7+yXGfknxIHl0yXBYR7S88dsb1CHRsL0nUo
-	 fwRBvjBkyyRu6wYYb5T94c9H8cjZ1IgqfPE1WaGanLWQBEmJWQ+h9ofowpNoD7Xb2llmg
-	 aizR2fX+eF8yHKqFMqmPLY7DOSpo0kEFCnq7fEG3rKJrvr1gNjHBFsRKF6ybpKLgvVPNr
-	 k+V5nf43r23VqMhxbc8IVJk4c6t7YmCRWt6OW4RxFXiSl2IBo4BsSzjcOcSsUuwT6blfy
-	 +N+t1jtDQ1SWBc6Z+PJ5FM/QfEfbeobOpbKT/tXVRAdbWH9WDbIXzSSzmjAbxv68sew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935930;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797935950;
+	b=AedmKcBsKscgJF0BzO5lYByR7f2bunAfnbY3md6x9EdV6xqrtiMmzyWnrltQ891msT/h
+	 5QH0FXHGBMJAE0f2PFl9mcAki5VV5gMTH66QOXJRALPuXCMwCJZcjTFhzZI34lYQUpZqT
+	 Je0yHxv2izBwuknf9h/cjJpJRW2yWkTxvTWP+FF/Ce5a1Ygl7150VIqdFt8Xy7exl+Erc
+	 SBuyxSpI26LQbV5NF8fM1pr6JRlvy8Dj/sTeiAqp7kXLrZELvSGwTRCmpKptGiSaPhP2H
+	 IDRg37Eemb74HW/pro3d96kjJgVkab5BzrKjqpnwg0zoKXlqamkEpNbbJmi92+UYxwQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935950;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=hGuWE2CdXabJJXLCgkH91eXSr80XxcJ6ABGw5WJ56Bs=;
-	b=gAwWrwETIt8tzbfFWXvO7S5JgiIDMC8HAMPEsnaZTQgJJNO8MsmWhacg1dhMy2N3pCJ3
-	 +8DaPhtek8pAbJlpjA/475t1wsp3pwvU2Z/bUxlmmWxW+5GqSAqO1k9BmdykeyLJy079F
-	 U96dzz02jeQMxk/B0iQmkaADNyfXGLJqxwakX7aUPCxlkFFwcGdKwOk+VLqAB8/7JxamY
-	 AfCn8QRcA9/CAATjjW6tdZBvN/5JyM73mGU5+WWAlTPqixgIbt/Zj3Sx5N1IuYF8cBBL5
-	 U9SgFnPyl1s4SBZdyCSN1IYG3x0nNRHSKMlyBfjsnckIFsKEmrugrw6zjO3nD91MzOA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=lQO6vOUT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.51
-Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NiuA0mCqt27DBBQyZqar3h0KrIXLT5YLio5aWbCDFrE=;
+	b=G6UdFFt5d9NKUPSlvVmhSijNA+duOqcvLVaj77Duxz0txIRo/VQyHC/Es8FNkIBy8MNl
+	 MEh1CyonfPkPa/U5Bx2RSeKSCT43NWixeOqjIs8x6hu+WlFG9X7O4I0+3Yqd1KWnnh8hy
+	 aEqK7JW86fC+dTfJuxOJB8w2LnwQk9moXlx7oQz89EB6bvroFgAc3qfcQdGtV6q2N9r1P
+	 1cK5dKqYvznfx5+njov2YTlxmw1hBSUiqFKCmL20nALOXI+mgkqicwg2zNWW6POIt1XLt
+	 +b3lp0qU+RLoanw0NfQUHK57dcQt64HPr3psqxKs6VdxRAunhDkU+6wWpa8qTVXalLQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=mmZU5xJC;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6219F606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:38:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6219F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A1A6606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:39:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A1A6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=lQO6vOUT
-Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-865e37abe77so423906a34.2
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:38:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797935928; cv=none;
-        d=google.com; s=arc-20260327;
-        b=f22KRAXbyC/IqQ61LEbxzGtwU53UDp6lNFV51DYSFtwI0rONVX3yPEmXxtXF3Griyg
-         4TkZ6Cuk89Xefpgig+ASnVNmv5GolpR+UIDwBPFHSpt5ko3irjqknVama+Q9LiblW8nx
-         8dLtPsIKtFwtbvr8p7r8GkSwSzfF3I9WkwjGU+KNq117sFe06C3bGaFOZ1u95pMuiDvZ
-         In2PvC/+TiGq0/oDH2OgkXrwwH5SqhlwVpFl6k0JcIzAeQd+/UOy8cAdoTMDfCjlbpOs
-         IZzpGUkevIHojOonuQcIuT853TPcGhS5XSVrsZEaOFrs0BdCXRhejMvtQMFHdcmXJgZp
-         8WJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=hGuWE2CdXabJJXLCgkH91eXSr80XxcJ6ABGw5WJ56Bs=;
-        fh=qBsYTorqCZ7J49zOGNIugCYBJwOxsSNvMwXOJqefxHc=;
-        b=dCmGAWGjEPdk0Bwl+vBPPdggKiLhgZUsLcbVnOH96UKRj6dOrKq+IoiZJ+izdu1iIx
-         N1o0Kr/q1nk2472w538EG2ga/OqYFp7LvRyDAWrPTBAuSV9JrxGGA3zA5v1SpyzkdheP
-         QDKWRasJDlSfaB+s/XF2TdyuTV8nflpOM3nHX6jt94PnqG8DAfmh1VLmMHO6999xJZs8
-         0KNKxZdD6JfG4Tk8YGZxw2gbIHt+95sIV1CPUQg2/T2oM/iCN/hfUTHlZdo7/9Gk2UP2
-         4xxLhRII83ffeap2YzWa0gdCIgChFgHa0hkaJ7A5FFvFqdOOuVEKO6qJeNDvzB8Xc//e
-         6VUw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=mmZU5xJC
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso5926705e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:39:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797935928; x=1798540728; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hGuWE2CdXabJJXLCgkH91eXSr80XxcJ6ABGw5WJ56Bs=;
-        b=lQO6vOUTFbw+o0+GqlRMi7wBDAnk0glKzpsup7zAGorOIJ9ZP827VaCjtcW+AHZ1hB
-         gvIEDTvQb4xBIEn0wZiceCn6yw4lvp5vmvjCRiDs+KlUndAwD5zw04HN439QvjZVvPPV
-         Ons5sPa2OwadsaodE0jLEb/48MIQh81vEgM3tu2fJ1tsNWfobdEQcm30w7F1Pcx6XrSq
-         I7yodiqBqKGP8WdYbiR8jBH39r37KVYQAKU8avni+rz49sbmKge+eSf/o7moh7zRY9CP
-         h44LsAu48mh8tZgsC+zs4g9TLSKxv3lwHHOW4cUkF4k3+HIwvD3t5emUVmRXWGJHuBLY
-         tBBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797935928; x=1798540728;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=clyso.com; s=google; t=1797935949; x=1798540749; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hGuWE2CdXabJJXLCgkH91eXSr80XxcJ6ABGw5WJ56Bs=;
-        b=NkpF44q+ADKO24IVF5EverYryuCL1t4Zf2XOkue3wvhLP35XP6YnzzisHv7KmFW9TC
-         +JeMYf9O1Hd1r9BkgZqT8glcmSJGtXO9WcPHuupwvGoCdnasUTcCQZgwWlOcrZWId8L8
-         0rc7pexKfJ7bN/VAMrPgS0hClPKXeRLU7yzXTdoyPgRJWbLL4aTGjP4WRBkbJNRP59oM
-         ogdVNtoJFT71RuaLQwbTfnvVX1GQV3/lPkdqX8Yt9mJvxsjiMxvGrH0CQ4pa60DMsbC5
-         E9lwEx87t5rTJFSoZzqYrdW2muhAGs9+adJosR6x8NIHkqe4okurpYKs8NeMCccJMJQQ
-         7HcQ==
-X-Forwarded-Encrypted: i=1; AL+hErHLuJwuxQF6cjLwTSzilGOzDQWw+2mWJDGCXBRIBUhI3wwMhvIUfzMvHpLBIc6fn1s37/wOL0XZ+aKLOgA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGibXVUaHLvCfUCIR7lGStugk06Y7/x0AThysv726VsQ9eGtIIi
-	j024XzsWyBarbvcwipVY9N0phjikLKJBxpkXYpp1Ljy5AT2d95pnx1F2rmuRpcF2VOswlWsvKd8
-	0mo9lEhY/sO+XHrZpZ1fovJZ7sII64FbkjZ/WCtQ8bQ==
-X-Gm-Gg: AZFdTZdNIwEIjh4FQzhbe3HKVXiqr/FZs2REQWo3ZoHTKV2VXIV8i3wmMKryMAk13wa
-	/vQToffIZhbzQYMNyWsItCWFDmYgVHUgbHfNrhDwG/1zSyWeI6aHY7gf0TOeJ/zzeW91VlXxVOM
-	M+okHxM3QH8yoH+yYjyovvXZslSKEx3dWk0KwRewtCexR2mXktiA3QedudiPbrjTJv/t1+mK6EJ
-	9/Es1p8X0tEikEkZMTlIwaKSyknIBUcd+tkzch5/XQpIaynI6xK2rr1GcEW4aJm6be7duOv1ruo
-	ljqjnmhz7QdYoUyQuwQYNJDS7ntLuLTEKc3EGQ10UktRdwdwPuJ4Bud9ZEMMq1Gajkz+lTkwNsk
-	+muFTrESLiZ5qOW8L8zravxr0NT1oFrk+4B4aBSZfoJm7T7FGASUQt9O52G1zT/Uj
-X-Received: by 2002:a05:6830:44a7:b0:866:7155:7067 with SMTP id
- 46e09a7af769-86684064246mr1073443a34.30.1797935928252; Tue, 22 Dec 2026
- 02:38:48 -0800 (PST)
+        bh=NiuA0mCqt27DBBQyZqar3h0KrIXLT5YLio5aWbCDFrE=;
+        b=mmZU5xJCMbTjQgLIpe2AbZEXOgnzR5MSLG8t5Yf119/9al3AXyoW7nHRrBA/Irqa4c
+         Ilc4bVkAV9Mm6COstqO5h26kuIqZZuG1DxVMjhsQhT0AbUY0oN2TE2zu73NREU6pwnQ1
+         5MtWhUoFMsIfLU+WgJ+4BttDbAbzF44GqAOYoxNVNs2UpzRPO3jZTlBdr+EraMWvJmBw
+         68MUVNVgusceiBjpglJEsRUymctPShIEajIdwytek+vK5BO6HJq8E/WbGxTsmJlheAZK
+         F4bz9xKJ4s/aCoQr+thCc+l1ht7GDrUhnXa/w02kLq2ELx7LbyMnn5eSxNlEi8qpJ03A
+         8bXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797935949; x=1798540749;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NiuA0mCqt27DBBQyZqar3h0KrIXLT5YLio5aWbCDFrE=;
+        b=sHg1ruj3rVZc1awSb9H1j4AY5gwY2t7WnHtEizxe5TrKoyy7pwAe41YA1/DPgo+5RN
+         iG2H4tERwGhLmXwvc4AniCqa7xl9IgjNSAHYRqLGHX4AAv1fT0dgH9uGtQ++7QKxSwYE
+         NNW4IyYKAXd/4iF1Vcp/c4DXN5TA+j/IXMNpauVHLgtNQC5t+jbvUBCKhD7b2g+00Nr5
+         tQ+Cv+LPhMqoV21/ofMJadYV2veR5Pa5DomiKNfhvnbTqmXfEq757bUJOWb/EeRouhpQ
+         6cEYGezd4cHjpHFLinyaySWiW2Y2d3y24IGj2GE31Rr79vfnnhMvI74w43i1EaZHrgbv
+         zgog==
+X-Forwarded-Encrypted: i=1; AL+hErHDSuMSKjp1vxPjpJSYmn0qzSTtxK3gx8J8Z5MGTfpHt52bNrZifk90dktPlcHNje44ASi0F6P6yPibQ0s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVJU+sLiB8Gfu+DmpXmRVbLgHTWhU8ylIF7gbsgDcU6bcX5T3E
+	0/EJ9vIa0MWauIuo4SJn+zyYyMdsUlqrlGjlBgZKk4kAHUn1/Krzk5th/f10Qc634p0=
+X-Gm-Gg: AZFdTZfkPa16qvzPV9CXRv84chaTPXEgrmvdS0bqpC2GKJT/ttcfKdltY9k9Qx/6sKe
+	+ihfhzcJ7vrPZqazgeV80iWUaXgPq7Cov04z+6D6TMJjbU2pQ3V/jBn79oUlfk63tJvQVUVVYeH
+	pEzS8T7RUMcb/mhP7vYMj7QRl4QwYoQYeEb5OuYRaAEd2RiWcZKQqIcdOTc3w38Veb2JBXbW0GP
+	3px3R/GfekOQ5pMIuTfI+j78Dz8LKKgxvEeM+vShMBeAqSZKnTt2crDshqPGgJ/P2F+PfJWeHYa
+	996q0VtZAisJIBhJjXwrV8ynlxLYCG3HCrFcCiAs/H0JUD1kXrQV4p9icCbNS3qhG04vkiRIRev
+	3RY6rClJNC9hKzXr+O7XeSkn1vPfMrAWmC8RuO91UqdVj5MF3W+0wHSumP8o0Uk+2S12yES0uwr
+	QEv2u8YlW0qJhsXZHLH4r0UW2MCJKdG3rXEwNkn36+BP23P5NBYdH7YtuKn3pIQaQBKnZyoG6ox
+	rilxSuZkbkKfWcUfdKJ001neL0F52CYBC0L1cfVvAarZhJ9+gFSmw0+M+FjoKxXWLTQ/cdzBHBP
+	89VyMkJAIkxl4Oap6vKtZELB29QLf4/X+fXU/4EV3K9WIbM3AxJg5A84Qh9B0Ahr6muME9g1pMc
+	803U5SeyYp1lI4aF+Srhxi0ttP8moWnzxSnG0xjGS83TQl6qjfKWIsfh8HZ5YBjTjsAqF9d5tQS
+	PdSYmXPMBC8Ta0hN7dStTvjD3TFi3T
+X-Received: by 2002:a05:600c:3485:b0:4bd:c354:3886 with SMTP id 5b1f17b1804b1-4bdcf8e79fcmr27142115e9.34.1797935948900;
+        Tue, 22 Dec 2026 02:39:08 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a0644bf3sm58691965ad.70.2026.12.22.02.39.05
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 02:39:08 -0800 (PST)
+Message-ID: <edb17913-b28e-4efa-b456-8f643662ff9a@clyso.com>
+Date: Tue, 22 Dec 2026 11:39:04 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,99 +94,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222-riscv-pmu-cdeleg-fixes-v1-0-180055bed085@meta.com>
-In-Reply-To: <20261222-riscv-pmu-cdeleg-fixes-v1-0-180055bed085@meta.com>
-From: yunhui cui <cuiyunhui@bytedance.com>
-Date: Tue, 22 Dec 2026 18:38:35 +0800
-X-Gm-Features: Aa3M54qrwTBL_i1e5_E6eoiZBTg859_kGhGwrpUp6MV8tjRZkuEJuZ8O8Iroe2Q
-Message-ID: <CAEEQ3wnfO97pc5tTCjrw0H7aWEw9uCgEtvV2WhneHCC0nSE8EQ@mail.gmail.com>
-Subject: Re: [External] [PATCH 0/7] drivers/perf: riscv: Fix various issues
- reported by sashiko in counter delegation
-To: Atish Patra <atish.patra@linux.dev>
-Cc: Anup Patel <anup@brainfault.org>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Charlie Jenkins <thecharlesjenkins@gmail.com>, 
-	linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Atish Patra <atishp@meta.com>, Sashiko <sashiko-bot@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 35/64] ceph: shut an inode down if its dirty auth cap
+ can't be exported
+To: Max Kellermann <max.kellermann@ionos.com>, idryomov@gmail.com,
+ amarkuze@redhat.com, ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+References: <20261221075220.308494-1-max.kellermann@ionos.com>
+ <20261221075220.308494-36-max.kellermann@ionos.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261221075220.308494-36-max.kellermann@ionos.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Atish,
+On Mon, Dec 21, 2026 at 08:51:40AM +0100, Max Kellermann wrote:
+ > -	if (target < 0) {
+ > -		ceph_remove_cap(mdsc, cap, ci, false);
+ > -		goto out_unlock;
+ > -	}
+ > +	if (target < 0)
+ > +		goto lost;
+[...]
+ > +lost:
+ > +	/* nothing can flush its dirty state any more */
+ > +	if (__ceph_cap_strands_dirty(ci, cap)) {
+ > +		mapping_set_error(inode->i_mapping, -EIO);
+ > +		iputs = __ceph_inode_shutdown(inode, &invalidate);
 
-On Tue, Dec 22, 2026 at 5:33=E2=80=AFPM Atish Patra <atish.patra@linux.dev>=
- wrote:
->
-> Address the issues reported by Sashiko's AI review [2-5] against the v10
-> counter delegation series [1] currently in riscv/for-next, as noted in
-> [6]. Most of the issues do not affect any regular functionality but are n=
-eeded
-> for correctness and to avoid unintended side effects of misconfiguration.
->
+This loses data that the base kernel keeps.  The dirty state is not
+always lost here: the client session is still fine, and a later cap from
+the MDS becomes the new auth cap, through which the dirty data is
+written back.
 
-The seven Fixes tags point to v10 commits in riscv/for-next.
-If v10 is reworked, those commit IDs could change. Is the idea
-for the maintainer to fold the fixes into the corresponding v10
-commits, or to send them upstream as separate commits alongside
-v10? My understanding is the former.
+I tested an EXPORT of a file with dirty data while the file is open for
+writing.  Test hooks removed the peer from the EXPORT, or set it to a
+rank that doesn't exist, and dropped the IMPORT from the real target:
 
-Since v10 can still be updated, could you send a v11 directly,
-with these seven fixes and the earlier patch
-"drivers/perf: riscv: Restore SBI PMU fixes lost in a rebase"
-folded into the corresponding v10 patches? That would give the
-maintainer a complete series to pick up and let us review and
-test the version intended for upstream.
+- Base: ceph_remove_cap() warns, but fstat() shows the right size,
+   further write(), fsync() and reopening the file work, and another
+   client sees all the data.
+- v6: the dirty data is dropped, and fstat(), write(), pread() and
+   reopening the file fail with ESTALE, also after it was closed.  The
+   other client only sees the old content.
 
-Thanks,
-Yunhui
+It also happens with an unmodified EXPORT from the MDS.  I raised
+max_mds from 3 to 4 and moved the directory of the dirty file to the
+new rank, while a test hook made the client miss the new MDS maps.
+register_session() then fails with -EINVAL, because the rank is beyond
+the client's possible_max_rank:
 
-> This series applies on top of riscv/for-next independently of [7].
-> Pre-existing SBI PMU bugs (such as the unprivileged exclude_kernel
-> bypass via config1) are left out intentionally and will be a part of
-> a follow up series.
->
-> The patches end up in a bit larger cleanup that I expected so I will
-> squash these to v10 and send a v11 in case Paul prefer that approach
-> as well.
->
-> Tested in QEMU with OpenSBI across SBI and counter delegation modes
-> (non-retentive idle, kdump, KVM with/without SBI PMU, and SBI v2.0).
-> RV32 changes are compile-tested only.
->
-> [1] https://lore.kernel.org/r/20261211-counter_delegation-v10-0-f1cf3eba8=
-3ab@meta.com
-> [2] https://lore.kernel.org/r/sashiko-outbox-263201@kernel.org
-> [3] https://lore.kernel.org/r/sashiko-outbox-263247@kernel.org
-> [4] https://lore.kernel.org/r/sashiko-outbox-263282@kernel.org
-> [5] https://lore.kernel.org/r/sashiko-outbox-263325@kernel.org
-> [6] https://lore.kernel.org/r/4ea46c9f-8b54-4d53-925a-ca541548366d@linux.=
-dev
-> [7] https://lore.kernel.org/r/20261215-riscv-pmu-restore-sbi-fixes-v1-1-c=
-4fb790358e7@meta.com
->
-> ---
-> Atish Patra (7):
->       drivers/perf: riscv: Fix cyclecfg and instretcfg writes for counter=
- delegation
->       drivers/perf: riscv: Fix legacy user access with counter delegation
->       drivers/perf: riscv: Reject raw event codes wider than hpmevent
->       drivers/perf: riscv: Fix counter state inherited across kexec/kdump
->       drivers/perf: riscv: Reprogram delegated counters after suspend
->       drivers/perf: riscv: Handle missing or pre-v3.0 SBI PMU with delega=
-tion
->       drivers/perf: riscv: Unify counter mask lookup and fixed-counter se=
-lection
->
->  drivers/perf/riscv_pmu_sbi.c | 279 ++++++++++++++++++++++---------------=
-------
->  1 file changed, 144 insertions(+), 135 deletions(-)
-> ---
-> base-commit: 5789f030ad976beaa78f5231fca6a6c0409853ea
-> change-id: 20261216-riscv-pmu-cdeleg-fixes-52a4d8d03a32
->
-> Best regards,
-> --
-> Atish Patra <atishp@meta.com>
->
->
+- v6: the dirty data is lost as above, in 3 of 3 runs.
+- Base: if the client gets the new map and then opens a session with
+   the new rank, e.g. to create another file in that directory, the
+   dirty data is written back and the file stays usable (2 of 2 runs).
+   If it doesn't, the client is evicted and blocklisted about a minute
+   later, and umount hits the "Busy inodes" BUG in
+   generic_shutdown_super() (2 of 2 runs); the data that was dirty at
+   the EXPORT still reached the other client.
+
+So the base needs a fix here, but not one that drops the data.  I tried
+handling -EINVAL like -ENOMEM: that saves the data if opening the
+session works again within the five tries, but not if the map arrives
+later than that.
+
+v6 loses the data in the same way when allocating the target session
+fails for all five tries and the IMPORT arrives about 4 s later; the
+base keeps it there, too.  When only the first two tries fail, the
+retry works and no data is lost.
+
+Could the dirty state stay on the inode in these cases, without the
+WARN_ON, so that a later cap can still flush it?
+
+Thanks
+- Xiubo
