@@ -1,53 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797955173;
-	b=I/sVeRpX+Wm8TVaA/Xf/iOdv+glm3tCgjPnOZoyPZsr1DwRUFSK/K2v0tcfzA2ulUZMq
-	 n24XBYz86fh8ChWkPYJ4x69/BHyAyBX8nWLi7QUwoFX/C28RePZvYBcj8crI6NaFv38l1
-	 bt3zuLzBlsrnrBMcMP6+nmFNddvieGtFZlSR5PnFM87lBL4DCTwdnYqQxX4k4nvQCf9Al
-	 10/mB+xywsSxtFp4tFY3amiLW48MUAyXWewn83eojlKn9LmKQKDbgK2+hsdkrNXCVwK1M
-	 pJwDWH4BB8QiURjuJFiNal9KcTKaVxyrWsBKeQb61U3qlnHlN2fPFQA9gbmyfOEBrQg==
+	t=1797955313;
+	b=VrWqPvqS3WG/2+66mSnRlMJX2HtlN2JAFgomMNtMo0t0rIplytQefnLr1HwuM3Soo1fl
+	 G8qQis3QsnQoFrSw8OSKpN3b13haE8A9BXw7qQ0Q5Me540k5rePvpcI3OrsMrw5g8yIR7
+	 CTkrO/wzo7Yxkvit2s62SAWTYHCvX8ybHOH/9Hx3Lt/qjdKo9zXzxcul6idY7k2mGQ9cg
+	 PnptZjN1WrpYX2snsG21+cMfKt4pIzcgZC1bbaps741WVu6zgZo/u7kxyWHgTYGCyssWR
+	 sUW8gxkcqr/4K7oCLNjAPwl/lmY/m7BtyP4DzDOUihuY5/5RPWkb2NLk0VnMnTgGCyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955173;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=xrRtowTEDgQEeGclMxGKg6CYoYwxkEB9eKRHJ5J/5Po=;
-	b=yhF31JgPAMyS8dvlciu5LobfEhR7EVn8eyhizthSdXVU3+aTNzNW2ib43qNH3HAJ2BOY
-	 tkz1zeeBwWOJ0uTfoYa+ZKjZB+peC3kycf54tMEmzL/DwBn3wU7VXLR2iHnRfXmDyTR/O
-	 +ZaGod/jld870+qPRVuot8oBGidLxjTIHI2JHl+0cHKiuNiNNKWcREv4EAPbGQjdz66W0
-	 CNQ56tz+vMO5HO+leV8YsXH7s6/d0j0qElPHwLzsiq2xsbvVQnZMAyofOcEiZdn6VU+Nq
-	 C4nuMiUDqoffVHzPCXoCHmG11ffFPRtrb5x2jpuHw6+Nu9ywLft+NTj6WMkeNxuFfnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955313;
+	h=DMARC-Filter:DKIM-Signature:X-Lms-Return-Path:
+	 Content-Transfer-Encoding:Cc:Subject:Message-Id:To:Mime-Version:
+	 X-Original-From:In-Reply-To:From:Content-Type:References:Date;
+	bh=k2/P+iGbIBA9GbBO9hRDpPbyD0pkyvtkDH/ZjeM5ZR8=;
+	b=HluEMQG1UJ/nnRgwQ/fL1QyaLwPqmBhs89B8Ww0wQuRDk7edbGKznHequND2DsEyhYLg
+	 rnmhjaAXxTU4CrZyUFM07GlDPtdLZjp7JL7PIzuq9nFsPoA61HaC39mjkGW6K88zY+TTF
+	 vn20dcnefk9q7p76NrfYid0vbnILE0fTg54q3cDLfxYZNcd30Dh0qxmLiXYMrRfHFfiTA
+	 K4hSn2G6PI5+uYEkLS1FZZ2C0Y0UeG0y0w9MxddiVzP3jBNdZg0sp/c6//bskuAln1bbW
+	 GHQqNPPaxV9hgIgyBeVUHyiXFzwKZiibtLg3i7fDeqA/OrpvYmtjkD6dwoYD2UP8hiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A1cSjEvF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="VBYr/9ju";
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83DD5606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 15:59:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B171F606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:01:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B171F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A1cSjEvF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F32C41F000DB;
-	Tue, 22 Dec 2026 15:59:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797955173;
-	bh=xrRtowTEDgQEeGclMxGKg6CYoYwxkEB9eKRHJ5J/5Po=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=A1cSjEvFZhmmhgF5LyB1vm96iNyXSaqH2qUbDsyAHRi3n+kOeqRoBMOFS5UVDeVzw
-	 4+f5vzjyacadv0ZyB4rvfIPPtY4R5z8VPitQ5GlNxeG57A7lfo6fyHZnL5HmnJbdEh
-	 53jKRPo2eWpUGHVLoDIdtU9v8UZ0TjNI3y86j5nTSOg0irYXcMBJGbJ37B0LFT0U3o
-	 AzNk1oF5mgAjeNTfPAf1DhlBsl58RV22uwpiG+Su8+gxDOd5K4AqcpFeYGD4os6ux7
-	 /axl9wkBydCLp7J477Ptf3zvpTHDbBjglgvxEM0q9XfJ3u6GiyCC8DGu0lOKao9UCg
-	 31w9ji+eXMdPw==
-Date: Tue, 22 Dec 2026 05:59:32 -1000
-Message-ID: <5414d093328948e4b4765ba99bbc409b@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-Cc: Juri Lelli <juri.lelli@redhat.com>, Waiman Long <longman@redhat.com>, Lai Jiangshan <jiangshan.ljs@antgroup.com>, Lai Jiangshan <jiangshanlai@gmail.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] workqueue: Fix use-after-free of wq->rescuer in destroy_workqueue()
-In-Reply-To: <20261222143857.389204-1-keisuke.nishimura@inria.fr>
-References: <20261222143857.389204-1-keisuke.nishimura@inria.fr>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=VBYr/9ju
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797955307; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=k2/P+iGbIBA9GbBO9hRDpPbyD0pkyvtkDH/ZjeM5ZR8=;
+ b=VBYr/9julGApruDcO55wyxdIaTTja3LbIVNtxQJnVgZfiaJN7XIcZvQFpQtctHk2Dn1L03
+ CUJXpuL8bRclK/UZmG603rxbI3UpMQ9vTmx7booVdGTfFpITzKef4DpPVz+bc9gh+Mqf2v
+ sSGR19rhR6NkDFmc9nEyamG64XVHPm5rWn3S9JZ50nZXvPMnipZ74ZyTd/CPxgBpKkhcrn
+ 34kIuXEA0quSePXrPuXDVQmj5xeOrLvI8CExd0MjKftNYmdd4iANpDOsRrhKudMZj1uUV/
+ 5PdIWiCEG7Rn5nfnx+mZsvBdiiOm9KJnwWmWXrcOjcmL52CnsyaojU/W+e2Q6A==
+X-Lms-Return-Path: <lba+26b2a9ee9+dfc576+vger.kernel.org+maxing.lan@bytedance.com>
+Content-Transfer-Encoding: 7bit
+Cc: "Jens Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, 
+	"Yu Kuai" <yukuai@fygo.io>, "Tejun Heo" <tj@kernel.org>, 
+	"Josef Bacik" <josef@bacik.io>, <linux-block@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2] blk-wbt: cap wb_recent_wait() boost to wb_normal under close_io()
+Message-Id: <20261223000117.881452-1-maxing.lan@bytedance.com>
+To: "Jan Kara" <jack@suse.cz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,14 +60,37 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Original-From: Xing Ma <maxing.lan@bytedance.com>
+In-Reply-To: <jcm7wiif6fanc7lm7ewnt4rolsafo2hnr6cnacyxbbozncxoer@y453ray2gkls>
+From: "Xing Ma" <maxing.lan@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+References: <20261222112038.1308046-1-maxing.lan@bytedance.com> <jcm7wiif6fanc7lm7ewnt4rolsafo2hnr6cnacyxbbozncxoer@y453ray2gkls>
+Date: Wed, 23 Dec 2026 00:01:17 +0800
 
-Applied 1/2 to wq/for-7.5-fixes with the wq_pool_mutex locking converted to
-scoped_guard() and a stable tag for v6.9+ added.
+On Tue, Dec 22, 2026 at 12:35:50PM +0100, Jan Kara wrote:
+> This makes some sense. But I'm wondering: Are you using blk-wbt somewhere
+> in production? Because I thought it's mostly replaced by other finer
+> grained IO controllers these days... Anyway feel free to add:
+>
+> Reviewed-by: Jan Kara <jack@suse.cz>
 
-Thanks.
+Hi Jan,
 
---
-tejun
+Thanks for the review and the Reviewed-by!
+
+Yes, we still run blk-wbt widely on general-purpose and mixed-workload
+hosts. While cgroup io.cost and io.latency are a better fit where
+per-device cost models and per-service IO policies are actively tuned,
+maintaining those configurations across heterogeneous hardware and
+diverse workloads adds significant operational overhead.
+
+In those environments, blk-wbt remains valuable as an out-of-the-box,
+zero-configuration safety net to keep heavy background buffered
+writeback from degrading foreground synchronous read latency. That is
+also why this edge case matters in practice: under sustained buffered
+writes, wb_recent_wait() bypasses close_io() and lets async writeback
+expand to max_depth even while reads are active.
+
+Thanks,
+Xing
