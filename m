@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797903181;
-	b=w840rD9S71u4Nqk6cCidxU5cf28lK5c2X4p5dLlSQXD7wAfu/TftQWj9QctbTDTCmjrd
-	 p51hmxT/0Eg31UNC/qe2vkMWlk64P8y9HuYhumXTmH6O5IB5tqrWC07gRVcjLZfwa2gEc
-	 JV4rkrweHbmMJJbohOJQTsCoVzXH+YaZA/Z7g7dq+PxJzHkjXjeoYkaygXsdaSc1c9bMV
-	 lw7lvTiWLYMpHUrWF3VTVh79DtlO4ryHXMyvZf90NE2HFTTGgNQ27kpUQvZGbjLzATZ9G
-	 pFrDmzziHXWxiD1h6QyIBlcefrlNOVDL79pQZlBq2uIz+N9gd1+/Ipq2RwqeksR9bkg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797903181;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ApArB23hwYhY8Mz2HV6xFVJpUXW2d7THdIYHNZSwYCI=;
-	b=ElaDCI8NENBrOLyz9oiZ+V71U7lpPV3WsPYoyzWQZc5+Fv+vZP1tIOq3DpCQppwHvF3y
-	 3nx9D3ZmEU9xwQreOse7+9zwR84XG9VlnuJnHYJiuSe5+vuriiV8NFW3ocgEZSfReRSFe
-	 eNRDUZRr5opjh98dwfSGSzVCH8xk1/1Db4Ib7dpRO7EK0VtFOV0LbVNFkJWBjhcNk+4EL
-	 S64Whf6poESkfZk3eHtEsuVEEsoD8N+i6FSw55FlfZRun9XA+WHIDSDoctLCliG8I7EEQ
-	 VZYK9XR0SZv8jDSzBI3eII1MIXXzjr5H5Z0Sve9Mpo8HOrE9TQlw0UFzlyYiogn0AUQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kj5dcAWD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.131
-Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.109
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797903303;
+	b=vsUOZaBsAls9/aURFrtNdkbKNkbY1lzSi4pjBMFDmBvTOsslKJKiRxh8tBGiWpVSwXkC
+	 cfo+IohtCWZeqeB08YbrkqTlP/YxpYaEaX9wqrtBqXXcEYx2Zv1iebhD+3iZPPEK+5BJa
+	 AnfY/iqzVUZNxV/J7/vtyawNyPv+rW6UIYR6r56ba3VnXybyxJLKoiBUoZ07vgx05dpjF
+	 NSD1oj4pPH/oAbCfkWDVuD92r01MMz6x9BGwKBxHJthRYDK4Je04FykH+128lpLusgiME
+	 MyqPpnNAgzUcZhLeuUJHev31+pkwXeov5CDPZznyp/F1AAo26DI2fqw3BfLCF8ALdHw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797903303;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ElbLXGbuqqgD0F/BXGWHX2RDezNdnJqbhp9oLZ7AoOk=;
+	b=cCE1KgyUKeH/o51S3TXNJ+hbJzPuRdOGPgfpxcXIOkkZhxK/9heW0cyHzDhsTlmxrT3v
+	 chRytT5oqzAXue9FNIoIdVud9LVw+hqPLsebyIAU/QNzWatT7/O83zecYrdcSsiOjI0R1
+	 jYrzBCfaw/pHFm90z5asQNKr5vt9kWKS2uCoH3V6uI9ZojNKTw0L4jFLD0LkpRjICFfh6
+	 G0bi3IOjHTJ4gaxvh8EMVRG7PYjOgEUSvcMH9vYNo5SWYk9Cm3c4qwRURvKRj+R629AfS
+	 psNu+hDe1CsmapFGPgXRYOCsZvx8xbg6msWllb7VFGjsolTOst7uyac0l0ON4Tc1MFA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LvBuFz8x;
+	arc=none smtp.remote-ip=91.218.175.109
+Received: from mta0.migadu.com (out-109.mta0.migadu.com [91.218.175.109])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D931D606A334
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 01:33:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D931D606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799D1606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 01:35:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 799D1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kj5dcAWD
-Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b8f92dbd76so1153247b3.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 17:33:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797903180; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LN/5Ec9l/oSOdHYyPe6WQbBDengy7AG2ZztQ/bz7BttRfQCyKg0I5NQOC/OYBNXRnB
-         SRwpvBx3VQ4Q18VPyawlf7W7faG7tLi0ly1GJBXdDDZraABJEQNTsKjHBrz5lI4Jqb9S
-         5AGddz+2XflODZPr0l0/xeahZXO6f9UB8CL/GyHFcZx9b4HDBfd1OaiIaQtg3TXxCZ71
-         FJLQH4do/fIstEv/QwuHqM555RuZalPvNsAUnlX39MbisTYJd/Ta/Sw72lddrpuXQC6B
-         aaq4a7GLxrbKsyhf86YPlA+4pBzxvkCr68pCmne4RHg4Rdrb5GZtNNv3jk0QVblkcOOt
-         evqg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ApArB23hwYhY8Mz2HV6xFVJpUXW2d7THdIYHNZSwYCI=;
-        fh=bwDgCMLH8QBtqQZLWpsglBr2Nt4KpdAWfxsN41qhL9E=;
-        b=QRftxw4y7EWkHsD6S0rcOzzCCRmxwFND0RSEoZL2xxbR1K07xILCLXwNT0dx8nJHpr
-         VMNPgymHF/e0mOesWRwinQJ9oaWQB65rwht2eHf1OSntlpGMzBNTPZwII89X+uoZQjMR
-         +DkeVY5yaqjCRc9FXlOItgXRTcPwIACYMlxqCyDy65ScuGGDNCTMLt2gG8Pciv5j1rK2
-         suwdEGeYQhjfKF8c3w6LGdIACa/BnbRiV4QAfjhiVZVUVql889dLiqKzpae6oZeX8VpN
-         0q9FEkBeYJbvgLIfIyMCehazAjEzX7jssRdcqB2L7tFnSgyig9pi9EFLkjA4V8htC0iU
-         o5Ng==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797903180; x=1798507980; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ApArB23hwYhY8Mz2HV6xFVJpUXW2d7THdIYHNZSwYCI=;
-        b=Kj5dcAWD5L6+siJ33SoLNbpENm70IBJiUS//LExVQTRBfO1ctHK2n6VtTpoEvCmoLe
-         4zr//AD36gvzxw6AOz341+QR4U+EDlYjbvQ3Lcl6HeCF2cErypqOT4vTelwlnv3VVYJe
-         15KzYJilwVV5/2aRv9wgV1gygf0tYVbSLIduwNMnDUaE93+bXg0NgGlcoawcaWcDenwV
-         z2Sx5ot/E16uoxthB+MLXPxMgxWmRLD9kA84x9mv9xmjvzAuJ+Ny7NDW3a7fP4Ek+GZk
-         MOMss8Ab4VxK+RArA2p+F4HWyj6oK7/uOZ7Z17aAIH956l7QMiN2iC+8mNZuRbLG7MHg
-         Gs1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797903180; x=1798507980;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ApArB23hwYhY8Mz2HV6xFVJpUXW2d7THdIYHNZSwYCI=;
-        b=fUSNLQjuG5M/Xf126jr2Z4H1m7AjC49x/FkPdHhBiUAkjrOE4p+QkPAAZ7a91GUW3W
-         ORfa8g2HFNSrJYc2xtOWPv6BIP4W7SidfkRZhLDzaI6qshzVs8+258HYViTu8kxk1THL
-         WFrhw3SAzltHgS0+vnsv69zAdq5fOeg65Owttzs5Fp1ieRFwDG1aix5jmlJL/aDoRYyR
-         RfeM6saAj3pB9JjF8KszEphUarSJZJ22TOqUmLJQ/ByUpEh82T9OYxaNoEXT1OgNlH6c
-         P4LyC021I3BDdA5cwiHQ82lls+wrSfVWLLyczJQxPDw7P28yYJpcPRXpZdwc9HLmXqrm
-         DyaA==
-X-Forwarded-Encrypted: i=1; AL+hErGwSSQltLcR0qs20t8ZAyz2oLNTaf/cNKy9Tlizq9YEtPCflCGaXDrlybU4Hd4X9ttDx4ngZU934M+llDU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIGBmRvwoBXreFlLYj3kGK6h0vcRD7+Lb6t2r1dZ3g56OGl2Tl
-	Zyw4KgCaoJtocq+0/Y0oiP4/DK89mvwWM3ta/yP3PxaU63Z00uAT2DxOuCg5NQRfTzcSCPp/i1l
-	TeUdHFuafKjoZcMCk6djMH0tP4gpqdf0=
-X-Gm-Gg: AZFdTZdCNnBQxbPXcCbnx7Yx0uaHCGX2fO086Ip9i3E70fRNS053g5UQELzMRBoAG7j
-	u1E1gEnu76Nly2XoQo766Lp5Pp25wP4OBWKP7yplis4jJWrcoiN3teUEVUA3g6+DVL9GjxbKNNG
-	6ukDX27rXqs6Trx8STFR8QJQ0rxmxlyD7D5GD79g7OTAOhgyW1EJcdFwEMu0nIIxB3AheYXTZxy
-	EhlfAtWDvgdIuWKKNC2gxSD5s9UHDujh3ObLptAmI8LPf7f9qqkhNTkyrEZR5gIKtDoFiOr309d
-	uo/ShGseREMcfuef7KaYuViNxFfI5nuntLDHAfonNjncmCHRxhs2j99gpxVI9sMLQ9KisZ04vem
-	wFqp1ljdyzFWGDzc0BBfAWzCkJHbGrzVXEWWqed8KZ/b3gTtBwLw0xaNH0FOY7511nKEC4b+mB+
-	sIwkkC
-X-Received: by 2002:a05:690c:6f85:b0:8b9:2a4:373 with SMTP id
- 00721157ae682-8b9192ca520mr1582687b3.39.1797903179900; Mon, 21 Dec 2026
- 17:32:59 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LvBuFz8x
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=QATC9mk/253pWtqW+q/HH5M0bO2pllOi9+fuEGDgVv0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797903300; v=1; x=1798508100;
+ b=LvBuFz8xKvmle7Gx5p22iYr8PdQhqjrg5qRdbpWy4ldfLWGEEkynrTT5pwnZC4rbgcLWcH3V
+ qFrXihvUqF8ba/RPYIRQ6HEVmuQYjAls4jTTnA2YxSUvagPacptFq1g70n1U1wvkMCq0XTRWLSs
+ GnlpvsAgZcb6M1bnp4ap0eDU=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f6d5c8536a3ca840;
+	Tue, 22 Dec 2026 01:34:59 +0000
+X-Mizu-Trace-ID: f6d5c8536a3ca840
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <e9d24579-c02b-4996-a378-60bd166d5567@linux.dev>
+Date: Tue, 22 Dec 2026 09:34:52 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,71 +58,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221112817.585657-1-l1za0.sec@gmail.com> <87a4lyiyc1.fsf@bytheb.org>
-In-Reply-To: <87a4lyiyc1.fsf@bytheb.org>
-From: Li Zao <l1za0.sec@gmail.com>
-Date: Tue, 22 Dec 2026 09:32:48 +0800
-X-Gm-Features: Aa3M54rZ1GL88snHPz9RTG9fpyx_jy2gsaAwD8qQMz5jeeF3-UtYc1hXQQOUsy8
-Message-ID: <CAAwbnpeK=LsF65W1o5SpF86tTnt4FDhG3RKhD8fa4t9XODXsYQ@mail.gmail.com>
-Subject: Re: [ovs-dev] [PATCH v2] net: openvswitch: only export ND data for
- zero ICMPv6 code
-To: Aaron Conole <aconole@ovn.org>
-Cc: "l1za0.sec--- via dev" <ovs-dev@openvswitch.org>, aconole@redhat.com, echaudro@redhat.com, 
-	i.maximets@ovn.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org, 
-	dev@openvswitch.org, linux-kernel@vger.kernel.org, 
-	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] riscv: errata: use the T-Head cache operations on the
+ C908
+To: =?UTF-8?Q?Mateusz_Trzesi=C5=84ski?= <matjss3346@gmail.com>,
+ guoren@kernel.org
+Cc: pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+ linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+ rabenda.cn@gmail.com, gch981213@gmail.com
+References: <20261221121140.36526-1-matjss3346@gmail.com>
+ <20261221132715.34498-1-rabenda.cn@gmail.com>
+ <CAHuHQG3qqjXc5UXfNTsSnQtqYFM+0jFdq52ecdodj8613cXmsg@mail.gmail.com>
+ <20261221150303.1428296-1-rabenda.cn@gmail.com>
+ <20261221160058.4581-1-matjss3346@gmail.com>
+From: Qingfang Deng <qingfang.deng@linux.dev>
+In-Reply-To: <20261221160058.4581-1-matjss3346@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 8:59=E2=80=AFPM Aaron Conole <aconole@ovn.org> wrot=
-e:
->
-> "l1za0.sec--- via dev" <ovs-dev@openvswitch.org> writes:
->
-> > From: Haocheng Yu <l1za0.sec@gmail.com>
-> >
-> > The packet parser initializes the neighbor discovery fields only for
-> > solicitation and advertisement messages with code zero. The netlink
-> > serializer currently emits those fields based on the type alone, so an
-> > upcall for a nonzero code can expose uninitialized key data.
-> >
-> > Use the same neighbor discovery predicate as the parser when deciding
-> > whether to emit the ND attribute.
-> >
-> > Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-> > Fixes: 7c988176b6c1 ("net: openvswitch: fix overwriting ct original tup=
-le for ICMPv6")
->
-> This is only partially right.  It is what was explicitly zeroing the
-> data fields, but the actual issue where we aren't checking ICMP6 code
-> value is much older, all the way to
-> ccb1352e76cf ("net: Add Open vSwitch kernel components.") in
-> `ovs_flow_to_nlattrs()`.  I think it is probably worth flagging (I don't
-> think you need to make any changes) since it isn't strictly-speaking
-> correct behavior.
->
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
-> > ---
->
-> Thanks.  I think we similarly have a point in the netlink parser where we
-> don't care about having the code =3D=3D 0 as well, but I'm not as concern=
-ed
-> about that since it is just checking predicates, and it won't
-> meaningfully change anything.
->
-> In future, if no code is being changed, and there isn't a need to
-> rebase, it probably doesn't make sense to post a new version.  Just
-> posting a new version to include a reproducer that won't be used in tree
-> is excess load on the CI infrastructure.  You can just post a follow up
-> email with the reproducer.
->
-> Reviewed-by: Aaron Conole <aconole@ovn.org>
+Hi all,
 
-Understood. I'll keep this in mind for future patches.
+On 2026/12/22 0:00, Mateusz Trzesiński wrote:
+> On Mon, 21 Dec 2026 23:03:01 +0800 Han Gao <rabenda.cn@gmail.com> wrote:
+>> It would be best to prepare a minimal test case so that I can re-test it.
+> Here is one, without IPsec. The board sends UDP packets in which every
+> word is the number of the packet, and another machine looks for packets
+> with two different numbers in them. An AI assistant (Claude) wrote it.
+>
+> On the SF21H8898 (4 cores), 200-byte packets, 6.18.68:
+>
+>    processes  kernel               bad packets
+>    4          without the patch    57 of 6.9 million
+>    2          without the patch     5 of 6.9 million
+>    1          without the patch     0 of 4.2 million
+>    4          only th.sync.s added  0 of 7.0 million
+>    4          with the patch        0 of 9.2 million
+>
+> It looks like this. The words of the older packet are the stale ones,
+> and the border between old and new is always at a multiple of 16 bytes:
+>
+>    bad: words 0-36 of 50 are from packet 536945447, word 37 is from packet 536945480
+>    bad: words 0-12 of 50 are from packet 25711, word 13 is from packet 25710
+>
+> So it needs several cores that send at once. On the A210 please keep it
+> on the C908 cores:
+>
+>    other machine:  ./cmotest -r
+>    A210:           taskset -c 0-3 ./cmotest <IPv4 of the other machine> 60 200 4
+>
+> The K230 has only one such core, so no bad packets there may not mean
+> much. And if the network card snoops the caches (dma-coherent), the test
+> can not show anything.
+>
+>> K230: mimpid 0x50000
+>> A210: mimpid 0x100d000 (c908v)
+> Thanks. So all three differ, and the patch could be limited to 0x8a000
+> if Guo Ren can confirm that the other two do not need it.
 
-Thanks for your review and feedback!
+FYI, SF21 uses an earlier revision of C908 (C908R0S2), which may contain 
+bugs that the latest revision fixes. It also does not have the standard 
+Sscofpmf extension for PMU IRQ, and requires ERRATA_THEAD_PMU.
 
-Best regards,
-Haocheng, Yihe
+XuanTie C908R0S2 user manual does not document the exact value of 
+mimpid, instead it only mentions a non-zero value.
+
+Kind regards,
+
+Qingfang
+
