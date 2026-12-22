@@ -1,66 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935284;
-	b=qh/067rIcJKw0I0lgxlCpyYfGHNy3n1OykibsBTZ55Ka9tqF7H7iL/U51AFEht8XzUXI
-	 653XvRc9pkb5m0G9eKRTLbPxxpn0UL+s0kXnviRPj5o09OAXrMO6eTX8ODJqC31GO+JkJ
-	 2BPM7fsLRF/zuaKxpEZ14bCJpHXgrgEgdMTdTIY8Gj3+HCK1TJfGWBNPxtFR+sO9+pUZl
-	 WfQHm+CyWVanGl7TbShDYBmbA4S9yWnws7XtyPycGLnWLxiy6BXFE1Ws3+TSLcG7kIeni
-	 brlep2G9pa8f6GXK7ZBV/EYb+JuLTbVV0Z+sc85ykJjBPdYqxG/OrIk/kXE+6BepYfA==
+	t=1797935345;
+	b=mopeY10iaA79DwbrB4w88Q3U5bnG1NPnA9IN9EAuu1FdYBA0CPJ4WyC8GQMZbz6O7eXB
+	 hdfDzim2vEw63yGiL5RtI2lffjFFxRzA8Iq9dmTtIfC8YovAljSQsMjm6MZFa8WcPEdaK
+	 x94zrGJTHZ9zf1lK1fvwOREWzh0Z0pOWtmNQslBnNF9jNioffAL1imd+7fYWbW23vDxv3
+	 eJCCTZDEV1Mr3PQb0OSWCOrh8HWvLegiC165qLAAyJSJixmI2exXdEowzDWXC20/J80HD
+	 MfzTeuk6uUXlpr6G4SqphtEIr+lnCsHN+YNEMZGwI39mGLYth5mozVujAmFQK9/Qitg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935284;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=Ynw7MMxBp6Ku1k5OUU+CqR1oEuDFjrpg04ZZDqCCXqo=;
-	b=CMjy3TIA9aICOBdab0EyVmH7Sj2f2hB5pBC48VP+rMZ30bsqxDGkIuLhxxkQVDH6+eIJ
-	 9jPUGTBNHbzke3IRLbkK+PesLsi0WnalvUZHrzRGIND73ea2nV2BAWMmp5kQUrTU+w3n1
-	 482MKeFTeVj5yJnj6iY7MWqOS1zjE65Xkp5VpvtEVhcKMAyTqHh/QIbjcXzls33Dx79cT
-	 Gb/MlglEKN++oc7JwWFCt8LLDgK8k6pzSGQac7Ic3/9KY+ftZoLET1WJE3p5CiQpPJbg8
-	 6Cdc6J9RayzPQzkpugDeXdf8Pa9u48guBk1vljqg1Oq+dGlQ7lf/6SJp1ps4Y7AeZAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935345;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=n8/d7XtALNSoKJuMWkavSAVdt/vvkXhLmC5FzOo3XAw=;
+	b=oQh/dEyQurhP4taPe/RuKFPpgbfdLOmi2AqVTZbqGn/s07u2ikN4qF64u4JO264WClgC
+	 S/+1pV4danYw027e8fmBC0Woxji6R2ByaI7KssG7h4zNbwQ6HBJfnjC096NOYwFtHCgJc
+	 L7cQJWdgNdVyCjdcDWJm8ZCN2NS6hRXwTLCw1caxp1i13rbOl4NgLqrbFHXGDYk23Gc29
+	 u8SU2Xfu2aeU46EAdMzu/Lm5/AZ9UodPf+/6utUX/f6ZAIYHi6u0whlySeVmwinLOtGQ+
+	 zC4hRHJoZ3UjYBYs5TuRIAQdIwcvRVOsm6H0kJuyHn5d4wZq6CbsFYk2cbFywYTw5fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=LrbuLk+n;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MkuCBzEd;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E688D606A31A;
-	Tue, 22 Dec 2026 10:28:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E688D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5CCC606A334
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:29:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5CCC606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=LrbuLk+n
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=Ynw7MMxBp6Ku1k5OUU+CqR1oEuDFjrpg04ZZDqCCXqo=; b=LrbuLk+n0XiyKanX222K2bh2DM
-	dW7uGUyw9FsFr9lK/7RpPI+mgHBubV4o/vvTZFQPzXtuj/PxWJ8vaNticiwgJLZeHjXSSVa39hba9
-	+A81lJkzB9285GUw3n0KD2aDT2ofQBFBlCsgVs5zDP3pkYymvIhOAfbDQLDmsFM1mWyQ=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xfx60-006XxV-4o; Tue, 22 Dec 2026 11:27:52 +0100
-Date: Tue, 22 Dec 2026 11:27:52 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Michal Gorlas <michal.gorlas@9elements.com>
-Cc: netdev-bot+sashiko@kernel.org, verdun@hpe.com, nick.hawkins@hpe.com,
-	p.zabel@pengutronix.de, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	hkallweit1@gmail.com, ratbert@faraday-tech.com,
-	marcello.bauer@9elements.com, linux@armlinux.org.uk,
-	tan.siewert@9elements.com, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	georg.hackel@9elements.com
-Subject: Re: [PATCH net-next v4 5/6] net: ethernet: add HPE GXP UMAC driver
-Message-ID: <51e8987c-a0a8-48ae-a938-044446d2270e@lunn.ch>
-References: <20261217-umac-v4-5-5b09ed224277@9elements.com>
- <179787964766.3147.16663954144813611385@kernel.org>
- <DNQUBW9A0PT3.1JZ9BFTDCSHUJ@9elements.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MkuCBzEd
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 39C894E41A8B;
+	Tue, 22 Dec 2026 10:29:03 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 058EC602E5;
+	Tue, 22 Dec 2026 10:29:03 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7FFA1103C2050;
+	Tue, 22 Dec 2026 11:28:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797935342; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=n8/d7XtALNSoKJuMWkavSAVdt/vvkXhLmC5FzOo3XAw=;
+	b=MkuCBzEdsC/h5s5bUtzdpSLhxlYln9ORYCxRx4oPcnmTY6vKixj7+1TgXs/SRReFptYWun
+	mhH7DcUdwdLct0+GdVdySokdhBYJZPpU3I9O+OFbgbmu8WZD2zM003I2Zf2wlLDO+Bw8L7
+	QklIaE3UAs7c5kjCRx09j+iJ3N8cjUCPaOjXbSxPLfZWqr24SW5dBKflv2bZ50W6pNTb1h
+	J/84sVKEy2JVDDKho7XJeXnzurvPlqy5BRzxMHGxi2KIKBEbAmFZUWepqVCXm8T9A2bo8y
+	ntJhrGMRIhsaJzBRzfRnEktahGlkugTserAimDk9WfvZVjlJr38Pw7Cw2AtM0g==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Fang Xieyan <fangxy@xiaopeng.com>
+Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
+ <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
+  linux-kernel@vger.kernel.org,  stable@vger.kernel.org,  Lin Qiaojie
+ <linqj@xiaopeng.com>
+Subject: Re: [PATCH] mtd: rawnand: nuvoton: only check BCH status of
+ configured ECC steps
+In-Reply-To: <20261222100159.78793-1-fangxy@xiaopeng.com> (Fang Xieyan's
+	message of "Tue, 22 Dec 2026 18:01:59 +0800")
+References: <20261222100159.78793-1-fangxy@xiaopeng.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Tue, 22 Dec 2026 11:28:58 +0100
+Message-ID: <877bh18v85.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,27 +74,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNQUBW9A0PT3.1JZ9BFTDCSHUJ@9elements.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-> > If the reset also clears the PCS registers, would the management port
-> > keep reporting carrier at the old speed? Its PCS would stay at reset
-> > defaults until the external PHY link flaps.
-> 
-> It does not clear PCS regs. In the previous revision there was the same remark,
-> and I have checked that case on the board.
+On 22/12/2026 at 18:01:59 +08, Fang Xieyan <fangxy@xiaopeng.com> wrote:
 
-Maybe add a comment to the code, if there is not one already. Knowing
-the scope of a reset is something a human would also like to know when
-debugging issues.
+> The NANDECCESx registers hold four 8-bit status fields each, one per
+> ECC step.  The number of registers examined (nvtnand->eccstatus) comes
+> from chip->ecc.steps, so a 2 KiB page with 1024-byte sectors gives
+> steps =3D 2 and a single register.  The spare status fields of the
+> register do not correspond to configured ECC steps.  However, the loop
+> examines all four fields unconditionally.
 
-> Again, all boards "in the wild" are having two UMAC's (phy and ncsi).
+Same, this is fiction in your LLM's weights. The controller is
+configured with the number of steps. Unused fields should be 0.
 
-That is not too strong an argument. Can you at least make a single
-instance design fail in an obvious way, an error message and return
--EINVAL?  That should keep the LLM happy, if you care about that, but
-also make it clear to whoever designs such a board that they have some
-work to do to get it working correctly.
+Since there is no problem in the logic I won't take it as-is. However,
+there is a small performance improvement, so please change the commit
+log to only mention this very specific case (2kiB page with 1k steps)
+and the small improvement that it brings. BTW this is a very unusual
+setup. It is not impossible but unlikely.
 
-	Andrew
+Thanks,
+Miqu=C3=A8l
