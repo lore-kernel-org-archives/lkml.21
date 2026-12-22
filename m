@@ -1,89 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797956701;
-	b=YsZP6Fwv0UKEfka0dtZZ40Od15DMcSKOc30OGLsRkmyqZQTXPV2FH0xXiwSNRyjts4+A
-	 o8Lgm3wmKA51ydOWRkuYL7yxeRRgUiIoghWJW0FsgfEZ9mI1dZdPjzFq3p5qMmChONVYb
-	 Vf9LQ3sMn6rpXoHVHukqqrY3B9oZseaHBjrUSeEfsCMeQu00iU1PBjuxGAuNDGQKK4T3p
-	 zTDRYIKBZ6ZJV3Xa15ZqnbcNmemq91rg1m6JiLE27KLu1ySYH9itkd63NjUEj875eDJz9
-	 F3wwlpVOiXNXLKWBz7EXtgH1kCR7RPle/jhKPx0++Q3ZwzWDdgtMF1ChF2oSuUcRCPw==
+	t=1797956702;
+	b=VfYMsepepv9JXs+NhcSvIUpZu57px6MZCUeVD/G6Duuboc/WD35AHShZXQNi5DUr1x/x
+	 lhV5D73cZ6SmOnB67skyy9oUZcCJrYFSO+7/r+cpttJgETJAC5HavUGqdMfIZ5EnksGkY
+	 ilgQsaq0tQq7UROZtSjRj4u8aGFWmhmcCIh/txOO8lu3n4LN23AnmCTMmAZZ0vVURoI4Q
+	 gxr8ovKexNv7TWgwObWrG1aYirQJgx5UTRNg6LIFaoWGlVFg1q361HkGbllJRGKmz/yoZ
+	 2MeXcQq8cHPcT9HV4v0QORA6wDBUGALIyssUIhVqhvUjWovEsOsiGWJV8t88zgv8+8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797956701;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797956702;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=YJm8Kcg1CUPeaGaEEClEOyYHbmevs6pTbx0qWwFtMS0=;
-	b=4aPZh+I/1eUUt5HQeImy58B85vBVodOhJMEcZDwkyD5+D8fuw3MMzEtXFW/CVePb1Ili
-	 yHR+qTKkP48LiEdZsKfqBfQWcLd0yJwJI/KENTufmSzaRtU7E7JWYMpxBllx5m/x5Dsbd
-	 soC2jc8YkUjfeZcJj2x+D8ivHcEQbiooNk2To2hOkz3AehwLBVYWKn87L1NZS3IuwuvEl
-	 BIBrAUcNz0O8hEPJxzhxKtmnES8/g5Im7D3Dmyf1QeA/1tWAfHhp8UdAsADKJtpaYDD+u
-	 9tAVRg7Leao0w2Z9BsXqb29t2klhs043Lk8FtBY4wfgV8MTJsXysj03n124AHbFCtYw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=QRPb1bdPEJaSuViM8MiNbfK3TSX7/6vAYykVhh9RMZs=;
+	b=yE4dgGRKpPOxlrS0HnXnz4ne+MZbsOil4TU0GN3PoxwQGf7r3/E36WCWTq1aGxOYfu4T
+	 69D7gSrogpbhpA9ziiqMAo9NUPK8plL+YZeDmaLNxOXtHOfS0cfws06CvkFBmKhAzGKUO
+	 RHUTz2kIfOvE5GQBaSp4SQS1ySEJrRTSk+Ho/rH5bHZthI2MLCnI2XK2/hJzCRgV0CIg8
+	 oQ1xKXo7OqOwVj72hol5p8C6Kk3F4R9myuDa3/+atabUYJGRkXIEHFJFR4cniSFggwa06
+	 V4D9XWSFq+Ra1ISMo/Fe4QAaQViWEwUtiqoZBk5FXCma+sCSE1hv7rxXiZyH1sQTmBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=39a8edk2;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dmarc=none header.from=readmodwrite.com;
+	spf=none smtp.mailfrom=readmodwrite.com;
+	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=F8qEovSL;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44BEC606A683
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:25:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44BEC606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32216606A682
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:25:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32216606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=readmodwrite.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=readmodwrite.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=39a8edk2
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so589707f8f.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:24:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=F8qEovSL
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so5669285e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:25:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1797956698; x=1798561498; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=YJm8Kcg1CUPeaGaEEClEOyYHbmevs6pTbx0qWwFtMS0=;
-        b=39a8edk2foMO4k8Jim3FM5LAay2g1UX/ZhVpiVmOSflxpm/o/Cwjyhko2DUgG06UC5
-         EALpHea0168vhEoTAqSBJSSgnj8kyj/Az4Dv1NblqcG74qDth/hT4mtZpgA8zKppPV8/
-         6dkv6M9cvZNd5AL5w+s/o2/yibxYZZOAlPVs+9V1OgX2OUonTohWPznukib5ihxDigBo
-         Sr8mJgK+rcVHKMAUUthfcgZiYIX/4u3vyLCHK82c7GPSxD7KWudOQeQeDDro9LfOGbWC
-         /gpxuM8yeFYUZ6y+5M2xmPw5PspVyCWbnneJMKzGBn/A4IUUQgXpbN4ZNwEHu3oq1Mrb
-         9jyw==
+        d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1797956700; x=1798561500; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QRPb1bdPEJaSuViM8MiNbfK3TSX7/6vAYykVhh9RMZs=;
+        b=F8qEovSLID2FZBQ7UvZxPxqq72KljdUUDSxTVpgxbEa2pLkcdhUEQAQgSMf44tVG+P
+         YixPiU5R1e48vXLA8xstStBi9oZNljsXoo+M5JJ3EhcPPNfk9NMtKxIaaByjSUk0N+jw
+         GjoUPDYg+FZGypuaSwZs+f2nM/xN4gj5DWk8fqaoj7C/g518/gp9ZOqHKASGVCuOPRyA
+         Q4BWv62WnFPpQGlFpUOFHs3uH5T4GNVDUyEqgg/gXsBucGFsyo0qvKMn/BsMJN5y+zyu
+         q28SA8hgLyvS48Zu6aHAkOFWbg5ahxBRWJA3B3kLMyO7KuOiu3nxLUGv+sjz3ZR7yuvq
+         GeRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797956698; x=1798561498;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=YJm8Kcg1CUPeaGaEEClEOyYHbmevs6pTbx0qWwFtMS0=;
-        b=tWSM4p85FWUM/h06ifXt1P+Lw75KfKIpfiFooZQq4KRj/VlSuEsH3jAYeHEWX1Y58Z
-         w4iF9tK7UKIBYFzoWPpRekZolpStixSRW5DVLp9/vsGGMlKIh+tkS3ziFfw5cG+2LvfS
-         blwfTLsnlp/ttV9tR2UjKD44Rk3kUCnzDpdy5ZAuBsIuWjNU6zEOPLb/06iWuLPETnpD
-         V0bWKhZZhPppOuhN4UcxGB6/8Xu63hke6ait7Odi4/hC63YIFLsueji8Gp8vXriLSp7b
-         xsV5O4WOap6qir23mN9cdNEVtXN9e4oiduGHSETjTqVrx+QU5zI3/d+gCDaMpCFHqXnF
-         iWxA==
-X-Forwarded-Encrypted: i=1; AL+hErE2kQOcfdgmO0/Tv5ORw2hGlzpQEyveWLuILJyrevoO+7RWG2t31F6UXRgLp9xfvZC+ztWq9e88mSYl51g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFsTcpXjDh+epDUh8elsPI6owfCJ9o81dxLxFA7wxGxzpuRnIBT
-	AMUVjex5SXcR63Q5iwd1Yeg8JeOWFUmz7pGiPbsLYYVUIrSpfnH4MdqVvSX+qG14c/o=
-X-Gm-Gg: AZFdTZfkMH3Wd5w7eokHR+JCyJCiqzQF1kvI/dBpyF0aied7fVUoq8WQOA2J+K//DEB
-	9zeFRVGMaGCmZLsIv1xx2fm1QPao3NuXPcN6TE5yTHbMY6A44FRuKynokMRAhmKWAovAb+SmqqC
-	zIKPcmwYYQwAmGIAwQWKrN+mQMCjjWFYMcwtgpfe2TZu978f08A3p+nPRw870ZoMd+/BbgGnwR9
-	xzT/11SPCWBp6xpIcDx6IpK+zX60ObZJ/bpW0qlVQz13KvSPHkqyY8v2DLAJsLKLJd4fRdtvT45
-	Gk6vak/rK/0B0mGSBvkOmUJIF4kf9MIpr1bYfymDdEt3S0Ugb6Lu8zN8GVWXDT8oMoq/Jz9T6Jl
-	Nbpax2+gMsqBPT2lRqdBda3Y3Z06mKI4rcnYX5Xre0Ut6NLcnFZp/N0hFLkkcB0gkSNeXtlUH/1
-	9i5LDPsDTxkfKzwYTkUocO3ADwGZeEL3lbuHY4ci5m0iYuo2C9YBMjH4K59RAB03p6Wkpxu6e5K
-	4FCYV07zvb5O3PyAGuUBDfzIVSbdv0W+9FB8orEJ8mNgtqoZmY5vD88Pxk1D2x66gUtEH/BDheM
-	CvvHAJFk0Uy/j1RTqVTrJwhJPPcRgd87HROtdpmsDGa0c1fvPJTusTFocywcZO0GCmf3KhfrVme
-	5DFHtWc5VF78AuvPfRZwNxqSkdztq
-X-Received: by 2002:a05:6000:2281:b0:4ef:129f:c10b with SMTP id ffacd0b85a97d-4effe7bd206mr4547759f8f.39.1797956698552;
-        Tue, 22 Dec 2026 08:24:58 -0800 (PST)
-Received: from alchark-surface.localdomain (bba-83-110-133-2.alshamil.net.ae. [83.110.133.2])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm25355415f8f.23.2026.12.22.08.24.54
+        d=1e100.net; s=20260707; t=1797956700; x=1798561500;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QRPb1bdPEJaSuViM8MiNbfK3TSX7/6vAYykVhh9RMZs=;
+        b=UwXlzuP/CfdSsLkr1MUj0Z2qqlwptqXoYX+xQ6FgsTpeS+Rgx8hDKvtO5PsWQ4HmtZ
+         XmYGuQjWVXDvYWHj08LyO7H42UxDSgXL14+82nlgJdzno0xUgCaIK3DwpF7+ll2TCckB
+         USkCohYLyoE7ftCU0pEXHq3KlKr2QyF/yMhPlcc6Wop6hNsARlgdn0m4kicEuMqBsA/6
+         6tO5zagAxv3DkKO6iGiZJ2VQrquC3b09Xn68bNo90gJ3s0gKzG20/mylM+rrnglMT7u/
+         GzZU9vsfFpY+FzOTpx1tNE6Lhq7cDpWL/J2D9oZa63nsnE1hztK+FHh6sRRt1RE62eVB
+         oo8g==
+X-Forwarded-Encrypted: i=1; AL+hErHlg4huDic0e3hJJS/aWVtRWcVygJxkP7ExdtaLrw/gadLVve8jzd0kfnUk5bxmedMiiC5gkaQTnmNSCGw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtOTM3PxbQULvWpZKDaaUgkCm2osPDlrt2UlXf5xCg4LFG02n2
+	kBZImtuBrRi5C7uLFVOpoVEI0WyF6dLU+GcnGvRocUsthGXTNr86JABCp2DOZC/LCxg=
+X-Gm-Gg: AZFdTZeT3GUfhrimZ7MplM4+JyRGv3VfNiaRC/TGPwWCtNIiIwl0tUar/RcJI0LoBG1
+	kJW6kohXx+286R1O73h6hBN6R1gHgkp/QBiYC9apgrtCjV2539YkKr3veGhVcrJXWuf3xj/gVZg
+	9zya+tteP4BUWqEoUNan2SgztWqJ8xcddnqgwbyy2bNSXF9J1gzkty573cvXllSfE8LQxUtqm8B
+	7ca1LIIcZEyz0r2fQfm37RKviw2G5j97VA1fmuj8lYhWpQtqQYX8AE1TUaVVdm0Q3s/W8dmFR93
+	STjngtzAWP/Yzg4GbWTFh/MoF4L0AqibfeLlLC1CWJKGrLKDLGVBRVAuqDKCZbB7tze3RYM7mIM
+	Jizbj2fPJY+lfXj/b+80cus6Mbnm30cn5c6ffQEjfY/5Ef/BnuIB4WLFHubb8N2Ul8+nkcjOmkl
+	LxM691JX93adx0jt5ty97VRSMm/oI3Z+WfNrTOM0FnFo+nv9yUAducb74kOb59cRkLHcCz84t7X
+	OrhozihFLoZYS2sswES3ySQhYJnM6OkYs7redKuRlgnz4mitNzSyan/ksmyH6v/DHQks4Ql4C2e
+	+9AosfZto+E/7YMNOv3y87Fv38dt30eQtUAwsmlYCd2awnrdtFB1x2IhWvmD/FUoFrCJ9b4IOAq
+	oLA==
+X-Received: by 2002:a05:600c:c4a7:b0:4bc:3081:996 with SMTP id 5b1f17b1804b1-4bdcf8b9130mr50537595e9.25.1797956700144;
+        Tue, 22 Dec 2026 08:25:00 -0800 (PST)
+Received: from mfleming-Dell-Pro-Max-14-Premium-MA14250.. ([2a09:bac6:37aa:278::3f:cf])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe6eb15bbsm14470322f8f.42.2026.12.22.08.24.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:24:58 -0800 (PST)
-From: Alexey Charkov <alchark@flipper.net>
-Date: Tue, 22 Dec 2026 20:24:48 +0400
-Subject: [PATCH] drm/bridge: dw-hdmi-qp: Restrict register reads to
- readable registers
+        Tue, 22 Dec 2026 08:24:59 -0800 (PST)
+From: Matt Fleming <matt@readmodwrite.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Marco Elver <elver@google.com>
+Cc: Alexander Potapenko <glider@google.com>,
+	Andrey Konovalov <andreyknvl@gmail.com>,
+	Dmitry Vyukov <dvyukov@google.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Harry Yoo <harry@kernel.org>,
+	Hao Li <hao.li@linux.dev>,
+	Christoph Lameter <cl@gentwo.org>,
+	David Rientjes <rientjes@google.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Jani Nikula <jani.nikula@intel.com>,
+	Jan Kiszka <jan.kiszka@siemens.com>,
+	Kieran Bingham <kbingham@kernel.org>,
+	Omar Sandoval <osandov@osandov.com>,
+	Caleb Kan <calebkan1106@gmail.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	kasan-dev@googlegroups.com,
+	dri-devel@lists.freedesktop.org,
+	kernel-team@cloudflare.com
+Subject: [PATCH v6 04/10] kmsan: use stack_depot_fetch_into() for origin reports
+Date: Tue, 22 Dec 2026 16:24:45 +0000
+Message-ID: <20261222162451.986282-5-matt@readmodwrite.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222162451.986282-1-matt@readmodwrite.com>
+References: <20261222162451.986282-1-matt@readmodwrite.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,194 +123,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-dw-hdmi-qp-readable-v1-1-4dd8e015201d@flipper.net>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSQ6DMAxA0asgr2uJmBIhroK6CIkpRowJQyXE3
- ZvS5Vv8f0JgLxygTE7wvEuQaYxQjwRsa8Y3o7hooJS0IiJ0B7ZuEFxm9GycqXtG9cyVtbpIc51
- BLGfPjXzua/X6O2x1x3b9reC6vgHj7Ip3AAAA
-X-Change-ID: 20261222-dw-hdmi-qp-readable-1451cc680563
-To: Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
- Damon Ding <damon.ding@rock-chips.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
- Algea Cao <algea.cao@rock-chips.com>
-Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- stable@vger.kernel.org, Alexey Charkov <alchark@flipper.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8129; i=alchark@flipper.net;
- h=from:subject:message-id; bh=ekekYyUX9yXQw0BmiYhf6wrsdqc+5nQ5CBaTPXNpKmI=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWRrLQlZ8+aBf9wpfbWc2Sppn3c8+rOx4saqv04W1hr/7
- cTv8u3g7pjIwiDGxWAppsgy99sS26lGfLN2eXh8hZnDygQyRFqkgQEIWBj4chPzSo10jPRMtQ31
- DI10jHWMGLg4BWCqt05k+CvwqzbzseDHj18z7xZvnq9mEubvJmarpyCvUpSs8Fg/ZQcjw8T3y5+
- 8uPeY53GdwOlGziOh/+sc1DvDEn5wF85QOR/+lh0A
-X-Developer-Key: i=alchark@flipper.net; a=openpgp;
- fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
+Content-Transfer-Encoding: 8bit
 
-Dumping the regmap through debugfs faults on the read of offset 0x10,
-the first gap in the register map. RK3576 takes an asynchronous SError
-and panics. RK3588 takes a synchronous external abort that kills the
-reader with the regmap lock held, which wedges the system soon after.
-Reads of unimplemented offsets and of write-only registers, such as
-GLOBAL_SWRESET_REQUEST or the interrupt clear and force registers, end
-in an external abort, and the regmap allows them all.
+From: Caleb Kan <ckan@cloudflare.com>
 
-Describe the readable registers in an rd_table: the register map of the
-RK3576 TRM without its write-only registers, plus the CMU and CVTEM
-packet registers that TRM leaves out, plus the eARC RX registers of the
-RK3588 TRM that answer. RK3588 carries the same controller release and
-configuration (identical CONFIG_REG and RTL timestamp), and its TRM
-gives the shared registers the same field attributes. Every register in
-the table reads back on both SoCs. Apart from TMDS_FIFO_CONFIG0, the
-table matches the register list the Rockchip BSP driver dumps. Every
-register the driver reads, or updates through regmap_update_bits(), is
-in the table.
+KMSAN stores ordinary origin stacks and synthetic alloca and chain origins
+in stack depot and retains the resulting persistent handles. Once a later
+patch stores compressed frames, these handles can refer to records whose
+frames must be decompressed before use, while kmsan_print_origin() still
+relies on the pointer-returning stack_depot_fetch() API.
 
-Of eARC RX, the CMDC registers, DMAC_PHY_CONTROL and the interrupt
-vector and group 0 answer. The other DMAC registers and the EARCRX_1
-interrupt registers abort on RK3576 even with the eARC clock running,
-so the table leaves them out.
+Use one KMSAN_STACK_DEPTH array to materialize each origin and chained
+stack in turn. Preserve the chain's head and next-origin handles before
+reusing the array for the chained stack. The array covers both the regular
+save limit and the smaller synthetic records.
 
-Fixes: 5bd0d8e687bf ("drm/bridge: synopsys: Add DW HDMI QP TX Controller support library")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alexey Charkov <alchark@flipper.net>
+Pass the scratch array into a common origin-printing helper. Keep local
+storage for standalone kmsan_print_origin() calls, but let kmsan_report()
+reuse its existing stack_entries array after printing the report stack.
+With x86-64 Clang 19, the regular nested report path uses 752 bytes, below
+its 768-byte size before this conversion.
+
+lib/stackdepot.c is uninstrumented, so stack_depot_fetch_into() unpoisons
+the successfully copied range before returning it to KMSAN. Remove the
+now-redundant explicit unpoisoning of chained entries. Origin depth and
+use-after-free metadata remain in the handle's extra bits and are
+unchanged.
+
+Update test_stackdepot_roundtrip() to use caller-owned storage while
+retaining its frame-count and kmsan_check_memory() checks. This verifies
+that the copy-out API returns initialized entries to instrumented callers.
+
+Signed-off-by: Caleb Kan <ckan@cloudflare.com>
+[mfleming: reworded for compressed frames, pass the buffer size to
+ kmsan_print_origin_with_buf()]
+Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
+Reviewed-by: Alexander Potapenko <glider@google.com>
 ---
-The table lists every register that reads back on RK3576 (Flipper One,
-HDMI output active), probed one offset at a time through /dev/mem:
+ mm/kmsan/kmsan_test.c |  4 ++--
+ mm/kmsan/report.c     | 29 +++++++++++++++++------------
+ 2 files changed, 19 insertions(+), 14 deletions(-)
 
-- all registers of the RK3576 TRM that have a readable field, plus the
-  CMU registers 0x00a0-0x00c4 and the CVTEM packet registers
-  0x0d20-0x0ddc, which the header defines but the TRM leaves out
-- the readable eARC RX registers of the RK3588 TRM: CMDC (0x1800-0x1820,
-  0x182c, 0x1840-0x1940, 0x1960-0x1a60, 0x1b00), DMAC_PHY_CONTROL
-  (0x1c00), interrupt vector and group 0 (0x4800, 0x4810-0x4814)
-- aborting: unimplemented offsets (0x0010, 0x0144), write-only
-  registers (0x0040, 0x00ec, 0x0148, 0x3018), eARC RX DMAC registers
-  (0x1c08, 0x1d80) and EARCRX_1_INT_STATUS (0x4820)
-
-The header also defines VIDEO_INTERFACE_CONFIG1, PKT_EMP_CONTROL0-2 and
-AUDPKT_CHSTATUS_OVR9-14, which are in neither TRM and which the Rockchip
-BSP register dump skips too; the table leaves them out. The BSP list
-covers exactly the eARC RX registers found readable above.
-
-Tested on RK3576 (Flipper One) and RK3588 (Radxa ROCK 5B), with the HDMI
-output active. Without the patch, reading the debugfs registers file
-panics RK3576 and oopses RK3588 at offset 0x10. With it, the file reads
-all 504 registers on both, and EDID, CEC and 4K modes work as before.
----
- drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 78 ++++++++++++++++++++++++++++
- 1 file changed, 78 insertions(+)
-
-diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-index b268c9376087..3bbf26de5c56 100644
---- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-+++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-@@ -1068,11 +1068,89 @@ static irqreturn_t dw_hdmi_qp_main_hardirq(int irq, void *dev_id)
- 	return IRQ_NONE;
+diff --git a/mm/kmsan/kmsan_test.c b/mm/kmsan/kmsan_test.c
+index 31f47cc4dab40..7c04e4b21873d 100644
+--- a/mm/kmsan/kmsan_test.c
++++ b/mm/kmsan/kmsan_test.c
+@@ -669,7 +669,7 @@ static void test_long_origin_chain(struct kunit *test)
+  */
+ static void test_stackdepot_roundtrip(struct kunit *test)
+ {
+-	unsigned long src_entries[16], *dst_entries;
++	unsigned long src_entries[16], dst_entries[16];
+ 	unsigned int src_nentries, dst_nentries;
+ 	EXPECTATION_NO_REPORT(expect);
+ 	depot_stack_handle_t handle;
+@@ -680,7 +680,7 @@ static void test_stackdepot_roundtrip(struct kunit *test)
+ 		stack_trace_save(src_entries, ARRAY_SIZE(src_entries), 1);
+ 	handle = stack_depot_save(src_entries, src_nentries, GFP_KERNEL);
+ 	stack_depot_print(handle);
+-	dst_nentries = stack_depot_fetch(handle, &dst_entries);
++	dst_nentries = stack_depot_fetch_into(handle, dst_entries, ARRAY_SIZE(dst_entries));
+ 	KUNIT_EXPECT_TRUE(test, src_nentries == dst_nentries);
+ 
+ 	kmsan_check_memory((void *)dst_entries,
+diff --git a/mm/kmsan/report.c b/mm/kmsan/report.c
+index d6853ce089541..3cedaa0afddc1 100644
+--- a/mm/kmsan/report.c
++++ b/mm/kmsan/report.c
+@@ -83,9 +83,10 @@ static char *pretty_descr(char *descr)
+ 	return report_local_descr;
  }
  
-+/*
-+ * Reading an unimplemented offset or a write-only register raises an
-+ * external abort.
-+ */
-+static const struct regmap_range dw_hdmi_qp_readable_ranges[] = {
-+	regmap_reg_range(CORE_ID, CONFIG_REG),
-+	regmap_reg_range(CORE_TIMESTAMP_HHMM, CORE_TIMESTAMP_YYYY),
-+	regmap_reg_range(GLOBAL_SWDISABLE, RESET_MANAGER_CONFIG0),
-+	regmap_reg_range(RESET_MANAGER_STATUS0, RESET_MANAGER_STATUS2),
-+	regmap_reg_range(TIMER_BASE_CONFIG0, TIMER_BASE_STATUS0),
-+	regmap_reg_range(CMU_CONFIG0, CMU_EARC_BPCLK_FREQ),
-+	regmap_reg_range(I2CM_SM_SCL_CONFIG0, I2CM_CONFIG0),
-+	regmap_reg_range(I2CM_STATUS0, I2CM_INTERFACE_RDDATA_12_15),
-+	regmap_reg_range(SCDC_CONFIG0, SCDC_CONFIG0),
-+	regmap_reg_range(SCDC_STATUS0, SCDC_STATUS0),
-+	regmap_reg_range(FLT_CONFIG0, FLT_CONFIG2),
-+	regmap_reg_range(MAINUNIT_STATUS0, MAINUNIT_STATUS0),
-+	regmap_reg_range(VIDEO_INTERFACE_CONFIG0, VIDEO_INTERFACE_CONFIG0),
-+	regmap_reg_range(VIDEO_INTERFACE_CONFIG2, VIDEO_INTERFACE_CONFIG2),
-+	regmap_reg_range(VIDEO_INTERFACE_STATUS0, VIDEO_INTERFACE_STATUS0),
-+	regmap_reg_range(VIDEO_PACKING_CONFIG0, AUDIO_INTERFACE_CONFIG1),
-+	regmap_reg_range(AUDIO_INTERFACE_STATUS0, AUDIO_INTERFACE_STATUS0),
-+	regmap_reg_range(FRAME_COMPOSER_CONFIG0, FRAME_COMPOSER_CONFIG9),
-+	regmap_reg_range(FRAME_COMPOSER_CONTROL0, FRAME_COMPOSER_CONTROL0),
-+	regmap_reg_range(VIDEO_MONITOR_CONFIG0, VIDEO_MONITOR_STATUS6),
-+	regmap_reg_range(HDCP2LOGIC_CONFIG0, HDCP2LOGIC_ESM_GPIO_OUT),
-+	regmap_reg_range(HDCP14_CONFIG0, HDCP14_CONFIG0),
-+	regmap_reg_range(HDCP14_CONFIG2, HDCP14_CONFIG3),
-+	regmap_reg_range(HDCP14_KEY_STATUS, HDCP14_STATUS1),
-+	regmap_reg_range(SCRAMB_CONFIG0, SCRAMB_CONFIG0),
-+	regmap_reg_range(LINK_CONFIG0, LINK_CONFIG0),
-+	regmap_reg_range(TMDS_FIFO_CONFIG0, TMDS_FIFO_CONFIG0),
-+	regmap_reg_range(FRL_RSFEC_CONFIG0, FRL_RSFEC_CONFIG0),
-+	regmap_reg_range(FRL_RSFEC_STATUS0, FRL_RSFEC_STATUS0),
-+	regmap_reg_range(FRL_PKTZ_CONFIG0, FRL_PKTZ_CONFIG0),
-+	regmap_reg_range(FRL_PKTZ_STATUS1, FRL_PKTZ_STATUS1),
-+	regmap_reg_range(PKTSCHED_CONFIG0, PKTSCHED_PKT_CONTROL0),
-+	regmap_reg_range(PKTSCHED_PKT_STATUS0, PKTSCHED_PKT_STATUS1),
-+	regmap_reg_range(PKT_NULL_CONTENTS0, PKT_GHDMI2_CONTENTS7),
-+	regmap_reg_range(PKT_EMP_CONFIG0, PKT_EMP_CONFIG0),
-+	regmap_reg_range(PKT_EMP_VTEM_CONTENTS0, PKT5_EMP_CVTEM_CONTENTS7),
-+	regmap_reg_range(AUDPKT_CONTROL0, AUDPKT_CONTROL1),
-+	regmap_reg_range(AUDPKT_ACR_CONTROL0, AUDPKT_ACR_CONTROL1),
-+	regmap_reg_range(AUDPKT_ACR_STATUS0, AUDPKT_ACR_STATUS0),
-+	regmap_reg_range(AUDPKT_CHSTATUS_OVR0, AUDPKT_CHSTATUS_OVR8),
-+	regmap_reg_range(AUDPKT_USRDATA_OVR_MSG_GENERIC0, AUDPKT_VBIT_OVR0),
-+	regmap_reg_range(CEC_STATUS, CEC_ADDR),
-+	regmap_reg_range(CEC_TX_COUNT, CEC_TX_DATA15_12),
-+	regmap_reg_range(CEC_RX_COUNT_STATUS, CEC_RX_DATA15_12),
-+	regmap_reg_range(CEC_RXQUAL_BITTIME_CONFIG, CEC_TX_BITTIME_CONFIG),
-+	regmap_reg_range(EARCRX_CMDC_CONFIG0, EARCRX_CMDC_XACT_INFO),
-+	regmap_reg_range(EARCRX_CMDC_HEARTBEAT_STATUS, EARCRX_CMDC_HEARTBEAT_STATUS),
-+	regmap_reg_range(EARCRX_CMDC_XACT_WR0, EARCRX_CMDC_XACT_WR64),
-+	regmap_reg_range(EARCRX_CMDC_XACT_RD0, EARCRX_CMDC_XACT_RD64),
-+	regmap_reg_range(EARCRX_CMDC_SYNC_CONFIG, EARCRX_CMDC_SYNC_CONFIG),
-+	regmap_reg_range(EARCRX_DMAC_PHY_CONTROL, EARCRX_DMAC_PHY_CONTROL),
-+	regmap_reg_range(MAIN_INTVEC_INDEX, MAIN_INTVEC_INDEX),
-+	regmap_reg_range(MAINUNIT_0_INT_STATUS, MAINUNIT_0_INT_MASK_N),
-+	regmap_reg_range(MAINUNIT_1_INT_STATUS, MAINUNIT_1_INT_MASK_N),
-+	regmap_reg_range(AVP_INTVEC_INDEX, AVP_INTVEC_INDEX),
-+	regmap_reg_range(AVP_0_INT_STATUS, AVP_0_INT_MASK_N),
-+	regmap_reg_range(AVP_1_INT_STATUS, AVP_1_INT_MASK_N),
-+	regmap_reg_range(AVP_2_INT_STATUS, AVP_2_INT_MASK_N),
-+	regmap_reg_range(AVP_3_INT_STATUS, AVP_3_INT_MASK_N),
-+	regmap_reg_range(AVP_4_INT_STATUS, AVP_4_INT_MASK_N),
-+	regmap_reg_range(AVP_5_INT_STATUS, AVP_5_INT_MASK_N),
-+	regmap_reg_range(AVP_6_INT_STATUS, AVP_6_INT_MASK_N),
-+	regmap_reg_range(CEC_INT_STATUS, CEC_INT_MASK_N),
-+	regmap_reg_range(EARCRX_INTVEC_INDEX, EARCRX_INTVEC_INDEX),
-+	regmap_reg_range(EARCRX_0_INT_STATUS, EARCRX_0_INT_MASK_N),
-+};
-+
-+static const struct regmap_access_table dw_hdmi_qp_readable_table = {
-+	.yes_ranges	= dw_hdmi_qp_readable_ranges,
-+	.n_yes_ranges	= ARRAY_SIZE(dw_hdmi_qp_readable_ranges),
-+};
-+
- static const struct regmap_config dw_hdmi_qp_regmap_config = {
- 	.reg_bits	= 32,
- 	.val_bits	= 32,
- 	.reg_stride	= 4,
- 	.max_register	= EARCRX_1_INT_FORCE,
-+	.rd_table	= &dw_hdmi_qp_readable_table,
- };
+-void kmsan_print_origin(depot_stack_handle_t origin)
++static void kmsan_print_origin_with_buf(depot_stack_handle_t origin,
++					unsigned long *entries,
++					unsigned int max_entries)
+ {
+-	unsigned long *entries = NULL, *chained_entries = NULL;
+ 	unsigned int nr_entries, chained_nr_entries, skipnr;
+ 	void *pc1 = NULL, *pc2 = NULL;
+ 	depot_stack_handle_t head;
+@@ -97,7 +98,8 @@ void kmsan_print_origin(depot_stack_handle_t origin)
+ 		return;
  
- static void dw_hdmi_qp_init_hw(struct dw_hdmi_qp *hdmi)
-
----
-base-commit: 56077dbc85d0f998062d59b2ae44ca01bcfbe7d4
-change-id: 20261222-dw-hdmi-qp-readable-1451cc680563
-
-Best regards,
---  
-Alexey Charkov <alchark@flipper.net>
+ 	while (true) {
+-		nr_entries = stack_depot_fetch(origin, &entries);
++		nr_entries =
++			stack_depot_fetch_into(origin, entries, max_entries);
+ 		depth = kmsan_depth_from_eb(stack_depot_get_extra_bits(origin));
+ 		magic = nr_entries ? entries[0] : 0;
+ 		if ((nr_entries == 4) && (magic == KMSAN_ALLOCA_MAGIC_ORIGIN)) {
+@@ -123,14 +125,10 @@ void kmsan_print_origin(depot_stack_handle_t origin)
+ 			origin = entries[2];
+ 			pr_err("Uninit was stored to memory at:\n");
+ 			chained_nr_entries =
+-				stack_depot_fetch(head, &chained_entries);
+-			kmsan_internal_unpoison_memory(
+-				chained_entries,
+-				chained_nr_entries * sizeof(*chained_entries),
+-				/*checked*/ false);
+-			skipnr = get_stack_skipnr(chained_entries,
+-						  chained_nr_entries);
+-			stack_trace_print(chained_entries + skipnr,
++				stack_depot_fetch_into(head, entries,
++						       max_entries);
++			skipnr = get_stack_skipnr(entries, chained_nr_entries);
++			stack_trace_print(entries + skipnr,
+ 					  chained_nr_entries - skipnr, 0);
+ 			pr_err("\n");
+ 			continue;
+@@ -147,6 +145,13 @@ void kmsan_print_origin(depot_stack_handle_t origin)
+ 	}
+ }
+ 
++void kmsan_print_origin(depot_stack_handle_t origin)
++{
++	unsigned long entries[KMSAN_STACK_DEPTH];
++
++	kmsan_print_origin_with_buf(origin, entries, KMSAN_STACK_DEPTH);
++}
++
+ void kmsan_report(depot_stack_handle_t origin, void *address, int size,
+ 		  int off_first, int off_last, const void __user *user_addr,
+ 		  enum kmsan_bug_reason reason)
+@@ -193,7 +198,7 @@ void kmsan_report(depot_stack_handle_t origin, void *address, int size,
+ 			  0);
+ 	pr_err("\n");
+ 
+-	kmsan_print_origin(origin);
++	kmsan_print_origin_with_buf(origin, stack_entries, KMSAN_STACK_DEPTH);
+ 
+ 	if (size) {
+ 		pr_err("\n");
+-- 
+2.43.0
 
