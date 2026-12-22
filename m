@@ -1,59 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797928062;
-	b=GNC5pVgY5LVWG12igIm7LiFiO8z6hNm7ulmiXoF23o81OjwU23Japctfy17nOiQi8v9U
-	 kos0Bx7fwDlEDJpE71Qxq0WA7yxeRgwPYc0YnO7zE1AR+ASQpGZ7Nj835GzvyHLGr93x8
-	 VNakOi1CDmz3TrNLeIZQJF/uuTVOcx1BR+YrS0qUPDjAcd5q7URgoc7uWVa6BYIrVIZUR
-	 ptd6DxLuxALpOih9eaD1lOrwOjH6zfcCsZ5jph4CHOvNkJMqK5nqML0pMZ82EU0fizltz
-	 OLIFCaEus7Djwet7l36aGCjvtnX8fHEssxLi0uC/3U8lRtZp+CuH5o/Az3SYp8SjH9w==
+	t=1797928080;
+	b=3HTtptqS3yCD4E1zpGaX8mZItcdDF4HS8pjY9pTyqXmDW+jMoL1ovNDeQmoXnWAl8yZt
+	 dXxt9smvqUGyOk6Rd751CgyfXPum0pEAaGA8/RXmaYlrUfNO2ujailPd5FUU0jW4oor0c
+	 YccSZpGvwoS0NBneBP1DQCaA+y3gHmLIb2M6o+5HGfoUcGEV3jyjCmdxMya9IgBe1uHDW
+	 1e1q4dES81KV+ASuCQJveuCRVJQL4wjLH2cWdN1OHm4pb4cjW9UjqN/FkW+2VcjCRniPK
+	 Jl6xj27m+WNZRxjnwMZEJsfWD+1CKvNJ7u5QEqiFDaAkX9PUQHYFCBA8bCijCcK7wfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928062;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=q/16eQuRSBT5Y+ZBCPh/GjhwpFWmWUVomMKLWgOJt2s=;
-	b=SIr7U126HnUjyuVJrxZuefviIHEDcwTo0vSjryn/ufGaNIHCTHmNhuzPLfgSVIRsUxd2
-	 6Ef5aQIt+XyhU0xSQqw6byohHMCQBn6xXHjs27qSu/6c7sWlkIaPVlZ3iY/Mj12sF67GN
-	 SMJtp6jAUMiEHDZ02ASKSyoqDINFFXd3yq7YskYomZ6+rbOdzio7GZk8IQchQNSm8ShPl
-	 Imp3KZIx4vwdsHlhdg9K98fPTh27k1hOEBuCjpuKiJ3dTAgGYyiC2IG99w4FcaQAUb0/K
-	 HAqAiuYpm+X+gzOHVA6vNHU/qf4rBfC1Esj/NnMVakDQ/IdDs92+06XNw8mHPfid7nQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928080;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Qs62AiRWjhzpjuc3Le1EEVxDWW0CIh1sITIw4oOhqb0=;
+	b=Mz+k38ucd4yDv2+Prs6yuurJEFDCfVZm1FG6j/1Bb7R8Tmh1V8QRFs+NfBjUrWWL4LQM
+	 hntFRTHT4g2VsG76/Nb8SAGgWavKOMMN771cAEx7A+M1G+iTW4TKG9vBvgvepqnT1Y8/U
+	 ienVwhEnxGolzPURWjLibE9Wzf2TK9VPJj1F/5qRIKOrb+j3m61qpTPVIBqsu6wnVG0ui
+	 Ia36ILps7/ot7ywRMAyUnJ3H4LbCxTLjbvUT0DBoGHmI/lai4GML3vpgfhME/2zLtF27G
+	 EtrCvltjiOg19dkx3cG93cqo5dYTbEo1dfJgdNtDItagvZy2vxoiaUvV+O/MTxFJefA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwAe9Goh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="PnL/yNNO";
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D92606A31A;
-	Tue, 22 Dec 2026 08:27:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E30606A336;
+	Tue, 22 Dec 2026 08:27:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55E30606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwAe9Goh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C75151F000DA;
-	Tue, 22 Dec 2026 08:27:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797928062;
-	bh=q/16eQuRSBT5Y+ZBCPh/GjhwpFWmWUVomMKLWgOJt2s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gwAe9Gohj1PiqWiZG/Jc13AM5oc5MBUB6cnr5lXpzE785afNnwIle9vgcXnWTVuam
-	 Clv9sLGJp6Mqhsy7LbO9WXX7JtRcrjV/Cl3oEWR/3qtHpQdXVrKCyKG+AJ01owzVqe
-	 l3eVMj/wQ3wRAZaWaZnlA847iNLqFANK3nLeuL4YJC3zAzB6aOQb/yVJUSEkIBQorf
-	 GWO4n0D01UqYTDJwtpZ0cKEX5g0ZZyiwDl8Y9q1hYOwaGsYgjENotHLSuvrYzOH5qE
-	 ZfnJsrw26GXQAb/N09rW9urWTqy8a+zCVu4L1Ryp1pTd4nxCb8cqGJuam2NwhtFWXW
-	 pc5eeTRJbhwcg==
-Date: Tue, 22 Dec 2026 09:27:39 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Tim Michals <tcmichals@gmail.com>
-Cc: Samuel Holland <samuel@sholland.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Mathieu Poirier <mathieu.poirier@linaro.org>, 
-	linux-remoteproc@vger.kernel.org, Chen-Yu Tsai <wens@kernel.org>, linux-sunxi@lists.linux.dev, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
-	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 1/7] dt-bindings: mailbox: Add Allwinner A523 message
- box
-Message-ID: <20261222-thankful-daring-caracara-797d15@quoll>
-References: <20261221165702.2096171-1-tcmichals@gmail.com>
- <20261221165702.2096171-2-tcmichals@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PnL/yNNO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797928080; x=1829464080;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Qs62AiRWjhzpjuc3Le1EEVxDWW0CIh1sITIw4oOhqb0=;
+  b=PnL/yNNOrim/2sI8m1MxKgCXoBQzntngHr6I5v2/yhByxAhxxMh3CzLd
+   D4V8oDTU+HPK5lWplY3c5zHq86zfAPuDBZbrLPsqFeSCAt2K6vNTM4hA2
+   cWDhHEfz7RsoGGEHOl/O4xiHDPVn9+pEAMvUngie6DV1z1Rp086GRsxr1
+   7VGYTjTKpZ3WV/vc98RDyn/mLHXPCL30GjfEH5GgzjAm+ILc2GnYglqNc
+   hh7AikztFBEtxjPA0/TyCFksuiI4rrnrTreQ8mD3mIWw/S8A2Ze75VukW
+   a/Ykl/++d01OB+k3E6bY308Qc44kz6a6NrrLGph0p8sKZKk5fcYuze6yA
+   g==;
+X-CSE-ConnectionGUID: H46LQ+ATT9yuGLbthXxTIg==
+X-CSE-MsgGUID: HtQZBATUQwGhlYfg78hHRQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7052768"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="7052768"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 00:27:59 -0800
+X-CSE-ConnectionGUID: hZtG+Rg+RUiFsRJYT3tVPg==
+X-CSE-MsgGUID: xWwTCXehQMW5UV/n2rLNBw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="19154006"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by orviesa007.jf.intel.com with ESMTP; 22 Dec 2026 00:27:55 -0800
+Date: Tue, 22 Dec 2026 16:14:11 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: Binbin Wu <binbin.wu@linux.intel.com>
+Cc: x86@kernel.org, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com,
+	kvm@vger.kernel.org, yilun.xu@intel.com, xiaoyao.li@intel.com,
+	sohil.mehta@intel.com, adrian.hunter@intel.com,
+	kishen.maloor@intel.com, tony.lindgren@linux.intel.com,
+	peter.fang@intel.com, baolu.lu@linux.intel.com,
+	zhenzhong.duan@intel.com, chao.gao@intel.com,
+	artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
+Subject: Re: [PATCH v7 4/7] x86/virt/tdx: Don't enable any add-on feature
+ when DPAMT is on
+Message-ID: <ayoxUzX0p65Vsoj2@yilunxu-OptiPlex-7050>
+References: <20261222-tdx-module-ext-v7-0-712075981c3c@linux.intel.com>
+ <20261222-tdx-module-ext-v7-4-712075981c3c@linux.intel.com>
+ <04e70962-3bbd-4a92-a576-af3f7e284875@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,39 +89,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261221165702.2096171-2-tcmichals@gmail.com>
+In-Reply-To: <04e70962-3bbd-4a92-a576-af3f7e284875@linux.intel.com>
 
+On Tue, Dec 22, 2026 at 01:07:15PM +0800, Binbin Wu wrote:
+> On 12/22/2026 12:26 AM, Xu Yilun wrote:
+> > Like other memory handed to the TDX module at runtime, the TDX module
+> > tracks extension memory with the PAMT. This means when Dynamic PAMT
+> > (DPAMT) is enabled, the kernel needs to provide DPAMT backing memory to
+> > cover the extension memory it gives to the module.
+> > 
+> > Simplify the initial implementation of extensions by skipping that DPAMT
+> > maintenance work. When DPAMT is in use, just don't enable any TDX
+> > extensions so that the TDX module will not request any memory of this
+>       ^
+> Nit: add-on features ?
 
-On Mon, 21 Dec 2026 10:56:55 -0600, Tim Michals wrote:
-> The Allwinner A523, A527 and T527 (sun55i) message box connects the
-> Cortex-A55 host with the HiFi4 DSP, the CPUS power management core and
-> the XuanTie E906 RISC-V core. Each processor has its own register bank.
-> A sender writes a message into the receiving processor's bank, and a
-> channel has an 8-entry FIFO in each direction.
+No, the original sentence explains our purpose, it is accurate. The next
+sentence...
+
 > 
-> The host bank has 12 channels, four for each remote processor. The
-> binding lists all four banks, since the host writes to and reads the
-> FIFO status of the remote banks, and lists the bank interrupts in the
-> same order: the host bank read interrupt and the write interrupts of
-> the three remote banks, which every A523 has. Each bank has its own bus
-> clock and reset, and an unclocked bank drops writes, so all four are
-> described.
+> > type, avoiding DPAMT-missing errors and TDX initialization failure. For
+> > simplicity, force the supported add-on feature list to zero in that
+> > case.
+
+... specifies disabling all add-ons is an implementation for simplicity.
+
+> > 
+> > Don't worry about bisectability because the extensions can't be enabled
+> > yet until some subsequent kernel change enables a feature that uses
+> > them.
+> > 
+> > Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>
+> > Reviewed-by: Chao Gao <chao.gao@intel.com>
+> > Link: https://lore.kernel.org/all/20261126005417.976523-1-rick.p.edgecombe@intel.com/ # [1]
 > 
-> Signed-off-by: Tim Michals <tcmichals@gmail.com>
-> 
-> ---
-> Changes in v4:
-> - Drop allwinner,tx-done-irq: it only chose how the driver detects TX
->   done, on hardware every A523 has (Krzysztof, Sashiko)
-> [...]
-
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
-
-
-
-
+> Reviewed-by: Binbin Wu <binbin.wu@linux.intel.com>
