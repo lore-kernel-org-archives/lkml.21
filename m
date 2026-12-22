@@ -1,100 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972807;
-	b=SoyH5Qz31f882IKqitPDHW+47VsoqK36y/NVgPkjXCwc+VgHrquT5XEDMomALUKYKXzm
-	 L8hcvhhbw1mH83cFRAXc/BG3E0r+A9NZtJM/ZnVmWxNK4Pcr+ZNd1hTrn5YTbW9YeSuqv
-	 VTrt/A/evs5jskQhgNU+Ukdgb0gs6J4yGUyo0wibwwCYeW/Y71So6xT2UbjmGd4W9njjV
-	 wXPZqwpUPLyCnQ/6VzBTVRB5GcJtFcZP8l56ljNETMgGd1MfmzHd2t94KvGVC74E/Zzkp
-	 2O8q40zRKUa1Kh39DDFDr4nPYkq13ZOqm29pj7H6/qJsCjOKl58ugzJZKx/3TSS7iNQ==
+	t=1797973025;
+	b=foqUMRY1qg/3BlDWWmKXnr3uep/xXFVmEWe1dXrCoytKd3fMPW+INUeR+kpXXFXHzcni
+	 2L8+ATp1PCwt8XP2oko1lVCFQwDxCDEtTHL9LNTWPdQPMbQuSxiuF6u+XTWn20Tb62Dki
+	 LRhWodmqkbpphohUK3KSqn4SjOWbqR8XwG7khdCsFNv7KbOu2wY5t60pJBfI95M1W1c7Q
+	 lAkXvM1ldxvawrupCCTMQjjj0RKwvIMVK6khSMOXCGpRfyPOIVipq9zj3sLgBvj3CBviG
+	 lUDYf3Mr6hEcbJvqGZdM49QIjyOJOjF9fFZedec8YRSkU7pziVYI3R5Erl37zPATj0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972807;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797973025;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Cy9zlyy4YewSPFeOZe3HuUCXc1+/YU+bc9wnd+dagfI=;
-	b=pcxJKtUuZIoM1U9TXdo8LLsDSJ+7RNe5qROyxHqqr93J2a2McvhWnXBSSNObW0YPM8I1
-	 z6sMqpktZzwMKSQbOd/oOaBor1eAbWADDeQj7RaskH8g7ns3o+yW5Rq/Um8tp1rSVfi82
-	 NxJJSAPGm8jHQbag72FELUZIM6OfWp7N7ppU6BQX1YpjX1FUSkztqm0Jz50vPyGtj2gOv
-	 OOCmwU9G1EwhXR7y7QdovoQQQVip+7vQMtDKjMkN8qdODR1lfz4LDlLuiZhOvsSUzE/6t
-	 cfd9gndV9tDhIBmMBkY/unhDGzX/citGGug+q4GFcKJXnuXp6CkssT4132l6XSjWX/Q==
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 To:Cc:Subject:From:X-Mailer:References:In-Reply-To;
+	bh=Hsdc/HDtMlfW4REZaZtaT/Qz6HhCK2wxwIDHFi0VP6Q=;
+	b=2f8VLUgBvnOQbkH4LCdEH5Y/Mglu34UeaWAnZsgK5AdHEsWlCBclaq0PZDfZGlSNwPZa
+	 HkjoAB14xSa7v2IwNeeoZUqWXk08wo7IyE/STlGNRnKuBx51tc4xFOIP7XXA3EETSJCbd
+	 p7cbIoixYI5dWY7ngxjHbUFWX8HdGUTfUaIJPwj6Z1ti2UV+SqmmGlpuzdnRxlv97gIFK
+	 TMKPlZ529VkvAVoxjxgk/rCW9V28OtWvOcF1WbcqPXoBVTch+I7GfOJEHFBIURN/umt1d
+	 qFB2gtGLjctL0kcxdr7X7UzEkbR1zjHRprgtYWSxWA1q1xNu6TZIPIQ+ieyD2WdIZSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ebRaGbhS;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VSfuvm6U;
+	arc=none smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37778606A695
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:53:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37778606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98ABF606A334
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:57:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98ABF606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ebRaGbhS
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33fb4680717so2845779eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:53:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VSfuvm6U
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-951589aea94so109425785a.3
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:57:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797972806; x=1798577606; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Cy9zlyy4YewSPFeOZe3HuUCXc1+/YU+bc9wnd+dagfI=;
-        b=ebRaGbhSdrVs5XfGG4VOKfAMbeUa0d5K3SiEQQ6CtJX23aBwIoxpwEcPW4U3ivn9MV
-         JqBw8NoprQJXEPvXcbxM1PNbL3zmu4hhPxAwPoU3wacxXnGdiptAtvl1VPlzgr0YpWDt
-         /mM0nrimx6XT5IzKOh9sFuP0iqzD58TL0WfwtCE1m2b2PrO/Oj6zhq8gRIRygvm1LK0y
-         yzG/5JtZ4lRzIzc+qeoC01Hvh/Z4pl039zcpkpEhlw3UywK8xquhXfdmoggssrkxt53i
-         Gsay0Hq9dlAdz7N1TsAQ1qA/M0/9YcsceyeUnKYXmgCZ9+Gs3ST9wMOF4PX95Av7vixt
-         o14A==
+        d=gmail.com; s=20260707; t=1797973024; x=1798577824; darn=vger.kernel.org;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Hsdc/HDtMlfW4REZaZtaT/Qz6HhCK2wxwIDHFi0VP6Q=;
+        b=VSfuvm6U/R7AJ2yVfqDQ/DY84a8KgTQc9g7l40SrzNsP3E9roX/mHHvPEHg6/zzBuD
+         sm6KQV55EP+6TxZq5Aa8lA2306qnDN2VKArzqis9BnyrBM4t40bo3/GEegGppTShGJzG
+         d3dlgWInYRuhLgsbnau+6IYWBvStL3fvRkJ9/s8TfSbj+2W474EFRMtZZIMSQxWIruny
+         fm20FsXxil233WMfymyCeWOuN1MNs0c+wRmCp81D2AL4WksqtNTJ6BJ4Eal3CGXYOq6c
+         leMkgRHZMIbQWTISxrYVQDZdWdpmj7qdjdvtlHSIRAZLQNsOdN++iG5gaelY8eiD1VKJ
+         WUWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797972806; x=1798577606;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Cy9zlyy4YewSPFeOZe3HuUCXc1+/YU+bc9wnd+dagfI=;
-        b=amC9zFUzvOdOYmgpvJlAmWGLUPQjc/Oi4U7u6aU/0aOCPrJu5G3Jev2Dms/a9VD5dt
-         8/zzacfN/ywsXtsLqZVUZJSQCfmrD92aXLkJHVaFBxOm6lL2WvuKEYL5P9xGNQ4kCm26
-         5KiT74De0pkX8jGd92J6KoQYqu7Q96Elca6vsUSMxQBUQhRGpt9+RzmMl2jxARWEHzap
-         NfAK5VLNwFYIAyGKgZWbEwkiQPbm8eP8yywx4bnVMBSWd6NwPXQr6oI0R0i9TZtXH14a
-         iY10ZeAFTRgK0vX4iwhZVoJJYnQ+LGwzgyvSgJPpB6nVC2WuGZ0bRIk9fKtRJmkjgu1c
-         +z0w==
-X-Forwarded-Encrypted: i=1; AL+hErFeXOWeBlB2vZrbcSmdSIlJN0Iln8WhEIx5uGIORLZHupTFzjxNvyjarnklz9h+mj3sQCD4Lt9EKxLRnHA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSJKOW9SG5+jYNZ1At6wnYQ84ksK/T8brO8MCPuCY8eX5ai2uq
-	9SwABcXZ2Jgc2jgZq51LlgyRw8zCDp07o66Ml0PUri/yNE9SJ59pr0ruNJuokVxVfZw=
-X-Gm-Gg: AZFdTZdAX5wLjYxragypeiTY9lecp6SlrfJURFsWFMoXGb5HlxhPzsLSBj6sJ69eT2a
-	iIvy8NE4hRjhZUS7eI7HdKhCxFS/LnB3kGyC+tOvhqJSi4KR/vFXmKaU2fBxK3XzOPRlGQNlZeL
-	PUqOEsmLW00TmnkY6hPMWVQtBnvKs0bo0YJlxeoXDfdbECdj+sjRgAaLT0PbV9Jmp+eppb832ap
-	8is6FyIIHIozJykRW859y7TLyqyUu5w51TQeP1UmxAV/d86odY9RrPO3lMYgzETtTsjFha0zlBs
-	LdxoRQ+0VjHLtmxR5OmRjtEImur+F4Qu+VC9l2A0gmnIZ8Mb4FTPHdJDAb2rGgTwfF2wZE1PpmP
-	fmjr53+ATR+x0CXC7D74LQJB/bwNZlC2kGVYGvdxlVSI5OcLcl8z0bDiXU55SF9BAINObhMAOth
-	jZ2YciM0KM9Se9I+wvv0m1MJF5bpYQpmh98sD9nIB4Ngl/kGBvLr8KGPLxCr0DrxqeUywam2xjO
-	AposBIKpr12ofyvQoz/2aCRPFV89OJfuhXI3QZ3R9YdPvWcA0bHzK52Efi7t/tB6wtMDrthvRYM
-	PKX4EIqxjBymCbkT5wUyfcpbrddXYbO4cRy9aS6L79z5fZACSFGsqomL1P7UboFqTZ27xJjRf8S
-	dtM+W9h2qn0dBW1jJpCPlpTSS5WDatLHM4L6PGzm3nF1G03/NLec/lVZzkI7opwshFiy7wjgFPV
-	jFkNtWJLQ4xdwIkx7GJsA=
-X-Received: by 2002:a05:693c:2281:b0:376:5b99:a816 with SMTP id 5a478bee46e88-38b181ec751mr4506386eec.3.1797972806390;
-        Tue, 22 Dec 2026 12:53:26 -0800 (PST)
-Received: from m5pro.uguest.utah.edu ([155.98.132.6])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea477sm36153896eec.1.2026.12.22.12.53.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:53:25 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: brauner@kernel.org,
-	oleg@redhat.com
-Cc: kees@kernel.org,
-	peterz@infradead.org,
-	mjguzik@gmail.com,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 13/13] exit: release a task that nobody waits for under one tasklist_lock hold
-Date: Tue, 22 Dec 2026 13:44:54 -0700
-Message-ID: <20261222205311.269442-14-axboe@kernel.dk>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261222205311.269442-1-axboe@kernel.dk>
-References: <20261222205311.269442-1-axboe@kernel.dk>
+        d=1e100.net; s=20260707; t=1797973024; x=1798577824;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Hsdc/HDtMlfW4REZaZtaT/Qz6HhCK2wxwIDHFi0VP6Q=;
+        b=CIvqzKu0LjaOr9nR0O0pwAIxTfWX3ujTru4DlcXb5GY3AIE/Po6u4hL0Zf5/uT/KY+
+         9myMJHKrV5YeKg5ESb/uZSOgAWpN1K6SVXjk8q13RZac6vtg4qtDnqlRNq0TQ/Iq+tvY
+         zRzYa5tYeFtRt9GF8H0dJoiJI58eKYscOghRcGhawSV7De3o3qWV+h4C0dDFIRLjFIIK
+         vlXqPuHQDz1bevC0L11duxgjoCzE4hyYX2N09nIOcAkLGG+Z/QOUWAxtUUE2KnNBYDi/
+         Z226GJvLWLJ9qdn1ZJEIs7fPXVsOdb868wQMLZbK6wBZG1xsqrQYknv2wp8aazdKx5ud
+         wn5g==
+X-Forwarded-Encrypted: i=1; AL+hErGueAFYWAnyIqm//XZ60A72Z4RxTl8Iqa7i8E1Pu0KCpqa7YeVOm+l+2yK2eBHVIeuuaNMya6QPp3slsvI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEF4muv58ikj+D0NrMWFfz8DzFlnS2tadUItzIfTZ0od0CJ6kPl
+	mXOyZ8wklIWoA9FJ4EfmqOvWAVMVqLZWnrvEvK54fzEJRxlDXmB6YafH
+X-Gm-Gg: AZFdTZeqFnuDnb6N0zfFCIi9DLuMOKz8vVeHrrYC62sZBfad+Q6CeuvoDbDfmjWtFvQ
+	EFcc/icEqJmZB/gkSwjpJ8AwW38o4C0YuEgPWHctndk73953OI2LW8yMCAt1DHOKfjnWm8rL2AM
+	fI2XQIAncfPS+y8FQaLINnOA7wY+xtTjdMOK5/VWoTTdn7lBLnqPDD0X0tFj2p8fCmTTEPQEZp9
+	1CFl1jY3dLgdKR+GTrVQaz2pswGtWbuWgyxmT1x5q6sfNz45YDcLSF3adRwBR24cog0a0wUxIas
+	8+EMwjN3cxwT0XfDm++xC3ZlRPRgwC0ebQcZr2nD5WEMYQCXzQB3RFx/u43csenFoZCYSxo/7Yh
+	TtqIKtPr1wANDFdBujH2DZmUBGpwm/8xjsXzdB0kO6lUAVAD30GcncProEqksFvyWJDof9lNF8S
+	PnzQ/OuKPiiI0VIl1EZ5Vbo+cRnehRw//V4pXlgYA+XB0+lSNYAPcwItVv+/2oek9kH/1jN8Ks5
+	9A43lwgKt3/X6AC4OeIHFxzixYsG3X/F8QgRLGV9UkAtB9T1uznGpOB0HFWiCxhyUtQ5naNG2Zp
+	UbE9pFwj+zD7HdfTWwhha63t0z6BSKA/PZQa
+X-Received: by 2002:a05:620a:2a0c:b0:94b:fe90:86aa with SMTP id af79cd13be357-9562c2ecd41mr646276185a.14.1797973023374;
+        Tue, 22 Dec 2026 12:57:03 -0800 (PST)
+Received: from localhost ([2620:10d:c091:500::5:ae6])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-95262f128dasm831457185a.31.2026.12.22.12.57.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 12:57:02 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,71 +87,78 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 15:57:01 -0500
+Message-Id: <DNRK8RHB8NI5.3VJ0SYQYR1LCD@gmail.com>
+To: "Stan Iliev" <stani@google.com>, "Tony Nguyen"
+ <anthony.l.nguyen@intel.com>, "Przemek Kitszel"
+ <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>,
+ "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Paolo Abeni" <pabeni@redhat.com>, "Andrew Lunn" <andrew+netdev@lunn.ch>,
+ <intel-wired-lan@lists.osuosl.org>
+Cc: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "David
+ Decotigny" <decot@google.com>, "Madhu Chittim" <madhu.chittim@intel.com>,
+ "Emil Tantilov" <emil.s.tantilov@intel.com>, "Sridhar Samudrala"
+ <sridhar.samudrala@intel.com>, "Brian Vazquez" <brianvv@google.com>, "Li
+ Li" <boolli@google.com>, "Alexander Lobakin"
+ <aleksander.lobakin@intel.com>, "Daniel Zahka" <daniel.zahka@gmail.com>,
+ "Willem de Bruijn" <willemdebruijn.kernel@gmail.com>, "Kees Cook"
+ <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ <linux-hardening@vger.kernel.org>
+Subject: Re: [PATCH iwl-next v2 08/14] idpf: psp: add support for psp key
+ rotation
+From: "Daniel Zahka" <daniel.zahka@gmail.com>
+X-Mailer: aerc 0.21.0-threadmapfix
+References: <20261216102331.1525250-1-stani@google.com>
+ <20261216102331.1525250-9-stani@google.com>
+In-Reply-To: <20261216102331.1525250-9-stani@google.com>
 
-A thread that exits, or a child of a parent that ignores SIGCHLD, isn't
-waited for and releases itself. exit_notify() finds that out with
-tasklist_lock held for writing, drops it, and release_task() then takes
-it right back.
+On Wed Dec 16, 2026 at 5:23 AM EST, Stan Iliev wrote:
+> Add support for PSP master key rotation:
+> - Introduce VIRTCHNL2_OP_PSP_ROTATE_KEYGEN_REQUEST (563),
+>   struct virtchnl2_psp_rotate_keygen_request/_response,
+>   VIRTCHNL2_EVENT_PSP_ROTATE_KEY (4) and
+>   struct virtchnl2_psp_rotation_event/_data.
+> - Implement the key_rotate PSP device op with
+>   idpf_psp_rotation_request(), which fails with -EOPNOTSUPP if
+>   VIRTCHNL2_CAP_PSP_REQUEST_ROTATION was not granted.
+> - Make the PSP device generation follow the master key generation of
+>   the CP. The CP owns the two master keys and also rotates them on its
+>   own: a function may not even be allowed to request a rotation. It
+>   reports the generation of the master key with each RX key and in its
+>   reply to a rotation request. The PSP device generation advances when
+>   that generation does, instead of only when the PSP core rotates, so
+>   the generation of an association identifies the master key of its RX
+>   key whoever rotated. It advances by one whatever the number of
+>   rotations of the CP, as the PSP core only compares generations. The
+>   RX path, in a later patch, reports for each packet the generation of
+>   the master key that the key phase bit of its SPI selects: the
+>   associations of a master key that the CP discarded stop matching.
+> - The PSP core gives the generation to an association before the RX key
+>   is allocated. If the CP rotated on its own since the last RX key, that
+>   generation isn't the one of the new RX key: the allocation fails with
+>   -EAGAIN, once, as the generation is updated for the next one. An RX
+>   key of an older master key than the one already known is refused.
+> - A rotation request that failed or timed out doesn't change the
+>   generation, nor does one for which the CP doesn't report a newer
+>   master key generation, which fails with -EIO. If the CP still rotated
+>   after a timeout, the late reply is logged, and the rotation is handled
+>   as one that the CP did on its own.
+> - Handle VIRTCHNL2_EVENT_PSP_ROTATE_KEY in idpf_recv_event_msg() with
+>   idpf_psp_rotation_event(), which logs the new master key generation.
+>   The PSP core isn't told about the rotations it didn't request, like
+>   in mlx5: the associations aren't marked stale and no notification is
+>   sent. Document the limitation.
+>
 
-Do the locked part of the release before exit_notify() drops the lock.
-pidfs_exit() must be done before the task is unhashed, so that's now
-done with the lock held. The rlimit and cgroup release are accounting
-only, those are done after the lock is dropped.
+The lack of true support for external rotations in PSP core is a bit of
+a gap here. The gen sync machinery should harden against the most
+obvious exploits of getting bad data past the policy checks at the
+sockets layer, but things like notifications for key rotations are still
+needed for rekeying. Do you have any work planned to make this more
+supported?
 
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
----
- kernel/exit.c | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
-
-diff --git a/kernel/exit.c b/kernel/exit.c
-index 01410cd9fd69..f230d9bd63f5 100644
---- a/kernel/exit.c
-+++ b/kernel/exit.c
-@@ -780,7 +780,8 @@ static void forget_original_parent(struct task_struct *father,
- static void exit_notify(struct task_struct *tsk, int group_dead)
- {
- 	bool autoreap;
--	struct task_struct *p, *n;
-+	struct task_struct *p, *n, *leader = NULL;
-+	struct release_task_post post = { };
- 	struct wait_locks wl = { };
- 	LIST_HEAD(dead);
- 
-@@ -808,17 +809,29 @@ static void exit_notify(struct task_struct *tsk, int group_dead)
- 		do_notify_pidfd(tsk);
- 	}
- 
--	if (autoreap) {
-+	if (autoreap)
- 		tsk->exit_state = EXIT_DEAD;
--		list_add(&tsk->ptrace_entry, &dead);
--	}
- 	wait_unlock(&wl);
- 
- 	/* mt-exec, de_thread() is waiting for group leader */
- 	if (unlikely(tsk->signal->notify_count < 0))
- 		wake_up_process(tsk->signal->group_exec_task);
-+
-+	/* nobody will wait for us, don't drop the lock to take it again */
-+	if (autoreap) {
-+		pidfs_exit(tsk);
-+		leader = release_task_locked(&post, tsk);
-+	}
- 	write_unlock_irq(&tasklist_lock);
- 
-+	if (autoreap) {
-+		dec_rlimit_ucounts(task_ucounts(tsk), UCOUNT_RLIMIT_NPROC, 1);
-+		cgroup_task_release(tsk);
-+		release_task_unlocked(&post, tsk);
-+		if (unlikely(leader))
-+			release_task(leader);
-+	}
-+
- 	list_for_each_entry_safe(p, n, &dead, ptrace_entry) {
- 		list_del_init(&p->ptrace_entry);
- 		release_task(p);
--- 
-2.55.0
-
+> Signed-off-by: Stan Iliev <stani@google.com>
+> ---
