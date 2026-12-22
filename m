@@ -1,80 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797937614;
-	b=x9oNGhWTMONwNbgWC9HvKPTYP1A6JKBgw98vqgwh0ucz492VebkkXKNw4GXtydpec86s
-	 4LYMsQWhYrYrNDUY7YeOPLX/lILXBPGgyzyQ+odNq2SqFm4J4PsAFu3ssH4t/HXTQw1FZ
-	 Or1dbw3xCG0gJKzWvrH8eZ58bU+h6wD6c0mkqRrxdaiEubKs52rZCPpofrGphcKRDV+aP
-	 kSWbZ9nfJGx1RbI/+6ccmZtNTHB1x+tBTS+RYO9CjplS3+RXwZ49yV3B0CcskCrtD4ZD6
-	 TAAtxLaat5Dy3Yvz9YFfH3atobS1HhWyG/DlfxJdKoxmVBbD75UWgdUQCWzF9mYzSwA==
+	t=1797937746;
+	b=3KravV9xU2fAXIqe+5JSECNuAmX4qve+g7Qse6kk1DprA1cKbo/dEdzXTzgrwRVzp1It
+	 2Yis9RmpJlZY4X2eRa9G5bHMICz87AP0EZlvNTJo4ET9YmPiVt1fGDioc2att1BCJvBdf
+	 TTGHL2YNgp7VM8jUyd4UmLRfL9AiLFs27T/cin+ALoa5vTutWS5OZ3vZvlMaQrmA3gSER
+	 MYv9u6Lwy7+MJtQsQA482NDy76coX73GQZWxImJ0HsutPRxfIMYaykEU+A2FTbPz5ijjG
+	 6tKvLq8lSxoB0k+mX+wd7RCVLfaUDSQrgKFECz9n9rjaOF/vgP0Iu9D16Yp1LwEkHzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797937614;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
-	bh=V2cx8GAE/t2DU5eRqxEwD1Az5fCaUBbPzOXMYJLAThE=;
-	b=MR7Y8z+QrV4+SXUa75XcV8SEMm+PDi4gRtCU8Fw4o+RTk7Wnl4IiayNAbu+/GtCe1n7T
-	 H5Mri03Xx05skDJIxeatyqnOyWT/xy/rRCVVyYumqR84pCYs9F6g+aDDBhL4Z9prpPRum
-	 y93XxNJ6eoXUTGX2t9gUxAQg320EhNHZyi8g/Iv04KRU6UtsnJtgr1HXsDAO83FCVQMoU
-	 lgEfqwqAT7eeMp4ZkD5Sgd9zn+kEDKT0a7LZFBkQYtiewMusw9hWOJLYdVpdefyiK2y9n
-	 t63MFhnkUBSBUyLfg5SrwKX7riSn+zfjCrvIktRaaizqAvt9zl85iQIJarunJ3M+srg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797937746;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=x3DzaSckw0oubzVqvCXHlB/wIADd2NLaCm1DZiP2WM0=;
+	b=r4moSRRp0BXwKlfo9QEC3DgEJ2OxZCMX2nU6aKvAjFB610wBYnImMTtdSoa6iiVrx87h
+	 StTikxNC9AM/PH2J83buEfhHTqz4BoTI/MrWJh+8NZBsR4gzLGFdJzEUNuljNT+ZJxDwT
+	 mPsr8xuYzU+YdaBEWXAyepwl0cJhQZwGk6xrgVkJDRTUHB3eoe7HTXRtHJtp5I6KP5FnJ
+	 B4Usmyy2UNqb1rqmLJeMAzzfN0EiYT5YvjgqgTgG/qJdg4B6xhLUgU5upyP23KT9evjYM
+	 s3oeQvmR5g/U59pHeOWUqdp8DGbkEzcFBlx2GJgXaTFTn6t6opw4SRmEPxNw24cD98w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cispa.de;
-	spf=pass smtp.mailfrom=cispa.de;
-	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=d0ny8CI3;
-	arc=none smtp.remote-ip=134.76.10.21
-Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qCiw2HxI;
+	arc=none smtp.remote-ip=115.124.30.124
+Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 002AE606A680;
-	Tue, 22 Dec 2026 11:06:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 002AE606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5115606A338;
+	Tue, 22 Dec 2026 11:09:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5115606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=d0ny8CI3
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
-	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:
-	In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=V2cx8GAE/t2DU5eRqxEwD1Az5fCaUBbPzOXMYJLAThE=; b=d0ny8CI3mi4rbOSRH9zMCZumAi
-	TabjNn8UjAcldjf+qxMvW4AsX/dXv8kUKj8dGxrqFDKBclqBKy+zjlw1p56ce8k3qYETa95KXBi0L
-	vCuzsj7KuEyXbv1glLbaOnvdeZGfmXZSncZfq8KRJP0H079ec7VRaJ3G/0g3HdEENcH7w8n/qdbkS
-	xjVACeL/BDcqWdp4Z20hPkhGl2dcRixs8rEroljpfadz0fqciZRGIUpcXqENs1hAFMYtAypdzKuwJ
-	0vXwClkB6n5LJpzij3tJIV2XWV4V68nPeLLY/NeNNb5yDHNMVPjwh/WbUvDUw1DRUmUVihhOl1nYS
-	XJWlhqKg==;
-Received: from mailer.gwdg.de ([134.76.10.26]:46792)
-	by mailer.gwdg.de with esmtp (GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xfxhi-008j0g-2V;
-	Tue, 22 Dec 2026 12:06:50 +0100
-Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
-	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
-	(GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xfxhi-00000000B7H-2yBX;
-	Tue, 22 Dec 2026 12:06:50 +0100
-Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
- (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 22 Dec
- 2026 12:06:45 +0100
-From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-To: <seanjc@google.com>, <pbonzini@redhat.com>
-CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
-	<x86@kernel.org>, <hpa@zytor.com>, <shuah@kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <mlevitsk@redhat.com>,
-	<santosh.shukla@amd.com>, <yosry@kernel.org>, <jmattson@google.com>,
-	<amirmohammad.eftekhar@cispa.de>, <amirmohammadeftekhar@gmail.com>
-Subject: [PATCH 1/2] KVM: x86: Re-evaluate pending NMIs when entering SMM
-Date: Tue, 22 Dec 2026 12:06:32 +0100
-Message-ID: <20261222110633.2410650-2-amirmohammad.eftekhar@cispa.de>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261222110633.2410650-1-amirmohammad.eftekhar@cispa.de>
-References: <20261222110633.2410650-1-amirmohammad.eftekhar@cispa.de>
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qCiw2HxI
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797937736; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=x3DzaSckw0oubzVqvCXHlB/wIADd2NLaCm1DZiP2WM0=;
+	b=qCiw2HxINa5ANxv6NbprPTNudawLbRBH6XayPmcHuhrSNex03bN4kwx7QN/5EZYR/nCYVvjUrcO2Ysc7ZFLhDb2HxvKMDncIvuNw5CeNNTXxRVXZaS3j0XDOuKMaErl59MPcyIQpFR0MHZHybr1MjytVAoTLwPx7xNubKP+OD2A=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065140142;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=11;SR=0;TI=SMTPD_---0XI4rWBV_1797937734;
+Received: from 30.221.151.54(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XI4rWBV_1797937734 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 19:08:55 +0800
+Message-ID: <7474c47e-1eb9-4d02-a7eb-d128e97eb349@linux.alibaba.com>
+Date: Tue, 22 Dec 2026 19:08:54 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,64 +53,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: mbx19-gwd-02.um.gwdg.de (10.108.142.51) To
- mbx19-gwd-01.um.gwdg.de (10.108.142.50)
-X-Virus-Scanned: (clean) by clamav
-X-Spam-Level: -
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] jbd2: fix NULL superblock deref and lost error on
+ journal load failure
+To: Jan Kara <jack@suse.cz>
+Cc: Theodore Ts'o <tytso@mit.edu>, Andrew Morton <akpm@linux-foundation.org>,
+ Heming Zhao <heming.zhao@suse.com>, Mark Fasheh <mark@fasheh.com>,
+ Joel Becker <jlbec@evilplan.org>, linux-ext4@vger.kernel.org,
+ ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Kun Hu <huk23@m.fudan.edu.cn>, stable@vger.kernel.org
+References: <20261219072958.1277992-1-joseph.qi@linux.alibaba.com>
+ <ur7g5iyb7t4xncncyid4j75mikxfg5n5grb6datds5rg2fjqbd@esgioknac2bb>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <ur7g5iyb7t4xncncyid4j75mikxfg5n5grb6datds5rg2fjqbd@esgioknac2bb>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-KVM allows two NMIs to be pending while NMIs aren't blocked.  With vNMI,
-one of them sits in V_NMI_PENDING and the other in
-vcpu->arch.nmi_pending.  If an SMI is pending at the same time it gets
-injected first, and enter_smm() blocks NMIs while both are still
-pending.  On the next pass KVM can't move the software NMI into
-V_NMI_PENDING, so it requests an NMI window with NMIs blocked and hits
-the WARN in svm_enable_nmi_window().  After RSM the guest takes both
-NMIs, even though only one can stay pending while NMIs are blocked.
 
-A guest can get there with an SMI IPI and two NMI IPIs to a halted vCPU,
-and userspace with KVM_NMI and KVM_SMI.
 
-process_nmi() already limits pending NMIs to what the blocking state
-allows, including a pending vNMI, but it only runs on KVM_REQ_NMI.  Make
-that request after blocking NMIs on SMM entry.
+On 12/21/26 10:26 PM, Jan Kara wrote:
+> On Sat 19-12-26 15:29:58, Joseph Qi wrote:
+>> journal_fail_superblock() clears journal->j_sb_buffer when the journal
+>> superblock cannot be validated or reset, so that jbd2_journal_destroy()
+>> will not write back a bogus superblock.  Two problems remain on that
+>> path.
+>>
+>> First, jbd2_journal_destroy() calls jbd2_journal_abort() when
+>> jbd2_check_fs_dev_write_error() reports a writeback error, before it
+>> checks j_sb_buffer.  jbd2_journal_abort() -> jbd2_journal_update_sb_errno()
+>> dereferences j_sb_buffer unconditionally, so a NULL j_sb_buffer crashes:
+>>
+>>   BUG: KASAN: null-ptr-deref in jbd2_journal_update_sb_errno
+>>   Write of size 8 at addr 0000000000000000
+>>   jbd2_journal_update_sb_errno (fs/jbd2/journal.c:2056)
+>>   jbd2_journal_abort (fs/jbd2/journal.c:2628)
+>>   jbd2_journal_destroy (fs/jbd2/journal.c:2179)
+>>   ocfs2_journal_shutdown (fs/ocfs2/journal.c:1126)
+>>   ocfs2_mount_volume (fs/ocfs2/super.c:1817)
+>>
+>> This is reachable when mounting a corrupted ocfs2 image:
+>> ocfs2_journal_init() marks the journal loaded, then jbd2_journal_load()
+>> -> journal_reset() fails with "Journal too short" and NULLs j_sb_buffer;
+>> the mount error path destroys the journal and aborts it on a recorded
+>> fs-dev writeback error.  Gating that abort on the fs-dev errseq, rather
+>> than the checkpoint IO error flag, is what lets it fire on mount failure.
+>>
+>> Second, that writeback error is passed to jbd2_journal_abort() but not
+>> to the return value, and the only other place setting err (-EIO) is
+>> inside the if (journal->j_sb_buffer) block.  With j_sb_buffer NULL,
+>> jbd2_journal_destroy() returns 0 even though it aborted the journal.
+>> ocfs2_journal_shutdown() then treats the destroy as successful and calls
+>> ocfs2_journal_toggle_dirty(osb, 0, 0), clearing the dirty flag so the
+>> next mount skips recovery that should have run.
+>>
+>> Return early from jbd2_journal_update_sb_errno() when j_sb_buffer is
+>> NULL (there is no superblock buffer to update; this also covers the
+>> ext4 caller), and propagate the writeback error to
+>> jbd2_journal_destroy()'s return value so the caller does not mark the
+>> journal clean after a failed writeback.
+>>
+>> Reported-by: Kun Hu <huk23@m.fudan.edu.cn>
+>> Link: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn/
+>> Fixes: 62ec1707cb07 ("jbd2: replace journal state flag by checking errseq")
+>> Cc: <stable@vger.kernel.org>
+>> Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+> 
+> Yeah, even better. Still feel free to add:
+> 
+> Reviewed-by: Jan Kara <jack@suse.cz>
+> 
+> but my comment regarding BH_Verified still holds :)
+> 
+Thanks for your proposal.
 
-Fixes: fa4c027a7956 ("KVM: x86: Add support for SVM's Virtual NMI")
-Cc: stable@vger.kernel.org
-Signed-off-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
----
- arch/x86/kvm/smm.c |   15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+Yes, it is better for mainline, and jbd2_journal_update_sb_errno,
+jbd2_journal_update_sb_log_tail and jbd2_mark_journal_empty are all
+protected in a centralized guard.
 
-diff --git a/arch/x86/kvm/smm.c b/arch/x86/kvm/smm.c
-index 656a38d..ab8da0a 100644
---- a/arch/x86/kvm/smm.c
-+++ b/arch/x86/kvm/smm.c
-@@ -310,11 +310,22 @@ void enter_smm(struct kvm_vcpu *vcpu)
- 	if (kvm_vcpu_write_guest(vcpu, vcpu->arch.smbase + 0xfe00, &smram, sizeof(smram)))
- 		goto error;
- 
--	if (kvm_x86_call(get_nmi_mask)(vcpu))
-+	if (kvm_x86_call(get_nmi_mask)(vcpu)) {
- 		vcpu->arch.hflags |= HF_SMM_INSIDE_NMI_MASK;
--	else
-+	} else {
- 		kvm_x86_call(set_nmi_mask)(vcpu, true);
- 
-+		/*
-+		 * NMIs are now blocked, re-evaluate pending NMIs against the
-+		 * new blocking state so that at most one NMI stays pending.
-+		 * KVM allows two NMIs to be pending while NMIs are unblocked,
-+		 * e.g. one in hardware via vNMI and one in software, and if the
-+		 * SMI won the race, KVM would otherwise request an NMI window
-+		 * with NMIs blocked.
-+		 */
-+		kvm_make_request(KVM_REQ_NMI, vcpu);
-+	}
-+
- 	kvm_set_rflags(vcpu, X86_EFLAGS_FIXED);
- 	kvm_rip_write(vcpu, 0x8000);
- 
--- 
-2.47.3
+I'll draft a patch based on your proposal once this is picked.
+
+Thanks,
+Joseph
