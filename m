@@ -1,54 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797963842;
-	b=zb6E3QbyZkz8DfZejrColahhCjInK2Qc4JyxgVu5KjuahZzQPo6DhxmauuhdFSNJZOvp
-	 qRG1/4JOseqEYFWxX97P5x91/qsJuAkxRHMOIPVuEnTfyL6PPUUx1CYmULC0nwAmYQOPU
-	 Xk+nxyfCAhdP4YYO+QLffbmaljG1PUjnrZ5oWMNQnPpQ5opGIRc8aZm3iNmQ8u4eUTC/w
-	 VB2IV+nYufwJqcWhUp5cSa9snkt0My9j+eqLya7H1suhhsrNepYJGza82IJlA0Vs/Fmu2
-	 Neu6j5+eb3Eo2JNLKYEwEBKK4uLHfbU7qOznwzuwe+mChSgp4PWACwcIl+hATlmAwaw==
+	t=1797963874;
+	b=enlmxsYn8RL2ZH2MpzYTaxStoMe4j4MMCqCNm1YUby5oknybOKsZ5TjE8VqZml3cE++H
+	 aTny/Uv8KeoGODXW7406i6aWS90MOapO65nB/h40WM80QTi1enVi5eWMc5AFRLhmnPswv
+	 SfOWw+ANQxVVkeT5ywaQofRJfxU7cWnCkFgOlpPfa31UyoMU0RipozDggG4Ztn5trO7x/
+	 66OlzPUIuc3GEqA+/ELqUHNWejyuPA1+CSCBWWvzhrRhXq135x7Z6cBxU9zq81hnExA/N
+	 eivNxc3muOS8zc5OBDY/zd4c8sa4sTaDx2t17vnKd7l8c+ybjrt51mhJc7zWe16QKLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797963842;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sWh28rUYBxVaxOhvV1LTjEagbjKrhihIh6KQAvdKEJw=;
-	b=e/5vjRqLYinc1tmgrP5ceaJ4KrFuDT/8VRKE8TQ6vCRx3p6yPmIWwNm3RnOSuI/oXBR3
-	 LKRJItspKs05X+0UBpkv8ouG6eJ+8vjbv7kdobveYXarMjNOEVJep9/yFlOf3CSpUh05u
-	 0yj+/6uW6WpezRzN57Us8ovt39kEacw3RZyajXmkbzHTlO0RhNrPYmAGZfogWPJ9Mus1z
-	 5fALVjx1GfOaH8rUmHbFGEwVeWtQRnfLnzzWGqKUcCQvxSfwh9ZeySikeKimkSp6BknOA
-	 wiGjcH+MFOg2ma+PwSnTVe2Dv6as5Nm95+Hh/eS9CdAeMSn+lcwXm3R/Ppn9b32BSfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797963874;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=KJ0AnbkyKvX/lYzcpCdIkv/JbfW2NHn4zL0yvv77sy8=;
+	b=nDspzJXUlC9vyOUdvF7vLJoUnF9O47425FBWuHZxjWWJ3Ie4t0/bcp9PEuKU/hkKbE7t
+	 i6nme7lmRSVWCFf4H48fBBU6mouGQPji0mMSrGgX+FldtO/K8QcQjrWENIvG+XljkTI9a
+	 oFGUGbFC9f1HrLn69AA38YLJQsfb80CMKxxhO0fgXf+ODzDpgjv5kyfSICWqS0lp90L2U
+	 OD/Ed9lZM9ZXmBmcsn1jhIYGor7RXlBu9cw4Nsnd+OCGyQyNEu0T9aQ0juHZAb13g70eO
+	 pyzomCXtsTB/WTraUqF/G3OIQpFeAQE1yYfTJK2O9Xjnuv/pqtfruuSc8Hw4OHrZ/HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3p2smmz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AqOx7+QZ;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74ECD606A31A;
-	Tue, 22 Dec 2026 18:24:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382BC606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:24:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 382BC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3p2smmz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBEF51F000D9;
-	Tue, 22 Dec 2026 18:24:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797963842;
-	bh=sWh28rUYBxVaxOhvV1LTjEagbjKrhihIh6KQAvdKEJw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=E3p2smmzJzx2Sge3yZJZKCQT1Yf1ZzeV0is7wZTafF/kB0zZsOeAQOyFey4AcoKLs
-	 DeX9D5hphhtpQTp/ZfLNM2A4wL4JgIwyu30LWQW+i7DJIjbZTS1zDz8dR9mu7U4Gnn
-	 ap6jv1ztE+Nj+qzYqB87F6ZgYQj2d8Ey6GPvyDiEvavv5OZZEiUZVtpmtPk8+vBo1i
-	 aQ29Livbi6KOTb8rbgN+gFmSYTa4YvxOvkwI3ulsPuU2q3JoSIBbnITLk9O+D9lxua
-	 FiNkB99OUWGzfxTUSfZzVzXxVgywAACGIxzMF2DQUsEwOdzU9BmSzcX2SnGkReBz7f
-	 g6mjY7Xr8yhHg==
-Date: Tue, 22 Dec 2026 18:24:00 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: shao.mingyin@zte.com.cn
-Cc: dm-devel@lists.linux.dev, agk@redhat.com, snitzer@kernel.org,
-	mpatocka@redhat.com, bmarzins@redhat.com, sarthakkukreti@google.com,
-	bgeffon@google.com, stevensd@chromium.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH v4] dm-verity: clarify try_verify_in_tasklet description
-Message-ID: <20261222182400.GD817903@google.com>
-References: <20261222203920195MJ2ppJRoruz7alq5KEmpj@zte.com.cn>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AqOx7+QZ
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4ab4f652f9bso711088b6e.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:24:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797963872; x=1798568672; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KJ0AnbkyKvX/lYzcpCdIkv/JbfW2NHn4zL0yvv77sy8=;
+        b=AqOx7+QZxzx2w3TntuJWBWF7pCCwXdnvIsKs5OIbwH0JMov9QmfkUatx22/m56PRsy
+         vDqljlSNfcBn9g4RlAwBaM8XLWhPnRFxJW/6hTOGJ1nkjsY8H0aMINlqpc0cPVk+pY47
+         0kLdScvP+Zy8FYJnjt6+hngmqiLK7yv5DwkqwSHfk3obX+Xlgdr2OKqMZbX3cT6Q7Fyq
+         aUlrlfjzHgbjHSQPm9htkoVg9SFHZmwDNVYt80+x/HoEsap0zysEody4QowqiR4lBjAQ
+         +UmP13AdhhFoWVB0cINg4XQGBYXvvDJ0LzyUne9Ji7V4iRG7dEmaj8ZWeWm33f89nk+z
+         qFng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797963872; x=1798568672;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KJ0AnbkyKvX/lYzcpCdIkv/JbfW2NHn4zL0yvv77sy8=;
+        b=FADnVZhG6g9mpAcZ4RHEZzBHdrw3596HiRimIwUnvC5l4M+yvqWlmZzL4Nsbqkvfu7
+         bK9enovLa27EMQLQzk/KVXZHe7FWjkmG4Kv/eORY30ApbEJqfKHZNFNp7IZ1JZaip7qu
+         9vk3gnOyLeC5qlxNA6hwju/KVC9mdAXg4R92I0eSVOCg0OYn9lP7NwdUlwRUsHjuLrSh
+         MeGSN+5wKzcoB8FTeNUx3k1BN5xkDUCaB1t8Iy9pvIPGyw4V4LencOkliuB7xDlntyNO
+         40G9E1XcpXJpeB1M4elFJSTJKVCgDLZe2hyu2X1Fq9ilDZHril/urDa2vn7TmSOKDoGQ
+         2KXg==
+X-Forwarded-Encrypted: i=1; AL+hErHuSmOvGzPik6R9c1bxaeXAETvaLTmnIn9cI+olhRHlj3nylywxkgCvCa+FHMCoQeF3RH8pRH6hGw1JWlY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF/++ek9Bns25YJaMod4sBh2hCnPl/JVDYEXe0BKq0nT/d6SdmR
+	ZV/n+ImZLru+BCLE0QBhHM8dfCULcGzmWxge4J+u8y3rop0HIP7uWgRPEc87+OsR5CdO9C0XJ6J
+	/gLqlANDAQ9BexzFLotetKMV70PhtAwfrPw==
+X-Received: from ilb13-n1.prod.google.com ([2002:a05:6e02:530d:10b0:555:2fa0:8426])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:308f:b0:4f9:6348:cd3b with SMTP id 5614622812f47-5899e4ba0a6mr2677637b6e.41.1797963872047;
+ Tue, 22 Dec 2026 10:24:32 -0800 (PST)
+Date: Tue, 22 Dec 2026 18:24:30 +0000
+In-Reply-To: <20261222023748.299461-1-zhugl3@xiaopeng.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,79 +78,30 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222203920195MJ2ppJRoruz7alq5KEmpj@zte.com.cn>
+Mime-Version: 1.0
+References: <20261214082235.52793-1-zhugl3@xiaopeng.com> <20261222023748.299461-1-zhugl3@xiaopeng.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261222182430.235525-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v3] efi/cper: bound the CXL protocol error dump by the
+ section length
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Guanglei Zhu <zhugl3@xiaopeng.com>, Liu Weibin <liuwb@xiaopeng.com>
+Cc: Ard Biesheuvel <ardb@kernel.org>, linux-efi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, guozh23@xiaopeng.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 22, 2026 at 08:39:20PM +0800, shao.mingyin@zte.com.cn wrote:
-> From: Shao Mingyin <shao.mingyin@zte.com.cn>
-> 
-> The description of try_verify_in_tasklet implies that small reads with
-> cached hashes are always verified in a bottom half. It also does not
-> make clear how the option relates to the path taken when verification
-> is deferred.
-> 
-> Update the description so the option is the subject of the sentence and
-> dm-verity only tries to verify data blocks inline at I/O completion or
-> in softirq context. Otherwise, the data blocks are verified on a
-> kworker, for example when an uncached hash block or a hash mismatch
-> requires sleeping. Avoid implying that needing to sleep is the only
-> condition for deferring verification or over-documenting implementation
-> details that may change.
-> 
-> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-> ---
-> Changes in v4:
-> - Refer to the kworker execution context instead of the target's
->   workqueue.
-> - Make the option the subject of the first sentence and say that
->   dm-verity tries inline or softirq verification.
-> - Replace the sleep-only fallback condition with a general fallback
->   statement and keep the examples without documenting implementation
->   details.
-> 
-> v3: https://lore.kernel.org/all/202612212207010903d2ABOnVkftzTuVXaOtFR@zte.com.cn/
-> v2: https://lore.kernel.org/all/20261221014744533dQdG6gfVp9dHi8fqFQM-y@zte.com.cn/
-> v1: https://lore.kernel.org/all/2026121618275562926dldI9YZxdvJ5Ovov1it@zte.com.cn/
-> 
-> Documentation only. Checked the described paths in
-> drivers/md/dm-verity-target.c on next-20261221 and rendered verity.rst
-> with rst2html --halt=warning.
-> 
-> OpenAI Codex helped check the review comments against the source,
-> revise the documentation and commit message, and run the checks.
-> 
->  Documentation/admin-guide/device-mapper/verity.rst | 13 ++++++++++---
->  1 file changed, 10 insertions(+), 3 deletions(-)
-> 
-> diff --git a/Documentation/admin-guide/device-mapper/verity.rst b/Documentation/admin-guide/device-mapper/verity.rst
-> index 9e9d4b8157c0..37a193d7b8c0 100644
-> --- a/Documentation/admin-guide/device-mapper/verity.rst
-> +++ b/Documentation/admin-guide/device-mapper/verity.rst
-> @@ -169,9 +169,16 @@ root_hash_sig_key_desc <key_description>
->      can no longer be turned off.
->  
->  try_verify_in_tasklet
-> -    If verity hashes are in cache and the IO size does not exceed the limit,
-> -    verify data blocks in bottom half instead of workqueue. This option can
-> -    reduce IO latency. The size limits can be configured via
-> +    For I/O within the size limit for its priority class, this option
-> +    causes dm-verity to try to verify data blocks inline at I/O completion
-> +    or in softirq context. This can reduce latency when the required
-> +    hash blocks are cached.
-> +
-> +    Otherwise, dm-verity verifies the data blocks on a kworker. For
-> +    example, it may need to read an uncached hash block or handle a
-> +    hash mismatch, possibly using FEC.
-> +
-> +    The size limits can be configured via
->      /sys/module/dm_verity/parameters/use_bh_bytes. The four parameters
->      correspond to limits for IOPRIO_CLASS_NONE, IOPRIO_CLASS_RT,
->      IOPRIO_CLASS_BE and IOPRIO_CLASS_IDLE in turn.
-> 
-> base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+Hey Guanglei and Weibin,
 
-Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+On Tue, 22 Dec 2026 10:37:48 +0800, Guanglei Zhu wrote:
+> From: Liu Weibin <liuwb@xiaopeng.com>
+>
+> cxl_cper_print_prot_err() dumps the DVSEC and the error log of a CXL
+> protocol error section, taking both sizes from the section itself:
 
-- Eric
+Thanks for updating v3 to cover the err_len bound, direct dvsec_len
+check, and memcpy() into cxl_ras. Everything looks solid now.
+
+Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
+
+Thanks,
+Priyank
