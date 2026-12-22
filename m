@@ -1,77 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797954177;
-	b=bLIdT4jYgIMps+33KZKGHxS6CaHYueyRvb93NufP/bo03D0I8tI63cxs6+ZqvrXH/lAo
-	 14tfEGlcNNEHCnA78Zwhf6B8uh1PXGiB17bkXnxJOvkAqDuS38w2sPjpsHdn3OK2ba0cR
-	 O5KHr1IZq41cCTHRtcteLUgeGTjjba+w//g00lCwvD2czi76x+XO7gB0TvWzZY/lPr8am
-	 8dHQew0MGCHo86lUpZGE0x7FflLxjnCnE89HvnGJHiZZuGbx8cEIgZMa4SsRDno40Vvpr
-	 chwsSmZP+tMxDtsgBkW+diIfKdJ6Sh84OHnz7kD19Anh6gKu+/wodBubG2bo6k2Na1g==
+	t=1797954203;
+	b=HHb7mJHwaqBuQxlSaN/B6TAnJYl5Zs34hTa60WKbjT7L12G9VQUV3tjFNuJRUmtMQXcE
+	 UW3CJ3LxLmGj8u36u61c0XPyc8IBU75IgkHRVxvZxwUuDUFEE9ioti9Yrz5rXfHaSa2nP
+	 mXGoumkjEdsOWO79+YLpN3XHFomcdDeR5cBMMPldmS0qIjWHLEZY7g+DNhZOK3+m7Z4Wl
+	 aG0MFawv4JOhS+kda65LOlYx1/u0hIvMcGFLhsrzx3tmahCG05Z7xcGn4j3YtvqufLGtY
+	 P1x4FDyapcntot2gDLhw9zrPtVKXju+4/1WBnynlQyGdSyp72QNb0S0nxw2B99nxp+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797954177;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=d3DuoFltnO5GeL9w+y8ORnB3ZN1q97AcUdJFBbI23Lc=;
-	b=g4X79DSEEk7emq/9FLii9p0xQw0yXjmUpxUtfmQSPSyNDmuLJyL5RYP11vJGvZ2i5tV/
-	 HgXS1v+uFzDjo9J9laqMmaDpNDV6rzdgRCPDNOEQbVAKMqwX1ICZ9yldmenMG71xEKmbz
-	 paRUutioTFaATFatvSUs9f+Dpw6JBIpCZGxVJFbQUjLlHv8jqgQNE4nDGEzWBtK/nefVF
-	 FKkZ91dK4TW6ALROP4SDQKbD0uTZTrYjeYhCOu84d1oBSNOmlhEdOc1t/KJU8p33pSk8O
-	 m7hOUqsBn0XkucJCfFKAbf/93v+sG/9mn1mQmzSk+eRm0KRj7zN8k8hT6lg+9cgNOjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797954203;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:From:To:Cc:References:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=MQimzlshVipFZdsvo/hwdP27IAFv6tTeuyCkJBLYXS0=;
+	b=Sa6JANf0Z/RZMTS++5P5V/6i8XGZ4B2CEYZwdf9Kw+dk7zZTv7xTi9kIbhm+EkNYxKz/
+	 XPNqDYT4Zrv2cqI1BCpTV+jI4xfYaC6TqVKv8iLMW9g8oPEbI1FAeV1U35G0NJFiZbF37
+	 G2KEzn5qfinj8yFMWZr0IwrmgCDxR7/NRG7RD0YgaR4ubMF6k6Lhbuzos6qm/vMLzw+Xw
+	 x0MU/HyoEU1rOcWFloVoYqZNbIGLwK5O6QG/Py2fAKP99cdKfGoHUHrb3LQ2WoGfl69tt
+	 c9uKzlH0K84pn0jq4yH8ACo0ZTLgML7EL3o6/0rJ8e+ney9rnokFoiAT7qF/U8KcNJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LLghWPll;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtWVgRpz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0406C606A31A;
-	Tue, 22 Dec 2026 15:42:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0406C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9267F606A31A;
+	Tue, 22 Dec 2026 15:43:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LLghWPll
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797954177; x=1829490177;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=d3DuoFltnO5GeL9w+y8ORnB3ZN1q97AcUdJFBbI23Lc=;
-  b=LLghWPlloWMltpDZgknp8mJS04rY+TF0aWi/wL7r3jfMYgTiGvU3I2s1
-   0oQ26hjs30AY2CD0bmQlkxZ08oAOZvCnIRU81Cfb6opIzQrKjmLOmH225
-   7CEW3RwAoz1qyOcggWXRWynryQrsnuXFMOq3A2qY5VshQ7ABXmpBrl8qu
-   7khiieYoi3HSltJzOiag3eOEc+Wkpr3D/K3qFkgK6yTCVu/gYAoJp6Mq9
-   DCU6Vc90xDLfRcleYqq1ltf5nVUxiik8nwduIeEwrLCtBwuwqkfSwGLWV
-   qvdCtS4+maKazZe+1sZUCSaLn6FQfKuqANF/PsE9WrVNI77m7CBAkq8oq
-   A==;
-X-CSE-ConnectionGUID: vS3UZ+P3SVK/Fe3K79Uplg==
-X-CSE-MsgGUID: t6T7F04YS56Au5QUE2dFfQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7036711"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="7036711"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 07:42:57 -0800
-X-CSE-ConnectionGUID: 9L0deYhyS3qqiJV01Hr9oA==
-X-CSE-MsgGUID: MOA8MJe1R9Gj3SNufyHS5A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="18848857"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.252])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 07:42:53 -0800
-Date: Tue, 22 Dec 2026 17:42:51 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: luob87709@gmail.com
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>, Nuno Sa <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] iio: buffer: protect iio_buffer_flush_hwfifo() with
- info_exist_lock
-Message-ID: <ayqae2076puN6E8q@ashevche-desk.local>
-References: <20261222111101.389-1-luob87709@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtWVgRpz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 289811F000D9;
+	Tue, 22 Dec 2026 15:43:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797954203;
+	bh=MQimzlshVipFZdsvo/hwdP27IAFv6tTeuyCkJBLYXS0=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=EtWVgRpzeyHnok/kf+Y3DKd4sszC+Rg0hdLr5BSFjJNUdmMofUcQLaesoI2arzz3e
+	 +dl28EQc7o2hLZPl5Ta5trsDKHMG/9MH7ii9AbPmYk8O5y7SV1+bukcxcdC4VaG+zR
+	 ITUyj1AQ+ytXGDCJBadQF78moYv/PwIGGXon+AtSiCVgEWBKldkDWs1c2B3PzK4xu8
+	 UdUpUiBmxeQ9GWq8zIkqcST60GC+FeZUm4cLzum1vs1jZ/MSxZT7sBGMkWh7G9pIoQ
+	 fbb7Sgnx+INyih51A0fpCSbj53wAMCk3OECYG3G/sbQVuvr2f7S2CRSWXaN3AZImJ7
+	 6xjd4wWMWSDhg==
+Message-ID: <6c822e96-8878-4918-bc58-293f805022b4@kernel.org>
+Date: Tue, 22 Dec 2026 16:43:20 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,55 +51,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222111101.389-1-luob87709@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net v2] mptcp: use refcount_inc_not_zero_acquire() in
+ token lookups
+Content-Language: fr
+From: Matthieu Baerts <matttbe@kernel.org>
+To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ mptcp@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <179782946960.3834726.12831301698194498475@otcaix.iscas.ac.cn>
+ <179790806013.1290947.14951420235894334852@otcaix.iscas.ac.cn>
+ <eacd0723-6b46-46e6-9395-f3165ee13bb3@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <eacd0723-6b46-46e6-9395-f3165ee13bb3@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 22, 2026 at 07:11:01PM +0800, Bin Luo via B4 Relay wrote:
-> 
-> iio_device_unregister() disables all buffers and sets indio_dev->info to
-> NULL under iio_dev_opaque->info_exist_lock so that open file descriptors
-> cannot invoke driver callbacks after device removal.
-> 
-> However, iio_buffer_read() calls iio_buffer_ready() ->
-> iio_buffer_flush_hwfifo() without holding info_exist_lock. Even though
-> iio_buffer_ready() performs a lockless check on indio_dev->info and
-> iio_buffer_is_active(buf), a concurrent iio_device_unregister() can clear
-> indio_dev->info right before iio_buffer_flush_hwfifo() dereferences
-> indio_dev->info->hwfifo_flush_to_buffer:
-> 
->   KASAN: null-ptr-deref in range [0x00000000000000a0-0x00000000000000a7]
->   RIP: 0010:iio_buffer_ready+0x1e2/0x2b0
->   Call Trace:
->    iio_buffer_read+0x2ec/0x6c0
->    vfs_read+0x16e/0xb70
->    ksys_read+0xf4/0x1c0
-> 
-> For drivers that implement .hwfifo_flush_to_buffer, the same race also
-> allows the callback to run concurrently with buffer disable or after
-> iio_device_unregister() has returned and driver teardown has proceeded.
-> 
-> Serialize iio_buffer_flush_hwfifo() with info_exist_lock, checking that
-> indio_dev->info and its hwfifo_flush_to_buffer callback are still present
-> and that the buffer is still active under the lock.
-> 
-> iio_buffer_flush_hwfifo() is only reached from iio_buffer_read() in process
-> context with no locks held (iio_buffer_poll() passes to_flush = 0 and never
-> calls it), and driver hwfifo_flush_to_buffer callbacks only take
-> driver-private locks already nested under info_exist_lock.
 
-Write message yourself, use AI only for the translations and may be fixing
-style mistakes.
+On 22/12/2026 16:40, Matthieu Baerts wrote:
+> On 22/12/2026 03:54, Yang Wang wrote:
+>> mptcp_token_get_sock() and mptcp_token_iter_next() call
+>> refcount_inc_not_zero() and immediately inspect socket fields such as
+>> msk->token and sock_net(sk). Using refcount_inc_not_zero_acquire()
+>> expresses the required acquire ordering before reading those fields.
+> 
+> Thank you for this fix, it looks good to me:
+> 
+> Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+> 
+> 
+> @net maintainers: this can be directly applied in net (or net-next, it
+> doesn't look urgent to me).
+> 
+> 
+> @Yang: note that this fix has already been shared before, see:
+> 
+> https://lore.kernel.org/tencent_BB8DA72524E32FD374B8B2950B247B62E207@qq.com
+> 
+> So it would have been good to add at least:
+> 
+> Reported-by: Hang Nan <2122295973@qq.com>
+> 
+> (Maybe the net maintainers can add it?)
+> 
+> 
+> While at it, next time:
+> 
+> - Wait at least 24h before submissions, and ideally wait for Netdev
+>   Sashiko review before sending a new version.
+> 
+> - Cc all the maintainers, see ./scripts/get_maintainer.pl or use 'b4'
+>   with "b4 prep --auto-to-cc".
 
-...
+ - And create a new email thread when sending a new version. IOW, read
+   those:
 
-Also have you checked if any similar fixes have been already sent to
-the mailing list earlier?
+     https://docs.kernel.org/process/maintainer-netdev.html
 
+     https://docs.kernel.org/process/submitting-patches.html
+
+Cheers,
+Matt
 -- 
-With Best Regards,
-Andy Shevchenko
-
+Sponsored by the NGI0 Core fund.
 
