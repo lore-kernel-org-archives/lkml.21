@@ -1,78 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
 	t=1797954874;
-	b=12r+USrtYEG38YPJVhlC1uWuto4hQ4rQ4Bt21LIVf2uzvFT1nf2R8ctT7RwzVbYR7QKe
-	 vmM41q7EaedlrTeGORVxps4z7UBQ64ZHy4rCQ3p9euLxKOYrAxzff2qgW5jRVlzSHKF9K
-	 0DOTTyYfofAyZnwRFFcBBBzL4b2n47fGQn2ZAL2TgOFNYNbeCn1EpgwFNamu+YS+iwa1C
-	 2XdK1M/afkKxCej4gqEpOsPaMJS8n7bSwz/JYioTjufbMaSLbqmaRIMZFtBx77bkeA7dY
-	 xBUnrdlkhfjI3R2hkC4A8GagQOXvSpNM6K67n1LHVVT1qFBL4DkkOeuev1HAQJBXHFw==
+	b=ylN2I0/TwOfysIP2j5iQNLwY0j940k74Etpp93OKLnRgx8qw+plgs705S/WJNVKHjKGb
+	 Zm6IS9ldkleuZ/e97DvmOeusPY9YryBO+LG12gGMd5Gwzn4fC4AzhsWO812m2C1MDqPc9
+	 ERIx3OyHgodCDk9S7sp85swf1MDoGvMWDTagaGZQjjd9TcT+aIgYissZxuvDEpUnxpeIt
+	 A0WG7/LLZME2CI7iyGvdiUZyt3uYIULYbBZJVsWJ3YTEKAgeHrYx7s6rxEueD6gf23WW9
+	 YsEoDCorPqzcTtPW5YlWR5jCXmIWxImhPr3FLEVrXtufrT4pNUbczhQ7K7Yjus6D0Ew==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797954874;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=X62+8Q9jek6M0EjlQO9kKK4I688uGA8PqbvmDFww7F0=;
-	b=IWy11h+9bzuQ5uwyCBHwLI6MRNiyFvGdYbmjndTlGV4e+JJXcCHipNWygj4Q2iDxDMVd
-	 +tTuFe3xi1dZCbBqBMLwjC2t9DGH4Ehb6WPAh61GV8xEwFwAwCWtq8KL+byojBqIQLmI5
-	 D8KTDPuyDVWbYGHQqDV+le/BBV4UDgFi+gltOqnJRVtbqTZeZraGFg6hQX+l/irOoHZ8G
-	 Lz0VjwSl9JbcaKtc7ItVc29CvsKWhygLM1eZTCHMUUmX2HzJTBazqhb2ppgu20LSSJpbb
-	 8ew3ysJblnAz4wDP4v7sNmVG9p2l/F1nlYzbXln0hwWYRiAZGdXEh3D+3lCANgeCU6w==
+	bh=MbtBXyjCJ9HeFf0xcy1DmMjwFUt1YGWu7OXyKrcJDxA=;
+	b=WFfywzTGMKfj70AdxnLJXesOcLIQ+PoyrBoayHMM7Vb9g2y+rztPYgtrOGoBi7IQn+4x
+	 dyttqHsSM+txwnvqcRNKy2bfsyguN94dTtcxWhw9NnsUmKQmoVUx6ptobwO2csZkM0pfX
+	 Ekw3cjnH+GaqG8PPoqO2DV9Ka6eT7EVfqEpdwm+kKg+FET5zhF6xJQMa+NI/QBh+y8eQD
+	 lZ9DGTbgMELM9LM5iFGDYjmsLWt2CIakPZvHH0qhiA/mFdOqgTzTRxsKhJ3yd4Z3gWUqd
+	 V8aBFwAGSqKRQGuEgfIJAgYno1qNYgTvTZlt9HbP+cgxS1dLBLi2Dz1J7wHWUe/5Ayg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CktqInjm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fBqIFrML;
+	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2547F606A31A;
-	Tue, 22 Dec 2026 15:54:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCEA606A33B;
+	Tue, 22 Dec 2026 15:54:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CktqInjm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fBqIFrML
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797954873;
-	b=nGPZD8040S76oviB90c/7xDO9T/1p8zQcrDFASBSRn5ps1boyuHHCv6h74+7LLAFpY7c
-	 QKjCpTCm2z+soBOChJC8z2UI98sQs3Bm/cyIaXP10RDO9JimeCFHVdJDVgOv3i6RU8f8Z
-	 0a1sa0vKcrmn+fYr+G46dZpGND1jb6mCjiH9n9g0eOKIf4R6Z/NvOm36pvgqfTwLy+AGq
-	 qJdEpM+mauCqaQ1kYAmPMDmoy2xJQKlWmC2pPJ133b/Rqnsiban9WBGEM9hjX+F4V9jXb
-	 VWSTxN4BYSmDxjKXu0pC/AggCByTAna9BYd4WXQozpFngspEaLW42fcxpzJBf8TueOg==
+	t=1797954874;
+	b=y4Cx8LW8zllet9IO1PPJRUxRPxIUWlUi3nCM0jomohsFmJqog3OWNwb8b8y/NBXGo3SX
+	 NSuv9YLSKRyWJq91oeMEndO7dLEHg3mDiVRxS2jt+P3W3kwT7z5TybP1YmZDpakflJVN6
+	 U/0Ke7+K9YJ/7HO1xBGdjoBszMPQ0siuvHxAtp6MBHX8QjjFuxGpsqgDutV1vY/9LFlvv
+	 3vr5p0rhKu50X55O9/PbPU4bS7tdIphJ7HEi/XJiej7okFtFrKLw/G9TdK0rCMtpHn2oQ
+	 1QmcyhKXNGHPRD2JMF8vp/lbpbT7jHDNQivCrOVqeivZLrxEeLT0H196l3+aPWwbHHg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797954873;
+	c=relaxed/relaxed; t=1797954874;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=X62+8Q9jek6M0EjlQO9kKK4I688uGA8PqbvmDFww7F0=;
-	b=GAUXIrGs0mBSLsW97e6fMc5/d4dBH/FzDpQg0OQVRlqttWo6IZmOlzNxhw4Ocb7xYgBY
-	 ITNjDufOEZj5OAqk/vKnuSSbFtL1xXRKM4Fs94EtDk8xCaiXlVIK/u1eDL9BDknP/Ps4M
-	 BtsQqjxpDzgqwbNIdbT1tO4jr+rDuvagLOLtdKMnZUg1+4nrQP3x4wM8OvdY6TnAFfmzW
-	 BcEHiPLIxS1IM0aGB68qnfjkGS28K9/diseynneKwBXZlsrEPcY4hKSxDYjZtfQfuhVcO
-	 oNrUVyQWmQjj4Vlz9u9q1HXX0XAciKGMpO69IvqhHCxhVyAbGmjP+PAF4scbjvhNNNw==
+	bh=MbtBXyjCJ9HeFf0xcy1DmMjwFUt1YGWu7OXyKrcJDxA=;
+	b=Nrh7LbdToxs/ZS8iQ2B+nw1kd7G81AQd+3H9bnR4sb69bBRJ3wlVnCg2QURfVWxN+ygx
+	 QugH5Hsqhez+afOQ0HaH6MrTYWe0t7eJW5GXv3xXKY4thTZRvVG20pTKzc5/NU/McgqsW
+	 KQ887dZJ2/guizsMNMDcx8WBjRZg7kkoS+WXEt9QsmC3jPYNu/hGe43yOhHUE5rHCcRun
+	 Kx6sxoSZHh0nhkJV5UwEexYNyolVi/EA4DLlF/h+4KheIN7R9q6x4h1JzErIibwLloSFD
+	 NIMu8poE0Z/2Ii44deE7Pe7zoUxKsxitfPoymAmGFcDbkMxgvrWhF7mov8CRbbiD3sw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 500F81F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8668F1F000DB;
 	Tue, 22 Dec 2026 15:54:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797954873;
-	bh=X62+8Q9jek6M0EjlQO9kKK4I688uGA8PqbvmDFww7F0=;
+	s=k20260515; t=1797954874;
+	bh=MbtBXyjCJ9HeFf0xcy1DmMjwFUt1YGWu7OXyKrcJDxA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CktqInjmw36M8ShnVoLJqEd06d3LR72Co+qtcsEaFVYDa0DNYYvClpQRIsTkFbjr6
-	 idduPDt/wYYLygb2iJxJjKD6+mfoH/Piz11RDao2yALNfvPBfp+ML7TBPCcQ9icPiG
-	 j9rDoBerD+jRsOW+RPEFlUMWtR/hxbwlcngMhOeo0ngde9wBlgygxDEptp225dPVXW
-	 KT45pHHf4KeREDfRjHc2/kM1rqh+VWaLcdqZwQziYWehHA1bO9kbdgsUyCLzP8lb0d
-	 Eo86O58ODP0mPfmJ8AWl3JbHPzdH62c4tTK6gw41auiSMfVP7rCHzl92JIfIdkQhR7
-	 asD1JjxIbqOeA==
+	b=fBqIFrMLqrBZk+uoHBdJF38y0Na5O+RUpnw/T4T3DLFRsgLdAk8lyRQ5JR0B94ZKl
+	 3N4ddOpNTK/OHLbg6apKUfNthRGjFMU/qeIah7pVTUG0OkdsAHV2VvyV7R+3xh4/N+
+	 t0Z1rycjVPs/kmV8MfzlsxhHFI0lkZWPMngxVWyJWZtKKEobNa3B39ERgOeVGJfFID
+	 hwlgOQTJHd0hO2wen9KWeju5HLfIGMSI1wb49TmnnmrVBLaLuictOgTkPkarhAXGwF
+	 o7knpDhHOSdR2WQ8t1rxw/DNt2tPJrdtufcWBjdE8wuuhRGlAF8w/tEpZmr7YCqin7
+	 VVoYw9q9pGcng==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CF9F95685B;
-	Tue, 22 Dec 2026 15:54:32 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 124A75686E;
+	Tue, 22 Dec 2026 15:54:33 +0000 (UTC)
 From: Liu Changjie via B4 Relay <devnull+liuchangjie1228.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 23:54:27 +0800
-Subject: [PATCH 1/3] dt-bindings: vendor-prefixes: Add Tronlong
+Date: Tue, 22 Dec 2026 23:54:28 +0800
+Subject: [PATCH 2/3] dt-bindings: arm: rockchip: Add Tronlong
+ TL3506-MiniEVM
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-b4-tl3506-minievm-v1-1-c48bdb63d136@gmail.com>
+Message-Id: <20261222-b4-tl3506-minievm-v1-2-c48bdb63d136@gmail.com>
 References: <20261222-b4-tl3506-minievm-v1-0-c48bdb63d136@gmail.com>
 In-Reply-To: <20261222-b4-tl3506-minievm-v1-0-c48bdb63d136@gmail.com>
 To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
@@ -93,11 +94,11 @@ Cc: Jonas Karlman <jonas@kwiboo.se>, linux-rockchip@lists.infradead.org,
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797954870; l=895;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797954870; l=1114;
  i=liuchangjie1228@gmail.com; s=20261130; h=from:subject:message-id;
- bh=IQOhMkEQKIGLkhzGKPRX3sluJjcNeprgrZsJSNTG7iE=;
- b=a+OrAIwgwVbLEszcB5of0IuDmCeVjvq02wBta7xNrmqoKxX0MpXs1XfH0YaXc60Yo1d0oqGP6
- s/rJjW24LV6AB7fFqkwZlRuU5k8omy6Ys0bCrtbH7IzOE6D19aKpWue
+ bh=V38WwMLaxBtO2J4uehhoTr3ERRcN+LUYu4qP+ilTl68=;
+ b=fXg1ENkbic21+GU6JUr0q4AMCY+X+2wRPaJ9d49dZcUXow9y4NHkQXD92MnYNhFpMLlhqyGjG
+ 8ksZI2d5ZI1Dhc6qf51zmzKEemgR3HElewjml90i7fJeit1yl3IONlM
 X-Developer-Key: i=liuchangjie1228@gmail.com; a=ed25519;
  pk=i6BFrdiJNG0UOwuAiyXtF9ecxYEuqwWBjlQd1+CLrx4=
 X-Endpoint-Received: by B4 Relay for liuchangjie1228@gmail.com/20261130
@@ -108,27 +109,34 @@ Content-Transfer-Encoding: 7bit
 
 From: Liu Changjie <liuchangjie1228@gmail.com>
 
-Add a prefix for Guangzhou Tronlong Electronic Technology Co., Ltd.,
-a manufacturer of embedded modules and evaluation boards.
+Document the compatible for the Tronlong TL3506-MiniEVM with SPI NAND.
 
+The SPI NAND module routes SDMMC to the microSD slot on the carrier.
+The eMMC variant lacks this interface and would need a separate
+compatible.
+
+Link: https://www.tronlong.com/productinfo173.html
 Signed-off-by: Liu Changjie <liuchangjie1228@gmail.com>
 ---
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index 3dbc42c2a..b939d50da 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -1813,6 +1813,8 @@ patternProperties:
-     description: Traverse Technologies Australia Pty Ltd
-   "^tronfy,.*":
-     description: Tronfy
-+  "^tronlong,.*":
-+    description: Guangzhou Tronlong Electronic Technology Co., Ltd.
-   "^tronsmart,.*":
-     description: Tronsmart
-   "^truly,.*":
+diff --git a/Documentation/devicetree/bindings/arm/rockchip.yaml b/Documentation/devicetree/bindings/arm/rockchip.yaml
+index a9f196c26..6c3ebb377 100644
+--- a/Documentation/devicetree/bindings/arm/rockchip.yaml
++++ b/Documentation/devicetree/bindings/arm/rockchip.yaml
+@@ -1411,6 +1411,11 @@ properties:
+           - const: tsd,rk3588-tiger
+           - const: rockchip,rk3588
+ 
++      - description: Tronlong TL3506-MiniEVM with SPI NAND
++        items:
++          - const: tronlong,tl3506-minievm
++          - const: rockchip,rk3506
++
+       - description: Tronsmart Orion R68 Meta
+         items:
+           - const: tronsmart,orion-r68-meta
 
 -- 
 2.98.0
