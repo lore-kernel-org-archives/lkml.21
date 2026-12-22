@@ -1,54 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797929722;
-	b=xaJoHf1Iv3gAKqxM/K07UaMDjcacPsnRnl94wumA5G7TJLIl8fBNCH1e2wDRsYJO/cdu
-	 4j8yZYMNtos4RJ6taz2i4CMRfRot6O/T5gSRvJmXWdcZg7vq3lUbV2MfGHNVHLwE0+l38
-	 CrgYFwg40XseKMof449VcULsGt2iRikfD6lkAbbeKfDH8/sVye8YdtxbH9SpsCJTxoRy7
-	 rT8Hd9BXJZ4rih+4+mNR+/Qztm/7yu4ADk5QDuNt7zpYuwHpg+5cozOGmn3BVw1f5ftrp
-	 KMUCuCBKmARncli0vLguui9kygDeV6jrxVSr75E18Vooct4lU8GdH1XJq8ZBmWSGrqg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797929722;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ig5sEc0g0EhVgdV1d8TcN+igdhHHy8yslyBrhzSztbU=;
-	b=MhX37aDEjMybLj0qYoWAYrG57n6vGFIDfF3j3WER3g3wnGyLO9FeCGSUPvyVjl+W8NYK
-	 GMv42tqnWXuvOzAjYny348LDGet4HZe8VaZgrISAgm2Aaj1xwc8nIFEUQOok859BkyL06
-	 Bylz1P4SiGucyMcxOr3B3NzB71KxlSOaMj+8pQrPCNikDZ5Ba/eoPph6QEDFshm5bQqKg
-	 5buM/q8Wh726jfa4UjkFibLxWG6LvLED5yf/+K1wY/e26g9ph0ArU/MHvhy0+V1tUNOhf
-	 SUxWC1CGmv6iuLBxvskuMj82EcDwrOcX6lm/5i1A+DIv209fgz74z7FtIsZbvCkiNpA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="H/jB4czQ";
-	arc=none smtp.remote-ip=91.218.175.14
-Received: from mta0.migadu.com (out-14.mta0.migadu.com [91.218.175.14])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797929744;
+	b=L1QoxcBr1C9EpCiomx8sE1di3nvMvSoJwB1ovAeps/VI39sjJLdKquZDTRtn/JPwKjXk
+	 0sTK74qrdV9DIsNFDdZLRrtY7iQU3z6SQGUbBzbrBVlZeApuSBZIX5h1XRhjE696j/U3c
+	 Ts6KR8wGC+ga+h6XO1V1TZrbZbkbLqQGW+R4jMn1bGEVtiKEehO4e0tO4su3cSv4f1cPK
+	 C8/wHwsYLKuDn2GMNX3LTluoMaSxJRBHdY0U3kQ/2u7kLCh9FpULwiENfPX4G85BXl5CD
+	 ktdrmSP5JJHDP8AXKutw/XE8mrg2mfEypv3MCL+LFR5zGEgto7+HqeOmlcC66YROGWw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797929744;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=a/WE4wbDAaFXiZD/bLWOi1aHvdERYTHNJCdbGca278U=;
+	b=uCGwW6BpVm4J4mNe9dMFEd5Dr5xT5NOUYRlqS5FUI4UFLbVDxOiDpO/VqwjyuYZw4JUV
+	 5UcEjV8+/4Iff1CJhvAmMpCsg08N2KBF8ICbGhEFZXHXgyjZVrI/KPDHuxfwY8CwM3eru
+	 8/LSJJ1Oe5u0QBS98DSnzdUaMx/AQfkORmdeYfliBfMG97NH2GARszSRWcuMVIb2PvgBG
+	 QZNgT6AJtIleIQfUKHgWu7YJnv+k1/9F+0qLQV9d2kWPX34XXINFiij9V3g1fEtALG+Jo
+	 QAm/EUlbyPWLzv0L0GEmVn4ZC8ZK7TSkZh+wmB8XZiyqqxtNVbta1lELd03rNT94Y+g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqhJOiG9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB30E606A31A;
+	Tue, 22 Dec 2026 08:55:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqhJOiG9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797929744;
+	b=HcvsaWhlqbowaKl/GjbpAPtivZ4EwWdhf3IITR3bVN7dniHoXxBEy8w5XaRTEfz+yK5m
+	 ooQusCmR6TGobw3My3jOdkuc2beqwHTpNA64IBUq1QVYitEsSo8ZDgc7/7qEvEE6daItk
+	 Z6ryVxuxVYpu3cTOPSDyvA7Clf4BF0+O4n1gGzb7PzvrXT7YO3XyG/PD5QbOB95cIvcGS
+	 1gvE359bfrbE415brSi5zw/ODfbR51ALwpDnK8D9HWTwTlSP9SUU94eMR4CNWGhdREvle
+	 q2/fR9nBzCPyG9oR3gbhgApm84DfF/kMbe+ZUm0+boPGpJmSJLt/1fIrZIxhHUFz7Hw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797929744;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=a/WE4wbDAaFXiZD/bLWOi1aHvdERYTHNJCdbGca278U=;
+	b=LswlQbjv7SYLPc0/c4EZVg2R2HJUHI92AnB1r941cPOY/Kx+89EcxAKdBpFxGc5oa4dP
+	 TMMhcB9LiqK2Ix1pBwC4W5FoxdwSqTXwCXVHUlyLGTIVqgHzoxRUrRbmXH8UQc6yutwx1
+	 hI+CZwVSeZ7dYAOjDLB7ZXd5txgrmufWMcctm8/GLYEzzun9ThSKyhbvWQNmfirzKGhMy
+	 7Y9tMe9xcW0yQbXfabfRNYW7mtvZ1mGvE+Ov9No5crFTGbkx+ykMaT0AM3BnV6m22gsvQ
+	 y33nnW12bk+R/D8aUZnwrhEV5kdZoZnEkI40WqlWv2L7AC0n1ib/DTDS34U/BEZ0M2Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E925606A334
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:55:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E925606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=H/jB4czQ
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=+k2TeY09NGpuauTd3dDOj6SwHsj9qa6KFw6Qq5B8O6s=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797929719; v=1; x=1798534519;
- b=H/jB4czQ+aLRCfblPR7uG/niQJtSDwhr2RgiUSCZpjRVVaM6IuVbqBGcQ2pPbmHRxPlrPsZ7
- ChrA4Lb6ngJQpsEmoJNiaSLFTtZ+GXBJUrGjgRkBdr5KEAsRkiNlVpcvnYW+v2VPkTsyXr09lgZ
- 9hs0a22MPYbSQ4T91jDEjzLY=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f40ea4b5b7cb7ed2;
-	Tue, 22 Dec 2026 08:55:14 +0000
-X-Mizu-Trace-ID: f40ea4b5b7cb7ed2
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <49c32a27-5bc5-4ec3-af9e-3aaf9eb71f0b@linux.dev>
-Date: Tue, 22 Dec 2026 16:55:02 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id E6E961F000D9;
+	Tue, 22 Dec 2026 08:55:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797929744;
+	bh=a/WE4wbDAaFXiZD/bLWOi1aHvdERYTHNJCdbGca278U=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=TqhJOiG9zaWm4ahBQ7VpnpRVXWUOFxfDye6l6/kjl4PUXN4kFZ/S0Rmep+OqXRDgh
+	 NKlJuD2u5CCfseNMbvrXV142unQJojZ0E909ZQmy8mthqGsnu7znfwEyBIVkhfhfBo
+	 N4HTam+BhQ+Z3pxrr1FGIvRDTOrr45EGj7R/bSXJkmQ88oWc+wBPKna2vu2aw86r48
+	 bwIyAl3I6Vbo9Z/Jx9bUhIKM6chhv6mrW72VF92Y3D6nZxAOp07A6vrZEvtdzBaGsU
+	 Oiwp9MAMoEL7CFG2y0JWaTyONdpbbYOmjPOAr0jj9W2L7D/vFZFkRi3FgrNNjnHY5i
+	 Cvba2vlCGFn4Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 48B9E566C5;
+	Tue, 22 Dec 2026 08:55:43 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Neill Kapron <nkapron@google.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH] usb: gadget: f_printer: fix cdev lifetime and rebind
+ use-after-free
+Date: Tue, 22 Dec 2026 16:55:38 +0800
+Message-ID: <20261222085538.494-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,171 +90,234 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: hongfu.li@linux.dev, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
- John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>,
- "Gregory Price (Meta)" <gourry@gourry.net>, Dave Airlie
- <airlied@redhat.com>, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- iommu@lists.linux.dev, linux-mm@kvack.org, kexec@lists.infradead.org,
- linux-kernel@vger.kernel.org, Hongfu Li <lihongfu@kylinos.cn>,
- Luca Boccassi <luca.boccassi@gmail.com>, jackyli@google.com
-Subject: Re: [PATCH 0/3] iommufd: charge memfd folios to the mapping owner's
- cgroups
-To: Ackerley Tng <ackerleytng@google.com>, Mike Rapoport <rppt@kernel.org>,
- "David Hildenbrand (Arm)" <david@kernel.org>
-References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
- <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
- <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
- <31673a10-a223-40c4-8800-fa4ffaca0741@kernel.org>
- <ayPy3eSzEWcAfZCw@kernel.org>
- <CAEvNRgF_rv2-bd2fQK7a+UP+fp60tqCOHFP=9E+KvkdKwD4wqQ@mail.gmail.com>
-From: Hongfu Li <hongfu.li@linux.dev>
-In-Reply-To: <CAEvNRgF_rv2-bd2fQK7a+UP+fp60tqCOHFP=9E+KvkdKwD4wqQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797929738; l=7927;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=bba/VRWyvOchMbXAMkzm0aH1KrDWLnpFypKXAKtmtnw=;
+ b=adySGFBUcj9Bku9KNbn08ftLWrCbdIFSMyDlBS2nm/RVIy+r2bLSKolmeUlZNOf0di1O5D9Ua
+ 6/2pCjMD/m7Bm56TS6gnNjYJZC7dgy2Eh0aXDkeizOk+igE1GP3n7g8
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
+From: Bin Luo <luob87709@gmail.com>
 
-在 12/18/26 00:12, Ackerley Tng 写道:
-> Mike Rapoport <rppt@kernel.org> writes:
->
->> On Thu, Dec 17, 2026 at 10:33:28AM +0100, David Hildenbrand (Arm) wrote:
->>> On 12/17/26 09:36, Hongfu Li wrote:
->>>> 在 12/17/26 16:05, David Hildenbrand (Arm) 写道:
->>>>> On 12/15/26 11:29, Hongfu Li wrote:
->>>>>> A memfd mapped with IOMMU_IOAS_MAP_FILE remains unpopulated when its
->>>>>> IOAS has no iommu_domain attached. An IOAS that only serves emulated-IOMMU
->>>>>> devices, such as an mdev, has no such domain, so the first access can come
->>>>>> from a kernel thread instead, for example vfio_dma_rw() in the i915 GVT-g
->>>>>> worker.
->>>>>>
->>>>>> memfd_alloc_folio() then allocates the missing folios, and the hugetlb
->>>>>> reservation and folio charges resolve their target cgroups from
->>>>>> current->mm. For a kernel thread current->mm is NULL, so the memcg charge
->>>>>> lands in root_mem_cgroup and the hugetlb cgroup charge in the worker's own
->>>>>> hugetlb cgroup (usually root), instead of the mapping owner's cgroups. A
->>>>>> process confined to a hugetlb or memory cgroup can then bypass
->>>>>> hugetlb.<size>.rsvd.max, hugetlb.<size>.max and memory.max.
->>>>>>
->>>>>> The series makes the folio charges use the mm that owns the mapping:
->>>>> Is that only a hugetlb problem or also an ordinary memfd->shmem problem?
->>>> It is also an ordinary shmem memfd problem. Patch 1 handles the hugetlb
->>>> case, and patch 2 handles the shmem memfd case.
->>> Ah, I missed that piece, thanks.
->>>
->>>>> Charging to the owner is just like what we do during ordinary GUP, right?
->>>> Yes, charging to the owner is what ordinary GUP/faults do: when a
->>>> fault or GUP faults in a page for an mm, the charge is resolved from that
->>>> mm (vma->vm_mm / mm->owner), not from the task that triggers it.
->>>>
->>>> The memfd folios are populated without going through a VMA fault, so the
->>>> series uses the mapping owner's mm recorded in iopt_pages->source_mm:
->>>> patch 1 passes it down for the hugetlb charge, and patch 2 sets the active
->>>> memcg to the memcg of its owner for the shmem charge.
->>> Ok, so the general idea of not charging the caller makes sense to me.
->>>
->>> ... but passing in an MM to memfd_pin_folios for charging purposes? That looks a
->>> bit odd to me. Why not pass in a memcg?
->>>
->>> But I also wonder: shouldn't we have a different mechanism to set/remember who
->>> the memcg of a memfd is?
->> It gets even more interested if memfd is sent with SCM_RIGHTS. The memcg
->> charge remains behind which is an issue for systemd's fdstore AFAIU.
->> Adding Luca as well.
->>
-> +1 Google does have this issue too, in the context of guest_memfd (or
-> guest memory in general).
->
->>> I have the faint recollection that this was raised before by Ackerley regarding
->>> guest_memfd. Let me CC him if he remembers what I have in mind.
->>>
-> Yes, thanks for reaching out! Jacky and I raised a subset of this
-> issue.
->
-> == How we had this issue with guest_memfd
->
-> * guest_memfd is used for guest (VM) memory
-> * We want allocations to be charged to the guest's memcg instead of the
->    VMM's memcg
-> * We initially did the allocations in thread configured with the guest
->    memcg, only to find that it still gets charged to the thread group
->    leader's memcg (in our case the VMM's memcg)
-> * Why: all threads share the same mm, filemap_get_folio() charges
->    current->mm's memcg, which is the VMM's memcg
->
-> == Why I think this issue exists
->
-> I agree with David, I think memfd_pin_folios()'s oddness begins with
-> mem_cgroup_charge(), which accepts mm instead of the memcg directly.
->
-> This nudges callers to make allocations in the entire thread group to go
-> to the thread leader's memcg. filemap_get_folio() also got nudged to do
-> charge to the thread leader's memcg. guest_memfd uses
-> filemap_get_folio() so gmem also charges the thread leader's memcg.
->
-> set_active_memcg() could be a workaround but that seems awkward.
-> (Looking at get_mem_cgroup_from_mm(), maybe the part that considers the
-> active memcg should be refactored out of get_mem_cgroup_from_mm().)
->
-> For shmem, is charging the thread leader and ignoring the configured
-> memcg a bug or feature? Now that shmem has already been charging the
-> thread leader, is changing that okay or is it a userspace breaking
-> change?
->
-> == Sending fds is a problem for us too
->
-> We have exactly the issue wrt sent fds that Mike raised. Continuing the
-> scenario from above, we always want the guest to be charged for the
-> allocations even if the other process (a little like virtio-vsock),
-> touches the memory first.
->
-> I think for IOMMU_IOAS_MAP_FILE it is a bit more obvious that the file
-> being mapped by IOMMU_IOAS_MAP_FILE doesn't really belong to the
-> mapper. When the fd is sent, it isn't that clear to the kernel who the
-> owner is.
->
-> == Fixing this...
->
-> I would prefer all fds (memfd, tmpfs, HugeTLB, guest_memfd, etc), to
-> have the same way to handle this charging.
->
-> Jacky (IIRC) had the idea of storing the memcg at fd creation time.
->
-> When this was discussed at the guest_memfd biweekly, David raised the
-> issue that if we were to track the memcg, there will be extra complexity
-> since coming from memcg offlining.
+struct printer_dev embeds struct cdev printer_cdev directly and manages its
+lifetime via an independent dev->kref that is dropped in printer_close()
+(f_op->release) and gprinter_free().
 
-Hi Ackerley,
+This violates two VFS/cdev lifetime invariants and causes deterministic
+use-after-free bugs:
 
-Thanks for the detailed explanation.
+1. Close after gadget removal (slab-use-after-free in cdev_put()):
+   When userspace holds /dev/g_printerN open while the gadget is unbound
+   and removed, gprinter_free() drops dev->kref from 2 to 1. On the final
+   close(fd), __fput() invokes printer_close() first, which drops
+   dev->kref to 0 and calls kfree(dev) -- freeing the embedded
+   dev->printer_cdev -- before __fput() subsequently calls cdev_put() on
+   that embedded cdev:
 
-Are you, or Jacky, already working on a fix for this issue? Or perhaps
-you already have a better approach in mind. If so, I'd be happy to drop
-my patch series and let you take this forward, so we don't duplicate
-effort.
+     BUG: KASAN: slab-use-after-free in cdev_put+0x49/0x50
+     Read of size 8 at addr ffff88800f3ca290 by task fprinter_qa_tes/100
+     Call Trace:
+      cdev_put+0x49/0x50
+      __fput+0x718/0xa80
+      fput_close_sync+0xe2/0x190
+      __x64_sys_close+0x78/0xd0
+     Allocated by task 100:
+      gprinter_alloc+0x8f/0x850
+     Freed by task 100:
+      kfree+0x303/0x530
+      printer_close+0xff/0x170
+      __fput+0x35e/0xa80
+      __x64_sys_close+0x78/0xd0
 
->>> --
->>> Cheers,
->>>
->>> David
->> --
->> Sincerely yours,
->> Mike.
+   Similarly, a concurrent chrdev_open() holds a reference on
+   printer_cdev.kobj without pinning dev->kref before printer_open() runs.
 
+2. Rebinding while /dev/g_printerN is still open (live cdev_init()):
+   If the gadget is unbound and bound again while an existing file
+   descriptor still holds a reference to printer_cdev, printer_func_bind()
+   calls cdev_init(&dev->printer_cdev, ...) on the live cdev, resetting
+   its kobject refcount and list head and causing a refcount underflow /
+   use-after-free when the original fd is closed:
+
+     refcount_t: underflow; use-after-free.
+     WARNING: lib/refcount.c:37 at refcount_warn_saturate+0xad/0xe0
+
+Fix this by tying struct printer_dev lifetime to an embedded struct kobject
+set as the parent of a dynamically allocated struct cdev (via cdev_alloc()
+and cdev_set_parent() per bind):
+
+- cdev_add() pins &dev->kobj until cdev_dynamic_release() frees the cdev
+  after all open file descriptors have completed cdev_put(), guaranteeing
+  struct printer_dev outlives printer_close(), cdev_put(), and concurrent
+  chrdev_open() calls.
+- Each bind allocates a fresh struct cdev, so rebinding while an old file
+  descriptor remains open never reinitializes an in-use cdev.
+- Clear dev->current_rx_req to NULL after freeing it in
+  printer_func_unbind() to avoid a stale pointer on rebind.
+
+Fixes: e8d5f92b8d30 ("usb: gadget: function: printer: fix use-after-free in __lock_acquire")
+Fixes: 30adce93d5c4 ("usb: gadget: f_printer: take kref only for successful open")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+ drivers/usb/gadget/function/f_printer.c |   47 ++++++++++++++++++++-----------
+ 1 file changed, 31 insertions(+), 16 deletions(-)
+
+diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
+index 10eeeed..9efe8ff 100644
+--- a/drivers/usb/gadget/function/f_printer.c
++++ b/drivers/usb/gadget/function/f_printer.c
+@@ -31,7 +31,7 @@
+ #include <linux/types.h>
+ #include <linux/ctype.h>
+ #include <linux/cdev.h>
+-#include <linux/kref.h>
++#include <linux/kobject.h>
+ 
+ #include <asm/byteorder.h>
+ #include <linux/io.h>
+@@ -70,7 +70,7 @@ struct printer_dev {
+ 	struct usb_gadget	*gadget;
+ 	s8			interface;
+ 	struct usb_ep		*in_ep, *out_ep;
+-	struct kref             kref;
++	struct kobject		kobj;
+ 	struct list_head	rx_reqs;	/* List of free RX structs */
+ 	struct list_head	rx_reqs_active;	/* List of Active RX xfers */
+ 	struct list_head	rx_buffers;	/* List of completed xfers */
+@@ -88,7 +88,7 @@ struct printer_dev {
+ 	u8			printer_status;
+ 	u8			reset_printer;
+ 	int			minor;
+-	struct cdev		printer_cdev;
++	struct cdev		*printer_cdev;
+ 	u8			printer_cdev_open;
+ 	wait_queue_head_t	wait;
+ 	unsigned		q_len;
+@@ -225,13 +225,17 @@ static inline struct usb_endpoint_descriptor *ep_desc(struct usb_gadget *gadget,
+ 
+ /*-------------------------------------------------------------------------*/
+ 
+-static void printer_dev_free(struct kref *kref)
++static void printer_dev_release(struct kobject *kobj)
+ {
+-	struct printer_dev *dev = container_of(kref, struct printer_dev, kref);
++	struct printer_dev *dev = container_of(kobj, struct printer_dev, kobj);
+ 
+ 	kfree(dev);
+ }
+ 
++static const struct kobj_type printer_dev_ktype = {
++	.release = printer_dev_release,
++};
++
+ static struct usb_request *
+ printer_req_alloc(struct usb_ep *ep, unsigned len, gfp_t gfp_flags)
+ {
+@@ -348,7 +352,7 @@ printer_open(struct inode *inode, struct file *fd)
+ 	unsigned long		flags;
+ 	int			ret = -EBUSY;
+ 
+-	dev = container_of(inode->i_cdev, struct printer_dev, printer_cdev);
++	dev = container_of(inode->i_cdev->kobj.parent, struct printer_dev, kobj);
+ 
+ 	spin_lock_irqsave(&dev->lock, flags);
+ 
+@@ -363,7 +367,6 @@ printer_open(struct inode *inode, struct file *fd)
+ 		ret = 0;
+ 		/* Change the printer status to show that it's on-line. */
+ 		dev->printer_status |= PRINTER_SELECTED;
+-		kref_get(&dev->kref);
+ 	}
+ 
+ 	spin_unlock_irqrestore(&dev->lock, flags);
+@@ -384,8 +387,6 @@ printer_close(struct inode *inode, struct file *fd)
+ 	dev->printer_status &= ~PRINTER_SELECTED;
+ 	spin_unlock_irqrestore(&dev->lock, flags);
+ 
+-	kref_put(&dev->kref, printer_dev_free);
+-
+ 	return 0;
+ }
+ 
+@@ -1168,9 +1169,16 @@ autoconf_fail:
+ 	 * Register a character device as an interface to a user mode
+ 	 * program that handles the printer specific functionality.
+ 	 */
+-	cdev_init(&dev->printer_cdev, &printer_io_operations);
+-	dev->printer_cdev.owner = THIS_MODULE;
+-	ret = cdev_add(&dev->printer_cdev, devt, 1);
++	dev->printer_cdev = cdev_alloc();
++	if (!dev->printer_cdev) {
++		ERROR(dev, "Failed to allocate char device\n");
++		ret = -ENOMEM;
++		goto fail_cdev_alloc;
++	}
++	dev->printer_cdev->ops = &printer_io_operations;
++	dev->printer_cdev->owner = THIS_MODULE;
++	cdev_set_parent(dev->printer_cdev, &dev->kobj);
++	ret = cdev_add(dev->printer_cdev, devt, 1);
+ 	if (ret) {
+ 		ERROR(dev, "Failed to open char device\n");
+ 		goto fail_cdev_add;
+@@ -1179,6 +1187,10 @@ autoconf_fail:
+ 	return 0;
+ 
+ fail_cdev_add:
++	dev->printer_cdev->kobj.parent = NULL;
++	kobject_put(&dev->printer_cdev->kobj);
++	dev->printer_cdev = NULL;
++fail_cdev_alloc:
+ 	device_destroy(&usb_gadget_class, devt);
+ 
+ fail_rx_reqs:
+@@ -1437,7 +1449,7 @@ static void gprinter_free(struct usb_function *f)
+ 
+ 	opts = container_of(f->fi, struct f_printer_opts, func_inst);
+ 
+-	kref_put(&dev->kref, printer_dev_free);
++	kobject_put(&dev->kobj);
+ 	mutex_lock(&opts->lock);
+ 	--opts->refcnt;
+ 	mutex_unlock(&opts->lock);
+@@ -1454,7 +1466,8 @@ static void printer_func_unbind(struct usb_configuration *c,
+ 	device_destroy(&usb_gadget_class, MKDEV(major, dev->minor));
+ 
+ 	/* Remove Character Device */
+-	cdev_del(&dev->printer_cdev);
++	cdev_del(dev->printer_cdev);
++	dev->printer_cdev = NULL;
+ 
+ 	/* we must already have been disconnected ... no i/o may be active */
+ 	WARN_ON(!list_empty(&dev->tx_reqs_active));
+@@ -1468,8 +1481,10 @@ static void printer_func_unbind(struct usb_configuration *c,
+ 		printer_req_free(dev->in_ep, req);
+ 	}
+ 
+-	if (dev->current_rx_req != NULL)
++	if (dev->current_rx_req) {
+ 		printer_req_free(dev->out_ep, dev->current_rx_req);
++		dev->current_rx_req = NULL;
++	}
+ 
+ 	while (!list_empty(&dev->rx_reqs)) {
+ 		req = container_of(dev->rx_reqs.next,
+@@ -1506,7 +1521,7 @@ static struct usb_function *gprinter_alloc(struct usb_function_instance *fi)
+ 		return ERR_PTR(-ENOMEM);
+ 	}
+ 
+-	kref_init(&dev->kref);
++	kobject_init(&dev->kobj, &printer_dev_ktype);
+ 	++opts->refcnt;
+ 	dev->minor = opts->minor;
+ 	dev->pnp_string = &opts->pnp_string;
 -- 
-Best regards,
-Hongfu
+2.43.0
+
 
