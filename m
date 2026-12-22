@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935119;
-	b=2vU4OQv7vOq1Hpz3nW8r5ufmb9OHam+he939d4jCQVD/lIW9WXMiinLHO9QHk2BBTSaF
-	 5pV7G+YCOQheEz2YZCc2cEiGktA/lcCmbSedbc+F3ZNgLKr2RXJJlLeV/9VkVXrv1/Gzm
-	 0dr00t9LloJBqtzIVFZRrfrtdGC8wIpIgHnqhCefPG7XbiGMge+jxgRKQfMLsoNC3trL7
-	 +7GGsO3YOI3wYeL0yiyDvFA0kzvwQfHaMcCN5jD0I8arMsYtQvgHW86Kjqp97lXhoPAbN
-	 1TJR9bnLw2mmiOYNbma9xjGvN9YJQnBEPUSZLnNV/DCRj9a11/5ZiRbq9Wi8/I40lpg==
+	t=1797935122;
+	b=BTHzcgMfMuiU0k97Jns8YZBJusSVA4GY9eyHyEkyDnMQSKPMCO3lt/fWTQMth8VI/RCF
+	 3Eeh1oSev55llXENOnzFUcTHuW1CenvRUNL/AldFv44pBjaB1wZDu9Nate6OjCtrZnMV+
+	 62lhf1QK4lTw75xV9C1tZvmi3T2v2UKVSRWIt2jryQVB304T3vre8qA7PBRKTDsDP2BGD
+	 Ns9t1IjroMmoPo8V1Cqlef9kKyFot5ailZ/QECsoF6Y21aFaRJ+WHeJx2gsNz+H46CTjl
+	 pPYhELTyfCPqrA9VskSMSMGp2JJOAi2M/0fj/QBlpZQqM9WQ48v89jVQyZ7BPh2IXXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935119;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935122;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vWK0APV3G1IdVMG792mA1nllt0tcJ/LxAG3SQm6lAb0=;
-	b=AR8QyNuLwD5aKYQyyMqhN0zwAVTRjuJdLzIldzMVz20AwU4U4x5I2iAJq4McqzYrxcS9
-	 GuTJFxBmcwtiBnIDXhF5LsG6v1WIQCJrlk0R4qzisN9Wx7ubm4v5PmtyNQKy6IvANQUl7
-	 DNo9j8VcmjBhN31JGDu75IzhvZGPjQ3qxGBksGD7GFU+zHnpIoCYqAr/ZbB3XOKjeK5G3
-	 GK66fDBCzpEhtuyfHuf5p5gr1T2pw+iHeTkJL2qf7QjsOq9Vfpv8XmGaf4EZdfLfb2qN4
-	 YI4FyWZXWpR4J0gC2h6LXsTTAHeR/VkCg0vyKm87YXIxdu4S2ryoQpitWgvsy3Jn88A==
+	bh=uxyrlNBjNGPHtMeWHsiqLiNfi0WVVjH8kac2edSiBE4=;
+	b=NUS0CYSfPUIWiB8jbrrd2PPfEcJYNuRPfNg6PoHerQ2zw7JY/Ax+SppB/uz2NULTUc4L
+	 b6Ul/xcHkxzZtY05yyL/sJia9+KA1VRoPm9cdZoJiTo+j1g9+YggSzRBmony78ngDyNUa
+	 c4KU4uOdMl7hvLUGkxmzzmLyGbkBTMEvTuI4CsMDVX58600MCiphJWQqC2kxpI8wvPjCB
+	 VBEFmOFiY83Z0IuClXeomi9jS3I/ARlfBzXkDu1/a7clz51F4it4bvKxAQtjvKm8Ug2Sl
+	 WU8UrLi6U0DQRD6N6Li9zS3a8+oGhexlkJKrxa6xfaQf8iNOJLG9XydFfvrU5QSwDnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="nE9+6W/u";
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XK1qMcyn;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FCC606A336
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:25:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01FCC606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76F29606A336
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:25:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76F29606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nE9+6W/u
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3bb7f66702fso275176a91.2
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:25:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XK1qMcyn
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bb73409ab1so418786a91.3
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:25:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797935118; x=1798539918; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797935122; x=1798539922; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vWK0APV3G1IdVMG792mA1nllt0tcJ/LxAG3SQm6lAb0=;
-        b=nE9+6W/u9rcMfk+wF1Ajw98tp7WahJ37L+SxevtdkGn4NT4DT/HvQlQsvz0qnaMNyX
-         24A5X/3yG9sxG19sFGiv52he6XFS26DmAufZB8hfF0KfUyzVlxtdiRke/p5dRewt/6dE
-         x4D4g1JsMXPJpd+hbSN4YgQFBDPKlY3UAqzavbjRKqGHcvvnMfTmZhTzTK+dLW/PZX27
-         Isd2VAZzcxqRPqUE3U+DOV13UcTZ5npr/6qohmwYqNmAAS7H5fxmBmgil+8ka+KNV/Qx
-         ca526Xyg8PwQXAcB4GOCSPjhGuyByNjFRVQ5bQJkmBZ5yjACldJmJPrnon0XcW16frdi
-         sJ2w==
+        bh=uxyrlNBjNGPHtMeWHsiqLiNfi0WVVjH8kac2edSiBE4=;
+        b=XK1qMcynZNRW/NVL494HNlKPzVKreAESH5IyVntnExNRmis3ds1AaYAnIhky89Jkuq
+         83LZamteTxfzUapGQukjI0hFkd3aMe43HPKhvxCQIqfAVJJA0u/6KzV7WNDpUDvITLVr
+         D1b9w/U/bQx1TdGiuECFjUkm/LGxCgYZfKzSE7mAJOr5labgHN6xPa5ySLCZO9epTcH1
+         cGcL+rQZZf6k+QBvbrMMBXJrWe2oIDFKPn/HOQay/t6Upnf00rXZN5/C6DXdHtRZF38d
+         w77dSaGI6poSIOybUAqSzOZkDCzIZwJmq8H/LKA3YCWeLsqH7DcVohLv6/XcDM/quYnQ
+         uG+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797935118; x=1798539918;
+        d=1e100.net; s=20260707; t=1797935122; x=1798539922;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vWK0APV3G1IdVMG792mA1nllt0tcJ/LxAG3SQm6lAb0=;
-        b=V87mVq16JJ81vLkj3fTqWtK0F/NkaOzlPAoGeEJ2uv0xc9PaS13l/qyN9DdGZ+6lrF
-         ipglcZhl3TmTDuej+M1Vw+Ojeu27nD0cAZhNcU6fPG5oD06R7pbKMvZ2dVc28lvZP4wq
-         axqpw8tk+EMuWCuuvl3BTCgLtWlgQLcphh0K+WJ8jXK4coR6emeQBcn3XWlK6OyD8T7c
-         HzTGBa4NOnvazDkGL2rANVtmYOytTbS9Unx4zY6z/ndn3aTwKwK2GkimYxUBQQ34xI6Y
-         Lg+5/Qht4BH3paKzeXxiHmJJpGVR05umZ1wjmRCwCyMlrXYbgPev+S0hT4BWIh7FdcM6
-         l9WQ==
-X-Forwarded-Encrypted: i=1; AL+hErGJqSaw8t4nWxHhEfHb0/BIJCFhMpCfiYYWLhqoIBao+pteW1ERzfnIqgy1t7Ksa6P+GbnbVwnNWNJQHzI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uElNiPyMP/6A0RgUAEDuXnBvfkuUt6MjzSJts98W4seqF/OhGYZ
-	pQgt9APSFYfTKu3quCXjjKAY2xlXFdK6KbHOBSoM5ecvz26DkViQmL8k
-X-Gm-Gg: AZFdTZez6BcdJG+UQ3LZlDM1lea+D2dSDzkMWR82Zu7exl24QF75XyG30Dz4eE6H1PB
-	gkPmigptssBUgZzSy7WFk54AB1Xw1w7hbrD2+wQoOfNuVityijIUyXiCJ8vnSp7ISH7dMgJykby
-	EmI+7ZQxe13fTGhiivf7hEoL+0pKY8PjWUDxMx/PvMBkwu5EByrtGNkGyK0C77Akp0QWLN0GDB3
-	abA+fi1ZU2IYyVzUwm4vHiQ3cL+LjoQC0k60I1xUhjMMjSHNelryisURIjuD+wq/dCVuiUWyW9T
-	6TX1dQRbS2fWf5BI+BWOh966FBf8aJkOmV33WGe1YZhx95l4ptV2yckh6lAvgTeCuYwqYyz99SS
-	DX4JvxOqHr/c2SO55UFzzJJ9+XBwpFnSm1BMXGLbViLxe2mC6wQ2Je+lG/87V7RjO+SiB1fgzvF
-	L6xgT1mfVA7hfPh6m5eqcTtJ/RiSAP4vOouHEJNktLYVgq3ls1u9+vhWUyzwBxAwf4hTOKiZa0G
-	0bKNIcQLg62a6K2eOjpAGkXR/eiB9ZmwX8TdouCXJkFTKuM5X/iHMN0uh5F+YYuUa0udqff/sUQ
-	ES5qFP9xOQD0xpihz2+39VWT1h0dRMDdLaT06p0eZM9DQIX650bi0xo=
-X-Received: by 2002:a17:90b:3c84:b0:3ba:c5e7:94ea with SMTP id 98e67ed59e1d1-3bbbb4b9309mr1290693a91.46.1797935118345;
-        Tue, 22 Dec 2026 02:25:18 -0800 (PST)
+        bh=uxyrlNBjNGPHtMeWHsiqLiNfi0WVVjH8kac2edSiBE4=;
+        b=XXv7jAYV9nZncij0+TZPQDIyckLSZRO4JAeKNO9Ri3NtUn5WDXaVLcHbaQDkvAgNtM
+         kvBqFGgWRBx6OzM/itjPV0f8CckYHy/8eZv2uPCkVmoVqdhHdXbT2GfB3FV+9QjMORUV
+         VEovwlYMZgBJ59+IumozBAqVIbZbCabPGVlcHtYkym3kbCfmK/qE0Y0mQPQS5qcSX3KG
+         Ll7rdg+gJVFjxsZ23QOBWHPXH6Q/QqV7BkTvCRA/q3uD3EoyPpd8KGYlhY1/UM9LKr1T
+         bR0fKnOBA5mDKGETj7aTRERH6SbawLQTCgePLoaK2WBSRh2rG6xw3un9n+oA/sYyMVI/
+         trFg==
+X-Forwarded-Encrypted: i=1; AL+hErGDSJALVjnLLjDS/wq3w0uR254/7sq322h0jyiJWsc2/B3KuArpGD2J+BQsj1Wwsh1Wh0ROakqhNM36Kag=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBP/Vo75RPPX9RXOjG17DZLYPq6+FRceincnLbm2DyS3FHJS1H
+	U1OqUoQVf6ohfZ7Lo73niOnUcxkgK/60vHQZaHCCmOQJqZJSiKP2QlFy
+X-Gm-Gg: AZFdTZfgkCJCyR/bwNAL8Fk4WvTlx6qpH3LtuJljtD83E3/T4jMbhNovQ28f/lBn3lY
+	IIEb62v8+D5l++Lj8sUrmHzQFDYX2WWSR2F+QRb3PHPisRjIYecjyh+mXKaCF39gdqsNE3nTU6S
+	z2p8IWLkDJrXGcQ4UHguWZEbLaVwmUglVq5DdfJMqdWirtR6g5VhDyi5U0jdEVtznU1yLCzbv7v
+	JE742Xo72BOk7PDx2M7zSIgxc5HGRPd1OwbqwMebAWL6SMbuhgkDgVYNuyDD4Z3WG+G43eZuWEn
+	tivmeO6IsdPSV3pfMCv2aP38Ppnbs64OluBxV9wSY1Jkdszc2x0ZxAsnkqyU4ZjQdTHoUP9+I5B
+	Q79fvd4O5OnNu/7KW131jijqv7SY06pJYVmEm5LDtMv3FylP+Xba6yEUCPG5D3sioZq0SR8ZQS3
+	q+a62mOviUNGCP8z2QoRvNDUviMXJtSV5NnUqRn+LAJyaSF4P/glx0OSzF0Q7VseCnmVRmDEUNV
+	76YHJfsuDx+QjgMaPyrrJHaFGvOwwPeGEZFXekKWDrosuLSQWwoCh6PkSCDAAVCIQtXTiukDqps
+	A6qC1+wwx+drgC2FejueILxi1eEQvX33e9W0Uqzyq+M4ADkVpvITf1b1ledEtKBQWSGwkEcAcdN
+	m
+X-Received: by 2002:a17:90b:3849:b0:3bb:9967:dda3 with SMTP id 98e67ed59e1d1-3bbbb7dc7f8mr1766925a91.47.1797935121778;
+        Tue, 22 Dec 2026 02:25:21 -0800 (PST)
 Received: from pve-server.rlab ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7aa48546sm6354912a91.0.2026.12.22.02.25.15
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7aa48546sm6354912a91.0.2026.12.22.02.25.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 02:25:17 -0800 (PST)
+        Tue, 22 Dec 2026 02:25:21 -0800 (PST)
 From: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
 To: linuxppc-dev@lists.ozlabs.org
 Cc: Marco Elver <elver@google.com>,
@@ -88,9 +89,9 @@ Cc: Marco Elver <elver@google.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	linux-kernel@vger.kernel.org,
 	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Subject: [RFC v2 10/15] pseries/papr-hvpipe: Annotate locks for Clang context analysis
-Date: Tue, 22 Dec 2026 15:53:57 +0530
-Message-Id: <44a25cbdf05214a4c08d20840e76c7b221e43f94.1797933993.git.ritesh.list@gmail.com>
+Subject: [RFC v2 11/15] pseries/papr_scm: Fix the bounds check in pdsm_cmd_desc()
+Date: Tue, 22 Dec 2026 15:53:58 +0530
+Message-Id: <c56601029bbc71fb2319ef44e6e1e77bbd0df651.1797933993.git.ritesh.list@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <cover.1797933993.git.ritesh.list@gmail.com>
 References: <cover.1797933993.git.ritesh.list@gmail.com>
@@ -105,111 +106,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This adds Clang context analysis annotations for the locks used in
-the papr-hvpipe driver i.e.:
+pdsm_cmd_desc() should return the descriptor of a PDSM command or
+NULL if the command is out of range.
 
-- hvpipe_src_list_lock: This protects the list of sources and the
-  hvpipe_status of each source.
+It does not do that today because the range check uses "||" and so
+is always true:
 
-- rtas_ibm_{send|receive}_hvpipe_msg_lock: These serialise the send
-  and the receive RTAS call and must be held while making the call.
+	if (cmd >= 0 || cmd < ARRAY_SIZE(__pdsm_cmd_descriptors))
+		return &__pdsm_cmd_descriptors[cmd];
 
-poll() reads hvpipe_status without the lock. Mark that read with
-data_race(READ_ONCE()), because poll() only needs a hint there. The
-IRQ handler wakes it up after setting the status, so poll() looks
-again if it has missed an update.
+The caller i.e. papr_scm_service_pdsm(), does not check for NULL either.
+This can't go wrong today, as is_cmd_valid() rejects an out of range
+command before papr_scm_service_pdsm() is called.
 
+But let's still fix this by using "&&" and by checking for NULL in the caller.
+
+Fixes: f517f7925b7b ("ndctl/papr_scm,uapi: Add support for PAPR nvdimm specific methods")
 Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 ---
- arch/powerpc/platforms/pseries/papr-hvpipe.c | 24 +++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ arch/powerpc/platforms/pseries/papr_scm.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/arch/powerpc/platforms/pseries/papr-hvpipe.c b/arch/powerpc/platforms/pseries/papr-hvpipe.c
-index 8841286361c6..b0c2f49a3502 100644
---- a/arch/powerpc/platforms/pseries/papr-hvpipe.c
-+++ b/arch/powerpc/platforms/pseries/papr-hvpipe.c
-@@ -20,10 +20,14 @@
- #include "pseries.h"
- #include "papr-hvpipe.h"
- 
-+/* Protects hvpipe_src_list and hvpipe_status of each source, also from IRQ */
-+static DEFINE_SPINLOCK(hvpipe_src_list_lock);
+diff --git a/arch/powerpc/platforms/pseries/papr_scm.c b/arch/powerpc/platforms/pseries/papr_scm.c
+index e9895e9b070c..d008dba56708 100644
+--- a/arch/powerpc/platforms/pseries/papr_scm.c
++++ b/arch/powerpc/platforms/pseries/papr_scm.c
+@@ -931,7 +931,7 @@ static const struct pdsm_cmd_desc __pdsm_cmd_descriptors[] = {
+ /* Given a valid pdsm cmd return its command descriptor else return NULL */
+ static inline const struct pdsm_cmd_desc *pdsm_cmd_desc(enum papr_pdsm cmd)
+ {
+-	if (cmd >= 0 || cmd < ARRAY_SIZE(__pdsm_cmd_descriptors))
++	if (cmd >= 0 && cmd < ARRAY_SIZE(__pdsm_cmd_descriptors))
+ 		return &__pdsm_cmd_descriptors[cmd];
+
+ 	return NULL;
+@@ -954,6 +954,11 @@ static int papr_scm_service_pdsm(struct papr_scm_priv *p,
+ 	pdsc = pdsm_cmd_desc(pdsm);
+
+ 	/* Validate pdsm descriptor */
++	if (!pdsc) {
++		dev_dbg(&p->pdev->dev, "PDSM[0x%x]: Invalid PDSM\n", pdsm);
++		return -EINVAL;
++	}
 +
- struct hvpipe_source_info {
--	struct list_head list;	/* list of sources */
-+	/* list of sources */
-+	struct list_head list __guarded_by(&hvpipe_src_list_lock);
- 	u32 srcID;
--	u32 hvpipe_status;
-+	u32 hvpipe_status __guarded_by(&hvpipe_src_list_lock);
- 	wait_queue_head_t recv_wqh;	 /* wake up poll() waitq */
- };
- 
-@@ -41,8 +45,7 @@ struct hvpipe_event_buf {
- 				/* with specified src ID */
- };
- 
--static DEFINE_SPINLOCK(hvpipe_src_list_lock);
--static LIST_HEAD(hvpipe_src_list);
-+static LIST_HEAD_GUARDED(hvpipe_src_list, hvpipe_src_list_lock);
- 
- static unsigned char hvpipe_ras_buf[RTAS_ERROR_LOG_MAX];
- static void papr_hvpipe_work_fn(struct work_struct *work);
-@@ -97,6 +100,7 @@ static bool hvpipe_feature;
-  */
- static int rtas_ibm_receive_hvpipe_msg(struct rtas_work_area *area,
- 					u32 *srcID, u32 *bytesw)
-+	__must_hold(&rtas_ibm_receive_hvpipe_msg_lock)
- {
- 	const s32 token = rtas_function_token(RTAS_FN_IBM_RECEIVE_HVPIPE_MSG);
- 	u32 rets[2];
-@@ -143,6 +147,7 @@ static int rtas_ibm_receive_hvpipe_msg(struct rtas_work_area *area,
-  * @srcID: Target source for the send pipe message.
-  */
- static int rtas_ibm_send_hvpipe_msg(struct rtas_work_area *area, u32 srcID)
-+	__must_hold(&rtas_ibm_send_hvpipe_msg_lock)
- {
- 	const s32 token = rtas_function_token(RTAS_FN_IBM_SEND_HVPIPE_MSG);
- 	s32 fwrc;
-@@ -183,6 +188,7 @@ static int rtas_ibm_send_hvpipe_msg(struct rtas_work_area *area, u32 srcID)
- }
- 
- static struct hvpipe_source_info *hvpipe_find_source(u32 srcID)
-+	__must_hold(&hvpipe_src_list_lock)
- {
- 	struct hvpipe_source_info *src_info;
- 
-@@ -427,6 +433,12 @@ static ssize_t papr_hvpipe_handle_read(struct file *file,
- 	return ret;
- }
- 
-+static bool hvpipe_event_pending(struct hvpipe_source_info *src_info)
-+{
-+	/* Lockless hint for poll(), the IRQ handler wakes it up on an event */
-+	return data_race(READ_ONCE(src_info->hvpipe_status));
-+}
-+
- /*
-  * The user space waits for the payload to receive.
-  * The hypervisor sends HVPIPE event message to the partition
-@@ -452,7 +464,7 @@ static __poll_t papr_hvpipe_handle_poll(struct file *filp,
- 	 * If hvpipe already has pending payload, return so that
- 	 * the user space can issue read().
- 	 */
--	if (src_info->hvpipe_status)
-+	if (hvpipe_event_pending(src_info))
- 		return POLLIN | POLLRDNORM;
- 
- 	/*
-@@ -460,7 +472,7 @@ static __poll_t papr_hvpipe_handle_poll(struct file *filp,
- 	 * hvpipe_event_interrupt() wakes up this wait_queue
- 	 */
- 	poll_wait(filp, &src_info->recv_wqh, wait);
--	if (src_info->hvpipe_status)
-+	if (hvpipe_event_pending(src_info))
- 		return POLLIN | POLLRDNORM;
- 
- 	return 0;
--- 
+ 	/* Ensure that reserved fields are 0 */
+ 	if (pdsm_pkg->reserved[0] || pdsm_pkg->reserved[1]) {
+ 		dev_dbg(&p->pdev->dev, "PDSM[0x%x]: Invalid reserved field\n",
+--
 2.39.5
 
