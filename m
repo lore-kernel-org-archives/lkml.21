@@ -1,114 +1,114 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797949489;
-	b=rxf7WECoEg82ZqUuFrk9cL8fqGyYJn2qW7a41x3qkParLUd/Oat7/yC2orPzcPXkiAZF
-	 ophpP2GnrMhwNj4I0ZQgjRqtYAZy5/xxUn9f6Lw8iD7uFKi139uhMS+zU8tm5v/81fy46
-	 p0q4Ts/utGbfvsm7KI7/aOAG1HUVW2OXl8z78ojUKgnorswF6B6yomMcTsIic/gyXl5++
-	 yve3rKy9RWVu0ALPtRjeRCSZWSbNn3FZPrYXo+Ym0lga6G8w7RHnxDqNFKLU9cLt9uGFz
-	 PVh/Jicv5IuWdf2RK2MShppABxbPdZfaE0W4xHX0sI6jZSHvFQUBHiGnW9Lrsiw0rWw==
+	t=1797949491;
+	b=Iq9tKqpXF6Qzza0n9mOU56nFHsxsFU0NQHjFPpU9MQDc81OCRxe80pB3iSmK6RoHTiak
+	 7yxfBCO/1wEJDcCD7Ie3YTb24a0Frm3+5IeUd0UuWISuLP1Ohl81ZIFwmffq8xaWHRCNa
+	 s05S6LOPsnrYEYJPJN2+cWGHvKRFGaUKEKzH3kNyA/rwZJ3OvmC/5iRhdVDaYhSbsPVhb
+	 YtjCprYlixtQYxjQZ+VDBdbEOhcjXK2+pPoKN5KBXaX9Aze7WxVT8tIE+7O/YcRtyzMPr
+	 iXP6q4oCBsaem2R9mfnRUmxkqlj6u+yRWU8tQapA3iqScW+7cH41MdYRpNMoiY/5xBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797949489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797949491;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=SHeX9QXGxQSPkLeTcMLnHqrZvF7zY/QlKz4wTR1zJBg=;
-	b=3rIRw2fZsiWqOKIa/jbbXRYF2ldVdF5Uw+AnbeKkcS4/YOIHeiiJHWwNV7M9U3lh9Tgh
-	 4yxi5bjCngM2FqIUHqgPFhPIcAJmb85Y/y6fQSWokAbXZUgaQJ/Ks+XHqfm4/0c0m3uNs
-	 kaKGch61R6wzzqPF2Oei3v8sz7eCR0U1Fq2i8r5lPQ0lvL5lHnJMJ5OWI97bFXI4s2u7U
-	 naso9h+aaJcsc26KEYtncq5f8QpgeHAvK9BlM8lPLhCF0nylHvABMCx2WRHoFf3Li/QUA
-	 lee8o1DP8oN7bGC1Ng97CGAuZ4ZQ+Sj9vJFRELXgpBoP8E7LbN51UhKDJnSPuLowEsg==
+	bh=IrJ9Fih6Ceyq57cG3rpDC++S+1GjcerwYAbTgqUuHb4=;
+	b=07jmcF83oX6f4exZ2wvijtA8N8zKtAgXidnlVg1p2kSmyjFW4dGb5mOvdHIG3QtrDk9Y
+	 E56hiUvt3bungUWC4GQFU5LVZL0B76mM8smKvoOvh1BYUfwsE6+61AZMkYMSXKBMnwKVL
+	 tL6QGiOTuO+RaIdyozB+S3Irv1YnGzQsfJrMng9XLVeotPiWOsfQHr2yWTrnYdhEr/GAb
+	 x502pD/d22XpD+Bvw+XLvn3fV8cfMJmqMHKdLnq6LokviIY/UIFRK+8wbBZqUhcvZ7b8P
+	 5UJTcFFuz2iMULgQK/hXcKNvoXEqVsJTpXlpUH00k//qWuGfBAwMWL48B0yEfCwybSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L5hwpR6h;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WkWqNRKl;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VVBOtU8i;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=H4XIaF3B;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE6B606A688
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:24:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FE6B606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB70606A695
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:24:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BB70606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L5hwpR6h;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WkWqNRKl
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMELQcU3716568
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:24:47 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VVBOtU8i;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=H4XIaF3B
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMELofv1304641
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:24:50 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=SHeX9QXGxQS
-	PkLeTcMLnHqrZvF7zY/QlKz4wTR1zJBg=; b=L5hwpR6hNNCd0hUodNsVu7ZSD4b
-	7Iv9/BzoqanbRRFtJPZY94F52xArh5QFELGUZ0L3otodm72EWGcaLtfbrZbqm/dq
-	D5iEmgBeGp/ADjlb9XXNm3Plb6vHRXkaoCLU1o2U/uu248DDhHRJ2HxgcEUbWwKt
-	4oRElJ+Y/g4ukpA1q3zpxsMEPaxI4/KxlgrhjzD4+YVhU1+Ell/PIQj+0+VLXJRF
-	1bH1f5OeCNUrpZ+weEEuoWXdMcsN+Aknh/2ZlK3G9TIEafjQJQuIE0t2R+IneqLZ
-	A0lxgBBoRX8RM/j7w4wowK6QIDsjmABAZdCn/PdE+9OyfDXMSo+F2c+m2aw==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqj29a09e-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=IrJ9Fih6Cey
+	q57cG3rpDC++S+1GjcerwYAbTgqUuHb4=; b=VVBOtU8iXXMki9QbnU0oqPklklT
+	4TTqVcI8aag2dm7zhAaN7476VH2+7E5UpRVjptxL9iUplWOFyqgluEokyJvg9HLi
+	/XyhY5OmTZpWbJcxABifplbawtFdzoklhjbOzYI0xruMrOi05GWJFn5P0U01l8zt
+	hsmp+RbnrGqmixUqsRLu8N92NvHZMOonXgWXZrpJKyfujJ2p2dZnPJ32yLS0UFG1
+	VNVcCSB3eam3ihiL8HVjXMdzphXVrMYFNvgAsrSxauLom9ayWyYOzw54kDPsUhdm
+	d01IDkK/GIEpxePjmL8Msdofp00REzdWEcHdyVTX+a57Hmx94MtKE5bKU5A==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqj5t9yej-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:24:47 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8f250928625so754455b3a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:24:46 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:24:50 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b9c4f48a79so978027a91.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:24:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797949486; x=1798554286; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797949489; x=1798554289; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SHeX9QXGxQSPkLeTcMLnHqrZvF7zY/QlKz4wTR1zJBg=;
-        b=WkWqNRKltKUXb5XsxJpbJV+gQtlDZ2ksLeR6x7N26REymO5w3UApZNdQ4F2+PQvDM3
-         wecQKiKZM4KS5tmqDqOXTkvXnTCHcjUzslUeQSQY8oE/qK6IVq7u5fQKbymKR9MB9xbv
-         Cujjk0oyJR2mgfVKCZdjmQ9T1lFhLeOJTfUgvA++ywXSgXzopMWIAA6A3nTOlDEvJQbS
-         skW+irIbNDnJPc3e2pL1r14yNGbVwjeKdEC9sW6pm+21vdwLBG9CwrrOB2+zNZwFffTR
-         LQP9V7d/DhALc+BTvz/tekDDUh28g2iR0OVrkjj16i3azgtU+7xUUHYFzNv1QCldEnUj
-         AQNA==
+        bh=IrJ9Fih6Ceyq57cG3rpDC++S+1GjcerwYAbTgqUuHb4=;
+        b=H4XIaF3BBLql1KPklL4VYLp0+4ffRYqyLvDVUtW2cIVIiEUFgkVsBgrQpdX3HqJfpk
+         v3cRn2MIqmz3EbfuhWNEM3BNH085VixYzI0TSORqga6NgZ26mUY9B+n2kR4HgIqVQaM0
+         ifGhhziGvGuAvmmh37i2mVHrQ2PhPkHanze7lQufv5Y7xkSZDrno2Z6E2op70Mz3UY3V
+         nbt0NbeMRoRISi4rzi3LUmFPkgphJriuASnfhSn/jJZIvjvzvuJHFryzfQHXU9hh73fF
+         GuGpeeA4d3RbTKwpOXDhS4J6HbTghVaFWubEcsaegczPlUR/Ef/2zKfDOU+SsGAnEoyX
+         2tyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797949486; x=1798554286;
+        d=1e100.net; s=20260707; t=1797949489; x=1798554289;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SHeX9QXGxQSPkLeTcMLnHqrZvF7zY/QlKz4wTR1zJBg=;
-        b=PLblP1yJyojZOnAsSt/HHgC0ZQza+1okMVkf/4BRHI8Pp+IfPcFtVnDV/CPHwDOhco
-         RrQIvDmomjostyvGgA1P4Staw+OtdoLyxySrTOJY3m3qcFOp8/j0V4mfzeki7+35eDpA
-         GHHYXy8gyMbVAiJ3aD8Qkur79IN9+QsFmmDy7QopN6sQIjARMZKkRU9BkwgWxn+urYIx
-         mMxFwXFaX69GPYMduqqZWW3HG1jxIut6GUFlAiZ0deX+dnFz+UVR+mVErWCY/4uF4a7b
-         K3UCL7H4ZW4WuNASOo49KWlOlihbqHaN6u99mA8ZnhBD43y4zKYE1rnOxg4IqtGpEb3A
-         G29w==
-X-Forwarded-Encrypted: i=1; AL+hErHB6qMRlwSFzw2nogGD3PVIyo6ZPzf5LMU4XOtEuXBlEtASk8nPoQH++GqBs0q7SlNBu6JA+Y+TEaeHNwY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGaxGDfW3usmSGgxT1lP3JRJYX536pM+ezuyiM6FyBlFO7mZkGf
-	WovHTeXvIsJtv1YBRlQEFJSgl05BcrCt8JrabB7JS8WJ2TBSndUa6OaIAQjP9FT0F6Pw17fAxUK
-	+zjDFk7qBoVfF6QZKhiGShPIDqem12gPGY8RGEz+AXwJ2vnAU72pe8uQ2lDjFR0wbJRU=
-X-Gm-Gg: AZFdTZdUzcMB9gvLnierdTzNmeXttzVQ10n12O8VbnsfR3GZ0QqSmZwgCfTs5ZXwICh
-	mhh5ciqwY7j6wwp/UZMLJH7LjTxbRo0lw9WE9aFtWi5TLoGjkCVJgHM4slb0nlX47j4H9MkpH2n
-	wxteH1u1nKFQQ9KPi/JRnqtI4C7NeHY94UUDAeJFXv45Dv8ohgerlyimCMh/DR4F+1yV5sDSTsH
-	Y9NJzZlsuNJydaKdSL3lVhy/Pt3ePkULjHzeJqD1Jo7BR5X8yumtDF7tWu05iswMac29Qiq7Rn9
-	GzXV8uocdVJ8jFVerBmz9T3ZdlVGCuz6Lp57DK2Mrsuw1xqU41QXBE4uWD6JZn0SB3n1vtt9XXD
-	GFuw2vSX3bIZfYKVX8cB88uBT9fITkEqRHflOeZRWTCZtNJxidMGwmHRmtjY82QJGAtwzHRgNxp
-	zbc3sTwW3VeHLrz3Uz
-X-Received: by 2002:a17:90b:39c5:b0:3b9:c8cf:7b36 with SMTP id 98e67ed59e1d1-3bbbb7b44a4mr2095304a91.39.1797949486022;
-        Tue, 22 Dec 2026 06:24:46 -0800 (PST)
-X-Received: by 2002:a17:90b:39c5:b0:3b9:c8cf:7b36 with SMTP id 98e67ed59e1d1-3bbbb7b44a4mr2095279a91.39.1797949485423;
-        Tue, 22 Dec 2026 06:24:45 -0800 (PST)
+        bh=IrJ9Fih6Ceyq57cG3rpDC++S+1GjcerwYAbTgqUuHb4=;
+        b=CZgBQ9pu744SsayMpicd1DaPYZ1Cbjexp89lrVgrPJn4jsuycLOoDuftd0twI1jMbs
+         Zy5Yv/ohPYqJnSTkhQraP0iJgt/xRQbj5hBcSvMMAqUHUziDLZ7wtihI/tJiQ9nCxOSC
+         ybLoQGnvJYIb+NthdUdKuK7zkUnPLqatyZLMhd/2hwDyzzN+iJywg0E+/BtXhhOmk3+p
+         JsRrByhbNth053/m4F1UQGGRZsZjBNQPzbCRC2Tb/ZN3X8p+9jXDKSgAa3zIvpP2eHFQ
+         8Il65C88RLiHHUCDIiS0mVl+czisfpXTJiE/ORWEWwviJoR/maPlTz1bUx8H8ox5UiFP
+         A0Hg==
+X-Forwarded-Encrypted: i=1; AL+hErFVLQBDCH6hlhW5oMLSUmcBos+FC1DadgFTSqep3mWx5vignGKt7RAIm2aJlrqhuZ3iXMfS7szya/6OqvM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvlcP34UizmmpiDw95bAU9JOWHE6sJb0zaaWmXSmSuB1ZOLcT9
+	+R/vuuLMNmN1c9dgEOEN7zTOe57wkFPjV3AJaLnmYWLHNX5mm/0Yugv9hWKXTDSUt7z71F9mGfN
+	Rxlq2uCLo7TxjBRPcfConx90mH4Pf62266Xxr9Mo1qne0fd8I7cIdHMtmA6CuqL0Dq5M=
+X-Gm-Gg: AZFdTZdL6rw0XnEc95BHsm/RdK+bPd3HZwR5OWXWjELC9OeK+Ajy7+Svn9gpqBpzapb
+	e/oC/GSuC2ZpG8aD5GxSB1D+flJgN6RyaunStVUa0pbfo1koD2Rele/ZNpsgmfBP9N//a2siee2
+	nDPg08OHyKBaG9wqabbgcZ7UMRlZV7JV4QKdmLTvpDqmaj1GtM/ylo2DL6pOl5nsGU/MDkBWp75
+	XC/06ljRFmybS4hdJimElio74SbZgPduN9UeLd66yqxk5zsoJc/zZIKAuO4WhN3jFnprhYRW0mZ
+	0rn21+D14+ZwrLTThFPGT87aITw0oZdEBmedU1Hk5tRlM2AjBbE6PxpE1OeMlOmdD3zKsbhebz5
+	5zEwIpcvUj/Y8v/sAx9TIcy74yofjPgL1Rzn8l8ky4F9idqF7rv2XYnpe/XOrZty1MMQd0peFcT
+	6M/mAKPd8+inR9Auf2
+X-Received: by 2002:a17:90b:384b:b0:3b9:b9e2:2c84 with SMTP id 98e67ed59e1d1-3bbbb452ce1mr1971744a91.18.1797949488703;
+        Tue, 22 Dec 2026 06:24:48 -0800 (PST)
+X-Received: by 2002:a17:90b:384b:b0:3b9:b9e2:2c84 with SMTP id 98e67ed59e1d1-3bbbb452ce1mr1971722a91.18.1797949487943;
+        Tue, 22 Dec 2026 06:24:47 -0800 (PST)
 Received: from hu-faisalh-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm13124863a91.5.2026.12.22.06.24.43
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm13124863a91.5.2026.12.22.06.24.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 06:24:44 -0800 (PST)
+        Tue, 22 Dec 2026 06:24:47 -0800 (PST)
 From: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
 To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
         Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
         faisal.hassan@oss.qualcomm.com
-Subject: [PATCH v4 1/2] usb: dwc3: gadget: fix DMA mapping leak of requests without TRBs
-Date: Tue, 22 Dec 2026 19:54:37 +0530
-Message-Id: <20261222142438.3231920-2-faisal.hassan@oss.qualcomm.com>
+Subject: [PATCH v4 2/2] usb: dwc3: gadget: linearize SG requests that exceed the TRB cache
+Date: Tue, 22 Dec 2026 19:54:38 +0530
+Message-Id: <20261222142438.3231920-3-faisal.hassan@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261222142438.3231920-1-faisal.hassan@oss.qualcomm.com>
 References: <20261124111321.2731905-1-faisal.hassan@oss.qualcomm.com>
@@ -123,92 +123,296 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA0MSBTYWx0ZWRfX8UzlINcxW1ch
- 51R0cp41Er4ZKt6m886KJwnojd6TSUiFl26w6c4105nbmh1ZXZZyXSdhtk42XlJFl4gziSpOIXR
- r7SQuxiyfHFSIj1oExw4mm206JM03wA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA0MSBTYWx0ZWRfX/ra+Mmynd+4X
- PblLEEbIneKWerZpAl2V9K59itfFUTMGdMk7NeIV4MErzxfv9zMIBU/q+0C56UNaf36FktZFTyk
- 1M3/Q89WHFPTns1eRdUf2kMsurlVGFnZ4EDq+t+81pXWlIzuhe21YG+jy/DcEROmoUgyjjdUWT1
- Drp1NvITsfu6DXb6BsM2o2rF2V+9OzstpGKf7uxosgPqfT7OaHqHkwZyCErh/GYaTKoF0Jc1nGG
- aagYmSdos1VLwZJAgSz0i4r+XbkOA4zUvW6mMAd/VDbj9N2BZnIcuSnqNSjKGqOCfnGCctogyuC
- sCfw09UYyA8qoRWV+5DoKxf1sCkrcJC0bcyXPcxenOo8vhFeqNg1r/iwaOXh8G6uFo4xVI5P7wB
- W3LrYXHwNRnnaqWWXw9+x87BnFyJaRhAqjrurbgKoJiQKZ9yTIUc5aQ8XHdV1Ny+SxID9sXOxj0
- 0d9SC2etRTLtdbWNByg==
-X-Proofpoint-ORIG-GUID: gNMLohZD3gQwG1X-PJ1m1gkDGKoQm5N1
-X-Proofpoint-GUID: gNMLohZD3gQwG1X-PJ1m1gkDGKoQm5N1
-X-Authority-Analysis: v=2.4 cv=B9EsQ+tM c=1 sm=1 tr=0 ts=6b2a882f cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Authority-Analysis: v=2.4 cv=XewcX455 c=1 sm=1 tr=0 ts=6b2a8832 cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=jIQo8A4GAAAA:8 a=Q5tkd2OBlz4b3Mc1XJkA:9
- a=2VI0MkxyNR6bbpdq8BZq:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=r0VfYQjOtzJjFwKkR1sA:9 a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-GUID: rYJvRiHhYAXjMtiHxgLt34gzatTVt8-U
+X-Proofpoint-ORIG-GUID: rYJvRiHhYAXjMtiHxgLt34gzatTVt8-U
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA0MSBTYWx0ZWRfX37sWFvBy/ekX
+ huTJUAzwIcp63a1uqLuZsrYrfBwqApvbzf7pSW1+QYzOM0hMFf5tAWufNfafW1gmTgSgmxOIwYy
+ rBAcMJvfkINk2AXCa/a5VaCoSjlvWFU=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA0MSBTYWx0ZWRfX7DTBPa94kcOX
+ CwQ1xuK9VeuxUhR6uZnbUjaUy2WpCFBP3ZRnPZ8dkuxQhcIggQTf0ULYqpu/SUNZ8e1GzHbDPOT
+ qBcru98hMpbz7GA+BR+SKdJdt851TIWOBNmDEMeWR3WuDtdTALg4el/xL5oxYdfvT5xivDqOiGx
+ tH+YtTYfVCU/CymeuQEUcAOctgUWDVpLX6GCw9WHFZqg80bvVB6nJvoTGRLzK4d7ELxi7KIJ8RZ
+ 0gK6F7TLEAdaTHN+KY8AKtb9ojU+mwhD0o3K3SjDaxazCCcHpXrCsYvvH9q1KzodYOse2dadkEa
+ W2maQZxwhCzXexKhOMeQWpKz29XRwv8S0WCDfwp6V+d2IPhnLFJHu8ueDOzJDdaxkCsyhPNHuVi
+ nwUkGeMbiYSbEqNWm4LhFaGl4no5ThqjdcPbTYP/x0BuqHX738iFqaXNQ2a5/CNJlNwJEyFE1GU
+ e5UJH6CBMqCP7TuCtfA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_04,2026-12-22_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 clxscore=1015 adultscore=0 bulkscore=0 lowpriorityscore=0
- phishscore=0 spamscore=0 suspectscore=0 impostorscore=0 malwarescore=0
+ priorityscore=1501 spamscore=0 phishscore=0 clxscore=1015 malwarescore=0
+ adultscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220041
 
-dwc3_prepare_trbs() maps pending requests lazily. A request that needs
-more TRBs than are currently free is left on the pending list, mapped
-but with req->trb unset, and is mapped again on the next kick.
+The controller prefetches the TRBs of a transfer into an internal cache
+that holds a fixed number of TRBs, determined by the core configuration or
+15, whichever is smaller. The DWC_usb3 3.30a and DWC_usb31 2.10a
+Programming Guides (section 4.2.3.3) and the DWC_usbx_ctl (DWC_usb32) 1.32a
+User Guide (section 8.2.3.3) require that the number of chained TRBs needed
+to construct a single packet never exceeds the configured cache size minus
+one, where the -1 accounts for a Link TRB when a transfer wraps the TRB
+ring.
 
-dwc3_gadget_del_and_unmap_request() only unmaps requests that have
-req->trb set, so dequeuing such a request, or failing it on
-disconnect, leaks its mapping. With an IOMMU or swiotlb this leaks
-IOVA space or bounce buffers.
+The configured cache size is reported in GHWPARAMS4[5:0], so the usable
+budget is min(GHWPARAMS4[5:0], 15) - 1 data TRBs per packet. The guides
+state this rule for IN endpoints only.
 
-Track the mapped state in req->mapped, skip the mapping if it is
-already done, and unmap unconditionally on giveback.
-usb_gadget_unmap_request_by_dev() does nothing for a request that is
-not mapped.
+Each scatter-gather entry of a request is queued as one TRB, so a gadget
+function driver that hands down an IN request whose entries are smaller
+than MaxPacketSize can exceed that budget with no way of knowing it. On
+a SuperSpeed bulk IN endpoint, a 1024-byte request scattered across 16
+pages of 64 bytes needs 16 chained TRBs for its single packet, more than
+the budget allows: the controller never assembles the packet, the
+endpoint keeps responding NRDY and the request never completes. The same
+request runs fine at High-Speed, where the 512-byte MaxPacketSize splits
+it into two packets of 8 TRBs each.
 
-Fixes: cdb55b39fab8 ("usb: dwc3: gadget: lazily map requests for DMA")
+Walk the scatter-gather list of IN requests when they are queued,
+counting the TRBs each packet would be built from, and copy the request
+into a single contiguous buffer when a packet would exceed the budget.
+Doing it at queue time lets a failed allocation or a scatter-gather list
+shorter than the request length be returned to the function driver from
+usb_ep_queue(), instead of leaving a request on the pending list that can
+never be started. The original usb_request fields are restored on
+completion, so function drivers stay independent of the controller
+limitation. A request whose scatter-gather list was already mapped by the
+function driver (sg_was_mapped) cannot be bounced and is left as is.
+
+The host side already applies the equivalent workaround unconditionally
+for every dwc3 instance through XHCI_SG_TRB_CACHE_SIZE_QUIRK. A request
+that trips this check cannot be transferred at all, so applying the
+workaround unconditionally can only turn a stalled endpoint into one
+extra copy. That copy is a GFP_ATOMIC allocation of the request length,
+which reaches order-4 for a 64 KiB request, but it is only reached by
+requests that would otherwise never complete.
+
+Fixes: eeb720fb21d6 ("usb: dwc3: gadget: add support for SG lists")
 Cc: stable@vger.kernel.org
 Signed-off-by: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
-Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
 ---
- drivers/usb/dwc3/gadget.c | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ drivers/usb/dwc3/core.h   |  10 +++
+ drivers/usb/dwc3/gadget.c | 132 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 142 insertions(+)
 
+diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
+index 294d2736cd28..f3fcc5c4d04d 100644
+--- a/drivers/usb/dwc3/core.h
++++ b/drivers/usb/dwc3/core.h
+@@ -389,6 +389,7 @@
+ #define DWC3_GHWPARAMS3_FSPHY_IFC_ENA		1
+ 
+ /* Global HWPARAMS4 Register */
++#define DWC3_GHWPARAMS4_CACHE_TRBS_PER_TRANSFER(n)	((n) & GENMASK(5, 0))
+ #define DWC3_GHWPARAMS4_HIBER_SCRATCHBUFS(n)	(((n) & (0x0f << 13)) >> 13)
+ #define DWC3_MAX_HIBER_SCRATCHBUFS		15
+ 
+@@ -717,6 +718,7 @@ struct dwc3_event_buffer {
+ #define DWC3_EP_DIRECTION_RX	false
+ 
+ #define DWC3_TRB_NUM		256
++#define DWC3_TRB_CACHE_MAX	15
+ 
+ /**
+  * struct dwc3_ep - device side endpoint representation
+@@ -961,6 +963,10 @@ struct dwc3_hwparams {
+  * @trb: pointer to struct dwc3_trb
+  * @trb_dma: DMA address of @trb
+  * @num_trbs: number of TRBs used by this request
++ * @sg_trb_cache_sg: scatter-gather list replaced by a linear bounce buffer in
++ *			request.buf, NULL when the request is not linearized
++ * @sg_trb_cache_num_sgs: number of entries in @sg_trb_cache_sg
++ * @sg_trb_cache_orig_buf: request buffer replaced by the bounce buffer
+  * @direction: IN or OUT direction flag
+  * @mapped: true when request has been dma-mapped
+  */
+@@ -988,6 +994,10 @@ struct dwc3_request {
+ 
+ 	unsigned int		num_trbs;
+ 
++	struct scatterlist	*sg_trb_cache_sg;
++	unsigned int		sg_trb_cache_num_sgs;
++	void			*sg_trb_cache_orig_buf;
++
+ 	unsigned int		direction:1;
+ 	unsigned int		mapped:1;
+ };
 diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index 702cbc8475a8..623a6b0e316a 100644
+index 623a6b0e316a..5c127f0b5fcf 100644
 --- a/drivers/usb/dwc3/gadget.c
 +++ b/drivers/usb/dwc3/gadget.c
-@@ -203,9 +203,9 @@ static void dwc3_gadget_del_and_unmap_request(struct dwc3_ep *dep,
- 	if (req->request.status == -EINPROGRESS)
- 		req->request.status = status;
+@@ -191,6 +191,18 @@ static void dwc3_ep_inc_deq(struct dwc3_ep *dep)
+ 	dwc3_ep_inc_trb(&dep->trb_dequeue);
+ }
  
--	if (req->trb)
--		usb_gadget_unmap_request_by_dev(dwc->sysdev,
--				&req->request, req->direction);
-+	usb_gadget_unmap_request_by_dev(dwc->sysdev, &req->request,
-+					req->direction);
-+	req->mapped = false;
++static void dwc3_gadget_restore_sg_trb_cache_buf(struct dwc3_request *req)
++{
++	if (!req->sg_trb_cache_sg)
++		return;
++
++	kfree(req->request.buf);
++	req->request.buf = req->sg_trb_cache_orig_buf;
++	req->request.sg = req->sg_trb_cache_sg;
++	req->request.num_sgs = req->sg_trb_cache_num_sgs;
++	req->sg_trb_cache_sg = NULL;
++}
++
+ static void dwc3_gadget_del_and_unmap_request(struct dwc3_ep *dep,
+ 		struct dwc3_request *req, int status)
+ {
+@@ -207,6 +219,8 @@ static void dwc3_gadget_del_and_unmap_request(struct dwc3_ep *dep,
+ 					req->direction);
+ 	req->mapped = false;
  
++	dwc3_gadget_restore_sg_trb_cache_buf(req);
++
  	req->trb = NULL;
  	trace_dwc3_gadget_giveback(req);
-@@ -1659,10 +1659,14 @@ static int dwc3_prepare_trbs(struct dwc3_ep *dep)
- 	list_for_each_entry_safe(req, n, &dep->pending_list, list) {
- 		struct dwc3	*dwc = dep->dwc;
  
--		ret = usb_gadget_map_request_by_dev(dwc->sysdev, &req->request,
--						    dep->direction);
--		if (ret)
--			return ret;
-+		if (!req->mapped) {
-+			ret = usb_gadget_map_request_by_dev(dwc->sysdev,
-+						&req->request, dep->direction);
-+			if (ret)
-+				return ret;
+@@ -1503,6 +1517,119 @@ static int dwc3_prepare_last_sg(struct dwc3_ep *dep,
+ 	return num_trbs;
+ }
+ 
++/*
++ * Each scatter-gather entry is queued as one TRB, so an IN request backed by
++ * entries smaller than MaxPacketSize can need more chained TRBs to construct a
++ * single packet than the controller is able to cache. Section 4.2.3.3 of the
++ * DWC_usb3 and DWC_usb31 Programming Guides and section 8.2.3.3 of the
++ * DWC_usbx_ctl User Guide limit the chained TRBs a single packet may be built
++ * from to (CACHE_TRBS_PER_TRANSFER - 1), where the -1 accounts for the single
++ * Link TRB the controller walks as part of the chain when a transfer wraps the
++ * TRB ring. The cache itself never holds more than DWC3_TRB_CACHE_MAX TRBs, so
++ * clamp the cache size for cores built with a larger parameter before
++ * reserving the Link TRB. The guides state the rule for IN endpoints only.
++ *
++ * Requests whose scatter-gather list was mapped by the function driver cannot
++ * be bounced here and are left alone.
++ *
++ * Walk the scatter-gather list up to the request length, as the TRBs are built
++ * no further, counting the TRBs each packet would be built from, and report
++ * the requests that exceed that budget.
++ */
++static bool dwc3_gadget_sg_exceeds_trb_cache(struct dwc3_ep *dep,
++					     struct dwc3_request *req)
++{
++	struct dwc3 *dwc = dep->dwc;
++	struct scatterlist *sg;
++	unsigned int cache_depth;
++	unsigned int max_trbs;
++	unsigned int maxp;
++	unsigned int remaining = req->request.length;
++	unsigned int fill = 0;
++	unsigned int trbs = 0;
++	int i;
 +
-+			req->mapped = true;
++	if (!req->direction || !req->request.num_sgs)
++		return false;
++
++	if (req->request.sg_was_mapped || req->request.length == 0)
++		return false;
++
++	cache_depth = DWC3_GHWPARAMS4_CACHE_TRBS_PER_TRANSFER(dwc->hwparams.hwparams4);
++	if (cache_depth < 2)
++		return false;
++
++	max_trbs = min_t(unsigned int, cache_depth, DWC3_TRB_CACHE_MAX) - 1;
++
++	/*
++	 * A list no longer than the budget cannot exceed it, whatever the
++	 * individual entry sizes are.
++	 */
++	if (req->request.num_sgs <= max_trbs)
++		return false;
++
++	maxp = usb_endpoint_maxp(dep->endpoint.desc);
++
++	for_each_sg(req->request.sg, sg, req->request.num_sgs, i) {
++		unsigned int len = min_t(unsigned int, sg->length, remaining);
++
++		remaining -= len;
++		trbs++;
++
++		while (fill + len >= maxp) {
++			len -= maxp - fill;
++			if (trbs > max_trbs)
++				return true;
++
++			fill = 0;
++			trbs = len ? 1 : 0;
 +		}
++
++		fill += len;
++
++		if (!remaining)
++			break;
++	}
++
++	/* The transfer may end with a short packet. */
++	return fill && trbs > max_trbs;
++}
++
++static int dwc3_gadget_linearize_sg_request(struct dwc3_ep *dep,
++		struct dwc3_request *req)
++{
++	void *buf;
++	size_t copied;
++
++	if (!dwc3_gadget_sg_exceeds_trb_cache(dep, req))
++		return 0;
++
++	buf = kmalloc(req->request.length, GFP_ATOMIC | __GFP_NOWARN);
++	if (!buf)
++		return -ENOMEM;
++
++	copied = sg_pcopy_to_buffer(req->request.sg, req->request.num_sgs,
++			buf, req->request.length, 0);
++	if (copied != req->request.length) {
++		kfree(buf);
++		return -EINVAL;
++	}
++
++	dev_dbg(dep->dwc->dev,
++		"%s: linearize SG request len=%u num_sgs=%u exceeding TRB cache\n",
++		dep->name, req->request.length, req->request.num_sgs);
++
++	req->sg_trb_cache_sg = req->request.sg;
++	req->sg_trb_cache_num_sgs = req->request.num_sgs;
++	req->sg_trb_cache_orig_buf = req->request.buf;
++
++	req->request.buf = buf;
++	req->request.sg = NULL;
++	req->request.num_sgs = 0;
++
++	return 0;
++}
++
+ static int dwc3_prepare_trbs_sg(struct dwc3_ep *dep,
+ 		struct dwc3_request *req)
+ {
+@@ -2023,6 +2150,7 @@ static int __dwc3_gadget_start_isoc(struct dwc3_ep *dep)
+ static int __dwc3_gadget_ep_queue(struct dwc3_ep *dep, struct dwc3_request *req)
+ {
+ 	struct dwc3		*dwc = dep->dwc;
++	int			ret;
  
- 		req->start_sg		= req->request.sg;
- 		req->num_pending_sgs	= req->request.num_mapped_sgs;
+ 	if (!(dep->flags & DWC3_EP_ENABLED) || !dep->endpoint.desc ||
+ 	    !dwc->pullups_connected || !dwc->connected) {
+@@ -2040,6 +2168,10 @@ static int __dwc3_gadget_ep_queue(struct dwc3_ep *dep, struct dwc3_request *req)
+ 				dep->name, &req->request))
+ 		return -EINVAL;
+ 
++	ret = dwc3_gadget_linearize_sg_request(dep, req);
++	if (ret)
++		return ret;
++
+ 	pm_runtime_get(dwc->dev);
+ 
+ 	req->request.actual	= 0;
 -- 
 2.34.1
 
