@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797929862;
-	b=qU4CGf79qxeYy33lLZ75P+78puVz6hUiV9Vc701TdUSWj71GBKFZxu1k4xOiHBU0zxOd
-	 ixEa7MDYiRkF+v9wAZ3IpTm42wfkUymuE2dAaqS0E6rMCshM42c0hDv2McDijI+ZyLFyx
-	 PWS7giSak89JAhUTA+RFgaZ4527WUjuP7uCc64KxPgEgvDqWhU18kMKVTfmLTzS2dhPCb
-	 +La97g05GbFKAOOkBN3uYyh/vKxHO+meZFlcTZdCKlC+YA/eeRpS0Zx3sQHm+dj3GTzHX
-	 GWjSH2eY7Hek9jf6NZDq3Z54i0/jtBmB34Jxv3uJuDBslqYKzPGZVL6yEJC5XNOjqtw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797929862;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.82.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797929879;
+	b=nSM9iQlbTDu1REqHqkS5DjuwZKOmD40prKj94eZeN/whzWjMpHy0ssW8H4Z1WVyvRe9X
+	 Vkt91jdsKOHbORt2eu0zTI2EarD3f/E3nAZCY/ZUfy4rotl8HxAwnpbCEr+bV2Mepr35K
+	 p1vIHtxcFuKFKckwDHynAnMd8MrhVE97zIOnfqwfqMrUzd1rI4KSbweCgxdMdVpnhBqfd
+	 CdaxTT7tdT0Es9fG9RMAvC6fqaKq2SVOhSSLwGqgIlJMUQ8gY3ukTrcWIiuZ9PANiZR/x
+	 qxw92/DbJHOddI9eoi6yZ0G6ZGS7EwPSQGI3WQM5CxCx4gt60zmbozYxB1goiUVIyNQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797929879;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=d7vTMXl5+RLH4m3Rxb3PHxnol5HQ/ud0VSGa7ufFkxY=;
-	b=OfJjUU6+BT/0fStSnHHJblonDPA8olyRDy6WOzlpLjxpY4wwu+BonlPqM1YzAzJ+pGXo
-	 9dL9TiQCuqB1zoPiY5i2kCGc2k8ol7TBR+saCadRidQ6YoPl+zXkcxLP91PDrTwoT2B3C
-	 n7VBGON59g3M6TAbeOlVe/0URTgcxmeFIuLT6EBzKg8cWYwQeS4YnQOAHiG63T0ZbtY3l
-	 k0NL5NMFY98AaPfCZDd00q1+9gQyqh0hpFcAHH/vokFiUjQB7GyJm8u5TvphsBR93fDD3
-	 B3FczT9rL9dQERbT8NL35EPnhfRIXTn6+YrQXwNEnFHAgXX3TOKy74RGcE4F25DHY+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ebCqEERl;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=M1xn3yaYe4Kdca1N6e0TyqkuQwqVyTj+x8HoTzc9CNU=;
+	b=uhpCWo+ksz5tZIFHh9w8AeNmz3S1dd29RA7VAsFqaAyLkEKjpVBOmDfBB39/x21I1t/f
+	 uF9tJJr2YdpawLPTv7AjA9OBFdyhwRO8ZX8CFLrpmnrtWbEfkQgIXrejeZcjLUStkmTYT
+	 ReXQzOyPQAX23HllBpeW1sPv2ch20HRgfFD7SddpTHYUtepFHj/OkYyjk35jdIa3kDqXq
+	 f6cLDwJ/OP35HJtv69Zi5pEe+OrVLynFRaCtosBPB1W9uvcv0sqTRjJ9irfhE4UH91kOr
+	 yeP4gzvkAUIhg69a6nHLSzgs3XzTjdVR2aesCbf+sFvRUoxrXpkzEGllptKR3/jHTnA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ou6PNccn;
+	arc=fail smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0388C606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:57:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0388C606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE970606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:57:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE970606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ebCqEERl
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso5380995e9.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 00:57:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ou6PNccn
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1a3c08d6928so659005c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 00:57:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797929878; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kTWUufwqe7MMfJc2xb9rTifzWyhUB+z0LhuqDZWhmpKmxD2Wa+AEBF/2Xl1WP9iyE+
+         QusuZRvZMg4aTlysK3ZHWcHk+oDt7wRP1CH6LHI3M+gYJqfWc7WS4W2AWfhSudh5U1sH
+         HfCDZvV8ctp5B/L3LKPw9HwN1OHpw6NjcwQYhj7ksNYzwUbmgLxk1fpdKPpSEP0mmAaA
+         Rq5lwIHaSFPqGgdfD4yrXzQMApn3Htbsx3JtldS4dWuqB+smqx49pJEROS3oi+iv77YU
+         I9FJwihSepiWcRIdAdg7WildkSadj535pK/H6eLe3kGOcPCiv2IvkVAqOgF5Rt9CqV1S
+         1WIQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=M1xn3yaYe4Kdca1N6e0TyqkuQwqVyTj+x8HoTzc9CNU=;
+        fh=m0PCWfYjEN02yNi+A3oncr1XcvAb+WMooNjly+uxpkA=;
+        b=f+LvsoM/At+YHtWJ+5b5HJMiVwqtA+kNwrMW8QBJrKYrz8oEa6a6cVuUT5Y2xv6aTp
+         ikmZBkoqw1IdiXoO3c8hxqE/8DB36bkQ6G+4nuoBmEqCDdttIDItI1zoDeLWTd/LkvoZ
+         8LsbxvYx+LFRAOeOiMW5rLUpUYVtEc1M7Pc2cf8AbpQTt+8Y9IC/IQ0HJGq843Fqb1ov
+         qcpyHVy3rRzmU6dG/DjlVZsYVsp5V413Pt4EKhkNLVhhqTFwWG3uSpgzVlfPjqCg275f
+         qw5LiDjlzgTOSBB/CKMP6Os00bMbTHpINM5pMZCDJEwCnAWt8ztF/jEXeDTykMLLRGZB
+         UEqA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797929859; x=1798534659; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=d7vTMXl5+RLH4m3Rxb3PHxnol5HQ/ud0VSGa7ufFkxY=;
-        b=ebCqEERlkN4lnphks70YakBaWfGYwPZZL4/TLRXaTQ2Jz+yHL5TE1KVzKZHoPKAdWG
-         xUf+0gBUS4AvHtdROcErFNnL2GErdpGNOq37HPSedIDbHUrwdkMXzIJh5bA+FkHkyfki
-         6/xFhqOjReao9hlgrnNawtQ7UaPkGny8T9l+RiSaDUusRdbJgBTLqWi/cxinz0SiYPNx
-         O1cVZvR6I58IVTTzJ9JMdV8Fi9qnO1obx2dMz/xcsng/e3hiCtMAj9Zi8kKpJ4L72vey
-         cAox4q8MZ5YRiQUgi4LUvGZ4e0dYaC6YF0K/ufvMBv+SQ6egOr4xOQssC/8RP26PIbra
-         fbCg==
+        d=google.com; s=20260707; t=1797929878; x=1798534678; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M1xn3yaYe4Kdca1N6e0TyqkuQwqVyTj+x8HoTzc9CNU=;
+        b=ou6PNccnAJpkDkMZ5xhPJd76m/lB5j/htNwdrgiaXFp6cQRnAiHI+CyASHHHJqqOgz
+         OtSQ66wZOLPS10CCK3Ca2QwJVY3nhA4y/8E/RwSN8GzZfoFxxDPAULKINpqvc1me3E2E
+         ceRQB0lY4EI1IbeDeB2iDZv7n5JEhVYBwJwxtf8Q76AdJ8FX9DWiQQiHzOz7Bg76ysKM
+         kXQqYTIn1XmmnZayKL4MU1/o50Bs0kTSgGv4rPUPzujiB8FC8uh5CLJaFaTaDC2xJQzO
+         Paiebmv/tJXWRnAhCjrwUFSwX15n/bYF9WYKLm7xCIVolGs3lK7ui2uW7HUcygOZRFFs
+         Rw5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797929859; x=1798534659;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=d7vTMXl5+RLH4m3Rxb3PHxnol5HQ/ud0VSGa7ufFkxY=;
-        b=aDSTkxpCfVK7h3HIjI7j3jA2UV189TbI3l4RDkSj8RDXa3fhkq+cxEiJD5qZZLqfyx
-         8QiMwnyNwXKIV3BWeR9PbxhRPl0Vrok5ew8AQDamYX5iiDiDOMPKtSKd6kAT5MZNZpjn
-         cv5ZNd0RziYUh48IpTwvw8H+Jb/fElWBVx/M1qRFjwmAyu+2oDa6qTZc5hzyTbYynw+6
-         cFZ2JoIub4sf8i1Ry/u7G4f5OgfdHW4wPKBIv0jT5dtQ7ffq0eszd0aizyds1NvQRINn
-         Ydu3S+ezhc0jOW7pAIT/SVxA/dqPGrI2ofUMPssW9Bn4mE3s7cfup0otQZ7rDkrdMhcL
-         NbxA==
-X-Forwarded-Encrypted: i=1; AL+hErHkuYLMVEUi27YLYWjGamGlE33AnKCpu61jURHOXBZEHxsp2LgvXelq0XzFVX99t1s2B89FjGk6EnFx3fg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3PJ3NXmjSBNrJxRABNelSf4kloAaQojIvZjGh3ViSQ/anJsID
-	dslAeuwVIcXE4S4saIt9AeDn2BzsPqj8Zd3vh8K9rhS/7o7OWH+XrgUb
-X-Gm-Gg: AZFdTZciBL8ZOcCagUWCZVvUQriE6mQz1TX1Iv74n7TbgkxAVZjwsO+4zHEypyp7CQa
-	JiJl41FQhxwuVacvpZoFCKZJq04AgngQEeXwog98TffmVzTp+m9w1N0vKVeEXXVRaO/eq9ha4qw
-	4uGSSpsD6NurJAAPSHWlsMeXJ7oVdKUOMnuiY3puVIGzHvxWKo+hYdUB4A2Rt+SsMs7rzui8Io6
-	WQZlPZX7OnRgdQb7Z/eXf2+AMyRhNZq9lbDlPAIxTVQZtzE8J6QKHrH/yaF9Ebqt4S37yfzA7jA
-	mK9ocqJSqhxNnyn4ZHIlAqgdgVF9cucCkvwwrpk3R0WzYErmq5xN193LmtAQ/u6eVdwo3S7ZU4B
-	NdKKeB2KuDGX/cN4Z7k0xTTZlz7a8AtQT/uZQrSqzeLoSM5Obzl7D9lbK54dWo1gWVv7fLxDgBr
-	VVdpjps3PCj1/kUoUDB0SDICwse6DmUNanGDr1XAF8CB57XlQDnahvyBf0vAfkviQLfI3eJlg+9
-	9KnQLKcFAiyF8+mqcCQYPz9ZOaxkqQ9z2LQVwAWoaQTJcKK289dutsDYoJPgwJX1I1Xzve6dwPW
-	BB/5te4uwOsMLBOPzPUV/AbTEFnPjZhPQK+lLdFUkXyo70/+YLHfDIb/nE6yoXAdkXPDLrhafJq
-	76c+fgVpA2wWZ45PWq2zQ6y1HZx+U5P6LAw==
-X-Received: by 2002:a05:600c:4684:b0:4bd:9135:5a95 with SMTP id 5b1f17b1804b1-4bdcf85c88dmr26399275e9.2.1797929859415;
-        Tue, 22 Dec 2026 00:57:39 -0800 (PST)
-Received: from MacBookPro.tailc5ff58.ts.net ([2001:16a4:13:60fb:f46a:92ce:2d9a:7e74])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm209992535e9.7.2026.12.22.00.57.28
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 00:57:39 -0800 (PST)
-From: Mohammed Alquraini <mohammed.saad.alquraini@gmail.com>
-To: Eric Van Hensbergen <ericvh@kernel.org>,
-	Latchesar Ionkov <lucho@ionkov.net>,
-	Dominique Martinet <asmadeus@codewreck.org>
-Cc: Christian Schoenebeck <linux_oss@crudebyte.com>,
-	Juergen Gross <jgross@suse.com>,
-	Stefano Stabellini <sstabellini@kernel.org>,
-	v9fs@lists.linux.dev,
-	xen-devel@lists.xenproject.org,
-	linux-kernel@vger.kernel.org,
-	Mohammed Alquraini <mohammed.saad.alquraini@gmail.com>,
-	stable@kernel.org
-Subject: [PATCH 2/2] 9p/xen: don't read the grant references back from the shared page
-Date: Tue, 22 Dec 2026 11:57:13 +0300
-Message-ID: <20261222085713.34698-2-mohammed.saad.alquraini@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261222085713.34698-1-mohammed.saad.alquraini@gmail.com>
-References: <20261222085713.34698-1-mohammed.saad.alquraini@gmail.com>
+        d=1e100.net; s=20260707; t=1797929878; x=1798534678;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=M1xn3yaYe4Kdca1N6e0TyqkuQwqVyTj+x8HoTzc9CNU=;
+        b=SJ47PRWs46y1OynP0szyl4khplPZqADE/tdLia/2X5QhRIMe9JRrmBBH6itDL4VjMr
+         /o8dC0LYuZohIqYWrT7VG+26r4BdGMfJMa7F4dLMjnJsqWznNQWe8Vs1kqko07Zn5G6+
+         glJ4z5QxdNl1lsSvLgLInlJFBn4lwnv7IyFhCwC0+eo1NpdoNoE2sgYLnUDYPb0/R6KF
+         BmGR8VjtTCKqKXB/LdaIr5ejinQTfIlhRqO9EO5UX/49FF0u8SjjwmnpfVjVH9rlt6yG
+         uaqAuBxhHwWki5SVoQbUYGp8/waAjfcMHiPSYgD9GBuSlJPmy3OH0EACMn9wZWgFqWGG
+         EX5A==
+X-Forwarded-Encrypted: i=1; AL+hErGtOi9Wi2Dk6E/f1+j26TXb+AZOu8cDP3tSIVlz3xWLvv1ZP/m0DqzcAwkv8lNGjHaXxC3Ju6d5QwkvU9Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEb7oll2/6yYHap1ZLbS7OeWdYbDH9XmdaVHsZIFivzD5P6QoYt
+	NuHI6gh1hr2PVeSVtK7E6EBHoZxEYWyfgE/sbAWNC5UXxdjJDWI1UrlLY8oBO2+wmeX0TVdgnb5
+	XNGIcUz7SccDUIUwCWE7ROjADkeH0ono0ye4h5iJc
+X-Gm-Gg: AZFdTZc9B3GgPXmwuF8U1wVonB3KwaYS6VVv+d2u4obFdXAGpZj8xKV5F1AHERLq2hu
+	xdp8VvtcD2kbp69vsJMZTYX7dk6FOcxGAx8ZTc/jDTK8vdWuOyee684tSZmbqD4C8VGBTJDJOYN
+	bUgegLpL8NrGW/mR+PhAqZztMbvGHalPxT3uGbfFzw+tMQ1p47aXi+yEU5lNDfFPONwK6CM07kV
+	4xqwzcZcjW3qcvlHGnwh4YCj5UGxzoLM23xx+ZVzgssFEbBtDGuPBdmZsbBmsj44K/dKC5R6W0X
+	dqEn7hSw08RBbb4Rdt7x8To27gV9NYPTJiTeYGt0yHW4X3kZTYxWAMaG8GNxjBdSYMAPXCHxqqI
+	6fhVfzv05JZo6v0JsvG6ywmaG37np1MjkkkH77b3HJopW7e6fkD6SK6kV2aOWGEMK1bm28miJRa
+	7ON/0OlhKf9x/L
+X-Received: by 2002:a05:701b:418a:20b0:151:2e62:fe6d with SMTP id
+ a92af1059eb24-1c9b731b855mr1320806c88.22.1797929877085; Tue, 22 Dec 2026
+ 00:57:57 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,79 +104,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261220134402.1021531-1-glider@google.com> <oftmq5smv5qvrypgpuwquhlaatiomsl4qyhmfmsrimhqcvfphl@patxtuwrpep2>
+In-Reply-To: <oftmq5smv5qvrypgpuwquhlaatiomsl4qyhmfmsrimhqcvfphl@patxtuwrpep2>
+From: Alexander Potapenko <glider@google.com>
+Date: Tue, 22 Dec 2026 09:57:19 +0100
+X-Gm-Features: Aa3M54oPMaSgJj7O8YljHRdSSqMs6WcgBFp-xNY95SaKcFSzrW79cCepye7qVGU
+Message-ID: <CAG_fn=W6tFYVY_MJjDf6MYU8ZQJ1XsgBgm1Uqg4Gu8n+TKNGnA@mail.gmail.com>
+Subject: Re: [PATCH] maple_tree: fix out-of-bounds read in node_finalise()
+To: "Liam R . Howlett" <liam@infradead.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Andrew Ballance <andrewjballance@gmail.com>, maple-tree@lists.infradead.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-xen_9pfs_front_alloc_dataring() publishes the grant reference of each
-data page to the backend in the shared intf page, and the frontend
-reads them back from there: xen_9pfs_front_free() and the error path of
-xen_9pfs_front_alloc_dataring() pass intf->ref[] to
-gnttab_end_foreign_access(). The intf page is granted to the backend
-with write access, so a malicious or buggy backend can replace the
-references.
+> I have the same fix in my branch.
+>
+> This does not affect any user - it is benign, as you stated in your
+> description.  So we shouldn't be sending it to stable.
+>
+> My patch also changes the kernel doc to make it clean what end
+> represents.
+>
+> I've been holding off sending out unnecessary fixes until after the
+> holidays but this is the second one of my fixes that has been sent out
+> recently.
 
-The frontend then ends grants that it does not own, which can revoke
-access given elsewhere in the guest and put a reference on the grant
-table free list twice. gnttab_end_foreign_access() does not check the
-reference against the size of the grant table, so an out-of-range
-value can make it read and write out of bounds. The data page grants
-whose references were replaced are never ended, but free_pages_exact()
-still frees the pages, so the backend keeps access to them after they
-are returned to the page allocator.
-
-Keep a private copy of the references in struct xen_9pfs_dataring and
-use it to end the grants and to reset the entries afterwards.
-xen_9pfs_front_init() caps the order at XEN_9PFS_RING_ORDER, so a
-fixed-size array is enough.
-
-Fixes: 71ebd71921e4 ("xen/9pfs: connect to the backend")
-Cc: stable@kernel.org
-Signed-off-by: Mohammed Alquraini <mohammed.saad.alquraini@gmail.com>
----
- net/9p/trans_xen.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/net/9p/trans_xen.c b/net/9p/trans_xen.c
-index 9c02aab53584..91fc90355c6f 100644
---- a/net/9p/trans_xen.c
-+++ b/net/9p/trans_xen.c
-@@ -48,6 +48,8 @@ struct xen_9pfs_dataring {
- 	struct xen_9pfs_data data;
- 	wait_queue_head_t wq;
- 	struct work_struct work;
-+	/* intf->ref[] is backend-writable */
-+	grant_ref_t refs[1 << XEN_9PFS_RING_ORDER];
- };
- 
- /* One per 9pfs share */
-@@ -304,9 +306,9 @@ static void xen_9pfs_front_free(struct xen_9pfs_front_priv *priv)
- 			for (j = 0; j < (1 << ring->ring_order); j++) {
- 				grant_ref_t ref;
- 
--				ref = ring->intf->ref[j];
-+				ref = ring->refs[j];
- 				gnttab_end_foreign_access(ref, NULL);
--				ring->intf->ref[j] = INVALID_GRANT_REF;
-+				ring->refs[j] = INVALID_GRANT_REF;
- 			}
- 			free_pages_exact(ring->data.in,
- 					 1UL << (ring->ring_order +
-@@ -380,6 +382,7 @@ static int xen_9pfs_front_alloc_dataring(struct xenbus_device *dev,
- 		if (ret < 0)
- 			goto out;
- 		ring->intf->ref[i] = ret;
-+		ring->refs[i] = ret;
- 	}
- 	ring->intf->ring_order = order;
- 	ring->ring_order = order;
-@@ -400,7 +403,7 @@ static int xen_9pfs_front_alloc_dataring(struct xenbus_device *dev,
- out:
- 	if (bytes) {
- 		for (i--; i >= 0; i--)
--			gnttab_end_foreign_access(ring->intf->ref[i], NULL);
-+			gnttab_end_foreign_access(ring->refs[i], NULL);
- 		free_pages_exact(bytes, 1UL << (order + XEN_PAGE_SHIFT));
- 		ring->data.in = NULL;
- 		ring->data.out = NULL;
--- 
-2.50.1 (Apple Git-155)
-
+Cool, thanks for taking care of it!
