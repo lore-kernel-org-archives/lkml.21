@@ -1,61 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797941355;
-	b=M6pT+6mtLRzMsPbkQDPqrr8l9Z3taMHjgLCxb5W4OE4AOgYiqs2mhr6z3MsBZFvXNnma
-	 ntYMomlo6loB8eTDFacsNdeVJRZlgVKaK745WOKTK3NEfx250CQKDW9OpRZmy+1G7utuU
-	 YB+alX/MJp49QAzc84Gjkh0+r40EuvUinwZcsjO3wtkYmm2pggOHWRL8hKYI6vEc1eS9x
-	 i7cgCYiZua1z2c069epMO+6kC90QZkZF2CGNLGxFcQ5TnTlvT2BW9l4KHbxhOE4+OBTjo
-	 N/N8EqcEeX6rbUcwJK88HcznVanJ/Vd3LYPOle7gEQkLd6EK+Qb9iJ+nilRandybUSA==
+	t=1797941516;
+	b=Zkw7xZgVSiCJXmGplpe7fh1+L6wyP5PfW93Yzw9jf6MNs6h5MfdZr5lotvuULkGO04Q9
+	 xnWpP7uq/GPO5yRPwCJ9paazK+bsFAK77yUtel5DK9CdQjkfZX86OygNgHUA17hIZc2A9
+	 hYEV6YYrKWmzRLLePhw7nJEqX/A6TUmVQV2+unEw9J01nO8MuhhIiexxF5n8JTMXG7gXZ
+	 u5KpVa5KXjw1/mbqIsufAoUDW/7+O9eqkxqeJLXOL8QJU5wPqL9IZjZ0TzBlWDWqxyvG5
+	 xOvzFZHBCG6A8bCOviuRV6a8Cp1boKphE7Bpli1zM4KUYEFqTwKAp3asmjnewoq8t/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797941355;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=q+2qfJD79lQaCNSiCcUaVtB53OR+MeoaDJ3RmAFQxeg=;
-	b=nUg7J23WmsuW43nm3k0eC0nZBTLa2FqroMvwd65JGkMsrNpvaTbMOL69NR6eoF3CsrIN
-	 //N2a4tnZilX1lthTnWAXxzz8HustoZ4tdHmyZjq7tHzz2hu2DdkmhOYY8PFulZ8LFs77
-	 M/v8TlU5iwO9MWRNVMGHosUDqQ8uSN60xmMl2CnPERMlSg+a5l3DdcPcdzjQzGdWzHqHT
-	 W2hASCBoYfi5gkFYBCfZdVgP72aJ0Jh24PU4gSy1v52RQtYYSkrxsdonDWZgUeREOTg6x
-	 BhNvcMDn0L7IPnxfyVyWVFk+8Lt6lhGN7bjc/7CLqAwF4D0z95Kzv8sdUKNuarNrnrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797941516;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OF/FizNsdzzD2WOKYdJW4MsDITzwAiJNaL0TpgyPRcI=;
+	b=gl6n++nVLVNcstx2+uA1n/FUpgPWWZzn4M+c19Yv9yzMbhgfY7q6Eb1AlRhOi/QNUZv8
+	 azEX/RGuyPykSmfzZfxpjbn+ak/xHD0qMmrX06l/2PelaG3nT0qkeN/JsJMKw8/I4oy0E
+	 XPq/7CTRBW9X8DhXW06jCQYTOQTRiy2GCRG13s/WUmW4uCZ7RhrT58dfw+7WMzEd94Xzj
+	 DX97XIYIq1NherDAcWSs6yEPEtCkxfelB5CINd4tBtZlIkWm1XKfkmWH7t5pFXGHpEj3L
+	 h4JdJGzxKzsKOokyRx3RxNZ7DUNzktJtCYl01ye1lc4HxmvexhR06Cf3+yU/2rN2xhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUVslapp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o5LakoMn;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65555606A689;
-	Tue, 22 Dec 2026 12:09:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10085606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:11:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10085606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUVslapp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34B691F000DC;
-	Tue, 22 Dec 2026 12:09:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797941355;
-	bh=q+2qfJD79lQaCNSiCcUaVtB53OR+MeoaDJ3RmAFQxeg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=aUVslappmRHPQRsckLONArS70NnLDPmMasAbA5mmnkDe91Y2D0Z0ECHQX5A1gSYa4
-	 LSNfTyRvdYUBEaE6FXdQWheog8D2qZh7NltjRaGY1ny7gzyElPWDTQxqICDnVMj51I
-	 HZgPvd3q1of00goSz54yU81Mp4kqVTWSXiZx9Gw/K6VOwRtrp9UExBTBXRg3932vEg
-	 zPNsaKVWV7EpvIHx33xflJPycgRJNpGBESpmM4X+5UWdYnm5vKe9QTvoiX3f2ztrbq
-	 hsxNFPyhamXlLHJysSO3TyR67hB35D7RjUsvNQwbPB0WJ8TBuA2aKbZrSlxx8kmcCZ
-	 UdsquDT5zN6Cg==
-Subject: Re: [PATCH v3 net] net/sched: cls_flow: pin file with get_file_active
- before reading f_cred
-From: netdev-bot+sashiko@kernel.org
-To: tristmd@gmail.com
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, brauner@kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- tristan@talencesecurity.com
-Date: Tue, 22 Dec 2026 12:09:13 +0000
-Message-ID: <179794135370.3133.15088519853826572418@kernel.org>
-In-Reply-To: <20261219010612.580663-1-tristmd@gmail.com>
-References: <20261219010612.580663-1-tristmd@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o5LakoMn
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8f22638ba4dso504403b3a.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:11:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797941515; x=1798546315; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OF/FizNsdzzD2WOKYdJW4MsDITzwAiJNaL0TpgyPRcI=;
+        b=o5LakoMn+w8eCDcLE0Ldhv0WsMsK9rV7/8EYUwF7ZlT8LmToFz421f3XOzPsK/ZaCR
+         UeFNSHSj7XIUKFfJXrIJH7lmOYbf7SLLoBbr9ZwR/Se4MPBmXBJjGu4lyQENBTcMnG8Y
+         KFiwrjdyuoH+sHYHQr+Gru4a759Zkl3ElXPRRjY55Xj7nPlRiim+mrIzPSnZk/12+aDa
+         c1bHw19VmbkFeB2iFFNwwnIGGjkOOOKThyNqlqjzDvlbEMhw0afDaqPlTsiP7NJl6LT8
+         QqrF65NLxGi78oBv+6ZwvifyKqMkC/pQ7jFVQ/yeoiaEQKHt5MwC40co+xcFY70ImTW5
+         xNcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797941515; x=1798546315;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OF/FizNsdzzD2WOKYdJW4MsDITzwAiJNaL0TpgyPRcI=;
+        b=Ito4l2uTVcgiRehPVmxBGtupYaitobWS71D+YLPsBEVKBFPhmX757Lo7EqabTFNjRW
+         EzKOH5ycFJMk3expy0njKK9tqW4MbEE5X8PEfStT7FhiOnlXFL29b223+jVj3OFxg8ZG
+         7BsdaSK5PIEep7NGVGm4esk2R9jlnoFrGi/bTrGgCkMbM+04isIweBUuLtV7bGN3ZEg7
+         SFC7ZltNTIXR68T12yinPl2b8DILtPoPoRfs+n1HEuV2igSOIfCSD4T8OLmXBjmTL7zP
+         Djq9Oh4aw/wygKG6hOHyWhDruuUvhbZLVeaKe8cGU7SCG2+gcYb5Hn4BvnmPPjOnxPDd
+         5vOQ==
+X-Forwarded-Encrypted: i=1; AL+hErEUC8eB5mll5przo6KfZW+XLznypQdlaoBe31C5d/FZugEwbCkGYN0UIpfmCsIoxfv74qnu79P4F7jZ/NM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGRu6MtPmqPBi+17LqmERTTBcVsU/6OQ3zLWBbQ0ng6PJKaBgrI
+	yLJDzQhp16olzhDRJdLuLQ7jkx0coVoy8cvSp/gAK8l0VdmXP4ZdPp4u
+X-Gm-Gg: AZFdTZeWn8fktH9GpBjYaHWFi2jK9Jwv29dQICgLrvTRPmKWbryuyiKGZxTikFCOO5B
+	DRa492Qa7RTrE1vG2USXo5V+u+mnCqlOlo54WG+KJTUnWskJGJH5oa/FlrnIinmdt5W/w+UERZ5
+	vYcc7C0qHjH6CuNo9i/AA0POpEiX0TIN7jO4V3iTbk4rqyVpxj44Ss95J0dJXNqEILF8++ESbt0
+	ezGvrVDanL9NK2Dr4fPkuhCM78UAFHetaFxfobWqQc1XXGIBHvkFuxDn2E4eQW4iQvAmPcifbUs
+	9e07+jp7TGo0Xbmac49rsf2whWrWvCUbeiJ7rA6d52q02kANObKu6rUNvMqAz8m0BTs1Rvc7H/U
+	N2o2zJhrT+A/s5PeMt88d19fRJUTRT2VvY3qobK0FcAEUCKgiaDYsfy4ZXnBTxvDDSkEMs70SaC
+	1IbY0eF5sPXb8Xk4ooE9jzDRkrpYbW1JGjd9w4pW6EQPmPVvto7gGt9tE7BOdVk/6HZ8/pCsO7+
+	N9mPKNyqLxrydEz1nk7rMR/sOjuuG9D94jeGvgOxtB6pavMkAdwGYmuCcd7WaiTdI6P3tUzuxCg
+	+C6Wf014X9QqTDTArDQleqIaxUf8LY+ILTn1IkmO5Y4W56tyva6mA8zEJ7fkKgoXwbZmUzFBa1f
+	MS/JaI9O1IYgbau1W83Wg
+X-Received: by 2002:a05:6a00:4f89:b0:8e3:1dbe:2bc0 with SMTP id d2e1a72fcca58-8f274c6bd15mr1662521b3a.19.1797941515170;
+        Tue, 22 Dec 2026 04:11:55 -0800 (PST)
+Received: from NV-J4GCB44.nvidia.com ([203.18.50.8])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246294ab8sm8288943b3a.52.2026.12.22.04.11.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 04:11:54 -0800 (PST)
+From: Jianyue Wu <wujianyue000@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>
+Cc: Jianyue Wu <wujianyue000@gmail.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	linux-block@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH 0/2] block, mm/swap: skip non-persistent block devices for hibernation
+Date: Tue, 22 Dec 2026 20:11:44 +0800
+Message-ID: <20261222121146.209419-1-wujianyue000@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,154 +109,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+This RFC series prevents hibernation from selecting non-persistent
+block devices such as zram and brd as the hibernation image target. It
+is based on akpm/mm-new (14b95caa9960).
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Currently, find_first_swap() and __find_hibernation_swap_type() accept
+any active swap area with a non-NULL sis->bdev. If a RAM-backed block
+device such as zram is active before a persistent swap device (or is the
+only active swap device), hibernation writes the snapshot image into
+RAM. The write can fail under memory pressure, or finish and lose the
+image after power off.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- Patch 1 adds BLK_FEAT_NON_PERSISTENT and bdev_non_persistent() in the
+  block layer, inherits it across stacked devices, and sets it on zram,
+  brd, and null_blk.
+- Patch 2 skips bdev_non_persistent() swap areas in find_first_swap()
+  and __find_hibernation_swap_type(). Active zram swap devices remain
+  usable as normal swap while hibernation targets a persistent swap
+  device.
 
-- [Medium] flow_get_skuid() and flow_get_skgid() in net/sched/cls_flow.c
-  now take a short-lived file reference (get_file_active() then fput())…
-- [Low] flow_get_skuid() and flow_get_skgid() previously did only plain
-  loads.
-- [Low] The patch adds #include <linux/fs.h> to net/sched/cls_flow.c for
-  get_file_active(), declared at include/linux/fs.h:1317.
+Tested in QEMU with zram, brd, and virtio-blk (/dev/vda):
+- zram only: automatic test_resume and SNAPSHOT_SET_SWAP_AREA both fail
+  cleanly with -ENODEV.
+- zram before /dev/vda: automatic test_resume skips zram0 (zram0 mm_stat
+  unchanged) and writes/restores the image on /dev/vda.
+- zram before /dev/vda: SNAPSHOT_SET_SWAP_AREA on /dev/vda succeeds.
+- brd (/dev/ram0) only: automatic test_resume fails cleanly with
+  -ENODEV.
 
---
+Feedback is especially welcome on:
+1. Whether BLK_FEAT_NON_PERSISTENT is the right block-layer abstraction
+   for devices that lose data across power loss.
+2. Whether explicit resume=/SNAPSHOT_SET_SWAP_AREA selection should also
+   reject non-persistent devices, or only automatic find_first_swap()
+   should skip them (e.g., for test_resume).
 
-net/sched: cls_flow: pin file with get_file_active before reading f_cred
+Jianyue Wu (2):
+  block: add BLK_FEAT_NON_PERSISTENT feature flag
+  mm/swap: skip non-persistent block devices for hibernation
 
-This commit changes flow_get_skuid() and flow_get_skgid() in two ways. They
-now take a READ_ONCE() snapshot of sk->sk_socket, and they pin the socket
-file with get_file_active() before reading f_cred, dropping it with fput()
-afterwards. This addresses a possible stale credential read since the file
-slab became SLAB_TYPESAFE_BY_RCU.
+ drivers/block/brd.c           |  3 ++-
+ drivers/block/null_blk/main.c |  1 +
+ drivers/block/zram/zram_drv.c |  3 ++-
+ include/linux/blkdev.h        | 10 +++++++++-
+ mm/swapfile.c                 |  6 ++++--
+ 5 files changed, 18 insertions(+), 5 deletions(-)
 
-> diff --git a/net/sched/cls_flow.c b/net/sched/cls_flow.c
-> index 2ef449706638b..6ff6f2064b35f 100644
-> --- a/net/sched/cls_flow.c
-> +++ b/net/sched/cls_flow.c
-> @@ -17,6 +17,7 @@
->  #include <linux/ipv6.h>
->  #include <linux/if_vlan.h>
->  #include <linux/slab.h>
-> +#include <linux/fs.h>
 
-[Severity: Low]
-This isn't a bug, but linux/fs.h is added for get_file_active(). The new
-code also calls fput(), which is declared in include/linux/file.h, and that
-header isn't included directly. It builds today only through indirect
-includes.
-
-Should linux/file.h be included here as well?
-
->  #include <linux/module.h>
->  #include <net/inet_sock.h>
->  
-> @@ -208,10 +209,21 @@ static u32 flow_get_rtclassid(const struct sk_buff *skb)
->  static u32 flow_get_skuid(const struct sk_buff *skb)
->  {
->  	struct sock *sk = skb_to_full_sk(skb);
-> +	struct socket *sock;
-> +	struct file *filp;
->  
-> -	if (sk && sk->sk_socket && sk->sk_socket->file) {
-> -		kuid_t skuid = sk->sk_socket->file->f_cred->fsuid;
-> +	if (!sk)
-> +		return 0;
-> +
-> +	sock = READ_ONCE(sk->sk_socket);
-> +	if (!sock)
-> +		return 0;
-> +
-> +	filp = get_file_active(&sock->file);
-
-[Severity: Low]
-This isn't a bug, but the old code here did only plain loads. Every
-classified packet now does two atomic RMWs on file->f_ref:
-
-  get_file_active()->__get_file_rcu()->file_ref_get()
-  fput()->file_ref_put()->atomic_long_dec_return()
-
-A filter keyed on both skuid and skgid pays for two get/put pairs per
-packet.
-
-When several CPUs transmit for the same socket, the f_ref cacheline would
-bounce between them. It would also contend with fdget()/fput() from the
-owning process's own threads.
-
-The commit message doesn't mention this fast-path cost. A lockless check
-would avoid writing shared memory on every packet: read f_cred under RCU,
-then re-check sock->file after a read barrier.
-
-> +	if (filp) {
-> +		kuid_t skuid = filp->f_cred->fsuid;
->  
-> +		fput(filp);
-
-[Severity: Medium]
-Can this fput() end up dropping the final reference on the socket file?
-
-flow_classify() runs with BH disabled. It uses rcu_dereference_bh(tp->root)
-and is reached from __dev_queue_xmit() or softirq. The problem case is when
-the owning task's close() runs between get_file_active() and this fput():
-
-CPU0                              CPU1 (BH disabled)
-                                  flow_get_skuid()
-                                    get_file_active(&sock->file)
-close(fd)
-  fput()
-    file_ref_put() /* not last */
-                                    fput(filp)
-                                      file_ref_put() /* last */
-                                      __fput_deferred()
-
-Because in_interrupt() is true, __fput_deferred() skips task_work and
-instead does:
-
-	if (llist_add(&file->f_llist, &delayed_fput_list))
-		schedule_delayed_work(&delayed_fput_work, 1);
-
-The whole release chain
-__fput()->sock_close()->__sock_release()->ops->release() then runs in the
-shared delayed_fput kworker, not in the closing task. close() returns to
-userspace before the socket is released, and its address and port stay
-bound until the work runs.
-
-Take a TCP socket with SO_LINGER: inet_release() passes sk_lingertime to
-tcp_close(). Wouldn't tcp_close()->sk_stream_wait_close() then sleep inside
-the delayed_fput worker, where no signal can interrupt it, and hold up
-every other deferred fput behind it?
-
-The same thing can happen inside __get_file_rcu(). On a pointer mismatch it
-calls fput() on a recycled, unrelated file from BH context:
-
-	if (file == file_reloaded_cmp)
-		return file_reloaded;
-
-	fput(file);
-	return ERR_PTR(-EAGAIN);
-
-That put could be the final one for someone else's file.
-
-The previous lockless read never took a file reference, so it could never
-become the final fput. Would a lockless approach work here instead? For
-example, read f_cred under RCU, then re-check that sock->file is unchanged
-after an smp_rmb().
-
-The same question applies to the fput() in flow_get_skgid().
-
->  		return from_kuid(&init_user_ns, skuid);
->  	}
->  	return 0;
-
-[ ... ]
-
+base-commit: 14b95caa99603d7d1c5554485075c7363a5d50f8
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219010612.580663-1-tristmd%40gmail.com
+2.43.0
+
