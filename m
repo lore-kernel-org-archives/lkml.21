@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797970007;
-	b=GMSZzv1vDPpxdlpUMZ3fvIqE8Ghmrw31+Y3T0ZMy89Wwfim/75coe6txz+foJMhQ2oqx
-	 nvXSX2SQKKc50n5WhJ9cdq5aNGoc8lk+RBLlbHFFpV+s3ae0tPbRPxfS2mYOW6LNH1XCE
-	 /Y3guFPO+QjvOr6jDwM2t1suw9jIl01NWX/UafxMhh84SL1TcS2pRdCyklbOKxDjfx7ua
-	 HTYiuwPMW54qFE4aRUR9MnHs+owZJBuDgtBE3gCFJY2kXTA591w9lY4lK0z2XpCzu3qAk
-	 aQRGLZ0P1ouJMqZKazAfytcV6mGMS14fbdHzfYUZEMdeuF3cVvpi6FZi2HCUrFQPTsg==
+	t=1797970004;
+	b=QXaHPLauMETpLTfDLcUEH1J6qok4f68uH2LZTbBbC/Ah0DLtj2RqnnVMnvD0RFfe5dp3
+	 tjUQtK4Vi5PCFJzoClg+9pOrYQ3Ml8T7xNZ5W+nwcYbG6VijnO8rA6A0GbcpQfDokYU6L
+	 gLDYKqnEYaEsEbYyZBWh+gllR3m4dqIoSVfZBrz7GEaciONHwiCK3KVKpUKxrJcPne8cI
+	 H67RhYknBKuHkT/Yo7xNzsjQkxL4xPMbF0RGDzjYiUWz2Ag90api/LeLY4fCUtjhzg98+
+	 ZBmTANbVZ4j8rCKAX29/aZVaCZU2NVLASzak/pi2OdBRVbLGvRa5WPP6qH7e/xA7b3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797970007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797970004;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=Wg4mCJn+Yd9GDxaxkrTFs8hynsrltNrLzkK2dGAX4Es=;
-	b=Lho77ERr6OH0SysIZeQI9FDXk2MBKq8z4PEqmzQjBmbSTog4sc67XpUj8Ibi1wRx7YZn
-	 b0XUF11LK0UErDexClgbsr6Tb8QNCwxhWRvS0kgGXJQ35ZLOl+pTmNCzG+vHms+zJTHL7
-	 4ESvbAmiuuwMkj6bpRyqfnQ5qc2rOb/cVMGfWWErtEL9dGBJG4Ho+6973rM/7K4yKVFqQ
-	 l07fw8gMzbCqQYIVCCd8FgvX3sc/R5/gOGsQkqZCHCpBULoCXYMnZFBuYQFeBVCL/TuTf
-	 hlIstJZ4+ivsjZ1gRIOxLbR0rLtLO6okabqyOsokkniUNms/i6kwytcYNkFAmHVc32Q==
+	bh=8sfeznvovWV0UGb5SY3CLewdtB470rPtY+L/KdCLTmE=;
+	b=IR5K9dqW5Q2tnp04HwFAjolEN3SjaBsOov6DW5TO5zfxl+cjd6oW/GijeeP7SU17Ga/a
+	 gwLzAt5CWIMvBLtbfQ4V8ZOMNTnfNsJTHxqG4GS7w9yn1T+f/PVIcWy5UFuInCKQ4pxXe
+	 W3LsaL/sTcju/654WrLHcx7EGdL8CKdR9zdKJ4OxlOmzkRWcCWQ0KZAfHTYogtaYnlCST
+	 WwVTFtMXbCV2bsMHJmEDedWqMFMxF15i2VTQgRIJNdTsomfs9E6P7xehrIA2fInXXDu0Q
+	 nY64jUiI5WIttA/cy/qnFSJmFTC6Rd0VF9cxhHWISwUMA3Mdhs56VrmZEFO4pOHRmSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=c+IahPZW;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=kuN0tF4P;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44594606A6B0
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:06:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44594606A6B0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE05606A68C
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:06:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DE05606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=c+IahPZW
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ed8035ab61so825454f8f.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:06:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=kuN0tF4P
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ef23c94113so1062982f8f.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 12:06:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797970006; x=1798574806; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1797970002; x=1798574802; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Wg4mCJn+Yd9GDxaxkrTFs8hynsrltNrLzkK2dGAX4Es=;
-        b=c+IahPZW6A0LeAObg6QVrFRQP+WxElILtLn2zkPbGQDNGJLUl5EtveMBu7/ngwfvhL
-         b/s3bmzoPi6vBbYDb8el1m5mNP1MzF4D6rIuLg76ESD+YyAs6+/ncLwkWPRIW2a2KQaU
-         SpuiZpvQ6s7EUTfowx3CBa4KL0R1RU/0UGOP+MHd/ezgz6rypX0UlmpaScSfSYL3Co3K
-         1MFaRFq+pBvTV00QXPWiaKlnKbJ+PjmxQ0QNbeCr/iqBxrC9jD0Cbr/KCqK6htX/3gkr
-         EYLPVVmBLCRe1C3ifFKNS/LoYzNQ8uB2FXoJtoVcNTH8sINNKwUKq9SIXrt6HOmdFpEK
-         XJuQ==
+        bh=8sfeznvovWV0UGb5SY3CLewdtB470rPtY+L/KdCLTmE=;
+        b=kuN0tF4PZmlorCQP28IQfNCWPxqpm6GnECAsT1f4sj0ZNnnhn7zVyRaSPFBmMv+g2v
+         mY33K9/Ms55mpNFUDvO0ZdJlpaZ5yOjOPJBppsBvEbB1tqfB68pfmA7H1ceIFRWfTg+/
+         nZFgnc0GcePb01QVTGdERfJi3/ffFZRImwMGUBSGyIdNzHcUTQFJITQocEZIuih+FFj9
+         ojh5VDaytMuvDCiMgdZiUw1OcEqbstmapnfhU+OJLCL6wZy2HlhDxC3Ozv++uXM/xWSK
+         yXBxGZ1MIBLokSqiqSaCz4QzgzOdArS7xdZAT7d/5zrwdWPgLnwENJbUmbrob+jmXY27
+         qQIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797970006; x=1798574806;
+        d=1e100.net; s=20260707; t=1797970002; x=1798574802;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Wg4mCJn+Yd9GDxaxkrTFs8hynsrltNrLzkK2dGAX4Es=;
-        b=MQC2l/0qeFG0tVzz1S+cNTq9Okj7V0mB+zVK0ad9JPuZSm/pFMQr/+3fO2YxlZ4MnB
-         Fq7XCkd93e2aOS6ZkOumyOPKUeuD476HtSz+RMHGtGpK/Vz6B88eQI093n9qDoRLLpPN
-         hdXor2C9OSD8NpY3Vbbrv+Q9ukp2b1Cbb0LABfTS2PWnZXTeGR3gLh1wzlsdQbCaxX9l
-         QFE8Bc4ecQslDbryvR9baFGfnZD7ljV5xijGiK5qN5i/eIz8pDpiu/F7biveEVnJvgvR
-         CVZbwfzKIDr89XSfGrP1rz1/TjLdU0XPuCTrWgnFN5OJdX07Ik9I+q+C6LXW0PMouthL
-         pUow==
-X-Forwarded-Encrypted: i=1; AL+hErHcPOJd7OT5khvf0OzWtlOWKqdLVHYdYE5nx6DXhaGLHsfiU3Uo9qQoIM85WuqgU+WXoqvzZrZjHDkm2UA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEAlpfEn5iTsSy0WSYEAKKtg9CNmAxyOUgpYXFc8793FuMoZE+E
-	fN1O/LtcEO4E5Xv+PYcg9m+Jampo5Th5Fo+6q0uvv9nIy4MthIl5lteKnmYXUH0cVmI=
-X-Gm-Gg: AZFdTZcPVsVeaR0DbhHzTkas7UGTEOpS0YC5fBpK+C73AppzRcXEX0uI/e4BAnzSnX7
-	oWlwGTe5IOFiv/De1FzQldcf+5iIH9o2sTC4lyXdK4QNipNZvGZUoK3+xAbVfb9O+hgwcHZbzoA
-	8qA3TtmjSdnp7kaOLvLwBGNvStDAHqZqiTR3VE3HoANjPFQrMG6mbCWztFpOn4Qx9F5dmNPV8Bd
-	rbdQaHmMMOxsjP0YraRTrabCrkYZwfht2O75rNvx8QSFIO0sAx/KEyX78kE1re1wEdV6WcCxAqe
-	nuVyiKbLBh0GBNllQmSj+m4dEUoMK4aFof1JO3gUWhT2DvFe/oWOUKzdwI6bhZ6GJxh0plH52D/
-	s9FYuIaPMOJ/nhDqDjFKHKWEUMvZMqZe6/VJlo8GNkLcr/+zLfOLrPcsZ+kGh5WoxvIH2c1MwJs
-	V+Lf8wqc5hezKEe9the6K9t4C+7/kp3M6U03fFNKXSoFnL623Z4qxOr1WByfDBBncA6opAdO2zx
-	vuKLq9e0v+BwT5I+fpQk5flutXB7Jv/SEnGec5TIOLD/rc+l3XdUxI4AuO8fDV5X6O7U9yOCqzf
-	teOA5Xehx5cNSstF7MCeO+ooU1VAoyl8JSdXRK7QylMAeLq+RYZ8yb2Z/IFTbg7QQSxxMcPF
-X-Received: by 2002:a05:6000:2311:b0:4f1:384d:e03c with SMTP id ffacd0b85a97d-4f1384de2a7mr4189331f8f.18.1797970005623;
-        Tue, 22 Dec 2026 12:06:45 -0800 (PST)
+        bh=8sfeznvovWV0UGb5SY3CLewdtB470rPtY+L/KdCLTmE=;
+        b=cf7L83+MVEJWlhIz0IzGleBenOTsDsJQXItYSauSmhNqG7gU9+kEylY7NIA1yQZ2RQ
+         9wU1f1dlaGbhQMCUXSLt2Zcl2W6NiC6vIPMjBlWO16z5wPqfx5ux2TgHasd76NgUbLQE
+         Rl86Ut9ojl+vKA9zjjceBGBVhlQGW1GkCUK8yDN/tFkr57jiWOUhiT+5BdWj9npQMMMn
+         70zcSIF16HnBG1mz9PVOsrFUcnfnN++EI0yMAOSuw2ogdB6fr85LzF1+N911NpetVksj
+         odNTpMo+i2tKEmXMBxXvWFwICNFkIZEKe6syec0FXQ36LrrOXJRkNtnvMc7PF+tbI35G
+         tDxA==
+X-Forwarded-Encrypted: i=1; AL+hErGxscxvfD2oPkcVl0DrovM4OJmLG8DKFf2wSY8tlLeRgpm8WHs9hFOB2brZcyyMYbmE/Py5rN73e5wBRaE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrDrPpKmYZlnMMM/GlFAehFejxkK/4bM/JVt0ZjYKjYdX2EMWP
+	Ck1fksgN4tayfd1N1eIr7npXxFHPg6N7JbAnp5H6HOBlhes2WcYILC9jbCjJb0jd2UE=
+X-Gm-Gg: AZFdTZeAy5q8d/ivqT1Y1HmgdSmTxUR7DaI5g1vOuNiQR5pew2iYIz/XMAAfGAJKLCF
+	xSNmQHxS+XzDmiC+AVrNCeyyMNAJCjH6oNVGhGRPPCIiqHSbt5K/MhbtJujYmHDB+LrhuL60XNL
+	u3YZjmUtTF7jry4btLGQqTf3t47ShS4uuBSXi3UkHGEHlMRF/5ujJiXeIRuH0wBrxfveMIwKmYO
+	bKSz/rwAWhFIbBoK4rqOw591CqgXfDEczhC53cD+B7ZVp2bK+kbZ7oUdOiDmzssGWaWMbkQf/hg
+	Gg7iB/Qsr7oZIOQmezGlSEQfVius7p9lsILzey6p3afYWQYDjOh9LVihozcYOQDuM3UgHzcxNAk
+	LR+F2sDfxZoFEz9EXHVZsxJFweS6KnyTvIYg7Y6hq8zcWXPJyHlmmoI6hlfz+V04ZbMj6WaO8SL
+	FyUii4cBv8duHXHG5rfyiMu/jWHzxzx/LDD6M1UDRp/W6FSrC03qbZAgTDWQFpIMheAhRa5V11q
+	fv7Bg7Pk9b1t2UwTmkb7cZue6CLK9MtKvfbQRK6zwKxJ6sUrfd9/L3gXdd0y1f6hxDL+3ZOoKVP
+	76VfDFOLoU/t9AHXInVQinUv5nP7QhdrAXuOUxiadR20MuJkwt7UEN0wrp2AL+L+6pH43az9
+X-Received: by 2002:a05:6000:4702:b0:4ef:495a:396e with SMTP id ffacd0b85a97d-4eff7a21c2amr9809974f8f.5.1797970002211;
+        Tue, 22 Dec 2026 12:06:42 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efef94c775sm13005547f8f.31.2026.12.22.12.06.44
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efef94c775sm13005547f8f.31.2026.12.22.12.06.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:06:45 -0800 (PST)
+        Tue, 22 Dec 2026 12:06:41 -0800 (PST)
 From: Guillaume La Roque <glaroque@baylibre.com>
-Date: Tue, 22 Dec 2026 21:04:52 +0100
-Subject: [PATCH 8/8] drm/meson: keep the old buffers on a flip timeout
+Date: Tue, 22 Dec 2026 21:04:48 +0100
+Subject: [PATCH 4/8] drm/meson: stop vsync and planes before completing a
+ pending flip
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-meson-flip-fixes-v1-8-888a015f0f3c@baylibre.com>
+Message-Id: <20261222-meson-flip-fixes-v1-4-888a015f0f3c@baylibre.com>
 References: <20261222-meson-flip-fixes-v1-0-888a015f0f3c@baylibre.com>
 In-Reply-To: <20261222-meson-flip-fixes-v1-0-888a015f0f3c@baylibre.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -110,159 +111,200 @@ Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  Simona Vetter <simona.vetter@ffwll.ch>, 
  Guillaume La Roque <glaroque@baylibre.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797969996; l=5302;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797969996; l=6924;
  i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
- bh=IvEM+fHTLfvWzvjK+u3QIVOA5BpnOxfYwXS70OxpZ88=;
- b=F5+XlExFNM8AkQlnYYWcoLAaswlQQgNlrWlQzRyWlfPhym6bwjZ1E/CKdFC3mCzCzALrtE95C
- b2d4doH28UfAAQkl62lWPulAFFR7F5MC54rq5k2pmYYD44JvfP+E7XH
+ bh=90//sFDbXXB8ho3FqJhARSsn8V+Kc8jdfxW4JyCmQrw=;
+ b=Vd7516SRfoiJtLUSuH+so+wBOJbTneJZsEfxU/Cz1o9tQDukvvwPzqtL37cCGeBXXTXLZy2pP
+ nRFU3xWFG+yBRCrHNLi14yoYW5LtuV+yo1rPshEILBuwR9yMsv9s5DZ
 X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
  pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
 
-I masked VENC_INTCTRL on VIM3 to simulate a lost vsync. The flip
-timed out and subsequent flips returned -EBUSY. The VPU may still
-be reading the old buffers when the commit tail drops them.
+After a flip timeout, the IRQ can take the pending event and drop
+event_lock just before a modeset sends the disable event.
 
-Reprogram the VENC interrupt on timeout. This recovered the flip on
-VIM3 but won't help if the encoder has stopped. Keep the old state
-until the flip completes or the CRTC is disabled. Drop the reference
-from a worker as freeing a framebuffer can sleep.
+Drain the IRQ and disable the planes before sending either event.
+The primary plane disable callback removes OSD1 from the blend but
+leaves the block enabled. Clear its enable bits before completing
+the flip so the encoder can restart without fetching the old buffer.
+Skip the second plane disable in drm_atomic_helper_commit_planes().
+
+Ignore a late IRQ before it can program the planes again. AFBC can
+keep vsync running with vblank off, so clear vsync_forced and stop VENC
+vsync directly. The vblank callback reads this flag outside event_lock.
+
+On G12A, stop and reset RDMA before plane disable rewrites the AFBC
+table. Reset alone leaves the trigger armed on VIM3.
 
 Fixes: 031cb26cef49 ("drm/meson: publish pending plane updates with the flip event")
 Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
 ---
- drivers/gpu/drm/meson/meson_crtc.c | 63 ++++++++++++++++++++++++++++++++++++--
- 1 file changed, 60 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/meson/meson_crtc.c | 64 +++++++++++++++++++++++++++-----------
+ drivers/gpu/drm/meson/meson_drv.c  |  4 ++-
+ 2 files changed, 49 insertions(+), 19 deletions(-)
 
 diff --git a/drivers/gpu/drm/meson/meson_crtc.c b/drivers/gpu/drm/meson/meson_crtc.c
-index 6f2d93332273..39e9cfdd5622 100644
+index 7756bd0c1a02..b13067fce43a 100644
 --- a/drivers/gpu/drm/meson/meson_crtc.c
 +++ b/drivers/gpu/drm/meson/meson_crtc.c
-@@ -11,6 +11,7 @@
+@@ -10,6 +10,7 @@
+  */
  
  #include <linux/bitfield.h>
- #include <linux/interrupt.h>
-+#include <linux/workqueue.h>
++#include <linux/interrupt.h>
  #include <linux/soc/amlogic/meson-canvas.h>
  
  #include <drm/drm_atomic.h>
-@@ -37,7 +38,9 @@
- struct meson_crtc {
- 	struct drm_crtc base;
- 	struct drm_pending_vblank_event *event;
--	/* Serialize commit programming with IRQ removal. */
-+	struct drm_atomic_commit *stalled;
-+	struct work_struct release_work;
-+	/* Serialize commit programming and timeout recovery with IRQ removal. */
- 	struct mutex hw_lock;
- 	struct meson_drm *priv;
- 	void (*enable_osd1)(struct meson_drm *priv);
-@@ -229,6 +232,53 @@ static void meson_crtc_flush_osd(struct meson_drm *priv, unsigned int index)
- 			    priv->io_base + _REG(OSD2_BLEND_SRC_CTRL));
+@@ -64,7 +65,7 @@ static void meson_crtc_disable_vblank(struct drm_crtc *crtc)
+ 	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
+ 	struct meson_drm *priv = meson_crtc->priv;
+ 
+-	if (!meson_crtc->vsync_forced) {
++	if (!READ_ONCE(meson_crtc->vsync_forced)) {
+ 		WRITE_ONCE(meson_crtc->vsync_disabled, true);
+ 		meson_venc_disable_vsync(priv);
+ 	}
+@@ -252,6 +253,10 @@ static void meson_crtc_reset_planes(struct drm_crtc *crtc, struct drm_atomic_com
+ 	vd1 = active && priv->viu.vd1_enabled &&
+ 	       !drm_atomic_get_new_plane_state(state, priv->overlay_plane);
+ 
++	drm_atomic_helper_disable_planes_on_crtc(drm_atomic_get_old_crtc_state(state, crtc),
++						 false);
++
++	meson_crtc_disable_osd(priv, 0);
+ 	priv->viu.osd[0].enabled = osd1;
+ 	priv->viu.osd[0].commit = false;
+ 	if (priv->osd2_plane) {
+@@ -263,6 +268,33 @@ static void meson_crtc_reset_planes(struct drm_crtc *crtc, struct drm_atomic_com
+ 	priv->viu.vd1_commit = false;
  }
  
-+static void meson_crtc_release_work(struct work_struct *work)
++static void meson_crtc_stop_vsync(struct drm_crtc *crtc)
 +{
-+	struct meson_crtc *meson_crtc = container_of(work, struct meson_crtc, release_work);
-+	struct drm_crtc *crtc = &meson_crtc->base;
-+	struct drm_atomic_commit *state;
++	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
++	struct meson_drm *priv = meson_crtc->priv;
 +
++	drm_crtc_vblank_off(crtc);
++
++	/* AFBC can keep the VENC interrupt running with vblank off. */
 +	spin_lock_irq(&crtc->dev->event_lock);
-+	state = meson_crtc->stalled;
-+	if (state && completion_done(&state->crtcs[drm_crtc_index(crtc)].commit->flip_done))
-+		meson_crtc->stalled = NULL;
-+	else
-+		state = NULL;
++	WRITE_ONCE(meson_crtc->vsync_forced, false);
++	if (!READ_ONCE(meson_crtc->vsync_disabled)) {
++		WRITE_ONCE(meson_crtc->vsync_disabled, true);
++		meson_venc_disable_vsync(priv);
++	}
++	readl(priv->io_base + _REG(VENC_INTFLAG));
 +	spin_unlock_irq(&crtc->dev->event_lock);
 +
-+	if (state)
-+		drm_atomic_commit_put(state);
-+}
++	/* The IRQ may have taken a flip event but not sent it yet. */
++	synchronize_irq(priv->vsync_irq);
 +
-+static void meson_crtc_wait_for_flip(struct drm_crtc *crtc, struct drm_atomic_commit *state,
-+				     struct drm_crtc_commit *commit)
-+{
-+	struct drm_device *dev = state->dev;
-+	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
-+	struct drm_atomic_commit *prev = NULL;
-+
-+	if (!commit || wait_for_completion_timeout(&commit->flip_done, 10 * HZ))
-+		return;
-+
-+	drm_err(dev, "[CRTC:%d:%s] flip_done timed out\n", crtc->base.id, crtc->name);
-+
-+	mutex_lock(&meson_crtc->hw_lock);
-+	spin_lock_irq(&dev->event_lock);
-+	if (!meson_crtc->irq_removed && meson_crtc->event &&
-+	    meson_crtc->event->base.completion == &commit->flip_done) {
-+		/* The previous release work may not have run yet. */
-+		prev = meson_crtc->stalled;
-+		meson_crtc->stalled = drm_atomic_commit_get(state);
-+		if (!READ_ONCE(meson_crtc->vsync_disabled))
-+			meson_venc_enable_vsync(meson_crtc->priv);
++	/* Reset any replay already triggered before reusing the AFBC table. */
++	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
++		meson_rdma_stop(priv);
++		meson_rdma_setup(priv);
 +	}
-+	spin_unlock_irq(&dev->event_lock);
-+	mutex_unlock(&meson_crtc->hw_lock);
-+
-+	if (prev)
-+		drm_atomic_commit_put(prev);
 +}
 +
- static void meson_crtc_send_state_event(struct drm_crtc_state *state)
+ static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
+ 					   struct drm_atomic_commit *state)
  {
- 	struct drm_crtc *crtc = state->crtc;
-@@ -244,7 +294,7 @@ static void meson_crtc_send_state_event(struct drm_crtc_state *state)
- void meson_crtc_commit_tail(struct drm_atomic_commit *state)
- {
- 	struct drm_device *dev = state->dev;
--	struct drm_crtc_state *new;
-+	struct drm_crtc_state *old, *new;
- 	struct drm_crtc *crtc;
- 	int i;
+@@ -272,10 +304,10 @@ static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
  
-@@ -268,7 +318,8 @@ void meson_crtc_commit_tail(struct drm_atomic_commit *state)
+ 	DRM_DEBUG_DRIVER("\n");
  
- 	drm_atomic_helper_fake_vblank(state);
- 	drm_atomic_helper_commit_hw_done(state);
--	drm_atomic_helper_wait_for_flip_done(dev, state);
-+	for_each_old_crtc_in_state(state, crtc, old, i)
-+		meson_crtc_wait_for_flip(crtc, state, old->commit);
- 	drm_atomic_helper_cleanup_planes(dev, state);
- }
- 
-@@ -284,6 +335,8 @@ static void meson_crtc_send_pending_event(struct drm_crtc *crtc)
- 	if (!meson_crtc->event)
- 		return;
- 
-+	if (meson_crtc->stalled)
-+		schedule_work(&meson_crtc->release_work);
- 	drm_crtc_send_vblank_event(crtc, meson_crtc->event);
- 	drm_crtc_vblank_put(crtc);
- 	meson_crtc->event = NULL;
-@@ -394,6 +447,7 @@ void meson_crtc_free_irq(void *data)
- 	meson_crtc_send_pending_event(priv->crtc);
- 	spin_unlock_irq(&priv->drm->event_lock);
- 	mutex_unlock(&meson_crtc->hw_lock);
-+	flush_work(&meson_crtc->release_work);
- }
- 
- static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
-@@ -890,6 +944,8 @@ void meson_crtc_irq(struct meson_drm *priv)
+-	drm_crtc_vblank_off(crtc);
++	meson_crtc_stop_vsync(crtc);
++	meson_crtc_reset_planes(crtc, state);
  
  	spin_lock_irqsave(&priv->drm->event_lock, flags);
- 	if (event) {
-+		if (meson_crtc->stalled)
-+			schedule_work(&meson_crtc->release_work);
- 		drm_crtc_send_vblank_event(priv->crtc, event);
- 		drm_crtc_vblank_put(priv->crtc);
+-	meson_crtc_reset_planes(crtc, state);
+ 	meson_crtc_send_pending_event(crtc);
+ 	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+ 
+@@ -297,10 +329,10 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
+ 
+ 	DRM_DEBUG_DRIVER("\n");
+ 
+-	drm_crtc_vblank_off(crtc);
++	meson_crtc_stop_vsync(crtc);
++	meson_crtc_reset_planes(crtc, state);
+ 
+ 	spin_lock_irqsave(&priv->drm->event_lock, flags);
+-	meson_crtc_reset_planes(crtc, state);
+ 
+ 	/* Disable VPP Postblend */
+ 	writel_bits_relaxed(VPP_OSD1_POSTBLEND | VPP_VD1_POSTBLEND |
+@@ -438,11 +470,14 @@ static void meson_g12a_crtc_enable_vd1(struct meson_drm *priv)
+ void meson_crtc_irq(struct meson_drm *priv)
+ {
+ 	struct meson_crtc *meson_crtc = to_meson_crtc(priv->crtc);
+-	struct drm_pending_vblank_event *event = NULL;
++	struct drm_pending_vblank_event *event;
+ 	unsigned long flags;
+-	bool vsync_disabled;
+ 
+ 	spin_lock_irqsave(&priv->drm->event_lock, flags);
++	if (READ_ONCE(meson_crtc->vsync_disabled)) {
++		spin_unlock_irqrestore(&priv->drm->event_lock, flags);
++		return;
++	}
+ 
+ 	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A) &&
+ 	    priv->viu.osd[1].commit) {
+@@ -464,7 +499,7 @@ void meson_crtc_irq(struct meson_drm *priv)
+ 				priv->afbcd.ops->reset(priv);
+ 				priv->afbcd.ops->disable(priv);
+ 			}
+-			meson_crtc->vsync_forced = false;
++			WRITE_ONCE(meson_crtc->vsync_forced, false);
+ 		}
+ 
+ 		writel_relaxed(priv->viu.osd_sc_ctrl0,
+@@ -504,7 +539,7 @@ void meson_crtc_irq(struct meson_drm *priv)
+ 			priv->afbcd.ops->reset(priv);
+ 			priv->afbcd.ops->setup(priv);
+ 			priv->afbcd.ops->enable(priv);
+-			meson_crtc->vsync_forced = true;
++			WRITE_ONCE(meson_crtc->vsync_forced, true);
+ 		}
  	}
-@@ -904,6 +960,7 @@ int meson_crtc_alloc(struct meson_drm *priv)
- 	if (!meson_crtc)
- 		return -ENOMEM;
+ 	priv->viu.osd[0].commit = false;
+@@ -778,18 +813,11 @@ void meson_crtc_irq(struct meson_drm *priv)
+ 	}
+ 	priv->viu.vd1_commit = false;
  
-+	INIT_WORK(&meson_crtc->release_work, meson_crtc_release_work);
- 	meson_crtc->priv = priv;
- 	priv->crtc = &meson_crtc->base;
+-	vsync_disabled = READ_ONCE(meson_crtc->vsync_disabled);
+ 	/* Complete only the event associated with the updates just applied. */
+-	if (!vsync_disabled) {
+-		event = meson_crtc->event;
+-		meson_crtc->event = NULL;
+-	}
+-
++	event = meson_crtc->event;
++	meson_crtc->event = NULL;
+ 	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
  
+-	if (vsync_disabled)
+-		return;
+-
+ 	drm_crtc_handle_vblank(priv->crtc);
+ 
+ 	spin_lock_irqsave(&priv->drm->event_lock, flags);
+diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
+index ed6e45d02231..bbff709b1644 100644
+--- a/drivers/gpu/drm/meson/meson_drv.c
++++ b/drivers/gpu/drm/meson/meson_drv.c
+@@ -151,7 +151,9 @@ static void meson_atomic_commit_tail(struct drm_atomic_commit *state)
+ 
+ 	drm_atomic_helper_commit_modeset_disables(dev, state);
+ 	drm_atomic_helper_commit_modeset_enables(dev, state);
+-	drm_atomic_helper_commit_planes(dev, state, DRM_PLANE_COMMIT_ACTIVE_ONLY);
++	drm_atomic_helper_commit_planes(dev, state,
++					DRM_PLANE_COMMIT_ACTIVE_ONLY |
++					DRM_PLANE_COMMIT_NO_DISABLE_AFTER_MODESET);
+ 	drm_atomic_helper_fake_vblank(state);
+ 	drm_atomic_helper_commit_hw_done(state);
+ 	drm_atomic_helper_wait_for_flip_done(dev, state);
 
 -- 
 2.34.1
