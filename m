@@ -1,72 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797915141;
-	b=Ad+fXJXZEAjjAcqap5B5ghcKIQKvkQyzOd1nu9DiDpEk/gfD7IDAtNvr316rkvd13nbr
-	 TTr7/32erK+xsIGNBonE2IYKzwC+O+uNW2fYpFXoLzuxrwNcWB9/6csaP2yPeKbnNHG4m
-	 it+JVKyd9iehbQRH6N9iEyKdw8RtboBffaLb4Itmu1p57YPG4n6l9jCq25ZqSn2rJ2L2V
-	 wHk5diVjACvUI2iTXwnVGKRDEgkahmqNxgzXqHwfnox68LRDuN6QqF8XDdLKJXwxqNkEE
-	 7cbWBKyn74PjrxQruRl3OauaFesWS5pHx/QMzn9xPZX5hB6nMaReCP8VkmFv3OskdOg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797915141;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=YsDR6V+kurflc7huBfsQsU6KN2Fy73x2G7kSS3fNucQ=;
-	b=Iu/Gt3Yjtd+5hOeryIMpE+PhYpHoYYAQl4P5KiJgudfSeMc05cbJLZUtZEIi1+n5Nr96
-	 h3s25Ghyo8yPpNIF6+KVJu5p7Uh9OiHsRxrNvSfNJPZFaPuwaYCZg2OROwdyl9unFc1RL
-	 sZAeqEqiWBn1zY7Dgxe67WIx9eRi5lyckFghati8CDaW0vl5Sjgo93SXWxqVg8VEyfY/v
-	 h9glRM3z2X9WHoTutTZAuKllqL/ygy+f6SnZfb2LY/5HJU3P/0M0ohpAFWwzqjDHOWuVB
-	 TspbE+YGb7ygaKNm7eqeGqeZhmHMZ5wARjnb9iliGUM2+JDKT+HZ4sbBAy+x9d+Uc1A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=stld7HW7;
-	arc=none smtp.remote-ip=113.46.200.225
-Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797915158;
+	b=zjyqoIuCwAL0GcaOIZi3EwV4CUwhvyx04sT43DOhxEpL31bU0VZhMtUsQWLHv7cb+hYK
+	 6XNBh1vXxD6m9qxk9vRyBiHvzqJwwbTI4t/GsVnU0wFSEt4G/PkrZruzbd7/bUcJR0pXl
+	 Oc69JP/xuN+yj3ytawK4yAQhoW6ebsJwms3iP1op7vrDfJw/iB+QJ6ug4u2SNU1P604pX
+	 6xnRh1defjMZ//EH4uCQVF2qytDqSOZ/PNsflY6dToPNVV+sEegk6Ev6a17AQTZQ2CkHN
+	 hhE7sdFiyNtlG5R6+qSapBQ63p+Ear5fA7jv6edGL/levV7qzt190ZA7muL9UdH4KRg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797915158;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:MIME-Version:In-Reply-To:References:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=gNeOE5iZsxvPuHjN/kcvjAuTbPBUwlkQ9+wr1gPMBK4=;
+	b=BuUyN7Z2ohUy6J9Ipyh3aixcDL3jAsdFhwBKyi1Cpe9sHCpUnoXlANg83mHNHvEyigEl
+	 YoisylZ3mfyeaHlDlFgoeoxAWv7cT1n1GTLt/WUNXvGASbJKQRPM6jH3bAUKO4funTTPG
+	 oQuwGSzLMcRlvZ6XzBb4KWIO7dam8tHSHE9yiEKLGS0YdIZijaVVzqCvy3LfnP8lYP+mU
+	 efill7CxiuOGc6+hs+wwj1VZV22u58SSIWShHMwiMdkuTJOT0g2vzt64iQ1gg4HQIyFOG
+	 yhTqWjVvEHXVkYzD+5BpRSdg+int2RG+5lUWMCaJ9mhwQaYvwgcD7/VYemuWXdznUHQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XKlCR5y2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D8C606A31A;
-	Tue, 22 Dec 2026 04:52:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80D8C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D6C8606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 04:52:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D6C8606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=stld7HW7
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=YsDR6V+kurflc7huBfsQsU6KN2Fy73x2G7kSS3fNucQ=;
-	b=stld7HW7CkdqngRkQZnJLNmFleeJm/81T+RwoDFlqwpDQ1VDLfg1Oh/Af1Wr+1htOm5gWTlN7
-	6hYX2ZcT/7A9PySHsn74QzQluKbnakahimmSLn85T23f5UgvDQShbvNzVrGukmDY4j9uLAM+2Rm
-	7sGoaXw66ewzl+4V3UFyk74=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jtjPF74cYz1K9XB;
-	Tue, 22 Dec 2026 12:50:41 +0800 (CST)
-Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
-	by mail.maildlp.com (Postfix) with ESMTPS id E505440586;
-	Tue, 22 Dec 2026 12:52:17 +0800 (CST)
-Received: from localhost.localdomain (10.50.159.234) by
- kwepemo200009.china.huawei.com (7.202.195.26) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 22 Dec 2026 12:52:17 +0800
-From: Long Wei <longwei27@huawei.com>
-To: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>
-CC: Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton
-	<akpm@linux-foundation.org>, Shuah Khan <shuah@kernel.org>,
-	<linux-mm@kvack.org>, <kexec@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-	<hewenliang4@huawei.com>, Long Wei <longwei27@huawei.com>, Pasha Tatashin
-	<tatashin@kernel.org>
-Subject: [PATCH v5 2/2] selftests/liveupdate: verify seals cannot be added while preserved
-Date: Tue, 22 Dec 2026 12:50:05 +0800
-Message-ID: <20261222045005.1049317-3-longwei27@huawei.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222045005.1049317-1-longwei27@huawei.com>
-References: <20261222045005.1049317-1-longwei27@huawei.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XKlCR5y2
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so401945a12.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 20:52:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797915157; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Uvn8NCiAvOK8ewEkrOB6d0i71/77Igd8MogCywwb2wGOhkDsEj/IyrCSAYbTRR4TC4
+         C4APmorrMjT7ntk+ET/dJqe6zlKE57nwCpnc+bwr3yOcJh0J9G86VYCnkld38h/6t4IM
+         /x89JU+NrK2YPBDNUcS/hpD+wNNGdHpuePBBl71c6j+kGSzZOMqK0QqxPtsO59jSKlx7
+         zYco0DCAR8VfxvDmv50FDWYCbdJ59LB93Gx3Qz3Mr1jZ2YfifqCGqNhdMRcIolotUMIC
+         TvuGBsQKU9ZC1qCY6CVeMdQDLNIoXna4l3wLFA2zpkD7I7FD0x6hVCBq85EdHRidF2r5
+         xSQA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:references:in-reply-to:mime-version
+         :from:dkim-signature;
+        bh=gNeOE5iZsxvPuHjN/kcvjAuTbPBUwlkQ9+wr1gPMBK4=;
+        fh=deTZC8PEaQnHyHO+otmWz8qrPzF8nZaZyvmcFd36ZEE=;
+        b=UGj5Ea3D7Gk4v2WCB9I9LiblNYX4MH8QiwnMPkRyQ+uTdxSIUCX01EIQoFSXF6c82E
+         vdQJ+xfgFhsu4AwA4nbWmriFig0SGbPoz6frHk7lZulDsvhjVdSDIUyaMSQ42pmd3g6v
+         +Lc4c1bAsSIJqFekvpuRKz+FXlBWquxFRMBUYZPJqVYFnpKxpInANwW0W0e1b/8DPCuv
+         xcu1Gfg56qVM/CvZE7Yf5+dw3Lmgfs/SmoNZwZYj7wz7Z7UM7RlWW+Nq/8YXdX9MLTWQ
+         EUgn3CFLsHprZo5BoNOtQkIeQsQBQn5Y5R9FrxHcFcW41VRuQQ5GH5l3PYnPqZpC3O14
+         +VOQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797915157; x=1798519957; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :mime-version:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gNeOE5iZsxvPuHjN/kcvjAuTbPBUwlkQ9+wr1gPMBK4=;
+        b=XKlCR5y2QVgBNkk2Sf0FhjY7TQiE4YyL+W/1GQoQr+CgETljixo2wtJZ4oYaunIVZm
+         eMl9pEyO8I+cvwAQXKKJY7TJoQQH8Kh0LbLSwncPlYTIw68I/cmzSKcIadndVbwsBrXv
+         DeA+1UggATIZ3uKTmn76sLFRmk8mwreNCnFEve7kq315E6pmHxQ/ArLBdL0sLtCw5vfT
+         qCDHfgTnNgRGdGp0k5IPia2CL/Cc9RzEoAH5wrori4ZctTjYzbaQ1VKsTO1yG3SMMv3N
+         +tojlhHqMQKYRQOR9hKjNMmVk8OZFyC5MiYfPrLMeUiOnF+izpnM5oMxD7bnQGjsJCAQ
+         fBYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797915157; x=1798519957;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :mime-version:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gNeOE5iZsxvPuHjN/kcvjAuTbPBUwlkQ9+wr1gPMBK4=;
+        b=P47Bk9ev+hWcgI0EabRmac+WIQPX6L0u3wbkiJkI6E6PmLSdErSgS095upeTmzs1CD
+         Iu4L1Uu/zP8Ps98qb3Q6A4ky3rmYfj214MzbKplLTI6MW1nOOvBoY1AKHhCxj5609xtD
+         JTmq32b5pxJUJzDO60hewAUWUbw1dbQRaX45Xl/bvLxzc65FNmMmeBoPzPzH1+3LGdnA
+         fyYIZE04aOdNLx5VKmzxoumulndumnfjn3EjTrWYu4yUiV1Ff3M6qNSnqdr6R3cUsdfH
+         Q5tQFq59v3G/xH7CxCaLm1Vp1C/EaqSvJT0WK74i/OSYlNMxiBhwyu85zvHm35NzF5tI
+         veXA==
+X-Forwarded-Encrypted: i=1; AL+hErFkO7GxxGik7XS9me6QiOZxN1Sb5jzQmW4mJljWP/pOOu/vOeWaegD1U0I0/edpAHXgNeXodIjlrm5zIBk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhs/zCTk/V9AJN/ZeBVZ0bcClnIQdSHPyDxwFSq6+0z3YJXRSo
+	BaKCcRHlh6F+ISLqSFYQPEt0Rq5BB5sOgvMx6WR463U1uBFEopJKGaxBFXcisVxju4uhZHMuPRL
+	ftMLis7qeij22FVzX4TQpPEYn4XkjqcA=
+X-Gm-Gg: AZFdTZd4luWKT4+ff99xZId1GzC0Leu/X2/OCWQhu2FH9ckHag/+TUGyI2swuReeMPG
+	IA5awIkPUVcrordV5qIemCO/yrNR7E8B5OXZolPyBbLn8HSSZA3Ww3gTdizqKQAmydvurSdzUtW
+	ASfLRI3jSZcoldgTx8TF8eDWQYdhiDkO35EeZIRrdk0xnsH4utNZN31+hCHdjsUmXFY7ypPd7hG
+	QzO4EflboBFTU9RmC7yaj7lWI1QHRmy29IskOWdnk+IDMDfzKGhNCHdrZktbgiuFuxm//xXSOdF
+	+jkP0iSVgjBXkIkks7XGGA93xOXXS15KYHPUy92tSMyDOnXDf83erFZ0YhztHafIs0a/lth3F3u
+	rk7KpZ6xgAn7IJShmmAw/kdEp8K5nTS7HwLZOFyT1laqlau1yqIHFsrAq6nUGA/bWTasngu1Q1p
+	WIvrObnPmdRjXT6nBUjupUFMZD9pBxl50yXX3nhSYS7YzJDv3VSbwTr45fIRq6RhvRHjcfj/Fwo
+	twqkMstaLGD4dwdcek94REj8vilwKWQb8YecLdyyx5mAd3x+bhnSBSvCVMbmL7EgVr7rITJMBHT
+	3YmFnw==
+X-Received: by 2002:a05:6402:2b88:b0:6bc:ab23:9489 with SMTP id
+ 4fb4d7f45d1cf-6d2ff4efab6mr434804a12.15.1797915156723; Mon, 21 Dec 2026
+ 20:52:36 -0800 (PST)
+Received: from 407408718192 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 21 Dec 2026 20:52:36 -0800
+From: Coldboot48 <fpestudios48@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,100 +109,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- kwepemo200009.china.huawei.com (7.202.195.26)
+In-Reply-To: <CAKtGcbnYUDf-4CTXs--XD-bOLEf_Rfszgg1kHAN27LXOYn+tJg@mail.gmail.com>
+References: <CAKtGcbnYUDf-4CTXs--XD-bOLEf_Rfszgg1kHAN27LXOYn+tJg@mail.gmail.com>
+Date: Mon, 21 Dec 2026 20:52:36 -0800
+X-Gm-Features: Aa3M54puqFGQt2ZwIEFkIbQDdF73UnDZgk3iwjxur2lJxXyTUnWEnc1E5SVhTKA
+Message-ID: <CAKtGcbmRC-HKXRbcCF8PnZAbXy8i-RhB6=UZPsFAK1thTeGK6w@mail.gmail.com>
+Subject: [PATCH 1/2] dt-bindings: soc: qcom: pmic-glink: document OPLUS OTG quirk
+To: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Sebastian Reichel <sre@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-While a memfd is preserved, adding a new seal must fail with -EBUSY;
-re-adding a seal it already has must succeed as a no-op; adding any
-seal to a memfd that already has F_SEAL_SEAL must fail with -EPERM,
-which takes precedence over the frozen state.  Sealing must work
-again after the session is closed and the memfd unpreserved.
+Document the OPLUS-specific boolean property used by the charger
+firmware to require vendor USB properties 17 and 24 before OTG host
+mode works. Only boards that set this property are affected.
 
-The test creates its own memfd with MFD_ALLOW_SEALING instead of
-using the create_and_preserve_memfd() helper, which creates the
-memfd without it and thus unsealable.
-
-Signed-off-by: Long Wei <longwei27@huawei.com>
-Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
+Signed-off-by: Coldboot48 <fpestudios48@gmail.com>
 ---
- .../testing/selftests/liveupdate/liveupdate.c | 62 +++++++++++++++++++
- 1 file changed, 62 insertions(+)
+ .../devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml       | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/tools/testing/selftests/liveupdate/liveupdate.c b/tools/testing/selftests/liveupdate/liveupdate.c
-index 2dedd5fc2534..cbd05e04c023 100644
---- a/tools/testing/selftests/liveupdate/liveupdate.c
-+++ b/tools/testing/selftests/liveupdate/liveupdate.c
-@@ -359,6 +359,68 @@ TEST_F(liveupdate_device, prevent_double_preservation)
- 	ASSERT_EQ(close(session_fd2), 0);
- }
- 
-+/*
-+ * Test Case: Prevent Seal Addition While Preserved
-+ *
-+ * Verifies that seals cannot be added to a memfd while it is preserved with
-+ * a liveupdate session: F_ADD_SEALS fails with EBUSY. Sealing must work
-+ * again after the session is closed and the memfd is unpreserved.
-+ */
-+TEST_F(liveupdate_device, no_seal_while_preserved)
-+{
-+	int session_fd, mem_fd, seal_fd, ret;
+diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
+b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
+index 16ad4f5..60187a0 100644
+--- a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
++++ b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
+@@ -65,6 +65,12 @@ properties:
+       The array should contain a gpio entry for each PMIC Glink
+connector, in reg order.
+       It is defined that GPIO active level means "CC2" or
+Reversed/Flipped orientation.
+
++  qcom,oplus-otg-properties:
++    type: boolean
++    description:
++      OnePlus/OPLUS boards need the AP to set vendor USB properties 17 and 24
++      through the charger firmware before OTG host mode (VBUS output) works.
 +
-+	self->fd1 = open(LIVEUPDATE_DEV, O_RDWR);
-+	if (self->fd1 < 0 && errno == ENOENT)
-+		SKIP(return, "%s does not exist", LIVEUPDATE_DEV);
-+	ASSERT_GE(self->fd1, 0);
-+
-+	session_fd = luo_create_session(self->fd1, "no-seal-while-preserved");
-+	ASSERT_GE(session_fd, 0);
-+
-+	mem_fd = memfd_create("test-memfd", MFD_ALLOW_SEALING);
-+	ASSERT_GE(mem_fd, 0);
-+
-+	/* Seals that are already present stay addable as a no-op */
-+	ASSERT_EQ(fcntl(mem_fd, F_ADD_SEALS, F_SEAL_SHRINK), 0);
-+
-+	ASSERT_EQ(luo_session_preserve_fd(session_fd, mem_fd, 0x1234), 0);
-+
-+	/* Adding a new seal is not allowed while the memfd is preserved */
-+	ret = fcntl(mem_fd, F_ADD_SEALS, F_SEAL_GROW);
-+	EXPECT_EQ(ret, -1);
-+	EXPECT_EQ(errno, EBUSY);
-+
-+	/* Re-adding a seal the memfd already has is a no-op */
-+	EXPECT_EQ(fcntl(mem_fd, F_ADD_SEALS, F_SEAL_SHRINK), 0);
-+
-+	/* Closing the session unpreserves the memfd */
-+	ASSERT_EQ(close(session_fd), 0);
-+
-+	ret = fcntl(mem_fd, F_ADD_SEALS, F_SEAL_GROW);
-+	EXPECT_EQ(ret, 0);
-+
-+	ASSERT_EQ(close(mem_fd), 0);
-+
-+	/* F_SEAL_SEAL keeps failing with EPERM while preserved */
-+	session_fd = luo_create_session(self->fd1, "no-seal-while-preserved-2");
-+	ASSERT_GE(session_fd, 0);
-+
-+	seal_fd = memfd_create("test-seal-seal", MFD_ALLOW_SEALING);
-+	ASSERT_GE(seal_fd, 0);
-+
-+	ASSERT_EQ(fcntl(seal_fd, F_ADD_SEALS, F_SEAL_SEAL), 0);
-+
-+	ASSERT_EQ(luo_session_preserve_fd(session_fd, seal_fd, 0x5678), 0);
-+
-+	ret = fcntl(seal_fd, F_ADD_SEALS, F_SEAL_GROW);
-+	EXPECT_EQ(ret, -1);
-+	EXPECT_EQ(errno, EPERM);
-+
-+	ASSERT_EQ(close(session_fd), 0);
-+	ASSERT_EQ(close(seal_fd), 0);
-+}
-+
- /*
-  * Test Case: Create Session with No Null Termination
-  *
+   nvmem-cells:
+     minItems: 3
+     maxItems: 3
 -- 
-2.43.0
-
+2.56.1
