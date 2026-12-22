@@ -1,66 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=2.58.53.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935740;
-	b=B+OM6hhaCSwrFBoi+M/Kx9w6l93kA7KilZHzCh+ZufoAItesMHZHV7307KoQBdZKIdMZ
-	 bZZEL8o4lh/ZGHwokwlOGMDZg9mN48RZATYOMYaf3/UGNL1TlPKmlP4gb0o4rOk0xUcgr
-	 n1zy8mBL5vIICANO9xTrf2i05wdjl3PiYsWp1lBQMm13/hX+/15yeUHRv/N8WtFl6tBIm
-	 RTvheqISWJ7NsIYoyTqcBbJ+wcTrDaCYMsF2L0u/Du+Y2eC151wURe++G/LmKmezaR4nH
-	 ysBSX+ffEvnEkocchvJo/rxIDRT8J+QxWjNgD4if7LDZ2JGq3GkRJDkCyJ+GiJQwzuA==
+	t=1797935810;
+	b=nkeof9Tzfk0GMa7fB1d4t2wdHgPYYAqdyOQYf4M074+QlCGQ2F1maWr5iqJvzSMrLmbT
+	 UpwZCOP7/PczEY9vQD7EJ7KdpLcbKb+Lmck8MFZ9aT45jE6OtvEwdmaroOfUONKXp/WuY
+	 nXmmf33fXhwx6Uo1CmcraY25JeA0z4BMM51t0WcFIUvtrDb19NHNZHXGOdjeUqxjp0OuE
+	 qCVPIyoqqq5UyuuiNGMprhGm9GIRJyR9DZU1+SHtsI/WXGaV6NeHrcYF0pa5Br0GnaEs6
+	 R4slmoy2agIG47bllib0K41BHhr8CZkwsiu4W+Ir5BNuSGOCIdBa1WWrk3uBax8YPAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935740;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ohfAIzPJO/C3czPyQU8Ev501IJ7kuzR0dfdlVvg7760=;
-	b=une7WhvXAmJz+sOaRezj717v0dhY5ZR9LJyw82we0qkOQA2ScKxRoeI1qhocjfLy6vL0
-	 8OwH/7rs3Rm8bJZoHWK7sIBGDwZMM1mxMuLFPAUcpYLcbLwO4VbpnESllXGtKILYntvaf
-	 0p5wXmwVLChZLt6rwvw6GLuhyRQ0wRL8KdgWSstCMNMJbmb+2yMbTvlTvUX9MXESsv7qd
-	 BcANoxfUCFNdFJUU0J5/aUMIy7TNs3T0rF/Tsqtd1LusKxqLiLDcRgRjg+ZMvifgvla1u
-	 mNaunm8mZeTJIX7Is9RnJpSaWXU8slr4cFSsYHCBafxbpWzfi/DluhBLsKD9OOu/QYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935810;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=uM3/h89xmcicf9RiPAzNNLfqczF661ICUZv8J0/OHzo=;
+	b=HhhMncI+7h+FUAKe1qRwcCCoXk0T/N0RYeFhfiddjq8qDyJ92G87mgBkNq+FkJhtjh5P
+	 RVtXGekJoDv0vCnsKqeGpNFGIpVajXGt4TSR453FEX+zjgdRRJfrd2XL9a4dsJGYyspyM
+	 bsJyfWXoXajOxZQmU6Yah08spxIG5yjFLWMp4s/DyNjBIhi8VKo5IUiTjWasoQFpQVXRa
+	 2BqxE2w/rIq1ZKgXOOdXeMqatloxpqJ6lUAHuKoBBVEF7K6VXN3PEtAGJ8CzJEu1Ypw0I
+	 SuM+YY+QqyV9D1NdaUb6MoPUIpyIN53FiF7VLA/5CUthUq26rS9dHZXmE7GG91Rh2TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tioan.org;
-	spf=pass smtp.mailfrom=tioan.org;
-	dkim=pass header.d=tioan.org header.i=@tioan.org header.a=rsa-sha256 header.s=s202612 header.b=OUmPocQd;
-	arc=none smtp.remote-ip=2.58.53.33
-Received: from sunni.dunwyn.xyz (sunni.dunwyn.xyz [2.58.53.33])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="ZerX+/Rc";
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 231DD606A31A;
-	Tue, 22 Dec 2026 10:35:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 231DD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tioan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tioan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3498A606A333;
+	Tue, 22 Dec 2026 10:36:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3498A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key, unprotected) header.d=tioan.org header.i=@tioan.org header.a=rsa-sha256 header.s=s202612 header.b=OUmPocQd
-DKIM-Signature: v=1; a=rsa-sha256; s=s202612; d=tioan.org; c=relaxed/relaxed; r=y;
-	h=Date:Message-ID:Subject:To:From; t=1797935687; bh=ohfAIzPJO/C3czPyQU8Ev50
-	1IJ7kuzR0dfdlVvg7760=; b=OUmPocQd2qYvzesIuCnkrkKbiCO4Do8vbVNYCuUum9fzz51AQB
-	5/p/bozQdb6M+7xX7JEhBi50KhDFiyAz+hPAH+QByLDcJ8PvEO4MLujJ4YEofTbj4k38EZrwfrN
-	rRx0mSFUldISZY7Ny88RThl9Xew5YSos89sXfQGErC5MpRXoztWeE2GlQJSn36PBIwnUOOIAjMR
-	vbG5ccwyxZDY2AaY8bBbOolHbcGciUik5dtPp+0iafZ/mJUUmDn2ZTvly4KUxwyqhACx03Ry488
-	H4LqnPADu7Xe6QGBEAifuTp64mU+oHAjKsnkKw28tJJPyatOOWwgQULgcc0RyvgM440p99/iQqL
-	QubTJ41nz0IGCk9k9SWIy0J2alo896XfdVlYzgL/MWQ12sExVA4WJ4nS6ZITE7qSuyA7cBn3KkQ
-	T8JgA97UtSuaALL1BUUEAyq/j72gxMhaK6IwOad89n1AMAikKGmnjF5G9ZaKM9p1poqNpo1P9Uq
-	s4iP86oWIB/E;
-From: "tioan" <mail@tioan.org>
-To: "Kyle Switch" <kyle.switch@motor-comm.com>, <andrew@lunn.ch>,
- <olteanv@gmail.com>, <davem@davemloft.net>, <edumazet@google.com>,
- <kuba@kernel.org>, <pabeni@redhat.com>, <mmyangfl@gmail.com>,
- <horms@kernel.org>, <linux@armlinux.org.uk>, <netdev@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Cc: <devicetree@vger.kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <david.laight.linux@gmail.com>, <ming.xu@motor-comm.com>,
- <xiaolin.xu@motor-comm.com>, <jianmin.wang@motor-comm.com>,
- <wei.zhang@gl-inet.com>, <sijia.huang@gl-inet.com>, <robh@kernel.org>,
- <willemb@google.com>
-Subject: Re: [PATCH v20 net-next 5/5] net: dsa: motorcomm: Add support for
- Motorcomm YT922x
-Message-ID: <mxykhjb1.e6e31a9c-3ffc-45fc-885e-2bd8e86bade4@tioan.org>
-In-Reply-To: <20261222071251.3430711-6-kyle.switch@motor-comm.com>
-References: <20261222071251.3430711-1-kyle.switch@motor-comm.com>
- <20261222071251.3430711-6-kyle.switch@motor-comm.com>
-Date: Tue, 22 Dec 2026 10:34:47 +0000
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ZerX+/Rc
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=uM3/h89xmcicf9RiPAzNNLfqczF661ICUZv8J0/OHzo=; b=ZerX+/RcqjA2WKM3Zel3ID5CuQ
+	TOK4Ke7788FNbcrleyujv9ah08fAegRhuMRuKoiY5pPcBmwG7i/D7OEW4SIEwU/VblFF9G0EXG9nm
+	nKiC2RFkHU2dQdBf6gXqmi0WsVgEAtKAhNVi+7hQ1JWIbNJk+UOqu5UoSUxGsS2TrqYg=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xfxEG-006Y1f-54; Tue, 22 Dec 2026 11:36:24 +0100
+Date: Tue, 22 Dec 2026 11:36:24 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Tan Siewert <tan.siewert@9elements.com>
+Cc: William A Kennington III <william@wkennington.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Jacky Chou <jacky_chou@aspeedtech.com>,
+	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
+	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: ftgmac100: Use phy_get_pause() to resolve
+ negotiated pause
+Message-ID: <523a940c-8412-412e-af43-1da3edc949fd@lunn.ch>
+References: <20261220104733.891104-1-william@wkennington.com>
+ <0355be12-dbe8-4e98-ba5e-60222a4f92f7@lunn.ch>
+ <20261220211440.2427036-1-william@wkennington.com>
+ <ce5c4497-1fbf-48db-895a-484b9f5995f7@lunn.ch>
+ <77b9edb7-86f9-4947-a6f1-0bf2918c1e04@wkennington.com>
+ <dba3052f-66d0-45f9-a80d-509a59a64fe4@9elements.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,34 +78,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <dba3052f-66d0-45f9-a80d-509a59a64fe4@9elements.com>
 
-Hi Kyle,
+On Tue, Dec 22, 2026 at 12:01:01AM +0100, Tan Siewert wrote:
+> On 12/21/26 11:50 PM, William A Kennington III wrote:
+> > 
+> > On 12/21/26 4:07 AM, Andrew Lunn wrote:
+> > > > One step ahead of you :) I posted an RFC conversion to phylink (along
+> > > > with locking, page_pool, and 64-bit stats) for net-next here:
+> > > > https://lore.kernel.org/netdev/20261220083900.1-1-
+> > > > william@wkennington.com/
+> > > Cool. I will try to find time to look at this over the next couple of
+> > > weeks. There are some interesting corner cases in the driver with the
+> > > aspeed hardware. What variants have you been able to test it on?
+> > Right now it is tested in the 2600 and 2750. I don't have easy access to
+> > 2400 and 2500 unfortunately, though I might be able to find 2500 in a
+> > lab somewhere...
+> 
+> I should have an 2400 board somewhere laying around in my lab (A 2500 system
+> is right on my desk).
+> 
+> If you need hardware test assistance let me know!
 
-thanks for v20. I tested the MTU part on a GL-BE14000 (YT9224, CPU port
-on SerDes 1): I copied yt922x_dsa_port_change_mtu(), .port_max_mtu and
-the register defines from this patch into OpenWrt's YT922x driver
-(kernel 6.18.64). I did not test the rest of the series.
+I had a quick look at the patch, and the phy interface mode and fixed
+link handling changes don't look obviously correct. Anything you can
+test in this area would be great.
 
-It works now:
-- no "nonfatal error" lines at boot any more
-- lan2-lan5 and sfp report maxmtu 9190
-- "ip link set lan2 mtu 1508" succeeds, and 1508 byte packets pass in
-  both directions without fragmentation
-- 2018, the largest MTU the conduit allows on this board, works as well:
-  3000 of 3000 pings between lan3 and another host
+But i also think the patch needs breaking up to try to make it more
+obvious it is actually correct. A lot of the code around interface
+mode and fixed link should not be dependent on the choice of phylib or
+phylink, so it should be possible to split these changes out.
 
-One remark: only the limit of the CPU port's own MAC is written. I read
-the registers back after each change (MTU 1500, 1508 and 2018):
-
-  JUMBO_CTRL 0x800, XGMAC0 0x17, XGMAC1 0x10, GMAC_GLOBAL 0x9000ddfc
-
-So JUMBO_CTRL and XGMAC1 are at 2048, while XGMAC0 (sfp) and the GMAC
-field (lan2-lan5) still have their reset value of 9216. That does no
-harm here, but the user ports depend on the reset value, or on what a
-boot loader left there. Writing the same frame size to JUMBO_CTRL, both
-XGMAC watchdog registers and the GMAC field would avoid that.
-
-Thanks,
-Mattheus
+	 Andrew
