@@ -1,60 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797901135;
-	b=svddLggLrS63h66vJo5sb3p/Ok4jFFsvAkP62Abp4PuBAfp78xIDBAsbMkZykiSmZgdb
-	 KFasvjwc0+DewMrsW8qox+BZHClMYpMHcq3hTA/zf8huINRbsG42G2cdvDCm8qzTDZziB
-	 ymVxiWuQKD9Ct70wHle78VOyit2Vb42lG3w+MpwcBkFyYb1eTBGqntP/mN5t1ghbRqPBs
-	 /uS6GGHTiQDHLkjcIGORoGjOZYoY6xl9OLl5dtf1yzN/iV5T6LjIyFeNX4d9jZms7moza
-	 GypqmSXxDlOrLY+ZDQyO6mUc1dN4LO2nwCUdfyd6mQB6gEGbzPug2Z4xWMVXfjOHvjA==
+	t=1797901244;
+	b=orGERhBGNjE030JJHyFFXhLB7ta0yGaArKce8kcIMUD4V2AqGOZXm7YmWbL7yEsx9PRB
+	 aMWhAJdvY2TtJVoxV16VFruCi8QbFU7a7qQH54Ax/1+BSgaiNtcMwfLWwhRWxXJM8ecnr
+	 ix/HX/KTLZDK8cGbEWLAdVvf0lASF5kJTtlj0ilglk6Hgaeup4UvJ7Xn6cBC4N1kUVTSs
+	 MCYk4jAYaV+2Sx9HDaoCIAgZGG0oQIIeJ5tyimiOE2KwxPMQGr1MRS9C/63VgfptvjImB
+	 YXQ0+On+4B729Vxd2kAPeFsbM77eN3sqV/ETIGc/JlkwjtAbVC6T9bFmqzXKEgzzBGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797901135;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-FangMail-Miltered:X-FangMail-Envelope:
-	 X-FangMail-Bounce-Flag:X-FangMail-Outinfo:X-CLEAN:Message-Id:
-	 X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=WkUsLpVjDmNWiiWP/ZOr9JRl+FYS7E7uOBrXsW8Bmus=;
-	b=yA5vPwnPrJhpMdlX4dTeCPAKr/PZHNVCk+889zqcDnaD2ZNBcdlIPL+21WNpvsSfLKYV
-	 IaKAjCgmGpM6T0yLqK5gehxMAdimG1aPjg9EOw9PRKcaC961s8QbzhDzDp1CBB9RJimlh
-	 fx5vkbdzaCrpMi20XAWYlx4VCtV8DxOIE+xSi7vvRRoeGFOYNq9afQxd3OffzYvc211il
-	 CFTqbbuO54b6GoH5J3+2IxCv8R1BeJtreWVgdTrpVA4FBlkU/cN82rfe+MuYP03Bcaso7
-	 ge9PUaGj2IDpCoCeKQ1GfjfepnnVjHsIIJ6xx5Ks8yzNh++z7WIW+Sif1jnN4yGIIEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797901244;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Type:Date:
+	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
+	 Content-Transfer-Encoding;
+	bh=zW9tMt5M+qxnE77tGCuEwyf+c6iwW87XcsuW/o+C2n8=;
+	b=0KMO8RqTDIbsmxHc8aFjpvGaQjd7VziJWP/WnW8neSxC6vMnHUa2OfYeA+R7xbBZH9cg
+	 M2ErCHqB1H5YZzWNYRtW4D18yLQ/ijLzRKLd/B332TVYzOS+U1gnFDbLkBcxLWhdu6UNp
+	 LaXbM4Ny4bQ+xZ8VtLGsUhN36oFGi5l5PqQfwRT/R58JpOhbZMEhf0FMVHK4mCJ+muwrd
+	 +IR8YIRNjFtwecP3sklkNCkIbPfRvS9HGw1q21puLur98Y53v9ZZ06IxXRIM/aejoIHFW
+	 PLR7nr8E8v3HvzuaVNo2D29E5vPazBzYBKnNmInzevGsUPAyg+jsMy+w1+M3duxEaJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=isoftstone.com;
-	spf=pass smtp.mailfrom=isoftstone.com;
-	arc=none smtp.remote-ip=219.143.121.9
-Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Sc/6Vn2C";
+	arc=none smtp.remote-ip=91.218.175.124
+Received: from mta0.migadu.com (out-124.mta0.migadu.com [91.218.175.124])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A213606A336;
-	Tue, 22 Dec 2026 00:58:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A213606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
-Received: from ldzh.. (unknown [221.226.109.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: dlzhangak@isoftstone.com)
-	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jtcFj0YZwzcgn;
-	Tue, 22 Dec 2026 08:58:49 +0800 (CST)
-From: Daolong Zhang <dlzhangak@isoftstone.com>
-To: Xiubo Li <xiubo.li@clyso.com>
-Cc: Daolong Zhang <dlzhangak@isoftstone.com>,
-	Alex Markuze <amarkuze@redhat.com>,
-	Ilya Dryomov <idryomov@gmail.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	Dongsheng Yang <dongsheng.yang@linux.dev>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] rbd: add "full-force" unmap option
-Date: Tue, 22 Dec 2026 08:58:41 +0800
-X-Mailer: git-send-email 2.48.1
-In-Reply-To: <1797837168.6B28D16F.003.4jt8bh533Vz4SGk86@fangwg02>
-References: <1797616882.6B2574F1.002.4jrb7Q5zzhzc68@fangwg01> <1797816723.6B288190.00F.4jt12T1CB8z76J1@fangwg01> <1797837168.6B28D16F.003.4jt8bh533Vz4SGk86@fangwg02>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C8F606A6A5
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 01:00:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69C8F606A6A5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Sc/6Vn2C
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=zW9tMt5M+qxnE77tGCuEwyf+c6iwW87XcsuW/o+C2n8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797901239; v=1; x=1798506039;
+ b=Sc/6Vn2CAHHU5lFAT6L857q616OjTTe1kKRZRylA4ckvB6yUfOamTc6GtoQB1oNCH7B9q2Li
+ 2IhPFgJMDzuonoEuQwBdmuII4NEuRB1zO32MzWIcVF8eQiSdx6kToyhYnih1wrIVFK00YFx6V3k
+ aY1nIYrl5Zv9kPPkKnJZxpn4=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 18ca1038f88488c2;
+	Tue, 22 Dec 2026 01:00:38 +0000
+X-Mizu-Trace-ID: 18ca1038f88488c2
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,65 +55,57 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=2497c6430adaeeea26cd6ee5548fb8e7eb91a8e21200e6bb58b70dc060b6;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Mon, 21 Dec 2026 22:00:26 -0300
+Message-Id: <DNQUSL5VTM1C.RJPCQ2OUGLPL@linux.dev>
+Cc: "Jonathan Corbet" <corbet@lwn.net>, "Randy Dunlap"
+ <rdunlap@infradead.org>, "Shuah Khan" <skhan@linuxfoundation.org>,
+ <linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2 0/3] docs: translations: pt_BR: improve formatting
+ and wording
+From: "Daniel Pereira" <daniel.pereira@linux.dev>
+To: "Lucas Adryell Ramalho" <lucasadramalho@gmail.com>
+In-Reply-To: <cover.1797880598.git.lucasadramalho@gmail.com>
+References: <cover.1797880598.git.lucasadramalho@gmail.com>
 Content-Transfer-Encoding: 8bit
-X-TLS: YES
-X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
-X-SOURCE-IP: 221.226.109.28 unknown Tue, 22 Dec 2026 08:58:49 +0800
-X-FangMail-Miltered: at fangwg01 with ID 6B29CB43.002 by FangMail milter!
-X-FangMail-Envelope: 1797901129/4jtcFj0YZwzcgn/6B29CB43.002/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
-X-FangMail-Bounce-Flag: 1797901129.6B29CB43.002
-X-FangMail-Outinfo: 1797901129/6B29CB43.002/4jtcFj0YZwzcgn/dlzhangak@isoftstone.com/1
-X-CLEAN: YES
-Message-Id: <1797901129.6B29CB43.002.4jtcFj0YZwzcgn@fangwg01>
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B29CB43.002/4jtcFj0YZwzcgn
 
-Hi Xiubo,
+--2497c6430adaeeea26cd6ee5548fb8e7eb91a8e21200e6bb58b70dc060b6
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-Thank you very much for testing v2 so thoroughly and for the detailed
-feedback!
+On Mon, Dec 21, 2026 at 07:45:18PM -0300, Lucas Adryell Ramalho wrote:
+> This series wraps long lines in five guides, uses sentence case in
+> Brazilian Portuguese headings and restores two missing negations in
+> the backporting guide.
 
-> rbd_unlock() no longer releases the header lock, and
-> __rbd_unregister_watch() only cancels the watch on the client side. So
-> after "full-force" the exclusive lock stays on the image, held by the
-> address of the shared ceph_client, and this also happens when the
-> cluster is healthy. [...]
-> Is this intended when the cluster is reachable? If it is, the ABI text
-> needs to say that "full-force" leaves the image locked and that the next
-> lock owner will blocklist the whole client, including the other devices
-> mapped through it.
+Thanks, Lucas. I agree with the changes.
 
-Yes, this is intentional for two reasons:
-1. Once rbd_dev_abort() abandons in-flight writes, those write packets
-   may still be in flight on the network/OSD.  Releasing the exclusive
-   lock cleanly afterwards would allow the next lock owner to race with
-   unfenced stale writes, so leaving the lock held to force blocklisting
-   is required for data safety.
-2. Even when the cluster appears reachable, a single PG/primary OSD can
-   be stuck, so skipping network unlock/unwatch ensures "full-force"
-   never blocks during teardown.
+Reviewed-by: Daniel Pereira <daniel.pereira@linux.dev>
 
-The previous changelog wording ("without affecting other devices sharing
-the same rbd_client") was indeed misleading -- only the local request
-abort itself is scoped to the target device.  In v3 I have updated both
-the commit message and Documentation/ABI/testing/sysfs-bus-rbd to
-explicitly state that "full-force" leaves any held exclusive lock and
-watch on the OSD and that the next lock owner will blocklist the client
-address (affecting sibling mappings on the same ceph_client unless
-mapped with "noshare").
+Thanks,
+Daniel
 
-I have also addressed all your other points in v3:
-- Rebased onto current ceph-client/testing (52117d176e39) with
-  sparse_read_overflows().
-- Restored the existing blk_mq_freeze_queue()/blk_mq_unfreeze_queue()
-  around blk_mark_disk_dead() in do_rbd_remove() so plain "force" is
-  untouched.
-- Split the series into 3 patches: (1) the standalone ceph_osdc_unwatch()
-  allocation-failure fix, (2) the libceph abort context API, and (3) the
-  rbd "full-force" option.
+--2497c6430adaeeea26cd6ee5548fb8e7eb91a8e21200e6bb58b70dc060b6
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Sending v3 shortly.
+-----BEGIN PGP SIGNATURE-----
 
-Best regards,
-Daolong
+iQIzBAABCgAdFiEE0pV0SgpuaEtg7BiSbAWK7sy8enwFAmspy6oACgkQbAWK7sy8
+enzTGA/7BiXkyk9bH2Tr8sodPdd+K4CzDUwkh406FBOuSR5yQP1YKOHkajk/N+0i
+m/RkYa5AzcKgmD53iNzEYGpyI3ALPMn0x2Pi3SIVrTG1733UVv1lFlLwuJgnodol
+WY5fCBkQ2Nerz5/viuvS5W6GGzD3vpMvIggRy5W3Xa200ME1bujIqcEoPwhoTKnu
+wxhR7FoglBQpb1081AsVREsXmv/6zx0qjE63zYepFkuOxAfELMOwHAwQT2lH2DdB
+Ma/N3J17gnBUTN0YavU/+h/wLVEEgte34Yxr2Tl2zIcKllG+Ww5lxzMU4z018HyR
+T706At3/KqfStME+psETyah5YgKzT5tNWZpXLfkDy/GjDXRF6XZUulVS/mgMTPi0
+Q6E14aS5euQ6QUEj5RglkRHfjqoAgDWZ1r2QN6zI5j0L1MxdabGvE2uoHxBXqrOq
+X6MASfFngUrczj6xKMb7jL+e+weyfZSf7BkDplGmkg72uxY4hAyZrhCp1vzxYoX9
+8PGjZ3AjZNgEmbP3LRUzfKdpSRx6YFYHlrmoxsE1R2cMUKF3RQ9rtu7XMLJbXV3p
+nYNbzFU9vYN2meFzXNKoYoO7zsnIL3Cpiya9sd8d+eVSF0UbEUCT+v4rF5SMmvhS
+lrHc6ItWtC1kfcyVasfn3k5NBfCEr9V1Y0NkZNubbU9DiWWknZs=
+=BApf
+-----END PGP SIGNATURE-----
+
+--2497c6430adaeeea26cd6ee5548fb8e7eb91a8e21200e6bb58b70dc060b6--
