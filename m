@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797914680;
-	b=3vxFTCs5gSeGd8UUbE3byPdyoPeOkBEhEfH46/VhkjXTF8FGhe79D8arqzP2kAQcSW3+
-	 AuGhXvj+n+ucIJ1VyLSb+/Jm0ATg+p+86+l2PoHEiudzyTAFCTesFsi7/5ez/YG6dldWm
-	 JZ7UIVk7/K25XjaMoiQXacfaR/IK1j342XWbyCdixEYKHhDsI2dZcq1lDJW2b9AhL8SiJ
-	 iWQyPgYPrqSNx3sj9mo2BOSSd6Y4WQBN9JsFc3TZ+NyMOUhXJThcYVRgsstp5ksSCkJx/
-	 Ke+kJ7TqfqoI6+4CqTSOQvCtMXlmyIECkRqGNTL014DH/YIU9epB3peL70IwY2GH0DQ==
+	t=1797914686;
+	b=GQaerkxPOjfwf4oP/JSGGMgSTzRisrCMn1WHhm0AKy//y/nw9OmC++NszF7XkR9lyfhE
+	 jhSUWomHK/XcD0tlvoQ2ztQmCaJDdhv0LnxALrAxpN/k7w3HQaFICPaX2LYb4a5s7XMU4
+	 +za16QmmGNIRiLhRHoFR35SDlFmSQ2Ej+B15s+W/tV5X3W24+J2hUzshaiRtyGQ7HaT6L
+	 Crz4d2G0SkZPkU3oBSb4Xp01TG1MItAaKAfXMvo+VjQur8n0HhTgw2OQrYC7vQ85B9HO7
+	 7Ljwg3GBukSMXrS1wfn7Atq2P1veVIpk0Z/W5by7YN2k3Bopk6qbje1p8PHySTYi8kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797914680;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797914686;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NvEQuTXY1zaSntp2q8++pDsnsNZo/0KC312YBE3HNao=;
-	b=17uokJJwL2FdssMIdxtYy6Exph8RrEPwyAofRgCTUJtVdEfB3r6DiORKsfcPZTHd4WhT
-	 jIERM9dpVxerpStmBZKHvdmAnTfYE7vMnlV0/QePomHa6ubdDIHHV76H9l+2wr/SF4HEp
-	 6rOGxU/midH4MiD6hOP6jMIHnEBVU4y7CCSbjeluZzXUgD0Bxu65WfjKzpkuhU6ppKrtb
-	 vc2smyx3iGgZdASOqh9xclORjwhHhtysGkSNFDI9l/9DU1YWyGe5sZfBnhxvlG0VsmxWe
-	 xCcx2RWqbtesGgHxNgfpka/oRx6tqG6RLHg0Mt6LZmLcSKXYB9PjTTAU0q/BVXHDNoA==
+	bh=DI5TwSgoSB4nBGGUuFfUpD4lQgXEOlpRFSkuaLgWA3A=;
+	b=EkkdW5tFvK+CNb16HqNPwhLQgaAzoaN/Gda5p9QdaiQzyWZA44ndHwbf++VsWPRQCMzx
+	 sUL6l5eHWWCMCZZilLO3v+5LTfBKuZRYm6nkAzppAIkl5hkeDa1Qpk1kU6LG/FIDHCtfo
+	 5wQ2lPV5gsAKw3emzs7QDgDh94T5EFiTbTmTiT8F4ycNLIHKlL7eVZVfjp9mW4aqEWUWM
+	 Gv2lO/8mgz2gqTFNoqwCrP2A1w3GgseFQrjulR4fmRX0k2Q0KALtFHof8qY6vq4ZwT3Vu
+	 lEscDyWXh4fnaLpjnl8Hh7+1x5polHoWInaIlc2MCdm08bq61UcNKOWneraqsYAzQ2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="WWEL/ZAH";
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l89rKIrY;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 396D6606A336;
-	Tue, 22 Dec 2026 04:44:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 396D6606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76E53606A336;
+	Tue, 22 Dec 2026 04:44:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76E53606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WWEL/ZAH
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l89rKIrY
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CCD081650;
-	Mon, 21 Dec 2026 20:44:36 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BB6251576;
+	Mon, 21 Dec 2026 20:44:42 -0800 (PST)
 Received: from a079125.blr.arm.com (a079125.arm.com [10.164.21.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 5ED083F628;
-	Mon, 21 Dec 2026 20:44:34 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 12A873F628;
+	Mon, 21 Dec 2026 20:44:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797914679; bh=FxYrbQagD7tZlnq3qPy/MmpCvHirjVQG70/6yCuY/Xo=;
+	t=1797914685; bh=ptoBBSPHiss4Y8xYrNI/EOLTM5ofNHIGMTUokMGGAmI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=WWEL/ZAHX9sYPuDXDT3EmsrvJk9ZYmOQ+fmX6TvwTZxPRN2l7xGn5XwHw0LxONYr5
-	 zxZ+DNaSB/2dguaIZTYVlT5Nea5FvxSQay+ycHqtdyKeMHC6OMVYIbfploxakyIKKT
-	 qD1QKf65E6Teaxfdsp9h+WXOynOBaJ2B25M+pE1s=
+	b=l89rKIrY09oAZVXAWXPtEk8tdj00r01NCF/Tia1m1zZ2LDJCLCzGblPjYlUEw79yj
+	 G0LEFYD1Pf95+V0kb90W0RQadz4JmhoOFzYN4p/jmVNgQhKHg8ssHRak9+67BPilZy
+	 hK4Ngw//36TXfn5cudMw0wkrPlLbfZOk2UXBkTXI=
 From: Linu Cherian <linu.cherian@arm.com>
 To: Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
@@ -61,10 +61,11 @@ Cc: Mark Rutland <mark.rutland@arm.com>,
 	linux-arch@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Linu Cherian <linu.cherian@arm.com>
-Subject: [PATCH 1/2] mm: Clarify size/leaf level assumptions for flush_tlb_page
-Date: Tue, 22 Dec 2026 10:14:03 +0530
-Message-ID: <20261222044404.275475-2-linu.cherian@arm.com>
+	Linu Cherian <linu.cherian@arm.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 2/2] arm64: Remove level 3 TTL hint from flush_tlb_page
+Date: Tue, 22 Dec 2026 10:14:04 +0530
+Message-ID: <20261222044404.275475-3-linu.cherian@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222044404.275475-1-linu.cherian@arm.com>
 References: <20261222044404.275475-1-linu.cherian@arm.com>
@@ -79,43 +80,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The existing wording describes a PAGE_SIZE-sized translation,
-although the cached translation covering the requested page may
-be larger.
+flush_tlb_page API callers do not guarantee the cached translation
+to be always present in level 3 of the page table.
 
-Clarify that the flush_tlb_page API name does not imply
-size or page table leaf level of the cached translation
-on the TLB.
+Fix this by partially reverting commit 752a0d1d483e
+("arm64: mm: Provide level hint for flush_tlb_page()")
+to remove the level 3 TTL hint from __flush_tlb_page().
 
+Fixes: 752a0d1d483e ("arm64: mm: Provide level hint for flush_tlb_page()")
+Cc: stable@vger.kernel.org
 Signed-off-by: Linu Cherian <linu.cherian@arm.com>
 ---
- Documentation/core-api/cachetlb.rst | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ arch/arm64/include/asm/tlbflush.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/core-api/cachetlb.rst b/Documentation/core-api/cachetlb.rst
-index 889fc84ccd1b..835f596e1da0 100644
---- a/Documentation/core-api/cachetlb.rst
-+++ b/Documentation/core-api/cachetlb.rst
-@@ -72,13 +72,16 @@ changes occur:
+diff --git a/arch/arm64/include/asm/tlbflush.h b/arch/arm64/include/asm/tlbflush.h
+index a05520d3a013..618ec7480242 100644
+--- a/arch/arm64/include/asm/tlbflush.h
++++ b/arch/arm64/include/asm/tlbflush.h
+@@ -347,7 +347,7 @@ static inline void __tlbi_sync_s1ish_hyp(void)
+  *	__flush_tlb_page(vma, addr, flags)
+  *		Invalidate a single user mapping for address 'addr' in the
+  *		address space corresponding to 'vma->mm'.  Note that this
+- *		operation only invalidates a single level 3 page-table entry
++ *		operation only invalidates a single last level page-table entry
+  *		and therefore does not affect any walk-caches. flags may contain
+  *		any combination of TLBF_NONOTIFY (don't call mmu notifiers),
+  *		TLBF_NOSYNC (don't issue trailing dsb) and TLBF_NOBROADCAST
+@@ -647,7 +647,7 @@ static inline void __flush_tlb_page(struct vm_area_struct *vma,
+ 	unsigned long start = round_down(uaddr, PAGE_SIZE);
+ 	unsigned long end = start + PAGE_SIZE;
  
- 4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
+-	__do_flush_tlb_range(vma, start, end, PAGE_SIZE, 3,
++	__do_flush_tlb_range(vma, start, end, PAGE_SIZE, TLBI_TTL_UNKNOWN,
+ 			     TLBF_NOWALKCACHE | flags);
+ }
  
--	This time we need to remove the PAGE_SIZE sized translation
--	from the TLB.  The 'vma' is the backing structure used by
-+	This time we need to remove the cached translation from the
-+	TLB covering [start, start + PAGE_SIZE - 1] where start is the
-+	page aligned 'addr'. The 'vma' is the backing structure used by
- 	Linux to keep track of mmap'd regions for a process, the
- 	address space is available via vma->vm_mm.  Also, one may
- 	test (vma->vm_flags & VM_EXEC) to see if this region is
- 	executable (and thus could be in the 'instruction TLB' in
--	split-tlb type setups).
-+	split-tlb type setups). Implementations should not make assumptions
-+	about the size or page table leaf level of the cached translation
-+	that covers the requested range.
- 
- 	After running, this interface must make sure that any previous
- 	page table modification for address space 'vma->vm_mm' for
 -- 
 2.43.0
 
