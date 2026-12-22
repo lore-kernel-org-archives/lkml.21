@@ -1,61 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797911230;
-	b=m0yQb1siPh8PnUF8CcPr59iYeMOLDJ6zIc3+zshWZUHdhhgLYtw+uMuTyJ39xCQ33A+z
-	 lNI4PJVBElLsq49IQckEsxKTe2yH1sY3SqE0QiPFz/sqBUZr292nNivO8Sf4tlb9NaNhB
-	 llprZCgTuMrlyR7+zkkVT1ZqXP7ACzOf2CY1x0QyzpLhusHUcJMYLG5vO6dSLFMc2+gco
-	 HTQsFZYNjg8pvkaYQyO0aN+4jcu3AdXl9YUOqFYJLTOlSgT1XhibkgDSJwH5bk7mFpCHq
-	 47gFjIssSVf80qXhTHOxlPfFDwuIKWu90kw81PenKwgRoyLLabVjnGOYrM5E7JnIUxA==
+	t=1797911233;
+	b=yPSBe6Kww0shU9mj2TMRYrmhYPsmxQ2GivkqhxqUHFoFVugpmGonyoPdBSN8kseyTiJu
+	 H/cRSl6AEMRhMHOujqgaoTnr5H8rZ432DaDbD20SewdOBjL8EezXEyHE2P7StGjCArF6/
+	 A1rRrN1bT91BpmiEOz2fiGCDmj2WlGMpGKxRUgE1d165/oN910qFHiuw/VldE7lGqLtpK
+	 okYG2xtvCC+mwW5jw7EAkoION5ut0z24SbBDIIT+P4yhuJxzmKkK8E7EhI6YDKCrxcTKO
+	 MOMVcw7wEiZJWih08VvKhBSn0UR+HKoSJnA09Rz2Wiw+IK1Xdvg0XQl2nuHpX2XDHlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797911230;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797911233;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=b/a8mObu1pKSSI4YJ/nW9yoRuPLxgkxG9O6Nacw0j18=;
-	b=I1vwvhncfDboF48EfZeClM2J7U+zMl7ynDJ/Y/GKw8MszbwUcBh/W81rzEkR3hUrFbg/
-	 yZEty0RG5w4Ycv7PBxCci1bb8nBkk/Yx7Xc4o359yTh6jhWaVQJUQ5xa7NWB9Rh+xQ+Cf
-	 C+257Ut/leuXd+0grm6FudPRRL3z66sAQsD9mHO+/Ski5HCdyDuPtkPrFV+ibOHCNn4OU
-	 Of6MHPKWw16hahiq8TZYzVHvLWgA+dOsYS2+NzuNskYPOsCBk61FUvf3uKHnUdkXAyHpe
-	 V5L11oZV/VH+qnLbBcw110u4qNfG23vxSbDjnxcWNl9cdtW722oDaM1IRur7ov6L4RQ==
+	bh=djC5Bau1juOKsqKytY8EcjwPPPpHXHrCGkL18OJr8II=;
+	b=g+gn8CbZzw0kjBO9NL+MdN95iOFTB27tXTsAn2ptpywi9AAcnSdZvxWZ5O7MmS1a9LK4
+	 yKoO4EivpChm/6Nz2ZjveFaq1Zrxqg38GTcetOVkpd07FQuXftLqQDBOUq2Eh2armSxuT
+	 gOcraEEvQ/mv6Q1eW5FXFzpD67ENrgbmDAFT3NcBYy7veWBEd2rlRkqIRCyY+kMEo5DeC
+	 zkpI8FtShrBTlTibDvV/iFV/uMqTCA9FdWVdhC++VxiV26DisLldWEe9KRUG1R8F7TGOI
+	 CgHg3q49BfXz4quzDSWyDlsg56Bf/fKd+855Ao/Am6hddH9YGnI8dokfZ9i3nh+mbxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=ravtZ88p;
-	arc=none smtp.remote-ip=115.124.28.98
-Received: from out28-98.mail.aliyun.com (out28-98.mail.aliyun.com [115.124.28.98])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="L/nRrE6e";
+	arc=none smtp.remote-ip=115.124.28.219
+Received: from out28-219.mail.aliyun.com (out28-219.mail.aliyun.com [115.124.28.219])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15314606A31A;
-	Tue, 22 Dec 2026 03:47:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15314606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC0A8606A336;
+	Tue, 22 Dec 2026 03:47:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC0A8606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=ravtZ88p
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=L/nRrE6e
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797911225; h=From:To:Subject:Date:Message-ID:Content-Type:MIME-Version;
-	bh=b/a8mObu1pKSSI4YJ/nW9yoRuPLxgkxG9O6Nacw0j18=;
-	b=ravtZ88pNWoFJvQDWL4maaQPUA3+tWnazBmjhBpaAmCOPBRvGtl+bw1+kQDYrNsiSWHkNoIxuggpWzUkp1ZI1PrHCzunZvG+qe87ZkkFRGsP6yuRTsvrVQRwR7HvpuNhqBrhom4L9K5T18TwP/XBjZwNt7tfLs9ZDit7pKVvJgE=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.09451668|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_social|0.130261-0.00287339-0.866866;FP=6909273337074678905|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kTEHP8A_1797911224;
-Received: from 127.0.0.1(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kTEHP8A_1797911224 cluster:ay29)
+	t=1797911224; h=From:To:Subject:Date:Message-ID:Content-Type:MIME-Version;
+	bh=djC5Bau1juOKsqKytY8EcjwPPPpHXHrCGkL18OJr8II=;
+	b=L/nRrE6e3RtSHq2aFRN64OJoXfAz0Os5W99XayiwOdAMow+gxh94WMvouLgKKe/5i2XsOs8Feu7M0y5yuYoUU9Z1m2Ehod9IcuuCP7z9u7/T8jOtuKu6P1faPIVmDqQ2NY9NBMsMc/Ou9RzacTq8/8j9wCqSWWfu6QQOQ8xhaOE=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1081458|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.174697-0.0113384-0.813965;FP=18438514479644901112|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kTHyAR3_1797911223;
+Received: from 127.0.0.1(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kTHyAR3_1797911223 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 11:47:05 +0800
+          Tue, 22 Dec 2026 11:47:03 +0800
 From: Guo Zihao <guozh23@xiaopeng.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
+To: Lino Sanfilippo <LinoSanfilippo@gmx.de>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 Subject: Re: [PATCH net] net: slicoss: make the firmware size checks match
  what the loader reads
-Date: Tue, 22 Dec 2026 11:47:04 +0800
-Message-ID: <179791122423.2095056.13653392626080287552@xiaopeng.com>
-In-Reply-To: <179790870439.3133.14765766115872567484@kernel.org>
+Date: Tue, 22 Dec 2026 11:47:03 +0800
+Message-ID: <179791122316.2095056.3172654605803541711@xiaopeng.com>
+In-Reply-To: <75e07724-43ef-47a8-9c7e-76a5f7f7ea66@gmx.de>
 References: <20261218022405.136461-1-guozh23@xiaopeng.com>
- <179790870439.3133.14765766115872567484@kernel.org>
+ <75e07724-43ef-47a8-9c7e-76a5f7f7ea66@gmx.de>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -68,26 +67,29 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Hi,
+Hi Lino,
 
-Thanks for the review.  Both issues are real; v2 is posted separately.
+Thanks for testing this on real hardware -- you are right, the extra
+padding requirement breaks the driver.  Indeed both main images are
+exactly datalen bytes long: gbdownload.sys is 98324 bytes and
+oasisdownload.sys is 81940 bytes, which is 4 + 2 * 8 + 32768 + 65536
+and 4 + 2 * 8 + 16384 + 65536 respectively.
 
-On the [High] point: you are right that size_t is 32 bits on 32 bit
-kernels as well and the sum can still wrap there.  The section sizes are
-now summed in u64, so the same input (numsects = 1, sectsize =
-0xFFFFFFF8) gives 0x100000004, which is larger than fw->size and is
-rejected, on 32 bit kernels included.
+v2 is posted separately and follows your suggestion: the padding
+requirement is gone, the low and high instruction words are read in the
+inner loops instead of being pre-fetched, and the second pass advances
+the read index by the section size when it skips a section whose start
+address is below 0x8000.  The fix for slic_load_rcvseq_firmware() is
+unchanged.
 
-On the [Medium] point: Lino confirmed on real hardware that the added
-padding requirement rejects the shipped images (gbdownload.sys is 98324
-bytes and oasisdownload.sys is 81940 bytes, both exactly datalen bytes
-long).  v2 drops the padding requirement and instead stops the loops
-from reading past the end: the low and high instruction words are read
-in the inner loops instead of being pre-fetched, and the second pass
-advances the read index by the section size when it skips a section
-whose start address is below 0x8000.
+One difference from your suggestion: instead of size_t, the sum is done
+in u64.  Sashiko pointed out that size_t is 32 bits on i386 and ARM32 as
+well, where the sum could still wrap; with u64 it cannot.
+
+I have checked the loaders in userspace against the four firmware images
+from linux-firmware: the reads now stay inside the images and the write
+sequence of the first pass is unchanged.  Not tested on real hardware,
+so if you get a chance to give v2 a run on the card, that would be great.
 
 Thanks,
 Guo Zihao
-
-pw-bot: cr
