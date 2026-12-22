@@ -1,80 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797975840;
-	b=Aexj8QDCb0EVIjMizdNmIuiGbk6GNJp0K2zC3Ch0tBHayAdI7xZ8O8TkJXXAv2Ts7h79
-	 DuWqG8L/An5lZVDXRY1a/UYCd10m9bpOlUgVbI7j9tqJ3xFI3Z/CYLyCxkslmRStAdROX
-	 qnbi76N4AjHgSnv6zL6Edaw4Cq16OsT0LD1KCMHgJLCcuQDJy/TpCLOVVtbOMNTRjuCy4
-	 M7occXJrwnJJT6IaOMpelWkXqThf623kAZfsOEgzWg+QgnerfELGpcXci8MpJlIbCDTOZ
-	 XrsukEoCsDa9rZNit2bJtSuO3p9x4iZNyFkTV1YLa3fy0AMvG2Kn/aFR4z00P9Y2v1A==
+	t=1797975985;
+	b=uNfTxyfa035X8YQwfJS60qZrK+iYdbQaJLZv2NBGdlqgRt6g6Oq2cC6E3yLPfwUTbwwi
+	 qC41/8mnzU43HgqwB2uOb00oXvPj0jVtJwC5Xx/5R1ej/2F47uWiygtYMsJ69yF3/NvOP
+	 kRCKbgEBSvkrHlXrTKE11N/5eWgZ4YMcyqJh/wmdfFx9sqF8VERpqcHJkQd02mUIuFS1H
+	 Yn4Hg07XP5LSs6aKa9uuTf648xn1kA11Y10si+fM7EeWC/Toc7NbJ1Z1qaGd0yw/P+xsg
+	 AokPCaFI6i342bzyKkea0/3KWOAFARYc1a17jAWIXrfLk16rkWtVF86NS9UlacHkQ6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975840;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=jBhC95fmhbR+Cu3PQv69dt11oiaeymczeNLHaGvm4VI=;
-	b=WeAmvGEygBoC0gfY7jefqNf32YTgzFnqm70TfR4Xq+7ZGbxpga3Yl/zGbU5am2vwP9mk
-	 19qEoz3IVTZtj0BPkpcpXBI+LqbsY7AuqxeDRnEerk0UW4wUfMpwPgALrhKt8zNDgzNfQ
-	 iIpuOAzYiIIDz5A4EholYMDQ5ZDPYB0xn1dB6CA3wtRBuhl2qIB3hFlkJiql2DF2ne8vS
-	 1vyxwugqTNCbMjy1tHau5CuCIbvd/oXBC+WKJ+8X0zIZ5cfml/BDdqsfM4M+2bUyBN1sR
-	 cx8JLfxO0Q3X1Fvy0SmtcCQ7y90QR4SOOVOG4nlbd/MLk5g+KhyojiT5rA772H7tNhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797975985;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=KWwg9mVy9mKuerprlfZbPdr36G/wXsOrUQZTjUb3098=;
+	b=EbySnRsYNw/Dd3icgf3OL1X1QNoA9Dpodcc6ZSh6h9wMWyDQMkDtgO9Kr2iY8AmrUrYE
+	 D7/EnpQqsbd+p/ocs6mooFyynAC9s+1GisMsxsbMXy8rHuiIxnOoI1QMUXU3Jb3/cKhrV
+	 ujDyeCSVOfECD5WVpwDTa/LQiBRy7wwxa+BFWGC7n+tUfZKPj7K7jfUDcuw7jfKAJPhWG
+	 8vfSPVETkM0FmKAP3IkTqQuFJYDRu3oN/eUkDanl+hvEJbDPa6eFMnCnz8PWImEI3fAlc
+	 wOzqCmSOnrmkESv4G90eT7U+KmuR93N0dTXazwzfXM+l2hXs1hst7ppb7GoAkaIFsgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="30Trz/qv";
-	arc=none smtp.remote-ip=35.89.44.37
-Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=OEcCOJzS;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E96606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:44:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71E96606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57E7C606A31A;
+	Tue, 22 Dec 2026 21:46:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57E7C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=30Trz/qv
-Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
-	by cmsmtp with ESMTPS
-	id g7dKxU3G2VK9Ug7eKxwYpn; Tue, 22 Dec 2026 21:44:00 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id g7eJxWhqsI1BWg7eJxP4CQ; Tue, 22 Dec 2026 21:43:59 +0000
-X-Authority-Analysis: v=2.4 cv=a8Yw9VSF c=1 sm=1 tr=0 ts=6b2aef1f
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=oVv2jaH22y_blbX1:21 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=VwQbUJbxAAAA:8 a=EgahoUkMAAAA:8 a=YuvlqMpquCi-NhsAbMgA:9 a=CjuIK1q_8ugA:10
- a=D2SkTF70-_n5gOfERQdM:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=jBhC95fmhbR+Cu3PQv69dt11oiaeymczeNLHaGvm4VI=; b=30Trz/qv8a3U/proxaSj7KtRmo
-	hcmgyf/+JCodEpYXdsv3DY0MUCii2qACKrrlkk4LK/XFak6yKuA6Plu9EZeuSkAoU6igIpxyl9/hn
-	ex0rws22Ywaxm248ewBzM9QVB62UecD9CuHqb34k03qn2dskMEMwCtBX2SZiUxhKKKKQURDqTCow6
-	Dq8Sr/NDB2g4bozROqeqhrDAumc/AUrZgrPhl5NeBLwNcg2CrFlDHP/hrZNWO0RVAB67P7F+g6ful
-	a7VdUf5vHfe8tJd2lvvq8NEhWAeZxpaWvmslJU0+jUE+7nOmSBlPMfwpgHiF1rNbkbOZEyvXW1iQP
-	+FfYayhA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:55820 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xg7eI-00000000JTn-3xyA;
-	Wed, 23 Dec 2026 03:13:59 +0530
-Date: Tue, 22 Dec 2026 13:43:58 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Liu Chao <liuc63@xiaopeng.com>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Lin Qiaojie <linqj@xiaopeng.com>, linux-watchdog@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] watchdog: pcwd_pci: do not report a timeleft the card
- never sent
-Message-ID: <2b2dc4b4-37bb-4d8e-bcc4-6b3ca5d7e080@roeck-us.net>
-References: <20261220061012.1702953-1-liuc63@xiaopeng.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=OEcCOJzS
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=KWwg9mVy9mKuerprlfZbPdr36G/wXsOrUQZTjUb3098=; b=OEcCOJzSARRnFFU5vtOQzKxtyM
+	u9j32qXN9fz4MaGtN8TeO1uJCVWZlLnegirdnAAUXzue8hppE15c0XmNHkD85H4F0ZwxijeOlDLrD
+	JTSDtpDz3cdTj5LbjD3Blpvvr+6Lo+M2n9W3FVF/ycZ333bBIMPpaJlcnSIHrVNKSXCI=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xg7gL-006de2-Mp; Tue, 22 Dec 2026 22:46:05 +0100
+Date: Tue, 22 Dec 2026 22:46:05 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Michal Gorlas <michal.gorlas@9elements.com>
+Cc: netdev-bot+sashiko@kernel.org, verdun@hpe.com, nick.hawkins@hpe.com,
+	p.zabel@pengutronix.de, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	hkallweit1@gmail.com, ratbert@faraday-tech.com,
+	marcello.bauer@9elements.com, linux@armlinux.org.uk,
+	tan.siewert@9elements.com, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	georg.hackel@9elements.com
+Subject: Re: [PATCH net-next v4 4/6] dt-bindings: net: add HPE GXP UMAC
+ Ethernet controller
+Message-ID: <d47172c8-6f0d-4c63-9c08-65e42ec20eae@lunn.ch>
+References: <20261217-umac-v4-4-5b09ed224277@9elements.com>
+ <179787964602.3147.1865819792049186051@kernel.org>
+ <DNQS97RVBW38.2T8Y0GJN7PB7Q@9elements.com>
+ <e10fb559-4ef5-43d2-a1c4-c69caa7fe58e@lunn.ch>
+ <DNRDFFK56LWU.3USPL92JU0SUK@9elements.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,74 +75,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261220061012.1702953-1-liuc63@xiaopeng.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xg7eI-00000000JTn-3xyA
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:55820
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 2
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfERmGrYDwF2B+NcCP53roU0SM4trucQLOPgyvT2GZFY/njgmUF3+x0NsS+7vKUg5qbby5jgGkMnQVMeyca8y86llzGR9Y8PNm1QW2KU+XGfMCuvf/smm
- L4mYrdmaf+JbSrDnCDI/QznGR4W7iCCsqrSdpR8vgAi4FdWiiB6JSoV36/j5LWNNrIHd/NrFRW4EAm1pgXeZzQtNC8jBYM7xvoucd/UOrLPsgOI4VY9Wxe/N
+In-Reply-To: <DNRDFFK56LWU.3USPL92JU0SUK@9elements.com>
 
-On Sun, Dec 20, 2026 at 02:10:12PM +0800, Liu Chao wrote:
-> pcipcwd_get_timeleft() builds the remaining time of the watchdog from the
-> two bytes returned by the card:
-> 
->     send_command(CMD_READ_WATCHDOG_TIMEOUT, &msb, &lsb);
-> 
->     *time_left = (msb << 8) + lsb;
-> 
-> send_command() only fills in those bytes when the card answers and returns
-> zero when it does not. The return value is ignored here, so the caller is
-> handed a value built from two uninitialised stack variables.
-> 
-> Fail the request when the card did not answer, the way the temperature
-> helper reports a device that cannot be read.
-> 
-> Fixes: 58b519f3e5e4 ("[WATCHDOG] add WDIOC_GETTIMELEFT ioctl")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-> Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+> The MDIO as independent dev was how HPE's fork modelled these. Tho, the
+> reset line that is used for the umac also covers MDIO buses, thus I modelled
+> them as child nodes of UMAC.
 
-Have you observed this problem on real hardware ? If so, please provide
-evidence. Otherwise, as I have mentioned several times before, please
-refrain from sending patches for old watchdog drivers not using the
-watchdog subsystem.
+So it is not clear one way or the another. But a shared reset line is
+always a bad idea, and often forces you to make two otherwise
+independent blocks of hardware one logical device.
 
-Thasnks,
-Guenter
+[You should go talk to the hardware design crew and get it fixed for
+the next generation of the hardware.]
 
-> ---
->  drivers/watchdog/pcwd_pci.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+> What I *believe* could silence the LLM is to allow
+> the nsci block to yield only the MDIO bus. Not sure if its good idea (my gut
+> tells me its kinda dirty). Do you think it makes sense? Or leaving it as is
+> woudl be fine with you?
+
+I would leave it as it is. As i said, there are other SoCs out there
+with one MAC providing a shared MDIO bus for two MACs. They do tend to
+be symmetrical, both MACs offer the same features, so if you ever only
+need one, you pick the one with the MDIO bus. I would leave it to the
+poor sole who has to support a board with the wrong MAC in uses.
+
+[I would also again go talk to the hardware design crew, tell them to
+stop penny pinching gates and make the two MACs identical in the next
+generation. The saved software NRE will probably be cheaper than the
+grains of sand needed for the silicon.]
+
+> > however extend the commit message, to try to give it more information,
+> > to avoid the comments. It is just a tool, so don't get
 > 
-> diff --git a/drivers/watchdog/pcwd_pci.c b/drivers/watchdog/pcwd_pci.c
-> index a489b426f2ba..451ccac5289c 100644
-> --- a/drivers/watchdog/pcwd_pci.c
-> +++ b/drivers/watchdog/pcwd_pci.c
-> @@ -417,7 +417,8 @@ static int pcipcwd_get_timeleft(int *time_left)
->  
->  	/* Read the time that's left before rebooting */
->  	/* Note: if the board is not yet armed then we will read 0xFFFF */
-> -	send_command(CMD_READ_WATCHDOG_TIMEOUT, &msb, &lsb);
-> +	if (!send_command(CMD_READ_WATCHDOG_TIMEOUT, &msb, &lsb))
-> +		return -EIO;
->  
->  	*time_left = (msb << 8) + lsb;
->  
-> -- 
-> 2.50.1
-> 
+> Sure, I just didnt want to make the commit msg overly verbose. 
+
+We have an interesting problem here. LLM generated commit messages
+tend to be way too verbose for a human and we ask for them to be
+shorter. Human written ones are sometimes too short, missing important
+details answering questions human reviewers have. And if the commit
+message is to keep an LLM happy, they often need to be more verbose
+due to the lack of context between reviews.
+
+The happy balance is hard to find.
+
+    Andrew
