@@ -1,65 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797909425;
-	b=ppdp8DNb0DziynIbOlQw1VunBPNiia/Yht0Xl0gSMez+oBHJpQZLePb9OacFmj4y66+z
-	 b1QMTmw0l8fSZ2s+gHFIvMiZ/t+tx5Gbi2R+qgMFATlyJ6wGmVZ0cy5t5PtO1cGTUF40L
-	 PKlRzrPMS1ITaZ0c12FcKO7c4YSaahLWseGHPvZnJyLaoYvpdzdoS7Apgar7/Ii4Rfwg1
-	 3TuDLTuakXOoqUjM9Pdr4TkCybKb5Dihp3CQ/Zan1gzl2I0kgBiAMpuR8075LZtVGAqjd
-	 te/Xrh5r9kGgmn425cg1+/4lhvobyObxDLEc8bcr8WVE0U6J80VwC5bTDtTmSJtcdeQ==
+	t=1797909427;
+	b=cLChruAA0EHAKjYV4tW/+TcnzaZzZJqooAqs3Pb6KyXMpUIvFnFu1obRf9AHTcj+WxzI
+	 K3K2iC76A05Cf5pUZmpv3XEy0lZN7iLEmgTpmZWa+WpH9w0z/9vEvzVE5+xigTb4bPaOV
+	 1Fke6l99Ay77C/eWgerKx7YKFATnwphU6G7xbMFywzG06W+NCEfLEvhmDx2efHZkj0aP/
+	 B+CLXjy4DzUhRqE0HnxIpeck5kZ2Uk6yPiObxKuwEuh7LjPF6N6kmjOExXmfcN4AjsfJw
+	 g+NB7CYsopSSOLjQzcAJEEj7kvp1vOXESmNEvN25uPTSEaKCZxZpc2nT4rqMBuSyZ2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909427;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/AYZQGwbgfkQ1LdbRhMgT7vPuvmUof845Db9rm7kbe0=;
-	b=ke5cnbwa8iALVGPPVgb0IJ+v4zLCqBZB08BtRVG8bv8tYHDUz8KP3nugeKTMxI4AmYAI
-	 6S+zR8/6rDJoopOzAi/Fyx5hBGwdL3gqwHKq7DmrW2e+IC/Zd6bmiVQUjgSzpx0WW6W7K
-	 1QEukANoFLS5hpOCO2qS+mz03PtUo7Jq3wbSURBAcFufRsT6GCT0aDB8Tce9kqWZl0wQv
-	 kWEFWpigG/1OBo73hTAB6fpXjjLUIab2uMdiLg3KuUymCvyJt0TFLpZfZcmesRh+jK4KI
-	 ibfvvU6aD8HnpyDrWWuJsrk28ZpYMFkXqocT80PsWK+N8g70SDrEuaeRQozGmGYOZJQ==
+	bh=VwvmXGp4vNCYdr2qIEha9bB2mnRK9VaMKvQebJSkxmk=;
+	b=uq/2akiJJb4qWFCvv192KRsXa6mB5B9Ub/uP3v5JdqfpA3eRe4a6z0hvPb/fTouyE/wl
+	 zjBBoPmoY9f+a7+8BWnYK/j8zfuAOQjSVyKyqShcWfZZDlNjVHrjW0kgU7xCYaF/dAtG6
+	 OXQ/jS1Mtn8IJTEdpzdnDXWqCwn62TJXU6cKo8+VIXDXBBwMGpMKne8QUCmtysXSCqRw1
+	 hecLwM2Vu3TPyMuR3PfedhI1MkcCBEBO2uRhY24HpzkyyVwT58Uy7bQKIZuRp8pcILMRQ
+	 8Xt1enZ4+fixaZt0DWy//id5pDcZrMaF0EAOyY9Pcviz+n75aY4tjQFN7HTH1NIgyKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n4ZojPsa;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="O8e/puaK";
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F30606A31A;
-	Tue, 22 Dec 2026 03:17:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33F30606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25844606A339
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:17:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25844606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n4ZojPsa
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O8e/puaK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
 	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=/AYZQGwbgfkQ1LdbRhMgT7vPuvmUof845Db9rm7kbe0=; b=n4ZojPsasFIpHroC32cm4f89yI
-	u3oHYcuesz7b/K279ClgRt239pR8Aacjbe1UB1R/9aEOcu/RPVkYEMHzffhmJnwhP8hmWAkG269mU
-	KI/C0fnwwQUKU9Dv5mkPzWgeu0vNrd+Nz3YwrnNkb05sWSw50mEJECwNlaJ0giFBnX2tofaHykpoI
-	PKwBDViPJUh2vzUX81ZsRhrTMwHoBRMOML/eVeWRoVs0c/iiQy4TbRrY/P16qGzrYY8p248gCcSPC
-	Ph3BTJRlljwxhn3EQ+OCTblDf6wD4YTRoGix3D8OJEWzJUNH5I4sLW6xCnuiHoGzU5yMMuT9xUxuc
-	02gTA5/w==;
+	bh=VwvmXGp4vNCYdr2qIEha9bB2mnRK9VaMKvQebJSkxmk=; b=O8e/puaKh09h75+YivVDWSbnwi
+	C89ZyBZKAUEbfXyEEJO+jWfjnp7U8kzJ6hpjT8cnApJIlJ/0SoFxoVbN4of4/FW271kkOGB2AzW7J
+	DzfJli5tutUDDduTIlWvRzmHrzjARg/6N4caE849XUkn9o/B2eW2MVpdHZ8xk7XcqIJMR5LGTAA3p
+	+zBJ/gYX3EBjTvnPMWj7wPVgLhyAND6R5v8QMyDnbYdlW1QKd4Jvea9rc5NzR0JbmI9tUAOm1gfGp
+	bmbQ/p0CWcVnebKUSqq0eClkXf39jztI29FuU7OcrUaZJBzJp0pn16sRx93ZDiuLmPOmTsYBvJEEq
+	TS1gf+fA==;
 Received: from [38.23.173.19] (helo=localhost)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfqN6-00000009YJN-28ch;
-	Tue, 22 Dec 2026 03:17:04 +0000
+	id 1xfqN8-00000009YK5-1cSB;
+	Tue, 22 Dec 2026 03:17:06 +0000
 From: "Liam R. Howlett (Google)" <liam@infradead.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: maple-tree@lists.infradead.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
-	"Liam R. Howlett (Google)" <liam@infradead.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH 04/45] maple_tree: count slow reader test updates without a race
-Date: Mon, 21 Dec 2026 22:15:56 -0500
-Message-ID: <20261222031645.121343-5-liam@infradead.org>
+	"Liam R. Howlett (Google)" <liam@infradead.org>
+Subject: [PATCH 05/45] tools/testing: Count maple nodes freed by kfree()
+Date: Mon, 21 Dec 2026 22:15:57 -0500
+Message-ID: <20261222031645.121343-6-liam@infradead.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261222031645.121343-1-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
@@ -74,66 +70,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-run_check_rcu_slowread() verifies that readers observe each store.
-Previously entry2 used 439, which was already at index 4390, so range
-readers skipped it unless an isolated read of 4390 ran before the first
-store.  Those reader threads sleep 400us before their first read while the
-writer starts storing once threads are spawned, causing sporadic test
-failures.
+Since the sheaf conversion lib/maple_tree.c frees some nodes with kfree().
+The harness kfree() is free() plus a kmalloc counter, so the node cache's
+count never comes down for those and a leak check over maple nodes counts
+them forever.  Send them back through kmem_cache_free() around the include
+of maple_tree.c and rebuild when the shim changes.
 
-Leave entry1 at the pre-existing value and store 4391 and 438 so range
-readers count them from the final tree.  Also update eval_rcu_entry() to
-test the flags directly rather than the flag pointers.
-
-Fixes: 120b116208a0 ("maple_tree: reorganize testing to restore module testing")
 Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 ---
- tools/testing/radix-tree/maple.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ tools/testing/shared/maple-shim.c | 3 +++
+ tools/testing/shared/shared.mk    | 3 ++-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/radix-tree/maple.c b/tools/testing/radix-tree/maple.c
-index 846c67e20e82a..9d1c6c83f325e 100644
---- a/tools/testing/radix-tree/maple.c
-+++ b/tools/testing/radix-tree/maple.c
-@@ -34455,7 +34455,7 @@ int eval_rcu_entry(struct rcu_test_struct *test, void *entry, bool *update_2,
- 		if (!(*update_2)) {
- 			uatomic_inc(&test->seen_entry2);
- 			*update_2 = true;
--			if (update_3)
-+			if (*update_3)
- 				uatomic_inc(&test->seen_both);
- 		}
- 		return 0;
-@@ -34465,7 +34465,7 @@ int eval_rcu_entry(struct rcu_test_struct *test, void *entry, bool *update_2,
- 		if (!(*update_3)) {
- 			uatomic_inc(&test->seen_entry3);
- 			*update_3 = true;
--			if (update_2)
-+			if (*update_2)
- 				uatomic_inc(&test->seen_both);
- 		}
- 		return 0;
-@@ -34938,9 +34938,9 @@ static noinline void __init check_rcu_threaded(struct maple_tree *mt)
- 	vals.mt = mt;
- 	vals.index = 4390;
- 	vals.last = 4398;
--	vals.entry1 = xa_mk_value(4390);
--	vals.entry2 = xa_mk_value(439);
--	vals.entry3 = xa_mk_value(4391);
-+	vals.entry1 = xa_mk_value(439);
-+	vals.entry2 = xa_mk_value(4391);
-+	vals.entry3 = xa_mk_value(438);
- 	vals.seen_toggle = 0;
- 	vals.seen_added = 0;
- 	vals.seen_removed = 0;
-@@ -34954,7 +34954,6 @@ static noinline void __init check_rcu_threaded(struct maple_tree *mt)
- 	vals.seen_entry2 = 0;
- 	vals.seen_entry3 = 0;
- 	vals.seen_both = 0;
--	vals.entry3 = xa_mk_value(438);
+diff --git a/tools/testing/shared/maple-shim.c b/tools/testing/shared/maple-shim.c
+index 16252ee616c04..2e39888c90f8f 100644
+--- a/tools/testing/shared/maple-shim.c
++++ b/tools/testing/shared/maple-shim.c
+@@ -5,7 +5,10 @@
+ #include "maple-shared.h"
+ #include <linux/slab.h>
  
- 	run_check_rcu_slowread(mt, &vals);
- 	rcu_unregister_thread();
++/* Nodes are kfree()d; send them back through the cache so the counts hold. */
++#define kfree(p)	kmem_cache_free(maple_node_cache, p)
+ #include "../../../lib/maple_tree.c"
++#undef kfree
+ 
+ void maple_rcu_cb(struct rcu_head *head) {
+ 	struct maple_node *node = container_of(head, struct maple_node, rcu);
+diff --git a/tools/testing/shared/shared.mk b/tools/testing/shared/shared.mk
+index 04d5c5e4c861c..065bc0bd809d2 100644
+--- a/tools/testing/shared/shared.mk
++++ b/tools/testing/shared/shared.mk
+@@ -21,7 +21,8 @@ SHARED_DEPS = Makefile ../shared/shared.mk ../shared/*.h generated/map-shift.h \
+ 	../../../lib/radix-tree.h \
+ 	../../../include/linux/idr.h \
+ 	../../../lib/maple_tree.c \
+-	../../../lib/test_maple_tree.c
++	../../../lib/test_maple_tree.c \
++	../shared/maple-shim.c
+ 
+ ifndef SHIFT
+ 	SHIFT=3
 -- 
 2.47.3
 
