@@ -1,77 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797958082;
-	b=mvyou9kha1NzvF0il13q4BviSiYcN7aAj6+jQZYSCnwNfMhO1RaHGjU/zKhUt+DdF+XQ
-	 Su6nllOoR1Wpm1t1+J0lyuk6XftvcGcTnYVVHQKbh/TGdApfDiIHYlwSgSa7l/vbOQUuM
-	 m1aZChLvsaiA2Sj0EKLrDnetOJh2cAR3jzxyqmPGEeuqf+PohRQVn7x7AjawlXH8spR33
-	 qVuitvNmnTp9XlosD2QRUh4xrW2Ae13PTVTlSIDfAbERdSLzo3AU8BaWwj0JdrTuOcq2C
-	 FXScjCmbJmH8kdaEpckWs6Cvt7tQ2d1B0VRpy9A9CViatjx0n5pzyuq41ytYFNwpPTQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797958082;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=0+pUZajxrV/ohiMSaA/wnAPCxtiAflYPC2pQshXIwt0=;
-	b=tHJm2UA37D5kRq+6APxFAlPYMSwse+P+lkvF4AVhq0kxCSWlrwAPGE+/YMEFvVVDXKoY
-	 4x5gmYx6QHic8tTlJODTJAhAWVrqkibPShF5862rL7JDv0hdtfxrSmN0AWDXhEafum5Uo
-	 G6NEgUBYTaR0eCbNsm/UegKoyU8XvqNDH99VMAMVD2+7b+lsmXbh7kUaM8wzXX6v71OxK
-	 dhrgu+IusnQNZeBbQfOWa4eAkVH7cD9is0MNfiiX7M7k90sr1doM6JgCE3ck9y3NnrJxF
-	 NFZOpjYibrphks6KC/zoVx2v1pzQGxjH+vHjDK1mUFsHawNiZDqGpmZvAU08Bkm3U3A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=AbiKs9ra;
-	arc=none smtp.remote-ip=212.227.15.14
-Received: from mout.web.de (mout.web.de [212.227.15.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.29
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797958154;
+	b=oZadojxEV+eX257KvUuxzd08jv9zl6LvKDGKFbbA5ZHZFZcYQGK14aUrV2ImN1sCs7uu
+	 zKJFLXZw1syNYKyD5ecaEHKikOtxzyZ1rm9akbc00h64BecGSe7OHmfPefgaJSvzu88vh
+	 0NCDAZoZpkN48OFz/lLptYNR3/bwccaVK7nyp6XWL7StyqZw4vtS8aaRgrdLxp2aPc8Kg
+	 zTRq/hvT3VhDo9WgdpylQvcIUAQCRb2Gt5H/AHgEu+J6TiewOBqHXiEUgQ7LDmv6nfEwH
+	 eDyihimu5Cfq2+0rp3FvzEPz9swdUwin6m1KUrAuV7dIqGDmej2mcbc4HMPivFpHLsg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797958154;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 Content-Language:From:To:CC:References:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4QZZWcaouIs6BKcdbsA4fw1jUgyE8UsLdqHiUkif5uI=;
+	b=e1e9byLD9cT6byiSK7779MxBeKfzBjrJ9MNmg2YteLzLIqPpNz6pZkUKZmovlrX68cdp
+	 NkjNX+MslHFsCy25FP/0qGaACecgSAZNsiLHm51Tp1RGkIHkuVhS1iM646aX7+PGnY6Vs
+	 IDD2HEHlNUEaw4WUtR2c1UaDPqEohApcq4z052I211EbZZ/dUgtmtussTlIUNTwVfsF+B
+	 HShIQ4ft6MxTrj4+J3+AEYUY4mNPnUdEl8CtBIPhF6IIkfrJjRbwml9yLlFLTZy3xjHxr
+	 zu7B5BEuSUtWlnY+xW3AdPBh9B11Gc0DsMLzcTDPNS9NNMD01i4FxKDc+jq636yKkHA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jSBMQb5F;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.29
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010029.outbound.protection.outlook.com [52.101.201.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A2D606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:48:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91A2D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C99606A31A;
+	Tue, 22 Dec 2026 16:49:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68C99606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=AbiKs9ra
-DKIM2-Signature:  i=1; m=1; t=1797958079;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:N9HjeCfIPqSEBgW7du7f107DA41h
-   MTo5BrSX17e3mFE2Xsy1Qh+XDHgiNgm9xm9gnSk6DRokRrAh8czAvuZcmmiMemhorNwXh0lximB
-   2IiCJgCO9P9YX0z5xB64Ua3nI8vIEwK9vPPLbjSTMhY4b/rVNUDkyXT7DZAUOmaObyIwPbpnlEd
-   hKXdwXLCVgkCWIwTSgvP1Tey5ypze8JXDFpA3lxH5Ve7FzDbefua08rpUWcwhhaXMo9Yi8Bk+CJ
-   arEsIrkiZAFmBuGjQNfLtmPj5LQ7vatOVcXp40kT2khY5TFI3SjqYuaynt4K6FEGknu2HZXLmfZ
-   pOv+BQLuuftGyw==;
-Message-Instance:  m=1;
- h=sha256:
-   QVk8t10mLUj/mxksP6i1wxN/YUO3gUcC9Uu0xdKbJRE=:
-   0+pUZajxrV/ohiMSaA/wnAPCxtiAflYPC2pQshXIwt0=,
-  sha512:
-   IpKDOa9IM4aYZ+MlUSC/suEzip7V9Uy1nlJfVaobJ5WrlRN2TVlr0XicgI3XBsXZw3+FDo/nQDbXL7SDFX7iag==:
-   QpIuCX7gsmE3ZfvatAACXZcXsImHpSxMcYDQLAtp3I2JwjlVWEgRFDJCVdjUsJCJmTWfy3uPlDMamg4F/HMJjw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1797958046; x=1798562846; i=markus.elfring@web.de;
-	bh=0+pUZajxrV/ohiMSaA/wnAPCxtiAflYPC2pQshXIwt0=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=AbiKs9rakRf2rohrnWQoPF9UoC9rNZe843+lj/bIC2MsOanLc3r15a8Dnj8SOSHx
-	 HaFkSJQDmh26IS7x6cy8FMcIxi/F6w+kANumNFnmwwgER28qH2+EhX3aXk+xd2Aje
-	 1k0kBpNPoVQUzLiF6+zOEUaVU2H/XjFAKFw8Tc9vJRhQ3jQN8PxyVCjuRkLW+TQt5
-	 3AeHw0c9OitwcJ3/maQzo80VEsVZ2ovfpZAlh6m6HelS509OnZbQLSJ/d69uC/CVU
-	 XsyBv0cV11vTWTFyxGe9SFJL6HmI2KfjeYFlxBpZPSJkLCdbLJWLUMTtXjhkI7Oi9
-	 ufnEia5kus5twlvAdA==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb005
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1MZB49-1xtZZH1nBB-00UHYS; Tue, 22
- Dec 2026 17:47:26 +0100
-Message-ID: <381abe40-2773-4979-86d4-291ae8773b44@web.de>
-Date: Tue, 22 Dec 2026 17:47:22 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jSBMQb5F
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=pFNXZ3RXHj+AxZiBUfUcq7OqTPQ5tIklFPnIognn5o0LHNSPlyjCrPu2bhXhgaHdMcg2N3Q9wLuHJB4S8Qvd3nawdUujlzl9yQVuw138GXhHxMmOIY1BPxE8TgQF/pycKyFkDLNJexCJQcM4nE1KnI+/ti44JHLga9KG35nvmgGMpGFufYqgCggo52hMUJrxYmiOSoNvRUkoc05TAHZgzVOJFYbcoe7LW1zexfbjzKOpA6hmFob+T2KOUdJ2sWPF/FqQcCMuOXp9JkUXky2r80bJAsza/bZaHJZspWmLC8CIFRlvsmX7vBRUxxt/VAg90+DrDmuZYPr6fdq7kEZ5XA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4QZZWcaouIs6BKcdbsA4fw1jUgyE8UsLdqHiUkif5uI=;
+ b=dbDUbpeslNGBJM2MHL0/MX7u5sYeuT+GWnLUCNToH30lqwH+pMzuvR6umdgRDzksrXf0Dg6G4zpLsdrXzo0bIPUpfwyKZoW8auhpkSA+XsPkx36Lw9b0rE2Bmn4prf6AtpSjy+T6oCOSbxJMzIP0xB0YkUF+lx5H8B8k1W0Fu54nrwmyuSbs4rnaTrasRhkFWLXyvSmyG5rBgMGsx00MAvY7hSImpPdnNYFFq9mI9zTt4k+8n1gzLN2v4P0lX0IIcEbNep/0v3G3u+08Y7hFT5b0/HIrqkJxboU/GGzYNOf7dc072Lslk0TbTmmWvS8OiVMTi+lGGjjtF3qcvnsFgg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=163.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4QZZWcaouIs6BKcdbsA4fw1jUgyE8UsLdqHiUkif5uI=;
+ b=jSBMQb5FZYBMyMCkwDsrHnel1DQBDIiIhmBHLQ/4z61PjgexhLlk19FYx0ZS6KzNyECbeZXNoH36r9RFCwJtthHCKqgk3ZnCYQL6aEpPN+XjXH+gwBz+9YT8rALipJOeuBpoKH60u5HJZEBb8SmAMGd5H7dtr1STV5n3B1g5AVc=
+Received: from CY5P221CA0201.NAMP221.PROD.OUTLOOK.COM (2603:10b6:930:a::39) by
+ LV9PR12MB9830.namprd12.prod.outlook.com (2603:10b6:408:2ec::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 16:49:09 +0000
+Received: from CY8PEPF0000004F.namprd05.prod.outlook.com
+ (2603:10b6:930:a:cafe::9) by CY5P221CA0201.outlook.office365.com
+ (2603:10b6:930:a::39) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Tue,
+ 22 Dec 2026 16:49:09 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ CY8PEPF0000004F.mail.protection.outlook.com (10.167.247.52) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.13 via Frontend Transport; Tue, 22 Dec 2026 16:49:08 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 22 Dec
+ 2026 10:49:08 -0600
+Received: from [172.19.71.207] (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Tue, 22 Dec 2026 10:49:07 -0600
+Message-ID: <e8d7acdc-4964-d17a-7fa5-ba1258f44311@amd.com>
+Date: Tue, 22 Dec 2026 08:49:02 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,139 +101,263 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] dmaengine: switchtec_dma: check ioremap() return value
-To: David Maximiliano Hermitte <davemadmaxxx@gmail.com>,
- dmaengine@vger.kernel.org, Kelvin Cao <kelvin.cao@microchip.com>,
- Logan Gunthorpe <logang@deltatee.com>, Vinod Koul <vkoul@kernel.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
- Frank Li <Frank.Li@kernel.org>, George Ge <george.ge@microchip.com>
-References: <CADy8qZi_9=oL2Su_dpmWan-=sYz137OhzS3XbWBhPRRRUdscGA@mail.gmail.com>
- <20261222133447.3504-1-davemadmaxxx@gmail.com>
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261222133447.3504-1-davemadmaxxx@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:NBzWw6wsfu+oHVCmUGswMlMCu3zPSkNBnllBU0u8J5R4oJ3BL9k
- f+4wDxmVaDux40QrK3ji6sAKsv5I6f0uf9JLWzMBqFduQAlLdpbDFCFOSTuaox/DZr72PHz
- /ZIRPFiSryLxZsIH+VobXLlOutVrVxYE4pmvzCkchnZW47W0kZoBj9RczmAsR8PL2YK7hxu
- djwdA7G0OYKwZ3WEd8JHg==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:54pb7dAAsSw=;vMQ9k8kdMdPslEzY+ZAIGJuAN+t
- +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
- 0mA=
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.11.0
+Subject: Re: [PATCH v2] accel/amdxdna: Fix GEM lookup use-after-free in
+ aie2_config_cu()
+Content-Language: en-US
+From: Lizhi Hou <lizhi.hou@amd.com>
+To: Ziyue Luo <yyymoon3@163.com>, <mamin506@gmail.com>, <ogabbay@kernel.org>,
+	<kees@kernel.org>
+CC: <gustavoars@kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<linux-kernel@vger.kernel.org>, <linux-hardening@vger.kernel.org>,
+	<stable@vger.kernel.org>
+References: <20261219041644.2148-1-yyymoon3@163.com>
+ <b43c180d-5512-b26e-63f6-d8a82c4b0472@amd.com>
+In-Reply-To: <b43c180d-5512-b26e-63f6-d8a82c4b0472@amd.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY8PEPF0000004F:EE_|LV9PR12MB9830:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3eb8698f-cdfb-4b90-e909-08df604b7f78
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|82310400026|1800799024|376014|56012099006|11063799006|4143699003|5023799004|6133799003|18002099003|22082099003|261028144727099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261009223027099003|261102123227099003|261021123027099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	sBF/P/+INWo7lLjgJMVIHu9TQPq68rxYUKsDcwqn+J9AqNxeW0FyoonlQywWevi3+u/VjAyKUHi126YI16/6Wm6Vic7ei8fuZpPG0yixdKPuMhQent2aCm0NPLmBYG2tZfA7Mxovw1UdiGIMkljvHWxnTg9RpjWzuPIkUwNBeUomfTpi9r4bjmt67x346qrnxo7zh3TPv4QOUZbixdjkMs6b4zOgMlUUPDq3GXlEe9nZy93D4Lru68f7W4hd1McRo+Xxvkz/gIQ/wvzhhOPcYARXFjYWvRF9yP0a3JQfb6HSFojkGPdPp68WScOFfHrhR0KTTyeN+f4FIv5Zh7iYybmmM7fkMtAV4aF2dqfprKCPbNGHnY/ClEKC2O1szRE0NzGwQMw3H0vfZtQYsGhOg8noGpgsaFq4Y7mExpmGOGgX4+1u8pTxa+jcSHkh9VW4dOcHNKQXie8Xqr2DvMy6+Lo/8ubZIWtZsg8U1bDyIs8ObGvMHXOQCrwttbi5LBCBZxdTSNtYw6rQbGHfB1mUIRFnbjuViSyMRWWKc/D8kipSsPOSUJS5+IJsC585EKeh2Pt2GUF+WIYuiZeZUjODR8eI177MzIFeTfPHyKWl/jnsjh969B275EAqDpgtQYIB3o0I8gmfetVJBQgdydL4ppmwqv2/v3O21xuoeCol7HdoJwR7aT+o5VPvbR27UFrIodqVGi9SxwGZIkFE3qEDIQ==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(82310400026)(1800799024)(376014)(56012099006)(11063799006)(4143699003)(5023799004)(6133799003)(18002099003)(22082099003)(261028144727099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261009223027099003)(261102123227099003)(261021123027099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	y9VZyyusrSMIjgzk/0w4NG8t9cKxJKRDj6IKAoWBkQknZ/P5rcdQCRhdFYLBgp21GNVhwng5gO8dCjCZynIHXW9hxMTiPVxK/xhXw0dzZ1o8B3pR2GLhDbzpKCrRsv5ohTVnnEMDD3bjK2sSa9d/PTr9Zy9RYiJA9FBCvLpyGyJ7tS5EFNybm3BL3OatDAevpnmJ4cwvzRahKAhOtzOEYwtkhQJyVkJwNAAdSXXiwXrPS92FkQ01r4+XiS6c9BGjvg6+mhxtFXjck8VXlpy2hoOO4KI7KazrEXIqmo2lpvhSis3MfNpjdEoz4H2tLLk8+JjLNb8anq0qsfqwU2ANLEqM3t+xYG+Gxq/tlHDX9gKySnKO6EXgSEluwfZs17fRsEDrbCmk9cDwwO8mqTULFxX0qUH3cbK6Y4aggrJ/cLRsRhBPqNtE6e/7wC8o3wdz
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 16:49:08.6429
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3eb8698f-cdfb-4b90-e909-08df604b7f78
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CY8PEPF0000004F.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV9PR12MB9830
 
-=E2=80=A6
-> ---
-> Changes in v4:
-=E2=80=A6
-> - Consolidate the -ENXIO error handling.=E2=80=A6
+Applied to drm-misc-fixes
 
-See also once more:
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Do=
-cumentation/process/submitting-patches.rst?h=3Dv7.4#n81
-
-Regards,
-Markus
-
+On 12/21/26 11:56, Lizhi Hou wrote:
+>
+> On 12/18/26 20:16, Ziyue Luo wrote:
+>> aie2_hwctx_cu_config() saves the raw userspace CU configuration
+>> (containing GEM handles cu->cu_bo) in hwctx->cus. Later, 
+>> aie2_config_cu()
+>> resolves each handle via drm_gem_object_lookup(hwctx->client->filp,
+>> cu->cu_bo).
+>>
+>> While the initial call from aie2_hwctx_cu_config() runs synchronously
+>> inside DRM_IOCTL_AMDXDNA_CONFIG_HWCTX, aie2_config_cu() is also invoked
+>> asynchronously via aie2_hwctx_restart() from the DRM scheduler timeout
+>> worker (aie2_sched_job_timedout()) and from device resume
+>> (aie2_hw_resume() -> aie2_hwctx_resume()), both while holding
+>> xdna->dev_lock.
+>>
+>> When userspace closes the DRM file concurrently, drm_file_free() calls
+>> drm_gem_release() before dev->driver->postclose (amdxdna_drm_close()).
+>> drm_gem_release() walks file->object_idr, drops GEM references, and
+>> calls idr_destroy(&file->object_idr) without holding file->table_lock,
+>> and amdxdna_drm_close() then blocks waiting for xdna->dev_lock. As a
+>> result, aie2_config_cu() can call drm_gem_object_lookup() on a
+>> client->filp whose object_idr is concurrently being destroyed or has
+>> already been destroyed, causing a use-after-free.
+>>
+>> Validate the CU configuration and resolve each CU BO's device address
+>> synchronously in aie2_hwctx_cu_config() using amdxdna_gem_get_obj(),
+>> store only the resolved device addresses and CU functions in an internal
+>> struct amdxdna_hwctx_cus, and use them directly in aie2_config_cu()
+>> without accessing client->filp.
+>>
+>> Fixes: aac243092b70 ("accel/amdxdna: Add command execution")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Ziyue Luo <yyymoon3@163.com>
+>> ---
+>> v2:
+>> - Move the MAX_NUM_CUS check before struct_size() in 
+>> aie2_hwctx_cu_config()
+>>    and remove the now-redundant MAX_NUM_CUS check in aie2_config_cu().
+>>    (Lizhi Hou)
+>>
+>> Note: This issue was identified during an AI-assisted static code audit.
+>> The full call chains and preconditions (including drm_file_free() 
+>> calling
+>> drm_gem_release() without file->table_lock before postclose,
+>> amdxdna_drm_close() blocking on xdna->dev_lock held by
+>> aie2_sched_job_timedout() and aie2_hw_resume(), and AMDXDNA_BO_DEV
+>> backing heaps remaining held by client->dev_heap_xa until after
+>> amdxdna_hwctx_remove_all()) were manually traced and verified against
+>> drm-misc-fixes and drm-misc-next. Compile-tested on x86_64 with W=1 and
+>> checked with Sparse (C=2); no hardware runtime testing was performed.
+>>
+>>   drivers/accel/amdxdna/aie2_ctx.c     | 42 ++++++++++++++++++++++++----
+>>   drivers/accel/amdxdna/aie2_message.c | 34 ++++------------------
+>>   drivers/accel/amdxdna/amdxdna_ctx.h  | 12 +++++++-
+>>   3 files changed, 52 insertions(+), 36 deletions(-)
+>>
+>> diff --git a/drivers/accel/amdxdna/aie2_ctx.c 
+>> b/drivers/accel/amdxdna/aie2_ctx.c
+>> index 9c6b7353c..84bf9bff9 100644
+>> --- a/drivers/accel/amdxdna/aie2_ctx.c
+>> +++ b/drivers/accel/amdxdna/aie2_ctx.c
+>> @@ -931,7 +931,8 @@ static int aie2_hwctx_cu_config(struct 
+>> amdxdna_hwctx *hwctx, void *buf, u32 size
+>>   {
+>>       struct amdxdna_hwctx_param_config_cu *config = buf;
+>>       struct amdxdna_dev *xdna = hwctx->client->xdna;
+>> -    u32 total_size;
+>> +    struct amdxdna_hwctx_cus *cus;
+>> +    u32 total_size, i;
+>>       int ret;
+>>         XDNA_DBG(xdna, "Config %d CU to %s", config->num_cus, 
+>> hwctx->name);
+>> @@ -948,19 +949,47 @@ static int aie2_hwctx_cu_config(struct 
+>> amdxdna_hwctx *hwctx, void *buf, u32 size
+>>           return -EINVAL;
+>>       }
+>>   +    if (config->num_cus > MAX_NUM_CUS) {
+>> +        XDNA_DBG(xdna, "Exceed maximum CU %d", MAX_NUM_CUS);
+>> +        return -EINVAL;
+>> +    }
+>> +
+>>       total_size = struct_size(config, cu_configs, config->num_cus);
+>>       if (total_size > size) {
+>>           XDNA_ERR(xdna, "CU config larger than size");
+>>           return -EINVAL;
+>>       }
+>>   -    hwctx->cus = kmemdup(config, total_size, GFP_KERNEL);
+>> -    if (!hwctx->cus)
+>> +    cus = kzalloc_flex(*cus, cfgs, config->num_cus);
+>> +    if (!cus)
+>>           return -ENOMEM;
+>>   +    cus->num_cus = config->num_cus;
+>> +    for (i = 0; i < config->num_cus; i++) {
+>> +        struct amdxdna_cu_config *cu = &config->cu_configs[i];
+>> +        struct amdxdna_gem_obj *abo;
+>> +
+>> +        if (XDNA_MBZ_DBG(xdna, cu->pad, sizeof(cu->pad))) {
+>> +            ret = -EINVAL;
+>> +            goto free_cus;
+>> +        }
+>> +
+>> +        abo = amdxdna_gem_get_obj(hwctx->client, cu->cu_bo, 
+>> AMDXDNA_BO_DEV);
+>> +        if (!abo) {
+>> +            XDNA_DBG(xdna, "Invalid CU BO handle %d", cu->cu_bo);
+>> +            ret = -EINVAL;
+>> +            goto free_cus;
+>> +        }
+>> +
+>> +        cus->cfgs[i].dev_addr = amdxdna_gem_dev_addr(abo);
+>> +        cus->cfgs[i].func = cu->cu_func;
+>> +        amdxdna_gem_put_obj(abo);
+>> +    }
+>> +
+>> +    hwctx->cus = cus;
+>>       ret = amdxdna_pm_resume_get(xdna);
+>>       if (ret)
+>> -        goto free_cus;
+>> +        goto clear_cus;
+>>         ret = aie2_config_cu(hwctx, aie2_config_cu_resp_handler);
+>>       if (ret) {
+>> @@ -974,9 +1003,10 @@ static int aie2_hwctx_cu_config(struct 
+>> amdxdna_hwctx *hwctx, void *buf, u32 size
+>>     pm_suspend_put:
+>>       amdxdna_pm_suspend_put(xdna);
+>> -free_cus:
+>> -    kfree(hwctx->cus);
+>> +clear_cus:
+>>       hwctx->cus = NULL;
+>> +free_cus:
+>> +    kfree(cus);
+>>       return ret;
+>>   }
+>>   diff --git a/drivers/accel/amdxdna/aie2_message.c 
+>> b/drivers/accel/amdxdna/aie2_message.c
+>> index 56b919b35..5dc2140d6 100644
+>> --- a/drivers/accel/amdxdna/aie2_message.c
+>> +++ b/drivers/accel/amdxdna/aie2_message.c
+>> @@ -498,9 +498,7 @@ int aie2_config_cu(struct amdxdna_hwctx *hwctx,
+>>       u32 shift = xdna->dev_info->dev_mem_buf_shift;
+>>       struct config_cu_req req = { 0 };
+>>       struct xdna_mailbox_msg msg;
+>> -    struct drm_gem_object *gobj;
+>> -    struct amdxdna_gem_obj *abo;
+>> -    int i;
+>> +    u32 i;
+>>         if (!chann)
+>>           return -ENODEV;
+>> @@ -508,36 +506,14 @@ int aie2_config_cu(struct amdxdna_hwctx *hwctx,
+>>       if (!hwctx->cus)
+>>           return 0;
+>>   -    if (hwctx->cus->num_cus > MAX_NUM_CUS) {
+>> -        XDNA_DBG(xdna, "Exceed maximum CU %d", MAX_NUM_CUS);
+>> -        return -EINVAL;
+>> -    }
+>> -
+>>       for (i = 0; i < hwctx->cus->num_cus; i++) {
+>> -        struct amdxdna_cu_config *cu = &hwctx->cus->cu_configs[i];
+>> -
+>> -        if (XDNA_MBZ_DBG(xdna, cu->pad, sizeof(cu->pad)))
+>> -            return -EINVAL;
+>> -
+>> -        gobj = drm_gem_object_lookup(hwctx->client->filp, cu->cu_bo);
+>> -        if (!gobj) {
+>> -            XDNA_ERR(xdna, "Lookup GEM object failed");
+>> -            return -EINVAL;
+>> -        }
+>> -        abo = to_xdna_obj(gobj);
+>> -
+>> -        if (abo->type != AMDXDNA_BO_DEV) {
+>> -            drm_gem_object_put(gobj);
+>> -            XDNA_ERR(xdna, "Invalid BO type");
+>> -            return -EINVAL;
+>> -        }
+>> +        struct amdxdna_cu_cfg *cu = &hwctx->cus->cfgs[i];
+>>             req.cfgs[i] = FIELD_PREP(AIE2_MSG_CFG_CU_PDI_ADDR,
+>> -                     amdxdna_gem_dev_addr(abo) >> shift);
+>> -        req.cfgs[i] |= FIELD_PREP(AIE2_MSG_CFG_CU_FUNC, cu->cu_func);
+>> +                     cu->dev_addr >> shift);
+>> +        req.cfgs[i] |= FIELD_PREP(AIE2_MSG_CFG_CU_FUNC, cu->func);
+>>           XDNA_DBG(xdna, "CU %d full addr 0x%llx, cfg 0x%x", i,
+>> -             amdxdna_gem_dev_addr(abo), req.cfgs[i]);
+>> -        drm_gem_object_put(gobj);
+>> +             cu->dev_addr, req.cfgs[i]);
+>>       }
+>>       req.num_cus = hwctx->cus->num_cus;
+>>   diff --git a/drivers/accel/amdxdna/amdxdna_ctx.h 
+>> b/drivers/accel/amdxdna/amdxdna_ctx.h
+>> index 6e78bab8a..0ae1d9693 100644
+>> --- a/drivers/accel/amdxdna/amdxdna_ctx.h
+>> +++ b/drivers/accel/amdxdna/amdxdna_ctx.h
+>> @@ -92,6 +92,16 @@ struct amdxdna_cmd {
+>>     #define INVALID_CU_IDX        (~0U)
+>>   +struct amdxdna_cu_cfg {
+>> +    u64                dev_addr;
+>> +    u8                func;
+>> +};
+>> +
+>> +struct amdxdna_hwctx_cus {
+>> +    u32                num_cus;
+>> +    struct amdxdna_cu_cfg        cfgs[] __counted_by(num_cus);
+>> +};
+>> +
+>>   struct amdxdna_hwctx {
+>>       struct amdxdna_client        *client;
+>>       struct amdxdna_hwctx_priv    *priv;
+>> @@ -112,7 +122,7 @@ struct amdxdna_hwctx {
+>>       u32                last_attached_heap;
+>>         struct amdxdna_qos_info             qos;
+>> -    struct amdxdna_hwctx_param_config_cu *cus;
+>> +    struct amdxdna_hwctx_cus    *cus;
+> Reviewed-by: Lizhi Hou <lizhi.hou@amd.com>
+>>       u32                syncobj_hdl;
+>>         atomic64_t            job_submit_cnt;
