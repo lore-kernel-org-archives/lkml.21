@@ -1,77 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797944536;
-	b=zStd6/zfaSvbOVdlbmKjpwDWhFh0Z95dkNQ2D59FXa1sq86m352rmdRKzDZq0mCXdMr0
-	 JjIwsFiLCyfM0UrNBOrdoWbQAnwyX6bWGwHV7nXOwD8wcHdHKCMEELeOQrJk15tF3EdyI
-	 oi3rIjzTV2LxKvBPqK4J6xc82Jbcf2th+5/QMbkp3Vdtil65sf1PLwkaFLC9GEBnVd9cY
-	 0UmAxYz6tdYNtg+a04uxh5mzZT+1sQHfYCZwoxGFyVtE6sJjTCPnQjXqShtsWwZKbU0l3
-	 KsZ9JIox6TOTU0q9RR3AeOI6JCmKGBkV1BwbGLoHcTcEFSLVHQUiximJR4cnDLjcbIg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797944536;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=3dR67fw15bL9ujJjRb9s35OmY8Z/UDYpC+OE9YqunhM=;
-	b=n3ebS3sICgtTDbm/h9DChpSUrZFN2riDpuLMvly1p8PFl6JX/yi3ohMZUsCt2ooYtqnU
-	 pesiuB4i0pF33JduXDQPd+SpG4l3OdDhFwsTlcfPt4HUur3nohhzsYeIln7uu7yDFQJx+
-	 1XaHvOzEi72mCd8nU8HD1hmnOqbtj8CAewLIkJyKlGQ15ixVKw41ToimTgUzZOjK2fF1n
-	 zKCFm2Qs0NzneGkR59MUsobghxkzFcCMW0V7LCqgOxhYepQrUWIoll/bxX9ToP8/sY7aX
-	 67Uj3uGgbF3gfEKLVT1CSTwiQeVlBF9QEG6ICeTmsojFOmAaDcrUXpQLsqCO+M6ESVw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iozCueqn;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797944573;
+	b=j+rEcr161GG/eY4FPE17JiNooVl0CKTB9qDucxScwlEtgVstOzlOVihcjhSMgD2T+73Y
+	 ddXa9u2DmT45KBOL2LLtAR9zDc4qd2jlAmPHdoL/+CLq+3m9IZxpM6i7eXjgVJdXH7sH6
+	 wVV8GwctfalblHT2EQbsKoIBii3y7UEQjPsTbSetv639Uf4hsUn0eQDAfS80SPMGO3YaE
+	 /WZ0MJMJ0nNEeJmN5HQFy+jetV+w8HxJ9aKY5guKm40riUwDNBGGX/RPyqrn0MfzKlZyh
+	 yf/e2+k2pVjH6bb4Hv4i0cFEEU+kJ3jL+wxP8G9Yr471dAKXT0Noyqf4tghoXhao5mg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797944573;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=R6bZp4ORmPMqYqrlQ0WINQ9ahmjsDPOOcGAfhB/uJd4=;
+	b=W9W28uKMBN0Cflp4sXrk9nwtFoyf8zrxVGmRDj2k5hi06EKOjY0QMnt0yFAv81SidgN+
+	 PRBE48OPiy6EDcsnkqkhr+STRP+t7ZD8X7l3NK3b7D0PwZx3XgUdKQB+rUIik04dx4vtg
+	 1gVGhHjEYFZCSNbFiqmGAla3ImRm7GeFh8HUaWDOAXlQEAhMYSNJGHZEaFwE5pWuTLs4z
+	 iNHva9cH3AgH+1aOAWBXbHrUcR9/+jWSnEuM5RXcGKjkUeyeojcG1DshDkV1L1lMcax71
+	 x6PAc8ZKQUl8i1PVTx37syKRXH84P+y654Y5NJNLJjO0fhZVlhuLlvSeusuFYfT6bUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=futuring-girl.com;
+	spf=pass smtp.mailfrom=futuring-girl.com;
+	dkim=pass header.d=futuring-girl.com header.i=@futuring-girl.com header.a=rsa-sha256 header.s=google header.b=rif3gP++;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AECA606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:02:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AECA606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C6B606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:02:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31C6B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=futuring-girl.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=futuring-girl.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iozCueqn
+	dkim=pass (2048-bit key, unprotected) header.d=futuring-girl.com header.i=@futuring-girl.com header.a=rsa-sha256 header.s=google header.b=rif3gP++
+Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-681d7999c8aso641202d50.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:02:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797944572; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AeSmkYX/vDnnNyP3gv1igBqR0ocHBo0q2BsHfRTf0mqmxrh/yhGFY5Q4/4KJSip+jY
+         HQBge+Kf8xLcFGFdRIf+KNjTYzqsc/fOol1+ZgpNj9UxcG3GrdDshLJRoeWGfwh3+fRw
+         meIqwQ6fWKj6S4GNw9tFvWT4EOZI8iQXU7qOXQNSNJa66faXWAWGq/8fZyzA7TYJIOjx
+         QgJhTy9v2yKx9V/0B3aFU7KlyCryM4q3y+R7sg+b0k5kq8nJmr6PDaMJaPsr4R/AIpHr
+         jchUag3/ucPTmOTNzlXCATiipfKHvDoUBCrMdvnl/wwGl2NX31ZhKnOUwYqaIHVBb7Ca
+         sFXQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=R6bZp4ORmPMqYqrlQ0WINQ9ahmjsDPOOcGAfhB/uJd4=;
+        fh=ytA7mK4e6qeDpdeY5o4dPZDFAiTPI2oDRIDbcCBMs3A=;
+        b=LAS8M1JmNrLQnDsU/pDbBe5HwZbraPYhLYaAUXZHM3awq4bSfARnrfgyT6PdtNrykZ
+         dHN6HMSzuzAyiBqCqxD6IsWoCfkL4UNHeNZ6ccKrmNQohMTiZOIFFIfaBindxkXkfOGV
+         GHMO1GRuyYqj8Wt415kr00KBmMwG3ES9d1nqs9l8eVcWigDJoEAvWc5YGItymx+N3+0z
+         VKjzKztw/75dZZdIBP7RCfpK9V3fC5BG0o5swPHjy4YcTv71LX2atSpsFBj3VJ+ENtfA
+         5GTHFsEY9LY9foK86i3qYZ8RGSZH39zrrkOxkq/dldyGZcMohlZtLT839DtXL1koY/qg
+         5g9A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797944536; x=1829480536;
-  h=date:from:to:cc:subject:message-id;
-  bh=3dR67fw15bL9ujJjRb9s35OmY8Z/UDYpC+OE9YqunhM=;
-  b=iozCueqnZB0VcbivsgYZYSOo/EtK1HU5jIQ1KsgaAy950fE8dZQ5dSwM
-   yZQdRJGu/Uz6Zc8AiJxq9x5KgSX57KtAwWHHKY9thFL5BECnKeGhLfkHd
-   z94kfs4lkwxV8UMOsfotQqUQRkdV+GpCnkDUdAf5ypOIe9nHsO0yeNba6
-   yaEY8PhZz6dL9E3kCjNedwR3uM2TFDNGsVCEKw6GxV1H/4tieXdkhPVSt
-   XwCnGO+XQPSG0/jXmu8A1OT16xyPh72UZjo7vEbQxnsfGoOmPRyYn3JOM
-   MS4QqankKr0fDH2sNbfHmxykWZDX6gC/3KdALqHFKI5Wx0fFuM5Lha4iQ
-   A==;
-X-CSE-ConnectionGUID: 1I/4jTFOTDmzmS/NOyLCvQ==
-X-CSE-MsgGUID: 5V2t0NnwSMO8IP4DH5o98g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6950939"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6950939"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:02:16 -0800
-X-CSE-ConnectionGUID: lEizhMS8T8O5aLLu8Kub3A==
-X-CSE-MsgGUID: zRH6r5oPR/+ZhgltQTF7eA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="16799594"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa009.jf.intel.com with ESMTP; 22 Dec 2026 05:02:07 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfzVF-000000000qr-0bvx;
-	Tue, 22 Dec 2026 13:02:05 +0000
-Date: Tue, 22 Dec 2026 14:01:56 +0100
-From: kernel test robot <lkp@intel.com>
-To: Sami Tolvanen <samitolvanen@google.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Alexei Starovoitov <ast@kernel.org>
-Subject: net/sched/bpf_qdisc.c:205:18: sparse: sparse: symbol
- 'bpf_kfree_skb_dtor' was not declared. Should it be static?
-Message-ID: <20261222135608.n9Soo2NC-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=futuring-girl.com; s=google; t=1797944572; x=1798549372; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=R6bZp4ORmPMqYqrlQ0WINQ9ahmjsDPOOcGAfhB/uJd4=;
+        b=rif3gP++Koqng5EAtJVM2GGqvzSXfA5cLsZKcbAfkF/JbJDlo+71iO3yVKt/BdG8Cg
+         4tbai7wQG3+KgWbUJ/FWzD7WDgOZh+26KfXW74DxAcX5SvPX2Lml0FFEZwpnf4+Y6NO0
+         M0hW97tergYCugrvqd+tOmHn+W9jwqoqpcbdhWp+NcSYvQ6TlfGTKJh5jQdMiqotm2jD
+         oYKW3W0SHGT52s/0b2H//L4e4sU4sC9u3XoZ4y7RPmYHSEwSc55MTQMQn9l5Ot1MVcsu
+         dgcj5GQMg9C0J39OFfD9vcw9ecbVoOZaLodvTqrtILT9PvguWANh05JtOTMAywWO+ut7
+         Ur+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797944572; x=1798549372;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=R6bZp4ORmPMqYqrlQ0WINQ9ahmjsDPOOcGAfhB/uJd4=;
+        b=UnYfV2XwDb1jo7vBUkx76OYdZ5sB0AnecBXIhkMg0gHGKnBZW6zrkQIDXeG2rzfqNK
+         9uYkR5WmV5luDkaZ3TdjWHOuCWcXBAYRAMzxlt/P/bPgPi+KfDvpBOhA4omHMDey5gQt
+         7ykGWBTzxJSn4kawAuVEkQw+JygK0dSrdXtKSM+1M5NAvTXokknZwgFQfMwy2tqvjIqv
+         a96jBUHJ40SOkdjZB2PosoE04TsXZ3yJOYayEJS4Cqfnsy7oKPnGpX9lEhQULF/DMxK/
+         5J7HxezyzfUzDPHz5rxmgXopC97uc6OEq4ZsT1hjLngxFDPbnKU3eUrNiyK8BAoIZgbr
+         2t2A==
+X-Forwarded-Encrypted: i=1; AL+hErF78rAopv7AKQIfPjOxyzubKp69/jViLV6RfG3Th+AuVfvFtYSkC1cNxAFf0EsyEf5nloul+WVIqfeqrBw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFFMbMKOdjnMqc87wjbNTcEmMR23Y9sYZD6Vc65KZtiuILbZQfY
+	gY3iK0Oz/PNoXpIPwSfu86opF4dcPWFqBd7OouIHukjECyWWDBfyEaGf0ZRQ21mCsoxSMHharIh
+	wp8j/ElNakEMbRuq6EtgC7BUQJkzICuu4rZXw4JKhoA==
+X-Gm-Gg: AZFdTZemb3y6BmWcffiwfIXi0pfxOFAvc+7gR51y3opiqNKeTQlvDk8dFpQv1Nl9tL9
+	ZciyNaXfBrsNpuvk0pCAcnt88JyUhDwUwkcckGkGRCx6eQQdCMHjEojlsIdAszQ0z/R0apRDt38
+	R7i3rL48G9gMb7WzHGpTXeRxysNUeUeeBPp60ry452i91m2VI4UpnNajGvEGDJiXTvQ9/uTnH+W
+	zovivapckmOEfJfQysez+CUPILwbygiXaKV2WPLVZrYfJSBMUjHW/Cn7kX4che6iagVE7Jv5x3I
+	iSEsKlihmuekyckCz1JBL3Nqy9ZRyvXRdFCkaJMN7CP7t5b91m674z0qKbrsKG02i86nVvTPgGF
+	WUPaNHpP3sGDc4gqTUl4ipLvks3DuMz3RRUjjXUHc5pM=
+X-Received: by 2002:a05:690e:138e:b0:679:a65c:5a98 with SMTP id
+ 956f58d0204a3-6820eb902c9mr591734d50.59.1797944571998; Tue, 22 Dec 2026
+ 05:02:51 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,37 +103,63 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261221155105.993400613@linuxfoundation.org>
+In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
+From: Takeshi Ogasawara <takeshi.ogasawara@futuring-girl.com>
+Date: Tue, 22 Dec 2026 22:02:33 +0900
+X-Gm-Features: Aa3M54rkUFav7uL6k-5Rr4QhyTBGWsCZQQ0KjCyRKGopmNIUIBQIhDKTm91JXVA
+Message-ID: <CAKL4bV48oi2pFHP8vD6G=0_UDofxca6Y+3BzKjmwgOPS-zhrQA@mail.gmail.com>
+Subject: Re: [PATCH 7.3 000/359] 7.3.11-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org, 
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org, 
+	patches@kernelci.org, lkft-triage@lists.linaro.org, pavel@nabladev.com, 
+	jonathanh@nvidia.com, f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, 
+	rwarsow@gmx.de, conor@kernel.org, hargar@microsoft.com, broonie@kernel.org, 
+	achill@achill.org, sr@sladewatkins.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   c912c0c963de8cfd561de2f7711a06eb3a623f6c
-commit: c99d97b46631c4bea0c14b7581b7a59214601e63 bpf: net_sched: Use the correct destructor kfunc type
-date:   11 months ago
-config: sparc64-randconfig-r2302-20261222 (https://download.01.org/0day-ci/archive/20261222/20261222135608.n9Soo2NC-lkp@intel.com/config)
-compiler: sparc64-linux-gcc (GCC) 9.5.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222135608.n9Soo2NC-lkp@intel.com/reproduce)
+Hi Greg
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: c99d97b46631 ("bpf: net_sched: Use the correct destructor kfunc type")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261222135608.n9Soo2NC-lkp@intel.com/
+On Tue, Dec 22, 2026 at 12:55=E2=80=AFAM Greg Kroah-Hartman
+<gregkh@linuxfoundation.org> wrote:
+>
+> This is the start of the stable review cycle for the 7.3.11 release.
+> There are 359 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+>
+> Responses should be made by Wed, 23 Dec 2026 15:50:31 +0000.
+> Anything received after that time might be too late.
+>
+> The whole patch series can be found in one patch at:
+>         https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-=
+7.3.11-rc1.gz
+> or in the git tree and branch at:
+>         git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable=
+-rc.git linux-7.3.y
+> and the diffstat can be found below.
+>
+> thanks,
+>
+> greg k-h
+>
 
-sparse warnings: (new ones prefixed by >>)
->> net/sched/bpf_qdisc.c:205:18: sparse: sparse: symbol 'bpf_kfree_skb_dtor' was not declared. Should it be static?
-   net/sched/bpf_qdisc.c:234:17: sparse: sparse: symbol 'bpf_qdisc_init_prologue' was not declared. Should it be static?
-   net/sched/bpf_qdisc.c:261:18: sparse: sparse: symbol 'bpf_qdisc_reset_destroy_epilogue' was not declared. Should it be static?
+Linux version 7.3.11-rc1 tested.
 
-vim +/bpf_kfree_skb_dtor +205 net/sched/bpf_qdisc.c
+Build successfully completed.
+Boot successfully completed.
+No dmesg regressions.
+Video output normal.
+Sound output normal.
 
-   204	
- > 205	__bpf_kfunc void bpf_kfree_skb_dtor(void *skb)
-   206	{
-   207		bpf_kfree_skb(skb);
-   208	}
-   209	CFI_NOSEAL(bpf_kfree_skb_dtor);
-   210	
+Lenovo ThinkPad X1 Carbon Gen10(Intel i7-1260P(x86_64) arch linux)
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+[    0.000000] [      T0] Linux version 7.3.11-rc1rv-gf81e55b84457
+(takeshi@ThinkPadX1Gen10J0764) (gcc (GCC) 16.2.1 20260810, GNU ld (GNU
+Binutils) 2.47) #1 SMP PREEMPT_DYNAMIC Tue Dec 22 21:37:49 JST 2026
+
+Tested-by: Takeshi Ogasawara <takeshi.ogasawara@futuring-girl.com>
