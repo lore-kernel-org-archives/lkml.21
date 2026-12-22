@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797955705;
-	b=egBzefbvoLIVMaaESO+forxhfSi0fsJAU4F1PJ6Bt0ChI318GayQWl48qmKunsknwbA1
-	 byVjQhbj6H362Mq9T33Q2mk/xnfHv6pDmIhGMds/xQfacxZsp2seSEUcQIsbdu5u+L9MI
-	 3pIUYIaOFrUgmXjEsROXtdsBFNRVevwbcYRAhonNMhdozOB58qJfxTje0AtsYADkbDF8U
-	 fyg+JgJ323ifTO/0LD5wpuqFVMTGOITC4+T/vTKeM9kMElJdAPXb/Tcq+fBBg4vsCFZrb
-	 LzS7ZSoOqcqy8ztiXlgHXCCxM/w1Ye4LsP0El2j3oIKoVEu3X+sU9cQvrVtjKZiF39g==
+	b=2/HLXtFm+4CTl8wd77NYM+Q/FBymTIqssRMlf0WrszVgSQD/+1IrT+2Wv2RJJiQn6TOu
+	 tNVA+YqoI0JaxlAB7LDl82SOogyz7mgGv4p21xDX9olgx1vNBY30iUDyTxHRaHB3ZNB8t
+	 sFTMeP0uOTENSHhicqXFx54Yn2f24fuji0E0QbWUEbcu10htSIu5WwnG+huMrKGoAG4uo
+	 uk8SrzOPH/FMyhVl+5ehKerjLAekGmK2ZZ+jMRetgwBjw/hJdKJcBSjUYpYxH9ihyDaFD
+	 SYPTQEEAK5/23WpexevyN0pbMlYH7uJqsJHwmN6+Rji09M9oy1S+nusxk206srYCUgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797955705;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gGbko+x5VPhcdhQETrHO/Ni5t2YddDIICMQ0k0jD9Sk=;
-	b=VM0Dp2N8GN5Lfyt/JF5qQhNZW8VrJxdeIk+3UjPTHIPpSts9lrXr5aN5iB8btGO/XahU
-	 8Cr8Qei4IhkPuhCagsPTutmftycySu8xn+VGVffQCxMileAV2zqkVLRBQbhI+tfJYQ507
-	 FzYVjtv/3P1nf/XvkpH+8l1fklOhxIaVlM7Lx+cuJJinLJiZyxHt9R3S4B3h+dXISvDjx
-	 J+QNnXQsM1gsGB8I4ivkeDIaWIDDo0MBycMNVKp+R+o4uNnJmPTRzG0aLwBhV+SeNNWS+
-	 o9eIEWU4kywH0qtf2s522JgqlR6WEp6LtC0K830eyqEE5q3yhwz0mncI5J3R/vXUIyA==
+	bh=5kyACc2Vf8Cwdc0cznLYyFRiibVKZXrCy2sAhXDLpzk=;
+	b=02R58TsKzOg1ORnAHxS8A2qK50mnk+vdARO88kJlEGkV8uqL9BqiBPOjVGoF+M/B0YR5
+	 0sWi1hJUOHIZyGfLuTsJJKT9Z+8+/uZ8fAjazMj77BUuP4KL+p6uXewgv+wO01Zn12b/O
+	 4fy1g5NjfHsnDe/z0tpjlMp8hT7uf3hAdd7gstl3Rxp7kF9SvEmygRRVfqOyj+gNVO4JC
+	 deLaqvP8YefP+HRQAPmSmGZtWMb1wRiQ6ffasS76+r1JqHaSX/YNtR9wYbVRTqX+CRHnK
+	 wl4Q3E6LP8ocS0PtRXL8qf6jagziLGZ5GEjdChJlC1J6NtbYVxZ9/NgXZ9XXeyOitkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="p/9VWjB1";
-	arc=none smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r6TYJOYG;
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C10E7606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16CD6606A683
 	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:08:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C10E7606A33B
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16CD6606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p/9VWjB1
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so1020880a12.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r6TYJOYG
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6d30bdc64cdso929367a12.2
         for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:08:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797955703; x=1798560503; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gGbko+x5VPhcdhQETrHO/Ni5t2YddDIICMQ0k0jD9Sk=;
-        b=p/9VWjB1KnAB4M2FW2rbDiI4QfC5VKGzudJOYxL6Aw1PmITiH+Kq9o12XfueH1R1qM
-         8P5JbzArpyzwdpkRnUSIYlxTB6/TVsMRT18ERUtUNxVbbbrhViQIyTVjwUlwiTJEnNEM
-         lw0sPxmPH5pOvtNR4psIqT0Awo4pmDAYUFDlfPIEF++cDcu6ge6iU37t70GYryBduhn0
-         RUqwC1raKbW/zv4QkS9qAZ2LWY8a4IpbqqgVaSCILTWJm3D/XxJsmvlV2IEvSZmYQss7
-         4WJ8c2YgapegRiegLFNNS2RgvWUSaNaK9bQdhXVzASFFKqVX2TR3RvqJftgFNG6GRWop
-         QKzQ==
+        bh=5kyACc2Vf8Cwdc0cznLYyFRiibVKZXrCy2sAhXDLpzk=;
+        b=r6TYJOYGvnOFSPelBIwQK55TWlqXI+JG4bNJ/8gU0fMft/OOJrZbXt8gzKBhXbGS9t
+         E4+mSagMV6vNxcR9owIYhMmYK4Lk/X2v4xOqD86qQvD8GK6+ZzAjkgp6TkY5fxnD+rcJ
+         UXk7gFETYKzZWKJHqomtW8Iw/CiEJGc/Wsti5topLG9ULQZcSBpnIOyXB/zXgAMtrEqt
+         N+0Gy/6W5t8Ks/pac9sbgeEZSjibc+wi0fy4jhV+E9yqDTB5gcRsYw4z41ntejli9iBJ
+         yiGWPzugqsbCNX9yE7wwKouoFu/tKEaIpkJS14yBRRxYRhkBs6q/Oiv8wAPpjEeoXvMC
+         W6ew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797955703; x=1798560503;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gGbko+x5VPhcdhQETrHO/Ni5t2YddDIICMQ0k0jD9Sk=;
-        b=UknfwSAfUhTYxIrI2mUhDODXhTxuHaGwYIUWKHaxH2jtVRIb+ZrA/DShaXceEPjSnR
-         c/dzkN0Dh68ftLL7/G2CLg2ygGbNMkHFJ9tZ+fO39HAR5g8igLXRHRY+GQkRN9wfNaly
-         RKLbWkllOoH8bFJSsXG2n+Z5catOsrGmk0wPDzg2KxPAJhAb5ifJKV9jZ4Yh2nWyNbOb
-         0EnXZu2k+Q3Vc+sCHdPP40oBfUP63+aEGIqRM1easpvjzF9Twody+Uu06rSliBsCAK3d
-         yxrVKNhRFfrVkms1kt7xxfYeTCMKtKp2QTkFU9YVO0/z8qhyDKbEzi/+egZZozBqDc4s
-         hGBw==
-X-Forwarded-Encrypted: i=1; AL+hErHZIrJf1MgRRlpHZ3VT1muk1gsslAR8hDVIrcjpDGT83wKg1EI4dfJRWc4R8yxb71pcO50lCwhOCqRTPOM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGgt0aMrYAXGJp2vZIesrJPlKWA/3thO2xw9Gc3jfumee1kFTTd
-	DW7KyxsMgR5A/2rwFY/NTPFYNye93D6LOJqh1rA8/VgblPV2gFsWRNIE
-X-Gm-Gg: AZFdTZekYIxCUm7fxnWF4o+1EHnchbAm8x5a++I0+qJuvdUsaDENSRoo7Ip/3pqbICU
-	s3sY8uwOoGjaRQmVZA5lik5nvZz8Og6k1/fd90m8pX5KmToU1DQM5a8OVUUwaVYmtICz5TqMXS2
-	IyEABlZ9n/HeTNVZGD791v18x+gMhgXk5HpvIVdqQe7NCRo/g0rNbV0sn0aqfQckf9BMQtjOknp
-	NlH3Y/a9InRICvapKjRTX9I2hoDX3XoDf/aUvaYdakzVIDsnIdx4+mh/ZxTYW29sdjJIqKjVq7F
-	dNuXG3qv0i4Nah9P5A+S9gOwtWkoBv+cssAQS2rWcrh0v1TEo9k8DlkBZUWEzH3BAag+081JSVT
-	zLApxHmYXOWgEwneDB5YU/KDLzxrZY9vgaBhmfQcjmV4NiLWWaumB+Z9Q+YnkdFyzbqHmo7zkTy
-	z+gteH64hbn8E4oYbvNY/83ADnDDl4iLlhXpQb8n+uv4CS7xbA0c9KRZfmZ6zAdWskl08UPRQWY
-	wsELTq9NNcwEWLDcfnpAkSj+e0d6hjJgUpJGYPK4+hieean/lQTMwESmrLDHMzk1XUIYcN6/UF0
-	S8MA5iQd8IEnM+f81NsU7ECmyJS+HodYPJGjvSJ2lVFQuDnmzth/TYI6cD8K71SIFpzZHyd2ZqL
-	+8Hj7L0rOfzNaTiymkyJQPQ==
-X-Received: by 2002:a05:6402:4512:b0:6c8:5196:27fa with SMTP id 4fb4d7f45d1cf-6d2ffabbd7dmr1671546a12.31.1797955702746;
-        Tue, 22 Dec 2026 08:08:22 -0800 (PST)
+        bh=5kyACc2Vf8Cwdc0cznLYyFRiibVKZXrCy2sAhXDLpzk=;
+        b=ZmM5wIl/YIklmcYIqG9bS/aewImaIqVtVB4qepWWhJqJST5/vDvs4zu4oW3zKfRI4k
+         adfoXUPLO9C8sSg2g3XT/zmibHDSsL5x8MTygmMw3scyyStq84opaXTmmCbwROzU5Rd7
+         8sh/yJ0E571Yeec98qHN47tqffJox3Ll21hh9QHDJgmC+Hit60TuTkybiNNY/8DoLI0y
+         eNiFSyMh4ET6NKqki0J29Ra+T5tpmYvCSD67KwzD14FXo784tGqEthMTjEchLIjhJnpH
+         jLqFgskMo0CyukOctHXCXjRNeD2bqdQ/KebCmZFiLdPGARGIGycqq/b6m4LVEf3j1gai
+         rTkA==
+X-Forwarded-Encrypted: i=1; AL+hErHNr1pYcJU67hQy9CWW4iCAdOgFqdLFs5T125gH7ysAhQIMzqsLrdPR17rgGDsQAE/cBWgxrw+QZAH8sW0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHjdRj3bEtu0ikjx/y+ZSz/pW8xqyJsyJPHZZknOVYPSstYPvgr
+	EIjqohxRXWkRvAvtK14KzBQnJjTNTtMdCSrxBjg60kDkbVEOSj67awRx
+X-Gm-Gg: AZFdTZftaWx7tIJeb1ygLgNbCdDOA995K01QWdUcmFQpCZ1Q745H01Y/e2625kzTMOi
+	GF2bS3hjmI3Q+rj9cPzKix63JQNt0f060+l4IK2aObTXcB9erDyxHuBq7otW0gqKp5Cqzigvyjn
+	arecTsczKbMq28c0aGHWq4jqdfLdz18KZk51MlgLy5Mbhu3jx9aDDmn6LBjpZWh1MY9ovftchQQ
+	UqbdD7R3sghiRGY/susQbAJoDjeuL21aCm56Ma9RzGmIz7zmuiAI/631IvJt5nMt8G/rX6FH9VW
+	ibqNVbWRmWfdIM5a7iuXI7A+psOZ38hhqKJqle13JOdbMJ/BEQzQ9Yap5X6id13QtND7tlSsZFY
+	Hpeh2TpySQNirx/Qw7zmEblnzFtHs8oV7cLZ49VKDVOc5jXDvaMUU+XR0q5d2PZ5x0wjdQ/mGb+
+	6I8SEvTze+fd/BF/l5FRveMtMlhhQEDtjVUVL0h8Cb82PcuMfEv8oLSPLXY/Qpjldbn9CGECue8
+	WwakIdu17miaes5/DIUk2mDQVa2d2kkeOJfaHtL+a9sH/dT7AxcRHNB1EYJk9C2ClkuBmLQ71xl
+	WPP6s06WShUiMbDQu4Fbl12YrvFpDmmeXQ+dlli+HU66GyiuJHAx9D/aqP5liWZhJmn1lkyCesd
+	h
+X-Received: by 2002:a05:6402:2b91:b0:6d1:8dc1:740d with SMTP id 4fb4d7f45d1cf-6d2ff7d41eemr1458592a12.18.1797955703313;
+        Tue, 22 Dec 2026 08:08:23 -0800 (PST)
 Received: from kordpc.lan ([80.248.138.39])
         by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2c935e5a7sm793765a12.18.2026.12.22.08.08.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:08:22 -0800 (PST)
+        Tue, 22 Dec 2026 08:08:23 -0800 (PST)
 From: Kordian Chmielewski <kudzo51@gmail.com>
 To: linux-wireless@vger.kernel.org
 Cc: Arend van Spriel <arend.vanspriel@broadcom.com>,
 	brcm80211@lists.linux.dev,
 	brcm80211-dev-list.pdl@broadcom.com,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH wireless-next 01/13] wifi: brcmfmac: msgbuf: forget the memory of a deleted flowring
-Date: Tue, 22 Dec 2026 17:08:04 +0100
-Message-ID: <20261222160816.946121-2-kudzo51@gmail.com>
+Subject: [RFC PATCH wireless-next 02/13] wifi: brcmfmac: chip: add the BCM43684
+Date: Tue, 22 Dec 2026 17:08:05 +0100
+Message-ID: <20261222160816.946121-3-kudzo51@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222160816.946121-1-kudzo51@gmail.com>
 References: <20261222160816.946121-1-kudzo51@gmail.com>
@@ -102,175 +102,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The driver frees the memory of a flowring when it deletes the ring, but it
-keeps the address. If the flowid is given to a new flowring and the driver
-is detached before the worker has allocated memory for that one, the old
-memory is freed a second time.
+The BCM43684 is a 4x4 802.11ax chip for routers. The TP-Link Archer
+AX6000 v1, for example, has two of them.
 
-There is also a leak: when the firmware refuses to delete a flowring, the
-driver drops the ring without freeing its memory.
+The backplane addresses of its cores start at 0x28000000 instead of
+0x18000000, and its RAM starts at 0. The RAM has 28 banks of 256 KiB, 7 MiB
+in total, which is more than the 4 MiB the driver accepts. Add the ids and
+both addresses, and raise the limit to 8 MiB.
 
-Clear the address when the memory is freed, and only free it when the
-firmware has confirmed the delete or the bus is down. Otherwise it may
-still use the memory, so leave it to the next flowring with this flowid,
-also when that one cannot be created, and free what is left when the
-driver is detached.
+The PCI device id is the chip number, 43684 is 0xaaa4. It goes into the
+device table when the rest of the support is in place.
 
-Both were found by reading the code and have not been seen to happen.
+The two addresses are in siutils.c and sbchipc.h of Broadcom's DHD driver,
+which are under the ISC license.
 
-Fixes: 9a1bb60250d2 ("brcmfmac: Adding msgbuf protocol.")
-Fixes: 3ba066109974 ("brcmfmac: Avoid usage of GFP_ATOMIC.")
 Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
 ---
- .../broadcom/brcm80211/brcmfmac/msgbuf.c      | 58 ++++++++++++++-----
- 1 file changed, 42 insertions(+), 16 deletions(-)
+ .../net/wireless/broadcom/brcm80211/brcmfmac/chip.c   | 11 +++++++++--
+ .../wireless/broadcom/brcm80211/include/brcm_hw_ids.h |  2 ++
+ drivers/net/wireless/broadcom/brcm80211/include/soc.h |  1 +
+ 3 files changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c
-index 79c1891db597..cc4268965e26 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c
-@@ -578,19 +578,38 @@ static void brcmf_msgbuf_flowring_next_gen(struct brcmf_msgbuf *msgbuf,
- }
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c
+index 411188010f67..96065fb93a85 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c
+@@ -91,7 +91,7 @@
+ #define BCM4329_CORE_ARM_BASE		0x18002000
  
- static void
--brcmf_msgbuf_remove_flowring(struct brcmf_msgbuf *msgbuf, u16 flowid)
-+brcmf_msgbuf_free_flowring_buf(struct brcmf_msgbuf *msgbuf, u16 flowid)
+ /* Max possibly supported memory size (limited by IO mapped memory) */
+-#define BRCMF_CHIP_MAX_MEMSIZE		(4 * 1024 * 1024)
++#define BRCMF_CHIP_MAX_MEMSIZE		(8 * 1024 * 1024)
+ 
+ #define CORE_SB(base, field) \
+ 		(base + SBCONFIGOFF + offsetof(struct sbconfig, field))
+@@ -756,6 +756,8 @@ static u32 brcmf_chip_tcm_rambase(struct brcmf_chip_priv *ci)
+ 	case BRCM_CC_4355_CHIP_ID:
+ 	case BRCM_CC_4359_CHIP_ID:
+ 		return (ci->pub.chiprev < 9) ? 0x180000 : 0x160000;
++	case BRCM_CC_43684_CHIP_ID:
++		return 0;
+ 	case BRCM_CC_4364_CHIP_ID:
+ 	case CY_CC_4373_CHIP_ID:
+ 		return 0x160000;
+@@ -985,7 +987,12 @@ int brcmf_chip_dmp_erom_scan(struct brcmf_chip_priv *ci)
+ 
+ u32 brcmf_chip_enum_base(u16 devid)
  {
-+	struct brcmf_commonring *commonring = msgbuf->flowrings[flowid];
- 	u32 dma_sz;
--	void *dma_buf;
- 
-+	dma_sz = BRCMF_H2D_TXFLOWRING_MAX_ITEM * BRCMF_H2D_TXFLOWRING_ITEMSIZE;
-+	dma_free_coherent(msgbuf->drvr->bus_if->dev, dma_sz,
-+			  commonring->buf_addr,
-+			  msgbuf->flowring_dma_handle[flowid]);
-+	commonring->buf_addr = NULL;
-+}
-+
-+static void
-+brcmf_msgbuf_remove_flowring(struct brcmf_msgbuf *msgbuf, u16 flowid)
-+{
- 	brcmf_dbg(MSGBUF, "Removing flowring %d\n", flowid);
- 	brcmf_msgbuf_flowring_next_gen(msgbuf, flowid);
- 
--	dma_sz = BRCMF_H2D_TXFLOWRING_MAX_ITEM * BRCMF_H2D_TXFLOWRING_ITEMSIZE;
--	dma_buf = msgbuf->flowrings[flowid]->buf_addr;
--	dma_free_coherent(msgbuf->drvr->bus_if->dev, dma_sz, dma_buf,
--			  msgbuf->flowring_dma_handle[flowid]);
-+	brcmf_msgbuf_free_flowring_buf(msgbuf, flowid);
-+
-+	brcmf_flowring_delete(msgbuf->flow, flowid);
-+}
- 
-+/*
-+ * Drop a flowring although the firmware has not confirmed that it is deleted.
-+ * It may still use the memory, so leave that to the next flowring with this
-+ * flowid.
-+ */
-+static void
-+brcmf_msgbuf_drop_flowring(struct brcmf_msgbuf *msgbuf, u16 flowid)
-+{
-+	brcmf_msgbuf_flowring_next_gen(msgbuf, flowid);
- 	brcmf_flowring_delete(msgbuf->flow, flowid);
- }
- 
-@@ -644,6 +663,7 @@ brcmf_msgbuf_flowring_create_worker(struct brcmf_msgbuf *msgbuf,
- 	struct brcmf_commonring *commonring;
- 	void *ret_ptr;
- 	u32 flowid;
-+	dma_addr_t *dma_handle;
- 	void *dma_buf;
- 	u32 dma_sz;
- 	u64 address;
-@@ -651,9 +671,12 @@ brcmf_msgbuf_flowring_create_worker(struct brcmf_msgbuf *msgbuf,
- 
- 	flowid = work->flowid;
- 	dma_sz = BRCMF_H2D_TXFLOWRING_MAX_ITEM * BRCMF_H2D_TXFLOWRING_ITEMSIZE;
--	dma_buf = dma_alloc_coherent(msgbuf->drvr->bus_if->dev, dma_sz,
--				     &msgbuf->flowring_dma_handle[flowid],
--				     GFP_KERNEL);
-+	dma_buf = msgbuf->flowrings[flowid]->buf_addr;
-+	if (!dma_buf) {
-+		dma_handle = &msgbuf->flowring_dma_handle[flowid];
-+		dma_buf = dma_alloc_coherent(msgbuf->drvr->bus_if->dev, dma_sz,
-+					     dma_handle, GFP_KERNEL);
+-	return SI_ENUM_BASE_DEFAULT;
++	switch (devid) {
++	case BRCM_PCIE_43684_DEVICE_ID:
++		return SI_ENUM_BASE_43684;
++	default:
++		return SI_ENUM_BASE_DEFAULT;
 +	}
- 	if (!dma_buf) {
- 		bphy_err(drvr, "dma_alloc_coherent failed\n");
- 		brcmf_flowring_delete(msgbuf->flow, flowid);
-@@ -671,7 +694,7 @@ brcmf_msgbuf_flowring_create_worker(struct brcmf_msgbuf *msgbuf,
- 	if (!ret_ptr) {
- 		bphy_err(drvr, "Failed to reserve space in commonring\n");
- 		brcmf_commonring_unlock(commonring);
--		brcmf_msgbuf_remove_flowring(msgbuf, flowid);
-+		brcmf_msgbuf_drop_flowring(msgbuf, flowid);
- 		return BRCMF_FLOWRING_INVALID_ID;
- 	}
- 
-@@ -697,7 +720,7 @@ brcmf_msgbuf_flowring_create_worker(struct brcmf_msgbuf *msgbuf,
- 	brcmf_commonring_unlock(commonring);
- 	if (err) {
- 		bphy_err(drvr, "Failed to write commonring\n");
--		brcmf_msgbuf_remove_flowring(msgbuf, flowid);
-+		brcmf_msgbuf_drop_flowring(msgbuf, flowid);
- 		return BRCMF_FLOWRING_INVALID_ID;
- 	}
- 
-@@ -1319,7 +1342,7 @@ brcmf_msgbuf_process_flow_ring_create_response(struct brcmf_msgbuf *msgbuf,
- 
- 	if (status) {
- 		bphy_err(drvr, "Flowring creation failed, code %d\n", status);
--		brcmf_msgbuf_remove_flowring(msgbuf, flowid);
-+		brcmf_msgbuf_drop_flowring(msgbuf, flowid);
- 		return;
- 	}
- 	brcmf_dbg(MSGBUF, "Flowring %d Create response status %d\n", flowid,
-@@ -1351,8 +1374,7 @@ brcmf_msgbuf_process_flow_ring_delete_response(struct brcmf_msgbuf *msgbuf,
- 
- 	if (status) {
- 		bphy_err(drvr, "Flowring deletion failed, code %d\n", status);
--		brcmf_msgbuf_flowring_next_gen(msgbuf, flowid);
--		brcmf_flowring_delete(msgbuf->flow, flowid);
-+		brcmf_msgbuf_drop_flowring(msgbuf, flowid);
- 		return;
- 	}
- 	brcmf_dbg(MSGBUF, "Flowring %d Delete response status %d\n", flowid,
-@@ -1528,7 +1550,7 @@ void brcmf_msgbuf_delete_flowring(struct brcmf_pub *drvr, u16 flowid)
- 	if (!ret_ptr) {
- 		bphy_err(drvr, "FW unaware, flowring will be removed !!\n");
- 		brcmf_commonring_unlock(commonring);
--		brcmf_msgbuf_remove_flowring(msgbuf, flowid);
-+		brcmf_msgbuf_drop_flowring(msgbuf, flowid);
- 		return;
- 	}
- 
-@@ -1551,7 +1573,7 @@ void brcmf_msgbuf_delete_flowring(struct brcmf_pub *drvr, u16 flowid)
- 	brcmf_commonring_unlock(commonring);
- 	if (err) {
- 		bphy_err(drvr, "Failed to submit RING_DELETE, flowring will be removed\n");
--		brcmf_msgbuf_remove_flowring(msgbuf, flowid);
-+		brcmf_msgbuf_drop_flowring(msgbuf, flowid);
- 	}
  }
  
-@@ -1782,6 +1804,7 @@ void brcmf_proto_msgbuf_detach(struct brcmf_pub *drvr)
- {
- 	struct brcmf_msgbuf *msgbuf;
- 	struct brcmf_msgbuf_work_item *work;
-+	u32 i;
+ static int brcmf_chip_recognition(struct brcmf_chip_priv *ci)
+diff --git a/drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h b/drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h
+index f749337a0694..bbc5db6abb70 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h
++++ b/drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h
+@@ -51,6 +51,7 @@
+ #define BRCM_CC_4366_CHIP_ID		0x4366
+ #define BRCM_CC_43664_CHIP_ID		43664
+ #define BRCM_CC_43666_CHIP_ID		43666
++#define BRCM_CC_43684_CHIP_ID		43684
+ #define BRCM_CC_4371_CHIP_ID		0x4371
+ #define BRCM_CC_43751_CHIP_ID		43751
+ #define BRCM_CC_43752_CHIP_ID		43752
+@@ -95,6 +96,7 @@
+ #define BRCM_PCIE_4366_2G_DEVICE_ID	0x43c4
+ #define BRCM_PCIE_4366_5G_DEVICE_ID	0x43c5
+ #define BRCM_PCIE_4371_DEVICE_ID	0x440d
++#define BRCM_PCIE_43684_DEVICE_ID	0xaaa4
+ #define BRCM_PCIE_43596_DEVICE_ID	0x4415
+ #define BRCM_PCIE_43752_DEVICE_ID	0x449d
+ #define BRCM_PCIE_4377_DEVICE_ID	0x4488
+diff --git a/drivers/net/wireless/broadcom/brcm80211/include/soc.h b/drivers/net/wireless/broadcom/brcm80211/include/soc.h
+index 824921191366..77c7acb253ff 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/include/soc.h
++++ b/drivers/net/wireless/broadcom/brcm80211/include/soc.h
+@@ -7,6 +7,7 @@
+ #define	_BRCM_SOC_H
  
- 	brcmf_dbg(TRACE, "Enter\n");
- 	if (drvr->proto->pd) {
-@@ -1800,6 +1823,9 @@ void brcmf_proto_msgbuf_detach(struct brcmf_pub *drvr)
- 			destroy_workqueue(msgbuf->txflow_wq);
+ #define SI_ENUM_BASE_DEFAULT	0x18000000
++#define SI_ENUM_BASE_43684	0x28000000
  
- 		brcmf_flowring_detach(msgbuf->flow);
-+		for (i = 0; i < msgbuf->max_flowrings; i++)
-+			if (msgbuf->flowrings[i]->buf_addr)
-+				brcmf_msgbuf_free_flowring_buf(msgbuf, i);
- 		dma_free_coherent(drvr->bus_if->dev,
- 				  BRCMF_TX_IOCTL_MAX_MSG_SIZE,
- 				  msgbuf->ioctbuf, msgbuf->ioctbuf_handle);
+ /* Common core control flags */
+ #define	SICF_BIST_EN		0x8000
 -- 
 2.56.1
 
