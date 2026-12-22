@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797957765;
-	b=vqAvSBHCFW8xILY9Mb96JdMaHOPaWrHXpIW2QaA8T5wALvrBHR/rcJJGKshySy/PQ5iU
-	 32y9+TSA0RXKNazKOcP12VtUDS27HVDswMcrUJMMNww9ED8YFyN1PyAOFGCMctKyi6LJx
-	 +qR6ohVL7r7WdwywZYaSJJ1I3AOLl2ngzeEq871EEW1ny0AS7dd/0egnn4pONwNvWJGIb
-	 /namlIjMFwJ8uy/w+NQFuzYpdBRP76s6y1DPMIB0ssqlCAcUZ6QDyDhd+DJ7+RA+IPo21
-	 IecCnqcq2sfnNZwUkLfQNErHo3Fjtl6CDci5ncAAFc4BvWhp/Jg5ySaAR8FO34fDh8A==
+	t=1797957767;
+	b=1rsTLq2MH0uaxARyLpqisyR+52BL0Ou6CcBrjp6GCHoyrFO3IEjXInv/Z1d/FhhFZxq1
+	 66FgNy9RyylSluqRfE4BEJPMwiC4tbt4l2bQBPNLeQMSq/KYSDxwnG1I7onGteShfqcCx
+	 foXanx/zXyZQrHoyc5E4Jk3OlDzV9KCfe3s3NIL8seR8EBcwBTK2khn5ObGfsOjjv6MpU
+	 pRp2WNtSNU2puGDsSwifJtNcpAA4SmI54QsRxKFVIaoW2hPn8FzqcDSO3Ulijbe3Ut7Mr
+	 +fVLElbw4W/ln5GYzicK4TOxjwx/d6k0GkquU0SColVTvRFL41hJWP1tWHy0n/0tdiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797957765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797957767;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:To:Cc:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=RXc/zqeVT0MYBDmJs+EFAlCXuguEOgmLjl8/Q+GxFMM=;
-	b=W0KL2XuxDIazJ/W7V6STEdPTPda4e5Fgh+W2/VhdJT+OtGy4fznqJumQNH4dKBVDj8iO
-	 xzA0jPF3zSx5lIox5RkSurjPbztESx3Qei1lFBd0tqoyI0AVHj9KLJ/J5lbJRB9bArT0Z
-	 ACS14FUacpebepgk/rqU2TcTAvGXIR8gQzKOCP3YXwjTyJ5EyJaTP1xcyW9pemiLHUrZN
-	 0WE4vnVZaK/iITVN1dwx4/lJOOZBOcOuBrPnjk4oem3kTUWqU7hahR6+KnnPe2kosuE1y
-	 Xs9yrtfl9rpzWJy+AX6bVvJgG5eRSen22RcO+9ZCLqiQqTM/N6xYPGi05niTA7mCIaQ==
+	bh=RB5tY6WPgjNlawGfoYJg9SP6zJs2xUjqiQ/Zk/04QA8=;
+	b=NV8wh4umESlcSydJODu2wmv98Z6GJ5WGeVjDh6YsTWn5slnlbVc8vwHFFh4it3aqXkCh
+	 MIJBQ/0MUhQe9K0dgmmed5SqTa6F6EzX9P+xdeY/yY4xsHFnOwNE5QN7XgPgWTvv2uz1K
+	 h8PQePHawT7JeE44MQzT+x1MBzERtXqGbZo8lfLJQRuvqAgNKL/MgGoqZy+NpxfICOuZd
+	 U7UzC5AsiXrRPIZxThTEr0G7CX1XrpsYa4ycj4J84AsWCyt19vJGmeP2zZ3oiwLXOPly0
+	 /ShLhvgCRgHzjDRcnNEEK5xKNzwfUZggo9fjUh/0YOgGjN9w+7HQmBrw2Ga1zeXaTkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=jqqSkUX1;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=ENtW4azu;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B284606A33E;
-	Tue, 22 Dec 2026 16:42:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B284606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6DB10606A6AD;
+	Tue, 22 Dec 2026 16:42:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DB10606A6AD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=jqqSkUX1
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=ENtW4azu
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id B6AE6C9341; Wed, 23 Dec 2026 01:42:37 +0900 (JST)
+	id CD33FC9358; Wed, 23 Dec 2026 01:42:39 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1797957757;
-	bh=vdRtKcGbTNM98lSqZaQTIkQnaf7tWlAUYtgQ1wZCr4k=;
+	s=bambi; t=1797957759;
+	bh=iCXnnnpEy/fKuFvhX173RZSrPf2MpIM6ZndoyAr4j/8=;
 	h=From:Date:Subject:To:Cc:In-Reply-To:References:From;
-	b=jqqSkUX1JM5ARoSYLDN3MwbdJRFocar9VEvt9eEJDNQ+NzmhR6t1fkRnY5E39CLFe
-	 GllXASqqau3nWp6rcT2trRy7zUdg+te58w0dv6UJ0sNAO5C+Yl5JmKIJEvo/QDyk8C
-	 KUqC3hyOTkLL1SUMsjpjBaUjg+fAtzXCayXwjUT6D8722baGeO9CJVrpBLnOm4YF6Q
-	 tpi926532uErJ1Mno6C81ezp+1elAN0PJJ3tnvqAoB7ESBtvwnP0fnGhNtRSZxU6/Z
-	 5uGziEwlm/asNs1ax56lP/aGRtLS6lS/k9Eh1B34/2Z8paNNazPEI7QxHRm2WeJJ6V
-	 xY+rxaar1hixg==
+	b=ENtW4azuDhusx/6MnLEh2+3IYvmDepHrePtIWEKZbRE69/MZKj/js+OoGefiZeyXK
+	 GiPWFhp8kp60cAMpIlLwaqIKHIIhO6h80PzbUlHoTXjV36blivXvdsbl3jTpqbw97R
+	 sgVdEIl7Ce12GKAtATRozrnqI4gBCbpyakNvfJEKur31RkPra6nRBzjFjfkkaNpcuC
+	 4Maoy4walWamOtd/OPSJ3pzaITp0EvEbacpuRrAyQKFzovuwidFjlG78LVb1aGdxgI
+	 f3SOlxyIVTWfY/e09Vbh/6CxI0LVFH653tlFWvERr7AN2qi4Q4gOonLZRN5GF/5tr2
+	 qVk+p5jh4E6fg==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
-Date: Wed, 23 Dec 2026 01:32:46 +0900
-Subject: [PATCH v2 1/5] ufs: do not leave the superblock work running at
- unmount and remount
+Date: Wed, 23 Dec 2026 01:32:47 +0900
+Subject: [PATCH v2 2/5] ufs: clear fs_clean of a 44bsd filesystem while it is
+ read-write
 To: Alexander Viro <viro@zeniv.linux.org.uk>,
     Christian Brauner <brauner@kernel.org>
 Cc: Jan Kara <jack@suse.cz>,
@@ -53,7 +53,7 @@ Cc: Jan Kara <jack@suse.cz>,
     linux-fsdevel@vger.kernel.org,
     linux-kernel@vger.kernel.org,
     Showta Ishizaki <zakinko@snowrabbit.org>
-Message-ID: <20261223-ufs-suj-1-v2@snowrabbit.org>
+Message-ID: <20261223-ufs-suj-2-v2@snowrabbit.org>
 In-Reply-To: <20261223-ufs-suj-0-v2@snowrabbit.org>
 References: <20261127-ufs-suj-0-v1@snowrabbit.org>
     <20261223-ufs-suj-0-v2@snowrabbit.org>
@@ -69,55 +69,141 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ufs_mark_sb_dirty() queues sync_work, which writes fs_time and the
-summary totals to the superblock some seconds later.  ufs_put_super()
-cancels it only after ufs_put_super_internal() has written the
-summaries, without s_lock, so the work can run in the middle of that.
-A remount to read-only does not stop it at all, and the work then
-writes the superblock of a read-only filesystem.
+FreeBSD has fs_clean at 0 and NetBSD at 2 while a filesystem is mounted
+read-write, and they set it to 1 at unmount, so that fsck checks it
+after a crash.  ufs leaves it at 1, and after a crash of Linux
+fsck_ffs -p on FreeBSD does not look at the filesystem:
 
-Cancel the work before anything is written at unmount, and run it
-before a remount, as affs does.
+  /dev/md0: FILE SYSTEM CLEAN; SKIPPING CHECKS
+
+Set it to 0 when the filesystem becomes read-write, and to 1 when it
+stops being so and the rest is on the disk, if it was 1 to begin with.
+One that was not clean and was made read-write with remount stays not
+clean, as it does on the BSDs.
+
+I copied the disk under a mounted filesystem while files were created,
+renamed and removed on it, and ran fsck_ffs of FreeBSD 15.0 on the copy.
+The filesystems were UFS1 and UFS2 with journaled soft updates, the UFS2
+with its check hashes turned off, as Linux does not keep them and fsck
+stops there first.  Without the patch fsck_ffs -p skipped all eight
+copies, and fsck_ffs -fn found 161 to 224 errors in each.  With it none
+was skipped.  After an unmount or a remount to read-only fsck_ffs -fn
+finds nothing.
 
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
-v2: new.  sashiko pointed out that the work can write the superblock
-after the next patch has written it clean, at unmount and after a remount
-to read-only.
+v2: the work is stopped by the previous patch before this writes
+fs_clean.
 
- fs/ufs/super.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ fs/ufs/super.c | 53 +++++++++++++++++++++++++++++++++++++++++++++++++-
+ fs/ufs/ufs.h   |  1 +
+ 2 files changed, 53 insertions(+), 1 deletion(-)
 
 diff --git a/fs/ufs/super.c b/fs/ufs/super.c
-index ecf422e418..cfc30345a0 100644
+index cfc30345a0..c79b5e8e8f 100644
 --- a/fs/ufs/super.c
 +++ b/fs/ufs/super.c
-@@ -711,10 +711,15 @@ static void ufs_put_super(struct super_block *sb)
+@@ -599,6 +599,51 @@ out:
+ 	UFSD("EXIT\n");
+ }
  
- 	UFSD("ENTER\n");
- 
-+	/*
-+	 * The work can still be queued, by evict_inodes() among others.  It
-+	 * takes s_lock, which is not held here, and would write the
-+	 * superblock under ufs_put_super_internal().
-+	 */
-+	cancel_delayed_work_sync(&sbi->sync_work);
++/*
++ * FreeBSD keeps fs_clean at 0 and NetBSD at 2 or 0 while a filesystem is
++ * mounted read-write, and at 1 otherwise, so that their fsck checks it after
++ * a crash.  Use 0 here.
++ */
++static void ufs_44bsd_set_active(struct super_block *sb)
++{
++	struct ufs_sb_info *sbi = UFS_SB(sb);
++	struct ufs_super_block_first *usb1 = ubh_get_usb_first(sbi->s_uspi);
++
++	if ((sbi->s_flags & UFS_ST_MASK) != UFS_ST_44BSD)
++		return;
++	sbi->s_was_clean = usb1->fs_clean == UFS_FSCLEAN;
++	usb1->fs_clean = UFS_FSACTIVE;
++	ubh_mark_buffer_dirty(USPI_UBH(sbi->s_uspi));
++	ubh_sync_block(USPI_UBH(sbi->s_uspi));
++}
++
++/*
++ * Nothing here has repaired a filesystem that was not clean to begin with,
++ * so leave it to fsck.
++ */
++static void ufs_44bsd_set_clean(struct super_block *sb)
++{
++	struct ufs_sb_info *sbi = UFS_SB(sb);
++	struct ufs_super_block_first *usb1 = ubh_get_usb_first(sbi->s_uspi);
++	int err;
++
++	if ((sbi->s_flags & UFS_ST_MASK) != UFS_ST_44BSD || !sbi->s_was_clean)
++		return;
++	/* Everything else has to be on the disk before it is called clean. */
++	err = sync_blockdev(sb->s_bdev);
++	/* The error has been reported; fs_clean stays as that left it. */
++	if (sb_emergency_ro(sb))
++		return;
++	if (err) {
++		pr_err("(device %s): not marking the filesystem clean, error %d\n",
++		       sb->s_id, err);
++		return;
++	}
++	usb1->fs_clean = UFS_FSCLEAN;
++	ubh_mark_buffer_dirty(USPI_UBH(sbi->s_uspi));
++	ubh_sync_block(USPI_UBH(sbi->s_uspi));
++}
++
+ /**
+  * ufs_put_super_internal() - put on-disk intrenal structures
+  * @sb: pointer to super_block structure
+@@ -718,8 +763,10 @@ static void ufs_put_super(struct super_block *sb)
+ 	 */
+ 	cancel_delayed_work_sync(&sbi->sync_work);
  	/* NULL if a remount to read-only freed the cylinder groups */
- 	if (sbi->s_ucg)
+-	if (sbi->s_ucg)
++	if (sbi->s_ucg) {
  		ufs_put_super_internal(sb);
--	cancel_delayed_work_sync(&sbi->sync_work);
++		ufs_44bsd_set_clean(sb);
++	}
  
  	ubh_brelse_uspi (sbi->s_uspi);
  	kfree (sbi->s_uspi);
-@@ -1277,6 +1282,8 @@ static int ufs_reconfigure(struct fs_context *fc)
- 	unsigned int flags;
+@@ -1251,6 +1298,8 @@ magic_found:
+ 		ret = -ENOMEM;
+ 		goto failed_cg;
+ 	}
++	if (!sb_rdonly(sb))
++		ufs_44bsd_set_active(sb);
  
- 	sync_filesystem(sb);
-+	/* Left queued, it would write the superblock after a remount to ro. */
-+	flush_delayed_work(&UFS_SB(sb)->sync_work);
- 	mutex_lock(&UFS_SB(sb)->s_lock);
- 	uspi = UFS_SB(sb)->s_uspi;
- 	flags = UFS_SB(sb)->s_flags;
+ 	UFSD("EXIT\n");
+ 	return 0;
+@@ -1315,6 +1364,7 @@ static int ufs_reconfigure(struct fs_context *fc)
+ 				ufs_set_fs_state(sb, usb1, usb3,
+ 					UFS_FSOK - fs32_to_cpu(sb, usb1->fs_time));
+ 			ubh_mark_buffer_dirty (USPI_UBH(uspi));
++			ufs_44bsd_set_clean(sb);
+ 		}
+ 		sb->s_flags |= SB_RDONLY;
+ 	} else {
+@@ -1340,6 +1390,7 @@ static int ufs_reconfigure(struct fs_context *fc)
+ 			mutex_unlock(&UFS_SB(sb)->s_lock);
+ 			return -EPERM;
+ 		}
++		ufs_44bsd_set_active(sb);
+ 		sb->s_flags &= ~SB_RDONLY;
+ #endif
+ 	}
+diff --git a/fs/ufs/ufs.h b/fs/ufs/ufs.h
+index 541566f5b5..86e045f207 100644
+--- a/fs/ufs/ufs.h
++++ b/fs/ufs/ufs.h
+@@ -26,6 +26,7 @@ struct ufs_sb_info {
+ 	unsigned short s_cg_loaded;
+ 	unsigned s_flavour;
+ 	unsigned s_on_err;
++	bool s_was_clean;	/* 44bsd: clean when it became read-write */
+ 	struct super_block *sb;
+ 	int work_queued; /* non-zero if the delayed work is queued */
+ 	struct delayed_work sync_work; /* FS sync delayed work */
 -- 
 2.54.0 (Apple Git-157)
 
