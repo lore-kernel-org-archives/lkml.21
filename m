@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797957629;
-	b=uQ4V1Gr3szVQB2ZrzHiz3B5AoEebxpBsM8mzRMCRG/s7TZh9mECyPvfRYSN/BJ/LirHK
-	 OeLu4+AkVa6BQOMwg2Mjt++elDBJyGNms1VXQzB91oekaVCGRiNVxaOKUQWsW7FwhAYU4
-	 +U9tKAq3TB6sNwfkI7qfZVltOHUDgkM9irYatgIIqXaFPwbcgMf4SFfKSS/hEmaxlU956
-	 1d8j/o0PUAiIZUYZvcydDZ7ysCK+5tozUugNosj0OR/qmOHWvuE6U6QBMu1KaO9dvo8GP
-	 r/BIXPoRn6l54cne06l0i6O2YJpkrMK+YUoNiiUvzi1avrJJGpKkrpeiak9t9aWzYlw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797957629;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=g8NJt/0VNYA1qIWoaUTXp26TOMJJqcOCqMqxCSrxRds=;
-	b=2palhbsVhiu8rKs3vlW4RTBS73qZSurF5ByyLySMxcS52vG5ESz8jkugDxW3aBWPYrKQ
-	 3ozzrfw8EfHT6kCV30XEcgQpOvPIuHIPAyiScvaye1raYrvlahz+bX3qwWnZ9sowFtXZD
-	 iOlXNnrQM9QjP4tIIttGGIM0bl4lJktN1FjYS/AuqC5AY7nWDlQQiMP5wc5zyD8cy9V/i
-	 gs6u9r3mJiAYFIhiCJzDvMnBMbp0W5FNr9qQkFwUsX2iMrkm2ieYgrAEqsNWiZGpTO/G6
-	 uVJ6gqGmE5qLw2CmFg4W2vGYsVR2KIqoYhRe+cHet/d4N7lIm3s10zEskBs8Gjx8fUQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="06WtXz0/";
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797957632;
+	b=d9fL0YYPZiaqd5Sa9Jj93bCmrbWR0aLut57XytRJQItm0uMQz/LztXuMN/xNha/k/Yk7
+	 7JKr89vmT2Y1nMMqtfSgRt7u9bivpygoQzmxHFLRao16JGPVVddBOwQJmNw8zJQrsGlUb
+	 e26oTIkQ1E0638kFj+04pWv7hy8EllLwTxw8TuOZP/Wa4XVUD7doFarQEnu74nqXh7MuH
+	 /hWlcO16/CY890t19c/iuxFCDK5iADp3CMLp0Hjq/dp+JcyJETWY1Yo2/Nm1JKIJX4jKF
+	 a6DKnuVIbSa9DaZCBqwY3wIzm5iYE7tnfcbJuDqIhwCVpWHZOliHhz3WMpRj5OoeleQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797957632;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=99/LqlV9aDuSFs4qRyNxzqNFn0iySInOakSEhfI+Hb8=;
+	b=1TuRGFsaFt1vNRbD/HN1iRwcE6LBkQhtJsjQ9bB9jiTriJ2cSGuaYjPfByhHCNQe8ptk
+	 R8qxvbBk/B8d5CacvyExSeFtz5IXr/76AX00NKw5oCgCoVFh5+3Ks/TZET0XqO1/mVfth
+	 SiHQFOrmakB0UYfBcur2IA/f4+uCi9b5LpUF4+CARlOXxagq8FLF+7TegRhMfd9JFyztP
+	 33ZMaTnQSvGERgg0SP1VLiqTz/D3w7YVWPsrvtSqRxON80RBgt6AtODAJSkUC+yitA28E
+	 XF2fb7ucNvnuwvpSZPgGS/evHCnGq9Rn7EcJS16RgZGfaPChN7t0m6wqr64/87rSIWw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dEPj3m4x;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86C67606A686;
+	Tue, 22 Dec 2026 16:40:32 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dEPj3m4x
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797957632;
+	b=iR6NhMUHbLIlT9GIkuG39NwK1aT3sohWyGvrZHct8zmBmJwk4/kdD0brCNWhZL/790f7
+	 1YZ+vWO10Fm0GzuRfm6MDdCijH+Umv2KuXODqJ4AJIuBpcsx79lmOPLXuL8p4mIMeCAbO
+	 Uma/d+9P6todXwnCH9tmktGwO0Wh8oMis0POHJ0ByX9fZ7Vgh1i6O0jAGFjq7dxKr9qdJ
+	 jk1htNKeq+BnGAloT9U+1ypKShwO9f4hE+q7YnML3biNhY4RZYsF+1yEMMmEEsJu74AqN
+	 5UO4NH1NCAXk6udqfWllNnjwACPkb14+MhbYLzFKhgW8p+cbhc6I69WXtI7XuSn0hbw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797957632;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=99/LqlV9aDuSFs4qRyNxzqNFn0iySInOakSEhfI+Hb8=;
+	b=WoSdyWU0dET5pVGW8hE7+ScYqOFktlH+brDcYvv7afVJCOLFgsHBryIZ2V+cY71wacxo
+	 ZbnbYjdFA+QBkIh0NeDjc1J9mAwGoK4W0mwOOON1L6jnVTx2n0LS6NU+ii2eqWXTJus/k
+	 /oUJ3yZcAMt8NGviI1rfFau9J+M6bdYiMrULXNfwkeqUMzTfBv7ZUK1b/JYEpJZp7eU10
+	 HAbTqT9EKXzCiS3ZK9nSJV2FnT7n7jwTNEWfJh/TiT6B07VW4i/KaUK3Pu2Opgc5BrPcg
+	 Usdm6P7oB3EI2Y9Tazvzn/iKUujljcoVPUrF3OuX+AILhoPkG9CGrV+F0avlGtKhIEQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6101B606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:40:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6101B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=06WtXz0/
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-33fb4680717so2336212eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:40:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797957628; x=1798562428; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g8NJt/0VNYA1qIWoaUTXp26TOMJJqcOCqMqxCSrxRds=;
-        b=06WtXz0/ZKqBiECDasaYZJenQmY1fOdGREai7O14kaz02ycL+zCkBZiEXRLxVl0VKz
-         opzF6snDlgG/BD1bxSTAcHsA8wXOl/j7MODfLldyt0PJIIAirjdeeZ6BW+Q3dxg7WPH4
-         W0cF2RQ1/zm+nHLKMRrcxQ41HyOiMsXnyS0eD3O+2TLPSGNfUwaDHLOLzeJjj4B3Bz5r
-         KRIYunP3mKjAU1cYG9ShxSMkqxws2sfzou4INTgiptNX8QtCRDa+4bCgZT8XObSxrl0F
-         axPZQiOuKQTwdwdbz+pktxIjpKoP5Z4iSe6KQUIHRxVa3SqjGCQrU97HetbzavU5TVIA
-         eV9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797957628; x=1798562428;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=g8NJt/0VNYA1qIWoaUTXp26TOMJJqcOCqMqxCSrxRds=;
-        b=tqh/XK7MN5XY4mOPqHSl2T2Ugjck4bJHHtjUAPCoZSRmrg2S/MIymLD6/32n3RFzOG
-         mTeRslPOj488GvOyxwt2VNoKI3BthCN/BDw6YWXoHaJE43uW57UkWK145Xeh7IEhO65+
-         j0VPi7cjPWsgu15GG2Nh9Y6cSVL0FyCrZpAo6CD20JxSpFTdvoZAQoDu/aNKuQDvtOfj
-         Dm/ArlET8uQajZ5t7QcfkW2D3MVix8GZO15KIJ+F941Tf1ldVAScgY/nfqkYsF8ppD1/
-         dYu9IuWVqekJBVPrVWyWCw3lGFZKwexxLryUSSGUFM3XFy7RYdLKUBGG9459+G43m7v9
-         eaSg==
-X-Forwarded-Encrypted: i=1; AL+hErHcV159+rgiVTlDwi9APRDUMzr3y7Khep9BklJD8bvb5zyNxX2dhSqoBnOatng1AYS/ZFBJYLLKkeojyh4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdjlZvspr6dCX9u3V5c4bNJNX6Z73VQeLOTc90YynbHUAHBU8m
-	ogFtQji6l3udyN51oo6D9FSoE3w9+0QlcuEcBSLO8JGH6L9H8mLMaNzb
-X-Gm-Gg: AZFdTZdju/R9CKqU6BJkyAXOAu2UjpkmI95+Sb8TL9JaOHpbyW9nveEXZheGLFlEyQT
-	YnrnVf5gwfIxLXk8jlp6LGhTlynw4C3DuUKQPP1jBP3g0RbNKlLH9gy6Kp1+YxoyYOib0R5pFiz
-	7qfEJrwYsoZzyorPnLBCVbanL/9yYn/hQ4630yyw+iqRr1nnHA1kWdkIoBy+Bx/PNZJ5jA+aMbL
-	jLqBtFlNJc1ORiCOhzo+L5i7RLk4K9IBDyB2XoNp5ijfYI37gvn117pZ/ydc+LrgGKse/DMFOD4
-	RzMCHCJBpmIEnew7WvY7zqnYr+brQNAkFLKGl2db1t39O5DvCsPignNBWGZyCOiPUR8XUTIn+H6
-	k9mObpLRXPFq+KTvDJYBX23g7jOxqwM2BLb0R4dClasyVFdZAyy+yGWWy2Ue2nu9PRVrqkCv4ku
-	H4zNxpSEnQTbt94WQT3Oq/mWKWPUUrFRpkddzhEpGoddMf6ILjsDtwprqGzWBkZWIUW2GyXkQ5/
-	/WDGCwhuYGAM8uz0qBDYU3+v2hajzP6nqEC6NLL1oRn14FYFtxhX0oFeJyv2GKPqwMlDqNBeLsm
-	B9ePX+1KouS74IbhSbrWHUwyhAQNP++71OO/IQm2/is1GMFjcw2dOhMxb4Q2LWExeyWHqdSJeZ6
-	XoRBMCqx8
-X-Received: by 2002:a05:7300:fb85:b0:38a:c08d:78ea with SMTP id 5a478bee46e88-38b27b00436mr3673423eec.32.1797957628296;
-        Tue, 22 Dec 2026 08:40:28 -0800 (PST)
-Received: from taehyun-Inspiron-16-7610.. ([180.64.179.198])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm34723191eec.20.2026.12.22.08.40.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:40:28 -0800 (PST)
-From: Taehyun Kim <taehyunkim.mail@gmail.com>
-To: Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	linux-kernel@vger.kernel.org,
-	Taehyun Kim <taehyunkim.mail@gmail.com>
-Subject: [PATCH] sched/fair: Cap per-CPU group shares at tg->shares in calc_concur_shares()
-Date: Wed, 23 Dec 2026 01:39:45 +0900
-Message-ID: <20261222163945.101132-1-taehyunkim.mail@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id AECDB1F000DD;
+	Tue, 22 Dec 2026 16:40:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797957632;
+	bh=99/LqlV9aDuSFs4qRyNxzqNFn0iySInOakSEhfI+Hb8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=dEPj3m4xRrbNIuiACADSMdf7oLUTgOPYCzIhS50pl1pfktIMZrx8LOJ3J8dyOjb43
+	 tXYlTtu06xgLzhJiYlGQjCLRq1AlpwuE2Z+Si8OnIoH4o9Llac8AhEuyb/P3uYkjZu
+	 ArKnIYQtaMAfFDmxJE6NHJc4VEokv4klT22pAkYOBSlY9NwyoC30Iqvvp73hZTRSon
+	 LZx2Mq+0jpr4ajPTAphQx2IxB0GyexwzLRhU77e9YzQwDVUzp+jeYA5TAMtKBo5yBW
+	 ti2BSKqWsN67hOKOAfplIenrKVNe/hdnNeNmnYv7FxUxaazrkpgfODZ5G2/pUIVFoR
+	 St9TfOem2iQrQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 363495692E;
+	Tue, 22 Dec 2026 16:40:31 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Date: Tue, 22 Dec 2026 17:40:26 +0100
+Subject: [PATCH v14 01/23] iomap: punch out a run of clean blocks in one
+ call
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,93 +83,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-b4-ntfs-delalloc-fixes-v14-1-bd44bfa84fa7@proton.me>
+References: <20261222-b4-ntfs-delalloc-fixes-v14-0-bd44bfa84fa7@proton.me>
+In-Reply-To: <20261222-b4-ntfs-delalloc-fixes-v14-0-bd44bfa84fa7@proton.me>
+To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Baolin Liu <liubaolin12138@163.com>
+Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
+ "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
+ linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
+ stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5154;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=vboP4PDhmabNVmFrXHKdskrybui+Kr839b90FYWaPHo=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyt5b+4jacmGrFM/Vj1Kq8yqHDPms/GTWY3WHg8TtTF9
+ jCvfhjdUcrCIMbFICumyNLx/0aIT8i3T8vitPpg5rAygQxh4OIUgIlo/GBkuJDAvW1Lj/+eOScO
+ TXWtzz27+X1s3APJyttaK1RLz+1rkmdkeNSd9G7rBle2Za823mSfvqpvlfVV5u43ZxUjHwU9fXj
+ bkwEA
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
+Content-Transfer-Encoding: 7bit
 
-calc_concur_shares() scales tg->shares by nr = min(tg_tasks(tg),
-tg_cpus(tg)) and passes nr * tg_shares as both the total group shares
-and shares_max to __calc_smp_shares(), assuming nr scaling avoids
-unnatural per-CPU weight inflation without clipping.
+From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-However, tg_tasks() derives from tg->runnable_avg, which still scales
-up to tg_cpus(tg) even when load concentrates on a single CPU:
-  - Pinning N threads to one CPU via sched_setaffinity() raises
-    tg_tasks() to N while keeping all load on that single CPU.
-  - Running one nice-0 thread on a target CPU and N-1 nice-+19 threads
-    on the remaining CPUs via setpriority() keeps tg_tasks() at N
-    (runnable_avg is weight-agnostic) while skewing load/tg_weight
-    toward the nice-0 CPU.
+iomap_write_delalloc_ifs_punch() calls ->punch() once for every clean
+block of a dirty folio. A file system that reserves delayed allocation
+space in units larger than a block can release a unit only when one call
+covers it whole. ntfs reserves whole clusters and uses 512 byte blocks,
+so with 1 KiB clusters a buffered write into a hole that fails after
+zeroing the first cluster of a 4 KiB folio leaves the other three
+clusters of that folio reserved, and writeback later allocates them.
 
-In both cases, an unprivileged user in a sibling cgroup (with read-only
-cgroup access) can inflate its per-CPU entity weight up to
-nr * tg->shares, breaking cpu.weight proportional isolation.
+Pass each range of contiguous clean blocks to ->punch() in one call.
+The clean blocks at the start of a dirty folio join the range that ends
+there, and the clean blocks at the end of the part of the folio being
+scanned are left to the next punch, which also covers what follows
+them: the next folio, the gap to the next cached data, or the range past
+the end of the scan. Otherwise a clean 1 KiB cluster that straddles
+the end of the scan, which stops at the block that holds EOF, still goes
+to ->punch() in two parts and stays reserved. The blocks left over
+are punched after their folio is unlocked, as the range past the end
+of the scan always was. XFS and ext4 punch any range they are given,
+so for them this only means fewer calls.
 
-Cap shares_max at tg_shares in calc_concur_shares() and update the
-comment accordingly. Balanced multi-CPU workloads stay within
-tg_shares per CPU, preserving concur mode's fairness improvement over
-smp mode while bounding single-CPU inflation.
-
-Unprivileged 2-tenant KVM results (Linux v7.4, cgroup_mode=concur,
-sibling cgroup v2, 1s warmup / 2s sample, single run per case):
-- Victim (UID 1000): 1 nice-0 thread pinned to CPU1, running 2ms CPU
-  work units.
-- Attacker (UID 1001): N CPU-bound busy-loop threads (varied below).
-- Weights are listed as victim:attacker (cpu.weight).
-
-1) Equal weights (100:100), N vCPUs (attacker: 1 nice-0 thread on CPU1,
-   N-1 nice-+19 threads on the other N-1 vCPUs):
-  N  victim CPU (orig->patch)  req/s (orig->patch)   p99 ms (orig->patch)
-  2   50.4% -> 50.4%           254.5 -> 254.5         4.90 -> 4.88
-  4   25.8% -> 50.0%           128.5 -> 251.0         8.92 -> 4.16
-  8   13.6% -> 50.1%            66.5 -> 238.0        20.67 -> 5.30
-  16   7.5% -> 50.0%            32.5 -> 207.5        47.05 -> 8.01
-
-2) 10:1 weights (100:10), N vCPUs (attacker: N nice-0 threads pinned to
-   CPU1; other N-1 vCPUs idle):
-  N  victim CPU (orig->patch)  req/s (orig->patch)   p99 ms (orig->patch)
-  2   91.0% -> 91.0%           461.5 -> 462.0         3.38 -> 3.39
-  4   77.0% -> 91.0%           388.0 -> 464.0         4.19 -> 4.09
-  8   58.9% -> 90.9%           313.0 -> 483.5         4.76 -> 4.70
-  16  40.6% -> 91.0%           209.0 -> 481.0         7.61 -> 4.70
-  32  32.6% -> 90.9%           171.0 -> 478.5        10.31 -> 4.71
-  64  17.4% -> 90.9%            89.5 -> 472.0        21.56 -> 4.74
-
-3) Balanced multi-CPU regression check (separate run, 16 vCPUs, 100:100;
-   victim: 1 nice-0 thread on CPU1, attacker: 16 nice-0 threads, 1 per
-   vCPU; attacker CPU1 share):
-   smp 5.8%, concur orig 48.4%, patched 48.3%.
-
-Signed-off-by: Taehyun Kim <taehyunkim.mail@gmail.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
- kernel/sched/fair.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ fs/iomap/buffered-io.c | 68 +++++++++++++++++++++++++++++---------------------
+ 1 file changed, 39 insertions(+), 29 deletions(-)
 
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 96e6a3b1b..35a58584d 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -5136,17 +5136,18 @@ static long calc_max_shares(struct cfs_rq *cfs_rq)
+diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+index 25915c0f5e1..35969318a57 100644
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -1350,33 +1350,41 @@ int iomap_fsverity_write(struct file *file, loff_t pos, size_t length,
  }
+ EXPORT_SYMBOL_GPL(iomap_fsverity_write);
  
- /*
-- * Func: fraction(nr * tg->shares); nr = min(nr_tasks, nr_cpus)
-+ * Func: min(fraction(nr * tg->shares), tg->shares); nr = min(nr_tasks, nr_cpus)
-  *
-- * Scales between "smp" and "max" in a natural way. No longer needs clipping
-- * since there are no unnatural inflations like with "max".
-+ * Scales between "smp" and "max" in a natural way, while capping per-CPU
-+ * shares at tg->shares to prevent single-CPU weight inflation when tasks
-+ * concentrate on one CPU or have asymmetric nice weights.
-  */
- static long calc_concur_shares(struct cfs_rq *cfs_rq)
++/*
++ * When we have per-block dirty tracking, there can be blocks within a folio
++ * which are marked uptodate but not dirty.  In that case it is necessary to
++ * punch out such blocks to avoid leaking any delalloc blocks.
++ *
++ * A file system that reserves space in units larger than a block can only
++ * release a unit that one ->punch() call covers whole, so pass every clean
++ * range in one call: the clean blocks before the first dirty block join the
++ * range that ends at start_byte, and clean blocks at the end of the range are
++ * not punched here but left to the next punch, which also covers what follows
++ * them.
++ */
+ static void iomap_write_delalloc_ifs_punch(struct inode *inode,
+-		struct folio *folio, loff_t start_byte, loff_t end_byte,
+-		struct iomap *iomap, iomap_punch_t punch)
++		struct folio *folio, loff_t *punch_start_byte, loff_t start_byte,
++		loff_t end_byte, struct iomap *iomap, iomap_punch_t punch)
  {
- 	struct task_group *tg = cfs_rq->tg;
- 	int nr = min(tg_tasks(tg), tg_cpus(tg));
- 	long tg_shares = READ_ONCE(tg->shares);
--	return __calc_smp_shares(cfs_rq, nr * tg_shares, nr * tg_shares);
-+	return __calc_smp_shares(cfs_rq, nr * tg_shares, tg_shares);
+-	unsigned int first_blk, last_blk;
+-	loff_t last_byte;
+ 	u8 blkbits = inode->i_blkbits;
+-	struct iomap_folio_state *ifs;
+-
+-	/*
+-	 * When we have per-block dirty tracking, there can be
+-	 * blocks within a folio which are marked uptodate
+-	 * but not dirty. In that case it is necessary to punch
+-	 * out such blocks to avoid leaking any delalloc blocks.
+-	 */
+-	ifs = folio->private;
+-	if (!ifs)
+-		return;
+-
+-	last_byte = min_t(loff_t, end_byte - 1, folio_next_pos(folio) - 1);
+-	first_blk = offset_in_folio(folio, start_byte) >> blkbits;
+-	last_blk = offset_in_folio(folio, last_byte) >> blkbits;
+-	while ((first_blk = ifs_next_clean_block(folio, first_blk, last_blk))
+-		       <= last_blk) {
+-		punch(inode, folio_pos(folio) + (first_blk << blkbits),
+-				1 << blkbits, iomap);
+-		first_blk++;
++	loff_t last_byte = min_t(loff_t, end_byte - 1,
++				 folio_next_pos(folio) - 1);
++	unsigned int start_blk = offset_in_folio(folio, start_byte) >> blkbits;
++	unsigned int last_blk = offset_in_folio(folio, last_byte) >> blkbits;
++	unsigned int blk;
++
++	while ((blk = ifs_next_dirty_block(folio, start_blk, last_blk)) <=
++			last_blk) {
++		loff_t pos = folio_pos(folio) + ((loff_t)blk << blkbits);
++
++		if (pos > *punch_start_byte)
++			punch(inode, *punch_start_byte,
++			      pos - *punch_start_byte, iomap);
++		start_blk = ifs_next_clean_block(folio, blk + 1, last_blk);
++		/* u64: the last folio of a file can end at 2^63 */
++		*punch_start_byte = min_t(u64, last_byte + 1,
++				(u64)folio_pos(folio) +
++				((u64)start_blk << blkbits));
+ 	}
  }
  
- /*
+@@ -1387,16 +1395,18 @@ static void iomap_write_delalloc_punch(struct inode *inode, struct folio *folio,
+ 	if (!folio_test_dirty(folio))
+ 		return;
+ 
+-	/* if dirty, punch up to offset */
++	if (folio->private) {
++		iomap_write_delalloc_ifs_punch(inode, folio, punch_start_byte,
++				start_byte, end_byte, iomap, punch);
++		return;
++	}
++
++	/* Without per-block state the whole folio is dirty. */
+ 	if (start_byte > *punch_start_byte) {
+ 		punch(inode, *punch_start_byte, start_byte - *punch_start_byte,
+ 				iomap);
+ 	}
+ 
+-	/* Punch non-dirty blocks within folio */
+-	iomap_write_delalloc_ifs_punch(inode, folio, start_byte, end_byte,
+-			iomap, punch);
+-
+ 	/*
+ 	 * Make sure the next punch start is correctly bound to
+ 	 * the end of this data range, not the end of the folio.
+
 -- 
-2.43.0
+2.56.1
+
 
