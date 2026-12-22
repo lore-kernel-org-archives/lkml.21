@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797905359;
-	b=Tafrf6a8g44+o4B1Vzbs8A8+h8lHzbXUCRthQZ8vMBp+WyxcRpMZfJ2Jx5Z4GslrCl0W
-	 tl+bjp7Q3EFY2EQLth9p8jwa7XWa3+4HO6kwL1oz19AIG9y0SMng4gCIkjiv4EOR5FDmP
-	 cK8IkKCbIkwJvxrjweCkqAcXWvss7U3PUzdMsTATspxowj4Bhmtc+qz7FE0u3xUninyt9
-	 A0KLWelk+ORJFqbEJ4cpHloLKJ5H7KJ/nVBwjFj3qXo2y8+zzxX9nBIBn+c/6/zyRdvr9
-	 Xccb3s+pFYpzRebbTkftjVsR7UNcpqMyo8g+H6LwIniEUjrrP/Dcoj/t3OdIOsQRq9A==
+	t=1797905583;
+	b=ffqILxE4pE6HX0MJRqJ26I+Qk6ARI669inlUuBEH88fkkYQKt/Swoxgr6DrZJ31NosNU
+	 sPgfTnoMKzMfK4drx/hEqEx82nwW1W6wMIfW/NXyj4b2eJ89Ptctbn1iezQWlH7c4QMke
+	 EGByMq31li2KFE5iI09iKtWnjfLuRLnprBcLAfts7uzx+ZlmWz4S+HZbxwCzWii49ybtz
+	 mKuNPzqhRD8/0l9c6z4IU7gC0XoC2dZsm+wFx9pk34AFK3Wc9NlW7MaBXUB1bePsIO1at
+	 SNAGbaoADa7ctFxXalfCD9vzQD41/tPpKY6TnSh1t1GIsQbQQl0WhdL9u5JHKgrOZmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797905359;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=KOVC4x/2+HHWFDJ7frwGorlnZAlXDuOLRGI3h5jQVhw=;
-	b=Exo5K6lL8yA9Lhep3rCQghk3h2D7w5oF2B8CoOiiJKwiXj3xKP8mwhHXQojgrFCtmUfo
-	 jIOQQztwTuV1URlD+8vgkwRDGmWzBV2WvpCuqS+qiO7ei3X1x6nOqeRxnCKfRLcKJssyD
-	 MwcbF1wGhIwSo1OXlq6NkKE23zS5hCD0yJAGmTaBiSAWZWc0Il9CXu96KsCglh8+5chje
-	 jLnbgPGQVm6ObT6WFbY1iYh2bIqXRMFaXh/PfC5cQ2JJn1HuRJKUx8f5EKMmK1NECiOCN
-	 WsdmI5JnSUPJigXOdJ4c3/OAkEUyoWf+7RfIOu0TwystmolBXLjJR7+9wVquRbDldxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797905583;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=k1Tw9++ipd19CleITFA8TPAJ8u0VgR0M18viVI8TMo0=;
+	b=uAp1abm7oe7mpi2RzFQH0IwSzDeLIGbpMJ2ahObti3kC14sIgEqvIdCemv/VCQtP6Rmh
+	 vcEoDf5yvvYeWL+/jqhhdiujuZs/SQQIwq0TRnfYshEpDKGIYQ/v/ygNwbBuMtfDlG7YP
+	 8Ad4RhK+aoxusk9WFLeN+MK0vUhh8fN71LiIgTDPpk/X9N7iN5s0TkBrh/1YNe2TMLiVn
+	 8GuMhMEK2s4Yp7LTbN80WV96EEGncAZDPCB0kOh54nbnP+GF/E0Nn6hDp/OiDqOoX4ygN
+	 ZPmKjKwMhpvBwDmOTpm/WrMqp8FjmQCXLQh19AToeT6c8kXA6k/aaQSOhrt/79MPQCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H62LTQTh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BAA606A31A;
-	Tue, 22 Dec 2026 02:09:18 +0000 (UTC)
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=npCFnSjn;
+	arc=none smtp.remote-ip=13.76.78.106
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 03212606A333;
+	Tue, 22 Dec 2026 02:13:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03212606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H62LTQTh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 124511F000D9;
-	Tue, 22 Dec 2026 02:09:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797905358;
-	bh=KOVC4x/2+HHWFDJ7frwGorlnZAlXDuOLRGI3h5jQVhw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=H62LTQThQQt4di9xXAIUFaViQLxWLEuSwNpkYTBQHCj3MlkEbRyhDAvtjprfpJuro
-	 OxdUpHgnjVLrS/cCfIb2nBvXJNAHDc1zjvgTw/87T96X7UKAuWRiWZmIa+mKOe0Zse
-	 ug909bVtVwo29RNmfs49TKMi7rrEC8xz9Bcap/bZkvxvIKQv7CDbfVuyKJv/4wICvF
-	 OqYVH61b69ucESBI/GUU9e20sV2Hz8Y1eikVsVv3DO2RpfKO1/z8lsddjt/wglsq7N
-	 EJ6Lhz6/t6ghhj8uV9qGADmUG8ndIitIN/5JNuoE5POO0S2L2oiYaIacQUeAKl5lUS
-	 HwNmzOdVm010Q==
-Subject: Re: [PATCH net] net: usb: usbnet: preserve EVENT_UNPLUG and close
- disconnect teardown races
-From: netdev-bot+sashiko@kernel.org
-To: shunsheng1218@gmail.com
-Cc: oneukum@suse.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Tue, 22 Dec 2026 02:09:17 +0000
-Message-ID: <179790535758.3133.534762785934964579@kernel.org>
-In-Reply-To: <20261218015742.2804569-1-shunsheng1218@gmail.com>
-References: <20261218015742.2804569-1-shunsheng1218@gmail.com>
-X-sashiko-severity: High
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=npCFnSjn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=k1Tw9++ipd19CleITFA8TPAJ8u0VgR0M18viVI8TMo0=;
+	b=npCFnSjnN0rvJnrdeOT5PSe76zVdJ1Q1PSt8A9d4T7hyv1t8c1WKhKq45IKme+
+	0+VZjmKzzFbwBGl8fiAOatXCjPlEV9gZfAiliw16D9MB7V/y0Q1yUWsir/pAzQJA
+	SrGe83yJFKrImISbjIdxIMYWigiXSVSzUwzfqil86VRHs=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app1 (Coremail) with UTF8SMTP id Bg4BCgBnFh6p3ClrI7q_AA--.13887S2;
+	Tue, 22 Dec 2026 10:12:57 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+	by mtasvr (Coremail) with SMTP id _____wDn7l6m3ClrrPwcAQ--.3281S2;
+	Tue, 22 Dec 2026 10:12:55 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Arend van Spriel <arend.vanspriel@broadcom.com>
+Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
+ brcm80211-dev-list.pdl@broadcom.com, linux-kernel@vger.kernel.org
+Subject:
+ [PATCH] wifi: brcmfmac: release bus_reset_lock before cancel_work_sync()
+Date: Tue, 22 Dec 2026 10:12:54 +0800
+Message-ID: <179790557429.243262.10609177313674512810@whu.edu.cn>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -64,310 +62,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-CM-TRANSID:Bg4BCgBnFh6p3ClrI7q_AA--.13887S2
+Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxtw13AF1DJw1DuF1kJr4xJFb_yoW7ZFWrpw
+	13JFy2yr4UXrWDKrZ5GrZ7AF1Fg3WSk3srW3y8W3s3WFW5Ar18Jr1vkF129r1v9rWIy34a
+	vF4xX343Zr42ka7anT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkab7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
+	0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
+	7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMcvjeVCFs4IE7xkEbV
+	WUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8E
+	rcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI
+	8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41l
+	IxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIx
+	AIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4UJVWxJr1lIxAIcVC2
+	z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07jdqXLUUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYJCGspRmURfAAAsK
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issue(s) to consider.
+brcmf_bus_cancel_reset_work() holds bus_if->bus_reset_lock across
+cancel_work_sync().  However, the reset worker brcmf_core_bus_reset()
+calls brcmf_bus_reset() -> brcmf_sdio_bus_reset() ->
+brcmf_sdiod_remove() -> brcmf_sdio_remove(), which drains
+bus->datawork (and in PCIe/USB teardown paths or debugfs reset writes
+can also reach brcmf_fw_crashed() / bus_reset_write()).  If
+brcmf_sdio_dataworker() calls brcmf_fw_crashed() ->
+brcmf_bus_schedule_reset(), it blocks on bus_if->bus_reset_lock,
+creating a three-way deadlock with cancel_work_sync().
 
-Critical: 0 · High: 2 · Medium: 0 · Low: 5
+Move the bus_reset work_struct from struct brcmf_pub to struct
+brcmf_bus (which outlives teardown draining and avoids freeing the
+work item if SDIO reset detaches drvr), initialize it once under
+bus_if->bus_reset_lock, set bus_if->removing = true under
+bus_if->bus_reset_lock, and call cancel_work_sync(&bus_if->bus_reset)
+after releasing bus_if->bus_reset_lock.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Fixes: 43b25879f004 ("wifi: brcmfmac: drain bus_reset work on device removal")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
 
-- [High] New teardown hang with RTNL held.
-- [High] usbnet_disconnect() cancels deferred work in a single pass:
-  timer_delete_sync(&dev->delay), cancel_work_sync(&dev->bh_work),…
-- [Low] The patch changes FLAG_AVOID_UNLINK_URBS semantics but leaves its
-  documentation stale.
-- [Low] The commit message does not mention several behaviour changes in
-  usbnet_disconnect().
-- [Low] The commit message names 'drivers using soft_unbind' as a case
-  where ->status() can race with ->unbind(), justifying the move of…
-- [Low] The new bh_work/timer gating is partial, and the message
-  overstates it.
-- [Low] One Cc: stable commit bundles at least eight independent
-  behaviour changes across different paths.
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
 
---
+Thank you very much for your time and review.
 
-net: usb: usbnet: preserve EVENT_UNPLUG and close disconnect teardown races
+Best regards,
+Keqin Zhang
 
-This patch preserves EVENT_UNPLUG across usbnet_stop(). It adds
-going-away checks to the open, xmit, interrupt completion and
-error-throttle paths, and terminates URBs for FLAG_AVOID_UNLINK_URBS
-drivers on unplug. It also reorders usbnet_disconnect() to unregister
-under rtnl_lock() and to kill the interrupt URB and drain the delay
-timer, bh_work and kevent before calling ->unbind().
+ .../broadcom/brcm80211/brcmfmac/bus.h         |  1 +
+ .../broadcom/brcm80211/brcmfmac/core.c        | 28 +++++++++++++------
+ .../broadcom/brcm80211/brcmfmac/core.h        |  2 --
+ 3 files changed, 19 insertions(+), 12 deletions(-)
 
-> Preserve EVENT_UNPLUG atomically via set_mask_bits() in usbnet_stop(),
-> reject new opens and drop TX submissions under dev->txq.lock once
-> going away, bail out of intr_complete() before ->status() and before
-> resubmitting when going away, and gate error retries/throttling on
-> EVENT_DEV_OPEN and !usbnet_going_away(). On disconnect, terminate URBs in
-> usbnet_stop() when unplugging (or under rtnl_lock() before
-> unregister_netdevice() if already down), and kill dev->interrupt and
-> drain delay, bh_work, and kevent before invoking ->unbind().
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bus.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bus.h
+index 9371c1489948..1318b0cd73ae 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bus.h
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bus.h
+@@ -182,6 +182,7 @@ struct brcmf_bus {
+ 	bool wowl_supported;
+ 	bool removing;		/* device removal in progress; quiesce async work */
+ 	struct mutex bus_reset_lock;
++	struct work_struct bus_reset;
+ 
+ 	const struct brcmf_bus_ops *ops;
+ 	struct brcmf_bus_msgbuf *msgbuf;
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
+index 92ec269f43b2..62f40dff89e8 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
+@@ -1171,24 +1171,29 @@ static int brcmf_revinfo_read(struct seq_file *s, void *data)
+ 
+ /*
+  * Serialize arming from debugfs reset and brcmf_fw_crashed() against
+- * teardown.  The remove path sets ->removing and drains the work while
+- * holding bus_reset_lock, so a racing armer is either drained or skips it.
++ * teardown.  The remove path sets ->removing under bus_reset_lock before
++ * draining the work outside the lock, so a racing armer is either
++ * drained or observes ->removing and skips scheduling.
+  */
+ static void brcmf_bus_schedule_reset(struct brcmf_bus *bus_if)
+ {
+ 	mutex_lock(&bus_if->bus_reset_lock);
+-	if (bus_if->drvr && bus_if->drvr->bus_reset.func && !bus_if->removing)
+-		schedule_work(&bus_if->drvr->bus_reset);
++	if (bus_if->drvr && bus_if->bus_reset.func && !bus_if->removing)
++		schedule_work(&bus_if->bus_reset);
+ 	mutex_unlock(&bus_if->bus_reset_lock);
+ }
+ 
+ void brcmf_bus_cancel_reset_work(struct brcmf_bus *bus_if)
+ {
++	bool has_work;
++
+ 	mutex_lock(&bus_if->bus_reset_lock);
+ 	bus_if->removing = true;
+-	if (bus_if->drvr)
+-		cancel_work_sync(&bus_if->drvr->bus_reset);
++	has_work = !!bus_if->bus_reset.func;
+ 	mutex_unlock(&bus_if->bus_reset_lock);
++
++	if (has_work)
++		cancel_work_sync(&bus_if->bus_reset);
+ }
+ 
+ void brcmf_bus_allow_reset_work(struct brcmf_bus *bus_if)
+@@ -1200,10 +1205,10 @@ void brcmf_bus_allow_reset_work(struct brcmf_bus *bus_if)
+ 
+ static void brcmf_core_bus_reset(struct work_struct *work)
+ {
+-	struct brcmf_pub *drvr = container_of(work, struct brcmf_pub,
+-					      bus_reset);
++	struct brcmf_bus *bus_if = container_of(work, struct brcmf_bus,
++						bus_reset);
+ 
+-	brcmf_bus_reset(drvr->bus_if);
++	brcmf_bus_reset(bus_if);
+ }
+ 
+ static ssize_t bus_reset_write(struct file *file, const char __user *user_buf,
+@@ -1300,7 +1305,10 @@ static int brcmf_bus_started(struct brcmf_pub *drvr, struct cfg80211_ops *ops)
+ #endif
+ #endif /* CONFIG_INET */
+ 
+-	INIT_WORK(&drvr->bus_reset, brcmf_core_bus_reset);
++	mutex_lock(&bus_if->bus_reset_lock);
++	if (!bus_if->bus_reset.func)
++		INIT_WORK(&bus_if->bus_reset, brcmf_core_bus_reset);
++	mutex_unlock(&bus_if->bus_reset_lock);
+ 
+ 	/* populate debugfs */
+ 	brcmf_debugfs_add_entry(drvr, "revinfo", brcmf_revinfo_read);
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.h
+index 399b6810e394..20242ad3e30b 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.h
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.h
+@@ -139,8 +139,6 @@ struct brcmf_pub {
+ 	struct notifier_block inet6addr_notifier;
+ 	struct brcmf_mp_device *settings;
+ 
+-	struct work_struct bus_reset;
+-
+ 	u8 clmver[BRCMF_DCMD_SMLEN];
+ 	u8 sta_mac_idx;
+ 	const struct brcmf_fwvid_ops *vops;
 
-[Severity: Low]
-This isn't a bug, but could this be split into a series? One stable
-commit carries several independent changes:
-
-  - preserving EVENT_UNPLUG in usbnet_stop()
-  - rejecting opens in usbnet_open()
-  - dropping TX under txq.lock
-  - two early returns in intr_complete()
-  - EVENT_DEV_OPEN gating of the throttle and bh retries
-  - the FLAG_AVOID_UNLINK_URBS behavior change
-  - the usbnet_disconnect() reordering
-  - an extra kevent cancel after ->unbind()
-
-One of these may regress, for example usbnet_terminate_urbs() under
-rtnl_lock() (see below). Reverting it would also drop the clearly
-correct EVENT_UNPLUG fix, and bisection gets harder.
-
-> diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
-> index 5f39e54cca87a..6036e7973fd8c 100644
-> --- a/drivers/net/usb/usbnet.c
-> +++ b/drivers/net/usb/usbnet.c
-
-[ ... ]
-
-> @@ -553,7 +561,9 @@ static int rx_submit(struct usbnet *dev, struct urb *urb, gfp_t flags)
->  		default:
->  			netif_dbg(dev, rx_err, dev->net,
->  				  "rx submit, %d\n", retval);
-> -			queue_work(system_bh_wq, &dev->bh_work);
-> +			if (test_bit(EVENT_DEV_OPEN, &dev->flags) &&
-> +			    !usbnet_going_away(dev))
-> +				queue_work(system_bh_wq, &dev->bh_work);
-
-[Severity: Low]
-The commit message says that "rx_submit(), rx_complete(), and
-tx_complete() can schedule bh_work or arm dev->delay while the interface
-is closing or unplugging". How much does this new check cover? The
-enclosing condition in rx_submit() already requires both bits under
-rxq.lock:
-
-	if (netif_running(dev->net) &&
-	    netif_device_present(dev->net) &&
-	    test_bit(EVENT_DEV_OPEN, &dev->flags) &&
-	    ...
-	    !usbnet_going_away(dev)) {
-		switch (retval = usb_submit_urb(urb, GFP_ATOMIC)) {
-
-That leaves only the small window around usb_submit_urb().
-
-Also, rx_complete() and tx_complete() still reach defer_bh(), which
-queues bh_work with no check:
-
-	__skb_queue_tail(&dev->done, skb);
-	if (dev->done.qlen == 1)
-		queue_work(system_bh_wq, &dev->bh_work);
-
-usbnet_resume_rx() and usbnet_tx_timeout() also queue bh_work without a
-going-away or EVENT_DEV_OPEN check.
-
-Teardown correctness seems to depend on the cancel ordering in
-usbnet_stop() and usbnet_disconnect(), not on this gating. Could the
-commit message say that, so readers don't assume bh_work can no longer
-be queued once teardown starts?
-
->  			break;
->  		case 0:
->  			__usbnet_queue_skb(&dev->rxq, skb, rx_start);
-
-[ ... ]
-
-> @@ -862,7 +874,7 @@ int usbnet_stop(struct net_device *net)
->  				   info->description);
->  	}
->  
-> -	if (!(info->flags & FLAG_AVOID_UNLINK_URBS))
-> +	if (!(info->flags & FLAG_AVOID_UNLINK_URBS) || usbnet_going_away(dev))
->  		usbnet_terminate_urbs(dev);
-
-[Severity: Low]
-With this change, usbnet_stop() unlinks URBs for FLAG_AVOID_UNLINK_URBS
-drivers whenever EVENT_UNPLUG is set. usbnet_disconnect() also unlinks
-and waits for their URBs when the interface is down. EVENT_UNPLUG is set
-at the start of every usbnet_disconnect(), including rmmod and sysfs
-unbind, where the hardware is still present.
-
-The definition in include/linux/usb/usbnet.h still says:
-
-#define FLAG_AVOID_UNLINK_URBS 0x0100	/* don't unlink urbs at usbnet_stop() */
-
-Should that comment be updated? aqc111, the only in-tree user, now runs
-under a different contract.
-
-[ ... ]
-
-> @@ -1696,8 +1717,18 @@ void usbnet_disconnect(struct usb_interface *intf)
->  		   dev->driver_info->description);
->  
->  	net = dev->net;
-> -	unregister_netdev(net);
->  
-> +	rtnl_lock();
-> +	netif_device_detach(net);
-> +	if (!netif_running(net))
-> +		usbnet_terminate_urbs(dev);
-
-[Severity: High]
-Can this wait forever while holding RTNL?
-
-usbnet_terminate_urbs() ends in wait_skb_queue_empty(&dev->done). That
-loops in TASK_UNINTERRUPTIBLE, with no overall timeout, until dev->done
-is empty. Only usbnet_bh() drains dev->done, and defer_bh() queues
-bh_work only on the 0->1 transition:
-
-	if (dev->done.qlen == 1)
-		queue_work(system_bh_wq, &dev->bh_work);
-
-For aqc111 (FLAG_AVOID_UNLINK_URBS), a normal ifdown skips
-usbnet_terminate_urbs() in usbnet_stop() and leaves RX URBs in flight.
-__dev_close_many() has already cleared __LINK_STATE_START, so those URBs
-complete without being resubmitted. Consider:
-
-ifdown -> usbnet_stop()
-  RX URB completes -> defer_bh()
-    done.qlen 0->1, queue_work(bh_work)
-  cancel_work_sync(&dev->bh_work)   <- cancels it before it runs
-
-dev->done now holds an entry and no bh_work is pending. Later
-completions see qlen >= 1 and never queue bh_work again. The patch also
-gates mod_timer(&dev->delay) in rx_complete() and tx_complete() on
-EVENT_DEV_OPEN, so the timer is gone as a drain path too.
-
-Then, on unplug or unbind while the interface is still down:
-
-usbnet_disconnect()
-  rtnl_lock()
-  !netif_running(net)
-    usbnet_terminate_urbs()
-      wait_skb_queue_empty(&dev->done)   <- never empties
-
-With the interface down, nothing else seems to queue bh_work:
-usbnet_unlink_rx_urbs() and the usbnet_bh() self-requeue both need
-netif_running(), and usbnet_resume() needs EVENT_DEV_OPEN.
-
-Before this patch, those stale dev->done entries were just leaked at
-free_netdev(). Does this turn that leak into a hung hub_wq or unbind
-task holding rtnl_lock? The commit message explicitly covers
-FLAG_AVOID_UNLINK_URBS drivers that "may already be down when
-unplugged", so this case seems to be within the fix's scope.
-
-> +	unregister_netdevice(net);
-> +	rtnl_unlock();
-> +
-> +	usb_kill_urb(dev->interrupt);
-
-[Severity: Low]
-The commit message justifies moving usb_kill_urb(dev->interrupt) ahead
-of ->unbind() partly with "drivers using soft_unbind". I couldn't find
-any usbnet minidriver that sets soft_unbind; a grep of drivers/net/usb
-finds no matches. For in-tree usbnet drivers, usb_unbind_interface()
-calls usb_disable_interface() and flushes the endpoints before
-->disconnect().
-
-The note below the --- line says sierra_net does not set
-soft_unbind=1 and that this case was only tested synthetically. That
-note won't be part of the committed message, though.
-
-Since this is going to stable, could the soft_unbind case be dropped or
-marked as hypothetical? The two-interface CDC case may justify the
-reordering on its own.
-
-> +
-> +	timer_delete_sync(&dev->delay);
-> +	cancel_work_sync(&dev->bh_work);
->  	cancel_work_sync(&dev->kevent);
-
-[Severity: High]
-Is a second bh_work cancel needed after the kevent drain?
-
-usbnet_deferred_kevent() queues bh_work after an unlocked check, in both
-the EVENT_RX_HALT and EVENT_RX_MEMORY branches:
-
-		} else {
-			clear_bit(EVENT_RX_HALT, &dev->flags);
-			if (!usbnet_going_away(dev))
-				queue_work(system_bh_wq, &dev->bh_work);
-		}
-
-Suppose kevent passes the usbnet_going_away() check before
-usbnet_mark_going_away() and is preempted before queue_work():
-
-kevent worker                     usbnet_disconnect()
-usbnet_going_away() == false
-                                  usbnet_mark_going_away()
-                                  unregister_netdevice()
-                                  cancel_work_sync(&dev->bh_work)
-                                  cancel_work_sync(&dev->kevent) waits
-queue_work(bh_work)
-                                  ->unbind()
-                                  cancel_work_sync(&dev->kevent)
-                                  free_netdev(net)
-usbnet_bh_work() runs on freed dev
-
-For a running interface, usbnet_stop() makes a second pass for exactly
-this cycle ("We have cyclic dependencies"). If the interface is already
-down, usbnet_stop() ran earlier without EVENT_UNPLUG, and this sequence
-makes only one pass.
-
-On aqc111, in-flight RX URBs on a down interface can complete with
--EPIPE and call usbnet_defer_kevent(EVENT_RX_HALT). usb_clear_halt()
-succeeds on a logical unbind, and -ESHUTDOWN is also treated as success,
-so kevent can reach this branch.
-
-Would adding timer_delete_sync(&dev->delay) and
-cancel_work_sync(&dev->bh_work) after the last kevent cancel close this?
-
->  
->  	while ((urb = usb_get_from_anchor(&dev->deferred))) {
-> @@ -1706,10 +1737,13 @@ void usbnet_disconnect(struct usb_interface *intf)
->  		usb_free_urb(urb);
->  	}
->  
-> +	usbnet_purge_paused_rxq(dev);
-> +
->  	if (dev->driver_info->unbind)
->  		dev->driver_info->unbind(dev, intf);
->  
-> -	usb_kill_urb(dev->interrupt);
-> +	cancel_work_sync(&dev->kevent);
-> +
-
-[Severity: Low]
-This isn't a bug, but the commit message doesn't describe three of the
-usbnet_disconnect() changes.
-
-The first is netif_device_detach(net) before unregister_netdevice().
-It clears __LINK_STATE_PRESENT, which has these effects:
-
-  - dev_open() returns -ENODEV
-  - rx_submit() and the usbnet_bh() refill stop submitting, since both
-    check netif_device_present()
-  - usbnet_stop() and info->stop() run with the device marked absent
-
-That may account for much of the race closing the message credits to
-other hunks.
-
-The second is the new usbnet_purge_paused_rxq() call. The third is this
-second cancel_work_sync(&dev->kevent) after ->unbind().
-
-The third looks like a no-op. kevent is only scheduled from
-usbnet_defer_kevent(), which is gated on !usbnet_going_away(), and no
-minidriver touches dev->kevent directly.
-
-Could the message explain which of these are required, so stable
-backporters can tell?
-
->  	usb_free_urb(dev->interrupt);
->  	kfree(dev->padding_pkt);
->
-
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218015742.2804569-1-shunsheng1218%40gmail.com
+2.43.0
+
