@@ -1,89 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934441;
-	b=ZhKeGOPi6656sFiD24umBsPPQmuDqi4IHVzSAmcKyZlM7e7CubDyl2MHzjO429pxKYAg
-	 0it+BbGAXAeOjzj4sWhWGU5mPzuuuUtXx3AREFlzJpv0bGMJS7gkwkn31n/9JLJ6LxYgn
-	 +Jqc90sVXY+KCimm0btwPiTVZQVgeu2gOLbYHeBNPiC/ZNS2CG7eawejvIEODB+yS3NDT
-	 21mqv5h6EqPju2VIUv0DmIOeEjrajkcREBqU/pbcnBD72wp+veRcfzirGAB7F/qVxEhoD
-	 ZccTZsD5qrrXVpsTsm4V0ZpptxSC8DKdVsmFyLZWpcoGcoEfcTDZbV5b4zjCqVxMDnQ==
+	t=1797934606;
+	b=QQecRBP7AZKmtXDZX46eheDlx2WiJt6FczNcXJ3O0LdKDg2KYIAH2p2l42YZsjoKSkTm
+	 zAKk9LQdL1SWFwSuJu6/KglUTxceJcCFrlZ/4lArc7Vr4lpyZcVvR8x4gMmpYeGXZMyG1
+	 FFIuhIzOtvmn0aR3cn54PQH3KpKDlWD8c2Ce8pbKWlOUhxUhehNs+px7pWv0Kwc1oltiu
+	 197MP7pmhtJvvHQPrCFszqgOGxv9LPNUzoN0bfgXFkrNh5gBgjClH1NjNz22mObqgxI8n
+	 dYwNWCTF4uanzdHL8CUfdc3mypxR31ww9rJHtSEBbWFigNVtZcsWj+zcoY4lJvIGAqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934441;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zqakZeVHMxfYj6/mhD4R/E5WkXSO3U4EPDPjF7GPNmA=;
-	b=H426xLAySrLV6pHIU8QyVePAxbmqmQ+GA3MiP7kBHOAV6mrWJ4Z4+KlD0F/e/Ow/lI1I
-	 AphxM7ejnRgPZ132FYKUOWcp5mWlbzOmfhFCnvgtXw9PX+p33cS9ZMvEyFHty3pIK0NiU
-	 6edSbavOGuLfSxvCrd9pPdmR1XNRTp5O733M86lzEdd+cRyYOpQx4Q/dcAPIc18dobD0S
-	 aKOsVno3Bz77/84PxZLGtOUmHjJqy4X7YFhf/rCEX5Y3Hu+j7NU9dDfAivZ0lJHVirw6p
-	 rCR3L5wnEJEO8j5LaaB5s4v7x8EeL9C4yILH9vt2eRmnn7p5fqZ4erYwaA7yxPnmDnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934606;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=DjBT3jZypcQSC9abWCCbFmye4Xyy7nAyDr+Pjquc0Qw=;
+	b=Jp/+TVnPk15ut18DjSLCv+Qble6hmVHWWsmUY/29FTG/uW3ZskjwiCCCz50pR/cY285v
+	 LvunxzLBBnEuYsjC7YbVVk60JsZ++7XygxUlQnfsOXvg5OaGR95sv5n6EgDAFKVFaHMYT
+	 x4dCKzx/nrf9SnwGcpKLmO1ZRIU+og/B+htTKDXDHz/bQgDqZVI0XvIOP+vleaXdmKKin
+	 Wtr84e+LDobuHmM1440kC7pSy0XmOdj2eiYD1koBMj+vcEUCidA7owU4a/o6I0aAT/Je0
+	 TwjoicV8c3RVqnzCF3/yerKKMWw7LQQnYgcrzyvdTtokaZEExb/M2PWrKnWfSM1fYYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DLHoASeQ;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qned5AWT;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5757F606A334
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:14:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5757F606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 167A0606A31A;
+	Tue, 22 Dec 2026 10:16:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 167A0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DLHoASeQ
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so6490265e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:14:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797934440; x=1798539240; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zqakZeVHMxfYj6/mhD4R/E5WkXSO3U4EPDPjF7GPNmA=;
-        b=DLHoASeQcTeEa5mjjQrn8sooFvT2QHJyQQDT5r3ro0afLi0cwc1AsMVpxOvjoOYtZA
-         L36vOjEiiD7DgOIBTqWfevRovcCmvaU44HTvSKIjPFBygBvUnBASZjfedrCH52wHXh3v
-         305ZGt713m1ZxVnhBsOVjTQ9ObIQx3AZT2YdeqZDN4AEG9OFP1mVnYCpe+hJcLz8HlK7
-         2VSYG8RXxzoFn21GauqXOX6AOKQ4D+leoI64uggqM/kqpBUN5z/I3o3uFBF3btWKFso/
-         QfqLZEyTnkSvYl/EO+QRMF+GZHqB3GyBZNWA1IgZRBr1MO2NPHIy9k6kpgRhVTZfiDno
-         Gq0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797934440; x=1798539240;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zqakZeVHMxfYj6/mhD4R/E5WkXSO3U4EPDPjF7GPNmA=;
-        b=ZTw92tzYn+2sfHwZcQKhLfiNoK3ADdc9KsLp8EiOCffLNaymPEM0HDR6owhqYVUJqI
-         bPmzv3dkKn60FQv3A6K02nkH9nPJJwYM0BtJAMSFcidYmkonVLl+DJtrK9E1BkzmD15A
-         j5AD5jhcCwkHXvx1IzfQvhrAvSH0WhwXCdBrZFjl8yWGKlYcutoB/ZdVFSTSTab+DiXI
-         YeSPXoasjM4h5Yb/+iFaKYs4y50a8STElbDxkgYW2RAhMG/nOaEpf3OO0a0ytUg61Xbl
-         EF1ah/8nQbF4Xl5E+gQGE/Tqbt24/FGlLFBM8QQsWOdHtXz1gM/Ycaz81CJ6DJFx8Ivf
-         YXjQ==
-X-Forwarded-Encrypted: i=1; AL+hErHkKiYyo7ovLDKtAbAoEkKIenb6sk8GftI78IvzpULU3vGUFp7AQ4ULNEJE9DAnoLv0Z+paydA3pQP1dpw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGi0A2aZGONOQiBjGDn4OJYZ2yRPagjWRExYZZAdrDrlqfr9F6a
-	fHsFk+bESuA287UoIsPMqye6zpfeeBTUzoR4PaVMltiWjS4VlbEyUjyew16SxacSALc=
-X-Gm-Gg: AZFdTZdGq2IHzsOeUYywdfoUZ5E5xX+NN9IA6oeAJ7d5/ZtgpfEC3fbXdq4PEtOYanb
-	Z67Fumf8Z878ZDofX6Hmu9zd7NcwvQa9nZ0HKMtOhM6aOrdj9oDPm2e0wTY+j4bs10AeqvoSgZ2
-	WzUAEmNNA0fRsVF2cjKoypuoNnwMyFdc/JZk4EHEyRNREtmr0h5gcFhe/CRHgpxawilyLUDq+1c
-	B66lhknhGl69y3FIaZuNM3prNWGit42cz6be/+mjN9mrbgf/hwRh5kpVVjtR+dbUs+/r5FpsDYy
-	yH9zFsFQmEL9UPeYa+x11+gg2zLoFkF9UjssoCgD+YRGCrTEfw45UySvuM2YuRep5/Uv2XfchcD
-	RMsL4wLEbSqH4N/08al1oIlgVKKrv9jD64a3sLRClfTytj4ScHyVhNyXo3Qm7auNKykR0up4TOg
-	iAmJCvL7hBiD2t0IwKP8R3C3HWVeI3dDTmAL14d3knwT1SRjuT9IyqWG+yzgkDjZnPUJa2F/U5p
-	o+idzjw+mirXBbI/l2SF6sWErwdQokbBb4Bc9thOxTksfasBPOeXK2jNd7+K2aGLQwtt+23GS0o
-	jW1vytCndTFvKw8iY8HhQAKgnd2pYyRAE8NcQiAc+EObgJlNyO4SB2fMLjDkB7gE9CugOs0Z0VD
-	w3y2ICItNUKnihS19FOytRjVFspJudFW6
-X-Received: by 2002:a05:600c:a0a:b0:4bd:a2c5:1baa with SMTP id 5b1f17b1804b1-4bdcf8abc58mr27820355e9.14.1797934439618;
-        Tue, 22 Dec 2026 02:13:59 -0800 (PST)
-Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101cc59sm249958205e9.4.2026.12.22.02.13.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 02:13:59 -0800 (PST)
-Message-ID: <f87d7267-8bcd-409f-aba2-53ecbb8355df@suse.com>
-Date: Tue, 22 Dec 2026 11:13:58 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qned5AWT
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 877274E41A86;
+	Tue, 22 Dec 2026 10:16:44 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 5B992602E5;
+	Tue, 22 Dec 2026 10:16:44 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1A2D7103C1B77;
+	Tue, 22 Dec 2026 11:16:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797934603; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=DjBT3jZypcQSC9abWCCbFmye4Xyy7nAyDr+Pjquc0Qw=;
+	b=qned5AWTY3/lLmPUYwgnAVdS5vNhDE5q3jhDFrMFLxcEA4bT4VOr/KEXk6PRDABVBVjnRI
+	HBWcjqJssTln7lSyI/79HcTPGK+4Wyx0Ae096Nzi3QYGilBBlmdTs+APlzMbtjPY9JltKl
+	ugu6F+RZ/F/nQWWM8yHgSrD/PJtMMhZiI+dTfo+QRqH1iyV9TmoKjD3i/TVQ50iJZbvy5a
+	QsdlqVYT3HuK95cU0F5iWeDNkhic7UwaXGynWm767NO5OZZIf7qkqK6WpEetBU0WXuJlJW
+	mdzbo5Qg6PDEC3f5df8hQUpre5wN8+huKfm6b9Kzx1kxY4IKk9fmEsBNLZUhQg==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Fang Xieyan <fangxy@xiaopeng.com>
+Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
+ <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
+  linux-kernel@vger.kernel.org,  stable@vger.kernel.org,  Liu Chao
+ <liuc63@xiaopeng.com>
+Subject: Re: [PATCH 1/2] mtd: rawnand: nuvoton: reject invalid BCH error counts
+In-Reply-To: <20261222100116.76262-2-fangxy@xiaopeng.com> (Fang Xieyan's
+	message of "Tue, 22 Dec 2026 18:01:15 +0800")
+References: <20261222100116.76262-1-fangxy@xiaopeng.com>
+	<20261222100116.76262-2-fangxy@xiaopeng.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Tue, 22 Dec 2026 11:16:39 +0100
+Message-ID: <87ld5h8vso.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,105 +74,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] rust: put C helper exports in a dedicated namespace
-To: peder.bergan@gmail.com
-Cc: Miguel Ojeda <ojeda@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
- Nicolas Schier <nsc@kernel.org>, Boqun Feng <boqun@kernel.org>,
- Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
- Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
- Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- Luis Chamberlain <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>,
- Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>,
- rust-for-linux@vger.kernel.org, linux-kbuild@vger.kernel.org,
- linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
- Wedson Almeida Filho <wedsonaf@gmail.com>,
- Giuliano Procida <gprocida@google.com>
-References: <20261123-rust-helper-namespace-v3-1-b83e2923324b@gmail.com>
-Content-Language: en-US
-From: Petr Pavlu <petr.pavlu@suse.com>
-In-Reply-To: <20261123-rust-helper-namespace-v3-1-b83e2923324b@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 11/23/26 11:46 AM, Peder Bergan via B4 Relay wrote:
-> From: Peder Bergan <peder.bergan@gmail.com>
-> 
-> The rust_helper_ prefix marks these C wrappers as Rust implementation
-> details. Export them in RUST_HELPERS so modpost can detect accidental
-> dependencies at build time.
-> 
-> Rust generics and inlining can introduce calls through ordinary Rust
-> abstractions. Have Kbuild mark modular Rust objects when the helpers
-> are out of line. The marker survives composite module linking and is
-> discarded at the final link.
-> 
-> When an eligible module uses an export from RUST_HELPERS provided by
-> vmlinux, have modpost generate the import unless the module already
-> declares it. This covers mixed-language modules such as kasan_test,
-> whose module metadata comes from C.
-> 
-> Suggested-by: Wedson Almeida Filho <wedsonaf@gmail.com>
-> Suggested-by: Miguel Ojeda <ojeda@kernel.org>
-> Link: https://github.com/Rust-for-Linux/linux/issues/216
-> Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
-> ---
-> This patch applies on top of Giuliano Procida's v5 series converting
-> the Rust exports to assembly.
-> https://lore.kernel.org/rust-for-linux/20261112121512.1670347-1-gprocida@google.com/
-> 
-> In a strict x86-64 build with DWARF-based module versioning, I
-> verified that modpost generated the import for modular KASAN and the
-> Rust samples that reference helpers. I also confirmed that modpost
-> rejects an external C-only module that uses a helper without
-> importing RUST_HELPERS.
-> 
-> OpenAI Codex assisted with coding, the commit message and build validation.
-> ---
-> [...]
-> diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
-> index 75374c64b8cc7..209a33e9ec8f9 100644
-> --- a/scripts/mod/modpost.c
-> +++ b/scripts/mod/modpost.c
-> @@ -29,6 +29,7 @@
->  #include "../../include/linux/license.h"
->  
->  #define MODULE_NS_PREFIX "module:"
-> +#define RUST_HELPERS_NAMESPACE "RUST_HELPERS"
->  
->  static bool module_enabled;
->  /* Are we using CONFIG_MODVERSIONS? */
-> @@ -534,6 +535,8 @@ static int parse_elf(struct elf_info *info, const char *filename)
->  		} else if (!strcmp(secname, ".no_trim_symbol")) {
->  			info->no_trim_symbol = (void *)hdr + sechdrs[i].sh_offset;
->  			info->no_trim_symbol_len = sechdrs[i].sh_size;
-> +		} else if (!strcmp(secname, ".discard.rust_helpers")) {
-> +			info->has_rust_object = true;
->  		}
->  
->  		if (sechdrs[i].sh_type == SHT_SYMTAB) {
+On 22/12/2026 at 18:01:15 +08, Fang Xieyan <fangxy@xiaopeng.com> wrote:
 
-Automatically adding an import of RUST_HELPERS seems to go somewhat
-against the current model, in which all namespace dependencies must be
-recorded explicitly using MODULE_IMPORT_NS() and these declarations can
-be updated using `make nsdeps`. The approach implemented in v1 matched
-this model better and I'm not sure RUST_HELPERS deserves special
-handling.
+> ma35_nfi_ecc_check() takes the error count from the controller status
+> register, masks it with ECC_ERR_CNT_MASK (GENMASK(4, 0), so it reaches
+> 31) and passes it to ma35_nfi_correct() unchecked:
+>
+> 	cnt =3D (status >> 2) & ECC_ERR_CNT_MASK;
+> 	ma35_nfi_correct(chip, j * 4 + i, cnt, addr);
+> 	maxbitflips =3D max_t(u32, maxbitflips, cnt);
+> 	mtd->ecc_stats.corrected +=3D cnt;
+>
+> ma35_nfi_correct() fills temp_data[] and temp_addr[], 24 entries each,
+> from that count and then walks err_cnt of them, so a count above 24
+> reads both arrays past the end and uses uninitialized stack words as
+> correction offsets and values; the count is also recorded as corrected
+> bitflips, although the driver only supports BCH strengths of 8, 12 and
+> 24.
 
-If having modpost import RUST_HELPERS automatically is still preferred,
-I wonder whether adding a .discard.rust_helpers section to all Rust
-objects and having the tool detect it is necessary. modpost already sees
-the rust_helper_* functions and that they belong to the RUST_HELPERS
-namespace. That is enough to automatically add its import.
+That's hardware. Unless we have proof that the hardware is buggy, there
+is no reason to do that. The controller can only be configured to
+correct up to 24 bitflips, so it won't return a bigger number. We need 5
+bits to store this value, that's why we read 5 bits.
 
-I realize it is meant to detect if a C object accidentally calls one of
-these helpers. Is that of practical concern? If so, should the logic
-also somehow distinguish C and Rust objects in mixed-source modules?
+This is an LLM hallucinating because it does not understand the physical
+world.
 
--- 
 Thanks,
-Petr
+Miqu=C3=A8l
