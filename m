@@ -1,68 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797979735;
-	b=jHK+9lcpABFJ0V0qp5IOHI4Skdan7/yA0ehZ4HaCzn26TuaCMVJmt9R1DExpHoO7QDV0
-	 MWCzez56rq1MH7Ic3jMUgwLNTPRlo0azXjFIbM+3EFZPr8vpAVLgkcF5pqg6UiaWPBPcH
-	 aD08cMiwcy+CIFq80ktBE0YAMTX2Pw8kGPFqRaxWV6VMU50/YjIBjtqUB/Iu8gJJFLELW
-	 Pld4vP8YpAWNubqIdvqOXbJVPn/s8/2ZPB+ouGSrlSztAdaCQuOZbFbQNQd6t89p0NT7s
-	 HHCbJKNIE1emIvwQeh6DAme3oU49a0fNNILFxQYpgbyxWlUS2qva3Mv+SdqNnlCCnuQ==
+	t=1797979763;
+	b=mY8qV3OWM8yHJ1B+lCqkRmgEokiVqpj+TCsr6alA8aEbxMIjKlk5ZJcfzpcuAMA+nxPk
+	 9mIxDZ8gVuVir8EmgUbvOwEyIzFT/AF/fZameHftCM9a2nmGkC9LA75iXTLETZzRe/lpd
+	 Ppo/4sWVZ2pZWnVhcS7TmvLadHSXJ4Tyw6PKCNTyp7gL5H5f3dlH0YCCQRMW2C9ahSIkn
+	 xoT/wPBlOItX+xR3cXadsc+IMikTvc6V3ZT6Hq5jhHlpeRekmtTTmnhySL+DJC/pnPyn1
+	 KKKvj48t6aa3iAvTO0bnYQTvPhdhKuzfLNdY2M/gw1aSdJwNhmBFGMihNOpct5Ic7+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797979735;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sNheWVQB8k+91ZCP6gyr8ne1pXSKyLR1colDcOfqJPI=;
-	b=Cib6KDhnxGCqg2Pkz5dVnlwem7A3dbz9PdrL4WEStxNChSeqJqz4XLzXG/yQEuGkijES
-	 JyUb7i/2C8mwNSHRrnGVYNwPXMsMxE192gYXkxxpUJHd8ZqquD9GlVMTrUWFAlfLyCWsP
-	 yxrcFEnNiVZw+c3N2oQYFZzFWAZ8+yaAqyXJixUML3GVgYm2/rZvHit28TYyHfpzK8cjY
-	 a/22j4H+YRnFEhjao3RmzYXW7u38XpeFyspCXQULWcRlEEObYAvpFDPBqwJvl18jRihAi
-	 Z/mKPL8JODbRbaxLV5In8EhVt1cWCmsGYyZcqjC867LHlTYHC35M2H/zNqTfZsdbBmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797979763;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=rWkHCVz450qFon90xeWOButCUNpWM2ErR+/Hv//FbD8=;
+	b=4RwLQp9Jk1fKBOPQhatTP7XgH8H5Hzxp453dtg6CzVw+Alu+pG/QpfKbkhyXXZFswV3B
+	 yjHHqj8aIdZ6twdt3uGMNLejU6SN9YlyG947k1tYcV9omerpRGtu4M4EcZiN3TXaIGkwA
+	 wFRPbGcTGcHa0dZC91Svnlw/OYsmsVSiTC4JAUdm7i5xxaK/n0+YR882RUPobCoKIOQxb
+	 8evVwms2DpME5UqrMdVjaH22G5gM6dDqRrquxX1jDMK/PJV9+3ON3bEjO+99qNew/dthv
+	 KRt13olm45+MAgRHmlyc0Q8NxQL0m3RFDBlvbdRgCS1Jh4Ro8/y0PsI53N4CRMyCyEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wgPJ8Anp;
-	arc=none smtp.remote-ip=91.218.175.34
-Received: from mta0.migadu.com (out-34.mta0.migadu.com [91.218.175.34])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=cd37xgCD;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36CF6606A33F
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:48:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36CF6606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B3FC606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:49:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B3FC606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wgPJ8Anp
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=mVT7HHUTOqr7jAA+mPuIO2diRnTmD/OeIAkbPKZV2x8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797979732; v=1; x=1798584532;
- b=wgPJ8AnpibycQFzUA20rd+Zn+lMt9VGtgM2qsWbZhufQvPOr4XpD1n5NX+vxiSWVHVfkckdF
- QNllN/DWNRoHKWelqvH+I/lzmyUjh7Ukdh4zwnj/zKFaTaXcuwv6wQwjC0wx8TGdtynI3RsWtN/
- N6JHq1oIpchonsDAeUfZmKTQ=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d33e4b7ce526fca2;
-	Tue, 22 Dec 2026 22:48:51 +0000
-X-Mizu-Trace-ID: d33e4b7ce526fca2
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 22 Dec 2026 14:48:47 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Tejun Heo <tj@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, 
-	Zhan Xusheng <zhanxusheng1024@gmail.com>, Michal Hocko <mhocko@suse.com>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>
-Subject: Re: [PATCH 11/13] mm/memcontrol: Walk processes with css_proc_iter
- in OOM scans
-Message-ID: <ayr91X8RtKhnmYcW@linux.dev>
-References: <20261215205342.1042564-1-tj@kernel.org>
- <20261215205342.1042564-12-tj@kernel.org>
- <ayWr04dDn-If5FWL@linux.dev>
- <fe1a839c7f05f52a9112cf6a85d3376f@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=cd37xgCD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=rWkH
+	CVz450qFon90xeWOButCUNpWM2ErR+/Hv//FbD8=; b=cd37xgCDaY/if0Q4waZL
+	yHWq7MVMFNw4p5BJdi3j8GYAKI/NGgzLkAvxw4K0cfQcI64HiszRD/jGVi90qDtm
+	DugdIwo7TAPOgNIXDaFeIAzt+W2PA9mWOke/3Oo7kpY6zEvFMECGpyQleI2MjpnE
+	FWZeoEHq7CQqaD1B2SfDF/5RupyyPcJzZY5UTuUady36adz5rHqugNFrNfAG6tpV
+	N6Zpc4wM2vJeUfP3CZcDFIkeHhJVXVS/J2LsfO5ZZKr33GQIwK1qxe+O6akxqzJk
+	hIhg+I90szZqfAaTPWdSNQSE3QuwAoBQxlWeyXXaLA90ur1mKJRtNXStwB5zPqky
+	7g==
+Received: (qmail 2223354 invoked from network); 22 Dec 2026 23:49:20 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 22 Dec 2026 23:49:20 +0100
+X-UD-Smtp-Session: l3s3148p1@MmzzyEBjSJgujnvT
+Date: Tue, 22 Dec 2026 23:49:20 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Biju Das <biju.das.au@gmail.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
+Subject: Re: [PATCH v7 2/3] mmc: renesas_sdhi: Make tmpport2 register
+ configurable per SoC
+Message-ID: <ayr-cCYZjDtypWcI@shikoro>
+References: <20261217-sdhi_hs400-v7-0-16833f932065@bp.renesas.com>
+ <20261217-sdhi_hs400-v7-2-16833f932065@bp.renesas.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,23 +66,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="3QNqWW3NawWRXKhA"
+Content-Disposition: inline
+In-Reply-To: <20261217-sdhi_hs400-v7-2-16833f932065@bp.renesas.com>
+
+--3QNqWW3NawWRXKhA
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <fe1a839c7f05f52a9112cf6a85d3376f@kernel.org>
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 22, 2026 at 10:50:43AM -1000, Tejun Heo wrote:
-> Hello, Shakeel.
-> 
-> On Fri, Dec 18, 2026 at 01:59:31PM -0800, Shakeel Butt wrote:
-> > > -	memcg = mem_cgroup_from_task(victim);
-> > > +	/* @victim's own cgroup is not its process's if it's an exited leader */
-> > > +	memcg = mem_cgroup_from_css(signal_css_set(victim->signal)->subsys[memory_cgrp_id]);
-> >
-> > Any reason we are not changing mem_cgroup_from_task() to do this?
-> 
-> The charge paths use mem_cgroup_from_task() too. On cgroup1, the threads of a
-> process can be in different memcgs and each is charged to its own, which
-> going through the process's css_set would change.
+On Thu, Dec 17, 2026 at 06:39:37PM +0000, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
+>=20
+> RZ/G3L and R-Car both use SH_MOBILE_SDHI_SCC_TMPPORT2 but interpret
+> its bitfields differently. R-Car uses BIT(4) (HS400OSEL) to control
+> HS400 data output timing, while RZ/G3L uses the lower 16 bits for tuning
+> delay and does not require the OSEL bit.
+>=20
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 
-Oh yeah, I keep forgetting about v1. (one more reason to push for v1
-deprecation).
+Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+
+So, my only review comment is in this patch a slight part missing in
+this commit description which I described in my review. I think that
+maybe Ulf can add it while applying?
+
+
+--3QNqWW3NawWRXKhA
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsq/nAACgkQFA3kzBSg
+KbaSjxAAriHEjKtWvwfSr2P1H9zWbrjqGz+/IYhY2L7Gnl8jm2tOhGbzukciQ/k+
+cyTFD0w2stMUmdU1E+AP4GKGjQ8ZElL647boIkZanccVlw33WZ3ODjyY6udRhusT
+yuM0UXiRWbOCdt0mqoK3uFQthAczSplubh6S17LtBJUyt1xTGMXdzSGplvf/3zbt
+O20a+ZecF5FWlHBMTwKuHg5DAftRzTziQ7DQQ1SSu5IOKg8HddKkpsAWNJ7rARIy
+gfgFJpQpQnq5k/AseudrqYcfep4PFeMXSoL3+FXgi4lm5eZUVAXqk11GMdXnYJ/m
+iUTFyST3WX+7lfQAbQmcOYBUaoU+8b7J0Vl9nP0I8xqviTkFc2V5JXn0FeKUEKR7
+FXK3AGMt4lMxBwuaxPnWfXgU124mcaHHe6CRVbg3jC2BFmdakSBfO8yCT/zUhF1m
+Nh6+NUBJW8Oo5JDvf0U7H5REq9HP/GH5vsU8n0QyTKtBCp0sM0GQxc851JF0PJLn
+mVhtwDUDsxJGXVA/UtFzjxufArk4dg4sVzTFV4Rn9zgzHbfRwnd8CyrcfgfGBpgU
+bifW0jdpA8k/xyYt5X5/mBCNvhmEPVPIlZBMeNDabiLgz8G3hJ3YEqdrhWPPrtyB
+BRjg776mH9adXY6I5fR2hAGW3yXPHEFo77GcOc33RiGzqbFcvNk=
+=QDnP
+-----END PGP SIGNATURE-----
+
+--3QNqWW3NawWRXKhA--
