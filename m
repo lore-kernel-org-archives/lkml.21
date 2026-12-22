@@ -1,57 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797908149;
-	b=lK8D7dyWBoslKbZgyJ24HMGXv/0X0o/cnmPY2HsMXoqUk9lkQEOVClDLh2bw8RQupII9
-	 EF8rteEqQu2dPYFh/3Iz5VHUd+ieSubjcTdZ1WyPCUcdRNR2cFLpAunoPwpZPaczhdPRU
-	 SesUozrp9Jpl1QcihqvEZp8j0kit6g4lVcHb4kbXZBtEWdT5q/M/rS8DPNCQewxyXeaqo
-	 Lydr/XyduIVM2jFqOjM8TpJ6apOj26J5a9lJKZUV8JMw1StQyxf8C/VGsN0iBY1XWVslA
-	 oXbgPV1rBy06CKtXsEMLIiSQp3xPt5DrY9RIT9VuPC0ljcG+EeFd7N2drp9Td0wPUqg==
+	t=1797908256;
+	b=H4qu3ttVLFN1nWJAFHa6a+8eTiZlqNSrb/wTVeKzOj8PcwQvmpwa3LeiabiAiWnr9aD2
+	 bYgGC0p3SnqRsC83qo9itMbMn3LM0rbz+2YQxUV4pQU/3u4ebCvpQgoGTVnl+EvzIB5+M
+	 dStj6ES4VnOT8S+KroLH+9cY+gVwqAYfMgDha0cjmWJtVBWm8rrv24PU8shUbQ+0y4sGO
+	 LKTtpTBTRRzh7tIJcuuAD7mW5iTW3ZO7sTlXn1KULmmR/2F3ZmcL4X/2dlxyFsmwb81Md
+	 FMeIJuEuvTdcFiY5Jy+1KfVkmHEe3O2PgI6yOBFdw7M/pFL/ODkNrBJ/qEpFD6BWHUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797908149;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=8hGAgfoXs+Dm+nRVewXOzINuJRpNhtFkFGhb4XnA/2A=;
-	b=C1Bgo8wt9G7TO3za86s7tND67F2Ajkbz2q8SCUgordrYbZ3rk9DSDPxe7ubYKtOx407M
-	 vX+VcCt1spJomwtnmuikpBhkj4BwuH1JmLKCwg0ZAZvAKsRKwJUfYPnDi8eRP6/PyR3wk
-	 dZvvm5QZ5gpSyIBkNYzIaWiOhhivO1N+W3gKr3sdqme1kMb0opHUo0oqqvUEGv5qElxLb
-	 m5T32ZLAK0R+DoINCdCB5YUGHlcz/ATmo+nk0qoVhq3/HboIhqkjB2KVTAkJABjzmvbSj
-	 BQmrlFUzbFaNw7nhlpj6dDVAcC1uLAp6JwDLEh8xRugdOcU45MS7OT4odDfbcfp8IAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797908256;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=7rgdefqBk3osbUz1JoERrohVfJDZA+1AScmgtkqr1h8=;
+	b=HnO90Pqr9lDI7pBXJlsDPhUTQgL2bFbShyF2jT0Bzwj3AW9mSfdnwOyfdgLitYscanjs
+	 aSfkbuyfB1HYLWAI3babnCTtPlAcHko3J5uttbtzsPiEE8a97ReAqEDhL+bTIY6SPCnXe
+	 kWQmoch2Lv6SwZzWzl0ydWVAsdC23x6vwqJA82vJpqJBNlLbXWQgMZ961nEfRNszEDAfp
+	 E/Bovw0jnlZZq4/bkd70uj4ZNGyvJYY0eAv8iAnENzf3JQlClAye+bFKsA+UUmU8visDN
+	 bIXJC4DHIUDsgqF9TzYzAghzHX1kuL0raKUBFa7MNpDJsqPM+wi7n8ktoODIoSKB3QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDdGqNhH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=otcaix.iscas.ac.cn;
+	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.25
+Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85887606A31A;
-	Tue, 22 Dec 2026 02:55:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDdGqNhH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 784291F000D9;
-	Tue, 22 Dec 2026 02:55:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797908149;
-	bh=8hGAgfoXs+Dm+nRVewXOzINuJRpNhtFkFGhb4XnA/2A=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kDdGqNhHU30FEtuIE6vQ7jcdCC5LmkiOEGlcfRJMTGEbW+VOcz+ymn9DEj2s6ozZx
-	 tiHViUcJUxmDk3uqLtlBcfcCVozl/856SAdKGkgc2lCIJErog2xDDL3Uai6ofzfApy
-	 S5YYbD56FHlYgLseruCfTXw4LsIMMHACxuin+iGr1TqTKBi4qm790pOPPtyXjOpy2f
-	 nxmLiEQMXLXiKjg4RLmd3DuYHNWGuCZTNPotowk8xLX7lv0JOteffcUA43kXXhxkGI
-	 ltBCoqwhzfAzAlC2xlGZwtyw6F+dYtXgnyG/4Q0ydoWSxHq1+K9znTMOuoVnvOuKI9
-	 5Zp5Oe0kHyaSA==
-Subject:
- Re: [PATCH net] net: ax88796c: validate the packet length from the RX header
-From: netdev-bot+sashiko@kernel.org
-To: guozh23@xiaopeng.com
-Cc: l.stelmach@samsung.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Tue, 22 Dec 2026 02:55:47 +0000
-Message-ID: <179790814795.3133.5017321889003442342@kernel.org>
-In-Reply-To: <20261218022406.136649-1-guozh23@xiaopeng.com>
-References: <20261218022406.136649-1-guozh23@xiaopeng.com>
-X-sashiko-severity: Medium
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD594606A334
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:57:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD594606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-05 (Coremail) with SMTP id zQCowADXN0EZ5ylr3nmSAA--.12527S4;
+	Tue, 22 Dec 2026 10:57:31 +0800 (CST)
+From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+To: Andreas Gruenbacher <agruenba@redhat.com>
+Cc: gfs2@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] gfs2: use clear_and_wake_up_bit() in gfs2_clear_glop_pending()
+Date: Tue, 22 Dec 2026 02:54:20 +0000
+Message-ID: <179790806011.1290947.11915082894303818708@otcaix.iscas.ac.cn>
+In-Reply-To: <sashiko-outbox-280949@kernel.org>
+References: <179782946959.3834726.6501716882243598480@otcaix.iscas.ac.cn> <sashiko-outbox-280949@kernel.org>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -63,80 +52,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-CM-TRANSID:zQCowADXN0EZ5ylr3nmSAA--.12527S4
+X-Coremail-Antispam: 1UD129KBjvJXoW7Xw1UJryxKF18Wr1UXFy5Arb_yoW8JF15p3
+	yxKF1Fgrs8J3srZay8Gr4xWw1UGwn5Kw4kC395C3ZrJr45JrWxt3WfKr4qkw45JFZxWFWj
+	va1DJwsxZayUXFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPjb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_JFI_Gr1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280aVCY
+	1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2
+	xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2
+	jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE14
+	v_Gr1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AK
+	xVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1Y6r17MIIYrx
+	kI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v2
+	6r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8Jw
+	CI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxU4UUUUUUU
+	U
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+gfs2_clear_glop_pending() calls clear_bit_unlock() followed immediately
+by wake_up_bit() without a full memory barrier between clearing
+GIF_GLOP_PENDING and checking the waitqueue. On weakly ordered
+architectures, the waitqueue_active() load inside wake_up_bit() can
+reorder before the bit clear and cause a missed wakeup.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Use clear_and_wake_up_bit() instead of open-coding the barrier and
+wake_up_bit() sequence.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Found by static analysis and manual code review. Not triggered at
+runtime and not tested on a GFS2 cluster.
 
-- [Medium] In drivers/net/ethernet/asix/ax88796c_main.c,
-  ax88796c_rx_fixup() gets a new drop path for frames whose header…
+Fixes: 4fd1a5795214 ("gfs2: Get rid of flush_delayed_work in gfs2_evict_inode")
+Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+---
+Changes in v2:
+- Use clear_and_wake_up_bit() instead of smp_mb__after_atomic().
+- Add Fixes tag and use full author name Yang Wang.
 
---
+diff --git a/fs/gfs2/glops.c b/fs/gfs2/glops.c
+index 2597e1cf2..d2f680eb1 100644
+--- a/fs/gfs2/glops.c
++++ b/fs/gfs2/glops.c
+@@ -273,8 +273,7 @@ static void gfs2_clear_glop_pending(struct gfs2_inode *ip)
+ 	if (!ip)
+ 		return;
+ 
+-	clear_bit_unlock(GIF_GLOP_PENDING, &ip->i_flags);
+-	wake_up_bit(&ip->i_flags, GIF_GLOP_PENDING);
++	clear_and_wake_up_bit(GIF_GLOP_PENDING, &ip->i_flags);
+ }
+ 
+ /**
 
-net: ax88796c: validate the packet length from the RX header
-
-This commit adds a check in ax88796c_rx_fixup() that drops a frame when
-the packet length in the RX header doesn't fit into the received skb.
-This keeps print_hex_dump(), skb_pull() and pskb_trim() inside the
-buffer.
-
-> diff --git a/drivers/net/ethernet/asix/ax88796c_main.c b/drivers/net/ethernet/asix/ax88796c_main.c
-> index 11e8996b33d77..5f7c1902152a9 100644
-> --- a/drivers/net/ethernet/asix/ax88796c_main.c
-> +++ b/drivers/net/ethernet/asix/ax88796c_main.c
-> @@ -469,6 +469,14 @@ ax88796c_rx_fixup(struct ax88796c_device *ax_local, struct sk_buff *rx_skb)
->  	}
->  
->  	len = rxhdr->flags_len & RX_HDR1_PKT_LEN;
-> +	if (unlikely(len + sizeof(*rxhdr) > rx_skb->len)) {
-> +		netif_err(ax_local, rx_err, ndev,
-> +			  "Invalid packet length %d\n", len);
-> +		this_cpu_inc(ax_local->stats->rx_frame_errors);
-                                                 ^^^^
-
-[Severity: Medium]
-Should this drop be counted as rx_length_errors rather than
-rx_frame_errors?
-
-The uAPI kernel-doc for struct rtnl_link_stats64 in
-include/uapi/linux/if_link.h defines the two counters differently:
-
-  @rx_length_errors: Number of packets dropped due to invalid length.
-  ...
-  @rx_frame_errors: Receiver frame alignment errors.
-
-ax88796c_get_stats64() copies the per-CPU counter straight into the
-alignment error field:
-
-	stats->rx_frame_errors = rx_frame_errors;
-	stats->rx_crc_errors = rx_crc_errors;
-
-As a result, ip -s -s link would list these invalid length drops as
-frame errors, and its length column would stay at 0.
-
-struct ax88796c_pcpu_stats in ax88796c_main.h has no rx_length_errors
-field, so the fix would need to add one, increment it here, and set
-stats->rx_length_errors in ax88796c_get_stats64().
-
-A related gap predates this patch: ax88796c_get_stats64() never sets
-stats->rx_errors. The uAPI says rx_errors should include length, CRC
-and frame errors, so this new drop path is also missing from
-rx_errors.
-
-> +		kfree_skb(rx_skb);
-> +		return;
-> +	}
-> +
->  	if (netif_msg_pktdata(ax_local)) {
->  		char pfx[IFNAMSIZ + 7];
->
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218022406.136649-1-guozh23%40xiaopeng.com
