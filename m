@@ -1,49 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.248.207
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797948152;
-	b=cnmXKXriMmaLwhYPu/oavIqVT9l5TgVIxoQqmtBRCuHrLKDEwLC17ts/ANYrL/2sK5Ft
-	 tgfA8C0Vqi6DsoayUyIuQQZNSfhDGrsBg9LKglgeDhNWdPlLYUU4dfnrOETlUbVh54XLt
-	 GdpOwzsNqQnuYtPsnM1Sa3ndj/VxJF76j4XRzgCGfyZ2XeudkcpG8cndVvlLHMWBQIpAY
-	 P6x/pSCQGJG4dkYRR0O1a/pwytj0xAjurZoVcPbcAEsGIXd/8wZvRORYdP5cwB3lCa6mz
-	 Ekgv4214Z5qwPwhXTR7fSdPhqbLrYoslPZEEQ/wLi2DvjtyfEdakdO6Y2sQzih0gXMQ==
+	t=1797948183;
+	b=xMp7cdslkQEfD2N8FVnwyWF5ZKBlDZoBm/B+KYmooeAZd0MxnWs2qNCtw+AT3JV7RQAT
+	 g+9ZVOiVqmWwxrxHpNcj85CnPnwfYr4lOMSqtzMe4eJk7WThIfbAGTHWbMVHRdxGpShTR
+	 Axl9hEUcCyGcKS2TosaNcv6zJd+HF2/AE5jx4rA7PdYFuIJqk8c0os+sSkdQYRHHeaDsV
+	 MbPV5xS8Tvv3xcJtbsfkW3U6Bdqf45fSjCNKkoIQCkjEgCdAmpYoFy1d6o7QFmIgpxDLO
+	 FvcVKW4Q7m8HjNTAnb1V10NOsrFcdILoezx8/ow/mX40lVooS1Kg0HiroV4ScWQyXAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797948152;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=y97GCYb8APLWAtjBXh/XI0CyvS/wjbet4tqm7ThSsfE=;
-	b=SriZrvmDGqRz/lQ0qdktHrQ2CjnNUHKMXhwvJWz2QOf09bypS4H6Cw+vgoSAxk/MeGbt
-	 bx5t7JAHkl+Au2dgVMHyz5qLgj/55EH5q0takZSjwGpDWd1y9++WqehG5GV++1OsprScd
-	 dLIL4Jq6oZ7D2qvyzLHTA8qItnEVq0GOfmV9K/w2cYsmwmFPTA6rppMTLLaihrcRywgW4
-	 yvVXqaRYJmWhxc60m+9XcGFTw0Lmh3b7u4ckCcJpYS7UHMLX+sLNwS9GlWCTazQ6q2+/d
-	 lzaLvRJyFffjlOieE+lHhLHuZR6epwb4GnYogSwwViIbnuQl6XhQaX6tTMTFvbDBClg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797948183;
+	h=DMARC-Filter:Received:Date:X-Lima-ML-UUID:DKIM-Signature:From:To:CC:
+	 Subject:User-Agent:In-Reply-To:References:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4Ul/2CISFHKUpD2t49AxOAQkXiC3cx7O7FRlEHRz/vM=;
+	b=LL1yCeys69AwZMbX+7IeFiPDjzfF0ugjdiEQJThUoY32bYi5IDPA/LRQRuBk7Iw1pLB7
+	 a0WQxNY3GlFUQRwjvWUF2uRxcaDNWBOkzqFeV1erCFiZ31PmdR7Tpqa39BeUVMxkxTOGP
+	 bYPtyW1xRGObGwJkUmb5CutRqwhtkowYtfbom1LTyZbEM9H6Lml+fpwfufVJn/iAa8lei
+	 TRc0+soo/zPjWYtWTno3+tPXSjZmPkokb/ZB29QYdgSLCeP4R3VveAj/naaenN/b3BGd1
+	 6k4wSYrDtI2f+i3sDsyEnF8ldTagmMHXu2eARw4z/ITXhv/xGkJWrzQ4l0lt7jC/TyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=lNOH50c6;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C21CC606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:02:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C21CC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=none header.from=deq.rocks;
+	spf=none smtp.mailfrom=deq.rocks;
+	dkim=pass header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=IPezd6Ys;
+	arc=none smtp.remote-ip=91.216.248.207
+Received: from mx5.mail-out.lima-city.de (mx5.mail-out.lima-city.de [91.216.248.207])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D46606A336;
+	Tue, 22 Dec 2026 14:03:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56D46606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=deq.rocks
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=deq.rocks
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=lNOH50c6
-Received: from [192.168.1.10] (unknown [52.172.102.219])
-	by linux.microsoft.com (Postfix) with ESMTPSA id ECF5520B7167;
-	Tue, 22 Dec 2026 06:02:28 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com ECF5520B7167
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797948150;
-	bh=y97GCYb8APLWAtjBXh/XI0CyvS/wjbet4tqm7ThSsfE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=lNOH50c6xJG8h+ju4UoWjpETxAOdfq2VXw7e3aG/OtPV7pmanTkwjL6jatfHk+tjt
-	 X/iIZSX/RWwcrpJU+4Fb31uUG7qrxy1h1Ar0ymrpTFhwRMcAdm4Cw47tAU2HBLsphW
-	 yUbNWZBT9VLID+gZH/FaoC5khrK0KN0Q+9JnPboY=
-Message-ID: <c2e76410-8fc2-494c-9fff-655dbcc6a920@linux.microsoft.com>
-Date: Tue, 22 Dec 2026 19:32:27 +0530
+	dkim=pass (2048-bit key) header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=IPezd6Ys
+Received: from frontend2.mail.lima-city.de (kewrcbbu.trafficplex.cloud [176.103.221.194])
+	by outbound.mail.lima-city.de (Postfix) with ESMTPS id 41B4385F95;
+	Tue, 22 Dec 2026 15:02:54 +0100 (CET)
+Date: Tue, 22 Dec 2026 15:02:51 +0100
+X-Lima-ML-UUID: 542b9f78-0246-4489-b5ff-ec394defa203
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=deq.rocks;
+	s=securedbylima-20251205; t=1797948173;
+	bh=RYQS6yuE/aWzZlH12bQ3vjs0CMDOS5b//b+roN1J8EA=;
+	h=Date:From:To:CC:Subject:In-Reply-To:References:From;
+	b=IPezd6YsJgGmIIWEasvv7HlzuAc/MoR2V2Z71CKYOIQ8XrRKg8V3etSIUlxUXl5sx
+	 HaB60xLPY4hJ4B510XksYwf+ZUu5RCmZjCRmgxakR1NiO7bWHyS1DeSLNYvw42CAeN
+	 PuDRQCcaZoUnY7Agomd8UoAnKDV74txyLu0nB4xhYpkPJCiFGDqaZDbimyU9572puv
+	 GUY/mPxDgcia1L5sQWtU0A+DmqeKZdOKGbZ17BHFHxcK1sf3zQZN/aA3rg1pnRlvwY
+	 1IgUerd0pEHOjwrQAPqxCEnOlOKXNdyerl/quAxihC8jmx2vtBHDyLt4aKxHDjY2TJ
+	 258Ip7TBZNU8A==
+From: DeQ <dev@deq.rocks>
+To: =?ISO-8859-1?Q?Ignacio_Gallegos_S=E1nchez?= <igallaecus@gmail.com>,
+ arend.vanspriel@broadcom.com
+CC: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
+ brcm80211-dev-list.pdl@broadcom.com, linux-kernel@vger.kernel.org,
+ k@chaosmail.tech, sven@kernel.org, j@jannau.net, aditya.garg@linux.dev,
+ me@dawidwrobel.com
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_wireless-next_v4_0/6=5D_wifi=3A_br?=
+ =?US-ASCII?Q?cmfmac=3A_AWDL_for_AirDrop_on_Apple_T2_Macs?=
+User-Agent: Thunderbird for Android
+In-Reply-To: <20261222132556.118349-1-igallaecus@gmail.com>
+References: <20261208122902.176043-1-dev@deq.rocks> <20261221171725.165203-1-igallaecus@gmail.com> <4198bc42-4729-45fc-800d-646132caffb6@broadcom.com> <20261222132556.118349-1-igallaecus@gmail.com>
+Message-ID: <BA311C63-11D0-4209-B8E9-CC47742D6E82@deq.rocks>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,161 +70,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] scripts/coccinelle: add check for cpuhp state name
- suffixes
-To: Julia Lawall <julia.lawall@inria.fr>
-Cc: linux-kernel@vger.kernel.org, cocci@inria.fr, nicolas.palix@imag.fr,
- srivatsa@csail.mit.edu, tglx@kernel.org, peterz@infraded.org
-References: <20261215071648.2139421-1-ptsm@linux.microsoft.com>
- <b57bd4ae-79c9-a468-9d73-7ce4bf4f1228@inria.fr>
-Content-Language: en-US
-From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <b57bd4ae-79c9-a468-9d73-7ce4bf4f1228@inria.fr>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
+> I think the driver is missing a step
 
+I understand you are trying to be helpful,
+but I need to point out that a several hundred people are using awdl as is=
+=2E On
+the same macbook as yours=2E
+And such issues never were reported=2E=20
+In fact, while negotiating, macos throws a
+lot of errors=2E I traced that between a T2
+macbook pro 15,1 on macOS Sequioa and
+a macbook Air M4 on Golden Gate=2E
+That doesn't mean the driver is perfect and issues don't exist=2E But if s=
+o, it's
+nothing we can't patch later on=2E At the
+moment we are trying to get this
+upstream in the first place=2E I am happy
+that Arend made this possible=2E It's quite a
+big chunk of complicated code=2E
+So I would be grateful if you could hold back until this settles as long y=
+ou don't
+see any severe bugs that break your WiFi/
+BT functionality=2E Also please remember
+we don't disassemble Apple's kexts for
+copyright reasons=2E=20
+I will refuse upstreaming bits and pieces=20
+of which I can't prove clean origin=2E
 
-On 15-12-2026 12:54, Julia Lawall wrote:
-> 
-> 
-> On Mon, 14 Dec 2026, Prasanna Kumar T S M wrote:
-> 
->> CPU hotplug state names passed to cpuhp_setup_state*() are exposed via
->> /sys/devices/system/cpu/hotplug/states. Several callers pass phase
->> suffixes that do not match the cpuhp_state phase they register under.
->>
->> Add a Coccinelle report-mode script to flag mismatches between the
->> registered enum cpuhp_state and the state name suffix.
->>
->> There are several cpuhp_setup_state*() callers intentionally use
->> descriptive names (such as scs:scs_cache or x86/splitlock) without a
->> :<phase> suffix. Flagging every name that lacks a phase suffix produces
->> false-positive noise in make coccicheck. So restrict the check to names
->> that end with a known phase suffix that conflicts with the registered
->> cpuhp_state.
->>
->> Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
->> ---
->> Changes in v2:
->> 1. Expanded the function names instead of using regexp. With this
->> change, the script completes in ~14 seconds while v1 took ~13 minutes in
->> my setup.
->> 2. Suffix ":offline" is also accepted when teardown callback is
->> available and startup is not available.
->>
->>   scripts/coccinelle/api/cpuhp_state_name.cocci | 78 +++++++++++++++++++
->>   1 file changed, 78 insertions(+)
->>   create mode 100644 scripts/coccinelle/api/cpuhp_state_name.cocci
->>
->> diff --git a/scripts/coccinelle/api/cpuhp_state_name.cocci b/scripts/coccinelle/api/cpuhp_state_name.cocci
->> new file mode 100644
->> index 000000000000..82d6d4c614d7
->> --- /dev/null
->> +++ b/scripts/coccinelle/api/cpuhp_state_name.cocci
->> @@ -0,0 +1,78 @@
->> +// SPDX-License-Identifier: GPL-2.0-only
->> +/// Check that CPU hotplug state names match their cpuhp_state phase.
->> +//
->> +// Confidence: Medium
->> +// Options: --no-includes
->> +
->> +virtual report
->> +
->> +@r@
->> +expression state, label, invoke, startup, teardown, multi;
->> +position p;
->> +@@
->> +(
->> +  cpuhp_setup_state@p(state, label, startup, teardown)
->> +|
->> +  cpuhp_setup_state_cpuslocked@p(state, label, startup, teardown)
->> +|
->> +  cpuhp_setup_state_nocalls@p(state, label, startup, teardown)
->> +|
->> +  cpuhp_setup_state_nocalls_cpuslocked@p(state, label, startup, teardown)
->> +|
->> +  cpuhp_setup_state_multi@p(state, label, startup, teardown)
->> +|
->> +  __cpuhp_setup_state@p(state, label, invoke, startup, teardown, multi)
->> +|
->> +  __cpuhp_setup_state_cpuslocked@p(state, label, invoke, startup, teardown, multi)
->> +)
->> +
->> +@script:python depends on report@
->> +state << r.state;
->> +label << r.label;
->> +startup << r.startup;
->> +teardown << r.teardown;
->> +p << r.p;
->> +@@
->> +PHASE_SUFFIXES = (
->> +    ":prepare",
->> +    ":dead",
->> +    ":starting",
->> +    ":dying",
->> +    ":online",
->> +    ":offline",
->> +    ":predown",
->> +)
->> +
->> +s = state.strip()
->> +n = label.strip()
->> +if n.startswith('"') and n.endswith('"'):
->> +    n = n[1:-1]
->> +    expected = None
->> +    if s.endswith(("_PREPARE", "_PREP")):
->> +        expected = (":prepare",)
->> +    elif s == "CPUHP_BP_PREPARE_DYN":
->> +        su = startup.strip()
->> +        td = teardown.strip()
->> +        if su == "NULL" and td != "NULL":
->> +            expected = (":dead",)
->> +        elif su != "NULL":
->> +            expected = (":prepare",)
->> +        else:
->> +            expected = (":prepare", ":dead")
->> +    elif s.endswith("_DEAD"):
->> +        expected = (":dead",)
->> +    elif s.endswith("_STARTING"):
->> +        expected = (":starting",)
->> +    elif s.endswith("_DYING"):
->> +        expected = (":dying",)
->> +    elif s.endswith("_ONLINE") or s == "CPUHP_AP_ONLINE_DYN":
->> +        su = startup.strip()
->> +        td = teardown.strip()
->> +        if su == "NULL" and td != "NULL":
->> +            expected = (":offline", ":online")
->> +        else:
->> +            expected = (":online",)
->> +
->> +    if expected and n.endswith(PHASE_SUFFIXES) and not n.endswith(expected):
->> +        coccilib.report.print_report(p[0],
->> +            f"WARNING: cpuhp state {s} uses name \"{n}\" (expected suffix {expected})")
-> 
-> Hello,
-> 
-> What is all of the python code doing?  In particular, I wonder why you
-> need to use python to check for NULL.  And can't you use regexps in the
-> matching rule to take care of the various endswiths, etc?
-
-Thanks for taking the time to look into this, much appreciated.
-
-Python is not required for NULL check, it is used for 
-coccilib.report.print_report in report mode. But Python is not strictly 
-required.
-
-I used regexps in v1, as Nicolas pointed out it was very slow. Moving 
-away from regexps led to 60x reduction in time required for running this 
-script.
-
-Is Python usage not preferred for this? If so, I can redo this. I would 
-like to understand whether this cocci check is useful.
-
-> Maybe you could provide some examples that illustrate what you are trying
-> to match and what are the tricky cases?
-> 
-> thanks,
-> julia
-
+Best, Andr=C3=A9 
