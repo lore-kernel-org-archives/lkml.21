@@ -1,47 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797923568;
-	b=XN8j5Qev1UxhgJr++QiY4Fc8j52IldPYdJWPEqNDNTgKCOierXycwH9Rnyk0VWNnqh19
-	 UpybNcxIvBUFWBrATAG5gV342CaCR+1ovpRqdaTy1D0oJVr9AaDgh+zH+ghk2qUFRJMIZ
-	 GOy9X0RlOWRSbp0sX5jmrYwC7iaot/FVq3Rv1tAs/Z161EPbf4Q74BRHafZubOAPvyY/y
-	 K1nb/UhV9/RlR1pe3TaTL8aMntZYJ0SvS03Z3Dr29Rho0N+ixEenEDAXJJGw1GN5i5Bv2
-	 hm+HoBrxqWH8romsHZTv7VDFMR3cTMhuGfBHk+NH/wGbzKsik32GIG11zttQNYdB8+g==
+	t=1797923583;
+	b=xUbLaBEwWcbMapRW09W0F0+vE+K+tCo/1ch15GPTS0wSuWlHV9zCT17Wa1JgFqp3v58T
+	 KXwfGWnkm5tjjs4lngOJPUyKvwsUHqoURgrSe66Rf7mE//6u5dIblc5/T0ivRlD9vtP2D
+	 flFTWvpOjYiU59U5RKNX6BKmjp1d4Nqe1EaYZbwt7FIkMqwPr+zq52fJZQDsFmjM2N7zy
+	 Q0ZU49Oh+U0EEakktlbtwLlpA5tWzVs026R3gNvFDJT8K0Ra9kYIejQoCqkOm7g5vU/Bf
+	 y+f6+nG3xDFvXoN6D6Sxy/oSY3qEI/5zkV/FDtxs3xo6Q5Xk8bsATwQTMV9DOUn/zIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797923568;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qXNjQZFxHXwWJ7FBCoCtUMmrPki94H/crbh+AvPr4Ec=;
-	b=wfUvPrLKQbV63GbMpy/bLbK3azlLOEbDMUG94/QCBVXIrFJqwFN20NSTy7QiJm0P0mEz
-	 TJK0cV5pCFTKP348HUxmSD1+XK8okAvR4aHs+qfxMYwLPz8BhmDwkxyuztJ1Dl5ExoEGG
-	 RQ2xpoOsM/cIVWAPMHJSFI8GEvpwnWbpgd0RdJrppRlyyFy3dIr6Td+wkk60zVKRqfc8s
-	 OFST1fXOEcrqvFUEfzSBxoEdgDMtVTtb1H9T071C/xHz8uBn8FVZNf3VxIYMLhFeo4w0/
-	 dmdQbPeuNpwdbXMqfEv2NH1jqGBP1P+wNm5rDKVdO4VDxcgjAQqi035dJktCbS4LT9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797923583;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=GqYmxPSYwIgAJMXl9kCXYEow8FIgH93SQBlgHpCIVzg=;
+	b=PP0c1OXSbJmD28cPrNWXHGYbnjD1Tl4mwz/GZcOc9hfEfKWxSJ94JaySlGu5zYzQVQuG
+	 /7IkHlFOTHGH4DeAh+vF07GdiT2ZVgTdfs4CWGciPPDq2CWzuv9oSxDwMnfiGT2g3QuHl
+	 bTwkcuvNal2AlDlc8PLvVWzZiMOChWAHxPKf2MGOiNrr/FzArU1v2Sneup4ohNyWdYXHU
+	 e4I7/lvJV8DeH2gZq4YhK15ZEU1F1NuF3UEasAJSpsPV9W4R2DDXBCixsb0AvQvz6fneL
+	 ODMAIjNNELRp1QHxgyojCJzyzYqTGUGpcC24SevAByeib2nNGzvRdWuiir3RRmU7shg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EexlmhXf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.49
+Received: from out28-49.mail.aliyun.com (out28-49.mail.aliyun.com [115.124.28.49])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 186E3606A31A;
-	Tue, 22 Dec 2026 07:12:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EexlmhXf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D5B61F000DA;
-	Tue, 22 Dec 2026 07:12:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797923567;
-	bh=qXNjQZFxHXwWJ7FBCoCtUMmrPki94H/crbh+AvPr4Ec=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=EexlmhXf+vvc4Fr7A7i2ErRdYkwy51UrnRKW/VEZ1Cl2dvwA0vbaL9LhnnXcUC4db
-	 XrzA/JtW9qIgLYe/MMTsAxcWK2Fzqik+ckkas5uPzwJuNRInDtOy+XLOnfR/LLzDYQ
-	 nHFgRJjHH9x/mQfN3XvD+YempY+0jLHuY81FP0iMcI09x1v2z2cVHRHSqrh3EjK7+U
-	 Mc+9n9WKUdcjPFdgYHhr2plTUn2ymivwKuETI3ekjx9kSE9iBDoxUWeUK6SNkTgkuf
-	 RBO8fJZA4JvP7Bbe6kzoZt/8cJXHE5ezzkRvhU8rRJSdFFGlXa9iVb00sIxV5XIkuH
-	 k1UQM+LJVV92A==
-Message-ID: <0efb18cd-f745-48e1-a569-57f84e144bca@kernel.org>
-Date: Tue, 22 Dec 2026 15:12:41 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2741F606A333;
+	Tue, 22 Dec 2026 07:13:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2741F606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436504|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.166169-0.00121489-0.832616;FP=16569187477912038579|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kTVD45e_1797923571;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kTVD45e_1797923571 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 15:12:57 +0800
+From: Kyle Switch <kyle.switch@motor-comm.com>
+To: andrew@lunn.ch,
+	olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mmyangfl@gmail.com,
+	horms@kernel.org,
+	linux@armlinux.org.uk,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: devicetree@vger.kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	david.laight.linux@gmail.com,
+	ming.xu@motor-comm.com,
+	xiaolin.xu@motor-comm.com,
+	jianmin.wang@motor-comm.com,
+	wei.zhang@gl-inet.com,
+	sijia.huang@gl-inet.com,
+	robh@kernel.org,
+	willemb@google.com,
+	mail@tioan.org
+Subject: [PATCH v20 net-next 0/5] net: dsa: motorcomm: add support yt922x driver
+Date: Tue, 22 Dec 2026 15:12:46 +0800
+Message-Id: <20261222071251.3430711-1-kyle.switch@motor-comm.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,129 +70,159 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org
-Subject: Re: [syzbot] [rdma?] [f2fs?] memory leak in radix_tree_insert (3)
-To: syzbot <syzbot+d60be66dd00b4490fa96@syzkaller.appspotmail.com>,
- edwards@nvidia.com, hemanth.selam@gmail.com, jaegeuk@kernel.org,
- jgg@ziepe.ca, kartikey406@gmail.com, leon@kernel.org,
- linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org,
- linux-rdma@vger.kernel.org, michael.j.ruhl@intel.com, mrgolin@amazon.com,
- syzkaller-bugs@googlegroups.com, yishaih@nvidia.com
-References: <6aed92ff.a716b02e.a4a62.0000.GAE@google.com>
-Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <6aed92ff.a716b02e.a4a62.0000.GAE@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-#syz set subsystems: rdma
+This patchset mainly adds support for the yt922x series to the dsa driver.
+Currently, only the yt9224 in the yt922x series is supported, and the
+corresponding tag handling for yt922x is added.
 
-On 11/6/26 16:42, syzbot wrote:
-> syzbot has found a reproducer for the following issue on:
-> 
-> HEAD commit:    d68ce4e71248 Merge tag 'mm-core-7.4-rc2' of git://git.kern..
-> git tree:       git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-> console output: https://syzkaller.appspot.com/x/log.txt?x=1781772d580000
-> kernel config:  https://syzkaller.appspot.com/x/.config?x=4361b1bb937ae1c4
-> dashboard link: https://syzkaller.appspot.com/bug?extid=d60be66dd00b4490fa96
-> compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-> C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=169572fd580000
-> 
-> AI-generated root cause summary:
-> In lib/radix-tree.c:__radix_tree_create(), intermediate radix_tree_node
-> (xa_node) structures are allocated and linked into parent slots as the function
-> descends through tree levels (shift -= RADIX_TREE_MAP_SHIFT). If a subsequent
-> node allocation fails with -ENOMEM before reaching the leaf slot,
-> __radix_tree_create() returns the error immediately without unwinding or
-> deleting the newly allocated empty intermediate nodes. Consequently, slot-based
-> iterators such as radix_tree_for_each_slot() used during cleanup (e.g. in
-> uverbs_destroy_api() -> uapi_remove_range()) never encounter the empty nodes
-> (which have count == 0), causing those radix_tree_node objects to leak when the
-> containing object is destroyed.
-> 
-> full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=d60be66dd00b4490fa96
-> 
-> IMPORTANT: if you fix the issue, please add the following tag to the commit:
-> Reported-by: syzbot+d60be66dd00b4490fa96@syzkaller.appspotmail.com
-> 
-> BUG: memory leak
-> unreferenced object 0xffff8881102cb918 (size 576):
->   comm "syz.1.20", pid 6842, jiffies 4294945826
->   hex dump (first 32 bytes):
->     0c 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
->     00 ef c5 11 81 88 ff ff 30 b9 2c 10 81 88 ff ff  ........0.,.....
->   backtrace (crc c4ea6eb8):
->     kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
->     slab_post_alloc_hook mm/slub.c:4733 [inline]
->     slab_alloc_node mm/slub.c:5033 [inline]
->     kmem_cache_alloc_noprof+0x35b/0x3e0 mm/slub.c:5047
->     radix_tree_node_alloc.constprop.0+0x81/0x1a0 lib/radix-tree.c:276
->     __radix_tree_create lib/radix-tree.c:624 [inline]
->     radix_tree_insert+0x140/0x390 lib/radix-tree.c:712
->     uapi_add_elm drivers/infiniband/core/uverbs_uapi.c:27 [inline]
->     uapi_add_elm drivers/infiniband/core/uverbs_uapi.c:16 [inline]
->     uapi_add_get_elm+0x61/0x140 drivers/infiniband/core/uverbs_uapi.c:41
->     uapi_merge_obj_tree drivers/infiniband/core/uverbs_uapi.c:178 [inline]
->     uapi_merge_def+0x4c4/0xb60 drivers/infiniband/core/uverbs_uapi.c:297
->     uapi_merge_def+0xf0/0xb60 drivers/infiniband/core/uverbs_uapi.c:286
->     uverbs_alloc_api+0x85/0xc50 drivers/infiniband/core/uverbs_uapi.c:659
->     ib_uverbs_create_uapi drivers/infiniband/core/uverbs_main.c:1140 [inline]
->     ib_uverbs_add_one+0x1b1/0x350 drivers/infiniband/core/uverbs_main.c:1196
->     add_client_context+0x290/0x480 drivers/infiniband/core/device.c:755
->     enable_device_and_get+0x106/0x250 drivers/infiniband/core/device.c:1375
->     ib_register_device drivers/infiniband/core/device.c:1503 [inline]
->     ib_register_device+0x4fe/0x7f0 drivers/infiniband/core/device.c:1441
->     siw_device_register drivers/infiniband/sw/siw/siw_main.c:71 [inline]
->     siw_newlink drivers/infiniband/sw/siw/siw_main.c:433 [inline]
->     siw_newlink+0x36a/0x3f0 drivers/infiniband/sw/siw/siw_main.c:415
->     nldev_newlink+0x26f/0x3e0 drivers/infiniband/core/nldev.c:1859
->     rdma_nl_rcv_msg+0x1ad/0x2d0 drivers/infiniband/core/netlink.c:195
->     rdma_nl_rcv_skb.constprop.0.isra.0+0x175/0x1f0 drivers/infiniband/core/netlink.c:239
->     netlink_unicast_kernel net/netlink/af_netlink.c:1335 [inline]
->     netlink_unicast+0x3e0/0x530 net/netlink/af_netlink.c:1361
-> 
-> BUG: memory leak
-> unreferenced object 0xffff88811021f488 (size 576):
->   comm "syz.1.20", pid 6842, jiffies 4294945826
->   hex dump (first 32 bytes):
->     06 09 00 00 00 00 00 00 18 b9 2c 10 81 88 ff ff  ..........,.....
->     00 ef c5 11 81 88 ff ff a0 f4 21 10 81 88 ff ff  ..........!.....
->   backtrace (crc 8219f7d7):
->     kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
->     slab_post_alloc_hook mm/slub.c:4733 [inline]
->     slab_alloc_node mm/slub.c:5033 [inline]
->     kmem_cache_alloc_noprof+0x35b/0x3e0 mm/slub.c:5047
->     radix_tree_node_alloc.constprop.0+0x81/0x1a0 lib/radix-tree.c:276
->     __radix_tree_create lib/radix-tree.c:624 [inline]
->     radix_tree_insert+0x140/0x390 lib/radix-tree.c:712
->     uapi_add_elm drivers/infiniband/core/uverbs_uapi.c:27 [inline]
->     uapi_add_elm drivers/infiniband/core/uverbs_uapi.c:16 [inline]
->     uapi_add_get_elm+0x61/0x140 drivers/infiniband/core/uverbs_uapi.c:41
->     uapi_merge_obj_tree drivers/infiniband/core/uverbs_uapi.c:178 [inline]
->     uapi_merge_def+0x4c4/0xb60 drivers/infiniband/core/uverbs_uapi.c:297
->     uapi_merge_def+0xf0/0xb60 drivers/infiniband/core/uverbs_uapi.c:286
->     uverbs_alloc_api+0x85/0xc50 drivers/infiniband/core/uverbs_uapi.c:659
->     ib_uverbs_create_uapi drivers/infiniband/core/uverbs_main.c:1140 [inline]
->     ib_uverbs_add_one+0x1b1/0x350 drivers/infiniband/core/uverbs_main.c:1196
->     add_client_context+0x290/0x480 drivers/infiniband/core/device.c:755
->     enable_device_and_get+0x106/0x250 drivers/infiniband/core/device.c:1375
->     ib_register_device drivers/infiniband/core/device.c:1503 [inline]
->     ib_register_device+0x4fe/0x7f0 drivers/infiniband/core/device.c:1441
->     siw_device_register drivers/infiniband/sw/siw/siw_main.c:71 [inline]
->     siw_newlink drivers/infiniband/sw/siw/siw_main.c:433 [inline]
->     siw_newlink+0x36a/0x3f0 drivers/infiniband/sw/siw/siw_main.c:415
->     nldev_newlink+0x26f/0x3e0 drivers/infiniband/core/nldev.c:1859
->     rdma_nl_rcv_msg+0x1ad/0x2d0 drivers/infiniband/core/netlink.c:195
->     rdma_nl_rcv_skb.constprop.0.isra.0+0x175/0x1f0 drivers/infiniband/core/netlink.c:239
->     netlink_unicast_kernel net/netlink/af_netlink.c:1335 [inline]
->     netlink_unicast+0x3e0/0x530 net/netlink/af_netlink.c:1361
-> 
-> connection error: failed to recv *flatrpc.ExecutorMessageRawT: EOF
-> 
-> 
-> ---
-> If you want syzbot to run the reproducer, reply with:
-> #syz test: git://repo/address.git branch-or-commit-hash
-> If you attach or paste a git patch, syzbot will apply it before testing.
+At the same time, it optimizes the max ports boundary check in the
+existing code, and initializes the dsa switch based on the chipid.
+
+changes in v20:
+Patch1:
+1. Remove the yt92xx_series_lookup() interface and add series_mode
+   defined in yt921x_info to locate the yt92xx_series information.
+2. Adjust the macro layout by moving YT921X_AGEING_TIME_UNIT to
+   the FDB definition location.
+3. Add a max_ports range check.
+patch2:
+1. Remove unuse max_ports check.
+patch3:
+1. merge YT922X to motorcomm,yt921x.yaml.
+patch5:
+1. Modify the MTU configuration process: because it is a global
+   configuration, only configure the CPU port, and it is not a
+   multiple of 1024-configure it to the smallest integer multiple
+   rounded up. For values less than 2048, configure to 2048.
+   For values greater than 9K, return unsupported.
+2. Change yt921x_needs_extmode_check() to an inline function.
+3. Add autonegotiation completion check when getting PCS link
+   status.
+4. Add exception handling logic instead of returning directly
+   when yt922x_sds_phyaddr_get() fails.
+
+changes in v19:
+1. Move mdio-reset to before the chipid detect operation in patch1.
+2. Add mdiobus_free operation if max_portscheck fails in patch2.
+3. Add yt921x_mbus_int_cleanup if mbus init fails or the driver exits in
+patch6.
+4. Add teardown interface in patch6.
+5. Add MTU configuration interface in patch6.
+
+changes in v18:
+This series adds yt9224 driver support and includes several fixes and
+cleanups for the yt92xx driver.
+
+Patch 1 updates the commit message, improves the chip lookup series
+failure logging to print the failure reason instead of a potentially
+stale chip id, aligns the data types of ageing_time_max/ageing_time_min
+with dsa_switch, and removes the YT92XX_MODE_YT922X definition (to be
+re-added when the yt922x driver is introduced).
+
+Patch 2 updates the commit message and adds max_port check logic.
+
+Patch 3 updates the commit message.
+
+Patch 4 adds the yt9224 driver dts.
+
+Patch 5 improves the format comments for the YT9224 tag.
+
+Patch 6 improves the commit message, adds BX100 handling, and adds
+some code comments.
+
+changes in v17:
+1) Rebase.
+
+changes in v16:
+1) Add missing break in switch case to prevent fall-through in
+   yt922x_port_config()
+
+changes in v15:
+1) Revert the use of GENMASK_U16() to replace GENMASK(), so as to
+   facilitate adaptation to scenarios with more ports in the future.
+2) Group functions with the same functionality together in mdio_bus.c.
+3) Remove meaningless code comments.
+4) Renaming parameters in yt922x_pcs_get_state().
+5) Add neg_mode and advertising handle.
+
+changes in v14:
+1) Replace the goto-based skip_extmode_check path with an early
+   conditional in yt921x_chip_detect().
+
+changes in v13:
+1) Fix a compilation error in patch1 only.
+   The change is limited to the yt92xx_register_switch function:
+   - Replace yt921x_priv with dsa_to_yt921x_priv
+   - Replace to_device with yt921x_priv_to_device
+
+changes in v12:
+1) Rebase the code.
+2) Delete origin patch4 and patch5 about MIB init and remove operation.
+3) Optimize error message logging.
+4) Add documents about yt922x tag.
+
+changes in v11:
+1) Initialize ctrl variable inside yt922x_port_up().
+2) Update maitainer for new file.
+
+changes in v10:
+1) Rebase the code.
+
+changes in v9:
+patch 1: 1) Add a dev_err() when chipid mismatch.
+patch 3: 1) Using GENMASK_U* to replace GENMASK
+
+changes in v8:
+patch 1: 1) Add a lock operation to acquire the chip ID during the probe()
+         stage.
+         2) Remove meaningless changes.
+patch 3: Modify the changelog description.
+patch 6: 1) Remove sds_init() in this patch.
+         2) Code refactoring, including yt922x_sds_phyaddr_get() and
+            yt921x_needs_extmode_check()
+         3) In yt921x_intif_ext_write() and yt921x_intif_ext_read(),
+            add a boundary check for phyaddr. The reason is that the
+            phyaddr of the top ext register is 9, so max_ports should
+            be used for the check to include it.
+         4) In the yt922x driver, added initialization of yt921x_port
+            for exporting priv.
+
+changes in v7:
+patch 1: Fix the series_lookup() redundancy issue.
+         Fix the dsa->priv initialization and the code style issue.
+patch 6: Move psc definition to yt921x_port
+         Fix psc_get_state() and an_restart().
+         Use the existing yt921x driver interface for the duplicated
+         logic for chip_reset().
+         Move the yt922x_cpu_port_set() to chip_setup_dsa() to align
+         with yt921x function.
+
+Kyle Switch (5):
+  net: dsa: motorcomm: initialize dsa_switch based on chipid
+  net: dsa: motorcomm: use max_ports in series for port bounds checking
+  dt-bindings: net: dsa: motorcomm: merge yt9224 into yt921x schema
+  net: dsa: tag_yt922x: add support for Motorcomm YT922x tags
+  net: dsa: motorcomm: Add support for Motorcomm YT922x
+
+ .../bindings/net/dsa/motorcomm,yt921x.yaml    | 116 ++-
+ MAINTAINERS                                   |   4 +-
+ drivers/net/dsa/motorcomm/Kconfig             |   7 +-
+ drivers/net/dsa/motorcomm/Makefile            |   1 +
+ drivers/net/dsa/motorcomm/chip.c              | 670 +++++++++++++++++-
+ drivers/net/dsa/motorcomm/chip.h              | 131 +++-
+ drivers/net/dsa/motorcomm/mdio_bus.c          |  41 +-
+ drivers/net/dsa/motorcomm/mdio_bus.h          |   4 +
+ drivers/net/dsa/motorcomm/pcs-922x.c          | 312 ++++++++
+ drivers/net/dsa/motorcomm/pcs.h               |   1 +
+ include/net/dsa.h                             |   2 +
+ net/dsa/Kconfig                               |   6 +
+ net/dsa/Makefile                              |   1 +
+ net/dsa/tag_yt922x.c                          | 128 ++++
+ 14 files changed, 1385 insertions(+), 39 deletions(-)
+ create mode 100644 drivers/net/dsa/motorcomm/pcs-922x.c
+ create mode 100644 net/dsa/tag_yt922x.c
+
+-- 
+2.25.1
 
