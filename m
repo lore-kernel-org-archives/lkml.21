@@ -1,88 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946505;
-	b=2MR5hrdr1p7caE5vI3PunCy1Sv2QheXbrSwDvAvMuIePxRdupCWtv928JVIX+TE5xmMy
-	 OwzSzgY9C9ZDKHQJFtjmYnUdfUhSzKX1ptE8/v5sKRkbcqiuEH7JgzuDL0yAKS0BNx3we
-	 Ur+4hBQnI2B6NLpE0nYRVcURhC0/ICjVBVDrwweQlXEBqhZuWRf7+AwT/o5KjoEV/dOk5
-	 ge4kNAt50X+vPOBSgGFeyoGFUeNM1eQXHl3fFI2G8nPypXaqUegvWVlZuS1iujAeIjYhA
-	 8fR/CMXDn9oTyb0r489lBzazIa3LGbEFH7geQnsygnzFTtVdJ4IZH9nOfsHQPFLM3hQ==
+	t=1797946509;
+	b=Mzn6ZUf7LsvKJlclY4j9Xxi5gZ+TGH33O9wKwRMFlJCj+BPKc9B9xQhog1aR9Cs0ZxG0
+	 NtujrvBYd4iCv47nVPZqoAz4GbBN/DD5H/v5a9gwfi17D4izqusP8ZtTJp7Df4fqYDnwL
+	 UbpGEHzI0l/PXRnLPSwd268kNKjcHe61OADehJefAJbnfe9qBVCM/9HAT+tMAvkOpzg5y
+	 siUNwjlZCzvttyfIOJYAfhGgH60CsjxD1rkFTP6Srzl9B0uotfzjin5e4/QQcheGZdht+
+	 zOcycCvii3yqqvbkiHPu9exK8Y+Ba55e/UE8rIaBafsHqj60voMiuFeHhRvDwU7BzIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946505;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=fx3h2zbCK3lH2pQtGHrMQikHHbSvLkdCdqmvJx8NGoc=;
-	b=mjlpJKajoWYm/AbrLpw6+NPPGsg441TNea5Z9sc0GA38oV/QfkSftiHHPAj0KfpUqtTV
-	 HN7fhjix/k3k28oa1WVz1v76U7kktPmM2V8zxqVfaFexBaOizgSq1UxpyTIV3UOwr0jMu
-	 TlS4tghBs6GNK6xbFZINbU7eFp7o8ThtX51pnDdpybkn/FOJwFQkW73ExDnzT84q6FPW+
-	 gO0ABJdmhIJHmrZPhKNLBLFWPlVrQG0TJJtBoNnqzWw5OL/bNpVKQ+Q6NGmK24OceFDVr
-	 zHWjG51vYSQ3ZUtrRDQFufn+6GNA25o2BI/oEwwyvHp4jBYd0c1tirRsg8lzjuPevEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946509;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=MxmT5oNnKXaOaqRTqKwIoqC49TNiE5si+FogIk4fvj0=;
+	b=xvOkzgAONh8YVzmudPW5uz4OnxP7fBjJOBZ7ae84pSUHBaX/LtH/nKwdGT+kRL3FZpix
+	 jku9othAsxPaWBcI7U9lDpEDEqNl3LrS9BVIfPBhtCtMw2g3mulJDGzvK56YLDjeo2u+G
+	 thA7m5sHrSlkyuJwTLUmWa0X4i/iCZuMmaDSsd9s9jVcXpzDbqrT5XtmFq3Sp87mgFbdJ
+	 OGlB5Y6O6sdET6vQBdXhlDYvaKGNnvoq0W3TmkgarF/yx9vcre8RlZw0SAc7eLtbGRtco
+	 kP7wk//p31+CEoI+/wJY3OeBTzH5Ie0kPxgbksfoOTtAMAI8g3EKBbhzNSDFeU1hTlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBrkDJkY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XtAnzgqb;
+	arc=none smtp.remote-ip=209.85.222.48
+Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com [209.85.222.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A70E606A33D;
-	Tue, 22 Dec 2026 13:35:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B71A3606A687
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:35:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B71A3606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBrkDJkY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B6051F000D9;
-	Tue, 22 Dec 2026 13:35:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946504;
-	bh=fx3h2zbCK3lH2pQtGHrMQikHHbSvLkdCdqmvJx8NGoc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dBrkDJkYRle+ECHeXXnFe42kgiITBsXYqSoXIEvRcBhHE6ytJD3c+++BaYfL4bwi5
-	 K2QyeT6XPNOr9UitA6LRH1OcvNy4lU1lh+f5o4MumApqL1EEd1b2mfcbbht1FeD3ub
-	 M7myjsbej56wQkn7SyvVJeNXDATzlKnhoyjHuhCvfsMbMhkVxsiVA9qJ7iKqqZ1wc2
-	 vGr+2qMnPcEssJ6Ix9Cy4kH83qR4WvFJ1r5tmYMvyukavPUUhgR28iMS6NsgHd3Rbz
-	 UYUU9IZYy68DS6xBImDldw5XmAydurEdKFd5vbcA5kA/35F54yAphCmxFgYyo2sXRt
-	 ulYWxKfy39GWg==
-From: Puranjay Mohan <puranjay@kernel.org>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: Puranjay Mohan <puranjay@kernel.org>,
-	"Paul E . McKenney" <paulmck@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XtAnzgqb
+Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-9a3962e0ca3so124221241.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 05:35:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797946508; x=1798551308; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MxmT5oNnKXaOaqRTqKwIoqC49TNiE5si+FogIk4fvj0=;
+        b=XtAnzgqbRnaKgfWhdYKvttE9tvBhggkRCVEYFBhV5BsErGICfKpXnryunMJUOLM6nm
+         P+hEbu75q63NMkjTxKoNM2PSbFWT6KGNycllmQaWlAVMB+zAwD2n7lGn4FBIapnxRCyJ
+         yJtf52vAleBsY2vFBEwCnqD6Y1KkLuUIVoX9slotAjKToMa7cOdd7q85YJxZSEl3HWi2
+         nxuj7JbxLldsORrBv2XOwEHoReFsk7pn+9QO8XCo6hz9k8Eb3y00frgxWrH1+zucd5Qy
+         xFTCO27ZmVh7zmf6+fCa+XXfYd0zEoNgKASIjCiY9uJW6Ji0XKFQ06kuKRkygz8S5cII
+         4XxA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797946508; x=1798551308;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MxmT5oNnKXaOaqRTqKwIoqC49TNiE5si+FogIk4fvj0=;
+        b=RsuulcdTYkxKrUhQWtfuGrGtMlUBLCoA5YULgCCqls5/tkW0YB71MBXH1qkQwC7cxD
+         N9xzRnX3hoga1+3Lcfjx9+Y5jWtXQdwK4r+lVsdUF3/n+9M1oQkcazIuMjsOgITK4Vu5
+         lOJ5y9GOQAo4pEqRNJFN8uKs9jQ47+9qrw7xwU0bAxGxRIjjsN4TH9+1Rqj6xFfAvHBw
+         rZJEH8DvxC61T7o6Gxy4QeF/CLVcl8xMkDktRpM2rXjaBCaal/Vn4Rqw7jEcfFX2Iwvx
+         YbB9qOISECqDU039UkwHhOVY/bPVFQVMUtoYyT1ZNx4P+evHTtEvhtKQz8wsDk2dESC2
+         fz/g==
+X-Forwarded-Encrypted: i=1; AL+hErHEUj3x0hm/aO1uykgOQmpYCgbbVQGzzgNi1z7uZFudGTahdci3HSxQ9wzfpr6sLoYgChrzV8wPMe3MmDc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+vbvNaEIsRoDWHv12VBLnwDcwEa3nv/RStq7qZ9fTvPj+1kMU
+	nHwi5fWtxfbofMcvtZS7EERVHEVupt1Bgs++uUZnlnQld3hSBPF9iBDu
+X-Gm-Gg: AZFdTZf7fFcDrgevEZHTNuo7WB8SmpD/jV2H4If8w93+lkPE1rHjvdxqxpcLnRpGQN3
+	/73pZhcocfayC/U8IYr1RfaCYsMDeNQtXYfRtQwkDSSqQgzAiDxhBzBpVWYPfkytO9JGWINgmJq
+	PrAbuvAFAcbXJMHEj+s8vVNVudvX4fO+a1naQnuQocvMQDvIFAMwDq6diKfUaF0OOjVzRjJiFj5
+	3ElyuQZQLUBQMghDJ6FURAapZLIAcG87vYR79qbTkzW3A5a1RpT2B4EiMwQnC2ySU812U934acx
+	iaVDK+f+Fgj/PnP54vCC9mAXXlP7ZwddASwDpWAB0Jqe9CPRlm1lPhRNEkhn4+CNmqGBAqup7Da
+	J6qqLG9BKqA7O2eppsB3aQarFip+sXjRYMuDxalnd4DoFCdEaJ5y6WJi/o5XbaGoMvIEvdN3Vp1
+	4i8HtwQ0caOZLC6fKP/l2pMk6AxFgm5vloPfZoHg8djS6FUQcypQ0YtkgOgJ8CPXQ7BVmAPrpb6
+	9X0XhXYDDQLvMik6/oMFB2oJqLurhI7cd/CvlRSxjU86p2FcfoEggvlaKmslXlgwIaGcHVYqwMz
+	R/72AmX3Cr2JObTMBPzKcxGOU97893j6+2yC4AQmUACO7eHQCdTOLl3k+6C5xfu7etTzal7K9FH
+	bFHU6WR8mYzQEwQ3UfDGtJ5bjvcGbA9G0Q6wD9HWvCzpGMPN3eMZStfPmXjsw0BUja+CiSfvnV7
+	p6g+d5/l6ArWLCxQcAqVZ536Y=
+X-Received: by 2002:a05:6102:6444:b0:79c:99ea:2c9a with SMTP id ada2fe7eead31-7ddbffe5806mr521180137.11.1797946507561;
+        Tue, 22 Dec 2026 05:35:07 -0800 (PST)
+Received: from kernel-test.us-east1-b.c.kerneles-bugger-518311.internal (218.176.24.34.bc.googleusercontent.com. [34.24.176.218])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd908fb1b3sm3153205137.10.2026.12.22.05.35.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 05:35:07 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: kelvin.cao@microchip.com,
+	logang@deltatee.com,
+	vkoul@kernel.org
+Cc: Frank.Li@kernel.org,
+	george.ge@microchip.com,
+	Markus.Elfring@web.de,
+	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	rcu@vger.kernel.org,
-	Boqun Feng <boqun@kernel.org>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Matthew Wilcox <willy@infradead.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Andrea Parri <parri.andrea@gmail.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	David Howells <dhowells@redhat.com>,
-	Jade Alglave <j.alglave@ucl.ac.uk>,
-	Luc Maranget <luc.maranget@inria.fr>,
-	Akira Yokosawa <akiyks@gmail.com>,
-	Daniel Lustig <dlustig@nvidia.com>,
-	linux-arch@vger.kernel.org,
-	lkmm@lists.linux.dev
-Subject: Re: [RFC PATCH v2 12/15] tools/memory-model: Let a grace period bound a plain load
-Date: Tue, 22 Dec 2026 05:34:17 -0800
-Message-ID: <20261222133421.1669848-13-puranjay@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261219155230.1085431-13-mathieu.desnoyers@efficios.com>
-References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-13-mathieu.desnoyers@efficios.com>
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Subject: [PATCH v4] dmaengine: switchtec_dma: check ioremap() return value
+Date: Tue, 22 Dec 2026 13:34:47 +0000
+Message-ID: <20261222133447.3504-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CADy8qZi_9=oL2Su_dpmWan-=sYz137OhzS3XbWBhPRRRUdscGA@mail.gmail.com>
+References: <CADy8qZi_9=oL2Su_dpmWan-=sYz137OhzS3XbWBhPRRRUdscGA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,164 +107,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 10:52:25AM -0500, Mathieu Desnoyers wrote:
-[...]
+ioremap() can fail and return NULL. Accessing the device registers
+without checking its return value may cause a kernel fault.
 
-> --- a/tools/memory-model/linux-kernel.cat
-> +++ b/tools/memory-model/linux-kernel.cat
-> @@ -164,6 +164,7 @@ let rec rcu-order = rcu-gp | srcu-gp |
->  let rcu-fence = po ; rcu-order ; po?
->  let fence = fence | rcu-fence
->  let strong-fence = strong-fence | rcu-fence
-> +let nonrw-fence = nonrw-fence | rcu-fence
+Return -ENOMEM on mapping failure and reuse the existing memory
+cleanup path without attempting to unmap an invalid address.
+Consolidate the -ENXIO error handling.
 
-You asked in the cover letter whether this is right for the model.  I
-think it is.  explanation.txt already says r- and w-bounds differ only
-because smp_rmb() orders only loads and smp_wmb() only stores,
-"otherwise the two types of bounds are the same".  nonrw-fence is
-defined as strong-fence | po-rel | acq-po, and the later "let
-strong-fence = strong-fence | rcu-fence" only rebinds the name, so
-strong-fence silently stopped being a subset of nonrw-fence; this line
-puts that back.  And every rcu-fence link is po ; rcu-order ; po?,
-whose end points are rcu_read_lock()/rcu_read_unlock(),
-srcu_read_lock()/srcu_read_unlock() or synchronize_*() events, all
-compiler barriers, so the compiler can't move any part of the plain
-access across them.  A short comment next to this line saying that
-nonrw-fence must include strong-fence might keep the next rebinding
-from repeating this.
+Fixes: 30eba9df76ad ("dmaengine: switchtec-dma: Implement hardware initialization and cleanup")
+Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+---
+Changes in v4:
+- Remove the blank line after ioremap().
+- Consolidate the -ENXIO error handling.
+- Keep the Fixes tag on a single line.
 
-Of the litmus tests in tools/memory-model/litmus-tests and
-Documentation/litmus-tests with this series applied, only the four you
-expect change with this patch.  In a couple of thousand generated
-three-process RCU/SRCU hand-off tests, races only disappear and
-final-state sets only shrink, and the negative cases (use
-after rcu_read_unlock(), mismatched srcu_struct, ONCE hand-off to a
-plain store, two critical sections against one grace period) still
-race.
+Compile-tested on x86-64, Linux v7.4-rc4, with W=1.
+No runtime testing on Switchtec hardware.
 
-The changelog needs a few corrections, though.
+ drivers/dma/switchtec_dma.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-> Fix this by adding rcu-fence to nonrw-fence as well.  rcu-fence then
-> bounds a reader's plain load, as it already bounds a plain store.  Below
-> the new line, only r-pre-bounded and r-post-bounded use nonrw-fence.  So
-> the change affects only the bounds of plain loads.  It bounds them in
-> both directions.  A load in a reader that ends before a grace period is
-> bounded, and so is a load in a reader that begins after one.
+diff --git a/drivers/dma/switchtec_dma.c b/drivers/dma/switchtec_dma.c
+index a386c3a28..31c11c176 100644
+--- a/drivers/dma/switchtec_dma.c
++++ b/drivers/dma/switchtec_dma.c
+@@ -1262,6 +1262,10 @@ static int switchtec_dma_create(struct pci_dev *pdev)
+ 
+ 	swdma_dev->bar = ioremap(pci_resource_start(pdev, 0),
+ 				 pci_resource_len(pdev, 0));
++	if (!swdma_dev->bar) {
++		rc = -ENOMEM;
++		goto err_free;
++	}
+ 
+ 	RCU_INIT_POINTER(swdma_dev->pdev, pdev);
+ 
+@@ -1283,16 +1287,14 @@ static int switchtec_dma_create(struct pci_dev *pdev)
+ 	chan_cnt = readl(swdma_dev->bar + SWITCHTEC_REG_CHAN_CNT);
+ 	if (!chan_cnt) {
+ 		pci_err(pdev, "No channel configured.\n");
+-		rc = -ENXIO;
+-		goto err_exit;
++		goto err_enxio;
+ 	}
+ 
+ 	chan_cnt = switchtec_dma_chans_enumerate(swdma_dev, pdev, chan_cnt);
+ 	if (chan_cnt < 0) {
+ 		pci_err(pdev, "Failed to enumerate dma channels: %d\n",
+ 			chan_cnt);
+-		rc = -ENXIO;
+-		goto err_exit;
++		goto err_enxio;
+ 	}
+ 
+ 	swdma_dev->chan_cnt = chan_cnt;
+@@ -1329,6 +1331,10 @@ static int switchtec_dma_create(struct pci_dev *pdev)
+ 
+ 	return 0;
+ 
++err_enxio:
++	rc = -ENXIO;
++	goto err_exit;
++
+ err_chans_release_exit:
+ 	switchtec_dma_chans_disable(pdev, swdma_dev);
+ 	switchtec_dma_chans_release(pdev, swdma_dev);
+@@ -1339,6 +1345,7 @@ static int switchtec_dma_create(struct pci_dev *pdev)
+ 		pci_free_irq(pdev, swdma_dev->chan_status_irq, swdma_dev);
+ 
+ 	iounmap(swdma_dev->bar);
++err_free:
+ 	kfree(swdma_dev);
+ 	return rc;
+ }
+-- 
+2.43.0
 
-It doesn't affect only loads.  A plain store has to be r-bounded as
-well, because the compiler may add a load to it: ww-nonrace requires
-rw-xbstar for a plain first store and wr-vis for a plain second store,
-and those are built from r-post-bounded and r-pre-bounded.  So
-store/store races change too.  RCU+sync+handoff with the reader's load
-turned into a store shows it:
-
-C RCU+sync+handoff+store
-
-{
-int x = 1;
-int *y = &x;
-int z = 1;
-int done = 0;
-}
-
-P0(int *z, int **y, int *done)
-{
-	rcu_assign_pointer(*y, z);
-	synchronize_rcu();
-	smp_store_release(done, 1);
-}
-
-P1(int **y)
-{
-	int *r0;
-
-	rcu_read_lock();
-	r0 = rcu_dereference(*y);
-	*r0 = 2;
-	rcu_read_unlock();
-}
-
-P2(int *x, int *done)
-{
-	int r0;
-
-	r0 = smp_load_acquire(done);
-	if (r0)
-		*x = 0;
-}
-
-exists (1:r0=x /\ 2:r0=1 /\ x=2)
-
-Without this patch herd7 7.58 gives "Never" with "Flag data-race"; with
-it, "Never" and no flag.  I'd say so in the changelog and add this test
-next to the other two.
-
-Also, what gets bounded is not only the accesses within the critical
-section.  In the "before" direction it is any plain access po-before
-the reader's rcu_read_unlock(), including one before rcu_read_lock().
-In the "after" direction it is any plain access po-after
-rcu_read_lock(), including one after rcu_read_unlock().  Both are sound
-by the compiler-barrier argument above, but I'd describe the bounded
-accesses that way.
-
-A smaller one: "P1 found x in y, so its critical section began before
-the grace period" is more than is needed or known.  What follows from
-P1 finding x is that its critical section ends before the grace period
-ends; a reader that starts during the grace period may still be waited
-for.
-
-[...]
-
-> Real code does this: an RCU callback marks an object free, and another
-> CPU reuses it.  The descriptor pool of rcu_txn in this series does so
-> (RCU-txn+recycle in the next patch).
-
-This patch is independent of rcu_txn and changes the model for every
-herd7 user, so I'd send it on its own to the LKMM maintainers, and have
-the rcu_txn series list it as a prerequisite, since RCU-txn+recycle and
-RCU-txn+recycle+own-section in patch 13 report a data race without it.
-"In this series" and "the next patch" won't mean anything there; the
-callback example stands by itself.
-
-[...]
-
-> Fixes: 15aa25cbf0cc ("tools/memory-model: Change definition of rcu-fence")
-
-The history in the changelog is right, but the false positive is older
-than 15aa25cbf0cc.  With the linux-kernel.cat of 0031e38adf38,
-15aa25cbf0cc's parent, 15aa25cbf0cc and 4289ee7d5a83, RCU+sync+handoff
-reports a data race every time.  What 15aa25cbf0cc changed is that a
-plain store in the critical section, against a READ_ONCE() after the
-hand-off, went from racy to race-free while the load stayed racy; that
-is where the asymmetry comes from.  I'd drop the tag, which also keeps
-a change to the model's semantics away from stable backports, or point
-it at 0031e38adf38.
-
-Finally, I think explanation.txt should describe this.  PLAIN ACCESSES
-AND DATA RACES explains bounds only with fences on one CPU, and its
-only rcu-fence example is the store case where no bound is needed.
-Something like this, after the "y = 2" / "y = 3" example, with
-RCU+sync+handoff as the example:
-
-    The rcu-fence relation can also act as a bound, even though the
-    marked access doing the bounding may be on a different CPU.  An
-    rcu-fence link from X to Y starts with a po link from X to an
-    rcu_read_unlock(), srcu_read_unlock() or grace-period event, and
-    ends at, or with a po link to Y from, an rcu_read_lock(),
-    srcu_read_lock() or grace-period event, possibly after a chain of
-    several grace periods and critical sections.  All of these are
-    compiler barriers.  Hence all the machine instructions for a plain
-    access X must be po-before the first of these events and those for
-    a plain access Y must be po-after the last one, and the
-    Grace-Period Guarantee then says that X executes before Y.
-
-    These bounds depend only on program order relative to the calls
-    delimiting the critical section.  A load before rcu_read_lock()
-    can be post-bounded through the matching rcu_read_unlock(), and a
-    load after rcu_read_unlock() can be pre-bounded through the
-    matching rcu_read_lock().  And since the read bounds also apply to
-    the loads a compiler may add to a plain store, rcu-fence can
-    remove a race between two stores as well.
-
-Thanks,
-Puranjay
