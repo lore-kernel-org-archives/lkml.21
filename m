@@ -1,105 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.139
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797955784;
-	b=p0RS9waSkvB/srTuJG2wTyaqzdncfCY6ACeuFA3LJRwJj+yJ4nGXx24vtcS0YrWv4nyd
-	 GvBKgfj0puvdysexUCv6R2aGNJg34WoXJWPAZyaI21ZozgNJ6QPHSOpZtdOy9xYHT3X79
-	 Pmd/+qu8zDFoPTboisf8ZtqdZuOwsWnnjK3VGwS/MKRhSQqSLz5SgCXcAjVcNArCFUAPU
-	 D+XIPv9ZkNgm68law25S9coP+onzdqj2toB2hduybhtKg3Wg9/YOT/StgteBgivLEDN9O
-	 O6wY9GyxipNXaDPI5gp9szuktr3zddZJlMvuOt3rflw5YyPH5tSwHaXOpn7/EhH4n8A==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797955788;
+	b=a7R9RfCnLEozKwVURRv4mlBezwOL2wuKF9mFQQLqFq/B3U/yvCMxpAMrU/n3tOWn+f7i
+	 aneYBHZrtYlNhFeN7SGqd1EpadKWWCvprsEImaGVfUY92scYD5esWtu88vSrJm12efgEj
+	 N+g11rFZrhNGEGD8NVqv89tsipxASCZlK/YM1rXamQdHL+3isy8PRhO32ZKRMaNnO2rYm
+	 /kEqqA+rPWSsOBMPAgY+TXv0ak6qd4RRIURHuNdxuil+fLTA2TBt1V4PDJgShOlaw24uN
+	 vBTF5ywbexATnaViktiG2nxN8ZZmiDpcHCbXRmhyo5F5M6qTqcJ4CrzndLTVrLBxh6g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955784;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zHC9WXy36CVU4yshE4/p44W1hxy+jJ0xDfzdfL93HzU=;
-	b=Eis9Z4R4crfD/QSwOS4AkNWWyAt/ClzLf2DYa+YjxUTHeE4KO3gd7OWVJYQ/IpdFEarY
-	 ECAVdLN0GKao1z/kOGO9MJgpeXleq4sqEyiyGKMA87yCGEMdVWGMIEnu+ZaTS6W7BEtAX
-	 YuxaZitFxYRppiIwF+4MsYu5L5bRKzyXvmjI6Y4rwRSiBW99Z/mP4YQuHuEYymdl8uZg/
-	 F9Hi/DSV1ujDvf8zn7vbiPtoeRuB2JG8MXlZCH6dY5iO38gnsvttuH2DXbRnG0k8Xmg3Y
-	 z2HUfBHJxyskB548LxcnAfBrHohoW7Xw7Vy4QLQI6uyRyqBChB0wOA8/YowMbKjC4yQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955788;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cnj+MyfaVFGSv5FhrYUjTkx0drP5gmv3ByKYExMpfDg=;
+	b=pvsvJJ7PScswu0H2R/cY+8xGj5zXBmRKhc3lXO2hvcjGGm4ljOosOPI7FaTbTkIbabkB
+	 J43sTBHSNV4Vr54UKgUbKfl5lafQX9OwcCS834+Gxwpm6BdPC8LnjnlkI8aCb56YeEuXu
+	 k+acW2JkwWJgsc3EKE2X6UbLaMaqBaxtt0DFJzyYl5jNq05MNKrvqhorSLtVxuHGJ14A1
+	 iDxd196Fx/pyYdnANrtWqQB2juwiDYHQeCrnlihPa3QEfGKeexsyqXwLzmrC3kfSk0Gtc
+	 yFxXbxV9sNmOlvQi2MBMnyFqj9bf5nRTXr6vCnNdATmKr8x2agoGG684GzBttOcV4mw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cEYxgO3y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLzfQKEb;
+	arc=fail smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB7B9606A31A;
+	Tue, 22 Dec 2026 16:09:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLzfQKEb
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797955788;
+	b=BUtet5XrlzHXRbvjsSqu/wKS8ysN83uhhjr/2SyzvkkYvjQq8fCqmi+zciN0lEArgxtn
+	 HO/FYqFukPFOqa8LuJXuuYhtQnIZT4mLz3GcMxXp+A3qs4TVaExlj+FYzj6xfCXMR49aR
+	 30E8l9o70HNXuW8mwi79+V8z7ILpy7cYPxtzUyH36LXmAboPx6BxC7AHd6+IqBaUicTTs
+	 LfNALQveo6FEiC3rZ18hpfR+XBEc+eznORvb6KUZV9w+Zkm5todDmVYF4YBpRSlmDArxT
+	 hdkezFZcyByNdDdjpU5UgWMPX7MnecU/2PSmyIsaSxC1Fe/+KGDfsPuQl1v3ehfUGuw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797955788;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cnj+MyfaVFGSv5FhrYUjTkx0drP5gmv3ByKYExMpfDg=;
+	b=DvQ7n5lbvntUrXr94ZqcqWH04OcANGnhQ9UEEkcJvH11UBrQvd8JcNXDpcNN6sMpv2fs
+	 jsMvjF4Pgp//RLLfVEWE7r+bqqm+2OyluUiiGcyPNKB7+8zR6KSe/yfxUp36TpTJEgrpc
+	 cwnP8NRhuf+6t05Nl7CrPhOHEYGq7N1R200JpqsshWrdtC1CZoOYyVuxaGVb64tgTSILi
+	 mpeXdo6j8VqASUvagmXuEM5Yfpa8UgfLvS3JgJ8tiaqos+ZYD3r6p4hMkJ1Bq+BLi41lW
+	 DjqN0bMweEHIXdlshGwbIE1QUXB8rh3haiNXZmIuqjbAIMjgtfB4an2JThrgRjEMV8A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE37606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:09:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EE37606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cEYxgO3y
-Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71baaabbbb1so326431eaf.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:09:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797955783; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Y3xv7ZH8S9VZbj0/HbtGuZT2MsihHeOlfZkEArMVcssVHYl3j8qHcTDup+tQvT6e5D
-         C9pElGfFIwIu2j4VBvAHhyvYo5PM455FQ7D61BXVGhfSRlyybBvw6EImIddcnEU2gnO0
-         n+gDc73ppun15sgT7+Gj99oPsVRquLc4e7KGf+QOCWiE8lO8IZZZIf5+prUpaBAoRZWK
-         fkP/IUWV1eS4bsE8y3kXjijzmgTg7s/Ai1/GYKDu6B06tl5FD/4wO5qfzlK8ucuI9lAT
-         bzT5vVcGLb1MtJn5KJaCgXhoOrLtgZZ8laCFeBky5aIsTDfQ4RvChB63xDDGJpNt/Jla
-         5vFg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:references:in-reply-to:dkim-signature;
-        bh=zHC9WXy36CVU4yshE4/p44W1hxy+jJ0xDfzdfL93HzU=;
-        fh=7z66XDpIkOF/aZ6IFswMZJubKnTwc0fUQBq8ptT2LsI=;
-        b=riZmTH24bFfxEpgsqANqZQrXAdbwtA2QX4q2WwueGfwnzQILN+8DAiK1TAzZpe3+ZS
-         uzIS/sHmN1EjaQd8DSMD4dNyn8adCIEDAYK5VlDlBli/Ia1pMwtXY8kO0fIzgzq7pyhw
-         /Ak96a9IPKhPmwqqTCQmCmA9gKjonrzVjyery1JZ2ZXwLbQzsuadeuHbu3y/r/CnZ7/q
-         4pWFm6QS2QaYecit2HC/Oxl+peCGOEGJlv+JHXWkDiwHumJ6la4wJZI3Uw2vr+HJD3sp
-         yBGF6g0Scic2Ln8duXOhuUsLns+c0pkxrn8TOgwUOjBd9zPSRl27KVEW1wz1JjQzq/Yz
-         PK6w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797955783; x=1798560583; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:references:in-reply-to:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zHC9WXy36CVU4yshE4/p44W1hxy+jJ0xDfzdfL93HzU=;
-        b=cEYxgO3yvEH5YTA8qDNGPM/k6zf2v+LMYItQXnlNDvin52Bk1pQhyg01HJ/gLb2LMd
-         ERFcYsG3upRdhzdugt7snRsX7KDT/qYdOViYkcvxfuWmt4sgQXNhxRBXeBhsyu/3aTg+
-         tv1va1L5wxOdvTgEZxL+s+WPYlLSw8aNxXSm4ORieVYTFzW/DD0CHgZ3DecFJXFjKw0i
-         Ya5O3OuRwBo8BCjzVAzV+14MqnuCaFOVONM+WpaSIa2QGYxmo/okWDMEWSPLbZeU+lvL
-         sK0uOfgnzf2fVYe+tCqstTtiRtoWb/ncfgp5XPnA0K1Bg4neOiUzAtfQlwGht9LOBXkr
-         XZfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797955783; x=1798560583;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:references:in-reply-to:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zHC9WXy36CVU4yshE4/p44W1hxy+jJ0xDfzdfL93HzU=;
-        b=uvocOoz9waiR8gkbOWzkzx4UGghfnz5r5a0kJ7VYbuSpYTOReemOuvoQobCXTQIS9I
-         IR0e3PCPRXB/oHbv0pJzxYvYiBVOMwghjxekQdCxMH/Epsb4o9fcHQg6UCIsD5VjMCMH
-         08HDVEaTnmCc2HaaOrlNkahksUoN6ZeRZWkjqx38vnkRWYmmOczl+9FQvE5qnxJ5Lpbt
-         8bCjaa9s5s2z1DLJu3sVWSU07iSLpUfL+T0FDxJNu14qd7DQ/AKqEpIPsxMo1VZNdw3U
-         MiYy86aIiiMi2eQXJAHbtGdmNCqf04ar9JuCRct7VPdmJn4SDVTtPdQ5P9OgkhKO/PtX
-         epxA==
-X-Forwarded-Encrypted: i=1; AL+hErEl42M1bNRBIuio34awXIHKdOFpW2HaC8G76eW2dzjjg5X0yyyQJBU5zb2J5zMinLF5jQWf3EJQY1SgRz0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEPnOIs7EqQeeACImciq9s85ZU1+hojUH/8/EaC7DXdVteQ/4RE
-	f2tziutu/yRh5lA4/wye7ur8NCoGAWQlyH+rsmhRIll+9cpa+ntTTDOMHMDKZij9aUCqLOVLprS
-	UGyCM9srk7pzOFr04QqZSXPB61sZFWk4=
-X-Gm-Gg: AZFdTZfoSq0CE+KQ8tToyPVOfDta9XWfGivFtkMMSGAfPwAyhA58CUvF7fWgIwY4hr8
-	raNvfsdUJRP7c+Xqzv4CSqgONDSWJ4DkgwgYtzcBlnu7sXz1WojwBxgrsphPhKjTzwzjOYcoWbA
-	kIuHhosE6O/RqY1j66yRl4pDeh4xYm5zXQVHdZLZxUcmvgt+WaWYUKJZcsLL4urQ9laoZ+sYNu8
-	V7ciX3AU2l6h4+uNEhWRiQhEGbp5l6YSaOte6bcIu0xKBc/S+J+74NMPjwGqkYJuC98xjnvRGNl
-	wgglIGs+C7D+vnYm8P/onSrFQATBOZzu8uoqxq8/2VHVVecAwrqIdFNtJpm9csbcuZ4VcBs9ZrJ
-	//dfeQnEW8367VE0F6+6Iw+b8RDRNq08RfrAHq+q3/yuVJKfRw5YQ31GoDQ==
-X-Received: by 2002:a05:6820:6ac3:b0:71a:fcbf:2473 with SMTP id
- 006d021491bc7-73ac505d851mr1859792eaf.40.1797955783090; Tue, 22 Dec 2026
- 08:09:43 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 22 Dec 2026 08:09:42 -0800
-In-Reply-To: <87d888170d540764f8e64c5fa127b9190072a775.camel@linaro.org>
-References: <20261221-regulator-s2mpb02-v3-0-98160fd7eabf@gmail.com>
-	 <20261221-regulator-s2mpb02-v3-3-98160fd7eabf@gmail.com> <87d888170d540764f8e64c5fa127b9190072a775.camel@linaro.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id B139E1F000D9;
+	Tue, 22 Dec 2026 16:09:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797955788;
+	bh=cnj+MyfaVFGSv5FhrYUjTkx0drP5gmv3ByKYExMpfDg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=RLzfQKEbF+nfHWZUWNxN1OAo5jJVhFvaEyBcUHADf+WwSlFP98Yxjfx55G5lrmO8r
+	 oPpzV5ZcKnx4RHE7DyoQWjpziKI63lfsuMdUXXK2Baq5DggdF+Dd6U4oBQFcRzoO2f
+	 bcL/69L0FhrEuN4xnHNbt5Fpwj0FGAvEMERoH3SxvDlpC8jk4cPc0X9Pw9mN/RyDF1
+	 OOmYivPOyT98e/lkblXTzerPlBIhd4scsCy4mx9QbTGzXBcG1CwnzR+1//WJw06Y6n
+	 VBXzlpF2cdqiYry+OdgaYAsRhRcAO1wFVa2ilnap1s98bIrMhPctu0DKB9YebfhXLP
+	 KSJBLq55lZA6A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 415465687E;
+	Tue, 22 Dec 2026 16:09:47 +0000 (UTC)
+From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
+Date: Tue, 22 Dec 2026 16:08:03 +0000
+Subject: [PATCH v3 02/30] libceph: hold a write while the pool it is sent
+ to is full
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,41 +83,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Date: Tue, 22 Dec 2026 08:09:42 -0800
-X-Gm-Features: Aa3M54qkL5kwtALx36kuS4hY1UOr1W_4jV9ofooh2WW6nFXJoYMffSPTf8INfsU
-Message-ID: <CANiBRxfM4Edo0YRWFeyGUQqrB1J-WgJkdSrbnUoj9-Jg0-Wouw@mail.gmail.com>
-Subject: Re: [PATCH v3 3/4] mfd: sec: Add support for Samsung S2MPB02
-To: andre.draszik@linaro.org
-Cc: krzk+dt@kernel.org, conor+dt@kernel.org, lee@kernel.org, 
-	broonie@kernel.org, lgirdwood@gmail.com, robh@kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-samsung-soc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-libceph-ec-direct-reads-pool-migration-v3-2-a0d2eba46bc1@uk.ibm.com>
+References: <20261222-libceph-ec-direct-reads-pool-migration-v3-0-a0d2eba46bc1@uk.ibm.com>
+In-Reply-To: <20261222-libceph-ec-direct-reads-pool-migration-v3-0-a0d2eba46bc1@uk.ibm.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ Alejandro Pacheco <ale@alepacheco.dev>, 
+ Daolong Zhang <dlzhangak@isoftstone.com>, ceph-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
+ Alex Ainscow <aainscow@uk.ibm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797955783; l=4968;
+ i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
+ bh=4ciF9nReKJP3sjYwZCSW8t/1NuP1a8+d30Jp0pU8JQA=;
+ b=JZS4dRGet3J74zsEmq6rj5KJhMIY8H6AYPpLMSo16g2lDDH4s6HYYGLnRqtCQZVbEmE4Gc4En
+ CVFSMmGPDNEAGfEhA0reUWfFo/72Y1XfXHAS+nbJGhLlXRjMzioieCj
+X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
+ pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
+X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
+ auth_id=1568
+X-Original-From: Alex Ainscow <aainscow@uk.ibm.com>
+Reply-To: aainscow@uk.ibm.com
+Content-Transfer-Encoding: 7bit
 
-Hi Andr=C3=A9,
+From: Alex Ainscow <aainscow@uk.ibm.com>
 
-> are you sure you don't want interrupts?
+calc_target() pauses a write on the full flag of the pool the write is
+sent to, the cache tier of a pool that has one, but __submit_request(),
+abort_on_full_fn() and scan_requests() looked only at the pool the
+request was made for.  A write to a full pool that isn't the one it was
+made for was sent all the same, for the OSD to drop, and with
+abort_on_full it was not failed with -ENOSPC.  The other way round, a
+write that __submit_request() held for the pool it was made for went out
+with the next osdmap, as calc_target() found nothing to hold it for.
 
-The chip does have an interrupt. The Samsung driver maps one source,
-IRLED_END, to INT1 bit 5 [1]. The regulator driver doesn't use that
-event. The binding describes the interrupt line, but the only child
-I register in this series is the regulator.
+Look at both pools in all four.  A write waits for the pool it was made
+for, as Objecter's does, and for the pool it is sent to.  Keeping a
+paused write back when an OSD lifts a backoff is left to "libceph: don't
+send a paused request when a backoff is lifted".
 
-I'd leave the line unrequested until there's a consumer for the LED
-event. In particular, the parent shouldn't disable the line during
-suspend when it hasn't registered an IRQ chip.
+Written with the help of Claude Code, an AI coding assistant.
 
-In my held local v5 draft INT1 (0x01) is marked precious in
-s2mpb02_regmap_config so incidental reads don't clear pending status.
-I haven't written INT1M (0x02) yet because its reset default and
-interaction with the flash LED block haven't been tested on hardware;
-would you prefer masking INT1M at probe until an LED child is added?
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
+Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
+---
+ net/ceph/osd_client.c | 32 ++++++++++++++++++++++++++------
+ 1 file changed, 26 insertions(+), 6 deletions(-)
 
-[1] https://github.com/project289/android_kernel_samsung_universal7420/blob=
-/cfd6a2f80d15ff7b8e71a8a3c85b4d174c4bf378/drivers/mfd/s2mpb02-irq.c#L41-L43
+diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
+index e52b5966179b..f4ac215db9e7 100644
+--- a/net/ceph/osd_client.c
++++ b/net/ceph/osd_client.c
+@@ -1528,6 +1528,17 @@ static bool pool_full(struct ceph_osd_client *osdc, s64 pool_id)
+ 	return __pool_full(pi);
+ }
+ 
++/*
++ * A write waits for the pool it was made for and for the pool it is sent
++ * to, which is another one for an object that has migrated.
++ */
++static bool target_pool_full(struct ceph_osd_client *osdc,
++			     const struct ceph_osd_request_target *t)
++{
++	return pool_full(osdc, t->base_oloc.pool) ||
++	       pool_full(osdc, t->target_oloc.pool);
++}
++
+ /*
+  * Returns whether a request should be blocked from being sent
+  * based on the current osdmap and osd_client settings.
+@@ -1539,7 +1550,7 @@ static bool target_should_be_paused(struct ceph_osd_client *osdc,
+ 	bool pauserd = ceph_osdmap_flag(osdc, CEPH_OSDMAP_PAUSERD);
+ 	bool pausewr = ceph_osdmap_flag(osdc, CEPH_OSDMAP_PAUSEWR) ||
+ 		       ceph_osdmap_flag(osdc, CEPH_OSDMAP_FULL) ||
+-		       __pool_full(pi);
++		       target_pool_full(osdc, t);
+ 
+ 	WARN_ON(pi->id != t->target_oloc.pool);
+ 	return ((t->flags & CEPH_OSD_FLAG_READ) && pauserd) ||
+@@ -2505,7 +2516,7 @@ static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
+ 		   !(req->r_flags & (CEPH_OSD_FLAG_FULL_TRY |
+ 				     CEPH_OSD_FLAG_FULL_FORCE)) &&
+ 		   (ceph_osdmap_flag(osdc, CEPH_OSDMAP_FULL) ||
+-		    pool_full(osdc, req->r_t.base_oloc.pool))) {
++		    target_pool_full(osdc, &req->r_t))) {
+ 		dout("req %p full/pool_full\n", req);
+ 		if (ceph_test_opt(osdc->client, ABORT_ON_FULL)) {
+ 			err = -ENOSPC;
+@@ -2514,7 +2525,9 @@ static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
+ 				pr_warn_ratelimited("cluster is full (osdmap FULL)\n");
+ 			else
+ 				pr_warn_ratelimited("pool %lld is full or reached quota\n",
+-						    req->r_t.base_oloc.pool);
++						    pool_full(osdc, req->r_t.base_oloc.pool) ?
++						    req->r_t.base_oloc.pool :
++						    req->r_t.target_oloc.pool);
+ 			req->r_t.paused = true;
+ 			maybe_request_map(osdc);
+ 		}
+@@ -2733,7 +2746,7 @@ static int abort_on_full_fn(struct ceph_osd_request *req, void *arg)
+ 
+ 	if ((req->r_flags & CEPH_OSD_FLAG_WRITE) &&
+ 	    (ceph_osdmap_flag(osdc, CEPH_OSDMAP_FULL) ||
+-	     pool_full(osdc, req->r_t.base_oloc.pool))) {
++	     target_pool_full(osdc, &req->r_t))) {
+ 		if (!*victims) {
+ 			update_epoch_barrier(osdc, osdc->osdmap->epoch);
+ 			*victims = true;
+@@ -4016,6 +4029,13 @@ static bool pool_cleared_full(struct ceph_osd_client *osdc, s64 pool_id)
+ 	return pi->was_full && !__pool_full(pi);
+ }
+ 
++static bool target_pool_cleared_full(struct ceph_osd_client *osdc,
++				     const struct ceph_osd_request_target *t)
++{
++	return pool_cleared_full(osdc, t->base_oloc.pool) ||
++	       pool_cleared_full(osdc, t->target_oloc.pool);
++}
++
+ static enum calc_target_result
+ recalc_linger_target(struct ceph_osd_linger_request *lreq)
+ {
+@@ -4064,7 +4084,7 @@ static void scan_requests(struct ceph_osd *osd,
+ 		case CALC_TARGET_NO_ACTION:
+ 			force_resend_writes = cleared_full ||
+ 			    (check_pool_cleared_full &&
+-			     pool_cleared_full(osdc, lreq->t.base_oloc.pool));
++			     target_pool_cleared_full(osdc, &lreq->t));
+ 			if (!force_resend && !force_resend_writes)
+ 				break;
+ 
+@@ -4099,7 +4119,7 @@ static void scan_requests(struct ceph_osd *osd,
+ 		case CALC_TARGET_NO_ACTION:
+ 			force_resend_writes = cleared_full ||
+ 			    (check_pool_cleared_full &&
+-			     pool_cleared_full(osdc, req->r_t.base_oloc.pool));
++			     target_pool_cleared_full(osdc, &req->r_t));
+ 			if (!force_resend &&
+ 			    (!(req->r_flags & CEPH_OSD_FLAG_WRITE) ||
+ 			     !force_resend_writes))
 
-Best regards,
-Jiang Tianyou
+-- 
+Git-155)
+
+
