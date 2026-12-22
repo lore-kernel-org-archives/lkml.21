@@ -1,183 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797907795;
-	b=Cw77oWO6/MK+usG34l1xcBrwYmpAg1YOL1S0d42rjA4nvGtRKrn67ky6YUtcf81kq93Y
-	 XCTLOpvW5XDtmEPxY9RBsOGgTV3U4yqzr0Mu5gqIgREocihNsWb3VnQF1GstDDEUG2F9H
-	 EiXeWm/jIWVKphl8OtBmp925i/jjRegHXNks5NldO3VSEgQezkVn5fKpU+8q9j0sHIA9R
-	 JLC8AcqIVr12vb1Shx4Ar2HvflE/7anSHSbXGVKp4s3uLyPA6GyzaEDjbn0mMzYq7lUTB
-	 aVtCC7asfkB/KJoTgSexn+8Dg/u630PSiiyfNQbBdhHxh1lTBX1suUFeSnibCZ/Dn5g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907795;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=QkOYhQplM0e9i/oL6JpUOurmLao8mUN7+GPuZ5gCBRM=;
-	b=2BP+sNtcACThS2kaz/eayDnuRqOKEmHKQlPWekYoKOC99Jj9RSRQJfYPnW24XTDwJmqg
-	 LXie6x8PSUFEgphIox8x0Y3hhTBPVgSFuglxNDTk6/dnZWJ4q7pXSlsajmYAXR6xJ66rV
-	 L/rKMqumZZe3BHkdN8SJvZxLvcWi1dd5KvSYiKVvyp62rzKaXAXTBtt1yOBRJvE7+qDWo
-	 caD5Kvl0oheB3vJPE4sLNEKbGIwAHiAeg4P2izR00l68t5ochqO5ve7qOmV2XYBQzJDc7
-	 K7gBUfElZGsm9+HeWaD8cxOyhTMw7WuGgjVyFmFgT95qeRdtlDbXwUA3T8cF8yh1g5Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M0VCNVMx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797907867;
+	b=P3fJa1WlqM8BCyXGTt/V0esg7+sRlJ3gRu7sWR+GGh8LbwNK5XEDe7jKsSaTMghfk211
+	 6IKcD4zPV6wbTLXVZfJzEPtYr3K9znigBJLVt/LwO1TwMr91CqeAKnVNMi/MdjEgfqnTk
+	 lFuvYV49feX46RMLq7p/4qUh1lXg8fY3BIXq147FxuMi0h3mLr62RkQCScs/2a6xlqzuf
+	 LsgphgOiD67CR5T5RxR0RxWNLjgKF8h/E0VE0SKYQWDEmI9B/6sa6141uxeuu5KKPWzIO
+	 jvaKnx4621A80F9TDn7ibYzXelOQPOc6E+hzSKHx1dRA5QnR5q+0fR8sXdjqgLBzk5Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907867;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ApLuKsbplrjDnp0X5vxpmAPohRpQ5Iw1vsV9ImfQ6ls=;
+	b=TXOowLyXseuv2qlZDg2l+vFgmFJToObIyRcNdLMysuzkrakTkZmUPu+h48RynVKYyC38
+	 C0ls2kxEy6dolHwHbdvYN3uCus3KmMKm3E1WT6jd/gSwzvvh/1RGwfVI0vZmT0Pp9JvSe
+	 WdZQQ+5dnnBIqDoptn5p/EnOJ6/TIwpzmL1LdQNQRQH+PXvR4Bt+qvdPKX0J+GFD4jvTF
+	 qyaczc11x8jgq0SKfkMNMN83EBY2udgNH1bRjZt3Db8ThMpL1aYXcVoLfnKys+EjG6qn7
+	 xkolnnKY1REOR6feCTAdbJAihdgTmDSNcvvv++Gt8LfkrmQaiga5StMXWizq164BJ7g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vOQVK6PY;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA93D606A31A;
-	Tue, 22 Dec 2026 02:49:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA93D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B04606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:51:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7B04606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M0VCNVMx
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vOQVK6PY
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e44359a6c7so144053b3a.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:51:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797907795; x=1829443795;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=QkOYhQplM0e9i/oL6JpUOurmLao8mUN7+GPuZ5gCBRM=;
-  b=M0VCNVMxIvM9g0ywLJa1qxcyo6uQV3mUXg8t8fRk5UXXh/a4nwiRaKuC
-   HqWlb2kCZB0RrPsyLVRcLzTNMnZF1fXXmN3h27v3LgwW+FfYZf8lqJSzN
-   8Y0dVZaqCZI8bok2nCJZwaldNcuEMVPyYmvGhAMFnRvxi+ARN41P9KUNt
-   gwsMhbal3BEjMjqWFvbOIEtVKD7JKIR/fD0FIeAFsQisRwi+2bAKjYdLX
-   KXLStq68XudAh55VTEc9G9lByLYvvwTxaMv6q4CLG+X+itksdoaHZlBa8
-   aEgIQ3wCempa5lhzCrQ5gzG0mr/XW7ZAZJMLIn1VLcATmvFJVcax2UQ7K
-   Q==;
-X-CSE-ConnectionGUID: NtEG75xUSk6FSI6FGLOe7g==
-X-CSE-MsgGUID: LBXPT5vTQHerRb6zQyouOQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6609336"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6609336"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:49:54 -0800
-X-CSE-ConnectionGUID: dzHFyAfmRsGTqMpo8a6N6A==
-X-CSE-MsgGUID: e/wsalAARheDAsLtXMvfvA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18966144"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:49:54 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 18:49:53 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 18:49:52 -0800
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.23) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 18:49:52 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=h/DongT9p//DjpNbDeQSvgdv3Kys0JeIVNu4FLiBRGmzwI6U9VImu/Pby6oyjFVyKhkFJ/ZCt/Fy3wIE3/GCU18o4rWCVnXjaWZXj+74+yG2ARg4171WW1cr+zoIanlFSNWPaojcCy0j+SNe42FURYM/KDKWTFWPnxDi0rpUgF1CblmvESuTVZ8NZJh2yCpiCSPGPq810tMAHBi+yxGkK5N57Qhbi36WkhOzc1fPrd4bnJT6xETr5Vf9nq016ldE5eUaFx71rqg6v03ftNmWNr3oDz9yH5bbK2hI696wAqk7YS1JzI4rRPTWlWFa7Kl68C3Pfx1cA1g3qIbA/mvkHA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QkOYhQplM0e9i/oL6JpUOurmLao8mUN7+GPuZ5gCBRM=;
- b=nGU60o5/pfFH+4apgFgLtdml7R7fnhcUl4ptdgzNc57l8EADQ7w/p79lDxA4sWV8B1A6Fmyxz0ZfmNPcXPm+F0/h3dwYw7KuKUFR6glpXtBKoD9bNQfAk24v/USPz5IavjslL4hHlnlSuw66I9+2YFVGWoov3dXHqlz94NfQ/ngCANp8Wgvl1Z89QkrUplSZfTaz3eoCVpmqYdK1+60xfl3Gygz6JGwV6r7rVV6Tkx1wyg2KMKwIgUQsXphSdgoeQe1EjVPu1YFk9S3tu6wKRJmBGljPidFbINlk/M8mvb906fgQ0fW9a7hoJpJda8kNOT0e1+PjqoLXcPQKL618eQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com (2603:10b6:303:9e::22)
- by LV4PR11MB9516.namprd11.prod.outlook.com (2603:10b6:408:2dd::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 02:49:49 +0000
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225]) by CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225%6]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 02:49:49 +0000
-From: "Tian, Kevin" <kevin.tian@intel.com>
-To: Lu Baolu <baolu.lu@linux.intel.com>, "iommu@lists.linux.dev"
-	<iommu@lists.linux.dev>, "x86@kernel.org" <x86@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>
-CC: Jason Gunthorpe <jgg@ziepe.ca>, Kiryl Shutsemau <kas@kernel.org>,
-	"Edgecombe, Rick P" <rick.p.edgecombe@intel.com>, "yilun.xu@linux.intel.com"
-	<yilun.xu@linux.intel.com>, "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao"
-	<chao.gao@intel.com>, Binbin Wu <binbin.wu@linux.intel.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Joerg Roedel
-	<joro@8bytes.org>, Will Deacon <will@kernel.org>, Robin Murphy
-	<robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
-	<mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
-	<dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
-Subject: RE: [PATCH v4 0/6] coco/tdx-host: Introduce trusted DMA
- initialization support
-Thread-Topic: [PATCH v4 0/6] coco/tdx-host: Introduce trusted DMA
- initialization support
-Thread-Index: AQHdie8fRqBwFIQXQ0O39raFmR+YpbdoZy/Q
-Date: Tue, 22 Dec 2026 02:49:49 +0000
-Message-ID: <CO1PR11MB4835F27145693782DA1458638C58A@CO1PR11MB4835.namprd11.prod.outlook.com>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
-In-Reply-To: <20261212035940.504658-1-baolu.lu@linux.intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CO1PR11MB4835:EE_|LV4PR11MB9516:EE_
-x-ms-office365-filtering-correlation-id: e04bdc63-e72d-4772-6f3e-08df5fd63f01
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|6133799003|10067099003|18002099003|22082099003|261028144727099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261021135927099003|261021121427099003|5023799004|11063799006|56012099006|261102123227099003|38070700021;
-x-microsoft-antispam-message-info: qmsbQtEfTIZVssE3tlWyENoIKQzC7GxVPROkr/ceolXMy45CodU7CWlMgPLMYHgCF9Ofmj07I34FjU7OdUrPVAdWxkDSc9KJ+Ow5jTUHoJXf9B9eMgtpiS64dB7e8rr5FNEG0bYq9uXM1tDa/2BkiWTlnQ9lAp/XTaj/62cX8eKfVmgSeNceautdvQMUSpLZAxeziTC2QVvJxh8f4rCRB3qgWffYIr9WD6SVjIF77pA72NCo592ffw+fs5PqlEXkS7dkcaxup/owznWI5BWRxzLSi2O/mDf3wgFbuBpvuZj2hxIXOKFz38a7VPlXaHUSqRl0E3TSfzN/UFfevC8jzkc6IbwkLCfinvj0GxsBDqFL/n3FRZUKrsUj3Z3/+rNkNHlDfk7/bAFICTGNyhICM3c+AqO2BQCCbSclxIqyDlU7i4fZ9+WkXGTJlxsErCEInwrtvJxzqfbljd/lW2E0T/kLXAaGE2z7O2Pd0gIS+ck7SakC4NhyXlPp7w+NjnrqcTATcwLVHOMcoljJ3wLJTD2qzwEpuWBuryqBG1qFu1Mx8wbtuwK3pDpUz7Rty/hr9uiFtuAxVBOVfrAe/GPt7uBv+C72dxUP+REnGahadmKOqZYoTpl1yaJMr5/VoDSvIENVWtUDbConU+2g3w22eAQ2NtDzZUibQYjZ5gfO/u+CR4LP7VvsvwG9a90jJm2UOf5UowU83jQMRlL8MHt4uBWyFJUIhPnywPeYCv220fs=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4835.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(6133799003)(10067099003)(18002099003)(22082099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021135927099003)(261021121427099003)(5023799004)(11063799006)(56012099006)(261102123227099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?5ajOIwvp2BdW0Ht0VVEJKz2OWpDeVRFE+I1XNqEQsHv9Zl1RpjE+Q6lGFKPQ?=
- =?us-ascii?Q?/OEl8MTY+FL9+L7OfAjnfNbPmIUsJQJiZMyu59Crz1UAEBtmapVEY74wfawh?=
- =?us-ascii?Q?ykudZDAFpWA4hQ4WUkuVSN5RTcIF+R088wbkP/zRL/+6vvUwv7eXobgLTcda?=
- =?us-ascii?Q?k+TQ2S2GTrp+KI/MouzzYWvqd3ao3mQu6iTv/AbXke/2rOkzJhLG8ONwAGdI?=
- =?us-ascii?Q?LcebhkBFtccWZ63ALX9kwrFG+q2iFHMhkkC2gp+b8Jvb2XmOh2crb05Yqbnf?=
- =?us-ascii?Q?dEflKhy3QC9yusacg2qq+L27QjtwTg82qauaYM89jBO4m7H38pdINpD0NfqH?=
- =?us-ascii?Q?rsdjoij4v6Zc3QiWWzlFbWWFa4HkFkNb9YZDuW7M+s6wGoeoAk/tPTOrjALo?=
- =?us-ascii?Q?cqbWwGa30GAbgWbcEGlPVbS3AWwGiJcvdQxTpRh4cndGOHXvoRUijpdsd73k?=
- =?us-ascii?Q?lxNDZcq635+YNb/TQRiopSlu+IvCezylENh3P02XtAJwMQVgBvJMEs6uJzzM?=
- =?us-ascii?Q?wdRSc5pUsxSTmfPUlPIFu1Q6PMCbqXVU7qHDD7EJbzQAltlsM96Y1kGZijKw?=
- =?us-ascii?Q?0iUkM5O3H7owZnGiXWBOSZHMH6Rh4+wLzqFqVjWnLEsQ1q2kfJWC740wodjS?=
- =?us-ascii?Q?Ub0G+mfJZKu/eTAHbcdcH6TD+a0OFgMPXaUAwNtGuALo3Q8G+Wi1HKiKGrQ+?=
- =?us-ascii?Q?3QTHTnhihZ6CnjgitW3GmiyaG0SbYc9KIIUBnmt6VfzRXl/kgn2Q0I8Iur9o?=
- =?us-ascii?Q?bfRCzihboAwN15bcFCS7n6flLqrrLjpQOtUsb4mI/gbGpUagVe1dYZMe0KHq?=
- =?us-ascii?Q?FOvSKQDHiB+rJIbnEVzZUtTEZ08A5ytLMIUiq2woLw1CgbmvdFAstPil3ODL?=
- =?us-ascii?Q?duIM5rb9+tZidgFCmfCTyHuXMtz24681VTyt1vZaIs0pG6915kWILYCNfQt2?=
- =?us-ascii?Q?nutaGvDqxQ48Ksg6eICgyEdOCCSjgQRYeBRon7MYWFUBrDhFQpVHrwfTuSDz?=
- =?us-ascii?Q?z9Jl6AS7ObSveMCKQKmLvO5zydsewFl1IqZ8uVpmBfC3Kh96qDZdOFl8uBZ1?=
- =?us-ascii?Q?YO0/sdxYaJiE+ruGS0y9cZxc5lEbJb7erU6EHnkALgAzQHELot2arkc3nBBm?=
- =?us-ascii?Q?L4L2oBFlnWdybe2uEgg5e714u3hb3uS6NqZfy/QnXFwm0cDS+IYUDBK2BRKu?=
- =?us-ascii?Q?19blMWqfrvN2gyv96tAFSjkaWURwj5oaNzwp775bIn2rRQKBLBO6G8jCnFiY?=
- =?us-ascii?Q?imstOpx9tfvE9ZCrLfc4cafbQO4BziG2lDVM8vf36QOdZq3jAMVEL/hfYrBA?=
- =?us-ascii?Q?eJknNs/GQ1yWdMudjhl4fVYmgiAdC/zzFbez4Z7tIm8itmkYmRFbf7Bswq1q?=
- =?us-ascii?Q?MpJB6Lj03hQo761v7Vepm4/nGzmq/RHFlHoNfG3Lkj/rzexlJzWlufXWFZwS?=
- =?us-ascii?Q?DL5WKYDXK+FNqNHLeTrVTqX2pRnBcdwO495dfoACqcOUjUh476TUwD/ZeO96?=
- =?us-ascii?Q?dWIa+E1hHdKqWSGEXYPv/aOxqAJM1ZzuKJ+OtM7xpNSAe2rCIhyqcoZlkQfN?=
- =?us-ascii?Q?N1sQU15u8Ws3QhohAwtI9T31gkYCSX2jQkhdnew6n/u4gWt27f4zqoRwtDWA?=
- =?us-ascii?Q?/U/+DzIAcmJBkMveh4NH0UivhPmAYEqJ1t5l3KQJsIm3ICWNmlxM67uGXAd9?=
- =?us-ascii?Q?7Ots0PAR8FR/p+y2YLu59ECqwmnGjULeT9KyixrpahXUEhte02Z+BgP583Gs?=
- =?us-ascii?Q?id/UPDF/nw=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+        d=gmail.com; s=20260707; t=1797907866; x=1798512666; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ApLuKsbplrjDnp0X5vxpmAPohRpQ5Iw1vsV9ImfQ6ls=;
+        b=vOQVK6PYUJlRuiz4E2w09E5WPQSitx1UBTh3X1cBo/jWhiCtYZ/snqh/Tfmt2Jg2HK
+         5pGBA7UDTnCvLBd3qlj0wYbzHzPSF54jFe8ZiFDAk9o+Yu9lZSMHYxTqIbDPeck6d5JU
+         lK1Clb2HFU2NcxotaFz8pdFnotpbbyYmY/28C3ytCcdR5iIoTvCyGFQMvYZCMmB9UwZA
+         MgbbRW3/bD165o6wQ87HYIrBs3R+NKtwRUE8gLvkJkRLezsYS1fO7KicQ3z2INjN3sl7
+         zNBLNmApj5P1mJM/5dMnwT2YUi4AykObMufe7M26Vo3hxjI38XVmOpnpWDAA4D/VpmRp
+         9vDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797907866; x=1798512666;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ApLuKsbplrjDnp0X5vxpmAPohRpQ5Iw1vsV9ImfQ6ls=;
+        b=XjCR+ITCur3+EFpyzcCwVe4yEJ5SwYLpoIomPL8SPVo8UNZYIdGR415vHQwSSO7jWH
+         8B8Mk6/N5htKT9KBMzuB8xqmL0fPCazk1nkr1ESBB0Y+RknuLsvMSSBiRIc53m5J1jKx
+         uIY7iu9DQljFCe4NQgSQQsqDMIj+puxGu4D0ZEgthLv3EUbMNfiM8ppx/gdV+c36WwQt
+         viEjXucUdkGppM3QuvS32Fsn3E6Bvu4/+9jw6T+mdEEjHsCA1N7N16MP2g0KdQqRNOjQ
+         UfXRsUJ7Vm3XnYMNOkqSnstDRTm6upfYti6GFFNZ2j3l+a7bFBrCBHcT/0KdWe7gK5Wd
+         PuAw==
+X-Gm-Message-State: AB4q+uGHEI73QO/oYhDEipFyIm6/JcwYgocv8GSlAco6PmFdGyZqtxwf
+	0U2IlCpFotEP0Mdz8l/NjnYdkp0foibhDSrpC8qUTzVPDeEL1n4D/SgW
+X-Gm-Gg: AZFdTZew3mOD/ixNV+wge5YJyabS3q1eyoGMtMMibGfIBaV7Qo/TcxDpREyelhXm9cZ
+	Dm6K8SgKFrJd9sY2kk0gJeOf951vx41bjCQ3h9RT91idERWSY2n5Nx3H1BRxh7rWYoCsgO7gN07
+	ogDmg3dsOVgL/71+qELt7M9XOLcLk80CWgTLTpkOhTypqS5EW7QzH3TkyMBR1pKguOM43F+07bT
+	XeC7OmAwQrX09WX60JTNfHcNk//qtxAR8VMVUY5kAIyN6xB99iLEKxARZAUd5Yfb7FCTd86vAn+
+	DoozVD7uQfAI3qZVH/9aq+/w5zMLhfGdMPqw0RQ1l/5qvfXuS4QfUN73eeyolo1spzcvK7nOMy/
+	OaTl0uF5WmZq9EA5eWVsJAh2/S4nlZObYc1jcdX21SqMBvSxiXfcqonoWhhneN7/JobvuUD0Qp9
+	slOAFb8yHPWO12ve1DEE3d3LhDi8D85EbNZ09mLg0sGrYSNkd9C94v11Iat9tED0BRZMSs9m3U0
+	6wL6QffnsdqHLYeZrX8t9GjQ1ReokITLoxZ1MhsiwwmJYsRVi+G2b84aEHAi5EfOK8jwFyN+Cmh
+	i6RRbqMdWcHzSQqHKzGJa9gSGYxCCANWTuWc5S/Ik/la3WtsM62n/UQALY3EHUiISyQMQbDz5b9
+	k7nlz9/M=
+X-Received: by 2002:a05:6a00:2e13:b0:8f2:40d8:aff8 with SMTP id d2e1a72fcca58-8f274dafdf9mr563136b3a.12.1797907865967;
+        Mon, 21 Dec 2026 18:51:05 -0800 (PST)
+Received: from HFGF46V04Q.bytedance.net ([203.208.189.14])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm7006605b3a.37.2026.12.21.18.51.00
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 21 Dec 2026 18:51:05 -0800 (PST)
+From: Lian Wang <lianux.mm@gmail.com>
+To: linux-mm@kvack.org
+Cc: linux-kernel@vger.kernel.org,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Chris Li <chrisl@kernel.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	Kairui Song <kasong@tencent.com>,
+	Jihan LIN <linjh22s@gmail.com>,
+	Kunwu Chan <kunwu.chan@linux.dev>,
+	Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	linux-hardening@vger.kernel.org
+Subject: [PATCH v6 00/15] mm/swap: introduce a priority queue for swap device allocation
+Date: Tue, 22 Dec 2026 10:50:40 +0800
+Message-ID: <20261222102026.16f384397572-1-lianux.mm@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -187,100 +105,186 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: Ubgwf2/O3ZSyxTJgmKQBRaZSJSNzeMfyvCoNZ8bTJYTm88d2VKsGEH5apHujNokRmYk/lSVdxE87UYmajX3wFeIlUq2k6/qU+kDM7MFQWyFDXRr5n9pLMToDxQEh4vSQFaa50OZ2K9GkppektigUXMUXjfhicp0cCWKLKI9sWtjeuGsTg18BmrpO10RVLJnU7gKpPW6oM+adZ3QWR9I+weiwvlGrNzIrVQ7xSP1NV7OKzSoytqLHnVXTSydXw6UdmAgd/Pv564R/4VDTrtaBqDyi7cFBEoX2XlTAoltjBfSmTYCQX1lM76k3fieOV90ctt4scB4XY60MtKaCF8AlYQ==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4835.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e04bdc63-e72d-4772-6f3e-08df5fd63f01
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 02:49:49.4265
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: xgrMW/4xzYY4yqT2EPKSghrc0KzwZnv+SqJKRMo3Pd5y89z26mawMz/opt264BnpzgLajzOxTwtgY1ajLJR23Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV4PR11MB9516
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-> From: Lu Baolu <baolu.lu@linux.intel.com>
-> Sent: Saturday, December 12, 2026 12:00 PM
->=20
-[...]
-> TDX mode also prepares the IOMMU for trusted DMA. As described in the
-> TDX Connect architecture specification [2], VT-d provides:
->=20
->   1) A trusted DMA translation root table
->      - A second root-table address register restricted to SEAM SAI.
->      - The TDX module programs it with the root of the trusted DMA
->        translation tables.
->=20
->   2) A trusted invalidation queue
->      - A second invalidation-queue address register and dedicated
->        head/tail registers, restricted to SEAM SAI.
->=20
->   3) IOTLB / DID isolation
->      - The TDX module owns the half of the domain ID space with the
->        MSB set. The host is confined to the lower half.
+Hi all,
 
-No need to talk about 1) and 2) as they are not touched by any code
-in this series. and nobody knows what SEAM SAI is.
+Happy holidays! I don't want to interrupt anyone's break, so please
+feel free to set this aside until you're back. It looks like a few
+people could use these patches now, so I spent part of my own break
+preparing, testing and posting this revision.
 
-let's just focus on the content necessary to help explain this series.
+This is v6 of Kairui Song's swap priority queue series.
 
->=20
-> The intended TSM connect path initializes the I/O stack on the first
-> device connect behind an IOMMU. It then stays in TDX mode until TSM
-> teardown, avoiding repeated setup and clear operations on reconnect.
->=20
-> While an IOMMU is acquired for TDX, the VT-d driver confines host domain
-> IDs to the lower half and blocks writes to its global command (GCMD)
-> and enhanced command (ECMD) interfaces. TDX guest and device flows will
-> be addressed in later series.
+Special thanks to Chris Li for helping bring the series down from
+19 patches in v5 [1] to 15. After reviewing v5 [2], Chris replaced
+the per-priority rings with a flat array and a one-word availability
+mask. This lets patch 11 handle traversal and rotation directly,
+eliminating the need for four separate follow-ups (v5 16-19).
 
-details like this can be left to the individual patches. otherwise there ar=
-e
-too many knowledge points to be digested in the cover letter. this can
-just stay as a high level description about restricting the host accessing
-to certain registers when the IOMMU is put in the TDX mode.
+Today the swap allocator can reuse a cached per-CPU cluster before
+checking device priorities. When selecting a device, CPUs rotate a
+shared priority list under swap_avail_lock.
 
->=20
-> Known limitations
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+This series selects the device first, then looks for slots on it.
+Each CPU tracks its own position and page budget within each group
+of equal-priority devices. This takes the shared list rotation out
+of the allocation path. Swap priorities, memcg accounting and limits
+are unchanged. There is no new userspace interface.
 
-it'd be good to split below into real limitations (due to architecture)
-and TODO items. Now they are mixed together.
+The array holds devices in priority order. Under the swapon_rwsem
+read lock, the allocator takes a local copy of the availability mask.
+The first set bit identifies the highest priority with a candidate.
+Each attempt clears one bit in the local copy. For a large folio,
+retries stay at that priority so the caller can split the folio
+before trying a lower priority.
 
->=20
-> - TDISP connect operations are not fully implemented yet. TSM registratio=
-n
-> is
->   currently disabled.
->=20
-> - TDX TDISP is not supported when Dynamic PAMT is enabled.
->=20
-> - DMAR hotplug of TDXCS-capable IOMMUs is not supported.
->=20
-> - tdx-host now depends on CONFIG_PCI and CONFIG_INTEL_IOMMU.
-> Disabling either
->   also disables its existing version reporting and runtime update service=
-s.
->=20
-> - The VT-d syscore suspend guard does not cover hibernation-only
->   configurations (e.g., CONFIG_SUSPEND=3Dn, CONFIG_HIBERNATION=3Dy).
-> Addressing
->   this in a separate thread is planned.
->=20
-> - A failed TDH.SYS.DISABLE may leave an IOMMU in TDX mode, causing a
-> kernel
->   panic during shutdown. Refining the IOMMU shutdown path in a separate
->   thread is planned.
->=20
-> - Dropping VT-d PMU counters with inconsistent capabilities leaks their
->   capability arrays. A separate fix patch is planned.
->=20
-> - VT-d PMU overflow status may remain pending after unregistration. A
->   separate patch clears this before the PMU is re-registered.
->=20
-> - According to section 2.5 of the Intel TDX Connect Architecture Specific=
-ation,
->   certain PCIe Root Port and Root Complex registers are also locked by
->   TDH.IOMMU.SETUP. Addressing this in a separate thread is planned.
->=20
+This series applies on top of mm-new at 14b95caa9960 with the
+off-list fix [3] applied first. I sent that fix separately because
+the existing plist allocator also needs it.
+
+Changes since v5
+----------------
+
+- Kept the swap header and hibernation cleanups (01-02). Split the
+  enable and disable helper extraction from the change that narrows
+  the scope of si->lock (03-04). Kept the common swapoff cleanup path.
+
+- Simplified the iterator and distinguished all descriptors from
+  writable devices (05). Clarified when readers take swapon_rwsem
+  (06) and how swapon publishes swap_file, restores the reference
+  and enables writes under one write lock (07).
+
+- Preserved the original order when a device fills up (08). Mark it
+  unavailable before checking whether to schedule reclaim. Retained
+  per-device cluster selection (09) and the restriction on direct
+  reclaim when allocating cluster metadata (10).
+
+- In the flat queue (11), dev_group[] maps an index in devs[] to its
+  priority group and group_start[] gives the group boundaries. The
+  availability mask replaces the tagged pointers.
+  Rotation uses fixed per-CPU storage and skips groups with only one
+  remaining candidate. A rebuild assigns starting offsets in the order
+  CPUs appear in for_each_possible_cpu().
+
+- Dropped v5 patch 14 to keep swap_active_head for queue rebuilds
+  and swap throttling.
+  A failed swapoff rebuilds the indices before restoring SWP_WRITEOK.
+  Throttling uses a read trylock. Removed the available list and
+  plist_requeue(), but kept swap_avail_lock to serialize updates to
+  device state and the corresponding queue bit. Renamed the off-list
+  bit to SWAP_USAGE_UNAVAIL_BIT to cover full and disabled devices
+  (11-13).
+
+- Split the single-cluster discard helper from the policy change
+  (14-15) as Chris suggested [4]. After an order-0 allocation fails,
+  the allocator scans the array for pending discards, takes a device
+  reference and drops the read lock before I/O. It retries allocation
+  after each cluster returned, with a limit of one such cluster per
+  swap type for that folio.
+
+Testing:
+
+I ran Kairui's benchmarks [5] on one x86-64 host, one 64-vCPU KVM
+guest at a time. The table compares the 7.4-rc6 base (14b95caa9960)
+with the same kernel plus the off-list fix [3] and all 15 patches
+in v6.
+
+For kbuild, I built the same source (4dbe24720eb3) with
+x86_64_defconfig, make -j96 and eight 8-GiB ZRAM devices. Each build
+used a fresh output directory. The BRD test used twelve 8-GiB RAM
+disks, a 24-GiB memcg limit and one invocation per kernel.
+
+  usemem --init-time -O -y -x -n 32 1536M
+
+Times are in seconds (means for kbuild).
+
+  Workload        Runs/kernel   SYS: Before -> After      Wall: Before -> After
+  kbuild, 2 GiB        12       8131.20 -> 8000.58        242.19 -> 240.39
+  kbuild, 3 GiB        12       3972.04 -> 3946.02        167.22 -> 166.93
+  12-BRD                1         67.53 ->   59.39          4.54 ->   4.41
+
+With the full series, kbuild used 1.61% and 0.65% less system CPU
+time at 2 GiB and 3 GiB, respectively. Elapsed time fell by 0.75%
+and 0.17%. BRD throughput (48 GiB mapped divided by elapsed time)
+rose from 10815 to 11139 MiB/s (+2.99%).
+
+Effect of the swap queue (patch 11)
+-----------------------------------
+
+I also tested two intermediate kernels against the same base.
+Both include the off-list fix [3] and patches 01-10. Patch 09 moves
+the per-CPU cluster cache back to each device, so the allocator
+must select a device before it can reuse a cached cluster. The
+second kernel adds only patch 11, which replaces shared plist
+rotation with per-CPU rotation.
+
+  kbuild, 2 GiB (mean system CPU time, 12 builds)
+    Before:          8131.20 s  (global per-CPU cluster cache)
+    After patch 10:  8713.76 s  (shared plist)
+    After patch 11:  8083.86 s  (swap queue)
+
+  kbuild, 3 GiB (mean system CPU time, 12 builds)
+    Before:          3972.04 s
+    After patch 10:  4362.86 s
+    After patch 11:  3969.00 s
+
+  12-BRD (one run per kernel)
+    Before:         10815.42 MiB/s
+    After patch 10: 11452.47 MiB/s
+    After patch 11: 12206.19 MiB/s
+
+I used one boot per kernel for each benchmark. BRD throughput was
+6.58% higher after patch 11 than after patch 10.
+
+With per-device cluster caches, patch 11 reduced kbuild system CPU
+time by 7.23% at 2 GiB and 9.03% at 3 GiB compared with patches
+01-10. This brought system CPU time back to within 1% of the original
+baseline at both limits, while still letting the allocator select
+a device before looking up a cluster.
+
+Thanks to Kairui Song and Kunwu Chan for their feedback, and to
+Youngjun Park and Baoquan He for their work on per-device cluster caches.
+
+Best regards,
+Lian Wang
+
+[1] https://lore.kernel.org/all/cover.1795439990.git.lianux.mm@gmail.com/
+[2] https://lore.kernel.org/all/CACePvbUV+EDwwmjeER3AHrr=CgdFiGd-hRyqNqKr-MUp4VR5Uw@mail.gmail.com/
+[3] https://lore.kernel.org/all/20261220142710.2727-1-lianux.mm@gmail.com/
+[4] https://lore.kernel.org/all/CACePvbWxj51BCy2-JVDQwqsZtBxNzUVkRHOu1NdzR+VXntWUUw@mail.gmail.com/
+[5] https://lore.kernel.org/all/20260714-swap-pcp-priq-v1-0-de9b164ed419@tencent.com/
+
+---
+
+Kairui Song (11):
+  mm/swap: remove unused parameter for reading swap header
+  mm/swap: clean up hibernation error handling
+  mm/swap: extract swap_device_enable() and swap_device_disable()
+  mm/swap: clean up and document swap device availability flag locking
+  mm/swap: introduce swap device iteration helper
+  mm/swap: change the swapon lock into a percpu rwsem
+  mm/swap: serialize swap publication before removing swapon mutex
+  mm/swap: consolidate swap inuse accounting helpers
+  mm/swap: remove available list
+  lib/plist.c: remove requeue function
+  mm/swap: extract the discard of one pending cluster
+
+Lian Wang (3):
+  mm/swap: avoid direct reclaim when populating swap cluster metadata
+  mm/swap: add flat priority-ordered swap device queue
+  mm/swap: bound synchronous discard to one cluster per swap type
+
+Youngjun Park (1):
+  mm/swap: change back to use each swap device's percpu cluster
+
+ include/linux/plist.h |    2 -
+ include/linux/swap.h  |   40 +-
+ lib/plist.c           |   71 ---
+ mm/swap.h             |   12 +-
+ mm/swapfile.c         | 1077 +++++++++++++++++---------------
+ 5 files changed, 606 insertions(+), 596 deletions(-)
+
+base-commit: 14b95caa99603d7d1c5554485075c7363a5d50f8
+prerequisite-patch-id: 0203d8528449a6cd565eb0ddf0cccd6106ea9aab
