@@ -1,84 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797899927;
-	b=A+DmYXyav32VsgDjH3vMM81sxV5virNBQ7nlZ4FMo9PGhVtwnrBIA45oa1Lq5V55I+e4
-	 Ok1JvzpRauFaeTHOYjlth23p2N/j6z/qubXfAaM4rLhyaDIOzxGYKT9bx0ztkqJt+g/eq
-	 Y9myrsfka0PIdTNrN9LfburhH1clf805m0gTGkjTnCm3XU0eibz1ypVv3PMW4esRu92+T
-	 rWklLRXTF+Ulie3uXCHU8HAEjyfloM0WNSR52x+lcd4DLTmO0in8QenPFk/NXMG0qRvox
-	 ILQzq/GTArI4QGw4r6sMJqVoEVTbSt8XD4yKoarkM++Py+jSfayp9oEgvJL9W2UyOyw==
+	t=1797900051;
+	b=sdjCqnV7CCN4gFbwH7LGezwx5TqHP33ydkC8Hx4B6ViMx/qp0ufA9uopHna+mILX99p/
+	 0ORxPRjiNFjei1gFdSh8eii43guUvhgI4B5vI5mjquWg1hAtkxUYgRufIELpCu8VIlV7T
+	 2S/3x0+lzXyr40ZvGI1i8BkTzcolLqhu1FKSWtz1sQ4HDVHR61rD/exz394pmffNnqvPh
+	 BkVCgqYFxHMdILNMk/CRqFsaktvvyCXPlD5Mi3DBjI/nH8/oghgyY0e9YJUuEsQxEui5Z
+	 kDvbbEQvQf4FdnMDDtIwHEpjlcyXXMCEIYNwXNeBa/Nv3APBpTzqwkMU7DVsTpz2tVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797899927;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=IcSvWt82xzjYbM9FWFWaXWeeo4gwDevh6qQdajOEQG0=;
-	b=MrXw6ET7P7EOf+38/5O3E6qAODun1ktlS/V6pSggF1czJwJUO/Cnngf/C8Bl+BCUYINw
-	 S1GatTvjlTGfVyUWq+YKMNmVaGkERU3dFjXo13D6kTreBUZsDX/SU1jMmIMTmfd1qRnyu
-	 m72RV+bZGPuCZZcv8YZ/6lekS7lV8ePvrslCuAEt7ea54VsVlkpE8OfNR68eCliKiftnc
-	 LmLJp4oZ5eG5RhC3WH7oMnJiYJl2s3rHgkFkUmWDRr3haBAsuL9luQ9AAZEkMQaheLBLz
-	 2pIJbBhLBwgTDnFdCKkOslV0jbistiJuSVXd/93yUfCkftfG+e0Uvoc0KnJcOd8k9kQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797900051;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=vbm/4URHi/sv4RMCpLg8ZBjRMD/QpfhuMtyme0Qn8ys=;
+	b=SikQq6r8Xy4EhrcGFnuKE7WZM7hrzDD2YaJYekK5zELazx8WY4K4uDqrF2rzzWdCy9tq
+	 MZ+ZQktUHDKM3qVd1WlmYVLbVc1Nx9il1vIeB86da+VlTc3h6TwEQAH6RtqUz4ZUEnqIQ
+	 tdheRSN5AD26yqZhV8svVhrGCwhFGiHq8y/z0AZHIH3AWd0WNZTYQNLKTyg50sAZXJaP7
+	 f1j5fVfBxAs4x5cmQkI+AeHTZykJfh1aB12CAcIS2jq1Immk5KFH7r/YBzf0INSGXb9Sp
+	 4UGUUq1y8lApBGETfjhPFg0LgTS+26f5wyLxhtN7x3woNp/syWvM69cbFVDnvDapNow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b="DBm/cl+z";
-	arc=none smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b="F2RQ/7jj";
+	arc=none smtp.remote-ip=103.209.128.252
+Received: from mail-m128252.netease.com (mail-m128252.netease.com [103.209.128.252])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F195606A334
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 00:38:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F195606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D167606A31A;
+	Tue, 22 Dec 2026 00:40:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D167606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=DBm/cl+z
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6d2903075dbso182187a12.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 16:38:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1797899920; x=1798504720; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=IcSvWt82xzjYbM9FWFWaXWeeo4gwDevh6qQdajOEQG0=;
-        b=DBm/cl+zC2epO2Mh0tfafc92pckCvUOux1pMh/DHn1ksy8pJa65uDjilTmHKZzoXfC
-         VrokC0F2gnxri0wPo4V+UR9heu/DimYXGEf7aDmeGgYVDtNO+fWHE1y7U4whHTASITQ2
-         Ds/SAuVkBXwKmgxAXMPo2HsyUhDPkcYuniWw4zydkdc85DRnQzZL7BlztsBWw+k+ztJb
-         W1TZK/i44HZjIEvy8cufg+/DAEy+YNwjvmZ7OIWkT8GgZHaQ19LDWqN5tpyocIv/XrOt
-         fz3eZSYQGHPY9WCE9UUxKZYkGBoBchSlOr7d24ubQoj2bKE5ywxzrPl6Q0c96btcgFVd
-         GCdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797899920; x=1798504720;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IcSvWt82xzjYbM9FWFWaXWeeo4gwDevh6qQdajOEQG0=;
-        b=GvWc0+gY1dPX9YGFNjsQO1BQsDuWUhuMRWRtkX+dqUxxI2nA5IJbeUkRG1v/RVeBTH
-         zIGVbNKZpn4DZwmI2KXqoXVYh937wFIa0d7N1iYHNt4uNTdfCVbdHrZLM7wrr+oALxLB
-         bHxUFdyO8pz6Jyfs2f7RajYNHdGfaD3SpyCeyNKuUoT8KWNe/IsXBCwuX2v95mdD4cX4
-         HZ9Qq0AGxmi6nQwJwCWcDJDiheHsHlTw1VR3L25uoPgKZwKbVxgm7+PDbofzP/ov/wgX
-         fbmsLjm1QJMYR1u6x0sEDq+oM9rxXoQe8gqj6JhchnHWflsJSla6w7w+PoQP48ZuuUz7
-         Y9+w==
-X-Forwarded-Encrypted: i=1; AL+hErGPWXVQS61d01DsCjNyk3oQyJkqCDEJV+gV+uKMvyzV6qbz0Ga33Z/Ggwal1k/QBsldgMJ0AymddpV6EtM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRkDNCHgySAgTAbBzHfq67lXLD8XfjeKLWxK+d/xlVEDlEvo1i
-	JbM+hfTiuqtiZj7gxbwJR1zXaPxrglexIs/4Bia69rL1E2WB+KwAHK7zn0zEZmEXrA==
-X-Gm-Gg: AZFdTZcK9rFNEHKMgCNJ0W3fXv8VaGBrPZ2OMP3ZAQH2O1bUXReEzFmhARzZQssPutQ
-	bTUbCcSsLcfAAjRopTNb3pw6M1DP0thu1jTfX1dYJAGN2oP0aaak+8dk71dqbDsW7GS9y6HdMWL
-	X0f2BUuwTz2aIUVBCFrS/yVhENGse/oIXOd7RR6KKINKA+UujPKmu03VJiw+hb6TJxl27vqzWDC
-	Hp9lfvu4pvoqe+hG6Wolr2nmYMjvFkXEyttzIR2ybS4ucCrM30k3EgzaisFlmrHeg3FdXymx7F4
-	pzzhJ0qgBKmYO1OH1NMqSlAf+B6akr29hZdEC5a1R9UKrINHVWwG15IM6WIM5+AO2nLln6p841n
-	9CJ0MPDJlAIkkWnzo8sDQISTvEF95Ap7FQJPH4TVNmCmzd5c37qEw+YH9D7LNHxIewVxx6QDf9J
-	41UO5AdGZudBXakBg6HMXLZ/u2pOOa8IA6FVqjGBd9A5vYLljaOHuOFGrQ0Sm7b/uWvJgxZ+CA2
-	jTfdPgxITVorGwA5UxgYrXozbDu3ta35LPiLkekAw/6+yrJpjlOj8itRKgI7RYABVagWMyGThpx
-	tVkZxKXnv5cuVLyMD3qBjrW3y5JIY7B8MOO/pIbKNj9S55J3ElB5ZH4n1/qXDwfdiVgVbQ==
-X-Received: by 2002:a05:6402:13d5:b0:6b7:1d67:eeec with SMTP id 4fb4d7f45d1cf-6d2ff5e4c19mr167058a12.14.1797899920306;
-        Mon, 21 Dec 2026 16:38:40 -0800 (PST)
-Received: from localhost (c131-94.icpnet.pl. [85.221.131.94])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce43f60cd2sm2117899a12.11.2026.12.21.16.38.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 16:38:39 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=F2RQ/7jj
+Received: from [172.16.12.48] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71bfa2665;
+	Tue, 22 Dec 2026 08:40:38 +0800 (GMT+08:00)
+Message-ID: <c34af693-a5ed-4ebe-8291-da33b00db59a@rock-chips.com>
+Date: Tue, 22 Dec 2026 08:40:35 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,166 +47,214 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 01:38:38 +0100
-Message-Id: <DNQUBW9A0PT3.1JZ9BFTDCSHUJ@9elements.com>
-Cc: <verdun@hpe.com>, <nick.hawkins@hpe.com>, <p.zabel@pengutronix.de>,
- <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
- <kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
- <ratbert@faraday-tech.com>, <marcello.bauer@9elements.com>,
- <linux@armlinux.org.uk>, <tan.siewert@9elements.com>,
- <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <netdev@vger.kernel.org>, <georg.hackel@9elements.com>
-Subject: Re: [PATCH net-next v4 5/6] net: ethernet: add HPE GXP UMAC driver
-From: "Michal Gorlas" <michal.gorlas@9elements.com>
-To: <netdev-bot+sashiko@kernel.org>
-X-Mailer: aerc 0.22.1
-References: <20261217-umac-v4-5-5b09ed224277@9elements.com>
- <179787964766.3147.16663954144813611385@kernel.org>
-In-Reply-To: <179787964766.3147.16663954144813611385@kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@rock-chips.com, linux-pci@vger.kernel.org,
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Lucas Tanure <tanure@linux.com>,
+ Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+ linux-rockchip@lists.infradead.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] PCI: meson: Raise N_FTS and advertise the matching L0s
+ exit latency
+To: iav@iav.lv, Yue Wang <yue.wang@Amlogic.com>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Heiko Stuebner <heiko@sntech.de>, Hanjie Lin <hanjie.lin@amlogic.com>
+References: <20261221-b4-pci-meson-n-fts-v2-1-55d95465c3c9@iav.lv>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <20261221-b4-pci-meson-n-fts-v2-1-55d95465c3c9@iav.lv>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa29b31723e03a4kunmd987071a2f72fb
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQkNIVhgdTRgeThpDSk8fHlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=F2RQ/7jj16xtww6MZhAeaZPcLEGy6aqP4VU5vPOUytCX2OhNrtpHcWOmUnKHaDJwI0Ci8/OmmcZHmRAb8CvDzo9PO1opwrVlgqw3r174tdp/cMWBSVgP4B5YWojzJ/4fJ/kIsZMrhE/H6COjwTI00JQLUPXp4Wfz7oB2HC9fV3k=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=vbm/4URHi/sv4RMCpLg8ZBjRMD/QpfhuMtyme0Qn8ys=;
+	h=date:mime-version:subject:message-id:from;
 
-On Mon Dec 21, 2026 at 8:00 PM CET, netdev-bot+sashiko wrote:
-...
->> +static int umac_drop_tx(struct umac_priv *umac)
->> +{
->> +	int ret;
->> +
->> +	umac_wait_idle(umac, UMAC_STS2_IDLE_MASK);
->> +
->> +	/*
->> +	 * With MAC stopped under load, and rings are re-initialised
->> +	 * afterwards, the first frame after re-enabling may be lost.
->> +	 * Thus reset on every path that drops the rings.
->> +	 */
->> +	mutex_lock(&umac->reset_lock);
->> +	ret =3D reset_control_assert(umac->rst);
->> +	if (!ret) {
->> +		usleep_range(10000, 20000);
->> +		ret =3D reset_control_deassert(umac->rst);
->> +	}
->> +	mutex_unlock(&umac->reset_lock);
->
-> [Severity: Medium]
-> Can this reset break the SGMII PCS that the other UMAC instance uses?
->
-> The hpe,gxp-umac binding says the reset line "also includes UMAC's MDIO
-> controller". It also says "The internal SGMII PCS used by the
-> PHY-connected UMAC sits on the NC-SI UMAC's MDIO bus, which shares that
-> UMAC's reset."
->
-> umac_drop_tx() runs from umac_stop(), from the umac_open() error paths
-> and from umac_tx_timeout_task(). So a normal "ip link set <ncsi-if>
-> down", or a TX timeout on the NC-SI interface, pulses the reset that
-> covers the bus hosting the peer's PCS.
->
-> Nothing tells the PHY-connected instance that the reset happened. That
-> instance writes its PCS (BMCR, advertisement, forced speed/duplex) only
-> from umac_pcs_enable(), umac_pcs_config() and umac_pcs_link_up().
-> umac_pcs_inband_caps() returns LINK_INBAND_DISABLE and pcs.poll isn't
-> set, so phylink runs those again only when the external PHY link changes.
->
-> umac_setup_phy() adds a device link, but it only covers bind/unbind
-> ordering:
->
-> 	if (umac->pcs_phy->bus !=3D umac->mii_bus &&
-> 	    !device_link_add(&umac->pdev->dev,
-> 			     umac->pcs_phy->bus->parent,
-> 			     DL_FLAG_AUTOREMOVE_CONSUMER)) {
->
-> If the reset also clears the PCS registers, would the management port
-> keep reporting carrier at the old speed? Its PCS would stay at reset
-> defaults until the external PHY link flaps.
+Hi Igor
 
-It does not clear PCS regs. In the previous revision there was the same rem=
-ark,
-and I have checked that case on the board.
+在 2026/12/22 星期二 3:42, Igor Velkov via B4 Relay 写道:
+> From: Igor Velkov <iav@iav.lv>
+> 
+> The driver leaves N_FTS, the number of Fast Training Sequences the Root
+> Port needs to get out of L0s, at the hardware default of 44.  On
+> ODROID-HC4 (SM1, ASM1061 SATA behind the port, 5 GT/s x1) the link then
+> drops when ASPM L0s and L1 are both on: rebinding ahci, which resets the
+> SATA ports, loses the ASM1061 after 2 to 17 rounds, and it stays lost
+> until PERST#.
+> Since v6.18 the ASPM core turns both states on by default on devicetree
+> platforms if both ends of the link support them.
+> 
+> More FTS make the loss rarer: it came in rounds 6 and 11 with 128, in
+> round 101 with 192, and not at all in 1700 rounds with 255.  Set 255, the
+> maximum, as pcie-dw-rockchip does.
+> 
+> 255 FTS take 4.08 us at 2.5 GT/s, but the Root Port advertises an L0s
+> exit latency of 512 ns to 1 us.  Advertise more than 4 us, so that the
+> ASPM core leaves L0s towards the Root Port off for any endpoint that sets
+> a limit.  The ASM1061 accepts at most 1 us; ODROID-HC4 now runs with L1
+> only.
+> 
+> Keep both values in match data, so that a controller that needs other
+> ones can have them.
+> 
+> Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
+> Cc: stable@vger.kernel.org # 6.18.x
+> Signed-off-by: Igor Velkov <iav@iav.lv>
+> ---
+> This is the N_FTS change that the cover letter of the meson PCIe suspend
+> series v3 mentions; it does not depend on that series.
+> 
+> The 1700 rounds with 255 were run with L0s on and the old latency.  With
+> v2, L0s stays off on ODROID-HC4: 200 rebinds, then 3 s2idle, 5
+> suspend-to-RAM and 3 hibernation cycles (on top of the suspend series),
+> no loss and no error in AER.
+> 
+> On SM1 the common clock N_FTS field of PORT_AFAC (bits 23:16) still
+> reads 44 after the write; the other two N_FTS fields read 255.
+> 
+> The 6.18 backport needs dw_pcie_find_capability() instead of
+> dw_pcie_get_pcie_cap(); I will send it.
+> 
+> With L0s on, the Root Port logged a Replay Timer Timeout in every round I
+> checked, with N_FTS 44, 128, 192 and 255, and with 255 mostly a replay
+> number rollover too; with L1 alone there was none.  I do not know which
+> end of the link is at fault.
+> 
+> Tested on one board with one endpoint, at 5 GT/s only.  I have no G12A,
+> G12B or AXG board to try it on.  If you have one and see a device drop
+> off the link with ASPM on, please try this patch.
+> 
+> Yue, which N_FTS does Amlogic recommend for this controller?
+> ---
+> Changes in v2:
+> - Keep N_FTS and the L0s exit latency in match data (Krishna)
+> - Advertise an L0s exit latency of more than 4 us instead of 2 us to
+>    4 us: 255 FTS take 4.08 us at 2.5 GT/s (Sashiko)
+> - Link to v1: https://lore.kernel.org/r/20261219-b4-pci-meson-n-fts-v1-1-65985ef811c3@iav.lv
+> ---
+>   drivers/pci/controller/dwc/pci-meson.c | 38 ++++++++++++++++++++++++++++++++++
+>   1 file changed, 38 insertions(+)
+> 
+> diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
+> index fcfdd032d925..a1c2ffcb7db3 100644
+> --- a/drivers/pci/controller/dwc/pci-meson.c
+> +++ b/drivers/pci/controller/dwc/pci-meson.c
+> @@ -9,6 +9,7 @@
+>   #include <linux/clk.h>
+>   #include <linux/delay.h>
+>   #include <linux/gpio/consumer.h>
+> +#include <linux/of.h>
+>   #include <linux/pci.h>
+>   #include <linux/platform_device.h>
+>   #include <linux/reset.h>
+> @@ -59,6 +60,11 @@ struct meson_pcie_rc_reset {
+>   	struct reset_control *apb;
+>   };
+>   
+> +struct meson_pcie_of_data {
+> +	u8 n_fts;		/* N_FTS for Gen1 and Gen2 */
+> +	u8 l0s_exit_latency;	/* PCI_EXP_LNKCAP_L0SEL value that covers n_fts */
+> +};
+> +
+>   struct meson_pcie {
+>   	struct dw_pcie pci;
+>   	void __iomem *cfg_base;
+> @@ -66,6 +72,7 @@ struct meson_pcie {
+>   	struct meson_pcie_rc_reset mrst;
+>   	struct gpio_desc *reset_gpio;
+>   	struct phy *phy;
+> +	const struct meson_pcie_of_data *data;
+>   };
+>   
+>   static struct reset_control *meson_pcie_get_reset(struct meson_pcie *mp,
+> @@ -287,6 +294,21 @@ static void meson_set_max_rd_req_size(struct meson_pcie *mp, int size)
+>   	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
+>   }
+>   
+> +static void meson_set_l0s_exit_latency(struct meson_pcie *mp)
+> +{
+> +	struct dw_pcie *pci = &mp->pci;
+> +	u8 offset = dw_pcie_get_pcie_cap(pci);
+> +	u32 val;
+> +
+> +	dw_pcie_dbi_ro_wr_en(pci);
+> +
+> +	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_LNKCAP);
+> +	FIELD_MODIFY(PCI_EXP_LNKCAP_L0SEL, &val, mp->data->l0s_exit_latency);
+> +	dw_pcie_writel_dbi(pci, offset + PCI_EXP_LNKCAP, val);
+> +
+> +	dw_pcie_dbi_ro_wr_dis(pci);
+> +}
+> +
 
->
-> reset_lock does serialize MDIO cycles against the reset, so MDIO access
-> itself looks safe. The question is only about the PCS register state,
-> and I couldn't confirm that from the binding or the code.
->
-> The commit message describes the two instances as independent and
-> doesn't mention this coupling. Only the binding patch mentions the
-> shared reset.
+Given that N_FTS is configured in the DWC core, which benefits all
+variant drivers, could you move l0s_exit_latency there in
+dw_pcie_setup() as well, for potential reuse in the future?
 
-It is documented in the commit msg for the bindings, and in the bindings
-description. I think it is fairly enough.
+>   static int meson_pcie_start_link(struct dw_pcie *pci)
+>   {
+>   	struct meson_pcie *mp = to_meson_pcie(pci);
+> @@ -346,6 +368,7 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
+>   	pp->bridge->ops = &meson_pci_ops;
+>   
+>   	meson_set_max_rd_req_size(mp, MAX_READ_REQ_SIZE);
+> +	meson_set_l0s_exit_latency(mp);
+>   
+>   	return 0;
+>   }
+> @@ -370,9 +393,15 @@ static int meson_pcie_probe(struct platform_device *pdev)
+>   	if (!mp)
+>   		return -ENOMEM;
+>   
+> +	mp->data = of_device_get_match_data(dev);
+> +	if (!mp->data)
+> +		return -EINVAL;
+> +
+>   	pci = &mp->pci;
+>   	pci->dev = dev;
+>   	pci->ops = &dw_pcie_ops;
+> +	pci->n_fts[0] = mp->data->n_fts; /* Gen1 */
+> +	pci->n_fts[1] = mp->data->n_fts; /* Gen2 */
+>   	pci->pp.ops = &meson_pcie_host_ops;
+>   	pci->num_lanes = 1;
+>   
+> @@ -441,12 +470,21 @@ static void meson_pcie_remove(struct platform_device *pdev)
+>   	meson_pcie_power_off(mp);
+>   }
+>   
+> +/* With the default N_FTS of 44 the link can drop with L0s and L1 on */
+> +static const struct meson_pcie_of_data meson_pcie_data = {
+> +	.n_fts = 255,
+> +	/* More than 4 us: 255 FTS take 4.08 us at 2.5 GT/s */
+> +	.l0s_exit_latency = 0x7,
+> +};
+> +
+>   static const struct of_device_id meson_pcie_of_match[] = {
+>   	{
+>   		.compatible = "amlogic,axg-pcie",
+> +		.data = &meson_pcie_data,
+>   	},
+>   	{
+>   		.compatible = "amlogic,g12a-pcie",
+> +		.data = &meson_pcie_data,
+>   	},
+>   	{},
+>   };
+> 
+> ---
+> base-commit: 42afe1f0e3020f9235be74e308c649a25470ac51
+> change-id: 20261219-b4-pci-meson-n-fts-b9ea367e8569
+> 
+> Best regards,
 
->
-> The GXP_UMAC Kconfig help also doesn't say that the PHY-connected port
-> needs the NC-SI instance to probe first. Without it, umac_setup_phy()
-> keeps returning -EPROBE_DEFER when of_mdio_find_device() fails. Should
-> both of these be documented?
-
-Again, all boards "in the wild" are having two UMAC's (phy and ncsi).
-
->
-> [ ... ]
->
->> +	skb_tx_timestamp(skb);
->> +	netdev_tx_sent_queue(txq, skb->len);
->> +
->> +	dma_wmb();
->> +	WRITE_ONCE(ptxdesc->status, cpu_to_le16(UMAC_RING_ENTRY_HW_OWN));
->> +
->> +	WRITE_ONCE(umac->tx_cur, cur + 1);
->
-> [ ... ]
->
->> +static void umac_tx_done(struct net_device *ndev, int budget)
->> +{
->> +	struct netdev_queue *txq =3D netdev_get_tx_queue(ndev, 0);
->> +	struct umac_priv *umac =3D netdev_priv(ndev);
->> +	unsigned int cur =3D READ_ONCE(umac->tx_cur);
->> +	struct umac_tx_desc_entry *ptxdesc;
->> +	unsigned int done =3D umac->tx_done;
->> +	unsigned int pkts =3D 0, bytes =3D 0;
->> +	struct sk_buff *skb;
->> +	unsigned int idx;
->> +
->> +	while (done !=3D cur) {
->> +		idx =3D done % UMAC_MAX_TX_DESC_ENTRIES;
->> +		ptxdesc =3D &umac->tx_descs->entrylist[idx];
->> +
->> +		if (le16_to_cpu(READ_ONCE(ptxdesc->status)) &
->> +		    UMAC_RING_ENTRY_HW_OWN)
->> +			break;
->> +
->> +		dma_rmb();
->> +		skb =3D umac->tx_skb[idx];
->> +		dma_unmap_single(&umac->pdev->dev, umac->tx_dma[idx], skb->len,
->> +				 DMA_TO_DEVICE);
->> +		pkts++;
->> +		bytes +=3D skb->len;
->> +		napi_consume_skb(skb, budget);
->
-> [Severity: Medium]
-> Does anything order the tx_cur load against the descriptor status load?
->
-> In umac_start_xmit(), the dma_wmb() comes before both the HW_OWN status
-> store and the tx_cur store, so nothing orders those two stores against
-> each other.
->
-> Here, the READ_ONCE() of tx_cur and the READ_ONCE() of ptxdesc->status
-> are separated only by the loop condition. That is a control dependency,
-> and it doesn't order a later load.
->
-> On a weakly ordered SMP system, umac_tx_done() could run in NAPI on
-> another CPU, see the new tx_cur, and still read the old status of that
-> slot. HW_OWN would be clear from the previous lap or from the memset in
-> umac_init_ring_descriptors().
->
-> Would it then unmap and free the skb that was just queued, while the MAC
-> is about to DMA from it?
->
-> Would smp_store_release() in umac_start_xmit() paired with
-> smp_load_acquire() here, or smp_wmb()/smp_rmb(), close this?
->
-> The in-tree hpe-gxp.dtsi describes a single Cortex-A9, so this can only
-> happen on an SMP configuration of this IP.
-
-SMP related, also already answered.
