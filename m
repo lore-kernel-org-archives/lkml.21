@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797965533;
-	b=nTvpBQE0UukjlikLE450fOszPFfNW9NOqa0I2V+HyTs0xBCVYaRTl+6NTxOZ7WaKyzwV
-	 T2WMBKJ4D6sZ8eJd0YBtw1/CxYBfhhioyXHFIR6pdU0FyUbwBwQugd+joIeKe6KLamP2K
-	 mp3zOK/BVr0f19cMvyZ13JnObyqUC9ehF27VAopScIkn/ttxI1s9W+3iZefD0d0HJMubx
-	 tlRi5vHl/O+o/NqKUX9nW4QJnfdNBxjp1m2OCbRwC07ZEqqHcEPLZAOI+a8Wo21jf4QLt
-	 hLIc1FiXYKGYG1zQZEHbJItv6js9AvlMo1XpsPfsVsOJDrESPPaCjWYI7OUREvxOiqw==
+	t=1797965667;
+	b=pmK4krAlve1tZlDwZjqbV7Q1qFzMJ8fc8gvMznxndpEk13xH+wjzIp6nNfwSYqFAZ2OM
+	 QdEAKJJLaaNwtVaGkuSRtrY4bLIieUA5ckA7OI7YKCUB0koZW2Sy0iNNV5B9ilAVLkjkd
+	 6KGBz0RgOJBzyDtvB3OBcmdmDQPp2oz/q/EMzgdDAJ5gfkptq5McObmpij9l6L2oC7E0h
+	 7BDv1i5YHb+QqBcqmxyqAA19ZyjWmyJJ3i9gM/R/Z7wl4zRkoXZao05v3J79yVz42ZqEP
+	 grdYokNd1sAb0mkPTBdJpYkCpLIQ/tF0bLqL2LSdAI1TgpBAnuTd3u8nAmqgGHb3hhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797965667;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=fbuUTaBy7DQ3QCl2TqdcSI0y4uEpGEd3IAhCZd+HWGA=;
-	b=0iFu0GMbWD7aNPryWSOO4iqu4mpN8iTE8+szlq797dIQouKM+g11nE3+MutoaVZ/o5ES
-	 APFzUfuccBKhS9ysqguKUvS2XM64d36I/k2fSJ8arVBQlwMQbcLHN6NzHB/Ufi8nvoWiN
-	 fEH+wH1pRLoYfH5F9dvvjJ8A9/alo5cko5ozvn6DgNW2FDpROcMOBXm8bkCC363YXdqRR
-	 WI2pC67ZBjNXCaK2/FiqouOd9XcCwr/biZV/gfLL/T29+ka+0qZiWrA2VImVlNBd43PUs
-	 0V1VkEVcVrO6X9GRDeKcIkFXaND/lSTqHMhet6hDFm93hFWLqcZLD050HNZLLnZOGlw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=L/8koiTLTatl4tTXO9MFvW8/D+Jj/3Z6rTaG7GtVr6M=;
+	b=zl5fhFOMYBoO8vBFfCNvYlmf8HnxGnSE9OIVwGQbqAg0n5tr31z9bV6ZC2ldMIjgr73K
+	 2H6lxo8vPfpn3iIvheYlmwtGsk/D2Dz6rP6rkkzoEExgx5VnLVfScrwsQ6zzDSJlrRwLG
+	 5mg7E09kS87xcTby/XIA+WVyD/dNyFPs6DWsVVZVUyw1n9bqjMc8on38eRvu/UTTBjTBj
+	 e23sCdkOeFRYsZsrHhI0Ppjse8wAaV54259ZC869RYH/SH6aE25XM0PPIUBzV/+s9vlVL
+	 SLzaZsO1HUZlS2/wRgKE+JJsg+OXPIf5e8eq9piLVSLwzshaeRJQfvNVjbQHTlqEHmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VPwCeCbN;
-	arc=none smtp.remote-ip=74.125.231.201
-Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=fYHINo85;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1D55606A333
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:52:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1D55606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 370C7606A31A
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:54:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 370C7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VPwCeCbN
-Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-57cc80785e0so295458b6e.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:52:12 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=fYHINo85
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c598f0c533fso169069066b.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:54:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797965532; x=1798570332; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=fbuUTaBy7DQ3QCl2TqdcSI0y4uEpGEd3IAhCZd+HWGA=;
-        b=VPwCeCbNyqrDXLipAnrK4lbd/87KQyHvnIOWRpkM8/Ki5xiWVbXvVtC3PeWdImHCBt
-         wfAnMlgejox7Q3H0ze2jN/Z+INu1eSRbXo8aeXzzz3CO35XgAMwqqy3gzeK042V/vGKL
-         XPzliUu65dYOCpzqUtuSrluqYxLHNQRSAIhid0Cc/dqZw3m0eqZVfqs6zYPOwLnzjYGN
-         cEgIOdsWeNUjkpRWSoeiWC2Py1TpTdiajVn0M2tUljSmLnhKUWPiC/X7vuVpU8L/DQ+R
-         E3Edemm0iZDHQwKwjyvm8vc3PVa9w9HsfUEFy/dwCuxjREV31AoyaBNdXn1AYQu1guv7
-         lulg==
+        d=linux-foundation.org; s=google; t=1797965664; x=1798570464; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=L/8koiTLTatl4tTXO9MFvW8/D+Jj/3Z6rTaG7GtVr6M=;
+        b=fYHINo85Tu6inLXZ6csYgIZ4KTNQkZKdYbrO3Yq7wdLNn99nsOlbQo0uHH9nnX6J2U
+         t4HQWMh871z8WPsKLcBh8PefQQb9ltOjSxsmCVykyz1mnj5RJToTKQmZSVtJOql/niBT
+         YPJjC3rzWYXkIh40Qbw0E1J4ov+mcddB/hZYA=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797965532; x=1798570332;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=fbuUTaBy7DQ3QCl2TqdcSI0y4uEpGEd3IAhCZd+HWGA=;
-        b=L0Yror4Zap3/3zTBGiLZHI6TI51bOi0kQPhWd9gPn4hXv08YKlpZ9FYEsg33kbhSiy
-         VXw9K8c00NTDOmIlsTcWGecMP0jzjKmL/IhbIk4oMLgnz5E84kP8re/9FiMKe6SbfHg4
-         z+5NBraa/ThvGe1dN44PL3nqN4kIfbGTpD/I0PJvZJsYPo0XXEsnIoh2sCDvN1b0fyHq
-         5297G62gbPSx182zIggf/JyFcCd0nmfmjU+2M1ReInZ/TGSgUnJVY7nSPgZIY5TDUNeh
-         mpU+5oA7LdW2YbYwwMwXFc2sq2Zt+wrzdjrQkV8OROQQxZnHSHG44HyswNGaCfkvH5BJ
-         VP9Q==
-X-Forwarded-Encrypted: i=1; AL+hErGNzAKvhwchBChz9et6lxHocEsMHoZugAnB4Eb8pivIqCcCslSG8QEkC29PDTk960B65NYuNsOHkoMTIKc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGny8P9KvdQZYl4AM6i1TEEoJx7mYKtal6lWK63yLuPRH3cY1Dp
-	lltVMJv3zsVZ6EomltJP1vkflDJpfEt6g7r1UoQZzbudnX2pOe2g8BGg
-X-Gm-Gg: AZFdTZcXHgn6BjFSp08vWM5WGMTYePPMu13Dyf+hzHF+ERkMME1iKCY41N6ZibJGcyD
-	lkZW9uBeWEQDGHEL0G+vJvNHr6koO0xFO+tSRpwjcsjSayLtmaJOx39mpMjN5mdLNuRO1dM+0ts
-	kPysF++6dOi+v0wu3QVoGo3PkwYoZcrFwtdx1P859GSf8mhnVvU/fJvSKvvWpRmJ0YuXPYhrsDp
-	QcUy8NDaGMoMwzELqYjzCUMNC/vSKABGtqCihtWh9VzTtRK0aRisxvjSHNjFsedz0AthcJrZHsV
-	pZ4UfHO6FejGmzKbsXyfkyUprT8Yj+QPB8wCOk3G7oXKON7/M3T4m3545KTHcDOYVmEhj59MvS+
-	qwfmSm1w50Kz3LrM2w/BO6k1cBKi0Y+PG8eX8YyOry6FpHF1fLJEUaXl/JGvx0JbBEzIMR3IeVV
-	b1FcHr+Q81/lblS5QsXRNBUB33OrF6k1RcwsLrUYbLO3wiNh5NjYoRPxSHXdKF8AybO6YKt55RA
-	ci8p6kk0XuYCWM02QGiDc6UoPkahGhkWQveBnPeSLVxG24iBono0pSn6shMk0XpL32x8z1maVvt
-	DO3zwIoKRWQvhlH7CuwiGPtoKCgsoHzG8GQlGOoVcQFRuFTrIPn7E2do+zXsysp3qugbnOM/hcd
-	A1rqUhC0aQiF13jQL6/4GFvDxDsPo9TVP6ng45Bo+aijRX/4EFNnnKwcSCIMuKv6h
-X-Received: by 2002:a05:6808:1a0a:b0:4d5:295c:a82f with SMTP id 5614622812f47-589a3976294mr2883471b6e.60.1797965531801;
-        Tue, 22 Dec 2026 10:52:11 -0800 (PST)
-Received: from [127.0.1.1] ([199.244.54.128])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669e8674sm7433658b6e.13.2026.12.22.10.52.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 10:52:10 -0800 (PST)
-From: Seth Langer <langerseth15@gmail.com>
-Date: Tue, 22 Dec 2026 12:51:59 -0600
-Subject: [PATCH] kbuild: add usage message to as-version.sh
+        d=1e100.net; s=20260707; t=1797965664; x=1798570464;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=L/8koiTLTatl4tTXO9MFvW8/D+Jj/3Z6rTaG7GtVr6M=;
+        b=UtphUKg4ncSxaOAmSHScnqJm2hvxvg8AEHUrsASiVd2a0NpoMs/mG9uPT9SDAo+Swv
+         mhEERpsjl8yGdg4fFhOgqHAGGc4VI22yyN8ftYX5d7R5GZuweqa8cJExuXGcqY/Kyrf2
+         tDDpL9dRcmRfd8Su5WyzR4Y4eFXLkASmgGaY3VtYSetGjIAzrrNOyZKk8ZE26zDrBtGN
+         UCV41HCgKYBViJA6a0gysx/lZnJfPhLfgOf6YDEOgHvIu9rbgFmX9Czb/MG+5TBU6buc
+         wrjb5uAtIiXNKbzHhqUYey7LUIPJsn0BjqPGr7kqhEo12vHozT2P8lGRlk1uU6u3iUPf
+         vbOQ==
+X-Gm-Message-State: AB4q+uFlN/HEfgrFCa48nBkaPhVMboVTgfPyjnVNIHMEMqckOdRun9k0
+	5DipPuPNj8pBD3Oh5uHfDGcgmB4YvyWFBODaPg9o5oq+/lzgfAga8QSXFOly+zq903K/nRpbmPL
+	dQbvWLZo=
+X-Gm-Gg: AZFdTZcMrB+m7WnavxmBWLr7jdJ7ctkut+mz8vouCSvnLuGnnf1z/Uc9DamN0i2T9fx
+	iqWkzN4Jietjtxhtb3z+PyiBc3yc02IbWlAhxxkXth8OyVYBypWaXKAsZ5+EdMhfA3jXI3T323U
+	GYDgefDNHXYzs4AZHykb/nwkraxKZpsVQJ2DwSVh1VYF2rHT2VK/D531fdA+IUNSZWoHO4qc6qi
+	KZRCMIzsfZjfeM5sSugMD8vGVQkt6hIe5o1fVoEPLUL9x4J/YffHzwWrBEUULm1HtY4EsDYiXp6
+	VJqs+KPOPwduHmUWz+eIpU74s/NMlhsRxQhM6rbME6cI7juq2COFTKpaG4UlhRjx5yG9qp+xM0L
+	eBuNx8MrnpFZ/HkN9pWfouDLS/j6RsbC65zBoezJxVwRbrIo4W9GZaHDZ19wxq1X9D/TKJ88qyI
+	+OEP4PSyJIS7FXS+5VTLA1n6rjXxKt6e5n6QHHBOtnQHh6MZnEKL1molSRv+m0paG8q5ibKQol5
+	AFVLN4PKdJ6EE7RvP6fB7sjL+mqN6j1+JY/6Oimf2SMLfSL9WCGUux3D8JBMVVBZuVC0FK/lUTF
+	2kNtvGyn0MK9wgXyHEdbdQY/ykRfd/TSt0tK5qmQzRvFiTIRTMoexV843mcxfs3gZaeIT9GTLh9
+	msTgvaAHO18Vj6oLeCgXzheUg
+X-Received: by 2002:a17:907:60d2:b0:c59:a638:7767 with SMTP id a640c23a62f3a-c59ea8114femr194745266b.21.1797965664410;
+        Tue, 22 Dec 2026 10:54:24 -0800 (PST)
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com. [209.85.218.42])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a663265sm264383266b.84.2026.12.22.10.54.23
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 10:54:23 -0800 (PST)
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c598afac7ebso172262966b.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 10:54:23 -0800 (PST)
+X-Received: by 2002:a17:907:2d08:b0:c59:a41c:63cc with SMTP id
+ a640c23a62f3a-c59ea810d39mr200116366b.20.1797965663608; Tue, 22 Dec 2026
+ 10:54:23 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,53 +92,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-as_version-sh-usage-instruction-v1-1-891df97cb242@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNQQqDMBBFryKzbiCOotirlFLSZKrjIi0ziRTEu
- zexy/d5vL+DkjApXJsdhDZWfscC7aUBv7g4k+FQGNDi0CKicfrYSKpmdDFZXVWiJsk+1dF3XR8
- oDKO1E5TKR+jF3/Phdv+z5udKPtUsHMcPH2W1KoMAAAA=
-X-Change-ID: 20261222-as_version-sh-usage-instruction-c334ded67009
-To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
-Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Seth Langer <langerseth15@gmail.com>
-X-Mailer: b4 0.15.2
+References: <20261221113810.4cdac8dd@gandalf.local.home> <CAHk-=wiFwrt2p4CKfLLN-Z9yEuYBh6E9gwcQjRd_g3mSmuHUyQ@mail.gmail.com>
+ <20261222134604.480a3fcd@robin>
+In-Reply-To: <20261222134604.480a3fcd@robin>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Tue, 22 Dec 2026 10:54:06 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wg_Rkup234eWg6DQ3k4htRqEDF7oa1+SMVTmTSX+BvUgg@mail.gmail.com>
+X-Gm-Features: Aa3M54pomjVespho-qnQNTprjbEJFh_ZQWCmrlQiYAilEwyXExiNG6b5tbaObew
+Message-ID: <CAHk-=wg_Rkup234eWg6DQ3k4htRqEDF7oa1+SMVTmTSX+BvUgg@mail.gmail.com>
+Subject: Re: [GIT PULL] eventfs: Updates for v7.5
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Anubhav Shelat <ashelat@redhat.com>, 
+	Youling Tang <youling.tang@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
 
-When manually invoking as-version.sh while investigating
-assembler detection, developers may not know which
-arguments the script expects.
+On Tue, 22 Dec 2026 at 10:46, Steven Rostedt <rostedt@goodmis.org> wrote:
+>
+> I could require the perf capabilities on top of the permissions for
+> showing this. If perf can start it, then showing this gives it no more
+> information than the task already has. But right now, a task with perf
+> capabilities does not have access to this information. That was the
+> point of this code.
 
-Print a usage message when no arguments are supplied,
-without changing normal Kbuild invocations.
+I understand why you would want to do this. But at the same time I
+really don't want a root tracer to then show his hand to everybody
+else on the system.
 
-Signed-off-by: Seth Langer <langerseth15@gmail.com>
----
- scripts/as-version.sh | 6 ++++++
- 1 file changed, 6 insertions(+)
+Even if it's just the format information and is mostly entirely
+benign, it's the kind of information that people shouldn't have access
+to by default.
 
-diff --git a/scripts/as-version.sh b/scripts/as-version.sh
-index af717476152d..d3deb901ab64 100755
---- a/scripts/as-version.sh
-+++ b/scripts/as-version.sh
-@@ -8,6 +8,12 @@
- 
- set -e
- 
-+# Runs if no arguments are given.
-+if [ "$#" -eq 0 ]; then
-+	echo "Usage: $0 <compiler> [flags...]" >&2
-+	exit 1
-+fi
-+
- # Convert the version string x.y.z to a canonical 5 or 6-digit form.
- get_canonical_version()
- {
+On a desktop like mine, where I do
 
----
-base-commit: 72b3a0e6557f818be7b3c23b27c6e65cb9b501c4
-change-id: 20261222-as_version-sh-usage-instruction-c334ded67009
+   echo -1 > /proc/sys/kernel/perf_event_paranoid
 
-Best regards,
---  
-Seth Langer <langerseth15@gmail.com>
+just so that I as a normal user can do kernel profiling, I'd
+*absolutely* make trace format information all world-readable for the
+same reason.
 
+But there's also a reason why perf_event_paranoid isn't -1 by default....
+
+So I don't know what the solution is, but it might be to make the
+default permissions be 0600 or something like that, and then let
+people say "I *want* to expose this" with a mount-time flag or
+whatever.
+
+But I'll drop this for now.
+
+             Linus
