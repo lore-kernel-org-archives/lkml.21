@@ -1,92 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797976315;
-	b=hDwbuFfRgrHovODRf7qV/QlRH6cwJH5GHXoVH5Kh1CxUc9ogtL67/wHqvo0R3MTFNYx+
-	 cq5SEFj8Q5uXu3bLbnOhyUvhi7ErO+5pxq/gNLNjH4VFaapXZXmQCrJBFEroqZU9An9nR
-	 Lrbky+r1Zvxd++Fb8OYimMm+3OUxjxjynkNgobQjEgXn/4j+B8NcO//LY91X7RKyJ8aEo
-	 j4yIGbtVZdxOxZiryDrPS0koGP1ixAgaXa+BSXD3zisZBYLPK6aBj9JwtuzR04+F7rdCy
-	 wP0EUCC6kO7fKONrndpNYjIAJw6zYWglZgfr8+WQCF+WADuCCDSNJ65Nfqw8VO5UveQ==
+	t=1797976318;
+	b=oALcBUdPpZMwJch6vfm80dxLupM73ckd6mB5Hf9VD5ZDOg7d9iIirzmfmrRxERaN/ibO
+	 z90QsqE3qLTO/tLsfigrDb3Sssz00A18jQljdMsQrvz7i5UByJBix8J67d6dWubSfnGqI
+	 CAVvqMQtnt1K2zMQGi0TBFplCEvGl4B0tUL75BJF9ImK+8uAIpnSXtaGSKrTL5bSmY6BQ
+	 QjchfB8PQ3MVgfA3YAj+rYh/EdLOR7ubIiXzRIeaU8TtaYIKb/gfplsW8EAMFZUXpv4Hb
+	 EC0e/ifnG/ohUTTagRhATh4kydnrp5qpT8Y4kNW0VzDYhf+FRQatGqTaZcSw0bhTy+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976318;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=FBVw8bWndWDvnrQ8RmHuoJeW8jsRXHNifkqdBBaEx7w=;
-	b=xzbHKXUYpfJLjsDiBqfQMuKRtjtBmSbFL29QVLtYoqSLJGWONbVHo9YUfnw/+htgcWnb
-	 OfURVgdWErNPfFISn5b0y1XM+ZxgAIkhHTFPRgf40WVukIksy7pa12MVwr/0rsDJfHMbt
-	 VZQTymcDGOtkl2anX+QZNgSwiPfSqIDGHMxQ+3mDnXBVIK3Pp/8CmB/FSPRIkMmZShQBW
-	 gGGw3S4sYhdf3JPBCTFR6Mw4k4E26WAWiUn7KteKbSE6EPmE5xi8FevEMEPPd3joNZxNL
-	 o92/gXH6L8LwFzzNR2W26O+8QBeKeQ6DM39wnU296kgMiEqvguVWhaL5tw4hMV7pkIw==
+	bh=cJ5FNEkEdotO1K6XXtH4jjr6+lhVqpHUrqJpszjKQ4o=;
+	b=S/qaxj53Y+PsTc0xpgr1LPwvYRd1w+nfdgXbNlkjvVoH4xvxahrDT9kuKLXggvi7If6Y
+	 4hvJMOK4+R7J+/Vinx3N56BO8fC1oM8WLCjSp4h1iuyZHmaPn36gcuVljPMI2r5DlBFqv
+	 Dn9LaFFwOcyg9lGVl/ulm+Kfu+zO8Mw0Je8CmSMIe6SFSmeXxPJ1kuBOmKiTxnDNQ16d3
+	 p2SFKdkS2tl+1hoJpAszD2HmB9xK1erZzGZZdk0c8hpZjd14rKMXNoekjpcX+8AF4fMBV
+	 sZt5L11Dj0nOGvDGuxP2d/KBud4vcbnV6q6D9uPKtK5ZwZw6JqtUCiMvJzWQxmBsV7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ca+QQecP;
-	arc=none smtp.remote-ip=209.85.161.52
-Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DofN6JFj;
+	arc=none smtp.remote-ip=209.85.210.47
+Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54CBE606A339
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:51:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54CBE606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF767606A68B
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:51:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF767606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ca+QQecP
-Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-72fdbc0d8d6so460558eaf.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:51:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DofN6JFj
+Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-8668ee26fc7so354725a34.3
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 13:51:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797976313; x=1798581113; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797976317; x=1798581117; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FBVw8bWndWDvnrQ8RmHuoJeW8jsRXHNifkqdBBaEx7w=;
-        b=Ca+QQecPT0ns2tpMBeS1m2OP7Od1HNRf6fKZ5kfg08/yXGEu2JdIEJ9A3TwHKYtrZ3
-         vRQ7jZKV+xH56CyzEAKCY3EOSVFcwAS2T+99dnvSYsaJ6KvTW47zN0N4ctgIcYVrV3oZ
-         ZEgUQiuUOjXiuTih9CcKCidPlVTTjkdVVFyZcPF2ZATPk/EOg7dpfUp+ImIVx2qYV9Xo
-         Enu8bQccT60HbKqeMxbhxUbM6j+CFLY/3OYoIRWM5opKET+7ZTV6h8oaJh0+QqCgG+g1
-         A+OWIeSpo0KFz5xo40xalFoqS1TKFA+UOrTfwm7aVJgREyfR+cImjnk4nrjp7MEDyAA5
-         3isw==
+        bh=cJ5FNEkEdotO1K6XXtH4jjr6+lhVqpHUrqJpszjKQ4o=;
+        b=DofN6JFjv6eb25GdTtLHqSvkENUH0PTcDxT+j47m/j4BezKgG74zVrzslQnLSVkhIi
+         bxKOLXEoiBJSx6ND71TUoaa6wZEpgoT+OYXFPBoA/ReDQU1wEY6jNWp8CNO+C7Nq9DT9
+         yw5srKbrP1pbLZNBpu0+JZIrj+m1aDSwTIM2zPbPteCYuLh6Z02rYhksdexhW6701jHP
+         UfBen/YqR7AIdHJfic4tpL08ZXQvzKcreJgyB2Mdjla1v45Y8ySfXiqs0zyXPsevc/wX
+         oVUmimTIWqsJATOJwDVU5rMtm7Mf4jOb0ktbFHx4z7BxpT12HYuIv4M2rfCfYmqBx+OA
+         VDGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797976313; x=1798581113;
+        d=1e100.net; s=20260707; t=1797976317; x=1798581117;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FBVw8bWndWDvnrQ8RmHuoJeW8jsRXHNifkqdBBaEx7w=;
-        b=Tyn/8w45vd/xOauKqce7A1+YzhZ/OZtFBWE/0rz5laPVjf+55EmtfQsSIp31NXTk81
-         k0j/D3MJ28fh94qwyYWoSHJgeC60EJDaYe7RoZOB5W8NWUAfqGsMJYWy47Qbt6Zk76b9
-         52lvEPn3eJOA532BmrYfYd+cjlAl4V1f7csan03FbX6k96uTFKBSkkx0H0ns62OGw1eN
-         CG+RiYW34nbq+g8WHCmnpXpgPA01UU5Fe3Q9fXqIqFxIDT6YKHSsUM9a73ZOw/ygAj4T
-         NkR22PK0zSjN40Lj0njgV2FkS5FKy3HDHQCrlY1QxD/E7wXyq317HvsLgELSeCnccomE
-         2Qaw==
-X-Forwarded-Encrypted: i=1; AL+hErFnc5tDBSDRm+eAPb6DvrPHpjLMbvc/9cPEmDvHd0LmQ1xf6NQ2SdUN36tPrYzFBfZDl6OldeUqchko0TE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHa+I13SNxtBoZlBo1tmBydxh4kgWtCHhSOoxm0oL5ZT02/DKPr
-	Td4i/Br/nppwA90Si5lZdSMENds5QwJsFLJ5I5bMLQmGUH3/wvOPljV0
-X-Gm-Gg: AZFdTZcgZedrReMEdapHlnbP7tWbNUf+1u+EGR84j/t2JRZY+XnXkXU7KwLMF9ro79/
-	FVf3+lEqsIoPRq6K7mpQ5QQKwI4QKQmHwBM48enZcLp65yJo3tNC4M3TeRLjqY+kZig3UOyJTb1
-	e4hJIxodPZy52oA/Ulat/2zze6PcW2nTknS9MlwHOXQSx+v9wlVdEnv9QUOtLnaBxRzdrC2AjH0
-	I9JEtyYO9olWHZIbblRa7FyQvlqImGIlSpbzSkqkaPCGnaEyIwr0pdIc8cwFKQ4ZXvR0f9yXlfx
-	+RS5iE3cvIPsV9F9mAZmufixsuyz+WV6hwXP3rKcXhJwjxuqq06fe9jDgB/2bveyQqNkuuFxnXx
-	2GIQNhfc2lmIcNkqV4CVhYg0/tUni8MYn9xyqRyuMXuHIRMpmIQaBhQzGzUQ8he/J2JhAoxZnLT
-	1qVLTBf4GsnkYASn6+tyCjRYydEzCcFuwNn9GXF6RCosr/Vk4s5Y0XFe4QqISXmorW5tEJtkODb
-	4Fn5lnnc2hk7MoQcTsOq3lPEmHBN3i6ka1ElPxl+4mOm/MplSbSiNJWaygeA1E4RuiCzs4mbw6H
-	dm1ruPCrTRoq/fQBfH0W4aEp/G7RibnZMGz6UJjo60xJuDPuJJBCt2mwmEP0eY82c7bLgv67Lxs
-	ulDyr6q0KwclbDndEG16XfqyGNxgR2hRPh5Dw7p4itcBVfEXMoWvj8QrpxA9y
-X-Received: by 2002:a05:6820:f027:b0:71b:bfbf:d457 with SMTP id 006d021491bc7-73ac6398c64mr2697713eaf.50.1797976313264;
-        Tue, 22 Dec 2026 13:51:53 -0800 (PST)
+        bh=cJ5FNEkEdotO1K6XXtH4jjr6+lhVqpHUrqJpszjKQ4o=;
+        b=d865q0X/1X02LW7MdcFaoFmUJF8NtIVVvp1+Xf71UTkYQlIvEl2DlTdY948gUvfdAs
+         i84qBtm6tX6QU6KwW9CAnKLyebLxdT/vmy73Yjm6jnGUPQVS9k9zBL1wF2WGzaQNPhaG
+         w9Pz0NMFgYgLhgM5WD36JgwnUzsKHshLhkJmb9/LQZ2Eb747glpBTi5kUWkop0NO2+7E
+         QVowxrC3xbqTED6ENnEogDJUysp6NvlHxUz3K9aSwapFJrBsmB43pgmQjbvao/hs/ggo
+         kBsxcFgw5K5opcqDVeTl7SQqegrYDA2TJIYsdUTZ646ziopWgosJlXeO00zZy17LGXUv
+         n1MQ==
+X-Forwarded-Encrypted: i=1; AL+hErEBBeALumbm5Sj5R/5yKNT+hyGK7NNZdJuSgSNRajd5nodL0/90w2y+751pr4km5KpTDk2qcPe0jn6/mx8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uErIjrw/UooCOf30wGjFw55atCEr4zXML+15LZf/+YZOQqhKC/0
+	Rmy8EqiyrJ3A2euPP4rbBxmhE5x8yhAHuZij1awX8gjiNH8cZYuaIjFE
+X-Gm-Gg: AZFdTZdlh4zgevVqIwUljD49XskhYvBaNngig0nQYfDLy9fDMSdFe2udvtd9OOcdsMw
+	f1SA7f7W9K/iM35wOuaoca3tHt0T+G+GVaDO7OLXUkFwiNoWw/3CEXvtOjcdhL+mdypp8Fyp5Jf
+	qTpbElaDapYBnW1KhN5yRUIR7ByxPFXACZiO0yjNvu4j4mKLZ6exZdxykNmi/rFsoDyO5I1+NLA
+	jutLWM+A5ve6VquSEl81giUJ1QNnxIC+vECVFuHnoRKUO5wrZNH6Y8bODIzxQAg8M4STk6uixVa
+	5H0SsnsuTb+YRMag1eZW/jNjvfNto2TTxBC/QEmSmECKiUSY9EpNtI1+kLw80E/Nwb44JqdNvtE
+	DYLtflUTbMdYxLlwc0dhiM8jfQvb/H0hXFWK6D31DH7zBe2baGKGL3eUJLKDU9m003hMCYHE65y
+	PUaEtfhiRvTabjkr+8uwFs2okhTPg1Y/5qg3W9IVQ4YbljKk6/YPjUypqL1HNonkdYVAi3Fi8Z4
+	rHhNVMUCAugD2s6CHZv9xHhkWv9trOVkl8h6EAbZP3OP8fnAQKrpQvJr3No5pOK1zYo1q5IP1EH
+	+LpPFo5spYm6oQzfvBPe5bCPFvhh8XkpxGEhHRzQ30OpFxO0+LGc9CSom3rM3eC+kpcGHgPyUT8
+	Zj8/jwzfZz274ImfMnEIVwpPkUTphmlyj1rM+NSQ=
+X-Received: by 2002:a05:6820:3385:20b0:716:bbb5:feb with SMTP id 006d021491bc7-73abd9e1011mr2393994eaf.7.1797976316648;
+        Tue, 22 Dec 2026 13:51:56 -0800 (PST)
 Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-513118217e4sm10373557fac.5.2026.12.22.13.51.52
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665b79ebdbsm9879068a34.9.2026.12.22.13.51.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 13:51:52 -0800 (PST)
+        Tue, 22 Dec 2026 13:51:56 -0800 (PST)
 From: Luyao Bai <bailuyao1997@gmail.com>
-To: Ping-Ke Shih <pkshih@realtek.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	Po-Hao Huang <phhuang@realtek.com>
+To: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Ayala Beker <ayala.beker@intel.com>,
+	Shahar Tzarfati <shahar.tzarfati@intel.com>,
+	Ally Heev <allyheev@gmail.com>,
+	Daniel Gabay <daniel.gabay@intel.com>,
+	Benjamin Berg <benjamin.berg@intel.com>
 Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH rtw-next] wifi: rtw88: fix skb leak when hw_scan probe buffer alloc fails
-Date: Tue, 22 Dec 2026 21:51:49 +0000
-Message-ID: <20261222215149.2691389-1-bailuyao1997@gmail.com>
+Subject: [PATCH wireless] wifi: iwlwifi: mld: clear resuming flag if resume alloc fails
+Date: Tue, 22 Dec 2026 21:51:53 +0000
+Message-ID: <20261222215153.2691465-1-bailuyao1997@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -99,67 +103,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rtw_hw_scan_update_probe_req() builds the probe requests on a local skb
-list and hands the list to _rtw_hw_scan_update_probe_req(), which
-consumes the list: skbs are freed as they are processed, and its out
-label frees the ones still queued. The kzalloc() of the page buffer at
-the top is not covered: if it fails, the function returns -ENOMEM before
-touching the list, and the caller returns the error directly. The list
-lives on the caller's stack, so the probe request skbs (one per SSID and
-supported band) are leaked.
+iwl_mld_wowlan_resume() sets mld->fw_status.resuming before it
+allocates resume_data.wowlan_status. If that allocation fails, the
+function returns -ENOMEM directly, skipping the out label that clears
+the flag again.
 
-Jump to the existing out label instead, which frees the (NULL) buffer
-and the skbs still on the list.
+Nothing else clears fw_status.resuming, so until iwl_mld_wowlan_resume()
+runs again, iwl_mld_add_key_to_fw() and iwl_mld_remove_key_from_fw()
+return early without sending SEC_KEY_CMD, and keys installed or removed
+by mac80211 never reach the firmware. The direct return also skips the
+err path, so in_hw_restart is not set and mac80211 is not asked to
+restart the device as it is for the other resume failures.
+
+Jump to the err label instead, like the other failures in this
+function.
 
 This was found with a static analysis script. The hit was then checked
 by an AI code review agent, and I confirmed it by reading the code.
 
-Tested in QEMU with a test module that builds an RTL8822C device by hand
-and calls rtw_hw_scan_offload() while fault injection fails the page
-buffer allocation. Without this patch each such call leaves the four
-probe request skbs allocated. With it none is left.
+Tested in QEMU with a test module that registers a mac80211 device with
+the driver's private data and a software transport, and calls
+iwl_mld_resume() with the allocation of wowlan_status made to fail.
+Without this patch fw_status.resuming stays set, and a following key
+removal and key addition return 0 without a command reaching the
+transport. With it the flag is cleared and both commands are sent. The
+iwlwifi KUnit suites pass before and after.
 
 Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
 warnings.
 
-Fixes: 10d162b2ed39 ("rtw88: 8822c: add ieee80211_ops::hw_scan")
+Fixes: 8580be27e2cd ("wifi: iwlwifi: mld: don't remove all keys in mcast rekey")
 Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 ---
- drivers/net/wireless/realtek/rtw88/fw.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/mld/d3.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 The fix, this changelog and the test code were drafted with an AI coding
 assistant and checked by a separate AI review pass; I reviewed the
 analysis and the change before sending. The test code is not part of
 this patch; I can send it if that is useful.
 
-Based on v7.4-769-g64d0b2eb8742. It also applies unchanged to
-next-20261221, on top of commit 432441d951ca ("wifi: rtw88: fix skb
-leak in hw_scan probe request length check").
-
-Not changed here: when rtw_append_probe_req_ie() fails,
-rtw_hw_scan_update_probe_req() does not free the skb it got from
-ieee80211_probereq_get(). The test shows that leak with and without this
-patch. It has a different Fixes commit, so I will send it as a separate
-patch.
-
-diff --git a/drivers/net/wireless/realtek/rtw88/fw.c b/drivers/net/wireless/realtek/rtw88/fw.c
-index 945fedcd375b..cc2219f06962 100644
---- a/drivers/net/wireless/realtek/rtw88/fw.c
-+++ b/drivers/net/wireless/realtek/rtw88/fw.c
-@@ -2053,8 +2053,10 @@ static int _rtw_hw_scan_update_probe_req(struct rtw_dev *rtwdev, u8 num_probes,
- 	pages = page_offset + num_probes * page_cnt;
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/d3.c b/drivers/net/wireless/intel/iwlwifi/mld/d3.c
+index ce959363f62c..28dbaad29701 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/d3.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/d3.c
+@@ -2281,7 +2281,7 @@ int iwl_mld_wowlan_resume(struct iwl_mld *mld)
  
- 	buf = kzalloc(page_size * pages, GFP_KERNEL);
--	if (!buf)
+ 	resume_data.wowlan_status = kzalloc_obj(*resume_data.wowlan_status);
+ 	if (!resume_data.wowlan_status)
 -		return -ENOMEM;
-+	if (!buf) {
-+		ret = -ENOMEM;
-+		goto out;
-+	}
++		goto err;
  
- 	buf_offset -= tx_desc_sz;
- 	skb_queue_walk_safe(probe_req_list, skb, tmp) {
+ 	if (mld->netdetect)
+ 		resume_data.notifs_expected |= IWL_D3_ND_MATCH_INFO;
 
 base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
 -- 
