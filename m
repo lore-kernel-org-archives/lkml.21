@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797936257;
-	b=24fjVUO9V+WuIT7FBg1XATlYESL3m0Xv21PzJwglAvmx1I3OIC2MtgFZJVNhY9JzuG2d
-	 CM741gvBt3etGzCq2fNzXCoZFFcNyPe0Veed/A4sv5oF1KoTjRLgD1BNc++wx5SzGVZFB
-	 yrwkM/gXI3VLEs0SGbha8rFB1STlu/lRrAkbFej8r2aMSbjXJqyxVXqloxNZTBPm9TcJV
-	 hnbo5jK8m5PoTccIS1zr9FPfw66s6dRpC4S2fu/M6redOUuoLCSxvRpJ+MZU3R5/xzpep
-	 XzSBM+vr5OLTIoksrjHDvH5+T1Ygw6Ah8sp3rp2bKzVgSKm5LOnXi3aNUBqKgK8WUTg==
+	t=1797936326;
+	b=X//ANKOz39hnEA65UGkOVZm0j1Eqxv/hSHaBpMmQHrftTA7DNpHvL1LN999Z/foNuw8I
+	 t1a78Uygjdrjan1sFXF58YHnFMLn4RzGECLigBhDoIz0UbBR2DF+lcHYhwWYOK2Lx2fsU
+	 b2XQqB//HaZtDFixrfR4/bcLNMEarMOt+DUzOtWMfZ1wwzNhAtNHH+NkuDiQQUgloRb9J
+	 7kwJFub/8RL49HPrYLfeO6Glv+XVuJJ8GeQoJ4Jk106VwCdnbV2uCMafJ8HbWAZgDTUjG
+	 pEDKT4pbYzTkqxLk9gw2Fs+LNrZ/Dd3y5ftFhaUUg1xd8bI2ET1Brbgy5buCQII6+fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797936257;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797936326;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=UkiIiiPI28Nvd7YtsE4a77FSZiI6qVnKAWZ8BGAuvVQ=;
-	b=iomBLsNvrUsc+UKy4MJyxMp9LeBB81glhRHtwFKcrYZ8cC5Or1qRz2pDVW+rSFoykxE5
-	 tBWEd5vj+ldt+HwlkGTavhAoAhc3X1D16NqZ073lT/eOeLrVFlaP19v8TqogN4N69ueH1
-	 PJZcHlC4Aqfd0bRybFEvvInDan42o1R+LHAAnuDe/KB2D4i+QSlCLUanPo/x/lIh4p2xt
-	 wZoBmC+WToZurwtWQhUb3LyQAgHWvAZzJP5VRr1A1Lo11mvZi6tk5oDsf1mQdwWM6XP6I
-	 cnn2CChETOWMbPGd4BHrKFAo7W7xziqUPEYBiwb8Q/pyVDuH/aIT0Eyw4EGR1GipzxA==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sy3d9SLzTFqO7mGAs/Hq6n6BnE61uHjKGGgHvB6zIbw=;
+	b=U+FoycfEJMJaMLvwOkQbLdTO7Nsos2veky5cdoL7Tj1t4m+5xrSk8lXWJ7jeIT/mSD2q
+	 0K/MBrB42j8WZpqd5LQMWzUoFMmn5KWJqyTIkJaIOfZmbwNsC5B5WiISrtACrSJ4qcFeu
+	 YXZYlCX4sX23Eu/93wcmVjEqb4o5j243CjnZe/BtvuRnjJSxA9KQUFioASgxSWwvczAec
+	 Z8naVrtfKpkQtjcDzQVwoLPDdH5Ch1+FNeGYck12BvShL5Oyb4zlWw7EnFj5FSefgqfn8
+	 rgaXQ6yBlDqcmwultZLBZUQY/3dxXNUC914dhmJkL2AjFGpz/l3GMMZcgTfO6dtsvOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhRncmpe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dv6sl5ho;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E2AE606A333;
-	Tue, 22 Dec 2026 10:44:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E7AA606A31A;
+	Tue, 22 Dec 2026 10:45:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhRncmpe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67C551F000D9;
-	Tue, 22 Dec 2026 10:44:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dv6sl5ho
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08A491F000D9;
+	Tue, 22 Dec 2026 10:45:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797936257;
-	bh=UkiIiiPI28Nvd7YtsE4a77FSZiI6qVnKAWZ8BGAuvVQ=;
+	s=k20260515; t=1797936325;
+	bh=sy3d9SLzTFqO7mGAs/Hq6n6BnE61uHjKGGgHvB6zIbw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dhRncmpeN4vFR/CIyuVsm97I6cx1bGmU2vdK+GQy3Jo8Ee8gOgfIeGo6gk5VYob7J
-	 aQOEitnAMBhiTpvAU8mE66K39Jbv9izJodDpOTqPZffhopymL/wH12aYz0PnXhhonD
-	 rJFELGeBxRy6t39L2vb9IOZeUGtPcTRUo1oU73bBzYb2aBlkutFd/jmHARpVp4Budx
-	 JVVlL4mowXFNSu8XfYE+KuqV8IhyoRlSbEHvLmLhQvy5yQjqZq8s8+e+yZfJ+iGIOR
-	 2JVm1C853VNnNFqSzGwR/EHAgTQvoeiRYhWvuBqefNnRrPIqsNow07vrrzuJPSg5WY
-	 J6D/BhzK68V0g==
-Date: Tue, 22 Dec 2026 10:44:10 +0000
-From: Will Deacon <will@kernel.org>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: catalin.marinas@arm.com, mark.rutland@arm.com, kees@kernel.org,
-	shuah@kernel.org, maz@kernel.org, thomas.weissschuh@linutronix.de,
-	ebiggers@kernel.org, tglx@kernel.org, kmal@cock.li,
-	yeoreum.yun@arm.com, linusw@kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 0/2] arm64: Add support for Syscall User Dispatch
-Message-ID: <aypUeq1iDFLIDPKA@willie-the-truck>
-References: <20261221070607.1793569-1-ruanjinjie@huawei.com>
- <aykLUq5PNfLitGn2@willie-the-truck>
- <2402a4b5-26b1-4a67-b6bc-956aed3e59c0@huawei.com>
+	b=dv6sl5hor2IKl/tfFmHpLSHacHWcK7RI7MhkeVFcTYJmezmGTIXpirSQgzKhvc+Ch
+	 xWvh13XuA1mr5c06JBtBrjg0UY+Ycpc+T9sW4y9SlDFjzyNM8n4GuK3GaO/nMg5a7i
+	 6tOQzqTAD0kXclbgu5WOEmf1QUN00cybIQqcHjFL82SyTdKrDGCx2cTLneHv+K8rzs
+	 2UKpyxCf0gEMtdTPDKRQy7iWNuZfbSYicZ2Zs2yxh3yYdHiVaWR+H9ze617bdr6Xl0
+	 MHCGxsKCiNxsS+OXRPyUdBu4y+MgL313etPCtxeTPE1MoT6xCh2XepBoeFivGMBLRk
+	 a2eg2T3s5mbcQ==
+Date: Tue, 22 Dec 2026 11:45:22 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Ajit Pandey <ajit.pandey@oss.qualcomm.com>, 
+	Imran Shaik <imran.shaik@oss.qualcomm.com>, Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>, 
+	linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 10/12] clk: qcom: videocc-glymur: Add support for Seca
+Message-ID: <20261222-hasty-platypus-of-camouflage-e5a5af@quoll>
+References: <20261217-seca_clocks-v1-0-9ecfc2684fc9@oss.qualcomm.com>
+ <20261217-seca_clocks-v1-10-9ecfc2684fc9@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,53 +67,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <2402a4b5-26b1-4a67-b6bc-956aed3e59c0@huawei.com>
+In-Reply-To: <20261217-seca_clocks-v1-10-9ecfc2684fc9@oss.qualcomm.com>
 
-On Mon, Dec 21, 2026 at 07:56:48PM +0800, Jinjie Ruan wrote:
-> 在 2026/12/21 19:19, Will Deacon 写道:
-> > On Mon, Dec 21, 2026 at 03:06:05PM +0800, Jinjie Ruan wrote:
-> >> Syscall User Dispatch (SUD) redirects syscalls issued outside a
-> >> userspace-specified address range to a signal handler.  Returning from a
-> >> signal while SUD is active executes the sigreturn syscall from the signal
-> >> trampoline, which must not be dispatched; with a locked selector this
-> >> recurses infinitely into the handler.
-> > 
-> > ... but why? This thing is basically a rootkit in a trenchcoat. Why do
-> > we want it on arm64? The original motivation for x86 was, I believe,
-> > related to running Windows games but we've already got enough craziness
-> > kicking around for that (e.g. broken emulation of split lock atomics)
-> > and so I don't think we should be adding more crap like this for a
-> > use-case that I frankly couldn't care less about.
-> 
-> SUD is not only a Windows-games feature: gVisor's systrap platform uses
-> PR_SET_SYSCALL_USER_DISPATCH to trap syscalls:
-> 
-> https://github.com/google/gvisor/commit/a45d6227b521012109cde9a942d644d778eb773b
-> 
-> gVisor is a container sandboxing runtime and already supports arm64;
-> without SUD, systrap has to fall back to a slower seccomp syscall
-> interception path on arm64.
+On Thu, Dec 17, 2026 at 09:26:12AM +0530, Taniya Das wrote:
+> +
+> +static const struct qcom_cc_desc video_cc_seca_desc = {
+> +	.config = &video_cc_seca_regmap_config,
+> +	.clks = video_cc_seca_clocks,
+> +	.num_clks = ARRAY_SIZE(video_cc_seca_clocks),
+> +	.resets = video_cc_seca_resets,
+> +	.num_resets = ARRAY_SIZE(video_cc_seca_resets),
+> +	.gdscs = video_cc_seca_gdscs,
+> +	.num_gdscs = ARRAY_SIZE(video_cc_seca_gdscs),
+> +	.use_rpm = true,
+> +	.driver_data = &video_cc_glymur_driver_data,
+> +};
+> +
+>  static const struct of_device_id video_cc_glymur_match_table[] = {
+>  	{ .compatible = "qcom,glymur-videocc" },
+>  	{ .compatible = "qcom,nord-videocc" },
+> +	{ .compatible = "qcom,seca-videocc" },
 
-So this is an optimisation for gvisor? Another piece of quality software.
-That's not exactly moving the needle for me, sorry.
+No, stop this. This clearly means devices are compatible so express it.
+Also, drivers are NOT supposed to sprinkle compatibles all over the code
+in other places. Device match data is for that.
 
-> The patch does not add a new feature or a new ABI. SUD is already
-> provided by the generic kernel code; the patch only implements the arm64
-> hook (so sigreturn from the vDSO/sigpage is not dispatched) and selects
-> ARCH_SUPPORTS_SYSCALL_USER_DISPATCH.
+>  	{ }
+>  };
 
-Of course it does. PR_SET_SYSCALL_USER_DISPATCH doesn't currently exist
-for arm64 and you're adding it. That is the definition of new ABI. One of
-the reasons I merged the move to the generic entry code for arm64 was
-precisely because it no longer dragged in SUD.
+Best regards,
+Krzysztof
 
-> SUD is per-thread, opt-in and does not grant any privilege beyond what
-> the thread already has.
-
-When did I mention privilege? It's about being able to quietly intercept
-system calls in a way that can't easily be detected or disabled. I don't
-think that's a great feature to have and so I'm against enabling this
-for arm64.
-
-Will
