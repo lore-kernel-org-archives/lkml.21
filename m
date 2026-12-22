@@ -1,49 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797928861;
-	b=1AKkL0EsQxFxlygZJtyLIxFHzl/9l3UOrStOKPsV9CAKfW92QVdD5aVtBZF4yrfLcP+A
-	 VBtP4SUV8YGfs3Ku6E2UkxW+/EGSBI4rv//Kt64Z47++Th8YcR2Vj04r7qY4A0xOgeZnV
-	 kLmjDTK20lvebkqAs+r+nKVgpvDTxqj8izXY10W2OP3EoFKWUzDWfl7Kjl3kATrvbWPGs
-	 247lbLmNLhR1Q+Fb5SMGHTJl99NmuSlsss0tv8N3AINQqGLf6pBrzp2nLJcp8SibpSMIJ
-	 PRwpbv8yargTNXTFJA9Lq6vRjZ3XHialy4bCmE0KX0pGv5FvspGsfrNjuV8Jc0to9HA==
+	t=1797928869;
+	b=ykGKWuETLkgkIYIxLBE58MGviVrM+aY/MKyH0ktoeqP14lC2Zd3YxroqgjQTddzYfEIT
+	 Ij/903vXAoCcRoQshArlxSOBclashXBTDN1RNQwT9ZaKqE5sPgQvAMPWKSXIPFeWn/0x/
+	 PkgQdNKIIj+ZP4JWpx5HUmAw8P/OhBUKyHmdJOlvdOB7izvqD19mgmog8CvGAbkNX+ZDA
+	 M3WYZ7b4BJY77/iGXjh5zwwx8mXwW9tAAPnFBx26sc1w78QkltNYjEu5I/+mCd3NPm7Ag
+	 RCIP4JIhVmMycx7hmBm28UrNg3eFYcHX2+XNtNDSTbvkgvYeRfOKLZ1z+xGyuBvHDpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928861;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=9kkdDEJoYnGAqmYBfZCmd7zHpC92wiSmil6pLwHfr9k=;
-	b=PV4IS2rzCqdf+gNq3T1POndVmCPBumAjXwNY/NjFMXNbfgrYMhQykU65Wsn0i7hA8pio
-	 WH7AJXhbEOdQHrL992ikblbQQTmcZ/w7D7Hw6XPdLZcRw7scXm8iD2IMBKlK6+e9/FuCC
-	 gbDEijNwv2uBB3N4ghEzahUunvANdn9E4ixOnB3a4s0JlAEQpzeOP+w7faih60YqcrS0a
-	 lOAn3ta+x7M2AHG7Gtl6LbycMVoekdm7b5co8eST578IPQFR/W37xTw1JhQqy+B6MNP7U
-	 OLSzeDV/+Kdl6RDH55rv0inNXYrJ3UiNC55bV7OPLs2C9LK9s33jh5RnUczS1KYfssg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928869;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=61+uV+ixJjVbuaTz2CcqF7brq/8jkyAGfPxVIi+1wr8=;
+	b=vT9zCzyZK5vjRiH4KL0z5iW+LDY+KV0aCPtv4SGF5/ZJFOeNJFiB2ITF7p6rcyou8e1v
+	 8Dtf1UCVKDVBHbcsZr7nbQBguYmkXoX8rFqpxCRyREvHAoyCq0+Ws7ICJyF8RUbKOMc2Y
+	 50FmwroESnPSoXuhHmNpGRDg4rJis7ySxUGvKrplsHGaype7CmIMhdGI41yabaoiI7/tL
+	 X9CB4icdQjnawG6DMdREigHD0f7Ghw2l3b6Hp1Tc4BHDyIOY2qJCRwtodIK6Z1vnZofyr
+	 By720GUDc7skGtfddtHlAGnulR/pPFCWgGIpxi94OwEgV1e239kbiONN3YI9QrsjdMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kaihong.com;
-	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.99
-Received: from out28-99.mail.aliyun.com (out28-99.mail.aliyun.com [115.124.28.99])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=QzA8ssFU;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=3EgQDsaY;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD77606A31A
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:41:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DD77606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436286|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.032594-0.00833758-0.959068;FP=10059264843503749872|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=yanghaoming@kaihong.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kTRRXds_1797928849;
-Received: from localhost.localdomain(mailfrom:yanghaoming@kaihong.com fp:SMTPD_---.kTRRXds_1797928849 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 16:40:50 +0800
-From: yanghaoming <yanghaoming@kaihong.com>
-To: sched-ext@lists.linux.dev,
-	tj@kernel.org
-Cc: void@manifault.com,
-	arighi@nvidia.com,
-	changwoo@igalia.com,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] sched_ext: Avoid queueing kick irq_work after CPU offline
-Date: Tue, 22 Dec 2026 16:40:26 +0800
-Message-Id: <20261222084026.40129-1-yanghaoming@kaihong.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9477606A333
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 08:41:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9477606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=QzA8ssFU;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=3EgQDsaY
+Date: Tue, 22 Dec 2026 09:41:04 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797928866;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=61+uV+ixJjVbuaTz2CcqF7brq/8jkyAGfPxVIi+1wr8=;
+	b=QzA8ssFUEhacM0QtA/UFOK0D5CPClOk/LLywBm8vy7Od0kYI8UnHuYAWnjWBNgOCUucHdC
+	KGCSTF9s10eNpzIOl7Tjml/fc26WLwbMoy9zox9/vaeZitYzD3bpKDldWgt68+iYVt27b0
+	s94VAaxd8jcnKJJPf8yFienACqXCO8m0h7nYB84li4dmKY3lGgLdEVAHJba/+NuYGw9zSq
+	r1zkDlTGwa7cXXgdwOKf3WdshCI7xaU9Rpp2hWFBRI3BUCMt8mmM9gb46pVIsdybKasYqH
+	hwjae3KM0QHEB4yjPVcpP2qB6ZJinpUEKKYDrwUSAkskrP5sTxuxmZUxb5mxIQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797928866;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=61+uV+ixJjVbuaTz2CcqF7brq/8jkyAGfPxVIi+1wr8=;
+	b=3EgQDsaYpp9R6HU2bb41vCtBgLDqClK4ZS5ZcqRWpC1JbRSC8KQjNhcwYBYYW/B2V9wMy7
+	1IAzg9Hme0KFNwAw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Frederic Weisbecker <frederic@kernel.org>
+Cc: Yiyang Chen <cyyzero16@gmail.com>, Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH] sched/cputime: Account for softirq preemption on
+ PREEMPT_RT
+Message-ID: <20261222084104.iyJ2x4-5@linutronix.de>
+References: <61e7928eb0fd6d946528fd3d067e6a0446fd2b78.1796148059.git.cyyzero16@gmail.com>
+ <ayW51e97LOUj2bL2@pavilion.home>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,116 +85,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <ayW51e97LOUj2bL2@pavilion.home>
 
-Under CPU hotplug stress, unloading a sched_ext BPF scheduler can hang in
-bpf_scx_unreg().  The unpatched kernel blocks in bpf_scx_unreg() while
-scx_flush_disable_work() waits for sch->disable_work to finish.  The
-disable path reaches scx_root_disable() -> free_kick_syncs(), where
-irq_work_sync() waits for a kick_cpus_irq_work that has become orphaned on
-an outgoing CPU.
+On 2026-12-18 23:55:17 [+0100], Frederic Weisbecker wrote:
+> Le Wed, Dec 02, 2026 at 02:06:42AM +0800, Yiyang Chen a =C3=A9crit :
+> > IRQ time accounting uses a per-CPU timestamp and assumes that a task
+> > serving a softirq cannot be scheduled out. On PREEMPT_RT, softirq
+> > execution is preemptible, so another task can run on the CPU without
+> > an intervening irqtime update.
+> >=20
+> > If the softirq task resumes without an intervening hardirq or softirq,
+> > time spent in the other task is charged to CPUTIME_SOFTIRQ. Conversely,
+> > if a hardirq arrives while the other task runs, IRQ entry sees that the
+> > interrupted task is not serving a softirq and advances the timestamp
+> > without charging CPUTIME_SOFTIRQ, losing the prior softirq time.
+> >=20
+> > Account the elapsed softirq time on entry to __schedule(), before
+> > update_rq_clock() reads the IRQ time total. Advance the timestamp
+> > before local interrupts are re-enabled when resuming a task serving a
+> > softirq. Do this also when the scheduler picks the same task, so that
+> > time spent selecting it is excluded from softirq time.
+> >=20
+> > Fixes: 8b1c04acad08 ("softirq: Make softirq control and processing RT a=
+ware")
+> > Signed-off-by: Yiyang Chen <cyyzero16@gmail.com>
+> > ---
+> >  include/linux/vtime.h | 17 +++++++++++++++++
+> >  kernel/sched/core.c   |  3 +++
+> >  2 files changed, 20 insertions(+)
+> >=20
+> > diff --git a/include/linux/vtime.h b/include/linux/vtime.h
+> > index 82825e775499..d8fe56bc9af6 100644
+> > --- a/include/linux/vtime.h
+> > +++ b/include/linux/vtime.h
+> > @@ -176,4 +176,21 @@ static inline void account_hardirq_exit(struct tas=
+k_struct *tsk)
+> >  	irqtime_account_irq(tsk, 0);
+> >  }
+> > =20
+> > +#ifdef CONFIG_PREEMPT_RT
+> > +static inline void account_softirq_sched_out(void)
+> > +{
+> > +	if (unlikely(in_serving_softirq()))
+> > +		account_softirq_exit(current);
+> > +}
+>=20
+> Right, but then irqtime_account_irq() discards that time
+> if current is ksoftirqd.
+>=20
+> Does that mean softirq time is never accounted on RT?
+>=20
+> The comment states that:
+>=20
+> 	/*
+> 	 * We do not account for softirq time from ksoftirqd here.
+> 	 * We want to continue accounting softirq time to ksoftirqd thread
+> 	 * in that case, so as not to confuse scheduler with a special task
+> 	 * that do not consume any time, but still wants to run.
+> 	 */
+>=20
+> Not sure that makes sense, but assuming it does, then what about softirqs
+> executing at the end of threaded hardirqs through
+> irq_forced_thread_fn() -> local_bh_enable() ?
+>=20
+> And what about timerds ?
+>=20
+> I think this patch fixes the problem outlined in the comment above and th=
+en
+> the current =3D=3D ksoftirqd condition should be removed from irqtime_acc=
+ount_irq()
+>=20
+> It's a bit of a semantic change to irqtime though, but probably for the b=
+est
+> given that it was broken?
+>=20
+> Sebastian, what do you think?
 
-scx_kick_cpu() is a valid helper for sched_ext callbacks, including
-ops.update_idle().  It queues kick_cpus_irq_work on the calling CPU, not on
-the CPU selected by the kick argument.  During CPU teardown, cpu_online is
-cleared in __cpu_disable() before smpcfd_dying_cpu() performs the final
-local irq_work_run():
+On !PREEMPT_RT you have a task running, a hard-IRQ comes in. The task is
+on CPU but is not doing "its" work but the hard-IRQ is served instead.
+After that the softirq-IRQ comes in and the task does nothing while it
+still on CPU. By looking at the time of a task we see how much time it
+spent doing its thing and how much did it do other things such serving
+hard- or soft-IRQ.
 
-    take_cpu_down()
-        __cpu_disable()
-            set_cpu_online(cpu, false)
-        smpcfd_dying_cpu()
-            irq_work_run()
+On PREEMPT_RT we don't have the same situation. Hard-IRQs are mostly
+reduced to waking the IRQ-thread. This is accounted properly.
+Soft-IRQs never run as piggy-back on a user-task. Soft-IRQs run either
+at the end of the interrupt-thread or within ksofirqd/ktimers and
+*never* within an actual user task. Soft-IRQ does not steal time from an
+actual task that was on the CPU by chance.
 
-Work queued before this point is flushed by that callback.  However, a
-sched_ext callback or BPF program that executes after the final flush can
-still call scx_bpf_kick_cpu() and queue kick_cpus_irq_work on the outgoing
-CPU.  No local irq_work consumer remains after smpcfd_dying_cpu(), leaving
-the work permanently busy and causing free_kick_syncs() to wait forever in
-irq_work_sync().
+Therefore I don't think this needs to be accounted somehow or we miss
+something.
 
-Suppress new kick irq_work queueing once cpu_online() is cleared for the
-calling CPU.  Existing queued work remains covered by the final local
-irq_work_run(); this only prevents a later queue from creating work that
-has no consumer.
+> Thanks.
 
-cpu_active() and scx_rq_online() cannot be used for this lifetime check.
-Commit d35a535d3e3e ("sched_ext: Fix CPU hotplug hang when a dying CPU's
-tasks sit in the BPF scheduler") deliberately keeps ops.dispatch() running
-while !cpu_active() && SCX_RQ_ONLINE so the dying CPU can drain its tasks
-and complete the RCU grace period.  Gating on either cpu_active() or
-scx_rq_online() would drop kicks needed in that drain window.  cpu_online
-remains set throughout that drain and is cleared only in __cpu_disable(),
-so it preserves the legitimate hotplug paths while closing the post-final-
-flush window.
-
-Testing (Linux 7.4 tree, patched and unpatched images built from the same
-tree, CONFIG_SCHED_CLASS_EXT + KASAN): QEMU/KVM SMP=8.
-
-Chaos (scx_chaos chaos_f7 harness with -7 teardown: -d 120 -w 128 -f 16 -k
-32 -c 400 -r 8, 1800s host timeout, hung_task_timeout_secs=45; no separate
-kernel inject/diag modules on this tree): without this patch, one run hung
-during reload 3/8 in bpf_scx_unreg() while waiting for sch->disable_work.
-The corresponding disable path reaches free_kick_syncs(), where it waits
-in irq_work_sync() for an orphaned kick_cpus_irq_work.  This was
-probabilistic: other unpatched runs of the same profile passed.  With this
-patch, eight reload loops completed (CHAOS_RESULT=PASS, SCX_CHAOS_RC=0; no
-hung-task or irq_work_sync in dmesg).  Earlier 7.4-rc7 lab runs hit the
-same class of wait in free_kick_syncs() on offline CPUs.
-
-sched_ext kselftest (tools/sched_ext/runner in the same QEMU initramfs, on
-the patched image): 38 passed, 2 skipped (enq_blocked, nohz_tick), 1 failed
-(enable_cmask BPF load -EACCES from verifier arena/cmask policy; unrelated
-to the kick irq_work path).  hotplug, kick_immediate/lazy/coalesce/tick/
-invalid, reload_loop, and cyclic_kick_wait passed.
-
-Fixes: 8b75c71f23e5 ("sched_ext: Make the kick machinery per-sched")
-Cc: Tejun Heo <tj@kernel.org>
-Cc: David Vernet <void@manifault.com>
-Cc: Andrea Righi <arighi@nvidia.com>
-Cc: Changwoo Min <changwoo@igalia.com>
-Cc: sched-ext@lists.linux.dev
-Signed-off-by: yanghaoming <yanghaoming@kaihong.com>
----
-Changes in v2:
-- Gate new kick irq_work queueing on !cpu_online(cpu_of(this_rq)),
-  preserving legitimate kicks while a dying CPU is draining tasks, as
-  required by d35a535d3e3e.
-- Describe the post-final-flush orphan path accurately and remove the
-  incorrect scx_do_enqueue() comparison.
-- Add a Fixes tag for the per-sched kick machinery which added the
-  free_kick_syncs() flush.
-- Avoid an unlocked read of rq->scx.flags by using cpu_online(), which also
-  avoids the KCSAN concern in the earlier approach.
-
-v1:
-https://lore.kernel.org/all/20261216054940.3383549-1-yanghaoming@kaihong.com/
-review:
-https://lore.kernel.org/all/sashiko-outbox-272263@kernel.org/
----
- kernel/sched/ext/ext.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index 2fed78e6928e..29285940913b 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -10938,8 +10938,14 @@ void scx_kick_cpu(struct scx_sched *sch, s32 cpu, u64 flags)
- 	 * While bypassing for PM ops, IRQ handling may not be online which can
- 	 * lead to irq_work_queue() malfunction such as infinite busy wait for
- 	 * IRQ status update. Suppress kicking.
-+	 *
-+	 * scx_kick_cpu() queues kick_cpus_irq_work on the calling CPU. Once
-+	 * cpu_online is cleared in __cpu_disable(), the final local
-+	 * irq_work_run() in smpcfd_dying_cpu() may no longer consume a newly
-+	 * queued kick. Do not queue another one after that point.
- 	 */
--	if (scx_bypassing(sch, cpu_of(this_rq)))
-+	if (scx_bypassing(sch, cpu_of(this_rq)) ||
-+	    unlikely(!cpu_online(cpu_of(this_rq))))
- 		goto out;
- 
- 	/*
--- 
-2.34.1
-
+Sebastian
