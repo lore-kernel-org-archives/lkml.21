@@ -1,99 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797960505;
-	b=kqtIVav0JELTL0bKhLGzhTz1Qu4KelIoUQi7r7C/SfkSsJSFT9N2Pdbi1Q3p543c2ZVK
-	 KInNQXOFU9mcWJwJqzdJ2UT9bNbcvH/dNUW4LWCTgZAeojV/siaFDtD4n7rM9kMoa4Kf1
-	 sV6qjBDNTnbd++sfjORB9GFii569wjtx3aoCx3gklFNnFq4o+IW2BBT9OaXSS7rjX0DcR
-	 /AQaPhmeeiWBe4K8a0VE0Zu1aEHETQ4Q5/z79xpeMiD0RPxt1V/1bP0VoZm0YKyZcyShN
-	 fiLvUhj0rwpO/l20sbclGQDNNpAE5UoV5Jn51yjlnAX1ZcHwUcIjUTaAiVUyeQL5+QQ==
+	t=1797960531;
+	b=Y9JmugEjgQKpKy5zBHZvdQEzuLcUanjAYLGJEy4sWZrnfrSbDnUM1x7JMDO2HZkvPeRE
+	 LQzTAkkXGfGC+87gl5CQ4zFY+Tasm8/7sybfkkWzluKdsWPFAek0oQUG0FdMt9oOFRdVb
+	 J8yLMtV3pX52c+3EM7960fij9ifVEzGuY1IHj4Wv1rNJznTyZlPky4HOUlJTNa3wppcpo
+	 5eag9LwsOIfdf+7b3RapCPxHI4Dh/jQb3E1adS2vsOtw6Gjg7O+Ir3VumQBa3TqTK1f6i
+	 mAhUe5oPcp5OPgP3k9BTxucCCdgd5cw1IQ4rV/QVA953U30sUtj7TFkAq6YI5qm72Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797960505;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=dZR3G3w+MNTb6IqhB22O2lhgHErcxWIxlDa1AWBX27E=;
-	b=m7u45/UlE5f15OOwr/2kNp6V2fVi+94kh8A8EKkFtPbAnt+cuKKdMHfHCokNTuFjF6x9
-	 HiWiv93/LbMmuCZhMUiusnpZJgzjfsnyBTYCRxHFtafjoDrsgA1Ui/VPEmspTUY6dbwyU
-	 psXEzXWr4Tep2ZMclQivEJDO5pm96oRHamS+clX6FAnsRouZEWwsiJfh5WCZIDPSAd+PE
-	 R4VU12DCjcgpX6XTSNTbWRv7Oc/W0o7s0GbwwUZ7iQZ0Vrs2U//Wt18VaaWKbFp31EiFT
-	 XrB3M5Ccd48pQFYfkjAyXQhss/bLi5F1ZFG+AQLnaIMnmmtRZyeOiojKho+0p2jb0og==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797960531;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=Sx6zO3HsEr3fyS332sC4I8dNysg4sxS79H2XOMTd3wU=;
+	b=SGSaNPAQWz0CnXa+09+9894wwqCaPuTZO5m+gCpsDz9eNV0cElILfgRpCMi0Izv+b2y6
+	 SxtQgeMc3d8KgT2rGX0Z9WxGUy/Rw3svlCA9d3H5N3m6HxSfC0kat53dfKKAhU/oupGYr
+	 Xgvrd3CWeTH3zaSMD28zNuwJvWYta8Gx8dwvE3iYaptKPFNmxs6ipnh0MJRLtz7cXYK/9
+	 DW9q5tXP6VX6UxMe1LTdv/32yaSrqKvDRRzhRzOMfBY6+aAnmR1+HLTWNHonKfyiwvy6e
+	 vdUReVVMUbsZ883WhU2FZk6UMaep91WcpsY9NKLjnay1qm+Fvv3J41WjbPdORxi26tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gWKUwi3C;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABD69606A338
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:28:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABD69606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gWKUwi3C
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so7710765e9.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:28:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797960503; x=1798565303; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dZR3G3w+MNTb6IqhB22O2lhgHErcxWIxlDa1AWBX27E=;
-        b=gWKUwi3CAUypvQWzvyMJ97tan3UNUcIBr5FU4IhcFndKJue/gwvxRtzs/j1km1XA43
-         y7UcKsIuYSXEbvwQinZTS2aC2sgzSEzEP/EvaSHd1nkDwcVES4cV5Iv+b/54zEM8Jr7o
-         wBGyI1rvzyyjGZKiY6TA+IHNIEEhAESaYi5cJW9xTbLLZsQea2uB/fA6fCiT660QI0zF
-         VDjUnn7ftyGiANi46dWz3yrvB4fspdR1YTZy44BguQAJCkGsYOUz9CD88Gp9WxiRDQfv
-         JTzOmg4SQWxguSobC5IEskagN1ZBXEZxOb2vvU5BIghPTQYIRddDVKCW8Y+9KHI2oCkO
-         ZiQg==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16563606A336
+	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:28:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16563606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-8666f002438so1067678a34.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:28:50 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797960503; x=1798565303;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=1e100.net; s=20260707; t=1797960530; x=1798565330;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=dZR3G3w+MNTb6IqhB22O2lhgHErcxWIxlDa1AWBX27E=;
-        b=OnnUGNYwYjsnepbBf//F/mPYYOpBdxDm8wa5dwJiNg1kCsSvD4BOA00EqKp0ITp4hc
-         QR8lKYj3zI5BFiVGJEtcAKtmb4t3lY4OcnFCYua70xEOxa2NE4k2BhbYNTnMO18FmYH2
-         ADsQiZUEGi4GF8XAsUDXqlGxu2Wt2Di9eGckaPuMbxA1mt/Rt6/0t5mM1YKODFp17THD
-         229waJp+LTZqZJcggHO/PF2VCpr/3DwPh5C5xtmVioq7Nvaro4ccnhfHgVeDDWyMdkBc
-         31+sY2O8OZCIxTKfdCICn2Wi0iYHPzXHyVvigJS8ZS+VpMhJAHov9e2zjd6PN+e/RTcU
-         ia7A==
-X-Forwarded-Encrypted: i=1; AL+hErEe8ZPN0M3XQR202IYVrh/h3UXrXgK2jFWvhscH9+bt5Z1d6RnGGJLu2C5pYYSE2xWOie5w0rlCT52M1H8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMwYH9E3Xo4Pa2N/OtCtQmDUk6I4OXjA+4K62lC4qXYbsI/r5O
-	MLp9T4xooIG55VgyqMJ+XwvBYX0bcWzEPtpcNM/7bu+PQcfKqJhFCcah
-X-Gm-Gg: AZFdTZc3MOJzieRZaAFXiPgMG9XzS6I5SSAVTf/oJ+8hZx6aCzbXSMyIfoi/qhsZL1G
-	wXgwMJqDDOxEvPYX/+u4RboR0Dv0Q2Fb2k1GgIknfKc0z0fQbvk3pMnUIYh1wlSTvPUs9yguSdf
-	YlmIhjrOQu0IRTwwDnPAhpANKsbY7fj1n3YLWRKLI0yXaoJQ8h517LQoM9mfMHS48JMYBZkm+7K
-	WKN5VRvDObwpYbau3nWobfw7NuRyiJrUtKdt7ZeKfr5SiclkxVu/Wb5pINHwazEXqz6i60BLgRa
-	2MuqVopVdna/tFh9FkvNJwoWVviPZV60z79DkTYaJ7e+urj4ISlhNfba/h+oIUHfNatV3VgDo/O
-	Bd0QGtg6iOUMAFPdVO+BTdMRsuOCL3yzKFIf+r4uc57TWgFtscdyUeBi30nUUMGVxnPp9Sq2dA1
-	sWRbmS4yv4mlFZGqrud/QrBYlN9zjy/f416ubHdexJ35T3lgNf0zk0b/5zW9q321TU2p4CB9BWO
-	hqhHxC0eT+/hg/1oE4sNwfzB3em0Q7o/J+0BxAimN+E5VRXcSbOGd6nYZ/yY3l96bouC3H7t6Fk
-	z9STY0UPR9mX/WhooKUySHFJ6OK6IvEI+iaUs4Q2zmp5ViaTj2YpPVpc3zmt+0UbbErscEwByvv
-	A
-X-Received: by 2002:a05:600c:6610:b0:4bd:c1d2:ef1c with SMTP id 5b1f17b1804b1-4bdcf8c0573mr48079935e9.32.1797960503051;
-        Tue, 22 Dec 2026 09:28:23 -0800 (PST)
-Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm302942475e9.3.2026.12.22.09.28.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 09:28:22 -0800 (PST)
-Date: Tue, 22 Dec 2026 18:28:21 +0100
-From: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack3000@gmail.com>
-To: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>
-Cc: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-security-module@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 27/27] selftests/landlock: Use EXPECT for checks that
- later steps do not need
-Message-ID: <20261222.e3009204bd4e@gnoack.org>
-References: <20261104-selftests-refactor-v2-0-c52f23f7ce33@gmail.com>
- <20261104-selftests-refactor-v2-27-c52f23f7ce33@gmail.com>
- <20261204.eeMug8mohJah@digikod.net>
+        bh=Sx6zO3HsEr3fyS332sC4I8dNysg4sxS79H2XOMTd3wU=;
+        b=fxuU2IgTYAsZf2USt1gyYgi+5LdJxpAw8yPCbBBmO5l70qzl1HKy73H0aJzZRtmCCG
+         lpxuDeMRz+ACyCqYuLZlaOASpvN3Sxx4MuBVvMPMIdir5NXSAe9oQ8cbT05xpGX2NcVo
+         IIhnKANrm579y9DVkQRq3ZGJBBoFF/1pcdBmWMS8Z+xFRi89rBiUHZM0C/fOMzJcx2+/
+         haBkI9LWcNFPQYBWoLCS2524ahJAfoxEiHWpmmuiz9YOE2EPX7eUQO0fOADSMDQhA/Xi
+         ywHSUOoGWj7c0F8ptqEgR5jdWAUdeAfrps2SxFpV4Y0ajEVNg6tJSVIhzCURhCFOVABb
+         Yarw==
+X-Forwarded-Encrypted: i=1; AL+hErGssoVPgSibcBuilywYj1wjX1eetkjI4KMFbM4LMBVGccbqVytK9vpeWBrzbSJmUNb9W1bOJT1omYEMFoo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHX73dbJHjL0T/3cs3x+sqPuobt6V/EGdLUAL25GRGi7r+gvP7O
+	zvHwsXWk9diCVmHwnnKsEQ866KD46ucewHbnPWi+JQWw8GG6oLcGrrjWuQPJ3xx4lmMbXItDEpw
+	7n+e6aY8qywkSe9DDdiWcYNN3CrnSb8sGNMIOC1/kfI3++hv3oNEkrIFKNxk=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,36 +58,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204.eeMug8mohJah@digikod.net>
+X-Received: by 2002:a05:6808:508c:b0:572:86c8:6b4c with SMTP id
+ 5614622812f47-5899a08c5f8mr2305145b6e.6.1797960530073; Tue, 22 Dec 2026
+ 09:28:50 -0800 (PST)
+Date: Tue, 22 Dec 2026 09:28:50 -0800
+In-Reply-To: <6af131f2.44d55313.247daf.0001.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2ab352.eb87b31e.378437.000b.GAE@google.com>
+Subject: Re: [syzbot] [btrfs?] WARNING in btrfs_put_root
+From: syzbot <syzbot+55d1814e49f1fc0ba542@syzkaller.appspotmail.com>
+To: dsterba@suse.com, fdmanana@suse.com, josef@toxicpanda.com, 
+	linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org, mason@kernel.org, 
+	pavankumaryalagada@gmail.com, quwenruo.btrfs@gmx.com, 
+	skhan@linuxfoundation.org, syzkaller-bugs@googlegroups.com, wqu@suse.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 04, 2026 at 06:08:21PM +0100, Mickaël Salaün wrote:
-> On Wed, Nov 04, 2026 at 10:09:13PM +0100, Günther Noack wrote:
-> > @@ -7047,13 +7047,13 @@ TEST_F_FORK(layout2_overlay, same_content_different_file)
-> >  	 * through the merge point is still allowed.
-> >  	 */
-> >  	for_each_path(merge_base_files, path_entry, i) {
-> > -		ASSERT_EQ(0, test_open(path_entry, O_RDWR));
-> > +		EXPECT_EQ(0, test_open(path_entry, O_RDWR));
-> >  	}
-> >  	for_each_path(merge_base_directories, path_entry, i) {
-> > -		ASSERT_EQ(0, test_open(path_entry, O_RDONLY | O_DIRECTORY));
-> > +		EXPECT_EQ(0, test_open(path_entry, O_RDONLY | O_DIRECTORY));
-> >  	}
-> >  	for_each_path(merge_sub_files, path_entry, i) {
-> > -		ASSERT_EQ(0, test_open(path_entry, O_RDWR));
-> > +		EXPECT_EQ(0, test_open(path_entry, O_RDWR));
-> 
-> Could you leave the first two O_RDWR loops as ASSERTs? Those opens copy
-> up lower files, and the next phase needs the files in the upper layer.
-> 
-> In test_layering_does_not_break_refer(), the second rename moves the file
-> back. It should only run if the first rename succeeded.
-> 
-> This should be justified in comments (same as for my other reviews).
+syzbot has found a reproducer for the following issue on:
 
-Done.
+HEAD commit:    c912c0c963de Merge tag 'for-linus' of git://git.kernel.org..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=122ce365580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=fb118c1d1ca887f8
+dashboard link: https://syzkaller.appspot.com/bug?extid=55d1814e49f1fc0ba542
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=10bbdfd9580000
 
-–Günther
+AI-generated root cause summary:
+When a Btrfs filesystem encounters a transaction abort (reported in state EA),
+inodes being evicted during unmount (particularly via delayed iputs in
+close_ctree(), which runs after btrfs_error_commit_super()) fail to persist
+their delayed inode updates in btrfs_commit_inode_delayed_inode() because
+transaction joining fails. In btrfs_evict_inode(), this error causes execution
+to jump directly to the out label, bypassing btrfs_kill_delayed_inode_items().
+Because the delayed items remain uncleaned, __btrfs_release_delayed_node()
+re-queues the delayed node into delayed_root->node_list and retains a reference,
+preventing refcount_dec_and_test() from hitting zero and skipping
+xa_erase(&root->delayed_nodes, ...). When the root is finally freed in
+btrfs_put_root(), root->delayed_nodes is still non-empty, triggering
+WARN_ON(!xa_empty(&root->delayed_nodes)).
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=55d1814e49f1fc0ba542
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+55d1814e49f1fc0ba542@syzkaller.appspotmail.com
+
+BTRFS info (device loop0): enabling ssd optimizations
+BTRFS info (device loop0): turning on async discard
+BTRFS info (device loop0): last unmount of filesystem 395ef67a-297e-477c-816d-cd80a5b93e5d
+------------[ cut here ]------------
+!xa_empty(&root->delayed_nodes)
+WARNING: fs/btrfs/disk-io.c:1912 at btrfs_put_root+0x1f9/0x250 fs/btrfs/disk-io.c:1912, CPU#1: syz-executor108/6072
+Modules linked in:
+CPU: 1 UID: 0 PID: 6072 Comm: syz-executor108 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+RIP: 0010:btrfs_put_root+0x1f9/0x250 fs/btrfs/disk-io.c:1912
+Code: 28 0b fe e8 09 91 9e fd 48 8d bb 40 05 00 00 90 0f 0b 90 e8 29 df e5 07 e9 9b fe ff ff e8 ef 90 9e fd 48 8d bb 90 05 00 00 90 <0f> 0b 90 e8 0f df e5 07 e9 ad fe ff ff e8 d5 90 9e fd 90 0f 0b 90
+RSP: 0018:ffffc90002eafd18 EFLAGS: 00010293
+RAX: ffffffff842bd091 RBX: ffff88803096e000 RCX: ffff88803097ddc0
+RDX: 0000000000000000 RSI: 0000000000000001 RDI: ffff88803096e590
+RBP: 0000000000000001 R08: ffff88803096e62b R09: 1ffff1100612dcc5
+R10: dffffc0000000000 R11: ffffed100612dcc6 R12: dffffc0000000000
+R13: ffff88802b90d1d8 R14: ffff88803096e5d8 R15: dffffc0000000000
+FS:  000055556caa9400(0000) GS:ffff8881234c1000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f0556f80340 CR3: 000000007a7a3000 CR4: 0000000000350ef0
+Call Trace:
+ <TASK>
+ btrfs_free_fs_info+0x252/0x360 fs/btrfs/disk-io.c:1272
+ deactivate_locked_super+0xbe/0x110 fs/super.c:655
+ cleanup_mnt+0x204/0x2a0 fs/namespace.c:1420
+ task_work_run+0x1d9/0x260 kernel/task_work.c:233
+ resume_user_mode_work include/linux/resume_user_mode.h:50 [inline]
+ __exit_to_user_mode_loop kernel/entry/common.c:70 [inline]
+ exit_to_user_mode_loop+0x204/0x770 kernel/entry/common.c:101
+ __exit_to_user_mode_prepare include/linux/irq-entry-common.h:207 [inline]
+ syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:230 [inline]
+ syscall_exit_to_user_mode include/linux/entry-common.h:343 [inline]
+ do_syscall_64+0x336/0x540 arch/x86/entry/syscall_64.c:107
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fb93707e3a7
+Code: bf 41 4d 56 53 b8 9d 00 00 00 0f 05 83 f8 ea 75 a2 c7 05 c4 7c 08 00 00 00 00 00 eb 96 e8 71 08 00 00 90 b8 a6 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 c7 c2 d8 ff ff ff f7 d8 64 89 02 b8
+RSP: 002b:00007ffc5cec88e8 EFLAGS: 00000246 ORIG_RAX: 00000000000000a6
+RAX: 0000000000000000 RBX: 0000000000000001 RCX: 00007fb93707e3a7
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 00007fb9370d50d7
+RBP: 00007fb9370d55b6 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffc5cec8960
+R13: 00000000ffffffff R14: 00007fb9370d50d7 R15: 000055556caa93d8
+ </TASK>
