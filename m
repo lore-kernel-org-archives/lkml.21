@@ -1,85 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797928080;
-	b=3HTtptqS3yCD4E1zpGaX8mZItcdDF4HS8pjY9pTyqXmDW+jMoL1ovNDeQmoXnWAl8yZt
-	 dXxt9smvqUGyOk6Rd751CgyfXPum0pEAaGA8/RXmaYlrUfNO2ujailPd5FUU0jW4oor0c
-	 YccSZpGvwoS0NBneBP1DQCaA+y3gHmLIb2M6o+5HGfoUcGEV3jyjCmdxMya9IgBe1uHDW
-	 1e1q4dES81KV+ASuCQJveuCRVJQL4wjLH2cWdN1OHm4pb4cjW9UjqN/FkW+2VcjCRniPK
-	 Jl6xj27m+WNZRxjnwMZEJsfWD+1CKvNJ7u5QEqiFDaAkX9PUQHYFCBA8bCijCcK7wfg==
+	t=1797928115;
+	b=RpRKp2JO3iKg3sKzpaAIqg7Z9v2yZ9/FW2ZDNlol1gXtTyBAYmMPyqa440mr8VyDAqr2
+	 4cAWiAYSDGAIwy8rSeFNFKCj3FqwHz0MCh3vC8vxk05VHqh1QIqi0GpX1YQCjR6KOaLtw
+	 DpPVsaQRfEpiThnYgZAyKNJfRpa/MkWN5Tc6L9wm4+DzCHATlh4upRwPlT6HRzR6sHml7
+	 Ix/g9tTipwUQwEcxvwvnmeh44WoLbL5DLvWiGL9NQ5emMqp/Eymai7+I7E/jLPxaMEWaR
+	 gnpCB1BowqKmLUNBL5TDyAZoSBv/uR9/Q3FUMaEh0Cfh+hKu8OQC1xKHEdUFb67cZNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928080;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Qs62AiRWjhzpjuc3Le1EEVxDWW0CIh1sITIw4oOhqb0=;
-	b=Mz+k38ucd4yDv2+Prs6yuurJEFDCfVZm1FG6j/1Bb7R8Tmh1V8QRFs+NfBjUrWWL4LQM
-	 hntFRTHT4g2VsG76/Nb8SAGgWavKOMMN771cAEx7A+M1G+iTW4TKG9vBvgvepqnT1Y8/U
-	 ienVwhEnxGolzPURWjLibE9Wzf2TK9VPJj1F/5qRIKOrb+j3m61qpTPVIBqsu6wnVG0ui
-	 Ia36ILps7/ot7ywRMAyUnJ3H4LbCxTLjbvUT0DBoGHmI/lai4GML3vpgfhME/2zLtF27G
-	 EtrCvltjiOg19dkx3cG93cqo5dYTbEo1dfJgdNtDItagvZy2vxoiaUvV+O/MTxFJefA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928115;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7FpEZEhKygWc+ivpFNQ0M6CxchLRVKfuZE2l0+RjZuw=;
+	b=ZkG8l24L8bhjtcPJ6KYT7l9NXQjk73Os4WRtwUuVWzjeWPVDcDWcVBR8XN8h/9J/fY1L
+	 gdbKUsGoDmnRGTGL7NuPc325QblJVHmds1syM4bXbQ/LjTG4OBgpDcJVv9T4FbiTauEye
+	 9W3RN8Au61uE+d4jLuKMMvyP56PkQqzJCie0fL4PuI+TAtofQbXkrMOQSw30smoJ1N42D
+	 PVIoS5qNChdxonEB5uZKbp52MlBc41ToHjLZWa7k+o7NlvS1+Wlbm6WJXBebcmqzx3uZI
+	 fioOilRHxdIZx7ywVvSAKy1y2kyIC9A1hqjaGWSHyFX/1NZDfsadoC0+krB4NMe0kZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="PnL/yNNO";
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAJifrF9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E30606A336;
-	Tue, 22 Dec 2026 08:27:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55E30606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACC2606A31A;
+	Tue, 22 Dec 2026 08:28:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PnL/yNNO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797928080; x=1829464080;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Qs62AiRWjhzpjuc3Le1EEVxDWW0CIh1sITIw4oOhqb0=;
-  b=PnL/yNNOrim/2sI8m1MxKgCXoBQzntngHr6I5v2/yhByxAhxxMh3CzLd
-   D4V8oDTU+HPK5lWplY3c5zHq86zfAPuDBZbrLPsqFeSCAt2K6vNTM4hA2
-   cWDhHEfz7RsoGGEHOl/O4xiHDPVn9+pEAMvUngie6DV1z1Rp086GRsxr1
-   7VGYTjTKpZ3WV/vc98RDyn/mLHXPCL30GjfEH5GgzjAm+ILc2GnYglqNc
-   hh7AikztFBEtxjPA0/TyCFksuiI4rrnrTreQ8mD3mIWw/S8A2Ze75VukW
-   a/Ykl/++d01OB+k3E6bY308Qc44kz6a6NrrLGph0p8sKZKk5fcYuze6yA
-   g==;
-X-CSE-ConnectionGUID: H46LQ+ATT9yuGLbthXxTIg==
-X-CSE-MsgGUID: HtQZBATUQwGhlYfg78hHRQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7052768"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="7052768"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 00:27:59 -0800
-X-CSE-ConnectionGUID: hZtG+Rg+RUiFsRJYT3tVPg==
-X-CSE-MsgGUID: xWwTCXehQMW5UV/n2rLNBw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="19154006"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by orviesa007.jf.intel.com with ESMTP; 22 Dec 2026 00:27:55 -0800
-Date: Tue, 22 Dec 2026 16:14:11 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: Binbin Wu <binbin.wu@linux.intel.com>
-Cc: x86@kernel.org, linux-coco@lists.linux.dev,
-	linux-kernel@vger.kernel.org, Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com,
-	kvm@vger.kernel.org, yilun.xu@intel.com, xiaoyao.li@intel.com,
-	sohil.mehta@intel.com, adrian.hunter@intel.com,
-	kishen.maloor@intel.com, tony.lindgren@linux.intel.com,
-	peter.fang@intel.com, baolu.lu@linux.intel.com,
-	zhenzhong.duan@intel.com, chao.gao@intel.com,
-	artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
-Subject: Re: [PATCH v7 4/7] x86/virt/tdx: Don't enable any add-on feature
- when DPAMT is on
-Message-ID: <ayoxUzX0p65Vsoj2@yilunxu-OptiPlex-7050>
-References: <20261222-tdx-module-ext-v7-0-712075981c3c@linux.intel.com>
- <20261222-tdx-module-ext-v7-4-712075981c3c@linux.intel.com>
- <04e70962-3bbd-4a92-a576-af3f7e284875@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAJifrF9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0D421F000D9;
+	Tue, 22 Dec 2026 08:28:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797928114;
+	bh=7FpEZEhKygWc+ivpFNQ0M6CxchLRVKfuZE2l0+RjZuw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IAJifrF9Hu4+bH7HX6lG046YWaIGOu1faAewaFSckQYIwoQNlGM/HOGJDzlvs6Vs/
+	 W7QZ1AVN4QDhk9oix3o4Xqmg67Vzssm/2aepXN0BJtBdC0Nqo4La0OaSG+d7LFjjIQ
+	 TfBVcUibnzXkQ6FYZyM3i1ViAbAxN1FzQlK9/RjmKsQO76SP2W3VslwKrwBVBX+E1Z
+	 58SKVn5AaSaEiC/NRPl/YJzfuL/hAafUbSMhv7zhIAD6/7W9YtWh8mZo453DI472zq
+	 6vu21Wf2+hSeX9KpPPXVwWhRQVBYRjlqWVdi/xTOU5Afu4Yt8NoAV6+OnCTHrRPZEn
+	 1hkHLl3GIzYOg==
+Date: Tue, 22 Dec 2026 09:28:31 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Aiden Isik <aidenisik@member.fsf.org>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 1/5] dt-bindings: soc: samsung: exynos-sysreg: Add
+ compatibles for Exynos5515
+Message-ID: <20261222-weightless-vague-robin-d2ec7a@quoll>
+References: <20261221-for-next-lucky7-v4-0-53db140646c2@member.fsf.org>
+ <20261221-for-next-lucky7-v4-1-53db140646c2@member.fsf.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,40 +61,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <04e70962-3bbd-4a92-a576-af3f7e284875@linux.intel.com>
+In-Reply-To: <20261221-for-next-lucky7-v4-1-53db140646c2@member.fsf.org>
 
-On Tue, Dec 22, 2026 at 01:07:15PM +0800, Binbin Wu wrote:
-> On 12/22/2026 12:26 AM, Xu Yilun wrote:
-> > Like other memory handed to the TDX module at runtime, the TDX module
-> > tracks extension memory with the PAMT. This means when Dynamic PAMT
-> > (DPAMT) is enabled, the kernel needs to provide DPAMT backing memory to
-> > cover the extension memory it gives to the module.
-> > 
-> > Simplify the initial implementation of extensions by skipping that DPAMT
-> > maintenance work. When DPAMT is in use, just don't enable any TDX
-> > extensions so that the TDX module will not request any memory of this
->       ^
-> Nit: add-on features ?
-
-No, the original sentence explains our purpose, it is accurate. The next
-sentence...
-
+On Mon, Dec 21, 2026 at 08:08:55PM +0000, Aiden Isik wrote:
+> Add Exynos5515 compatibles for the following sysreg controllers:
+> - top
+> - peri
+> - fsys
 > 
-> > type, avoiding DPAMT-missing errors and TDX initialization failure. For
-> > simplicity, force the supported add-on feature list to zero in that
-> > case.
+> Signed-off-by: Aiden Isik <aidenisik@member.fsf.org>
 
-... specifies disabling all add-ons is an implementation for simplicity.
+I won't take these until merge window finishes, so to clear DT patchwork
+backlog:
 
-> > 
-> > Don't worry about bisectability because the extensions can't be enabled
-> > yet until some subsequent kernel change enables a feature that uses
-> > them.
-> > 
-> > Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>
-> > Reviewed-by: Chao Gao <chao.gao@intel.com>
-> > Link: https://lore.kernel.org/all/20261126005417.976523-1-rick.p.edgecombe@intel.com/ # [1]
-> 
-> Reviewed-by: Binbin Wu <binbin.wu@linux.intel.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
+
