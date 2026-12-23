@@ -1,63 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798023149;
-	b=DeWphUHJa5f9QlAK54Ws7ay9TdVQ1X/oJripUmFGcRtp06dUC4+9pq0UbyLV1co37uem
-	 WL9O7g25NdRwGT/ZEw/AJhxbEkeWqvthBKamo6nT6C2kzqwVxCNI3J6jyEzmLI6WnBr0p
-	 HWrC6vaFE2NympbBwO7uR0s303lK/k6ZWi2aKB1/Md+jVnxpBV9uU4R/WW57Zq0OAiH9H
-	 lYCD1R6TvCwtPN42abF8jHH/oWWJ8jAdh3fHkPn9YWPeuWe+WanvAeNxUGsRtRH4CPh2m
-	 4ht/A3lZb7ut3ONx4FCOT9w+rht5zwRbhoIHHfcdxA8XnZovjr2ZDbYdv9FfsRQJYdA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798023149;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lzxvu7mwlEP4XHCib/a7wcXSnKlMZFSrRdtSeo3q+8w=;
-	b=06dfRCK/YP0Gc3ojkSbdk2OsPukmS1d52nt3WJdVgYCTSax3IjlAmvZ/9aJA7ShSMyHJ
-	 6tnwg631T8MkrZu90AwVrTivhkg6r01v/VeMNXwq3QeQUhmwAtEPxuzQEGF95c36krhfB
-	 QkWg+XHPcYvDtj0cjuTI9h+HOlwhSopDQDXpohixNOLgKeHVV8+z3AEGm+bGQxeWry5GJ
-	 7tOG4pGlz7e4t9l53qaKX5KTemlYgAiOdD77N6lHe95nOQOBb6Jf+S2yGcmZ6Amsdx2d6
-	 nGGAXIw+ocy7OI0FrAv7HVDqm1V1JEijBEfmVQuhT4sG3NQASuLgkxz4FkGvqammg1w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=144.76.133.104
-Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798023179;
+	b=fWM82VLfVxE17b0u59h9hhOcoaLKOY5wWdARpJ3sNWZT14b9QFuEp2e0OLbWbGXkfIMN
+	 XFLP/t+1ph7fOn4Ziqm9Rpczw44E+89BPC5AgfjMScFEHP2orsnCccH8E+XYkg9QLTJkh
+	 47vSftm1t4EgZDjDYWAPWc4RyCGE/H8edCX1FMXcpWziisvjqstW/U3SWVFQgC2XROXLL
+	 nJq6H4AevOZfvZI7aJOK8gTyB/EDkXoHHSUTc+r6fVm6BERq58PDGKvajMPYJYWvUXhBw
+	 TXR7tv6GrO6a1BSsv6/bVQd1DXPjN0ErG7iHPA5KB+YWg5+MKi0l/x/RnUzJYIppvpQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798023179;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=XKFHJPNlRFyt92NJWnIRPHwnA780JZ0IzhNTDS632lY=;
+	b=ZYw/Ig3MV5y6S5rA1PvTd983sKf+IBHjgK5hP5+QrRrdHWrh8LfFuzvZXrMnGSXPBjJB
+	 JyQxUDwZ4ha0s5MHjhI0sfVPudu5Mi9bUNs80dZd5yQPCfoR5vsNcxSpa4YPfYR/iLu8e
+	 tEXcwUuFKOk1c+uQgWCOxnpCB29qKeMGmz68ipmrNQHKtnc28nKCl/H/oPg8s1nsVsEYs
+	 YeTj/BKCp7Oy/PooBtevDmL1KH7MEB8h+YTXBVg9Wf6/QcrcaKpkyBmgYdHTqMxSTk46d
+	 JaNYV28UGgBz06aXEBEW/hkuZ8skwGJe6Vc6KDLp/cHd5G5lk5DNw0Z5325SLZ909hA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBhR6G4e;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24552606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:52:59 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBhR6G4e
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798023178;
+	b=zRbsicqQ2AGCvIMalg+4R1zep9WlzSVB/eOuEAkQ4bhjX457AadKajTjXOxMHbZVhdyx
+	 TDmCKGWi8jC2lSNTcYm1mR2dRJhwJOs4b2h2jDPnuZw3LH6BfDZJRM7R4aYX2LaMuO/0b
+	 +cVLOqV5FO5A+yHohwYd1mjIJEGMg3VrwIu7MNNnnGfzVgUuLsJ86uOJ21E4BNeeH6UmF
+	 +l66dwfSJycNyl0f90LllLGcpb+6AQdWPZf5Tyc9xPme+mYIa6UM6HFEFb7Tl+OwqeblU
+	 EP8nINQSBu5+qmKLaWVSZbpftaI81XUBEYs1MKsX1qcQQIQfo8AVh1ZW3C4D3y3WtAg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798023178;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=XKFHJPNlRFyt92NJWnIRPHwnA780JZ0IzhNTDS632lY=;
+	b=hhRj1Vq1rkjH1rA7HNGDymfLSTAXifa2Fcgq4MYcXDTJuQnIiZ6hKFQtd6falwId92EO
+	 oSK7uaz0TI4etfz96EJXQDpX+1W8Czfq0jNnvew4cEBBjAxPCIfB4JR0p8irMGbwbe2h7
+	 TfW6jvIdSwNqUBlgP7LDMpfInMHYDUR+ANlyzfovxakDzK3e63xHr3YxNk8ILpcsvPMya
+	 BKXbGmB4IKzODHDVppw26Qlf1EmgoNoCXFltH39B0EFQr9qttr2n+iGdIW216IBDkvhcy
+	 el+ZagapdInrK9N2b3rby4MT216iDOROn/JA3eY1t/n/hodv+Tll97rzS1Q4Dhp4nTA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0728606A31A;
-	Wed, 23 Dec 2026 10:52:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0728606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
-	by mailout3.hostsharing.net (Postfix) with ESMTPS id 9EF82B90;
-	Wed, 23 Dec 2026 11:52:18 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 7848F600B00C; Wed, 23 Dec 2026 11:52:18 +0100 (CET)
-Date: Wed, 23 Dec 2026 11:52:18 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: Mario Limonciello <mario.limonciello@amd.com>
-Cc: Mika Westerberg <westeri@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Andreas Noever <andreas.noever@gmail.com>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, linux-usb@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
-	"S, Sanath" <Sanath.S@amd.com>,
-	"Natikar, Basavaraj" <Basavaraj.Natikar@amd.com>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>
-Subject: Re: [PATCH 2/3] PCI/portdrv: Allow quirks to disable native PME per
- device
-Message-ID: <ayun4pfhXMcZKZ7c@wunner.de>
-References: <20261222-amd-usb4-rp-no-msi-v1-0-2edac94e0a1d@amd.com>
- <20261222-amd-usb4-rp-no-msi-v1-2-2edac94e0a1d@amd.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 3396D1F000DA;
+	Wed, 23 Dec 2026 10:52:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798023178;
+	bh=XKFHJPNlRFyt92NJWnIRPHwnA780JZ0IzhNTDS632lY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=MBhR6G4egHNgeFvuTZ5aveu+eI2Q+kSRweDSSMKZVxlg1CFTb11aIOhi7uA0lDkXE
+	 WYM7IyU+VFvbal31obIC/zw0W7PBpZX80yG7PiU3gC26/BJBb3iyDELGrIlgVWbjiE
+	 9nSG6wn/CDLa/4qBtjID1nIcK/McwosiReJfXzo4MDk2M7/AWLzSLKLENAFZYML+8m
+	 wVacr1+Er47sPxdKrZlrMhbV5uM9uCEIY7fbtnyoBnIsS/Gl/BrW/Tl2fjQ7cHHBZ3
+	 m3u0RatOKRc6jzIfYDv8sOFy8eY5ndb42uL2/3y79Gx1iDn9mLzBKkunkRFtqHQiQd
+	 OkXGTHQDiMUdg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8937856F30;
+	Wed, 23 Dec 2026 10:52:57 +0000 (UTC)
+From: Rahul Kumar Rai via B4 Relay <devnull+learn.rahul.rai.gmail.com@kernel.org>
+Date: Wed, 23 Dec 2026 16:22:56 +0530
+Subject: [PATCH] drm/xe/pagefault: Wake a worker which is asleep for a new
+ page fault
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,23 +83,245 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222-amd-usb4-rp-no-msi-v1-2-2edac94e0a1d@amd.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-pagefault-wake-v1-1-c4412fc147e5@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMOw6DMBBF0a2gqWMJD3IKthKlGMyDDCCCbH4SY
+ u84pDzFvQdFBEWkMjsoYNWo3zHBPjLyHxlbGK2TiXN+WubCTNKikWWYzSY9jBfH1rncgStK0RT
+ Q6H4PX++/41J18PPvQud5AemA2zFyAAAA
+X-Change-ID: 20261223-pagefault-wake-ca5215505e2b
+To: Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maciej Patelczyk <maciej.patelczyk@intel.com>
+Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, matthew.auld@intel.com, 
+ Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798023176; l=8168;
+ i=learn.rahul.rai@gmail.com; s=20260822; h=from:subject:message-id;
+ bh=1uV3xRJZqw65QyqfMvGsYdPLhKL081jqTUOTGOMkdAo=;
+ b=brh5ENDJDZoCjQrBkSLLUmtFmU/bgAZDB7/SsIIoD2Kpz32uVLa65TvTNSa0rVCnvIHQ0J0SQ
+ UtSJD+lbgy2BgR05c24FZG2fssyAyHRWlkrTlL87MWdX2fPRD6yDNw/
+X-Developer-Key: i=learn.rahul.rai@gmail.com; a=ed25519;
+ pk=FKMDyIZj21KmruJbeSaCjxqun1AusvFUl0dM21tRMF4=
+X-Endpoint-Received: by B4 Relay for learn.rahul.rai@gmail.com/20260822
+ with auth_id=970
+X-Original-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+Reply-To: learn.rahul.rai@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 22, 2026 at 11:06:46AM -0600, Mario Limonciello wrote:
-> Add pci_dev.no_native_pme so a quirk can keep portdrv from binding the PME
-> service to a Root Port or RCEC even though the platform granted native PME
-> control.
+From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
 
-Could this be solved by just clearing the D3hot/D3cold bits in
-struct pci_dev's pme_support field from a final fixup?
+All page fault workers pull from a single queue, so that a fault does
+not have to wait for an unrelated one. The wakeup, however, is addressed
+to a single worker: xe_pagefault_handler() queues the work item of worker
+current_pf_work++ % num_pf_work, whatever that worker is doing.
 
-There's some precedent for that, see pci_fixup_amd_ehci_pme(),
-amd_rp_pme_suspend() / amd_rp_pme_resume().
+A work item never runs on two threads at once. If the chosen worker is
+servicing a fault, queue_work() only marks its work item as pending, and
+it runs again once that fault is done. If the other workers have found
+the queue empty and returned, nobody else looks at the queue, and the new
+fault waits for the unrelated one although there is a worker which could
+service it:
 
-It would avoid the need for yet another flag in struct pci_dev.
+  IRQ                    worker 0           worker 1
+  fault A, wake 0
+                         service A
+  fault B, wake 1
+                         .                  service B
+                         .                  queue empty, return
+  fault C, wake 0
+                         .                  (asleep)
+                         A done
+                         service C
 
-Thanks,
+With the default of two workers this happens to every other fault which
+arrives while one worker is busy and the other one is asleep. Servicing a
+fault can take long, when a large BO is migrated or a userptr is repinned
+for example, and the queue is shared by all VMs of the device, so C may
+well belong to another process than A.
 
-Lukas
+Faults which were chained but do not match the range which has been
+serviced are affected as well. They are put back into the queue without
+waking anybody, so the worker which puts them back services all of them,
+one after the other.
+
+Keep track of which workers are going to look at the queue again. Wake
+one which is not for a new fault, and let a worker which takes a fault
+and leaves others behind wake another one. If every worker is awake, no
+wakeup is needed, since each of them looks at the queue before it
+returns.
+
+The state can be seen in debugfs: for as long as A takes, pagefault_info
+shows a queued fault and a worker whose cache is invalid. In the second
+case parallel_pagefault_count does not go up, no matter how many workers
+there are.
+
+The problem was found by checking a TLA+ model of the wakeup logic with
+the TLC model checker. It was reproduced without a GPU by running
+xe_pagefault.c on the workqueues of a User Mode Linux kernel, with the
+functions which service a fault replaced by a sleep. With fault A held
+for three seconds, C is not serviced during that time while worker 1 is
+asleep. With this change C is serviced right away. It has not been tested
+on hardware.
+
+The model, the test, this change and this message were written with the
+help of an AI coding assistant (Claude Code, Anthropic).
+
+Fixes: 6c1004142270 ("drm/xe: Use a single page-fault queue with multiple workers")
+Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+---
+ drivers/gpu/drm/xe/xe_device_types.h    |  2 --
+ drivers/gpu/drm/xe/xe_pagefault.c       | 53 +++++++++++++++++++++------------
+ drivers/gpu/drm/xe/xe_pagefault_types.h |  7 +++++
+ 3 files changed, 41 insertions(+), 21 deletions(-)
+
+diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
+index 8c82dfc893a3..79a03f968a1f 100644
+--- a/drivers/gpu/drm/xe/xe_device_types.h
++++ b/drivers/gpu/drm/xe/xe_device_types.h
+@@ -336,8 +336,6 @@ struct xe_device {
+ 		struct xarray asid_to_vm;
+ 		/** @usm.next_asid: next ASID, used to cyclical alloc asids */
+ 		u32 next_asid;
+-		/** @usm.current_pf_work: current page fault work item */
+-		u32 current_pf_work;
+ 		/** @usm.lock: protects UM state */
+ 		struct rw_semaphore lock;
+ 		/** @usm.pagefault_wq: page fault work queue, unbound, high priority */
+diff --git a/drivers/gpu/drm/xe/xe_pagefault.c b/drivers/gpu/drm/xe/xe_pagefault.c
+index 162903db99cd..cb82fbc1633d 100644
+--- a/drivers/gpu/drm/xe/xe_pagefault.c
++++ b/drivers/gpu/drm/xe/xe_pagefault.c
+@@ -505,6 +505,29 @@ static bool xe_pagefault_queue_empty(struct xe_pagefault_queue *pf_queue)
+ 	return pf_queue->head == pf_queue->tail;
+ }
+ 
++/*
++ * Workers share the queue, but a wakeup is addressed to a single worker, and
++ * queueing the work of a worker which is servicing a fault does not run it
++ * until that fault is done. So wake a worker which is asleep. If there is none,
++ * every worker is going to look at the queue again and no wakeup is needed.
++ */
++static void xe_pagefault_wake_worker(struct xe_device *xe)
++{
++	struct xe_pagefault_work *pf_work = xe->usm.pf_workers;
++	int i;
++
++	lockdep_assert_held(&xe->usm.pf_queue.lock);
++
++	for (i = 0; i < xe->info.num_pf_work; ++i, ++pf_work) {
++		if (pf_work->awake)
++			continue;
++
++		pf_work->awake = true;
++		queue_work(xe->usm.pagefault_wq, &pf_work->work);
++		break;
++	}
++}
++
+ static bool xe_pagefault_queue_pop(struct xe_pagefault_queue *pf_queue,
+ 				   struct xe_pagefault **pf, int id)
+ {
+@@ -517,9 +540,13 @@ static bool xe_pagefault_queue_pop(struct xe_pagefault_queue *pf_queue,
+ 
+ 	guard(spinlock_irq)(&pf_queue->lock);
+ 
++	pf_work = xe->usm.pf_workers + id;
++
+ 	for (*pf = NULL; !*pf;) {
+-		if (xe_pagefault_queue_empty(pf_queue))
++		if (xe_pagefault_queue_empty(pf_queue)) {
++			pf_work->awake = false;
+ 			return false;
++		}
+ 
+ 		lpf = xe_pagefault_queue_tail_fault(pf_queue);
+ 		xe_pagefault_queue_advance(pf_queue);
+@@ -540,7 +567,6 @@ static bool xe_pagefault_queue_pop(struct xe_pagefault_queue *pf_queue,
+ 	 * false, the mismatched fault is requeued after the initial fault is
+ 	 * acknowledged.
+ 	 */
+-	pf_work = xe->usm.pf_workers + id;
+ 	if (FIELD_GET(XE_PAGEFAULT_REQUEUE_MASK,
+ 		      lpf->consumer.fault_type_level))
+ 		align = SZ_4K;
+@@ -578,8 +604,11 @@ static bool xe_pagefault_queue_pop(struct xe_pagefault_queue *pf_queue,
+ 			continue;
+ 		}
+ 
+-		if (!xe_pagefault_try_chain(pf_queue, lpf))
++		if (!xe_pagefault_try_chain(pf_queue, lpf)) {
++			/* More to do than this worker can service at once */
++			xe_pagefault_wake_worker(xe);
+ 			break;
++		}
+ 
+ 		xe_pagefault_queue_advance(pf_queue);
+ 	}
+@@ -926,23 +955,12 @@ void xe_pagefault_reset(struct xe_device *xe, struct xe_gt *gt)
+ 	xe_pagefault_queue_reset(xe, gt, &xe->usm.pf_queue);
+ }
+ 
+-/*
+- * This function can race with multiple page fault producers, but worst case we
+- * stick a page fault on the same queue for consumption.
+- */
+-static int xe_pagefault_work_index(struct xe_device *xe)
+-{
+-	lockdep_assert_held(&xe->usm.pf_queue.lock);
+-
+-	return xe->usm.current_pf_work++ % xe->info.num_pf_work;
+-}
+-
+ /**
+  * xe_pagefault_handler() - Page fault handler
+  * @xe: xe device instance
+  * @pf: Page fault
+  *
+- * Sink the page fault to a queue (i.e., a memory buffer) and queue a worker to
++ * Sink the page fault to a queue (i.e., a memory buffer) and wake a worker to
+  * service it. Safe to be called from IRQ or process context. Reclaim safe.
+  *
+  * Return: 0 on success, errno on failure
+@@ -969,10 +987,7 @@ int xe_pagefault_handler(struct xe_device *xe, struct xe_pagefault *pf)
+ 			xe_pagefault_queue_advance(pf_queue);
+ 		}
+ 	} else {
+-		int work_index = xe_pagefault_work_index(xe);
+-
+-		queue_work(xe->usm.pagefault_wq,
+-			   &xe->usm.pf_workers[work_index].work);
++		xe_pagefault_wake_worker(xe);
+ 	}
+ 
+ 	return 0;
+diff --git a/drivers/gpu/drm/xe/xe_pagefault_types.h b/drivers/gpu/drm/xe/xe_pagefault_types.h
+index cebc9d8f6c13..c34df7f09c7e 100644
+--- a/drivers/gpu/drm/xe/xe_pagefault_types.h
++++ b/drivers/gpu/drm/xe/xe_pagefault_types.h
+@@ -289,6 +289,13 @@ struct xe_pagefault_work {
+ 	struct xe_device *xe;
+ 	/** @id: Identifier for this work item */
+ 	int id;
++	/**
++	 * @awake: Worker has been woken and has not found the queue empty since,
++	 * so it is going to look at the queue again.
++	 *
++	 * Protected by the page fault queue lock.
++	 */
++	bool awake;
+ 	/**
+ 	 * @cache: Page fault cache for the currently processed fault
+ 	 *
+
+---
+base-commit: 98209c0af1b6728dbf0f9092b0c970016ad9faaf
+change-id: 20261223-pagefault-wake-ca5215505e2b
+
+Best regards,
+--  
+Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+
+
