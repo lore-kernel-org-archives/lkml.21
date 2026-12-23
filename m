@@ -1,64 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798045122;
-	b=Ib+owrZXsAdbxBXGM3foOl4dbXVz4jxBmSKuidF6c8Zq2UIkv7EaRmtjin+mXclXEj5h
-	 SkuNNTKl7ePmPsT8qLVUdzz85moQRaUVb8KrD+ZM8f3XTRuGDVDN59MT/gqH+5RUswP2A
-	 6wTICACH+h7qkt31LyjG47ZEmN+5TlVOSd8tGgrmSfClPXx781ghGO1M0yIQnv/pzpyEG
-	 ParqP1wtmtolSmeXzPzvPmw6dRhsyDc6rjupOUAGAHa+fcD1pOUf1qsTSgdoXSLxp86p8
-	 cEG0V56fX5gzDz94abi78V67uh5Aa8eKytrEGYWmHvMqJGm5jFvGZO48kFvtZvGdlnQ==
+	t=1798045292;
+	b=dN/DLavElUaiCT2pmlqHWLUS/wP51A5p9i/fvIzkkeWlluGtT016Ud+cMo4yBFnY687J
+	 SlEfNDHu0TCGh9b2GJJoOk+8MeO33cZoaYweuImJB7ADJUaZyV24bvN8y5HnYkBsylSHf
+	 sdH+xK/dtD1zrjBl+O52rmNZhd37mTf4ROOlUC1Pg0avrvUjgsyLwpxGxcwMPOQzAkHwl
+	 LqAzu1wkg847jVrRSzFeobmPkwIsXmU4r7Y8gUycnRBaEvEy1YqKQLKJ/Hfc6vdTMw1re
+	 8ij6H52Ic1hmH+bOYXF2OtbvL5xcA0MFthP5o2P9BfCX58wb6vKKaIndSCW3dks+wvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798045122;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=unmaHTUQ9AFm8lTUt/XwlNZ/Szi2T83ry9TZvSH2/0I=;
-	b=iAttLQ3BpZM99trud89V+CaondvP3YTQhxYd0LgQWW1uFAtSptErtvIj4DcoTWUwede3
-	 hR9u0nMXW02GfviRnA/tmmI7qwrMf06TMged1lq1NNLfsSVQxD2t+hXSuRq8wlpcGryxH
-	 IDa4+gQd1JRLMN0EEoCR5vhi9cMvbcjjONHisQHIXpMWDKrFM5qojG4zrjxHlqqtdtMfN
-	 sWfWpInPRhKUP+TiTMD9C+Wsaii9rE3EPsfxX2SC+HyftWR/vukBkga1b9ZXQZgdnRInt
-	 QBWlTzkK19/HbgDQgZHw1COBn5E4URBj9DR3A3JzMI+tsIti5QS2lfXxc22CdLrG0kA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798045292;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=sBs8kME2s2Wd7nFiGIKvREilSezoxGIDF2NLXT3YWFs=;
+	b=OPT+TeU5CGl4nmcT0yBZZ9/T6wtGV5Qfn5SZoSV/iywUzhquH8G4i96r493iBMrExoTR
+	 uv0XjjksztKlsAMaOn8wK8G0Jxj0djOYrFElnxzzCdnFRtxav/YAJa+uZdrqsQ4TQfhvz
+	 AvrE7qqplytO7rYYnEqNLJQ0s7J9TutWSeGScbfZE1MSkBXbM3M9gFahjQUVBnLv1DzEe
+	 szEiaMgr05Tv2ZIzfIwjtupXjXgo2wvCKAlV33e9fm3/gwvEWIJlTx/ZzY37N0hfHS49I
+	 JNTUE7/L1WRdUn6KiG8SLdhnlxtvD5yIeOeDl12jYj0TMWYKAOWCgoAhLQSZHicydEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xOU1ZlwI;
-	arc=none smtp.remote-ip=95.215.58.53
-Received: from out-53.mta1.migadu.com (out-53.mta1.migadu.com [95.215.58.53])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="P3Lf/482";
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A84D606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:58:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A84D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD35606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:01:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DD35606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xOU1ZlwI
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=SGv8iKdS3j2O9uw6qOyRRyDSLFJnugs3EHLtPKulJ/o=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798045119; v=1; x=1798649919;
- b=xOU1ZlwI6TaC1v8EwbcwGP4FVX+Q5++KpgFHzsK3JOW7EGkJXuFRi3jAGWU/QObiA7+cDiCH
- wqMlRBApFwLPgx+NAlKoDEIJw40S5RUlRSfksrs6Ac9pvIaXiWwCkssN6XL0cwXwmRSw/0jb3l1
- TfVSz8CqGQ/Q9N99aud/UPHw=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1e1a5eefe50256fc;
-	Wed, 23 Dec 2026 16:58:39 +0000
-X-Mizu-Trace-ID: 1e1a5eefe50256fc
-X-Migadu-Flow: FLOW_OUT
-From: Luka Gejak <luka.gejak@linux.dev>
-To: Guillaume Mucwicki <guillaume.mucwicki@gmail.com>
-Cc: pkshih@realtek.com,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>
-Subject: Re: [PATCH rtw-next] wifi: rtw88: 88xxa: take the RX channel from IEs during scan
-Date: Wed, 23 Dec 2026 17:58:34 +0100
-Message-ID: <20261223165834.182712-1-luka.gejak@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261223112456.174315-1-guillaume.mucwicki@gmail.com>
-References: <20261223112456.174315-1-guillaume.mucwicki@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P3Lf/482
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3282db206d3so539535eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:01:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798045291; x=1798650091; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sBs8kME2s2Wd7nFiGIKvREilSezoxGIDF2NLXT3YWFs=;
+        b=P3Lf/4822kPaPHSJ4+YLQ1Dv7AXTW9eaDQxjyZ/xpCG4y4kq+p3xgpHplbtXtL1DCL
+         XcLuduY9tJyd5SLOC4IQZinVE7cQ0vdphw5d70FObNSEc2vPiyAJzWs/OPmh067FMXxc
+         41D13KxjzC6AFgNJF9aRjgNtpp+96Z6G7w1eVIDGeP0pog6aQpWGL/PoUDn2dkMrB0ES
+         Ik/BmF9COrB/NRlYOqmzp/7fA1vQziF1Q9v/ghFytUFOjWP5ES6Zs/ExZIN3SBljspvu
+         Xw3zQ4pkvXuwEYB5sJpPzhZ5Jgfgqb98GbbZACWaInbCjE2vnbzHuPcF1EI0RlRUGReJ
+         v/Zw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798045291; x=1798650091;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sBs8kME2s2Wd7nFiGIKvREilSezoxGIDF2NLXT3YWFs=;
+        b=afaMznHYsqdfCzjdLfAujEGUxEFZs5kOZiYk6P+Ue+SE47Rgm1PCoFRowrDsY/oG7q
+         ehAA9B/ecMirmIxpGup+XlRamp7vbCnIHZ4LIeXeE1nVGpRxoN9ZV8KsWvbl8SA7S8MR
+         cyRIYjWnMgatfgaUEtr7pDTbX8k/nj9ynRXC87OzcNTO/raIXtTe1rsPaX35Z3hd3Glq
+         vp3oSjyG5UNW1/cfaciSFUbQy+Js5324u/0jj0HCR5abEBwbcwHX9jMqvvxDjtCBrULX
+         6v8fisnq7nJxxtp7Xe0t9nlyIHYQ/r+IK1ifUsvClGq3Piebe9zCTPEm+KuDrQpenuwj
+         1K4A==
+X-Forwarded-Encrypted: i=1; AL+hErFJhtMlMk491eNkBMU1KgIPNKTlALWdnPOgyjSyBZg5gEEwUWUQUuSuVIMCsvv/xEr9socLZAEl2pewUsw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFy7UfeZOmJmDvN6irkY9/YFt+tQFLroyT+rNxbPrqyB47v03WN
+	/lWs4ELKJPi3uGO+v1bCiSpkztBQzBA+hhLn0hiYxL3kZ6Mpzfv30plT
+X-Gm-Gg: AZFdTZcpVnzZxXuIDG0EKX5yTk9rjiHE+cyrQo7D720q1FVTXX2SRQAZUpW5hk+AK7S
+	kk3UH16PuH6ngaCMt9FRO83PnXM6nh5vSrHKpMA/P8+oofwurr+yKpIFRy1u+DG4lguvfqiJugq
+	LW//DAh+2HKmNRg0RYTV/Lj75MdhRtoO9/gOsKvk2qIkTLnEwTmgsOECUT1g2PfrBVfluY12O4Y
+	Pc/eSZZ92QyP4NoY9femlf2/i6mTpQsd73UX0FEG0w5VWnE7A155zHEuUrCBWUYhr6hBbScIrzX
+	2flldsDtVZXb8gX39AoYjSGLHzjlZhDNISvVGe4DQ69iSUJLuKu7vPI0uBtm9gqTsdn0QWbFGPN
+	/9hAwDqk8wCcfjUokarZnQY/HKbDklfEUINv1fwmee/7TAKNi57D2Q5jbaFRCb1UBPZQrx7fhEr
+	iXpFezWjheM28N6I8/74Z2u4DfUYTagUiRwGFa7QWLRC54MhWt2viM98p7BQeMLDpgDjCAjpWdN
+	Nl4Spm/uPPc2P72NW0sKWqT2sb8oIJ2C3Iu4Pu8deuGuGaz/jY49nnqeVObNSm0uwggiC3qSJCa
+	9IDTWov4qzJHVC3S4WFH5TYnCrILQus5PkXsqZEWJiuExCr73QBxPK9fW390PNlW7YbP9VQwL/f
+	yxdd48BjET148zX2+3mUDUCl4QtnuG9XM3juh
+X-Received: by 2002:a05:7300:f691:b0:38a:b193:6151 with SMTP id 5a478bee46e88-38b278cf5bemr9031753eec.9.1798045290833;
+        Wed, 23 Dec 2026 09:01:30 -0800 (PST)
+Received: from localhost.localdomain ([128.14.31.132])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm41661665c88.15.2026.12.23.09.01.29
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 09:01:30 -0800 (PST)
+From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+To: Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	ntfs@lists.linux.dev
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ntfs: check attribute header length before reading length
+Date: Thu, 24 Dec 2026 01:01:26 +0800
+Message-ID: <20261223170126.73790-1-zhuruofan.zrf@alibaba-inc.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,74 +100,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Guillaume,
+do_next_attr_loop() only verifies that four bytes remain before reading
+a->type, then unconditionally reads a->length at offset 4.  A malformed
+attribute record with only four bytes left before bytes_in_use reaches
+past the end of the resident MFT record and triggers a slab-out-of-bounds
+read in ntfs_attr_lookup().
 
-Thanks for looking into this. Four comments below.
+Require the full fixed attribute header (type and length) before reading
+a->length, while keeping the existing early AT_END handling.
 
-On December 23, 2026 12:24:56 PM GMT+01:00, Guillaume Mucwicki
-<guillaume.mucwicki@gmail.com> wrote:
+Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+---
+ fs/ntfs/attrib.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-[ ... ]
+diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+index 6ab27cc..97840cc 100644
+--- a/fs/ntfs/attrib.c
++++ b/fs/ntfs/attrib.c
+@@ -1469,6 +1469,9 @@ do_next_attr_loop:
+ 		if (mft_free_len >= sizeof(a->type) && a->type == AT_END)
+ 			continue;
+ 
++		if (mft_free_len < sizeof(a->type) + sizeof(a->length))
++			break;
++
+ 		attr_len = le32_to_cpu(a->length);
+ 		if (!attr_len ||
+ 		    attr_len < offsetof(struct attr_record, data.resident.reserved) +
+-- 
+2.50.1 (Apple Git-155)
 
-> diff --git a/drivers/net/wireless/realtek/rtw88/rtw88xxa.c b/drivers/net/wireless/realtek/rtw88/rtw88xxa.c
-> index 69582929f886..638e0c0edc35 100644
-> --- a/drivers/net/wireless/realtek/rtw88/rtw88xxa.c
-> +++ b/drivers/net/wireless/realtek/rtw88/rtw88xxa.c
-> @@ -1607,6 +1607,14 @@ void rtw88xxa_query_phy_status(struct rtw_dev *rtwdev, u8 *phy_status,
->
->  	rpt = (struct rtw_jaguar_phy_status_rpt *)phy_status;
->
-> +	/* The Jaguar PHY status has no channel. During a scan the hw channel may
-> +	 * already have changed, so take it from the beacon/probe response IEs.
-> +	 * Not outside of a scan: the fallback is the center channel, which is
-> +	 * wrong for beacons on 40/80 MHz.
-> +	 */
-
-Use this comment style:
-
-	/*
-	 * Comment text
-	 */
-
-During a scan mac80211 can return to the operating channel and resume
-traffic in ieee80211_scan_state_suspend(). RTW_FLAG_SCANNING is still
-set, so rtw_update_rx_freq_from_ie() will use hal.current_channel for
-data frames too.
-
-On an 80 MHz connection with primary channel 36 we would give
-mac80211 5210 MHz instead of 5180 MHz. ieee80211_rx_valid_freq() would
-fail, so mac80211 could not match the frame to the station and would
-drop it.
-
-I think for 88xxa we should leave the frequency alone if there is no
-channel IE.
-
-> +	if (test_bit(RTW_FLAG_SCANNING, rtwdev->flags))
-> +		pkt_stat->channel_invalid = true;
-
-So if I read it right, rtw_rx_fill_rx_status() has already calculated
-rate_idx by the time we correct the band. A 6 Mbps beacon received on
-2.4 GHz but processed after switching to 5 GHz would be reported as
-1 Mbps.
-
-The other way around, a 24 Mbps probe response from 5 GHz processed
-after switching to 2.4 GHz would have rate_idx 8 and hit this in
-ieee80211_rx_list():
-
-	if (WARN_ON(status->rate_idx >= sband->n_bitrates))
-		goto drop;
-
-Could we correct the band before calculating the rate index?
-
-As far as I can see, cfg80211 already handles this within the same
-band. If we hear a beacon from channel 6 while tuned to channel 7,
-cfg80211_update_known_bss() keeps the previous signal.
-
-With this patch we would report channel 6, so the signal measured on
-channel 7 could overwrite the old one. Maybe for 88xxa we should only
-do this when the band differs and let cfg80211 handle the rest.
-
-[ ... ]
-
-Best regards,
-Luka Gejak
