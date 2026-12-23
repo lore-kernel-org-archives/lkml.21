@@ -1,130 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798019532;
-	b=LL5Y5SMnTlJ5WBC/U5uSHTyjSqwXs1txpJFHVoKeO2KiXuOU7NVG+MiGU1oNYplBvTSw
-	 13qy3bP/xPPjrIOeZIS8Woi+Zyzk5rrDSdpyuxHhxdP1doAevXKNWBXr+qBkPb9jnDnJl
-	 /qC0WiV2lQYOBI6GCABZj5sF9+PgxOHH68z8DUS1/J5N9kafqFeZc2m+XcXbVZAZL4GbN
-	 D8nm5qAODiySbqI3X79j8w0v5b4EZiuWPuKFxqrWvFTzds1S9KdBZ4RkQctA5FmHm9mGa
-	 juUZjuKclXikhe6s/tB4T0JF0LPIKh7Yc01QsIeTZOK11CscODdk8N5+jdgx7bdqG3g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798019532;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=Tu71+fxxmiKnjvNjemIlfmryzPtZlvdUa3CSq8RPUHw=;
-	b=k9oq6mGr3gOH2clsgW2LRnarwixtJS5FZrWwtTBcvQKoO1LUAYgwzQxICOL2q9FxMCQr
-	 499djbkRo0HWXrng4tEEmShk6kwGxZgdLpW8AlHuIJwy/i+hb7CKs6PRvPydaHa5Q99yV
-	 2dkex5mGko7EBNV7MyZp6yfFSr6D0BHlx2Z6aI2jI+vDuJyCFXQbnCpgZeoxOxXIG2FjV
-	 kUWudPtnPxjgiKQiwCFLHm6xngkmW9Gqb+KSM1DI/oo3VIFge3w7qIPIomNT+aCc+1Wb6
-	 Z5HesQd7y6TtwGoEHrkvVcIy985zJeTz56RZiOmp+v+/DI0GDBTa79xJzeDuf2h8zJw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="jZiiM1i/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798019816;
+	b=aURCepps6XyW1OsAhSFntJH2D6/ZQUA32xYj8uj39apQQJ7F/Y4WacwH1jeSHQLb8GuO
+	 iVdUyU1vGSHXvl94PmvBmoI+0vrEVVc9o91IDcnCLl++faGg6ZOuSDtpXmQGCr8VNwe2K
+	 eYc0VAh7WTaM6s0NsNdLXyglSrjKQqWJtMao6rkmas+hKZ1ycUFol3FckR4B6O8y1mfGe
+	 sbYeQ4zjN+xotmrxa7SszJGdZNnS7lpI51ot8NaXQsGeGUeT/GDU+TH217EcfCiA5W0Ta
+	 JcLf5kttEOC50cRsOihl/FgAtqOFMNfQSXU09GlRjAWKo7PFP/qRurnCpPmnkPG1Bdg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798019816;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aUO3DX3SQWnZlg+YRk5O1PLW6WEkNs0GJAYFy6VJHUM=;
+	b=eOtLk4XKiyie2DnhQfERyA9l4ss0VpNIJniigDYnXlCYDa0b7nNooQLWfTEUHlC3yh/W
+	 Aro3WT/g0AdsxgpVGgmSQVA3Hu5njuaXzuqRhJ84aqHkjZmsux0jytCmVXgvdjDEcUbdG
+	 jeNId5/fcd+UywAj6TEkr1f91xHnucJK9heO6/RY6TYqRAkBJGKF/Di1rIoXLK7eYONPl
+	 +roDRFGFPQXgIlMaPwtddmJV5EAziu8bh4Fv7Aq9NrkSSxWsSMu6w9E/X3rkO+3TMFwHS
+	 0Nqn1mixc+Ft5f/+eD3fU11o0eTTl1b/pL776eY8uq8QTiDG7QquaXFWqURqjOyqUlQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p7q54ZbC;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98343606A31A;
-	Wed, 23 Dec 2026 09:52:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98343606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8203606A334
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:56:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8203606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jZiiM1i/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p7q54ZbC
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce3f051738eso1114173a12.2
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 01:56:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798019532; x=1829555532;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=Tu71+fxxmiKnjvNjemIlfmryzPtZlvdUa3CSq8RPUHw=;
-  b=jZiiM1i/jLymPa0TPZBSqTUqKS/jKw4D0Q9V0GUV+/+QUqc02HCDoSxN
-   JKMTmLn+Mt71tDVRloGh/kFsQyZf+KsyQ1xPSgcNDkR7hdv7cGgBFCCBf
-   NH841ieu/aTBw5Y69z7YksPi+HLvbkL5QeuxSxiyEx7ldBRajy9Dtk4GW
-   8IDbZaOpWbLFoXiyTa+UYwpVYUYrL55idfG99bZnk2q/NhpyIf2P5C3u3
-   +/vV4SCCgjHaK4PqVELPuQwdHartMuGMg0onMZnep0EC7h2WCYuJ0fz7B
-   OvoFpYGJbLCROjswR+aXIfkQBdWdcVQe4B5ylZTo8/bU0JDDuMOefbvGB
-   A==;
-X-CSE-ConnectionGUID: nm9c2W+vT+GucEcX/TQFDw==
-X-CSE-MsgGUID: 6EIXiumRRzuhHnyBXMvV/A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7136166"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7136166"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 01:50:05 -0800
-X-CSE-ConnectionGUID: Eqfhi6rkSA6NncjSQzLBeA==
-X-CSE-MsgGUID: NizGyX19Tx2ZsxFQETRhnQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19345620"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 01:50:04 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 23 Dec 2026 01:50:03 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 23 Dec 2026 01:50:03 -0800
-Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.20) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 23 Dec 2026 01:50:03 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZlL2bNMr/MUaG3+HtNL1PldA4qlXRaZFv/hVMB2ofiEfdmkPmEE2DFTzfSw0Ou12bcKCtg8dh9mb6c4EYd4EyhjanNBlv2FUnxTMX3ICJRfNF9LMYBFqhFUoIz6a4qpNQGWsTj6g3ECcAbfixyCb7HpBIv0nH4CreY8bCv8TY9w4GjhT6xahVGyvV6bSinBmvrd3VFWaQUsnm+lgWnvvaOa0DkKb0VKewxAyO2u1OP/oaozTuq6oZMYExuPMjI27syGiD0UvKVrBt5I44drq+0mp9ExCjFQQR3WDFuQxZkoyTo0E/HKFB7r4AEqtQPzVsJuAWmzNJz9iYiOKntPLjA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Tu71+fxxmiKnjvNjemIlfmryzPtZlvdUa3CSq8RPUHw=;
- b=r+eIP9Nysvysc87HmOnEpRigNtD+oQSHqT7ScYqm8nuRVB0SU0RSCHMLSDw1QXVbuxj0HGlpgWCPoThhky1TLYBWVhA33xDYJjQ3sAK733PHlR90as7unP8IIR8dQPPmu2MbS+azXOem3UsAgR4sLpruFxXKJxevgs24gznu4ra7hZQeaOC6Q6/fFmSHBoDTZ9O7XvsMxq/TMdu9//LZZjksZ03wg/TNWIeG3IJV67Ulc7/dSDdsLW2TVxUBR/Aw1xgOOXAgilILe+Wz48ZG47Jgvl0tsLGT6C+IRuEIdesbbMDUJIpcsBjXUrZ/fPdGrFK47k1L2umNvrSbwkAS7Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA0PR11MB8380.namprd11.prod.outlook.com (2603:10b6:208:485::21)
- by CY8PR11MB7244.namprd11.prod.outlook.com (2603:10b6:930:97::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 23 Dec
- 2026 09:49:55 +0000
-Received: from IA0PR11MB8380.namprd11.prod.outlook.com
- ([fe80::ea8e:eec4:f8d3:f95d]) by IA0PR11MB8380.namprd11.prod.outlook.com
- ([fe80::ea8e:eec4:f8d3:f95d%5]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
- 09:49:55 +0000
-Date: Wed, 23 Dec 2026 17:49:46 +0800
-From: Chao Gao <chao.gao@intel.com>
-To: Zihui Guo <youzih27@gmail.com>
-CC: Sean Christopherson <seanjc@google.com>, Paolo Bonzini
-	<pbonzini@redhat.com>, Binbin Wu <binbin.wu@linux.intel.com>,
-	<kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v3 2/4] KVM: selftests: Test non-canonical values of
- IA32_S_CET and IA32_U_CET
-Message-ID: <ayuZOp9fQuaMTl97@intel.com>
-References: <20261212061303.3478504-1-youzih27@gmail.com>
- <20261212061303.3478504-3-youzih27@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212061303.3478504-3-youzih27@gmail.com>
-X-ClientProxiedBy: SI3PR02CA0007.apcprd02.prod.outlook.com
- (2603:1096:4:295::9) To IA0PR11MB8380.namprd11.prod.outlook.com
- (2603:10b6:208:485::21)
+        d=gmail.com; s=20260707; t=1798019815; x=1798624615; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aUO3DX3SQWnZlg+YRk5O1PLW6WEkNs0GJAYFy6VJHUM=;
+        b=p7q54ZbC9z10yMZdXslMj43mKaeNgvyO3YAViOs4a0Eze7Y3jLtFBQtHLwDdIUPyzI
+         cdMZiyUN6EUcdU9cN8sXbR6W/Sdry67yum3slMmJ77hg9+dnu9fSGKJ/jlYLxyDXYbqV
+         myrWAb8PxyCRDXP1KElnUutD4ilSl+ZZOnb37W1e7k3WdWmcmh0xuo+XalgHZhxKYxTD
+         BYIHQg5FQngBxOKJqN29bSd+3BbA7eUtY+s/CdyOBDvfcCWJZmrahgQJmTXokYNSDVWC
+         LgywTgJytpREYbvJn/ITyi/Du9RhkVhMid5NY5WoFCaP8fLlpLgm/jkaSKIz5bXN7Hpx
+         ELQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798019815; x=1798624615;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aUO3DX3SQWnZlg+YRk5O1PLW6WEkNs0GJAYFy6VJHUM=;
+        b=cwEqQFWpG3x+BvjQCs16jXFMUwq35KoCU7fdklK3MKioBp9UH5yoKZBbOk5WjL/EoH
+         anuuzSk9ZsjXW4hNIIG/jArEQf/F3wI+P8D40p/3VjTj1NStkio0F6FTFGFKpU4rVspV
+         Dtbsd7cKmdPEe9YFQR6gNnBE3IEp94P3qEVkzBqPPtratZWqLxgM6KrSOS4768pp5LYb
+         2kzYpHtq23aSKpF5BjjMyj8Fa2ovH1GpCdWUovcF2CiQmslWj1iznjDliRIrCHF4oRoj
+         1D4mrBDJZdt+pXHHslztvvaAZP39ODxwxaq0Y+2ab1n9XGrqMvlHAEQhei+j20T+kt/R
+         zGhw==
+X-Forwarded-Encrypted: i=1; AL+hErG16NjdEL5YWqD6y4tY8DPijQzGbkLm8KgJwOted0KnTTeShunNKr8KY4xbxGpLntt6HSskNqXO3Cgj21I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZJ4D5jp5WNmlURDeM1FqHy2BUPyIRMdURBiLLcg1KjkbWx7Hj
+	PTzCcXIe8YvZ8ioWV6gN7X1kH8/65KxjAUuur5Y8wXTnrBlcT20S015F
+X-Gm-Gg: AZFdTZf4mX9AI8VdkitcBD2HIbxfU69FCE4I7s8T7xEEdU/x1pV7T/5v8eXd8zyEvTM
+	2DFrmtdF2bu0g+HtvoaLHvD8bwCR0B2x/XURc27MN0Gk41vDNbgMHUIEytxOiZC6xe2norgWbYw
+	PR8X2JSGITQzpPQ0Nw0vxL7xmR7PbRgSWSI19OKobozhFRpelfy41QMA/WMtwtmF/uEF9zY4k8k
+	bTyhz0Pa49c2hHEoXkRvZY9Zo3PP7Bnn8mKI/KZ9Qg2/l1oSAEtcMWtTqZ/qGpUXrlAWEHwWrpe
+	tlABosnq74evQyOmyyHqouVksy0OjkCqu71C3e+RTcJySA6deQ6dOsTaB0gCN1gZHWgo/v0Waz9
+	uVAodOr0eqPuqIQ9peYtZGtMUVC1GDGvP3uBQ3MK6WTXZT3K9Bh5d8BxLsVrddk++R3oE8mqWrN
+	gQRg4fBnT6B6tkIYDYojvMk6qVvkv7DACtJ6x6Oyz3ccNeJ+/GF6ySLwefKfbWiqPf4iNbiemIB
+	5pH910lbo1W3Iy1LbbQiJSKiwiUS6ZiaFBGt1NftSsJv6RBdCYelMiZwcUejENa+MV+uIFmkvY9
+	eRSIS0IicdaXWsTXa9Gmztf3smA0PUCPUOibIzHHKIhUMoAEtE6g9IC4eYt0StM=
+X-Received: by 2002:a17:90b:588d:b0:3bb:9176:cfbd with SMTP id 98e67ed59e1d1-3bbbb5bf91emr4518964a91.30.1798019815030;
+        Wed, 23 Dec 2026 01:56:55 -0800 (PST)
+Received: from buffalo-ssd.taila54753.ts.net ([2a09:bac1:3b00:a18::2ff:51])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2460984d9sm10315005b3a.5.2026.12.23.01.56.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 01:56:54 -0800 (PST)
+From: Akari Tsuyukusa <akkun11.open@gmail.com>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Ryder Lee <ryder.lee@mediatek.com>,
+	Chuanhong Guo <gch981213@gmail.com>,
+	linux-watchdog@vger.kernel.org (open list:WATCHDOG DEVICE DRIVERS),
+	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS),
+	linux-kernel@vger.kernel.org (open list:ARM/Mediatek SoC support),
+	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Mediatek SoC support),
+	linux-mediatek@lists.infradead.org (moderated list:ARM/Mediatek SoC support),
+	Akari Tsuyukusa <akkun11.open@gmail.com>
+Subject: [PATCH 0/2] watchdog: mediatek: Fix MT7629 TOPRGU resets
+Date: Wed, 23 Dec 2026 18:55:27 +0900
+Message-ID: <20261223095529.953352-1-akkun11.open@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -134,147 +106,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR11MB8380:EE_|CY8PR11MB7244:EE_
-X-MS-Office365-Filtering-Correlation-Id: 404344cd-c722-4bae-62b5-08df60da196e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|376014|366016|11063799006|4143699003|56012099006|6133799003|261009223027099003|3023799007|18002099003|261021121427099003|22082099003|261102123227099003|261028144727099003|261021135927099003|261022075727099003|261022105027099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: nCmG2cqfTJTKldqVnoIqM87ZibIHq/lB5iskaqrgcATyKvwcZ6J/8rahB/qNQEgCQN711YHEos/XHjXAihEkD++S7e0QxVQfLKba/lUPr4VtKgwcjJ7TOvFB6HHKHVuGuNLnJ5yJMsxuXHUxPaUg0r7dLlex6bvOtt4ftPVE6aCkQrAu08EArXa4JkI3SK6Uov+p8IyuUTqGdmBAlIFn5BY8fsruOxmVLqx5MOgTWuo2p5QZjwQlnFqn8da6mY1p8uqrIuPFN4e7WnUBaxT4kUmBnz1oO9FDWWMsrFuZdKnJ9GODHqEpj5naOTPui3ShsqgJWbfwQSCIK3qEgIFZQX/UAqQQx2J/8B4wsPAl3x0vc0SIQkls3WNp/ialggb46IroYCQW4ACEmbL1c2iRu4D12pzcflC4Fl4XxakYKFldNekJzNnDsnoU8eEiZhTzqX1QZTfD3KcjfA2Iu/BJwmBK/2TODhJJp9OAkw/dOI6ndeqzNQsGm30RCpdGSHrVv5oWnXuCs4ciNgwNLYDQgoO3+N8WC7DPs28lkPNPOj0F/QaF08HR4z7ahzjXnxeK4diHQ/+LV2Yq0oiprtL5t7eHxJoU2+ejkt+cEpFd7AzA4XAhNXvXx0+au+j4ZAHsBGI/2v8E9gnbievToxDfXw==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR11MB8380.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(11063799006)(4143699003)(56012099006)(6133799003)(261009223027099003)(3023799007)(18002099003)(261021121427099003)(22082099003)(261102123227099003)(261028144727099003)(261021135927099003)(261022075727099003)(261022105027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?V5WBPrjidmfN5i+8UWmZLNFEasZRP7aTmEbhuQiFb5MqIROgltzKfFUAbxMZ?=
- =?us-ascii?Q?LQjgetfHjys75wTDX5AhXk9Vx0cJv6UUteb7FzuF5MDyDwdwKpC65TmpjE1X?=
- =?us-ascii?Q?Ud8Tx1/s0E+a1gCoEJLmRAMKFmT9tPF7rUpeWoMvWS+lqSGYQbx+ujBOzpA/?=
- =?us-ascii?Q?OYnE4lQqR8wCOVb4sQqFDiENclNvVYUhYs86kLgPPkYTLo0LYLIoQbFsi1mX?=
- =?us-ascii?Q?BNrYq8yRzoGG9LzHS9c7vYmCTNCylOVQt2IKDskAukQKQDMNzAbifETEXnsF?=
- =?us-ascii?Q?EwyMyWtFHIAvGA8z1kqhdWpyC2Li8EJTSNtmQWZ0pyydwHZbGtoWZXwx07aB?=
- =?us-ascii?Q?ntBGDAkRGVhkaIy+Yo6HUI9GDjWi7tnwxWd1UdMc4y+UI6FDeQ/mLIW+tc4q?=
- =?us-ascii?Q?g8zdxGOCk052kPtmYTnXTxuGu5ncjFviotHpEZEzBcbn1hzOiJ0XWikgbKbg?=
- =?us-ascii?Q?ep3wMEZ4krEd7ZQPbcAM6kp/jLmEvoN2Q3FgBbbCp7PJtbKoL9Ycff/L2yOP?=
- =?us-ascii?Q?BSOr/2R3OlrXyt+fEJEbvaIx5G9BeGv/r25PLaHR6OetDc3LzlJeqIELCZPK?=
- =?us-ascii?Q?Gi79smWBuUh1CZ7J6dzEuAdjkoKbxjPb+3+hVKd+NUGmJ2+yT4IaYy/uHBR3?=
- =?us-ascii?Q?G+DiLGKLErRiJwTKUS8l30ncYdxJflpS+k9r+VB7Dh4ggKbpT6gWTwyXexOY?=
- =?us-ascii?Q?i/YMiA34LYdRGBRrJipK2a8sr/DYzRkDYtUKFvRK5D/QQqSPaAmfYwmltLxj?=
- =?us-ascii?Q?V60aX6prit2H0lc8Ejq0tAUvBSPD1TwypzYwqAfrafyNufG8nuObmB5SKQiL?=
- =?us-ascii?Q?1tQ4YROsdPOliM6GzNSHZR1TwERqpQosIoDILZg1P/pm3na0NdbsmNjcy9n0?=
- =?us-ascii?Q?D8vwtQs2LMhLYMVsJ+OMWe3N8/GM8bkjfkYq3mHXuHVnWxJuEn36/oNdbXFl?=
- =?us-ascii?Q?4Qseh8U25z5E2laR1ZAS8A8KH6XK9HHD3Z1IbGS5coY6XDShsEc1c97zPmfU?=
- =?us-ascii?Q?CD16lJWAe2xz5UmGq9gBmLXZsPKpJGjA1lkg0G0gvzErSbxjb8U1PiDi6Ylw?=
- =?us-ascii?Q?u1Bs4Q42XPAgLDccWzDdpFvfWXBj7kGKTBDrJGRkI4dhnT0kGt0GwrfB1n+6?=
- =?us-ascii?Q?4mUgmNH3ZVH30ywUBhOfLaNpNWpAYHEREAs4Gv2H5mZ+kg/qXDLf5nXYUOgS?=
- =?us-ascii?Q?yq6WwOJSSK4s8tVcBUfmcpU2YrnUgUaDhgV29zxBZL4YEUWSlVNuAeRGP5cf?=
- =?us-ascii?Q?lyyXpZ0VVTTOrKK5Wb6/KbuxMKz2Zu5CElzOel9gG+dLrrbUC5S2R0iCBqNI?=
- =?us-ascii?Q?AErvyIIn6tKyNIxKJmPYU2z77WvRSiQhkeNGVenJyDPg+anf1O837JDj/PUy?=
- =?us-ascii?Q?w9YnEeErERhUZ2R9Q1assxwyxIQR2RDVUOxOu5QmxXOto2tnuws9u6V24sqZ?=
- =?us-ascii?Q?pQLZPK/f58AEHTrVH4L8NJT8mWd8/1Q85znVTfA+/qkcixPX5Vxqtyyx/kUH?=
- =?us-ascii?Q?ll0ijXKzvDA6+oKBfOH+BkFbCamS3w+cXi00AoKRnzEdAuipDT/HEXYJprkD?=
- =?us-ascii?Q?iJ3rrsS8EV6ub+frxFJ/sEaPqfcQDvGu8nq8o/6pp4XIWlaCeqJ1ZuFpIRiH?=
- =?us-ascii?Q?+r9xFUrNF3S64Ykczt10qSFNmDBQ6na/8Wj+ubSmqjRbx5U7eIGgzKV2uGq0?=
- =?us-ascii?Q?17y6xT93l93wZFmpe3FfegBFWndeyHfbWWDYXn45aXdMw+HeqUnA8mQf6lJa?=
- =?us-ascii?Q?xXPMkBTn2Q=3D=3D?=
-X-Exchange-RoutingPolicyChecked: VH6BnrLJ2E/hZ4JZ3o7AIebp1unoD/IQMSU3L3xSMOXHqCJJELBva6yspRy3o4BrHFOpiyPro+wDRSzrvDTtPJWbiUKqHN3aawzBRJ1nD/j6ie5yBNh0IxekRLhrh9OmEn9ehxdQHEtRldVwtSGy6eO9ousyD2vxBx5P9E0HQa5D10RS0eoiYN9BFvHHN+Q/YBFSk0DjYzkM2/yNo02/OgjQ3MTacBoIqTys0CtsAU0KUeAW06H0QwWCE5L/3mYjaGzA1LhmhF+1yjakSSbGxVESEH4nWuJQvvi3l/8O/Tg8cqsbDEe8dAV8+LCb+wflFB86lwS/fvhLA7iz96mdrQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 404344cd-c722-4bae-62b5-08df60da196e
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR11MB8380.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 09:49:55.6884
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0v3Jv2eJQZ/FrRn/51GroO1nrdeK+n4hsRJ6Zasw5vgxMmJX4WqosecwAyGkTlr4+/agHXI1VgqRA+Gy6fiMkw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR11MB7244
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 06:13:01AM +0000, Zihui Guo wrote:
->Add msrs_test cases that write a non-canonical value, BIT_ULL(63), to
->IA32_S_CET and IA32_U_CET with IBT enumerated, and expect #GP on the
->guest's WRMSR.
->
->KVM passes both MSRs through when the guest has IBT or SHSTK, so the
->guest's write is checked by hardware. Also verify that KVM_SET_MSRS
->rejects the value, which is checked by kvm_is_valid_u_s_cet().
->
->Suggested-by: Chao Gao <chao.gao@intel.com>
->Signed-off-by: Zihui Guo <youzih27@gmail.com>
->---
-> tools/testing/selftests/kvm/x86/msrs_test.c | 19 +++++++++++++++++++
-> 1 file changed, 19 insertions(+)
->
->diff --git a/tools/testing/selftests/kvm/x86/msrs_test.c b/tools/testing/selftests/kvm/x86/msrs_test.c
->index f7e39bf887ad..103ec7eff703 100644
->--- a/tools/testing/selftests/kvm/x86/msrs_test.c
->+++ b/tools/testing/selftests/kvm/x86/msrs_test.c
->@@ -57,6 +57,12 @@ static const u64 canonical_val = 0x123456789000ull;
->  */
-> static const u64 u64_val = 0xaaaa5555aaaa5555ull;
-> 
->+/*
->+ * Non-canonical with both 4-level and 5-level paging, with bits 13:0 clear so
->+ * that only the address makes a write of {S,U}_CET invalid.
->+ */
+Patch series [1] added support for the MT7629 TOPRGU reset controller,
+which made it incompatible with the mediatek,mt6589-wdt fallback
+compatible string.
+Additionally, it appears that the DTS patch [2] from that series was
+not applied.
 
-With the alignment check dropped from kvm_is_valid_u_s_cet(), only bits 11:0
-should be cleared.
+Following the same approach as [3], this series fixes the compatible
+string in dt-bindings and dts, and adds `#reset-cells = <1>;` to dts.
 
-And there is no need to mention 4/5-level paging. How about:
+[1] [PATCH 0/3] Add MT7629 TOPRGU reset support
+https://lore.kernel.org/all/20260926-b4-mt7629-toprgu-v1-0-c124bf9ac273@gmail.com/
 
-/*
- * Note, clear bits 11:0, as otherwise a write to {S,U}_CET would be rejected
- * due to reserved bits being set instead of the value being non-canonical.
- */
-static const u64 cet_noncanonical_val = NONCANONICAL & GENMASK_ULL(63, 12);
+[2] [PATCH 3/3] ARM: dts: mediatek: expose the MT7629 TOPRGU reset controller
+https://lore.kernel.org/all/20260926-b4-mt7629-toprgu-v1-3-c124bf9ac273@gmail.com/
 
->+static const u64 cet_noncanonical_val = BIT_ULL(63);
->+
-> #define MSR_TEST_CANONICAL(msr, feat)					\
-> 	__MSR_TEST(msr, #msr, canonical_val, NONCANONICAL, 0, feat)
-> 
->@@ -307,6 +313,17 @@ static void host_test_msr(struct kvm_vcpu *vcpu, u64 guest_val)
-> 	TEST_ASSERT(val == reset_val, "Wanted 0x%lx from get_msr(0x%x), got 0x%lx",
-> 		    reset_val, msr, val);
-> 
->+	/*
->+	 * Hardware checks the guest's writes of {S,U}_CET when the MSRs are
->+	 * passed through, so verify that KVM rejects a non-canonical value
->+	 * from userspace.
->+	 */
->+	if ((msr == MSR_IA32_S_CET || msr == MSR_IA32_U_CET) &&
->+	    vcpu_cpuid_has(vcpu, msrs[idx].feature))
->+		TEST_ASSERT(!_vcpu_set_msr(vcpu, msr, cet_noncanonical_val),
->+			    "Expected failure on set_msr(0x%x, 0x%lx)",
->+			    msr, cet_noncanonical_val);
->+
+[3] [PATCH 0/3] watchdog: mediatek: fix mt6797
+https://lore.kernel.org/all/20261110-6797-wdt-v1-0-7f07755b6074@protonmail.com/
 
-I would not special-case the CET MSRs in host_test_msr(). The __msrs[] table
-already has a reserved value for most MSRs. Can the host write rsvd_val for
-every MSR?
+Akari Tsuyukusa (2):
+  dt-bindings: watchdog: mediatek,mtk-wdt: Fix MT7629 compatible
+  arm: dts: mediatek: mt7629: Drop MT6589 wdt fallback and add
+    reset-cells
 
-e.g., add a host_test_reserved_val() that writes an MSR's reserved value
-from the host and expects failure, and call it for all MSRs.
+ .../devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml      | 6 ++++--
+ arch/arm/boot/dts/mediatek/mt7629.dtsi                      | 4 ++--
+ 2 files changed, 6 insertions(+), 4 deletions(-)
 
-		vcpus_run(vcpus, NR_VCPUS);
-		vcpus_run(vcpus, NR_VCPUS);
-+
-+		for (i = 0; i < NR_VCPUS; i++)
-+			host_test_reserved_val(vcpus[i]);
-    
 
-> 	if (!has_one_reg)
-> 		return;
-> 
->@@ -388,6 +405,8 @@ static void test_msrs(void)
-> 		MSR_TEST2(MSR_IA32_S_CET, CET_ENDBR_EN, CET_RESERVED, IBT, SHSTK),
-> 		MSR_TEST2(MSR_IA32_U_CET, CET_SHSTK_EN, CET_RESERVED, SHSTK, IBT),
-> 		MSR_TEST2(MSR_IA32_U_CET, CET_ENDBR_EN, CET_RESERVED, IBT, SHSTK),
->+		MSR_TEST2(MSR_IA32_S_CET, CET_ENDBR_EN, cet_noncanonical_val, IBT, SHSTK),
->+		MSR_TEST2(MSR_IA32_U_CET, CET_ENDBR_EN, cet_noncanonical_val, IBT, SHSTK),
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+-- 
+2.56.1
 
-Looks good.
-
-> 		MSR_TEST_CANONICAL(MSR_IA32_PL0_SSP, SHSTK),
-> 		MSR_TEST(MSR_IA32_PL0_SSP, canonical_val, canonical_val | 1, SHSTK),
-> 		MSR_TEST_CANONICAL(MSR_IA32_PL1_SSP, SHSTK),
->-- 
->2.43.0
->
