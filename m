@@ -1,49 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798060529;
-	b=EIbBmRH7SoDHQn/dGVw55XZ0YGOpKRgOeOknMiLbLT88rd2O3yUG7AiyYB5zIWF6wN47
-	 XzrRTXWGE58MixymP4EC+Xn0P+ohuustTUDnputGRFeMwtmrcpPjhW2dRjXv9vNJhVNNS
-	 MjauDhTFKRPn5cvVCprYHFtc0zuqrcJQY+no4w08Ou6KmVGQeu/yzU+WegO8mFkSrATg0
-	 duqbG0ldRPn9zfX+1fCbS/o7wpVKb17hrdx1kAMrgki/k4XTQwGX7qtYjgu744ZsPMtRz
-	 xr44bLUAIsZLerswLmHfk5jHXyx+3RQ3GooCzZeXc2srgGk0jRpS71taa9rxGmcZYXw==
+	t=1798060531;
+	b=y4mOMSpMJT0OGcof+g9jBY+S9tK6FZc99iBsFCNksb1AXv2Ms9ZPx7j/AHATr4sc8LqZ
+	 bP67auD1xexwNpXQ1o5bnHxKuCouNBgn3YGOC7aVX0CouXbNiE5r5H3oUQyxXdHCdzmyA
+	 x6PNt8Lncdbkr01IzyeV1XIb682ey0+fR5R05CDLFvC1fGGgS9otc69oUtJceU4yWAafJ
+	 VHctPC3+1rzIM8YlueWrgITCBW4Gl/SlvCVXb2RpUQWK4nx/F1EAkZkZpN7G0EzIgFj6q
+	 CE3LDhoWQZcdJQ7YMsIs0bVcVS+xPNHmT8nz/bqJK+Ysxpa2/jVsZWxrqhYmJlnfIVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798060529;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798060531;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=K7qbBrbGzVr89VNPYByeV888OREvmoF7cqe9UAaf1gk=;
-	b=3bgKGf/TP5dmhx7dZFm1x6waGDxpEBflGoZtjPCBflUzIwWEvYDoMOj6UXFBl7bJGGqu
-	 ySOiZ2EUeiyO2nOl+PCQ3mSI3Zu8MoCoZrL3IzDzxE8Byw2dkqP9fYJo1zJglgLrBS88P
-	 C0oeG2r+XOsr79nqATThbCx50CWzscOLLJGjBg/G7eJWK7SADbMQfGNdpr7bAjvqOVE7m
-	 Qy4ODYu+2t3/g5jRq8Q3W96Qn8GHaf0BaOQeE9sPYPg7HhTsabFHzQv0DGCfD4M4tToyg
-	 8bCKEH2p6Ipn6Hq5yAgU3cRtlwrSY3a1etEDRJKWkbeaLd0Y/x5/0mY1vVABubuvyxg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GxX7/7kUwInIXilV+ggSfxm/2T8km3/ifvPARUORKFw=;
+	b=yEMFQz1S7BzehyhjbFlqsfaAk2Z+ZxzKRKwSdtQqM+/9MJE+HitU76akoBqkkt+4aW8y
+	 ZEWzDnCsZdJDAjnFai7DKRj5Zf07hVgZoChRKG290/pHlJYdyLbpry0YKjDV2LS53Zrs+
+	 0yOQnNAqHr7L27whCdALrk0NehC20eXIwQPcvJC6FHqbvHXdvCuy0SxzSdgvp4tFpJoPm
+	 UVGuu4Wc3Za4zdW6tkHf2v1KPBIJBr1P2OXHgxQ2mLgPEWLB8MzbGWhDqGBtyIy1OuAG+
+	 W4wUV9JRxFSB2j5RT9/gCXExH54Sbibi6TzsPxLaqkSsaFRaNleFXw7rT+2xSJZkFJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=raidlab.org;
 	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=AZm13ZgY;
-	arc=none smtp.remote-ip=185.70.43.170
-Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch [185.70.43.170])
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=dNRRJ4YI;
+	arc=none smtp.remote-ip=109.224.244.108
+Received: from mail-244108.protonmail.ch (mail-244108.protonmail.ch [109.224.244.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F19F1606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 21:15:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F19F1606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C132606A33A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 21:15:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C132606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=AZm13ZgY
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=dNRRJ4YI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1798060525; x=1798319725;
-	bh=K7qbBrbGzVr89VNPYByeV888OREvmoF7cqe9UAaf1gk=;
-	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
-	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=AZm13ZgYXMoSXjOke6qmFhWq23MX0yqjW1gyo3lbwyzuuK9TH3L1meLTXJITcMdXU
-	 O/8O1M7Z9clO+NUGrOfYtvWGi2gRcJ0zU47pd41SmAdmI94YOZCdYa2Qvli4aIEqcv
-	 yz0K2OY2IZ6WUK6DdP4gKwcs7Vy6BgpMd4p/KUi95PufTKjNNhEk9ESd/yGn90iBv7
-	 cwGv6PvHJ5afEFZtMT0zp+3pVksCXhB89ZfSKPBeExbGwlLKyrG3WVpAtZi83fIvUe
-	 q9aqkNYZuc8O040W3jVfeC0wom99UOGozq+VKFuGyqSf1cVBzJUyzhW+hOeoSXlRuh
-	 mHlnpOxxVKdtw==
-X-Pm-Submission-Id: 4jvlBz4Fntz1DDKk
+	s=protonmail; t=1798060528; x=1798319728;
+	bh=GxX7/7kUwInIXilV+ggSfxm/2T8km3/ifvPARUORKFw=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
+	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=dNRRJ4YIRUb87GuYAa9Y3Ul5gsU0eRu2+Vuk1lxtkiGCs4rZ7WMobYmo2Up+4sNoq
+	 O3FtAmIj/rjPqYW4IzjU6rAYcnIMKBPc4O5hyW+sqAHZQlpnoo7QzZGZpSao0m8JVQ
+	 xVa2/Jh546wsBx2gn/wBOhzEX6WzHe6/dFwhscIz/3zrIEFyPq9o7bQD6HoLTYOWqb
+	 CP4pH2C2zray4fE6CgsVYG45FxNmkkTRJD+Sn6wut6UA/TPavallomWwPoHIabDNxj
+	 Yd6BqaS4W8wU38BJ3qD2N4weNOtlgwZZsSevlJA7FepffdzTeqldW/hAg6jMpu8JBG
+	 OcsbwAiQ2PndA==
+X-Pm-Submission-Id: 4jvlC13gjQz1DDLf
 From: Miroslav Cimerman <mc@raidlab.org>
 To: Jens Axboe <axboe@kernel.dk>,
 	Damien Le Moal <dlemoal@kernel.org>
@@ -53,10 +54,12 @@ Cc: "Martin K. Petersen" <mkp@kernel.org>,
 	Christoph Hellwig <hch@lst.de>,
 	linux-block@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 0/2] block: fix zone write plug error handling
-Date: Wed, 23 Dec 2026 21:15:14 +0000
-Message-ID: <20261223211516.2422186-1-mc@raidlab.org>
+Subject: [PATCH v5 1/2] block: reject writes past the zone capacity before plugging the zone
+Date: Wed, 23 Dec 2026 21:15:15 +0000
+Message-ID: <20261223211516.2422186-2-mc@raidlab.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261223211516.2422186-1-mc@raidlab.org>
+References: <20261223211516.2422186-1-mc@raidlab.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,64 +71,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Patch 1 rejects a write that starts past the zone capacity before a zone
-write plug is allocated for it. Without it, patch 2 would leave the zone
-unusable until a zone reset after such a write.
+A new zone write plug takes its write pointer offset from the first
+write to the zone. If this write starts past the zone capacity, the plug
+gets a wrong offset and the zone looks full. This write and all later
+writes to the zone fail.
 
-Patch 2 is the patch from v4. After a failed write, it aborts the
-plugged bios before they are sent to the device.
+If zoned_qd1_writes is enabled, a report zones does not correct the
+offset, because the rejected write does not set
+BLK_ZONE_WPLUG_NEED_WP_UPDATE. The zone then stays unusable until it is
+reset. The same happens if the zone only gets REQ_NOWAIT writes.
 
-It has one side effect for SG_IO writes to a zone. Because the plug does
-not see the write, its wp offset becomes wrong. Without this series, a
-rejected write followed by a report zones corrected the offset. But now
-the BLK_ZONE_WPLUG_NEED_WP_UPDATE flag is set only if the device itself
-rejects a write. Otherwise the zone has to be reset. I think this is
-fine, because a well behaving user should be responsible for their
-actions when doing passthrough commands, right?
+A write past the zone capacity always fails. Reject it before getting a
+zone write plug.
 
-Changes in v5:
-- 1/2: new (Damien).
-- 2/2: do not abort or set BLK_ZONE_WPLUG_NEED_WP_UPDATE if the plug
-  rejects a bio (Damien).
-- 2/2: handle a failed postflush like a failed write again, because the
-  device may rewind the write pointer (Damien).
-- 2/2: new commit message.
+Fixes: fe0418eb9bd6 ("block: Prevent potential deadlocks in zone write plug error recovery")
+Suggested-by: Damien Le Moal <dlemoal@kernel.org>
+Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+---
+ block/blk-zoned.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Changes in v4:
-- Split the error handling out of blk_zone_write_plug_bio_endio() into
-  the new blk_zone_write_plug_bio_failed(), based on Christoph's idea.
-- Handle a bio that the plug refuses in blk_zone_wplug_handle_write().
-  v3 handled it only when the bio ended.
-- On a blk-mq device, do not abort for a partial completion of an
-  emulated zone append without an error, or for a failed postflush.
-- New subject.
-- Dropped Reviewed-by from Bart.
-
-Changes in v3:
-- New subject (Bart).
-
-Changes in v2:
-- Call blk_zone_write_plug_bio_endio() when the request completes the
-  bio, instead of a new function in blk_update_request().
-
-v4: https://lore.kernel.org/linux-block/20261222005327.375214-1-mc@raidlab.org/
-v3: https://lore.kernel.org/linux-block/20261221023009.393071-1-mc@raidlab.org/
-v2: https://lore.kernel.org/linux-block/20261221001533.375825-1-mc@raidlab.org/
-v1: https://lore.kernel.org/linux-block/20261220213724.168533-1-mc@raidlab.org/
-
-I used an llm to help me with this.
-
-Miroslav Cimerman (2):
-  block: reject writes past the zone capacity before plugging the zone
-  block: handle zone write plug errors when the bio fails
-
- block/blk-mq.c    |  5 ++++-
- block/blk-zoned.c | 55 ++++++++++++++++++++++++++++++++++++++++++-----
- block/blk.h       |  4 ++++
- 3 files changed, 58 insertions(+), 6 deletions(-)
-
-
-base-commit: b4157e095cd34c055d821541deaec9dab2d71209
+diff --git a/block/blk-zoned.c b/block/blk-zoned.c
+index 587b07997585..df5eb3ec26d1 100644
+--- a/block/blk-zoned.c
++++ b/block/blk-zoned.c
+@@ -1609,6 +1609,7 @@ static bool blk_zone_wplug_handle_write(struct bio *bio, unsigned int nr_segs)
+ {
+ 	struct gendisk *disk = bio->bi_bdev->bd_disk;
+ 	sector_t sector = bio->bi_iter.bi_sector;
++	sector_t offset = bio_offset_from_zone_start(bio);
+ 	struct blk_zone_wplug *zwplug;
+ 	gfp_t gfp_mask = GFP_NOIO;
+ 	unsigned long flags;
+@@ -1636,6 +1637,16 @@ static bool blk_zone_wplug_handle_write(struct bio *bio, unsigned int nr_segs)
+ 		return false;
+ 	}
+ 
++	/*
++	 * A new zone write plug takes its write pointer offset from the first
++	 * BIO. So fail a BIO that starts past the zone capacity before getting
++	 * a plug.
++	 */
++	if (offset >= disk_zone_capacity(disk, sector - offset)) {
++		bio_io_error(bio);
++		return true;
++	}
++
+ 	if (bio->bi_opf & REQ_NOWAIT)
+ 		gfp_mask = GFP_NOWAIT;
+ 
 -- 
 2.53.0
 
