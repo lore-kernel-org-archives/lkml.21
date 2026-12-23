@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996750;
-	b=HlVUIEM1BqOoH4AaGJUYryNgQNiOgncmxX5IQylrcieFGQUhGFlnURSVFhAfk1crz3rn
-	 nsK5VOiA/3z4cKrg1GRQdIe8nSYscOIEOtvh8JfUL1NcXbdtl8qYzS+GZw8o6WtugBpAS
-	 ifzWwFnVS/3Z7ckmDPLdNDcQOrZUJ/MJP0Z3072lV1uhr+pAalAI7gVl9ehiFYupfZQCq
-	 zD1Cxwap5UE5vXxwsufojAFvlrBYiD/OydH4NtmXoXfY6+1xedCRz/EgL93Sw6d9bmXv6
-	 VYex/wA2FCrdDZNDhzGfzJIncGfxSrt1E4ExyjVUd8pkQP8ceZbOrl1rYP4geCoUs/w==
+	t=1797996746;
+	b=CE5t6F9ZAzkR+oKZSiFz84Cn71KGghtdcEBTzKBc1CF+0wCiAfiNtAZXQic4jEJgyXte
+	 Mz8GPCtVYCCUk04TTqFp413dWECK1MYJ2mpnELI77iyXk8vH+IC/4ns7QcVsyv5aeFymd
+	 dcTCduESlzRalDJezXHQMnAsD4O25yhpXYtZCt9oumNdQewgG/H689hdqlw3PzhDmOtki
+	 TQPfq2phw9dFUUTssrlH/VbaYH+QpMQMW/GlEA5IcbvknHzr+lPsOCMb5kuJ12LmJqPIL
+	 Yiv3HUFEX/0u8QCZUaPacuo+Novder5WwGlmt92PbSuWPpzntN96uyAdO5hqzaN/jGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996746;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=Ok54tZ2nCEixk30aI7L41Ar2A4WBh3J6d0LzEOdJjAs=;
-	b=vFauDe4+Ds9q+fR3JumpYgq3pnItY4QoS/4gBWQZxX3Hli1oucWgcBw6jQvwoPKC8RxP
-	 FCgy1FHOmwWFAv5jtmHkEpQg+iD4uh66iqo0GN1jswuSUSXI0tKjL2Md+ibE4POb85Ali
-	 k1+lxnUrV88CYsAIsP+B/d2dl8HIx8KCke1vXR7i4RPAVI67OhWBnOZVtYnw8EtvqHBV1
-	 avHNpazBlAfBSNH4mVlf2LOb7FPDa5WqNmQy6zkLwEZDKa8K0yL/XpetOMerlmmnymv2b
-	 prIXD9yB9EUamLYGs4ilu7egzgUgIPB5CgbHKI6s8rOVEoG85S4qfrr81FA+6FUBmFg==
+	bh=9tkPQa9X6BasnFgND8XW1AOTv5m9bBFOfIj50zNY2Ns=;
+	b=gpQmRBXj9acNQx54+ydiiAK6STKX8yEMtNdSNaICK4bllIqtwEEfYVhS8slnsnORGcMR
+	 f606CbbH7gM7i7bQWxOfJzvSvqE05kI/OCZwiT8dbnY/Gf8Br53jWWMhbEWi1pLba3jJw
+	 MZ/n1/KPbHmfQDCqp2/NATsZBRCQQ+TLltOiG8AA1wCbQEhCuwthT8oIseNyVLC3kMyEm
+	 AtjXRylMSbkXw413ipo//x77KfctnUHZWSaBV+LJoRK3VT0K5IEj9M67eOvZJheeEVT/3
+	 UzAcpaz8NYcpqqanZ5z2OlnigCN+fVoFnBD3MXrhRlhXizC2N8UaiFX2I2BQZATunCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zsoisr1+;
-	arc=none smtp.remote-ip=209.85.161.51
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BVs7spJ0;
+	arc=none smtp.remote-ip=209.85.210.48
+Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC51D606B6A0
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:32:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC51D606B6A0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12BD060A6F5F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:32:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12BD060A6F5F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zsoisr1+
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-71ec031ae62so941243eaf.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:32:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BVs7spJ0
+Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-8654be80da9so929197a34.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:32:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797996749; x=1798601549; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797996744; x=1798601544; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ok54tZ2nCEixk30aI7L41Ar2A4WBh3J6d0LzEOdJjAs=;
-        b=zsoisr1+EKmjwxrT4SD/I5tE4LjN0s5tPU7NuZSsWRa8sEBnpY495xVAWoijFOvkS+
-         sjvEY3cnIKkK4anWdnXL5xz3uzViMhaJlnuB4/rur/aHR4O5MQ5s5ZF4nMRZovDSU9oz
-         JT1w2LUDzT4Ob2RqlDKjk/1xv6CvIxQ0XkXsociZ8zylAMpMaQs+zlSu8MK8v0Aweiyo
-         7ceoDdgyR1mNsmQWcRvqxzD6Y5tMlyGSiNZbs5dYUt320bAroSg+Gt1STLe3+n2VtMTS
-         bevdy0o+FgqFAfa09p/sqZ5ZtYGGNwNt5T7lQcwcPQlwqYbzH3E9Yy3VtSpTVua/6kLe
-         fIxw==
+        bh=9tkPQa9X6BasnFgND8XW1AOTv5m9bBFOfIj50zNY2Ns=;
+        b=BVs7spJ0M0elbj/niAAJMO334WyhSKudOMNjisSY0r+5MUpzxfVSgJuk7dqAHT8iHf
+         w04graan7Z5CIYGRwGGMSVINSCefPIbjjWqzZHu4Z8CfV3Bypuxxiubz4ck0AeBH3eya
+         KvAqQrObc48l9FY5BsUvut82B/E3NPLKpPy1RtaFrIG7CnNXmmxs5bwcJJdAUg71XmLo
+         ZH201iwt83+hI+4jZINjxgDCto/JzVdkbgkRFsTIZKVu7egmVMvug0+99b7OIot/9ewK
+         qKjr8F5R/IdE6VlM1BjQTld0uUVVRG8sMLtU/GpoRRhzVDWw98SLt0eYGDOq8qs7ibxp
+         JhFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797996749; x=1798601549;
+        d=1e100.net; s=20260707; t=1797996744; x=1798601544;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Ok54tZ2nCEixk30aI7L41Ar2A4WBh3J6d0LzEOdJjAs=;
-        b=OgxvSiBwrA/OVYg10VMBXPlF2zspMDRnG6lqCw2CYQopyWPiuckI0NiBBHHfRjh76Y
-         sB6KAioaSIl9WkVZocvPwctjglbSlhjjkps05xuzBB5WNoDLOnDFmE7T5wxJOUynWQPt
-         ml+djgUjOrAxd+8xxkap3fYakDcISgk6VEqw0QzQg3PFdFFqv1bCLBsArU07Nca/7Xmo
-         8vTugZ7Ylo9ELUBJkNlOfoSjdJ8B4eKt1U8uMAG6d5wY+u7zTK2FUzy9E7BWHerS+z0h
-         +pxxYYtUAswKahGA6yAqbeXFrT0mKsuYaiWlqtUINm4793azpsm12Cx82ES/LfTzE6Ii
-         QSdw==
-X-Forwarded-Encrypted: i=1; AL+hErF0uWEgxgc4IjfR0X/5S63lLvuhBgvKp+eFX379XwaAh6v9WDgnR0T1+X53pCwSlnDwQLbsu9NfdLEuyTU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG74ZG97TL2ITHJ9JLw4Xk/7SN1fUXqWIXU48cgfM6cSyZaAQzG
-	/EAcR7ID48quuhLAsf3OowNFKL0nv0H8k7sYW+GdNXBEGP+7bmSfTPia
-X-Gm-Gg: AZFdTZciRs26u7WB9GTUOtZfpYv3s6zlTx908Qege0vfWq+74bOlsdbvdB2M1R2RGY2
-	Wgc3MhXGrjw/ewJjh/4kamSCIOPzXE/f0d5QoLzyW+w4ylnMrZsdfDxR5FdQvF4vHHbU1JTnuDl
-	48lCUo+I8OZYhBnotdLWbvUdOm0wwahxioTESS0gY8kIMwzlHa1Z4N1a3YV4jYZQFfLXljwHx30
-	NGH78SCkDq02EktuH38olWf4PYtSvAFKQhF3R3+ZLpbVVuNZp0hxZMOhXx13dM+QBCqeB+wyK7q
-	hOdC6CV/xMjUQOhIHXrGY22nZ8qm7JGJY6NUHfU3bYPNJOgTZlo5M9EkoGPafTVb12MbtJ9p+yu
-	K7k4LV0RYbvTxA/l+peTA4YttKCg2UcMMwUcHJDPgnbIUMjj6etp5gzPhVwUjYRxPWJULNMeR+q
-	f3e+hRj3TNb0Y4OP6T02t+hZL12Gwz3Iag0H1Z7exFZ0mxdaUfHQenkAWobaQzY5lxuG9qc5wwh
-	bDPb7ZlponVplpPS0gfwqS42Rfp1DlD0DbIxg8JYYpLPCSKmR2BK9n+eFxz1GT+3jo2KFif0YcW
-	V1D6x42mUYfYZkcTdTBfl2lu7C6Ky9RZeJa4uhfgznjsZn6wAcwjzeHZUs0HCuR6NatAAT54Kwi
-	pGJMPWmWhwEJDKPB+kOrT6I1Dvj3J1cSRFd0qEPwGwbGBMrpSiigVvoGvJql+76MudvurImcC4I
-	la5xLwlr0MFoR9nXJFTXSQN1KN5dQIqXJZ1P+rWIsL+p7BcBh4XGhMsYVN0Db0F0r65608QQ7nt
-	hE=
-X-Received: by 2002:a05:6820:610:b0:717:da:ba40 with SMTP id 006d021491bc7-73ac3e11535mr3110033eaf.26.1797996748783;
-        Tue, 22 Dec 2026 19:32:28 -0800 (PST)
+        bh=9tkPQa9X6BasnFgND8XW1AOTv5m9bBFOfIj50zNY2Ns=;
+        b=23lFWij2Og0LmYnFS7dF/20S3UgmZgiXLiwNy6gtVHq78kVYCjFTldWzfHu2wQcY0U
+         1kPsEYI4ymsSEPyrSPk2dOHegV/gKsQBtx1e15NULR2WSIh68d+puQFZtFBw8e6nF2Bz
+         Xvo+5zveTK5Vox3KMSnhVxT1s9Rge36bpYfSAIxQTgGcbOyMraYkCSKiQkTvf6BjGa9c
+         mMtJcNBkVUoSOMco66VU2ept7EqoomQ+07n46p2vSZ6AXJ5qwlvPkFgJyYHAKwMNCvOC
+         V2EG0pNJ3ijO3g0gAXQi2GZokx3PB/fB3GlpDtmIYxnqQWCqzy7eKR7Lql1nxoMEyto/
+         tc1Q==
+X-Forwarded-Encrypted: i=1; AL+hErG6s/RWEdklV1cDFmAcRGdsHT0Ats7j5y0Xaa+/wtSF00FNfcpNBk+R35PMk76kw5/4Dhcn1/QJLO1Wb98=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEv7DJOKEVh6tNPoeEna8HRs6S6c/oJRd8+6nffJ77uZvo+uYY0
+	BybdMEiGJMlYIV4aXKthDQALqwOHAUls255Uwa32S33+69PW6Ee+oVML
+X-Gm-Gg: AZFdTZdvHhnSpWO9lLJXvAJ7anXZhMrr1/5G1+pzLuV6oWId1KE+r8eKbOSEC1bGNYn
+	pVtaYuR8426bUmy0kMR0I+mCBPS/9s7m6wXw0KVcDO0ZZecPAzfqYOADZgHXsUoYlUBLMGlrc2f
+	J9zh02ArlXjHKf/L5gY5uw7D/luAeCDRZSdy1fl75JwG5W3rPb+HcJxM9Y1kNia6h6YjyetEZ+Y
+	h6X3l+ej9ymJVQ5LDTefRbdub1+dZofgMBUSH5tArEIAGplTbxbc2+wOEXzSjNqlVsGlrzZqcvv
+	50smdEWSSx85zpQn2KR/BeGEWYWdRgg4zM2Z6WzfEUPrLomA5ZbGzJRoLPhhEREPn/KYSfvRXqX
+	kz4MNx4pf8v+QXPE1FOOmMKro03bIGEOfoVoVyNjC06xAkpwTMPUWLR9zmhFQY2o4gp7F1dkwly
+	TRiLbOHLWjzToxzwG5zxaPrw/ENgtUAVThPWO/U/dkyfk9DkvBBl3hFNJ6MDkHHq+YCJdCwEYb/
+	DLWVa/lQpB9Hz38fpThywnTSbyzfgC0yHm3toINdyjGw0U1bU/gt4+fISyoxnlbwLofwBLtbsbK
+	Glo/AFU/lAArWIze4LP/i8uRRG80+bI/0yb+Az5tuRmcFkCsk4MJtCpY12POGaRZxhZ77ZuhDKg
+	N6IbhGLZxxZextFYAf0LJwEZmaoqbd0PRYocvzQFY939WhzW88yw2+6OoKXnKeG5ZnwFmrw7uRl
+	r7OU0ImkfcZcZc94iVpDFPHUV/ZBizOIngdDrKN483P2iFWpPP50DUEzwktDgoC60BQiqDzvcx4
+	y8=
+X-Received: by 2002:a05:6830:640d:b0:824:e29:e00e with SMTP id 46e09a7af769-86684024995mr3438306a34.20.1797996743830;
+        Tue, 22 Dec 2026 19:32:23 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab624sm12978470a34.4.2026.12.22.19.32.27
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab624sm12978470a34.4.2026.12.22.19.32.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:32:28 -0800 (PST)
+        Tue, 22 Dec 2026 19:32:23 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 22 Dec 2026 20:32:00 -0700
-Subject: [PATCH v19 18/26] serial: 8250: drain canceled TX DMA before
- reusing its buffer
+Date: Tue, 22 Dec 2026 20:31:55 -0700
+Subject: [PATCH v19 13/26] serial: 8250_omap: serialize RX DMA completion
+ and runtime PM recovery
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,1275 +96,1355 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261222-submit-serial-8250-dma-cancel-v1-v19-18-40097e38d7bc@gmail.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261222-submit-serial-8250-dma-cancel-v1-v19-13-40097e38d7bc@gmail.com>
 References: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
 In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Jiri Slaby <jirislaby@kernel.org>
 Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
  James Hilliard <james.hilliard1@gmail.com>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  Tony Lindgren <tony@atomide.com>, 
  Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>
+ Peter Ujfalusi <peter.ujfalusi@ti.com>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.17-dev
 
-A write immediately after a flush can overwrite data still being read
-by TX DMA, and a late completion can advance the FIFO for a newer
-transfer because serial core resets the FIFO before calling the driver
-and an asynchronous stop does not drain callbacks.
+When runtime suspend flushes RX concurrently with the DMA callback,
+both can account the same transfer and insert its bytes into the flip
+buffer because runtime suspend relied on a private RX DMA lock that
+the callback no longer takes. In addition, synchronous runtime resume
+under port.lock deadlocks against runtime suspend, and an unmasked
+level IRQ on a suspended UART can livelock on PREEMPT_RT.
 
-Track descriptor ownership in one port-locked state machine. Redirect
-post-flush writers into a spare FIFO until a worker terminates and
-synchronizes the canceled transfer outside port.lock, then copy any
-new bytes back in FIFO order and sync only the occupied spans. Retry
-failed terminations from delayed work, check the active cookie when a
-provider lacks device_synchronize() and keep THRI masked (including in
-__stop_tx(), serial8250_tx_dma_defer() and serial8250_tx_dma_restart())
-whenever TX DMA is blocked or not in UART8250_TX_IDLE.
+Fence suspended register accesses under port.lock with rpm_suspended
+across 8250_port (including tx_empty, get_mctrl, break_ctl and
+em485_config), 8250_core (including overrun backoff work) and OMAP
+(including omap8250_rs485_config), deferring TX and modem updates to
+resume via rpm_tx_pending and UPF_RPM_MCTRL and taking the TX PM
+reference with pm_runtime_get_noresume() under port.lock.
 
-Pause live TX DMA across shared-bank DLAB/termios updates, falling
-back to PIO when the provider lacks reversible pause unless the port
-supports live_termios (MediaTek, OMAP). Undo timed-out pauses, handle
-completions racing pause/resume and replay deferred clock or custom
-divisor updates once TX stops.
+Serialize OMAP RX DMA submission, completion and flushes under
+port.lock, remove the redundant RX DMA lock, trylock port.lock during
+runtime suspend with bounded autosuspend retry backoff, mask the level
+IRQ while fenced and resume in the IRQ thread before unmasking.
+Recover from timed-out soft resets and sticky runtime PM errors via
+delayed work, honor rx_stopped, rx_throttled, overrun backoff and
+half-duplex RS-485 on RX restarts, and roll back failed forced or
+system suspend cleanly.
 
-Fixes: a424a34b8fad ("serial: 8250: Fix TX deadlock when using DMA")
-Fixes: a26503092c75 ("serial: 8250_dma: terminate correct DMA in tx_dma_flush()")
-Cc: "Ilpo Järvinen" <ilpo.jarvinen@linux.intel.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-mediatek@lists.infradead.org
+Fixes: 789898416749 ("serial: 8250: 8250_omap: Move locking out from __dma_rx_do_complete()")
 Cc: Tony Lindgren <tony@atomide.com>
 Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: Peter Ujfalusi <peter.ujfalusi@ti.com>
+Cc: Vignesh Raghavendra <vigneshr@ti.com>
+Cc: linux-arm-kernel@lists.infradead.org
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/tty/serial/8250/8250.h      | 164 ++++++++++++--
- drivers/tty/serial/8250/8250_dma.c  | 434 +++++++++++++++++++++++++++++++-----
- drivers/tty/serial/8250/8250_dw.c   |  32 ++-
- drivers/tty/serial/8250/8250_mtk.c  |   6 +-
- drivers/tty/serial/8250/8250_omap.c |  44 +++-
- drivers/tty/serial/8250/8250_port.c |  69 +++++-
- 6 files changed, 662 insertions(+), 87 deletions(-)
+ drivers/tty/serial/8250/8250.h      |   4 +-
+ drivers/tty/serial/8250/8250_core.c |   9 +-
+ drivers/tty/serial/8250/8250_omap.c | 647 +++++++++++++++++++++++++++---------
+ drivers/tty/serial/8250/8250_port.c |  47 ++-
+ include/linux/serial_8250.h         |   2 +
+ 5 files changed, 532 insertions(+), 177 deletions(-)
 
 diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
-index 85bf206a8976..2f32fa2f8d9f 100644
+index b24da2dae5b6..85bf206a8976 100644
 --- a/drivers/tty/serial/8250/8250.h
 +++ b/drivers/tty/serial/8250/8250.h
-@@ -12,9 +12,26 @@
- #include <linux/serial_core.h>
- #include <linux/dmaengine.h>
- #include <linux/tty.h>
-+#include <linux/workqueue.h>
+@@ -239,7 +239,9 @@ static inline void serial8250_mask_rx(struct uart_8250_port *up)
+ 	lockdep_assert_held_once(&up->port.lock);
  
- #include "../serial_mctrl_gpio.h"
- 
-+/*
-+ * TX DMA under the port lock. Only IDLE admits a new descriptor.
-+ *
-+ * RUNNING <-> PAUSED: the descriptor still owns the buffer.
-+ * STOP_FAILED -> SYNCING: even a successful async stop needs a barrier.
-+ * RESTART: DMA is quiescent, but the setter or worker owes a restart.
-+ */
-+enum uart_8250_tx_state {
-+	UART8250_TX_IDLE,
-+	UART8250_TX_RUNNING,
-+	UART8250_TX_PAUSED,
-+	UART8250_TX_STOP_FAILED,
-+	UART8250_TX_SYNCING,
-+	UART8250_TX_RESTART,
-+};
-+
- struct uart_8250_dma {
- 	int (*tx_dma)(struct uart_8250_port *p);
- 	int (*rx_dma)(struct uart_8250_port *p);
-@@ -44,17 +61,31 @@ struct uart_8250_dma {
- 
- 	dma_cookie_t		rx_cookie;
- 	dma_cookie_t		tx_cookie;
-+	struct task_struct	*tx_query;
- 	struct task_struct	*rx_query;
- 
- 	void			*rx_buf;
- 
- 	size_t			rx_size;
- 	size_t			tx_size;
-+	size_t			tx_offset;
-+	u8			*tx_spare;
- 
--	unsigned char		tx_running;
-+	struct uart_8250_port	*port;
-+	struct delayed_work	tx_flush_work;
- 	unsigned char		tx_err;
- 	unsigned char		rx_running;
- 	/* Protected by the UART port lock. */
-+	enum uart_8250_tx_state	tx_state;
-+	bool			tx_paused;
-+	bool			tx_check_cookie;
-+	bool			tx_pio;
-+	bool			tx_flushed;
-+	bool			setting_termios;
-+	bool			termios_pending;
-+	bool			termios_rejected;
-+	/* The variant's setter does not alias the DMA destination. */
-+	bool			live_termios;
- 	bool			shutting_down;
- };
- 
-@@ -277,7 +308,8 @@ static inline bool serial8250_clear_THRI(struct uart_8250_port *up)
- 	if (!(up->ier & UART_IER_THRI))
- 		return false;
- 	up->ier &= ~UART_IER_THRI;
+ 	up->ier &= ~(UART_IER_RLSI | UART_IER_RDI);
 -	serial_out(up, UART_IER, up->ier);
++	/* OMAP restores the shadow under this lock before allowing access. */
 +	if (!up->rpm_suspended)
 +		serial_out(up, UART_IER, up->ier);
- 	return true;
  }
  
-@@ -422,7 +454,49 @@ static inline int is_omap1510_8250(struct uart_8250_port *pt)
- }
- #endif
+ static inline u32 serial_dl_read(struct uart_8250_port *up)
+diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/8250/8250_core.c
+index e7e9a585dea6..749b74ab0869 100644
+--- a/drivers/tty/serial/8250/8250_core.c
++++ b/drivers/tty/serial/8250/8250_core.c
+@@ -856,8 +856,9 @@ static void serial_8250_overrun_backoff_work(struct work_struct *work)
+ 	if ((up->port.flags & UPF_DEAD) || !up->port.state || serial8250_rx_blocked(up))
+ 		return;
+ 	up->ier |= UART_IER_RLSI | UART_IER_RDI;
++	/* OMAP also replays the shadow on a subsequent successful resume. */
+ 	err = PM_RUNTIME_ACQUIRE_ERR(&pm);
+-	if (err == -EAGAIN || err == -EBUSY || err == -EACCES) {
++	if (!up->rpm_suspended && (err == -EAGAIN || err == -EBUSY || err == -EACCES)) {
+ 		/* A failed parent resume can keep returning -EBUSY. */
+ 		unsigned int delay = up->overrun_retry_ms ?: 100;
  
-+static inline bool serial8250_tx_dma_active(const struct uart_8250_dma *dma)
-+{
-+	return dma->tx_state == UART8250_TX_RUNNING || dma->tx_state == UART8250_TX_PAUSED;
-+}
+@@ -866,7 +867,7 @@ static void serial_8250_overrun_backoff_work(struct work_struct *work)
+ 		return;
+ 	}
+ 	up->overrun_retry_ms = 0;
+-	if (err)
++	if (err || up->rpm_suspended)
+ 		return;
+ 	serial_out(up, UART_IER, up->ier);
+ }
+@@ -894,6 +895,8 @@ static void serial8250_reset_slot(struct uart_8250_port *uart)
+ 	uart->tx_shutdown = false;
+ 	uart->rx_throttled = false;
+ 	uart->rx_stopped = true;
++	uart->rpm_suspended = false;
++	uart->rpm_tx_pending = false;
+ 	uart->port.console_pm_off = false;
+ 	uart->port.serial_in = NULL;
+ 	uart->port.serial_out = NULL;
+@@ -963,6 +966,8 @@ static int __serial8250_register_8250_port(struct uart_8250_port *uart,
+ 	uart->tx_shutdown	= false;
+ 	uart->console_suspending = false;
+ 	uart->port.throttle	= up->port.throttle;
++	uart->rpm_suspended	= false;
++	uart->rpm_tx_pending	= false;
+ 	uart->rx_throttled	= false;
+ 	uart->rx_stopped	= true;
+ 	uart->port.unthrottle	= up->port.unthrottle;
+diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
+index 0dacc039d2bb..bb5dbad7901f 100644
+--- a/drivers/tty/serial/8250/8250_omap.c
++++ b/drivers/tty/serial/8250/8250_omap.c
+@@ -8,7 +8,6 @@
+  *
+  */
+ 
+-#include <linux/atomic.h>
+ #include <linux/clk.h>
+ #include <linux/device.h>
+ #include <linux/err.h>
+@@ -19,10 +18,12 @@
+ #include <linux/tty_flip.h>
+ #include <linux/platform_device.h>
+ #include <linux/slab.h>
++#include <linux/spinlock.h>
+ #include <linux/of.h>
+ #include <linux/of_irq.h>
+ #include <linux/delay.h>
+ #include <linux/pm_runtime.h>
++#include <linux/iopoll.h>
+ #include <linux/console.h>
+ #include <linux/pm_qos.h>
+ #include <linux/pm_wakeirq.h>
+@@ -139,17 +140,25 @@ struct omap8250_priv {
+ 
+ 	u8 tx_trigger;
+ 	u8 rx_trigger;
+-	atomic_t active;
++	/* Resume failed with an interrupt pending. Protected by port.lock. */
++	bool irq_masked;
++	bool irq_shutdown;
++	bool mctrl_pending;
++	unsigned int pending_mctrl;
++	unsigned int suspend_retry_ms;
++	bool reset_pending;
++	bool resume_after_reset;
+ 	bool is_suspending;
+ 	int wakeirq;
+ 	u32 latency;
+ 	u32 calc_latency;
+ 	struct pm_qos_request pm_qos_request;
+ 	struct work_struct qos_work;
++	struct delayed_work suspend_retry_work;
++	struct delayed_work irq_resume_work;
++	struct delayed_work reset_work;
+ 	struct uart_8250_dma omap8250_dma;
+-	spinlock_t rx_dma_lock;
+ 	bool rx_dma_broken;
+-	bool throttled;
+ 
+ 	struct pinctrl *pinctrl;
+ 	struct pinctrl_state *pinctrl_wakeup;
+@@ -207,16 +216,17 @@ static void __omap8250_set_mctrl(struct uart_port *port, unsigned int mctrl)
+ 
+ static void omap8250_set_mctrl(struct uart_port *port, unsigned int mctrl)
+ {
+-	int err;
++	struct omap8250_priv *priv = port->private_data;
+ 
+-	err = pm_runtime_resume_and_get(port->dev);
+-	if (err)
++	/* Resume itself takes port.lock. Atomic callers can only request it. */
++	lockdep_assert_held_once(&port->lock);
++	if (up_to_u8250p(port)->rpm_suspended) {
++		priv->pending_mctrl = mctrl;
++		priv->mctrl_pending = true;
++		pm_request_resume(port->dev);
+ 		return;
+-
++	}
+ 	__omap8250_set_mctrl(port, mctrl);
+-
+-	pm_runtime_mark_last_busy(port->dev);
+-	pm_runtime_put_autosuspend(port->dev);
+ }
+ 
+ /*
+@@ -501,7 +511,9 @@ static void omap_8250_set_termios_atomic(struct uart_port *port, struct ktermios
+ 			priv->efr |= OMAP_UART_SW_TX;
+ 		}
+ 	}
+-	omap8250_restore_regs(up);
++	/* A failed reset leaves only the software configuration accessible. */
++	if (!up->rpm_suspended)
++		omap8250_restore_regs(up);
+ }
+ 
+ /*
+@@ -546,12 +558,16 @@ static void omap_8250_pm(struct uart_port *port, unsigned int state,
+ 	/* Synchronize UART_IER access against the console. */
+ 	guard(uart_port_lock_irq)(port);
+ 
++	up->ier = state ? UART_IERX_SLEEP : 0;
++	if (up->rpm_suspended)
++		return;
 +
-+static inline bool serial8250_tx_dma_stopping(const struct uart_8250_dma *dma)
-+{
-+	return dma->tx_state == UART8250_TX_STOP_FAILED ||
-+	       dma->tx_state == UART8250_TX_SYNCING;
-+}
+ 	serial_out(up, UART_LCR, UART_LCR_CONF_MODE_B);
+ 	efr = serial_in(up, UART_EFR);
+ 	serial_out(up, UART_EFR, efr | UART_EFR_ECB);
+ 	serial_out(up, UART_LCR, 0);
+ 
+-	serial_out(up, UART_IER, (state != 0) ? UART_IERX_SLEEP : 0);
++	serial_out(up, UART_IER, up->ier);
+ 	serial_out(up, UART_LCR, UART_LCR_CONF_MODE_B);
+ 	serial_out(up, UART_EFR, efr);
+ 	serial_out(up, UART_LCR, 0);
+@@ -630,104 +646,227 @@ static void omap8250_uart_qos_work(struct work_struct *work)
+ 	cpu_latency_qos_update_request(&priv->pm_qos_request, priv->latency);
+ }
+ 
++static void omap8250_recover_reset(struct work_struct *work);
 +
-+/*
-+ * Only IDLE can hand the FIFO to DMA. The setter can release the
-+ * register bank before serial core commits software CTS. Keep one
-+ * restart until both parts of the change are complete.
-+ */
-+static inline bool serial8250_tx_ready(struct uart_port *port)
++static void omap8250_retry_autosuspend(struct work_struct *work)
 +{
-+	return port->x_char ||
-+	       (!uart_tx_stopped(port) &&
-+		!kfifo_is_empty(&port->state->port.xmit_fifo));
-+}
++	struct omap8250_priv *priv;
 +
-+static inline bool serial8250_tx_dma_defer(struct uart_8250_dma *dma)
-+{
-+	if (dma->tx_state != UART8250_TX_IDLE)
-+		return true;
-+	if (!dma->setting_termios && !dma->termios_pending &&
-+	    !READ_ONCE(dma->port->port.state->changing_termios))
-+		return false;
-+
-+	dma->tx_state = UART8250_TX_RESTART;
-+	serial8250_clear_THRI(dma->port);
-+	if (!dma->setting_termios)
-+		mod_delayed_work(system_percpu_wq, &dma->tx_flush_work,
-+				 dma->termios_pending ? 0 : 1);
-+	return true;
++	priv = container_of(to_delayed_work(work), struct omap8250_priv, suspend_retry_work);
++	/* Retrying a contended suspend is not new device activity. */
++	__pm_runtime_suspend(priv->uport->port.dev, RPM_AUTO);
 +}
 +
  #ifdef CONFIG_SERIAL_8250_DMA
-+bool serial8250_begin_termios(struct uart_8250_port *up, struct ktermios *termios,
-+			      const struct ktermios *old, bool clock_update);
-+void serial8250_end_termios(struct uart_8250_port *up);
- extern int serial8250_tx_dma(struct uart_8250_port *);
- extern void serial8250_tx_dma_flush(struct uart_8250_port *);
- int serial8250_tx_dma_submit(struct uart_8250_port *p, struct scatterlist *sgl,
-@@ -448,11 +522,17 @@ static inline void serial8250_do_prepare_rx_dma(struct uart_8250_port *p)
- 		dma->prepare_rx_dma(p);
- }
- 
-+/* Includes a cancelled descriptor until the worker completes its barrier. */
- static inline bool serial8250_tx_dma_running(struct uart_8250_port *p)
- {
- 	struct uart_8250_dma *dma = p->dma;
- 
--	return dma && dma->tx_running;
-+	return dma && (serial8250_tx_dma_active(dma) || serial8250_tx_dma_stopping(dma));
-+}
-+
-+static inline bool serial8250_tx_dma_blocked(struct uart_8250_dma *dma)
-+{
-+	return dma->shutting_down || serial8250_tx_dma_defer(dma);
- }
- 
- /* Called with the port locked after DMA completion or cancellation. */
-@@ -462,7 +542,7 @@ static inline void serial8250_tx_dma_restart(struct uart_8250_port *p,
- 	struct uart_8250_em485 *em485 = p->em485;
- 	struct uart_port *port = &p->port;
- 
--	if (p->dma->shutting_down || p->tx_shutdown)
-+	if (p->dma->shutting_down || p->tx_shutdown || serial8250_tx_dma_defer(p->dma))
- 		return;
- 
- 	/* Apply deferred register changes even if TX stays idle. */
-@@ -477,36 +557,88 @@ static inline void serial8250_tx_dma_restart(struct uart_8250_port *p,
- 	if (em485 && em485->active_timer == &em485->start_tx_timer)
- 		return;
- 
--	if (port->x_char || (!uart_tx_stopped(port) &&
--			     !kfifo_is_empty(&port->state->port.xmit_fifo))) {
-+	if (serial8250_tx_ready(port)) {
- 		port->ops->start_tx(port);
- 		return;
- 	}
- 
--	if (p->dma->tx_dma(p) || (force_thri && !p->dma->tx_running))
-+	/* The stop timer owns the last TX reference and direction change. */
-+	if (em485 && em485->active_timer == &em485->stop_tx_timer)
-+		return;
-+
-+	/* A stop can consume the TX reference while a restart is pending. */
-+	if ((p->capabilities & UART_CAP_RPM) && !p->rpm_tx_active)
-+		return;
-+
-+	if (p->dma->tx_dma(p) || (force_thri && p->dma->tx_state == UART8250_TX_IDLE))
- 		serial8250_set_THRI(p);
- }
- 
--static inline void serial8250_tx_dma_pause(struct uart_8250_port *p)
-+/* A nested register update can share the setter's pause, not end it. */
-+static inline bool serial8250_tx_dma_pause(struct uart_8250_port *p)
- {
- 	struct uart_8250_dma *dma = p->dma;
-+	int ret;
- 
--	if (!dma->tx_running)
--		return;
-+	lockdep_assert_held_once(&p->port.lock);
-+	if (dma->tx_state != UART8250_TX_RUNNING)
-+		return dma->tx_state == UART8250_TX_PAUSED;
- 
--	dmaengine_pause(dma->txchan);
-+	if (!dma->txchan->device->device_resume)
-+		return false;
-+	ret = dmaengine_pause(dma->txchan);
-+	if (ret) {
-+		/* DW AXI leaves the suspend request set on timeout. */
-+		if (ret == -EAGAIN)
-+			dmaengine_resume(dma->txchan);
-+		return false;
-+	}
-+	dma->tx_paused = true;
-+	dma->tx_state = UART8250_TX_PAUSED;
-+	return true;
- }
- 
- static inline void serial8250_tx_dma_resume(struct uart_8250_port *p)
- {
- 	struct uart_8250_dma *dma = p->dma;
- 
--	if (!dma->tx_running)
-+	lockdep_assert_held_once(&p->port.lock);
-+	if (dma->tx_state != UART8250_TX_PAUSED || dma->setting_termios ||
-+	    dma->shutting_down || p->tx_shutdown)
-+		return;
-+
-+	/* The driver setter returns before serial core publishes software CTS. */
-+	if (READ_ONCE(p->port.state->changing_termios)) {
-+		p->port.state->restart_after_termios = true;
-+		return;
-+	}
-+
-+	/* Pausing DMA does not drain the UART FIFO, especially with CTS low. */
-+	if (p->port.x_char && !(serial_lsr_in(p) & UART_LSR_THRE)) {
-+		serial8250_set_THRI(p);
-+		return;
-+	}
-+	serial8250_clear_THRI(p);
-+	/* A priority character bypasses the stop, the descriptor does not. */
-+	if (p->port.x_char)
-+		uart_xchar_out(&p->port, UART_TX);
-+	if (uart_tx_stopped(&p->port))
- 		return;
- 
--	dmaengine_resume(dma->txchan);
-+	if (dmaengine_resume(dma->txchan)) {
-+		mod_delayed_work(system_percpu_wq, &dma->tx_flush_work, msecs_to_jiffies(100));
-+		return;
-+	}
-+	dma->tx_paused = false;
-+	dma->tx_state = UART8250_TX_RUNNING;
- }
- #else
-+static inline bool serial8250_begin_termios(struct uart_8250_port *up, struct ktermios *termios,
-+					    const struct ktermios *old, bool clock_update)
-+{
-+	return true;
-+}
-+static inline void serial8250_end_termios(struct uart_8250_port *up) { }
- static inline int serial8250_tx_dma(struct uart_8250_port *p)
- {
- 	return -1;
-@@ -527,8 +659,12 @@ static inline bool serial8250_tx_dma_running(struct uart_8250_port *p)
- {
- 	return false;
- }
-+static inline bool serial8250_tx_dma_blocked(struct uart_8250_dma *dma)
-+{
-+	return false;
-+}
- 
--static inline void serial8250_tx_dma_pause(struct uart_8250_port *p) { }
-+static inline bool serial8250_tx_dma_pause(struct uart_8250_port *p) { return false; }
- static inline void serial8250_tx_dma_resume(struct uart_8250_port *p) { }
+ static int omap_8250_dma_handle_irq(struct uart_port *port);
  #endif
  
-diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
-index 6541c32b5d41..def9802abc60 100644
---- a/drivers/tty/serial/8250/8250_dma.c
-+++ b/drivers/tty/serial/8250/8250_dma.c
-@@ -4,6 +4,7 @@
-  *
-  * Copyright (C) 2013 Intel Corporation
-  */
-+#include <linux/pm_runtime.h>
- #include <linux/tty.h>
- #include <linux/tty_flip.h>
- #include <linux/serial_reg.h>
-@@ -11,21 +12,96 @@
- 
- #include "8250.h"
- 
-+/* A FIFO transfer can wrap once. Return only the ranges given to DMA. */
-+static void serial8250_tx_dma_sync_for_cpu(struct uart_8250_dma *dma)
+-static irqreturn_t omap8250_irq(int irq, void *dev_id)
++static void omap8250_rx_timeout_quirk(struct uart_8250_port *up, u8 iir)
 +{
-+	struct device *dev = dmaengine_get_dma_device(dma->txchan);
-+	size_t len = min(dma->tx_size, UART_XMIT_SIZE - dma->tx_offset);
-+
-+	dma_sync_single_range_for_cpu(dev, dma->tx_addr, dma->tx_offset, len,
-+				      DMA_TO_DEVICE);
-+	if (len < dma->tx_size)
-+		dma_sync_single_range_for_cpu(dev, dma->tx_addr, 0, dma->tx_size - len,
-+					      DMA_TO_DEVICE);
-+}
-+
-+/*
-+ * A flush can race a writer that has already sampled write_room(). Keep
-+ * the full FIFO available on separate storage until DMA releases its
-+ * mapping, then move only the post-flush bytes back, in FIFO order.
-+ */
-+static void serial8250_tx_dma_restore(struct uart_8250_port *p)
-+{
-+	struct tty_port *tport = &p->port.state->port;
-+	struct uart_8250_dma *dma = p->dma;
-+	unsigned int count;
-+
-+	lockdep_assert_held_once(&p->port.lock);
-+	if (!dma->tx_flushed)
-+		return;
-+
-+	count = kfifo_out_peek(&tport->xmit_fifo, tport->xmit_buf, UART_XMIT_SIZE);
-+	kfifo_init(&tport->xmit_fifo, tport->xmit_buf, UART_XMIT_SIZE);
-+	kfifo_dma_in_finish(&tport->xmit_fifo, count);
-+	dma->tx_flushed = false;
-+}
-+
- static void serial8250_tx_dma_callback(void *param)
- {
--	struct uart_8250_port	*p = param;
--	struct uart_8250_dma	*dma = p->dma;
-+	struct uart_8250_port *p = param;
-+	struct uart_8250_dma *dma = p->dma;
- 
--	dma_sync_single_for_cpu(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
--				UART_XMIT_SIZE, DMA_TO_DEVICE);
-+	if (READ_ONCE(dma->tx_query) == current)
-+		return;
- 
- 	guard(uart_port_lock_irqsave)(&p->port);
- 
--	dma->tx_running = 0;
-+	if (!serial8250_tx_dma_active(dma) && dma->tx_state != UART8250_TX_STOP_FAILED)
-+		return;
++	struct omap8250_priv *priv = up->port.private_data;
++	unsigned char efr2, timeout_h, timeout_l;
 +
 +	/*
-+	 * A provider without a synchronize hook may have detached an old
-+	 * completion before termination. Only account the current transfer
-+	 * once its cookie is complete. As on RX, a status query can invoke
-+	 * the callback inline while we already hold the port lock.
++	 * On K3 a timeout can remain asserted after the FIFO drains.
++	 * See erratum i2310 in https://www.ti.com/lit/pdf/sprz536.
 +	 */
-+	if (dma->tx_check_cookie) {
-+		enum dma_status status;
-+
-+		WRITE_ONCE(dma->tx_query, current);
-+		status = dmaengine_tx_status(dma->txchan, dma->tx_cookie, NULL);
-+		WRITE_ONCE(dma->tx_query, NULL);
-+		if (status != DMA_COMPLETE)
-+			return;
-+	}
-+
-+	/* The provider may have queued completion just before our pause. */
-+	if (dma->tx_paused && !dma->shutting_down) {
-+		int ret = dmaengine_resume(dma->txchan);
- 
--	uart_xmit_advance(&p->port, dma->tx_size);
-+		/* Providers such as stm32-dma and omap-dma reject resume once idle. */
-+		if (ret && ret != -EINVAL && ret != -EPERM)
-+			/* Retire this descriptor but never submit to a halted channel. */
-+			dma->tx_pio = true;
-+		dma->tx_paused = false;
-+	}
- 
--	uart_write_wakeup_if_needed(&p->port);
-+	if (dma->tx_state == UART8250_TX_STOP_FAILED) {
-+		/* A normal completion can race a failed termination. */
-+		p->port.icount.tx += dma->tx_size;
-+		dma->tx_state = UART8250_TX_SYNCING;
++	if (!(priv->habit & UART_RX_TIMEOUT_QUIRK) ||
++	    (iir & UART_IIR_RX_TIMEOUT) != UART_IIR_RX_TIMEOUT ||
++	    serial_in(up, UART_OMAP_RX_LVL))
 +		return;
-+	}
-+	serial8250_tx_dma_sync_for_cpu(dma);
-+	dma->tx_state = UART8250_TX_IDLE;
 +
-+	if (dma->tx_flushed) {
-+		p->port.icount.tx += dma->tx_size;
-+		serial8250_tx_dma_restore(p);
-+	} else {
-+		uart_xmit_advance(&p->port, dma->tx_size);
-+		uart_write_wakeup_if_needed(&p->port);
-+	}
++	efr2 = serial_in(up, UART_OMAP_EFR2);
++	timeout_h = serial_in(up, UART_OMAP_TO_H);
++	timeout_l = serial_in(up, UART_OMAP_TO_L);
++	serial_out(up, UART_OMAP_TO_H, 0xFF);
++	serial_out(up, UART_OMAP_TO_L, 0xFF);
++	serial_out(up, UART_OMAP_EFR2, UART_OMAP_EFR2_TIMEOUT_BEHAVE);
++	serial_in(up, UART_IIR);
++	serial_out(up, UART_OMAP_EFR2, efr2);
++	serial_out(up, UART_OMAP_TO_H, timeout_h);
++	serial_out(up, UART_OMAP_TO_L, timeout_l);
++}
++
++static int omap8250_handle_irq(struct omap8250_priv *priv)
+ {
+-	struct omap8250_priv *priv = dev_id;
+ 	struct uart_8250_port *up = priv->uport;
+ 	struct uart_port *port = &up->port;
+ 	unsigned int iir, lsr;
+-	int ret;
+-
+-	pm_runtime_get_noresume(port->dev);
  
- 	serial8250_tx_dma_restart(p, dma->tx_dma == serial8250_tx_dma);
- }
-@@ -52,21 +128,25 @@ int serial8250_tx_dma_submit(struct uart_8250_port *p, struct scatterlist *sgl,
- 	if (!desc)
- 		return -EBUSY;
+-	/* Shallow idle state wake-up to an IO interrupt? */
+-	if (atomic_add_unless(&priv->active, 1, 1)) {
+-		priv->latency = priv->calc_latency;
+-		schedule_work(&priv->qos_work);
+-	}
++	guard(uart_port_lock_check_sysrq_irqsave)(port);
++	if (up->rpm_suspended)
++		return -EAGAIN;
  
-+	/* A provider can start reading the FIFO as soon as we submit. */
- 	dma->tx_size = 0;
--	for_each_sg(sgl, sg, nents, i)
--		dma->tx_size += sg_dma_len(sg);
-+	dma->tx_offset = sg_dma_address(sgl) - dma->tx_addr;
-+	for_each_sg(sgl, sg, nents, i) {
-+		size_t offset = sg_dma_address(sg) - dma->tx_addr;
+ #ifdef CONFIG_SERIAL_8250_DMA
+-	if (up->dma) {
+-		ret = omap_8250_dma_handle_irq(port);
+-		pm_runtime_mark_last_busy(port->dev);
+-		pm_runtime_put(port->dev);
+-		return IRQ_RETVAL(ret);
+-	}
++	if (up->dma)
++		return omap_8250_dma_handle_irq(port);
+ #endif
  
--	/* A provider can start reading the FIFO as soon as we submit. */
--	dma_sync_single_for_device(dev, dma->tx_addr, UART_XMIT_SIZE, DMA_TO_DEVICE);
-+		dma->tx_size += sg_dma_len(sg);
-+		dma_sync_single_range_for_device(dev, dma->tx_addr, offset,
-+						 sg_dma_len(sg), DMA_TO_DEVICE);
-+	}
- 	serial8250_do_prepare_tx_dma(p);
- 
--	dma->tx_running = 1;
-+	dma->tx_state = UART8250_TX_RUNNING;
- 	dmaengine_desc_set_callback(desc, serial8250_tx_dma_callback, NULL, p);
- 	dma->tx_cookie = dmaengine_submit(desc);
- 	ret = dma_submit_error(dma->tx_cookie);
- 	if (ret) {
--		dma_sync_single_for_cpu(dev, dma->tx_addr, UART_XMIT_SIZE, DMA_TO_DEVICE);
--		dma->tx_running = 0;
-+		serial8250_tx_dma_sync_for_cpu(dma);
-+		dma->tx_state = UART8250_TX_IDLE;
- 		return ret;
+ 	lsr = serial_port_in(port, UART_LSR);
+ 	iir = serial_port_in(port, UART_IIR);
+-	ret = serial8250_handle_irq(port, iir);
+-
+-	/*
+-	 * On K3 SoCs, it is observed that RX TIMEOUT is signalled after
+-	 * FIFO has been drained or erroneously.
+-	 * So apply solution of Errata i2310 as mentioned in
+-	 * https://www.ti.com/lit/pdf/sprz536
+-	 */
+-	if (priv->habit & UART_RX_TIMEOUT_QUIRK &&
+-	    (iir & UART_IIR_RX_TIMEOUT) == UART_IIR_RX_TIMEOUT &&
+-	    serial_port_in(port, UART_OMAP_RX_LVL) == 0) {
+-		unsigned char efr2, timeout_h, timeout_l;
+-
+-		efr2 = serial_in(up, UART_OMAP_EFR2);
+-		timeout_h = serial_in(up, UART_OMAP_TO_H);
+-		timeout_l = serial_in(up, UART_OMAP_TO_L);
+-		serial_out(up, UART_OMAP_TO_H, 0xFF);
+-		serial_out(up, UART_OMAP_TO_L, 0xFF);
+-		serial_out(up, UART_OMAP_EFR2, UART_OMAP_EFR2_TIMEOUT_BEHAVE);
+-		serial_in(up, UART_IIR);
+-		serial_out(up, UART_OMAP_EFR2, efr2);
+-		serial_out(up, UART_OMAP_TO_H, timeout_h);
+-		serial_out(up, UART_OMAP_TO_L, timeout_l);
++	if (!(iir & UART_IIR_NO_INT)) {
++		serial8250_handle_irq_locked(port, iir);
++		omap8250_rx_timeout_quirk(up, iir);
  	}
  
-@@ -154,23 +234,37 @@ int serial8250_tx_dma(struct uart_8250_port *p)
- 	unsigned int			nents;
- 	int ret;
+ 	/* Stop processing interrupts on input overrun */
+ 	if ((lsr & UART_LSR_OE) && up->overrun_backoff_time_ms > 0) {
+ 		unsigned long delay;
  
--	if (dma->shutting_down)
-+	if (dma->tx_state == UART8250_TX_PAUSED) {
-+		serial8250_tx_dma_resume(p);
- 		return 0;
-+	}
+-		/* Synchronize UART_IER access against the console. */
+-		uart_port_lock(port);
+ 		up->ier = serial_port_in(port, UART_IER);
+ 		if (up->ier & (UART_IER_RLSI | UART_IER_RDI)) {
+-			serial8250_mask_rx(up);
+-		} else {
+-			/* Keep restarting the timer until
+-			 * the input overrun subsides.
+-			 */
+-			cancel_delayed_work(&up->overrun_backoff);
++			up->ier &= ~(UART_IER_RLSI | UART_IER_RDI);
++			serial_out(up, UART_IER, up->ier);
+ 		}
+-		uart_port_unlock(port);
  
--	if (dma->tx_running) {
--		if (up->x_char) {
--			dmaengine_pause(dma->txchan);
--			uart_xchar_out(up, UART_TX);
--			dmaengine_resume(dma->txchan);
--		}
-+	if (up->x_char && dma->tx_state == UART8250_TX_RUNNING) {
-+		/* If DMA can't pause, completion will retry the priority byte. */
-+		if (!dma->shutting_down && !dma->setting_termios &&
-+		    serial8250_tx_dma_pause(p))
-+			serial8250_tx_dma_resume(p);
- 		return 0;
--	} else if (up->x_char) {
--		uart_xchar_out(up, UART_TX);
+ 		delay = msecs_to_jiffies(up->overrun_backoff_time_ms);
+-		schedule_delayed_work(&up->overrun_backoff, delay);
++		mod_delayed_work(system_wq, &up->overrun_backoff, delay);
  	}
  
-+	if (serial8250_tx_dma_blocked(dma))
-+		return 0;
-+	/* Leave priority output and flow control to the ordinary THRE path. */
-+	if (dma->tx_pio && serial8250_tx_ready(up)) {
-+		ret = -EBUSY;
-+		goto err;
-+	}
-+	if (up->x_char && !(serial_lsr_in(p) & UART_LSR_THRE)) {
-+		/* Completion can leave the UART FIFO full after DMA goes idle. */
-+		dma->tx_err = 1;
-+		return -EBUSY;
-+	}
-+	if (up->x_char)
-+		uart_xchar_out(up, UART_TX);
-+
- 	/* A delayed start can expire after TX is stopped or emptied. */
- 	if (uart_tx_stopped(&p->port) || kfifo_is_empty(&tport->xmit_fifo))
--		return p->em485 ? -EBUSY : 0;
-+		return (p->em485 || (p->capabilities & UART_CAP_RPM)) ? -EBUSY : 0;
+-	pm_runtime_mark_last_busy(port->dev);
+-	pm_runtime_put(port->dev);
++	return !(iir & UART_IIR_NO_INT);
++}
  
- 	/* The RZ/N1 UART signals the end of one DMA block at a time. */
- 	nents = dma->txconf.device_fc ? 1 : ARRAY_SIZE(sgl);
-@@ -186,35 +280,229 @@ int serial8250_tx_dma(struct uart_8250_port *p)
- 	return ret;
- }
- 
-+/* The port lock protects the descriptor, but the barrier can sleep. */
-+static void serial8250_tx_dma_flush_work(struct work_struct *work)
++static irqreturn_t omap8250_irq(int irq, void *dev_id)
 +{
-+	struct uart_8250_dma *dma = container_of(to_delayed_work(work), struct uart_8250_dma,
-+						 tx_flush_work);
-+	struct uart_8250_port *p = dma->port;
-+	bool sync, replay;
-+	int pm_err;
++	struct omap8250_priv *priv = dev_id;
++	struct device *dev = priv->uport->port.dev;
++	int ret;
 +
-+	scoped_guard(uart_port_lock_irqsave, &p->port) {
-+		if (dma->shutting_down)
-+			return;
-+
-+		switch (dma->tx_state) {
-+		case UART8250_TX_IDLE:
-+		case UART8250_TX_RUNNING:
-+			return;
-+		case UART8250_TX_PAUSED:
-+			serial8250_tx_dma_resume(p);
-+			return;
-+		case UART8250_TX_STOP_FAILED:
-+			/* Termination may have lost the completion callback. */
-+			if (dmaengine_terminate_async(dma->txchan)) {
-+				schedule_delayed_work(&dma->tx_flush_work, msecs_to_jiffies(100));
-+				dev_err_ratelimited(p->port.dev, "retrying TX DMA termination\n");
-+				return;
-+			}
-+			dma->tx_paused = false;
-+			dma->tx_state = UART8250_TX_SYNCING;
-+			break;
-+		case UART8250_TX_SYNCING:
-+		case UART8250_TX_RESTART:
-+			break;
-+		}
-+		sync = dma->tx_state == UART8250_TX_SYNCING;
++	pm_runtime_get_noresume(dev);
++	ret = omap8250_handle_irq(priv);
++	if (ret == -EAGAIN) {
++		/* A level interrupt must not starve the thread that resumes us. */
++		disable_irq_nosync(irq);
++		pm_runtime_put_noidle(dev);
++		return IRQ_WAKE_THREAD;
 +	}
++	pm_runtime_mark_last_busy(dev);
++	pm_runtime_put(dev);
+ 	return IRQ_RETVAL(ret);
+ }
+ 
++static bool omap8250_take_irq_unmask_locked(struct omap8250_priv *priv,
++					    bool ignore_shutdown)
++{
++	lockdep_assert_held_once(&priv->uport->port.lock);
 +
-+	if (sync) {
-+		dmaengine_synchronize(dma->txchan);
-+		serial8250_tx_dma_sync_for_cpu(dma);
-+	}
++	if (!priv->irq_masked || (!ignore_shutdown && priv->irq_shutdown))
++		return false;
++	priv->irq_masked = false;
++	return true;
++}
 +
-+	scoped_guard(uart_port_lock_irqsave, &p->port) {
-+		if (dma->shutting_down)
-+			return;
-+		if (sync) {
-+			serial8250_tx_dma_restore(p);
-+			dma->tx_state = UART8250_TX_RESTART;
-+		}
-+		if (dma->setting_termios)
-+			return;
-+		replay = dma->termios_pending;
-+	}
++static void omap8250_retry_irq_resume(struct work_struct *work)
++{
++	struct omap8250_priv *priv = container_of(to_delayed_work(work),
++					    struct omap8250_priv, irq_resume_work);
++	struct uart_8250_port *up = priv->uport;
++	struct device *dev = up->port.dev;
++	bool unmask, suspended;
 +
-+	if (replay && !uart_try_reapply_termios(&p->port)) {
-+		schedule_delayed_work(&dma->tx_flush_work, msecs_to_jiffies(10));
-+		return;
-+	}
-+
-+	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(p->port.dev, pm);
-+	pm_err = PM_RUNTIME_ACQUIRE_ERR(&pm);
-+	if (pm_err) {
-+		/* Keep the restart pending until registers are accessible. */
-+		guard(uart_port_lock_irqsave)(&p->port);
-+		if (!dma->shutting_down &&
-+		    (pm_err == -EAGAIN || pm_err == -EBUSY || pm_err == -EACCES))
-+			mod_delayed_work(system_percpu_wq, &dma->tx_flush_work,
++	if (pm_runtime_resume_and_get(dev)) {
++		guard(uart_port_lock_irqsave)(&up->port);
++		if (!priv->irq_shutdown)
++			mod_delayed_work(system_freezable_wq, &priv->irq_resume_work,
 +					 msecs_to_jiffies(100));
 +		return;
 +	}
-+	scoped_guard(uart_port_lock_irqsave, &p->port) {
-+		if (dma->shutting_down || dma->setting_termios)
-+			return;
-+		if (p->rpm_suspended) {
-+			p->rpm_tx_pending = true;
-+			return;
++	scoped_guard(uart_port_lock_irqsave, &up->port) {
++		suspended = up->rpm_suspended;
++		if (suspended) {
++			unmask = false;
++			if (!priv->irq_shutdown)
++				mod_delayed_work(system_freezable_wq, &priv->irq_resume_work,
++						 msecs_to_jiffies(100));
++		} else {
++			unmask = omap8250_take_irq_unmask_locked(priv, false);
 +		}
-+
-+		dma->termios_pending = false;
-+		dma->tx_state = UART8250_TX_IDLE;
-+		/* Only direction control and TX runtime PM need a final idle IRQ. */
-+		serial8250_tx_dma_restart(p, p->em485 || (p->capabilities & UART_CAP_RPM));
 +	}
-+
++	if (suspended) {
++		pm_runtime_put_noidle(dev);
++		return;
++	}
++	if (unmask)
++		enable_irq(up->port.irq);
++	pm_runtime_mark_last_busy(dev);
++	pm_runtime_put_autosuspend(dev);
 +}
 +
- void serial8250_tx_dma_flush(struct uart_8250_port *p)
- {
- 	struct uart_8250_dma *dma = p->dma;
++static irqreturn_t omap8250_irq_thread(int irq, void *dev_id)
++{
++	struct omap8250_priv *priv = dev_id;
++	struct uart_8250_port *up = priv->uport;
++	struct device *dev = up->port.dev;
 +	int ret;
- 
--	if (!dma->tx_running)
-+	if (!dma)
- 		return;
- 
--	/*
--	 * kfifo_reset() has been called by the serial core, avoid
--	 * advancing and underflowing in serial8250_tx_dma_callback().
--	 */
--	dma->tx_size = 0;
-+	if (!serial8250_tx_dma_active(dma))
-+		return;
- 
--	/*
--	 * We can't use `dmaengine_terminate_sync` because `uart_flush_buffer` is
--	 * holding the uart port spinlock.
--	 */
--	dmaengine_terminate_async(dma->txchan);
-+	/* The core reset the FIFO indices, but DMA may still read its storage. */
-+	if (!dma->tx_flushed) {
-+		kfifo_init(&p->port.state->port.xmit_fifo, dma->tx_spare, UART_XMIT_SIZE);
-+		dma->tx_flushed = true;
++
++	/* With zero autosuspend delay a retrigger alone need never make progress. */
++	ret = pm_runtime_resume_and_get(dev);
++	if (!ret) {
++		if (omap8250_handle_irq(priv) != -EAGAIN) {
++			enable_irq(irq);
++			pm_runtime_put_autosuspend(dev);
++			return IRQ_HANDLED;
++		}
++		pm_runtime_put_noidle(dev);
 +	}
-+	/* Terminating a paused transfer may remove the pause before it stops. */
-+	if (dma->shutting_down || p->tx_shutdown || dma->setting_termios)
-+		return;
- 
--	/*
--	 * The callback might or might not run. If it doesn't run, we need to ensure
--	 * that `tx_running` is cleared so that we can schedule new transactions.
--	 * If it does run, then the zombie callback will clear `tx_running` again
--	 * and perform a no-op since `tx_size` was cleared above.
--	 *
--	 * In either case, we ASSUME the DMA transaction will terminate before we
--	 * issue a new `serial8250_tx_dma`.
--	 */
--	dma->tx_running = 0;
-+	/* Termination can return before the transfer actually stops. */
-+	ret = dmaengine_terminate_async(dma->txchan);
-+	if (!ret)
-+		dma->tx_paused = false;
-+	dma->tx_state = ret ? UART8250_TX_STOP_FAILED : UART8250_TX_SYNCING;
-+	/* THRE cannot service TX while the worker owns cancellation. */
-+	serial8250_clear_THRI(p);
-+
-+	/* Synchronization can sleep, but the caller holds the port lock. */
-+	dma->tx_check_cookie = !dma->txchan->device->device_synchronize;
-+	mod_delayed_work(system_percpu_wq, &dma->tx_flush_work, 0);
-+}
-+
-+/* Preserve independent line discipline changes when the UART cannot switch. */
-+static void serial8250_restore_termios(struct uart_8250_port *up,
-+				       struct ktermios *termios, const struct ktermios *old)
-+{
-+	tcflag_t mask = IGNBRK | BRKINT | IGNPAR | PARMRK | INPCK;
-+
-+	if (!old)
-+		return;
-+
-+	termios->c_ispeed = old->c_ispeed;
-+	termios->c_ospeed = old->c_ospeed;
-+	termios->c_cflag = (termios->c_cflag & HUPCL) | (old->c_cflag & ~HUPCL);
-+	if (up->port.flags & UPF_SOFT_FLOW) {
-+		mask |= IXON | IXOFF | IXANY;
-+		termios->c_cc[VSTART] = old->c_cc[VSTART];
-+		termios->c_cc[VSTOP] = old->c_cc[VSTOP];
-+	}
-+	termios->c_iflag = (termios->c_iflag & ~mask) | (old->c_iflag & mask);
-+}
-+
-+/*
-+ * A tty request must be validated now, using the immediately preceding
-+ * settings, without draining a transfer that may be waiting for CTS.
-+ * A clock or custom divisor update has no old settings to restore.
-+ */
-+bool serial8250_begin_termios(struct uart_8250_port *up, struct ktermios *termios,
-+			      const struct ktermios *old, bool clock_update)
-+{
-+	struct uart_8250_dma *dma = up->dma;
-+
-+	if (!dma)
-+		return true;
 +
 +	scoped_guard(uart_port_lock_irqsave, &up->port) {
-+		dma->termios_rejected = false;
-+		if (dma->shutting_down && dma->txchan) {
-+			dma->termios_rejected = true;
-+			goto restore;
-+		}
-+		if (!dma->txchan)
-+			return true;
-+		if (clock_update && dma->termios_pending)
-+			return false;
-+
-+		/* Clock-only updates bypass the variant's live setter. */
-+		if (!old && serial8250_tx_dma_running(up) &&
-+		    (clock_update || !dma->live_termios || serial8250_tx_dma_stopping(dma))) {
-+			dma->termios_pending = true;
-+			return false;
-+		}
-+
-+		/* DLAB turns THR into the divisor latch on a shared register bank. */
-+		if (!dma->live_termios && serial8250_tx_dma_active(dma) &&
-+		    !serial8250_tx_dma_pause(up)) {
-+			dma->termios_rejected = true;
-+			goto restore;
-+		}
-+		dma->setting_termios = true;
-+		/* A PIO retry must also wait for the new software CTS state. */
-+		if (serial8250_clear_THRI(up))
-+			serial8250_tx_dma_defer(dma);
-+		if (!serial8250_tx_dma_stopping(dma)) {
-+			dma->termios_pending = false;
-+			return true;
++		if (up->rpm_suspended) {
++			/* No further UART IRQ can initiate resume while it is masked. */
++			priv->irq_masked = true;
++			if (!priv->irq_shutdown)
++				mod_delayed_work(system_freezable_wq, &priv->irq_resume_work,
++					 msecs_to_jiffies(100));
++			return IRQ_HANDLED;
 +		}
 +	}
-+
-+	/* Wait for one stop attempt. The worker leaves the restart to us. */
-+	flush_delayed_work(&dma->tx_flush_work);
-+	scoped_guard(uart_port_lock_irqsave, &up->port) {
-+		if (dma->tx_state == UART8250_TX_RESTART) {
-+			dma->termios_pending = false;
-+			return true;
-+		}
-+		dma->setting_termios = false;
-+		dma->termios_rejected = true;
-+	}
-+restore:
-+	serial8250_restore_termios(up, termios, old);
-+	return false;
++	enable_irq(irq);
++	return IRQ_HANDLED;
 +}
 +
-+void serial8250_end_termios(struct uart_8250_port *up)
++static bool omap_8250_rx_blocked(struct uart_8250_port *p)
 +{
-+	struct uart_8250_dma *dma = up->dma;
++	return serial8250_rx_blocked(p);
++}
 +
-+	if (!dma)
++static void omap_8250_enable_rx(struct uart_8250_port *up)
++{
++	u8 mask = UART_IER_RLSI | UART_IER_RDI;
++
++	lockdep_assert_held_once(&up->port.lock);
++	if ((up->ier & mask) == mask || omap_8250_rx_blocked(up))
 +		return;
 +
-+	guard(uart_port_lock_irqsave)(&up->port);
-+	if (!dma->setting_termios)
-+		return;
-+	dma->setting_termios = false;
-+
-+	/* A flush while paused redirected writers but could not unpause DMA. */
-+	if (dma->tx_flushed) {
-+		serial8250_tx_dma_flush(up);
-+	} else if (dma->tx_state == UART8250_TX_RESTART) {
-+		/* During replay the worker itself continues to the restart. */
-+		if (current_work() != &dma->tx_flush_work.work)
-+			mod_delayed_work(system_percpu_wq, &dma->tx_flush_work, 0);
-+	} else {
-+		serial8250_tx_dma_resume(up);
-+	}
- }
- 
- int serial8250_rx_dma(struct uart_8250_port *p)
-@@ -258,6 +546,18 @@ void serial8250_rx_dma_flush(struct uart_8250_port *p)
- }
- EXPORT_SYMBOL_GPL(serial8250_rx_dma_flush);
- 
-+static void serial8250_dma_reset_state(struct uart_8250_dma *dma)
-+{
-+	dma->tx_state = UART8250_TX_IDLE;
-+	dma->tx_paused = false;
-+	dma->tx_check_cookie = false;
-+	dma->tx_flushed = false;
-+	dma->termios_pending = false;
-+	dma->termios_rejected = false;
-+	dma->setting_termios = false;
-+	dma->rx_running = 0;
++	up->ier |= mask;
++	/* Unthrottle can race a failed reset. Resume replays the shadow. */
++	if (!up->rpm_suspended)
++		serial_out(up, UART_IER, up->ier);
 +}
 +
- int serial8250_request_dma(struct uart_8250_port *p)
- {
- 	struct uart_8250_dma	*dma = p->dma;
-@@ -322,6 +622,13 @@ int serial8250_request_dma(struct uart_8250_port *p)
- 		goto err;
- 	}
- 
-+	/*
-+	 * A shared register bank needs reversible pause for line changes.
-+	 * Live-bank variants can keep TX DMA and defer priority output until
-+	 * the current descriptor completes when pause is unavailable.
-+	 */
-+	dma->tx_pio = !dma->live_termios && (!caps.cmd_pause || !caps.cmd_resume);
-+
- 	ret = dmaengine_slave_config(dma->txchan, &dma->txconf);
- 	if (ret)
- 		goto err;
-@@ -340,25 +647,42 @@ int serial8250_request_dma(struct uart_8250_port *p)
- 		goto err;
- 	}
- 
--	/* TX buffer */
-+	/* flush_buffer cannot allocate under the port lock. */
-+	dma->tx_spare = kmalloc(UART_XMIT_SIZE, GFP_KERNEL);
-+	if (!dma->tx_spare) {
-+		ret = -ENOMEM;
-+		goto free_rx;
-+	}
-+
- 	dma->tx_addr = dma_map_single(tx_dev, p->port.state->port.xmit_buf,
- 				      UART_XMIT_SIZE, DMA_TO_DEVICE);
- 	if (dma_mapping_error(tx_dev, dma->tx_addr)) {
--		dma_free_coherent(rx_dev, dma->rx_size,
--				  dma->rx_buf, dma->rx_addr);
-+		kfree(dma->tx_spare);
-+		dma->tx_spare = NULL;
- 		ret = -ENOMEM;
--		goto err;
-+		goto free_rx;
- 	}
-+	dma_sync_single_for_cpu(tx_dev, dma->tx_addr, UART_XMIT_SIZE, DMA_TO_DEVICE);
-+
-+	dma->port = p;
-+	INIT_DELAYED_WORK(&dma->tx_flush_work, serial8250_tx_dma_flush_work);
- 
--	scoped_guard(uart_port_lock_irqsave, &p->port)
-+	scoped_guard(uart_port_lock_irqsave, &p->port) {
-+		serial8250_dma_reset_state(dma);
- 		dma->shutting_down = false;
-+	}
- 	dev_dbg_ratelimited(p->port.dev, "got both dma channels\n");
- 
- 	return 0;
-+free_rx:
-+	dma_free_coherent(rx_dev, dma->rx_size, dma->rx_buf, dma->rx_addr);
- err:
- 	dma_release_channel(dma->txchan);
- release_rx:
- 	dma_release_channel(dma->rxchan);
-+	dma->rxchan = NULL;
-+	dma->txchan = NULL;
-+	dma->rx_buf = NULL;
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(serial8250_request_dma);
-@@ -370,6 +694,8 @@ void serial8250_release_dma(struct uart_8250_port *p)
- 	if (!dma)
- 		return;
- 
-+	cancel_delayed_work_sync(&dma->tx_flush_work);
-+
- 	/* Release RX resources */
- 	dmaengine_terminate_sync(dma->rxchan);
- 	dma->rx_running = 0;
-@@ -384,7 +710,13 @@ void serial8250_release_dma(struct uart_8250_port *p)
- 			 UART_XMIT_SIZE, DMA_TO_DEVICE);
- 	dma_release_channel(dma->txchan);
- 	dma->txchan = NULL;
--	dma->tx_running = 0;
-+	scoped_guard(uart_port_lock_irqsave, &p->port) {
-+		serial8250_tx_dma_restore(p);
-+		serial8250_dma_reset_state(dma);
-+	}
-+
-+	kfree(dma->tx_spare);
-+	dma->tx_spare = NULL;
- 
- 	dev_dbg_ratelimited(p->port.dev, "dma channels released\n");
- }
-diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
-index e9a8251b0cfc..3ea67e2e3b25 100644
---- a/drivers/tty/serial/8250/8250_dw.c
-+++ b/drivers/tty/serial/8250/8250_dw.c
-@@ -93,6 +93,7 @@ struct dw8250_data {
- 
- 	unsigned int		uart_16550_compatible:1;
- 	unsigned int		in_idle:1;
-+	unsigned int		lcr_pending:1;
- 
- 	u8			idle_mcr;
- 	u8			no_int_count;
-@@ -154,20 +155,24 @@ static int dw8250_idle_enter(struct uart_port *p)
- 
- 	lockdep_assert_held_once(&p->lock);
- 
-+	/* An unpaused cancelled transfer can still write to THR. */
-+	if (up->dma && serial8250_tx_dma_stopping(up->dma))
-+		return -EBUSY;
-+
- 	if (d->uart_16550_compatible)
- 		return 0;
- 
-+	if (serial8250_tx_dma_running(up) && !serial8250_tx_dma_pause(up))
-+		return -EBUSY;
-+
- 	d->in_idle = 1;
- 	d->idle_mcr = serial_port_in(p, UART_MCR);
- 
- 	/* Prevent triggering interrupt from RBR filling */
- 	serial_port_out(p, UART_IER, 0);
- 
--	if (up->dma) {
-+	if (up->dma)
- 		serial8250_rx_dma_flush(up);
--		if (serial8250_tx_dma_running(up))
--			serial8250_tx_dma_pause(up);
--	}
- 
- 	/*
- 	 * Wait until Tx becomes empty + one extra frame time to ensure all bits
-@@ -229,6 +234,18 @@ static void dw8250_set_divisor(struct uart_port *p, unsigned int baud,
- 	dw8250_idle_exit(p);
- }
- 
-+static void dw8250_restore_pending(struct uart_8250_port *up)
-+{
-+	struct uart_port *p = &up->port;
-+	struct dw8250_data *d = to_dw8250_data(p->private_data);
-+
-+	if (d->lcr_pending) {
-+		serial_port_out(p, UART_LCR, up->lcr);
-+		if (!((serial_port_in(p, UART_LCR) ^ up->lcr) & ~UART_LCR_SPAR))
-+			d->lcr_pending = false;
-+	}
-+}
-+
- /*
-  * This function is being called as part of the uart_port::serial_out()
-  * routine. Hence, special care must be taken when serial_port_out() or
-@@ -238,6 +255,7 @@ static void dw8250_set_divisor(struct uart_port *p, unsigned int baud,
- static void dw8250_check_lcr(struct uart_port *p, unsigned int offset, u32 value)
- {
- 	struct dw8250_data *d = to_dw8250_data(p->private_data);
-+	struct uart_8250_port *up = up_to_u8250p(p);
- 	u32 lcr;
- 	int ret;
- 
-@@ -254,8 +272,11 @@ static void dw8250_check_lcr(struct uart_port *p, unsigned int offset, u32 value
- 		goto write_err;
- 
- 	ret = dw8250_idle_enter(p);
--	if (ret < 0)
-+	if (ret < 0) {
-+		if (value == up->lcr && serial8250_tx_dma_running(up))
-+			d->lcr_pending = true;
- 		goto write_err;
-+	}
- 
- 	serial_port_out(p, UART_LCR, value);
- 	dw8250_idle_exit(p);
-@@ -898,6 +919,7 @@ static int dw8250_probe(struct platform_device *pdev)
- 		p->shutdown = dw8250_shutdown;
- 	}
- 
-+	data->data.dma.finish_tx_dma = dw8250_restore_pending;
- 	dw8250_setup_dma_filter(p, data);
- 
- 	if (data->pdata && data->pdata->setup)
-diff --git a/drivers/tty/serial/8250/8250_mtk.c b/drivers/tty/serial/8250/8250_mtk.c
-index c6809c02383d..4763679be152 100644
---- a/drivers/tty/serial/8250/8250_mtk.c
-+++ b/drivers/tty/serial/8250/8250_mtk.c
-@@ -172,8 +172,8 @@ static void mtk8250_dma_enable(struct uart_8250_port *up)
- 
- 	serial_out(up, UART_FCR, UART_FCR_ENABLE_FIFO | UART_FCR_CLEAR_RCVR |
- 		UART_FCR_CLEAR_XMIT);
--	serial_out(up, MTK_UART_DMA_EN,
--		   MTK_UART_DMA_EN_RX | MTK_UART_DMA_EN_TX);
-+	serial_out(up, MTK_UART_DMA_EN, MTK_UART_DMA_EN_RX |
-+		   (dma->tx_pio ? 0 : MTK_UART_DMA_EN_TX));
- 
- 	serial_out(up, UART_LCR, UART_LCR_CONF_MODE_B);
- 	serial_out(up, MTK_UART_EFR, UART_EFR_ECB);
-@@ -508,6 +508,8 @@ static int mtk8250_probe_of(struct platform_device *pdev, struct uart_port *p,
- 			return -ENOMEM;
- 
- 		data->dma->fn = mtk8250_dma_filter;
-+		/* APDMA reads the dedicated TX window, not the divisor latch. */
-+		data->dma->live_termios = true;
- 		data->dma->rx_size = MTK_UART_RX_SIZE;
- 		data->dma->rxconf.src_maxburst = MTK_UART_RX_TRIGGER;
- 		data->dma->txconf.dst_maxburst = MTK_UART_TX_TRIGGER;
-diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
-index d109703ee13f..2574a3523974 100644
---- a/drivers/tty/serial/8250/8250_omap.c
-+++ b/drivers/tty/serial/8250/8250_omap.c
-@@ -136,6 +136,7 @@ struct omap8250_priv {
- 	u8 xon;
- 	u8 xoff;
- 	u8 delayed_restore;
-+	bool efr_pending;
- 	u16 quot;
- 
- 	u8 tx_trigger;
-@@ -186,6 +187,24 @@ static u32 uart_read(struct omap8250_priv *priv, u32 reg)
- 	return readl(priv->membase + (reg << OMAP_UART_REGSHIFT));
- }
- 
-+static void omap8250_write_efr(struct uart_8250_port *up)
-+{
-+	struct omap8250_priv *priv = up->port.private_data;
-+	u8 lcr;
-+
-+	/* Mode B selects the divisor latch at the TX DMA destination. */
-+	if (serial8250_tx_dma_running(up)) {
-+		priv->efr_pending = true;
-+		return;
-+	}
-+
-+	lcr = serial_in(up, UART_LCR);
-+	serial_out(up, UART_LCR, UART_LCR_CONF_MODE_B);
-+	serial_out(up, UART_EFR, priv->efr);
-+	serial_out(up, UART_LCR, lcr);
-+	priv->efr_pending = false;
-+}
-+
- /*
-  * Called on runtime PM resume path from omap8250_restore_regs(), and
-  * omap8250_set_mctrl().
-@@ -194,7 +213,6 @@ static void __omap8250_set_mctrl(struct uart_port *port, unsigned int mctrl)
+ static int omap_8250_startup(struct uart_port *port)
  {
  	struct uart_8250_port *up = up_to_u8250p(port);
  	struct omap8250_priv *priv = port->private_data;
--	u8 lcr;
- 
- 	serial8250_do_set_mctrl(port, mctrl);
- 
-@@ -203,14 +221,11 @@ static void __omap8250_set_mctrl(struct uart_port *port, unsigned int mctrl)
- 		 * Turn off autoRTS if RTS is lowered and restore autoRTS
- 		 * setting if RTS is raised
- 		 */
--		lcr = serial_in(up, UART_LCR);
--		serial_out(up, UART_LCR, UART_LCR_CONF_MODE_B);
- 		if ((mctrl & TIOCM_RTS) && (port->status & UPSTAT_AUTORTS))
- 			priv->efr |= UART_EFR_RTS;
- 		else
- 			priv->efr &= ~UART_EFR_RTS;
--		serial_out(up, UART_EFR, priv->efr);
--		serial_out(up, UART_LCR, lcr);
-+		omap8250_write_efr(up);
- 	}
- }
- 
-@@ -324,6 +339,8 @@ static void omap8250_restore_regs(struct uart_8250_port *up)
- 		priv->delayed_restore = 1;
- 		return;
- 	}
-+	priv->delayed_restore = 0;
-+	priv->efr_pending = false;
- 
- 	serial_out(up, UART_LCR, UART_LCR_CONF_MODE_B);
- 	serial_out(up, UART_EFR, UART_EFR_ECB);
-@@ -397,14 +414,13 @@ static void omap_8250_set_termios_atomic(struct uart_port *port, struct ktermios
- 	if (termios->c_cflag & CMSPAR)
- 		cval |= UART_LCR_SPAR;
- 
--	omap_8250_get_divisor(port, baud, priv);
--
- 	/*
- 	 * Ok, we're now changing the port state. Do it with
- 	 * interrupts disabled.
- 	 */
- 	guard(serial8250_rpm)(up);
- 	guard(uart_port_lock_irq)(port);
-+	omap_8250_get_divisor(port, baud, priv);
- 
- 	/*
- 	 * Update the per-port timeout.
-@@ -946,6 +962,7 @@ static void omap_8250_shutdown(struct uart_port *port)
- 			/* Prevent a completion from rearming RX after the flush. */
- 			up->dma->shutting_down = true;
- 			priv->delayed_restore = 0;
-+			priv->efr_pending = false;
- 			if (keep_rx)
- 				omap_8250_rx_dma_flush(up);
- 			else
-@@ -1270,10 +1287,10 @@ static void omap_8250_finish_tx_dma(struct uart_8250_port *p)
- {
- 	struct omap8250_priv *priv = p->port.private_data;
- 
--	if (priv->delayed_restore) {
--		priv->delayed_restore = 0;
-+	if (priv->delayed_restore)
- 		omap8250_restore_regs(p);
--	}
-+	else if (priv->efr_pending)
-+		omap8250_write_efr(p);
- }
- 
- static int omap_8250_tx_dma(struct uart_8250_port *p)
-@@ -1286,7 +1303,7 @@ static int omap_8250_tx_dma(struct uart_8250_port *p)
- 	int skip_byte = -1;
+ 	struct uart_8250_dma *dma = &priv->omap8250_dma;
++	struct tty_struct *tty;
  	int ret;
  
--	if (dma->shutting_down || serial8250_tx_dma_running(p))
-+	if (serial8250_tx_dma_blocked(dma))
+ 	/* ISR and runtime PM need the uport; probe sets it only after registration */
+ 	priv->uport = up;
++	scoped_guard(uart_port_lock_irqsave, port)
++		priv->irq_shutdown = false;
+ 
+ #ifdef CONFIG_PM
+ 	up->capabilities |= UART_CAP_RPM;
+ #endif
+ 
+-	guard(serial8250_rpm)(up);
++	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(port->dev, pm);
++
++	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
++	if (ret)
++		return ret;
++	if (up->rpm_suspended)
++		return -EIO;
+ 
+ 	serial_out(up, UART_FCR, UART_FCR_CLEAR_RCVR | UART_FCR_CLEAR_XMIT);
+ 
+@@ -749,11 +888,25 @@ static int omap_8250_startup(struct uart_port *port)
+ 		up->dma = NULL;
+ 	}
+ 
+-	/* Synchronize UART_IER access against the console. */
++	/* Make an in-flight unthrottle visible before sampling the tty flag. */
++	scoped_guard(uart_port_lock_irq, port)
++		if (up->rx_throttled)
++			port->status |= UPSTAT_SYNC_FIFO;
++
++	/* Hangup can clear TTY_THROTTLED without calling unthrottle(). */
++	tty = tty_port_tty_get(&port->state->port);
+ 	scoped_guard(uart_port_lock_irq, port) {
+-		up->ier = UART_IER_RLSI | UART_IER_RDI;
++		up->rx_stopped = false;
++		/* Console termios may temporarily clear the automatic flow flags. */
++		up->rx_throttled = tty && tty_throttled(tty) && up->rx_throttled;
++		if (up->rx_throttled)
++			port->status |= UPSTAT_SYNC_FIFO;
++		else
++			port->status &= ~UPSTAT_SYNC_FIFO;
++		up->ier = omap_8250_rx_blocked(up) ? 0 : UART_IER_RLSI | UART_IER_RDI;
+ 		serial_out(up, UART_IER, up->ier);
+ 	}
++	tty_kref_put(tty);
+ 
+ 	/* Enable module level wake up */
+ 	priv->wer = OMAP_UART_WER_MOD_WKUP;
+@@ -776,17 +929,19 @@ static void omap_8250_shutdown(struct uart_port *port)
+ 	struct uart_8250_port *up = up_to_u8250p(port);
+ 	struct omap8250_priv *priv = port->private_data;
+ 	bool keep_rx = serial8250_keep_rx(port);
++	bool accessible;
++	bool unmask;
+ 
+ 	guard(serial8250_rpm)(up);
+ 
+ 	flush_work(&priv->qos_work);
+ 
+-	serial_out(up, UART_OMAP_WER, 0);
+-	if (priv->habit & UART_HAS_EFR2)
+-		serial_out(up, UART_OMAP_EFR2, 0x0);
+-
+ 	/* Synchronize UART_IER access against the console. */
+ 	scoped_guard(uart_port_lock_irq, port) {
++		/* Always tear down the IRQ and DMA, even if resume failed. */
++		accessible = !up->rpm_suspended;
++		if (!accessible)
++			keep_rx = false;
+ 		if (up->dma) {
+ 			/* Prevent a completion from rearming RX after the flush. */
+ 			up->dma->shutting_down = true;
+@@ -797,18 +952,36 @@ static void omap_8250_shutdown(struct uart_port *port)
+ 				up->dma->rx_running = 0;
+ 		}
+ 		up->ier = 0;
+-		serial_out(up, UART_IER, 0);
++		priv->irq_shutdown = true;
++		port->status &= ~UPSTAT_SYNC_FIFO;
++		if (accessible) {
++			serial_out(up, UART_OMAP_WER, 0);
++			if (priv->habit & UART_HAS_EFR2)
++				serial_out(up, UART_OMAP_EFR2, 0x0);
++			serial_out(up, UART_IER, 0);
++		} else {
++			up->lcr &= ~UART_LCR_SBC;
++		}
+ 	}
+ 
++	/* Stop retries before synchronizing the IRQ; neither path can rearm it. */
++	cancel_delayed_work_sync(&priv->irq_resume_work);
+ 	disable_irq(port->irq);
++	scoped_guard(uart_port_lock_irqsave, port)
++		unmask = omap8250_take_irq_unmask_locked(priv, true);
++	/* Balance the top half's disable while retaining shutdown's disable. */
++	if (unmask)
++		enable_irq(port->irq);
+ 
+ 	/* Discarding RX bypasses the normal end-of-transfer unmask. */
+-	if (priv->habit & UART_HAS_RHR_IT_DIS)
++	if (accessible && (priv->habit & UART_HAS_RHR_IT_DIS))
+ 		serial_out(up, UART_OMAP_IER2, serial_in(up, UART_OMAP_IER2) &
+ 			   ~UART_OMAP_IER2_RHR_IT_DIS);
+ 
+ 	serial8250_release_dma(up);
+ 	up->dma = NULL;
++	if (!accessible)
++		return;
+ 
+ 	serial8250_em485_finish_shutdown(up);
+ 
+@@ -821,30 +994,33 @@ static void omap_8250_shutdown(struct uart_port *port)
+ 
+ static void omap_8250_throttle(struct uart_port *port)
+ {
+-	struct omap8250_priv *priv = port->private_data;
+ 	struct uart_8250_port *up = up_to_u8250p(port);
+ 
+ 	guard(serial8250_rpm)(up);
+ 	guard(uart_port_lock_irqsave)(port);
+ 
++	/* Pair unthrottle even if the flow control mode changes meanwhile. */
++	port->status |= UPSTAT_SYNC_FIFO;
++	up->rx_throttled = true;
+ 	serial8250_mask_rx(up);
+-	priv->throttled = true;
+ }
+ 
+ static void omap_8250_unthrottle(struct uart_port *port)
+ {
+-	struct omap8250_priv *priv = port->private_data;
+ 	struct uart_8250_port *up = up_to_u8250p(port);
+ 
+ 	guard(serial8250_rpm)(up);
+ 	/* Synchronize UART_IER access against the console. */
+ 	guard(uart_port_lock_irqsave)(port);
+ 
+-	priv->throttled = false;
+-	if (up->dma)
++	port->status &= ~UPSTAT_SYNC_FIFO;
++	up->rx_throttled = false;
++	if (omap_8250_rx_blocked(up))
++		return;
++	/* rx_dma() may mask RX again to wait for a pending completion. */
++	omap_8250_enable_rx(up);
++	if (up->dma && !up->rpm_suspended)
+ 		up->dma->rx_dma(up);
+-	up->ier |= UART_IER_RLSI | UART_IER_RDI;
+-	serial_out(up, UART_IER, up->ier);
+ }
+ 
+ static int omap8250_rs485_config(struct uart_port *port,
+@@ -857,6 +1033,9 @@ static int omap8250_rs485_config(struct uart_port *port,
+ 	u32 fixed_delay_rts_after_send = 0;
+ 	unsigned int baud;
+ 
++	if (up->rpm_suspended)
++		return -EIO;
++
+ 	/*
+ 	 * There is a fixed delay of 3 bit clock cycles after the TX shift
+ 	 * register is going empty to allow time for the stop bit to transition
+@@ -918,7 +1097,6 @@ static int omap8250_rs485_config(struct uart_port *port,
+ #ifdef CONFIG_SERIAL_8250_DMA
+ static int omap_8250_rx_dma(struct uart_8250_port *p);
+ 
+-/* Must be called while priv->rx_dma_lock is held */
+ static void __dma_rx_do_complete(struct uart_8250_port *p)
+ {
+ 	struct uart_8250_dma    *dma = p->dma;
+@@ -931,6 +1109,8 @@ static void __dma_rx_do_complete(struct uart_8250_port *p)
+ 	int			ret;
+ 	u32			reg;
+ 
++	lockdep_assert_held_once(&p->port.lock);
++
+ 	if (!dma->rx_running)
+ 		goto out;
+ 
+@@ -986,7 +1166,7 @@ static void __dma_rx_complete(void *param)
+ 
+ 	/* Synchronize UART_IER access against the console. */
+ 	guard(uart_port_lock_irqsave)(&p->port);
+-	if (dma->shutting_down)
++	if (dma->shutting_down || !dma->rx_running)
+ 		return;
+ 
+ 	/*
+@@ -998,11 +1178,7 @@ static void __dma_rx_complete(void *param)
+ 		return;
+ 
+ 	__dma_rx_do_complete(p);
+-	if (priv->throttled)
+-		return;
+-
+-	p->ier |= UART_IER_RLSI | UART_IER_RDI;
+-	serial_out(p, UART_IER, p->ier);
++	omap_8250_enable_rx(p);
+ 	if (!(priv->habit & UART_HAS_EFR2))
+ 		omap_8250_rx_dma(p);
+ }
+@@ -1012,15 +1188,12 @@ static void omap_8250_rx_dma_flush(struct uart_8250_port *p)
+ 	struct omap8250_priv	*priv = p->port.private_data;
+ 	struct uart_8250_dma	*dma = p->dma;
+ 	struct dma_tx_state     state;
+-	unsigned long		flags;
+ 	int ret;
+ 
+-	spin_lock_irqsave(&priv->rx_dma_lock, flags);
++	lockdep_assert_held_once(&p->port.lock);
+ 
+-	if (!dma->rx_running) {
+-		spin_unlock_irqrestore(&priv->rx_dma_lock, flags);
++	if (!dma->rx_running)
+ 		return;
+-	}
+ 
+ 	ret = dmaengine_tx_status(dma->rxchan, dma->rx_cookie, &state);
+ 	if (ret == DMA_IN_PROGRESS) {
+@@ -1029,29 +1202,26 @@ static void omap_8250_rx_dma_flush(struct uart_8250_port *p)
+ 			priv->rx_dma_broken = true;
+ 	}
+ 	__dma_rx_do_complete(p);
+-	spin_unlock_irqrestore(&priv->rx_dma_lock, flags);
++	if (!(priv->habit & UART_HAS_EFR2))
++		omap_8250_enable_rx(p);
+ }
+ 
+ static int omap_8250_rx_dma(struct uart_8250_port *p)
+ {
+ 	struct omap8250_priv		*priv = p->port.private_data;
+ 	struct uart_8250_dma            *dma = p->dma;
+-	int				err = 0;
+ 	struct dma_async_tx_descriptor  *desc;
+-	unsigned long			flags;
+ 	u32				reg;
+ 
+ 	/* Port locked to synchronize UART_IER access against the console. */
+ 	lockdep_assert_held_once(&p->port.lock);
+ 
+-	if (dma->shutting_down)
++	if (omap_8250_rx_blocked(p))
  		return 0;
  
- 	omap_8250_finish_tx_dma(p);
-@@ -1725,6 +1742,8 @@ static int omap8250_probe(struct platform_device *pdev)
+ 	if (priv->rx_dma_broken)
+ 		return -EINVAL;
  
- 		dma->fn = the_no_dma_filter_fn;
- 		dma->tx_dma = omap_8250_tx_dma;
-+		/* omap8250_restore_regs() defers bank changes until TX is idle. */
-+		dma->live_termios = true;
- 		dma->finish_tx_dma = omap_8250_finish_tx_dma;
- 		dma->rx_dma = omap_8250_rx_dma;
- 		if (pdata)
-@@ -1996,6 +2015,9 @@ static void omap8250_irq_resume(struct omap8250_priv *priv, bool reset)
- 		/* stop_rx() may have updated only the shadow, even if SCR survived. */
- 		serial_out(up, UART_IER, up->ier);
- 		up->rpm_suspended = false;
-+		if (up->dma && !up->dma->shutting_down &&
-+		    up->dma->tx_state == UART8250_TX_RESTART)
-+			mod_delayed_work(system_percpu_wq, &up->dma->tx_flush_work, 0);
- 		if (up->rpm_tx_pending) {
- 			up->rpm_tx_pending = false;
- 			if (!up->tx_shutdown && (up->port.x_char || !uart_tx_stopped(&up->port)))
+-	spin_lock_irqsave(&priv->rx_dma_lock, flags);
+-
+ 	if (dma->rx_running) {
+ 		enum dma_status state;
+ 
+@@ -1064,16 +1234,14 @@ static int omap_8250_rx_dma(struct uart_8250_port *p)
+ 			p->ier &= ~(UART_IER_RLSI | UART_IER_RDI);
+ 			serial_out(p, UART_IER, p->ier);
+ 		}
+-		goto out;
++		return 0;
+ 	}
+ 
+ 	desc = dmaengine_prep_slave_single(dma->rxchan, dma->rx_addr,
+ 					   dma->rx_size, DMA_DEV_TO_MEM,
+ 					   DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
+-	if (!desc) {
+-		err = -EBUSY;
+-		goto out;
+-	}
++	if (!desc)
++		return -EBUSY;
+ 
+ 	dma->rx_running = 1;
+ 	dmaengine_desc_set_callback(desc, __dma_rx_complete, NULL, p);
+@@ -1092,9 +1260,7 @@ static int omap_8250_rx_dma(struct uart_8250_port *p)
+ 	}
+ 
+ 	dma_async_issue_pending(dma->rxchan);
+-out:
+-	spin_unlock_irqrestore(&priv->rx_dma_lock, flags);
+-	return err;
++	return 0;
+ }
+ 
+ static int omap_8250_tx_dma(struct uart_8250_port *p);
+@@ -1265,8 +1431,7 @@ static void am654_8250_handle_rx_dma(struct uart_8250_port *up, u8 iir,
+ 		omap_8250_rx_dma_flush(up);
+ 		serial_in(up, UART_IIR);
+ 		serial_out(up, UART_OMAP_EFR2, 0x0);
+-		up->ier |= UART_IER_RLSI | UART_IER_RDI;
+-		serial_out(up, UART_IER, up->ier);
++		omap_8250_enable_rx(up);
+ 	} else {
+ 		am654_8250_handle_uart_errors(up, iir, status);
+ 	}
+@@ -1289,7 +1454,7 @@ static int omap_8250_dma_handle_irq(struct uart_port *port)
+ 		return IRQ_HANDLED;
+ 	}
+ 
+-	uart_port_lock(port);
++	lockdep_assert_held_once(&port->lock);
+ 
+ 	status = serial_port_in(port, UART_LSR);
+ 
+@@ -1318,8 +1483,6 @@ static int omap_8250_dma_handle_irq(struct uart_port *port)
+ 		}
+ 	}
+ 
+-	uart_unlock_and_check_sysrq(port);
+-
+ 	return 1;
+ }
+ 
+@@ -1448,6 +1611,7 @@ static int omap8250_probe(struct platform_device *pdev)
+ 	 * interrupt in the TX path.
+ 	 */
+ 	up.capabilities |= UART_CAP_RPM;
++	up.port.flags |= UPF_RPM_MCTRL;
+ #endif
+ 	up.port.set_termios = omap_8250_set_termios;
+ 	up.port.set_mctrl = omap8250_set_mctrl;
+@@ -1503,8 +1667,9 @@ static int omap8250_probe(struct platform_device *pdev)
+ 	priv->calc_latency = PM_QOS_CPU_LATENCY_DEFAULT_VALUE;
+ 	cpu_latency_qos_add_request(&priv->pm_qos_request, priv->latency);
+ 	INIT_WORK(&priv->qos_work, omap8250_uart_qos_work);
+-
+-	spin_lock_init(&priv->rx_dma_lock);
++	INIT_DELAYED_WORK(&priv->suspend_retry_work, omap8250_retry_autosuspend);
++	INIT_DELAYED_WORK(&priv->irq_resume_work, omap8250_retry_irq_resume);
++	INIT_DELAYED_WORK(&priv->reset_work, omap8250_recover_reset);
+ 
+ 	platform_set_drvdata(pdev, priv);
+ 
+@@ -1525,7 +1690,9 @@ static int omap8250_probe(struct platform_device *pdev)
+ 	if (!of_get_available_child_count(pdev->dev.of_node))
+ 		pm_runtime_set_autosuspend_delay(&pdev->dev, -1);
+ 
+-	pm_runtime_get_sync(&pdev->dev);
++	ret = pm_runtime_get_sync(&pdev->dev);
++	if (ret < 0)
++		goto err;
+ 
+ 	omap_serial_fill_features_erratas(&up, priv);
+ 	up.port.handle_irq = omap8250_no_handle_irq;
+@@ -1567,8 +1734,8 @@ static int omap8250_probe(struct platform_device *pdev)
+ #endif
+ 
+ 	irq_set_status_flags(up.port.irq, IRQ_NOAUTOEN);
+-	ret = devm_request_irq(&pdev->dev, up.port.irq, omap8250_irq, 0,
+-			       dev_name(&pdev->dev), priv);
++	ret = devm_request_threaded_irq(&pdev->dev, up.port.irq, omap8250_irq,
++					omap8250_irq_thread, 0, dev_name(&pdev->dev), priv);
+ 	if (ret < 0)
+ 		goto err;
+ 
+@@ -1596,11 +1763,15 @@ static int omap8250_probe(struct platform_device *pdev)
+ 
+ 	return 0;
+ err:
++	disable_delayed_work_sync(&priv->suspend_retry_work);
++	disable_delayed_work_sync(&priv->irq_resume_work);
++	disable_delayed_work_sync(&priv->reset_work);
+ 	dev_pm_clear_wake_irq(&pdev->dev);
+ 	pm_runtime_put_sync(&pdev->dev);
+-	flush_work(&priv->qos_work);
+ 	pm_runtime_disable(&pdev->dev);
++	flush_work(&priv->qos_work);
+ 	cpu_latency_qos_remove_request(&priv->pm_qos_request);
++	device_init_wakeup(&pdev->dev, false);
+ 	return ret;
+ }
+ 
+@@ -1609,6 +1780,11 @@ static void omap8250_remove(struct platform_device *pdev)
+ 	struct omap8250_priv *priv = platform_get_drvdata(pdev);
+ 	int err;
+ 
++	disable_delayed_work_sync(&priv->suspend_retry_work);
++	disable_delayed_work_sync(&priv->irq_resume_work);
++	disable_delayed_work_sync(&priv->reset_work);
++	if (priv->resume_after_reset)
++		pm_runtime_put_noidle(&pdev->dev);
+ 	err = pm_runtime_resume_and_get(&pdev->dev);
+ 	if (err)
+ 		dev_err(&pdev->dev, "Failed to resume hardware\n");
+@@ -1616,11 +1792,12 @@ static void omap8250_remove(struct platform_device *pdev)
+ 	serial8250_unregister_port(priv->uport);
+ 	priv->uport = NULL;
+ 	dev_pm_clear_wake_irq(&pdev->dev);
+-	pm_runtime_put_sync(&pdev->dev);
+-	flush_work(&priv->qos_work);
++	if (!err)
++		pm_runtime_put_sync(&pdev->dev);
+ 	pm_runtime_disable(&pdev->dev);
++	flush_work(&priv->qos_work);
+ 	cpu_latency_qos_remove_request(&priv->pm_qos_request);
+-	device_set_wakeup_capable(&pdev->dev, false);
++	device_init_wakeup(&pdev->dev, false);
+ }
+ 
+ static int omap8250_prepare(struct device *dev)
+@@ -1642,31 +1819,54 @@ static void omap8250_complete(struct device *dev)
+ 	priv->is_suspending = false;
+ }
+ 
++static int omap8250_runtime_resume(struct device *dev);
++
+ static int omap8250_suspend(struct device *dev)
+ {
+ 	struct omap8250_priv *priv = dev_get_drvdata(dev);
+ 	struct uart_8250_port *up = priv->uport;
+-	int err = 0;
++	u8 wer;
++	int err;
++
++	if (READ_ONCE(priv->resume_after_reset))
++		return -EBUSY;
++
++	err = pm_runtime_resume_and_get(dev);
++	if (err)
++		return err;
+ 
+ 	err = omap8250_select_wakeup_pinctrl(dev, priv);
+ 	if (err) {
+ 		dev_err(dev, "Failed to select wakeup pinctrl, aborting suspend %pe\n",
+ 			ERR_PTR(err));
+-		return err;
++		goto put;
+ 	}
+ 
+ 	serial8250_suspend_port(up);
+ 
+-	err = pm_runtime_resume_and_get(dev);
+-	if (err)
+-		return err;
++	wer = priv->wer;
+ 	if (!device_may_wakeup(dev))
+ 		priv->wer = 0;
+ 	serial_out(up, UART_OMAP_WER, priv->wer);
+ 	if (uart_console(&up->port) && console_suspend_enabled)
+ 		err = pm_runtime_force_suspend(dev);
+ 	flush_work(&priv->qos_work);
++	if (!err)
++		return 0;
+ 
++	/* The PM core won't call ->resume() on the failing device. */
++	priv->wer = wer;
++	pinctrl_select_default_state(dev);
++	if (priv->reset_pending) {
++		/* Transfer the suspend reference to the worker until RESETDONE. */
++		WRITE_ONCE(priv->resume_after_reset, true);
++		mod_delayed_work(system_freezable_wq, &priv->reset_work, 0);
++		return err;
++	}
++	serial_out(up, UART_OMAP_WER, wer);
++	serial8250_resume_port(up);
++put:
++	pm_runtime_put_autosuspend(dev);
+ 	return err;
+ }
+ 
+@@ -1674,27 +1874,28 @@ static int omap8250_resume(struct device *dev)
+ {
+ 	struct omap8250_priv *priv = dev_get_drvdata(dev);
+ 	struct uart_8250_port *up = priv->uport;
+-	int err;
++	int err, ret;
+ 
+ 	err = pinctrl_select_default_state(dev);
+-	if (err) {
++	if (err)
+ 		dev_err(dev, "Failed to select default pinctrl state on resume: %pe\n",
+ 			ERR_PTR(err));
+-		return err;
+-	}
+ 
+ 	if (uart_console(&up->port) && console_suspend_enabled) {
+-		err = pm_runtime_force_resume(dev);
+-		if (err)
+-			return err;
++		ret = pm_runtime_force_resume(dev);
++		if (ret) {
++			err = ret;
++			goto put;
++		}
+ 	}
+ 
+ 	serial8250_resume_port(up);
++put:
+ 	/* Paired with pm_runtime_resume_and_get() in omap8250_suspend() */
+ 	pm_runtime_mark_last_busy(dev);
+ 	pm_runtime_put_autosuspend(dev);
+ 
+-	return 0;
++	return err;
+ }
+ 
+ static int omap8250_lost_context(struct uart_8250_port *up)
+@@ -1717,13 +1918,24 @@ static void uart_write(struct omap8250_priv *priv, u32 reg, u32 val)
+ 	writel(val, priv->membase + (reg << OMAP_UART_REGSHIFT));
+ }
+ 
++static int omap8250_wait_reset(struct omap8250_priv *priv)
++{
++	u32 syss;
++	int ret;
++
++	/* Normally takes 1 us. Include a final sample after the deadline. */
++	ret = read_poll_timeout_atomic(uart_read, syss, syss & OMAP_UART_SYSS_RESETDONE,
++				       1, 100, true, priv, UART_OMAP_SYSS);
++	if (!ret)
++		priv->reset_pending = false;
++	return ret;
++}
++
+ /* TODO: in future, this should happen via API in drivers/reset/ */
+ static int omap8250_soft_reset(struct device *dev)
+ {
+ 	struct omap8250_priv *priv = dev_get_drvdata(dev);
+-	int timeout = 100;
+ 	int sysc;
+-	int syss;
+ 
+ 	/*
+ 	 * At least on omap4, unused uarts may not idle after reset without
+@@ -1742,33 +1954,150 @@ static int omap8250_soft_reset(struct device *dev)
+ 
+ 	/* softreset the UART */
+ 	sysc |= OMAP_UART_SYSC_SOFTRESET;
++	priv->reset_pending = true;
+ 	uart_write(priv, UART_OMAP_SYSC, sysc);
++	return omap8250_wait_reset(priv);
++}
+ 
+-	/* By experiments, 1us enough for reset complete on AM335x */
+-	do {
+-		udelay(1);
+-		syss = uart_read(priv, UART_OMAP_SYSS);
+-	} while (--timeout && !(syss & OMAP_UART_SYSS_RESETDONE));
++static void omap8250_irq_resume(struct omap8250_priv *priv, bool reset)
++{
++	struct uart_8250_port *up = priv->uport;
++	bool unmask;
+ 
+-	if (!timeout) {
+-		dev_err(dev, "timed out waiting for reset done\n");
+-		return -ETIMEDOUT;
++	if (!up)
++		return;
++
++	scoped_guard(uart_port_lock_irqsave, &up->port) {
++		if (reset || omap8250_lost_context(up)) {
++			omap8250_restore_regs(up);
++			if (reset)
++				serial_out(up, UART_OMAP_WER, priv->wer);
++		}
++		if (priv->mctrl_pending) {
++			__omap8250_set_mctrl(&up->port, priv->pending_mctrl);
++			priv->mctrl_pending = false;
++		}
++		/* Publish register access in the same section as the last RX check. */
++		if (up->dma && up->dma->rxchan && !(priv->habit & UART_HAS_EFR2) &&
++		    !up->dma->rx_running)
++			omap_8250_rx_dma(up);
++
++		/* stop_rx() may have updated only the shadow, even if SCR survived. */
++		serial_out(up, UART_IER, up->ier);
++		up->rpm_suspended = false;
++		if (up->rpm_tx_pending) {
++			up->rpm_tx_pending = false;
++			if (!up->tx_shutdown && (up->port.x_char || !uart_tx_stopped(&up->port)))
++				up->port.ops->start_tx(&up->port);
++		}
++		unmask = omap8250_take_irq_unmask_locked(priv, false);
+ 	}
++	if (unmask)
++		enable_irq(up->port.irq);
++}
+ 
+-	return 0;
++/*
++ * A failed runtime suspend leaves the device active but runtime_error
++ * prevents a subsequent get from calling ->runtime_resume(). Wait for
++ * that error to be published, then recover with the clocks still on.
++ */
++static void omap8250_recover_reset(struct work_struct *work)
++{
++	struct omap8250_priv *priv = container_of(to_delayed_work(work),
++						  struct omap8250_priv, reset_work);
++	struct uart_8250_port *up = priv->uport;
++	struct device *dev = up->port.dev;
++
++	/* Failed force_suspend leaves runtime PM active and re-enabled. */
++	if (READ_ONCE(priv->resume_after_reset)) {
++		if (omap8250_runtime_resume(dev)) {
++			queue_delayed_work(system_freezable_wq, &priv->reset_work, HZ);
++			return;
++		}
++		serial8250_resume_port(up);
++		WRITE_ONCE(priv->resume_after_reset, false);
++		pm_runtime_put_autosuspend(dev);
++		return;
++	}
++
++	pm_runtime_get_noresume(dev);
++	pm_runtime_barrier(dev);
++	guard(mutex)(&up->port.state->port.mutex);
++	if (!priv->reset_pending || !pm_runtime_enabled(dev))
++		goto put;
++
++	if (!(uart_read(priv, UART_OMAP_SYSS) & OMAP_UART_SYSS_RESETDONE)) {
++		queue_delayed_work(system_freezable_wq, &priv->reset_work, HZ);
++		goto put;
++	}
++
++	if (pm_runtime_set_active(dev)) {
++		dev_err(dev, "Failed to reactivate UART after reset\n");
++		queue_delayed_work(system_freezable_wq, &priv->reset_work, HZ);
++		goto put;
++	}
++	priv->reset_pending = false;
++	omap8250_irq_resume(priv, true);
++	pm_runtime_put_autosuspend(dev);
++	return;
++put:
++	pm_runtime_put_noidle(dev);
+ }
+ 
+ static int omap8250_runtime_suspend(struct device *dev)
+ {
+ 	struct omap8250_priv *priv = dev_get_drvdata(dev);
+ 	struct uart_8250_port *up = priv->uport;
++	bool flush_rx = up && up->dma && up->dma->rxchan;
++	unsigned long flags;
++	int ret = 0;
++
++	/* A port-lock holder may be waiting for this PM transition. */
++	if (up && !uart_port_trylock_irqsave(&up->port, &flags)) {
++		/* With zero autosuspend delay, -EBUSY alone does not arm a retry. */
++		if (pm_runtime_enabled(dev)) {
++			priv->suspend_retry_ms = clamp(priv->suspend_retry_ms * 2, 10U, 1000U);
++			queue_delayed_work(system_freezable_wq, &priv->suspend_retry_work,
++					   msecs_to_jiffies(priv->suspend_retry_ms));
++		}
++		return -EBUSY;
++	}
++	priv->suspend_retry_ms = 0;
+ 
+-	if (priv->habit & UART_ERRATA_CLOCK_DISABLE) {
+-		int ret;
++	/* TX can take a reference after the PM core committed to suspend. */
++	if (up && up->rpm_tx_active) {
++		uart_port_unlock_irqrestore(&up->port, flags);
++		return -EBUSY;
++	}
++
++	/* Never reset the UART while RX DMA may still own the FIFO. */
++	if (flush_rx && up->dma->rx_running) {
++		omap_8250_rx_dma_flush(up);
++		/* The flush consumed the completion that would unmask RX. */
++		if (priv->habit & UART_HAS_EFR2) {
++			serial_in(up, UART_IIR);
++			serial_out(up, UART_OMAP_EFR2, 0);
++			omap_8250_enable_rx(up);
++		}
++	}
++
++	/* Fence the IRQ before dropping the lock for the reset poll. */
++	if (up) {
++		up->rpm_suspended = true;
++		uart_port_unlock_irqrestore(&up->port, flags);
++	}
+ 
++	if (priv->habit & UART_ERRATA_CLOCK_DISABLE) {
+ 		ret = omap8250_soft_reset(dev);
+-		if (ret)
++		if (ret) {
++			/* Leave IRQs, DMA and TX fenced until a successful restore. */
++			dev_err(dev, "timed out waiting for reset done\n");
++			/* Forced suspend queues rollback after restoring the pins. */
++			if (up && pm_runtime_enabled(dev))
++				queue_delayed_work(system_freezable_wq, &priv->reset_work,
++						   msecs_to_jiffies(10));
+ 			return ret;
++		}
+ 
+ 		if (up) {
+ 			/* Restore to UART mode after reset (for wakeup) */
+@@ -1778,12 +2107,10 @@ static int omap8250_runtime_suspend(struct device *dev)
+ 		}
+ 	}
+ 
+-	if (up && up->dma && up->dma->rxchan)
+-		omap_8250_rx_dma_flush(up);
+ 
++	cancel_delayed_work(&priv->suspend_retry_work);
+ 	priv->latency = PM_QOS_CPU_LATENCY_DEFAULT_VALUE;
+ 	schedule_work(&priv->qos_work);
+-	atomic_set(&priv->active, 0);
+ 
+ 	return 0;
+ }
+@@ -1791,23 +2118,15 @@ static int omap8250_runtime_suspend(struct device *dev)
+ static int omap8250_runtime_resume(struct device *dev)
+ {
+ 	struct omap8250_priv *priv = dev_get_drvdata(dev);
+-	struct uart_8250_port *up = priv->uport;
++	bool reset = priv->reset_pending;
+ 
+-	/* Did the hardware wake to a device IO interrupt before a wakeirq? */
+-	if (atomic_read(&priv->active))
+-		return 0;
++	cancel_delayed_work(&priv->suspend_retry_work);
+ 
+-	if (up && omap8250_lost_context(up)) {
+-		guard(uart_port_lock_irq)(&up->port);
+-		omap8250_restore_regs(up);
+-	}
+-
+-	if (up && up->dma && up->dma->rxchan && !(priv->habit & UART_HAS_EFR2)) {
+-		guard(uart_port_lock_irq)(&up->port);
+-		omap_8250_rx_dma(up);
+-	}
++	if (reset && !(uart_read(priv, UART_OMAP_SYSS) & OMAP_UART_SYSS_RESETDONE))
++		return -ETIMEDOUT;
++	priv->reset_pending = false;
++	omap8250_irq_resume(priv, reset);
+ 
+-	atomic_set(&priv->active, 1);
+ 	priv->latency = priv->calc_latency;
+ 	schedule_work(&priv->qos_work);
+ 
 diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-index 8b492913e3c0..e6fea9a6a060 100644
+index a3fbdaab6025..5f3f2c8d3a92 100644
 --- a/drivers/tty/serial/8250/8250_port.c
 +++ b/drivers/tty/serial/8250/8250_port.c
-@@ -1438,7 +1438,8 @@ static inline void __stop_tx(struct uart_8250_port *p)
- 			if (!serial8250_em485_stop_delay(p, &stop_delay)) {
- 				hrtimer_try_to_cancel(&em485->start_tx_timer);
- 				em485->active_timer = NULL;
--				serial8250_set_THRI(p);
-+				if (!p->dma || !serial8250_tx_dma_blocked(p->dma))
-+					serial8250_set_THRI(p);
- 				return;
- 			}
- 			hrtimer_try_to_cancel(&em485->start_tx_timer);
-@@ -1453,6 +1454,10 @@ static inline void __stop_tx(struct uart_8250_port *p)
- 		__stop_tx_rs485(p, stop_delay);
- 	}
- 
-+	/* A paused descriptor still needs THRE to send its priority byte. */
-+	if (p->dma && p->dma->tx_state == UART8250_TX_PAUSED && p->port.x_char)
-+		return;
-+
- 	if (serial8250_clear_THRI(p) &&
- 	    (!em485 || em485->active_timer != &em485->stop_tx_timer))
- 		serial8250_rpm_put_tx(p);
-@@ -1606,6 +1611,11 @@ static void serial8250_start_tx(struct uart_port *port)
- 	     !serial8250_tx_restart_needed(port)))
- 		return;
- 
-+	if (up->dma && up->dma->setting_termios) {
-+		serial8250_tx_dma_defer(up->dma);
-+		return;
-+	}
-+
- 	if (up->rpm_suspended) {
- 		up->rpm_tx_pending = true;
- 		pm_request_resume(port->dev);
-@@ -1766,7 +1776,26 @@ void serial8250_tx_chars(struct uart_8250_port *up)
- 	    (up->em485 && up->em485->active_timer == &up->em485->start_tx_timer))
- 		return;
- 
-+#ifdef CONFIG_SERIAL_8250_DMA
-+	/* THRE can be retried here by the backup timer or TXEN workaround. */
-+	if (up->dma && up->dma->tx_state == UART8250_TX_PAUSED) {
-+		serial8250_tx_dma_resume(up);
-+		return;
-+	}
-+#endif
-+
-+	/*
-+	 * The backup timer can call us on an unrelated interrupt. With DMA,
-+	 * only service an armed PIO request while the CPU owns the FIFO.
-+	 */
-+	if (up->dma && (up->dma->tx_state != UART8250_TX_IDLE ||
-+			!(up->ier & UART_IER_THRI)))
-+		return;
-+
- 	if (port->x_char) {
-+		/* The backup timer can enter here before THRE is asserted. */
-+		if (!(serial_lsr_in(up) & UART_LSR_THRE))
-+			return;
- 		uart_xchar_out(port, UART_TX);
- 		return;
- 	}
-@@ -1930,9 +1959,10 @@ void serial8250_handle_irq_locked(struct uart_port *port, unsigned int iir)
- 	}
- 	serial8250_modem_status(up);
- 	if ((status & UART_LSR_THRE) && (up->ier & UART_IER_THRI)) {
--		if (!up->dma || up->dma->tx_err)
-+		if (!up->dma || up->dma->tx_err ||
-+		    up->dma->tx_state == UART8250_TX_PAUSED)
- 			serial8250_tx_chars(up);
--		else if (!up->dma->tx_running)
-+		else if (!serial8250_tx_dma_active(up->dma))
- 			__stop_tx(up);
- 	}
- }
-@@ -2905,7 +2935,11 @@ void serial8250_update_uartclk(struct uart_port *port, unsigned int uartclk)
- 		if (!tty_port_initialized(tport))
- 			return;
- 
--		serial8250_do_set_termios(port, &tty->termios, NULL);
-+		if (serial8250_begin_termios(up_to_u8250p(port), &tty->termios,
-+					     NULL, true)) {
-+			serial8250_do_set_termios(port, &tty->termios, NULL);
-+			serial8250_end_termios(up_to_u8250p(port));
-+		}
- 
- 		return;
- 	}
-@@ -3109,10 +3143,17 @@ static void
- serial8250_set_termios(struct uart_port *port, struct ktermios *termios,
- 		       const struct ktermios *old)
- {
-+	struct uart_8250_port *up = up_to_u8250p(port);
-+
-+	if (!serial8250_begin_termios(up, termios, old, false))
-+		return;
-+
-+	/* The port mutex serializes the original request and its replay. */
- 	if (port->set_termios)
- 		port->set_termios(port, termios, old);
- 	else
- 		serial8250_do_set_termios(port, termios, old);
-+	serial8250_end_termios(up);
- }
- 
- void serial8250_do_set_ldisc(struct uart_port *port, struct ktermios *termios)
-@@ -3855,6 +3896,9 @@ static void console_msr_handler(struct irq_work *iwp)
- int serial8250_console_setup(struct uart_port *port, char *options, bool probe)
+@@ -624,6 +624,9 @@ int serial8250_em485_config(struct uart_port *port, struct ktermios *termios,
  {
  	struct uart_8250_port *up = up_to_u8250p(port);
-+	int old_cflag = port->cons ? port->cons->cflag : 0;
-+	unsigned int old_ispeed = port->cons ? port->cons->ispeed : 0;
-+	unsigned int old_ospeed = port->cons ? port->cons->ospeed : 0;
- 	int baud = 9600;
- 	int bits = 8;
- 	int parity = 'n';
-@@ -3881,8 +3925,25 @@ int serial8250_console_setup(struct uart_port *port, char *options, bool probe)
- 	else if (probe)
- 		baud = probe_baud(port);
  
-+	if (up->dma) {
-+		guard(uart_port_lock_irqsave)(port);
-+		up->dma->termios_rejected = false;
-+	}
++	if (up->rpm_suspended)
++		return -EIO;
 +
- 	ret = uart_set_options(port, port->cons, baud, parity, bits, flow);
-+	if (!ret && up->dma) {
-+		guard(uart_port_lock_irqsave)(port);
-+		if (up->dma->termios_rejected) {
-+			up->dma->termios_rejected = false;
-+			ret = -EBUSY;
-+		}
+ 	/*
+ 	 * Both serial8250_em485_init() and serial8250_em485_destroy()
+ 	 * are idempotent.
+@@ -654,8 +657,9 @@ static void serial8250_rpm_get_tx(struct uart_8250_port *p)
+ 	if (!(p->capabilities & UART_CAP_RPM) || p->rpm_tx_active)
+ 		return;
+ 
++	/* OMAP publishes register availability under this same lock. */
++	pm_runtime_get_noresume(p->port.dev);
+ 	p->rpm_tx_active = 1;
+-	pm_runtime_get_sync(p->port.dev);
+ }
+ 
+ static void serial8250_rpm_put_tx(struct uart_8250_port *p)
+@@ -1282,9 +1286,6 @@ static void serial8250_stop_rx(struct uart_port *port)
+ 
+ 	/* Port locked to synchronize UART_IER access against the console. */
+ 	lockdep_assert_held_once(&port->lock);
+-
+-	guard(serial8250_rpm)(up);
+-
+ 	up->rx_stopped = true;
+ 	serial8250_mask_rx(up);
+ }
+@@ -1462,6 +1463,7 @@ static void serial8250_quiesce_tx(struct uart_8250_port *up)
+ 	lockdep_assert_held_once(&up->port.lock);
+ 
+ 	up->tx_shutdown = true;
++	up->rpm_tx_pending = false;
+ 	/* Mask level-triggered THRE interrupts while TX is blocked. */
+ 	serial8250_clear_THRI(up);
+ 	if (up->dma)
+@@ -1472,7 +1474,15 @@ static void serial8250_stop_tx(struct uart_port *port)
+ {
+ 	struct uart_8250_port *up = up_to_u8250p(port);
+ 
+-	guard(serial8250_rpm)(up);
++	/* Runtime resume takes the port lock. Never wait for it here. */
++	if (up->rpm_suspended) {
++		up->ier &= ~UART_IER_THRI;
++		if (READ_ONCE(port->suspended))
++			serial8250_quiesce_tx(up);
++		else if (!port->x_char)
++			up->rpm_tx_pending = false;
++		return;
 +	}
- 	if (ret) {
-+		if (port->cons) {
-+			port->cons->cflag = old_cflag;
-+			port->cons->ispeed = old_ispeed;
-+			port->cons->ospeed = old_ospeed;
-+		}
- 		if (port->dev)
- 			pm_runtime_put(port->dev);
- 		return ret;
+ 	/* Suspend drops the port lock to drain TX before calling shutdown. */
+ 	if (READ_ONCE(port->suspended))
+ 		serial8250_quiesce_tx(up);
+@@ -1588,6 +1598,11 @@ static void serial8250_start_tx(struct uart_port *port)
+ 	    (!port->x_char && kfifo_is_empty(&port->state->port.xmit_fifo)))
+ 		return;
+ 
++	if (up->rpm_suspended) {
++		up->rpm_tx_pending = true;
++		pm_request_resume(port->dev);
++		return;
++	}
+ 	serial8250_rpm_get_tx(up);
+ 
+ 	if (em485) {
+@@ -1622,7 +1637,8 @@ static void serial8250_disable_ms(struct uart_port *port)
+ 	mctrl_gpio_disable_ms_no_sync(up->gpios);
+ 
+ 	up->ier &= ~UART_IER_MSI;
+-	serial_port_out(port, UART_IER, up->ier);
++	if (!up->rpm_suspended)
++		serial_port_out(port, UART_IER, up->ier);
+ }
+ 
+ static void serial8250_enable_ms(struct uart_port *port)
+@@ -1640,8 +1656,10 @@ static void serial8250_enable_ms(struct uart_port *port)
+ 
+ 	up->ier |= UART_IER_MSI;
+ 
+-	guard(serial8250_rpm)(up);
+-	serial_port_out(port, UART_IER, up->ier);
++	if (up->rpm_suspended)
++		pm_request_resume(port->dev);
++	else
++		serial_port_out(port, UART_IER, up->ier);
+ }
+ 
+ void serial8250_read_char(struct uart_8250_port *up, u16 lsr)
+@@ -1976,6 +1994,8 @@ static unsigned int serial8250_tx_empty(struct uart_port *port)
+ 	guard(serial8250_rpm)(up);
+ 	guard(uart_port_lock_irqsave)(port);
+ 
++	if (up->rpm_suspended)
++		return TIOCSER_TEMT;
+ 	if (!serial8250_tx_dma_running(up) && uart_lsr_tx_empty(serial_lsr_in(up)))
+ 		return TIOCSER_TEMT;
+ 
+@@ -1988,8 +2008,14 @@ unsigned int serial8250_do_get_mctrl(struct uart_port *port)
+ 	unsigned int status;
+ 	unsigned int val;
+ 
+-	scoped_guard(serial8250_rpm, up)
++	if (up->rpm_suspended) {
++		status = up->msr_saved_flags;
++	} else if (port->flags & UPF_RPM_MCTRL) {
+ 		status = serial8250_modem_status(up);
++	} else {
++		guard(serial8250_rpm)(up);
++		status = serial8250_modem_status(up);
++	}
+ 
+ 	val = serial8250_MSR_to_TIOCM(status);
+ 	if (up->gpios)
+@@ -2041,7 +2067,8 @@ void serial8250_do_break_ctl(struct uart_port *port, int break_state)
+ 		up->lcr |= UART_LCR_SBC;
+ 	else
+ 		up->lcr &= ~UART_LCR_SBC;
+-	serial_port_out(port, UART_LCR, up->lcr);
++	if (!up->rpm_suspended)
++		serial_port_out(port, UART_LCR, up->lcr);
+ }
+ EXPORT_SYMBOL_GPL(serial8250_do_break_ctl);
+ 
+diff --git a/include/linux/serial_8250.h b/include/linux/serial_8250.h
+index eb792859a665..e8be7501e5e0 100644
+--- a/include/linux/serial_8250.h
++++ b/include/linux/serial_8250.h
+@@ -133,6 +133,8 @@ struct uart_8250_port {
+ 	unsigned char		mcr;
+ 	unsigned char		cur_iotype;	/* Running I/O type */
+ 	unsigned int		rpm_tx_active;
++	bool			rpm_tx_pending;
++	bool			rpm_suspended;	/* register access fenced under port lock */
+ 	bool			tx_shutdown;	/* TX stopped across shutdown */
+ 	bool			rx_throttled;	/* Keep RX off on RS-485 turnaround */
+ 	bool			rx_stopped;	/* Preserve an explicit stop_rx() request */
 
 -- 
 2.53.0
