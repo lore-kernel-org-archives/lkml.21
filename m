@@ -1,102 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798014997;
-	b=c+rZeF4Lr3ivS+IfnNRyK4QlInWmNb15p0NrdUPKXp7oIlDyXvb28HLUGETctpCjAtMY
-	 LS+/dos2Tvqp1mzljE35gaclGKr1P+cjiRsxavb6sn84PQS26LK0TjapWMuiBpaIGVwue
-	 UmPJencCkQs6Sl2raHtyGywewLpM5Q1VpHB28rtgwNV3wBStXkZQWkU7YOdPFTsAWg4LK
-	 eMIHGkjK7UtMNEbskql0J0aBkP9IphiVk6XSaftyXUhvukDG9XM/9wUn/fwJDFv3iLDTT
-	 rJ71x7/xLUgkv7qkdc0JFOvdNWe5JnCMWmm0U5xOivg4r6HRQtR++V15+7wQbUZbJdg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014997;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9PHGWB/kgwXQ/23ogCDwujfhto3oqqpzBYcpp3wnuH8=;
-	b=0lV3bHcJLhHjop+b3mVCle4OW8IM9JeMbB52tEEHJuOB6HaH22FGhz4VhSbdeWMYDTdj
-	 Wxe+CcyQKQlwkWKjc3qodmc+g6+Rn4rIuRFzxJ3IkKCM/3qDAx2SWPx3Lk+hREDGwA65Q
-	 I6Z0s5jUeAHpkKE05RROu7qxl8mZaJ3gUCb+atc9fT598mvhaKzCdNDZni+HJrGCx6CL9
-	 GCBC6dEVxpBdMwqvCAgRGpIi9xfh/JPJTgB6Ta92/14U3CnfAIBlUVLXq8qrifMEewuwf
-	 JkPnPN+zCpRT1hL/gamdvYbT9o+03iwIxfvLhIxpXo+6Mh7qGZm41Yv1KmbuUujGo7Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kWGZa46U;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798015021;
+	b=CXz17b8wiuzd5tDw7F5vyq63DDFt32kqxo4agGQmwjq3x0Z5PKSBEQNW0XkOoUwOSDZ7
+	 oT/zp8FdnReGnwuWc4ERbSjoKFI8IylUngAys5xnkGRDRZXq2EcJuhFTP6s77gz3fYPg+
+	 1XeaAuNxe5E8fFwiCloTobxp4cyHEsJi+M4NpKoAQdte9YbKrgSdVCLh+A5ZYr6Nwl8aJ
+	 XOyLEYiRBMxg/WnhiHS7oeE/t2BY/4CoSU6LbxegnB5WVEpb1hsaD5yl7V09MLJiNOsW7
+	 SJCDfEBKwRhaC3JKB99/KWpm9WBbLDLMywFnHFCcLR8w631YvbjnkpgKu3EydxrHClA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798015021;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=nh61rnsc8JaBOBSSCvoW90x4bd6dlgi6JyDu+qgP498=;
+	b=RrtWSBhaxYtDReJi5fTudFxh9R3iGTjfxSGUy1RNyOxFdJbEIzXAdLhHR10t/UY49dpB
+	 FFh9BE5R1tE98lRTlDln4F9EX9qCzClrkukJ82EMlIRasMK3VHtk8XD5johvYntYoFOB1
+	 IzZFzYtTEVNAsAtVoui2Et+5B/kkHt3iVs4IHP1WxYxBXqc14/s7Q24RsrxrWSGT2ALnl
+	 YkBFBhjSweEgIDPrY0dbOGB6o/+71xOaLZCB2ztXhZ8uVXH6DqmqaUoSYoQ1d8kcsvvCg
+	 NgsjJs2leXgur8NCrRk5b2JiddsP2QtcXCEwloFZB/geMa3ow5faL0ecIzMMQsO4ozA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dF1mA21w;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4125A606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:36:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4125A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD956606A31A;
+	Wed, 23 Dec 2026 08:37:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kWGZa46U
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ef23c94113so1296739f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:36:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798014995; cv=none;
-        d=google.com; s=arc-20260327;
-        b=oIxXa5LhkeeEs5xQmUnSiqlzFbugz94cuI3v9jLGip4lLOSdS+tfyCcZvDQzCOvsNV
-         K2u0Vc7j1YvtL/9sl822riKzwHkQxaJGe4y3pdIZ6eK7w1VIAYqnTfc5H4U9C2aTNvkh
-         QyiiiZqL4lTqwyYQV3cE0H/nv29ppx46gAl35yfs15+Q9RygX2YY3QnvR2KPjLZO6T3n
-         ABjT/8nHj9UjQ/+mO6jvvDIjkcyIY1CJMNETIyjH23aaQZohmavdlG0YOwvSkLpiZhfJ
-         V6S4vXBhF+MrnZqpg4LJwVoh+vKo2U8DEealvpIVpcETqLH//afYh7jljHSVyz1xMPF0
-         acXQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9PHGWB/kgwXQ/23ogCDwujfhto3oqqpzBYcpp3wnuH8=;
-        fh=SXGX7gy/e6zLK2sf8/AUR6ra4uXxo+fmQzuzQ/exChY=;
-        b=gEDT1xNjZdPzkNT00iy/tV8mvDaQLkfCrK9hM5ZHy014WSoh5bTYe/VzeBES7LGBcl
-         F3U44FAOQWTWWbxEjTegvdEbSDENEzsZCuVHExwMpWS3qMlCqKg/+BlQ9Kov2Lw9t7hc
-         aOYHqVmQeAADnYXuVrn7IYHoVLP8US0bv/G55WxaVTNXASnRIlPoMNA6pt5baH/higib
-         NgT6jKxNuXtgD7qtfW5KvEauKMebpOHB74cNW8w/Nw1qtZA1sO4bXznMQ5/hgW26u6HF
-         gHdRnrx8DPVs1tDSHKJh1gLicAcz4BPfX2oNtun81rV0YFRIurr/9qGjtXTCrDaNmSto
-         wCDA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798014995; x=1798619795; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9PHGWB/kgwXQ/23ogCDwujfhto3oqqpzBYcpp3wnuH8=;
-        b=kWGZa46UKP4b3o7bx7tlM5zngS7bKkMVXYuxmwB9cjrka4nPdQm6EX+t4EYo/NHm4b
-         /aS3L+V+lRKpz9wmC/MCwm4a9TsLsf9Xo3ocEH/s0PMrdEV87UdPXgGne/0RslK0Blow
-         1M7mn7UF75k45GNtVF/a1neStlsJhNfkGSDi9vPjB4EXkaeEr2rFe0MgSFz8CJgs5aYz
-         GGIz5CxevuNVAc1bQPHpN7LCIbags22mCJHjf0cgSkEbgWm9WL5a/TpInJWJySNQSQYv
-         5tUSX7rRMJGv4PxIS0NPPP0vipYAQ0QE295E+bpB6tlSr35aLf9Iumyo6L5F7DMmkb0g
-         TnuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798014995; x=1798619795;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9PHGWB/kgwXQ/23ogCDwujfhto3oqqpzBYcpp3wnuH8=;
-        b=vGfB7CMiXabWYnB6C7xvZfCxIN1GYyNKCKlu6moTRlQi8PIN1Jj/xIebuk3OBn1pBr
-         HcpLkSY8IabvCBLJvz0e/MADAoC4+rYYWIWO53BqEosq5dFfe3CToeLS2Rz6zwtNDlYF
-         Kkovq2HLN4jrdCFxI8SJVsjIs2BySQXPa9iRpYgXYRKp1hXrdfWHjwR2zvzXfjxaQzeh
-         1B1DE2PWP6H3xWfHzJPyPa6Jhuo8/2JsQeMngnpnVy8D7rl2d2S8FYXE45U9QTbBrqxe
-         5kevEHEIR9LRJED1TLv0BwUptooyIP+2hCvgm42jC2/8Gl6DtBmuEnijCJdoFrUayPvY
-         tSlA==
-X-Forwarded-Encrypted: i=1; AL+hErHEt/VxUbkwsN1AlknCUwaSCDaceCp+tOQ0KYq8QJjb01jshiLFJtDrKMH9V+JuLWFp3xaRmcwQJK1FLjE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGe8vxvG1kKkDRospr0u/sQv1s8Rhjn/+TrKEn43P2vc0Svvjqm
-	w7ntUKNGb4dV8sRJwxV7xop/hxiJzOCkB7747ZsHtK5ZnwJJMnrLPczIl4RKQbl1PUL16sbc/6W
-	rCNOvjcr3H0kemhDJe5XdVpnRE1lLI5Y=
-X-Gm-Gg: AZFdTZexaiO+H38l4cakieabU+JN+wFU7arA/RUBt2wDMwoQA+TybekQdgwXREEq9J7
-	5il/nTiwAMh5A90Zb6oGP27n/jnW7Gkl2bFpudCukJlZg/gc+9W08twafkl3yodM2z3przg7avm
-	QM6BA7B60dCmEawd01sfInR8QOg+DUox6GviH9w/44Rex2BgyvWE7oyeSAm7w0vaEoyovnGZQJB
-	hN1vjBZSZfATviGH8kAp8MjYg8Bkti+Ta+cs/TVep9Re+GlIs95D7r+UXkyXINfDuaxfySQv8Lb
-	6sc+vYVmdmTrhO03nyCtSddtT4Bwqj1Dz7ykkf2qMWpB0IghdjeTUai9SEo6U0vTJi0Ps27OEBC
-	LMZK0ZzlqR48R/aGg4jo/e9cD2FNzlgAJOl5bljtSdf1zxHjjqMWgf+SBmzwptieqdZ2S7XcWCv
-	1jIXLHRdHLfLuZrchYvcTyU71cIHAIUdnluOk3ddJr9BV5VCFf3IHYP0EyjF1lv5MYaOEEJjBa+
-	JKe6crfOna/a0mu625EBrcOLQ==
-X-Received: by 2002:a5d:5d0d:0:b0:4f1:3c58:4a6a with SMTP id
- ffacd0b85a97d-4f13c584b0cmr5548189f8f.28.1798014995408; Wed, 23 Dec 2026
- 00:36:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dF1mA21w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 138101F000D9;
+	Wed, 23 Dec 2026 08:36:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798015021;
+	bh=nh61rnsc8JaBOBSSCvoW90x4bd6dlgi6JyDu+qgP498=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=dF1mA21wgPCTdYfv9j0Hf+UkAzOqA+Ispc5kwUw6vVOohM9r/LpPU/gt5nDIBLlnn
+	 FMsJhU0EQQv9L6sG4NSzplHLkm4vfgMCEV0E3uck5F4thp/DMONlOK4D1WAZmNmicx
+	 F+/GAsXRCXSDDmvK0BAIFAsS5Ue9j3j3KnjsdHkDJ+VjGH0sY5hUVfNTQ08FLpN5Bp
+	 w8R3sMKgOoyovBcT1jg6zUzraIvHvFsv0H6hfmrNKTMeA8BufimZwNmYwo2oO1PNhF
+	 KQQePFQbL70/SMSpA+E5qvX4a8MGEs8PMcdor/uLL8XOggYRcvYff7GftBLu2TiaGS
+	 FdAMK+qW5pj2Q==
+Message-ID: <66afc48d-7e47-4066-b4dd-78b39987f837@kernel.org>
+Date: Wed, 23 Dec 2026 09:36:56 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,125 +51,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217141511.3973653-1-usama.arif@linux.dev>
-In-Reply-To: <20261217141511.3973653-1-usama.arif@linux.dev>
-From: Nhat Pham <nphamcs@gmail.com>
-Date: Wed, 23 Dec 2026 15:36:23 +0700
-X-Gm-Features: Aa3M54o-_BFBRN_v5e89gnKY7odoLSRCWUbxPoSDgeYbTsY9Ck_X4YSFWIIPGTw
-Message-ID: <CAKEwX=M+czr9p_v9wmfiU8qpEJfTsNFx_N8-K=3e0QE0rPpp3Q@mail.gmail.com>
-Subject: Re: [PATCH v3] mm, swap: prefer nonfull clusters when zswap is enabled
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org, kasong@tencent.com, 
-	shikemeng@huaweicloud.com, baoquan.he@linux.dev, baohua@kernel.org, 
-	youngjun.park@lge.com, alex@ghiti.fr, hannes@cmpxchg.org, yosry@kernel.org, 
-	chengming.zhou@linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] dt-bindings: watchdog: add MT7629 TOPRGU resets
+To: Ryder Lee <ryder.lee@mediatek.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck
+ <linux@roeck-us.net>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, Sam Shih <sam.shih@mediatek.com>
+References: <cc09e1bfb22d9a78df97889ccced0fcb39903305.1798009238.git.ryder.lee@mediatek.com>
+ <b23e1be5668180e06eb9e769328f2e7a64c440ea.1798009238.git.ryder.lee@mediatek.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
+ cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
+ JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
+ gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
+ J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
+ NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
+ BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
+ vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
+ Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
+ TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
+ S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
+ FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
+ /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
+ s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
+ EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
+ rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
+ DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
+ IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
+ vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
+ oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
+ sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
+ vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
+ Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
+ BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
+ 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
+ f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
+ WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
+ XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
+ IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
+ YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
+ p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
+ GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
+ YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
+ vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
+ ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
+ QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
+ +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
+ wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
+ c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
+ K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
+ n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
+ qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
+In-Reply-To: <b23e1be5668180e06eb9e769328f2e7a64c440ea.1798009238.git.ryder.lee@mediatek.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 9:15=E2=80=AFPM Usama Arif <usama.arif@linux.dev> w=
-rote:
->
-> Commit 2ec6ad932675 ("mm, swap: only prefer nonfull clusters on
-> synchronous devices") made the allocator take free clusters before
-> nonfull ones on non-synchronous devices, so that the slots of a reclaim
-> batch are contiguous and their writes can be merged.
->
-> With zswap, swapout normally doesn't write to the device, so there is
-> nothing to merge. But slots still pin metadata: a cluster keeps its
-> swap and memcg tables until all of its slots are free, and the zswap
-> xarray needs a node for every 64-slot range with an entry. Preferring
-> free clusters spreads long-lived entries across the device, so the
-> metadata grows with the device size rather than with the amount of
-> swapped memory.
->
-> On a Meta production host with a 256G swapfile behind zswap, replaying
-> two hours of swap slot allocations and frees with free-first populates
-> more than twice as many clusters as nonfull-first, ~180M of extra
-> metadata, and it is still taking fresh clusters at the end. Left
-> running, it would populate the whole swapfile, for 640M of swap and
-> memcg tables alone.
->
-> Let's fill nonfull clusters first for folios that swapout is unlikely
-> to write to the device: zswap is enabled and either writeback is
-> disabled for the folio's cgroup, or the zswap pool isn't full, the zswap
-> shrinker is off, and memory.zswap.max isn't 0 for the cgroup or an
-> ancestor. Checking writeback alone would miss the host above, whose
-> workload has writeback enabled but writes nothing to the device. With
-> the shrinker on, most stored pages can end up written back to the slots
-> allocated at swapout, so keep free-first there. Everything else keeps
-> free-first too, including cgroups that swap to the device with
-> memory.zswap.max=3D0, and hibernation, which has no folio. Discard
-> devices keep spreading their writes. Pages that zswap rejects, or
-> writes back when a cgroup hits its memory.zswap.max limit, may merge
-> less well.
->
-> This is best effort: the current cluster is shared by all folios
-> swapped out on that CPU, or on the device for rotational disks, so the
-> check only decides where the next cluster comes from.
->
-> zswap's state and the cgroup settings can change at runtime, so
-> evaluate the policy once per allocation attempt. Otherwise, a change
-> between the two checks in cluster_alloc_swap_entry() could skip the
-> free list entirely.
->
-> Suggested-by: Nhat Pham <nphamcs@gmail.com>
-> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+On 23/12/2026 08:09, Ryder Lee wrote:
+> Add the software reset lines of the MT7629 TOPRGU (watchdog), including
+> the connsys (WiFi) and connsys MCU resets.
+> 
+> Currently mt7629 falls back to mt6589-wdt as its watchdog compatible,
+> which limits TOPRGU reset IDs to 0~11 (nr_resets = 12). 
+> 
+> Update the mtk-wdt binding to add a dedicated compatible for mt7629 and
+> add the IDs that can be used in device trees to identify subsystem resets.
+> 
+> Signed-off-by: Ryder Lee <ryder.lee@mediatek.com>
+> ---
+> changes since v2 - Updated mediatek,mtk-wdt.yaml and included patch 1/2
+> in this series to avoid confusion when reviewers evaluate them separately.
+> ---
+>  .../devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml   | 2 +-
+>  include/dt-bindings/reset/mt7629-resets.h                | 9 +++++++++
+>  2 files changed, 10 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml b/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
+> index f9b725592c27..4ca1c0b9dd5f 100644
+> --- a/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
+> +++ b/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
+> @@ -24,6 +24,7 @@ properties:
+>            - mediatek,mt6589-wdt
+>            - mediatek,mt6735-wdt
+>            - mediatek,mt6795-wdt
+> +          - mediatek,mt7629-wdt
+>            - mediatek,mt7986-wdt
+>            - mediatek,mt7988-wdt
+>            - mediatek,mt8167-wdt
+> @@ -40,7 +41,6 @@ properties:
+>                - mediatek,mt6797-wdt
+>                - mediatek,mt7622-wdt
+>                - mediatek,mt7623-wdt
+> -              - mediatek,mt7629-wdt
+>                - mediatek,mt8127-wdt
+>                - mediatek,mt8173-wdt
+>                - mediatek,mt8188-wdt
+> diff --git a/include/dt-bindings/reset/mt7629-resets.h b/include/dt-bindings/reset/mt7629-resets.h
+> index 6bb85734f68d..828919eee298 100644
+> --- a/include/dt-bindings/reset/mt7629-resets.h
+> +++ b/include/dt-bindings/reset/mt7629-resets.h
+> @@ -53,6 +53,15 @@
+>  #define MT7629_PCIE0_USER_RST			30
+>  #define MT7629_PCIE0_PIPE_RST			31
+>  
+> +/* TOPRGU resets */
+> +#define MT7629_TOPRGU_INFRA_SW_RST		0
+> +#define MT7629_TOPRGU_ETHDMA_SW_RST		1
 
-[...]
+NAK, how many times are you going to send it?
 
->
-> +/**
-> + * folio_swap_to_device_likely - check if a folio likely goes to the swa=
-p device
-> + * @folio: folio about to be swapped out
-> + *
-> + * This is a hint: zswap_store() can still store or reject the folio for
-> + * other reasons.
-> + *
-> + * Context: @folio must be locked. Does not sleep.
-> + * Return: true if zswap is disabled, or if writeback is enabled for the
-> + * folio's cgroup and the zswap pool is full, the zswap shrinker is enab=
-led,
-> + * or memory.zswap.max is 0 for the cgroup or an ancestor.
-> + */
-> +bool folio_swap_to_device_likely(const struct folio *folio)
-> +{
-> +       struct mem_cgroup *memcg;
-> +       bool ret;
-> +
-> +       if (!zswap_enabled)
-> +               return true;
 
-I don't feel too strongly about your proposed rearrangement of these
-predicates, as I feel the function's documentation makes the intention
-plenty clear. But either way LGTM, so feel free to add this tag in the
-next version:
-
-Reviewed-by: Nhat Pham <nphamcs@gmail.com>
-
-> +
-> +       rcu_read_lock();
-> +       memcg =3D folio_memcg(folio);
-> +       ret =3D (READ_ONCE(zswap_pool_reached_full) ||
-> +              READ_ONCE(zswap_shrinker_enabled) ||
-> +              !mem_cgroup_zswap_enabled(memcg)) &&
-
-The only thing I'm wondering is zswap_shrinker_enabled. Yes, I
-understand theoretically we're getting some batching benefits at
-writeback time if we do free-first for these zswap pages, but seems
-like we're just praying refaults will not punch holes...
-
-Anyway, seems rather minor. Vswap will fix this all :)
-
-> +             mem_cgroup_zswap_writeback_enabled(memcg);
-> +       rcu_read_unlock();
-> +       return ret;
-> +}
-> +
->  bool zswap_never_enabled(void)
->  {
->         return !static_branch_maybe(CONFIG_ZSWAP_DEFAULT_ON, &zswap_ever_=
-enabled);
-> --
-> 2.53.1-Meta
->
+Best regards,
+Krzysztof
