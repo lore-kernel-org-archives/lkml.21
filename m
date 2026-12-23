@@ -1,64 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798066472;
-	b=OB+3JzRkGpL5NMCSFOZvjFLAI4ElDs7ZssIuGoxCUyIa9su596E29i+lPeFcXM46OyXN
-	 MU1QPv+CUMVTmaOyE4TUMBrqNw7jIQetjG6QBHtC8sYmhl6tfqAVVznvV7qnMShk7nWAQ
-	 nkXl0r43YbxhIJmKnjfJeu1bsgaVLjmgKR/4TWJ640IATHd1eUrVcfH+h9zIAC113/QGu
-	 XlqUXXfPWhMSeDXSACs7r1f9kObL1gytqheio1cXOhh2Y1W4X1Yr5FDv6yPgJ3hBDRptM
-	 tr5DANOIHZgHMlgiNrJTa568wMAxNv4Nt/+AWeQoU+ZVtdzu8Zq3beGxbXXd83M2TfQ==
+	t=1798066518;
+	b=VcSnCDk5E3N4c4pCrah+ynsL3Dwp6Pd/162QDe3cLmTPUJ8FaJV8ugtq9DXtCDoSgof1
+	 5dOPD2YdrJDOZb48UoTiITCdkFQbDgIAHRWvDIEqRPW5pZhigdWh14FxP2AXppj/RLBDI
+	 5CwVRVwpJ4bnwIIhKOywfutG5JHyG2IF9otes05LHeHzod0TcL0GqOJOO9dwPwsyPKoSi
+	 vJZFlF4N2sAGRd9eIliAEgSRuTVR5+Ngwt0d5iuCgdWnfLbrhqoz7oTqlw1oRbtFxfcuI
+	 TwpvcYkPvfaW6TMYH/UfkgZoU8a4MjK8wqL2fLfFXvjmfcZzKCIQLcFBXuYQaamZU0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798066472;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=eyq3b8ZfL7Ds22Rw4pneIqgbx+4Ue48XV4LkMqFeLoc=;
-	b=o71Z+/0ijUODDIWMOEBO2QYrAHPh6Mqtl7dTY5yMU2YnlqFov8E00dm+Zu82FrcGfUYD
-	 Anx5QOxKp0P9BsjCfL1Sl8WjnE0zhzNA1WuhFsIn7lGVBrOF3ccrv+7uxNwfk2O+DazBA
-	 R/81UxdVfMu5M2kxQ+qsPka8LmY03TKTLKHDtgbxQLoamGZVbbBRbCuRFr1y2UaR/xdVb
-	 M5eLIjbYNOZx2Y0HKJZxzlxOgSEbmPTLzEPxedJOkGpw2kWc6aOTKzLPi4+auQL4A+F2N
-	 TTg2h7sm+PqqKMCWs2kSNH6wQzOiRRdUOV5boh6C40YgDsFVBMzqjBUqM2DcYft5uFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798066518;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mjKi34PvEQiu1T6S3oCiQBNJ/c3Zjoje6LvI/e8YYbM=;
+	b=vucBShgFq7SUncJiPtzudnfvRYu0Ii8CajTPAxNXnDvUDLqCtm+O61UrfWN+KNgbE7o9
+	 lpx6I9bee7vYNKxNTlyP0+bvhtS/fv59HUqmuy07Qq8zQu8bbbThFV66+HFrmRovMIzpm
+	 sdyAkMmki1E3Sy0Y0UzKXs3zjKbZlKgG/4/LsiVgyfW2es7cgbVWkQ0Tw2sOQxM5e85JJ
+	 mZdGyf4za4HxTFJaqHPas2KiM3bh5TWSNFw9T30gnJN9bXnQ2Okpq8Mibf0Sof0wg6Uki
+	 ZOF+HTL7fUkpq8CqhDd1f3fR6l484RX5q8QSlyumgJr5IQIKBgEHOoXRFltQAmPqi7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jG+wP55G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xh0xYkGY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61376606A337
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 22:54:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 644FE606A31A;
+	Wed, 23 Dec 2026 22:55:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jG+wP55G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B6FB1F000DB;
-	Wed, 23 Dec 2026 22:54:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xh0xYkGY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 150661F000D9;
+	Wed, 23 Dec 2026 22:55:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798066472;
-	bh=eyq3b8ZfL7Ds22Rw4pneIqgbx+4Ue48XV4LkMqFeLoc=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=jG+wP55GR1nVuOnRwVfcwLxRNJP+UloOOELu3FPVpXKdBMTYSRJc4NX0dbf4Lemff
-	 k4pw8Crj6vWYdxsY6Tn9H3hZNFya98CQhmfFW8xZQl48qvUuhydQ0d/n6jGH4bAQKP
-	 W7fwUwIhvU2swEDH98B7TkYUand5ep5jyP+Ag3A3RhlH28IVArgX8zd9nmcTUt8O0a
-	 B10FedSrShBe5z9PAwZkV/yjnwaYhgeWpiW5lpPvqmXyygrONbQ97MYTnYDfbPXPsA
-	 +/s7EljdrS30pmf9qW3WWTWYJfG73gWBykDKyRjzJ4ItdIHxH/ROLyFnoF37Ip/30B
-	 SWAluNqBRlC/w==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32C063808236;
-	Wed, 23 Dec 2026 22:54:32 +0000 (UTC)
-Subject: Re: [GIT PULL] bootconfig: Updates for v7.5
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <undine-1797955025430876479-ff018fdfc7e2f352@undined.local>
-References: <undine-1797955025430876479-ff018fdfc7e2f352@undined.local>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <undine-1797955025430876479-ff018fdfc7e2f352@undined.local>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace.git bootconfig-v7.5
-X-PR-Tracked-Commit-Id: 91865e81e5b79643549160e529078aed181b2ddd
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: e6b0eb46651d498776aabd3d00e438187db6f289
-Message-Id: <179806647065.2017617.4290089562824422934.pr-tracker-bot@kernel.org>
-Date: Wed, 23 Dec 2026 22:54:30 +0000
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>, Thorsten Blum <blum@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-kernel@vger.kernel.org
+	s=k20260515; t=1798066518;
+	bh=mjKi34PvEQiu1T6S3oCiQBNJ/c3Zjoje6LvI/e8YYbM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Xh0xYkGYXmBmE/+1q/i4sdXwT6V2TDxjnVj+82rE7EU0rjB6FFkNdcSK1IdvpG7E0
+	 MugCeXBBF+ydwNd5X2JdzWhp+tfrVmPti9IadajND3NmxH0Z5AHgUapJwOrmtUy+C4
+	 4jSZMZ8kW7Lu121wP8d1xhaT8hXPIcC88aOIzONkubKTuZhG6KX8L24V3IlCZTqqxZ
+	 lomcsU+hxT0a2wCl6OXjCyJ4i78rQIajF0Vh6XqzmuTaHn5kKHGeOztoABvflLIZhb
+	 Ss1ciVnl28MiricFJpbTwWBgIT0v/bprxkc9GjyqM/fcwvZOSq2SBhjJsk4AeWuOp+
+	 SFvMyrGRt4ImA==
+Date: Wed, 23 Dec 2026 12:55:17 -1000
+Message-ID: <22a54279ba705e0b247d864a25e7ca5f@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Changwoo Min <changwoo@igalia.com>
+Cc: void@manifault.com, arighi@nvidia.com, david.dai@linux.dev, Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v7] sched_ext: scx_qmap: Cache task_ctx in p->scx.bpf_priv
+In-Reply-To: <20261223130259.311038-1-changwoo@igalia.com>
+References: <e82a9c7e76c6b9a004b4fe8d0773c7e1@kernel.org> <20261223130259.311038-1-changwoo@igalia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +56,38 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-The pull request you sent on Wed, 23 Dec 2026 00:57:05 +0900:
+Hello, Changwoo.
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace.git bootconfig-v7.5
+On Wed, Dec 23, 2026 at 10:02:59PM +0900, Changwoo Min wrote:
+> + * qmap_exit_task(). The field holds the value of the sched owning @p, and the
+> + * ops called for @p run only while this sched owns it. Where qmap can see the
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/e6b0eb46651d498776aabd3d00e438187db6f289
+This doesn't hold for @prev in qmap_dispatch(), which is what Sashiko
+reported. scx_bpf_dsq_move_to_local() and scan_shared_dsq() can drop the rq
+lock and @prev can move to another sched before the prev: label is reached.
+lookup_task_ctx(prev) then returns that sched's value and core_sched_seq is
+stored through it. It reproduces here with a root and a sub qmap and tasks
+moving between the two, but only rarely and with the window widened.
 
-Thank you!
+I'm worried that this is too easy to get wrong, and too subtle and difficult
+to reproduce to debug easily. I don't want to push it onto each scheduler
+implementation either. Would it make sense to have the kernel also keep the
+owning sched's id and a sequence count next to bpf_priv, updated whenever
+the owner changes, and have scx_bpf_task_priv() do the safe thing? It can
+read the sequence, the value, the owner id and the sequence again, and
+return 0 unless the sequence is stable and the id is the caller's, caching
+its own sched id on first use. A scheduler which knows better is still free
+to read the field directly.
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+The reads would need to be acquire loads for the weakly ordered archs. An
+acquire load of a task field written in inline asm loads fine here from the
+ops' task arguments and from a DSQ iterator's task.
+
+Thanks.
+
+--
+tejun
