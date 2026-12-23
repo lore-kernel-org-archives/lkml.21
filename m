@@ -1,59 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.203.77.234
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798029529;
-	b=StXwIZ/rEbreyAkWA9Rv5gFuOD0ft+NfScpFT13ka0XFnDxRKFt3oXpTrbbAWa+W+60n
-	 tvGVYcdSQdDg9gOiT4qcLonS+yUJR5zyeh1Ih64FzqTl9P1N6nTgeydKk8ue209V2r+5/
-	 TW/5/HevrNuF96VsTS3F/+r9JSMc0C0xrLlyuSvPfikSb0LR41g+R68+I3lhHeKSTAjGW
-	 LECaGiS9FiS9OQDledxwkud+fb9CRitoypYhF8bkTmBd498zfoqYaCs288aI1QTWw7IXH
-	 /cKegFNt1LNMNgJbirYfA/WvU/fC/9WE+49vBNJOwcga9xdmTimaXIWAqcaoR7vqSKg==
+	b=1jJ8J2BJZr2V36NdkaV8UpXSIsj1KP5dWm9h8IsKiwqyb7ytcfwQuuRSE6fb/wbQ32Xb
+	 ceE1x7mp900FOwx2pwxupoLZzSOezmz4+IBlCwzvkXuUVrfpOoaDysegUlR5JE5BnLpUX
+	 xZRSqrdMN9++e7mh/RnZeLsqZKwUNl2oHMvcR2u9msmlA/+ttJxDIwSe5m39aAaOy7iId
+	 R/z3hDe5YGlUPn2W9P9L2SkowSHJrprN7cI2OGNh6nkAohxXovGIIsLyHqvUOYEU+t7ZG
+	 MA5/GYmPfKZItMAuq0jZj+XjTMJaFQrcbhxF+giPbXFuqb5cl5m4CwxI5oMjEhGdsyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798029529;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=HtjvtKwhqhpBLshjOHXnwPRgZJW2KVdmC/ir02ktai0=;
-	b=XEtRnwHNF+6zILui11ZgRtg5jZ/A10h6o2WQMN+glbYDBVvRHBwZpjuLu4Lm3LV/LgSe
-	 kafv/jWRapyV2q2GbV1yF34/+A3G8nNoP2BUC8Svv6sIfoj0NYpF/zmbKYZWkHr3/D9NN
-	 u6d5N3isfw0ATTaoPo6Y002vm2lZSDXBbYix1p+R91cQzpiI8kDUOzaybfEPndt1IrfKa
-	 vAUn9DO+LHNbydxz+VQrMz9JmkctzsO3oDb7IuOt1LByzqhC1rNp1bWvsgYCpTC8/Mwzg
-	 fFCHB47zmPzdCZU2yp3u3EwRNhIzSwQ55J7n+bDiaEs/ZFZULk6CbOpvYA1iZjdTptw==
+	h=DMARC-Filter:From:DKIM-Signature:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key;
+	bh=9MBi2AditY1k/SwCdKZ2NIZyNzW/Rriu9Tz95xAWjAQ=;
+	b=vrO7ZAxh+ZpTmH/RSfZytpIMFWMP2uZkPG2n8LMPxWFMchla5P+onvBOD+zEQqTSrokm
+	 xYcKR6IJejef8H29iI0sqb9mIv1NfiGx/wSjxB98opug200jDgoF2WhwmOO8Wbz4Pv/Kx
+	 K2FhMW9h4ocxSmje5SrofW2e2KcGGni19yHmoVqrJoySVQFqZa0bBXIKlez++RiLdDI9c
+	 8zwXs+a4oF6lEHjRm8I3kLjkw5f6XexBpL87FQ850eInkCpz+QS3QVVyaje7jHhlzj/mz
+	 gtWbgbLokuttLg39XlbTuLwMsAODGWQOLf6axclmjClMFZKSSwqsk+MU+Wzf+lSK0nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=U3Rp+gah;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dmarc=pass header.from=fris.de;
+	spf=pass smtp.mailfrom=fris.de;
+	dkim=pass header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=bHxSWiNQ;
+	arc=none smtp.remote-ip=116.203.77.234
+Received: from mail.fris.de (mail.fris.de [116.203.77.234])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4AE5606A6AF;
-	Wed, 23 Dec 2026 12:38:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4AE5606A6AF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 186A9606A68D;
+	Wed, 23 Dec 2026 12:38:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 186A9606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=U3Rp+gah
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798029527;
-	bh=KUJCOXLcxQzwkfGgLhWznkWqvOvk07GV7vjlzMY2EVc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=U3Rp+gahuzwD/8JmZlqDnZTe0AFP0NHLYPlXuvETa513fNyUFZbAhTV78jB/Jzqgb
-	 foFoTRHHvaATV/QQYysu1siGVmRb3esTXRW30zPItloOg/hGdHyG1Rwm8IIplxv+X2
-	 HB4fHo3H0XwzY9ljh/O7Qe5VKUJeJaVZdbmLTNXu/ul2dBhnx27iphMQlF0w0RsPC6
-	 DdMr3oLupG3wy7vg+dDDrb2vumNEYwaWAhgAOK4iRNekK+4Nw2cyy/lb12rKS+ldNX
-	 2jYtTpJIsgZ76Lia3QmVtVjwpLt0tX8yO+D6Zz5DXexWl7RUWNgTMnaIy9onWJB5my
-	 yXIKxn6aDbWPA==
-Received: from localhost (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3D19117E1540;
-	Wed, 23 Dec 2026 13:38:47 +0100 (CET)
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:35 +0200
-Subject: [PATCH 07/27] drm/connector: hdmi: Add custom hook to filter FRL
- rates
+	dkim=pass (2048-bit key, unprotected) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=bHxSWiNQ
+From: Frieder Schrempf <frieder@fris.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fris.de; s=mail;
+	t=1798029520;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=9MBi2AditY1k/SwCdKZ2NIZyNzW/Rriu9Tz95xAWjAQ=;
+	b=bHxSWiNQip3NQZLK77kOh05QDUrIw029Ez1sD8zVrKhGCBci3rHlzbNqRpiHZ6TXe7bx0B
+	+RC8fJ5gFn7HVabESByQ1bACqzSJS+xdi3u2WqFzlGYUFRLMQDPqnQDen9xbB3jSLomSn8
+	1sHcw1e+vXSyvWkeG0zeXth9BcxzUONJYEX0aECWadlbzLpNRlKgABAzwNKu/XfTCQ+9RX
+	0FCS71P5uoLY3XBEZGrCUmvHkacnqhDOOOIP7+80Z1hC2D6Duoxae3Xu00A1jD53Vx/EeN
+	sLOjB55Vm+jZeEg1tnJn0i9fk5W1UmjHl+hdEYlcsp+7+CROE+HMxUezTSrIcw==
+Date: Wed, 23 Dec 2026 13:38:07 +0100
+Subject: [PATCH v6] firmware: dmi: Add support for reading the SMBIOS3
+ entry point from DT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,150 +59,183 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-hdmi21-frl-v1-7-ec4c74878c2e@collabora.com>
-References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
-In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
-To: Helge Deller <deller@gmx.de>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>
-Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
-X-Mailer: b4 0.15.2
+Message-Id: <20261223-dmi-smbios-from-dt-v6-1-3c2a2cbee1de@kontron.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrDtQRxOoV5EujJm0U4iRjEpBv
+ HujXb7F/zsoZ2GFrtoh8yYqaSqwtwrG9zC9GMUXA93J1kQN+iio0UlSDDlF9AtaQ0NTB9Oah4M
+ SzpmDfK9p//xbV/fhcTlPcBw/ngpQjnYAAAA=
+X-Change-ID: 20261223-dmi-smbios-from-dt-652a31f5459b
+To: Jean Delvare <jdelvare@suse.com>
+Cc: Adriana Nicolae <adriana@arista.com>, Ard Biesheuvel <ardb@kernel.org>, 
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+ Rob Herring <robh@kernel.org>, linux-efi@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Frieder Schrempf <frieder.schrempf@kontron.com>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5465;
+ i=frieder.schrempf@kontron.com; h=from:subject:message-id;
+ bh=VAZo08KQkIvwHUDQ3LQo0bxNsyJYiYBh0r5uJMf7Wms=;
+ b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVv7wInK8994l5+Svr3Soe+f17eV+v+yVs66cFFUvVj7w
+ slVHC4+HaUsDGJcDLJiiixS/Bavbc1ifeSPVUfBzGFlAhnCwMUpABMpcmJk+HHIdvJvfpteUafv
+ OR3/AzibLfqO3OfMzjji9nhOmN//OkaGB2/PX6hStZPceei58QH7k+ylrHNtcn6qry1b41F9bmI
+ tCwA=
+X-Developer-Key: i=frieder.schrempf@kontron.com; a=openpgp;
+ fpr=1A0F38EB3D365D4C1FC67B5A69761B25107C8216
 
-Similarly to .tmds_char_rate_valid(), add an optional .frl_rate_valid()
-hook to struct drm_connector_hdmi_funcs, allowing drivers to apply
-additional constraints on top of the FRL rate range jointly supported by
-the source and the sink for a given mode, e.g. when a bridge or encoder
-only supports a subset of those rates due to hardware limitations.
+From: Adriana Nicolae <adriana@arista.com>
 
-The hook may also provide a preferred rate, instead of always defaulting
-to the maximum one.  The core ignores the preference if it doesn't match
-a valid FRL configuration, otherwise it gets clamped to the offered
-range.
+On non-EFI systems booted with a device tree, the kernel has no way to
+find the SMBIOS tables. The SMBIOS reference specification only defines
+discovery through the EFI configuration table on non-x86 systems.
 
-Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+The "smbios3-entrypoint" property of the /chosen node (dt-schema
+chosen.yaml) carries the physical address of the SMBIOS3 entry point
+structure. U-Boot sets it when it generates SMBIOS tables, so the
+tables are also available to kernels booted without EFI.
+
+When not booted via EFI, read the entry point address from that
+property and parse the tables from there. EFI configuration tables
+keep taking precedence, and the legacy memory scan fallback still runs
+if the property is absent or does not point to a valid entry point.
+
+Signed-off-by: Adriana Nicolae <adriana@arista.com>
+Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.com>
 ---
- drivers/gpu/drm/display/drm_hdmi_state_helper.c | 35 ++++++++++++++++++-------
- include/drm/drm_connector.h                     | 29 ++++++++++++++++++++
- 2 files changed, 55 insertions(+), 9 deletions(-)
+This is a resend of Adriana's series [1], which got reviews from Ard and
+Ilias up to v4 but was never applied. The DT property it relies on has
+since been added to dt-schema (chosen.yaml, "smbios3-entrypoint") [2],
+and U-Boot already sets it when booting without EFI. We need this on
+Kontron boards that boot Linux with booti/bootm.
 
-diff --git a/drivers/gpu/drm/display/drm_hdmi_state_helper.c b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
-index 19b174fd4b5a..1074e1147ede 100644
---- a/drivers/gpu/drm/display/drm_hdmi_state_helper.c
-+++ b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
-@@ -559,6 +559,7 @@ hdmi_clock_valid(const struct drm_connector *connector,
- 	const struct drm_display_info *info = &connector->display_info;
- 	const struct drm_connector_hdmi *hdmi = &connector->hdmi;
- 	const struct drm_connector_hdmi_funcs *funcs = hdmi->funcs;
-+	enum drm_mode_status status;
- 	int ret;
- 
- 	if (clock > HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ ||
-@@ -566,7 +567,8 @@ hdmi_clock_valid(const struct drm_connector *connector,
- 	    (info->max_tmds_clock && clock > info->max_tmds_clock * 1000)) {
- 		unsigned int src_gbps = hdmi->max_frl_rate_per_lane * hdmi->max_frl_lanes;
- 		unsigned int sink_gbps = info->hdmi.max_frl_rate_per_lane * info->hdmi.max_lanes;
--		unsigned int min_frl_gbps, max_frl_gbps;
-+		unsigned int min_frl_gbps, max_frl_gbps, pref_frl_gbps = 0;
-+		u8 rate_per_lane, lanes;
- 
- 		if (!drm_connector_hdmi_frl_supported(connector) ||
- 		    !hdmi_is_valid_frl_config(info->hdmi.max_frl_rate_per_lane,
-@@ -578,21 +580,36 @@ hdmi_clock_valid(const struct drm_connector *connector,
- 		if (ret)
- 			return MODE_CLOCK_HIGH;
- 
-+		if (funcs && funcs->frl_rate_valid) {
-+			status = funcs->frl_rate_valid(connector, mode, min_frl_gbps,
-+						       max_frl_gbps, &pref_frl_gbps);
-+			if (status != MODE_OK)
-+				return status;
-+		}
-+
-+		if (!frl_gbps_out)
-+			return MODE_OK;
-+
-+		if (pref_frl_gbps &&
-+		    hdmi_frl_config_from_bandwidth(pref_frl_gbps, &rate_per_lane, &lanes))
-+			pref_frl_gbps = 0;
-+
- 		/*
--		 * Use the highest FRL bandwidth allowed by both source and sink,
--		 * as the minimum one above is only an estimate that doesn't
--		 * account for the FRL link layer overhead beyond the 16b/18b
--		 * encoding.
-+		 * Unless the driver has a preference, use the highest FRL
-+		 * bandwidth allowed by both source and sink, as the minimum one
-+		 * above is only an estimate that doesn't account for the FRL
-+		 * link layer overhead beyond the 16b/18b encoding. A preferred
-+		 * rate is clamped to the offered range, as anything below
-+		 * cannot carry the mode, while anything above exceeds the
-+		 * source or sink capabilities.
- 		 */
--		if (frl_gbps_out)
--			*frl_gbps_out = max_frl_gbps;
-+		*frl_gbps_out = clamp(min_not_zero(pref_frl_gbps, max_frl_gbps),
-+				      min_frl_gbps, max_frl_gbps);
- 
- 		return MODE_OK;
- 	}
- 
- 	if (funcs && funcs->tmds_char_rate_valid) {
--		enum drm_mode_status status;
--
- 		status = funcs->tmds_char_rate_valid(connector, mode, clock);
- 		if (status != MODE_OK)
- 			return status;
-diff --git a/include/drm/drm_connector.h b/include/drm/drm_connector.h
-index c9f0dda2fdb2..1b83f3c87989 100644
---- a/include/drm/drm_connector.h
-+++ b/include/drm/drm_connector.h
-@@ -1582,6 +1582,35 @@ struct drm_connector_hdmi_funcs {
- 				const struct drm_display_mode *mode,
- 				unsigned long long tmds_rate);
- 
-+	/**
-+	 * @frl_rate_valid:
-+	 *
-+	 * This callback is invoked at mode validation and atomic_check time
-+	 * to let the driver apply additional constraints on top of the FRL
-+	 * rate range already deemed valid for @mode by the source and the
-+	 * sink.
-+	 *
-+	 * @min_frl_gbps and @max_frl_gbps give the inclusive range of
-+	 * supported FRL rates, in Gbps.  The driver may optionally write a
-+	 * preferred rate into @pref_frl_gbps, which is 0 on entry; if left
-+	 * untouched, the core defaults to @max_frl_gbps.  A preferred rate not
-+	 * matching a valid FRL configuration (rate per lane x lane count) is
-+	 * ignored, otherwise it gets clamped by the core to the offered range.
-+	 *
-+	 * The @frl_rate_valid callback is optional.
-+	 *
-+	 * Returns:
-+	 *
-+	 * Either &drm_mode_status.MODE_OK or one of the failure reasons
-+	 * in &enum drm_mode_status.
-+	 */
-+	enum drm_mode_status
-+	(*frl_rate_valid)(const struct drm_connector *connector,
-+			  const struct drm_display_mode *mode,
-+			  unsigned int min_frl_gbps,
-+			  unsigned int max_frl_gbps,
-+			  unsigned int *pref_frl_gbps);
-+
- 	/**
- 	 * @read_edid:
- 	 *
+I dropped the Reviewed-by tags from v4, because the property parsing
+changed in this version.
 
--- 
-2.56.0
+Changes in v6:
+  - Accept the property as one or two cells, matching its "address"
+    type in the dt-schema binding (U-Boot writes two cells).
+  - Use of_chosen instead of looking up /chosen.
+  - Fix the comment at the call site: the DT is only consulted when not
+    booted via EFI, not when the EFI lookup fails.
+  - Fix kernel-doc and checkpatch warnings.
+  - Change the subject prefix to "firmware: dmi:" and reword the commit
+    message.
+  - Drop the Reviewed-by tags (see above).
+
+Changes in v5:
+  - Removed linux,smbios3-entrypoint.yaml file and the first patch.
+  - Renamed property to "smbios3-entrypoint".
+
+Changes in v4:
+  - Renamed linux,smbios3-table.yaml file, removed mention of ARM/ARM64
+    (Patch 1/2).
+  - Drop the second definition of dmi_scan_from_dt() and fold checking
+    for CONFIG_OF (Patch 2/2).
+  - Drop unnecessary goto on the success case (Patch 2/2).
+  - Replace magic number for entrypoint size with SMBIOS3_ENTRY_POINT_SIZE
+    definition (Patch 2/2).
+
+Changes in v3:
+  - Removed linux,smbios-table property, only keep the SMBIOSv3 property
+    (Patch 1/2).
+  - Search DT for linux,smbios3-table only, removed the code searching
+    for the previous property (Patch 2/2).
+
+Changes in v2:
+  - Add missing Device Tree binding documentation (Patch 1/2).
+  - Split the original patch into a 2-part series (binding + driver).
+  - (No functional changes to the driver code in patch 2/2).
+
+[1] https://lore.kernel.org/all/20251031115917.713105-1-adriana@arista.com/
+[2] https://github.com/devicetree-org/dt-schema/pull/177
+---
+ drivers/firmware/dmi_scan.c | 49 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+
+diff --git a/drivers/firmware/dmi_scan.c b/drivers/firmware/dmi_scan.c
+index a3f7dabd49554..7341f56a1b55e 100644
+--- a/drivers/firmware/dmi_scan.c
++++ b/drivers/firmware/dmi_scan.c
+@@ -11,6 +11,7 @@
+ #include <linux/efi.h>
+ #include <linux/memblock.h>
+ #include <linux/random.h>
++#include <linux/of.h>
+ #include <asm/dmi.h>
+ #include <linux/unaligned.h>
+ 
+@@ -18,6 +19,8 @@
+ #define SMBIOS_ENTRY_POINT_SCAN_START 0xF0000
+ #endif
+ 
++#define SMBIOS3_ENTRY_POINT_SIZE 32
++
+ struct kobject *dmi_kobj;
+ EXPORT_SYMBOL_GPL(dmi_kobj);
+ 
+@@ -674,6 +677,45 @@ static int __init dmi_smbios3_present(const u8 *buf)
+ 	return 1;
+ }
+ 
++/**
++ * dmi_scan_from_dt - Find the SMBIOS3 entry point via the device tree
++ *
++ * Non-EFI bootloaders can pass the physical address of the SMBIOS3 entry
++ * point structure in the "smbios3-entrypoint" property of the /chosen node.
++ * The property is encoded as one or two cells.
++ *
++ * Return: true if a valid SMBIOS3 entry point was found, false otherwise.
++ */
++static bool __init dmi_scan_from_dt(void)
++{
++	char buf[SMBIOS3_ENTRY_POINT_SIZE];
++	const void *prop;
++	void __iomem *p;
++	u64 addr;
++	int len;
++
++	if (!IS_ENABLED(CONFIG_OF) || !of_chosen)
++		return false;
++
++	prop = of_get_property(of_chosen, "smbios3-entrypoint", &len);
++	if (!prop || (len != sizeof(u32) && len != sizeof(u64)))
++		return false;
++
++	if (len == sizeof(u64))
++		addr = get_unaligned_be64(prop);
++	else
++		addr = get_unaligned_be32(prop);
++
++	p = dmi_early_remap(addr, SMBIOS3_ENTRY_POINT_SIZE);
++	if (!p)
++		return false;
++
++	memcpy_fromio(buf, p, sizeof(buf));
++	dmi_early_unmap(p, SMBIOS3_ENTRY_POINT_SIZE);
++
++	return !dmi_smbios3_present(buf);
++}
++
+ static void __init dmi_scan_machine(void)
+ {
+ 	char __iomem *p, *q;
+@@ -722,6 +764,13 @@ static void __init dmi_scan_machine(void)
+ 			dmi_available = 1;
+ 			return;
+ 		}
++	} else if (dmi_scan_from_dt()) {
++		/*
++		 * Not booted via EFI: the bootloader may have passed the
++		 * SMBIOS3 entry point in the device tree.
++		 */
++		dmi_available = 1;
++		return;
+ 	} else if (IS_ENABLED(CONFIG_DMI_SCAN_MACHINE_NON_EFI_FALLBACK)) {
+ 		p = dmi_early_remap(SMBIOS_ENTRY_POINT_SCAN_START, 0x10000);
+ 		if (p == NULL)
+
+---
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+change-id: 20261223-dmi-smbios-from-dt-652a31f5459b
+
+Best regards,
+--  
+Frieder Schrempf <frieder.schrempf@kontron.com>
 
