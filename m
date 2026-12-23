@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797991829;
-	b=rgnVi78JUImdPhwgfzEdFAgmImus3T45MvbXMlQr2iiTc+9jm306C1Ulkkwju1GTfGyf
-	 iVWXTuHSvr9TsoX7V7ObgFrEiJJ9VBj2DWSZPnJqsHEzEoxRjgmTQu6953gtlyoj2mCd7
-	 5Qc+UIk37u2jkQkba4r61o3vkPP3Qtfv2OZBVW8G/D86AqcjrYELngQ5Uxg8+r+Ha9GEr
-	 DPqk0fQs4ti1YSnboZkBT561i7bogQ42RNydZWoFwj9Y5nObBqAmdBR9qcvz1PBm5GVm3
-	 hsCJTH0/7M1utB3vQLlWOD+HPYAGGYqXf2TiB7J6MZw3nQyBAi6Cr1/szd422otuJKQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991829;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GXjJWBY9wTunV3xOxxeLWIqekPzEHY+v7b0v5mje+fQ=;
-	b=YOk12rVSfBdhoSfgodqe6mF4rPTJeT//JEm8LSo0fEJlVDEj4RTqTs/fSnIAcN4TlyZk
-	 d0bvdXVljJbJJWXKIKbiJQtywltF/J82QMbzSuGXH/M79Hmb+5j5Hvcpbc2diNimoX1W5
-	 epvrrfio5+Y9Frfvf04opS0v1nL0g0IfpDfXq7uy612cFuxgRsGvMjf/0LfsSwq26DlbN
-	 6CMGsxZVtRNS/fqNaOX3cnmH5SlWpEHB95UwqJi427QQUHwQNnG07v+vn8YjUuj0E7gWl
-	 AyWyhJbLMAk4Ad35JAOFSMEyozFH3cb20P8vEMHnPIXG/HRAxQTDWSgHkG6S91oDIRg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aDTE06lH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797992073;
+	b=ALEuTMoJSo+1RyWtGvodpv2fEZxwpKmw49bl8IG2Ja+Lu91+Hx7+VJ/ptOQaHRgvlfDA
+	 7pLIh1rL4e2ovIZbVA9PFvnncKmEmDNb+uuCPycJl+1ClKBiM0F6tHfe4XTju/WW1SFRF
+	 hOU4KUP7Hbn55bruZtRmr9qp5kGm+w7M+VS7HD5fBn2ZyBB2k8f8wiUH20O7yChyWAGj0
+	 pmVATiRPLwSDDrTxxzDoY/1z9YzEGDQgJoABUFfZwTPhYCayxVWIpmbtRH7nG/Y+kV65N
+	 LQYFEDw+P/9LgNQF1e/eIk8ZmdsZWEbykg/gc4qwSCsc2jHEzaaWqRUuY3ZMsoTC4/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797992073;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=NdAtm2DYmVPB09A21T6nWsPNkpaBTLk8J16wqZtt3GE=;
+	b=AxZintrICLzElSB6lySk+sPnKylgphQgx4XzsYQeayhi+rXGYWBK6MU1Y5eL/XYx+0fA
+	 Rlw5fKVZAgPDLVUAkqL8m/WXNe1JQw+kWuDfc9jousEe2DfPfKK4uqW0s6axYZe2BjRhi
+	 jIhC9Asxk5/TyOzbJXF8MPkl+RkbclfPUlAOBhdRuuOHUjtAhZP67iHmXs+LuI7ykrpmz
+	 l0aG2Lp11nM8Z/1gaDGVIQxEDamdj51M8lvrAZQcop+8bBBq63kKDkwX7Bnjkh6j+oAGo
+	 Qf5VcYKsp81z1lCo8ZXCKobA5ffuCE4olmDRhoSAwpjjCndcs9pmAKgwb2eZXOEB6Pg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ivPIEaEo;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11902606A68D;
-	Wed, 23 Dec 2026 02:10:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E48606A31A;
+	Wed, 23 Dec 2026 02:14:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95E48606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aDTE06lH
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797991828;
-	b=fGO3KhDvEKlHMOyBaO4oKHySgm9LqEIOXn0QbHi12eWb+PAs7oaoOwL1F7tMPg8YD/oQ
-	 zsIzZn+laGRlC84PaEgDFIIuFIdIN2sf5gj8dwNt/txiLQ/WC1/SIclUjBKrfOdWCQWi0
-	 dx57rSZp8h05iibDA6EqPgFTRwRvG+45zn/vL/retg3Vf7hhvWhaG3z/6h0O8K+0ptFna
-	 O/rOqkCkDMDMHZxB2Prk6XnoXtoeLLMX+1Pvu2EJG/SBtmDCb8gqTkpJAIrsR+2T1zjg1
-	 hKwvMf24GsqTuKpZsMeZ5H1Um6hrP+MgRULVEI9+a/iP+AqPfCH6Db+JYn0hYnxNNhg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797991828;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GXjJWBY9wTunV3xOxxeLWIqekPzEHY+v7b0v5mje+fQ=;
-	b=Xx7ek/XtjVa3G4tG9QLqHlKXxNzY130lnkutD3yLMAbQwqFSKsAa25cOV3gyCGfnvrJW
-	 piBKrKue6RwX9C29W2NEx5jTlBb3M8fxbS0bvvRZ/loXxNpDOIoY8A4VqQxt8SmDGa/ze
-	 dY8FRaOlxn6nSuCsGlLWtORKK/d5AxNY5uM/1iGO9cBikMOsiVN5uWmVSkAZQDPRVbkH+
-	 Uh/YUbvtEuEjM25Oxe7yqtIHvAaPuYMOGtv9av2Jt1A92rgPPbdC+aYJ+cw8YlnTGtl24
-	 5TpuC+ffr70tiwhUDIlUQZaFDhCLtJ0naAOlaxL4YnW8xokU6AwQwoDNU8Kme81ZgFA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ivPIEaEo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797992070;
+	bh=uwwFF0uPHlFVxKD94CegIB2Fv4yM4+s1H3BcEbYdQqc=;
+	h=From:Subject:Date:To:Cc:From;
+	b=ivPIEaEoMH4uSOiNVkvayzb7A+jknEgIamM95NhWPusuyD98n7U6qiZqWc6u1uDpL
+	 OrXnaBc068IsApizotlNCe25bdBKCSqJ+ywkzxxpBSH4x1W0ltkyq6DzFAlJpJe4gX
+	 qaxrFUr4BpZ/obX9ISxkCsButODt5EphngJpiwLZqT/Bj7pF1MuoDQebQ03zUucHZr
+	 Hm4toE9dq8Qg3RcYxZStBoCUo4UeuEoGxo5MTu3x7o3KGFERa7voCK5xaL8eyaq5ec
+	 w/vgzspJDr1rjsgvfE6v8NZqc0JZs45QSyG6FhDwLaT+wl/mgTsXt4D21arpnD+l9j
+	 j1oQ9etHbXPyw==
+Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 374F01F000DA;
-	Wed, 23 Dec 2026 02:10:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797991828;
-	bh=GXjJWBY9wTunV3xOxxeLWIqekPzEHY+v7b0v5mje+fQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=aDTE06lH/NnLHkUbalyCGoZQ7wOD+n32d8RsDA7fMaFtJdDPseCT7s7Xk2Qy140hR
-	 yQj1SjhESgn3D6bbcaStIb+4xRtVsLGReJHFazeG0i2ST6n6uuJjTEqZCHSrwg00vs
-	 S+1UU7LuS7iY6jyPdssvXIavXVNge/NTw30Ka6pooNFiGdWttBy58vNfN8ICbj/Qjg
-	 3wMjTNY1G+Dc0Z6Uog0yl1U0PBvC7am8lTz/kg0inj4Wv90lKc/qsI2o8zOJsdqDVJ
-	 Rjh4w0tL83AYssmV95wzrqN+/XvnvAR4rjgay9AegeWTCGc+/+02HLQfdPacy36ygl
-	 BSMFXjDe3EXLA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BD11E56CCA;
-	Wed, 23 Dec 2026 02:10:27 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 20:10:28 -0600
-Subject: [PATCH ath-next v2] wifi: ath10k: don't arm the scan timeout for a
- scan that did not start
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 586FC17E0E33;
+	Wed, 23 Dec 2026 03:14:30 +0100 (CET)
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Subject: [PATCH v5 0/5] drm: HDMI connector API cleanup and HDMI 2.0 test
+ coverage
+Date: Wed, 23 Dec 2026 04:14:13 +0200
+Message-Id: <20261223-drm-conn-hdmi-cleanup-v5-0-542723c217b7@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,93 +65,162 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-b4-ath10k-scan-timeout-v2-1-fd2b443d0d0a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAJMtK2sC/yWM0Q6CMAwAf4X02Sas4jT+iuFhjCLVOMxaDAnh3
- 5n6eLncraCchRWu1QqZP6IypQJ0qCCOId0ZpS8MVJN35C7YNRhsdPUTNYaEJi+eZkN/jiGcaOj
- p6KHE78yDLL/xDUqAiReD9m907h4c7fuFbdsBAMboDIQAAAA=
-X-Change-ID: 20261218-b4-ath10k-scan-timeout-67caa52fd236
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath10k@lists.infradead.org, 
- linux-kernel@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797991827; l=2616;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=C933H77nUJfSnya/HLjJ4RAKdA/W0tS9Ms9HGB+CDeM=;
- b=z13zVsro7yxNBGS9Jg5SHXc0ImStK+UZSkIFjPgTJcK05shgT7vdt+ohlOb01ax4V37gogn6o
- qVhmHcBu5fMDdmBlF2loVH5nf5Cczx8NLsSOM1fl7mQbdQk2Km0CTSL
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43R207DMAwA0F+p8kwg196e+A/EQy4eDWrakbTV0
+ LR/x22FhtAmeLFiyTm27DPJkAJk0hZnkmAJOYwDJvqhIK4zwxvQ4DEngomSc66oT5G6cRho52O
+ grgczzEfqG98oV3PvwBL8e0xwCKfNfXnd8zzbd3DTiq0VXcjTmD63xgtf6/7qsXDKqGBQGymNE
+ HX57Ma+N3ZM5tGNkax9FnGVMNyTBErWVF4KrRkYdUuSPyRe3ZMkShJqWXshJLfilqT+JSmUVNU
+ o7eWhtBX/LV32NSb4mPFK077b65HaYl8fU7ubnXcYkomWbqeglWZaaSNkyWSLK0fPmgw4S4xha
+ ot1rhiye/p+0AFOEza+fAE545h2JgIAAA==
+X-Change-ID: 20261114-drm-conn-hdmi-cleanup-d9d94c81dceb
+To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>
+Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+This is the remaining part of "[PATCH v11 00/74] Add HDMI 2.0 support to
+DW HDMI QP TX" [1], to clean up the DRM HDMI connector infrastructure
+and extend the KUnit coverage of the HDMI connector, bridge and
+probe-helper code.
 
-When ath10k_start_scan() fails, ath10k_hw_scan() sets the scan state
-back to idle and returns the error to mac80211, but first still queues
-ar->scan.timeout. The timeout then stays pending for the full scan time
-(20 s by default) although no scan is running. A scan started within
-that time gets no timeout of its own, as the work is already pending,
-and the stale one aborts it early.
+Please note that a few unit tests are expected to fail until the
+following commits from drm-misc-fixes land in drm-misc-next:
 
-Don't queue the timeout when the scan did not start, as
-ath10k_remain_on_channel() already does. Until commit 634349bae0b2
-("ath10k: move hw_scan worker queuing") ath10k_start_scan() queued it,
-on success only.
+- 59d532e39ea7 ("drm/display: hdmi: Use committed state to decide on SCDC resync")
+- b4146c6155b1 ("drm/display: hdmi: Reset sink scrambling on non-scrambled modesets")
 
-ath11k has the same code; there, a QCN9074 firmware crash during a scan
-left such a timeout pending.
+For now I added them as a dependency in b4 to help with Sashiko's review.
 
-Fixes: 634349bae0b2 ("ath10k: move hw_scan worker queuing")
-Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+[1] https://lore.kernel.org/all/20260901-dw-hdmi-qp-scramb-v11-0-bc12954a0688@collabora.com/
+
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
-This was patch 3 of the series "wifi: ath10k/ath11k: firmware recovery
-deadlock and stale scan timeouts", where Loic reviewed it. It is sent
-again on its own so that it does not wait for the two ath11k patches of
-that series, which stay as they were posted. The code is unchanged.
+Changes in v5:
+- Rebased onto the most recent drm-misc-next and dropped the already
+  merged patches, while fixing some conflicts on the remaining ones
+- Updated "drm/tests: hdmi: Add HDMI 2.0 scrambling helpers coverage" to
+  check the SCDC work got armed via the cancel_delayed_work_sync()
+  result instead of flush_delayed_work(), which could miss a re-armed
+  work and forced an extra run masking the initial sink setup (Sashiko)
+- Modelled an active scrambling setup via SCDC_TMDS_CONFIG_SCRAMBLED,
+  i.e. including the TMDS bit clock ratio required by VIC 97, in patch
+  "drm/tests: hdmi: Verify SCDC resync on hotplug" (Sashiko)
+- Link to v4: https://patch.msgid.link/20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com
 
-The stale timeout was seen on ath11k, which has the same code: on a
-QCN9074 a firmware crash failed a scan start with -110, the timeout was
-armed anyway and fired after the dead radio had been unbound. On
-ath10k this is compile-tested only (x86_64, W=1, on ath-next).
+Changes in v4:
+- Collected R-b and A-b tags from Luca
+- Corrected the helper name in "drm/connector: Remove
+  drmm_connector_hdmi_ini2()" commit message (Sashiko)
+- Referred to YCbCr 4:2:0 Capability Map Data Block instead of Video
+  Data Block in "drm/tests: edid: Fix conformity for 4K RGB/YUV 340MHz
+  EDID" commit message (Sashiko)
+- Addressed Sashiko findings in "drm/tests: edid: Add 4K@60Hz EDID with
+  600MHz TMDS":
+  * Kept HDMI 1.4b VSDB Max_TMDS_Clock at 340 MHz, as required by spec
+  * Updated commit message to reflect the actual delta from the parent
+    EDID
+- Partially handled Sashiko report on "drm/tests: hdmi: Add HDMI 2.0
+  scrambling helpers coverage"
+  * Used .xfer instead of the deprecated .master_xfer in fake DDC algos
+  * Registered the fake DDC adapter only when a DDC algo is provided
+  * Replaced racy work_busy() checks with flush_delayed_work() and
+    stopped the SCDC work before inspecting the fake sink registers
+- Fixed Sashiko findings in "drm/tests: probe-helper: Add .force_ctx()
+  callback coverage"
+  * Handled -EDEADLK injected by CONFIG_DEBUG_WW_MUTEX_SLOWPATH in the
+    contender kthread
+  * Collected the contender result and wait for its exit via
+    kthread_stop_put(), to avoid UAF on timeout, module text UAF on exit
+    and a data race on the shared result field
+- Link to v3: https://patch.msgid.link/20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com
 
-The change and this message were written with Claude, an AI coding
-assistant.
+Changes in v3:
+- Dropped patch "drm/display: hdmi-state-helper: Reject connectors
+  lacking HDMI funcs" (Maxime)
+- Updated "drm/tests: hdmi: Add HDMI 2.0 scrambling helpers coverage"
+  * Moved fake DDC adapter registration to a dedicated function and
+    called it unconditionally in __connector_hdmi_init()
+  * Replaced dummy accept_scrambler_{enable,disable}() callbacks with
+    count_scrambler_{enable,disable}()
+  * Reused connector states in test cases instead of creating new ones
+  * Created dedicated set of functions to avoid modifying input data,
+    including an alternative DDC algorithm where .master_xfer() is
+    always failing
+- Reworked sync_scdc_test_init() helper in "drm/tests: hdmi: Verify SCDC
+  resync on hotplug") to make use of the alternative DDC algo for
+  testing the IO error conditions
+- Added the aforementioned patches required for the KUnit runtime as b4
+  dependencies to help with Sashiko's review
+- Rebased onto the most recent drm-misc-next
+- Link to v2: https://patch.msgid.link/20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com
 
 Changes in v2:
-- Sent on its own instead of as patch 3 of 3. No code change.
-- Picked up the Reviewed-by from Loic.
-- Dropped the Assisted-by trailer; the note on AI use is above.
-- Link to v1: https://lore.kernel.org/all/20261105-ath-recovery-scan-timeout-v1-3-99a70d89e114@gmail.com/
+- Collected R-b and A-b trailers from Maxime
+- Pointed the Fixes tag in "video/hdmi: Copy SPD vendor/product with
+  strtomem_pad()" to the actual commit introducing the unbounded
+  strlen() calls (Sashiko)
+- Reworked "drm/display: hdmi-state-helper: Reject connectors lacking
+  HDMI funcs" to bail out in hdmi_compute_format_bpc() instead of
+  drm_atomic_helper_connector_hdmi_check() (Maxime)
+- Rebased series onto latest drm-misc-next; note the two fixes from
+  drm-misc-fixes still didn't show up, so Sashiko will continue to
+  complain about a few unit tests in the last patches
+- Link to v1: https://patch.msgid.link/20261114-drm-conn-hdmi-cleanup-v1-0-20e8a33a2286@collabora.com
+
+Changes since [1]:
+- Added new patch 'drm/display: hdmi-state-helper: Reject connectors
+  lacking HDMI funcs'
+- Split 'video/hdmi: Define SPD InfoFrame field lengths and use
+  strtomem_pad()' into
+  * Copy SPD vendor/product with strtomem_pad()
+  * Define SPD InfoFrame vendor/product field lengths
+- Fixed comment block in drmm_connector_hdmi_init()
+- Dropped the now redundant !connector->hdmi.funcs check in
+  'drm/connector: Drop redundant hdmi supported_formats field'
+- Updated some of the existing test cases
+  * connector: test NULL hdmi_funcs rejection, max_tmds_char_rate
+    inference for all HDMI versions, HDMI 2.0 rate capping, and
+    scrambler callbacks being ignored below HDMI 2.0
+  * hdmi_state_helper: verify the scrambling decision accounts for
+    output format and bpc, and gets cleared when switching to a low TMDS
+    rate mode
+  * SPD InfoFrame: also check the packed buffer handed over to
+    .write_infoframe(), and drop the redundant atomic check that
+    triggered drm_WARN_ON(state->checked)
+- New patch adding HDMI 2.0 scrambling helpers coverage, using a fake
+  SCDC sink on the DDC bus: drm_hdmi_mode_needs_scrambling(),
+  drm_connector_hdmi_{enable,disable}_scrambling() including error paths
+  and rollback, and the SCDC status monitoring work
+- New patch adding SCDC resync on hotplug coverage, i.e.
+  drm_connector_hdmi_sync_scdc() via the hotplug and .force_ctx()
+  helpers
+- New patch adding probe helper .force_ctx() coverage, including the
+  -EDEADLK backoff and retry path
+- New patch adding HDMI 2.0 bridge connector coverage: scrambler
+  callback forwarding, missing ops rejection, and version and max TMDS
+  character rate propagation
+
 ---
- drivers/net/wireless/ath/ath10k/mac.c | 1 +
- 1 file changed, 1 insertion(+)
+Cristian Ciocaltea (5):
+      drm/tests: hdmi: Add HDMI 2.0 scrambling helpers coverage
+      drm/tests: hdmi: Verify SCDC resync on hotplug
+      drm/tests: bridge: Set supported HDMI version
+      drm/tests: bridge: Add HDMI 2.0 bridge connector coverage
+      drm/tests: probe-helper: Add .force_ctx() callback coverage
 
-diff --git a/drivers/net/wireless/ath/ath10k/mac.c b/drivers/net/wireless/ath/ath10k/mac.c
-index 9501aa15fceae..aa5346b9c8169 100644
---- a/drivers/net/wireless/ath/ath10k/mac.c
-+++ b/drivers/net/wireless/ath/ath10k/mac.c
-@@ -6489,6 +6489,7 @@ static int ath10k_hw_scan(struct ieee80211_hw *hw,
- 		spin_lock_bh(&ar->data_lock);
- 		ar->scan.state = ATH10K_SCAN_IDLE;
- 		spin_unlock_bh(&ar->data_lock);
-+		goto exit;
- 	}
- 
- 	ieee80211_queue_delayed_work(ar->hw, &ar->scan.timeout,
-
+ drivers/gpu/drm/tests/drm_bridge_test.c            |  185 +++-
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 1030 +++++++++++++++++++-
+ drivers/gpu/drm/tests/drm_probe_helper_test.c      |  310 ++++++
+ 3 files changed, 1516 insertions(+), 9 deletions(-)
 ---
-base-commit: 6c17058df51333bde765894cdb421862187d8c9d
-change-id: 20261218-b4-ath10k-scan-timeout-67caa52fd236
-
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
-
+base-commit: a1759ac578acbc52d6ad1513bb5caee47387b114
+change-id: 20261114-drm-conn-hdmi-cleanup-d9d94c81dceb
+prerequisite-change-id: 20261104-hdmi-scdc-scramb-fixes-750545a23603:v1
+prerequisite-patch-id: acfccd9b8cd0a20c56afa2a8f6fa48a82078ea87
+prerequisite-patch-id: fee8a647b129c5f7e8e5d193c24904853c7caad3
+prerequisite-patch-id: 0b96a56fb3874c7912914d8fb5f31a12819dfa02
 
