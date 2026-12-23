@@ -1,82 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.6.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798044999;
-	b=tB3kk9rbztKIHOSSvvQfPNrxR80MXN1FuH+v0qIcbcI7g/X6nXTMPSBAKUSOZq52TB2z
-	 pPsjJ9RZQrI8GGfdqf/Um6N/rTEq5xNqX5PzhpSlR3Bm5OrvV42D/qrksz7goBGjCGLDZ
-	 AI/ANyYPKTNiRnzRR+dfKRC9m/GAVEeeivMdNBmVyd7xOQSjtZ9vjFVhWK7hFA/eSpzj+
-	 7BmsNVrBiNdAYRzHuhvBKeCqyD8fi1cI09Z+Mq5piQ+ZQBzPlC1ZzYzgGrvK5rIpdOFu7
-	 r/onXeV9bbBkPM52Ivi+ezPzrsMjBK0dcb811VQGEzHSrSXLntldVEa/rmuyszY4+QA==
+	t=1798045048;
+	b=1GHcutDJkVKvCDkhDMpAclX+/Uk4wK7HVxcW5TxmFzRJEsckOY0tPkEeonJDSaC/g1tt
+	 Qv8ckGbqQI1W3woAYlpZMTkcU9h/WbxjnfG3IV8bJ8iVRcvjOJ7zx8Poe729YIw8pTT7v
+	 C5SKG3dSRMl2IU0XB+bCcyXhKnlgDG4trzzocI9+h0Yx7LHXTGuvEnTgAMtcoq6sT5Te5
+	 PoQxJF7gSdHSWQgSF+y/8gXF5uskhyp47EmqZQOGyWbEPxTNM5eBXLzN5RBM+VQA0QyjC
+	 AC2iy97t/8sINWC5v1OUZ07bw3Q1+G/Fy7C5XSJxdoGveCIhRVRkdGEfOOigRJN66aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798044999;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=eFCQv7NPmEblY/7SfOCvpsQhIYCAt9GP13MJYTcmy2w=;
-	b=faH+hy/jvHFC9pJq+AJ6jx1fAELKQMB+eHYHqWMD8i+8x93vXl/IvcV8n8bQ5eqJytM4
-	 BSOUzbtrRRxDZ0zqQES/O+GFvazKXPYuHbM9mQo5r+Kgumd9aH5lsvnyn9veGQYNpqawz
-	 kIu/OFPLesvdkc4dsPSmbRH8Tf1E1wycJ6LIlpGsWYmylQm9/sfb2didiUKNISaJcxLiY
-	 hfEUNQaUzdoVEgIeAkaJIe2+xlI00J5OgCky1UPCy02CWj8FgwZr6kJ5xTI0jLFPkT1w9
-	 hRPIU2VSvUQgad9SRB5dnw8Zl+zE6Ui4HnDOeAguXBazTiF4bGikVmRNauFgFtk/LyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798045048;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 From:Subject:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=DK18LSESJzwCfnMF92rJ9XoEwT9zzBNroB1j/jLq+lE=;
+	b=mfDJw3xx4H9x5CtZM8hebh2TVlbjM2Uuh4AKXlWp1/CLd/acL0MxWDqCw6+gSsce5rje
+	 pEb2WqpZWvPi+DPzh7hnELw4weG1zrkcky8iqTZWpoO4EGf2WxEq36NaHpDxRWB6uAmm0
+	 +YhE9Gw46wjA2GEIrX5oxRFxdoFXNlZQudOVdoMs+Ly2O4ot14BvIAMspxRrAB1wkzC4M
+	 MX0htBn1nAsXzjRDKi1xFroWvCity6juLWqrXaZy3Aph/yu9aYf35W5GCiciEsZ+jYkhr
+	 pOiTjEs4yerYscl4GQd4D68TwLS322RVhKzveIh5yv79NB4hqrXg4bjLHKV7Ry2sfaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kOWln4q4;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=aol.com;
+	spf=pass smtp.mailfrom=aol.com;
+	dkim=pass header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=QmgJI3qR;
+	arc=none smtp.remote-ip=74.6.129.124
+Received: from sonic309-14.consmr.mail.bf2.yahoo.com (sonic309-14.consmr.mail.bf2.yahoo.com [74.6.129.124])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDDDC606A333;
-	Wed, 23 Dec 2026 16:56:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDDDC606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09375606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:57:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09375606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=aol.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aol.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kOWln4q4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798044998; x=1829580998;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=eFCQv7NPmEblY/7SfOCvpsQhIYCAt9GP13MJYTcmy2w=;
-  b=kOWln4q4EM/zxj9VQUNupR4zf62WkyFS5TFDhk2LGGRSoo1lS/76Hm20
-   1VJjy6fjzbqNi9mPJ0OwVk9MzFqI3pDBwHS0SG4SMdVg6+42XfYx1jEER
-   t4+ewrgCXWCYkFxZTnmIfNCgBZu21H2X6a8KADbEk7sJIA2FA6qUfT1yU
-   5oz7YpqlCu8A3abr6M+ErRY45i0LUL7VFpUYoR9MzLQGBBCWzLdYtx+49
-   +X8H1d3P06jNgfcHo7UUEkg+CF+XGRZo/R7QHZt1PKbbR3chAjdOEs9xV
-   bTIOUlHVSK2vAG1U6WC62AQ6PxpRum9HD9Mxf8jQIUQ0tffouMn6OmUMt
-   Q==;
-X-CSE-ConnectionGUID: a1Qvval0RjuHHo9ucwmGBA==
-X-CSE-MsgGUID: iRGUck+nStSnCLIpgrVBFA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7026046"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7026046"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 08:56:37 -0800
-X-CSE-ConnectionGUID: NxguXEopSrC48z0B9TCrZA==
-X-CSE-MsgGUID: xxYqysGaTwql1ccDxsNhpw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19441580"
-Received: from zzombora-mobl1 (HELO localhost) ([10.245.244.189])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 08:56:35 -0800
-Date: Wed, 23 Dec 2026 18:56:32 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Javier MV <javiermv@gmail.com>
-Cc: linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
-	Lee Jones <lee@kernel.org>, correctmost <cmlists@sent.com>,
-	stable@vger.kernel.org,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	linux-i2c@vger.kernel.org, linux-gpio@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [PATCH v1 1/1] mfd: =?iso-8859-1?Q?int?=
- =?iso-8859-1?Q?el-lpss=3A_Register_dummy_IRQ_handler_for_I=B2?=
- =?iso-8859-1?Q?C?= host controllers
-Message-ID: <ayv9QFb3CzeRGSgf@ashevche-desk.local>
-References: <20261219083932.1005277-1-andriy.shevchenko@linux.intel.com>
- <179804363943.12974.15589846603640101168@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=QmgJI3qR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048;
+ t=1798045046; bh=DK18LSESJzwCfnMF92rJ9XoEwT9zzBNroB1j/jLq+lE=;
+ h=Date:From:Subject:To:Cc:References:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
+ b=QmgJI3qRVuXo14E7k3yU5j6q6749/d0EkRGMMbkJozTd2TcCJbC2arlX91yL6r5uhWcF05N9bl8
+ sgBPA0a+jhBs+sjryY73NWR+1jstLP7z+nmSGasYgUWt/cJ1i6I0MmiiNkN23CQyjjJhYYdmBoN08
+ dvRYvKrG22z9btb6qmQacxiH8Ye1OGNLAZDj2hAhJvDlCSXvr3a928tIZD0EYzOlZqRSaNRAvJ/G6
+ T4OfM0KwcS3Jc8pad+Q3e+0sYMMD6aWPF8Hy7wLOQHaB9/3VO7NTekYA9lkkoUb/hp9QvLLBJ+ehN
+ Jrz7PJodXahp7CMtk59a0biRvmq2s2Yb+nSg==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1798045046; bh=o5OUcuErzOW5vqvABe6kbSjaF7ej/YkLn/Ov0Cp5ol9=;
+ h=X-Sonic-MF:Date:From:Subject:To:From:Subject; b=rrupU841OsAMI/COOxblto5AHI3
+ CoSscxmF8Jf2CCYaEkZ67sqvnSS+lfGO/U+7DpFx4noRiSw5SIqs44JDmZVfRrnwtUrTQBnpOOtyt
+ 0oJk5tiezynYK1jT+AUSK1F6oA/iqYcJC8r7DHwskUuYUDlXjjpMeuMLRznvQGfKD61E7AVslQGWh
+ bJWsiPKw5G9EktYtZqpOl7bpFhSXbtFmYhjHDi5zOatMw1Lc0p8cQJ/iWdnK2eguHBk0/ya3VS92z
+ geMhLUXIOmWb3fMMOavlZJftZzNbMJVExMaxChppQnqNbpQ/eeyxlBn4gINOWUuemKyOs+U4ggy7Z
+ dBX3pMw==
+X-YMail-OSG: 0MGtd4sVM1l1D8IzBRQMwgTpQEWyv77vkNeNqU1736COBl3XT9SIsFNShSemdIN
+ 9jFXpQQtzHBbTteWsfV9UAphnqvB42VA6nkS0WrL7JnrSEAaWF4xbfwfqsNgSwdr4bo0sY43_jP1
+ TroBGwgQIeaKvWrkHbAoQUnrP05g_vFNhzWb8E_5vBfw1jVTfeT6MojN2.j8Y6SyRoz2QVomynW7
+ odCCmui.xeK3FGzpgt_iznihE6E4Y9ze4zwZTFU9lFh_wB8k_aFMp5btIpskQ.dQaTGbGsfHRmZf
+ 0zFEA7TxgC4BFklWcDHZN_F9n4GjPsSXzBTZlOni8_D9uHxA4tPLtAsuq4omKYT9orTT1Rg7EtuX
+ 8vH0y1V51fU2vFq9cPDrj91.IkkCNqMjExxy75ptl.gQwNuqJ7Qf2BuSDij7KgZTPIGGoxZpvZLt
+ lX5FK_ORPyHSDL0BW8Y03kTYDB5DhyDo0RNMQGJUmzUXlX9ZO89Gyvgvk9svUxqoMMe2iN1EMvP5
+ sZRO1Zf8tXql5zRgFgHrcENNl7By6naGQDrMHx8Ro058kF.j7q2HpX8ajwifTHhtYwbgGCCy184z
+ a7rvM0hW4kl7whO1ticLZ5L.Va52h0PmNem_7ub2hheqOi8bS9BiA3H5vpPnG.kWZ2BBYOVRQ_yM
+ X9BBlkwEq2LmuBjGJkSffS2nDofDob9MqdOyh7Gu5nmJQi_SkK7mZehxUdGRuh63NcWeysVIZKgz
+ 6YEDzT4LBdiUtBvEnSEnGg._mYS0it2r8CZvrt.c9U_TlITWcv2oP.yHGDvm0zMCiaFv5dZ_H6nM
+ Hrv5mEobN14RlneQ9XtDrzFcFTLjyIMVCflGzBsOg8VUYkpZwk34kdiGWU7VTK.DtwsPwNq6E.K7
+ 4bVjUI__T6D4il1EhbqahUg86PcoUCzat6Pf1luJbhn82Rl75K_idx2UkY3o2z.oeZZfd663Ngzz
+ QfacsDaETcs3DU85Wmih0xkerSbpICLAuvl2NwENpC.ADzOXeBGMttcI8UXU6XO0ZtMN14Jp5XRB
+ jlKrr_slPSVduoBUeYwzVW3iqTLcQivVSA_VlpRS6APdGYKgy57oZzOX6yDK6HnXO0uKJq1MR.tz
+ oDoNUm3dPESBYXXhfoFqPOWnLfe.Cf6nta7yLbnCeg6o2v_Df_WfU7bBKnqi40eq4zHwa.3of7.u
+ cd1hXsEudwpEY9Md3F2dUn8bE9Ti_GLEwunIO9VAYKohdtLma8K0.mcdHzeFiqQ9ILwEjkoVk5uk
+ ft34Cn30eb8DfxulTl95ywDxS3oUzk_Aj2c2W6GLUpm6gmvfFVMHHute6UEnXP9ZnZ2pgAyJOM7q
+ D5bZQW21EUsvB9zAvh0u2Im5iBYsFt1Za8xvlj7zIja0khA857J97bdXIMrOOL_PWZQkFxNJYPdp
+ 6QhQWhyMC6eSrh9JX7uIcnRVtuThVFBq4vDI_yUnVCXWSXJbd5LWNEV8zbBMKQJkxVtAc4Frw_Zc
+ BTDwAHs3eJBDsD6BQVpJKCo2fiNbB0mn0hHZXZ2IDykLDVycV1e.VbZBoK7KZqm4Y54ekFMI7WXg
+ fUHUbbHKgS1BDQyO_FtcqjXnmcwFb7xaYpIKA4Bm4ZyPQnqylirQ9JCbhfMeYc04US3mbOT3TJ_P
+ S8XWO4aZklXpYH1ZWiPJeGppepi16uVvLLsSxXMBL_E6xz9myq9tTAmlA8vayIqBf2FkYv0XMXlE
+ h6h7HqMT9gNVO3Ejh3lRTjw8nWt8HpbUzfIYUtabkUk2t88zulMnvgbWrDu7V5ynbV9NPSEo8oO2
+ Ui1WfFJr4x3Rl7XTon.SdVVRSNvLSjU8rTn6Za5S8icb_UwwwKaurdx7WEaAqgxmMBDPsqACYi95
+ 2Itm1fRh0Am2NoIYObR2zTfKYgVdyHUPCdmdFBjn_vr0FEO2snG2k2iRsURZg9oT5Fhr4s5.OPDB
+ ZCMIjNMp1NKK9TOphp2OgzzYP69nyhDY4k5Fm5pRULSkzb8FNMzaZLQs2xJUawo7TS_KyGqvWFcx
+ EhtDDv_AEoi2XYmV0ji1qWCpRTpXVmzZ6h16Os5hzBHHndw7AmnQaAlRw3ezibeVgLjxKawY20Te
+ poxTMIl29RmRjOLv3U0je4K.b7_fw6ymj01TFGVKCK52JRyQIUd4YBIofW.syBX8.DC_ICyQjblS
+ C6jeYRKcoq5MpKqRMBcZeOr3ZrEJxrcc0m41suNDOwNsHcNnv7wlg4bFPz_WCTxt106Gn4SuGX0w
+ .Pjjy9jNoLycpLl9o9troIW.ZhHnrer8kozV5RVB1vkX541Zamb1WWkehlntS0RkcCY8-
+X-Sonic-MF: <jbeulich@aol.com>
+X-Sonic-ID: 51bf9ee8-62f8-43c1-a8f1-70d09fbf0be4
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic309.consmr.mail.bf2.yahoo.com with HTTP; Wed, 23 Dec 2026 16:57:26 +0000
+Received: by hermes--production-ir2-7c4859dc89-jz229 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID ba16e08df3c793830b89b5dee8b8d31c;
+          Wed, 23 Dec 2026 16:57:25 +0000 (UTC)
+Message-ID: <f6a93d88-59f9-4cc1-b188-9a209a1bcc92@aol.com>
+Date: Wed, 23 Dec 2026 17:57:23 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,76 +97,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179804363943.12974.15589846603640101168@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+From: Jan Beulich <jbeulich@aol.com>
+Subject: [RESEND] Re: [PATCH net] MAINTAINERS: xen-netback: move Wei Liu and
+ Paul Durrant to CREDITS
+To: chunjie.zhu@citrix.com
+Cc: xen-devel@lists.xenproject.org, Juergen Gross <jgross@suse.com>,
+ Stefano Stabellini <sstabellini@kernel.org>, Wei Liu <wei.liu@kernel.org>,
+ Paul Durrant <paul@xen.org>, linux-kernel@vger.kernel.org,
+ netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+References: <20261223020640.119272-1-chunjie.zhu@citrix.com>
+Content-Language: en-US
+In-Reply-To: <20261223020640.119272-1-chunjie.zhu@citrix.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.aol
 
-On Wed, Dec 23, 2026 at 01:33:59PM -0300, Javier MV wrote:
-> On Sat, Dec 19, 2026 at 10:39:32AM +0200, Andy Shevchenko wrote:
-> > Work around this by registering a dummy shared IRQ handler for the LPSS
-> > I²C host controllers before adding the MFD child devices, so the line is
-> > never disabled.
+(resending, as the original wasn't delivered to, in particular, xen-devel@)
+
+On 23.12.2026 03:06, chunjie.zhu@citrix.com wrote:
+> From: Chunjie Zhu <chunjie.zhu@citrix.com>
 > 
-> This fixes the touchpad on a Lenovo ThinkBook 14 G4 IAP (21DH, BIOS
-> JFCN51WW, Alder Lake-P, FocalTech FTCS0038). I tested it on vanilla
-> 7.3.8 plus this patch, without my local initramfs workaround.
+> Wei Liu and Paul Durrant are listed as maintainers of the Xen network
+> backend driver, but neither of them is active on it any more:
 > 
-> Boot 1, stock Arch initramfs (intel_lpss and idma64 in it,
-> pinctrl_tigerlake and i2c_hid_acpi loaded from disk): the dummy handler
-> was registered at 1.010 s and i2c_hid_acpi bound at about 2.89 s. IRQ 27
-> took about 118,000 interrupts in between and was not disabled. The
-> touchpad works normally.
+> - Wei Liu confirmed by private email that he no longer works on
+>   xen-netback and agreed to be removed.
 > 
-> Boot 2, pinctrl_tigerlake in the initramfs and i2c_hid_acpi
-> blacklisted, so nothing clears the routing of the touchpad's pad: IRQ 27
-> kept firing at about 18,600/s and was never disabled. Loading
-> i2c_hid_acpi at 187 s cleared GPIROUTIOXAPIC on pad 82, the storm
-> stopped and the touchpad worked.
+> - Paul Durrant stated in his QEMU MAINTAINERS patch that he is no
+>   longer actively involved in the Xen Project:
+>   https://patchew.org/QEMU/20260224112215.83355-1-paul@xen.org/
 > 
-> Tested-by: Javier MV <javiermv@gmail.com>
+> Remove both from the XEN NETWORK BACKEND DRIVER entry and add them to
+> CREDITS for their work on the driver. With no maintainer left, mark the
+> entry as Orphan. Patches will still reach xen-devel and netdev through
+> the L: lines.
+> 
+> Thank you both for maintaining xen-netback for so many years.
+> 
+> Link: https://lore.kernel.org/qemu-devel/20260224112215.83355-1-paul@xen.org/
+> Signed-off-by: Chunjie Zhu <chunjie.zhu@citrix.com>
 
-Thank you for testing!
+As much as all of this may be warranted, ...
 
-> Two side effects I noticed, in case they matter:
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -30636,11 +30636,9 @@ F:	arch/x86/platform/pvh/
+>  F:	arch/x86/xen/
+>  
+>  XEN NETWORK BACKEND DRIVER
+> -M:	Wei Liu <wei.liu@kernel.org>
+> -M:	Paul Durrant <paul@xen.org>
+>  L:	xen-devel@lists.xenproject.org (moderated for non-subscribers)
+>  L:	netdev@vger.kernel.org
+> -S:	Supported
+> +S:	Orphan
+>  F:	drivers/net/xen-netback/*
+>  
+>  XEN PCI SUBSYSTEM
 
-Of course, the same state of affairs as before the commit against idma64.
-Note, Heikki and I fully aware that this is *not* a solution. This is just
-a quick hack fix, because too many users are suffered with it.
+... marking the driver orphan is imo a no-go. It's a crucial component for Xen.
+A new maintainer needs to be found if the two present ones can't fill that role
+anymore.
 
-> - When no driver ever claims the pad (blacklisted or not installed), the
->   storm never ends. In boot 2 it took about 65% of one core. Before, the
->   kernel disabled the line instead.
-> - The handler stays registered after the consumer driver has bound, and
->   claims every interrupt on its line. Here it was registered on IRQs 27,
->   29 and 43 (00:15.0, 00:15.2 and 00:15.3), so a stuck interrupt on any
->   of them would no longer be caught. Lines 29 and 43 saw no interrupts,
->   even though pad 84 is also in Direct IRQ mode, to line 29.
-
-> Would it make sense to release the handler once the line has gone quiet,
-> or to limit it to the controllers that actually have a GpioInt() pad in
-> Direct IRQ mode on their line?
-
-I believe this text is written with help of LLM, so if you have time, energy,
-and tokens to spent, you can try to play with it to propose a PoC of the fix.
-
-The proper one should lie somewhere in the ACPI and/or IOxAPIC drivers, not
-here. The idea is to get a list of the present devices (_STA = 15) that are
-rely on GpioInt() resources and hence disable Direct IRQ mode for the pads
-listed in the GpioInt() resources (this is ACPI level of mitigation).
-Alternative idea is to ask pin control driver each time IOxAPIC is about
-to unmask/enable interrupt to go through all pads and if there is any pad
-that is in GPIO mode and Direct IRQ, disable it. In this case we also need
-to be sure that this won't disable BIOS programmed valid Direct IRQ cases.
-
-In any case do it only at boot time once.
-
-Any other ideas are also welcome.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Jan
