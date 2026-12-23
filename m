@@ -1,63 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.252.110.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798041979;
-	b=avKIf6NQHrRaV1pg3fcSFvpvidnSY8iiI03xKWXsxxHCz3c8pBli9kPT+Vjrx+vWf9fq
-	 srI2t9nb/m0FRgqyE+VG7hPtIw9qj+wBfZfUOZ8V872pLBwGRLxErSC7k88UmgTlBfcHF
-	 9ev2NuC/rqFWwHNbuJCrD8pY7me129CYIAOBzAjnyGmF/iHWVQKnoO3ppJEU+EgKpTWEH
-	 IGgRxfx9sq6GmneSLIN85P4SHCeLi99cTXgmNOBw7r2Lr0PBTEzo1HIjKscTJFHITVGe1
-	 hdYqUw/t9eLoUAs9dUlfd3K0FMNQeq2bHQoS9rjNcXTQm05whAoP+vbFwKjcIKy623Q==
+	t=1798041990;
+	b=S0e3hNUdrTGkfVhDht07QLs7EF6M9HebXZ/kH7fXE8sVNUniq0rnYCJ7FSjwwoWlbQG7
+	 fREgzoOFd4qTSoOPoCHe4HpNIhtkbRrTypSjOw83mWP+f42AOQZmB6o+jKW3SWBq/JAiH
+	 e1mtL5rx/RijGaYV/JIA0efZleI/HorAjvhNmWILVedvlUa0ys0+t0J/LBdhCOC41IK/M
+	 6GTxlxd9I90K9hpE7+xedD+99VQmDTtemVUOkqTxrja06l6kAxQ7xjST6nk9kxvUnce2V
+	 NWe6u3fJoqHKTe+egbtipXgsnUCABcDPKogdEtytlPkouc792rT5sBgx/9Lum8KSByg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798041979;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798041990;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:From:
+	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=SLVTCfpkxe+axE3hHcnYcXTKZcDI9qoV9iJHjuhrfww=;
-	b=5YB3efJ5o9r5id53/QX7DZOgvxUPnENqPKP1DXTG0OkdR0608cLvyt1lSMYtS8F+MsEC
-	 gk8EdUROznjIASQDmjnHUmA9enAiDT22AcxoTopG/CftKpmz/UrhvH6qDn83aBIuRQhet
-	 +zvWMNUo5dnmOQXyusE/+a9PqJtn7lJ3EjUHzfaH28MIqMH7NbWdLn5NvYpDmiFkk90PX
-	 QaBnOUQMeoUaLchvINZtP2J/l8OkVRmlx3kpFAxSSyPzKPlBxUDAlchL8PpBnWgxrMeC7
-	 NG6ELSPLy11BbZMwaEXUmW0z8O/jjiDP9YhV2tJElIy/a8vMY5rGv/X/U6Z/SHMVJ0Q==
+	bh=GdnTm66ASKM83Yj3CMyDX+YIsgLrKAF+0FOGl+uyCqE=;
+	b=4Vo2VgGrjLUEUEFW4dzHxQaHwTrHeJv1eo/O8lBLg2GnuMm9o7g941Y5cWigm/1f0GTi
+	 Xjon+Cs15VLGOSxBUj33gR1NRuPEbuRYjHvMuXo9ofqtf4pWJLg4vUtELjC6cdY2yKQFI
+	 +7aIzbEO8j5cRvXAJfVFHo0wjm8W22jeBqTd8+lqjvAUKnkjUvM6ro5SIbNFEkLx+mbRN
+	 WjS687CrBNmY0cuklF7uihyvQIB4alyvZbQYo5E+KzNcWLdu0Bw+mS704khffoRU8TLZ5
+	 EBlOIfscNlGudg2cWqTP3wE2MwmV0QsI6HLjEE0rhfdABYcxLrgLoygPEf9Hexr/cCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skyboo.net;
-	spf=fail smtp.mailfrom=skyboo.net;
-	dkim=pass header.d=skyboo.net header.i=@skyboo.net header.a=ed25519-sha256 header.s=v1-ed25519-20261104 header.b=UcPmfSt3;
-	dkim=pass header.d=skyboo.net header.i=@skyboo.net header.a=rsa-sha256 header.s=v1-rsa-20261104 header.b=q3yvOWak;
-	arc=none smtp.remote-ip=5.252.110.31
-Received: from mail.skyboo.net (mail.skyboo.net [5.252.110.31])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Na+vBP+S;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B43B1606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:06:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B43B1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=skyboo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=skyboo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87D9606A31A;
+	Wed, 23 Dec 2026 16:06:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=skyboo.net header.i=@skyboo.net header.a=ed25519-sha256 header.s=v1-ed25519-20261104 header.b=UcPmfSt3;
-	dkim=pass (2048-bit key) header.d=skyboo.net header.i=@skyboo.net header.a=rsa-sha256 header.s=v1-rsa-20261104 header.b=q3yvOWak
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261104; d=skyboo.net; c=relaxed/relaxed; r=y;
-	h=Message-ID:Date:Subject:To:From; t=1798041968; bh=SLVTCfpkxe+axE3hHcnYcXT
-	KZcDI9qoV9iJHjuhrfww=; b=UcPmfSt3V8hU9zpwrmP+sM6Ixce4YmwtJ9ZelFEbrCREQj+x10
-	GK0saCzNxEtYuDDq/WPyngbkH0LYR/KLKMCA==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261104; d=skyboo.net; c=relaxed/relaxed; r=y;
-	h=Message-ID:Date:Subject:To:From; t=1798041968; bh=SLVTCfpkxe+axE3hHcnYcXT
-	KZcDI9qoV9iJHjuhrfww=; b=q3yvOWakLrzv2ja4E2tosjGAQaB19Gpiw+PS6+lkbvVob7PlC6
-	PzbMt14yp8uzPRDUiO4/8NvZWd80LQiaAr6uYxgNZsOldEa0Yb0WLJ5Rhzxq1fVSk1/ho1BI777
-	aYefnpwjGxosVqOGhIzpjF+ZgygricpxODveR4xb48eMCFsThm+MVqfJ0hn1VZk895VMTkXr+DQ
-	blUUUaFrYFNTMhTyKHss15lpAsgnhEVlyLKPsKb0oOWemO5hp+/4mpLuUnvaDIbMv2Wy/bmaivU
-	qhY4Vyl5lP2gkuO1Jwf03cjcCCZ/toBBdrr2z6/rK2iXedWtu5o0PEc2NGSB5qkXbSg==;
-From: =?UTF-8?q?Mariusz=20Bia=C5=82o=C5=84czyk?= <manio@skyboo.net>
-To: Stefan Wahren <wahrenst@gmx.net>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Josef Bacik <josef@bacik.io>,
-	Akira Shimahara <akira215corp@gmail.com>
-Subject: Re: [PATCH 1/3] w1: w1_therm: release the bus while an externally powered sensor converts
-Date: Wed, 23 Dec 2026 17:06:06 +0100
-Message-ID: <20261223160608.584847-1-manio@skyboo.net>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <2e594048-0648-4bbd-b50d-23142d66657c@gmx.net>
-References: <20261223113848.371527-1-manio@skyboo.net> <20261223113848.371527-2-manio@skyboo.net> <2e594048-0648-4bbd-b50d-23142d66657c@gmx.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Na+vBP+S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEF051F000D9;
+	Wed, 23 Dec 2026 16:06:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798041990;
+	bh=GdnTm66ASKM83Yj3CMyDX+YIsgLrKAF+0FOGl+uyCqE=;
+	h=Date:From:Subject:To:Cc:References:In-Reply-To;
+	b=Na+vBP+SRQ9rGhwAPtimarZWhTonYb/lrzJm/sriB5z6MQqikqDlrYl5YmOpcOw3l
+	 VZqDe5rzT2QGEj9hcdmp2fQwZKxfXnEVgjEqSqSRlGMuyA1psVWRBEbjdnzFlSq19R
+	 h098A4864KeBquVZy9ka+hcq/42LTJhPHZs0MDrWFDupicyOpBiHsmqkQAd42gJ3ar
+	 oxUIXpFdUBO+qm9Qa05mGHJXrxaW9vuF0V4tPYXtDOD6GDPo1NPSo1jqJgL2SAJlBt
+	 Y0/sH/JFEwVDfSr67iu4w8y0Wmpuw5vT5Lt1gnj1micOrq3mn7qnJcCzIHLO384GLZ
+	 hMuQDZopUvvMw==
+Message-ID: <2dcb164f-85b2-42d9-956f-520c5e529e6d@kernel.org>
+Date: Wed, 23 Dec 2026 17:06:26 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,83 +51,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Hans Verkuil <hverkuil+cisco@kernel.org>
+Subject: Re: [GIT PULL for v7.5] media updates
+To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
+ Linus Torvalds <torvalds@linux-foundation.org>,
+ Hermes Wu <Hermes.wu@ite.com.tw>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Linux Media Mailing List <linux-media@vger.kernel.org>,
+ Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
+References: <20261219165855.4e4afaee@foz.lan>
+ <CAHk-=wgkJXcdv=KDdv1nxmm6AiigEB8TjNA6QBV=0ZzdGigp-A@mail.gmail.com>
+ <20261223071809.3cbfaed4@foz.lan>
+Content-Language: en-US, nl
+In-Reply-To: <20261223071809.3cbfaed4@foz.lan>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 23, 2026 at 14:34, Stefan Wahren <wahrenst@gmx.net> wrote:
-> So this particular patch wasn't tested on a real DS2482?
+Hi Mauro, Linus,
 
-Right, not this one on a current kernel. What I could, I tested on real
-hardware; for this patch I did my best to reproduce the problem and to
-test the fix in a VM with an emulated DS2482-800, before and after the
-patch. Is that a problem?
+On 23/12/2026 07:18, Mauro Carvalho Chehab wrote:
+> On Tue, 22 Dec 2026 11:49:06 -0800
+> Linus Torvalds <torvalds@linux-foundation.org> wrote:
+> 
+>> On Sat, 19 Dec 2026 at 07:59, Mauro Carvalho Chehab
+>> <mchehab+huawei@kernel.org> wrote:
+>>>
+>>> Hermes Wu (17):
+>>>       media: uapi: it6625: remove the driver-specific audio controls  
+>>
+>> More notes from my trusty automated side-kick that I decided I should
+>> try to use this merge window...
+>>
+>> This would seem to potentially break user space.
+>>
+>> It seems like these driver-specific controls were new in 7.4, but if
+>> people notice, maybe the *standard* controls should be back-ported to
+>> 7.4 so that you don't have people who start using 7.4 and then the
+>> controls change?
 
-What I can add from real hardware: my system runs 5.10.88, which doesn't
-have dca5480ab7b7 yet. Its convert_t() already releases the bus during
-the conversion when the strong pullup is off, which is exactly the
-behaviour this patch restores for externally powered sensors. There, on
-the DS2482-800 with 16 externally powered DS18B20 next to 31 DS2413, the
-bus mutex is held for 20-50 ms per conversion instead of the whole
-conversion.
+This was an exceptional case: the it6625-specific controls were introduced in
+7.4, but at the time I didn't realize that these should be generic controls
+rather than driver specific. So for 7.5 we added generic replacements. For
+the old tc358743 HDMI receiver driver we kept both the tc358743.c driver
+specific controls and the new generic controls, but since there simply is
+nobody using the it6625 driver yet, it made no sense to keep the it6625
+specific variant.
 
-> The Raspberry Pi 5 has Mainline support, what prevents you from testing
-> with a recent kernel?
-> Is it the missing device tree part?
+> 
+> Hi Linus,
+> 
+> In this specific case, driver-specific controls:
+>   - V4L2_CID_IT6625_AUDIO_SAMPLING_RATE and V4L2_CID_IT6625_AUDIO_PRESENT
+> 
+> were replaced by the standard ones:
+>   - V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE and V4L2_CID_DV_RX_AUDIO_PRESENT controls
+> 
+> On V4L2 apps, controls are dynamically discovered, so, except if are
+> out there an application hard-coded to use the it6625-specific ones,
+> this shouldn't be be noticed in practice. That's specially true for
+> controls outside the "standard" range: usually only embedded apps
+> would rely on them.
+> 
+> Hermes,
+> 
+> Could you please double check if there weren't any apps with the past
+> controls hardcoded? If there are any, then the driver should likely
+> be mapping the it6625-specific controls into the standard ones, perhaps
+> adding a warn_once notice for the app developers to fix it.
+>  
+>> IOW, maybe asking stable to take
+>>
+>>   4ea8c13d30f5 media: v4l2-ctrls: add DV RX audio sampling rate and
+>> present controls
+>>   2d80995a1329 media: i2c: it6625: use the standard audio rate and
+>> present controls
+>>   62dfd7c0e599 media: uapi: it6625: remove the driver-specific audio controls
+>>
+>> would make sense (I didn't check if that's sufficient?)
+> 
+> Backporting the logic that added support for V4L2_CID standard
+> controls makes sense to me.
 
-It's not a Pi 5, but the Raspberry Pi Model B Rev 2 mentioned in the
-cover letter. Mainline supports it too, and the device tree isn't the
-problem: I instantiate the DS2482 from userspace through new_device.
+If we backport, then the tc358743 patch must also be backported.
 
-The problem is that this Pi is my production home automation system and
-the only one with the DS2482 attached. It's a custom system booted over
-NFS root, not built with any distribution or build tool (not even
-buildroot), so moving it to a new kernel isn't a single command, and I
-don't want to break a live system. I'll test on the real hardware once
-I get the system to a recent kernel, but I can't promise when.
+Regards,
 
-> don't get me wrong, but to put it a bit naively, the fix just improve
-> the timing?
+	Hans
 
-Not only. Since commit 377195c438fc ("W1: w1_therm: release the bus
-during conversion on externally powered devices") from 2011 the driver
-released the bus while an externally powered sensor converts. Your
-commit dca5480ab7b7 fixed the parasite case without the strong pullup,
-but it made the lock depend on the strong pullup only. Since v6.5 an
-externally powered sensor holds the bus for the whole conversion, too.
-I think that was a side effect, the changelog only talks about the
-parasite case.
+> 
+> Hermes,
+> 
+> What patches are needed to be backported to 7.4 to avoid future
+> usage of the it6625-specific controls?
+> 
+> Thanks,
+> Mauro
+> 
 
-What it means on a bus with other slaves, all of them on one channel of
-an emulated DS2482-800, mainline with and without the patch:
-
- - nothing else can use the bus for 750 ms per conversion. The longest
-   read of a DS2413 while a DS18B20 was read over and over is 843 ms
-   without the patch and 52 ms with it. A DS2413 doesn't latch its
-   inputs, so a switch which is pressed for less than that is missed. I
-   have 31 DS2413 and 16 DS18B20 on one DS2482-800, still on 5.10, and a
-   current kernel would hit me exactly there.
-
- - the sensors of a bus can't convert at the same time any more: reading
-   3 DS18B20 in parallel takes 2.60 s without the patch and 1.04 s with
-   it.
-
-The patch doesn't touch the case you fixed: a sensor in parasite power
-mode, or with an unknown power mode, still holds the bus when the strong
-pullup is off. I tested a parasite powered DS18B20 with strong_pullup=0
-next to other slaves, and no conversion was disturbed.
-
-I'll explain this in the changelog of v2.
-
-About your case: the "Before" code in your regression report, from 4.9,
-releases the bus for an externally powered sensor too, and you couldn't
-reproduce the 85 degrees with 4.9. So I assume the sensors on the
-Tarragon board are in parasite power mode, or at least report so, and
-then this patch keeps holding the bus for them as now.
-
-Could you please confirm that with the ext_power attribute of the sensor
-(0 means parasite)?
-
--- 
-regards,
-Mariusz Białończyk
-https://skyboo.net | https://github.com/manio
