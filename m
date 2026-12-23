@@ -1,118 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797997187;
-	b=gQxGPOfCyRfKw5kRDStkKBoUyq2+5y0Vroc3sz4mrj1gxQxvJAGXeq+mKd5J9YqDT+J3
-	 AMg0Syfjx7sO1N8NClSnC54d7YnvTvLOQN3/8TLREYIwNp9KTREvFWUbjJku8F1a+LWto
-	 EUGgNEWREgAaTTLwmfRMrCJ9K82HNTbwpGeeAXyZvPJj79WJxSM01xYYkQ6G3nGMnBah8
-	 2O27tjED6Fcf0kWoO0bZWzyPrKXjJemACbHJ049MBEmbAvK4ZY2dukpkOj6v290RZWsY+
-	 EH/z4WM7bQq0JXEmBZIoeOqrRpMArLEjMhQreUFUxXjumMUrHg9gCSXLZopRPLf0G8g==
+	t=1797997192;
+	b=pi38Ekd67sLIX8uZAZQoHs5E8aAWmRCUOxBc0oyMuRly08SFE6L9lihZp+z1O34ztGV9
+	 4z7ByD6o2EGGs7EwdS7NHvIYvBWQa1NwffPyEM13ggJAGl4HCE3USFB9jGeEo9v1Cuovs
+	 fqkR1VGODik6AL+XhTUmnarmlZRDs3xzJsqhHr/z+KAunAeaYc/pqEHxiVAQAMWZS+0za
+	 fmQbY4Pxr/s+QZR4zy7iPHnmv3hFM+9DmK2GdV40Y80bbNfVdHHE+edHJbYa816g/CO4v
+	 DK8MHZ0mn6rqgcnfs/eTriF+RYcYOKuiaFCqusjwpRa+b9EKT2LqhZ09BJ2Bgsy7k3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797997187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797997192;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=PBn6EXJrgwolUYxQwzTJIZoR6sacDreesbW7m5Mz4Po=;
-	b=nRr2YE5m9HiXFKWJIfqMBy8gG7ytc7AUsCYd2YX1Ux5mKxj/35wqH2cmqoh1sm+CSGDA
-	 /YmiR7FSoL63QN843wcm+9QXr5m1dsdd6547H1OIpFNZlhC4T43zxplMCSP2EF0QfT58p
-	 5pQfjgaHjOCg6uQ2B91j55FSUISWpivc55dqCVYdrDpNdty7gaimtx5h7wa2Yvtg4H9eB
-	 L8wm3jDakqXLkMEi70IRqgp5AKOG3nAT8dpz/VkmBP22EqMVw1g15pn6qAJA6bWJcPAUq
-	 Z4SozQZTmcYlteBNmygqhNcX0EWKzwGpHYpfyBWj0hhSUgTJRiJztctEMl7ZNog1f1Q==
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=OjX9h3Zkq3vtquWRS4ps2T3CfRfgkNolMb47cxYb7u4=;
+	b=UzLZjOpmmQ95rURPxqdBOaHscoWXlEMQbKcIb2jut5DWDZP06wALRKaz3GCtlwptF7n4
+	 CN0kQHOiy4PBHmMQvXoqMqOHdhd1NiBMozDfaABjRokQq7Z4AsSwBjD8uLiiMWslGPwPW
+	 eMc7K/AwGg1fffYaOSNQqMfLRWe9bZUQBlPy16gCW0wfYpnGyXIwEvqf8EjF2draioHwK
+	 c+uPGPDMfNUST2dAapjA0grnBri9gOHb927tJ/DTZ/j+BNUhj/pwvhhXfAlOl8FKWu6rc
+	 Pd/9/LhoMrH0SeY/uOAzMDw//T2cPRpnPhL7E4VBuGAHFZuZqI40v03ewILG7GpoGww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=HRduDa+L;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=FmkyGZYu;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E7B2606A333
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:39:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E7B2606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66217606A337
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:39:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66217606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=HRduDa+L
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8f27d31fc4cso636924b3a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:39:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=FmkyGZYu
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1bbf8d5afe9so1001553c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:39:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797997187; x=1798601987; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=kernel.dk; s=google; t=1797997191; x=1798601991; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PBn6EXJrgwolUYxQwzTJIZoR6sacDreesbW7m5Mz4Po=;
-        b=HRduDa+LINQgR5o/Ij1UyTXaLiHOQEmJa0cQkg/Sm27WdNhKHsOsu73KBkj7efSzWB
-         zW2zPre4S6TM8jXdMTcmvp6Ft2jKMuiVM9GhTi/T/BaaOwEaZepBsOk7KzCkZLnKyFjy
-         VFqJrX8Qkpou5iXWBWvsLuBhyddeA4GbUzQ4kn+vMjhM6gLDuuMX9DZDt6HcTmq9dPUB
-         aiZthy6LlbkYe8v6v7zXPuUIyFJxtJo6bA9nKRrVg0fwj7Kt99A4swawtYgFYqxoTD/J
-         V4kmiUwbrjC747n+5CGx94JrjXfrf3dvOt31TBOCLXMHV79B17j8QqSJIXmSqN4cgqqv
-         PJ8g==
+        bh=OjX9h3Zkq3vtquWRS4ps2T3CfRfgkNolMb47cxYb7u4=;
+        b=FmkyGZYuGtwmcUzo+J11h53mBbKoAFpx43vE9Q/wIAHRpI5XW+TYGxkdM1Cu7ztmEK
+         Zco6qFq+adBe08l1Se0qp6Q+ZTEclMczPZZQWDbHQpX2lfOiYQUPinnRvACwx6j7sDHQ
+         NfRMg/6hAdbZ8D2qrVJ1+lzPYUjvnp0HSusWbxfmw3aEvmDTH9aQ2Lxo6kRiWgp3vVw+
+         2yqvnEnsoj5n9CBPNWSX2s/SN3hWi6vMcKxgmS98K0f8hZwur1OG1Pc1uhkh4qA5f35h
+         fn0Uf4tR+aajpeNY7MaRWW5eysjLIV7yWgSoSgJrZSjQBh9uSXqaU0YYFgucAV3yKzlg
+         3D2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797997187; x=1798601987;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PBn6EXJrgwolUYxQwzTJIZoR6sacDreesbW7m5Mz4Po=;
-        b=yUDD2DrPG2Ma5VOQfI0l/h4lnutmRN9Evf9ZsI3LlD8+Yr26cO9bJiG3KSdLfAdnNK
-         AV++c+iNqRncU9B2KFyHAWqt5ARF6ieEOpa2ckW8l5KSMHOrIx2M+XvpfunVxvCTAQUj
-         UxuW3OBcG9ZbdSjwZf+v7C52TvreivgR3d0R8xQcs8jJNsO3IGaY4ghejhXKscXjsvMl
-         tJZVpm5JfVKvri9Uh+DeZiGfL2SlrvWlLe6LFPcxmBeJtLu3hJIYtoCRsU0FPJzvWc52
-         c3fWektLt/k9Dx3dht59VrHQO03AfnwTs/NsZhlpv/eRu4+MK4OYb12IeYZAkmLBS1Hv
-         vmXw==
-X-Forwarded-Encrypted: i=1; AL+hErEmEKZk59slyxqIKmMaRy2E5RpaeNLlIfDF8QBACaYjl8DMWoO6C//aa/P3ZnvodSPCx09jZ6TL0HIab7Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHL0Zd7hw5GMYpt/UlStpr0RyUhJS9/4UyJt+KxrIo6qFL9jjOJ
-	z2yltxXMatnIApg4zwtjCjYpTJnaVa3t4FNR0HF70U4ZsKb/9p7OZBac1vCHbTEqbEc=
-X-Gm-Gg: AZFdTZf0Y/cFkuxdW2sHZx6pP4qZOEZuv9h/05BPVri1L32bwCQNO43Fl7YyyHxlovg
-	5ZVeGukJCMwVXaXBn3jHVvMe/YwaZCOZX6iQBTbzk6Wu91SkVsgL7ptZzby6X3lRDG4kR+cvnA9
-	0JhRvClBz2sc6bbN+NmuEjQqRaojoBTzY0kYlspt8okI2L5wkw4M0QwOLMAW5V/Lv6m9YYsnnt8
-	BJqZHZwcMQthe6hZlJtYOgfoIyCra0hnnJk+krlwkPa4egm7ioO+sPBziFY+EBc0jzOJxZPJlIU
-	eciWwT3h4Gt+4eXW3fCqN6TLTxBq+QnOq++lf1npdqWYGr9CaKOcv69slJNnIrsgsFhwnJW0rdU
-	/ErL4kdaJgbbO4mHJfN/v+UqhXzu7hux59PPtACyrGKCRfp0dH1wjdmohTGzGnNJzrqhkwL6U50
-	3V69aw95n6umGM7PMc5bU7AHZI7ohzueemSOD+iNEF6EIps9As00ohri6V/fx8eqfxYNMzA6bab
-	ShQXtE83b6N7RCNNNZ0yfJtQvP+U9x3y8xHOVQsYLGkmS+gGgnBTHmh8sc5Q+ORGobezUk/DjcB
-	s9VAWUspgNmaGss9xM36DapHMSafTtj169ohHtMb0iB8oBjmmex17m98U0p2HieMHtIfwX42MIu
-	J60Mp9ACg0EqW
-X-Received: by 2002:a05:6a00:178b:b0:8e1:af82:d3b3 with SMTP id d2e1a72fcca58-8f274dca1b5mr3987804b3a.23.1797997186545;
-        Tue, 22 Dec 2026 19:39:46 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.241])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.39.38
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 19:39:46 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: tony.luck@intel.com,
-	reinette.chatre@intel.com,
-	ben.horgan@arm.com,
-	james.morse@arm.com
-Cc: Dave.Martin@arm.com,
-	babu.moger@amd.com,
-	fustini@kernel.org,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	fenghuay@nvidia.com,
-	shuah@kernel.org,
-	skhan@linuxfoundation.org,
-	corbet@lwn.net,
-	rdunlap@infradead.org,
-	brendan.higgins@linux.dev,
-	david@davidgow.net,
-	raemoar63@gmail.com,
-	x86@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	kunit-dev@googlegroups.com,
-	linux-doc@vger.kernel.org
-Subject: [RFC PATCH v2 01/25] resctrl: Prepare CLOSID selection for policy groups
-Date: Wed, 23 Dec 2026 11:38:56 +0800
-Message-Id: <20261223033920.69380-2-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261223033920.69380-1-cuiyunhui@bytedance.com>
-References: <20261223033920.69380-1-cuiyunhui@bytedance.com>
+        d=1e100.net; s=20260707; t=1797997191; x=1798601991;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OjX9h3Zkq3vtquWRS4ps2T3CfRfgkNolMb47cxYb7u4=;
+        b=GJYa3YvRJjka3ho5D53gIKfXcXWzaDod3EGCZmH0M6wqsuuwGlr+28EHo064dTJGUS
+         4MlLdgayMl9J1Qm5Fd2rdYrhqfAn2K5OoRqj6zoER8pvGOUJ3idpKIMHFnPXYSe2ZEQ4
+         Kp+ORP6D1vQjGyGGBKeZkd6Yp3US5pUuyuLnraibwu2uYQe3fk/hrap8KmQOuSLhnkB1
+         TFZHZR3J94WnxYIDvMay5XqdFELus8roH2Z3bd67Zk7L+aC6F8qi/VMRbKs/6APHm6mc
+         WGPsfMavwk1VLFojV6ujNBsMAwgF+OXhsfD68ZdWKedbW+YQK5VSgLy4SR+6LiSXqRqb
+         Jo9A==
+X-Forwarded-Encrypted: i=1; AL+hErGaGoj/tpLkgEX4zzpd4FLWLzawijb/7a2/KyFw7KjOZYod2C/1/UnjVlXlYjCW/NCRuuGIRKeOWfRyeA8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBhDOdHCeMV4N+7hLew5Ea5Q3XzzN+sz+jOtbQ5x0liAWTwyHF
+	WtwNWgposQN9L2OCIAE0zxGlC+GEBvbBDpTmHRS5f6KmaEHYWtI0plMkDnsWLatA7nI=
+X-Gm-Gg: AZFdTZezX4ZqBVosxhT7PiCtcB5odp9/G2lajUPasT5HpOa9c/jJ2VqGkrtvwH6lfkI
+	8rmPFcjM6hVA1Fxqqz8AfoBmtvY7sMP1ruUa7aiAuRo+LpfwipwQJ6mQ/uC95iqUDN/oCv4kgP2
+	gQ/J4H9X/PCNwa7wacdbXulZCjI/wEdS3zfSEKXg0xslBUCRTV3Grmo7Izq4X3D4KaOubT6eKut
+	Vi+rfB9TqBH9TjHpG6rH4Lz8gwnMwB1K7afEi37jyCaaO2ExtMSTKBRHUiYYhup+GlVGa+jbfhn
+	ZLx3MXKEA1KAn4iQX3rf+2oKNSXTtnJYCaRyCwz+N6AfhOOkbd847zYUffmcKFADf1pxXQGmm2x
+	MCDWg2Hs8j/2XNfi94lGM/+8b8sE8ch1zSFBn5oJsaX5GIrj0HoH3Cfs3KGp2lGd6L6yNjGrWNf
+	53PTVA4JQRh1DjiXpPrVs4JrVf9EzSiN0ZwZmYSw7iA8B9MrMEMfwPcpRMWlEwPjVQ3lWzW0REO
+	yP+MPon2uZhiy57BB0yPjE1bi8lKq2fezkc200E8ywC+5a+kwrTdppO54O3Ka0jCTR+ojd+K5fv
+	e+EONtSMLejqwBtSkuH5GnE0vSlwpX5iNr+5tsIr4jaG3EHgAmUbbx36f+pKcQ6ktXCNHta38Vn
+	kSNrv5gAZ+dn9NorxHBVeMowb/al1K9ZS6zTPxhDmfRyDdQqplkdjqCdelt3q3KI9ZsDYiS0Q
+X-Received: by 2002:a05:701a:cb8b:20b0:1c8:2aa:425 with SMTP id a92af1059eb24-1c9b8e1439dmr3859762c88.12.1797997191468;
+        Tue, 22 Dec 2026 19:39:51 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm37831921c88.7.2026.12.22.19.39.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 19:39:51 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Pavel Begunkov <asml.silence@gmail.com>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Yun Wang <arsenova@a7snv.com>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ John Fastabend <john.fastabend@gmail.com>, io-uring@vger.kernel.org, 
+ bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261219034738.2729132-1-arsenova@a7snv.com>
+References: <20261219034738.2729132-1-arsenova@a7snv.com>
+Subject: Re: [PATCH 0/3] io_uring: fix bpf_link release deadlock and loop
+ task_work wait
+Message-Id: <179799719037.13110.1515211093001580428.b4-ty@b4>
+Date: Tue, 22 Dec 2026 20:39:50 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,117 +106,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-Policy groups can use request IDs beyond the ordinary CLOSID range. On
-systems where RMIDs depend on CLOSID, selection must account for dirty
-RMIDs across the wider range before those IDs can be used.
+On Sat, 19 Dec 2026 03:47:48 +0000, Yun Wang wrote:
+> Since commit aa001b5a2660 ("io_uring: put request files before posting
+> the completions"), __io_submit_flush_completions() drops request files
+> with __fput_sync() while holding ctx->uring_lock. io_uring files are
+> still deferred, because releasing a ring takes its uring_lock.
+> 
+> A BPF_LINK_TYPE_STRUCT_OPS link attached to a ring has the same
+> problem: bpf_link_release() runs bpf_io_unreg() synchronously, and that
+> takes io_bpf_ctrl_mutex and then uring_lock. Dropping the last
+> reference to such a link under ctx->uring_lock self-deadlocks inside
+> io_run_loop(), and across two rings it is an AB-BA lock inversion.
+> (patches 2 and 3)
+> 
+> [...]
 
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
- fs/resctrl/internal.h |  2 +-
- fs/resctrl/monitor.c  | 28 ++++++++++++++++++++--------
- fs/resctrl/rdtgroup.c |  2 +-
- 3 files changed, 22 insertions(+), 10 deletions(-)
+Applied to io_uring-7.5, thanks!
 
-diff --git a/fs/resctrl/internal.h b/fs/resctrl/internal.h
-index e62a277de..3228fabd9 100644
---- a/fs/resctrl/internal.h
-+++ b/fs/resctrl/internal.h
-@@ -417,7 +417,7 @@ bool closid_allocated(unsigned int closid);
- 
- bool closid_alloc_fixed(u32 closid);
- 
--int resctrl_find_cleanest_closid(void);
-+int resctrl_find_cleanest_closid(u32 first, u32 limit);
- 
- void *rdt_kn_parent_priv(struct kernfs_node *kn);
- 
-diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
-index b9336464c..6cd5303ac 100644
---- a/fs/resctrl/monitor.c
-+++ b/fs/resctrl/monitor.c
-@@ -232,6 +232,8 @@ static struct rmid_entry *resctrl_find_free_rmid(u32 closid)
-  * resctrl_find_cleanest_closid() - Find a CLOSID where all the associated
-  *                                  RMID are clean, or the CLOSID that has
-  *                                  the most clean RMID.
-+ * @first: First CLOSID to consider, wrapping around to zero.
-+ * @limit: Exclusive CLOSID limit for this allocation.
-  *
-  * MPAM's equivalent of RMID are per-CLOSID, meaning a freshly allocated CLOSID
-  * may not be able to allocate clean RMID. To avoid this the allocator will
-@@ -242,31 +244,32 @@ static struct rmid_entry *resctrl_find_free_rmid(u32 closid)
-  *
-  * Return: Free CLOSID on success, < 0 on failure.
-  */
--int resctrl_find_cleanest_closid(void)
-+int resctrl_find_cleanest_closid(u32 first, u32 limit)
- {
- 	u32 cleanest_closid = ~0;
--	int i = 0;
-+	u32 i;
- 
- 	lockdep_assert_held(&rdtgroup_mutex);
- 
- 	if (!IS_ENABLED(CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID))
- 		return -EIO;
- 
--	for (i = 0; i < closids_supported(); i++) {
-+	for (i = 0; i < limit; i++) {
-+		u32 closid = (first + i) % limit;
- 		int num_dirty;
- 
--		if (closid_allocated(i))
-+		if (closid_allocated(closid))
- 			continue;
- 
--		num_dirty = closid_num_dirty_rmid[i];
-+		num_dirty = closid_num_dirty_rmid[closid];
- 		if (num_dirty == 0)
--			return i;
-+			return closid;
- 
- 		if (cleanest_closid == ~0)
--			cleanest_closid = i;
-+			cleanest_closid = closid;
- 
- 		if (num_dirty < closid_num_dirty_rmid[cleanest_closid])
--			cleanest_closid = i;
-+			cleanest_closid = closid;
- 	}
- 
- 	if (cleanest_closid == ~0)
-@@ -1876,8 +1879,17 @@ static int closid_num_dirty_rmid_alloc(struct rdt_resource *r)
- {
- 	if (IS_ENABLED(CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID)) {
- 		u32 num_closid = resctrl_arch_get_num_closid(r);
-+		u32 idx_limit, last_closid, last_rmid;
- 		u32 *tmp;
- 
-+		/* Include request IDs that can have RMIDs in a policy mount. */
-+		idx_limit = resctrl_arch_system_num_rmid_idx();
-+		if (idx_limit) {
-+			resctrl_arch_rmid_idx_decode(idx_limit - 1, &last_closid,
-+						     &last_rmid);
-+			num_closid = max(num_closid, last_closid + 1);
-+		}
-+
- 		/* For ARM memory ordering access to closid_num_dirty_rmid */
- 		mutex_lock(&rdtgroup_mutex);
- 
-diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-index c56cc1507..ca8828fe5 100644
---- a/fs/resctrl/rdtgroup.c
-+++ b/fs/resctrl/rdtgroup.c
-@@ -192,7 +192,7 @@ static int closid_alloc(void)
- 
- 	if (IS_ENABLED(CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID) &&
- 	    resctrl_is_mon_event_enabled(QOS_L3_OCCUP_EVENT_ID)) {
--		cleanest_closid = resctrl_find_cleanest_closid();
-+		cleanest_closid = resctrl_find_cleanest_closid(0, closid_free_map_len);
- 		if (cleanest_closid < 0)
- 			return cleanest_closid;
- 		closid = cleanest_closid;
+[1/3] io_uring/loop: check task_work_pending() before sleeping in io_loop_wait()
+      commit: 70cd010f372233edf428b085b96a17b889ca88f0
+
+Best regards,
 -- 
-2.39.2 (Apple Git-143)
+Jens Axboe
+
+
 
