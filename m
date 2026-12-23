@@ -1,57 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.83.148.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798038208;
-	b=YoLQVpYeqYVAi3fIis8XifybSjsiIZZ5onffTDoyoUCVqOxJzE3kFJ/Uoq7TrJKLdvJT
-	 PT11g1sNo8ObuKy7lNaVNtUvZyYsgq/y48vVrgRBCItJJ7KklCMFvAW+LBhz2zU1xZr7R
-	 +Wcdh/3i8281m/+P7lgomiFhBSNhU3ZIcgfNtLcLIW5tD7fVCw9Ens+zdJ4NkWLlv9ldc
-	 Kw4mnYZmhSCtNOv9h+E01V7rhr8Q8T6VP24g/F8vvE+C+jCgwP7vnv1Min5H9JJXYSFr+
-	 VgmebStdgxew18EFOSKiGjx6800R/ILl2LNsh3Fx+nzZe52k+RMt9JL6OU9G4NLIUpw==
+	t=1798038228;
+	b=EqmoHOyCYT/oL89wgGBWTC/cJm/gGWZhEXgx5zB1EZOnmP4a0IeeLfWoZjgMA1v46jBo
+	 QTtpcA6pGIk8i64MRn+Ft0M0oKpqwVVeJqHjPCus/QRPeUzhedpmrPND+mLZy09bO9ury
+	 hVWQfftnMisFZjkss3LJmouaeznfrDvEHooK/FBjX4pGM9kl1sbfrj0wDConNN2YvfYhV
+	 5L0jEnre7c9t5Aal7yRJCs90LGYBVkVBPXEcf5Fyg0RajiZHEMuNUoiUaMqbvsQCGvqf0
+	 gtrktB6itDWPcRXkSb3py/Wo6Oef1SpCNVwXJI7+K/7cZ0g9H0q6EtKkUVJln4PIf6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798038208;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798038228;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Originating-IP:X-ClientProxiedBy:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=JdfQa0hn9G5sgftnhxIusY81fnSplslEpYZvwjP6iJc=;
-	b=dSV80E+kHLcEhszjAuJ51arWGe86GRHIqSiBSAOLYNrbEx+5IxdJlC+o3xuV9TfM1jpe
-	 2Sd8/mWOzIUWBAR2qhOvZEJoiluslo+M59QML0OBUz/crj67Pl1JnswViLFGwya0gpwpo
-	 whOFtZz0XF3ZoAR/4gg/+ORrm27PAmzJh7TQQVD/BdHB4pgtuHlkXHtdW68Zh2MkMVj8f
-	 +DKmHN39HCGq+ZNFc5wWPvlC2useORuRO9QUwfxzG0Z6GShfdslw+uaZ+C0UnB4kpzHOK
-	 WaqDqlmR3XuEWMK3dvUSoTYho8wIbBqizCHFtxh9R5oHm+E7vSBAw1sZzqFt5D0sHJg==
+	bh=EY5GOgqmEfzsKlD6PWLgwhkwCoFSmtJhPSJBvIQPGdw=;
+	b=m8zFZC1qYPGdfmW0CWG0K2vNSF9uEXgxQy4JEnd/vWItNzH7llY+vVSfapg2PJa2OZE9
+	 AtGkUo4yBTJtd/sW3NfNBZZ/OwmpWSxPgoLKT3WKiQR9YahJpd+wPi/G3w9VP2SY97Xn/
+	 VzHRzEX2fUPcYE/kbRWljcYAXReaup8ruWUttfGAl5rscGahsLgz2ut3pmRdtl05cISwO
+	 P67HZkf8tIh44Swa9tcOvFSw/7rFnmISuuxjIgCb4UHB+SLrp7PUWapUPKNosCrH1kcS1
+	 qGJFN5miEytYYbNGMfkiXhGkzq6ZFib1FBnu/R+0E/i7GzTg269toYeA4MFeUEJ+C/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=AMMJcyTK;
-	arc=none smtp.remote-ip=109.224.244.17
-Received: from mail-24417.protonmail.ch (mail-24417.protonmail.ch [109.224.244.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=UDbSayy7;
+	arc=none smtp.remote-ip=35.83.148.184
+Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A9E9606A334
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:03:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A9E9606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE422606A31F;
+	Wed, 23 Dec 2026 15:03:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE422606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=AMMJcyTK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798038195; x=1798297395;
-	bh=JdfQa0hn9G5sgftnhxIusY81fnSplslEpYZvwjP6iJc=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=AMMJcyTK/8IjPdg/BAgM6WsEOj9FVcJ6Tp8pigiAQARXZOe4EmBm5bkmYPTqbZJLv
-	 NkxC/+TdWqBznxG4HFoR15+QP5CdHz4XS6yXlgRCruBIB4mmjuMUhZnNt4pxOarlik
-	 Ieqo4XoCEoSSiO9ZHms3LwZB+2u7BGRKoGscBpCrNmhBcRIP69glN0uP12/cok47RE
-	 pVy6LwMGFxEs3qGQTuBlsbhFGwML+jFULLNKu1vX59NO3HX4tzq4T58o2s/5Qs7XqY
-	 2hdxayeOTCE0onMxUcjIm83BSkjJ5UIw2C8AV1KBoSYxJW0xqqBsYQb9LnEIBEtdWr
-	 at/DPm4IiuXzw==
-Date: Wed, 23 Dec 2026 15:03:08 +0000
-To: Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: Ryan Prinz <rc4d5a@protonmail.com>, Eric Snowberg <eric.snowberg@oracle.com>, linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] ima: fix OOB read of restored digest fields in ima_show_template_data_ascii
-Message-ID: <20261223150247.2803424-1-rc4d5a@protonmail.com>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: 0bbb3483618104fe5a6669c22084de8e89b2a02c
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=UDbSayy7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1798038227; x=1829574227;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=EY5GOgqmEfzsKlD6PWLgwhkwCoFSmtJhPSJBvIQPGdw=;
+  b=UDbSayy7OLPr3+ZGRDO7lQaCXS12dsPzdnyOCOEh3+dAVcIh/7k3EM8U
+   3aiL3i8Zj7IQqZ6XJEkB30n8+qYAVtK1VuHOmF1mP+tYEaza1vQ3aEUro
+   m19DORITe9usUsmHnch+Xj1NiKNYEnMMFUvbHaHnVNRIp9L/bsr+V1eVN
+   /3es9/hzuQf+OKR3XRfOtAmF+KZfcStE4PK/X8hgwhLIBY1po3oyuGfs2
+   w6dS+Q85gzK9b7+iy01eg4YIaoss90OUurZNc7qC83uLqshiphAkVu1zb
+   Y0P7D1SOURgkpQgjJLpY38xLB1LnXglpjo48yf/Ofr+KfjeuN+Za6/AUo
+   w==;
+X-CSE-ConnectionGUID: wMJ5PMa3SK2D0i8bu9lDYA==
+X-CSE-MsgGUID: /GRc8XF8R5yQYiCSgMhNUA==
+X-IronPort-AV: E=Sophos;i="6.29,122,1794873600"; 
+   d="scan'208";a="37589774"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 15:03:45 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:29253]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.33.65:2525] with esmtp (Farcaster)
+ id aaa2bcf8-b5c8-49cf-bbf0-421422e1c2e4; Wed, 23 Dec 2026 15:03:45 +0000 (UTC)
+X-Farcaster-Flow-ID: aaa2bcf8-b5c8-49cf-bbf0-421422e1c2e4
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 23 Dec 2026 15:03:45 +0000
+Received: from dev-dsk-sieberf-metal-1a-7543e84d.eu-west-1.amazon.com
+ (172.19.116.227) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Wed, 23 Dec 2026
+ 15:03:43 +0000
+From: Fernand Sieber <sieberf@amazon.com>
+To: Bjorn Helgaas <bhelgaas@google.com>
+CC: Lukas Wunner <lukas@wunner.de>, =?UTF-8?q?Ilpo=20J=C3=A4rvinen?=
+	<ilpo.jarvinen@linux.intel.com>, Shuai Xue <xueshuai@linux.alibaba.com>,
+	Priyank Rathod <rathodpriyank@google.com>, <linux-pci@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <nh-open-source@amazon.com>, "Hendrik
+ Borghorst" <hborghor@amazon.de>, Fernand Sieber <sieberf@amazon.com>
+Subject: [PATCH v4 0/3] PCI: pciehp: Handle a populated slot whose power control reads off
+Date: Wed, 23 Dec 2026 17:03:34 +0200
+Message-ID: <20261223150337.65562-1-sieberf@amazon.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,68 +86,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 
-Restored measurement entries (the CONFIG_IMA_KEXEC handover from the
-previous kernel) copy template field data verbatim from the handover
-buffer without content validation.  Rendering an entry through
-ima_show_template_data_ascii() assumes algorithm-prefixed digest
-fields contain an "<algo>:" prefix.  With no colon, strrchr()
-returns NULL and the pointer is advanced to 0x2, faulting the
-task; with a trailing colon, the pointer lands one byte past the
-allocation and buflen wraps, reading heap memory beyond the field.
+pciehp derives the slot state at probe from enumeration and trusts
+Power Controller Control afterwards.  That bit only reflects the last
+value written and has no defined default, so a platform can hand over a
+populated slot with it set to off.  A removal request then logs
+"Already disabled" and leaves the devices bound to hardware that may be
+gone.
 
-Normal runtime entries always carry the prefix and a NUL, so only
-restored data can hit this.
+Patch 1 turns power on at probe for such a slot, so Power Controller
+Control and the power indicator agree with the driver's state.  Patch 2
+makes pciehp_get_power_status() report a failed read instead of
+decoding it as a power state.  Patch 3 makes __pciehp_disable_slot()
+remove enumerated devices even when power control reads off, which
+covers any other way of getting there.
 
-Return without rendering when the colon is missing or the prefix
-does not fit in the field data.  Well-formed fields render exactly
-as before.
+Changes in v4:
+- Patch 2: treat any failed Slot Control read as -ENODEV, not only
+  PCIBIOS_DEVICE_NOT_FOUND, since a failed read zeroes the value and
+  that decodes as power on (Sashiko review, Priyank Rathod)
+- Patch 2: keep the slot in ON_STATE when the disable path bails out
+  with -ENODEV, since the devices stay enumerated (Sashiko review,
+  Priyank Rathod)
+  https://sashiko.dev/#/patchset/20261221155332.92609-1-sieberf@amazon.com?part=2
+- Patch 3 unchanged, with Priyank Rathod's Reviewed-by
 
-Fixes: 4d7aeee73f53 ("ima: define new template ima-ng and template fields d=
--ng and n-ng")
-Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
----
-The fault occurs while the reader holds ima_measure_mutex, taken at
-open in _ima_measurements_open().  The faulting task dies without
-releasing held mutexes: with panic_on_oops=3D1 the kernel panics; with
-panic_on_oops=3D0 the system keeps running, but subsequent opens of
-the measurement files block on the mutex until reboot.  Measurement
-stores are unaffected; they take ima_extend_list_mutex.
+Changes in v3:
+- New patch 2: pciehp_get_power_status() returns -ENODEV when the Slot
+  Control read fails or reads all ones, and __pciehp_enable_slot(),
+  __pciehp_disable_slot() and the sysfs power attribute propagate it.
+  Without it, patch 3 would let a port that reads all ones reach
+  remove_board(), which deadlocks against an upstream removal holding
+  pci_rescan_remove_lock across free_irq() (Sashiko review, confirmed
+  by Priyank Rathod)
+  https://sashiko.dev/#/patchset/20261218134501.3198-1-sieberf@amazon.com?part=2
+- Patch 3 no longer claims to cover a port that no longer responds:
+  patch 2 now bails out before it
+- Patch 1 unchanged, with Priyank Rathod's Reviewed-by
 
-Reproduced on a KASAN kernel by rendering both malformed shapes
-through ima_show_template_digest_ng(): unpatched, the trailing-colon
-field produces a KASAN global-out-of-bounds read of size 1 in
-ima_print_digest() and the no-colon field a null-pointer dereference
-fault that kills the reading task; patched, both fields render
-without incident.
+Changes in v2:
+- Power on at probe only if the slot is occupied and its MRL is closed,
+  which also leaves a port that reads all ones alone (Sashiko review,
+  Priyank Rathod)
+- Clear the presence and link changes latched by the power-on write
+  before notifications are enabled (Sashiko review, Priyank Rathod)
+- New patch, removing devices below a slot that reads powered off
+  (Sashiko review, Priyank Rathod)
+- Cite PCIe r5.0 sec 7.5.3.10 for the missing default of Power
+  Controller Control
 
-AI Disclosure: An AI assistant was used to assist with the
-analysis and testing. I have verified the issue, the fix, and the
-test results myself and take responsibility for this contribution,
-per Documentation/process/coding-assistants.rst.
+v1: https://lore.kernel.org/all/20261217131140.84093-1-sieberf@amazon.com/
+v2: https://lore.kernel.org/all/20261218134501.3198-1-sieberf@amazon.com/
+v3: https://lore.kernel.org/all/20261221155332.92609-1-sieberf@amazon.com/
 
- security/integrity/ima/ima_template_lib.c | 4 ++++
- 1 file changed, 4 insertions(+)
+This series was prepared with the help of an AI coding assistant.
+I have reviewed and tested all of it.
 
-diff --git a/security/integrity/ima/ima_template_lib.c b/security/integrity=
-/ima/ima_template_lib.c
-index 9bd80ca1159a..75d177a89de5 100644
---- a/security/integrity/ima/ima_template_lib.c
-+++ b/security/integrity/ima/ima_template_lib.c
-@@ -88,6 +88,10 @@ static void ima_show_template_data_ascii(struct seq_file=
- *m,
- =09case DATA_FMT_DIGEST_WITH_TYPE_AND_ALGO:
- =09case DATA_FMT_DIGEST_WITH_ALGO:
- =09=09buf_ptr =3D strrchr(field_data->data, ':');
-+=09=09if (!buf_ptr || buf_ptr + 2 > field_data->data +
-+=09=09    field_data->len)
-+=09=09=09return;
-+
- =09=09if (buf_ptr !=3D field_data->data)
- =09=09=09seq_printf(m, "%s", field_data->data);
-=20
---
-2.51.2
+Fernand Sieber (3):
+  PCI: pciehp: Power on an occupied slot whose power control reads off
+  PCI: pciehp: Return -ENODEV if Power Controller Control can't be read
+  PCI: pciehp: Remove devices below a slot whose power control reads off
+
+ drivers/pci/hotplug/pciehp.h      |  2 +-
+ drivers/pci/hotplug/pciehp_core.c |  5 +--
+ drivers/pci/hotplug/pciehp_ctrl.c | 31 +++++++++++++----
+ drivers/pci/hotplug/pciehp_hpc.c  | 57 +++++++++++++++++++++++++++----
+ 4 files changed, 79 insertions(+), 16 deletions(-)
+
+
+base-commit: c4a46bcc9cc566d36ea60384fd66187a6f24708c
+-- 
+2.47.3
+
+
+
+
+Amazon Development Centre (South Africa) (Proprietary) Limited
+29 Gogosoa Street, Observatory, Cape Town, Western Cape, 7925, South Africa
+Registration Number: 2004 / 034463 / 07
 
