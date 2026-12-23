@@ -1,47 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798012952;
-	b=RCtH9rp0WeOMVahYiqeAYJxooCPZcOpzyu1vqlyCrfl41JUosnez4lA57PARLz37dLQH
-	 4Eo+QxfPrzymmMMroMzAVjJllX9qqroAouLIeSSf3dFGaxs+krz6IUMilgKux8LZaLLNn
-	 I4YHJpz6CTZQHg4VspwlFn7H4xcUhlSt6v91/2hM+QBuPHuDXhVGKFrHPTHEf/L7ZVM02
-	 vSU5AoGUOnJOqJqCG1mdMbJzvNFTA8EcJ7ThkoZm+QFkWMS4naDmln9dRYJiQatcuHLru
-	 aQAk/56kBghbSqD1dU2UndYdRFLtkoCfcaIor4dEPdWnG6izkOuZzGN5F+3nuOCirNw==
+	t=1798013009;
+	b=e2VW0+vFADQe0SLSy0LwUNjiiTlviIJtQB1BC4/Wm6uWGbEB55CVoW2xbUPWtUB+SwTW
+	 DdaupywB8e5LwamE4auT/M8swCw6Ttn8EcfS/lJGZaEeLOkXMf/368GgJeRebH4D+TVSj
+	 8CotRWf+qCtmeyIQhlPkq0YCcPsKfZ5ebN0UhMwTF6tK0SuWzcPsBM2fRwSHily4fq5Mq
+	 YhEXNqCdVOHBNRTnMJmB1M+EWbcvf85qw1pc3L0Mv7UR5d4Qj2OX58MYEVPsHqklY1JvK
+	 cMoY142YR9t9cYRYslENxBBDPcHV24Ml+9dDSE0JDy0ZwZ4xMY5RrExNdOPpoKxDIUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798012952;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013009;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=5DXtdM8vDurWtc+AypgRQ1NZuNipDo+O8hb5zRZSPVA=;
-	b=BWFX97mLXf+0mQyvtPnjtgVope++sSRGTUAi+b8/RkoNTbwxOBXJmA3rKMDSg9LHoEyf
-	 0cxdPqpwYSsHQNZGGDbNr0tgKqXNFjpm+e1/v3H2JUTCSkwJqxKtchnDvm+V1DNDjKkvU
-	 oVmpFxG+c3H8K4UgxcNQHgREms8fmTSQ6nWGiBQDm0qCqXPYefNc20CMN9HTnrWfA9qs1
-	 EinOg1Sre27IZcw5a21yiczzMYWeMg0a3MGIy0zcDc/3fVRTL9txCDbk9uyaiFkaxvXuv
-	 vfoo15/IQZAwlGCk5eF5/xh+KlUChDVghrf2Q7pPq5S1fHkNgwWYUgzkC6rH7TNy/JA==
+	bh=moEnNSp2v9Fn0HmtjHrp+9KBNZ+EGvTuJXx72djrS4U=;
+	b=dgHIzwbc0zSf1pPEKWSqTNjGhCRFe+zosAt8fsDzMxm8m1SakvW+2UInAI6jl8r/RGC0
+	 yrNp3neyWYH52362dLo4g0RFU2wU8yV9hFLlJr3M9CfRs0OvPDHs+9cVDTZdtF8lDLISs
+	 cVy2ZadE9fv1g0cD8N73pbmBsRiwugeecZpHlDoLb+VbHBDEMovKxohBtq7lsI9af06vC
+	 QvJtyWhUsDUWCscDcBJp22rbUqnREH3/daOegKzv9+LD6eH5sgHZs3wwMgX+oYskSBpFY
+	 vkiCDtrcHfp73io2xi8W1UK27rUl6jsUrzoES1T4YpwVrRcq5ve9Zy6d+uWdWftHNFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eA3Kteyy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VABiuSUS;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B8EA606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:02:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D840606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:03:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D840606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eA3Kteyy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F7E71F000D9;
-	Wed, 23 Dec 2026 08:02:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798012952;
-	bh=5DXtdM8vDurWtc+AypgRQ1NZuNipDo+O8hb5zRZSPVA=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=eA3Kteyy6/oTeSm6eEvFZ8eeoqLbVQHYFzGFBfAYwQ6fvr9Fx4GmhEV+lRmJ//yL/
-	 xmaVmcAQY85EaGK1M59R9p3lGtqSOsMcXMc9Y/bfUclpuYZYSbrWtzaH7BhyAw3XHE
-	 v6PuyO8s4LoZkezSzSBI4ale6L56XYAiZv+qYlmoXStSWeLpfYbTn4J6+1aXDBzvCc
-	 BMoO5DssfnFbDdokF6eq9PYk+JIvI96EJjGyOL8rJ5zfnybdz8vx/RpZkG3S1itxuf
-	 kCcsKmjLrPvsQpHkvtODWxhJXyzkbDNJqk8nVMo/mjh6VsYsn6xzhmdxxmeTY9WnEs
-	 aR6Zijs4MRPpA==
-Message-ID: <ecffaa04-a595-4f5a-aec6-31a38c05f5e7@kernel.org>
-Date: Wed, 23 Dec 2026 16:02:28 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VABiuSUS
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso981238a12.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:03:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798013009; x=1798617809; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=moEnNSp2v9Fn0HmtjHrp+9KBNZ+EGvTuJXx72djrS4U=;
+        b=VABiuSUSSAmqtB03xIUhN7Wsu7d5QU37S29zRSScY1Wyk4HQUhpAK+jXL/AO5wxIM6
+         2OECHTyZbaFGYcQyu7eExshqDy5n6yvCmJOBPoukjBHpTJ2RmG+w/TIESfJRmTbe2GJV
+         WHd5tEaVcLDvTuEla+NOXPIlyNEqBSYydt5VGAS2XIDsr/sNzTcHOBHOnKyWuEmevUIf
+         J/h1yWkbe/Cb1ARYV5afEW26WkptNuRwp5ZQ9EDf0ioPdqcbWqzCHpaIin4dNuF+XsPY
+         c035c9pAg5ZiL8STXGaA+3cbiuW+aIWAC2Oe2BRcvruzEKNF38sDEHWkAxEkZog/DwYM
+         MLeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798013009; x=1798617809;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=moEnNSp2v9Fn0HmtjHrp+9KBNZ+EGvTuJXx72djrS4U=;
+        b=APXMKbR7C4CNzHj/NF8Ay2wHfgr/cz+x2o89n6QGzP1+xgthttX9QD3E3t15g5McRs
+         EnKCoPsKf2zybnXAp0ihhzEoyF4tkz2CZ3D8YlrWnyVmVunlH0S3NnDWE2d7GzcU5vva
+         PFFnNroTpsdXRW4EcGp7aucKRdBEYtpLZW70CeN9fFJCT5iIS8YCjl+PxGVmtybkjy84
+         bTVod8Cqa8yMVrfZ44pufPJ0lQCtp52VtrfrXeySKsvhXKTSYufbfJSCDyPKukOtY19z
+         oFqW4I4kd17sZL0V0kxJIK3k4r3m/M6zLN74ftBjnmVB5fqlRdxStTSxj7cZbeJqvwKh
+         jMcw==
+X-Forwarded-Encrypted: i=1; AL+hErEz5feVP1dq12os3R4aGvuZ2U5k6zEgbUAJYCoImczxPChXdzw012AVef7sghj1wcEpz17ydq52OdfoLWE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHPCTlRtyOavvv3ZspbWNlL55xSJ1xWcRxAU9ScecPLxRTdhw+c
+	GyMy+JsfQdbSNuxgkJHd7GzpxkVxMIsdrzQzc9BX47YH1RrzpwDZQyHR
+X-Gm-Gg: AZFdTZezN4Q+XAfY/1Na5Jqg07CYKpU3/vd4btRxz1Obr0TUdDGAMuHN1xZsFxIjTO3
+	hF9KK5wiUKrjJ+KAT2ye5qup0UmKhz0In7DAOgB5DyPabINd50qBMgBDkuW142BPk55oyFLZsCD
+	jtK9nSZGBtd5SZ9I/j0syYcAF/2dWHveihV26oJeZ6eYw573g9k+LeOPIj7vvb03FsArpS5Ppj2
+	ZDN/fsURmsxwSjjUE879H+y/8bbNFlV4iicN6H9vFGBEW/P1kgkKG1Xw664HbIN0CGtZijhYu2X
+	sg1xUVF2DdrJonE3UPQnssWaODFaIOqoPuR/3SVJIMr1mEbs9YmDOq8sxCAABzdMF1Z0fgMvDd8
+	j13enX9jjVZYQJglHZn1/XWiucmoGnOx5kUDRIEVfEOHADdiubQhc4tdY1vDGqKAEfJCLGabaf5
+	gHB3xdyGSg494Zjf81zWl/ZXpk2OSsEu9SBvwXUDdLuMkpJzS5P06ZpuNDCCKBsL3tooKrq/2O4
+	FlwAL0uR/gDt6RM8xwByyc6h4iCkHAlWOl7swMeGIpp+MD3LwPv9qfoxyXZjyxmHoqUIXrq1XHa
+	SqtKMclFxQyUg/lSETolNs27hmyDPXSKpLO73lga+hPrN+ZaVmG7ZvxRhiWbMbh7KaBvW+QWXnH
+	5BWdKutfpJYHgCAY=
+X-Received: by 2002:a17:90b:588d:b0:3bb:9176:cfbd with SMTP id 98e67ed59e1d1-3bbbb5bf91emr4279868a91.30.1798013008501;
+        Wed, 23 Dec 2026 00:03:28 -0800 (PST)
+Received: from embedsky001.tail6d6b2f.ts.net ([183.34.142.35])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb830e7970sm14711391a91.15.2026.12.23.00.03.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 00:03:28 -0800 (PST)
+From: Yonghao Zhang <hyz3367@gmail.com>
+To: mathieu.poirier@linaro.org,
+	andersson@kernel.org
+Cc: arnaud.pouliquen@foss.st.com,
+	linux-remoteproc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yonghao Zhang <hyz3367@gmail.com>
+Subject: [PATCH v3 0/3] remoteproc: core: Fix the error unwind paths
+Date: Wed, 23 Dec 2026 16:03:16 +0800
+Message-Id: <20261223080319.1633948-1-hyz3367@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,292 +98,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, Yohan Joung <jyh429@gmail.com>,
- linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org,
- j-young.choi@samsung.com, yunjae00.jo@samsung.com, keosung.park@samsung.com,
- Jeuk Kim <jeuk20.kim@samsung.com>
-Subject: Re: [PATCH 3/3] f2fs: add ioctl to force out-place-update per file
-To: Jeuk Kim <jeuk20.kim@gmail.com>, Jaegeuk Kim <jaegeuk@kernel.org>
-References: <20260828072017.44569-1-jeuk20.kim@samsung.com>
- <20260828072017.44569-4-jeuk20.kim@samsung.com>
-Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <20260828072017.44569-4-jeuk20.kim@samsung.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 8/28/26 15:20, Jeuk Kim wrote:
-> Out-place-update can only be enabled for an entire filesystem, via the
-> "mode=lfs" mount option or the ipu_policy sysfs entry. There is no way
-> to force OPU on a single file. Add F2FS_OPU_FL and
-> F2FS_IOC_{SET,GET}_OPU_FILE to control OPU on a per-file basis.
-> 
-> Reject OPU for pinned, swap, and device-alias files because they require
-> stable block addresses. The flag forces OPU without enabling LFS mode,
-> so block allocation may still use SSR.
-> 
-> The flag is kept in the on-disk i_flags word, so it survives umount and
-> inode eviction. An older kernel preserves the bit but ignores it and
-> applies its normal update policy to the file.
+Patches v2 1/4 and 2/4 have been applied by Mathieu Poirier. v3 1/3 and
+2/3 correspond to v2 3/4 and 4/4, respectively. And v3 3/3 is a cleanup
+patch by Arnaud Pouliquen that factors out rproc_release_resources() on
+top of v3 2/3.
 
-Hi Jeuk,
+---
+Changes in v3:
+- 1/3 (was v2 3/4): Remove the dev_err() when stop() is missing
+  (Mathieu), and rewrite the changelog.
+- 2/3 (was v2 4/4): Move the dev_err() out of the checking of the
+  remote processor state, correct the comment (Mathieu), add Tested-by
+  from Arnaud, and rewrite the changelog.
+- 3/3: Add Arnaud's patch to factor out rproc_release_resources(). It
+  was tested on an Allwinner T153 (sun8iw22) with an E907 remote core,
+  covering normal shutdown/detach and the failure paths of the boot and
+  attach recovery.
 
-Thanks for the patch, can you please explain more about the scenario of this
-new flag?
+v2: https://lore.kernel.org/all/20261124071409.972-1-hyz3367@gmail.com
+v1: https://lore.kernel.org/all/20260929075453.2324597-1-hyz3367@gmail.com
 
-Thanks,
+Arnaud Pouliquen (1):
+  remoteproc: core: Factor out rproc_release_resources()
 
-> 
-> Signed-off-by: Jeuk Kim <jeuk20.kim@samsung.com>
-> ---
->  fs/f2fs/data.c            | 25 ++++++++++----
->  fs/f2fs/f2fs.h            |  9 ++++-
->  fs/f2fs/file.c            | 69 +++++++++++++++++++++++++++++++++++++--
->  include/uapi/linux/f2fs.h |  2 ++
->  4 files changed, 95 insertions(+), 10 deletions(-)
-> 
-> diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-> index 618e6fc2da0c..2babfcf1dae5 100644
-> --- a/fs/f2fs/data.c
-> +++ b/fs/f2fs/data.c
-> @@ -1639,12 +1639,13 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
->  	unsigned int start_pgofs;
->  	int bidx = 0;
->  	bool is_hole;
-> -	bool lfs_dio_write;
-> +	bool opu_dio_write;
->  
->  	if (!maxblocks)
->  		return 0;
->  
-> -	lfs_dio_write = (flag == F2FS_GET_BLOCK_DIO && f2fs_should_opu(inode) &&
-> +	opu_dio_write = (flag == F2FS_GET_BLOCK_DIO &&
-> +				f2fs_should_opu(inode) &&
->  				map->m_may_create);
->  
->  	if (!map->m_may_create && f2fs_map_blocks_cached(inode, map, flag)) {
-> @@ -1685,7 +1686,7 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
->  
->  next_dnode:
->  	if (map->m_may_create) {
-> -		if (f2fs_lfs_mode(sbi))
-> +		if (f2fs_lfs_mode(sbi) || f2fs_is_opu_file(inode))
->  			f2fs_balance_fs(sbi, true);
->  		f2fs_map_lock(sbi, &lc, flag);
->  	}
-> @@ -1715,9 +1716,10 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
->  		goto sync_out;
->  	}
->  
-> -	/* use out-place-update for direct IO under LFS mode */
-> +	/* use out-place-update for direct IO under LFS mode or on OPU files */
->  	if (map->m_may_create && (is_hole ||
-> -		(flag == F2FS_GET_BLOCK_DIO && f2fs_should_opu(inode) &&
-> +		(flag == F2FS_GET_BLOCK_DIO &&
-> +		f2fs_should_opu(inode) &&
->  		map->m_last_pblk != blkaddr))) {
->  		if (unlikely(f2fs_cp_error(sbi))) {
->  			err = -EIO;
-> @@ -1804,13 +1806,13 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
->  		if (map->m_multidev_dio)
->  			map->m_bdev = FDEV(bidx).bdev;
->  
-> -		if (lfs_dio_write)
-> +		if (opu_dio_write)
->  			map->m_last_pblk = NULL_ADDR;
->  	} else if (map_is_mergeable(sbi, map, blkaddr, flag, bidx, ofs)) {
->  		ofs++;
->  		map->m_len++;
->  	} else {
-> -		if (lfs_dio_write)
-> +		if (opu_dio_write)
->  			map->m_last_pblk = blkaddr;
->  		goto sync_out;
->  	}
-> @@ -2862,6 +2864,9 @@ bool f2fs_should_update_inplace(struct inode *inode, struct f2fs_io_info *fio)
->  	if (f2fs_is_pinned_file(inode))
->  		return true;
->  
-> +	if (f2fs_is_opu_file(inode))
-> +		return false;
-> +
->  	/* if this is cold file, we should overwrite to avoid fragmentation */
->  	if (file_is_cold(inode) && !is_inode_flag_set(inode, FI_OPU_WRITE))
->  		return true;
-> @@ -2899,6 +2904,9 @@ bool f2fs_should_update_outplace(struct inode *inode, struct f2fs_io_info *fio)
->  	if (is_inode_flag_set(inode, FI_OPU_WRITE))
->  		return true;
->  
-> +	if (f2fs_is_opu_file(inode))
-> +		return true;
-> +
->  	if (fio) {
->  		if (page_private_gcing(fio->page))
->  			return true;
-> @@ -4357,6 +4365,9 @@ static int f2fs_swap_activate(struct swap_info_struct *sis, struct file *file,
->  	if (f2fs_readonly(sbi->sb))
->  		return -EROFS;
->  
-> +	if (f2fs_is_opu_file(inode))
-> +		return -EINVAL;
-> +
->  	if (f2fs_lfs_mode(sbi) && !f2fs_sb_has_blkzoned(sbi)) {
->  		f2fs_err(sbi, "Swapfile not supported in LFS mode");
->  		return -EINVAL;
-> diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
-> index e85d4db3a401..79f3f365432a 100644
-> --- a/fs/f2fs/f2fs.h
-> +++ b/fs/f2fs/f2fs.h
-> @@ -3322,6 +3322,7 @@ static inline void f2fs_change_bit(unsigned int nr, char *addr)
->  #define F2FS_NOCOMP_FL			0x00000400 /* Don't compress */
->  #define F2FS_INDEX_FL			0x00001000 /* hash-indexed directory */
->  #define F2FS_DIRSYNC_FL			0x00010000 /* dirsync behaviour (directories only) */
-> +#define F2FS_OPU_FL			0x01000000 /* File always uses out-place-update */
->  #define F2FS_PROJINHERIT_FL		0x20000000 /* Create with parents projid */
->  #define F2FS_CASEFOLD_FL		0x40000000 /* Casefolded file */
->  #define F2FS_DEVICE_ALIAS_FL		0x80000000 /* File for aliasing a device */
-> @@ -3598,6 +3599,11 @@ static inline bool f2fs_is_pinned_file(struct inode *inode)
->  	return is_inode_flag_set(inode, FI_PIN_FILE);
->  }
->  
-> +static inline bool f2fs_is_opu_file(struct inode *inode)
-> +{
-> +	return F2FS_I(inode)->i_flags & F2FS_OPU_FL;
-> +}
-> +
->  static inline bool f2fs_is_atomic_file(struct inode *inode)
->  {
->  	return is_inode_flag_set(inode, FI_ATOMIC_FILE);
-> @@ -4944,7 +4950,8 @@ static inline bool f2fs_should_opu(struct inode *inode)
->  	if (f2fs_is_pinned_file(inode))
->  		return false;
->  
-> -	return f2fs_lfs_mode(F2FS_I_SB(inode));
-> +	return f2fs_lfs_mode(F2FS_I_SB(inode)) ||
-> +		f2fs_is_opu_file(inode);
->  }
->  
->  static inline bool f2fs_is_sequential_zone_area(struct f2fs_sb_info *sbi,
-> diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-> index 37d4e5c8dbcb..09731ad05d70 100644
-> --- a/fs/f2fs/file.c
-> +++ b/fs/f2fs/file.c
-> @@ -3558,6 +3558,9 @@ static int f2fs_ioc_set_pin_file(struct file *filp, unsigned long arg)
->  		goto done;
->  	} else if (f2fs_is_pinned_file(inode)) {
->  		goto done;
-> +	} else if (f2fs_is_opu_file(inode)) {
-> +		ret = -EINVAL;
-> +		goto out;
->  	}
->  
->  	if (F2FS_HAS_BLOCKS(inode)) {
-> @@ -3606,6 +3609,62 @@ static int f2fs_ioc_get_pin_file(struct file *filp, unsigned long arg)
->  	return put_user(pin, (u32 __user *)arg);
->  }
->  
-> +static int f2fs_ioc_set_opu_file(struct file *filp, unsigned long arg)
-> +{
-> +	struct inode *inode = file_inode(filp);
-> +	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
-> +	struct f2fs_inode_info *fi = F2FS_I(inode);
-> +	__u32 opu;
-> +	int ret;
-> +
-> +	if (get_user(opu, (__u32 __user *)arg))
-> +		return -EFAULT;
-> +
-> +	if (!S_ISREG(inode->i_mode))
-> +		return -EINVAL;
-> +
-> +	if (f2fs_readonly(sbi->sb))
-> +		return -EROFS;
-> +
-> +	ret = mnt_want_write_file(filp);
-> +	if (ret)
-> +		return ret;
-> +
-> +	inode_lock(inode);
-> +
-> +	if (!opu) {
-> +		/*
-> +		 * Direct writes issued while the flag was set may still be in
-> +		 * flight with their blocks unwritten, so drain them before
-> +		 * f2fs_file_read_iter() stops serializing against them.
-> +		 */
-> +		if (f2fs_is_opu_file(inode))
-> +			inode_dio_wait(inode);
-> +		fi->i_flags &= ~F2FS_OPU_FL;
-> +		goto done;
-> +	}
-> +
-> +	if (f2fs_is_pinned_file(inode) || IS_DEVICE_ALIASING(inode)) {
-> +		ret = -EINVAL;
-> +		goto out;
-> +	}
-> +
-> +	fi->i_flags |= F2FS_OPU_FL;
-> +done:
-> +	f2fs_mark_inode_dirty_sync(inode, true);
-> +	f2fs_update_time(sbi, REQ_TIME);
-> +out:
-> +	inode_unlock(inode);
-> +	mnt_drop_write_file(filp);
-> +	return ret;
-> +}
-> +
-> +static int f2fs_ioc_get_opu_file(struct file *filp, unsigned long arg)
-> +{
-> +	return put_user(f2fs_is_opu_file(file_inode(filp)) ? 1 : 0,
-> +			(__u32 __user *)arg);
-> +}
-> +
->  static int f2fs_ioc_get_dev_alias_file(struct file *filp, unsigned long arg)
->  {
->  	return put_user(IS_DEVICE_ALIASING(file_inode(filp)) ? 1 : 0,
-> @@ -4740,6 +4799,10 @@ static long __f2fs_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
->  		return f2fs_ioc_get_dev_alias_file(filp, arg);
->  	case F2FS_IOC_IO_PRIO:
->  		return f2fs_ioc_io_prio(filp, arg);
-> +	case F2FS_IOC_SET_OPU_FILE:
-> +		return f2fs_ioc_set_opu_file(filp, arg);
-> +	case F2FS_IOC_GET_OPU_FILE:
-> +		return f2fs_ioc_get_opu_file(filp, arg);
->  	default:
->  		return -ENOTTY;
->  	}
-> @@ -4936,8 +4999,8 @@ static ssize_t f2fs_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
->  
->  	dio = f2fs_should_use_dio(inode, iocb, to);
->  
-> -	/* In LFS mode, if there is inflight dio, wait for its completion */
-> -	if (f2fs_lfs_mode(F2FS_I_SB(inode)) &&
-> +	/* For OPU direct writes, wait for any inflight dio to complete */
-> +	if ((f2fs_lfs_mode(F2FS_I_SB(inode)) || f2fs_is_opu_file(inode)) &&
->  	    get_pages(F2FS_I_SB(inode), F2FS_DIO_WRITE) &&
->  		(!f2fs_is_pinned_file(inode) || !dio))
->  		inode_dio_wait(inode);
-> @@ -5522,6 +5585,8 @@ long f2fs_compat_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
->  	case F2FS_IOC_COMPRESS_FILE:
->  	case F2FS_IOC_GET_DEV_ALIAS_FILE:
->  	case F2FS_IOC_IO_PRIO:
-> +	case F2FS_IOC_SET_OPU_FILE:
-> +	case F2FS_IOC_GET_OPU_FILE:
->  		break;
->  	default:
->  		return -ENOIOCTLCMD;
-> diff --git a/include/uapi/linux/f2fs.h b/include/uapi/linux/f2fs.h
-> index 795e26258355..ebfef7e88bcb 100644
-> --- a/include/uapi/linux/f2fs.h
-> +++ b/include/uapi/linux/f2fs.h
-> @@ -45,6 +45,8 @@
->  #define F2FS_IOC_START_ATOMIC_REPLACE	_IO(F2FS_IOCTL_MAGIC, 25)
->  #define F2FS_IOC_GET_DEV_ALIAS_FILE	_IOR(F2FS_IOCTL_MAGIC, 26, __u32)
->  #define F2FS_IOC_IO_PRIO		_IOW(F2FS_IOCTL_MAGIC, 27, __u32)
-> +#define F2FS_IOC_SET_OPU_FILE		_IOW(F2FS_IOCTL_MAGIC, 28, __u32)
-> +#define F2FS_IOC_GET_OPU_FILE		_IOR(F2FS_IOCTL_MAGIC, 29, __u32)
->  
->  /*
->   * should be same as XFS_IOC_GOINGDOWN.
+Yonghao Zhang (2):
+  remoteproc: core: Guard against a missing stop() in __rproc_attach()
+  remoteproc: core: Clean up after a failed recovery
+
+ drivers/remoteproc/remoteproc_core.c | 76 +++++++++++++++-------------
+ 1 file changed, 42 insertions(+), 34 deletions(-)
+
+
+base-commit: 7ad834322f1d5d4dc923aa6399346b4bfaab19a9
+-- 
+2.34.1
 
