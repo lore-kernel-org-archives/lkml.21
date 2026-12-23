@@ -1,80 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798068167;
-	b=W/2dhW57f7CXTCGxNcLm6TS5iC1vS1hXuVCTYuCWi412pC5+nbhLHJ26LeCuSY0nMlfe
-	 kfo0XdXdn6wT1Hck62ewlDzjjSPBo9HBGIorwE5ElW5VFErivBBUNct6+yL/7m0ooEBdU
-	 v8tNMhdEqqukIp8BWVk/KFI1awgnxjE4BRCsWwDt8TQbfScFD9ELLs7DMtnfaWuT3PfEw
-	 V/p0TYQDo5VBz6VGHqRGaJwoLDIXXax0La/Wz4VDzqKzlN75gqSSYKlHMzEbD2Ip+v4Gm
-	 M8Zy50B42q5HvMNBR6rfmP94IWHxRitMwS4iI2eor6oJYEgoGp2Q1sVELjoULmSsoXQ==
+	t=1798068246;
+	b=YSPEGzJlrrveS+ZQyLiU6Ft6KM+qHCMxh98upcsEFc09GLX0f1OoTeqMFOZ+/sfcqvGA
+	 EJeAHc6LBOduxBY4eMl/RHunjCTrYHjkBH02Nk4pcAX02uFmtWydhoem22WqdxDiGv6xE
+	 p3rUwh68Mpr5+UGBbM2iKeOtS+cYCTi12pwBXv1M+iS9HllpQ4ugejB+J+WX+Y8bUrJgo
+	 IF/Hr0BLD/0dnJ+WIA3ikJaMb6lQyKOd/kQ+afQn1SlfJit1PCCRfjkhswCYjXY0RJSjl
+	 9Ua/1LE3b8rHGXZABAbZfPIDrjBZkwZjUlAWyURQ0IuLCXBPL1Xg7qSIfe5YAbnjUBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798068167;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798068246;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ipFKu4YVUAM2YzG3+SlqCCsRlBasl82wHW8slE3ATFM=;
-	b=yO+e/owM7CSGHzsYmuJX52eTThhsUgb18E2+kdKrgcOgKOt5GbCyhK3Sg1fKtTLSYcxo
-	 MKb7mrnQ1sJI+8vlUro6WS6t70aIS8mMw07n7DgMdO3rgJ8Oz5vAnAO6qij5w8BBhihIv
-	 YWSX+1+IZ0YIF1kPNs5BVyRFv2j/lpRmaZcxGAiFlJA3+2JTAOcEwKXdasvZFL5+m2/2/
-	 dXRU+GUxruZNtRDRBuMcRxMASVbifUlbfTPLl+fkqTrxSCidUX6nKaiOTIfilpcFfrLnV
-	 KfImInrBuVbBnPJjvz2ZfOPfB2P8Squcio7Itwkr8eT4Rpk9cnes22T1CQ30Ka+aosA==
+	bh=QLRZRj9qrpg2zBsllVsmo1aClQS5aLEHgI9wiierlFo=;
+	b=pLj9X7ZL3Huwo6nTLRM9LnD3Fc4SdEEY8Bf5ANaMvRfGlbsMvR35HsoS/fi4vLdYQj+c
+	 gJflZcgKXu9ZMTXl/Hwr+Hwf5Smi3SuLY5+V6YhsiFTN10K49zur41y3xstmbo9OX1gN/
+	 G3FIROIaOS4TBLhgHMoOnaoNaKas40p/iO6KJr0GpaB5cRJ0+qaCRHSgMiIS238ccUdVP
+	 GIhFwcjbX+l1N9YkQ12UgQjT4cK7IY10jwHnrkB5i2H5EtTBb+9m2y6MFg6dDQWjEgH+I
+	 F2wWD0Do9rdpJwkNQWCVqpMnVFbZZ/yPvulfdwSi0vwI/7xc2+SWGHG2G04CAjMYZYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QXvxyGgw;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=SJXQGM0H;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D057606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:22:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D057606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 485C2606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:24:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 485C2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QXvxyGgw
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=SJXQGM0H
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38a456f1491so3107770eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:24:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798068166; x=1829604166;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=ipFKu4YVUAM2YzG3+SlqCCsRlBasl82wHW8slE3ATFM=;
-  b=QXvxyGgw0M6E1M/4JszqS1WLIAN3Cdol3GdNa33VW3A/yknBMiLKRlYJ
-   J2EoKCMa3WxOYPnRoEoHKkruUcx4iVvcPlldoB0okI7qYebpS5Kk0+z8N
-   W68CXtW9j0Yfc0gCjMsWLBlpgQXO2k9Z8/EJN9v0ohWiECmAiCCz+IqiK
-   gvhlBGQ/8G7IroU3EaU4vMizLBXCdy4B4OqWmmZ3yWEFY/VlJkVL0YJwZ
-   b0TlX9AV+FC0oUMRI4jd+gi1PFbiDfar/9+CVIGldjopax+W/B2IxjG/6
-   ZlwPuhcIUwrhN1/RsIHlFcZyt9bA4ov/9mv2L/93R+9PPI1iyE+X8qHzV
-   g==;
-X-CSE-ConnectionGUID: nQcbS2NoSrSHE+rNFfGINQ==
-X-CSE-MsgGUID: GaCqAptySiiHS779iPIIHQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7188449"
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7188449"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 15:22:46 -0800
-X-CSE-ConnectionGUID: s6kCZdm9QMOaAAsgFk5vBQ==
-X-CSE-MsgGUID: a1n8tRoGTjqPa3/sO5BmAQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="19298316"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 23 Dec 2026 15:22:44 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgVfN-000000001YB-1SjE;
-	Wed, 23 Dec 2026 23:22:41 +0000
-Date: Thu, 24 Dec 2026 00:21:52 +0100
-From: kernel test robot <lkp@intel.com>
-To: Steffen Eiden <seiden@linux.ibm.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Ilya Leoshkevich <iii@linux.ibm.com>
-Subject: drivers/mtd/devices/mtd_dataflash.c:640:34: warning:
- 'sprintf' may write a terminating nul past the end of the destination
-Message-ID: <20261224001953.pryeQyus-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=mojatatu.com; s=google; t=1798068244; x=1798673044; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QLRZRj9qrpg2zBsllVsmo1aClQS5aLEHgI9wiierlFo=;
+        b=SJXQGM0HzWeoRu1uiB1nKwXt9x9gPvSWc1LscFEeVsq3JizNGwOOSI/V/EH4JUWxGP
+         Gq4qBNIJ0WTqPQILRS5V20AxbM5Bu0kumLmgg55nUr3uQW0elCVLYyIivQYTiXUyFr6s
+         eJOIAOn2g0BReQf0a22MQw7YOOm7aZ0V27IWM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798068244; x=1798673044;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QLRZRj9qrpg2zBsllVsmo1aClQS5aLEHgI9wiierlFo=;
+        b=W+oXkwiF/y9VkpKqDO6RIO1aqaL4wbcPe1KJCYXUVjnO9WW8vRgqsc+egBvccFMmyQ
+         eBDUgg44+qRteSXbKuEKFE33zRRqtdsXlLI+v3zpIpq4vD+bJ4BQHMuq8Tj13KqMR2Vd
+         AgoV7mrGS8OloyQg2mFrdW65SC67DlWsSXNItLCyCNqPercsX5iY/9dXHkP5Mcv4drMM
+         H0LkWqVYz1YbxK0VngqXwjEznYZwBXNeirX/bP8DA/gUY5J6oKhQdrdID3bbKj2B2uZc
+         0VbGrTBlF3tj9SOtEvAGzT88rEBFolbAtD/+zUSQGPS1w8wyI3XUrYrTz/qNDw9NbiLY
+         KlbQ==
+X-Forwarded-Encrypted: i=1; AL+hErEIIn4VjDvwhmxU3GonbLtZrCFT4ob9pSLp77sjaJk/CZFV6GJocBEGe9bsnK1LQPRDHYp4bZybhFvG64A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLaxTZfCbTRruOYgcN8JWC6U+HTN8I7QC53s3m8TQRpQFNwrBG
+	8A/1ctisoFWwXW0OFFeWDZ9j3cimQTHkVpkvCZejNYhCUHznUBaedS8Pmv/dnIqLmA==
+X-Gm-Gg: AZFdTZfQuzes+HXwO9HSKfGGVP2BfJTKsir8+8Pkoh2GPQJiPyk68a15Xj1/RA3/Oyk
+	DNI2pq4N5mVZTMt4yPXPqBGB84f2QGE6JAZsLF+4KmNBkTrfKg0dhDQWgF9G+fRurQ3OmnIsFKF
+	nUKKwuXvzjuORyuq8jHtUlPCO1u3tbsNUscj2GN3cNxaypxpYSX3XeI7MYUkCDKhtxQtdJ1QQnC
+	aPkBe2Ce4iFESCL67mx9fYYHuHycHfDldCJfqKB7f/KKqxd2EgCVmytDyq6/hYeNLGosvXjSkkD
+	QAE2G2hHVHIZdK6HypmQdqikZscUFyXcjoYpD2lP1LPcM5oOMGlQ+hsfZXkBQjU6wV6pzHrEf4f
+	tkQuKTyvX/CgX+eKr4sZ73Y6HjEEIzA49RzdwTJEdXAG/qUJIV0GwZz3xLYHTgi7FIyZTPD3fcQ
+	KrZa4vkNqETjhbPyctWPe/8feDf7boD1qeY//e3jSWg/V6ot6sSKO+P7sfAhXc4i1guLN9XX7sK
+	bUxY8PMWwH40JZ2B6Yn6lmEUvtk64EUkTvfV8KwTHnrl6CK8c50jiept6q2W2/yiqV+mt8DLESK
+	z55x02y1CjfHn2Xp24/dCUH8Nt269toVTTgKNiOaYl8thKIJjYpdp6KeuaFo
+X-Received: by 2002:a05:7301:5f07:b0:387:4ea2:b362 with SMTP id 5a478bee46e88-38b2783ca19mr9231465eec.30.1798068244273;
+        Wed, 23 Dec 2026 15:24:04 -0800 (PST)
+Received: from ?IPV6:2804:14d:5c54:4d67::1c9d? ([2804:14d:5c54:4d67::1c9d])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394418sm45142623eec.27.2026.12.23.15.24.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Dec 2026 15:24:03 -0800 (PST)
+Message-ID: <94da4943-d87a-4170-99a4-3d25a5a79da8@mojatatu.com>
+Date: Wed, 23 Dec 2026 20:23:59 -0300
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,226 +89,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net/sched: sch_qfq: handle reentrant qlen_notify in
+ qfq_dequeue()
+To: pikaball <pikaball@foxmail.com>, Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Jeremy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+References: <tencent_2E5E2B621ACC42565CE3B660BF47D5777505@qq.com>
+Content-Language: en-US
+From: Victor Nogueira <victor@mojatatu.com>
+In-Reply-To: <tencent_2E5E2B621ACC42565CE3B660BF47D5777505@qq.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Steffen,
+On 23/12/2026 10:17, pikaball wrote:
+> qfq_dequeue() caches q->in_serv_agg in a local pointer before calling
+> qfq_peek_skb(), which invokes the active child qdisc's ->peek()
+> callback. A child qdisc may drop its last queued packet during ->peek()
+> (for instance sch_netem feeding a zero-limit child qdisc) and call
+> qdisc_tree_reduce_backlog(), synchronously re-entering
+> qfq_qlen_notify() -> qfq_deactivate_class() -> qfq_deactivate_agg().
+> 
+> When that occurs for the last active class of the current in-service
+> aggregate, qfq_deactivate_agg() already charges it and selects a new
+> q->in_serv_agg via qfq_choose_next_agg(), unlinking that newly chosen
+> aggregate from its group slot with hlist_del() (setting pprev to
+> LIST_POISON2) and advancing grp->S.
+> 
+> Once qfq_peek_skb() returns NULL (len == 0), qfq_dequeue() continues
+> with its stale local in_serv_agg pointer and invokes
+> qfq_choose_next_agg() a second time:
+> 
+> 1. If another aggregate is eligible, the second qfq_choose_next_agg()
+>     overwrites q->in_serv_agg and strands the previously chosen
+>     aggregate: it still holds active queued packets, is no longer
+>     q->in_serv_agg, and has already been unlinked with LIST_POISON1/2.
+>     Subsequent class deletion, qdisc reset, or netns teardown enters
+>     qfq_slot_remove() and faults in hlist_del() on LIST_POISON2:
+> 
+>    [    5.827915] Oops: general protection fault, probably for non-canonical address 0xfbd59c0000000024: 0000 [#1] PREEMPT SMP KASAN NOPTI
+>    [    5.830230] KASAN: maybe wild-memory-access in range [0xdead000000000120-0xdead000000000127]
+>    [    5.832782] RIP: 0010:qfq_deactivate_agg+0x1a3/0xc40
+>    [    5.842289]  <TASK>
+>    [    5.842538]  qfq_qlen_notify+0x1b8/0x260
+>    [    5.843489]  qdisc_tree_reduce_backlog+0x13f/0x440
+>    [    5.844013]  qfq_delete_class+0x24a/0x530
+>    [    5.845912]  tc_ctl_tclass+0xf5e/0x1230
+>    [    5.851647]  rtnetlink_rcv_msg+0x37a/0xab0
+> 
+> 2. If no further aggregate is eligible on the second call,
+>     qfq_choose_next_agg() returns NULL and qfq_peek_skb(NULL, ...)
+>     dereferences a NULL pointer.
+> 
+> Reload q->in_serv_agg and retry whenever q->in_serv_agg changes or the
+> peeked class becomes inactive across qfq_peek_skb() (bounded because
+> each deactivation removes an active class and reduces sch->q.qlen), and
+> return NULL when qfq_choose_next_agg() finds no eligible aggregate.
+> 
+> Discovered by an AI code review agent and reproduced in QEMU (KASAN) on
+> an unmodified kernel without error injection: attach a root qfq qdisc
+> with two classes on lo, place sch_netem (delay) feeding a zero-limit
+> child pfifo under the first class and a normal pfifo under the second,
+> enqueue one packet into each class, let the delayed packet expire on
+> peek, and delete the second class.
+> 
+> Before this patch, deleting the second class faults on LIST_POISON2 in
+> qfq_deactivate_agg(). Tested against the reproducer in QEMU after this
+> patch, confirming clean packet delivery from the second class and clean
+> class deletion and qdisc teardown; tc-testing selftests were not run.
+> 
+> Fixes: 462dbc9101ac ("pkt_sched: QFQ Plus: fair-queueing service at DRR cost")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: pikaball <pikaball@foxmail.com>
+> [...]
+>   net/sched/sch_qfq.c | 19 +++++++++++++++----
+>   1 file changed, 15 insertions(+), 4 deletions(-)
+> 
+> diff --git a/net/sched/sch_qfq.c b/net/sched/sch_qfq.c
+> index 3e2b40b..bdade13 100644
+> --- a/net/sched/sch_qfq.c
+> +++ b/net/sched/sch_qfq.c
+> [...]
+> @@ -1151,7 +1158,11 @@ static struct sk_buff *qfq_dequeue(struct Qdisc *sch)
+>   		 * choose the new aggregate to serve.
+>   		 */
+>   		in_serv_agg = q->in_serv_agg = qfq_choose_next_agg(q);
+> +		if (!in_serv_agg)
+> +			return NULL;
 
-First bad commit (maybe !=3D root cause):
+Nit: can you add a DEBUG_NET_WARN_ON_ONCE(sch->q.qlen) before the return?
+Hitting it with packets still queued means a child notified that it was
+empty while still holding packets, which means qfq will stall until that
+class gets another enqueue.
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git =
-master
-head:   e6b0eb46651d498776aabd3d00e438187db6f289
-commit: b290b5bff8505b0eafa04684b10c50cccfc64013 s390/Kconfig: remove PCI d=
-ependency from HAS_IOMEM
-date:   2 months ago
-config: s390-randconfig-r2309-20261223 (https://download.01.org/0day-ci/arc=
-hive/20261224/20261224001953.pryeQyus-lkp@intel.com/config)
-compiler: s390-linux-gcc (GCC) 10.5.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
-/20261224/20261224001953.pryeQyus-lkp@intel.com/reproduce)
+Also please add a tdc test for this one.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
-the same patch/commit), kindly add following tags
-| Fixes: b290b5bff850 ("s390/Kconfig: remove PCI dependency from HAS_IOMEM")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224001953.pryeQyus-lkp=
-@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   drivers/mtd/devices/mtd_dataflash.c: In function 'dataflash_probe':
->> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
- a terminating nul past the end of the destination [-Wformat-overflow=3D]
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |                                  ^
-   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
-n 18 and 25 bytes into a destination of size 24
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
-         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     642 |    name);
-         |    ~~~~~
->> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
- a terminating nul past the end of the destination [-Wformat-overflow=3D]
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |                                  ^
-   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
-n 18 and 25 bytes into a destination of size 24
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
-         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     642 |    name);
-         |    ~~~~~
->> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
- a terminating nul past the end of the destination [-Wformat-overflow=3D]
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |                                  ^
-   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
-n 18 and 25 bytes into a destination of size 24
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
-         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     642 |    name);
-         |    ~~~~~
->> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
- a terminating nul past the end of the destination [-Wformat-overflow=3D]
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |                                  ^
-   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
-n 18 and 25 bytes into a destination of size 24
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
-         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     642 |    name);
-         |    ~~~~~
->> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
- a terminating nul past the end of the destination [-Wformat-overflow=3D]
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |                                  ^
-   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
-n 18 and 25 bytes into a destination of size 24
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
-         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     642 |    name);
-         |    ~~~~~
->> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
- a terminating nul past the end of the destination [-Wformat-overflow=3D]
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |                                  ^
-   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
-n 18 and 25 bytes into a destination of size 24
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
-         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     642 |    name);
-         |    ~~~~~
->> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
- a terminating nul past the end of the destination [-Wformat-overflow=3D]
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |                                  ^
-   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
-n 18 and 25 bytes into a destination of size 24
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
-         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     642 |    name);
-         |    ~~~~~
-
-
-vim +/sprintf +640 drivers/mtd/devices/mtd_dataflash.c
-
-34a82443b79dcda David Brownell      2008-07-30  617 =20
-1d6432fe10c3e72 David Brownell      2006-01-08  618  /*
-1d6432fe10c3e72 David Brownell      2006-01-08  619   * Register DataFlash =
-device with MTD subsystem.
-1d6432fe10c3e72 David Brownell      2006-01-08  620   */
-d89299428062708 Greg Kroah-Hartman  2012-12-21  621  static int add_datafla=
-sh_otp(struct spi_device *spi, char *name, int nr_pages,
-d89299428062708 Greg Kroah-Hartman  2012-12-21  622  			     int pagesize, =
-int pageoffset, char revision)
-1d6432fe10c3e72 David Brownell      2006-01-08  623  {
-1d6432fe10c3e72 David Brownell      2006-01-08  624  	struct dataflash		*pr=
-iv;
-1d6432fe10c3e72 David Brownell      2006-01-08  625  	struct mtd_info			*de=
-vice;
-0278fd3fa34fb02 Jingoo Han          2013-07-30  626  	struct flash_platform=
-_data	*pdata =3D dev_get_platdata(&spi->dev);
-34a82443b79dcda David Brownell      2008-07-30  627  	char				*otp_tag =3D =
-"";
-d4702669b0b64b8 H Hartley Sweeten   2009-10-07  628  	int				err =3D 0;
-1d6432fe10c3e72 David Brownell      2006-01-08  629 =20
-bf4afc53b77aeaa Linus Torvalds      2026-02-21  630  	priv =3D kzalloc_obj(=
-*priv);
-1d6432fe10c3e72 David Brownell      2006-01-08  631  	if (!priv)
-1d6432fe10c3e72 David Brownell      2006-01-08  632  		return -ENOMEM;
-1d6432fe10c3e72 David Brownell      2006-01-08  633 =20
-ec9ce52ef8f8496 Matthias Kaehlcke   2007-06-28  634  	mutex_init(&priv->loc=
-k);
-1d6432fe10c3e72 David Brownell      2006-01-08  635  	priv->spi =3D spi;
-1d6432fe10c3e72 David Brownell      2006-01-08  636  	priv->page_size =3D p=
-agesize;
-1d6432fe10c3e72 David Brownell      2006-01-08  637  	priv->page_offset =3D =
-pageoffset;
-1d6432fe10c3e72 David Brownell      2006-01-08  638 =20
-1d6432fe10c3e72 David Brownell      2006-01-08  639  	/* name must be usabl=
-e with cmdlinepart */
-1d6432fe10c3e72 David Brownell      2006-01-08 @640  	sprintf(priv->name, "=
-spi%d.%d-%s",
-44ee998db9eef84 Uwe Kleine-K=C3=B6nig    2024-02-07  641  			spi->controlle=
-r->bus_num, spi_get_chipselect(spi, 0),
-1d6432fe10c3e72 David Brownell      2006-01-08  642  			name);
-1d6432fe10c3e72 David Brownell      2006-01-08  643 =20
-1d6432fe10c3e72 David Brownell      2006-01-08  644  	device =3D &priv->mtd;
-1d6432fe10c3e72 David Brownell      2006-01-08  645  	device->name =3D (pda=
-ta && pdata->name) ? pdata->name : priv->name;
-1d6432fe10c3e72 David Brownell      2006-01-08  646  	device->size =3D nr_p=
-ages * pagesize;
-1d6432fe10c3e72 David Brownell      2006-01-08  647  	device->erasesize =3D =
-pagesize;
-17ffc7ba6d7ea68 Artem B. Bityutskiy 2006-06-22  648  	device->writesize =3D =
-pagesize;
-1d6432fe10c3e72 David Brownell      2006-01-08  649  	device->type =3D MTD_=
-DATAFLASH;
-6c33cafc794d07c Haavard Skinnemoen  2006-11-29  650  	device->flags =3D MTD=
-_WRITEABLE;
-3c3c10bba1e4ccb Artem Bityutskiy    2012-01-30  651  	device->_erase =3D da=
-taflash_erase;
-3c3c10bba1e4ccb Artem Bityutskiy    2012-01-30  652  	device->_read =3D dat=
-aflash_read;
-3c3c10bba1e4ccb Artem Bityutskiy    2012-01-30  653  	device->_write =3D da=
-taflash_write;
-1d6432fe10c3e72 David Brownell      2006-01-08  654  	device->priv =3D priv;
-1d6432fe10c3e72 David Brownell      2006-01-08  655 =20
-87f39f0493edf70 David Brownell      2009-03-26  656  	device->dev.parent =
-=3D &spi->dev;
-004b5e6031f4e9f Brian Norris        2015-10-30  657  	mtd_set_of_node(devic=
-e, spi->dev.of_node);
-87f39f0493edf70 David Brownell      2009-03-26  658 =20
-34a82443b79dcda David Brownell      2008-07-30  659  	if (revision >=3D 'c')
-34a82443b79dcda David Brownell      2008-07-30  660  		otp_tag =3D otp_setu=
-p(device, revision);
-34a82443b79dcda David Brownell      2008-07-30  661 =20
-5b7f3a500cd097d Artem Bityutskiy    2008-12-18  662  	dev_info(&spi->dev, "=
-%s (%lld KBytes) pagesize %d bytes%s\n",
-5b7f3a500cd097d Artem Bityutskiy    2008-12-18  663  			name, (long long)((=
-device->size + 1023) >> 10),
-34a82443b79dcda David Brownell      2008-07-30  664  			pagesize, otp_tag);
-5cacbfa9fe263b7 Jingoo Han          2013-04-06  665  	spi_set_drvdata(spi, =
-priv);
-1d6432fe10c3e72 David Brownell      2006-01-08  666 =20
-004b5e6031f4e9f Brian Norris        2015-10-30  667  	err =3D mtd_device_re=
-gister(device,
-3a8fb12ae9fdbb7 Dmitry Baryshkov    2011-06-02  668  			pdata ? pdata->part=
-s : NULL,
-3a8fb12ae9fdbb7 Dmitry Baryshkov    2011-06-02  669  			pdata ? pdata->nr_p=
-arts : 0);
-1d6432fe10c3e72 David Brownell      2006-01-08  670 =20
-d4702669b0b64b8 H Hartley Sweeten   2009-10-07  671  	if (!err)
-d4702669b0b64b8 H Hartley Sweeten   2009-10-07  672  		return 0;
-d4702669b0b64b8 H Hartley Sweeten   2009-10-07  673 =20
-d4702669b0b64b8 H Hartley Sweeten   2009-10-07  674  	kfree(priv);
-d4702669b0b64b8 H Hartley Sweeten   2009-10-07  675  	return err;
-1d6432fe10c3e72 David Brownell      2006-01-08  676  }
-1d6432fe10c3e72 David Brownell      2006-01-08  677 =20
-
-:::::: The code at line 640 was first introduced by commit
-:::::: 1d6432fe10c3e724e307dd7137cd293a0edcae80 [PATCH] spi: mtd dataflash =
-driver
-
-:::::: TO: David Brownell <david-b@pacbell.net>
-:::::: CC: Greg Kroah-Hartman <gregkh@suse.de>
-
---=20
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+cheers,
+Victor
