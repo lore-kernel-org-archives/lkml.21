@@ -1,143 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798046776;
-	b=QYHyarDyZdpCQadFSHE+FvaD6CssyELRm41deI2h83ULhMGhaMQLRChEgcrTOtVFmFk4
-	 01rlo+QNnNP8IVX8DDp+TjxjHrLO0hP30Gl+QX9IdBPTMdIiJawcGbMDsx91ly01E1Yei
-	 mcu6PtI895QNNVtrgvrNPI/tTmI9sjowvqa7KSSGx9RQqHBTJbIJaRd7jk1d42h4uN6o5
-	 r2OUl5KzMlVKKO8NciHSTjpjE8mPN5uVAQvA28XVSBRgIV45iGbovzfIRFTYyzDt7aLBj
-	 Vmpu6WZCBC6G5RqzdCnw2hf0KM8IS9Wq4JyGPWhcUkRV5xB//uh+8flxSTk29tjZOvw==
+	t=1798046860;
+	b=q4ew6glybc5VkTQ9C0PBW9L+0C3AykAgmqiw8Uyb1Spio1HpJkMniUrxYJWWNeVloooq
+	 c5vl7DHt0Kl+MCcDRME/DPSd5XGdjr9fAJUpECowxGDAvM0t86IDFWm3QCjLSi+QXBthc
+	 KMvBOSQXrDboyFtyPivCbFyyBjJThz1GMIqYYdtNdAHFFSTnXvu+AItm2amk+M5Ts6TWf
+	 kNXqgLzPdroy7JXTgrx64CGu830bm4ZRDvyakgZEBX92hy3Nb8fRZ5wuh4dv/OnZuZdiP
+	 a4ZQvWS2CfCyDRLCKOui+1iEdVwFiikEN4Haq8j9iI0xzD4ENmyjuzntMhOLleT+vOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046776;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=oDeibHHXV/taU+36E3mDOduZANHvmozwCJx5RdhyWbc=;
-	b=bls7XV32UF4Y1Pqc0maly2UHgbDCVBVs3fRKjYDYXgALyMJUSAFvwzga0zJ4hI5FL8XT
-	 +jnXZsyvgARp+pj7hfkiqmK6a9HsPMSqlK2/N/TIUX87z1T711WslTdomQHxYFCUdyrzI
-	 y1eULGkVokOsHeM7igDmwEyQeZrFgrQP16507tGjZLMcf6CuIe03bczca2niGS1eWmjxp
-	 FLRt+xZoVrfqpjyZdRc3qrigHu2UPz/UAsEJAbnKNmVeWyBvlFfjj8g5DW4CfcpKTM3lx
-	 uc0hllcOBGkfIfc0h+t+VSw5QZO3Vz9aRdgtyrhCAS5jay24VkLCdzhHbsfRYywp9ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046860;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=CBI7qHrAbpzu82MFJ6+jHjxPtMPf7LEPT8Q7n2rgOmY=;
+	b=kJJrTmDUeCnTgqgXoaaV/IiLG29dHhRgRi5Lm3uIu1r7r2BNoOHf9NIv/AjRC4ADxmgC
+	 AFIwnTpIjllubF+tNb4yOEQQp22NVdIDtrjUQdhIPhx7oV9vrkByYCWpZpDIFfQMGPzQH
+	 nW9y27c2sQfMCm1pH/KM3rJoQmBQ2YLaM1qMWifD2iMDzwHNKAkCL9uG/OT+/fNTFWixR
+	 +P70b/KMCVFL7NvOuKoEI5qd72ZtiJv0gTMK3nb6ItA1WdFLsEVB4RZY47rFDjmoUa/bY
+	 v5nx2Z8fqIpPEjG/w4dQvgh1ZSmtzzpUUQFZlenWhFmyB2icJ1+vmY8CAXB6oSW0QyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i1TQj8jD;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RsmdAdzT;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=vip.qq.com;
+	spf=pass smtp.mailfrom=vip.qq.com;
+	dkim=pass header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=iOfAuyAa;
+	arc=none smtp.remote-ip=203.205.221.153
+Received: from out203-205-221-153.mail.qq.com (out203-205-221-153.mail.qq.com [203.205.221.153])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD7E606A337
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:26:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FD7E606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63AE3606A334
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:27:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63AE3606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vip.qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vip.qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i1TQj8jD;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RsmdAdzT
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNFprwW3233204
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:26:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=oDeibHHXV/taU+36E3mDOduZ
-	ANHvmozwCJx5RdhyWbc=; b=i1TQj8jDH2omGTZm+z0iK+zykImZtCfNdjKvdlHW
-	MESDfZpeDfFde1PACwLY99v0/Yr1/dqZmKTES1Up+ccexIa1d9P7dCpJyPxIbsEj
-	vORDmmYNvi5bXSq82eJWkJi1VyAXxQewy/ob7nXfHrHXixjuAvpVLxBe8uLIXe8F
-	rhxT+p3oPzmXNEClXLGmILjI3KFcfmwpJ5ut2gqimlgb71694qMFGKceuTsgCyNw
-	Yc7sLa5WsATbfbOP2jldkkwT8l7XBt5QMjkQz7q8m4j/ZGZQzcKOdXnRBftUqbsl
-	WZ2XHVhf6055zQTt8HTLPB1XchQYxotVxVE19fWeqhWz5Q==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr9sta06a-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:26:15 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-9541f7a9888so297948785a.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:26:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798046774; x=1798651574; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oDeibHHXV/taU+36E3mDOduZANHvmozwCJx5RdhyWbc=;
-        b=RsmdAdzT2rUciaPcwjRUm0PIBoV6ZqbFjPps13AmwJyj4IS3kC2UwNiHNY3wvcXW7N
-         iJ4F06zOD2HsY43D6B2qSHO7ufQIxV4KBiyho4FBROEmevTIjTHj5vo/R/65+aNW+8no
-         8gUf/R7oEu5iqxglj+g2YSj734mnuB9CtbOpsv11wjqgtueiobZfwLGGE9chB9Cmwvpl
-         QUkSdj0sE2or5nUMdfZCdIc7D11cncgaqkMlGT/d+sQtltHmNjILhR7ChiS3rVbRQBge
-         DPP0D9HlLNgdQgn1HxyYP/Esntkj6mkWNZ+VH2xqP8xYhY8rb0+0yJucKxm1E2Qm+bjA
-         SPvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798046774; x=1798651574;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oDeibHHXV/taU+36E3mDOduZANHvmozwCJx5RdhyWbc=;
-        b=MeW8rFzQT7bVLsBdawkl9/9JTpv8UAR+Hh9FEAYFt3yYv3L48k1OJ7hWrl91bwHCB/
-         Z6EKB9vuxjnzo1NZiEfL5z4slsQNq/1P+t0rXqPZCu7Y9PYRII89WAaR6MBSL+9/Hc6Q
-         tO7VxJu2aL89jbM/23CvcbvkzlSZZGjkeEjmQ13BBaWPX8uosjsfUsxcj7MEVBAS3BM5
-         fz0lcHv2S5bCrhSgs0OZciwyOlp8DHj4fF2PAHgToks/CrT1Rj4lnuYDJg6AwtSt6eAp
-         iSMUY5E4Qdj/DAl7p+Xmerns/qk000IMT9ZSst+VCYdFMVXmbKum4xktnO3f4I8BKThc
-         hnbg==
-X-Forwarded-Encrypted: i=1; AL+hErGj0UhxB4zds+wqLYJkvPJDeCwhNlDWLSD/iP+y353RCNJQypp/uTuqEAtDTDOfPL/RYX50G9XXKkZVEOI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvH5BwRFzZYG3nPYTm/ftK86QJEUqxfgx23oSVF5ch1Dtdqk7s
-	Or6o5zANWIQcV5j3Wu92mknyQ50hIEWhvlfglA0P2Mymem6N6FMrP6hx8ssEJZO+ipxk2Vwtm69
-	dTOjf794sucBTb8oiGs0hQ/T7zp44SMdVwrfG3WJYTKpRgCSR0BSbTTxMeDTLAU5n5A8=
-X-Gm-Gg: AZFdTZcYxzm3xeEn2lv+3NKQno4SeA+MgpjsxGgeysIO78crootTefFl47idqPllQrm
-	UhpktohM47y48qIf9u59s7Rz0RRA1p8bCroEtQ9LtRniEHJNd5gAdy3kwCPXR1423ommbvYFnQ7
-	66p1lApoGAK0X5PoskHruP3YvglvHgwDTk66rpm7KsUxqZ2RL1tidK5FmPJx5YCJhkGsHxDCTji
-	ibjkZ7MzXFivrA8EeGDr52ZB1V3qv4TVe8k3gB526uCtFX1cRlhfVEEsqap255gyrz61njsIaxk
-	wTKpnlkPgM6efE0l4s/Qnt6dCtMou2bpa+ul0/j9nZRTV8osizuXIHDAzPIgvhpfZ+HeefG/0V3
-	8KwbwMXYEUqKUEtKbikSBk4hjdd1OME0u0EMBvYLGrb8kUKIVfRJHjmnlklvLmbiIsFIFiVilEI
-	o=
-X-Received: by 2002:a05:620a:3f97:b0:94b:4841:66c4 with SMTP id af79cd13be357-95629a30f06mr1128064585a.11.1798046774129;
-        Wed, 23 Dec 2026 09:26:14 -0800 (PST)
-X-Received: by 2002:a05:620a:3f97:b0:94b:4841:66c4 with SMTP id af79cd13be357-95629a30f06mr1128056685a.11.1798046773545;
-        Wed, 23 Dec 2026 09:26:13 -0800 (PST)
-Received: from localhost ([130.25.106.143])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a5c3sm422246f8f.3.2026.12.23.09.26.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:26:12 -0800 (PST)
-Date: Wed, 23 Dec 2026 18:26:12 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Serge Semin <fancer.lancer@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
-        Heiner Kallweit <hkallweit1@gmail.com>,
-        Russell King <linux@armlinux.org.uk>,
-        Richard Cochran <richardcochran@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
-        Jose Abreu <joabreu@synopsys.com>,
-        Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
-        netdev@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
-        Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>,
-        linux-rockchip@lists.infradead.org,
-        bcm-kernel-feedback-list@broadcom.com
-Subject: Re: [PATCH RFC net-next v2 10/11] net: stmmac: qcom-ethqos: Select
- SGMII loopback through match data
-Message-ID: <aywENLUN3RHplx-V@lore-desk>
-References: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
- <20261222-qcom_xpcs_nord_emac-v2-10-8c0578d96f8a@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=iOfAuyAa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
+	s=s201512; t=1798046854;
+	bh=CBI7qHrAbpzu82MFJ6+jHjxPtMPf7LEPT8Q7n2rgOmY=;
+	h=From:To:Cc:Subject:Date;
+	b=iOfAuyAanRI2rlFRNjw7ug14h/YH4nStVIOPEMefemhN3c92jl1Z5DHozbAPfLb2m
+	 kM1pqoCWgS/XzIkJxtxnvaO6spRxoUotNvzhT4wNVSk0O/Kjzcl5bc090GbQg272jq
+	 Vo4r9EJA6fy+Yhqw8VtBD8EhPznJL/ze9WCeSbVw=
+Received: from localhost ([122.4.67.128])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 6DD2C608; Thu, 24 Dec 2026 01:27:29 +0800
+X-QQ-mid: xmsmtpt1798046849tk8zgac2h
+Message-ID: <tencent_07CCECE85A180B76B493621ECC0534CB5505@qq.com>
+X-QQ-XMAILINFO: N/WmRbclY25GeQclGkH9eitZaQ9sZA7HBDm+YnfTj6rMGlLiLsJtB6e+lWDOs1
+	 ncQ+X1CGiHD+GRzUsECmITJ0XLcNBubP1rR6iSTNzOkTqXwQ9WWZkbr8cJRhq+7vgu8xak4uisSO
+	 TuqXneoAec0QFZ0QPi1AF3EbGorPdAVSq0eGDTfIsbUaG6bVr32M6jCuoXN5KRa6YWhiKQWtrNsz
+	 DlZpSX7NiXkCsZ2i1RACglZHIb/3v7wY9kQ8hIFceVD05FfchFdDW0YdxKlxYmciTG4ujW117kEI
+	 KmyYfZ5SmRedbtEQBUfBQMWQuXusc19ztORuyyrKpfv5ZokWcca2ij+Q2aFqH+rypav15w0Hj5ej
+	 lsHxlVtxUDj6YV3tfwdhyul1r0YhTzbqqvu+FeXHsbmc5MTHigAdFrdROHgOj3FYpg2Zy4Gze78I
+	 493VPVfyDNAheeOmGm+Eh9tNfDstKmQWCqz1aZ0g2lJq7FhxmN+nhYesvsM01utSeFcJJvp0qEoX
+	 Y26d27RC3OVwEmpptJmzGre2b6W9+OZ6FfJ+7PKkp9CE06Qu4y/4L3rXEypU5dMbM2t5UwFWVHW8
+	 v3aZ57Kjyq0AEv1EJHPT13kGUKahuA0lbFjYNyNz2XXXMLZJ2XJrrhY0Uaau7nOntDUSs28baKlk
+	 0bt4Y8kNG81riGujqAwTBSqGZwA7YNdAOa4juSC7nwog4cbCo3TK2STww7BFr6bKDGWU3L0IJqka
+	 yk0rRs1Q8s+9iGn4UzKgREgJWKPyhohhmTl5MtxWJh7C+uOmrEo30Id1IWqp8R2JedobIDsFgyTU
+	 +MuTU0UlfZcqtwFz/yv3aOhJJodXIsvX33C2OZ4s3QKgox5OiKvUnnHiPe8vt+/V4l2VRKXheBwp
+	 ROkXKSPyXSg3FgSGf9TStrOotjM3gaKdPB3znweUfv+kC/iROohqBpkPRP+yPsGPIaHcv68bgq9M
+	 SUa8ymGjQloF9l4eBibxb2Lx5BRniabz6QbPxlj4jnCV4SG/e3VCxn1INbLtzgKSGAet6zWEVxr6
+	 l7PapRrDJWnbuIcldK2Nj/f8WokpmRxjUAfQiN8xJScv3GHVMFAOZLlb9zeUM6fPp9xbgG9hvoMH
+	 2Vqyf1
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+Sender: pnut@vip.qq.com
+From: Ruiqi Liu <Pnut@vip.qq.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Johan Hovold <johan@kernel.org>
+Cc: Ruiqi Liu <Pnut@vip.qq.com>,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] driver core: distinguish skipped SYNC_STATE_ONLY device links
+Date: Thu, 24 Dec 2026 01:27:26 +0800
+X-OQ-MSGID: <20261223172728.38575-1-Pnut@vip.qq.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -147,161 +83,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="AnQsy1u6z7XE8Yzm"
-Content-Disposition: inline
-In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-10-8c0578d96f8a@oss.qualcomm.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA2NyBTYWx0ZWRfX79WLQRnU6d0Q
- 40MOBLHDpOcLPpg+FIyGMiO20cAh0/CgK1uz31XM8cXAhC5iSIPlZH8uXp3SJ1JjT7XRQQgA3Ad
- F4r6qOK8cKoV1hyG3Hv1e6TXvPvKo1s=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA2NyBTYWx0ZWRfX1k/p2hefjlF5
- FiHr9Jyyd10lvrmcBOknQN83nkenGWr9IsS1AkcPLdiMCJtkO0ge2p23cMTrADzvcBOAJmPkeWd
- aV5DpaNtwRuod6rdyhwEBY5WBlDX2iI+nDz7BSciD6lBYkhGAYMWqEJM/H7GKzxLhjA4X/ZSC49
- LcMKPT+SZxOjsTlrL8c/CJO0R2eb6hZKOVhH+NzM3usoEMhvYgnS3eEG6xLqOuSStVCyOBtDqj8
- 7UwBBRqnxdTZ+3Ai0ym09R6SNEtFyg9pWLkcLiCvrWK9iw8mNutVfs+yiUJ2FVGj/0/UQ3hEluV
- F5YRYhnTwE02T328PT+KR86Gld8ytJve4yQsyYZ/8nle/+fU3Gk7AxaCY9NyrNoHQfH50JVTxp3
- 3gmKErPpaZXvp2CldhjbTMeX5WTj0loLqE+H1eaFDK53SIOlHIWiA9zRvD4Dpr5RqL8xzV77SBS
- UeswgF40+JtMEp6B1DA==
-X-Authority-Analysis: v=2.4 cv=Tv1zFzXh c=1 sm=1 tr=0 ts=6b2c0437 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
- a=TdbIROT6VkbxzaNTYCEA:9 a=CjuIK1q_8ugA:10 a=u95c8BTIuMmpn3_AzfIA:9
- a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-ORIG-GUID: 0rOhG9fj-s87SUYOI_S3B-21cXGlYohB
-X-Proofpoint-GUID: 0rOhG9fj-s87SUYOI_S3B-21cXGlYohB
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 spamscore=0 impostorscore=0 clxscore=1015
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 malwarescore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230067
+Content-Transfer-Encoding: 8bit
 
---AnQsy1u6z7XE8Yzm
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+This 2-patch series fixes a runtime PM reference-count ordering bug in
+device_link_add() and stops fw_devlink_create_devlink() from logging
+spurious KERN_ERR failures when a proxy DL_FLAG_SYNC_STATE_ONLY device
+link is intentionally skipped because the consumer has already probed.
 
-> Replace needs_sgmii_loopback with a match-data callback. Point the two
-> existing v4 users at the current SGMII implementation, preserving the
-> same SGMII and 2500BASE-X filtering and call order.
->=20
-> This lets integrations select a different wrapper register while keeping
-> the clock and reset paths free of compatible checks.
->=20
-> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+Problem
+=======
 
-Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+When an early-bound parent device (such as rockchip-pm-domain bound at
+postcore_initcall) owns non-device child firmware nodes that reference
+later suppliers, fw_devlink attempts proxy links with flags 0x180
+(DL_FLAG_INFERRED | DL_FLAG_SYNC_STATE_ONLY).  Inside device_link_add(),
+SYNC_STATE_ONLY links are intentionally skipped once
+consumer->links.status is neither DL_DEV_NO_DRIVER nor DL_DEV_PROBING.
 
-> ---
->  .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    | 22 ++++++++++++----=
-------
->  1 file changed, 12 insertions(+), 10 deletions(-)
->=20
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/dr=
-ivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> index a5f0be3dbfd1..8ae1fe3beffd 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> @@ -99,7 +99,7 @@ struct ethqos_emac_driver_data {
->  	u8 dma_addr_width;
->  	const char *link_clk_name;
->  	struct dwmac4_addrs dwmac4_addrs;
-> -	bool needs_sgmii_loopback;
-> +	void (*set_sgmii_loopback)(struct qcom_ethqos *ethqos, bool enable);
->  	/* Fixed PTP reference clock rate, used on SCMI platforms where
->  	 * firmware does not implement the clock protocol allowing linux to
->  	 * query it.
-> @@ -197,9 +197,8 @@ static int ethqos_set_clk_tx_rate(void *bsp_priv, str=
-uct clk *clk_tx_i,
->  static void
->  qcom_ethqos_set_sgmii_loopback(struct qcom_ethqos *ethqos, bool enable)
->  {
-> -	if (!ethqos->data->needs_sgmii_loopback ||
-> -	    (ethqos->phy_mode !=3D PHY_INTERFACE_MODE_2500BASEX &&
-> -	     ethqos->phy_mode !=3D PHY_INTERFACE_MODE_SGMII))
-> +	if (ethqos->phy_mode !=3D PHY_INTERFACE_MODE_2500BASEX &&
-> +	    ethqos->phy_mode !=3D PHY_INTERFACE_MODE_SGMII)
->  		return;
-> =20
->  	rgmii_updatel(ethqos,
-> @@ -300,7 +299,7 @@ static const struct ethqos_emac_driver_data emac_v4_0=
-_0_data =3D {
->  	.rgmii_config_loopback_en =3D false,
->  	.has_emac_ge_3 =3D true,
->  	.link_clk_name =3D "phyaux",
-> -	.needs_sgmii_loopback =3D true,
-> +	.set_sgmii_loopback =3D qcom_ethqos_set_sgmii_loopback,
->  	.dma_addr_width =3D 36,
->  	.dwmac4_addrs =3D {
->  		.dma_chan =3D 0x00008100,
-> @@ -323,9 +322,9 @@ static const struct ethqos_emac_driver_data emac_v4_0=
-_0_data =3D {
-> =20
->  static const struct ethqos_emac_driver_data emac_v4_0_0_scmi_data =3D {
->  	.has_emac_ge_3 =3D true,
-> -	.needs_sgmii_loopback =3D true,
->  	.dma_addr_width =3D 36,
->  	.ptp_clk_rate =3D 230400000,
-> +	.set_sgmii_loopback =3D qcom_ethqos_set_sgmii_loopback,
->  	.dwmac4_addrs =3D {
->  		.dma_chan =3D 0x00008100,
->  		.dma_chan_offset =3D 0x1000,
-> @@ -677,11 +676,12 @@ static int ethqos_mac_finish_serdes(struct net_devi=
-ce *ndev, void *priv,
->  	struct qcom_ethqos *ethqos =3D priv;
->  	int ret =3D 0;
-> =20
-> -	qcom_ethqos_set_sgmii_loopback(ethqos, false);
-> +	if (ethqos->data->set_sgmii_loopback)
-> +		ethqos->data->set_sgmii_loopback(ethqos, false);
-> =20
->  	/* The interface mode is only known once phylink has resolved it and
->  	 * may change at runtime, so keep it in sync for later
-> -	 * serdes_powerup() and qcom_ethqos_set_sgmii_loopback() calls.
-> +	 * serdes_powerup() and set_sgmii_loopback() calls.
->  	 */
->  	ethqos->phy_mode =3D interface;
-> =20
-> @@ -710,7 +710,8 @@ static int ethqos_clks_config(void *priv, bool enable=
-d)
->  		 * cycled. The actual configuration will be adjusted once
->  		 * ethqos' fix_mac_speed() method is invoked.
->  		 */
-> -		qcom_ethqos_set_sgmii_loopback(ethqos, true);
-> +		if (ethqos->data->set_sgmii_loopback)
-> +			ethqos->data->set_sgmii_loopback(ethqos, true);
->  		ethqos_set_func_clk_en(ethqos);
->  	} else {
->  		clk_disable_unprepare(ethqos->link_clk);
-> @@ -769,7 +770,8 @@ static int ethqos_hlos_setup(struct qcom_ethqos *ethq=
-os,
->  		return ret;
-> =20
->  	ethqos_set_clk_tx_rate(ethqos, NULL, plat_dat->phy_interface, SPEED_100=
-0);
-> -	qcom_ethqos_set_sgmii_loopback(ethqos, true);
-> +	if (ethqos->data->set_sgmii_loopback)
-> +		ethqos->data->set_sgmii_loopback(ethqos, true);
->  	ethqos_set_func_clk_en(ethqos);
-> =20
->  	switch (ethqos->phy_mode) {
->=20
-> --=20
-> 2.34.1
->=20
+Because device_link_add() returns NULL for both this intentional skip
+and genuine failures (invalid flags, runtime PM activation failure,
+!device_pm_initialized(supplier), reverse dependencies, -ENOMEM, or
+device_register() errors), fw_devlink_create_devlink() treats the skip
+as an error, emits "Failed to create device link (0x180)" at KERN_ERR,
+and returns -EINVAL.
 
---AnQsy1u6z7XE8Yzm
-Content-Type: application/pgp-signature; name=signature.asc
+While auditing device_link_add() to separate error returns from the
+intentional skip, we also found that pm_runtime_get_sync(supplier) is
+called before validating DL_FLAG_SYNC_STATE_ONLY flag combinations,
+which leaks a supplier runtime PM usage count on invalid flag
+combinations such as DL_FLAG_SYNC_STATE_ONLY | DL_FLAG_PM_RUNTIME |
+DL_FLAG_RPM_ACTIVE.
 
------BEGIN PGP SIGNATURE-----
+Series Overview
+===============
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaywENAAKCRA6cBh0uS2t
-rM6sAP4uL2G09vHSS5tZXsDcNqgld4ITvZRAPT7ddbDUJ6WlhQD7BAN6tdz7Y6lG
-k4fzXXqqX+YICFcozikbPL0egtcIlAM=
-=NV2M
------END PGP SIGNATURE-----
+Patch 1 moves pm_runtime_get_sync(supplier) after the
+device_link_flag_is_sync_state_only() check so all flag validation
+completes before taking a runtime PM reference.
 
---AnQsy1u6z7XE8Yzm--
+Patch 2 factors device_link_add() into an internal __device_link_add()
+helper returning a valid link on success, NULL strictly for the
+already-locked intentional SYNC_STATE_ONLY skip, and ERR_PTR(-errno)
+on real failures.  The exported device_link_add() keeps its existing
+API and semantics (converting ERR_PTR to NULL), while
+fw_devlink_create_devlink() preserves dev_err() + -EINVAL for real
+errors and logs dev_dbg() ("Skipped device link") + returns 0 for the
+intentional skip.  Child fwnode_link edges are intentionally left
+intact so async buses (such as SDIO/USB) that register child devices
+after parent bind do not lose real dependencies.
+
+Verification Summary
+====================
+
+1. Physical Hardware (Cool Pi CM5 GenBook, RK3588, 6-boot controlled
+   HIL on Linux 7.3.10-edge with Rockchip patchset + Rocket NPU and
+   lid DT overlays; zero test-fixture code deployed):
+   - Boot 1 (7.3.10-edge-dl-base, unpatched): 3 Failed (0x180) errors
+     (2x power-domain@8 -> 2-0042, 1x power-domain@12 -> spi2.0).
+   - Boot 2 (7.3.10-edge-dl-pm01, Patch 1 only): unchanged 3 Failed
+     (0x180) errors (2x @8, 1x @12).
+   - Boot 3 (7.3.10-edge-dl-full, Patches 1+2, booted with
+     log_buf_len=4M core.dyndbg=+p): 0 Failed errors and exact 3-for-3
+     Skipped device link (0x180) dev_dbg hits:
+       [1.520174] rockchip-pm-domain ...: Skipped device link (0x180)
+         with supplier 2-0042 for .../power-domain@8
+       [1.620178] rockchip-pm-domain ...: Skipped device link (0x180)
+         with supplier spi2.0 for .../power-domain@12
+       [1.631861] rockchip-pm-domain ...: Skipped device link (0x180)
+         with supplier 2-0042 for .../power-domain@8
+   - Boots 4-5 (7.3.10-edge-dl-full, clean warm reboots without
+     dyndbg): 0 Failed errors, 0 Skipped lines, all 3 Rocket NPU cores
+     (1179210309) + /dev/accel/accel0 + vdd_npu_s0 (700 mV, users=2)
+     operational, devices_deferred empty, 0 Oops/BUG/panic.
+   - Boot 6 (restore stock 7.3.10-edge-rockchip64 without Rocket
+     overlay): stock 1x power-domain@12 (spi2.0) Failed (0x180) error
+     reappears, confirming reversible causality.
+
+2. Offline ARM64 QEMU KUnit (40 independent QEMU boots / 41 archived
+   console logs, GCC 14.2.0, QEMU 10.0.13, -smp 2, PROVE_LOCKING,
+   DEBUG_LIST, SLUB_DEBUG, SLUB_DEBUG_ON, DEBUG_TEST_DRIVER_REMOVE=n;
+   using a local-only KUnit fixture NOT included in this series):
+   - 24-run main matrix ({base, fixture, patch1, patch1+2} x
+     PM_SLEEP={y,n} x fw_devlink={on, default(rpm), permissive}): all
+     4 proxy phases drop from 1,1,1,1 Failed (0x180) to 0,0,0,0 under
+     patch1+2 while genuine errors (no_pm 0x180 under PM_SLEEP=y,
+     unregistered supplier, reverse dependency 0x120/0x124, strict
+     NULL public API contract) remain intact.  Existing upstream #6
+     retains its baseline permissive failure; #9 skips when
+     PM_SLEEP=n.  0 Oops/WARN/BUG/lockdep/SLUB/cleanup errors.
+   - 3 dyndbg runs (on/rpm/permissive): exact 1 Skipped (0x180) per
+     proxy phase; genuine no_pm (#9) remains Failed (0x180).
+   - 3 standalone runtime PM refcount probe runs (default rpm):
+     invalid SYNC_STATE_ONLY|PM_RUNTIME|RPM_ACTIVE leaks 1->2 on base
+     and stays balanced 1->1 on patch1 and patch1+2.
+   - 2 full drivers/base/test 6-suite built-in runs: 24/0/0 (patches
+     only, no local fixture) and 30/0/0 (with local fixture).
+   - Module build + live QEMU initramfs init_module load
+     (DRIVER_SWNODE_KUNIT_TEST=m): 0 modpost issues, byte-identical
+     Module.symvers vs base (no exported-symbol changes), 12/0/0.
+   - 5 mode-mismatch negative checks, 1 controlled mid-test abort and
+     driver re-registration check, 2 fail-first fixture checks, and
+     tools/docs/kernel-doc -none -Werror on base, patch1, patch1+2.
+
+Known Scope Boundaries
+======================
+
+- Offline KUnit used SLUB_DEBUG/SLUB_DEBUG_ON rather than KASAN.
+- Linux 6.18.70 HIL with these patches and active Rocket NPU inference
+  workloads remain separate and are not claimed here.
+- No local KUnit fixture is included in this submission.
+
+Tool-Assisted Development Disclosure
+====================================
+
+Per Documentation/process/generated-content.rst and
+Documentation/process/coding-assistants.rst, this series was developed,
+cross-reviewed, and verified with a heterogeneous dual-model AI
+workflow plus automated hardware-in-the-loop testing on physical
+Cool Pi CM5 GenBook RK3588 hardware:
+- Antigravity CLI (Gemini Neon): root-cause analysis, patch authoring,
+  40-boot offline ARM64 QEMU KUnit verification, 6-boot 7.3.10-edge
+  HIL execution, and mail series preparation.
+- OpenAI Codex (gpt-6.3-astra): independent adversarial plan reviews,
+  independent offline KUnit audit and container re-runs, and
+  independent 7.3.10-edge HIL evidence and restore-state audit.
+
+Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
+---
+ drivers/base/core.c | 194 ++++++++++++++++++++++++++++++----------------------
+ 1 file changed, 114 insertions(+), 80 deletions(-)
+
+base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
+-- 
+2.47.0
+
