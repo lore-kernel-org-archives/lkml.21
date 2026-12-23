@@ -1,100 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.215.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797996881;
-	b=uyMH0q+nJRJuhodMqw2C+Iw7Fmlh7hpZpoOpIIKjusIH3P7I2XYRvWJaDHfhPXSkw21v
-	 fwccbw8rIpOlWNt4hNHaDlX8tQEz+huot6dtSCqRg5IaqG0sOOq80FzoTJa7GU+GrougG
-	 C/bAtQoqsknsufIh9iJOBwtfMNGQw0olfbKjY4tKwihhETQ8gHyBTcgXehDx2b3FcSX05
-	 tFmcM3Eagfl6YA/eJSDjHhBgHpMSLHKIm4Os09jXpPibk93EPwpb8OfKsuypq7stv2/bY
-	 nwZpJx5Tw00m9zEr+BTkxr3yAydLijsp5VickkzBh18A6ECmSa7MolWwCp5t6ycZKCQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996881;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=5Ml61SaoE4R75gi8+4e7PCMLHuRLR3om4m8TOB4rnLU=;
-	b=mlZzgdD1lLefUrbSj75u6dKQdVU04eQYMQkF55u5TP5sMjc7VIZT/4imMc+F2xqd1Cop
-	 E7FJ57ZAnqqnJH5PgigJFZyvxfu4Bt0dpMrZbiMSGwT8DPKEBhgeZUmJRY2iPOV7KCOra
-	 4bEAQKc/Cvn2JRtAzMGyGRqf1IYevFX4nQ5BK2vZcPyE/F7v7B05fjN4fexvnAIRwXvfj
-	 w4vjoooIPFKgLOq8bMNODgw2OMPQzpyxrdUqbYHHQnQkShkuciohq7Txx+vo3k9jXJnP7
-	 blvrYMUsnofViMn/jSv5kCzsQ9n68ynNs7VJrIa7rpkk3iPdSor6LqPl8qRssoi39tg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L4YneuyN;
-	arc=fail smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797996968;
+	b=pTn6PbmsZLaC7Uh+2l7vrn/cjg4YQ/R44JSDeHkrXGQ2zAGVLT4IaATytEjh1bBsT0s2
+	 oSmITEDkN50ZCfyXJZ/47WV9Ow1XlBCbsCby6mMi9B/XeJDMG+h4jQl94PZVfJBwxNbL2
+	 UFOLARiPPqSUALO54/zxijNM9w07Nv0H1h8uTKXUUK0aCuYJ0BN7m29Qj8CGOE7D+uMqc
+	 a5b0hAX5Eb2cfpLwvpsHaMBSdeeWy4fwZvUakh60e5HR6DL2cwBa9OO/2vwKZ1ofbf2hZ
+	 nxDHS3fkjZR/OuWg89v3Ivv1ohc1NY0UpP+Qz9YzWnALQD97ve5ELnAP9+kAPANR3/Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996968;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=K0Rg/Qcr6OiLVdeQJR+3yD+c/pNaTRRHjht/CaYP7wQ=;
+	b=TQ8pfD2D08O+iQzuK7u+zftM0Mobu6pJVSplmVUpzFe22S3s9EHqDyWpIAE1xcwqgAlf
+	 DzfGWwNvRdPN+GgMYrUvB1q476xWVvYYdWOnKdSJFYTOjlJ3aGJRyHxm0JwanpyvNlE99
+	 r5CLfq4m9pn0SGUrdnKKHIjglWaUr2mrT0Pl6Ub2fUzqDFqtMxtAnC+cNZHVjKw1SYthu
+	 WXni9mEoukIp6k+L2qisCDEYMVAWjyCJ1CHMySOklwCWpgl6+wCwUlC2r6vYzx3MuuNos
+	 Iad8EzOUUGXopOD0NguoezReE+B8Xf4R2Co0YX6rXUJgVuoc7N7i8W/qE6ruildBLgw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FaWG544u;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D783606A333
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:34:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D783606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACA2606A339;
+	Wed, 23 Dec 2026 03:36:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L4YneuyN
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce150734d53so693391a12.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:34:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797996881; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fbizdmGDOQ/me8XoWuEA7SsJkryhsw+2c1FrFI47pP3RmiZw6APNuBweuaHeXidq4s
-         /szTqdE0VNqokOxTvvZkJheUOuU5jJH1pXobenc0JZhs3Mr1096Rz3PgtCib29W4cS7s
-         tvZFD1oFllUrE0RfOd9/cwyZZcMvgzJkSpdy1YidHphB6utF0/J07N5ao1cmEpJTBmlM
-         2vbhljVP91Gir0rRIhR1OhcJ7Ov1GfJZkohzPxVDZBaRmEaZ+hkO6/E4eIZxbg5jiqI1
-         15jXMxy9Ygv/RY2zulPSLYHVJ68W0cgvd5YHv36rV9H/XJSR3GMi4ThdkSYX7c2uQadS
-         zj6A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=5Ml61SaoE4R75gi8+4e7PCMLHuRLR3om4m8TOB4rnLU=;
-        fh=GqoEVIwbyBjofbl5g0ecZk6lFEE71Vmq530PJkd0wCk=;
-        b=md9vyz2sKYHqq25pv4cAbD/D+gnHEstEZCqVgxoeOaX7ug7jk/k/I6u4pQqCocmifN
-         w90L7XJvrKqkCMA74H+UlyFF0FLp4SKObba4kD0xpEuA+9p/czEPey5wBi7lsgZyJmPk
-         jJ+LSIsKaZGiCEYPRBfhQk3JQu5ImLUQEcSuPKY6PyhlR8HzKSySpVtqz/4Ym5fUt+WX
-         mMaHMhUNmGB8tx0YP9cDk2VUW/Abb6HhjKTJAVjv204GR2+bEjddupTva2dQCuigF04h
-         kxxoQHAn4XgYNTPc8Wm8a1VicUd9vQRO24ncDktUgFlbeKct54HjRaM+aVqi5TxwsRj0
-         rRjA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797996881; x=1798601681; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5Ml61SaoE4R75gi8+4e7PCMLHuRLR3om4m8TOB4rnLU=;
-        b=L4YneuyND9xY2ZwMIXjrgfkkdOOsi4vvtT09AR6LuN4W3qXGs4zT8fKAzz5U9tfW2m
-         bmctxy+Y+jUjAVClqsTvrbBZSgySv1wVxvefuIrDL/KJAWhV1CewGxG7CndDcAWOQnoh
-         SstyqhqnXoS4RUkkhIFDeEIQopukqMGk6nkazs4QjU4YtTPv8X4i+RxPmFoerOZJCf48
-         EEhYgQFt0tCFb0v7BSVS46wWBELwR8LEU1V9BSjwYV4Ygq5KR5jAshOeELQAeSjlJQt+
-         DXGnVn4fYlzlfRaKP93tDvz2UtL2dxsTccHzBstQTzOVUfcR4Stk3GFJIURZ4gtO/fUZ
-         0QGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797996881; x=1798601681;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=5Ml61SaoE4R75gi8+4e7PCMLHuRLR3om4m8TOB4rnLU=;
-        b=0Tdapf0H92lI8QB5DdKODhiArhmKo79mH3pm+k19un0j7v2aeObt+aMjN2KZpq8Dln
-         TYtb4eEYgikAK4P/xysSNyLZe1va88cfg+1vi6miu/CS+r9He1Pn9Qaap7LpskAuDLKR
-         bxWMJxwKPmlsbDPYe6JxTGTsf6i2vOn1X5oa3R2UNGgMq1rUUDS4TIkAJW4scWRmnMCi
-         xL842Qc0IKGyL2Wbfd1J7K6f2iKN5L+arLMbStJlx6Tdah6h8ImkrwdOhXn1862xbIFs
-         +cDR2+g+egV3865CLb3rQxhSIaDi6rwZDl9AR/snQzx3JS+K5pH5NHFuSKOjFtMe/Oqi
-         tdNQ==
-X-Forwarded-Encrypted: i=1; AL+hErFTITL8nv8wyVWvvapstBSZz3lAdy8TUvAbA5UKE9N0aJ4EVQxEILVNOPNe+HPkKaW15VUUETdG1ZqRUeo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqG9p8AS5gpSj/4iQB8aX0NRDPl0F+CKZPtXau9Nzeel/rcib3
-	OQYxwJC1TotIU6YH2VdfOgvn/bhVfO//0rzwSTYIZjmTwq3AKdmsIYeKo6cqgYVRGgZPs0WdIzV
-	johwYIptNf03ZBGgnPAfoYuzNUvXc8YOb9Q+1
-X-Gm-Gg: AZFdTZe4Rf4QKa9BJDYWX7M1C57inYKvbpj463LazfmYAZLRdehICzPZAI1EncJ/4tR
-	hAQabD+er/ljhtRd6BtGNJzVoV8chnpt9Rp6YYMo+v/Q/jWownfIqN4tBswgSoFT3zvEbz/98PP
-	fbef8N9uwiZ1ZIgnqgkYkeac01k11NoMSAi9VsXq2+H58zX0XoX4b/LC+2bETsHNRxxaCKF3Db+
-	uCuSiMONkuqmSIEcPiJ73Qf3M26DC86lvbw0A2fYKokSeJRuMp/dGJjR75d59Dfi8IlGvWoAgOu
-	tQsrVTiVWpTJZG9s4PSwGaJhC4kGCoBbR3MiQ8loA7NQ4zT5wEEBdpQfwWnt7631p1UsKul4qRO
-	+1c7yV0I/B1dtdZ350lyXe/o+7ocFE8Q6g6E2CsL3NjO4C9Xv/0ZCsydDDdt4m2mZ0hZ77UH7S1
-	eo1A4b53xc+fn8LXYnla9urD7fTSFxk+vPohitWGH5iSg1kn7WYyMbVFiw8TQQ
-X-Received: by 2002:a05:6a20:3c8d:b0:42a:1a1e:7ca0 with SMTP id
- adf61e73a8af0-430de8e4591mr3831480637.74.1797996880581; Tue, 22 Dec 2026
- 19:34:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FaWG544u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 849801F000DC;
+	Wed, 23 Dec 2026 03:36:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797996968;
+	bh=K0Rg/Qcr6OiLVdeQJR+3yD+c/pNaTRRHjht/CaYP7wQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=FaWG544uikSmAc1S6MhUYZVYM3intF2y7VTUQU7c1S3eoEiJFGUTCXxZU7hYzmCCv
+	 1DQxQd/mmZWLRYWYNhHrMXSExozndwUqDSTiy/5VPYDvDuWb5nni8VM4EcQozpubuv
+	 LAyyQOIyXu7fOGutZJ+JyUerRts/eCHOSzNtaJVEfVbBQHy77P6inTNNOP2OvcxtBG
+	 MPOFWJMz9n7SzcY2Piklw220W9c4inkMKDlThxka7BbtjGLPuOzWQWw0jsokq5k2eQ
+	 mbuE3Ymuh+TjO0LLR6RjSSfAvFsreg4mn01ZZMBAXjtzNidHxJg1GMg67qCZIkgNfI
+	 jIROBz3WXGbdQ==
+Subject:
+ Re: [PATCH net] libie: clear FW log state and guard data path on init failure
+From: netdev-bot+sashiko@kernel.org
+To: junlin_0118@163.com
+Cc: aleksander.lobakin@intel.com, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ stable@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 03:36:07 +0000
+Message-ID: <179799696702.179043.9579507087947767031@kernel.org>
+In-Reply-To: <20261220093448.183432-1-junlin_0118@163.com>
+References: <20261220093448.183432-1-junlin_0118@163.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,41 +65,278 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222145312.54636-1-soovwv@gmail.com> <20261223102019.SUy93zSk-lkp@intel.com>
-In-Reply-To: <20261223102019.SUy93zSk-lkp@intel.com>
-From: soovwv <soovwv@gmail.com>
-Date: Wed, 23 Dec 2026 12:34:31 +0900
-X-Gm-Features: Aa3M54pFOE28nImt-aAro0VzLlTNEPKprsme7ru9jLWkx9rOkOI7xDccMvEyeLY
-Message-ID: <CAHt6fQOM3Cawq5eVL1wNdO-OQ3M4oc4a-HMW1HySQdD=URvTTg@mail.gmail.com>
-Subject: Re: [PATCH] nsproxy: restrict setns() via pidfd to the caller's pid namespace
-To: kernel test robot <lkp@intel.com>
-Cc: Christian Brauner <brauner@kernel.org>, oe-kbuild-all@lists.linux.dev, 
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-On Wed, Dec 23, 2026, kernel test robot wrote:
-> kernel/nsproxy.c:413:14: error: implicit declaration of function
-> 'pid_in_current_pidns'
+Critical: 0 · High: 1 (4) · Medium: 0 · Low: 1
 
-This is a base mismatch rather than a problem in the patch. The robot
-applied it on top of its linux-review branch for the pidfd_getfd() patch
-from November. In that tree pid_in_current_pidns() is still a static
-inline in fs/pidfs.c.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The patch is against mainline at c912c0c963de. Commit 4348bb983c0c
-("pid: move pid_in_current_pidns() into kernel/pid.c") is in that tree,
-so the helper is declared in include/linux/pid.h. With the patch applied
-there, kernel/nsproxy.o builds with nios2 allmodconfig, W=1 and gcc
-11.5.0.
+- [High] The fix is incomplete.
+- [Low] The patch now sets fwlog->supported = false on the two
+  allocation-failure paths of libie_fwlog_init(): the rings…
 
-4348bb983c0c is not in v7.4, so a stable backport needs it or an
-equivalent first.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it is a high-
+  severity out-of-bounds access.
+- [High] This problem wasn't introduced by this patch, but
+  libie_get_fwlog_data() (fwlog.c:1125) clears each ring slot with…
+- [High] This problem wasn't introduced by this patch, but ice_init_hw()
+  (ice_common.c:986-1153) never undoes __fwlog_init() when a later step…
+- [High] This problem wasn't introduced by this patch, but fwlog->ring
+  (rings, size, head, tail and the vzalloc'd slot memory) is shared by…
 
-I did not add a base-commit line, sorry for the noise.
+--
 
-Thanks,
-soovwv
+libie: clear FW log state and guard data path on init failure
+
+This patch clears fwlog->supported on the three failure paths of
+libie_fwlog_init(). On the buffer allocation failure path it also resets
+fwlog->ring.rings and fwlog->ring.size after freeing them. It adds an
+early return in libie_get_fwlog_data() when the ring is NULL or has zero
+size.
+
+> diff --git a/drivers/net/ethernet/intel/libie/fwlog.c b/drivers/net/ethernet/intel/libie/fwlog.c
+> index 96bba57c8a5b9..48aaa684ee23b 100644
+> --- a/drivers/net/ethernet/intel/libie/fwlog.c
+> +++ b/drivers/net/ethernet/intel/libie/fwlog.c
+> @@ -1032,13 +1032,16 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
+>  
+>  		/* read the current config from the FW and store it */
+>  		status = libie_aq_fwlog_get(fwlog, &fwlog->cfg);
+> -		if (status)
+> +		if (status) {
+> +			fwlog->supported = false;
+>  			return status;
+> +		}
+>  
+>  		fwlog->ring.rings = kzalloc_objs(*fwlog->ring.rings,
+>  						 LIBIE_FWLOG_RING_SIZE_DFLT);
+>  		if (!fwlog->ring.rings) {
+>  			dev_warn(&fwlog->pdev->dev, "Unable to allocate memory for FW log rings\n");
+> +			fwlog->supported = false;
+>  			return -ENOMEM;
+>  		}
+
+[Severity: Low]
+Is clearing supported here, and on the libie_fwlog_alloc_ring_buffs()
+failure path below, intended?
+
+On both paths libie_aq_fwlog_get() has already succeeded, send_cmd is
+valid and fwlog->cfg holds the real FW config. With supported false,
+libie_fwlog_deinit() now returns early:
+
+	/* if FW logging isn't supported it means no configuration was done */
+	if (!libie_fwlog_supported(fwlog))
+		return;
+
+	/* make sure FW logging is disabled to not put the FW in a weird state
+	 * for the next driver load
+	 */
+
+That skips the libie_fwlog_set() call that clears ARQ_ENA, and it also
+skips libie_fwlog_unregister().
+
+Before this patch, a kzalloc_objs() failure left rings NULL, so deinit
+already skipped the free. On the buffer failure path, setting
+ring.rings = NULL is enough by itself to avoid the double free.
+
+The commit message says:
+
+  on all three failure paths, leaving fwlog->supported true also
+  allows deinit to issue FW teardown commands against an uninitialized
+  instance.
+
+Is that accurate for these two paths? Only the libie_aq_fwlog_get()
+failure path leaves fwlog->cfg zeroed by its memset().
+
+> @@ -1050,6 +1053,9 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
+>  			dev_warn(&fwlog->pdev->dev, "Unable to allocate memory for FW log ring data buffers\n");
+>  			libie_fwlog_free_ring_buffs(&fwlog->ring);
+>  			kfree(fwlog->ring.rings);
+> +			fwlog->ring.rings = NULL;
+> +			fwlog->ring.size = 0;
+> +			fwlog->supported = false;
+>  			return status;
+>  		}
+
+[Severity: High]
+This isn't a bug introduced by this patch, but it is on the same init
+path. ice_init_hw() never undoes a successful __fwlog_init() when a
+later step fails:
+
+drivers/net/ethernet/intel/ice/ice_common.c:ice_init_hw() {
+    ...
+	status = __fwlog_init(hw);
+	if (status)
+		ice_debug(hw, ICE_DBG_FW_LOG, "Error initializing FW logging: %d\n",
+			  status);
+
+	status = ice_clear_pf_cfg(hw);
+	if (status)
+		goto err_unroll_cqinit;
+    ...
+err_unroll_cqinit:
+	ice_destroy_all_ctrlq(hw);
+	return status;
+}
+
+None of the error labels call __fwlog_deinit() or
+ice_debugfs_pf_deinit(). ice_probe() just returns when ice_init_hw()
+fails and does not call ice_deinit_hw().
+
+When, for example, ice_init_nvm(), ice_get_caps() or ice_wait_fw_load()
+fails, does this leak the rings array, the 1 MiB vzalloc() slot buffers
+and debugfs_modules?
+
+The PF debugfs directory created by ice_debugfs_pf_init() also stays.
+Its fwlog files have private_data = &hw->fwlog, which lives in the
+devlink private area that devres frees when probe fails. Could a later
+read of fwlog/data (libie_debugfs_data_read()) then be a use-after-free
+of the freed ice_pf?
+
+A re-probe of the same PCI function would also fail ice_debugfs_pf_init()
+with -EEXIST, so FW logging would stay disabled without any message.
+
+[ ... ]
+
+> @@ -1111,6 +1117,9 @@ void libie_get_fwlog_data(struct libie_fwlog *fwlog, u8 *buf, u16 len)
+>  {
+>  	struct libie_fwlog_data *log;
+>  
+> +	if (!fwlog->ring.rings || !fwlog->ring.size)
+> +		return;
+> +
+
+[Severity: High]
+Does this fully close the double free described in the commit message?
+The normal teardown path still frees the rings and leaves the state
+behind:
+
+drivers/net/ethernet/intel/libie/fwlog.c:libie_fwlog_deinit() {
+    ...
+	if (fwlog->ring.rings) {
+		libie_fwlog_free_ring_buffs(&fwlog->ring);
+		kfree(fwlog->ring.rings);
+	}
+}
+
+After this, ring.rings is still non-NULL, ring.size, head and tail are
+unchanged, and fwlog->supported is still true.
+
+struct libie_fwlog is embedded in struct ice_hw, so it survives
+deinit/init cycles. Both ice_cfg_tx_topo() and devlink reload run
+ice_deinit_hw() and then ice_init_hw() on the same hw:
+
+ice_cfg_tx_topo()
+  ice_deinit_hw(hw)
+    libie_fwlog_deinit()     <- frees rings, pointer left dangling
+  ice_init_hw(hw)
+    ice_reset() or ice_create_all_ctrlq() fails
+                             <- __fwlog_init() never runs,
+                                supported stays true
+
+Later, another ice_deinit_hw() runs libie_fwlog_deinit() again on the
+stale state. That can come from the ice_probe() unroll, because
+ice_init_dev_hw() ignores the -ENODEV from ice_cfg_tx_topo(), or from
+ice_remove(). A failed ice_devlink_reinit_down() ->
+ice_devlink_reinit_up() sequence followed by ice_remove() reaches the
+same state.
+
+In that second deinit, FW commands go to control queues that have been
+destroyed. libie_fwlog_free_ring_buffs() writes data/data_size into
+every entry of the freed rings array and calls vfree() on whatever
+rings[0].data now holds. Then kfree() runs on rings a second time.
+
+The new guard here has the same gap. After deinit, rings is non-NULL
+and size is non-zero. If a re-init stops in libie_fwlog_set_supported()
+or libie_aq_fwlog_get() and an ARQ FW log event is still processed,
+would the memset()/memcpy() below write into freed memory?
+
+Would it make sense to also clear rings, size, head, tail and supported
+in libie_fwlog_deinit(), where the free actually happens?
+
+[Severity: High]
+This is a pre-existing issue, but this check is a lockless read. Three
+paths share fwlog->ring without any lock: libie_get_fwlog_data() (run
+from the ARQ service task), libie_debugfs_data_read() and
+libie_fwlog_realloc_rings(). The only thing that stops a resize is a
+flag test in libie_debugfs_log_size_write():
+
+	} else if (fwlog->cfg.options & LIBIE_FWLOG_OPTION_IS_REGISTERED) {
+
+Can the following happen when an event was queued before unregister?
+
+CPU0 (service task)
+libie_get_fwlog_data()
+  log = &fwlog->ring.rings[fwlog->ring.tail];
+                             CPU1 (debugfs log_size write)
+                             libie_fwlog_realloc_rings()
+                               libie_fwlog_free_ring_buffs(&fwlog->ring);
+                               kfree(fwlog->ring.rings);
+  memset(log->data, 0, PAGE_SIZE);   <- freed vmalloc memory
+
+A reader in libie_debugfs_data_read() is still allowed after unregister
+while head != tail. Could it call copy_to_user() on log->data after a
+concurrent log_size write has called vfree() on it?
+
+The reader and the ring-full path in the writer also update ring.head
+concurrently, so head updates can be lost.
+
+>  	log = &fwlog->ring.rings[fwlog->ring.tail];
+
+[Severity: High]
+This is a pre-existing issue, but libie_fwlog_init() sets size and
+index for the new 256 entry array and leaves ring.head and ring.tail
+unchanged:
+
+	fwlog->ring.size = LIBIE_FWLOG_RING_SIZE_DFLT;
+	fwlog->ring.index = LIBIE_FWLOG_RING_SIZE_INDEX_DFLT;
+
+libie_fwlog_deinit() does not reset head or tail either.
+
+If log_size was set to 2M through debugfs, libie_fwlog_realloc_rings()
+grows the ring to 512 entries, and head/tail can then be anywhere in
+0..511. A devlink reload (ice_devlink_reinit_down() ->
+ice_devlink_reinit_up()) then has libie_fwlog_init() allocate 256
+entries on the same struct with the old head and tail.
+
+Could rings[fwlog->ring.tail] here then index past the end of the
+4 KiB rings allocation? The memset()/memcpy() would then go through a
+data pointer read from adjacent slab memory.
+
+The same applies to rings[fwlog->ring.head] in libie_debugfs_data_read(),
+which passes log->data to copy_to_user(). The new guard checks rings
+and size but not tail < size.
+
+>  
+>  	memset(log->data, 0, PAGE_SIZE);
+
+[Severity: High]
+This isn't a bug introduced by this patch, but each slot only gets
+LIBIE_AQ_MAX_BUF_LEN (4096) bytes inside one vzalloc() region:
+
+drivers/net/ethernet/intel/libie/fwlog.c:libie_fwlog_alloc_ring_buffs() {
+	nr_bytes = rings->size * LIBIE_AQ_MAX_BUF_LEN;
+	mem = vzalloc(nr_bytes);
+	...
+		ring->data_size = LIBIE_AQ_MAX_BUF_LEN;
+		ring->data = mem;
+		mem += LIBIE_AQ_MAX_BUF_LEN;
+}
+
+On kernels with PAGE_SIZE larger than 4K (arm64 16K/64K, ppc64 64K),
+does this memset() also clear the slots that follow? For the last
+PAGE_SIZE/4096 - 1 slots, would it run past the end of the vmalloc
+area? With 64K pages and the default 256 slots, a tail of 241 or more
+would write up to 60 KiB past the end.
+
+Should this clear LIBIE_AQ_MAX_BUF_LEN bytes instead of PAGE_SIZE?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220093448.183432-1-junlin_0118%40163.com
