@@ -1,56 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.247.143.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030017;
-	b=MmXhumuI5w4A7Lr1kFumJH1nNKj8EuXGeavFwUyiP80c5d6C/spAxbLT5JI4794d9Xk1
-	 0aAx7y+jrWMU+3ak2bZOzgcthOPU4Ypo9VD0bv0oavTz3r30QqhGkbFMAZ82ZPt+nMA+1
-	 IWub/yqZA/Jjgu2IUPlVBKQYHtXh3F8kequcMORwu3ECCHLnI5zzNUPdT84PvWU3gy+fD
-	 8FXWNCWrVzZhXWSJvUnyBDaGCn6Ia263mlzPNRZT+3i/wj52Tl+SYjrvyoS2/xXbnqFN2
-	 /VZeobIE/XUA+ASmW/5/MkyaNOF0J4xJlfh901IJWGIlUh+Q6UdrRE8SLNUApiE6qhA==
+	t=1798030150;
+	b=hyPM3thkMw5ijtsSiD4S6gx2JkeXT1OdR7cqQGyy5hziGRglYqpryepCNDFhCIQgtEAZ
+	 DRjWYo8fu6Pm9sghUJmsNCqiKnfs5klvcrJD7Qc0izALhvxRS6dXwoFjJxrmN8e7vQCsK
+	 1ArFdXv7PvVIc31Axq/9Uz/7IB3jgKvpp20HsCb3p7HoQVdt2beP/cPNHX7gYeLV+lHcu
+	 rcjlk3W/wDUgF0EhQVJm+gvexXtVjEsnBamSEZYR/bMZeE+7988wF/DsI5m9QQRxJG3+x
+	 ddQRQcWBfjKkGiioHCsDX1CjsK0+eSww7MdmsqhEJD86EfPUDe1p0JjdihWSHCiclZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030017;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=dBWI6t1yc51z1syIDP72kKaSz39nJiaMvzMPYPT06nw=;
-	b=yfzoLJ3zolf0VG2bi/Y3hm7122WSk4puK7qGPkTt3wucGkk1gKulETfZdgtc3fibivEV
-	 vmo595/OJ09b8C/zTS7KTfYmoelvaxl2fGWxwyVIRfmMhnWmiM99+Zpnh4rL2yB24Sd7t
-	 JRGF6O3GmCV3CDtdwk39FRWl1eK6UvkrKom/nc6OPcTo9NsPdpohM8UCWZy3c9bmQ0rja
-	 nUzYJLapd4hVb64/iCXMOqneKoA+fl5p86B1pWp7EHr5iyJcb2oF7C8rDTeLSnc63ZAY0
-	 I2vFg/RdEx47c119EAK208sn+K9X4rckmoTrDPCXOQd52JUEWTLrqryHH8Ip+LFbysQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030150;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Content-Language:To:CC:From:Subject:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy:X-KSMG-AntiPhishing:X-KSMG-AntiSpam-Auth:
+	 X-KSMG-AntiSpam-Envelope-From:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Interceptor-Info:X-KSMG-AntiSpam-Lua-Profiles:
+	 X-KSMG-AntiSpam-Method:X-KSMG-AntiSpam-Rate:X-KSMG-AntiSpam-Status:
+	 X-KSMG-AntiSpam-Version:X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:
+	 X-KSMG-LinksScanning:X-KSMG-Message-Action:X-KSMG-Rule-ID:
+	 X-MS-Exchange-Organization-SCL;
+	bh=w6ouKxujuGr+5+r4SOYlN4b7PjgxGUStrCCUEq2WEXY=;
+	b=UpVq4U4t+RgqLRicSvndu6tPPy19xge3q7SonUCRBZfw/Qibv2yFCnV3+wmdQNmvN4wU
+	 Bc+1MyC4/3k7wBbE0UsnpE1Q3BrfNFDOI1orbuWAq6ryImRxpNsRdZNxMjxlCbd6qGckF
+	 kAm2HmjBQb9uYFozkC/+5NjL92B2dgLDGFBzvU0fDRvO5x+vp+rB7zmdp40aVZH5i3UD7
+	 fDoKfE33/PqZD6zcuApK6wOmiT0Kne+rvO/9+6PdzzHbT4jdKLQrpg3fJKgbPzpGDoBFP
+	 1iVqVKuJXuCmOt+kP2bQBmkuPMz5MxuBrqOj8p1f9uug/xFGjBsSDe+L6sLEiEG2M7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2OnMjRZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mcst.ru;
+	spf=pass smtp.mailfrom=mcst.ru;
+	dkim=pass header.d=mcst.ru header.i=@mcst.ru header.a=rsa-sha256 header.s=mail header.b=K2Xj0C86;
+	arc=none smtp.remote-ip=213.247.143.25
+Received: from relay.mcst.ru (relay.mcst.ru [213.247.143.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F33B606A31A;
-	Wed, 23 Dec 2026 12:46:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE64606A31A;
+	Wed, 23 Dec 2026 12:49:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EE64606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mcst.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mcst.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2OnMjRZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9C8F1F000D9;
-	Wed, 23 Dec 2026 12:46:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798030017;
-	bh=dBWI6t1yc51z1syIDP72kKaSz39nJiaMvzMPYPT06nw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=O2OnMjRZHLSXGzpyzdXhgGQlfPdHdXmYWUYRFI7XXjdD76HP+X14OyS4xYMZluz55
-	 d8H860QFEa1QwiATVqIn/N2wAx6zQv2ralryUeZ8oAZWur9OeBKus7fTX2mfnNj/Gc
-	 FQdhrn1cxZkJqp/04DU2SbsZXoz7u3LpRYGZZRtstwWluw9EK7zQZwXoaCMtY18u/q
-	 P8CDKMR0B33kASW7MUrJAX6WYGjzr3o96ghcJB9JmSZD5VmpGROR8HNGRWjqu3pCvh
-	 RELvb/gryOuCGvZnFhA/D7PqHbOOuWfosJWjrn4VBCVOEvZpFL8RzwD1f6C/Y4mm8j
-	 NW0crD6X37q1g==
-Date: Wed, 23 Dec 2026 18:16:49 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Yige Jiang <yigejiang86@gmail.com>
-Cc: JC Kuo <jckuo@nvidia.com>, Vinod Koul <vkoul@kernel.org>, 
-	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, linux-phy@lists.infradead.org, linux-tegra@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] phy: tegra: xusb: Fix OF node reference leaks in enabled
- pad setup
-Message-ID: <ayvCfbVfMOZa7bGD@debian>
-References: <rc-b1-20261126-vc-166-f94c6693453a@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mcst.ru header.i=@mcst.ru header.a=rsa-sha256 header.s=mail header.b=K2Xj0C86
+Received: from ksmg01.lab.mcst.ru (localhost [127.0.0.1])
+	by relay.mcst.ru (Postfix) with ESMTP id 664B6100002;
+	Wed, 23 Dec 2026 15:48:55 +0300 (MSK)
+DKIM-Filter: OpenDKIM Filter v2.11.0 relay.mcst.ru 664B6100002
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mcst.ru; s=mail;
+	t=1798030135; bh=w6ouKxujuGr+5+r4SOYlN4b7PjgxGUStrCCUEq2WEXY=;
+	h=Message-ID:Date:MIME-Version:To:From:Subject:Content-Type:From;
+	b=K2Xj0C86IiBSrI7vKN6kh2ocX9J92bC5DEbL4LhopOWYUBQFu54jJBeNgF2/cc7hT
+	 bre+bFV7qetlS4QrkEsWpDDqJZqr6APjgviNkZZxGXb3AjmEA02LAjJ4fQA6izAZJ4
+	 qQgeO1cxRxRyW91MQ0vlrU8UI7N3D26P5C6IcVTvVNxvVwqcXNYCSbDcgnTraD509l
+	 DK1MAYN3wAiS660QzONjz1YrVzwKPxert9Q14QHy/p97h8YeICRngJsRT5UjQHIkCy
+	 ptUgiaej8k9iRGtYMl0d7oSvYmu0x2Zkw2js2Fy4SDWUqTjp0cNBBr9MnrKS8TQ1qp
+	 V06BOUFaBNdng==
+Message-ID: <95d282e2-3711-4e46-acbf-f6ca68d79b9d@mcst.ru>
+Date: Wed, 23 Dec 2026 15:48:54 +0300
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,37 +67,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Content-Language: ru-RU
+To: <joel@joelfernandes.org>
+CC: <paulmck@kernel.org>, <rcu@vger.kernel.org>,<linux-rt-devel@lists.linux.dev>, <stable@vger.kernel.org>,<linux-kernel@vger.kernel.org>
+From: "Pavel V. Panteleev" <panteleev_p@mcst.ru>
+Subject: [REGRESSION] RCU deferred-QS soft-lockup on PREEMPT_RT !SMP without
+ self-IPI after b41642c87716
+Content-Type: text/plain;
+ charset="UTF-8";
+ format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <rc-b1-20261126-vc-166-f94c6693453a@gmail.com>
+X-ClientProxiedBy: mx01.lab.mcst.ru (10.100.1.2) To mx01.lab.mcst.ru
+ (10.100.1.2)
+X-KSMG-AntiPhishing: NotDetected
+X-KSMG-AntiSpam-Auth: dkim=none
+X-KSMG-AntiSpam-Envelope-From: panteleev_p@mcst.ru
+X-KSMG-AntiSpam-Info: LuaCore: 139 0.3.139 774ac3deb691ec43dc651ed21a61d7679e3f8555
+X-KSMG-AntiSpam-Info: {reputation received: black}
+X-KSMG-AntiSpam-Info: {black received address: 176.16.6.7}
+X-KSMG-AntiSpam-Info: {BR_appl_silent}
+X-KSMG-AntiSpam-Info: {reputation_ip_first_received_silent}
+X-KSMG-AntiSpam-Info: {Tracking_from_domain_doesnt_match_to}
+X-KSMG-AntiSpam-Info: 176.16.6.7:7.1.2,7.7.5,7.1.3,7.1.4;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1;127.0.0.199:7.1.2;mcst.ru:7.1.1;mail.mcst.ru:7.1.1
+X-KSMG-AntiSpam-Info: {Tracking_test_seen_urls_domains_negative}
+X-KSMG-AntiSpam-Info: FromAlignment: s
+X-KSMG-AntiSpam-Info: ApMailHostAddress: 176.16.6.7
+X-KSMG-AntiSpam-Interceptor-Info: scan successful
+X-KSMG-AntiSpam-Lua-Profiles: 208723 [Dec 23 2026]
+X-KSMG-AntiSpam-Method: none
+X-KSMG-AntiSpam-Rate: 0
+X-KSMG-AntiSpam-Status: not_detected
+X-KSMG-AntiSpam-Version: 6.1.1.29
+X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 3.1.0.9599, bases: 2026/12/23 12:12:00 #29038739
+X-KSMG-AntiVirus-Status: NotDetected, skipped
+X-KSMG-LinksScanning: NotDetected
+X-KSMG-Message-Action: skipped
+X-KSMG-Rule-ID: 6
+X-MS-Exchange-Organization-SCL: -1
 
-On Thu, Nov 26, 2026 at 11:59:07PM +0800, Yige Jiang wrote:
-> tegra_xusb_pad_create() looks up the node for an enabled pad and passes
-> it to the SoC probe. The pad device stores that pointer in dev.of_node.
-> Neither the probe caller nor the pad release callback drops the lookup
-> reference.
-> 
-> Give the pad device its own node reference before device_add() and drop
-> it in tegra_xusb_pad_release(). The caller can then put its lookup
-> reference as soon as the SoC probe returns, including on error.
-> 
-> tegra_xusb_pad_register() also looks up the "lanes" child. The PHY
-> provider takes its own reference to that node. Drop the local reference
-> after successful registration, as the error paths already do.
-> 
-> I used an AI coding assistant to trace the node references and prepare
-> the diff and commit message.
-> 
+Dear Joel, Paul, and RCU maintainers,
 
-This sentence belongs to the comment section (after ---).
+We are seeing a soft-lockup on PREEMPT_RT 6.1-rt after b41642c87716
+("rcu: Fix rcu_read_unlock() deadloop due to IRQ work"), which came into
+v6.1.193-rt73 via sync commit f32fde594b.
 
-> Fixes: 53d2a715c240 ("phy: Add Tegra XUSB pad controller support")
-> Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+Affected configuration:
+- CONFIG_PREEMPT_RT=y
+- CONFIG_SMP=n
+- arch_irq_work_has_interrupt() == false (no self-IPI)
+- CONFIG_RCU_STRICT_GRACE_PERIOD=n
+- an expedited grace period is active
+- the interrupted task is in an RCU read-side section
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Mechanism:
+b41642c87716 makes defer_qs_iw always IRQ_WORK_INIT_HARD and changes
+rcu_preempt_deferred_qs_handler() to clear defer_qs_pending only when
+rcu_preempt_depth() > 0.
 
-- Mani
+Without self-IPI, HARD work on raised_list is run from the timer tick in
+hardirq via irq_work_tick() -> irq_work_run_list(raised_list). Then
+irq_work_single() calls rcuwait_wake_up() because
+!arch_irq_work_has_interrupt(). rcuwait_wake_up() takes
+rcu_read_lock()/rcu_read_unlock(). The unlock reaches
+rcu_read_unlock_special() in hardirq, sees irqs_were_disabled,
+exp_deferred_qs, and IDLE (just set by the handler), and re-queues
+defer_qs_iw. Since the work is HARD, it goes back to raised_list; the
+next tick repeats the same path. The expedited GP cannot complete, so
+exp_deferred_qs stays set and the loop never stops.
 
--- 
-மணிவண்ணன் சதாசிவம்
+Abbreviated stack:
+timer_interrupt
+   -> update_process_times()
+   -> irq_work_tick()
+   -> irq_work_run_list(raised_list)
+   -> irq_work_single(defer_qs_iw)
+      -> rcu_preempt_deferred_qs_handler()   // sets IDLE if depth > 0
+      -> rcuwait_wake_up()
+         -> rcu_read_lock()/rcu_read_unlock()
+         -> rcu_read_unlock_special()
+            -> irq_work_queue_on(defer_qs_iw) // requeue
+
+Before b41642c87716, defer_qs_iw was non-HARD and ran via lazy_list /
+irq_workd in preemptible context with IRQs enabled, so
+irqs_were_disabled was false and the requeue branch was unreachable.
+The handler also cleared pending unconditionally. No loop occurred.
+
+A partial revert of only the HARD change is not sufficient: in irq_workd
+rcu_preempt_depth() == 0, so the conditional handler leaves
+defer_qs_pending stuck in PENDING and causes an RCU stall. A full revert
+of b41642c87716, or an equivalent fix, is needed.
+
+Could you please advise and queue a full revert for stable/RT?
+
+Thanks,
+Pavel V. Panteleev
+
