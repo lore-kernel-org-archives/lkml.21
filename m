@@ -1,89 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797992969;
-	b=Oe4NuJE6yVqY29/AyJca3undo4pMzoUoKIEYyiLanTUlHYQ/wXUN2RZB56XeXFRuqlCB
-	 5TNF5b1yhjJlz9Lwjhqu+K2yE62kew1OZg4YuYIsy0E1TKZ0JatslRTWvtHwGe6T03+hf
-	 1/URbYxmSVE3BG7ar/sr9G3n/qcJV5XGToYrt69LC5ylnOd5HjvibOAVUM2JJSyG6uhsY
-	 MiU8pUh71ZCh3nwMaZNh/Y5lnfLzh/xs4dQYYSWhBf9TrPt3UtY06tpnkyOUIwc14FdFw
-	 62s4lcHtPmvtR1g2ba4rz4AHPvXpEFKiF/RNezL+DSECLHkb5Rhy2HDWplfHkbAv27A==
+	t=1797993000;
+	b=Yqp5tfFG0bxo9yotJfto9ArFX62fCZt4p7NbyTqK56d4PsXuvk5b+X9MuHJwiZrDRKbo
+	 Ei7B3N+QWzQusJ5rBBSlsA2nvSXjIaV+iOOBwgL1XhBxoeEhyIzWciiDvtKJh6er6ufk/
+	 eKSaXE9XtsgFYWoYwbxb+vbBiZk11WmqhDejLyiiAmambbJh2w2iXgY3uuL9QiWjv+yCf
+	 H6JABuMh8rHtObPrSHok+lb1eLZB7257+bxfLakF/K1tuLth6NcTixOdm+1YbP21oXHeO
+	 SleVy3FN0KE5OnvGHiC0kyNvthytEeXaNkx2OBBKvhyx8oKvX/NG1QyKVhYKH2xpP4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797992969;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=AZL+Mlod/M3LCyVrLlkCFKP3IRdhS+RCLuzibCM8leY=;
-	b=cJ3wRR0LptCWR6C4cyU1xYRacAXOC7QK090Y1/2A8WbyBBIHkpa4fG0CYEmgpO5O9/7T
-	 B13EXaAS7bdGDbPF5TnVVghkuPyNZE8NL3jJcnRaTUDtL+rUkWc6kFn6gwJ1vRn7ly0Ku
-	 88/CQ5Q5XVZpeSMFhC2pl8tRkU3+Ws8s8jz+HfrJN3fZ+fXYozjDFjmIF3yHLt2Z1Eh1b
-	 Jk0u6yFYUw4LCaHB4jmNK4czuEc7m+t3o7+gJeqJZjtyYzDNPGQ1ORK3JB51OlPqunxG5
-	 KDArUmodjFJchMy/sWnI5mHzeg2/z9ky/1P7E2zvgqmBmu4S5ElouNhBKyPOH2wzIng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993000;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=oRD1jZStim68Sc7TLb1gx6CCbCL/d6Gh3/ObGjsd3To=;
+	b=jPQF8pQ1zgS7JOWxBoMxCzYVacjuWf4XBcycsAZha/4Sls0BxZie3va3rQ/zQd+mIRuQ
+	 CtJwYJejteVNurMqblOhZKv384MbN2BMdqLBu6cLUxPP7AbMLCp0kvVUyDrfpc5JZaG++
+	 sN/7KI3StAgNeg1jFkhxT5f3Zwx4HwquFIqOCbK3v25ET85+KH7cv93uUJLCRskPYPUdZ
+	 OvpU2OIHvtHzN0Ji0Js4Ope3/8tNcbMF3xaEw3iTOIT5sUjLa+6mRBQIWw4nya/kbhahP
+	 iZBcPHoLMh7Coo1fqlrVHjkDIUxOKh2j9CTro9QSbCGWkzO10lNv0idqIg6BQqN9/AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LDk6nTuT;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=GmeF64zG;
+	arc=none smtp.remote-ip=162.62.57.49
+Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5022E606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:29:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5022E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4295606A31A;
+	Wed, 23 Dec 2026 02:29:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4295606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LDk6nTuT
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b775568b02so26079c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:29:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797992968; x=1798597768; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AZL+Mlod/M3LCyVrLlkCFKP3IRdhS+RCLuzibCM8leY=;
-        b=LDk6nTuThXg0ZUiyf/q76cCbzTgK43s4bq7zhFRIQyLQOYw9mVV+hLjW26rCo2SsD9
-         n/lUk6XonqH5n0M9twN35NdMgmS8HRyhHhQ8REaXgH76ngXGkh8jneQlgPeln7ClF4Ds
-         KXchdyqLVWEmM/d1t0J7lLRB7vhNudn7YK9t5V7cVZ0Mu0GYCNYfAL3PNX6FIAfdYxUm
-         GZLSn4VU3j2ucNeHIH4PXXsZquc42QfUfW/f6jlnvnVqqBwNsE6xrQudlnvrTaPfJnjA
-         D8Yg6nnJW1OCql2MO4DAA0q0onqPsoAAM5zsPyjN5sePHyodhAuilcDs2nc+mAWG8Scp
-         mpJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797992968; x=1798597768;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AZL+Mlod/M3LCyVrLlkCFKP3IRdhS+RCLuzibCM8leY=;
-        b=lglzA3l0ubpKRdgVT04mAoufEXZmF0xHyPUcwikp6mLHEuypTAxtdMcVQGowA1efb7
-         yMgmndNRsg+KedDUyHDX4buddkpf2KXexv3VZcbGYIuDD3G6A571CNWWn01x8MdOqQyQ
-         g4KAyu0nmJQJXXhzWtT9SnwwX8sxfPI71h5veahMpGzvUn2ZbQ4/iF1ydFA1DkzfAmBS
-         QBUqnKE1AwGaqZq2sio9LNN4/rlydW9L6yMG2bxtgAZB8s5mgY2RBZXMduFQS4/QRqo6
-         46Zw8vab2Hk2fgnE4wopL1cn1nAYbiFuJv7gQyAkeASR0u2KD/OU8yAtXAbbxlizDSeG
-         rIaQ==
-X-Forwarded-Encrypted: i=1; AL+hErF2uZmvRrCFXWcv4gz6LFbjX11AgDe5v3PzR4uMQUd0LekAGzsNzO8Svdrlux5TCJFUVK8AlfZtFtElikw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEeMUDEWg6lAjc3984K1nOwHCVGZMCmT0L8mwm21XJ2k6siqkZ7
-	Al3jLPTuTq+1WSUeYINSsIYiDFsUhvRrYr2skMJwh7hHe7IGh94yiqx4
-X-Gm-Gg: AZFdTZdSmwmMvqMEP6R4Ihnx3NTBJxQJ7T9/NmOB2Q7x4oly5p7O6Up3hKPthnRARZh
-	BwzG8NvLr29/OxuKjtaEBBpqb5JVI/7NKVqf5AcUXS4H8Tzo3StwTXPl0tc5G/6vgktk8f21G2w
-	/rGarmCGrDiQce1rAV+pXqmdilpYs2fEwjsKvW8adhmYsnLIT8HhqJqGZbjDAoJfqr1M/R5Hhd+
-	dB+0l8HUaCWmQ/5CxeGweJbmOpnxK4W16ZOQ2qCcGoz+obU/jPJgGJpmcRRK5BD4b1SMAHlXyrz
-	TKpErWYuve3F4czkA6YeIQ7L7bwgiWOowYyder0hWhUeX5M+WpZTDQurPtDjC1cB52gtSogpp5L
-	njZBtxoUolJDW2aId+w5iplXkfI4ie57fVA+VnoFG9d/xUzm31r8L+VuU+44q41gl2H4H2TIF7A
-	T+b7XANZ/eXROYu7qsWTLcGGURegg9MkNxgXJfYzxjWJ0fQoMrAAJv9rl9Ad3+/cQpUJXuGZYmX
-	FWA4YCKlBBMdA+LebkV0utdUkIdkrBxftNdJtVoZfuc7ny0kjsckaPWzHn9uXOHtc/SZhbH9hYR
-	bRRCU/uo/csclisHVJsOEf58CWkuayOIizs7immgYgyvkQ==
-X-Received: by 2002:a05:701a:6991:10b0:1c4:52cd:f659 with SMTP id a92af1059eb24-1c9b8c27386mr4910427c88.1.1797992968221;
-        Tue, 22 Dec 2026 18:29:28 -0800 (PST)
-Received: from [127.0.0.1] ([204.152.208.132])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm41259513c88.8.2026.12.22.18.29.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 18:29:27 -0800 (PST)
-From: Li Sheng <wirsbf@gmail.com>
-To: Lizhi Hou <lizhi.hou@amd.com>, Min Ma <mamin506@gmail.com>
-Cc: Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] accel/amdxdna: Validate element_size in amdxdna_drm_get_bo_usage()
-Date: Wed, 23 Dec 2026 10:29:19 +0800
-Message-ID: <20261223022919.2928943-1-wirsbf@gmail.com>
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=GmeF64zG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797992993; bh=oRD1jZStim68Sc7TLb1gx6CCbCL/d6Gh3/ObGjsd3To=;
+	h=From:To:Cc:Subject:Date;
+	b=GmeF64zGWcOFXqv1VbbNDJbWBm/aJFNX1HYRi/Hi3osN/yLr1u+4tKQe/EzbMZhix
+	 dBVzaoSXGngJoBc87twjdqF5JxTRVd3D05sGuwRy0HTX1uo/8PwlnLj/YGlzMgRkzB
+	 WCMJL6g71gr42yyj/0I5fdzJKPlL7qrepQ0MKC7Y=
+Received: from DESKTOP-LIN ([240e:3ba:30cf:4f60:600b:bb6a:ad05:c327])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 771946BC; Wed, 23 Dec 2026 10:29:49 +0800
+X-QQ-mid: xmsmtpt1797992989tgp4rzggo
+Message-ID: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com>
+X-QQ-XMAILINFO: NHtaiulBEB3Grj2WPNHkgQFz0T1JnwE6k9d0F0+jQpOIv0r/BoudY71EdHzblm
+	 DUBFDdiEuJHZsKRHJ/W6i5KYkX3gsKpUGD4NmJf2Xe1Zv9iSkwb51P9KiWRfLo6Pd0l1tphfbim0
+	 vUrA+4bQtdEUHS1XTlL33OJFmRQzZF4cpfghSa21HyoWYPsSw67knu3H/1piyiaiZlkCKyBmw/jn
+	 kdB4V6ZuGZG0sZH8e6hfTuYeCXoaM6P+b/6ioDsG1kP/ELWDSh8+mJC8aXgGGr5y448U6oJjy/ii
+	 DRbrFos4YSc6aJr6414WemmYsBvezadDMTFJxR6WR4yjxH/IfYrXiEcajuRW5cZtO8w2EZCRmawS
+	 1T1BqywCkdsVKSfECy/X8GThLLtGq5Akd8SSmXT/6sx87WlVSrkpUx5fJJPqnh3EhVZmM19MFPX8
+	 XAqipzFwvLbY9LCYf7e95SMlNAis/4qNWhf+ZQTnatbcarG+Tkbgom6FUs50sdJiViYVe/P2iqa3
+	 2JTqZ54X2xLMHouvPR4/DxRWX+sVJ1rJiH+4GfCEACa7FSP3e3ECgFv6wEglNF8F02zSVBTGCNkp
+	 Lytz2fCZ/rV9UvjSdj9V9gtJQemWI+pEVblf6WxOAwlqGKCsDHQqui/c/Y6gbLPlj4oXGLMcpzPV
+	 sMDDGJZxcIdbqCX9pLQvBVxbJqtYTGDmJBEb8uwjJa7FvYxWWNEmOk1OoeyVKow2gLtj+xBuTS97
+	 +C2VbLNDosMZBP7pt2igIe0vm3M4TdZG9nHk8z4FqPXWWwey7l9zsTxY3UvTw8LCII4qiZMYJeVS
+	 HfC/5Zbq8KrDyOTI6/7cWtaaZ0NJL0ptd99ZQSG44Q8Q9ymC24k1OG/qHCrJLxGjgd68eNsxNLLA
+	 sQ3C3nPx2JvIXWoMcBn945KnCIqszFrUmf1L0fbS2yVD0ZE01Pw+JgVP6uNld7uCTYQlU81RIG2e
+	 Fi4L6Zi8zPzNdwd3B9G7vEKmcz6+isAMiY6a/DvSx19hAdlSRPU+2ve30mQ9FVI0ICkq+UUIKI7V
+	 VT3ZL2aBffCuVhNuSSVGLJ3u4A23p16vwsbqky4b9MXTQam59aEov5leTnh+x53czL0oC70KzyS6
+	 5shMR4F/R48uuepF+ebE6qqsw1JW3JyWVlZ9rIWWsbfmaNGPqZLqojJNRvgXA8fLPkPon1YcB592
+	 UGr4Re6alFrmGrEZG+otnKfCFvhi3FiBKQPiA=
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: Zhentao Lin <173039613@qq.com>
+To: neil.armstrong@linaro.org,
+	jesszhan0024@gmail.com,
+	linusw@kernel.org,
+	brgl@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch
+Cc: dmitry.baryshkov@oss.qualcomm.com,
+	895761900@qq.com,
+	dave.stevenson@raspberrypi.com,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	173039613@qq.com
+Subject: [PATCH 0/6] Add support for the Freenove FNK0118C DSI panel
+Date: Wed, 23 Dec 2026 10:29:39 +0800
+X-OQ-MSGID: <20261223022940.266-1-173039613@qq.com>
+X-Mailer: git-send-email 2.56.1.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,51 +95,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-amdxdna_drm_get_bo_usage() copies min(args->element_size, sizeof(tmp))
-bytes from userspace into an uninitialized stack variable tmp and then
-reads tmp.pid. Because amdxdna_drm_get_array_ioctl() only rejects
-args->element_size == 0, passing an element_size smaller than
-sizeof(tmp.pid) leaves the remaining bytes of tmp.pid uninitialized.
+The Freenove FNK0118C is a 7-inch 1024x600 MIPI-DSI touch panel based on
+the EK79007 controller. An on-board MCU drives the panel supplies, reset
+and backlight, and implements the same register map as the Waveshare DSI
+TOUCH GPIO controller.
 
-Zero-initialize tmp and reject args->element_size < sizeof(tmp.pid)
-with -EINVAL.
+Patches 1-4 add the vendor prefix and support for the MCU in
+gpio-waveshare-dsi. Patches 5-6 add the panel binding and driver; they
+depend on patch 1 for the vendor prefix.
 
-Signed-off-by: Li Sheng <wirsbf@gmail.com>
----
-v1 -> v2:
-- Drop Fixes and Cc: stable tags and drop the leak claim per Lizhi Hou's
-  review.
+panel-lxd-m9189a also drives an EK79007 panel. This panel has its own
+driver because it uses two data lanes instead of four, has separate vdd
+and avdd supplies, has no standby GPIO, and is not sent the display on
+command.
 
-v1: https://lore.kernel.org/dri-devel/20261212065048.366739-1-wirsbf@gmail.com/
+Testing: the same driver code was tested on a Raspberry Pi 5 running the
+Raspberry Pi OS kernel 6.18.65+rpt-rpi-2712, with the modules built out of
+tree: cold boot, reboot, power-off/power-on, display off/on, backlight,
+touch and panel rotation. Two source changes were made after that test:
+the rename to drm_of_get_panel_orientation() and a check for missing
+match data in the GPIO driver. The series has not been run on a mainline
+kernel.
 
-Compile-tested drivers/accel/amdxdna/amdxdna_gem.o (x86_64 gcc, W=1);
-not tested on AMD XDNA hardware.
+On gpio/for-next (7744d7b5c), arm64 defconfig, both drivers build with
+W=1 without warnings, and dt_binding_check passes for the changed
+bindings.
 
- drivers/accel/amdxdna/amdxdna_gem.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+AI assistance disclosure
+(Documentation/process/generated-content.rst)
 
-diff --git a/drivers/accel/amdxdna/amdxdna_gem.c b/drivers/accel/amdxdna/amdxdna_gem.c
-index 3de8e1b55..112aabfe6 100644
---- a/drivers/accel/amdxdna/amdxdna_gem.c
-+++ b/drivers/accel/amdxdna/amdxdna_gem.c
-@@ -1603,11 +1603,11 @@ int amdxdna_drm_get_bo_usage(struct drm_device *dev, struct amdxdna_drm_get_arra
- 	char __user *buf = u64_to_user_ptr(args->buffer);
- 	struct amdxdna_dev *xdna = to_xdna_dev(dev);
- 	struct amdxdna_client *tmp_client;
--	struct amdxdna_drm_bo_usage tmp;
-+	struct amdxdna_drm_bo_usage tmp = {};
- 
- 	drm_WARN_ON(dev, !mutex_is_locked(&xdna->dev_lock));
- 
--	if (args->num_element != 1)
-+	if (args->num_element != 1 || args->element_size < sizeof(tmp.pid))
- 		return -EINVAL;
- 
- 	if (copy_from_user(&tmp, buf, min_sz))
+An AI coding assistant (Cursor agent) was used interactively to rework our
+downstream driver after review on
+https://github.com/raspberrypi/linux/pull/7870 (now continued in
+https://github.com/raspberrypi/linux/pull/7900) and to prepare this series.
+It drafted the Freenove match data and shutdown handler in
+gpio-waveshare-dsi, rewrote the panel driver around the current DRM panel
+helpers, drafted the DT binding changes and commit messages, and ported the
+patches to this base. The display mode, init table and power sequencing
+come from our earlier driver. As raised in review, the sleep-out delay was
+reduced to 5 ms and display on was removed; display off was removed with
+it. The hardware facts come from our schematic and MCU firmware. I have
+reviewed and tested the changes and take responsibility for them.
 
-base-commit: a1759ac578acbc52d6ad1513bb5caee47387b114
+SuhaylZhao (1):
+  dt-bindings: Add freenove vendor prefix
+
+Zhentao Lin (5):
+  dt-bindings: gpio: waveshare,dsi-touch-gpio: Add Freenove panel MCU
+  gpio: waveshare-dsi: Add support for the Freenove panel MCU
+  gpio: waveshare-dsi: Power off the Freenove panel on shutdown
+  dt-bindings: display: panel: Add Freenove EK79007 panel
+  drm/panel: Add Freenove EK79007 panel driver
+
+ .../panel/freenove,ek79007-7inch-c.yaml       |  70 +++++
+ .../gpio/waveshare,dsi-touch-gpio.yaml        |   9 +-
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ MAINTAINERS                                   |   6 +
+ drivers/gpio/Kconfig                          |   4 +-
+ drivers/gpio/gpio-waveshare-dsi.c             | 116 +++++++--
+ drivers/gpu/drm/panel/Kconfig                 |  10 +
+ drivers/gpu/drm/panel/Makefile                |   1 +
+ .../gpu/drm/panel/panel-freenove-ek79007.c    | 242 ++++++++++++++++++
+ 9 files changed, 433 insertions(+), 27 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml
+ create mode 100644 drivers/gpu/drm/panel/panel-freenove-ek79007.c
+
+
+base-commit: 7744d7b5ca3e2db8d51101af766cf5dcffb75028
 -- 
-2.56.1
+2.56.1.windows.1
+
