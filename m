@@ -1,59 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798020509;
-	b=cptX3NtOlnNK0fpObieQhtYJqI1A2zKTHwZWN6NI14MlV7tmH5IWNyFvYn6qSJNaQ6nL
-	 xftUuELyaJ1q5xuoD+dPnEPvLDlfzlofClWQnyCAc93/XpyJK/JvWyQNIr4EHcGt+RXqX
-	 aha30p1u43Bo1/9X1Q13Hl89vsSxSHNgNEr1TcMPfoRP66LK9yP4fxb/x886YwLy6rD1Z
-	 r6ApVz+PioYYM4UelTuBekTmj+KzfXjnb2TDettvTzsL8q8Cd5lMoDGMQ6UE87yLeD/t1
-	 Nq6AmQX4hL4UZHC8zq2yBsJp9hkbIJD30ULTUMA+0J0lMDa/jNJ7IB2ge5Xvy6bcbEA==
+	t=1798020555;
+	b=DUs6b6Bq0GrV5PkeDWHINNjQnvyBinhsKPFar04CDht7V3cbtfhgvP5RzNpU/waUrjtu
+	 eqLpAHOv38H+dnPdMIWxG22I2WWp3LVa0EFKMotdpQw3tw2oCUaSh3ayEA8LGrdvBwy8/
+	 mU24dMh7nOFd/5nMTqIJfAEvKoYJ7dPJ0be9V1/FpDe7PUXu8PrHbMeS3NMT6k+h0h83s
+	 A0lSudp3cjGk15Pjobf6IU5chxb8n9nNqy2XfjjwonlswCwQp5+Ux4+l7/WoLu2ALgrl/
+	 EkDOABb2hnaO2jVBZzdWKqE38umFZS/8ztI+wMvZmQslzS5o6tjvWsi2uy+rMkWUxzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798020509;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Hpzs1KVYqmGDc7SumWmP6vnt3+k/Ul2+pgLsVNgKzbU=;
-	b=4Tu5tdMT8Lai1h2XAPNHu8ikOmsdF9G729mo+d+JIFK0NcHG8j/W/a4spzrUpaToIPVC
-	 /ex1FMa1t3YjuCsGOna+crXns6abkHX+d4sJO0YhEB8bSPHKp6FHemZLZ3Op/1uwgbb1N
-	 QgG+5UBHw4/n/tjLbTKr0wRwlFjbEog4d3lYd7Y0c8oYh+gQ8BrHuXdPD+5TAJlm4wrde
-	 MyLx9u0yxzkxwN15G9UCAnO4rqPnRUhVxczdBC9T5ghh/Kvb7LrQBVVOY+xAxarlhc3gN
-	 DIIYTlS3IrTtluNdr6xEuBnJdG5lOeHPyrDwe5IqtlQwY9ndMD5cDXj9zf+x3tGa5XQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798020555;
+	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=4Ib832EKUKCPRu/o3FMYyDoU/VbUHpif5vG/ErVn44E=;
+	b=O8LW7u2Y+nrgeD/EWOdmjRyjLB5lWZquPDQuHRkokexK7huUcYRJJs0mbAZKOPkNhexb
+	 N9BWZByCDf1r7ou/AUiTI5zBYo40UuvmyYY4g2HhecGzQSOIKFUF6c9CTptKYMYn8wN4A
+	 n0ODDDfOZn3CfbXDyuXSZd/fA6VBEanzIaIAsUJ9Ll45h1qu48iQ8GuPa8Wqn4zTiIKbB
+	 IrUms6hirib7boaWsPiRjixdOWBMZY0pqg9XuAnOkQQ/X/bCVIgh0g35o6p96Jn2ahtLz
+	 VDd7Zmwa3VqPJThhLOMtpPj6fNMyJKPFRIHtmB1IqXujuc5qusKTmKi/NkW+ipGaeIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1Pfeuwo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A84EB606A31A;
-	Wed, 23 Dec 2026 10:08:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1Pfeuwo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC1301F000D9;
-	Wed, 23 Dec 2026 10:08:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798020509;
-	bh=Hpzs1KVYqmGDc7SumWmP6vnt3+k/Ul2+pgLsVNgKzbU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=P1PfeuwohhHxRtt4KOvmLhqs6KJNMjo8/mfOlD+trWctNW4ArfIXKlcrhpkf7lQTR
-	 KsCKSWU2XQYrBOaEr+tksM/r51GpPSQB23SNw47jTDXxFXxVB6hBlvbvzYTTAkMSEx
-	 SMyQMnhhvD5iRPksdHXmQW7llaAE9MPhLk2hZqiNt7kxRf7udUsV0i+WTiU4N4nkJJ
-	 B9s0eeQjbXWoNiciYV+1Z0VAvD5uIQzTMya7JyiYWx3vZEAEy9BqHc3ig+V6L+og9h
-	 GijshleTqG+Jx8uLw8JUAXb0/MdwS/W1k+tBMbL0D2AsIiFpp27nGdpvMW3LPVKXEw
-	 GidLHz7i23/RA==
-Date: Wed, 23 Dec 2026 11:08:26 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Karthik S <karthik.s@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Abel Vesa <abelvesa@kernel.org>, 
-	linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/5] ASoC: dt-bindings: qcom,sm8250: Add
- shikra-iqs-lt9611uxd-evk sound card
-Message-ID: <20261223-imposing-uakari-of-pleasure-ea4eca@quoll>
-References: <20261222122256.2708126-1-karthik.s@oss.qualcomm.com>
- <20261222122256.2708126-2-karthik.s@oss.qualcomm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4942606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:09:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4942606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: e346db9afeb811f19a56ed5b684f684d-20261223
+X-CTIC-Tags:
+	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NO_NAME, HR_CTE_8B, HR_CTT_MISS
+	HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME, HR_SJ_DIGIT_LEN
+	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
+	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NO_NAME
+	IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED, SA_EXISTED, SN_TRUSTED
+	SN_EXISTED, SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS, CIE_BAD
+	CIE_GOOD, CIE_GOOD_SPF, GTI_FG_BS, GTI_RG_INFO, GTI_C_BU
+	AMN_GOOD, ABX_MISS_RDNS
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:0aae0cdc-10ac-4019-a973-5c39fdf9694e,IP:10,
+	URL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:5
+X-CID-INFO: VERSION:1.3.19,REQID:0aae0cdc-10ac-4019-a973-5c39fdf9694e,IP:10,UR
+	L:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:5
+X-CID-META: VersionHash:7db8b62,CLOUDID:9f91eb68dc82bffa4fc82bb82647deac,BulkI
+	D:261223180909LBZVZY8W,BulkQuantity:0,SF:10|66|78|81|82|102|127|136|153|86
+	5|898,TC:nil,Content:0|15|50|99,EDM:-3|-100,IP:-2,URL:0,File:nil,RT:nil,Bu
+	lk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:
+	0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: e346db9afeb811f19a56ed5b684f684d-20261223
+X-User: sunshaojie@kylinos.cn
+Received: from sunshaojie-pc [(114.244.3.119)] by mailgw.kylinos.cn
+	(envelope-from <sunshaojie@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 451238010; Wed, 23 Dec 2026 18:09:06 +0800
+From: Shaojie Sun <sunshaojie@kylinos.cn>
+To: tj@kernel.org
+Cc: arighi@nvidia.com,
+	changwoo@igalia.com,
+	linux-kernel@vger.kernel.org,
+	sched-ext@lists.linux.dev,
+	sunshaojie@kylinos.cn,
+	void@manifault.com
+Subject: [PATCH v2] sched_ext: Document SCX_SUB_MAX_DEPTH
+Date: Wed, 23 Dec 2026 18:08:51 +0800
+Message-ID: <20261223100851.539542-1-sunshaojie@kylinos.cn>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <74b1314081f5ef0cfe39cbad962b5042@kernel.org>
+References: <74b1314081f5ef0cfe39cbad962b5042@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,38 +86,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261222122256.2708126-2-karthik.s@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 05:52:52PM +0530, Karthik S wrote:
-> Add the shikra-iqs-lt9611uxd-evk sound card compatible so DT can
-> describe board-specific audio topology. This Shikra EVK variant does
-> not use the MAX98091 codec as the base shikra-iqs does; instead it uses
-> the LT9611UXD HDMI bridge as an I2S audio codec. Describing these
-> variants explicitly in DT allows the machine driver to select the
-> correct DAPM routes, controls, and clocking behavior for each board.
-> 
-> Signed-off-by: Karthik S <karthik.s@oss.qualcomm.com>
-> ---
->  Documentation/devicetree/bindings/sound/qcom,sm8250.yaml | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
-> index 26a7292c87fb..7a6f3a1a75f4 100644
-> --- a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
-> +++ b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
-> @@ -58,6 +58,7 @@ properties:
->            - qcom,sdm845-sndcard
->            - qcom,shikra-cqm-sndcard
->            - qcom,shikra-cqs-sndcard
-> +          - qcom,shikra-iqs-lt9611uxd-sndcard
+SCX_SUB_MAX_DEPTH limits how deep sub-schedulers can nest, but the
+constant carries no comment explaining that the root scheduler counts
+toward the limit. Attempts to attach a sub-scheduler beyond the limit
+are rejected.
 
-Your commit msg said EVK, not IQS? I miss the difference against
-standard iqs.
+Comment the constant to document this.
 
->            - qcom,shikra-iqs-sndcard
+Signed-off-by: Shaojie Sun <sunshaojie@kylinos.cn>
+---
+ kernel/sched/ext/types.h | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Best regards,
-Krzysztof
+diff --git a/kernel/sched/ext/types.h b/kernel/sched/ext/types.h
+index 943d8d429a2c..33d7275d4185 100644
+--- a/kernel/sched/ext/types.h
++++ b/kernel/sched/ext/types.h
+@@ -55,6 +55,10 @@ enum scx_consts {
+ 
+ 	SCX_REENQ_MAX_REPEAT		= 256,
+ 
++	/*
++	 * Maximum nesting depth of the sub-scheduler hierarchy, including
++	 * the root. Attaching a sub-scheduler beyond this depth is rejected.
++	 */
+ 	SCX_SUB_MAX_DEPTH		= 4,
+ };
+ 
+-- 
+2.50.1
 
