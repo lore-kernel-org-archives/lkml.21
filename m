@@ -1,98 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031114;
-	b=nnxYsW0M1tT79fqCjfl7eZjeE/1gWvGOBigwRIcpPqnVZTe66g/LnboTyLBO4DuC8UPr
-	 SyL7KPbBeOtnT2pdhsCGHRwVzO8gJKihrsTQC2lLEQ2hZ/YleaWIaK3XjBcrGQIgATKB8
-	 qzXbGydAmfvchNSt08lY62vOCwLJ+wj44r/vxm4L/XM+6OEFuUV9uFfRIy6zYS+8mYaSV
-	 XQUzqtZH0eja7IMQa88gjmj3CNT2EmNn+Hzn/a8gHc2U2vPu5C1rQFcJYTg5waDZPFwQD
-	 GPLC4Y2g+vLFI+X1mGBUVu8jIMDHdK2UkVOULPrUny7r0pHTn+HosWwbzrhSdgzgcVg==
+	t=1798031151;
+	b=FhsLHGlbR2hhw5X/xxly4YgmznsTxR77sbrIgyCYy1qwb0mihzeggMIU7jkXa2gxd/4A
+	 MtHBMgbEhkTDQJ/5wANCN0EwErDtWTEbWhQds4U0xabDIKd4nAclx39Ic82PJ69tzQGKq
+	 yiR1XhIDPRtLMtoWlRPjHlm+AZD3O8kt/usBeEpWe3w6RwJIlLIN8tDxfZBnLOwFR39cN
+	 +ctHZVEL8K6qyuA2TRHUA2Bh2k9Fb70e/yYTjGVIsyOJ66F8vHGsqR7PU5Md/KdSK6N8n
+	 sXE/goyvKDUDeM8MbvMgId0V+ZxBDnIvMBdXQ+h9fvDMsWsL3f0lGi/IOiVF2CGZWhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031114;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=o68EvH7CLi/bf4dj9icoB30qnj7lmCowAEev6I63dEw=;
-	b=JaEir/22EAmbV9mkOss7iNkEKhCDkenMeG8b68NRcwwipIITsXABJOeVvV+J4+5Daral
-	 LLAEIgcfGGhCmyo+1qteuLmkQPKB8Dr6Kl43Va9coEa1Q4n4cnNu9Xj+te8XA8SnHwsGL
-	 RpiVJGYW5U4tk+u0AVBdUwfShVy3luLl2hwV+e3Fb4xxozc0WUmOC81EWpexAKAoeK2Kg
-	 7Yn+AGkrHkF0gZ5lQELYdiPEBq7jUs7bDj2+0DV79i0ibU5tK6ZITB4HymYa/ncfCrRHn
-	 VfjEzkJyPDBIx39FVkT+jZ+g8GkFfY7AIGipB1+Uo96R5xJhUZFUCB6LsuIRw1VNU/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031151;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=KJn4XkDu2kLtVuWIoC5B6WWNFEVi+vOH5XWkLSfn9So=;
+	b=Ss9eHTCOopMtfeXMMwjINhNsc3pWSnuKLgwNcDKid2ETMGIkuK4NvrNNmjyYAGBu4AEY
+	 uyyTf330ZQF2oZgFZedCRamJ2CwpbpIPpRN8JIOErQvogBI6sauj5/AkzX8X2DIoJMBju
+	 Lp/c5dQQT0XWcdsfpglqtwyHc33hL5MWK7h3Al/2oX99/aBiQlm+PE7uSOSGUhnL5KKj6
+	 CjhcXKrus15ODrZfzSFLsanL/wjWvHn+McUWRVRzpGvZMCdiOV5ZLQJoHcNFORvqEq6ZQ
+	 qwomSmwWmJp+CR4t4QaRrUC/5igcrkgO5sqVX53aY9W5X2kkfCkmqyetBMGwuF4GxqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AkU9euNF;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Q5A5Eh7V;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF51606A336
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:05:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EF51606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F7FC606A333;
+	Wed, 23 Dec 2026 13:05:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F7FC606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AkU9euNF
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce3ea79807fso1324964a12.2
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 05:05:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798031114; x=1798635914; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o68EvH7CLi/bf4dj9icoB30qnj7lmCowAEev6I63dEw=;
-        b=AkU9euNFisFrbmUE8cLRYDo57+hyDOp6+C+QPoBcj/AFW3qBk4t9QdQkbm3ihLwD8A
-         dSSF9m6yT/P4JnEqIuUP7YKfbI2UgLyS9SgJR5AdVm4UduJJl9jRLj8y9pvP+uwFsJNW
-         1K+YpEyi225bWP50JILOiAmiTNBH/UtibALVC3d+3zKLGA+KAbZXxiLpKMnOypW0AZBi
-         B+wJGUhS1zAQ+/rljCmjXjMi4S1TOhUNFz2k8JVY5RnIDEctPwBkKgtJX9kz85BMV2dI
-         d7COneie4M+q2aWwRm7vlH07tandRK9Mz96kcNYhWuVOF9zTE3StZXwU7x9bn/nwK+YS
-         jNpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798031114; x=1798635914;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=o68EvH7CLi/bf4dj9icoB30qnj7lmCowAEev6I63dEw=;
-        b=HjcuxdRsE7wUx2zsjsCeFPE+R/+57kfft2rFUI49UIf1hAkIGvBd74ys4QUqo9stY6
-         Kr/x8tv3Vk++mEge9jcA/5waruKP5jXxt0+qiWSICRWqaITpfkUTw+PzGCJ8b/JRFVvm
-         eJcC3SsUlsIjNwx118ZyWmcXCIf2og/IQsG8zjXVveDuRFJmjz81kZlT4THHH41WZene
-         Mbqd8IbcYHq5t+nSjBl4T8805qEtfymfLiNHA9FSffcKHFqH7bEtr/p9Vi8LC7OWZvHi
-         1mJyPajiPw/GjhofQ6fvt8fd9lgAqmFYvDDbenSO0DxT62Ddbq/qNa1+UQ1+laIxA4jN
-         LjTA==
-X-Forwarded-Encrypted: i=1; AL+hErFjft8mNQqQxYq+YmIy1qQIlegssk5454YzH512iCKQ8m4vnycRaO8YKJzF2tVOIrv3GSVTNjt3vcF+2Uk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEKHAe0+ZrrzoOehb52ISW3X7cW1w7DLKwtmDAvX9p2LxAOt7l6
-	sYCcbFT8AF2boyx42ItodtUkGdTDvLGP+hVa32M/sU6GTsvXGxVX8cPV
-X-Gm-Gg: AZFdTZfxq4qa0mDMV1rg9JhcCPiPYTNPNnyqqD0BGguVmXQ8Oz/hg4zGZzfckSZnLJF
-	3B2A/1blZdn0wlkxy2qiJO1jEEoGYPkA/n8yE9ZkYd56tE/cU3wlDkSSHggHCbcoiGa5wqtJn4k
-	mnxsM4rp4IPnlni3qBTfT269p8emAp1dtQu1WPgmfA+hHftq7iQFOFm2O+LRA0PrRegjFfcZN5u
-	OcdlG1xET/b5sBc+Y4TRbG33558bc2DipxnUZmoE+zX9jfmjspYI1XK31OXQVTBAniCAOZw5X2D
-	dfw6rfleTojnT1yPWqrbpG/xwWyHNqFZYYueWBmD4ur+FeGG7gHgXL9oejVOyD8vRFwrkD8If68
-	9ijDsOZA9jY1iL9p37LlC5sRhvqbdWKFazvloej3AY0UejrUhSen8jkgdbYh4p+rXCDMQRyzHQl
-	5ufejBBX8+fi7avF7UAQmbvQX5L3dbLj2RF8ECaM++WnsZijuWiTTn0sXe2/M9ntRvespC4pQIU
-	ldtEuEJnU/bVH+KQj/LDRex+m1V1Na4PmyC5bD8kA0biUoy9dlo/1NIkgUKkhNJtkjLsV+XID9J
-	fYWLzMjEZmWDSUMl9eZaDs3TZa9qm8gN7PqhMn2N9N0EdjL3On8lnp8GyLw2vaaAjqNWUqhBh9Y
-	1DFUa7GT54ax05L/EVV9kByEngR8TAycyq1cj1YopkaVZ65gDZzQYOJUfkenUfVM+VHPzJlIBYP
-	Tx/60x4ULI9SXVyt9thsUukRJP5bJWIGM=
-X-Received: by 2002:a17:90b:3849:b0:3b9:582d:f5a7 with SMTP id 98e67ed59e1d1-3bbbb440e35mr5365767a91.17.1798031113630;
-        Wed, 23 Dec 2026 05:05:13 -0800 (PST)
-Received: from MSI ([182.10.71.65])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98db32f32sm13295343a91.2.2026.12.23.05.05.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:05:13 -0800 (PST)
-From: Elvand Lie <elvandlie@gmail.com>
-To: Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>
-Cc: Keith Busch <kbusch@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Elvand Lie <elvandlie@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] nvmet: make the DH-HMAC-CHAP keys in configfs readable by root only
-Date: Wed, 23 Dec 2026 20:05:02 +0700
-Message-ID: <20261223130502.1953-1-elvandlie@gmail.com>
-X-Mailer: git-send-email 2.50.0.windows.1
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Q5A5Eh7V
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1798031151; x=1829567151;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=KJn4XkDu2kLtVuWIoC5B6WWNFEVi+vOH5XWkLSfn9So=;
+  b=Q5A5Eh7VOCbRKw30sgBNKwK1fkd0AYgybRPoORReP3Kg6CAeYiydX5O0
+   7Lg3w5arbDmC1EW1YjA/hV/ssvIdmMhOEG+4932QZ0SUc4ogE9r3oQACb
+   zZrdvl73pYVp4XwLHjXQ2ahBKpKQE2XmANnIwNZTDUxkJaWEsa0M/GJs1
+   Lg4kHVhWK2GEI3/flA8mhsybfJLhvndev4UX1fBwlWKelg5IgcQVOMhFp
+   gMcXiCxQhH0LP40jgDDH0dR6AEUepdJskAE1xGf00YkrHgmPoDKuiPlau
+   gFBNvCewpfBLDGbg2mt/AV192mKqJim2B+M3zr86b2sQ3OOWckm63UV+J
+   Q==;
+X-CSE-ConnectionGUID: OsrBWLqCS9uhHv8ZGbsKYg==
+X-CSE-MsgGUID: yscjS4JFQZCqjFiR6OiziA==
+X-IronPort-AV: E=Sophos;i="6.29,122,1794898800"; 
+   d="scan'208";a="299708281"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:05:50 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.87.71) by
+ chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Wed, 23 Dec 2026 06:05:49 -0700
+Received: from che-ll-i71840.microchip.com (10.10.85.11) by
+ chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Wed, 23 Dec 2026 06:05:46 -0700
+From: Balakrishnan Sambath <balakrishnan.s@microchip.com>
+To: <ehristev@kernel.org>
+CC: <linux-media@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<mchehab@kernel.org>, <conor+dt@kernel.org>, <krzk+dt@kernel.org>,
+	<robh@kernel.org>
+Subject: [PATCH v2 00/14] media: microchip-isc: fix SAMA7G5 image pipeline and AWB
+Date: Wed, 23 Dec 2026 18:35:45 +0530
+Message-ID: <20261223130545.696994-1-balakrishnan.s@microchip.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,61 +79,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
-The dhchap_key and dhchap_ctrl_key attributes of a host have mode 0644
-and their show functions return the key. Any local user of the target
-can read the keys of all hosts, and use them to connect as one of the
-hosts or to pose as the target.
+This series fixes several bugs in the SAMA7G5 ISC pipeline and adds the
+SAM9X7 compatible and maximum resolution.
 
-Use mode 0600. Writing the attributes was already limited to root and is
-not changed.
+This supersedes the 15-patch series sent on 2026-12-02. Please ignore v1.
+Link: https://lore.kernel.org/r/20261202-isc-series-v1-v1-0-4e2f17c0271c@mi=
+crochip.com
 
-Commit bbca7c312ab2 ("nvme: make the DH-HMAC-CHAP secret attributes
-readable by root only") did the same on the host side.
+The series is based on the default gamma row fix sent separately on
+2026-12-02, which must be applied first. Link:
+https://lore.kernel.org/r/20261202-isc-gamma-fix-v1-v1-1-3862e1f60842@micro=
+chip.com
 
-Tested in QEMU: without this patch uid 65534 can read both keys, with it
-only root can. dhchap_hash is still readable by everybody.
+The AWB patches are in a follow-up series on top of this one.
 
-An AI assistant (Claude Code) was used to assist in finding this and to
-write the patch.
+Testing: W=3D1 and C=3D1 builds are clean for arm. Each patch passes
+checkpatch --strict.
 
-Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
-Cc: <stable@vger.kernel.org> # 6.1.x: eae324ca6445: configfs: Add CONFIGFS_ATTR_PERM helper
-Cc: <stable@vger.kernel.org> # 6.1.x
-Signed-off-by: Elvand Lie <elvandlie@gmail.com>
----
-This also applies to nvme-7.5. Hannes' series "nvmet-auth: parse dhchap
-key from configfs attribute" (v12 10/11) changes the lines right above
-and keeps mode 0644, so whoever comes second has a small conflict.
-
- drivers/nvme/target/configfs.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
-index 0e69aa2fd8c6..255b186b16cb 100644
---- a/drivers/nvme/target/configfs.c
-+++ b/drivers/nvme/target/configfs.c
-@@ -2263,7 +2263,7 @@ static ssize_t nvmet_host_dhchap_key_store(struct config_item *item,
- 	return ret < 0 ? ret : count;
- }
- 
--CONFIGFS_ATTR(nvmet_host_, dhchap_key);
-+CONFIGFS_ATTR_PERM(nvmet_host_, dhchap_key, 0600);
- 
- static ssize_t nvmet_host_dhchap_ctrl_key_show(struct config_item *item,
- 		char *page)
-@@ -2296,7 +2296,7 @@ static ssize_t nvmet_host_dhchap_ctrl_key_store(struct config_item *item,
- 	return ret < 0 ? ret : count;
- }
- 
--CONFIGFS_ATTR(nvmet_host_, dhchap_ctrl_key);
-+CONFIGFS_ATTR_PERM(nvmet_host_, dhchap_ctrl_key, 0600);
- 
- static ssize_t nvmet_host_dhchap_hash_show(struct config_item *item,
- 		char *page)
-
-base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
--- 
-2.43.0
-
+Changes since v1:
+- Drop the Bayer pipeline bypass, keep WB on Bayer output.
+- Merge the BLC enable into the DPC black level fix.
+- Fold the CBHS rename into the hue/saturation patch.
+- Regenerate the gamma 1.8 and 2.4 tables.
+- Add grey world gain cap, histogram restart skip, full AWB offset range.
+- Move EMA gain smoothing to the AWB follow-up.
+- Reword commit messages to describe the code change.
