@@ -1,74 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.34.181.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798038233;
-	b=nf/tO0tfHk5iW4l6S9vPKKOwSc+8yemn9JGGE6fE9Wd68bAsCYr3Bt+91YS7NYcuD+Jt
-	 IkI+loCQoYE/nfZBYb22lr1rq6gcjBvI3BskmDzoWBftLOGSVU0WrB9iDAVDKOQOUqnNj
-	 39NcS2uIfNSmR0An8vZI1Ebp7trkOpW6ciUuMuaycmCZ5bagkEG0+SRUof8NsWhjnHpI4
-	 IvgGY/Az89rP41VTHIfC7Qcjf9X+lcjn5n6POesE0JbN3OiCb4qQeZybupq24QrJmsa+e
-	 UiS/J/4UO9gV/CPn0I6kuyCh9L4Z6+w8y25jycTQYb0/Jyua/+MI7c1719HECJKKgMg==
+	t=1798038246;
+	b=ArLhFaGsqeRokTV9LCahctmy+wZ7BmPTmPo4s1DzTuWkRg0FaQYjLPPnMX+LgAghhUN3
+	 n2rGRp2ooF0JSsMHSCV37z58X7/gnlhyblO74PKIGsggYVL5/CPXQo9gEL4M8Uww/Mr9u
+	 FaSZhSjoi1VsVp1NViaLxth2SGALh+NMSabbXHoEGxtuUOVx+fZM4Tb3uZeePL1Bu/SJ/
+	 WZ9nD1bxBxGq/pNUaOGDqjBnZzwQs9X/vh5/VCvmwVKM4kT4FPU94LjQK6FXipnbI+zvt
+	 v0GBW+N4Igbks93M3DIDhjVukCuv1s2RXDICDSBRRiuen+H73KXPoyE6+XqoAScjrfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798038233;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Mmi9EZDfDlllG/ZDIMJaSVkeeusTcQrVkG3trt12b+4=;
-	b=efVlqBArjoRCSY0rU1SZa01iZ9N7CGm4aRYK9XyElya/Lh9ili8UfoYIM9QGGXD1nFSt
-	 O8Y70KQQgRc/Dvp4urLRxEw2dxJvC9aZB80BBqz5wLRS1vbh8EHFmxTy7xIL8FG8ZwDTD
-	 MrJiVLHuJ0F6LUASqXhtGHwxoeAsHCDqEnnVdAa800VSTYGhXzqTKrkuZjATXLjPtK1nh
-	 HweyCvNj5MZFSIj0vFatqcAbyGjcEXU9HI0srWZYdY+1E3pxSNwP08lbfuPq8PfAzSfSd
-	 3z4NwvFaWhKkd/S7ysKEc8wzpSFwyUJZmA7xTltQpuFldoqXbOBq38rBYe1yG8zG7RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798038246;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:X-Originating-IP:X-ClientProxiedBy:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ULtuHcyOXy59iaCvoCcHV5OJcpAe5NtwvQdw89+L3o0=;
+	b=sitjnlXaxGz/9mHEoQaaQC+++jmw1uge3/LPTpstfUxQCU5d9atxPXyDNBNtkGXkkhBx
+	 lM4JFrSwfXi2GUj9GwDD0IEhcenYoFd8NtbZHnoeiwZgF0EEg/v2yUYKpXvZ8Z1YdtFbM
+	 dNyACMWrwv3kqW40amVXp+VHoXQbOUrDRNMUCQjJa5YkC2BE4wx/0R/iLg6GFN92oP9di
+	 4klPxD6JZ4gQmwb6Jp8raFXoHbJXn47ovIOuJVjeZ/3UeiORFxS5Qmg3vhso1UQJuyIVf
+	 kGPqJPo3dD49DzWxroPpPfDbSaWBy/YS/VH7Wjk3SXhEcinKg0mSBv/2ZWzyH/mvuJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eH0dNFpF;
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=fvRgHZK7;
+	arc=none smtp.remote-ip=52.34.181.151
+Received: from pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.34.181.151])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA06606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:03:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BA06606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A5B0606A31A;
+	Wed, 23 Dec 2026 15:04:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A5B0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eH0dNFpF
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b42ebf632cso1569851a91.2
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:03:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=fvRgHZK7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798038232; x=1798643032; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Mmi9EZDfDlllG/ZDIMJaSVkeeusTcQrVkG3trt12b+4=;
-        b=eH0dNFpFH/kgH4QP1QyjNcLoQGRaRDabTK13NMYOk1t61rSKttgwUPT+xDjP5oKUkN
-         LDl3efXdVJbtigR3+AcGv7d+E+Fd8q8+Kw21HSX4UFlRPCSnIyyJTi/Pl+c54BDEpx+B
-         sJQs5bhxPOzgGJ3vRxmC+IuzZ9qTuM8+e+vJ/TYbFNwzEd+vxOa5WIkYMZJbjSqRrCX0
-         3505KFxwjS8PXjduMjNVg4VMvaPIpffkg9sdV+hxWhFzj2k+NuswWcJHI8UMwv8iyPuM
-         tZQ105UdUVX9kGD5SNlPbjHX7/+EhQIdYiVeVIpS+PSOsp4kStc39PtBSmRiu4MfrcT5
-         e7gQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798038232; x=1798643032;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Mmi9EZDfDlllG/ZDIMJaSVkeeusTcQrVkG3trt12b+4=;
-        b=NllXtiDCU7w1hI44UDKAJXAGK54tk0Hjnvn9Im9dkw67YkCWNRj0Me0DK07UXx4D+i
-         5v7IKEMrLZ3F77V3Cuy3f8/NiWd+UE18EM3mlpCvgmjbJmPB1pZp3UpYmiGypvupVoBN
-         L3gHCFxXxnPK5ZYNYyRCooT97FWeInkcAP6OODqoSZO4LaFf5Qy+UCcA6z9kSZa4t+e/
-         KJY8Q4DsB0F19B+fAwYTjQ0ndrqbqQf5pXTpVI5Xr8LnGlNyOB++Jxoz7svhcNnxFL4F
-         WNlxMped+5SicCDHGCRgMIvIEFfdFN9nN9ArvNctSWz+vGaPjY250GaVma6cGUwTPWOH
-         xGbA==
-X-Forwarded-Encrypted: i=1; AL+hErFGWMlJQX01mel7TYmsWhz8qi/ZLF7oxtH3hlPsah6eC2VmagWJzFpjVzST/z4h5DwchsUFWQccm+x7I6w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFWk21HGuzTTuFpAIbg+asERapTDZkStn9I2UC8LShk5bwHbe8U
-	orLBYyXLfYiJ4xPhDZdNDUkuBsizrtIK4KMoOVbjbrVa0YPzDNccrYXPo0g5spdakBTm/XgW+sE
-	hkR4neA==
-X-Received: from pgww13-n2.prod.google.com ([2002:a05:6a02:2c8d:20b0:ce3:cbb8:cb85])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:1a88:b0:3b4:1cd1:c1c5
- with SMTP id 98e67ed59e1d1-3bbbb6beed4mr4602962a91.29.1798038231568; Wed, 23
- Dec 2026 07:03:51 -0800 (PST)
-Date: Wed, 23 Dec 2026 07:03:50 -0800
-In-Reply-To: <6b2bdda6.17e21be8.380889.04d1.GAE@google.com>
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1798038246; x=1829574246;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=ULtuHcyOXy59iaCvoCcHV5OJcpAe5NtwvQdw89+L3o0=;
+  b=fvRgHZK7hcmgzLm/oShin4vd+qbTU+FlOjBp4CAaaib47qyuCGZ95rbV
+   Q68l2geM933Y8gYmuRUHheNamkwWEEwoOKxIQhHYvGhlDXAiYiLII7+ih
+   rPrn22Q3YMA8qUh1VxzyWSJx7PpugMKFcabRP9Fjc189+MMOEC5PfiOEd
+   ImFVF/dZOcNL4dYMeXv1g6mVbjWNv/GSoRGtWRetCdO/wmI/2/jif1SbH
+   Av3Lpv2T0Nfzop5gSwBC6hnY0Fn2rmw89zrqgOJ6PCbN1YP/ZyuEXmVAY
+   wU4gSD3JfOiytSHy4Ax7ZOsPqXJlnXM+ukGb+d2V4wF2LzUFQrvWTUpoM
+   A==;
+X-CSE-ConnectionGUID: KUfWtk3+TQ6+x8n90aII8w==
+X-CSE-MsgGUID: qitTE4tCQzqUHo43bmIpQg==
+X-IronPort-AV: E=Sophos;i="6.29,122,1794873600"; 
+   d="scan'208";a="37788578"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 15:04:03 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:25743]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.70:2525] with esmtp (Farcaster)
+ id 630d5d77-2bd4-432a-bcee-c2cdfd92a251; Wed, 23 Dec 2026 15:04:03 +0000 (UTC)
+X-Farcaster-Flow-ID: 630d5d77-2bd4-432a-bcee-c2cdfd92a251
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 23 Dec 2026 15:04:03 +0000
+Received: from dev-dsk-sieberf-metal-1a-7543e84d.eu-west-1.amazon.com
+ (172.19.116.227) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Wed, 23 Dec 2026
+ 15:04:01 +0000
+From: Fernand Sieber <sieberf@amazon.com>
+To: Bjorn Helgaas <bhelgaas@google.com>
+CC: Lukas Wunner <lukas@wunner.de>, =?UTF-8?q?Ilpo=20J=C3=A4rvinen?=
+	<ilpo.jarvinen@linux.intel.com>, Shuai Xue <xueshuai@linux.alibaba.com>,
+	Priyank Rathod <rathodpriyank@google.com>, <linux-pci@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <nh-open-source@amazon.com>, "Hendrik
+ Borghorst" <hborghor@amazon.de>, Fernand Sieber <sieberf@amazon.com>
+Subject: [PATCH v4 1/3] PCI: pciehp: Power on an occupied slot whose power control reads off
+Date: Wed, 23 Dec 2026 17:03:35 +0200
+Message-ID: <20261223150337.65562-2-sieberf@amazon.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261223150337.65562-1-sieberf@amazon.com>
+References: <20261223150337.65562-1-sieberf@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,71 +87,107 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <6b2bdda6.17e21be8.380889.04d1.GAE@google.com>
-Message-ID: <ayvi1se3RJa6sm3_@seanjc-mac.roam.internal>
-Subject: Re: [syzbot] [kvm-x86?] WARNING in kvm_requeue_exception
-From: Sean Christopherson <seanjc@google.com>
-To: syzbot <syzbot+cc90293880defa8c5eec@syzkaller.appspotmail.com>
-Cc: bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, 
-	kvm@vger.kernel.org, linux-kernel@vger.kernel.org, mingo@redhat.com, 
-	pbonzini@redhat.com, syzkaller-bugs@googlegroups.com, tglx@kernel.org, 
-	x86@kernel.org, yosry@kernel.org
+MIME-Version: 1.0
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 23, 2026, syzbot wrote:
-> Hello,
-> 
-> syzbot found the following issue on:
-> 
-> HEAD commit:    64d0b2eb8742 Merge branch 'wait-tail-only'
-> git tree:       upstream
-> console+strace: https://syzkaller.appspot.com/x/log.txt?x=14009983580000
-> kernel config:  https://syzkaller.appspot.com/x/.config?x=745ec80abea45127
-> dashboard link: https://syzkaller.appspot.com/bug?extid=cc90293880defa8c5eec
-> compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-> syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=12009983580000
-> C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=145e1773580000
-> 
-> Downloadable assets:
-> disk image: https://storage.googleapis.com/syzbot-assets/76ed17387ef5/disk-64d0b2eb.raw.xz
-> vmlinux: https://storage.googleapis.com/syzbot-assets/1cb98baf26aa/vmlinux-64d0b2eb.xz
-> kernel image: https://storage.googleapis.com/syzbot-assets/ed70458a0862/bzImage-64d0b2eb.xz
-> 
-> The issue was bisected by AI to:
-> 
-> commit 1b30e7551767cb95b3e49bb169c72bbd76b56e05
-> Author: Yosry Ahmed <yosry@kernel.org>
-> Date:   Tue Mar 3 00:34:02 2026 +0000
-> 
->     KVM: nSVM: Triple fault if mapping VMCB12 fails on nested #VMEXIT
-> 
-> reasoning:      https://syzkaller.appspot.com/ai_job?id=56ebdc3b-0fef-47fc-964d-c4a28c3486b0
-> 
-> AI-generated root cause summary:
-> kvm_requeue_exception() triggers WARN_ON_ONCE(kvm_is_exception_pending(vcpu))
-> because cancel_injection (svm_cancel_injection -> svm_complete_interrupts)
-> clears exception.pending, exception.injected, and exception_vmexit.pending via
-> kvm_clear_exception_queue(), but does not clear KVM_REQ_TRIPLE_FAULT, which
-> kvm_is_exception_pending() also checks. During nested VM-Exit on SVM,
-> nested_svm_vmexit() can request KVM_REQ_TRIPLE_FAULT (if
-> nested_svm_vmexit_update_vmcb12() or nested_svm_load_cr3() fails) and still
-> queue a pending #DB when vmcb01->save.rflags has X86_EFLAGS_TF set
+pcie_init() derives the slot state from enumeration: a slot with a
+device below it starts in ON_STATE.  Power Controller Control is not
+consulted, although it has no defined default value and system firmware
+or the OS is responsible for initializing it (PCIe r5.0, sec 7.5.3.10).
+A populated slot handed over with it set to off thus keeps a working
+device while reading powered off, with the power indicator off.
 
-Nice.  That explains why nVMX doesn't hit this.  Needs a comment, but I think
-this is what we want:
+A virtualized platform has been seen handing over a populated slot with
+power control off; this change makes the driver robust against any
+platform that does so.
 
-diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
-index 81d768ec8241..d5470919919d 100644
---- a/arch/x86/kvm/svm/nested.c
-+++ b/arch/x86/kvm/svm/nested.c
-@@ -1459,7 +1459,8 @@ void nested_svm_vmexit(struct vcpu_svm *svm)
- 	 * right now so that it an be accounted for before we execute
- 	 * L1's next instruction.
- 	 */
--	if (unlikely(vmcb01->save.rflags & X86_EFLAGS_TF))
-+	if (unlikely(vmcb01->save.rflags & X86_EFLAGS_TF) &&
-+	    !kvm_test_request(KVM_REQ_TRIPLE_FAULT, vcpu))
- 		kvm_queue_exception(&(svm->vcpu), DB_VECTOR);
+At probe, turn on power and the power indicator if the slot is in
+ON_STATE, occupied and its MRL closed, but reads power off.  A port
+that reads all ones is not occupied and is left alone.  Then clear the
+presence and link changes the write may have latched, so they aren't
+taken for a surprise removal once notifications are enabled.
 
+Link: https://lore.kernel.org/all/20261217131140.84093-1-sieberf@amazon.com/
+Signed-off-by: Fernand Sieber <sieberf@amazon.com>
+Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
+---
+ drivers/pci/hotplug/pciehp_hpc.c | 34 +++++++++++++++++++++++++++++---
+ 1 file changed, 31 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/pci/hotplug/pciehp_hpc.c b/drivers/pci/hotplug/pciehp_hpc.c
+index 4c62140a3cb44..3bb4d882f5164 100644
+--- a/drivers/pci/hotplug/pciehp_hpc.c
++++ b/drivers/pci/hotplug/pciehp_hpc.c
+@@ -423,6 +423,15 @@ void pciehp_get_latch_status(struct controller *ctrl, u8 *status)
+ 	*status = !!(slot_status & PCI_EXP_SLTSTA_MRLSS);
+ }
+ 
++static bool pciehp_latch_open(struct controller *ctrl)
++{
++	u8 latch_open = 0;
++
++	if (MRL_SENS(ctrl))
++		pciehp_get_latch_status(ctrl, &latch_open);
++	return latch_open;
++}
++
+ /**
+  * pciehp_card_present() - Is the card present
+  * @ctrl: PCIe hotplug controller
+@@ -1008,6 +1017,7 @@ struct controller *pcie_init(struct pcie_device *dev)
+ 	struct controller *ctrl;
+ 	u32 slot_cap, slot_cap2;
+ 	u8 poweron;
++	int occupied;
+ 	struct pci_dev *pdev = dev->port;
+ 	struct pci_bus *subordinate = pdev->subordinate;
+ 
+@@ -1074,14 +1084,32 @@ struct controller *pcie_init(struct pcie_device *dev)
+ 		pdev->broken_cmd_compl ? " (with Cmd Compl erratum)" : "");
+ 
  	/*
+-	 * If empty slot's power status is on, turn power off.  The IRQ isn't
+-	 * requested yet, so avoid triggering a notification with this command.
++	 * If empty slot's power status is on, turn power off.  If a device was
++	 * enumerated below an occupied slot with a closed latch but the slot's
++	 * power status is off, turn power on so that Power Controller Control
++	 * agrees with ctrl->state.  The IRQ isn't requested yet, so avoid
++	 * triggering a notification with these commands, and discard any
++	 * presence or link change that turning power on may have latched.
+ 	 */
+ 	if (POWER_CTRL(ctrl)) {
+ 		pciehp_get_power_status(ctrl, &poweron);
+-		if (!pciehp_card_present_or_link_active(ctrl) && poweron) {
++		occupied = pciehp_card_present_or_link_active(ctrl);
++		if (!occupied && poweron) {
+ 			pcie_disable_notification(ctrl);
+ 			pciehp_power_off_slot(ctrl);
++		} else if (ctrl->state == ON_STATE && occupied > 0 &&
++			   !poweron && !pciehp_latch_open(ctrl)) {
++			u16 cmd = PCI_EXP_SLTCTL_PWR_ON, mask = PCI_EXP_SLTCTL_PCC;
++
++			if (PWR_LED(ctrl)) {
++				cmd |= PCI_EXP_SLTCTL_PWR_IND_ON;
++				mask |= PCI_EXP_SLTCTL_PIC;
++			}
++			ctrl_info(ctrl, "Slot #%d: Device present but power off, turning power on\n",
++				  PSN(ctrl));
++			pcie_disable_notification(ctrl);
++			pcie_write_cmd(ctrl, cmd, mask);
++			pcie_clear_hotplug_events(ctrl);
+ 		}
+ 	}
+ 
+-- 
+2.47.3
+
+
+
+
+Amazon Development Centre (South Africa) (Proprietary) Limited
+29 Gogosoa Street, Observatory, Cape Town, Western Cape, 7925, South Africa
+Registration Number: 2004 / 034463 / 07
+
