@@ -1,100 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798064654;
-	b=K+3peMP873ty/lfoi8PTxpo/qIKrM6/BQRqaoWHBiZvQMxfmQ7PZ6OuPhdYhFWJ73bmw
-	 eBDexU1R+TiI7Xh0nREo2pCzc+sdnQaC/TZpsuhFhWp3i9I1DWBjKPHlL2raJ4YeDyj69
-	 MqWh3a6/dLMjH13/1MNw2hVqJx0MqObJPhH0A/mnofmKtkuQbSA04v9+Ky35Qh2dKAnnS
-	 0pvTOUxA78exSXTedInq5e8vGUtzVzBh8iyC29x3/5IkTj8GdlrfQsunajW7agHmZLB16
-	 J9eDc9o6mKnq1DohYt3bAGx3mds/RcWmvqrmP93MzWCWSSEiRDFTq0BJleq/H026FEg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798064654;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=RCOIsKF8uM/4P2M+KftLqJfBECPTxjTLBFt+NCdajds=;
-	b=Mm6d2971IPewt5ouQw6oLb2+4w73hxJE3UTZ7XlPDeDbKA45O4Wg78/HHIbX9m7s8Lsz
-	 uiXWPbzoYyB31zlLav4OKlj1Y5Nb5Cu93moQHg/h2qf9Nbd75LErH5mVFNp6/Z2gJWBkn
-	 w1CMFAgB7ap5r1ULBchOKQyUtgbAQO2LlZDxcra+piyNjn8ZvxS0gqVIYHoCUen4cxkSg
-	 gX8BT6rvPlHEm4E2W0r3qkcM4u2o5C0pM9iJ5mpxdBPQODtY6Q3dumME4/rN+L8Yc3urN
-	 kOOEpLUdxXzHUiux/hbj8I5pIjJDbtXSprGTiGlIkmy8NijrHEpOzcDlSK0ZuA82akA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="GP/F/LCK";
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798064784;
+	b=ZC0ukRfk8AkU112DMPthqenITvTT0+B2G4DjHxF+quKYtL3FMlXUGWh0lDQVic0Ke9Zf
+	 Ocr+BxmzanhQz5Q7UjyPhLQ/f5zGtp/W9FC8PqKUvDt8arsRtaxK577SMi/Y5AAUF64uG
+	 dXR46vPV4l4ZSikb6mIjRM9D/EtUm6EJMuldgvlRSeRqTC5dVupqdYkIWKyHIvIzCALfV
+	 Q+O3HK/z6vU+gFv4DMev0Zcyj4pm8o//x7O8rf9B8xJQWV4jV+kkZaS6AAQ0PMVAhJqye
+	 kJJEo4vNX83IgoY0eWNoAUUbsZyKJzE+wTfAKt30hrdmRD6dWNcTApw4H9Rh/mwnFhQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798064784;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=UM82Nhec0xvu3lK0Ft7lA/rne2j/RHn9XovyyfybvVU=;
+	b=lrBiu01UEYCruIB55a/DvJkUO0GKcH1JWngs6Cpq9gagBMZriFx0ZZsg2DFMW8ezlNcb
+	 ZtkACx3e41FwJfHPZbK54iyF0tdmV611TwPWkbkETYdTegZStpC94DiS6QWmlb2bz887K
+	 KnbKjnhqmOboe3fSWwILMgk/Q2AOdDJI/EhhzAg/z1FGKWfSjlsID4FTlzQ4iXolJNJCX
+	 lZNIEO9p6NqAcs/cmesDNPqsBc0vYoL7ygHaqy4PlkwUkXJblFrT9JUnSA6Zi8vDfeuQQ
+	 YldSfKluOYWEmXZpYuHKRWuaaGY+d67MAskiYy7xqwr7rTxn0lfNUayAPJRE0f6+mPg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bS6DWmii;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E5CA606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 22:26:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bS6DWmii
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798064784;
+	b=0T7s2q0GhPN40noNjxguU2H+ZuIlTGjRJHqhkjbc6FmJRugFVF4a2T1t3T956mIwThzz
+	 ckEnqHZ4Clv12HGtx5pNejxEK9tBaqzE5T2Bi4rwsDcH4ah7AvbNeR7I3BSUWkRHjkZvF
+	 ugntt8GiqGH2xRBd3I0INS9foSOp1L1mgenNSoVGKnle5MCdQ6U0GiTFLZdLUBT4JjB3z
+	 IBeZIQ8EF9bxtdCm42N/3hBsB1RVwy3t14S3F5OzwWWcYwJ5cj/yb8cJercFJ3UE9CZgH
+	 1acGYDwGbMEsUXIl2E7Zb9uEYY3EHEGiey+hFPdbZ16k9xMB6sD7Leclfet83kw6R7g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798064784;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=UM82Nhec0xvu3lK0Ft7lA/rne2j/RHn9XovyyfybvVU=;
+	b=N0CvvVKsRbufm+hJuNdAPzWqlDHqb3azWo4Ch46lIzQ4vz6U5o6HtD8SMfbmFC2vBQ63
+	 CF9rDZ/mJpKvMx4iYFKlUCTBBWqt4lkfEhBfjZbz/3UwuG/pZK+zt81A1qW5/KRxNRA2+
+	 HLY0LoStBxfW2utAnVSw6sSmzVOE6sLxqxAOgmJ6r8MKk+kS/kqb44QleKPosWKguW4YR
+	 JuWVIXSHxv6ueVDYvPfo7uCV7SwlLcqj52Q7haetFYQNdlICeqDNTDcQ0k0xG6YRrUgrB
+	 WOtVvEGCbIsoYA6DcP9XKZaHDJkz1SYTM/dN5mtGQnZHdGGvY/BE5wlSO8D4pa3GkzQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AADFF606A31A;
-	Wed, 23 Dec 2026 22:24:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AADFF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=GP/F/LCK
-Received: from pps.filterd (m0109333.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJOC712010719;
-	Wed, 23 Dec 2026 14:23:37 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=RCOIsKF8uM/
-	4P2M+KftLqJfBECPTxjTLBFt+NCdajds=; b=GP/F/LCKksSPWuQFCAzpfUGxOI8
-	vladJgcozq+4PCfmjuAKRGWE5av2UxnpBSFi3D5Kd6LQ0A5HyYhjikjdYCCx7F9r
-	otnrT0OORN+Ywdb1ZPmDKt2sm8Z9Y1kJ6NoxDf/HeWMx5gcX0IpS7n7566q4TNTN
-	dp15WwB74hJVOCMUxSzt9xySv3cYR4rcORh4jcNNfgHTDPlxFtsL1KiGcBX7EWAT
-	Sza0+LDWmmiDM4Sv2AIb96kAmBkp7V8yJBTGLilwLPqHeOreR6Y5TsU+3PkuBT4w
-	BBuWVhVCO2RDg4juVcpW5NSAUyE86wKFo99BelF7jmraSkQtkB9lEJ8WMBQ==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jqr3e22gp-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Wed, 23 Dec 2026 14:23:36 -0800 (PST)
-Received: from localhost (2620:10d:c08b:7f::487c) by mail.thefacebook.com
- (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Wed, 23 Dec
- 2026 22:23:35 +0000
-Date: Wed, 23 Dec 2026 14:23:35 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Michal Luczaj <mhal@rbox.co>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>,
-        Simon Horman <horms@kernel.org>, Jonathan Corbet
-	<corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Stefan Hajnoczi
-	<stefanha@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        Jason Wang
-	<jasowangio@gmail.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        Eugenio
- =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        George Zhang
-	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
-        Dmitry Torokhov
-	<dtor@vmware.com>,
-        Willem de Bruijn <willemb@google.com>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <sargun@sargun.me>, <jlinbox@meta.com>
-Subject: Re: [PATCH net-next v9 5/7] vsock/virtio: support guest device
- network namespace
-Message-ID: <ayxJ50FHne8kPTCI@devvm29614.prn0.facebook.com>
-References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
- <20261214-vsock-guest-ns-v9-5-6b4dce2b822a@meta.com>
- <8876b2ff-29c8-4d92-aa84-50b3cbed3b3e@rbox.co>
+	by smtp.kernel.org (Postfix) with ESMTPS id AF7F41F000DB;
+	Wed, 23 Dec 2026 22:26:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798064784;
+	bh=UM82Nhec0xvu3lK0Ft7lA/rne2j/RHn9XovyyfybvVU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=bS6DWmiim/MVjmkUge7xeEXHUfR2r4sR5tHxNEkjDtaAvEtwLTdlaGJWIW8DVsoBT
+	 TWNieeScwd2f2bDgiHSgnxOoKgwLIJ1xLvWm+WT3QroTOU7sJD+jKfRMEz6XqeENvV
+	 itFSZk21VC0p+mk0SiOT6thwNoWFeOswKsFiPdPdwO9UHFC0m/n30RDKKuFH9XqbWR
+	 L9RFj5JMjvQoJpcQBeoqjT5jf4v1zhMeAlE9Nw9OXuqwpwSHKSApW7e8TSIzLa/PID
+	 ZJBHiWdYilEs04gK21f+9aCxOLuD4JrUTmsx4TmYiHQcCGBrtNPPh/1N9ivsClbQ1P
+	 PWR6fEwa2dgoA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0A259571B6;
+	Wed, 23 Dec 2026 22:26:23 +0000 (UTC)
+From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
+Subject: [PATCH 0/3] dyndbg: defensive RO-string cleanup and
+ __dynamic_*_dbg() fast path
+Date: Wed, 23 Dec 2026 15:26:11 -0700
+Message-Id: <20261223-dd-rc0-v1-0-0d4179c6a38b@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,62 +84,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <8876b2ff-29c8-4d92-aa84-50b3cbed3b3e@rbox.co>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA4NyBTYWx0ZWRfXx3TeWGBoS5oR
- Nq9tCLOI2xEbrLYCvCb3LzFISsThC7loaGY7cnowcNb1fqyFdQxvlXHSnxNwKN9ZqO/kMhtoIJL
- xe3wHmyfYrsFN2Nnw61Cw/mDhzdNd20=
-X-Proofpoint-ORIG-GUID: he-G-3xszpfpwIKBHOXNROQaNMHDZD4Y
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA4NyBTYWx0ZWRfX7tgP+oYZRkvu
- h0o/ENmakYdkXn36IOQYq+EsbgfSi/4+fp6CKswPat24cPG1WbmeU9G8nJaGlaILPEAQRWfHWq1
- wS9kEfAnJXTlVk7txANGGZcPtz/sa8cEpw1H1AGkY/tJlBg5L/c8Xfrbl1lrGMq4VdIa+pWVjUZ
- sC0B9U1EYEIAxTM+3BuaXaaWsmvopgYmG3MDgm3HV/v35AQmU7wOnn4dB5TNiG2fJv07pAFvWQh
- v75uC3Tj86Uf5PZyqxKkTDEhr+5rvZiNLXSoV+LEadJqYR26WZSjsf91THJ0sEyrFhtjSibZazG
- +32bBuVUGBSUdjPP3DYes/cyZ83ozEP+Cs88ayNdWhWSGr30hpSDu2EMdqQ10POPdEEiFf/IHpQ
- fGRd/E/yA3Gw/M0OrsL2gOrtQdU/WkJ/LSsvAW2nYs346m/9DrVnWSUnDXvSVwejEt/FeVUxVpJ
- m6D+oX5iR/joP4pGmoQ==
-X-Proofpoint-GUID: he-G-3xszpfpwIKBHOXNROQaNMHDZD4Y
-X-Authority-Analysis: v=2.4 cv=CL6/zhrD c=1 sm=1 tr=0 ts=6b2c49e8 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=tpM8CJlwf7uhpglF1g9U:22 a=nE8eMjEBk_veTH5TOAUA:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_06,2026-12-23_01,2025-10-01_01
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqAIBAF0KsMf52Qk2R4lWgROtVsKhQiEO8e9
+ A7wKopklYJAFVkeLXqdCGQ7QjzWcxejCYHAPY+WeTApmRx74/w2Ou/sFH1ER7izbPr+0by09gG
+ rVCjAWAAAAA==
+X-Change-ID: 20261223-dd-rc0-47f647418c7c
+To: Jason Baron <jbaron@akamai.com>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, Jim Cromie <jim.cromie@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798064782; l=1395;
+ i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
+ bh=7ha3qdJcNS/n2z9ReLSo5yqtbjF0EA7u155eAUVi3vg=;
+ b=o7Tst9KE3LvpjFWQ0Co+Rl/b8JwAzHONhtoPrV4l7qFN9ogu9jQqTnb08soOPCa/Njf2Amk3O
+ knA6/m+tZ+/ABLswHcWCicoQKNp7lh+7httoMM56UKAYYMLQAan2u3I
+X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
+ pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
+X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
+ auth_id=958
+X-Original-From: Jim Cromie <jim.cromie@gmail.com>
+Reply-To: jim.cromie@gmail.com
 
-On Mon, 21 Dec 2026 01:19:41 +0100, Michal Luczaj wrote:
-> On 12/15/26 04:20, Bobby Eshleman wrote:
->
-> > @@ -1736,8 +1752,6 @@ virtio_transport_recv_listen(struct sock *sk, struct sk_buff *skb,
-> >  
-> >  	lock_sock_nested(child, SINGLE_DEPTH_NESTING);
-> >  
-> > -	child->sk_state = TCP_ESTABLISHED;
-> > -
-> >  	vchild = vsock_sk(child);
-> >  	vsock_addr_init(&vchild->local_addr, le64_to_cpu(hdr->dst_cid),
-> >  			le32_to_cpu(hdr->dst_port));
-> > @@ -1758,7 +1772,14 @@ virtio_transport_recv_listen(struct sock *sk, struct sk_buff *skb,
-> >  	if (virtio_transport_space_update(child, skb))
-> >  		child->sk_write_space(child);
-> >  
-> > -	vsock_insert_connected(vchild);
-> > +	if (!vsock_maybe_set_connected(vchild)) {
-> > +		release_sock(child);
-> > +		/* Only reached for g2h, whose send_pkt() ignores the netns. */
-> > +		virtio_transport_reset_no_sock(t, skb, sock_net(sk));
-> > +		sock_put(child);
-> > +		return -ENETUNREACH;
-> > +	}
-> > +
->
-> This pretty much duplicates the error handling of 'if (ret ||
-> vchild->transport != &t->transport)' above (outside of this diff). Maybe
-> it's worth merging those somehow?
+Three small follow-ups on top of akpm/mm-nonmm-unstable (following the
+mod_ct fix and dynamic_debug_init() cleanup already queued there):
 
-Done in v10, both now go through one early exit path.
+1. Pass a mutable stack buffer instead of the "+p" string literal to
+   ddebug_exec_queries() in ddebug_dyndbg_param_cb().
 
-Best,
-Bobby
+2. Drop the unconditional 128-byte stack zero-initialization of the
+   prefix buffer in __dynamic_*_dbg(); return "" from
+   dynamic_emit_prefix() when no prefix flags are enabled and
+   NUL-terminate buf[0] inside __dynamic_emit_prefix().
+
+3. In __dynamic_pr_debug(), call vprintk_emit(0, LOGLEVEL_DEBUG, NULL,
+   fmt, args) directly when no prefix flags are set, moving the prefix
+   buffer and %pV printk() path into a static noinline
+   __dynamic_pr_debug_prefix() helper so the 128-byte buffer stays off
+   the fast-path stack frame.
+
+Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
+---
+Jim Cromie (3):
+      dyndbg: avoid passing RO string literal to ddebug_exec_queries()
+      dyndbg: avoid 128-byte stack zero-init on every __dynamic_*_dbg()
+      dyndbg: bypass %pV and prefix buffer in __dynamic_pr_debug() fast path
+
+ lib/dynamic_debug.c | 40 +++++++++++++++++++++++++++-------------
+ 1 file changed, 27 insertions(+), 13 deletions(-)
+---
+base-commit: 0c0ff7e1ce2158e0c6597c22f964b62483d2ca0c
+change-id: 20261223-dd-rc0-47f647418c7c
+
+Best regards,
+-- 
+Jim Cromie <jim.cromie@gmail.com>
+
+
