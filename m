@@ -1,59 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029543;
-	b=cOwape0TIz7kLreUZutWpXXDFEOETza/rM55p2KAgFsE9MhKuYWLXKLtml+GX4vJa9Zp
-	 rgWqJgz4iOZ26GCAb43iAbWUS6Yh5u2kLz7QKo9z0Q/VI3nIQQQTE0FU6WUOI/czuU/0l
-	 lAKwwYpMyoYhL4Vo5ttmmyDIxWN7HrWLZgOHWyw28mbRm8YviaZIQtPVzRXJtJnX8yc8G
-	 5qC+/PBhgSldn81b+2b+EscEDYDBh1M7xLx/0q5PzPOip5aCJ3K/2seGH4n4Fv3/pzq4W
-	 gXSiQ3aXLPSDUrVcCIYzgiYJI4uu99N4Eo2qrrnDeYYWJmpbIvKONvLUeEpHPKbWsSA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029543;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=BNddQbSWwylZwDQ0gagiKLKSVydiWfIP2ajhx4mVlXw=;
-	b=OSNGWJIZ7N5gPKtUm5Kzk+6C5BoJdJ/pVjd/2YVSRQFi+X0JjJeBgs5J042X3WJHZg7U
-	 kpSpXW2CPMviyhkep2rCTs2kjiXvPQyoVzpCg+bE3JsHlq2dZejbgTpLmPVBvwxhtqDu4
-	 ruipXFyN4XasZ0QOfjuT6UNf3QVXCBgNxBDTsr9xd7i3rq9MDXRY39MfL7xtVnl16tdQR
-	 ARsn7RVMpU6kW3HQ1QN6bsYz+k8k+xCd8aOgS7hCLIs0PbyV/HBEtWaDsX+co1qEnq2wj
-	 VHPTHB/L7+MI5UK6zUW+NOW2hBjVOUGiuBzZ4KXaKDYimaINUOsL8u0yGvQc+dFTIfA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=b3R6fcnb;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798029645;
+	b=kycGqer1n808UmoxlGQVuzJ+NXaPpnpp8jVqy3NxpM4GSOTOpKrxDs+LmY9ecT7fDITS
+	 qxhkYxdaLCu0J++0z8AzIWsDL6rtmVgugFzpu207s5WpZyr77yMLhPhCNFYMXS3bO2KTu
+	 qjUglVtYv4T6eK358s9TPMwP3Nd031pXFO5ydBAJxWONgGBVz5+cpAM7NUQGmOXuPZgS6
+	 uc2bLJjsXWq0araeObXVKd5ny0eKPw9hzknHTw+MH+1SlaD9fXeCMVKVG4uVLzwKK8JsB
+	 O0szRnPzcSwFvgdodandhftsWuQ8O1BrgNDZX6fawqXhpgy1tRcQSOa/UW7pWWxzSmQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029645;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=VKgxruYOnp9/Ikvy6M24YqMH9EYcjxoP5xX8ZguG700=;
+	b=NumOdQahhxMN1Gjn8/5At3Psf9Crh7l8HedNF1hzR8/Xu0ojLn79qLkPVfx9ZOc3bfkl
+	 p0PsmZWcTd840+ToH/MjtnCCOxcciGnOFKMpEhF+E1wSiXGl4OQxKvFtgO0GM4/6nN/N8
+	 7xWBmQGJ5XNryEEiQz4KCju57m8N3DPPPFgltzDr4+CCIzmjRtWD82+0WK7zVorie8JfC
+	 DhSvJby/5l9uq1gyIbrd5PUIWRLVmjEB1JpZVECN7yXpq4qIW5MogVMtq7I4CiOiyNZ21
+	 t1e3ejWv+96wOpcLDpSwMGnJbFAaNUqUVB/adRF+qgtbkF1f9vXDcL46RKGol2hKxEA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=avbBz5X3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
+Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC30060A6F7C;
-	Wed, 23 Dec 2026 12:39:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC30060A6F7C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD6D606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:40:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CD6D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=b3R6fcnb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798029541;
-	bh=1RpheRKw5Uo+dk82Sk4QA607fajo9jIdDWBkcOGn2Fs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=b3R6fcnbVM0SXHVCQ7xuDJSyrA+I/ipq5hUW6zyCatGGjuRWWmEQUZDZ/DUqbb/B3
-	 RIij/8XNbMkWmVlDZxHuP/NGCXJtXkffweTRgw6Be7ppguqJsuJDcgWZn75HRreFuL
-	 qXsMeme/HKysE5bkv4+QTFmMcOEMC9De5JUbWle2CYHKi1Av1YUn9cB7efuSW+Ljvw
-	 f90W2qdJX6dz2tnGhr/9QaOoKZhjEajdwwBSIlhSt0zOPkhTGZXRj7nVxWl32C/v8m
-	 ESH6dInspfIy7Z5/PbnE5KLksUXbqbiISYV0+Q1cCpJXtt74Ffpz7hfWKeylxSTzjZ
-	 jIK5mz07SW03w==
-Received: from localhost (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 5900717E3CCF;
-	Wed, 23 Dec 2026 13:39:01 +0100 (CET)
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:54 +0200
-Subject: [PATCH 26/27] drm/tests: hdmi_state_helper: Add HDMI 2.1 FRL mode
- validation coverage
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=avbBz5X3
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c53f6d81a6so135693e87.3
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 04:40:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798029643; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BYm168XeCIwfLoapM2U0CYpfbPC3pawVb8ZEj8oznmAQMCri2NZqEuETFasIooVGeH
+         sk3/4l1aZF0qdNjipuBFBLibB4ub9lLvVvoeS2TGDzPYsfcxzJHlSzJw8hA1UY+kEFkk
+         o2n+g1rmJmfgXsg3pUiup+L3WeTY3Yt2Q0qTtS6Bn2RnoKSEKC8PteF71gEIPN6/fJpP
+         pHPP1mdvzwLKuBVH8ap6vmv6jMvzqbiavgtR27JFCEq+0TLxTnIQ3ZPUV/YRyCrJGtUr
+         ONwKGWgfKAVJNMZf43LxZwybagxQEAIN7UU7h1PUJJ5X8jOCQw731HKL6mfcSPVLQ9g0
+         4VEg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=VKgxruYOnp9/Ikvy6M24YqMH9EYcjxoP5xX8ZguG700=;
+        fh=MVd8nyLlXiUeXy+eFr7qBVmqE6wKfgmCdcPEKyRVrEk=;
+        b=HFWkpij34BxKFVrdAo0ArOCY5bEjCWQiLcBwh9q/PFIkL+st8VnoJIPfSuk8ZCDjvd
+         bqmc6UqzpA8zTJL4ctti0Ydwrt4EgABs8qXDfUMWeTHuynGWBIM81msqpzVB9BiksdBZ
+         sw0RzcnKwJFFPgGMSHLQUPLnY1gD0YDXFA1Z3qNo66flB3UChJT1G5XgYILL4s6ocEQb
+         m9MLbTI1sN4dnxw3761py3mAvOoSS9JK2w84+vvYOjre6fEw1N/Ysi27+WIIH/cK9gnA
+         nKGiydKk/wnd3CCVFuhzQUL0wlz9zz/to6janU03V5MuAF+zKRErBHd1Z8vtDe8eK3m+
+         gWrw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798029643; x=1798634443; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VKgxruYOnp9/Ikvy6M24YqMH9EYcjxoP5xX8ZguG700=;
+        b=avbBz5X3ksWnQrV+U+JJiCU1bnqYX7OTs8c5aLi2+R2yJIIaSSMU3/LSGpZIXvCST2
+         cacTIWy2vAnVfuWvS1+Hbs0gLMrPHl1CMQhlEG0J3diCaMu2bPmfVhf7fI9if053+3Gh
+         Isc6YgI8cC4OMjOIBN8f3Sr7Wsxs4B1gWOhCkJgMYM1OA4IgG7emS9YaV/Zx+ZBkxPqn
+         8OGulFLq6+XKcZSOetmwChrNh5yAIAous/RQHCcJpQvktn3GRMWVKpbneoyKyugGYaZK
+         j8xZ0kM6K0VcAlHuspa+fCSNzp8Hz2YR1Uz3UbuZvNSA+wx0QMnrb//dGL6wAIPgSPe3
+         6bCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798029643; x=1798634443;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VKgxruYOnp9/Ikvy6M24YqMH9EYcjxoP5xX8ZguG700=;
+        b=GgploSRjddEfMs+um3ELHsAkFR+AH0lX6jcIKs70hiiD8ZK2f5R2Nsnyg+gJ6WdfMc
+         a3/ThqaW5i9FmvwB74trl1mAyZLg1CRRumxi9JPDUjnjsMhI6jAgBYL/JcK4AwMaLcA5
+         5wam8S3xX+Cn6p1Czb6G0TXuiM+oDd3oD6818UeR8qF3N8w5IOxyXyieWd1y/JIuux04
+         z1oo9gZ8foUrPwDf9AJ29lGOs/mPHRI6WzX3TJ9j6IAhgE5i2wz8afOfTQzdyHzkYtbT
+         UKtQvCcvP9+fkj63j4+6MyzYyrKlrbAxAE4SMqFYuKtLT1RPV/2dqgoIWXqRxuTbEcKU
+         BclA==
+X-Forwarded-Encrypted: i=1; AL+hErGJcYveIM6c6bs2F03L4liF/Zex/WV031DKivT555vBJjVX9u76Nf9aH3umrt62rRxhznE9bAVSnYg2kWk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpMc20pvYVT6geGZpFmgmmDC7Nwu0CIi58oFOD+gNsWYXl643T
+	Shk19Nf90FEFrtYq4zzYbKVpR8kERRIS1b5/N7dyDLXIaObDgQ5Od0X2HJE4fu4kjknPxPtTMkp
+	5VWZMlWbt/FvwzswNZBlKi+uIVUVMnfQ=
+X-Gm-Gg: AZFdTZfdiPWEeMtV5W5kCIHEnZlRbTWXBHMHxPPRdGsL8LT5nt70TEzVB0s21KzVkke
+	0IuIb0gWoD0o1qPFfnoqz7vuu34XtJ3Z0w1DQNU5YAgkkODFCjHIT6iUQ/PNKkD1KJIiyYRdKeF
+	tqILuuORgcuSHSHYeYj1778WwfyLiqXQ8GXVsT1tzw2l1chNa+FG16+al6SEQgQ/U+Gk20P3ejg
+	RxOQ5tnPJ+XkvwCboNaQXIZwxeCYTZlaMCIOd5BeaCrcf15uywK/b0gW5I6K1vM1Ylsqvwiv472
+	O97Jhw4jzthkTgG/j4yyGDGbiiBoW8hEmdUwI06RNBFsDyTpGeoKNCtAZGZRKuZtIsvVWenWudC
+	xgw0+KAdTPH5sY/tOC8zHNzUbmhSwDUkTu3621ePiAnqne09KDmV/7Zaihz7FNVOzMzG7ddknV9
+	K3V7gJ
+X-Received: by 2002:a05:6512:3d94:b0:5c3:9d9a:1b64 with SMTP id
+ 2adb3069b0e04-5c5a3d2b0b9mr1577661e87.5.1798029643039; Wed, 23 Dec 2026
+ 04:40:43 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,396 +105,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-hdmi21-frl-v1-26-ec4c74878c2e@collabora.com>
-References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
-In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
-To: Helge Deller <deller@gmx.de>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>
-Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
-X-Mailer: b4 0.15.2
+References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
+ <9afaa6b5-851f-4df9-960c-7499ec84f885@kernel.org> <ayPzHjoPXMe8kEgT@KASONG-MC4>
+ <CAJuCfpHYp0=KYgfjCxKcbMm3S8XWyP_G3sJq=02xEswGSd1b2Q@mail.gmail.com>
+In-Reply-To: <CAJuCfpHYp0=KYgfjCxKcbMm3S8XWyP_G3sJq=02xEswGSd1b2Q@mail.gmail.com>
+From: Chuanhua Han <hanchuanhua802@gmail.com>
+Date: Wed, 23 Dec 2026 20:40:31 +0800
+X-Gm-Features: Aa3M54pImJa-RbY01eXC2EQS07q0a2bFbnBL3vr8FwrDTkqOdz7OXW7oIqSkMV4
+Message-ID: <CAD0eUrZVEPfJ3sfyP3Oy=p8_d8w3txCMoodZ9a9R45wsZHbnrA@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 0/4] mm/mglru: walk page tables under per-VMA locks
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: Kairui Song <ryncsn@gmail.com>, "David Hildenbrand (Arm)" <david@kernel.org>, Barry Song <baohua@kernel.org>, 
+	Baoquan He <baoquan.he@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	Chuanhua Han <hanchuanhua@xiaomi.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Wei Xu <weixugc@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Michal Hocko <mhocko@kernel.org>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>, 
+	Kalesh Singh <kaleshsingh@google.com>, Hugh Dickins <hughd@google.com>, 
+	Ridong Chen <ridong.chen@linux.dev>, Zicheng Wang <wangzicheng@honor.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add tests to verify the Fixed Rate Link validation path introduced in
-hdmi_clock_valid(), using the new test EDID that advertises HDMI 2.1 FRL
-capability with 48 Gbps and max TMDS character rate of 600 MHz:
+On Wed, Dec 23, 2026 at 2:03=E2=80=AFAM Suren Baghdasaryan <surenb@google.c=
+om> wrote:
+> Sorry for the delay. I went over the patchset and I'm also not happy
+> with the amount of custom code used to walk the VMAs under VMA locks.
+> We do such walks in other places with the difference that they fall
+> back to mmap_lock while in here we just trylock. Have you tried making
+> the fallback versus trylock behavior an attribute of the walk and
+> reusing the same mechanism?
 
-- drm_test_check_frl_rate_rgb_12bpc: check that for a 4K@60Hz RGB mode,
-  when TMDS rate exceeds 600 MHz at higher bpc, the FRL path allows the
-  mode at the highest supported bpc
+I agree there's too much custom VMA lookup in vmscan.c. I haven't tried
+making the fallback-vs-trylock behavior an attribute of the walk, but
+I'm fine with trying to reuse the existing mechanism instead of MGLRU
+having its own lookup. Aging has a few requirements of its own, though:
+it never falls back to mmap_lock, it skips VMAs it can't lock, it locks
+the next VMA before dropping the current one when moving within a page
+table, and it needs mm_users pinned while it walks (that's the part you
+commented on below). I can see which of these fit in the shared walk and
+which should stay in MGLRU. If you have a preferred API shape, I'm happy
+to work with it.
 
-- drm_test_check_frl_no_rate_valid_func: check that the mode is allowed
-  at the highest supported bpc even without a .frl_rate_valid()
-  callback, since that hook only narrows down the rates the source and
-  the sink already agree upon
+>
+> Another detail that seems very fragile in this series is walking the
+> VMA tree while dropping mm_users. AFAIK we never walk the VMA tree
+> this way anywhere else and I think that conceptually doing this is
+> wrong. You explain why it is safe today with regards to exit_mmap()
+> path but this sounds like a side-effect of the current implementation
+> and could easily break.
 
-- drm_test_check_frl_reject_rate: check that when .frl_rate_valid()
-  callback rejects all FRL rates, higher bpc modes fall back to 8bpc
-  just as if FRL was not available
+I don't want to keep relying on that ordering in exit_mmap() either.
+mm_users was dropped early because of commit d14514c66cb9 ("mm/vmscan:
+prevent MGLRU reclaim from pinning address space"): a walker preempted
+in the middle of an mm shouldn't hold up exit_mmap() of a killed
+process, and pinning mm_users for a whole round brings that back. The
+current way avoids it by keeping the tree alive through a locked VMA,
+but Sashiko already found a data race there: exit_mmap() clears
+MT_FLAGS_USE_RCU in mt_clear_in_rcu() before free_pgtables() waits for
+walk->locked_vma, so a later RCU lookup can race on mm->mm_mt.ma_flags.
 
-In all cases, also verify the resulting FRL configuration and the
-scrambling decision, as TMDS scrambling is not applicable once the link
-runs in FRL mode.
+Both ways have a cost. I'd rather not go back to pinning mm_users for
+the whole round, so if there is another way to keep the tree valid,
+that would be better. Otherwise, would pinning it for the round be
+acceptable? I'll rework this once we agree.
 
-Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
----
- drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 317 +++++++++++++++++++++
- 1 file changed, 317 insertions(+)
+>
+> While looking at the series I also realized that trylock_next_vma()
+> should have an end parameter so that we don't lock a VMA past our
+> search range and then realize that we overshot only after the fact.
+> I'll incorporate that in the next version.
 
-diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-index b4e0060e9ca9..ef7dcafa900c 100644
---- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-+++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-@@ -317,6 +317,87 @@ static const struct drm_connector_hdmi_funcs hdmi14_scrambler_connector_hdmi_fun
- 	},
- };
- 
-+static int accept_frl_configure(struct drm_connector *connector,
-+				u8 rate_per_lane, u8 lanes)
-+{
-+	return 0;
-+}
-+
-+static int accept_frl_set_ltp(struct drm_connector *connector,
-+			      u8 ln0, u8 ln1, u8 ln2, u8 ln3)
-+{
-+	return 0;
-+}
-+
-+static int accept_frl_tx_start(struct drm_connector *connector)
-+{
-+	return 0;
-+}
-+
-+static int accept_frl_tx_stop(struct drm_connector *connector)
-+{
-+	return 0;
-+}
-+
-+static int accept_frl_fallback_tmds(struct drm_connector *connector)
-+{
-+	return 0;
-+}
-+
-+static enum drm_mode_status
-+accept_48gbps_connector_frl_rate_valid(const struct drm_connector *connector,
-+				       const struct drm_display_mode *mode,
-+				       unsigned int min_frl_gbps,
-+				       unsigned int max_frl_gbps,
-+				       unsigned int *pref_frl_gbps)
-+{
-+	if (min_frl_gbps > 48)
-+		return MODE_BAD;
-+
-+	/*
-+	 * The preferred rate has to stay within the range the helper offers,
-+	 * otherwise the source would end up driving the link beyond what the
-+	 * sink agreed upon.
-+	 */
-+	*pref_frl_gbps = min(max_frl_gbps, 48U);
-+
-+	return MODE_OK;
-+}
-+
-+static const struct drm_connector_hdmi_funcs accept_frl_connector_hdmi_funcs = {
-+	.vendor = "Vendor",
-+	.product = "Product",
-+	.supported_hdmi_ver = HDMI_VERSION_2_1,
-+	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
-+	.max_bpc = 8,
-+	.frl_configure = accept_frl_configure,
-+	.frl_set_ltp = accept_frl_set_ltp,
-+	.frl_tx_start = accept_frl_tx_start,
-+	.frl_tx_stop = accept_frl_tx_stop,
-+	.frl_fallback_tmds = accept_frl_fallback_tmds,
-+	.frl_rate_valid = accept_48gbps_connector_frl_rate_valid,
-+	.scrambler_enable	 = count_scrambler_enable,
-+	.scrambler_disable	 = count_scrambler_disable,
-+	.avi = {
-+		.clear_infoframe = accept_infoframe_clear_infoframe,
-+		.write_infoframe = accept_infoframe_write_infoframe,
-+	},
-+	.hdmi = {
-+		.clear_infoframe = accept_infoframe_clear_infoframe,
-+		.write_infoframe = accept_infoframe_write_infoframe,
-+	},
-+};
-+
-+static enum drm_mode_status
-+reject_connector_frl_rate_valid(const struct drm_connector *connector,
-+				const struct drm_display_mode *mode,
-+				unsigned int min_frl_gbps,
-+				unsigned int max_frl_gbps,
-+				unsigned int *pref_frl_gbps)
-+{
-+	return MODE_BAD;
-+}
-+
- static int dummy_connector_get_modes(struct drm_connector *connector)
- {
- 	struct drm_atomic_helper_connector_hdmi_priv *priv =
-@@ -2844,6 +2925,239 @@ static void drm_test_check_scrambler_needed_cleared(struct kunit *test)
- 	drm_modeset_acquire_fini(&ctx);
- }
- 
-+/*
-+ * Test that if:
-+ * - We have an HDMI connector supporting RGB only and up to 12 bpc
-+ * - The chosen mode has a TMDS character rate higher than the display
-+ *   supports in RGB/12bpc
-+ * - The display supports HDMI 2.1 FRL with enough bandwidth
-+ * - The driver provides a .frl_rate_valid callback that allows the bandwidth.
-+ *
-+ * Then the mode is accepted at RGB/12bpc and the TMDS clock rate stored
-+ * in the connector state is equal to 1.5 times the mode pixel clock.
-+ */
-+static void drm_test_check_frl_rate_rgb_12bpc(struct kunit *test)
-+{
-+	struct drm_connector_hdmi_funcs hdmi_funcs = accept_frl_connector_hdmi_funcs;
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_modeset_acquire_ctx ctx;
-+	struct drm_connector_state *conn_state;
-+	struct drm_display_info *info;
-+	struct drm_display_mode *preferred;
-+	unsigned long long rate;
-+	struct drm_connector *conn;
-+	struct drm_device *drm;
-+	struct drm_crtc *crtc;
-+	int ret;
-+
-+	hdmi_funcs.max_bpc = 12;
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&hdmi_funcs,
-+				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz_frl_48gbps);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	drm = &priv->drm;
-+	crtc = priv->crtc;
-+	conn = &priv->connector;
-+	info = &conn->display_info;
-+	KUNIT_ASSERT_TRUE(test, info->is_hdmi);
-+	KUNIT_ASSERT_GT(test, info->max_tmds_clock, 0);
-+	KUNIT_ASSERT_GT(test, info->hdmi.max_frl_rate_per_lane, 0);
-+	KUNIT_ASSERT_GT(test, info->hdmi.max_lanes, 0);
-+
-+	preferred = find_preferred_mode(conn);
-+	KUNIT_ASSERT_NOT_NULL(test, preferred);
-+	KUNIT_ASSERT_FALSE(test, preferred->flags & DRM_MODE_FLAG_DBLCLK);
-+
-+	rate = drm_hdmi_compute_mode_clock(preferred, 12, DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_ASSERT_GT(test, rate, info->max_tmds_clock * 1000);
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+
-+retry_conn_enable:
-+	ret = drm_kunit_helper_enable_crtc_connector(test, drm,
-+						     crtc, conn,
-+						     preferred,
-+						     &ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_enable;
-+	}
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+
-+	conn_state = conn->state;
-+	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-+
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.output_bpc, 12);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.output_format, DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.tmds_char_rate, preferred->clock * 1500);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.frl_rate_per_lane, 12);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.frl_lanes, 4);
-+	KUNIT_EXPECT_FALSE(test, conn_state->hdmi.scrambler_needed);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
-+/*
-+ * Test that if:
-+ * - We have an HDMI connector supporting RGB only and up to 12 bpc
-+ * - The chosen mode has a TMDS character rate higher than the display
-+ *   supports in RGB/12bpc
-+ * - The display supports HDMI 2.1 FRL with enough bandwidth
-+ * - The driver does NOT provide a .frl_rate_valid callback.
-+ *
-+ * Then the mode is still accepted at RGB/12bpc, since that callback only
-+ * narrows down the FRL rates the source and the sink already agree upon,
-+ * and the highest of those rates is selected.
-+ */
-+static void drm_test_check_frl_no_rate_valid_func(struct kunit *test)
-+{
-+	struct drm_connector_hdmi_funcs hdmi_funcs = accept_frl_connector_hdmi_funcs;
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_modeset_acquire_ctx ctx;
-+	struct drm_connector_state *conn_state;
-+	struct drm_display_info *info;
-+	struct drm_display_mode *preferred;
-+	unsigned long long rate;
-+	struct drm_connector *conn;
-+	struct drm_device *drm;
-+	struct drm_crtc *crtc;
-+	int ret;
-+
-+	hdmi_funcs.max_bpc = 12;
-+	hdmi_funcs.frl_rate_valid = NULL;
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&hdmi_funcs,
-+				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz_frl_48gbps);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	drm = &priv->drm;
-+	crtc = priv->crtc;
-+	conn = &priv->connector;
-+	info = &conn->display_info;
-+	KUNIT_ASSERT_TRUE(test, info->is_hdmi);
-+	KUNIT_ASSERT_GT(test, info->max_tmds_clock, 0);
-+	KUNIT_ASSERT_GT(test, info->hdmi.max_frl_rate_per_lane, 0);
-+	KUNIT_ASSERT_GT(test, info->hdmi.max_lanes, 0);
-+
-+	preferred = find_preferred_mode(conn);
-+	KUNIT_ASSERT_NOT_NULL(test, preferred);
-+	KUNIT_ASSERT_FALSE(test, preferred->flags & DRM_MODE_FLAG_DBLCLK);
-+
-+	rate = drm_hdmi_compute_mode_clock(preferred, 12, DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_ASSERT_GT(test, rate, info->max_tmds_clock * 1000);
-+
-+	rate = drm_hdmi_compute_mode_clock(preferred, 8, DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_ASSERT_LT(test, rate, info->max_tmds_clock * 1000);
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+
-+retry_conn_enable:
-+	ret = drm_kunit_helper_enable_crtc_connector(test, drm,
-+						     crtc, conn,
-+						     preferred,
-+						     &ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_enable;
-+	}
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+
-+	conn_state = conn->state;
-+	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-+
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.output_bpc, 12);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.output_format, DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.frl_rate_per_lane, 12);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.frl_lanes, 4);
-+	KUNIT_EXPECT_FALSE(test, conn_state->hdmi.scrambler_needed);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
-+/*
-+ * Test that if:
-+ * - We have an HDMI connector supporting RGB only and up to 12 bpc
-+ * - The chosen mode has a TMDS character rate higher than the display
-+ *   supports in RGB/12bpc
-+ * - The display supports HDMI 2.1 FRL with enough bandwidth
-+ * - The driver provides a .frl_rate_valid callback that doesn't accept
-+ *   the bandwidth
-+ *
-+ * Then the FRL path is rejected by the driver and the mode falls back
-+ * to RGB/8bpc.
-+ */
-+static void drm_test_check_frl_reject_rate(struct kunit *test)
-+{
-+	struct drm_connector_hdmi_funcs hdmi_funcs = accept_frl_connector_hdmi_funcs;
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_modeset_acquire_ctx ctx;
-+	struct drm_connector_state *conn_state;
-+	struct drm_display_info *info;
-+	struct drm_display_mode *preferred;
-+	unsigned long long rate;
-+	struct drm_connector *conn;
-+	struct drm_device *drm;
-+	struct drm_crtc *crtc;
-+	int ret;
-+
-+	hdmi_funcs.max_bpc = 12;
-+	hdmi_funcs.frl_rate_valid = reject_connector_frl_rate_valid;
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&hdmi_funcs,
-+				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz_frl_48gbps);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	drm = &priv->drm;
-+	crtc = priv->crtc;
-+	conn = &priv->connector;
-+	info = &conn->display_info;
-+	KUNIT_ASSERT_TRUE(test, info->is_hdmi);
-+	KUNIT_ASSERT_GT(test, info->max_tmds_clock, 0);
-+	KUNIT_ASSERT_GT(test, info->hdmi.max_frl_rate_per_lane, 0);
-+	KUNIT_ASSERT_GT(test, info->hdmi.max_lanes, 0);
-+
-+	preferred = find_preferred_mode(conn);
-+	KUNIT_ASSERT_NOT_NULL(test, preferred);
-+	KUNIT_ASSERT_FALSE(test, preferred->flags & DRM_MODE_FLAG_DBLCLK);
-+
-+	rate = drm_hdmi_compute_mode_clock(preferred, 12, DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_ASSERT_GT(test, rate, info->max_tmds_clock * 1000);
-+
-+	rate = drm_hdmi_compute_mode_clock(preferred, 8, DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_ASSERT_LT(test, rate, info->max_tmds_clock * 1000);
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+
-+retry_conn_enable:
-+	ret = drm_kunit_helper_enable_crtc_connector(test, drm,
-+						     crtc, conn,
-+						     preferred,
-+						     &ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_enable;
-+	}
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+
-+	conn_state = conn->state;
-+	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-+
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.output_bpc, 8);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.output_format, DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.frl_rate_per_lane, 0);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.frl_lanes, 0);
-+	KUNIT_EXPECT_TRUE(test, conn_state->hdmi.scrambler_needed);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
- struct color_format_test_param {
- 	enum drm_connector_color_format fmt;
- 	enum drm_output_color_format expected;
-@@ -3119,6 +3433,9 @@ static struct kunit_case drm_atomic_helper_connector_hdmi_check_tests[] = {
- 	KUNIT_CASE(drm_test_check_scrambler_needed_yuv420),
- 	KUNIT_CASE(drm_test_check_scrambler_needed_deep_color),
- 	KUNIT_CASE(drm_test_check_scrambler_needed_cleared),
-+	KUNIT_CASE(drm_test_check_frl_rate_rgb_12bpc),
-+	KUNIT_CASE(drm_test_check_frl_no_rate_valid_func),
-+	KUNIT_CASE(drm_test_check_frl_reject_rate),
- 	KUNIT_CASE_PARAM(drm_test_check_hdmi_color_format,
- 			 check_hdmi_color_format_gen_params),
- 	KUNIT_CASE_PARAM(drm_test_check_hdmi_color_format_420_only,
+Yes, that would help.
 
--- 
-2.56.0
-
+--=20
+Thanks,
+Chuanhua
