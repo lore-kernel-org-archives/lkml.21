@@ -1,59 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798034821;
-	b=NaEnTyPqW+tKbaW0IA7fXyQxeAWI87K2r4XUQlNOcg+goK62cQiLxbRRUc1hrnsi8XTA
-	 jIgrxBfKL97JVs4S5kYsyQ5IC9LgQfgIFO/rrJkQvBBtvXhx08KMAWNSkyqOFBGjTX1fq
-	 T+dzKitR1N+2Jz0O5v1JDGEa1KZroZTFIg5eRaPIE/oGMIFaMCdN4Ng5vFm2x9RJ8XbY+
-	 zrfqfXozET6T+shsKwN4lMgxrkORYfZ4kKeoH1hM5P1ArM2L6D6tACfw7bWHHUHxbBfbv
-	 Ieko/fXPCePLh1mxXpho+8Zhxt7/ndVAZjlgyNy7uNjQE6g7CAFZiRH+qzh4yx+BX3w==
+	t=1798034855;
+	b=FKsJufhrVpnMAorxaZb4MHKSvoWK9loeQJKtNyLFzqQr0TjCIK2r8B2f2rsNKDqUUFRD
+	 qOj2SWo7vHqe2U0epHchpH2ri52jpZR5GBK/iKvvyDoKVW58pYS3lFiLa2gOc0WEkX33x
+	 PdnlXZKSQUQKsEd56S37/qbW3yMNm8rPycmN1h9HNMx5yuJny2YQ9cPd6WM2iCBQ69M1G
+	 jAeZQXiUG0BL2UEwwnbLSIIlXZHmv4hpP55sQiJogEq+E7BrS6gB9Efiz63cv6OCq7Okw
+	 xoBaGbYd9whCLeu3VrUNY4gsoLaXh0wZudObX4JTjzE1i4Jrb7soFVUhP2/XSehnk/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034821;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=BWkYKC037fCUgosoGsg4lgjDQwgY17GJaaQmjABBOMo=;
-	b=0OeuHQbwX2pnh+9RGwbPF83lTzgQE0akUg8GjlP2iXZPuAcBrTBFig2pcLs+6lEwgrq2
-	 TPQg3T1eO0+/F/hTOz8NL+3U3biLdCidnBMxsptrwevUBCtGUpdPqgDZSjS75cS3J9JAZ
-	 3cvEQRUKF1KD61ezo0uxWAAHY0t7yDyX7YDt4lETA4uDuSp1WphkoDeTArOuJ8m5WcT1H
-	 gpV0FCsyPt5tlEUXtlL7jVtnsrKKwxy//rIXawVSFJTZ2Tf43oxAFsNcTJY7COI3HNae+
-	 Y2BEkf3gtfYQWU7IxMMjPQBL2higatqb6Cs28dhFEy6wzkIwBJuMvX+c/Qi68Kr6PRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034855;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
+	bh=CX67Ads8PYeBrucSeGgg2husPoCUuR28GLAdLwTEUeo=;
+	b=Vq/lg5VEblDV32bf6Nu3JpIIjpNM5euAcLr73e/25fvSf4cxkN4jSk8FbeJQsZlqEIJR
+	 yleywhRWHqHfnJ/kVxa6gy3jTuYtHXZYOmx/HI1KTC9Becylhm72/ckbF010W8qwweime
+	 HtSb9gKVHLmDdLaT7Jw6H30lr05RTBUVIX70NccpQ0d4rEoYkMnw/0UqS+dQ/NSFJP8ec
+	 yOHnnPvvGHvgWUtAYr6uDyAxxE5HdM7wLpI3NqbgsO4os8f+TzbutRX83lRlpI9IfwWD5
+	 vo5wSqxcbZfAbsiso/JekvpWUbpMvVkoE3OJ/WF+lkOwasBQKcjOuN9ikWs52lq+W6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l5959Nf7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g8ZQofT5;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43836606A337;
-	Wed, 23 Dec 2026 14:07:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64A0D606A337
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 14:07:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64A0D606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l5959Nf7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D6A71F000D9;
-	Wed, 23 Dec 2026 14:06:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798034821;
-	bh=BWkYKC037fCUgosoGsg4lgjDQwgY17GJaaQmjABBOMo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=l5959Nf7QnMWn8GKkg3OHrDEvnCYoasPS4bwtJiDvcQZezh7WzyW/48SOMolXAPur
-	 K4Q1Bz9b0UqxA27vgxBMDkGEH4E7KjbNz4KDoLPCW6Ruoh8DVXeR8PlNhHfcFgdc4V
-	 ZuKZ5ToTTwmL7f8qMmsHLcp644FCdl48P7eQVJCyrZmh5ox3Itnl+BqFO8edXDsEZJ
-	 Q/hFKjGtuhwFddgX9qJvNXy7thkAwjPVUijqPDYxeKMsGkYCIQGAsce1e5lLQyqOSW
-	 j7Jy7aaCZ2GSiOXp6M5iKqtzLcGfl16Dzhp47jFqOhhYzWtPKlHL70V1NEOxwAq+Dk
-	 b7e75BH/tLdbw==
-Date: Wed, 23 Dec 2026 19:36:51 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Hongliang Yang <hongliang.yang@cixtech.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Gary Yang <Gary.Yang@cixtech.com>, 
-	Fugang Duan <fugang.duan@cixtech.com>, linux-phy@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	cix-kernel-upstream@cixtech.com
-Subject: Re: [PATCH v9 2/2] phy: cix: Add CIX Sky1 USB3 PHY driver
-Message-ID: <ayvT_HXqKt7A2wDk@debian>
-References: <20261130013200.2967788-1-hongliang.yang@cixtech.com>
- <20261130013200.2967788-3-hongliang.yang@cixtech.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g8ZQofT5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798034854;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=CX67Ads8PYeBrucSeGgg2husPoCUuR28GLAdLwTEUeo=;
+	b=g8ZQofT5S/Faf3e2EOm0AIj9QXPhSzH11FPMXB6a/JHdUJPtWv341qpDw+huYdQ4S+iYfb
+	LWHsgX1dwKVYg4PHbt2dqFR+op5Mnwu7eKV3kA4Ytsue6fMt4c7LpnQPk7Kr7v3epXTFpt
+	IiWoz4xUeSeTVC5q0eAxfGpBtk+31/M=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-290-3NSdVPXRNgiQdnoFAmyAAA-1; Wed,
+ 23 Dec 2026 14:07:29 +0000
+X-MC-Unique: 3NSdVPXRNgiQdnoFAmyAAA-1
+X-Mimecast-MFC-AGG-ID: 3NSdVPXRNgiQdnoFAmyAAA_1798034846
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 618EC1956050;
+	Wed, 23 Dec 2026 14:07:25 +0000 (UTC)
+Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9374830002D3;
+	Wed, 23 Dec 2026 14:07:18 +0000 (UTC)
+Message-ID: <9705c314-cb72-4ec2-97a9-b72b13adf889@redhat.com>
+Date: Wed, 23 Dec 2026 15:07:17 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,64 +71,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261130013200.2967788-3-hongliang.yang@cixtech.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC net-next 00/19] dpll: single-owner pins, board wiring
+ as pin links
+To: Vadim Fedorenko <vadim.fedorenko@linux.dev>,
+ "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+ Jiri Pirko <jiri@resnulli.us>
+Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Donald Hunter <donald.hunter@gmail.com>,
+ "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
+ "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ "Lobakin, Aleksander" <aleksander.lobakin@intel.com>,
+ Richard Cochran <richardcochran@gmail.com>,
+ "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+ Min Li <min.li@microchip.com>, "Nitka, Grzegorz" <grzegorz.nitka@intel.com>,
+ Karol Kolacinski <karol.kolacinski@intel.com>,
+ Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
+ "Oros, Petr" <poros@redhat.com>
+References: <20261126203231.934632-1-ivecera@redhat.com>
+ <MW4PR11MB6984F03386BB443ABE4CD5309B4A2@MW4PR11MB6984.namprd11.prod.outlook.com>
+ <7f61b962-b2ac-4aee-b009-559c4c47deec@redhat.com>
+ <SA1PR11MB69680E0717A4E49279E3BCFA9B542@SA1PR11MB6968.namprd11.prod.outlook.com>
+ <c466170b-6e42-4d1f-a7a5-b3133ac1321d@redhat.com>
+ <MW4PR11MB69845D846C389478C2AF50549B5E2@MW4PR11MB6984.namprd11.prod.outlook.com>
+ <004a5254-5711-44d4-b982-85c425492eeb@redhat.com>
+ <2a064c11-d929-4c9e-ae79-12ae00fb084b@redhat.com>
+ <3ab00796-b913-42b4-8897-d55e6061abe9@linux.dev>
+Content-Language: en-US
+From: Ivan Vecera <ivecera@redhat.com>
+Autocrypt: addr=ivecera@redhat.com; keydata=
+ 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
+In-Reply-To: <3ab00796-b913-42b4-8897-d55e6061abe9@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-On Mon, Nov 30, 2026 at 09:32:00AM +0800, Hongliang Yang wrote:
-> Add a driver for the Cadence SD0803 USB3 PHY integrated in the CIX
-> Sky1 SoC. The driver enables the APB and reference clocks, releases the
-> resets, programs the register sequence of the PHY, and exports a single
-> PHY instance for the two lanes of the block. The PHY core reference
-> counts phy_init() and phy_exit(), so the sequence is programmed once and
-> the block stays powered while any of its consumers is active.
-> 
+On 12/22/26 16:22, Vadim Fedorenko wrote:
+> I haven't had enough time to look into all the details, but in general,
+> 'linked-pin' will express physical topology of the board - connection between
+> ASIC and DPLLs through muxes, right?
 
-When you place the clk,reset handling in the init/deinit callbacks, you cannot
-control them from PHY consumer's PM callbacks. PHY consumers are supposed to
-call only power_on/off callbacks from their PM callbacks, not init/deinit.
-Latter is only called once during consumer probe/remove.
+Right, with one detail: the muxes are not on the board, they are in
+the ASIC. A linked pin is a wire on the board between pins of two
+devices, for example the RCLK0 output of the E825 and the REF1P input
+of the zl3073x, or the OUT3 output of the zl3073x and the SyncE TX
+reference input of each E825 PF. The driver takes the wire from its
+firmware node, so user space cannot add, change or remove a link, and
+a link has no state.
 
-If that is not your concern, then leave it as-is.
+ > And user-space will be able to discover> muxes through this *fixed* objects, 
+right?
 
-> Signed-off-by: Hongliang Yang <hongliang.yang@cixtech.com>
+Yes, from both ends. From the netdev: rtnetlink reports the port pin
+of the netdev, and the port pin lists both muxes as its parent
+devices. From the zl3073x: REF1P reports RCLK0 as its linked pin, and
+RCLK0 is the output pin of the mux that drives it. A link is reported
+while both of its pins are registered. The muxes and their pins exist
+while ice drives the adapter, also without zl3073x.
 
-Driver looks mostly good to me (just one comment inline). But you need to get
-the binding reviewed first.
+On the GNR-D it looks like this ([..] is a DPLL device, the rest are
+pins, === is a link):
 
-[...]
+                ice                    |    zl3073x
+                                       |
+    eno1np0 --+--> [mux 0] --> RCLK0 ===== REF1P --+--> [EEC]
+    eno1np1 --+                        |           |
+    ...       |                        |           |
+    eno2np3 --+--> [mux 1] --> RCLK1 ===== REF1N --+--> [PPS]
 
-> +static int cix_u3phy_probe(struct platform_device *pdev)
-> +{
-> +	struct cix_u3phy *u3phy;
-> +	struct device *dev = &pdev->dev;
-> +	struct phy_provider *phy_provider;
-> +	struct phy *phy;
-> +
-> +	u3phy = devm_kzalloc(dev, sizeof(*u3phy), GFP_KERNEL);
-> +	if (!u3phy)
-> +		return -ENOMEM;
-> +	u3phy->dev = dev;
-> +	u3phy->reset = devm_reset_control_get_exclusive(dev, "core");
-> +	if (IS_ERR(u3phy->reset))
-> +		return dev_err_probe(dev, PTR_ERR(u3phy->reset),
-> +				     "failed to get core reset\n");
-> +	u3phy->preset = devm_reset_control_get_exclusive(dev, "apb");
-> +	if (IS_ERR(u3phy->preset))
-> +		return dev_err_probe(dev, PTR_ERR(u3phy->preset),
-> +				     "failed to get APB reset\n");
-> +	u3phy->num_clks = devm_clk_bulk_get_all(dev, &u3phy->clks);
-> +	if (u3phy->num_clks < 0)
-> +		return dev_err_probe(dev, u3phy->num_clks,
-> +				     "failed to get the PHY clocks\n");
-> +	if (u3phy->num_clks != 2)
-> +		return dev_err_probe(dev, -EINVAL, "expected 2 PHY clocks, got %d\n",
-> +				     u3phy->num_clks);
+ > How will this muxes limit the pins> that is possible to connect with each 
+other? I'm lost here actually...
 
-Driver is not a DT validator, so please drop the 'u3phy->num_clks != 2)' check.
+A mux does not connect pins with each other, it selects one of its
+inputs, like a DPLL device in manual mode. Its inputs are the port
+pins of the adapter, as the hardware can route any port to either
+output, and its only output pin is RCLK0 or RCLK1. Setting the state
+of a port pin on mux 0 to connected routes that port to RCLK0 and
+disconnects the port routed there before. User space can set the state
+of a pin only on the devices the pin is registered with, so the choice
+is limited to what ice registered: the ports of the adapter, on mux 0
+or mux 1. Which pins are linked is given by the firmware, not by the
+muxes.
 
-- Mani
+> PS. I'm going to be with limit access to email till next year, may not respond
+> quickly. We can continue discussion after holidays
 
--- 
-மணிவண்ணன் சதாசிவம்
+No hurry, enjoy the holidays. ;-)
+
+Thanks,
+Ivan
+
