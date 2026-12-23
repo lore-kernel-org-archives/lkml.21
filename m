@@ -1,58 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798043338;
-	b=oijZ7gK01vbJ2SN5RYkZ4nnN2L1azw2LqBhemZc8cYYndMnWv4sSw2awRpAO59oqkWs6
-	 gms7n2oHdPN8Guxe/5py+LmkolAh3kCaqe3HGJU9KQd7ghilDggAq7NSXrqHfcP8/gEYR
-	 Vum3fiWVqSB76S0uKS1PLM4IpM4a47eK3pv5Vkr8uilA4U/N0dHAovux0XT1JDiAfArxZ
-	 iweo1vIHcYChbGxJv4BwdGIBvi9o4Bn1he0tWnIBhgRFLCBQKiHOs4AkIyMD4zLkVt2Hr
-	 We623noLxZA4HmMldvSBYDttfniJLsvOUJNyu+wjyjQ4yX0TX/JfZ2s+v2ZzvsxnkaA==
+	t=1798043364;
+	b=Vx46Hhw7C9ra8MU9MonWJ9aGKeEZKRruUl/Y/xTM/BLaax0k1rPnA4h2Jh5qigM1Ui4m
+	 e7JfIU+EsNoVyN4cZn4LazOQZGPZMEQW5By7K50UYZaHgtZuXYpMQr8m+XLLEGopD7o0E
+	 +gQckImyvY6bQCn5akP7v0bITaaBt3dAUVQ+OgpjeV3fGK+kdau4tnBs3FkwPhZixAUWh
+	 UNXn/OsQmAURnnj2XKtAEkKv2+k7WSw/mXVztfBrAe3d/0RRpFXSFonWJ4d1Svo7QvP8p
+	 Gh/lpcAugp5e2dgfvZnKgkIhoF1NIAdags7dF16oXO6uZAMRQL2tfP+SdEPRGb3vjpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798043338;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LPlaNiyPu76pRHj4g4zdhSt7W1sCv6vjONMeKykLl7E=;
-	b=HWLPfBf5UWvCWxPETmRxqaWT8k6bN4m7amW62VvooX05v/kjZdtTdfZuTztbqbiQnR4s
-	 gwnoSMZqr+O4gnWubaBCd00OCfZ82HNZO4kvs2qA92biFHgBXXBNSVXuuHqp+0O+c5wrH
-	 SiMLNL5nT9iEd4U2Kbfq+HxcHPvUiuf25oPXul5Xha9muGOy7AAGuy7SNXxzrwwc/7ODC
-	 dwVHF0FdVU+TY96n9gaverEfw7BSebDkfKzcrQvCCp1i/Ssa0+alQTVg+JWnH+FIUFQRB
-	 x5DVHED5VlgpaNU7+lDTTA9SbJ8qX6c017ynkq6X0FD8WZlfWD+RILxxYf/yR6mCdjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798043364;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DYq9qumneEywjU8kHhSWAWgP+3LMOowyg5muHN3epL0=;
+	b=ovaZ66aN0OLvAw5zeXIwnOdcNXyT9AHMlSmIa1us8RzD7FM6v6LD2/VVH5qS6w3ycIrK
+	 olotVD554/e0THlHZBFuDbNKK6bP8TamCs2/efKkUJLV5mIu4rkjLzL/I0v6A9uGQujF3
+	 GSsRK00SfDyynjwvywTQhnqhkd/6uh+kL72GO2yRAeMV9zTClo4va+0K5Zm4PL4QUDnV5
+	 Lx2vDXH5WxtkJbpwsQlT5P3B6oFpyPGXwYiJIgWbCSbIWo8yHbPalFJgE6gMyhxcDdDxT
+	 S+8oFB1ZTwpCpb0qOeFW3N2T7Anuky63PfSmTw+ZuLsH6lpitOEfnxSZ8Va7a1TGIEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPutr3kQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z4fbfsdH;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC5BC606A31A;
-	Wed, 23 Dec 2026 16:28:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 343D9606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:29:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 343D9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPutr3kQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B20D51F000D9;
-	Wed, 23 Dec 2026 16:28:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798043338;
-	bh=LPlaNiyPu76pRHj4g4zdhSt7W1sCv6vjONMeKykLl7E=;
-	h=From:To:Cc:Subject:Date;
-	b=kPutr3kQVdEPm1j4pM1GDedP3FIV88Viv7bjmyRC/POhmXhE59v2K41QG81zm/ydt
-	 QDNum7rE5W6YiR8w/hWQEpr9OetuvE919kMRY8JeCWiOBLNls2ClImtO/JNtIAIL4u
-	 x9GPINU2n/VLIf11cqS9rQMlvri10cUBUv6T+tN76bF4wDl1rm6mkbX4CRmgCpIfa4
-	 xWekN6vHR5RBhAFN236FItovHgwtTG63tAWKa2u3ePjeNextkPXUnG7qEz/mTFuFk0
-	 L0y6dghA66ltN/w1cCIqhHfg9LpmPbZg6KJPfoqrW44C3wMwIdGXzoPmBFpyVrUyX0
-	 p4a89hQR5JVQQ==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-remoteproc@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z4fbfsdH
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f71d900664so17436215ad.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:29:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798043363; x=1798648163; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DYq9qumneEywjU8kHhSWAWgP+3LMOowyg5muHN3epL0=;
+        b=Z4fbfsdHA4qVdhOUwOeJNLPb1kecuCBoCcw00gjZSd50CWGBHxIRUxg14R0z6uF8EQ
+         VU3gId8p+BvKqPRqeP4s0Xq8vcEiKx7RT4cNo8daXFMTvVWoUBuqr38F/jSC4bIq72+0
+         j1Caf0gyLcldPxa6Pmwd2GrPZAdrLvggE8oX6IXUy+yyIw+gXBNmZ7526fk0RLT1J4da
+         iIas+42/rbw1D9zfAs1Ecs0LmqR2rzLocZiWoYNO4YSrtukgYqKkJKjH+0xgYlQ2vp/s
+         49eHeTrBIvLACctnZxZFOoOp36PmKxXj40aP+dzSH9cG6F6K835TddwKyuCcK+R96XHc
+         KGQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798043363; x=1798648163;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DYq9qumneEywjU8kHhSWAWgP+3LMOowyg5muHN3epL0=;
+        b=IkLfRLVV7EjCsXbRhebtjT7iGP9SH853T9FPp+r6t/pN4S7gU5aUpkXWSBDhgOf4mQ
+         +n4xhO7czD88Y/XklY5xzNgqc4pjkjeJ7SZXM2xus+9hO7Ik5h9X/G0yk6kgoIWOjAtZ
+         MYbztVYyERw3ZTIOBoT5Q5HtXsxwWMbmIKPB7mfjYLzGIq1nwhgiZ0lB95tVc6K40dx/
+         XVgHKK/4UHLa/KuRP0tycbIdbV54KvK2y5T7Ucoiq3YzJHjJnTLIGPOG1uqwLRwSkPK5
+         yXq5fBIPiAE1SRP1yHWdaYy7HCSs+v7o8pnYHIJ1QGOwxm53nl7Rb3CaMyYNRGza4vEr
+         LHag==
+X-Forwarded-Encrypted: i=1; AL+hErEY4cecuhwMs+eYwpWcov186j9SW8iEKsD8J8Oiy5Ozqd0iMKGMX8hdwPHH/usz2tAr3D8s9jatTpeFRc0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHLAcuG4ukxMS1zvWMBLMCBHBCx9lhONt1rkilazwcsVaO1BQz/
+	NBkKWfSvvvQsy4a2NVhwLRuzakzTiX8hBEY3VNDvHLHTlqeCKrpkBz/s
+X-Gm-Gg: AZFdTZfdGrSGspoMMO37kyQg6GkrHO6AZxahBJGK6ucgLmGBfm2KhWqbrxOTVdElTSo
+	waTlQalN6czC9RBF+lGBr0YpPPDEWH3TNz7k/rf4K6ckX9uz69xo1FoFr1f8sppCjbA8AVsXhax
+	SmjBJzN7V7hDOSAl+H4ZsENP5H4SskeFCzKTszqJu3Hpi4ETXEJk3ea9GgdU5jRvYVpHkv7V4Wn
+	sbEagKrKJenlx8f1Vf+hDQOiETJRVF3nfiE5+u+W2cpzgGMRh/Nd+4cVpnGESSTglYQoWXvJyHv
+	7/2R+ZIjS8L5Fb58sY6iOFPJ2JnthEKIGkhJEb/XkxhZSa5C/x8bqk7H9BmfNq/2YJXTYXXpHuW
+	H4fsSIN0+1RM+A29Wj9mGSrsG9WMobqi9mxoV7t+7CPVfShR1zyq5h45OM7lBTJvaBrn135hJWz
+	IACtwPngM6UWHtzLu2tZO7Vz2UCEo51Wg8pI6JSBNmphwdCT7+tE+glP6RoYsAKoUeM1x8EzkIm
+	bvTUtpdz6Bzi30YpLrIaEw+EQ0OjWU9F1ruYsXSfhbpTFBdLGGgqX6TSuZiXedWeI0mDyVeon+2
+	vEVKJtdiKB/B5uOLJM3ujwIvK207Xe3Oupzeral5BsAl0O+Jyci4MNt8Oha+gUI0lmOd1O08GRr
+	4rUElLzVbFsSybmvaP4nz8XAMfYvtjzbddqRQowQDygTj4eZbboUw5rRpCA==
+X-Received: by 2002:a17:903:9cc:b0:2f0:56b8:e75f with SMTP id d9443c01a7336-2f7723206c3mr63503185ad.29.1798043363475;
+        Wed, 23 Dec 2026 08:29:23 -0800 (PST)
+Received: from localhost.localdomain ([103.133.159.188])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f746e666d6sm66686965ad.56.2026.12.23.08.29.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 08:29:23 -0800 (PST)
+From: Varun Singh <varun.singh10011@gmail.com>
+To: jic23@kernel.org
+Cc: akhilesh.patil@linux.dev,
+	dlechner@baylibre.com,
+	nuno.sa@analog.com,
+	andy@kernel.org,
+	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Brian Masney <bmasney@redhat.com>,
-	Chrispine Tinega <dev@chrispinetinega.com>,
-	Francesco Valla <francesco@valla.it>,
-	Lianjie Wang <karin0.zst@gmail.com>,
-	Lianjie Wang <lian@is.s.u-tokyo.ac.jp>,
-	Yu Zhang <yuz08559@gmail.com>
-Subject: [GIT PULL] rpmsg updates for v7.5
-Date: Wed, 23 Dec 2026 10:28:55 -0600
-Message-ID: <20261223162855.42851-1-andersson@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	Varun Singh <varun.singh10011@gmail.com>
+Subject: [PATCH] iio: pressure: adp810: Fix sign of pressure and temperature readings
+Date: Wed, 23 Dec 2026 21:59:08 +0530
+Message-Id: <20261223162908.5716-1-varun.singh10011@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,51 +102,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
+The ADP810 is a differential pressure sensor that returns pressure and
+temperature readings as signed 16-bit 2's complement values. But,
+the driver reads them as unsigned values, causing negative readings to
+appear as large positive numbers. For example, -10 Pa (raw -600) is
+reported as 64936.
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+Sign-extend both readings to handle negative values correctly.
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+Tested using an emulated ADP810 on User-Mode Linux, not on real
+hardware.
 
-are available in the Git repository at:
+Fixes: bb578dd7a01e ("iio: pressure: adp810: Add driver for adp810 sensor")
+Signed-off-by: Varun Singh <varun.singh10011@gmail.com>
+---
+ drivers/iio/pressure/adp810.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/remoteproc/linux.git rpmsg-v7.5
+diff --git a/drivers/iio/pressure/adp810.c b/drivers/iio/pressure/adp810.c
+index 82aa433548d2..46eb215b74c2 100644
+--- a/drivers/iio/pressure/adp810.c
++++ b/drivers/iio/pressure/adp810.c
+@@ -8,6 +8,7 @@
+  */
+ 
+ #include <linux/array_size.h>
++#include <linux/bitops.h>
+ #include <linux/cleanup.h>
+ #include <linux/crc8.h>
+ #include <linux/delay.h>
+@@ -125,10 +126,10 @@ static int adp810_read_raw(struct iio_dev *indio_dev,
+ 	case IIO_CHAN_INFO_RAW:
+ 		switch (chan->type) {
+ 		case IIO_PRESSURE:
+-			*val = get_unaligned_be16(&buf.dp);
++			*val = sign_extend32(get_unaligned_be16(&buf.dp), 15);
+ 			return IIO_VAL_INT;
+ 		case IIO_TEMP:
+-			*val = get_unaligned_be16(&buf.tmp);
++			*val = sign_extend32(get_unaligned_be16(&buf.tmp), 15);
+ 			return IIO_VAL_INT;
+ 		default:
+ 			return -EINVAL;
+-- 
+2.34.1
 
-for you to fetch changes up to e4a3ce840f78363d281bf1ff4da1961b63b58bd1:
-
-  rpmsg: char: Drop messages that arrive while the device is closed (2026-12-09 10:39:51 -0600)
-
-----------------------------------------------------------------
-rpmsg updates for v7.5
-
-Drop messages that arrive while an rpmsg character device is closed so
-its receive queue cannot grow without a reader. Serialize the incoming
-flow-control ioctl with endpoint teardown.
-
-Reject virtio rpmsg messages shorter than their headers, bound buffer
-sizes read from virtio configuration space, and correct the alignment
-of the configuration layout.
-
-Simplify Qualcomm GLINK RPM driver registration.
-
-----------------------------------------------------------------
-Brian Masney (1):
-      rpmsg: qcom_glink_rpm: convert to subsys_platform_driver()
-
-Chrispine Tinega (1):
-      rpmsg: char: Drop messages that arrive while the device is closed
-
-Francesco Valla (1):
-      virtio_rpmsg: Fix config space alignment
-
-Lianjie Wang (2):
-      rpmsg: virtio: Bound the buffer sizes read from config space
-      rpmsg: virtio: Reject a message shorter than its header
-
-Yu Zhang (1):
-      rpmsg: char: take ept_lock in the SET_INCOMING_FLOWCONTROL ioctl
-
- drivers/rpmsg/qcom_glink_rpm.c     | 12 +---------
- drivers/rpmsg/rpmsg_char.c         | 47 +++++++++++++++++++++++++++++++++-----
- drivers/rpmsg/virtio_rpmsg_bus.c   | 14 ++++++++----
- include/linux/rpmsg/virtio_rpmsg.h |  2 +-
- 4 files changed, 53 insertions(+), 22 deletions(-)
