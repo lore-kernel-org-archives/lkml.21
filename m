@@ -1,61 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798021139;
-	b=aBPSKbZinH6blBYOaOPJvgwVPdL8Uk8ZW+eq/DGFRfy9i0NRiLeLfMg30xEWLUjMnjHn
-	 cGg0R1l6hFF+G1v/uoEIn3T6rCYJD3eDpTXMlCql5tIIKhkRY8DZfe+lITOtm9buYSOAY
-	 C4WR/T1rtEFmSXl+SXG9oKQr1BvdM5TWDE4a3luT7g7gJFX4kO19+QqdZK7qVrsKlSN5y
-	 68lIP0fiKWQQWKFMB8nd+QYduSG56UAw1E04b1P5bVdJxuTrwMUcsXq2bVdx7aHBpJAiW
-	 G2O5n/AWZMzLCJvyS+oYhgmoIYiiRsMbB2ZRZtMeLcJPUxDsAgQ3xp66+qYhEs0RzTQ==
+	t=1798021296;
+	b=mjFXQzmxS41MI5aV4GJ9EwCyRkvvES6JvJY98Jq5Vw6Jo+HClECBBLf8MlYf8khF5sVR
+	 xrLixmtbtQeVmrr4bWGiJauxwkmKEN2QVlQWs8m6Zh3siehihNen7H9rqXTNj9SfQkWN9
+	 hl/sve3vFK+MtRE7ATmOIYooJ8CIb9xjFHcKdosFVJVG2uLBeq1gbvAu8qWLMN+ueoPaH
+	 R6+CQTZaHk9jS72a8Wr0AQcKD6e3H3z5/cM8gXpadf6wsUtgLMkbOgNpGksLSsoulmJ0z
+	 JrpTRTCwJgVy5aO8m+0sDb5xbDYleCQrAGrUhp9Toq4vc72MMS3CApFmtuiwNGGbYlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798021139;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=B+lmamW/Tckl0Fel9uf2L28ZlXTEw/MHqeVY7T9luPk=;
-	b=zW/QraEIn0yXvvVfx2BjAO6ax+4BGgF5Wsugq8RFC3p86Uo+VgJModXhn0GzNbm1KY0O
-	 y82xraXsDlMLRCevxOOPVO77pCFIKEde9U0d71ehYBv0iJD7bZiYM/i9xoFpMiExPPony
-	 GjwMJr/p/2MlynCt9tclKtzhoXrsrwIoYhtWGzpcwXPxTPRhV729jaU6yy+jMo7pGXD/c
-	 u5Lbd+duet9ChVc+tvp4C6DfmAwvKi4pXxXczinfsrOi+XEAd5EZTVlehAY2OzdCfGekS
-	 Vvf2lO0X1czHshwP4lDbjIWg39K9coAGXqaLOE8dEyXunsQqfQhRxdNWiOZMJl5EX0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798021296;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=St8BvJwDGYNErfkUaXsu9O4OTnEpCSyBDCxXOVLKcp4=;
+	b=j2qsGx300Nq/SrUEWZM484xJbvgeouHW1GEj4sUve8Wj+EI+pga/u1bMsB3nLK6C3tnE
+	 7A/R4Q5uEvo7Vpjymj1A+NcZHZfFQLFKV4xjLZZyrSLpD1yw+AHfZ5UgvGXzve62j+o67
+	 v5ms8RSaVKq3UrrLP1/tZdrm25iyvcPrGYgCcShYNv8SuRkkGyDjdkzxeuT8nTwiFLwdY
+	 LoRY7lnx1W0vBaCx58PihFiozc6r4fmuqDyrfTeM3Tfok3/Hm0uJI80+pomKRTodJczin
+	 Y4aQqidvIn7i83RZbCmJO3TlnMwjWiFpidyjn12/T1Hpji1uxvWeopN/eBqoALbk77w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFZG3sCU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tne12QqP;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66827606A31A;
-	Wed, 23 Dec 2026 10:18:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0265D606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:21:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0265D606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFZG3sCU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82EC51F000DE;
-	Wed, 23 Dec 2026 10:18:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798021138;
-	bh=B+lmamW/Tckl0Fel9uf2L28ZlXTEw/MHqeVY7T9luPk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LFZG3sCUh0nrYYHsRpnrG0NpCW/Sf7O+W8jfUE+uupILt70JjCm/qX4ubLpdipQdh
-	 Bv54QwVkcWbvbXBT1QkICgQPcjIHGehB2A3U55wlGOSR6MPUEAfi99Zpo9+Xafrc/h
-	 Tq6QudQxfYl4U/VLzmcoae6/dYGXvlgasQGACEbotEYDouE4BI4WmOPQjzozrw8MQB
-	 tSgCgJTiAcEBFD+XrUzbQbLB2xgseKKU6RnRdoUaAORN1BNbj++hf1gnMWRCM4oIkX
-	 E79jaFmg9H/3m4c9nGDKSbeAdmxbzW7UFxQAa6w5o6zWvcnLOR+MFzJe4Vtc4e4slX
-	 +PDSxRGltmpOw==
-Date: Wed, 23 Dec 2026 15:48:47 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: David Virag <virag.david003@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Marek Szyprowski <m.szyprowski@samsung.com>, Sylwester Nawrocki <s.nawrocki@samsung.com>, 
-	Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
-	Krzysztof Kozlowski <krzk@kernel.org>, Umer Uddin <umer.uddin@mentallysanemainliners.org>, 
-	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, phone-devel@vger.kernel.org, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: Re: [PATCH v4 2/2] phy: exynos5-usbdrd: support Exynos7885 USB PHY
-Message-ID: <ayueoyAUjCIiJjFq@debian>
-References: <20261217-linux-phy-next-7885_usb_phy-v4-0-ffd69bd78024@gmail.com>
- <20261217-linux-phy-next-7885_usb_phy-v4-2-ffd69bd78024@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tne12QqP
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso726126eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:21:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798021295; x=1798626095; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=St8BvJwDGYNErfkUaXsu9O4OTnEpCSyBDCxXOVLKcp4=;
+        b=tne12QqPZSzc+iYnv/QuaXH8OD1aXiSuf5crKFduWoyoBmA6q5eJcEHtWNcl5JpPsG
+         5WaLCPV72NCNGyVru94P3otaZwphu7f2qUqHU6zR7GYlhKP0ersNd0krsqyDq/cJfPNa
+         6a8nN1ZdrGUvMzLmj5Qt6iQSSvLfCElXRKyENDgkduqRNQCHIhcbH9Ajr6ND0TlQS/Bj
+         shfDkaQiBF10hkHIx+ztD5GofpNxQl+/0R9h9mQRA9Q3KVwNNJgCq+ularoHkSrl5nIS
+         TzxxplXd68oDp32r3PdRCqj3QQbYjaDxooZEG32KXH0hjAvbCqG4IUz1udl4cEKV6GK7
+         zmSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798021295; x=1798626095;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=St8BvJwDGYNErfkUaXsu9O4OTnEpCSyBDCxXOVLKcp4=;
+        b=Z5wWMooeulRV1u2pro65ggUThUt9bhFeP7jxWCViSXxaAUR/+HyNV8qjxKdvn/33o+
+         kHeH/7uDPq39cvenR3F3ogZVxRXah/5zinLGhHk1O8QFpOYofe/mEz01pMfPzzYZA9il
+         +dyNZLxQHdZKYw05N3pa0MSw/chrZjAMTD8BAyMe2MxxSiYCLZNjPtHGRSheqn+P7mxR
+         /uT68c6UPOTx6NfOU2MONBCfhGON1R3+C4Cmet/cWA4L/jltiBh1FWM+dr5hLBcwarIk
+         Wrk6kIdznIX9ElCeOlabp9Z2OJQrAMEehLiUygBxar45OS0eCaw+3rYWOjF0hapoFunM
+         zTug==
+X-Forwarded-Encrypted: i=1; AL+hErHSiXG2tXnzgxEI3MIyJ35XkDWFP++McpXZ7OweTd6rhbJ8NKUZXIp9CgxaRkgtbyexrC9wS52cmiio6eU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3Xofl36Zk071ZvHpZkByYPGvRVsj6D8DU3KqWME7uzChBFpCb
+	yLQMZVrlFpyyBfnm+IsawiJDc0qQM+KemI2/TWLihmg1PETPF3DZWFSX
+X-Gm-Gg: AZFdTZcTLozGjtPTl+h1CmsK3QhiGka3zmkqAlGUBfHsl1qOKd9StBXTITRAyahy+/J
+	5HV3AOo/cwiQycIYoyqW3gIZ8f9Nz6QSd33gNpvKcw4U1K2moG+Mv/7iCKVl4gTl16mgcmEpZ7F
+	fjOnwxuZ55JUl7+gyURu+IhVqSx2G9eDTymFKbJLAvDByza5zE1Y1xDg9qlitfDJz2DA45oFvqT
+	garHnDhY2fWGhL5soZEzEnrhpSA/IYuLBL/XCiWgmXlgQSMIjbPJBbYZs6zMEQGgURid9d79u4Z
+	mwavI/Lu26Aq448Kogou33Nao3E/dKxV7pe6f527t7YogEmYh9qBv0r0BtBriqNih15Yzlz9g6F
+	/JsCeTwB/j9/xW8bhnwOkRqd8Bl3uN5thBM/R9xTvE64zUJ8FBC+JvIUzR8ZBRDoWIQdsvBnLfc
+	Fmtc+RGV+8Pins5Us/4eaLjIuTJopks6fRZ/oNnKtJpSCaCwwWMa0itFP921wbb7TlVuEXtoLdV
+	cZrvkCA4WNTOUwn+M4lykaZFRvWETPyUNXprvGpxDDbuiZl8CKyHI3E/1Cv1cytOyaD7JJAfJPt
+	Tfe8VBj33i3kRjHSnBSudamyY31ORIoVB2eq8Qj99jps7Xmk23hAl8IHuVfeEtMZ2HAy6BijMfB
+	H6/bXSUcQffblL0ORKVmIGairYLt2g4XWczhXkPGpqmDV7F1OegdZ1XXd49QhorsRBlb5c2djSA
+	t9DDVmyPmZ+JssKqsBvZA=
+X-Received: by 2002:a05:7300:3084:b0:386:b3e6:e741 with SMTP id 5a478bee46e88-38b27906c26mr6898034eec.26.1798021294864;
+        Wed, 23 Dec 2026 02:21:34 -0800 (PST)
+Received: from localhost ([2401:4900:c40a:f886:c5d3:fb4d:6e1d:238e])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm10032131eec.0.2026.12.23.02.21.29
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 02:21:34 -0800 (PST)
+From: Aditya Merchant <adityamerchant08@gmail.com>
+To: Xiubo Li <xiubo.li@clyso.com>,
+	Alex Markuze <amarkuze@redhat.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Tal Zussman <tz2294@columbia.edu>,
+	David Howells <dhowells@redhat.com>,
+	ceph-devel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] libceph, mm: remove the last users of __page_cache_alloc()
+Date: Wed, 23 Dec 2026 15:51:26 +0530
+Message-ID: <20261223102126.39446-1-adityamerchant08@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <0d4cc3b9-6a17-49ad-ac72-de6ea769f0fb@clyso.com>
+References: <0d4cc3b9-6a17-49ad-ac72-de6ea769f0fb@clyso.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,67 +110,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261217-linux-phy-next-7885_usb_phy-v4-2-ffd69bd78024@gmail.com>
 
-On Thu, Dec 17, 2026 at 02:30:33AM +0100, David Virag wrote:
-> The Exynos7885 SoC has an Exynos USB PHY that theoretically supports
-> USB3 SuperSpeed, but all known devices using it only have USB2 and the
-> vendor driver has USB3 function stubbed out, so we'll only support USB2.
-> 
-> Apart from this mysterious USB3 capability, it's the closest to Exynos850
-> out of those supported. Unlike other SoCs though, this one doesn't set
-> the reference clock by default, so we have to set it manually.
-> For this, create a set_ref_clk_rate property in drvdata that can be set
-> to a predefined value to set the clockrate to.
-> 
+Hi Xiubo, hi Alex,
 
-Reword the commit message in imperative tone, please.
+Sorry for the slow reply, I was away last week.
 
-> Co-developed-by: Umer Uddin <umer.uddin@mentallysanemainliners.org>
-> Signed-off-by: Umer Uddin <umer.uddin@mentallysanemainliners.org>
-> Signed-off-by: David Virag <virag.david003@gmail.com>
-> Tested-by: Umer Uddin <umer.uddin@mentallysanemainliners.org>
-> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Tested-by: Paul Menzel <pmenzel@molgen.mpg.de>
-> ---
-> Changes in v2:
->  - Use unsigned long for set_ref_clk_rate
->  - (from Umer Uddin:) Error-check clk_set_rate, and fail if returns an
->    error.
->  - Add Umer Uddin's Co-developed-by: tag for his improvement.
-> 
-> Changes in v3:
->  - Add Tested-by and Acked-by tags
-> 
-> Changes in v4:
->  - Rebase on, and fix compatibility with current linux-phy next tree,
->    and fix typo in commit message as suggested by Paul Menzel
->  - Add Tested-by tag
-> ---
->  drivers/phy/samsung/phy-exynos5-usbdrd.c    | 27 +++++++++++++++++++++++++++
->  include/linux/soc/samsung/exynos-regs-pmu.h |  3 +++
->  2 files changed, 30 insertions(+)
-> 
-> diff --git a/drivers/phy/samsung/phy-exynos5-usbdrd.c b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-> index 8718e8f01e46..1b6c3e4cac0e 100644
-> --- a/drivers/phy/samsung/phy-exynos5-usbdrd.c
-> +++ b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-> @@ -484,6 +484,7 @@ struct exynos5_usbdrd_phy_drvdata {
->  	int n_clks;
->  	const char * const *core_clk_names;
->  	int n_core_clks;
-> +	unsigned long set_ref_clk_rate;
+Alex, thanks for the review and for picking up both patches.
 
-This should be reworded to 'ref_clk_rate'.
+> To be safe it's better to send a V2 to address this.
 
-With these changes incorporated,
+Both patches are in ceph-client/testing now (7ccf52823ddf and
+52117d176e39). Would you like a v2 of patch 1 that also drops the
+<linux/pagemap.h> include, or a small patch on top of testing? I'll
+send whichever is easier for you.
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-
-- Mani
-
--- 
-மணிவண்ணன் சதாசிவம்
+Thanks,
+Aditya
