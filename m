@@ -1,95 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798063394;
-	b=tYPyeFIUmUw5DqECwXvS5gCReLFMcPFq/iKXnz7MDVeL6VkgcrRzfFFAEzT6jxhbfMQW
-	 H12QVxgA2XrLHyG0AOK69GIcz8z9l1P3GAA3JHxndg4imF784XfbVt8qMRc0L2SSkK4b8
-	 yDzA/r7r/QPCtW5nVQMzb2nu1nOXoxLS7+lxiset3z59B2QIEY5oAERsdMJGiaX7I+V0w
-	 8QAUxXwCt+qAnU9lJWrSn2z0VO7Uf0jO6bLAT3WmWssGClK+ZlhtqiTVWqiHH+sMbf38i
-	 5vLs0neAfpSQxY1N9KPPKmRucYpgyOMib2P5jvcd2VOz5+IaXFxXqNN8xkGtH6A1ebQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798063394;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798063558;
+	b=zBFOnG4tKrXN+q5qpccvnIUzmHEkofftzRBxk6TbdTNT8ujVcun7s/ixil5Blh/9KorZ
+	 q+xt3NK9zNro66yEccm1JQGFvXsFyFWt43D4TwwgKmQsU7exWYmXYFWCU8kM0cX6p0etg
+	 EVibzUfY87q1NEUHGO3eeH+0YNrUjg68QmO3eN+xa6SzPV2p2S+WG9s0eIafrdXcGXYgf
+	 O15A70MwY10q5TdOfs7yEAhjbvhyudF6JaWS0ys7cucfM0Ai5Vs/KR68lTCtj4mVtM3Eb
+	 kLHAKqk10sIx0+hFwzsCGanoidZAYXcbJ5k5H/QqQLYEhgNzvbZxRBP6zDc+1No9EKg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798063558;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=BvH38puICY0rrZSrfUMaNoogMsN+nl17sy7c/Defir0=;
-	b=gi8k/rOEGHnx+gp1ZLrXJCv1+wwSPJYaen+wRkXXsPtpPvyT/rDf2QCzFt2zpvEM3/QM
-	 iVKX8pDcaYfMyAhRQF2l1I/RkYwES0QZeHG+P1OvsSET23m+AI74uY4Dx1r1LdAXBV6PL
-	 e5CRV191oKcCFol5ahkzXCmGi2BcS4T0QXqgPlH1tO25MSkXZd6xfW426A7M8AHj1jNX6
-	 q9y0ZlcYAduz/OnI1RbRRXLJoolc4sGgclP+V5yUxX2oyAc4Vg80OziAc0IOm06m4JxiV
-	 nv8h9kb3Pi637Atx28nwEEoT/yGxspUBg443cmj/a2TPDwxmZw6DgJOgTNLXGSLspIQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=philpotter.co.uk;
-	spf=pass smtp.mailfrom=philpotter.co.uk;
-	dkim=pass header.d=philpotter-co-uk.20260707.gappssmtp.com header.i=@philpotter-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=D512dTL2;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=z3QxHThYYokwExog54Uf/+BIsTrJbnI9E5sHvbYzS28=;
+	b=N6+zLTNxnITdpzEnQIWV1hRiX+rmxW3wC9J9EK3NjhuCIufiNID0SAvlruSLvLsyrf4n
+	 VTW/SHE/EQN+oY4YJ39eLngyhs8vjBIxs0q/YWmVQ9SuizZReuOv8dvQTkQmFtUqCubR9
+	 dlyxBgpk7K+Zq7NWxPe0Fb7XC3Q09pKcUzJkinSL3YBQkZNYEO5IOpL8vg/fSjM0iXq9c
+	 PTtsDAktUUQVZlWxWEMhlHACHepCkMED0rQVPS5r2guVVZRSMri9C8J/b8uEoJtaxIM1p
+	 NYMFWHNSMvpjT7yOYsBW9o3giARm1a5qJ7PeR9v8twJU3dkYtzxoF/oQQQDrtXYoepw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=etsalapatis.com;
+	spf=pass smtp.mailfrom=etsalapatis.com;
+	dkim=pass header.d=etsalapatis.com header.i=@etsalapatis.com header.a=rsa-sha256 header.s=google header.b=saZ4r9WJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ABEB606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 22:03:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ABEB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=philpotter.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=philpotter.co.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22A37606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 22:05:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22A37606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=etsalapatis.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=etsalapatis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=philpotter-co-uk.20260707.gappssmtp.com header.i=@philpotter-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=D512dTL2
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4eff4679153so1717109f8f.2
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 14:03:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=etsalapatis.com header.i=@etsalapatis.com header.a=rsa-sha256 header.s=google header.b=saZ4r9WJ
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-951589aea94so212658585a.3
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 14:05:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798063556; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KIYHgyBXa2rKRVgulAvbqBHdjsKo02VbcUTG/tl/vl74tpyWZ7IYWp4CHRuUDxC7dj
+         tpiY3noiFWG3lXCFd5BlD1rDscsI4tjQl5fIStpmbRXZ/aFbkbAj1G8VjonGhTNT7LJC
+         hvJ+T1fwUHvgvEdoPj3GvIu10EgbHSp25GncCzPPb/Pm/ESHbXCymg8E408wD+p+NfAE
+         zCYO4wbfcvl0jIYXmFrZh5dJMbOPpQKSN/GZKE7nTkH1yyOUbwEl8gU5Txot1+edr2uj
+         m6PWxE3sP2hBx/99awy49oIJCDeygxJ7rftJ3holBzkM8P9TiKKMO5nWviApF0CCy2no
+         RDAg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=z3QxHThYYokwExog54Uf/+BIsTrJbnI9E5sHvbYzS28=;
+        fh=HfmrsJeSFDho/nEza/MvkJCZ87k8cAc+ugag+h6e72k=;
+        b=drGi8Wp6aMOSZZOE+J0IZi6kIjX+uisMJksyUivuJCoGP+/e9yxmGXoY9hf0LaZfHW
+         WnRGnpqDMhJmFP5/ULKhwiAdvqjEc7apifDvoQpN8J6OccZnQEWq3bzrCQn4ALtvdgRL
+         pjaodwL+7ieRuVRYTAcll2wn6gI+BqlMWcZ5lXEmJXgddGV5Q/oVtV0BuMA9PANREa8o
+         4FkBr2wBeUIPMSf6wdT47s76pgdsJnG//i2ZVoPcqc955Bb3LCm4EFOGl3CiR7p+f8M8
+         UkR1mNzcdO8tL9OG+F1S/rzoxsBsyapp6ZdItiaz+XtZYyk2VCWVb1D0w+668X3hHiaT
+         gtnQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=philpotter-co-uk.20260707.gappssmtp.com; s=20260707; t=1798063392; x=1798668192; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=etsalapatis.com; s=google; t=1798063556; x=1798668356; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=BvH38puICY0rrZSrfUMaNoogMsN+nl17sy7c/Defir0=;
-        b=D512dTL2S7w9R/IXe1wa6tsxAX4cs+2aJ0+poaGLnsDPbnjWVntY8TAHJ1YOLkXwvK
-         lhf/3XNp6LOULJfejsu/nDpVfVmvPGGpeMKEaCHEcZhxFQeSM0icWo+uXesdXyrsa2tj
-         CIV6Vage1vWQZXl/LAqmtXG1bwuhbjp0u+7025fqQyeAibSBxA9+74cjWnT3V8emuegS
-         NCf8YzYOanx8vBkT6TrtL+Hbv6dkjm+ANp3kc7zzSKpkui++eHP44Hm8w5kZWhteQZtY
-         K2hWSXxu3mHIqq4vDLA9Gu0fusp+0TxRG7YDq6f8dOHS599KV3b1QS5W3wZAFEBxmTGE
-         5Fhw==
+        bh=z3QxHThYYokwExog54Uf/+BIsTrJbnI9E5sHvbYzS28=;
+        b=saZ4r9WJeO5tQAkQmUNbGn7UTt9xe1hQ+c5UeQ5R+1SFkSxO+DPcbiO1pJvV/a1tBd
+         TQ/3UC7/AIYeTnp9Nk+ZGlXsCWcw+BFtmFhFPfRTUXwMUNXeifPc8yx6oA60xumnaSlh
+         FQnhYdNr8vaDvC/Bs1Nu6I3757MrJg5cMxDIVE0/CNY+7x6JTfUOxAel3IO+0RfXYY46
+         +HLs64sfVUUGzC1x2MUk47hDO0lc3R9ycSl2Q7D6pzqUdlzyBgb0Oz2xzQ0L5yLRiucP
+         ryg67t8dkE/9vLIkd6CU8sNmLfTEKpFMyRGovE9ZnfY6ZO0s0sxokldlAyu7E9cwu0cv
+         ekHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798063392; x=1798668192;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1798063556; x=1798668356;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BvH38puICY0rrZSrfUMaNoogMsN+nl17sy7c/Defir0=;
-        b=OdcPPN+IKZPqiG5xQ5vQ3c2bwN6VOveSWF7f1iK6g3YjEb1dkNw6W5Hz2vvRCtFGm6
-         IOKSywzfBmxq9JsLl28aCXKpaKQC8UA96MlwZHuDGiRPs9ldanF6EnoLDJteoGlcY4BJ
-         bu0XlX3bshqQ2BKrr/3AuFSBkOnHTuZ/9Mfsd/HV2etzrxFXwjmh4qviKosdxmeAeLA6
-         +QbzfT7slbElyJEiVOcyxz2DZ3XGexNXzdnTARTh3UQclgi0zBC9Ql0iCdKr+Dx+flYC
-         gOpBHWTld/crkxRGB7VFmf1g0f2Z6s8QeU1L258s03y47Xepzc+/wf+G54xl9DPaFFz6
-         ANTQ==
-X-Forwarded-Encrypted: i=1; AL+hErFhBvzOhv/amA0VX4nHVoSKmgT7s82SLVCBzNcrR/tm2Pt8k81eimrNnpNse9HLPMpw7QRSmogfhNtUNfk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIDlNojarFzrxIS4azD9oG+NzcGRlSV5b3oT+9FUSeoh1/H5YE
-	5nwcdxalhXKYyDxnjoQLoV8kZZ85FUK++TtwbumqyUpzfemdUjIP+JSdI1YFqlMkM2qVNsh72yQ
-	dfuzo7u0=
-X-Gm-Gg: AZFdTZcN7Iwu1jSHSQjaCU4t3sHnQhsM7LOo0AuaKo85lRhPVH3sZ4ssmgd6+aLHIq9
-	CVgueiziTiVrkGNJNYtSOxX7r9+jlpXa0Xm3x0nOH6P1FoGMcCrHBJSq11KnZozSR30sL9+Wrpm
-	wMhJL5nzPMgWvHokG9fUg9EVdw4sp7/q3kF1hSkwS1N/FqNCuY+3PMFqrh+x2WmFjuaJ9zMjBYp
-	/nhTxnCf/8AKu6bR8vSOyqOKmzUbV8X3socqFEpdkATiNxN0LDfPCO7n1flGstFJbZyRvSE21Ad
-	21cdKGp2PxMj5ZVUD5n5h6oUbb3oVmsFh0HU+MTt/0fAxtea+CllQT121Ala3oI35XqssMelLae
-	qRoo3rf0QPxChmTONkEBVSDwq7W5xB5T5ZMYYnySmUsEORpTZ08VWj2C8MxnISlia7sjOcdupGM
-	BDGXU5Mtx/GrhpRY13XkNRu8JCDl1nEhC9evcr6QiKUFcOJwXBAmUGfluvKeJuzNoWzlldrnLp3
-	7WLCuNnuVmIrZhFKbZfNeqHCjFzKZXx7inmTEkwI08QoV8gLMjND2eg2kJMaadigsO9NC2ig9VK
-	yaW57Y3LDiCCU0h4LE/l
-X-Received: by 2002:a05:6000:2307:b0:4f0:3520:5ab with SMTP id ffacd0b85a97d-4f03520060dmr10604014f8f.46.1798063392097;
-        Wed, 23 Dec 2026 14:03:12 -0800 (PST)
-Received: from equinox ([2001:8b0:df16::2])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efc12e8f12sm25454937f8f.37.2026.12.23.14.03.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 14:03:11 -0800 (PST)
-Date: Wed, 23 Dec 2026 22:03:10 +0000
-From: Phillip Potter <phil@philpotter.co.uk>
-To: "Hoa X. Nguyen" <nxhoa96@gmail.com>
-Cc: jay@artiphishell.com, linux-kernel@vger.kernel.org,
-	phil@philpotter.co.uk
-Subject: Re: [PATCH v2] cdrom: bound the device-supplied offset in
- cdrom_mrw_set_lba_space
-Message-ID: <ayxFHjM1wJ_kp_vt@equinox>
-References: <ayHFX-yYtapk1wov@equinox>
- <20261216015647.25184-1-nxhoa96@gmail.com>
+        bh=z3QxHThYYokwExog54Uf/+BIsTrJbnI9E5sHvbYzS28=;
+        b=XMXCkntzVj1wEe5GBRphIwQaw0oj9muNd8DtxeaFXOJgT+YuiToHPVSg17lHiQgxeb
+         QO4Pi72w63AgCpVn9Q/PdENi6bLXlfMrXkvNFji6wejf5RbUH9uzAvf2Q4oRT0YZ5XvD
+         t7EG29RT3nCQnWSaMcssM43Lrwey1PPmOCDn1YRaXKne67EFtrpVf5PgjzcuBXsUWMWo
+         +y6EOr5NBClYG9HbixDkqRuYcDGdgO6hcwsDwV/YRoJUIcymfBrHl0gV7DseGr4jFXk9
+         lsKLRXCVVZXz16YAeVXEI7mZJjhPHdxnWRBzcGSVqE5tcbt6J4DbeVTufqrlMUh0OsbR
+         M0+A==
+X-Forwarded-Encrypted: i=1; AL+hErFrG823ZgaujyPBdd0ZLYTdx77UV3KyJFZRW2xLndNpnDu69qt8rIP00swcPKIaL9TsmU0p3p+ZDQG0o8Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4+Bkb/1T4qzJ78oquMlbPryaK454/YSFTGtaeUS+J/13KREtG
+	D3zOQzOqxrk9GGFkc9GhqLzVAfLZyGKcAJduS0CIS/zqgvRXHHmHKd12EJOFKTBRaSv7+KtIHY7
+	+18u0iI9MSlN+CrP5JTt6xPHZjkVUDH3TbPJq/o4zUg==
+X-Gm-Gg: AZFdTZe9/VU6Epctjrzg+yfP8wa/oja2f4URxLVmS9QqaqZd/UiwfKqOF8+xa5QLapm
+	AxP7OxNAYo09NokAIDruiUaEEGXp/2jeV42p2ennABKvI9+a5aQC0u6JnM25Q3vgHaEqCvvPflN
+	7KCJ4uTB8xr12bpKnXWPNaD+/BbLOKSAZQ+P4C46NC/cxxb+MPqyX0LBx7blDEzE9TJ03b7rGe1
+	/unR3vm+e/9lqn/RTvzSfzbDnmjKgiTuLaQ+3POtc9HxoZiJC8AVEZwtlBXj+Qs1Fez1ojaErWz
+	SaR+2HPtEooywh27u66F/SJzibIlJcSXI/q5ptoolrr1OAuuCt8WFgSLFnOdnJMGc6Jlw5QEeNM
+	FHbK7s0x5oWuQcnHP09TuYzvNY4cpJvdenCp8uFAUF/4amtruh8LF3HGpxXE0tKAEijaLFeoG+p
+	MDAkA1XPhprPselHY95Q==
+X-Received: by 2002:a05:620a:c44:b0:954:6518:8b9e with SMTP id
+ af79cd13be357-9562d183e82mr1238187485a.74.1798063555976; Wed, 23 Dec 2026
+ 14:05:55 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,26 +105,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216015647.25184-1-nxhoa96@gmail.com>
+References: <20261223150506.447388-1-changwoo@igalia.com>
+In-Reply-To: <20261223150506.447388-1-changwoo@igalia.com>
+From: Emil Tsalapatis <emil@etsalapatis.com>
+Date: Wed, 23 Dec 2026 22:05:43 +0000
+X-Gm-Features: Aa3M54p1UNg4CEzkVOAeYoXybwP-r_6RWw8Uhs2Fuo3d_3JPIhGrIyE5Tk_iKNM
+Message-ID: <CABFh=a54WovW-EQ6k3j1dRrDqPf299bnVT7GV=xpEWGsj8ueZQ@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v4 0/3] selftests/bpf: libarena: Add ordered-walk
+ and lockless-peek support to the rbtree
+To: Changwoo Min <changwoo@igalia.com>
+Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Shuah Khan <shuah@kernel.org>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Ihor Solodrai <ihor.solodrai@linux.dev>, david.dai@linux.dev, 
+	Gavin Guo <gavinguo@igalia.com>, bpf@vger.kernel.org, sched-ext@lists.linux.dev, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	kernel-dev@igalia.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 08:56:47AM +0700, Hoa X. Nguyen wrote:
-> Hi Phil,
-> 
-> Sorry for the lengthy reply. I will keep it short next time.
-> 
-> Thanks,
-> Hoa
+On Wed, Dec 23, 2026 at 3:05=E2=80=AFPM Changwoo Min <changwoo@igalia.com> =
+wrote:
+>
+> A sched_ext scheduler can build a task queue on libarena's rbtree, keyed
+> by vtime, in place of a vtime-ordered DSQ. Such a queue needs three thing=
+s
+> the tree lacks. This series adds them:
+>
+> - Serve equal keys in insertion order, as vtime-ordered DSQs do (1/3).
+> - Add rb_next(), so that a consumer can walk past tasks it cannot run
+>   in key order (2/3).
+> - Cache the leftmost node and the node count, so that other CPUs can
+>   peek at the head and the length without the writer's lock, like
+>   scx_bpf_dsq_peek() and scx_bpf_dsq_nr_queued(). Add rb_init() and
+>   rb_fini() for a tree embedded in another object (3/3).
+>
+> Each patch adds selftests, which run with:
+>
+>   $> ./test_progs -t 'libarena/test_rbtree*'
+>
+> Changes in v4:
+> - Rebase on bpf-next. No code changes.
+>
+> Changes in v3:
+> - Make the lockless readers static inline. A plain static function in
+>   a header fails -Wunused-function under -Werror in a file that does
+>   not call it (bot+bpf-ci, 3/3).
+>
+> Changes in v2:
+> - Drop the comment on the insert helper and keep the name
+>   rbnode_least_upper_bound() (Emil, 1/3).
+> - Move rb_next() before the caching patch and into rbtree.bpf.c with the
+>   other traversal functions (Alexei, Emil, 2/3).
+> - Hand the head to its successor at the top of rb_node_remove(), before
+>   an RB_ALLOC tree frees the node, so that a lockless reader never sees a
+>   freed head. This drops the wrapper, was_first and the rename to
+>   rbnode_remove() (Alexei, 3/3).
+> - Drop the cache line alignment of the lockless fields, which showed no
+>   measurable benefit (Alexei, 3/3).
+> - Rename the lockless readers to rb_first_lockless(),
+>   rb_first_key_lockless() and rb_nr_nodes_lockless(), and document that
+>   a caller that dereferences the head must keep the node valid itself
+>   (Emil, 3/3).
+> - Drop __always_inline from static functions (Emil, 3/3).
+> - Add Reviewed-by tags from Alexei and Emil.
+> - Rebase on bpf-next.
+>
+> v3: https://lore.kernel.org/bpf/20261111100951.230730-1-changwoo@igalia.c=
+om/
+> v2: https://lore.kernel.org/bpf/20261111073416.203153-1-changwoo@igalia.c=
+om/
+> v1: https://lore.kernel.org/bpf/20261028060046.549097-1-changwoo@igalia.c=
+om/
+>
+> Changwoo Min (3):
+>   selftests/bpf: libarena: Order equal rbtree keys FIFO
+>   selftests/bpf: libarena: Add rb_next()
+>   selftests/bpf: libarena: Cache the rbtree's leftmost node and count
+>
+>  .../bpf/libarena/include/libarena/rbtree.h    |  57 +++-
+>  .../bpf/libarena/selftests/test_rbtree.bpf.c  | 303 ++++++++++++++++++
+>  .../selftests/bpf/libarena/src/rbtree.bpf.c   | 120 +++++--
+>  3 files changed, 457 insertions(+), 23 deletions(-)
+>
 
-Hi Hoa,
+Hi Changwoo, we already merged this in the userspace version of
+libarena. Do you need it
+in the kernel tree? If so I can import it, the plan is to keep the two
+versions in sync with the
+kernel version stripped of backwards-compatibility-related baggage
+(meaning it will only
+guarantee bpf-next compatibility). I was waiting till I finish an
+allocator overhaul before
+sync'ing, but can do it now if it's useful.
 
-I've looked things over and it certainly makes sense/looks good to me.
-Additionally, I've build tested your patch and confirmed it stops the
-issue. I'm happy to pass upstream, but wanted to check you're happy for
-me to change something: chiefly - the Assisted-by tag is no longer
-permitted by checkpatch etc, so I was just going to strip it. If you're
-happy with that, I'll send it on.
-
-Regards,
-Phil
+>
+> base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+> --
+> 2.56.1
+>
