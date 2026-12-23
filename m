@@ -1,73 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798043403;
-	b=5sA1mh1wUVFnJivn8yQOfkV2qAWhF5AbYfXEE/dpe2hGCqB+RrhbHEVwP13twSBGZL1F
-	 dCwFr5eS7i8+SEQvk+E0G0BBbpVDhkF3TmvpJKnUK/rs1aglQ4in/2vek8UPdkTRv2eEW
-	 Vf8INGRXw3CREHHBzCT+lAI1+bfVWbQ6teV1xZBO6yBdtiXzqIo+DFidUONHxutakV0QV
-	 lSYuApyZjIvlo/cV6G9BVUKtBirAhyccLmoeImxc32yFerbXNgs2Txd2Wri5OyLaC+Jvm
-	 LYWR7OcHotZxSx/P3mrG9jothXRErD5R+eExbsyMCVXWUNGibmoCSZAJ1oYPOVA7+Lw==
+	t=1798043460;
+	b=D2AgIx0KCuoSQhjnnyKlCuGnuEUK+XDitybV/3ZY6HlmLPdH4/3XkJ03ZM3aNr1hKCJJ
+	 vkdYCiibn2/+iCqSH/maJ7nhFhQBEHYsUbuPiVvlz5V3YKj8jge5bQpeD5w2W9nSEHbwe
+	 TSRNHMqCKH31OLlVeZ4W0vwZHkzc3xn9Q1ck3ovc56tSpSxRXlKDhqk/I0LMuIv6WXx/v
+	 p7iQJqV3iyqWkoSE+3e+lZHvXDY8mfyqiChfzTMVgM//9neMmLbUthJVgsCVJdCoh9P4d
+	 KOqO/nb/UtK3Uc36GiP/bgeFVF6dzc/mruOOuZ2dKw1S68QyQ2YRqxvj7cl8LHC5T9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798043403;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Q6PLdxrYehLTX6uT2V9fJ8eckdNmmwwornuGtju0aFc=;
-	b=0JsKtvy3QIrnk6KBOKVQY5Xm95Zw0MkyxM1HmKVLdasG11ywAzZNs37hePj0C0DUO1Eh
-	 gbCK4L/7vYIhqiH90+u8e+7FGIQ48Uxl2kqDdozPO0ILBzB4Wumk4ZqSzB5XNf0EXS5j2
-	 SXmIpMe1+8/4MzBKgjYaBSSOBTi5aU3grmdiHXU3hRVfOagYmDvKYj8MsaFFki2zb4FFE
-	 tLtTXp72UMhLyJWUIjmQe8h7ayHLxip8shOSUwF4Y5nHsp83wC1ePJlXXhLrmwluGJWTo
-	 sGBIIfjnwsJcG+VfXAZFuQP/dhb8lO4BbabygD6vGC4B0sPLXy1VEAco56T9vIVgn0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798043460;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=F3k0dAPwKX1YDZA8PYHKAdrxiyUVl6sa2ZCUSQbGb44=;
+	b=ZpM9CAxdodWKYd81YSOqXqte1pMvdQ64Ojev5+ExcBaCHuV75pv6MP7hxQNOBp9N588L
+	 EeTFXIFtXlzrQqTIOtIGDpUVWAY0DghItAT3H8OWAKNIyLq/pvmqkL00EZMhOSSJbQfR/
+	 KO6AzHuqyV9iLsripjosRX+ZcSGwc5Uc4gBXhHLBaMcz/R/nlMCqSYKqUyGiKxMYe1q3j
+	 Imhb1ufGXkHRYykXTN9nTU866VWAumiqfnbLUyVqB0Qg3KvmsNb93vSF1YJo6T9jSEXgN
+	 +rmQCwMy5gYBhtJiOHCuZ/zj2/7m3/Q0THp4c5iVwXVmM5ZBlRUgL6dnvmJld0FeOeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYO4A+MK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XvXtr8sP;
+	arc=none smtp.remote-ip=209.85.161.49
+Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D67EC606A337
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:30:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C8B606A337
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:30:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48C8B606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYO4A+MK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21C291F000DA;
-	Wed, 23 Dec 2026 16:30:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798043403;
-	bh=Q6PLdxrYehLTX6uT2V9fJ8eckdNmmwwornuGtju0aFc=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=VYO4A+MKXPfvCSvNce8rmtZY0L3LH3ycqKaCRbAW42+tkJ8nzzGx80KN+D2viofrN
-	 XmeZXMc9tLElTbgGsZPgjEomiTnS4qOQNuj/ezhNHyDQQsNRT4jSD6NQ/t/muQV6/8
-	 UC/4oaP6rf6RHo1N4gVIGdriyAoi52TTzjePfsKrKErV/N4bMZNuCBVMozaEXbGB0x
-	 C3j/o1SSacBCthaUU8PGQocj80oG3yZe4WeKmbmGeJiPQzNMTQ2FoSFTKACPzI/iLs
-	 cuUE4CSaMfKcr5iZZZSvM9z4ijqPEy+bRkTITerkqyu8DoCjxDzkOpxQ2UNy8RXOsf
-	 Sbg6eQNZrBx+w==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 4B848F40066;
-	Wed, 23 Dec 2026 11:30:02 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Wed, 23 Dec 2026 11:30:02 -0500
-X-ME-Sender: <xms:Cvcra473QTX1K8d2L1Sij6hUQd6d9XVEe_MGwYkT4OQ_HCXW33MyZg>
-    <xme:Cvcra0vP9iee2auMf_AR-C0OWForrvIQJoYd1dTCP8N28ndsocNV_hCzTtmwprKiD
-    pFPHBi4e509QTsJ-XgigT4EanHDvwizHbKuu7OOPmsoQ0BCsZwG>
-X-ME-Proxy-Cause: dmFkZTGhrfCI+zaF8aqsc8nu5oJnA0L/H7TF5Mya19ZaOt1imrtMUqtLrgRuoIm1AiJHzC
-    2mCystn2IZM7xUaCHQHwb4Ll+dSFRKCd/3+5i6apAp/wytQLwYq7ouGBPSCXQ7Nuf5NOya
-    gL8ytdrBdO93aj9hMTd1NDhxV3+nqB1vQhgNzuJm6FVXbgob5T31DF/A78psVCHyhf+aW/
-    ViYEbXvsUfwg65DyH8HXrv7YKCT8im9RsZHvSpCuO3brSyfh6iaEMW4wylh9m9wbsqxtQG
-    coHqkQNtHGPRvHSyLGAKG+EuI3c6E8NFrYxf6hALxodquGWOpOyl38bXglT9X+va/DbsPX
-    SH7nBdrF9dxWEjBHxoutjafeffKhJtMQEZw9T3ScJJ9IreK+lFNtySrMM1CYhl9nesmQYA
-    Cy0Hq+eXoBE1C0JDI0oT8+t6v/oqIQKiAukeR5QhRupH32eBUY/tOWRzPX3/CHnfjPY9BC
-    UEEKvpqIpYngBYBsj7OcZLlj1WMtleJJmhTv7ExHhqcaAc9kjRKvXfF7FJdt/1k3dEg6Ga
-    XEfrGZFs26eCN+p81gOm8I41UU6cXS81mpU1fUinQSsnw1UU9tLWM3sWKe3zsJ+HOE5Hho
-    oJWUcEZsaq8kHYyVzUNajnVX19p8b7hBnVGPPvKANP7E+RUJx3P9u3cllfoQ
-X-ME-Proxy: <xmx:Cvcra3cDmTa0Ws1l1QM1CShv_YT_TWOflgqsrrmu__7ijUcyjH_T6Q>
-    <xmx:Cvcra2mvXe2wdiQGCGf0yRIIolqdH2KUEVF0db7VvnEpYqh8Te5AMw>
-    <xmx:Cvcra5BDR8_SwISzdDGHA34Bp8kS2EbYhXL3FUMSlXvqefU6tSyYTQ>
-    <xmx:Cvcra4eiA62nRDyNlY68inmgcRhM6vGKt4vLwxN7z3J85gIF4WWhFg>
-    <xmx:Cvcra06DsrPeFa3YTYix9KRJe9VJGuX955gVj8Wj4zKqsvvcvEwnFVgk>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 1BBA4780070; Wed, 23 Dec 2026 11:30:02 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XvXtr8sP
+Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-702fd86d674so1996204eaf.2
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:30:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798043459; x=1798648259; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=F3k0dAPwKX1YDZA8PYHKAdrxiyUVl6sa2ZCUSQbGb44=;
+        b=XvXtr8sPEWPQw4KBduBn0ooM+/WqLgBflaiV8og9r4g8eoiaARhxRmbJfymZvNfOxp
+         IHx/VKeaIAd7ym7JbSq64sY6lyPKAP8iv73rUUNAC+Tz2NVpWoYF04cI2iEkzFAqTQ6q
+         /9IcIi5BgcvAByRngVLCuiyjt3ZaZtt8vPi3bEkD+aiBz1IeW9WWHonkKs1vjHTFANKq
+         zGLHG8tNQx2GqpSDJ77EBvklnZwWHbztlScf6KXSkr6WxMogirQNE2JOuRThAXvo7g7p
+         S/byVE99SmEVVRbcYzpFH62wlcFVbdA1XHCqLkRo6zbfMB7cXMf2j6TN+Zzig/CIefzd
+         jERw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798043459; x=1798648259;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=F3k0dAPwKX1YDZA8PYHKAdrxiyUVl6sa2ZCUSQbGb44=;
+        b=pMNLyX1hXHUEAfp5Z/IeOd0zz04mG7olely7LkyNCr1jgSpCv1y8F0pa7KZQCSy4gl
+         eAKjK0OavxoMY1SAMXsCl9qzW/BCmar4NtufngtMpCwKL4kB0E/gqmszv2IgCqPt1EaH
+         0GvcLDyz9HojzXrZxdrCbp6vcHHYbLdTmiqAXD0rl2Qaau7DH3YPrsVL2xmc8IrK1gcB
+         gH5y85FUoA8AUynvK6QTmHomJvXpoxfmJB/kLry3od5W70E4QcdDINylnPeNjEIoe6UT
+         8rGg/wKXd6GivPstf+o25hoCblvNAqLlSIt5o2ykl6rEMOEz4h2yPSW/qCPNYFvhng2t
+         7qCA==
+X-Forwarded-Encrypted: i=1; AL+hErGL7lBgOcyzr9nP8HMgZWVu6QxpNUVpYrXzyUN3kUWIVVgPXx/zP1iR9Qcu3zms8y+Dzq7TzD5Jvc1Tazg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEj/NCW+SC673xCO03pQtn/M2p8dSCYodx3ftqwFxlGxZZ0m51B
+	GCWVma+2nvwlsxnNYE/B9AP0EzQqitQdDQ86E6XJdguGgtYYKUT/C3QK
+X-Gm-Gg: AZFdTZc92X2ShW9pMRUjQf05y/1YnMslpbTEU8CzuQS41obmsR5ADEr0FuM6T1C6Joc
+	/rJ76jaczHQjpHsoFFPkrb51qwgI25GyfvbfE17zEtBam/Ji3WGUvDDN5F8CVCMAxyKeoDGDsoI
+	jmLA5BCy2yUinVu318LP5LoMThcWaQ6mN78obgQYBxz6RvDjh1J7Y9AWZ0y0n4Q2IamZ5CzjdSQ
+	y9xzL2ztI85ahT5Br0xHrFMLNlVCUjYP5zK1fi2VDmmPPe8cUvCHPs2VOZe3YpjGb+370f7Yeu3
+	iMzk9ne8j29M2EQhsZ2OWaraHIk8P81086Lj4ITTY3WNZbX8CT0vPIqtZBw2wNMEo2BgFSNgnml
+	TTqMpRl5oTJgEEY0c3wArrvZ6N+8ooytTqSIfqB0/LTbK+7VIxYOVLVXJKBbjt9Vm5kliMo9kJD
+	6TbcazGBB5mJ5JXRM6cZqFMYqOpSUNmtOvwesWjrLDhafXROy6vq8DrdOAFdM+IMZOxJh0Kzuhl
+	iV2M5R6VjMlR3CG6hOYAYJMYyxrOz1FUdXBSM0WugsNqNv5reiQOO6nlX7rkfbuVr7JaKJuJW3U
+	jpb6JOg+alDe5JSj7XmslT4vskrrPb+rrsR48Y48QxL8GamBN+MGZe5gd/dhpUsNWJSLkBOMH5j
+	wDHFnBMJvQiwReE9PqZlcrbUzLQG2jteADr5Nskc=
+X-Received: by 2002:a4a:ee0a:0:b0:71c:8173:62a2 with SMTP id 006d021491bc7-73abcd629camr4284977eaf.1.1798043458807;
+        Wed, 23 Dec 2026 08:30:58 -0800 (PST)
+Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-732d3ee8ac4sm7801851eaf.8.2026.12.23.08.30.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 08:30:58 -0800 (PST)
+From: Luyao Bai <bailuyao1997@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ryder Lee <ryder.lee@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Devin Wittmayer <lucid_duck@justthetip.ca>,
+	Stella Liu <yu-ching.liu@mediatek.com>,
+	Javier Tia <floss@jetm.me>,
+	Leon Yen <leon.yen@mediatek.com>,
+	Hao Zhang <hao.zhang@mediatek.com>,
+	Deren Wu <deren.wu@mediatek.com>,
+	Nelson Yu <nelson.yu@mediatek.com>,
+	Ming Yen Hsieh <mingyen.hsieh@mediatek.com>
+Cc: Shayne Chen <shayne.chen@mediatek.com>,
+	Rong Yan <rong.yan@mediatek.com>,
+	Quan Zhou <quan.zhou@mediatek.com>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [RFC PATCH mt76] wifi: mt76: mt7925: add max MPDU len to the EHT capabilities
+Date: Wed, 23 Dec 2026 16:30:29 +0000
+Message-ID: <20261223163029.3460773-1-bailuyao1997@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,116 +113,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AJfTloPUX3G7
-Date: Wed, 23 Dec 2026 11:29:41 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: james@jamessawyer.co.uk, "Trond Myklebust" <trondmy@kernel.org>,
- "Anna Schumaker" <anna@kernel.org>, "Jeff Layton" <jlayton@kernel.org>,
- NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- "David S. Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
- "Paolo Abeni" <pabeni@redhat.com>, "Simon Horman" <horms@kernel.org>
-Cc: linux-nfs@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <cdf8fb24-db3d-41e8-ac2e-6f62f8b53f84@app.fastmail.com>
-In-Reply-To: 
- <20261223-sunrpc-ipmap-siphash-v1-1-fe6b2c73daff@jamessawyer.co.uk>
-References: 
- <20261223-sunrpc-ipmap-siphash-v1-1-fe6b2c73daff@jamessawyer.co.uk>
-Subject: Re: [PATCH] SUNRPC: hash auth.unix.ip entries with a keyed hash of the whole
- address
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+mt7925_init_eht_caps() does not fill the Maximum MPDU Length subfield of
+the EHT MAC capabilities, so the device advertises the default of 3895
+bytes there, while it advertises 11454 bytes in its VHT and HE 6 GHz
+capabilities. On 2.4 GHz, where the EHT subfield is the one that counts,
+a mac80211 peer then limits the A-MSDUs it sends to this device to 3895
+bytes.
 
+Advertise 11454 in the EHT MAC capabilities as well. mt7996 has done so
+since commit 1816ad9381e0 ("wifi: mt76: mt7996: add max mpdu len
+capability").
 
-On Wed, Dec 23, 2026, at 9:10 AM, James Sawyer via B4 Relay wrote:
-> From: James Sawyer <james@jamessawyer.co.uk>
->
-> hash_ip6() is hash_32(ipv6_addr_hash(ip), IP_HASHBITS). ipv6_addr_hash()
-> XOR-folds the four words of the address and hash_32() has no key, so a
-> client that owns a /64 can pick source addresses with the same fold and
-> put every one of them in the same one of the 256 buckets.
->
-> Entries are created for any client address that sends an RPC with a
-> non-zero procedure, before export permission is known: rpc.mountd
-> answers "no domain" and the negative entry stays for its ttl, 30
-> minutes by default. Every lookup of a new address walks the bucket,
-> and insertion walks it again under the cache-wide hash_lock.
->
-> On a 2 vCPU VM running Ubuntu's 7.0 kernel with nfs-kernel-server, after
-> 20,000 NFSv3 GETATTR calls from different addresses of one /64, a lookup
-> for a new address took on average 14 us when the addresses were random
-> and 689 us when they shared a fold.
->
-> Hash the whole address with siphash and a random key.
->
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
-> ---
-> Found by reading the source with LLM assistance. The timings above are
-> from a stock Ubuntu 7.0 kernel; the patched kernel was built from
-> v7.4-rc1 and booted in a VM serving NFSv3, but I have no in-kernel
-> timing comparison between patched and unpatched kernels.
-> ---
->  net/sunrpc/svcauth_unix.c | 12 +++++++++++-
->  1 file changed, 11 insertions(+), 1 deletion(-)
->
-> diff --git a/net/sunrpc/svcauth_unix.c b/net/sunrpc/svcauth_unix.c
-> index a68fe44d1f62..2bd206c3165b 100644
-> --- a/net/sunrpc/svcauth_unix.c
-> +++ b/net/sunrpc/svcauth_unix.c
-> @@ -11,6 +11,8 @@
->  #include <linux/err.h>
->  #include <linux/seq_file.h>
->  #include <linux/hash.h>
-> +#include <linux/net.h>
-> +#include <linux/siphash.h>
->  #include <linux/string.h>
->  #include <linux/slab.h>
->  #include <net/sock.h>
-> @@ -117,9 +119,17 @@ static void ip_map_put(struct kref *kref)
->  	kfree_rcu(im, m_rcu);
->  }
-> 
-> +static siphash_key_t ip_map_hash_key __read_mostly;
-> +
-> +/*
-> + * The address comes from whoever connects, so hash all of it with a secret
-> + * key: ipv6_addr_hash() XOR-folds the address and hash_32() has no key, which
-> + * let a client that owns a /64 put all of its addresses in one bucket.
-> + */
->  static inline int hash_ip6(const struct in6_addr *ip)
->  {
-> -	return hash_32(ipv6_addr_hash(ip), IP_HASHBITS);
-> +	net_get_random_once(&ip_map_hash_key, sizeof(ip_map_hash_key));
-> +	return siphash(ip, sizeof(*ip), &ip_map_hash_key) & (IP_HASHMAX - 1);
->  }
->  static int ip_map_match(struct cache_head *corig, struct cache_head *cnew)
->  {
+This was found with a static analysis script. The hit was then checked
+by an AI code review agent, and I confirmed it by reading the code.
 
-I'm inclined to take this as a simple mitigation that can be applied to
-LTS kernels. However...
+Not tested on hardware: this assumes that the device can receive MPDUs
+of that size on 2.4 GHz as it does on 5 GHz and 6 GHz. In QEMU, a
+mac80211_hwsim AP that is given these capabilities for a new station
+limits A-MSDUs to it to 3895 bytes without this patch and to 11454
+bytes with it.
 
-The patch's own metrics show the limit to this approach. 20,000 well-
-distributed entries is about 78 per chain at 14 us. 20,000 in one chain
-is 689 us. siphash therefore buys a factor of only 256. The same peer
-sending about 5M addresses instead of 20K gets the same chain length
-in every bucket. A /64 has plenty of addresses to spare for that!
+Fixes: c948b5da6bbe ("wifi: mt76: mt7925: add Mediatek Wi-Fi7 driver for mt7925 chips")
+Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
+---
+ drivers/net/wireless/mediatek/mt76/mt7925/main.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-There's nothing in the current cache implementation to stop such an
-attack. cache.c only counts detail->entries and never caps it, hash_size
-is fixed at IP_HASHMAX, and svcauth_unix_set_client() still creates an
-entry for any source address with a non-zero procedure.
+The fix, this changelog and the test code were drafted with an AI coding
+assistant; I reviewed the analysis and the change before sending.
 
-Perhaps the real defect is the unbounded negative-entry population. A
-more comprehensive fix might be one or more of these:
+RFC because I have no mt7925 to test with. Can someone who has one
+confirm that it receives MPDUs of 11454 bytes on 2.4 GHz?
 
-- a cap or eviction policy on entries,
-- a resizable table (rhashtable, as the NFSD filecache uses), or
-- not instantiating an entry until mountd responds.
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
+index 8d591f265260..29ea538c07ef 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
+@@ -177,7 +177,9 @@ mt7925_init_eht_caps(struct mt792x_phy *phy, enum nl80211_band band,
+ 
+ 	eht_cap_elem->mac_cap_info[0] =
+ 		IEEE80211_EHT_MAC_CAP0_EPCS_PRIO_ACCESS |
+-		IEEE80211_EHT_MAC_CAP0_OM_CONTROL;
++		IEEE80211_EHT_MAC_CAP0_OM_CONTROL |
++		u8_encode_bits(IEEE80211_EHT_MAC_CAP0_MAX_MPDU_LEN_11454,
++			       IEEE80211_EHT_MAC_CAP0_MAX_MPDU_LEN_MASK);
+ 
+ 	eht_cap_elem->phy_cap_info[0] =
+ 		IEEE80211_EHT_PHY_CAP0_NDP_4_EHT_LFT_32_GI |
 
-
+base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
 -- 
-Chuck Lever
+2.43.0
+
