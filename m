@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.185
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042025;
-	b=4eDsj0obJel/aLXC7CQtPhfvlhe3sOCkWKNVSeSc26xMTOgqQsvyWoSYmhuhabDbPMsY
-	 pcQpdRsFJitv8pyN1dnvzTmppREFlQETi7GGb+vOW/pI9nvJNOrBCIZrI1ewVvnrgEx4K
-	 aKhytCVus2JFYlS2nE1+MOjGGBWf7ZLqJdrKYT+VuJn/ksM6fi+Sp6n4BSE+eo+TaboAy
-	 dht1CfyUTEQbwuRH2a04yHdNwy1G8XpQg/6UYISkUogjC8udqPhVc9N2TMgWCCWChrvKE
-	 AxRjjQbTx56k7ImMX8lcaFhbLrg/mQ2kPiyx2tTaC5xZWhEPfty/a6CH8Mb8GqAEb5A==
+	t=1798042040;
+	b=IZaY0mSB9UMtA84yY0p/nwwY5F/sOooJQQ+TSZGy+77jtBrk21UmFc43Tu3yBYjAMWo1
+	 jBHB/REnDumWGkBslyX5WFq70sN0HaDCtX7F2XGl6yu7jZHaStKLtFDvzLY7EpXri7QQw
+	 daK1pYn/Vjt4xXPh3SqjPZfhFJQ1QSVvUgw+DiyKsVwyRSjkuzcIuaUxA+tMw3NXttpD+
+	 CGAAwKGMhC9mMCKVDovap96qKOtZ2cO1M7DbSXhUh2nCeDmQGPQJVpDJXbnpGg6OMfATM
+	 qXlCMiYiLWVGk/PocDFatpNWjyJ7q71Jmxqrd4m5fUD9+34yKM2YS7NwIKsZ+9OwLkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042025;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=s1vHCrJtm4SXL0C9l09t7y47SZ/DWx2B7MvgWHMpXmc=;
-	b=5aFvmlAHmydlHRqWyI6gGO58aeQslSjqYK3FMJcFD3dlLLbzS5R0qqg9rFDDj9PrXjmU
-	 qoto23EgTd7ddJo8g+0q8MOONT59uE+SufP36SyFx3U8pYkrnVWBlBROl6DumYVY3Ex3s
-	 mXCUw0M/9qjKvxgdV5tQ12krKpZOEoY7OjQtDWE7ztM65YqMEBDXrsH24iWcgJLredw46
-	 m6PwR1rgHHaGeNhsIarBctcv7Nd45WPYNV7BB+/NsZ/4Hy87VzNTon8KWrYVZliO+nYil
-	 35T/dMJyOU65I9Aw1yF2ACddzqJY4pVMrIWFYvx/NeHzOrpV10H0iSe+zR4n05Pz7gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042040;
+	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
+	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:Cc:
+	 Message-ID:In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
+	bh=DXLE+DFAQvZyv9xTkKrrosJQuUJfIjWZRDv8LworcKE=;
+	b=0olMVHhPLUud7PQrE+xbAc/hsp4FEKVDZsdLDX//D8zw/h1kSBRwbCdz49hiPqZ6FDZB
+	 OKJXJKGOas/Ho2MV/efj0+1C1Q29jgBPuch2eNyyWQUPqCMZuwijZiugotXCTnMpKJC2h
+	 xGbgQg3jKoC1QxWGHKFLDzUxS/MH3vKv00BhC5beYkby/Y6rLsGReBWXiyW/asBUvy6cs
+	 Qh6vfceK7Q/pFGjkPzSNeXTfUA+sbTrayhltATxvCL8jtYYxYH4rr+iqcmz4KuvwJX10W
+	 eiER1ljViXwEVxzSW9mN049UFtPaFA1wBqk2O+ntd/gPf85+32fg3qpohUjBpSo0GcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4UxSoyp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=xs4all.nl;
+	spf=pass smtp.mailfrom=xs4all.nl;
+	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b="s4wA/azY";
+	arc=none smtp.remote-ip=195.121.94.185
+Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.185])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5AE13606A31A;
-	Wed, 23 Dec 2026 16:07:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EAAA606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:07:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EAAA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4UxSoyp
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 455B81F000D9;
-	Wed, 23 Dec 2026 16:07:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798042024;
-	bh=s1vHCrJtm4SXL0C9l09t7y47SZ/DWx2B7MvgWHMpXmc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=n4UxSoypebbejYTcQtuZYcEQwyuoXQkYjvAoI2Gjdym+7Gs0zIKLh8uaINUffONsd
-	 XgoHHdbBzxEg5D/PuJNJUVjCnpckeplIr4HDqHIE8/HhDPj296hBiOMrpzIoNWYa9U
-	 gYy5NklHkgtyYrySMI/m7f8jgVJZqsXTu5wF7369hdGafLvaQmBugBm0kdlve/nXWk
-	 CswA93cXFbwD7UuV34FkY0lx7G25UXVH9do6ZJwI+42ZZfKmZ3mcAgaCk3IxbzWRXN
-	 +XGAS0b/cKtclfot7W3lVmtWen/ftO7Y3/b750tTeoOb+arHXpZmX3+OXe98drj340
-	 eA1qylCBgrr8g==
-Date: Wed, 23 Dec 2026 18:07:01 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Li Zao <l1za0.sec@gmail.com>
-Cc: peterhuewe@gmx.de, jgg@ziepe.ca, ae878000@gmail.com, mhun512@gmail.com,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Subject: Re: [PATCH] tpm: nuvoton: balance IRQ disable after a raced interrupt
-Message-ID: <ayvxpTCxC6f7Onhx@kernel.org>
-References: <20261219081937.720847-1-l1za0.sec@gmail.com>
- <ayr5VmdfX23zpobN@kernel.org>
- <CAAwbnpfy7H6x0ZSpE6bGr3-fD6KWk+Z5BxiwYSLu4ZmHqzR73A@mail.gmail.com>
- <ayvxZYWqiM_gV4GK@kernel.org>
+	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=s4wA/azY
+X-KPN-MessageId: e9649156-feea-11f1-964f-005056999439
+Received: from mta.kpnmail.nl (unknown [10.31.161.191])
+	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
+	id e9649156-feea-11f1-964f-005056999439;
+	Wed, 23 Dec 2026 17:07:11 +0100 (CET)
+Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.189])
+	by mta.kpnmail.nl (Halon) with ESMTP
+	id e963576b-feea-11f1-b8b4-00505699891e;
+	Wed, 23 Dec 2026 17:07:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xs4all.nl; s=xs4all01;
+	h=content-type:mime-version:subject:message-id:to:from:date;
+	bh=DXLE+DFAQvZyv9xTkKrrosJQuUJfIjWZRDv8LworcKE=;
+	b=s4wA/azYPBuP2lCzdEYYASsTMS3Of41sHmQFV+sEsJSh1imHRweTzW5iQCpvCzwzTGHLDbvJqOI0N
+	 kOxMM+mEJc7yAmnMkjI5u1spn/tQ8lWKN5vjQ0y5CSMBL2ZiGlhB+0DunQ1FPfELyn8hMPPjrnd/BE
+	 p7KXvstwtVd3W4VB3xDI6Al12ZChrYvFW5J/7XtgDzs1Q7+ErKG2tc8NsSfpnUZrcfLl+93UQ2rI5W
+	 sqwn/PR9d/3RUA/unhw2tbPFBC/yIjhJVEm0tJgLIGbtmD40sY1Mr+PpIeR4sU3Z0Q5y72V8QhNWF/
+	 FvIbzchJIUvjGP9wK4+oq61Bi9FK7Ww==
+X-KPN-MID: 33|6LdI0/mTDUBIDsr/RccNa5JeDFPM/MqudGYeKJrJOfEGNTXJ+D4/tCTsG5/zGax
+ f5rb4OzCAYWXovcuX3zBTct/uXHdSb1G+MNaTpuFwUyE=
+X-CMASSUN: 33|hcZVmNdukCtqP+ZwMAyyv0lG9rGeVMBeGNonuCjND5Xbary6gx1rCxkOgtWmlUg
+ aik729rLHbX7RWPZrpxKAow==
+X-KPN-VerifiedSender: Yes
+Received: from cpxoxapps-mh02 (cpxoxapps-mh02.personalcloud.so.kpn.org [10.128.135.208])
+	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
+	id e957ec6d-feea-11f1-acfd-00505699eff2;
+	Wed, 23 Dec 2026 17:07:11 +0100 (CET)
+Date: Wed, 23 Dec 2026 17:07:11 +0100 (CET)
+From: Jori Koolstra <jkoolstra@xs4all.nl>
+To: =?UTF-8?B?5LiB5rOw5qOL?= <yinshibai114@gmail.com>
+Cc: Shuah Khan <shuah@kernel.org>, Hangbin Liu <hangbin.liu@linux.dev>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-ID: <896628182.2064896.1798042031581@kpc.webmail.kpnmail.nl>
+In-Reply-To: <CAOhL8pZjPQ1Pq8xSnGOYuH67aHo2ODwNsOBXdMVgYvcbvYtskg@mail.gmail.com>
+References: <179790647555.33736.13837188157915614869@gmail.com>
+ <179802600280.3646083.1912140611308737449.b4-review@b4>
+ <CAOhL8pZjPQ1Pq8xSnGOYuH67aHo2ODwNsOBXdMVgYvcbvYtskg@mail.gmail.com>
+Subject: Re: [PATCH v2] selftests/run_kselftest.sh: Report failures for
+ missing collections
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,76 +83,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayvxZYWqiM_gV4GK@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Priority: 3
+Importance: Normal
 
-On Wed, Dec 23, 2026 at 06:06:01PM +0200, Jarkko Sakkinen wrote:
-> On Wed, Dec 23, 2026 at 10:46:01PM +0800, Li Zao wrote:
-> > On Wed, Dec 23, 2026 at 6:27 AM Jarkko Sakkinen <jarkko@kernel.org> wrote:
-> > >
-> > > On Sat, Dec 19, 2026 at 04:19:37PM +0800, l1za0.sec@gmail.com wrote:
-> > > > From: Haocheng Yu <l1za0.sec@gmail.com>
-> > > >
-> > > > An interrupt can arrive after the wait expires but before disable_irq().
-> > > > The handler also disables the IRQ, leaving its disable depth at two.
-> > > > After synchronizing with the handler, detect this race and balance the
-> > > > extra disable so future commands can enable interrupts.
-> > > >
-> > > > Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-> > > > Fixes: 705c4ed06433 ("tpm: tpm_i2c_nuvoton: disable IRQ on wait timeout")
-> > > > Cc: stable@vger.kernel.org
-> > > > Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
-> > >
-> > > I checked this through in detail because your resource manager change
-> > > was unconsidered.
-> > >
-> > > I think this holds but this would help:
-> > >
-> > >   Caller                       IRQ                    IRQ depth
-> > >
-> > >   enable_irq()                                        0
-> > >   Wait expires                                        0
-> > >                                priv->intrs++          0
-> > >                                disable_irq_nosync()   1
-> > >   disable_irq()                                       2
-> > >   enable_irq()                                        1
-> > >
-> > > Also, check that I got it right at first. Did not spend enormous
-> > > amount of time so mistakes are possible.
-> > >
-> > > > ---
-> > > > diff --git a/drivers/char/tpm/tpm_i2c_nuvoton.c b/drivers/char/tpm/tpm_i2c_nuvoton.c
-> > > > --- a/drivers/char/tpm/tpm_i2c_nuvoton.c
-> > > > +++ b/drivers/char/tpm/tpm_i2c_nuvoton.c
-> > > > @@ -184,6 +184,10 @@
-> > > >                       return 0;
-> > > >
-> > > >               disable_irq(priv->irq);
-> > > > +             if (priv->intrs != cur_intrs) {
-> > > > +                     enable_irq(priv->irq);
-> > > > +                     return 0;
-> > > > +             }
-> > > >               if (rc < 0)
-> > > >                       return rc;
-> > > >       } else {
-> > > >
-> > > > base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
-> > > > --
-> > > > 2.43.0
-> > >
-> > >
-> > > Br, Jarkko
-> > 
-> > Thanks for checking this. I agree with your analysis.
-> > 
-> > I added a deterministic runtime reproducer and testing notes to verify the fix.
-> 
-> Please keep these to your own.
+Hi Taiqi,
 
-Because it is totally irelevant piece of information.
+> Op 23-12-2026 16:17 CET schreef =E4=B8=81=E6=B3=B0=E6=A3=8B <yinshibai114=
+@gmail.com>:
+>=20
+> Fair point -- I spotted this by inspecting run_kselftest.sh alongside
+> runner.sh (which already checks for missing test files) rather than
+> hitting it in a real deployment.
+>=20
 
-I'm never gonna run it or read it or do anything else with it.
+Then I would suggest dropping it for now, until this happens for someone
+for real.
 
-Br, Jarkko
+> If maintainers feel this case is too unlikely to warrant the extra
+> logic in run_kselftest.sh, I'm happy to drop the patch.
+>=20
+
+Is there a reason you're interested in run_kselftest.sh specifically?
+
+Best,
+Jori.
