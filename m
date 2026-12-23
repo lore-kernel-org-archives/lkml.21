@@ -1,82 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797993072;
-	b=1vMRl7B7dzshW/Wiin1R3NA3XRQ4HerLnpzNeqCieMYmDf+4HShl8j0H9zjVWYnfS/3A
-	 5EiQD9y2gmoHwF+6os7EFT5wdY2zDHeGCFvsoG1I3xNNzjYwrr9OntNgLaKuuMBM3BBVA
-	 iGtK8y+f0Ha+FiXBGEvIKqEbrg9blRVha6pR3F3IeMn6SEyPgDKorwyc9yVKC4JvNyDcL
-	 Zh5EYIN3fmOpFHE6iT3xQIPm6ulRuu8Uv7e7ZS6jJZpTG1WgBkaCaEN2lfJa7uVy9aor2
-	 pLOYM4Jkpa2l0Ylp5bUrf6yPJPsZkQZm7CQ4mgidlj5Pwlls32xANv22XUXQEfupLEg==
+	t=1797993098;
+	b=sAgSdLV4erUi+F2sXXo5K9UWXFXAU92whGluBGiYRcExhYCQy6ncU6f6hnhxRj/tM9EC
+	 DUnkTn/xAOzVNHtsLkUzUJHfTe4nt/GSLdMND8l5yOFJ+9vwHj5opQMQTR8zMcwdBqM8s
+	 7o4M1cMOOnVK+EykZtkmyt/ozgl8iGcF5Q3Wmw1jCp77QzYJ2KNz0HW6dZj/2FIWnYHoe
+	 /AvcPG6hmv6W1SJ1DxONPPsNCkAWR2Gosg3DQzBn/ccRPgHrhAirdQFSl3AEL15dQcj/B
+	 II5ZeQdGHU3GkD8GnI0BUUVS60/WgvQ6Yyg3nyZ76zhIYlI1YFg+pA59HQaEOph2Ehg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993072;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=V1s3JEc5TbfvuGwVoU4Hdf+Q8oPN18FDPGjx5bp4OD4=;
-	b=zgqxmlzR5xkFadW1Vf9Ka9fOORaGXmi/D7OWAxAncipEf6wpujc4o+XagJJZ2t82lGJ4
-	 VGeGSDyqZDuLeoEIHcNmi2TGMA30ggn7z47N7TqtZGe+Nsl5LrbKvmCXek0BbobiCvF8U
-	 I7qiVTm9WgfV0Of2nfgddLNgnFZ8A90XRuaRDfLb7M1r5EMj8Mb+tlrDm7YGfB+tavXE4
-	 ydj/iZlr6y5YkRLx/0wi+boJNIHle/nnrEdMc9dnhRx7nlYhWzVJpnrhIqpO4gQz/bm5j
-	 guWdyEIlIEm0priyxJTlpt5apvSs1nUnfu/GLgVG/FDkBcVkeSAtqtJi/Uie0XbWkSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993098;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KCdPBgAFXoVVCbQWq52UIg6EZzhzjIpaDUd1p5zvQgA=;
+	b=olvVNcpYZghUYeI1NL27msSCgePnLi2HC4s4AfjwuD9sD7/FStXpj7er4XKrMm+smfTW
+	 U6D2s8+zd6MzaQJZoVZXPlUrRy7XhbNbUsbehmJ3UHdA46LWouXTDT6ASg6ICrNKITddm
+	 RyJe0YOwKGuDryzCn/WR9HnoQWv487sf95z498m85frfqaWfPXzeShcQbaMDG83I4wAtp
+	 a+8EcIcOU779WxxePKS2C99eZkvZYfu6eTXkCjFFYD0X3w0wiLQGV9AxOkfHlfQT+MEdG
+	 E+x7t0YfWPQiYYDJ8GZI9u0fGk/8I3eO77dTB0rL5TxKtPJAfvKYEPqE/HLCwx8pXLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Olz25HiC;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=yEVU1Er1;
+	arc=none smtp.remote-ip=162.62.58.216
+Received: from out162-62-58-216.mail.qq.com (out162-62-58-216.mail.qq.com [162.62.58.216])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E66C1606A333;
-	Wed, 23 Dec 2026 02:31:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E66C1606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 490F5606A333;
+	Wed, 23 Dec 2026 02:31:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 490F5606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Olz25HiC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797993073; x=1829529073;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=V1s3JEc5TbfvuGwVoU4Hdf+Q8oPN18FDPGjx5bp4OD4=;
-  b=Olz25HiC2ZdDeZQocR8SyL6wGxqcODhTnW114YAIosCetm8ikNNcGOB3
-   mEppZvXfmRxu/6CQZ2j+5fB9hVZ2IAKzjp22NrHnSuCA0kmZneqDdreB2
-   7TzE8jQ5tEIIe0UyCRa8Qdx4eM+vdz9Awxg3owERSl88JlJATcVWMMCwg
-   FFWy0zUDZwfsaNG3e+ysgeY3w0TjQy/Xr9Wxgign8mwKtcaYcDZDzc6y2
-   tKU1KP31UMC/glK77uKEBXW4c7aECXclXf6QvL8Ht/i+QkE7kjnM1kBqP
-   yzmrJXB0jJukO8jzadd+D/ut+VwwUT2fJlwYgeGWNK6sesyM2Qhqk5Y0+
-   Q==;
-X-CSE-ConnectionGUID: KtE+VWr4TpqDfIisjDXNHw==
-X-CSE-MsgGUID: 5/dSPn2cQzaPMxLvNZYjNg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6968787"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="6968787"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:31:12 -0800
-X-CSE-ConnectionGUID: d53OcLpsSMuYxTt45k/5Nw==
-X-CSE-MsgGUID: L6FQEiOrRGmIcu+TdSIU8g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="20843308"
-Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
-  by fmviesa012.fm.intel.com with ESMTP; 22 Dec 2026 18:31:09 -0800
-Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgC8A-000000005J0-2gvx;
-	Wed, 23 Dec 2026 02:31:06 +0000
-Date: Wed, 23 Dec 2026 10:30:36 +0800
-From: kernel test robot <lkp@intel.com>
-To: soovwv <soovwv@gmail.com>, Christian Brauner <brauner@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	soovwv <soovwv@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH] nsproxy: restrict setns() via pidfd to the caller's pid
- namespace
-Message-ID: <20261223102019.SUy93zSk-lkp@intel.com>
-References: <20261222145312.54636-1-soovwv@gmail.com>
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=yEVU1Er1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797993092; bh=KCdPBgAFXoVVCbQWq52UIg6EZzhzjIpaDUd1p5zvQgA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=yEVU1Er1Kk1ypEfT7O3rUwLwC1BJypkM+55TQIwWUakzsPr3aV9u3PtDq5aiO9iMm
+	 C8eZC2Yvs5A4Iy+/RutMzJlCI2J2wEaQkxQhA95OnJBF0yDrTj0bHW8XHECrxOg/y3
+	 N2FJ+vwtRyXH/M4tyvzf0o3IkoIB15j4FYH6UewI=
+Received: from DESKTOP-LIN ([240e:3ba:30cf:4f60:600b:bb6a:ad05:c327])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id 7D98BAF9; Wed, 23 Dec 2026 10:31:25 +0800
+X-QQ-mid: xmsmtpt1797993088tesnyo5da
+Message-ID: <tencent_7A8CC8724B4BBD67F5765D0F6E7DA0B75307@qq.com>
+X-QQ-XMAILINFO: M0bMxVTxTjSYMOEHR5HPEWYznnU5v1QuG/Ls5B8shOyimVEv5T0Ub05ct4qKH0
+	 3Pk+M9mRlaoIqj+CFfeBZtgiErIjVRCTz3GXGxNdksz40yXCE3ahBzS7mj8ZRd5TWizCOTIkHwPm
+	 6blDIOqkMclnA/HdxUR5sanRPSOcpvikRVwXPO6uC4lLrH54PqJR8ROtLSUT4QlPTBH2aFZOkv58
+	 fDKkEDHVE3Xjo45cBh43kGgn2G2YKynFgE6+sOKkYpAV6z3QBU/KzF5rdWV8S9Or+NU/zp8MQKy/
+	 CoebF8YaLkylISQ/3AX6PP4nvj/qjuaWzskFEXFkKrprXX9tOoa/kdrE51d1hxWrgws/IFrXfKeN
+	 ken5SaTcGfpDHGQxsVAWWvcqqpabrgg7jabYeEhD4PitquoRJEL2eKAC285pLSiXFZyxnGYeZkPY
+	 DOvHFYuC0j6Qf49Ig7lwya6UbBvqezWd6KvPlP24+LMz11S1ceYbbY6nF++ZJPANgpiIaWEOfWYi
+	 c/Wvfen2ANHj45ZryMbzTwVE6oDAI5ua+Jrf+sK7XPgAPU3fxur1WzFFbJN3xwJMVDTl8E0LQp4R
+	 XaH/yW3OGhttuGEhmOY0jVrccXZFuOsuqTTrMYda3exVsZ768gO1JIFRKVp8gIJR5r1qDyL1okd8
+	 tETFxjZWBcM4NW4vEUzd7aumcEHiH+wj3mpI1sSuenEiuDsEMhFaEyPil7UJJP74/rqV/QCmzpDP
+	 1STJEDLsaPJCVw0NwTBYhEHruqEmN/bge6q1oloz8EbHPKdOkW0rqP5aVkCDXEusH085Q60Xnpef
+	 ssdRFvGypgUW9UJgd1SZtk0yQ29G+GEsevw9Q7BOB6em4OzgHHmWJaC94Blm6dPC2f3d+EPuM7VK
+	 FjSLuVRqvvEmds761dxU1rBK/+mvDJgU5q3pT+lFbm2YIbqwNZZ4VCgZPjWGGOMHOnndIeOeln4E
+	 m0zqEw5nd63y62Wrr+l8snAmEUbZT5AToQu2bcXB6KFbDeVkxDAdhHvxW/T5oYa3CS1PYB8wvJnt
+	 7Ms91WrosygzYm++P1Nn/wsgbr5bvRqh0XJjrgfiAF1jqoCp/jRdf3uNkbQYQ+UBCuhd8SWMX3pQ
+	 oaixM8icOEtqaYwlH90KMmHJQ5pBaxE6TLV8D5zf6IpQnu2d8hEJYQHDXTYOaOdAViL+yxYkMkXg
+	 BPLvFRs9V731Z8/NBDM36ehCzboVjPxA59pQ2GI0uIS520d+B+x0dsMxhy
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Zhentao Lin <173039613@qq.com>
+To: neil.armstrong@linaro.org,
+	jesszhan0024@gmail.com,
+	linusw@kernel.org,
+	brgl@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch
+Cc: dmitry.baryshkov@oss.qualcomm.com,
+	895761900@qq.com,
+	dave.stevenson@raspberrypi.com,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	173039613@qq.com
+Subject: [PATCH 2/6] dt-bindings: gpio: waveshare,dsi-touch-gpio: Add Freenove panel MCU
+Date: Wed, 23 Dec 2026 10:31:01 +0800
+X-OQ-MSGID: <20261223023105.694-2-173039613@qq.com>
+X-Mailer: git-send-email 2.56.1.windows.1
+In-Reply-To: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com>
+References: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,84 +98,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222145312.54636-1-soovwv@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi soovwv,
+The MCU on the Freenove FNK0118C DSI panel implements the same register
+map as the Waveshare DSI TOUCH GPIO controller: a 16-bit output mask in
+registers 0x94/0x95 and a backlight PWM duty cycle in register 0x96.
+Document its compatible string.
 
-kernel test robot noticed the following build errors:
+It is not listed with waveshare,dsi-touch-gpio as a fallback because its
+I2C protocol differs: it does not support repeated-start reads and needs
+at least 1 ms between transfers.
 
-[auto build test ERROR on linux-review/Jiwoo-Kim/pidfd-restrict-pidfd_getfd-to-the-caller-s-pid-namespace/20261118-002332]
+Signed-off-by: Zhentao Lin <173039613@qq.com>
+---
+ .../bindings/gpio/waveshare,dsi-touch-gpio.yaml          | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-url:    https://github.com/intel-lab-lkp/linux/commits/soovwv/nsproxy-restrict-setns-via-pidfd-to-the-caller-s-pid-namespace/20261222-235312
-base:   https://github.com/intel-lab-lkp/linux Jiwoo-Kim/pidfd-restrict-pidfd_getfd-to-the-caller-s-pid-namespace/20261118-002332
-patch link:    https://lore.kernel.org/r/20261222145312.54636-1-soovwv%40gmail.com
-patch subject: [PATCH] nsproxy: restrict setns() via pidfd to the caller's pid namespace
-config: nios2-allmodconfig (https://download.01.org/0day-ci/archive/20261223/20261223102019.SUy93zSk-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223102019.SUy93zSk-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261223102019.SUy93zSk-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   kernel/nsproxy.c: In function 'validate_nsset':
->> kernel/nsproxy.c:413:14: error: implicit declaration of function 'pid_in_current_pidns' [-Werror=implicit-function-declaration]
-     413 |         if (!pid_in_current_pidns(pid))
-         |              ^~~~~~~~~~~~~~~~~~~~
-   cc1: some warnings being treated as errors
-
-
-vim +/pid_in_current_pidns +413 kernel/nsproxy.c
-
-   396	
-   397	/*
-   398	 * This is the inverse operation to unshare().
-   399	 * Ordering is equivalent to the standard ordering used everywhere else
-   400	 * during unshare and process creation. The switch to the new set of
-   401	 * namespaces occurs at the point of no return after installation of
-   402	 * all requested namespaces was successful in commit_nsset().
-   403	 */
-   404	static int validate_nsset(struct nsset *nsset, struct pid *pid)
-   405	{
-   406		int ret = 0;
-   407		unsigned flags = nsset->flags;
-   408		struct user_namespace *user_ns = NULL;
-   409		struct pid_namespace *pid_ns = NULL;
-   410		struct nsproxy *nsp;
-   411		struct task_struct *tsk;
-   412	
- > 413		if (!pid_in_current_pidns(pid))
-   414			return -EREMOTE;
-   415	
-   416		/* Take a "snapshot" of the target task's namespaces. */
-   417		rcu_read_lock();
-   418		tsk = pid_task(pid, PIDTYPE_PID);
-   419		if (!tsk) {
-   420			rcu_read_unlock();
-   421			return -ESRCH;
-   422		}
-   423	
-   424		if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
-   425			rcu_read_unlock();
-   426			return -EPERM;
-   427		}
-   428	
-   429		task_lock(tsk);
-   430		nsp = tsk->nsproxy;
-   431		if (nsp)
-   432			get_nsproxy(nsp);
-   433		task_unlock(tsk);
-   434		if (!nsp) {
-   435			rcu_read_unlock();
-   436			return -ESRCH;
-   437		}
-   438	
-
+diff --git a/Documentation/devicetree/bindings/gpio/waveshare,dsi-touch-gpio.yaml b/Documentation/devicetree/bindings/gpio/waveshare,dsi-touch-gpio.yaml
+index 091e1fffc..bd57d5f99 100644
+--- a/Documentation/devicetree/bindings/gpio/waveshare,dsi-touch-gpio.yaml
++++ b/Documentation/devicetree/bindings/gpio/waveshare,dsi-touch-gpio.yaml
+@@ -4,18 +4,21 @@
+ $id: http://devicetree.org/schemas/gpio/waveshare,dsi-touch-gpio.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ 
+-title: Waveshare GPIO controller on DSI TOUCH panels
++title: Waveshare and compatible GPIO controllers on DSI touch panels
+ 
+ maintainers:
+   - Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+ 
+ description:
+   Waveshare DSI TOUCH panel kits contain separate GPIO controller for toggling
+-  power supplies and panel / touchscreen resets.
++  power supplies and panel / touchscreen resets. The Freenove FNK0118C panel
++  uses an MCU implementing the same register map.
+ 
+ properties:
+   compatible:
+-    const: waveshare,dsi-touch-gpio
++    enum:
++      - freenove,panel-mcu
++      - waveshare,dsi-touch-gpio
+ 
+   reg:
+     maxItems: 1
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.56.1.windows.1
+
