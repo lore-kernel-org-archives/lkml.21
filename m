@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798013669;
-	b=vch4PiYFKO4FW5Lg/408duG1CybsfsJmva5yyP8RVA8y2ZnUMIF07N6PqpCYH29f5JiM
-	 QJXb4sSow7ZYE+pcpZSApxMOSlBQCNXc+JJ7Q9QSmYMMljF8bGgdLFDSg55gVrpMh+Q9S
-	 xFFZ1Fi7iVWHXPERU9cqsEW2WgsMsqXX0dJ/YBqmhoix8BPCKMqD8riwMLHbbcScZTWRp
-	 cjw25UBzjUMkVvNK4S5IjwC3VlqeUuLt4iFGrZdg3OyFOmpfeV4IApkdLZmg/tn6z8YxG
-	 U2FB5MrnnZhJmm2hnUTpfWmqdMPamieQHmjVJeLJYOAKGyCG7gw3ro/aZb1kJ81ScPg==
+	b=vMSkwtT2YgdIZuRW1fbDW5ic6Z5SbZjIEO8AeR/ACjkZfMzBpf1soe6PaDbWS/ZQJpzV
+	 xQlZQyzaHbmsha7EVNaqvZzFPPh+mu8sQZTd0zV0kMJiPp+ex386R47E0pOexGzFprP3U
+	 +NGa+uN2X/mHJ9gq8ubdo54+zv0HqWpSMZ73TDRw8V1sJygOKHorMq3kUhjvqd+7yqQ3l
+	 z51/eG6ndbFp2VHGUxC8xngNYPDj4a53iM3lSZPkKpaBYJur9PUFTPXYUAC7b4ru9fLXO
+	 oCCkOMQQQMni3SEtKBUlZb1vjFkU6JQOHGDs4WiskSfSSYPSuNyB03247Ghcsbt2pBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798013669;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=y9ScWhoEpnQ3ywADly2tSopNuWd1iqFZJof06WKfrNc=;
-	b=LZ0C1wXmJ/3V9Lkt9Xt/ixhsGmPAInZsMaPslPREd0EsiPVrYA8NXk84ijJAghJOKoiX
-	 BqbjUD55Z7+ZjrsFGcmP3qHtloI2dvPmDvfpBqV5PQXneojXsgTL0H/0DUsgHF8k/BRzf
-	 OM9KSju36fZ6tObdJ2vqo0UW3dVbB6D1CXc9jNS9u6dvfJqpg2oB6PWlAjgbm4ycisPT9
-	 OIAIUPnTskEonlC4u8zhnfbszSJAj2nliBg6pZlK51pTxBiZjkYRatlllHyYCdxLyRxHn
-	 6xt/zlxn01BJaWsI5IJgbtiJhFImM9U0Ll2Lt6pO5MswuM5ygQpjuoRQulAejTnDLSQ==
+	bh=Hp8zHYjSH+MfQlzTfss76FDKe97ednRIY3SBzeGkHlA=;
+	b=HDMXRHuL5JMnltER8MUL0FhsHSI9gGo/DL12hNjXNEHFvoUAVCZnKjKX9wU1WTw388dh
+	 x66CDHzYX02nzGWx8syLBptNS/gdJgag/ZYDVAfuCESlv88bI4Ywlg0RN0+Nrs+9j07/4
+	 2rQ8LQgP86pFgtsvkKvX/VJeKd2AO/yn4syZMjoSrETpgpkgoYqJa2EYRHcGQEgThHVI8
+	 +CdqfIcOBxzcbhQe98k8xjk5tgaVAVvzTs9c2aL9jwlDa6ndGj5k4rdxh0lMaj9kqhWRO
+	 AiZFbV0cfppylrlYT7fE6knA7I8UZmtSFRnAcOe1oN0a5UMXkErGQ8kDz5d9b5iTPFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aspffp4t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbC5hvz6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75ED4606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98239606A333;
 	Wed, 23 Dec 2026 08:14:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aspffp4t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DF791F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbC5hvz6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0D191F000DA;
 	Wed, 23 Dec 2026 08:14:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798013669;
-	bh=y9ScWhoEpnQ3ywADly2tSopNuWd1iqFZJof06WKfrNc=;
+	bh=Hp8zHYjSH+MfQlzTfss76FDKe97ednRIY3SBzeGkHlA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Aspffp4tF3Ey8xiJ4t5uxC4PG20kkH8j04TXBocqxeL0CJFuQWemUldEKWGkeRK0g
-	 0Z939fj6Tlvode0HaDmK2qxPlm798f70lQ1MSSGhUtVtdv8kD2QGR5Eyu9OmAMwra9
-	 jIAdYXJyFAunh9ouqTWNnPUWYJLNNgnDhcEivLQukJbAuzkGh3XJM+gOfwdGy2JRE0
-	 FJykSsdPJrVY7zF4MvjHaITTxmQtjFMnyzHzjV9ekRXwHmyGA8x3R2ko9qDezOqt2o
-	 CLmM4nfdnBeascOCgqr80gYjgaDcnAsAx/tWdNFpsK2UGP4K86RzgaoZQ+S0LLWlYP
-	 EpPFajw2KJRQw==
+	b=dbC5hvz6MIXOp/dzpBMzHG8ET+eYJGV063dS/VDeWdlKoOEVxP4eTP62H4pADOiKR
+	 IjXunzDBsXlRSpimYWlWcfhLASesrnm8+ZaMfBMvz79qM03kVRJFk5ZzFdUuNd2VBg
+	 tkFZd6rJim7HkwCqjM332ALy2m1RFqG+qQiSvYoOiAjfd1dlZxVVxpFmyTWq2PSh4t
+	 urDXWhEEVSylKB8piDBYqAGLBZqccsjdJx6KKSdhiaEMsYYLHbSgLjk5/9MeZOBHwx
+	 9OCPwR5cI0J/C5Rugmqnc0WRKQ5OYAl7waxALMjWvawiIBhK19lkexuvWTXm37qmd9
+	 O4M+27lMay/BQ==
 Date: Wed, 23 Dec 2026 09:14:26 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Ao Xu <ao.xu@amlogic.com>
-Cc: David Airlie <airlied@gmail.com>, Rob Herring <robh@kernel.org>, 
-	dri-devel@lists.freedesktop.org, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	linux-arm-kernel@lists.infradead.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Simona Vetter <simona@ffwll.ch>, Maxime Ripard <mripard@kernel.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, devicetree@vger.kernel.org, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, linux-amlogic@lists.infradead.org
-Subject: Re: [PATCH 05/20] arm64: dts: amlogic: add RDMA interrupt to VPU
- nodes
-Message-ID: <20261223-soft-cuddly-tanuki-6fa58a@quoll>
+Cc: linux-kernel@vger.kernel.org, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, devicetree@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, dri-devel@lists.freedesktop.org, 
+	linux-amlogic@lists.infradead.org, Simona Vetter <simona@ffwll.ch>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	David Airlie <airlied@gmail.com>, Kevin Hilman <khilman@baylibre.com>, 
+	Conor Dooley <conor+dt@kernel.org>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Maxime Ripard <mripard@kernel.org>, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 01/20] dt-bindings: display: meson-vpu: allow RDMA
+ interrupt
+Message-ID: <20261223-sassy-flying-shrimp-6c2bff@quoll>
 References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
- <20261218-meson-vpu-pipeline-v1-5-f693ed1dc1d9@amlogic.com>
+ <20261218-meson-vpu-pipeline-v1-1-f693ed1dc1d9@amlogic.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,26 +67,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261218-meson-vpu-pipeline-v1-5-f693ed1dc1d9@amlogic.com>
+In-Reply-To: <20261218-meson-vpu-pipeline-v1-1-f693ed1dc1d9@amlogic.com>
 
 
-On Fri, 18 Dec 2026 13:47:56 +0000, Ao Xu wrote:
-> The Amlogic VPU has a Register DMA (RDMA) that can automatically replay
-> register writes on VSYNC events. The RDMA completion interrupt is routed
-> to GIC SPI 89, separate from the VENC VSYNC interrupt on SPI 3.
+On Fri, 18 Dec 2026 13:47:52 +0000, Ao Xu wrote:
+> The Amlogic VPU embeds a Register DMA (RDMA) that can replay register
+> writes on VSYNC events. On GX and G12 SoCs, the RDMA completion
+> interrupt is a separate GIC SPI (SPI 89) in addition to the existing
+> VENC VSYNC interrupt (SPI 3).
 > 
-> Add the RDMA interrupt to the VPU nodes for G12 and GX SoC families and
-> name both interrupts, so the DRM driver can request the RDMA interrupt
-> by name when RDMA support is enabled.
+> The current binding restricts the VPU node to a single interrupt.
+> Relax the constraint to allow one or two interrupts, with the second
+> being the RDMA interrupt, and add interrupt-names so thedriver can
+> look up the RDMA interrupt by name. Existing DTS files that only
+> specify the VSYNC interrupt remain valid.
 > 
 > Signed-off-by: Ao Xu <ao.xu@amlogic.com>
 > ---
->  arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi | 4 +++-
->  arch/arm64/boot/dts/amlogic/meson-gx.dtsi         | 4 +++-
->  2 files changed, 6 insertions(+), 2 deletions(-)
+>  .../devicetree/bindings/display/amlogic,meson-vpu.yaml        | 11 ++++++++++-
+>  1 file changed, 10 insertions(+), 1 deletion(-)
 > 
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
