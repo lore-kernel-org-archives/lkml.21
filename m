@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798025994;
-	b=KcjGzDR0AXfgYtUL/hwg3Cy6aJIs1NWfmkDixmjWK1CNX4QOkGZ5QMWicRQlRwYI0PF+
-	 hllZv1zuJLvu+OXvexiEzRhgIgpn4CbtQeLl21p/kwLADgh5QVfiOmiIN+F49I0RONiyx
-	 ZtGrR4uI2JPegqBX5HnOj+Nx9X9HZ/ROP6H8AMyd51YPeUU+TyUwgPYLeizzme4RxVVSI
-	 tjxVMGXgdbE7mCJBjvI9Q8I5HwyiJZc1zzFcubcuHizYpCQj2Yk++2ILToNQe19bfI7Pv
-	 eyTgCW1jtNBJRGdjmg7h1wYJg0NIXzo7Dxs7/d4Jg1wBvFHdGazUPplnuDqpBBOqF0Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798025994;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OBQPdxtlpEH/hi3tHM7J0hJ1Gp1YKucP+1cO9tmwFHk=;
-	b=CdZeUkqPPqtwvJ0kt3QLqpNbi+67lL9a0uMnYaIZQJHpLmN4d/1RtJnsDTlKU6zgS+yP
-	 ahRJvZ9H81eTise267Gp8Qg12BtcmJN3ye8ijnI25xHyatvkvHbFq3d6m1JMq6AmGFs+J
-	 VeqsA5EYHkhgINzlfjgo8XLQTxcvFojAKaAo1k8qOjbMu2i9f+VrTWqDQCgS90X4JnWPd
-	 WXIMjNWWZODJLd8gz8skLMwqLrdhF1QqEnT6RzsRLEer9B2CZHIAyWQVNw9RFbin+hlGC
-	 xuHBapy6DIiybPZAiIc3DYwA2tGVCyGDn5pUsn2+QqNnAt7i+CQmBExtQqg0Mcul0mQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHiDfnCG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E7E6606A33A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 11:39:54 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHiDfnCG
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798025994;
-	b=hdE4Arbl752gFRmK74Mlii9lHKiQWlDyI/WWlS/kCG07ppLC29CyXLmV69SqCFtV0IKF
-	 DbaDDYOZlbSTbMZI7LFkt46FBw+Bv4V6LFbror1uDjvDVFf5TeZJdeVvFtBxHKf4hhQMR
-	 U5s89ZuK81vlqY5lu12Mv3gYY6u0dV8NadxIvLd9hebBfqW4lMhbjzmxwuqwedR28S84C
-	 R7vamzwq/nJzA2+0uGJCAJMR5QZAeXhrewj36WfYwWSBkHlmLJlY+fylIXvQamTGA8f2b
-	 LJd2hr71Icx5gxCbSRBMJmm+ZCW51qzKpd1FlCjjfx6sKGHa/Ib83LdI3lUPS8pFh2A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798025994;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OBQPdxtlpEH/hi3tHM7J0hJ1Gp1YKucP+1cO9tmwFHk=;
-	b=uEXtNoKbhrKexkO2MPzI1APLgm1S0PFt+O8m08VKmzNY6kcasxymhkSKfK8DexGXnKDl
-	 Kke7xbCy9wZgQtnfVAZSRSk8jZzF/lyAmokZef5JvyFjbLP6U2PnYXUi3fxJ4YLh+Q2zF
-	 kOM4sFQ2Fe2Q5DxtpShQYMwfoV+Iyz53O6dlD/0fg00/KOitl4vL+qD4G4MKULjdpwiUr
-	 pdySm4LeL52kghSFcrnum7YYkuhq1Ns3XfIKLA/CsCUP16ikpHpDiaan7sb1U+rJSqWsF
-	 AkzIrwHgSSdkeTAIhJz7BdzmFnV4jsDOI8crcSNv7isVi8Z9+2kpVLprq7bryk7UKQg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.167
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798026019;
+	b=Cel6EsOs4MsiiG3ab+M22Z1blCp0/Fy6m77TRGtO5SgHpJHz3ClTWODWkdmODilJOC0+
+	 sRuzQZ+jKHU6qyF8VmKl8YC3J8t6jn3puJOuQvCRTc4kDOyOz1NMZnjJQGj7TLQcM1ERD
+	 XUSC65VOJle0VEwUtoH5f+ApXJyUnWc8yCh7YxthdZ5MRq/k1hegoOptBE10LZdKYww+s
+	 ztnAU4pTynBIGQNba83wZ9S8A0UB+pz9wcQKlJUW2fB358LvK5xEhCOTn9+ABg/hrz0aC
+	 Ycl4jWpdTXHB1FDyQyOB2NTbJ+QPdtOVJoEfqnG8EDyLNjaRgyKNUGVfsGw5Ip29dog==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798026019;
+	h=DMARC-Filter:X-KPN-MessageId:Received:DKIM-Signature:X-KPN-MID:
+	 X-KPN-VerifiedSender:X-CMASSUN:X-Originating-IP:Received:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:X-Mailer;
+	bh=saP9lCpks0lv1iw/OqOKcpaC6jtXTw/ml7PBQKqMugE=;
+	b=qDlUjIhfANjxBxqM6sLGvGdl54SyH5sTIFtO09DjIVIgUZ35UmMNpdSCuo17Zj+1gHoI
+	 6pM0rs+Bar7Wej9hHbHDO6uATrz1U3RlqGCI6qTAwf5Sd87YumshGz+2y7PY58bSwUQzc
+	 gPWAHsFMFsiX6Ab43w2auuYZhUHyQESE2bKtt01QutmAEPxDbdrRCrU/u8/1rKzxFDWcz
+	 16wcLbNkWPernDhsnFRw3loKLWAelICg2Sl8G7jGXIS7UgYlBEieHgMGnRdlqARYxSuN+
+	 zZrt7uvIoqiY84sp6vn3SbqwJ+/7j9huU7zD7yEThtgepg4eRjsu9RjnUzQBcJl3Bvg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=xs4all.nl;
+	spf=pass smtp.mailfrom=xs4all.nl;
+	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=eSdDRNFO;
+	arc=none smtp.remote-ip=195.121.94.167
+Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.167])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 68C6F1F000DA;
-	Wed, 23 Dec 2026 11:39:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798025994;
-	bh=OBQPdxtlpEH/hi3tHM7J0hJ1Gp1YKucP+1cO9tmwFHk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=UHiDfnCGyL9q9StBi/lzL3kIB2SsRIbJTstpKczwDAps+laGe4FQtPTsc3YtvoXJi
-	 s8bGoHtTems1JfEI8JYIHjAV4Vi6+YQP4qbG/92Z8Y15NJtxMlcAtAz+8Eznco+KuZ
-	 8qA1DJiUcPzyj4sJMzPj5VNWp5GAKg0Zpk/wJ38rJsVAaH/aAcYVltA3pwuSt67e22
-	 FjVoF+VvW/RjUWMOmzPH/pzOyfhRVHMye6Kg1tMA8xKhq3RuNbk503ilrsIREjOlTU
-	 yjZ+3REpccaXN5qPOHKQAIvYpIPF7eI2GCUKYAoRn/+knUuhl1yxVH3qNASg3sf69I
-	 BBtoYxlbIJMCA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BA36A56F67;
-	Wed, 23 Dec 2026 11:39:52 +0000 (UTC)
-From: moongomon via B4 Relay <devnull+moongomon.proton.me@kernel.org>
-Date: Wed, 23 Dec 2026 03:39:37 -0800
-Subject: [PATCH] tools/accounting/delaytop: keep PSI data when IRQ pressure
- is absent
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75595606A338
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 11:40:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75595606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=eSdDRNFO
+X-KPN-MessageId: 9b7a9a81-fec5-11f1-a69b-005056abbe64
+Received: from smtp.kpnmail.nl (unknown [10.31.155.40])
+	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
+	id 9b7a9a81-fec5-11f1-a69b-005056abbe64;
+	Wed, 23 Dec 2026 12:40:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xs4all.nl; s=xs4all01;
+	h=message-id:date:to:from:subject:content-type:mime-version;
+	bh=saP9lCpks0lv1iw/OqOKcpaC6jtXTw/ml7PBQKqMugE=;
+	b=eSdDRNFOYT8R7WosBeNlcjaeNTnRy++YZOj0U/qyiC3GmHHOp/8yYLdCXqr8Fu0ydjLq2qBUBzJFh
+	 Lzte3jHlXxdNf9CFknWx9xxYMTDAjGwgf/W3NotBnx+V0z0N7gGa7TrbHgB3HYikAKGju5429b+Uyc
+	 ifWphc9SRKfA0AXjy5+iOStwmKiUGBnT8vBr9CfVqAkdkw0GjPMBcjZz9xK1noaHIrV18RzO2AMw+2
+	 xCMWbMtn8JLrLAsi4lH3WQAQHg37TRsi5ldskorj3HVNMB22EV1bNXIAxToHlaoaAGWgEpTnbbqR/4
+	 nX+nNL5+VnT5mfC/DnFweiuiXHxydkg==
+X-KPN-MID: 33|bZE7sYNDuaX8di/NmAEaz0h9gv21N9ld3LqaL40PNbxBN4rY/TR+3hvWMht9bu7
+ yoxuonIac4rwWYX7KIEoA+MfSSHcJKsK9eYR93ikK/+8=
+X-KPN-VerifiedSender: Yes
+X-CMASSUN: 33|PR1+gNZn9a1nPZ0wF/BEXyxdz6QMg+jCQF8huCQ2cOmek5JIx7GhOCMPND6SzH/
+ hiJDgT4FLE2WkOwxi6C2zfg==
+Received: from [192.168.122.1] (unknown [178.226.154.85])
+	by smtp.xs4all.nl (Halon) with ESMTPSA
+	id 98ae0fe2-fec5-11f1-be44-005056ab7584;
+	Wed, 23 Dec 2026 12:40:09 +0100 (CET)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,114 +67,52 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-delaytop-irq-v1-1-a2f19e6adea6@proton.me>
-X-B4-Tracking: v=1; b=H4sIAPiyK2sC/yWMSw7CMAwFr1J5TaTG4SO4CmKRpC41grS1AwJVv
- TsJLOfpzSygJEwKp2YBoRcrj6mA3TQQB5+uZLgrDNji3iI609Hdf/I4GZbZ2HbnHB5pe+gdFGU
- S6vn9y50vf9ZnuFHMtVEfwSuZID7FoU4Pr5kE1vULEvx5vIkAAAA=
-X-Change-ID: 20261223-delaytop-irq-1053329e47f3
-To: Andrew Morton <akpm@linux-foundation.org>, 
- Wang Yaxin <wang.yaxin@zte.com.cn>, Fan Yu <fan.yu9@zte.com.cn>
-Cc: Xu Xin <xu.xin@linux.dev>, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798025991; l=2760;
- i=moongomon@proton.me; s=moongomon; h=from:subject:message-id;
- bh=5KbpKa72+FmhlbzrojTBYWSGGGmkHsw8mtEQu4FN190=;
- b=Ngw8I3zJiPVkkRcxpu9H274D/a9EnxfK8Y+pqI4NIsfX8IO0ru9+uL3Y3S1rVH9gPKvCxTbUP
- GCvJKHI5DneA5XJu+6bZUk3TCFPnbwiTNQzqJtW/VoPywKXU3YN9cU6
-X-Developer-Key: i=moongomon@proton.me; a=ed25519;
- pk=i7+pRzIcoe7nyAa7gS+ISDSXTIMydkvbEziZ7A9ZhlY=
-X-Endpoint-Received: by B4 Relay for moongomon@proton.me/moongomon with
- auth_id=1976
-X-Original-From: moongomon <moongomon@proton.me>
-Reply-To: moongomon@proton.me
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2] selftests/run_kselftest.sh: Report failures for
+ missing collections
+From: "Jori Koolstra (CIQ)" <jkoolstra@xs4all.nl>
+To: Taiqi Ding <yinshibai114@gmail.com>
+Cc: Shuah Khan <shuah@kernel.org>, Hangbin Liu <hangbin.liu@linux.dev>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, 
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ "Jori Koolstra (CIQ)" <jkoolstra@xs4all.nl>
+In-Reply-To: <179790647555.33736.13837188157915614869@gmail.com>
+References: <179790647555.33736.13837188157915614869@gmail.com>
+Date: Wed, 23 Dec 2026 12:40:02 +0100
+Message-Id: <179802600280.3646083.1912140611308737449.b4-review@b4>
+X-Mailer: b4 0.17-dev
 
-From: moongomon <moongomon@proton.me>
+> If cd fails, run_kselftest.sh skips run_many() for the collection.
+> None of its tests record a failure, so the runner can return success
+> without running a single test.
+> 
+> For example, run ./run_kselftest.sh -c size as an unprivileged user
+> in a readable installation owned by root. With mode 0755 on the size
+> directory, get_size passes. Change just that directory to 0700 and
+> repeat the command. Without removing any files, cd now fails but the
+> runner prints a plan of 1..1, reports no results and exits with status 0.
 
-The kernel only creates /proc/pressure/irq with IRQ time accounting.
-If that file is absent, delaytop counts an error and suggests enabling
-PSI even when CPU, memory and I/O pressure are all available.
+This feels really theoretical, the umask would normally be set so that
+the directory is readable for others, even if it was created as root.
+How did you run into this? Otherwise, no need to complicate the script
+for theoretical situations.
 
-Treat ENOENT for the optional IRQ file as normal. Show the IRQ row
-only after reading a valid full record in the current refresh. Keep
-reporting other open and parse failures.
+> 
+> Report a failure for each selected test, as runner.sh does for a
+> missing test file. Distinguish a missing directory from one that cannot
+> be entered and continue with the next collection. This keeps the KTAP
+> results in sync with the plan and honors --no-error-on-fail.
+> 
+> Tested with dash and bash, including dry runs, filters, mixed
+> collections and the installed kselftest_harness and size tests.
+> 
+> OpenAI Codex helped investigate this runner failure, implement the
+> fix, draft the changelog and verify the revision against review feedback.
 
-Tested in QEMU on Linux 6.12.117 with psi=1 and no IRQ file, and with
-psi=0. Simulated IRQ input also covered valid and malformed records,
-access errors and disappearance between refreshes.
+This is part of a cover letter, don't inline this into a commit message.
 
-OpenAI Codex helped identify and reproduce the issue, implement the
-fix, run the tests and draft this description.
+Thanks,
+Jori.
 
-Fixes: 0c10f9cd812f ("tools/delaytop: improve error handling for missing PSI support")
-Signed-off-by: moongomon <moongomon@proton.me>
----
- tools/accounting/delaytop.c | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
-
-diff --git a/tools/accounting/delaytop.c b/tools/accounting/delaytop.c
-index c3ef1e30..fac5743b 100644
---- a/tools/accounting/delaytop.c
-+++ b/tools/accounting/delaytop.c
-@@ -109,6 +109,7 @@ struct psi_stats {
- 	unsigned long long io_full_total;
- 	double irq_full_avg10, irq_full_avg60, irq_full_avg300;
- 	unsigned long long irq_full_total;
-+	bool have_irq;
- };
- 
- /* Task delay information structure */
-@@ -654,7 +655,7 @@ static int read_psi_stats(void)
- 		error_count++;
- 	}
- 
--	/* IRQ pressure (only full) */
-+	/* The IRQ pressure file requires CONFIG_IRQ_TIME_ACCOUNTING. */
- 	fp = fopen(PSI_IRQ_PATH, "r");
- 	if (fp) {
- 		while (fgets(line, sizeof(line), fp)) {
-@@ -665,11 +666,13 @@ static int read_psi_stats(void)
- 				if (ret != 4) {
- 					fprintf(stderr, "Failed to parse IRQ full PSI data\n");
- 					error_count++;
-+				} else {
-+					psi.have_irq = true;
- 				}
- 			}
- 		}
- 		fclose(fp);
--	} else {
-+	} else if (errno != ENOENT) {
- 		fprintf(stderr, "Warning: Failed to open %s\n", PSI_IRQ_PATH);
- 		error_count++;
- 	}
-@@ -1101,12 +1104,13 @@ static void display_results(int psi_ret)
- 			psi.io_some_avg60,
- 			psi.io_some_avg300,
- 			psi.io_some_total / 1000);
--		suc &= BOOL_FPRINT(out, PSI_LINE_FORMAT,
--			"IRQ full:",
--			psi.irq_full_avg10,
--			psi.irq_full_avg60,
--			psi.irq_full_avg300,
--			psi.irq_full_total / 1000);
-+		if (psi.have_irq)
-+			suc &= BOOL_FPRINT(out, PSI_LINE_FORMAT,
-+					   "IRQ full:",
-+					   psi.irq_full_avg10,
-+					   psi.irq_full_avg60,
-+					   psi.irq_full_avg300,
-+					   psi.irq_full_total / 1000);
- 	}
- 
- 	if (cfg.container_path) {
-
----
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
-change-id: 20261223-delaytop-irq-1053329e47f3
-
-Best regards,
---  
-moongomon <moongomon@proton.me>
-
-
+-- 
+Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
