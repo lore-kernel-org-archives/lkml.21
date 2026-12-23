@@ -1,39 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798009103;
-	b=m/nWWsoed8BFER9XmlwSMj+FpNna0sjv1Yf0oFUlh8Eud37OPYZnlK8LeAinc/OQKtYN
-	 K+Il09cOCUzLVBgXs+4WJO5eSbWmZmwojO7mESFhy3qy4vuYiNA/meHaMVNAyD+fpLVnN
-	 6YAbm/wsx+qh325yFXUG90fTi7JsLZZnyWr7EvRVY08yTUSMOOOLq8FTxqWPO989qPcBh
-	 dJuZxaAfKJykkdVcYp+3IPrI1E6gLlI01fP7EnnANas6to2A7XpM+EIwsqxK1HlCrqGvm
-	 qwjYnvAUhd2xr5cZz/QVqyZEe3x1pTrUzXUhZIbBGKhs/xy8iU1Ny0xNU0YduUr1oYw==
+	b=e8fC6HXYB+kUZAKfSrWWYzbz43vJV2b/QL1phh/RxoHmm419S716n7YL+YFadFEVsSI1
+	 s3uAFf9u79bjrNpVcy4syQFsf2kyOkVHZ1DHX/UiswQVi293L1eHOZGbro7hYSujIG+Hi
+	 3nDFHzjkBNIkBe9eJMwoO/ngvX2d2/0IxlY/x7hcVKVy3yKpex1Y/ClMyat2uX7EmXT84
+	 q+Fmw6FUH2Dhv1QB18E6OxezzlwggCtNoVXxf8Ku37j+RcIDL+Kw+y3YFdmwz8SyfyIXZ
+	 jjjpO3p9SwWRWOxi+Cxx5ZtyWcPC6B+Paz61Zuvp0zFLUhbbCkOGzYdu04vx1ELL7Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798009103;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qqsZa95cFRk6YoAdJbEIF0MUU6jfJYWl5gA530F3E7U=;
-	b=R4kojb7f+n+1iAtgROF0f4o8k9M5/giuQHv0FIBYUE6tgsxSymiU/PJ4adZWvE2efFBG
-	 AGgnHIZjpauWTgNyoLqMURAXmYZuwMDW/Qoz3VL+U5BQfjVrNk3fNY247uB6vDz2D5sKE
-	 c5JjCIw3etBJq49mgJZ2j/54sETP4GGJbpiZOsQkq3QF4hqsFNTjj3DLLd8kwgGq5BCl4
-	 KOvkIRCCa8/G3VU2LOCGxhmCGgvI5o/DSq8lpMhjMoPr13qOT1w+0wdMcO6ZSlo4e+0pi
-	 THzCcSphTWrrQ1dx8yz+x6vaGSmaPJqx8p3AajU4T6tGRG9WDwmLqyBujt+UtTadRLw==
+	bh=IyJUZLMNKdmav31uMkCnfpwbtK2x679DyPO7HIN1yj0=;
+	b=O80NmOSNTixlGh0Gj+OW2saRAKuucjDdNuMZk8d7EvYjs8IWRv+Xx3P5kNE7pRCuXxPW
+	 01QVMwYhybuZ1PiYfwKgu4ArRClcU9JbV+dm1kfImX3tNEosQudQ8SVIELYmpGXPT+HNm
+	 X0DovsUAmAFrhP3LLSEwUyW9eGsN4gi0ePA7i0QSDYDOiZFDYDvqbYR2V/Ao+TozkWS79
+	 DbUNUBTI3ofx3RxzN2P8raoBdRthEAUBNflJvOSZYimg5b7clV7232dlcDuNg7BEynSfz
+	 450YX2rfimEF5IyYWPXXZdpG4VgB9sdWv3O8ab0GkM8H1FkNAg2m1N+OpDAoHtYr+4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=open-hieco.net;
 	spf=pass smtp.mailfrom=open-hieco.net;
-	arc=none smtp.remote-ip=115.124.28.193
-Received: from out28-193.mail.aliyun.com (out28-193.mail.aliyun.com [115.124.28.193])
+	arc=none smtp.remote-ip=115.124.28.99
+Received: from out28-99.mail.aliyun.com (out28-99.mail.aliyun.com [115.124.28.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91DFD606A33B;
-	Wed, 23 Dec 2026 06:58:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91DFD606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48659606A33F;
+	Wed, 23 Dec 2026 06:58:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48659606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1748756|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0219156-0.000968455-0.977116;FP=2945197403885022851|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uP0K_1798009096;
-Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uP0K_1798009096 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436836|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0111283-0.000878232-0.987993;FP=9477095580964031755|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037028158;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uP1a_1798009097;
+Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uP1a_1798009097 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 14:58:17 +0800
+          Wed, 23 Dec 2026 14:58:19 +0800
 From: Lin Wang <wanglin@open-hieco.net>
 To: Borislav Petkov <bp@alien8.de>,
 	Yazen Ghannam <yazen.ghannam@amd.com>,
@@ -56,9 +56,9 @@ Cc: Pu Wen <puwen@hygon.cn>,
 	linux1394@lists.linux.dev,
 	linux-edac@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 05/11] firewire: ohci: Preserve the cycle-timer workaround on Hygon
-Date: Wed, 23 Dec 2026 14:57:54 +0800
-Message-ID: <20261223065800.470334-6-wanglin@open-hieco.net>
+Subject: [PATCH 06/11] x86/cpu/hygon: Report the previous reset reason
+Date: Wed, 23 Dec 2026 14:57:55 +0800
+Message-ID: <20261223065800.470334-7-wanglin@open-hieco.net>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223065800.470334-1-wanglin@open-hieco.net>
 References: <20261223065800.470334-1-wanglin@open-hieco.net>
@@ -73,58 +73,121 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Reading the cycle timer on VIA VT630x controllers behind ASMedia
-ASM1083/1085 bridges can cause unexpected reboots on some AMD
-Ryzen systems. The Zen flag extends this workaround to Hygon.
+From: Mouse Zhang <zhangzihao@hieco.com.cn>
 
-Keep the workaround on Hygon when it stops setting the Zen flag.
+Hygon and AMD report reset causes at PMx0C0, but the bits do not all
+have the same meaning. Bit 28 records HangReset on Hygon and has no
+entry in the AMD reason table.
 
+Both decoders clear latched status by writing back the value read.
+Select the Hygon decoder with X86_FEATURE_HYGON so it takes over when
+Hygon stops setting X86_FEATURE_ZEN.
+
+Report the raw register value even if no reason bit is set. Ignore
+an all-ones read and skip guests.
+
+Signed-off-by: Mouse Zhang <zhangzihao@hieco.com.cn>
 Signed-off-by: Lin Wang <wanglin@open-hieco.net>
 ---
- drivers/firewire/ohci.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ arch/x86/kernel/cpu/hygon.c | 70 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
 
-diff --git a/drivers/firewire/ohci.c b/drivers/firewire/ohci.c
-index 2b4452b3ac70..c6f1649797ea 100644
---- a/drivers/firewire/ohci.c
-+++ b/drivers/firewire/ohci.c
-@@ -311,12 +311,12 @@ static bool has_reboot_by_cycle_timer_read_quirk(const struct fw_ohci *ohci)
+diff --git a/arch/x86/kernel/cpu/hygon.c b/arch/x86/kernel/cpu/hygon.c
+index 71ead3a408f2..0e0ada26947f 100644
+--- a/arch/x86/kernel/cpu/hygon.c
++++ b/arch/x86/kernel/cpu/hygon.c
+@@ -6,7 +6,9 @@
+  *
+  * Author: Pu Wen <puwen@hygon.cn>
+  */
++#include <linux/bitops.h>
+ #include <linux/io.h>
++#include <linux/platform_data/x86/amd-fch.h>
  
- #define PCI_DEVICE_ID_ASMEDIA_ASM108X	0x1080
+ #include <asm/apic.h>
+ #include <asm/cpu.h>
+@@ -21,6 +23,8 @@
  
--static bool detect_vt630x_with_asm1083_on_amd_ryzen_machine(const struct pci_dev *pdev)
-+static bool detect_vt630x_with_asm1083_quirk(const struct pci_dev *pdev)
- {
- 	const struct pci_dev *pcie_to_pci_bridge;
+ #include "cpu.h"
  
--	// Detect any type of AMD Ryzen machine.
--	if (!cpu_feature_enabled(X86_FEATURE_ZEN))
-+	if (!cpu_feature_enabled(X86_FEATURE_ZEN) &&
-+	    !cpu_feature_enabled(X86_FEATURE_HYGON))
- 		return false;
++#define S5_RESET_STATUS_MASK	0x176f03ff
++
+ #ifdef CONFIG_NUMA
+ /*
+  * To workaround broken NUMA config.  Read the comment in
+@@ -291,6 +295,72 @@ static void cpu_detect_tlb_hygon(struct cpuinfo_x86 *c)
+ 	tlb_lli_4m = tlb_lli_2m >> 1;
+ }
  
- 	// Detect VIA VT6306/6307/6308.
-@@ -337,7 +337,10 @@ static bool detect_vt630x_with_asm1083_on_amd_ryzen_machine(const struct pci_dev
- 
- #else
- #define has_reboot_by_cycle_timer_read_quirk(ohci) false
--#define detect_vt630x_with_asm1083_on_amd_ryzen_machine(pdev)	false
-+static inline bool detect_vt630x_with_asm1083_quirk(const struct pci_dev *pdev)
++static const char * const s5_reset_reason_txt[] __initconst = {
++	[0]	= "ThermalTrip event occurred",
++	[1]	= "power button was pressed for 4 seconds",
++	[2]	= "shutdown event occurred",
++	[3]	= "ThermalTripFromTemp event occurred",
++	[4]	= "remote ASF power off command was received",
++	[5]	= "ShutDownFan0 event occurred",
++	[6]	= "ShutDownFan1 event occurred",
++	[7]	= "ShutDownFan2 event occurred",
++	[8]	= "ShutDownFan3 event occurred",
++	[9]	= "internal ThermalTrip event occurred",
++	[16]	= "user reset event occurred",
++	[17]	= "software issued PCI reset",
++	[18]	= "INIT event from reset control register 0xCF9",
++	[19]	= "PCI reset from reset control register 0xCF9",
++	[21]	= "ACPI power state transition occurred",
++	[22]	= "keyboard reset pin KB_RST_L was tripped",
++	[24]	= "system failed to boot before failed boot timer expired",
++	[25]	= "hardware watchdog timer expired",
++	[26]	= "remote ASF reset command was received",
++	[28]	= "HangReset event occurred",
++};
++
++static int __init print_s5_reset_status(void)
 +{
-+	return false;
++	void __iomem *addr;
++	u32 value, status;
++	int i;
++
++	if (!cpu_feature_enabled(X86_FEATURE_HYGON) ||
++	    cpu_feature_enabled(X86_FEATURE_HYPERVISOR))
++		return 0;
++
++	addr = ioremap(FCH_PM_BASE + FCH_PM_S5_RESET_STATUS, sizeof(value));
++	if (!addr)
++		return 0;
++
++	value = ioread32(addr);
++	if (value == U32_MAX) {
++		iounmap(addr);
++		return 0;
++	}
++
++	/* Write back the value read to clear the latched status bits. */
++	iowrite32(value, addr);
++	iounmap(addr);
++
++	pr_info("x86/hygon: PMx0C0 [S5/Reset Status] (S5ResetStat): 0x%08x\n",
++		value);
++
++	status = value & S5_RESET_STATUS_MASK;
++	if (!status)
++		return 0;
++
++	for (i = 0; i < ARRAY_SIZE(s5_reset_reason_txt); i++) {
++		if (!(status & BIT(i)) || !s5_reset_reason_txt[i])
++			continue;
++
++		pr_info("x86/hygon: Previous system reset reason [0x%08x]: %s\n",
++			value, s5_reset_reason_txt[i]);
++	}
++
++	return 0;
 +}
- #endif
- 
- /* In case of multiple matches in ohci_quirks[], only the first one is used. */
-@@ -3752,7 +3755,7 @@ static int pci_probe(struct pci_dev *dev,
- 	if (param_quirks)
- 		ohci->quirks = param_quirks;
- 
--	if (detect_vt630x_with_asm1083_on_amd_ryzen_machine(dev))
-+	if (detect_vt630x_with_asm1083_quirk(dev))
- 		ohci->quirks |= QUIRK_REBOOT_BY_CYCLE_TIMER_READ;
- 
- 	/*
++late_initcall(print_s5_reset_status);
++
+ static const struct cpu_dev hygon_cpu_dev = {
+ 	.c_vendor	= "Hygon",
+ 	.c_ident	= { "HygonGenuine" },
 -- 
 2.43.0
 
