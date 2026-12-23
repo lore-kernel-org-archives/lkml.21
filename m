@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798007578;
-	b=2cPTfjJLFTBHQngjw6e6GPSmbf+jVExfTy1i/WtV7X7FiNbb2R3gL0Xe8FuIB7OWiWbK
-	 bmJyVu3gCHHZ/yco0SK2C9qMG7F8SKj8hm/4xNKNRI2JqNBzPYg7yciSesHtzNuwqOS4p
-	 oMmjLvI4kmp5pydeVSODk814wwU0ZYDDVjalPbmrChcSQ/ye5fRT12+YbIbRrAJwSq1Vf
-	 Rz6b2AsOoxDXIuuajYn5rK0f4iBFcn7qbZl36nAkOsDxeY7UGiCnd5d15BnxU9r94eNF+
-	 vwMxMozZ8fJ6Y6wDeXn6YAh1W1B/S0jNkxX2IW1HCQVu3b7IZnPDKo3ii9GrS+Sh4Rw==
+	t=1798007585;
+	b=KqdAYfklEB7PEf1Sy9yRILOzvXZJdxD8D5kgNtsb+4aVHcuIGlSkPh+p7gyoxEzp3gRO
+	 RhOqcn0bNYDXjevY3aDSLyQvVX3BBrkMsM8IMYN7RWIwhm2tWZjLi9kSRna3BzHaRwy2W
+	 pH6huwYxbkHchQQoyRYy5sjv0h9+4AVw51f8O5RI4xZN8uIfs/E4VcVoS/BJpxBFlJDQ7
+	 sxjKvs8/jBY4hJ5OO74B4zSUBDzjKEUlqF4snxgXB2IzvD36eI7EUKkyMSKHddTY7UUUX
+	 UvlahrOu1LP0N8mbzlntgpesbjkxwc+xPZQPVrZA0CG7qObgevDnmsgHgCMHk+Uh2NA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798007578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007585;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=h39F+vsT4jANbRX2NoqAB3eH/tuPtQg8GOLyR+fO75w=;
-	b=drmRAaktOF/SOb59x6KWCvFpwsV+srectEdD0Hy8VVtru90G4QfOuczuloelUxOOEKhy
-	 +77yVPEfztHgcsdsfkV/sfR412ZA5vchxkG1pSM8DXGZaqDkOSPI71o2INRIfP+9HAPi3
-	 p73HRUdR/gTdh7GNX57gBxVAT/OKfjTU0NI27grrQFLOf4CWgtSayE6o3wln/eF2F9KP5
-	 JgzqrjGfs0kx74DcENeMvSs36E1G7j1Cw+YPW0PcB1y6amp/AD4FzEU1doiDXit748loE
-	 erPqZNiK4NmtGfnWUWGnY9KOVPAXkFjmZ7GO5+CZmweCN372u0VrvoYEotJcWfdymRQ==
+	bh=0tgaV25hN80J3WhfRikTVGHFECwQRivZMQIrUHbNibA=;
+	b=dIERY2K4ockbgd3FbwDgCai0NE0dMSe43Zb/FTZ0bFNOgOJUfeVnCxSbh/zKoX7HeK2S
+	 2lTJrGY2K7sHKK2Gg3b5SxxMzkwYfj5+I6Cz6VmPZjTPmayYIMaEaMmoqEkPIm2zhJ6nK
+	 JnIFDXjioIFPgYw/nxdPl+q8a/kD4w3AKE3bH9lXA1tDNur1E2a7Ad9quRxVSVyfWdVKF
+	 IovGKS3U+t48GZvUpjBEp9egnjdDGizTRJtpr6jfN4zyQV+3cCbfJLdMODbtpi3bnviaS
+	 +csAupG1lZzT0tjfOjvfUcclxkyZ3AVG2TwVzOUMa4akE3NY9YxRC2NA40eYi7ImtFw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c47xF6+9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dpveu6As;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C57606A31A;
-	Wed, 23 Dec 2026 06:32:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E27606A336
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:33:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c47xF6+9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dpveu6As
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798007577;
-	b=bijjB7D96291vlrTaQNvsjyWr3pAbpDma8+EUy9+PYFoKD03bj0yQEuuQgqeJnvtO9da
-	 f1DDr9zeTowCZL8kfU6VO1fzjpv6czPv/7cii7DqD+Ho+uWE5LyUOOVVVEp0c8ki5s37r
-	 UZHDuf5BoEDl8VgnHpXFOkIjcVqZV68xh/1WJYmWQXp2Hvna4j5OmNQRLpKRuVeruinM6
-	 HEaDT4mhAm57XnTD82lNRGRXS3XY+fq4ekre2KPGwa/fIf2EqHkSyO8k2fwcfGT3ro6x+
-	 H13jAyEt0DCew44lfsD3tzlMZJughstyGTgBTgkRwVUDpp2IHhTTEbiKbapDdaLUD7A==
+	t=1798007585;
+	b=qX/SBlb2ysq91kS26mBfy2UDrA/y8kG+wKDdIUH3Kb9iatYHN+sPQjf8du+VQoZ/s8eB
+	 TM4rdvaU+NuA7I7MUXV10Py59JM0wVq+cBxujR5w9xgYvz+Co/ApQi0IzV7+Zk9FZWdS9
+	 sDE/ylzrrw3tDCjGt6UkBAllhFTMWwyH0ACM4oVkjO6pRWddHnz28KkBC6h5OS8KIlFw0
+	 qwFQe89hsuRijhvAPzutqdrcHO8CbcaqeuBaI57N9KcfMSnPdrZnbusdBK+PnmY0smj8S
+	 4pw8UbCeWTwiROvth0hLrBcDK6Oi/uhyLTbu9L/nKFEQX5CXa8OHD5xIUjJEfTso5ew==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798007577;
+	c=relaxed/relaxed; t=1798007585;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=h39F+vsT4jANbRX2NoqAB3eH/tuPtQg8GOLyR+fO75w=;
-	b=j4S0rD63P2TzFxjcsM8rlPQzq8pUc9Zly31f3BXYBVMG8BkgDf/or5eSca28A86vz6kj
-	 t9X7DJ1ZWY0XFHd4rnVpr/rzeZY9rDnkkgZwqughqGO7KlCRODrYppS3yDr/3cibOq/7g
-	 IrAoO+0fzyIDF/9vB17VDj4x9UyFeIV7bYfRgvA4nu4oQ0HHsst8VgfF1KS745nbHPf9f
-	 XW/pQK+t2+Y/jIlpRDNGkesm9zewKr6Ij6e53VrFrzsbwhoBWkUgmJ4zjYakvzUOEEz2k
-	 OINVTAF+qaWQiPjBvjQjaJ/XrB+vYpznYUkcpbWU6Nkuely2siJk12aHIFlCJ4Rm3HA==
+	bh=0tgaV25hN80J3WhfRikTVGHFECwQRivZMQIrUHbNibA=;
+	b=tdwjiGrEs49ImH39LzDL3HtJJRri06gwXxA+m2i2hd7DGgUVgUQ1Tacd6Lks3kPl5lLj
+	 A3EXOfRrMSzg1fuwcZlKrV/dDY4L9xHZnasyxmHC7lH5wcOcmXs/Why3uA6fN8wverOaf
+	 4jJB1/4wZyeAGwdZAcsgVGNOk1KqyeCLCtt5AauoHalm/RnzelBE7RNoIfQ3IRly7dhXa
+	 TMjwnuy0MCn419fMGjksHtyPfnqqsQGkxMUFj3LThqCloqB9JR9c8s4zUvo2NikOmONdg
+	 80WyemEV+fnucM8lNN1ehBA1sOfZ8M3rMLaNXGetISdED84ZfzThOWotyM7jEajGZzA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 322171F000D9;
-	Wed, 23 Dec 2026 06:32:57 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D2ED31F000DC;
+	Wed, 23 Dec 2026 06:33:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798007577;
-	bh=h39F+vsT4jANbRX2NoqAB3eH/tuPtQg8GOLyR+fO75w=;
+	s=k20260515; t=1798007585;
+	bh=0tgaV25hN80J3WhfRikTVGHFECwQRivZMQIrUHbNibA=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=c47xF6+9yhjhQlLHbIOFclH5aRv2ASLjWhCQ0qmqOLpNz1KLgJm7z/Q3Lx7jdLi/o
-	 rVxSfNczl1pkVwAUPdvCXm+MfgD6MlnvA42cdlv/aKJ3V4BWDu+RlLmAHfK9QI1T/J
-	 UBcWBMgSb6+AGds9DnwxnlpfHzRVSbjCu6i4x2/4ARaO4/atzDcKXgxMyTTAb4ifoM
-	 pwctiVBfNbvnd5xSh9CejJ+asWb+4NElG23HCFiu1l/xuW524cWx7dmEK299uAEYSY
-	 nS5gZ6g5RPPlfgqbpkvEeWtB4NNzQH/bJts/t+zQwxSTLFgI8FNvOSt/A0Akzc9FLp
-	 1j6q+Q+tR5J7w==
+	b=dpveu6AsHTCibr82xxkSFwBCzbZn4CjRUomziaovVZ9VHwnj/X9Tnx6rwaF67ujs0
+	 qU2zqnTe7tBtNrVe9g1Pq9n2oo+ruw84AButsvbMbU/JzG06jQnkTqF4DZHl9Nn6dB
+	 CM0Rpqo1Lcy8fHBOFI9/tdKjqUTYhbAileNt4Uh0APL8YgHtGq7Tj3c6o3JVyJCRay
+	 duuKFbSfKtLah9OKbULO6Q/UMlLhCFwuIAB7CF+XL45c/FYc/TqHPBOL8gixuTczb2
+	 lGPY42FqUA2EMrk5wL1LZKdBZ/ZgW0NhEAKisX67YeAhTIUxMHPhMjpm8GQM67EboE
+	 yfLYUdQwcHsCw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 82E2356E20;
-	Wed, 23 Dec 2026 06:32:56 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 62F7156E09;
+	Wed, 23 Dec 2026 06:33:04 +0000 (UTC)
 From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Wed, 23 Dec 2026 00:32:57 -0600
-Subject: [PATCH] perf regs: Skip x86 SDT register names that fill new_reg[]
+Date: Wed, 23 Dec 2026 00:33:05 -0600
+Subject: [PATCH] nvmet: initialize the buffer in nvmet_ctrl_state_write()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,27 +83,22 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-kbug-l2415-v1-1-44eb93b3345c@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIABhrK2sC/yXMQQ5AMBBA0avIrDXRoRKuIhZtDQZBWkQi7q5Yv
- sX/F3hyTB7K6AJHB3te5gAZR2B7PXckuAkGTDCXiKkYzd6JCTOphExzZVutDOkCQrA6avn8ZlX
- 92+9mILu9B7jvB3q3PeduAAAA
-X-Change-ID: 20261223-kbug-l2415-1365cfa5bea9
-To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, linux-perf-users@vger.kernel.org, 
+Message-Id: <20261223-kbug-l3715-v1-1-4bc7141fa329@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIACBrK2sC/yXMQQ5AMBBA0avIrDXRURWuIhbUYBCkRSTi7orlW
+ /x/gSPL5CAPLrB0sONl9pBhAKav5o4EN96AEWqJGIux3jsxxalMhMmaNEGdoaoU+GC11PL5zYr
+ yt9vrgcz2HuC+HyvgH4puAAAA
+X-Change-ID: 20261223-kbug-l3715-c9d7526924a4
+To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
+ Chaitanya Kulkarni <kch@nvidia.com>
+Cc: Hannes Reinecke <hare@kernel.org>, Daniel Wagner <dwagner@suse.de>, 
+ Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798007576; l=1800;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798007584; l=1410;
  i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=rmj2HMt4SGDQZfNnoPU+I0whZvf3ii9KxlM/elZAEt8=;
- b=SH5arU9E16jOK/PJE1gDhimeZaevkBF5ZWLzAG0FmwLcjLn7tuZv0FNYl7AqBPASzwCaEEN0S
- WnbGvry+NUWCf72DcCNuNZQkJwCcdpU8+pEAPV4fKD9GP1+D45JIsP6
+ bh=5emrQMTpTMt2DQ2JUNUkTUjO0rvB2APf0M4Ugz143eg=;
+ b=zG/tNdIVHyH4iCx+KU+L6cw5635p+XNTvffxEyaV7AIwBH9rIxWTVvPXrzg9SjoxY9mysrppP
+ QbN29coXddnBbVR/WuhyjfcxgL+69gVGdUyorh2+nPjoR1nIzG7zXrM
 X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
  pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
 X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
@@ -114,45 +109,44 @@ Content-Transfer-Encoding: 7bit
 
 From: Weidong Wang <weidongw@illinois.edu>
 
-__perf_sdt_arg_parse_op_x86() only skips register names longer than
-SDT_REG_NAME_SIZE, so a 6-character name such as %xmm10 fills
-new_reg[] without a terminating NUL and strlen(new_reg) reads past
-the array. Skip names of SDT_REG_NAME_SIZE characters as well.
+nvmet_ctrl_state_write() copies count bytes into an on-stack buffer
+and then compares 5 bytes against "fatal", so a write shorter than
+5 bytes compares uninitialized stack contents. Zero-initialize the
+buffer.
 
 Found by a static analysis tool.
 
-Fixes: d451a205da29 ("perf/sdt/x86: Move OP parser to tools/perf/arch/x86/")
+Fixes: 649fd41420a8 ("nvmet: add debugfs support")
 Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 ---
 The fix and the changelog were drafted with AI assistance (Claude Code,
 with a second review by OpenAI Codex), then reviewed by the submitter.
 
 Testing:
-- Compile-tested: util/perf-regs-arch/perf_regs_x86.o (make -C tools/perf).
-- The parser built stand-alone with -fsanitize=address reports a stack
-  over-read for "%xmm10" before the change and skips it after.
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/nvme/target/debugfs.o; no new warnings.
 - checkpatch.pl --strict: no errors or warnings.
 ---
- tools/perf/util/perf-regs-arch/perf_regs_x86.c | 2 +-
+ drivers/nvme/target/debugfs.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/perf/util/perf-regs-arch/perf_regs_x86.c b/tools/perf/util/perf-regs-arch/perf_regs_x86.c
-index ef68db9d03d9..31d721e4642c 100644
---- a/tools/perf/util/perf-regs-arch/perf_regs_x86.c
-+++ b/tools/perf/util/perf-regs-arch/perf_regs_x86.c
-@@ -185,7 +185,7 @@ int __perf_sdt_arg_parse_op_x86(char *old_op, char **new_op)
- 	 */
- 	if (strchr(old_op, ',') || strchr(old_op, '$') ||
- 	    regexec(&sdt_op_regex, old_op, 6, rm, 0)   ||
--	    rm[4].rm_eo - rm[4].rm_so > SDT_REG_NAME_SIZE) {
-+	    rm[4].rm_eo - rm[4].rm_so >= SDT_REG_NAME_SIZE) {
- 		pr_debug4("Skipping unsupported SDT argument: %s\n", old_op);
- 		return SDT_ARG_SKIP;
- 	}
+diff --git a/drivers/nvme/target/debugfs.c b/drivers/nvme/target/debugfs.c
+index e85fe1d4c9f8..87d8fadb7bd6 100644
+--- a/drivers/nvme/target/debugfs.c
++++ b/drivers/nvme/target/debugfs.c
+@@ -101,7 +101,7 @@ static ssize_t nvmet_ctrl_state_write(struct file *file, const char __user *buf,
+ {
+ 	struct seq_file *m = file->private_data;
+ 	struct nvmet_ctrl *ctrl = m->private;
+-	char reset[16];
++	char reset[16] = {};
+ 
+ 	if (count >= sizeof(reset))
+ 		return -EINVAL;
 
 ---
-base-commit: 58208ad9ac223d528fb595e3136d9ad65a128569
-change-id: 20261223-kbug-l2415-1365cfa5bea9
+base-commit: aa83af9da4f65d3b75e0c7c1012d1423918c45ce
+change-id: 20261223-kbug-l3715-c9d7526924a4
 
 Best regards,
 --  
