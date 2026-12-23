@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798014637;
-	b=jdGPP6qsecddO+Y9FZZ34h7nSq7MVfQPDDGA6Ghv5LAs46pA0dzFAKvWat0LosPOvAnp
-	 nEcHW1Z0BiQrAXqKtEW4Qh+slmSlBrakNOG5bLfAnSaPJ2S7RPft4KL9R4BwTMelM9YUs
-	 8oGsbOokcQvS+NjQQQHuBKSqDuja2vw6xIkJ7gf6CyS2qgTqyEvUBxZta7VYPwsvsGvsb
-	 gyjyDpHMbYGKf6kMzl9axzFzWpIFWA3oy3XY7Vk7LK1A13JmLgS63t8Yhy50Z+vM8mLTF
-	 X/9CVup91jraRMj8TJ1AKjwC/U28rQCWlMPYi+KoDiT2BuHribB6OkqcxxCoVSd53xQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014637;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=w520e0WCX42LHo41cMZ5DTBGhzAdWEAfhgdHL07zLtE=;
-	b=vbcN3l/XQESxV4w2EuxTlygf6+kRPNBgsMYUYKdX9LLRkxzzeojSrueN6uFDVFF3GBI6
-	 1kiG69Eo8cTKsKfMFCSmSbVHZOcuy7DvfhuvzFWETMPw6RlVQk81xICgpi/iAkS90CPWS
-	 K51mLx9mxNeeRSsDii6RVW0mSZde8fCRZrZkRwnuCmOZiobj9aRohzKCyZp9SLuMWuBe1
-	 g0+dCwQiJxgQRb71uAiv36LBoVikExSWdP7CLgUIfJS7OmBi6dJUBt2wrVAjpGeZ02TXn
-	 O73/WiI70Xpb+lSWx05DbFkZTofnDiltOKVW8PbA2OEZKiQfpdHOCARInNugFOgTLdg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Skgu8wX4;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798014712;
+	b=IvJuY39geaHbXuQF0JrpdES37Zwx/o32hHrbfZMKSLqGOgfGx3bh+kIYjkFdZz0f/kql
+	 w2DU1eqYMC11j3KfRiJVsycVjcrW5Dj/SZULeONCUCz3b8u8ShoX4j7Y+U2N4xzNI/SEv
+	 ZeyJjv5iOspbAqGFktwyfgLOLZIRhJ0NKYzorJ1f68GDTDKWHRX+ssmz5rNhxzwjIaPx5
+	 3y7LwXONyyGBwROAtXJI4OS8lt+CIqREhecvf5yWtSxMhdh1OuC+agkhuEtmPO0QhLLEt
+	 xVWM8nB5A8g5Km09A8Xaw366B/0oQKdG8bBtdo3hWBwTDPtKFuQ8wHXTfiSo+JVnFkg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014712;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=i7YZLyZ3cCGql0hcilaRs0EnB/AzST0aQYugvQGeGnM=;
+	b=4HuG2ht/WOYfW0TolBk7TWCaEDu2x6m3oB3tcxU79NiNO3xriXsY6/TInE6YN/jc2v94
+	 akAt8dAWVQOogppbkI1nTY+UIn2tgL9TakTWAl7YM0TdY3g+Cf1LqOiCroo8/iDKndNyN
+	 oDGDzOPbKbI7el4F3UwKhFzV0QQWmCAMFh9iMDTSXOudEzzrtB11cIu3fYRrHSQ35V+jV
+	 uhnAue9iADDxaGYTPQkdYKhiNucRyzSdSDOf4FMbiMeLlpw42jWedtBnFkIx/VqA4Rt2j
+	 rm8h3j/TpsO0w3TNtmZnxZzGjuH0GmrJk92d5jUYklDMpuPHUCfpRkv3C6zIRs/Zu4Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6lmm3EA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B889D606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:31:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6lmm3EA
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798014712;
+	b=BUrl4OihoWpdAI0axRAvK09HqQAaZaytRiMbGjXP57MFvOVfOthU3uoRtWsM53CrehYP
+	 sJwNAGSKuSU7a8zwWn0YNsiK7SUza4tpLS7trAQcCCW664aTVIAkXbFRUoWrV+Lvkhmp7
+	 0XQwvsejNgBKSfMcDxX3H9ZFkjWNx8lUnj9EmqnMnQ/NG08FU2NHSvWEV+T/TFJZ95lA6
+	 1QGXVUlDiV5KO0TiGRTbBOutB0F6KU65xHB+vbAmHz1Bi9EpJDBTCMixDSVQ1JVDmC9oh
+	 Wo5SD2C2ShRhIJnLGbmNLdhx4WK2yv5CKP4KzZ0e7ZxF5tD4/ZeSLq/br6G9B++Ioug==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798014712;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=i7YZLyZ3cCGql0hcilaRs0EnB/AzST0aQYugvQGeGnM=;
+	b=sKZVSAduMwWRoTOswhA7wUcewxHYDFnN+zrPY5HQ3/H+e3Rr0GKOtkaaSQAx/R+l0vMZ
+	 Zv83uCPJbnPmN0DwgV5re4dorEeZx96Yk89Zy5KKSmdS35sImV4f0GBYPF0NeV+BxawK1
+	 S98TD+BOHE28xJfbZkAyVijCrWha6kFZZQl3Lk1mCz7Q6lFl7lWiw4Ib3WpkTHAJkAtjM
+	 mL7cb5fhy/0Sfz4pfNKKhLTG9Tp+qTUy+RsrIPpbPvzVcztE30fsgHOXJ/jD/XpPAHxb4
+	 2xX4z8enKV1QwFvVYLNBDj2tbNsJXnKWP6hONOirI0NXMZZiRRAdb6gS2DLxaA4LIjg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3ECF606A334
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:30:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3ECF606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Skgu8wX4
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c59f95a796eso105441566b.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:30:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798014635; x=1798619435; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=w520e0WCX42LHo41cMZ5DTBGhzAdWEAfhgdHL07zLtE=;
-        b=Skgu8wX4QdGA3J38LQmeLfEuk9GdqMKtfWuL9MbuGyLv3tAtcPtDAjCXWHAn2wISVz
-         lC+Z8D/lXM2ce7ZSKjkeItsFijYvUPohEKEBGNYDdKXAiAQW/fJ+bfDdiggsBW8eltTL
-         lm2Eld7p19PrlPTARXJW9kXgfWRSh7FONYPyc/bLkXaJ5Rtenrez8drRCAX6JEyiQUMO
-         t+2ZLCNnn7guumn4pdrQiI68wVH57FLg/j5npAanJHwZh3B/JSTzrDP4WMM77TtyRhjT
-         WfJd47nACVg9FIBi9m4M1O4uw3EvCIMgQbKUjzA1nxc1MLNsF3X1mFpRF7IquAxi5UIt
-         BnTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798014635; x=1798619435;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=w520e0WCX42LHo41cMZ5DTBGhzAdWEAfhgdHL07zLtE=;
-        b=oIBXD3x9tk32jod3ocAZUFQ5fhUaZI9B8CcrbMzt4/DppGQrTey2t6VwegyHe0Xuqi
-         H6d8uk6SgbhItLgXNbZvUKeELOQ/ROiF5IJxRGVRrfP+slvi6yhWnzIL2F6ox6SslVxh
-         VDmIjlkhO9ULBZtuol6VMLl7QpLZK1O/vE51edp0Rqc1aHzxKTKplgxbCpEBHr6zhLts
-         0jrsXG8UWnPokRk2icIKJhbUyg/kPcyJnt+OA6/siDOpUyfR55xZvQj4Q74nW5Y/q6Iw
-         RL+HEKU8EPSXmKmVKV7lRd+g6om0IUI11VobO8urKqC6nlTZJSaJIhsd139Stk+WIc1D
-         dFaA==
-X-Forwarded-Encrypted: i=1; AL+hErEMAmxJ3xABw1Af2oAVg6r77kgZXgJ9zDbO6UJccnLvK9XXK79Qqv64mOsvxyGn1bfVE2CnemuBIweudoM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEi7/2U3DqgfKbVyT8vaVd7/ec6bS5LMWw4E+pnRCYfPFIbdKYC
-	iSV3I4Hf7U2Tbu0m7FA13HTxpHeUKvyVsKRBP9KBbeMpXpXI9y89SUWKGFlzyXTNfQ==
-X-Gm-Gg: AZFdTZcAhq8m36dG0IGkI3vM5Ep7vD0uJg92xP3Hdc6hhGigQFezAWMLgrnUHR2nMJW
-	xJTiTrj9tCi7Bd4wP1RRtT9kSde0b4TwnGwMG3KdGNYvkQoeQhOVXhndu3wygPWIU2mSKS9wTmf
-	VNNHWMNf1upn3ZYZ2RuaKMpg/Tu5+dLSUNA/F7KxUVHwljTR6dfvS7jEvzkj+cw8cKelZ8VJVzZ
-	pt2Y/6mZzedtmXJuC8o9OCstDVBY6N44wF6Kg2QvO+R42FWozWaagFcP8kPIs/Rh3MpcDqE04O4
-	fXbhK/fHvEJU4O0Y4K60MYy4uq4v8odHq7MWpLew9bwuBOzTYSgqZY0AGF0rnzIHBp8at0BAK38
-	VR4R+ppc4MjSuE8bOmx9rYviq3ZjukMK2bxU6LXqXj0gF/zvTb3lqdKDQy+7vHi54z+S3FYfnDQ
-	6z10lankUmTOCb5GfyOU99QXCo+UmFfhh0VcWWR4T3GfcbJHWrQNNsxQraBs6YRV0R5JvjE+7Yl
-	1MssC+ECB+A8MU5bEQa/MN+Q2oGiAokPvnjNCejaHZfCQq6DWmjJ/UKeeFKhwAuECoC3VvavMde
-	C/p/5OwR3rk5gH5sMjV205k2ahcU6gPkwSIG4UBoBNy/9oq6M/+kucaf7SAqryNcplyDVXvCG0j
-	fmqinc3NDTP1TbIdJxiTojQs/zyvuBJWQ6R5EjZverCUFj31Ub7AfsiJJ5oMXAcQubDz+ipNYTo
-	0pIA2GhF6jzFtnZBklqD3CbojBARduByH2ZmtCIq40YBEnzdU9dk0O0R3nrghZldb29UZN4d4on
-	FBom5L19EzvYNlPHxbo22dUEZVelDxWdEjehnTdLYz3wKCvwVXGpl2m0HiVfrUbDRyyiaRhVGki
-	He4oU8WA6qup8SCgX/bo7Ct6KMDMESJmTg==
-X-Received: by 2002:a17:907:e8f:b0:c59:b602:7c94 with SMTP id a640c23a62f3a-c59ea81622dmr322161266b.22.1798014634982;
-        Wed, 23 Dec 2026 00:30:34 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6376f3sm311144766b.64.2026.12.23.00.30.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 00:30:34 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Tamizh Chelvam Raja <tamizh.raja@oss.qualcomm.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Janusz Dziedzic <janusz.dziedzic@gmail.com>
-Subject: [PATCH wireless-next 0/2] wifi: cfg80211: fix the per-TID rate and a background CAC race
-Date: Wed, 23 Dec 2026 09:30:31 +0100
-Message-ID: <cover.1798014513.git.julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id C0DEC1F000DA;
+	Wed, 23 Dec 2026 08:31:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798014712;
+	bh=i7YZLyZ3cCGql0hcilaRs0EnB/AzST0aQYugvQGeGnM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=U6lmm3EAE7oPfhXK2hH2UdN7Jgrs3mgxT/Sf+Prr+9nefS7UbVMSvxucszp89HAhN
+	 gMC0knR8iwtOmmetZe1F07de565dl4i8h0iWxmBlpAt4FqPh98kUZzAeaBaFcyfs0Q
+	 juLUTc7nrbktgY/Ka+2nxsaYQYqBvjZmJgK8NaUeIBYWk2IurDfI1YNBsdE9KWhU0H
+	 rP9adEEYqElcS3fAbcotWsSq6fHUYRwlpCMoRlFdP5HUA/hyyuC/5lupDdze8ouWej
+	 uBkD3DrlxSRYA7lNwOyPgLmyvu1aVYZERdqb75xrhgeNtyQ9STbI2v+T8ujkqQRRnH
+	 6Ty1BAt2cnBoQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 570DB56E86;
+	Wed, 23 Dec 2026 08:31:51 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Wed, 23 Dec 2026 02:31:51 -0600
+Subject: [PATCH v2] ipmi: ipmb: Stop the transmit thread before clearing
+ client and slave
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,33 +83,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-kbug-l2310-v2-1-369c9585d216@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAPeGK2sC/22NQQ6CMBBFr0JmbU07GBBX3sOwsO0URgmYljYaw
+ t0tuHX5kvffXyCQZwpwKRbwlDjwNGbAQwGmv48dCbaZASVWChHFU8dODFgqKWpjTo08U+kqCXn
+ w8uT4vcdu7Y9D1A8y81bYjJ7DPPnP/pbU5v0NJyWUcLqplbNG1+SuPAw8ThyOZCO067p+AQS/p
+ lW5AAAA
+X-Change-ID: 20261222-kbug-l2310-7cc4908e3f60
+To: Corey Minyard <corey@minyard.net>
+Cc: Andrew Manley <andrew.manley@sealingtech.com>, 
+ openipmi-developer@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
+ Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798014711; l=1855;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=XCbjJ8Az+abqNJYk89MFelJQ8bVJO2Hd/cPQ4blb5hs=;
+ b=scqyJPpU99pdr3QX3gL3CBWqKKTGbN4ShyE4vcxZm7o4Gze8kHQ9tJZmOYzm9VhHZfhSlUI/o
+ XCEDC2YlD1rA9oTeG1LRYg464Yk/BS/qBxY11yrHVhF0zlWQ+a2etGh
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-A fixed rate for one TID never reached a driver, because nl80211 refuses
-the attribute. I saw it while adding per-TID configuration to ath11k:
+From: Weidong Wang <weidongw@illinois.edu>
 
-  # iw dev wlan0 set tidconf peer <mac> tids 0x60 bitrates fixed vht-mcs-5 1:1
-  kernel reports: NLA_F_NESTED not expected
+ipmi_ipmb_cleanup() clears iidev->client before stopping the thread, so
+a thread waiting for a response retries and oopses in i2c_transfer().
+Stop the thread once the slave is unregistered, before the slave device
+is released and the pointers are cleared.
 
-With the first patch the same attribute gets to ath11k.
+Found by a static analysis tool.
 
-The second patch is from reading the code while adding background radar
-detection to ath11k. A background CAC of channel 100 still completes with
-it on IPQ8074.
+Fixes: 63c4eb347164 ("ipmi:ipmb: Add initial support for IPMI over IPMB")
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+---
+Changes in v2:
+- Stop the thread after i2c_slave_unregister() (Corey Minyard), before
+  i2c_unregister_device(), since the thread reads iidev->slave->addr.
+- v1: https://lore.kernel.org/all/20261222-kbug-l2310-v1-1-fb971fdcb7ef@illinois.edu/
 
-I used Claude (Anthropic) to help write these patches.
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-Julius Bairaktaris (2):
-  wifi: nl80211: fix the policy of the per-TID TX rate
-  wifi: cfg80211: do not complete a background CAC after radar
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/char/ipmi/ipmi_ipmb.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/char/ipmi/ipmi_ipmb.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- net/wireless/core.h    |  2 ++
- net/wireless/mlme.c    | 12 +++++++++++-
- net/wireless/nl80211.c |  3 +--
- 3 files changed, 14 insertions(+), 3 deletions(-)
+diff --git a/drivers/char/ipmi/ipmi_ipmb.c b/drivers/char/ipmi/ipmi_ipmb.c
+index 0396e024c1b0..fdbc4a33eb6b 100644
+--- a/drivers/char/ipmi/ipmi_ipmb.c
++++ b/drivers/char/ipmi/ipmi_ipmb.c
+@@ -445,12 +445,12 @@ static void ipmi_ipmb_cleanup(struct ipmi_ipmb_dev *iidev)
+ {
+ 	if (iidev->slave) {
+ 		i2c_slave_unregister(iidev->slave);
++		ipmi_ipmb_stop_thread(iidev);
+ 		if (iidev->slave != iidev->client)
+ 			i2c_unregister_device(iidev->slave);
+ 	}
+ 	iidev->slave = NULL;
+ 	iidev->client = NULL;
+-	ipmi_ipmb_stop_thread(iidev);
+ }
+ 
+ static void ipmi_ipmb_remove(struct i2c_client *client)
 
+---
+base-commit: fa24f871aa15441dc509b2642318b82d7f5bbf0d
+change-id: 20261222-kbug-l2310-7cc4908e3f60
 
-base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
--- 
-2.53.0
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
+
 
