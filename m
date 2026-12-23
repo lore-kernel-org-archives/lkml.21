@@ -1,97 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797988215;
-	b=KzNckSATyAIh+HR+GiDe8lLMfY7FyYAUP5zS4Ef8cx/4hD1aEmFhUQKGysjK6MJk16Wv
-	 ib8mnqtjtSYlLw8AdCnSkIXzBHZwrgnKZFbhFxqm2wt5M2PaWAG4p/eSFYkcBusY1oIwE
-	 NfnQV5Sr61V1qTE0bvDT71e1DsBZatAlpyp73S3ImE1En7dMBguonW97lj/2QneqSNNm2
-	 X/jty4H7Ek9p3PY//oiOB1dkYEvMhjy+HqqQ3a043y1lEB09CDXFq3Ijq63WrvZ1pwutM
-	 dXgvPT2rW8Oro1qwdfs+jTmyYSw+UUHlbuKnoQ4mPrCoW2OzMFWQE4IqR6RkA1KuUwA==
+	t=1797988261;
+	b=KIqsnvRyrhcTTyXaTq7/q0ZULIUbwJrlK4W2Z0o994Q86+3jCWbLMHEkIL5IPl/JwPkl
+	 iKGpO/aVgH4sHEDGQWcPrKlCIauFLGGQUhAMmeu3WRV0f0D5Edhnb1Img4O3sE5Nq68aD
+	 OdcfVr/qzP25WETeNTuqYUq35U+HRvAFvmDIILKJvZsVi57RNNRcCnzWPXy1hDg7l/FoB
+	 6WHvDDwOMDvMWkXs+F76RcoLVj7rl8J0zxza8NA9e94p+dQdOD83iBgunj4eF3pJOsBMw
+	 vxxUI7UU+p7NyjJ9P4Pq+/S1gXDUDVO9TxWNI1/LbgV/GXi5gTDyRdm0Cu2v4S7PSdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797988215;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=04vwtmSONZPENBAsF9OYTCHlTdlZ5MYH+KbTjyhlYHU=;
-	b=dvqt8bc5dzwqHHoiYs+WUMmEr9TzU0OLCRFSJV7gFiKC81wXx3sEJuqPDPeSfzYnfpNn
-	 sOIlMHh1nDeY4EWITOEKhpQYh/5rKn/SyLpO/xPxMVeDzGOZT+mvAypgSMUdjenj3K/pr
-	 qeVom6prlassbjihVqXiBITROOkCS0z30bEhmXv7pgR0DJ7qKq2+Pp7pafe1e7f/0InP0
-	 Eb30Ol32sCWChysnC9oGOro1jLzCxrP+iHX89YP8wncSZJGK1YPsUjhTAwxIOTtbas6Vd
-	 MElwOKG9rVRRtqTQJwSFqbNAJ9YkwtPHBU/ucLm32PN9ld8DPLrLTEgfPn1n71xheZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797988261;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=BydKCUOfSSrQ9din+50FU2UQ8myv4vQH9lkrSA6Ee/U=;
+	b=HIgiuM3ls4kzP0NU9miAALT5H/fDsaeAdtSyMGrYWpqoaGzpkKWT8xLTEtanAuA5FEUG
+	 5cUJXiFVVMTravZIHl1jgr61yco4DAs7K0EVdJyg3rhsu5sL5E/2xyhvqSuh8b1d5DEHK
+	 DxNsyeNnkjAPYlVsK1itn6aYALB2ZOAfPXY5nIWVMP4LYzUUwG4YnOutyP6/pJ5AZ4MnN
+	 2u9Rozeb2iDYBgGS+ggOtCSjsap7G1pgySl6sKA/HPAeVA8PcU9nvSfkzgCCz+FsqIQRS
+	 +PDf5JgwlCsKdTXF4C29Z1L2FS7XwaujpmcR28cguj36AI9538kPVQLVcJIVUAYbB4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RXaHy3vZ;
-	arc=none smtp.remote-ip=209.85.210.50
-Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QyD6Axob;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE79606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 01:10:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AE79606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED39D606A31A;
+	Wed, 23 Dec 2026 01:11:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED39D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RXaHy3vZ
-Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-86649c37069so912256a34.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:10:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QyD6Axob
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797988214; x=1798593014; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=04vwtmSONZPENBAsF9OYTCHlTdlZ5MYH+KbTjyhlYHU=;
-        b=RXaHy3vZ4kSw1Nh3C5T3GhHCDeJoV1KXoWYraKGs0uY5KbjTP8cilU2mWdHdHNSgRe
-         cwmDF4fuT2H4yE3u+8HcBAxcfmZSJH5p+zS7LVZnYvqme0SFmUU+RpWEiF1YrNaREvT4
-         97SF3HHzbdwAFjoyhzkEuzaY8q7iQ2XaWjEWMQJ3NzwSeW2KWW4oVfnI76CpDJNhQkIe
-         Rkgl+DDq9u3Ckqe9thnsqsJxw16eDqBN71ktkPntNkPU/qf63kO+YwE3t1V9xnCLjBSG
-         BeHN7wEcpay0D/vvA8BfI//SR7+ZIYhp6L9oj1sITrC3NIABwN2Fd/pZufgWH7A+xAh4
-         3zBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797988214; x=1798593014;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=04vwtmSONZPENBAsF9OYTCHlTdlZ5MYH+KbTjyhlYHU=;
-        b=oaPxlgKWvHR9gW/dteE/8vJFBFK6Rr+1hbVp1bQHryZoRTCwIziEb8IhsYblmHBkFP
-         1PJ93eZ5D//AvuL46N/dkDz9PcuesdKMJr+bN53kfh0C4CUIZiGv5qWwBOR8tbtM4khv
-         DOrMC70RbabSCMDoeA80DmU7ARvNdYCaerqfILEtzyHxdo74ByranNfzfKOdcL7GuYVY
-         FHQ62LPPktNKPx1uPBwIbzNa0tiRlWsSGo8QUxetR18bONSKfb9Yy6oUBKTnMv1VTzph
-         7t9YzpuA9I/pRoHWFGKQ92vJBq+cMJhlH6hi6YttZF4Njx1UErPesetdnh/S4KC6cAhS
-         sl6w==
-X-Forwarded-Encrypted: i=1; AL+hErH5xaT3wM5Ra9zp4ARM9iA4NWh/0SYTL6LJxdLK9ZfDr7uZCi1GESxYSmbACmc94Eqsi2AYNm0faQHuygM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQxxeUiMqEnuOY78xTleoYuW1pPMtNCOzP2APAg5QRSFGO1oZj
-	UbPTbzFbl4EYQtsv7NAYHzFgfszVlj1PMpgqyuc3H7G7CvyjgHwFMYH1
-X-Gm-Gg: AZFdTZcpUeR9QDDYJ3RkKjDcBmUDRxXbzXpc8HrttHoar03jPvXtUSN6kBsH1yJMjXg
-	uJOzZgWjSsnbM8oqIEljMNl5PWSBfh0E4P4++g71QlltRE+SUUirPGfBKRXe+4KL4VTCJDCoV/0
-	hMLEdiRJU6Tk7gEJ8gcjRTcTgblSJvemFlzl/i0IT93F0WHKk4rOaFjokP5qdrACj1k1dBDJjcW
-	BNgGf0qq0/GoLguCYYm+h60BHJDx4NEbMzHQsnkLQ6HJmv0z6sI28NXOOvIfBaPNxqSFWuqXFp9
-	WxEz+IZ0tNvQaIhXzQ0Ay6ZhtkTJhKL/zwPLZS8c4lFKI162BrGG5fuwOhtc0Y/DkQT2AGa/3pM
-	yArzD9jD9kIAclBubxictDP/rXHjdwTL+A+5xmwTwhHSgySautwe9qByvXxouW72E3MDIT2I0A/
-	vhXbl5eW8a3zkSkx7f7Jjb69yHjpc6b+7ZjeqPdFL7k0eioO6srV7Repb8Zcei3rY79xUtgyIgg
-	014y+phDQkW5HKJnR66PJ0fLQL3YDfHDrn6qWLhfvFQLK7/GGoS7M3fSCU4jfMCe0yvkGBiwV7r
-	MXv9t7ftLrDMxs3tiI6G5eCEk07hSLFrnqdlTB4TBmFVQOHvRKLYmjdJRTyp7ljaTtX3O89r
-X-Received: by 2002:a05:6830:4407:b0:866:67be:e167 with SMTP id 46e09a7af769-86683ff3995mr3185510a34.8.1797988214088;
-        Tue, 22 Dec 2026 17:10:14 -0800 (PST)
-Received: from blossom (97-117-2-174.slkc.qwest.net. [97.117.2.174])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665b79ebdbsm10299853a34.9.2026.12.22.17.10.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 17:10:13 -0800 (PST)
-From: Michael Peterson <madmathmike@gmail.com>
-X-Google-Original-From: Michael Peterson <MadMathMike@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: Michael Peterson <MadMathMike@gmail.com>,
-	linux-phy@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] phy: rockchip: inno-hdmi: add 82.58 and 93.24 MHz pre-pll configs
-Date: Tue, 22 Dec 2026 17:52:21 -0700
-Message-ID: <20261223010925.312258-1-MadMathMike@gmail.com>
-X-Mailer: git-send-email 2.56.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797988262; x=1829524262;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=BydKCUOfSSrQ9din+50FU2UQ8myv4vQH9lkrSA6Ee/U=;
+  b=QyD6AxobhPCv98kuvNHYs+MD/iJHMizpz7gE3AwaRQyJu6pnahoGxyI1
+   TUIYGrurkW3nbQguQEgeqxA4ewIT4izqQmXCqBQP3271AUhE+vfIFaevt
+   5DUT6LQcNq9m5JCzNwYD2jz6SEbYmPpc5ZjS+iFed0qiFoOXyr2htnKC2
+   CbgjAuM2fVycYSbGRqvFiIEs+YxECQC9Lh3cwqQorlPE9CFRwoZV1kzvP
+   j/gmcBZUhBB8LCS14v1fQORtAi0mawiuYTWXa308Fc44fnqOvC362cHiH
+   dr9zBTba/jWpeyfMYVUROTYq2jMPwb4hFxHGbilBXPtvYEX7vtTUFUcaW
+   w==;
+X-CSE-ConnectionGUID: 058JOxgYRqmYIgASieD18A==
+X-CSE-MsgGUID: MIn9sUJnRrGO4/czylYi+Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7043443"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="7043443"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 17:11:01 -0800
+X-CSE-ConnectionGUID: Ql7PNfW8R+ykLEnsDvnW+Q==
+X-CSE-MsgGUID: 5kFto5eSQ8e5DVDok54tSw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="19188293"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 17:10:57 -0800
+Message-ID: <a0f8757d-5a57-4107-9549-ba5337b82826@linux.intel.com>
+Date: Wed, 23 Dec 2026 09:10:54 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,69 +72,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 08/23] perf/x86/intel/uncore: Fix SNR and ICX CHA shared
+ reg constraints
+To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org
+References: <20261218025839.6536-1-zide.chen@intel.com>
+ <20261218025839.6536-9-zide.chen@intel.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261218025839.6536-9-zide.chen@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Some 12.3" 1920x720 bar displays advertise these preferred timings in
-their EDID:
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
-  1920x720@60: 93.24 MHz, htotal 2100, vtotal 740
-  1680x720@60: 82.58 MHz, htotal 1860, vtotal 740
 
-The RK3328 pre-pll only accepts pixel clocks listed in
-pre_pll_cfg_table, so dw_hdmi_rockchip_mode_valid() rejects both modes
-with MODE_NOCLOCK, and these displays fall back to a scaled 1920x1080.
-
-Add 8-bit and 10-bit entries for both clocks. They reuse the divider
-settings of the existing 94.5 MHz (8-bit) and 88.75 MHz (10-bit)
-entries and use the fractional divider to reach the exact rate. That
-puts the VCO at 1321.28, 1491.84, 2477.40 and 2797.20 MHz, inside the
-range the existing entries already use. The resulting pixel and TMDS
-clocks are within 0.1 Hz of the requested rates.
-
-The RK3228 skips fractional entries, so it is not affected.
-
-The table entries were derived with the help of an AI coding assistant:
-it inferred the divider formula from
-inno_hdmi_phy_rk3328_clk_recalc_rate(), verified it against the
-existing table rows, and calculated the new fbdiv/fracdiv values. The
-rows and resulting clocks were reviewed and tested by me.
-
-Tested on a Libre Computer ROC-RK3328-CC with a 12.3" 1920x720 HDMI
-display: 1920x720@60Hz and 1680x720@59.997Hz work at 8 bpc (TMDS clock
-equal to the pixel clock). The 10-bit entries were calculated with the
-same method but not tested on hardware.
-
-If this is accepted, can this be marked for stable? I'd love to see 
-this in 6.18 and 7.3, if possible.
-
-Assisted-by: LLM
-Signed-off-by: Michael Peterson <MadMathMike@gmail.com>
----
- drivers/phy/rockchip/phy-rockchip-inno-hdmi.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c b/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
-index c3d257a0f..9d51694a7 100644
---- a/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
-+++ b/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
-@@ -338,6 +338,8 @@ static const struct pre_pll_config pre_pll_cfg_table[] = {
- 	{ 78750000,  98437500,  1,  164, 3, 1, 1, 25, 0, 1,  1, 0,      0x0},
- 	{ 79500000,  79500000,  1,   53, 0, 2, 2,  1, 0, 3,  4, 0,      0x0},
- 	{ 79500000,  99375000,  1,  199, 2, 2, 2, 15, 0, 2,  2, 0,      0x0},
-+	{ 82580000,  82580000,  1,   55, 0, 2, 2,  1, 0, 3,  4, 0,  0xda741},
-+	{ 82580000, 103225000,  1,  103, 2, 1, 1, 15, 0, 1,  1, 0, 0x39999a},
- 	{ 83500000,  83500000,  2,  167, 2, 1, 1,  1, 1, 3,  4, 0,      0x0},
- 	{ 83500000, 104375000,  1,  104, 2, 1, 1, 15, 0, 1,  1, 0, 0x600000},
- 	{ 85500000,  85500000,  1,   57, 0, 2, 2,  1, 0, 3,  4, 0,      0x0},
-@@ -346,6 +348,8 @@ static const struct pre_pll_config pre_pll_cfg_table[] = {
- 	{ 85750000, 107187500,  1,  143, 0, 3, 3,  1, 3, 3,  4, 0,      0x0},
- 	{ 88750000,  88750000,  3,  355, 0, 3, 3,  1, 2, 3,  4, 0,      0x0},
- 	{ 88750000, 110937500,  1,  110, 2, 1, 1, 15, 0, 1,  1, 0, 0xf00000},
-+	{ 93240000,  93240000,  1,   62, 0, 2, 2,  1, 0, 3,  4, 0, 0x28f5c3},
-+	{ 93240000, 116550000,  1,  116, 2, 1, 1, 15, 0, 1,  1, 0, 0x8ccccd},
- 	{ 94500000,  94500000,  1,   63, 0, 2, 2,  1, 0, 3,  4, 0,      0x0},
- 	{ 94500000, 118125000,  1,  197, 3, 1, 1, 25, 0, 1,  1, 0,      0x0},
- 	{101000000, 101000000,  1,  101, 2, 1, 1,  1, 1, 3,  4, 0,      0x0},
--- 
-2.56.1
-
+On 12/18/2026 10:58 AM, Zide Chen wrote:
+> On SNR and ICX, the CHA FILTER0 register is shared across all counters
+> within a box. Without specifying .num_shared_regs and constraint
+> callbacks, events with conflicting filter_tid can schedule concurrently
+> on the same box, corrupting each other's filter configuration.
+>
+> Without this fix, the following command incorrectly succeeds with
+> events requesting conflicting TID filters on the same box:
+>
+>   # E1='uncore_cha_0/event=0x0,tid_en=1,filter_tid=0x1/'
+>   # E2='uncore_cha_0/event=0x0,tid_en=1,filter_tid=0x2/'
+>   # perf stat -a -e "{$E1,$E2}" -- sleep 1
+>
+> Track FILTER0 as a shared register and use generic uncore constraint
+> callbacks so conflicting TID filters are rejected.
+>
+> Fixes: 210cc5f9db7a ("perf/x86/intel/uncore: Add uncore support for Snow Ridge server")
+> Fixes: 2b3b76b5ec67 ("perf/x86/intel/uncore: Add Ice Lake server uncore support")
+> Signed-off-by: Zide Chen <zide.chen@intel.com>
+> ---
+>  arch/x86/events/intel/uncore_snbep.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+>
+> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
+> index a77c86c7a3fb..d9eb268a7520 100644
+> --- a/arch/x86/events/intel/uncore_snbep.c
+> +++ b/arch/x86/events/intel/uncore_snbep.c
+> @@ -4558,6 +4558,8 @@ static struct intel_uncore_ops snr_uncore_chabox_ops = {
+>  	.enable_event		= snr_cha_enable_event,
+>  	.read_counter		= uncore_msr_read_counter,
+>  	.hw_config		= snr_cha_hw_config,
+> +	.get_constraint		= uncore_get_constraint,
+> +	.put_constraint		= uncore_put_constraint,
+>  };
+>  
+>  static struct intel_uncore_type snr_uncore_chabox = {
+> @@ -4571,6 +4573,7 @@ static struct intel_uncore_type snr_uncore_chabox = {
+>  	.msr_offset		= HSWEP_CBO_MSR_OFFSET,
+>  	.event_mask		= HSWEP_S_MSR_PMON_RAW_EVENT_MASK,
+>  	.event_mask_ext		= SNR_CHA_RAW_EVENT_MASK_EXT,
+> +	.num_shared_regs	= 1,
+>  	.ops			= &snr_uncore_chabox_ops,
+>  	.format_group		= &snr_uncore_chabox_format_group,
+>  };
+> @@ -5149,6 +5152,7 @@ static struct intel_uncore_type icx_uncore_chabox = {
+>  	.msr_offsets		= icx_cha_msr_offsets,
+>  	.event_mask		= HSWEP_S_MSR_PMON_RAW_EVENT_MASK,
+>  	.event_mask_ext		= SNR_CHA_RAW_EVENT_MASK_EXT,
+> +	.num_shared_regs	= 1,
+>  	.constraints		= skx_uncore_chabox_constraints,
+>  	.ops			= &snr_uncore_chabox_ops,
+>  	.format_group		= &snr_uncore_chabox_format_group,
