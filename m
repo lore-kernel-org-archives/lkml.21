@@ -1,76 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798040249;
-	b=AnHMyuNHU4H8JuqG6qL87ISuZ+u1E4reU4AFUlq2bSIJo4sbhpeQLvwEpe8O3jF4qRU9
-	 YL4Djs+Iw0gYzj6UG7JjNZE5FEOxH45M+PJ9fZoiO/trLNSwVgNbhTupEHC/CJiZZDNeu
-	 zAsQIbpDGGGQAPdjRTz+9kHvZsmUcssu/72tm6vU9eefcd5VvBnflM2e4ENX3F3q9+j6/
-	 Sfp044LFnexfEaU+OOAUxfcboyeW3FORHPZD3m2Um1NEbSvk4WkGhic7dn1nw//IGpy+L
-	 cbXcpdRUZY/nrmImHpb0kdsTqBjz7WkFIOA/v4cSB1qDwrtKFDTBLk2WBrn83z1uIgQ==
+	t=1798040379;
+	b=C2QuTL6Ak9Ve/PoFcn0lVe/IJhBu2Hd9PjtpUCs+HnGpgHxD9IAJBz/t2T2dodvDlCyD
+	 3qL309n19c0rPvlV6cix4Ci4xSjoUjVsgUX7X9b9EYYHWpMwb4UIaPsDIQXvnOOcbtWh3
+	 TFnKzHg5kVDhkVuFYLmKx1P4kkX5QkHPsKieauG5cRKLl6NtxGtmRDlsLdinUSIQmiZHP
+	 CpT/aK+h5ocxAWAJdGosht5DsT0Msj99qs9qO/ldImi4+zRmurXTrvKGnhBHg/c2hNlVE
+	 poNaoUb1EFptYEeU9KO/pztdRmpY12khxbButGtiH2nzuqAd8fNl5BuUwvec6w4kaXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798040249;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=3DEnIWvU5nQTmKDELKaZYFQZHsODwY4GHr5jH29OnEo=;
-	b=hWOu5qs81bOAC90HAaZS/fQQu/qziKaVJLnYIwJZYthj11w/8QUC52p/mm5A9RapZl+q
-	 l5ioOsXeCP2FGLmJQtuHxtATJIw/p5AjQDj6Pi4Xuin3Ao3RqecIjCcn1NOtUfPKyO6xG
-	 UkP3sCOOuCDL8sd/D9h/89QbFClX0UitV/DtQw5Bgwqa9H6Vk7aoGsuLXaoD9ghl9spOY
-	 L3hgowSrkeyW3aKz1gNegZZ8fIbPbgXcKh/DYA7MrIqHImzA+VE0PwZvkOnMY5qnCLWTh
-	 8HkwJf/8BPoNRskDVN8KJAKtRo6FjrzIlIuNkom3vKiEgqIo2Ly6KFPK4uyIp5EqY5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798040379;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=yDA/4nj56gBfDhCFN9uCrVNX3rL9ZOu3WK2lrsPXRyw=;
+	b=AbI8YnxLfdNGCuWNollj+ARC2+UyiIRQKfN5B3DFfLnRZJmhZ+VaBP5Du0OUVK0zeg2d
+	 +EBBPK8czEUh8L9r+MsDbeWkWuwYjyciRYurbAjESJ0YhxaR70cxSfjKpGhVVlpGWKBPh
+	 UAoFyiIbPxWdKbz3Q5/OIbLegISvmPL5M2fWKLxxM5lC8RHM0kZgC9UuN5OC3xw+OCOW4
+	 CwQ8C0VwYs1ifyrUJvKcIHeeZZbIYXE9q0XvzlEOYa9PNwOeXSLFePMPml1LqfKlOKbc3
+	 OaUOJ5dOuVMXZrQQIDk6XnvRVzFotWBNxJGFpF9Ura52QVcNJpkBYiyQn65DZY2RiGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Nf5sOpLt;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E2ByzxPw;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFAC3606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:37:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFAC3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 812B7606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:39:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 812B7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Nf5sOpLt
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 7B697C0D60B;
-	Wed, 23 Dec 2026 15:37:26 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3F29A6088F;
-	Wed, 23 Dec 2026 15:37:27 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 28AE8103C1210;
-	Wed, 23 Dec 2026 16:37:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798040245; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=3DEnIWvU5nQTmKDELKaZYFQZHsODwY4GHr5jH29OnEo=;
-	b=Nf5sOpLt4Twk/890JprOzubVSgIvopgzn5k+CMfWAl1Oewmrfe17rNv/uDOaiq4tfhI6/q
-	8Lf8cGRUXVTDVe/TxV4cYSI2jFNGfqmfYlk5AeF19Ph2T2rT77h0GV7QGHK0uZivOdmNGX
-	pQ5E4Bxkz93i1ZOK02TT5U/liwgo1NwHqrjHTh6abcxSoYXoGo2dUB6ExdRDncGB14oDLX
-	kwHoCzZIoiJ0L7SYwGVCXIxJGgmWM6cDMXw9+di3AhTNM83vZ1beQZLSXj6D8+rOnCEbk7
-	HgALfvgvmokODKzfjPqUzawGUpXOMrI9ZC+sxhCMCUi7jmi2I8Kyc2wJC95/dg==
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
-	davem@davemloft.net,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-	Nicolai Buchwitz <nb@tipi-net.de>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	thomas.petazzoni@bootlin.com,
-	=?UTF-8?q?Alexis=20Lothor=C3=A9?= <alexis.lothore@bootlin.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net] net: stmmac: dwmac4: don't try to dump extended descriptors
-Date: Wed, 23 Dec 2026 16:37:11 +0100
-Message-ID: <20261223153712.1605730-1-maxime.chevallier@bootlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E2ByzxPw
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3bbf844da7dso184688a91.3
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:39:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798040378; x=1798645178; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yDA/4nj56gBfDhCFN9uCrVNX3rL9ZOu3WK2lrsPXRyw=;
+        b=E2ByzxPwxkpCgSsmfmAlU61cTXdRVEB9mcSeVbtc8whTX9Fn4WTE+gtKyHAFcnSFyb
+         tjXtxcs585Ulxh9x6LnuxISwk63F8Cl2WneZvLdXDfsKW9c3cDMwYDLvFLFann46TCft
+         eiTzvV/9YU1iQw1k4enKBGqrDPw9q4gjt3m+pp9VhG9ETf58tijWu5m6WtO/NLVgJkLi
+         9o5oCc/5TnAJ5dMC1ScF928PfTx1nUUg/z/hEXJvBbF2HwFuzBVGsUzPoU/UdT//XG+9
+         00M5dyHfiRjwfl7O89qhX40/96q6mDYHluEfSgh+TWnVZoSw899D+PeSxpCNpLETxlnU
+         aAag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798040378; x=1798645178;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yDA/4nj56gBfDhCFN9uCrVNX3rL9ZOu3WK2lrsPXRyw=;
+        b=ID5AMAE5XCFobh3/i80BaFW7zib2jvo/wBEBsoWavhDak9yAHHgJVYjsSwu/p/kcrw
+         3OCUorzOm2byR9QI947W7hBNMCxMHotsnuBAtKDN1hgWZjZDSGEl9gtqz1mlasCeN5WA
+         8uXS+ATN8UbnziU8a43CKB38/pgyNwLsV5cQkX7knnSw+hPjtNf0jkjLDdvQaN2w9Eq6
+         pk9e7imls4FKzd3rmY9uuPmCS83RTDpUTCSUGvN52HZWCeSuja/94EA2jcGXwCjtC2+N
+         JGqmsbL1qqtA2aGbE+Nqe7cP5EJM7lxskeGl8yiR8nKSm2YcbPosqylTGFtYx0Tm3bh/
+         KjbA==
+X-Forwarded-Encrypted: i=1; AL+hErFxcwo/NvY66z6vNWj0GYZd3l2gTKh3LFDqHwHj1JpREcbQ2wZuKetd6A+KCxafG99GYqVxvmgVHSwN7kQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4yDDVV0vOkCNaQ+cD5zIamTRqUZ3LD9J9j+N8zQUII88iguDg
+	1iSXoV43COGylqrIljuxikdz19GuRpRnE8BdZMN630gYBaOS4Jo6PJsJyQtrP8uP
+X-Gm-Gg: AZFdTZfdiLnEUYUK8FzSeI+F+6HYK9Tusa9jY7ajcV4FFi+rBJ8HF57XbXCl/MjZVLG
+	ukNCkaOw4Y6bx3PtWBtucyY2D03W28J7K+Bv9uoouj8M3/rsn0054X3oH7o35Lq4qp/9AMO+p5N
+	GLwc7XGviizO520ZHKzfR8LQ2kAzi72A2QA+CJVj8QNPhAbdpalQhQG4AJU2oh8jd92GPFAuNjU
+	ecCEsRgPqjXHzdtYVeF8QP1DJQXA0qvlfclahdl2n849l3Z7366EOuUsi3SErd9XQ7mT4wdIa2N
+	61k8F97fj8kTpsLbJob9KvZy8S8cWmD8vNAIcfa+Gb7zoxrDNCkbMBglRI13TogJKhiFRv/lRJv
+	A0qSlhqjNn/u6kTMQauOj4NRRhCx+hQI72Tm51LaPhbtsPx+9yvUY8m7WG/n6CmJc1fHBQ97nNM
+	BWfKJWUfiZEpgwHIqzN/+COrs/W39bL7/33CLb1qFixU7P8Ig5P55x8Nb+IbxkG+Anpbn6RiCv8
+	6Cd6JSZPA+RP38N32xxHMGWle8DEltlBM/P7gt40RLr4fblbs7Tb7vumGoBJI82AMXGtPaH0s1n
+	rVCyjzcp1vG+Vl2RE+0CO8IF7HoZ5e0OVn2Jb+NVf6afAIjz0Uk=
+X-Received: by 2002:a17:90b:5806:b0:3ac:9e5e:d195 with SMTP id 98e67ed59e1d1-3bbbb7dc441mr4568073a91.61.1798040377596;
+        Wed, 23 Dec 2026 07:39:37 -0800 (PST)
+Received: from localhost.localdomain ([2a09:bac5:55f0:18c8::278:49])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm22978650a91.1.2026.12.23.07.39.25
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 07:39:37 -0800 (PST)
+From: Ding Feng <dingf3ng@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Jason Gunthorpe <jgg@nvidia.com>
+Cc: Yiming Qian <yimingqian591@gmail.com>,
+	Keenan Dong <keenanat2000@gmail.com>,
+	John Hubbard <jhubbard@nvidia.com>,
+	Peter Xu <peterx@redhat.com>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Gerd Hoffmann <kraxel@redhat.com>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-mm@kvack.org,
+	iommu@lists.linux.dev,
+	dri-devel@lists.freedesktop.org,
+	linux-media@vger.kernel.org,
+	linaro-mm-sig@lists.linaro.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4] mm/gup: check write access in memfd_pin_folios()
+Date: Wed, 23 Dec 2026 23:39:14 +0800
+Message-ID: <20261223153916.31285-1-dingf3ng@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,112 +118,257 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-When enabling the log messages with ethtool -s eth1 msglvl 0x7fff on
-imx8mp, we get a crash upon setting the interface admin up:
+memfd_pin_folios() pins the folios of a shmem or hugetlbfs file without
+checking that its caller may write to them. udmabuf and a writable
+IOMMU_IOAS_MAP_FILE both let the pinned folios be written, yet neither
+checks that the file is open for writing, and iommufd ignores the write
+seals.
 
-[ 1461.081953]  TX Queue 1 rings
-[ 1461.081958] TX descriptor ring:
-[ 1461.081961] 000 [0x00000000fe210000]: 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0
-[ 1461.081971] 001 [0x00000000fe210020]: 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0
+Pin for writing unless the caller passes MEMFD_PIN_READONLY, and apply
+the checks of a new shared mapping: EACCES if the file is not open for
+reading, and for a writable pin also EACCES if it is not open for
+writing or is append-only, and EPERM if it is sealed against writing.
+For a writable pin, i_mmap_writable stays raised for the duration of
+the call, so F_SEAL_WRITE cannot be added before the folios are pinned.
+After that, memfd_add_seals() sees the pins.
 
-...
+A caller that leaves the flag out gets the write checks, so forgetting
+it cannot skip them. udmabuf exports a dma-buf that its importers may
+write, and passes no flag. iommufd passes MEMFD_PIN_READONLY for a
+mapping without IOMMU_IOAS_MAP_WRITEABLE, so QEMU can still map a
+read-only memory backend, which it does with IOMMU_IOAS_MAP_FILE for
+every shared, fd-backed RAM block.
 
-[ 1461.087837] 508 [0x00000000fe213f80]: 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0
-[ 1461.087850] 509 [0x00000000fe213fa0]: 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0
-[ 1461.087862] 510 [0x00000000fe213fc0]: 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0
-[ 1461.087888] Unable to handle kernel paging request at virtual address ffff8000832a5008
-[ 1461.087894] Mem abort info:
-[ 1461.087895]   ESR = 0x0000000096000007
-[ 1461.087901]   EC = 0x25: DABT (current EL), IL = 32 bits
-[ 1461.087906]   SET = 0, FnV = 0
-[ 1461.087911]   EA = 0, S1PTW = 0
-[ 1461.087914]   FSC = 0x07: level 3 translation fault
-[ 1461.087918] Data abort info:
-[ 1461.087920]   ISV = 0, ISS = 0x00000007, ISS2 = 0x00000000
-[ 1461.087924]   CM = 0, WnR = 0, TnD = 0, TagAccess = 0
-[ 1461.087928]   GCS = 0, Overlay = 0, DirtyBit = 0
-[ 1461.087934] swapper pgtable: 4k pages, 48-bit VAs, pgdp=0000000052a85000
-[ 1461.087940] [ffff8000832a5008] pgd=0000000000000000, p4d=100000005303a003, pud=100000005303b003, pmd=1000000100bc0403, pte=0000000000000000
-[ 1461.087963] Internal error: Oops: 0000000096000007 [#1]  SMP
-[ 1473.059687] Modules linked in:
-[ 1473.062756] CPU: 1 UID: 0 PID: 192 Comm: ip Not tainted 7.4.0-07909-g52ea7895c537 #1252 PREEMPT(full)
-[ 1473.072072] Hardware name: i.MX8MPlus board (DT)
-[ 1473.076692] pstate: 80000005 (Nzcv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
-[ 1473.083660] pc : dwmac4_display_ring+0xdc/0x158
-[ 1473.088204] lr : dwmac4_display_ring+0x108/0x158
-[ 1473.092833] sp : ffff800083b8b370
-[ 1473.096147] x29: ffff800083b8b3a0 x28: 0000000000000000 x27: 0000000000000000
-[ 1473.103299] x26: ffff8000818e4840 x25: ffff800081dee440 x24: 00000000fe210000
-[ 1473.110446] x23: 0000000000000200 x22: 0000000000000020 x21: ffff800081def158
-[ 1473.117596] x20: 00000000000001ff x19: ffff8000832a4ff0 x18: 0000000000000010
-[ 1473.124741] x17: ffff80017c6d7000 x16: ffff800080008000 x15: 0000000000000020
-[ 1473.131888] x14: 0000000000000000 x13: 3078302030783020 x12: 3078302030783020
-[ 1473.139037] x11: 0000000000023570 x10: 0000000000023528 x9 : ffff80008029f1cc
-[ 1473.146182] x8 : 3fffffffffffefff x7 : 0000000000001291 x6 : 0000000000001291
-[ 1473.153327] x5 : 0000000000000000 x4 : ffff80017c6d7000 x3 : 0000000000000000
-[ 1473.160477] x2 : ffff800083b8b390 x1 : ffff0000c91510c0 x0 : 00000000fe213fe0
-[ 1473.167627] Call trace:
-[ 1473.170079]  dwmac4_display_ring+0xdc/0x158 (P)
-[ 1473.174619]  init_dma_desc_rings.constprop.0+0x240/0x3a8
-[ 1473.179944]  stmmac_setup_dma_desc+0x10c/0x1d8
-[ 1473.184400]  stmmac_open+0x6c/0x3a8
+memfd_luo_preserve_folios() does not use memfd_pin_folios(). It takes
+its own references to hand the contents to the next kernel and never
+writes through them.
 
-The dwmac4_display_ring() helper dumps the descriptors based on their
-size, which are either 16 bytes for normal descriptors, or 32 for
-Enhanced descriptors, used for TBS on dwmac4.
+Yiming Qian and Keenan Dong reported the iommufd case and sent a fix
+there, where Jason Gunthorpe asked for the check to live in
+memfd_pin_folios(). David Hildenbrand and Christian König asked for
+every pin to count as a write.
 
-The function also tries to handle dumping extended descriptors, which
-don't exist on dwmac4 at all.
+The udmabuf case was found with the AI coding assistant Claude, which
+was also used to write the patch and this text.
 
-Since the blamed commit, we pass a pointer to the .basic field in the
-first enhanced descriptor of the ring when dumping them, but as the
-descriptor is mistakenly considered to be an extended one, we don't
-call dma_desc_to_edesc() when we actually should have.
-
-While the terminology is headache inducing, fortunately the fix is simple:
-get rid of the code to dump Extended descriptors on dwmac4 as there's no
-such thing on this version of the IP.
-
-This was found when doing basic debugging with the logs enabled.
-
-Fixes: c493261de1c4 ("net: stmmac: add helper to get hardware transmit descriptor")
-Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Fixes: fbb0de795078 ("Add udmabuf misc device")
+Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
+Reported-by: Yiming Qian <yimingqian591@gmail.com>
+Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+Reported-by: Keenan Dong <keenanat2000@gmail.com>
+Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
+Suggested-by: David Hildenbrand <david@kernel.org>
+Suggested-by: Christian König <christian.koenig@amd.com>
+Acked-by: Christian König <christian.koenig@amd.com>
+Cc: stable@vger.kernel.org # 6.11.x
+Signed-off-by: Ding Feng <dingf3ng@gmail.com>
 ---
-This was tested on imx8mp, it was likely not found before because few
-people use the ethtool toggle for msglvl I guess.
+Resent with the lists on Cc; the first copy reached only the To:
+recipients.
 
-Now, time to start eating an unhealthy amount of chocolate.
+v4:
+- MEMFD_PIN_READONLY, a __bitwise flag. iommufd passes it for a mapping
+  without IOMMU_IOAS_MAP_WRITEABLE, so a read-only mapping of a file
+  that is not open for writing, is append-only or is write-sealed works
+  again (Jason, Sashiko). Every other pin is still checked as a write,
+  so a caller that leaves the flag out gets the checks
+- a file not open for reading is refused for both kinds of pin
+- Christian's Acked-by kept: udmabuf behaves as in v3
+- rebased on next-20261221
+- v3: https://lore.kernel.org/all/20261216181137.9736-1-dingf3ng@gmail.com/
+- v2: https://lore.kernel.org/all/20261215142008.23424-1-dingf3ng@gmail.com/
+- v1: https://lore.kernel.org/all/20261213005548.9685-1-dingf3ng@gmail.com/
 
- drivers/net/ethernet/stmicro/stmmac/dwmac4_descs.c | 13 -------------
- 1 file changed, 13 deletions(-)
+Based on next-20261221 and tested in QEMU. The udmabuf and iommufd
+selftests give the same results with and without the patch: udmabuf
+passes tests 1 to 5 and stops in the hugetlb test, and iommufd passes
+236 tests, every file mapping test among them, and fails 5
+(area_auto_iova in four variants and reserved_overflow).
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac4_descs.c b/drivers/net/ethernet/stmicro/stmmac/dwmac4_descs.c
-index c6a8f8d73501..51a4bebb2bd6 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac4_descs.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac4_descs.c
-@@ -415,19 +415,6 @@ static void dwmac4_display_ring(void *head, unsigned int size, bool rx,
- 				le32_to_cpu(p->des2), le32_to_cpu(p->des3));
- 			p++;
- 		}
--	} else if (desc_size == sizeof(struct dma_extended_desc)) {
--		struct dma_extended_desc *extp = (struct dma_extended_desc *)head;
--
--		for (i = 0; i < size; i++) {
--			dma_addr = dma_rx_phy + i * sizeof(*extp);
--			pr_info("%03d [%pad]: 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x\n",
--				i, &dma_addr,
--				le32_to_cpu(extp->basic.des0), le32_to_cpu(extp->basic.des1),
--				le32_to_cpu(extp->basic.des2), le32_to_cpu(extp->basic.des3),
--				le32_to_cpu(extp->des4), le32_to_cpu(extp->des5),
--				le32_to_cpu(extp->des6), le32_to_cpu(extp->des7));
--			extp++;
--		}
- 	} else if (desc_size == sizeof(struct dma_edesc)) {
- 		struct dma_edesc *ep = dma_desc_to_edesc(head);
+I have more tests, which I can send privately. udmabuf refuses a file
+not open for reading, a file not open for writing and an append-only
+memfd with EACCES. For a writable mapping, iommufd refuses a read-only
+file with EACCES and a file sealed with F_SEAL_FUTURE_WRITE or
+F_SEAL_WRITE with EPERM, and it maps both files readable. F_SEAL_WRITE
+fails with EBUSY while a writable mapping pins the file. All pass with
+the patch. Without it, the udmabuf cases and the iommufd file tests
+fail.
+
+QEMU 11.1.4, in a guest with an emulated Intel IOMMU, starts with
+
+  -object memory-backend-file,id=dimm,mem-path=/dev/shm/dimm,size=64M,share=on,readonly=on
+  -device pc-dimm,memdev=dimm
+  -object iommufd,id=fd0 -device vfio-pci,host=...,iommufd=fd0
+
+with and without the patch. With v3 on v7.4-rc7 it fails to start,
+because IOMMU_IOAS_MAP_FILE returns EACCES.
+
+The check runs at pin time, so on an IOAS without a domain
+IOMMU_IOAS_MAP_FILE still succeeds for a file a writable mapping
+refuses, and the error comes when a domain is attached. An error from
+the ioctl itself would need a separate check in iommufd.
+
+Kernels before v6.11 have no memfd_pin_folios(), so udmabuf needs a
+different fix there.
+
+ drivers/dma-buf/udmabuf.c     |  2 +-
+ drivers/iommu/iommufd/pages.c |  6 +++++-
+ include/linux/mm.h            |  8 ++++++-
+ mm/gup.c                      | 40 ++++++++++++++++++++++++++++++++++-
+ 4 files changed, 52 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
+index 500e7c7..30f4a6c 100644
+--- a/drivers/dma-buf/udmabuf.c
++++ b/drivers/dma-buf/udmabuf.c
+@@ -321,7 +321,7 @@ static long udmabuf_pin_folios(struct udmabuf *ubuf, struct file *memfd,
  
+ 	pgcnt = size >> PAGE_SHIFT;
+ 	end = start + (pgcnt << PAGE_SHIFT) - 1;
+-	nr_folios = memfd_pin_folios(memfd, start, end, folios, pgcnt, &pgoff);
++	nr_folios = memfd_pin_folios(memfd, start, end, folios, pgcnt, &pgoff, 0);
+ 	if (nr_folios <= 0)
+ 		return nr_folios ? nr_folios : -EINVAL;
+ 
+diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
+index 7187a3f..fa23fa9 100644
+--- a/drivers/iommu/iommufd/pages.c
++++ b/drivers/iommu/iommufd/pages.c
+@@ -836,6 +836,10 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
+ 	struct page **upages = user->upages;
+ 	unsigned long end = start + (npages << PAGE_SHIFT) - 1;
+ 	long nfolios = user->ufolios_len / sizeof(*user->ufolios);
++	memfd_pin_flags_t pin_flags = 0;
++
++	if (!(user->gup_flags & FOLL_WRITE))
++		pin_flags |= MEMFD_PIN_READONLY;
+ 
+ 	/*
+ 	 * todo: memfd_pin_folios should return the last pinned offset so
+@@ -843,7 +847,7 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
+ 	 * if upages == NULL.
+ 	 */
+ 	nfolios = memfd_pin_folios(user->file, start, end, user->ufolios,
+-				   nfolios, &offset);
++				   nfolios, &offset, pin_flags);
+ 	if (nfolios <= 0)
+ 		return nfolios;
+ 
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index f5c9519..4a26907 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -3637,9 +3637,15 @@ long get_user_pages_unlocked(unsigned long start, unsigned long nr_pages,
+ 		    struct page **pages, unsigned int gup_flags);
+ long pin_user_pages_unlocked(unsigned long start, unsigned long nr_pages,
+ 		    struct page **pages, unsigned int gup_flags);
++
++typedef unsigned int __bitwise memfd_pin_flags_t;
++
++/* The pinned folios are only read. */
++#define MEMFD_PIN_READONLY	((__force memfd_pin_flags_t)(1 << 0))
++
+ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+ 		      struct folio **folios, unsigned int max_folios,
+-		      pgoff_t *offset);
++		      pgoff_t *offset, memfd_pin_flags_t pin_flags);
+ bool file_is_memfd_compatible(struct file *file);
+ int folio_add_pins(struct folio *folio, unsigned int pins);
+ 
+diff --git a/mm/gup.c b/mm/gup.c
+index ace9e68..2ec3536 100644
+--- a/mm/gup.c
++++ b/mm/gup.c
+@@ -3598,6 +3598,28 @@ bool file_is_memfd_compatible(struct file *file)
+ }
+ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
+ 
++/*
++ * Applies the access and seal checks of a new shared mapping of @memfd. For a
++ * writable one, i_mmap_writable is raised, so F_SEAL_WRITE cannot be added
++ * until the caller lowers it with mapping_unmap_writable(). After that,
++ * memfd_add_seals() fails with -EBUSY while the folios stay pinned.
++ */
++static int memfd_pin_access(struct file *memfd, bool writable)
++{
++	int seals;
++
++	if (!(memfd->f_mode & FMODE_READ))
++		return -EACCES;
++	if (!writable)
++		return 0;
++	if (!(memfd->f_mode & FMODE_WRITE) || IS_APPEND(file_inode(memfd)))
++		return -EACCES;
++	seals = memfd_get_seals(memfd);
++	if (seals > 0 && (seals & F_SEAL_FUTURE_WRITE))
++		return -EPERM;
++	return mapping_map_writable(memfd->f_mapping);
++}
++
+ /**
+  * memfd_pin_folios() - pin folios associated with a memfd
+  * @memfd:      the memfd whose folios are to be pinned
+@@ -3606,6 +3628,7 @@ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
+  * @folios:     array that receives pointers to the folios pinned
+  * @max_folios: maximum number of entries in @folios
+  * @offset:     the offset into the first folio
++ * @pin_flags:  MEMFD_PIN_READONLY if the folios are only read, or 0
+  *
+  * Attempt to pin folios associated with a memfd in the contiguous range
+  * [start, end]. Given that a memfd is either backed by shmem or hugetlb,
+@@ -3620,14 +3643,21 @@ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
+  * would be controlled by the userspace. This behavior is effectively the
+  * same as using FOLL_LONGTERM with other GUP APIs.
+  *
++ * The rules of a new shared mapping apply, and the folios are pinned for
++ * writing unless @pin_flags has MEMFD_PIN_READONLY. The call fails with
++ * -EACCES if @memfd is not open for reading or, for writing, is not open for
++ * writing or is append-only, and with -EPERM if it is to be written and is
++ * sealed against writing.
++ *
+  * Returns number of folios pinned, which could be less than @max_folios
+  * as it depends on the folio sizes that cover the range [start, end].
+  * If no folios were pinned, it returns -errno.
+  */
+ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+ 		      struct folio **folios, unsigned int max_folios,
+-		      pgoff_t *offset)
++		      pgoff_t *offset, memfd_pin_flags_t pin_flags)
+ {
++	bool writable = !(pin_flags & MEMFD_PIN_READONLY);
+ 	unsigned int flags, nr_folios, nr_found;
+ 	unsigned int i, pgshift = PAGE_SHIFT;
+ 	pgoff_t start_idx, end_idx, retry_idx;
+@@ -3648,6 +3678,10 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+ 	if (end >= i_size_read(file_inode(memfd)))
+ 		return -EINVAL;
+ 
++	ret = memfd_pin_access(memfd, writable);
++	if (ret)
++		return ret;
++
+ 	if (is_file_hugepages(memfd)) {
+ 		h = hstate_file(memfd);
+ 		pgshift = huge_page_shift(h);
+@@ -3746,10 +3780,14 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+ 	} while (ret == -EAGAIN);
+ 
+ 	memalloc_pin_restore(flags);
++	if (writable)
++		mapping_unmap_writable(memfd->f_mapping);
+ 	return ret ? ret : nr_folios;
+ err:
+ 	memalloc_pin_restore(flags);
+ 	unpin_folios(folios, nr_folios);
++	if (writable)
++		mapping_unmap_writable(memfd->f_mapping);
+ 
+ 	return ret;
+ }
 -- 
 2.56.1
 
