@@ -1,96 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.21
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798003746;
-	b=d4M2ihRDY0sUZjeUtQlPtm/ENUXCpsVEBUQAv4NA6Xja6j2cnSLzTsxE/jnDmdZ+UMzn
-	 HiU17LVDnAsEFLiYnSEi34tohEtoI7vqYI7gFOO0GkxEiWaMd3oEtH/PRLDA31gCL/exZ
-	 jJmtoCv5ldGu4YMVa7unjmse7EW/53W/kgpFBvQHvTgSzM89ZMKSiSEqZBobuRmKXz/DM
-	 EW+PNfhgExC2uRt0tLLNBz4FZz8Cvm3ndtsWgFK3RVrqP0yexvzTffwu7ZIeZDADWhsRE
-	 ePLxGYMyVhZMVY8WoQSYBoiSnP7qYgvMsLMTx0uJKVQAtf9Ec29qTviTMGGvGVy38FA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798003746;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=t0QuvV8L9I7wiupfCdFN61aXHPSUT93liJEdhnYj7kY=;
-	b=I7cSMVcvXBOwNJP+S7A1Qbzp22Ky+Uu66W6DTEcewImAd2njbFzS9pI8OxNbZFWgZ+ZA
-	 4YmHSe1EtuRWGbQimPTC8lgEyW0Ot4uDsZb0Wm85nlPueJIap+JShJO0TBlq+K4RTQ/69
-	 LgLH9IsmBUoTS684b0V0aQX5DUUTSCZqwaS5Y8XxrQBWiY5scc8nFNytLFmS/3aY++iuM
-	 xuXsiWBbzzKVmDA8BXFc5FAdGv0k+lMwWV0/v+oAM/TJdgCGNsNxUTGqO3PZx9D0K1fd5
-	 aWustMzsfzrGCCZZM7zePOPfwjJKWvAUeol8+1+hPI6DlJNNt63SYII50rNKxOZnqOQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=x3xYOWjS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.21
-Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011021.outbound.protection.outlook.com [52.101.62.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798003786;
+	b=J+TrKPbmq5VYLDF9fStbtZIvCpMBGz5zbR3DUQMVlvwkBy5xcEH36D6JK/2IjZhup7ji
+	 g3Xq5CCLP5bnNN3L/U0qIzw7wsIzyjjHZ2owIhwKQSZsnm7FeenYtj+NzlimD0nPZ59e5
+	 VhfSgB1f1pGGm4L3P6g+8BV15OX4U86xK1B99RyekoNHgtwjJzEVaP5GVHy+Jc1LU2WHK
+	 hGuAx1NCmotPgI34f556TtUOvWVOl+dL561ujlNh0YqnUVzuuxVj17ZFqJ2gdBgNK09ln
+	 Uwb/VzZCtiMC8Rwma1jPrngl6fQRMrlMIntWkYdGhSZjMZSMvGGTr5nGH0ROmiOy9AA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798003786;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=3ZaMdVeTI/7/Je9NqC7yDEMyUiJKEhyqfM6Mx9JY6oQ=;
+	b=L+GTA/UyBRN+cnVPqqaJf5/aEU+FCGSp1sGik/XeihDdjkxxU4XJOQ+ZDyXwhQQbOgJ6
+	 4djDfQrkgo1MxWpPJwSVdzpmylMfga5sc1PNB/AcZeVqZPBGfaHRohYfrZdU2G0RX4x0U
+	 V4R3/FU6nKRnonXogAIik5kfebSNA22MUsB5+jptDYJQ68njoFFl4TkEXsAhTOoasS5CV
+	 CFPlDCobEhohBe02z9lOyT0MjjVkOU+M06HfmcR97cXhxuYRnB+dQOdG4dcd0pTkqio/i
+	 sxUgMNVh4VDZCYNDjpxgw/YRAvMz6bUNLRqfD+JyFRm0U1mLiI9vaA4hGNPjfj26o2A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=semi.ac.cn;
+	spf=pass smtp.mailfrom=semi.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.25
+Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12ADF606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 05:29:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12ADF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=x3xYOWjS
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IXfwGi2iKdpE+88foPs9HUb4cUdi7+vltI9aqFkT/t45VT2xWFjrM0piAE7Em+2PojRSp0IQkKFnYANFci+/a+hlOHvmng5YhDRne07yC9vEQ8hNusuMtFsh0swW2ZSoiKf8uZcfwSeanvD71VhJ9Pw107Gyh0tqm1XvjR97t6eug36CJpazP8HChiiXN1CarZDQgeimdOWVg6H6bFfYzvAzkQejB31RQlMzyyZMlG/TU/dNA3Vvxp6ynrkKMfTspEM++G9f4Lm1o/+lISEltZ7SplUbJKF3cly9ztBngRKnap2YAJ1Rn9i8K2Eda/lZixf64NQbtXEkR262mLGQ0g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=t0QuvV8L9I7wiupfCdFN61aXHPSUT93liJEdhnYj7kY=;
- b=Q+zZt0P7z1gjvvulX6lbiMFojJEWB8zIC+5wARXx5uI+BAVi4klKw7nd+Q5UTh9vKTuFPSnnK8osjNll2+7bKd3JzAbB9rX3acTFuTTgyhHrsx3DdqahbSBm8BEufWlq8MdKa1tcwgi/cjhHOKE5h/z/u4Xsqujev7avJe2ftw//nvTVyttbezVOkZHs9XvWqtzbhHeiCozXluXG4vnmRX1k2x8+gfJigpnwWP0FKsfTBWAUfHoWD3zWBB4z4Nsl8TRVVAc8ttZbwrpZta5pxVuMYpGe1Jru6E7wCLM5nMM3F0AR7MD3AzD+XNC+zmJLEslY2lrc47g9xOfJgTTjeQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=t0QuvV8L9I7wiupfCdFN61aXHPSUT93liJEdhnYj7kY=;
- b=x3xYOWjSkJQi65vivP7ccg8S1ldOcDi6RS1Ila2wTNJpk5YKksxWy/3XITPevXYvs4sDig1OSe9SD5svrhPlybg3tlCPpRf9+4OxI29DCalnbOqUhQqs0OW4bfjzc11QvglwELoavoZLbeevINd0B0bZjtiW5hcAVtABsoZEuNU=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CY1PR12MB9697.namprd12.prod.outlook.com (2603:10b6:930:107::6)
- by SJ0PR12MB6712.namprd12.prod.outlook.com (2603:10b6:a03:44e::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
- 2026 05:28:44 +0000
-Received: from CY1PR12MB9697.namprd12.prod.outlook.com
- ([fe80::3a41:55a0:8203:596d]) by CY1PR12MB9697.namprd12.prod.outlook.com
- ([fe80::3a41:55a0:8203:596d%6]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
- 05:28:44 +0000
-Message-ID: <d9fa8e0d-3787-4c43-8783-e92182c605d3@amd.com>
-Date: Wed, 23 Dec 2026 10:58:36 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/5] soc: xilinx: Fix event manager CPU hotplug state
- cleanup
-To: Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
- jassisinghbrar@gmail.com, michal.simek@amd.com, tanmay.shah@amd.com,
- saeed.nowshadi@amd.com, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, ssengar@linux.microsoft.com,
- tgopinath@linux.microsoft.com, srivatsa@csail.mit.edu,
- jay.buddhabhatti@amd.com, gregkh@linuxfoundation.org
-References: <20261204050453.18005-1-ptsm@linux.microsoft.com>
- <20261204050453.18005-5-ptsm@linux.microsoft.com>
-Content-Language: en-US
-From: "Pandey, Radhey Shyam" <radheys@amd.com>
-In-Reply-To: <20261204050453.18005-5-ptsm@linux.microsoft.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: PN2PR01CA0206.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:c01:e9::17) To CY1PR12MB9697.namprd12.prod.outlook.com
- (2603:10b6:930:107::6)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F805606A33A;
+	Wed, 23 Dec 2026 05:29:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F805606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=semi.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=semi.ac.cn
+Received: from localhost.localdomain (unknown [159.226.228.11])
+	by APP-05 (Coremail) with SMTP id zQCowACnB0EhXCtrlo6nAA--.24931S2;
+	Wed, 23 Dec 2026 13:29:30 +0800 (CST)
+From: Gaobin Huang <huanggaobin23@semi.ac.cn>
+To: nvdimm@lists.linux.dev,
+	linux-cxl@vger.kernel.org
+Cc: djbw@kernel.org,
+	dave.jiang@intel.com,
+	alison.schofield@intel.com,
+	vishal@kernel.org,
+	John@Groves.net,
+	junho.cha@xcena.com,
+	benjamin.cheatham@amd.com,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] dax: manage dev_dax cdev lifetime in the dax bus
+Date: Wed, 23 Dec 2026 13:28:41 +0800
+Message-Id: <20261223052841.1032139-1-huanggaobin23@semi.ac.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,144 +58,422 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY1PR12MB9697:EE_|SJ0PR12MB6712:EE_
-X-MS-Office365-Filtering-Correlation-Id: ff2a8ea7-15a3-4aa4-75a9-08df60b59ca1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|56012099006|11063799006|4143699003|261009223027099003|921020|22082099003|18002099003|261026140227099003|261026121527099003|261102123227099003|261021121427099003|261022105027099003|261028144727099003|261021123027099003|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	Pb/QcSiBDu16Cf4vt4UWxrsOFEi1NibaireJSqR4/VnVEGkMoIW4ib1vui8SUa+5KMmLuHiKD1nS/Ypg4x/BNAHAnbVccVEC1nLbuLvOe9RYJQeWnRKyp5tXopIv6mpGpoFrOVK27I64hb6gwtlevTgieX+026RCu+h5CtszkOZvV25I62wBfV0pautcKyTr/Y6w1U1VdRTPzr7duck0f3wYmP4n2X0FUHj18gxRdmF6U+p5ky4Yvy73k305YCmoh2+1GXboIOgtfXwxQXS6zaoXmwWgXKeG5sy8l9omk4i3VcLk+ryBgo8KkqVVA6EQbYVhTGZMdsfr5xqAx2iA3UuG0kuqW8/tIl2a6zuWQt3jWXSOZ17HptxLF95Euu4bRG9MzHC2ndBehhE/+DrFmVsYbA5LTkBzwhaako2qumdbEji4RHpbhklnw8x4rj6bKsQjkv4Uh35DUikCzRDR+8LnM51jAvNLHFLGe/3LHmUvct9dZaQihpfHDex4Ijn0eQ5Cv2AVCB/fQazy8WzoqIknExEn5uTAyJskt8EhqsH/CocpBDxCWIKxzgSGfQmc4uOUTQ/yTc4w2mrSwDkbmRssqDpiqEHY9XzHMsl/5NsxxefbENINGd0GR/YT9CUfVvSKzaqSxJN8Vn06zVzKpclGXpJb9ug1wVeR/w9N9e1KOYTXgnuaPdFeaAUIgBrw2WODcEzoNwkn0wS5AKCDgw==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY1PR12MB9697.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(56012099006)(11063799006)(4143699003)(261009223027099003)(921020)(22082099003)(18002099003)(261026140227099003)(261026121527099003)(261102123227099003)(261021121427099003)(261022105027099003)(261028144727099003)(261021123027099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?QVRvbys5ZkdldnhHdVZjODhrazlNTjkzaXZCOHI1QWxoSnBzL0ZFR3htVHZU?=
- =?utf-8?B?enREK0dxS0NzUjhsbWpVQlkyeU9ZU1VHZyszWFArdFRSWHVEaFJtUDJoKy9F?=
- =?utf-8?B?akh5UWgreHJPRFpDc3pHWG8vTDlRUDNFVHYwYmdMTW4rQ3lRRWcvbGFOaHZh?=
- =?utf-8?B?cVgxWUkxT0hUNCtwMW5lZ3h5K3dJWmNtTUxHUUZ6NHQ1eFoyUTdlZm44S0dO?=
- =?utf-8?B?Yjd3dmpRdlc3SFhYcGJYWUlSOVczdm9acmR4N2pMOW55aFVmVXY3Y3BqTUZR?=
- =?utf-8?B?SWZRejd2NVZLNjJPSjB1RG5vTDNhMVZoVGNwRURFendScGpJRHlVUW9HeG90?=
- =?utf-8?B?c0JCY2REQUNhamJkczQ1VUVHZHpxWXNMclRnWHpQanJXajNIRng4WkpHYlIv?=
- =?utf-8?B?SkpMSkY5d0hMbFpCblJOM0hTYjBCaGtlbkliR3RHV2hvZVlpZzBKbkRMNk96?=
- =?utf-8?B?ZElNTEkrcWQrM21xTjIvMEU1RUJxc2NCeDYrVTZrYlg5M1VYYUhqR2xYR3NT?=
- =?utf-8?B?YzNyNUpYWHQ0YlJFQ0w2MUJHaVNpRHZqMktDL0NGV0JWMXpqYk5iemdqYWtG?=
- =?utf-8?B?NmNFSU9LTHpNdjY2a1M4RVdnYXRPTUE2SGl6RWw4NFVwNVhMRmxtOWY2ZTRD?=
- =?utf-8?B?M1d2UE5lWDRJdTRINXZaRUNhSTBsT3JJSGV5ak11M0VJOHdGRy8wWGEwZklj?=
- =?utf-8?B?dmVLeUdveHFlMmNXMDhUZy9pQit5aUhTQXdaV24rK0k4TFZQYzB6dnVFNmdV?=
- =?utf-8?B?WUVZdnZWMzJHVWdsM014T09iY0czRGRhVElOUnhoVURmYWVBc2pRUnZWazFL?=
- =?utf-8?B?Z1UvaFlraVFNY2lvVGZOY2tXUGlLV3hXQWpnODFpbkZiVll2b1lQS2tYQ1l4?=
- =?utf-8?B?cWZRWjdXU013QUZRelBYbW9MSWFpeitPY3F1YjJVd3VLYkdIT3ByR29rZU5E?=
- =?utf-8?B?cjR0WkVzeWxMajFVeWpsc3pFTmttejRJUHdMOVFmcEFlYitWUllIV3lPYUhJ?=
- =?utf-8?B?KzNYRkY3bnF1LzM0VjYwWkZCL24rVmQyUzBFTjIrNVFIM0FiRDc3WGwrNklD?=
- =?utf-8?B?VW95Qi9mZ2FWSzRYZ1dFR2VmbTczUDg4ZkNvejBtQXZzeWlVeTFId0k2aXls?=
- =?utf-8?B?OExqc0dGZzhudkdNRmNkRndKQXJlTDBnSGtqdXhMclBJbmhTeUJqamFHOEJB?=
- =?utf-8?B?Q2J2d3hLQWE2Y3FFN25Fd0ZDUno5L3RiaFVFUGE4eld1L2FIYmJtUlIwUGRR?=
- =?utf-8?B?b0xBRUZSV2g1THpzRGMrcmRkYXlvd2g2elN4Y1lhTUtLVUZhcWtiRDg4T0RT?=
- =?utf-8?B?dENndWJ1UmF4a2V4V1dLUlZHWkxzM0hKRXl2WFpiV08zN3ZIZXdLdS9yYWh3?=
- =?utf-8?B?V09GTXVsVkdXQXhpOFBiUEtsRFd1V1d6eUkrVXl3WTBoekZLcEEvOUovWC9y?=
- =?utf-8?B?cmJYTENyWTR2Lys1T2pVWnh4bytyc1BjZTFnNzdGOWtWeFlyYlhkbG55SnYr?=
- =?utf-8?B?TjNHdXR2V0FNMEpFUDNMb1V2blpCVDhPQ01SV2dRWTh0Y3VjdjY5dlIzaytw?=
- =?utf-8?B?WVRZRFRQR2xhd3d5UHY2SFp6OTJJZG9WZnBqYnNmUEcrdzVBZFplMjEvcUM5?=
- =?utf-8?B?WlVpdW5Ga2p6ZTRMQ0ZwV01VSFB3MHpqNUp6TW8wdm80aVpCclBzT0pOTmlj?=
- =?utf-8?B?dWgvTFJYR3BPd2tYK081eVR5QkxYTDFGcVB6UEhpS0tQMmF4V2ZRVWFUSlZr?=
- =?utf-8?B?RENjR2NuaVUvUkZCb0NEbDhhbThnUlFuOUgrc2JqV080VG1rSHFtSGZmTVE0?=
- =?utf-8?B?elR5NVF2TEdMZnRhVjlsK1BBSEx4M0s2NVZHL0pkUHo3MThSM0J2TzFVVG8z?=
- =?utf-8?B?S1AzK0ZYWG1UM2hzVXhUeDhrN21aMjBsc3IvZVFVUnlhMDNPK0FaWVFVaGUv?=
- =?utf-8?B?UkJidkNRSjhmVFlMLzJiM3I4K3AwWEJmeGZXdVRiNlhvNmVyYWJXSnFXWHNi?=
- =?utf-8?B?YVNENmhvWGJSMkNUM0Jhc2Y2WFlyTTRCMHRKcTZ2M0JTeXRnTVFWQXAwTjJm?=
- =?utf-8?B?MUV3ckxELzFoa0FhM055SVo5YzFlelZmSUVDQXlyK0hnM1QxYVNOMCtyZkpD?=
- =?utf-8?B?d2xRMU5NUVliVHlBOGhTWUtraFhkbnBZVHR0R3BPczRMTXdkME1NajRkM2tV?=
- =?utf-8?B?QlQxVlB4c1kzVHhid1UrQi8ybXhlcDZXeDV4YjdvbWpaY3pycDdRVnY2L2NL?=
- =?utf-8?B?WmNsQlJma2hUUjJLMXRJaitEVUUzdi95NDZvVG9zUld5L1JyMHRhalkzcVpC?=
- =?utf-8?Q?mh0yl5FY8V12hltVvD?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ff2a8ea7-15a3-4aa4-75a9-08df60b59ca1
-X-MS-Exchange-CrossTenant-AuthSource: CY1PR12MB9697.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 05:28:44.6791
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Sv2alt/SMCQWy8qSBe6j1XrM103thIFUtvU/y1E8dlNuQ8N2Ju1TO2RWpfAR+MiL
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6712
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:zQCowACnB0EhXCtrlo6nAA--.24931S2
+X-Coremail-Antispam: 1UD129KBjvAXoW3uw1DCF4rKrW8Zry3JrWfuFg_yoW8GrWkKo
+	Z3Kr9xXw1rtF47tFWq9FyfAFW7Zayqkrs5GrW5GrZ3uayUXas8J345u343XFnxZw1rJry7
+	Jry0qry5JrWfAr18n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UjIYCTnIWjp_UUUYi7k0a2IF6w4kM7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0
+	x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj4
+	1l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0
+	I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4
+	vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE
+	52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGV
+	WUXwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAK
+	I48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxkIecxEwVAFwV
+	W8WwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v2
+	6r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2
+	Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_
+	Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMI
+	IF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07bYuWJUUUUU
+	=
+X-CM-SenderInfo: xkxd0wxjdruxrqstq2xhplhtffof0/1tbiDAEKDGsrKEmpZQABsn
 
-On 12/4/2026 10:34 AM, Prasanna Kumar T S M wrote:
-> On driver removal, the event manager removes the CPUHP_AP_ONLINE_DYN
-> CPU hotplug state instead of its actual state. This can leave the event
-> manager callbacks dangling. Use the actual CPU hotplug state during
-> driver removal.
-> 
-> Hotplug registration failures are also ignored, allowing probe to
-> succeed without the callbacks needed to enable event interrupts on
-> CPUs brought online later.
-> 
-> Fixes: c7fdb2404f66 ("drivers: soc: xilinx: add xilinx event management driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-> Reviewed-by: Jay Buddhabhatti <jay.buddhabhatti@amd.com>
-> Reviewed-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+Both dev_dax_probe() and fsdev_dax_probe() reuse the struct cdev
+embedded in struct dax_device (via dax_inode(dax_dev)->i_cdev) and call
+cdev_init() and cdev_add() on every driver bind:
 
-Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-Thanks!
-> ---
->   drivers/soc/xilinx/xlnx_event_manager.c | 15 +++++++++++----
->   1 file changed, 11 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/soc/xilinx/xlnx_event_manager.c b/drivers/soc/xilinx/xlnx_event_manager.c
-> index f733dc42b3b1..e09a315b65a6 100644
-> --- a/drivers/soc/xilinx/xlnx_event_manager.c
-> +++ b/drivers/soc/xilinx/xlnx_event_manager.c
-> @@ -24,6 +24,7 @@ static DEFINE_PER_CPU_READ_MOSTLY(int, dummy_cpu_number);
->   
->   static int virq_sgi;
->   static int event_manager_availability = -EACCES;
-> +static enum cpuhp_state hp_state;
->   
->   /* SGI number used for Event management driver */
->   #define XLNX_EVENT_SGI_NUM	(15)
-> @@ -625,8 +626,6 @@ static int xlnx_event_init_sgi(struct platform_device *pdev)
->   
->   static void xlnx_event_cleanup_sgi(struct platform_device *pdev)
->   {
-> -	cpuhp_remove_state(CPUHP_AP_ONLINE_DYN);
-> -
->   	on_each_cpu(xlnx_disable_percpu_irq, NULL, 1);
->   
->   	irq_clear_status_flags(virq_sgi, IRQ_PER_CPU);
-> @@ -660,8 +659,14 @@ static int xlnx_event_manager_probe(struct platform_device *pdev)
->   	}
->   
->   	/* Setup function for the CPU hot-plug cases */
-> -	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "soc/event:starting",
-> -			  xlnx_event_cpuhp_start, xlnx_event_cpuhp_down);
-> +	hp_state = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
-> +				     "soc/event:starting",
-> +				     xlnx_event_cpuhp_start,
-> +				     xlnx_event_cpuhp_down);
-> +	if (hp_state < 0) {
-> +		xlnx_event_cleanup_sgi(pdev);
-> +		return hp_state;
-> +	}
->   
->   	ret = zynqmp_pm_register_sgi(sgi_num, 0);
->   	if (ret) {
-> @@ -670,6 +675,7 @@ static int xlnx_event_manager_probe(struct platform_device *pdev)
->   		else
->   			dev_err(&pdev->dev, "SGI %d registration failed, err %d\n", sgi_num, ret);
->   
-> +		cpuhp_remove_state(hp_state);
->   		xlnx_event_cleanup_sgi(pdev);
->   		return ret;
->   	}
-> @@ -704,6 +710,7 @@ static void xlnx_event_manager_remove(struct platform_device *pdev)
->   	if (ret)
->   		dev_err(&pdev->dev, "SGI unregistration over TF-A failed with %d\n", ret);
->   
-> +	cpuhp_remove_state(hp_state);
->   	xlnx_event_cleanup_sgi(pdev);
->   
->   	event_manager_availability = -EACCES;
+	inode = dax_inode(dax_dev);
+	cdev = inode->i_cdev;
+	cdev_init(cdev, &dax_fops);
+
+Unlike a one-shot device creation path, a dev_dax instance on the dax
+bus can be unbound and rebound across its lifetime (for example,
+reconfiguring a device or switching between device_dax, fsdev_dax, and
+kmem).  If userspace holds an open file descriptor on /dev/daxX.Y when
+the driver is unbound:
+
+  1. cdev_del() unmaps the cdev and drops the driver reference
+     (kref 2 -> 1), leaving cdev alive and still cached on
+     devtmpfs_inode->i_cdev.
+  2. Rebinding device_dax or fsdev_dax runs cdev_init() on the live
+     struct cdev, which memsets the active object, resets kref back to
+     1, clears cdev->list without purging the cached inode link, and
+     leaks the previous parent kobject reference.
+  3. A subsequent unbind drops kref 1 -> 0; closing the original fd
+     then triggers refcount_t underflow and saturates cdev->kobj.kref:
+
+	refcount_t: underflow; use-after-free.
+	WARNING: lib/refcount.c:28 at refcount_warn_saturate+0x95/0xe0
+	Call Trace:
+	 kobject_put+0x232/0x360
+	 cdev_put+0x33/0x50
+	 __fput+0x583/0x5b0
+
+  4. Because the saturated kref bypasses kobject_get_unless_zero() in
+     cdev_get(), a subsequent open()/mmap() on the unbound /dev/daxX.Y
+     reaches dax_open(), where dax_get_private() returns NULL (since
+     DAXDEV_ALIVE was cleared), leaving filp->private_data == NULL and
+     causing a kernel NULL-pointer dereference Oops in __check_vma()
+     via dax_mmap_prepare().
+
+Additionally, if userspace keeps an older device_dax file descriptor or
+VMA open across unbind and rebind to fsdev_dax, fsdev_dax_probe() sets
+DAXDEV_ALIVE via run_dax(), which would otherwise let the stale
+device_dax fd pass __check_vma() and fault against MEMORY_DEVICE_FS_DAX
+pages (or dereference a NULL dev_dax->pgmap before probe finishes).
+
+Move the cdev initialization and registration to the dax bus so the
+embedded cdev is initialized and added exactly once per dev_dax lifetime
+via cdev_device_add() in __devm_create_dev_dax() and removed via
+cdev_device_del() in unregister_dev_dax().  Register a bus-level open()
+dispatcher (dev_dax_open()) that serializes against probe/remove under
+device_lock_interruptible(), resolves the bound dax_device_driver's
+file_operations via fops_get() and replace_fops(), and returns -ENXIO
+when unbound, bound to a non-cdev driver such as kmem, or dead.
+
+Also guard dax_open() and fsdev_open() against a NULL dax_get_private()
+(closing the window with unregister_dev_dax()'s kill_dev_dax()), and
+verify READ_ONCE(dev->driver) == &device_dax_driver.drv in __check_vma()
+so stale device_dax fds and VMAs cannot map or fault once rebound to
+fsdev_dax.
+
+Fixes: 9567da0b408a ("device-dax: Introduce bus + driver model")
+Cc: stable@vger.kernel.org
+Signed-off-by: Gaobin Huang <huanggaobin23@semi.ac.cn>
+---
+Changes since RFC v1 [1]:
+- Switched from per-probe cdev_alloc() to a single bus-owned cdev
+  registered once per dev_dax lifetime with a driver-aware open()
+  dispatcher, fixing both device_dax and fsdev_dax and avoiding the
+  stale inode->i_cdev caching / fsdev_dax misrouting issue flagged by
+  Sashiko AI review.
+- Added the bound-driver check in device_dax __check_vma() so stale
+  device_dax fds/VMAs cannot map or fault after rebinding to fsdev_dax.
+- Added NULL dax_get_private() guards in both dax_open() and
+  fsdev_open().
+- Dropped RFC tag after verifying both device_dax and fsdev_dax
+  transitions.
+
+[1] https://lore.kernel.org/nvdimm/20261217092550.1333360-1-huanggaobin23@semi.ac.cn/
+
+Notes (not for commit message):
+- Related recent thread: Junho Cha's "dax/device: Fail open of a
+  disabled device" [2] adds the !dev_dax -> -ENXIO guard in dax_open()
+  for the disabled-device second-open Oops.  This patch addresses the
+  unbind/rebind cdev_init() UAF across device_dax and fsdev_dax as well
+  as cross-driver rebind safety, and can be rebased onto [2] if it lands
+  first.
+  [2] https://lore.kernel.org/nvdimm/20261209-junhomax-fix-dax-open-disabled-device-v1-1-e00f57ea93b7@xcena.com/
+- Tested under KASAN + LOCKDEP + DEBUG_MUTEXES in KVM across 23 fresh
+  boots (0 warnings, 0 KASAN, 0 LOCKDEP):
+  * device_dax unbind -> bind -> unbind -> close -> open/mmap (3/3)
+  * device_dax -> fsdev_dax cross-rebind with live fd+VMA: new open
+    routes to fsdev_fops (mmap -> -ENODEV), stale device_dax fd mmap
+    fails -ENXIO, stale VMA faults SIGBUS (3/3)
+  * fsdev_dax unbind -> bind -> unbind with open fds (3/3)
+  * device_dax -> kmem (open -> -ENXIO) -> fsdev_dax -> device_dax
+    round-trip with open fd (3/3)
+  * parent cxl_region unbind (unregister_dev_dax -> cdev_device_del)
+    with open fd+VMA (3/3) and under concurrent open/mmap/fault (3/3)
+  * concurrent multi-threaded open/mmap/fault racing 25 live
+    device_dax <-> fsdev_dax transitions per boot (5/5; 56,955 opens,
+    15,796 mmaps, 7,755 SIGBUS)
+
+Tooling note:
+Surfaced during automated QEMU/KVM lifecycle testing.  An AI coding
+assistant helped draft the initial analysis, patch, and changelog;
+I reviewed all code changes and verified the fix under KASAN+LOCKDEP
+in KVM.
+
+ drivers/dax/bus.c    | 51 +++++++++++++++++++++++++++++++++++++++++++++++++--
+ drivers/dax/bus.h    |  2 ++
+ drivers/dax/device.c | 32 +++++++++-----------------------
+ drivers/dax/fsdev.c  | 25 ++++---------------------
+ 4 files changed, 64 insertions(+), 46 deletions(-)
+
+diff --git a/drivers/dax/bus.c b/drivers/dax/bus.c
+index b809e1a26..d75f325fd 100644
+--- a/drivers/dax/bus.c
++++ b/drivers/dax/bus.c
+@@ -2,10 +2,13 @@
+ /* Copyright(c) 2017-2018 Intel Corporation. All rights reserved. */
+ #include <linux/memremap.h>
+ #include <linux/device.h>
++#include <linux/module.h>
+ #include <linux/mutex.h>
++#include <linux/cdev.h>
+ #include <linux/list.h>
+ #include <linux/slab.h>
+ #include <linux/dax.h>
++#include <linux/fs.h>
+ #include <linux/io.h>
+ #include "dax-private.h"
+ #include "bus.h"
+@@ -464,12 +467,13 @@ static void free_dev_dax_ranges(struct dev_dax *dev_dax)
+ static void unregister_dev_dax(void *dev)
+ {
+ 	struct dev_dax *dev_dax = to_dev_dax(dev);
++	struct cdev *cdev = dax_inode(dev_dax->dax_dev)->i_cdev;
+ 
+ 	dev_dbg(dev, "%s\n", __func__);
+ 
+ 	down_write(&dax_region_rwsem);
+ 	kill_dev_dax(dev_dax);
+-	device_del(dev);
++	cdev_device_del(cdev, dev);
+ 	free_dev_dax_ranges(dev_dax);
+ 	put_device(dev);
+ 	up_write(&dax_region_rwsem);
+@@ -1449,6 +1453,44 @@ __weak phys_addr_t dax_pgoff_to_phys(struct dev_dax *dev_dax, pgoff_t pgoff,
+ }
+ EXPORT_SYMBOL_GPL(dax_pgoff_to_phys);
+ 
++static int dev_dax_open(struct inode *inode, struct file *filp)
++{
++	struct dax_device *dax_dev = inode_dax(inode);
++	struct dev_dax *dev_dax =
++		to_dev_dax(kobj_to_dev(inode->i_cdev->kobj.parent));
++	const struct file_operations *fops = NULL;
++	struct dax_device_driver *dax_drv;
++	int rc;
++
++	rc = device_lock_interruptible(&dev_dax->dev);
++	if (rc)
++		return rc;
++
++	if (dev_dax->dev.driver) {
++		dax_drv = to_dax_drv(dev_dax->dev.driver);
++		if (dax_drv->fops && dax_get_private(dax_dev))
++			fops = fops_get(dax_drv->fops);
++	}
++
++	if (!fops) {
++		device_unlock(&dev_dax->dev);
++		return -ENXIO;
++	}
++
++	replace_fops(filp, fops);
++	if (filp->f_op->open)
++		rc = filp->f_op->open(inode, filp);
++	device_unlock(&dev_dax->dev);
++
++	return rc;
++}
++
++static const struct file_operations dev_dax_fops = {
++	.llseek = noop_llseek,
++	.owner = THIS_MODULE,
++	.open = dev_dax_open,
++};
++
+ static struct dev_dax *__devm_create_dev_dax(struct dev_dax_data *data)
+ {
+ 	struct dax_region *dax_region = data->dax_region;
+@@ -1457,6 +1499,7 @@ static struct dev_dax *__devm_create_dev_dax(struct dev_dax_data *data)
+ 	struct dev_dax *dev_dax;
+ 	struct inode *inode;
+ 	struct device *dev;
++	struct cdev *cdev;
+ 	int rc;
+ 
+ 	dev_dax = kzalloc_obj(*dev_dax);
+@@ -1533,7 +1576,11 @@ static struct dev_dax *__devm_create_dev_dax(struct dev_dax_data *data)
+ 	dev->parent = parent;
+ 	dev->type = &dev_dax_type;
+ 
+-	rc = device_add(dev);
++	cdev = inode->i_cdev;
++	cdev_init(cdev, &dev_dax_fops);
++	cdev->owner = THIS_MODULE;
++
++	rc = cdev_device_add(cdev, dev);
+ 	if (rc) {
+ 		kill_dev_dax(dev_dax);
+ 		put_device(dev);
+diff --git a/drivers/dax/bus.h b/drivers/dax/bus.h
+index bfc31923f..daaf94c2a 100644
+--- a/drivers/dax/bus.h
++++ b/drivers/dax/bus.h
+@@ -11,6 +11,7 @@ struct dev_dax;
+ struct resource;
+ struct dax_device;
+ struct dax_region;
++struct file_operations;
+ 
+ /* dax bus specific ioresource flags */
+ #define IORESOURCE_DAX_STATIC BIT(0)
+@@ -42,6 +43,7 @@ struct dax_device_driver {
+ 	struct device_driver drv;
+ 	struct list_head ids;
+ 	enum dax_driver_type type;
++	const struct file_operations *fops;
+ 	int (*probe)(struct dev_dax *dev);
+ 	void (*remove)(struct dev_dax *dev);
+ };
+diff --git a/drivers/dax/device.c b/drivers/dax/device.c
+index d0c9b4e03..c142c0362 100644
+--- a/drivers/dax/device.c
++++ b/drivers/dax/device.c
+@@ -4,7 +4,6 @@
+ #include <linux/pagemap.h>
+ #include <linux/module.h>
+ #include <linux/device.h>
+-#include <linux/cdev.h>
+ #include <linux/slab.h>
+ #include <linux/dax.h>
+ #include <linux/fs.h>
+@@ -13,6 +12,8 @@
+ #include "dax-private.h"
+ #include "bus.h"
+ 
++static struct dax_device_driver device_dax_driver;
++
+ static int __check_vma(struct dev_dax *dev_dax, vma_flags_t flags,
+ 		       unsigned long start, unsigned long end, struct file *file,
+ 		       const char *func)
+@@ -20,7 +21,8 @@ static int __check_vma(struct dev_dax *dev_dax, vma_flags_t flags,
+ 	struct device *dev = &dev_dax->dev;
+ 	unsigned long mask;
+ 
+-	if (!dax_alive(dev_dax->dax_dev))
++	if (!dax_alive(dev_dax->dax_dev) ||
++	    READ_ONCE(dev->driver) != &device_dax_driver.drv)
+ 		return -ENXIO;
+ 
+ 	/* prevent private mappings from being established */
+@@ -336,6 +338,9 @@ static int dax_open(struct inode *inode, struct file *filp)
+ 	struct inode *__dax_inode = dax_inode(dax_dev);
+ 	struct dev_dax *dev_dax = dax_get_private(dax_dev);
+ 
++	if (!dev_dax)
++		return -ENXIO;
++
+ 	dev_dbg(&dev_dax->dev, "trace\n");
+ 	inode->i_mapping = __dax_inode->i_mapping;
+ 	inode->i_mapping->host = __dax_inode;
+@@ -367,11 +372,6 @@ static const struct file_operations dax_fops = {
+ 	.fop_flags = FOP_MMAP_SYNC,
+ };
+ 
+-static void dev_dax_cdev_del(void *cdev)
+-{
+-	cdev_del(cdev);
+-}
+-
+ static void dev_dax_kill(void *dev_dax)
+ {
+ 	kill_dev_dax(dev_dax);
+@@ -382,10 +382,8 @@ static int dev_dax_probe(struct dev_dax *dev_dax)
+ 	struct dax_device *dax_dev = dev_dax->dax_dev;
+ 	struct device *dev = &dev_dax->dev;
+ 	struct dev_pagemap *pgmap;
+-	struct inode *inode;
+-	struct cdev *cdev;
+ 	void *addr;
+-	int rc, i;
++	int i;
+ 
+ 	if (static_dev_dax(dev_dax))  {
+ 		if (dev_dax->nr_range > 1) {
+@@ -436,19 +434,6 @@ static int dev_dax_probe(struct dev_dax *dev_dax)
+ 	if (IS_ERR(addr))
+ 		return PTR_ERR(addr);
+ 
+-	inode = dax_inode(dax_dev);
+-	cdev = inode->i_cdev;
+-	cdev_init(cdev, &dax_fops);
+-	cdev->owner = dev->driver->owner;
+-	cdev_set_parent(cdev, &dev->kobj);
+-	rc = cdev_add(cdev, dev->devt, 1);
+-	if (rc)
+-		return rc;
+-
+-	rc = devm_add_action_or_reset(dev, dev_dax_cdev_del, cdev);
+-	if (rc)
+-		return rc;
+-
+ 	run_dax(dax_dev);
+ 	return devm_add_action_or_reset(dev, dev_dax_kill, dev_dax);
+ }
+@@ -456,6 +441,7 @@ static int dev_dax_probe(struct dev_dax *dev_dax)
+ static struct dax_device_driver device_dax_driver = {
+ 	.probe = dev_dax_probe,
+ 	.type = DAXDRV_DEVICE_TYPE,
++	.fops = &dax_fops,
+ };
+ 
+ static int __init dax_init(void)
+diff --git a/drivers/dax/fsdev.c b/drivers/dax/fsdev.c
+index 598604bf5..352248c8d 100644
+--- a/drivers/dax/fsdev.c
++++ b/drivers/dax/fsdev.c
+@@ -4,7 +4,6 @@
+ #include <linux/pagemap.h>
+ #include <linux/module.h>
+ #include <linux/device.h>
+-#include <linux/cdev.h>
+ #include <linux/slab.h>
+ #include <linux/dax.h>
+ #include <linux/uio.h>
+@@ -108,11 +107,6 @@ static const struct dax_operations dev_dax_ops = {
+ 	.recovery_write = fsdev_dax_recovery_write,
+ };
+ 
+-static void fsdev_cdev_del(void *cdev)
+-{
+-	cdev_del(cdev);
+-}
+-
+ static void fsdev_kill(void *dev_dax)
+ {
+ 	kill_dev_dax(dev_dax);
+@@ -217,6 +211,9 @@ static int fsdev_open(struct inode *inode, struct file *filp)
+ 	struct dax_device *dax_dev = inode_dax(inode);
+ 	struct dev_dax *dev_dax = dax_get_private(dax_dev);
+ 
++	if (!dev_dax)
++		return -ENXIO;
++
+ 	filp->private_data = dev_dax;
+ 
+ 	return 0;
+@@ -281,9 +278,7 @@ static int fsdev_dax_probe(struct dev_dax *dev_dax)
+ 	struct dax_device *dax_dev = dev_dax->dax_dev;
+ 	struct device *dev = &dev_dax->dev;
+ 	struct dev_pagemap *pgmap;
+-	struct inode *inode;
+ 	u64 data_offset = 0;
+-	struct cdev *cdev;
+ 	void *addr;
+ 	int rc, i;
+ 
+@@ -354,19 +349,6 @@ static int fsdev_dax_probe(struct dev_dax *dev_dax)
+ 		       __func__, phys, pgmap_phys, data_offset);
+ 	}
+ 
+-	inode = dax_inode(dax_dev);
+-	cdev = inode->i_cdev;
+-	cdev_init(cdev, &fsdev_fops);
+-	cdev->owner = dev->driver->owner;
+-	cdev_set_parent(cdev, &dev->kobj);
+-	rc = cdev_add(cdev, dev->devt, 1);
+-	if (rc)
+-		return rc;
+-
+-	rc = devm_add_action_or_reset(dev, fsdev_cdev_del, cdev);
+-	if (rc)
+-		return rc;
+-
+ 	/* Set the dax operations for fs-dax access path */
+ 	rc = dax_set_ops(dax_dev, &dev_dax_ops);
+ 	if (rc)
+@@ -389,6 +371,7 @@ static int fsdev_dax_probe(struct dev_dax *dev_dax)
+ static struct dax_device_driver fsdev_dax_driver = {
+ 	.probe = fsdev_dax_probe,
+ 	.type = DAXDRV_FSDEV_TYPE,
++	.fops = &fsdev_fops,
+ };
+ 
+ static int __init dax_init(void)
 
