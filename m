@@ -1,94 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798043476;
-	b=G5gAacuRZe9OQIN6ILfie1wBxeo76BIf195wtjH/N59JU2WnL3Rmkvl9FmLo2JFJD1fg
-	 zOPVSHMswlgyLY67F7OK+WEpJbjWUsvJXpT044Rd0vOtqSF83iavnP+OhWxrhXjskOyIR
-	 Ck0fmOpwxuzAKBC4aT3QPAMKbo0JtioHZWtToLgJCmmXNvJMXueGprNP09YQNKapaVKyH
-	 bJsWnaWbBsDS8nVZrt1gB9FN0IColWm4Faf1Crne3ey6rejE14sEw6m8+mhU6YTu2Lqwf
-	 pDPvA5JF6M5tmY8vFmpADaCsZYo9SslVNCk1yXFdZ9C15i5kE328z6GCH3aetHa5aHA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798043476;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798043541;
+	b=X02PHD05DFDC1lrvEqoZbmbFomxJOgB3NRSRpludmkk6ByjdxOnWyXXTrhk1U80j7fCw
+	 crKVbWoVCLgcCJL/hMyiegJTXg8QdoVoiDWNAhAVMRoNi5zkwA9G38J70MZM8nWmhW38R
+	 amGB4vytHycafPHr4xvBMHTpkhUloeXDXAFQUkXb6tZGF1Gb0/d0tnXh5mpqVpeW92g+3
+	 ulMX95XBYXpcOp2o+YQYlFytwrYvZzV5BFKIyj6rTio8L11Yu5YR6RCy08HGE363luya+
+	 yZjHegp0hfKJZiBorrd6MvGEGyZK4+rasIXvRJaAiKAnh8XikTgIovvcx2fIUESpNlw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798043541;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=jtXXluT8szB3YsgjWmoA8zSbEKdhfuGbSvcPx1lKcSk=;
-	b=zHDgY+KkOxn0Lk9ZWvu2abyPAN+FHUSUTQm/GQeSk6MRie88kdOHvjvoBsNAS5kHhF44
-	 MT3p/rzeC8/OpGNpcsttXFDKvtFzKwoXnWY/9LdaFoNk8OMejGax4z629tyGmgznybhqJ
-	 wkwVc5P4ADea4pLpCq7o6ViiY/gJ2SntuX1pkC7GjOgyd6AVvF6oLn/F9g28YFZ+LwbsA
-	 uawQyJ5Gd7+XHeG6D7mnL1GoJHjdd4mCF9yYivtaRbcGS3ICokdM0OTSedakTN+BbZa/+
-	 YfUV85sUrpIrcaJgtohiya1HxyQ1e2nBJWhVsIKNPrNrFMI0rP2DyjTq3fSLQ8WQcow==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=D/5VHr4izHRqiTBFRK58x4UTpFMd/jKBHR/kHos7Z68=;
+	b=emGws+LaL4gxZZE2yKjguzLmVPozPTZzOwmmQaPHSrG967lV4UBPZ+PtCKDXRfPb2DzA
+	 dATuW0Xdr8MaqX1rJ7RcaU2yNe0AHMwEFJnbh58NdWqXtdPTdIdd2fLUbdaA0r+2qloF2
+	 ljX40d7jIRJiY8Bhfr8yNBR80b3KfRhjwnqXrEug4Y9PXj9w+fo3Pjs2oT230pF8/SmV1
+	 6Rm+/LSO1ng7p3SYgO0CEV4ehQPlstZ4Kq7y82zfn/8FGlKShjzNJyy9krXWQ7aVwx5h7
+	 ljJvZXHKJvCe9gQXCcc6yHa+jSCcUnjACjk7Cliy0DDDYLblwUgjJJOl2cwSouHEICg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0XA1YukJ;
-	arc=none smtp.remote-ip=209.85.210.54
-Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v+fKNgc5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D69606A336
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:31:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05D69606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 031CE606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:32:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 031CE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0XA1YukJ
-Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-86611ce2fabso1259731a34.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:31:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v+fKNgc5
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b8f37c79b2so20933937b3.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:32:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798043540; cv=none;
+        d=google.com; s=arc-20260327;
+        b=q7rWO1BhWv9Nmgea7FJXAe8f4rxjJgCEXjN5rJqs3WbFz+XJY2cUeajFfleEj3s9yv
+         6HNvmdZWiyhrJJxMnk+/XPTlS1wFcu3KstWJOoDQS4HBOTKJ/lPllXVLsnyr96ycVRHW
+         bGDyLIbPt4dLmTZb98UOi7i63EX6aLnE2E3iISkFUiE8OPnJBzLh+zTlWnrLbkTGmPGs
+         1bl2TaIu9Kw7pLk3FDXDTEtyGBKoIVvPSgMAELZvMqxkTt4SyW6tR3no6d03anVs9dFx
+         whUQO4ALo6QbiynSKg0tRoZ+s1NGRCi/ntYMfTCJ1jCEYR/BP9R2w/Ws/aEZar+OO40p
+         7sEQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=D/5VHr4izHRqiTBFRK58x4UTpFMd/jKBHR/kHos7Z68=;
+        fh=eYv5f7nBcdWA7KcTxs3we/WlK+EK6KVCj2aW+PldCCQ=;
+        b=UpVXfz75ALKhuArB5TrFnnBe0Ov0RnBWTcAJDvuscVMju3sYdRAsIvoAzdZYOidBfY
+         2Kj+qdCJEnSoA8eioiKrTZuDBGLQjpVjC483XkIPgkNPk3vtBn4C8TazBMkAqXikzFBy
+         aSHnCm8n3itVZuP4oRhS74SZq5IOhOeoRbPNfbJosRjMUoZPcqiWbLM/+CEOQU2zrgT8
+         pu1XIjfaV16Ddovup6K9SG9RUg/ksS7NHbLUOFY4dRd6Ok2k/SAE+oFAWjzcNOoN1ATT
+         0Kp09ghUDp7cbtDWbOtqHEZF6hYgyISGr6j17rlhdTdxoToUbDl/13iA8miwzdd3RIqw
+         yezQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798043475; x=1798648275; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jtXXluT8szB3YsgjWmoA8zSbEKdhfuGbSvcPx1lKcSk=;
-        b=0XA1YukJ6TgnM0WV0cMAZqR+AnG/qBync/6LJV1+Nd+TvZO11UWOre7yFnamM9E+QF
-         kqb1n9/iZqB5bmC8mZtAE7ORKbIUcpO1JCgl6xtAQMGi4qJvk6yg0a4vDinBDQ8ajbc3
-         +tboBB6DO5OBK4eoMCihJgZMCN5qDFKCp9FJ+Zs83T4vGkRL1kPJdmCDnDG/sm2QTPqs
-         ahGnyHhLAjcjCroesnmYVo+umYn3OXS85DYM2Quip9dahPCyFDpiD4g6fSlkoX0D7H5s
-         3f5SR8HrxZfClBQmpD+Z5tP044XujgVHAoRv0UHUigKROOHupFMbfoZmS4AcciPotnrY
-         lknA==
+        d=gmail.com; s=20260707; t=1798043540; x=1798648340; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=D/5VHr4izHRqiTBFRK58x4UTpFMd/jKBHR/kHos7Z68=;
+        b=v+fKNgc5lWtJFHAQmDBfwNS1VY0+ZNwiqLz8FN8fQkIk0C0eYfgdNZ1gBieauAjZF1
+         T8nw8XSiYz9cGKO6f13/fEyshXeA4oINPiQ7/PoWQEDjPgP6B+hWMfWKGt0n0EK58gAV
+         ejWkOSilyXBnsF8g5a9tFMHFZXklhXjpyzxIOBruCe8iSrhKZzOAp9k48HdzfHRoIBNf
+         MAvFelTU9z/2tZkhZ6DaUXJmNXsT6nba8GPJ4wUOKP4FeM+qGZdUpNBxYlteP2fouAZU
+         BDq6ScAopIrsfgVn/Jx8KwrQh+vlmh+7R5SvlY1/zvbmQTTNh9MBytYnGg73OA3YnJjs
+         O9ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798043475; x=1798648275;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jtXXluT8szB3YsgjWmoA8zSbEKdhfuGbSvcPx1lKcSk=;
-        b=c++G6rGBbDpQSSuNHpVepT8sUv7V9Kp7KhJrcAlZ86ErpZTt9spu16H7GAVsshRI49
-         knvOJFF+31BN+YTqPV0nHpSWKQcg85myx7bTJ9RWcYPIQ3gs6OOT3oP5xmMEsQK+xwS1
-         XBwCrSW5hEh2c9itvjyIXSNJ3Sc0XbAJnZDX69fMjVCBZHD+YivfpmEs/FcKJxN8A0S6
-         YECsxpx77zX5y3D5VaFQ4KeSAxump9DSPZAfPEYwQ5hX/z5Baxeijcl9FM06MRgOtYOY
-         lyIMdhBqVHTZExL+QAfdjc80vy0VlRXvewb+udUniB0DeHyrZ7qrOiLE9uXEIK+Zd+Ef
-         f17g==
-X-Forwarded-Encrypted: i=1; AL+hErHjd7jlcvg6mJEruzxI+LMBK05gke8eWux7XyTdeH6s9t8N5hRqUjpyAwv7Yy/sdXktYfL3glkXhTvYB6o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvU3b3zU56LEhpRH9Ki44vDFJ9bfTrHxdIrigJIwSr5HqxIzrb
-	/bmtw3meVssxQd5SQlmtIV6fxJpOHvgCfIOXJamyDFEQf/jOpbXDra+6Sv0SlNLd
-X-Gm-Gg: AZFdTZevoG0XD2gwW0NmfjrkD1NicGj0zlRTlNV9gbO9cWeUaqT4krNd3gFodOLazcU
-	9+OKvXxuELk4anzxXQVo2FgO1+AF8+VarNQakNFLaT2/hNO8O/6q+lViWq1wFboLL+h9yMIkjIb
-	qzWv0PV/vLxsiUG2oRBB1Zi+gipjaz9DqUKSCPu9IFyqdSJ5J5n6nkU1eVplUr3HruL/ObcjiW2
-	XHqOkM7+oHa711TmjofC34lLyo4drkRoE0gcws9XjxTTjNWP+sEnwaiKqoNw5ednWerIgOQd/yz
-	JdExJqOf076uRt9Twj8X/H+ooLZ/sovvpBOr0VHb6xC7Q0/rUCc0DQ45M+vQB/TX3Xbd9Pd5jay
-	dmm5A24gVriusP29xaejjvv4XhdfURWDaANhgTq3AcHPkflmpN/+3B0OpPxsoqTtyvbsyrcodx0
-	8aaeQ2qjQBDFo/Lt33Huu4q1sOuKLr+m21TYArMW5mKZJ+osdDSOUpKdMtcTcE9vZtOtUPEgz8p
-	5wR8QpF9P2hEF2Z9M1KJMJ5gYDGkUJldunExTZNMe5HJAeEj3c9ne9ujxK5YOSVQk1mqJHB99VN
-	CFYh0dNhPrkuBjVnpyr/omNaSu3gvF0hKwWdWcMFZ9TD+kDFt2GwzjIddOwzVCAnpzbJkTPPo9T
-	3NrdAJOI2W8dZ66ZQQyekrNM7WDm5mjfAcrhSCCQo2ouaIrC+8nr5CN2VuPsm
-X-Received: by 2002:a05:6830:44a5:b0:863:ad49:1f74 with SMTP id 46e09a7af769-8668402612cmr5008874a34.9.1798043475045;
-        Wed, 23 Dec 2026 08:31:15 -0800 (PST)
-Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1dbed4sm15051042a34.17.2026.12.23.08.31.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 08:31:14 -0800 (PST)
-From: Luyao Bai <bailuyao1997@gmail.com>
-To: Sven Peter <sven@kernel.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Abdel Alkuor <abdelalkuor@geotab.com>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] usb: typec: tipd: Clear interrupts first for TPS25750
-Date: Wed, 23 Dec 2026 16:31:11 +0000
-Message-ID: <20261223163111.3461329-1-bailuyao1997@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1798043540; x=1798648340;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=D/5VHr4izHRqiTBFRK58x4UTpFMd/jKBHR/kHos7Z68=;
+        b=v8RedOthap3Ktldmvcwlz9YLtMjj3/8reXqHJDD7eIb11SCq3KYdUThr/LYLAmW+cy
+         /vD3k8ld2uccbG482Ymzf1aFL8LdZ77tHerfyXphN2MzUijMx8CY6gqvoijREilXTQXw
+         g8HkPRQHnUq0Njw2EGFrS1u+pA7Dcsr8Zelz4tKUQX1iKmqhR9foq1c96V8tJ1qEGuys
+         PCpk/9yJwqP3KpAkjkl+oQIwvTTqMrA32k+DiadPM3jHd2+fRgYFsAPJCTc5tldvmTHb
+         y4K4pJNfa+qUT+q5W3iyDM3yybFwSLSdm5YlBmlT+B6yE0S0WEF3E1nEMLLkmU/dCSVM
+         6Ozw==
+X-Forwarded-Encrypted: i=1; AL+hErGSNudJpD4lPK8bclSwuk2b/BYyYGVYa3GfzTL314N5+ON8uXobhB0BUFzUC2eTcMn5KCVCLJdfGXNFDQQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0vJIXMs8+q3qsAhllki/MRlltmYCuuB0E1II8urzBdUv9ummp
+	kwYN3oNNFLdy0aX4BRQ9uQGcqwbLsxcn804U+plLpwD1kysjMrO6ywNRqIUAsUXFonzRpRy5GUm
+	AN+//b3yS7Ziac3ozckQJA7XuULQFUSs=
+X-Gm-Gg: AZFdTZenELiR2acHKPLwxxY+1D/FyZ3Ig2jmwdLpHmk9Fnfrz0ptksEFS8I7bHz2ZHG
+	7DM1rgCjPxYypLmui4jT6dq0BEjY3fFJYTPxFPkOaK834sASJwG8V/SiOTEeYtCK19bWpHXkp/c
+	JEM7ljtIQUJepDQsFMwirPCZSzy/ySMwJ9IpgkQaKIM39S53dEQAcPd6x3emMQtDEO3+21GBWaA
+	aJzWP1aqUutr0jlxvuyo0hNl0hNRSyKYWlVOBMkAehrbdZzgnv0catjbQwszViH7Ku4LcVlH3nP
+	a2UjNXLpyteKpeI2Bq7fMCWXd1rC4V4Qs6+VoxWuVKiHKcP8xZ0qmbW/J6FD1IWGkK+EGDhC5GH
+	Nb8E4T/wnAKE7f091Wi6c0CvUS+umvC5KFRQCKk/xJA5lCov80ghIe+q0zZCASAxRXw5c4vIcYK
+	cgnIQ=
+X-Received: by 2002:a05:690c:450e:b0:8b3:b779:fb2c with SMTP id
+ 00721157ae682-8b911a78552mr25678557b3.29.1798043539935; Wed, 23 Dec 2026
+ 08:32:19 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,76 +105,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <179790647555.33736.13837188157915614869@gmail.com>
+ <179802600280.3646083.1912140611308737449.b4-review@b4> <CAOhL8pZjPQ1Pq8xSnGOYuH67aHo2ODwNsOBXdMVgYvcbvYtskg@mail.gmail.com>
+ <896628182.2064896.1798042031581@kpc.webmail.kpnmail.nl>
+In-Reply-To: <896628182.2064896.1798042031581@kpc.webmail.kpnmail.nl>
+From: =?UTF-8?B?5LiB5rOw5qOL?= <yinshibai114@gmail.com>
+Date: Thu, 24 Dec 2026 00:32:04 +0800
+X-Gm-Features: Aa3M54pwn7O7XFf2YcdvFb1H475dcjebexubWimYuEQ-ynxZ21UJu5FtIfCqUg0
+Message-ID: <CAOhL8pYXekE4=h32FkqR8dzdQimTXu+GNh2JZM6AudGUaQiwQg@mail.gmail.com>
+Subject: Re: [PATCH v2] selftests/run_kselftest.sh: Report failures for
+ missing collections
+To: Jori Koolstra <jkoolstra@xs4all.nl>
+Cc: Shuah Khan <shuah@kernel.org>, Hangbin Liu <hangbin.liu@linux.dev>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-tps25750_interrupt() reads INT_EVENT1, reads the status registers,
-handles the plug event and only then writes the events back to
-INT_CLEAR1. An event that occurs again between the read and the clear is
-cleared without being handled: if the plug is removed right after the
-handler has registered it, no plug event is left pending and the partner
-stays registered with nothing plugged in.
+Hi Jori,
 
-Commit be5ae730ffa6 ("usb: typec: tipd: Clear interrupts first") fixed
-this in cd321x_interrupt() and tps6598x_interrupt() but missed
-tps25750_interrupt(). Clear the interrupts right after reading them
-here too.
+Sounds good, I'll drop this patch.
 
-This was found with a static analysis script. The hit was then checked
-by an AI code review agent, and I confirmed it by reading the code.
+On Wed, Dec 23, 2026, Jori Koolstra wrote:
+> Is there a reason you're interested in run_kselftest.sh specifically?
 
-Reproduced in QEMU with a test module that emulates the TPS25750
-registers on a software I2C adapter and removes the plug right after the
-handler has read the STATUS register: the partner stayed registered in 5
-of 5 rounds without this patch and was unregistered in 5 of 5 with it.
+Nothing specific -- I'm new to kernel contributions and started looking
+at KUnit and kselftest because they are easy to build and run locally in
+a small VM/container without needing special hardware. I happened to
+read through the runner scripts while getting familiar with the setup.
 
-Fixes: 7e7a3c815d22 ("USB: typec: tps6598x: Add TPS25750 support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
----
- drivers/usb/typec/tipd/core.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+Thanks again for the feedback, and happy holidays!
 
-The fix, this changelog and the test code were drafted with an AI coding
-assistant; I reviewed the analysis and the change before sending.
+Best,
+Taiqi
 
-diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
-index 02539378ffed..b9975d885ece 100644
---- a/drivers/usb/typec/tipd/core.c
-+++ b/drivers/usb/typec/tipd/core.c
-@@ -987,16 +987,18 @@ static irqreturn_t tps25750_interrupt(int irq, void *data)
- 	if (!(event[0] | event[1]))
- 		goto err_unlock;
- 
-+	tps6598x_block_write(tps, TPS_REG_INT_CLEAR1, event, 11);
-+
- 	if (!tps6598x_read_status(tps, &status))
--		goto err_clear_ints;
-+		goto err_unlock;
- 
- 	if (event[0] & TPS_REG_INT_POWER_STATUS_UPDATE)
- 		if (!tps->data->read_power_status(tps))
--			goto err_clear_ints;
-+			goto err_unlock;
- 
- 	if (event[0] & TPS_REG_INT_DATA_STATUS_UPDATE)
- 		if (!tps->data->read_data_status(tps))
--			goto err_clear_ints;
-+			goto err_unlock;
- 
- 	/*
- 	 * data/port roles could be updated independently after
-@@ -1009,9 +1011,6 @@ static irqreturn_t tps25750_interrupt(int irq, void *data)
- 
- 	tps->status = status;
- 
--err_clear_ints:
--	tps6598x_block_write(tps, TPS_REG_INT_CLEAR1, event, 11);
--
- err_unlock:
- 	mutex_unlock(&tps->lock);
- 
-
-base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
--- 
-2.43.0
-
+On Thu, Dec 24, 2026 at 12:07=E2=80=AFAM Jori Koolstra <jkoolstra@xs4all.nl=
+> wrote:
+>
+> Hi Taiqi,
+>
+> > Op 23-12-2026 16:17 CET schreef =E4=B8=81=E6=B3=B0=E6=A3=8B <yinshibai1=
+14@gmail.com>:
+> >
+> > Fair point -- I spotted this by inspecting run_kselftest.sh alongside
+> > runner.sh (which already checks for missing test files) rather than
+> > hitting it in a real deployment.
+> >
+>
+> Then I would suggest dropping it for now, until this happens for someone
+> for real.
+>
+> > If maintainers feel this case is too unlikely to warrant the extra
+> > logic in run_kselftest.sh, I'm happy to drop the patch.
+> >
+>
+> Is there a reason you're interested in run_kselftest.sh specifically?
+>
+> Best,
+> Jori.
