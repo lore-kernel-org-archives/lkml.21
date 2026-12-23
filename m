@@ -1,59 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797997718;
-	b=Ng0pj87o7OWDraO2ANxDos9U3SLr336JSlgAT01VVKz/mpLK65zm86OLTyZ7oJ82yaRG
-	 tcxJsTEnGw3zx/IDHQV7Tg5Q3U3YKdUU93JrYpda6qkPNAUd6k/HBBPaoRVg5Q5lHwGRx
-	 +SGM2mPtZ4sMZkb4cS59GO7M8XVipXugTWArl4vOeKqOR11dQNj+mD09pr5eCK/n0Vo24
-	 Ey4v4MBXeqiIcHKOuQascx5hdP88pQrb+Xh2kRBiJTnHKjmNhI6ym8vcRrKcd1zk+CXfy
-	 OgUu80CTCeoQrE5WzXJOi/3RnxN8peGXuxPc41N3VI5BRQvB3jd1mNSEaqGryzqGP6Q==
+	t=1797997787;
+	b=nbf4Fx7RMGDxKGJLOAHBIUBSVq/HScBYg8Epe0/NzorBhaYnXyKOmIrBPVnNo0WuinGw
+	 JEnxBTzjdN57g/hqfOLTnXPy1F84kJP9oe0q8Ly4/32w05LMITOASTpd3CGOA13AHSgd0
+	 21w87V6gglDK3hNZPUy/MpoJRj41vG0rHM241BHJIb+BLlwp4Vzm+wOVaQmvJoMHBDJt2
+	 0Dbz2ovImuaH28F40922nklz9Mk8exuwLUNradCAgTbaRZ4EuJVanPZ+z6F58bZbaSBKO
+	 bVlJQvjqS4bfwumUfqQc5BjKMB8LG2AE4fxfhJ9POug7kEUGvvgJmSrJRiiKTpQGaHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797997718;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=UVDWoqRzLdnYqvDLss6vi0B/75ly8YMoknHgT8XNl44=;
-	b=SP9CYgrYNL6uZifvUyrQEkwAmOe5VNMUVyM2Pw1X9TWwlUjQ6R//Dp1P8zNviXLedn0R
-	 mnne7ct5PNnEWpNPtGl8A0atYe9Z+2uXjPZT9o0zIMabMg35DkJwOnkludi2t1EbvcR9k
-	 7u9PH6xKkfE+DytJCArGU3eIrF5tykSgRKQXz/FiWpE/2yQ1SfLNTl63w9gh41GN9O+PB
-	 3r6iHSROSk/3TRdr2S0MDCML05uhjAHcyGVd6KfF2MHbamPxceVSsY85FMB2xS8AhdcrT
-	 hSfLITBtrzgThUMXIb0QPjGM+FH4O72O4ezGKH5+sagK+1pqBieciwhtuBoL2FrTUZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797997787;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wAkvfmAVuRk5dtG7Sk4JqHNxNNW0teGsZWdishsh60U=;
+	b=jU6aI/vORcK4R2KmOGCcpmED/ENzvw5dkEWOfOpMeF1VwVbjSaqNd8qpayhumh3P35sO
+	 aWe5B8X2MO1lDMf6KJ53yGK2bmqRY/Xky1FDDlQHJbIqSQ0CZBBHlcjfGYTNXtUbr7fgl
+	 FyANqoE7TVpNNvfTh6lApX3Bxv8xHAaAe+dtBW0RfisXRKxhtX3BVgB76yo9ckX+bppBU
+	 eqhINVd7QBIS/aCBI/8ZZsAxdi/Ezxe3yDms022DPCCkBBDZ4+JRXVrIheeNVz4X34quj
+	 BwMfNWR2J1EmdeYI7HSNcnqC/MOrywWIDNY6nzomXTFkVHsYP9l6ttczLKyelEkgP8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hShJLhIZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XFYbYx9H;
+	arc=none smtp.remote-ip=209.85.222.172
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5BFE606A31A;
-	Wed, 23 Dec 2026 03:48:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E70CA606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:49:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E70CA606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hShJLhIZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45B931F000D9;
-	Wed, 23 Dec 2026 03:48:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797997717;
-	bh=UVDWoqRzLdnYqvDLss6vi0B/75ly8YMoknHgT8XNl44=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=hShJLhIZm4FcXeKu1hnj8A08rC/kZ5J2ijxY2kkisO9gR8us0i70O2Mt/0h7lJabh
-	 43mdRwkDyvYfuZdRa3Ju01ud9mm01isg0u9rGHmvo6hvgxAUXExjcR+m6TdUUItzmq
-	 yG1DEJyAKs6qLP/oGFWUcO0q5Y6ITYNHLL/1BnH4A2LcbgQRAVjG8o5dTBHp70ASuH
-	 3iXt7un+bQjLxKTC3TnLw7FAR1PIYb0jUyPtX9tWq4Ft2GbGaOWbksM67xQM0DHDpm
-	 J4RhdEXRtXE+NuEW3SjZcobXSptrxjWGmKwPXFTDgxAmo9vWys47FrN4wNSF1BMrt9
-	 mV6TQHrcLeIPQ==
-Date: Tue, 22 Dec 2026 21:48:36 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Cc: Jingoo Han <jingoohan1@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-	Nirmal Patel <nirmal.patel@linux.intel.com>,
-	Jonathan Derrick <jonathan.derrick@linux.dev>,
-	konrad.dybcio@oss.qualcomm.com, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v10 3/4] PCI: dwc: Add dw_pcie_mask_msi() to mask chained
- MSI without freeing domain
-Message-ID: <20261223034836.GA3606770@bhelgaas>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XFYbYx9H
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-9543c361cb3so155013485a.3
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:49:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797997786; x=1798602586; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wAkvfmAVuRk5dtG7Sk4JqHNxNNW0teGsZWdishsh60U=;
+        b=XFYbYx9HOM4cvHruT72JFE381NqivrGLLMOsMDkHtAS88dE6v3frUMm/bhbk/F1hzK
+         LDS6Ku4I2w6o8iT8SgPq1eyrRUA9QnBpXPc8NCaUqNDZZZytDRy7J0vhG2ghjnt4la/O
+         VFxewR6kltruY/yXD3QYLCa22i7RLRCgn0deqrdlki5BpYw0/m9RsDvElSJXWWvXE0VJ
+         9SfeZ3Vb0VmRIq54M5EtAZB8PlT3IwUCSzsqlKudnL21ztkAfP5MoWqMmh92oLdPOcVR
+         XX465F0yW4zx5FfBvetAgenEIr2Ba5R2Ox6+OTkgTC1R7enKu0dS8KtmJhjL82EclbtV
+         uFVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797997786; x=1798602586;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wAkvfmAVuRk5dtG7Sk4JqHNxNNW0teGsZWdishsh60U=;
+        b=HHwI2q8kzwCG8xNTA86lH4YDTTZ56E4vDymNQpBiebaV6e1tuhdwOJxJgiSru1A+5Y
+         hT1WcKS8WY86Z82q8mVI9qA+CjxZ8GmKjKA8HpJOelamwqbjCKzDnO+Nl4b20e8GBB7J
+         ObGuscxbE89nPAtyZc3xYkmcGY/wBxqFGkr1L2+FTqJHCnA+HeImgVo/BbS69dXbNM73
+         ZgmJrNIoiKro1rMDcJABPwxAlX48SugmWpkL9uPcWP9p851Q6KXY4EXcmr2d+j0qIFMo
+         xued8A1OmPZQCTRVN4495MAqa2QUdMH3Q+qFI1YC8EODIok2CngMkMXpSvzm5V93vOYw
+         l4BQ==
+X-Forwarded-Encrypted: i=1; AL+hErEVasA5xhivPXT61XIA9pMS3gwHS0KU2h4SEpiv5EmRpps6pthHc3QNTHOLzAE0Mm5OLNFKll9K6juB/Ag=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXBbeZ+iT7AqVTFrJpP2SHoBMhwbeFkFuzjMU3830b/3DvuBNE
+	vjGrD5wnPJ6kE8ws2pz03FVAOkomVlehp/nDZP59hap43/Re5ugcTZ9BFa905stw
+X-Gm-Gg: AZFdTZeadiORSI+mYVHU3xc5cNuEU+scukq7r3hcKCuiKUYb1HBB8ohIZGGKj1tQqbw
+	VxZUJNh9v6/6UF7E8Rj5Uw7HGDrEXtCbmdzy8h8o747nJGhzbBvDFEVFRtQ6ZE6/AyHImhdZFPs
+	U3qjYRkOLu3ixfAIxSqEibAW0weSsgSeywQrvZSCw4QPQyHbIh5MSMjfVl0KZVfGdqg89YSapuR
+	+nbWoe8WLAYWS1oKCf77KrTX4sMV5zpq7ccFWgOp0FRGtsyGo3Jy+nQV7bm5o/GrddOMneX8s/1
+	BlhAAIuji4vAcwN3UMOKGxI+DDKeRMsXJkUaAhSUUw02BS4iRvJxnCzh0JqpgwZqH2Cqabo01OP
+	2Et1fa2UhLxAI9fosVsceNDJBaO6q+dylyRSu3E3fjG+DfaxnsyDvxF+rQmJE1Wlg9Bh2eRBMmQ
+	xtdXI9xMf165ADgOuIt2uXqj2rjNBa8NV0adT5IDDJbwOdVytfmAd3/k+W4PDXRYqEY6CuW9qq/
+	6gbgbnmwRaeOKl1u86onBK/SDHSzOzqrVxf9pnuLZAomBzjB1y/7VznYTxSWxDooze+2CzHW2OT
+	Cz1RX5wG25KXa08RI71WLbuTB7WDSlwHgSVCs3vM149N23CUBubMMm58DDiv+h9e3hUn1xmpspX
+	4BJqq9/J+nHfzOXtpVrsAOUkyaK6CFg5lqJaRl7nXt/Qps6yJJa3g
+X-Received: by 2002:a05:620a:28cf:b0:94e:ec0e:b508 with SMTP id af79cd13be357-9562c002ba5mr747987685a.22.1797997785816;
+        Tue, 22 Dec 2026 19:49:45 -0800 (PST)
+Received: from battlestation.localdomain ([65.254.2.140])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df522e35sm952376785a.24.2026.12.22.19.49.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 19:49:45 -0800 (PST)
+From: Richard Varone <rich.varone271@gmail.com>
+To: zakinko@snowrabbit.org
+Cc: almaz.alexandrovich@paragon-software.com,
+	ntfs3@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	shawnq1@163.com
+Subject: Re: [PATCH] fs/ntfs3: drop the mapping pairs when a file loses all its clusters
+Date: Tue, 22 Dec 2026 22:49:42 -0500
+Message-ID: <20261223034942.355841-1-rich.varone271@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261223-ntfs3-03-re-varone@snowrabbit.org>
+References: <20261223-ntfs3-03-re-varone@snowrabbit.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,120 +101,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <92dafde7-4761-4153-b7c2-734b701c9596@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 23, 2026 at 08:44:37AM +0530, Krishna Chaitanya Chundru wrote:
-> 
-> 
-> On 12/22/2026 2:58 AM, Bjorn Helgaas wrote:
-> > [+cc Nirmal, Jonathan]
-> >
-> > On Thu, Nov 26, 2026 at 10:47:01AM +0530, Krishna Chaitanya Chundru wrote:
-> >> dw_pcie_free_msi() detaches the chained MSI handler(s) and then removes
-> >> the MSI IRQ domain via irq_domain_remove(). That is correct for the
-> >> dw_pcie_host_deinit() teardown path, where PCI devices have already been
-> >> removed and no MSI mappings remain.
-> >>
-> >> It is not safe to call from the shutdown()/reboot path. device_shutdown()
-> >> does not remove PCI devices or tear down their per-device child MSI
-> >> domains, so endpoint drivers that do not free their MSI vectors in a
-> >> shutdown callback leave live MSI descriptors parented to the domain.
-> >> Removing the domain there orphans those descriptors and leaves dangling
-> >> references to freed memory: during a subsequent kexec CPU teardown, IRQ
-> >> migration walks irq_data->parent_data and can dereference the freed
-> >> msi_irq_domain.
-> > This sounds like a fairly generic issue, not anything qcom- or even
-> > DWC-specific.  There are several other drivers that implement
-> > .shutdown(); did you audit them for similar issues?
-> >
-> > vmd_shutdown() does call irq_domain_remove().
->
-> Yes Bjorn, we checked it, Since device_shutdown() does not remove PCI devices,
-> some endpoints may remain in D0 with their MSI vectors allocated. Even
-> endpoints transitioned to D3hot may retain their MSI mappings. Therefore,
-> removing the parent MSI IRQ domain during shutdown is potentially unsafe.
+On Wed, 23 Dec 2026 11:03:44 +0900, Showta Ishizaki wrote:
+> Are you planning to send a fix for it?  If not, I would like to look
+> into it.
 
-Thank you for checking it!
+Yes, I am working on one. It lets ni_write_inode() write the base inode
+when it is called for a stream. That already saves most changes, but
+fsync() on a stream can still miss some of them. I will post the patch
+once that is fixed too.
 
-> >> Add dw_pcie_mask_msi(), which clears the chained handler on the MSI
-> >> parent interrupt line(s) via irq_set_chained_handler_and_data(). That
-> >> masks the line(s) at the irqchip under desc->lock while leaving the IRQ
-> >> domain and the downstream MSI mappings intact. disable_irq() is not used
-> >> here: the parent lines are chained handlers, so the standard flow-handler
-> >> disabled-check never runs, and on irqchips without .irq_disable (e.g.
-> >> GIC) a lazy disable would leave the line unmasked and a late MSI could
-> >> still reach dw_handle_msi_irq() and touch unclocked DBI registers.
-> >>
-> >> dw_pcie_free_msi() now reuses the helper, so it is exactly the shutdown
-> >> masking plus irq_domain_remove().
-> >>
-> >> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-> >> ---
-> >>  drivers/pci/controller/dwc/pcie-designware-host.c | 17 ++++++++++++++++-
-> >>  drivers/pci/controller/dwc/pcie-designware.h      |  4 ++++
-> >>  2 files changed, 20 insertions(+), 1 deletion(-)
-> >>
-> >> diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
-> >> index 0837bb9e67e0..c81424e2f95c 100644
-> >> --- a/drivers/pci/controller/dwc/pcie-designware-host.c
-> >> +++ b/drivers/pci/controller/dwc/pcie-designware-host.c
-> >> @@ -227,7 +227,16 @@ int dw_pcie_allocate_msi_domains(struct dw_pcie_rp *pp)
-> >>  }
-> >>  EXPORT_SYMBOL_GPL(dw_pcie_allocate_msi_domains);
-> >>  
-> >> -void dw_pcie_free_msi(struct dw_pcie_rp *pp)
-> >> +/**
-> >> + * dw_pcie_mask_msi - Detach and mask the chained MSI parent interrupt(s)
-> >> + * @pp: DWC PCIe RP private data
-> >> + *
-> >> + * Detach the chained MSI handler(s), which masks the parent IRQ line(s),
-> >> + * while leaving the MSI domain and downstream mappings intact (unlike
-> >> + * dw_pcie_free_msi()). Safe for the shutdown() path, where PCI devices
-> >> + * and their MSI descriptors are not removed.
-> >> + */
-> >> +void dw_pcie_mask_msi(struct dw_pcie_rp *pp)
-> >>  {
-> >>  	u32 ctrl;
-> >>  
-> >> @@ -235,6 +244,12 @@ void dw_pcie_free_msi(struct dw_pcie_rp *pp)
-> >>  		if (pp->msi_irq[ctrl] > 0)
-> >>  			irq_set_chained_handler_and_data(pp->msi_irq[ctrl], NULL, NULL);
-> >>  	}
-> >> +}
-> >> +EXPORT_SYMBOL_GPL(dw_pcie_mask_msi);
-> >> +
-> >> +void dw_pcie_free_msi(struct dw_pcie_rp *pp)
-> >> +{
-> >> +	dw_pcie_mask_msi(pp);
-> >>  
-> >>  	irq_domain_remove(pp->msi_irq_domain);
-> >>  }
-> >> diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
-> >> index f774fc6d2a24..677e5423c5e4 100644
-> >> --- a/drivers/pci/controller/dwc/pcie-designware.h
-> >> +++ b/drivers/pci/controller/dwc/pcie-designware.h
-> >> @@ -908,6 +908,7 @@ void dw_handle_msi_irq(struct dw_pcie_rp *pp);
-> >>  void dw_pcie_msi_init(struct dw_pcie_rp *pp);
-> >>  int dw_pcie_msi_host_init(struct dw_pcie_rp *pp);
-> >>  void dw_pcie_free_msi(struct dw_pcie_rp *pp);
-> >> +void dw_pcie_mask_msi(struct dw_pcie_rp *pp);
-> >>  int dw_pcie_setup_rc(struct dw_pcie_rp *pp);
-> >>  int dw_pcie_host_init(struct dw_pcie_rp *pp);
-> >>  void dw_pcie_host_deinit(struct dw_pcie_rp *pp);
-> >> @@ -938,6 +939,9 @@ static inline int dw_pcie_msi_host_init(struct dw_pcie_rp *pp)
-> >>  static inline void dw_pcie_free_msi(struct dw_pcie_rp *pp)
-> >>  { }
-> >>  
-> >> +static inline void dw_pcie_mask_msi(struct dw_pcie_rp *pp)
-> >> +{ }
-> >> +
-> >>  static inline int dw_pcie_setup_rc(struct dw_pcie_rp *pp)
-> >>  {
-> >>  	return 0;
-> >>
-> >> -- 
-> >> 2.34.1
-> >>
-> 
+My patch does not cover deleting a stream. Shawn Shao's patch of 8
+December ("ntfs3: mark the base inode dirty after ADS unlink") does: with
+it, deleted streams stayed deleted after a new mount in all my tests.
+
+Thanks for the quick v2.
+
+An AI assistant (Claude) wrote the fix, ran the tests and drafted this
+mail.
