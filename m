@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798024461;
-	b=B/POR3zaU1ha//gamih3n0oZ27tlNUNof31/QdylYOTLfqE5vPUUQ7J1ZwN8HxiIRkEb
-	 qNj67XN+iVLfNUQQDY2utW+4meAOkTLfUpKmSCro5aFQ47gOjI6z0PuLntxuZd4CUaMTB
-	 FSydOtl9BvIh1+28G6JT2ceLTx/s4AopgOlieqiBLoriu0mhmzK1nOdbxlKuowieFEBiJ
-	 pJeUXbAKZ4EhJYXHuTPlfBGmijXAzm9OXKlxiK92CEr5X+J8I6jsT7Bd6Eqiw6rivsDAC
-	 xu63Y9AenFOFQGZk7NodY9u02AuzN7tmIe8zWvF6tfOW+U2vdt53BRlIV/UEQBTrQOQ==
+	t=1798024482;
+	b=N3A1/d7vP24afrn4tZzcfAjbjuZEZqbIrpau+gRq4IAr/l7tnQ8rue2xEmpLaPLTWFGw
+	 PSgn3zFwnxe7XmcBs2J9F8WK3DF3WY+5J950D/PWCQAF4BbijxK0oTEDcJN7Mbe3VVqvE
+	 pRfAnAnhB/AvX8PxAaaqvYqHqlosde4+UywpTlvGbtiamZv7MOTnk37yF40BjztQMwoGi
+	 BLvd7lJwHk/2swsQ8WAWsR0bt1sTfa79VJYymXc4RMpdOJjfyWfzvCmtMOAMRYahHpj/c
+	 OiPU0M8wD5CSkSVeq3AS3HQhQ473mZlIra4ZAwtP8IHMWN4lTn8Se6+Rox5+NFSd/0A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798024461;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FnTbxCYt96ajLwttJOI7o30Q6EegOmYDkrwO8q1gw5g=;
-	b=MUv/Z6FxbCLi1Bzzlcpc94YnaNldOcIBox3L940nwSFE43DMnZZQctHXCkh+0BX7vfZ1
-	 7J/gp0WvCkUB94IG7SCBHf9nkA6jQrIHZIj2GLchO5fdIgKWFTZwOr3S09V8gvOzsbXeV
-	 cIcYPIJ16P7UR3dM4vyPMGOOWLo45+NrTx3wpHRZSptcsz2DrVjmCdkhHatv4w6YfJmAd
-	 yiHXGFXVOZFKPvJcY+uI8R2fze8Pzlhis/mobGUQy3whazAZO3mk9M4gnlxPDl3e7kZvX
-	 /TtoUvGUdHiSuYLlMQZIM/fMlspmjx83JX6yTM9FCg9XrIjlWVXUyOfA/ctLc3yJZGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798024482;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=xjZ1Et6sAaeKBg7S/0CIssNVgFbAqqi/U0t2SWFuzGg=;
+	b=UiLgrNIoalNC1kELFabDJtUX3sWI/eFHiH4QlfGD3/MF7wzPWFxcDwQ7B84R8BDCMN5/
+	 QCLicbpxd+0fBdJusgPQ7cYWFrOdju1wZA5Gux0FUGy4mDGAZSSbT4+296DjrPCePAinf
+	 MeepEGpnH0NJyeGarBiruQWnKALy8jw5dgTfScsdzjrj1xpiAH8trhlEhEDGVWQ5CfmUm
+	 abCxOG21E/t67fV8q/y0cvz1dJ7UxBY5/defiallISjUys2ETy/gIPIO782rFMptR8U0R
+	 VupIr7DLgKJisDOxCOeALkM5DCld2wMK5+OFUv6KyQzBJITOFdXbmVJHvOpxhvz999Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3Pt3qrH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPbBS2fO;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6933B606A31A;
-	Wed, 23 Dec 2026 11:14:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D436606A31A;
+	Wed, 23 Dec 2026 11:14:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3Pt3qrH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPbBS2fO
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798024461;
-	b=GC7SaniihGTTSzoN6QRpFz+eB2ozqNkmGDznXZbylZLw6EtgIXb/if2x5NeSR+vDcgxi
-	 QgnkRI3Wa9Oo2ai1aUCfwGwARrgvQUk69u04Mir1qQIukCd/+i2BS4OEAcA/T3QxfyGg7
-	 HLXvRJuyr8nht5HYgDKcC9WAZ4GQ2c1P18lgLtjB94cq205MgvXgv5m8MMWm+En4auEA5
-	 0i9IfPIC8JNz25IEpX3ryPp3RzKS18uNymjzK0qqg1y7LYeUYhgPvioxWZGjE4nPYkH6r
-	 8LX8adtFQPUZB/phygTnj9ELtJsEHMbTB1zEAM/E9dVWDiY+5EB0rkCcTjaOIH6LN6Q==
+	t=1798024481;
+	b=oA7ClJ9SUPdZWcBbDzQ4i0Q1E3Hc/BNnV6WaOc0uYrPS2VyTSyMMsaq3xhVjQKlru9PO
+	 vfh1eqCQjCyksJv/w2XqgzCZ2Kh59BeVZnL+G3/qxpCsY5uyxuq0IrzNOkxNs0Oo23aiu
+	 qix7GNB1RMgyAGVb2Vg0WtSuC/aY9mDgz8sQ0eYNNfPEX0/1oq1FiYX7zWooibiprm+ZR
+	 xVfr7znyaQjE+FrzUQeQkRO151iv7HAxR97MQrv+Y/srLb87CfRXA0a/+hcK5WxtirjzT
+	 C6UewzHrXc0u4UD4KHCWcrb4C0uVkv7x3lOKHJLWO/hczfUC/jnRhscaqCixU36hV5g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798024461;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FnTbxCYt96ajLwttJOI7o30Q6EegOmYDkrwO8q1gw5g=;
-	b=xSk1klp1G47ANbOgKZf+bHWtdCzU/xQWPLiFn/mtDXJZiViU5fz43uKoW3uRElR5uXGP
-	 V3OHD7/bHdcvUMcHv5IDogowUh9L8AzTeYbhzuR7wwDxAvZRMgHzA9Tz26aTUrVlmI2s0
-	 h+cKFIGbuO/KMC4Ul+NNv2jiucfUN4gJrKWQqCJzLokCrUtM4X6SHCZa2QxhI8pwaEkMt
-	 3pPrA4zMjrup3xMTj69l3JBNYb60s3ZN4EAcayXr2QlsFcs1b0m7cOX+T6UKzkQUCV3ax
-	 XZSQtzZ0wxcv3oN2Ed2z8JI5n4VunaepPf8uKwYGpJ9HJqlBL7iO3i87+YWlcJwf58Q==
+	c=relaxed/relaxed; t=1798024481;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=xjZ1Et6sAaeKBg7S/0CIssNVgFbAqqi/U0t2SWFuzGg=;
+	b=2Z7ct7c8UqmG9CnqX5TpcxeSyAwvdz3awdfb0YCf0DJoUDWk189/0EwcdmoeP7VGMwA2
+	 P8IIOTYl/gJh33s134qS+knjGH9JYPyOvaLGOOeRClAX2xiUy/TsB/E2+F7rGydUg8+Sj
+	 69Rpn4eNH5XsvYyTExfksoHFjAeZKvKqrGjXTFv70HFIQ4y4j2UK91qmFmTCtsjNKxvCr
+	 nxK/oNQpe9ZMMgB0UC+ttnCOIdW6DAUGILLnvez/2YzR8ynsGjG84AcFHYe3HVzz8ME9N
+	 nu3bDWsLZfG6/6C6ETjPUzwVUagyHUJwP1gbVWqmt2EYu2jXcmssqtjMduiUP7Tq1mg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E73FA1F000DA;
-	Wed, 23 Dec 2026 11:14:19 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 25E9D1F000D9;
+	Wed, 23 Dec 2026 11:14:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798024460;
-	bh=FnTbxCYt96ajLwttJOI7o30Q6EegOmYDkrwO8q1gw5g=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Q3Pt3qrHZfUaRCgvYHzIJoPwrsilJrBMdlbuHZVadCrXuosXC99eQUhPGQG4RLOAJ
-	 f2ctv4+rYrFG4Y2q2JICQnwoUD9Te9RKdXbTGrdhUk4M67Q9QHKSpLdCCTjGnvzbh2
-	 sHT7bfjgk/NMg4RE/TzNlyOiA0o5j1x0/EFVCgJ3jevqCT/nN4P9nOg7rzhTgQhNiu
-	 +uwbRXgcYnkT52nN+PUp9ud0+3T5c5w1Jl9qnv00my4N4lznJyH9dbV4yqs3jq79KZ
-	 jORzFjhdFIS8BLoObImjo1Bt7nuJWx6GJugkHPONxCFwuGPQ9Htg7oXObA+EHClhDm
-	 8YU53eUo1E/Dg==
+	s=k20260515; t=1798024481;
+	bh=xjZ1Et6sAaeKBg7S/0CIssNVgFbAqqi/U0t2SWFuzGg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=VPbBS2fObk+XroOf5bJ8Eli4L613ejN63vvtuRUQZ8IzuHzoOw2HB/ro3+4U/JLUa
+	 llACUnPXGrDddO9X6x/roe1yVlofOlcY9Rs0OcONvZgWYzMAs8QYrORJZFSaV+fjMf
+	 IoEAuYFMDwFNdsSJ14EEUPVyWJBayr8lAuqoPXaXkv515WHih0TPuN+URq71KR7/+c
+	 PsvNLO53tbe+DmAQ19ibJtPEyUU705czMC7OhBHnxY7eUbatebr2E1eM9pgFbXbtjz
+	 BcF5MBebXzS55OHLO5YrLCFIycnFddPv1Xh99kHuBNk6etGoPYH/ZZukTriHl4rAr2
+	 QzRxlysKIgAlw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4902F56F2E;
-	Wed, 23 Dec 2026 11:14:19 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Wed, 23 Dec 2026 11:14:19 +0000
-Subject: [PATCH nf] ipvs: use a keyed hash for the LBLC and LBLCR caches
+	by lkml.kernel.org (Postfix) with ESMTP id AF0D056F47;
+	Wed, 23 Dec 2026 11:14:40 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Subject: [PATCH v2 0/4] media: venus: add support for Qualcomm MSM8937
+Date: Wed, 23 Dec 2026 12:13:22 +0100
+Message-Id: <20261223-b4-msm8937-venus-v2-0-f29e4eb6e7ec@proton.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,225 +84,122 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-ipvs-lblc-siphash-v1-1-148742b106ab@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6W8swvpFhX9FfGQpluzUmLI1iKU/
- nujHmdgZoVJUTFcmxVFFjV9pQrtoUGIPj2EdKgMdnxqmTvSvBhN/RTINEdvkdzx4s7Oh45ZULt
- cZNTP73lDGnH/O3v3Twnzd4Zt2wHjKsYjeQAAAA==
-X-Change-ID: 20261223-ipvs-lblc-siphash-059070ac322e
-To: Simon Horman <horms@verge.net.au>, Julian Anastasov <ja@ssi.bg>, 
- Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, 
- Phil Sutter <phil@nwl.cc>, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
- lvs-devel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
- coreteam@netfilter.org, linux-kernel@vger.kernel.org, 
- James Sawyer <james@jamessawyer.co.uk>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WOQQ7CIBBFr2JYixZskbryHqYLoNMWk0LDUKJpe
+ ndLjSuXb+bP+7MQhGABye2wkADJovVuA348EDMo1wO17caEF1wwzhnVJR1xlPXlShO4GWkllCz
+ qSgjVtWQ7mwJ09rUrH82XcdZPMDF7ckIrBKqDcmbIIx9sb915VBgh5P1gMfrw3n9KLHt+9fy/P
+ jFaUC5qI4UupebyPgUfvTuNQJp1XT+0ZOMP4gAAAA==
+X-Change-ID: 20261221-b4-msm8937-venus-56a809566afd
+To: Bryan O'Donoghue <bod@kernel.org>, 
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>, 
+ Devon Openheim <devopenm@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798024458; l=7350;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=mgdkBgESiyTOIrxRzoPMW940RA4FocA2ImOiH1DtNcs=;
- b=7xfgiLizjx/WfXtFgc3npj/DM22x6/FL67+azY+EoNbYVsHypaF2lfDND91aDzsu/eJx0sOrO
- CgHKxNgkDD1BkkuO3KyqdYydztTrsz88FeWy5A+cn++hdkcIjU9p9l1
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798024477; l=4598;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=fJ9agBI1JCTrnTvXgEAqVCtdTD+eMaEIM4G4ou7CqaM=;
+ b=Rg1BDbL784xN9CrezzQJ60AAtWmqQlOXmImEIzirRte6xlmEQlCEbxYORheMk9XT3zU6MEH5i
+ 6jD9H9or4U0Celdoq6TGIxgapd1p3+xW3T2jbCELIuERI2YOjql2LUS
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
 
-From: James Sawyer <james@jamessawyer.co.uk>
+This series adds Venus hardware video encode and decode support for
+Qualcomm MSM8937:
 
-ip_vs_lblc_hashkey() and ip_vs_lblcr_hashkey() pick the cache bucket
-with hash_32() of the packet's destination address. hash_32() has no
-key, and an IPv6 address is first folded by XOR-ing its four words, so
-anyone who can send traffic through a fwmark LBLC/LBLCR service can
-choose destinations that all land in one of the 1024 buckets. Commit
-2a3c3de660f9 ("ipvs: bound LBLCR and LBLC cache growth") caps the cache
-at max_size * 3 / 2 = 24576 entries, but one bucket can hold all of
-them.
+1. Document the qcom,msm8937-venus devicetree binding schema.
+2. Wire up opp_pmdomain and OPP table registration in core_get_v1()
+   (and drop the OPP vote on power-off in core_power_v1()), clean up
+   dynamically added OPPs on failure/remove, and guard vdec_power_v3() /
+   venc_power_v3() against pulsing wrapper power control when
+   vcodec0_clks / vcodec1_clks are unused.
+3. Add MSM8937 frequency, bandwidth, and resource tables using
+   HFI_VERSION_3XX, the "cx" OPP power domain, and the default
+   qcom/venus-3.0/venus.mbn firmware in the venus driver.
+4. Add the disabled-by-default video-codec@1d00000 node (with the
+   RPMPD_VDDCX "cx" power domain) and OPP table to msm8937.dtsi, and
+   switch iommu-ctx@16000 (VENUS_NS) to qcom,msm-iommu-v1-sec so
+   qcom_iommu_sec_ptbl_init() runs before PAS authentication.
 
-A packet for an uncached destination walks its bucket twice: in
-ip_vs_lblc_get() under RCU and again in ip_vs_lblc_new() under
-svc->sched_lock. Once the cache is full no entry is added, so the same
-uncached destinations can be sent again and again.
+Runtime dependency: this series depends at runtime on the separate
+gcc-msm8917 clock fix series (clk: qcom: gcc-msm8917: fix Venus
+vcodec0 clock configuration) authored by Barnabás Czémán, which fixes
+the vcodec0_clk_src parent map and marks gcc_venus0_core0_vcodec0_clk
+with BRANCH_HALT_SKIP:
 
-Measured on a 2 vCPU x86_64 VM running a 7.0 stable kernel that has the
-cap, with the modules rebuilt from v7.0 sources plus the cap (and plus
-this patch for the "patched" rows). The service is fwmark-based with the
-usual "local 0/0" policy route, the cache is pre-filled with 24576
-entries, and each figure is the mean ip_vs_*_schedule() time over 2000
-new destinations:
+https://patch.msgid.link/20261221-b4-gcc-msm8917-venus-clks-v1-0-3ce1fb96cab8@proton.me
 
-                   spread over buckets   all in one bucket
-  LBLC                     4.2 us              970 us
-  LBLC, patched            5.2 us              5.4 us
-  LBLCR                    6.1 us             1028 us
-  LBLCR, patched           6.3 us              6.6 us
+Tested on Motorola Moto G5S (motorola-montana, MSM8937) running Linux
+7.4.0 with the separate gcc-msm8917 clock fixes applied:
+- Default qcom/venus-3.0/venus.mbn firmware and 4 MiB venus_mem region
+  initialized cleanly with iommu sec page table size 135168.
+- /dev/video0 (encoder) and /dev/video1 (decoder) registered cleanly
+  with unpatched mainline hfi_parser.c.
+- mpv --hwdec=v4l2m2m-copy decoded 720p30 H.264 cleanly to EOF with
+  zero Venus, HFI, or IOMMU errors in dmesg.
 
-Unpatched, about 1000 one-byte UDP datagrams per second keep a CPU busy
-in softirq.
-
-Hash the whole address with siphash and a random per-table key, as the
-connection table already does.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
- net/netfilter/ipvs/ip_vs_lblc.c  | 21 ++++++++++++---------
- net/netfilter/ipvs/ip_vs_lblcr.c | 21 ++++++++++++---------
- 2 files changed, 24 insertions(+), 18 deletions(-)
-
-diff --git a/net/netfilter/ipvs/ip_vs_lblc.c b/net/netfilter/ipvs/ip_vs_lblc.c
-index e1111c3b2721..949cb270664f 100644
---- a/net/netfilter/ipvs/ip_vs_lblc.c
-+++ b/net/netfilter/ipvs/ip_vs_lblc.c
-@@ -42,7 +42,8 @@
- #include <linux/kernel.h>
- #include <linux/skbuff.h>
- #include <linux/jiffies.h>
--#include <linux/hash.h>
-+#include <linux/random.h>
-+#include <linux/siphash.h>
- 
- /* for sysctl */
- #include <linux/fs.h>
-@@ -99,6 +100,7 @@ struct ip_vs_lblc_entry {
-  */
- struct ip_vs_lblc_table {
- 	struct rcu_head		rcu_head;
-+	siphash_key_t		hash_key;	/* hash key for bucket */
- 	struct hlist_head	bucket[IP_VS_LBLC_TAB_SIZE];  /* hash bucket */
- 	struct timer_list       periodic_timer; /* collect stale entries */
- 	struct ip_vs_service	*svc;		/* pointer back to service */
-@@ -145,16 +147,16 @@ static inline void ip_vs_lblc_del(struct ip_vs_lblc_entry *en)
-  *	Returns hash value for IPVS LBLC entry
-  */
- static inline unsigned int
--ip_vs_lblc_hashkey(int af, const union nf_inet_addr *addr)
-+ip_vs_lblc_hashkey(const struct ip_vs_lblc_table *tbl, int af,
-+		   const union nf_inet_addr *addr)
- {
--	__be32 addr_fold = addr->ip;
--
- #ifdef CONFIG_IP_VS_IPV6
- 	if (af == AF_INET6)
--		addr_fold = addr->ip6[0]^addr->ip6[1]^
--			    addr->ip6[2]^addr->ip6[3];
-+		return siphash(&addr->in6, sizeof(addr->in6), &tbl->hash_key) &
-+		       IP_VS_LBLC_TAB_MASK;
- #endif
--	return hash_32(ntohl(addr_fold), IP_VS_LBLC_TAB_BITS);
-+	return siphash_1u32((__force u32)addr->ip, &tbl->hash_key) &
-+	       IP_VS_LBLC_TAB_MASK;
- }
- 
- 
-@@ -165,7 +167,7 @@ ip_vs_lblc_hashkey(int af, const union nf_inet_addr *addr)
- static void
- ip_vs_lblc_hash(struct ip_vs_lblc_table *tbl, struct ip_vs_lblc_entry *en)
- {
--	unsigned int hash = ip_vs_lblc_hashkey(en->af, &en->addr);
-+	unsigned int hash = ip_vs_lblc_hashkey(tbl, en->af, &en->addr);
- 
- 	hlist_add_head_rcu(&en->list, &tbl->bucket[hash]);
- 	atomic_inc(&tbl->entries);
-@@ -177,7 +179,7 @@ static inline struct ip_vs_lblc_entry *
- ip_vs_lblc_get(int af, struct ip_vs_lblc_table *tbl,
- 	       const union nf_inet_addr *addr)
- {
--	unsigned int hash = ip_vs_lblc_hashkey(af, addr);
-+	unsigned int hash = ip_vs_lblc_hashkey(tbl, af, addr);
- 	struct ip_vs_lblc_entry *en;
- 
- 	hlist_for_each_entry_rcu(en, &tbl->bucket[hash], list)
-@@ -356,6 +358,7 @@ static int ip_vs_lblc_init_svc(struct ip_vs_service *svc)
- 		return -ENOMEM;
- 
- 	svc->sched_data = tbl;
-+	get_random_bytes(&tbl->hash_key, sizeof(tbl->hash_key));
- 	IP_VS_DBG(6, "LBLC hash table (memory=%zdbytes) allocated for "
- 		  "current service\n", sizeof(*tbl));
- 
-diff --git a/net/netfilter/ipvs/ip_vs_lblcr.c b/net/netfilter/ipvs/ip_vs_lblcr.c
-index dfb5bf83750d..61df7b323c3f 100644
---- a/net/netfilter/ipvs/ip_vs_lblcr.c
-+++ b/net/netfilter/ipvs/ip_vs_lblcr.c
-@@ -41,7 +41,8 @@
- #include <linux/jiffies.h>
- #include <linux/list.h>
- #include <linux/slab.h>
--#include <linux/hash.h>
-+#include <linux/random.h>
-+#include <linux/siphash.h>
- 
- /* for sysctl */
- #include <linux/fs.h>
-@@ -269,6 +270,7 @@ struct ip_vs_lblcr_entry {
-  */
- struct ip_vs_lblcr_table {
- 	struct rcu_head		rcu_head;
-+	siphash_key_t		hash_key;	/* hash key for bucket */
- 	struct hlist_head	bucket[IP_VS_LBLCR_TAB_SIZE];  /* hash bucket */
- 	atomic_t                entries;        /* number of entries */
- 	int                     max_size;       /* maximum size of entries */
-@@ -308,16 +310,16 @@ static inline void ip_vs_lblcr_free(struct ip_vs_lblcr_entry *en)
-  *	Returns hash value for IPVS LBLCR entry
-  */
- static inline unsigned int
--ip_vs_lblcr_hashkey(int af, const union nf_inet_addr *addr)
-+ip_vs_lblcr_hashkey(const struct ip_vs_lblcr_table *tbl, int af,
-+		    const union nf_inet_addr *addr)
- {
--	__be32 addr_fold = addr->ip;
--
- #ifdef CONFIG_IP_VS_IPV6
- 	if (af == AF_INET6)
--		addr_fold = addr->ip6[0]^addr->ip6[1]^
--			    addr->ip6[2]^addr->ip6[3];
-+		return siphash(&addr->in6, sizeof(addr->in6), &tbl->hash_key) &
-+		       IP_VS_LBLCR_TAB_MASK;
- #endif
--	return hash_32(ntohl(addr_fold), IP_VS_LBLCR_TAB_BITS);
-+	return siphash_1u32((__force u32)addr->ip, &tbl->hash_key) &
-+	       IP_VS_LBLCR_TAB_MASK;
- }
- 
- 
-@@ -328,7 +330,7 @@ ip_vs_lblcr_hashkey(int af, const union nf_inet_addr *addr)
- static void
- ip_vs_lblcr_hash(struct ip_vs_lblcr_table *tbl, struct ip_vs_lblcr_entry *en)
- {
--	unsigned int hash = ip_vs_lblcr_hashkey(en->af, &en->addr);
-+	unsigned int hash = ip_vs_lblcr_hashkey(tbl, en->af, &en->addr);
- 
- 	hlist_add_head_rcu(&en->list, &tbl->bucket[hash]);
- 	atomic_inc(&tbl->entries);
-@@ -340,7 +342,7 @@ static inline struct ip_vs_lblcr_entry *
- ip_vs_lblcr_get(int af, struct ip_vs_lblcr_table *tbl,
- 		const union nf_inet_addr *addr)
- {
--	unsigned int hash = ip_vs_lblcr_hashkey(af, addr);
-+	unsigned int hash = ip_vs_lblcr_hashkey(tbl, af, addr);
- 	struct ip_vs_lblcr_entry *en;
- 
- 	hlist_for_each_entry_rcu(en, &tbl->bucket[hash], list)
-@@ -518,6 +520,7 @@ static int ip_vs_lblcr_init_svc(struct ip_vs_service *svc)
- 		return -ENOMEM;
- 
- 	svc->sched_data = tbl;
-+	get_random_bytes(&tbl->hash_key, sizeof(tbl->hash_key));
- 	IP_VS_DBG(6, "LBLCR hash table (memory=%zdbytes) allocated for "
- 		  "current service\n", sizeof(*tbl));
- 
+Changes in v2:
+- Add a prep patch in pm_helpers.c to wire up opp_pmdomain attachment
+  and OPP table registration in core_get_v1() (extracting
+  core_opp_table_get() from core_get_v4()), drop the performance state
+  vote on power-off in core_power_v1(), and clean up dynamically added
+  OPPs on error or remove via dev_pm_opp_remove_all_dynamic() and
+  devm_add_action_or_reset().
+- Guard vdec_power_v3() and venc_power_v3() to return 0 without pulsing
+  WRAPPER_VDEC_VCODEC_POWER_CONTROL / WRAPPER_VENC_VCODEC_POWER_CONTROL
+  when vcodec_clks_num is 0 or vcodec0_clks[0] / vcodec1_clks[0] is
+  NULL (single-core SoCs declaring vcodec0_core in vcodec_clks).
+- Add the "cx" (RPMPD_VDDCX) power domain to qcom,msm8937-venus.yaml,
+  msm8937_res (.opp_pmdomain / .opp_pmdomain_num), and msm8937.dtsi.
+- Reorder properties, required, and examples in
+  qcom,msm8937-venus.yaml into canonical DT order.
+- Drop Krzysztof Kozlowski's v1 Reviewed-by tag from patch 1
+  (qcom,msm8937-venus.yaml) because v2 adds the cx power domain
+  (maxItems: 2 -> 3) and reorders properties.
+- Update msm8937_freq_table, msm8937_bw_table_enc, and
+  msm8937_bw_table_dec in core.c per Barnabás Czémán's review of v1
+  patch 2/3: compute worst-case encoding loads as floor(freq / 2316)
+  from downstream qcom,profile-enc (rather than 0, since load_scale_v1()
+  pins any non-zero load to 360 MHz when loads are 0), replace the
+  qcm2290-derived bandwidth tables with the downstream MSM8937 tables
+  sorted descending (moving 72000 before 48600 so mbs_to_bw() selects
+  VGA60 accurately), and zero the 10-bit bandwidth columns (10-bit is
+  unsupported on MSM8937).
+- Note on gcc_venus0_core0_vcodec0_clk HW_CTRL warning: already handled
+  by the BRANCH_HALT_SKIP fix in the linked gcc-msm8917 clock fix
+  series (Series 1).
+- Link to v1: https://patch.msgid.link/20261222-b4-msm8937-venus-v1-0-269c86b48b28@proton.me
 
 ---
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261223-ipvs-lblc-siphash-059070ac322e
+Devon Openheim (4):
+      dt-bindings: media: qcom: Document MSM8937 Venus
+      media: venus: pm_helpers: support OPP pmdomain on v1/v3 and guard v3 power control
+      media: venus: add MSM8937 resources
+      arm64: dts: qcom: msm8937: add Venus video codec node
+
+ .../bindings/media/qcom,msm8937-venus.yaml         | 106 +++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/msm8937.dtsi              |  50 +++++++++-
+ drivers/media/platform/qcom/venus/core.c           |  68 +++++++++++++
+ drivers/media/platform/qcom/venus/pm_helpers.c     |  84 ++++++++++++----
+ 4 files changed, 289 insertions(+), 19 deletions(-)
+---
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+change-id: 20261221-b4-msm8937-venus-56a809566afd
 
 Best regards,
 --  
-James Sawyer <james@jamessawyer.co.uk>
+Devon Openheim <devopenm@proton.me>
 
 
