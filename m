@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798040727;
-	b=tFKEszn0jXpsDtGWbEc2gJ6pk0GjN4iGM32G5uSIYGyaly7sRfArXm2JeiUxWpvU5Dld
-	 S2VBRfQSQ9T6n51VyUMyNDuX9NS6lQcK9t/k4+zdFYsCRH8DMLXl407nJKA3i69YmgouP
-	 Eid78HgkY0DJCNBWlwPneqP2DFtKnPza9lkwiO7K8WDfweQxUzEE5HVnZQb2Q9cJV2Mpb
-	 la8/TEqknCxf7y6emYNTHmEQAL7JGvQ4yCEM+gd1s9+rIw9TPX9y+HWhBAMeVK9PsFYv7
-	 Bkp6Lilne5MfYkGZMS4A4TIfXQbJ16ugbxc0ioqgY/NVMXLnluxUNSV0gWw0HW9ZLLw==
+	t=1798040777;
+	b=2ViavN2Otku482m2QCvZqe6uzWmPjEgHJTVursMpfUqR01vi8/cif5BBxANo1svA+YMA
+	 rFPhHJtvSrTzczaBeWJSLmgh4Vl74rHZ13kGEhG6NR873ERcjFYciwW/YhgJ6lngz11fQ
+	 JKODCygJulMDoYLJfH/EhiMnyv86jSxF0L3SZEeIQ0Irw8iBybsgoROxrXE7+jerDaLdP
+	 0WCaylYNuRp3PG5fsZVuMxuH610L+hDsGbd5j9/dAStbdvHXbZwmDe21OBtVVXd8ZrpzJ
+	 3XtOU8M1nDSaHISqKRPe3sMgFFuqQLjmi57XJc41uOuQSvy1Wajek15ZKmAeOnhmA+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798040727;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Jb33/ncRKBnOBAWVD28+qSRG0f/QaWImwR9b26ahb0U=;
-	b=tNudk5j/TTkccoAFI7fOdmeHk9EqdEDjyCM95V673Gbk3WlDvbbP3qZ/fiESO0uHAfQ2
-	 +E61/93sc9SAX3c3RCTcDpia/FWbq5OH0pCs/IIH0yaXnEr6GLj3aLRygAheleq1asaVj
-	 yRjtZ18jDKGlY6L/DpG9vJ5KtVskwkCDoRi32I0Jc3zTcAvB4t0wXc5BhAzFXGc7KG6A4
-	 UrlWOraSUMEm1EzjmkqGIyWF9vwAqtG+8IC5cT5+LXMQ5sKyw7eIU4hbZ1tQE2BOqsDn1
-	 jNQcsfY5cOQVQ/8tQ9nyzn7wKG8t7tRXb+5q/Z3rev4L5vfYic5btomnwymyOrbBBvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798040777;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=Aoppmli1AkuwbpFM+Z8gCDAE9V8XmP5VLi2PBivRSHQ=;
+	b=Qd8Ec9KIag91fyL8qscrzx+iC9NRraJ2xHY2R08z+9j4Fywru848MmgBTtzGEusmBbeq
+	 eEwQJHk0zOq8ZnESTRXqkGgB5UvJ8lrfedf5BN+JhYauS7Xhp/LfAWSOpAIfsR5HNxkeL
+	 W11cGwD7OPElk17ZpY/CJd440Cq06/k9Hk5NVZRs2hixk5Ur7m1WiL7BjNNA391FPYNnA
+	 dV9djOd8l6URBwJnBX7IWNakFunAjAS+236vxoDFikX60M1op/AJNNtoBUMLcYyXPYCf5
+	 9zaPLBM8sQtFk4zMJlfJ3Vg6E3J/xEz1wdacjAVvPaYxWYN8I2pQRrPj5PVCNHkGa6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+C970Vw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=amutable.com;
+	spf=pass smtp.mailfrom=amutable.com;
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Qlddmppr;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14CEF606A31A;
-	Wed, 23 Dec 2026 15:45:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A6C606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:46:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56A6C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+C970Vw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E470F1F000D9;
-	Wed, 23 Dec 2026 15:45:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798040726;
-	bh=Jb33/ncRKBnOBAWVD28+qSRG0f/QaWImwR9b26ahb0U=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=e+C970VwpwBPkjx9e5FcgW87wwHf0ETNGFs/0AmE/p4lDSf0XS4cQGeS1yl1FQZi6
-	 OavJGehzJ1mDE580Z+BRUy195g6Qu8qGs1sMXGP+d+TRmqzzpdntsTEZP+Fuc9x+Pw
-	 iAtt4WzWZ4ZhgH0eck+FxDjqFW/sqpmOHSqFVOcSKb1mGTVeMl3xPna+mFd9Cx9R6z
-	 p1JINRX1i0YSTH9fEASBI4Ru+K5LOtxhCcNDjo/95O+yavqfSoiPtffJV4gMDYWh4w
-	 8kevm87ICWa9p/uqGpM8F+VprjYpKk+Nq1PqoHHzFJLAF3BXDrqpuw034QW7bcI7mO
-	 AUYkz50IHOeTw==
-Subject: Re: [PATCH] rtase: serialize deferred transmit timeout reset
-From: netdev-bot+sashiko@kernel.org
-To: jq.zou@outlook.com
-Cc: justinlai0215@realtek.com, larry.chiu@realtek.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- byu@xidian.edu.cn, 25181214217@stu.xidian.edu.cn,
- 26031212449@stu.xidian.edu.cn, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 15:45:25 +0000
-Message-ID: <179804072545.179043.8881255784968086809@kernel.org>
-In-Reply-To: <TYCPR01MB11607E75C24C9F2058A1D0E01895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
-References: <TYCPR01MB11607E75C24C9F2058A1D0E01895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Qlddmppr
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so16171005e9.2
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:46:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1798040775; x=1798645575; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Aoppmli1AkuwbpFM+Z8gCDAE9V8XmP5VLi2PBivRSHQ=;
+        b=Qlddmppre5pWbQOtdMoKVlNt/zySUG2vKpBOojiiZipFHAuaCR9dP6p6EkaUE5XvBD
+         uZdbUBQK5iCmEa2VHrFxk7K5/Q2r8Vfsz9o4iWK4pSpopDOPEu91H4aY5jUWSc0z0fqX
+         hm+3HJmfhfBD2lBopPb6a+n3rQC6nsYlBpO/g+8FehUuYYRXvWu+GMIeW4taMETM3KiH
+         Gj1/vLZC22c7cf2c/3ETdZbLDqn31ywF1FjUFYrunH65RFHSeoxpQu719MwiBJfCyDe/
+         p9aGEXM5tu412dXB9Ul+mllA7/gDyUQcRTTw0MkjA3K37tHi2eBJ1DqRmY8xKkncxT2b
+         3w8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798040775; x=1798645575;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Aoppmli1AkuwbpFM+Z8gCDAE9V8XmP5VLi2PBivRSHQ=;
+        b=osQ/ZhcFbRFSx9H2LUCnPMP9hT33Izt2uFhauCV+XxP3GsvgEAxq/h0LtajRTbcn0y
+         TDKsL9ZnvFSTwNs2pewkh6OAsMI+5ABFaxzhMoFQzxor6yS8IXnjgtGb1O8Em2kYAiHC
+         vlGEVP4wlJ+TSdkPL3IhUZdewY1wBVawMGRWCrpeRqiQ2/KWaFokJDHR9I0CfVyd3zZf
+         vEFt8QokDPadwLOdhz62JPmgm3mBesOr01OkJSNILLiBPYJmIJi1QHu6gkjqxYEPiLkt
+         VJLDcMaYjwzALoxo+BSxWPqWeSiNThZ5uJ1ZLnd6ZkWEuNVLXnmHwvusOcADJgUFnUqD
+         Q4ig==
+X-Forwarded-Encrypted: i=1; AL+hErGuc2rcFfVaa9leBDfE3Zyay9DI5eNgXryjwJipiXiE+F6ndUg3YHVML+1kwjPb3JJZJ6kk8p6REEScyiA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGguTbEhp5eTdGbtE8waW/PFui5vyzScJKWt+ldKZbXFSlw+6ju
+	oX33UYqDwlJXU/jSDpfuwt1TQ5Oc6PTVdE/qYj3+ZUBV3lnhEYRV82XNYwld6jeT6Ero
+X-Gm-Gg: AZFdTZdULZ3q3mzqXQajygHBszsXLQ6d+QqFFbq6jeCOW0W2/2i+2asERv0+yfIGhse
+	sfnXzlstT9Jv+V/webHLH3BB5VCiCoIhc6loW84gHgTiCz0O0wNe1mi6BYJVZX1hgpgMoN5UfF3
+	zOzM6QP6ZWDFnI5+XSpA41rSro83zGgcvuNSOEzkJ42tCGYoSmVdw75/spBM4/EuHv6Y8BeFz0h
+	aG5SO47oWDqP0zxT+3iSXMJx+5rQBTPvx2dKxEsQwrYMjaQWU0/GFMH8t3iDB3mHLCKtc1gLZ2M
+	cwRuZK/v6CyzOiKKVCtM/j9roIKqLm58olG+1MYdVksaXnLaVgYkFh9PEaNq7QMcr9xvQ8CrUJY
+	ufEu+oA8lSkeE9/OuJma7eCbY4ExsjecxbL7Wdd1wyG+mE45Yw6SN7WhHzrnRv46AFYIxQU0TQ/
+	ltuSVbgIVsPc4e+E84L8VNuyN5trXYm2H3ESPVom29ES/+ebkt1jQP6xS12CQ83OXGo9a13xs8q
+	azqClC21hnOtGQwsPugiXSmiOXXXejfi1LNKNF+y+627TbVrA0C8ihH0iZZ2LSgODytn8AGbb3b
+	rpEN7+i2xfkxvKjeKH0EneKPHMoOWzYW097ZCrEHz61HQF4dTEzSLS58lmJOEkBNQMWzHcV3Ie3
+	NKXffNZwGCjzOM1bbRDC7+SKe0h51fY3TNynYzRzLDuVnq4sJB65DCmD1vZi4cFhplif74pfqi4
+	XeOA==
+X-Received: by 2002:a05:600c:474f:b0:4bd:c336:88d2 with SMTP id 5b1f17b1804b1-4bdcf8bff47mr114825325e9.34.1798040774669;
+        Wed, 23 Dec 2026 07:46:14 -0800 (PST)
+Received: from ?IPv6:2003:cf:5713:9e00:93eb:9a9e:51c8:7407? (p200300cf57139e0093eb9a9e51c87407.dip0.t-ipconnect.de. [2003:cf:5713:9e00:93eb:9a9e:51c8:7407])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm384538985e9.0.2026.12.23.07.46.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 07:46:14 -0800 (PST)
+Message-ID: <68fee64c284c51724458aa4b23634b0f5d32791f.camel@amutable.com>
+Subject: Re: [PATCH] nsproxy: fix pidfd setns() TOCTOU between access check
+ and snapshot
+From: Alexander Mikhalitsyn <alex@amutable.com>
+To: Syh-Xiong <1850029304@qq.com>, brauner@kernel.org, 
+	ptikhomirov@virtuozzo.com
+Cc: alexander@mihalicyn.com, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org
+Date: Wed, 23 Dec 2026 16:46:13 +0100
+In-Reply-To: <tencent_567FF1E7BADB5A499E9CFD7884ABD0024106@qq.com>
+References: <tencent_567FF1E7BADB5A499E9CFD7884ABD0024106@qq.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,352 +105,170 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
+On Tue, 2026-12-22 at 22:17 +0800, Syh-Xiong wrote:
+> validate_nsset() checks access to the target task with
+> ptrace_may_access() and then snapshots the target's nsproxy, active
+> pid
+> namespace, and credential user namespace. These operations are not
+> atomic:
+>=20
+> - ptrace_may_access() only holds task_lock() for the duration of the
+> =C2=A0 check. The target task can concurrently exec(), setns(), unshare()=
+,
+> =C2=A0 change credentials, or transition its LSM credentials between the
+> =C2=A0 check and the snapshot.
+> - nsproxy is sampled under task_lock(), while cred->user_ns and the
+> =C2=A0 active pid namespace are read afterwards under RCU only.
+> Credentials
+> =C2=A0 and nsproxy can change independently, so the resulting namespace
+> set
+> =C2=A0 may combine state from different points in time.
+> - pid_task(pid, PIDTYPE_PID) can return a different task if a non-
+> leader
+> =C2=A0 thread executes and takes over the thread-group PID in de_thread()=
+.
 
-Critical: 0 · High: 2 (2) · Medium: 2 · Low: 2
+Dear Syh-Xiong,
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+first of all thanks for your submission. Good catches :-)
 
-- [High] The TX queue stop in rtase_reset_work() can be undone before the
-  rings are torn down, so the patch's main claim does not hold.
-- [High] rtase_close() cancels the reset work before it shuts off the TX-
-  timeout source, so the work can be queued again on the PCI shutdown…
-- [Medium] rtase_reset_work() runs the whole reset without RTNL or any
-  lock shared with the control paths.
-- [Medium] The commit message misdescribes the change and leaves out the
-  bug it fixes.
-- [Low] There is no Fixes: tag, although the patch fixes a real bug:
-  sleeping in atomic context in rtase_tx_timeout() -> rtase_sw_reset()…
-- [Low] rtase: homebrew atomic tx_timeout_pending guard violates netdev
-  policy
+> As a result, the permission check may apply to a stale target state
+> and
+> the namespaces installed by commit_nsset() may never have belonged to
+> the task state that was checked.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but this patch
-  makes it reachable at runtime.
-- [High] This problem wasn't introduced by this patch, but this patch
-  makes it reachable at runtime.
+This statement is incorrect. Correct is to say that by the time we do
+commit_nsset() task state may be different and namespaces may be
+different too. And your description sounds much more serious and
+dangerous than mine ;-)
 
---
+>=20
+> Fix this by pinning the target's cred, nsproxy and active pid
+> namespace
 
-rtase: serialize deferred transmit timeout reset
+Can active pid namespace change?..
 
-This patch moves the rtase TX timeout reset out of ndo_tx_timeout into a
-work item, and disables TX before the worker calls rtase_sw_reset(). It
-also cancels the work in rtase_close() and rtase_suspend(), and adds an
-atomic flag so a second reset is not queued while one is in flight.
-
-> rtase: serialize deferred transmit timeout reset
->
-> Moving the timeout reset to a work item makes the operation sleepable, but
-> the work no longer runs under dev_watchdog()'s TX serialization. Stop and
-> synchronize all TX queues before rtase_sw_reset() tears down the rings.
-
-[Severity: Medium]
-Does this description match what the patch does? The subject and the first
-sentence read as if the reset was already deferred to a work item. In the
-baseline, rtase_tx_timeout() still calls the reset directly:
-
-static void rtase_tx_timeout(struct net_device *dev, unsigned int txqueue)
-{
-	rtase_dump_state(dev);
-	rtase_sw_reset(dev);
-}
-
-This patch is the one that adds tx_timeout_work, rtase_reset_work() and
-the schedule_work() call.
-
-The message also doesn't name the bug being fixed. dev_watchdog() calls
-ndo_tx_timeout from timer context with tx_global_lock held, and
-rtase_sw_reset() sleeps there. It calls read_poll_timeout() in
-rtase_nic_reset(), and synchronize_irq() and napi_disable() in
-rtase_wait_for_quiescence().
-
-Could the message say that the old code slept in atomic context, and that
-the reset now runs asynchronously to the timeout callback?
-
-[ ... ]
-
-> Signed-off-by: Jianqiang Zou <jq.zou@outlook.com>
-
-[Severity: Low]
-This fixes sleeping in atomic context in rtase_tx_timeout(), so should it
-carry a tag like this one, and maybe Cc: stable?
-
-Fixes: 0796004899601 ("rtase: Implement net_device_ops")
-
-rtase_tx_timeout() has called rtase_sw_reset() directly since that commit.
-
-> diff --git a/drivers/net/ethernet/realtek/rtase/rtase_main.c b/drivers/net/ethernet/realtek/rtase/rtase_main.c
-> index e3cd4f7c13804..5c01dd2d3753e 100644
-> --- a/drivers/net/ethernet/realtek/rtase/rtase_main.c
-> +++ b/drivers/net/ethernet/realtek/rtase/rtase_main.c
-> @@ -1199,6 +1199,8 @@ static int rtase_close(struct net_device *dev)
->  	const struct pci_dev *pdev = tp->pdev;
->  	u32 i;
->  
-> +	cancel_work_sync(&tp->tx_timeout_work);
-> +	atomic_set(&tp->tx_timeout_pending, 0);
->  	rtase_down(dev);
-
-[Severity: High]
-Can the reset work be queued again after this cancel?
-
-rtase_suspend() fences the watchdog with netif_device_detach() and
-netif_tx_disable() before it calls cancel_work_sync(). rtase_close()
-cancels first and clears tx_timeout_pending. TX and carrier are only
-stopped later, in rtase_down():
-
-rtase_down()
-    napi_disable() for each vector    <- may sleep
-    netif_tx_disable(dev);
-    netif_carrier_off(dev);
-
-On the PCI shutdown path, rtase_shutdown() calls rtase_close() directly
-rather than going through dev_close(). The netdev watchdog timer stays
-armed, and the device stays present and running:
-
-rtase_shutdown()
-    if (netif_running(dev))
-        rtase_close(dev);
-
-    rtase_reset_interrupt(pdev, tp);
-
-Suppose a TX hang is in progress and dev_watchdog() fires before
-netif_carrier_off(). It calls rtase_tx_timeout(), and the
-atomic_cmpxchg() on tx_timeout_pending succeeds because the flag was just
-reset to 0. schedule_work() then queues the work again.
-
-rtase_reset_work() only checks netif_device_present(), and shutdown never
-clears that. The worker can then run rtase_sw_reset() in one of two ways:
-
-- Alongside the rest of rtase_close(), which means double
-  rtase_tx_clear()/rtase_rx_clear() calls and list_del() on rings that
-  are being torn down.
-
-- After rtase_free_desc() and rtase_reset_interrupt() have run. In that
-  case napi_disable() in rtase_wait_for_quiescence() waits forever on an
-  already disabled NAPI. If it got past that, rtase_init_ring() would use
-  a NULL page_pool and NULL ring->desc.
-
-The commit message says "it cannot queue work after cancellation", but
-only rtase_suspend() uses that ordering. Should rtase_close() also stop the
-timeout source before it cancels the work?
-
-[ ... ]
-
-> @@ -1757,6 +1759,21 @@ static void rtase_sw_reset(struct net_device *dev)
->  	netif_wake_queue(dev);
->  }
->  
-> +static void rtase_reset_work(struct work_struct *work)
-> +{
-> +	struct rtase_private *tp =
-> +		container_of(work, struct rtase_private, tx_timeout_work);
+> before the access check, using the pinned credentials as the source
+> of
+> the user namespace, and verifying after ptrace_may_access() that the
+> pinned objects are still the current state of the task. The pinned
+> objects are immutable and cannot be recycled while references are
+> held,
+> so pointer identity proves that the check and the installation refer
+> to
+> the same task state. If a concurrent change is detected, fail with
+> -EAGAIN so callers can retry against the new state.
+>=20
+> Fixes: 303cc571d107 ("nsproxy: attach to namespaces via pidfds")
+> Signed-off-by: Syh-Xiong <1850029304@qq.com>
+> ---
+> =C2=A0kernel/nsproxy.c | 40 ++++++++++++++++++++++++++++++----------
+> =C2=A01 file changed, 30 insertions(+), 10 deletions(-)
+>=20
+> diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
+> index 2dcf105e8ee2..2b2746cfd33f 100644
+> --- a/kernel/nsproxy.c
+> +++ b/kernel/nsproxy.c
+> @@ -14,6 +14,7 @@
+> =C2=A0#include <linux/nsproxy.h>
+> =C2=A0#include <linux/ns/ns_common_types.h>
+> =C2=A0#include <linux/init_task.h>
+> +#include <linux/cred.h>
+> =C2=A0#include <linux/mnt_namespace.h>
+> =C2=A0#include <linux/utsname.h>
+> =C2=A0#include <linux/pid_namespace.h>
+> @@ -409,6 +410,7 @@ static int validate_nsset(struct nsset *nsset,
+> struct pid *pid)
+> =C2=A0	struct pid_namespace *pid_ns =3D NULL;
+> =C2=A0	struct nsproxy *nsp;
+> =C2=A0	struct task_struct *tsk;
+> +	const struct cred *cred;
+> =C2=A0
+> =C2=A0	/* Take a "snapshot" of the target task's namespaces. */
+> =C2=A0	rcu_read_lock();
+> @@ -418,11 +420,6 @@ static int validate_nsset(struct nsset *nsset,
+> struct pid *pid)
+> =C2=A0		return -ESRCH;
+> =C2=A0	}
+> =C2=A0
+> -	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
+> -		rcu_read_unlock();
+> -		return -EPERM;
+> -	}
+> -
+> =C2=A0	task_lock(tsk);
+> =C2=A0	nsp =3D tsk->nsproxy;
+> =C2=A0	if (nsp)
+> @@ -433,13 +430,14 @@ static int validate_nsset(struct nsset *nsset,
+> struct pid *pid)
+> =C2=A0		return -ESRCH;
+> =C2=A0	}
+> =C2=A0
+> +	cred =3D get_task_cred(tsk);
 > +
-> +	if (!netif_device_present(tp->dev)) {
-> +		atomic_set(&tp->tx_timeout_pending, 0);
-> +		return;
+> =C2=A0#ifdef CONFIG_PID_NS
+> =C2=A0	if (flags & CLONE_NEWPID) {
+> =C2=A0		pid_ns =3D task_active_pid_ns(tsk);
+> =C2=A0		if (unlikely(!pid_ns)) {
+> -			rcu_read_unlock();
+> =C2=A0			ret =3D -ESRCH;
+> -			goto out;
+> +			goto out_unlock;
+> =C2=A0		}
+> =C2=A0		get_pid_ns(pid_ns);
+> =C2=A0	}
+> @@ -447,8 +445,26 @@ static int validate_nsset(struct nsset *nsset,
+> struct pid *pid)
+> =C2=A0
+> =C2=A0#ifdef CONFIG_USER_NS
+> =C2=A0	if (flags & CLONE_NEWUSER)
+> -		user_ns =3D get_user_ns(__task_cred(tsk)->user_ns);
+> +		user_ns =3D get_user_ns(cred->user_ns);
+> =C2=A0#endif
+> +	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
+> +		ret =3D -EPERM;
+> +		goto out_unlock;
 > +	}
+> +#ifdef CONFIG_PID_NS
+> +	if ((flags & CLONE_NEWPID) &&
+> +	=C2=A0=C2=A0=C2=A0 task_active_pid_ns(tsk) !=3D pid_ns) {
+> +		ret =3D -EAGAIN;
+> +		goto out_unlock;
+> +	}
+> +#endif
+
+Can you explain this chunk? In which circumstances
+`task_active_pid_ns(tsk) !=3D pid_ns`?
+
+Kind regards,
+Alex
+
 > +
-> +	netif_tx_disable(tp->dev);
-
-[Severity: Low]
-The tx_timeout_pending flag is set with atomic_cmpxchg() on entry to
-rtase_tx_timeout() and cleared with atomic_set() at the end of
-rtase_reset_work(). It guards a code region rather than describing
-state, and netdev asks drivers not to do that.
-
-Lockdep can't see it, and it doesn't order anything against
-rtase_close(), rtase_shutdown(), rtase_suspend(), rtase_resume() or the
-ndo and ethtool callbacks that touch the same rings and registers.
-
-What does it add over the workqueue itself? schedule_work() already
-returns false while tx_timeout_work is pending. The workqueue core also
-won't run the same work_struct concurrently. The only extra effect is
-skipping rtase_dump_state() and a requeue while the worker is running.
-
-The atomic_set() in rtase_close(), and so on the rtase_shutdown() path,
-doesn't stop a new reset being queued either. Here is the sequence:
-
-- rtase_tx_timeout() on another CPU has already done the cmpxchg and
-  is still in rtase_dump_state().
-- cancel_work_sync() returns because nothing is queued yet.
-- atomic_set() clears the flag.
-- The timeout callback then reaches schedule_work().
-
-The work ends up queued while the flag reads 0. That means the flag
-doesn't reliably track whether a reset is in flight.
-
-Would it be cleaner to drop the flag? rtase_close() and rtase_suspend()
-could use disable_work_sync(), with enable_work() in rtase_open() and
-rtase_resume(), so a late schedule_work() becomes a no-op after
-teardown.
-
-If skipping the second dump while a reset runs really matters, could
-that decision be made under a real lock instead? For example, the worker
-could take rtnl_lock() and recheck netif_running().
-
-[Severity: High]
-Does this keep rtase_start_xmit() out for the whole reset?
-
-netif_tx_disable() only sets __QUEUE_STATE_DRV_XOFF. Before this patch,
-the reset ran inside dev_watchdog() between netif_freeze_queues() and
-netif_unfreeze_queues(). netif_tx_wake_queue() cannot clear
-__QUEUE_STATE_FROZEN.
-
-In the worker, interrupts stay enabled and NAPI can keep running until
-rtase_hw_reset() and the napi_disable() in rtase_wait_for_quiescence().
-A NAPI poll on another CPU can wake the queue again:
-
-rtase_poll()
-  tx_handler()
-    netif_subqueue_completed_wake(dev, ring->index, pkts_compl,
-                                  bytes_compl,
-                                  rtase_tx_avail(ring),
-                                  RTASE_TX_START_THRS);
-      netif_tx_wake_queue()    <- clears DRV_XOFF
-
-netif_carrier_off() doesn't block xmit either, because linkwatch defers
-dev_deactivate() for a non-urgent carrier down.
-
-rtase_wait_for_quiescence() also re-enables NAPI before rtase_tx_clear()
-runs. That means busy-poll or netpoll can reach tx_handler() during the
-teardown as well.
-
-rtase_start_xmit() could then write ring->skbuff[], cur_idx and the
-descriptors while the worker runs rtase_tx_clear() and
-rtase_init_ring()->rtase_tx_desc_init(). Can that lead to an skb double
-free or use-after-free, or a double DMA unmap?
-
-Would it work to keep NAPI disabled and the queues blocked or frozen for
-the whole teardown and rebuild?
-
-> +	rtase_sw_reset(tp->dev);
-
-[Severity: Medium]
-This worker calls rtase_sw_reset() without holding RTNL. rtase_sw_reset()
-calls netif_queue_set_napi() on a registered device:
-
-rtase_sw_reset()
-    netif_queue_set_napi(tp->dev, ring->index,
-                         ring->type, NULL);
-
-It calls it again through rtase_init_ring()->rtase_tx_desc_init() and
-rtase_rx_desc_init(). netif_queue_set_napi() requires the ops lock or
-RTNL:
-
-include/net/netdev_lock.h:netdev_assert_locked_ops_compat() {
-	if (netdev_need_ops_lock(dev))
-		lockdep_assert_held(&dev->lock);
-	else
-		ASSERT_RTNL();
-}
-
-Won't every TX timeout reset trigger the ASSERT_RTNL() warning?
-
-The reset also does read-modify-write on registers that ndo callbacks
-write under RTNL. rtase_nic_reset() reads RX_CONFIG_0, sleeps in the FIFO
-polls, and then writes the old value back:
-
-	rx_config = rtase_r16(tp, RTASE_RX_CONFIG_0);
-	...
-	rtase_poll_timeout(tp, RTASE_TX_FIFO_EMPTY, 100, 100000,
-			   RTASE_FIFOR);
-	...
-	rtase_w16(tp, RTASE_RX_CONFIG_0, rx_config);
-
-rtase_hw_config() also calls rtase_hw_set_features(dev, dev->features).
-If ndo_set_features, ndo_set_rx_mode, ndo_set_mac_address or ndo_setup_tc
-runs at the same time, can the hardware's RX checksum, RXALL or VLAN
-offload state end up different from what dev->features reports?
-
-The old softirq reset didn't hold RTNL either. Now that the reset is a
-sleepable worker, could it take rtnl_lock() and recheck netif_running()?
-That would also mean reworking the cancel_work_sync() calls in
-rtase_close() and rtase_suspend(), which run under RTNL.
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the patch makes it easier
-to hit. rtase_sw_reset() re-enables NAPI before it tears down the rings:
-
-rtase_wait_for_quiescence()
-    for each vector:
-        synchronize_irq(ivec->irq);
-        napi_disable(&ivec->napi);
-    rtase_irq_dis_and_clear(tp);
-    for each vector:
-        napi_enable(&ivec->napi);
-
-rtase_sw_reset()
-    rtase_tx_clear(tp);
-    rtase_rx_clear(tp);       <- destroys tp->page_pool, sets it to NULL
-    ...
-    list_del(&ring->ring_entry);
-
-rtase_poll() walks ivec->ring_list without any lock:
-
-	list_for_each_entry(ring, &ivec->ring_list, ring_entry)
-		total_workdone += ring->ring_handler(ring, budget);
-
-The NAPI has a napi_id and RX goes through napi_gro_receive(). So busy
-polling (the sysctls or epoll busy poll) or netpoll on another CPU can
-pick up the re-enabled NAPI during the reset.
-
-Could that follow LIST_POISON pointers, run rtase_rx_ring_fill() against
-a destroyed or NULL page_pool, or run tx_handler() on skbs that are being
-freed?
-
-rtase_resume() has the same ordering. The reset now runs in a preemptible
-worker with sleeping polls, so the window is much longer than before.
-
-[Severity: High]
-This isn't a bug introduced by this patch either, but rtase_sw_reset()
-now runs to completion in a worker. What happens if rtase_init_ring()
-fails here?
-
-rtase_sw_reset()
-    ret = rtase_init_ring(dev);
-    if (ret) {
-        netdev_err(dev, "unable to init ring\n");
-        rtase_free_desc(tp);
-        return;
-    }
-
-rtase_init_ring() can fail in page_pool_create(), or in a partial
-rtase_rx_ring_fill() under memory pressure. Its err_out path calls
-rtase_rx_clear(). That puts the pages without clearing ring->data_buf[],
-destroys the page_pool and sets tp->page_pool to NULL. rtase_free_desc()
-then sets every ring->desc to NULL.
-
-The interface stays up with NAPI enabled. On the next close,
-rtase_down()->rtase_rx_clear()->rtase_rx_ring_clear() runs with a NULL
-ring->desc and a NULL page_pool:
-
-	for (i = 0; i < RTASE_NUM_DESC; i++) {
-		desc = ring->desc + sizeof(union rtase_rx_desc) * i;
-		page = virt_to_head_page(ring->data_buf[i]);
-
-		if (ring->data_buf[i])
-			page_pool_put_full_page(page_pool, page, true);
-
-		rtase_make_unusable_by_asic(desc);
-	}
-
-Can this oops on the next ifdown? rtase_resume() would also memset the
-NULL ring->desc in rtase_tx_desc_init().
-
-Before this patch, rtase_sw_reset() ran in atomic context and hit the
-sleeping calls first. Now this path can actually be reached.
-
-> +	atomic_set(&tp->tx_timeout_pending, 0);
-> +}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/TYCPR01MB11607E75C24C9F2058A1D0E01895A2%40TYCPR01MB11607.jpnprd01.prod.outlook.com
+> +	if (pid_task(pid, PIDTYPE_PID) !=3D tsk ||
+> +	=C2=A0=C2=A0=C2=A0 READ_ONCE(tsk->nsproxy) !=3D nsp ||
+> +	=C2=A0=C2=A0=C2=A0 __task_cred(tsk) !=3D cred) {
+> +		ret =3D -EAGAIN;
+> +		goto out_unlock;
+> +	}
+> =C2=A0	rcu_read_unlock();
+> =C2=A0
+> =C2=A0	/*
+> @@ -522,11 +538,15 @@ static int validate_nsset(struct nsset *nsset,
+> struct pid *pid)
+> =C2=A0out:
+> =C2=A0	if (pid_ns)
+> =C2=A0		put_pid_ns(pid_ns);
+> -	if (nsp)
+> -		put_nsproxy(nsp);
+> +	put_nsproxy(nsp);
+> +	put_cred(cred);
+> =C2=A0	put_user_ns(user_ns);
+> =C2=A0
+> =C2=A0	return ret;
+> +
+> +out_unlock:
+> +	rcu_read_unlock();
+> +	goto out;
+> =C2=A0}
+> =C2=A0
+> =C2=A0/*
