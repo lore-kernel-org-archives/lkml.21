@@ -1,52 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798025480;
-	b=rN0TGCrv5uakfaF92cl0XZVl7SeZblOCmt9bIBRJKW6m4PJqKZ72FWtMgTMnyZZb60Oh
-	 ykLhQJ+J0hZpykqv/J6FM7H5OzNKEHvDoBUkLXRtdWgSRjxxW8yKHIyYairHtlOeqJt9T
-	 gqMSFR34LovfPO1QrgUb6C8vWzNd4mmY0Mi6RXaK6GzIppiV5/ohvLVunekVXZ5Iy0LUp
-	 qnUfGY8xmKM3JMf/orkmsAWLoj0DIqaHpQ0vUjJUZ7EbSGb2s6qArUIc8viVxmD/mQQrX
-	 ySfP6AF3XJfi8xeY/j69OiKvnQUHZuKPEazuo4qAZ5TGKzwThbU/bUye+p20/OJD6CA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798025480;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iR5PCEADJpUp/Z/Me6vJojnRYp/ZiELfmnSKSHb/wFw=;
-	b=PORFyzlgsrWT+HHlbmZFBLWZ1TUj+z2OI+SdoPYWmfkZ+3LP1+0XXsBUC7f1MLZuNnzQ
-	 SjCokNR+Bmu3KAxOaQ0rO1y5Istvtr0+fj/yfJ1T9etj7CtBwzD0aBSekUIlGJFS4KM+m
-	 RPiVlMkcj/rklgU3pfON51fHYJpX/Dc+fLBvOxxKADam2e/QPFBw0oHKDihYgGKskFGwz
-	 qfX4qrifL7Zx2JkcRQ4uOvu2z30K6niXIq4BJm8ejTxxWa4GWM784LyyPJ2+F1BEvsya0
-	 /6DNLp24FJWQhAtKGdLkyZFB/KbTFOCGrGjcS4JYuQeozpCEPbhYQJ0PQpcifC77cMg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYPBkFO3;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798025489;
+	b=gmCShz8/LTtpbRKifoau0Pt+tamcge/5HAaUpt/ZJvfDRyT93YKVy5KZE1jKQsmEPJe5
+	 kspSQT2k8h9Q4ApZwZKas4tQQTlxmrqKGCrQ0lIscyOoL9S74vBhLV5SGXJMkSXbHB949
+	 OFVyHY2l6NWmRB+6J1+93ttl9JTP7grapKmLn4GLRhjzgM5DYP8bf7LIE+GQV+yBeNSJC
+	 s449X0vcNMeRFppbsmZsKqRCrNXOHoqyiBew5yJHA+0sMN0E4gywSpPbjxJ3NK46m29xt
+	 pwT28EVS0fJGw5uTxGZvVwSCBA6lxd0euvtJCfKq/pTRRihUKopIoVFA7t3/A7wJ98A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798025489;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wb/XZ0030dhlzXe4HPEb7h3fbd/3ILNq/7HNyIcYx4w=;
+	b=WK6uB38BaaCsD8HyUHUPzzuQ5OgjTb5N7NBVYLgQSqE8eiwmgfrN0I0+411i1DzgDQCW
+	 Fk4pv3HbAsmwYEOQLh4pZEkePR0ld2/mGBjLNatyhp8okjQvOQTeM29Ow5e+79HG0gfxM
+	 D1BOrkKAMsc9JPpeFVesGhC78XXsgSc7ciZX8rHC8YcIHXNMUJFvDoyKNUVlrHjgfHNOL
+	 F7D1xdZHBJ+VSktJ9HnRtD7u9UO2zyMmORDYqYY2UXHyevC2Bg0ZrFDYexLOEWT5L1PhX
+	 CNYbuyUtlcQ4X5qVVPbXyKHkAZrbXA5ZDlIJABeSLxc8z0mL4p5fWY8ZazTQ6cR3rOA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oEQXPuaZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C2CE606A337;
-	Wed, 23 Dec 2026 11:31:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB2BE606A31F;
+	Wed, 23 Dec 2026 11:31:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYPBkFO3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8E731F000D9;
-	Wed, 23 Dec 2026 11:31:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oEQXPuaZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798025489;
+	b=Qr5FzIehcZg3PuEUh72fW+5vweV6Okh+xKKShjCkyjGWTZQ653EhJQuNGmk/GhplKgcl
+	 bNcw+h1j8wdQWqS7OggnmExdv2uTGCqLYSroppNA4SVbZ/JaRC9/OXg/SHXJE4S2NeBd4
+	 7r7N59SG5cMpHIt+76Y5Og5rMux+9I2N11c+B0nGUco7i1cJgzkigpXkSmMeFx0V51Bd+
+	 SbZpqf0tFH6HNdh5hHEnp/ZPihRfLFl5WqBrZr7yTpgz8aYsH8sdJT0HH13Ge9+E6Uy8p
+	 67pgtUEx7KOOo/IJVdv3mU4wR4aG1t3y4dsUei37W93KdRwF5fxzWAbEp0K4Np8zliQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798025489;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=wb/XZ0030dhlzXe4HPEb7h3fbd/3ILNq/7HNyIcYx4w=;
+	b=dNb0lu8Ygr3DEFs5okuKmH6vL+rLfqIjYgdyx1Z/Pmf3VX3TYOAXa6qxJ39J5JD9/wJE
+	 ukFD80MGf++0BizqZleq0WqHbBovihwURao5EuBgvV5yeSgKNRlaM0ZVw7GY8EVMguN2r
+	 1rP9j4iOy+7hNyC5q1hHjIk0K4iNQ2U2ybJduEBsNV53h9JpE+Hi93YLi8PUX3pkFllly
+	 DydYqGXXPZmc26fflXlix6P+ovqS8dsKUuXd54zxL+T7jOVrp2u5LGHKSVdbCYI9L8wvH
+	 8oeDoi0Kf+wD7ihxV5CHwjy7N6p409uLMGWW5juuQbiz9Jj8UesSJseS7RT6VhnyUOg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D267D1F000D9;
+	Wed, 23 Dec 2026 11:31:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798025479;
-	bh=iR5PCEADJpUp/Z/Me6vJojnRYp/ZiELfmnSKSHb/wFw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EYPBkFO356fv04VbnYPuCePLNY563c1MCuoXRxK2oqWZFggN1EYBjIdyGScpVjnSd
-	 gBvDXnSKFfPUMh6lBxH7PcUTed86eKhBSFMIkcBdBWtZHYUXDtcUa1imSXMPqh6Jap
-	 T5UOSCxpeb0JyQTcGex55rhzwq5BUDoD0ajKY7LK7qSqnwcu2dFm/EM6v+I89XycTJ
-	 +diJbqPvow+9KvZR/JW9N90Q3A/brjK0yTqpI7UAGefWlgQMhVRC1LJM9qX/EfmUB9
-	 xYA035tRqr05Ai7TVS1LybtexurtPVH26xpcpHbCE5sJRyMiz7dAHnnb6Emn7fenWp
-	 rZWgAzlX6ifyg==
-Date: Wed, 23 Dec 2026 12:31:15 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Mika Westerberg <mika.westerberg@linux.intel.com>, linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] i2c: designware: preserve invalid SMBus block count
-Message-ID: <ayuw8NuyivXczmWD@zenone.zhora.eu>
-References: <20261107081108.1046163-1-pocj8ur4in@gmail.com>
+	s=k20260515; t=1798025489;
+	bh=wb/XZ0030dhlzXe4HPEb7h3fbd/3ILNq/7HNyIcYx4w=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=oEQXPuaZxuQSmg+8PBPZEJjRM5STiODxN7/x1rIl9TTg9o/0MG3B0Y6Imq5o9q4hL
+	 Rrck+vU5CfrfwifRkLnloDGzQnvQ2UHluQeBkyvZALvp8edkfUgrj18/pZXEhok7Aw
+	 hhk0QZm5wDQMs46Ou0hU2UeB8t5nr0f0a5ezojvdiQh0fDkBRcyZxRxW6rJ0enK5A0
+	 fc+qjMcv8y6jmsPxnuZwr77cDb5NxDi/8yWFyrq3bl6MnKEJZ/MWqL4CwyiNFKZmId
+	 fXeiYSV4/LYw5wRKtud+lRIwb2kDwUMje6J5+jAmFRisjQ+AA+Nds9wgkRh/QL/tdX
+	 rTO9v9MTu9E5A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2D17756F55;
+	Wed, 23 Dec 2026 11:31:28 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Date: Wed, 23 Dec 2026 20:31:28 +0900
+Subject: [PATCH] f2fs: cache: rotate busy entries in the shrinker
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,33 +82,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261107081108.1046163-1-pocj8ur4in@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-f2fs-shrink-rotate-v1-1-10d349fe96d3@samsung.com>
+X-B4-Tracking: v=1; b=H4sIAA+xK2sC/x3MzQpAUBBA4VfRrE0x/uJVZHExl0ldmpGUvLub5
+ bc45wFjFTbokgeULzHZQ0SeJjCtLiyMMkcDZVTnRAV68oa2qoQNdT/dyUjt6OaqyerSVxDDQ9n
+ L/U/74X0/8Vnt7WQAAAA=
+To: Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>
+Cc: Wenjie Qi <qiwenjie@xiaomi.com>, linux-f2fs-devel@lists.sourceforge.net, 
+ linux-kernel@vger.kernel.org, pdaejun@gmail.com, stable@vger.kernel.org, 
+ Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798025487; l=2159;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=9/ntBytpT7DhMV8tLqEWxWBMg3LCsjXT7GeJcJg0sq0=;
+ b=pZ28JCKd7tQZXRNQJX88kEFylan958PSwciLhA37V6sAUaBP8tjKmISo/4xBxqhnDoo9/3rth
+ dptE+Jih4wYBAJHLrLOeT6LmGuhX3rCLq+p/0Scuxn/9OxgsdH5ZRQ7
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
+Content-Transfer-Encoding: 7bit
 
-Hi Baek Kyu,
+From: Daejun Park <daejun7.park@samsung.com>
 
-On Sat, Nov 07, 2026 at 05:11:08PM +0900, Baek Kyu, Kim wrote:
-> When a slave reports an invalid SMBus block count, i2c_dw_read() uses
-> one extra read to reach STOP. It currently replaces the received count
-> with 1 for scheduling and also stores 1 in the message buffer. A count
-> above 32 is therefore exposed as a valid one-byte response.
-> 
-> Keep the received byte in the buffer and limit only the count passed to
-> i2c_dw_recv_len(). This preserves the extra read for STOP while retaining
-> the invalid count for the caller to reject.
-> 
-> The DesignWare receive functions were exercised with stubbed register
-> input for block counts 0, 1, 32, 33 and 255, with PEC both off and on.
-> The original code replaced invalid counts in the message buffer with 1;
-> v2 retains the received byte while scheduling the same extra read.
-> The arm64 i2c-designware-master.o build passed with W=1.
-> No physical controller or end-to-end SMBus result was measured.
-> 
-> Fixes: 69f035c480d7 ("i2c: designware: Handle invalid SMBus block data response length value")
-> Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+f2fs_do_shrink_cache() leaves dirty, writeback, locked and in-use entries
+at the head of the LRU list, but counts them as scanned. A call usually
+scans 128 entries. Once 128 busy entries are at the head, every call
+looks at the same ones and frees nothing.
 
-pushed to i2c/i2c.
+Inode blocks of regular files are normally written only by fsync or a
+checkpoint. In a guest with 1.5 GiB of memory and no swap, 1000 new files
+were enough. Repeated reads of a file with 280,000 direct node blocks
+then grew the node cache to 1.1 GiB. A program that needed 700 MiB was
+OOM-killed.
 
-Thanks,
-Andi
+Move busy entries to the tail, as is already done for referenced entries.
+The same program then completes.
+
+Fixes: fe1c66b4a6e1 ("f2fs: cache: introduce shrinker")
+Cc: stable@vger.kernel.org
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+---
+35 seconds of reads, then the 700 MiB program, on v7.4-rc1 with the f2fs
+files of the dev branch:
+
+  1000 new files, sequential reads: OOM in 3 of 3 runs, 0 of 4 patched
+   200 new files, random reads:     OOM in 3 of 3 runs, 0 of 3 patched
+
+A checkpoint 59 to 81 seconds after the start ended the state in two
+longer runs without the patch.
+---
+ fs/f2fs/cache.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/fs/f2fs/cache.c b/fs/f2fs/cache.c
+index 5804691e3..6c0b52736 100644
+--- a/fs/f2fs/cache.c
++++ b/fs/f2fs/cache.c
+@@ -623,13 +623,14 @@ static unsigned long f2fs_do_shrink_cache(struct f2fs_cached_block_list *cache,
+ 			continue;
+ 		}
+ 
++		/* Rotate busy entries too, to reach clean ones behind them */
+ 		if (f2fs_cache_test_dirty(entry) ||
+ 		    f2fs_cache_test_writeback(entry) ||
+-		    f2fs_cache_test_locked(entry))
+-			continue;
+-
+-		if (f2fs_cache_refcount(entry) != 1)
++		    f2fs_cache_test_locked(entry) ||
++		    f2fs_cache_refcount(entry) != 1) {
++			list_move_tail(&entry->list, &cache->lru_list);
+ 			continue;
++		}
+ 
+ 		list_move_tail(&entry->list, &dispose_list);
+ 	}
+
+---
+base-commit: 7b9e3243d8c3b553e14c283d111f274308f8975a
+change-id: 20261223-f2fs-shrink-rotate-29bad57064f5
+
+Best regards,
+-- 
+Daejun Park <daejun7.park@samsung.com>
+
+
