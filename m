@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798003597;
-	b=qc7+zuMPIQ7VKOmjPkF/6dCLcV3SkNz05ZySRseA44+ewZ63ylzxjTw/xBOsLWDdEy19
-	 BK0ASXaXxCOYvV2hto3SknxF7GhK4jAY+uugxz3ldryPnl4UZTAdLzcFw31qUcKztmX5q
-	 LAWWclrgu9h7oHNzuofcItwRrFzH4TeF+0wHdgnUtrheoBxHyzfokoB6jWCHtUwhGvEsG
-	 V3IxSyUDGZv15YJ0T8s/qXnxXUaJJZdtXELEVhDyZdSH0S5GkVMyZFJkZh0P/6TvjWKuV
-	 yzHgufYGw7+bXEJHUh7ItFG4hN4bPB6ZGbB0l6B0dvEpsW2iaOHR0ojcHwYB+VW0R4Q==
+	t=1798003598;
+	b=Surw+g0HECJVfn5Fz876tkzZVl1RpGbecBJGSj/IYhBq9yv5XLme1nRH2HSttT7aVGUu
+	 APndGSltAN+NnCZPOGfw0priftKI2oQTd1JoyQ8Vzoo1LqLGqnCKwDzN+63xuH1lssa7F
+	 noxFz1MtNfhMefyTbz8FJQVx1Jge0IT2sZLJ1zWyxIFWpu5devarvE+3Zh2jtDoKSxyIO
+	 QcjDY1sx3UMJSe+Fs3iYRAvc0XYCvksrZzgJBO+Nwywn6jLPYg45AF2ntKH+5nN5kzFdX
+	 dhtNf1SqBhYXm4/htqFVd3frIRDRJSMNj6ui6QIROapMAN/0Sr0G8u9xovqJz1XiKrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798003597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798003598;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=jp4rdSJtIJ9chu5xHR+HukoxyCwObmC896E1bAL2MNY=;
-	b=VLC87lRpG5mapHlenKw8/g6pBrHS9lWmqWuPmX8HEH1+sHEQIGbz6Rx1P69bGX2ljPH+
-	 0Wb5+0wkM7D7osJ3lo6z7M2Du4R6Z3mWbBeII9IMyHnaN+QyQ5AMTA7DFoM6YMOr+6L6x
-	 0NHQMLSBBQmUA6b2nZ12LPWEHcFloonlYWBuQIS5Trx4XxmoTUSMV6qsbfwcLw58YRbp0
-	 c+GBkw3BmXnIsaEbjEeB/3zfVBj/cRdxpoZSDckOCOjDP8OUWL6mbWEVBJOURf9wNoCzR
-	 L777Ym1PaGXup7CGsg6y65FzvRiLAXER5yI36mt6NMQrGtKkubV22+YpJP/i26G7K1w==
+	bh=6bN3u4JlItKz9HvmkC6pVbPOCfS4vYUjILR3SgjavTo=;
+	b=3D/hanPg/NL2Xt4+uBYKh+K1GGGRcHnJvG6Ar5JXj7UUiaiZiJ5Rl872Frh2easSFI2C
+	 X41gvm5VJydwLots0nfCEhKObLOmZD5Zh+RcxjmQAm5rgj8yHIZMKWrIDy0NSBVnFZUIE
+	 ZHkjay/G3/xZczx/NF3pSpvEE1+4XFukcfKchJKs1I5kWeYps9YDFIacsjbAo+I7i/Njv
+	 kQHGueNtMN1qlWv4A5L4Z4p9uBKmTWK/g42mjD85/h4ER47YaWUNP/LCGD+tJ8c50WDRP
+	 bnhsiTPaEmO+AsOGr9EMKmhDdqwdq1WSyZs2ierJmCFlNVDIKr2CCiaqGgIiW1ZOKcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lGF4ysi4;
-	arc=none smtp.remote-ip=209.85.216.70
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QssJPAp9;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E135606A6AD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 139D8606A6BE
 	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 05:26:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E135606A6AD
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 139D8606A6BE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lGF4ysi4
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b42ebf632cso1218046a91.2
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QssJPAp9
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3bb8eb1aac5so1051487a91.0
         for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:26:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=google.com; s=20260707; t=1798003597; x=1798608397; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jp4rdSJtIJ9chu5xHR+HukoxyCwObmC896E1bAL2MNY=;
-        b=lGF4ysi4eNprLerGLBDSFM1yVxwtzbgHGp+QZ62zZTgjwOV4At0aCrOrhxUMDetGKY
-         w82hij8OYqFcVo2wOtcRKALnfYvIGSBN4MyQ3G5Q/qogfcIzGozkn4pS7xV517UCP1t/
-         1muwNoZ6BNeDt5r/e42dPqtE17yPift8HTFzUwIZqzGz2eoHUBGOUTuh0BC5uZ0AwdfF
-         4bozAvXqwRDXiArjeP1olGPVSVJMOCMGvejesIvOxsN7Oa9G1lj92FB8oINvAWWoNk4/
-         LcO6ejWAbKy132h/8Dv1X6ZzLxGgpMoBEhkdIp2uLQCWyG0ossRVG2adzfQClPjem0os
-         BfAw==
+        bh=6bN3u4JlItKz9HvmkC6pVbPOCfS4vYUjILR3SgjavTo=;
+        b=QssJPAp9TQIw2629Hev+/UZIXK7xrlcbCS7sl7x0r9kp5Ut/n2l28FpHHIt5xB0kPj
+         4YqHP42aCB105LaUl7jPAOVgyH6fZKGJLkTjFCpoWmfc5L3dPwxJJIrZig8j9VTtFIDO
+         YSExTwX8fZDMUzgLBNyegeyILXiNIU6KJNSorRuNQH6LWjCWFsCtYrmdMhzgU5LLqqeu
+         V2ljtNQpo28T+IPjvsK1EYjRAdreYY83eJlq7iLzA7pKBPJQWbc2Ga67ot/nLu9u1OCX
+         rVNw1cR5CfWMKlgv67MBFYA0JuaWH57XWNL7XUPGZDXoidZndpd6L9HMWwS1C5Qr1Tos
+         4BcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798003597; x=1798608397;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jp4rdSJtIJ9chu5xHR+HukoxyCwObmC896E1bAL2MNY=;
-        b=nu3Lblzc+b1UXv1P34Oyi57xawMeiu6dt2IjMBmfHA0dXqwiuIMS9MFNG0/LOHtc16
-         N0Hcys1Lm9ZP0pxtvG9d0wNiVH5V8EBn+1e0CkABQF1O7IlbEnwVhskAu046NOKAMkhn
-         GxrQsDIOAIgQZJEqWzeTmR4dlUVesJzzzC10GLxNYCJ+tkXXu2t2acAXT3h5466tZIV9
-         LUzfiS8Q+FaMwcXLi8f2HC2C3eObVsFywIPfFm9/ZnpUQSzo7VUT+KyuSGTMGgmNem51
-         eCBKOgwH3Ct79hWcb/UXr8q6CXvRE9op6a62FP1nDP36wIE3JIALNWdAf+wg5ul/Cv0W
-         5Tig==
-X-Forwarded-Encrypted: i=1; AL+hErHQvi34+dBpcBDCerLcypiDgZbOPwK3xmjoAKkoTzJF9LqzuV2KUUb7/uox9szTjfjT6int4bliEPExD5c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGIylzZucMgjrzqmxANp2hBgEpGIURV3HXB+G2v3RbAsKQKP11Y
-	sNkSYvFOuplfXHTXqMr+2IEc9hIpvd5GIg4RKGUVf9LLddbk+/S8PD9mlqpZJU14wmlTKgB6+96
-	fa3SAmke+A5hHyhyMM7u2PNdQgreH6OQqxA==
-X-Received: from pjtl20.prod.google.com ([2002:a17:90a:c594:b0:3b4:f08d:1db6])
+        bh=6bN3u4JlItKz9HvmkC6pVbPOCfS4vYUjILR3SgjavTo=;
+        b=c5fYUZx+tbqrrHUDZ9nJnLdwusTnFd/J8gAJsW8zbUgBO9vXZ/kjugWiQ7rHM7I+OO
+         dVYYCzqiBvy2+e6qAPGqkO8vxOdqJ9QxVNG5yH358ixhy4swS/Lw1pmd3rbTKHjsXS0O
+         LPpUFFtqs4CczWGECRDgza5ggrtSc0wTfYRY9rFpNdLeCrDeE/BLZ0ayZJ9SUqf4Oz0o
+         I5yhF9OvvKwwhEEHqfDRVU6i5PDw2ZZp8/miMQJTWJXTjZmmNCbfjkT5uuoaMxVL/mHW
+         wSbsu2fu8peTA2W2xoNvuC93E3zkUPhK6D4FCcuGTAzQKwhfuQV/D23wQa8OKs56xnR9
+         +Ijw==
+X-Forwarded-Encrypted: i=1; AL+hErER+DQHv4vJJJO+gw1MXJV9b8yrKJ4G7euCcXJs8fXaup7ZPPmMd8HPdE1uI0nZXGZ5FbZjQvFoFfo2hOc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEISa0qo1QUbxyHh7kYeFh6IjD4AStu1F1ciGna2pxe8nhCMmSF
+	6DpdU1DeKVyKlSrCEQVmD6XV1GDMQjnLIMKeR8PBwgcN/7YlTDaa0W1l+bIhPwF3suK5ijvzUKO
+	2QMTZTc3611FOv0vSp2kLE+5ERW6Kf6pZAg==
+X-Received: from pgac13.prod.google.com ([2002:a05:6a02:294d:b0:ce1:69c6:1bbb])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:2644:b0:3bb:72f7:ed4a with SMTP id 98e67ed59e1d1-3bbbaed24e9mr2974523a91.6.1798003596444;
- Tue, 22 Dec 2026 21:26:36 -0800 (PST)
-Date: Wed, 23 Dec 2026 05:26:33 +0000
+ 2002:a17:90b:1847:b0:3bb:6693:8b6d with SMTP id 98e67ed59e1d1-3bbbbbca703mr3539818a91.61.1798003597260;
+ Tue, 22 Dec 2026 21:26:37 -0800 (PST)
+Date: Wed, 23 Dec 2026 05:26:34 +0000
 In-Reply-To: <cover.1798003391.git.rathodpriyank@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1798003391.git.rathodpriyank@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <f28bcf92fd334a3d4709ee84d4e0b9465081803e.1798003391.git.rathodpriyank@google.com>
-Subject: [PATCH v2 5/7] PCI: Stop waiting for link status on inaccessible ports
+Message-ID: <8511677714e8351152f01cdd469b4edd95bfc2f4.1798003391.git.rathodpriyank@google.com>
+Subject: [PATCH v2 6/7] PCI/PM: Skip restoring config state after failed power-up
 From: Priyank Rathod <rathodpriyank@google.com>
 To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
 Cc: Mario Limonciello <mario.limonciello@amd.com>, Lukas Wunner <lukas@wunner.de>, 
@@ -90,127 +90,111 @@ Cc: Mario Limonciello <mario.limonciello@amd.com>, Lukas Wunner <lukas@wunner.de
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-When a PCIe Downstream or Root Port is inaccessible (for example after
-failing to power up from D3cold), reading PCI_EXP_LNKSTA returns 0xffff
-with PCIBIOS_SUCCESSFUL (or a PCIBIOS error with *val reset to 0).
-pcie_wait_for_link_status() and pci_bridge_wait_for_secondary_bus() do
-not check bridge accessibility, config read errors, or
-PCI_POSSIBLE_ERROR(). As a result, 0xffff falsely matches
-PCI_EXP_LNKSTA_DLLLA and stalls up to 60s in pci_dev_wait(), <= 5.0 GT/s
-ports stall ~1s before reading LNKSTA, ports without link active
-reporting stall ~60s unconditionally, bridges with d3cold_delay == 0
-return 0 without noticing the dead bridge, and link-down/retrain waits
-spin for 1s.
+pci_pm_power_up_and_verify_state() ignores pci_power_up() failures, so
+pci_pm_default_resume_early() and pci_pm_thaw_noirq() still call
+pci_restore_state() on devices that failed to reach D0 (PMCSR 0xffff,
+D3hot->D0 timeout, or stuck in D1/D2/D3hot). Because the device is not
+in D0, those config and MSI-X MMIO accesses hit unresponsive hardware or
+disabled MMIO decoding.
 
-Check pci_device_is_present() up front in
-pci_bridge_wait_for_secondary_bus() (before the !delay early return),
-return -ENODEV from pcie_wait_for_link_status() on config error or
-PCI_POSSIBLE_ERROR(), skip pcie_failed_link_retrain() and post-retrain
-updates on -ENODEV, and check PCI_POSSIBLE_ERROR() on the <= 5.0 GT/s
-LNKSTA read so pci_pm_bridge_power_up_actions() fails immediately and
-disconnects subordinate devices via its existing path.
+Have pci_pm_power_up_and_verify_state() return whether the device
+reached PCI_D0 (logging a ratelimited message on non-D0 readback, as in
+pci_set_full_power_state()). When power-up fails, clear state_saved and
+skip pci_restore_state() and pci_pme_restore().
 
+Keep pci_pm_default_resume_early() void and do not fail
+pci_pm_runtime_resume() or the noirq callbacks here: returning an error
+from pci_pm_runtime_resume() leaves the device RPM_SUSPENDED across
+pci_device_remove() (allowing concurrent runtime resume to race driver
+unbind and bus removal), breaks wakeup symmetry, and causes callers that
+ignore pm_runtime_resume() errors to overwrite saved config space;
+returning an error from noirq callbacks still leaves the PM core running
+later resume phases unpaired. Inaccessible D3cold bridges are handled
+immediately by pci_pm_bridge_power_up_actions() via the preceding
+pci_bridge_wait_for_secondary_bus() check.
+
+Fixes: db288c9c5f9d ("PCI / PM: restore the original behavior of pci_set_power_state()")
+Fixes: 5839ee7389e8 ("PCI / PM: Force devices to D0 in pci_pm_thaw_noirq()")
 Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
 ---
- drivers/pci/pci.c | 33 +++++++++++++++++++++------------
- 1 file changed, 21 insertions(+), 12 deletions(-)
+ drivers/pci/pci-driver.c | 12 +++++++++---
+ drivers/pci/pci.c        | 17 +++++++++++++++--
+ drivers/pci/pci.h        |  2 +-
+ 3 files changed, 25 insertions(+), 6 deletions(-)
 
+diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
+index 7efe808cdf0c..e637924f4d17 100644
+--- a/drivers/pci/pci-driver.c
++++ b/drivers/pci/pci-driver.c
+@@ -611,7 +611,11 @@ static void pci_pm_default_resume(struct pci_dev *pci_dev)
+ 
+ static void pci_pm_default_resume_early(struct pci_dev *pci_dev)
+ {
+-	pci_pm_power_up_and_verify_state(pci_dev);
++	if (!pci_pm_power_up_and_verify_state(pci_dev)) {
++		pci_dev->state_saved = false;
++		return;
++	}
++
+ 	pci_restore_state(pci_dev);
+ 	pci_pme_restore(pci_dev);
+ }
+@@ -1181,8 +1185,10 @@ static int pci_pm_thaw_noirq(struct device *dev)
+ 	 * in case the driver's "freeze" callbacks put it into a low-power
+ 	 * state.
+ 	 */
+-	pci_pm_power_up_and_verify_state(pci_dev);
+-	pci_restore_state(pci_dev);
++	if (pci_pm_power_up_and_verify_state(pci_dev))
++		pci_restore_state(pci_dev);
++	else
++		pci_dev->state_saved = false;
+ 
+ 	if (pci_has_legacy_pm_support(pci_dev))
+ 		return 0;
 diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 7eaced9d2fd9..88245cb6ae8b 100644
+index 88245cb6ae8b..73cd1e03ed04 100644
 --- a/drivers/pci/pci.c
 +++ b/drivers/pci/pci.c
-@@ -4596,7 +4596,8 @@ static int pci_pm_reset(struct pci_dev *dev, bool probe)
-  * @use_lt: Use the LT bit if TRUE, or the DLLLA bit if FALSE.
-  * @active: Waiting for active or inactive?
-  *
-- * Return 0 if successful, or -ETIMEDOUT if status has not changed within
-+ * Return 0 if successful, -ENODEV if the device is inaccessible, or
-+ * -ETIMEDOUT if status has not changed within
-  * PCIE_LINK_RETRAIN_TIMEOUT_MS milliseconds.
-  */
- static int pcie_wait_for_link_status(struct pci_dev *pdev,
-@@ -4605,13 +4606,16 @@ static int pcie_wait_for_link_status(struct pci_dev *pdev,
- 	u16 lnksta_mask, lnksta_match;
- 	unsigned long end_jiffies;
- 	u16 lnksta;
-+	int ret;
+@@ -3187,10 +3187,23 @@ void pci_d3cold_disable(struct pci_dev *dev)
+ }
+ EXPORT_SYMBOL_GPL(pci_d3cold_disable);
  
- 	lnksta_mask = use_lt ? PCI_EXP_LNKSTA_LT : PCI_EXP_LNKSTA_DLLLA;
- 	lnksta_match = active ? lnksta_mask : 0;
- 
- 	end_jiffies = jiffies + msecs_to_jiffies(PCIE_LINK_RETRAIN_TIMEOUT_MS);
- 	do {
--		pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &lnksta);
-+		ret = pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &lnksta);
-+		if (ret != PCIBIOS_SUCCESSFUL || PCI_POSSIBLE_ERROR(lnksta))
-+			return -ENODEV;
- 		if ((lnksta & lnksta_mask) == lnksta_match)
- 			return 0;
- 		msleep(1);
-@@ -4634,8 +4638,9 @@ static int pcie_wait_for_link_status(struct pci_dev *pdev,
-  * according to @use_lt.  It is not verified whether the use of the DLLLA
-  * bit is valid.
-  *
-- * Return 0 if successful, or -ETIMEDOUT if training has not completed
-- * within PCIE_LINK_RETRAIN_TIMEOUT_MS milliseconds.
-+ * Return 0 if successful, -ENODEV if the device is inaccessible, or
-+ * -ETIMEDOUT if training has not completed within
-+ * PCIE_LINK_RETRAIN_TIMEOUT_MS milliseconds.
-  */
- int pcie_retrain_link(struct pci_dev *pdev, bool use_lt)
+-void pci_pm_power_up_and_verify_state(struct pci_dev *pci_dev)
++bool pci_pm_power_up_and_verify_state(struct pci_dev *pci_dev)
  {
-@@ -4663,6 +4668,8 @@ int pcie_retrain_link(struct pci_dev *pdev, bool use_lt)
- 	}
- 
- 	rc = pcie_wait_for_link_status(pdev, use_lt, !use_lt);
-+	if (rc == -ENODEV)
-+		return rc;
- 
- 	/*
- 	 * Clear LBMS after a manual retrain so that the bit can be used
-@@ -4720,7 +4727,7 @@ static bool pcie_wait_for_link_delay(struct pci_dev *pdev, bool active,
- 		msleep(20);
- 	rc = pcie_wait_for_link_status(pdev, false, active);
- 	if (active) {
--		if (rc)
-+		if (rc == -ETIMEDOUT)
- 			rc = pcie_failed_link_retrain(pdev);
- 		if (rc)
- 			return false;
-@@ -4814,15 +4821,16 @@ int pci_bridge_wait_for_secondary_bus(struct pci_dev *dev, char *reset_type)
- 
- 	/* Take d3cold_delay requirements into account */
- 	delay = pci_bus_max_d3cold_delay(dev->subordinate);
--	if (!delay) {
--		up_read(&pci_bus_sem);
--		return 0;
--	}
--
- 	child = pci_dev_get(list_first_entry(&dev->subordinate->devices,
- 					     struct pci_dev, bus_list));
- 	up_read(&pci_bus_sem);
- 
-+	if (!pci_device_is_present(dev))
-+		return -ENOTTY;
+-	pci_power_up(pci_dev);
++	int ret;
 +
-+	if (!delay)
-+		return 0;
++	ret = pci_power_up(pci_dev);
++	if (ret < 0)
++		return pci_dev->current_state == PCI_D0;
 +
- 	/*
- 	 * Conventional PCI and PCI-X we need to wait Tpvrh + Trhfa before
- 	 * accessing the device after reset (that is 1000 ms + 100 ms).
-@@ -4868,8 +4876,9 @@ int pci_bridge_wait_for_secondary_bus(struct pci_dev *dev, char *reset_type)
- 		if (!dev->link_active_reporting)
- 			return -ENOTTY;
+ 	pci_update_current_state(pci_dev, PCI_D0);
++	if (pci_dev->current_state != PCI_D0) {
++		pci_info_ratelimited(pci_dev,
++				     "Refused to change power state from %s to D0\n",
++				     pci_power_name(pci_dev->current_state));
++		return false;
++	}
++
++	return true;
+ }
  
--		pcie_capability_read_word(dev, PCI_EXP_LNKSTA, &status);
--		if (!(status & PCI_EXP_LNKSTA_DLLLA))
-+		if (pcie_capability_read_word(dev, PCI_EXP_LNKSTA, &status) ||
-+		    PCI_POSSIBLE_ERROR(status) ||
-+		    !(status & PCI_EXP_LNKSTA_DLLLA))
- 			return -ENOTTY;
- 
- 		return pci_dev_wait(child, reset_type,
+ /**
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index 9336730dee91..e5ca92fd7f67 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -290,7 +290,7 @@ void pci_dev_adjust_pme(struct pci_dev *dev);
+ void pci_dev_complete_resume(struct pci_dev *pci_dev);
+ void pci_config_pm_runtime_get(struct pci_dev *dev);
+ void pci_config_pm_runtime_put(struct pci_dev *dev);
+-void pci_pm_power_up_and_verify_state(struct pci_dev *pci_dev);
++bool pci_pm_power_up_and_verify_state(struct pci_dev *pci_dev);
+ void pci_pm_init(struct pci_dev *dev);
+ void pci_ea_init(struct pci_dev *dev);
+ bool pci_ea_fixed_busnrs(struct pci_dev *dev, u8 *sec, u8 *sub);
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
