@@ -1,101 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798043472;
-	b=AqzsJSfxtAKqjz9kgZ3nbx1/Vr7sUNADVXmprRu4kdqDZQ69OIHkrYD4Uu+8jaYsZMCu
-	 eL67zOuxiiduLfy6BJze/OGst3+IYyChJDymtj6ZgdaVhqGNyx7OGtF21Fk/geCmLDZFs
-	 fCFu86azhNnhN+plg/JKk7vLahrqRKEr7NXMEhElhbKfdUb7GTHKHuU3bhBku2ctmGDFa
-	 4px7AckquVfbkBcKI37GrN7wR8PIVZ0ExXQg/YzXjdyJhtzJOAsoxqtHhEAcRQ4UBkkz0
-	 7/xmLg5ibMy7tqe0zDVgoJpTEvY37a6+6G6XZVrDPBhhLJNfkQDMVm8yg0x33M1Jo3A==
+	t=1798043476;
+	b=G5gAacuRZe9OQIN6ILfie1wBxeo76BIf195wtjH/N59JU2WnL3Rmkvl9FmLo2JFJD1fg
+	 zOPVSHMswlgyLY67F7OK+WEpJbjWUsvJXpT044Rd0vOtqSF83iavnP+OhWxrhXjskOyIR
+	 Ck0fmOpwxuzAKBC4aT3QPAMKbo0JtioHZWtToLgJCmmXNvJMXueGprNP09YQNKapaVKyH
+	 bJsWnaWbBsDS8nVZrt1gB9FN0IColWm4Faf1Crne3ey6rejE14sEw6m8+mhU6YTu2Lqwf
+	 pDPvA5JF6M5tmY8vFmpADaCsZYo9SslVNCk1yXFdZ9C15i5kE328z6GCH3aetHa5aHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798043472;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798043476;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=2uMI/2VngWXidm/4Yu4kIGWhFUz9TN5v/gz8LjK5KKY=;
-	b=dJ4bYB6qhuTVF1ug8vHCDGmBa7DhlqRNF6EOs72XH7V3I/GhSaFeuGqJhSXHliEDwTSc
-	 DYgCQBRna31L7zfk1OvsDImKEFv1c7vy1GaHHXtHAjmzogTPCM8usGkf/Ln4tMAxKj9Lb
-	 gSPmGY7Kqca671OIhaOzvf9xBzj4FByFVLNpvPqF4emR8MZI4M2ByMPxt3ISJJaf7cM3e
-	 yQu2CVPMtKARFOhCz8lPkp0BnUT0fmMMbBETQfT3bZ10KDKs/NLUZaJDzPhut1M1+P08a
-	 9Eq+HDTjaczpp8UGkyKlnQQuYHgW+ykj7n1pa3v5/UKno8JjO0Kgn7JPwefPcyjiPUg==
+	bh=jtXXluT8szB3YsgjWmoA8zSbEKdhfuGbSvcPx1lKcSk=;
+	b=zHDgY+KkOxn0Lk9ZWvu2abyPAN+FHUSUTQm/GQeSk6MRie88kdOHvjvoBsNAS5kHhF44
+	 MT3p/rzeC8/OpGNpcsttXFDKvtFzKwoXnWY/9LdaFoNk8OMejGax4z629tyGmgznybhqJ
+	 wkwVc5P4ADea4pLpCq7o6ViiY/gJ2SntuX1pkC7GjOgyd6AVvF6oLn/F9g28YFZ+LwbsA
+	 uawQyJ5Gd7+XHeG6D7mnL1GoJHjdd4mCF9yYivtaRbcGS3ICokdM0OTSedakTN+BbZa/+
+	 YfUV85sUrpIrcaJgtohiya1HxyQ1e2nBJWhVsIKNPrNrFMI0rP2DyjTq3fSLQ8WQcow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w9vYW6qn;
-	arc=none smtp.remote-ip=209.85.210.52
-Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0XA1YukJ;
+	arc=none smtp.remote-ip=209.85.210.54
+Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E2CB606A339
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:31:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E2CB606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D69606A336
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:31:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05D69606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w9vYW6qn
-Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-8665653f0b6so1293360a34.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:31:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0XA1YukJ
+Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-86611ce2fabso1259731a34.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:31:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798043471; x=1798648271; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798043475; x=1798648275; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2uMI/2VngWXidm/4Yu4kIGWhFUz9TN5v/gz8LjK5KKY=;
-        b=w9vYW6qnv9fBQVt0cReuEfALFZZzk+OzPbESQ8uB4ZKXQ+TERsj6W03a4HDf9n47MD
-         6Qy2vJn+jNQsdulhp3MRZH9e4SCd10hooNeNjfZ215mH1lTtNcfwqkFhPnUn0GKH/eoo
-         IYeq8KEoX2DLtM4GeXU+3Jis/lnlfrYnFXuQv+7lRyuDvDvtFndGLjnpmUZ+Iq+HArme
-         nEcSyd9e22cIBV2q6M6Pjl404dEhvRT1lIZMStTU0VpCExxMMalUDkxp0wMtwH3R53ky
-         PYRmjW3+DUeYfvHVm/gFdi6O2NCSNUkMA9M4BkhFDfkcDU5inctBaDDqOv6ffHtYKK9h
-         luVg==
+        bh=jtXXluT8szB3YsgjWmoA8zSbEKdhfuGbSvcPx1lKcSk=;
+        b=0XA1YukJ6TgnM0WV0cMAZqR+AnG/qBync/6LJV1+Nd+TvZO11UWOre7yFnamM9E+QF
+         kqb1n9/iZqB5bmC8mZtAE7ORKbIUcpO1JCgl6xtAQMGi4qJvk6yg0a4vDinBDQ8ajbc3
+         +tboBB6DO5OBK4eoMCihJgZMCN5qDFKCp9FJ+Zs83T4vGkRL1kPJdmCDnDG/sm2QTPqs
+         ahGnyHhLAjcjCroesnmYVo+umYn3OXS85DYM2Quip9dahPCyFDpiD4g6fSlkoX0D7H5s
+         3f5SR8HrxZfClBQmpD+Z5tP044XujgVHAoRv0UHUigKROOHupFMbfoZmS4AcciPotnrY
+         lknA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798043471; x=1798648271;
+        d=1e100.net; s=20260707; t=1798043475; x=1798648275;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2uMI/2VngWXidm/4Yu4kIGWhFUz9TN5v/gz8LjK5KKY=;
-        b=Drdad7r/MsiHBm4/4YDTPkpuugrAipRkuxxh0hiS3d06ntBeMf/Sie8/USNeUdtXGm
-         7xwB4oOQd2W+7UIm/wmPv0aMM6UxPbdJqhrMKAvwRpTWu7kHlUluXy3ABmYPA8SYC2rX
-         wvhWH6Q6/dowtNcEQpvkVKKohEDoOKHCKFhUp81IDnMmn0Yl6gW49fOrrOISOdpHDjjT
-         2q8iSJoCiatw8UQ3C+SC3lM8+wJcuUnEvts1L5CX/Ms2dnv1FxcKgfF78hFgainZbO+F
-         396z8+rwgqeqTokjE1RYeHw1J/4iiarlywKolQj+bopOjBei7t1gA5AtAohuvZVNBNp5
-         fFow==
-X-Forwarded-Encrypted: i=1; AL+hErHpZNR3K42+dq5m5itGKcy/Jk8j+wUkzC2R/2iXrOgsMXrdGPy+WtfWbT6qAT7GT++A30w7vTYb548Uh3I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF5eEpN3+bhjJgXL/zp0zHPmhIAtq1kTmfTWHKLWbLdS50gW9wK
-	rsBXXUTl0mA1edYBCDE9UCZGfUZafgIyI1LZpUCHx1996rc4PIBxNKva
-X-Gm-Gg: AZFdTZcIesHrMq5J3+uVtHzdrt63rywPgReBYbC9e0pvItpysHkIfWl+dFJwM0ZfGO4
-	XzrKiWMbbeE+5hXAyQ4TdeIIAcMiZxmgFWBj5SSg7aZoedllUbZh+3awNyzr0/H/oj7fkPoBS4T
-	0WF7g9E1qQMZhVnR4UxU71unJKWyy9njVc8yKVkbICLI77tlCPM8jm5OAcgu3HH0TO34vIUtDhj
-	0Rch2CxHMw3ZT6g/P1cT80SAr5M6KuGdbB/1fyWjU2sU017hppG2ZkTOHEezPgQPTgM5A0DqEDx
-	jGNZcxguNoREQBOPGryaN9U9P8k/59TUV73BiBpBN0/dplG8X+m/NN7vtpyreeEc4nWsy0afnxr
-	nDweIVjhU4M+veHfTz4zsRWt+y5ShZ95KSveAhwNtjKckdSwGua5qzPdNOazOIZViXxwZ75jXyg
-	4HPpOgYDnwYQ2UFJPagasQhcTYKBRd4qAUfeVkpd6Ql4F5uwn63iIKaZlbxRqgRiLwaqhJA8Fx8
-	AFCcDc5CkKNF97GFlHbiPCkG+RThN0ugGj3e50mTeYRUDXftJTnv2rY0eYULDSJRYeFwOXpVCrr
-	Zm6W1+JeC9fPq9j9INlpJOhspNMn4YU7C3uJPTUvdQc5y7UpFgHwrdrQ8tAdhJIVrzHSYoUCqHy
-	G28s/D4bquASJG0VU/2Z9gS941SC/UVP4p7fCABxjlkTdThu/GJeBkz21SbRV
-X-Received: by 2002:a05:6830:2549:b0:866:26ce:eff1 with SMTP id 46e09a7af769-86683fee3f5mr4930049a34.8.1798043471037;
-        Wed, 23 Dec 2026 08:31:11 -0800 (PST)
+        bh=jtXXluT8szB3YsgjWmoA8zSbEKdhfuGbSvcPx1lKcSk=;
+        b=c++G6rGBbDpQSSuNHpVepT8sUv7V9Kp7KhJrcAlZ86ErpZTt9spu16H7GAVsshRI49
+         knvOJFF+31BN+YTqPV0nHpSWKQcg85myx7bTJ9RWcYPIQ3gs6OOT3oP5xmMEsQK+xwS1
+         XBwCrSW5hEh2c9itvjyIXSNJ3Sc0XbAJnZDX69fMjVCBZHD+YivfpmEs/FcKJxN8A0S6
+         YECsxpx77zX5y3D5VaFQ4KeSAxump9DSPZAfPEYwQ5hX/z5Baxeijcl9FM06MRgOtYOY
+         lyIMdhBqVHTZExL+QAfdjc80vy0VlRXvewb+udUniB0DeHyrZ7qrOiLE9uXEIK+Zd+Ef
+         f17g==
+X-Forwarded-Encrypted: i=1; AL+hErHjd7jlcvg6mJEruzxI+LMBK05gke8eWux7XyTdeH6s9t8N5hRqUjpyAwv7Yy/sdXktYfL3glkXhTvYB6o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvU3b3zU56LEhpRH9Ki44vDFJ9bfTrHxdIrigJIwSr5HqxIzrb
+	/bmtw3meVssxQd5SQlmtIV6fxJpOHvgCfIOXJamyDFEQf/jOpbXDra+6Sv0SlNLd
+X-Gm-Gg: AZFdTZevoG0XD2gwW0NmfjrkD1NicGj0zlRTlNV9gbO9cWeUaqT4krNd3gFodOLazcU
+	9+OKvXxuELk4anzxXQVo2FgO1+AF8+VarNQakNFLaT2/hNO8O/6q+lViWq1wFboLL+h9yMIkjIb
+	qzWv0PV/vLxsiUG2oRBB1Zi+gipjaz9DqUKSCPu9IFyqdSJ5J5n6nkU1eVplUr3HruL/ObcjiW2
+	XHqOkM7+oHa711TmjofC34lLyo4drkRoE0gcws9XjxTTjNWP+sEnwaiKqoNw5ednWerIgOQd/yz
+	JdExJqOf076uRt9Twj8X/H+ooLZ/sovvpBOr0VHb6xC7Q0/rUCc0DQ45M+vQB/TX3Xbd9Pd5jay
+	dmm5A24gVriusP29xaejjvv4XhdfURWDaANhgTq3AcHPkflmpN/+3B0OpPxsoqTtyvbsyrcodx0
+	8aaeQ2qjQBDFo/Lt33Huu4q1sOuKLr+m21TYArMW5mKZJ+osdDSOUpKdMtcTcE9vZtOtUPEgz8p
+	5wR8QpF9P2hEF2Z9M1KJMJ5gYDGkUJldunExTZNMe5HJAeEj3c9ne9ujxK5YOSVQk1mqJHB99VN
+	CFYh0dNhPrkuBjVnpyr/omNaSu3gvF0hKwWdWcMFZ9TD+kDFt2GwzjIddOwzVCAnpzbJkTPPo9T
+	3NrdAJOI2W8dZ66ZQQyekrNM7WDm5mjfAcrhSCCQo2ouaIrC+8nr5CN2VuPsm
+X-Received: by 2002:a05:6830:44a5:b0:863:ad49:1f74 with SMTP id 46e09a7af769-8668402612cmr5008874a34.9.1798043475045;
+        Wed, 23 Dec 2026 08:31:15 -0800 (PST)
 Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab7besm14525555a34.5.2026.12.23.08.31.10
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1dbed4sm15051042a34.17.2026.12.23.08.31.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 08:31:10 -0800 (PST)
+        Wed, 23 Dec 2026 08:31:14 -0800 (PST)
 From: Luyao Bai <bailuyao1997@gmail.com>
-To: Inki Dae <inki.dae@samsung.com>,
-	Seung-Woo Kim <sw0312.kim@samsung.com>,
-	Kyungmin Park <kyungmin.park@samsung.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Joonyoung Shim <jy0922.shim@samsung.com>,
-	Gustavo Padovan <gustavo.padovan@collabora.co.uk>
-Cc: Alim Akhtar <alim.akhtar@samsung.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
+To: Sven Peter <sven@kernel.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Abdel Alkuor <abdelalkuor@geotab.com>
+Cc: linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/exynos: fimd: Check vblank support in IRQ handling
-Date: Wed, 23 Dec 2026 16:31:07 +0000
-Message-ID: <20261223163107.3461293-1-bailuyao1997@gmail.com>
+Subject: [PATCH] usb: typec: tipd: Clear interrupts first for TPS25750
+Date: Wed, 23 Dec 2026 16:31:11 +0000
+Message-ID: <20261223163111.3461329-1-bailuyao1997@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -108,51 +100,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-fimd_bind() sets ctx->drm_dev before it creates ctx->crtc, and
-exynos_drm_bind() calls drm_vblank_init() only after all components are
-bound. fimd_irq_handler() checks only ctx->drm_dev before it calls
-drm_crtc_handle_vblank(&ctx->crtc->base), so a frame interrupt that
-arrives during bind, for example because the bootloader left the display
-running, dereferences a NULL crtc.
+tps25750_interrupt() reads INT_EVENT1, reads the status registers,
+handles the plug event and only then writes the events back to
+INT_CLEAR1. An event that occurs again between the read and the clear is
+cleared without being handled: if the plug is removed right after the
+handler has registered it, no plug event is left pending and the partner
+stays registered with nothing plugged in.
 
-Only call drm_crtc_handle_vblank() once vblank support is initialized,
-which also implies the crtc exists. Commit b846350aa272 ("drm/exynos:
-exynos7_drm_decon: add vblank check in IRQ handling") did the same for
-DECON. Unlike there, the wake-up of wait_vsync_queue stays outside the
-check, because fimd_clear_channels() waits for it during bind.
+Commit be5ae730ffa6 ("usb: typec: tipd: Clear interrupts first") fixed
+this in cd321x_interrupt() and tps6598x_interrupt() but missed
+tps25750_interrupt(). Clear the interrupts right after reading them
+here too.
 
 This was found with a static analysis script. The hit was then checked
 by an AI code review agent, and I confirmed it by reading the code.
 
-Reproduced in QEMU on x86_64 (COMPILE_TEST) with a test module that
-keeps the registers in RAM and raises the interrupt while fimd_bind()
-runs: without this patch the handler oopses with a NULL pointer
-dereference in drm_crtc_handle_vblank(), with it the bind completes.
+Reproduced in QEMU with a test module that emulates the TPS25750
+registers on a software I2C adapter and removes the plug right after the
+handler has read the STATUS register: the partner stayed registered in 5
+of 5 rounds without this patch and was unregistered in 5 of 5 with it.
 
-Fixes: eafd540aeaae ("drm/exynos: use KMS version of DRM vblanks functions")
+Fixes: 7e7a3c815d22 ("USB: typec: tps6598x: Add TPS25750 support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 ---
- drivers/gpu/drm/exynos/exynos_drm_fimd.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/usb/typec/tipd/core.c | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 The fix, this changelog and the test code were drafted with an AI coding
 assistant; I reviewed the analysis and the change before sending.
 
-diff --git a/drivers/gpu/drm/exynos/exynos_drm_fimd.c b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
-index 1c78a3a0efab..5ba1998cff68 100644
---- a/drivers/gpu/drm/exynos/exynos_drm_fimd.c
-+++ b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
-@@ -1097,7 +1097,8 @@ static irqreturn_t fimd_irq_handler(int irq, void *dev_id)
- 	if (!ctx->drm_dev)
- 		goto out;
+diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
+index 02539378ffed..b9975d885ece 100644
+--- a/drivers/usb/typec/tipd/core.c
++++ b/drivers/usb/typec/tipd/core.c
+@@ -987,16 +987,18 @@ static irqreturn_t tps25750_interrupt(int irq, void *data)
+ 	if (!(event[0] | event[1]))
+ 		goto err_unlock;
  
--	if (!ctx->i80_if)
-+	/* crtc and vblank are not set up yet while fimd_bind() runs */
-+	if (!ctx->i80_if && drm_dev_has_vblank(ctx->drm_dev))
- 		drm_crtc_handle_vblank(&ctx->crtc->base);
++	tps6598x_block_write(tps, TPS_REG_INT_CLEAR1, event, 11);
++
+ 	if (!tps6598x_read_status(tps, &status))
+-		goto err_clear_ints;
++		goto err_unlock;
  
- 	if (ctx->i80_if) {
+ 	if (event[0] & TPS_REG_INT_POWER_STATUS_UPDATE)
+ 		if (!tps->data->read_power_status(tps))
+-			goto err_clear_ints;
++			goto err_unlock;
+ 
+ 	if (event[0] & TPS_REG_INT_DATA_STATUS_UPDATE)
+ 		if (!tps->data->read_data_status(tps))
+-			goto err_clear_ints;
++			goto err_unlock;
+ 
+ 	/*
+ 	 * data/port roles could be updated independently after
+@@ -1009,9 +1011,6 @@ static irqreturn_t tps25750_interrupt(int irq, void *data)
+ 
+ 	tps->status = status;
+ 
+-err_clear_ints:
+-	tps6598x_block_write(tps, TPS_REG_INT_CLEAR1, event, 11);
+-
+ err_unlock:
+ 	mutex_unlock(&tps->lock);
+ 
 
 base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
 -- 
