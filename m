@@ -1,55 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030648;
-	b=OyWlrvQyNmy7kSKPmARcBDdL8nK956h1lsNLYM3sUmrVJEJEzv0ssNllQc9r4qtq61xq
-	 8vx1NHRZnlHKbBU0eOfNZxy2wpl9BXCKexeoDz2+90J0viGtakXa/ZhEaNiCzL3KQnyya
-	 Q9zhSEDFG2jroF+t8oKonWDPLYNGFk3DZti23SnWn9jpoEQru97LFPLRfgPnTCOvXNVyP
-	 0gVX3SYCIKcuOb2TvkGI6qW1WLMnf/1MJWsJk2JHS595b/tm653liOB1J7cF6wc1ATrp6
-	 xh9ZqiUQyQQbtWupyM6CzNQ8usXPSyWHBBbLxuMYLBwjpiJaDT/gzDm+xNWEBywoEFA==
+	t=1798030771;
+	b=hCfaZV+nJeDjg/RAeIVUsitDV/IEDPhbHqRdDOuZmMfPrzWTD+hySXVy748e/nVZEC7E
+	 6BKBjSJrgEjjVtvx8ZDkyIf45cynJUDU/YCscX9y9qWjvI97XjiZzvunw9F+zcAQvhmZf
+	 MHIi9iK3QXFNlBIfLueqL6x8kfdJU/Uf/VmCzMZIOFVPB0GhkoUq5LRAqBoDPDfUxIbXQ
+	 EXyMFsvEn8wCWxIsUKTNtCq4Ud4KIuQQogxHTWTlj5jLnqm1c4j4ORVGoro8DEsp/iUyJ
+	 dLkFHEN2UBnElI7qd+QU9qB+3ErxkBUXfUbhwMLGaE/nakO+ZQ1Gl9hLrE3Pzw2aabA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030648;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nxXrtwMcS88UyRfB1uQtQs4FTCB2OlK4mXaH7AePuyI=;
-	b=ek50AJbYlBmJJO6xPbPh6aYzbN5lmaj9lIZ4cmSIdObfPLPujxLB/7XDsVaeoyxQGkYs
-	 yNR7TLABA9T9brejMEqThaeyMhuj8xI4HhfM7SJdXHoSlRXHSQfYydJU4KlOHY3rri+s7
-	 YtuTk1jhiPTWIS5TKZdDXkSANaHbZgZJT5sbl0J98SocAXyknaSsdd+/MnbJl+JgD6mCt
-	 lkGGj/orOoGoTxRQEc7kWegyAYv64XEjkZgMPfN97uSWX7h+0XsmgPZw85BivF6e2LHGM
-	 /gp9XG6wYD8nd8MRAvq14herY4M9sJkXurvBJR9FsuruKuOVhRgZRMBlOMSMSbcrDDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030771;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=hwO9fEjiEg7rFVfyqnqwmmULyh3fN0onegryBlsQwBc=;
+	b=Jr3RQA7OL6bDLw+iP43rt49D+XAF9pjpA37jZ06s53mfDEjnn4KPRosvjgsgyrb6ZZJz
+	 0ZTRGPbC3vnZtGPtF4gQkDxcpqbV7OcWrq1d5Xr6jmFD78BHsUmMtAdP1JNsBaOqW45RM
+	 5u0xvvFRjhhecjKtXfizFB+KMQ5z3+KTub9VRg1adcmT2Hl8IGGKfjoJb0v/BSWa+uLBW
+	 X79PsoVmHUIs0ZB221PCRBHLmSqD9MQJZRVRrX1N52OIHCOBH7tDPQAw+OUI7FeBUduxX
+	 UElB3bGjVdBkLuqhf2D6RsFhMG8TUO3H8TKbabk8+2tebt/GFAGhzzfkvy3D+xFBpdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+pVSYbd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TtYPpIPB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE141606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:57:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB049606A31A;
+	Wed, 23 Dec 2026 12:59:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+pVSYbd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BACAD1F000DA
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:57:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TtYPpIPB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 649991F000DA;
+	Wed, 23 Dec 2026 12:59:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798030648;
-	bh=nxXrtwMcS88UyRfB1uQtQs4FTCB2OlK4mXaH7AePuyI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=C+pVSYbdOCknMYURIzU+aSH/+PoF10Srrksh2b/B9kQgkzyfzjGnNBQmZBBmWG1cM
-	 CMzVG88idA66YTnpCKjDHcMQR4LLNrvCFAFrgQ1PNceRLEjwCy1LTCRQ4nrQy8EtWn
-	 ab1D1weuzqYaBJCseFDb5CJIizT4GIZskZvJNdN5mMQtl6yV88WIm/V0IcA+7Iy9qV
-	 3t8eta2FgQAWNVvxTbdG9A9MgITxbS33hkeV+nHH5kUvrC4ahmIuJHLwj0mL/6hOd+
-	 ds0CbxPv44+0aMd43M7GZsroD1bogJFu6lkmcfevaqJb8Qv2vEce2jA2CZenNWHcp/
-	 moSDC+QY4hxpg==
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c59b602888cso287394266b.2
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 04:57:28 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGeCeZuho/p20kw2AyewlOavncef5rp3j4AUi8Rdj16iyW4ks0nu1aQOXpkVUEC7+RasqES1hWOVsbmmpw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEn3w9cPbNr7Qpz5OGT3bC9qqyvFKbubcc8/d0/gbnZVGLj6Lit
-	uq/yhj7SvJ4xhTSUVyYoPAcIOe21Ki6JRmvZ97XD2boFFwE+5AZ7yJDXmvj72yCyI8UhmDD2ULa
-	Dah0qaAK5VnmdvHovRqkmOEdc2E3k7v4=
-X-Received: by 2002:a17:907:9281:b0:c52:504c:bd7 with SMTP id
- a640c23a62f3a-c59ea80f01dmr368474666b.26.1798030647473; Wed, 23 Dec 2026
- 04:57:27 -0800 (PST)
+	s=k20260515; t=1798030770;
+	bh=hwO9fEjiEg7rFVfyqnqwmmULyh3fN0onegryBlsQwBc=;
+	h=From:To:Cc:Subject:Date;
+	b=TtYPpIPB0JNpo7fPVX7q/0AkXcn1kL8aodYszpMYhsCeR92+MtEK5bNQBTIz3voWl
+	 QeF68uh6PsXhnuQT2QHIRXIgAJ5lRqo8GkWsQbtPpQL7xsDnocGBRlsEKxBYJr5l3e
+	 T04sgI0qYYccx+EEHCiX/ngqOrvGJHWHsJc5gsnDy9rCGIkz/NFn7UEUQZbanyaqXr
+	 dX9i0MoFGkWIv/fUMxZUNO2mzLlXulap8TbmCSTYIWMkHzGRPptUi5eUfJHrdbv2M+
+	 G1tJD0lTHYLyeuGPYiz+pVFMHcC0NfncliRI9AUerHaLcCVAjAo31+Xr+2L+BG/4oN
+	 SXylhWnWk1tkg==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>,
+	=?UTF-8?q?Matti=20Lehtim=C3=A4ki?= <matti.lehtimaki@gmail.com>,
+	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Eduardo Valentin <edubezval@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	imx@lists.linux.dev,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Lina Iyer <lina.iyer@linaro.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	Luca Weiss <luca@lucaweiss.eu>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Muzaffer Kadir <muzafferkadir@mainlining.org>,
+	Peng Fan <peng.fan@nxp.com>,
+	Pengfei Li <pengfei.li_1@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Priyansh Jain <priyansh.jain@oss.qualcomm.com>,
+	Rajendra Nayak <quic_rjendra@quicinc.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawn.guo@linaro.org>,
+	Stephan Gerhold <stephan.gerhold@kernkonzept.com>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	Zhang Rui <rui.zhang@intel.com>
+Subject: [PATCH v4 0/5] thermal: Fix 5 remaining critical and high bugs across thermal drivers
+Date: Wed, 23 Dec 2026 12:58:25 +0000
+Message-ID: <20261223125922.157209-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,65 +89,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222120057.2134283-1-maobibo@loongson.cn>
-In-Reply-To: <20261222120057.2134283-1-maobibo@loongson.cn>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Wed, 23 Dec 2026 20:57:16 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H69MqYEmh=+LGREr8Vd50bGmOLaJzHO5EK1VQ_GLrqdiQ@mail.gmail.com>
-X-Gm-Features: Aa3M54ryUznjPl52Shw7VtXAzYEyZ1NA6nGupxMksevH6zq1g3rBXijBCBjt_FU
-Message-ID: <CAAhV-H69MqYEmh=+LGREr8Vd50bGmOLaJzHO5EK1VQ_GLrqdiQ@mail.gmail.com>
-Subject: Re: [PATCH 0/5] iommu/loongarch: Add LoongArch IOMMU support
-To: Bibo Mao <maobibo@loongson.cn>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
-	Robin Murphy <robin.murphy@arm.com>, linux-kernel@vger.kernel.org, iommu@lists.linux.dev, 
-	loongarch@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi, Bibo,
+These issues were reported by Sashiko.
 
-If this driver can be shared by MIPS and LoongArch, then it is better
-to call it "loongson iommu" rather than "loongarch iommu".
+This series resolves the five remaining bugs across the Qualcomm TSENS,
+Renesas R-Car, and i.MX91 thermal drivers.
 
-Huacai
+v3 => v4:
+ - Rebase onto latest linux-next
+ - rcar (patch 4): switch from devm_request_irq()/devm_free_irq() to
+   plain request_irq()/free_irq() and cap the probe loop with
+   min(chip->nirqs, RCAR_THERMAL_MAX_IRQS) per Niklas Söderlund
+ - imx91 (patch 5): collect Reviewed-by tag from Frank Li
 
-On Tue, Dec 22, 2026 at 8:01=E2=80=AFPM Bibo Mao <maobibo@loongson.cn> wrot=
-e:
->
-> This series add IOMMU support on LoonArch platform, currently IOMMU
-> hardware only supports 16 devices and 16 domain IDs per-IOMMU device,
-> IOMMU is mainly used for VFIO device pass-through to VMs with
-> IOMMU_DOMAIN_UNMANAGED type.
->
-> The first three patches add the IOMMU driver itself, first the core drive=
-r
-> and identity domain, then paging domain support, and finally the page
-> table mapping operations. The remaining two patches add Kconfig, and
-> MAINTAINERS for LoongArch IOMMU driver.
->
-> Bibo Mao (5):
->   iommu/loongarch: Add IOMMU driver core
->   iommu/loongarch: Add paging domain support
->   iommu/loongarch: Add page table mapping support
->   iommu/loongarch: Add LOONGARCH_IOMMU option in Kconfig
->   MAINTAINERS: Add loongArch IOMMU driver entry
->
->  MAINTAINERS                      |    7 +
->  drivers/iommu/Kconfig            |    1 +
->  drivers/iommu/Makefile           |    1 +
->  drivers/iommu/loongarch/Kconfig  |   13 +
->  drivers/iommu/loongarch/Makefile |    2 +
->  drivers/iommu/loongarch/iommu.c  | 1169 ++++++++++++++++++++++++++++++
->  drivers/iommu/loongarch/iommu.h  |  170 +++++
->  7 files changed, 1363 insertions(+)
->  create mode 100644 drivers/iommu/loongarch/Kconfig
->  create mode 100644 drivers/iommu/loongarch/Makefile
->  create mode 100644 drivers/iommu/loongarch/iommu.c
->  create mode 100644 drivers/iommu/loongarch/iommu.h
->
->
-> base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
-> --
-> 2.39.3
->
->
+v2 => v3:
+ - Rebase onto latest linux-next and drop the two already-applied
+   patches (intel_hfi and imx91 pm_runtime_resume_and_get())
+ - qcom/tsens-v1 (patch 1): only fall back to legacy calibration when
+   tsens_calibrate_common() returns -ENOENT, propagating 0,
+   -EPROBE_DEFER, and other nvmem errors
+ - rcar (patch 4): disable delayed work via disable_delayed_work_sync()
+   first, then disable hardware interrupts and call devm_free_irq() per
+   Niklas Söderlund
+ - imx91 (patch 5): drop redundant pm_runtime calls from
+   imx91_tmu_get_temp() per Frank Li and clarify disabled-zone clock
+   gating in the commit message
+
+v1 => v2:
+ - Rebase onto thermal/linux-next
+ - Drop 3 patches already applied (intel_hfi alloc_pages_exact byte size,
+   int3400, tmon)
+ - Rework intel_hfi to keep info->hfi_instance linked for DPTI recovery
+   and publish hdr with release/acquire semantics
+ - Track thermal zone mode in imx91_thermal and return -EAGAIN when
+   disabled
+ - Collect Reviewed-by and Tested-by tags
+
+Cc: "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>
+Cc: "Matti Lehtimäki" <matti.lehtimaki@gmail.com>
+Cc: "Niklas Söderlund" <niklas.soderlund@ragnatech.se>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Amit Kucheria <amitk@kernel.org>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Eduardo Valentin <edubezval@gmail.com>
+Cc: Fabio Estevam <festevam@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: imx@lists.linux.dev
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+Cc: Lina Iyer <lina.iyer@linaro.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-pm@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Cc: Luca Weiss <luca@lucaweiss.eu>
+Cc: Lukasz Luba <lukasz.luba@arm.com>
+Cc: Magnus Damm <magnus.damm@gmail.com>
+Cc: Muzaffer Kadir <muzafferkadir@mainlining.org>
+Cc: Peng Fan <peng.fan@nxp.com>
+Cc: Pengfei Li <pengfei.li_1@nxp.com>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Priyansh Jain <priyansh.jain@oss.qualcomm.com>
+Cc: Rajendra Nayak <quic_rjendra@quicinc.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Shawn Guo <shawn.guo@linaro.org>
+Cc: Stephan Gerhold <stephan.gerhold@kernkonzept.com>
+Cc: Thara Gopinath <thara.gopinath@gmail.com>
+Cc: Zhang Rui <rui.zhang@intel.com>
+
+Lee Jones (5):
+  thermal/drivers/qcom/tsens-v1: Validate sensor count before legacy
+    calibration
+  thermal/drivers/qcom/tsens: Drop __init from ops init callbacks
+  thermal/drivers/qcom/tsens: Bound sensor initialisation by num_sensors
+  thermal/drivers/rcar: Disable delayed work and free IRQs on remove
+  thermal/drivers/imx91: Return -EAGAIN when disabled in
+    imx91_tmu_get_temp()
+
+ drivers/thermal/imx91_thermal.c        |  7 +++
+ drivers/thermal/qcom/tsens-v0_1.c      | 73 ++++++++++----------------
+ drivers/thermal/qcom/tsens-v1.c        | 60 ++++++++-------------
+ drivers/thermal/qcom/tsens-v2.c        |  2 +-
+ drivers/thermal/qcom/tsens.c           |  2 +-
+ drivers/thermal/renesas/rcar_thermal.c | 20 +++++--
+ 6 files changed, 76 insertions(+), 88 deletions(-)
+
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
+
