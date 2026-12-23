@@ -1,67 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798021723;
-	b=0EeISkZB0ysP5fCxyMiNS3NGiTfP4FNnSDstLllryAcQJLCh3HRCScl08/gN3R86ysTs
-	 WOD2V0Rc9iSq7hP1Se6VnXfEuQH1qj0BEV42tbhJPavSwKnA8MzqDroDQMhT2vMw/tPXi
-	 ExPr4IMGJ0IrFAXGN7qKuaz4DpWAMvqY38khjgyeHFdROHXzGxlDLYLAZ7rT0Ygi8Zbjy
-	 j6Nx6T0gF0ZYi6Os4Wp/pNM4tQcSXfr64TZqKRc/6YgKn7kg9ivorim6KTrlnKRwIzOJu
-	 0ccwyhQJtJ9rsIyA/WlZT48gexhPpw2uGdavnfxKFThncF+8B1m/TAz8faFazN5lfPA==
+	t=1798021766;
+	b=tCLJQVMAb1g4QXydXYXMCy3P7qW91qH8uMg8/IckW9rpcazc4318exWdfYLyTcnkGmba
+	 Do+PKa87pD/qy7jafMOLaaEYwPf0gPZ97z6ejJCN4qFcAPWPeZdn6XmvVJM7XWtvcrcrt
+	 i3IOIoHj2TWG0SY+qbGvjF+CX/W0R8H2ki4zrj3VqEXTUj9eCjG9gFuUqtqHbVJ4obZhu
+	 LHJPVNLkgje6sGxsriQbtKcriUsT7h9GyphLAgmoZnUIyt1ePO2NUIb8PQZLOFG9blF63
+	 QJoa30k6TuNIhKy/IiisfRCJCP6C4IE/Op6AE3pPwMelRMuIAjTYitMQfNNhR7zKYnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798021723;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pQpa2ssTQ8I8OYeET9dClrZNvJ7FdOwzpa1YKidum6I=;
-	b=Xu8w3gfU5jugPfFUwCclmbt0u+IPts6IRTPSc0qz/grE5nI5hA+teyJ7w8s7VcR4sojV
-	 AR29zvxhfRFZiQgc6Mm6IHVt38dMyXEHfmARybQQtu6VJsi8N8w0EAKPEumTPLVd85DWM
-	 fT1U2o/ZvO+9z84OxkpcGrJAPAkD5R86Nm4lEI3rlfMzdH9PqPbB0m7Nuh3sWs2yRbcmj
-	 lH/x4U3yIvEJDHzchYVdTKYUo/jro83T8aWUl3db/VoaDrjSlVcP/AgBSVWdgpyYI7B21
-	 UK0jg5kK9KmycgLtrSC/rwWCiAZskb0MgC74eGrdWzyX1RO7UITFl3j1Z8qBueJC4gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798021766;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=z1ThKLiS5mguCzIb0ZU6UpcDNzkdd4gm2GKiK6xBARM=;
+	b=5feldfOAaAzDFo0xpWI0vSIm1vK68m6/+IalH3ItSEYWGvJRlGNFHzu0Q4zFfVvTVVPe
+	 GrMVaFWlamr0dWQ+pqY6bTxrfKgAXMsdMl+pmzA/idLYdQzWVqJNnFAKj0FNCiCQb61Pu
+	 1rVkJmXrQkCfuX5iUi1lVC+32la0jf2j+zrp1bL6dIsFhcAWaL7VqQ1/E2nhMF016gwBe
+	 JLyKS7gtcupnqhuczbO394mfGRnsoY4br0nqMEOvP8IfjkZAfbMg3aE7vDVDRjmXNHbcX
+	 OgYnoRIyndKYVpLryAi6hpUNsLxqiaWPZRQwkwtFrnBgwTKyqfruBiiybKn024lH8GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=PVJbw7wg;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF2F6606A333;
-	Wed, 23 Dec 2026 10:28:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF2F6606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHBRGFN1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 925FF606A339;
+	Wed, 23 Dec 2026 10:29:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=PVJbw7wg
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 62601C9341; Wed, 23 Dec 2026 19:28:40 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798021720;
-	bh=pQpa2ssTQ8I8OYeET9dClrZNvJ7FdOwzpa1YKidum6I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=PVJbw7wg/BkumJCHfKvqBN6k3KcpkqRvFu7s85pBi2VfoIH3Z5mxoPXz5lOAoF2Qk
-	 Da6txabep7gkp3Yo+8boP3gsrwxIrlRrODcSDhDhHTt6FCjOVeczrP1FqHDN3U4oGF
-	 toptiNeysSHV0YTT/4rRF8J+qiPU9HdLGyYDl/S+yWnQ6ec0gq5nPJCNpGrobZYpd5
-	 XOcC6GcYVCmyerSUzTBz2eZGLnHh07IYs+p/fs8IHYqr7t2DzHn/SxjYSVRFZx4uGG
-	 v19suRUm4D68Q1TLLAguuE0co12G1WG0w82H5X34a2DwgbKDBAD+GjPKcw8lnvUMqC
-	 4XYjMkjjw/hBQ==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Christoph Hellwig <hch@infradead.org>, Chuck Lever <cel@kernel.org>
-Cc: linux-nfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org, Jeff Layton <jlayton@kernel.org>,
- NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>,
- Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>,
- Christian Brauner <brauner@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
- Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
- Andreas Gruenbacher <agruenba@redhat.com>,
- "J. Bruce Fields" <bfields@fieldses.org>, Christoph Hellwig <hch@lst.de>,
- Mike Snitzer <snitzer@kernel.org>,
- Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: Re: [RFC PATCH v2 0/3] NFSv4 ACLs between filesystems and nfsd
-Date: Wed, 23 Dec 2026 19:28:39 +0900
-Message-ID: <20261223-acl-reply-hch-1@snowrabbit.org>
-In-Reply-To: <ayk0JP-aCenlzl6h@infradead.org>
-References: <20261221112732.23296-1-zakinko@snowrabbit.org>
- <d3ad0ac5-5666-4475-9a4c-c5a04ef0e6f9@app.fastmail.com>
- <ayk0JP-aCenlzl6h@infradead.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHBRGFN1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82FE71F000D9;
+	Wed, 23 Dec 2026 10:29:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798021766;
+	bh=z1ThKLiS5mguCzIb0ZU6UpcDNzkdd4gm2GKiK6xBARM=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=WHBRGFN10yIu+eEDOI7EEnGNjq7WPruJO/PSUZg+346YWK4GQsyL8HrqUcSBxirli
+	 EULwLalWQEvHHib1twrZJK1JIkWjgITAINe6mOAqiV+XUJocP5xoW1QZnd/a6bMRHE
+	 T8lEKXnVaRw61U0py1MqGALWb4CYD4D50N7kXzJrQVsPFDxWSeZgfR67dlAN9RcHJF
+	 c+FTWY5aQMjUb5hbXN3jgsJgkpfuO3NpF4TPmFJ617mMgvZfDvi2a/SgsG2QjK7Nv2
+	 LTNuJ0ZcNCj+jJl9JBSEuV71IdyiEkVJu9mDvfu6sdwNfG7YUzXwUqiNQgN8kVZKaN
+	 sy/CeXHFCYsAg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,32 +49,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v5 10/22] objtool: Allow setting --mnop without
+ --mcount
+From: Miroslav Benes <mbenes@kernel.org>
+To: Josh Poimboeuf <jpoimboe@kernel.org>
+Cc: x86@kernel.org, linux-kernel@vger.kernel.org, 
+ live-patching@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>, 
+ Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ linux-arm-kernel@lists.infradead.org, Mark Rutland <mark.rutland@arm.com>, 
+ Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, Miroslav Benes <mbenes@suse.cz>, 
+ Petr Mladek <pmladek@suse.com>, Miroslav Benes <mbenes@kernel.org>
+In-Reply-To: <f207d747dab11661afbfbb4821b73ded09e50e7f.1797232818.git.jpoimboe@kernel.org>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
+ <f207d747dab11661afbfbb4821b73ded09e50e7f.1797232818.git.jpoimboe@kernel.org>
+Date: Wed, 23 Dec 2026 11:29:22 +0100
+Message-Id: <179802176270.22970.7187331566536641919.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=296; i=mbenes@kernel.org;
+ h=from:subject:message-id; bh=nWXXcAlCvKvFpPB8yetu8kyAWiOoXUYwc0gXZWELep8=;
+ b=owGbwMvMwMHYWJt9x2W1tA7jabUkhmztRc1ef2R954YfNTB/qub09FM66xZxgdcHU6NnlvKvS
+ 56SubCtk9GfhYGRg8FSTJHl9V5nOcMpuQaa1e/uwgxiZQKZIi3SwAAELAx8uYl5pUY6Rnqm2oZ6
+ hkCGjhEDF6cATPWzt+x/BaZZXlTf+uDgR7717WpPG/Inr9eqlTf7MD1OZOuaXtYc9g8JDGGukYf
+ tDb0dvF7WPVv4+v+sBvkUobOt7ZunvZp1uzLPY0Zv2zMhqSbhqha95E6vFlk1TwZr0X+rAhriVe
+ dynDu5cUbxw1/RAixsZoYb/GdfbOzNKbnr/PbYRdlmpW8Wr3wKnbk13j6PmztzyjfezKppC6+d/
+ 1eydcfv1c4bdioV32K9ILkljzFM/tm+eObX2Rlif/Lmndi7Xsxtrk2bx5SMDxIrCzYl3r9rY7ym
+ W3Sf82/H/1MjytecKfhXPuFRj6HCs9UqnWGVQafEHc9J5OksLD6qUPEu//ipWSsP2F/ZffrLma4
+ 3cjsOAgA=
+X-Developer-Key: i=mbenes@kernel.org; a=openpgp;
+ fpr=91BB0699882EF39D46654BB3FF98A38DA80834DA
 
-Hi Christoph, Chuck,
+On Sun, 13 Dec 2026 23:28:02 -0800, Josh Poimboeuf <jpoimboe@kernel.org> wrote:
+> Instead of returning an error for --mnop without --mcount, just silently
+> ignore it.  This will help simplify kbuild's handling of objtool args.
 
-Thank you both for explaining this.
+Acked-by: Miroslav Benes <mbenes@kernel.org>
 
-I did mention ZFS in the cover letter, and the inode operations in v2
-would have been open to any filesystem. I understand now that this is
-not acceptable, and I am dropping them. I am not proposing NFSv4 ACLs
-for the VFS or for local filesystems.
+-- 
+Miroslav
 
-I would still like to ask about the re-export alone. Christoph, you
-recommend a userspace server for it, because translating to the VFS
-semantics and back does not work out. For the ACL I tried to avoid that
-translation. I have reworked the series so that nfsd hands the ACL to
-the NFSv4 client directly, without going through the VFS or a POSIX ACL,
-and the server underneath decides what it means. All of the code is in
-the client, nfsd and nfs_common, and it has no interface for other
-filesystems.
-
-Chuck, in March you wrote that you recognize the need to avoid ACE
-mapping when NFSv4 is re-exported, and that you would accept a clean
-implementation of that. Is that still something you would look at, given
-what Christoph says here? If so, I will post the reworked series. If
-not, I will leave it there.
-
-Regards,
-Showta
