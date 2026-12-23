@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798006801;
-	b=2Zed+fAmeWpD94vkB1X04hiToAFCydfnRj7e4A4SWLTWp1VoJgvOMaNTF3sNKjnIzCcA
-	 Cys8qtlYA6cdqo8J088GSiQiU/ps/Spc/jDz5BOjHdkrx0wnH+s/DJfL4PAkavs1eJmNE
-	 9r/Csuji0AiPEPxiGpH82Akei78ln3BEdqrkCeG/dPzx6/fEZfO2pTg5u7rkFvnMYxqOR
-	 WqFkJSvmOxcPAmdxMqdv5gUnkcJYbRvOVmgWfU6q0sgr7cVr7q5YofnOw1xqpVRQ+LGIy
-	 a4WDUF8HGNcJbI38iU9PIvo0+h0PsD5U1C15d+Iv71CxJh0ZwmPFQ5YeagNKG+8F0gA==
+	t=1798006932;
+	b=2/fI6NtfJqjXCuSMFKTR1Wx/oK/JqmMtJHIZCgSQFu0whP6l1fUvFSrATwTOU+vKJQ6q
+	 SWYqBKl2iGzsI6E6ks+QrrWAjTQyfukai7VaLHGWI7OiPxpZ23Ztwq//F5LoxkAFZY7iu
+	 dUlT9LZWBzfC8HAMNWtrUx0vMztw/lv1/S+Xu4pEcOr36tZkCjnKuF94pF0qmhYOsTDGa
+	 jgJvYVSnLwSrGKuuSgo84gQI0ocQsZRlUTtqFwDegvLSTFUgfSTyOmGa+cUfM0Zc5R7i+
+	 FjdFNmgkOVFRMiSPAOtoIFn4aBw6SUKhk4GvOR+yxdoQgRy5QXRlntc0UG1lvJlD/0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798006801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798006932;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=vjfXk2K6f7ACmfWCjblInIpBBvB3RedEVIpyp2vqJDY=;
-	b=1cwAcKBi5LEmavpLE6SalgZaX15TNFYwj/jRfi5t+e4D9Nret0sHIBSDhmWPRQc1KJ8R
-	 mrTQ+h135pMbD8NAqq2rqMMgCfJKkRCYUfwqH5w4EqEzFzu4DbRi5XpaZI/AaIqdmwnQ4
-	 54ChJo/VFFS4qwbxevKXgl0PG4bnvJ1QQgHKQrq7vLyatUNdyYIjRTT2k2eCZOrE/kc5B
-	 FB/m/AmaHKQ3rrevOF+3bg2YPDwxbULe9UaGVFP6MCy30N0zXHR23pRrIDz+bcYmzzP7w
-	 NehS2ayV4jDUZgsHvbXk7i0PA4RGU0Y84CSDDEys5OXAYsqK4O6j22uocGECT2xIH5w==
+	bh=TVjXdKE5wYmvdV/er8OftVF/M9Yt2AZ8WSjCdyA79Ok=;
+	b=WZ6l8twOg2Mhicu4gn1p14dxlt/6XCms76M+3FzocdwcBfk9WIO3q5xTCPETPuCJpOAV
+	 keHI88W8JNPF/DTAmP9tUy9iVdzUoEPBq6Szqv9Vew9jkcEMEDHdi/o2kzmLKqANWqThM
+	 GIlEbD1h4QQfzoI4qr42ffozQ7A8mm3BLEgHOQH9iqSgwuZcKuZl4MnP3BqPKD7T6rO9G
+	 iz2mx+nMLcDTHCtsaRbapGU3mpqfun/XIz7ZQrLthfagOnrc0jVVau2L65+BLd94twyPX
+	 oL9ApnX4nqVK5GzBFiyUJBC5IXsdXiLjpEPOLsDMpg81rN5yAIKoi8XAZ5Xdrt3336Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Fi6hVmI/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gSXGUjLN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42542606A31A;
-	Wed, 23 Dec 2026 06:20:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8DE606A31A;
+	Wed, 23 Dec 2026 06:22:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fi6hVmI/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECCE81F000D9;
-	Wed, 23 Dec 2026 06:19:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gSXGUjLN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB22F1F000D9;
+	Wed, 23 Dec 2026 06:22:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798006801;
-	bh=vjfXk2K6f7ACmfWCjblInIpBBvB3RedEVIpyp2vqJDY=;
+	s=k20260515; t=1798006932;
+	bh=TVjXdKE5wYmvdV/er8OftVF/M9Yt2AZ8WSjCdyA79Ok=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Fi6hVmI/pL51XniAJ0TTl44g8ouxDnAOdXA49ZJ8R6gPvYLa+G9sQ2+KVdi7FQCyD
-	 +LQSSJSRqtcQO4mmNuVktYjYg3yOn8QJozq7RteMrt9zBXkpaXvIBiy7Vcabbo9tdY
-	 rFTemfF8SV6aD6rTafhh1JRwF2WvId6SiiPluOudWeOjbUhJCoujfv38gumgV1TPZP
-	 qKmEXNIfPHREHTxAByB+M0+AVE67epWxrJzM2J1xtU62h74rjg+sOcCJE+P3YXbfsC
-	 kI64P3RWiTPqWPThvGDkhQnezZCLK8vpMrqO/0gqeDO831eFkKMznCSlykXIwnnpqw
-	 c08fjlDFSfiQA==
-Message-ID: <c6f24a01-f3ea-44be-99a6-093f771e6527@kernel.org>
-Date: Wed, 23 Dec 2026 07:19:54 +0100
+	b=gSXGUjLNfRxvDMs4/qX6ft96VhL3guTJ+pwk9rHI5YlNHekKN0EGiI3j+6REnejK3
+	 OGxmlThubEgrN7hF8cn4I9iLZRaspYw/Gq02QxJFfGtPos9LZay31yVsdXUYKPe+Cl
+	 Vgo/qHCubxykLPGG/VTAQdYVP64NdBfsyQZh80FeDcumPUvPsiELmAVYgMsR7LuNHB
+	 0lvD/XW4p6g0CJB13oSUw0aDvJ2og9gS6bjo7VD6htTPdr/YPhyk7mce1HSwEUVI7X
+	 mIZLoHyuQ/1W51jPwTWcUD+mv3yFliH4Fez84QNntK8Aj9kpGNwTJfJxx+mt+iRuoB
+	 dTDXYTe5hOCCg==
+Message-ID: <58bbe3cf-63d4-4d62-8d15-3613a64b1c31@kernel.org>
+Date: Wed, 23 Dec 2026 07:22:00 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,16 +52,29 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] fs/proc/task_mmu: reduce per-PTE and THP overhead in
- smaps
-To: =?UTF-8?Q?Colin_Sch=C3=A4fer?= <colinwsnm@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R . Howlett"
- <liam@infradead.org>, Suren Baghdasaryan <surenb@google.com>,
- Vlastimil Babka <vbabka@kernel.org>, Pedro Falcato <pfalcato@suse.de>,
- linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+Subject: Re: [RFC PATCH v2 0/4] mm/mglru: walk page tables under per-VMA locks
+To: Kairui Song <ryncsn@gmail.com>, Chuanhua Han <hanchuanhua802@gmail.com>,
+ Barry Song <baohua@kernel.org>, Baoquan He <baoquan.he@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+ Chuanhua Han <hanchuanhua@xiaomi.com>, Suren Baghdasaryan
+ <surenb@google.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Michal Hocko <mhocko@kernel.org>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>,
+ Kalesh Singh <kaleshsingh@google.com>, Hugh Dickins <hughd@google.com>,
+ Ridong Chen <ridong.chen@linux.dev>, Zicheng Wang <wangzicheng@honor.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
  linux-kernel@vger.kernel.org
-References: <20261222231710.319374-1-colinwsnm@gmail.com>
+References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
+ <9afaa6b5-851f-4df9-960c-7499ec84f885@kernel.org>
+ <ayPzHjoPXMe8kEgT@KASONG-MC4>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -108,33 +121,47 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261222231710.319374-1-colinwsnm@gmail.com>
+In-Reply-To: <ayPzHjoPXMe8kEgT@KASONG-MC4>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 12/23/26 00:17, Colin Schäfer wrote:
-> Profiling /proc/<pid>/smaps_rollup across user processes on x86_64
-> (AMD Ryzen 5 7600, Fedora distro config) shows almost all CPU time
-> spent inside the page table walk and accounting path:
+On 12/22/26 17:25, Kairui Song wrote:
+> On Thu, Dec 17, 2026 at 03:21:20PM +0800, David Hildenbrand (Arm) wrote:
+>>> Series layout> =============
+>>>
+>>>  1.   Preparation, no functional change: should_skip_vma() takes the
+>>>       VMA and the walk, so that the new walk can call it directly.
+>>>
+>>>  2.   Walk each mm under per-VMA locks instead of mmap_lock.
+>>>
+>>>  3.   Keep the PTE lock across a handoff at the PTE level, instead of
+>>>       dropping and retaking it for each VMA in the table.
+>>>
+>>
+>> There is a lot of hand-crafted VMA lookup+walking code in there that makes me a
+>> bit uneasy.
+>>
+>> Does it really make sense that vmscan.c implements all that itself?
+>>
+>> I mean walk_trylock_next_vma, walk_mm_per_vma and get_next_vma_rcu.
+>>
+>> From a quick glimpse this is open-coding too much in vmscan.c
+>>
+>> VMA (lock) maintainers, please have a look if/how it should be done cleanly.
+>>
+>>
+>> Last but not least, it was raised in the past that we don't want to make MGLRU
+>> ever more special. What's the plan here?
 > 
-> 1. Non-CoW VM_PFNMAP VMAs (e.g. large GPU/DRI VRAM mappings) are walked
->    PTE by PTE in smap_gather_stats_range(), dropping and reacquiring
->    RCU and taking PMD locks only to account zero bytes.
-> 2. smaps_account() combines the single-PTE and compound-PMD paths, so
->    GCC emits both smaps_account() and smaps_page_accumulate()
->    out-of-line, paying two call/return-thunk round-trips and stack
->    spills on every present 4K page.
-> 3. For shared PMD THPs (folio_ref_count(folio) > 1), smaps_account()
->    loops over all nr sub-pages (512 on 4K x86_64, up to 8192 on 64K
->    ARM64) even when the entire folio is uniformly mapped or
->    CONFIG_NO_PAGE_MAPCOUNT is enabled.
-> 
-> This series addresses these three overheads in fs/proc/task_mmu.c while
-> preserving accounting semantics for normal mappings:
+> What I have in mind is, for the page table walking part, it can be
+> merged into the generic walker, and optimize the generic walker instead,
+> so others can benefit too, while de-bloating the code. I had a try locally
+> and it worked fine, with even better performance for some cases, while
+> removing the burden of re-implementing page table walking in vmscan.c
+> competely.
 
-Thanks, ignored:
-
-https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
+Yeah, the page table walking part is one thing, but the lockless VMA lookup part
+another. This definitely shouldn't live in vmscan.c like that.
 
 -- 
 Cheers,
