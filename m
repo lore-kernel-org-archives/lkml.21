@@ -1,91 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797987328;
-	b=RDVJYTT3Y/K7e7O/pURT+fVEKEhTIsMBO13P+NtoqSpeXJgtclTZrZRgoYVtqOkTisni
-	 GYnYaSrsbYbi/OFSHv4pQN+7Hf/uKz+WXnsj76xIhEMHbLWJ6TS55ljfqkmvOu8NhG0aZ
-	 Y7RavGMYmjHovHWkURI4hZ5+9a7a9iofcO2OF4fK7P7kbA84b79Ypl7eAFGEA55p8c+2R
-	 w8SF69yCEniYpowE2sp9042Lznc9dOB9TsAdT5fP3X5qfJIwz/5eYxvkZ39Gw5AOXscoQ
-	 BZ/rJY8fOpVIvNJ+3W0DHFXZLXQVyYZxPSATIhZHtz5zmamdUAcsyBeQXBPaCKfyjyg==
+	t=1797987354;
+	b=juuTg7lP6KFfF1dQ3f1D/awHe1Cof1L/cLm/FTeNOioYaUxPA0J970Tgllj+Eq2Ywq2u
+	 p/OvukrJaooJQQoTe0cC+MtBAqJNk1dET7W9IpmA7+oIHS+ySrtz7X7JcnS9KbDCwH1Ta
+	 u9P1ik5al6UJHn8zIzbBFtXfumD/zW2VpIhRQsfh9pP3/iiHItBo2DgtHImEdR2quLNMz
+	 Nsr9RM8q70GR8LTBJ6977zd1gzXXpBGncvIvZnLjnVchsF1jJ9cxbfYpqRhRRmLBrOxAw
+	 QFMk0ekPz3DbxhD891dBScE4E5c7OegwqDwhsHNUqDIUBh5K9QLX7T7tLfKn91fFt5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797987328;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=nSwZcHPVgJZoB7hA8ONcfgHGle36DdLcRus7/kfNtfM=;
-	b=m2syWcyp9GdHFSOy06f+ZaHRLyJrb8KYfjGF5uGispDqTemewHMYogWCNrA5zlMFr/jN
-	 cvb+JiyousSOwCc4JZxuJng3eO48QJg7AnSDguOhO/sD9/3rM4vvjIj5Fu+vtyjoUthCH
-	 C96da/MPUqP/mQ7sSwLp5QcoZNfhw0zusOTfxvCdkqlkN7jTE3qm96HruL/w3/hZPuSyg
-	 UAWn5/4NG5VcXPNTNxP21Tpe6IEiMNClOLaFATFzaSBEzus0FcVFgOEaP2gkzA/xM1Nbk
-	 NfZZPFYHO0RVfQZzzrOvz71hhBjhlZQu6Xgmns5MyW3p170Eo79MIsUPW0BJlxEGvMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797987354;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=e5fOfD3fouXvm+xH4WXi/I4YMseCskvv0/2D57paMWE=;
+	b=pKhEMi6VZ8P66xeSOuieQe8eNj9LRiNP2YqvzpzXWNcVTg7vyVttddqG4b46U749PsAl
+	 aXqvSwleLJHNFaCm88WN1fH7rwJr6OC/QYYOtn6NWSomg70pLURWqYztHGroqVKYvMq1b
+	 oifDHEjuG6RaDSzL6jgMJsnz8PX+cOrswT3Fbp531u2VHfUGcfdgW7pSo+5E7iJaNa0bL
+	 +KtuNkBr1i1xxf4UI5iKerKUV17eUSb9q2hfaV4iHaq1E/Ab96MiTAaPRC+O/7Q6+aA+B
+	 rZkJSyiEUuGhEL5FPCMZdKnDSa329N/iJYXf1L81XQSlZoWTsNW4cc/hZ3p8EH2KGtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dcrBmTlY;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC0D606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:55:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DC0D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dcrBmTlY
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so487288b3a.2
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:55:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797987327; x=1798592127; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nSwZcHPVgJZoB7hA8ONcfgHGle36DdLcRus7/kfNtfM=;
-        b=dcrBmTlYoxoE6J+Q8DijupGWC7fS6ZEOtaI/alRyQbrbu8gFMNh3SDa+SKiriGSIC1
-         SE6mX/WUNEI6n/PTOJEaEsjcJYDFRI6bdkuNf0vcCxWyt/uEfMO6PMlK81BVHCt7SlPP
-         Ur9WOL25Ugjn2Gy8ASeSlvicxexZ468tRcV3Ok6N85bvp5tTWB2cMatKO1mK665FvJ41
-         eymxC9VBnvmxJMd3z2Zgi0bYPACV+gSALWyvCfZSJDMYv06aU1+EA4k20Zj2Jl7Lyaj9
-         57jU9eBCs96XtPsdgi+z9Xyr+pb+zODwnk8OEjvkR68tQVMHIkeFwYrAeNFYBIi/8zC0
-         4LWg==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46897606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:55:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46897606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-5804343488cso1946325b6e.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:55:54 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797987327; x=1798592127;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nSwZcHPVgJZoB7hA8ONcfgHGle36DdLcRus7/kfNtfM=;
-        b=OF5XY35e0FTaibvhX7WFGXMjT3w+dxwf8s5mOPdNkHF3xoRPT0G1oHuaS2BS2+eXoc
-         9EvY4Anwn38Dg+Noxzf91Q6ZqD+5EkP54clQywGqWl3kRSHHHvyhTNdJ/qTGlgPtNeSg
-         l3nph5jwZkmW//kkVEs3aCjDxLC8wxFRNwSqXfEnEtFskJqdQfNoKrSttNHqhO7eOzdv
-         lEJWUCAJIj5GYEMGLIFO4UoA3Skz+/Mdm8he7mZafLL42yM+7G31XpUNNeadvkoNoEcn
-         H11HGyS8ivSkqKdTZ3YOF3lpej3bwxQ0IXsi8XSL0i3OGgPLbx7O9OlzESdG9f0QLCYb
-         h+ag==
-X-Forwarded-Encrypted: i=1; AL+hErHaRD0KCAwWdJif8GJeYMNxE8K2Xo8Oxgbyelp11xMcjV0vUgmqXTbi1ttFP984QLT0l+3o3wXQCOvb/2Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEIiVcJv56OUcIIpOeB+Vw4Oob2WpfJHBtVBtCUIuQizvrp1Muh
-	ujXfpPtBeq91XLlamJ6IESu5cOcQvQyC5ojeCnKYM9IXLcmOZ7poNQCo
-X-Gm-Gg: AZFdTZf1mogNZyVLDEJ1/juFR/u5tsAAeLeb/Sazxs5YnrtFXkTjaZc9v/2nbFBA2lT
-	h5inwdDVDWf5WTgVl5/393uDqqWWk05A+QEOZrnbnYVlDa88ZW+QDmGJPulKpKhol6JnEGFNJ2R
-	1tFjL2Egk/F27UcUb4YwOzXRKkxoGAasHx3ao1CCQ+bE85GJPXGbpbUSo4pzaIDad0uG8Lvp4AP
-	754p8SnVw/+tFNeBE7eWEH7Vv00bOqOLUOlM5Qk5YM7Mz7qTVRL3UpxCSVxS39rYub3BFiMg4Of
-	Yw+jWkpbA2YXI/lzsnqPZDIi3YpObCt0sAEJDXIXS18mtTJD/OzIL/RVjAUHIcc3TICSh2ykspQ
-	YyURNYgJZY4AUhi0bp+kfPfmhG/vYeJyDTyj57jwb4TufByI3o0d+s2bAXRGuMEVFD9Evk3/FpH
-	ffse/gw7WKD/9GyB1lumB/Bz74hfRmJ7GgSk10svQsjko8HJY+rkwPKHajbZNBIB4rX50gDiOw4
-	T/2YIsraGcmRK5EeU75uH4cKwoysI+89I+QtlhOhaE5TK3OLE87syeQ1eJRBYPCKTpDG6oVI1hO
-	wvxE4C22GG6XaLX1GBDEYFkLV2L3tB4IOScSiTraED7xAAKQXxsF6Gk=
-X-Received: by 2002:aa7:8883:0:b0:8f2:2cb8:2f8e with SMTP id d2e1a72fcca58-8f274c1076fmr2971422b3a.1.1797987327254;
-        Tue, 22 Dec 2026 16:55:27 -0800 (PST)
-Received: from [127.0.1.1] ([137.132.214.135])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246264551sm9361411b3a.30.2026.12.22.16.55.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 16:55:26 -0800 (PST)
-From: Yeqi Fu <tombox1337@gmail.com>
-To: Miklos Szeredi <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>,
- linux-unionfs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ovl: avoid unnecessary copy-up on failed setxattr
-Date: Wed, 23 Dec 2026 08:55:23 +0800
-Message-ID: <179798732325.516773.5336241394289926312@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=1e100.net; s=20260707; t=1797987353; x=1798592153;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=e5fOfD3fouXvm+xH4WXi/I4YMseCskvv0/2D57paMWE=;
+        b=uhSnzxGAPhWEuifojZjs82n4UBrAYf+soNoHna19iBAk7+U2ysG3EMFHm7kskYeu9z
+         KzeVmFWMzb2tVuj/6eL6gQwcMKSREeGUR9yDxmi7li3dBT9VhigOzY9+NMLoOXpPSJyL
+         rBoBTZPXwCRQ53+3qXuXFz/1N9ESFs5eSQ4OPbUgc1jAQoYY1/nPTz/tswLvoqCpBXnN
+         jL7QgDS/7BRfxEQI6eT5fCvx7MONhwdsZPDTmeXV6u4m+EZU1u0/Yw4E1nLprsHXld6Z
+         u+RoNMfrH5zBFYGt8RNy/Chdwtmn48ppXWhIaDIZABxl+7dZklm/v99vIWm92qEXlj/n
+         AQQg==
+X-Forwarded-Encrypted: i=1; AL+hErFuvCR5hPn77XWH0JbzJeKP1iN6uEFmyJcGk/AWAXRlq3/FReNZUExko+TnDpfVED5Z0cJjq+Z6pF954Gw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXp5JhHO805tDtFJMe+Norh/nkg3z8VR80ox491DVY2LRnFD/R
+	dDXkH+wWiQp0G+7JPlqGujecE1TyamnwrjmtIRTT4VivW1J09Ok460mZydVL4c0Iz+DtSaEPbKO
+	/URhL2VuR5mBPuoFEGEBlUWKhzITfMXsC3IrliaWAvaAAwyNfMwaCTJjHW9E=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,78 +58,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Received: by 2002:a05:6808:1b0d:b0:4af:aaca:7be3 with SMTP id
+ 5614622812f47-5892cb85d9fmr3449932b6e.12.1797987353373; Tue, 22 Dec 2026
+ 16:55:53 -0800 (PST)
+Date: Tue, 22 Dec 2026 16:55:53 -0800
+In-Reply-To: <20261215112109.2101048-1-bradley.morgan@linux.dev>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2b1c19.730ae3bf.1c51ce.002c.GAE@google.com>
+Subject: [syzbot ci] Re: taskstats: complete TGID accounting and a lifetime
+ task counter, v18
+From: syzbot ci <syzbot+ciaaaf0b0df6df3cca@syzkaller.appspotmail.com>
+To: akpm@linux-foundation.org, balbirs@nvidia.com, bradley.morgan@linux.dev, 
+	bsingharora@gmail.com, cyyzero16@gmail.com, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org, oleg@redhat.com, 
+	shuah@kernel.org, thomas.orgis@uni-hamburg.de
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Calling setxattr() or fsetxattr() on a lower-layer file with XATTR_CREATE
-when a user.* attribute already exists, or with XATTR_REPLACE when it
-does not exist, fails with -EEXIST or -ENODATA as expected, yet
-ovl_xattr_set() triggers a full copy-up before discovering the error. On
-a failing call, the file is copied to the upper layer, st_ctime changes,
-and under default index=off a multi-hard-link lower file is silently
-split into two separate inodes (st_nlink drops from 2 to 1 on the target
-path while the sibling link keeps st_nlink=2), diverging from ext4, XFS,
-Btrfs, and overlayfs's own removexattr() path.
+syzbot ci has tested the following series
 
-Before calling ovl_copy_up() for an upper-absent inode when exactly one
-of XATTR_CREATE or XATTR_REPLACE is specified for a non-private user.*
-attribute, probe the lower inode with __vfs_getxattr() under
-with_ovl_creds() so the existence check does not introduce a MAY_READ or
-LSM getxattr permission check on a write path. Limiting this pre-check
-to non-private user.* attributes avoids altering semantics for namespaces
-such as security.* where LSM hooks (e.g. security_inode_copy_up_xattr())
-may discard lower attributes or create new ones during copy-up.
+[v2] taskstats: complete TGID accounting and a lifetime task counter, v18
+https://lore.kernel.org/all/20261215112109.2101048-1-bradley.morgan@linux.dev
+* [RFC PATCH v2 1/3] taskstats: add TGID lifetime task counter, version 18
+* [RFC PATCH v2 2/3] taskstats: fill missing fields in TGID accounting
+* [RFC PATCH v2 3/3] selftests/acct: cover TGID v18 fields in the retention test
 
-Return -EEXIST immediately if the attribute already exists for
-XATTR_CREATE, or -ENODATA if it is missing for XATTR_REPLACE. If the
-lower filesystem returns -EOPNOTSUPP (for example, a lower filesystem
-without xattr support under an xattr-capable upper filesystem), fall
-through to copy-up so the upper layer returns its expected result instead
-of turning XATTR_REPLACE -ENODATA into -EOPNOTSUPP. The existing !value
-removexattr() path and post-operation ovl_copyattr() call remain
-unchanged.
+and found the following issue:
+BUG: sleeping function called from invalid context in mmput
 
-Signed-off-by: Yeqi Fu <tombox1337@gmail.com>
+Full report is available here:
+https://ci.syzbot.org/series/243246ab-a2b7-463c-9e7c-bdaa8247f0f6
+
+***
+
+BUG: sleeping function called from invalid context in mmput
+
+tree:      mm-new
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/akpm/mm.git
+base:      14b95caa99603d7d1c5554485075c7363a5d50f8
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/c2bdc63f-8ddc-41b7-a35e-6c9380488e37/config
+syz repro: https://ci.syzbot.org/findings/f8bf14da-3f54-41d1-bee0-54d2e80cf803/syz_repro
+
+netlink: 'syz.0.17': attribute type 2 has an invalid length.
+netlink: 12 bytes leftover after parsing attributes in process `syz.0.17'.
+BUG: sleeping function called from invalid context at kernel/fork.c:1196
+in_atomic(): 0, irqs_disabled(): 0, non_block: 0, pid: 5882, name: syz.0.17
+preempt_count: 0, expected: 0
+RCU nest depth: 1, expected: 0
+locks held by syz.0.17/5882: 3, on CPU#0:
+ #0: ffffffff916fddc8 (cb_lock){++++}-{4:4}, at: genl_rcv+0x19/0x40 net/netlink/genetlink.c:1219
+ #1: ffffffff916fdc00 (genl_mutex){+.+.}-{4:4}, at: genl_lock net/netlink/genetlink.c:35 [inline]
+ #1: ffffffff916fdc00 (genl_mutex){+.+.}-{4:4}, at: genl_op_lock net/netlink/genetlink.c:60 [inline]
+ #1: ffffffff916fdc00 (genl_mutex){+.+.}-{4:4}, at: genl_rcv_msg+0x10b/0x7a0 net/netlink/genetlink.c:1210
+ #2: ffffffff9015a3a0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
+ #2: ffffffff9015a3a0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
+ #2: ffffffff9015a3a0 (rcu_read_lock){....}-{1:3}, at: fill_stats_for_tgid+0xab/0x810 kernel/taskstats.c:323
+CPU: 0 UID: 0 PID: 5882 Comm: syz.0.17 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ __might_resched+0x36a/0x4c0 kernel/sched/core.c:9241
+ mmput+0x1f/0x70 kernel/fork.c:1196
+ sample_tgid_mm+0x1d4/0x350 kernel/taskstats.c:283
+ fill_stats_for_tgid+0x4af/0x810 kernel/taskstats.c:348
+ cmd_attr_pid_tgid kernel/taskstats.c:587 [inline]
+ taskstats_user_cmd+0x36b/0x5f0 kernel/taskstats.c:610
+ genl_family_rcv_msg_doit+0x233/0x340 net/netlink/genetlink.c:1116
+ genl_family_rcv_msg net/netlink/genetlink.c:1196 [inline]
+ genl_rcv_msg+0x614/0x7a0 net/netlink/genetlink.c:1211
+ netlink_rcv_skb+0x226/0x4a0 net/netlink/af_netlink.c:2591
+ genl_rcv+0x28/0x40 net/netlink/genetlink.c:1220
+ netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
+ netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1368
+ netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1927
+ sock_sendmsg_nosec+0x14e/0x190 net/socket.c:800
+ __sock_sendmsg net/socket.c:818 [inline]
+ ____sys_sendmsg+0x49f/0x790 net/socket.c:2713
+ ___sys_sendmsg+0x2f8/0x3d0 net/socket.c:2770
+ __sys_sendmsg net/socket.c:2802 [inline]
+ __do_sys_sendmsg net/socket.c:2807 [inline]
+ __se_sys_sendmsg net/socket.c:2805 [inline]
+ __x64_sys_sendmsg+0x1b1/0x290 net/socket.c:2805
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fafe53a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007fafe6340028 EFLAGS: 00000246 ORIG_RAX: 000000000000002e
+RAX: ffffffffffffffda RBX: 00007fafe5635fa0 RCX: 00007fafe53a9c99
+RDX: 0000000000000000 RSI: 0000200000000280 RDI: 0000000000000003
+RBP: 00007fafe543b203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fafe5636038 R14: 00007fafe5635fa0 R15: 00007ffc9ab42128
+ </TASK>
+
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
+
 ---
-diff --git a/fs/overlayfs/xattrs.c b/fs/overlayfs/xattrs.c
-index 8f3d3f5..dd59611 100644
---- a/fs/overlayfs/xattrs.c
-+++ b/fs/overlayfs/xattrs.c
-@@ -42,12 +42,31 @@ static int ovl_xattr_set(struct dentry *dentry, struct inode *inode, const char
- 	struct dentry *realdentry = upperdentry ?: ovl_dentry_lower(dentry);
- 	struct path realpath;
- 
--	if (!value && !upperdentry) {
--		ovl_path_lower(dentry, &realpath);
--		with_ovl_creds(dentry->d_sb)
--			err = vfs_getxattr(mnt_idmap(realpath.mnt), realdentry, name, NULL, 0);
--		if (err < 0)
--			goto out;
-+	if (!upperdentry) {
-+		int mode = flags & (XATTR_CREATE | XATTR_REPLACE);
-+
-+		if (!value) {
-+			ovl_path_lower(dentry, &realpath);
-+			with_ovl_creds(dentry->d_sb)
-+				err = vfs_getxattr(mnt_idmap(realpath.mnt),
-+						   realdentry, name, NULL, 0);
-+			if (err < 0)
-+				goto out;
-+		} else if ((mode == XATTR_CREATE || mode == XATTR_REPLACE) &&
-+			   strncmp(name, XATTR_USER_PREFIX,
-+				   XATTR_USER_PREFIX_LEN) == 0 &&
-+			   !ovl_is_private_xattr(dentry->d_sb, name)) {
-+			with_ovl_creds(dentry->d_sb)
-+				err = __vfs_getxattr(realdentry,
-+						     d_inode(realdentry),
-+						     name, NULL, 0);
-+			if (err >= 0 && mode == XATTR_CREATE) {
-+				err = -EEXIST;
-+				goto out;
-+			}
-+			if (err == -ENODATA && mode == XATTR_REPLACE)
-+				goto out;
-+		}
- 	}
- 
- 	if (!upperdentry) {
-
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
