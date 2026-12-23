@@ -1,96 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798068000;
-	b=2CRtzG6iH5xvmk7p3UvmyrKXMrkYytE0J/2BCy0GxeSVY6sQvPLxOUO590B18Xz6uS8n
-	 aFygcpOXu8gqqd3mzeFKeYWbYYJVCx/niu1FR8LlD452EkGa7bQMcYdOjRT8Fd4+05S6x
-	 VVoH4vk8/hlcfuLSRwUt4TWe2wrxRQXgbGCqZFs+wi7P9dtBIHy7SvzeLqN7h76/qZ1eL
-	 hHIYkhMCtFTqHRfjIODc1p8AyeP/BXeuf5Ecg/8P3G8tuyO35U0+TlfgBBrvgSMS/+d2S
-	 Lnkt15uLQYjNgKB1gT6YUXZqvFl9ojWOv5n1bfPPyj9JglDTqDE3j/wzxy/E0dN5Q6g==
+	t=1798068167;
+	b=W/2dhW57f7CXTCGxNcLm6TS5iC1vS1hXuVCTYuCWi412pC5+nbhLHJ26LeCuSY0nMlfe
+	 kfo0XdXdn6wT1Hck62ewlDzjjSPBo9HBGIorwE5ElW5VFErivBBUNct6+yL/7m0ooEBdU
+	 v8tNMhdEqqukIp8BWVk/KFI1awgnxjE4BRCsWwDt8TQbfScFD9ELLs7DMtnfaWuT3PfEw
+	 V/p0TYQDo5VBz6VGHqRGaJwoLDIXXax0La/Wz4VDzqKzlN75gqSSYKlHMzEbD2Ip+v4Gm
+	 M8Zy50B42q5HvMNBR6rfmP94IWHxRitMwS4iI2eor6oJYEgoGp2Q1sVELjoULmSsoXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798068000;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Iaz+KPlerRzsd0hlcPWWr+HnypZocCQAaRZiHGHBU8A=;
-	b=oegnaTkKrkgNrav2HgP5tSoo9zgAGRehSTa+T80AdUb39Mo0hHEzhgMukkH6Ak+v2FcJ
-	 mKCEBIsUe72a+c2DqADyMChjWsV5ajqh7EaG8y/BxymYOJVpvNm0WOK84E716RXWLXjgN
-	 oefV2EAHoyMv1H9oJG7B0bXxbDwz6rWHo33wAP8DjIQ4yeEdw/XqQhpxMxP46TYcpewWD
-	 F/hfphYz9X2uSGJpj7Yz+Df4mxHDl2sqzS32XssV+RevzX7QAHF8DrOhE4TD6TKyQVNCA
-	 i1W24nk1kEWM3DpeXhI0MsRBVdWSJnj8tXKu9L2aUcpqbym6uSo+rXNAYHKF6yBHUfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798068167;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ipFKu4YVUAM2YzG3+SlqCCsRlBasl82wHW8slE3ATFM=;
+	b=yO+e/owM7CSGHzsYmuJX52eTThhsUgb18E2+kdKrgcOgKOt5GbCyhK3Sg1fKtTLSYcxo
+	 MKb7mrnQ1sJI+8vlUro6WS6t70aIS8mMw07n7DgMdO3rgJ8Oz5vAnAO6qij5w8BBhihIv
+	 YWSX+1+IZ0YIF1kPNs5BVyRFv2j/lpRmaZcxGAiFlJA3+2JTAOcEwKXdasvZFL5+m2/2/
+	 dXRU+GUxruZNtRDRBuMcRxMASVbifUlbfTPLl+fkqTrxSCidUX6nKaiOTIfilpcFfrLnV
+	 KfImInrBuVbBnPJjvz2ZfOPfB2P8Squcio7Itwkr8eT4Rpk9cnes22T1CQ30Ka+aosA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VnbfyjV8;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QXvxyGgw;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B8F606A680
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:20:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21B8F606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D057606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:22:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D057606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VnbfyjV8
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so9593945e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:19:59 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QXvxyGgw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798067998; x=1798672798; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Iaz+KPlerRzsd0hlcPWWr+HnypZocCQAaRZiHGHBU8A=;
-        b=VnbfyjV8JvPCpWnCr+kd3K+Vve+TEbQvfWkVdgEykH5dxfsMllUec1UwDGlVe3uOaT
-         3tWRqBFLF4ltpwdUMeq5W313M7vPXX7sDLgaOaues1uKgHu6PkJ9enAMSotlaIIx6xX+
-         kb65O/ufQhYgzMATHQF9aPp5AP3VidADgsw+TGpB/6BbiKrH0j9qJrV5d1tTWCmbZ06L
-         LkDTSJJNaVf6047qldnHGUZwsJRjBbV/L5f3icwElkhyKsAu0fViNsdyi6vPF9qXAlTQ
-         G/RHlEZavOhV5ENZK97x8e4mkPRjpHqIO2v3GiJoLTvoLtra/qZr4/AKa8NodBw+JEGw
-         tYgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798067998; x=1798672798;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Iaz+KPlerRzsd0hlcPWWr+HnypZocCQAaRZiHGHBU8A=;
-        b=PYIGPGu9DEoGjKXanKWuZVsZHbBo2LIdwy8iU0nwyzIMfnCzq1sksNEPVeiBYI9sSm
-         MV8SK9Qxpjjn+l7Pl63fxl3013UANXvugbF2yIkjCaB8ocsPfz1Ffa+qMpmV3I+RThc3
-         d0WqMuuN369JlSS2tKRQ2wcLXLok2tLkQRsqw+xOinxIXP/3BFVa64DsQEw8SbZiPusJ
-         Srs5pomqnxSkMwAALT/EFuaGpuKvcodbjyfTrS1KeobaHXRSI9GOL+zt1GkbkVJ5zCqH
-         Ok83nF7lITDO4+s7thcAzKkKsxFkiAf4UoTVKtXL0fnvawh6vexPyGkDEMLERjlClPB8
-         lODg==
-X-Forwarded-Encrypted: i=1; AL+hErEhfOAbGokJQZFbNjIGcfNg516QL6liGm0TSa51dB6CGgcvX6D94u9QgNwE0wlRFy3kl35vCsD4JduoQDU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEZnTGE/3jsKVL98Q2n79AZNfogCAvtK0ZSMFyD9182JWiP1JL
-	4a9JzwRDU1mjl8d0/Zxe3yWnbs7G5q5Kxu4hhCvqw1Qv+5MC9fVrt1keV+OfUg6Oic0=
-X-Gm-Gg: AZFdTZc50aAOnV8xfjGuOm86yCxVusVc8fI/peYdbfwHdn5n+g+fE4BDaCMtP4fnVJ9
-	Qo8haDz7rhX32MSPlZ3Q66sBe9vgXnXL5VOoK+XE71aDISiyyfxqg0JqCoRzl/V6YEosg2bG6Wx
-	PVBkz9dmtgPqZI2gztxoMO+cJqTJ4M1b69FR/0jCvqZNvDOKZdZhhiCSM1HrW3xOOPgwF4PvjCd
-	zcNAfSOd6ae/HTXQWkqkK5PewJDAloC8o18Ok5IGxVgliWxl+kTNGOHQgx9UCJ6Xzc++I1UxY67
-	LqNwvvdXHubM69XIDyeQF8KWuHPiIohWYNdcWfw09fd4pXwTJZSVGA6Z8ExX0hgAAI3/4EtwqgR
-	XsRDPYF2Qf49X/+p4l+CPNbuzajR/kpMTbP8s3N3O1i35vwhlxchNfKLbSdeGVLXpaYjlrxJwx0
-	sKGI977lu9pLIiRSirYfGyufAKBqEC4eJ5HyJh5hg81RYq+Hwus3RPLfJIjewKPBv1u4ByQ9cjO
-	jSTI4lpHMnUg0rcWfcgCOJDXaYnpcG/mn6FoEJkk1BcF48MYsgnaIGOzoZoL6Mhe4fIIoNhcoZE
-	LpbFbejXPONMwuyllatilf/TZLMtwqoptOVOPpAX5taK+cPXwuaYJYn4ounuo6j1VzKdcjglKd0
-	erJFAzCtxaQ/ONJRdl93HkABSQNNns6gwSNM=
-X-Received: by 2002:a05:600c:46c9:b0:4bd:c706:71c6 with SMTP id 5b1f17b1804b1-4bdcf895a1dmr134436125e9.7.1798067998567;
-        Wed, 23 Dec 2026 15:19:58 -0800 (PST)
-Received: from 1Z10 ([2a02:b123:8040:25d9:b2fb:d7c2:3701:7c9e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee238c2f9sm33882911f8f.57.2026.12.23.15.19.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 15:19:57 -0800 (PST)
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-To: hansg@kernel.org
-Cc: ilpo.jarvinen@linux.intel.com,
-	dmitry.torokhov@gmail.com,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 3/3] platform/x86: x86-android-tablets: Add Yoga Book audio GPIOs
-Date: Thu, 24 Dec 2026 00:19:45 +0100
-Message-ID: <20261223231945.1332841-4-mauriziocasciano7@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261223231945.1332841-1-mauriziocasciano7@gmail.com>
-References: <20261223231945.1332841-1-mauriziocasciano7@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798068166; x=1829604166;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=ipFKu4YVUAM2YzG3+SlqCCsRlBasl82wHW8slE3ATFM=;
+  b=QXvxyGgw0M6E1M/4JszqS1WLIAN3Cdol3GdNa33VW3A/yknBMiLKRlYJ
+   J2EoKCMa3WxOYPnRoEoHKkruUcx4iVvcPlldoB0okI7qYebpS5Kk0+z8N
+   W68CXtW9j0Yfc0gCjMsWLBlpgQXO2k9Z8/EJN9v0ohWiECmAiCCz+IqiK
+   gvhlBGQ/8G7IroU3EaU4vMizLBXCdy4B4OqWmmZ3yWEFY/VlJkVL0YJwZ
+   b0TlX9AV+FC0oUMRI4jd+gi1PFbiDfar/9+CVIGldjopax+W/B2IxjG/6
+   ZlwPuhcIUwrhN1/RsIHlFcZyt9bA4ov/9mv2L/93R+9PPI1iyE+X8qHzV
+   g==;
+X-CSE-ConnectionGUID: nQcbS2NoSrSHE+rNFfGINQ==
+X-CSE-MsgGUID: GaCqAptySiiHS779iPIIHQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7188449"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="7188449"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 15:22:46 -0800
+X-CSE-ConnectionGUID: s6kCZdm9QMOaAAsgFk5vBQ==
+X-CSE-MsgGUID: a1n8tRoGTjqPa3/sO5BmAQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="19298316"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa008.jf.intel.com with ESMTP; 23 Dec 2026 15:22:44 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgVfN-000000001YB-1SjE;
+	Wed, 23 Dec 2026 23:22:41 +0000
+Date: Thu, 24 Dec 2026 00:21:52 +0100
+From: kernel test robot <lkp@intel.com>
+To: Steffen Eiden <seiden@linux.ibm.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Ilya Leoshkevich <iii@linux.ibm.com>
+Subject: drivers/mtd/devices/mtd_dataflash.c:640:34: warning:
+ 'sprintf' may write a terminating nul past the end of the destination
+Message-ID: <20261224001953.pryeQyus-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,126 +84,226 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The Yoga Book YB1-X91F/L uses two GPIOs provided by the RT5677 codec
-itself. GPIO2 enables the second speaker amplifier and GPIO4 enables the
-headphone path, but ACPI does not map either signal.
+Hi Steffen,
 
-Describe both controls with a software node attached to the codec
-device. The same node identifies the RT5677 GPIO provider, allowing the
-Yoga Book ASoC machine driver to request the controls by function name.
-Reprobe the codec after adding the node so the provider is initialized
-with the new fwnode before the machine driver requests the descriptors.
-Attach and remove the node with the tablet description lifetime.
+First bad commit (maybe !=3D root cause):
 
-OpenAI Codex assisted with the original patch.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git =
+master
+head:   e6b0eb46651d498776aabd3d00e438187db6f289
+commit: b290b5bff8505b0eafa04684b10c50cccfc64013 s390/Kconfig: remove PCI d=
+ependency from HAS_IOMEM
+date:   2 months ago
+config: s390-randconfig-r2309-20261223 (https://download.01.org/0day-ci/arc=
+hive/20261224/20261224001953.pryeQyus-lkp@intel.com/config)
+compiler: s390-linux-gcc (GCC) 10.5.0
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
+/20261224/20261224001953.pryeQyus-lkp@intel.com/reproduce)
 
-Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Link: https://lore.kernel.org/platform-driver-x86/apLZF6b3F39z6bUc@google.com/
-Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
----
- .../platform/x86/x86-android-tablets/lenovo.c | 61 +++++++++++++++++++
- 1 file changed, 61 insertions(+)
+If you fix the issue in a separate patch/commit (i.e. not just a new versio=
+n of
+the same patch/commit), kindly add following tags
+| Fixes: b290b5bff850 ("s390/Kconfig: remove PCI dependency from HAS_IOMEM")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261224001953.pryeQyus-lkp=
+@intel.com/
 
-diff --git a/drivers/platform/x86/x86-android-tablets/lenovo.c b/drivers/platform/x86/x86-android-tablets/lenovo.c
-index 5cc7699..a5fee35 100644
---- a/drivers/platform/x86/x86-android-tablets/lenovo.c
-+++ b/drivers/platform/x86/x86-android-tablets/lenovo.c
-@@ -131,9 +131,26 @@ static const struct software_node lenovo_yb1_x91_drv2604_1_node = {
- 	.properties = lenovo_yb1_x91_drv2604_1_props,
- };
- 
-+static const struct software_node lenovo_yb1_x91_rt5677_node;
-+
-+static const struct property_entry lenovo_yb1_x91_rt5677_props[] = {
-+	/* GPIO2 drives the second speaker amp; GPIO4 drives headphones. */
-+	PROPERTY_ENTRY_GPIO("speaker-enable2-gpios",
-+			    &lenovo_yb1_x91_rt5677_node, 2, GPIO_ACTIVE_HIGH),
-+	PROPERTY_ENTRY_GPIO("headphone-enable-gpios",
-+			    &lenovo_yb1_x91_rt5677_node, 4, GPIO_ACTIVE_HIGH),
-+	{ }
-+};
-+
-+static const struct software_node lenovo_yb1_x91_rt5677_node = {
-+	.name = "rt5677",
-+	.properties = lenovo_yb1_x91_rt5677_props,
-+};
-+
- static const struct software_node *lenovo_yb1_x91_swnodes[] = {
- 	&lenovo_yb1_x91_drv2604_0_node,
- 	&lenovo_yb1_x91_drv2604_1_node,
-+	&lenovo_yb1_x91_rt5677_node,
- 	NULL
- };
- 
-@@ -340,11 +357,53 @@ static const struct x86_i2c_client_info lenovo_yogabook_x91_i2c_clients[] __init
- 	},
- };
- 
-+#define YB1_X91_RT5677_DEVICE "i2c-10EC5677:00"
- #define YB1_X91_DRV2604_0_DEVICE "i2c-DRV2604:00"
- #define YB1_X91_DRV2604_1_DEVICE "i2c-DRV2604:01"
- 
-+static struct device *lenovo_yb1_x91_rt5677_dev;
- static struct device *lenovo_yb1_x91_drv2604_devs[2];
- 
-+static void lenovo_yb1_x91_add_audio_props(struct device *dev)
-+{
-+	struct device *codec_dev;
-+	int ret;
-+
-+	codec_dev = bus_find_device_by_name(&i2c_bus_type, NULL,
-+					    YB1_X91_RT5677_DEVICE);
-+	if (!codec_dev) {
-+		dev_warn(dev, "cannot find %s, audio will be unavailable\n",
-+			 YB1_X91_RT5677_DEVICE);
-+		return;
-+	}
-+
-+	ret = device_add_software_node(codec_dev, &lenovo_yb1_x91_rt5677_node);
-+	if (ret) {
-+		put_device(codec_dev);
-+		dev_warn(dev, "failed to add properties to %s: %d\n",
-+			 YB1_X91_RT5677_DEVICE, ret);
-+		return;
-+	}
-+
-+	/* Ensure the codec GPIO provider is initialized with the new fwnode. */
-+	ret = device_reprobe(codec_dev);
-+	if (ret)
-+		dev_warn(dev, "failed to reprobe %s: %d\n",
-+			 YB1_X91_RT5677_DEVICE, ret);
-+
-+	lenovo_yb1_x91_rt5677_dev = codec_dev;
-+}
-+
-+static void lenovo_yb1_x91_remove_audio_props(void)
-+{
-+	if (!lenovo_yb1_x91_rt5677_dev)
-+		return;
-+
-+	device_remove_software_node(lenovo_yb1_x91_rt5677_dev);
-+	put_device(lenovo_yb1_x91_rt5677_dev);
-+	lenovo_yb1_x91_rt5677_dev = NULL;
-+}
-+
- static void lenovo_yb1_x91_add_haptics_props(struct device *dev, int index,
- 					     const char *name)
- {
-@@ -387,6 +446,7 @@ static void lenovo_yb1_x91_remove_haptics_props(int index)
- 
- static int __init lenovo_yb1_x91_init(struct device *dev)
- {
-+	lenovo_yb1_x91_add_audio_props(dev);
- 	lenovo_yb1_x91_add_haptics_props(dev, 0, YB1_X91_DRV2604_0_DEVICE);
- 	lenovo_yb1_x91_add_haptics_props(dev, 1, YB1_X91_DRV2604_1_DEVICE);
- 
-@@ -397,6 +457,7 @@ static void lenovo_yb1_x91_exit(void)
- {
- 	lenovo_yb1_x91_remove_haptics_props(1);
- 	lenovo_yb1_x91_remove_haptics_props(0);
-+	lenovo_yb1_x91_remove_audio_props();
- }
- 
- const struct x86_dev_info lenovo_yogabook_x91_info __initconst = {
+All warnings (new ones prefixed by >>):
+
+   drivers/mtd/devices/mtd_dataflash.c: In function 'dataflash_probe':
+>> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
+ a terminating nul past the end of the destination [-Wformat-overflow=3D]
+     640 |  sprintf(priv->name, "spi%d.%d-%s",
+         |                                  ^
+   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
+n 18 and 25 bytes into a destination of size 24
+     640 |  sprintf(priv->name, "spi%d.%d-%s",
+         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
+         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     642 |    name);
+         |    ~~~~~
+>> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
+ a terminating nul past the end of the destination [-Wformat-overflow=3D]
+     640 |  sprintf(priv->name, "spi%d.%d-%s",
+         |                                  ^
+   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
+n 18 and 25 bytes into a destination of size 24
+     640 |  sprintf(priv->name, "spi%d.%d-%s",
+         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
+         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     642 |    name);
+         |    ~~~~~
+>> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
+ a terminating nul past the end of the destination [-Wformat-overflow=3D]
+     640 |  sprintf(priv->name, "spi%d.%d-%s",
+         |                                  ^
+   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
+n 18 and 25 bytes into a destination of size 24
+     640 |  sprintf(priv->name, "spi%d.%d-%s",
+         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
+         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     642 |    name);
+         |    ~~~~~
+>> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
+ a terminating nul past the end of the destination [-Wformat-overflow=3D]
+     640 |  sprintf(priv->name, "spi%d.%d-%s",
+         |                                  ^
+   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
+n 18 and 25 bytes into a destination of size 24
+     640 |  sprintf(priv->name, "spi%d.%d-%s",
+         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
+         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     642 |    name);
+         |    ~~~~~
+>> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
+ a terminating nul past the end of the destination [-Wformat-overflow=3D]
+     640 |  sprintf(priv->name, "spi%d.%d-%s",
+         |                                  ^
+   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
+n 18 and 25 bytes into a destination of size 24
+     640 |  sprintf(priv->name, "spi%d.%d-%s",
+         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
+         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     642 |    name);
+         |    ~~~~~
+>> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
+ a terminating nul past the end of the destination [-Wformat-overflow=3D]
+     640 |  sprintf(priv->name, "spi%d.%d-%s",
+         |                                  ^
+   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
+n 18 and 25 bytes into a destination of size 24
+     640 |  sprintf(priv->name, "spi%d.%d-%s",
+         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
+         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     642 |    name);
+         |    ~~~~~
+>> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
+ a terminating nul past the end of the destination [-Wformat-overflow=3D]
+     640 |  sprintf(priv->name, "spi%d.%d-%s",
+         |                                  ^
+   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
+n 18 and 25 bytes into a destination of size 24
+     640 |  sprintf(priv->name, "spi%d.%d-%s",
+         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
+         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     642 |    name);
+         |    ~~~~~
+
+
+vim +/sprintf +640 drivers/mtd/devices/mtd_dataflash.c
+
+34a82443b79dcda David Brownell      2008-07-30  617 =20
+1d6432fe10c3e72 David Brownell      2006-01-08  618  /*
+1d6432fe10c3e72 David Brownell      2006-01-08  619   * Register DataFlash =
+device with MTD subsystem.
+1d6432fe10c3e72 David Brownell      2006-01-08  620   */
+d89299428062708 Greg Kroah-Hartman  2012-12-21  621  static int add_datafla=
+sh_otp(struct spi_device *spi, char *name, int nr_pages,
+d89299428062708 Greg Kroah-Hartman  2012-12-21  622  			     int pagesize, =
+int pageoffset, char revision)
+1d6432fe10c3e72 David Brownell      2006-01-08  623  {
+1d6432fe10c3e72 David Brownell      2006-01-08  624  	struct dataflash		*pr=
+iv;
+1d6432fe10c3e72 David Brownell      2006-01-08  625  	struct mtd_info			*de=
+vice;
+0278fd3fa34fb02 Jingoo Han          2013-07-30  626  	struct flash_platform=
+_data	*pdata =3D dev_get_platdata(&spi->dev);
+34a82443b79dcda David Brownell      2008-07-30  627  	char				*otp_tag =3D =
+"";
+d4702669b0b64b8 H Hartley Sweeten   2009-10-07  628  	int				err =3D 0;
+1d6432fe10c3e72 David Brownell      2006-01-08  629 =20
+bf4afc53b77aeaa Linus Torvalds      2026-02-21  630  	priv =3D kzalloc_obj(=
+*priv);
+1d6432fe10c3e72 David Brownell      2006-01-08  631  	if (!priv)
+1d6432fe10c3e72 David Brownell      2006-01-08  632  		return -ENOMEM;
+1d6432fe10c3e72 David Brownell      2006-01-08  633 =20
+ec9ce52ef8f8496 Matthias Kaehlcke   2007-06-28  634  	mutex_init(&priv->loc=
+k);
+1d6432fe10c3e72 David Brownell      2006-01-08  635  	priv->spi =3D spi;
+1d6432fe10c3e72 David Brownell      2006-01-08  636  	priv->page_size =3D p=
+agesize;
+1d6432fe10c3e72 David Brownell      2006-01-08  637  	priv->page_offset =3D =
+pageoffset;
+1d6432fe10c3e72 David Brownell      2006-01-08  638 =20
+1d6432fe10c3e72 David Brownell      2006-01-08  639  	/* name must be usabl=
+e with cmdlinepart */
+1d6432fe10c3e72 David Brownell      2006-01-08 @640  	sprintf(priv->name, "=
+spi%d.%d-%s",
+44ee998db9eef84 Uwe Kleine-K=C3=B6nig    2024-02-07  641  			spi->controlle=
+r->bus_num, spi_get_chipselect(spi, 0),
+1d6432fe10c3e72 David Brownell      2006-01-08  642  			name);
+1d6432fe10c3e72 David Brownell      2006-01-08  643 =20
+1d6432fe10c3e72 David Brownell      2006-01-08  644  	device =3D &priv->mtd;
+1d6432fe10c3e72 David Brownell      2006-01-08  645  	device->name =3D (pda=
+ta && pdata->name) ? pdata->name : priv->name;
+1d6432fe10c3e72 David Brownell      2006-01-08  646  	device->size =3D nr_p=
+ages * pagesize;
+1d6432fe10c3e72 David Brownell      2006-01-08  647  	device->erasesize =3D =
+pagesize;
+17ffc7ba6d7ea68 Artem B. Bityutskiy 2006-06-22  648  	device->writesize =3D =
+pagesize;
+1d6432fe10c3e72 David Brownell      2006-01-08  649  	device->type =3D MTD_=
+DATAFLASH;
+6c33cafc794d07c Haavard Skinnemoen  2006-11-29  650  	device->flags =3D MTD=
+_WRITEABLE;
+3c3c10bba1e4ccb Artem Bityutskiy    2012-01-30  651  	device->_erase =3D da=
+taflash_erase;
+3c3c10bba1e4ccb Artem Bityutskiy    2012-01-30  652  	device->_read =3D dat=
+aflash_read;
+3c3c10bba1e4ccb Artem Bityutskiy    2012-01-30  653  	device->_write =3D da=
+taflash_write;
+1d6432fe10c3e72 David Brownell      2006-01-08  654  	device->priv =3D priv;
+1d6432fe10c3e72 David Brownell      2006-01-08  655 =20
+87f39f0493edf70 David Brownell      2009-03-26  656  	device->dev.parent =
+=3D &spi->dev;
+004b5e6031f4e9f Brian Norris        2015-10-30  657  	mtd_set_of_node(devic=
+e, spi->dev.of_node);
+87f39f0493edf70 David Brownell      2009-03-26  658 =20
+34a82443b79dcda David Brownell      2008-07-30  659  	if (revision >=3D 'c')
+34a82443b79dcda David Brownell      2008-07-30  660  		otp_tag =3D otp_setu=
+p(device, revision);
+34a82443b79dcda David Brownell      2008-07-30  661 =20
+5b7f3a500cd097d Artem Bityutskiy    2008-12-18  662  	dev_info(&spi->dev, "=
+%s (%lld KBytes) pagesize %d bytes%s\n",
+5b7f3a500cd097d Artem Bityutskiy    2008-12-18  663  			name, (long long)((=
+device->size + 1023) >> 10),
+34a82443b79dcda David Brownell      2008-07-30  664  			pagesize, otp_tag);
+5cacbfa9fe263b7 Jingoo Han          2013-04-06  665  	spi_set_drvdata(spi, =
+priv);
+1d6432fe10c3e72 David Brownell      2006-01-08  666 =20
+004b5e6031f4e9f Brian Norris        2015-10-30  667  	err =3D mtd_device_re=
+gister(device,
+3a8fb12ae9fdbb7 Dmitry Baryshkov    2011-06-02  668  			pdata ? pdata->part=
+s : NULL,
+3a8fb12ae9fdbb7 Dmitry Baryshkov    2011-06-02  669  			pdata ? pdata->nr_p=
+arts : 0);
+1d6432fe10c3e72 David Brownell      2006-01-08  670 =20
+d4702669b0b64b8 H Hartley Sweeten   2009-10-07  671  	if (!err)
+d4702669b0b64b8 H Hartley Sweeten   2009-10-07  672  		return 0;
+d4702669b0b64b8 H Hartley Sweeten   2009-10-07  673 =20
+d4702669b0b64b8 H Hartley Sweeten   2009-10-07  674  	kfree(priv);
+d4702669b0b64b8 H Hartley Sweeten   2009-10-07  675  	return err;
+1d6432fe10c3e72 David Brownell      2006-01-08  676  }
+1d6432fe10c3e72 David Brownell      2006-01-08  677 =20
+
+:::::: The code at line 640 was first introduced by commit
+:::::: 1d6432fe10c3e724e307dd7137cd293a0edcae80 [PATCH] spi: mtd dataflash =
+driver
+
+:::::: TO: David Brownell <david-b@pacbell.net>
+:::::: CC: Greg Kroah-Hartman <gregkh@suse.de>
+
+--=20
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
