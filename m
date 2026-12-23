@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031946;
-	b=a+sMaWyk2cBpmk5a2ao4DiC4+drODvxgSsnow4QEw6zS5ukBvpyBILCCzp5CUlvFAhW3
-	 23oZE0zv638bS1tJ0J9cYnj0aHA2xaJT28TJ9z7X+Ifm5krLXCUPx600YFFJn6fS0ZSmz
-	 +/CkZSyGu6hLeBbsSqeC0pgMe1NLAuJvCjvVRwA5SHjdu0VRJmx+8cKpMVaBGYi36kmyP
-	 YwoeEWgYwQMxyzOx7VcQUcgIO3SLi5ziyRCwbSI/pu5zHcuMjDQ6PkCEytzBBgqrkiQoc
-	 ogTF8HcQriY62Wbbcy6SMW/4oPnSv7OpLztqu41JvPBXrN4Vw0X8iKY10gRDZ6j9hcg==
+	t=1798031947;
+	b=vBGfDdTIi2ycj08SV9aslX2eqiubOZ4TDVtSkZiAwYHs/6C2i60UuhVOD02BPDF3knXX
+	 UTozQ5yd/o7vZRISXXxYESpZZEnxpp6TUpeXbCSLaZOIV7XJKpD/cV5A/VRzFtbK393Et
+	 KZIRt3nmRIWzp01caosvI7DstFFJgJnBYpYTQCODZwo9gMwLFKNDK/bQlZ+gssKII3yIQ
+	 pOkZTFjBfrBBkK936oanCB747M8Zq4hI7ufI4MxgKZuTqfZGwxUJpGpyw+0hUPNGA/xd3
+	 gw6V5KIztn6D8W6HY44HMKZoWTsniiA+r3kg5ONpCjwuOvONuo/8ZQwg6ScCvVkKEoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031946;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031947;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hpvN+hh25kC1zVp6DPhwHzxw/x++vArNC5/u1MxABfU=;
-	b=NG2riPekr3Tm8wy3mahZwu3sRgavJoVBFJ4VmwgkE3NhW0EVWjyyB2FMS+nSfwxCYaYf
-	 SywPfZy+MV1xOknRUhYxMPQSFjh7pt2YpMeGZWawMmxgPS4AApaaBmH607aP/iGBAqrdS
-	 XW2zIk0Mo3MSj/jj2L6/GIFRVX3jfFo5gBos197MpsxCuFQ/oRIveBbQy0vMZ7vrsUqCL
-	 Z2h2kx6hWbBXiwunv3dMSHjLvBlBHLJntio1UPqIX4q+fAN3YRXcGPqeJptH5k6FiMAZx
-	 srWB8UA3SB/NI/MPtHmVVmGx4IkMqYoK+dGi28RRC+cHXlPhKm+oyhKeXn9dp0j+9bw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=tqlbCcgY4OU0kaWQ+Uzm6DEfjI73eCq45c6PA2OSKbw=;
+	b=sWiLeN/VGqje7eeA+2Z8opGT8yU9uUCikaiWKwhFBCHuCvvPutWEb4jBTpQ8Y9V56rsH
+	 teZxD5z/xxUQdLrACtdCjvlI32C2YH3xYEKRbGxNDc/FqrALEdxdDGHIYGg7fTwSRl9pJ
+	 wnZP7VI3Klsg9zFu3lhZSnT68N9iwppNYM/0UAGjK1honuvxJ1EFiXwQtJ+zOZ4ShIwqM
+	 TgHDuJS9SCFA2rh08x3dALoReJcmChlMBSMmv2Qy7rP7g4ESTjOPGTJY/gMOMtRSktPnI
+	 Nu8phzGoizWbOKaHPtNZHkS5SgppZCOgixOupfX7VwGX263wDvDYKK/C0U2AHr99bEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=inria.fr;
 	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b="PaZGncb/";
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=YR6lsCtU;
 	arc=none smtp.remote-ip=192.134.164.81
 Received: from mail2-smtp-roc.national.inria.fr (mail2-smtp-roc.national.inria.fr [192.134.164.81])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A141F606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:19:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A141F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB1A8606A684
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:19:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB1A8606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=PaZGncb/
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=YR6lsCtU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=inria.fr; s=dc;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=hpvN+hh25kC1zVp6DPhwHzxw/x++vArNC5/u1MxABfU=;
-  b=PaZGncb//Rmqs5RsUYbyej11w9bYPPXab6KtbKCosa1AvaYi6t38TWtL
-   Vp1hb9/zUeoQgLb/SjCfuoYrRPst7aMorbaFFexMazGbkqhGSyUeG6myp
-   nLAbiwMDkXeSf2HYXOUovyRYz72609VKVOBSwvwZUdlGr3Z0D4nO98aro
-   U=;
-X-CSE-ConnectionGUID: 4RHP0TMfTrGbCvK6xG5zCQ==
-X-CSE-MsgGUID: rWnTlhB5SKq7gkZvCc9KiQ==
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=tqlbCcgY4OU0kaWQ+Uzm6DEfjI73eCq45c6PA2OSKbw=;
+  b=YR6lsCtU9JzNvOclv5thoedeBiFIKCw4Zzg5uIv9KWjHVgfYRz/rjppb
+   22zlDCTkXb4SsARS4NdHOYY2vVeHb0qzgnq8Isrn3cj8kvwCG1+Fd/hos
+   JmmX4IjvXOc8vDsGXAlvagfySCrpPGdSYiM4mrwk5Dldixg6Z8JAXi8ci
+   8=;
+X-CSE-ConnectionGUID: 3YrPHmivS2qNEjxgIIXALg==
+X-CSE-MsgGUID: jfnzCVp4QRuskmCNliZBXw==
 Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
 X-IronPort-AV: E=Sophos;i="6.29,122,1794870000"; 
-   d="scan'208";a="311753689"
+   d="scan'208";a="311753714"
 Received: from nr-lil-536.grid5000.fr (HELO gros-76.nancy.grid5000.fr) ([194.254.60.35])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 14:18:52 +0100
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 14:19:05 +0100
 From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
 To: Frederic Weisbecker <frederic@kernel.org>,
 	Kees Cook <kees@kernel.org>,
@@ -76,10 +76,12 @@ Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
 	linux-kernel@vger.kernel.org,
 	linux-mm@kvack.org,
 	Keisuke Nishimura <keisuke.nishimura@inria.fr>
-Subject: [PATCH v2 1/4] sched/cputime: Clear pending vtime at fork
-Date: Wed, 23 Dec 2026 14:18:28 +0100
-Message-Id: <20261223131830.478701-1-keisuke.nishimura@inria.fr>
+Subject: [PATCH v2 2/4] sched/cputime: Flush pending vtime when TASK_DEAD
+Date: Wed, 23 Dec 2026 14:18:30 +0100
+Message-Id: <20261223131830.478701-2-keisuke.nishimura@inria.fr>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261223131830.478701-1-keisuke.nishimura@inria.fr>
+References: <20261223131830.478701-1-keisuke.nishimura@inria.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,35 +94,53 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
 With generic vtime, CPU time below TICK_NSEC stays pending in
-task_struct->vtime. A forked child inherits the parent's pending vtime,
-which can then be accounted twice.
+task_struct->vtime when a task is switched out. If the task exits, the
+time is lost.
 
-Clear the pending vtime of the new task in copy_process().
+Flush pending user, system, and guest vtime when the task is dead.
 
 This bug was found with the help of verification and testing. I used
 coding agents to help write this patch.
 
 Fixes: 2a42eb9594a1 ("sched/cputime: Accumulate vtime on top of nsec clocksource")
+Suggested-by: Frederic Weisbecker <frederic@kernel.org>
 Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
 ---
 v2:
 - Split the fork and exit fixes into separate patches (Frederic)
+- Flush pending vtime only when prev is TASK_DEAD (Frederic)
 ---
- kernel/fork.c | 1 +
- 1 file changed, 1 insertion(+)
+ kernel/sched/cputime.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 5efceb8d58a7..ebf5efa58423 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -2229,6 +2229,7 @@ __latent_entropy struct task_struct *copy_process(
- 	seqcount_init(&p->vtime.seqcount);
- 	p->vtime.starttime = 0;
- 	p->vtime.state = VTIME_INACTIVE;
-+	p->vtime.utime = p->vtime.stime = p->vtime.gtime = 0;
- #endif
- 
- #ifdef CONFIG_IO_URING
+diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
+index 17f3cbd5d403..822c55a5e4a0 100644
+--- a/kernel/sched/cputime.c
++++ b/kernel/sched/cputime.c
+@@ -1001,6 +1001,23 @@ void vtime_task_switch_generic(struct task_struct *prev)
+ 		__vtime_account_idle(vtime);
+ 	else
+ 		__vtime_account_kernel(prev, vtime);
++
++	if (unlikely(READ_ONCE(prev->__state) == TASK_DEAD)) {
++		if (vtime->utime) {
++			account_user_time(prev, vtime->utime);
++			vtime->utime = 0;
++		}
++		if (vtime->stime) {
++			account_system_index_time(prev, vtime->stime,
++						  CPUTIME_SYSTEM);
++			vtime->stime = 0;
++		}
++		if (vtime->gtime) {
++			account_guest_time(prev, vtime->gtime);
++			vtime->gtime = 0;
++		}
++	}
++
+ 	vtime->state = VTIME_INACTIVE;
+ 	vtime->cpu = -1;
+ 	write_seqcount_end(&vtime->seqcount);
 -- 
 2.34.1
 
