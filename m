@@ -1,90 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042149;
-	b=UUKdoe0LiTVb4lP3CguofMSsQKXeexnwYXjMTs4S5EuZEVIqjH1IGzi8cAUKOQsQOvlp
-	 SKM8Wk+JRv+kNqOPsUu3mMdrbmhx1zZY1uviAN1yKIARYG90UkSXZ/MeBC5rzrln+dNWv
-	 +CAfRXvIiouro11+IUZrziIIjtYBEMzPJO0NO14PHoP7EqiG3RyqORxOaVABcSFdapgP4
-	 ZtMMZJwWMpW3t1q7/GuFgiZK+7y1LnN3Q3daVN9JsJV2jUgFZam0roR72uskDyMcfiAJD
-	 2h/uuS0luAIA76lz6MeJpgaeg8mPt4zs8z0txyS/CNXRpgVy5piVnMj8JqD4UgUwZhg==
+	t=1798042187;
+	b=DIfh2ev6P3VjFh4N7Mjn9fbtFI782qehRWlrp6Ndax3gj/IBqhrcfs6JE4I5VSr3+MPv
+	 TtLXXpx1fI48EkIAkX8oV5HSjwqrkVmpOTSymrafBFSQkme5bF7jyuDJsP6jNUDfQiV5G
+	 NUyvJMC789b9F9cepHPi46gufal1IHlM/LTObDjLbZ+yM8Q8yuTCh87UjRGG/aoGelQCb
+	 cLZguBjzGBLhcG5JywOI9PX6yr2mztAOYZSmD8yU45RRybd1veEWeK/mcUElrcniKYmin
+	 pKUjqZ4bz/oCtAjCSkAqDz4VYe/x/eszCvWT4XMowIZFKs0/GnzGHGvyy8YKw4D9eaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042149;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=9kiQibuqhZ80LO/+/wBA+Ntcy+KX3KXgD743HPJ/LqA=;
-	b=KfxpzywsDYduSGi2ceX4c+uCBkr1FhQLn/IQ1TpEocmqrVXqNRQKd4fONuxUGUL4PkpN
-	 QJC5PwNM9Sy7ftt4BY+nyl2KDAp7QzhhMDB9gyVI+cAVBzTmhy0GB46WxcAILq+tCVtlA
-	 8HNuGBbK4oUiaEqdfOdGj0f+f7KQpATUqsrMV7G5I1+OjMnnVVqPKJN5Jc/k7bwVYcxKX
-	 UiHRu5uEPqntdESfu2IZJGUs1UKahUeP/OszH5jKUR7KZ+FG/akWoxjtqdXEIm5oxINjX
-	 xHaKv6BlWzaQ5DsOKyabhyVpS9jSCHxIp3p/C3wsPdGtmum52zKI+hSAzN2V8uhajog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042187;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=H8IUU2McVm8EMbPdibfHTjcW17IC++3jWcqq9xWabNo=;
+	b=mkGSuk0oplUBLcGPaC88IMDTsNB/tyTS7TFdI1BmT7crLcfftaJNIV3Nyb6OW8ZmXG4g
+	 B9kNKudbM9SNlmlguFqjQIVmHfVbp5Ih1z9NqKzmppYQqbH5+P77oFNz5hKGyfNtm8PbK
+	 z6gAJhhhoccrsG7QfAe3fBfrATsVefiMYrSNOLGdgQjbZNyI/ozdMAte0PgEKxUw1rPxm
+	 RQwPRNtIatox8xctTo6tOWDWurgc02UQyqGoqgYPteAtkQOIXdxHvyoDG/R/4rFzUSTvQ
+	 DnG+B++tkrrjTxxsLnRvcQjXHLcE7/Lr9hAWLEQPyE6Wn+sDwljR3F3lTOlIBTI1YRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=UCsWNjcE;
-	arc=none smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jwqn08tp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D30B9606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:09:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D30B9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E8CF9606A31A;
+	Wed, 23 Dec 2026 16:09:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=UCsWNjcE
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6d27e65e629so3198427a12.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:09:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1798042146; x=1798646946; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9kiQibuqhZ80LO/+/wBA+Ntcy+KX3KXgD743HPJ/LqA=;
-        b=UCsWNjcEtXGrFNYwWFFZ5M43TnwlPz3unU9tEgv1rlNBRgA+mL9Jph8tkAlqngLDiH
-         CfupemXMrn5a3iGt/WaJMLUIn7H98BbR0CAY1yf2/qUkHPGYcjpXOv2d+R29O5ZcuHDo
-         Jliv6ujm+oKlaU5/ULhzAYQwvlsXsK+gRY/VA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798042146; x=1798646946;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9kiQibuqhZ80LO/+/wBA+Ntcy+KX3KXgD743HPJ/LqA=;
-        b=s3YgndjRfuWDQl5lbyj8piEjf4kZAh4wkTTvKeAD+i3vEi6+H0xl8g+n6nqb3DoSE0
-         /93ux1hEfdNOdCDYx3msW20faIz0E8ilkBt4hW65otr1y5r3V1o80z0VIFnOviV1V7Zy
-         fA3wKhkpHiuIKwtvt6CajOYIbqZkcVQ7HyTWU5rag4D2jdNLOrNBezlC/mM+msToFEoU
-         GWxdi79uEegAWJohRv9TzrogYkRbV71db/ZZZcGjV2ROsspS/l2ZmZcfwFdtzo/f0ouY
-         Ynrf2y0IvSiqnScvw4Xe2w2KsN2egilDPd8nUTppYS6IOSaZCMAsC1yg0xBFxQuONWz6
-         ZYXg==
-X-Forwarded-Encrypted: i=1; AL+hErFHeVVADxZlG+s6n5uu5uEus+4njo1uURZ2cIScRjYPrItH9MsZ0+CDcubb/UW/khgHP4BMTVSaCMLUxhE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEbKndTONDXZesfDlHFpUm46HIAoeNH/XLB1bjumN/vE0cEv8q
-	0Qi82ZCv9kng88cERrYw7Az3QjB9gF2y4Kon+Dq8ci76bTD3p1JmZzIw23tHtEwCs3qTj4kde3S
-	G9OWvRTM=
-X-Gm-Gg: AZFdTZcli/9QSP3LzjVmbXnF1Zl52k6LXFTCNB248BvWYk4S3r0S0aZeu/H/As/gAVK
-	aSsBAzllGqI8JcKOgb3caqqjLHpfw6qsbVaiq7JUfMI0tJB1n2i1IeEZ3b1hJlOQazs2Wtz2RIy
-	CX5g5na2qnth4ZqcJ0VXquLlJ6WuvEbqwLmTeyp0f7l3mqGR+4psMvEvo1deWDo/1r/9mLs7SFi
-	oWRoBJLpUu7m11C5CVZwTabJFICJeQcN67l1eLaBPouBoSdKllVXeJs5Jfz5G/mlR8XBsyT3bL2
-	vNhhLCDj0APsn7npnx2DqdvLbX+LI9QuqHyDMzQiUEM/iTNZW97bYGsMv8mFLFGrEfy96893ZwY
-	LYunTmDHng+jYrUrx3++v6wj3aByX82nliQa+t75E5u+gh3v16aezNc+5JUmdQueCVc6DAahTjh
-	NaIqGFPT0XdBgCryPHUKSRn6QeDlPGup7MsCxYXvgRUfhM3AOs/jL80LtBYyE8Wk8OSNNtGC9Fy
-	TO70vQAkhnJIFZZCZg5rLyxCDqf4rmx6gEJv9K97NhcFK3g0KFOyuDuwhqVtxSclj0NVecQHiSn
-	l6VxPfyc4Q9lrIwWS56DkH2iSgcT0x2ZGIrVW2kTGhYferYFy5ZJK6AQ3Q0tsMhQY6rHjGz8BFU
-	o9Mj3kW2xspqb3Ki6+7vnuTlj
-X-Received: by 2002:a17:907:7904:b0:c52:590f:5919 with SMTP id a640c23a62f3a-c59ea803c29mr422213866b.13.1798042146145;
-        Wed, 23 Dec 2026 08:09:06 -0800 (PST)
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com. [209.85.208.46])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a77407asm345969066b.87.2026.12.23.08.09.05
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 08:09:05 -0800 (PST)
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6ceed5105cbso2563580a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:09:05 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFg/DTNVp1UA7eeqsFlgXFwzRxjfFK/I1MsSyNK3TRCFcep/0ls3BRS/xlazajcSYENxbAaaMbfg6S/uTg=@vger.kernel.org
-X-Received: by 2002:a05:6402:2811:b0:6d4:55ba:6443 with SMTP id
- 4fb4d7f45d1cf-6d455ba6786mr1869809a12.20.1798042145602; Wed, 23 Dec 2026
- 08:09:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jwqn08tp
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 37B7E1F000D9;
+	Wed, 23 Dec 2026 16:09:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798042186;
+	bh=H8IUU2McVm8EMbPdibfHTjcW17IC++3jWcqq9xWabNo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Jwqn08tp4H5erR6Qjww7KJ5h1+x7mdy4Du2fSNDzk10BludHLzRmUUtygrCbeygxp
+	 E7KpueEEz4EPJn8ml+uloCltE9TSVL3By6nYq6d1Wjo5nglRkqTSpNKQtyC5W7MOWb
+	 9Gnx+R5Kt2crBMZ27iJLq+W4fWBR0lHPqVgtZqVFqc8rEZNta9WhaFiP4qvabhVLqj
+	 O62lEmFDvJ5CRGnktCvatY5AzcK+iaV/CC/44AKI6M2FvtB1OzQ1FP/ZVOt8w4wWh9
+	 nR80P2Enkvb0ULlfJIWttrc3r1IltLmcS5rZSNv6l1w4I9Oa+7nixIPohm8ZhxjeFQ
+	 85RdC94dlxlgQ==
+Date: Wed, 23 Dec 2026 18:09:43 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Li Zao <l1za0.sec@gmail.com>
+Cc: peterhuewe@gmx.de, jgg@ziepe.ca, ae878000@gmail.com, mhun512@gmail.com,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
+Subject: Re: [PATCH] tpm: nuvoton: balance IRQ disable after a raced interrupt
+Message-ID: <ayvyR6vufmwkMiyb@kernel.org>
+References: <20261219081937.720847-1-l1za0.sec@gmail.com>
+ <ayr5VmdfX23zpobN@kernel.org>
+ <CAAwbnpfy7H6x0ZSpE6bGr3-fD6KWk+Z5BxiwYSLu4ZmHqzR73A@mail.gmail.com>
+ <ayvxZYWqiM_gV4GK@kernel.org>
+ <ayvxpTCxC6f7Onhx@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,26 +62,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219165855.4e4afaee@foz.lan> <CAHk-=wgkJXcdv=KDdv1nxmm6AiigEB8TjNA6QBV=0ZzdGigp-A@mail.gmail.com>
- <20261223071809.3cbfaed4@foz.lan> <4d7fa59c03c5464894f3134bda970210@ite.com.tw>
-In-Reply-To: <4d7fa59c03c5464894f3134bda970210@ite.com.tw>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Wed, 23 Dec 2026 08:08:48 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wh2aqTOM2CECreZxhD7JH_Yr=QJyZcndiH1ZE59-4T33g@mail.gmail.com>
-X-Gm-Features: Aa3M54ppuqTSA0LZD2uDGe4vqe2KdGEW_teY6aGo64W9yD4p-Xs38ZT5PRhHClM
-Message-ID: <CAHk-=wh2aqTOM2CECreZxhD7JH_Yr=QJyZcndiH1ZE59-4T33g@mail.gmail.com>
-Subject: Re: [GIT PULL for v7.5] media updates
-To: Hermes.Wu@ite.com.tw
-Cc: mchehab+huawei@kernel.org, gregkh@linuxfoundation.org, 
-	akpm@linux-foundation.org, linux-media@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, hverkuil+cisco@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ayvxpTCxC6f7Onhx@kernel.org>
 
-On Tue, 22 Dec 2026 at 23:18, <Hermes.Wu@ite.com.tw> wrote:
->
-> The driver was introduced in v7.4, and I'm not aware of any application
-> using these controls. So I don't think a compatibility mapping is needed.
+On Wed, Dec 23, 2026 at 06:07:05PM +0200, Jarkko Sakkinen wrote:
+> On Wed, Dec 23, 2026 at 06:06:01PM +0200, Jarkko Sakkinen wrote:
+> > On Wed, Dec 23, 2026 at 10:46:01PM +0800, Li Zao wrote:
+> > > On Wed, Dec 23, 2026 at 6:27 AM Jarkko Sakkinen <jarkko@kernel.org> wrote:
+> > > >
+> > > > On Sat, Dec 19, 2026 at 04:19:37PM +0800, l1za0.sec@gmail.com wrote:
+> > > > > From: Haocheng Yu <l1za0.sec@gmail.com>
+> > > > >
+> > > > > An interrupt can arrive after the wait expires but before disable_irq().
+> > > > > The handler also disables the IRQ, leaving its disable depth at two.
+> > > > > After synchronizing with the handler, detect this race and balance the
+> > > > > extra disable so future commands can enable interrupts.
+> > > > >
+> > > > > Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+> > > > > Fixes: 705c4ed06433 ("tpm: tpm_i2c_nuvoton: disable IRQ on wait timeout")
+> > > > > Cc: stable@vger.kernel.org
+> > > > > Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+> > > >
+> > > > I checked this through in detail because your resource manager change
+> > > > was unconsidered.
+> > > >
+> > > > I think this holds but this would help:
+> > > >
+> > > >   Caller                       IRQ                    IRQ depth
+> > > >
+> > > >   enable_irq()                                        0
+> > > >   Wait expires                                        0
+> > > >                                priv->intrs++          0
+> > > >                                disable_irq_nosync()   1
+> > > >   disable_irq()                                       2
+> > > >   enable_irq()                                        1
+> > > >
+> > > > Also, check that I got it right at first. Did not spend enormous
+> > > > amount of time so mistakes are possible.
+> > > >
+> > > > > ---
+> > > > > diff --git a/drivers/char/tpm/tpm_i2c_nuvoton.c b/drivers/char/tpm/tpm_i2c_nuvoton.c
+> > > > > --- a/drivers/char/tpm/tpm_i2c_nuvoton.c
+> > > > > +++ b/drivers/char/tpm/tpm_i2c_nuvoton.c
+> > > > > @@ -184,6 +184,10 @@
+> > > > >                       return 0;
+> > > > >
+> > > > >               disable_irq(priv->irq);
+> > > > > +             if (priv->intrs != cur_intrs) {
+> > > > > +                     enable_irq(priv->irq);
+> > > > > +                     return 0;
+> > > > > +             }
+> > > > >               if (rc < 0)
+> > > > >                       return rc;
+> > > > >       } else {
+> > > > >
+> > > > > base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+> > > > > --
+> > > > > 2.43.0
+> > > >
+> > > >
+> > > > Br, Jarkko
+> > > 
+> > > Thanks for checking this. I agree with your analysis.
+> > > 
+> > > I added a deterministic runtime reproducer and testing notes to verify the fix.
+> > 
+> > Please keep these to your own.
+> 
+> Because it is totally irelevant piece of information.
+> 
+> I'm never gonna run it or read it or do anything else with it.
 
-Good. Let's just keep this in mind in case somebody complains. Thanks,
+I.e., please find backing for your rationale from your own brains.
+These LLM slop reproduceers are only code pollution. That was the
+whole point.
 
-           Linus
+Same goes for AI model you used, Debian version that LLM and QEMU
+etc.
+
+Br, Jarkko
