@@ -1,84 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797990524;
-	b=ubnqa64TILNXw+eRYTH+pqnPKIbH/t0ZNfe2Cr4yfrE2OTU/d5W23yRjVA9v3WxxJugu
-	 u4np5dO/srPXOnMySkHrhhYVPJwqS2bHtq+TR1ZlegCgt13s3jzapTpeLuzzVjyEs8n80
-	 B1bdx26Im+Umf1rYyuCDB3hRkI4Fb/Fa1zrA4Pmxk/FWUPvzumfh/oCVXE2v8Kv8OJM++
-	 l78qdHUo97WPSm5UpNMU3ELRXy9RKlaEMCXsUuSt/W89mH6R8LPbu8UWvu4HwULLothii
-	 xKup4+f9cJRiAJ66FT9mVaIOgx1aAZT/RN7GXXK8cjVhuByFVgqI4L80dLyEer6AuvQ==
+	t=1797990532;
+	b=e35RmcE3U0n2dPevTX3nAnYLRHgfMMk0dBm1tvq26PwCnTZk7qQ73EGUJ/waYb+IUJfv
+	 1nF/Ps8JsMt1lqyE6C4ZwwfmfmwmJi3S7TPGmZTRfcOb+CmCmSASuW168TXC12elnv5CP
+	 vg7S9V+OFQY4/FIFJI07obiYyRzpEwg8N8m3NRDMTlsdhTKCh7/9jhhgQq6PSkYPUVBfF
+	 ynMFAxRwKzsvMMwD3ImjVrRdRrkVeDF3OwbT61UksTPOAI4VkvlMnqh5HYGkCEmsbPlmG
+	 m61fFWprZTEHjXGleuTZW/b2z0b8BgC8qBWOHaFYyrgvPasdRcYzj0rdn6aDnFla7Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797990524;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=kd39LwL8VMCoPlt8o5flN9V3WvrZz37wM3zYYBsJ3Ho=;
-	b=NQttQifCCbSY5MoPpip5dPzhDe70tWxgxzQ8zPiwH9nJprlkhEd8rkJZVRRQKiQSjCB2
-	 8HbgT0QvMmqg4VQzfCkpQC0IKLsZ5Wxgqz0lmat52wZT7bWZhkPf8fPKG2nmmxOr3XmUG
-	 Y/doeabRqZYZUVekLPyM61GAB768ll3d4WhefSi39BvwZPfNpC5k1nYB/7GQm0nCVK0NV
-	 4isPalN0MdJC/J604cEvsJC3/94DD6rRLYVK7HqF+1w8WmOiJulK8oNU3R4roQw9vXUA5
-	 YT6Dcf4aMsUINDL7YPuz7ep8WFKv43e/Ac4ehtz0Jr9H2N7HBNLbte6rF6MEo6TLHHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797990532;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=iMBBR9Mu0rHP3e9afIXR2Y3gN53GA8alH58oGme/owU=;
+	b=brJuwdB0Kn/1mn5GGiL53cN504T1yxy0TQAM/Xlglt8X2RuF6swSmVrCqblSEqpIpUrV
+	 J2x7yHB1GNIl9EZurX5HIGcQKGcNdoaKVOfgDzR50lhhFWHcId7WH4mCfPdHf6y5IhZpX
+	 Gu+dephuUf+Doxt/Oy6R5Z0K+b0nijSz4wD/c5sGE+QB1hjOppFZYuH5N4RJOMt8CTH67
+	 5tiTLkwzMws6uKyFBin7yMJ3lqJwSffhNakFaRBsC4i1uWjlFJG5+ZOHkKBVM1yfGLmV2
+	 2/14KdLN32le0VIG8IUvKdYOU+vHp/7UA+Kds2U5s3hsb1UR+o5sOTNgzXUgQvHWdUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="he5dhf/w";
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=E6+5ufTu;
+	arc=none smtp.remote-ip=115.124.30.111
+Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D9C606A31A;
-	Wed, 23 Dec 2026 01:48:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50D9C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 428AC606A333;
+	Wed, 23 Dec 2026 01:48:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 428AC606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=he5dhf/w
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797990525; x=1829526525;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=kd39LwL8VMCoPlt8o5flN9V3WvrZz37wM3zYYBsJ3Ho=;
-  b=he5dhf/wm6Xxxbx6bh3U/UQ99/RLzmAnQyiRH3v6wHXKwBFdT084tjdC
-   Cnsro29TO0r5RWTBK4jHj4+hDMeiWh85eQ6ngZFanbjWPjJqhkSwj2Cs9
-   HLKNhB1Yl1R4puiSAmtFrsHVg8bGpAvikGF9oTXfMIsPJX94RzWlraVww
-   H91MIxTQLiDifQlgV1yLrKk09p/Od7tZItPsAz5FLe115e5IGowUTewpK
-   jEM9BcoGjsJi4t8gI6zQuFuOPd23hL/JIvY1EDntjaiwxDNP2fTz11HLj
-   4cthFb9HkdefQiGvG4jB5XJYGW0KYTmyafQIFkvBN8dMk4w2maNRcdPQ7
-   g==;
-X-CSE-ConnectionGUID: n7rD8BEgQHqToZwOxv7IfQ==
-X-CSE-MsgGUID: h3cl+lltTaaCVJgEt0M6yw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="236868"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="236868"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 17:48:44 -0800
-X-CSE-ConnectionGUID: COA7FR7cReWC877mc/zkfg==
-X-CSE-MsgGUID: ZaOxm9jvSgqYScKuyTA72g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="19431905"
-Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
-  by orviesa001.jf.intel.com with ESMTP; 22 Dec 2026 17:48:43 -0800
-From: Daniel Byrne <daniel1.byrne@intel.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Daniel Byrne <daniel1.byrne@intel.com>,
-	dmaengine@vger.kernel.org,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Dan Williams <djbw@kernel.org>,
-	Ruoyu Wang <ruoyuw560@gmail.com>,
-	Zhejun Huang <zhejun_huang@linux.alibaba.com>,
-	Changyul Lee <lcy8047@gmail.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/5] dmaengine: fixes for channels registered and removed at run time
-Date: Tue, 22 Dec 2026 17:43:25 -0800
-Message-ID: <20261223014325.3414267-1-daniel1.byrne@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <ayEzEQZ0hAh9cbV7@parshuram>
-References: <20261211152138.597608-1-daniel1.byrne@intel.com> <ayEzEQZ0hAh9cbV7@parshuram>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=E6+5ufTu
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797990523; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=iMBBR9Mu0rHP3e9afIXR2Y3gN53GA8alH58oGme/owU=;
+	b=E6+5ufTuiLhAXKdHbce8upu0F+w89P5N1rOTJxXqYIa1WckL+grFkfcA0wfbxXv/vtPSpWHS/nTPYldURAPY0VLTGBlZ5lnPSqCu63HVvtHf6PPCo6GqruwWManrwsrQZeKUPs9qQB5VMtvU4+3/qnmhkKUoPHEaGIyPMPZjTYc=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R561e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068066194;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XIBoDdf_1797990521;
+Received: from 30.221.145.119(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XIBoDdf_1797990521 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 23 Dec 2026 09:48:42 +0800
+Message-ID: <b941d0ca-5351-4273-a0e8-9e1093a4d0ef@linux.alibaba.com>
+Date: Wed, 23 Dec 2026 09:48:41 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,18 +53,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ocfs2: bound namelen in dlm_master_requery_handler
+To: Xiang Mei <xmei5@asu.edu>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+ Heming Zhao <heming.zhao@suse.com>, ocfs2-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org, co+a87f9952fe94a8d8@bugs.sh,
+ stable@vger.kernel.org
+References: <20261223005851.2879646-1-xmei5@asu.edu>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <20261223005851.2879646-1-xmei5@asu.edu>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, 15 Dec 2026 12:31:13 +0000, Vinod Koul wrote:
-> This fails for me on next, can you please rebase and while at it address
-> Dave's comments
 
-Hi Vinod,
 
-Sorry about that. v3 was based on two fixes from the list.
+On 12/23/26 8:58 AM, Xiang Mei wrote:
+> dlm_master_requery_handler() reads req->namelen, a u8 that comes straight
+> off the wire, and uses it as a length over req->name[], which is
+> O2NM_MAX_NAME_LEN (64) bytes:
+> 
+> 	hash = dlm_lockid_hash(req->name, req->namelen);
+> 	res = __dlm_lookup_lockres(dlm, req->name, req->namelen, hash);
+> 
+> Nothing bounds it first, so a node in the domain can set namelen to 255 and
+> make the receiver read 191 bytes past the end of the array.  req->name sits
+> at offset 32 of the o2net receive page, a whole alloc_page(), so the read
+> stays inside the allocation and trips neither a fault nor KASAN.
+> 
+> The protocol maximum is DLM_LOCKID_NAME_MAX, and dlm_do_master_requery()
+> only ever sends res->lockname.len, which cannot exceed it, so conforming
+> requery traffic is unaffected.  Reject an oversized name, as the other
+> o2dlm receive handlers already do; this one is the exception.
+> 
+> Return DLM_LOCK_RES_OWNER_UNKNOWN rather than an error: it is the reply
+> the handler already gives for a name it does not know, and
+> dlm_do_master_requery() does BUG_ON(status < 0) on anything other than
+> -ENOMEM, so returning an error would panic the sender.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 6714d8e86bf4 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
+> Reported-by: co+a87f9952fe94a8d8@bugs.sh
+> Signed-off-by: Xiang Mei <xmei5@asu.edu>
 
-I rebased the series onto next and I addressed Dave's comments. I will
-send v4 of both series shortly.
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+> ---
+>  fs/ocfs2/dlm/dlmrecovery.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/fs/ocfs2/dlm/dlmrecovery.c b/fs/ocfs2/dlm/dlmrecovery.c
+> index 7d519e31fcf1..62537172206c 100644
+> --- a/fs/ocfs2/dlm/dlmrecovery.c
+> +++ b/fs/ocfs2/dlm/dlmrecovery.c
+> @@ -1718,6 +1718,13 @@ int dlm_master_requery_handler(struct o2net_msg *msg, u32 len, void *data,
+>  		return master;
+>  	}
+>  
+> +	if (req->namelen > DLM_LOCKID_NAME_MAX) {
+> +		mlog(ML_ERROR, "%s: invalid name length %u in master requery\n",
+> +		     dlm->name, req->namelen);
+> +		dlm_put(dlm);
+> +		return master;
+> +	}
+> +
+>  	hash = dlm_lockid_hash(req->name, req->namelen);
+>  
+>  	spin_lock(&dlm->spinlock);
 
-Thanks,
-Daniel
