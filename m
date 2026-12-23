@@ -1,93 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798012566;
-	b=ZcVksMlGabDfhRUs3YyzG6vQD+qemWYUYK/920HT3+8I/z63gqg9bN+pwSmur7/3QD2p
-	 JsEMoFZ52ntQJrFx1ZYj+hbG8x7FY5gSdZU6NyzcjTIwmMPAVgFgAMr9s3LhlqKVb/Nk4
-	 UJqOqhLwzhu4eQb4lerjHorTe6Qex547MTFmZ3tZyI2rZHb6akMRMVpgtUbSxmhNdt4tM
-	 QNDS+AE1OTImjy3aybJQFrrVizGtMqCmEhaY3epWhHAjHF8kBGpvdOQHZI2CYgwje+cXD
-	 /xadjEU3Yt0C1EEgJXZ9OV1i1Ws4iVn27YxYqB/v9YYrUmpAq/j0334YWLawU046o2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798012566;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798012582;
+	b=lZejK4LIIpNjZ6o6MOxrm7bG0XtJXfhKUem27ka5VEpFv37DdiKgXt88TBiYjCFkbe3d
+	 aiNloSafcAlLVPUnJhiN6R50PG/CuSN21EfKJoDQ28bc7w6eZWW4PtdSyFL8rAUte8Nhd
+	 oS7ARlpj0M1D/oJKpK/fABQCbgkRsWYd5c7tXwlx6QX2SlZCF+QWEZiRy7hJzadrW+4CO
+	 zWiMw5JaiCksBqAda0UI3qkmBFxtjBoAS/H2CMY9a8vv4xapeui6g0iPa+fDLRiv098CT
+	 bFzKucSdsywGvPLyT/MJ1Xgdv0XSuIInIcoDwlrlwzxiOSoM/GjZAkxQiGg10C4lh1Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798012582;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID;
-	bh=Qb9luYypTJp5LM/yfPcB1y9mn2/dlPy81DtDDHnbEIk=;
-	b=QfboTSkBAUVPTFMRGF1AErFstVt51zSpliaxrwfF2SH8h66jURbHXSP0PJi4nBcR5akK
-	 /eben03khBTtQ4B4o1ELq4E3D+x6LZScX9yYglEBj5DHwAFsIg/REaVeSACQZg/d3nMTi
-	 fEDerr11Bswizdg622MFMKZJceJ3AGN0JNcpN7IOdCNwQzzvKEKxuJz+Mr5Or1epjOjfq
-	 cnXcsVSQtBovSmbPZvPGcEsBjd+kib3qVWUfNpcM3rqiMGwT9aTgUaRM9ZURPSBqFW48/
-	 QNOcfUJMjVrF67mDJ4lQFH27J9VEcnonwBt1T2lAYz1R8fjtD/AYGGJl8T466LJ5DLA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=lYqa5bj1DRfPQzRngxW7xuNvhBrTyTWgK/++9YS4O9E=;
+	b=nFWXWJJAax0O59FmHPPHM8y8XXESziOVgU58/iKhH5aZuP012NSEXqFUWeTmTrMtor9Y
+	 D3kLGFMbYNehtcfw+oEBY0+F/VfjK1dauYPWNIEO9qt3YFtevnSJkBeZ0sbt3g/U6SCd5
+	 xhGmIoQyyaC6lYe05mo/AyaqAQU04OIR5yA7Q+aDbT8FMtdKxSO0z5hLofvuiOLS0J+OC
+	 QT7TtfuIR12qNv6AJe23fGjQZ/zOxT3mEHc+uE0K/n/ufJEWy9GJogmxqVyYk/NQg7n8h
+	 fe80BRwRPM0OcLWOoxJhpvdns7o5n1Rx7qelXBDny+VjiyoPHtq4rxqvkU6Ztt64J5w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="UlrUaP/M";
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q+ADebsL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4B3A606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:56:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4B3A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2FEE606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:56:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2FEE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UlrUaP/M
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso498046eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 23:56:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q+ADebsL
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6d1cbe8fcc8so2138894a12.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 23:56:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798012579; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WZfJv8viJkfb9VJoVcfOSShlP2joEwRoUdew9Gfvs19agXslnTE1aSKv1U0ZoNH1dh
+         K44K0J+pld/vvXcqvmlu6qg5jvWorDFyHVgABfE+omIXnqor3fDdbMK1QIbQmz7AHou0
+         dNQ/48McZcETa78Ucij6yuVY6cdtKptymaTjrVGVhcBz6CNRF7xphTrNheie+UjGMWmt
+         g7/plERPusZvFdN4/PbpSIPHd06Oui5RHIYMvNQXcV6/cfJG3SvgYq8QUVWq6tVqD+nJ
+         uRXubhmjYPTXfKiCJG8OYP2tnSbr0ErT5i06EKVmB+SaryJLN7M0BqKrXR85fur8wyvw
+         BR8Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=lYqa5bj1DRfPQzRngxW7xuNvhBrTyTWgK/++9YS4O9E=;
+        fh=Q8mCp4OrLjCWO8ftsBaiyqADsIVy6M1YXk0IHA2Gf5Y=;
+        b=j0YfHctDGYGYmHdSmvfk0RWVHGy3sTnN5c5jt7G3PGQw1T/nmx2ILMmApm1C0hdPrL
+         Kbw5h1Q8PVO2qv+vOPyC24nVTBZuONAAZsOpTjit1HlpZLz/JkQqoHe3fJrNt3vgKeMN
+         +aysiMiF4JrjfGWsnS0MkbUdCgAFVV7qdTrYUkQXoTQx9AogpW0DhPSbDh72Q0OyLJoT
+         /aE+xOMHIScZn3EHbvioSFYZjCP67wXfr53V51rPHqGkUmudV/MdMiiNFtmeui9EyA1R
+         l/OXZOMzD42DM8eDRgixXV5VUoHu7F86exac2E3sJDcmFQqrl4cSunuyQFd1jQlN2+Jw
+         auZg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798012565; x=1798617365; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Qb9luYypTJp5LM/yfPcB1y9mn2/dlPy81DtDDHnbEIk=;
-        b=UlrUaP/MtVHN8R1fnYvyQZORdVMhcX2cgDXi+bbDfysSZwd3oSP950IqtBALkWXSe5
-         2CT22HXwEUOVdgBsr0iIK3+qmvCXhpOfm5H+Uy2i0VHECGaGgXGTWVvo3K2tZPZIHEEE
-         Wn2RQ1b6FYCocWzIlUI6Y0xg03FVFzyjrrX2cS8SyKaIL3u46yvctAbUvrIU/AVi7xUp
-         ssmGb//ML17ZfgNaeDOsK4rrhBXAM0RXs+kw0lVPw21btDuoUkIddnHTxoFqSP6r9FCU
-         A1OWOConcsQ3w35dhfuDftdFNR2ykPbo6+quwu3yjYS3KKch7MUw5RisDXwntbTPjZVj
-         CuEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798012565; x=1798617365;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+        d=gmail.com; s=20260707; t=1798012579; x=1798617379; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Qb9luYypTJp5LM/yfPcB1y9mn2/dlPy81DtDDHnbEIk=;
-        b=pfqbWyYUskGQMXPq1W31/E9WMXzxJZyON9/MmCGhEjZHPFeQHgeDHzyNryW0NtiED8
-         1DRhuJQWY9/UikYMezV/1Ce/CuCCeoZ/fnBvdqBPCbFflWV0W6K4Gjj0UfHoaoxycGHI
-         JCM/kFfmSVInU8Rb+Qrt45RiJw9kOM3MU7EJ223jiSqvK6NeSyI209/WaSeMJn9wGD68
-         WgaHZkIklfWm2YeRT20pwugHGuQLLSHUOXZhRWh0luO907TNyjlRoV8qDn974diNtRq5
-         MPFuHS/NXV+zhYYMoukUVnupbZrDgzaev685/VrWyrxcObUuvqI0wTx/UkF4bC6vnYBQ
-         2sUg==
-X-Forwarded-Encrypted: i=1; AL+hErGOj5yEWu8p5pTlM8uF53U2YmqUig5evPuToqnq4U0VHmgwb9PJEU1xTWKwIBEMuMJGYwzTsgq64r7lpSw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEx5dXRgIRpIK6F++caL2+sCBWWy1P0u6w+DSseIulMGVzXBOON
-	1CwK8Zf6oqi6u4OnxQFlGJk5bGl9S78gH7Nc73XghDvJDx+snQEAZHtT
-X-Gm-Gg: AZFdTZcMQ4haOyfczFDRjR6E4+AoBHaT9gQAWnbbczhbsh3E0acU9P4TDOAjQRILB0X
-	/L4VGY4RbZhP8reZTyfCHmnvMByLhe/eqGOJ8fDyJo+rcgZC7ZHTSUtsDamZmkvDGyLDAYJcoWm
-	OotWVYlWx8/VxcU1v4TIgmsLa19iTm1myHn4ZDE/zMB28ugU3PRZoUP2vSaotrwVGiZRpYmfIBC
-	m9508ViB4YsLL9iXBgr9DkXWhjdpPFMiCrd58TBpEo3zFYf+MR+3lP5dy3jO94lPw4tNaSWfHBA
-	pQm7gSvHj6wFQD8LC9ZuxjwiWsuCgVtVY7JVl27N6DBlWVPNJSvnOkIah7HtWSVN0zUOddfK3w+
-	jl2oEXYzez7QXXAsRQryGmc+AJCmPC3FnR7YUqFhswpokNC7dD2qz9G+sS2ZN/05Slarh2rvQ6H
-	1Bn3/7GTiYx2y9GGH/p32ezJHxPIXJglvnTbtWlaPXm2sV6Y6C2kpwGlp6/P7WYO1bE6qXxfEXp
-	mMDrqkAW2ao1vGlS2adqNvWS2I11GabuZEBy8+nHmxG79e8ia92ZMcgU3f4Iil4kVHjO9NOFFm3
-	27iSr+6G0sM8cJqIo7NA2K9o1QDLvWap5I50lAQ6X/8jIo4GX7HXoaxnoicpzw==
-X-Received: by 2002:a05:7300:df02:b0:38a:b414:e20a with SMTP id 5a478bee46e88-38b278d04fbmr6334244eec.22.1798012564968;
-        Tue, 22 Dec 2026 23:56:04 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18dd03sm40203412c88.5.2026.12.22.23.56.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 23:56:04 -0800 (PST)
-Subject: [PATCH iwl-net] ice: dpll: keep a valid lock status if the initial
- CGU read fails
-From: Alex Guo <alexguo1023@gmail.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-Cc: Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 07:55:48 +0000
-Message-ID: <179801254853.3139202.17831772822205131968@gmail.com>
+        bh=lYqa5bj1DRfPQzRngxW7xuNvhBrTyTWgK/++9YS4O9E=;
+        b=q+ADebsLwBK6zFff2/9Uq8wnvP8OIME+QisWaWUH56ho25CgiPlb5TWAG18NlLaeAr
+         +ua8IoZaOxazxXnCWBcGnESvSpgaSMs4F89rLopwPwhLNIP98CUc6wDS8ki+fiznuDpq
+         VhvVJAuVwUbf2m7QoVyf/XEFaktBVTjaVHNlz1SoIC7kXR0OqUbnTd5RuxAwx0dLyDPx
+         dwsoo+LHMvzMBeydkfvMvHP/Mdr/HlD/YVNTeNTLHu6oItSg0Uv+MIuhy+bCYhdbnx0g
+         Nuw3UDi1bgPlOtCk/0ubgjUqxFf934+GPF+EtOU0mJc1remNYBtNkXD/GKxm6eMkEp1l
+         QMxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798012579; x=1798617379;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=lYqa5bj1DRfPQzRngxW7xuNvhBrTyTWgK/++9YS4O9E=;
+        b=Ls/NpsrSCM3EjQORItief7tw/2aNf48RiGEXY0Lni7abGbSyuhej5ImoSOQVYAQKgn
+         uAdhLGmJy+dlpita9FNrOz/9BS7jO8bl/DyCwSBuofh9VYebDt8P9wGzMcyidRyk9JnM
+         0A3ejpbgMmp5MEoWN8SrouqWBwXmycryZLdgIxLpbAaFQhTf9GiqwGxnN5bS58Cfhhh4
+         9dnhAV1e2qVuo2vFbdItdS+KQDQxx2gJvG0cpehJN6O/5WWQp9xoeVHy6SpJfw7tOcui
+         YvLgLwMdib7RPf8LvPt6pVDLaWPNe1JganPLGoTCGh6uSpMFOcuuv+NjwfJmoWYZQUu/
+         Bqeg==
+X-Forwarded-Encrypted: i=1; AL+hErEg3Xr/MVnE52kphlna+b7Zv5xWYOAuTHPPHscDpTR0V4hEIX9EkqVJbDSNpgratZO/37ZNzwYlyAkMn9I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFA1XKqjHs3WkZPkPFFxevQIRw9fkdjxDjtadi3bbM8FpgJuoJv
+	yqHKw3lbb/cmXrmde8aUqHlkP6cyFbEPsBmWDv3+mVFp/jZl/o5m09rBHM6RtgVaRHc0mOKbe+v
+	y32+P+NweGLnpEAXoPY/vRxfB1FB6uT8=
+X-Gm-Gg: AZFdTZdgXXbSVutAMTq9VovB8eYuHrb8hczreOJ3wVWQ4j854BA47BH2CnO1ABRj/yB
+	nd3bgA4sCk9cDGqIu5rntGtueFDpCAlmGmOF9h9Fs77dIONgXzGhlQrxQSyqa1tKTvzJQjXpnvc
+	BSI/+Ik91VDq4wyqzz2sTe81TyFLelHInCmhZz3mchqo3sD/E3f89t580Z+SGUhrfabyu5MNOjD
+	jRxcu2z+Q/INKpHgJmjvsAhUi/hxz2NcqvB0MO2RLH8DGdTihf6JMOxzyqcQJjWc0BXjILb7SQx
+	4GwP/dq/gh5LEW8VwAZJtMsij8nMMnN623420iQavzSpWMBCh+27Aw66XCspv7x2oAXhY6sTSVk
+	bfbycBJxP2U+oJ30PSewJYWbgZzNpRdVaL7oaeBt2RT3D34batIZ91U/23T8eHx7OKMUqxoB5mO
+	k4RT7yPJ0XHnRQaxbY8q1p7LlONt+J6xYYDj3ldGuIGeRyY7Efjvpn/0d8cSixWjgoxXsFjsLes
+	KOXEEZeRM9CJQuaZ9Lu7g1LbEryJjC+jFqhvO5h3ESnnbPBoiGENrQ3audql8RQ4j2Om+P4cL3m
+	Vv4NRA==
+X-Received: by 2002:a05:6402:1d4e:b0:6d1:98ef:50ee with SMTP id
+ 4fb4d7f45d1cf-6d2ffda386cmr2948420a12.34.1798012579186; Tue, 22 Dec 2026
+ 23:56:19 -0800 (PST)
+Received: from 407408718192 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 23 Dec 2026 16:56:16 +0900
+From: Coldboot48 <fpestudios48@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,64 +106,59 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Date: Wed, 23 Dec 2026 16:56:16 +0900
+X-Gm-Features: Aa3M54rBp2iDbxdQM28SqBrLXMSsxoMZG2LAfiG4A9_01zRc02k7_dp74wUK6OI
+Message-ID: <CAKtGcbngxnS2k73hFMZHUgFivpVanCuvx8+680tQrdMogqEkCQ@mail.gmail.com>
+Subject: [PATCH v3 0/2] Add OPLUS OTG VBUS quirk support
+To: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Sebastian Reichel <sre@kernel.org>
+Cc: Aditya Choudhury <mail@inferno0230.in>, Abel Vesa <abelvesa@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-ice_dpll_init_dpll() reads the initial lock status of the DPLL from
-firmware with ice_dpll_update_state() before registering the dpll
-device, so that the creation notification carries a valid value. The
-return value is ignored. If the admin queue read fails,
-ice_get_cgu_state() returns without writing the status, d->dpll_state
-stays 0, which is not a value of enum dpll_lock_status, and the dpll
-core reports it in the notification and in lock_status_get() until the
-periodic worker succeeds in updating it.
+Rebased on linux-next next-20261221.
 
-Set the status to DPLL_LOCK_STATUS_UNLOCKED before the read, so that a
-failed read leaves a valid value that the worker later replaces. The
-failure is already logged by ice_dpll_update_state() and registration
-is not made to fail, since the error can be transient (for example
-during reset recovery).
+Changes in v3:
+ - Resend the whole series with a MIME-safe client: in v2, patch 1/2
+   arrived with its "diff --git" line wrapped by the mail client and
+   2/2 never reached the list. No code changes from v2.
 
-Fixes: 7a1aba89ac54 ("ice: dpll: fix initial lock status of dpll")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
+Changes in v2:
+ - Use the board-specific "oneplus,salami-pmic-glink" compatible instead
+   of the boolean qcom,oplus-otg-properties property.
+ - Rebase onto next-20261221: BATTMGR_USB_PROPERTY_SET is already handled
+   by the driver and the work items follow the current enable_work life
+   cycle (INIT_WORK + disable_work_sync).
+ - Resend without long-line wrapping so the patches apply with git am.
 
-    Evidence that the bug can trigger:
-    ice_dpll_init_dpll() ice_dpll.c:4577-4578: ice_dpll_update_state(pf, d, true) result ignored; on AQ failure ice_get_cgu_state() (ice_ptp_hw.c:6117) returns before writing *dpll_state, so d->dpll_state stays 0 (enum dpll_lock_status starts at 1, include/uapi/linux/dpll.h:42). dpll_device_register() then notifies and ice_dpll_lock_status_get() (860-873) returns 0 until the periodic worker refreshes it. Needs a failing CGU admin queue command at probe (rare).
-    
-    Similar fixes:
-    7a1aba89ac54: the same problem (state 0 reported at registration), fixed for the success path only.
-    
-    Not done: no reproducer; not run on hardware or with the affected device.
-    
-    Threat model: regular bug (a wrong status value reported for a short time after a rare firmware error).
-    
-    Build: Compile-tested with x86_64 allmodconfig: drivers/net/ethernet/intel/ice/ice_dpll.c.
-    
-    How it was found: by an LLM-based static analysis tool that starts from
-    existing bug fixes and looks for other code with a similar bug pattern,
-    then confirmed by reading the code. It has not been reproduced at
-    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
-    hardware.
+Testing:
+ - The driver patch applies and compiles against next-20261221
+   (qcom_battmgr.o built with clang 23.1.5); the binding passed checkpatch.
+ - The compatible-based logic was tested on a OnePlus 11 (SM8550, salami)
+   with mainline 7.3.0-rc5. Boot log: "OPLUS OTG quirk enabled
+   (compatible)", "OPLUS OTG AP enable sent", "OPLUS OTG VBUS replay 0
+   sent".
+ - Plugging an OTG adapter with a USB mass storage device: "OPLUS OTG
+   VBUS enable sent", the port switches to host mode and xHCI enumerates
+   the device (058f:6387, usb-storage, sdg). Unplugging it sends "OPLUS
+   OTG VBUS disable sent" and the USB gadget comes back.
+ - No screenshot is attached; the dmesg excerpts above are the proof.
 
- drivers/net/ethernet/intel/ice/ice_dpll.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+v2 was prepared with the help of an AI coding assistant; the submitter
+reviewed the code and takes responsibility for the submission.
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_dpll.c b/drivers/net/ethernet/intel/ice/ice_dpll.c
-index 5148e419f49a..58f38f5f9ff4 100644
---- a/drivers/net/ethernet/intel/ice/ice_dpll.c
-+++ b/drivers/net/ethernet/intel/ice/ice_dpll.c
-@@ -4573,8 +4573,11 @@ ice_dpll_init_dpll(struct ice_pf *pf, struct ice_dpll *d, bool cgu,
- 
- 		if (type == DPLL_TYPE_PPS && ice_dpll_is_pps_phase_monitor(pf))
- 			ops =  &ice_dpll_pom_ops;
--		if (cgu)
-+		if (cgu) {
-+			/* keep a valid status if the first read from FW fails */
-+			d->dpll_state = DPLL_LOCK_STATUS_UNLOCKED;
- 			ice_dpll_update_state(pf, d, true);
-+		}
- 		ret = dpll_device_register(d->dpll, type, ops, d);
- 		if (ret) {
- 			dpll_device_put(d->dpll, &d->tracker);
+Signed-off-by: Coldboot48 <fpestudios48@gmail.com>
+
+Coldboot48 (2):
+  dt-bindings: soc: qcom: pmic-glink: add OnePlus salami compatible
+  power: supply: qcom_battmgr: add OPLUS OTG VBUS quirk
+
+ .../bindings/soc/qcom/qcom,pmic-glink.yaml    |  1 +
+ drivers/power/supply/qcom_battmgr.c           | 80 +++++++++++++++++++-
+ 2 files changed, 79 insertions(+), 2 deletions(-)
+
 -- 
-2.43.0
-
+2.56.1
