@@ -1,68 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797988751;
-	b=1dNtRQhAjHi1Jkvb0gIHyeYzC/N35AMfMbi/szaLJgQPlRFRNiO6gfFcYiIcZzKvLz7b
-	 QQNlAcCQ5chdDDUi2UmMsKMSTd6RRKNlPK2nrSbA8Eb+TWgRy1IgxQTdo1VPMmLUkU/e7
-	 RKfwJj3C7IDajmRO+IYrC4dvOLg+PeeZni5Uz7lkesFs5q/anWPkmeZYMQ4QvGogmh6QV
-	 9sTYZ9xX3MhHL3nPVbFO7ERlKG5+oOGuAGXy3N6WOsO+ayRdJzD+0/l0f0grRjUOCki4K
-	 IRi5rxYXy8YNqrc0QEFJJ7l2sXBO2m8w6rqcntGc/ZAxYe/SPPd+XKFPLwlRwCNyYbQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797988751;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2ALjXRtDzxB0uCE0p0o162MP/7n4FfLTQsDfoai1CC0=;
-	b=S2l6zW6xv7lEBM8mV3nE3f9w27IF1BPeS7+23QSVTkkE5JLCo8E4ShhQn2OBoAp8/cF0
-	 4uaZ5qjzlK0Hz2Rz1U19+p5jp53Tabc3EkDUg1ePcr68mYr+n8eqRdK4jhmrPcJxyri1M
-	 9r68a7Dlm1pgf5VtHdb3BxmAGVNgkY5Eg2KKD6wSEQcNqxqb3QSvNcOvNA0DqSOuLPR3+
-	 cHgEcT247xOnqWz9MdWP+yYz3GnOi937UcCGUsuLGAcYpevHwtgaUzCq3CCI17OWHwEDV
-	 7h4kThkTGfkOAWdpPy6D8QMDCDPEh6XOfJWDsdCBqGX4nsbch88B6+oU+1qxBHiHWfw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ajiyq949;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.64
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797988866;
+	b=S6wAGHo097fvZIVahWPanePlJq8rkp2OfvwqWnrmo6GTfJPm3P4yFIQs3eHQUEWEsjwq
+	 fyEhNKoeaoIOBtt6PMSSsuW88CwiyTg4SZTU9LHI6xe1coFCnESISMBUhokN/P1R642yM
+	 av0cG3MRCjUxf1I4LR7ERfSZNyQxy3YE3cdTnnLMw8TiWCOamXOw0ENqYcmjozsJkcPhD
+	 rKEenpzX2l+w5FMdsmKnP6acu6Z0KvrFnRIwKNTIqbb21wHQ5UNGZwn2MhfZdoW7ofk7t
+	 VWatjK4DqFC0zvAdE1KKTwczZGifF7gY29SVKl5ItBmm+W7va1STWf8JNPismAbV0WA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797988866;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=tvgAsMzTI1dsckuRLpC9L8fOHfSOuJ9jIOguiwEZuMs=;
+	b=nfndgray4Ye+7VyE5sw3MKL9rLXFGQSOXoLw2qFXTUUwbL7t0P4p0koRsuyjYtigswB4
+	 Zc7d7x6tPyAzN4xIPqkz1gdJjgjAV6ANrbXouVD5grmOkuXkAeeq7PmIWnK/DM3EzZoxq
+	 CpyVhb5MwCFkrbifbe7XROl+1CXxOdbPASyfvfZy2Zz7rttLBYdXRu6RPAVpblUJq+a9z
+	 zaNTYF7LaWBltdt/499T1PfWOL7lTQxwfyb4/ir6UleGsinbFJ5VyGNXswTodYano+EiG
+	 PDh67kfAY/dZzorfE3h5Jymne1aw5y8gh1425v/JREf93m21SoXoFKdZiKM0CHbFm3Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FETd1Ftn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.64
+Received: from mail-lr2-f0.google.com (mail-lr2-f0.google.com [74.125.230.64])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13DC3606A31A;
-	Wed, 23 Dec 2026 01:19:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13DC3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF11606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 01:21:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CF11606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ajiyq949
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FETd1Ftn
+Received: by mail-lr2-f0.google.com with SMTP id 38308e7fff4ca-3c2a750eb62so5780351fa.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:21:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797988864; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Q3E4JocvHFKxDqRq1QAF5fsKhd2A7LWzFdqslkwIJRbIaDuQVverH1XXv4cJWBmooh
+         u6bypghFUf7x/5PUg1qnBrPMQCGyDlZQlS9mXdKVVr+M5cXYdiNUcYbOig1NIvQJHSmo
+         n34DZ7vUO8f4Or01BystImOGNOx+26U3nJyjnA2WOljI/+eldPkHACRtb3NkUAog5/PD
+         9BEY4zF6JOBea2F8orMrwBCk2Y2iiSrBFKnmeIdOYR+Y7EkGC9/yrsUIMqFk//u58LGJ
+         pLqNfhAuHSpohaw6FPyxlDi0bWEB+O4gcZQDZ3xYnIWX8m/05SS6O5BII7rnZhm3zkOz
+         9qVw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=tvgAsMzTI1dsckuRLpC9L8fOHfSOuJ9jIOguiwEZuMs=;
+        fh=e/MpMXe7MEskbQpJXIU4c6tp0FfXNKPp8q5xrzF7V6E=;
+        b=gxqNsHLuNYRm7KvPW1Axlzj7X0+nEm7U4qxgmAptzPC7o2SR9FYRr5UuQlM3fAQqj3
+         ruBQwvObHcVjXDV+RTBSuyi+4m7/J2gsV/iATbNExut86kmK8vF36Gr/uuJXjzSeKaLu
+         1FqhcLOtoJRrxyFPm/rScgcUlM93uAGiDZ7bh1cC9JORTNhflWaA7rSTVsd9Vkq3z1ZQ
+         zHTRuljt9q5Ty2brlh2xtHEGkXWh83HXUVQNseP+ZMYQydM+nvsGONW8bwXunmLHuBw1
+         rWa7TpIclihI8I/SXAvYFzMeDv5aR16MfjOo4/JWzkRsT8m66gxss6Njee1+uc0FWtO/
+         JPpw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797988751; x=1829524751;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=2ALjXRtDzxB0uCE0p0o162MP/7n4FfLTQsDfoai1CC0=;
-  b=Ajiyq949ArCpb4PvNQlLWy3hplECb6HUzKVGNT5JOU21q6LJ/ShX01oa
-   mq5GIsAGREmkvE/4nHa3E6/fvFtqtfAc5oEFy06AjTNxUbq9ewT1GWK5B
-   Cu2HT2rVJ0bH7yX0XINFTa7VQGiUxnY7JXcXiQzTKFRU4MKSuiYj6P8z4
-   xwiU7P9MyxL9siF9sJa+lomFVKSdjTXWfiI/3tEIFuf0iVJDdrmF/pPsB
-   yEsfVTzdTWIhtwZuudLScPLj/wkZVKhia/P8gJsgEyUymEj3Dj/QDkfsE
-   HtSs14H/NSB6vJT4XY2IE6ZYYlVSo/lV5EwQvaaI/SH0NuTzPl9v8i0bz
-   g==;
-X-CSE-ConnectionGUID: zCmA0cg1QoubBTD18FmFiQ==
-X-CSE-MsgGUID: MI0wQ+yeSCW2Gt69rZb6Jg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7142625"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7142625"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 17:19:10 -0800
-X-CSE-ConnectionGUID: GpFA0aZWTG+izJpbNlWYNg==
-X-CSE-MsgGUID: PSXm1uBoQ9izs4MKoKIUtA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="19480170"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 17:19:08 -0800
-Message-ID: <5e44e20f-e8c9-45a3-b9c9-b6709e54dee9@linux.intel.com>
-Date: Wed, 23 Dec 2026 09:19:05 +0800
+        d=gmail.com; s=20260707; t=1797988864; x=1798593664; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tvgAsMzTI1dsckuRLpC9L8fOHfSOuJ9jIOguiwEZuMs=;
+        b=FETd1Ftnx1RakTg0Ke6yZAQDOvSMVebhJtpKBIKX//V6JnXZ3JK51S8ObpcebHkpwR
+         MPWYeMuuMlZT7HlyflINr4BEbJTQOniPXvujRvwgbZ2Q0iwvs3pACl5kTWXFrvtStbqn
+         TT4/PJgNmwjamU27r2iGWDdF/Fxua4EJFnpON9FGi4TBfEjz/LX81op+4Gd4dbFx8P3q
+         96q2Aez9XLGUqIiC2HFFpf7Wv54bUF3yUwRNHr7dvt6b5qaOr8Nxp1fgIThPlwtg340z
+         h7lSLv38Canedr/GucaFxfp6t/TOonYGurGbK7JeJDZha9HXOjHAyQU2HTifM+8lYpd4
+         5uzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797988864; x=1798593664;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tvgAsMzTI1dsckuRLpC9L8fOHfSOuJ9jIOguiwEZuMs=;
+        b=0yn5perFA3SE1E6vZjnky0v5UlvtOZKfpauBJqVFlL+Y5AfIVkKBQDWXYq2OTYFGkc
+         IqlGAnuk46KTb1Yj5QfL27mvt8fg1BPSEwiBPNGRAHH4lXqWT/mXCtZ6VrfNU/bjszMb
+         pCocdTi+T7UNxWpEqxOUT+UDcEGsqlR408KKNNi2u4GKXWwaukG401TMvgXvMHOsYt2M
+         2r3UquHAXVnHyPYEZSXEfGukEqo112S+AfVKXBmSQU2Jqdoprw597KQNSwaR/dsX1+sS
+         3FQq+pRtMRqLDPnLtXv31GnDQTmgOmwQBhvQ+AqidrOOmB8tXanNlH17M+qxH7EQcauZ
+         k5Og==
+X-Forwarded-Encrypted: i=1; AL+hErGtS950kNS+33E1KQjUvN/a8zS5s3zUJwOtA5EThmhQHQu2UZXpMmkVO1iOGrs/Sj3bKEQ7OsbZbgEmwzc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZl0FgDE6Zi20BBHa6KVcWekUz1vxJlvIushFJcBupkvQfqp9I
+	JUfPtxiB9VhfzpiR+RSj1VTqEUGqi7smZCrFa7r7bf7z7BQ+YWraO4a4xv50veZC0o68VJzzK78
+	4THPzKb8C7/dX6efGZw3qqpzwbJRlkwM=
+X-Gm-Gg: AZFdTZepj8UvQB70KEQ3Eso7NxjEkHODRHKH/HH+t5OXuDvrZOPV8Ug3EUJuSa5ab8J
+	N78JXfcCDXWSeFLDT+Td6NNQ0dxcPBw7bfCwvGk/SjqldDwR0iOiRE+s8pJ2MMbmHc/aXE5DU1v
+	MZrN3IPEYB1sPLX7xwUk7Lnpd2722Xho8shOkuSWyoNUjZAxa4uJQh4hgLzDlHssg5Ea3VNurcv
+	jNOHdiANTUcO/C2wWIhQQIOtao7F9R/NqqpDgFYC2VcVlvJGqdhY7NERexRqE/ZLDrkPZmgfCA8
+	hXdO+piOa+ve2Bde/PWP49mrZFywn4Yespz/SRd3SSm96izNHWpDBy3Qdwyl21wn6sA58CRQj11
+	3svaJuv4QwlhJqL0q53KpieMYLpcuWKb1HutPuAYX2c4OGmYTUO3AY7VX4CKjR6GkpyF8TppSj4
+	p2MqRa/vz8ucUcMvMmTDApXWr2kB1stBYPJmrMHp5XOIZm
+X-Received: by 2002:a05:6512:1307:b0:5c5:c3be:5d8a with SMTP id
+ 2adb3069b0e04-5c5c3be60e0mr173034e87.67.1797988863446; Tue, 22 Dec 2026
+ 17:21:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,103 +104,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 09/23] perf/x86/intel/uncore: Do not clobber SPR CHA
- shared filter
-To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
-Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org
-References: <20261218025839.6536-1-zide.chen@intel.com>
- <20261218025839.6536-10-zide.chen@intel.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261218025839.6536-10-zide.chen@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261222023407.41401-1-langerseth15@gmail.com>
+ <20261222170241.GA3243299@ax162> <CAAY2dPnmPEUNg1kh5b=jDiDe+hEhwC-kraNekMLwTK+B18Dyyw@mail.gmail.com>
+ <20261222224612.GA210245@ax162>
+In-Reply-To: <20261222224612.GA210245@ax162>
+From: Seth <langerseth15@gmail.com>
+Date: Tue, 22 Dec 2026 19:20:45 -0600
+X-Gm-Features: Aa3M54rsIpV5nfnS6-IW1jSs_V2TKkYxGZJ3hzh06hwbaYz45IUDNahD0mkRetI
+Message-ID: <CAAY2dP=6ZvmvgjdXrzbvQGMDbNuCwv3Pqt0nr8GE8v-WLOKY-A@mail.gmail.com>
+Subject: Re: [PATCH] kbuild: quote variable expansions in scripts/build-version
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: nsc@kernel.org, masahiroy@kernel.org, linux-kbuild@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+> Otherwise we would have found these issues already,
+> most of these scripts are quite old.
 
-On 12/18/2026 10:58 AM, Zide Chen wrote:
-> When disabling an event with an extra register configured,
-> spr_uncore_msr_disable_event() zeroes the filter MSR
-> (SPR_C0_MSR_PMON_BOX_FILTER0) without checking whether sibling events
-> on the same box are still using it. This silently clobbers the filter
-> for active sibling events that are still counting.
->
-> Disabling the event control MSR is sufficient to stop the counter.
-> Make intel_generic_uncore_msr_disable_event() non-static and reuse
-> it, and drop the now redundant spr_uncore_msr_disable_event().
->
-> Fixes: 949b11381f81 ("perf/x86/intel/uncore: Add Sapphire Rapids server CHA support")
-> Signed-off-by: Zide Chen <zide.chen@intel.com>
-> ---
->  arch/x86/events/intel/uncore_discovery.c |  4 ++--
->  arch/x86/events/intel/uncore_discovery.h |  2 ++
->  arch/x86/events/intel/uncore_snbep.c     | 14 +-------------
->  3 files changed, 5 insertions(+), 15 deletions(-)
->
-> diff --git a/arch/x86/events/intel/uncore_discovery.c b/arch/x86/events/intel/uncore_discovery.c
-> index 7790901c10c2..48843c0a5363 100644
-> --- a/arch/x86/events/intel/uncore_discovery.c
-> +++ b/arch/x86/events/intel/uncore_discovery.c
-> @@ -523,8 +523,8 @@ static void intel_generic_uncore_msr_enable_event(struct intel_uncore_box *box,
->  	wrmsrq(hwc->config_base, hwc->config);
->  }
->  
-> -static void intel_generic_uncore_msr_disable_event(struct intel_uncore_box *box,
-> -					     struct perf_event *event)
-> +void intel_generic_uncore_msr_disable_event(struct intel_uncore_box *box,
-> +					    struct perf_event *event)
->  {
->  	struct hw_perf_event *hwc = &event->hw;
->  
-> diff --git a/arch/x86/events/intel/uncore_discovery.h b/arch/x86/events/intel/uncore_discovery.h
-> index e588694a6c80..828536ee52b6 100644
-> --- a/arch/x86/events/intel/uncore_discovery.h
-> +++ b/arch/x86/events/intel/uncore_discovery.h
-> @@ -152,6 +152,8 @@ void intel_uncore_generic_uncore_mmio_init(void);
->  int intel_generic_uncore_msr_init_box(struct intel_uncore_box *box);
->  void intel_generic_uncore_msr_disable_box(struct intel_uncore_box *box);
->  void intel_generic_uncore_msr_enable_box(struct intel_uncore_box *box);
-> +void intel_generic_uncore_msr_disable_event(struct intel_uncore_box *box,
-> +					    struct perf_event *event);
->  extern struct intel_uncore_ops intel_generic_uncore_msr_ops;
->  
->  int intel_generic_uncore_mmio_init_box(struct intel_uncore_box *box);
-> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-> index d9eb268a7520..da100234d64a 100644
-> --- a/arch/x86/events/intel/uncore_snbep.c
-> +++ b/arch/x86/events/intel/uncore_snbep.c
-> @@ -5696,18 +5696,6 @@ static void spr_uncore_msr_enable_event(struct intel_uncore_box *box,
->  	wrmsrq(hwc->config_base, hwc->config);
->  }
->  
-> -static void spr_uncore_msr_disable_event(struct intel_uncore_box *box,
-> -					 struct perf_event *event)
-> -{
-> -	struct hw_perf_event *hwc = &event->hw;
-> -	struct hw_perf_event_extra *reg1 = &hwc->extra_reg;
-> -
-> -	if (reg1->idx != EXTRA_REG_NONE)
-> -		wrmsrq(reg1->reg, 0);
-> -
-> -	wrmsrq(hwc->config_base, 0);
-> -}
-> -
->  static int spr_cha_hw_config(struct intel_uncore_box *box, struct perf_event *event)
->  {
->  	struct hw_perf_event_extra *reg1 = &event->hw.extra_reg;
-> @@ -5729,7 +5717,7 @@ static struct intel_uncore_ops spr_uncore_chabox_ops = {
->  	.init_box		= intel_generic_uncore_msr_init_box,
->  	.disable_box		= intel_generic_uncore_msr_disable_box,
->  	.enable_box		= intel_generic_uncore_msr_enable_box,
-> -	.disable_event		= spr_uncore_msr_disable_event,
-> +	.disable_event		= intel_generic_uncore_msr_disable_event,
->  	.enable_event		= spr_uncore_msr_enable_event,
->  	.read_counter		= uncore_msr_read_counter,
->  	.hw_config		= spr_cha_hw_config,
+Thank you for the explanation. It's helpful to understand
+that addressing a static checker warning can itself be a
+valid justification for a patch. I also appreciate the
+explanation of why the unexpected input scenario would
+not occur in practice.
+
+I'm a high school student who wants to contribute however
+I can, and small changes like this are within my abilities
+as a hobby scripter. I'm grateful that you picked up my
+first patch and that it made it into 7.4.
+
+If you're still interested in the change, I'd be happy to
+submit a v2 with the revised justification. I will apply
+your feedback in the future.
+
+Thank you,
+Seth
