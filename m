@@ -1,53 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042850;
-	b=b3iDSRVg9N1K60MNPrrgtyg19JcXMc8Zd3G9sj/pVugqYraxN2kPZX14O3Usmvdz6B68
-	 pZYxK2qCxQZiY1tVhSDUgqumqrP805uCj6D+zvSGsez0nAkeuvYypZtv7XtTZ/rvO7scz
-	 b2iRtCzCgWqUJsFcM9JqTwdhiIFF2N78SyfEet7EDkQg2jVhssBhrD4JDSFS0oXlE8hLZ
-	 sQvEJ4Ip/BcbVUM60hsOXwkHl3M2uomFxRkbzFsE8Cqy0d18v6BN9G1sYQ5cmhWOIi9o4
-	 X/gTDG9mb67BPWjuLZF5V6OSXSm0bkP5eNSmkGQP5EdrWSxVbwkWEPup9XZFdWFGiDg==
+	t=1798042885;
+	b=uLKqyVrinRpK9NeixSe4Q4DXiDXoXZ+UNtxHm7uIbI0kj9xSynNDE3EVQDNVFjx3FIZC
+	 eoOh6ZmoviS16c4jSO+koAtWD6IGyQb8an0IYjpRAxKpKOqTgyR+h8d11+tAErdIeBUHa
+	 L9tVJZeKp1gybg0za6cqjAA7vqzl41Ah4xgB9fNjavVpte16DSuexe5YiIIkgLmSAjYSU
+	 eFwyHHQqIGkeTONSnNQZCk4MQgHlHRYdJ3xr4WMhwEkYBeoScV3ZuJXc893563bYLn7e1
+	 2rFlDVb4Sixr/MwFrT4DwoQLsh8qFKVlgsxLErT+4h3r8y3YVXp/8kEWGmuHOrRkHew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042850;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=c4iAB3Co3vblHFzpyz7HM7aSWRyUKE9K6g8hcTtNetw=;
-	b=cz0r1QiLqMk6Xp4jVALHqP2gjUdDwuyK/0jMyVPd2LE3kf8KvlA4DD+HyeDPMGXQsSFf
-	 3whEHad3dHDNUvyhKzepErgWsCFRKz0XG34q8VPAPNFDYvLg5nA1YPb8OIRdCvANNlqUZ
-	 PXE63YZ5e6fk370fm19OB0hKQ230VGDrZceJ7zQWbRaL8JSuK04j7OcfkGEqWF/pHd/FP
-	 JmwMjRFe2FYxQpSLU3E2Fh+W/ifecnktFVGWvuLD5FO7LD7I/ZGszoK8hlwcLqYnUuNDi
-	 7fUU0rhvwKS90UfuSAr6iTADQHbvmY4WPXFAltoY4SSb2oFiUrr6V2vwAoNBYi4Vi2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042885;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ibKoacmzGSb6yFDvBNTUqP87lpPuRi6x/lq4B8tRvnA=;
+	b=4FQQ1+ZwQTv7TizCZrSlWpTJh8iKTXfsmSxV0jK58OKMsOLngtIhtKANvuzqfBfD8MI4
+	 g7VeVT+fAjZ3AbLBQIY9wQpfWuSIf9O+Q2YfTSaIJUToUgx96/mDKcDfwom7Husf2pKvK
+	 Saozkame1sEZCYcsDf2dQh80LXZYTR7fGCGnwh9xiLQhhMrF7MnqRHNNt1rVyOolrgZuq
+	 3nUgJQQ5VefpnSKRCtpk61MpLcNJhjHjJyy985826GInx2+KiZTE0jUmvrwAHbXhXmGAy
+	 XpXaFbm4ExV2SfQaMeNfOx95i+74DREGb2GyiRURwqJ04U46VT478pxG8RuElfefA/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+aAhQ8d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HYeAKcyA;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 571CC606A684
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:20:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE2A6606A31A;
+	Wed, 23 Dec 2026 16:21:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE2A6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+aAhQ8d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 631381F000DB;
-	Wed, 23 Dec 2026 16:20:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798042850;
-	bh=c4iAB3Co3vblHFzpyz7HM7aSWRyUKE9K6g8hcTtNetw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=B+aAhQ8dkKP/RCtdporMJFScRjkqW6/P/3yyvHS4k6KMgGTy3XQkKyBferPSPNnST
-	 L4iL9IJpz8pYxgD5qtqbiZIpvk9yc0ntcZQWCyD3uxMMByWGfgquINpFzwezPJQFWC
-	 0radcWJczpwRUUdSOMisK4QMs+sVXVOohcjm2ZXkAs72qv/J6C+jXwwebn3wrMzCIg
-	 4pF05ZbxTJRo2mNIQhQdYKJiIOq3Z+CAFkWyYqL3IukcAZzRK+J4RX8TIzOYDwUm1F
-	 3yQRmdVRdt1KYTKKKWawrHg6ZU9eHiR3VHEy6q89Ccj18N6ts7Ky8J/f/k3eVnJbZb
-	 hAjnvXPODE+8w==
-Date: Wed, 23 Dec 2026 21:50:44 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] phy: berlin-sata: count available child nodes
-Message-ID: <ayv0wq-FrayAS4FI@debian>
-References: <179619853724.28192.10295220010402583530@mail.zgclab.edu.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HYeAKcyA
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=ibKoacmzGSb6yFDvBNTUqP87lpPuRi6x/lq4B8tRvnA=; b=HYeAKcyATPqSpdQd8XYmj/VKR7
+	QCPykzcRKKHagUVLdRAq0PtcM4sxH5iSkwhCTT+CEteIVP1yEhr0KJNeUMxgfjJq4zwPlsj8bE7/d
+	3Rg7d2G9NK+CwaizaqOb5Mkv1PKQVXt1AxV05eEyOgcu6Vx4hJ8PqfvuwEXOQ2BgZjQnHuXDzMWMC
+	ntFUCxvXn+pqqRgi5fJ3JFvx2UN8q7Oueh2aSSswvSudp4x077IeNYdRaM4qYD5Y6rQnp9ruKToEw
+	N0OXQ+R9pJZ3VsuloVVvhA/UCLibu23kB+X3kbvoCooVZIQFOtMYElCR1BTY6NydOuCRV1nmirOI8
+	mVBt3Z0Q==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xgP5Z-0000000DnTY-2Xl7;
+	Wed, 23 Dec 2026 16:21:17 +0000
+Message-ID: <454cbbdb-b198-4617-b1bf-bb073d47dc05@infradead.org>
+Date: Wed, 23 Dec 2026 08:21:16 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,31 +58,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179619853724.28192.10295220010402583530@mail.zgclab.edu.cn>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] docs: iio: Link to the hwmon documentation
+To: Andy Shevchenko <andriy.shevchenko@intel.com>,
+ Jared Frazier <cscidev001@gmail.com>
+Cc: jic23@kernel.org, David Lechner <dlechner@baylibre.com>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, linux-iio@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261223112013.46640-1-cscidev001@gmail.com>
+ <ayvvhHYsyznUUvFB@ashevche-desk.local>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <ayvvhHYsyznUUvFB@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 04:02:17PM +0800, Haoran Wang wrote:
-> phy_berlin_sata_probe() sizes priv->nphys with of_get_child_count(), which
-> counts every child, but fills priv->phys[] only from available children. A
-> disabled child therefore leaves trailing NULL entries, and
-> phy_berlin_sata_phy_xlate() dereferences priv->phys[i]->index for them. A
-> device tree that disables a PHY but still points a consumer at it crashes
-> with a NULL dereference in the generic ahci_platform path during probe.
+
+
+On 12/23/26 7:57 AM, Andy Shevchenko wrote:
+> On Wed, Dec 23, 2026 at 12:20:12PM +0100, Jared Frazier wrote:
+>> Link both mentions of hwmon in the IIO introduction to the hardware
+>> monitoring documentation. Rewrap the paragraph to keep the source lines
+>> within 80 columns.
+>>
+>> I proposed the links and chose the final line breaks. I used an LLM to
+>> interpret the kernel's submission guidelines, suggest the Sphinx link
+>> syntax, and draft the commit message.
 > 
-> Count available children instead so priv->phys[] has no trailing NULL
-> entries, and bound-check the PHY index in phy_berlin_sata_phy_xlate()
-> against ARRAY_SIZE(phy_berlin_power_down_bits) rather than priv->nphys:
-> the index is the hardware PHY number from the reg property and need not be
-> contiguous when a lower-numbered PHY is disabled.
+> Move this paragraph to the comment block after '---' line below.
 > 
-> Fixes: 942a31b52191 ("phy: add a driver for the Berlin SATA PHY")
-> Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+>> Assisted-by: LLM
+> 
+> No tag is required.
+> 
+>> Signed-off-by: Jared Frazier <cscidev001@gmail.com>
+> 
+> ...
+> 
+>> +:doc:`hwmon <../../hwmon/index>` and :doc:`input <../input>` subsystems.
+>> +:doc:`Hwmon <../../hwmon/index>` is directed at low sample rate sensors used to
+>> +monitor and control the system itself, like fan speed control or temperature
+>> +measurement. :doc:`Input <../input>` is, as its name suggests,
+> 
+> Wouldn't be better to use full pathnames as other documentation files do, like
+> Documentation/hwmon/index.rst?
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-
-- Mani
+Yes, please. automarkup will pull the titles into the generated output.
 
 -- 
-மணிவண்ணன் சதாசிவம்
+~Randy
+
