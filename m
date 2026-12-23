@@ -1,53 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.203.77.234
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031598;
-	b=cxZZXza8VWCZYAo1ccb3r6Eny2DHyY6eNhMlPxSaDwEwLDBG+0Rno3TIcL/uc4kBFH/M
-	 Ul/3tKDjPlEmcNGKpxhBBqcNqLYJEbQ8FpqAu2RgjDGthzyyG0Zmwfkl9dXm9j6ZnPZa5
-	 +kLVtVvvqe/ytvKkT0BVZHuNssK7QlVih/G94HvP7MRKzhB4LLcY/sgZ57Q3CP8vSDXVb
-	 v5xjMIcjPBiRzm2EzNJ5QEyaaqTpd9/MAuukBdh+e6Wjse3GLVJfAB82tmLOtC4KuXRGS
-	 uIymeBkRE/k7c5id9uGNtsgDNWzueFJLX84gC30+s36sdQ4zvW6QjO/ipC72JV4cFyA==
+	t=1798031619;
+	b=iXRf418f5Hn19h3ZfgrwKN9+T/w1kNDpTxZSWHiUb1u46ZppPetAHYMlkklRZ+Khb++/
+	 N5l3r1Bj1fEXTfs+BbbAjbAdn/+Vg6g20tNqWPbGRlZEwPDOmPzW94J8av/KAD2Ybei5s
+	 98v6/hUtzl5M61f67IAw+mqAGkWUJ2rgt/SCLGKnwK23omfXebIuTAA5dS0oD0q+YYfuX
+	 a2DojdaPon00sn3LG7DpnGTfG8O3CILgCHBLGkMCbCnqFfpuDxV9HoLCJm9XYVZ9n2m8y
+	 oCEsjMGr9HpvPnySjV19ckrEnHCLNC4QKpRotKzCwX0BLonyly4gb8CIKcpCv7HjTng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031598;
-	h=DMARC-Filter:From:DKIM-Signature:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=iWuragCELbJmYNXQEEEoTNr6KTL7htnRrhd65guvBHc=;
-	b=PV19Q2O7XU7qK1/NJixEtkRWa56zeW/BsgXFxK5fZFMDJk6AwcX5zPnbbkL274acjxAa
-	 cLVFXeemcmhEjIfrMF2G/gQALHtoSB2wbfzpgsaVQHKTv9WySPeBAf3/A8ne5Gr8rQz6Q
-	 HM1ym44xE/hrJHQMbOmbBCuMo/FAAmabsqnbiFW1g/HmXJ188CMmAvOvmH0FjUM5zkVZK
-	 R/rC7Eo+h/quViLUIGvxKGp1zQLiOLbUE341RkNZSa7wVLV2SLYMKcWFA71vWu2tFlBAy
-	 kL5w8xMTySsWAESCbZH5Dbc9ioP25XZsARfx7JV2nuRVELNMUPgin8Fo80mwE9s2uvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031619;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=0p3kwj7SuY7I2xt7TGwwanISVmsnxnC173WJOOdSJu0=;
+	b=iC7rjQkyTyRz7hVbR9BOH3Q40FnNS7PeWWKf959sirtEVLVdVIytMmKMfdCkAGmQp5Qy
+	 BNgrdhCmfR11UGTFnAXsaUKRGuDZxxgfwKhTUBUW8I+eQI+rSHmjc7mLRW0nrRkSanFpv
+	 jqIC7TLBABYRLhgWnpoT2WMRqgrrDBa7jjMK+H/LaLuiHzK/1oEe41k7PAMhdFkP9b4mr
+	 4+6cSQ7AVgYdlULqK6jWCNSkMdhBjTXCkZhDVDZ/I0bAzkDXIYLh90RRHdJzQ5djy373e
+	 QF7i+SbspQPVPE50dYbyJ2VJ9E+61xVZDRJtB5QmLlxd857BJXvsTuJTfQc7hsySkCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fris.de;
-	spf=pass smtp.mailfrom=fris.de;
-	dkim=pass header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=pVpiAPxi;
-	arc=none smtp.remote-ip=116.203.77.234
-Received: from mail.fris.de (mail.fris.de [116.203.77.234])
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=dJ8m1NsO;
+	arc=none smtp.remote-ip=212.227.17.22
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8946E606A31A;
-	Wed, 23 Dec 2026 13:13:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8946E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C907B606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:13:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C907B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=pVpiAPxi
-From: Frieder Schrempf <frieder@fris.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fris.de; s=mail;
-	t=1798031594;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=iWuragCELbJmYNXQEEEoTNr6KTL7htnRrhd65guvBHc=;
-	b=pVpiAPxinrtH5tHxk/wrvDK16ZmquS2pxLXGLtGz0pK+9Ye7OJjy93KY4ED2annXOqMNIR
-	l20z/Rm2Zrac66uC/v2Epq5JltfKGqM7iqASrtzqP7iBVn4fDl9pS0uirES+nfnE4mln91
-	TFYFwAwKrOWdeiQhqlgd7fpUNx573DNOCWUADehaw4/nSfLnllc7Wdo+JJLxt15f8ePZv9
-	XZfYV2CS3ggaWOW/436j+rqxKKXcaIzXUomJvtAj2qFFqiSH2IoGzhFlXFi8EaqW75LDD5
-	poBdRU5vkISZzdHZuHxGpNU035QCkptbSmmnSEawhXBox2ysh2nYOYRifZTjwA==
-Date: Wed, 23 Dec 2026 14:12:58 +0100
-Subject: [PATCH v7] firmware: dmi: Add support for reading the SMBIOS3
- entry point from DT
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=dJ8m1NsO
+DKIM2-Signature:  i=1; m=1; t=1798031616;
+ mf=PGRlbGxlckBnbXguZGU+;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:fDmYwocZj4U7vnMPae0+IubDhJ53
+   lcEJbp3Ii/gN86eevaOqpctgbNeoXrJzCQ+N3VNTo97q37kdipW6Y43szlu4BGjwQP2fYX18pGc
+   ZbkvttuxTB2sSrLCWdN1nXWc8951oFFT7k8lV08WIVLG8Fl0j2uk8pJyXVTfQQlursyj5k12RfN
+   X6wfH27BRCiLgzS1aJI3cg/DBFHU235B8nRNtjgcQCSS+bDfa7j8Ct+1OMbiqw7G3XkiWbal9rO
+   Mt0mrGXxVidmVOd3jTsGYa7T5DYBqaoIeuPpmzUsZCbby0/vJn4iEeY8mPU08mCdwFWwRxynW47
+   1Q9aknhe/+7ceg==;
+Message-Instance:  m=1;
+ h=sha256:
+   A2Vc/LF6qaaGqdXkguaseN0ci1eZHkN18dnZO5STJrg=:
+   0p3kwj7SuY7I2xt7TGwwanISVmsnxnC173WJOOdSJu0=,
+  sha512:
+   hH0QDT/Eafch5gKHO0T8XRkwP+zvJWDx2sap9irUlVXDM036gdLM0ZmSueXYLn3xwg0LxdlP6DQsifXRrhHBfw==:
+   cLwv88lWrAHqvozUWRBbpYIzoqzkKRTA5O8hkZ0RlrFhbduAFJoKJWnpHjXbQHDFbqK+fwLqUi0GGN+Gx1zAkg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1798031580; x=1798636380; i=deller@gmx.de;
+	bh=0p3kwj7SuY7I2xt7TGwwanISVmsnxnC173WJOOdSJu0=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=dJ8m1NsObsTVPma5aM77h7owce9n+y12mCHCZXPgLN4CT7sGEtuqvgasRBbh/hzm
+	 /XsxbjHSLV/7z6j9/tIJZ2qb8Wtim9LvJAcZuaKkV0eABFmIfy/NO58jdMr2pL+cW
+	 PNENt9d7E4tRMX8rsy2YvFgglPvtDfIVmvMz3dxsKD3P+gPPbLBxzkn3YoListBhp
+	 44a2A7YotnD2rnIcTKfNkbdQ5icmknfAAwdMbXYZ+2+ZGmABabWx+sBA7ngUb+db4
+	 ohPJc/H9TFuZEIahIjIqoC7bcORJQkccXDpZN+DqaOFyYlY3Ln1u9+9fkVnEmNVJA
+	 U2sL1agdMXt4lYMtnw==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1N7i8Y-1yS39l2Bms-00wme3; Wed, 23
+ Dec 2026 14:12:59 +0100
+Message-ID: <fda6ec00-b0f4-441d-b41f-1122ccbc403e@gmx.de>
+Date: Wed, 23 Dec 2026 14:12:57 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,203 +81,193 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-dmi-smbios-from-dt-v7-1-6195c162e1cc@kontron.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr2K6dowdpEZX3sOwoO0go2lrOpVoC
- HcXcO/yJe+/PyqhzCTqvBlVpoGFU5zhuN0o17fxRsB+ZoV7NBqxAh8YJFhOAl1OAXwBU2Nb6a4
- +1Cer5uEzU8fvNXptfiwveydXltJi9Cwl5c/6OpjF+3swGNBQOWzRWSLt6fJIseQUdy4F1UzT9
- AUBas5jyAAAAA==
-X-Change-ID: 20261223-dmi-smbios-from-dt-652a31f5459b
-To: Jean Delvare <jdelvare@suse.com>
-Cc: Adriana Nicolae <adriana@arista.com>, Ard Biesheuvel <ardb@kernel.org>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
- Rob Herring <robh@kernel.org>, linux-efi@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Frieder Schrempf <frieder.schrempf@kontron.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6308;
- i=frieder.schrempf@kontron.com; h=from:subject:message-id;
- bh=RLB3RXDo1P3Z7Gc2fhnD6i2nPQRm4VmxcX0MGH1ZKOc=;
- b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVv7xMPcaecZjszLTp5y/Pf2uLAfPtm56sb7Wjas9c/c3
- Gt+5p1NRykLgxgXg6yYIosUv8VrW7NYH/lj1VEwc1iZQIYwcHEKwERC5zMy9L/5fLTmxOxbD//v
- ruI1Wt7Duv/mqe2mX9T57mXM75j19ifDP5vCOap/zGsELXsvWe6WvSG198K9oKff2ryeh6q8O6C
- 5hxsA
-X-Developer-Key: i=frieder.schrempf@kontron.com; a=openpgp;
- fpr=1A0F38EB3D365D4C1FC67B5A69761B25107C8216
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND bpf-next 0/2] bpf, parisc: Add support for
+ BPF_MOVSX in the JITs
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+ Nicholas Dudar <main.kalliope@gmail.com>
+Cc: Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org,
+ linux-parisc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261222-parisc_bpf_jit_movsx_20261112-v1-0-6ac19397562b@gmail.com>
+ <DNROY9S7E74R.3OTQO0H6W9ZWK@gmail.com>
+ <CAJZwKkhAnb-bThtTRV1HjEmS+rmVi3X4tOmtgBCmynJfY_BNMw@mail.gmail.com>
+ <DNRVUU3LBF4H.1MQQWXQUOUR71@gmail.com>
+From: Helge Deller <deller@gmx.de>
+Content-Language: en-US
+Autocrypt: addr=deller@gmx.de; keydata=
+ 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
+In-Reply-To: <DNRVUU3LBF4H.1MQQWXQUOUR71@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:gMfOmcGS6N1BZgRUzWKrjSb8DkDm3aMIRJun7yFWGvxgiiKPxVK
+ MfYwvr6SWC9ZyUqBNjJpbOZ5t+Uqbjam72IsppX7l5YwBWCVkJxeg8LGCI3/pBhtZ7zjRrc
+ Q5Bvt6O4eJAvnda6LAXnatrqXgja/O5meyr6BDqdmVNnUoTC4LO/zgaUo/3uaippBbecbuI
+ vpQg0foteN/Dya438D5nA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:DIOpQIt3Tvc=;kIZLfxFLYAZYAghHZeh2lm02fGT
+ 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
 
-From: Adriana Nicolae <adriana@arista.com>
+On 12/23/26 07:03, Alexei Starovoitov wrote:
+> On Tue, Dec 22, 2026 at 07:40 PM Nicholas Dudar <main.kalliope@gmail.com=
+> wrote:
+>> Done on bpf-next 204d9a62039b. Both patches apply there unchanged.
+>=20
+>> movsx is the only subtest whose result changes, on both kernels.
+>=20
+> Thanks for retesting.
+> I'll wait for Helge's ack.
 
-On non-EFI systems booted with a device tree, the kernel has no way to
-find the SMBIOS tables. The SMBIOS reference specification only defines
-discovery through the EFI configuration table on non-x86 systems.
+For the series:
+Acked-by: Helge Deller <deller@gmx.de>
 
-The "smbios3-entrypoint" property of the /chosen node (dt-schema
-chosen.yaml) carries the physical address of the SMBIOS3 entry point
-structure. U-Boot sets it when it generates SMBIOS tables, so the
-tables are also available to kernels booted without EFI.
-
-When not booted via EFI, read the entry point address from that
-property and parse the tables from there. EFI configuration tables
-keep taking precedence, and the legacy memory scan fallback still runs
-if the property is absent or does not point to a valid entry point.
-Entry point addresses that do not fit into phys_addr_t are rejected.
-
-On arm, arm64 and riscv, DMI support depends on CONFIG_EFI, so the
-kernel must still be built with EFI support, even though it is not
-booted via EFI. On x86, the device tree is unflattened only after the
-DMI scan, so the property is not used there; non-EFI x86 systems keep
-relying on the legacy memory scan defined by the SMBIOS specification.
-
-Signed-off-by: Adriana Nicolae <adriana@arista.com>
-Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.com>
----
-This is a resend of Adriana's series [1], which got reviews from Ard and
-Ilias up to v4 but was never applied. The DT property it relies on has
-since been added to dt-schema (chosen.yaml, "smbios3-entrypoint") [2],
-and U-Boot already sets it when booting without EFI.
-
-I dropped the Reviewed-by tags from v4, because the property parsing
-changed in v6.
-
-Changes in v7:
-  - Reject entry point addresses that do not fit into phys_addr_t, to
-    avoid truncation on 32-bit kernels without 64-bit physical addresses
-    (Sashiko).
-  - Document in the commit message that the property is not used on x86
-    and that arm, arm64 and riscv still need CONFIG_EFI (Sashiko).
-  - Link to v6: https://patch.msgid.link/20261223-dmi-smbios-from-dt-v6-1-3c2a2cbee1de@kontron.com
-
-Changes in v6:
-  - Accept the property as one or two cells, matching its "address"
-    type in the dt-schema binding (U-Boot writes two cells).
-  - Use of_chosen instead of looking up /chosen.
-  - Fix the comment at the call site: the DT is only consulted when not
-    booted via EFI, not when the EFI lookup fails.
-  - Fix kernel-doc and checkpatch warnings.
-  - Change the subject prefix to "firmware: dmi:" and reword the commit
-    message.
-  - Drop the Reviewed-by tags (see above).
-
-Changes in v5:
-  - Removed linux,smbios3-entrypoint.yaml file and the first patch.
-  - Renamed property to "smbios3-entrypoint".
-
-Changes in v4:
-  - Renamed linux,smbios3-table.yaml file, removed mention of ARM/ARM64
-    (Patch 1/2).
-  - Drop the second definition of dmi_scan_from_dt() and fold checking
-    for CONFIG_OF (Patch 2/2).
-  - Drop unnecessary goto on the success case (Patch 2/2).
-  - Replace magic number for entrypoint size with SMBIOS3_ENTRY_POINT_SIZE
-    definition (Patch 2/2).
-
-Changes in v3:
-  - Removed linux,smbios-table property, only keep the SMBIOSv3 property
-    (Patch 1/2).
-  - Search DT for linux,smbios3-table only, removed the code searching
-    for the previous property (Patch 2/2).
-
-Changes in v2:
-  - Add missing Device Tree binding documentation (Patch 1/2).
-  - Split the original patch into a 2-part series (binding + driver).
-  - (No functional changes to the driver code in patch 2/2).
-
-[1] https://lore.kernel.org/all/20251031115917.713105-1-adriana@arista.com/
-[2] https://github.com/devicetree-org/dt-schema/pull/177
----
- drivers/firmware/dmi_scan.c | 52 +++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
-
-diff --git a/drivers/firmware/dmi_scan.c b/drivers/firmware/dmi_scan.c
-index a3f7dabd49554..4597dab574903 100644
---- a/drivers/firmware/dmi_scan.c
-+++ b/drivers/firmware/dmi_scan.c
-@@ -11,6 +11,7 @@
- #include <linux/efi.h>
- #include <linux/memblock.h>
- #include <linux/random.h>
-+#include <linux/of.h>
- #include <asm/dmi.h>
- #include <linux/unaligned.h>
- 
-@@ -18,6 +19,8 @@
- #define SMBIOS_ENTRY_POINT_SCAN_START 0xF0000
- #endif
- 
-+#define SMBIOS3_ENTRY_POINT_SIZE 32
-+
- struct kobject *dmi_kobj;
- EXPORT_SYMBOL_GPL(dmi_kobj);
- 
-@@ -674,6 +677,48 @@ static int __init dmi_smbios3_present(const u8 *buf)
- 	return 1;
- }
- 
-+/**
-+ * dmi_scan_from_dt - Find the SMBIOS3 entry point via the device tree
-+ *
-+ * Non-EFI bootloaders can pass the physical address of the SMBIOS3 entry
-+ * point structure in the "smbios3-entrypoint" property of the /chosen node.
-+ * The property is encoded as one or two cells.
-+ *
-+ * Return: true if a valid SMBIOS3 entry point was found, false otherwise.
-+ */
-+static bool __init dmi_scan_from_dt(void)
-+{
-+	char buf[SMBIOS3_ENTRY_POINT_SIZE];
-+	const void *prop;
-+	void __iomem *p;
-+	u64 addr;
-+	int len;
-+
-+	if (!IS_ENABLED(CONFIG_OF) || !of_chosen)
-+		return false;
-+
-+	prop = of_get_property(of_chosen, "smbios3-entrypoint", &len);
-+	if (!prop || (len != sizeof(u32) && len != sizeof(u64)))
-+		return false;
-+
-+	if (len == sizeof(u64))
-+		addr = get_unaligned_be64(prop);
-+	else
-+		addr = get_unaligned_be32(prop);
-+
-+	if (addr > PHYS_ADDR_MAX - SMBIOS3_ENTRY_POINT_SIZE)
-+		return false;
-+
-+	p = dmi_early_remap(addr, SMBIOS3_ENTRY_POINT_SIZE);
-+	if (!p)
-+		return false;
-+
-+	memcpy_fromio(buf, p, sizeof(buf));
-+	dmi_early_unmap(p, SMBIOS3_ENTRY_POINT_SIZE);
-+
-+	return !dmi_smbios3_present(buf);
-+}
-+
- static void __init dmi_scan_machine(void)
- {
- 	char __iomem *p, *q;
-@@ -722,6 +767,13 @@ static void __init dmi_scan_machine(void)
- 			dmi_available = 1;
- 			return;
- 		}
-+	} else if (dmi_scan_from_dt()) {
-+		/*
-+		 * Not booted via EFI: the bootloader may have passed the
-+		 * SMBIOS3 entry point in the device tree.
-+		 */
-+		dmi_available = 1;
-+		return;
- 	} else if (IS_ENABLED(CONFIG_DMI_SCAN_MACHINE_NON_EFI_FALLBACK)) {
- 		p = dmi_early_remap(SMBIOS_ENTRY_POINT_SCAN_START, 0x10000);
- 		if (p == NULL)
-
----
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
-change-id: 20261223-dmi-smbios-from-dt-652a31f5459b
-
-Best regards,
---  
-Frieder Schrempf <frieder.schrempf@kontron.com>
-
+Thank you Alexei and Nicholas!
+Helge
