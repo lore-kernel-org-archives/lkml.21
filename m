@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798032413;
-	b=Odh6T1m4HsB2/y2Fl2Q0JT2VC6GUUux9q8Lm4i/KC02l2LbgvjmJ8bDYFLhUuj/KAG8g
-	 M8Do6Q2DMIeYaUr3If4uGQvSCDzwcUO1YK+vKkvGZE0YGOSTIzRTA0GNRhDpOUPjRWYrw
-	 oBJfwoxJHk1VSddUBBq+rS3etkemYilWV/rPOKDGhaq1CZvDmaenxgrrknd73fj+ZDFkb
-	 jdCo9CXWg62lUUHoOdI6/PSc2kroQUYCezfbJtwULYX9zoWmR25J6tI15khODKM1JjJ69
-	 dV2XXdz6LTxX0nxZd05+zTeajsiee6F9Db1iGx/QWf6iREBe167MompBw2MzUrH6/PA==
+	t=1798032409;
+	b=GPHPx74siW21enbzVEivthmRBgqclpFigmpxmw8oG0H06h9Rmb3UoJoQbCxwo0kvWr6t
+	 R2dn7+0dK+ZWKVhxLERaVIyAyRCTFOO2kSQiHXPpwAiWCKpoN2nX+D6dG3SRHHLYX1KVk
+	 ZBiWNx6fKU0VcJQMCB9dcIDHGmBUVH55DTY81O5NP/pNyVZry1hAdMXQ4jbp/yHE37qfF
+	 PLKn8McwDkwT77Jzv0pmE3dvHi3KNnzxASfgYgZMJ2py/c5v9xk/3JIcXdluVQIYkslCy
+	 qw6A+dbuhqkJfKWYUCO8AATkH24wAgDXwkjqGI+dRZxl8j19d3u69GjzjiQfA6ICjYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798032413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798032409;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=da00MkiCZbRNA0uTypoPgI/r0xa6+3wQ0hx4m1IPJE4=;
-	b=FYyDEJY0n4X+f/mpzikWYlAB6BHyQqE/vUCOfYZEgnFxC9fvgbZfknZTOqHe8Vzvp8Un
-	 gXVjoIS+CjSDfW7Jmw5K19SHZ3/vFRYGS8KeCsppV+z8TgGBT4RWpeiCc/IVfERLqNEwc
-	 RpchL8raPtC0be64W6GLfshs7D7fRmUzSdKPqb+epWsDic9hrgAL7uQXwQGBmDQuu2bwH
-	 wiHiXYOzkHX/9vuUOuUbl8ilR2FYqGluKth9aO6Fym2cYfKNJu14dSLXhGZfVPqPf65jo
-	 3DhNFlkjlZpDn8Z1NHmOofTQ+5uP1oE+ZffBHTq+Ix9QKDoUZ88qdxE3xiL2MbtsDSA==
+	bh=SMdXKCX4ysTsSF77J6Ne242j9xpksAwLcRPe8qZLbko=;
+	b=vmHYW37XksheoDj/m7ifd6K8IutEEokx97UZlbZ+9tOmQ12CcqUNWyh9qNhbx/BuA/jP
+	 kfkCsvg6UF7Di9Qngn/aGo0a0mHi8QYOLqMExiWy7QPevjU3ntrIKdLDvqtq1arUnAVGT
+	 4HKxMjvZ9YqBzV6GaFwx6O/qCgxS7xhstpxPI9BQuRXXtvy2IBaP1PqynXynRjOCZqPrV
+	 vfGNdC37pdrxin2sCx1EJE0LsZs3z5HFB9MkVYSWL3W0bvEOOy00KeopDmKu3AxlFjAFr
+	 ueYwjwzYgwLnWmkGnrFHckVLP75KfAdo0pW2p1arcqAJnvalDbKyyl7x/jdjw7oGfeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=q2X5dTRH;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cjAOF25I;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86C3560A5BD1
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:26:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86C3560A5BD1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F10FE60A3812
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:26:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F10FE60A3812
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=q2X5dTRH
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c559930c761so237735566b.2
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 05:26:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cjAOF25I
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5235be7be9so235228466b.2
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 05:26:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798032412; x=1798637212; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1798032407; x=1798637207; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=da00MkiCZbRNA0uTypoPgI/r0xa6+3wQ0hx4m1IPJE4=;
-        b=q2X5dTRHcd1w7ThO23GKJGSMssl1e8i3iJNX0DEdtHRvasIkrns/C5kINJecNI3pQI
-         A5Rarw7XFBQMH9HGacGNpnV5TjoVvSNYxDFhCVR+N676znd7gr4fue3jQV2lnwlyhLPp
-         eYefv2XHn5D30GPhsIbY/JoOogxDJ64NpYHrfFizl4mH+VdEeHy1XaNazv0oKTVIhzez
-         x0bAFIaB3R3Vndl+W5Wg4UP+SL3wL5sz9EC/7uUu7BkIRe4uUai2s5P+DvpHg/lfenVU
-         8twSPaM46q3IVNrIQCIE11TjAZe6C6Vo3JfM1lP5amwWzaPI332BaafBz4nqeD7LYz7o
-         uO+w==
+        bh=SMdXKCX4ysTsSF77J6Ne242j9xpksAwLcRPe8qZLbko=;
+        b=cjAOF25I2lx17HV8ks9nA18R4FTHlHTXjzbNahP+7C8uoomtrP5HWBbZJbwIfKGxnu
+         BixKsgm8YMhItcDWja51TC2UEdt0UPF21R/TIWvaIgiATd3ztq/TXzjUjK263k7Iqvms
+         5zdnzP0FL1uHW6UU17z7+uTmVh8SRDuLAlQPecDb1dikebaOY6Dv4D/sAKZZ5gOwfmTK
+         WzYBoU/GVS69tGrq0bBHCSreTGYfOPCr57Uy/+EGt+NWFLzi2SEgBI/MOUyI8PHS6wOw
+         Mk4f59/GdGPJTvJlRcfNANjRIR2Z7oChfztIWq4OhP4lduo2L14EZXzkDLArClgSwFGZ
+         3CIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798032412; x=1798637212;
+        d=1e100.net; s=20260707; t=1798032407; x=1798637207;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=da00MkiCZbRNA0uTypoPgI/r0xa6+3wQ0hx4m1IPJE4=;
-        b=pRVpf0Ma8VTjg/Sco37XJtn/fHDprQY7y99sRi1dbG2mr3sAgbDkjt5relVhixOZ4e
-         S5vC+JfxchK9sHk2jua1r9gZvEDdjPkMILTwEuSXVtCmo8CEwPeZGktNEOwFYugbdERC
-         aTHLv3CFy31X7vNs5sk0lt+z0UFGbrXe8LuoaLchDsAWCLVR+ecum5wgrHujmqD2RBxS
-         c126+WzdhPQqU7R0GRtUyp6sNRsIXXhxxllqTCW1hazbGW4jPDpu6FatnujrUnYST4DR
-         tzpCRazcEkdbzCYBOD/0m7dQwrfOVtkg5BhTf70SZ0/auDj/j+iYcqhGC10Srxo+dErl
-         MDTg==
-X-Forwarded-Encrypted: i=1; AL+hErFESaBp0qSxZd4Uu+L25Llv4jfzK6u0cewCuSJYcgwXjgrR7SHg9AhlKrWUKOlAh1gHvWBXI2iqhhXtCN8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4YZ8gb3pk7bbxUkn/0DUjypMWjFUr6A2KLmf3Ai0cXz747mHe
-	9YAYt5yVMm3blq/n1aOnsmAw6CWATpM2yrwycF3taZeQwql2PcI00DZ2eqDU4pN4og==
-X-Gm-Gg: AZFdTZfSdxAaL6o4xFCFyzmhzOffAvLpBMWh27UK7fFtbSHjsgnRcLU5dL1Km/shbNa
-	X7UsT3Oo7M+RumYS4XLr8W4nNff5+rGu0IkuCYOsQspjYIfvU2ds8rdFY9G0N1CfIjlxS+2ubM3
-	TvdLOUBEZcIDUiI/efUBpx05kRkyW6LV97GgMqVImur69nhV4LzswPlUF6g2vhQIaHM1RCeCWKs
-	UOfjJs1ucGK+x8iXNUbJLqWy7cr8mv4gEujHDsHj2JS+rrKwbP9uYauSxSRIeIyAmYNtDLU/E3k
-	KQbEIDvbEutN7ElckaD9EZFGgRoa4b5M+JQOrZ5p+UGQ0RGD7ao8xBq6f8D9sK9qb7PrdYTuNdL
-	0NRtPcGCJCCz5gFbw4cYmM2SRlMDllxbMQfeVnnc8NiZkZXXRMhYmz4tPe2wGwqkqps3g1MS7Va
-	FA2js0EQaK4fdO5g0wzm9jqX+z86hfMHbvQs2qWxRvh7WggEOlC0ND5LDyiqDjXfLGaaBPd118x
-	9aemkqIJqxaJI0PxlJq6zoWgElSNHpKcaewo8cYPPuH8dTlO3LOK2+XO3rJec49tO/Y9yTYhBuG
-	4z6fNnipHtcJ8sqVgSMh4yxElPdLPZhlkmWov0M4N4X/yhZ4W3WvVTpsjvSwXs7nLSm6atGDjvg
-	QQUkvbdaIkvDSVl0M/yOq4qzuZtcWKocAFo6q1vnK//+gyn613W9h1rdRvVmoOpp2s9SQx/ilRY
-	VI9Fs9wnNQZIfyFy5nHET6EbrJrAXoxmO2lK3EVoOmSInmXEvrBur3VVCAsuVZaDe1IquVp25en
-	keHXm0oMZ379WHGqe6FbtLKvjb1zFPaiYWkJ6YcPCwAFcEsTh6T6dKyzk5kvx+Vo6cVagrvpU5l
-	JwgddO23MizYVJbx7USOG9AX9yrwS+mM4j479DYJHS4nzLU6Y3Lfpwo=
-X-Received: by 2002:a17:907:3e1e:b0:c59:90be:18a4 with SMTP id a640c23a62f3a-c59ea5fbdf1mr393572466b.7.1798032411858;
-        Wed, 23 Dec 2026 05:26:51 -0800 (PST)
+        bh=SMdXKCX4ysTsSF77J6Ne242j9xpksAwLcRPe8qZLbko=;
+        b=rafQiEcW/LT7HI1xTYGGpwFL5jyWn3wzIGuSf4QgV5aiJPGyJu1zBoPocB3RmtTYAK
+         G1wpUe5sQS9l0PlRyPuBuZPsp8eCm7bVCRKdw7uOlmYVG+QLZuYqvQfe7FUNDWMf3NB0
+         UaFuT017ooTG/DTvK97aBOvUVePwura6Mt6eB1fILRm6P7GY2JtUvVjTlgh3OLTPvftn
+         Ztj9P0DRl5wD6fZqZNer6Xu1vrQ6agDmSFmnkwEe6Yklqge+kApiEEUZWwhLSrxu2ZP1
+         nWE2/VHYFCWZTSorrOrFw14a9N5owjjx6BERS6ag3sWzEaTyqFOrXbvXPqOZzuUT2gvq
+         uloA==
+X-Forwarded-Encrypted: i=1; AL+hErGylmaExlk7UUyTqmnwrTIwFCA4tr4Kmg+UbMIoEWvHUeUZRp9PzWh0RqMhLk+qDGZDs1F39oz0FqoaFkA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEqC+8bsIXfL+upPjNe8KVA+ON5mLxWpUCuSYx9PMjbs+2idMD
+	z2TnLVuvzIbUgNRwz2rytSSmZFle2liUxEV5fxYayd0w7aZy+ugqhbP76Yf35x3Ncg==
+X-Gm-Gg: AZFdTZcvhuBmAOjpr2GaCqYnrUVS8jxRdyAHA9wTvrpgWvcatTgNU0uGh8ye1Bq0XDT
+	JPTIuxvqwhAQvYVOxJXa48ALTyRvyvkCqfudDjp0cAMFB3pak4ccv5VLF8QEvX0rhffhLTQw6nJ
+	NzGtC5tnnyPOnUBDf/Q+An2Nt7/WDBr4heRFOifN1dDVuE6qFjUx7I6EFZTJkP6+aoDT0vilqsZ
+	+2hQzXkoidWGJS6FqUqJXtLtEojnwd3g735hesWHg43sLdEqiPWT5sgAUV1BML3lAOzcoePOU29
+	aPJW1NkQEeAcgaPU92rU+DL033UsGVTVIYzR8cIWYJL828WWxwKtSl8KYS0z2bXeLGFpnAvdy++
+	vgdJVkdgSkCkoqu/sJBmfJvdu0ONa5kIQPMXOktRjNtJrh4puGJ7UTpDcXPj581knS/lK3MczDZ
+	7GCZFz/52HHA/KqJAXGVG0qw1NHB9rXY/xK8pD68SYbnDdxfiCvgehp5DdS3dLQUdDud1vfN9vy
+	Oivx3CX7xceU8JLlrhkTO1J9cI8HsZCmK8P+UYSXUThyLo1oSOwk0Dqv4dPcABjitcmKphDBym/
+	zfyuFfozlWAf+/QuNnwm6nHzDohzluNebSDty43W9zwbEVqv/x2PjpUYp2y+qtkpt7rFYcRxXm6
+	4yOpvbK5Y0wBe2hyCRsYStIbPi0jSA8h5lXu0rm2gwS7X7FG7yXNOrtkV76vzkG73nruPyXamxh
+	bi55pCEi9dQqD6cGmqljX7cHpfM8jVpfWQplzZe5pfoExyznlwt+xVhL5TD4cJy2mMj4pSMQWZN
+	tkid9bvAh44ZKfx7UTzQJKwuKIwJw3jJE3uUC2DVapGsHDXSQrLu2xJbonmidGVavZ+ZTnPUarP
+	XX25g2Lxo759UIcV77eePNCVUzQvldIDz/LLk+tb3u8nbxguMt29nW4=
+X-Received: by 2002:a17:907:9614:b0:c54:e209:58bd with SMTP id a640c23a62f3a-c59ea963c94mr427069766b.48.1798032407433;
+        Wed, 23 Dec 2026 05:26:47 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c9b6asm334668266b.24.2026.12.23.05.26.50
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c9b6asm334668266b.24.2026.12.23.05.26.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:26:50 -0800 (PST)
+        Wed, 23 Dec 2026 05:26:46 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -113,9 +113,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Aishwarya R <aishwarya.r@oss.qualcomm.com>,
 	Reshma Immaculate Rajkumar <reshma.rajkumar@oss.qualcomm.com>,
 	Giuseppe Piscitelli <ooonea@gmail.com>
-Subject: [PATCH ath-next v2 12/14] wifi: ath12k: encapsulate a TX frame once when a TCL ring is full
-Date: Wed, 23 Dec 2026 14:26:31 +0100
-Message-ID: <85f03f0cf33f9c1c35debdaf29f64a44ec4aed9d.1798032364.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next v2 09/14] wifi: ath11k: keep a peer the host has not deleted on a peer unmap
+Date: Wed, 23 Dec 2026 14:26:28 +0100
+Message-ID: <d457e579e4695e19f45e8be19e186a26493e087b.1798032364.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798032364.git.julius@bairaktaris.de>
 References: <cover.1798032364.git.julius@bairaktaris.de>
@@ -130,119 +130,120 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a TCL ring is full, ath12k_wifi7_dp_tx() starts over for the next
-ring and encapsulates the same frame a second time: a protected frame in
-raw mode grows by a second MIC, and a native Wi-Fi QoS frame, whose QoS
-control field the first pass removed, is taken for a non-QoS frame and
-loses its TID. The first pass is also counted in tx_dropped, although
-the frame is sent. Only the EAPOL encapsulation is guarded against a
-second pass.
+ath11k_peer_unmap_event() frees whatever peer the firmware names in an
+HTT PEER_UNMAP message, whether the host asked for its deletion or not.
+A peer the host still uses is then freed while the peer id and address
+hash tables return it, and while its RX reorder queues and fragment
+timers are set up.
 
-Nothing of the setup depends on the ring. Do it once, keep the TX
-descriptor and the DMA mappings, and repeat only the ring selection. The
-guard of the EAPOL encapsulation is then not needed.
+The hash tables do not tell which peers the host still uses: when a
+station moves to the other band, ath11k_peer_create() takes the old peer
+out of them, and it stays in use until the host deletes it later.
+Mark a peer as in use from its creation by the host until
+__ath11k_peer_delete() asks the firmware to delete it, and let an unmap
+event free only a peer that is not in use. A peer the firmware created
+on its own is never marked and is freed as before.
 
-Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
+No firmware is known to unmap a peer the host has not deleted.
+
+Fixes: 7b0c70d92a43 ("ath11k: Add peer rhash table support")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c | 43 ++++++-------------
- 1 file changed, 14 insertions(+), 29 deletions(-)
+ drivers/net/wireless/ath/ath11k/peer.c | 27 ++++++++++++++------------
+ drivers/net/wireless/ath/ath11k/peer.h |  5 +++++
+ 2 files changed, 20 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c b/drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c
-index 1d0ea8870adeb..12c8aea075b66 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c
-@@ -128,13 +128,11 @@ int ath12k_wifi7_dp_tx(struct ath12k_pdev_dp *dp_pdev, struct ath12k_link_vif *a
- 	u8 hal_ring_id;
- 	int ret;
- 	u8 ring_selector, ring_map = 0;
--	bool tcl_ring_retry;
- 	bool msdu_ext_desc = false;
- 	bool add_htt_metadata = false;
- 	u32 iova_mask = dp->hw_params->iova_mask;
- 	bool is_diff_encap = false;
- 	bool is_null_frame = false;
--	bool eapol_encap_done = false;
+diff --git a/drivers/net/wireless/ath/ath11k/peer.c b/drivers/net/wireless/ath/ath11k/peer.c
+index b30a90698544d..22bdb5c428898 100644
+--- a/drivers/net/wireless/ath/ath11k/peer.c
++++ b/drivers/net/wireless/ath/ath11k/peer.c
+@@ -8,15 +8,15 @@
+ #include "peer.h"
+ #include "debug.h"
  
- 	if (test_bit(ATH12K_FLAG_CRASH_FLUSH, &ab->dev_flags))
- 		return -ESHUTDOWN;
-@@ -157,15 +155,6 @@ int ath12k_wifi7_dp_tx(struct ath12k_pdev_dp *dp_pdev, struct ath12k_link_vif *a
+-static struct ath11k_peer *ath11k_peer_find_list_by_id(struct ath11k_base *ab,
+-						       int peer_id)
++static struct ath11k_peer *ath11k_peer_find_unused_by_id(struct ath11k_base *ab,
++							 int peer_id)
+ {
+ 	struct ath11k_peer *peer;
+ 
+ 	lockdep_assert_held(&ab->base_lock);
+ 
+ 	list_for_each_entry(peer, &ab->peers, list) {
+-		if (peer->peer_id != peer_id)
++		if (peer->peer_id != peer_id || peer->in_use)
+ 			continue;
+ 
+ 		return peer;
+@@ -99,9 +99,9 @@ void ath11k_peer_unmap_event(struct ath11k_base *ab, u16 peer_id)
+ 
+ 	spin_lock_bh(&ab->base_lock);
+ 
+-	peer = ath11k_peer_find_list_by_id(ab, peer_id);
++	peer = ath11k_peer_find_unused_by_id(ab, peer_id);
+ 	if (!peer) {
+-		ath11k_warn(ab, "peer-unmap-event: unknown peer id %d\n",
++		ath11k_warn(ab, "peer-unmap-event: unknown or in use peer id %d\n",
+ 			    peer_id);
+ 		goto exit;
+ 	}
+@@ -307,15 +307,15 @@ static int __ath11k_peer_delete(struct ath11k *ar, u32 vdev_id, const u8 *addr)
+ 	 * have 2 peer with the same addr assigned to different
+ 	 * vdev_id. Make sure we are deleting the correct peer.
  	 */
- 	ring_selector = dp->hw_params->hw_ops->get_ring_selector(skb);
+-	if (peer && peer->vdev_id == vdev_id)
++	if (peer && peer->vdev_id == vdev_id) {
+ 		ath11k_peer_rhash_delete(ab, peer);
+-
+-	/* Fallback to peer list search if the correct peer can't be found.
+-	 * Skip the deletion of the peer from the rhash since it has already
+-	 * been deleted in peer add.
+-	 */
+-	if (!peer)
++	} else {
++		/* Fallback to peer list search if the correct peer can't be
++		 * found. Skip the deletion of the peer from the rhash since
++		 * it has already been deleted in peer add.
++		 */
+ 		peer = ath11k_peer_find(ab, vdev_id, addr);
++	}
  
--tcl_ring_sel:
--	tcl_ring_retry = false;
--	ti.ring_id = ring_selector % dp->hw_params->max_tx_ring;
--
--	ring_map |= BIT(ti.ring_id);
--	ti.rbm_id = hal->tcl_to_wbm_rbm_map[ti.ring_id].rbm_id;
--
--	tx_ring = &dp->tx_ring[ti.ring_id];
--
- 	tx_desc = ath12k_dp_tx_assign_buffer(dp, pool_id);
- 	if (!tx_desc) {
- 		dp->device_stats.tx_err.txbuf_na[pool_id]++;
-@@ -263,20 +252,11 @@ int ath12k_wifi7_dp_tx(struct ath12k_pdev_dp *dp_pdev, struct ath12k_link_vif *a
- 
- 			if (skb->protocol == cpu_to_be16(ETH_P_PAE) &&
- 			    (skb_cb->flags & ATH12K_SKB_CIPHER_SET)) {
--				if (!eapol_encap_done) {
--					ret = ath12k_wifi7_dp_tx_encap_eapol(skb, &ti,
--									     skb_cb);
--					if (ret)
--						goto fail_remove_tx_buf;
--					hdr = (void *)skb->data;
--					eapol_encap_done = true;
--				} else {
--					ti.flags0 |= u32_encode_bits(1,
--							HAL_TCL_DATA_CMD_INFO2_TO_FW);
--					ti.encap_type = HAL_TCL_ENCAP_TYPE_RAW;
--					ti.encrypt_type =
--						ath12k_dp_tx_get_encrypt_type(skb_cb->cipher);
--				}
-+				ret = ath12k_wifi7_dp_tx_encap_eapol(skb, &ti,
-+								     skb_cb);
-+				if (ret)
-+					goto fail_remove_tx_buf;
-+				hdr = (void *)skb->data;
- 			}
- 			/* Firmware expects msdu ext descriptor for nwifi/raw packets
- 			 * received in ETH mode. Without this, observed tx fail for
-@@ -398,6 +378,14 @@ int ath12k_wifi7_dp_tx(struct ath12k_pdev_dp *dp_pdev, struct ath12k_link_vif *a
- 		tx_desc->skb_ext_desc = skb_ext_desc;
+ 	if (!peer) {
+ 		spin_unlock_bh(&ab->base_lock);
+@@ -327,6 +327,8 @@ static int __ath11k_peer_delete(struct ath11k *ar, u32 vdev_id, const u8 *addr)
+ 		return -EINVAL;
  	}
  
-+tcl_ring_sel:
-+	ti.ring_id = ring_selector % dp->hw_params->max_tx_ring;
++	peer->in_use = false;
 +
-+	ring_map |= BIT(ti.ring_id);
-+	ti.rbm_id = hal->tcl_to_wbm_rbm_map[ti.ring_id].rbm_id;
+ 	spin_unlock_bh(&ab->base_lock);
+ 	mutex_unlock(&ab->tbl_mtx_lock);
+ 
+@@ -434,6 +436,7 @@ int ath11k_peer_create(struct ath11k *ar, struct ath11k_vif *arvif,
+ 		goto cleanup;
+ 	}
+ 
++	peer->in_use = true;
+ 	peer->pdev_idx = ar->pdev_idx;
+ 	peer->sta = sta;
+ 
+diff --git a/drivers/net/wireless/ath/ath11k/peer.h b/drivers/net/wireless/ath/ath11k/peer.h
+index 20c68ef523017..be2c703efb129 100644
+--- a/drivers/net/wireless/ath/ath11k/peer.h
++++ b/drivers/net/wireless/ath/ath11k/peer.h
+@@ -35,6 +35,11 @@ struct ath11k_peer {
+ 	u16 sec_type_grp;
+ 	bool is_authorized;
+ 	bool dp_setup_done;
 +
-+	tx_ring = &dp->tx_ring[ti.ring_id];
-+
- 	hal_ring_id = tx_ring->tcl_data_ring.ring_id;
- 	tcl_ring = &hal->srng_list[hal_ring_id];
++	/* The host created this peer and has not started to delete it.
++	 * Protected by ab->base_lock.
++	 */
++	bool in_use;
+ };
  
-@@ -422,8 +410,8 @@ int ath12k_wifi7_dp_tx(struct ath12k_pdev_dp *dp_pdev, struct ath12k_link_vif *a
- 		 */
- 		if (ring_map != (BIT(dp->hw_params->max_tx_ring) - 1) &&
- 		    dp->hw_params->tcl_ring_retry) {
--			tcl_ring_retry = true;
- 			ring_selector++;
-+			goto tcl_ring_sel;
- 		}
- 
- 		goto fail_unmap_dma_ext;
-@@ -475,9 +463,6 @@ int ath12k_wifi7_dp_tx(struct ath12k_pdev_dp *dp_pdev, struct ath12k_link_vif *a
- 	arvif->link_stats.tx_dropped++;
- 	spin_unlock_bh(&arvif->link_stats_lock);
- 
--	if (tcl_ring_retry)
--		goto tcl_ring_sel;
--
- 	return ret;
- }
- 
+ void ath11k_peer_unmap_event(struct ath11k_base *ab, u16 peer_id);
 -- 
 2.53.0
 
