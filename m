@@ -1,87 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798052279;
-	b=AF97nLzeZH3mwSyDtaOoexKdLxKg/iVU/XmfJgidXpVuxXItQbdoYOKvTc88VMuktcNt
-	 LsuL+/b0tN9T/lSAuDzvl7FQ+jcdz+uF7wL3HAAq4c2qGPs/6vLDAYeWZ6Xbmmc9xlrX4
-	 GV90/bP/rW1PojD/vjYvELKogJG1PZTo1JSuRS4gWkhq7N8Jt8GOellbD/nmqsWqXaRU1
-	 Z57n3DfVLaIpUNG7+9XbnK/1MU6mUFWfKbYWPmPYzISRWLVGA2rla+3rpB6z1hTelqMXv
-	 qmD2SS1rgcyMYtwlye7zd07iNxegwwZbT5+QMto/S4lYzjnOCChpKe51E7SjvlGrxkg==
+	t=1798052359;
+	b=SxJ79V6lnIx/9Qfh1hz536ab1wv2UmdaQNiPp0vlGw0HHfro3qbHhO4BOrWThYfIfCHA
+	 Kwrzi8iNUHTgJKJF0ThkUN+M6pHJCoFe5iwlvl4i+5fQgcn5K4PHriwnxE+6owXRJQ+Ka
+	 GAKgDHMzQ/FvlUovsUMiunUJYQQ8FWW7kduwNnn6UGOcg6xsqI4YHpWlP9bJ/Q5xpRI+k
+	 Uh00TJv7EQS9ykTUUQY9mgkN8/oBK2jZvOqLqKvIIN2mTr+jyry1loIPn/hzZgIWTvChx
+	 aCk7N5HS32uJIyMjO45l3X1eL7zLvAEEQIgyVAx9nfgh837PkoTs69la/wFxnGzclwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798052279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798052359;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type;
-	bh=EPD1ZLMaosWxE98C/b3I3b9gAGzsqZbQOu5M59T0Hfs=;
-	b=xnGOQz0uQD+44Yj/M8JmwqJvfq2lCZHPioErc1BCA+s3/WmI5Bxjq7XkW2BOGCLgB+Wq
-	 +DOW3pB4pQJJni/8JptDyaeYWFuC3Xga3TeJESxRg9Jzsphq9I75TYUMNqEbtnLJ0QYwi
-	 a/4yHbna+oHEFU70i//SGetNbRHlnU3ACa0moxOBr2kJoixHjpOqXmP7cB+9BYPnT4pPX
-	 v6t22oZgXM0dsbQYzu04kXiL0ci+J3MejUqgjtomFx5jY/quV5Th/ewezWo8VaGEy+Eb9
-	 G/wkTpL3v7/ZHrl/3+AayU3iPsirxlsdbe0+VHUlid7Oq1Vh3+DNg/WXlSyeAjyAuhQ==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=LX22DLuEBEK8e/FFnrTdCwmIqTRwuaQreIPuqYcOUdY=;
+	b=qMdiYyI4WdrNdoDRxdwMGlrT9oG+6tR1ILUQ2OLR/nuOcoLfrKHl1SfoFVMXMdldWmnQ
+	 Q1RFPt09hCAZqYWLXVArRJRX0BMc8FsWckKKTjnvi/DXZPIujQJ2ErC4+B7CJTziaOSCr
+	 jMElAqQrNI5irJINQ0f7QPnFIw6lo3ENRhjAeD40627/hGX/fwP0RCSIArHNtJ6A+07ww
+	 +vFRgA4yzn0jTmFpVdKiE8L5YtNm3IfE/5J9sjjxM4qeinELsb3NPHZqRU0dE+u5Spv7h
+	 aBprEwSLR2GmgXW8OO5Wmddvszo8PabeiO6QKsjWccODOo2p6BABNxU9FgZILxI7bAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Or4HDQ7Y;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	dmarc=pass header.from=purestorage.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=YsPxVnPn;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CD82606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 18:57:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CD82606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5734606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 18:59:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5734606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Or4HDQ7Y
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c598f0c533fso311246666b.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:57:59 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=YsPxVnPn
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38acbc73b74so2315106eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:59:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798052278; x=1798657078; darn=vger.kernel.org;
-        h=content-type:in-reply-to:autocrypt:from:content-language:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=EPD1ZLMaosWxE98C/b3I3b9gAGzsqZbQOu5M59T0Hfs=;
-        b=Or4HDQ7Y0JIdXsn0G1dyFjSt7NWecjJzCYLf1gn3SQQe/CcswFDEtVxpccCwDKdjiI
-         zFyGXw0F7Y04HR7QfwCxP7GYPFm4LluvlP+PVyr8HAmFmPr4wtvrJK4c9WBEKuP89sP6
-         2xHQxT8W80gaKrMnb0vo2B5qYtAyJMR38IBeSzsxCqFbuiM8/Vl6q7MXQR7oRjaKpIP7
-         Dsv7C1SRS+7uwSpebJjZMTT6b54MS7OqlcHM8JwpqaAKLmvkZTu+F+++8y3/lOSnU15y
-         L8QHcyvpWi1yyJk2jiBceMHlk9PxBhecmxyKKJMzMoSP/Wv2B7Hp05yV8GEl6uFrICpP
-         t9mA==
+        d=purestorage.com; s=google2022; t=1798052358; x=1798657158; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LX22DLuEBEK8e/FFnrTdCwmIqTRwuaQreIPuqYcOUdY=;
+        b=YsPxVnPnr/gHd1a2orcsJgdIuSt2k909eDH2wYK8JvYiIKrjRn3g2cZGynoEJ3bkiV
+         0/eTjcxMGgeRe48s8M9RNqAwMfdvSD+L8VpAi0JUKeJKvG1EIwwyvlJ7tZ1EM74oPf38
+         WmM7VTknRL6YfgzbsVUhuvXupyebeWB2NnQBxgVVW1CNX7Q0LawoisXfz9vbmZHLrsDS
+         n6LYeOYad899P6rDgWPJMUEtjuHitQwL086jpCL55Bp/WuDOO2haYLdqyZMQzIs7oisA
+         axfM3kCnu1h7WdwDS+6b5qrBDUTX/HmoSxcKvxe0o4yBKoPMn+u1dZFM37qSiqU01kXw
+         ro/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798052278; x=1798657078;
-        h=content-type:in-reply-to:autocrypt:from:content-language:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1798052358; x=1798657158;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EPD1ZLMaosWxE98C/b3I3b9gAGzsqZbQOu5M59T0Hfs=;
-        b=mA9b6LVxwKLzuzjXMU8DSzwAY+HHDX194VCfb3JxyptP88fkGAWWHx+9yNWs/5mNFB
-         +J/okerwJgLKVgIW00O89JqphG8FHA1PhUw0Usbt8CM/vygtWpW/zhBnaD4lS7OuLSdP
-         NqcPLE/CLfN5t4mDAwN+Dna/KhfEyefSMKmEMj+hVji7/CgFXk6wCSS+st65cIwB8F9E
-         psHd5kmaNSyhqjqAfIJjCMjlzu16tVRvd0b6eKqlrkqRFv9GOZ5mgB3mWzKBlO19vISp
-         0OMJCOOVJ4Zkd9mwiMO9ql0JOCQiIV+1g6XZ/TpYws1GbgSTivvSMjYP06jLl2U6gByC
-         iuLg==
-X-Forwarded-Encrypted: i=1; AL+hErE537LzG4XtnuBoNAYFbOZCl/P2QqazIC2LsVxkm1gANvNFXRCo9sAs3gjzKgk3PDe1uq161lXvkHpKTI0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJOEGi+6F6hhaHdlaARJEPM7XqZIWcs7Jle6zXjTdKLzUz7eL6
-	c0AAKNX+BQjR8mMUksEQ9hfy9pJFBWdjWPUxtjI7bloMi13CP1t+xoe+j9ZrWJK8Ujc=
-X-Gm-Gg: AZFdTZckPzi8uUGksMMLzW+Jh9EjdWO35Jn2iFHXKIB9GLKbcWn69IDPP0xitISstY0
-	qYfrOIduAq1tmPZNZnWG+GJKKebjhSaET5vTprmotKsH+z0C7OvmMx0GPikcniQV0p/XPsg8Sk4
-	KzwZ8nYw+/bEAyx0BsssIck7qDj8B8GxGYRFu8Y/CkSy5MYCAKSBhj5rznS868sZq6Zhm/XhLhb
-	P7F49kUakqrXddON+HSoQikmCoPGnP81wTFVnFujAHnaVnJeqSAOq+NZDQDPav5WsO9rAQDI/Jr
-	k3VMODldD1noQk/97iGP+AiAuySv5rP4/w7O3lzzfvpNJnlrpSAHZH6FHjKpcUdj/0nX1XWYYdj
-	Tyx0/pLAznIjswWl3g4cAUJtb0hKP22y2vmazp3d8tZfiC8YKVyyfz0KK1pGnJRtQBgzz82kagk
-	fzSbh+mZzGn3KJfgmDOQG2FqCb/suDkMH8YOHy2AuyJKBk0Tl/n8T8rX/AUrjze16OO/AAa61nC
-	3p/PvKXX3QqFPxLlYqnAqm27SBTX8brxlCElgLRiHv4Qdi+lHhIqyf1vKk+rUu56qoRF8vtxc8U
-	KSupeD1IxNGieC0nqQ9j4lodKZ+kOAzs18FRdQnikFrCLeOhNPAs5I8Nn7P9BrwOeaW5Nectjgj
-	PBAhqy+fNg7vXiMI4q8wfmvFHpSYoStZ8ptwmaxLxR77PKRtv6Nc/+GNsS8Z9zV3OLXZE6YUj
-X-Received: by 2002:a17:907:96a7:b0:c59:8e91:1044 with SMTP id a640c23a62f3a-c59ea937379mr461832266b.38.1798052277831;
-        Wed, 23 Dec 2026 10:57:57 -0800 (PST)
-Received: from ?IPV6:2a00:12d0:afa3:c01:92cc:e257:77ba:97a1? (2a00-12d0-afa3-c01-92cc-e257-77ba-97a1.ip.tng.de. [2a00:12d0:afa3:c01:92cc:e257:77ba:97a1])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a632746sm348463066b.49.2026.12.23.10.57.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 10:57:57 -0800 (PST)
-Message-ID: <73655b31-46ef-4492-aad0-11302e3c30d8@suse.com>
-Date: Wed, 23 Dec 2026 19:57:56 +0100
+        bh=LX22DLuEBEK8e/FFnrTdCwmIqTRwuaQreIPuqYcOUdY=;
+        b=PGc1uVi1tFBKNJ5pijYOygkvfs9N8f69tnwQD4H/xXxOd/zLBhf32wHmdAZwU2tXx4
+         90zaXebNVvmXTahUN9votx6FMhGc4YkgPX3aAS8TvoxUqhCtpLcBEnhnaEQtuSz1ahfe
+         i8hYZTWgMuUlnyaTmsHFslUT3sg6CbNHzHU18tb+VA0+zEm1LbQtN9IqDgxE3S67BR7s
+         B5kNgV/6hyrxBFDTT4ZSpapgJKFhMr7+x4XnvXkql36OubICHcOBcZvOE5CYFTbBOwa4
+         uPPP/RuIn/WuU8YKnRA2uoQwWyO2zD2O4tbpXR/NCVw079jwQdSa0VQw4wCkFdwYKHjh
+         sbng==
+X-Forwarded-Encrypted: i=1; AL+hErEiAm6mjcytT573EvIKBmlEopI88Tndf2EaOyxmzCrO+pU0R6I5RPqAca7g41tqut/npyH2oxTZXlm9ZsI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJ6Zzq3H/b52LQi6xDe8Cr+z8wyjtr7Pc0V0yQSRaamhhdSbkt
+	Jj5BBKenGPWPRe+TcCdsRkJsij6d4XziKeuf6aMwdy2sZ3Efqx6sfp0cEi676kR2Wuc=
+X-Gm-Gg: AZFdTZdw5DAzbJDtSQAWHtutLmYysTSITq54QtGMSdbjz/bPU4Cvf2vN3/1deH7jrZi
+	tC0MfzIWyPBn9P967sULKuzuvcLv3QpSOGN9mmlroWmHkV4qtMWza0CuNmMX8FcJdN1+0Av2gjN
+	9APuo3BuCw/CHAYz7Ryie3msdj0v2hhdKoT3+F1ddUaonEnTMljQMlbSEulJSBnx3MfB/uoTN0E
+	fsvNUjwRKWMoLiZA5+hWoWZN5Pk0ni1h1j3Fpy2kYh5iyvQVLEqOxspdQmClEr/QckPI8uVtQhy
+	S0nQJ7xJ7zmUcXfg27addRJe2WVwGIf747sf5rZ0YdwTE7pgWCEJpF2bS0GjsKRugdV/p+xzIMy
+	/NSYzEEZpPeRTo8CkMDPMc9BV9igr4uQnjqkrVz3vj2xgaw5vx25YTSIhKC7lCF8JW8NJpnA4U+
+	43gw3kXgOtj2twGg6z+NfTMqhUUu2ihe6KmR3YVcs3aB3agcPHvK0C4P70/9xUauTYaURrbvirk
+	tGg2AUofi7JGiOGGeZaNXoVQTmB8zAQCBTTXFXt/3tYrQqWxdtDit4BS1tzeLrsg8qOAjsWpxC2
+	fC7W5puc184uA9dzCa0WlAeQTii7N743xpHiaxn7p492dEUDelFGrY1BKq0WfKeQ7GNqDoE=
+X-Received: by 2002:a05:693c:a8c2:20b0:38a:9d80:b4c4 with SMTP id 5a478bee46e88-38ad34a9506mr7362381eec.0.1798052357397;
+        Wed, 23 Dec 2026 10:59:17 -0800 (PST)
+Received: from medusa.lab.kspace.sh ([208.88.152.253])
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38d15cbd6dcsm3601657eec.5.2026.12.23.10.59.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 10:59:16 -0800 (PST)
+Date: Wed, 23 Dec 2026 10:59:15 -0800
+From: Mohamed Khalfella <mkhalfella@purestorage.com>
+To: Dmitry Bogdanov <d.bogdanov@yadro.com>
+Cc: Mohamed Khalfella <linux-nvme-bounces@lists.infradead.org>,
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	Justin Tee <justin.tee@broadcom.com>,
+	Naresh Gottumukkala <nareshgottumukkala83@gmail.com>,
+	Paul Ely <paul.ely@broadcom.com>, Hannes Reinecke <hare@kernel.org>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
+	James Smart <jsmart833426@gmail.com>,
+	Randy Jennings <randyj@purestorage.com>,
+	Daniel Wagner <dwagner@suse.de>, linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v7 07/17] nvme: Introduce FENCING and FENCED controller
+ states
+Message-ID: <20261223185915.GI724369-mkhalfella@purestorage.com>
+References: <20261114030454.2836543-1-mkhalfella@purestorage.com>
+ <20261114030454.2836543-8-mkhalfella@purestorage.com>
+ <20261203173102.GA19520@yadro.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,152 +108,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RESEND] Re: [PATCH net] MAINTAINERS: xen-netback: move Wei Liu
- and Paul Durrant to CREDITS
-To: Jan Beulich <jbeulich@aol.com>, chunjie.zhu@citrix.com
-Cc: xen-devel@lists.xenproject.org,
- Stefano Stabellini <sstabellini@kernel.org>, Wei Liu <wei.liu@kernel.org>,
- Paul Durrant <paul@xen.org>, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-References: <20261223020640.119272-1-chunjie.zhu@citrix.com>
- <f6a93d88-59f9-4cc1-b188-9a209a1bcc92@aol.com>
-Content-Language: en-US
-From: =?UTF-8?B?SsO8cmdlbiBHcm/Dnw==?= <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <f6a93d88-59f9-4cc1-b188-9a209a1bcc92@aol.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------INKw0N0GgfSCswqGL510iGbo"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203173102.GA19520@yadro.com>
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------INKw0N0GgfSCswqGL510iGbo
-Content-Type: multipart/mixed; boundary="------------ALrQ6fSrkEcIAxw94q5eg5Zf";
- protected-headers="v1"; hp="clear"
-Message-ID: <73655b31-46ef-4492-aad0-11302e3c30d8@suse.com>
-Date: Wed, 23 Dec 2026 19:57:56 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RESEND] Re: [PATCH net] MAINTAINERS: xen-netback: move Wei Liu
- and Paul Durrant to CREDITS
-To: Jan Beulich <jbeulich@aol.com>, chunjie.zhu@citrix.com
-Cc: xen-devel@lists.xenproject.org,
- Stefano Stabellini <sstabellini@kernel.org>, Wei Liu <wei.liu@kernel.org>,
- Paul Durrant <paul@xen.org>, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-References: <20261223020640.119272-1-chunjie.zhu@citrix.com>
- <f6a93d88-59f9-4cc1-b188-9a209a1bcc92@aol.com>
-Content-Language: en-US
-From: =?UTF-8?B?SsO8cmdlbiBHcm/Dnw==?= <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <f6a93d88-59f9-4cc1-b188-9a209a1bcc92@aol.com>
+On Thu 2026-12-03 20:31:02 +0300, Dmitry Bogdanov wrote:
+> Hi Mohamed.
+> 
+> On Fri, Nov 13, 2026 at 07:04:21PM -0800, Mohamed Khalfella wrote:
+> > 
+> > Introduce two new controller states, FENCING and FENCED, and the state
+> > machine transitions needed to support them. Transports will move a LIVE
+> > controller into these states when an error is encountered; this patch
+> > only adds the states themselves.
+> > 
+> > FENCING is entered from LIVE. While in FENCING the queues remain alive
+> > but new requests are not allowed to be sent, and the controller cannot
+> > be reset, since a reset cancels inflight IOs that must be held until
+> > either CCR succeeds or time-based recovery completes. A new request
+> > issued to a controller in FENCING or FENCED is failed with a host path
+> > error, so a multipath request is retried on another path.
+> > 
+> > FENCED is a short-lived state entered from FENCING once fencing is
+> > over. It is the only state from which RESETTING is reachable, so a
+> > manual reset cannot take effect while the controller is in FENCING.
+> > 
+> > Deletion is allowed from both states. Callers of nvme_delete_ctrl()
+> > assume deleting a live controller cannot fail, and they cannot wait for
+> > the fence either. RDMA device removal and the TCP/RDMA module exit
+> > paths hold the transport's controller list mutex, which ->free_ctrl
+> > needs when the fence drops the last reference on another controller.
+> > Instead the transport's ->stop_ctrl flushes the fencing works, so the
+> > delete path waits the fence out without holding any lock.
+> > 
+> > A controller deleted while fencing does not keep the fence's hold on
+> > its inflight requests. Once the state leaves FENCING they complete as
+> > in any other delete and may be retried on another path before the
+> > fence would have ended. This is a known limitation, to be addressed
+> > separately.
+> > 
+> > Update nvme_available_path() to treat a controller in FENCING/FENCED
+> > as an available path, both states are non-terminal, add the state
+> > names to the sysfs state attribute and document them in
+> > Documentation/ABI/stable/sysfs-nvme.
+> 
+> For the case when the the last path is in FENCING state the new request
+> will be added to requeue list and will hang there until the inflight IO 
+> has been failed by nvme_failover_req(), i.e. until RESETTING state. 
+> That might be unexpected behavior for some applications.
+> 
+> fail_fast_tmo might help here, but it does not take FENCING state into
+> acccount in your patchset.
+> Could you, please, include FENCING time into fail-fast timer logic?
 
---------------ALrQ6fSrkEcIAxw94q5eg5Zf
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+Good point. Before fencing, the error path went straight to RESETTING
+and CONNECTING, so the fail-fast timer effectively started at the error.
+With fencing in between, the fence time is added on the top and not
+accounted for, just like mentioned above.
 
-T24gMjMuMTIuMjYgMTc6NTcsIEphbiBCZXVsaWNoIHdyb3RlOg0KPiAocmVzZW5kaW5nLCBh
-cyB0aGUgb3JpZ2luYWwgd2Fzbid0IGRlbGl2ZXJlZCB0bywgaW4gcGFydGljdWxhciwgeGVu
-LWRldmVsQCkNCj4gDQo+IE9uIDIzLjEyLjIwMjYgMDM6MDYsIGNodW5qaWUuemh1QGNpdHJp
-eC5jb20gd3JvdGU6DQo+PiBGcm9tOiBDaHVuamllIFpodSA8Y2h1bmppZS56aHVAY2l0cml4
-LmNvbT4NCj4+DQo+PiBXZWkgTGl1IGFuZCBQYXVsIER1cnJhbnQgYXJlIGxpc3RlZCBhcyBt
-YWludGFpbmVycyBvZiB0aGUgWGVuIG5ldHdvcmsNCj4+IGJhY2tlbmQgZHJpdmVyLCBidXQg
-bmVpdGhlciBvZiB0aGVtIGlzIGFjdGl2ZSBvbiBpdCBhbnkgbW9yZToNCj4+DQo+PiAtIFdl
-aSBMaXUgY29uZmlybWVkIGJ5IHByaXZhdGUgZW1haWwgdGhhdCBoZSBubyBsb25nZXIgd29y
-a3Mgb24NCj4+ICAgIHhlbi1uZXRiYWNrIGFuZCBhZ3JlZWQgdG8gYmUgcmVtb3ZlZC4NCj4+
-DQo+PiAtIFBhdWwgRHVycmFudCBzdGF0ZWQgaW4gaGlzIFFFTVUgTUFJTlRBSU5FUlMgcGF0
-Y2ggdGhhdCBoZSBpcyBubw0KPj4gICAgbG9uZ2VyIGFjdGl2ZWx5IGludm9sdmVkIGluIHRo
-ZSBYZW4gUHJvamVjdDoNCj4+ICAgIGh0dHBzOi8vcGF0Y2hldy5vcmcvUUVNVS8yMDI2MDIy
-NDExMjIxNS44MzM1NS0xLXBhdWxAeGVuLm9yZy8NCj4+DQo+PiBSZW1vdmUgYm90aCBmcm9t
-IHRoZSBYRU4gTkVUV09SSyBCQUNLRU5EIERSSVZFUiBlbnRyeSBhbmQgYWRkIHRoZW0gdG8N
-Cj4+IENSRURJVFMgZm9yIHRoZWlyIHdvcmsgb24gdGhlIGRyaXZlci4gV2l0aCBubyBtYWlu
-dGFpbmVyIGxlZnQsIG1hcmsgdGhlDQo+PiBlbnRyeSBhcyBPcnBoYW4uIFBhdGNoZXMgd2ls
-bCBzdGlsbCByZWFjaCB4ZW4tZGV2ZWwgYW5kIG5ldGRldiB0aHJvdWdoDQo+PiB0aGUgTDog
-bGluZXMuDQo+Pg0KPj4gVGhhbmsgeW91IGJvdGggZm9yIG1haW50YWluaW5nIHhlbi1uZXRi
-YWNrIGZvciBzbyBtYW55IHllYXJzLg0KPj4NCj4+IExpbms6IGh0dHBzOi8vbG9yZS5rZXJu
-ZWwub3JnL3FlbXUtZGV2ZWwvMjAyNjAyMjQxMTIyMTUuODMzNTUtMS1wYXVsQHhlbi5vcmcv
-DQo+PiBTaWduZWQtb2ZmLWJ5OiBDaHVuamllIFpodSA8Y2h1bmppZS56aHVAY2l0cml4LmNv
-bT4NCj4gDQo+IEFzIG11Y2ggYXMgYWxsIG9mIHRoaXMgbWF5IGJlIHdhcnJhbnRlZCwgLi4u
-DQo+IA0KPj4gLS0tIGEvTUFJTlRBSU5FUlMNCj4+ICsrKyBiL01BSU5UQUlORVJTDQo+PiBA
-QCAtMzA2MzYsMTEgKzMwNjM2LDkgQEAgRjoJYXJjaC94ODYvcGxhdGZvcm0vcHZoLw0KPj4g
-ICBGOglhcmNoL3g4Ni94ZW4vDQo+PiAgIA0KPj4gICBYRU4gTkVUV09SSyBCQUNLRU5EIERS
-SVZFUg0KPj4gLU06CVdlaSBMaXUgPHdlaS5saXVAa2VybmVsLm9yZz4NCj4+IC1NOglQYXVs
-IER1cnJhbnQgPHBhdWxAeGVuLm9yZz4NCj4+ICAgTDoJeGVuLWRldmVsQGxpc3RzLnhlbnBy
-b2plY3Qub3JnIChtb2RlcmF0ZWQgZm9yIG5vbi1zdWJzY3JpYmVycykNCj4+ICAgTDoJbmV0
-ZGV2QHZnZXIua2VybmVsLm9yZw0KPj4gLVM6CVN1cHBvcnRlZA0KPj4gK1M6CU9ycGhhbg0K
-Pj4gICBGOglkcml2ZXJzL25ldC94ZW4tbmV0YmFjay8qDQo+PiAgIA0KPj4gICBYRU4gUENJ
-IFNVQlNZU1RFTQ0KPiANCj4gLi4uIG1hcmtpbmcgdGhlIGRyaXZlciBvcnBoYW4gaXMgaW1v
-IGEgbm8tZ28uIEl0J3MgYSBjcnVjaWFsIGNvbXBvbmVudCBmb3IgWGVuLg0KPiBBIG5ldyBt
-YWludGFpbmVyIG5lZWRzIHRvIGJlIGZvdW5kIGlmIHRoZSB0d28gcHJlc2VudCBvbmVzIGNh
-bid0IGZpbGwgdGhhdCByb2xlDQo+IGFueW1vcmUuDQpJIGFncmVlLg0KDQpBcyBJIGhhdmUg
-cmV2aWV3ZWQgcXVpdGUgc29tZSBwYXRjaGVzIGZvciB4ZW4tbmV0YmFjayBhbmQgZG9uZSBz
-ZXZlcmFsDQpmaXhlcywgSSdkIGJlIGZpbmUgdG8gYWN0IGFzIGEgbWFpbnRhaW5lci4NCg0K
-DQpKdWVyZ2VuDQo=
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -190,8 +190,15 @@ static void nvme_failfast_work(struct work_struct *work)
+        struct nvme_ctrl *ctrl = container_of(to_delayed_work(work),
+                        struct nvme_ctrl, failfast_work);
 
---------------ALrQ6fSrkEcIAxw94q5eg5Zf--
+-       if (nvme_ctrl_state(ctrl) != NVME_CTRL_CONNECTING)
++       switch (nvme_ctrl_state(ctrl)) {
++       case NVME_CTRL_FENCING:
++       case NVME_CTRL_FENCED:
++       case NVME_CTRL_RESETTING:
++       case NVME_CTRL_CONNECTING:
++               break;
++       default:
+                return;
++       }
 
---------------INKw0N0GgfSCswqGL510iGbo
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+        set_bit(NVME_CTRL_FAILFAST_EXPIRED, &ctrl->flags);
+        dev_info(ctrl->device, "failfast expired\n");
+@@ -836,8 +843,9 @@ bool nvme_change_ctrl_state(struct nvme_ctrl *ctrl,
+                if (old_state == NVME_CTRL_CONNECTING)
+                        nvme_stop_failfast_work(ctrl);
+                nvme_kick_requeue_lists(ctrl);
+-       } else if (new_state == NVME_CTRL_CONNECTING &&
+-               old_state == NVME_CTRL_RESETTING) {
++       } else if (new_state == NVME_CTRL_FENCING ||
++                  (new_state == NVME_CTRL_CONNECTING &&
++                   old_state == NVME_CTRL_RESETTING)) {
+                nvme_start_failfast_work(ctrl);
+        }
+        return changed;
 
------BEGIN PGP SIGNATURE-----
 
-wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmssGbQFAwAAAAAACgkQsN6d1ii/Ey+N
-1AgAg/0iJIhUFMBJSBkylgJUBQB4o3iBx6OkWWvAszwE13IOayl2Qxmdp1QEPI2f53kB8uBNIy/7
-N7Xt46/uwPuYERoawSPFfdPU7cX99f9XP8f3E4EwzMsGIruf2rFPFrP/NzQfHHNWeDU4eJeEslpd
-zX5YVS7c6E3igcdhQR7Su/Pgv+wPGUSCUfTltg5FWunVnbWrFuI+Z+GAuKwAHgSqjY/TGaN0i4Ww
-2Uleu6SKvMNU2sYuo9FMa3DXgBKNojJAhnjFQrb3wE1rJUvNtIdiVN+ndyPK59bmZU0hFvN27ag3
-Dm+MOwwHZ7MX6kByP/VSuXQ/Uff4FrHMmTL/km1NBQ==
-=cMn3
------END PGP SIGNATURE-----
+The diff above should address the issue. Queuing fail-fast delayed work
+when entering FENCING state. If the delayed work runs and we are still
+in FENCING, FENCED, RESETTING, or CONNECTING it means we are still
+either in fencing or connecting stage, and in both cases we go ahead and
+fail queued bios.
 
---------------INKw0N0GgfSCswqGL510iGbo--
+> 
+> 
+> BR,
+>  Dmitry
