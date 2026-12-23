@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798026784;
-	b=06nfwA5JmG4zDzx5mojLqb8DZvH6Up8qPHGbMS7kKBfOoITQ3t12eGn16Y1T0asqGCmJ
-	 45fAHciNa4q4BzGiLlssr7IEqMsyYd36fZBdq2pefVnfd/3TgF5UbiFN6odJut7BoKN/Y
-	 xgyb/5ovRoso5jAx6HpCki1+UHJ9o5Ljj1YCD0ygIYD0viRjzyYykE0fR2/EcyF8PmpzH
-	 sCUQAGxmPVhCyCy0HXML9b2TgWujLzKLjSotwPIb5d4Y7+ZyDerzUdPqz+HAx6KF5KuR1
-	 seXiwLgzAYb7m7zn9ahlHa8B9fgt4k7q3W1gZCBi7x3xxkyKHiGcfmZdNSr7eJ7gBXg==
+	t=1798026883;
+	b=4cEIeiC25pHyaBIE2rZsZMtPNrvDCXr5AdQr89JtaE9yQ2IIItDYg+nmbaBOxm5jVX55
+	 ZLyDZAXy8M8wUzX/96jIBEJeJgq2PRHRgIrvnWIx9EKNbhmpg1h3s5VbmxUVurxT47z1g
+	 ZKK03Sgxe840ITIXowfqYgTL6Au584Zcrfqj5+5rrbv8J6Tykn8Hnkg0Wjh8VYC/8c0WA
+	 4SE9PXcBnOfc+TM/iJXVA/0VHXCw0OEC0HMlyJg3qGZLNu8in9o846bE/mDFqi9fjiLsp
+	 6JVtnRPqbMBGVflgj43l7B0plJTkWxNiJo9NtM9LQ9308A1rd1AFdOT5C7+4LxNHOew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798026784;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=r1AJMu22V/619BjtiCNYHkjYTbBQW7FlxXV7GIQ/ulA=;
-	b=qpIXUBOY5i0FGZ+l1cwh6FHsaE8UzRTjrM4cSpS6Y7ZJ+WS6YXajpGjNxoOublm8m0Ai
-	 tSi47FO+YqLY7GA5/ahcgDQaGYNQngKHrk//bbo5TXF0cgvsSO1NtpeDCkuXmvaKztBIv
-	 0xvOE6Z7Rw08VBJ+O2G10ECYFcJ34UW+V3SARE59I+OoJ94HhQNDIaKl47vQRISsmXUdE
-	 iKlUZTjyGv8n22dwx+ovZAQ0WpXRzfIP6O5lkUY+PhiH3E1DL0N6mKxpb387ylkovmT4Z
-	 ap50L/5L2S27ze5iF2CT8YrWi8KUhKWWhsuduEWSnkGZZIY2ru0v6NYD6yhHRDVhNjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798026883;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=w7zishNEUfB7nPGXZEGe/OK/WmfFcrnRZndZW4WHhBY=;
+	b=vHanI48JYCSZeVHOpGoN9NBIHClBTqZAY3EO6HC3a90Y9RDOiZFj2UJ2G87OOTf/rVzJ
+	 6gNMDlnX04xOaTpzVXAokk6V6VcWWEsS1EN9THYlEMlGPzdg/GUyUwXK6dL1Hhb4t3qDw
+	 2MpSwwD+1JhYiXdXlR93R0RX64F9KKoL/23a/Ykx2ZWp3wa7mzTUruHcHY7m2Wierj75I
+	 ZExfCdjgkULUwTAWAsKtzXCqzvbDx+Ges6hgT1M8ItvGep6nfU+HpRK/kYcrLVJDSEreB
+	 atAikGPuUJKjALYiPZk7W/mAXx9RolTKPAM0XOpECzMaWyx8n9SlCH3UEz/V1jSoB5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LxUOH27i;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=raidlab.org;
+	spf=pass smtp.mailfrom=raidlab.org;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=EMn7kX4T;
+	arc=none smtp.remote-ip=185.70.43.97
+Received: from mail-4397.protonmail.ch (mail-4397.protonmail.ch [185.70.43.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DA9B606A31A;
-	Wed, 23 Dec 2026 11:53:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D16B6606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 11:54:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D16B6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LxUOH27i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7186C1F000D9;
-	Wed, 23 Dec 2026 11:53:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798026784;
-	bh=r1AJMu22V/619BjtiCNYHkjYTbBQW7FlxXV7GIQ/ulA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LxUOH27ik32VobckDc15G1aOABlfhN8G5pOWy/3Qy/wkTYye4seHevdE/FUKONwlw
-	 abcjM22p3ze07XRvYits7cqupUUFt897pLsMqMtxz5oayV3eJZe77gQhN0+H7Wpk9u
-	 okizg4Z9HmgeN/hYr947KMUh4rTfYWWt6EfnQ3Ct3eIeJX6axkfS+MAJJN3kjvxMM2
-	 EiQJXmXuTJLyhVSPtGvGb40AEgCYMMazSi+UFcCddQ7mPrs77HYfzxp3t48kuPkBIs
-	 DdvQHOYL9ZTLJ4PtSkjExgJj3434tlavGTOqaMxs24lHLocxbJp4Ir8qGTxHEopvhg
-	 OlS4g3jRmssRw==
-Date: Wed, 23 Dec 2026 12:53:01 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Johannes Schneider <johannes.schneider@leica-geosystems.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
-	Markus Probst <markus.probst@posteo.de>, Linus Walleij <linusw@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, linux-i2c@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/4] dt-bindings: i2c: add NXP SC18IM704 UART to I2C
- bus bridge
-Message-ID: <20261223-jolly-pelican-of-gallantry-0cfbd1@quoll>
-References: <20261223063303.990787-1-johannes.schneider@leica-geosystems.com>
- <20261223063303.990787-3-johannes.schneider@leica-geosystems.com>
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=EMn7kX4T
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
+	s=protonmail; t=1798026875; x=1798286075;
+	bh=w7zishNEUfB7nPGXZEGe/OK/WmfFcrnRZndZW4WHhBY=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=EMn7kX4Tdk9sTXldjN5sJtWVIl+kzhcyRrTaWPQuhcpxe9s3uhQvXKejrUyp5PCt8
+	 X5SrG/Wi1mJ++J68vHw3SiHg/1Hpx+mssk+9pm9ve8+VDSXwvewXvlhASx/VEgWyg+
+	 s/5jsraw+GPvPP7wlgEFFCq9c7eVa2f4jV5I7HwleEiVC0fzLdGdK4brrmUXBnTEI+
+	 Am9Qwfq0WX/dea7RcE9LQG7mf3h2r1m4V845VBUQnktWddjf+VF1nSzq938dvbJ7jD
+	 n/BGjqcKqNjGWWQOujrDzJkY32PMOm+N0DQ7DOSfVBEJd9yO3SNaVFTjSbF46sBknE
+	 PV317MST050KA==
+Date: Wed, 23 Dec 2026 11:54:29 +0000
+To: Damien Le Moal <dlemoal@kernel.org>
+From: Miroslav Cimerman <mc@raidlab.org>
+Cc: Jens Axboe <axboe@kernel.dk>, "Martin K. Petersen" <mkp@kernel.org>, Hannes Reinecke <hare@suse.de>, Bart Van Assche <bvanassche@acm.org>, Christoph Hellwig <hch@lst.de>, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] block: handle zone write plug errors when the bio fails
+Message-ID: <iE-M0UM7ehq_d_hm7gq7CgQ8kVBMB_FDeFPW6MrzZbr3eVntHSKg4gODB6fDOfW2ATQ5isHlAdBaAioebNREI80xTa3XSGRVgSaDUsWSA8E=@raidlab.org>
+In-Reply-To: <67c984d2-cda4-47d6-aba4-e50cafa54626@kernel.org>
+References: <20261222005327.375214-1-mc@raidlab.org> <79a9a831-cad7-4aab-a309-c73652a6f359@kernel.org> <lT6sJ6fbbHibr646e5A1BGTIzxIynMi_v3xUFdsM0SsMbPH121MaFn7NeyykCLiisRpBiLf5mmKiqo2h4gyhCaRklsL3BBpK3gM-OvRq8Ik=@raidlab.org> <b0899082-52f6-4f92-8749-82d7bc68aebf@kernel.org> <HxgdFEj2crbX7zWO4J8jiY4m19TGnN6WLJC9zCw3spXEwZnsIlUKbZ9pCF7yY4lmLFwhWjxEVdViKWymKwbsyV4UDF-Lh6ahdLS8m7A-KVc=@raidlab.org> <0dfc5268-7c95-43f3-b491-01ae59677f01@kernel.org> <ACDJR79fcULcgG2wnsiqi4x1OvBstNJxsIOp56SMIlXDy1ntER5LRIrvGqVQtiIf4OYDV45qnH2NmuYgC0Iek4N2ywHZuJmTbTwe2DR2Glc=@raidlab.org> <67c984d2-cda4-47d6-aba4-e50cafa54626@kernel.org>
+Feedback-ID: 232820807:user:proton
+X-Pm-Message-ID: f1ea0870600a9661a541375d31445c842a1ff6f8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,25 +65,25 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261223063303.990787-3-johannes.schneider@leica-geosystems.com>
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 23, 2026 at 06:33:01AM +0000, Johannes Schneider wrote:
-> The SC18IM704 is an I2C bus controller that a host drives over a UART
-> with an ASCII command protocol, and has eight GPIOs, described as a GPIO
-> controller. It is a child of the UART it is connected to.
-> 
-> max-speed caps the baud rate as for any serial device: the bridge is
-> switched to the fastest standard rate its baud rate generator divides
-> exactly, from 9600 up to its maximum of 460800 baud. clock-frequency
-> takes the usual I2C rates up to 400 kHz; the bridge runs at most at
-> 375 kHz, which is used for anything above.
-> 
+Damien Le Moal <dlemoal@kernel.org> wrote:
 
-With these two binding patches squashed:
+> That should be easy to catch before allocating and adding such buggy plug=
+. We
+> can just reject the BIO that does that and not add the plug with the bad =
+value.
+> Then nothing to fix. zone capacity is known.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+I will do it like this in v5, thanks.
 
-Best regards,
-Krzysztof
+> And if we do not have a plug, we
+> should assume that we are going to write to an empty zone, so that first =
+BIO
+> offset should always be aligned to the zone start.
 
+Checking only the capacity would make more sense, because a zone that
+was partially written with native zone append has no plug and then a
+normal write does not necessarily need to be aligned to the zone start.
+
+Miroslav
