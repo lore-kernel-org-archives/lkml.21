@@ -1,97 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797994874;
-	b=HMPiBBJkPix5bKbZhdMEths/IFUTJcCmQnTtg5TNglGvWTwaJadINOun9nQzPgam5TwQ
-	 t+0sssZZU3CzeRmk/8VX6aUO0nhFM3F/wb1PZBDXxCrbmPIJYYR3GM6+9psMIqxSdi8gj
-	 FWduxaNXhxGGL9unEuvUdoibeREmIGKMnuoIL43vqziHLzC+AAZKhMJ29vSCkigHWOoGn
-	 Sg1njOTJ53KF0SJ7NJyS+oICgpTSK8HhHNACJb/GOuQshWfJUfqA2nKrWi3ioWoc+m1T8
-	 ptw1wG8tampjEhZViNYgcoaEcsoBqv5pbYCWEGsSMQauhNOVzC2Qie6CMHA4Q7Our2A==
+	b=uTfYAY4zoLbwqeYpc7YGmVnCg5Uvimpmeep7k/5+sxxcs9JqUup+pI7NUGYmP2Zh1di9
+	 bd6rUIAQB14Wf6lKbGNSikjzLCjQQDk5PBIQdjHCb9ngMroSoXUGhdyCfXzwVY8Sj4JaX
+	 xswV+C9p7swPvyU+Sb70E7UJ0mi0JVeMlxErOqHSGL0j/7XGQiY2rInPSBRNFaw1vf8g0
+	 SZH5iIJazlzei3jZDrJWlOP0vdyzwd7sf13hN0Xv/7WXVxtSuTQE+bTgKWnHY78v5Fhuy
+	 Mv98fBnvl215pvEPEOwbmcuDtHXjOovUwW6YmrmFEsMZFYPuJhZvLytjhUH+iV48OAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797994874;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OKyxny6ECN1x5wzZxSd5C1AiAfycvL0vdF1UJiQ4qrs=;
-	b=S344SOTcSPewpCCVMy3q7Jz2DYqDGifxVMofw41pGIDPTYQ6ktyc2GbYhxRf6vI2JKs4
-	 ada/GWv4ssrbxXScAK3hlOH0SLcGwHnEmjU4AUUVyU9ZfEJFlAZI7oGha1ExcDvKfx+9L
-	 4znFKmBIEqFkawNouUgqeSuqWSqjfmag6U5HbOHqL/TxsEmHIUsxXkNw2ocu89Pyzb7Au
-	 e1y25g5Zyvu18DTUec6QNmXS10eGrzY4UZtIMdj9yPDL7D5QKKdShu9E9NmMU7l8pNXfX
-	 /ezwJHhooQBSeP8PhNFfLSjuinFdAFuh8mIODEBv2tJcmf1eM3hWl+1EuKM6AKLMY3Q==
+	bh=63H8oz9+whhnedfO8qUoW5Cfk9VF3FtTg18TQ+Ke1WI=;
+	b=rCyHnypmWytjVOIinMJwP+n+UdNGFxRL94R7MN4HP7wKnwGjGUkHhh2C4Z33mgtPsX97
+	 Dd683S40JMHP6fDlOIZeDiPlJWGj959q739/FP2zGxEsvxlVbH9zHYkDEq3SqMF7mbbEC
+	 aFuChxWCdgggLMtUSeWH0so5JJ15ZwnjO1PhNtkWjwTZd8d++amDz5RWXCgmp6V0XvAiW
+	 7/U5iMsozffD6ozSvNirW0+Tq3IQeysakOKdcw4sXHRcm47hf9Gx9DtEWAmqjf02hXJL+
+	 45sNS1WN13qCx+P1PBvDnuPJuAHFJQNKXpeQv3PzlKX5LgCo5zMohVxWc6GbFA+jSNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jQNF6dPS;
-	arc=none smtp.remote-ip=209.85.210.52
-Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=S0MPLw1+;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C53C3606A68E
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:01:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C53C3606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35932606A69C
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:01:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35932606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jQNF6dPS
-Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-8664d69383eso967828a34.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:01:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=S0MPLw1+
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c59b602888cso222559966b.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:01:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797994873; x=1798599673; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OKyxny6ECN1x5wzZxSd5C1AiAfycvL0vdF1UJiQ4qrs=;
-        b=jQNF6dPS54L3ntlaMACJ33eHS6ZylGnp2Ftt6DbbAjYM7z8LjqXle+p8WZqsmQFjwh
-         JJz4mSUhRRtePddqjquL8uNnRzALXMAD3ha65lgJ6gJJtDMIAjKHUtaxFwKC+o7Ka3eO
-         9FFqV71vVFiNcNYW/plpg5k5pEindexYwzPLjIPiyj5JF7C6kosJr5PjjnpOIh+fN36z
-         uiWUDquyzf3LO9Lo0Pzq20IH83g6I4gdVIEm2F8X+kssCL1Vr9mCPVZDLtnrhHeKANi5
-         xi6mCQNaoM+qRri1rLpegx5GdF3PiC7uokaX31JbwQmCrRc3AHfSn+v5pDO3ggJDLw7w
-         /FBQ==
+        d=bairaktaris.de; s=google; t=1797994873; x=1798599673; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=63H8oz9+whhnedfO8qUoW5Cfk9VF3FtTg18TQ+Ke1WI=;
+        b=S0MPLw1+RORmSuRhiJPCx61GP64bZCn2jtuFsjdx4ZU4j8q3UivUiBkVj8I/pz0LW6
+         kQC4B8mK97EWyydjRl3b86RhLcFYFOuQvqUhvg7/eWy/0ZSek3FS+gfiPjJq+hwNnACq
+         bfpaPmRXIkY4RO+ILA5i8yJW1hU75f6QWqf9gzEHzITJdd5KrQrC7N4jZodl2TSFESrO
+         EgsMn+EGgxOrcO5jw6wfwwauSWXgoGNwQrhY2p2nehSvY/hGpS5csXzYtSR7HIKhaVdj
+         zi8Vk8wl5QN1zHzM0fcUtOlCTZm1Ixb49EQv2bqLZhE88h0Ru+iEiNyQLR4L1LG1i2rP
+         8MlA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797994873; x=1798599673;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OKyxny6ECN1x5wzZxSd5C1AiAfycvL0vdF1UJiQ4qrs=;
-        b=SxtVmA8mnFeVsM/IxVz17Cdw1NBuu/EwDuJuA/ENosZbLkKXN1sjOT9x/8hyJueE7M
-         6cDw4sBbt0PhPRZ5W6LNlTq+4ZSCukw5PG9utixSWdO602U5cpJcqIX9YpMQZ1bxVqmN
-         LmL2VrNysBpy7FbTwpwYuCgpQ0JUqS3hEXMpR2bynv6eYZG2zTu/kGIfMF3ZVxcQFpxJ
-         7fObt80AvrliVZCOWOsRid6Zoe0d5uQMd45ESUR66StwCbmT65kbobrOMXsHn8zfnhdV
-         mlw4SbkAMW6FnJpbNbxd2jMUMIzAQRg8EKwvMpKCwBmT7v+RNsh5+7CQ8qI1g1z3dq/9
-         bVZg==
-X-Forwarded-Encrypted: i=1; AL+hErEKpxW7Sr7ZDJCOq/xs/TtVBmJoWxdHYH0/LNVj1jw15renR9umpE78JjwAEeAbAwLEOGoJHAboj22RERY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZa/YW9DK8ibcD793Dw0mXi84PzOa5UJsBRcIkDaDMRCgHwMvC
-	6XFshBHkZQMh8+d5ykHjdGbqZyQCg++//X7zIIINuIECGaT59upVuYxM
-X-Gm-Gg: AZFdTZdU+741WrScfBCpcMYNwID63F+vLH/c9eSK5AkV91twpBjbtg6gE2trsx1lGBU
-	JW7J+4m0kUNsE+inb5O9Ksvt6e7IL/Kl4OLmkI5QjDBELwf7cKYsQYDjZfzoq5MHzPTLxF6itIA
-	RthcIB/QmLooFOe/4mEQ7epifT7fm06gSAfMxg10ujKQoOtBRTPhLi3oBpQYhg0q+bhDpkMOvQM
-	/zA0wO/gQPCcLby+GzWDclkK8jDeGkCVlWCq/BFFURlWQ+qU5yx+AnhoZgwVr14sQgM1EHyUn17
-	GlCzVWuLvQH07ZATXtirjOEZ8urLcPgHo0qkaNV3VLI3pn6pYEIblJsTz94bI6F71RUyC87cZJh
-	5J9gSSt/tpmOB+Ily8y85/g/JstqB/v9n85LNUNSciCJ8tUcwxve4seAW5JpQwqG2+9fHNBdSVh
-	M+IySsGUtWZpP66Vy1XWuPaZeMO8AdOYlMqGOuK9iPASFp1/l0dkihx70Eop0qXN8BiW9s1Nl4f
-	QYctQ9ddrhcKXK2dfgYk/ffSqWZpuz/5gKXS8qajDW06xOi3VjNYFjNKEpEyriFOk9+T9bN3M/+
-	xF5GMJcY0rxDbmMwavxsl0BGnNBanTfyz7Njr5ZXn8kE4g5qbJ/CtOu2Hk6vf0dXq3gjZ1Bd
-X-Received: by 2002:a05:6830:4c0d:b0:866:13c6:1fb4 with SMTP id 46e09a7af769-86683d6fd93mr3576674a34.0.1797994872663;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=63H8oz9+whhnedfO8qUoW5Cfk9VF3FtTg18TQ+Ke1WI=;
+        b=sKIhd3cCA4O+smH2qdDrwIjgMSEcz19zOk71AxjH1jn4WnG+FYvUFPOXcA46kMcWdE
+         EtvwWcy8p0x+kKtqow2XVQ+y9ogz/bbkxiaFf4hBd59R8zj3a2pqya2VLnzrNp8D+XVt
+         LuvcsOENoEsKwGR48apurZ9nMqOhmpW3lsDc4NmbVRP35s6npxcBWrN7St9rQC5Yu3NJ
+         Js9/fYRHuAZcI311PxVYOq2iYoVTgYx8BpSf3hxGCaNwX1ib2R1NgWGi24k4D53dflhK
+         Qrgp+xW5IoDRjxT1474xC3vCUZt0s1fgIi7ab5tDk+o5iFdDMP+csge5vUEeOInlTm0f
+         4wfQ==
+X-Forwarded-Encrypted: i=1; AL+hErHohX5SFJp1Qe7P6Sbmiekmyxrl0O0UTjZ2Ig2A8a7RXriitGhK8FsHMpdFg6HTXfR/Mc5UCKgM6t54UdM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQlGLpzYdBoHgb7OvD4WGhkltVSkUUHGDnK3vA3Mk8+nxi1cOi
+	31W/S54G2zrJgBnLDA3yUOd7yDiAr8JnEvZyJ5F7kDVF+XOqmmVB7bhAViJewneOrw==
+X-Gm-Gg: AZFdTZcZXSF+C/KdyrSSav7cp+w5ZYfz8PAts6AzYQdGWQLUUIAAMGgVb4Y24LQHSfT
+	4NOWViC4xh7eZ2tzSnL5hGvavwJSEON23cPD0fz8AXXV3fpMSzkyXpZjVe81t+t+p4YIBX32TfC
+	EVCisPwr0FPbA83WswD2emlGJgv9gpBxStDzygDCXUc6MGK1e85YAWqDqhScHfeuzxFUy6Tgg4K
+	bR3NmIqBoBircH4xWcZGT4UEx4LH5Xaxq9fCvNBObyn3ekjXfV4DKAVeeuOiiqyMuzB+VnuEY0c
+	l2/9W7APKWiA+0LcYV/yq2WrmVGTl+UXv1Q3lwYamh1biQoUEpLPR6vTRaEDrDGhaW5sqGIxzCN
+	LnJN/kNd2jKE/B8QvUDrTEdiR2QZL8nOT8/TILVTwiFS5uI+m5rXc1b9XcVXB2I/PhQPInGZNt7
+	w6COZHpE/a0r4O+FYoVq0WHIX9sEXYk/bey3REqoQMKWZ3p2gVjAvHU0f16xBFLFfYIzKflE9KD
+	toaU6M3MrTsRxUcqqnKhDaTM4imuliQsBEA7HWm3mEF3hHQM+bgEnUrAoPcyw3ysyGRF5Z0Mrom
+	CS+PXuQBM1hzn7DS3tZCb7gRWhJ64QlqaKX3eQ0oyMST8bWzw5Rtla2A6UKBCKBuP3Z9AZGJLvH
+	XbMjtLpsnxSIb0p5Sc9VYHCiTbuKBdGSPqON+iw7WC757P1rlnDQcxSZDWvyZd5r6VM5PAmnLCZ
+	yqooIevzJyUuGJJ8zRAHjqCIgax3SxJh7t0a/FAGFoOTOK/9Iq225iHGQ5Q1/7gUtXSujbF/Kj7
+	AYkqy7sgCCZYtOGDU/fhfCC9V57yN0CsKlhvuKozgs0+2f+OIODOTkkSi5+CAWAo7rFzm0xGNQ/
+	NBTV0ic8hZTeXmRtELW/ZbFT6HNONIs3gQ==
+X-Received: by 2002:a17:907:94c1:b0:c46:6a50:40c2 with SMTP id a640c23a62f3a-c59ea92f744mr274556266b.39.1797994872556;
         Tue, 22 Dec 2026 19:01:12 -0800 (PST)
-Received: from blossom (97-117-2-174.slkc.qwest.net. [97.117.2.174])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665745946fsm11020201a34.14.2026.12.22.19.01.11
+Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a663265sm290831166b.84.2026.12.22.19.01.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:01:12 -0800 (PST)
-From: Michael Peterson <madmathmike@gmail.com>
-X-Google-Original-From: Michael Peterson <MadMathMike@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: Michael Peterson <MadMathMike@gmail.com>,
-	linux-phy@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] phy: rockchip: inno-hdmi: add 82.58 and 93.24 MHz pre-pll configs
-Date: Tue, 22 Dec 2026 20:00:53 -0700
-Message-ID: <20261223030054.604314-1-MadMathMike@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Tue, 22 Dec 2026 19:01:11 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	ath12k@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
+	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
+	Aaradhana Sahu <aaradhana.sahu@oss.qualcomm.com>,
+	P Praneesh <praneesh.p@oss.qualcomm.com>,
+	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
+	Tamizh Chelvam Raja <tamizh.raja@oss.qualcomm.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	John Crispin <john@phrozen.org>,
+	Manikanta Pubbisetty <quic_mpubbise@quicinc.com>,
+	Pradeep Kumar Chitrapu <quic_pradeepc@quicinc.com>,
+	Venkateswara Naralasetty <quic_vnaralas@quicinc.com>,
+	Muna Sinada <quic_msinada@quicinc.com>,
+	Sowmiya Sree Elavalagan <quic_ssreeela@quicinc.com>,
+	Balamurugan Selvarajan <quic_bselvara@quicinc.com>,
+	Jouni Malinen <quic_jouni@quicinc.com>,
+	Ramya Gnanasekar <quic_rgnanase@quicinc.com>,
+	Carl Huang <quic_cjhuang@quicinc.com>,
+	Maharaja Kennadyrajan <quic_mkenna@quicinc.com>,
+	Sathishkumar Muruganandam <quic_murugana@quicinc.com>,
+	Sven Eckelmann <sven@narfation.org>,
+	Gaole Zhang <gaole.zhang@oss.qualcomm.com>
+Subject: [PATCH ath-next v5 09/15] wifi: ath11k: return the link descriptor of a dropped RX fragment
+Date: Wed, 23 Dec 2026 04:00:43 +0100
+Message-ID: <18e027c0196aab8c2e89f4871288b4a5c6e088a4.1797994596.git.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1797994596.git.julius@bairaktaris.de>
+References: <cover.1797994596.git.julius@bairaktaris.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,78 +128,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Some 12.3" 1920x720 bar displays advertise these preferred timings in
-their EDID:
+ath11k_dp_process_rx_err() returns the link descriptor of an entry it
+drops, and leaves that of a single fragment to
+ath11k_dp_process_rx_err_buf(). That returns it only when
+ath11k_dp_rx_frag_h_mpdu() fails. When the buffer id is unknown, the
+radio is down or in CAC, or the MSDU length does not fit the buffer, it
+drops the fragment and keeps the descriptor, which is then missing from
+the WBM idle list until the rings are set up again.
 
-  1920x720@60: 93.24 MHz, htotal 2100, vtotal 740
-  1680x720@60: 82.58 MHz, htotal 1860, vtotal 740
+Return the descriptor wherever a fragment is dropped. A fragment entry
+whose link descriptor names no buffer does not get that far; drop it
+like one that names several.
 
-The RK3328 pre-pll only accepts pixel clocks listed in
-pre_pll_cfg_table, so dw_hdmi_rockchip_mode_valid() rejects both modes
-with MODE_NOCLOCK, and these displays fall back to a scaled 1920x1080.
-
-Add 8-bit and 10-bit entries for both clocks. They reuse the divider
-settings of the existing 94.5 MHz (8-bit) and 88.75 MHz (10-bit)
-entries and use the fractional divider to reach the exact rate. That
-puts the VCO at 1321.28, 1491.84, 2477.40 and 2797.20 MHz, inside the
-range the existing entries already use. The resulting pixel and TMDS
-clocks are within 0.1 Hz of the requested rates.
-
-The RK3228 skips fractional entries, so it is not affected.
-
-The table entries were derived with the help of an AI coding assistant:
-it inferred the divider formula from
-inno_hdmi_phy_rk3328_clk_recalc_rate(), verified it against the
-existing table rows, and calculated the new fbdiv/fracdiv values. The
-rows and resulting clocks were reviewed and tested by me.
-
-Tested on a Libre Computer ROC-RK3328-CC with a 12.3" 1920x720 HDMI
-display: 1920x720@60Hz and 1680x720@59.997Hz work at 8 bpc (TMDS clock
-equal to the pixel clock). The 10-bit entries were calculated with the
-same method but not tested on hardware.
-
-Signed-off-by: Michael Peterson <MadMathMike@gmail.com>
+Fixes: 243874c64c81 ("ath11k: handle RX fragments")
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
+ drivers/net/wireless/ath/ath11k/dp_rx.c | 32 ++++++++++++-------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-Notes:
-    Changes in v2:
-    - Drop the Assisted-by line in the commit message (per review comment)
-    - Move request for stable out of the commit message (per review comment)
-    
-    Please consider this patch for stable (6.18.y, 7.3.y). I was able to
-    test both 6.18 and 7.3 using patched versions of Armbian on my v1 Renegade.
-    I was only able to test the 8-bit rows though, so I'm happy to drop the
-    entries for 10-bit if that is more appropriate for stable.
-    
-    Thanks for looking at this!
-    
-    v1: https://lore.kernel.org/linux-phy/20261223010925.312258-1-MadMathMike@gmail.com/
-
- drivers/phy/rockchip/phy-rockchip-inno-hdmi.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c b/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
-index c3d257a0f..9d51694a7 100644
---- a/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
-+++ b/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
-@@ -338,6 +338,8 @@ static const struct pre_pll_config pre_pll_cfg_table[] = {
- 	{ 78750000,  98437500,  1,  164, 3, 1, 1, 25, 0, 1,  1, 0,      0x0},
- 	{ 79500000,  79500000,  1,   53, 0, 2, 2,  1, 0, 3,  4, 0,      0x0},
- 	{ 79500000,  99375000,  1,  199, 2, 2, 2, 15, 0, 2,  2, 0,      0x0},
-+	{ 82580000,  82580000,  1,   55, 0, 2, 2,  1, 0, 3,  4, 0,  0xda741},
-+	{ 82580000, 103225000,  1,  103, 2, 1, 1, 15, 0, 1,  1, 0, 0x39999a},
- 	{ 83500000,  83500000,  2,  167, 2, 1, 1,  1, 1, 3,  4, 0,      0x0},
- 	{ 83500000, 104375000,  1,  104, 2, 1, 1, 15, 0, 1,  1, 0, 0x600000},
- 	{ 85500000,  85500000,  1,   57, 0, 2, 2,  1, 0, 3,  4, 0,      0x0},
-@@ -346,6 +348,8 @@ static const struct pre_pll_config pre_pll_cfg_table[] = {
- 	{ 85750000, 107187500,  1,  143, 0, 3, 3,  1, 3, 3,  4, 0,      0x0},
- 	{ 88750000,  88750000,  3,  355, 0, 3, 3,  1, 2, 3,  4, 0,      0x0},
- 	{ 88750000, 110937500,  1,  110, 2, 1, 1, 15, 0, 1,  1, 0, 0xf00000},
-+	{ 93240000,  93240000,  1,   62, 0, 2, 2,  1, 0, 3,  4, 0, 0x28f5c3},
-+	{ 93240000, 116550000,  1,  116, 2, 1, 1, 15, 0, 1,  1, 0, 0x8ccccd},
- 	{ 94500000,  94500000,  1,   63, 0, 2, 2,  1, 0, 3,  4, 0,      0x0},
- 	{ 94500000, 118125000,  1,  197, 3, 1, 1, 25, 0, 1,  1, 0,      0x0},
- 	{101000000, 101000000,  1,  101, 2, 1, 1,  1, 1, 3,  4, 0,      0x0},
+diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
+index 77576cbfeadfb..9040f0d5577a4 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_rx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
+@@ -3860,6 +3860,9 @@ ath11k_dp_process_rx_err_buf(struct ath11k *ar, u32 *ring_desc, int buf_id, bool
+ 		ath11k_warn(ar->ab, "rx err buf with invalid buf_id %d\n",
+ 			    buf_id);
+ 		spin_unlock_bh(&rx_ring->idr_lock);
++		if (!drop)
++			ath11k_dp_rx_link_desc_return(ar->ab, ring_desc,
++						      HAL_WBM_REL_BM_ACT_PUT_IN_IDLE);
+ 		return -EINVAL;
+ 	}
+ 
+@@ -3877,15 +3880,11 @@ ath11k_dp_process_rx_err_buf(struct ath11k *ar, u32 *ring_desc, int buf_id, bool
+ 	}
+ 
+ 	rcu_read_lock();
+-	if (!rcu_dereference(ar->ab->pdevs_active[ar->pdev_idx])) {
+-		dev_kfree_skb_any(msdu);
+-		goto exit;
+-	}
++	if (!rcu_dereference(ar->ab->pdevs_active[ar->pdev_idx]))
++		goto drop_frag;
+ 
+-	if (test_bit(ATH11K_CAC_RUNNING, &ar->dev_flags)) {
+-		dev_kfree_skb_any(msdu);
+-		goto exit;
+-	}
++	if (test_bit(ATH11K_CAC_RUNNING, &ar->dev_flags))
++		goto drop_frag;
+ 
+ 	rx_desc = (struct hal_rx_desc *)msdu->data;
+ 	msdu_len = ath11k_dp_rx_h_msdu_start_msdu_len(ar->ab, rx_desc);
+@@ -3896,17 +3895,18 @@ ath11k_dp_process_rx_err_buf(struct ath11k *ar, u32 *ring_desc, int buf_id, bool
+ 				sizeof(struct ieee80211_hdr));
+ 		ath11k_dbg_dump(ar->ab, ATH11K_DBG_DATA, NULL, "", rx_desc,
+ 				sizeof(struct hal_rx_desc));
+-		dev_kfree_skb_any(msdu);
+-		goto exit;
++		goto drop_frag;
+ 	}
+ 
+ 	skb_put(msdu, hal_rx_desc_sz + msdu_len);
+ 
+-	if (ath11k_dp_rx_frag_h_mpdu(ar, msdu, ring_desc)) {
+-		dev_kfree_skb_any(msdu);
+-		ath11k_dp_rx_link_desc_return(ar->ab, ring_desc,
+-					      HAL_WBM_REL_BM_ACT_PUT_IN_IDLE);
+-	}
++	if (!ath11k_dp_rx_frag_h_mpdu(ar, msdu, ring_desc))
++		goto exit;
++
++drop_frag:
++	dev_kfree_skb_any(msdu);
++	ath11k_dp_rx_link_desc_return(ar->ab, ring_desc,
++				      HAL_WBM_REL_BM_ACT_PUT_IN_IDLE);
+ exit:
+ 	rcu_read_unlock();
+ 	return 0;
+@@ -3977,7 +3977,7 @@ int ath11k_dp_process_rx_err(struct ath11k_base *ab, struct napi_struct *napi,
+ 		/* Process only rx fragments with one msdu per link desc below, and drop
+ 		 * msdu's indicated due to error reasons.
+ 		 */
+-		drop = !is_frag || num_msdus > 1;
++		drop = !is_frag || num_msdus != 1;
+ 		if (drop) {
+ 			/* Return the link desc back to wbm idle list */
+ 			ath11k_dp_rx_link_desc_return(ab, desc,
 -- 
-2.56.1
+2.53.0
 
