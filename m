@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798059161;
-	b=18KxKMNuu9fNksjm1WhARQBsHrZA/kjnoOWpypHdTaeMR5To7bgd6l6n77QcVWSOTcEL
-	 PokthWkNifQmb22jUkDivat4QTMm5R5XoWMVGgNJchCmj1on5nl/bN9R79g7LwnJb+I7o
-	 sqOIdSrIY+36ZvO8EwdKMuxU+slePhcdz6Dlkrzw6/qLcv8kQ+J9X3zi6FkJ28Eb67Fv0
-	 myooH4+aL4Vp4XRs7N7rJvcCEuWDFVPCO52keKMSMIm7K84oahetdosSuTdeRA6QYWavX
-	 FRKut35POSHN7GIhbhdTYURzWWiX3cnLpPP/ZtpuktFqvRZl/QpYgxq7iYkb7s3DDEg==
+	t=1798059162;
+	b=Na4AmiSxpvug0rupoMoShG3OTdtMIIFvh7v1Y6cG8fLyWsPU8Ugcq1N25gEit2kI2d+d
+	 eK83BQRUM/u+zyupJJExcHD3VPS+9bZiI8aLi74+3KxqoIurSpvUVipG53nwqqdmJMmHo
+	 wbSlfyMdv8Zw0ybxQYGAmjyHWDzKFLGPan3X215/TdwU0flSwsKH02f2IyDosPbANk3yr
+	 2EtqTnpbEZuE0+s+bAwA5OBsqQWNY7fQQhSzzElpAfkRlRp6SXWVkIF0b5OKS0D7TBuF6
+	 FGVgNv29uqieRT/0T6gyiyKe7+99eMflLXwmCWjBlGktVEtZm4MpLyXUtHDn00MvCFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798059161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798059162;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WXe7FyxtlQjt/xodeTRwY+CO2cx+xg2RQQB/XEMKQuo=;
-	b=k5eKgJgN0Wl5jJNPgRv1qUqAuHflYkR7R75XZH3v8Nf2awBi28DqQPDhrxjgAtvA4qbu
-	 tpOl7zFDnvTARFU0AoIe5+E7Ef168H+X5QxOyD6kcVeX3Kz5HYqjdNOoSZ9H1L8vsmlr9
-	 FUXlNS25fYNqEr842OdtNzAwyVvPVRkdBGxw1+Fr1/VgGUnbFsDwehTJJRHpNcm0wUXty
-	 ro9zmhGy+jYg0fmy1lGxRI71dKD0S3RE2ZbqL3Utm1+EEMB+kkBTzkVkVWu+c8zDIu/Fc
-	 rdZcvNCTfXPFkRywkMUWy2YDkZHOpv/wAABNjBOyr3Y7OxcwE7WERm8XGdFhYLFuLMw==
+	bh=6g88U/kr7+1VC48NilpSRBe739jnzVEjP/H/Bb6NRZs=;
+	b=LzrmCruc1f8BibnfScnMdbNDPzhoBdqYfCkVuxemyou8O5ozn93Gh0qh0KvzRNTUb6wV
+	 bCHqvv5+3EzCk9DxyMq+dt0QS5iTgj+XSe/lp5WJ0QcvEDOLORtHbEwa8RH6eHWIKEUoe
+	 0q6ov8l282o3v5kaeGaIAGPtNctXGEDkvvfFnH9EuT4CJKCibi9uozAuP4lhcHHKs9CRW
+	 RXw7+W8/Xb1tgH21KSjDqeVdpPs4wSDP9ixgi1mtiC4rNRaYYc3Qos/mmiUbYME1r2HRH
+	 bEjxP1HLdfuTmtgD7PkWvJ5QzPhlML4HKfnlliZBp5KepkygzOgwsOpyGyp6CFhM2eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DUWzli86;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JeF5hKjL;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E85F606A680
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 20:52:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E85F606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C2BC606A33B
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 20:52:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C2BC606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DUWzli86
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso21190565e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:52:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JeF5hKjL
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4eff4679153so1677362f8f.2
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:52:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798059159; x=1798663959; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798059161; x=1798663961; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WXe7FyxtlQjt/xodeTRwY+CO2cx+xg2RQQB/XEMKQuo=;
-        b=DUWzli86eZAd6PPRB7o63G9fR0ab5w44ExZr4gYIuf/XSbCSk8am4N5uXzKTqtwG+p
-         IffCXxpKn0NLefKMOl//2cLEdhslyoN6jjGC1D6SqS4qGWy4D7g8nzKm8Gigx73MCwTc
-         brbNiEZzqpPWUd51LfkzmP+YzD8fBb+nuKMOXR9Me0D3y/uwE8FDUQ0dL53b0LZ7mUKf
-         t0fmzxI8ncc8CqzDlU7EX+GmpX+wOvr4gdtJxqNXQnVhHeKS9yDOvgoy4QddTpigKOzT
-         N7xScYi8zocO1EnZqtAgcvHmMeTw7ZbjzGuH4Rh71ifYy6Y14x3WAIKJQkS8N1xHTxmU
-         SRpQ==
+        bh=6g88U/kr7+1VC48NilpSRBe739jnzVEjP/H/Bb6NRZs=;
+        b=JeF5hKjL8zHutbUOfoqTQIf5kXJMSAFlyPbNzVWbvDHIy9Ip6B2ogPr6l0fRmr9PTA
+         o+eyVu59nEE2MWuwZXWu41B+mzUxGPMAWiJhhQHr6f6XQqEnTIzcGp9YRPsEKKLC69n5
+         yHy/oa2S+Dne1Hy50iKCnG2xnuuBytuEBLpnkA1btcNZmy6uZ7OwzaeRmt64cl92K1Vp
+         JXzP9VcB8UZUhrfJBnNlueXzCQdcUZ6H7R319wnm/umilFOQekYpPx0QEvnbO/bPyDZ6
+         IEGbNdn6GA8j+EAcXZK7/cFrS62VTnMUOIJkAKrNE13xv8QZgP3hOBhxEP5B16GYTLNj
+         /7Zg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798059159; x=1798663959;
+        d=1e100.net; s=20260707; t=1798059161; x=1798663961;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WXe7FyxtlQjt/xodeTRwY+CO2cx+xg2RQQB/XEMKQuo=;
-        b=ElO1N2fwce0KFyiqBIejWuCT4TzctlbSZTwTTYpQ5NESHcKRlQFYxGAbg+zAGBn36Z
-         819nXOaVRBtUb+zTdIq9QnCDPydHEh7lLaTd8oGJJvzz+kPaWKi/pAJbSDZbtq6WRMjq
-         qp25yFso9A275U/bMJsz2jgeSQ0J/X8i5nVsVX+uyyG9MP1OXbGhJFiyCAu7SfYH19zC
-         q1Ohk9s3lxTN5uXdsZJIHSASl+xXMjryYmX0NrbGQHHsq2FMqMroWIubOfSRtdJ6qt06
-         5gcWsFP6wW9JmYUb8NxxmGb/BHx7pqOcdW2tlMC2yLnZrdhNTuhsniu9LPDJCVtfrYy9
-         0EWw==
-X-Forwarded-Encrypted: i=1; AL+hErFURfmtQGAyQpLK1L1vL/UalmL66lOVO3etOE5d3oRvbw33/KBEbiJNN6A8r7wAAAxZRSiqi5qY2X1lxA0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFe4MKKM3iRlNzwmWC4d7UVDeNMSA2+FacWUy0f4wDSQKakBW8l
-	PNzCR8LkZKePFTOWM/RlE8jHD72zfYk6OsTpw87085HkgMYXRl6tShM6Y3ic3g==
-X-Gm-Gg: AZFdTZcNncxGVE6oOwTCmlLDSS6uXE40U+8gbD7jpED5nzOHa6jazAKrQZCahestpRY
-	7V1kHg/9bbCKOxgxy9QKJD5giEQm+CGzfz06UjjjR/H9t69vkQ5cSTOLh7yFU+WK3op1dmzHzkd
-	IQrgIcmrLF3k9DeUdFAnJE6XjUwUu4x5OL/7wnTr+gYvQZozOoJ7+WtF3yC8hwDp86UEwOp+MHo
-	nM7b9qHxsjhNw6lrBF/PHzGVOB4XcrHhpFFhZZvklLsDBwWE7poY8IsfGGXc2ENCj/cKuMvE9jV
-	hHgReNhZb5w6zjQ0fC+7f0yvgidTOgNJvX3tL7t8gno6/Av+fYbCwymDVBPD7ZwX5EOqzY4l7TN
-	5H9IrULvWeSiVwbRkBw0Jr3+nsxoBqRdZmTeYyr4+19uC8nrR6koUenZPlQPAqaclm8hcRXFSP6
-	j+QP56jl9j1In6foaXjgq3k7z9UA4UbBQ5LK6PDliGLllS2/r/9W1cieH35llJ9NhWJaM0m2UfQ
-	POmR3flHsc7hKviXbuNTq1g+iR3gqtS/m1wih7RlqXfvZ2Czh0QfjbALpuR6ihC2CNDkj5uurG6
-	AJvdEDCEKEUMpO1w0rxd2Xsj2q/I1NIMogLEwTuuUwrtiBIHd5qFY+uY5b/We99F4hacAv6F
-X-Received: by 2002:a05:600c:83c4:b0:4bd:cf7e:566e with SMTP id 5b1f17b1804b1-4bdcf8c03e3mr112914625e9.15.1798059159269;
-        Wed, 23 Dec 2026 12:52:39 -0800 (PST)
+        bh=6g88U/kr7+1VC48NilpSRBe739jnzVEjP/H/Bb6NRZs=;
+        b=L/jHK6QUNT/W1eQbEcFAK/8cY2WmJRsUyvOUTe57ZKyHIK2PV2TW43ZmtOldDSwASg
+         X2MQ5ZmcoxBLJTuvMFji0FpWTZegNvFTh3jUKeJhw6lqaBnziSBicA7cu2ox/u9RpdcL
+         hu+bc4WyOJnhL4C3hsDU18FM/87fZEpPRpSIcsvG+RqZXQUfcALvKm0g+/823RmD8NDr
+         Invy7yyarySeBodMs+jvN7QcSbjUOUfJTWb2Iv5imgWNVSEGz9lFki1D57rjVmPabtM4
+         93jsuIjof0xA8Qi6hm7025mcgnbOP49pNKP5AcT2vJSlVuetpfbugm1pX3IsJWM9j0QY
+         FwNQ==
+X-Forwarded-Encrypted: i=1; AL+hErFfIPEv8XsvEkgp1DJl4uY3xar1rlxOh4V7Yn6qjN9SumEUZYwPawPxyIx/eM8xZA+8UqRMkIXhmKXIclA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFL7dNFpno7kKV8s9F2/uDVGRc4+muiEjR17JBn0GJLUX7ufF60
+	qjfc2HM5dc0z0ZBJq8dDn/PDPJIrzbz9DpHDZkec+svkHArqOCnwowCa
+X-Gm-Gg: AZFdTZclsidNW6FOygKNgdiyWqSvbJRjE3U9Shj+9VVtlKq3s17E2rDutHbyH+Out8F
+	Ja0V7rwEaCuWy2MslhHHepTZlSzubHZFtgOxco2nvZOj6UE84Frx3KzeTjx+iIFxW4RslJWpzhw
+	SjQM9wvRPZ3UE+DaKwF4cG95NNfD2VWDaoBllaNto/6U5hRQkSmD2YYmRerr9Gmrz1KGXUpt4Ea
+	m3GZZ+NIbmaEKflMriF+qtfhdEVWYqxiPfz0XLrhSgXLNQjWhCOn6RP+UJ1hDR2jmW/o5tmK08b
+	hbijhsGegshGasjUQG3utdKhFMK939UGM3FgJ6ftxmx0mMVzdBRVzpOmnZ89MLwSjR1sIGuecQZ
+	6N9FVxDfnxRldlI15twgyMxlIIf4vQBag6hqvrRgPZA6dFusZY3u8rnQNjPG52lOJLbxyhijSAD
+	VYJD95Te9eX6HR5x+8/Dj5RiQA8DIwUhh74MH9h9d9SWKJqzPkw+gMhdbWrbxXJqGSEWS4LBEBJ
+	c6MIkS8bHtmjbACf+MFxMx0mF0hjy+Zx4G6fTZDJLaENRpP0RgsKtsn7EjN/ZRfwQQaJK0UrHKG
+	K1bcKHRioz2cEZDw4LDV320IMCYWozQENKVYGHB2rH5z2HYgJaUCzRNII7ksduif439P7/tg
+X-Received: by 2002:a05:6000:24c4:b0:4f1:4ee7:4309 with SMTP id ffacd0b85a97d-4f14ee74342mr687293f8f.3.1798059160696;
+        Wed, 23 Dec 2026 12:52:40 -0800 (PST)
 Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm30726620f8f.21.2026.12.23.12.52.37
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm30726620f8f.21.2026.12.23.12.52.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 12:52:38 -0800 (PST)
+        Wed, 23 Dec 2026 12:52:40 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: Thomas Zimmermann <tzimmermann@suse.de>,
 	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
@@ -89,9 +89,9 @@ Cc: David Airlie <airlied@gmail.com>,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH v2 2/3] drm/mipi-dbi: Move the CPU access out of mipi_dbi_buf_copy()
-Date: Wed, 23 Dec 2026 21:52:32 +0100
-Message-ID: <20261223205233.1381910-3-angelo.compagnucci@gmail.com>
+Subject: [PATCH v2 3/3] drm/mipi-dbi: Send the damaged areas separately
+Date: Wed, 23 Dec 2026 21:52:33 +0100
+Message-ID: <20261223205233.1381910-4-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261223205233.1381910-1-angelo.compagnucci@gmail.com>
 References: <20261223201438.1149639-1-angelo.compagnucci@gmail.com>
@@ -107,102 +107,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-drm_gem_fb_begin_cpu_access() syncs the whole framebuffer when its
-buffer is imported. mipi_dbi_buf_copy() calls it for each copy, which
-is too much for an update with several copies.
+The plane update merges all the damage clips into one rectangle, and
+sends all of it. When something changes at two corners of the screen,
+the whole screen goes over SPI.
 
-Call it in the plane update, as other drivers do, so that the next
-patch can copy several areas with one sync. This also covers the path
-that sends the framebuffer without a copy.
+Send each damage clip separately when this is cheaper. The X server
+(modesetting driver), Weston and wlroots already pass separate clips, so
+they can benefit without changes.
 
-ili9225 is the only other user of mipi_dbi_buf_copy(). It keeps one
-sync for each copy.
+Setting the window of a clip takes about 0.2 ms on the board below, as
+long as sending 256 pixels. Add this to the size of each clip, and send
+one rectangle as before if the clips cost more. So many tiny clips, or
+clips that overlap, don't get slower, and the number of clips can't make
+an update longer than before.
+
+Time for one update on a 480x320 ILI9486 display, RGB565, with the SPI
+clock at 20 MHz, best of 20:
+
+                                   before      after
+  2 small areas, far corners       144 ms     2.4 ms
+  32 areas on the whole screen     114 ms      36 ms
+  7 areas of a user interface       64 ms      43 ms
+  1 small area                     2.1 ms     2.1 ms
+  whole screen                     144 ms     144 ms
 
 Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
- drivers/gpu/drm/drm_mipi_dbi.c | 31 ++++++++++++++++++-------------
- drivers/gpu/drm/tiny/ili9225.c |  4 ++++
- 2 files changed, 22 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/drm_mipi_dbi.c | 38 +++++++++++++++++++++++++++++++++-
+ 1 file changed, 37 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/drm_mipi_dbi.c b/drivers/gpu/drm/drm_mipi_dbi.c
-index 1583f7248573b..55c22daf381ac 100644
+index 55c22daf381ac..d216691ced583 100644
 --- a/drivers/gpu/drm/drm_mipi_dbi.c
 +++ b/drivers/gpu/drm/drm_mipi_dbi.c
-@@ -174,6 +174,9 @@ EXPORT_SYMBOL(mipi_dbi_command_stackbuf);
-  * @swap: When true, swap MSB/LSB of 16-bit values
-  * @fmtcnv_state: Format-conversion state
-  *
-+ * The caller has to call drm_gem_fb_begin_cpu_access() before, and
-+ * drm_gem_fb_end_cpu_access() after.
-+ *
-  * Returns:
-  * Zero on success, negative error code on failure.
-  */
-@@ -184,11 +187,7 @@ int mipi_dbi_buf_copy(void *dst, struct iosys_map *src, struct drm_framebuffer *
- 	struct mipi_dbi_dev *dbidev = drm_to_mipi_dbi_dev(fb->dev);
- 	struct drm_gem_object *gem = drm_gem_fb_get_obj(fb, 0);
- 	struct iosys_map dst_map = IOSYS_MAP_INIT_VADDR(dst);
--	int ret;
--
--	ret = drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE);
--	if (ret)
--		return ret;
-+	int ret = 0;
+@@ -29,6 +29,7 @@
+ #include <video/mipi_display.h>
  
- 	switch (fb->format->format) {
- 	case DRM_FORMAT_RGB565:
-@@ -223,8 +222,6 @@ int mipi_dbi_buf_copy(void *dst, struct iosys_map *src, struct drm_framebuffer *
- 		ret = -EINVAL;
- 	}
+ #define MIPI_DBI_MAX_SPI_READ_SPEED 2000000 /* 2MHz */
++#define MIPI_DBI_CLIP_COST 256 /* pixels */
  
--	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
--
- 	return ret;
+ #define DCS_POWER_MODE_DISPLAY			BIT(2)
+ #define DCS_POWER_MODE_DISPLAY_NORMAL_MODE	BIT(3)
+@@ -339,6 +340,30 @@ int drm_mipi_dbi_plane_helper_atomic_check(struct drm_plane *plane,
  }
- EXPORT_SYMBOL(mipi_dbi_buf_copy);
-@@ -363,12 +360,20 @@ void drm_mipi_dbi_plane_helper_atomic_update(struct drm_plane *plane,
- 	if (!fb)
- 		return;
+ EXPORT_SYMBOL(drm_mipi_dbi_plane_helper_atomic_check);
  
--	if (drm_dev_enter(plane->dev, &idx)) {
--		if (drm_atomic_helper_damage_merged(old_plane_state, plane_state, &rect))
--			mipi_dbi_fb_dirty(&shadow_plane_state->data[0], fb, &rect,
--					  &shadow_plane_state->fmtcnv_state);
--		drm_dev_exit(idx);
--	}
-+	if (!drm_dev_enter(plane->dev, &idx))
-+		return;
++/*
++ * Setting the window of a clip takes as long as sending some hundreds of
++ * pixels. Send the clips separately only if this is cheaper than sending
++ * one rectangle around all of them.
++ */
++static bool mipi_dbi_send_clips(const struct drm_plane_state *old_plane_state,
++				const struct drm_plane_state *plane_state,
++				const struct drm_rect *merged)
++{
++	int max_cost = drm_rect_width(merged) * drm_rect_height(merged);
++	struct drm_atomic_helper_damage_iter iter;
++	struct drm_rect clip;
++	int cost = 0;
 +
-+	if (drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE))
-+		goto out_drm_dev_exit;
++	drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state);
++	drm_atomic_for_each_plane_damage(&iter, &clip) {
++		cost += MIPI_DBI_CLIP_COST + drm_rect_width(&clip) * drm_rect_height(&clip);
++		if (cost >= max_cost)
++			return false;
++	}
 +
-+	if (drm_atomic_helper_damage_merged(old_plane_state, plane_state, &rect))
-+		mipi_dbi_fb_dirty(&shadow_plane_state->data[0], fb, &rect,
-+				  &shadow_plane_state->fmtcnv_state);
++	return true;
++}
 +
-+	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
-+
-+out_drm_dev_exit:
-+	drm_dev_exit(idx);
- }
- EXPORT_SYMBOL(drm_mipi_dbi_plane_helper_atomic_update);
+ /**
+  * drm_mipi_dbi_plane_helper_atomic_update - Display update helper
+  * @plane: Plane
+@@ -354,6 +379,7 @@ void drm_mipi_dbi_plane_helper_atomic_update(struct drm_plane *plane,
+ 	struct drm_shadow_plane_state *shadow_plane_state = to_drm_shadow_plane_state(plane_state);
+ 	struct drm_framebuffer *fb = plane_state->fb;
+ 	struct drm_plane_state *old_plane_state = drm_atomic_get_old_plane_state(state, plane);
++	struct drm_atomic_helper_damage_iter iter;
+ 	struct drm_rect rect;
+ 	int idx;
  
-diff --git a/drivers/gpu/drm/tiny/ili9225.c b/drivers/gpu/drm/tiny/ili9225.c
-index 3b1f3b9a0abe9..4a66bf00c5e11 100644
---- a/drivers/gpu/drm/tiny/ili9225.c
-+++ b/drivers/gpu/drm/tiny/ili9225.c
-@@ -113,7 +113,11 @@ static void ili9225_fb_dirty(struct iosys_map *src, struct drm_framebuffer *fb,
- 	if (!dbi->dc || !full || swap ||
- 	    fb->format->format == DRM_FORMAT_XRGB8888) {
- 		tr = dbidev->tx_buf;
-+		ret = drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE);
-+		if (ret)
-+			goto err_msg;
- 		ret = mipi_dbi_buf_copy(tr, src, fb, rect, swap, fmtcnv_state);
-+		drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
- 		if (ret)
- 			goto err_msg;
- 	} else {
+@@ -366,10 +392,20 @@ void drm_mipi_dbi_plane_helper_atomic_update(struct drm_plane *plane,
+ 	if (drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE))
+ 		goto out_drm_dev_exit;
+ 
+-	if (drm_atomic_helper_damage_merged(old_plane_state, plane_state, &rect))
++	if (!drm_atomic_helper_damage_merged(old_plane_state, plane_state, &rect))
++		goto out_drm_gem_fb_end_cpu_access;
++
++	if (mipi_dbi_send_clips(old_plane_state, plane_state, &rect)) {
++		drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state);
++		drm_atomic_for_each_plane_damage(&iter, &rect)
++			mipi_dbi_fb_dirty(&shadow_plane_state->data[0], fb, &rect,
++					  &shadow_plane_state->fmtcnv_state);
++	} else {
+ 		mipi_dbi_fb_dirty(&shadow_plane_state->data[0], fb, &rect,
+ 				  &shadow_plane_state->fmtcnv_state);
++	}
+ 
++out_drm_gem_fb_end_cpu_access:
+ 	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
+ 
+ out_drm_dev_exit:
 -- 
 2.53.0
 
