@@ -1,95 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798012788;
-	b=FUj6lxgTLRp9WMSCjmqGKDKrPUZvW/9mRL94qeg85LPFMH2ueMqkiMfSYslLJNWU/Lqt
-	 jDVFvPCrNiUZVkyQunkqqRt1bdcX5+7Vi438e7iI6h7KaD/UrUFPlHD46UZyIHkZ/mNjl
-	 bfW9Zb+RIdpqCZrYDEpn4Aq1WJvHdHxmlUkFfmHeT93FoTtZVkbK0vLoreHd5dsZ22JD/
-	 JPznh6wvdVP+hoYiBd5zH1N62dvonZHOeIpKnzXHxbBRIn63mV1/9zj861ylhhoXiIjCO
-	 hU3nD4XYuPHuT3Dad5TsqA/KcAeIc4Qe2Zt310434a7JMYu+bGdwn1VMjVseMFGdqHA==
+	t=1798012790;
+	b=1RYBe3CqolxsjMXMsBLkk0Dp+LnChC+qT/dYsbBzXsVLlhByzkbp7rfkjrC21DgctSOZ
+	 EUiLiBLiMQu5BxfxK7LrihRnPCbqcWcgkw1B1T2bZHOtqnJyNydKIQwDVlDRdP3Z+66oF
+	 NjGGpKazSRPU0rtvTY9H/ExMEs/c92XAfHC7YAnD71zz+ffZVBO7wnr6kSB/ajtY1KUCp
+	 Hyxm7/UJpjlsS3+ylOyeRc7Qwq4K911AY/dL7LEvXz9kXCi5/VniO38LitVas9rIosVPo
+	 1jI7TbegWg5PCxjGgXLTSHu9QTJzs3sc3LhpG9edZo/e0K+bDZJlI9ICVTunkH5A0Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798012788;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=pk6G9oSPvLa7M/7vmGK9w6UXCAHXhQO2X9L3xBUjiH4=;
-	b=RaLa/3m40safaQf/82+05EkI7RMGiS+J124DRWgIDY+FU1eMRvuGqIXlDoc/rfVUgOWe
-	 fwiLWXHR1lmFcQwll7GPMKXItTSe2rZTT6jZW/4siDpwfXU1SR5p4QDbKPHgk6aPRDY0x
-	 WwJHR83XbT2peVXjZ2UL9ZJzy9RxVCnVJNG29odBdRoNmZCzebP4GXiyn9KtY5xyM8YRh
-	 +6jcGAz93foo4hP+y9Y1IOu0lEL2NQXyKoff+3rbSx9qAVdkyI6dAa38AkzhMxfumZzsF
-	 pq343X1WiNEMqV5IkYXXN2QyCiUBKR7/pCKGSK+MuhBf1jeif/PYXOKmEpzZ8QM000Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798012790;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Subject:From:To:Cc:Date:Message-ID;
+	bh=MfXcQL6uxE8ezJzKz+IcYO4bvsBU+W+ekJ9kT0WSCqs=;
+	b=2U67lTu7ZdVnq6ThgGRj1tBInghiFJokHNrx+ZOG08WUW5oBkVXiee2I80YXCM1DMWfb
+	 duAPgfwui6ti+hdaVkTcvt3xU2Rqo5gihZIay74CKfjZYwXOWbaI/YtYnNSvyQQxoWG9W
+	 kNdLsrkxKiCgv1XWtBYfiwCqtC7+2aHByXpkumGRI5dnUwoorlNer8DWtA8mLrZHaRO3L
+	 7Wv9wmehQh2GAp29E8y0sLvXeJoWfXf1ex3+dJ+eX6wnYK0P7ENaWAvYBApvtDnPjvkaE
+	 et2P3iNcQEjp5GMZa2c9PvCSrCDLNhqlUs/+Us/KOZw8EJSmeUwMSa8ncZHCrVRU9aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nDV5fKTj;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xtCoNP7F;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D964D606A333;
-	Wed, 23 Dec 2026 07:59:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D964D606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD995606A334
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:59:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD995606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nDV5fKTj
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xtCoNP7F
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-15ea896ddc8so2018161c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 23:59:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798012787; x=1829548787;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=pk6G9oSPvLa7M/7vmGK9w6UXCAHXhQO2X9L3xBUjiH4=;
-  b=nDV5fKTjuUMSUr7Vh5zpvZ+KPHiremhPLZggrPs6cbOU16xLMr2kkeJw
-   IXkURa6VEXFIG1aRVAG3+wcR4QA9L8+50zKlf7tP/Tr1wpgNwkDTgt9dP
-   xE+EG3J5jsJF5xk6of08GWr8xzqBsc9CeidtQmYCSEobS8DGCVbVu/ZGr
-   +L10oxqJnELzGU5l7/d6imAbTPCfVOtcLxMaw2TGN6tEPy2gnn9PhozgJ
-   urTYm31WSjVtwYUuSZSkLCNwkgUKu0eE5qliLjx3XOs0XwuNnLfk86jB9
-   71Nt6wo4XkK/lyw6WdZv2Pc6EAiiJdlAgf4ijrwNdao4xah7RmJLpjswW
-   w==;
-X-CSE-ConnectionGUID: RYb6tHbfTteVTQdP2bQ/Cw==
-X-CSE-MsgGUID: mJ1cySvXRcuP412MP3+8dQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7053300"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7053300"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 23:59:46 -0800
-X-CSE-ConnectionGUID: zHHJsK8US2q5q9tMqFWWEg==
-X-CSE-MsgGUID: OTj4BcwRRPaQmiY2Ss65hw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="15893645"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa002.fm.intel.com with ESMTP; 22 Dec 2026 23:59:40 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgHG6-000000001FD-3L3H;
-	Wed, 23 Dec 2026 07:59:38 +0000
-Date: Wed, 23 Dec 2026 08:58:55 +0100
-From: kernel test robot <lkp@intel.com>
-To: Kai-Heng Feng <kaihengf@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
-	Bjorn Helgaas <helgaas@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"H. Peter Anvin" <hpa@zytor.com>, Rob Herring <robh@kernel.org>,
-	Jon Mason <mason@myri.com>, Jesse Barnes <jbarnes@virtuousgeek.org>,
-	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	mochs@nvidia.com, Kai-Heng Feng <kaihengf@nvidia.com>
-Subject: Re: [PATCH v2 4/4] PCI: Test pcie_bus_perf MRRS tuning with KUnit
-Message-ID: <20261223084339.sW0bRioU-lkp@intel.com>
-References: <20261222081254.35582-4-kaihengf@nvidia.com>
+        d=gmail.com; s=20260707; t=1798012789; x=1798617589; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MfXcQL6uxE8ezJzKz+IcYO4bvsBU+W+ekJ9kT0WSCqs=;
+        b=xtCoNP7FjDCwDepQrU/FAaDv6zJoQwKbIbAtyuEB89jTytWXwFwm/aDrWoopCqs+CT
+         OmkwEFiBDl0ktbEGri/xs5bicBCRNBDb1TSvSvnqi8N4LyYda6bzsx3gh2EcvT4KPIvC
+         Vjz9z0aw9xEeDe+mNaWqGsLW2QHu1Cekg05ICTmY1mDDQuQugX6FzkOLirtc4kCbLsrg
+         GVDUAoNagPIZDW5hhl8rB2irfQF6S1oPoCHKyIwPWHUu2xv5R0XfCdYWCSsop46xdGCz
+         DtmmrUbRgLR6m0N1E2NzCTjveaMJWso4yfKiqLDe1elid12dHqZpsSnvd1QY/iareTDT
+         p+Xg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798012789; x=1798617589;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MfXcQL6uxE8ezJzKz+IcYO4bvsBU+W+ekJ9kT0WSCqs=;
+        b=XPBsYIPtokXnqMlIUNGJkS3ntKWt9401sj/GbFroyu0NyN1vANIQVvYhl0U6qv8v3M
+         uxqgt73VPmWhCcwB4cBN8M0f0Fwu/E+BHQws2K1/ZHUXtwskYyGYQ3tfvLOfOVhqaZzU
+         wT85xicUCfCVtCDwupOcK22M09qSxLkykN7obndX0A2/WDQL0OWQGrLZCW4qhglXatMi
+         7mywO+cEG/IqpVvyhLaDGpsSMtg25zJ/aVtcrDpikp5kOK9GXAJS3H3GADkOwUT6U0QH
+         Bix3VFg6W3NU4nfCAdDW2JhvKqL2WbgaxkLr5QJoOUIG825n1KrpbmB1znud8LGDI8/R
+         Z6qw==
+X-Forwarded-Encrypted: i=1; AL+hErGoPn3T5dbdn4jsV6jBNEBEDzrDXJxv1079BOoDZPOwMnI+vhFWAwuTcseood+Y3syUZFD24ivRbLzz7h8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEokhu1C9ejTYjQlMIjWl40SyL2MVOYNj+4c4GVR1e+u7MvJ7Uy
+	35NAjdn09ABUN9q5WbGJFOs27KEVVk+7s6IdafrCva31uUEBvBMfX3+w
+X-Gm-Gg: AZFdTZdSW/R9QhveGI26wwlacP2oiTfR0zihjR8OYRmZAADCVM99/+d4R87kstgI6qI
+	3YItlRJ2zmhTKPK1dd/YB57XRNEBv6L6vZsyckx8aQ4Yxf2MEpBDX2kmcbCtJ9d2HNjisTvwsf9
+	b+MYYirpx6cqebbn7wrgxN3zIQH8GfXjjLggkzfdAhW+egra3I5jTftmGrdUfEsAbiO12j+6dxH
+	JbmvtSUZ4QZiIrkeHUCMkuZTBNxWrhSishb1U1Q9vmUToZat06PwizZeZdGiWARX9NF4GULT3zh
+	G3cKL1kPH9krIBpECY28GzYdsod5tS/0opCMvhzpfIECT4YlKVNL2DxV/951f9WSECMvgRbUF7n
+	yF9tETqkV1zUkoMj0sSLLgEqWlBKl5E5uskXNhFSPYZf193o1xDvhuzLIQGevB2ekiAYMfDUN/n
+	pTDohnvw/6vR2sFiEmkyWc0PTIfjsxIvkrORdBieLZ5ee7cvUUxlGsKgag2fToqhliTCr4Idvgk
+	eBL4hVdJLEcVK2zaHXir/d0aJpe/qO7Ll3vzwhvXxc7medhVEJdeSzTzrmVvOls+Q7YNJPSHPbU
+	/pX9k6rvFxXkjvOR43l/WKcd4AbuzUqQ/OGJ0CkV8GNutnMoD8RZk9mc9AJAqA==
+X-Received: by 2002:a05:7300:3082:b0:38d:ee1:4198 with SMTP id 5a478bee46e88-38d0ee1461bmr1358651eec.22.1798012788878;
+        Tue, 22 Dec 2026 23:59:48 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a30030bsm42837454eec.9.2026.12.22.23.59.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 23:59:48 -0800 (PST)
+Subject: [PATCH] scsi: qla2xxx: Free exlogin and exchoffld buffers in
+ qla2x00_mem_free()
+From: Alex Guo <alexguo1023@gmail.com>
+To: Nilesh Javali <njavali@marvell.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 07:59:39 +0000
+Message-ID: <179801277967.3145053.8155719947455161012@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,59 +92,53 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222081254.35582-4-kaihengf@nvidia.com>
 
-Hi Kai-Heng,
+ha->exlogin_buf and ha->exchoffld_buf are DMA-coherent buffers
+allocated lazily during chip setup, in qla2x00_set_exlogins_buffer()
+and qla2x00_set_exchoffld_buffer(). qla2x00_remove_one() frees them
+explicitly, but qla2x00_mem_free(), the common teardown helper used by
+the probe failure path and by qla2x00_disable_board_on_pci_error(), does
+not.
 
-kernel test robot noticed the following build warnings:
+If probe fails after qla2x00_setup_chip() succeeded (for example
+qla2x00_initialize_adapter() fails later, the DPC thread cannot be
+created or scsi_add_host() fails), qla2x00_free_device() and
+qla2x00_mem_free() run and the buffers are leaked when ha is freed.
+The same happens after a PCI error disabled the board, because
+qla2x00_remove_one() then returns early before its own frees.
 
-[auto build test WARNING on pci/for-linus]
-[also build test WARNING on v7.4]
-[cannot apply to pci/next linus/master next-20261221]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Call qla2x00_free_exlogin_buffer() and qla2x00_free_exchoffld_buffer()
+from qla2x00_mem_free(). Both are no-ops when the buffer is not
+allocated, so the existing calls in qla2x00_remove_one() stay valid.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Kai-Heng-Feng/PCI-Verify-MRRS-programming-and-retry-smaller-values/20261222-161252
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git for-linus
-patch link:    https://lore.kernel.org/r/20261222081254.35582-4-kaihengf%40nvidia.com
-patch subject: [PATCH v2 4/4] PCI: Test pcie_bus_perf MRRS tuning with KUnit
-config: csky-randconfig-2200-20261222 (https://download.01.org/0day-ci/archive/20261223/20261223084339.sW0bRioU-lkp@intel.com/config)
-compiler: csky-linux-gcc (GCC) 12.5.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223084339.sW0bRioU-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261223084339.sW0bRioU-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   In file included from drivers/pci/of.c:20:
->> drivers/pci/pci.h:135:31: warning: 'enum pcie_bus_config_types' declared inside parameter list will not be visible outside of this definition or declaration
-     135 |                          enum pcie_bus_config_types mode);
-         |                               ^~~~~~~~~~~~~~~~~~~~~
-   drivers/pci/pci.h:137:44: warning: 'enum pcie_bus_config_types' declared inside parameter list will not be visible outside of this definition or declaration
-     137 |                                       enum pcie_bus_config_types mode);
-         |                                            ^~~~~~~~~~~~~~~~~~~~~
+Fixes: b0d6cabd355a ("qla2xxx: Enable Extended Logins support")
+Fixes: 2f56a7f1b5d8 ("qla2xxx: Enable Exchange offload support.")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+---
+    
+    Similar fixes:
+    - f305a7b6ca21 scsi: mpi3mr: Fix throttle_groups memory leak (missing release in the free path)
+    - dc035d4e934e scsi: qla2xxx: Avoid that qla2x00_mem_free() crashes if called twice (mem_free is expected to be idempotent; the helpers used here NULL their pointers)
+    
+     Build: Compile-tested with x86_64 allmodconfig: drivers/scsi/qla2xxx/qla_os.c.
 
 
-vim +135 drivers/pci/pci.h
+ drivers/scsi/qla2xxx/qla_os.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-   131	
-   132	int pcie_read_mps(struct pci_dev *dev);
-   133	int pcie_mrrs_limit(struct pci_dev *dev, int rq, bool bus_locked);
-   134	int pcie_set_readrq_mode(struct pci_dev *dev, int rq,
- > 135				 enum pcie_bus_config_types mode);
-   136	void pcie_bus_configure_settings_mode(struct pci_bus *bus,
-   137					      enum pcie_bus_config_types mode);
-   138	int pcie_program_mrrs(struct pci_dev *dev, int limit);
-   139	
-
+diff --git a/drivers/scsi/qla2xxx/qla_os.c b/drivers/scsi/qla2xxx/qla_os.c
+index 3c412c7fb6fe..cff79e023b63 100644
+--- a/drivers/scsi/qla2xxx/qla_os.c
++++ b/drivers/scsi/qla2xxx/qla_os.c
+@@ -5038,6 +5038,8 @@ static void
+ qla2x00_mem_free(struct qla_hw_data *ha)
+ {
+ 	qla2x00_free_fw_dump(ha);
++	qla2x00_free_exlogin_buffer(ha);
++	qla2x00_free_exchoffld_buffer(ha);
+ 
+ 	if (ha->mctp_dump)
+ 		dma_free_coherent(&ha->pdev->dev, MCTP_DUMP_SIZE, ha->mctp_dump,
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.43.0
+
