@@ -1,100 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798046632;
-	b=cOWhM9/PfWDH/rr94Hb7nEmHWONWWRqtWOONY1lDMjVaxj7lzVZg+dq8m9SriVQYQM2g
-	 hzt5RlETYsKF+0LbbTpM0wnS3Q77ERpJIEw7GuRcLLMk8z2bgusF8Q4rUBHsZ9hJoaHvm
-	 gRgUBse8x4/lqcoyY+4wosZwS8eRxNw5n61aEo+W21xHQtoeqSi9UBVN7IAGfH8TbQvt2
-	 1/0dGIgSvhj1JzlePqPtF37GgZs9Qg8+EvuQByy1D5lV5K1y21Ois+mp7mfqvYFQORZhh
-	 jsaFaCWATIRbzW/5/pBVSLQLwHhQXHPx3T32C/dbjvpUwO+3KHMuATZyrWAdyz42SOA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046632;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798046661;
+	b=Wg2Xw+FUyrWsU7D0EbEizmsfkHOofjOOXTHSmtGPERZ/XdrNUSEOeI0HjYiygQjDrrQO
+	 7XBJQnj/M7wh8CpSg7a5lyzBL/7pPjbjqBVu4J4xaHX5Yk6hwowlKqh0I5Tat/wy/q9NQ
+	 H8OQPHRLEQYqTw1UsP01LibmAwYM+m8J8Lo7gLYgdJ0Ydeg3CnrrRuQBwfglc0Yin5RWm
+	 lqmBLPEpPw9pGJhJ1MAjDi3WhM2p/xbiLyR8ZxujO7MY/KCeIbC3V47nv1BDGK/jbennT
+	 8dB5XH1NWP2zQY1SC8sH1wy8H4N9+NuPr+EXPdDVYywC+o5Or5r5BOcGGujg/nL2inQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046661;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=XtSsd5S3mZyJfwbKAYyHxHrcLYefyZdeGekCi2RfBHc=;
-	b=VGNzJG18x30iWLFGhq4Ralp2c9xvhTI+vgT3lgNaaFl+S9UZb/DtYO3HO9/KzSj8ggwP
-	 FU4fFM78q8KXndeC/rwlAlyHswQxveH2cV2T3uui4rdJynX3hv6Ojvp9d1ZnMViJIFllI
-	 jEP3ex3AC/pieSe2zadBMDMz9zWWK48iM+JXqtVSeF0o/NzfKr9taDg3PlLvPDjAkYweW
-	 KgXEq3ax5GG7ivj6fXabF5Zc7sSuzs/GK1464K0vGwOcXXSdNp27YmqAydQ6l5OOxQLwu
-	 ArIAHpo3WqFV4y+5Cnamv25OddzsE7qwKWdXE7mU48kHHsGiM9pCbQL2HJjwqNU814A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hzN8iODX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.48
-Received: from mail-vs1-f48.google.com (mail-vs1-f48.google.com [209.85.217.48])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1Pv1i/TqpQQT54bGCbxIOqxwx/t8YyFB4uNPwis9yOU=;
+	b=ianV4nZs+6fcQBkekfDPMXtNF2YtKmYYI85yXFMs45sozqFxkPukEL1fuy00GU+9ukgB
+	 +P4bl87W+FHEtO/2/l1wL46MIUTtp0MT+GiurC3AJnwFQ3qM6FnmOTqMG95r7rhlc17by
+	 uOiDFHQGHmn0rJ87dcHykJw2XGxBlXR4BHZ1tvUiJDzEll/9BdlrcDmgGKJUOPK/uqiXl
+	 G8V29G1yY7S3Q1k+cyeqwviAIQyIwe9x8CPKqINb6186nk9/AbASUyMmHkxDMv45LC+w6
+	 CA8akTgV6JtUisMRwABFlG9OMZi7JBukg70XDXdzsV/pFAz/KtPtwBFaWJObt+obkJw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=p8ZIwtoB;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C0E4606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:23:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C0E4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE847606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:24:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE847606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hzN8iODX
-Received: by mail-vs1-f48.google.com with SMTP id ada2fe7eead31-7dd7897fa64so1049588137.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:23:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798046631; cv=none;
-        d=google.com; s=arc-20260327;
-        b=agyBeithW6xTuAHmhFN9txDddSKd39dmMqum09cBWXQPGVc9OHZHJ/k1N4bqk7zDLH
-         2yEp2Pg3IABaoaDQXjVsYPfLGQ2l9TmSRADe1AkngnRJ/bz4J+Q3dVmFJ9ZFcx67AouN
-         MD9tycnrh/ZICwDkqa5GEhcKnQR0sKB3QSnDdrK2/x2+zO4WZ4YZ9tsLvQDCk/k4D6wB
-         UkQoTPNUKdr2emlVAQU8sQVHAQzXeKRhH9qhKiHJFY4viwFC3gDO1XsJDmLOnnnqBuLx
-         PzE6zUs4c83uWNBCEr1c9IJno2q5oHfUpogRVg7wgVfvLHX+0h6szdprhNLP4XXEb7mU
-         0CcA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=XtSsd5S3mZyJfwbKAYyHxHrcLYefyZdeGekCi2RfBHc=;
-        fh=rUxc8iBpWi1hNR10fs0Fh+JcGNqbbJR4cb5frQKdTas=;
-        b=CndYuPiF91kGDzRozVHMxR+HEZ/O6I7LGqB7xAyf7s+c5NxodZXv8/t+ob655RXvLO
-         VRkD+2RNSjmyt8AZ9bDbPEgfVwDTpy8WPGFU6855XfULGH4wuGEprAnqgFN4ST4v/d43
-         qqKY45COuVOCyQpUHtEV0bmi0ZG4DuXh+WfUAvgjJjxQgRAF6lPDJmtvjWgmaUYmQSKm
-         5ug79STSl0nM2BulhMJ+HD95G5xIGtyeK7mW1FqQOsHux/lbKGDZYKZuR8bKijEEzpTD
-         5twDQ4V1rj/vUa98F0nXHN0LixAzr9SWYDK0zIqGzELM04SktFATwqjxSxkICW07Psvj
-         C5kQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=p8ZIwtoB
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so15368985e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:24:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798046631; x=1798651431; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XtSsd5S3mZyJfwbKAYyHxHrcLYefyZdeGekCi2RfBHc=;
-        b=hzN8iODX8qvTb7FJoIxUkoYtbl4huhIdOchOwnAgndYMGcc4Dm8VBKagejoD8CHcvT
-         6MA7CNTDsDcMYvSvPFIDe63oV83yLOx5sRF/NNh+pmtFwYjoE9hp+C853FAPbeJj8oXL
-         HYdjBcS55vvBlRvIDEn30SaJpnh6GDrkVm5yTLKTJi0ti9srLqGheE1clAmh5wlSeEHe
-         V6fycHtrNIkZpRaIIY3UBgbJYHY/gDK4hASyB6p9oG+WmoygwggVz8m2HA6DDOIboFCK
-         ARWtrx8Bbf+hdeXPWsdQgO7eEoaHI6dDGd0hOT2kjnAyiqo22TgDIlrU3y4LiV1ber5n
-         3R0w==
+        d=amarulasolutions.com; s=google; t=1798046659; x=1798651459; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1Pv1i/TqpQQT54bGCbxIOqxwx/t8YyFB4uNPwis9yOU=;
+        b=p8ZIwtoB/LN7tt5ztoY+pJMA28VulmqalkMCz1PWnWXBlwBPjj/COL9wk6ge7Ydc/6
+         X1ZlIuCfXkkFCES3wJNdXBd1E2ty5Kr2QdQkLfqmROH43Rs/SPxKr4wqS5tZz8rjQ/dN
+         4eB0HX6oYQTa/+Vp4/bPetwuFRQl+5VkOGUH8=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798046631; x=1798651431;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=XtSsd5S3mZyJfwbKAYyHxHrcLYefyZdeGekCi2RfBHc=;
-        b=CbjW52UB68jKR/sXIBXk38NkGoB8M07+oDm7GwWEqX6XZQPHP5GwvhTgxpHhLouNmp
-         lBC39BHpKklUBlFwqL1v/XUoxefvNrvBKqYpx9sDIgHhZvP9J6b0N4q57z6ggw6M5auL
-         6FljPefq5YPcJc/VhabLuJnpq1PUaBzxpQwoPMokptCnXGGA3VdNg9a5Rf30KiAHQs1g
-         KhHHYLt9IOAQGr9/YLa1ksN2um20bQwNMIxobGSEHrKilEatvpG8mlTE6+9Z0xeHNsvt
-         6xq0Ohhags1Z8FTaOxuT0Y0rI+MjRDQCrMd/psYSbwFgovjZpu4QGOITASR/WF5jVIkY
-         O+gg==
-X-Forwarded-Encrypted: i=1; AL+hErGQLGOgwR2GoBO43lDlAAw48JIthRc9oP316uttwJQZVfyZBMcZMwsTEXsOWTtsZ1SAETanWsvE1qXLQCM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFs9tmNjfL4qvDIQDAxmYNicVrJd2Zx9TO5xq14oHj3m9TqJ+dA
-	kWJ9kytC7s8CKhYkMqCn3vsS+KqmZ3+y/HIW3dhUn6Dga4DjOTOeeCGFNbppRJc8TAuZxhT0SOB
-	4gwYMEs+PQ2RZVp8t1BRsfeMeQS8Dwgs=
-X-Gm-Gg: AZFdTZcygkR2yS08in4kYc3mkRODvzHZlph3XqY8yEd0ejYDrhtR1U+CsllVKUZRvwj
-	tPsLwBvz1fDJ3nzlAxUBPFI3MjgelQVroxlodBI7USfhv1kh4zLRTjYpJkZceAeEZA0uZiX/maN
-	hpwIJNjkkTKf2cQE1gCw5whRuQvuJRGsUQoofMl+/5WnR48+epgJPNnazbdMQHADFYLan3buG8f
-	ilieVNFHKsiIOpsF0To+liX3x72sIDaZVdbM9fKuNwCwFaukQVdMCXdhr4/xuLDDLtWMCgME1Ex
-	86hqR5O8bmuQvLBkPM6IanlqCujtEUwH+71uWm7erM54fnDrFIsA6JGNUcP0r0VCvdMFcJm0LS2
-	yj9qDJqeIf8Ga4euXaUmoTXp3tSyfoI8XmNKFsBYIZKSa7o7l0Nt5KyJbKbAC+ik8yeHEHpLNCm
-	pFlzmQkCSTm4Bw4jEgtVtOCL2PmEkrrAwTc6xYZrQ=
-X-Received: by 2002:a05:6102:3e84:b0:7db:b79a:47db with SMTP id
- ada2fe7eead31-7ddbffe5f67mr2652899137.10.1798046631081; Wed, 23 Dec 2026
- 09:23:51 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798046659; x=1798651459;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1Pv1i/TqpQQT54bGCbxIOqxwx/t8YyFB4uNPwis9yOU=;
+        b=luO2+t2Ov/0s+CfWsDX0h4bpxvKQu/I1B261O4vePoQysSE6/B1UGo5N/iN/5pA7je
+         SiB6QTtu/NBCYc67Qw1Z6cjeDRjIO9VjF4fvysoHjeokNRMlqRfaZMmjmrpFcsTrJyK9
+         9ied5NcLVuRxshSTXeF2/HUg9vE5G72XoBif4yOeJ+ljunhUS4yfr78H2S1PD52juBDW
+         e1/JmjkF1bjBXKn3yZBFI9MeVBH5r7yCthqgaOlNsvT2xGHK1OAee7GhoW+FsUZ61vHY
+         D2XxouS9g+mcH81STgk8Gf1T0TehhUTcXj6VOFoX2poIj+g9FiTgCUD+RCEaqaxxIQbi
+         VAEg==
+X-Forwarded-Encrypted: i=1; AL+hErHMFq/AR/dV7DZxyMFiiSt49JIMIx2Z3kCSnJG4xe4JtSoDqakosJbniIYETDukeuMv9+l4ZgMY/mi6xEA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUn0dWRo3e9KgUmVR4miM3yY3YdjuqxSJfLvRvqTiCceXYbDA0
+	P7pa2pIr/aivh3WOqLUBqFzjvZMCv7fDVcFeztesFNIhmnFwuSmJjr5ShyvQdP1ypRc=
+X-Gm-Gg: AZFdTZdY5wX3KO45SJD15inlPHkObn3I4fjXl0aHKFgwc1dTakbTUMI/fg6cBgpXz9+
+	hVpuOt6tKZO9KERpLqBfv9oe9FoLssGm6IthDRDQ2Imj4O196gp+cS5RnPGwXpgrZa0pKNTyqlR
+	4JC/nujQJORr3NwUVjxUmg9KaMKXf7NerIsKtKiMo7AMJHHcjYAU6NJDW5i5jaZVoiiOWtHECZB
+	A/poyp0ojzw8jPaN5fh0UFK0kwqM7nGevHnrZhfUj2AIgAASR1ONIITAIk2Ai5HLkVPLQqO3xQO
+	TKPI2QprnlwNmt9g+tPVz4GPB6jRT7+V1HiOYd7n/D6psDJL8Awc11nwGu4oUdofcHF3YjcXIoF
+	ahfzlf2Ek4t0Ra7UV0Z7ZeBPry2oDW1E44FY4gBKyiQUVUeITdnVmnfGH6m3tZxWXx634HpsvP8
+	dZFkhPe95p/6wywSoDJ0PBXyjcp+waT/6LgkqtBmllayVm+BvxX8zq3QYXareKM87E1v8m7pNNg
+	S5FxPY/21RC5ILLu8pihc5AXZuIc/gcoUMpHLXpzm0AzhbqCS7ncc0oFg5e7RN5cUL8oo5OuT9G
+	awdPh4b57V4Gstz9MQfaSEGEH/2hubuAo8kk1rBvFawh7Wy9AdtxU5TJGd5gzG/PzKZdAW3jDj/
+	KO9+YevUPSoifrf6UBEPk0Ma3zp3dsspUvuZYXtLjmDm7+yAhhmp9WyvAdZwlstGodh3GCq4aH/
+	XNwPdgvBSWElvb5JBuTprh7uqbcWiNJMSnLf68bx4vHpyj76RaEA==
+X-Received: by 2002:a05:600c:310e:b0:4bc:3ac7:ad24 with SMTP id 5b1f17b1804b1-4bdcf8cc5f5mr127006355e9.19.1798046659210;
+        Wed, 23 Dec 2026 09:24:19 -0800 (PST)
+Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-50-119-237.retail.telecomitalia.it. [79.50.119.237])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm10476614f8f.55.2026.12.23.09.24.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 09:24:18 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: michael@amarulasolutions.com,
+	linux-amarula@amarulasolutions.com,
+	linux-kernel@vger.kernel.org,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Alexandre Hamamdjian <azkali.limited@gmail.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	=?UTF-8?q?Kamil=20Go=C5=82da?= <kamil.golda@protonmail.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Simon Budig <simon.budig@kernelconcepts.de>,
+	Yedaya Katsman <yedaya.ka@gmail.com>,
+	linux-doc@vger.kernel.org,
+	linux-input@vger.kernel.org
+Subject: [PATCH 0/3] Input: edt-ft5x06 - fix report_rate sysfs handling
+Date: Wed, 23 Dec 2026 18:23:57 +0100
+Message-ID: <20261223172403.8502-1-dario.binacchi@amarulasolutions.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,91 +106,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222201106.1923711-1-julius@bairaktaris.de>
-In-Reply-To: <20261222201106.1923711-1-julius@bairaktaris.de>
-From: Christopher Griffin <christophergriffin05@gmail.com>
-Date: Wed, 23 Dec 2026 11:23:39 -0600
-X-Gm-Features: Aa3M54pdSjXxbRgZgPq_f6YUvBl9QRvaalNcHAjU9S4Vsus0bvMUu6ngBU3iOaQ
-Message-ID: <CAKobHXD0bAM_Wt9-YH05_P=QAzsD2KNWP9zrimkm2M7HWZ6ZLA@mail.gmail.com>
-Subject: Re: [PATCH ath-next v2] wifi: ath11k: report TX retries in station statistics
-To: Julius Bairaktaris <julius@bairaktaris.de>
-Cc: Jeff Johnson <jjohnson@kernel.org>, linux-wireless@vger.kernel.org, 
-	ath11k@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
-	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>, 
-	Tamizh Raja <tamizh.raja@oss.qualcomm.com>, Nicolas Escande <nico.escande@gmail.com>, 
-	John Crispin <john@phrozen.org>, Kalle Valo <kvalo@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Julius,
+The report_rate sysfs attribute is exposed on controllers without a
+report rate register and accepts out-of-range values on M06 and M12.
 
-I tested v2 on an Arista C-360 AP: IPQ8074 (AHB) on 5 GHz and
-QCN9074 (PCI) on 6 GHz, OpenWrt main with backports 7.2. One 2x2 HE
-station (WCN7850) downloaded for 12 s per run, and I compared the
-change in iw's "tx retries" with the pdev mpdu_requeued counter.
-That driver carries other ath11k patches too, so I placed the core.h
-and mac.c hunks by hand; the dp_rx.c hunk is as you posted it.
+This series hides the attribute where it is not supported, restores
+the range checks and documents the units used on each controller.
 
-On the QCN9074 (160 MHz, about 1.3 Gbit/s) they agree in all six
-runs: 22001 to 29649 retries, never more than 58 apart.
+The value exposed through sysfs is still the raw register value, so
+the ABI is unchanged.
 
-On the IPQ8074 (40 MHz) v2 counts too many under a full TCP load:
+Tested on i.MX6ULL and i.MX28 boards with the following controllers:
+- M06: values outside the 3-14 range are rejected
+- M12: attribute still available
+- M09 and generic FocalTech: attribute hidden
 
-run | tx retries | mpdu_requeued
-TCP, 4 streams | 3379 | 2262
-TCP, 4 streams | 3353 | 2250
-TCP, 1 stream | 2675 | 2080
-UDP, 300 Mbit/s | 899 | 887
 
-Five more TCP runs were 28% to 79% too high, and UDP at 100 Mbit/s
-showed 197 against 184.
+Dario Binacchi (3):
+  Input: edt-ft5x06 - hide report_rate when not supported
+  Input: edt-ft5x06 - restore report_rate range checks
+  Input: edt-ft5x06 - document report_rate units
 
-In the four runs of the table I also summed the TLVs. The completion
-TLV's mpdu_success adds up to less than the MPDU count in the ack_ba
-TLV (HTT_PPDU_STATS_ACK_BA_INFO_NUM_MPDU), and the difference is the
-excess, exactly in three runs and within 10 in the first. On the
-QCN9074 the two sums were equal. I don't know why the IPQ8074 firmware
-reports them differently; maybe someone at Qualcomm can say.
+ Documentation/input/devices/edt-ft5x06.rst |  6 ++++-
+ drivers/input/touchscreen/edt-ft5x06.c     | 27 ++++++++++++++++++++--
+ 2 files changed, 30 insertions(+), 3 deletions(-)
 
-Taking the larger of the two fixes it here:
+---
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+branch: edt-ft5x06-report-rate
 
-acked = usr_stats->cmpltn_cmn.mpdu_success;
-if (usr_stats->tlv_flags &
-    BIT(HTT_PPDU_STATS_TAG_USR_COMPLTN_ACK_BA_STATUS))
-        acked = max_t(u16, acked,
-                      FIELD_GET(HTT_PPDU_STATS_ACK_BA_INFO_NUM_MPDU_M,
-                                usr_stats->ack_ba.info));
-if (usr_stats->cmpltn_cmn.mpdu_tried > acked)
-        arsta->tx_retries += usr_stats->cmpltn_cmn.mpdu_tried -
-                             acked;
+-- 
+2.43.0
 
-With that, on the same radios (the v2 column is v2's sum for the same
-traffic):
-
-run | tx retries | mpdu_requeued | v2
-IPQ8074, TCP, 4 streams | 1839 | 1839 | 2928
-IPQ8074, TCP, 1 stream | 1908 | 1908 | 2504
-IPQ8074, UDP, 300 Mbit/s | 972 | 972 | 992
-QCN9074, TCP, 4 streams | 28598 | 28596 | 28566
-
-(I ran it without the final "if". No PPDU had more MPDUs acked than
-tried, so the "if" doesn't change these numbers.)
-
-There were no warnings or firmware crashes in any run. With that
-change folded in:
-
-Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
-Tested-on: QCN9074 hw1.0 PCI WLAN.HK.2.5.r4-00683 (AP vendor's build)
-
-Tested-by: Christopher Griffin <christophergriffin05@gmail.com>
-
-Jeff, please drop my patch for the same thing,
-https://lore.kernel.org/r/20261101-b62-tx-retries-v1-1-c00d4e6e2739@gmail.com
-I sent it without having found Julius's. It counts the transmissions
-of each MSDU, so an A-MSDU counts several times: in the last QCN9074
-run above it would have shown 184403 retries.
-
-The tests and this report were done with Claude, an AI coding
-assistant.
-
-Christopher
