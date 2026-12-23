@@ -1,64 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798054789;
-	b=TnbbhUddGcmd6juoUZRuW8xxujIrbd3QmHIa8xw8SCFL4ORaLNykEcJMVppf3ZH0U75t
-	 wMTZX1rWtdFcG9IuDPHOc5cFSjr4ilxEtKs4Ru42jfTm7Rl/iQhVo7xCh0cCKicf65ezK
-	 9XJgmfqxJpN+PS2BofQ37vXVESbcGkWRwi/9oe56ZJGeMpPszCGE9Glo5F3IVlXNeGDbr
-	 ee4MboE0GUmCkUkcvoZxg2HjLrIvpdFzwqd67yXAGWTdWwCl7OxdYIuFG66Q1+QuEiJCn
-	 XLyEmMjaba7ECHD/Fp9l24xlfhnDeeaAMhEv16DIV9Hb9sGbHfsOWOMOmlHkpR83tEA==
+	t=1798054850;
+	b=nHYPNkVT/nPcy9PkrFw/hefDw744Se2rXY+Nal/aDT3J9AYJJEnVWMFUyMgC0Ns0wedu
+	 Oxm9X1VWMp9Hb/Bb3+AA5PEmijJKZp/D9uRB4vxKdlmwzlbSS/dFW8UbrH6PW3ia7xZMi
+	 j4r24SND2Kl7KGNut1T2aeRHJHD1ypisFCN5nQhOH5cX/A9Yx+K8LOS5Ej77Ep70jQiNQ
+	 I2DvzZ/5eh3XDFpZtKy7zZXHwxlm8VfEI0+Yxh2PxzYBnJ/WbKTbCRrJn49vBcCivRNg1
+	 92W7+jgTp+sddZlX/L7YrRsCUp0EaI0yxRydWwyeYb0p9/C88NTfkSgqA1Mq84iJXBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798054789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798054850;
 	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
 	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
 	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
 	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=P3+kgYMpgdtHq5rKHxsOPoyQ8z82rJhc77QTArLJM8Q=;
-	b=RW1ZakbHypxfUlnz++ZHYJvWemzMQwmL1p7kSEQh1HQ/g64Dks4wR6iYF1BcUY4+oZUg
-	 yVd+kXzG4yHpMFHBn5sm4sbrnhQyzOv+WSxcg/eFN1gGUghz690jg7Q8eVemBqlfqQ3bn
-	 shjJPBRY5vIkflLRNjhOAu4Jol5iHqj2A4qr2i3GEAimvQRjjNyX0d1R56HQ8KnK/Mo0J
-	 mFrZIdKdgwR6nWmMMr5yi1QiNrSiFaysDae7W3prV+wp5LhFAGP6pfmcSfwYNZdOTLUTr
-	 B5CV+q3w8kX8lAff2EdzfIc640lPzDXUwGIPlZtAFpd7LPB8vGLNVPup9dzv5fUE0aw==
+	bh=nU8BV9YOmcOWrosdJHfzkwDiNNN077g5ltTggInVjHE=;
+	b=ouaEHFJGQmVEEaOvDL5g8GQIkCYnmkTEOz82wmzCMXR7zlYI2/4AjHnwovEc5m/H3sth
+	 AJ6k6JZkHAQ5XWYSjK6bC+I6ztO75gmpzx4ayk3hKQnhS4JRXXgC8iFd1WmLQSV0taKcZ
+	 cV3E2ccMZyCMhBcbt1DAYBnKFimUQyXGygHiWdKJldL93YSyEmFSSKNWmwn9LLosB18nT
+	 V/apL/EAb7swH1P11kfh04Xv2+Z8xGk+Lg+exJ/ZLKVqVbvcz6dAytCsKCLClSqwESA+1
+	 qxTNwjyEpdgLc6bgh5w+0BOCU/h1rc0KgLz4CPwMl3XJoS7wDhLsP8IqSi2xjlDieng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnwEHnbN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kwr8eUj5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D3BA606A31A;
-	Wed, 23 Dec 2026 19:39:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A963A606A31A;
+	Wed, 23 Dec 2026 19:40:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnwEHnbN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F30EF1F000DA;
-	Wed, 23 Dec 2026 19:39:48 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kwr8eUj5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 811961F000D9;
+	Wed, 23 Dec 2026 19:40:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798054789;
-	bh=P3+kgYMpgdtHq5rKHxsOPoyQ8z82rJhc77QTArLJM8Q=;
+	s=k20260515; t=1798054850;
+	bh=nU8BV9YOmcOWrosdJHfzkwDiNNN077g5ltTggInVjHE=;
 	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=lnwEHnbNaNiDOoKyXNad4Vf2rqk7XbHgRy+CCMOD4AAUiW9KszsimJ9g3vB9odXjY
-	 b3sxp2PXMoFqjIyK+uCx2byjW8v9xgLFNOJ+Xv4fFmMufRx3lyihrNZRfC+5gc1n1E
-	 tkDc4UulYZbdxaCKil2I5aQd79M6a879KV5aSElMvOrQqHabAc8xHCPg/FrZZWDqGN
-	 4StnB2pmyX/1bwfPqjztO3hhFsLpfU1kxKzD3XVlHMRxm8ospzHeHEHx2t8CqC/Bp6
-	 k2zkM9XOrHNB49gYGFbRHw07ddRu2VBZcbSlFdkJYpHCGlJmqDrA6hLRIyiQ9MWNr/
-	 uaFxKc9RnUKag==
+	b=Kwr8eUj5N8M4UMd+1Sdrv5PqABrzgu6ADLYQrmdDmzdQ6krsnknp95U1LWiZH5Gn8
+	 OdqEGOI6gKwU4Fuotu6XTpHkRxs8LeqlaP+ymyy29Wa16dpGQTbQ05Z7lTS4T7LLC+
+	 NMkqVEy8ZZ1mLYlFH06sGPVYRh8Gnrgpx5ecdJ24y66aEJLSovK3ok6mEwk72Jnmzb
+	 qmOS3e8MNL6wkx5DSqfE3mw5GqAvqrZ9fwD+wdZgftJy3l8MYmqqWxDgr/04v4Ohbz
+	 AddwRnHjvIa+v8Bq9RrJTyDnyXZwIAHxTjj6yydnj15YyFPSHzJdMI//qKQrQhvXrM
+	 UdqLAmP0SfFoA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9D023808236;
-	Wed, 23 Dec 2026 19:39:48 +0000 (UTC)
-Subject: Re: [GIT PULL] integrity: subsystem updates for v7.5
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FC723808236;
+	Wed, 23 Dec 2026 19:40:50 +0000 (UTC)
+Subject: Re: [GIT PULL] printk for 7.5 without the controversial changes
 From: pr-tracker-bot@kernel.org
-In-Reply-To: <01caf239c381cbf4c536949d3c205c6266670691.camel@linux.ibm.com>
-References: <01caf239c381cbf4c536949d3c205c6266670691.camel@linux.ibm.com>
-X-PR-Tracked-List-Id: <linux-integrity.vger.kernel.org>
-X-PR-Tracked-Message-Id: <01caf239c381cbf4c536949d3c205c6266670691.camel@linux.ibm.com>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/zohar/linux-integrity.git/ tags/integrity-v7.5
-X-PR-Tracked-Commit-Id: fc113587386e1db82c95d9cc8e638b4284c34d88
+In-Reply-To: <aywKW2RlP7DJ-Sdu@pathway.suse.cz>
+References: <ayqzfj2Z0jcme4Y4@pathway.suse.cz>
+ <CAHk-=wgOs=mO_zSA3PH9sgFwh1jmw=Xn=wkjOpd=R3o0=d6jtA@mail.gmail.com>
+ <ayvkYvMHUaXayMX8@pathway.suse.cz>
+ <CAHk-=wji=o8Sbx+JgFa+yjBAT+9uPttJFYE3OE9zvUW7hzrmnw@mail.gmail.com>
+ <aywHlyeD69f-XJBt@pathway.suse.cz> <aywKW2RlP7DJ-Sdu@pathway.suse.cz>
+X-PR-Tracked-List-Id: <printk.lists.linux.dev>
+X-PR-Tracked-Message-Id: <aywKW2RlP7DJ-Sdu@pathway.suse.cz>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/printk/linux.git tags/printk-for-7.5-without-vsprintf-kallsyms
+X-PR-Tracked-Commit-Id: 28cc158d544b38c35614bcdf5b24f24a7881ba7e
 X-PR-Merge-Tree: torvalds/linux.git
 X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: be3ef4e8a41c3cd987d83a4e04f1c26d1aeec347
-Message-Id: <179805478743.1912100.10257759560287329526.pr-tracker-bot@kernel.org>
-Date: Wed, 23 Dec 2026 19:39:47 +0000
-To: Mimi Zohar <zohar@linux.ibm.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-integrity <linux-integrity@vger.kernel.org>, linux-kernel <linux-kernel@vger.kernel.org>, Roberto Sassu <roberto.sassu@huaweicloud.com>
+X-PR-Merge-Commit-Id: 3106428b4bda8fbcca1a3aeea3e6a3ad3e98e392
+Message-Id: <179805484906.1912100.9679684585440596661.pr-tracker-bot@kernel.org>
+Date: Wed, 23 Dec 2026 19:40:49 +0000
+To: Petr Mladek <pmladek@suse.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, John Ogness <john.ogness@linutronix.de>, Sergey Senozhatsky <senozhatsky@chromium.org>, Steven Rostedt <rostedt@goodmis.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Rasmus Villemoes <linux@rasmusvillemoes.dk>, Peter Zijlstra <peterz@infradead.org>, printk@lists.linux.dev, linux-kernel@vger.kernel.org, Kees Cook <kees@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,12 +72,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 
-The pull request you sent on Tue, 22 Dec 2026 19:28:49 -0500:
+The pull request you sent on Wed, 23 Dec 2026 18:52:27 +0100:
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/zohar/linux-integrity.git/ tags/integrity-v7.5
+> git://git.kernel.org/pub/scm/linux/kernel/git/printk/linux.git tags/printk-for-7.5-without-vsprintf-kallsyms
 
 has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/be3ef4e8a41c3cd987d83a4e04f1c26d1aeec347
+https://git.kernel.org/torvalds/c/3106428b4bda8fbcca1a3aeea3e6a3ad3e98e392
 
 Thank you!
 
