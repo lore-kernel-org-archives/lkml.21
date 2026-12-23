@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798012093;
-	b=J7oiSl2bdOBfvvESqV9Ej/wmO9kA8dpWHE+ZerJaa4GlwJoYks6nOEeG5JEOWrOHujDa
-	 8zsPZZaGSqmkSIpImI4aasf4jOrnrzvi3jD/I0F4ZTuMGp85oKj6rx3tnqO85reeIwlg0
-	 lL7sPadcJdPfRYZy1sb0+3yhbk4qr+JzGFxAOJ6XvmOEOCA0XY3MBVlJ9gHKj5RP2qqBv
-	 ar4GRajvg4zVVEqaFu5D3BmM7SkYn0Vdyuo59YMVD3yiwKZNO/WIfFXXX8rMwPlgPjxIB
-	 Hf8w+cxH9JUQgD4qIzt96BRXknZbBynlzzGDIETkTcxUtDnz+GRDAbmanHgIO/19CYA==
+	t=1798012095;
+	b=y76xKCoHa/9Hw6tcFTNxwdKyJhL4YxzSY4uP0/CWG5D71XssOtBK1I/XsgHARww67n2J
+	 T9TCOLqjFY6zyHAhm++rUIE5c4Sv40APEh1YPGZGSK9qPulRxaIfcgz3gnV6asEmVhpmQ
+	 ZfUDuyb1WTLfy5XUc4j7EOEFIw2fYXPhTqYqqUTnLxmFErES3to5IflsgaheQFZsVWNb4
+	 rJhN1NWUAXahDHHToJ7UUQYNtr5DTGemqocxQNRp6+tUviR1mw5+W4OV25ZSVDNsi4aX2
+	 O8d3GFhJpevOHB776FCkmwHKuvKK99LZ7ClIcWs3MLHy0XEtvfOE4FAcvbeTqvCipVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798012093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798012095;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=8psReBuZ2+9bJywXLp8hDMHdzGslhoCBb6dQDxvFJMg=;
-	b=p2MksPUlHn/udsW2v52a8hqZVgGC4IkLNjEoYet3Z4jyRfWwf2rVbXjVCd0aLd6Zj4Im
-	 DK7pEn/IPUFXpTfaz11UZgWAc1TRmDpCeFCmMBtKMcqL2cULGotzqzMSIjjxlZD7EN67j
-	 eBz+uYGt14kA2qDVK404xbN4mT2zKtKuKuIMxtJvfHGykTm4axtPTiQUm8AlDYvMWv6nz
-	 mvEeC0+R+pZpPRQgFyhEL+ix4LdwpabqvnRuehFEI+Jm965PF2Mg7CkqVyHR4gJFSNDOQ
-	 YrNnB8aPC8Qn9yAbHHlzhXPxNZ77ORsOe7vDxuUbmd9v+2CNX/AC5OpJdqQ4ME/X6Uw==
+	bh=sWXhMnuJRSKj3TLG1y1VxH6m9bLcT2E+I1Tb/0bMT9U=;
+	b=Bui3NtCmnQIRDhxIaO/MQ0nXZ3xuUuSiMUO4VJTWykQBD1zzBUWItMNPE70FH/FdBUih
+	 ssy480kgnGAUDgdcjn34+otCtcWRenXGkxcIHrWro4eFcyhbcMVJIahtsHdw8FjEcdm06
+	 lVCJLo19NKXBim67a3pPELO5OrOJuWmjlGPdRdZnIsngKlN4wvCbqj/U6cJVy4EM8e5mc
+	 /zkxUlbxntAAlXRxerz7O+utl8jDmjJtHCz6FlZHehoLrszJ7v9I/ccbAXt70bYDUgRQ5
+	 J8ld56EaOR5AiBwf2VHip6hcQQnMKwaLJ0mst4aZus1ZvYXvdUY01P7gxPMpZeeUw5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVhRuWjn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eXb0KltE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F35606A33F;
-	Wed, 23 Dec 2026 07:48:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2156606A338;
+	Wed, 23 Dec 2026 07:48:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVhRuWjn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88EE71F000D9;
-	Wed, 23 Dec 2026 07:48:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eXb0KltE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA42D1F000DD;
+	Wed, 23 Dec 2026 07:48:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798012093;
-	bh=8psReBuZ2+9bJywXLp8hDMHdzGslhoCBb6dQDxvFJMg=;
+	s=k20260515; t=1798012094;
+	bh=sWXhMnuJRSKj3TLG1y1VxH6m9bLcT2E+I1Tb/0bMT9U=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AVhRuWjnh8dp4uJjdPF46TLsR4/sW8lBBpYkIL4e60kgWrSt52TlWTqqPvy4dKfSP
-	 hZdGa8rIkRcjLWbXh7q17Birqfxgwc1HYGD9v163ttNCruikJtpIcN86tXKqw8aUP5
-	 KDjsNfC5kgxDD7icThB6OBfEOX6lzsEtsXayRkFrawvWhE95jyf1Hg0A45/oJpNCoy
-	 yM9mlJNAxfpXSXIX+V6Utf66EBwcO8ZN9guCX9hxJPcxM2iP9wIwkkggt50kp6QSpf
-	 Jsny2RIba/N6O9oea0Wmz5EgQKM2C/8PJCv0w7c/APQSSVcgahHk1q3/rQCNNMAY8W
-	 j2JSfIthTDb5w==
-Subject: Re: [PATCH net v2 04/13] net: ftgmac100: Reload nr_frags after TX
- checksum preparation
+	b=eXb0KltE+eKKgYdjH3wINL9KjV/VWTKx47fVP8jHWUy/cKOZWNCvf8VnGpTOtAQTs
+	 UmCrNdyLKY0t42w7mWxw6bYPTMXnpBbRtTjd/fOM4JpLbuE0/KJuMGCsqheLdO/HkC
+	 ZV0JX9PD6cUf0faRdEkiKLTu8iN1Z9H08uX34yhjJ9A+MUPVuB3uyW+mzHZxwx/l/N
+	 JrsCULwd/zeNWhgVV1TNh56wUgGdjdG+GuH7ORD58mXQImpBBAZJVw0OPgaAPrMOKP
+	 lxXr5qU5Mn/JQZOHXLHaLSh4hrk0TWD5jItfWCW3F9hfS/h/LvDzbbznp0XvNskCLc
+	 A0F7sUVbrpKFg==
+Subject:
+ Re: [PATCH net v2 08/13] net: ftgmac100: Remove obsolete ndo_poll_controller
 From: netdev-bot+sashiko@kernel.org
 To: william@wkennington.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
@@ -50,11 +50,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
  billy_tsai@aspeedtech.com, jacky_chou@aspeedtech.com,
  benh@kernel.crashing.org, linux-aspeed@lists.ozlabs.org,
  linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 07:48:12 +0000
-Message-ID: <179801209213.179043.15576374230151614809@kernel.org>
-In-Reply-To: <20261219070147.2228631-5-william@wkennington.com>
-References: <20261219070147.2228631-5-william@wkennington.com>
-X-sashiko-severity: Low
+Date: Wed, 23 Dec 2026 07:48:13 +0000
+Message-ID: <179801209344.179043.9943219468797079723@kernel.org>
+In-Reply-To: <20261219070147.2228631-9-william@wkennington.com>
+References: <20261219070147.2228631-9-william@wkennington.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -67,103 +67,105 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] The commit message and the new comment describe code that this
-  commit does not contain, and they state the trigger too broadly.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] After this patch, netpoll services ftgmac100 only through the
+  NAPI poll with budget 0, and that path still frees TX skbs in a way…
 
 --
 
-net: ftgmac100: Reload nr_frags after TX checksum preparation
+net: ftgmac100: Remove obsolete ndo_poll_controller
 
-This patch moves the read of skb_shinfo(skb)->nr_frags in
-ftgmac100_hard_start_xmit() to after the ftgmac100_prep_tx_csum() call.
-The reason given is that skb_checksum_help() may linearize the skb, which
-leaves the cached fragment count stale.
+This removes ftgmac100_poll_controller(), so netpoll now services the
+device only through netpoll_poll_dev()->poll_napi(). It also changes the
+RX loop in ftgmac100_poll() to a while loop. It also skips the MAC restart
+when budget is 0, so a budget 0 poll only cleans TX completions.
 
 > diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-> index 8994c06cd8d2e..86aaeb0b46a1e 100644
+> index 0801fade5ec29..41b6a5e5e4dc6 100644
 > --- a/drivers/net/ethernet/faraday/ftgmac100.c
 > +++ b/drivers/net/ethernet/faraday/ftgmac100.c
-> @@ -775,17 +775,17 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
->  		goto drop;
->  	}
+> @@ -1320,15 +1320,17 @@ static int ftgmac100_poll(struct napi_struct *napi, int budget)
+>  		ftgmac100_tx_complete(priv);
 >  
-> -	/* Do we have a limit on #fragments ? I yet have to get a reply
-> -	 * from Aspeed. If there's one I haven't hit it.
-> -	 */
-> -	nfrags = skb_shinfo(skb)->nr_frags;
-> -
->  	/* Setup HW checksumming */
->  	csum_vlan = 0;
->  	if (skb->ip_summed == CHECKSUM_PARTIAL &&
->  	    !ftgmac100_prep_tx_csum(skb, &csum_vlan))
->  		goto drop;
+>  	/* Handle RX packets */
+> -	do {
+> +	while (work_done < budget) {
+>  		more = ftgmac100_rx_packet(priv, &work_done);
+> -	} while (more && work_done < budget);
+> +		if (!more)
+> +			break;
+> +	}
 >  
-> +	/* Read fragment count after csum prep, which may linearize
-> +	 * or pull fragments from the skb.
-> +	 */
-> +	nfrags = skb_shinfo(skb)->nr_frags;
-> +
+>  
+>  	/* The interrupt is telling us to kick the MAC back to life
+>  	 * after an RX overflow
+>  	 */
+> -	if (unlikely(priv->need_mac_restart)) {
+> +	if (budget && unlikely(priv->need_mac_restart)) {
+>  		ftgmac100_start_hw(priv);
+>  		priv->need_mac_restart = false;
 
-[Severity: Low]
-The code change looks correct. Do the new comment and the commit message
-match what this revision actually does, though?
+[Severity: Medium]
+With ndo_poll_controller removed, the budget 0 poll is now the only way
+netpoll services this driver. The commit message says "netpoll's budget
+== 0 calls only clean TX completions". Is that TX completion path safe to
+run in netpoll context?
 
-The commit message says:
+This is the call chain:
 
-    When TX checksum preparation falls
-    back to skb_checksum_help() (which linearizes the skb, for example on
-    IPv6 checksums or non-TCP/UDP IPv4) or pulls header bytes, nr_frags
-    shrinks or becomes 0.
+netpoll_send_skb()                /* local_irq_save() */
+  __netpoll_send_skb()            /* lockdep_assert_irqs_disabled() */
+    netpoll_poll_dev()
+      poll_napi()
+        poll_one_napi()
+          napi->poll(napi, 0)
+            ftgmac100_poll()
+              ftgmac100_tx_complete()
+                ftgmac100_tx_complete_packet()
+                  ftgmac100_free_tx_packet()
 
-At this commit ftgmac100_prep_tx_csum() does not pull anything. It reads
-the IP header directly:
+At the end of that chain, ftgmac100_free_tx_packet() frees the skb with:
 
-drivers/net/ethernet/faraday/ftgmac100.c:ftgmac100_prep_tx_csum() {
-	if (skb->protocol == cpu_to_be16(ETH_P_IP)) {
-		u8 ip_proto = ip_hdr(skb)->protocol;
-    ...
-	}
-	return skb_checksum_help(skb) == 0;
-}
+	/* Free SKB on last segment */
+	if (ctl_stat & FTGMAC100_TXDES0_LTS)
+		dev_kfree_skb(skb);
 
-The pskb_may_pull() call first appears in the next patch in the series,
-"net: ftgmac100: Validate IP header before reading protocol in TX csum".
-The same goes for "or pull fragments" in the new comment above.
+dev_kfree_skb() is consume_skb(). The comment above dev_kfree_skb_any() in
+include/linux/netdevice.h says kfree_skb() and consume_skb() must not be
+called while hardware interrupts are disabled.
 
-Also, skb_checksum_help() only linearizes the skb when its frags are
-shared:
+The TX ring holds ordinary stack skbs, so consume_skb() here can run:
 
-net/core/dev.c:skb_checksum_help() {
-    ...
-	if (skb_has_shared_frag(skb)) {
-		ret = __skb_linearize(skb);
-		if (ret)
-			goto out;
-	}
-    ...
-}
+  - skb_dst_drop()
+  - the socket destructor (tcp_wfree() or sock_wfree()), which can drop
+    the last socket reference
+  - nf_reset_ct(), which can free a conntrack and use spin_lock_bh()
 
-This means an ordinary IPv6 or non-TCP/UDP IPv4 CHECKSUM_PARTIAL skb with
-private frags keeps its nr_frags, and the old cached value was correct for
-it.
+It can also trip DEBUG_NET_WARN_ON_ONCE(in_hardirq()) when netconsole
+prints from hardirq context.
 
-The stale count only seems to happen with SKBFL_SHARED_FRAG payloads.
-Examples are sendfile, splice, MSG_SPLICE_PAGES and the software GSO
-segments built from them. These have to go out over IPv6 or non-TCP/UDP
-IPv4 with NETIF_F_SG and NETIF_F_HW_CSUM enabled.
+netpoll handles this itself in netpoll_zap_completion_queue(). It frees
+only skb_irq_freeable() skbs directly with __kfree_skb() and passes the
+rest to dev_kfree_skb_any().
 
-Could the commit message describe the shared frag trigger and drop the
-"pulls header bytes" wording? The "or pull fragments" part of the comment
-could also move to the patch that adds the pull.
+Could budget be passed down into ftgmac100_tx_complete() so the free uses
+napi_consume_skb(skb, budget)? Its documentation says core may pass a
+budget of 0 for netpoll / netconsole, and in that case it acts like
+dev_consume_skb_any(). Switching to dev_kfree_skb_any() would also work.
 
->  	/* Add VLAN tag */
->  	if (skb_vlan_tag_present(skb)) {
+The dev_kfree_skb() call is older than this patch, but this patch makes
+the budget 0 TX completion path the driver's only netpoll mechanism. The
+call is still unchanged at the end of the series.
 
 [ ... ]
 
