@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798007309;
-	b=BpWgNm7jz4lhXjkisw7Z8uGo7udPVhNG3eYNTo/tgHE4iVdu7lAFA8lu1D6s75BJ9QVW
-	 yDZ17qCmwButDawEH8dpbNTwp0TKot4D0QXU5pI3oBFmr1ruYkqu7iAlCVLsTyg8md3+X
-	 PxHdIf5qNS4yGe7UkdFbeIJr2fUtcuerxtpMJvWz9cAG5ziKReZItrviaxgY/NoUCegzv
-	 vwp3cLQ3Dsd/uI0sSBik09T7ogmzEIg5bI2vrKM7ZmuVlY6LJVk6Q9imJXsBpCR7bPF1s
-	 +57xgcFMYO4hgt/sh3API6h5hCNP7m8XQfBE6sUY6/P/1LVtpzEOqs6cD1kflvBV6mA==
+	t=1798007342;
+	b=3W0m1wm6DYrc7Iirx5DfFDhJeSzm7VFWZ1iatlfU/DWtRsWLdZC9DNn1lNhT5kvPUD2w
+	 gEWUZqcgT/K53bsJD6sovAkVVyWa3HxY+GQFupAwAnVUwgwmHzU3np9BT39UIxfNojfDC
+	 WOWTvfpH7kX81fN6ukLUB5lBoa+Cx/M1QecwbpU7E+Zlgd7n9fa/kMIbnJI3HVMleKHez
+	 F1ZOklvbpiBm2T/+dc1c9Ir+FlP02OROoZTD5vHUYKDJ7F0BSfq8Z7rmZwFrYEugs6JkH
+	 3kiVFkWxlc86eJigi5Bhe81QcLLSs8vHt5YN6Mv6fclzh6dsRyPprgS0YlXz5SQHGBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798007309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007342;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=cQyLOPeE0LHtAa6ZspGa67aKRoRvsOKK4qGS8BiFn6U=;
-	b=g8Ak9lCw1AZ+8+S4lMbO2Kb8YRs8AhLRBZH8CfQGweHysUYH0Lerhf204Z9NklQPL7T3
-	 c/WH6MNg6aMntv1AIE+U+6T7PvQCkFOhCy9X4vgt+O9QY3M9TfUOM9oL/H255tF3D89f+
-	 5k0RMGzXAbI9B63lt+i9ravB5h7WWKpx22ZySLfT9kJ6hApGkROB35YgX8mwyeGe/7yWv
-	 OsOqgaLoOT7+FzHMbBzVqxzbeRpwt9Wy6RUJLsSPG+kwu0slHwgJ2zT7kJPt1udmTZCYY
-	 rFcU0/RpTqUoKLoBOpop3ib7RHG8ee+kkvtEXupnsUF96MP4cYLpPQdeCaguSwl4UXA==
+	bh=8vp5vvlhVW8qSNSDp/BR0vKcL2X3i5wWrvPJZRl4H/g=;
+	b=s0hTi1gerbFeHoErbwwtgAP9i5/Zl0wBYFNmBpGwWeYxKb3pjPFL/ryXb/rlGdEvniyd
+	 TtO3nZxxz+OHPXODkCPCgZLNVl03hQHBRpIwHfLHl+3XLcxofjay/MPhAxHIlbtNNgA1l
+	 VeQ6KAXRemrygot6V78pjU72L51r8luLk+DVYBq4Z2NGx9qkO3xomMbcLHXkHXSa4y3Vk
+	 KMTcW476K5HV4YlK8krlnxBCxrJoBTo2xa31bDFJmmAHBE35CIKAq62nnjsc/ivDX1uiz
+	 XZss3U8wgocTVi1cIT1gdZik5OUN1SoGUh+zd0/CpJJ+2ZhEXi5gVGwnnMAkCb0RX9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Un1BfGZc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdJsz+o1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2CFD606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:28:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 434CD606A31A;
+	Wed, 23 Dec 2026 06:29:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Un1BfGZc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C425E1F000D9;
-	Wed, 23 Dec 2026 06:28:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdJsz+o1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 359091F000D9;
+	Wed, 23 Dec 2026 06:28:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798007309;
-	bh=cQyLOPeE0LHtAa6ZspGa67aKRoRvsOKK4qGS8BiFn6U=;
+	s=k20260515; t=1798007341;
+	bh=8vp5vvlhVW8qSNSDp/BR0vKcL2X3i5wWrvPJZRl4H/g=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Un1BfGZcNTwRbFqet/jUxHKiLsKqJbextJaro7Dimvrjmqvx/VXY78nOB03PqqtbV
-	 Cs93AAiKZHXw+Mqz3jFAJTgCpNgGv4wi4AJvA7YUYhKdKGbBOCePI7V4SdpOBtr6Yb
-	 VQZTdaXmzsEez7XFp/2uyqBEe+e/takgIzEvVczcFT7+S6BBkJYCDrCXs7TCGcFHio
-	 H+EdQ5Z5RjqTzBZZ5lcQti3CL5SMj/q06BZe1Qn34PWo2beUoajYXk2mr1mtR0r5YO
-	 k0lGHNW4Cpfo9q27RtItY7lQkwB++TFRfbX4rrftyuv7HQ/7zEsXqN+ZO/F+TNI/Qb
-	 vLe1JQ3jgwx5Q==
-Message-ID: <ac466baf-460e-4292-ac33-1965a9b58aa6@kernel.org>
-Date: Wed, 23 Dec 2026 07:28:23 +0100
+	b=UdJsz+o1hr5aUiO/WvFMkcSN40ZAiPucPR2/xRGzRZHCGpIqd/hxaeUMNr5pRMWyJ
+	 4Fm4kbgOsNW4xieeTDeeUGhtTNPEbKeBAxqE0o5t36hwaKlNhhg+PcUzbrPcoDfEPr
+	 nPX+c0b3AEX7Jb9nu0DT9VDviX7q8weIbcLqHYh4OLUCQSvH8x3Ok9wLoqXf1ALzc3
+	 0CS1QSWv4lOY5c3Yx+rNErvsXopvERn2E4JeXNFczzYcGao9SJjQ5ZUsF6aFH8iGE9
+	 kSQAikGx/9By0ggkAEp1ruHrBuOnV4wolbiWOCEJmtOiadYOoNYrP6JpnGqwPcZ2jL
+	 5c2DH6QK3AAUQ==
+Message-ID: <7e0365b2-5403-4fe0-980d-c0fdff798fb3@kernel.org>
+Date: Wed, 23 Dec 2026 07:28:49 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,13 +52,30 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/shmem: avoid false sharing in struct shmem_sb_info
-To: Wangyang Guo <wangyang.guo@intel.com>, Hugh Dickins <hughd@google.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, tim.c.chen@linux.intel.com,
- tianyou.li@intel.com, pan.deng@intel.com
-References: <20261222062535.39013-1-wangyang.guo@intel.com>
+Subject: Re: [PATCH v3] mm/mglru: clear the idle flag on folio accesses
+To: Aveline Noir <jm5905938@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Barry Song <baohua@kernel.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Baoquan He <baoquan.he@linux.dev>, Brian Geffon <bgeffon@google.com>,
+ damon@lists.linux.dev, Johannes Weiner <hannes@cmpxchg.org>,
+ "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>,
+ Kairui Song <kasong@tencent.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Lian Wang <lianux.mm@gmail.com>, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, Michal Hocko <mhocko@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Oleksandr Natalenko <oleksandr@natalenko.name>, Qi Zheng
+ <qi.zheng@linux.dev>, Ridong Chen <ridong.chen@linux.dev>,
+ Mike Rapoport <rppt@kernel.org>, Kairui Song <ryncsn@gmail.com>,
+ sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev,
+ Shakeel Butt <shakeel.butt@linux.dev>, SJ Park <sj@kernel.org>,
+ Steven Barrett <steven@liquorix.net>, Suleiman Souhlal
+ <suleiman@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Yu Zhao <yuzhao@google.com>
+References: <20261221-mm-mglru-clear-idle-v3-1-536e215b2909@gmail.com>
+ <c72a2803-6123-4a31-a46b-5476dd557073@kernel.org>
+ <CANOyQmF1SE5-JCf+D83=dp+8xhsaG6VVSQ_=o6_Q6jpX3xJUUA@mail.gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -105,43 +122,18 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261222062535.39013-1-wangyang.guo@intel.com>
+In-Reply-To: <CANOyQmF1SE5-JCf+D83=dp+8xhsaG6VVSQ_=o6_Q6jpX3xJUUA@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/22/26 07:25, Wangyang Guo wrote:
-> Under concurrent tmpfs metadata workloads, struct shmem_sb_info suffers
-> heavy false sharing across its first two cachelines:
+On 12/22/26 07:17, Aveline Noir wrote:
+> On Tue, Dec 22, 2026 at 5:23 AM David Hildenbrand (Arm)
+> <david@kernel.org> wrote:
 > 
-> - Read-only limits (max_blocks, max_inodes) share the first cacheline
->   with used_blocks and free_ispace. Every inode create/unlink updates
->   free_ispace under stat_lock, bouncing the line away from readers in
->   shmem_inode_acct_blocks() and shmem_statfs(), and contending with
->   used_blocks.lock during percpu_counter_sum() and batch flushes.
-> - Read-only mount options (notably huge and noswap) share the second
->   cacheline with stat_lock and next_ino, causing heavy HITM stalls in
->   shmem_huge_global_enabled().
-> 
-> Place the read-mostly fields, used_blocks, and the stat_lock fields on
-> separate cachelines. Although used_blocks keeps per-CPU deltas
-> out-of-line, its inline lock and counters pointer are still hot on
-> statfs and batch flushes. Move the rarely accessed qlimits into the tail
-> of the stat_lock cacheline to keep struct shmem_sb_info within 256 bytes.
-> 
-> On a Granite Rapids system running 64-client dbench on tmpfs (mount and
-> clients pinned to one 64-core socket, 5 iterations), throughput improves
-> by 15.5%, with no single-thread regression.
-> 
-> Reproduce:
-> 
->   numactl -N 0 -m 0 mount -t tmpfs -o size=4G tmpfs /mnt
->   taskset -c 0-63 dbench -t 20 -c client.txt -D /mnt 64
+>> Is this urgent? If not, it shall be ignored [1].
+>  Feel free to do that. Happy holiday :)
 
-Hi,
-
-note that anything non-urgent will be ignored during the holiday season:
-
-https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
+You too, please follow up in the new year :)
 
 -- 
 Cheers,
