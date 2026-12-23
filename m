@@ -1,79 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797994784;
-	b=gd3wKj+hUS0EAaDEML1Pi+Gz5CB2TogDs4edXYS/6fF8HX7753W5Pv/20kITNwSvegPH
-	 vH3bsd5JlC33UNtRWmS8hNFy2UD7GGc5R1yuJIiZBVEik6P8UUq61ptQSJRPM+tmd6ro9
-	 fqph2awcXARwlA9sU2eG90JPZTOQSnQidUexP0PDON0QSHq+YoNABXQLimGixnOAgh8k6
-	 4xDbfaSY4dcYmy2JY2FY06yNryxISep4ip1iTSqcpWC0yc1mrAT/wQ6TTVVT5KyyKDUi9
-	 M4lOWsi1NCDJhtdcifQOkkYkIWu5dmbfHzHVshPYsWJMR6X7FADgVxgTNR3UUIBQVqA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797994784;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HJGAAtmGbmP6fGiDPKn0ZUoTWSNU4cUgF2DnyOxoOwM=;
-	b=ZkfEpdO70VuzU49nq6YI+nYG7y5wCmeAq8ytxE9LL3xFBLaGHYmXd0Dp2TraP/6r95e2
-	 Qz6TZkW9v+4YhMiRTEDaQy4+Frs+O2SnLAquXjhcMEu9NM/TFysOxIBYUtXP/2PAv55os
-	 E3ci3Gumwtf+xqjqYOJx76fHYUW6xH1v5e6MCOPW0i4kgEIS8B8wFjk4VglqURu88qa8R
-	 G0UmuTo4zOCthG3vmmJ3VNHyxd+PyFnbWwQQT4yXG/Thj8i8wtLxm8GRN8ZRizqY+Ggu3
-	 KLV6JPA6XHXEYM/h+Ghr3NLSPdIrGIG5224Z1iLVNPKkF871WqnjShzRvZXRMCAKvbQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9sA0b3u;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBABD606A31A;
-	Wed, 23 Dec 2026 02:59:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9sA0b3u
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797994783;
-	b=kf3DiaQmCEWX++/S39Y5b0EMKRLUMqQba4rH404nWsTRP1mTgOdNNjGzVgINN28f7a1n
-	 gXLST6D2Wvxw9iVDDc8q3sk46V9ZHYfkHorGLUyEvz0oSR/lPvjuOhgTcScW76CL709VG
-	 85OOTJFSCvX3C1dv61xKzC5DzfmKBtMjsSSh+4UgwWXcljBKSGBow/vs3KhrnQrpBqyYv
-	 N4cu3ycrsnWh41uO+sqQTj0AjLBD9Fc368fr8+zqS1hBdn7gyBngHKPM+0kt1Oo3s6htK
-	 tf2XqYwM+weH+QZJ4gDWs3pvV1HPpxfJdck9W4MRuaMquUIJyYS/PiwOoUcZfoo0pQg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797994783;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HJGAAtmGbmP6fGiDPKn0ZUoTWSNU4cUgF2DnyOxoOwM=;
-	b=Cdld5lzTVB8FiJfU+PXA4GVwKYDTopzQJYv/VUDWAnVCMp5XX0Y39KYejqnerPEAVsJ+
-	 ycg9H0NDOhA27hRggJFNCErVcs4fowjF6FG2jBYaDL1YJuasfeqbhzOe2gC71CJ4kvEua
-	 9KU7QMirKr3ww03ej6FUxWuh4/zVFYZZFQvJKPOqd7qodzjSJPyfmNJLWgNfduV9Mgtxo
-	 tQyVTIZRVvX++J3NayerL3YuO3qlv//7NdQGyiPWOh9erwO0EH2g0LAxcpUfrHLS5HmEk
-	 TLozT/ZEquv4zYVzIuAo+TIwMyB/CwHipcWKIzheS0wIkb+fubt5QhTbT7yvEkEstfw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797994856;
+	b=Qaw2B6Znvx5d0VRt5Mxxfe6kHVyu52yMQun+5pReFe0389GrV6C6O3tupr4/G+TaRoKd
+	 RgywbhUqsMcdeGxGVwV2UmAx7Tp0Z+Ve6heyMCHiym+oQ+ZTXvjNUQ/V3gOtpZlcRJeG0
+	 E0vaNE6H29D2UW8HAd2NsDa7hICkAKgO5PRz/SeTiZmuIcN5oqfmveyGwYG7EmuayXaj1
+	 j7jnVx9U1GSRQgrSEpi7jNC0UnYH7TRk4MRUiPk7sq5EnZ2QR/T5LGRb5RxMyXt+46U/P
+	 nDNEbEfzYlXWjyhKyG9h9BLYq7V99PgDRiiY0Zlg9oBDPZ6baThH1zk+bQIIMwRsGLA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797994856;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ORRtqb0kuKy/vrq6J//1ZzlkchhRQy2rZENTUmc1b5o=;
+	b=YDoZGsdug3eOoG+BsmtzgKc7gQUH9Z6aYaPq33rTqLKe1yr7McJ0/TK2VeKUw0L9mR4P
+	 Fea2qgzx6Wc9Ce+cOnTS+qqlEQ046Rk8Cp4iREI1j5UI9pA2kqs3JkTWZ2JV2KalCfrj+
+	 kKIfnVeO7pAAiK4ar37rTmv9uf7s+ewPUsVwJKWBmNeVfj66WBoBLr02+MCkOf68/a7J0
+	 sr3OLX8qkgT/l9/hPFKnaieJsu9c6dQvMce7zlT45vsBVl61bv1c34gBw9ZrqMqP6ujo3
+	 9Wyn6WbiWXDAPvEWvpoJ+OmBkwhyC5tgmuapZjcSf/PwyIkX6vbJ0ifAo/fatN2praQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="G6jfmY/h";
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EDECE1F000D9;
-	Wed, 23 Dec 2026 02:59:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797994783;
-	bh=HJGAAtmGbmP6fGiDPKn0ZUoTWSNU4cUgF2DnyOxoOwM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=b9sA0b3u/iLNQcd2Aw9twrtvoRn8SsQzzc7cxuLIpQfHj3TaUT6Afgqt5UuwlPTwg
-	 F8rC3cCKSsN8RvneGheqAEYv013ol3lgKkUxRzIhCi+e2LPyqt9IpGuQZMGs+vu7oi
-	 9PU/GpT4nKW9/+YlhJ+dqyzYgw46mySxvpGgoFFM1/Lcab2N113aYE0TceYqW//0zn
-	 O/QnqQ+ZnmKFJf/6QvZvRbyw0blCu3XmvDyMCAGt6cfWXGM0EnCjcCX9lINuQ7otpJ
-	 rmCTyFQdR3AY/3G/xYcMEYpOELeuXdaoqHRHFkAJXEuj6uHtHO1Gwl1qUcKB48ce4L
-	 RMiGwRgIwqGBw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 53D3056D63;
-	Wed, 23 Dec 2026 02:59:42 +0000 (UTC)
-From: zzallirog via B4 Relay <devnull+zzallirog.gmail.com@kernel.org>
-Date: Wed, 23 Dec 2026 04:59:42 +0200
-Subject: [PATCH] block, bfq: fix null pointer dereference in
- bfq_end_wr_async()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC4A6606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:00:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC4A6606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=G6jfmY/h
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c50aaad19fbso170665866b.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:00:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1797994854; x=1798599654; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ORRtqb0kuKy/vrq6J//1ZzlkchhRQy2rZENTUmc1b5o=;
+        b=G6jfmY/h+96j19Nv1Z5HBT6WUo0H689lAQeAs1hd71jsoOrdywiEpw8+zpwUgZlCev
+         0uecnu1ZaQLLlu0GmybNy1VjzaC0P1H6+Avm+5gQyg/M96B+5recieKtpdZFLjeJzyYi
+         yooG01NQplthuBIELNUS/J3XDvLbWi9EYcX8Vxlv6pmfW6DTk2GQQ6w6TJjbz7PfldrE
+         i857UYnnayWU0Gk+pvTuGdRhYUM9J7ARp94rMEeq2tKPOOJsWTt6WDXu/l4cs9bQOFYL
+         fqSVpBtM+Lo/NqxYMRYHHLMVijz0Vb4WEORWNpLFdtWV9WK0L3dvPs4A5p44saqgFdd3
+         R2lA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797994854; x=1798599654;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ORRtqb0kuKy/vrq6J//1ZzlkchhRQy2rZENTUmc1b5o=;
+        b=JMTSDpWWQe+u1k+OJarUyTb00Lmcb5lZ+P2Dw+gPgFyw6CbQ/mv2NqsCbQVcebi6PB
+         AgLZyl29CMKzixZDlM7lcUgZ51JXcHXx7/vg8jX6QqW7bk057UblKXhE0pOPOGsh6/Ib
+         Ah2cj9tHEcD0TxdS5+VCpX+pC4FXNhvILWVaQwfLlHzRKgQZeM20mS1YRk0+QjahtAOJ
+         M0DDpOQyx7Qy2NzZXuowsWFNztC9ZUEOXhZj501smJHnYlBmeD3o4lN+N7zOiOQLR88e
+         CfDGt/KgrqwruF4WU10X1vc0JhCVgBdeMm3Q+z3nHtV3XnVFEzGIXtNtXDNClwAhF8pi
+         eZMQ==
+X-Forwarded-Encrypted: i=1; AL+hErGoDDf4RX0DiX3dtFryqB2Ycm3WIOl2KJBBcoE9JeMWaVAl824eGOPLHyUYNidpSE1lXAVsgqHmDpMPgWg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRlR8NWj3WqmS905TC60+MCDryJPephy2QthWOS9xhWKncZbAN
+	ad/Dgphjx62X2VA58ZQ6hfNDgqwHIYTi+8Ado1wDCukTRjUIDWJ/SmsWcikPRuYzHw==
+X-Gm-Gg: AZFdTZcGXKk8g+EJg9OgvlxQYmDgKLti59yFh8v/uw66RBik/3HEC9BzV0Am9/2Fn6P
+	DFKr2kDXZgJaf8yhVxk1Mk+gCtY8+bHpuq/JhuCkSGmIwR2WBqVOYq0D+9ljcnrPaHZZpmLimAz
+	BA1hXXN5FeRlaZ4YMDDZk3hK+2S2Ocm10JqU+nc1A393naszSMtxohJUzqG8jlBuUdpB1DrWpLs
+	pBckMkeeb2Y3t8910n/j7tkwAl46kzGT38jmIQ43Ha5mth7vLIPtEKIX1ZGQrxzcij0h7fqAL7v
+	S9+ZzexL/dSKxyckrOS8FoVSKfdljm5fRrMs6OCatAf8bs8gKwYfcKI2eCxwd/7I8ehQxp61FhJ
+	I1yLkIYhafWyO8QAxM99nA/py4lnD2xLEOFpJ+W2hs6BJR1dDwG1OugXAcQfUNjHfGtQDB+DKmE
+	7ZxbYiUfCZt4MPi4xcPyz4IjDfkNos1PFKnYbUlPqOTJIBNP/7yc+AhrHv79Fv1Ta0fQuGJQwQi
+	CdhBdOKA8IqCqHPG13gNJS9uu8olaxEEa8CTcsOTP0nWDKZclOS3b5pDap/Jf0WsT9O1IWb8jZl
+	K3EJZhzc3dsusZGCBHRPpURx3sxzWH6Wc3VYC5fUn4jDzYv78V1lR0TRP0heoQcSuENysV9eE0n
+	rMohO1B2y+aNyRhEEnyFLzE7qSNSwq5V5i1wQkyZqEYD6rVUkZjJ35DTLvZKeLf5G6Ia2gFf3Us
+	LtJdlUS1fb+lUmZm/kal9Nwb54jyWL/f7R3KvodGce0xjmh/X2iEQDKqY1Pw70lARqAbSm+h9qA
+	EBuMBM/WNaQnYk37/t+Aj46Mt2JPSmj3Vt4nIFAEKvKXa3WPnjRubzOp1W6y+bQztFPT8st/BL0
+	Bv3DG5/ZbMjMIwD9GIKkDSxaiuiIblso7g==
+X-Received: by 2002:a17:907:1ca4:b0:c54:9fc0:dfc9 with SMTP id a640c23a62f3a-c59ea80262fmr298826066b.13.1797994853683;
+        Tue, 22 Dec 2026 19:00:53 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a663265sm290831166b.84.2026.12.22.19.00.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 19:00:52 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	ath12k@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
+	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
+	Aaradhana Sahu <aaradhana.sahu@oss.qualcomm.com>,
+	P Praneesh <praneesh.p@oss.qualcomm.com>,
+	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
+	Tamizh Chelvam Raja <tamizh.raja@oss.qualcomm.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	John Crispin <john@phrozen.org>,
+	Manikanta Pubbisetty <quic_mpubbise@quicinc.com>,
+	Pradeep Kumar Chitrapu <quic_pradeepc@quicinc.com>,
+	Venkateswara Naralasetty <quic_vnaralas@quicinc.com>,
+	Muna Sinada <quic_msinada@quicinc.com>,
+	Sowmiya Sree Elavalagan <quic_ssreeela@quicinc.com>,
+	Balamurugan Selvarajan <quic_bselvara@quicinc.com>,
+	Jouni Malinen <quic_jouni@quicinc.com>,
+	Ramya Gnanasekar <quic_rgnanase@quicinc.com>,
+	Carl Huang <quic_cjhuang@quicinc.com>,
+	Maharaja Kennadyrajan <quic_mkenna@quicinc.com>,
+	Sathishkumar Muruganandam <quic_murugana@quicinc.com>,
+	Sven Eckelmann <sven@narfation.org>,
+	Gaole Zhang <gaole.zhang@oss.qualcomm.com>
+Subject: [PATCH ath-next v5 00/15] wifi: ath11k, ath12k: RX fixes
+Date: Wed, 23 Dec 2026 04:00:34 +0100
+Message-ID: <cover.1797994596.git.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,159 +123,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-bfq-end-wr-null-v1-1-76c67c491baf@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAB05K2sC/yXMQQ7CIBBA0as0s3YSO0QjXqVxAWXQMYRWKNWk4
- e5SXb7F/xtkTsIZrt0GiVfJMsWG/tDB+DDxziiuGehI555IofUv5OjwnTCWEPCkyRln9EVZD62
- aE3v5/I7D7e9c7JPHZd9ArV8gL7jRcwAAAA==
-X-Change-ID: 20261223-bfq-end-wr-null-592dada983bf
-To: Yu Kuai <yukuai@fygo.io>, Jens Axboe <axboe@kernel.dk>
-Cc: Tejun Heo <tj@kernel.org>, Josef Bacik <josef@bacik.io>, 
- Zheng Qixing <zhengqixing@huawei.com>, linux-block@vger.kernel.org, 
- cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, zzallirog <zzallirog@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797994781; l=5666;
- i=zzallirog@gmail.com; s=20261223; h=from:subject:message-id;
- bh=0ko972+ZxpZtGnO5ohrp0KZbX+Kgf933fmKXwBnf8Iw=;
- b=QsaG2GV86KgHkudZ706F11uuKWl1k+jTUrzMnYz6L1aLwLFEQ2LxRT4MHdFTfcRrpn25gIh9k
- MdiDATVMeeZBYWRneUOuG66WCrsuN5akzeTTivjfe/P+LeGafQcEFDg
-X-Developer-Key: i=zzallirog@gmail.com; a=ed25519;
- pk=lZz+81R9r898iMEbjgrAixZS1qFnOWjDZHnIMbutqi4=
-X-Endpoint-Received: by B4 Relay for zzallirog@gmail.com/20261223 with
- auth_id=1972
-X-Original-From: zzallirog <zzallirog@gmail.com>
-Reply-To: zzallirog@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: zzallirog <zzallirog@gmail.com>
+RX fixes for ath11k and ath12k. I found them in a code review with an LLM
+(Claude).
 
-Writing 0 to the low_latency attribute of bfq oopses if the queue was
-switched to bfq while a removed cgroup had bios in flight, and these
-bios are still not done:
+1/15 and 2/15: the drivers took a frame with a wrong checksum as good when
+the hardware does not look at that checksum. An IPQ8074 access point
+answered 50 of 50 ICMP echo requests and 50 of 50 fragmented UDP datagrams
+with a wrong checksum, and none with 1/15.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000160
-  #PF: supervisor read access in kernel mode
-  Oops: Oops: 0000 [#1] SMP
-  CPU: 1 UID: 0 PID: 206 Comm: sh Not tainted 7.3.9 #1 PREEMPT(full)
-  RIP: 0010:bfq_end_wr_async_queues+0x18/0x70
-  Call Trace:
-   <TASK>
-   bfq_end_wr_async+0x6c/0xb0
-   bfq_low_latency_store+0xfa/0x120
-   elv_attr_store+0x5a/0x80
-   kernfs_fop_write_iter+0x108/0x160
-   vfs_write+0x126/0x190
-   ksys_write+0x65/0xa0
-   do_syscall_64+0xbc/0x300
-   entry_SYSCALL_64_after_hwframe+0x4b/0x53
-   </TASK>
+3/15: with frame_mode=2 a station can send under any source address. An
+ath10k station in 4-address mode sent 200 broadcasts with a forged
+source, and all 200 reached the bridge of the IPQ8074 access point. With
+3/15, 0 of 32 did.
 
-Since commit 5e9220389920 ("blk-cgroup: skip dying blkg in
-blkcg_activate_policy()"), blkcg_activate_policy() skips a blkg that
-blkg_destroy() has already unhashed, so such a blkg gets no bfq policy
-data. It stays on q->blkg_list until blkg_free_workfn() runs, that is,
-until the last bio that refers to it is done. When blk-throttle holds
-these bios back for a limit of the parent cgroup, that takes seconds.
-bfq_end_wr_async() walks q->blkg_list and passes blkg_to_bfqg(blkg),
-which is NULL for this blkg, to bfq_end_wr_async_queues().
+4/15 to 6/15: flags of one MSDU stayed set for the next one of the same
+reap.
 
-A queue that was just switched to bfq has low_latency set, so the first
-0 written to the attribute takes this path.
+7/15 to 9/15: RX buffers and link descriptors leaked. 8/15 and 9/15 need
+a fragment behind an entry with an error, or one that is received during
+a CAC.
 
-The task dies with q->blkcg_mutex, q->queue_lock and bfqd->lock held and
-interrupts disabled. Every CPU that submits IO to the disk after that
-spins on bfqd->lock in bfq_bio_merge() with interrupts disabled. If it
-is the system disk, the machine hangs.
+10/15 to 15/15: missing checks of what the descriptors say (10/15, 11/15,
+13/15, 15/15), a wrong DMA direction, and a debug message that reads a
+freed peer. I know of no firmware that delivers the descriptors the four
+checks are for.
 
-Skip the blkgs that have no bfq policy data. They have no async queues
-whose weight raising could be ended.
+I tested 3/15 and 8/15 to 10/15 with KUnit tests around the driver's own
+dp_rx.c, in QEMU with KASAN and lockdep. The cases for these bugs fail on
+v4 and pass on v5.
 
-Found with the help of an AI coding assistant (Claude).
+I used Claude (Anthropic) to help write these patches.
 
-Fixes: 5e9220389920 ("blk-cgroup: skip dying blkg in blkcg_activate_policy()")
-Cc: stable@vger.kernel.org
-Signed-off-by: zzallirog <zzallirog@gmail.com>
----
-How this was made: a machine of mine hung, with nothing in the log, at
-the end of a script that removes a throttled cgroup, selects bfq and
-writes 0 to low_latency. An AI coding assistant (Claude) found the path
-above by reading the code, wrote the reproducer, this patch and its
-changelog, and ran the tests below. The hang is tied to this bug only by
-the reproducer. If you prefer another fix, please take this as a report.
+Changes in v5:
+- 3/15: v4 also dropped the 4-address frames from which hostapd learns
+  that a station wants WDS, and such a station could stay without its
+  interface. They go to mac80211 now.
+- 3/15: compare the address after base_lock is dropped, and access
+  use_4addr_set with READ_ONCE() and WRITE_ONCE() (Sashiko).
+- 8/15, 9/15: new. 10/15 returns the link descriptor too (Sashiko).
+- 13/15: corrected the message, 14/15: corrected the Fixes tag (Sashiko).
+- v4 14/14 (monitor reap timer) is gone, Gaole Zhang has posted a fix:
+  https://lore.kernel.org/r/20261216093803.696747-1-gaole.zhang@oss.qualcomm.com
+- Shorter commit messages, rebased.
+- v4: https://lore.kernel.org/r/20261206164412.2654357-1-julius@bairaktaris.de
+- v2: https://lore.kernel.org/r/20261128172220.922376-1-julius@bairaktaris.de
+- v1: https://lore.kernel.org/r/20261122210525.2076058-1-julius@bairaktaris.de
 
-Reproducer (cgroup v2, as root):
+Julius Bairaktaris (15):
+  wifi: ath11k: only trust the RX checksum of a frame the hardware
+    checked
+  wifi: ath12k: only trust the RX checksum of a frame the hardware
+    checked
+  wifi: ath11k: drop decapped frames with a source other than the
+    station
+  wifi: ath11k: clear the crypto flags of the receive status for each
+    MSDU
+  wifi: ath12k: clear the crypto flags of the receive status for each
+    MSDU
+  wifi: ath12k: clear RX_FLAG_8023 of the receive status for each MSDU
+  wifi: ath11k: refill the RX buffers of a reap that completed no MSDU
+  wifi: ath11k: decide for each REO exception entry whether it is
+    dropped
+  wifi: ath11k: return the link descriptor of a dropped RX fragment
+  wifi: ath11k: check the pdev id of an RX buffer cookie
+  wifi: ath11k: free the rest of an MSDU whose length ends early
+  wifi: ath11k: fix the DMA direction of a reinjected RX buffer
+  wifi: ath11k: check the RX error codes before counting them
+  wifi: ath11k: copy the peer address for the RX debug message
+  wifi: ath11k: drop a raw MPDU that comes in several MSDUs
 
- 1. Create a cgroup P with "+io" in cgroup.subtree_control, and a
-    cgroup C in it.
- 2. Write "none" to queue/scheduler of the disk.
- 3. Write "MAJ:MIN rbps=4096" to P/io.max.
- 4. Drop the page cache and let a task in C read a large file from the
-    disk with buffered reads. Its readahead waits in blk-throttle.
- 5. After 0.7 s kill the task with SIGKILL and remove C. cgroup.stat of
-    the root cgroup shows nr_dying_subsys_io 1.
- 6. Write "bfq" to queue/scheduler.
- 7. Write "0" to queue/iosched/low_latency. This write oopses.
+ drivers/net/wireless/ath/ath11k/core.h        |   2 +
+ drivers/net/wireless/ath/ath11k/dp_rx.c       | 367 +++++++++++++-----
+ drivers/net/wireless/ath/ath11k/dp_tx.c       |   2 +-
+ drivers/net/wireless/ath/ath11k/hal_rx.c      |   3 +-
+ drivers/net/wireless/ath/ath11k/hw.c          |  22 ++
+ drivers/net/wireless/ath/ath11k/hw.h          |   1 +
+ drivers/net/wireless/ath/ath11k/mac.c         |   2 +-
+ drivers/net/wireless/ath/ath12k/hal.h         |   1 +
+ drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c |  10 +-
+ .../wireless/ath/ath12k/wifi7/hal_qcc2072.c   |  11 +
+ .../wireless/ath/ath12k/wifi7/hal_qcn9274.c   |  12 +
+ .../wireless/ath/ath12k/wifi7/hal_wcn7850.c   |  12 +
+ 12 files changed, 333 insertions(+), 112 deletions(-)
 
-Results in a QEMU guest with 2 CPUs and an emulated NVMe disk. The two
-v7.3.9 kernels have PROVE_LOCKING, PROVE_RCU and DEBUG_OBJECTS:
 
- - v7.3.9: oops at the first attempt in 3 boots out of 3.
- - v7.3.9 with this patch: 3 attempts out of 3 passed. A loop of none,
-   io.cost.qos on, a write limit of 30 MiB/s on P, a cp in a new C, cp
-   killed, C removed, limit lifted, io.cost.qos off, bfq, low_latency 0,
-   with other cgroups doing IO and being created and removed at the
-   same time, ran 144 cycles in 6.5 minutes without a warning.
- - v7.3.9 as built by CachyOS (7.3.9-1; its bfq-cgroup.c and
-   blk-cgroup.c are those of v7.3.9): oops at the first attempt in 4
-   boots out of 4. The loop oopsed in cycles 2 and 4, and in cycle 69
-   when nothing else did IO. With any one of the following changes to
-   the steps, 3 attempts out of 3 passed: step 7 left out; C not
-   removed in step 5; the limit lifted after step 6 and step 7 done
-   once nr_dying_subsys_io was 0; bfq selected while C was alive;
-   low_latency already 0 before step 5.
-
-Built and run: v7.3.9 only. By reading, master, 7.4.y, 7.3.y, 7.2.y,
-6.18.y, 6.12.y and 6.6.y have 5e9220389920 and the same walk without a
-check. The patch applies as is down to 7.2.y. In 6.18.y, 6.12.y and
-6.6.y one context line differs: git am rejects the patch, patch(1)
-applies it with fuzz 1. 6.1.y has 5e9220389920 too, but blkg_destroy()
-takes the blkg off q->blkg_list there, so it is not affected.
-
-Not covered: blk_should_throtl() uses the throtl_grp of the bio's blkg
-without a check as well. To get there, a bio must take its blkg, the
-cgroup must be removed and blk-throttle activated on the disk, and only
-then the bio submitted. I found no practical way to do that and did not
-try it.
-
-The same commit is on a branch, on top of master of 2026-12-22:
-https://github.com/zzallirog/linux/tree/bfq-end-wr-async-null
----
- block/bfq-cgroup.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/block/bfq-cgroup.c b/block/bfq-cgroup.c
-index 6039c63..a9c8eef 100644
---- a/block/bfq-cgroup.c
-+++ b/block/bfq-cgroup.c
-@@ -953,6 +953,10 @@ void bfq_end_wr_async(struct bfq_data *bfqd)
- 	list_for_each_entry(blkg, &q->blkg_list, q_node) {
- 		struct bfq_group *bfqg = blkg_to_bfqg(blkg);
- 
-+		/* a blkg that was dying when bfq was activated has no bfq data */
-+		if (!bfqg)
-+			continue;
-+
- 		bfq_end_wr_async_queues(bfqd, bfqg);
- 	}
- 	bfq_end_wr_async_queues(bfqd, bfqd->root_group);
-
----
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
-change-id: 20261223-bfq-end-wr-null-592dada983bf
-
-Best regards,
---  
-zzallirog <zzallirog@gmail.com>
-
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+-- 
+2.53.0
 
