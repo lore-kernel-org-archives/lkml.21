@@ -1,91 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797987135;
-	b=SKd0t8W9+Allax9pjHkoytcRnAioV0jlrU/O48foF0g9HKbWoOrIR5reCdTmReyf6unh
-	 8Rj0clrssw2sDjFUrIHZ7fKgY0JL4iNzxJCOwCf+kLhMOLRqlZ9x1DTUhBdkvKVbx7nIF
-	 GFSRlPG9rU7/3D50QGtviPXEHusYyjui/6k607i+Lae7DH0AKAy8fOfqhylSo09rHzBi1
-	 6WwJRzXTK8FY7qevNzY0A6poJHhrawoiRwEZdgIRT1RTJLVXZ+kulWD1zd2b+1009YKK/
-	 8Wm8tuyDgTabICh43IW9wdER/KGuFQE/j27nesPBPTpgD5r+39NOJZF3lpMnv2qcjbw==
+	t=1797987156;
+	b=Mi7Smq0nbZO217F2EFi7ahyV92iCzvnWqi8o5nbkNwFDm/0fGhnF4GlpWzKQ49KHH6BM
+	 AyqyyJjX9kBkyd/mnNZIhusN5LQJO1MXmK7i2UV4NQBl8bXrujUAC1VvzGFClbx2Dfpqs
+	 QYkLgZtpsXhgK4VBu0lneoMf88+Lq1r1jfyT5wFiL6kS/vTw+p9PfiSVKWAmje0R/DDmy
+	 3v3FT1XliAPqS3EEuMQ8z6hTuiPff8n59ADr1lAjpqJmxM+BpDnK1ZXAb0HhQyJXwd5L6
+	 Afj0YZvxzQimSqqvGWeJaHIay8u/whAQ5Bs5/yog1MZ1Lrtk9q3RhV3C7nyNWy4IUkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797987135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797987156;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=srY25bxbNZggmpZN0pUnSBgD3Z3Yj8EOGrS2ZslzADs=;
-	b=t/Ry7ygEUnIeVJZRWnOJZQkopRBcDpNChQXiIl8rV6rkiHkk1OHie/uqn0IeRv/SBF95
-	 HFASWE2WVmKhXm8QYD4fNgwFvdcDiEcJCM2GbAjmJ/cX/Ngc+LM3oSi2J+x3HKH70XyhK
-	 FA7Za8fOSdpTw7oIe36gBl0Ruf75vWtcV/69h9a+K0jhWwaKLifFzbM1DwNDXLTeX5ddQ
-	 VmyiVlts2UuM9+2Ha7Fcx4JTGlJ9o+tUPYbJowLEjvBnQ2P8qntMPKC6mKusyQwDQULOZ
-	 A2dUaIn3Sgf+5yvUd56XozG6qEy4VOVhlHqjS4LyzET93H4baUUps5iai6oLjRCVPpA==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qagTdhzBeUh0DkayaTQAmQ4jt6iBP8wncpezAZWY4oQ=;
+	b=m64ByXho6twgqQrGoL+wT7TRdnuaHaH5+XBwwfVSTobaHEgj7/Ymwx8biQy69JOxI+UL
+	 1boNDOZq/iFBLpixErwKt1qEUA1N95IPOCHd/u2gUEzR5sbT5fbtrnYdW+k0h4CKfL3mD
+	 0D85mDw1hjbUzVZPaqxxYbdP6XYaMR1+TE/s21P9DNSXJFkC/99cwMyVmQ96bQPK5v4cz
+	 Ovc1ZVzpqc7R1i+lDUic2G1OvYIjXc5lOoKUD4YdM1NHAaFx+IXIcQ462Kgppj4cO8lrY
+	 1G3HqEsWxX3HGg+sVYJAH6jvFm2dW2sQWtDHfrLxSh7USS7Nn43Mvuk4H9JxYDmweNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DHE55UXb;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zjxuqAMe;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D576606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:52:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D576606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49866606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:52:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49866606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DHE55UXb
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f71d900664so11371575ad.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:52:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zjxuqAMe
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b546061d58so2917387c88.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:52:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797987134; x=1798591934; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:to:from:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797987155; x=1798591955; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=srY25bxbNZggmpZN0pUnSBgD3Z3Yj8EOGrS2ZslzADs=;
-        b=DHE55UXbcyoE3e4dyGmmLgIR4Fn44JXlAA1acsi32gJHewFez1W3KmHhtXrNALhmLt
-         1Dxjs24odGaFvx3hUVdWnHm7I/w3VY5kKMLf3AIrWYsk97u+9vRogNnMpSx9zSua8Qeq
-         9zv6wPmPfKsP3HvQWjz/nxAGCYYUr6vZocIdHexVAdnvrUt2cD5duoUcN6Ekj4ZP84M3
-         NDB0C1v/Br9ZAhCd3wKBOzOphBt85caSXtFZ7Y3vNnzcCXBWeFwjSEzZDwaxtclukweb
-         GWGbAKRuJ7Mpudtuerm1TsoMjbuPlSSn9xtQjklNYyuGo07Nc9vpg1oVLxdwAiLtLRiN
-         nNgg==
+        bh=qagTdhzBeUh0DkayaTQAmQ4jt6iBP8wncpezAZWY4oQ=;
+        b=zjxuqAMevUTPO55SmiIH7sr5SZ+jXGXAlg9Yw5e/NWCSJAeTEiKcW1rxpFrIGU+pYJ
+         jtLmRsRgdlqh9S5Ck4PIDZoxfo8Zv2z/jsTfkVKgMb5SbkQ4U6l90T+tqCMqNsEp2Jxy
+         5q/n6Tl5L9LRgOks3GoFld4AYJVAVEdHx2bJLeh6/YoQ8b00BdkgaOhJ/xv/UcjyHUcK
+         wO63M0LPBl/NDjv9aDS7wbYe6C0msNS/XFIQhmk7eN2YU5A9BDwaszCSAbc/SygO6qGf
+         o7GL276u4vZ10EfFmF9lWlHoDvm6iyZRpxPXlg0fbEmM4CuBNQtbww4D0ad/n3N7PGsO
+         i13g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797987134; x=1798591934;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797987155; x=1798591955;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=srY25bxbNZggmpZN0pUnSBgD3Z3Yj8EOGrS2ZslzADs=;
-        b=T3POxjt0sNV2H+syrwq8kagYnMijoBsXJuXqQcuNp5P2b8IHbGu+jbBRDql68mE/xr
-         /OWHVMkamP8RlDMB2ZnKCMrUwOdcmGz87EueIKuvy0KiYo6JeewiLb7yCAolF/S7Q6cu
-         gBXvZhI69FGzR5bPEmUZo/ceIiIR+8C/dLGAzhNx59HUifmVPIqn1s6vraPXpa9n7WKE
-         BWi3e2USVuOCSPGXV9w0iPmMbYH8gr589bDeN4BlNTGmbAKFbLZGuNgTSqkUvaU6Rbni
-         JOZQqgZvtmZFdzA07hPTsHOfg7HCpoeOlYVXpw5g1mNOFthdH+4acg+WdGAkrGpN0sLs
-         Vj4Q==
-X-Forwarded-Encrypted: i=1; AL+hErFYz3lFffSShm43SL6Wq2nysUdYLoxxNA/3u9GA+88zk1DRe1cfIWQ/WT7Q/xWUKQints0Drrl+IzOPcAU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGxz+hvotCNHMvfaZ/AYr6SL+8GKtBimgkJNKKy/8D1jPyNAfsm
-	EDVMWGSef0qc5/r5DYRbRYmQKk3KbVmQwhs5B89vJ968xvkfHQz8wJt/
-X-Gm-Gg: AZFdTZe/57v7QNclOwlYzdWTI73mav5eFie2N47Y+efhuSH6Nth42G/qEjWfx782CCD
-	sLYTVYmsQ97Aq93pvtXoXRLgX/HFoxJCwUXRPOhE9GuQSydNXkYuWIYKBLa/Or78758knhHcAmd
-	IIlGatyvkVWKaGVlwqfGgFG+CtSR1XT/CWQkVU2Ehkr7pa9MB8hvzAWK9bQi4OCZpBCTW0u5ttU
-	b+6WJOpJFfHfEQ+yMrSPbwpG3gmg4NABXeCRZTCUN0qf10YO8479DnaRIYSbfS8ENHuTZqEXTtt
-	2kRuCABGU6JaATwXqDrJ3IVoC4uKruxeuj+N+ilfVAVzB4r9N4heo7MeKOwOQpwyd5uuCKelU8l
-	+180yQSPmX7L1EqRcPGkxnRSflNFviM03sAbROOoOrt5iZZTNuXJ4UfgJTexYuIUwsA9im4O4dz
-	bQa9BenCkbn43BoqchpnIsCgNHKwGcFoG5CVUPcaz2SVVJvaArAhQ1zxNBroBv7tTb52MR3Ordg
-	PSAZjmVh51PrHeUzgHvoB3BTbMsMOhum2VebIjM851dlLzrvJE0KzGAThWp2zhRi9Kd8Gut9GRJ
-	Q9LeZKvuyS8HlxEsu9itZhBBqTTMBKMJ0Cda1zGyVE64eH0yG1PF0w==
-X-Received: by 2002:a17:903:32c8:b0:2f0:d976:651d with SMTP id d9443c01a7336-2f7722f8c85mr33937545ad.14.1797987133690;
-        Tue, 22 Dec 2026 16:52:13 -0800 (PST)
-Received: from [127.0.1.1] ([137.132.214.135])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212744sm79445885ad.22.2026.12.22.16.52.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 16:52:13 -0800 (PST)
-From: Yeqi Fu <tombox1337@gmail.com>
-To: Miklos Szeredi <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>,
- linux-unionfs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ovl: report st_nlink=0 for unlinked lower regular files
-Date: Wed, 23 Dec 2026 08:52:09 +0800
-Message-ID: <179798712955.512892.16764216913369399855@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        bh=qagTdhzBeUh0DkayaTQAmQ4jt6iBP8wncpezAZWY4oQ=;
+        b=JMimuwFjKmemVQFXmP9mJJTpKpviRQqxqQhDHNTm+Uzg656EuNxqy1Y1UosZS1CMmE
+         EdFeGQPgrdf3YiBtTw6IW1LKyjcicuItmp28R1Js5bHqi4qYp7LS8lGLwk1N5HybX5SD
+         ACmHhG/XmTbQdPL6LQJiTDfUNWf/l1/1MMDcUGym9uZQgEVDEDbr5TwFXidBi4xBmUKK
+         ewtuiikcbXQhIqY35M52jDlrvIUGJL+5r4+W97O1EFUUUMgIbWdhlza2lGuAHBttvNte
+         Zx+k4wuNxKFpCKfWb2v65rxMKuyj1COTxYyGNgzj6A2OVHjpssuqmKcJufASIl27A/b8
+         UaKA==
+X-Forwarded-Encrypted: i=1; AL+hErEGbRdjaCWESfUArXZtVNrPuJLVaFVm+2c3U3DZ0ywdAyoyGAF5T6+oEnFiWa0z4BC4Cedpg1ZOkdEH5mo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGudWgCS6CuoSiD1nawzeJ6njVTbkZ/Xx/vRqbpW+cKOpWwcI9R
+	AnwE+VDR38xgPCPUkHsp/6wYgfeO5U6YYG9cQclvuE8OuZWOHITgqQ+E
+X-Gm-Gg: AZFdTZdGpiSY+xqplLnubCMya1uaJ7pz7w0rTz/8BfVEGKAXmQwNoLeI79fKL+qqtjR
+	Z0z4eQ4rA/nwg+H5p9I8tzAG/HLXqG4i4sJtzWIwJmVE5paZYxV+/2Tic12CntwtktRV5GOonTE
+	EddOYU06lEKtuFPPKo4C0+9i6UsGn6P7Szg1rAxzAWC76yZ+kfqkyrkEmyonC/8hJ6NBvDc5Waf
+	0MJFwctz0H6IcHWBhLfzZjWnCkx4RzUXCG/L05Zupw6ov7qnNin4iCzS1HOjo0Ci4K+jKO+1xje
+	cmXdc5s9fDcEWV1Q7JWHWV7w3uSOWXixtBwpDIXm+J3xOSoUBf20s6aYtKR1lY6DyeExeVePvR1
+	nQYKnNVRox5VNtevNAfgLBGNsvWe2EAdtFor6jYdMi4bXoxlOEdTsqUxo4GvD54pghfzFbTW8SQ
+	3OSSw494V8BGFh7Av2fJJJSbkMsNXimv0MwWGCeGQqFwNSCEFDBiZ7jgTsuIqzDvzf9/zGFQz3W
+	Biwji6j3zsIb/R0xwkI4U9mnfzb1raoK7kEOIpDd6Fa8g/xL8glV5tACXxknEY0Pu0ijjVUqtxW
+	5iVxIOKxJ9QPGmN7SsAga59Xmey7dk29IFAyQ+kh1TZL5fiYfnIrdXjdiT5rnYfYZDljJO4Hbb7
+	AB+y3a9dcuOIBnMM57YhhkcAndany5EaYt13McanUxpUX3nKXKw==
+X-Received: by 2002:a05:701a:695d:10b0:1c8:1442:3cbc with SMTP id a92af1059eb24-1c9b7db2855mr3935215c88.15.1797987155349;
+        Tue, 22 Dec 2026 16:52:35 -0800 (PST)
+Received: from ?IPV6:2600:8800:1aa1:b100:5c70:4857:2193:507e? ([2600:8800:1aa1:b100:5c70:4857:2193:507e])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c886csm39367145c88.10.2026.12.22.16.52.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 16:52:35 -0800 (PST)
+Message-ID: <cf707888-8379-4302-ad37-db8fcf4530ed@gmail.com>
+Date: Tue, 22 Dec 2026 17:52:34 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,42 +93,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] drm/vkms: Keep composition enabled for concurrent
+ users
+To: Aditya Tipre <tipreaditya@gmail.com>, louis.chauvet@bootlin.com
+Cc: dri-devel@lists.freedesktop.org, oaroraetimis@gmail.com,
+ hamohammed.sa@gmail.com, simona@ffwll.ch, melissa.srw@gmail.com,
+ corbet@lwn.net, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261222175926.99863-1-tipreaditya@gmail.com>
+Content-Language: en-US
+From: Sidharth Saha <ssaha2000@gmail.com>
+In-Reply-To: <20261222175926.99863-1-tipreaditya@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-When a single-link lower-layer regular file is opened (O_RDONLY or
-O_PATH) and then unlinked or replaced by rename(), ovl_drop_nlink()
-decrements the overlay inode's i_nlink to 0. However, ovl_getattr()
-reads stat->nlink from the immutable lower inode (still 1) and only
-overrides it with the overlay inode's i_nlink when OVL_INDEX is set.
-Because a single-link lower file is not indexed on unlink() or rename()
-even when mounted with index=on, fstat() on the open descriptor
-continues reporting st_nlink=1 instead of 0, unlike upper files and
-plain ext4, XFS, and Btrfs.
+Hi Aditya,
 
-In ovl_getattr(), also report inode->i_nlink for non-directories when
-inode->i_nlink has dropped to 0 and the underlying stat->nlink is 1,
-using the existing inode local variable. Checking stat->nlink == 1
-avoids erroneously reporting 0 when one link of a multi-hard-link lower
-file is unlinked under default index=off (where each lower link has its
-own unindexed overlay inode whose i_nlink drops from 1 to 0 even though
-sibling links still exist).
+I retested v3 on drm-misc-next faad4f9ccddb with the same IGT runs as
+before, against an unpatched build from the same base:
 
-Signed-off-by: Yeqi Fu <tombox1337@gmail.com>
----
-diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
-index b2cf151..eb2384b 100644
---- a/fs/overlayfs/inode.c
-+++ b/fs/overlayfs/inode.c
-@@ -303,8 +303,9 @@ int ovl_getattr(const struct mnt_idmap *idmap, const struct path *path,
- 	 * and non-covered lower hardlinks. It does not include the upper
- 	 * index hardlink.
- 	 */
--	if (!is_dir && ovl_test_flag(OVL_INDEX, d_inode(dentry)))
--		stat->nlink = dentry->d_inode->i_nlink;
-+	if (!is_dir && (ovl_test_flag(OVL_INDEX, inode) ||
-+			(!inode->i_nlink && stat->nlink == 1)))
-+		stat->nlink = inode->i_nlink;
- 
- 	/* Map ownership of the real inode through the overlay mount idmap. */
- 	vfsuid = make_vfsuid(idmap, i_user_ns(inode), stat->uid);
+- writeback-fb-id,writeback-check-output on a fresh load: stock fails
+  3/3 and stays broken until reload; v3 passes 3/3.
+- full kms_writeback, 3 runs: stock fails writeback-check-output every
+  time; v3 passes all 4 subtests (the 2 XRGB2101010 ones skip).
+- CRC capture still works after writeback, and vkms unloads cleanly.
 
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+My Tested-by stands for v3.
+
+Thanks,
+Sidharth
