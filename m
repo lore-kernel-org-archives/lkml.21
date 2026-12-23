@@ -1,72 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798015540;
-	b=ZOv+D/BlT9fXV3Fn0GXweGA/6YMZ3ZFDhx7TKo0ioCEXUjiz71l7809LW7S5XHbwiC6P
-	 TU/hDlN+5StDFnZRonF2A8zrR7ciWCnKaWSeas0zCZeK1TS6GM90JRBv7xIFhBG/DKdaM
-	 +A0m+9gor+suIfQR78RYbsGAOyE09CPn8I4S6bo3UbRhcQrv3QKs8LW4lotyvqQprr6Ni
-	 Y7BLTkEg30cmfaucJgkHg+M+Aiflt3GcWOn/iAxRTzXgrJYnHAff7YTJngyaIB37mjXDz
-	 HXLiOM4BEIdgjvvRYMI5f/BPHJs9Q9hsimOhO9RU136MbG4G6slt70+HODvpk0UYfxw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798015540;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Z9+bCbNcJQHjB0neV4xHf1E4BU+VaVO8BYau4wzjS7Q=;
-	b=clu3iojhH1dVlkPN8K+/pBr3DlE8hOi/mMPkbAaZ0IxlSAA4sqNtcdd6RFbRdRUHE0YA
-	 i3Jajnq1hKz3iRWCLIbnolYHRHXSgIm1jwyzlOHrXy/jSIbaG1YCnEOIeXLZh4z6luh8e
-	 EhLpgU/SJcIyuZJVMGNkWHVwrux6FOEblOOTtXwnTyoFPl0peuVgy+IxlWN2eZbs88k1J
-	 8n0bHfq0iHOo3eTKTRBm82BULC2hJj9kJjr5/v+zuqgpDfKhZx/BtVh5Aq/rnPCQxGQIL
-	 X7loRewOKWka3x6exS8FXx336l8lvGLjQdRAY2C3nnwqQdLknVENI6VVYtHmj5b1iZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=free.fr;
-	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=Yp1XZanu;
-	arc=none smtp.remote-ip=212.27.42.5
-Received: from smtp5-g21.free.fr (smtp5-g21.free.fr [212.27.42.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.24
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798015548;
+	b=2y2Z8KwYc9wxC+6GcPgkmkfglf0/GLzkTcGpUCA4p1MrDRSBnu0aKc3h7pmyj/4gGcN1
+	 KUx2SnSY3l20eUYNUY3KvC9h0HqnhuP/0UQJBrDNvj8bT8PcXKh1jAZWjtxKrAXDKWkPs
+	 Wzs08BU2Jbs+wxoyJ49czd9Cs/9jPuykVKb6GIakOXVlVJ5VxfXmbaNoSXV4sByvAZSMT
+	 PupY53GZGBPpDG6Ecyoke9uHqWxaoISDXN4/yPBtXNAyenF7ocKllz5d4d6fBD7q/611Q
+	 jM7vgqqe3cmsJ9R9q+2GfX9a80DFb3cGcwn0mbUcujqpImEC2EqB4sYwQZIMcmphIyg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798015548;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ZDKNwLIdONKf9ho0V/Qt4UEkf8icubAKrYervk1iLvY=;
+	b=Cb4pYR0Ia4AtztbG+0jbOBT20tsybxN/ntyWvZU5xaKw2drwFDMzboJRHvvZtqaiJPpD
+	 t5aOVMQRLdwAxEOfXkQyxM8WXBc8AX+l3OPtBcwJAWmHUMzxUMrjwgfJfS3CPYHyemeDg
+	 nHNRRUK4z2V7+xN6PUbC0IXcsIpB0ZcEyz4wh7vKXR7Vx8WnFTX4B3KhopjOBhBzp4XHW
+	 FA5kfngIJt02RIlCkFumcYdLjXTJBX90qt2PuRwzVcnGiy+ymKJT+gfSRWq0HpNw5SDsJ
+	 5mj9JQ+O7phjS7HqIJrAI3+zPqIlIL3SqzP7l6RJNs92AKMd9bBN9GChBlbSJCZ1obg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Z2tUOESQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.24
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011024.outbound.protection.outlook.com [52.101.57.24])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA77606A31A;
-	Wed, 23 Dec 2026 08:45:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADA77606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78AD7606A31A;
+	Wed, 23 Dec 2026 08:45:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78AD7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=Yp1XZanu
-Received: from stf-laptop (unknown [IPv6:2a02:8424:8fef:6e01:f043:7ab6:32e9:2cc3])
-	(Authenticated sender: stephane.grosjean@free.fr)
-	by smtp5-g21.free.fr (Postfix) with ESMTPSA id 9A9166013B;
-	Wed, 23 Dec 2026 09:45:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1798015538;
-	bh=q1zEIxJpdLGiHvRACVcTzWWb3Vq4y/fui/kF7pgIBI8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Yp1XZanuKLJQKTyD9/WReK2yZKsSaIPIH8IlORxDr6CrfpphD+w8RmrWZXJwAURVn
-	 Dds/VB5soGuNPHIQEGlh5DfTUHcO0e3dBx8mQF4OBRAX9FVpoyCmkSh4d1oegqJ7YN
-	 vaSORPwuXBMKLW8EBh8T7FQrQclfZVGX3+uyXSiBwDgIre+5jPbZvQsnBIG9cwVdyT
-	 mU9ej/kWKIY6XJ7P2FPCD50MrsJy0VXotNOKTVqysguqhGOYfkxCVZj5CcpVH3Wrgq
-	 VHPLG/vNK5aYp4Ro2Mz+wScybTASVx9zCZ7+4yAgWNdbEJVVUFwBg352ad0CvV3MNt
-	 OpIuwJDN4ZPkA==
-From: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <stephane.grosjean@free.fr>
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: Vincent Mailhol <mailhol@kernel.org>,
-	Wolfgang Grandegger <wg@grandegger.com>,
-	=?UTF-8?q?St=C3=A9phane=20Grosjean?= <s.grosjean@peak-system.fr>,
-	Dan Carpenter <error27@gmail.com>,
-	Lukas Magel <lukas.magel@posteo.net>,
-	linux-can@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Tristan Madani <tristmd@gmail.com>,
-	Tristan Madani <tristan@talencesecurity.com>,
-	=?UTF-8?q?Stefan=20G=C3=BCnther?= <stefangun@pm.me>,
-	Joas Antonio dos Santos <joasantonio108@gmail.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v12 00/15] can: peak_usb: fixes and input validation hardening
-Date: Wed, 23 Dec 2026 09:44:14 +0100
-Message-ID: <20261223084415.23738-5-stephane.grosjean@free.fr>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217-canfd_check_channel_idx-v12-0-adc1da3ca7b8@peak-system.fr>
-References: <20261217-canfd_check_channel_idx-v12-0-adc1da3ca7b8@peak-system.fr>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Z2tUOESQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wseK4OGIh+mGtqhdNIhOVQ3FR07vsYeT7LyBdwaqdbbD/XWmWBnMagfDR2Tiui9Ozpu7xsorjdjZTns6pCMb/eeO+ZfSKkY9/iLhrkBEpcR4wOR8xcXuMLr8RDcIugoQqNIbv0lRuiOKh71RjDt1+pN8K9UJ1sOgP91ROzdPsukezvkeggWV7SaZLZtPsAZUBh2dW/PAhALveYUwOHPNhtehQg935nTVQ0V818e7WAYeZ6atd6ZSVjksFRTd0YVAnL6/gAePEBDUDhSUb8Nzubum/3iywE9TAuYLkU6SM+SF++5Ux1u7fmUTWZVbpUZnuuTkjzhWahfAW8OaIu+ZvA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZDKNwLIdONKf9ho0V/Qt4UEkf8icubAKrYervk1iLvY=;
+ b=m52ioWjg+Qy1qpF8StuFRKRfqo8dh6WMa5s+kK9YE2e3t0E6XfApJxunMH6oIzFt4mat0vnv9qwXpZSW2rD4I+2yyarT8g5YPdPMHCg+ALPHwysKsH4SI+p4Mfqk3B/qro3b3XhKSboafx2ZlBBeMXSfmnkMH7Efib4mR4fV7S68JLeWNtQG9vZMaSP2ef6WHMoehIt2F0WID+6NLhCZMM1UeAWy4xI4asMA4atYc5cCIA1Tsp1pg4q+SJaBjQJ77oSGuq79FpABVJg2D8FuQLFWVvQ4fOrhX09OTdlOcx9MmFqMy0Bxfet1b2B8hvuQ9Xu5kvqyuK3agttV40u1KA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=whu.edu.cn smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZDKNwLIdONKf9ho0V/Qt4UEkf8icubAKrYervk1iLvY=;
+ b=Z2tUOESQ0FnVNtUuAnJKc0RgOJ7l2Ui4O7ejzd1P+z28WoUx3oOnSoxgeRhNw+aDmnzK9w5B/erdxBaWY+V0TyoRK/gswrqN8icLQEsoXlIF4VOd1SaUUHzpPVt1Jo5OZgIHCLkO+DfVjb/23dgPW3rcXOppEJww5ytkYBHGsL8PR/f4iMI5kC/5oq6wCKfbtmfZljOnlG3uFIJYOKOCNakTNmR4dFKA9cUzWVdGQ/BsRn7usZvrLvNve9i/2WqZE7qIRodVr1vPwNRLO7kBKYSUFlAvcxOe9RM0k9PGJto0jAd4e74fav6GbnOIgScm7NGMq2bZa7oWkQeA/uHPhA==
+Received: from CYZPR20CA0008.namprd20.prod.outlook.com (2603:10b6:930:a2::14)
+ by LV2PR12MB5896.namprd12.prod.outlook.com (2603:10b6:408:172::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Wed, 23 Dec
+ 2026 08:45:42 +0000
+Received: from CY7PEPF000000EE.namprd04.prod.outlook.com
+ (2603:10b6:930:a2:cafe::6a) by CYZPR20CA0008.outlook.office365.com
+ (2603:10b6:930:a2::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Wed,
+ 23 Dec 2026 08:45:41 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ CY7PEPF000000EE.mail.protection.outlook.com (10.167.247.170) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.12 via Frontend Transport; Wed, 23 Dec 2026 08:45:39 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 23 Dec
+ 2026 00:45:28 -0800
+Received: from [10.125.204.176] (10.126.231.37) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 23 Dec
+ 2026 00:45:24 -0800
+Message-ID: <2ff542f9-5485-467d-8335-2aa6bd735f9c@nvidia.com>
+Date: Wed, 23 Dec 2026 10:45:21 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,63 +104,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] net/mlx5: SF, drain fw_reset before teardown
+To: Keqin Zhang <2024302183046@whu.edu.cn>, Saeed Mahameed
+	<saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Tariq Toukan
+	<tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>
+CC: <netdev@vger.kernel.org>, <linux-rdma@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>
+References: <179792445089.243262.111644908968744070@whu.edu.cn>
+Content-Language: en-US
+From: Moshe Shemesh <moshe@nvidia.com>
+In-Reply-To: <179792445089.243262.111644908968744070@whu.edu.cn>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY7PEPF000000EE:EE_|LV2PR12MB5896:EE_
+X-MS-Office365-Filtering-Correlation-Id: 79bfe6c4-7105-4b29-a884-08df60d11ef3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|36860700016|1800799024|7416014|376014|23010399003|11063799006|56012099006|5023799004|6133799003|22082099003|921020|18002099003|261026140227099003|261021121427099003|261102123227099003|261026121527099003|261022105027099003|261009223027099003|261022075727099003|10067099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info:
+	aC+zv5pv69SGmAGRaXkTPrmWCHjAM03gYTBxAwP5YdXQQF5Q0xHx3f1yhA1o7pNXNpHp0IfDXlDHG0LEgDM34NvmU9xQV7NQaN0Rx7wVX2HgPkkiIjb7I+bOTfZj3XV4jFN5jLdHDUpOM7PRNnN/Hkc/ITZwNp4zN0jWs6Q4bdGAG9eR3an0MnyhUz132Z05EO5xXk8KAqADFzb62K+lOPW9qg+jDZ9oanB9fYjIPY590JMgL6BAy8uHPDse7iG88L7q5KlxJSjEJTvX5Q0pG7eqOwxjEYhxACUbCS8vZejrdLVvj0S2doWm+9lOFLZ9Z4PeNej2ns6E9upnuLdi5ExhGLktMtpFD2YIB+0ybkLUw42hHN1VicP0KM4Q9UnsTomzwVNmCvrxIlnIYW9AcmyjakIDKY3Kb4bypkZ5NqWnYUxqnYc3S7hdUYhXoI5HEFIMSl3Fzj/3Nfnq9Yip3b/VDao4zuvWcWFr+jdZIslIRHUri1FNA85E5HruGZuWV/GHaQM9pCUDNZqrhnrb5j/w8wZOrzg063Z9Yscws4F28vGtwzukOeRkeif6ku7UgT+nK0cIB4xKzWWWAYTSqDnihi002rztXJ4AZipqVEnAR7wpxT1kio5zPzcO5uuQ4m+7/8LoWQkobHfVhQL3j6gwvmR9aQDS5oSwbbgDiYRg1K3Xzj4HujagDo8IFoqO2hRCuztrEdGxuQz58rqsJBRVhxvt4qoTUk8xxI/X8ZivBdx/CiGtUAkEOD8OexeS
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(1800799024)(7416014)(376014)(23010399003)(11063799006)(56012099006)(5023799004)(6133799003)(22082099003)(921020)(18002099003)(261026140227099003)(261021121427099003)(261102123227099003)(261026121527099003)(261022105027099003)(261009223027099003)(261022075727099003)(10067099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	PtC9uGvYsXcR8l3pnr3/blMcoDS9lQchjOpoR0s44vuhnaf/vI52R1nILRNjR0sxiMJqTlcaAGKaYTVJrufcsCCWZrhbxZsZ4z2Zw4Ov3SLw2KGYv0TftPqmeiARXKRy80jSuSOcZ8K4qPPJWjYZxHHFQRpwEqM2i2ExkSHP97+ItnEJyK9HvS1mdAT0b8LTD1PX8zZSboeTeba1W/U86fXjbW322SJspL10rCtUwiepf9nwxo/oUyL+bQmIUylP8nYaTJvu8iGy07zW5OwCIUlhOkZ0P6hWyja/0b9uxeTJLtHP9gAGVFBt5RDFXPLdgfQRHoBbosaJJZa2enIOP6U0SuqepVX3FoWX+R7n+J6inMfcOy6C7mjghFkWSeJNp+o6xLafteZQS5lbDsUf2w473iQkSEsgppD6RBe1TS3gR3hWlZQECAXbeHtZy3H6
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 08:45:39.2677
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 79bfe6c4-7105-4b29-a884-08df60d11ef3
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CY7PEPF000000EE.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB5896
 
-Hi Marc,
 
-Sashiko and the netdev AI bot have both reviewed v12, and I've answered
-all their reports in the patch threads. No code change is needed: the
-remaining points are either repeats already answered on v11, or issues
-that predate the series and will be addressed in separate patches.
 
-Only two commit messages need fixing:
+On 12/22/2026 9:27 AM, Keqin Zhang wrote:
+> mlx5_sf_dev_remove() invokes mlx5_uninit_one(), which acquires
+> devl_lock() and mdev->intf_state_mutex and then calls
+> mlx5_cleanup_once() -> mlx5_fw_reset_cleanup() ->
+> destroy_workqueue(fw_reset->wq). Unlike PCI remove_one() and shutdown(),
+> mlx5_sf_dev_remove() and mlx5_sf_dev_shutdown() do not drain fw_reset
+> work first. If a firmware reset work item such as
+> mlx5_sync_reset_reload_work() is running or queued on fw_reset->wq, it
+> attempts to acquire mdev->intf_state_mutex (via mlx5_enter_error_state())
+> and devl_lock(), deadlocking with destroy_workqueue(fw_reset->wq).
+> 
+> Call mlx5_drain_fw_reset(mdev) before mlx5_drain_health_wq(mdev) in both
+> mlx5_sf_dev_remove() and mlx5_sf_dev_shutdown(), matching remove_one()
+> and shutdown().
+> 
+> Fixes: 1958fc2f0712 ("net/mlx5: SF, Add auxiliary device driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+> ---
+> Hi maintainers,
+> 
+> I noticed this potential deadlock while reviewing the code paths on
+> v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+> let me know if you prefer a different locking order or any adjustments
+> to the commit message or Fixes tag.
+> 
+> Thank you very much for your time and review.
 
-1) 07/15 "can: peak_usb: reject records for unset channels in PCAN-USB
-   Pro": the prerequisite patch is earlier in the series, not later, and
-   it is 05/15, not 08/15, that stops RX before dev_free() on disconnect
-   [1].
+Thanks for the patch, but the fix isn't needed. SFs aren't part of the 
+firmware reset flow and don't get these events.
 
-   In the paragraph on a standalone backport, replace:
+> 
+> Best regards,
+> Keqin Zhang
+> 
+>   drivers/net/ethernet/mellanox/mlx5/core/sf/dev/driver.c | 3 +++
+>   1 file changed, 3 insertions(+)
+> 
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/driver.c b/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/driver.c
+> index 4391ef0bab5d..59bb04f62739 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/driver.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/driver.c
+> @@ -5,6 +5,7 @@
+>   #include <linux/mlx5/device.h>
+>   #include <linux/mlx5/eswitch.h>
+>   #include "mlx5_core.h"
+> +#include "fw_reset.h"
+>   #include "dev.h"
+>   #include "devlink.h"
+>   
+> @@ -96,6 +97,7 @@ static void mlx5_sf_dev_remove(struct auxiliary_device *adev)
+>   
+>   	devlink = priv_to_devlink(mdev);
+>   	set_bit(MLX5_BREAK_FW_WAIT, &mdev->intf_state);
+> +	mlx5_drain_fw_reset(mdev);
+>   	mlx5_drain_health_wq(mdev);
+>   	if (mlx5_dev_is_lightweight(mdev))
+>   		mlx5_uninit_one_light(mdev);
+> @@ -112,6 +114,7 @@ static void mlx5_sf_dev_shutdown(struct auxiliary_device *adev)
+>   	struct mlx5_core_dev *mdev = sf_dev->mdev;
+>   
+>   	set_bit(MLX5_BREAK_FW_WAIT, &mdev->intf_state);
+> +	mlx5_drain_fw_reset(mdev);
+>   	mlx5_drain_health_wq(mdev);
+>   	mlx5_unload_one(mdev, false);
+>   }
+> 
+> base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 
-     "harden channel handling in PCAN-USB FD", later in this series,
-     closes it by stopping the RX URBs of all the channels before
-     dev_free().
-
-   with:
-
-     "harden channel handling in PCAN-USB FD", earlier in this series,
-     closes it by stopping the RX URBs of all the channels before
-     dev_free(), on probe failure as on disconnect.
-
-   In the next paragraph, replace:
-
-     (and so can be opened) only after every channel has been set up, and
-     peak_usb_disconnect() poisons the RX URBs of all the channels before
-     dev_free() clears any slot.
-
-   with:
-
-     (and so can be opened) only after every channel has been set up.
-
-   and add to the tags:
-
-     Link: https://lore.kernel.org/r/sashiko-outbox-275456@kernel.org
-
-2) 05/15 "can: peak_usb: harden channel handling in PCAN-USB FD": it
-   carries a Fixes: tag but relies on 04/15, which should be said [2].
-   Add before the tags:
-
-     This patch depends on the previous one, "replace open-coded bitmask
-     operations with bitops", which turns the PCAN_USB_STATE_* flags into
-     bit numbers for set_bit(), clear_bit() and test_bit(): a backport
-     needs both patches.
-
-Would you prefer a v13 with only these two changes, or to fix them
-yourself when applying the series? Either is fine with me.
-
-[1] https://lore.kernel.org/r/sashiko-outbox-275456@kernel.org
-[2] https://lore.kernel.org/r/179765422900.3144.7385708276606322830@kernel.org
-
-Thanks,
-Stéphane
