@@ -1,82 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798001550;
-	b=lFgtcRrTTl/0BS9W3xbwZfxfS3+1EEsm1456BCIeWofCGKKLbPW1VcEIYXPgUSFVWmhb
-	 Ykur2ZezD92Z5L9B9SlVzJtpPLK2CYoX4H96tVrn8j4qN4O6ApEMOV7eOHlxaJ5CyX1e4
-	 3tiDkqc023bPUhR5YemAasAge+HpvtS5n6kzqQnxDiKDWsHIZG8HhFQlcvQTBKGUeDTNW
-	 xD26Z2RCM4a9Jcy8BzY7C+G39mmIV8Z2g0x9tVu7AHLv+8YW2hRdCo/23lVcDwfq2LcdL
-	 wd4ZoKGZgrfkOPmI+NkTeh86tFP6w3nzxitOCCI1vtZL/5+7EeAFMB8rp+FFAdU82MA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798001550;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=CWk3R3EBBiI5mHxWhlLr5TDcPcg+gfPIJ5Z6OcWhLJc=;
-	b=l0pPvgINOJw+DqYBoxBA7b5yfatXQcVwZjf7ugJ/6SUDZFVDtSgaguI4WP6cLarl5JZ9
-	 7ZwNkN++AV3eMBkuW9IcBhMEEWEZgN6Vs+FZE6IbSH1NKq2qKgG2yX3W28nYQnRoNTTEH
-	 1G9tj4hil/WvPIv23HgvnJcjh4Rs1zzMUvjRs69T9VD0jea26AGdUBt3s2kK9bFoxBrLR
-	 BXD1REHdNgFiLtYx7Fu8kn6DNw6jOK6bjt/PPBFvpuJUjbyciZ2H/B/k2vZraeIpPRwG7
-	 q9Qqhx4SFB9HxCZuhl61T1pR5P2KXHo6hf/maezgSMKuHjmkOtdTcycH92kCoKk0v6Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=AI+IZnTW;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798001564;
+	b=5C2RI36j4RNfnCJaF4VJ/bub8/E60l2tafp3LE2gvFD8KZRgUjUxluxLsY45NHiLYCCB
+	 hwZkQ2zxW7imAoId+B6cTGtvmMdy7kc/aEYIhfcVEaobBSEkceIfCmQaXUNSregNCBycl
+	 olGy6svtrJv3gwYuum6AMIlIOa5GKqRDFxElwxJJoPDedgHeZqqZNQ/Ai/zgA7NhmtbCG
+	 A6vcQGrWXuW6id1mD+qxM9rLWZpFKUxuF/u8Zt6EHv1xhGA5zcU1VJ4WuSo1pov6rKLE7
+	 6AUU7ZXIxxtlnCHaxvsEHm7eGjASThIgo7Nroy16UCFAJec2FgtQXTTZPxeGZsTkc/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798001564;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=w0xCOyVZzZVuz9BuMWrrvfpw6MS/Wh5VnOwkM/1VvNM=;
+	b=nVRijvw4LkYmkVv1I4a3k9nsNMLoTWSiDe+QGYtYVRAklxA6NT5kJUHZjY4evagSl+Fw
+	 gmTSADrAburgC+IazlYylbopxzMuKIxkdA5of86aPFNJ5wU0TOC2Rix5OtSjuPzx4pqPw
+	 3XPTnqnyJlezhGJZN4U8bhdHu7/fGRzfblJEPUrqMoI0qqfXq4vaq5yiJEq+wLHenh4gH
+	 ScPKqtyasVdNuiML4jkXL/uij3yeh+BCzfDv1tI+uERml7jVcL3zGSG0CjMKtaqhQHKoO
+	 fjFMTL9Fm61arpemuUU9C9c8DlbuTBhRAwqUvr/55aKp0I/z8P6deClXvIhrZdYa/Zg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1hwK2ip;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
+Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D47606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 04:52:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65D47606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8B3606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 04:52:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D8B3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=AI+IZnTW
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN41eAc2375781;
-	Wed, 23 Dec 2026 04:52:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=CWk3R3
-	EBBiI5mHxWhlLr5TDcPcg+gfPIJ5Z6OcWhLJc=; b=AI+IZnTWHGWjlV0cM8HyDc
-	2i0QnHiI5PKyGqeopLiB3H/IidwE6wkOPTzxncgK+gybH21ywrmnkcClzKwBY2Cq
-	TguaM2e3H2N98Y4dPXS8FqexaEly+m1NOBI/53N1CJOBIZU9YmKnKDy61s3JRDIX
-	JlBYTaGZDk0HZXy5g24bwD9Ycn/I9l+Wl/stNj2Re4M+HrhJeA70AoZlrfrSbC4L
-	Fv2FB9m/hNdoZp90rakr8em4sJfNWpf9cjUx+Hs9SAwy7TXBVeE7kDbTlfT7u/Hs
-	Edo9WkJJQRKQUD69t4wsYHBWRiKE9ZegdsiRiyUL6RfAJiFGtrWdLdk4wxzdo5VA
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jqeefn3nw-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 23 Dec 2026 04:52:15 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN44JKw1010505;
-	Wed, 23 Dec 2026 04:52:14 GMT
-Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp4mvka6r-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 23 Dec 2026 04:52:14 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BN4qAs56619418
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 23 Dec 2026 04:52:10 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0648520043;
-	Wed, 23 Dec 2026 04:52:10 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id F276220040;
-	Wed, 23 Dec 2026 04:52:07 +0000 (GMT)
-Received: from [9.124.210.231] (unknown [9.124.210.231])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 23 Dec 2026 04:52:07 +0000 (GMT)
-Message-ID: <31ce3d2a-fa4f-432f-a454-acb87b9e155b@linux.ibm.com>
-Date: Wed, 23 Dec 2026 10:22:07 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1hwK2ip
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3c29300ebadso9869501fa.3
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:52:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798001562; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PUAqezw1T1Lrkdh6VmHHCUK48elJpY9WVQY+SasiOZcmG3NPa/coJm6bPeaShKVeui
+         Rnk5U9PiJhIWKND/oXFJWEQMFOdRYV0PBo07eum46j1dsbC9gd9yc/2w4bcXtLKrHeoI
+         7PXX9vBkcjC7RieKerWYaYcyG+yULAn3BSk/OagWq2W3cFak0YHnoJOHL1acJBoJKRsN
+         oimAjCqLHZfu7s49iNgjNZN0uoOpWGzJb38AhnNvj5XM73SSTs0f6Gfkubj8rbomu4jo
+         I17Gu10yscqZjKuDjhv93kxYYEa8J88ofYyefCB5ehZ3ZOtSapKv00LHlwDw+SP2mQ4B
+         B+Ag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=w0xCOyVZzZVuz9BuMWrrvfpw6MS/Wh5VnOwkM/1VvNM=;
+        fh=BK5Jm4yAyG7aB00Ov0sR2K+R8WE1gootHRrQCSpiIG8=;
+        b=fFogYg9PufW2AoL+7izszW4T8F4W1Dqg+GyPSsP9qoRTWq+5kQ7P2VptEiMEalJqFQ
+         UFmy2QP3MMZXrbVd/vNFzFux9t265kKC/gZpfrkhdErzGqRijtnH3tfq0iXBDa/cEm/5
+         ToiH6BzDpuX6dey5FTe+DFx4AR0sOqXOAZqYn0ufoZBC1S/WlV4j/Worqinj4r+2vMtS
+         hVOMUME0ESd0srrVkx6YoPiwoVNMVvczf0K6PxZ7hiHKdIjDG5/oe26W575JwldqXkQ/
+         ZQXOyjwU1rTEAPhqybFMNEnLOLXzObbAUQlTC0gdiFEyOHh75zY4JCUFikO1gh5AqvHd
+         S61g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798001562; x=1798606362; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=w0xCOyVZzZVuz9BuMWrrvfpw6MS/Wh5VnOwkM/1VvNM=;
+        b=m1hwK2ipoXHRZcbVgcgRJljkNxBKzrRfZij9+cStYPPX55QdEa46gie3/hfZmqnn1Q
+         W9KLE8YGitqOxrXpxBYJPma8RV5ZfFPSdRdPexKBk3cYDitopFbdvg3jxLMM5QFU2HHm
+         5jFQoKtmFl95P9/HEporFy46hNoMnUvcMOQzlTVmCblzwE6MzvhmPpqBoxMiU9Pnd+L0
+         jQehWCx/yO+N1FUn0JQWsTIZFJSmVjc3tlHm3Gwi4dd/o5IYxC5nrXGrdwFhIA0788J2
+         9hTcr5LzyH4rMeLeWOm4z6z2DBuUOI/KxoPi1dISYCqxvw/Po+95jbjeK0s4U9d7MVzU
+         oA2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798001562; x=1798606362;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=w0xCOyVZzZVuz9BuMWrrvfpw6MS/Wh5VnOwkM/1VvNM=;
+        b=Xm0NmFQWpV4Z+O6NHADtLUWoun3oPbWiqtVCwBF++e5U28odTW67sLv70tF725e/cK
+         YgZNxzrgLpqekVONQv9ce1ZQ0RlhXz+qe+RE3f+WjIIA581bvyzfrDlx/KJ66+Fki/qm
+         FTyr3y+2DyvlDrfk3kC5xDLDCqv6FLVi/GIl7ZaAwvuZHGvFI0RRUbTvKYfMCoPJagfZ
+         zZv1nK91ruWBhNZkCryVdORThhd6n7SblaT9bgbDnW3HKLJiGCGoBgUFsNKoQ3+fBBs8
+         RtzPlGVDxaQmHK2HkvAJ9wW+1RP0LfvH2muVmwUIlfY3OBi7xTWKyP48m7CwTKkzYSD0
+         aU9Q==
+X-Gm-Message-State: AB4q+uGBvrHpia/vu92xV2S9BIZ+igMuUonFzjnOWqhycPLDRDtFtAUw
+	mGoCtiNjhO4kpV4esVtgSOAme8e8tknSgXJyQnzNQcIS1Yv3QUB51i3zKB/UrDPxqhp/kRNb2VT
+	8XWQrWK5UCvMMDjNl6t7wRQcAblcHystXtAS6
+X-Gm-Gg: AZFdTZdvSqqKCzAd5lrzBghr0OJiAGKKdf8331ERBtTgDHmhOlmgXVtwjJOvKFEnT7h
+	mwYh/rQ4LfU56Fvat9oY6SC84FhqnD+tZMvsrwJFUJLgPY25ezUib8Gd/0ZFefQJz7+DOb5sKfb
+	n2bUZAeigDgYfKmit1Y6HZLHC3pDLgPkaeEMiKvZq6SoE0YodHbTe4Ad/vOC8CtxGwPrhzsz5rl
+	GHGDnXI/mu+T1iikREQXpOgiGYVZtZITYlTsB2M14UHvhIO6J9dVFMoz0mTk4dhvPs/D9GxX6U9
+	DvQcurRI2bOFQF3E2cq/1diNQLPZ84VD9Vyr0vhZkVmiLMiA1ikFJ5BYGIMKUEVTmrNm1vc50zk
+	6meQhwdbLEd/7FMH8ryXhVdDQ8V9o0MQJ8xxkHrI0ZsN3XbaprfpqOziomx2w8bi0qCYVGd1l1U
+	JchGrrSgZ+6m4s2qygDTYyASoTPPhJZM6I30LbrRFLXWpZ85aT
+X-Received: by 2002:a05:651c:3135:b0:3aa:e460:a1e with SMTP id
+ 38308e7fff4ca-3c3f0717165mr1137871fa.8.1798001562120; Tue, 22 Dec 2026
+ 20:52:42 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,105 +104,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/11] powerpc/sysfs: Remove stale smt-snooze-delay=
-To: Srikar Dronamraju <srikar@linux.ibm.com>,
-        powerpc-utils-devel@googlegroups.com
-Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
-        christophe.leroy@csgroup.eu, linux-kernel@vger.kernel.org,
-        ritesh.list@gmail.com, npiggin@gmail.com, mpe@ellerman.id.au
-References: <20261222133726.206675-1-sshegde@linux.ibm.com>
- <20261222133726.206675-3-sshegde@linux.ibm.com>
- <aytKJgV7NOx1e-_9@linux.ibm.com>
-Content-Language: en-US
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-In-Reply-To: <aytKJgV7NOx1e-_9@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=d9NgWhjE c=1 sm=1 tr=0 ts=6b2b537f cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
- a=vqB6OSO0NGtmVSHN0SQA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: _M6s_4jLUutJIz7BZbYWRutbsPwKUUy0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAxNSBTYWx0ZWRfX8syw5d/iXh3L
- +vqjBp3WDG4K675Zlzz47Q7voCHtUrjAgI6v43PEgrFUt/8T0HIeDfT02UlubhgvAJbm/KUiJ9N
- snD46Q9UzdItMme5zcpy71HZyQgRO6qK3JZHIYirXSNpWNnJSeQ7ASBXOwwcvKy048lD113B3+y
- 0GstRuUz+mmdgobEWE6KcqYX6dRlFFTtXxe4QTb+IPjyB/V2SSUbGNRqr1eGDp8wDL3Q3CJ/SXf
- H0GSNPotBSaf2ic+fF554mE7kneDXkhdAkWxIdpVMj6yxIufZ7ed3O9K74Z9MD3rHtfoXmTypz0
- W77M97v700TI/IqOYZfYrdyXAG9oyARMMZLVA26Setr3piWtsU4qYM0xezPBpHA59SMRXIwOc+Y
- sm0FAdn9XyuYFn+9PVyq2/Y/nD1ZOo96NWkfjBbw+vIj7VKDqdL39HO0C4dqAo5N6JHNanHj8rp
- j/HM1Ak7/5eH/ltpgmg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAxNSBTYWx0ZWRfX91pf6FaGjK8p
- n250BV+nWIaihNj+4HszkcIopSj4PdLOfWfOLXZMEvXMA3mguUs7g+4YR+U+yN1Dr+5mFnb1off
- YulW4on7W/924yS1SIOh/XmYHkY/NDE=
-X-Proofpoint-GUID: p0Ruabx6BjAavrxwq23wyqa3pM7NMthD
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_02,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 adultscore=0 lowpriorityscore=0 phishscore=0
- suspectscore=0 priorityscore=1501 bulkscore=0 clxscore=1011 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230015
+References: <20261020001124.974063-1-xiyou.wangcong@gmail.com> <20261217051515.828f66-kees@kernel.org>
+In-Reply-To: <20261217051515.828f66-kees@kernel.org>
+From: Cong Wang <xiyou.wangcong@gmail.com>
+Date: Tue, 22 Dec 2026 20:52:30 -0800
+X-Gm-Features: Aa3M54p5uNVzgVYhujv9c_Jk0S4rmuP9eilylueRZfsqf7rfJRptohggre2oLNM
+Message-ID: <CAM_iQpW6yNVnAmbi-fqbzu-op8tRStcm3K=oUzk5H-2nYCkxkQ@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/9] seccomp: report the result of continued system calls
+To: Kees Cook <kees@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Andy Lutomirski <luto@amacapital.net>, 
+	Will Drewry <wad@chromium.org>, Christian Brauner <brauner@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Wed, Dec 16, 2026 at 9:15=E2=80=AFPM Kees Cook <kees@kernel.org> wrote:
+>
+> On Mon, Oct 19, 2026 at 05:11:15PM -0700, Cong Wang wrote:
+> > A seccomp user notification supervisor that continues a fork never
+> > learns whether it succeeded or which task it created, so it cannot trac=
+k
+> > the tasks below it. Today the only way is ptrace fork events, which tak=
+e
+> > the one tracer slot from every task, may be forbidden by Yama or an LSM=
+,
+> > report nothing for a failed fork, interfere with signals and waitpid(),
+> > and cost several stops per fork.
+>
+> Sorry for the slow reply! I think the problem is real, and I like the
+> shape of RESULT: it's opt-in per reply, it keeps struct seccomp_notif
+> the same size, and allocating the record at SEND means the syscall
+> itself never has to. The tests and documentation are thorough too.
 
-Let me cc power-utils mailing list too.
+Thanks for taking a look.
 
-On 12/23/26 9:42 AM, Srikar Dronamraju wrote:
-> * Shrikanth Hegde <sshegde@linux.ibm.com> [2026-12-22 19:07:17]:
-> 
->> The SMT snooze delay has not been functional since commit
->> 3fa8cad82b94 ("powerpc/pseries/cpuidle: smt-snooze-delay cleanup").
->>
->> The sysfs attribute currently returns a fixed value of 100 on reads
->> and ignores writes, while the kernel command-line parameter has no
->> effect.
->>
->> power-utils too have deprecated the support with commit
->> c788e48 ("ppc64_cpu: Remove smt_snooze_delay"). That was the only user
->> of it.
->>
-> 
-> What would happen for users who may have a power-utils which is older and
-> doesn't have the said commit but want to try a newer kernel(with your
-> changes)
-> 
-> 
+>
+> The series doesn't apply to v7.4-rc2: patch 5 conflicts with commit
+> f7952251ecc37 ("seccomp: allow restarting interrupted unreceived
+> notifications"), which changed the same wait loop. There are also two
+> fixes coming for the RECV rollback that this series touches[1]. Please
+> base the next version on v7.5-rc2, which I'm hoping will have both.
 
+Sure, will do.
 
-Yes, looking at diff c788e48, older versions of powerpc-utils would print an
-error when trying to retrieve smt_snooze_delay.
+>
+> >   - SECCOMP_USER_NOTIF_FLAG_HOLD, given with RESULT, reports the result
+> >     as a notification the supervisor must answer, and the task waits
+> >     until it does. For a fork, the new task does not run until then
+> >     either, so the supervisor can act on it before its first
+> >     instruction.
+>
+> This is the part I'm least comfortable with. Holding the parent before
+> wake_up_new_task() leaves the child in TASK_NEW, which the freezer cannot
+> freeze. The supervisor is an ordinary process, so if it gets frozen
+> first, nobody answers, and suspend fails for as long as the fork is held.
+> Any unprivileged user who can run a supervisor can do that.
 
--       if (!sysattr_is_readable("smt_snooze_delay")) {
--               perror("Cannot retrieve smt snooze delay");
--               return -2;
--       }
+Good catch!
 
+>
+> Could the child be held instead, at its first return to user space,
+> with task work queued on the child and a killable, freezable wait? That
+> keeps the guarantee you want (the child executes nothing in user space
+> before the answer) without leaving it in TASK_NEW, and the parent
+> wouldn't need to wait inside kernel_clone() at all.
 
-However, the failure is non-fatal in set_smt_state().
-The code sets update_ssd = 0 and continues with the SMT operation.
+Yes, I think so. A child in TASK_NEW cannot be frozen, and a supervisor
+that never answers would block suspend too.
 
--       rc = get_smt_snooze_delay(&ssd, &inconsistent);
--       if (rc)
--               update_ssd = 0;
--
-         for (i = 0; i < threads_in_system; i += threads_per_cpu) {
-                 /* Online means any thread on this core running, so check all
-                  * threads in the core, not just the first. */
-@@ -343,9 +316,6 @@ static int set_smt_state(int smt_state)
-                 }
-         }
-  
--       if (update_ssd)
--               set_smt_snooze_delay(ssd);
+>
+> A held notification also reuses the id of the notification it reports
+> on. Since that id has already been replied to, a late or duplicate SEND
+> for the original notification can now release the hold. A fresh id, with
+> the original one carried in struct seccomp_notif_result (the union has 32
+> spare bytes), would avoid that.
 
+Agreed, I will use a fresh id and carry the original one in struct
+seccomp_notif_result.
 
-So while older versions may print a warning, their SMT operations should continue to work.
+>
+> I'd also like to see HOLD split out from RESULT, so the RESULT part can
+> move on its own while HOLD gets worked out.
 
-The snooze delay itself has had no effect since 2014,
-and powerpc-utils removed support for it in 2020.
+Will do. The next non-RFC version will contain only RESULT, and HOLD
+will follow as separate.
 
-So, given how long it has been, I guess we are good for removal. No?
+>
+> > The interface is generic; only the fork family is supported so far.
+> > Results are reported from task work on the way back to user space,
+> > which needs nothing per system call. A successful fork is the one
+>
+> Reporting from task work means the record can carry the kernel's
+> internal -ERESTART* values, as the documentation patch says, and that
+> makes them ABI. They won't be rare for forks: copy_process() returns
+> -ERESTARTNOINTR whenever a signal is pending, so a shell reaping its
+> children will produce them routinely. get_signal() runs task work before
+> the restart is resolved, so the record can't know which way it went
+> either. I'd rather the record said the call was restarted (a flag, say),
+> since the restarted call comes back through the filter as a new
+> notification, than expose the raw values.
+
+Agreed, the raw values should not become ABI. I will add a flag and
+report val as -EINTR with it, so a negative val still always means that
+the call failed.
+
+>
+> One more small one: the pointer and the callback_head in struct seccomp
+> add 24 bytes to every task_struct. If the callback_head lives in struct
+> seccomp_kresult, only the pointer has to be in the task.
+
+Yes, will do. I will cancel the work with task_work_cancel() before
+queueing the record in those two places.
+
+Thanks for the review!
+
+Regards,
+Cong
