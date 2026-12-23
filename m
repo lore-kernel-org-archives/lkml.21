@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798004405;
-	b=0yO/NaQKuqs+j5lqqd82/s3uJrDKKWnyOnZBsR79QI7rAr3yyqKc0CcZlUxvwesaYM9T
-	 mDCG35cnxGvLkeIx31IN3lTgMqSWY39vrZZPPparFuJYwcz934sFxUHYb/RHEEp6eA2ol
-	 8vRuEg6AtHv2OrFWwpumeSemB46jdzBgUjZU/cksJLB/mwfJmIP0+9Mjn0U7eyshl8eGF
-	 TYbIcGG6xW8myzAqGgfwdfIerQEKER49t/xDcbCHGWqKWfHo68jcXX0G0cWpdgZ4SgEd9
-	 s2KAJnnlsMBfDnnOWbFV+vPFnkKp5ukuYzBQZi0OwH2XD3E1ZmR9SHDtqU58lS3HACA==
+	t=1798004598;
+	b=y+pfrEI4xFFYSrOUog+FvfosWc5+alZVroSA4kmXVWFAk3p72yUWT0nllHIkb7fP70sQ
+	 FloDKBlXWW4PB6rt870/II7+QpinWY3afhsv8hHHX9lLTf7NaWOtaHiPuv2R4qyPnkLSD
+	 SUwEihwN4SZIX7QQdAkodFHUHznVLZvZPudJUyiEP5A/3MPAznbwRP7XC1f0tnOSGM2bS
+	 pmNW0xxYkdOf2lQrWqCDYRK+K9Yn0fO62mpDmXc2QV8bybwW7c6N/l1TT4dbeW+V1k6I5
+	 mMm6h8fKaG7P/Kxe1xPehA8kkqE6NJY0J2TPPYzvERkmeNowl24kHLsF6/WSy/tI51g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798004405;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QFjng7uQFoelpkUkpOHm0Lg7ttgRHp/pJZFb/cEeZdQ=;
-	b=pXw6AiXkDEWP2wREoF2lLuyZnxVF05imhsIJVbv+iOhQMixLiWFvT2e6LpQFrGRdqPZh
-	 5D0lIqltzEM/7pAzCgsZvCTFGAnHs3DOp38MDN3YIQBzihFVRSVi/I8Q+a0grNvWuKOrW
-	 5FnLQOFUKBJxfm8sdsw7H3aYVU7OI/KhGbBfIZPZumRmfDzc/U6Szo61i5vIys32qAwrn
-	 U3SIMSOmsGcq78T+CQ/1RM+0hwqUyQSNHU08IyIi/LLC/b3tmd6bICCn4l5KahCIO2no3
-	 auKmWRIhnsTjcGqfruEpw6zLVFST8vgFxUhUzzAtQngROQvKhrdP8Yhy3o5K0bwl6dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798004598;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=sdz2seN73uLvpzvGaOSM2AhvWXIFjSS//23yMKwa8i0=;
+	b=AtOp7WsfAogzjMQc5eM5eh8YNA7HH95Z586j0XEO52bRoXe5ohIwB3WvBN2XIghcu4EI
+	 6EvvtUcrQOpU/pOalxp66RAvViItzq+8NmJ3utZv+tp1xdZI/3IXm7TrYpo9S23T+G0++
+	 KQXq89fhz0gHeTD99aPiZnB64r6/Aw1KUGbGR1fecMxDWXPyRsNRl/v6f/VgdX2YKle0h
+	 fSOkUCz5szp9lJgS0JGKZBEgvOxAbdWkpCGuE/cD3Ez3VujeKR9m79eEOO1LXZ/Udw4EW
+	 vnaIA6KLbU3zEuPaK/kZIlGSegYIJ092l1nAkMx86M9CLqEiUuoRegVDnwDhguVP5qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iUeWrry2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GYysJ1ZD;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB88606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 05:40:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D29E1606A33D
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 05:43:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D29E1606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iUeWrry2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45B321F000DA;
-	Wed, 23 Dec 2026 05:40:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798004404;
-	bh=QFjng7uQFoelpkUkpOHm0Lg7ttgRHp/pJZFb/cEeZdQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iUeWrry2JsHugT27MJqdaXMirLQlvQwCp1KQ1ncgpl1+qqg4OKXoxc09zBG40De2w
-	 m+82vJxDx1eJH0e26WdMrqQ4IGbLj+ljTQnLlo5ygu8sFyHR+IJ0HIiP186j/6Y9Vh
-	 x4x8BYkNVDLteWy5v6YbVLznuPULkjhGKB18Phis=
-Date: Wed, 23 Dec 2026 06:35:08 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: Srikar Dronamraju <srikar@linux.ibm.com>, maddy@linux.ibm.com,
-	linuxppc-dev@lists.ozlabs.org, christophe.leroy@csgroup.eu,
-	linux-kernel@vger.kernel.org, ritesh.list@gmail.com,
-	npiggin@gmail.com, mpe@ellerman.id.au
-Subject: Re: [PATCH 03/11] powerpc/setup: Remove stale
- ppc_do_canonicalize_irqs
-Message-ID: <2026122326-dallying-thespian-20d8@gregkh>
-References: <20261222133726.206675-1-sshegde@linux.ibm.com>
- <20261222133726.206675-4-sshegde@linux.ibm.com>
- <aytK7tyzYcude9wa@linux.ibm.com>
- <a39c3161-76b7-4f12-b814-48c43db10188@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GYysJ1ZD
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38acbc73b74so1776681eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:43:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798004597; x=1798609397; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sdz2seN73uLvpzvGaOSM2AhvWXIFjSS//23yMKwa8i0=;
+        b=GYysJ1ZDJtIZBp3ciIouhP7xaf4eRAbuwLmVpSMalns0nvBBibKMQloCA6Pos9HaFA
+         TPPzTBQx38oygd+hAFzNTi0TREK23nP9chz3o3beLd92kc9S3P4nDXkvA2lNva1NK7H8
+         oONpJD4L/bN7N21v8mFKkUWHCjXiDHsSDPGHlkPZkK7HSIPyewuc6RhFLmHdntd334m5
+         VeXRMjsIb1UEx++OytuUL4hUZQ32S9Ore4nAYx6QPGr9HLwYNXsEdrNkPbLmMswTwH+S
+         xGYD023xoNj49Zi9zlQ8yuxddn6q2FoctLyhjlJ+N5o3K1zPPgU5cIDXy0f4LU7fLauz
+         TKdg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798004597; x=1798609397;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=sdz2seN73uLvpzvGaOSM2AhvWXIFjSS//23yMKwa8i0=;
+        b=1OLE6V+rP3Fs8fp0dIX2+DkFrATIEpV3P11gjdNjTkoSuYas3bRLxaXEb7x6ixbajC
+         rbYRcL48Hwl6HW8lKfLif2UP7NWyb3p5hSr3eBvFOvlqFRi2iiansFH4RABLWSAOepFo
+         N5m/5I2XsqD9UhtHnePP/OHM7qsUG5+3E3IEecAztEiaQ0f7WLUUxBshCPNJkCZXxvW0
+         yGk4uqLaoLCouuGx482RsPUG0MOs3QxBblAxlNF3a5uSHptiZ7bqq/A6/5/Tu2hGi7DM
+         wPSvYWrnZLU1H6rggXoPyDXPLq1NsUGTKBYrYrJukCTT7HNnfwIDLbr8r1+uTRfdOW63
+         V8Vw==
+X-Forwarded-Encrypted: i=1; AL+hErEjMRCfp/qEnQxbOuquL+3MJ1eMVnbJACAIHmfGthodECM6IszWDxScNl/6Hsam9qfkmPnWYvdCGexOIP8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFR4Fo822idTnxc/vYwvePaD0n92rvsomwy3+xVMmTlBHDE/iS+
+	RM2MctS6n4WFySU0Gm98+DieaJBy+9TZuUGjcgeG4uO1byjYP6T7a64Q
+X-Gm-Gg: AZFdTZcS5piwOkjNnvovmz/ZOhztggMxxbIGiHrKY4QMWPPVxTcJ/nPoVcYM2N63sPR
+	oB/VFeNUUONalNFoWf28xlhakFVVldzfcNyHMqZTniF/tAWErqro82etwZOHiCT3oXaySFfEhqg
+	a4sf0D20ypXUquqgrXSUP0V+2tOzEnp2EwiBxv8Cf3DQV+ZrDrGtvRCfUmO8L68TstC8UvyLYoQ
+	wbTOLvG6zpfZujD2xHA7+QVDxjZD+CGXC03g9oT2AOxtMxOoUuzK4FuVq1mxKYv59Pwg0/Wkvgd
+	h1TQmvPZttw3zqYCM/zWTLJi4z6AUYUdddsp541+sD5Z/sTwPZXfUTsvrfx/CoivjXfdpKfQT51
+	z4s9rgVctVH/QNKJ23MvJdxOu8dZKuwpOQTqBwr8p8Iv+GvpSZavbHmV4fktkn/N6rddn1J5T7Q
+	pLVKoUjiz9zaiCUvVSsx+/BiTZ+E1gcd13NsJf8zEwkDxTU2H36qvsNCGkRDZ9eIUCnX+pIF467
+	BT6ax2uNJqV0KQ1Y1Sk44kuQVhhoKNE46Adz5zlUfOg9IK0RfFhyvZoWmcx6X3OWgroLTsqzhXZ
+	8NJc5NVu0j1kGTJwiWGwbPs22Px5Gmxh3yk8b5Wcsk+TEYI1BO6pJIPO11lvDH+0DivQZJN7rVg
+	D62vegOmFUS5kWc0=
+X-Received: by 2002:a05:7301:22a8:b0:381:761b:f335 with SMTP id 5a478bee46e88-38b278dc188mr6821745eec.6.1798004596818;
+        Tue, 22 Dec 2026 21:43:16 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:4f41:b0b6:750d:5ed9])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a338226sm38946387eec.14.2026.12.22.21.43.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 21:43:16 -0800 (PST)
+Date: Tue, 22 Dec 2026 21:43:15 -0800
+Message-ID: <83d298ee0bafee27cfac2ba0d4d513cf@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Mizuno Miotsuki <founder@crepuse.com>
+Cc: Icenowy Zheng <uwu@icenowy.me>,
+	icenowy@aosc.io,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	robh@kernel.org,
+	linux-input@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 RESEND 0/3] Add Nsiway NS2009 resistive touchscreen support
+In-Reply-To: <179624792144.94024.11185562601429753102.ns2009-v5-resend-0@crepuse.com>
+References: <179624792144.94024.11185562601429753102.ns2009-v5-resend-0@crepuse.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,43 +106,32 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <a39c3161-76b7-4f12-b814-48c43db10188@linux.ibm.com>
 
-On Wed, Dec 23, 2026 at 10:12:34AM +0530, Shrikanth Hegde wrote:
-> Hi Srikar, thanks for going through the patches.
-> 
-> On 12/23/26 9:45 AM, Srikar Dronamraju wrote:
-> > * Shrikanth Hegde <sshegde@linux.ibm.com> [2026-12-22 19:07:18]:
-> > 
-> > > -#ifdef __DO_IRQ_CANON
-> > > -/* XXX should go elsewhere eventually */
-> > > -int ppc_do_canonicalize_irqs;
-> > > -EXPORT_SYMBOL(ppc_do_canonicalize_irqs);
-> > > -#endif
-> > > -
-> > 
-> > If exported, they can be used by modules outside the kernel tree.
-> > Now those start failing. Should we deprecate first and remove?
-> > 
-> 
-> AFAIU, there is no stable kernel ABI for out of tree modules.
-> 
-> https://www.kernel.org/doc/html/latest/process/stable-api-nonsense.html
-> "Kernel interfaces are cleaned up over time. If there is no one using a current interface, it is deleted. This ensures that the kernel remains as small as possible, and that all potential interfaces are tested as well as they can be (unused interfaces are pretty much impossible to test for validity.)"
-> 
-> 
-> > I am not sure if anyone is using but need verification on whats the removal
-> > process for exported symbols.
-> > 
-> 
-> I don't know if there is any standard process.
-> greg, is there one?
+Hi Miotsuki,
 
-The process is "if there is no in-kernel user, remove the export".  As
-you point out, we do not, and really can not, care about external kernel
-modules.
+On Wed, Dec 02, 2026 at 09:45:21PM +0000, Mizuno Miotsuki via B4 Relay wrote:
+> TSC2007 reuse was investigated, but polling and raw-contact handling still
+> need separate policy and TI hardware regression coverage is outstanding.
 
-thanks,
+NS2009 speaks the same I2C protocol as TI TSC2007, so I would rather not
+add a separate driver or binding for it.
 
-greg k-h
+Could you please extend drivers/input/touchscreen/tsc2007_core.c
+instead? Chip match data for "nsiway,ns2009" can isolate NS2009
+differences without disturbing existing TI hardware.
+
+Polling when client->irq is absent, vdd/vref regulator support, and
+standard touchscreen-x-plate-ohms or raw Z1 contact detection via
+touchscreen-min-pressure also fit cleanly into tsc2007.
+
+Please also add "nsiway,ns2009" to
+Documentation/devicetree/bindings/input/touchscreen/ti,tsc2007.yaml
+instead of introducing nsiway,ns2009.yaml, referencing touchscreen.yaml
+so both chips share the common binding properties.
+
+Thanks.
+
+-- 
+Dmitry
