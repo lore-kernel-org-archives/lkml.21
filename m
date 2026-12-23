@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028421;
-	b=lz1DQ/WfjdlAHvjhOG2ZUE+VBMxIbOuSzuEDWD7U/T11Z3ctDLgctZES7y4MFnJ3wQYv
-	 Qip6oeNAzix2MWdygrWlTH+HF+TUxDdPyvXrLtCT2HaraX8wK+2+dCgbmHaDESLEKGzBX
-	 D1pp2obiRb9CkTJce04ZFGEuD0ajJLG9TQh3TnPWceYqErRBvbpSZojyzBBBElz4vc2bk
-	 36fSUEnQ1OrwrwGqHqrs5FmJkP5d1ykvuBzVCCOkI8bGIxaLWyxkj0zuj2OrR1O4uZHw2
-	 GQu4BpYQvrj78XefWG1PNJFm12D1GMfvLMHWljsF9KsE48xm9OW6gZHNMOlo5Hjax8A==
+	t=1798028426;
+	b=uyKHZIYKWNykBaQaGqo+2HnERG0bqWmkPrKejG5r4a9dafU6jQLluVd0wQ4IPGSmFMFf
+	 GRQG1Zsvm5SIW9xsTPKK7522EUzKSHTJLy5RciWYDCS8d30cBgkPXtP1GYLn4kMApT8B8
+	 H80RXfZl6JkXxf/zXwEfCgF7sdYJpy7Rm9B1Ky3EFHnhy19fbKH3ayeS0U68nQgf1sxIq
+	 mbzCOwRXVseeS1klxXlltC987jPFTjPNgdLIS8l+MKFnN3Jt95xz4s3agVg2tTONt+Au+
+	 yE/+2q1U32Grv7KwpLi5ETAwXa2Hp00BTEnApOGX2oShTx4VQ+TY3sb9jbguGS+XXKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028421;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=EAIMwRQF8I6QaQ2e22KwMNYJR+eqsQHW5jOmBirF1bk=;
-	b=RKVqZ3ihGMchlIPrMaOYJHwEveq98P3cLqR/ii0931e/WGdReyO9jdh+xxc8KF+Kc5Em
-	 5h27gTs/GwerEDakts/LvMolCPSwo8CzLxRfSoBwdDJC1Pa3AD3gqi3LimTfAzfc4KvZq
-	 XcP+38ZI3cme6NtkjVWVEOArOnWg2nZv1G8NNB47/zZOY2SCEBKVORpAdU0PwSMgfAgJg
-	 ThRXmEtR89c/xLlSO5TItEY/mJv8VJjoNHldTVsI9GnWpktlxrIhRBaKMAsrXTLamWLdn
-	 o3lESNTiik8RkDufgWZ/Xjre90loPS6Zfm87UkNCaY/byfXb+UBQmwRIQR+q4eQrxeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028426;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=QSpS04dyMjGCsZI9+etUCaV0Z1dw+39jCfuObnGzYBA=;
+	b=wGCibNTwyWJtmDEQK0eDXrW7Lo55T9w50G3h4UTkZ0HeROuI1DiVVnuLJVVsg+WDHMoX
+	 Y2V6Ublj/iKrE7MQ022WBVsRXqPoiRCAI1CgcQ04WFF2WeyzKUNaQdW1u8TrShf7CYDyN
+	 8tSi47lINn89GQL5I0vtBx68V2fikfWX4cqHHgZ0ra8lUwoOFV3MpWIBICzjz0VJWU+Bo
+	 g/yVo0AeAhGpHKJSuZVWAp0ZeiKLY6GbzOEKf+lGCa+p0CO1t8LCioWMJGEebyqs7oHLg
+	 N7ya1l8lxKdbmez3g/XEhabjPUWQdQAqkweRyOuAbBBB3noiDviniuOo8p2pUoaKlgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iP5HP0C/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvgtsG4k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BD9606A31A;
-	Wed, 23 Dec 2026 12:20:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 011C4606A31A;
+	Wed, 23 Dec 2026 12:20:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iP5HP0C/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFE851F000DB;
-	Wed, 23 Dec 2026 12:20:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvgtsG4k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24D001F000D9;
+	Wed, 23 Dec 2026 12:20:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798028421;
-	bh=EAIMwRQF8I6QaQ2e22KwMNYJR+eqsQHW5jOmBirF1bk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iP5HP0C/wOzKmD10V1JKFpaeLgR40xWIfgBJ2ZJ4u2RhTfIiuOwC8BtnBOnN2VYJo
-	 PxHdb2dadkfQhPJpHYsGTeXD9Ab07379c0XZS2lGE5Ulgu29fGk7ESpvDMmptva8Xy
-	 hBpQbB7Sp+vT6gAdGuthDTPc7nP5PIrYZu6ot2WOx6LUiZz7rb3m3D/eKnZqfc5hUm
-	 azFh3JMGyaCFDcp9qtTFN5/cLt9eD/9ZQ+RqgYSxAZRGmbrE2E6m5VXAeWw+1L2hUo
-	 QRicsdX3wzHOeiT1pA/1JvgAtm8qXZCpyNZsIqHlrmdFs1DUOwL36gfK9d36Mgdbe/
-	 5EaqJ9wEwUHWw==
-Message-ID: <sashiko-outbox-286072@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH V4 2/2] powerpc/time: Keep decrementer positive across
- deferred hrtimer rearm
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TXVrZXNoIEt1bWFyIENoYXVyYXNpeWEgKElCTSk=?= <mkchauras@gmail.com>, linux-rt-devel@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org
-In-Reply-To: <20261223120708.1426612-3-mkchauras@gmail.com>
-References: <20261223120708.1426612-1-mkchauras@gmail.com>
- <20261223120708.1426612-3-mkchauras@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798028425;
+	bh=QSpS04dyMjGCsZI9+etUCaV0Z1dw+39jCfuObnGzYBA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=TvgtsG4k33w2mAcjKX/Ylyf065u+XKdauKFNjfz1rYShm+9R1gucsdBdivPiGPAOl
+	 alHh+di0AGNDjj5D699rt93deMCVapbRPUTp46WEIzEM5xYvtTt7nRWb820W5kmncp
+	 mzAtCretX+0YzZICZyteZ/ScB/NgeUrEJB79AaF1brncuVZ3mn1nQXw9KUSn8rlyFi
+	 Jy36RLBweEv4J02Z7CBI+2GtuyUIa38VHigtadrP/kFYqocfRStVSjz0C099zsgVVB
+	 GHb7Y6ZqnB+Mm67LcPRlUqU/CTZxGijnkMN2oSRKcxbd939l4WbGBKekHIAbdGjb+Q
+	 h22HbEwBWIMtQ==
+Subject: Re: [PATCH net] ipv6: mcast: fix UAF in mld_query_work() and
+ mld_report_work()
+From: netdev-bot+sashiko@kernel.org
+To: xy@heapracer.io
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, ap420073@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 12:20:24 +0000
+Message-ID: <179802842463.179043.16954908226779661596@kernel.org>
+In-Reply-To: <20261219191612.148848-1-xy@heapracer.io>
+References: <20261219191612.148848-1-xy@heapracer.io>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,197 +64,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 12:20:20 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] powerpc/kvm: BookE32 kvmppc_restart_interrupt() skips deferred
-  hrtimer rearm
-- [Medium] powerpc/time: set_dec_positive() clobbers irq_work in
-  timer_interrupt()
-- [Medium] powerpc/time: set_dec_positive() adds redundant SPRN_DEC
-  writes
-- [Low] powerpc/time: unresolvable Fixes SHA and broken series
-  bisectability ordering
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] If ipv6_mc_down() runs on a non-unregister path (idev->dead ==
+  0), mc_query_queue or mc_report_queue can be left holding up to…
+
 --
 
-commit 97723e6e11bc4b24c291d18678470718416b76eb
-Author: Mukesh Kumar Chaurasiya (IBM) <mkchauras@gmail.com>
+ipv6: mcast: fix UAF in mld_query_work() and mld_report_work()
 
-> powerpc/time: Keep decrementer positive across deferred hrtimer rearm
->
-> On Book3S (64-bit and 32-bit) and MPC8xx, SPRN_DEC is level-triggered
-> whenever it is negative and MSR[EE] is set.  timer_interrupt() only calls
-> set_dec() when should_hard_irq_enable() returns true, which is false on
-> PPC64 Book3S when no perf counters are active and unconditionally false on
-> PPC32.  So far this was harmless because hrtimer_interrupt() reprogrammed
-> the clockevent device, and with it SPRN_DEC, before returning.
->
-> With CONFIG_HRTIMER_REARM_DEFERRED, which is enabled once powerpc selects
-> HAVE_GENERIC_TIF_BITS, hrtimer_interrupt() only sets TIF_HRTIMER_REARM and
-> leaves the clockevent device alone.  If the timer callback sets
-> TIF_NEED_RESCHED without raising a softirq (such as every hrtick), neither
-> irq_exit_rcu() nor hrtimer_rearm_deferred_user_irq() rearms SPRN_DEC
-> before interrupts are enabled again:
->
->   timer_interrupt()
->     should_hard_irq_enable() =3D=3D false  (SPRN_DEC stays negative)
->     hrtimer_interrupt()
->       hrtick() -> resched_curr()       (sets TIF_NEED_RESCHED)
->       hrtimer_interrupt_rearm()        (TIF_HRTIMER_REARM, no set_dec())
->   __exit_to_user_mode_loop()
->     local_irq_enable()                 (MSR[EE]=3D1 with SPRN_DEC < 0)
->     <hardirq 0x900>                    spurious nested decrementer trap
->       irq_enter_rcu() -> hrtimer_rearm_deferred()
->       timer_interrupt()                (now < *next_tb, second set_dec())
->       irqentry_exit_cond_resched()
->         preempt_schedule_irq()         preempts before rseq slice extensi=
-on
->
-> This turns every rescheduling hrtick, or other softirq-free timer
-> interrupt, into two hardware exceptions, two cpu_base->lock acquisitions
-> and extra SPRN_DEC writes.  The same spurious trap also hits
-> preempt_schedule_irq() on kernel-mode preemption when it enables IRQs.
->
-> Under CONFIG_PREEMPTION the nested trap interrupts the exit-to-user loop
-> before rseq_grant_slice_extension() can run, so the task can be preempted
-> out of its RSEQ critical section and later resume with stale ti_work.
->
-> Fix this by writing a positive value to the decrementer in
-> timer_interrupt() before invoking the clockevent event handler on the
-> expired path, so SPRN_DEC is never left negative.  The deferred hrtimer
-> rearm then programs the real expiry later.
->
-> Factor the existing PPC_WATCHDOG-aware set_dec() sequence into
-> set_dec_positive() and use it for both the hard-enable path and the new
-> write.
->
-> Fixes: 81a38bdb8890 ("powerpc: Support for generic TIF bits")
-> Signed-off-by: Mukesh Kumar Chaurasiya (IBM) <mkchauras@gmail.com>
+This patch passes the work-owning inet6_dev into __mld_query_work() and
+__mld_report_work() instead of re-resolving it from skb->dev, and checks
+idev->dead under the queue locks and mc_lock. It also switches
+mld_query_stop_work() to cancel_delayed_work_sync(), replaces
+mod_delayed_work() with queue_delayed_work() in the RX handlers, and purges
+the query and report queues before ipv6_mc_down() in ipv6_mc_destroy_dev().
 
-[Severity: Low]
-The Fixes: tag references 81a38bdb8890 ("powerpc: Support for generic TIF
-bits"), which does not exist in the repository and appears to point to the
-earlier unmerged commit "powerpc: Support for generic TIF bits" in this same
-series.
+> diff --git a/net/ipv6/mcast.c b/net/ipv6/mcast.c
+> index 4e86bfb51202b..4c1c801ee1c0c 100644
+> --- a/net/ipv6/mcast.c
+> +++ b/net/ipv6/mcast.c
+> @@ -1166,10 +1166,8 @@ static void mld_dad_stop_work(struct inet6_dev *idev)
+>  
+>  static void mld_query_stop_work(struct inet6_dev *idev)
+>  {
+> -	spin_lock_bh(&idev->mc_query_lock);
+> -	if (cancel_delayed_work(&idev->mc_query_work))
+> +	if (cancel_delayed_work_sync(&idev->mc_query_work))
+>  		__in6_dev_put(idev);
+> -	spin_unlock_bh(&idev->mc_query_lock);
+>  }
 
-Also, because commit "powerpc: Support for generic TIF bits" selects
-HAVE_GENERIC_TIF_BITS and immediately enables CONFIG_HRTIMER_REARM_DEFERRED
-before this fix is applied, bisecting onto that commit exposes Book3S and
-MPC8xx systems to the spurious nested decrementer traps and RSEQ preemption
-failures described above.  Ordering this patch before commit "powerpc:
-Support for generic TIF bits" (or folding it in) would preserve bisectabili=
-ty
-and remove the invalid Fixes: tag.
+[Severity: Medium]
+Can this leave mc_query_queue full with no work scheduled? If so, every
+later MLD query on the interface would be dropped.
 
-> diff --git a/arch/powerpc/kernel/time.c b/arch/powerpc/kernel/time.c
-> index e00dcda8240b5..4b8090e117213 100644
-> --- a/arch/powerpc/kernel/time.c
-> +++ b/arch/powerpc/kernel/time.c
+cancel_delayed_work_sync() disables the work while it flushes it. On the
+non-unregister addrconf_ifdown() path, idev->dead stays 0. Examples are
+NETDEV_DOWN, VRF enslave/unenslave and a disable_ipv6 toggle. Two things
+can happen during that window.
+
+First, a running mld_query_work() may have pulled MLD_MAX_QUEUE skbs and
+set rework = true. It then tries to re-queue itself:
+
+	if (rework && queue_delayed_work(mld_wq, &idev->mc_query_work, 0))
+		return;
+
+	in6_dev_put(idev);
+
+The re-queue fails because the work is disabled. The worker exits and
+leaves the rest of mc_query_queue behind.
+
+Second, igmp6_event_query() still enqueues skbs because dead is 0. Its
+queue_delayed_work() also fails, so it only drops the temporary reference.
+
+With the old non-sync cancel_delayed_work(), the running worker re-armed
+itself and drained the queue.
+
+After this, the work is armed only when an skb is enqueued. An skb is
+enqueued only while the queue is below MLD_MAX_SKBS:
+
+	if (!READ_ONCE(idev->dead) &&
+	    skb_queue_len(&idev->mc_query_queue) < MLD_MAX_SKBS &&
+	    in6_dev_hold_safe(idev)) {
+		__skb_queue_tail(&idev->mc_query_queue, skb);
+		if (!queue_delayed_work(mld_wq, &idev->mc_query_work, 0))
+
+An on-link flood of MLD queries can keep the queue near MLD_MAX_SKBS while
+the worker runs in batches. Once the queue reaches MLD_MAX_SKBS with idle
+work, every later query goes to kfree_skb().
+
+ipv6_mc_up() does not purge the queue or re-arm mc_query_work. Only
+ipv6_mc_destroy_dev() calls mld_clear_query(). So the stall would last
+until the inet6_dev is destroyed.
+
+igmp6_event_report() uses the same arming condition for mc_report_queue.
+Two related cases predate this patch:
+
+  - the report side already used the sync cancel;
+  - the query side could already stall if the work was cancelled while
+    pending with a full queue.
+
+The running-worker case on the query side looks new.
+
+The commit message says that a skb queued during the cancel:
+
+    stays bounded by MLD_MAX_SKBS
+    until a subsequent event (while below MLD_MAX_SKBS) or eventual
+    destruction (matching existing mc_report_queue behavior).
+
+When the queue is exactly at MLD_MAX_SKBS, can any later event drain it?
+Would it make sense for ipv6_mc_up() or ipv6_mc_down() to purge or re-arm
+the query and report queues?
 
 [ ... ]
 
-> @@ -581,19 +596,7 @@ DEFINE_INTERRUPT_HANDLER_ASYNC(timer_interrupt)
-> =20
->  	/* Conditionally hard-enable interrupts. */
->  	if (should_hard_irq_enable(regs)) {
-> -		/*
-> -		 * Ensure a positive value is written to the decrementer, or
-> -		 * else some CPUs will continue to take decrementer exceptions.
-> -		 * When the PPC_WATCHDOG (decrementer based) is configured,
-> -		 * keep this at most 31 bits, which is about 4 seconds on most
-> -		 * systems, which gives the watchdog a chance of catching timer
-> -		 * interrupt hard lockups.
-> -		 */
-> -		if (IS_ENABLED(CONFIG_PPC_WATCHDOG))
-> -			set_dec(0x7fffffff);
-> -		else
-> -			set_dec(decrementer_max);
-> -
-> +		set_dec_positive();
->  		do_hard_irq_enable();
->  	}
-> =20
-> @@ -614,6 +617,16 @@ DEFINE_INTERRUPT_HANDLER_ASYNC(timer_interrupt)
-> =20
->  	now =3D get_tb();
->  	if (now >=3D *next_tb) {
-> +		/*
-> +		 * SPRN_DEC is level-triggered while negative on Book3S and
-> +		 * MPC8xx, and should_hard_irq_enable() may have skipped
-> +		 * writing it above. With deferred hrtimer rearming, the event
-> +		 * handler no longer programs the decrementer, so it could stay
-> +		 * negative until interrupts are re-enabled on the exit path and
-> +		 * cause a spurious nested decrementer interrupt. Make sure it
-> +		 * is positive before running the handler.
-> +		 */
-> +		set_dec_positive();
->  		evt->event_handler(evt);
->  		inc_irq_stat(LOC_TIMER);
->  	} else {
-
-[Severity: Medium]
-Can this set_dec_positive() call clobber newly raised irq_work?
-
-timer_interrupt() drains irq_work earlier via clear_irq_work_pending() and
-irq_work_run().  If a callback in irq_work_run() requeues local irq_work, or
-an NMI raises irq_work in the window before set_dec_positive(), the raw
-set_dec() overwrites the set_dec(1) armed by arch_irq_work_raise():
-
-timer_interrupt()
-  clear_irq_work_pending()
-  <NMI>
-    mce_irq_work_queue()
-      arch_irq_work_raise()
-        set_dec(1)
-  set_dec_positive()  <-- overwrites SPRN_DEC
-
-With deferred hrtimer rearming, evt->event_handler(evt) no longer reprograms
-SPRN_DEC, so the pending irq_work will not fire when interrupts are
-re-enabled and can stall for up to ~4 seconds (or decrementer_max without
-CONFIG_PPC_WATCHDOG) if no later set_dec_or_work() runs.
-
-Using set_dec_or_work() here, like the else branch and other post-irq_work
-paths do, would avoid losing the wakeup.
-
-[Severity: Medium]
-Does calling set_dec_positive() unconditionally here add redundant SPRN_DEC
-writes on the timer interrupt hot path?
-
-When should_hard_irq_enable(regs) is true, timer_interrupt() already called
-set_dec_positive() above, so this writes SPRN_DEC twice before the real
-expiry is programmed.  It is also unnecessary on CONFIG_BOOKE, which clears
-decrementer interrupts via TSR_DIS at entry and does not level-trigger.
-
-When CONFIG_HRTIMER_REARM_DEFERRED is disabled, evt->event_handler(evt) sti=
-ll
-reprograms SPRN_DEC synchronously, reverting commit c84550203b31
-("powerpc/time: avoid programming DEC at the start of the timer interrupt").
-
-Even with deferred rearming enabled, non-rescheduling exits rearm with IRQs
-disabled, so an unconditional write doubles SPRN_DEC writes on those
-interrupts.
-
-[Severity: High]
-Does this stall host hrtimers on 32-bit BookE KVM hosts once
-CONFIG_HRTIMER_REARM_DEFERRED is enabled?
-
-On guest exit, kvmppc_handle_exit() runs with MSR_EE clear and calls
-kvmppc_restart_interrupt() -> kvmppc_fill_pt_regs(&regs) ->
-timer_interrupt(&regs).  Because kvmppc_fill_pt_regs() saves the current MSR
-into regs->msr, regs_irqs_disabled(regs) returns true on CONFIG_PPC32.
-
-Inside timer_interrupt(), set_dec_positive() parks SPRN_DEC at 0x7fffffff a=
-nd
-hrtimer_interrupt() sets TIF_HRTIMER_REARM without reprogramming the timer.
-On a softirq-free exit, irqentry_exit_to_kernel_mode_after_preempt() skips
-irqentry_hrtimer_rearm_deferred(), and kvmppc_prepare_to_enter() ignores it.
-
-The vCPU then re-enters guest mode with hrtimers unarmed and SPRN_DEC at
-0x7fffffff, stalling host hrtimers and guest hrtimer-backed timers for tens
-of seconds on typical 50-100 MHz BookE32 timebases until an unrelated exit
-occurs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223120708.1426=
-612-1-mkchauras@gmail.com?part=3D2
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219191612.148848-1-xy%40heapracer.io
