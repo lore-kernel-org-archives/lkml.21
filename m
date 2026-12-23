@@ -1,56 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.101.131.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797993367;
-	b=l97lroNzQufWWxSMr4zgsL5RImUxEcbEjKi51nLSV8hrog6WR2ifMCNubyu9yzr632Jk
-	 uhRBSCZA3GCHAmx6cM63aj8z0ylvFh9/LlAcX3TsliVrkWdmx29F9mjf3uW+mLijpjetZ
-	 Yb8AIlPxQFxWJVUUfdgPsR2rc53XWiSqsQCal84tICzPU+1p4LRXD7WTHJqeU2S2bohM7
-	 RCe0orQbcxUolss6eRgWomPXxzC7AI5yR9OM0UV0zfSix4GYvM/wHWu4ZnIVdeeDjR93T
-	 Szzj8wJNKKi65Jw7e3lcce11uNGd+Zazreg9F6DhO47d+TZxpkVJzn78E+uiSlLwW5w==
+	t=1797993518;
+	b=da/tiS2w1hIzOyy2WBu9MDIQMRguxIh9rZRGxIXJNrrHezmrE6qIFDiQrC0XmcZbI66p
+	 PbGg7mDBQQ9+EEB113tFWWG5aBJQcc3k6zGgTjAHgwlvPOuTow0b2dkF2Chce5THjDFxg
+	 IJ3q7TtBifudASP8ay3G50wlyQclO/YjD4QpbqisA6njg0Siu8S/WXlqHfKPXFpL1zha5
+	 CG+nfx8i9q4C+konLc3GV4G3y8A1llSxgzt0h+aaB555ki90XFOzaDaUpXnSoD31Y0GqD
+	 U9gacDVabyo3TA23uvSCaSQyDyAQzFzkuPc1Ikm6dI+5gTJSBgC/2DQTkxJMGmDOP2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993367;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=2RqBWYetYVenOCGdL3wWWrtf56Wc8y1rfKjGpaScc+E=;
-	b=YVh4ukNeUpa04NQe193m/Dk7+HoVeDRSGMeU0mhlkfqEa3WdVrMNgjN1QOIa+O2IV3Zq
-	 jq6S2r+hFmBYMd0rtVd2EgsKbwswZXjY6dOt4bvDs3uUqdYhPiMPoRClbS+yiqbu0Y25m
-	 bjcQ2Kui/hvWbnxWIk4fqPHDINbQsFsNiCE5RuiKRbEdBTC3MDEIRGILJSYMtZluwN5SF
-	 EKQBkjdgKViUvVpc7glEHAmBNMTOqbTsrPceFpHG/53jcAL6yZaV4SoAMZuw8UVLGub7L
-	 0tW1fvsJKL9bG3SLEdcmPxF5Vhncxpw+FOf7ziDQPGVaMb7FfiabLVgpZmj5UEe0TiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993518;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=yH3nhFGeOGcJNkwjMZgWosLZHD0L+DmTrCvx3N8ZeCo=;
+	b=1IjdwdXSHay/xi1s92hiv+zBRF0sjj+/muQXiRWT+62Wss/mqrwqmoUhsTNXRFjI9RDd
+	 cGZ8Wwtx1EOvebt1Ld6QIChiJmbab5MtHhpAAaP9Yk8rO67CrBRRdzTn0cLWuChxz+mMm
+	 VSDo70XoLU13BsuPMAh/Va811iBTxSCEEKzknxzU/+G5ibLvLDRuzhd0fkuOFW3CVEzBu
+	 EbQ+6cj/xXsKLLL5CQCW9PdGu/mY7X0+2xMQT+vJHrDV8jmPHp24HUmy6TVAFKd1/YmvI
+	 lCigUM+PNLu1V3dYnvxLY82W6W3moN1HqeTJfN0yIMqoECadDKlP4urtpMNGD7+6DDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gdk8XrYV;
-	arc=none smtp.remote-ip=95.215.58.175
-Received: from mta1.migadu.com (out-175.mta1.migadu.com [95.215.58.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=citrix.com;
+	spf=pass smtp.mailfrom=citrix.com;
+	arc=none smtp.remote-ip=160.101.131.9
+Received: from na1pdmzitismtp02.tibco.com (unknown [160.101.131.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03827606A333
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:36:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03827606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gdk8XrYV
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=bRPwAZXo7+8qHmxk0RYmYfyhVUuaUrVxyQWNZPFVQlE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797993364; v=1; x=1798598164;
- b=gdk8XrYVs2fHdeSKQsAA9eWZNofw5PXjXtQw/4GzTe+F5zPf+dG7qPsiL8++D56KNLJRuaKu
- oPCB/h88CTwyz+aFvXuSmRpW7kPQ9u2oseZSzmx3QUzWYz5xhJwKwGYPOjdxt9CawnUTLBkyCgz
- xxh8E1zlHDYneVNgNW7x4KJ8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8fd666ec8520aa00;
-	Wed, 23 Dec 2026 02:36:04 +0000
-X-Mizu-Trace-ID: 8fd666ec8520aa00
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Tue, 22 Dec 2026 21:35:45 -0500
-Subject: [PATCH v3 2/2] tracing: Drop the grace period before resetting a
- ring buffer
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08098606A31A;
+	Wed, 23 Dec 2026 02:38:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08098606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
+Received: from cdev-nkg (unknown [10.113.40.46])
+	by na1pdmzitismtp02.tibco.com (Postfix) with ESMTP id 2664785C0108;
+	Tue, 22 Dec 2026 21:36:07 -0500 (EST)
+From: Lin Liu <lin.liu01@citrix.com>
+To: chunjie.zhu@citrix.com
+Cc: boris.ostrovsky@oracle.com,
+	jgross@suse.com,
+	lin.liu01@citrix.com,
+	linux-kernel@vger.kernel.org,
+	oleksandr_tyshchenko@epam.com,
+	sstabellini@kernel.org,
+	stable@vger.kernel.org,
+	xen-devel@lists.xenproject.org
+Subject: Re: [PATCH RESEND] xenbus: Avoid shutdown deadlock on requests to a stopped xenstored
+Date: Wed, 23 Dec 2026 02:38:24 +0000
+Message-ID: <20261223023824.1388030-1-lin.liu01@citrix.com>
+X-Mailer: git-send-email 2.52.0
+In-Reply-To: <20261222083015.113261-1-chunjie.zhu@citrix.com>
+References: <20261222083015.113261-1-chunjie.zhu@citrix.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,102 +57,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-feat-trace-reset-gp-v3-2-c9d213a6d8af@linux.dev>
-References: <20261222-feat-trace-reset-gp-v3-0-c9d213a6d8af@linux.dev>
-In-Reply-To: <20261222-feat-trace-reset-gp-v3-0-c9d213a6d8af@linux.dev>
-To: Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- Vincent Donnefort <vdonnefort@google.com>, 
- Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Content-Transfer-Encoding: 8bit
 
-tracing_reset_cpu(), tracing_reset_online_cpus() and
-tracing_reset_all_cpus() disable recording on the buffer and call
-synchronize_rcu() before handing it to the ring buffer reset helpers.
-Those helpers disable recording on the buffer as well and call
-synchronize_rcu() themselves, so that in-flight commits and per-CPU
-buffer swaps finish before the pages are reset.
+On Tue, Dec 22, 2026 at 08:30:15AM +0000, Chunjie Zhu wrote:
+> On Fri, Dec 18, 2026 at 10:22:20AM +0000, Lin Liu wrote:
+>> +/* Set by the reboot notifier: a local xenstored may never reply again. */
+>> +static bool xs_shutting_down;
+>
+> Nit: this could be __read_mostly.
 
-Every reset therefore waits for two grace periods back to back. An
-off-CPU profile of tracefs operations showed the time in both of
-them, and clearing the trace file, switching trace_clock, changing
-the tracer or removing a dynamic event that has been enabled all go
-through these resets, some of them once for the main buffer and once
-for the snapshot buffer. Tracing tools go through them on every
-session: Perfetto and atrace truncate the trace file when a session
-starts and again when it ends, and trace-cmd record clears the trace
-file of every instance it uses.
+Thanks Chunjie. It is written once at shutdown and read on every request
+before that, so __read_mostly fits. I'll fold it into a v2 if one is
+needed for other comments.
 
-Drop the outer synchronize_rcu(). Read time_start after the reset
-instead of before it, so that an event committed during the remaining
-grace period on a CPU that went offline, and thus was not reset, still
-predates it.
-
-On a 32-vCPU guest, tracefs writes take (median of three boots of
-twenty runs each, range of the boot medians in parentheses; trace_clock
-x2 switches the clock twice, the kprobe event cycle adds, enables,
-disables and removes one event):
-
-  operation                     before (ms)           after (ms)  change
-  clear trace           14.42 (14.20-16.03)  10.22 (10.22-10.55)  -29.1%
-  clear instance trace  14.93 (14.49-16.64)   10.30 (9.74-10.57)  -31.0%
-  trace_clock x2        47.02 (46.26-47.46)  30.36 (30.28-30.44)  -35.4%
-  kprobe event cycle    52.03 (51.16-56.46)  45.55 (42.90-45.97)  -12.5%
-
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
- kernel/trace/trace.c | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
-
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index f3d603b80a6e2..cb66edbe3d2f8 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -1553,9 +1553,6 @@ void tracing_reset_cpu(struct array_buffer *buf, int cpu)
- 		return;
- 
- 	ring_buffer_record_disable(buffer);
--
--	/* Make sure all commits have finished */
--	synchronize_rcu();
- 	ring_buffer_reset_cpu(buffer, cpu);
- 
- 	ring_buffer_record_enable(buffer);
-@@ -1570,13 +1567,10 @@ void tracing_reset_online_cpus(struct array_buffer *buf)
- 
- 	ring_buffer_record_disable(buffer);
- 
--	/* Make sure all commits have finished */
--	synchronize_rcu();
-+	ring_buffer_reset_online_cpus(buffer);
- 
- 	buf->time_start = buffer_ftrace_now(buf, buf->cpu);
- 
--	ring_buffer_reset_online_cpus(buffer);
--
- 	ring_buffer_record_enable(buffer);
- }
- 
-@@ -1589,13 +1583,10 @@ static void tracing_reset_all_cpus(struct array_buffer *buf)
- 
- 	ring_buffer_record_disable(buffer);
- 
--	/* Make sure all commits have finished */
--	synchronize_rcu();
-+	ring_buffer_reset(buffer);
- 
- 	buf->time_start = buffer_ftrace_now(buf, buf->cpu);
- 
--	ring_buffer_reset(buffer);
--
- 	ring_buffer_record_enable(buffer);
- }
- 
-
--- 
-2.43.0
-
+Thanks,
+Lin
