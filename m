@@ -1,99 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798036352;
-	b=Oj8H8+Bhfck1gkokTL/8HZ8F53DbjLtJayNWgDznmFt7JDGe6PfUCdCG8l5GKPDzcKBF
-	 ++YSBu4+hUlwfh+O5PzkJMEgM672trbGaLLp6M+/iZMOa3UZ9MAdGiuPR7C8Aw5NT4mFT
-	 ig7s/SiV01kVmO14fVGz0cmYIvrhTWz7MmLvgCp+3qfP0tIwXade6ggu93oZYfl/lfZfR
-	 8cHBTIMoFbmdE1h6xGrnhqk3QI16h/NU8dZo4SdKioXJx4cZUzTgmpTo5RlsHtxK/ys5y
-	 QqStSU9wNrKonOStIWdJ7+xR7iF8F+RCVsCroT8LasLealXaKmJfNrzQEfJLq/Mo0EA==
+	t=1798036394;
+	b=IUqazYDMKeLWs8kEkbxwhB588rgNrwDQHS1QO1ex/hGaOVuFvaf4XdHbfv+6mthkyed7
+	 LIPC4MqRdWiy+/BXn9CnwMr6vsKi4B2cBNheIcPi6WUtoCpKqd3AcfZUC80riAvgc6cmK
+	 yyQyKN2kfzYGsZ7VdvDPpOcFlti3gLdlthAsEB8aVGaEFhZ/GLs84/ryVBNOnczQPEgAN
+	 SdKUoV8C85fyTuHiIIv0clRJjS+RW7Ltkn36D/TdUmRAlyT3td+r/zBf13/89DhYFcTJT
+	 MowVynkuNzy6PExLursga8G4FXCXszV6VK8ytrI+1exb3vyouFJPpy4APkP9zHjx3eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798036352;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798036394;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BMscWNQnpSQlbh4G26jx/MjYT9tW45dToIBJya+pzgA=;
-	b=sOpFkO8+bhN068PjmarDh2LRaMKNNQSPlPY3+oFpMqZ8gdaY0KbK33NEYCXT7DZSkhX2
-	 j5i8PStsyrakPeEKKTr22CW9UIwyqZ5slVCiL65mrr88MCDuoZZMDftDJErDLiCS5LCKy
-	 TlakIYNhqYE8hzM+HiM7O6XFPUfKFWAvnfLqQHN0YBE6ncM7xb4tzkr2jqpwFdj4UpATx
-	 uy9UEk9mRtHG3pQyago/vP1pFsSm1QLEkH9k//2DAPXCbMYxi2PUAPrlNSMxB2CRQxL/m
-	 aiir4UuTP2an+3YcObQTpOM0W6EdAFoaSIxNYW4SOeWRIjIsgKL76HzD1vppZrL9Lug==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:Reply-To:MIME-Version:Content-Type:
+	 Content-Disposition;
+	bh=Fa/0x0psHKeow7AEqnfD2uSBf/cdPJKFdrW4KFmMPRc=;
+	b=U/OCN4zudHCdN4r4cz2Z75YqgP9pZiHb2/KNpw9vBS7N3eiGK3NWdgiOzoQ9Sqqo9FwF
+	 6brHWOaxaKxT8NWpj44EMxy3soZRO0w+O8PDbNBjmYcKy7BGNCz7gkp4wj8LWVm6BuhWi
+	 ZXovUtjLZQ0a1MD1VVqOxWbbX7/NQM7NXGxBu9ZVhnlwaC26u7WL7K5CYcqQPq+fAsklT
+	 1kJY+MG3naXWlmHb9xLKRm8yaq9o5oCQJoHrJQeXBOisuwS3VUUmPZiV4roe6NBoXYsZh
+	 pRwcydhbImSUTbxF40Rhe6YZcG60i1n0YysoqP3FbMXZPKTIYU+NZdzDQ68M7k2DAxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uCNxSkTk;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dmarc=pass header.from=mvista.com;
+	spf=pass smtp.mailfrom=mvista.com;
+	dkim=pass header.d=mvista.com header.i=@mvista.com header.a=rsa-sha256 header.s=google header.b=V5G2UyCg;
+	arc=none smtp.remote-ip=209.85.160.45
+Received: from mail-oa1-f45.google.com (mail-oa1-f45.google.com [209.85.160.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B13A7606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 14:32:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B13A7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A490F606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 14:33:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A490F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mvista.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mvista.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uCNxSkTk
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f712c0186cso12318965ad.3
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:32:31 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mvista.com header.i=@mvista.com header.a=rsa-sha256 header.s=google header.b=V5G2UyCg
+Received: by mail-oa1-f45.google.com with SMTP id 586e51a60fabf-51484a13149so1474670fac.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:33:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798036351; x=1798641151; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BMscWNQnpSQlbh4G26jx/MjYT9tW45dToIBJya+pzgA=;
-        b=uCNxSkTkAlgxYmcjrOrmigUixIK8eQso0bnpfAaof5Rl9ZH2aMYCmpASVJdRSNKNOh
-         GoMNX16DSdrQYU2WP+U8gZUaHca8+N0C8sjTlNFibtCxGDnldy0sYi3K+lrHYHZIiR8t
-         Ken3DEzHMiHuPAHPKHmumyS0zvq1GV9Z0S4g9Is6rPekRmjEKH9EK8v6RObDU4sLK+Kd
-         EwpZv33r4BwiEEne/lRNWaHTinpr4/Uh6OAoUtuAIEcRSH/VmzcodE/7gUht9c6h3cGD
-         zTFkbV1AY6bur/eJdzTH6psyla6gqM9bqLV1gXqxzHf+gIJ2yRgU4FongUrMcFpCATCn
-         cm7Q==
+        d=mvista.com; s=google; t=1798036392; x=1798641192; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:reply-to:message-id
+         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Fa/0x0psHKeow7AEqnfD2uSBf/cdPJKFdrW4KFmMPRc=;
+        b=V5G2UyCgEVjyWJTobTmHc9C9JcnagmC1W53G3Df4bUnC2YClxVBa/2BFalMtxslRVi
+         rX2pGlMh9Oma481MIqcI4P2FMuqzWxQMDdixcRpefj/CAbgY+N9hRapEXZAUs+a9xfAp
+         aurMls+ugPZyVoXIInRvIR2juMUjmEaenpLWw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798036351; x=1798641151;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BMscWNQnpSQlbh4G26jx/MjYT9tW45dToIBJya+pzgA=;
-        b=RjYK1fePs10581dWhY1YwdDu7AeisoRold7QHHE+qtNAnWc8x4SWSEsftufw08CuTG
-         2hg9uK7KD7u3zG91TkKmPJQE30k1EWobHm9+Xh92KcNOBrwjje3TmLZMd6qXkldUiO6F
-         IuJRrfplys5l3Yrp20pkrbAP02KeQUqF5QUR6tzBODAUNMYH4T6ybQwl01sgyAqB7B8b
-         8m4cw33PLDPpCEYrOz+51E8BfTQmB/ukvnOO0rZ5eNOsR+mT07nFGSQXjXE5ybIKFh/P
-         eC6OMzmlL+JXGM/0fOgB2ScfkjgVOR/rTDnR3cYVTpmJO5OKRkQ2/agI4n+oP31AmD3H
-         Zqaw==
-X-Forwarded-Encrypted: i=1; AL+hErEMMCL0E1VOm/yWNntIt0MEVKbPGy9rBWyXRjB2LB+HZgl4pOr8f5M/iuz07mLjKYnAFxh/gQSqWjU7eEY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEt1swIj3ZSVsKT7viFH3Tuz89LU2jZAsB9SO5QVD4tYhgRUpr/
-	j0nHSkG5Ow777FOjlpxKMiyuABTJ+SpJV1UqRfFdkR3eKRhApXPV4RQz
-X-Gm-Gg: AZFdTZf43ZkbCgdn+v7HTglnfd5rXdOB3pIqHnOJtOobHu559CcQ0UF3lpI1Q29pZTJ
-	26H8BxgKiuAjBgREGHchXsTv4mg8GM5GRTHjotYGEcbMRBReBzZotHdo22xIdzaYTn0Ti4/NCOj
-	Ze3RzMfejDIrCLiw1/YCsJLZDSAu8EKSWNgBk+1jvwQegNDOsyQeq0RAk1IlIZGoyxDtruZmuo+
-	UGxwP7LCgGhmi9Uo/tweIpGh0Hq3sqCPwxZmBooadE3aD/SkVcSVC/KMQiJ84OG1dLzsuWQUEE1
-	WA6qDJfLpp1hRhV6M5LosxICZ4u0nO2rU0Eiesbnsd/0qvdF24GMisVQKKgA4K5InoIsFbQR9md
-	H9dxBaG3QXhEDYk7pXWdSyn7JIUh1CKc/yG985KPW23GlWU67O6xvKNZM2NGIsDQLrkZMphw+si
-	s7YgKyZdskt+fIL0cPqM8Sp/uuAJCbGr5rTyUdAa8kZilkqMguEypvtU4e6TsfTjk/GnBfvGc/5
-	yJ1AOMN62RgeyRInmQ/xmEmS76jOhVLMz/WeqG0amNUl9Otz46K0w80dO94Cp10mt9BiOALJIey
-	z0Ix4AmAdnQGkHjC9NgAUV8qYlKp1B3gZxs6g/jza1+hTA/bRy5eRACBCQuXRL9FW7UQSNPvQb3
-	EE5fAxR/eytong8mVn9pn0avMEmZZJ2E6G+VLFhcT
-X-Received: by 2002:a17:902:ea05:b0:2f7:609b:f7df with SMTP id d9443c01a7336-2f77157bca6mr52759795ad.0.1798036350919;
-        Wed, 23 Dec 2026 06:32:30 -0800 (PST)
-Received: from Soun.skbroadband ([211.176.214.155])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a511353sm94996075ad.54.2026.12.23.06.32.27
+        d=1e100.net; s=20260707; t=1798036392; x=1798641192;
+        h=content-disposition:content-type:mime-version:reply-to:message-id
+         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Fa/0x0psHKeow7AEqnfD2uSBf/cdPJKFdrW4KFmMPRc=;
+        b=IsEroC0tLKxt3rKz63+GYjo3Dz9RmVK52z5xoORyo54IrEKxhz7KHcpDs9iGBRtSQZ
+         bIChQu+EgoY/LpaezD9d74D3nLVmKeU2X3lduDlYzwPSzfUzLHjF2Tcx68W2OsvGrevh
+         9dUukHaN1GOmWLtHrCVSC9aadJQnZAj4Nsv5Lx/7ODbA8+u5GPqi50Nv0+IXFH7B43gX
+         kPtlExsMH1beKzmtklIs4KD4yDUWwHAtLO/xp3AYBHWfaECkaws08DflciuqGBFAHX8a
+         zt6/Q8LaTQxC4Cem/UsmdyO8Y2DRtn4hxY6bCY9SZwONfsfjMfZWj52mMHdeMh4pWE6p
+         58og==
+X-Gm-Message-State: AB4q+uE34W6wxaytb5iYdla+NeSQMcM3Z7dx6dvOnYDNxzhp6dVhPtyU
+	IApLy6s6xvKmfiIKEgnsstGM4deUUVkhP009C9Ub1262KGN7N0hcNU0kQ+zXztghVqrac5OINk6
+	6l/1Ghls=
+X-Gm-Gg: AZFdTZfkoPckEh1ee601D4drbzT3dDjI49RD7NFKodYFUERFseporNbe6OeMvB2Nr4K
+	ID7oE3TPnMrVw0hhTHhyrrUq7wfTYCpOaYb6x1Wggh/5CX9KyZcvDyV8n/4NGAr8661YqAzVlbK
+	gY1XwybFlmP37Yh2dKQDfIkDUFerWcijZadzzULW/9w/uNrX8GoGtjYR0ltfutRHzbdUy69fI+H
+	dub0ZKpLZznLugeNvEHtWxiL6cvj3vQK5KBG3c/KJwRyMSqGmIrQu0BkIJQn9w3pM9xIjw8i1p4
+	shesdNCj1c8Bs7bQJemK6KM0C4x+fP+cc+1F8n36SVpiSN4MbKMbTAmDPAcfdrvb1DhepU1BDV6
+	WqvJrk/QREjoU2xLvBw2NGxfXqGAcrV5idTEwuJJjpcAY9+D62/OESaho2Et/0W8YiFObstTqIu
+	UQl+A1LCOFh6K1xdylFdGtl5Ute0R1GU8CNMgdRtNmsWP0SeREuX+/8Cw8zuoF856BudHTPp8YI
+	IWC204gTadcB+AtG2B2l+naM0JTNE7R4rgLRIAWCTetpgj6TpObKm4YmbNzsi9+MhZNsjR96yjr
+	1Rect+kmyr70fbsoVYzCfYy4hBKqxe5xUa/gI0CKstlUegWzNNTQZASHF2qjbf0ACDXiFu2VmEa
+	5wA1VdxOqMumB
+X-Received: by 2002:a05:6808:5397:b0:4d6:9133:cff3 with SMTP id 5614622812f47-589a3960c57mr3048395b6e.26.1798036392509;
+        Wed, 23 Dec 2026 06:33:12 -0800 (PST)
+Received: from mail.minyard.net ([2001:470:b8f6:1b:2f32:e466:d3ef:5b82])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-589ef84f814sm3763841b6e.2.2026.12.23.06.33.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 06:32:30 -0800 (PST)
-From: Kyungjae Lee <holyting07@gmail.com>
-To: seanjc@google.com,
-	pbonzini@redhat.com
-Cc: tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	kbusch@kernel.org,
-	x86@kernel.org,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] KVM: x86: Read YMM registers only after checking that AVX is usable
-Date: Wed, 23 Dec 2026 23:32:06 +0900
-Message-ID: <20261223143206.390740-1-holyting07@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Wed, 23 Dec 2026 06:33:10 -0800 (PST)
+Date: Wed, 23 Dec 2026 08:33:07 -0600
+From: Corey Minyard <cminyard@mvista.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-kernel <linux-kernel@vger.kernel.org>,
+	openipmi-developer@lists.sourceforge.net
+Subject: [GIT PULL] IPMI bug fixes for 7.5
+Message-ID: <ayvbowP08WEK7QGd@mail.minyard.net>
+Reply-To: cminyard@mvista.com
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,90 +93,152 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; protocol="application/x-pkcs7-signature";
+	micalg=sha-256; boundary="BYFhNuGyYN3O4AO9"
+Content-Disposition: inline
 
-Fetch YMM operands in x86_emulate_insn(), after the CR0, CR4.OSXSAVE and
-XCR0 checks, instead of in __decode_register_operand().
 
-KVM reads YMM registers with VMOVDQA, which takes a #UD if AVX isn't
-enabled on the host.  The guest can set XCR0.YMM only if the host supports
-it, i.e. the XCR0 check in x86_emulate_insn() also protects the host, but
-KVM reads the registers while decoding, before that check.  As a result,
-decoding a VEX.256 instruction on a host without AVX takes a #UD in the
-host kernel.  And because kvm_fpu_get() disables softirqs on non-RT
-kernels, the oops panics the host even with panic_on_oops=0:
+--BYFhNuGyYN3O4AO9
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-  Oops: invalid opcode: 0000 [#1] SMP
-  RIP: 0010:__decode_register_operand+0x2ef/0x350 [kvm]
-  Kernel panic - not syncing: Fatal exception in interrupt
+Note: My gpg key expired and has changed.
 
-This affects CPUs that don't support AVX, and CPUs where the kernel
-disables AVX, e.g. with gather_data_sampling=force on a CPU that doesn't
-have the updated microcode.
+The following changes since commit c339f4010dea8b0d754f84ace70cd1b089878ef8:
 
-Follow the approach used for MMX operands, which are also fetched only
-once it's known to be safe.  XMM operands aren't affected, KVM reads them
-with MOVDQA.
+  Merge tag 'platform-drivers-x86-v7.4-1' of git://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86 (2026-10-28 07:36:32 -1000)
 
-Fixes: 4cb21be4c3b0 ("KVM: x86: Add AVX support to the emulator's register fetch and writeback")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kyungjae Lee <holyting07@gmail.com>
----
-Tested in VMs: without usable AVX the host panics without the patch and
-survives with it (kvm_intel, and kvm_amd under QEMU TCG).  On a CPU with AVX,
-the kvm-unit-tests xsave test passes and KVM selftests show no new failures.
+are available in the Git repository at:
 
-I used an AI assistant to find the bug and to write the fix and the changelog.
-I'll send a reproducer to the maintainers privately.
+  https://github.com/cminyard/linux-ipmi.git tags/for-linus-7.5-1
 
- arch/x86/kvm/emulate.c | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+for you to fetch changes up to eecd158fbf8ab790be161d623c0f2a963171d62a:
 
-diff --git a/arch/x86/kvm/emulate.c b/arch/x86/kvm/emulate.c
-index e071b1de1dac..2b07f30b9450 100644
---- a/arch/x86/kvm/emulate.c
-+++ b/arch/x86/kvm/emulate.c
-@@ -1086,7 +1086,6 @@ static void __decode_register_operand(struct x86_emulate_ctxt *ctxt,
- 		op->type = OP_YMM;
- 		op->bytes = 32;
- 		op->addr.xmm = reg;
--		kvm_read_avx_reg(reg, &op->vec_val2);
- 		return;
- 	}
- 	if (ctxt->d & (Avx|Sse)) {
-@@ -5271,6 +5270,12 @@ static void fetch_possible_mmx_operand(struct operand *op)
- 		kvm_read_mmx_reg(op->addr.mm, &op->mm_val);
- }
- 
-+static void fetch_possible_avx_operand(struct operand *op)
-+{
-+	if (op->type == OP_YMM)
-+		kvm_read_avx_reg(op->addr.xmm, &op->vec_val2);
-+}
-+
- void init_decode_cache(struct x86_emulate_ctxt *ctxt)
- {
- 	/* Clear fields that are set conditionally but read without a guard. */
-@@ -5340,6 +5345,17 @@ int x86_emulate_insn(struct x86_emulate_ctxt *ctxt, bool check_intercepts)
- 			goto done;
- 		}
- 
-+		if (ctxt->d & Avx) {
-+			/*
-+			 * The host has AVX enabled if the guest does, i.e. it is
-+			 * safe to access YMM registers only after checking XCR0.
-+			 */
-+			fetch_possible_avx_operand(&ctxt->src);
-+			fetch_possible_avx_operand(&ctxt->src2);
-+			if (!(ctxt->d & Mov))
-+				fetch_possible_avx_operand(&ctxt->dst);
-+		}
-+
- 		if (ctxt->d & Mmx) {
- 			rc = flush_pending_x87_faults(ctxt);
- 			if (rc != X86EMUL_CONTINUE)
+  ipmi: bt_sm: Replace deprecated strcpy with strscpy (2026-12-22 17:32:11 -0600)
 
-base-commit: 692aec42b44998269c8c70b6160b127308bc9114
--- 
-2.43.0
+----------------------------------------------------------------
+ipmi: Add probe-retry capability on a failure, plus lots of various fixes
 
+If the initial probe fails, add the optional ability to continue to
+retry the probe periodically based on a module parameter.  This way
+if a BMC was failed at startup but later came up, it would work.
+
+Plus a bunch of miscellaneous fixes.
+
+----------------------------------------------------------------
+Anh Nguyen Hoang (1):
+      ipmi:msghandler: Put the interface on the BMC changed retry
+
+Ashutosh Yadav (2):
+      char: ipmi: Replace deprecated strcpy with strscpy
+      ipmi: bt_sm: Replace deprecated strcpy with strscpy
+
+Breno Leitao (1):
+      ipmi:kcs: Rate limit the invalid state warning
+
+Corey Minyard (2):
+      ipmi:si: Initialize IPMI devices on an ordered workqueue
+      ipmi:si: Allow a probe failure to be retried
+
+Deepak Gudiseva (1):
+      ipmi:ssif: Stop the thread before shutting down the timers
+
+Dmitry Torokhov (1):
+      ipmi: ssif: use 4-argument i2c_smbus_read_block_data()
+
+Eric Yun Lin Chiang (2):
+      ipmi: ssif_bmc: keep received bytes inside the part buffer
+      ipmi: ipmb_dev_int: initialise event handler read bytes
+
+Jiangtian Feng (1):
+      ipmi: ssif_bmc: Fix response loss on empty read polling
+
+Shakeel Butt (1):
+      ipmi:msghandler: Free queued requests of a destroyed user
+
+Weidong Wang (1):
+      ipmi: ipmb: Limit received direct messages to the rsp buffer
+
+ drivers/char/ipmi/Kconfig           |  13 +++++
+ drivers/char/ipmi/ipmb_dev_int.c    |   6 +++
+ drivers/char/ipmi/ipmi_bt_sm.c      |   2 +-
+ drivers/char/ipmi/ipmi_ipmb.c       |  16 +++++-
+ drivers/char/ipmi/ipmi_kcs_sm.c     |   3 +-
+ drivers/char/ipmi/ipmi_msghandler.c |  42 +++++++++++++++
+ drivers/char/ipmi/ipmi_si_intf.c    |  50 ++++++++++++++----
+ drivers/char/ipmi/ipmi_ssif.c       |  44 ++++++++--------
+ drivers/char/ipmi/ipmi_watchdog.c   |  12 ++---
+ drivers/char/ipmi/ssif_bmc.c        | 100 ++++++++++++++++++++++++++++++++++--
+ 10 files changed, 245 insertions(+), 43 deletions(-)
+
+
+--BYFhNuGyYN3O4AO9
+Content-Type: application/x-pkcs7-signature
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Transfer-Encoding: base64
+
+MIINIQYJKoZIhvcNAQcCoIINEjCCDQ4CAQExDzANBglghkgBZQMEAgEFADALBgkqhkiG9w0B
+BwGgggpVMIIFXzCCBEegAwIBAgIQD/rh8xorQzw9muFtZDtYizANBgkqhkiG9w0BAQsFADBl
+MQswCQYDVQQGEwJVUzEVMBMGA1UEChMMRGlnaUNlcnQgSW5jMRkwFwYDVQQLExB3d3cuZGln
+aWNlcnQuY29tMSQwIgYDVQQDExtEaWdpQ2VydCBBc3N1cmVkIElEIFJvb3QgRzIwHhcNMTkw
+OTIzMTIyNTMyWhcNMzQwOTIzMTIyNTMyWjBqMQswCQYDVQQGEwJVUzEVMBMGA1UEChMMRGln
+aUNlcnQgSW5jMRkwFwYDVQQLExB3d3cuZGlnaWNlcnQuY29tMSkwJwYDVQQDEyBEaWdpQ2Vy
+dCBBc3N1cmVkIElEIENsaWVudCBDQSBHMjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoC
+ggEBAOqxRa06rLwKBvrDb/qQ8RtXfeKA9o0A42oZbLF4GYr4Xdt9JE8r3PJRIOUZD1U3mEln
+4S/aZoS54Q+5Ecs3q2GGT/Z82VeAPLeGvJoT0LS5t/zXeUcbMuDFWgyj33kiesnuusnOWvpI
+SoxN+oBH4oo0+oUiHI65mMjMAlb93x6sabh9kKvHQvHC4x2u7wYv5+NXjnbOhJS/1NjGq+ug
+LMXeldFMz0O5qFIDpn3aQGU0htyJQ2SZyxEqlUrgunsrYj9wgfW7XuhAi2j0y5d9oMT0SuVe
+KFFnQhTEk5B3fq+OBOW0AU2JdW1r929UtRbAr8RpLt05WI2G2RNVVlHYaU0CAwEAAaOCAgQw
+ggIAMB0GA1UdDgQWBBSlYiBQ3LtbV5etI4814lRsqX75TjAfBgNVHSMEGDAWgBTOw0q5mVXy
+uNtgv6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwTAYDVR0lBEUwQwYIKwYBBQUHAwIGCCsG
+AQUFBwMEBgorBgEEAYI3CgMEBgorBgEEAYI3FAICBgorBgEEAYI3CgMMBgkqhkiG9y8BAQUw
+EgYDVR0TAQH/BAgwBgEB/wIBADA0BggrBgEFBQcBAQQoMCYwJAYIKwYBBQUHMAGGGGh0dHA6
+Ly9vY3NwLmRpZ2ljZXJ0LmNvbTBFBgNVHR8EPjA8MDqgOKA2hjRodHRwOi8vY3JsMy5kaWdp
+Y2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURSb290RzIuY3JsMIHOBgNVHSAEgcYwgcMwgcAG
+BFUdIAAwgbcwKAYIKwYBBQUHAgEWHGh0dHBzOi8vd3d3LmRpZ2ljZXJ0LmNvbS9DUFMwgYoG
+CCsGAQUFBwICMH4MfEFueSB1c2Ugb2YgdGhpcyBDZXJ0aWZpY2F0ZSBjb25zdGl0dXRlcyBh
+Y2NlcHRhbmNlIG9mIHRoZSBSZWx5aW5nIFBhcnR5IEFncmVlbWVudCBsb2NhdGVkIGF0IGh0
+dHBzOi8vd3d3LmRpZ2ljZXJ0LmNvbS9ycGEtdWEwDQYJKoZIhvcNAQELBQADggEBAHZrbCQC
+o3MAIqR0kekGYrC70EAGRDRq11COufNEXhcpv3YH6BMhUoVinPPNgfo5HPrZAFrLK/KPXYdJ
+dgkASGsINabAfY2ljUaJwKlpIewwjS6KuGEn59MgidaAUPh6lbetIoRsLhCqCzAnX1aL99fj
+CMf4NMWLUC8TqotnnrKNuw4JSjx4fcQs+U5T1bbgnyDx+8ybONuIEDvinHdKDu2VjoECzez2
+y/1IVTPlh57zBfjHJQFqLWzHdou8M+ucdJtr2swXII6s3nkq4pfEn7KnbzMS9quFSuyOGILc
+g/3qVwaHNLM5R+8nB5gPI5+u5Uh56w1i+9Ds1pjYAiTHdeUwggTuMIID1qADAgECAhAImztE
+U4o9odkEsuVgiJc8MA0GCSqGSIb3DQEBCwUAMGoxCzAJBgNVBAYTAlVTMRUwEwYDVQQKEwxE
+aWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xKTAnBgNVBAMTIERpZ2lD
+ZXJ0IEFzc3VyZWQgSUQgQ2xpZW50IENBIEcyMB4XDTI0MDUwMzAwMDAwMFoXDTI2MDUwNjIz
+NTk1OVowQjEcMBoGA1UEAwwTY21pbnlhcmRAbXZpc3RhLmNvbTEiMCAGCSqGSIb3DQEJARYT
+Y21pbnlhcmRAbXZpc3RhLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAJm1
+ZE9brEiQnF7EKiV+aYzHyqPFJ+z1wwdJ4wvNiwUCgXJejBxFj04Z7A62Yx6Sp59vfjbo05eA
+IOyaLOFp3vbMBQAe8Qe4XrFv7wPcKZxwS+sgCuBvNs4NVGKYGjiKZW8WPq9ZcEl5BM8BLMrl
+rchAUHJJcMdcEJUsed6rIB//EtnGOe74/vR1Tz3sN1WzC1Wa9COvcbLgVvWC/o4WysUfC9+f
+9/5JzAiib7U7S/iRigkmEahibZgYKB7y6F1v9hxUwHxfa7GtJ8cv6LtRcPLhAO86GgXMfpgq
+k3fxzQu8uwACpINbmQNLcRzg6mHFDYRK3mFp4puUnHO5EUJ8RgUCAwEAAaOCAbYwggGyMB8G
+A1UdIwQYMBaAFKViIFDcu1tXl60jjzXiVGypfvlOMB0GA1UdDgQWBBQiHrUOKuj1vJe3OXAz
+gOP5Qbl2FTAeBgNVHREEFzAVgRNjbWlueWFyZEBtdmlzdGEuY29tMBQGA1UdIAQNMAswCQYH
+Z4EMAQUBATAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0lBBYwFAYIKwYBBQUHAwIGCCsGAQUFBwME
+MIGLBgNVHR8EgYMwgYAwPqA8oDqGOGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2Vy
+dEFzc3VyZWRJRENsaWVudENBRzIuY3JsMD6gPKA6hjhodHRwOi8vY3JsNC5kaWdpY2VydC5j
+b20vRGlnaUNlcnRBc3N1cmVkSURDbGllbnRDQUcyLmNybDB9BggrBgEFBQcBAQRxMG8wJAYI
+KwYBBQUHMAGGGGh0dHA6Ly9vY3NwLmRpZ2ljZXJ0LmNvbTBHBggrBgEFBQcwAoY7aHR0cDov
+L2NhY2VydHMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZElEQ2xpZW50Q0FHMi5jcnQw
+DQYJKoZIhvcNAQELBQADggEBADkBdRyx41eUGmsYXBXt3WCsYeDr26rJL7lbx2PvqaZyRCJm
+J9CN2TljF0YHsXSPU+un1RfUlYz+PtcNFIqNuSf3N5fGU0bEpSzXozd/nZ32yWFLkd5CzYyN
+F1xrpbyP2a87jKM0uqEHXZFl7NPiAfEchjFCddciHTOXjN66L+kJ/ZsOoNJLG8yFN401EGew
+Nk8z/hJjWqR7DG0/YWn9h7jQ5SmqkqyhLwTO9s6KoByacWuKpKWSc/DaOuWmROlROrOA1hD8
+0sKqC6jGeLxNpiYzSwBy8qKF0weZdhcHUeO1HOm1csrvWl1UghnlR7SLir3bb5LiesTVvSuR
+Q3aDywAxggKQMIICjAIBATB+MGoxCzAJBgNVBAYTAlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJ
+bmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xKTAnBgNVBAMTIERpZ2lDZXJ0IEFzc3Vy
+ZWQgSUQgQ2xpZW50IENBIEcyAhAImztEU4o9odkEsuVgiJc8MA0GCWCGSAFlAwQCAQUAoIHk
+MBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZIhvcNAQkFMQ8XDTI2MTIyMzE0MzMw
+N1owLwYJKoZIhvcNAQkEMSIEIGpx+EMnQJder1gotfcbQLdUVNYRkl6h/ckeFqHc/noHMHkG
+CSqGSIb3DQEJDzFsMGowCwYJYIZIAWUDBAEqMAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIw
+CgYIKoZIhvcNAwcwDgYIKoZIhvcNAwICAgCAMA0GCCqGSIb3DQMCAgFAMAcGBSsOAwIHMA0G
+CCqGSIb3DQMCAgEoMA0GCSqGSIb3DQEBAQUABIIBAC1UGLdaUKWpZoTnOu/64nxKkBpyJO1C
+Jx6frzzAhT98IJCIKKnxT9N6Lu1gVSbzs3HuyOTAg1+CmW2xruK7E/ipMsbDYkNAA3JBJLAM
+u9XGS2s0+EkY0hgmsAOED0fEEE18WIs/t6ENfBhCHxu5TXos5/ngX4kuIyC+Tnt9AA0vpdPx
+ywopwVJJWrsjdBvlIJA/MLOfuPdTKZNooO3IYgtAv9BmMEBFejSrcdRdjJpPGx/olYGAoDrC
+am0IKpyKXFfrwsR+KQVogPE7lLweU34h/ankpUpyRUxbYIl9prsQeRP/1zmdjYX6N3bZhDM2
+8Eh+2uhzILBQo6FA92zDwGs=
+
+--BYFhNuGyYN3O4AO9--
