@@ -1,79 +1,143 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798046529;
-	b=1m8BM68p6AC4+Ab3+IAkaKDlVbQLy4MscRGb8BVfB99RwAWandcpRW9uKC4Afhr/zCN9
-	 ao6BLMSgVT/4o0UA730e4S8Albo98ZvTIZXBYu4Wo2xCI7CVn7AQb2/Q7elgRC/A2ZwaT
-	 eX+5sG7EawvCmeNPFHbtMYWGI4s2uJeAgv+vFgRNlPKRlJuxk7GE6fx64gE84FGEGGzNX
-	 DfOchs7cQsz2sfKjp5zG8Z1Q9NcxwhLApvqDcZX7cyHWm8Ign1UCuhpwYLjRcHKBdRfmC
-	 hcSd2exUGiwh1RH2SK085dikLrliDYhTo1TKs1ANm1CpvS39JP9vkJDikMIsbTDod5w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046529;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PC49YYwGa4VQtFQRWlpakDmu3XkmxiU124UoU6NPuxc=;
-	b=i6P6nnTGQlzXQApaf0++weRGyp0KoNWHWVHqCljL/LKlhaEFdyVXozgLC3wI7u9KfFyj
-	 F52BsfN3tXI+AdjkPWC1q9BtmKenANotmTCdwivmcBpMd9/O7rQulKNpt67min+96cJyp
-	 fmNM+jPHmQIa9CDPiR384l8ef5H62ejvnfEd9FLBMSVeCJZdUmanbh50T2JkhKy4HHNpS
-	 C5pFRl4Tp72A5L8R6lBq5mgRxMPQSEDqijirVGdtZ2yANNjwUiO+8Cq1rUhC5XbU7GEwF
-	 B9RCftG6AumdFPsgl5SusW9r1xIusokFENevX6hsjf9YUkiPhmUvDMBnWDw0rGmGOZg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gei/i1zZ";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E10EF606A31A;
-	Wed, 23 Dec 2026 17:22:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gei/i1zZ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798046528;
-	b=PkIkoPvpIEZGg8AGTFd1QYUuBu+DwQZ8S3DaFfitlOtHz+UetQjXfaVFyVnZxqjXJFyh
-	 /0QXOX2fjuMKqiHhBK3by4szSsGdSeEgiu9zSaqoYIVuM1ioagqf4loNmkLT/EaPIV4Qp
-	 yrFQsTnqx3hC4FOK/rVsGExnB5+WKuM8g8RvMzP+YtZUENEH4OoQ3JyTwJie8asTdfkwB
-	 kn6C9eEGMsoEKah4TWewjWIXIYe3rY+A+zJyfzQZ7PdH8GIxZJVdCNbTGN+ll4OQPY4eo
-	 liG48iVUQ08k/vke7UtIfnJ9dyZAO75/Sr3lfocA0BJkOX0D7Ob7nSbQbO0WEm/dpug==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798046528;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PC49YYwGa4VQtFQRWlpakDmu3XkmxiU124UoU6NPuxc=;
-	b=Ku8uMZK5qOzVgiyOu+l3SkETaJwPTQgITweTnEV3YiwQs+FrYVU/BsNOrsJq63UpfCHh
-	 fLZ8c5JnIPWKBGh1Yl8eovp1VjLbYeajT1rTn8LqqvBnmykxx6f6g0rKikimIEaNF4JCT
-	 eooeTgKVISZ871gwSKSIXNFM4OygWCvyqxFlZauLTGmR20M7WADLpvNE1gVEU9/96wvke
-	 ORDx5/3139emej9J4cWFAieE0N+m/548VoX2jr/lE58e3icTR13n6Dblu33bJa4q8FU2m
-	 FIrfzHJctkUxCCBESIsePs1zszrf2wwJiu32lwd6Spv1No6jZRdtpSgmjBu/Y5eL3Dg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798046548;
+	b=2nkQljCLs9k0uTcDs+9i/KIaRI2sj6AHgG3vbZ+SnlaB0JJdVO+g8gXej3lQZrUNbp5F
+	 n5bpwCSzK03847Y7rJJAdWkxPx4jH3PN9ucwdAlEuZ+flSx01uatd+sZfvOtJtB9kONwm
+	 3Gsn1WnAjCfei6kOn0Z6XnaXMrHHFZrPuVAXOwjPlaKD+rF9pf3DDx8P1KuYFK1aPhZAV
+	 BDBTmUGXxjI3g2sndN2Svuskv9W/SfNpqePMI3kwC4iDh44I8b5zfLcKIt8QouGHAnBnn
+	 PXQiw0RmA+SpQuMk9qxtxr7p5Xp5K2hseCRg9UMi9htWhsPUTc/WLXd/k8Ge4yLkj1g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046548;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=lJ9/+hlAN3Le6oMPCPOhMhYHZ7Fj2+WM3ZWBavVnAIA=;
+	b=GCmEQoPMtzt4PWfifp+HEr2l1k+uwCP5bvXXBtUk2B2Fod4i7d8EGFyMTKkRJxm0d6xT
+	 uB8wnTrK5gUnfe7Zj/ys9btCKBVdeazEUeXk+NmgfydP8d2j2JYwx2uMUCxrprEnUsTU1
+	 +UoGgleH8h+2Glk3R0BH83JnOUuzmx2IjUrjv1UKLnUSPi28Ms4FbGUO6k/Y6VLKUzcHJ
+	 3dpZ1SXp1PkMQiJE6FBlVhslRRKfgBND5I8hWC87tyjHhQ/ko2TsPmvGB3VVLO8XtnziO
+	 idRkXYD+NsK0t/axXTpRf5RLzouxBtpbgU1MG7sbtu1qdDufHwM/9VkkFRoKdAhZ4og==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TOcVUKkz;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B5u2DCHM;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BA1DB1F000D9;
-	Wed, 23 Dec 2026 17:22:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798046528;
-	bh=PC49YYwGa4VQtFQRWlpakDmu3XkmxiU124UoU6NPuxc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=gei/i1zZ+AVeKiEjwBexaKJUsAglPPk44FOhhWMIGyJK12SNVVaz9GJ2y7YSDtNRM
-	 gRUK9Ux5OjW+VsS0BYHexZQX1csLoeHe+C/pk4DuMyM2Wv/WcnU4RJxDObIqoS26Hx
-	 tZdpIjnQtWZY4kJztT253ISBf4m5x0z0Bm1NjX1rb+CLFu62XTUc2d5yI9F3A1Djwl
-	 oqgqf9oPGQeXI5Erhv+2og0XIyGJ1XRf+W2C8WJsJQg1Uweut+djjN79mfj/RtNX5W
-	 xHSWHTaXq/ANhFPqE+7M4q+tCDof1RCpcfP946SnuUYFksWxOj+jG52sC5nq7gluaQ
-	 cfrBi6rBK7jRQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 161D957091;
-	Wed, 23 Dec 2026 17:22:07 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Wed, 23 Dec 2026 11:22:07 -0600
-Subject: [PATCH mt76] wifi: mt76: mt7915: report lost frames of a station
- to mac80211
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D17F6606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:22:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D17F6606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TOcVUKkz;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B5u2DCHM
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNFpYaY4119648
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:22:27 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=lJ9/+hlAN3Le6oMPCPOhMhYH
+	Z7Fj2+WM3ZWBavVnAIA=; b=TOcVUKkzZw9/nrDj1Wq6BpNQ0IA4CDMVwDgGY8bt
+	xxe+Jja3q8xT8VHwWzLfErXPEqSxk6GV+GEhR1ckgPNKG1YpyPWQ9TJOxbYxiCfU
+	YQt1976DXBQ34s5oDbm6+RBJ7BWtk3aoiKZ1av+StPYhGA8EpeJTiHUYikOCKbD2
+	kzdhhyB7zG8KvHlqmZoIsUR3pBzsJkr/d6KTLuGOYL88Hj3DaVuJrl1qWBZ14VBq
+	nVTyDDS6h/YQTKNd6BkU9QayTiingnXK5xB0MRfhbKHV2/UsDrl8Os+Y+zK4YXRO
+	i2xE8sHHum01X0UZwAT3oScJ7g3EB01GH6Rk3vlvhwTaLw==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrb3yspdm-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:22:27 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94d50bd21f9so374836585a.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:22:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798046546; x=1798651346; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lJ9/+hlAN3Le6oMPCPOhMhYHZ7Fj2+WM3ZWBavVnAIA=;
+        b=B5u2DCHMoGB1rWQnS1JUTZPIQa5Ov10q3uEqeNNlTmS73hgX9ozXtGo8Qc5EY1W9rk
+         sS2xzGrousKm/PYf99aL3HAs8eKl8Bo2X1bw7PgxQp5z6xXcwAmWklZ1AzeQMUs2WflR
+         mxr+Ow5EGavTyHy3blIjIjjFEWHnQaxECdJhBO9gVFPw/vyKKonrOW3Wjr8UCUZ8DADT
+         qW6FaDlywkMCZHPBlqLLbkSW6rmm2ynuDvMnJtmnkt4COIc/fjIqMIJv0P2ozYst83GN
+         ga/Yz+LGinVThIaUI9EH0aEkAuseVKZ9voNaIQKEpsILnU7DBobru7unIdwZAjDEXwA8
+         kchw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798046546; x=1798651346;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lJ9/+hlAN3Le6oMPCPOhMhYHZ7Fj2+WM3ZWBavVnAIA=;
+        b=CH6rm4d+Q/W+6zEc7Yk2lPcQlaGIWc9QpsnT9ThxJV4nfOeZl2q03Gh5SHhWbRfxMz
+         GUUiid2Ndnm1USGeQ743AUzuRMSjC6OSFna8Wvj3jffElZnB7SDonEANxtghen8zGeTQ
+         NYaFiRQcL+idWtL3veD9ELKf3SHLdQcxVnMQI4PxGXmU2dgq8iJR6BUVf+/FRlilDIeu
+         1VECWqeb11WZnCAmMvDeJDt0hPsBLhXnVji+WfJ5fuxVg712TilvYoj34wwYuUm3HB6+
+         mrqgmBb+nObVYaPsdRxDz8TP4pcKKgmHzgRh5hUtFfwYFZ9bYRbdFhoukptded7XB/RM
+         XUAQ==
+X-Forwarded-Encrypted: i=1; AL+hErHi+TVRZy8iLGQRQjPlaq/Jbv2uiwGhjvms2jsSPOBeNYbDgvR/tzFRaboCYrNO0QAAHO3krehZ10L1ZmE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHfXy2bKEDn1wxrmyFjLwgBRGxXHqyiKkbTjFcwfJCT4kLlKjx7
+	kIbm0zlpPSeQbkyXkyoBmjmmRMxlnij0OQi95aHeFTzeABW1LhliawtRZPXKL83iGb/0jh9U0V6
+	+YraWqRfELfqzEDs3AlsxDlJ049tDaYwSwbV5Oo2A8Pejpgdi7s6N4xKv1iE6qNpvk9g=
+X-Gm-Gg: AZFdTZeZyuyN2txzQfnDpsjtJjcQKCgpSB0C7QBrd39fAm9mv4HgFDrM2fk/wducmVm
+	+850aiIYy7A2Pw1c5xi9AVteycuPJl7DUXAokO9o75rl6z2+O6cBDVjtRy6syzjAqndrTeq2kRF
+	fYcSI3cFs4JjRED0XCjJg0/oGBJlyqzp0KDubk7/v0fAtX40W2BAiyKuxeE8+nZbeMReDvYWYVU
+	8OSd+ath+0MtrXeGdc2sZ/VNSxuJ6VKVQjMx5S36Q1idUYxnBKxxX0NdH9NOxzq+/5zBGgBm6oR
+	pohvyGQbfzjkrkpZYr4XhodJwYa7elgMgLQcSYqpZpJGU7Bx9LpaOVU0K1uJDXo+ls03XctW3x+
+	8pK9SZQYRotxni2U7cHBhC/Xn4G2Q6WJFO/Hpw15+AyATRW9KwM0D+3SuIsj/KQuJGq+tmymGGD
+	U=
+X-Received: by 2002:a05:620a:2848:b0:94e:5f64:c994 with SMTP id af79cd13be357-9562c9bb853mr1077002285a.47.1798046545884;
+        Wed, 23 Dec 2026 09:22:25 -0800 (PST)
+X-Received: by 2002:a05:620a:2848:b0:94e:5f64:c994 with SMTP id af79cd13be357-9562c9bb853mr1076995285a.47.1798046545287;
+        Wed, 23 Dec 2026 09:22:25 -0800 (PST)
+Received: from localhost ([130.25.106.143])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13c5eb94asm7271440f8f.43.2026.12.23.09.22.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 09:22:24 -0800 (PST)
+Date: Wed, 23 Dec 2026 18:22:23 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Serge Semin <fancer.lancer@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
+        Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Richard Cochran <richardcochran@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
+        Jose Abreu <joabreu@synopsys.com>,
+        Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+        netdev@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
+        Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>,
+        linux-rockchip@lists.infradead.org,
+        bcm-kernel-feedback-list@broadcom.com
+Subject: Re: [PATCH RFC net-next v2 09/11] net: stmmac: qcom-ethqos: Support
+ external XPCS
+Message-ID: <aywDTwRkzwSJcCsS@lore-desk>
+References: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
+ <20261222-qcom_xpcs_nord_emac-v2-9-8c0578d96f8a@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,180 +147,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-b4-mt7915-report-lost-frames-v1-1-22fe48c6b5d9@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAD4DLGsC/yXMQQrCMBCF4auUWTtgRm2MVykukjrRiG3KTFqE0
- rsbdfk/eN8KypJY4dKsILwkTXmsYXYN9A8/3hnTrTbQnlpDdMBwxKFYZ04oPGUp+MpaMIofWNF
- bE8yZHEfroBKTcEzvH99BvbVw/a86hyf35SvDtn0AHsxPvIYAAAA=
-X-Change-ID: 20261223-b4-mt7915-report-lost-frames-a71b1829ef79
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>
-Cc: Shayne Chen <shayne.chen@mediatek.com>, 
- Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org, 
- linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798046526; l=5773;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=P29Hm1W3GUpW2HkY56O2//fi8DOjPryH4xljDTyTVfY=;
- b=3zCrqLGHhqfDnrbGEgp6+LUUPz9xtliHUoEEt9THwpBN9+FFtKimAiJUP6jo6xzOz8ZDiZ7gg
- Y5cQ2vSFNyxAZ0WzWuovODXSn9nG3Yacn3ONKJfemBsTpSLKrgB4CQ7
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="NieVKY1vO2kAtWpx"
+Content-Disposition: inline
+In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-9-8c0578d96f8a@oss.qualcomm.com>
+X-Proofpoint-GUID: pQDBeR1rDIO_1LfILxKdpvstSLVnt7Ir
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA2NyBTYWx0ZWRfX2yKbGqdcQ56B
+ TBkvvRdx7wcol+vkO3KwYQ6HtKaAz9/FHrHqfwyWmwVi5ESNarWQfM0KK0Ysd1odDD4wE+SwYQE
+ b3uzsyOqwMaZhEPGGTkg3Xpv3Xjwpg0qXnw/5eFX7in9eUW645Bfyu3jkPV1PD8ZFH/MUwiPDFI
+ xifBrLYQhzhVU2ML53X8eD7oCl6v+bEwveS2yxfQmOLXRPsIk0W0jXprqNJbGkDjhBq99DeH6az
+ pWS6OFOohMXEnpzqq8zYmOwQL29+7ZJUbplIko1k+2DXwgYKqVzA/55IPVCFIDNeUAxyqRMrwpB
+ I6BOt/DUAZNor/8O873S0P4eFakD/mj3xfTXo7C+ggAumzAZUf57nCMWgieY4ag2FLujnVWIe31
+ F8JlY2Cx09ruLYsGmamCCnndOnDip1smxST24dgrhb7dwhadL5hgJqKhAMM87R9bUZopX4JDn8V
+ 8I4umnReF6hVtDsSMNA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA2NyBTYWx0ZWRfXyT2yhAqQOkkD
+ jfws+lAbzonKzKBWkszFbwEP+VuuhEQe90+UBjGU8lx8zDDN7eX+EAMaleEy6JXZdp0RUO7yyoR
+ kozbtFkBw1sp8uLrzOiyQTTR/wWj8G8=
+X-Proofpoint-ORIG-GUID: pQDBeR1rDIO_1LfILxKdpvstSLVnt7Ir
+X-Authority-Analysis: v=2.4 cv=c78+0h9l c=1 sm=1 tr=0 ts=6b2c0353 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
+ a=jV6hWrzWnG3n0aLDe54A:9 a=CjuIK1q_8ugA:10 a=w9IuGzZL_JzChWB9GSEA:9
+ a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_05,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 bulkscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
+ adultscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230067
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+--NieVKY1vO2kAtWpx
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-A station that leaves without a deauthentication, as when it roams to an
-AP of another make or walks out of range, stays associated on mt7915
-until hostapd's inactivity timer ends, five minutes by default. All that
-time the AP sends to it at the lowest rates, each frame with all its
-retries.
+> Add support for an external XPCS, following the Intel stmmac glue
+> driver.
+>=20
+> Resolve pcs-handle in the PCS initialization callback and create the
+> XPCS with xpcs_create_fwnode(). Destroy it through the matching exit
+> callback and return the phylink PCS from select_pcs().
+>=20
+> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 
-mac80211 has a check for this: after 50 lost frames in a row, and a second
-without an ACK, it tells hostapd, which drops the station ("disconnected
-due to excessive missing ACKs"). On mt7915 it does not see the data
-frames. The driver gets the result of each MPDU in the TX free event, but
-only adds it to its own counters. mt7603 and mt7615 report it with
-ieee80211_tx_status_noskb().
+just a nit inline, fixing it
 
-Do the same from the TX free event: one status for each station in the
-event, with an ACK if any of its MPDUs was acknowledged. A failed
-aggregate then counts as one lost frame and not as many.
+Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
-mac80211 leaves sleeping stations out of the check, but it does not know
-which stations sleep on mt7915: the firmware buffers for them and tells
-only the driver. So do not report what a sleeping station did not
-acknowledge.
+Regards,
+Lorenzo
 
-With WED the driver does not see the result of the offloaded frames, so
-nothing changes there.
+> ---
+>  .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    | 45 ++++++++++++++++=
+++++++
+>  1 file changed, 45 insertions(+)
+>=20
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/dr=
+ivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> index d24509a4b4d7..a5f0be3dbfd1 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> @@ -5,9 +5,11 @@
+>  #include <linux/of.h>
+>  #include <linux/of_net.h>
+>  #include <linux/platform_device.h>
+> +#include <linux/pcs/pcs-xpcs.h>
+>  #include <linux/pm_domain.h>
+>  #include <linux/phy.h>
+>  #include <linux/phy/phy.h>
+> +#include <linux/property.h>
+> =20
+>  #include "stmmac.h"
+>  #include "stmmac_platform.h"
+> @@ -869,6 +871,43 @@ static int ethqos_scmi_setup(struct qcom_ethqos *eth=
+qos,
+>  	return 0;
+>  }
+> =20
+> +static int qcom_ethqos_pcs_init(struct stmmac_priv *priv)
+> +{
+> +	struct fwnode_handle *pcsnode;
+> +	struct dw_xpcs *xpcs;
+> +
+> +	pcsnode =3D fwnode_find_reference(dev_fwnode(priv->device),
+> +					"pcs-handle", 0);
+> +	if (IS_ERR(pcsnode))
+> +		return PTR_ERR(pcsnode);
 
-Tested on an OpenWrt One (MT7981, WED off) with Linux 6.18 and mt76
-2026-10-28 as in OpenWrt, with stations that roam to another AP without a
-deauthentication. They are now dropped 5 to 16 seconds after they came,
-on 2.4 GHz and on 5 GHz. Before, they stayed for five minutes. No station
-that was present was dropped. No station slept while it lost frames during
-the test, so the check for sleeping stations has not been exercised. On
-this tree the patch is compile-tested only.
+I do not think we need the check above, right?
 
-This patch and message were written with Claude, an AI coding assistant.
+> +
+> +	xpcs =3D xpcs_create_fwnode(pcsnode);
+> +	fwnode_handle_put(pcsnode);
+> +	if (IS_ERR(xpcs))
+> +		return PTR_ERR(xpcs);
+> +
+> +	priv->hw->xpcs =3D xpcs;
+> +	return 0;
+> +}
+> +
+> +static void qcom_ethqos_pcs_exit(struct stmmac_priv *priv)
+> +{
+> +	if (!priv->hw->xpcs)
+> +		return;
+> +
+> +	xpcs_destroy(priv->hw->xpcs);
+> +	priv->hw->xpcs =3D NULL;
+> +}
+> +
+> +static struct phylink_pcs *
+> +qcom_ethqos_select_pcs(struct stmmac_priv *priv, phy_interface_t interfa=
+ce)
+> +{
+> +	if (!priv->hw->xpcs)
+> +		return NULL;
+> +
+> +	return xpcs_to_phylink_pcs(priv->hw->xpcs);
+> +}
+> +
+>  static int qcom_ethqos_probe(struct platform_device *pdev)
+>  {
+>  	struct device_node *np =3D pdev->dev.of_node;
+> @@ -956,6 +995,12 @@ static int qcom_ethqos_probe(struct platform_device =
+*pdev)
+>  	for (i =3D 1; i < plat_dat->tx_queues_to_use; i++)
+>  		plat_dat->tx_queues_cfg[i].tbs_en =3D 1;
+> =20
+> +	if (fwnode_property_present(dev_fwnode(dev), "pcs-handle")) {
+> +		plat_dat->pcs_init =3D qcom_ethqos_pcs_init;
+> +		plat_dat->pcs_exit =3D qcom_ethqos_pcs_exit;
+> +		plat_dat->select_pcs =3D qcom_ethqos_select_pcs;
+> +	}
+> +
+>  	return devm_stmmac_pltfr_probe(pdev, plat_dat, &stmmac_res);
+>  }
+> =20
+>=20
+> --=20
+> 2.34.1
+>=20
 
-Fixes: e57b7901469f ("mt76: add mac80211 driver for MT7915 PCIe-based chipsets")
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
----
-mt7996 has the same gap: its TX free handler counts the failed MPDUs and
-does not report them, and the firmware's power-save state does not reach
-mac80211 (https://github.com/openwrt/mt76/issues/1196). I have no such
-hardware to test on, so this patch leaves it alone.
----
- drivers/net/wireless/mediatek/mt76/mt7915/mac.c | 47 ++++++++++++++++++++++---
- 1 file changed, 42 insertions(+), 5 deletions(-)
+--NieVKY1vO2kAtWpx
+Content-Type: application/pgp-signature; name=signature.asc
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/mac.c b/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
-index e9b1704d12897..89c02b0f977b9 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
-@@ -866,6 +866,30 @@ mt7915_mac_tx_free_done(struct mt7915_dev *dev,
- 	}
- }
- 
-+/* mac80211 tells hostapd to drop a station that has gone away once enough
-+ * frames in a row were lost. Feed it one status per station and event. It
-+ * does not know which stations sleep (the firmware buffers for them), so
-+ * leave out what a sleeping station did not acknowledge.
-+ */
-+static void
-+mt7915_mac_report_ack(struct mt7915_dev *dev, struct ieee80211_sta *sta,
-+		      struct mt76_wcid *wcid, bool acked)
-+{
-+	struct ieee80211_tx_info info = {};
-+
-+	if (!acked && test_bit(MT_WCID_FLAG_PS, &wcid->flags))
-+		return;
-+
-+	info.status.rates[0].idx = -1;
-+	if (acked)
-+		info.flags |= IEEE80211_TX_STAT_ACK;
-+
-+	spin_lock_bh(&dev->mt76.rx_lock);
-+	ieee80211_tx_status_noskb(mt76_phy_hw(&dev->mt76, wcid->phy_idx), sta,
-+				  &info);
-+	spin_unlock_bh(&dev->mt76.rx_lock);
-+}
-+
- static void
- mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
- {
-@@ -876,6 +900,7 @@ mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
- 	struct ieee80211_sta *sta = NULL;
- 	struct mt76_wcid *wcid = NULL;
- 	LIST_HEAD(free_list);
-+	bool acked = false, lost = false;
- 	void *end = data + len;
- 	bool v3, wake = false;
- 	u16 total, count = 0;
-@@ -903,6 +928,11 @@ mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
- 			struct mt7915_sta *msta;
- 			u16 idx;
- 
-+			if (sta && (acked || lost))
-+				mt7915_mac_report_ack(dev, sta, wcid, acked);
-+			acked = false;
-+			lost = false;
-+
- 			idx = FIELD_GET(MT_TX_FREE_WLAN_ID, info);
- 			wcid = mt76_wcid_ptr(dev, idx);
- 			sta = wcid_to_sta(wcid);
-@@ -915,18 +945,22 @@ mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
- 		}
- 
- 		if (!mtk_wed_device_active(&mdev->mmio.wed) && wcid) {
--			u32 tx_retries = 0, tx_failed = 0, count;
-+			u32 tx_retries = 0, tx_failed = 0, count, stat;
- 
- 			if (v3 && (info & MT_TX_FREE_MPDU_HEADER_V3)) {
- 				count = FIELD_GET(MT_TX_FREE_COUNT_V3, info);
-+				stat = FIELD_GET(MT_TX_FREE_STAT_V3, info);
- 				tx_retries = count ? count - 1 : 0;
--				tx_failed = tx_retries +
--					!!FIELD_GET(MT_TX_FREE_STAT_V3, info);
-+				tx_failed = tx_retries + !!stat;
-+				acked |= !stat;
-+				lost |= !!stat;
- 			} else if (!v3 && (info & MT_TX_FREE_MPDU_HEADER)) {
- 				count = FIELD_GET(MT_TX_FREE_COUNT, info);
-+				stat = FIELD_GET(MT_TX_FREE_STAT, info);
- 				tx_retries = count ? count - 1 : 0;
--				tx_failed = tx_retries +
--					!!FIELD_GET(MT_TX_FREE_STAT, info);
-+				tx_failed = tx_retries + !!stat;
-+				acked |= !stat;
-+				lost |= !!stat;
- 			}
- 			wcid->stats.tx_retries += tx_retries;
- 			wcid->stats.tx_failed += tx_failed;
-@@ -952,6 +986,9 @@ mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
- 		}
- 	}
- 
-+	if (sta && (acked || lost))
-+		mt7915_mac_report_ack(dev, sta, wcid, acked);
-+
- 	mt7915_mac_tx_free_done(dev, &free_list, wake);
- }
- 
+-----BEGIN PGP SIGNATURE-----
 
----
-base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
-change-id: 20261223-b4-mt7915-report-lost-frames-a71b1829ef79
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaywDTwAKCRA6cBh0uS2t
+rP77AP9m5gjsd9Z1z2W0WfmUDhPqXCq5+fuH+YoIHOhS91U0VgEA5wukiZzSiYxP
+9icBzmIAGwFz6ZVjD0oHhwL8bGcDuw4=
+=3//p
+-----END PGP SIGNATURE-----
 
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
-
-
+--NieVKY1vO2kAtWpx--
