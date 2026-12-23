@@ -1,73 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798046249;
-	b=Gep89EktEvOMR+TWL9H77FcfCMoTruXjHS5RlkhPUCAnon/+Q7AOhm/EmIFskCw27K2h
-	 TqBl1n8QnmFBYfz69sxXt8Sf240d/DMWH8T+PniwfxCz9Q4i0jyR+RorJpz6MTH0v6bxq
-	 eX1sFuG33tuRsjjIHt4uYsEflxLMGeUn+GnkbVsf2WeSdJEqOVusVDG31kRgl2mxO7hE6
-	 FfZ8+948GmlHLdHsGHoZtiMZmmBMOmb2ui/aaECqgORqVMF7yiRVo1N32qGy6M0aL3oJw
-	 +jv1ch1/6moyCpsQyeXz2kRE50IsYjfBAGMcXUP2X6Ly79tco/I7GncOFJZ57+LnNPQ==
+	t=1798046356;
+	b=g5y++pfmQjohV7/BCTAk80bZ+c0KY4TuZ5jW0LvLlrXlOnznZeBvdaGk/GQJqStO/94W
+	 0PscEzfGol6JgdDSwqXh52oKIaX9BvHr8eQOhxidu+Ek6B2Q8njH4Hk9PiZT4ocQw8zzJ
+	 qyQX0bTwzwhmlBDwJjZObq5C7cPZ1rInRhDqXfUuHiYo/25lAC7Epo0fpehYoar2vKC5A
+	 P0/xsgIl2fckK64jBtTQKj4ivxb4HqlZnYJ4CZRmQimT+ZYfaiCaVr5tOo6DCClNoX4lh
+	 uW4iS6InJPYhfInyykfOYwX+ZbMZbFbe2yGi+Hj0eubuOPDt82f6VYMVnR7kVakaD5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046249;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Proofpoint-Reinject:
-	 X-QCInternal:X-QCInternal:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=UUSdb7GhbdJGsEth6SJ34W7vHVCnsU2vlRUxl4txdnY=;
-	b=sxvSvgjlfC51u4IRl+GwSRI4VFzc/2Y5OsMNF69m45VAzwTJdlFEuPvwYtMc2YP+GPRp
-	 rY7cPS8sfBqJk41Ef18yXb7EoK5dx/+6kStETD+wBeMW7ffegq58aP3RP7LwH2TTkXo3u
-	 ys9Qw4lYOuI694kDDZYTWuedSm+XNTliIFNyXCV+VHCMt3J+jeY4TntDbmOmdrZYQ6ku9
-	 ummKkd22FPlnCO5wopG80r8Ea6VfZIXLVjA+C7V0FbVQ8Z4LWnwYRC9W2P6QcpowGFZ87
-	 RRXPXFHppV/tKWC6C4zOw+BV5JxPIP28rst6jetsNU6S0g+oyvm1jDaStFWAyIlymmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046356;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=rqDan0Zt4PDr2+xUN+rJT3EF/XgxvIZg8bM/UHr4RD0=;
+	b=b3sYg8Sa+/3Igx7SvS3oEi8kQoqFTzOcSTCa5g5KeNRK45dx9nu1+tSGwrKXWnIapd4T
+	 XWNXESTHFBLItJhTvY8+6B82cXZWfMSM9LorUsVvZ/+GMuOwYR5hCDmbwAZZu+Toh3Iv1
+	 UToOVSs06Mo4FYbWqdPD/aMthIS4jNBEbTckyk5DltUv4LC2bN1jEfjFHh9Okn2nRfmWl
+	 CTP8bJd62fcbG7owdWQcWxecsCeNThhlKqVYdeDaNSW7x84m10i/M55zSQhAAqf0Ao4r3
+	 AZhlGL293lLpXirGpF4CxBj8TBhC4hKeJBNnu565vOfuVJnuO4+fqQn4bhRXHIxe//w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bAjd9kRs;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cfARWesD;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F5B7606A336;
-	Wed, 23 Dec 2026 17:17:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F5B7606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F7E606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:19:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4F7E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bAjd9kRs
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNFpf472701367;
-	Wed, 23 Dec 2026 17:16:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	UUSdb7GhbdJGsEth6SJ34W7vHVCnsU2vlRUxl4txdnY=; b=bAjd9kRs5N/oMKf/
-	ZXPoXrSdS4j7kq9ncdf1ctX1HjstgRFl5enYN0+1qp9K5OQV5Mfli71gR2qXONEt
-	5oR1M04Sn4nmoyualUxXx+sAYQd/sdl8gmcHrhoQIEHwZ+Q/b1y9LtMhYHeSl5+E
-	nKzpdN5yJ4FYesERoYznTnw/uKCMwbEXcMw7M6FxsdwzJ0FlMmhzCkrGP+kj5MFz
-	wbe9+iQer9oT8EEaKUygqW3tWA3R3It5BQyUvepyUQ0O29KVmVwuovOOOaQtX/Ya
-	OIfZi8aHaqpjTKIL2IzKf5UTvbJIdAKmgCTflcjEvTEqumI6O0d1lJx/6WqC/P5Z
-	nt4zFQ==
-Received: from apblrppmta02.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrbax9jyc-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 23 Dec 2026 17:16:58 +0000 (GMT)
-Received: from pps.filterd (apblrppmta02.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNHGtY11055326;
-	Wed, 23 Dec 2026 17:16:55 GMT
-Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-mdsor-hyd.qualcomm.com [10.147.243.209])
-	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BNHGsql1055319
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 23 Dec 2026 17:16:55 +0000 (GMT)
-Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4770534)
-	id CD171695; Wed, 23 Dec 2026 22:46:54 +0530 (+0530)
-From: mohit.dsor@oss.qualcomm.com
-Date: Wed, 23 Dec 2026 22:46:48 +0530
-Subject: [PATCH v21 1/2] dt-bindings: bridge: Add Lontium LT9611C(EX/UXD)
- MIPI DSI to HDMI driver
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cfARWesD
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5ffcf1681so2805534c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:19:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798046355; x=1798651155; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rqDan0Zt4PDr2+xUN+rJT3EF/XgxvIZg8bM/UHr4RD0=;
+        b=cfARWesDEy0QjWPHnvZdcvuY4EqjeS+9b7mxuEt+7LbH9pTvKJse3bEGA+zNhG4tmE
+         p0KqS1+QErzj/jFpUCJNobIqURRMCkMuh5Ny5U66rLeX4IrRFzgrop9Swb4d41GeRALP
+         ec9/7LMpCkh0Ud8HmhrP58dJUR1Yms5IVzTqOhRFKlAKk4ppgC+cZ37O4TUtUkiGI7Tx
+         XPSisSQYJ1oaw3hgaEwKui94AfgQfrCUclm0lBlS3GMn40m+44hXVlT1TBKXCrjgSB5N
+         Du9U62haCjK8vqs9XTOkNPil2xjGdULaZYQbeAH5e6dV85jNgw+MmTseaDxieFJqnsYW
+         rIkw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798046355; x=1798651155;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rqDan0Zt4PDr2+xUN+rJT3EF/XgxvIZg8bM/UHr4RD0=;
+        b=l705JC/8kBzZJz+9HvIA3s+Qb7L89tvBPx5bRn28nWR6C7zF1gdOP4e50HZHYfx1yu
+         qaE2ZxePM3sSp0/xRjl9EhgvWzvlXMAnD8Xzk0l0VeXSlm0dg0cO7T3XZhPSwwuk4J6X
+         lWgiOTku8T/MMMBa0DNKygwSHqEmQFPclO88vq/YamUpC7mmA3F+AEihOGWWNb9jXr1J
+         I9FFQ37VAIRVXUbXDU2Lacmcts+A+KEqjUUEAWPWDfO47XDPwaYnyvxtvwLnMoy3LYpz
+         JYXEVyFOQJ5/dUZfrV0+EMJJ9hMDOf4pi/bN6n+3wD6u32Mkbr7wgdHk6gVoDDR9HqKV
+         3rcA==
+X-Forwarded-Encrypted: i=1; AL+hErFra6eHZ4BjRMRVeCmBvz6pID3zAQU5kvUm2GjFcON0emxKx2ISOPtYJjqxiDUhGCmyupNdw0Vhex0EFW0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXM4HBd9dQuxowxa4at5uFFczwg1l278RhnfpBH+H0juuDLGm1
+	7EtnAAggqni3E+S7emrk/e+0d6kv17HPOGkAPjlDNclXmU9/gDfc6e+t
+X-Gm-Gg: AZFdTZeePYY3YnCZa9yTO+I2c5D4W5CxeXdFzaxUvDN4coc3V85KjDPum2jeq9F/QrY
+	+OJPzQBqZOlNoa9XUGxCeg4aUf6oslsXWcDDOjz5/hkeL4ZaQuQuBUfeuuvJ2uObPyFqOfbOYYP
+	U3LCQfaFt4dsWVoEId3CwqAX/X3RhOG7QDQGL6OG8z89gRmDaojlW78LVmwj2p+jSxLAIk1sxAs
+	qzaFh7/hWkyMB4Gj2JWPVLRAkNHz/ouICgC9ncEcA37K7dpBQu4fV1KLFOG5wx0MHXqxQO10+ew
+	2aPeVSFn0rpN2soEVW+os6mOM3yCg6+hU9vei0yRAyk+NIjrYLZxqOYaZl+ZvuYo53hbzBxpn/w
+	maoDrqRmj26bWrreIi2aQupvoHFDBKAwsaC8fY7/r9nH8qfoWpdNiWvEUnrJu9MYgNsSmDA7Imm
+	sZT58CqMXC0lV10UaRULcEmq3o5QFcek5WWFuhqSjFSH1IPx7EaqsodDTHlbNXmKjMcaew4z/hK
+	LtbShX8gdSDOU1x7YOEvPlzg2D7b2hUwT05Ns5wRblfulIF/zPjrzRA3hhb6wqDuE9Rj2sXJ8KY
+	8B59K1SOcYqE/SzjH6bNG4skmqXUquHJSDmSL35BpcU5IpI6wTlSTMoS5FGPCAjM+54w4r3WZXJ
+	pXhEu6vqQKe0=
+X-Received: by 2002:a05:701a:6956:10b0:1c2:ea20:e51 with SMTP id a92af1059eb24-1c9b8376324mr5453233c88.8.1798046354561;
+        Wed, 23 Dec 2026 09:19:14 -0800 (PST)
+Received: from evo.www.tendawifi.com ([103.98.7.214])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm47565776c88.8.2026.12.23.09.19.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 09:19:14 -0800 (PST)
+From: Archit More <architmore303@gmail.com>
+To: Patrik Jakobsson <patrik.r.jakobsson@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Archit More <architmore303@gmail.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/gma500: convert to using is_hdmi and has_audio from display info
+Date: Wed, 23 Dec 2026 22:48:44 +0530
+Message-Id: <20261223171846.17323-1-architmore303@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,133 +102,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-lt9611c-v7-v21-1-b0af163803fd@oss.qualcomm.com>
-References: <20261223-lt9611c-v7-v21-0-b0af163803fd@oss.qualcomm.com>
-In-Reply-To: <20261223-lt9611c-v7-v21-0-b0af163803fd@oss.qualcomm.com>
-To: Andrzej Hajda <andrzej.hajda@intel.com>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Robert Foss <rfoss@kernel.org>,
-        Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-        Jonas Karlman <jonas@kwiboo.se>,
-        Jernej Skrabec <jernej.skrabec@gmail.com>,
-        Luca Ceresoli <luca.ceresoli@bootlin.com>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Vinod Koul <vkoul@kernel.org>
-Cc: Mohit Dsor <mohit.dsor@oss.qualcomm.com>, dri-devel@lists.freedesktop.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        venkata.valluru@oss.qualcomm.com,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Sunyun Yang <syyang@lontium.com>,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798046214; l=2049;
- i=mohit.dsor@oss.qualcomm.com; s=20260808; h=from:subject:message-id;
- bh=ut+CndQz/jrWa/IvwRM0rWOCvN47R5Wgsw+GSTdue28=;
- b=tLwve2XKkLRQioOZW0hXfeAQpcGdsd+rIhTaRvmonsnJYsIY8lbVv5fsNQjoccu4nWdaZlJGB
- +ke5+0wKtnpA/HkYOi5c23se6G7nehGKRwruBkbnVlxL8Od6c6+gmbB
-X-Developer-Key: i=mohit.dsor@oss.qualcomm.com; a=ed25519;
- pk=outHVBN53JhozDw1xkj3G1qrqqE5scMBP7M4WL3aHQQ=
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-GUID: x3eWx2hgTuCZw511bXT30yqka8kgEvEA
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA2NiBTYWx0ZWRfX/FC8bIRSwSif
- IV2F8NQaZfm3NQGyJCASlzWLRRS0HCISg8PvAQaMh2PMPRwyCyXlQ9j1AdEOD60viYsa5YzxO8X
- o/p54gtUDXHP+hoykyiyzsPimumB6Xg=
-X-Authority-Analysis: v=2.4 cv=Q+NHcI2a c=1 sm=1 tr=0 ts=6b2c020b cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=gEfo2CItAAAA:8
- a=Kz8-B0t5AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=SdC2vBNBQt3qShdCGKMA:9
- a=QEXdDO2ut3YA:10 a=sptkURWiP4Gy88Gu7hUp:22 a=RuZk68QooNbwfxovefhk:22
-X-Proofpoint-ORIG-GUID: x3eWx2hgTuCZw511bXT30yqka8kgEvEA
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA2NiBTYWx0ZWRfX3jH+vemw2Xhm
- JuRIeTtrDpbuWC7pbNO7lfTgQN+hDlP+SFE1tjS2QgbR1ZNaYS0VfkwUN3YEAnpfZMrkS6feXIQ
- pBKJVfndVGFTxi5eRBm0EjTIc6BU/NoP1YQfddWhmpQo53VTQWb87pmx+aJAwHW8fNzSxzNKQ+B
- wefHOE5QByA/TGZkbEqsikUIhsSrNQqRLc0S4XgcU7uboNoaFhLoEQwB8xTR6HW3Ltw7tEHt0F2
- x8lbKxd6bm/GlAm02sygORNLY/WwLCJ2BVIB7Vczg533jqO/v4wtTDUpYn7wmmWua0amC5DX5W/
- /rqMBsKf5kBhZTA6R47pER+b8npuLvBfPrkkh4Z1Zy9mlfRvaKo4ujsI9a5bjrr07wus6ZBuVZv
- mXv6b+5K7CPUcfaSNYAvky4OJAvWbR4+rwvJ8sB0mZvjeQNdk6QWaqbH7K99H9lc58YHP7K9n/f
- kDjIdTSmzfGJsnvEbSw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 lowpriorityscore=0 clxscore=1015 spamscore=0 adultscore=0
- priorityscore=1501 phishscore=0 bulkscore=0 impostorscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230066
+Content-Transfer-Encoding: 8bit
 
-From: Sunyun Yang <syyang@lontium.com>
+cdv_hdmi_detect() and psb_intel_sdvo_hdmi_sink_detect() both obtain the
+EDID through drm_get_edid(), which already calls
+drm_connector_update_edid_property() to update connector->display_info.
 
-LT9611C(EX/UXD) is an I2C-controlled chip that Receiver signal/dual port
-mipi dsi and output hdmi, differences in hardware features:
-- LT9611C: supports 1-port mipi dsi to hdmi 1.4
-- LT9611EX: supports 2-port mipi dsi to hdmi 1.4
-- LT9611UXD: supports 2-port mipi dsi to hdmi 1.4/2.0
+Use connector->display_info.is_hdmi and
+connector->display_info.has_audio directly instead of calling
+drm_detect_hdmi_monitor() and drm_detect_monitor_audio(), respectively.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Sunyun Yang <syyang@lontium.com>
-Signed-off-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
+Signed-off-by: Archit More <architmore303@gmail.com>
 ---
- .../bindings/display/bridge/lontium,lt9611.yaml        | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+Compile-tested only on x86_64 (W=1, CONFIG_DRM_GMA500=m); no hardware available.
+  
+Note: hdmi_priv->has_hdmi_sink in cdv_intel_hdmi.c appears unused in gma500;
+happy to drop it in v2 if you prefer.
 
-diff --git a/Documentation/devicetree/bindings/display/bridge/lontium,lt9611.yaml b/Documentation/devicetree/bindings/display/bridge/lontium,lt9611.yaml
-index 429a06057ae8..194aeaac601f 100644
---- a/Documentation/devicetree/bindings/display/bridge/lontium,lt9611.yaml
-+++ b/Documentation/devicetree/bindings/display/bridge/lontium,lt9611.yaml
-@@ -4,19 +4,23 @@
- $id: http://devicetree.org/schemas/display/bridge/lontium,lt9611.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
- 
--title: Lontium LT9611(UXC) 2 Port MIPI to HDMI Bridge
-+title: Lontium LT9611(UXC/C/EX/UXD) 2 Port MIPI DSI to HDMI Bridge
- 
- maintainers:
-   - Vinod Koul <vkoul@kernel.org>
- 
- description: |
--  The LT9611 and LT9611UXC are bridge devices which convert DSI to HDMI
-+  The LT9611, LT9611UXC, LT9611C, LT9611EX, and LT9611UXD
-+  are bridge devices which convert DSI to HDMI
- 
- properties:
-   compatible:
-     enum:
-       - lontium,lt9611
-+      - lontium,lt9611c
-+      - lontium,lt9611ex
-       - lontium,lt9611uxc
-+      - lontium,lt9611uxd
- 
-   reg:
-     maxItems: 1
-@@ -78,6 +82,16 @@ required:
- 
- allOf:
-   - $ref: /schemas/sound/dai-common.yaml#
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: lontium,lt9611c
-+    then:
-+      properties:
-+        ports:
-+          properties:
-+            port@1: false
- 
- unevaluatedProperties: false
- 
+ drivers/gpu/drm/gma500/cdv_intel_hdmi.c | 4 ++--
+ drivers/gpu/drm/gma500/psb_intel_sdvo.c | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
+diff --git a/drivers/gpu/drm/gma500/cdv_intel_hdmi.c b/drivers/gpu/drm/gma500/cdv_intel_hdmi.c
+index 757ff9408250..4ba511e4e35e 100644
+--- a/drivers/gpu/drm/gma500/cdv_intel_hdmi.c
++++ b/drivers/gpu/drm/gma500/cdv_intel_hdmi.c
+@@ -140,9 +140,9 @@ static enum drm_connector_status cdv_hdmi_detect(
+ 		if (edid->input & DRM_EDID_INPUT_DIGITAL) {
+ 			status = connector_status_connected;
+ 			hdmi_priv->has_hdmi_sink =
+-						drm_detect_hdmi_monitor(edid);
++						connector->display_info.is_hdmi;
+ 			hdmi_priv->has_hdmi_audio =
+-						drm_detect_monitor_audio(edid);
++						connector->display_info.has_audio;
+ 		}
+ 		kfree(edid);
+ 	}
+diff --git a/drivers/gpu/drm/gma500/psb_intel_sdvo.c b/drivers/gpu/drm/gma500/psb_intel_sdvo.c
+index 3ca11aad569d..1a6826b671ee 100644
+--- a/drivers/gpu/drm/gma500/psb_intel_sdvo.c
++++ b/drivers/gpu/drm/gma500/psb_intel_sdvo.c
+@@ -1289,8 +1289,8 @@ psb_intel_sdvo_hdmi_sink_detect(struct drm_connector *connector)
+ 		if (edid->input & DRM_EDID_INPUT_DIGITAL) {
+ 			status = connector_status_connected;
+ 			if (psb_intel_sdvo->is_hdmi) {
+-				psb_intel_sdvo->has_hdmi_monitor = drm_detect_hdmi_monitor(edid);
+-				psb_intel_sdvo->has_hdmi_audio = drm_detect_monitor_audio(edid);
++				psb_intel_sdvo->has_hdmi_monitor = connector->display_info.is_hdmi;
++				psb_intel_sdvo->has_hdmi_audio = connector->display_info.has_audio;
+ 			}
+ 		} else
+ 			status = connector_status_disconnected;
 -- 
 2.34.1
 
