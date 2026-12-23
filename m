@@ -1,47 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798008449;
-	b=BI0GaR74Oq3O2DBAc/na3jaMELOW5qVTAnThWBVgx0m0FXCtck5HxWHT/kK7jRhNU/hc
-	 teKwGj2Fesg+n9w0aS7uZBjc5XGhWaNLGl6PGMEC/peFHAOZdPV+mYKWPsnWybl7SOuDX
-	 Em6azpixEcE5riEIX8TkBTC7l4R8Ge35U6+Ekl+89eOf4R9KoJwfMdxpW9uBXNoEwlVkS
-	 4B9QJwjVFBcS8fYxc3MvWTMsiosZFY+juUsbMxAVypPngHSbRVS868lapoca27J6VpG3Q
-	 yc64XEBEOjQrKvRPeBRggenipN/CZIyGn/iweFH0U32b6IfH7HduoCMMLoCxIuuBWsA==
+	t=1798008592;
+	b=VLT19AB7G18iMcpcPiumxM8hywg+GUdnQIQc3TGo8RncihrZ9zkF7eKWU5deproNpvph
+	 dVH16Egg06ru4rF4PlVeHziZYfbXN4/VoBL2PmsqIiyxPAySJsQceieR+vCVVNvIBb88O
+	 pHoI7JVBOmm079AhQa9PQr2UU93z+vzUCpSoswnQ8QnkgSmbG7Gip1hNIrw5rsJtBx8qk
+	 uYwVdSQ4aaoIyRLi8zhAlPrVNFPg1O0kmUZ0GITYd3F8WpqQ1IeI6GT6fq7PR3a1N+yQl
+	 tJgQgEReMilop0mYaKMatBIjlos5kJZqIk1iPmH/RNxWLIDyLdhJBmlWujDtbVStJPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798008449;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=fjkHZS3QbxDGpqDL293KjZ2L6oAnDOohYvQG1ehy/pU=;
-	b=BFL0p/NcVMUBfw+sKmA4c/Bl5Ad0P8hGilBaakkny8KT5n0ohPiezJGfr6UC4pS/lNPg
-	 8eaN+vuM8kkGD7PskBkVjwvuIFfTjpBUYrKFOJdrHC5fjWCi4atMXbRAyzFSfEG5IJnVJ
-	 yumzBVz13q9INbWB5DE+D5Z3sP6eFPWzNr2SKNmvkyggOG1MmzOJAuwqwxrcg9TuMJKUX
-	 8n53Xj3oP3pWSUvk44zvEhRJthCxEWvapAP2CqQwTj99D2qQW3ieMgDdjfESkZSnNAR2T
-	 BmgEyle57xi3oHcgB2B/zBfi7qvTub3vTfiGk4AVZwdlJjqjbclf3bHPLBHMJ2wGwVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798008592;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=wJkrDQCJeRqy0637qMcYu4A7SkZ7OwFQpxPB/L/KBdA=;
+	b=jVH6WwpVBcjpg6h6bu4cqwuiMFFqJHmqem7Q6E2MFcQawPD0ew0tnLMdHkEp++6flXvp
+	 zkxDgKR4Aomm0MzXAp/jgVniuudEyVGrnwHe2YH0VIwXR56lT0xIkXssQT7y3cvK616nm
+	 S8FzZNZ+JckH6mbmMgm0dKHtIHx8JG503l76KHjkxIvhBr8UGWHlvVzAqdAfIkImXBbtx
+	 a3vNmHBBtDz75GmgTzqNnYHlB9gXMda3p+NYayY/g+amxINwpwZl3iMhvNq1HZGK7T27L
+	 +YqLhjR/3R6+B9aWAjnz4biegXmvFv+lbn+7VZfF4i79mxa1oXD1DRUjQ843cIDuoKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6z+Y4qS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=itlU52p2;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 815C9606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:47:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63027606A31A;
+	Wed, 23 Dec 2026 06:49:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63027606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6z+Y4qS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DFE51F000D9;
-	Wed, 23 Dec 2026 06:47:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798008449;
-	bh=fjkHZS3QbxDGpqDL293KjZ2L6oAnDOohYvQG1ehy/pU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=h6z+Y4qSgyajlNqxXBcDprKE0PFlx4Jr6czvnBK3CAG7jYJKb7rFidxksC+F9D+lh
-	 PofvtjtE9RHUJyu+GNMHhbVzyrFTu7rx0YbS4/C2isi7iUWriLkU+C7oUPiAVoGMxp
-	 4J0NRNf0k11SfYmk4XJwmyDN4LR6io6Fi6mbLQRGV8uFzAyOsgixnCIETtzdhT+z40
-	 Zun91fdIJSfNjJHBD+zXjm1AevIosTXIrRBDijeG+LtgkkRK2KcUiRpPAW28i8ahQA
-	 ENtusUSjJ29uSmZPmNeclumDSSx68C0jup1dhY3I5wYft80HP8D3UFsy3q/HN2RZDI
-	 u2SCiLpVAl3Cg==
-Message-ID: <7e140d61-0931-4332-bfd2-4e6aac83a12f@kernel.org>
-Date: Wed, 23 Dec 2026 07:47:21 +0100
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=itlU52p2
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN41Go02433450;
+	Wed, 23 Dec 2026 06:49:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=wJkrDQCJeRqy0637qMcYu4A7SkZ7Ow
+	FQpxPB/L/KBdA=; b=itlU52p2CbnFkevEDQOnTX8dPVywAE/KfvcB68JczzwBC1
+	WFwfEwe3hjRLLZyBo7Gx87gfH9e5BdXrktqMPyRacjy/Wbr3Xw0kOSdetl55Egbz
+	E0bPiHbeqzu6sVMkvp/WcYTGeBYkXdNeHNdf6kAsfyf/PL7uKEKBFxsAgiP/bUkm
+	pQfjDQH8+MgLrxecPCnWOyV0Z2BCCyYK5VxvF1UqnYTynPU+r+DXi5I5DHT9RBGl
+	og46GuA8po56JYNQwOs31XKpG83obNmG/5wvGhAoJ7wFo3cToPZwaYPnlP55PasJ
+	MnJhC5PqTvN50FRuHKn4wsI5cOD+zUiwN6/TcTwQ==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2uex4ha-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 06:49:15 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN44RgG1745331;
+	Wed, 23 Dec 2026 06:49:14 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jqw5g22s8-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 06:49:14 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BN6nChf37880218
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 23 Dec 2026 06:49:12 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8BF1120043;
+	Wed, 23 Dec 2026 06:49:12 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D22B920040;
+	Wed, 23 Dec 2026 06:49:08 +0000 (GMT)
+Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.124.211.112])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Wed, 23 Dec 2026 06:49:08 +0000 (GMT)
+Date: Wed, 23 Dec 2026 12:19:05 +0530
+From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+To: Zhang Yi <yi.zhang@huaweicloud.com>
+Cc: linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+        linux-kernel@vger.kernel.org, tytso@mit.edu, adilger.kernel@dilger.ca,
+        libaokun@linux.alibaba.com, jack@suse.cz, ritesh.list@gmail.com,
+        yi.zhang@huawei.com, yizhang089@gmail.com, chengzhihao1@huawei.com,
+        yangerkun@huawei.com, yukuai@fnnas.com
+Subject: Re: [PATCH] ext4: clear DISKSIZE_GROW_PENDING on memory failure
+ folio punch
+Message-ID: <aytu4b5y_Fj8YBxy@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+References: <20261208032531.923720-1-yi.zhang@huaweicloud.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,119 +94,153 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] powerpc/io: Use machine word accesses in the I/O
- block operations
-To: =?UTF-8?B?VHJ1bmcgTMOq?= <8@tle.id.au>, Arnd Bergmann <arnd@arndb.de>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
- Ritesh Harjani <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>,
- Segher Boessenkool <segher@kernel.crashing.org>,
- Julian Vetter <julian@outer-limits.org>,
- Madalin Bucur <madalin.bucur@nxp.com>,
- Sean Anderson <sean.anderson@linux.dev>,
- Andrew Donnellan <andrew+kernel@donnellan.id.au>
-References: <f32dbfd8-f1f2-4f79-96c8-c68cb56f3420@app.fastmail.com>
- <20261222221417.35206-1-8@tle.id.au>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <20261222221417.35206-1-8@tle.id.au>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208032531.923720-1-yi.zhang@huaweicloud.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAyMyBTYWx0ZWRfXzMVAKTh6V195
+ y1jknMJJyTai/P5uFIt1t93xQC7R2VHRn4MJ1oGTo0UEWgC+dbPVsiUGYKnJMAT7zr2sYh5gz5X
+ JxuY2GZoaULgisWSyeYPveWfD9+WOetZO2yCZ2C6V17BoqrZVo63vaf3UtklNg5vRAU6SSNEJME
+ vcikcO/m6kkRRsBQAk0KS5uhtQH7j9/ip19ZZQ6E27zGAYn5U2F3GtfyIXrSGy6sKvn1/G7M7VY
+ 32a/NlTw7WnPHD4c3qdRrBA7IgH5rkWFIgLnT7aM1kAaz7Ul/o6v1VsuoIGoOrPL2DoYrKs8jI5
+ /7xijG+giXQc4pnZVPa3JWmxbN8BQiNw8iUt+9Jfd9rQHuj9kDI0nvSbfVAgdX0As/j4E4kXd/n
+ FUD9UjoMSeJsP5oqcrEP93sApsbzQ5eo2kVW3rxLt0KnQR5XNSN3pfOhqxSXfmWSChhBL1nrXeN
+ uVHPudmodHryorRlWuQ==
+X-Proofpoint-ORIG-GUID: UGjPFjdhgxf_FVzGFk3wQO5cqgYvR3j6
+X-Authority-Analysis: v=2.4 cv=e6qT2qp/ c=1 sm=1 tr=0 ts=6b2b6eeb cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=1XWaLZrsAAAA:8 a=i0EeH86SAAAA:8 a=hSkVLCK3AAAA:8 a=VnNF1IyMAAAA:8
+ a=yVfymDkMxNsrHoeQBuYA:9 a=CjuIK1q_8ugA:10 a=cQPPKAXgyycSBL8etih5:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAyMyBTYWx0ZWRfX9EKSVA26QhoD
+ J6iGr0rra4CL4l/M64KgCKX9DmRXNcdcJ+aq2hZAgtWXcMQeUMmsDkjMSMGwEID88Z+M/yz7cNh
+ 6J2u7OPDhtJfiVSY5mEGwGFsGOz7E1c=
+X-Proofpoint-GUID: 5HEfq1cFXREh0zu4D_7W8MgoEaHVi0lz
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_02,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 malwarescore=0 clxscore=1011 priorityscore=1501 adultscore=0
+ suspectscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230023
 
-
-
-Le 22/12/2026 à 23:14, Trung Lê a écrit :
-> On Tue, Dec 22, 2026, Arnd Bergmann wrote:
->> On Tue, Dec 22, 2026, at 20:44, Christophe Leroy (CS GROUP) wrote:
->>> According to kernel documentation, memcpy_fromio() are guarantied to
->>> copy data in order, see
->>> https://www.kernel.org/doc/html/latest/driver-api/device-io.html
->>>
->>> So, unless we can make sure that this function is only used with guarded
->>> memory, the eieio is needed to ensure ordering, no ?
->>
->> - using ioremap() and memcpy_{from,to}io(), you get guarded (powerpc)
->>    or device (arm) memory and the accesses are strictly ordered
->>    internally and no write-combining or prefetching.
->> - using ioremap_wc(), you get a non-guarded (powerpc) or normal
->>    uncached (arm) mapping, and you get the write-combining you
->>    asked for.
+On Tue, Dec 08, 2026 at 11:25:31AM +0800, Zhang Yi wrote:
+> From: Zhang Yi <yi.zhang@huawei.com>
 > 
-> Thanks both. If I put the two together, what is left open is one
-> question about the architecture, which I cannot answer: on powerpc, are
-> accesses to a guarded mapping made in program order without an eieio
-> between them?
-
-MPC885 reference manual, §5.2.5.2.1
-eieio Behavior:
-
-   The purpose of eieio is to prevent loads and stores from executing 
-speculatively when appropriate. This might be desirable for a FIFO, 
-where performing a read or write changes the FIFO's data. This should 
-not be done unless it is certain that the instruction will be completed 
-and not cancelled.
-   The same function as eieio can be accomplished by defining a memory 
-space as having the guarded attribute in the MMU, in which case, the 
-eieio instruction is redundant.
-   However, eieio could be useful in the rare event that a region where 
-speculative accesses are not allowed lies in the middle of a non-guarded 
-page.
-
+> ext4_iomap_mark_disksize_pending() sets EXT4_STATE_DISKSIZE_GROW_PENDING
+> for the zeroed EOF block which straddles i_disksize. The state is
+> normally cleared when an ioend covering that block completes, or when
+> the block is discarded through ext4_iomap_discard_folio(), truncate or
+> unlink.
 > 
-> If they are, the eieio in _memcpy_fromio() is not needed for ioremap().
-
-So the above anwers your question, accesses to a guarded mapping don't 
-need eieio
-
-
-> For ioremap_wc() the order is not promised, and as I read the
-> description of eieio it would not give one there anyway, since it
-> orders loads and stores to storage that is caching inhibited and
-> guarded. Then patch 2 is right.
-
-Don't understand your reasoning. Above it is said:
-
-   eieio could be useful in the rare event that a region where 
-speculative accesses are not allowed lies in the middle of a non-guarded 
-page
-
+> A dirty folio containing the pending block can also be removed from the
+> page cache without writeback by the memory failure handling
+> (generic_error_remove_folio() -> truncate_inode_folio()), which does not
+> go through any of these paths. The bit then stays set forever, since no
+> ioend will ever cover the pending block and later writeback of data
+> beyond it waits for the bit indefinitely, hanging umount in
+> ext4_sync_fs().
 > 
-> If they are not, patch 2 is wrong, and _memcpy_toio() and _memset_io()
-> have the same problem today: they have no eieio between their stores,
-> only the mb() at each end.
-
-Which is correct I think, because you want ordered access only when 
-writing to a guarded mapping not when writing to a write-combine mapping.
-
-The question is, do we want ordered reads when reading a write-combine 
-mapping. If yes, then eieio is needed for reads.
-
-Best solution in that case would probably be to have two versions of 
-_memcpy_fromio(), one without the eieio for guarded mappings and one 
-with eieio for non-guarded mappings.
-
+> Implement ->error_remove_folio for the iomap address space operations
+> and clear the state when the removed folio covers the pending range.
+> Clear it before the folio is removed, while it is still attached to the
+> mapping and locked, so a concurrent
+> ext4_iomap_mark_disksize_pending() cannot re-arm the state for this
+> folio.
 > 
-> One data point, for what it is worth: the eieio after each read costs
-> the same on an ioremap() and an ioremap_wc() mapping of the same BAR.
-
-That makes sense.
-
+> Note that the trade-off is that once we clear the pending state,
+> i_disksize may move forward without the zeroed data being written back.
+> This could expose stale data on disk. However, this is consistent with
+> the old buffer_head data=ordered path. Since this is a hardware-level
+> error, only best-effort handling is attempted. If necessary, it can
+> later be handled the same way as DATA_ERR_ABORT, because the mapping
+> has already been marked with -EIO.
 > 
-> So that patch 1 does not wait for this, I will send it alone as v2. It
-> keeps every barrier the code has now, the eieio after each read
-> included, and only changes the access width. v2 also fixes a problem I
-> found in v1: a block that starts or ends half way through a 64-bit word
-> was accessed in single bytes there, where the current code uses a
-> 4-byte access. I will send patch 2 again, on its own, if the answer to
-> the question above is that the eieio can go.
+> Reported-by: syzbot+dff60cf055441c35f817@syzkaller.appspotmail.com
+> Closes: https://lore.kernel.org/linux-ext4/6b15c535.5bcce40b.3b9993.0091.GAE@google.com/
+> Fixes: 2309d96c93ce ("ext4: clear DISKSIZE_GROW_PENDING on truncate or error")
+> Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
+
+Interesting, I didn't know we had a path like this! Feel free to add:
+
+Reviewed-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+
+Regards,
+ojaswin
+
+> ---
+>  fs/ext4/inode.c | 37 ++++++++++++++++++++++++++++++++-----
+>  1 file changed, 32 insertions(+), 5 deletions(-)
 > 
-> Christophe, about twi/isync: understood, thanks. It is the sync in
-> front of the access that I meant.
-
-DEF_MMIO_IN_X() and DEF_MMIO_IN_D() have the same sync so I would keep 
-it until further analysis.
-
-Christophe
+> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+> index 07a62d8569d31..c477ffa6a16cb 100644
+> --- a/fs/ext4/inode.c
+> +++ b/fs/ext4/inode.c
+> @@ -4445,11 +4445,26 @@ static int ext4_iomap_map_writeback_range(struct iomap_writepage_ctx *wpc,
+>  	return 0;
+>  }
+>  
+> +/*
+> + * Clear the disksize-grow-pending state if the discarded part of @folio,
+> + * i.e. [@pos, folio_next_pos(folio)), covers the zeroed EOF block which
+> + * straddles i_disksize.  The pending block is going away without being
+> + * written back, so no ioend can cover it anymore.
+> + */
+> +static void ext4_iomap_clear_disksize_pending_folio(struct inode *inode,
+> +		struct folio *folio, loff_t pos)
+> +{
+> +	loff_t pstart, plen;
+> +
+> +	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
+> +	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
+> +		ext4_iomap_clear_disksize_pending(inode);
+> +}
+> +
+>  static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
+>  {
+>  	struct inode *inode = folio->mapping->host;
+>  	loff_t length = folio_pos(folio) + folio_size(folio) - pos;
+> -	loff_t pstart, plen;
+>  
+>  	ext4_iomap_punch_delalloc(inode, pos, length, NULL);
+>  
+> @@ -4457,9 +4472,21 @@ static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
+>  	 * Clear the disksize-grow-pending state if the zeroed EOF block
+>  	 * fails to write back and is discarded.
+>  	 */
+> -	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
+> -	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
+> -		ext4_iomap_clear_disksize_pending(inode);
+> +	ext4_iomap_clear_disksize_pending_folio(inode, folio, pos);
+> +}
+> +
+> +static int ext4_iomap_error_remove_folio(struct address_space *mapping,
+> +					 struct folio *folio)
+> +{
+> +	/*
+> +	 * The zeroed EOF block that straddles i_disksize can also be
+> +	 * removed from the page cache without writeback.  Clear the
+> +	 * pending i_disksize state here, in case no ioend covering the
+> +	 * pending range is ever submitted.
+> +	 */
+> +	ext4_iomap_clear_disksize_pending_folio(mapping->host, folio,
+> +						folio_pos(folio));
+> +	return generic_error_remove_folio(mapping, folio);
+>  }
+>  
+>  static ssize_t ext4_iomap_writeback_range(struct iomap_writepage_ctx *wpc,
+> @@ -4699,7 +4726,7 @@ static const struct address_space_operations ext4_iomap_aops = {
+>  	.release_folio		= iomap_release_folio,
+>  	.migrate_folio		= filemap_migrate_folio,
+>  	.is_partially_uptodate  = iomap_is_partially_uptodate,
+> -	.error_remove_folio	= generic_error_remove_folio,
+> +	.error_remove_folio	= ext4_iomap_error_remove_folio,
+>  	.swap_activate		= ext4_iomap_swap_activate,
+>  };
+>  
+> -- 
+> 2.52.0
+> 
