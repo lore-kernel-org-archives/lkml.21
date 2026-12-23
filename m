@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797992076;
-	b=Di1Urqw+64F1bO8H+UmkF9bN8kn+rpWhnSAEOqX7bvwU0W1tz03K3HCMQaDeIsCKCG/K
-	 aSbOz2lzy5A4PhrFRgZyMFd3raVxZ7bVOck6Gp5lhawc2NmVHJVS5bO31ctJ0t0q1PT6u
-	 YO4LxYLilDBJ3uSV+rbybOkXYV35xOhvsOzvBnJmZGofxbj5or8M5aHbQXeg2ikyX0h6V
-	 idYH8BU4LoqBqJ/1I6/QbsreVZn8hUiHdeBtc0qRhUP//Qudum2Aoput12qDv6umhDLIY
-	 Yhq3oi6Xmt9whebobs3tjxkT6xDBzR5d/hkHi9iivmxWNTp0d6sIULAb1ThfiQVSCOQ==
+	t=1797992074;
+	b=rno7euRyQKJom3YzFd4Mtu2s5ACwquoldWI2QPAqYMpMcLqoZ/lsQ7kovWXfu412iIf6
+	 XtTms2VVfMf3jnY4w76F3rgl4ru9dcAiCnL8O+i3qmJ+guvDkwXGTrA8FDNkWs8sDjvZm
+	 f+f9M1iIapG2DzLoDLMAq/7JqI8Eng04VhGomnUxue9dIji5SXJ01T/idi3Ccph8O5mPS
+	 Pp4VkDmj6Eqp7KOWYckewCQv71igj39ZfrkMFkil9ECrgwIUUP6/UYNQQ46eoa7OQBZty
+	 FmJb1Kn4DJJ6vPwkF66F2//RhY+CdPjGwRgN766Svb8TatKWhCtj1qBUt/8ko//4ktA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797992076;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=5L5ROIop3DGWr+yyqXxKqHLrZ5sQECqnifPHyIVk9Yk=;
-	b=PwYWjtSGsfhMnCKsWGz5bDBldcfR/vSGUZ9ElMFayFVZX/3hulSq3buIkkRZLgdJqUUB
-	 X6K39mVmr4IWMvu1e+Cm+pgYmkNcDhRrwAXAnB15xwFcn0Z4iIAJ7k+PQmRrHDjmwub79
-	 uWoPkY20VMYuCggqrjd/EGTTNfM1pBSMdGmbGcwBEE8bCesymGbWHb5P61i6FtWHqEe0a
-	 xQLR4Ue/93oy5Ep3MFMj5puLoihW6lRVii3ZHRMy71ivad5LH2gSeyiRIdY8ECvxvRWjT
-	 qv53GuGGAmRn3DQi12j0PgxzNgN8y2L51Qr7J9qhxm+ThyDv0G9xE4sPCBW3IqLxMZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797992074;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=kiVCo9rNFZyKls4/ffJmjJkwdcZ08IZqi7Qc+w+Y3EI=;
+	b=EK5YBGGTgHo3z7NdlrK5QIKomHTpAeNHR2um42JsCRiskMMU1tuL3aAmuqcsUESkUjYn
+	 b/eUC6ALBuF8tHqRCYGeP+7PXQbp+MfbQCfe3WzjxTcePdwwka0C6zrfAO9o2hyHMaUx0
+	 c3V6gW0lm5kULsuSSijz4zZbn7B4hvqdNvNsHgGAMLgB4FKTnKyQvINzkIZF16o43DFAF
+	 6AkSYZn6dYRtfptnhAvd6eLLCf1VW0wbC8bcr2EOSq/wUTVX9CNyHCFoRbgp1C8v82G1m
+	 Rllp0Z1CQQU/lfZ8ofaPqYkP1p0A3ddD333I0+nLox8viIPscGL5r3HOOU9mPu9yDwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=irnpE9Yz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=awZteNV5;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FBA606A69B
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:14:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB8B606A338;
+	Wed, 23 Dec 2026 02:14:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEB8B606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=irnpE9Yz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 425E71F000DB;
-	Wed, 23 Dec 2026 02:14:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797992076;
-	bh=5L5ROIop3DGWr+yyqXxKqHLrZ5sQECqnifPHyIVk9Yk=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=irnpE9YzZ0aBse70twZAdoqr7z0p7VXmHhHAOotqFlnXlsXqb1pXxrJldjk5OvTHR
-	 KhXrgY6n1XE9CUI9Em7hBpoGkVfgUQ8YZZUet0CD+kjtFnROrMd1zCMk5NZNKkMtRL
-	 WAzKmAkdkhY4gzCS1UhClErahGMr9M0ys8w5DVKcc/xifG73mCibH8ZUryhVFuqeEo
-	 upSR7+wf2pvoO2gIzoRA8/MifurclM5TssBUfomiRVeeg1kdAXeGzrm8r44bEeZVrs
-	 LkXlVo570qbkvdIru8EL8qllTnYeOL2CIKvFtdxt7gsbGWZ6hglgYzEPXFLuDMkJFj
-	 6S7c8PbwUaFJA==
-Date: Tue, 22 Dec 2026 18:14:34 -0800 (PST)
-From: Stefano Stabellini <sstabellini@kernel.org>
-To: Keqin Zhang <2024302183046@whu.edu.cn>
-cc: Juergen Gross <jgross@suse.com>, 
-    Stefano Stabellini <sstabellini@kernel.org>, 
-    Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, 
-    xen-devel@lists.xenproject.org, linux-kernel@vger.kernel.org
-Subject: Re: [BUG] xen/pvcalls: deadlock in backend_disconnect() holding
- socket_lock across destroy_workqueue()
-In-Reply-To: <179792717634.243262.9598188321358830915@whu.edu.cn>
-Message-ID: <2a985161-27c3-0a71-7baf-a304cfe6f596@kernel.org>
-References: <179792717634.243262.9598188321358830915@whu.edu.cn>
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=awZteNV5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797992072;
+	bh=bs2sN8HFD+c3yDVAk3sC7LP+FN4OVMuYU1E0lPkL1AQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=awZteNV5et/5A7bhZreggb0kuQuuWxZyaD5pTTS4cgJ1OHa7mZrOEapdVACMOtGjs
+	 wT/vfcMyDUzqq6xXn7hgofYd1Y47sCa5ukEV8RcKPyt535JQu3K8f3fVvVA8V9K7AM
+	 nv/lMBRzUd0TjuFWmRkEhB7glWcrGGJzWpxgajUuxZuNayREtMZNYBI+bteUi08uT3
+	 uee3yH9r8JSZxm5AfIoPnhjrcgf5kH4bc9qD1rPhyAOM+zFkrswFEFwKgq6FGQpqBq
+	 j0bd6BPCqKUsqH29qC6EzEsTJ9/75amTKHqbkXRXi3E10Fx64nNXiS/haI/ZJeJvyZ
+	 sPF41Pe79Mb+A==
+Received: from localhost (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 01BF517E3BF2;
+	Wed, 23 Dec 2026 03:14:31 +0100 (CET)
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Date: Wed, 23 Dec 2026 04:14:15 +0200
+Subject: [PATCH v5 2/5] drm/tests: hdmi: Verify SCDC resync on hotplug
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,113 +62,392 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261223-drm-conn-hdmi-cleanup-v5-2-542723c217b7@collabora.com>
+References: <20261223-drm-conn-hdmi-cleanup-v5-0-542723c217b7@collabora.com>
+In-Reply-To: <20261223-drm-conn-hdmi-cleanup-v5-0-542723c217b7@collabora.com>
+To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>
+Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-On Tue, 22 Dec 2026, Keqin Zhang wrote:
-> Hi,
-> 
-> During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
-> deadlock in the Xen pvcalls backend driver when backend_disconnect()
-> tears down passive socket mappings while holding fedata->socket_lock.
-> 
-> I am sending this as a bug report rather than a patch because simply
-> dropping fedata->socket_lock around teardown while fedata->irq is still
-> bound opens concurrent request-ring races, whereas moving
-> unbind_from_irqhandler() earlier conflicts with work items still calling
-> notify_remote_via_irq(fedata->irq).
-> 
-> 1. Deadlock between backend_disconnect() and __pvcalls_back_accept()
-> --------------------------------------------------------------------
-> In drivers/xen/pvcalls-back.c:1003, backend_disconnect() acquires
-> fedata->socket_lock via down(&fedata->socket_lock) at line 1014 and
-> iterates fedata->socketpass_mappings (lines 1020-1032), calling
-> pvcalls_back_release_passive() (line 1030) while still holding
-> fedata->socket_lock:
-> 
->   backend_disconnect() (drivers/xen/pvcalls-back.c:1014, holds fedata->socket_lock)
->   -> pvcalls_back_release_passive() (pvcalls-back.c:467)
->   -> destroy_workqueue(mappass->wq) (pvcalls-back.c:478)
-> 
-> Meanwhile, pvcalls_back_accept() (pvcalls-back.c:754) queues
-> mappass->register_work (__pvcalls_back_accept) onto mappass->wq.
-> __pvcalls_back_accept() (pvcalls-back.c:522) calls
-> pvcalls_new_active_socket() (line 567), which attempts to acquire
-> fedata->socket_lock:
-> 
->   __pvcalls_back_accept() (drivers/xen/pvcalls-back.c:567)
->   -> pvcalls_new_active_socket() (pvcalls-back.c:316)
->   -> down(&fedata->socket_lock) (pvcalls-back.c:372)
-> 
-> If __pvcalls_back_accept() is pending or running on mappass->wq when
-> backend_disconnect() calls pvcalls_back_release_passive(),
-> destroy_workqueue(mappass->wq) waits for __pvcalls_back_accept() while
-> __pvcalls_back_accept() blocks on fedata->socket_lock held by
-> backend_disconnect().
-> 
-> Note also that backend_disconnect() currently drains
-> fedata->socket_mappings (lines 1015-1018) before
-> fedata->socketpass_mappings (lines 1020-1032), so any active
-> sock_mapping created by __pvcalls_back_accept() during passive
-> teardown would be added to fedata->socket_mappings after active sockets
-> were already drained.
-> 
-> 2. Why a simple lock-drop in backend_disconnect() is unsafe
-> -----------------------------------------------------------
-> In backend_disconnect(), unbind_from_irqhandler(fedata->irq, dev) is
-> called at line 1035, after the socket teardown loops and up(&fedata->socket_lock)
-> at line 1033.
-> 
-> 1) Dropping fedata->socket_lock while fedata->irq is still active:
->    Releasing fedata->socket_lock around pvcalls_back_release_passive() /
->    pvcalls_back_release_active() allows the threaded IRQ handler
->    pvcalls_back_event() (pvcalls-back.c:896) -> pvcalls_back_work()
->    (pvcalls-back.c:868) to run concurrently and call pvcalls_back_bind()
->    (line 667), pvcalls_back_connect() -> pvcalls_new_active_socket()
->    (line 372), pvcalls_back_accept() (line 734), or pvcalls_back_poll()
->    (line 782).  New entries can be inserted into socketpass_mappings or
->    socket_mappings after backend_disconnect() finishes draining them and
->    before kfree(fedata) (line 1039), causing leaked sockets/workqueues
->    and use-after-free of fedata.
-> 
-> 2) Moving unbind_from_irqhandler(fedata->irq, dev) before teardown:
->    Simply unbinding fedata->irq before draining passive sockets is also
->    unsafe because __pvcalls_back_accept() (pvcalls-back.c:584-591) and
->    pvcalls_pass_sk_data_ready() (pvcalls-back.c:612-624) write to
->    fedata->ring and call notify_remote_via_irq(fedata->irq) before
->    mappass->sock is released and mappass->wq is destroyed.
-> 
-> 3. Possible fix directions
-> --------------------------
-> 1) Quiesce incoming frontend requests first (e.g. disable_irq(fedata->irq)
->    or mark fedata as disconnecting under socket_lock so pvcalls_back_event()
->    stops dispatching new commands), then tear down passive sockets
->    (releasing socket_lock around pvcalls_back_release_passive()) before
->    active sockets (releasing socket_lock around
->    pvcalls_back_release_active()), and finally call
->    unbind_from_irqhandler(fedata->irq, dev) before unmapping the ring and
->    freeing fedata.
-> 2) Ensure pvcalls_back_accept() / pvcalls_back_poll() / pvcalls_back_listen()
->    also do not race with sockpass_mapping lookup-then-unlock against
->    pvcalls_back_release() while the event IRQ is active.
-> 
-> I have not reproduced this on hardware; it was found by code inspection
-> against v7.4-rc4.  Maintainer guidance on the preferred teardown order
-> would be appreciated.
+When a sink gets reconnected while the display pipeline is active, its
+SCDC scrambling setup is lost and must be restored through a CRTC reset.
+This is handled by drm_connector_hdmi_sync_scdc(), which is invoked by
+the HDMI connector hotplug and .force_ctx() helpers.
 
-Thanks, the deadlock is real. I suggest to do things in this order in
-backend_disconnect():
+Count the encoder enables to detect CRTC resets, and add tests to make
+sure that:
 
-1. disable_irq(fedata->irq) to stop new requests. The irq stays bound,
-so notify_remote_via_irq() still works
+- the CRTC is reset only if the sink got (re)plugged, the active mode
+  needs scrambling and the sink reports scrambling as disabled
+- drm_atomic_helper_connector_hdmi_hotplug() leaves the pipeline alone
+  on disconnect, while on reconnect it restores the sink setup only if
+  the sink lost it while being unplugged
+- DDC errors are reported by drm_connector_hdmi_sync_scdc(), but not by
+  drm_atomic_helper_connector_hdmi_hotplug(), as .detect_ctx() may only
+  return a connector status or -EDEADLK
+- drm_atomic_helper_connector_hdmi_force_ctx() restores the sink setup
 
-2. Release passive sockets, dropping socket_lock around
-pvcalls_back_release_passive() like pvcalls_back_release() does
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+---
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 317 +++++++++++++++++++++
+ 1 file changed, 317 insertions(+)
 
-3. Release active sockets
+diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
+index 3d2b51ef4f10..b4e0060e9ca9 100644
+--- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
++++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
+@@ -42,6 +42,7 @@ struct drm_atomic_helper_connector_hdmi_priv {
+ 	size_t current_edid_len;
+ 
+ 	int hdmi_update_failures;
++	unsigned int encoder_enable_count;
+ 
+ 	u8 spd_infoframe[HDMI_INFOFRAME_SIZE(SPD)];
+ 	size_t spd_infoframe_len;
+@@ -370,6 +371,8 @@ static void test_encoder_atomic_enable(struct drm_encoder *encoder,
+ 		encoder_to_priv(encoder);
+ 	int ret;
+ 
++	priv->encoder_enable_count++;
++
+ 	ret = drm_atomic_helper_connector_hdmi_update_infoframes(&priv->connector, state);
+ 	if (ret)
+ 		priv->hdmi_update_failures++;
+@@ -4823,12 +4826,326 @@ static struct kunit_suite drm_atomic_helper_connector_hdmi_scrambling_test_suite
+ 	.test_cases	= drm_atomic_helper_connector_hdmi_scrambling_tests,
+ };
+ 
++static const struct drm_edid *test_read_edid(struct drm_connector *connector)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv =
++		connector_to_priv(connector);
++
++	return drm_edid_alloc(priv->current_edid, priv->current_edid_len);
++}
++
++static const struct drm_connector_hdmi_funcs scdc_read_edid_connector_hdmi_funcs = {
++	.vendor = "Vendor",
++	.product = "Product",
++	.supported_hdmi_ver = HDMI_VERSION_2_0,
++	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
++	.max_bpc = 8,
++	.read_edid = test_read_edid,
++	.scrambler_enable = count_scrambler_enable,
++	.scrambler_disable = count_scrambler_disable,
++	.avi = {
++		.clear_infoframe = accept_infoframe_clear_infoframe,
++		.write_infoframe = accept_infoframe_write_infoframe,
++	},
++	.hdmi = {
++		.clear_infoframe = accept_infoframe_clear_infoframe,
++		.write_infoframe = accept_infoframe_write_infoframe,
++	},
++};
++
++/*
++ * Sets up an HDMI 2.0 connector attached to a sink supporting scrambling and
++ * drives the given CEA mode on it, leaving the locks held in @ctx.
++ */
++static struct drm_atomic_helper_connector_hdmi_priv *
++sync_scdc_test_init(struct kunit *test,
++		    const struct drm_connector_hdmi_funcs *hdmi_funcs,
++		    u8 vic, bool xfer_err, struct drm_modeset_acquire_ctx *ctx)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_display_mode *mode;
++	int ret;
++
++	if (xfer_err)
++		priv = drm_kunit_helper_connector_hdmi_init_with_ddc_algo(test,
++					hdmi_funcs,
++					test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz,
++					&err_ddc_algo);
++	else
++		priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
++					hdmi_funcs,
++					test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
++
++	KUNIT_ASSERT_NOT_NULL(test, priv);
++
++	drm_encoder_helper_add(&priv->encoder, &test_encoder_helper_funcs);
++
++	mode = drm_kunit_display_mode_from_cea_vic(test, &priv->drm, vic);
++	KUNIT_ASSERT_NOT_NULL(test, mode);
++
++	drm_modeset_acquire_init(ctx, 0);
++
++retry_conn_enable:
++	ret = drm_kunit_helper_enable_crtc_connector(test, &priv->drm,
++						     priv->crtc,
++						     &priv->connector,
++						     mode, ctx);
++	if (ret == -EDEADLK) {
++		ret = drm_modeset_backoff(ctx);
++		if (!ret)
++			goto retry_conn_enable;
++	}
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_ASSERT_EQ(test, priv->encoder_enable_count, 1);
++
++	return priv;
++}
++
++struct drm_hdmi_sync_scdc_test {
++	const char *desc;
++	u8 vic;
++	bool plugged;
++	u8 tmds_config;
++	bool xfer_err;
++	int expected_ret;
++	bool expected_reset;
++};
++
++static const struct drm_hdmi_sync_scdc_test drm_hdmi_sync_scdc_params[] = {
++	{
++		.desc = "scrambling lost",
++		.vic = 97,
++		.plugged = true,
++		.expected_reset = true,
++	},
++	{
++		.desc = "scrambling active",
++		.vic = 97,
++		.plugged = true,
++		.tmds_config = SCDC_TMDS_CONFIG_SCRAMBLED,
++	},
++	{
++		.desc = "scrambling not needed",
++		.vic = 16,
++		.plugged = true,
++	},
++	{
++		.desc = "unplugged",
++		.vic = 97,
++		.plugged = false,
++	},
++	{
++		.desc = "ddc error",
++		.vic = 97,
++		.plugged = true,
++		.xfer_err = true,
++		.expected_ret = -EIO,
++	},
++};
++
++static void drm_hdmi_sync_scdc_desc(const struct drm_hdmi_sync_scdc_test *t,
++				    char *desc)
++{
++	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
++}
++
++KUNIT_ARRAY_PARAM(drm_hdmi_sync_scdc, drm_hdmi_sync_scdc_params,
++		  drm_hdmi_sync_scdc_desc);
++
++/*
++ * Test that drm_connector_hdmi_sync_scdc() resets the CRTC to restore the sink
++ * scrambling setup only when the sink got (re)plugged, the active mode needs
++ * scrambling and the sink reports it as disabled.
++ */
++static void drm_test_hdmi_sync_scdc(struct kunit *test)
++{
++	const struct drm_hdmi_sync_scdc_test *params = test->param_value;
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_modeset_acquire_ctx ctx;
++	unsigned int xfer_count;
++	int ret;
++
++	priv = sync_scdc_test_init(test, &scrambler_connector_hdmi_funcs,
++				   params->vic, params->xfer_err, &ctx);
++
++	KUNIT_ASSERT_EQ(test, priv->connector.state->hdmi.scrambler_needed,
++			params->vic == 97);
++
++	priv->scdc_regs[SCDC_TMDS_CONFIG] = params->tmds_config;
++	xfer_count = priv->scdc_xfer_count;
++
++retry:
++	ret = drm_connector_hdmi_sync_scdc(&priv->connector, params->plugged, &ctx);
++	if (ret == -EDEADLK) {
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry;
++	}
++	KUNIT_EXPECT_EQ(test, ret, params->expected_ret);
++
++	KUNIT_EXPECT_EQ(test, priv->encoder_enable_count,
++			params->expected_reset ? 2 : 1);
++
++	if (!params->plugged || params->vic != 97)
++		KUNIT_EXPECT_EQ(test, priv->scdc_xfer_count, xfer_count);
++
++	drm_modeset_drop_locks(&ctx);
++	drm_modeset_acquire_fini(&ctx);
++}
++
++struct drm_hdmi_sync_scdc_hotplug_test {
++	const char *desc;
++	bool sink_reset;
++};
++
++static const struct drm_hdmi_sync_scdc_hotplug_test
++drm_hdmi_sync_scdc_hotplug_params[] = {
++	{ .desc = "sink setup lost", .sink_reset = true, },
++	{ .desc = "sink setup kept", .sink_reset = false, },
++};
++
++static void
++drm_hdmi_sync_scdc_hotplug_desc(const struct drm_hdmi_sync_scdc_hotplug_test *t,
++				char *desc)
++{
++	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
++}
++
++KUNIT_ARRAY_PARAM(drm_hdmi_sync_scdc_hotplug,
++		  drm_hdmi_sync_scdc_hotplug_params,
++		  drm_hdmi_sync_scdc_hotplug_desc);
++
++/*
++ * Test that drm_atomic_helper_connector_hdmi_hotplug() leaves the pipeline
++ * alone on disconnect, while on reconnect it restores the sink scrambling
++ * setup only if the sink lost it while being unplugged.
++ */
++static void drm_test_hdmi_sync_scdc_hotplug(struct kunit *test)
++{
++	const struct drm_hdmi_sync_scdc_hotplug_test *params = test->param_value;
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_modeset_acquire_ctx ctx;
++	struct drm_connector *conn;
++	int ret;
++
++	priv = sync_scdc_test_init(test, &scdc_read_edid_connector_hdmi_funcs,
++				   97, false, &ctx);
++	KUNIT_ASSERT_TRUE(test, priv->connector.state->hdmi.scrambler_needed);
++
++	priv->scdc_regs[SCDC_TMDS_CONFIG] = SCDC_TMDS_CONFIG_SCRAMBLED;
++	conn = &priv->connector;
++
++retry_disconnect:
++	ret = drm_atomic_helper_connector_hdmi_hotplug(conn, &ctx,
++						       connector_status_disconnected);
++	if (ret == -EDEADLK) {
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry_disconnect;
++	}
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, priv->encoder_enable_count, 1);
++	KUNIT_EXPECT_FALSE(test, conn->display_info.is_hdmi);
++
++	/* Simulate the sink losing its SCDC setup while being unplugged */
++	if (params->sink_reset)
++		priv->scdc_regs[SCDC_TMDS_CONFIG] = 0;
++
++retry_connect:
++	ret = drm_atomic_helper_connector_hdmi_hotplug(conn, &ctx,
++						       connector_status_connected);
++	if (ret == -EDEADLK) {
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry_connect;
++	}
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.supported);
++	KUNIT_EXPECT_EQ(test, priv->encoder_enable_count,
++			params->sink_reset ? 2 : 1);
++
++	drm_modeset_drop_locks(&ctx);
++	drm_modeset_acquire_fini(&ctx);
++}
++
++/*
++ * Test that drm_atomic_helper_connector_hdmi_hotplug() doesn't report SCDC
++ * errors, as .detect_ctx() may only return a connector status or -EDEADLK.
++ */
++static void drm_test_hdmi_sync_scdc_hotplug_ddc_error(struct kunit *test)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_modeset_acquire_ctx ctx;
++	int ret;
++
++	priv = sync_scdc_test_init(test, &scdc_read_edid_connector_hdmi_funcs,
++				   97, true, &ctx);
++
++retry:
++	ret = drm_atomic_helper_connector_hdmi_hotplug(&priv->connector, &ctx,
++						       connector_status_connected);
++	if (ret == -EDEADLK) {
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry;
++	}
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, priv->encoder_enable_count, 1);
++
++	drm_modeset_drop_locks(&ctx);
++	drm_modeset_acquire_fini(&ctx);
++}
++
++/*
++ * Test that drm_atomic_helper_connector_hdmi_force_ctx() restores the sink
++ * scrambling setup of a connector forced on.
++ */
++static void drm_test_hdmi_sync_scdc_force_ctx(struct kunit *test)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_modeset_acquire_ctx ctx;
++	int ret;
++
++	priv = sync_scdc_test_init(test, &scdc_read_edid_connector_hdmi_funcs,
++				   97, false, &ctx);
++
++	KUNIT_ASSERT_EQ(test, priv->connector.status, connector_status_connected);
++
++retry:
++	ret = drm_atomic_helper_connector_hdmi_force_ctx(&priv->connector, &ctx);
++	if (ret == -EDEADLK) {
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry;
++	}
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, priv->encoder_enable_count, 2);
++
++	drm_modeset_drop_locks(&ctx);
++	drm_modeset_acquire_fini(&ctx);
++}
++
++static struct kunit_case drm_atomic_helper_connector_hdmi_sync_scdc_tests[] = {
++	KUNIT_CASE_PARAM(drm_test_hdmi_sync_scdc, drm_hdmi_sync_scdc_gen_params),
++	KUNIT_CASE_PARAM(drm_test_hdmi_sync_scdc_hotplug,
++			 drm_hdmi_sync_scdc_hotplug_gen_params),
++	KUNIT_CASE(drm_test_hdmi_sync_scdc_hotplug_ddc_error),
++	KUNIT_CASE(drm_test_hdmi_sync_scdc_force_ctx),
++	{ }
++};
++
++static struct kunit_suite drm_atomic_helper_connector_hdmi_sync_scdc_test_suite = {
++	.name		= "drm_atomic_helper_connector_hdmi_sync_scdc",
++	.test_cases	= drm_atomic_helper_connector_hdmi_sync_scdc_tests,
++};
++
+ kunit_test_suites(
+ 	&drm_atomic_helper_connector_hdmi_check_test_suite,
+ 	&drm_atomic_helper_connector_hdmi_reset_test_suite,
+ 	&drm_atomic_helper_connector_hdmi_mode_valid_test_suite,
+ 	&drm_atomic_helper_connector_hdmi_infoframes_test_suite,
+ 	&drm_atomic_helper_connector_hdmi_scrambling_test_suite,
++	&drm_atomic_helper_connector_hdmi_sync_scdc_test_suite,
+ );
+ 
+ MODULE_AUTHOR("Maxime Ripard <mripard@kernel.org>");
 
-4. unbind_from_irqhandler(), unmap, free.
+-- 
+2.56.0
 
-Would you send a patch?
-
-All ring requests are handled one at a time in pvcalls_back_event(), so
-I don't see the other races you mention.
