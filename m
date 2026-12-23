@@ -1,58 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042187;
-	b=DIfh2ev6P3VjFh4N7Mjn9fbtFI782qehRWlrp6Ndax3gj/IBqhrcfs6JE4I5VSr3+MPv
-	 TtLXXpx1fI48EkIAkX8oV5HSjwqrkVmpOTSymrafBFSQkme5bF7jyuDJsP6jNUDfQiV5G
-	 NUyvJMC789b9F9cepHPi46gufal1IHlM/LTObDjLbZ+yM8Q8yuTCh87UjRGG/aoGelQCb
-	 cLZguBjzGBLhcG5JywOI9PX6yr2mztAOYZSmD8yU45RRybd1veEWeK/mcUElrcniKYmin
-	 pKUjqZ4bz/oCtAjCSkAqDz4VYe/x/eszCvWT4XMowIZFKs0/GnzGHGvyy8YKw4D9eaw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042187;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=H8IUU2McVm8EMbPdibfHTjcW17IC++3jWcqq9xWabNo=;
-	b=mkGSuk0oplUBLcGPaC88IMDTsNB/tyTS7TFdI1BmT7crLcfftaJNIV3Nyb6OW8ZmXG4g
-	 B9kNKudbM9SNlmlguFqjQIVmHfVbp5Ih1z9NqKzmppYQqbH5+P77oFNz5hKGyfNtm8PbK
-	 z6gAJhhhoccrsG7QfAe3fBfrATsVefiMYrSNOLGdgQjbZNyI/ozdMAte0PgEKxUw1rPxm
-	 RQwPRNtIatox8xctTo6tOWDWurgc02UQyqGoqgYPteAtkQOIXdxHvyoDG/R/4rFzUSTvQ
-	 DnG+B++tkrrjTxxsLnRvcQjXHLcE7/Lr9hAWLEQPyE6Wn+sDwljR3F3lTOlIBTI1YRw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jwqn08tp;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798042270;
+	b=eM0xWSup5B0pDyqA3rzU3SEhOdYtnhbO3v7KJEcXyP9pLR5fhYznBJTjsckcSHIaKIXN
+	 SrvQ7D1EC+k0ZfTLyjshaL9d9VQVfTgXvlEII/oKaFbj5uO4tJ2RIjFM8eU3T8LH2GbbQ
+	 ohzL5/5w8dnb7VDvz112xU8tiu+rXzVHCxHxrdQ7NyzZxCse1RV8wNX/Kq9MnZqqQICEx
+	 ZCAQbYsbRi8es04hZk4scDpGjrTohCnZ7c2S71e7M1BgnacyT5ftsFx9g0EOxfNACrozd
+	 PySbizuEznfKnPWjEIhkHsV2x8ktRCc/QEi+c1mbrDG5xFrilj6wLSkPgwG2XAWxPnQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042270;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hw1esCZUWJXzjka9CaM0Z4Q5Omm2qv2sdK+I5/29NIU=;
+	b=dl3LM1o55RQQgSHwnerebXWHcNbo69tyelQxam8ufX/tFQsRUwTuDg6WLvYcdmOhN1gU
+	 M6E01FYpaOHzZuomA5sOxqdXDa2imEEZDsXf10hUIsV9IIEV8+MJAr7woIGKs8cXss6ZY
+	 q62Vk+YGo/uUlBEzYFaT9t7pNzIx1ySX2++4FqVBWjkXncaXl9xLxqSY2uVk8qU1acMzz
+	 dF0cDzdrj80Fjs2E+rr182fD6NRICfAmZVy4a1XJBCIdn4UI9HfWnjS6JZzlHdnIA3NYh
+	 XHbLYvuTaADFujT/TrbX1LK4TnKn4yTzGGgz+zMKWU5wMhyJ+WeZNxRlCTi1+ztbTsg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HQSVT/Si";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E8CF9606A31A;
-	Wed, 23 Dec 2026 16:09:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8962606A31F;
+	Wed, 23 Dec 2026 16:11:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jwqn08tp
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 37B7E1F000D9;
-	Wed, 23 Dec 2026 16:09:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HQSVT/Si
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798042270;
+	b=GJlsjQ9HU65wSvn9k96AkdxywOEJeH0jjlccvyfDCC12+9tal3vT04p3be9LPyMKpTI/
+	 P8w6Hn8veZ/8xVewUzKUxjK3wdryurpi3JYd0UFPL8FXked3pVDJNbCn2oOMF89w7qZMe
+	 xjpiffsou1868cjO+sIwmnIke3htvnWJFwQ2QEIyj4rGE/fJuZa87/ffSt/tx5EbQk8sw
+	 IchbuI8EAyireXFaqZsoNxPsELCifhXnOpvP/89YdOuxjCJXXDlNuzC+4VPYnwBHKJE+K
+	 XWsuqeiGoy3TLCyUt5yoe2VeNPVVyKWMcs3e0lIQVveDNlTgr6E2gnyH7Iey5s1HKsQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798042270;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hw1esCZUWJXzjka9CaM0Z4Q5Omm2qv2sdK+I5/29NIU=;
+	b=wHo8T6/R0ZxAmWxl4vNRDYhpkqTi+KcswRaMu2vAaa7XC22qCi7h2yR0wWmMnhKbxfEX
+	 nf9L4zu9Zo3goDS+46yQRdQjpXVWJHF4VA5zNZcfurL065C9THzCBZQm/l3kxPaoqwkp6
+	 l8gANdXqdlMtXsnjjEN95BG394bQfXMGVaSP3g/9sBsaV7yGMsD6PSiCVir7XEGMy3UyC
+	 z4/DShOPp0z8M2kM5PrqP+a4eOiwsvpsNkQnibm7/YBt56EiI4g0URPOAITriR1WIYciE
+	 IoUOMeruH14vnAfk1Jr1NgspkhW712bXYdyObZJp9zhwmCpwMRroSDECJuKyKAYdWXQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D8D6A1F000DB;
+	Wed, 23 Dec 2026 16:11:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798042186;
-	bh=H8IUU2McVm8EMbPdibfHTjcW17IC++3jWcqq9xWabNo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Jwqn08tp4H5erR6Qjww7KJ5h1+x7mdy4Du2fSNDzk10BludHLzRmUUtygrCbeygxp
-	 E7KpueEEz4EPJn8ml+uloCltE9TSVL3By6nYq6d1Wjo5nglRkqTSpNKQtyC5W7MOWb
-	 9Gnx+R5Kt2crBMZ27iJLq+W4fWBR0lHPqVgtZqVFqc8rEZNta9WhaFiP4qvabhVLqj
-	 O62lEmFDvJ5CRGnktCvatY5AzcK+iaV/CC/44AKI6M2FvtB1OzQ1FP/ZVOt8w4wWh9
-	 nR80P2Enkvb0ULlfJIWttrc3r1IltLmcS5rZSNv6l1w4I9Oa+7nixIPohm8ZhxjeFQ
-	 85RdC94dlxlgQ==
-Date: Wed, 23 Dec 2026 18:09:43 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Li Zao <l1za0.sec@gmail.com>
-Cc: peterhuewe@gmx.de, jgg@ziepe.ca, ae878000@gmail.com, mhun512@gmail.com,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Subject: Re: [PATCH] tpm: nuvoton: balance IRQ disable after a raced interrupt
-Message-ID: <ayvyR6vufmwkMiyb@kernel.org>
-References: <20261219081937.720847-1-l1za0.sec@gmail.com>
- <ayr5VmdfX23zpobN@kernel.org>
- <CAAwbnpfy7H6x0ZSpE6bGr3-fD6KWk+Z5BxiwYSLu4ZmHqzR73A@mail.gmail.com>
- <ayvxZYWqiM_gV4GK@kernel.org>
- <ayvxpTCxC6f7Onhx@kernel.org>
+	s=k20260515; t=1798042270;
+	bh=hw1esCZUWJXzjka9CaM0Z4Q5Omm2qv2sdK+I5/29NIU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=HQSVT/SimUt+S8pOOynKQwWW4sO22JaWPRuu0CZbwBqPmNq7P7NeXZo+ez8iqEK6E
+	 6M5XIDfLlQK0xBvzMkImU2RRrBKGY86eBHUWkd6Cqe4wM3mBvQTOCNe12wC/cH8bgy
+	 Kk0FEibxBn1Pbvr2neJWStxEVcAJW3I2YEmSC6r8n8qA18ns6q1YOzG08C3c1Z1wyJ
+	 jZJ5PbPkX7k0zlZCJonz11jWRG4i+jQndnpVhpiG60sihMk4Xiuv6O8d2NjkBs1kEl
+	 fW1OD+paiARjLHeZ7tXO31to2xeu2cU+0uQVFF3wWVFYj/3GYBK9QrMSC7VWSLdPPR
+	 lzosqpakQMSaw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6019F5705C;
+	Wed, 23 Dec 2026 16:11:09 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Date: Wed, 23 Dec 2026 10:11:09 -0600
+Subject: [PATCH ath-next 1/2] wifi: ath12k: report unacknowledged MPDUs as
+ TX retries
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,84 +83,192 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayvxpTCxC6f7Onhx@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-b4-ath12k-tx-retry-failed-counters-v1-1-62da6b1a6dfe@gmail.com>
+References: <20261223-b4-ath12k-tx-retry-failed-counters-v1-0-62da6b1a6dfe@gmail.com>
+In-Reply-To: <20261223-b4-ath12k-tx-retry-failed-counters-v1-0-62da6b1a6dfe@gmail.com>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Sarika Sharma <sarika.sharma@oss.qualcomm.com>, 
+ Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+ Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
+ Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
+ linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, 
+ Christopher Griffin <christophergriffin05@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798042268; l=6723;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=t1mWjAPYxfk7Zyafuwon5KucYpB3cJCqt1ZpaOOH7Kg=;
+ b=wcldecLqwWONe2uoVD6ttssKfUkEZAlkP7wRTrmD3myEb4F3bGCYu8sPNHDGO6uDlZnCSTw/l
+ cYbGKpyuz/vB7UYXNT5yD+Lvano6LFn2tAJGvscYtI2+SOoEx2qHGht
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+Reply-To: christophergriffin05@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 23, 2026 at 06:07:05PM +0200, Jarkko Sakkinen wrote:
-> On Wed, Dec 23, 2026 at 06:06:01PM +0200, Jarkko Sakkinen wrote:
-> > On Wed, Dec 23, 2026 at 10:46:01PM +0800, Li Zao wrote:
-> > > On Wed, Dec 23, 2026 at 6:27 AM Jarkko Sakkinen <jarkko@kernel.org> wrote:
-> > > >
-> > > > On Sat, Dec 19, 2026 at 04:19:37PM +0800, l1za0.sec@gmail.com wrote:
-> > > > > From: Haocheng Yu <l1za0.sec@gmail.com>
-> > > > >
-> > > > > An interrupt can arrive after the wait expires but before disable_irq().
-> > > > > The handler also disables the IRQ, leaving its disable depth at two.
-> > > > > After synchronizing with the handler, detect this race and balance the
-> > > > > extra disable so future commands can enable interrupts.
-> > > > >
-> > > > > Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-> > > > > Fixes: 705c4ed06433 ("tpm: tpm_i2c_nuvoton: disable IRQ on wait timeout")
-> > > > > Cc: stable@vger.kernel.org
-> > > > > Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
-> > > >
-> > > > I checked this through in detail because your resource manager change
-> > > > was unconsidered.
-> > > >
-> > > > I think this holds but this would help:
-> > > >
-> > > >   Caller                       IRQ                    IRQ depth
-> > > >
-> > > >   enable_irq()                                        0
-> > > >   Wait expires                                        0
-> > > >                                priv->intrs++          0
-> > > >                                disable_irq_nosync()   1
-> > > >   disable_irq()                                       2
-> > > >   enable_irq()                                        1
-> > > >
-> > > > Also, check that I got it right at first. Did not spend enormous
-> > > > amount of time so mistakes are possible.
-> > > >
-> > > > > ---
-> > > > > diff --git a/drivers/char/tpm/tpm_i2c_nuvoton.c b/drivers/char/tpm/tpm_i2c_nuvoton.c
-> > > > > --- a/drivers/char/tpm/tpm_i2c_nuvoton.c
-> > > > > +++ b/drivers/char/tpm/tpm_i2c_nuvoton.c
-> > > > > @@ -184,6 +184,10 @@
-> > > > >                       return 0;
-> > > > >
-> > > > >               disable_irq(priv->irq);
-> > > > > +             if (priv->intrs != cur_intrs) {
-> > > > > +                     enable_irq(priv->irq);
-> > > > > +                     return 0;
-> > > > > +             }
-> > > > >               if (rc < 0)
-> > > > >                       return rc;
-> > > > >       } else {
-> > > > >
-> > > > > base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
-> > > > > --
-> > > > > 2.43.0
-> > > >
-> > > >
-> > > > Br, Jarkko
-> > > 
-> > > Thanks for checking this. I agree with your analysis.
-> > > 
-> > > I added a deterministic runtime reproducer and testing notes to verify the fix.
-> > 
-> > Please keep these to your own.
-> 
-> Because it is totally irelevant piece of information.
-> 
-> I'm never gonna run it or read it or do anything else with it.
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-I.e., please find backing for your rationale from your own brains.
-These LLM slop reproduceers are only code pollution. That was the
-whole point.
+ath12k reports mpdu_tried - mpdu_success of each PPDU, the MPDUs that
+have to be sent again, as "tx failed" of a station. As "tx retries" it
+reports the PPDU's long and short retry counters, which stay near zero
+on a busy link. So a good link shows many failed frames and no retries.
 
-Same goes for AI model you used, Debian version that LLM and QEMU
-etc.
+Since commit 1635ecc61a24 ("wifi: ath12k: account TX stats only when
+ACK/BA status is present") a PPDU is only counted when the firmware
+gives its ACK or BA status. That stopped a PPDU from being counted
+twice, but the firmware gives no such status for a PPDU that the
+station did not answer, so those MPDUs are not counted at all.
 
-Br, Jarkko
+Report the unacknowledged MPDUs as TX retries. Also count them when the
+completion status of the PPDU is a response timeout or mismatch, which
+is a final result as well. A report without a result yet is still
+skipped. Leave TX failed to mac80211 for now.
+
+On a QCN9274 AP, 12 second downloads to one station, three on each band
+with each driver. The firmware's figure is mpdu_requeued in the pdev TX
+stats (htt_stats type 1):
+
+          tx retries     tx retries             firmware
+          before         after                  (after)
+  6 GHz   126, 101, 94   11930, 11228, 10722    11930, 11228, 10722
+  5 GHz   6, 4, 2        26816, 26210, 26158    26816, 26210, 26159
+  2.4 GHz 44, 39, 38     7259, 6796, 7377       7290, 6796, 7386
+
+The firmware counts for the whole radio. On 2.4 GHz, where another
+station was associated, the "after" figures are the sum of both.
+
+The change and this message were written with Claude, an AI coding
+assistant.
+
+Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
+
+Fixes: a0b963e1da5b ("wifi: ath12k: fetch tx_retry and tx_failed from htt_ppdu_stats_user_cmpltn_common_tlv")
+Fixes: 1635ecc61a24 ("wifi: ath12k: account TX stats only when ACK/BA status is present")
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+---
+ drivers/net/wireless/ath/ath12k/dp_htt.c  | 39 +++++++++++++++++++++----------
+ drivers/net/wireless/ath/ath12k/dp_peer.h |  3 +--
+ drivers/net/wireless/ath/ath12k/mac.c     |  8 ++-----
+ 3 files changed, 30 insertions(+), 20 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ath12k/dp_htt.c b/drivers/net/wireless/ath/ath12k/dp_htt.c
+index 25c1f915defde..aee743ad81c04 100644
+--- a/drivers/net/wireless/ath/ath12k/dp_htt.c
++++ b/drivers/net/wireless/ath/ath12k/dp_htt.c
+@@ -183,6 +183,32 @@ int ath12k_dp_htt_tlv_iter(struct ath12k_base *ab, const void *ptr, size_t len,
+ 	return 0;
+ }
+ 
++/* Number of MPDUs in this PPDU that the station did not acknowledge */
++static u16
++ath12k_htt_ppdu_get_unacked_mpdus(const struct htt_ppdu_user_stats *usr_stats)
++{
++	const struct htt_ppdu_stats_usr_cmpltn_cmn *cmn = &usr_stats->cmpltn_cmn;
++	u16 tried, success;
++
++	if (!(usr_stats->tlv_flags & BIT(HTT_PPDU_STATS_TAG_USR_COMPLTN_COMMON)))
++		return 0;
++
++	/* The firmware can report a PPDU before its ACK or BA is known and
++	 * report it again with the result. Count it once: when the ACK or BA
++	 * status is present, or when the station did not respond.
++	 */
++	if (!(usr_stats->tlv_flags &
++	      BIT(HTT_PPDU_STATS_TAG_USR_COMPLTN_ACK_BA_STATUS)) &&
++	    cmn->status != HTT_PPDU_STATS_USER_STATUS_RESP_TIMEOUT &&
++	    cmn->status != HTT_PPDU_STATS_USER_STATUS_RESP_MISMATCH)
++		return 0;
++
++	tried = le16_to_cpu(cmn->mpdu_tried);
++	success = le16_to_cpu(cmn->mpdu_success);
++
++	return tried > success ? tried - success : 0;
++}
++
+ static void
+ ath12k_update_per_peer_tx_stats(struct ath12k_pdev_dp *dp_pdev,
+ 				struct htt_ppdu_stats *ppdu_stats, u8 user)
+@@ -200,7 +226,6 @@ ath12k_update_per_peer_tx_stats(struct ath12k_pdev_dp *dp_pdev,
+ 	u16 tones, rate = 0, succ_pkts = 0;
+ 	u32 tx_duration = 0;
+ 	u8 tid = HTT_PPDU_STATS_NON_QOS_TID;
+-	u16 tx_retry_failed = 0, tx_retry_count = 0;
+ 	bool is_ampdu = false, is_ofdma;
+ 
+ 	if (!(usr_stats->tlv_flags & BIT(HTT_PPDU_STATS_TAG_USR_RATE)))
+@@ -218,15 +243,6 @@ ath12k_update_per_peer_tx_stats(struct ath12k_pdev_dp *dp_pdev,
+ 		tid = le32_get_bits(usr_stats->ack_ba.info,
+ 				    HTT_PPDU_STATS_ACK_BA_INFO_TID_NUM);
+ 
+-		if (usr_stats->tlv_flags & BIT(HTT_PPDU_STATS_TAG_USR_COMPLTN_COMMON)) {
+-			tx_retry_failed =
+-				__le16_to_cpu(usr_stats->cmpltn_cmn.mpdu_tried) -
+-				__le16_to_cpu(usr_stats->cmpltn_cmn.mpdu_success);
+-			tx_retry_count =
+-				HTT_USR_CMPLTN_LONG_RETRY(usr_stats->cmpltn_cmn.flags) +
+-				HTT_USR_CMPLTN_SHORT_RETRY(usr_stats->cmpltn_cmn.flags);
+-		}
+-
+ 		if (common->fes_duration_us)
+ 			tx_duration = le32_to_cpu(common->fes_duration_us);
+ 	}
+@@ -332,8 +348,7 @@ ath12k_update_per_peer_tx_stats(struct ath12k_pdev_dp *dp_pdev,
+ 		break;
+ 	}
+ 
+-	peer->tx_retry_failed += tx_retry_failed;
+-	peer->tx_retry_count += tx_retry_count;
++	peer->tx_retries += ath12k_htt_ppdu_get_unacked_mpdus(usr_stats);
+ 	peer->txrate.nss = nss;
+ 	peer->tx_duration += tx_duration;
+ 	memcpy(&peer->last_txrate, &peer->txrate, sizeof(struct rate_info));
+diff --git a/drivers/net/wireless/ath/ath12k/dp_peer.h b/drivers/net/wireless/ath/ath12k/dp_peer.h
+index f43c3337aa374..68648304b5dae 100644
+--- a/drivers/net/wireless/ath/ath12k/dp_peer.h
++++ b/drivers/net/wireless/ath/ath12k/dp_peer.h
+@@ -114,8 +114,7 @@ struct ath12k_dp_link_peer {
+ 	u8 rssi_comb;
+ 	struct ewma_avg_rssi avg_rssi;
+ 	struct ath12k_dp_peer_stats peer_stats;
+-	u32 tx_retry_failed;
+-	u32 tx_retry_count;
++	u32 tx_retries;
+ };
+ 
+ void ath12k_dp_link_peer_unmap_event(struct ath12k_base *ab, u16 peer_id);
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index 429925b6270d8..c8936507193da 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -14058,10 +14058,8 @@ void ath12k_mac_op_sta_statistics(struct ieee80211_hw *hw,
+ 		return;
+ 	}
+ 
+-	sinfo->tx_retries = peer->tx_retry_count;
+-	sinfo->tx_failed = peer->tx_retry_failed;
++	sinfo->tx_retries = peer->tx_retries;
+ 	sinfo->filled |= BIT_ULL(NL80211_STA_INFO_TX_RETRIES);
+-	sinfo->filled |= BIT_ULL(NL80211_STA_INFO_TX_FAILED);
+ 
+ 	spin_unlock_bh(&dp->dp_lock);
+ }
+@@ -14133,10 +14131,8 @@ void ath12k_mac_op_link_sta_statistics(struct ieee80211_hw *hw,
+ 
+ 	link_sinfo->filled |= BIT_ULL(NL80211_STA_INFO_SIGNAL_AVG);
+ 
+-	link_sinfo->tx_retries = peer->tx_retry_count;
+-	link_sinfo->tx_failed = peer->tx_retry_failed;
++	link_sinfo->tx_retries = peer->tx_retries;
+ 	link_sinfo->filled |= BIT_ULL(NL80211_STA_INFO_TX_RETRIES);
+-	link_sinfo->filled |= BIT_ULL(NL80211_STA_INFO_TX_FAILED);
+ 
+ 	/* TODO: Use real NF instead of default one. */
+ 	signal = peer->rssi_comb;
+
+-- 
+2.43.0
+
+
