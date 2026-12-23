@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798028103;
-	b=hZ5TohgLEvJVdNNBXI+WVKUpDu1jDMvnjDz48VinqNlfwpibnoajjZfDrA+EjOnc26z2
-	 Se++cN2jlnD3Cmn/QthO71ZQVk/uHm/Wox24lhhZfu3+hNoQLC08882ho9s/2vWzvtuof
-	 lzUFammqTi8y3E2mlDAHJ5ZQf6FG2MBSHa2SFs2lDqcQtq7E1EJ6Sj+5oWoz5OFpkX0Zy
-	 bA5R8wvmIPFpBDH9GkoODqxLjxnMu/N6joRRdynkJPDX5Lvlv5P3X2O9UfSVDchjTnk65
-	 XJVGKQE/MO5r0wb9QsKpFw40mx833fXGVJKQJdLKtgi23HVqQTJLaUoB4HYO5/VxnvA==
+	b=moDVUDXWh7bhtmUFSrhI+t315GmwD8tPyeN7fxOa4ewww/6aXjGyKMFYexvgvzXJmIq1
+	 fQQX9O0UlmyzF5Qm9wFks2AQykivE/xQWLXh9+FlUafst4ZAdjHbfwuDh5ePK8ijikI3+
+	 Xn5GC2vT3rdpC3yJcWcN+KiHXBQnsvdvSkc2i/a9/2lUdP9Qbe6k1+IPP8Sc8fRnjegim
+	 iXyQ3Ajmfep0ULM5t8fiYzXAt7vStbXeIMJXmmjcP+ZfQ4AuiJc1isygQbGAdQQVrMywd
+	 uQfWN3JZBZlx/TIQJqehx79P0jUCVYeIo5AtVYBN2DCXKRNrrYdmVYR+RypHL6kGdcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798028103;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+HumwplEC4doaW6MbdxMO9A3RX/wbQsdflperNf3Jk8=;
-	b=047cSxZ5jkQuepNvNgihbJRhYUUZ9FcLw6xZM/JRzbEWOYD4DycHbw4dTzlWyqfUvISY
-	 dfG/zlzopchOC4Oupi7KJVF4rUlp2ZAMdGFC34w80Jvs/q8BiDNzcKxSYNV6g6Ptq1L4p
-	 ye1gdoRnOlhK143Y2MLD4LZ7931cdp/XiMOvz6aBTwOrFhFnBndUQXjxwhayfG0M/onL0
-	 Wh45uOk5EMy6ftSmKUyoEyZUJk7WDLR4b3JuINlMnZgxHq0Am21Lrh2OpyXs2CRw64JPO
-	 +Izeveyyt7G4hdZGBlFB4rYqhhvPC2jZREia8wigQykp7IQ+ZBsPXuRo7VhZmg5ryiw==
+	bh=PUonY1/buSp4ikkpKZZpu0P7oc5hhj9czRlsIn1wWJU=;
+	b=0/zfI3cLBkLJRHCRmhIPjDbNc7vka68sEhSaig2Le5pb0Smkdbu8HI7hmSdjyTBUCVpK
+	 L3TCmNaJUcSAKbgP/0GT8rtR2lxVLjQ7DteSM4D7pbNiDL7/aH78y35mQprRO6KEWui2P
+	 rwsVVUKTKQiTgL7w/qBjOVE6nQ9mlQvzXjj6jeD/MtIDXFhHci6y1Oy+wvBAUv7uRaHQW
+	 1weBakRWj+xMJn+dBwySpYZIqi5WzX5mbu/UeXIuNtVLv5vd3nrJAdg4grcxBMXYfAoj7
+	 mEwubxP42pBZuWZLxbfeQts5ncN754GRPgv9KQVcs6F/rQ6F+xUQ3ExjPCM4OJc+HaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HSjCGw+U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHZ3hbtS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E43F5606A339;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E434B606A338;
 	Wed, 23 Dec 2026 12:15:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HSjCGw+U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84CDD1F000E4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHZ3hbtS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 816FE1F000DD;
 	Wed, 23 Dec 2026 12:15:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798028102;
-	bh=+HumwplEC4doaW6MbdxMO9A3RX/wbQsdflperNf3Jk8=;
+	bh=PUonY1/buSp4ikkpKZZpu0P7oc5hhj9czRlsIn1wWJU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HSjCGw+U2OAKn+C/EJ4c2PiY2JPTHaLBmMKWSntSq6epWBdUFkSd6FUXa0kgk2VL2
-	 TaYrlEMZx7UFYuUuSdgMfR7f1qg+Ojd8KSZQKeVb/dx7FWN/aoEH2zAAkyhDAW39Dx
-	 JPSDYeqUT7nFYpalGZgTkTlEbJmvUQr4+umj7714IUtNK+fVPzvQflzD64CFBizA+z
-	 lZkOoeaAE9KgK3lQ+HHxwNgkSugthqooFc0h28UyWBbdV7BKq6xv2KBFnhJO/OmKd6
-	 J/NuFxu+1nXFVfMbma+u+wLaKl+f9fAlt7ALfzzyGwvK11XOjmLhjQR17PzVSDix4/
-	 8OeZrMSIj0gUA==
+	b=lHZ3hbtSDXpy9I/s8GzPuEqCfEQXdh4isS+KABfIwZwnqlANMa0gUuhdFDAeYx4Sh
+	 r026SJrTMkpn75iZavEHVYAyuoq2CfgKOCCoBXrMUMGGZcyaJJdk++KT4ytNBXmsQY
+	 YUEpgZdcYQphS1bYurjWdaPAd/GEcTS/ToPegUkenWSyeNtZWuhrl13sIEMC72aCol
+	 OVVbCqNcMB5vcEdKjjpwiNpirqHHCgZArfk8peag34Cqgjf31FcBG2wCeNL3qYWdd3
+	 h973ooK+CTmqZd0yw6+aNkEdA4uZJVULEvMiaEJ+BXoI1iKhBR92ljfxbsJdZO2EFg
+	 rIkY3Rk1Cp9Vw==
 Date: Wed, 23 Dec 2026 13:14:57 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Liu Changjie <liuchangjie1228@gmail.com>
-Cc: linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
-	devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Jonas Karlman <jonas@kwiboo.se>
-Subject: Re: [PATCH 1/3] dt-bindings: vendor-prefixes: Add Tronlong
-Message-ID: <20261223-blazing-fascinating-cockatrice-b0d563@quoll>
-References: <20261222-b4-tl3506-minievm-v1-0-c48bdb63d136@gmail.com>
- <20261222-b4-tl3506-minievm-v1-1-c48bdb63d136@gmail.com>
+To: Lorena Tanase <tanaselorena3@gmail.com>
+Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	conor+dt@kernel.org, sre@kernel.org, linux-kernel@vger.kernel.org, krzk+dt@kernel.org, 
+	daniel.baluta@nxp.com, robh@kernel.org
+Subject: Re: [PATCH] dt-bindings: power: reset: Convert Axxia reset to DT
+ schema
+Message-ID: <20261223-stork-of-famous-weather-fdaaaa@quoll>
+References: <20261222155756.17593-1-tanaselorena3@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,20 +60,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261222-b4-tl3506-minievm-v1-1-c48bdb63d136@gmail.com>
+In-Reply-To: <20261222155756.17593-1-tanaselorena3@gmail.com>
 
 
-On Tue, 22 Dec 2026 23:54:27 +0800, Liu Changjie wrote:
-> Add a prefix for Guangzhou Tronlong Electronic Technology Co., Ltd.,
-> a manufacturer of embedded modules and evaluation boards.
+On Tue, 22 Dec 2026 17:57:56 +0200, Lorena Tanase wrote:
+> Convert the LSI Axxia AXM55xx reset binding from txt to
+> DT schema.
 > 
-> Signed-off-by: Liu Changjie <liuchangjie1228@gmail.com>
+> Signed-off-by: Lorena Tanase <tanaselorena3@gmail.com>
 > ---
->  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
->  1 file changed, 2 insertions(+)
+>  .../bindings/power/reset/axxia-reset.txt      | 20 -----------
+>  .../power/reset/lsi,axm55xx-reset.yaml        | 33 +++++++++++++++++++
+>  2 files changed, 33 insertions(+), 20 deletions(-)
+>  delete mode 100644 Documentation/devicetree/bindings/power/reset/axxia-reset.txt
+>  create mode 100644 Documentation/devicetree/bindings/power/reset/lsi,axm55xx-reset.yaml
 > 
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
