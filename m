@@ -1,55 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798047265;
-	b=Kd0DWFgNYLIdgVfXmP/tqgG49w0uZ5rr1EhSMzErBviTmpI0oswMDjml/kpcaiyKwzvL
-	 h490Cpv2yRWPAsF4I8eFLuJr2V5t5tIbKbMEJg0+NHmBEUl+tcngL3QotArBvJSXNPZjZ
-	 kSke9oVJKlUEgN5o7zd8Z9tiS0QZrJO76Y2nekba3J7vmxaEKgqh9MIJyDveQmHra1xxM
-	 jl/8j4uOMTts9p38/Q1sQL0on+qnzVNQkjODFG/YCj7l8OvMvo2+hOT3vyCFIcgj3pKye
-	 bRbd8MHqHxdqo0mGqa4mhaa+G1BGPmkIZjeooQO+u+6yXdI/Wk3FGRl+IPYu4Ix7arA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798047265;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Ja2JXIY/ZSmBWwzf2SUBf3PFlq5Uovz6slwpxJfJXmY=;
-	b=uEe3+Rj83wSYLk0hD21o43OKbMkS2KECt18AT8xo9M+uoQWk5Q8eovMhFYRqTJbWBvkE
-	 1mfH0hagcNxzPvQ+LCz09mVPWGx2DeDaaQoHoQpyqeTjsiplAu0B1y+zIb2NCpKeLkDC8
-	 ky8ABWGUFJBLU66ybJm0NlZ4KVh2NtTVM3F9iGCM8QzuTe+ZihsyKa57niLyae87vnPhk
-	 tasOzLyQYqw70EfwEibePkBU4iqV8rIcnfoIjjHxkbbPe+eq24d2FKqlo9yoGde0ERyco
-	 Np3p1tWTO93PFKcjyuPmmegaa0NY9q2jyc6nzqlIzQKdLu8ZK4hU8Y+3KC2z1iuik7Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyQPdcvU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798047270;
+	b=RE69FzBVruVu8V79n4BXzrn9ehUSUsOhAEmOoDtnbq8W0ynToPGWjwm2waNxyduu+9lm
+	 2PYVtu3yeCCS0amY85u6TwVXPjqNsgZ1EwhzvT4Sbjagdm90vJOTzWfxowha/w9iVbp3D
+	 Vsi8hG7v+EH75kcJr6N62YaOp+QXKX7GV8yJAi9d3e73ZUejdvJSobUCoGCgd1qKzap8X
+	 rpNewHywYCXQdJcaX5Ts7A+OueUQzoMjkj0xBsVQ2U3I8ADKzTjPsj845WyPTE9GC+VPD
+	 C056PQo9NIUf7d1q4+2RuPViW7FT28hkHcpt4m9uKwPQvC8WSzjz9eY5v3/1CW2+Emg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798047270;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=WeZfnzrFnpvYuCk604nWScx225ElJ5armtpys3E9Ug4=;
+	b=KLNfLu84ySS9mtQ0CNOWdxJ64xYa6tJSdcF4Aft3Z8WdbMtjX8b4guLD0gK9TkabXNmA
+	 UxsRJdOQWWYaOenKvJDjDPkoyBiUgR7LRNarQGhtQGqkLDFA3ROsbUKv5Tr1D7bQ+IoTI
+	 VQnModghm9Eo6OZVbJKLwPqBiztB5xiNswOR483kIOossK4CXB9UfPWoftkaL6UM0ZCDM
+	 03npVzW2DFC1L2h2/8ONH5paXNqWuSHntBmoQ9DzM+QM1z4/eTQ6cDUPO9znS6bjVczrW
+	 YONJ2wk4MEVW0b0bS/+aJATXL6EaN6TzaENqFM0OZqUqTgXyKLRXsOXfi89AL0prj7Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AWjHIHNJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 054E8606A334
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:34:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA559606A333;
+	Wed, 23 Dec 2026 17:34:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA559606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyQPdcvU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D73C11F000DE
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:34:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798047264;
-	bh=Ja2JXIY/ZSmBWwzf2SUBf3PFlq5Uovz6slwpxJfJXmY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=OyQPdcvUWj3sM4jP8/mfPLWw3o90BNMxh5NkMpNBFrHnFqXM0xJlRnD8Cy2zSS6Xm
-	 nBmoySUGoFnVYSgjXRoP1+7b/RRe82ZmT4ZaG4ssPLhsve+DQt3345ryFGmudRsJ+M
-	 KGXQ0SGyBgaqYviv1FgzJj3uhpfw/AuVcZ1JytXzDAV3sku0HGCSX9Qs3r1nlcQP1S
-	 zsKLj9aMKLQFSaRJiiM4HYvKhfCmVE21dgyXkAG8UvZL+TmApmjcR6jDXuVo5W5BT6
-	 JQvMHQBuHfaPIi+rqhUg+wg+iyO3Ht16jqCIc0VJUi8YooR+qC+/WxVl80LFSXG9pQ
-	 +z9goSKqJYk6w==
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c525b413cceso356000066b.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:34:24 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHS9tgx4b8SkW+Qkr7jbHrLQ/7Xk4vZQ+d+b1hma4s0KGex4o9998iqQ2PmNjSSpvFWc0gR8LkPIfSxEA0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHaDTmvE97p4dLnv4eQFR7jZQSfe5ek9nUkFXYvO1wrtsxE0rpp
-	k7BCqj0ysH4Bah+ZhTjWiYz2/zxSyctlcLoQEnrJA/9LzvfRSnQdaZeza0VQj15RteMohp9GIUP
-	dC6vDcS4PPTW1KyFC3e77srEyWK2vy8A=
-X-Received: by 2002:a17:907:94cd:b0:c59:9aac:59e9 with SMTP id
- a640c23a62f3a-c59ea5d8262mr487284666b.2.1798047263582; Wed, 23 Dec 2026
- 09:34:23 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AWjHIHNJ
+ARC-Seal: i=1; a=rsa-sha256; t=1798047260; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=UdMcHSPIfrO2hedFzxrfy2VK/Be/sP4y+umHVwL4KYYKHTlE4SaEM5oWuK648c80f9M2SMwLVQD41xpk+1kJ8584J5pO/W4t/m7Z4h9ji5/yZmbGgzRcINL5wfuiN4RfgSQzkOQPcZmyD0uvee846WBB9PYllSxc5Ku6c1RKVzI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798047260; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=WeZfnzrFnpvYuCk604nWScx225ElJ5armtpys3E9Ug4=; 
+	b=C10SpxdB+XAGiw8TmabZb5pKDvnJ1DuFJq+5q5oLzdw2ZqN95uXJEVGF4ssWP+48mfpE+EmH5h+/Okaz0mLPAfkW1HjJ6F3UbNBn+r6C7DqpNKfYrnM3PgimLlwWHUos9c10YS7lR8eH5+LJcFXGMjYDOLzD6ixhzzw+UN2E6LA=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=AWjHIHNJmm1zulHC+szRANxAEi5DbeOfSGWu6AE+YyuTs8YBNIVqKlkWotdGH2lTW250Q8vrHRBsgGH4WeLgXaWS3EUsCOUKvvD2qAnBhFjGUN8JJB9vIu6fxunm1vDelVS9NXIlm5RsmV3WH6gfvpeEXwQzf9rWx0u2dpPpJxA=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=WeZfnzrFnpvYuCk604nWScx225ElJ5armtpys3E9Ug4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798047258701959.529452920863;
+	Wed, 23 Dec 2026 09:34:18 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+To: Chia-I Wu <olvaffe@gmail.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ venkat.yadlapati@yahoo.com, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+Subject:
+ Re: [PATCH] pmdomain: mediatek: mtk-mfg: Fix the size of the nvmem device
+Date: Wed, 23 Dec 2026 18:34:14 +0100
+Message-ID: <SEOyWQzgSl6zM_vb6aUIpw@collabora.com>
+In-Reply-To:
+ <CAPaKu7T_s_pwgkMfbcs-r7xM4BEmR2MPqC+iZD40nwywX=QXuA@mail.gmail.com>
+References:
+ <20261213-aries-mfg-nvmem-v1-1-9d0f6072312f@yahoo.com>
+ <xXEs2_9tQVCNntLLbwd9Og@collabora.com>
+ <CAPaKu7T_s_pwgkMfbcs-r7xM4BEmR2MPqC+iZD40nwywX=QXuA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,127 +73,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223-zswap-max-recheck-v1-0-4303ee403756@samsung.com> <20261223-zswap-max-recheck-v1-1-4303ee403756@samsung.com>
-In-Reply-To: <20261223-zswap-max-recheck-v1-1-4303ee403756@samsung.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 23 Dec 2026 09:34:11 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNX9XKBkMfLoL3o-wnCt_F1hdcEutauzyLXsNg88JV-kA@mail.gmail.com>
-X-Gm-Features: Aa3M54qjXWt7No4z_zW3CEC4gs2kZ8Ew17mbrl3gYjwubW1__-T8sWmnfUHZsO0
-Message-ID: <CAO9r8zNX9XKBkMfLoL3o-wnCt_F1hdcEutauzyLXsNg88JV-kA@mail.gmail.com>
-Subject: Re: [PATCH 1/2] mm: zswap: check memory.zswap.max again after writeback
-To: daejun7.park@samsung.com
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Tejun Heo <tj@kernel.org>, 
-	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
-	Shuah Khan <shuah@kernel.org>, linux-mm@kvack.org, cgroups@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Joanne Koong <joannelkoong@gmail.com>, 
-	=?UTF-8?Q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>, 
-	Hao Jia <jiahao.kernel@gmail.com>, 
-	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, pdaejun@gmail.com
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-On Wed, Dec 23, 2026 at 6:36=E2=80=AFAM Daejun Park via B4 Relay
-<devnull+daejun7.park.samsung.com@kernel.org> wrote:
->
-> From: Daejun Park <daejun7.park@samsung.com>
->
-> memory.zswap.max is documented as a hard limit. But when a cgroup is at
-> the limit, zswap_store() stores the folio if shrink_memcg() wrote back
-> at least one entry. With single pages the number of entries then does
-> not grow. A large folio adds one entry per page, so usage can keep
-> growing: with a limit of 16M, reclaiming 2G of 2M folios took it to
-> 260M.
->
-> Check the limit again after the writeback. Do it for all sizes, because
-> single pages can exceed the limit too, when they compress worse than the
-> entries they replace. That case is older than large folio support.
->
-> More folios now skip zswap at the limit: 96% of those 2M folios instead
-> of 75%, and single pages while a 2M folio keeps usage above the limit.
->
-> Fixes: b7c0ccdfbafd ("mm: zswap: support large folios in zswap_store()")
-> Suggested-by: Yosry Ahmed <yosry@kernel.org>
-> Signed-off-by: Daejun Park <daejun7.park@samsung.com>
-> ---
-> Limit 16M, one node, lzo, zswap shrinker off. In all rows but the third,
-> half of each page is random and 2G are reclaimed.
->
->                                                     base   patched
->   2M folios, peak usage                             260M     17.1M
->   128K folios, peak usage                           186M     16.1M
->   4K pages, later ones compress worse, peak          34M     16.0M
->   2M folios stored in zswap                          25%        4%
->   256K folios stored in zswap                        46%       26%
->   4K pages stored, 32 next to each 2M folio          66%       34%
->   4K pages stored, 8 next to each 2M folio           40%        8%
->
-> In the thread about a zero limit, Nhat expected the excess to be bounded
-> and self-correcting, because the number of entries does not grow. That
-> does not hold for large folios. It does for 4K pages: in the third row
-> the base is back at the limit within the next 64M of swapout. There this
-> patch is stricter than what Nhat described. Checking only large folios
-> again would leave that peak as it is and give 66% and 52% in the last
-> two rows. I can send that instead.
->
-> Yosry named this second check as the simple way in that thread, but was
-> not sure it is worth fixing there.
-> https://lore.kernel.org/CAO9r8zOeR-t6PC2DutwuciVn5S4DYppEEo4Vquqt8gR4SaJ=
-=3Dxg@mail.gmail.com
->
-> At the limit, the second check flushes the stats again for 3 to 7% of
-> the 4K stores and for about half of the 128K, 256K and 2M stores. With
-> one reclaimer, swapping out 1.5G of 4K pages took no longer (5 runs per
-> kernel). I have not measured many CPUs. For the flush that is already
-> there, Joanne saw 0.6 ms of CPU time per store with 20 processes on 80
-> CPUs.
->
-> Scanning one entry per page of the folio instead of 32 would keep half
-> of the 2M folios in zswap. But with a limit of 64M, swapping out 1.5G of
-> them then takes 504 ms instead of 121 ms. That can be a separate patch.
->
-> Not changed: each concurrent store can still exceed the limit by one
-> folio. And after lowering the limit from 256M to 64M, usage was still
-> 256M when another 484M of 2M folios had been swapped out.
->
-> No Cc: stable. Before commit 6f34b4126b8b ("mm/zswap: support batch
-> writeback in shrink_memcg()") in v7.3, one call wrote back a single
-> entry per node, so this check would reject most large folios at the
-> limit there.
-> ---
->  mm/zswap.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/mm/zswap.c b/mm/zswap.c
-> index cbaf928f869a..033f72840879 100644
-> --- a/mm/zswap.c
-> +++ b/mm/zswap.c
-> @@ -1636,7 +1636,7 @@ bool zswap_store(struct folio *folio)
->         objcg =3D get_obj_cgroup_from_folio(folio);
->         if (objcg && !obj_cgroup_may_zswap(objcg)) {
->                 memcg =3D get_mem_cgroup_from_objcg(objcg);
-> -               if (shrink_memcg(memcg)) {
-> +               if (shrink_memcg(memcg) || !obj_cgroup_may_zswap(objcg)) =
-{
+On Saturday, 19 December 2026 02:16:20 Central European Standard Time Chia-=
+I Wu wrote:
+> On Mon, Dec 14, 2026 at 4:31=E2=80=AFAM Nicolas Frattaroli
+> <nicolas.frattaroli@collabora.com> wrote:
+> >
+> > On Sunday, 13 December 2026 09:32:48 Central European Standard Time Ven=
+kat Yadlapati via B4 Relay wrote:
+> > > From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> > >
+> > > The nvmem device is registered with a size of 4 bytes, but its only c=
+ell,
+> > > the shader present mask, is at offset 0xd8 of the shared memory. The
+> > > nvmem core then refuses to read the cell with -ERANGE.
+> >
+> > I don't see how this worked for me but wouldn't work for you, so
+> > I'm pretty sure the difference here is that your DT is doing
+> > something differently.
+> >
+> > Plus, I don't see how you can get -ERANGE from a read from the
+> > nvmem cell. nvmem_reg_read and its children don't have it,
+> > and I don't see it in its parents either, e.g. nvmem_device_read.
+> >
+> > So please elaborate what's going on here, because currently this
+> > looks like a sensible-sounding but incorrect change.
+> I am seeing the same issue on v7.4-rc7. I think this is caused by
+>=20
+> commit ae35ac13e1a527e9daae791598cbb1c11e0026f9
+> Author: Sanman Pradhan <psanman@juniper.net>
+> Date:   Tue Dec 1 23:26:56 2026 +0000
+>=20
+>     nvmem: core: reject reads and writes beyond the device size
 
-What if shrink_memcg() just returned the number of freed entries? We
-can compare that to the number of pages in the folio to that, and only
-proceed if shrink_memcg() >=3D nr_pages. This should be much cheaper
-than checking the limit again. WDYT?
+Then the fixes tag should point to that commit. Honestly that seems
+suspicious anyway, it changes the meaning of the device size. I
+specified it as meaning device size as in bytes accessible, not as
+in size of address space.
 
-It is possible that the written back pages were more compressible than
-the incoming folio, but that was also the case with order-0 folios
-before. We can revisit if large folios exacerbate that problem. We can
-also try to shrink more than what shrink_memcg() does by default, but
-that would add synchronous work to this path which I am also skeptical
-about. So let's just do the simple thing for now.
+>=20
+>=20
+> >
+> > >
+> > > Make the nvmem device cover the shared memory, as its read callback
+> > > already expects.
+> > >
+> > > Fixes: aeb6d7c676f9 ("pmdomain: mediatek: mtk-mfg: Expose shader_pres=
+ent as nvmem cell")
+> > > Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> > > ---
+> > > The shader-present nvmem cell is at offset 0xd8 of a 4 byte nvmem dev=
+ice,
+> > > so panthor's read of it fails with -ERANGE.
+> > >
+> > > Found while adding the MT6983 (Dimensity 9000) GPU of the OnePlus Pad.
+> > >
+> > > I used an LLM-based coding assistant to help write and split this pat=
+ch.
+> > > I reviewed every change and tested it on the OnePlus Pad.
+> > > ---
+> > >  drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 2 +-
+> > >  1 file changed, 1 insertion(+), 1 deletion(-)
+> > >
+> > > diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/p=
+mdomain/mediatek/mtk-mfg-pmdomain.c
+> > > index a52e71b3912a..e6e4be81016c 100644
+> > > --- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+> > > +++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+> > > @@ -888,7 +888,7 @@ static int mtk_mfg_init_nvmem_provider(struct mtk=
+_mfg *mfg)
+> > >       config.dev =3D dev;
+> > >       config.read_only =3D true;
+> > >       config.priv =3D mfg;
+> > > -     config.size =3D 4;
+> > > +     config.size =3D mfg->shared_mem_size;
+> > >       config.word_size =3D 4;
+> > >
+> > >       nvdev =3D devm_nvmem_register(dev, &config);
+> > >
+> > > ---
+> > > base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+> > > change-id: 20261213-aries-mfg-nvmem-b155050b80d4
+> > >
+> > > Best regards,
+> > > --
+> > > Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> > >
+> > >
+> > >
+> >
+> >
+> >
+> >
+> >
+>=20
 
->                         mem_cgroup_put(memcg);
->                         goto put_objcg;
->                 }
->
-> --
-> 2.43.0
->
->
+
+
+
