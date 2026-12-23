@@ -1,65 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.180.142.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029406;
-	b=k3W+oPRjHcajrFS3+kuEJ7J+sE9ZVQRXLMVxxjIRQHGfZFV9IhjcELyaaHg0y+/URQHC
-	 3WF0xsc6BSVtrrPJzXBIQP9WmTucmZGGmVFD0GXWi8jLtcChy9hE49JmJ6QfR3w73HuLJ
-	 sAzzqq9vcRaDpbda57epGJsY9zrNNcNPv4iV8w7eNEDq3RE99+eF+7UpZNdiz/VXZW1DS
-	 NjOoJ3bs32PwRX73q50iNXP8LJ/EW/yzYQiF9eVb3uXjULG6CiMYobSb+fr4tNux0fHgH
-	 n+QDFMJh9h18Icb5fCyb4nmwgqRLtGL+VNk9ZxIt9RjlnMa59nIOAC3J398/1YcXCGg==
+	t=1798029520;
+	b=f4keMyTkgGA7M4UwXJJfff1Syxi+eEQzPESUIPbYq4z/tGoqsFKBnlblmXnCB5ZZcZ3p
+	 syW821QBAKb38eLZYkR/CW3lVUPPQ/P1x+Ls3jULnqT3XjVxJ5w2XRJ/Q3emGiX1XjzeS
+	 mYuJ5lTD2XFvqVhnz+NNtw+HP/mvzSojfFr8OS4xm1wjWkOcE+J1AsvRjFXOAF8/TJVJK
+	 aj30C1SnoS59x4OUZnHAfst/xvLTQdLQzHekMMoAIAzqwIyWv1JL+75jyLfjdhDeKWzgy
+	 iA37Sic/yyXeSk3zfl6brMV4Dsh3eLWv/+PCReSyzlrHgZvYUQsVUuNeyloodr+xS4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029406;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:Thread-Index:Content-Language;
-	bh=bkz7hwHfYcERDldNWMkVFIk2Imtwc8zIQ/2H0MxDf1E=;
-	b=RygFSSG8RFnLPMSkDx06fiTy/BTcWTjqW99U/IXw5mOseMmXqsqgnE55e7FNN4ycvCaO
-	 d0OTu/DR9oWil3A//YO3WEpYFqfGeUVqGaI5FIgGM6vGe8dPqN9vY+Kw9MbUWicTIAYMb
-	 hugw/CaoBzjnfPnYDC+JhdDPgYZTdf/LikPdw04HNvF9pk5ZNVjVKDAM2Ye7yU/M5T8gX
-	 h07XRRv+0W1ily6THC5HDoR04FNKc/zzf1o+H0h/5YFYiWYKFjJtreDhhw80c2nDT3qfJ
-	 pi1xsaEoQsS2UHoGYEQ+Jb5EMdSIAeVOD16Y8P3gs+3I4yrosK77iTnhwjot4eW2BRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029520;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=hGxz17Ogn2/cOltunbTH2D8fsDGMZin8XF2qL6+akvY=;
+	b=c4LLwpLzZ4b3fM5OV97TkyTNPMZVcDWU4PpotqSef1kVZDmLOHp0tSxuZkUIOvKKLQx+
+	 zI6wCXyd1yhiHQfHTQZKEeEuoA0yC1O7P/Vdl/6JGEk3zGStkMg5wewp6zXVVQ6EFXCAZ
+	 7WwPIxegDbtskh2cxqXmrVk4oB8C66E5NSEULJI/LeX0/Rm39SNnjC319tAdAJAOANotJ
+	 cWVqzUbeVjdb2oaJRkBob7VXJXK6JDsWmz31MAa2k5XcFkIRu3DyiCJnQxd3sr49pmOuv
+	 X2Zal7E5berHi0b8F2ISMcVFQ5s6kUMnUvqhShp0TY5+54stXKkFpdYBS0Kovqh5vFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=onet.pl;
-	spf=pass smtp.mailfrom=onet.pl;
-	dkim=pass header.d=onet.pl header.i=@onet.pl header.a=rsa-sha256 header.s=2011 header.b=pepxNjg5;
-	arc=none smtp.remote-ip=213.180.142.42
-Received: from smtpa42.poczta.onet.pl (smtpa42.poczta.onet.pl [213.180.142.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E45E606A31A;
-	Wed, 23 Dec 2026 12:36:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E45E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=onet.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=onet.pl
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=onet.pl header.i=@onet.pl header.a=rsa-sha256 header.s=2011 header.b=pepxNjg5
-Received: from DESKTOP (83.29.53.156.ipv4.supernova.orange.pl [83.29.53.156])
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZMlWsKBu;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	(Authenticated sender: lukasz.michalski@onet.pl)
-	by smtp.poczta.onet.pl (Onet) with ESMTPSA id 4jvWhB05WPzkQw;
-	Wed, 23 Dec 2026 13:36:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onet.pl; s=2011;
-	t=1798029393; x=1798374993;
-	bh=bkz7hwHfYcERDldNWMkVFIk2Imtwc8zIQ/2H0MxDf1E=;
-	h=From:To:Cc:Subject:Date:From:To:Cc:Subject:Reply-To:Date;
-	b=pepxNjg5dlVwFO1YvtOzx/ElXfHb56T2US6uvb4Z6UFpuBuTMQXd0Ysy+HtawWz37
-	 lk6aNdiFbe7zHI//HBuFR9k7dLTs6KThMoATuFFD5xhkxBO1F8pKmHroPSnoi1i4PD
-	 S3mMh5kk6UWv8sV/szJaXWzJVksLMz+PylZ43hWY=
-From: =?iso-8859-2?Q?=A3ukasz_Michalski?= <lukasz.michalski@onet.pl>
-To: "'Qiang Yu'" <yuq825@gmail.com>
-Cc: "'Maarten Lankhorst'" <maarten.lankhorst@linux.intel.com>,
-	"'Maxime Ripard'" <mripard@kernel.org>,
-	"'Thomas Zimmermann'" <tzimmermann@suse.de>,
-	"'David Airlie'" <airlied@gmail.com>,
-	"'Simona Vetter'" <simona@ffwll.ch>,
-	<dri-devel@lists.freedesktop.org>,
-	<lima@lists.freedesktop.org>,
-	<linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>
-Subject: [PATCH] drm/lima: tear down the PP entity before the GP entity
-Date: Wed, 23 Dec 2026 13:36:24 +0100
-Message-ID: <000401dd92da$3dae1e90$b90a5bb0$@onet.pl>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 940B8606A31F;
+	Wed, 23 Dec 2026 12:38:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 940B8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZMlWsKBu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798029520; x=1829565520;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=hGxz17Ogn2/cOltunbTH2D8fsDGMZin8XF2qL6+akvY=;
+  b=ZMlWsKBuNrysg4bn3CRvVZtW+FsYzWDoK4H1/Ixl3yfLW/uau3EFHe12
+   7q0autyzzg+kROu9OIjMt6w3p2o30+hOvt/VVH0bCaTDKw0SMC/VPPhkC
+   1+HAb0W0xn0U5i1C2K7HPtyCUMvCn+A7KbqjHfS6e4P+HDhZTWMnCNBC/
+   6Og3oqYdO60djUbMQSX71/5fBKz0wbx9RUy6Czl952423Ptj5ab7XpN7J
+   UNMMD4MWYJJIUOOghAS9x+T9zRvpjUQ/S9gClB7jEqxxTWV4FuW1XqZVN
+   BQaw80/5/dTR5WpTpTjuSlZQFt2nZzdyEWTTu1RDtGATh0zV1GFBu743y
+   Q==;
+X-CSE-ConnectionGUID: o3cdXMVmQcK2p6KZgdK2eQ==
+X-CSE-MsgGUID: 5WuAsHNlQ2y0QOPuz+4Fig==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7283069"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7283069"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 04:38:39 -0800
+X-CSE-ConnectionGUID: JVF8TpNpRKyXIn+YLa0D/A==
+X-CSE-MsgGUID: HYlrCeflQLmk72OTA7oPbQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19587384"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.194])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 04:38:36 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Wed, 23 Dec 2026 14:38:31 +0200 (EET)
+To: Greg KH <gregkh@linuxfoundation.org>
+cc: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>, bhelgaas@google.com, 
+    skhan@linuxfoundation.org, jkoolstra@xs4all.nl, linux-pci@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] PCI: Fix use-after-free race in pci_find_bus()
+In-Reply-To: <2026081203-tradition-coeditor-2048@gregkh>
+Message-ID: <f935c2f1-02be-e9f6-0e12-65376567f740@linux.intel.com>
+References: <20260812024713.4958-1-raizudeen.kerneldev@gmail.com> <2026081227-sandy-imaginary-fa49@gregkh> <anwgQ4MtqfEOWQCu@kernel> <2026081203-tradition-coeditor-2048@gregkh>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,79 +79,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="iso-8859-2"
-Content-Transfer-Encoding: 7bit
-X-Mailer: Microsoft Outlook 16.0
-Thread-Index: Ad2S2fXJIi4DnrXkR8qc7uIukuAGUw==
-Content-Language: pl
+Content-Type: text/plain; charset=US-ASCII
 
-From: Lukasz Michalski <lukasz.michalski@onet.pl>
+On Wed, 12 Aug 2026, Greg KH wrote:
 
-When a client goes away with work still queued, its contexts are
-released with the GP entity first and the PP entity second.
+> On Wed, Aug 12, 2026 at 12:56:59PM +0530, Mohamad Raizudeen wrote:
+> > On Wed, Aug 12, 2026 at 12:00:33PM +0900, Greg KH wrote:
+> > > On Wed, Aug 12, 2026 at 08:17:13AM +0530, Mohamad Raizudeen wrote:
+> > > > pci_find_bus() iterates over the list of PCI root buses using
+> > > > pci_find_next_bus(). This helper acquires pci_bus_sem, retrieves the
+> > > > next bus and drops the lock before returning the pointer to the caller.
+> > > > 
+> > > > pci_find_bus() then uses this pointer to check the domain and traverses
+> > > > the child buses via pci_do_find_bus() without holding the pci_bus_sem
+> > > > lock.
+> > > > 
+> > > > If a PCI bus is concurrently removed for example via hotplug between
+> > > > loop iterations, the from pointer passed back into pci_find_next_bus()
+> > > > becomes stale, leading to a user-after-free when dereferencing
+> > > > from->node.next. Additionally, traversing the bus tree without holding
+> > > > the lock is a race condition.
+> > > 
+> > > Did you find this actually happens?  How did you find this at all?
+> > 
+> > I found this purely through by reading and reviewing the code, while
+> > analyzing the locking patterns in the PCI subsystem. I have not seen it
+> > crash in production, but the race condition is statically clear from
+> > reading the code.
+> > >
+> > > > 
+> > > > Fix this by iterating pci_root_buses list directly using
+> > > > list_for_each_entry() inside pci_find_bus() while holding the
+> > > > pci_bus_sem read lock for the entire duration of the search. This
+> > > > ensures the list and tree structures cannot change while being
+> > > > traversed, eliminating the use-after-free.
+> > > 
+> > > Why do two changes here, and not just make a patch series?
+> > I did both in one patch because they are connected. Since
+> > pci_find_next_bus() drops the lock early, I couldn't use it to hold the
+> > lock for the whole search. I had to change the loop to fix the locking.
+> > > 
+> > > > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> > > > Signed-off-by: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
+> > > > ---
+> > > >  drivers/pci/search.c | 20 +++++++++++---------
+> > > >  1 file changed, 11 insertions(+), 9 deletions(-)
+> > > > 
+> > > > diff --git a/drivers/pci/search.c b/drivers/pci/search.c
+> > > > index e3d3177fce54..f50e83061b76 100644
+> > > > --- a/drivers/pci/search.c
+> > > > +++ b/drivers/pci/search.c
+> > > > @@ -142,17 +142,19 @@ static struct pci_bus *pci_do_find_bus(struct pci_bus *bus, unsigned char busnr)
+> > > >   */
+> > > >  struct pci_bus *pci_find_bus(int domain, int busnr)
+> > > >  {
+> > > > -	struct pci_bus *bus = NULL;
+> > > > -	struct pci_bus *tmp_bus;
+> > > > +	struct pci_bus *bus;
+> > > > +	struct pci_bus *tmp_bus = NULL;
+> > > >  
+> > > > -	while ((bus = pci_find_next_bus(bus)) != NULL)  {
+> > > > -		if (pci_domain_nr(bus) != domain)
+> > > > -			continue;
+> > > > -		tmp_bus = pci_do_find_bus(bus, busnr);
+> > > > -		if (tmp_bus)
+> > > > -			return tmp_bus;
+> > > > +	down_read(&pci_bus_sem);
+> > > > +	list_for_each_entry(bus, &pci_root_buses, node) {
+> > > > +		if (pci_domain_nr(bus) == domain) {
+> > > > +			tmp_bus = pci_do_find_bus(bus, busnr);
+> > > > +			if (tmp_bus)
+> > > > +				break;
+> > > > +		}
+> > > 
+> > > Are you sure this logic is the same as the original?
+> > Yes, I used list_for_each_entry() that does the exact same thing as the
+> > old while loop, but it let me keep the lock saefely for the whole
+> > search.
+> > 
+> > > pci_find_next_bus() does grab the needed lock here, so why do you think
+> > > this is racy?
+> > You are right, it grabs the lock. But it drops the lock before returning
+> > the bus pointer. So the caller then uses that pointer without a lock and
+> > passes it back for the next loop. If a bus is removed in that moment,
+> > the next call reads freed memory.
+> > > 
+> > > And pci_bus_sem is just for root busses, not the individual busses,
+> > > right?
+> > It protects the root bus list, but it also protects the child buses.
+> > Since pci_do_find_bus() walks through the child buses, needed to hold
+> > the lock to make that safe too.
+> > > 
+> > > How was this tested?
+> > I compiled ir and booted it in x86_64 qemu vm. It booted fine without
+> > any PCI crashes. I will run the same test on v2 patch before sending it.
+> 
+> Booting in a vm is very simple as a vm does not have many PCI devices.
+> Try it on a real system with a big topology as well as a pci hotplug
+> system please.
+> 
+> Also note that this function should only be called when pci devices are
+> being added to the system, so odds are it can't race with a device being
+> removed due to the pci bus lock in the first place, right?
 
-When the process is exiting, drm_sched_entity_destroy() gives the GP
-entity up to one second to drain and then kills it. That signals the
-finished fences of all GP jobs that are still queued, with an error but
-without running them. The PP entity is still alive at this point, so
-the PP jobs that depend on those fences become ready and get scheduled.
-They read tile lists that were never written, and each of them ends in
-an MMU page fault:
+Hi,
 
-  lima f9200000.gpu: ppmmu0 page fault at 0x302b800 from bus id 0 of type read
-  lima f9200000.gpu: ppmmu1 page fault at 0x302b800 from bus id 0 of type read
-  lima f9200000.gpu: pp0 task error 0 int_state=0 status=1
+I don't know why you assumed this function is only called when adding 
+devices?? There are unlocked callers that are unrelated to add (e.g. 
+pcie_pme_handle_request()) but the race window is somewhat small.
 
-It takes a second client that keeps the GPU busy, otherwise the queue
-usually drains in time. It first showed up on Android, when a client was
-killed while the launcher was drawing.
+The port itself is well protected in PME's case but not nested buses 
+underneath it (beyond the direct subordinate bus) nor its siblings.
 
-Release the entities in the opposite order. The PP jobs are then
-cancelled while their GP jobs are still pending, and nothing is left
-that depends on a GP job when the GP entity is killed.
+Another caveat: once this function drops pci_bus_sem, something should 
+keep the bus alive which in PME's case is also lacking. Thus, this should 
+also take reference before returning the bus (and the callers need to 
+adapt to that changes). (Needs a patch series to do those conversions.)
 
-With five clients killed while another one was rendering, the
-gpu_scheduler trace events show 50 PP jobs that ran although their GP
-job never did, matching the 50 page faults in the log. With this change
-both numbers are zero.
 
-The bug was found, analysed and fixed with the help of an AI assistant,
-which also wrote the reproducer and this changelog.
+The change should use guard() though so it becomes a two-liner instead of 
+all that goto/label play.
 
-Fixes: a1d2a6339961 ("drm/lima: driver for ARM Mali4xx GPUs")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Lukasz Michalski <lukasz.michalski@onet.pl>
----
-Tested on real hardware (Mali-450 MP2) on v6.18.39. Not tested
-on mainline, where the code involved is the same. The reproducer needs
-nothing but EGL and GLES2, I can send it if it is useful.
-
- drivers/gpu/drm/lima/lima_ctx.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/lima/lima_ctx.c b/drivers/gpu/drm/lima/lima_ctx.c
-index 68ede7a..ac4bc86 100644
---- a/drivers/gpu/drm/lima/lima_ctx.c
-+++ b/drivers/gpu/drm/lima/lima_ctx.c
-@@ -45,7 +45,12 @@ static void lima_ctx_do_release(struct kref *ref)
- 	struct lima_ctx *ctx = container_of(ref, struct lima_ctx, refcnt);
- 	int i;
- 
--	for (i = 0; i < lima_pipe_num; i++)
-+	/*
-+	 * Tear down PP before GP: killing the GP entity signals the fences
-+	 * of jobs that never ran, and a PP job waiting for one of them would
-+	 * then run without its tile lists.
-+	 */
-+	for (i = lima_pipe_num - 1; i >= 0; i--)
- 		lima_sched_context_fini(ctx->dev->pipe + i, ctx->context + i);
- 	kfree(ctx);
- }
-
-base-commit: e51ed5144bffe60cda785c4f4cf1538450211eda
 -- 
-2.53.0
-
+ i.
 
