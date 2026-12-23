@@ -1,55 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798052984;
-	b=O2iLc+KNtCfzVT7C6Ytj+cOpoQrVe7fjqgb8qJmLgS3O7JJkdC3+6H7qMlkGZ0+iJZ9L
-	 7Kpoqbt7jNXusuCG/ZJf1PL/BR0OIk8Z1UKx31fE7TMop93xCw/HUYjAPAGOCrUah2tEr
-	 c/M1z87ExbmtUgRwpiOQ91k2zPcWSWEvGchuApYW5r0y5Pa+YDLVj4WBcPAwN/tmfzYKR
-	 zuLLT+15ePllcFD3uQ5sV1LH52adsti05/FHFwHQkXfMx7PQzkkFm6xegre0SBSbMvMDF
-	 STgEu4ASGzvcngNMuRn+cSfhTb+MGnV5j8HWUIxYZkz5dQuWHfBaE5imv3mtXHg9nLQ==
+	t=1798052993;
+	b=zd3ejR6GiKlFlCKE4aSRlknblUaRagGSZ1gNPaG1x72vKCDtdR+Purffmoqfgc/b+sda
+	 QdS7KMqKTKhh2Wj7mOBVrG66Xjwem7Cbx4N2T+98Q4pE7bTDUT4loTc6tsiS2Umga4QcE
+	 xU80P15l1nMclM6E9x6xu+MhvuB2V0LciH1iVTfaJYdM8Lyedu3KmJO4jRfLL3PRmQIgU
+	 plT2honn62zB3Qr9Y55/j1zjBgLsqIj63/ticpID0JyrkY/4BT+aLwwDWnXbM3qhHESR2
+	 qp+JqO1VnMJkKVsKuWqOoG7iFXVAp3rKWHP9TrRdvKk/A11Q3DPSSmyd+Q3xmJi4mgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798052984;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=7jnJPUN3SFn1axZuPKPg9W+XDD6aP8PAYmfIMA1xuIg=;
-	b=bqCNtV38N8Hmf5w8y6BKDY/vQgx45CCk9g7Sxq1A5IYJWJ9+shcnrMiRi1buH3CYnibG
-	 6wlukJjGjC30MS1ftrkLOW5o104z96qR0tVuhBsjlB8EIFRt3MXi1Fjvq+fnqFu25N8Pr
-	 g6RrthmzzvVv5TWI+9c+eRJvlIJkuVL/Z3R2o/Jh8bsYNhMcaoayUgIi7M7ALFeAneEJF
-	 ezDTw8NDmt2gVUEWbNKDuxktoFbKZKsLuMbcT9eZZC71EMeuyyehzJxkIFPO5QAOtFiNt
-	 fvPfjtNcgOrczh3Df5pHhXjbwUA7OWBpzwG3cJbPVSHPdD4ncBJnWb2VstLpa7ORZOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798052993;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=OjXymyx7/K5XXdj83pEl+HDDxZkBda+fIqZ2myp+ao41UyQXVx+igLnWKl5qOzadbefR
+	 t4TrB2b/EqZHKr6TL2TlV5KQuaX/M8aiTz8iQZYqJ2i4orSpKQpAGfG08Xow+RI/1ljLn
+	 PRYlp54pMrekRl7gT71xCANzwcm89H+wMQ3yzmgxv9qSHQ0nO7t8TxJLcL6Su4utqphs2
+	 mjd3lFNoNjCcpRH5L91iuLwbf0O+72bvdWV+IjEkFwqBUFdEsTCthU+9OApyQMp06rEVp
+	 /3ivKxYYdS2gj56CIz+3Pj5dJkl2TVL4C0eHQgf/E8PVZK7iIsBFQ9+cL+ke8on0PFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WmnaBrfj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oo7uWtrV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1336606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 19:09:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F173606A31A;
+	Wed, 23 Dec 2026 19:09:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WmnaBrfj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96E9A1F000DA
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 19:09:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oo7uWtrV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DAB51F000DD;
+	Wed, 23 Dec 2026 19:09:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798052984;
-	bh=7jnJPUN3SFn1axZuPKPg9W+XDD6aP8PAYmfIMA1xuIg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=WmnaBrfjPL66jnnLHcBIpO4g240vEUfIHrocfd9SrSmXrSVt6L08OAH0YFJtPsq0A
-	 OxwN8PoYWB+ujmkQ28onLPN7bb3HMXTWTGIUsL/uD50+9R95wFxav+VK00s1hRG0Lu
-	 Je+sxvNTEWdDCIPNdRLsc94gUFOkRclffJOZqDDCk2P4BQHT4BVK/X2i07hQo/dUnV
-	 DRUKColZs6AydXw+vL8rzyLFiYWy+cK8Uy8z6eSJtkBJUNqEdQq57krZxRsX21oqJc
-	 cm9w/4Fcwl1DKdhQ/tGlIxWmaX5awgmGCqRakocAFlhwDdMkgoWJK7Ahy1ZifUXDgJ
-	 /feMZ12cdqS0g==
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c55ca0025c1so352796166b.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 11:09:44 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFHPEFBK43nvoflx8E/j8qHrUQi4MkdE3b82kzmiIpVFTZVKE3uH+y/Q/6enmrS51atNjbz9y0SDRwNfM8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEIPAwMk/sysggz8LyurA4hcTbkfsOS5G68qo/U1B54Swx41/x5
-	1XqrH6x7vE8dVc3BAeadILqzWD62TJjQlZUfa4+SbBXQ5PGOB6tQ5mN6AUwnDbFNMACqfBTH/1G
-	8ytzjITMZ+dpxik+M4xx/DpkpJBU0KrI=
-X-Received: by 2002:a17:907:94cd:b0:c55:699d:1b19 with SMTP id
- a640c23a62f3a-c59ea80529emr548894666b.21.1798052983575; Wed, 23 Dec 2026
- 11:09:43 -0800 (PST)
+	s=k20260515; t=1798052992;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Oo7uWtrVMneAsuoHBkUHE7+iiQjtXh+flBsL4QTzrkbU6YFwPonTt15k7XM8Vix7A
+	 powX7QMIOeP2N27LHLw3mVDuwXL1nkXSH0MDAflM09ppPwwQlaW1ExonWi5d3zWF1W
+	 zkAWbQvC4RTVGhfmcMrxirS7ATDTf/mvgDHwe+yNGIDUQjXDYqaHZ9z41Pmhl2cbaO
+	 +nDLrVRouDQ1UjqxsCZO45vZJA6rXHLowHKiZX4k2Mv/SQ5x9mKcCgE5k45kkLR5G5
+	 9tl4tHMdNr9969Fh21BXFyyp38l3D27tZL0KUnwbhs2iJh9em9S3FONu1tVrf1nlPt
+	 z1BiHWYI+1zlw==
+From: netdev-bot+sinfo@kernel.org
+To: Xiang Mei <xmei5@asu.edu>
+Cc: "Michael S . Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ Eugenio =?utf-8?q?P=C3=A9rez?= <eperezma@redhat.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, netdev@vger.kernel.org,
+ virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
+ co+f9eeccae9ffdde11@bugs.sh, stable@vger.kernel.org
+Subject: Re: [PATCH net] net: virtio: fix out-of-bounds read in
+ virtio_net_hdr_tnl_to_skb()
+Date: Wed, 23 Dec 2026 19:09:51 +0000
+Message-ID: <179805299173.3287.4822257327324137465@kernel.org>
+In-Reply-To: <20261223190548.3010183-1-xmei5@asu.edu>
+References: <20261223190548.3010183-1-xmei5@asu.edu>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,137 +65,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <6b2bdda6.17e21be8.380889.04d1.GAE@google.com> <ayvi1se3RJa6sm3_@seanjc-mac.roam.internal>
-In-Reply-To: <ayvi1se3RJa6sm3_@seanjc-mac.roam.internal>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 23 Dec 2026 11:09:30 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNG5Q4Kih18izR5h0zM0+C64umyQKUU-VGy_ifKtsXoXQ@mail.gmail.com>
-X-Gm-Features: Aa3M54oXg9cCegSIxgUbA4sdAg2f0v3VnChwF90OKaHXmiXZouTALvvWHHroN9o
-Message-ID: <CAO9r8zNG5Q4Kih18izR5h0zM0+C64umyQKUU-VGy_ifKtsXoXQ@mail.gmail.com>
-Subject: Re: [syzbot] [kvm-x86?] WARNING in kvm_requeue_exception
-To: Sean Christopherson <seanjc@google.com>
-Cc: syzbot <syzbot+cc90293880defa8c5eec@syzkaller.appspotmail.com>, bp@alien8.de, 
-	dave.hansen@linux.intel.com, hpa@zytor.com, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mingo@redhat.com, pbonzini@redhat.com, 
-	syzkaller-bugs@googlegroups.com, tglx@kernel.org, x86@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 23, 2026 at 7:03=E2=80=AFAM Sean Christopherson <seanjc@google.=
-com> wrote:
->
-> On Wed, Dec 23, 2026, syzbot wrote:
-> > Hello,
-> >
-> > syzbot found the following issue on:
-> >
-> > HEAD commit:    64d0b2eb8742 Merge branch 'wait-tail-only'
-> > git tree:       upstream
-> > console+strace: https://syzkaller.appspot.com/x/log.txt?x=3D14009983580=
-000
-> > kernel config:  https://syzkaller.appspot.com/x/.config?x=3D745ec80abea=
-45127
-> > dashboard link: https://syzkaller.appspot.com/bug?extid=3Dcc90293880def=
-a8c5eec
-> > compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.=
-1.8
-> > syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=3D120099835=
-80000
-> > C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=3D145e1773580=
-000
-> >
-> > Downloadable assets:
-> > disk image: https://storage.googleapis.com/syzbot-assets/76ed17387ef5/d=
-isk-64d0b2eb.raw.xz
-> > vmlinux: https://storage.googleapis.com/syzbot-assets/1cb98baf26aa/vmli=
-nux-64d0b2eb.xz
-> > kernel image: https://storage.googleapis.com/syzbot-assets/ed70458a0862=
-/bzImage-64d0b2eb.xz
-> >
-> > The issue was bisected by AI to:
-> >
-> > commit 1b30e7551767cb95b3e49bb169c72bbd76b56e05
-> > Author: Yosry Ahmed <yosry@kernel.org>
-> > Date:   Tue Mar 3 00:34:02 2026 +0000
-> >
-> >     KVM: nSVM: Triple fault if mapping VMCB12 fails on nested #VMEXIT
-> >
-> > reasoning:      https://syzkaller.appspot.com/ai_job?id=3D56ebdc3b-0fef=
--47fc-964d-c4a28c3486b0
-> >
-> > AI-generated root cause summary:
-> > kvm_requeue_exception() triggers WARN_ON_ONCE(kvm_is_exception_pending(=
-vcpu))
-> > because cancel_injection (svm_cancel_injection -> svm_complete_interrup=
-ts)
-> > clears exception.pending, exception.injected, and exception_vmexit.pend=
-ing via
-> > kvm_clear_exception_queue(), but does not clear KVM_REQ_TRIPLE_FAULT, w=
-hich
-> > kvm_is_exception_pending() also checks. During nested VM-Exit on SVM,
-> > nested_svm_vmexit() can request KVM_REQ_TRIPLE_FAULT (if
-> > nested_svm_vmexit_update_vmcb12() or nested_svm_load_cr3() fails) and s=
-till
-> > queue a pending #DB when vmcb01->save.rflags has X86_EFLAGS_TF set
->
-> Nice.  That explains why nVMX doesn't hit this.  Needs a comment, but I t=
-hink
-> this is what we want:
+Hi!
 
-Admittedly I didn't spend a lot of time analyzing this, but this feels
-like fixing the symptom. I think there might be other ways to end up
-with L1 events and a raised KVM_REQ_TRIPLE_FAULT. My LLM tells me
-there are, but the scenarios are too complex for me to digest right
-now (nested_vmx_abort() raising KVM_REQ_TRIPLE_FAULT and
-kvm_check_and_inject_events() still handling an SMI/NMI?). Those won't
-trip the WARN but it is still corrupting state after a shutdown is in
-progress?
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Why not prevent injecting events if there is a pending triple fault,
-which is probably the right thing to do from an architectural
-perspective?
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Something like:
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index d99ba2cb239ea..dee44e5ec58b7 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -7654,6 +7654,16 @@ static int kvm_check_and_inject_events(struct
-kvm_vcpu *vcpu,
-        else
-                r =3D 0;
-
-+       /*
-+        * Bail if a triple fault is pending, e.g. due to a failed nested
-+        * VM-Exit.  vcpu_enter_guest() will abort VM-Entry anyway, and
-+        * injecting events can corrupt vCPU state (e.g. enter SMM or deliv=
-er
-+        * exception payloads that cancel_injection won't undo) and trigger=
- a
-+        * WARN in kvm_requeue_exception() when canceling injection.
-+        */
-+       if (kvm_test_request(KVM_REQ_TRIPLE_FAULT, vcpu))
-+               return 0;
-+
-        /*
-         * Re-inject exceptions and events *especially* if immediate entry+=
-exit
-         * to/from L2 is needed, as any event that has already been injecte=
-d
-
->
-> diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
-> index 81d768ec8241..d5470919919d 100644
-> --- a/arch/x86/kvm/svm/nested.c
-> +++ b/arch/x86/kvm/svm/nested.c
-> @@ -1459,7 +1459,8 @@ void nested_svm_vmexit(struct vcpu_svm *svm)
->          * right now so that it an be accounted for before we execute
->          * L1's next instruction.
->          */
-> -       if (unlikely(vmcb01->save.rflags & X86_EFLAGS_TF))
-> +       if (unlikely(vmcb01->save.rflags & X86_EFLAGS_TF) &&
-> +           !kvm_test_request(KVM_REQ_TRIPLE_FAULT, vcpu))
->                 kvm_queue_exception(&(svm->vcpu), DB_VECTOR);
->
->         /*
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
