@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798021642;
-	b=Mu5SEbzoqtybYkxkt1TUCBULxJIjQiJ9Bp4NoAo0Q8e9ccXiK8qIIdGUqwsLDLHpHZg6
-	 eh98DmuCfRKHED24tswqvYDFoVFEmwG6GWkTWGEa6mmp7xQdtSR8vAsfca+nzaPp6g4La
-	 u4dS7i2mfqazJvhlfcsiaUSjwZF2QrQ69CexIEe+40gUVE+5FcG1ozN/SMSs5+usV/ubh
-	 /f3pfLOJPKANjjDOD89iYmr+OH6t1rz6ELyW6Bec9o4+TE4m03MreZRerjYL+3faZd+rt
-	 ONmaMXwrPoRBMYO81iJwVPn5T0YrCnOn1MlJOidxpkfUX2bJfo7jgPMtgSlbIAJQWkQ==
+	t=1798021723;
+	b=0EeISkZB0ysP5fCxyMiNS3NGiTfP4FNnSDstLllryAcQJLCh3HRCScl08/gN3R86ysTs
+	 WOD2V0Rc9iSq7hP1Se6VnXfEuQH1qj0BEV42tbhJPavSwKnA8MzqDroDQMhT2vMw/tPXi
+	 ExPr4IMGJ0IrFAXGN7qKuaz4DpWAMvqY38khjgyeHFdROHXzGxlDLYLAZ7rT0Ygi8Zbjy
+	 j6Nx6T0gF0ZYi6Os4Wp/pNM4tQcSXfr64TZqKRc/6YgKn7kg9ivorim6KTrlnKRwIzOJu
+	 0ccwyhQJtJ9rsIyA/WlZT48gexhPpw2uGdavnfxKFThncF+8B1m/TAz8faFazN5lfPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798021642;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ycDhDeLj+asz5oGz3ji0R46WoZi69D3DXZu9yf2JZko=;
-	b=FuAVq3Nw0pB1/AnXB+5R8LnD+mo7CTxQPF5/RMlr96HiHzQ53IuJqpQaZX9StFq+OCYS
-	 lg2felfPpccOkl0KNm3Eo5fbnapy5RRR4seyiykZLK4P+Qthk2mRdepVXvSw50vLOCeK/
-	 3MO4RXAFeosT2+gR4JsTY6R/8pbYi0Ebmu2nVqQkqzfNXMHyiEhdwshEKRXqOBLyvwqji
-	 0ZuFc3+PvguCz0JmgNGxwVLkyNh/nioso427Y5enwhqRu7rEdGCvtgA7ADfpNcoKrHje7
-	 ZVHmjbYn07aIpeL6Q74wN1mSLo3lVGZPdMWDAG8IdjtlbMW/+l/lFLpDqzi/4kQfKRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798021723;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pQpa2ssTQ8I8OYeET9dClrZNvJ7FdOwzpa1YKidum6I=;
+	b=Xu8w3gfU5jugPfFUwCclmbt0u+IPts6IRTPSc0qz/grE5nI5hA+teyJ7w8s7VcR4sojV
+	 AR29zvxhfRFZiQgc6Mm6IHVt38dMyXEHfmARybQQtu6VJsi8N8w0EAKPEumTPLVd85DWM
+	 fT1U2o/ZvO+9z84OxkpcGrJAPAkD5R86Nm4lEI3rlfMzdH9PqPbB0m7Nuh3sWs2yRbcmj
+	 lH/x4U3yIvEJDHzchYVdTKYUo/jro83T8aWUl3db/VoaDrjSlVcP/AgBSVWdgpyYI7B21
+	 UK0jg5kK9KmycgLtrSC/rwWCiAZskb0MgC74eGrdWzyX1RO7UITFl3j1Z8qBueJC4gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YTD1MH3r;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 46E95606A333;
-	Wed, 23 Dec 2026 10:27:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46E95606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=PVJbw7wg;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF2F6606A333;
+	Wed, 23 Dec 2026 10:28:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF2F6606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YTD1MH3r
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B0190152B;
-	Wed, 23 Dec 2026 02:27:11 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 8B0663FA21;
-	Wed, 23 Dec 2026 02:27:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798021634; bh=FD5W1994zsmxDthgFLKfG3T6XGEFa9kaNUmdVLk8PE4=;
-	h=From:To:Cc:Subject:Date:From;
-	b=YTD1MH3rOi3fDFJh6/RovHWa1a6ccsop7GyFvjd2Wast0bXI9udg5oYqHvsxedbMO
-	 JDIc+m5r0oZ0DV0hVXjmuJZpd6cF1kUXlM1ZJLqErgZytXAqQjO2ROX2OVGNuOfjSN
-	 1UVVe2TWusO3SSviALs/0HgZM5Fdl1zSqZuRZirw=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: nd@arm.com,
-	Jia He <justin.he@arm.com>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
-Date: Wed, 23 Dec 2026 10:26:53 +0000
-Message-Id: <20261223102653.63935-1-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=PVJbw7wg
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 62601C9341; Wed, 23 Dec 2026 19:28:40 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1798021720;
+	bh=pQpa2ssTQ8I8OYeET9dClrZNvJ7FdOwzpa1YKidum6I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=PVJbw7wg/BkumJCHfKvqBN6k3KcpkqRvFu7s85pBi2VfoIH3Z5mxoPXz5lOAoF2Qk
+	 Da6txabep7gkp3Yo+8boP3gsrwxIrlRrODcSDhDhHTt6FCjOVeczrP1FqHDN3U4oGF
+	 toptiNeysSHV0YTT/4rRF8J+qiPU9HdLGyYDl/S+yWnQ6ec0gq5nPJCNpGrobZYpd5
+	 XOcC6GcYVCmyerSUzTBz2eZGLnHh07IYs+p/fs8IHYqr7t2DzHn/SxjYSVRFZx4uGG
+	 v19suRUm4D68Q1TLLAguuE0co12G1WG0w82H5X34a2DwgbKDBAD+GjPKcw8lnvUMqC
+	 4XYjMkjjw/hBQ==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Christoph Hellwig <hch@infradead.org>, Chuck Lever <cel@kernel.org>
+Cc: linux-nfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Jeff Layton <jlayton@kernel.org>,
+ NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>,
+ Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>,
+ Christian Brauner <brauner@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+ Andreas Gruenbacher <agruenba@redhat.com>,
+ "J. Bruce Fields" <bfields@fieldses.org>, Christoph Hellwig <hch@lst.de>,
+ Mike Snitzer <snitzer@kernel.org>,
+ Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: Re: [RFC PATCH v2 0/3] NFSv4 ACLs between filesystems and nfsd
+Date: Wed, 23 Dec 2026 19:28:39 +0900
+Message-ID: <20261223-acl-reply-hch-1@snowrabbit.org>
+In-Reply-To: <ayk0JP-aCenlzl6h@infradead.org>
+References: <20261221112732.23296-1-zakinko@snowrabbit.org>
+ <d3ad0ac5-5666-4475-9a4c-c5a04ef0e6f9@app.fastmail.com>
+ <ayk0JP-aCenlzl6h@infradead.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,47 +71,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-An L1 hypervisor can use ICH_ELRSR_EL2 to find a free list register.
-KVM reports every invalid LR as empty, including software LRs with
-EOI set. If L1 reuses such an LR before reading ICH_EISR_EL2, it
-loses the EOI indication for the previous interrupt.
+Hi Christoph, Chuck,
 
-Arm IHI 0069G, sections 12.4.3 and 12.4.4, excludes these LRs from
-the empty list. Report each invalid LR in either EISR or ELRSR.
-Count both sets of invalid LRs when checking for underflow, which
-depends only on the number of valid LRs.
+Thank you both for explaining this.
 
-Fixes: 96c2f03311de ("KVM: arm64: nv: Plumb handling of GICv3 EL2 accesses")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jia He <justin.he@arm.com>
----
+I did mention ZFS in the cover letter, and the inode operations in v2
+would have been open to any filesystem. I understand now that this is
+not acceptable, and I am dropping them. I am not proposing NFSv4 ACLs
+for the VFS or for local filesystems.
 
- arch/arm64/kvm/vgic/vgic-v3-nested.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I would still like to ask about the re-export alone. Christoph, you
+recommend a userspace server for it, because translating to the VFS
+semantics and back does not work out. For the ACL I tried to avoid that
+translation. I have reworked the series so that nfsd hands the ACL to
+the NFSv4 client directly, without going through the VFS or a POSIX ACL,
+and the server underneath decides what it means. All of the code is in
+the client, nfsd and nfs_common, and it has no interface for other
+filesystems.
 
-diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/vgic-v3-nested.c
-index 82bfc4d4f122..2e1fdbbad83a 100644
---- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
-+++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
-@@ -150,7 +150,7 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *mi_sta
- 
- 		if (lr_triggers_eoi(lr))
- 			eisr |= BIT(i);
--		if (!(lr & ICH_LR_STATE))
-+		else if (!(lr & ICH_LR_STATE))
- 			elrsr |= BIT(i);
- 		pend |= (lr & ICH_LR_STATE) == ICH_LR_PENDING_BIT;
- 	}
-@@ -192,7 +192,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
- 	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
- 		int used_lrs = kvm_vgic_global_state.nr_lr;
- 
--		used_lrs -= hweight16(mi_state.elrsr);
-+		used_lrs -= hweight16(mi_state.elrsr | mi_state.eisr);
- 		reg |= (used_lrs <= 1) ? ICH_MISR_EL2_U : 0;
- 	}
- 
+Chuck, in March you wrote that you recognize the need to avoid ACE
+mapping when NFSv4 is re-exported, and that you would accept a clean
+implementation of that. Is that still something you would look at, given
+what Christoph says here? If so, I will post the reworked series. If
+not, I will leave it there.
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+Regards,
+Showta
