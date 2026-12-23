@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798003595;
-	b=xvrlz3yOASwbJKkWpUmPZXjpcJVJMdcwIQozbdvF+bGspcjGNiZRoJ3o1WL5OqOC+zpO
-	 TVD96CUsF+KuU+Irp8f7NJfllUP0gHwhj5hGpmLpLMwiP/dB2IRpoUZeB6pESMzutXcTP
-	 e5M6rQCcU3BJVmH6YSADYuJGBmor7FVkfzlKB2ha4+Q6qToz3uKZFRE/un9Fr32iPeoVa
-	 sSyMl10e9yaX3S5NqhBiwH2QHnrVjE6CK+dFjjNI0YNkxHg9K7mjFbIqpfe5ExUAqhxR7
-	 SrLHqR8a7eiozqkJk9KCxmsjwnvPbkDjMfyJ3WfPLYSfWC1CEjI/CZ+iK6EWBmzVrwQ==
+	t=1798003596;
+	b=K2PcUo/aq/GrULovsi4mFtclMpJHJgS0La4xcTFnovnpExv+iLr8CvFpd4vEwzN28ate
+	 gZk+1xm5+51VeLdAsPXlnsKNzSsQ8Qv4yaIL1BIXMyytHIr7ZCLMP7EhZVJLcdvwyBgrM
+	 4ur4CUR8nh59z679Gu31HLimEuwgLo/nn/Cal5FBOtOhueWiLc+k4hl1i9uJh5Lohctdn
+	 Ve+WoCjuUt9AjqRWqemHH0uHfxgkTo9HL16VW09YZBbCpK7QitkXoeT4rLu1lft7J+eTE
+	 J3Xyam/T11siFqql90Tk+tPfhTYPOpfZaF8RaUAAC5BF1OYD40uqsyfvp3vOVH9cHuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798003595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798003596;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=2RL9Hf1tWsoEB+GzwDmdBJsgMHzSW5riUBw2Iw7VDRM=;
-	b=mCkPvIwHwRkrWtfXTJbaqsZdopDk9zRYgyN0iQcqFGt05R+KtS03L9bVsCJfkFIH0AzH
-	 FoPayTEzerG6jfkeh9TssHJQGiHGjHsV+xk0VKd2fmNpYyo7XNzORpftqW6HNqKSUa1Zc
-	 DUh12wXcelHiahHuUe502RKBuvq9vqdBLJzaUP2bhRepFg7uDm3JPnM+dzIaGbwX91pBJ
-	 D6d2quymAF/FhhEPz1l9qB142jmjUdCU3DqsWGD0u0Ds/86NpfYc4wgb/wUeqUoB97B3f
-	 RMZYijIYhmv7wxj1/Q4l/HscGX+7fxvKtnMT//IGToyAfBCGudCm0yfY3L7ZiAaPKew==
+	bh=/y+CG3RnsRWIDjc9NJS/wT68hwGa54Xw5gFXO69tiAk=;
+	b=hCHlTO3GJKypnLyRQzH0RQzcsBmKLqxV+ue3duKhZ5PhpomjySwgUs2xzlFxKEQMkGes
+	 JORh/VFFSIVz9kILriJrd7dUtBe49wi/he7sGxg+K4uBa55RtRI0b4njUZr4xMOF2TD6T
+	 owlRLTy3gE97y26Awr3GBtxXmKhU/mRMqM7M5l7Iiiqhemi9Cuc2+m2/x+vVScLGEmj44
+	 O4HOejqCo2skLYdKqYuB4xZP43WuUFPYt0oRgLhfqMwyUm6M6J2WI6aobqNyXTILdXE8N
+	 SqNV4CRlTg+RCJJDU1fhGhB/ISEok8/g6rQC+b4Q0uwL7ldLWhCXpI2X9gWD0Um7fqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lvAEI6uO;
-	arc=none smtp.remote-ip=209.85.215.197
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=A01Xb8Py;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E49B6606A682
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 05:26:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E49B6606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B23F8606A68F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 05:26:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B23F8606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lvAEI6uO
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce43b670e74so856691a12.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:26:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=A01Xb8Py
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f78875d311so5498055ad.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:26:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798003594; x=1798608394; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1798003595; x=1798608395; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2RL9Hf1tWsoEB+GzwDmdBJsgMHzSW5riUBw2Iw7VDRM=;
-        b=lvAEI6uOBiPTq+ZbIk4R0SKq5wzH5CLosR66lKdRHnrjxpq51uKcx/XenHjK7FlXZb
-         oq8ebXPvGDSqcdrCKcy1HfEXmPiqVDO6ILVDdIpEJZixNZPEWSS4kQiyaD5FN6Q3+MXq
-         5ObKGIQ9ftQYHUCSs39jw8Jxm1IgmdLbvhELRR1BV4BhBuyyLfodEirUN2ub5g+YcSKM
-         eN5o/sHzsqCzXv4SEEGGYiOSLXq3XWejoLg5K5cjDuYBHctDbgBKHp4FUtfj6LfPjNjF
-         e7HPrFmmSCPdZXx3fot07HtAPYBnd5vb9m/ClIS/Wy1U5AC9zzbUu6ms1G4rKv6Awn/q
-         9hBw==
+        bh=/y+CG3RnsRWIDjc9NJS/wT68hwGa54Xw5gFXO69tiAk=;
+        b=A01Xb8PygcKV50oA5IOM/HvYGf/QBz36V9HzTQ+spK41XIkg4zEvWshpfvTcpJ1Bdi
+         qaXhp8KUgNtj/laN1VnGJzd8kfOW1q3vfOvf7l0MXu0P7u8aIIzC3FNqa7OEZSZTznR3
+         0hoM9w9X9MWwsoPSrPopqMcme+bvX7k1SYG6Y9s89aonehmaydj/lvQOHSN7MR4dQ6Jq
+         e+fbfREoqNmieD+plFuECl3wEo6TsL/OXiBzcG79ZRBB5J/TrL8bv5rXFepozikLJ/ni
+         lXffOoSuJe3T+zUeJgiOD9Rs/bGLmZ1Zzu/EX7QrE0q5pWK065Vm3xZh59M0z4RZ/y/F
+         WnzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798003594; x=1798608394;
+        d=1e100.net; s=20260707; t=1798003595; x=1798608395;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2RL9Hf1tWsoEB+GzwDmdBJsgMHzSW5riUBw2Iw7VDRM=;
-        b=oE0szwTvlGrXr+DpL17knMFRa81MT8ZwKCzb/ANWDuZHHmeeWYs7gUDDXHZvbj+Xvd
-         Z9egVoqAyrS6qRHEEJkN1p0410WkV9Ky1PQP91dyr9p30IOVIImVRpaIHJFdTHxoVggh
-         uRHr55DRH+0GbKFVIipW0mQ63HxOoN0e4JRmzDwxxGiA69xFzOpIwGSTT+k+2I2pYC/s
-         XnuJoTmKPWrGU7NTQUYpnp7v5Bc2PQNLvZ8lmGglOMGWyBOOc5tttfiR5VNJ/4HJ9PSd
-         eOlPuftWKgM3OZ8V8rt4+JhIEJxkHXc4sF6beVjVIBMnBxxQu8ftrwyG8J3ZOJAVMPZZ
-         aYlw==
-X-Forwarded-Encrypted: i=1; AL+hErFNKRzD0NT5UMbcvMXRlVLCa0AsQs04bDgskVgiPrXddJygkF5yPHpGtUQAIamP4aly2l1Xoz8lUPJ4xbQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHCl5kkhICa2/PvzyJ9WOXYNZoY0pdfE/wzquB/z4EYVl4eNBJW
-	kRKdESCUMf2LOjnm4yUn2gM/X/TZHk+720Hy7mxy0jcVVb10uMYXh2u1R8AtgzP7iFEflpsrBBp
-	2wzI3hKn/s0KhiMwf1DIcQ190XEuuuY1PtA==
-X-Received: from pggo31-n1.prod.google.com ([2002:a05:6a02:829f:10b0:ce1:4a41:7737])
+        bh=/y+CG3RnsRWIDjc9NJS/wT68hwGa54Xw5gFXO69tiAk=;
+        b=MDjJeRhX02J7JjUlaFHeHa8hqjJUafO9ApWC7t6xqODw/9vxRD6UhIw1ksBeWlkH9G
+         Z6FaqpxhfMXcSggVaHSatMN+o3eRg0It9jQx1Vt6o9Ue7TYQcpONH3wUy7Pi+uxUkhqC
+         wA3Rqq5XSFze7mC2LThlCypn4mKuAwUxcB0kmOk1WROI0/Fs2TNImIQURfftn3jKkrkR
+         2aP8810NhON04dX1mdCeq6jyKE+u1Ofad78TLZG/giD0eURJtFDNxOszztPWI7kwrFXD
+         IL8txuaHhxgAN9qmckSJGbdzpAMfbE7+c9ALWxC0pGEJNlbbmkFI1PT0lBpw0MHzY3j5
+         h+3g==
+X-Forwarded-Encrypted: i=1; AL+hErHCAvfPbtfGzZWYvDcpBcnaYDujMhnHIEzuvcxc56uiHh0irkq/BtD/8fciMrpHTVxshwHXTaJL2edKkxM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUBuZ67VnUuyGMay7FjFeHrGi0Du6f3cWYKhVozCgbtDZx0yuz
+	hr2z+aKXugGrKJScyqnIi2U9id+8ZQ0q0s5J492CSNRzq2+v3UzzSOZSjBqrw1cee5hTLBdLEx9
+	UzZ2suKTFCb2EqdkmG0OlvhcPYQ47kEve7g==
+X-Received: from pgjb14.prod.google.com ([2002:a63:cf4e:0:b0:ce1:5095:5532])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a20:e212:b0:3fa:c74c:7564 with SMTP id adf61e73a8af0-430dd41b1famr3991548637.44.1798003594171;
+ 2002:a17:90a:d00c:b0:3bb:8e3c:38c with SMTP id 98e67ed59e1d1-3bbbb9da8b6mr3810204a91.57.1798003594859;
  Tue, 22 Dec 2026 21:26:34 -0800 (PST)
-Date: Wed, 23 Dec 2026 05:26:30 +0000
+Date: Wed, 23 Dec 2026 05:26:31 +0000
 In-Reply-To: <cover.1798003391.git.rathodpriyank@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1798003391.git.rathodpriyank@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <b9d229d250cece3545297c70748e1f3646a21ab2.1798003391.git.rathodpriyank@google.com>
-Subject: [PATCH v2 2/7] PCI/ASPM: Check for saved LTR state before searching capability
+Message-ID: <d20fdf23016db137d568fd6ec1ea4f1742e0d863.1798003391.git.rathodpriyank@google.com>
+Subject: [PATCH v2 3/7] PCI/VC: Check for saved VC state before searching capability
 From: Priyank Rathod <rathodpriyank@google.com>
 To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
 Cc: Mario Limonciello <mario.limonciello@amd.com>, Lukas Wunner <lukas@wunner.de>, 
@@ -90,37 +90,39 @@ Cc: Mario Limonciello <mario.limonciello@amd.com>, Lukas Wunner <lukas@wunner.de
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-pci_restore_ltr_state() walks extended configuration space before
-checking whether LTR state was saved. On functions without saved LTR
-state (non-zero functions, Root Ports, Switch Downstream Ports, VFs),
-this wastes config reads and stalls if the device is unresponsive.
+pci_restore_vc_state() searches extended configuration space for MFVC,
+VC, and VC9 before checking whether any Virtual Channel state was saved.
+On unresponsive devices without saved VC state, these three capability
+walks generate unnecessary config reads and can stall resume.
 
-Return early when pci_find_saved_ext_cap() returns NULL, matching
-pci_restore_pcie_state(), pci_restore_ptm_state(), and
-pci_restore_aspm_l1ss_state().
+Check pci_find_saved_ext_cap() before calling pci_find_ext_capability()
+and skip the extended capability search when no saved buffer exists.
 
+Fixes: 425c1b223dac ("PCI: Add Virtual Channel to save/restore support")
 Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
 ---
- drivers/pci/pcie/aspm.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/pci/vc.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
-index b039b57f8466..60bed5248a59 100644
---- a/drivers/pci/pcie/aspm.c
-+++ b/drivers/pci/pcie/aspm.c
-@@ -58,8 +58,11 @@ void pci_restore_ltr_state(struct pci_dev *dev)
- 	u32 *cap;
+diff --git a/drivers/pci/vc.c b/drivers/pci/vc.c
+index a4ff7f5f66dd..d61e5c9a6b3b 100644
+--- a/drivers/pci/vc.c
++++ b/drivers/pci/vc.c
+@@ -395,9 +395,12 @@ void pci_restore_vc_state(struct pci_dev *dev)
+ 		int pos;
+ 		struct pci_cap_saved_state *save_state;
  
- 	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_LTR);
-+	if (!save_state)
-+		return;
+-		pos = pci_find_ext_capability(dev, vc_caps[i].id);
+ 		save_state = pci_find_saved_ext_cap(dev, vc_caps[i].id);
+-		if (!save_state || !pos)
++		if (!save_state)
++			continue;
 +
- 	ltr = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_LTR);
--	if (!save_state || !ltr)
-+	if (!ltr)
- 		return;
++		pos = pci_find_ext_capability(dev, vc_caps[i].id);
++		if (!pos)
+ 			continue;
  
- 	/* Some broken devices only support dword access to LTR */
+ 		pci_vc_do_save_buffer(dev, pos, save_state, false);
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
