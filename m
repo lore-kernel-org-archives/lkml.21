@@ -1,175 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798007376;
-	b=VLcjvLWecqAgGyDld71gy/CBVF7Yj2YK72+InLYaDsS16zYAxGeRT6Y37cKX0ZMPsgFy
-	 GAs0AmpTpeBtTCFjxTEOIOlnBXEA00lfawSG3xB63kHt1g2jb7aOex1TS8HgZ8cuytl6M
-	 4eoqqkWRly/6Rc2pW/xMAFTizWBPxw9eLVHUD26TTOzKtQvss4yUAB3BZOebh7zaAqa56
-	 jxr05n299gcNYyDcG9TXckUkoVhAo3XP3fk4R9jgCJwXcHhKSoMtMzwvuYGcNKbGN/04Q
-	 XXHyfxIPV/ZYIUwN9GQhY9iP2W23XTdlP46re8HQRHIPvcJB/HHciGpAxvQEbRFBZfA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798007376;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Deferred-Delivery:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=yU4bdVdjZ2/b6Mb/vpDBT8gp5cVABXkt9gHvbQNYuk0=;
-	b=IqPNeYm9sQJgqo2ujMErwYjcH4fE7l21uE30lLUBCyXHnljNnYHnENF4/EccQu24flPX
-	 cKvMUyTynY5DYZG39J/AFQgN0nHlaAvmTS8UKHjpf+kBo0gxnKAKbS+VRkjtVOAI+ik5T
-	 GjbcY0xTv07Efj/QCSzwrPaZq+jxK7emO6xYEUoQ/zXOkeUfjULNVZWDo9VvmbDzbNC0Y
-	 pIbBDHnEt9OfXl9DA6PrEZCKMkUkEVsyUXSZzX0xS52bohavHQ+aZNHEvQkk/S6yS3rLy
-	 jCRAD+xPKDD1J7iKKyVNG4NKpEqxalRAPymXZd6MR2zs5Al6inAnATzVaFyfIEjihCQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=selector1 header.b=kKqHRO4P;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.52
-Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011052.outbound.protection.outlook.com [52.101.125.52])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798007377;
+	b=FBJFAC3XDGaSfuWX1FvJ4RQzer/h0YSi3dQl3K84Dryt7m4PQiJyNDEi3e4UKN5vDohT
+	 TZgYqxsOND+IWRld98HDFFamEPjWlB+zujgbp/GIe820MS/djZgJlBO9MtQGS/K/5+U9Z
+	 Yg91n4PkondA5LROK9SBvGLi5+eVy0hddhxsPCzm0XMHF6mvH5XtcgzEwB7aO7HpxBEFD
+	 UrRQ16KWMrjNdWrcfQxk4uTx+wGrdzRRYM9RbIx0a93JUc3efx6W8z2Q8jeSdxWf+1zeK
+	 j7OVbC3UTXXaH2DPuizJCzr9eNYExmuZ4kQTMmk4faWHsCBLVbxpovNXGMtYT2DBMKg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007377;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=l2shKqtDAaf8L/ZzTvirtYzIPedAe061BWGCcFx4p0I=;
+	b=wbAvMCi/G3HX7th1PiPB25J3YKLEx0K4eXYBtVEgSNmmFaPDEy3Pz1f8cLe2ZBiapRBf
+	 iiKINwJpIswtCP6jPW1/SVOIUFqhiMIOPvxDpHpQPtCqxJBzBKZT9B5QtaoOim5f1nJVy
+	 Tq1F0t6+Mwr0pB8QC5xt17Z/tsNNHN2qqEGxdjGV25OBOFEEcQ7zEbL6jOsYGlnI8mPBx
+	 rf4rOcm8gv+5FHT/KaPs6fbrRYXOJGZaD1ZXhBJMXDmRZ/77pdO84F8NXre7YVWHTlCPs
+	 ADReM8vXlGeYvBqcuUjTCHNlDUxVLVemqkV5AeSdA+lGXPC9y8bvD/Rb2S97jejwgLA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y88apjvk;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34E81606A31A;
-	Wed, 23 Dec 2026 06:29:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34E81606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0475B606A337
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:29:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0475B606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=selector1 header.b=kKqHRO4P
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IMBk9s9zy+v69TAnC1bnzn8r3XO+fNuPoq+BJEFVYnQIhYRQBWKjApTRIDFx2DrT9soOF77nZ1B5FD/PyfigX2y7j5wh5kb5GrhgNMbloWdCHDi6onm5ZHGC0wAycqzb4gun7BxYlm7SMtAJe5hVbP/wKDwlLnGaGmo4DQrlG3Gm7Y8k3xewBpkwZ6Zges8o3BqyKc83NkERtIGgfHvTyXE6G21E0313bZpNpZNn5APyMinn7zevTMj7xayeobBlj7TvVC98Etla7Qenp0fdyNzi5EfnvGb2uuzTXeISSIyrfzT1pbYvAlyzFQcGOFg+EpPdqvo3D4Wjhef+pt5/Bw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yU4bdVdjZ2/b6Mb/vpDBT8gp5cVABXkt9gHvbQNYuk0=;
- b=p0OVbLMmB/IrQiTnZp9YdWhkw3hVKROq00pBZWU54duiaL1Rtl0HQMb0mMrl67tOpWxNC+8Z9OCOPD464s1NLeE5jD4oFriW+XWa9F3Q0yTuy9XBYVKYe2QNOIqs1FRRNx5lUGIpBjF60EDDmViyO97LzZrpTtFTICcA0KR/tIW/kRs3huR9RF93Da72eQo9gPmmr1o/t8fW3sRNRaaQ+OverNeXWOK1BWQ9sdwd1KmDLwSLhUGxTcUCwK1iFHwEOKm/7SNfGt0fSkYSyFzn8qT4dDy6+8a4MwTG35r6UHPp3ONYgP0ZTnP0n/9ItMYrdc+y9mu5NJaHM/nCMhzZiQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=fujitsu.com; dmarc=pass action=none header.from=fujitsu.com;
- dkim=pass header.d=fujitsu.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fujitsu.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=yU4bdVdjZ2/b6Mb/vpDBT8gp5cVABXkt9gHvbQNYuk0=;
- b=kKqHRO4PtmNvJFWdEktwKSb0nqtpnEtRo437XwP70RrKiUzofKSou8SfKBDCZ+/1kygUaMwqpa4o53k7DNW9fVfnAMjgwgFHwlq1MgeyGrmebyHjBQGla0eNpbN+YIJh8twY6DAV+vCcosISUuU3A8aHu75BRWmMmC3fx5Q7zI/5m9BlMEEJE2sOhoCjQHmQzGefw8V7EBZp6zbG9wdLtkwJGE26s3JXL++e20/DB/HLlkOOGURnHYUl13QxM7pTg0TeCINzPfqmnr9YMDOXtHR3esgb8F1/TOCAjyKEE45GKHC8pM86Kqvxq73sUjiHWYDltw3YUYbOSYtp44R7Ww==
-Received: from TYKPR01MB884413.jpnprd01.prod.outlook.com
- (2603:1096:405:3f5::24) by TY5PR01MB18393.jpnprd01.prod.outlook.com
- (2603:1096:405:3e5::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
- 2026 06:29:33 +0000
-Received: from TYKPR01MB884413.jpnprd01.prod.outlook.com
- ([fe80::c712:1f24:a770:a4c5]) by TYKPR01MB884413.jpnprd01.prod.outlook.com
- ([fe80::c712:1f24:a770:a4c5%2]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
- 06:29:32 +0000
-From: "Tomohiro Misono (Fujitsu)" <misono.tomohiro@fujitsu.com>
-To: 'Will Deacon' <will@kernel.org>
-CC: Catalin Marinas <catalin.marinas@arm.com>, Mark Rutland
-	<mark.rutland@arm.com>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
-	<skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Marc
- Zyngier <maz@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec
-	<radu@rendec.net>, Oliver Upton <oupton@kernel.org>, Fuad Tabba
-	<fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
-	<seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
-	<yuzenghui@huawei.com>, Vladimir Murzin <vladimir.murzin@arm.com>, "Kohei
- Enju (Fujitsu)" <enju.kohei@fujitsu.com>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-doc@vger.kernel.org"
-	<linux-doc@vger.kernel.org>, "linux-perf-users@vger.kernel.org"
-	<linux-perf-users@vger.kernel.org>, "kvmarm@lists.linux.dev"
-	<kvmarm@lists.linux.dev>
-Subject: RE: [PATCH v4 2/5] arm64: tlb: Add tlbi workaround for FUJITSU-MONAKA
- Erratum E#030001
-Thread-Topic: [PATCH v4 2/5] arm64: tlb: Add tlbi workaround for
- FUJITSU-MONAKA Erratum E#030001
-Thread-Index: AQHdfjFkBgcZXxm2+US9wWl/mI75ebdfwh4AgAqDM5A=
-Date: Wed, 23 Dec 2026 06:29:08 +0000
-Deferred-Delivery: Wed, 23 Dec 2026 06:29:08 +0000
-Message-ID:
- <TYKPR01MB8844137E8D4D3EE7B0AEA5BB2BE527A@TYKPR01MB884413.jpnprd01.prod.outlook.com>
-References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
- <20261127-monaka-fix-for-upstream-v4-2-3395c415bbe4@fujitsu.com>
- <ayKOftiBboFbiEgj@willie-the-truck>
-In-Reply-To: <ayKOftiBboFbiEgj@willie-the-truck>
-Accept-Language: ja-JP, en-US
-Content-Language: ja-JP
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_ActionId=8fbebba0-1378-43ab-97c9-d039ce2153f9;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_ContentBits=0;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_Enabled=true;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_Method=Privileged;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_Name=FUJITSU-PUBLIC?;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_SetDate=2026-12-23T05:47:36Z;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_SiteId=a19f121d-81e1-4858-a9d8-736e267fd4c7;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_Tag=10,
- 0, 1, 1;
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=fujitsu.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYKPR01MB884413:EE_|TY5PR01MB18393:EE_
-x-ms-office365-filtering-correlation-id: 4ce6358a-ce7f-46d8-9eee-08df60be1b3e
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|22082099003|18002099003|38070700021|10067099003|261022075727099003|261102123227099003|261021121427099003|261009223027099003|261022105027099003|261026140227099003|261028144727099003|261026121527099003|6133799003|4143699003|56012099006|11063799006|3023799007|1580799027;
-x-microsoft-antispam-message-info:
- lA7hWbT6rhfS6eIL49nhd1SSq9JmxcXDDIMzdxxjdvl4QVWnescucf35JBf6OvZPjaZXkWhqDj9uocEBiflUMM6Vh1pBOf5hhHyApdo4K+jTDwf1e1kWt6OUeo1Yi0/i39Yu6nP3vkzI1R7PWODxYEq0to27Uy5VZsVShyNsNyWAdh7bZB8C/VeXsnVB0aJtTl0O3KJ/WHklooEbN2ftBY7idS78N4vaode2kYECLRpHIVmtGbpH9w+Sr9sN3WYv3wng2ZoMlidOe+fwonwrkmFqTGuR/jgLVYLEHX+LEP9JBI92FGAfvYpPYjwdr1fS+xGyN+NGjRO1kK+eQZmhAsvQPYyNhh9/W9VrB4V+f3/rXFzdJ2Y21/gs/I4Jsn//oEapsZY1B4lMo6fh3ibR2xkA3hB3jle43RLCD+c0924jGYAjxv7gF7JndTRDAmzCsF5YslpL2PESx5Y6SveLIAX43YCnyEXEILp94wK1nOadHrLYJTKt68DggdTzQzk4xEdHXI0s/QI0rrZ9+f062WIcF9+gNxviACsACLb6x3dCkNAmF3GOkHxY9kCbH/KPej3z5JLm/d5Yotxin31Xb4WtApaxIM6t9RSMKu+OlTs3t+dW+RgdSyKz7+W4n6PUxR9OE16UIg7WropQO5d6HsO8O3qWrKe5qXgKN1vKqaXqq4InJ/To5f1rzDa0bitvpQgcIP+wneEP5eYsmhnOiA==
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:ja;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYKPR01MB884413.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(22082099003)(18002099003)(38070700021)(10067099003)(261022075727099003)(261102123227099003)(261021121427099003)(261009223027099003)(261022105027099003)(261026140227099003)(261028144727099003)(261026121527099003)(6133799003)(4143699003)(56012099006)(11063799006)(3023799007)(1580799027);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-2022-jp?B?OFlIYWxwL1FMUzFGdE9vK3FrYzlrNUt6NDJWUUp4SWxIM0xwZXVTS3VR?=
- =?iso-2022-jp?B?MXBFdHZieTFXSmh6bGF4TUJpRHV5WTR4OWJLbUdOUEkzcW90ZHUrY1c4?=
- =?iso-2022-jp?B?TXJ5RkllRXR4RmF4THFUM1lsNmJoMGh5NFljdVdFdlRETktaVXRRYlJT?=
- =?iso-2022-jp?B?bVh1YjRlckpsd3lBRW9nejlWY09HOEk5V0JHRER1M3BMTkUvSUlHb1pK?=
- =?iso-2022-jp?B?Zmt0bTNITHRqT0RKQXYzeGZIczRuNHhtb2tUZ2dYUEp4dFBlTWprZEND?=
- =?iso-2022-jp?B?WFZzbXJSZnJKeGo2S3VJOEthc0N6ZFFOZmVUSHduaStoRXdyU3psREY1?=
- =?iso-2022-jp?B?WWtOL1JOSTEyVllxZS8vSlNvdWZvNkNMZ2NCMzlXaENnZVdPb1hBZkJw?=
- =?iso-2022-jp?B?R283dVJCS1VwTVZoR0I1LzhhdWxVMGkyTHYrQ21yUktVeHBWYTlVanRZ?=
- =?iso-2022-jp?B?RTRRUzFVUGYxc0I4dUtPL2ZwZFVMZVhoWHhXdHVwbDhaeUV1STFLMWxL?=
- =?iso-2022-jp?B?eS9PbkVQT05Ud1VYVGpnMm1tSGtWbVQzNVd1SzM1dzYrV2FaSStVTjBy?=
- =?iso-2022-jp?B?QTZJZ2RQUGNudWVUMFd0VWFsQ2c4b0hSWWZXclBWNjlNUnlMWno0SEti?=
- =?iso-2022-jp?B?VUlFZTJVRmhiTjMyb2R3TEE3R2ZuV2J2aVphZnFvOHFZVm9xR25yTmFi?=
- =?iso-2022-jp?B?Z3NraXhiUEY0Wm83dVBzUzgwMlZkUnhQRzhudjhVMjdiSEVvVmhhWTBm?=
- =?iso-2022-jp?B?emJiTkhrdkJRNmlIU2FkRFRuMTJSdXMrZitkRUJPRThOZkpOWEFxSVZl?=
- =?iso-2022-jp?B?MmpPandJeUlHQXNRbEZBWE9xUy9vVW1uZHlPQlY2ZXNwZGpkb2hsL012?=
- =?iso-2022-jp?B?bG5ycFJSSkVJaGpwMkhOaVYwZXh5WDNjZzNRNDZQV1AvUm9ubDlIeEZp?=
- =?iso-2022-jp?B?SkRsM1VDN0FBc3NxRmYvSUFpd3Q2UDVDNUFscTgvaWl3RmNNZGNHN2ZW?=
- =?iso-2022-jp?B?eTFxeW1ROEdwbDhiSnB2c0FvVUs5QTd3dUE2UUdvVTlWcTVRZlU5Mktp?=
- =?iso-2022-jp?B?Rm5GcGRXOGc5cUowWUI4OHJoVEVsZDNsYlExYm1vRE1rMmZWb2MyNXVS?=
- =?iso-2022-jp?B?aU1IdS9uSXZvY0N6OWIycTRpTzBHcENEdzJFMVRhMWpFci9MSzZEZEtB?=
- =?iso-2022-jp?B?cWhXRy9wOS9QTnJja25QdnhkMHdiZEpScC81TzBTK1EyOGIvU1lNTHFQ?=
- =?iso-2022-jp?B?UWxyWGtOaFBQZHZqaC9Obm01aEJPalp0UCszQTJUajJWcllKdzByalI4?=
- =?iso-2022-jp?B?WXJVMkRGVnNYWGljLzh5bTJQeWtHZnA4VWRpdVNVOHZXdm5OaFJNbkda?=
- =?iso-2022-jp?B?T2l0TFJFNzNNeVA1dnZ1RzJjamtjNDB5MVh1NHJIbnlieGIxQjRoRE1W?=
- =?iso-2022-jp?B?VjdOL0lsVTJkUTd1S01jSENLRWU4YjhDeUtON0phUnF5STBveUJkbHNG?=
- =?iso-2022-jp?B?VEVZV24rcGwvK1djTDJFVkh2NnFNMFVNeEI4S1YyMWliTVJZUWN2MnF6?=
- =?iso-2022-jp?B?U3lmZTMxcTBFcDZQaE5NZGlRdnpQM09FQUMya0VCbkp4YUVHNG1BZ1FF?=
- =?iso-2022-jp?B?OTNZL2dYdmRjaHRvdXE0NUQwRHNzTlZuS0t2VmdhMFBBRmNEWjQwbktH?=
- =?iso-2022-jp?B?TkhlOFBUVnJ5NHRrcHNvWXpjTnZ6Wm4wR1R2SDdRQWxNZCtnS0xPaWtp?=
- =?iso-2022-jp?B?M21oSW1XbnVuZ0tDZ2ZoOFZqQlErTjRBOU5XNDFlT3VsTkJQSXFCWkxo?=
- =?iso-2022-jp?B?QXZOVWpwNzFzMXBDTGp2SFBYeTFHdTVMM1pXZUFyNDlBWDR2TndzY0kr?=
- =?iso-2022-jp?B?UVZQZDY2Q0FVTEpxUnNkTGJYcEU3QldxN1JBbEczc2xTTDhCTTR4YVhl?=
- =?iso-2022-jp?B?Nm43QmJaZVNyb0FPQjRmdFZaZnlja2xsRCtjOUxwU2tBc1E4ZnZQS2hx?=
- =?iso-2022-jp?B?Rk1pYXRoSFlGaFNQejJReHB5ME9STk1idHRBcGh1eG1VcXRQVURkWFIv?=
- =?iso-2022-jp?B?dnVyQVFMbnVDb2RLdHl1UFBySnQzUEJXdlBuaHhtdi9HWUphY0xDRE5D?=
- =?iso-2022-jp?B?cWNNM20vWEJQcUYvdmN1WFNmMmx5K0NoYWxZR1cxc3F6dmplZ2ROUHdj?=
- =?iso-2022-jp?B?T2p6ZGVGVW1ickY1L2szTWwwWTUyc0pZNWQ1YzI1TW1DYWk5TzllMkRs?=
- =?iso-2022-jp?B?b0orcDg4M3paVEg2SFFXRkFsTndSUHJoUkZGazhCR05uaWFBZWg3UGcz?=
- =?iso-2022-jp?B?TXp4UStuNUwrQWFRa1J3amluejZDSkpOaGNEZjl1SnJSSmIzREsyZ2NX?=
- =?iso-2022-jp?B?ZFdlT2JCUmZLR1JOMTFiTGEwbG5hUVFTTEllR3ZIeVpHR0VUL20wQkpP?=
- =?iso-2022-jp?B?aWNKakh0SWxqWE5vTTRtbVIvcmdIdFlEWER1Z0dtbGRxTnFNaHpic1lG?=
- =?iso-2022-jp?B?Qm1KaUd0b0J1NXJLZ1cyaUtpamtOeVdncHRXNWg3ZktRN2N2YWFaN203?=
- =?iso-2022-jp?B?WVZXMHB5MD0=?=
-Content-Type: text/plain; charset="iso-2022-jp"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y88apjvk
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-389c0b3ede3so97845eec.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:29:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798007376; x=1798612176; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=l2shKqtDAaf8L/ZzTvirtYzIPedAe061BWGCcFx4p0I=;
+        b=Y88apjvkxPnEmU2eSD3Wscf4YaO8x15BIS9XIWCdKe1zrc2CEOl00aqZIi2qC5yTLI
+         WLXMYlCwfgJjsp9f+Q/YHFBJKP95R6W5aCdTFoDR2epTLtn4KZdn+8ff7kHPLjAz4OKC
+         OR76bseZEUA5dvUhRvK41qNPlDrT4GVl/MA2ouKYYw1sLbrI6JjxPLqty9JCczCyvwLR
+         A3MT2v15W4Vxmo4nCr7PZD1hhPt+UDTWss7QOBrqubaIMSon0Ppc+7ufGIZCzTdVn3gN
+         ssRqQnuePl6G1J+/1BlFLIRp5R0A7v9y3bhuAdAUlAZfvcfkZSPpEmmJyDlBSqtdcRC0
+         9KVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798007376; x=1798612176;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=l2shKqtDAaf8L/ZzTvirtYzIPedAe061BWGCcFx4p0I=;
+        b=rO3ydyaJEWT155rNr6sju+PYOrOoc+Jvc3+krsxEdj29xEouLKmAzgnafPw/a2AY8I
+         v0w3HAk6JfVfW8VA+s54PMxBTNCcxICDQ49+m8GKoIk6AJj1yaOJC2P4z1SRTo1ZwpIj
+         FtU00uoWU4KNXaFsOtf2pV/+RgLMSPVev/syIMQ/liCDftL32X/JIx1R4FU1tBK8UPka
+         BSCnSat6trhUxbMcDiFA7BZCsrU77NrGuS/J0APzuynpkdpuUPQTx5qQxo0gqWhjKwvw
+         eugcBynqAFsohk6BHRLp+VSj5c6Ar45CrD5Da4rlYRxajutwdiD0yUxEwkq9wiQHYKJZ
+         TXyg==
+X-Forwarded-Encrypted: i=1; AL+hErGGs93IRG2ObVg2mgKPIaJ2GqxoUoPRcv54QLM2BYLjs3abnwRA0Lbp/li3VChf1J0c5BtaujQQ0Zz3Wpc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF38Umh/DVTqQXQlUcqQv6N7JXXhZ269DojNehKXPX6sX5V16rz
+	CRQ2DvFmAqxBE8HXMJQsgxOtNZ4C2pQ6L02DNlDQbWA91q9EcC6nPuXF
+X-Gm-Gg: AZFdTZfdYo0XTbReaa38f5LxCPdpooTFcq5cg9OWlCRD8jaUwSNH3NcfPdnO9ZQ6DQO
+	nIN2uIpT/cbxlJ+Mrhu03DJiVzpLJ3+O+xXaLTUVDT9s5gnvlmI0nTbeP+u/QcErUnG86t6rG8k
+	bh+1qjgd+4iRvEWQVWmhMaiVV1q8AL31yNKog+MRPGdLHJYtVJcWfSPqIAXNEBqUfFlSG5z54lw
+	AOOKp0RFQKVwPGnTOZipk4/yz/yjTD9lF9rzdgrdLSAhLul3LjFOLidTuenQ5m3jGv+cN2eCBl6
+	IbfJnJk7incOEaQG1e0gzZjCwrdOaZ1TQylgKfoVPtyhOD70qHY0E3b22EVelkMidWnrR1zhwLw
+	WjYs+/4VnMfy91rCO0mQiTYPnpt0hapqkzkWExH+df7/wlU+0ZqOY4eqEnMoPlJWe7RHqqIBp86
+	2YcOg7ZxpRaaOF3qyE7IDMRYptwBVu74fWsrRmBYaBHjDjf6o+2naOiC7uOGiCkblpwQBEmvzBR
+	kx0gfPX929yKD5JLMtRPZZ6MKtamfa6BpUs80TITQmhX+ZqOBSSXkXCz39aIDjYhSwC4BDuDJtQ
+	11X7XbVkZz5ReN04JqPBZjfze736G5WpwtXxrQ1NDxzLzccykCVCX01/xAtVqh+HJKBD28+2vrb
+	UwyElqxjklhS3nQ==
+X-Received: by 2002:a05:7022:b185:20b0:1b7:721e:ec1d with SMTP id a92af1059eb24-1c9adca511amr5893399c88.0.1798007375748;
+        Tue, 22 Dec 2026 22:29:35 -0800 (PST)
+Received: from [127.0.1.1] ([49.36.209.147])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm38783016c88.1.2026.12.22.22.29.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 22:29:35 -0800 (PST)
+From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+Date: Wed, 23 Dec 2026 11:56:42 +0530
+Subject: [PATCH] drm/xe/userptr: Wait for the deferred TLB invalidation
+ before unmapping
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -179,117 +93,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
-	CXvlRit49XICTJr56Ool4skiyidV9ce6cknb/UANAYZRWH/SU/kl4mGADNzOLjVRCuKiZhI6zS8N0m7XbkUrMWt/ZDYPn8GwFstxdZ24dzRL7f9rAMBUCg0j5ohMialLcONdI/sfYNa7rauYkA3JvmGo3c+6zSz4baJguPpXF+015MgvLQPwkFFFDn9SQ/4tjtS3s4c/s6OsHcom7I2HUsjlIqDQANhx4rkSU3PmXHJlPVFE7sbvNjgP1PzkHeBILVx7VMEFDYdBFjb48QuL2BtXFTxC7JlIR+s+ZGJClz+FKCQzC0xezuSBn3T1vLHtElKPfesCjQGXhbZ4opaIdA==
-X-OriginatorOrg: fujitsu.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYKPR01MB884413.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4ce6358a-ce7f-46d8-9eee-08df60be1b3e
-X-MS-Exchange-CrossTenant-originalarrivaltime: 23 Dec 2026 06:29:32.6771
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: a19f121d-81e1-4858-a9d8-736e267fd4c7
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 7EujOLlFTE9ETFxMAgynmMBJ26XoWq8D5YFaeziz5yhVMkedx5sVhzb+eZijdIG5DwPO7k60WojYaSoZvv2zA4U7ZPtFxrBPB/r9ym2c2Zo=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY5PR01MB18393
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261223-userptr-tlb-wait-v1-1-57cd101144d6@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrE3SFl24ili0DEYEaesnEXdXL
+ L/Fexd4ckweyuQCRzt7XuYImSbQDGbuCbmNBiWUlkpluMVgDQ7DZPEwHFBoWwihcyN1BzFbHXV
+ 8fsuq/u03O1IT3g/c9wMIXfqUdAAAAA==
+X-Change-ID: 20261223-userptr-tlb-wait-06b50064a16f
+To: Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>
+Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798007372; l=4530;
+ i=learn.rahul.rai@gmail.com; s=20260822; h=from:subject:message-id;
+ bh=v4FznM/qRhmipZ3ZxV51kknL54a7v7mJkk3c7BSZjz8=;
+ b=RkUNnZZz8g5r+vjqBsO0MTqA6wxGlTopDGkxi8WMK4+lXtMPfsl+HW5205n0rdlhN9lhLmotp
+ jD6Z07lbh4jBmfkBbQ0mGhAooZCJ924/88p/YRRxeRz+Q7naS2MwmSX
+X-Developer-Key: i=learn.rahul.rai@gmail.com; a=ed25519;
+ pk=FKMDyIZj21KmruJbeSaCjxqun1AusvFUl0dM21tRMF4=
 
-Hello Will
+In fault mode, xe_vma_userptr_do_inval() lets an invalidation that finds
+userptr->finish free defer its TLB wait: it zaps the PTEs, submits the
+TLB invalidation into userptr->inval_batch, marks the finish in use and
+returns it, and xe_vma_userptr_invalidate_finish() waits for the batch
+before unmapping the pages. A concurrent invalidation of the same
+userptr that finds the finish in use falls back to
+xe_vm_invalidate_vma(), which is meant to be the synchronous path.
 
-> On Fri, Nov 27, 2026 at 02:36:31PM +0900, Tomohiro Misono wrote:
-> > FUJITSU-MONAKA Erratum E#030001 affects FUJITSU-MONAKA CPU
-> > when using TLBI range operations.
-> >
-> > On affected FUJITSU-MONAKA CPUs, range-based TLBI operations
-> > targeting a VA or IPA may fail to invalidate TLB entries when
-> > addr[34:29] =3D=3D all 1 && addr[28:0] =3D=3D 0 for 512MB mappings.
-> > The affected instructions are:
-> >   RVA[L]E{1,2,3}*, RVAA[L]E1*, and RIPAS2[L]E1*.
-> >
-> > Work around the erratum by dropping TLB range capability from
-> > ID_AA64ISAR0_EL1 before detecting system capability. This means
-> > TLB range operations are disabled on both host and guest.
-> >
-> > Signed-off-by: Tomohiro Misono <misono.tomohiro@fujitsu.com>
-> >
-> > ---
-> > Changes in v4:
-> >  - rework patch to drop TLB range capability from ID_AA64ISAR0_EL1
-> >    before detecting system capability so that both KVM/pKVM sees
-> >    the sanitized reg value
-> > Changes in v3:
-> >  - disable TLB range operations on both host and guest
-> >  - use ERRATA_MIDR_ALL_VERSIONS macro
-> > ---
-> >  Documentation/arch/arm64/silicon-errata.rst |  2 ++
-> >  arch/arm64/Kconfig                          | 18 ++++++++++++++++++
-> >  arch/arm64/include/asm/cpucaps.h            |  2 ++
-> >  arch/arm64/kernel/cpu_errata.c              |  7 +++++++
-> >  arch/arm64/kernel/cpufeature.c              | 17 +++++++++++++++++
-> >  arch/arm64/tools/cpucaps                    |  1 +
-> >  6 files changed, 47 insertions(+)
->=20
-> [...]
->=20
-> > diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeat=
-ure.c
-> > index a8a1a73ba1b8..caeb72935f2c 100644
-> > --- a/arch/arm64/kernel/cpufeature.c
-> > +++ b/arch/arm64/kernel/cpufeature.c
-> > @@ -3998,8 +3998,25 @@ void __init setup_boot_cpu_features(void)
-> >  	setup_boot_cpu_capabilities();
-> >  }
-> >
-> > +static void __init apply_fujitsu_030001_workaround(void)
-> > +{
-> > +	struct arm64_ftr_reg *regp;
-> > +	u64 val;
-> > +
-> > +	if (!cpus_have_cap(ARM64_WORKAROUND_FUJITSU_030001))
-> > +		return;
-> > +
-> > +	regp =3D get_arm64_ftr_reg(SYS_ID_AA64ISAR0_EL1);
-> > +	/* disable TLBI range operation */
-> > +	val =3D regp->sys_val & ~ID_AA64ISAR0_EL1_TLB_MASK;
-> > +	val |=3D SYS_FIELD_PREP_ENUM(ID_AA64ISAR0_EL1, TLB, OS);
-> > +	update_cpu_ftr_reg(regp, val);
-> > +}
->=20
-> I think we should do this with an erratum entry that is checked when
-> probing for range invalidation support. See how has_useable_cnp() checks
-> for ARM64_WORKAROUND_DISABLE_CNP.
+That fallback waits for nothing when the finish owner deferred its TLB
+wait. xe_vm_invalidate_vma_submit() already set vma->tile_invalidated
+for the owner, so xe_pt_zap_ptes() returns false for every tile,
+tile_mask stays 0, no TLB invalidation is submitted and the batch wait
+returns at once. The fallback then unmaps the pages and invalidate_start
+returns without a finish pass, so the notifier core lets its caller free
+or migrate the pages while the owner's TLB invalidation may still be in
+flight and the GPU may still reach the pages through stale TLB entries:
 
-Thanks for the review.
-Do you mean the approach used in v3? In v3, host capability was dropped in =
-erratum entry.
-https://lore.kernel.org/all/20261119-monaka-fix-for-upstream-v3-2-057df4d2c=
-a3c@fujitsu.com/
+  invalidation A                    invalidation B, same userptr
+  invalidate_start
+    finish free: zap PTEs,
+    submit TLB inval into
+    inval_batch, return &finish
+                                    invalidate_start
+                                      finish in use: fallback,
+                                      xe_vm_invalidate_vma():
+                                      nothing to zap, no wait
+                                      unmap pages, return NULL
+                                    caller frees the pages
+  (TLB invalidation in flight)
+  invalidate_finish
+    wait inval_batch, unmap pages
 
-I also updated kvm/sys_regs.c to sanitize guest-visible register but Sashik=
-o pointed out
-that pKVM code was not handled. To handle KVM/pKVM consistently, I updated =
-code in v4.
+The interval notifier covers the whole userptr VMA, so two threads
+unmapping or discarding different pages of one userptr at the same time
+are enough for both invalidations to reach it.
 
-FYI, I got following comment from Marc on v2:
- ```
- Ideally, TLBI_RANGE would be removed from the ID_AA64ISAR0_EL1 copy
- that the kernel has, and KVM would simply inherit this. I'm not sure
- we have a good way to do that other than doing horrible things with
- the override masks.
+In the fallback, wait for userptr->inval_batch when tlb_inval_submitted
+is set, before invalidating and unmapping. The fallback,
+xe_vma_userptr_invalidate_finish() and
+xe_vma_userptr_complete_tlb_inval() all run with the notifier lock held
+for write, so the batch cannot change under the waiter.
+xe_tlb_inval_batch_wait() leaves the batch empty, so the owner's later
+wait returns at once, and the owner still clears tlb_inval_submitted and
+finish_inuse in its finish pass.
 
- Otherwise, something as simple as forcing the ID_AA64ISAR0_EL1 reset
- value in sys_regs.c would work.
- https://lore.kernel.org/all/86bj8t257n.wl-maz@kernel.org/
- ```
+The problem was found by reading the code. It has not been reproduced:
+no hardware running fault mode VMs was available. A TLA+ model of the
+notifier passes for one userptr hit by concurrent invalidations, checked
+with the TLC model checker, reaches a state where an invalidation has
+returned while the TLB invalidation covering the pages is still in
+flight. With this change no such state is reachable for two or three
+concurrent invalidations, every invalidation returns, and the
+xe_assert()s on finish_inuse and tlb_inval_submitted hold. The change
+was built with W=1 and DRM_XE_DEBUG=y on x86_64 and passes
+checkpatch.pl --strict. It has not been run.
 
-My intention was to implement the latter approach in v3 and the former in v=
-4.
+The issue was found, and the model, this change and this message were
+drafted, with the help of AI coding assistants (including Claude Code,
+Anthropic).
 
-Would you prefer the approach in v3? If so, I think we could update pKVM co=
-de as well
-or may restrict pKVM on MONAKA.
+Fixes: f7093ebf612f ("drm/xe/userptr: Defer Waiting for TLB invalidation to the second pass if possible")
+Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+---
+ drivers/gpu/drm/xe/xe_userptr.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Regards,
-Tomohiro Misono
+diff --git a/drivers/gpu/drm/xe/xe_userptr.c b/drivers/gpu/drm/xe/xe_userptr.c
+index 39806ca9f54a..f99e90a98578 100644
+--- a/drivers/gpu/drm/xe/xe_userptr.c
++++ b/drivers/gpu/drm/xe/xe_userptr.c
+@@ -166,6 +166,16 @@ xe_vma_userptr_do_inval(struct xe_vm *vm, struct xe_userptr_vma *uvma, bool is_d
+ 			XE_WARN_ON(err);
+ 			return &userptr->finish;
+ 		}
++		/*
++		 * A concurrent invalidation owns userptr->finish. If it
++		 * deferred its TLB wait, its PTE zap already marked the
++		 * tiles invalidated, so xe_vm_invalidate_vma() below zaps
++		 * nothing and submits no TLB invalidation. Wait for the
++		 * deferred one here, or the pages would be unmapped while
++		 * the GPU may still reach them through stale TLB entries.
++		 */
++		if (userptr->tlb_inval_submitted)
++			xe_tlb_inval_batch_wait(&userptr->inval_batch);
+ 		err = xe_vm_invalidate_vma(vma);
+ 		XE_WARN_ON(err);
+ 	}
 
->=20
-> Will
+---
+base-commit: 98209c0af1b6728dbf0f9092b0c970016ad9faaf
+change-id: 20261223-userptr-tlb-wait-06b50064a16f
+
+Best regards,
+--  
+Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+
