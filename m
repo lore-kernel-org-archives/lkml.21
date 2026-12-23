@@ -1,96 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030831;
-	b=EhJe4PbBUlNChwjracDLtuEfZJGvkzV8gDVyUNZ2EYLxXdUBiEFNJKyWmjmRAqv+oT/D
-	 TNhoSA15w7Cirk/YLG9rz/IKeMCS9MMeqhYBLZGxt9QQiSwX65QOJiL3Pw4H6uFNeZwoo
-	 I8Khx/zqutUistrkbz35SsQgAWGoCFcWLpWDufe9XxH0PBX1hqp+O8pa+wmmQQaTE7Hy9
-	 TuB0TpCqt1xgtOsoeO+DbKO01Oijjra6uizLlrG2o4Doqb/jicprMCAtzlY4f02E7cqQG
-	 VTIBKmpcRBhyjXCha01qlaXcsM3rlvozb3oWnf4xAd7qYCMFBvcSPzj0o+Zs1Yk+Svg==
+	t=1798030828;
+	b=Ru8ZQH8tTYOHKFNaQwCXC6PmdlEDb0qKdmTCPOuqikEz15u+buH+SjO61VmR+4q7G8zQ
+	 7AkLy8ZAAkh9s5C0IKGqkIaYdxbXWMCAqSCZ6ddenRwLOM9DQ8ikFaz0jRt7PjiTD5L20
+	 h76tljL4KyLjK9HPYfSJRKtJkyTEC0KZ4JD0tTkanOoiBAkPsFQT6Go498w5DC0pPz0j2
+	 38KKi7LBpYUF4j71xBdzFEAJD8AqfQf3d1Iv12KMNZBiEDbHDZmKctqE3j3rlQxabu95E
+	 bgDwyJiAuySTazohJRLz0wDxL41ovxzmFuRf/6H8MSLtfdcgIx0MAFOjDhrS0FyJQew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030831;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=24uRJCDyauPKDuNa+IFeM+AB14md6Uo7Xuir6h/YvJY=;
-	b=hwQ+A9yniCvCZGEn7KVh/le+Kl2VOlmLnWgLB1BqQ5w98hDBHSy9SGTxrVeuTBuVMji/
-	 sqxASDiQBpNIGEuS+csyS5+bZw5yJz49x13ukAYxNy/kfygo4MDG6i3KVyYOAHMD7qxCj
-	 DBxuSdCU43GJmP9lXb30qpwgWEHCjsAEww0B54bRq2bDF9U0GhboIK2e4i4hckoUpTDms
-	 ZoA6S4qF3NsEJfUX8UNa6dehCrMvBDWrTcSMKH6G0QHTuZHAtU27AAzOfNKLi37Oupt4j
-	 RVe7v7fXMRTMguuKdC19TDKbzNR6pl/ejjX4/aZ2cFpsovODFUpd9xKwkNgVYhFYvpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030828;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=n2a6g8QoD1GNeY+6S54699S8rJPOxSj4nhA1lQJgdAQ=;
+	b=1mvbbvJjsQFNpBZC+BwsjaianrAS0rfwVpTHXO6dVn3fHb0yw746BLYZCk9hdFQ4sFjL
+	 o1HTh1Lr+TcT8SvicbUpheWHotmeWcFFKJEAsYNnpQVBY9CCJyGuF83HVfc3Bwbz54Uwc
+	 wS+noEseYdwMNGWTreqEy47yBqCUdHE/SiIp+rcCxEV//cE4Y+YFhgt7XVChnYTg5DevR
+	 Wspu8FvYFUI49i4PGtJiKPqrRkznSpXmtY1yeP2pH2jAlTk3CfaXy7MengVVkuVoU4EXK
+	 IMP9atpQp+nFn4xms7JIy49yUK/U8h0nqm6NoaevrAcGD4pnvRhFGp/0eV6Y/46Wg1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dP8G24WR;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNEXbu4x;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C874606A33B
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:00:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C874606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B9D606A68C;
+	Wed, 23 Dec 2026 13:00:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dP8G24WR
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f76bb5e893so13443245ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 05:00:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798030830; x=1798635630; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=24uRJCDyauPKDuNa+IFeM+AB14md6Uo7Xuir6h/YvJY=;
-        b=dP8G24WRVnPkhFALR0Eajev/xDmx9KnPnL2L8GP/PNIca/m5xD1amDonrCVhSxlAsm
-         9Tc+X5c1FLqt+LERrNoMUXa7kh05A41fCsOl4ZJ1XsgJNhe4GPtZGUigWYsODblu09VP
-         mv7jekInfaz5wxsZn3VhANFFzw8fYd8Ehbvgp/0E66auV8amzXWg3h2Yj/2kJZNnUIIO
-         zt2DKCnjqTtBp0zhW0Q5lBBTmiiC3J43A2A6dXRxi++HSfrzsiOV3CHWRknlNwXVfmi2
-         bodd+kUvb6aOp1IpzPceqIX9Bju59W6LMzpdTOr4Pfc3hB5P4jkM9QE4xgrBh510bMfC
-         Zqxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798030830; x=1798635630;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=24uRJCDyauPKDuNa+IFeM+AB14md6Uo7Xuir6h/YvJY=;
-        b=Eszkt7vx69U+Z1ZzPC8lxD7HTyYLdgrV0GUytxPDdY08Bgsus75LBjsrXdu07gOtYu
-         zfSM9n5gm83ZqAXr4TSYJ5eFT8tPqMIPmsiRdEZeWu40k8yjHNcc2DbYgMiSphZaso+4
-         RdDVQZAGc7CM+JtbJDF+Vn7P2GPinyQJOXQ1381TtJt+LhlLGwFxAqMp2tBG4FAyqzVh
-         09vDmnR8bw1lqygtAbt9KzNSdu8INC4RSkgDu5ZtmjUojec7GdpRh3eFdiuZ3eo3xSm/
-         esVXezwAAjEGs2J6BqWFnjZWg7aC8LAI+T4imLxP9cRLPSD0IoP3jwPBcOgsoS+RmSre
-         3k/A==
-X-Forwarded-Encrypted: i=1; AL+hErGDvQcmsWV38CQCpSouFfcXBifOhVC/bN13xJ5AXMvsitqdiBWCmfjAotY/YGRsAl07Y79/cGptdkVKt58=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEiHVVsYkX3aSmRfu00+mgGoXgyornzzu09M1U5v4Yg9HfCkx7g
-	Sq0mKO0xP8KFqqWEAGTcxjQjLj7jzX2Dyqwhhnsbceno3WNukTOlmP7p
-X-Gm-Gg: AZFdTZejU5RoXsA4Of2mf+BnFfXdH9EpheOwVebHjNqZ/WCx7Cj6iour0xM/aNzn0Ra
-	58LEMwwHCpa6K5oNqlM9IRtG9h04aVVaPR/s1R2uE0kWykcoC7wmWo4KEqwSWjhMTMupQy2FDoe
-	CQyU6T3rLADiJ+IDmYZlXnKz664C3bgqx2zsUs9NQ8LaBnxnspTjtkP095FtupKHHw0bfb6I04O
-	8UKNnTW8KZXFRbruMXp59/vLO0LUTRjaoZQe7XEqZoBRMDkYZ95pFO0GI+15/RHKaShp1ZJfi6G
-	HV2LD8QzCsS8NJ71yLmFkKCFq+VqU0ZYD+NvQ+0J24sNHDIIZJmwju1t2UmjCm857rOeiwUtaU8
-	u35lebMvid+WH90ZkNZV9pdRpdNLdCPzpP+DcSTSr3Ni+41r7MoFARYoJqTXH4RamMwFl/WoplL
-	csR9+RgGQNq0d1KCxAo4wWPLL9K4dikdt1iWxA5LoFyvHp39z6h8KJGJDFqD6lklH0pHccKNOhx
-	f/yKGuhShkyE8pjmUiCLCLvk/hCseM+KGLNco9ytu39pk/eWcFk75gAD2St+DkJFG4ltjRjHW1j
-	IVbceER0Vge4HR/HuZ8R+LhFBlv4O8U+/1MoaA8vdRVIN5CRxdyhsmc=
-X-Received: by 2002:a17:903:9cc:b0:2f7:2f5f:a030 with SMTP id d9443c01a7336-2f772388ba3mr54859915ad.58.1798030830226;
-        Wed, 23 Dec 2026 05:00:30 -0800 (PST)
-Received: from server225.. ([39.170.101.209])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626801bsm10888295b3a.31.2026.12.23.05.00.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:00:29 -0800 (PST)
-From: Ping Li <leeonion.muyu@gmail.com>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/1] arm64: errata: Add Cortex-A720AE 4679312 workaround
-Date: Wed, 23 Dec 2026 21:00:22 +0800
-Message-Id: <342d7c7b32982c714a2f75507451c29a8626351a.1798027350.git.leeonion.muyu@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <cover.1798027350.git.leeonion.muyu@gmail.com>
-References: <20261223021822.934843-1-leeonion.muyu@gmail.com> <cover.1798027350.git.leeonion.muyu@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNEXbu4x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1A691F000E7;
+	Wed, 23 Dec 2026 13:00:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798030827;
+	bh=n2a6g8QoD1GNeY+6S54699S8rJPOxSj4nhA1lQJgdAQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lNEXbu4xKlvE5VmsoVmj+X+lJzIz865G82HJ9kh/FpYAHFhyXCeeFToXNqlbufZ8D
+	 BL65Aozt6xgEMBX3OAIXeJ9Us92+3M2rcoMcwh8ezImNt/+aIU9oXnXlIpuUirYhhX
+	 6TfX1NE8mtLEcS32asyu/Mv4ZmxHgRZrf60yuGsp56UBGG2OJ2hUByiPKlam4sh7gf
+	 G5oFqMCYeQVIVikFomYQV0UyvEFvCvk2LaOUf3baAnwmBNQM2u/EINFF/dAkL0OgLT
+	 jH9NCNeOmbxVIqWyDVUlF5jit5aPEe3PTOYst8p3zAcesj3fb3h6k1MGoJAwYFksri
+	 OaoPf35TvFy1w==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	linux-renesas-soc@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v4 4/5] thermal/drivers/rcar: Disable delayed work and free IRQs on remove
+Date: Wed, 23 Dec 2026 12:58:29 +0000
+Message-ID: <20261223125922.157209-5-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+In-Reply-To: <20261223125922.157209-1-lee@kernel.org>
+References: <20261223125922.157209-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,229 +69,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On A720AE r0p0/r0p1, PMSEVFR_EL1[15:13] and
-PMSNEVFR_EL1[15:13] are writable although they should be RAZ/WI.
-Setting the PMSEVFR_EL1 bits can discard SPE records when event
-filtering is enabled. The SPE PMU probe also advertises these bits as
-supported after writing all ones to PMSEVFR_EL1.
+rcar_thermal_probe() requests shared IRQs via devm_request_irq() before
+allocating per-sensor driver data, so devres frees those IRQs only after
+rcar_thermal_remove() has already torn down thermal zones, disabled
+runtime PM, and released per-sensor state.  A shared interrupt arriving
+during or after remove can therefore invoke rcar_thermal_irq() against
+clock-gated registers or torn-down state.  Furthermore, calling
+cancel_delayed_work_sync() while the IRQ handler is still registered
+allows a racing interrupt to re-queue priv->work, and an in-flight
+rcar_thermal_work() can re-enable hardware interrupts after an earlier
+rcar_thermal_irq_disable().
 
-Add a weak-local CPU capability for A720AE r0p0-r0p1 so that a late
-affected CPU is accepted when earlier CPUs are unaffected. Exclude
-these bits from the probe write and the PMU capability mask.
+Switch to non-devm request_irq() and free_irq() and record the requested
+IRQ numbers in struct rcar_thermal_common.  In rcar_thermal_remove()
+(which is also used as the probe error unwind), first call
+disable_delayed_work_sync() on every registered sensor's delayed work,
+then disable each sensor's hardware interrupts with
+rcar_thermal_irq_disable(), and then free all requested shared IRQs via
+free_irq() before unregistering the thermal zones and tearing down
+runtime PM.
 
-The SPE driver shares its probed RES0 mask across all supported CPUs.
-Fold the reserved bits into the mask from each affected CPU's startup
-callback before enabling its SPE IRQ, covering a PMU initially probed
-on an unaffected CPU. Use atomic updates and consistent snapshots for
-readers as the mask may change after registration.
-
-Mask the probed RES0 bits from final filter writes so events created
-before a late mask update cannot program these bits on either register.
-Include the current CPU's reserved bits in this final check because
-perf comes online before the dynamic SPE hotplug callback. The original
-values remain subject to existing event filter validation, which
-rejects them with -EOPNOTSUPP.
-
-Tested with the v1 backport on Cortex-A720AE r0p1 with Linux 6.18.34+:
-  - bits [15:13] are cleared in the advertised event_filter caps;
-  - perf rejects all six positive and inverted filters using any
-    reserved bit with -EOPNOTSUPP;
-  - perf record succeeds without a filter and with event_filter=0x2.
-
-Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
+Fixes: e0a5172e9eec ("thermal: rcar: add interrupt support")
+Closes: https://sashiko.dev/#/bug/linux-45588606-8892-47eb-8398-6b410ae17278
+Cc: stable@vger.kernel.org
+Suggested-by: Niklas Söderlund <niklas.soderlund@ragnatech.se>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- Documentation/arch/arm64/silicon-errata.rst |  2 ++
- arch/arm64/Kconfig                          | 16 +++++++++
- arch/arm64/kernel/cpu_errata.c              |  9 +++++
- arch/arm64/tools/cpucaps                    |  1 +
- drivers/perf/arm_spe_pmu.c                  | 37 +++++++++++++++++----
- 5 files changed, 58 insertions(+), 7 deletions(-)
 
-diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
-index bffaa46c664b..073f60774b1a 100644
---- a/Documentation/arch/arm64/silicon-errata.rst
-+++ b/Documentation/arch/arm64/silicon-errata.rst
-@@ -181,6 +181,8 @@ stable kernels.
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A720     | #4689339        | ARM64_ERRATUM_3821522       |
- +----------------+-----------------+-----------------+-----------------------------+
-+| ARM            | Cortex-A720AE   | #4679312        | ARM64_ERRATUM_4679312       |
-++----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A720AE   | #4689340        | ARM64_ERRATUM_3821522       |
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A725     | #3456106        | ARM64_ERRATUM_3194386       |
-diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index 9b08b2457a55..8b131d02dee1 100644
---- a/arch/arm64/Kconfig
-+++ b/arch/arm64/Kconfig
-@@ -1248,6 +1248,22 @@ config ARM64_ERRATUM_4193714
+v3 => v4:
+ - Switch from devm_request_irq()/devm_free_irq() to plain
+   request_irq()/free_irq() and cap the probe loop with
+   min(chip->nirqs, RCAR_THERMAL_MAX_IRQS) per Niklas Söderlund
+ - Rebase onto latest linux-next
+
+v2 => v3:
+ - Call disable_delayed_work_sync() first, then disable hardware
+   interrupts and free shared IRQs via devm_free_irq() per Niklas
+   Söderlund; add Suggested-by
+ - Rebase onto latest linux-next
+
+v1 => v2:
+ - Rebase onto thermal/linux-next (no functional change)
+
+ drivers/thermal/renesas/rcar_thermal.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
+index af6d09a75bb6..014f991b7e0b 100644
+--- a/drivers/thermal/renesas/rcar_thermal.c
++++ b/drivers/thermal/renesas/rcar_thermal.c
+@@ -10,6 +10,7 @@
+ #include <linux/irq.h>
+ #include <linux/interrupt.h>
+ #include <linux/io.h>
++#include <linux/minmax.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+@@ -39,11 +40,15 @@
+ /* THSSR */
+ #define CTEMP	0x3f
  
- 	  If unsure, say Y.
- 
-+config ARM64_ERRATUM_4679312
-+	bool "Cortex-A720AE: 4679312: Reserved SPE event filter bits are writable"
-+	depends on ARM_SPE_PMU
-+	default y
-+	help
-+	  This option adds the workaround for ARM Cortex-A720AE erratum 4679312.
++#define RCAR_THERMAL_MAX_IRQS	2U
 +
-+	  On affected Cortex-A720AE r0p0 and r0p1 cores, PMSEVFR_EL1 and
-+	  PMSNEVFR_EL1 bits 15:13 are writable instead of RAZ/WI. Setting
-+	  PMSEVFR_EL1 bits 15:13 may incorrectly discard SPE records.
-+
-+	  Work around this problem by treating these bits as reserved and
-+	  clearing them before writing either event filter register.
-+
-+	  If unsure, say Y.
-+
- config ARM64_ERRATUM_4118414
- 	bool "Various: Completion of affected memory accesses might not be guaranteed by completion of a TLBI"
- 	default y
-diff --git a/arch/arm64/kernel/cpu_errata.c b/arch/arm64/kernel/cpu_errata.c
-index 0ded97d7cbec..9a57b0d1219b 100644
---- a/arch/arm64/kernel/cpu_errata.c
-+++ b/arch/arm64/kernel/cpu_errata.c
-@@ -1071,6 +1071,15 @@ const struct arm64_cpu_capabilities arm64_errata[] = {
- 		MIDR_FIXED(MIDR_CPU_VAR_REV(1, 2), BIT(0)),
- 	},
- #endif
-+#ifdef CONFIG_ARM64_ERRATUM_4679312
-+	{
-+		.desc = "ARM erratum 4679312",
-+		.capability = ARM64_WORKAROUND_4679312,
-+		.type = ARM64_CPUCAP_WEAK_LOCAL_CPU_FEATURE,
-+		/* Cortex-A720AE r0p0 - r0p1 */
-+		CAP_MIDR_RANGE(MIDR_CORTEX_A720AE, 0, 0, 0, 1),
-+	},
-+#endif
- #ifdef CONFIG_ARM64_WORKAROUND_SPECULATIVE_UNPRIV_LOAD
- 	{
- 		.desc = "ARM errata 2966298, 3117295",
-diff --git a/arch/arm64/tools/cpucaps b/arch/arm64/tools/cpucaps
-index a0a0ee33fd09..2933457d270a 100644
---- a/arch/arm64/tools/cpucaps
-+++ b/arch/arm64/tools/cpucaps
-@@ -110,6 +110,7 @@ WORKAROUND_2645198
- WORKAROUND_2658417
- WORKAROUND_4193714
- WORKAROUND_4311569
-+WORKAROUND_4679312
- WORKAROUND_AMPERE_AC03_CPU_38
- WORKAROUND_AMPERE_AC04_CPU_23
- WORKAROUND_TRBE_OVERWRITE_FILL_MODE
-diff --git a/drivers/perf/arm_spe_pmu.c b/drivers/perf/arm_spe_pmu.c
-index 707778c67dab..0f91f5191bed 100644
---- a/drivers/perf/arm_spe_pmu.c
-+++ b/drivers/perf/arm_spe_pmu.c
-@@ -91,6 +91,8 @@ struct arm_spe_pmu {
- #define SPE_PMU_FEAT_DEV_PROBED			(1UL << 63)
- 	u64					features;
+ struct rcar_thermal_common {
+ 	void __iomem *base;
+ 	struct device *dev;
+ 	struct list_head head;
+ 	spinlock_t lock;
++	int irqs[RCAR_THERMAL_MAX_IRQS];
++	unsigned int nirqs;
+ };
  
-+#define SPE_PMU_PMSEVFR_RESERVED		GENMASK(15, 13)
-+
- 	u64					pmsevfr_res0;
- 	u16					max_record_sz;
- 	u16					align;
-@@ -140,7 +142,7 @@ static u64 arm_spe_pmu_cap_get(struct arm_spe_pmu *spe_pmu, int cap)
- 	case SPE_PMU_CAP_MIN_IVAL:
- 		return spe_pmu->min_period;
- 	case SPE_PMU_CAP_EVENT_FILTER:
--		return ~spe_pmu->pmsevfr_res0;
-+		return ~READ_ONCE(spe_pmu->pmsevfr_res0);
- 	default:
- 		WARN(1, "unknown cap %d\n", cap);
- 	}
-@@ -803,7 +805,7 @@ static irqreturn_t arm_spe_pmu_irq_handler(int irq, void *dev)
- /* Perf callbacks */
- static int arm_spe_pmu_event_init(struct perf_event *event)
- {
--	u64 reg;
-+	u64 reg, pmsevfr_res0;
- 	struct perf_event_attr *attr = &event->attr;
- 	struct arm_spe_pmu *spe_pmu = to_spe_pmu(event->pmu);
+ struct rcar_thermal_chip {
+@@ -378,8 +383,14 @@ static void rcar_thermal_remove(struct platform_device *pdev)
+ 	struct rcar_thermal_priv *priv;
  
-@@ -815,10 +817,11 @@ static int arm_spe_pmu_event_init(struct perf_event *event)
- 	    !cpumask_test_cpu(event->cpu, &spe_pmu->supported_cpus))
- 		return -ENOENT;
- 
--	if (arm_spe_event_to_pmsevfr(event) & spe_pmu->pmsevfr_res0)
-+	pmsevfr_res0 = READ_ONCE(spe_pmu->pmsevfr_res0);
-+	if (arm_spe_event_to_pmsevfr(event) & pmsevfr_res0)
- 		return -EOPNOTSUPP;
- 
--	if (arm_spe_event_to_pmsnevfr(event) & spe_pmu->pmsevfr_res0)
-+	if (arm_spe_event_to_pmsnevfr(event) & pmsevfr_res0)
- 		return -EOPNOTSUPP;
- 
- 	if (arm_spe_event_to_pmsdsfr(event) != U64_MAX &&
-@@ -879,7 +882,7 @@ static int arm_spe_pmu_event_init(struct perf_event *event)
- 
- static void arm_spe_pmu_start(struct perf_event *event, int flags)
- {
--	u64 reg;
-+	u64 reg, pmsevfr_res0;
- 	struct arm_spe_pmu *spe_pmu = to_spe_pmu(event->pmu);
- 	struct hw_perf_event *hwc = &event->hw;
- 	struct perf_output_handle *handle = this_cpu_ptr(spe_pmu->handle);
-@@ -895,11 +898,18 @@ static void arm_spe_pmu_start(struct perf_event *event, int flags)
- 	reg = arm_spe_event_to_pmsfcr(event);
- 	write_sysreg_s(reg, SYS_PMSFCR_EL1);
- 
-+	/* Perf comes online before the dynamic SPE hotplug callback. */
-+	pmsevfr_res0 = READ_ONCE(spe_pmu->pmsevfr_res0);
-+	if (IS_ENABLED(CONFIG_ARM64_ERRATUM_4679312) &&
-+	    this_cpu_has_cap(ARM64_WORKAROUND_4679312))
-+		pmsevfr_res0 |= SPE_PMU_PMSEVFR_RESERVED;
- 	reg = arm_spe_event_to_pmsevfr(event);
-+	reg &= ~pmsevfr_res0;
- 	write_sysreg_s(reg, SYS_PMSEVFR_EL1);
- 
- 	if (spe_pmu->features & SPE_PMU_FEAT_INV_FILT_EVT) {
- 		reg = arm_spe_event_to_pmsnevfr(event);
-+		reg &= ~pmsevfr_res0;
- 		write_sysreg_s(reg, SYS_PMSNEVFR_EL1);
- 	}
- 
-@@ -1108,6 +1118,7 @@ static void __arm_spe_pmu_dev_probe(void *info)
- {
- 	int fld;
- 	u64 reg;
-+	u64 pmsevfr_res0 = 0;
- 	struct arm_spe_pmu *spe_pmu = info;
- 	struct device *dev = &spe_pmu->pdev->dev;
- 
-@@ -1225,8 +1236,11 @@ static void __arm_spe_pmu_dev_probe(void *info)
- 	}
- 
- 	/* Write all 1s and then read back. Unsupported filter bits are RAZ/WI. */
--	write_sysreg_s(U64_MAX, SYS_PMSEVFR_EL1);
--	spe_pmu->pmsevfr_res0 = ~read_sysreg_s(SYS_PMSEVFR_EL1);
-+	if (IS_ENABLED(CONFIG_ARM64_ERRATUM_4679312) &&
-+	    this_cpu_has_cap(ARM64_WORKAROUND_4679312))
-+		pmsevfr_res0 = SPE_PMU_PMSEVFR_RESERVED;
-+	write_sysreg_s(U64_MAX & ~pmsevfr_res0, SYS_PMSEVFR_EL1);
-+	spe_pmu->pmsevfr_res0 = ~read_sysreg_s(SYS_PMSEVFR_EL1) | pmsevfr_res0;
- 
- 	dev_info(dev,
- 		 "probed SPEv1.%d for CPUs %*pbl [max_record_sz %u, align %u, features 0x%llx]\n",
-@@ -1277,6 +1291,15 @@ static int arm_spe_pmu_cpu_startup(unsigned int cpu, struct hlist_node *node)
- 	if (!cpumask_test_cpu(cpu, &spe_pmu->supported_cpus))
- 		return 0;
- 
-+	if (IS_ENABLED(CONFIG_ARM64_ERRATUM_4679312)) {
-+		preempt_disable();
-+		if (this_cpu_has_cap(ARM64_WORKAROUND_4679312))
-+			set_mask_bits(&spe_pmu->pmsevfr_res0,
-+				      SPE_PMU_PMSEVFR_RESERVED,
-+				      SPE_PMU_PMSEVFR_RESERVED);
-+		preempt_enable();
+ 	rcar_thermal_for_each_priv(priv, common) {
++		disable_delayed_work_sync(&priv->work);
+ 		rcar_thermal_irq_disable(priv);
+-		cancel_delayed_work_sync(&priv->work);
 +	}
 +
- 	__arm_spe_pmu_setup_one(spe_pmu);
- 	return 0;
- }
++	for (unsigned int i = 0; i < common->nirqs; i++)
++		free_irq(common->irqs[i], common);
++
++	rcar_thermal_for_each_priv(priv, common) {
+ 		if (priv->chip->use_of_thermal)
+ 			thermal_remove_hwmon_sysfs(priv->zone);
+ 		else
+@@ -416,7 +427,7 @@ static int rcar_thermal_probe(struct platform_device *pdev)
+ 	pm_runtime_enable(dev);
+ 	pm_runtime_get_sync(dev);
+ 
+-	for (i = 0; i < chip->nirqs; i++) {
++	for (i = 0; i < min(chip->nirqs, RCAR_THERMAL_MAX_IRQS); i++) {
+ 		int irq;
+ 
+ 		ret = platform_get_irq_optional(pdev, i);
+@@ -444,10 +455,11 @@ static int rcar_thermal_probe(struct platform_device *pdev)
+ 			idle = 0; /* polling delay is not needed */
+ 		}
+ 
+-		ret = devm_request_irq(dev, irq, rcar_thermal_irq,
+-				       IRQF_SHARED, dev_name(dev), common);
++		ret = request_irq(irq, rcar_thermal_irq,
++				  IRQF_SHARED, dev_name(dev), common);
+ 		if (ret)
+ 			goto error_unregister;
++		common->irqs[common->nirqs++] = irq;
+ 
+ 		/* update ENR bits */
+ 		if (chip->irq_per_ch)
 -- 
-2.34.1
+2.98.0.rc2.307.g244b56dba8-goog
 
