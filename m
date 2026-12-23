@@ -1,97 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797987536;
-	b=qfeqWd0W2ad8PA4ZHUvDwvaC743s5ZOzCsU7JdIdcgt51qPka/sM6g9qf1D042p7C8+S
-	 pN8edut8leQstYUZwqC1hauxJxEAkDj+Cm+HpmrrAYrQOOz3peIPPRDhxX2tG1NxWmcGg
-	 mtB8WonoDnxaiHPsy4a8Ma2DE8k+R2zTsFbqqUcFwjgruidIwTJDnZAbEqvc70jJj8No+
-	 0kaeNdSGJIZvbt8r4ZMMOKimhyQvfxYXt1QVSAYMzsLAL45S/oT3qAfD0JDKpyROxBGgQ
-	 7QK3Kpzn2/fWxpX3CPZHUtR3nGkQ7FPeuLK+jE8NQVgRENvas7iocRI3sLXcWdB14aw==
+	t=1797987822;
+	b=JPtFrD7J4PvDvJ4ZElFqYuDeKAhmKFiWeAbLdNos0E/+kUSSBRzMZhQ2cOVxK8kw3m2r
+	 pnc3HDR4yxjQRTXH3ZWqDE71XqISoC8TIu5tf3OKi7RuKou5A9IUJcc28p1zF2XQk9Mc2
+	 nDh9CRXhlw3GtVoVMJGDL9zg4RAuRBE4wCGpUpXn8Dv5PbBScAgvfj4tnY6hd4O5BmMgd
+	 PS2JGDOp8BlbJEEfugNoiZAt4LDoaqGOxgUQjCGdK9M5Lm3trnTQW7dWmMfcpSGxm+51Q
+	 JQIru2xkEnEi5Stt3XDj9XHLaDxh3vhspHNFRSIMT6dz/+X7RqXF3HfYdr5xfPRBokA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797987536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797987822;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xOGZCClDy49xfunZQ3NFK4J60kKNCm+8jNnlR7N/ONQ=;
-	b=cRcP1gWcM4WTGOtmriA3B3Y2eDxnAJWSCGkBl3xC/Dh6wbX3vta3gHodQJ26rha5Wqho
-	 paJV7782ZCvrTDCbTXnRvp/Fy0NgEHaO3Qicm6xA4Uvn87ObUy0J8NK3oKnjvikQ6+5LU
-	 C5QrfKZgYQNpSnqgsabTY1F1kMDn3+Y7UUpHJ0Trx1a4Vseh5zoXXW30prA4F++23F99H
-	 8M37ky14XQTpHEjuOcnj/jj53djWJDg/7kpHkBeCXQRswjjZdk07/L9HodAkNVHLnSE6G
-	 XTdBGaWQYEsWzTw7EFrLVm6HlManMhoG5oYMHg2vix4WCT/RGqKpLcdw7oiqmeY1Hxg==
+	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=qL/xE5YnOZ9GYrB6C++Oa4VcpSj2fqXSbBclHKWj3Po=;
+	b=wYJUxkKEOv0/Ec6LYBcCkfcFup7ydY3Chjl6nUPSQPn5tXWvbeZ7YGMM9mHuUoHic49s
+	 4enLorME3yS1/XLQrz5GhvkCoufwDPcorfDmabHTosoTBT3bfahkZn+sDvBIF1wN4PWWg
+	 TqSosfLGJPrrfeNFCLimQiJCHCe9GS2kAr32e3hLoYObriEEhS0uo5zTpcYAdvBEknQf5
+	 RisTESufOJ2OoPVlq/A2g3fK/iQ83ZHidFhwETEYl0rz+dUr0yc2qwanVQVBZjz4lCZJO
+	 mgpck0sahHxCtthvITK+sAwEWaMfctXfgNQqAGhBA6GOgBhlaQN8ilI7yFj6SxTZkHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=lBCKivAM;
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=voO27zwS;
 	arc=none smtp.remote-ip=74.125.82.181
 Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E2F5606A336
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:58:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E2F5606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26412606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 01:03:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26412606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=lBCKivAM
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-387486ad5abso2425852eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:58:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=voO27zwS
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38431138772so1642756eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:03:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1797987534; x=1798592334; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xOGZCClDy49xfunZQ3NFK4J60kKNCm+8jNnlR7N/ONQ=;
-        b=lBCKivAMsSJI2wE+g0aOMAnD2YK66tWSZ9u8ZIfehzFQKktWnbSQm/LFgj6/8UX1tv
-         zMXmT6grQxuIEo+KbPddUUSUOptcxBm4izupe/QgFXmr1RpMxbBK0mrPO/wn+ov31hie
-         2DUhTHlDfMflLWY0jX0NQ9UhsaSBxqqG7eUtFjp37O0Whv+gd0vxGzJfacK7GQ1ivQLG
-         hkGtRQ9PHbgq4KRU8yVRaB1ZU3SQVEClkHgShoymKYst14xthdYlU3KsFLb81CGc1Q7u
-         yMw4ClGQKUfhIECqAP/2TZndEpLfWcWKAWZjNENoQLZarzt/KXm90d7DboovFf4GFU8C
-         7S5A==
+        d=gmail.com; s=20260707; t=1797987820; x=1798592620; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qL/xE5YnOZ9GYrB6C++Oa4VcpSj2fqXSbBclHKWj3Po=;
+        b=voO27zwSCVvXhkBPg2pZi3uJJ+U5jBU7hcUaUrW+jqmyqHTB5cpOwFTj6QBd4ZvBfl
+         g/6GW2MpzD1UA1qmHciWV/kRFTbmf8doO6PuoZCzEHFhPML5+JT0aTR54j5Ebx82N24t
+         4GFc571YMTyp6heeNY9QlfqAt9VbLjsZ9YfB7kSzuFKXOltHHSNFenQnn09NsQUhv4QQ
+         Yw6Mi5ISCso+i/qxtZYjHvEvhTQrojCHbB5Vtb++nXTFpk29H4nLs01X5fumpcu0qkR0
+         5zkRgpV98Xv4wxL8qNRISX9BBr4wpPRW4K+VncPZyJPe1rOoDYUmtHnSaaAioIEAImq7
+         1J7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797987534; x=1798592334;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797987820; x=1798592620;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xOGZCClDy49xfunZQ3NFK4J60kKNCm+8jNnlR7N/ONQ=;
-        b=TaG/2857g8z5JnT/qgY9B90JAQgkNsz2KeXE7OheRasdbcswtOC0VZ7a4LloHGt9yp
-         pieyEiZ81k+5O5zNqth6bmyNEOdRWU56IpKErfzvTiDsNYwYrtaUxB1BC9mvGBnN1G7y
-         YF+RXTOicUeUe96AwM+9OvwTDzpNZfvnvIRplMnUNDhRR6X62ZYufLHBsfxMle0gr4Tc
-         5Y+2WgorUGkW1Uu069I9AK1kS5SQFoLWstEghvKzm4v/QmDpFN5eGrPkxXIJQbE616qK
-         TW0SjEUonEgTeW1WKkY/tBZjwA4Ww6dOBFQyctSsWWVP8XRsK4Rtyvz3zXxei1QLKPbf
-         z3HQ==
-X-Forwarded-Encrypted: i=1; AL+hErHjudMjSFXPJvT67GzOjBsKh/az2bR6s+UId8CYaa4DIufHWesZ1nyjsXPKuJ5+jpnvk7aQ1AkB1/TbRGQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGqUav9MHMauhrnRXd0CsaeNAwSwkHMBA7lv8TLrLBoXmh62Vf5
-	dj1H5Ef3QHtc5B9r3veI041cwr/rh5pkL6B6HXLEJgb4/knL7x+lMWA/9CronPyJbw==
-X-Gm-Gg: AZFdTZe0KzJ1WMwe8qn+eajm+8louc+cTvNwAcAe6TNZwIYf7gbEN9Z0pDwSHPj3eNA
-	X8FD4S+/ng+wRvxBPLusQMpnq9FhdTFqIsbT8sAnIu0w5yO3iJyYh0BLOnYY6j6UjlvLIXx08lm
-	woOkmSd3LbJLvRMoYoMhOV3Xccqk7FpNWIeMeD/bFej3Cs6Z1sidBb5J9tjgyheW9UQ7i2sB+An
-	wBaiak/yftby6oJEnN69yWzL/9wKux6Od+PyKQviUKWPpAHn8SXKlHwER3q6jweMmPsrnoF3XJh
-	OVA+GWPSoSxPXyt78bXZsVWchsSGUoQFXEr6JZ6n/2jlHZqfBtWwYsFzR8sGUtBOCdoIP1mzxgM
-	dZH02KpFAhzSG8heHnrMzhQnsplebFADmE/NBD/WvvOXO1ZJ6a+0iFW1gn8VsOpmMT8tSHVV5+v
-	wbfYDxyudEOhr3BCy/qUMecDHWw2mSgiS9FazaAEoQziwrdsfT3Teq8v6/zEdW+1uoQEr2OHbaf
-	eag99OrjeWW168RDzmSPGbxajoyft+7wES1OzAjjN2AMMq54pyLrLCEnzwMPUIvOkeNtD9Mjn/U
-	EL7GKeae1xBdm1safDU1eMj09x5MgnxXC4KEgs/XDJzCZMF01X1Fyi+3MSwG6llRz2+yRmBWcV6
-	odGd89N3/CwQ=
-X-Received: by 2002:a05:7300:f692:b0:38a:ac63:84a with SMTP id 5a478bee46e88-38b27881c71mr5300228eec.30.1797987534407;
-        Tue, 22 Dec 2026 16:58:54 -0800 (PST)
-Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm5279590eec.0.2026.12.22.16.58.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 16:58:54 -0800 (PST)
-From: Xiang Mei <xmei5@asu.edu>
-To: Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Heming Zhao <heming.zhao@suse.com>
-Cc: ocfs2-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	co+a87f9952fe94a8d8@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	stable@vger.kernel.org
-Subject: [PATCH] ocfs2: bound namelen in dlm_master_requery_handler
-Date: Tue, 22 Dec 2026 17:58:51 -0700
-Message-ID: <20261223005851.2879646-1-xmei5@asu.edu>
-X-Mailer: git-send-email 2.43.0
+        bh=qL/xE5YnOZ9GYrB6C++Oa4VcpSj2fqXSbBclHKWj3Po=;
+        b=BlqF7b54OD2EGqab9kTDXV7dXa8PMGBCiiVctX20VNkW8exDuGYoxJZz1oocLVtdzY
+         GBzpDuS4LqPqn59TIkLKBp8w1ny7Nten/ajY/S3QS+tlOTOoEqFnKqiOvOAe/3xFCi3y
+         Exno4Tflrv5LdlyejSrrA6ZMCCZHuMok+kbaj6igszq2g/t1qNfGeaxwhajx4HkZJpiI
+         Ioj6pJSJHReyPvIuzFFfmaHLmu0GLjYtM2JV2SMjDy+szSjvzlmjUHCDfhkC+A5xvnfj
+         IPkwSNoPUQph6bo8MvN+gcQzFlFhWNp2uUNedaER4Cur1KZzyispMImX7eDQBpkBklgf
+         IVZg==
+X-Forwarded-Encrypted: i=1; AL+hErH4TLPvLEv5JlG4QcycY+M/yLDH0UpRtnjqjnBRgo/aBuzeWHUHXsu8HGHrET+z0xVcjV8EtVE3MGKmYWc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4uLaIiiPJGlIv68f2dLbtpgexuvqeJhDin6u3ZCqDTL1q2rv/
+	bgIMUsuSmx1LGUm36Z8V6hbY4KyQJkzegnzN8HxVdGMX00KpIti9Cvd9NS+nQQ==
+X-Gm-Gg: AZFdTZd7Fwg0qgjx6SjJbx0AgjuHpHlqV/HrPuaSbPPZuOL5x6HlvdBkz2gUR+/uxTN
+	rvGqqZ7zv92GIXCzGAB68kKolOj6dRgGFhOu06tKc2yYGTLlYejL1/ss7DDEbrwnta1rG7pA4ub
+	5behMwqQq6Knt8MNKhGkLjEJGtIs5ORztbjFSpDBq13w9H7g4ln1bnD9liFhA7+Pt16Z3CBU6H/
+	/d0ABx0op6c8tf6QQspRcCrD5ABV/JMIzbMOhUlIWSSyrwVs+Os7JUKkQmzgNCQmkEbh1Syn1Fa
+	1b7NU+Y/H16A3PWYifwxNeeNCaAZQgrK1hV8ADMUuVpHafoIMivCpR3LH2FfD0ATbX2ZB1d0zdr
+	gn9N3IpSKLRxYva9ZBsCP8b1NyLEQe43kuavH06d2uU8aDtm72E6ElE4OozcobopCGeDNG+yihC
+	1zmOptQhQyWN4IcEov8k8CG3DdeQENxV5wioE/KC9tbzkeklyBKc93MAarjc9QhPhJYPhAo3s3u
+	zOZ1zpv8zxjyeRD34oK77lmqhhqTlEq+mLIUNu8AA9vhaod/AGByD11TSbe7OiF+9Ei7UOOaGlR
+	ddEG0o+cK9qsvx9ivay9SDvNHVH7Qh/eqGNfDkIvdjxyuJvjeXoXmlpTUuLsjXRe79jqdoaqhxD
+	o7d9lNZ+C3A7bp3l238/nI19Y
+X-Received: by 2002:a05:7301:3f16:b0:387:cb1:2214 with SMTP id 5a478bee46e88-38b2790d954mr4979333eec.22.1797987820121;
+        Tue, 22 Dec 2026 17:03:40 -0800 (PST)
+Received: from [192.168.10.126] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a363e7csm37058729eec.17.2026.12.22.17.03.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 17:03:39 -0800 (PST)
+Message-ID: <9936c351-53f6-4b1a-a5e3-f4264c70a005@gmail.com>
+Date: Tue, 22 Dec 2026 17:03:38 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,56 +91,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Florian Fainelli <f.fainelli@gmail.com>
+Subject: Re: [PATCH 00/21] MIPS: add PREEMPT_RT support
+To: =?UTF-8?Q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Paul Burton <paulburton@kernel.org>, James Hogan <jhogan@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, Dengcheng Zhu <dzhu@wavecomp.com>,
+ "Maciej W. Rozycki" <macro@orcam.me.uk>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Kevin Cernekee
+ <cernekee@gmail.com>, Jonas Gorski <jonas.gorski@gmail.com>,
+ John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>,
+ Jiaxun Yang <jiaxun.yang@flygoat.com>, Wu Zhangjin <wuzhangjin@gmail.com>,
+ David Daney <ddaney@caviumnetworks.com>, Atsushi Nemoto
+ <anemo@mba.ocn.ne.jp>, Huacai Chen <chenhuacai@kernel.org>,
+ Paolo Bonzini <pbonzini@redhat.com>, Sanjay Lal <sanjayl@kymasys.com>,
+ Kevin Brodsky <kevin.brodsky@arm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Qi Zheng <qi.zheng@linux.dev>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org,
+ kvm@vger.kernel.org, Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+ Gregory CLEMENT <gregory.clement@bootlin.com>,
+ =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>,
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, stable+noautosel@kernel.org
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-dlm_master_requery_handler() reads req->namelen, a u8 that comes straight
-off the wire, and uses it as a length over req->name[], which is
-O2NM_MAX_NAME_LEN (64) bytes:
+Hi Théo,
 
-	hash = dlm_lockid_hash(req->name, req->namelen);
-	res = __dlm_lookup_lockres(dlm, req->name, req->namelen, hash);
+On 12/18/26 12:42, Théo Lebrun wrote:
+> Hello all,
+> 
+> Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6H.
+> They have clocked a few hours~days each, running part time with runtime
+> checks (to detect bugs) and part time without (to measure latency).
+> 
+> Cyclictest worst latency numbers are good, going from 12ms to 115µs
+> worst case on EyeQ5. EyeQ6H goes from 35ms to 190µs. System workload
+> was a mix of idle / hackbench / mbw / iperf3 both ways.
+> 
+>     # cyclictest -m -S -p90 -i200 -h400 -q -D600
+> 
+> Please note that a good chunk of this series is not strictly required
+> for *my usecase*. The goal was to make a read-through arch/mips/ and
+> fix glaring issues. Hopefully others can test and report back; I can
+> give pointers to anyone unfamiliar if needed.
+> 
+> Below is a list of patches. A star means it is code I can run on my
+> targets. The rest is all theoretical (because platform-specific code).
 
-Nothing bounds it first, so a node in the domain can set namelen to 255 and
-make the receiver read 191 bytes past the end of the array.  req->name sits
-at offset 32 of the o2net receive page, a whole alloc_page(), so the read
-stays inside the allocation and trips neither a fault nor KASAN.
+I gave this series a spin on a MIPS creator CI20 (JZ47xx), Sibyte 
+(SB1250), Cobalt Qube2 (RM5250) and MTX-1 (Au1500) and there were a 
+number of fixes that had to be done to be able to enable PREEMPT_RT, I 
+could submit the platform specific ones. You probably need to take this 
+on your patch series since they are not platform specific:
 
-The protocol maximum is DLM_LOCKID_NAME_MAX, and dlm_do_master_requery()
-only ever sends res->lockname.len, which cannot exceed it, so conforming
-requery traffic is unaffected.  Reject an oversized name, as the other
-o2dlm receive handlers already do; this one is the exception.
+MIPS: cacheinfo: Use the CPU passed to the cacheinfo callbacks
+MIPS: mm: Read the CPU number with interrupts off in R4K TLB flushes
 
-Return DLM_LOCK_RES_OWNER_UNKNOWN rather than an error: it is the reply
-the handler already gives for a name it does not know, and
-dlm_do_master_requery() does BUG_ON(status < 0) on anything other than
--ENOMEM, so returning an error would panic the sender.
+https://github.com/ffainelli/linux/tree/mips-preempt-rt-fixes-upstream
 
-Cc: stable@vger.kernel.org
-Fixes: 6714d8e86bf4 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
-Reported-by: co+a87f9952fe94a8d8@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
----
- fs/ocfs2/dlm/dlmrecovery.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/fs/ocfs2/dlm/dlmrecovery.c b/fs/ocfs2/dlm/dlmrecovery.c
-index 7d519e31fcf1..62537172206c 100644
---- a/fs/ocfs2/dlm/dlmrecovery.c
-+++ b/fs/ocfs2/dlm/dlmrecovery.c
-@@ -1718,6 +1718,13 @@ int dlm_master_requery_handler(struct o2net_msg *msg, u32 len, void *data,
- 		return master;
- 	}
- 
-+	if (req->namelen > DLM_LOCKID_NAME_MAX) {
-+		mlog(ML_ERROR, "%s: invalid name length %u in master requery\n",
-+		     dlm->name, req->namelen);
-+		dlm_put(dlm);
-+		return master;
-+	}
-+
- 	hash = dlm_lockid_hash(req->name, req->namelen);
- 
- 	spin_lock(&dlm->spinlock);
+Thanks for doing this work!
 -- 
-2.43.0
-
+Florian
