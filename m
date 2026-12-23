@@ -1,107 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798039590;
-	b=dyKJnTla2hQKqmvTHhgpFWHXMY4dQ2ujrn3lOVBaLhJy+znWpNFX3fLHGYGWqjWoohWX
-	 MP/fX6vXsxz+t27wZGAJ1G/C8fFFDnsLRbv0M0xox8ZvvOtuFFRpMvEWcGy5JGR9mZtS4
-	 z5oz8dRStuLx7xcy6odz5CYTJA9yr/e/PX6cCxOywy3oViO8fTGc1setzcLOR3CJ8LibC
-	 Qn/n6NAWfkkXMlAc4dTppAXYTAbnOI+rduq8mTvhO5UWRI49g4TlrDvRboTOp57I/i75O
-	 zaExnCZrVwA29o+1ZUQibbKyu1Q4n92FAJtS+rgGmVm9yfsNxKn5yKJS6AvAUJggOSQ==
+	t=1798039691;
+	b=suYUX+N+ZD5voH00QawdqKNLv1uXuUB1b5Uv+2LbTcBnx/cwhAk1jQ6aziIbLyo8El/Z
+	 gtqtUEDrQIzUlAk5NteD8MNbJMM+8RMuZw/o5kv45Rdi3FioJNh1DT2JqD4XeQev2hafZ
+	 RJQN1rdc1ufl57+o4mz91Nc4PZcqkv5A0PshlKxmgF+17JIUeU8aIqN9ED8IQej1WPzJR
+	 4e4i43oEybNTaElKpUmXkOxXrdBHdkV59O8+rk5GtxeCAV9YepOw+A3uUeC3lmcUKWloM
+	 Xmys+slJ4+61SfcqN+iCEirIMX4nyBhN86N8g3El+EOwNd97ctWaS5sBaLMVRvyrQ2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798039590;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Rl8nkyeZCfF77BfpsDttv+gvyoIRq47EziOLYyJXz0w=;
-	b=iyZjpNPDsxEZqQjlqKoRk7CdbRgI4n4/cGp8oUf7jAwM94d40KU7HmEyXIqNT2/jQfJk
-	 NRx0fvVUY+pdzeWzKM/LHrsg9CcumRARAIYYXWg+RTl00RbsQg5wFM07kQjLd7l15UDpy
-	 wBcxogqWDgVtmz/ixeCzQmfpb2PtMB7BqHqJjRsG160V5xmn+kedLIeQdtzyDdd4S3GZN
-	 Oi3D+MMR7Hs8ZMU2zxVljjtphfwQ5su39a4cQfA1IW9ImMIdL8WsYd+n3FaXEvIBf8daL
-	 24jGMye1ppJtfVBQjL/wkZDu3Kw8YyAG23O/Wm1KrQtpxAZacqmbNw9/LxI8NqsWxxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798039691;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=ZYGbI1ru530yw2gyw0+KTt9pKgIkHYFT+8nTQei9Irw=;
+	b=Qc3c6nyo//VqF3/T1oaW+I28obgmCZyiMyDOIXgUi6cw8KdnYTW+rK9BB/gTd6XNsbKA
+	 cd2R94jV8Oz+zTBO68NlniVVMXygNh2GN6kMNchSVVViuKeo5Qzwmn6CaRRNp7hd/4THc
+	 s9rueT8txYFruL76RomY/drzfA0nCHViVYDncWd3um8UoeEkoYWWbljx6/TaHzsm22251
+	 XdPkUIUDVZJykWn2N2rDY1aUlOrNPX76aUVYt48tH74poHPlEeMzawISsepDcOOWFSU5J
+	 M9gcy4m9wJmGOsgJ+FQbnWJamAcKpUyz8DF375kCPk2BspW0ib/Xeu/zqo7mfFtKrBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=presceralabs.ai;
-	spf=pass smtp.mailfrom=presceralabs.ai;
-	dkim=pass header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=EbrWRgRF;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huwNJy8B;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF599606A695
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:26:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF599606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=presceralabs.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=presceralabs.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF190606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:28:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=EbrWRgRF
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so1350030b3a.3
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:26:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=presceralabs.ai; s=google; t=1798039589; x=1798644389; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Rl8nkyeZCfF77BfpsDttv+gvyoIRq47EziOLYyJXz0w=;
-        b=EbrWRgRFSUIXZUi0g1QSs3dAyA2+gdwTe+xg7Ob6KJ1JrLwwvI+yaH33FaEiRytGjx
-         J83Z+PkqFpiiJho+n9og05rbnXziGRvrskNagT6C5WuSpxolX8lG6fZf/r+dNP5+Xol/
-         85fQszFF7JO3h7YiLqD4uX+V2upj9SVuDhVuB+wDz0I94XwgDrnXYKyq1hs1yYP3aXqB
-         eMQeStzK1IJKcfSqz7gL1oVktVg0/gVhVZ+lQZMEV/+FCXDVWypwK6gefhhLAd/UgZl9
-         jS7Qvko/BZJOWDR0fSUC5XExhzhRBZwaEAzky8jHrFHsorWwlYByrJi+U0CLPHt7myow
-         g/YA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798039589; x=1798644389;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Rl8nkyeZCfF77BfpsDttv+gvyoIRq47EziOLYyJXz0w=;
-        b=JPdn9aAe703zFN6qn4KPCede3gzoMo/GAqTqrUEqA604x/pJHQIIHgTixcJnI4w5gz
-         HFJz6bnLz7UvSQwL2YfJQHPbzAurjG+mj7YbpKdvNXGbvZ6h/Yby6iySaIPR0JMHLsUJ
-         +M3z+q6nzHlikMusDlnzCC8so4PynI8vpMACpRqVmF9UnWeLZ8/Okb5A+sxYjgiJWTfb
-         48HpX3OdCVNs7/ymaLyjDApjPHPaXzaJOmOMeeYJmQ65MlVcAOvLbKntNNizt5O8F4pZ
-         JQkTUkkXjS+RuvuhqwKtd9GmFT2xsweXusjd/lGsAndyzzELinOjsS7fz7F1yWoMqKke
-         717w==
-X-Forwarded-Encrypted: i=1; AL+hErFqcm0ANjj+PL9Cn5FbZ3lSfW94BB1qHfBXDX2NZBQVr0w6/e13CXa5t77qwe48vC6B6uPUg/XiyRrKo0I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuLG4ZGt+Il7fdHmSUqDWGr73RutIgdTAJDQuce3NnB2A9hSSy
-	pCQ7bVo33pi5xU1GarqzCqegoYdbMGPkbD0I/5VTnTs2DK8AXlDCELlsj8iaxVU154Ti
-X-Gm-Gg: AZFdTZcfTr8RswIh5WNLy/WkAJFL5Ea+lc+2DJZ3YcYZvHjb3fejkGUMA8rHLSy6fU9
-	yXPi/+XrcOedy+ompP0ctUrYcIKNGGmRhnyG/yiQhTvEGswGov9jEghLwPqNDVgZUTmeAolYnoM
-	ymDzogJ9pu24iq/Zdrk+sHnGNxwfUoQZ5nrR0ALsSB129MVPvxKDxED04nX+iiN7v8TsBGQbbFd
-	ISoCeNUz0wFpX2TAZemyWPrQmMgrn9Vmz2lNWAOHoVxuB8imXhopgm6OU4dLGLR3mP5BMZBJyXa
-	K6mjBbzmilv+RNsJeKw8HTTmdrUBz3N73Cb1OdtVpbOHCyw1H2bI5+JU/bTMHErj0RcFzZaWALJ
-	RXkAqVlSdq82H1XJtD9J1QJV+8rxX69u8kGDhlZ4zlC85zaVmIHuX3oU4rnPwh/IvrXAo1eg8LU
-	7N55GgiwAoBfLb4NNYIUJy/QRwNIIM3JfyZ8H/4Umy3CQ6buBwwDy48n/HXZFMqDxHjkOaAbRgE
-	I2ojYZKHHLfTF10PTfqa7Y7MeCY4hZSqun6OTwRjMQwxvEiBRfvMFj6XHEYwIQ2RSpM9cYux3OZ
-	GdA1/vSINDYBXvcSLDyMpJ1whB6oNLemVLD3FaCFBD159A==
-X-Received: by 2002:a17:90a:16cf:b0:3bb:d76b:6795 with SMTP id 98e67ed59e1d1-3bbd76b693bmr2728682a91.10.1798039588947;
-        Wed, 23 Dec 2026 07:26:28 -0800 (PST)
-Received: from sparc01 ([106.51.126.61])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b23d1esm23151409a91.9.2026.12.23.07.26.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 07:26:28 -0800 (PST)
-From: Piyus Kedia <piyus@presceralabs.ai>
-To: sashiko-reviews@lists.linux.dev,
-	Allison Henderson <achender@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	rds-devel@oss.oracle.com,
-	Santosh Shilimkar <ssantosh@kernel.org>,
-	Avinash Repaka <avinash.repaka@oracle.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: Re: [PATCH net v6] net/rds: fix FRMR use-after-free of the QP and cm_id at shutdown
-Date: Wed, 23 Dec 2026 15:26:21 +0000
-Message-ID: <20261223152621.3044821-1-piyus@presceralabs.ai>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179802811866.179043.3761136736127896438@kernel.org>
-References: <20261220091249.1574794-1-piyus@presceralabs.ai> <179802811866.179043.3761136736127896438@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huwNJy8B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EED771F000D9;
+	Wed, 23 Dec 2026 15:28:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798039691;
+	bh=ZYGbI1ru530yw2gyw0+KTt9pKgIkHYFT+8nTQei9Irw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=huwNJy8B0wGUJP7hrrrJLYxHXWRIG9Tj+cN8T1SdwZ+gebC3RQd11ER/ICmYqzBLU
+	 xVDPx5U2j1PIV6nHElYx17CezcKXeQnWxPW4hYf73Cgkq4ditPS/DtjoBEL2Y0Y2TV
+	 /VNBqatftaLSsTK/g7udm0pujAMe/ktyMoaf8CxPquhtgBnIvZXaj64rNXwXO00a0i
+	 A8w/KJgLngokpwbwCnuqW33LBOpvmgJkRb03V+Hno6yMIMcW3ZF2XRuqziQFUnCoY6
+	 /2rOMzhpVP4JqHlbXTYGc0Vv5Whqdpp+4+/qsv3/qKMGYcXImmqG5fYRL4AsyebtX0
+	 uL+EtyiFoYt1g==
+From: William Breathitt Gray <wbg@kernel.org>
+To: garciaj.uk@gmail.com
+Cc: William Breathitt Gray <wbg@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] isa: Fix kernel-doc parameter name in max_num_isa_dev()
+Date: Wed, 23 Dec 2026 10:28:04 -0500
+Message-ID: <20261223152805.905395-1-wbg@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261220-isa-kdoc-param-v1-1-42b96267353d@gmail.com>
+References: <20261220-isa-kdoc-param-v1-1-42b96267353d@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,51 +60,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1582; i=wbg@kernel.org; h=from:subject; bh=X5OWJaQaRvNjnsB45SNHAbdhI2ZN7PxqlN971rhMVRE=; b=owGbwMvMwCW21SPs1D4hZW3G02pJDNnaLzL51Q3jlkhftDp6NmnysQ+bYl6onUjwE1My3xO54 ejlRcJ5HaUsDGJcDLJiiiy95mfvPrikqvHjxfxtMHNYmUCGMHBxCsBE1OYz/A++qnV7TY84s+o3 AfXN+3K4W3/k3/8VcWhD+c/7DhuLP1xg+B/9j2eNV1OQ3DcvDuGPezq4vi+YUapVsaHn1Hr/l8r 8+3gA
+X-Developer-Key: i=wbg@kernel.org; a=openpgp; fpr=8D37CDDDE0D22528F8E89FB6B54856CABE12232B
 Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 23, 2026 at 12:15:18PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Can this wait_event() hang the shutdown worker if a send-CQ completion is
-> never reaped?
+On Sun, Dec 20, 2026 at 02:07:22PM +0000, Jeronimo Garcia via B4 Relay wrote:
+> From: Jeronimo Garcia <garciaj.uk@gmail.com>
+> 
+> The kernel-doc for max_num_isa_dev() names its parameter
+> @__ida_dev_ext, but the macro argument is __isa_dev_ext. That makes
+> scripts/kernel-doc -Wall complain about a missing description and an
+> excess one. Just fix the name in the comment.
+> 
+> Fixes: d9a9c6172d1c ("isa: Implement the max_num_isa_dev macro")
+> Signed-off-by: Jeronimo Garcia <garciaj.uk@gmail.com>
+> ---
+>  include/linux/isa.h | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/include/linux/isa.h b/include/linux/isa.h
+> index 4fbbf5e36e08..47770815353f 100644
+> --- a/include/linux/isa.h
+> +++ b/include/linux/isa.h
+> @@ -93,7 +93,7 @@ module_isa_driver_exit(__isa_driver)
+> 
+>  /**
+>   * max_num_isa_dev() - Maximum possible number registered of an ISA device
+> - * @__ida_dev_ext: ISA device address extent
+> + * @__isa_dev_ext: ISA device address extent
+>   *
+>   * The highest base address possible for an ISA device is 0x3FF; this results in
+>   * 1024 possible base addresses. Dividing the number of possible base addresses
+> 
+> ---
+> base-commit: 1e61db4fe7c354e8414e0ea90424301678ab0d41
+> change-id: 20261220-isa-kdoc-param-b009e8bd7a0c
+> 
+> Best regards,
+> --
+> Jeronimo Garcia <garciaj.uk@gmail.com>
 
-Yes.  On rxe, with a debug knob that drops the send CQ events while the
-path is disconnecting and a connection drop right after a REG_MR is
-posted, v6 hangs in this wait.  v7 waits with the same one-second
-timeout as the ring wait below and kicks i_send_work, which reaps the
-REG_MR and LOCAL_INV completions.  With the same knob the map returns
-after about a second and the connection comes back.
+I don't believe this warrants a Fixes tag because it's a kernel-doc
+issue rather than an actual kernel bug. Regardless, here's my Ack for
+the change.
 
-I kept the wait ahead of rds_ib_flush_mrs() rather than folding it into
-rds_ib_conn_path_shutdown_check_wait(), so the flush and the ring wait
-still see whatever the last registrations left.
-
-The same test also hangs the kernel without this patch, in
-rds_ib_flush_mrs(): the flush waits for its LOCAL_INV completion before
-the re-kick loop too.  v7 leaves that alone.  If the QP cannot be moved
-to the error state, the REG_MR keeps its i_fastreg_wrs slot and the ring
-wait waits for it just the same, with or without this patch.
-
-> Can the handler then write fr_inv and take the fr_inv_done waitqueue lock
-> inside an ibmr that has been freed?
-
-Yes.  With a delay forced in rds_ib_mr_cqe_handler() after the state
-change, KASAN reports a slab-use-after-free write there.  The code is
-older than this patch and needs its own fix, which we plan to send
-separately.
-
-> Should rds_ib_post_reg_frmr() check for FRMR_IS_STALE after the wait and
-> fail the mapping?
-
-I think so.  Our stall test shows the map succeeding with the MR stale,
-with and without this patch.  Failing it changes what the map returns,
-so I would rather do that separately too.
-
-> Can rdma_read_gids() then read a freed cm_id, or rds_ibdev->max_sge
-> dereference NULL?
-
-It looks that way.  This was raised on v2 as well, and Allison noted
-then that the info visitors are outside this fix; v7 does not touch
-them.
-
-v7: https://lore.kernel.org/all/20261223152349.2630576-1-piyus@presceralabs.ai/
-
-pw-bot: cr
+Acked-by: William Breathitt Gray <wbg@kernel.org>
