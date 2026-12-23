@@ -1,91 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996755;
-	b=TihwOkwNRPFw5iXWo3AKwzg/9m3EUwl5RVnWJNwB6YVebMFMb/WxWWlqWroWcUeAvo2Q
-	 GjXt055yC1SG7vDSqra7RwCOg+IjIuOMssvWyo2nlWf+DGXn7URywR2sJuFsTyVMOrbbF
-	 rRpAiTIVSihQEK21PTjOSzcw0PGtc3IiQi3A/RP4S4NKtoqZlEwVxxquiFGkwcn3ZS5AP
-	 gmmjLhQTUfX6V+otJ9BQLEUE/ky7mOu9K1m/j2fKnA1F5JXmHTeiyAP3JH52Y2Ijdz1ww
-	 cQqC5E2m7LczNADDS5rp5pTxwPqCBfZNqIN9bqz1lW0xwBRvIlo1bLn3T+lTa2zkp1A==
+	t=1797996760;
+	b=0VMAZruuAGak3bhahWHPS8mYGdXoA1uVp1cVbfaeFKN6kVos94cQ1RDOog8bPK0lnRh6
+	 d+wFdJP5sp8H7eckmI6R9p3VUISUrwZTTUV7fPFHFydh2dzkw87f3YUa008/Qld7GpZsC
+	 OTVq05gDvKYPZBBSrWGJNDmh3BO5sveiWaHqtijlAxrhqrG1ZkHvPO2rf36LQ/tiqQhqu
+	 pwrsIJKj1onzPrLSHCBjBjN3pYnNwtAiusxDz7U0+UVn1lSMuNMUKz6wRzhUI439lg8c8
+	 +QoRWJzUmBQqBZhpbevTngEsfOasXTUoU1K2PN4BFU/d7cwHIyRM1uGz7cYwGGM5Gzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996755;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=KqMEpiX6AgkWdva+CW8Tazw72tU72BsDI4tM1nDLCNE=;
-	b=ElKBfI7ZxlK2MzxTHjxhWKJqdJsfnDFToRXDuVPMlftENLtWW1STUQc6usDx9FXAxiaB
-	 z4vzr4evTxxOYON4KNmRv/49K6hPxG9taoWSzFRQxzbIxlwE7vBLuNdBsOeFfxOQOg9ta
-	 dt/dZZTSXZ0efv3UW5Tccgc4cEG24FAwhGTzzZ0x1xUDa+UffxtdfORqWEBCqD/rJOjGu
-	 PGu7vhliuc1VPO6B5+FS4PTGGmBJ+ts4RhH1HcASpiMiycBslAO8x1CYM355L/Xkq4Yvi
-	 85pSVCCh3brL75Z0H9t3q/1wbPdtYPXyFZrUW+awJJ1wN1c+7Zk/NL6YDFCSE8GQnOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996760;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=LHlaqW2AjeyV3Tq+J6TH7C72+FruVoJdOscFcXRpsr0=;
+	b=FYbxiOYiq4TM/It/dsFlxUEcDb+wnwXFT5a/2unvhK1Xd0AZmHt8W1m1HCEYA40Mow6J
+	 aS5tLQsXVAGFX3SQ15vGC/F6UIaSKft05KxzA58FXf560U/MTph512b56JZ73aAMpRuZC
+	 bb2J32C9LGSQpylgKJb9jvwg3Fdf3ZkstWNGdGBNfaqtvvFApqan3K9Bw6ZKfrs7UHX4E
+	 /X6ApGpSu2LdxZQuf/bZFhfkfpI5KV5GEFo+mRup+4sr/NDmK/lR+pFObnrSGGw54PZer
+	 GPyvBk3I+le1y+SVgaW4euzyfBXOPMhxE2zin/e+RnJzKg/kIZtfJr8bSwTJmTdFx7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BCGQHkT4;
-	arc=none smtp.remote-ip=209.85.210.49
-Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foyCboYL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0643606B92C
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:32:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0643606B92C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D9E606B9EE;
+	Wed, 23 Dec 2026 03:32:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BCGQHkT4
-Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-86652a70a63so895502a34.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:32:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797996754; x=1798601554; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KqMEpiX6AgkWdva+CW8Tazw72tU72BsDI4tM1nDLCNE=;
-        b=BCGQHkT4KI9Fta0hz85b4M0Y4pE/aLsf0qCARWWcb5E6j5DNsZ6bimGaaRH34EFTxM
-         wboCBcT869moiXuyK2Ipc+Zp8kPT5DUvW/3WGqzV1zZIYwSZdXtsq8+CZOvEGo4ZQW5D
-         P9OPvfqKK690mRLC4X6mfs4OzAbJz+9chJ4Zv+MGs66pcdNgC5TTpvesPwK+3UnZqUMf
-         4DerTcACZgxOvViX5/1aVnShIbIvbAtMNm79YmXI3aHb40b3gLKu29rrArwEmwgfJIG/
-         5PybwIWPo3fO2LqpAcILC3pgSvdyqMo8rgD1ZAKK4fc0VO6Ezn+XM6qyx1OsWUrZHezb
-         FrSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797996754; x=1798601554;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KqMEpiX6AgkWdva+CW8Tazw72tU72BsDI4tM1nDLCNE=;
-        b=VceiwM64lm+olJOETIrShRBj8H2TgzsjaUemo02LXM/AF/uXBJII0BuIUW8GLJ/gs9
-         tBz9S/DLkF3kcSDDkGM9VIromm5IEbtVnRyF20h/Ldh2wVwq34v5DioXHdUyXk1VRl96
-         4G3Jbd3d05CDrGl+Bih0dUotDTXhYDKU21rYPRFDnfDaq+Ow+7VvV0tLlj+eedA2r+if
-         8wfg2Ry0Y1qpRYm1DbEgdMhW4WCFV/mrijU4GJDyfq3wJ6A/6EVJ7EQXDsGS7R8FUV24
-         HKVq9jAqJi0+bR6S9PV+TInTHqkpF2LljNKIh5tXw2ekK5KYjB+FGLV7y1os7sF6+bPw
-         B6kA==
-X-Forwarded-Encrypted: i=1; AL+hErHyls6RPF6BwoGa/9s39rygSwnq0G5Vm7HTCl+Jr3+3/RfjlDAPknkahE9hl4t43sqep7YDF5j26jtDwr8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFeMjCrjbtdT/FiPrqYnUln1ThiCnmyGIAtOMtrlAqnaqYFBRUs
-	nYy9oTZUx11OhoQoMXi8dVCEX46llKu8Q+yalLuQv2IDI6DYyn/lyKxqDVFvUIY41iw=
-X-Gm-Gg: AZFdTZdzb5USurhBT+9pH9NBRiGf+QH/4ReHU9AoezerMqO9HQkl/FaIWoAPLdhqRrL
-	XSWUupzfzTYKS+ed55nCbdiXOMX7YRMGxsf7vOJKQH/jex136S65anUZkowzDZB7CnbUDKh/f6K
-	KmkTkQqbg4x9KGlXUIeFa32ljnskZtKWBHhKjrqozijly0ZLAo/Y0fIKanSzwUaAQ9zTyptiXw2
-	2/hf66IQWpF4efm7tBtJolJWQvVxP85rgj+ZXKtY9gVwZ0ZtB4gp37DbyWxiBHfFawcsmr7HegM
-	ODHMuq8ofQgdExbPm6IZuDTH57HVOZfyiD+kZVq6iQTY0OEa9Uitd5/rIBnU6GGV3FIptttrIFT
-	YHampVkxgq2aroR8yq5ngDK0jCFIgeqCgcX2TcFjjGhpjmsWQyfsXk1iHGg9iKwKSDLJBYgNCam
-	vyitzq/7AUtGf9T9SPL4GewyiwG3oytVXi4ea73jiwv7K/0ZsbdPeyVj2UOaSPf7fiv/PBwccnb
-	7lLjyQ1XvIiwBkrGrzkirqprzlB1KSBeOLmok+qpAYnW6CukOBGyxfLUvb+LIpAf9gTZSPkvhLe
-	u12hszsn5GaS+t3/zFPD8b1dRYjUloTIBGXznxoeF5nlxeMkkAvBYj7IB77Iv8kMnCurziIEeY7
-	G4MBPlQPXlrKVEHO5jpB6gIa/4C7KXaeNRnWmme8dXIma6FRYOHuL/Kntnd/qGoUd4HgpMSaXLi
-	Y3yJsmxkcMilV74mSK4xiZQ3v5pTMSuc1kzw3UawWlf0Bkr+Qb+JZupDZqXJqoSnq3gybgQfwpC
-	uTf
-X-Received: by 2002:a05:6830:a213:10b0:866:70d1:b937 with SMTP id 46e09a7af769-8668407a074mr2424827a34.31.1797996753868;
-        Tue, 22 Dec 2026 19:32:33 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab624sm12978470a34.4.2026.12.22.19.32.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:32:33 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 22 Dec 2026 20:32:05 -0700
-Subject: [PATCH v19 23/26] serial: 8250_mtk: compact retained TX FIFO bytes
- on startup
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foyCboYL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ADE81F00ACA;
+	Wed, 23 Dec 2026 03:32:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797996760;
+	bh=LHlaqW2AjeyV3Tq+J6TH7C72+FruVoJdOscFcXRpsr0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=foyCboYLldbImtAeTR1dGStm0yT1hJJTls0qpF0urRfn0DIsWPK4CKcpvnoLqML5/
+	 XbyqEGO9XkO1WXLws0rPqy2D0s2J0b2IuEj2fjQynRgti0vt5LQtb3Wd6KVSjz3SyM
+	 VQjIKTYARuaMVvJ34IONkx4nOs30klveYd/Ap3ITTzAceiaJU0D/08Bgv8ab4iNTo/
+	 oo6xDIel9IZ3nDsWxhPaRQyuO4jVq1HXAPk/4/pvwRSCtxzOSfCwFmKHSSOM5Qo4Lj
+	 BfMSBKyAfP2IREMg8D1gRX576kvzxf73n791dY9R1QMgL5l64Jve2ib+UXDw3lNDVB
+	 vb6OZFfrgpIaA==
+Subject: Re: [PATCH net] net: neighbour: reject invalid skb network offset
+ before __skb_pull()
+From: netdev-bot+sashiko@kernel.org
+To: bestswngs@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, xmei5@asu.edu,
+ stable@vger.kernel.org, co+388b6aaeaf83499b@bugs.sh
+Date: Wed, 23 Dec 2026 03:32:38 +0000
+Message-ID: <179799675894.179043.17587769658767716755@kernel.org>
+In-Reply-To: <20261220132659.75794-4-bestswngs@gmail.com>
+References: <20261220132659.75794-4-bestswngs@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,98 +64,214 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-submit-serial-8250-dma-cancel-v1-v19-23-40097e38d7bc@gmail.com>
-References: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
-In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-X-Mailer: b4 0.17-dev
 
-mtk8250_startup() resets xmit_fifo unconditionally so APDMA sees
-offset zero as the first TX address. On resume or in-place restart
-that silently discards unsent bytes retained in xmit_fifo and races
-with concurrent writers if done without port.lock.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-Take port.lock in mtk8250_startup() and compact any retained TX bytes
-to offset zero in place (using memmove() when contiguous or three
-reversals when wrapped) via public kfifo helpers while resetting empty
-FIFOs to offset zero.
+Critical: 0 · High: 2 · Medium: 0 · Low: 3
 
-Fixes: 85b5c1dd0456 ("serial: 8250-mtk: add uart DMA support")
-Cc: Matthias Brugger <matthias.bgg@gmail.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-mediatek@lists.infradead.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/tty/serial/8250/8250_mtk.c | 39 ++++++++++++++++++++++++++++++++++----
- 1 file changed, 35 insertions(+), 4 deletions(-)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/drivers/tty/serial/8250/8250_mtk.c b/drivers/tty/serial/8250/8250_mtk.c
-index 83dc1db1b602..3997af4eecfd 100644
---- a/drivers/tty/serial/8250/8250_mtk.c
-+++ b/drivers/tty/serial/8250/8250_mtk.c
-@@ -295,6 +295,12 @@ static void mtk8250_dma_enable(struct uart_8250_port *up)
- 	data->retry_armed = false;
- 	data->retry_ms = 0;
- }
-+
-+static void mtk8250_reverse(u8 *buf, unsigned int start, unsigned int end)
-+{
-+	for (; start < end; start++, end--)
-+		swap(buf[start], buf[end]);
-+}
- #endif
- 
- static int mtk8250_startup(struct uart_port *port)
-@@ -308,10 +314,35 @@ static int mtk8250_startup(struct uart_port *port)
- 		up->dma = NULL;
- 
- 	if (up->dma) {
--		up->dma->rx_ring = false;
--		up->dma->rx_ier_mask = 0;
--		data->rx_status = DMA_RX_START;
--		kfifo_reset(&port->state->port.xmit_fifo);
-+		struct tty_port *tport = &port->state->port;
-+
-+		scoped_guard(uart_port_lock_irqsave, port) {
-+			unsigned int count = kfifo_len(&tport->xmit_fifo);
-+			unsigned int off = 0;
-+			unsigned int linear = count ?
-+				kfifo_out_linear(&tport->xmit_fifo, &off, count) : 0;
-+
-+			up->dma->rx_ring = false;
-+			up->dma->rx_ier_mask = 0;
-+			data->rx_status = DMA_RX_START;
-+			/* APDMA anchors VFF_ADDR at the first TX address; start at offset 0. */
-+			if (!count) {
-+				kfifo_reset(&tport->xmit_fifo);
-+			} else if (off) {
-+				unsigned int size = kfifo_size(&tport->xmit_fifo);
-+				u8 *buf = tport->xmit_buf;
-+
-+				if (linear == count) {
-+					memmove(buf, buf + off, count);
-+				} else {
-+					mtk8250_reverse(buf, 0, off - 1);
-+					mtk8250_reverse(buf, off, size - 1);
-+					mtk8250_reverse(buf, 0, size - 1);
-+				}
-+				kfifo_reset(&tport->xmit_fifo);
-+				kfifo_dma_in_finish(&tport->xmit_fifo, count);
-+			}
-+		}
- 	}
- #endif
- 	memset(&port->icount, 0, sizeof(port->icount));
+- [High] The fix is incomplete.
+- [High] The patch treats a symptom, not the cause.
+- [Low] The Fixes tag names 1a37e412a022 ("net: Use 16bits for *_headers
+  fields of struct skbuff", May 2013).
+- [Low] The new invalid-offset drops in neigh_resolve_output() and
+  neigh_connected_output() use SKB_DROP_REASON_NEIGH_HH_FILLFAIL.
+- [Low] neigh_network_offset_valid() was inserted between the existing
+  `/* Slow and careful.
+
+--
+
+net: neighbour: reject invalid skb network offset before __skb_pull()
+
+This patch adds neigh_network_offset_valid(). It is called in
+neigh_resolve_output() and neigh_connected_output() before __skb_pull(),
+and drops skbs whose network header is outside the linear data. The
+problem it targets is a negative skb_network_offset(), caused by a
+truncated 16-bit network_header on a netkit device created with
+IFLA_NETKIT_HEADROOM = 65535.
+
+> Fixes: 1a37e412a022 ("net: Use 16bits for *_headers fields of struct skbuff")
+
+[Severity: Low]
+Is this the right Fixes target? 1a37e412a022 made the truncation
+possible in principle.
+
+The trigger that users can actually reach is the unbounded
+IFLA_NETKIT_HEADROOM parsing. That came in with b9ed315d3c4c ("netkit:
+Allow for configuring needed_{head,tail}room").
+
+With the tag as written, stable would take this into trees that have no
+known trigger. The netkit commit is also not referenced.
+
+> diff --git a/net/core/neighbour.c b/net/core/neighbour.c
+> index ae2db3912454a..fe6e485f709ca 100644
+> --- a/net/core/neighbour.c
+> +++ b/net/core/neighbour.c
+> @@ -1614,10 +1614,22 @@ static void neigh_hh_init(struct neighbour *n)
+>  
+>  /* Slow and careful. */
+>  
+> +static bool neigh_network_offset_valid(const struct sk_buff *skb)
+> +{
+> +	const unsigned char *nh = skb_network_header(skb);
+> +
+> +	return skb->data >= skb->head && nh >= skb->data &&
+> +	       nh <= skb_end_pointer(skb) && skb->len >= skb->data_len &&
+> +	       (size_t)(nh - skb->data) <= skb_headlen(skb);
+> +}
+
+[Severity: High]
+Does this check close the bug the commit message describes? The same
+unchecked pull of a possibly negative network offset exists in
+dev_loopback_xmit():
+
+net/core/dev.c:dev_loopback_xmit() {
+	skb_reset_mac_header(skb);
+	__skb_pull(skb, skb_network_offset(skb));
+	skb->pkt_type = PACKET_LOOPBACK;
+	...
+	netif_rx(skb);
+}
+
+On the same netkit setup, loopback clones reach that function before the
+original skb gets to neigh_output():
+
+IPv4 broadcast (RTCF_BROADCAST) or multicast loop:
+
+  ip_mc_output()
+    skb_clone()
+    NF_HOOK(NF_INET_POST_ROUTING, ..., ip_mc_finish_output)
+      ip_mc_finish_output()
+        dev_loopback_xmit()
+
+IPv6 multicast:
+
+  ip6_finish_output2()
+    NF_HOOK(NF_INET_POST_ROUTING, ..., dev_loopback_xmit)
+
+With an offset of -65536, __skb_pull() computes skb->len -= 0xffff0000.
+That wraps to len + 0x10000, which is still >= data_len, so BUG() is not
+hit. skb->data ends up about 4 GiB past skb->head.
+
+On receive, skb_reset_network_header() truncates the offset to 16 bits
+again, so ip_hdr() and udp_hdr() still point at the real headers in the
+headroom. The checksum is treated as unnecessary, because
+dev_loopback_xmit() sets CHECKSUM_UNNECESSARY or the skb is
+CHECKSUM_PARTIAL. udp_recvmsg()->copy_linear_skb() then copies from the
+wild skb->data to userspace.
+
+Could an unprivileged user in a user namespace use this for an
+out-of-bounds kernel read, which either leaks memory to userspace or
+oopses? Two examples are a UDP broadcast with SO_BROADCAST, and IPv6
+multicast to ff02::1 with the default mc_loop.
+
+br_arp_send() has the same pattern before netif_rx():
+
+net/bridge/br_arp_nd_proxy.c:br_arp_send() {
+	...
+	skb_reset_mac_header(skb);
+	__skb_pull(skb, skb_network_offset(skb));
+	skb->ip_summed = CHECKSUM_UNNECESSARY;
+	skb->pkt_type = PACKET_HOST;
+
+	netif_rx(skb);
+	...
+}
+
+A bridge takes on a port's needed_headroom through update_headroom(), so
+a bridge with a netkit port looks exposed as well.
+
+[Severity: High]
+Would it be better to fix this where the oversized headroom comes from?
+netkit accepts the full u16 range for IFLA_NETKIT_HEADROOM, while the
+neighbouring scrub attribute has an upper bound:
+
+drivers/net/netkit.c:netkit_policy[] {
+	...
+	[IFLA_NETKIT_HEADROOM]		= { .type = NLA_U16 },
+	[IFLA_NETKIT_TAILROOM]		= { .type = NLA_U16 },
+	[IFLA_NETKIT_SCRUB]		= NLA_POLICY_MAX(NLA_U32, NETKIT_SCRUB_DEFAULT),
+	...
+}
+
+netkit_new_link() and netkit_set_headroom() then store the value without
+clamping in dev->needed_headroom and the peer's needed_headroom.
+
+With headroom 65535 and hard_header_len 14, LL_RESERVED_SPACE() is
+((14 + 65535) & ~15) + 16 = 65552. That does not fit in a 16-bit header
+offset. skb_reset_network_header() states that invariant:
+
+	DEBUG_NET_WARN_ON_ONCE(offset != (typeof(skb->network_header))offset);
+
+So every builder that calls skb_reserve(LL_RESERVED_SPACE()) and then
+sets header offsets truncates them silently. For example,
+__ip_append_data() writes the IP and UDP headers via ip_hdr() and
+udp_hdr() inside the headroom. The bytes at skb->data where those
+headers belong stay uninitialized.
+
+Anything that runs before, or instead of, the neighbour pull sees this:
+
+- netfilter POST_ROUTING: NFQUEUE or NFLOG copying skb->data to
+  userspace would expose the uninitialized header bytes.
+- the dev_loopback_xmit() paths above.
+- helpers based on csum_start.
+
+The commit message says "device paths that allow oversized headroom need
+their own fixes", but the patch is still Cc'd to stable.
+
+Would capping the headroom so that LL_RESERVED_SPACE() stays at or below
+U16_MAX remove the need for a per-packet check in neigh_resolve_output()
+and neigh_connected_output()? The cap could go in netkit's netlink
+policy and netkit_set_headroom(), or centrally wherever needed_headroom
+is set.
+
+Several terms in the helper also look redundant:
+
+- skb->data >= skb->head and skb->len >= skb->data_len always hold for
+  a sane skb.
+- nh <= skb_end_pointer(skb) follows from the skb_headlen() term.
+- The second check inside the do loop in neigh_resolve_output() repeats
+  the check at function entry. network_header does not change in
+  between, and after dev_hard_header() the offset is positive.
+
+[Severity: Low]
+This isn't a bug, but the new helper now sits between the
+"/* Slow and careful. */" comment and neigh_resolve_output(), so the
+comment describes the wrong function. That comment pairs with
+"/* As fast as possible without hh cache */" above
+neigh_connected_output(). Could the helper go above the comment instead?
+
+> +
+>  int neigh_resolve_output(struct neighbour *neigh, struct sk_buff *skb)
+>  {
+>  	int rc = 0;
+>  
+> +	if (unlikely(!neigh_network_offset_valid(skb)))
+> +		goto out_kfree_skb;
+> +
+
+[Severity: Low]
+The new invalid-offset drops here and in neigh_connected_output() both
+end up in:
+
+	kfree_skb_reason(skb, SKB_DROP_REASON_NEIGH_HH_FILLFAIL);
+
+include/net/dropreason-core.h documents that reason as:
+
+	/** @SKB_DROP_REASON_NEIGH_HH_FILLFAIL: failed to fill the device hard header */
+
+On this path neither neigh_event_send() nor dev_hard_header() has run.
+Should a different drop reason be used here? As it is, drop monitor and
+kfree_skb tracepoint users would see a corrupted network_header reported
+as a hard header fill failure.
+
+[ ... ]
 
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220132659.75794-4-bestswngs%40gmail.com
