@@ -1,83 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.156.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798035385;
-	b=1Urc/rlPz45d616soPFXuy3f+GoZp9lShatTLWRRb6H2CkO+MF+/NIuw3qvWkReoevW3
-	 t/MszuGDzBBnCqUes94FJg5aN21uD4ebg6y9crXhycxlK51KBq1snmaT+0ir7xGPL6Pvj
-	 R6LwIvwxW3xLTg5g8oSe5GEWpK/Wx5l2I9kSgyEKKf0gP+sj4+2qgxO0Ekm6GPxd77ZME
-	 NdrGi9zzwurVsHvFj70jpNuaFXlbQNtvYcOWBoM0873MKRFlAPtnJ8xcR21U16Wgk4ikd
-	 bhfoWxtDMILWgUCKE/NGdNYXkswJex3e8UFtoNSBPRRUQ0wWvkO+WOxEJWMU2uP1xTQ==
+	b=cEjAJp1/vXsWwzJ/1jIlSO6/wWLZzRMjoWZzjJQ8fRwaqQGg6S5ICKiAgtEWPeOPWJT2
+	 5y1DhSVSxnSHeYeCV6tB/W1yGm2v9I8/obNetu7RBHMABb26wgzfy7Sum7dfVCEfwMfwK
+	 p4YUj4ndX+DriU8FdazjFd1gIjh7qLYZw70xm5CdRQLkNgcthsRux+s9B9sfTYdrIlofe
+	 OL0ikzyDTE8qhttUE1HoHNexMXK2HLISrPH7fd2jFaN/jqRCAHcnU52ja/NIRE16AJbrn
+	 TsNWSHpshp98vlX7tPRNkJUQ4r7BFebIn8ki0bDqPrEu5lkBC+PaZaKiaglQpDBV/1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798035385;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=FgYzzsd9sGtgSe2vyMwQqoH9IobPBOiZ3+2+AQ5UmjM=;
-	b=l2cv3Xz2IHCuFS3xRNSjNTFjUufA/GH4wB+hAqjoDJ9cg86Tb7SccYvl95u9ilEqSwrv
-	 SUG/JVAPDVKGmrrG4vhUQsOZvARG7COqsKPtbOoq3TI0T2zswYf+80HuKVVaGjE6gl8xE
-	 OHSKgYdY1uI8WetAD37ENsfxQqYSInG/TaoBpCDTkj+dfuL2njJqgLDLHcl1CFgawfkrf
-	 O43dgsNAKJgSEKPZK4hka1hGhfKnA8R1VIgpgVlkBNfjZcMDxxGFoJ/e2MT9gFKXcaLvR
-	 sgt0oYsZriWLpQBmNyoX9zvH5P4xTBNFEi9+cJGQERLnKzw8qjJU2gQKk2FbOwXkq6g==
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version;
+	bh=hwFHgU9H71o0JO5+CH8sSba9V3AKZeHQkhoD5uwdOlQ=;
+	b=xeQmwc5u78QMjDXqPgCP83LMFa+74UW6mmflAPh+Omp3H3UBbQJallDEDtYzvi+3Rin3
+	 /OvoW8O6J8HB20WLcSGaq3wvRrhwSzCCbg5Shyvaaic2YW+15WISAfquURZMQEhUw0qoe
+	 ODo3tMHzHGuhUpvaVjAenXsMJ2x2gp5v52HdJeIUiVHV55CUlMhKLaQzH/jyqlyAM1UKK
+	 3GSdQbPLVbVUDXu0ompHcqM0ZiQaD7Ahg+JJh8NeWLvU2Xy2ewf6cm5ykQJ7qMs1mSm8J
+	 nFVEwsICT8Kgj06JmZEqLogkbOO3d3BqEU5XKyzEsddFsK+Ws+kGNIz6LIT8/34fxlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wn1htZ64;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=marvell.com;
+	spf=pass smtp.mailfrom=marvell.com;
+	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=b7pnWFKx;
+	arc=none smtp.remote-ip=67.231.156.173
+Received: from mx0b-0016f401.pphosted.com (mx0b-0016f401.pphosted.com [67.231.156.173])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B4A606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF9B606A31F;
 	Wed, 23 Dec 2026 14:16:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87B4A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEF9B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wn1htZ64
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798035385; x=1829571385;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=FgYzzsd9sGtgSe2vyMwQqoH9IobPBOiZ3+2+AQ5UmjM=;
-  b=Wn1htZ642s8M88xZ4KPyWtAh7ssbPwUfOw0MYbfuMmugCQ8y7g4d2t69
-   wWZ01MCC2ORuyJjWpVkJyuNVfZE/IP1sgKfhWUeEPXJxhJdhXc62nadgD
-   wXyu9uiIwPH2djdOKA3mglkk26rxejWVQf2wXwTeSy7MGt/XDCTKrQRS2
-   63S/aG6H862aUNNIV9HWu/ecrTID08DLIY827KLoXxT3tUCueYnEhrgpg
-   /ljVGvmORkMWGtcX5IldcvjlwbIyj68qW67EcJGJ7MQ+lqlgTrYXOFlxE
-   Z8oYpB5n5KwXUE2eo3ahbhADQphKPxEJ1R4otnqX20qNrXiAd6hBiynJR
-   g==;
-X-CSE-ConnectionGUID: riBwT+QnTvqunriDCbEsIQ==
-X-CSE-MsgGUID: V874Ky2xTS+delFhAXLqBw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7290361"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7290361"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:16:24 -0800
-X-CSE-ConnectionGUID: DzxllRmoSJuzkC9xyLgKmQ==
-X-CSE-MsgGUID: E9ekJKy7TKGnpA1FlmHzgQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19188408"
-Received: from zzombora-mobl1 (HELO localhost) ([10.245.244.189])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:16:21 -0800
-Date: Wed, 23 Dec 2026 16:16:18 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	John Keeping <jkeeping@inmusicbrands.com>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Tony Lindgren <tony@atomide.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Subject: Re: [PATCH v19 02/26] serial: 8250: keep RS-485 direction through TX
- DMA completion
-Message-ID: <ayvXsiqBVerHj2yx@ashevche-desk.local>
-References: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
- <20261222-submit-serial-8250-dma-cancel-v1-v19-2-40097e38d7bc@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=b7pnWFKx
+Received: from pps.filterd (m0045851.ppops.net [127.0.0.1])
+	by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNCZkEB2983205;
+	Wed, 23 Dec 2026 06:16:17 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pfpt0220; bh=hwFHgU9H71o0JO5+CH8sSba
+	9V3AKZeHQkhoD5uwdOlQ=; b=b7pnWFKxki77SZrS0IzQvOvcOlKgjGNFrIB7dR8
+	C2fva13qWN7+lie+WaXx46j2pBvSr6JBQhAZvfKqdEIvQcED065SNFDT5fYSCMNC
+	yguGNSyR6xCOHFapvBv8R3rNL9QdR+YqxmScNa3Qbq/GGJ3aAck2TduQtdk1E63k
+	Sy1wJAeWFR/qmU045WAQeABXUdjCUnxIUA3y1dcptiiuGEho9fYUn9l1J3tE9+xQ
+	NWA4tSCukCwmAVWeZdLf8nWCbhddg9rWu3Ld0WmCveYJTyS+N+JHbGq8GKuqjrBN
+	d4SeLPNtwJMD4hTfiuMxLhAnDEnZQDTrhMZwD2rzvGRdquw==
+Received: from dc5-exch05.marvell.com ([199.233.59.128])
+	by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jqpcdvsfd-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 06:16:16 -0800 (PST)
+Received: from DC5-EXCH05.marvell.com (10.69.176.209) by
+ DC5-EXCH05.marvell.com (10.69.176.209) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.17; Wed, 23 Dec 2026 06:16:15 -0800
+Received: from maili.marvell.com (10.69.176.80) by DC5-EXCH05.marvell.com
+ (10.69.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
+ Transport; Wed, 23 Dec 2026 06:16:15 -0800
+Received: from hyd11181.caveonetworks.com (unknown [10.29.36.134])
+	by maili.marvell.com (Postfix) with ESMTP id 9CEEE5E686C;
+	Wed, 23 Dec 2026 06:16:11 -0800 (PST)
+From: Nishok A <na@marvell.com>
+To: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+        <kuba@kernel.org>, <pabeni@redhat.com>, <sgoutham@marvell.com>,
+        <rkannoth@marvell.com>, <gakula@marvell.com>, <bbhushan2@marvell.com>
+CC: Nishok A <na@marvell.com>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>,
+        Subbaraya Sundeep <sbhatta@marvell.com>
+Subject: [net-next PATCH v7 0/4] octeontx2: CN20K NPA Halo context support
+Date: Wed, 23 Dec 2026 19:45:57 +0530
+Message-ID: <20261223141607.2146054-1-na@marvell.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,53 +81,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-2-40097e38d7bc@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA1NCBTYWx0ZWRfX8e1DPaevXBnB
+ uK/MYrdZo1crhcDxn+nG8sJTBONI9+ly0nmAtLRgEZzL9mDKQ/1YT8qEDRcLz/GJV/JLw1JVTAT
+ R0TrtUmF53NbkLbFrkXHzATA6TNxRIPYbuDfF80Kqc+OmLGqOSQj6IVo0KHCfBsNU0yZKLDNjkV
+ I+LHlIgrAWk4cszdIySpDRKifCmqpmlPWlHZGWNkyIX0W3JkHQqBB1HSBnVb2D1H1LBbzayIlMK
+ LlONLuU6e+4EvPJyT9Xhy4NnJiqd+kICX2XBhJVAfYFIW/y7S2vfAdFa8D5wYPsL5fe2/NHcO4f
+ Ry3tDaM8Y5IHu1uXtTsWxgjxxEe2l8sNkQrW5dKwnSwn0HhtsYNp5CfrcXokpiw2i97DXKWocwf
+ fWYcc9XI8jFq8kPMtykBGNlkfJtuJxsJXXLFoNIP2GOKPY6io8B1uryeVJp7RHUzz4XhG8QbgYH
+ Ybjx6kNS0/oV/8/ZD6A==
+X-Authority-Analysis: v=2.4 cv=IuSL47/g c=1 sm=1 tr=0 ts=6b2bd7b0 cx=c_pps
+ a=rEv8fa4AjpPjGxpoe8rlIQ==:117 a=rEv8fa4AjpPjGxpoe8rlIQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
+ a=QXcCYyLzdtTjyudCfB6f:22 a=VwQbUJbxAAAA:8 a=M5GUcnROAAAA:8
+ a=NpmGLKcmrR6cRFjrAQgA:9 a=OBjm3rFKGHvpk9ecZwUJ:22
+X-Proofpoint-ORIG-GUID: UKr2YI4J1qUsnlBmMlXxIGAEhd5i25iX
+X-Proofpoint-GUID: UKr2YI4J1qUsnlBmMlXxIGAEhd5i25iX
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA1NCBTYWx0ZWRfXyIb5X51BtDyR
+ s9VCnNepOXNdoJtAS015vjaHwmtX9uRK80gXsi8lHGj/IZEJFlarMcZ9zOTgjOYxwlUTqsfTkv3
+ nTZxkSCWpVsIlYJCS9DzaS3/ciiDrao=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_04,2026-12-23_01,2025-10-01_01
 
-On Tue, Dec 22, 2026 at 08:31:44PM -0700, James Hilliard wrote:
-> A flow stop can switch an RS-485 port to receive while TX DMA is still
-> refilling the UART. Conversely, DMA completion with an empty software
-> FIFO can leave the port in transmit mode if no interrupt finishes the
-> turnaround.
-> 
-> Wait for TX DMA to finish before checking the transmitter and arming
-> the post-send delay, and do not extend an active stop timer on
-> repeated stops. Route restarts through start_tx() so new data respects
-> direction and pre-send delay, and arrange a final THRE interrupt when
-> nothing remains to send.
-> 
-> On DesignWare, save and restore the live modem control register
-> (idle_mcr) across loopback isolation so an active RS-485 RTS level is
-> preserved. On OMAP, request that final interrupt for software RS-485
-> even without runtime PM, apply deferred register updates without
-> dropping RTS back to idle, let THRE send a pending x_char ahead of DMA
-> and drain the IRQ with disable_irq() while clearing delayed_restore on
-> shutdown.
-> 
-> Fixes: e490c9144cfa ("tty: Add software emulated RS485 support for 8250")
+This series adds NPA Halo support for CN20K in the octeontx2 AF and
+PF drivers. On CN20K, NPA supports a unified "Halo" context that combines
+aura and pool contexts in a single structure. This is a simplification
+in hardware so that there is no need to initialize both Aura and Pool
+contexts for queues. Separate Aura and Pool contexts are needed say if
+we have to point many Auras to a single pool but we always use 1:1 Aura
+and Pool map in Octeontx2 netdev driver. Hence for CN20K use Halo
+context for netdevs.
 
-> Cc: John Keeping <jkeeping@inmusicbrands.com>
-> Cc: "Ilpo Järvinen" <ilpo.jarvinen@linux.intel.com>
-> Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-> Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-> Cc: Tony Lindgren <tony@atomide.com>
-> Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+The series:
 
-No, please move these Cc to be after '---' line below. This will reduce a noise
-in the Git history while keeping the rest working as expected (the message will
-be sent to those people).
+  1) Simplifies NPA context reading and writing by using the hardware
+     maximum context size for all context types.
+  2) Adds Halo context type, mbox handling, and halo_bmap tracking in AF.
+  3) Adds debugfs for Halo (halo_ctx file and NPA context display/write
+     for HALO ctype).
+  4) Switches the CN20K PF driver to use the unified Halo context.
 
-Same for the rest of the patches.
+Previous version (v6):
+https://lore.kernel.org/lkml/1779792447-5593-1-git-send-email-sbhatta@marvell.com/
 
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-> ---
+This series was previously posted by Subbaraya Sundeep. I am taking it
+over from v7 onwards, with his agreement.
+
+Changes for v7:
+ Dropped the NPA DPC (diagnostic/performance counters) patches. The
+ Halo context is now initialized without a DPC counter.
+ Fixed issues found in Sashiko reviews:
+  - Halo enable tracking uses the typed Halo fields, with layout
+    asserts for the request structures
+  - Disabling a Halo context also clears its bp_ena bits
+  - Context lock and disable failure messages report Halo correctly,
+    and one helper updates the aura, pool and Halo enable bitmaps
+  - debugfs keeps the upper case AURA and POOL banners and the Halo
+    print function takes the cn20k response like its siblings
+  - PF frees pool->stack on the error paths of cn20k_halo_aq_init()
+  - The PFC BPID update no longer writes an Aura layout context to a
+    Halo on CN20K
+  - Updated the commit messages of patches 1, 2 and 3
+Changes for v6:
+ Fixed possibility of stack corruption and double free
+ errors as per Sashiko reviews.
+Changes for v5:
+ Fixed double free of DPC counter in error path as per AI review
+ Modified commit message to state that backpressure
+ is not supported currently
+Changes for v4:
+ Fixed DPC counter leak as per AI review
+Changes for v3:
+ Fixed all AI reviews
+ Removed inline for npa_ctype_invalid(as per Simon)
+
+Changes for v2:
+ Fixed all AI reviews
+ Removed inline and added const for npa_ctype_str(as per Simon)
+ Fixed build warning flagged with W=1
+
+Linu Cherian (2):
+  octeontx2-af: npa: cn20k: Add NPA Halo support
+  octeontx2-af: npa: cn20k: Add debugfs for Halo
+
+Subbaraya Sundeep (2):
+  octeontx2-af: Simplify NPA context writing and reading
+  octeontx2-pf: cn20k: Use unified Halo context
+
+ .../marvell/octeontx2/af/cn20k/debugfs.c      |  57 +++++++
+ .../marvell/octeontx2/af/cn20k/debugfs.h      |   2 +
+ .../marvell/octeontx2/af/cn20k/struct.h       |  81 +++++++++
+ .../net/ethernet/marvell/octeontx2/af/mbox.h  |   6 +
+ .../net/ethernet/marvell/octeontx2/af/rvu.h   |   2 +
+ .../marvell/octeontx2/af/rvu_debugfs.c        |  83 ++++++++-
+ .../ethernet/marvell/octeontx2/af/rvu_npa.c   | 142 +++++++++++-----
+ .../marvell/octeontx2/af/rvu_struct.h         |   7 +
+ .../ethernet/marvell/octeontx2/nic/cn20k.c    | 157 ++++++------------
+ .../marvell/octeontx2/nic/otx2_common.c       |  12 ++
+ .../marvell/octeontx2/nic/otx2_dcbnl.c        |   6 +
+ .../ethernet/marvell/octeontx2/nic/otx2_pf.c  |   6 +
+ .../ethernet/marvell/octeontx2/nic/otx2_xsk.c |  18 ++
+ .../ethernet/marvell/octeontx2/nic/qos_sq.c   |  20 +++
+ 14 files changed, 446 insertions(+), 153 deletions(-)
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.43.0
 
