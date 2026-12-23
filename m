@@ -1,54 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028802;
-	b=QkOLdgQCydV8z9Be6+ef+t7szRQvwA4LS4iMeBdngY/RgaAmnJfblX4PXi33tzmKKxNd
-	 JasL9+/3FhhfRezzxIwwtbfEzcY8h62IKO5MvA6rO11c+NdNQeLbfl1JDk2ZwjAKuhlYU
-	 aCXk8Qn87GjLgK7r3IG7OD9m7ztWfcWwVjAAIVAph6p5QmiAWryekA6esvvBz0131Wyhc
-	 7oK8s6snB5t688LWPb7KN/UyCdCSL2soPQckA5qa6gDsF5aITOFWv4i6ZYWpZosFrH+dX
-	 FxnZJ6NNmQivdXnLr9fT6wbQXLLlrDV45no/fX5AI2MILEig7J4gOGHBUlAA/3KrQdA==
+	t=1798028826;
+	b=DUyS98ypk18UCDbUWyEdcXF3cX7YGmxfFIok1//u49WbASDtclQ6vEQSeKSSrp2tOEam
+	 jgdi/SWOkndfRraiLb9A3QTgkXWKXR7JtJ47slbqIi9lkG0lKo0gCvzbnxi/lVjkr42gg
+	 nP4DYT5MpEQCMAm+JJ4r/qIwNc9M9JlN2cVjCBagxp2T513t8rx+m6GL0v6w0EcpEhFg0
+	 GJQCIWZQWI3+l+/9vWwtxTpaNJsUUws7ynebMQwFqKB2yLcDRCaSusVLnAjAkz/ko2z2q
+	 /uFY6zPqzBlmNtOE/6snn+xglM3iZhtSMCkMDyIzBg2RVsBhkKuPzPvGzKH0wvbAQGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028802;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=hQyRJo0aJy/xV+7AwHpRwaZ4CvFesMcO0ENZa4EvKjk=;
-	b=Arr89Jp2kcDuUKfou0v2gx9x8QWEIbYYeGfPiq8IBqMiHoMjINlp9l1tyI9/FF+kmgQj
-	 e9aAG2C79dw9W/zBc2P/FGTSlizD1cCztkxe7etQojVTkk1dRndpV9hHsNWtemnfB/1mu
-	 YzPtCeP1vaeqgEgdwkRnqO4eEJ9Qaau9MNXg+0phpvEoX7h6YdfG7lDARRtMcx3o55s3n
-	 WV4EXiFdfP1lyWJnnuN0bwHui8aRcYQo9EWtloIP4YBAJ0B8cet9sn9fRpEMe8QtWKdCn
-	 oPycMXGQyhP5wqVldULsWNhHJ6fNiXoFu8RdDVChgfiENHFZ5PdAxlnakfB2yKO2G9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028826;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5k/+FRWqIZCiIRk5k09y4QEX85/nuTZWZvjHXqOf9Lg=;
+	b=LbRDM4Mfnh1NpTEb4qEmH1bhdP+RWgebtn+8+90ug4NpTHnTV3dJdcvs1qBFpYvk5dOT
+	 hxUkxGu5qMkyfeUlWVG5xnQr4dDDrmuX60IHdF6FA76nh5Pil2G/0LJ0N+AKAzs1KYv7R
+	 vFwTUHZP0Lj1Nr06vrijvDvLtd5b6GshjgzDcNe2CjxOay+MdFAbJZ10ZogR8j9sLmno7
+	 WGm78cKg6ZLY7SmPSayddki869btf2bOMZILitJA2jHOq1QtnH7gZafbJG/BWqjiX2k8T
+	 9bmryEhud3x2KVEqMZ4BoWMnbmUlFq67deynwoCOA9U3X1bio/1ihrijdu1wQojOUcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.200
-Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=HVtY6eEX;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10139606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:26:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10139606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-586319a7a83so669680b6e.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 04:26:41 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1DFE606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:27:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1DFE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=HVtY6eEX
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5552e47aa3so252090666b.3
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 04:27:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1798028824; x=1798633624; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5k/+FRWqIZCiIRk5k09y4QEX85/nuTZWZvjHXqOf9Lg=;
+        b=HVtY6eEXOb4e4CI/BSs/Cka0gc+RqqnTqwfU17w630cRt3HAX8sy1vQgeq9KzgZi9O
+         uxMWBhMZjJofyJwMVN6xhALj6oitBbXhlsoxMPn901QUTcRy/1pD/puAPIQOrIrCHPWz
+         syXdRyTWhT2/f8pmnVez+/zY1r8Ht6FzsdvF5rtRxWGJ6kH4DyI0Tm1PWqXJmMKC4JsQ
+         075hH3xB+3A0eXORXWXuZnjNjh/ioG4qQZFNChcYDpM4r6A4Le8o61OldwsS63aP/c1f
+         WC7c99IuLOUmy6ZpJPHiKKvVc2Lg/5b7IzpXd0pe/h1KuMH7kSH7s92ep3M8cAV21tKh
+         EDmw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798028801; x=1798633601;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hQyRJo0aJy/xV+7AwHpRwaZ4CvFesMcO0ENZa4EvKjk=;
-        b=K1SBYMNlTIt1Nz1aKZSCRZEJYMlDcr8Af3YVz5dZ/qQjK+o5+QETt1ekiTgz+DcHeR
-         fAHhklNMm4S56k21+xe+TOsM9bX0s4imjEBT5zEyFJPy1FNWgjzUOtphekhHsFeKaXNn
-         tHkcqjHjMD7d7e6UP19XBp80P4Q2UyctmViwpcZ/H1YwyOXWNVHjGh1aCPHFji2tsRbg
-         Fa227sjnWcqhio8SqKkh+B6H58n1JZUKSvaoKmAZhDzRW/6foytGQGhqOjh25opMHA5h
-         ai+uA7IVx+OKwI/zowqZzR5vEPpOYT47HBoQ80N40SMeNLYN5cfNShSrY30uHpJ1Yljg
-         SK2g==
-X-Forwarded-Encrypted: i=1; AL+hErHwg1D7ygv1nZsrXV8pZyGe+dVPcwVY/WD5Jux0tdppxpN5eV/yvqvYfVEdl1j83QoksNGKJ+g1gk2ZoMg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE8gompDOBHpNtpzJ/mLQ7mJtDbLs0O2Z12jQSb2gjvtNg8pyLX
-	AWvGpU/HQqBT2015KoOSx60vxDh0/GoJrExMoFPS+vUAvenIb8vw/dR2uwQuRjZSDCEyQBGix/g
-	nfGiFjl2KyCjwhHy3fIeVA5UNs5p1cPJkUnksCJndy2kPKV3IaF4wpfseocs=
+        d=1e100.net; s=20260707; t=1798028824; x=1798633624;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5k/+FRWqIZCiIRk5k09y4QEX85/nuTZWZvjHXqOf9Lg=;
+        b=Ip5K2/C9EpRi7PD3p3HdFkt+s/hxwpRXxv+0XPtQq5jrFo31zJIStUgYJxiNKmMKB9
+         +s8hhAjc8lIDSgvaPTQjsSkXFjUD6H8OWhCMZZb0Szb8fmGv9NUQApRLgPlSaiYtcZZa
+         5G59sRVdSOu4iNXRR9EKWwBGff5rt2dV7BGwyMvl6gafYQWbLPSkkaXGR3S7cAB50cho
+         hu9B1jMp4xwf7VZAEKew0DeseYgWYc8QxysZxLQre31DjM/C/bCutm76VfS+b3dUNER6
+         gV86J/hn83AIJDVpMpUIuv+LqaCSnxY8IkGkMpZWcUz5VSYqYpKrAsFRLFmHm3YDy21f
+         Tvww==
+X-Forwarded-Encrypted: i=1; AL+hErFf53tBFHJGDVXF6Fkr7XzxUqZ/FxKzdCqvtE5Xf+PnR+KFRRKvgKbJ3mCwAC+ndNIQo6pubJ8e74bK7zc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5bo3RSeoexKCuDq/sxzJycRhFWJS2srMtqZ0esSUvLw6eEB1P
+	tyY1mPmruXpPCj9pDxgMxBib8sib+wxqYoV+5X0VOTphf4Pap4KwgKN7oFx2klTPqw==
+X-Gm-Gg: AZFdTZdOW3/uTL/ZntrKwbaXc011aYYdHd1CLTsGfyRMnpo/b0WO4G08LtuKpkzG7xb
+	S0Lj6LPk99POytZsy5AhmrohSYT+fVrpdezsssDh1shmBNYeU0shUZ3p8fk+EKkJ+jv6mj1ZHP3
+	8aeacQXOK2Pj1uBowYngTMRbnkcCxjHqoMHJ+FnkteKNKxjPk00vtFCE6GCGi8TaRpEALQlAid9
+	6xkhEFNtZMdieHLbP9J4LIIa5wUhMv+lIy26KEYlVyVS0C6q5UpJSrHhJn4b2jccF1DN6FHZEFs
+	qnyzOzy7kMjoclcf2IVyS05J3Z0UoFEkaVIYIpjYmCyNpHbhjkwGriizFWAYkn0j9fb/i+vpFCK
+	7r60cWWFZyD2ACNrUpAZgh+I45Khq+AJbQ1lxhCurXyBGhoPdbV+HXr5VNwa96+Q9MlPI9fQTeN
+	aXGD0ijg+guXN6fb6HOHL5XAl7U6kiExfn+wB1Dm/NvcHbyqya7YtiYM3TbIiukeFzCdX8f1DeY
+	fuESMrNeJ2qcsZpshntKC5eVcnpsHITxuFP8uGC92i3xb2sU3ZQp9OoxjZKlZpLViKe0Xsp+6JF
+	Dw1OP2rVvKmBhPOxikpfDtUfZMm+m6t1m9ip6EhLkeALEb/mUCgBho1QzpLkZqbu+JAJmprEzA5
+	UIOxaxSSuVL45TkJYo+CR2wW4VI2Ijg/N7v7Q++rUzeTAlGcisbx/0fZWH/GMRWX4iChttLrUAP
+	8TbaffGMkjNpZ4WebcaoIS0c/uSNDpQSD9r8StuqvUwX/x0RixfSiYyg+S5fKp/jfkJyZjSUgGv
+	YQ6oeI+I+OV1MiYg5Vn92faiDbyKTkxrGV8uB4sJsb7EQPmMreztgzbkELpeJAItF5dDIZOM8Pv
+	u8dE7d3IjYAbdLtNBOz2nPbrkJ7hvUZczw==
+X-Received: by 2002:a17:907:3f8d:b0:c55:f01a:d12 with SMTP id a640c23a62f3a-c59ea829f2bmr384397966b.30.1798028824006;
+        Wed, 23 Dec 2026 04:27:04 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cb4bcsm325925066b.25.2026.12.23.04.27.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 04:27:03 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	ath12k@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Muna Sinada <quic_msinada@quicinc.com>,
+	Sven Eckelmann <sven@narfation.org>,
+	Sathishkumar Muruganandam <quic_murugana@quicinc.com>,
+	Shashidhar Lakkavalli <slakkavalli@datto.com>,
+	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
+	Ramya Gnanasekar <quic_rgnanase@quicinc.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	Dinesh Karthikeyan <quic_dinek@quicinc.com>,
+	Manikanta Pubbisetty <quic_mpubbise@quicinc.com>,
+	Pradeep Kumar Chitrapu <quic_pradeepc@quicinc.com>,
+	Jouni Malinen <quic_jouni@quicinc.com>,
+	Venkateswara Naralasetty <quic_vnaralas@quicinc.com>,
+	Roopni Devanathan <quic_rdevanat@quicinc.com>,
+	Sidhanta Sahu <quic_sidhanta@quicinc.com>,
+	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
+	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Goran Sustek <gsustek@gmail.com>,
+	John Crispin <john@phrozen.org>
+Subject: [PATCH ath-next RESEND 00/12] wifi: ath11k, ath12k: HTT statistics fixes
+Date: Wed, 23 Dec 2026 13:26:50 +0100
+Message-ID: <cover.1798028779.git.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,243 +119,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1308:b0:53f:4cb6:cda8 with SMTP id
- 5614622812f47-589a2728c8dmr4106928b6e.23.1798028801136; Wed, 23 Dec 2026
- 04:26:41 -0800 (PST)
-Date: Wed, 23 Dec 2026 04:26:41 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2bbe01.17e21be8.380889.04b4.GAE@google.com>
-Subject: [syzbot] [hfs?] INFO: task hung in hfsplus_block_allocate
-From: syzbot <syzbot+0bd31fddddb14dd36714@syzkaller.appspotmail.com>
-To: frank.li@vivo.com, glaubitz@physik.fu-berlin.de, hch@lst.de, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	slava@dubeyko.com, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+Resent without changes. The first cover letter had the Message-ID of
+another series, and patchwork split this one into single patches. Please
+ignore the first posting.
 
-syzbot found the following issue on:
+Fixes for the statistics and packet log messages of the firmware. I found
+them in a code review with an LLM (Claude), while adding more statistics.
 
-HEAD commit:    204d9a62039b Merge tag 'liveupdate-v7.5-rc1' of git://git...
-git tree:       upstream
-console+strace: https://syzkaller.appspot.com/x/log.txt?x=17a5e365580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=47126b6a01ed255b
-dashboard link: https://syzkaller.appspot.com/bug?extid=0bd31fddddb14dd36714
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=13d86a87580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=1300a7b5580000
+3/12 and 4/12 fix a use-after-free when the firmware answers a statistics
+request after three seconds. 5/12 to 12/12 correct what is shown.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/e29fe4de324b/disk-204d9a62.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/1f7973c7e236/vmlinux-204d9a62.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/7ae3360be922/bzImage-204d9a62.xz
-mounted in repro: https://storage.googleapis.com/syzbot-assets/c7eb82bae993/mount_0.gz
+1/12 and 2/12 check the length the firmware gives. They are hardening: I
+know of no firmware that sends a wrong one, except that the one of the
+IPQ8074 counts four bytes too many for a control frame, which 1/12 allows.
 
-The issue was bisected by AI to:
+On IPQ8074 hw2.0 with WLAN.HK.2.12-01460, 26 statistics types give an
+answer, and none of them trips the new length checks. A reset of type 37
+no longer clears type 5.
 
-commit 34ee5f8c2198db9585da6c181c50869d2eb43c3a
-Author: Viacheslav Dubeyko <slava@dubeyko.com>
-Date:   Mon Sep 14 23:39:37 2026 +0000
+The ath12k half of 5/12 is posted by Goran Sustek:
+https://lore.kernel.org/r/20261111204823.88785-1-gsustek@gmail.com
 
-    hfsplus: take the bitmap page lock for allocate/free
+I used Claude (Anthropic) to help write these patches.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=86514ba5-b409-4e43-b855-7beed274368b
+Julius Bairaktaris (12):
+  wifi: ath11k: check the payload length of HTT statistics messages
+  wifi: ath12k: count the header in the length check of the HTT stats
+  wifi: ath11k: fix use-after-free of the HTT stats request
+  wifi: ath12k: fix use-after-free of the HTT stats request
+  wifi: ath11k: count the last user of a full MU PPDU
+  wifi: ath11k: reset the HTT stats types above 31
+  wifi: ath11k: print the sent management frames in the peer stats
+  wifi: ath12k: print the probing count of the DL OFDMA scheduler
+  wifi: ath11k: trace the whole packet log message
+  wifi: ath11k: trace the whole PPDU statistics message
+  wifi: ath11k: print vdev and parameter in the right order
+  wifi: ath12k: print vdev and parameter in the right order
 
-AI-generated root cause summary:
-A crafted HFS+ catalog file record with cnid == HFSPLUS_ALLOC_CNID (6) is
-exposed to userspace because hfsplus_lookup() passes entry.file.id directly to
-hfsplus_iget() without checking cnid >= HFSPLUS_FIRSTUSER_CNID. Because
-hfsplus_system_read_inode() sets inode->i_mode = S_IFREG while leaving
-inode->i_op as &empty_iops (setattr == NULL), path-based truncate() succeeds via
-simple_setattr() -> truncate_setsize() and enlarges
-sbi->alloc_file.inode->i_size without updating hip->fs_blocks or
-hip->alloc_blocks. When writeback subsequently runs on a dirty folio 0 of
-alloc_file.inode that has unmapped trailing buffers (when the original i_size <
-PAGE_SIZE), __block_write_full_folio() calls hfsplus_get_block(alloc_file.inode,
-hip->fs_blocks, bh, 1). Because hfsplus_get_block() checks iblock >=
-hip->fs_blocks and invokes hfsplus_file_extend() before switching on
-inode->i_ino to reject HFSPLUS_ALLOC_CNID, it calls hfsplus_block_allocate(),
-where read_mapping_page() returns the already-uptodate locked folio 0 without
-waiting and lock_page() permanently self-deadlocks waiting on the PG_locked bit
-held by the same kworker thread.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=0bd31fddddb14dd36714
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+0bd31fddddb14dd36714@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 34ee5f8c2198 ("hfsplus: take the bitmap page lock for allocate/free")
-
-INFO: task kworker/u8:3:55 blocked in I/O wait for more than 143 seconds.
-      Not tainted syzkaller #0
-"echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
-task:kworker/u8:3    state:D stack:22976 pid:55    tgid:55    ppid:2      task_flags:0x4208060 flags:0x00080000
-Workqueue: events_dfl_long delayed_sync_fs
-Call Trace:
- <TASK>
- context_switch kernel/sched/core.c:5643 [inline]
- __schedule+0x1760/0x5ba0 kernel/sched/core.c:7504
- __schedule_loop kernel/sched/core.c:7581 [inline]
- schedule+0x164/0x2b0 kernel/sched/core.c:7596
- schedule_timeout+0xc0/0x2c0 kernel/time/sleep_timeout.c:75
- io_schedule_timeout+0x88/0xe0 kernel/sched/core.c:8256
- folio_wait_bit_common_timeout+0x82c/0xcf0 mm/filemap.c:1332
- lock_page include/linux/pagemap.h:1188 [inline]
- hfsplus_block_allocate+0x1e4/0xfa0 fs/hfsplus/bitmap.c:42
- hfsplus_file_extend+0xb07/0x1d40 fs/hfsplus/extents.c:581
- hfsplus_get_block+0x58c/0x18a0 fs/hfsplus/extents.c:348
- __block_write_full_folio+0x32e/0xdb0 fs/buffer.c:1783
- mpage_write_folio fs/mpage.c:640 [inline]
- __mpage_writepages+0xc3f/0x2000 fs/mpage.c:686
- do_writepages+0x39a/0x640 mm/page-writeback.c:2569
- filemap_writeback mm/filemap.c:391 [inline]
- filemap_fdatawrite_range mm/filemap.c:416 [inline]
- filemap_write_and_wait_range+0x338/0x3f0 mm/filemap.c:688
- filemap_write_and_wait include/linux/pagemap.h:58 [inline]
- hfsplus_sync_fs+0x21b/0x430 fs/hfsplus/super.c:322
- delayed_sync_fs+0x98/0xf0 fs/hfsplus/super.c:349
- process_one_work kernel/workqueue.c:3522 [inline]
- process_scheduled_works+0xc54/0x16c0 kernel/workqueue.c:3606
- worker_thread+0xa47/0xfb0 kernel/workqueue.c:3687
- kthread+0x38b/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-INFO: task kworker/u8:12:1517 blocked in I/O wait for more than 143 seconds.
-      Not tainted syzkaller #0
-"echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
-task:kworker/u8:12   state:D stack:24392 pid:1517  tgid:1517  ppid:2      task_flags:0x4208060 flags:0x00080000
-Workqueue: writeback wb_workfn (flush-7:0)
-Call Trace:
- <TASK>
- context_switch kernel/sched/core.c:5643 [inline]
- __schedule+0x1760/0x5ba0 kernel/sched/core.c:7504
- __schedule_loop kernel/sched/core.c:7581 [inline]
- schedule+0x164/0x2b0 kernel/sched/core.c:7596
- schedule_timeout+0xc0/0x2c0 kernel/time/sleep_timeout.c:75
- io_schedule_timeout+0x88/0xe0 kernel/sched/core.c:8256
- folio_wait_bit_common_timeout+0x82c/0xcf0 mm/filemap.c:1332
- folio_lock include/linux/pagemap.h:1167 [inline]
- writeback_get_folio mm/page-writeback.c:2433 [inline]
- writeback_iter+0x94d/0x1320 mm/page-writeback.c:2527
- __mpage_writepages+0x11e/0x2000 fs/mpage.c:675
- do_writepages+0x39a/0x640 mm/page-writeback.c:2569
- __writeback_single_inode+0x13f/0x1460 fs/fs-writeback.c:1896
- writeback_sb_inodes+0x9db/0x1aa0 fs/fs-writeback.c:2228
- __writeback_inodes_wb+0x114/0x250 fs/fs-writeback.c:2304
- wb_writeback+0x42f/0xad0 fs/fs-writeback.c:2415
- wb_check_old_data_flush fs/fs-writeback.c:2519 [inline]
- wb_do_writeback fs/fs-writeback.c:2598 [inline]
- wb_workfn+0xc98/0x10f0 fs/fs-writeback.c:2626
- process_one_work kernel/workqueue.c:3522 [inline]
- process_scheduled_works+0xc54/0x16c0 kernel/workqueue.c:3606
- worker_thread+0xa47/0xfb0 kernel/workqueue.c:3687
- kthread+0x38b/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-
-Showing all locks held in the system:
-locks held by khungtaskd/41: 1, on CPU#1:
- #0: ffffffff8f7c0c80 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffffffff8f7c0c80 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffffffff8f7c0c80 (rcu_read_lock){....}-{1:3}, at: debug_show_all_locks+0x2e/0x180 kernel/locking/lockdep.c:6871
-locks held by kworker/u8:3/55: 4, last CPU#0:
- #0: ffff88801bcab940 ((wq_completion)events_dfl_long){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff88801bcab940 ((wq_completion)events_dfl_long){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff88801bcab940 ((wq_completion)events_dfl_long){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #0: ffff88801bcab940 ((wq_completion)events_dfl_long){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #1: ffffc9000121fc40 ((work_completion)(&(&sbi->sync_work)->work)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc9000121fc40 ((work_completion)(&(&sbi->sync_work)->work)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc9000121fc40 ((work_completion)(&(&sbi->sync_work)->work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #1: ffffc9000121fc40 ((work_completion)(&(&sbi->sync_work)->work)){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #2: ffff888038d0b8f8 (alloc_file_extents_lock){+.+.}-{4:4}, at: hfsplus_file_extend+0x20e/0x1d40 fs/hfsplus/extents.c:570
- #3: ffff8880234088f8 (&sbi->alloc_mutex){+.+.}-{4:4}, at: hfsplus_block_allocate+0xaa/0xfa0 fs/hfsplus/bitmap.c:35
-locks held by kworker/u8:12/1517: 3, last CPU#0:
- #0: ffff88801d39b140 ((wq_completion)writeback){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff88801d39b140 ((wq_completion)writeback){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff88801d39b140 ((wq_completion)writeback){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #0: ffff88801d39b140 ((wq_completion)writeback){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #1: ffffc900074efc40 ((work_completion)(&(&wb->dwork)->work)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc900074efc40 ((work_completion)(&(&wb->dwork)->work)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc900074efc40 ((work_completion)(&(&wb->dwork)->work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #1: ffffc900074efc40 ((work_completion)(&(&wb->dwork)->work)){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #2: ffff8880226b40f8 (&type->s_umount_key#46){.+.+}-{4:4}, at: super_trylock_shared+0x23/0xf0 fs/super.c:745
-locks held by getty/5372: 2, last CPU#0:
- #0: ffff888031e860a0 (&tty->ldisc_sem){++++}-{0:0}, at: tty_ldisc_ref_wait+0x25/0x70 drivers/tty/tty_ldisc.c:243
- #1: ffffc900044ab2e0 (&ldata->atomic_read_lock){+.+.}-{4:4}, at: n_tty_read+0x460/0x1360 drivers/tty/n_tty.c:2211
-
-=============================================
-
-NMI backtrace for cpu 1
-CPU: 1 UID: 0 PID: 41 Comm: khungtaskd Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- nmi_cpu_backtrace+0x274/0x2d0 lib/nmi_backtrace.c:123
- nmi_trigger_cpumask_backtrace+0x17d/0x390 lib/nmi_backtrace.c:66
- trigger_all_cpu_backtrace include/linux/nmi.h:164 [inline]
- __sys_info lib/sys_info.c:157 [inline]
- sys_info+0x13a/0x180 lib/sys_info.c:165
- check_hung_uninterruptible_tasks kernel/hung_task.c:374 [inline]
- watchdog+0x1073/0x10f0 kernel/hung_task.c:595
- kthread+0x38b/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-Sending NMI from CPU 1 to CPUs: 0
-NMI backtrace for cpu 0
-CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-RIP: 0010:pv_native_safe_halt+0xf/0x20 arch/x86/kernel/paravirt.c:64
-Code: fb 7d 02 c3 cc cc cc cc cc cc cc 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 f3 0f 1e fa 66 90 0f 00 2d 83 bd 29 00 fb f4 <e9> 3c da 03 00 cc cc cc cc cc cc cc cc cc cc cc cc 90 90 90 90 90
-RSP: 0018:ffffffff8f407ca0 EFLAGS: 00000242
-RAX: 00000000001a5285 RBX: ffffffff819bc350 RCX: 8000000000000001
-RDX: 0000000000000001 RSI: ffffffff8df157ea RDI: ffffffff8c2eccc0
-RBP: ffffffff8f407d78 R08: ffff8880b84343db R09: 1ffff1101708687b
-R10: dffffc0000000000 R11: ffffed101708687c R12: 0000000000000000
-R13: 1ffffffff1e9edf0 R14: 1ffffffff1e80f9c R15: dffffc0000000000
-FS:  0000000000000000(0000) GS:ffff888124246000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007fb021529b70 CR3: 00000000321a6000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- arch_safe_halt arch/x86/kernel/process.c:767 [inline]
- default_idle+0x9/0x20 arch/x86/kernel/process.c:768
- default_idle_call+0x72/0xb0 kernel/sched/idle.c:122
- cpuidle_idle_call kernel/sched/idle.c:199 [inline]
- do_idle+0x2e0/0x540 kernel/sched/idle.c:355
- cpu_startup_entry+0x43/0x60 kernel/sched/idle.c:458
- rest_init+0x378/0x3a0 init/main.c:802
- start_kernel+0x392/0x3e0 init/main.c:1260
- x86_64_start_reservations+0x24/0x30 arch/x86/kernel/head64.c:307
- x86_64_start_kernel+0x137/0x1b0 arch/x86/kernel/head64.c:288
- common_startup_64+0x13e/0x157
- </TASK>
+ drivers/net/wireless/ath/ath11k/debugfs.h     | 10 ---
+ .../wireless/ath/ath11k/debugfs_htt_stats.c   | 82 ++++++++++---------
+ .../wireless/ath/ath11k/debugfs_htt_stats.h   |  6 +-
+ drivers/net/wireless/ath/ath11k/debugfs_sta.c | 11 +--
+ drivers/net/wireless/ath/ath11k/dp_rx.c       | 19 +++--
+ drivers/net/wireless/ath/ath11k/mac.c         |  2 +-
+ .../wireless/ath/ath12k/debugfs_htt_stats.c   | 79 +++++++++---------
+ drivers/net/wireless/ath/ath12k/mac.c         |  2 +-
+ 8 files changed, 102 insertions(+), 109 deletions(-)
 
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+-- 
+2.53.0
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
