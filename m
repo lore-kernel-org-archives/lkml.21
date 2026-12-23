@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798068446;
-	b=h2N//qBsQLWQENUske/s0wztG4AhHLzsmvH9+tdHrgyJaQbGhJUCKmO2kWjgmm4/Y9uJ
-	 j2N6pYrSG2l/i0hORaKpXnNTjqnjS7PhQwEpqesFn+3k2q5hQktcK/LXw1j9SkeIHdpcF
-	 aukjCIWywveektQ2ceONESh0woSJ7TktGMABaHsOyRSwk+lSAu8xlhfbzfW0JUd+0LjKz
-	 t64iwa/KoONDLmH040ooAm0mdw81D/IHHmbg79F/hq4/+OV+z/iJRsQ/erdZ7mnaByxY4
-	 8+H4M+FqmoXnjMdQiuTMOOG8k84+5m1y7vYE+rwafVD2vv3TYMbmICUzhX5CmnD3yPQ==
+	t=1798068449;
+	b=xI4xFvEX0a0wwnJ9aGix/Lefcj9T8N1QtrLmiC1UavOmqXJT1M+18wcsIcCgAygj1IOr
+	 FSiCqzuOwQuRrfPnG095jI06O2Qdcy/Ge9vS5Bw3TozjGvjm3PX7AMGOy7hZLhxO/Yxfd
+	 1xXTwLFdLXHo5HMn/o3MFISOFz0fwgSIZonOgRLmDZw+4TKC9889Ot0k6ksElWoFxxl8/
+	 HkdEFvpRBR+Yzx19xHsTOQwF4daIZw1aEWF2E5JXsMQ1HhLsLAhND6dzs4zmykf3+aPvb
+	 uaw44g7XHPyD6MaeIMvPFPq/DCHeIycfuF3NePsuPjSs8IdwVpdB03KwpAf9JnUolZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798068446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798068449;
 	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
 	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
 	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
 	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=J2GiK80ezImBr3aqCHHkRyIuH44OwYNlS4//zWvJOv0=;
-	b=FEAEsqHZBTesh3aTbmvitUjxBuGN8qWptolSN8v1IPNImRepnhHsyrvo6vXbu5vbMBAE
-	 k6pTWxErSWw6blvPQQyJSZH9v5OoiVd+kF3tMMSw8UqxD7aE4el640CNPqAYlUIe7Udet
-	 pM8mcsqHftwCq8r+TAlfdJY0hA5rYiN6/WiDn7kynTxVJAxUk1b76KcfZhRENAOTl0QyM
-	 oz1K5HOTlbF0z1JKyj4n6sxcz1Ct6CH1oiiIXY0sO16hxvpMVumOOI7RazE7W4lLTH5yg
-	 8glH+S0rvhL3mCptMmTvc/e/IuyIr6zU2UsdNBS45ibjLoTBmqTrdNXXnJkvMLNhsXA==
+	bh=+lShuePGgPrHSS6927UIYD+syF2+Rio8CP/347M/jbk=;
+	b=e9NEMF/StttjIdsxIq/BJhVCkZmvaoGQF8kudn6qyZMM9kiAcIZQlEq/JJKUVk3UTUMR
+	 NFc/DZ+cLTlZOjf8XwIEKQ9cGEr5YlQ6MVgYW4wH5rveGhYDyP0m5vXc4GzZHV94Wk+Oj
+	 ScMdoJrKKlk6MyP15bISwgA5vvLTw8304HKN8ToZANGJHzwCbB1S1P1fVYdpNyTFfs1eQ
+	 rgFsh/iC5m1g1Ngg0HHYZMKayp25x9nqsLvaQx9jO1LxGYlG+0nIW+DXaRadx1H8njJs0
+	 6aTpJC8DYrkPxUaMnhshuHir7m/JCohusRVrKCjpsZ0c07cxX8AFOnaYieCaJv7AlmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E14lmD9j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKrlyaml;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6533606A31A;
-	Wed, 23 Dec 2026 23:27:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 920DF606A333;
+	Wed, 23 Dec 2026 23:27:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E14lmD9j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D1561F000D9;
-	Wed, 23 Dec 2026 23:27:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKrlyaml
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FE1C1F000DA;
+	Wed, 23 Dec 2026 23:27:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798068446;
-	bh=J2GiK80ezImBr3aqCHHkRyIuH44OwYNlS4//zWvJOv0=;
+	s=k20260515; t=1798068449;
+	bh=+lShuePGgPrHSS6927UIYD+syF2+Rio8CP/347M/jbk=;
 	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=E14lmD9jg/aegXWe5ZfOO9QS4ORBXbhn6hLRvHE+2j4ZAFWVTHnSBg18t5AZRyHbd
-	 +53BpZ7bqvuQYPZ5o9FG3vxnG5XT5hJK5Y6ARfYu1ajFpyWmwGcMPbjocOaEO2hu0L
-	 cxLSQuWuZN0hIolZnE/tXt+wXP8I8r4Fu5zAZVoBTlot9Rbhr+y+96qqh3hci/Iboa
-	 BCaE+YaHqslkfTu66+MCoSxX97jSecVATJxdSHNn98rq4xxzXE3ysbtRMm4Yn4sww1
-	 bEu/yWgcrE9zN1xvdYIhGX08tO4Xi5TiKSqgYq11frBObiKWi1rzk2+jmXDEEzsH8b
-	 8gyg3f4DRa0Pw==
+	b=NKrlyamlqBoy9DN2Trh0x4dsfKjA5O1AZaj9rk0U8lHrhv9Z7fkMfyIEW6+bRfZOB
+	 855MbYdZsHpnPrDH5hVz1LiqE569UJ0+b97agA0olPwpekUK71eRoqKyXo2u/4bo+b
+	 uKMDyrF6w5fKcFtQZUhuxU9UX6CRyIJUUk/8WNq7a2n+D1RhfHtvzab5wmRmJXZTDU
+	 Y4ZP+Yg3mzdkd8vMhrpDPt1PiOx2zKw8aqq+TVX5ewzbbJcypIjZWsn2qf73fkOv+Q
+	 LWbZGZo/w+tXjEyn4n6Py6r/LbUMepjiiEj5poMisGIhE5IHUDuABnoBmSJVTPt8jH
+	 Vq9YUOESr5lOQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3534E3808236;
-	Wed, 23 Dec 2026 23:27:26 +0000 (UTC)
-Subject: Re: [GIT PULL] platform-drivers-x86 for v7.5-1
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32B073808236;
+	Wed, 23 Dec 2026 23:27:29 +0000 (UTC)
+Subject: Re: [GIT PULL] fbdev fixes and updates for v7.5-rc1
 From: pr-tracker-bot@kernel.org
-In-Reply-To: <pdx86-pr-20261223005341-730918882@linux.intel.com>
-References: <pdx86-pr-20261223005341-730918882@linux.intel.com>
+In-Reply-To: <aysHGtBaLsmqHQla@carbonx1>
+References: <aysHGtBaLsmqHQla@carbonx1>
 X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <pdx86-pr-20261223005341-730918882@linux.intel.com>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86.git tags/platform-drivers-x86-v7.5-1
-X-PR-Tracked-Commit-Id: eab8db4c8fd6cf14372469c2103d80e13bb2327b
+X-PR-Tracked-Message-Id: <aysHGtBaLsmqHQla@carbonx1>
+X-PR-Tracked-Remote: http://git.kernel.org/pub/scm/linux/kernel/git/deller/linux-fbdev.git tags/fbdev-for-7.5-rc1
+X-PR-Tracked-Commit-Id: 69975cbda1533d0f89e9cfae56fa35e96fcf85e5
 X-PR-Merge-Tree: torvalds/linux.git
 X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
-Message-Id: <179806844560.2030591.11452531665622109216.pr-tracker-bot@kernel.org>
-Date: Wed, 23 Dec 2026 23:27:25 +0000
-To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, LKML <linux-kernel@vger.kernel.org>, PDx86 <platform-driver-x86@vger.kernel.org>, Hans de Goede <hansg@kernel.org>, Andy Shevchenko <andy@kernel.org>
+X-PR-Merge-Commit-Id: c45b73cd9ffad7f15712c9bc735a967c8f14e7b8
+Message-Id: <179806844770.2030591.6711163998244410373.pr-tracker-bot@kernel.org>
+Date: Wed, 23 Dec 2026 23:27:27 +0000
+To: Helge Deller <deller@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,12 +68,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 
-The pull request you sent on Wed, 23 Dec 2026 00:53:41 +0200:
+The pull request you sent on Wed, 23 Dec 2026 00:26:18 +0100:
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86.git tags/platform-drivers-x86-v7.5-1
+> http://git.kernel.org/pub/scm/linux/kernel/git/deller/linux-fbdev.git tags/fbdev-for-7.5-rc1
 
 has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/47c288728a64eb14e1a8f739bcb6309dcb0173e7
+https://git.kernel.org/torvalds/c/c45b73cd9ffad7f15712c9bc735a967c8f14e7b8
 
 Thank you!
 
