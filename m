@@ -1,96 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798038713;
-	b=0m7+i73IJJ2bHrymK9mOt1+/NJSgPV1MO/IkOM6vMNF7KBfaH3cTiWRN9qtS2Tedtpkf
-	 WHhaUAJ8u4FPJvN9TcKzHMk4xSBu/uDgL/OWWozgGZSUeLWkcqPFcmQ1iKI4qPSCov7Zv
-	 3RgZmj7mDppeZZNBhsh6sZGZtpOmS7go3crlhvfaKLX9jdHrVoV3bRuIlMxAhAgi4NwgE
-	 wFKWZFEEuKn3B0NZzKMZLkzd62MoUy0l+UaIJFrs1E1e3LgllV31aYuyBHspwToRZFe/4
-	 gn1N8GOsT0tyyVCuRNJfnGY9Vb0xklG9ol9vl9EOA/j+H8UG4XH1FApTehxAdfSnfFg==
+	t=1798038767;
+	b=mAfwfvXXIUNxEC2ep+wbWKYg8v2jNJk9ugI7h+zGAAOsq+meFvFWJ1VdWTZ04ZaqM9nn
+	 DKbK8Qf4T4M6x+ey3QNns0CIyGJlC0Qvrw1ES2hNxrm8XLazTRSQFqxP8A1hhWEcmMd4d
+	 Cnct7FhGd3SngO5ua4dfF/xxB7atFFOPtSu3uAhoxxmWYvx07irhTjEJ9Nmj/IFQvdNuD
+	 fkPc6CET5y40qqrHtQtfcQV75AlJ12FjjzIKYDrQFF+8c702bdPzs21OPa4/VVC7pnGDA
+	 wBMlkUbjmx6HyPkAbgjvnygeLnJQGko5b3cTab2jjp1Cyl8xPGrcHVtsj8n7bnyjibA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798038713;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ENuQ4dBVAovi1mzl5hi75Uc80/JlH8FhhbaJIadi+yw=;
-	b=hC+Z0p8NobUeyC6xfooQHeZULfep8IlqPM1eftn0SCLpxFpmcNc+sZ9RUewr1UlX1J6B
-	 qZbcgo6ncRa3XLj+9UMHUWANVpA9XRZPdSx0Pd+5DxagCg/fE0hy01eWUpkNRTguPm15g
-	 UP3Ujmswjf0EsgG5ii1LcRu9w/GPN+zcBhOB/s4fMnL0ndPShdu0N/koffeveHPmvVWkK
-	 TI60E5znUdr1s0mb3rJGTD9judOthJK/5n6J+TIy+WLFLSsdzUbGT1FUzAxbXFNf6KaVD
-	 +tQG/CpkMWfNFUvfXDqwzLFPIeBEhlt2YAEhjazLua0NxAXvR4aJDI/5BBOlvV9Iq2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798038767;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=vQoe81Xrrce3S9/KKhT2O+ZKuZMz0XZMv9jOPTBzvvQ=;
+	b=hOlwH/xvucxdYaRUHGXFMbjqblUOGnHgbCz6BP7Vzy7z8C0kRLMlZkP1VLyF+zbQ4FSd
+	 x780alBLz54QWe7QJDDXD16iTQe0bffS9QPZO1I5U6L32CXPN9pqhxAfrFBiFje7gqTtE
+	 I9IPUTaroQUfAonfRkJC/G4ElECcpRoeYoni4LZN4UIGyGyizWnoZpXbgrdxJ1bpfiNH7
+	 NLeynQfcE6PT9xvtudQkOZIlBRu1ynrFtNENgnA5vtXdV4UeiCprMfHa6BdYqu3reBP+t
+	 yxVy+INLiwhapkWisr076K75vPXlIcUcqD0//KAUwr23JeVDL1B2sTQ0ZGnUkA/IjIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NZio+qRa;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="Ya7DdB/V";
+	arc=none smtp.remote-ip=185.70.43.167
+Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A97B2606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:11:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A97B2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8FDB606A31A;
+	Wed, 23 Dec 2026 15:12:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8FDB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NZio+qRa
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1c00498b961so3188953c88.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:11:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798038712; x=1798643512; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ENuQ4dBVAovi1mzl5hi75Uc80/JlH8FhhbaJIadi+yw=;
-        b=NZio+qRa0D6GasxiefJGZDEIUoyg8UQL4dgXTEIPVDcfhDKtB//v2q9MbPbjM1DvU1
-         8RPGiPbOIdbCzCb7IrTwiDxJBTIG8ofYffSNfk+wwvJyUZvaUuHpfSFoASiwHmmxCw3Q
-         lMXuQTTl+cX3Q7jDKWDQjbS9LxfJacRhk7HlNsqEYoIxk3F5zBYwbDMofGHb7oOTed+F
-         4IHNAhyqrGNbDG+TJ6CmkhPyADKsVIejomL6tANtr96shfScxE65ZzlV8zl3gqMxsX9E
-         0hnFx9T6qphYOx8ZsqW4mmSE/t+yBHsW6vmv3HSbF+ZbJEIHMb8KM2wFLh1H1s/MtWWR
-         AJLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798038712; x=1798643512;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ENuQ4dBVAovi1mzl5hi75Uc80/JlH8FhhbaJIadi+yw=;
-        b=YTIyJmdhB58x/OJ4kGgOUBxhyd/mjmFw9fsH8MfTGK+kV2C+Cwmg4P069H4sZc9LO1
-         nHB7dXFaP3gYWrZn5PxsbZ/CQULfI9NOWvv3JadvvRBgFzxlujG+mOW2zboefTT2FjCD
-         gxjLgbmk63B+Hf30BRo21YA3ZLXUqjsD39brmWZDE62nLb1jlEYQ2MDDDD8TbXLAkwTW
-         0H9/vFGO1MDBp8bEEUgT5Yn/UVg0jduxRA6OOmULoJne1E8lpgW2gzorhKk1E1KoAPmo
-         Pb00uKbB3SRDkBGA4fEueCxbWFSJoy7emUeG3gfi+LNndfppxdQKDpTFyI5jVVsdwdoM
-         N70w==
-X-Forwarded-Encrypted: i=1; AL+hErGqu24EQzZOFVaoeF69j6P7gPYsH4Va4cksj0F1nJvIwckJK8kfhE177cUanuCu7anwDpdN359hQAEpmq4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZZP+CeK7IDxBF2eFvDLix02b/XZw0HXSBMqwtwORsPSA6vDC4
-	JJrJqJidSkZn5bcn3f7yv1pOrv8+7H/sIMI4J1IOhJyohdDO2zeZiLOa
-X-Gm-Gg: AZFdTZfgLiJvM1F3H/BHOsA2dwgzb3+nkiLnWCO5S0KgyE7tIaevHBooP5adfEysZkQ
-	FZae8hOaWcX2h6a8uuguX0XLTwgrrc6b6diJiYX406qfI1VwvFIcMhOdGn+/NGaYVnMaYttMH6P
-	benAem0tGQBcBUHtyxllsqofzycnQvXIcUDn+m/8ciPfYj6dp9ci8kK9ULB6FyYpsy1NM7tObWM
-	NiNpfly8sfW2vsVG/d7vz/s5wIMuTDX29CIfjQYOdcdajja1QW3WIM6hXhamH2znrMyVTZXqzQ1
-	LefzVQ28alWr+lNxU1Z28cF2Wy0wRHMgMgVcuYN3nx5id2txeygFv9T8/E2n6RVJqUHOnn+PpnE
-	9gfUXNmbDkdwN8G4xKqCYS1qUORMVkvf+vzG5ax359KL+ES8kYLEO2xb4wX18F3Dj58uHcIpmHB
-	xzuQ027tTwLgp5XcKZFh/YdHtt3CBka8eT4+LBYMkBXveKCaIWQ+gBER5tRZXeVSv2BK5YyTW59
-	7j/ZOr2nQ0vqE4xrIMw5TAU8e2oN8SPQD0u2GaeY2zIYP7ih3TYV/sVyEe6ubx7RXjxZsKmu8GL
-	DkijAICM8U0WHE7AYOeX1r5Fwmi2FmdFzp0FcToIkr8jy9Wd3TlAmY8INSsgjf3VCOc=
-X-Received: by 2002:a05:7300:7309:b0:386:c4f1:bbdb with SMTP id 5a478bee46e88-38b278cfd7emr7909882eec.21.1798038711601;
-        Wed, 23 Dec 2026 07:11:51 -0800 (PST)
-Received: from nixos ([171.239.163.10])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm38353347eec.4.2026.12.23.07.11.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 07:11:51 -0800 (PST)
-From: Bui Nguyen Nhu Quynh <kaylovefoss@gmail.com>
-To: mpe@kernel.org,
-	maddy@linux.ibm.com
-Cc: pengpeng@iscas.ac.cn,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	npiggin@gmail.com,
-	chleroy@kernel.org,
-	ritesh.list@gmail.com,
-	sshegde@linux.ibm.com
-Subject: [PATCH v2] powerpc/rtas-proc: reject oversized sensor properties
-Date: Wed, 23 Dec 2026 22:11:46 +0700
-Message-ID: <20261223151146.12001-1-kaylovefoss@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Ya7DdB/V
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1798038754; x=1798297954;
+	bh=vQoe81Xrrce3S9/KKhT2O+ZKuZMz0XZMv9jOPTBzvvQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Ya7DdB/VKa7F9TvIwc2Z6vP2pIh6kaOz7i4q6kFCITBVy3HbTHX8xPeTbJ6x0J8tK
+	 /gJz1eAoru3okofleG+VFI5QENNvJ8RnzlUWgc02XWlaOZZr/zQZ6nBgmZNfttx0Lo
+	 wu3oooXjNgj6xFyzXLAWWN0r+czB2jF1hr2v/PxdK9xdLNDxFyAQnOFgJSq3CzXP+U
+	 HY8M95gx1cXmjPKRXQdSsZ9rIA2t3zj/OQ/2aqvDfADnpSPy4LQ+w+gdCLAfGRtxCG
+	 9stil+vleZqV+XMMxXv2r4CNFOoyK77qjH6nlzXnvHl9r6AN37Uwo4g0384ABiru2p
+	 J4p4u4zvtua9A==
+Date: Wed, 23 Dec 2026 15:12:28 +0000
+To: Stephen Smalley <stephen.smalley.work@gmail.com>, "paul@paul-moore.com" <paul@paul-moore.com>
+From: vaibhav agarwal <contectforbusiness@proton.me>
+Cc: "omosnacek@gmail.com" <omosnacek@gmail.com>, "selinux@vger.kernel.org" <selinux@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: ping: [PATCH v2] selinux: fix memory leak on early failures in  policydb_read()
+Message-ID: <SDI4njJ3pOCDwW2UEt9i7R6LvvzF6-0E5dWunGHVAMFHIhhERolHmn2ZuM0MonCiRZjQUyLjX1TMs5d9y8SOs5NygKK9UCVejb84MQRQIYI=@proton.me>
+In-Reply-To: <1mW6X0tPNm96HEZ6fqir_qxHi_C1uDySQ3V03u8turnxqzoVITBt7yfZjr9F6Ry5miS2Lxfy2uXIpoJF_mn1DBLYWPSJD2MoxKBMzCtjQp4=@proton.me>
+References: <1mW6X0tPNm96HEZ6fqir_qxHi_C1uDySQ3V03u8turnxqzoVITBt7yfZjr9F6Ry5miS2Lxfy2uXIpoJF_mn1DBLYWPSJD2MoxKBMzCtjQp4=@proton.me>
+Feedback-ID: 147676893:user:proton
+X-Pm-Message-ID: 7f0dc4e2db32c5e6c9ec8dae9f1ced011be96e73
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,54 +64,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Is there anything wrong with this, or do you need any help? It's been some =
+time since I received a reply. I know you all are busy with the holidays an=
+d work, and I also just want to say happy holidays to all of you. I love al=
+l the work that you put into maintaining the kernel that the world relies o=
+n
+-------- Original Message --------
+On Friday, 12/18/26 at 12:34 vaibhav agarwal <contectforbusiness@proton.me>=
+ wrote:
+From: Vaibhav Agarwal <contectforbusiness@proton.me>
 
-ppc_rtas_find_all_sensors() uses the length of the rtas-sensors
-property to determine how many descriptors to copy into a fixed array
-of 17 entries. A longer property causes a write past the end of the
-array when a user reads /proc/powerpc/rtas/sensors.
+Three error paths in the symbol-table loop of policydb_read()
+jump to "out" instead of "bad" on failure: the size_check()
+on nel, symtab_init() and roles_init(). Every other failure
+in the function goes to "bad", including the analogous
+role-transition size_check() just below and every read_f[]()
+failure inside the loop body.
 
-In QEMU with an 18-descriptor (144-byte) property and CONFIG_KASAN=y,
-an unprivileged read triggered a global-out-of-bounds
-write in ppc_rtas_sensors_show(). It is unknown whether shipping
-PowerVM firmware supplies more than 17 descriptors.
+Jumping to "out" returns without calling policydb_destroy(),
+so everything allocated so far -- the symbol tables (htables,
+entries, keys and datums, including nested structures) built
+in earlier iterations, the current table when roles_init()
+fails, and any pre-loop ebitmaps -- is leaked. The caller,
+security_load_policy(), frees only the sidtab and the
+policydb container on this path, and the policydb is
+embedded in that container, so all of those allocations are
+orphaned. Repeated malformed policy loads therefore leak
+kernel memory without bound, roughly 66 bytes per attempt
+for a single valid commons entry.
 
-Reject the property before copying any descriptors if the count
-exceeds the capacity of the array.
+Route all three failures to "bad" instead. This is safe at
+each site:
 
-Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
-[Bui Nguyen Nhu Quynh: expand the commit message with test results]
-Signed-off-by: Bui Nguyen Nhu Quynh <kaylovefoss@gmail.com>
+* size_check(): symtab[i] has not been initialised yet for
+  this iteration; earlier tables are complete and
+  destroyable.
+* symtab_init(): hashtab_init() zeroes nel/size/htable
+  before allocating and leaves htable =3D=3D NULL and size =3D=3D 0
+  on -ENOMEM, which hashtab_destroy() handles.
+* roles_init(): it frees its own key and role datum on
+  failure and inserts nothing on failure; symtab_init() has
+  already allocated the roles htable, which
+  policydb_destroy() then frees.
+
+In all three cases rtk and rtd are still NULL (initialised
+so at function entry and first allocated only after the
+loop), so the kfree(rtk)/kfree(rtd) in "bad:" are no-ops.
+"bad:" is already the error label used at the top of this
+function with a fully zeroed policydb, so destroying the
+partially built one here follows the existing design.
+
+Testing: reproduced in QEMU (GitHub Actions run
+https://github.com/thisisforlearn/kproof/actions/runs/48776777043):
+100 single-write loads of a crafted 65-byte policy (valid
+commons entry, then classes nel=3D0x10000000 failing
+size_check) each return -EINVAL; on the unpatched kernel
+kmemleak reports the leaked policydb allocations
+(common_read/str_read/hashtab_init + policydb_read stacks),
+with the fix there are no predicted-site hits and the
+-EINVAL result is preserved. checkpatch --strict: 0 errors.
+Harness: https://github.com/thisisforlearn/kproof
+
+Fixes: 9f515660c829 ("selinux: check length fields in policies")
+Fixes: e0ac568de1fa ("selinux: reduce the use of hard-coded hash sizes")
+Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
+Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
-Michael, as discussed in November, I'm picking up Pengpeng's April
-patch. I tested on cbbddb6b08cc in QEMU as uid 65534. With the same
-18 descriptors, the patched kernel logged "too many sensors reported: 18"
-and the read returned "No sensors are available" without a KASAN
-report. Allocating the table dynamically can be a follow-up.
-
 Changes in v2:
-  - Expand the commit message with the QEMU results. No code changes.
+- Add explicit From: header to match Signed-off-by.
+- Add Acked-by from Stephen Smalley.
+- Add Fixes: e0ac568de1fa for the symtab_init()/roles_init() paths.
+- Link to v1: https://lore.kernel.org/selinux/xNs8NpObr1ypcNaYPpxh6nN48YLbk=
+qoPMwsBTEfkd8I0GTDXHmNfZvWqLn-31juVxTNz1J-p7YjAN3O08czPQFR_aYo1OFT0bWO4D6be=
+4G4=3D@proton.me/
 
-v1: https://lore.kernel.org/linuxppc-dev/20260401160317.88585-1-pengpeng@iscas.ac.cn/
-Discussion: https://lore.kernel.org/all/5d7c5630-2834-4320-9b53-01bf8624527e@kernel.org/
+ security/selinux/ss/policydb.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
- arch/powerpc/kernel/rtas-proc.c | 4 ++++
- 1 file changed, 4 insertions(+)
+diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.=
+c
+index fe0c0792583f8..7f90960a4a6e1 100644
+--- a/security/selinux/ss/policydb.c
++++ b/security/selinux/ss/policydb.c
+@@ -3021,16 +3021,16 @@ int policydb_read(struct policydb *p, struct policy=
+_file *fp)
+ =09=09 */
+ =09=09rc =3D size_check(4 * sizeof(u32), nel, fp);
+ =09=09if (rc)
+-=09=09=09goto out;
++=09=09=09goto bad;
 
-diff --git a/arch/powerpc/kernel/rtas-proc.c b/arch/powerpc/kernel/rtas-proc.c
-index f38df72e64b8..97a7d76ecf77 100644
---- a/arch/powerpc/kernel/rtas-proc.c
-+++ b/arch/powerpc/kernel/rtas-proc.c
-@@ -437,6 +437,10 @@ static int ppc_rtas_find_all_sensors(void)
- 	}
- 
- 	sensors.quant = len / 8;      /* int + int */
-+	if (sensors.quant > ARRAY_SIZE(sensors.sensor)) {
-+		pr_err("too many sensors reported: %u\n", sensors.quant);
-+		return 1;
-+	}
- 
- 	for (i=0; i<sensors.quant; i++) {
- 		sensors.sensor[i].token = *utmp++;
+ =09=09rc =3D symtab_init(&p->symtab[i], nel);
+ =09=09if (rc)
+-=09=09=09goto out;
++=09=09=09goto bad;
+
+ =09=09if (i =3D=3D SYM_ROLES) {
+ =09=09=09rc =3D roles_init(p);
+ =09=09=09if (rc)
+-=09=09=09=09goto out;
++=09=09=09=09goto bad;
+ =09=09}
+
+ =09=09for (j =3D 0; j < nel; j++) {
+--
+2.43.0
