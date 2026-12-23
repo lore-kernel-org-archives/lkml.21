@@ -1,64 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798065209;
-	b=w+ZOOPXGT9Vqq2cAEsoqVLI9GvqDHaQPqmEeC+xM1PmkUr2TssbuaO4wkDqIvsz7Mn/B
-	 xYu20cOqAx/2sCC9NywGphFbadv/hNOMaHUD1TOJkVyrxFlZ20zGa7fEVlSLLtqv6jb0k
-	 AA0q0YwXpO0hNdoydc+5fUQXI6czdbb0Uw0d/wH40AWn/BBvssIuE/6nCgJH3gzHnOqOR
-	 l36Ve7uQPUlyP8DAQ3f0h3moANwkkGRGG68icTay5noeHFoKPMlphmjJgTVHPYOPLKLoa
-	 bApd/W8XsOh+jCZudvuA2GpWK4U/Q9ClS+5aN+e8K/zIY0XAr+1bQAzDHqVCaGA+a3g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798065209;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=ozjz9iNqskSzoLWxorpybD87Gn3xPskgnYbh0NBGDo8=;
-	b=40HeScn8PkHdDBJmr5Ztz6d4FOzWORllRmWJ6b+pdKSZ/HE2rmLEDE2hHpyjCQ+L+W99
-	 oxwQ/kfnGWyd7Qsd8vsaie+vm1++K2xuSjZ2dcMo5meyRKfOsOZR32UWfUPgcWpk9nY4j
-	 rWcg7Q1mVG+PULBSFiRmeFqR3Dnl0YWubFoSSwCz1HrBGb6oEk9h+AMRNsvKDfJx6C0m+
-	 /w7S6YoevKTDeyMfLcM07r4l57CJ0a5njr+T2NfU1ype5vnFmgNtwpmbC4N6ZPgTqi7Fe
-	 Nxq5rJaKhGpcjAANoCcgD5ays7WQiN5UVrCHktc8je0OpupZHbrjdIpuFgN+l6w/Iqg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=yHyqyQPs;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798065563;
+	b=KkPpsckOgBlFviGOSbEv5CMfKUqNAUJS8kHT1w8+0GeDfi2OJifvgrChjvgs4PedjzAB
+	 oCjIJeD4lqR3wVVnk10sFk+VJZXpsFawCgBlsrkTaj5vIvhr/aNzUU+2EqCNwImaZ80u4
+	 +wILyAobGYUxOGUBgfsRaepswrBckA2HrOVqbARcV386L5hAhveN3SbBtsQuozZlTzra7
+	 7evVxLvXacCXy0vKVgeKGAfXHUWu/3yUTa8M1jYnt2op6gXH+5Yye2gxOHUOces6Twbg5
+	 m4tuWJxdISc1BfPpldE1ZYFwgLKFy6sCX9QdWQqv2PKed5Fm/BRF10J39+TBA1N1vJg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798065563;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:X-Mailer;
+	bh=55CNQA/AUDte5fFaY1d2wPZHHdhqPFxVF8T7GAQv7dE=;
+	b=davpJGwGVy7UP873JilWSEUGdl5pI1pmsyTUBrPfD6+GeLnr2N6aiGKgwAeZEwg8SCzF
+	 Rn72irbJPfztikRjmJTxkWGo2dGVEljd6Lk5MFfaldQTf0ERbYh0+Mga6sNMIdw8bIG0o
+	 gv+w5TIL1o13ewtw03ykDBfDZxyxQ5113xt5L5sqncSc3c31weGTT/Ofa6aDH9Xu4908o
+	 6Y2ZQOOWpeNDQkpk5vNBIGYRHtTZbRL7jM6l+/y8OinPqX6bxyI4ynr18y7+Ose3xiQHL
+	 QVr8UBJ+QW1Jq+zT/Mp1NCq4dyCoZtChMQzhbY/EcuhIUaQOXAEQ2U4VWGFJmNFk0bg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lucianonery.dev;
+	spf=pass smtp.mailfrom=lucianonery.dev;
+	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=WtOgEVA5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
+Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C7D7606A31A;
-	Wed, 23 Dec 2026 22:33:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C7D7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A66A4606A31A;
+	Wed, 23 Dec 2026 22:39:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A66A4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=yHyqyQPs
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=ozjz9iNqskSzoLWxorpybD87Gn3xPskgnYbh0NBGDo8=; b=yHyqyQPs9OJB+5CABTsO1foBNf
-	dpsDHZGVsKpQ7qPE0j4z1soiIM71ShibEwRPSvkukSiodQlLu8CrpLnruxxKQYZaN21ZhC/ctCUA6
-	eLnPBbO2WpxwpHJfbHQBYJt3QngV9TLjFGi+UiHj8m/ZrtbCdJM9d1xrV1/ch8LJoMkE=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xgUtc-006q2Y-1W; Wed, 23 Dec 2026 23:33:20 +0100
-Date: Wed, 23 Dec 2026 23:33:20 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Hongmei Xu <hongmei.xu@oss.qualcomm.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v6] net: phy: aquantia: add get_features() for
- AQR113C
-Message-ID: <1a074978-c969-4c32-bc1d-f003a60d4cab@lunn.ch>
-References: <20261104-net-phy-aqr113c-fix-pma-capability-v6-1-d6d4718e45e3@oss.qualcomm.com>
- <ayvNBqAKpXgtSYtk@QCOM-aGQu4IUr3Y>
+	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=WtOgEVA5
+ARC-Seal: i=1; a=rsa-sha256; t=1798065534; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=aRtQ1zGt22MuNUsKz80aVIRpKpaha4IztL/tPda8QKL3e2iLgPMIyfASHIJOA67fqxU7DMRDqVP8+XrQlaWLeEIDJ/emJiSjicl9UkVxEPt6BuP5JQ7itspQeS57QySFM1OeHVOmizB1Q2S4VQ410doW0bMV/rxsN303loSoeXQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1798065534; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=55CNQA/AUDte5fFaY1d2wPZHHdhqPFxVF8T7GAQv7dE=; 
+	b=jn9AN0n+HYlrrSq3lwMgzTlOBmPD+SJgwawnBoV73ZvGeLv7o1iLWoVW9OFjA12urNzgMFOTe5jrkrTGpQSvSYMitn2D4txJY/JFDM82wURjmgG7hDSOQlbA7ZC90BVE51c3xyqhOJH+GL15zdW7YFJVMvFz5k3VLq1C2891Ezo=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=lucianonery.dev;
+	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
+	dmarc=pass header.from=<luciano@lucianonery.dev>
+DKIM-Signature: a=rsa-sha256; b=WtOgEVA5mBeSWfYlv8lKwfVHjMjdn2E13+FWhKu5lxbAZ4tNer8wP0vjU3wFt25d9Vf6Xk7MRH66JPW2Ksj9h5hcv/zp4IbfOxM9Ayl3x6fjPAuV7PwDnX3ztjHgArLHgT8rHJfQAKIAcnbbxNSvfAPlOSkISHP82bAB7WXAzXU=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=55CNQA/AUDte5fFaY1d2wPZHHdhqPFxVF8T7GAQv7dE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: from mail.zoho.eu by mx.zoho.eu
+	with SMTP id 1798065532842804.3253082350817; Wed, 23 Dec 2026 23:38:52 +0100 (CET)
+Date: Wed, 23 Dec 2026 23:38:52 +0100
+From: Luciano Nery <luciano@lucianonery.dev>
+To: "Will Martindale" <wmartindale@gmail.com>
+Cc: "Florian Fainelli" <florian.fainelli@broadcom.com>,
+	"Stefan Wahren" <wahrenst@gmx.net>,
+	<bcm-kernel-feedback-list@broadcom.com>,
+	"Rob Herring" <robh@kernel.org>,
+	"Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+	"Conor Dooley" <conor+dt@kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-rpi-kernel@lists.infradead.org>,
+	<linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>
+Message-ID: <1a2a50eafa8.125d72c0832434.2963462842972043228@lucianonery.dev>
+In-Reply-To: <20261211-rpi5-wifi-bt-address-v1-0-63c92e781bb8@gmail.com>
+References: <20261211-rpi5-wifi-bt-address-v1-0-63c92e781bb8@gmail.com>
+Subject: Re: [PATCH 0/2] arm64: dts: broadcom: bcm2712: rpi-5: Pass the
+ Wi-Fi and Bluetooth addresses
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,45 +73,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayvNBqAKpXgtSYtk@QCOM-aGQu4IUr3Y>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+User-Agent: Zoho Mail
+X-Mailer: Zoho Mail
 
-On Wed, Dec 23, 2026 at 09:30:46PM +0800, Shawn Guo wrote:
-> On Wed, Nov 04, 2026 at 05:59:13PM +0800, Hongmei Xu wrote:
-> > AQR113C does not correctly report its supported speeds in the PMA
-> > extended abilities registers. Without a get_features callback,
-> > phy_probe() uses genphy_c45_pma_read_abilities() directly, which
-> > produces an incorrect supported mask.
-> > 
-> > Add aqr113c_get_features() that calls aqr111_get_features() as a base
-> > (which uses phy_gbit_features as base and forces 2.5G/5G that the PHY
-> > misreports) and sets 10000baseT_Full explicitly since the PHY also
-> > misreports 10G.
-> > 
-> > The AQR113 likely has the same issue since it is a closely related
-> > variant, but this fix is limited to AQR113C as that is the only
-> > hardware available for testing.
-> > 
-> > Fixes: 12cf1b89a668 ("net: phy: Add support for AQR113C EPHY")
-> > 
-> > Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-> 
-> This patch is now in linux-next as commit 184ee52965c3 ("net: phy:
-> aquantia: add get_features() for AQR113C"). While bringing up Ethernet
-> on Qualcomm Nord RRD, which has two AQR113C PHYs, I found that the PMA
-> abilities registers are fine. The missing speeds came from how the PHY
-> was described in DT.
-> 
-> With a PHY node that has only "ethernet-phy-id31c3.1c12" and no
-> "ethernet-phy-ieee802.3-c45", the PHY is created with is_c45 = false,
-> and without a get_features callback phy_probe() calls
-> genphy_read_abilities(), not genphy_c45_pma_read_abilities(). The
-> Clause 22 BMSR/ESTATUS registers on this PHY only show 100M.
+Hi Will,
 
-Many PHYs which can be discovered via C22 but are actually C45 call
-genphy_c45_pma_read_abilities() in there .features call. This is more
-robust than assuming the DT author added the
-ethernet-phy-ieee802.3-c45.
+I tested both patches together on a D0 board, which your cover letter
+says you could not boot.
 
-	Andrew
+Board:  Raspberry Pi 5 Model B Rev 1.1 (2 GB, BCM2712 D0),
+        bootloader 2026-01-21
+Kernel: linux-next next-20261221, bcm2712-d-rpi-5-b.dtb, loaded by the
+        Raspberry Pi bootloader without EDK2
+
+Same kernel image for both boots:
+
+  unpatched: Wi-Fi is b8:27:eb:74:f2:6c. The Bluetooth driver reports
+             the default address 43:45:c0:00:1f:ac and BlueZ lists no
+             controller.
+
+  patched:   the bootloader fills in both properties. Wi-Fi has the
+             board's own address (Ethernet + 1). Bluetooth powers on
+             with the board's own address (Ethernet + 2).
+
+I checked the addresses and that the Bluetooth controller powers on. I
+did not connect to a Wi-Fi network or pair a device.
+
+Tested-by: Luciano Nery <luciano@lucianonery.dev>
+
+Thanks,
+Luciano
+
+
