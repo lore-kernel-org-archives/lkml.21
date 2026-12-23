@@ -1,57 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798022520;
-	b=dZOhsc+DRedRNFSVcuPawJ5zV1tBRPXPSr6LTTuIyLQB+RtmiyNkfxRsyoQrehLq2eDF
-	 0QthW6pn0baVcdH8Pye1kONG9nFFO4BebYCntyZrvshsbWFBmOdeRTgprtLAKP2ZkElBI
-	 eUIdlhbmIutvySCcdnKpEEuQrrwJL0kQ1jnsyCYl5GfKObWKmy83IaGgto7PLUgYA4Ug4
-	 mYXK5yhGRUWHm/d5WKPRHmi6wlwRv0ZGu7zBkOoF0zUti9Dv1yDOP31l1j/YOzeoRYLKk
-	 t6KxXzz/TXRc+cZPLUI0Eyxp/kjjAE44bT7wmvCL2yJYA7TSypX5rx8Z/ynLSZyr4tA==
+	t=1798022514;
+	b=xTe4K60reJXmhlf41qSe/xoNlo26GfycScdL5BJkod9A0TTJrooVGgAVCjYIjOioxaCh
+	 Lzh91cnviiVZsG4M0dc9l1N0MJ0Nph8VTYg9EE5+tHGYcAK7ZKlIpbbh1lpFP+UyQkzyk
+	 kzutA8sYsoTLjlFTTNvU9hHoMXG+/pyOfG7P3nzlfRYBVdFvGVyoFCxSgwzAZ4gMdMZyi
+	 OETQvU7Nriw9zkdc5pPBEfr2zcDY4iPH4d4pZ+b1ZN76AUaDphnimQ6Ye637Rf/3qq2w+
+	 UlsDWTEjsHZYoDSID61zzNw/JY0SMthYIPuzgvsdOLAIp0DBX31xAke6hJr7QMVgr1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798022520;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=l7i7/mz+/7hMv8rfuCYCofEjLWmtKQsVt/Yd77l88zU=;
-	b=Lr1pbl6bpQFFpwGzF9aSQmGUCfNwsAUQNYtRmxF9dNGwSOkrLUfkIEAVJvTNnISyFRQW
-	 Fk6zpG1UKMtl4hU8KZkYr/uO/3Yz3lw/kv951Nj6lXt1ZOFyPDuoTPvCNT8PhRcidBqyb
-	 KzFSwW3+dbMaOjjXiTOYI3VFIn/cXtRb6qhlWQUhZ1NyupFMhjA6bwfwfw+OH5qkck8fM
-	 e0Yzl6oSEiBJsLaFMNSj5S8A/y08ifFbCdYo9uP1KjzT2ysPQNi/FRF2SFlMp6eTPhO7p
-	 45n42IBF3BXl1nF+p8YA1L0KnLLe+2tJlBwZiiq0v/ATooYBHSwxEdCjWj+AjisdvNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798022514;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=edBSFQd9K+BnwM++LyBdj41/ojDFiM3bRhK0Rs6eZeo=;
+	b=A9lYlS1K2Ol8PQqZofcPXLU06uy+rfGn9pPzOA/mjhQK2TC5LVtnZY+6xLSOAOr2novd
+	 ebatWE04LosAmpvx/oVPqhJU6BrJxyJHG+WjxijM8rldNiUCNcP6I2ky97B5FIe+FJfzt
+	 pQePLqzASWFiA18Wf7S2YulwBopHqU34vysm6TdDkVQenegK9sXJoZ4fBZzvM2pr75AFd
+	 YcNAiD8FXmketWYfDtx4axJhoei3JN/MgBomEloxIw1ElJvOM7TZTJ3Tuo6zUSx5gWANm
+	 dXPj39p4bpEu01QrjKbAqbatGfVolqkI9LmMpS9BXrjEW7FWrS7gNR53XNBNwIkI16g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PS1d8aVV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=XAUh841G;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCA2606A6A1;
-	Wed, 23 Dec 2026 10:42:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B86C0606A33B;
+	Wed, 23 Dec 2026 10:41:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B86C0606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PS1d8aVV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E270B1F000DB;
-	Wed, 23 Dec 2026 10:41:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798022520;
-	bh=l7i7/mz+/7hMv8rfuCYCofEjLWmtKQsVt/Yd77l88zU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PS1d8aVVXNSSkC5Go/BwAtgGDtgCygCX74nZwwj8HVwaPM2aJIyWWxoZlRSNBP+N9
-	 BbNZM9wPbnPCTukvmRNA33jtgv+ML8l4zEHQcfHLkewNAAIMUyudVwL+d0Y7QWyeNI
-	 u11fXSz0btETDsWuZykpFGuqIcrrcCxjHwTrBdMmerb1bsmU8pHyuWOO+r9wVERqYk
-	 EYT+++YQPAvZVctPJeaMOfJnACYrlwg57Mt7gHy6we2lNxSa192D2IoPcsJy1lMdk7
-	 bED9Pe+SfxyqsW6mAGvzy9c+wDL58aSHBVlrPNwINzZMFC/UDtznMNNlNKRbkEK6C1
-	 rdXK0Auf8QjPg==
-From: Chao Yu <chao@kernel.org>
-To: jaegeuk@kernel.org
-Cc: linux-f2fs-devel@lists.sourceforge.net,
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=XAUh841G
+Received: from francesco-nb.. (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
+	by mail11.truemail.it (Postfix) with ESMTPA id 91B8E22B0E;
+	Wed, 23 Dec 2026 11:41:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1798022511;
+	bh=edBSFQd9K+BnwM++LyBdj41/ojDFiM3bRhK0Rs6eZeo=; h=From:To:Subject;
+	b=XAUh841GRimpvgAS1LuEIitSmTWpZFGHd2JYhirFfkb7Hl9vy29AKzW+b07LLRdiD
+	 36DySPRHLHCczHvdCQxvc/b7RtJqB1960X89KjkdVqYqpde6QGRp10fPU5ynfuwbfr
+	 xCiQ46gT5BgbkazR30KDIRvMEpKEaz5WFtcV/7L73K6lgtejothU4GVV8fz4zxzR4Z
+	 McbgHH/X2IBzJ5ycb76AXo+xD9RZRTgYdBM2s07bgTKrEU620/8CcBF9tw3hNXolsR
+	 p5LSunkO/uliETlRTYU/pYZDoU3tXRYhHcTH/IFvmsIPIBsZY7dKbXxuYWlXYcHMcz
+	 T/D88qK5Ug4eg==
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Linus Walleij <linusw@kernel.org>
+Cc: linux-bsp@toradex.com,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Chao Yu <chao@kernel.org>,
-	syzbot+8a7eea50810efde15b0a@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH 5/6] f2fs: fix to avoid dropping dirty node cache on footer check failure
-Date: Wed, 23 Dec 2026 18:41:40 +0800
-Message-ID: <20261223104141.1472321-5-chao@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261223104141.1472321-1-chao@kernel.org>
-References: <20261223104141.1472321-1-chao@kernel.org>
+	linux-gpio@vger.kernel.org
+Subject: [PATCH v1 2/3] arm64: dts: imx8x-colibri: configure ENET0 pad compensation
+Date: Wed, 23 Dec 2026 11:41:38 +0100
+Message-ID: <20261223104142.130916-3-francesco@dolcini.it>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261223104142.130916-1-francesco@dolcini.it>
+References: <20261223104142.130916-1-francesco@dolcini.it>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,100 +78,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Chao Yu <chao@kernel.org>
+From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-syzbot reported hung tasks in f2fs_issue_checkpoint():
+Configure the ENETB0 and ENETB1 compensation control pads for 3.3V
+operation.
 
-  INFO: task f2fs_writeback-:1649 blocked for more than 60 seconds.
-  Call Trace:
-   <TASK>
-   rwsem_down_write_slowpath+0x509/0x1820
-   down_write+0x1ab/0x1e0
-   f2fs_down_write_trace+0xaf/0x320
-   f2fs_issue_checkpoint+0x393/0x5b0
-   f2fs_balance_fs_bg+0x4c8/0xe10
-   f2fs_write_node_caches+0xd1/0x360
-   f2fs_cache_writeback_kthread+0x4c4/0x910
-   </TASK>
+On Colibri iMX8X the ENET0 RGMII pads used by fec1 are tri-voltage I/O
+supplied with 3.3V (VDD_ENET0_1P8_2P5_3P3 and
+VDD_ENET0_VSELECT_1P8_2P5_3P3). For 3.3V operation the i.MX 8QuadXPlus
+datasheet (IMX8QXPIEC Rev. 1, Table 30, note 1) requires PSW_OVR = 0 and
+COMP = 0b000 in the associated compensation control register. ENETB0
+and ENETB1 reset to 0x14b0, with PSW_OVR = 1 selecting 2.5V operation,
+and with that value the link comes up but no traffic passes.
 
-This happens as follows:
+Ethernet works today only because U-Boot configures both registers
+before Linux starts.
 
-Thread A (repro)                       Thread B (f2fs_writeback)
-- open("./file1", O_CREAT)
- - f2fs_create
-  - f2fs_new_inode_cache               (nid=10, dirty, uptodate, NEW_ADDR)
-  - f2fs_mark_inode_dirty_sync         (set FI_DIRTY_INODE, in DIRTY_META)
-- ioctl(".", FS_IOC_SETFLAGS)          (set FS_DIRSYNC_FL on parent dir)
-- ftruncate(fd)
- - f2fs_setattr
-  - __get_node_cache(nid=10)
-   - read_node_cache                   (LOCKED_CACHE -> goto entry_hit)
-   - f2fs_sanity_check_node_footer
-    : injects FAULT_INCONSISTENT_FOOTER on dirty in-memory node cache
-    : returns -EFSCORRUPTED -> goto out_err
-   - f2fs_drop_cache_dirty             (clear uptodate & dirty on nid=10)
-   : cp_error is NOT set; nid=10 still has NEW_ADDR and FI_DIRTY_INODE
-- unlink("./file1")
- - f2fs_unlink
-  - f2fs_sync_fs                       (IS_DIRSYNC(dir))
-   - f2fs_issue_checkpoint             (lock gc_lock, cp_global_sem)
-    - f2fs_write_checkpoint
-     - block_operations
-      : F2FS_DIRTY_IMETA > 0
-      - f2fs_sync_inode_meta
-       - f2fs_update_inode_cache
-        - read_node_cache              (!uptodate, NEW_ADDR -> -ENOENT)
-        : returns without clearing FI_DIRTY_INODE
-      : loops forever on goto retry_flush_quotas while holding gc_lock
-                                       - f2fs_cache_writeback_kthread
-                                        - f2fs_write_node_caches
-                                         - f2fs_balance_fs_bg
-                                          - f2fs_issue_checkpoint
-                                           (wait for gc_lock, hung!)
-
-The same drop can also occur without fault injection if a corrupted image
-cross-references a dirty node nid with a mismatched node_type on cache
-hit, causing out_err to drop the innocent dirty node cache.
-
-Fix this by:
-- Skipping FAULT_INCONSISTENT_FOOTER injection on dirty node caches in
-  f2fs_sanity_check_node_footer().
-- Only clearing uptodate on clean entries at out_err in
-  __get_node_cache(), instead of dropping a dirty node cache entry.
-
-Reported-by: syzbot+8a7eea50810efde15b0a@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=8a7eea50810efde15b0a
-Fixes: 1788971e0bfa ("f2fs: introduce FAULT_INCONSISTENT_FOOTER")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chao Yu <chao@kernel.org>
+Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
 ---
- fs/f2fs/node.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ arch/arm64/boot/dts/freescale/imx8x-colibri.dtsi | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/fs/f2fs/node.c b/fs/f2fs/node.c
-index 49cb52b87b1a..79afc0f07101 100644
---- a/fs/f2fs/node.c
-+++ b/fs/f2fs/node.c
-@@ -1581,7 +1581,8 @@ int f2fs_sanity_check_node_footer(struct f2fs_sb_info *sbi,
- 	default:
- 		break;
- 	}
--	if (time_to_inject(sbi, FAULT_INCONSISTENT_FOOTER))
-+	if (!f2fs_cache_test_dirty(entry) &&
-+	    time_to_inject(sbi, FAULT_INCONSISTENT_FOOTER))
- 		goto out_err;
- 	return 0;
- out_err:
-@@ -1643,7 +1644,8 @@ static struct f2fs_cached_block *__get_node_cache(struct f2fs_sb_info *sbi, pgof
- 	if (!err)
- 		return entry;
- out_err:
--	f2fs_drop_cache_dirty(entry);
-+	if (!f2fs_cache_test_dirty(entry))
-+		f2fs_cache_clear_uptodate(entry);
- out_put_err:
- 	/* ENOENT comes from read_node_folio which is not an error. */
- 	if (err != -ENOENT)
+diff --git a/arch/arm64/boot/dts/freescale/imx8x-colibri.dtsi b/arch/arm64/boot/dts/freescale/imx8x-colibri.dtsi
+index 8f04bc3decda..4531633f76b6 100644
+--- a/arch/arm64/boot/dts/freescale/imx8x-colibri.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx8x-colibri.dtsi
+@@ -664,7 +664,9 @@ pinctrl_ext_io0: extio0grp {
+ 
+ 	/* Colibri Ethernet: On-module 100Mbps PHY Micrel KSZ8041 */
+ 	pinctrl_fec1: fec1grp {
+-		fsl,pins = <IMX8QXP_ENET0_MDC_CONN_ENET0_MDC			0x06000020>,
++		fsl,pins = <IMX8QXP_COMP_CTL_GPIO_1V8_3V3_ENET_ENETB0_PAD	0x000014a0>,
++			   <IMX8QXP_COMP_CTL_GPIO_1V8_3V3_ENET_ENETB1_PAD	0x000014a0>,
++			   <IMX8QXP_ENET0_MDC_CONN_ENET0_MDC			0x06000020>,
+ 			   <IMX8QXP_ENET0_MDIO_CONN_ENET0_MDIO			0x06000020>,
+ 			   <IMX8QXP_ENET0_RGMII_TX_CTL_CONN_ENET0_RGMII_TX_CTL	0x61>,
+ 			   <IMX8QXP_ENET0_RGMII_TXC_CONN_ENET0_RCLK50M_OUT	0x06000061>,
+@@ -677,7 +679,9 @@ pinctrl_fec1: fec1grp {
+ 	};
+ 
+ 	pinctrl_fec1_sleep: fec1slpgrp {
+-		fsl,pins = <IMX8QXP_ENET0_MDC_LSIO_GPIO5_IO11			0x06000041>,
++		fsl,pins = <IMX8QXP_COMP_CTL_GPIO_1V8_3V3_ENET_ENETB0_PAD	0x000014a0>,
++			   <IMX8QXP_COMP_CTL_GPIO_1V8_3V3_ENET_ENETB1_PAD	0x000014a0>,
++			   <IMX8QXP_ENET0_MDC_LSIO_GPIO5_IO11			0x06000041>,
+ 			   <IMX8QXP_ENET0_MDIO_LSIO_GPIO5_IO10			0x06000041>,
+ 			   <IMX8QXP_ENET0_RGMII_TX_CTL_LSIO_GPIO4_IO30		0x41>,
+ 			   <IMX8QXP_ENET0_RGMII_TXC_LSIO_GPIO4_IO29		0x41>,
 -- 
-2.49.0
+2.47.3
 
