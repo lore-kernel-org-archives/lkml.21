@@ -1,53 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.203.77.234
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029529;
-	b=1jJ8J2BJZr2V36NdkaV8UpXSIsj1KP5dWm9h8IsKiwqyb7ytcfwQuuRSE6fb/wbQ32Xb
-	 ceE1x7mp900FOwx2pwxupoLZzSOezmz4+IBlCwzvkXuUVrfpOoaDysegUlR5JE5BnLpUX
-	 xZRSqrdMN9++e7mh/RnZeLsqZKwUNl2oHMvcR2u9msmlA/+ttJxDIwSe5m39aAaOy7iId
-	 R/z3hDe5YGlUPn2W9P9L2SkowSHJrprN7cI2OGNh6nkAohxXovGIIsLyHqvUOYEU+t7ZG
-	 MA5/GYmPfKZItMAuq0jZj+XjTMJaFQrcbhxF+giPbXFuqb5cl5m4CwxI5oMjEhGdsyw==
+	t=1798029524;
+	b=GPFsUgRA4piWeB+eDjALEP3jLZl+evFXP5RR/UtdMfe+RNU+1FzgyfvH6qXqqupeMSFC
+	 eZbIzf0wJw33NW5eAt5ql1ugif5ZiNnok4m/nQPTjBygN8CLhbVVoVYoPjPhvMiEHWjh2
+	 Cscx02CEocVnKqfCSQNxu0BMxvhSzKLXlbiythUaiHfNIIPBgkMSY1AU0gS0wMvC8Vmyc
+	 JAkRxGG2XnZUebAbsDzZRN2gYTPn964tfNCgFIY+GxIHs8Lxr7gUzzlqacTFwh0GoRHjM
+	 +uSeSGzxMURMfCiXW13SkOWG0vFTYQLsZWNupO6wz4rUBaRxLRCCdLnIbSAjqsxezZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029529;
-	h=DMARC-Filter:From:DKIM-Signature:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=9MBi2AditY1k/SwCdKZ2NIZyNzW/Rriu9Tz95xAWjAQ=;
-	b=vrO7ZAxh+ZpTmH/RSfZytpIMFWMP2uZkPG2n8LMPxWFMchla5P+onvBOD+zEQqTSrokm
-	 xYcKR6IJejef8H29iI0sqb9mIv1NfiGx/wSjxB98opug200jDgoF2WhwmOO8Wbz4Pv/Kx
-	 K2FhMW9h4ocxSmje5SrofW2e2KcGGni19yHmoVqrJoySVQFqZa0bBXIKlez++RiLdDI9c
-	 8zwXs+a4oF6lEHjRm8I3kLjkw5f6XexBpL87FQ850eInkCpz+QS3QVVyaje7jHhlzj/mz
-	 gtWbgbLokuttLg39XlbTuLwMsAODGWQOLf6axclmjClMFZKSSwqsk+MU+Wzf+lSK0nA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029524;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=l0YY/OuKzdP0QXtuXupfuIGd8hvspxbw66vOqhXYa04=;
+	b=oYlOy/RPGzZhtSA04kbMsQBCaGDlhc26r0BkQhrRlAWm88QiIrWBAhllX6C7ZWPH+/18
+	 1TO6FVxE7CsBuqRvS4unRrNoAYsE/m64BNyxkSwJAkS8Q+jlGMrc3Nveq1Lre3xUaiBcK
+	 +lw9IovlnuHlELTCz555CxbyzjVkTaJsHiprnhgRNmY5ld/NqzUM+nG5Y8EOJ0QyR2Osg
+	 7oZ7BkclUJUxeRO9NM3mPO9w//MmEAivFx8umcEQxvnxeZs/n+9Rf1IheOsvr4hozwAF2
+	 EGHcGuUy1kuTgzMDbohrsR1bBPmGoA8S4O8SKdM1BtSfGy+Pd6s4iOM7QN/4IXCJ8Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fris.de;
-	spf=pass smtp.mailfrom=fris.de;
-	dkim=pass header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=bHxSWiNQ;
-	arc=none smtp.remote-ip=116.203.77.234
-Received: from mail.fris.de (mail.fris.de [116.203.77.234])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gD0pARGA;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 186A9606A68D;
-	Wed, 23 Dec 2026 12:38:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 186A9606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 431FA606A31A;
+	Wed, 23 Dec 2026 12:38:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 431FA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=bHxSWiNQ
-From: Frieder Schrempf <frieder@fris.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fris.de; s=mail;
-	t=1798029520;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=9MBi2AditY1k/SwCdKZ2NIZyNzW/Rriu9Tz95xAWjAQ=;
-	b=bHxSWiNQip3NQZLK77kOh05QDUrIw029Ez1sD8zVrKhGCBci3rHlzbNqRpiHZ6TXe7bx0B
-	+RC8fJ5gFn7HVabESByQ1bACqzSJS+xdi3u2WqFzlGYUFRLMQDPqnQDen9xbB3jSLomSn8
-	1sHcw1e+vXSyvWkeG0zeXth9BcxzUONJYEX0aECWadlbzLpNRlKgABAzwNKu/XfTCQ+9RX
-	0FCS71P5uoLY3XBEZGrCUmvHkacnqhDOOOIP7+80Z1hC2D6Duoxae3Xu00A1jD53Vx/EeN
-	sLOjB55Vm+jZeEg1tnJn0i9fk5W1UmjHl+hdEYlcsp+7+CROE+HMxUezTSrIcw==
-Date: Wed, 23 Dec 2026 13:38:07 +0100
-Subject: [PATCH v6] firmware: dmi: Add support for reading the SMBIOS3
- entry point from DT
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gD0pARGA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1798029522;
+	bh=Yh/BXFl6Nk3mNsh+ek4opdGlFR1vY9emqgU4J70ttmg=;
+	h=From:Subject:Date:To:Cc:From;
+	b=gD0pARGAQZDk8SjaxCgUCuet+UUFbKBlXw5srzzSYK3BWP6Q11FGtTgwFJgNcEb88
+	 BtpLQPfoAquvF9wzmAnpAc24V15OBAAQJ3o6PhTgXbtYsSB9rXWMo2k8NM6wY1T0jW
+	 7VsnBzaDpSlqW6jJiPoXFZVRhM16noZPtoJKLbUhvkti0+fH80leTV1lWsVuvB3Iyw
+	 NVkYOr8qdukoIHZWGoR9tWaCahJ2MWhdFanbEXwTQBsp9vq3WSrJNdu4dByLRXJSFa
+	 vcWl0IKjlujWiEV15+wCKtUXFPJmqLvjbdz7P4PMT0BpIhdPSNdv6zHAs77Ybfkms2
+	 XnAVfKXROIpnQ==
+Received: from localhost (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 1CF3F17E0522;
+	Wed, 23 Dec 2026 13:38:42 +0100 (CET)
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Subject: [PATCH 00/27] drm: Add initial HDMI 2.1 FRL support
+Date: Wed, 23 Dec 2026 14:38:28 +0200
+Message-Id: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,183 +65,204 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-dmi-smbios-from-dt-v6-1-3c2a2cbee1de@kontron.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrDtQRxOoV5EujJm0U4iRjEpBv
- HujXb7F/zsoZ2GFrtoh8yYqaSqwtwrG9zC9GMUXA93J1kQN+iio0UlSDDlF9AtaQ0NTB9Oah4M
- SzpmDfK9p//xbV/fhcTlPcBw/ngpQjnYAAAA=
-X-Change-ID: 20261223-dmi-smbios-from-dt-652a31f5459b
-To: Jean Delvare <jdelvare@suse.com>
-Cc: Adriana Nicolae <adriana@arista.com>, Ard Biesheuvel <ardb@kernel.org>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
- Rob Herring <robh@kernel.org>, linux-efi@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Frieder Schrempf <frieder.schrempf@kontron.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5465;
- i=frieder.schrempf@kontron.com; h=from:subject:message-id;
- bh=VAZo08KQkIvwHUDQ3LQo0bxNsyJYiYBh0r5uJMf7Wms=;
- b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVv7wInK8994l5+Svr3Soe+f17eV+v+yVs66cFFUvVj7w
- slVHC4+HaUsDGJcDLJiiixS/Bavbc1ifeSPVUfBzGFlAhnCwMUpABMpcmJk+HHIdvJvfpteUafv
- OR3/AzibLfqO3OfMzjji9nhOmN//OkaGB2/PX6hStZPceei58QH7k+ylrHNtcn6qry1b41F9bmI
- tCwA=
-X-Developer-Key: i=frieder.schrempf@kontron.com; a=openpgp;
- fpr=1A0F38EB3D365D4C1FC67B5A69761B25107C8216
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02OQW6DMBBFr4K87qTYxiRh1XtUWdjjIXGFDbUBo
+ Ua5ew00ajaj+dK8/+bOEkVHiTXFnUWaXXJ9yIG/FQxvOlwJnM2ZiVLUXAgJN+ud4NDGDkRJEmt
+ 51IZaloEhUuuWrezzsuc0mS/CcW34u4j0PWXLuJ/9S5piU/Cy2hSQ0GIeUXsDWyscVakqpYWsS
+ 9nMnL2++KR5BTZ6wD6EvQY70mEawJ7tucITt0immdUKe0pJv9Ii20/qqPiBC6lyFYfol+GnMx9
+ Xr113wN6voNGJssJ7NzbFqvMu4ftzgUDLyC6Pxy9QFG4uXAEAAA==
+X-Change-ID: 20261223-hdmi21-frl-20e3c637abef
+To: Helge Deller <deller@gmx.de>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>
+Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+X-Mailer: b4 0.15.2
 
-From: Adriana Nicolae <adriana@arista.com>
+This series adds HDMI 2.1 Fixed Rate Link (FRL) support to the DRM HDMI
+connector framework, and enables it for the Synopsys DesignWare HDMI QP
+TX controller found on Rockchip RK3576 and RK3588 SoCs.
 
-On non-EFI systems booted with a device tree, the kernel has no way to
-find the SMBIOS tables. The SMBIOS reference specification only defines
-discovery through the EFI configuration table on non-x86 systems.
+FRL replaces TMDS for modes whose bandwidth exceeds the 600 MHz TMDS
+character rate limit, e.g. 4K@120Hz at 8/10 bpc.  The source-agnostic
+parts, i.e. the FRL mode validation, the SCDC-based link training (FLT)
+state machine and the TxFFE level handling, are implemented as generic
+helpers, so that drivers only need to provide the IP and PHY specific
+programming via a set of connector or bridge callbacks.
 
-The "smbios3-entrypoint" property of the /chosen node (dt-schema
-chosen.yaml) carries the physical address of the SMBIOS3 entry point
-structure. U-Boot sets it when it generates SMBIOS tables, so the
-tables are also available to kernels booted without EFI.
+Known limitations
+=================
 
-When not booted via EFI, read the entry point address from that
-property and parse the tables from there. EFI configuration tables
-keep taking precedence, and the legacy memory scan fallback still runs
-if the property is absent or does not point to a valid entry point.
+- Only the HDMI 2.1 FRL rates (up to 12 Gbps/lane) are supported, as the
+  SCDC encoding of the HDMI 2.2-specific ones is not handled yet.
 
-Signed-off-by: Adriana Nicolae <adriana@arista.com>
-Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.com>
+- DSC over FRL is not supported.
+
+- The FRL bandwidth required by a mode is estimated from its TMDS
+  character rate and the 16b/18b encoding only, hence the highest rate
+  allowed by both ends is used by default.
+
+- A link training failure makes the link fall back to TMDS, but it is
+  not yet reported to userspace via the link-status property.
+
+Patch series structure
+======================
+
+Patch 1 adds the HDMI 2.1+ FRL limits and helpers validating rate/lane
+combinations and computing the FRL bandwidth range required by a mode.
+
+Patch 2 extends the HDMI connector with the FRL callbacks, capability
+limits and state, which are validated by drmm_connector_hdmi_init().
+
+Patches 3-5 convert the SCDC bit-field macros to BIT()/GENMASK(), add
+the register definitions required by the link training and provide the
+SCDC-side primitives to set the FRL rate, read the per-lane LTP requests
+and compute the rate fallback.
+
+Patches 6-7 extend hdmi_clock_valid() to validate modes exceeding the
+TMDS limits against the FRL capabilities of both ends, and add the
+optional .frl_rate_valid() hook allowing drivers to apply further
+constraints and select a preferred rate.
+
+Patch 8 implements the generic FRL link training state machine, running
+from the existing SCDC work item and controlled via the new
+drm_connector_hdmi_{enable,disable}_frl() helpers.
+
+Patch 9 adds the counterpart to drm_hdmi_acr_get_n_cts() for computing
+the Audio Clock Regeneration parameters in FRL mode.
+
+Patches 10-12 add the source-side FRL bridge ops and wire them up,
+together with the rate validation, in the bridge connector.
+
+Patches 13-17 implement FRL support in the DW HDMI QP bridge and the
+Rockchip platform driver, scale the RK3588 VOP2 ACLK up for FRL modes,
+and finally advertise HDMI 2.1 when the PHY supports FRL.
+
+Patches 18-22 add the optional TxFFE level control to the connector,
+bridge connector, link training helper, DW HDMI QP bridge and Rockchip
+platform driver.
+
+Patches 23-27 add a 4K@60Hz EDID advertising 48 Gbps FRL, and KUnit
+coverage for the connector initialization, the FRL-related helpers and
+the FRL mode validation and rate negotiation in the HDMI state helper.
+
+Testing
+=======
+
+The series has been verified on Radxa ROCK 5B (RK3588) and Radxa ROCK 4D
+(RK3576), using an Acer XV275K P3 display.
+
+I've been able to exercise modes up to 3840x2160@160Hz 8 bpc and
+3840x2160@144Hz 10 bpc, including 3840x2160@120Hz 10 bpc.
+
+Screen flickering has been observed at higher rates (>= 10 Gbps/lane) on
+the Radxa ROCK 5B v1.42 board, when using the HDMI0 port (HDMI1 is not
+affected). Depending on the testing environment (e.g. HDMI cable
+quality, display hardware), the following workarounds can help:
+
+- Limiting the link rate to 10 Gbps or below
+- Forcing the minimum TxFFE level to 2 or 3
+
+For now this requires patching the code; I'll consider providing a way
+to override these FRL parameters in a follow-up.
+
+Dependencies
+============
+
+This series is based on the following patchsets:
+
+- "[PATCH 0/3] drm/display: hdmi: Fix SCDC scrambling corner cases" [1],
+  which has already landed in drm-misc-fixes
+
+- "[PATCH v5 0/5] drm: HDMI connector API cleanup and HDMI 2.0 test
+  coverage" [2], which now only contains a few remaining unit tests, as
+  all the other patches have been applied to drm-misc-next
+
+- "[PATCH v9] drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks
+  with PHY enable/disable" [3], addressing some ALSA/DRM races
+
+[1] https://lore.kernel.org/all/20261104-hdmi-scdc-scramb-fixes-v1-0-16a9bb3d64a6@collabora.com/
+[2] https://lore.kernel.org/all/20261223-drm-conn-hdmi-cleanup-v5-0-542723c217b7@collabora.com/
+[3] https://lore.kernel.org/all/20261211085751.123514-1-rmxpzlb@gmail.com/
+
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
-This is a resend of Adriana's series [1], which got reviews from Ard and
-Ilias up to v4 but was never applied. The DT property it relies on has
-since been added to dt-schema (chosen.yaml, "smbios3-entrypoint") [2],
-and U-Boot already sets it when booting without EFI. We need this on
-Kontron boards that boot Linux with booti/bootm.
+Cristian Ciocaltea (27):
+      video/hdmi: Add HDMI 2.1+ FRL constants and helpers
+      drm/connector: Add HDMI 2.1 FRL infrastructure
+      drm/display: scdc: Convert bit-field macros to use BIT() and GENMASK()
+      drm/display: scdc: Add missing HDMI 2.1 FRL register definitions
+      drm/display: scdc-helper: Add FRL link training control functions
+      drm/display: hdmi-state-helper: Support HDMI 2.1 FRL mode validation
+      drm/connector: hdmi: Add custom hook to filter FRL rates
+      drm/display: hdmi: Add FRL link training helpers
+      drm/display: hdmi: Add helper for ACR params in FRL mode
+      drm/bridge: Add bridge ops for source-side HDMI 2.1 FRL
+      drm/display: bridge-connector: Wire up HDMI 2.1 FRL bridge ops
+      drm/display: bridge-connector: Wire up FRL rate validation
+      drm/bridge: dw-hdmi-qp: Add HDMI 2.1 FRL support
+      drm/rockchip: vop2: Scale ACLK rate up for RK3588 FRL display modes
+      drm/rockchip: dw_hdmi_qp: Switch to .atomic_enable() encoder hook
+      drm/rockchip: dw_hdmi_qp: Wire up FRL operating mode
+      drm/bridge: dw-hdmi-qp: Advertise HDMI 2.1 support
+      drm/connector: Add optional HDMI 2.1 TxFFE level control
+      drm/display: bridge-connector: Wire up HDMI 2.1 TxFFE level control
+      drm/display: hdmi: Add TxFFE level control to FRL helper
+      drm/bridge: dw-hdmi-qp: Add TxFFE level control support
+      drm/rockchip: dw_hdmi_qp: Wire up TxFFE level control
+      drm/tests: edid: Add 4K@60Hz EDID with 48Gbps FRL
+      drm/tests: connector: Add HDMI 2.1 FRL init coverage
+      drm/tests: hdmi_frl: Add coverage for the HDMI 2.1 FRL helpers
+      drm/tests: hdmi_state_helper: Add HDMI 2.1 FRL mode validation coverage
+      drm/tests: hdmi_state_helper: Cover HDMI 2.1 FRL rate negotiation
 
-I dropped the Reviewed-by tags from v4, because the property parsing
-changed in this version.
-
-Changes in v6:
-  - Accept the property as one or two cells, matching its "address"
-    type in the dt-schema binding (U-Boot writes two cells).
-  - Use of_chosen instead of looking up /chosen.
-  - Fix the comment at the call site: the DT is only consulted when not
-    booted via EFI, not when the EFI lookup fails.
-  - Fix kernel-doc and checkpatch warnings.
-  - Change the subject prefix to "firmware: dmi:" and reword the commit
-    message.
-  - Drop the Reviewed-by tags (see above).
-
-Changes in v5:
-  - Removed linux,smbios3-entrypoint.yaml file and the first patch.
-  - Renamed property to "smbios3-entrypoint".
-
-Changes in v4:
-  - Renamed linux,smbios3-table.yaml file, removed mention of ARM/ARM64
-    (Patch 1/2).
-  - Drop the second definition of dmi_scan_from_dt() and fold checking
-    for CONFIG_OF (Patch 2/2).
-  - Drop unnecessary goto on the success case (Patch 2/2).
-  - Replace magic number for entrypoint size with SMBIOS3_ENTRY_POINT_SIZE
-    definition (Patch 2/2).
-
-Changes in v3:
-  - Removed linux,smbios-table property, only keep the SMBIOSv3 property
-    (Patch 1/2).
-  - Search DT for linux,smbios3-table only, removed the code searching
-    for the previous property (Patch 2/2).
-
-Changes in v2:
-  - Add missing Device Tree binding documentation (Patch 1/2).
-  - Split the original patch into a 2-part series (binding + driver).
-  - (No functional changes to the driver code in patch 2/2).
-
-[1] https://lore.kernel.org/all/20251031115917.713105-1-adriana@arista.com/
-[2] https://github.com/devicetree-org/dt-schema/pull/177
+ drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c       | 211 +++++-
+ drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.h       |   3 +
+ drivers/gpu/drm/display/drm_bridge_connector.c     | 143 +++-
+ drivers/gpu/drm/display/drm_hdmi_helper.c          | 820 ++++++++++++++++++++-
+ drivers/gpu/drm/display/drm_hdmi_state_helper.c    |  84 ++-
+ drivers/gpu/drm/display/drm_scdc_helper.c          | 142 ++++
+ drivers/gpu/drm/drm_connector.c                    |  71 +-
+ drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c     | 133 +++-
+ drivers/gpu/drm/rockchip/rockchip_drm_drv.h        |   1 +
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c       |  47 ++
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.h       |   3 +
+ drivers/gpu/drm/tests/Makefile                     |   1 +
+ drivers/gpu/drm/tests/drm_connector_test.c         | 424 ++++++++++-
+ drivers/gpu/drm/tests/drm_hdmi_frl_test.c          | 328 +++++++++
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 709 ++++++++++++++++++
+ drivers/gpu/drm/tests/drm_kunit_edid.c             | 134 ++++
+ drivers/gpu/drm/tests/drm_kunit_edid.h             |   1 +
+ drivers/video/hdmi.c                               | 140 ++++
+ include/drm/bridge/dw_hdmi_qp.h                    |  12 +-
+ include/drm/display/drm_hdmi_helper.h              |   9 +
+ include/drm/display/drm_scdc.h                     | 123 ++--
+ include/drm/display/drm_scdc_helper.h              |   7 +
+ include/drm/drm_bridge.h                           | 159 ++++
+ include/drm/drm_connector.h                        | 279 ++++++-
+ include/linux/hdmi.h                               |  54 ++
+ 25 files changed, 3902 insertions(+), 136 deletions(-)
 ---
- drivers/firmware/dmi_scan.c | 49 +++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
-
-diff --git a/drivers/firmware/dmi_scan.c b/drivers/firmware/dmi_scan.c
-index a3f7dabd49554..7341f56a1b55e 100644
---- a/drivers/firmware/dmi_scan.c
-+++ b/drivers/firmware/dmi_scan.c
-@@ -11,6 +11,7 @@
- #include <linux/efi.h>
- #include <linux/memblock.h>
- #include <linux/random.h>
-+#include <linux/of.h>
- #include <asm/dmi.h>
- #include <linux/unaligned.h>
- 
-@@ -18,6 +19,8 @@
- #define SMBIOS_ENTRY_POINT_SCAN_START 0xF0000
- #endif
- 
-+#define SMBIOS3_ENTRY_POINT_SIZE 32
-+
- struct kobject *dmi_kobj;
- EXPORT_SYMBOL_GPL(dmi_kobj);
- 
-@@ -674,6 +677,45 @@ static int __init dmi_smbios3_present(const u8 *buf)
- 	return 1;
- }
- 
-+/**
-+ * dmi_scan_from_dt - Find the SMBIOS3 entry point via the device tree
-+ *
-+ * Non-EFI bootloaders can pass the physical address of the SMBIOS3 entry
-+ * point structure in the "smbios3-entrypoint" property of the /chosen node.
-+ * The property is encoded as one or two cells.
-+ *
-+ * Return: true if a valid SMBIOS3 entry point was found, false otherwise.
-+ */
-+static bool __init dmi_scan_from_dt(void)
-+{
-+	char buf[SMBIOS3_ENTRY_POINT_SIZE];
-+	const void *prop;
-+	void __iomem *p;
-+	u64 addr;
-+	int len;
-+
-+	if (!IS_ENABLED(CONFIG_OF) || !of_chosen)
-+		return false;
-+
-+	prop = of_get_property(of_chosen, "smbios3-entrypoint", &len);
-+	if (!prop || (len != sizeof(u32) && len != sizeof(u64)))
-+		return false;
-+
-+	if (len == sizeof(u64))
-+		addr = get_unaligned_be64(prop);
-+	else
-+		addr = get_unaligned_be32(prop);
-+
-+	p = dmi_early_remap(addr, SMBIOS3_ENTRY_POINT_SIZE);
-+	if (!p)
-+		return false;
-+
-+	memcpy_fromio(buf, p, sizeof(buf));
-+	dmi_early_unmap(p, SMBIOS3_ENTRY_POINT_SIZE);
-+
-+	return !dmi_smbios3_present(buf);
-+}
-+
- static void __init dmi_scan_machine(void)
- {
- 	char __iomem *p, *q;
-@@ -722,6 +764,13 @@ static void __init dmi_scan_machine(void)
- 			dmi_available = 1;
- 			return;
- 		}
-+	} else if (dmi_scan_from_dt()) {
-+		/*
-+		 * Not booted via EFI: the bootloader may have passed the
-+		 * SMBIOS3 entry point in the device tree.
-+		 */
-+		dmi_available = 1;
-+		return;
- 	} else if (IS_ENABLED(CONFIG_DMI_SCAN_MACHINE_NON_EFI_FALLBACK)) {
- 		p = dmi_early_remap(SMBIOS_ENTRY_POINT_SCAN_START, 0x10000);
- 		if (p == NULL)
-
----
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
-change-id: 20261223-dmi-smbios-from-dt-652a31f5459b
-
-Best regards,
---  
-Frieder Schrempf <frieder.schrempf@kontron.com>
+base-commit: a1759ac578acbc52d6ad1513bb5caee47387b114
+change-id: 20261223-hdmi21-frl-20e3c637abef
+prerequisite-change-id: 20261104-hdmi-scdc-scramb-fixes-750545a23603:v1
+prerequisite-patch-id: acfccd9b8cd0a20c56afa2a8f6fa48a82078ea87
+prerequisite-patch-id: fee8a647b129c5f7e8e5d193c24904853c7caad3
+prerequisite-patch-id: 0b96a56fb3874c7912914d8fb5f31a12819dfa02
+prerequisite-change-id: 20261114-drm-conn-hdmi-cleanup-d9d94c81dceb:v5
+prerequisite-patch-id: c075029922ca6c0214628f24c95b3a955ddeeb1f
+prerequisite-patch-id: 00c3cb8daa9848bd75c399b67ff2521fd370a837
+prerequisite-patch-id: 45650b3e9143814938bd78c8b25b5868d731b090
+prerequisite-patch-id: 25c8fe632dc7af34f04ecc1f0f28225352468913
+prerequisite-patch-id: a33b3d3b8c7608dcf5c122d241f1e06948abf01b
+prerequisite-message-id: 20261211085751.123514-1-rmxpzlb@gmail.com
+prerequisite-patch-id: 256a6aa0f115aecf5d79f9fcfa54d3c72d58dc71
 
