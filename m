@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798037071;
-	b=lRjyp7aMiqyfU1CloyV8odQLft6w9ZJAMNwM/RvKdiEy0bbN9Ql6Ptfmq4Jc7j69dnD8
-	 jo/33v3kwH2uuYJQoJK2Yb5Occvqs9HRiSwUsxQzk8wxcIwCNX1tr9XCx0k2jvPdJwAHB
-	 FWH8/xwdPIHQ60L2JPNa6ZC4CvMsdpmbclCPcLE0xKuT/igKa+PQE6pzuiL91l0hx5IG5
-	 tuAb0neJCuYs40R5ohr9y1XA3p/wwqDUhyHN6BHJVCXClG6u9t/Hf7j+PzJAlCVXaSIBh
-	 PThXxRyTEBOyPVeBh+9YZcxbzc3ECSNJgViEV9u0J+oZg/5WrQPSbSiGBiO1gCaq6AA==
+	t=1798037069;
+	b=1XQ6OqP0WYD+pgiJ6Fa9dBVjItlJggd3CVmqAizWLiUvsqXYaytN4KO3eL9iTXLj9LAT
+	 WG1gUNvJn7dUcHTHsaw2A0xkdQa1dzQgsQpv8aXm2RnV7j9ODs8I9LG2Dg3zztEP6JTJL
+	 kZi0IrfanutNWeguOJO85Lrzi2TKrK3/H09Db5zWi73RWBuBg25URARJcALElHiu6cRi9
+	 T0n3O5d+8OrMkA9NNu6z6iaMQ0YrMTNIrto5pEnUWgffLnu4tPtVFtsbFPNHi3Ff6PFRj
+	 II70MLWqs5LuyQEoXKC/y++XPcAJujL32hb27gMkCUMv/SYy7ZvrAy/WvMIwjsDGsPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798037071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798037069;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Oc6R9ehhCcqaXf/jvEwXsK4a+ROk5u/YehX1JUpkam0=;
-	b=jBW72jVaSKET9p/GtRFtopkh9qC3qT+N49mnouwMv+b526hxdXq15BBkU5+fobxJbWqX
-	 OxjgzwGmfRjipj6/FWnKyRZRmklSnXKhFwkYjEK+G9jfNZVcxf+iHZTkTSxEA0pBdG6sQ
-	 aC3CsWMD058yCoXa9drnMFxEQCORDENeP+nadBnIdm98aeXm29gxISHetWBUBQI5aCX/f
-	 nGq8BAmlnjpJE/D3mbiROOZ29n4TpsHZWtsv+FbNYGiYnZwX43DW3DSP9fLEwofmrRt24
-	 /NpcM57ACh5vBuAud3N9YW+YV4BtmMOI27aaFJn/aAAVtnzsxLts11ORvfiT7aQzRsg==
+	bh=o9StFDDRKGumLRuWkVDMOFGa8AMPXcRgrfnAipPJ1Us=;
+	b=zXgLblU0PSmkVPh5od4mxbtvbw2PQpgWNK/mfaUw6fslXBIRl7c5jrN+IMWQTzkvXqWx
+	 Q5HpFwDZJ/Ic9LKsvBn9z5CIQekAn3/lqcQirJ6+SoVgGrePKvLwFt1QxOy89DXObN4xE
+	 M+esP9Xo+pX1Q+ylyemwm2BqgI/Qor05wnU0eVEg1g3HvzPbHFaBhqwqsmcDF8Psmr1gR
+	 TczqPg5E2qn4QcygScN/xx7JISOsAKGc69hwBjbV8gZwuLjO0JHYfGFFf9sXRgQtAu3uE
+	 NTFgVtYey0PbeXQUpe4OXzuvrPeF4se/MMBaWNc/jiWYFsTG7YGRAHLlqFoHnnb2xuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8r4iUEA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTg+mFyy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88CE8606A6B4;
-	Wed, 23 Dec 2026 14:44:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98036606A683;
+	Wed, 23 Dec 2026 14:44:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8r4iUEA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE2C61F000D9;
-	Wed, 23 Dec 2026 14:44:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTg+mFyy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05B941F000DE;
+	Wed, 23 Dec 2026 14:44:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798037071;
-	bh=Oc6R9ehhCcqaXf/jvEwXsK4a+ROk5u/YehX1JUpkam0=;
+	s=k20260515; t=1798037069;
+	bh=o9StFDDRKGumLRuWkVDMOFGa8AMPXcRgrfnAipPJ1Us=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=b8r4iUEAzMzACvf3UbwECvlDlSQ4uoWoaptMCoPnoTNdB+EpZiWgyJlCsl1aEFgjK
-	 UNX3bwBkKRU4LARqtqZnkwBLiZNwNCOUvpgPUbpQbS/f8PbUsYO0C4ciKcubhAgtkQ
-	 FURLvDhGNcEqsDhRqWErOB7isbNbROnCpx5UgdpY4qd5W3AXF+4bBLKEmTsVSjO3cz
-	 gonpsOdkNuPglQBNm1OwY0wk/RDEo0FodilAh24Qqot+e9Gf/q65IG1z0tRWgsYw6+
-	 oQTDpDxpX/VeGOtPc8eBEsZ8SDS8vo1HrUarQ4YgFov+TPR5U0O8iElVvXImiFxt7I
-	 1wfrQ2TAHcpQw==
-Message-ID: <sashiko-outbox-286309@kernel.org>
+	b=gTg+mFyyY7WZoovzqSN2ADMBgM1FeLxmpgxkzW6U7RI4q/0x7fQtjNP/mv0M6fGJ+
+	 fN3185P6QYaRHaxRPLkmwAzG4NujrCBwO7BZCmem7f+jKFV9KLK5cTo9VDMfaEwb+H
+	 qjVPiT0fsvCB1sAOgDlapjrCtJ8zuIyUaWcQova/yjH/nNmTp/We6T40p8yi5OzeNt
+	 40yAx1drG7LeJZrNcKzp2/dcCGfgIVbAcZEdX37DyvFRLC08ED/X3xcSNM+X+7ZMGC
+	 ptKn+smTIxeYTFrSYAbR7opOPg3OHMXR8aW6CyveFIV9ZMY6hzLvL8ASVhJTxg7fTk
+	 NrurAwUOUxgyw==
+Message-ID: <sashiko-outbox-286306@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 14/16] dt-bindings: net: qcom,ipa: add support for
- MSM8953, MSM8996 and SDM630
+Subject: Re: [PATCH v4 11/16] net: ipa: add support for IPA v2.x in the
+ driver's QMI interface
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, devicetree@vger.kernel.org, linux-rt-devel@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261222-qcom-ipa2-support-v4-14-ac7b6601260d@mainlining.org>
+In-Reply-To: <20261222-qcom-ipa2-support-v4-11-ac7b6601260d@mainlining.org>
 References: <20261222-qcom-ipa2-support-v4-0-ac7b6601260d@mainlining.org>
- <20261222-qcom-ipa2-support-v4-14-ac7b6601260d@mainlining.org>
+ <20261222-qcom-ipa2-support-v4-11-ac7b6601260d@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -61,80 +61,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 14:44:30 +0000
+Date: Wed, 23 Dec 2026 14:44:27 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dt-bindings: net: qcom,ipa-v2.yaml omits mandatory *-names from
-  required
-- [Low] dt-bindings: net: qcom,ipa-v2.yaml dmas lacks fixed 4-entry
-  items list
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net: ipa: lockless QMI handshake flags lack mutual exclusion
 --
 
-commit 8291ac618b53ab696f5ff229c7b14b26e2059f6d
+commit 55181e900d6ad438194a234b31351381421d971c
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-dt-bindings: net: qcom,ipa: add support for MSM8953, MSM8996 and SDM630
+net: ipa: add support for IPA v2.x in the driver's QMI interface
 
-This patch adds a Device Tree binding schema for Qualcomm IPA v2.x on
-MSM8953, MSM8996 and SDM630, which use BAM DMA channels instead of GSI.
+This commit adds ipa_qmi_signal_uc_loaded() for IPA v2.x, reports the
+IPA_MEM_ZIP region in init_modem_driver_req(), and adds smp_store_mb() and
+smp_load_acquire() around the QMI handshake flags.
 
-> diff --git a/Documentation/devicetree/bindings/net/qcom,ipa-v2.yaml b/Doc=
-umentation/devicetree/bindings/net/qcom,ipa-v2.yaml
-> new file mode 100644
-> index 0000000000000..4d1d65ec3f8aa
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/qcom,ipa-v2.yaml
+> diff --git a/drivers/net/ipa/ipa_qmi.c b/drivers/net/ipa/ipa_qmi.c
+> index 3831209709934..6d0aeaae4a718 100644
+> --- a/drivers/net/ipa/ipa_qmi.c
+> +++ b/drivers/net/ipa/ipa_qmi.c
+> @@ -140,7 +140,7 @@ static void ipa_server_init_complete(struct ipa_qmi *=
+ipa_qmi)
+>  /* If requested (and not already sent) send the INIT_COMPLETE indication=
+ */
+>  static void ipa_qmi_indication(struct ipa_qmi *ipa_qmi)
+>  {
+> -	if (!ipa_qmi->indication_requested)
+> +	if (!smp_load_acquire(&ipa_qmi->indication_requested))
+>  		return;
+> =20
+>  	if (ipa_qmi->indication_sent)
+> @@ -164,7 +164,8 @@ static void ipa_qmi_ready(struct ipa_qmi *ipa_qmi)
+>  	int ret;
+> =20
+>  	/* We aren't ready until the modem and microcontroller are */
+> -	if (!ipa_qmi->modem_ready || !ipa_qmi->uc_ready)
+> +	if (!smp_load_acquire(&ipa_qmi->modem_ready) ||
+> +	    !smp_load_acquire(&ipa_qmi->uc_ready))
+>  		return;
+> =20
+>  	/* Send the indication message if it was requested */
 
-[ ... ]
+[Severity: Medium]
+Do smp_store_mb() and smp_load_acquire() provide enough synchronization for
+the QMI handshake flags now that ipa_qmi_signal_uc_loaded() adds another
+concurrent caller of ipa_qmi_ready()?
 
-> +  dmas:
-> +    description: |
-> +      BAM DMA channels used by the IPA.  The channel numbers correspond =
-to
-> +      the IPA channel IDs.
-> +    maxItems: 4
-> +
-> +  dma-names:
-> +    items:
-> +      - const: ap_lan_rx
-> +      - const: cmd_tx
-> +      - const: ap_modem_tx
-> +      - const: ap_modem_rx
+Memory barriers order flag visibility, but they do not serialize
+ipa_qmi_ready(), ipa_qmi_indication(), or ipa_server_init_complete().
 
-[Severity: Low]
-Should dmas use a fixed 4-entry items list with per-entry descriptions
-instead of maxItems: 4?
+Two concurrent callers passing the modem_ready and uc_ready checks can both
+see indication_sent as false while qmi_send_indication() sleeps and send
+duplicate IPA_QMI_INIT_COMPLETE indications.
 
-With only maxItems: 4, a node with fewer than four dmas entries passes
-schema validation even though dma-names requires all four entries and
-bam_channel_init_one() requests all four channels via dma_request_chan().
-Using an items list documents each channel and enforces an exact count of
-four matching dma-names.
+ipa_server_bye() also resets modem_ready, indication_requested, and
+indication_sent under modem_sq_lock, which neither ipa_qmi_ready() nor the
+flag setters hold:
 
-[ ... ]
+kworker (system_wq)               server_handle.wq
+ipa_client_init_driver_work()
+  smp_store_mb(modem_ready, true)
+  ipa_qmi_ready()
+    ipa_qmi_indication()
+      ipa_server_init_complete()
+        ipa_qmi_modem_sq_get()
+        qmi_send_indication()
+                                  ipa_server_bye()
+                                    mutex_lock(&modem_sq_lock)
+                                    modem_ready =3D false
+                                    indication_requested =3D false
+                                    indication_sent =3D false
+                                    mutex_unlock(&modem_sq_lock)
+        indication_sent =3D true      <-- overwrites BYE reset
 
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - interrupts
-> +  - interconnects
-> +  - dmas
-> +  - dma-names
+That leaves indication_sent stuck true into the next SSR boot, so the next
+handshake skips IPA_QMI_INIT_COMPLETE and stalls.  A similar race can leave
+modem_ready stuck true across a modem crash, and the plain accesses to
+indication_sent, initial_boot, and the BYE resets are data races.
 
-[Severity: Low]
-Does required also need reg-names, clock-names, interrupt-names, and
-interconnect-names?
-
-The driver looks up all four strictly by name during probe via
-platform_get_resource_byname() in ipa_reg_init() and ipa_mem_init(),
-clk_get() in ipa_power_init(), platform_get_irq_byname() in
-ipa_interrupt_init(), and of_icc_bulk_get() in ipa_interconnect_init().
-
-Without them in required, DTS nodes omitting any of these *-names
-properties pass dtbs_check even though ipa_probe() fails unconditionally.
+All callers run in sleepable context (server_handle.wq, system_wq, and the
+threaded UC IRQ handler) and ipa_modem_start() does not invoke QMI.  Would
+a mutex covering the handshake flags, ipa_server_bye() resets, and
+indication transition (released before ipa_modem_start()) fix these races?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-qcom-ipa2-=
-support-v4-0-ac7b6601260d@mainlining.org?part=3D14
+support-v4-0-ac7b6601260d@mainlining.org?part=3D11
