@@ -1,82 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798033774;
-	b=2LLa1vEZYOXj+ASyJWLPFOUoBoDGVUso9WvRBidKhEQ9ALODXuJmB6jSyFHD7ki0l5qY
-	 f6pz4/SoTIYMC2nNOEpcgW+zu3ZtxrmjenJkxeAoTNula+PSwpB5rFlcR+oDMb+WfCJjZ
-	 tD/ht6JM0fD/04/zfMHYy2qGvIbg11NhkiDSw/61XaZ3ltEpyxoGvdFvlnYtm0EwUW4to
-	 3wIe5Z4DFD+QvlLd3WPoxbyeezADk4hI+53BNNGvT3UIEg6D3cXJK4yCtkOhNKU0hTBhz
-	 DAo+yI9v7L1xZg8DJn5nD7S6Sn680EEOs1hB6xNqnplYYQHL2GdfrdjUdaFqSL7i3FA==
+	t=1798033998;
+	b=APVeUjqh6XaaRCf3KLf+C4clbrMBqAEMMrfkyRWR5qz69j5o0FgPOqHCK22SFXsOty7U
+	 iO699TLnnLEp5EtVi5wz5cPHz1hVXDK76LTSgWTERIAvmL6ImR2dBam8KkcWWsTlqLoo9
+	 QQrHhN2deHBRdOHAca8pM2FUfE9FcYUz/VbiCVPownsIDzk0WNZrhguBYFSrPpRkIrAyn
+	 sgN78/45lfpGH+QKzGcMg8XTWEq4G2gHNkqVXolgCh77x5dFN5N84zcvwF6hbgntVbElb
+	 mv7eJIvViqCyvzELAvz2WXXlw4z54b3D2uQjXro2fLhQUy8fE/t3omba73uSjWdynmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798033774;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ikDzW8vQ3IVl/cJBwNLNjqgmvtEYC3zgSHsQc9HJd50=;
-	b=nFqPNK4+SRn7a7KNw/wrTQDwMi1x5mdF7VEmZc2Usgfz3Rq940YcqaGibbW/06sJmFCp
-	 5x7EXvxihwEQO16aJ0/fsNlSLNz4Fp/7PTzRak0/HWc+zol225fUYgKi7ZTj0qlxP4WEk
-	 RLWsfQRAexxPyzvCg0piB8hjyYH2t67lnB1ckruVZv79zT1ACPz45JXLeuPlfZIFbzu9d
-	 JMHnnwsqI6GVPppWbfHXGwmStemq9d2XaCovNdYOAHvycTea0TZMJCKTlEBBlvQG9IzVV
-	 T4lML84Iq3B/23jjbwZua+vkP+2zkc5DcqCkJpCGrjygwq5gjLkN7bmf4KrXgKmpPkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798033998;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer;
+	bh=WoxHdhDkVzXBWNEFg/iF7AlncMIwoPt1QO5HaXShZrs=;
+	b=BDSyzzpaPyhzDum7T7x8+gipF5/k4E8koFkpLdUFHxDtzinNHv4SIawz7IDlhjUndKzA
+	 Buc7MHIwbgZtBlTMhqYHIa12poGPjOMlKgtTHPmQDnwgL3fgui8K3drQ43CJuP7F1s7Dk
+	 TC0FXyPiJ1ydC7E18tg6T11AUx4JQHHSYrTzaCX918OAkZfWu5R8EGCP/jU3kos611RKm
+	 h87xZuZQ/yN1O1rDR0/VknYHogPeYgUPBQBopYAARM9hU1gZ0TgDf5u8R4C/xkD8XpUlX
+	 i5M/G6ASRpVBQQhzrNKXKCrYLd7/ZLEZnLOWSnztgyklWwT2oPzUvFdaHshx2/oqirg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=DmWiAIIA;
-	arc=none smtp.remote-ip=203.205.221.153
-Received: from out203-205-221-153.mail.qq.com (out203-205-221-153.mail.qq.com [203.205.221.153])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMXkGoXG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B27A9606A31A;
-	Wed, 23 Dec 2026 13:49:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B27A9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89C5D606A31A;
+	Wed, 23 Dec 2026 13:53:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=DmWiAIIA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798033769; bh=ikDzW8vQ3IVl/cJBwNLNjqgmvtEYC3zgSHsQc9HJd50=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DmWiAIIAiyPc7XK3pNbdLFDh5ir5Hm6SctITrsurMhw/YyjdOzXgcsShNWNsfdRn4
-	 QtdJrSAhauFk/ZkSUwobcD+vheV+vsQOQsfvgEBtM9/EYNMPa8FXoRtHgHpZegnPhg
-	 EqcKx5NTnsCAdjEAfwuYz6nG+Ful89DTBOf+PRfs=
-Received: from localhost.localdomain ([14.22.11.180])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id C5A98EB2; Wed, 23 Dec 2026 21:49:26 +0800
-X-QQ-mid: xmsmtpt1798033766th1js5won
-Message-ID: <tencent_26F32D8709731D16DB61D2E765339BA2AF08@qq.com>
-X-QQ-XMAILINFO: MVuDTlnnQDnqJq0jvX7dQni0JxoKQE1d047/1UF9URejLX9iX0IhiLuv6D1A+J
-	 d5ibA+mxkKIJlnZDq7oXF13u0WoTg6xppuCQWgJ/Jk7ZjzCXLVPTdDB/XqKromVitwmnT2ymfb47
-	 5zD5El5f8cQRPddh2kEAAm9ilHVy7M4/qB/GXk+NAtKEWiEKn1FyttaL/l3FCgr0Z054u9Sia32R
-	 l6cZsfhpcrH6/zNC1JDp75J0QtoNsSZpYbbp37MA+5Inhh+VptcP7XKmakodvHCnQGZFba7pLpXX
-	 oCzK5OQ/oDPj6Yn5EV3bVW+GcNR4wDSlPL10OWl+I6eT1kcKS/ZhV4jKMzNdt22LF5klOOqc6J2w
-	 993R3kB1Jo+vmL2iX14er0fqmKO+2kpgZos/YNo+Bu+BHeiez3Ee9Zy+Lu3HrI1QcIhn7vn21fBq
-	 rQMYDDAZtvsVMn1oi7PDEkmgedOihhmmhUjTqUO/YVwPZWfSVAbNgJlAF0XuN+Dv3wuKPTu+2/tb
-	 qIsuT9uJWQfeQGPdJHkhKeOgyoahBvz3M4aV3rHCIRU1KSPPUcoOSTl9t8SCrjRbidZ4Ki8kBKUg
-	 yIRIwLlh/eSC5BU4jRk0QW4gD3iqJAsjWsxgxx4ypyxn7AJ46ac+0/JJt2+7Jmn26LZjy/9grprs
-	 el4JEK+wK4Olt2ornvfl5te6KXPURxzy9U/NwcaIomWmTBNRNg1I9MUjtALjB8i0XuNbjKu1g21G
-	 ZIWVxMhrLaLvZv7u7sN8Pr98/oYw8eNDZrQfXH3q74xlTANt+WelaYb2hFOoQ23Z0OeVMBLA/ofA
-	 wza+zcsBb78poRuxi+4EKLwd1jK7fLgBSBErgYKQ0BQJYyWRx1eZIbzz3ZNebW5DajRMkHtG20yZ
-	 uQdeGkCDptW/xqbDdPoSme7KVZQTHggnJFF3LkmHUpNyTstgxxGUzgwSo2H86VgMMX78URfCEIyS
-	 eo442V5ZwNrR6Pcq0zda4b9YtlfE2M23Clpo835TQn3M1hIQ1SPMYTYos4yPugb5ephx5mUChtRc
-	 7aE21h0Ff7/8qgEe5fLf8tHwWm94UCGVVu+oLKgg==
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: MingTao Huang <1037827920@qq.com>
-To: Brian Foster <bfoster@redhat.com>
-Cc: Dave Chinner <dgc@kernel.org>,
-	Carlos Maiolino <cem@kernel.org>,
-	"Darrick J . Wong" <djwong@kernel.org>,
-	Chandan Babu R <chandanbabu@kernel.org>,
-	MingTao Huang <mintaohuang@tencent.com>,
-	linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	MingTao Huang <1037827920@qq.com>
-Subject: Re: [PATCH] xfs: fix skipped flushing items not counted in xfsaild_push()
-Date: Wed, 23 Dec 2026 21:49:17 +0800
-X-OQ-MSGID: <20261223134917.1789477-1-1037827920@qq.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <ayRA_5e25ACaQtp9@bfoster>
-References: <ayRA_5e25ACaQtp9@bfoster>
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMXkGoXG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E72981F000D9;
+	Wed, 23 Dec 2026 13:53:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798033998;
+	bh=WoxHdhDkVzXBWNEFg/iF7AlncMIwoPt1QO5HaXShZrs=;
+	h=From:Subject:Date:To:Cc;
+	b=nMXkGoXGNM7exhohw3vu6lC5NIxPpiMj75WCpDfocWks7DDzrVrX8iKCsp1aKrn1A
+	 y8Is99GOav4QTQLKRLjsUyYeXKFJ2NPA8lWumFHzAS1LVjLBYnnDlvKtPeRUAIuVQX
+	 rKa+1HpiypSGpvR5/XCe0kZDFQVV2ZsjnMZH6NDb/xBvSslxtLsPb9r5A+8yz6Xm/n
+	 xFX/AqnFzQUE41IoBplTw1T4YsCO1tF/f7pIsALW6gy4ExSwIL3Bxzg/fMN05EmYnC
+	 R/KKysWtfnFf4jhRwpXSuUBHqP5c+pRyXczg8KXz5QWkNLXOBPFg+RKS1xb9IlgEg8
+	 5kETjEVELO2bw==
+From: "Mario Limonciello (AMD)" <superm1@kernel.org>
+Subject: [PATCH 0/2] PCI: Disable PME IRQ in D3 on AMD USB4 tunneled Root
+ Ports
+Date: Wed, 23 Dec 2026 07:53:02 -0600
+Message-Id: <20261223-amd-usb4-rp-no-msi-v1-0-edf94f443358@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,34 +54,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqEMAxA4atI1gba+AN6FXFhNWoEqzTjIIh3n
+ zouv8V7FygHYYU6uSDwV1Q2H2HTBPq58xOjDNFAhkpLRNitAx7qcgw7+g1XFayszZ3hImNTQQz
+ 3wKOc/2nTvtbDLdx/nhPc9w8a23+CdgAAAA==
+X-Change-ID: 20261222-amd-usb4-rp-no-msi-9114b0e53e09
+To: Bjorn Helgaas <bhelgaas@google.com>, westeri@kernel.org
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org, 
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Freeman Z <SHD-ISAC@outlook.com>, Aico <igotmysoul@gmail.com>, 
+ Marco Sousa <marcomsousa@gmail.com>, Joe Curzone <jcurzone@gmail.com>, 
+ "Mario Limonciello (AMD)" <superm1@kernel.org>
+X-Mailer: b4 0.16.0
 
-On Thu, Dec 17, 2026 at 03:07:27PM -0500, Brian Foster wrote:
-> What's interesting is that I threw the patch I had posted on top of the
-> kernel I was testing to see if it made any difference, and then I was
-> able to reproduce the lockup warning. I saw runtimes between 17s-27s
-> depending on preempt=voluntary vs. preempt=none, but both actually
-> reproduce the warning.
+On some AMD platforms, a runtime-suspended Root Port used for USB4 PCIe
+tunneling cannot deliver its own PME as an MSI: the platform returns
+Unsupported Request for the MSI write while the Root Port is in D3hot.  The
+UR triggers DPC, which disables the tunneled link, so a device hot-plugged
+in this state never enumerates.
 
-Hi Brian,
+The firmware also signals the same wake as an ACPI GPE that does
+Notify(Device Wake) on the Root Port, and that path works.  These Root
+Ports have no INTx pin, so MSI can't be turned off without breaking
+pciehp, and disabling native PCIe PME permanently would drop in-band
+PM_PME from downstream tunneled devices while the Root Port stays in D0.
 
-Thanks for trying the reproducer. We backported f3f7ae68a4ea ("xfs: skip
-flushing log items during push") to avoid calling iop_push() for items
-that are already flushing. Your reference patch preserves that shortcut
-by returning XFS_ITEM_FLUSHING from xfsaild_push_item() and restores
-accounting for those items. The patch also removes the count > 1000
-cutoff at an LSN boundary, which can let a single push scan more of the
-AIL before submitting buffers. Both changes could contribute to the
-longer runs under lockbus. 
+Instead, keep native PCIe PME enabled in D0 and disable PME Interrupt
+Enable (and clear PCI_EXP_RTSTA_PME) while the Root Port is suspended in
+D3, re-enabling it on resume.  Also clear pme_poll on these Root Ports to
+avoid 1s polling in D3hot before the first ACPI wake.
 
-Our stacks differ from run to run (part_in_flight, list_sort,
-xfs_iflush_fork, crc_pcl, ...) because the split lock slows down the
-whole xfsaild_push(). The watchdog just samples wherever it happens to
-be, more likely in a hot function.
+Patch 1 adds a per-device no_d3_pme_irq flag and runtime PM callbacks to
+pcie_pme so a quirk can disable PME interrupts while suspended while
+keeping native PME active in D0.  Patch 2 sets no_d3_pme_irq and clears
+pme_poll for AMD Root Ports with a "usb4-host-interface" property.
 
-Could you confirm whether the xfsaild and lockbus vCPU threads ran on
-sibling logical CPUs of the same physical core during the long runs?
+Changes in v2:
+- Drop the patch moving PCI_CLASS_SERIAL_USB_USB4 to pci_ids.h; trust the
+  "usb4-host-interface" ACPI property on AMD Root Ports directly.
+- Keep PCIE_PORT_SERVICE_PME enabled in D0 so in-band PM_PME from
+  downstream tunneled devices still works; disable PMEIE only while
+  suspended (runtime suspend and system suspend) instead of permanently.
+- Clear PCI_EXP_RTSTA_PME on suspend and resume (including runtime PM) so
+  ACPI runtime wakeup is not blocked by stale Root PME Status.
+- Clear pme_poll on matched AMD USB4 tunneled Root Ports to avoid 1s
+  polling in D3hot before the first ACPI wake.
 
-Thanks,
-MingTao
+---
+Mario Limonciello (AMD) (2):
+      PCI/PME: Allow quirks to disable PME interrupts while suspended
+      x86/PCI: Disable PME IRQ in D3 on AMD USB4 tunneled Root Ports
+
+ arch/x86/pci/fixup.c   | 27 +++++++++++++++++++++++++++
+ drivers/pci/pcie/pme.c | 49 ++++++++++++++++++++++++++++++++++++++++++++++---
+ include/linux/pci.h    |  1 +
+ 3 files changed, 74 insertions(+), 3 deletions(-)
+---
+base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+change-id: 20261222-amd-usb4-rp-no-msi-9114b0e53e09
+
+Best regards,
+--  
+Mario Limonciello <superm1@kernel.org>
 
