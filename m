@@ -1,65 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.229
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797986657;
-	b=Bwd47m+N1nmzV9nKYBgppHKW2RIryZAkPM5D5rgBpYiXLXQkAu1RRuUGQ+uan9/bAotv
-	 7beiX8DICUk+JfkjwoLb1PMv98z3EGQ3G+A4d1kfZ4zzT3u8CKKKKUV/Sf1kRB/9WMTQ9
-	 nGfsvQqLMa5fV81V7DN100x6A3RriF1E0Ji/jYWTgQ6wNc7NxDcdiVLnnyG/qesF4geR8
-	 g6lsLpPwWNv7N4GeKpdJ1HV5FDUUiIo5rDvQec0q/Qh6f6xZb4ceEX3ZgfjUvZzFA4s9d
-	 fCVPqOtiObcdVLolkH0OGOmYqi4bb/JPhxqjdS5zqIzfr/Uodzc/G8HQ5eqUU8B5Ohg==
+	t=1797986794;
+	b=rGQas914sCqXchBcGJSr5EASqPAoSHuz5hhI3ZfjQ21HAEUrd8FbpfjkzWKfpn1ZUNGR
+	 9UR2jhqnRKvwwi4byoBIeAcyZ/3inlHIssyYcBnMepYIts9XLNtw56HIzNSffT4GeGVWf
+	 NHz68BLIGNiKOutkg1nctrCVaXUTlMm7YnUg6Bkz9A/4zIsBquIr3151gHButcoCTAqc5
+	 LvH0tkBc0YjKo/HQNPZuHUS3CSkcaINgi6ZEoCN54uLjdkmTkkQ6HZzH15WZ7luMYLWM/
+	 5QuDHzaBkIgBTHy1DvZfEVHk8FQKwGnTVjEhHWLISqwLPvTPdgRH7ZsrSIv5yQNvXVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797986657;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Wu7CSVmx6nek3u2W4/1Uqf8yHM2lBJhxxbg2VoyUdzM=;
-	b=hQsABEyJpqpaA7T4rDvBWLlmZ8Go1zveXXv2A9xTvDk12pUgBWCS3ODs4D45H7E/+eqd
-	 Wxn90irvb5I49BE4zQoY7ETdamwfdxZ79+NK4G3vJ3dOGQxSqCcbp1tUdKJyWzJLForKZ
-	 7ngcKwo6vtD7apY4kh17Ra2v2Yz4z/CsTrz3WxUGvr0HmKgTOPi2MLZYXiLlfAr4lTDbk
-	 58gcwk/WRxdBPWUnrmM2yXuYQH+3fSd4fNynaSjRpq+iIzJRU7h+lqFjLEjF8vXoDgjmk
-	 +3hDzbc/KtmuXAoXOPOTtxRY4+FaooJWYs23Fk0Forh6qZAWlgbp379kXzwK24HYHyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797986794;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dT7wrHKBFsq+T7W+OEWul/MMZS89Zyx1LpmMnEV9rTk=;
+	b=QBgXKv1Vb7U/jyJtew3jmaa/cLok3DUu8qwMM5poSZY+sFsgmzDRgEMzap+9q9Rxi9pE
+	 lYFcsZgF+riOVZJouVlYXJN1LKzg7Hm/RNK7aEP5RCYq3Wnl4pWds+4gUSYp91ox2FQAh
+	 aA05P/XvlDNArnpoiI7xdBAdxmXRK3Qkbr/vw7secq32M0V0wFj47pd0KbiVpiWcWKrGw
+	 SyIjBb9yC0GLBthNFXUEHuQSvJ7uS5SJHo7AOJcxzT094Y6dV9jFC5JymhHpCwGdGkNpl
+	 84pG6sdte2xMwYHiIRWfrHqTyhJ8F3GaFJbAWz5+WIHzAdWfCn7K0Ce22pNHQr7ezDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=CrTi50EH;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T9BNuU7T;
+	arc=none smtp.remote-ip=91.218.175.229
+Received: from mta0.migadu.com (out-229.mta0.migadu.com [91.218.175.229])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 261AA606A31A;
-	Wed, 23 Dec 2026 00:44:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 261AA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C1E6606A337
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:46:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C1E6606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=CrTi50EH
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=Wu7CSVmx6nek3u2W4/1Uqf8yHM2lBJhxxbg2VoyUdzM=; 
-	b=CrTi50EHxLTuKhAepDACVCHwWqYSay2MbMFxMCykxE9VRkbEpolTzDeXFD9AaFTGDIl0bROtNqB
-	soRJ8bFJFbDM3FYp2I2TmR+KuGVu4Hy/ZxLEPk+b/joNzW79tMJ33n2DftH08XRNdjAwX7mIOs9pN
-	RJJRaqp11hMJUd7TmV3Kmg0hvBbM+sARUNRzVHJRHTS1alFep2NstYNFVXGWl531n1UGfDN7BWFwy
-	OxrBzsugGxSL85uWjbuzSqDVZAwAf9qOIfdrrIx6BXWe3clUF64ADv+ibKtvLjyBJX8lf6Cx3xA4a
-	QXf6FZNIweqRMrHwOVw2oU8oAS3TF6a7TrxQ==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xgASa-0000000CJCE-0eog;
-	Wed, 23 Dec 2026 08:44:05 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Wed, 23 Dec 2026 08:44:04 +0800
-Date: Wed, 23 Dec 2026 08:44:04 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Jingbo Fan <fanjingbo1@gmail.com>
-Cc: Thomas Graf <tgraf@suug.ch>, Andrew Morton <akpm@linux-foundation.org>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	linux-crypto@vger.kernel.org, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rhashtable: Serialize table publication with walker
- registration
-Message-ID: <aysZVA7maNccGdum@gondor.apana.org.au>
-References: <20261218023826.81764-1-fanjingbo1@gmail.com>
- <ayiG4nNKIp_tp8yn@gondor.apana.org.au>
- <CAEfkMD8+LbP1G7zepv2CD-dbmRYNkyEBFXJb1q8CAC3J9W61Fw@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T9BNuU7T
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=FFCUYXyA97Dh096PHEY6+cWFWiL5Xm+ITL54fbZUGd8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797986791; v=1; x=1798591591;
+ b=T9BNuU7T0kufO+5PlzcsoqGQ7cLL9CKWVanHAZbf30VZZf0bXHmC9W1hBX97b93zXOxp4GHX
+ qlAOUCOcKJ6Ygr8R07bzvCcPT44S8/me/DVB8iRndsrumkOYimCcyqDByacftufOjjZ0saDhHu7
+ OqbseIY/Nwe1q2Qehs6G8c8c=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 107376a78212845c;
+	Wed, 23 Dec 2026 00:46:30 +0000
+X-Mizu-Trace-ID: 107376a78212845c
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 23 Dec 2026 08:46:14 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, Kees Cook <kees@kernel.org>,
+	"Gustavo A . R . Silva" <gustavoars@kernel.org>,
+	netdev@vger.kernel.org, linux-hardening@vger.kernel.org,
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+	co+beaa1ed2d7aaec16@bugs.sh, Ido Schimmel <idosch@idosch.org>,
+	Xiang Mei <xmei5@asu.edu>, stable@vger.kernel.org
+Subject: Re: [PATCH net v2] net: initialize ICMP error queue opt_stats
+Message-ID: <aysZ1hBbZlQWSDtg@fedora>
+References: <20261222190014.1231546-2-bestswngs@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,26 +74,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAEfkMD8+LbP1G7zepv2CD-dbmRYNkyEBFXJb1q8CAC3J9W61Fw@mail.gmail.com>
+In-Reply-To: <20261222190014.1231546-2-bestswngs@gmail.com>
 
-On Sun, Dec 20, 2026 at 06:46:05PM -0800, Jingbo Fan wrote:
->
-> On SMP Alpha, even if we load ht->tbl just once and get new_tbl,
-> list_add() can read a value of new_tbl->walkers.next that predates
-> INIT_LIST_HEAD().  It uses that pointer to update next->prev.
-> The mb() in spin_lock() precedes both loads.
-> rcu_dereference_protected() omits READ_ONCE(), which would put
-> an mb() between them.
+On Tue, Dec 22, 2026 at 11:00:15AM -0800, Weiming Shi wrote:
+> ip_icmp_error() and ipv6_icmp_error() clone a received ICMP skb before
+> building its error queue entry.  skb_clone() preserves the complete control
+> buffer, while the IP receive paths initialize only the portion aliased by
+> sock_exterr_skb::header.  The two functions initialize ee, addr_offset, and
+> port, but leave the final byte containing opt_stats and unused untouched.
+> A TCX classifier can leave bpf_skb_data_end::data_end across that byte,
+> forging opt_stats and making __sock_recv_timestamp() pass skb->len bytes
+> from skb->data to put_cmsg().  For a non-linear ICMP skb, this reads beyond
+> its linear head.
+> 
+> Use memset_after(serr, 0, header) in both functions to zero everything
+> after the saved IP control-buffer header, and drop the now-redundant
+> zeroing of ee_pad and ee_data.
+> 
+>   usercopy: Kernel memory exposure attempt detected from SLUB object
+>             'skbuff_small_head' (offset 72, size 59964)!
+>   kernel BUG at mm/usercopy.c:102!
+>   Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+>   RIP: usercopy_abort (mm/usercopy.c:102)
+>   Call Trace:
+>    __check_heap_object (mm/slub.c:8146)
+>    __check_object_size (mm/usercopy.c:258)
+>    put_cmsg (net/core/scm.c:276)
+>    __sock_recv_timestamp (net/socket.c:1061)
+>    ip_recv_error (net/ipv4/ip_sockglue.c:550)
+>    udp_recvmsg (net/ipv4/udp.c:2034)
+>    inet_recvmsg (net/ipv4/af_inet.c:896)
+>    sock_recvmsg (net/socket.c:1159)
+>    ____sys_recvmsg (net/socket.c:2918)
+>    ___sys_recvmsg (net/socket.c:2961)
+>    __sys_recvmsg (net/socket.c:2993)
+>    do_syscall_64 (arch/x86/entry/syscall_64.c:94)
+>    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:130)
+>   Kernel panic - not syncing: Fatal exception
+> 
+> With HARDENED_USERCOPY enabled, the reproducer aborted the unpatched kernel
+> on its first packet.  With runtime usercopy checks disabled and KASAN left
+> in report mode, the same recvmsg() returned 59,964 control-message data
+> bytes sourced past a 704-byte skb head.  Beyond offset 1,024, 58,932 bytes
+> differed from the prefilled userspace marker, including 6,288 nonzero
+> bytes.  The patched build completed 2,000 packets under both configurations
+> without a forged SCM_TIMESTAMPING_OPT_STATS message or sanitizer report.
+> Networking selftests were not run.
+> 
+> Fixes: 4ef1b2869447 ("tcp: mark skbs with SCM_TIMESTAMPING_OPT_STATS")
+> Cc: stable@vger.kernel.org
+> Reported-by: <co+beaa1ed2d7aaec16@bugs.sh>
+> Suggested-by: Ido Schimmel <idosch@idosch.org>
+> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+> ---
+> v2:
+>   - Use memset_after(serr, 0, header) and drop the redundant ee_pad and
+>     ee_data zeroing (Ido Schimmel).
+> v1: https://lore.kernel.org/bpf/20261111170528.495116-3-bestswngs@gmail.com/
+> 
+>  net/ipv4/ip_sockglue.c | 3 +--
+>  net/ipv6/datagram.c    | 3 +--
+>  2 files changed, 2 insertions(+), 4 deletions(-)
+> 
+> diff --git a/net/ipv4/ip_sockglue.c b/net/ipv4/ip_sockglue.c
+> index 90d0b5bee68b..baf90e063ae0 100644
+> --- a/net/ipv4/ip_sockglue.c
+> +++ b/net/ipv4/ip_sockglue.c
+> @@ -419,13 +419,12 @@ void ip_icmp_error(struct sock *sk, struct sk_buff *skb, int err,
+>  		return;
+>  
+>  	serr = SKB_EXT_ERR(skb);
+> +	memset_after(serr, 0, header);
+>  	serr->ee.ee_errno = err;
+>  	serr->ee.ee_origin = SO_EE_ORIGIN_ICMP;
+>  	serr->ee.ee_type = icmp_hdr(skb)->type;
+>  	serr->ee.ee_code = icmp_hdr(skb)->code;
+> -	serr->ee.ee_pad = 0;
+>  	serr->ee.ee_info = info;
+> -	serr->ee.ee_data = 0;
+>  	serr->addr_offset = (u8 *)&(((struct iphdr *)(icmp_hdr(skb) + 1))->daddr) -
+>  				   skb_network_header(skb);
+>  	serr->port = port;
+> diff --git a/net/ipv6/datagram.c b/net/ipv6/datagram.c
+> index a6fd6bafe9dc..524e8da31db4 100644
+> --- a/net/ipv6/datagram.c
+> +++ b/net/ipv6/datagram.c
+> @@ -330,13 +330,12 @@ void ipv6_icmp_error(struct sock *sk, struct sk_buff *skb, int err,
+>  	skb->protocol = htons(ETH_P_IPV6);
+>  
+>  	serr = SKB_EXT_ERR(skb);
+> +	memset_after(serr, 0, header);
+>  	serr->ee.ee_errno = err;
+>  	serr->ee.ee_origin = SO_EE_ORIGIN_ICMP6;
+>  	serr->ee.ee_type = icmph->icmp6_type;
+>  	serr->ee.ee_code = icmph->icmp6_code;
+> -	serr->ee.ee_pad = 0;
+>  	serr->ee.ee_info = info;
+> -	serr->ee.ee_data = 0;
+>  	serr->addr_offset = (u8 *)&(((struct ipv6hdr *)(icmph + 1))->daddr) -
+>  				  skb_network_header(skb);
+>  	serr->port = port;
+> -- 
+> 2.56.1
+> 
 
-OK so this is specific to data-dependent barriers.  That's what
-your patch description should say.
-
-Please also include the rhashtable_flush_and_free fixes together
-with this as a single patch against mainline once that hits the
-tree.
-
-Thanks,
--- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
