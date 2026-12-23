@@ -1,95 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798038401;
-	b=oXhD//++pizbIO+9B2aywmcqjHNwBbfrfifsCvJsO1teQ0ACU4Gi/jA2sVofSNyWw+ph
-	 G2S6nDjdrK05sMSihz7feS7u1HTRCrWbPoPzssIJvEjkALpJTfPJBZrrD7O2g6vdQsD0O
-	 AGSKwvxbt5BwevFTR4FauHfd0LIV24g2Bz1pkay0g5kODy493ChvFwrEeSy3PzaB8l0F5
-	 bTwrHDJxaJTm7uimw2hSCwlSt26EotwN3KJ2P2Vf3w5O94SBzpZMs06+9aPNKALnKFifk
-	 PlDDTxNQw1ZvO14U6zceEaExE2KdY2lUCQYSdyG58RbvlWPduqcSnDlu/Rtyffd7A/Q==
+	t=1798038447;
+	b=DlNA58JSFupV2UDNIC+vuDJZLCKdsMm73bq3te+J9mZFY3l7e0Ltg9JOzDxp+sJSyTPt
+	 e1zHYxmaHRoSH+xRvLahyRu7yIEy9NPV/yWv3utpP+wU0oYAsUXJmAvXfwFWuVM36Na84
+	 DQwK0P911nKY+v2TQN6t1r9oUZjuXOCgJ6yeSbgd/nleT81KoFbVOn8k5893Y4UkdQzOp
+	 5HbWzyhTQZ1IIAG6uiP57l02fud9eEGGpK3ChvEUqWA66Mw8rzuH2DD86CkOQdn/htKBD
+	 AM4ma9IIDcumRHoUs4YkMK47lMOXEEEPrjqSuSidNcYCYSLVGsgpvpPeCd5CF8KmP4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798038401;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=egk8M0NeD+r3GVwB/mQkFbo4Q2XKtjW761b77kxgGPM=;
-	b=leIdVbyUS4YHww5m4+LZWzEto2hWoQxSPUIYD3Ahzwfh+YAU/vkUI/wABOORbcT58MES
-	 RZoagyCzz4F3EFkAxLGHpmO9sPl1eBcV1GlnTdR/OP2S4FCjey+a0k32P5r5j9HB2rKIG
-	 T4PkNC2AU59I2jOnd6Xnw/VpL2y7eMMtRc0XjryKfIPs08boKsC0bBzJG0WEVxg6vm2LW
-	 ge442i5uCoWl0MlxlmP54o0F9S3x+J+DrBNJ34Hyf0TpFD2hDkB2po8muBwjX9dXE0tfS
-	 ydFHfXEoHIQEuVemt6BKKyLyF78KOxtRPLhE1j9x+cVPkKfxPPBUa0WibYKmA3gpquA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798038447;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=jFLNgRPEFFnQvqjCGrLei3vN6lTxOZ9y9O0axdKDPSs=;
+	b=D4hLOZ6NFyixNHjjB8CRasxJJgMMLWJtbOOduzmudV2cWD+kEDYw7TKUcsIeS5AULOlG
+	 ATOk4xwRKgtA2ti2E+M7GB01IEii5K+OSZFjAaAhOXShGMNbwKqqkkINL5ZV/u4tXkjii
+	 ZJlNKx9ycBYHlO1B+uSk3I8YGH5ilsrcKIHjRaMQa8DjpGL+Zir2YDIWxhvKvW8cjlpZw
+	 xlPmEhDSiIxu7BlI3/EtQDaSkpTP77VCGfEIR1CmBEJwi4B4/dMKLnf++l6Akvug276tz
+	 2nvroheRqv/MCBBTGjH1OilfB7MD72czyhdk5XeywPfYKII/XyELyIxwX+qgCuLkcgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r7oxzBu+;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZ8YLrWq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC0B606A333
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:06:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDC0B606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F82F606A31A;
+	Wed, 23 Dec 2026 15:07:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r7oxzBu+
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ef23c94113so1562839f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:06:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798038399; x=1798643199; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=egk8M0NeD+r3GVwB/mQkFbo4Q2XKtjW761b77kxgGPM=;
-        b=r7oxzBu+AcMJm62F+AGf/UiHZJDNxSUirmORUE/SQ1vnUlhYEoyQsTMQlBfX6Ap1mC
-         nE/E7R4MRcQ2nevvBFPPZrB0XnX31aBFIvPBJ3+WnLL+hoz/L6jsCzATKY+LcX5x1x3I
-         7iU7+gxlSxb0avCzY1w8Pc6gx+lciOyZLicmSccVMgLK29JVL6a+oQYfRzayW3yu/zsE
-         eJftMj/RXNebIgmdyIR8I2ml8xkHxuc8rNeI++PghldWBD+cyJ52WkYwvzBl1h/e3yuE
-         BG9q9/dT7HrV5C/SIvPQz8DLkdJuQ5atEaxThfoSJ4/9iT/2fXS1NdaSYCs3q5l+OTnw
-         /TCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798038399; x=1798643199;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=egk8M0NeD+r3GVwB/mQkFbo4Q2XKtjW761b77kxgGPM=;
-        b=mRkjCtACy8DWDTzIx/vFmu5yvTA9tww+lXZiJEoONe+eshZgiZRL77u3gGOGrJeAd5
-         EnKptFvfUPK8S+MnLQ1ZZTVkkewpz91j0krRkGi3KUABwtBPDKu+NpHey8w31MThjg16
-         Z73mV6kgT4qLkErkEWaGA46uxxdZGjP++rK4/2yo2GADmvwEEjcVudjfnUHqHLqYj/ve
-         SDdZXqQV0wmAXqTAwAlIZAppqs4qxt/vc6RBx4DLPxGxe9UFtUCHlabwV5IPnAaXHsMG
-         pC4LTX5Sq21nPgq2n1K7MX7ES0HeL4JE88kr3eueMQ5bhW1go/JxOq5YMgiUOg5+vIy5
-         N5cw==
-X-Forwarded-Encrypted: i=1; AL+hErFl4hnS7Ug/qblPGXJy60xFyUsUcS9Lw7+0eoDCjrIL1qynJoqjfmEfpBq1ccdSejixwekm+wYpPQm/2Mg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGX3zaAImfhVPS70ZfIo+qEvEvPPCgXQpczv0KHAjDL6LVt2cdg
-	wVqHe3uf/5Ch3UAkTX9Z9xpEVt5jawGUS6t3WUe4zk57FkZact0zOG5Q
-X-Gm-Gg: AZFdTZewuZ2oTa2DMnqsNlkf+YWa0utoItarYDP84Qvmm/3lsdOPomugde8mJ+VmCLN
-	TF1Akc2e8pssw6nPMWN7vJ2KwCfCz2Mzfuas21E4OFW09k5h84lm33G4RDzc2Mg4+wNVOUzBvc3
-	29fUQXLwX9ybmR4Yesi3pET6eRetKsCsYbySNWsVurjtqmqj+DYYUQFYRrKJtLG7z2zuQKg60gj
-	8KInbD1mjbDnepkJvmxyyUHl5ibpkGUEAQUZXW/GEmPPkmGw8VefW8DUL6SGOVny15NbaCzSdfi
-	IrjwIuvEnVwnzV1ZmeaBx7NmJohd+ow+XiqrqajX27esq5gBH3tQ6aNrOnkTll1ri6vH/wj9Phk
-	KAOdAWh+QJ5h1GPOxEn/nUSUzOYQdJj6YoUksvN/qqK4IYu5PvzXdYg8ANGRCkNZeujtBPdxWz+
-	i60pTjDivLJxazEwLC0pOODY+TT/6wpm6Eapnafa1sB+k83xAWYNi8f4ZK5tHv0H3kovWlh5uvq
-	AIFRPOQNe31bN17oMKg7pzTJfbxyq/TcZS960w6UE5dXjxRp5dLtvizGSaJuA7Dofi3JcOgCdDn
-	OCD51ejfw+Qpsk6/jLdWXEXhgjhKycREr9N6Eydg5rhZfaTPVUQp
-X-Received: by 2002:a05:6000:2c0c:b0:4f1:4d3e:7df2 with SMTP id ffacd0b85a97d-4f14d3e8714mr1073182f8f.4.1798038398904;
-        Wed, 23 Dec 2026 07:06:38 -0800 (PST)
-Received: from alex-laptop ([2a00:6020:4693:df00:2947:613d:525e:d7cb])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm9857677f8f.55.2026.12.23.07.06.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 07:06:38 -0800 (PST)
-From: Alexander Mergel <alexion4@gmail.com>
-To: tiwai@suse.com,
-	perex@perex.cz
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	broonie@kernel.org,
-	arc@empyreal.works,
-	Alexander Mergel <alexion4@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] ALSA: hda/realtek: Fix headphone detection on HP Laptop 15s-eq3xxx
-Date: Wed, 23 Dec 2026 16:05:07 +0100
-Message-ID: <20261223150507.19443-1-alexion4@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZ8YLrWq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27A311F000D9;
+	Wed, 23 Dec 2026 15:07:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798038446;
+	bh=jFLNgRPEFFnQvqjCGrLei3vN6lTxOZ9y9O0axdKDPSs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=HZ8YLrWqNhSfd1aEONIHiGzFeZvwJSZNDZaSG+kFrnHgiJgVBmAYcA8Pkqna1jg1F
+	 QRIjbjCete3FdSam1mbB1qzH2Ib1aNC5jLxDWDTHUw/1tvyycZcznaa8R/f0xPGoR4
+	 acJKC/MZKRVahxUBf+nVRmf6dMpZ+7aHLQMXt8VJ8qHrzqHR8LseBEFpT9MBswcJVw
+	 KZL+i8f4Ixxi5G/00MVFmmH8SUQ4DyuhO8IkO1thgJMZhcDR4lmEtwGwgeQFBWzp2e
+	 HaK6aRnO0ldO913AccICjRp4oBrJ7ElzMFwisFoilXpyWThkyLnrgiDZA4KJL+vcVE
+	 TbF1nZsXaVmCw==
+Subject:
+ Re: [PATCH net v3] r8169: use new Tx descriptor format for TSO on RTL8127A
+From: netdev-bot+sashiko@kernel.org
+To: javen_xu@realsil.com.cn
+Cc: hkallweit1@gmail.com, nic_swsd@realtek.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 15:07:25 +0000
+Message-ID: <179803844566.179043.7182457489084788332@kernel.org>
+In-Reply-To: <20261218033916.588-1-javen_xu@realsil.com.cn>
+References: <20261218033916.588-1-javen_xu@realsil.com.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,169 +63,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On the HP Laptop 15s-eq3xxx (board 89FC, ALC236, PCI SSID 103c:89fc),
-writing 0x5757 to COEF 0x36 in alc256_init() makes later parameter,
-amp and pin sense reads return 0xfe05. As a result, plugging in
-headphones is not detected during playback.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Any write to this COEF reproduces the problem after an AFG function
-reset, independent of the value. This was checked with 0x7151 (the
-value found after boot), 0x5757, 0x3717 and every single-bit flip of
-0x7151. Another function reset recovers the codec. The root cause is
-unknown.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-The machine already has a quirk using
-ALC236_FIXUP_HP_MUTE_LED_COEFBIT2, which does not avoid the problem.
-Add a fixup that skips the write and chain it to the existing one.
-Also move the entry so that the table stays sorted.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-alc_fill_eapd_coef() also writes COEF 0x36, via alc_pre_init(). Skip
-that write too, and call alc_pre_init() after the PRE_PROBE fixups so
-that the flag is already set during probe.
+- [Medium] The new check in rtl8169_features_check() (`if
+  (skb_shinfo(skb)->gso_size > TD_MSS_MAX) features &=…
+- [Low] The tree now describes register 0xeb58 in two inconsistent ways.
 
-With the writes skipped, COEF 0x36 reads 0x7151, both before and after
-suspend. This keeps the 1Ah loopback to the speaker enabled, unlike
-0x5757. I noticed no audible side effects.
+--
 
-With both writes skipped, the mute LED driven by the existing fixup
-works as well. It stayed dark when only the write in alc256_init() was
-skipped.
+r8169: use new Tx descriptor format for TSO on RTL8127A
 
-Tested on BIOS F.24 with the same change in patched 7.0.0-48 Ubuntu
-kernel modules: cold boot, headphone detection during playback and
-after suspend, and the mute LED. A trace of a driver reload shows no
-access to COEF 0x36. On for-next it has only been compile tested.
+This commit switches RTL8127A to the new Tx descriptor format by setting
+MAC OCP register 0xeb58[1:0] to 0x02. It also adds rtl8169_tso_csum_v3()
+to build TSO descriptors in that layout. Finally, it disables TSO in
+rtl8169_features_check() when gso_size exceeds TD_MSS_MAX.
 
-An AI assistant (Claude) was used to analyse an HDA verb trace and to
-suggest the bisection steps that identified the COEF write. It also
-wrote the code of this patch and drafted this changelog. I ran all
-tests on the affected machine.
+> diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
+> index 1da64c6e39e26..daf4dc4504a68 100644
+> --- a/drivers/net/ethernet/realtek/r8169_main.c
+> +++ b/drivers/net/ethernet/realtek/r8169_main.c
 
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-sonnet-5-6
-Signed-off-by: Alexander Mergel <alexion4@gmail.com>
----
-v2: also skip the write in alc_fill_eapd_coef() (reported by Sashiko)
+[ ... ]
 
- sound/hda/codecs/realtek/alc269.c  | 25 +++++++++++++++++++++----
- sound/hda/codecs/realtek/realtek.c |  4 +++-
- sound/hda/codecs/realtek/realtek.h |  1 +
- 3 files changed, 25 insertions(+), 5 deletions(-)
+> @@ -4365,6 +4373,9 @@ static void rtl_hw_start_8127a(struct rtl8169_private *tp)
+>  {
+>  	rtl_set_def_aspm_entry_latency(tp);
+>  	rtl_hw_start_8125_common(tp);
+> +
+> +	/* select RTL8127a new TX desc format */
+> +	r8168_mac_ocp_modify(tp, 0xeb58, 0x0003, 0x0002);
+>  }
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 4914343ea..3cd7ebe3c 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -499,7 +499,17 @@ static void alc256_init(struct hda_codec *codec)
- 	 * Documentation/sound/hd-audio/realtek-pc-beep.rst for details of
- 	 * this register.
- 	 */
--	alc_write_coef_idx(codec, 0x36, 0x5757);
-+	if (!spec->skip_coef36)
-+		alc_write_coef_idx(codec, 0x36, 0x5757);
-+}
-+
-+static void alc236_fixup_hp_skip_coef36(struct hda_codec *codec,
-+					const struct hda_fixup *fix, int action)
-+{
-+	struct alc_spec *spec = codec->spec;
-+
-+	if (action == HDA_FIXUP_ACT_PRE_PROBE)
-+		spec->skip_coef36 = true;
- }
- 
- static void alc256_shutup(struct hda_codec *codec)
-@@ -4791,6 +4801,7 @@ enum {
- 	ALC287_FIXUP_TAS2781_I2C_DAC,
- 	ALC245_FIXUP_ONEXPLAYER_AMP,
- 	ALC294_FIXUP_ASUS_GZ302_MIC,
-+	ALC236_FIXUP_HP_SKIP_COEF36,
- };
- 
- /* A special fixup for Lenovo C940 and Yoga Duet 7;
-@@ -4888,6 +4899,12 @@ static void alc287_fixup_legion_s7_amp(struct hda_codec *codec,
- }
- 
- static const struct hda_fixup alc269_fixups[] = {
-+	[ALC236_FIXUP_HP_SKIP_COEF36] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc236_fixup_hp_skip_coef36,
-+		.chained = true,
-+		.chain_id = ALC236_FIXUP_HP_MUTE_LED_COEFBIT2,
-+	},
- 	[ALC298_FIXUP_RAZER_BLADE16_2025_PINS] = {
- 		.type = HDA_FIXUP_PINS,
- 		.v.pins = (const struct hda_pintbl[]) {
-@@ -8116,7 +8133,6 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8870, "HP ZBook Fury 15.6 Inch G8 Mobile Workstation PC", ALC285_FIXUP_HP_GPIO_AMP_INIT),
- 	SND_PCI_QUIRK(0x103c, 0x8873, "HP ZBook Studio 15.6 Inch G8 Mobile Workstation PC", ALC285_FIXUP_HP_GPIO_AMP_INIT),
- 	SND_PCI_QUIRK(0x103c, 0x887a, "HP Laptop 15s-eq2xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
--	SND_PCI_QUIRK(0x103c, 0x89fc, "HP Laptop 15s-eq3xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
- 	SND_PCI_QUIRK(0x103c, 0x887c, "HP Laptop 14s-fq1xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
- 	SND_PCI_QUIRK(0x103c, 0x888a, "HP ENVY x360 Convertible 15-eu0xxx", ALC245_FIXUP_HP_X360_MUTE_LEDS),
- 	SND_PCI_QUIRK(0x103c, 0x888d, "HP ZBook Power 15.6 inch G8 Mobile Workstation PC", ALC236_FIXUP_HP_GPIO_LED),
-@@ -8170,6 +8186,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x89e7, "HP Elite x2 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x89f6, "HP Pavilion 15-eg2xxx", ALC287_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x89fa, "HP Pavilion Aero Laptop 13-be1xxx", ALC287_FIXUP_HP_GPIO_LED),
-+	SND_PCI_QUIRK(0x103c, 0x89fc, "HP Laptop 15s-eq3xxx", ALC236_FIXUP_HP_SKIP_COEF36),
- 	SND_PCI_QUIRK(0x103c, 0x8a05, "HP Dragonfly Folio G3 2-in-1", ALC245_FIXUP_CS35L41_SPI_4_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8a06, "HP Dragonfly Folio G3 2-in-1", ALC245_FIXUP_CS35L41_SPI_4_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8a0e, "HP Pavilion Laptop 15-eh2xxx", ALC287_FIXUP_HP_GPIO_LED),
-@@ -10011,8 +10028,6 @@ static int alc269_probe(struct hda_codec *codec, const struct hda_device_id *id)
- 		spec->init_hook = alc5505_dsp_init;
- 	}
- 
--	alc_pre_init(codec);
--
- 	snd_hda_pick_fixup(codec, alc269_fixup_models,
- 		       alc269_fixup_tbl, alc269_fixups);
- 	/* FIXME: both TX300 and ROG Strix G17 have the same SSID, and
-@@ -10038,6 +10053,8 @@ static int alc269_probe(struct hda_codec *codec, const struct hda_device_id *id)
- 
- 	snd_hda_apply_fixup(codec, HDA_FIXUP_ACT_PRE_PROBE);
- 
-+	alc_pre_init(codec);
-+
- 	alc_auto_parse_customize_define(codec);
- 
- 	if (has_cdefine_beep(codec))
-diff --git a/sound/hda/codecs/realtek/realtek.c b/sound/hda/codecs/realtek/realtek.c
-index bc5226fad..fff177ea7 100644
---- a/sound/hda/codecs/realtek/realtek.c
-+++ b/sound/hda/codecs/realtek/realtek.c
-@@ -223,6 +223,7 @@ EXPORT_SYMBOL_NS_GPL(alc_update_knob_master, "SND_HDA_CODEC_REALTEK");
- /* Change EAPD to verb control */
- void alc_fill_eapd_coef(struct hda_codec *codec)
- {
-+	struct alc_spec *spec = codec->spec;
- 	int coef;
- 
- 	coef = alc_get_coef0(codec);
-@@ -261,7 +262,8 @@ void alc_fill_eapd_coef(struct hda_codec *codec)
- 	case 0x10ec0257:
- 	case 0x10ec0285:
- 	case 0x10ec0289:
--		alc_update_coef_idx(codec, 0x36, 1<<13, 0);
-+		if (!spec->skip_coef36)
-+			alc_update_coef_idx(codec, 0x36, 1<<13, 0);
- 		fallthrough;
- 	case 0x10ec0230:
- 	case 0x10ec0233:
-diff --git a/sound/hda/codecs/realtek/realtek.h b/sound/hda/codecs/realtek/realtek.h
-index de95642bb..37edb1cfd 100644
---- a/sound/hda/codecs/realtek/realtek.h
-+++ b/sound/hda/codecs/realtek/realtek.h
-@@ -86,6 +86,7 @@ struct alc_spec {
- 	unsigned int gpio_dir;
- 	unsigned int gpio_data;
- 	bool gpio_write_delay;	/* add a delay before writing gpio_data */
-+	bool skip_coef36;	/* writing COEF 0x36 breaks verb reads */
- 
- 	/* mute LED for HP laptops, see vref_mute_led_set() */
- 	int mute_led_polarity;
+[Severity: Low]
+This isn't a bug, but the two places that write 0xeb58 now describe the
+register differently. rtl_hw_start_8125_common() is shared by VER_61
+through VER_80, and it still has:
+
+rtl_hw_start_8125_common() {
+    ...
+	/* disable new tx descriptor format */
+	r8168_mac_ocp_modify(tp, 0xeb58, 0x0001, 0x0000);
+    ...
+}
+
+That code treats bit 0 as the only control for the new format. This
+patch treats 0xeb58[1:0] as a 2-bit format selector, with 0x02 meaning
+the new format.
+
+For VER_80, the "disable" comment in the common helper is now wrong,
+because rtl_hw_start_8127a() overrides that step right after the call.
+
+For the other chips, suppose 0xeb58[1:0] really is a 2-bit selector.
+Then clearing only bit 0 would not guarantee the legacy format if
+firmware or PXE had left bit 1 set. The driver code doesn't show whether
+bit 1 means anything on 8125/8126, or whether it survives reset there.
+
+Would it be clearer to write the full field (mask 0x0003) for each chip,
+and update the comment in rtl_hw_start_8125_common() to match?
+
+[ ... ]
+
+> @@ -5187,6 +5234,9 @@ static netdev_features_t rtl8169_features_check(struct sk_buff *skb,
+>  		if (tp->mac_version == RTL_GIGA_MAC_VER_34)
+>  			features = rtl8168evl_fix_tso(skb, features);
+>  
+> +		if (skb_shinfo(skb)->gso_size > TD_MSS_MAX)
+> +			features &= ~NETIF_F_ALL_TSO;
+> +
+
+[Severity: Medium]
+This check isn't gated on mac_version, so it changes TSO behaviour on
+every TSO-capable chip, not only RTL8127A. Is that meant to be part of
+this patch?
+
+It also seems to fix an older overflow in the v1 and v2 paths. Commit
+4abc3c04810b ("r8169: improve handling of TD_MSS_MAX") removed the
+min(mss, TD_MSS_MAX) clamp. Its reasoning was that rtl8169_fix_features()
+limits the mtu, so mss can never exceed TD_MSS_MAX.
+
+That reasoning doesn't hold for forwarded GSO skbs, because
+__is_skb_forwardable() skips the MTU check for them:
+
+	if (skb_is_gso(skb))
+		return true;
+
+So a GRO-aggregated skb that is bridged or mirred-redirected from a
+jumbo-MTU port can reach rtl8169_start_xmit() with gso_size > 0x7ff.
+
+In that case rtl8169_tso_csum_v2() does:
+
+	opts[1] |= mss << TD1_MSS_SHIFT;
+
+and the value spills into TD1_IPv4_CS, TD1_TCP_CS and TD1_UDP_CS.
+
+rtl8169_tso_csum_v1() does:
+
+	opts[0] |= mss << TD0_MSS_SHIFT;
+
+and the value spills into opts1 bits 27-31 (TD_LSO, LastFrag, FirstFrag,
+RingEnd, DescOwn).
+
+The commit message only says:
+
+    Also disable TSO in rtl8169_features_check() when gso_size exceeds
+    TD_MSS_MAX so the 11-bit MSS field cannot overflow into the opts2 TSO
+    flags.
+
+and the only tag is:
+
+    Fixes: f24f7b2f3af9 ("r8169: add support for RTL8127A")
+
+The subject says "on RTL8127A" and the Fixes: tag points at the RTL8127A
+enablement. Stable kernels that have 4abc3c04810b but not RTL8127A
+support would therefore miss this fix.
+
+Could this check go in its own patch that explains the v1/v2 overflow
+and carries a Fixes: tag for 4abc3c04810b?
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218033916.588-1-javen_xu%40realsil.com.cn
