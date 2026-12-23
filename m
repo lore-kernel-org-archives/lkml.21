@@ -1,59 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798016461;
-	b=Zlzs08+8iDzbT9qIDGzdRyQX4zvnMFcdwxj6pHwXt0QgmtG/i43nfpmuPmq6BKPejo8e
-	 gzE3Z69h2ecsjABCdOxytZh6zuUqxTtyj3XONIFzCKuZlKtRMy0MF7fIyKL3ElCrxd/qD
-	 BL6DoOecZjbBkuMI9ru7lxCXPjkpQsk5vr3CqEFuaYIplneC4B8SVOdCuTEcaG5RjR8iV
-	 s6hYYbkJVfd3chcleMumZhIfFSbd8C1h7YD8Km45l2cPghsDv+W2Bj3ogO66A6ZnFMw1L
-	 9tiGbjyJr5/ejK599TWcFBk41Jb3HfOHstZV2+zEY5MySrnhpuemdF7qd2toHBBmMIQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798016461;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Vq8DH7W6/hgMu0Yjj2CPI2sHlorOAl/PT8euSKHBIGo=;
-	b=SmrHq8r6GHZZiX9VHFgc/V95xwpBKzzJ0C7WcGGYZkAh0EsH4tNUinWDFC1oxwgDSrUs
-	 Ooh5Y4OD7rYSrfb92/RP9wlxik8TPOTHZSTwyvmMrq9JhImpRMdpZ2u3hUdTYSeW9J31Z
-	 QRi0H4t5YfvfD7g5BTIIl5GKmyn4GXr3gKu3mMADVFW9WXi6kOYjE4EmgpUzKx4pKyp6t
-	 nFqGwFFJnGwaTTb7dItLHz1VNkKfg284xItw+SDee0bbkq+Kp6GytSi/k2f4HAD/Lut+3
-	 cV/T5ZK8e0IpbDWbuLyCQax5pyuInu3vYh6lFvWEER5nEzPn4ZfV4MbpghcCbCCUIcA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTtxbFkO;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798016530;
+	b=QFm3e9zYoE4zM20wYUljt+HoloTEpwkhe0TkbOXPoF26QiahqIXklcU3vS6g8yoUHQdw
+	 ws2dSulqQpMERgJF4SY1U/BhuH6hYugWMKPYDMkx4ebutQ+Qd9n8y4pq2mMhHvxeRfZ6H
+	 tIwBlBpoOU6ri99Ec1O7IL0NtZKd+w0XPBPdDeLnHeib0z26mnTFn1KsEYoaxIVyrtj/R
+	 ISjmcMmK9KZsVtkBnuhQjPXYESom6SdzrQzNgfkqoCGk+Ny4vDg5unnvPklHwsW+8k+yb
+	 evPQ5CDCgY/+xnIxdUt7zTRWeZZfTuC9YZ8S3R+Ziixltb/xERBdDHENAndwCrvtyqQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798016530;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UXQANbRAd/klC4ijBOWyE2UVrJzyxgOI+wEXEOwdALY=;
+	b=b0hA22qkYnRamrGQphvityB6I9aAF91Oy4HVb42b57XTJNPt+kzfHLEeUVtSQdBYgstZ
+	 VgwLP+qf0K1UPviFOy8Au433DVXh1vMr4XNbCYBy+31Cc4mrEDS6OwyogARmuzpnOdrzM
+	 ZfcYKJiIcMiMl/dueONPersLgumk+R0bdwFmuknhYwufb7kKUprAoVs+8jMCsVwvoZiVR
+	 2bhnJeEbxzkPKZJ2P+zN33hfjlYxRrqqOOqDOzG2qkhL7+MpIjcHrekQdHzXv13Lj/Mid
+	 TD5PGJeLIjvlf0O9lm5HqvreLXOQ5smXmjCxtahxkS9BPbfJxqHDeHH06u2MYPkQwSg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WJm/J9tN";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF04606A31A;
-	Wed, 23 Dec 2026 09:01:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36669606A31A;
+	Wed, 23 Dec 2026 09:02:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTtxbFkO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EFC51F000D9;
-	Wed, 23 Dec 2026 09:00:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJm/J9tN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798016529;
+	b=E8iSexCQrRrfxfgqLkxnpYvYpy5gLnczyqs3fJ7joTTCQMeSSJ3lBve8xZW2v7vnoG/D
+	 cfBaSRD1AOE+u4fudfTYKGsIs8Rb5EERnE0dwjqe7xN9zc1DxWurCaBrKv+F83Z+XXDyP
+	 Hm511XigTGVe+nOgt9deatewT/7+yzhpuT4MGrh3TneOIjRgVrQABiZOeVsKUHg10XAPD
+	 7VGn4NDXQBGn+WL9/Fh8aCPPIE7azBbQUoKySFVqftEs7QYEIWnAzZuDM5lKqR+JJRPHq
+	 ufyesi3iXV+SFg41M+vYcZOirAhpIM1rwdkMEsWjhdtMUmFFoHgnZWyTrCa5i3iBC6Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798016529;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UXQANbRAd/klC4ijBOWyE2UVrJzyxgOI+wEXEOwdALY=;
+	b=C8C5jbfYvNeWyFmZVJFWbeVe498zsRtndyAJBa1IUm8XtU9tCFOrnCAUea2+0Jm8yZJ3
+	 O5y0UChPhk52+aseyIC2Ms7yu/NEO92rKQCZt8U1+V20WDry9o1v0Mwi5r0JBpqS5dV9T
+	 Q+Sd4YcI1ywfUVBcnwNtuZkhc0AGkEulQ28K2BV4k8IPowqUuQW/KU5e2c+5NBrYoEvuH
+	 63TStTRrfwtHP5MAKy2qjIJ0zyIHwMGFxLaU/4OizSSZW1pwsWjFwlWH0R+Xa/8oHnTyP
+	 zT8tYl1Af5v2zzps9XG3Lu9ZftYs+l92sHW7g5n8IkdedTCZT270+Znh37FLeQvvqKA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 32DA61F000DA;
+	Wed, 23 Dec 2026 09:02:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798016460;
-	bh=Vq8DH7W6/hgMu0Yjj2CPI2sHlorOAl/PT8euSKHBIGo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XTtxbFkOP2Dp7QrlABjREv0vE5xGgYhOJXoEOKdXHWOS/M2VGWFC40MJJIz9hjAQi
-	 sb732XFKFCaFawPJVi4qj7fgUvC2WPTZr6ikxrJVx+xNHaacmQlDGmVR7b0YTGFFRG
-	 Qr+AM1/5gYwnoaFknPA5TYZQSTolKPla0/cxRyc0/L7siuO+YsiK1iXG7v00XC2PL2
-	 8y4vcnBj5vGtcVzroPW/z1PdSbCwbEgtF59UZznH/bi9R/PUZyB83yq2cV7xrBQGPD
-	 VU2TArRFtFOGiJfLJKZ9w7v5WmZQQejovJlueHVfZhXAbnUPuaiTAmDPoBj6m05bFn
-	 nGz8udNBUGSeg==
-Date: Wed, 23 Dec 2026 10:00:58 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Christian Marangi <ansuelsmth@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Lorenzo Bianconi <lorenzo@kernel.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH net-next v3 1/2] dt-bindings: net: airoha: npu: add clock
- and OPP property
-Message-ID: <20261223-remarkable-quail-of-opposition-ab5b30@quoll>
-References: <20261222153711.369425-1-ansuelsmth@gmail.com>
- <20261222153711.369425-2-ansuelsmth@gmail.com>
+	s=k20260515; t=1798016529;
+	bh=UXQANbRAd/klC4ijBOWyE2UVrJzyxgOI+wEXEOwdALY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=WJm/J9tNhdYNw6C6MToYlHyXkWdI2JvktcI5UaeDcRFezvd0cWWdCfaKKEjzgw46f
+	 ecSd/WISl2NzzwjJwATkROtHh/vjki8LEUao/0U5tpaQ6iruznjtpcemP9W84ztVCS
+	 Yq8zWjJRckX7zJVxRYXqfAM/idOX4JPjsLF5uE7T//N0ChLcIEP7hFJ53zy2yf8YKj
+	 AFfaxfFD8K/8VvV8j+rE6CcjDh7ak4oT0sfWcal/jHiPfknWAfiE5Fl3KJpeOm2w1Q
+	 /3mNAmLZ+XfWdQNwud31XWiobcZ1uz0bfAhy+7BNpBOTndnI5w4WMG5k+Z76jNKOs5
+	 2YDLDQ4XEaipg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B8D5956EC3;
+	Wed, 23 Dec 2026 09:02:08 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Wed, 23 Dec 2026 10:01:04 +0100
+Subject: [PATCH v3 1/2] ceph: take a forwarded request off its wait list
+ before resending it
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,79 +83,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261222153711.369425-2-ansuelsmth@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-b4-ceph-fix-abort-request-uaf-new-v3-1-72a73b04e011@clyso.com>
+References: <20261223-b4-ceph-fix-abort-request-uaf-new-v3-0-72a73b04e011@clyso.com>
+In-Reply-To: <20261223-b4-ceph-fix-abort-request-uaf-new-v3-0-72a73b04e011@clyso.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>, Sage Weil <sage@newdream.net>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798016526; l=2020;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=zdcux0jAt3OR1Q5JbBZFL00Fx0TJVPgI8OX59ep4CRI=;
+ b=4FmHYVuxczujP6NzPtPok+AivnZlhqC6D0zSEFcJSOIgr0vUjZYNsZnUKc1kFSuoLnH0l18T2
+ lre3ksdXis3Cn7iQhH7cvyS9cx+A/XW8/nPaDjkEKY+TVKHIrpoHAvR
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 22, 2026 at 04:37:08PM +0100, Christian Marangi wrote:
-> Permit to attach the NPU clock and OPP table to the NPU node to permit
-> scaling it with the 3 state of idle, nominal and turbo mode.
-> 
-> Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
-> ---
->  .../bindings/net/airoha,en7581-npu.yaml       | 30 +++++++++++++++++++
->  1 file changed, 30 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml b/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
-> index aefa19c5b424..105ef76efacd 100644
-> --- a/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
-> +++ b/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
-> @@ -23,6 +23,9 @@ properties:
->    reg:
->      maxItems: 1
->  
-> +  clocks:
-> +    maxItems: 1
-> +
->    interrupts:
->      items:
->        - description: mbox host irq line
-> @@ -64,18 +67,43 @@ properties:
->        - description: Firmware name of RiscV core
->        - description: Firmware name of Data section
->  
-> +  operating-points-v2:
-> +    maxItems: 1
-> +
+From: Xiubo Li <xiubo.li@clyso.com>
 
-Missing opp-table
+handle_forward() resends a forwarded request with __do_request(), but
+unlike __wake_requests() and kick_requests() it does not take the
+request off r_wait first.  The request can still be parked there when
+the forward is handled:
 
->  required:
->    - compatible
->    - reg
->    - interrupts
->    - memory-region
->  
-> +dependentRequired:
-> +  clocks: [operating-points-v2]
-> +  operating-points-v2: [clocks]
-> +
->  additionalProperties: false
->  
->  examples:
->    - |
-> +    #include <dt-bindings/clock/en7523-clk.h>
->      #include <dt-bindings/interrupt-controller/arm-gic.h>
->      #include <dt-bindings/interrupt-controller/irq.h>
-> +
-> +    npu_opp_table: opp-table-npu {
-> +      compatible = "operating-points-v2";
-> +
-> +      opp-400000000 {
-> +        opp-hz = /bits/ 64 <400000000>;
-> +      };
-> +
-> +      opp-600000000 {
-> +        opp-hz = /bits/ 64 <600000000>;
-> +      };
-> +
-> +      opp-720000000 {
-> +        opp-hz = /bits/ 64 <720000000>;
-> +      };
-> +    };
+- the forward was queued while the session was being torn down, and
+  the request was kicked and parked waiting for a new MDS map before
+  the forward was handled;
+- the forward is a further one, with a higher sequence, for a request
+  that is already parked.
 
-Opp table outside of device node is also outside of scope, so drop.
+__do_request() then either parks the request again, adding an r_wait
+that is still linked to a list once more, or sends it with r_wait
+still linked, and the next wake-up of that list sends it again.
 
-Best regards,
-Krzysztof
+Take the request off r_wait first, as the other two callers do.
+
+Tested with fault injection (a test-only module parameter that feeds a
+forward with sequence 1 to a mkdir parked waiting for an MDS map while
+the file system is failed) on a KASAN and DEBUG_LIST kernel with
+CONFIG_BUG_ON_DATA_CORRUPTION, against a vstart cluster with one active
+and two standby MDS daemons:
+
+  base     "list_add double add" and "kernel BUG at lib/list_debug.c:35"
+           in __do_request() called from handle_forward(); the mkdir
+           hangs in D state
+  patched  clean; the mkdir completes once the file system is back
+
+Fixes: 2f2dc053404f ("ceph: MDS client")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+ fs/ceph/mds_client.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+index 3a208accd422..74f694425a69 100644
+--- a/fs/ceph/mds_client.c
++++ b/fs/ceph/mds_client.c
+@@ -4476,6 +4476,8 @@ static void handle_forward(struct ceph_mds_client *mdsc,
+ 		req->r_num_fwd = fwd_seq;
+ 		req->r_resend_mds = next_mds;
+ 		put_request_session(req);
++		/* it may be parked, waiting for a map or a session */
++		list_del_init(&req->r_wait);
+ 		__do_request(mdsc, req);
+ 	}
+ 	mutex_unlock(&mdsc->mutex);
+
+-- 
+2.53.0
+
 
