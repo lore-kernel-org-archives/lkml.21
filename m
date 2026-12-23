@@ -1,68 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797987843;
-	b=wLDckJoza6HZWjZTW6gZsYibFRrcdbeV8w6V4ZpoR1qOzsRMqa/I1UMTMF3PxR3AeIzU
-	 oUE+tcUowNE45vd1fE1NeHYaQ6cNfKHT+m6rGTxoe7v57cvWDzFZnRWeqU8liMFdNqNRw
-	 AxRUloCnpHM2xjE6jeRjKi5MEd7l5xYmtBntZS4e843Oxv1Wnem9M0Fkyql0LFOVn7rf5
-	 ae6jylkR2N57YWQTm1s8DG2/yTL6iED969mqi4D2pCrvzQav1it/FEFgGOjeEbahTzFVu
-	 BhDvNdQPeV/JVrzGFhyJL+EKX3OcFtqRuLFRcw/8ifa76gQ0E94KDObNhbt3BT5Tq+Q==
+	t=1797988047;
+	b=LNIOGEhFXCl+A1jEYSNM+ILH5e3RwXZN8DEOxaAwSNx2TEWehvU6M3aJQjJ/B4/xF8O7
+	 Ax+ReHTvzRTG9F45Ol8u5lXDHhwdpKDaawC4btnDIJz/berN04SZmtEHNJQjAaZWFAI2K
+	 niinLKEULpN+xemJtIjTTR2QxtAAECuc/Vn1j840BQv+xzUHrRGmUzFxxrDcDSeB+HiBF
+	 BU6qrezwhPoLrhet8jCS2o+3KziFp5MXcUWEBEeZCQ9RbM5SFuH6MtYysRr/ufaiccwrL
+	 rIy4zN+Ktcc5ZnN6BhpahZqJpD0eonfzYdUGInuciVTxDMDlyNZmLOexzhwI9IGFfjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797987843;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=s7iFfNoOMj2oxs2Oe3z1Ps3PSJ4WbJIs/9+drE0hkPM=;
-	b=MpiOpPwmSCfZFpLr0TQ9Z1g+hbbMLcnL2gfZ8e5wtSt/6FXyCSzTsX0Yo4CZkbnv4+4g
-	 MWzOVtyb2RQQmmEp0RTzKfPVE0fXwEYqrWi19Zk+/d1DBzfMaBjozpU4W2cq2bQu296Li
-	 ndfJMhN7Ai10MSwzbIaXgLxLooKjXN6YfRI2vKpPQxYMU5kQc5RpkZOyMNurvCwtAaFey
-	 lkJHlexv5xIpl4FKGSOuN9TeJQxPrO8+iIbbxlXbimTLbbK/kaR7GQK5i007gNTAFBFoY
-	 UXIsUfbsyNwGsMpMbTftgIoXHGj+TDJ8ea+rtrWs4GZ6/gLjVC6eskAMdhP1Vt+o+kA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797988047;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qujmctlCzvSNKgPzixltXyfkyIaIvIzawfe4roMYoFo=;
+	b=1lDuMSgqIFBomHwBVD3xnsLjdG+ZFYugW6feGfH/wyDEuMXXoxRuT0FL0H1UihAmhlQ+
+	 2Wpvhl8Xz8Z7a06taaHbvltlel6GidTGblmQksVZzwVA/IJ3g6tIA2e9Lxw9FToQ7ouI1
+	 ZCqGVvU80VzzpTzl67/8X5aO+QfuBmxBj1hkdPpknyP9wJnMvsW84ZO6kgXYbzfAn8C1k
+	 g+kELO4uB0X2u74JISGYdq8dcRs5Sj1KUhgOiEUmNez30cyGccRUqKWS7L0kclkh3l3su
+	 LNhXp55Y+R8EeR2Yd2ecndRGd3gOedM3BWddPxnc498sKM9f5bTCLF2t7NYjfKKFaLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IA9mB8uF;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=mk5x+EMG;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E941D606A31A;
-	Wed, 23 Dec 2026 01:04:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E941D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04D4606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 01:07:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B04D4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IA9mB8uF
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=mk5x+EMG
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c55abbe80d3so213083766b.3
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:07:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797987843; x=1829523843;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=s7iFfNoOMj2oxs2Oe3z1Ps3PSJ4WbJIs/9+drE0hkPM=;
-  b=IA9mB8uFRwoOLX+nDQbHlbxk3K8js93TfIzS8gDEJEjolD6hOTev5Qrj
-   7IaX0K4917qIDmrF47TLUp23VbpsXjNGZZBL5mpPWvtSKx75qCAXXVM/z
-   Fup221aXsu+8P9uFs3nx3jAYle3gVQHmfcyj06370Y/9II/YcyMo4APhh
-   hh8aFoVMxfMdphMTEhVBCrffQUsALK+G/VAe8J9JmSI22yCdH3Dwhy1A0
-   cz/aAg6SbRMxZ72yNLo/T50XU2cGB4GDSCzCCc43z6E+OVi/Pml1YQf8z
-   G8fIHl1t/wldxIHVsg+oF+wWuEBTOESPtAW92XGeQuDtN4dDnZ+ZtqXdQ
-   w==;
-X-CSE-ConnectionGUID: C4ABbgVPQFyQgR57+1NF/g==
-X-CSE-MsgGUID: hUCp5mH9RSi0f1EPnIoztA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6962779"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="6962779"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 17:04:02 -0800
-X-CSE-ConnectionGUID: WAZnpYEtS5eOb6/gpNm76w==
-X-CSE-MsgGUID: 8qYqaeBUTfmkgbkGty1Cgg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="21119192"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 17:03:59 -0800
-Message-ID: <855ca9a1-f165-455a-be0d-6db4dbf1b073@linux.intel.com>
-Date: Wed, 23 Dec 2026 09:03:57 +0800
+        d=bairaktaris.de; s=google; t=1797988045; x=1798592845; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qujmctlCzvSNKgPzixltXyfkyIaIvIzawfe4roMYoFo=;
+        b=mk5x+EMGbWs5sXIFv0mCBLzHZSzOIHzkE1NCPF/6M0OjMW3M8y8SpCJfAcfQxECiqs
+         KsOHaHhuZ1ekaDLL8cfattoaFH22siOa/zTy9bLj3XHdPjMHQaWsI5h0FninM1l2a6jC
+         n/9okbfcWSqJvwbN7HUtntLz9JU2V6Oq84DWeSdzo+yIRyofg7usa1sl30t1t0/QbeuE
+         dXMorYprjqbb9o9S0mfVV/f/VvmvaWmGPREFjhALde3Zsf1uL8WdG2gEGnNFcWS+rkBN
+         BApqbf19IpMoDdZVeHGDPLBv+txueoCtcJ40H+LOULQkC8S8I8b9DbnMuS2P2OGiM9kJ
+         G13A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797988045; x=1798592845;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qujmctlCzvSNKgPzixltXyfkyIaIvIzawfe4roMYoFo=;
+        b=PPG8voTLE/LvyeBjO2KdJhn4lHoaCjfgAaz6qHJXcSPKDrokIU7mCH6/z4BEcuK+4i
+         M6RGzLtQXTP8Cdluz8zSwkXleSEK1fX11yWNcQ/JQuZcbKd/ObYnOZ/2oQtkXk/8M9Rn
+         RXOfoeR6zO/v1LBqGJYpf8Hl+MPwswdz/VpwFj7E1EjmSL6MvFLJEto/b2k4DW+1WZ4/
+         qEkCgmm9u9rp2zC8OzXDj60YguZ6+QbizDPtY0fr7Noz8zooOGzeKi1j9ZkNheBvv0zG
+         YBXZY1THv7Zdx2HW2jxRP27Yz0LWLlwGK/UP6lcSd6cYaqjcO5f4fTjg8pLw+tAYDVjh
+         nA1Q==
+X-Forwarded-Encrypted: i=1; AL+hErEFVcegZSvyyt+vslkpFuBm81UvREu5zJofazlgRDT9cU6da2pYCIxUIqcV1jU+JSOmbcRkbuYh99PRSVM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3+SKzJBFrAurmlhM45t5UFN7P3yRTHqgoDT3rXzEk53bW141M
+	UpA6zbpXO4B1tmcqtB494QvRN+o6XNu59EUJ4zvAqfv6/7iiMSuhB8xTAsC+l1jYRQ==
+X-Gm-Gg: AZFdTZeZbfZMy71cfogM58TZxgwanleMtYeyMkD3zmDk0iyz3mWr5Ugvk9HrmGh1mYY
+	bi9B3sFcD3FPKwNhtR376+x0X0qOB4MqoPIFbHf/wtkhU+z76saI3y6iG+Ya1J1YZ1WHz+TQ90E
+	9nWqYfdvpB/cV5s2JW5dOOa5zF23KXH5tSsjEZr3ZL10JYoclv5EWd7KGv7YmQo98qK6+xhtGWd
+	sVaPSTgzxaZOgimXjHHSeBDyT2YNi2l9xJ2kFNvOBkOxWb0eE5mKjEpreg8L6PBrfsW/wsJLYAM
+	l5ZVEQmhRRjyPFUnsDMG7gN3ttEvZuVt5WAlEsGONROTdt4k2YS9TbDKulUu6tju/44QITl66aY
+	GNZjb+ZtO/rnNtUJtF2MFh7BUIkUMDF33NtyWfhUTQDP9ypBLSfDSv8PtNwRgNkdqyxFTPXnvKH
+	u/jsUDWyH3GkdlIPrAkxO2vWbSBdWuQwk0z+e3eDuHTX1qgZ/YhJIMR6k/x2lHKIwIn2WBagt36
+	8oo7kpItWTTkwg2pZv0fOlmEezbYyckohyMBudD68qdpHXZkLMWbhJItlMg+Vyl/ciDs4eoM48o
+	gcvGMOi/iMyqP2hY5gLTCwqOkAxn6GI8ukKnK0dVs8rDh6ubbMMLVwaDByJrNhriekss+A0w3ru
+	TltE5eRdI7WBdJi3DTNXwff2YAxft4s4k/+/hV6s/B4WInX9JMuuiw/u72X4P7kfbWcl2ss8/CT
+	KkJxt/Na4TCUETqg4yt9yg7icq4/I1AP8nXe+S2e/sjVamKEoyro8zvx4HA6eC4Gzb00fyfPzoP
+	V8poMjY+RPXX7gJvQOotgZTx4gs3TVN+BCqkZD9QYp9sYaAKBUJQLGi3pq2o4dkMitotDp2IgRp
+	iyh5SpseOs7V/NvJ1R8PVqrrUGMOR8++J3if6xUv3PJV8+h4vw0c8t8=
+X-Received: by 2002:a17:907:94d1:b0:c59:8903:41e6 with SMTP id a640c23a62f3a-c59ea949ec3mr245680666b.41.1797988039177;
+        Tue, 22 Dec 2026 17:07:19 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a440027sm290722066b.1.2026.12.22.17.07.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 17:07:17 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Alexandru Gagniuc <mr.nuke.me@gmail.com>,
+	linux-remoteproc@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] dt-bindings: remoteproc: qcom,ipq8074-wcss-pil: convert to DT schema
+Date: Wed, 23 Dec 2026 02:07:15 +0100
+Message-ID: <20261223010715.2061076-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,109 +105,321 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/23] perf/x86/intel/uncore: Consolidate ICX CHA ops onto
- SNR CHA ops
-To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
-Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org
-References: <20261218025839.6536-1-zide.chen@intel.com>
- <20261218025839.6536-8-zide.chen@intel.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261218025839.6536-8-zide.chen@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+From: Alexandru Gagniuc <mr.nuke.me@gmail.com>
 
+Convert the QCS404 and IPQ WCSS Peripheral Image Loader bindings to DT
+schema. The text bindings incorrectly implied that IPQ8074 needs only
+one qcom,smem-states entry. This is only true for QCS404. IPQ8074
+requires both "stop" and "shutdown".
 
-On 12/18/2026 10:58 AM, Zide Chen wrote:
-> ICX implemented a dedicated icx_cha_hw_config() and
-> icx_uncore_chabox_ops solely to index icx_cha_msr_offsets[]. However,
-> uncore_msr_box_ctl() already handles both scalar msr_offset (SNR) and
-> array msr_offsets (ICX), and ICX uses the exact same +5 offset from
-> BOX_CTL to FILTER0 as SNR.
->
-> Derive FILTER0 dynamically from uncore_msr_box_ctl(box) in
-> snr_cha_hw_config(), consolidate ICX onto snr_uncore_chabox_ops, and
-> drop the redundant icx_cha_hw_config(), icx_uncore_chabox_ops, and
-> ICX_C34_MSR_PMON_BOX_FILTER0 definition.
->
-> No functional change intended.
->
-> Signed-off-by: Zide Chen <zide.chen@intel.com>
-> ---
->  arch/x86/events/intel/uncore_snbep.c | 33 ++++------------------------
->  1 file changed, 4 insertions(+), 29 deletions(-)
->
-> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-> index 1dd0707b6de5..a77c86c7a3fb 100644
-> --- a/arch/x86/events/intel/uncore_snbep.c
-> +++ b/arch/x86/events/intel/uncore_snbep.c
-> @@ -425,7 +425,6 @@
->  #define ICX_C34_MSR_PMON_CTR0			0xb68
->  #define ICX_C34_MSR_PMON_CTL0			0xb61
->  #define ICX_C34_MSR_PMON_BOX_CTL		0xb60
-> -#define ICX_C34_MSR_PMON_BOX_FILTER0		0xb65
->  
->  /* ICX IIO */
->  #define ICX_IIO_MSR_PMON_CTL0			0xa58
-> @@ -4529,8 +4528,9 @@ static int snr_cha_hw_config(struct intel_uncore_box *box, struct perf_event *ev
->  	struct hw_perf_event_extra *reg1 = &event->hw.extra_reg;
->  
->  	if (event->hw.config & SNBEP_CBO_PMON_CTL_TID_EN) {
-> -		reg1->reg = SNR_C0_MSR_PMON_BOX_FILTER0 +
-> -			    box->pmu->type->msr_offset * box->pmu->pmu_idx;
-> +		/* On both SNR and ICX, FILTER0 is located at BOX_CTL + 5. */
-> +		reg1->reg = uncore_msr_box_ctl(box) +
-> +			    (SNR_C0_MSR_PMON_BOX_FILTER0 - SNR_CHA_MSR_PMON_BOX_CTL);
->  		reg1->config = event->attr.config1 & SKX_CHA_MSR_PMON_BOX_FILTER_TID;
->  		reg1->idx = 0;
->  	}
-> @@ -5139,31 +5139,6 @@ static u64 icx_cha_msr_offsets[] = {
->  	0x1c,  0x2a,  0x38,  0x46,
->  };
->  
-> -static int icx_cha_hw_config(struct intel_uncore_box *box, struct perf_event *event)
-> -{
-> -	struct hw_perf_event_extra *reg1 = &event->hw.extra_reg;
-> -	bool tie_en = !!(event->hw.config & SNBEP_CBO_PMON_CTL_TID_EN);
-> -
-> -	if (tie_en) {
-> -		reg1->reg = ICX_C34_MSR_PMON_BOX_FILTER0 +
-> -			    icx_cha_msr_offsets[box->pmu->pmu_idx];
-> -		reg1->config = event->attr.config1 & SKX_CHA_MSR_PMON_BOX_FILTER_TID;
-> -		reg1->idx = 0;
-> -	}
-> -
-> -	return 0;
-> -}
-> -
-> -static struct intel_uncore_ops icx_uncore_chabox_ops = {
-> -	.init_box		= ivbep_uncore_msr_init_box,
-> -	.disable_box		= snbep_uncore_msr_disable_box,
-> -	.enable_box		= snbep_uncore_msr_enable_box,
-> -	.disable_event		= snbep_uncore_msr_disable_event,
-> -	.enable_event		= snr_cha_enable_event,
-> -	.read_counter		= uncore_msr_read_counter,
-> -	.hw_config		= icx_cha_hw_config,
-> -};
-> -
->  static struct intel_uncore_type icx_uncore_chabox = {
->  	.name			= "cha",
->  	.num_counters		= 4,
-> @@ -5175,7 +5150,7 @@ static struct intel_uncore_type icx_uncore_chabox = {
->  	.event_mask		= HSWEP_S_MSR_PMON_RAW_EVENT_MASK,
->  	.event_mask_ext		= SNR_CHA_RAW_EVENT_MASK_EXT,
->  	.constraints		= skx_uncore_chabox_constraints,
-> -	.ops			= &icx_uncore_chabox_ops,
-> +	.ops			= &snr_uncore_chabox_ops,
->  	.format_group		= &snr_uncore_chabox_format_group,
->  };
->  
+Signed-off-by: Alexandru Gagniuc <mr.nuke.me@gmail.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+[julius: require the resets like the text binding, accept the single
+ smem state of QCS404, drop the sentence about an example]
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+I resend this for Alexandru, who agreed to it. It was 2/9 of his IPQ9574
+series, applied in July and dropped again. The failure that Rob reported
+came from the example in 4/9, which uses clock IDs that 3/9 adds, and 3/9
+was not applied. This patch passes dt_binding_check on its own.
+
+I used Claude (Anthropic) to help write these patches.
+
+Changes in v3:
+- Require the resets, as the text binding does. The driver does not probe
+  without them.
+- Allow a single smem state. "maxItems: 2" alone also sets the minimum to
+  2, which rejects every QCS404 node.
+- Drop the sentence about an example that a later patch adds.
+
+v2: https://lore.kernel.org/r/20260109043352.3072933-3-mr.nuke.me@gmail.com
+v1: https://lore.kernel.org/r/20251219043425.888585-1-mr.nuke.me@gmail.com
+
+ .../remoteproc/qcom,ipq8074-wcss-pil.yaml     | 161 ++++++++++++++++++
+ .../bindings/remoteproc/qcom,q6v5.txt         | 102 -----------
+ 2 files changed, 161 insertions(+), 102 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/remoteproc/qcom,ipq8074-wcss-pil.yaml
+ delete mode 100644 Documentation/devicetree/bindings/remoteproc/qcom,q6v5.txt
+
+diff --git a/Documentation/devicetree/bindings/remoteproc/qcom,ipq8074-wcss-pil.yaml b/Documentation/devicetree/bindings/remoteproc/qcom,ipq8074-wcss-pil.yaml
+new file mode 100644
+index 0000000000000..87073a599aa45
+--- /dev/null
++++ b/Documentation/devicetree/bindings/remoteproc/qcom,ipq8074-wcss-pil.yaml
+@@ -0,0 +1,161 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/remoteproc/qcom,ipq8074-wcss-pil.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm IPQ WCSS Peripheral Image Loader
++
++maintainers:
++  - Bjorn Andersson <andersson@kernel.org>
++  - Alexandru Gagniuc <mr.nuke.me@gmail.com>
++
++description:
++  The IPQ WCSS peripheral image loader is used to load firmware on the Qualcomm
++  Q6 processor that exposes WiFi-6 devices to the OS via the AHB bus. It is
++  generally used by ath11k to start up the wireless firmware.
++
++properties:
++  compatible:
++    enum:
++      - qcom,ipq8074-wcss-pil
++      - qcom,qcs404-wcss-pil
++
++  reg:
++    maxItems: 2
++
++  reg-names:
++    items:
++      - const: qdsp6
++      - const: rmb
++
++  interrupts:
++    maxItems: 5
++
++  interrupt-names:
++    items:
++      - const: wdog
++      - const: fatal
++      - const: ready
++      - const: handover
++      - const: stop-ack
++
++  resets:
++    maxItems: 3
++
++  reset-names:
++    items:
++      - const: wcss_aon_reset
++      - const: wcss_reset
++      - const: wcss_q6_reset
++
++  clocks:
++    maxItems: 10
++
++  clock-names:
++    maxItems: 10
++
++  cx-supply:
++    description:
++      reference to the regulators used for the booting of the Hexagon core
++
++  memory-region:
++    maxItems: 1
++
++  qcom,halt-regs:
++    $ref: /schemas/types.yaml#/definitions/phandle-array
++    description:
++      A phandle reference to a syscon representing TCSR followed by the three
++      offsets within syscon for q6, wcss and nc halt registers.
++    items:
++      - items:
++          - description: phandle to TCSR_MUTEX registers
++          - description: offset to the Q6 halt register
++          - description: offset to the wcss halt register
++          - description: offset to the nc halt register
++
++  qcom,smem-states:
++    $ref: /schemas/types.yaml#/definitions/phandle-array
++    minItems: 1
++    maxItems: 2
++    description: States used by the AP to signal the remote processor
++
++  qcom,smem-state-names:
++    minItems: 1
++    maxItems: 2
++    description:
++      Names of the states used by the AP to signal the remote processor
++
++  glink-edge:
++    $ref: /schemas/remoteproc/qcom,glink-edge.yaml#
++    description:
++      Qualcomm G-Link subnode which represents communication edge, channels
++      and devices related to the Modem.
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - interrupts-extended
++  - interrupt-names
++  - resets
++  - reset-names
++  - memory-region
++  - qcom,halt-regs
++  - qcom,smem-states
++  - qcom,smem-state-names
++
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,ipq8074-wcss-pil
++    then:
++      properties:
++        qcom,smem-states:
++          items:
++            - description: Shutdown Q6
++            - description: Stop Q6
++        qcom,smem-state-names:
++          items:
++            - const: shutdown
++            - const: stop
++        clock-names: false
++        clocks: false
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,qcs404-wcss-pil
++    then:
++      properties:
++        qcom,smem-states:
++          maxItems: 1
++        qcom,smem-state-names:
++          items:
++            - const: stop
++        clocks:
++          minItems: 10
++          maxItems: 10
++        clock-names:
++          items:
++            - const: xo
++            - const: gcc_abhs_cbcr
++            - const: gcc_axim_cbcr
++            - const: lcc_ahbfabric_cbc
++            - const: tcsr_lcc_cbc
++            - const: lcc_abhs_cbc
++            - const: lcc_tcm_slave_cbc
++            - const: lcc_abhm_cbc
++            - const: lcc_axim_cbc
++            - const: lcc_bcr_sleep
++      required:
++        - clocks
++        - clock-names
++        - cx-supply
++
++additionalProperties: false
+diff --git a/Documentation/devicetree/bindings/remoteproc/qcom,q6v5.txt b/Documentation/devicetree/bindings/remoteproc/qcom,q6v5.txt
+deleted file mode 100644
+index 573a88b606773..0000000000000
+--- a/Documentation/devicetree/bindings/remoteproc/qcom,q6v5.txt
++++ /dev/null
+@@ -1,102 +0,0 @@
+-Qualcomm Hexagon Peripheral Image Loader
+-
+-This document defines the binding for a component that loads and boots firmware
+-on the Qualcomm Hexagon core.
+-
+-- compatible:
+-	Usage: required
+-	Value type: <string>
+-	Definition: must be one of:
+-		    "qcom,ipq8074-wcss-pil"
+-		    "qcom,qcs404-wcss-pil"
+-
+-- reg:
+-	Usage: required
+-	Value type: <prop-encoded-array>
+-	Definition: must specify the base address and size of the qdsp6 and
+-		    rmb register blocks
+-
+-- reg-names:
+-	Usage: required
+-	Value type: <stringlist>
+-	Definition: must be "q6dsp" and "rmb"
+-
+-- interrupts-extended:
+-	Usage: required
+-	Value type: <prop-encoded-array>
+-	Definition: reference to the interrupts that match interrupt-names
+-
+-- interrupt-names:
+-	Usage: required
+-	Value type: <stringlist>
+-	Definition: must be "wdog", "fatal", "ready", "handover", "stop-ack"
+-
+-- clocks:
+-	Usage: required
+-	Value type: <phandle>
+-	Definition: reference to the clocks that match clock-names
+-
+-- clock-names:
+-	Usage: required
+-	Value type: <stringlist>
+-	Definition: The clocks needed depend on the compatible string:
+-	qcom,ipq8074-wcss-pil:
+-		    no clock names required
+-	qcom,qcs404-wcss-pil:
+-		    must be "xo", "gcc_abhs_cbcr", "gcc_abhs_cbcr",
+-		    "gcc_axim_cbcr", "lcc_ahbfabric_cbc", "tcsr_lcc_cbc",
+-		    "lcc_abhs_cbc", "lcc_tcm_slave_cbc", "lcc_abhm_cbc",
+-		    "lcc_axim_cbc", "lcc_bcr_sleep"
+-
+-- resets:
+-	Usage: required
+-	Value type: <phandle>
+-	Definition: reference to the list of 3 reset-controllers for the
+-		    wcss sub-system
+-
+-- reset-names:
+-	Usage: required
+-	Value type: <stringlist>
+-	Definition: must be "wcss_aon_reset", "wcss_reset", "wcss_q6_reset"
+-		    for the wcss sub-system
+-
+-- memory-region:
+-	Usage: required
+-	Value type: <phandle>
+-	Definition: reference to wcss reserved-memory region.
+-
+-For the compatible string below the following supplies are required:
+-  "qcom,qcs404-wcss-pil"
+-- cx-supply:
+-	Usage: required
+-	Value type: <phandle>
+-	Definition: reference to the regulators to be held on behalf of the
+-		    booting of the Hexagon core
+-
+-- qcom,smem-states:
+-	Usage: required
+-	Value type: <phandle>
+-	Definition: reference to the smem state for requesting the Hexagon to
+-		    shut down
+-
+-- qcom,smem-state-names:
+-	Usage: required
+-	Value type: <stringlist>
+-	Definition: must be "stop"
+-
+-- qcom,halt-regs:
+-	Usage: required
+-	Value type: <prop-encoded-array>
+-	Definition: a phandle reference to a syscon representing TCSR followed
+-		    by the three offsets within syscon for q6, wcss and nc
+-		    halt registers.
+-
+-- memory-region:
+-	Usage: required
+-	Value type: <phandle>
+-	Definition: reference to the reserved-memory for the region
+-
+-The Hexagon node may also have an subnode named either "smd-edge" or
+-"glink-edge" that describes the communication edge, channels and devices
+-related to the Hexagon.  See ../soc/qcom/qcom,smd.yaml and
+-../soc/qcom/qcom,glink.txt for details on how to describe these.
+
+base-commit: 7ad834322f1d5d4dc923aa6399346b4bfaab19a9
+-- 
+2.53.0
+
