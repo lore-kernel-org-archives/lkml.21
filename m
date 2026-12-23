@@ -1,102 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009118;
-	b=F2eG/uEUplU5tDOEqSrb8j1WnUwJ9rBLNQgIufdMat/MPbUXv3KI1WK1J6LSqJ4gVS7P
-	 kx33wps8MxWTHYlbe8gOQDj4T56+M/urX/wAp8zVUFHCQ9wmfWJzeOxHrAzcXEjtAx/Jr
-	 cw6+tLb0h2tXTARhllqfwUYD18nn068uE62fARa1P17nEr378mBlHhhuPNaBYpjnBzRyr
-	 1yYHbjdcc+2ZagAbUp9OJOFqevJ6mUx/wpqu2uso2Assol9Gu3ukzBGO/IG/iQtrGYkOP
-	 MPJP6o2PAeO35zE4RcNWHdlNC/PKOwvuB3Nvv893SnQpHDucvP+1t0OmpWrPdfSvhXQ==
+	t=1798009182;
+	b=pogXJO/80T59RhAYBIeSxIGnM8cOCMIoql79Df1ArOjxyb07m+CoRxP/ZpPz6nuqboPM
+	 cTqHuJ5TxSiJqu+O59vDTzvpO++ZtyvkwJsfD3YSRytPaAjhievoz+xEYJYamShDnw2M3
+	 b90HW88yDQICwE6F2SU1D9kNA/pyLkNEWIj6UqIr8uMS71jru5je11fOi83sZRuptOqsM
+	 H/Gb6ELDjsKeBFAxp/OxGVVTEtwtpZEWF224M05TNy7NzJg3RtRnl/K2k25BWQqHNHK+G
+	 OLHjAS2f5EOPMoxuokHs+4mBlOnXHAqm1S5gxZ8bOo8yvjiBgKjKXpjkiZTOARW2yyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009118;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=NNMdEqSZPcKhB3MPhAEOUNJuPvw4Szyy1uheXINcz/s=;
-	b=O5pzHa0n3V2rD55sXesanhHunQEVuuN/1IV2y9svne9X/xAZJp8q4JVj1kKuOohOoMJA
-	 yPZH7r4KyvITy5qlNRGe8l7s38uuPvd7aR5/8UxSr8YTKiQon7m5HJLSLbtT61qV7mkFf
-	 P6fakuQywUwj5IGA+qaoIWxQK9fKGi5mE2EJ41C0ancztVj43mHUb1JlezGpM4tkdBWkF
-	 oWkyUeZkX3gp+IUb/Y/bzHiVQPIhTU7yPVvJCtgxKPhYO739OxKnjRcRiri+zck61u9m6
-	 rLmnWxKu37OW83Eg7K72Sg6h5rOEulEC2fP0Np4OrOAZ26bGUv9Ok3YPsK+s/nyeGzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798009182;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 X-TM-AS-GCONF:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=p6GX5UD8P+myDprSGbswRB7K0WHC/JasIcj7vFP6rR4=;
+	b=3NGdiZgZvQJfqnxFcr7p/NgWn/6DhmYvbGa8iNlrAlWHVhDzx59vUSInTRot5cYI9yiz
+	 DNjpXa4B8sOu8A51kPZXdrVBDd9NDOCwk7PPFxCVHp+o29nPC91sDIShDA1BfYEzubBJi
+	 JwldLpW26QabmH1ChHlJu0mHg+nSaYZrEXEACo2ojJwwTwtSzrHGIckS33ddCirtd5hLu
+	 h0yYhDwE98gQprGEA72LxfJVg9V6F7ifuedjSh/aRs13QoRC2rpesxJCGGWcp7J2EFM80
+	 9NJXO91alQDDLPNzD0HxQRJ+wIbeMIEm9pDScETqu2mbMHx84UhlNLsC0cf8LRrDWQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cP9NZF9w;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=h5Q1jO+a;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C505360A3836
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:58:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C505360A3836
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C651606A31A;
+	Wed, 23 Dec 2026 06:59:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C651606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cP9NZF9w
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ec860521d9so1244652f8f.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:58:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798009116; x=1798613916; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NNMdEqSZPcKhB3MPhAEOUNJuPvw4Szyy1uheXINcz/s=;
-        b=cP9NZF9wbfpLuRjT2n/drEA2JwstOOVWSXMR9drhuYnGJkSj9Oz7Oo8DB6tk4vwP1c
-         UF6djWY/f5NPy1Mvulf65U1z3aX51W2MJnU0dc51tBV51lPooGzr0oZVc48FKD1ecWaK
-         DqBe80kRKZ/uKlRm6SAkel8rkshw4z+9nLAUuxctpFkAWTajoUM6RPIxVhMYvQVNBaJW
-         4NGalIGDwlWqxCrH87/KfKOL49ifPTq4cefhVLWcG4IJrA8nx9CvRxGlhfGknSRtwtVo
-         EoXqxWG9zO8x6NNtFl0WTWu8/5Jh6c0LUhX59GyqhG/XjL0esI0Ayv00rIuTI1TcuA+E
-         YtXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798009116; x=1798613916;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NNMdEqSZPcKhB3MPhAEOUNJuPvw4Szyy1uheXINcz/s=;
-        b=dsYHNMNWnHhLM8xpOuv0YYPj0skpYE3Oxola8vdg5u/6b6HS2BZVDBtc62hHloBlpN
-         yG1TqL8eNu+wgp4ypoSmP42wrNAY00CgpyWEvLLXkaVt/ZIhrNAQ9NNkQUMLK7QLOhm7
-         Y0QSEnYkoWIIRHACRby+GrywM1MziUmqcppJUf+/y9as9perGbJfy2H5um9jimXd22de
-         HYRAP/6teHKUr7mszDD4rd+xfSzQbjK57HqGSWIRVpw87QeXmibgbiTSHvYgQLH8dNB3
-         usV/N8so0TRK3LcZgp5s1ZNxkeH+35aSbKIFhH7e1rd6R56iS0e4UCRqu1WneRuSEfjX
-         shEw==
-X-Forwarded-Encrypted: i=1; AL+hErF7lge1PcffjuERHwuZLlzcPATraiAkEQsTJ4mojuBmBe9etvq1XUxLs4QPRU24PG1Z8mQpmJYC2asqvo4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFerZw7IT9q91G9mcsB0/m9c/0L+L0ri9rjn95iHc0PV5ebitOT
-	l5Zf5/2eC+6jc0eo1kOMOZ6QAfLj3h03NPBQls6af1HNFWAHCXlcR95+KbBoCAi1
-X-Gm-Gg: AZFdTZd1YfiIuJXl74biwMTu0AmGbvvDJqIby14NypJ3+ZDP0F2m/EHhVm18vWCr5y3
-	gOtnCNdcDiGJG/2F4/aWaJttRQ5cQSGfPuN6Wl+m1C8ey6H7yks431kuef7Fd+SGrgXKUiV5aTj
-	YalZ4qldm4xnA14rL6Cn9QlOv8NNSRROJur0nfEDS0aoQFNAEqm2bUj4dtuOjTTI8c7CXlkHH9j
-	XhnfmmiOmTWld4WGRfR7quHQNDoo8F3tT9IH2kt/PV4z3YzqYHIYR+d7J2k22RO1BLCHvo0bexq
-	rp3vnfOeu/Ul6Y/9w+dBmOlz44sD2IqPmBP/A+eC8QF2l/s65YAQa12TBQOsxSc4czAvnefuEsE
-	jj1latiDTqpje8rkcx5/A+5qdaldS5dMCDE4C7SSiwi4UY12XuMp6akTDqJr0eZswedJhGX/0+u
-	waRP7/OzQq76aLmH+dUYI/OnJAvFuYiU6FfcNnSLCzKwz+FHolH10aAs9BRmmiBmJS5FPRffpdT
-	mqElgVO4eKPoL7pj496mwY43SojnsYG4jlAAk7ZGgbxNCHKi/FZmgxJAZmN4uAuZ4bUpay2k6B8
-	bKA2WmG7E/essqiqXE4cUIEfVfzOI9W/NMs1iUckJlVuwvvqhOs5O2fdgsv1oOQ/AWF6rrnYO4w
-	ytWKJ5D5RKYRXuu5UUG3gowXHw9JNXQLFlYvOcF3foAMo8tc=
-X-Received: by 2002:a05:6000:4905:b0:4ef:fa23:1529 with SMTP id ffacd0b85a97d-4effe8bf817mr8532125f8f.20.1798009116049;
-        Tue, 22 Dec 2026 22:58:36 -0800 (PST)
-Received: from PWS-DIONISIO-SW.powersoft.it (host-5-99-65-66.business.telecomitalia.it. [5.99.65.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm24504339f8f.12.2026.12.22.22.58.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 22:58:35 -0800 (PST)
-From: Michele Dionisio <michele.dionisio@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Michele Dionisio <michele.dionisio@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net 2/2] selftests: net: test which ARP replies confirm reachability
-Date: Wed, 23 Dec 2026 07:58:07 +0100
-Message-ID: <20261223065811.94575-3-michele.dionisio@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223065811.94575-1-michele.dionisio@gmail.com>
-References: <20261223065811.94575-1-michele.dionisio@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=h5Q1jO+a
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN41BQr2511527;
+	Wed, 23 Dec 2026 06:59:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:message-id:mime-version:subject:to; s=
+	pp1; bh=p6GX5UD8P+myDprSGbswRB7K0WHC/JasIcj7vFP6rR4=; b=h5Q1jO+a
+	WrSIA1Jns+ojP/snRQdM7lg/0kZT4xXjqJxlMdWSlyOAhz0EsKB7gAEQA3FD08tc
+	7wtYDf7ZYney5bzfGQ6og9eoin5Bq7nMUf030mSDZVoOYAIxVVVQomrp3ajxMcpV
+	bHj+Fe6q8+Vdk9j+KBtyzzPvLgqXQOFkCqjE7XDpfrkeMYBJNf2e0dy0MnTsJ0Z1
+	Nv3ZTid5dEv1E/wihwJsOuxcbLhJxqp72x8fC/43ru5BtLT+bdeMH8m+IAuWa4/H
+	iplQ4IyD90dgPp6ouA9cAmFbeVFnin5Ansr80AUR/1Y66nZdzcfsII8BLR+ZEFFw
+	9/xMkmavxmMy5Q==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp5967f-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 06:59:40 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN44ODu639840;
+	Wed, 23 Dec 2026 06:59:39 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jr40vgvbt-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 06:59:39 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BN6xbrI8520660
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 23 Dec 2026 06:59:38 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9A3F55805C;
+	Wed, 23 Dec 2026 06:59:37 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A138F58051;
+	Wed, 23 Dec 2026 06:59:36 +0000 (GMT)
+Received: from tuxmaker (unknown [9.87.85.9])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Wed, 23 Dec 2026 06:59:36 +0000 (GMT)
+Date: Wed, 23 Dec 2026 07:59:30 +0100
+From: Alexander Gordeev <agordeev@linux.ibm.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Vasily Gorbik <gor@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
+        linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] more s390 updates for 7.5 merge window
+Message-ID: <20261223065930.3711947A74-agordeev@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,192 +89,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAyMyBTYWx0ZWRfX87EJ48lv6T0r
+ r2URjCVTsWnOnpO628aqonQ5u0KQ9MaR+pq9BU9xQdkM5DHStuq1s6KzxmQbjFSeCJesNaJc44K
+ lc0wDUwR2GhiM789R/aPtsL7AcnUO9c=
+X-Proofpoint-GUID: 9jAgj8UBvSYcdCwnvDTsEEPxEE9baTOx
+X-Proofpoint-ORIG-GUID: 9jAgj8UBvSYcdCwnvDTsEEPxEE9baTOx
+X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b2b715c cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
+ a=Fbv_u0WywsHISnJRZfUA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAyMyBTYWx0ZWRfX0MNUKfnOilqO
+ wHVJc/A/ikY9Y3LHjajMbbKq4jZ7rauTV6uFv7WImUmBgkJd0quwHlvUvTlyAeMDZK21wLoD/9X
+ IqJ/gMMYAYierzOLq+8k60cDp1VHufEF1DFhTBS11+7P2zGau+PCdnCQg8Afvmew2BLVOq7ZYYJ
+ 2Hu1W4JqWAY3BEtMIdi1bQxsLBHto9vRwt3JUWkI9h5Yo2Aj4c2XlcvMb4t7OsMnZpnFL2QLU36
+ SlAhOAQ08TL7tooKs1JmkXDidxNb5j9sPTCgKgcqOqsstoPq3XxuNesPCaUACTL6+039ySmYxnv
+ 2HexyTLpjDM1omtGt7n5DeWPskAZeS/DZNPA2xtprRwkA4eukdD3jELPyfv/ip4wXT3LcWqLdr+
+ fA3jQjGne8YToVr1azTejRTQDAFyfPI0+UnHjUgIv5AfeYGAupLByrVOxLU6RuAAuGF4yo/GLj/
+ RC9O9N3XWQgl1uxdRiw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_02,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
+ phishscore=0 clxscore=1015 malwarescore=0 spamscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230023
 
-Add a test for the neighbour state set by an ARP reply.  The host under
-test is a namespace; the test answers its ARP requests through a packet
-socket on the other end of a veth pair, so it can choose the link-layer
-destination and the target hardware address of the reply.
+Hi Linus,
 
-The test checks that:
- - a reply to the request that resolves a new entry makes it REACHABLE,
-   both when the reply is unicast and when it is broadcast;
- - the same for a reply to the unicast probe of an existing entry;
- - a broadcast reply to the request of another host still does not
-   confirm reachability.
+please pull more s390 updates for 7.5
 
-Without "net: arp: let broadcast replies to our requests confirm
-reachability" the two broadcast cases fail and the others pass.
+The kernel/crash_core.c change went unreviewed by the kdump maintainers.
+It wraps the CMA_DMA_TIMEOUT_SEC define in #ifndef so that s390 can set
+it to 0. I dare to suggest this and the documentation updates are
+trivial changes.
 
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Michele Dionisio <michele.dionisio@gmail.com>
----
- tools/testing/selftests/net/Makefile          |   1 +
- .../testing/selftests/net/arp_bcast_reply.py  | 146 ++++++++++++++++++
- 2 files changed, 147 insertions(+)
- create mode 100755 tools/testing/selftests/net/arp_bcast_reply.py
+Thanks,
+Alexander Gordeev
 
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 5c9bec88f8cd..30abc1c0dac1 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -9,6 +9,7 @@ CFLAGS += -I../
- TEST_PROGS := \
- 	altnames.sh \
- 	amt.sh \
-+	arp_bcast_reply.py \
- 	arp_ndisc_evict_nocarrier.sh \
- 	arp_ndisc_untracked_subnets.sh \
- 	bareudp.sh \
-diff --git a/tools/testing/selftests/net/arp_bcast_reply.py b/tools/testing/selftests/net/arp_bcast_reply.py
-new file mode 100755
-index 000000000000..03ce0e401e73
---- /dev/null
-+++ b/tools/testing/selftests/net/arp_bcast_reply.py
-@@ -0,0 +1,146 @@
-+#!/usr/bin/env python3
-+# SPDX-License-Identifier: GPL-2.0
-+
-+"""
-+Test which ARP replies confirm the reachability of a neighbour.
-+
-+The host under test is a namespace with one end of a veth pair.  The other
-+end has no IP address: the test itself answers the ARP requests from there
-+with a packet socket, so that it controls the destination of the reply (link
-+layer unicast or broadcast) and its target hardware address.
-+"""
-+
-+import socket
-+import struct
-+import time
-+
-+from lib.py import KsftNamedVariant, NetNS, NetNSEnter
-+from lib.py import ip, ksft_eq, ksft_exit, ksft_not_in, ksft_run, \
-+    ksft_variants
-+
-+HOST_IF = "veth-host"
-+PEER_IF = "veth-peer"
-+HOST_IP = "192.0.2.1"
-+PEER_IP = "192.0.2.2"
-+HOST_MAC = "02:00:00:00:00:01"
-+PEER_MAC = "02:00:00:00:00:02"
-+OTHER_MAC = "02:00:00:00:00:03"
-+BCAST_MAC = "ff:ff:ff:ff:ff:ff"
-+
-+ETH_P_ARP = 0x0806
-+ARPOP_REQUEST = 1
-+ARPOP_REPLY = 2
-+ARP_FMT = "!HHBBH6s4s6s4s"
-+TIMEOUT = 5
-+
-+
-+def mac(addr):
-+    """Convert a MAC address to bytes."""
-+    return bytes.fromhex(addr.replace(":", ""))
-+
-+
-+class Link:
-+    """The host under test, and the packet socket on the other end."""
-+
-+    def __init__(self):
-+        self.host = NetNS()
-+        self.peer = NetNS()
-+
-+        ip(f"link add {HOST_IF} address {HOST_MAC} netns {self.host} "
-+           f"type veth peer name {PEER_IF} address {PEER_MAC} "
-+           f"netns {self.peer}")
-+        ip(f"addr add {HOST_IP}/24 dev {HOST_IF}", ns=self.host)
-+        ip(f"link set {HOST_IF} up", ns=self.host)
-+        ip(f"link set {PEER_IF} up", ns=self.peer)
-+
-+        with NetNSEnter(self.peer):
-+            self.sock = socket.socket(socket.AF_PACKET, socket.SOCK_RAW,
-+                                      socket.htons(ETH_P_ARP))
-+        self.sock.bind((PEER_IF, ETH_P_ARP))
-+
-+    def __enter__(self):
-+        return self
-+
-+    def __exit__(self, ex_type, ex_value, ex_tb):
-+        self.sock.close()
-+        del self.peer
-+        del self.host
-+
-+    def wait_request(self):
-+        """Wait for a request for PEER_IP, return its destination MAC."""
-+        end = time.monotonic() + TIMEOUT
-+        while (left := end - time.monotonic()) > 0:
-+            self.sock.settimeout(left)
-+            frame = self.sock.recv(2048)
-+            arp = struct.unpack_from(ARP_FMT, frame, 14)
-+            if arp[4] == ARPOP_REQUEST and arp[8] == socket.inet_aton(PEER_IP):
-+                return frame[:6]
-+        raise TimeoutError("no ARP request received")
-+
-+    def send_reply(self, dst, tha):
-+        """Send the reply for PEER_IP to dst, with target MAC tha."""
-+        eth = mac(dst) + mac(PEER_MAC) + struct.pack("!H", ETH_P_ARP)
-+        arp = struct.pack(ARP_FMT, 1, 0x0800, 6, 4, ARPOP_REPLY,
-+                          mac(PEER_MAC), socket.inet_aton(PEER_IP),
-+                          mac(tha), socket.inet_aton(HOST_IP))
-+        self.sock.send(eth + arp)
-+
-+    def resolve(self, dst, tha):
-+        """Make the host resolve PEER_IP and answer its request."""
-+        with NetNSEnter(self.host):
-+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as udp:
-+                udp.sendto(b"x", (PEER_IP, 9))
-+        ksft_eq(self.wait_request(), mac(BCAST_MAC),
-+                "the first request is broadcast")
-+        self.send_reply(dst, tha)
-+
-+    def wait_state(self, done):
-+        """Wait until done(state) is true, return the last state seen."""
-+        end = time.monotonic() + TIMEOUT
-+        while True:
-+            neigh = ip(f"neigh show {PEER_IP} dev {HOST_IF}", json=True,
-+                       ns=self.host)
-+            state = neigh[0]["state"][0] if neigh else "NONE"
-+            if done(state) or time.monotonic() > end:
-+                return state
-+            time.sleep(0.01)
-+
-+
-+@ksft_variants([
-+    KsftNamedVariant("unicast", HOST_MAC),
-+    KsftNamedVariant("broadcast", BCAST_MAC),
-+])
-+def resolve_confirms(dst):
-+    """A reply to our own request makes a new entry REACHABLE."""
-+    with Link() as link:
-+        link.resolve(dst, HOST_MAC)
-+        state = link.wait_state(lambda s: s not in ("NONE", "INCOMPLETE"))
-+        ksft_eq(state, "REACHABLE")
-+
-+
-+@ksft_variants([
-+    KsftNamedVariant("unicast", HOST_MAC),
-+    KsftNamedVariant("broadcast", BCAST_MAC),
-+])
-+def probe_confirms(dst):
-+    """A reply to our own unicast probe makes the entry REACHABLE again."""
-+    with Link() as link:
-+        ip(f"neigh add {PEER_IP} lladdr {PEER_MAC} dev {HOST_IF} nud probe",
-+           ns=link.host)
-+        ksft_eq(link.wait_request(), mac(PEER_MAC), "the probe is unicast")
-+        link.send_reply(dst, HOST_MAC)
-+        state = link.wait_state(lambda s: s != "PROBE")
-+        ksft_eq(state, "REACHABLE")
-+
-+
-+def other_host_does_not_confirm():
-+    """A broadcast reply to the request of another host does not confirm."""
-+    with Link() as link:
-+        link.resolve(BCAST_MAC, OTHER_MAC)
-+        state = link.wait_state(lambda s: s not in ("NONE", "INCOMPLETE"))
-+        ksft_not_in(state, ("NONE", "INCOMPLETE", "FAILED", "REACHABLE"))
-+
-+
-+if __name__ == "__main__":
-+    ksft_run([resolve_confirms, probe_confirms, other_host_does_not_confirm])
-+    ksft_exit()
+The following changes since commit aee620dc02f186333d9bf7b7f752ed5932a05200:
+
+  Merge branch 'static-call' into features (2026-12-15 21:55:19 +0100)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/s390/linux.git tags/s390-7.5-2
+
+for you to fetch changes up to 49d56bdc3eff83b6810944008e782f343f347b63:
+
+  Merge branch 'cma-crash' into features (2026-12-16 08:28:46 +0100)
+
+----------------------------------------------------------------
+more s390 updates for 7.5 merge window
+
+- Enable the generic crashkernel CMA infrastructure and add support
+  for crashkernel=size,cma to reserve additional crash kernel memory
+  from CMA
+
+- Pass the crashkernel CMA ranges to the kdump kernel in the
+  previously unused parmarea padding when it is loaded with
+  kexec_file_load()
+
+- Replace the decompressor's single usable memory limit with an
+  array of usable memory ranges, intersected with online memory
+
+- Let the kdump kernel use the crashkernel CMA memory above the
+  crashkernel size as additional memory and exclude it from the
+  dump. The regular crashkernel reservation then only needs to
+  hold the kdump kernel and its initrd
+
+- Skip the generic CMA_DMA_TIMEOUT_SEC wait for pending DMA.
+  On s390 that wait is unnecessary, since all in-flight I/O
+  is terminated before starting the kdump kernel
+
+- Update the kernel CMA documentation to cover s390
+
+----------------------------------------------------------------
+Alexander Gordeev (1):
+      Merge branch 'cma-crash' into features
+
+Mikhail Zaslonko (8):
+      s390/kdump: Enable crashkernel CMA infrastructure
+      s390/kdump: Reserve crashkernel CMA memory
+      s390/kexec: Pass crashkernel CMA ranges to the kdump kernel
+      s390/boot: Allow additional usable memory ranges
+      s390/kdump: Exclude crashkernel CMA memory from vmcore
+      s390/kdump: Use crashkernel CMA memory in the kdump kernel
+      s390/kdump: Skip the crashkernel CMA DMA wait
+      Documentation: kdump: Add s390 to crashkernel CMA
+
+ Documentation/admin-guide/kdump/kdump.rst       |  3 ++
+ Documentation/admin-guide/kernel-parameters.txt |  2 +-
+ arch/s390/Kconfig                               |  1 +
+ arch/s390/boot/boot.h                           |  3 +-
+ arch/s390/boot/kaslr.c                          |  4 +-
+ arch/s390/boot/physmem_info.c                   | 65 ++++++++++++++++++++++---
+ arch/s390/boot/startup.c                        | 32 ++++++++++--
+ arch/s390/boot/vmem.c                           |  7 +--
+ arch/s390/include/asm/crash_reserve.h           | 24 +++++++++
+ arch/s390/include/asm/kexec.h                   |  3 ++
+ arch/s390/include/asm/physmem_info.h            | 63 ++++++++++++++++++------
+ arch/s390/include/asm/setup.h                   | 10 +++-
+ arch/s390/kernel/crash_dump.c                   | 52 ++++++++++++++++----
+ arch/s390/kernel/machine_kexec_file.c           | 10 ++++
+ arch/s390/kernel/setup.c                        | 20 ++++++--
+ kernel/crash_core.c                             |  2 +
+ 16 files changed, 251 insertions(+), 50 deletions(-)
+ create mode 100644 arch/s390/include/asm/crash_reserve.h
