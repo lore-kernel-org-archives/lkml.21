@@ -1,63 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.252.110.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798041384;
-	b=ALGLNgXPu2X1yTg+tiGOonSbnqn7RSb+VXsnwixIvTccB0m5pBOayAxIXyKK9prJ8xsX
-	 Ej5dfLQfgNo+wx/XVUwtOec1x1B3fJIUkWmrSBEHt9BAcd9Gmk0xkWmqVO9N7RDmm9wDM
-	 5iqqnBtShcHjo+Yd5WdVhsX+MsEKA1itt6FpFK0wOdRbB49uObvV5zqoqbLBBSE+KRdE5
-	 fAThVz1K0xkIgThTB0X0pc+kXW7garOpO/P+lxctuchaLXlnTLo1d3zv8VOLa5+rgIesW
-	 gSTFvg4T3fR9/AGhkC6bWgdiG/drX20wfvK5SF1RmAcKg+QQh84jH3S/tpUOD0sqeYw==
+	t=1798041457;
+	b=XB0w3mGVAtOh7D3SJCzeerp8uuPgr85wlkkYlR0u/KW+9wXiUhlEQj7munk2RsRS3zez
+	 A0hq/SxZRLyekcRpocuLsdmQRyhqyv7/TVpdjGzl2j0T//WIjMIQs0d9vGaygNbtINEoS
+	 KdvQ5D2I2OQlWGRdlY/n5ihHqwJSP/rbDVclaxx/v4hR8xmbB227JF9UkAXrTd8jYiAYE
+	 w4+9KNsj/v+rdar3d9gwZqOlXzMO2DWcTQvswxXyGRiTWQ5L4FyCDYmD4Xmv4DnlquxSv
+	 UqeAZSZNz4Rgp6DyyFg1N+O+glZEGwmO8Y86u7AK/KKGmb9xwKyOljvJY5SM+TlRdBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798041384;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RpY10BiJEWoyGaYHeeCDbWS5slqxNri3OeoGjZS2gSc=;
-	b=EWZ8EGTsFkM9CFJmYAQq4tgMYQVMzmWIQc4Ip8khTL5Ghue2Ycu1kVeD+oMuqhaKRlhu
-	 mtPa9p3d2lZAeoAvhnynK0otDNaOmiq8eW/v6/ZsY58EndMQ4n8CXnDooFZhQcX9mSaT6
-	 YZ53vodcDh0OsHM7K4K8G0AloaerQGDji491h7eHqrZnYm8UTvb8IMpVIjMaQ9J5WOkMC
-	 vnxm0yrh9b5lIkp6HorlMNjdB8oIVG/SBf8pYpRZeTMvuhskEGVfUWyVG9DRRJ+5gCYSn
-	 FqFbATKoy4mNb9wU61TKnMjQkDq+nvv3TwsyfhbgB5NHO+e7uob/nmwuK7VRqduuMvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798041457;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=pUA1o9/c/KuAmlKzFCGZYEVu8zoBewrr5Wfm5GhcvEU=;
+	b=u2bX/+zG2JICeRZjiQ5wUWglm6bkKkbGlumnSQkmcnl2bcnRKqVg6ECmZr4O+KoBh2kO
+	 j4QNV5UuwzDL3TeWxTSEQK58G8h3gDECa+TGwtKSMJM9Vkradg0bIu57J4zrNocKTXqPc
+	 tKJ05JgHwMwbGp/xkV+d/ViUjI/bNFCZB34HCjy+2Pou5yXIxOvkmCZj9Bof639F/SaK6
+	 K2hkyH2h+EnQyzVoBTem2AHI0zG0Ou0ENXC8fvRqvM7r6jeKtN2A7E0BJNI+Sq9tTKmPc
+	 luSq73G8qwVeVuPbXlMazRqxP7d35ILdkc8ToGo6N+3ETB2Iv1FPMuJwsoBQ+gig6kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skyboo.net;
-	spf=fail smtp.mailfrom=skyboo.net;
-	dkim=pass header.d=skyboo.net header.i=@skyboo.net header.a=ed25519-sha256 header.s=v1-ed25519-20261104 header.b=UdimrM6U;
-	dkim=pass header.d=skyboo.net header.i=@skyboo.net header.a=rsa-sha256 header.s=v1-rsa-20261104 header.b=MdLH4Pj2;
-	arc=none smtp.remote-ip=5.252.110.31
-Received: from mail.skyboo.net (mail.skyboo.net [5.252.110.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WTGpKvkU;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D42E9606A685
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:56:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D42E9606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=skyboo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=skyboo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 090DB606A31F;
+	Wed, 23 Dec 2026 15:57:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 090DB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=skyboo.net header.i=@skyboo.net header.a=ed25519-sha256 header.s=v1-ed25519-20261104 header.b=UdimrM6U;
-	dkim=pass (2048-bit key) header.d=skyboo.net header.i=@skyboo.net header.a=rsa-sha256 header.s=v1-rsa-20261104 header.b=MdLH4Pj2
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261104; d=skyboo.net; c=relaxed/relaxed; r=y;
-	h=Message-ID:Date:Subject:To:From; t=1798041379; bh=RpY10BiJEWoyGaYHeeCDbWS
-	5slqxNri3OeoGjZS2gSc=; b=UdimrM6UBeFqGmQq9aY/+scngQH9Gv6DadDLmDUYJbl8qIVYYa
-	NT6l3EX44WG3MaHyNYvy3GJ/adNhmtfPMgBg==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261104; d=skyboo.net; c=relaxed/relaxed; r=y;
-	h=Message-ID:Date:Subject:To:From; t=1798041379; bh=RpY10BiJEWoyGaYHeeCDbWS
-	5slqxNri3OeoGjZS2gSc=; b=MdLH4Pj2sMETS9nOu0SOoDnRgQn85s9u/K5q0lzwOANVRCqRuS
-	+vSaqVaBOCfNTkA/lEmeIyOJO92HhW3yGjEVhy0vhGvA8Q1hd9vGgMdr1uLs2UvjPd5IPrrqd51
-	U2G03om3TLlrDDBoU+l/qrqY97DLtftls01EdONcL7xpSY9QCGhvpsaFDDfQEV29oK7tmo8hHl0
-	KtxmHitBa/kmeGAek5ESGn2yshYZ8XPT8HMGsOpBBV3UXobLCqBZSBQ30c9S+fQMfiL51j21jpw
-	TN6VeRZTRa/2J896uc5t5j8QMsJeePi2ZqWEddtTKs7mYksoRxqVJWZfK+gtoeB31hg==;
-From: =?UTF-8?q?Mariusz=20Bia=C5=82o=C5=84czyk?= <manio@skyboo.net>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Josef Bacik <josef@bacik.io>,
-	Akira Shimahara <akira215corp@gmail.com>
-Subject: [PATCH v2 2/3] w1: w1_therm: create therm_bulk_read on every bus master with sensors
-Date: Wed, 23 Dec 2026 16:56:16 +0100
-Message-ID: <20261223155619.577569-3-manio@skyboo.net>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261223155619.577569-1-manio@skyboo.net>
-References: <20261223155619.577569-1-manio@skyboo.net>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WTGpKvkU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798041456; x=1829577456;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=pUA1o9/c/KuAmlKzFCGZYEVu8zoBewrr5Wfm5GhcvEU=;
+  b=WTGpKvkUtKBvbIE6ScCVYUdk2Hk1DZO9+f+cWxauKrPDx5LJXm5QcWpx
+   e2RZZq+UNW4fHySmTzn+UIVUQT9+AM7KNDprlzPxFb+K5cLSMmYqy9wE6
+   ALAPGVpihNYc2DbHyyN+3QSyCqOql4qzWYU+pDuNAtlPbPfdtotXvkGyk
+   wbHFYTkUNmKG26v0XTDngFaq4/PYNEohDUeCcWdTyNKiprXXHfGjI5p8W
+   D9x+iqF6QRSYZDC8RhWkWUGLC+RpwR+k+xfxPx44oekCLIj3QoeOiszc3
+   f2lDUZgCH2aTSn608ykguDKS7I0iplyiDxFk6fZ4koP5XtCXiRxr8ELy6
+   A==;
+X-CSE-ConnectionGUID: 6YdGza+FTeaoc0QEiKnUmA==
+X-CSE-MsgGUID: ZHi4g9PCSva9o9F7cl88dg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7199082"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7199082"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 07:57:35 -0800
+X-CSE-ConnectionGUID: Yt3uuTrAQpaZg4+DvNfLqg==
+X-CSE-MsgGUID: Kby9gQ18TsKPeH4YBsB5Jg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="20985607"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa012.fm.intel.com with ESMTP; 23 Dec 2026 07:57:32 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgOiY-000000001Nf-2jpg;
+	Wed, 23 Dec 2026 15:57:30 +0000
+Date: Wed, 23 Dec 2026 16:57:06 +0100
+From: kernel test robot <lkp@intel.com>
+To: Matt Turner <mattst88@gmail.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Dave Airlie <airlied@redhat.com>, Wu Hoi Pok <wuhoipok@gmail.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>
+Cc: oe-kbuild-all@lists.linux.dev, amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+	Matt Turner <mattst88@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH 2/5] drm/radeon: byte-swap the CP read pointer writeback
+ on big-endian
+Message-ID: <20261223165007.rH5oZzw6-lkp@intel.com>
+References: <20261222-b4-radeon-fixes-v1-2-874970a1e56d@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,126 +89,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222-b4-radeon-fixes-v1-2-874970a1e56d@gmail.com>
 
-The number of sensors supporting bulk read is counted for the whole
-module, so therm_bulk_read is created only on the master of the first
-sensor found in the system. When the last sensor goes away, the file is
-removed from the master of that sensor, which need not be the one which
-has it. Then the file stays, and opening it after w1_therm has been
-unloaded crashes the kernel, e.g. with the search disabled:
+Hi Matt,
 
-  echo <id> > w1_bus_master1/w1_master_remove  # each sensor of master 1
-  rmmod w1_therm
-  cat w1_bus_master1/therm_bulk_read
+kernel test robot noticed the following build warnings:
 
-  BUG: unable to handle page fault for address: fffffbfff40470b9
-  Oops: Oops: 0000 [#1] SMP KASAN
-  RIP: 0010:__asan_load8+0x48/0x90
-  Call Trace:
-   dev_attr_show+0x1b/0x60
-   sysfs_kf_seq_show+0x109/0x190
-   seq_read_iter+0x182/0x730
-   ...
-  Modules linked in: ds2482 w1_ds2433 w1_ds2413 wire [last unloaded: w1_therm]
+[auto build test WARNING on 1fe77ae4352dad3841cca7eba06b14d7e08d4147]
 
-Look at the list of slaves of the master instead of the counter: create
-the file for the first sensor of a bus and remove it with the last one.
-Sensors on the other buses can be converted in bulk now, too.
+url:    https://github.com/intel-lab-lkp/linux/commits/Matt-Turner/drm-radeon-use-the-PCI-bus-address-of-BAR-0-as-the-VRAM-base/20261222-152012
+base:   1fe77ae4352dad3841cca7eba06b14d7e08d4147
+patch link:    https://lore.kernel.org/r/20261222-b4-radeon-fixes-v1-2-874970a1e56d%40gmail.com
+patch subject: [PATCH 2/5] drm/radeon: byte-swap the CP read pointer writeback on big-endian
+config: x86_64-randconfig-2301-20261223 (https://download.01.org/0day-ci/archive/20261223/20261223165007.rH5oZzw6-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223165007.rH5oZzw6-lkp@intel.com/reproduce)
 
-Fixes: 57c76221d5af ("w1_therm: adding bulk read support to trigger multiple conversion on bus")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Mariusz Białończyk <manio@skyboo.net>
----
- drivers/w1/slaves/w1_therm.c | 46 +++++++++++++++++++++++-------------
- 1 file changed, 29 insertions(+), 17 deletions(-)
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261223165007.rH5oZzw6-lkp@intel.com/
 
-diff --git a/drivers/w1/slaves/w1_therm.c b/drivers/w1/slaves/w1_therm.c
-index f1611514c9dc..a5edd6d056a5 100644
---- a/drivers/w1/slaves/w1_therm.c
-+++ b/drivers/w1/slaves/w1_therm.c
-@@ -44,9 +44,6 @@
- static int w1_strong_pullup = 1;
- module_param_named(strong_pullup, w1_strong_pullup, int, 0);
- 
--/* Counter for devices supporting bulk reading */
--static u16 bulk_read_device_counter; /* =0 as per C standard */
--
- /* This command should be in public header w1.h but is not */
- #define W1_RECALL_EEPROM	0xB8
- 
-@@ -919,6 +916,29 @@ static bool bulk_read_slave(struct w1_slave *sl)
- 	return device_family(sl) && sl->family_data && bulk_read_support(sl);
- }
- 
-+/**
-+ * bulk_read_other() - check if another slave of the bus supports bulk read
-+ * @sl: a slave which is not on the list of the master
-+ *
-+ * Return: true if therm_bulk_read is needed on the master without @sl
-+ */
-+static bool bulk_read_other(struct w1_slave *sl)
-+{
-+	struct w1_slave *other;
-+	bool found = false;
-+
-+	mutex_lock(&sl->master->list_mutex);
-+	list_for_each_entry(other, &sl->master->slist, w1_slave_entry) {
-+		if (bulk_read_slave(other)) {
-+			found = true;
-+			break;
-+		}
-+	}
-+	mutex_unlock(&sl->master->list_mutex);
-+
-+	return found;
-+}
-+
- /**
-  * conversion_time() - get the Tconv for the slave
-  * @sl: device to get the conversion time
-@@ -1002,11 +1022,8 @@ static int w1_therm_add_slave(struct w1_slave *sl)
- 	SLAVE_SPECIFIC_FUNC(sl) = sl_family_conv;
- 
- 	if (bulk_read_support(sl)) {
--		/*
--		 * add the sys entry to trigger bulk_read
--		 * at master level only the 1st time
--		 */
--		if (!bulk_read_device_counter) {
-+		/* add the sys entry to trigger bulk_read on the master once */
-+		if (!bulk_read_other(sl)) {
- 			int err = device_create_file(&sl->master->dev,
- 				&dev_attr_therm_bulk_read);
- 
-@@ -1015,8 +1032,6 @@ static int w1_therm_add_slave(struct w1_slave *sl)
- 				"%s: Device has been added, but bulk read is unavailable. err=%d\n",
- 				__func__, err);
- 		}
--		/* Increment the counter */
--		bulk_read_device_counter++;
- 	}
- 
- 	/* Getting the power mode of the device {external, parasite} */
-@@ -1051,13 +1066,10 @@ static void w1_therm_remove_slave(struct w1_slave *sl)
- {
- 	int refcnt = atomic_sub_return(1, THERM_REFCNT(sl->family_data));
- 
--	if (bulk_read_support(sl)) {
--		bulk_read_device_counter--;
--		/* Delete the entry if no more device support the feature */
--		if (!bulk_read_device_counter)
--			device_remove_file(&sl->master->dev,
--				&dev_attr_therm_bulk_read);
--	}
-+	/* Delete the entry if no more device on the bus supports the feature */
-+	if (bulk_read_support(sl) && !bulk_read_other(sl))
-+		device_remove_file(&sl->master->dev,
-+				   &dev_attr_therm_bulk_read);
- 
- 	while (refcnt) {
- 		msleep(1000);
+sparse warnings: (new ones prefixed by >>)
+>> drivers/gpu/drm/radeon/ni.c:1454:24: sparse: sparse: cast to restricted __le32
+
+vim +1454 drivers/gpu/drm/radeon/ni.c
+
+  1447	
+  1448	u32 cayman_gfx_get_rptr(struct radeon_device *rdev,
+  1449				struct radeon_ring *ring)
+  1450	{
+  1451		u32 rptr;
+  1452	
+  1453		if (rdev->wb.enabled)
+> 1454			rptr = le32_to_cpu(rdev->wb.wb[ring->rptr_offs/4]);
+  1455		else {
+  1456			if (ring->idx == RADEON_RING_TYPE_GFX_INDEX)
+  1457				rptr = RREG32(CP_RB0_RPTR);
+  1458			else if (ring->idx == CAYMAN_RING_TYPE_CP1_INDEX)
+  1459				rptr = RREG32(CP_RB1_RPTR);
+  1460			else
+  1461				rptr = RREG32(CP_RB2_RPTR);
+  1462		}
+  1463	
+  1464		return rptr;
+  1465	}
+  1466	
+
 -- 
-2.47.3
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
