@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031947;
-	b=vBGfDdTIi2ycj08SV9aslX2eqiubOZ4TDVtSkZiAwYHs/6C2i60UuhVOD02BPDF3knXX
-	 UTozQ5yd/o7vZRISXXxYESpZZEnxpp6TUpeXbCSLaZOIV7XJKpD/cV5A/VRzFtbK393Et
-	 KZIRt3nmRIWzp01caosvI7DstFFJgJnBYpYTQCODZwo9gMwLFKNDK/bQlZ+gssKII3yIQ
-	 pOkZTFjBfrBBkK936oanCB747M8Zq4hI7ufI4MxgKZuTqfZGwxUJpGpyw+0hUPNGA/xd3
-	 gw6V5KIztn6D8W6HY44HMKZoWTsniiA+r3kg5ONpCjwuOvONuo/8ZQwg6ScCvVkKEoA==
+	t=1798031966;
+	b=cyRJt2jW1LtfFetacZyu4Rm7c1xSAygyW2xj2rY1OxPNgAUCbua3IoNkzAf+8Hpx7eEp
+	 R+Vnq74Q48nAaoh6xWO4j5EWpLzbpJLiNcZUHWxStYLQ444LriZdV9zBWF1w8CtA7AzJU
+	 GIfXjsRz79KzvzQD/mQYCNOakFokqvN+tcecZ7PP2xH9lev7fXyRd+GxM27Nv8GOf08xT
+	 sYtkMm6ioJChst92vY4srF6lpczmvnlHWrhjk3avebAoHp2XNLVVvUXfmGLxWpPLFmQjb
+	 LPjb0iI7oiAXrkrxIStFj17ECOiXVODep1O2/ToN9DlWuCkJeCTQBjd3J2Cy10EPEfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031947;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031966;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tqlbCcgY4OU0kaWQ+Uzm6DEfjI73eCq45c6PA2OSKbw=;
-	b=sWiLeN/VGqje7eeA+2Z8opGT8yU9uUCikaiWKwhFBCHuCvvPutWEb4jBTpQ8Y9V56rsH
-	 teZxD5z/xxUQdLrACtdCjvlI32C2YH3xYEKRbGxNDc/FqrALEdxdDGHIYGg7fTwSRl9pJ
-	 wnZP7VI3Klsg9zFu3lhZSnT68N9iwppNYM/0UAGjK1honuvxJ1EFiXwQtJ+zOZ4ShIwqM
-	 TgHDuJS9SCFA2rh08x3dALoReJcmChlMBSMmv2Qy7rP7g4ESTjOPGTJY/gMOMtRSktPnI
-	 Nu8phzGoizWbOKaHPtNZHkS5SgppZCOgixOupfX7VwGX263wDvDYKK/C0U2AHr99bEA==
+	bh=GOYKnqW8S76bRaqexDNb7rwAWZ/9y4fBofwyOG/gKXc=;
+	b=RXEJYiVXe0q9CwZ3BgUI2H6Q6sP8SXRJYueOPJDs1w6ESOrxZWxlv9HAOaTjy3myjGtR
+	 AkxsxGZVQj0mNJaXY8wUK2KVYme0rOwX0lKUiRwA9CswsanAMilKdEuTvtyJ/sF+CfUTn
+	 eTJ7kNckb2Ld6A7h7gbBqcQqTUnIscjey6QU5D6flVee0VDeVU7TxzYEVO9369l7Krkih
+	 0I0BSnIvfYWdTyd3aJYhw/7vzI4V9fkMrTJc+k3TcQYmc9zehukttiuhCyw8IhLrCzH5b
+	 4Lo72Xxj5juGYb7CBkfdtsZLhe/LnegPEPD03UR35Ewjla7xxSDLQvLIBdYaMzo8fCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=inria.fr;
 	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=YR6lsCtU;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b="AtAH/Ww2";
 	arc=none smtp.remote-ip=192.134.164.81
 Received: from mail2-smtp-roc.national.inria.fr (mail2-smtp-roc.national.inria.fr [192.134.164.81])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB1A8606A684
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:19:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB1A8606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C98C6606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:19:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C98C6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=YR6lsCtU
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=AtAH/Ww2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=inria.fr; s=dc;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=tqlbCcgY4OU0kaWQ+Uzm6DEfjI73eCq45c6PA2OSKbw=;
-  b=YR6lsCtU9JzNvOclv5thoedeBiFIKCw4Zzg5uIv9KWjHVgfYRz/rjppb
-   22zlDCTkXb4SsARS4NdHOYY2vVeHb0qzgnq8Isrn3cj8kvwCG1+Fd/hos
-   JmmX4IjvXOc8vDsGXAlvagfySCrpPGdSYiM4mrwk5Dldixg6Z8JAXi8ci
-   8=;
-X-CSE-ConnectionGUID: 3YrPHmivS2qNEjxgIIXALg==
-X-CSE-MsgGUID: jfnzCVp4QRuskmCNliZBXw==
+  bh=GOYKnqW8S76bRaqexDNb7rwAWZ/9y4fBofwyOG/gKXc=;
+  b=AtAH/Ww2NUmugY7lGnuc3yuRbH/LZJ7+IL/KOnB480ENL6pUrKyOrKDj
+   pXChAGto7Ze7dvWZbWVAb0gWtnoDrt+t1xY6Z7F0N7tZc1XMhpXrS7pQi
+   mUM4K2DewdTHcY9QB2l4lXrfVwXiqbxHvs+QTq8xSOv78Ql+dBKpPGn5S
+   U=;
+X-CSE-ConnectionGUID: NuyeK6e4SdyOPLTFxkjGuw==
+X-CSE-MsgGUID: s6vof9fbRxSfjDO00E5YqQ==
 Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
 X-IronPort-AV: E=Sophos;i="6.29,122,1794870000"; 
-   d="scan'208";a="311753714"
+   d="scan'208";a="311753752"
 Received: from nr-lil-536.grid5000.fr (HELO gros-76.nancy.grid5000.fr) ([194.254.60.35])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 14:19:05 +0100
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 14:19:21 +0100
 From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
 To: Frederic Weisbecker <frederic@kernel.org>,
 	Kees Cook <kees@kernel.org>,
@@ -76,9 +76,9 @@ Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
 	linux-kernel@vger.kernel.org,
 	linux-mm@kvack.org,
 	Keisuke Nishimura <keisuke.nishimura@inria.fr>
-Subject: [PATCH v2 2/4] sched/cputime: Flush pending vtime when TASK_DEAD
-Date: Wed, 23 Dec 2026 14:18:30 +0100
-Message-Id: <20261223131830.478701-2-keisuke.nishimura@inria.fr>
+Subject: [PATCH v2 3/4] sched/cputime: Flush pending user and guest vtime at exit
+Date: Wed, 23 Dec 2026 14:18:32 +0100
+Message-Id: <20261223131830.478701-3-keisuke.nishimura@inria.fr>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261223131830.478701-1-keisuke.nishimura@inria.fr>
 References: <20261223131830.478701-1-keisuke.nishimura@inria.fr>
@@ -93,54 +93,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With generic vtime, CPU time below TICK_NSEC stays pending in
-task_struct->vtime when a task is switched out. If the task exits, the
-time is lost.
+With generic vtime, an exiting task calls __exit_signal() in VTIME_SYS.
+task_cputime() then only adds the pending system time, so the pending
+user time of an exiting thread is lost from the thread group's utime.
 
-Flush pending user, system, and guest vtime when the task is dead.
+Flush pending user and guest vtime in do_exit(). The task does not return
+to userspace, so only system time can become pending after this.
 
 This bug was found with the help of verification and testing. I used
 coding agents to help write this patch.
 
 Fixes: 2a42eb9594a1 ("sched/cputime: Accumulate vtime on top of nsec clocksource")
-Suggested-by: Frederic Weisbecker <frederic@kernel.org>
 Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
 ---
 v2:
-- Split the fork and exit fixes into separate patches (Frederic)
-- Flush pending vtime only when prev is TASK_DEAD (Frederic)
+- New patch.
 ---
- kernel/sched/cputime.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ include/linux/vtime.h  |  2 ++
+ kernel/exit.c          |  2 ++
+ kernel/sched/cputime.c | 23 +++++++++++++++++++++++
+ 3 files changed, 27 insertions(+)
 
+diff --git a/include/linux/vtime.h b/include/linux/vtime.h
+index 82825e775499..82a27f9d951a 100644
+--- a/include/linux/vtime.h
++++ b/include/linux/vtime.h
+@@ -18,12 +18,14 @@ extern void vtime_user_exit(struct task_struct *tsk);
+ extern void vtime_guest_enter(struct task_struct *tsk);
+ extern void vtime_guest_exit(struct task_struct *tsk);
+ extern void vtime_init_idle(struct task_struct *tsk, int cpu);
++extern void vtime_exit_task(struct task_struct *tsk);
+ #else /* !CONFIG_VIRT_CPU_ACCOUNTING_GEN  */
+ static inline void vtime_user_enter(struct task_struct *tsk) { }
+ static inline void vtime_user_exit(struct task_struct *tsk) { }
+ static inline void vtime_guest_enter(struct task_struct *tsk) { }
+ static inline void vtime_guest_exit(struct task_struct *tsk) { }
+ static inline void vtime_init_idle(struct task_struct *tsk, int cpu) { }
++static inline void vtime_exit_task(struct task_struct *tsk) { }
+ #endif
+ 
+ static inline bool vtime_generic_enabled_cpu(int cpu)
+diff --git a/kernel/exit.c b/kernel/exit.c
+index d5e7bc2af804..125b1923a074 100644
+--- a/kernel/exit.c
++++ b/kernel/exit.c
+@@ -71,6 +71,7 @@
+ #include <linux/unwind_deferred.h>
+ #include <linux/uaccess.h>
+ #include <linux/pidfs.h>
++#include <linux/vtime.h>
+ 
+ #include <uapi/linux/wait.h>
+ 
+@@ -923,6 +924,7 @@ void __noreturn do_exit(long code)
+ 
+ 	seccomp_filter_release(tsk);
+ 
++	vtime_exit_task(tsk);
+ 	acct_update_integrals(tsk);
+ 	group_dead = atomic_dec_and_test(&tsk->signal->live);
+ 	if (group_dead) {
 diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
-index 17f3cbd5d403..822c55a5e4a0 100644
+index 822c55a5e4a0..8241fb37df0d 100644
 --- a/kernel/sched/cputime.c
 +++ b/kernel/sched/cputime.c
-@@ -1001,6 +1001,23 @@ void vtime_task_switch_generic(struct task_struct *prev)
- 		__vtime_account_idle(vtime);
- 	else
- 		__vtime_account_kernel(prev, vtime);
-+
-+	if (unlikely(READ_ONCE(prev->__state) == TASK_DEAD)) {
-+		if (vtime->utime) {
-+			account_user_time(prev, vtime->utime);
-+			vtime->utime = 0;
-+		}
-+		if (vtime->stime) {
-+			account_system_index_time(prev, vtime->stime,
-+						  CPUTIME_SYSTEM);
-+			vtime->stime = 0;
-+		}
-+		if (vtime->gtime) {
-+			account_guest_time(prev, vtime->gtime);
-+			vtime->gtime = 0;
-+		}
-+	}
-+
- 	vtime->state = VTIME_INACTIVE;
- 	vtime->cpu = -1;
+@@ -1036,6 +1036,29 @@ void vtime_task_switch_generic(struct task_struct *prev)
  	write_seqcount_end(&vtime->seqcount);
+ }
+ 
++/*
++ * Flush the pending user and guest time of the exiting current task. It does
++ * not return to userspace, so only system time can become pending after this.
++ */
++void vtime_exit_task(struct task_struct *tsk)
++{
++	struct vtime *vtime = &tsk->vtime;
++	unsigned long flags;
++
++	local_irq_save(flags);
++	write_seqcount_begin(&vtime->seqcount);
++	if (vtime->utime) {
++		account_user_time(tsk, vtime->utime);
++		vtime->utime = 0;
++	}
++	if (vtime->gtime) {
++		account_guest_time(tsk, vtime->gtime);
++		vtime->gtime = 0;
++	}
++	write_seqcount_end(&vtime->seqcount);
++	local_irq_restore(flags);
++}
++
+ void vtime_init_idle(struct task_struct *t, int cpu)
+ {
+ 	struct vtime *vtime = &t->vtime;
 -- 
 2.34.1
 
