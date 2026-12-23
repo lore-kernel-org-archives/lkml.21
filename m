@@ -1,54 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797985304;
-	b=LU6dqWMa6l7DqcuAFu3C+eO3w8ezh88BApZlhvRIkSl4n7Ykyr/fd/Bd59c9UBEwAw3+
-	 xMVAEokJytUWRGAy80/fphBFrJO1ozTJFRG12E4/rHMibZD4h9PivhKnjqEaJrbmiTc4t
-	 cgv/WI62wdLjf9R9kLd7Fj1hPhXtybADXkSNesj2sMqbna8HarKXD2pLB2Q8+xolJun0A
-	 TPqICnk/D6PgZ/O2QSL1XqK+v99VpT4nHCTYfIk0YF5PhOVMnrwnGgTebdi0nOyrM2w41
-	 9J3E3MpNIF2+b0PUaDq4JruIk+uiBoI6fjT9rAt3bbcpDKwstvqTBOI1q3L+OuYqlJw==
+	t=1797985322;
+	b=2mjDJ8OZ141r8qdrF7nijTVHhYe4kj68qgx/jkp6FBVfoRP9VaTyjechCy1Yf0qaT2gY
+	 l9+n+HZXpaEn/3hjvQJV0CfXbNbsfS4TAXBKM1W0PgYAKSSbUBKAZgJz2yboGGwrrBtE0
+	 l8azN1SeaaqLkDbVTZa+3BAStQD77Ww+ylSdK7OuVu+yCGeVpcG1Mu6rdeVvNLgXRDdqD
+	 pR98di2hUEsM5utH/2fYoRHFuSx8/M5ewfOj0MToHkwLKDmlaubRFX3mSCT9GxtbeIUrg
+	 fbI//ERKmss3EOukBSZ9RQxeQtDVP+BtKY1YFNLxNbXXSzEQtyEd+s5Ku5rGf6ICiiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797985304;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=kTTE+jPIuO45BOHCpFV2mhmVggfD4ggskkfMIUnKXNg=;
-	b=P5RtQ+2ps2L3HGMdTCcb9or/V/8hCriO6d3u1ucOK8GJR6o81XH74PZRS1CzBappPrX1
-	 2VHawi2H3crqs6aj4Xc8rB2yPl0GdrNjOX3HKHKGvQwpJP0m0IbrbyIKh+tcgxilfHlQR
-	 +fyZckbOeO87zg8g61YqLxEYXU0oBOVKGzxU8OCuDHmcGGV0bRobGMnT1jsopWzL6K/U/
-	 brQWY69Dlos9QOOz1m74hu3FY4lZXSPVhvbwbSXm3VNmu0QjFCd95W9fmz1YDq0+bCjcY
-	 n1Yg8hilcKzpAReg3H1tO3kI96PWhrzP8PVXeDQv49EDxdMxFeUnX+9QazP2bTcXvIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985322;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=2JEIRSDJtHxb9OKkZWxQEjW/2ekzSFtFVmDMKkCh8A0=;
+	b=KAJO/GAa6Q/tT/1iX+EuyJX9IGgNiL32n2LLQqlURpp0zmdHm1GIE5Tdmej0hCcMnzsh
+	 yNzrHyn3u7JKpFLDdVzknXwM8wHmm0H2oxBLCVX4zkO+WdceZrV5t2MNVI2+f3fB+Zk6O
+	 UM7xWBldBsxCbP9lpnoSpjSt2eeQEnHG3EHZGasmRkyA1OIu93OONuA+WsCBMjb7dl6t/
+	 0pXVR3K6V1xZBUJqQIywNoRQUuVPthiAnd4Zujw0YXB+T2f8fpUqeJEfwZ+u5nTiW7JPi
+	 uUmU+wktjkEI6ApnhZ03KNuSgnwpdulCgKHE50stWGk8YzO1siNdXBtvKTcf+/qNnHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.203
-Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cFhIfZji;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B586D606A333
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:21:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B586D606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-580350eb90aso515006b6e.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:21:43 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53EA8606A334
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:22:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53EA8606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cFhIfZji
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38ab6e9c69bso2382269eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:22:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797985320; x=1798590120; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2JEIRSDJtHxb9OKkZWxQEjW/2ekzSFtFVmDMKkCh8A0=;
+        b=cFhIfZji7DCi7QcBrVtnAguE4726rQiklMVwX91DSwyBlhslnlo8fPKbfL6RL07a+2
+         c3/f4yWWRAe3rlbS1RexegrfvcXLBppgjBuwN422t+P8GSApuXj5pLXPLU9BWMMD8Np5
+         ELFIE5wf0cyTtaVt3DksO3DeyzwvI5PpXemIbqgEd0Mhq+1B4RUKlEud1Kfc9ci78nn5
+         pq0bIIhtrY4PP5nodOPTXhFZ9ibMEUFvX73A+iguJQo6/s26jWbDe/XK7YDRVyGY4M+r
+         wnkqLt4NG9AbAJ3lZkY2O0icmCNW4rnt3U3ASpFEaeZxpY4/ksLXD1/tHFBDBA7MNDBk
+         4TYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797985303; x=1798590103;
-        h=content-type:to:from:subject:message-id:date:mime-version
+        d=1e100.net; s=20260707; t=1797985320; x=1798590120;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kTTE+jPIuO45BOHCpFV2mhmVggfD4ggskkfMIUnKXNg=;
-        b=Z+8Jscrk2VrhU28E9z/ddJajuLhPcOqWWVuW0CzGbrcU4P6rnZRuKxlkqq7TH8p9h7
-         O0p1QlJq/1Oqp0N4xRHzn15UYD0g8gTM0y/qwq282NUU4hbrxuY6DozVY6juZ+cfegpG
-         HK+UwCEqsGln3esNbP1Iwdxoj7upIKGkIXCdKPqheIi8mzSl0ZGMkgIWlaNW9hiOz/Kp
-         qelyIKSFh0tMLHEcCLifN96m9zsqndKH2niOtHGZXywYoOBkAWGuEzMrM24OjYuNCfie
-         ntOIAGY2M+TtdsxbRaQ6WiACMjfTbjOeOBr/jU85zRw+Azp8u/Hvl+M7kEkZ66RRL/v8
-         m4mg==
-X-Forwarded-Encrypted: i=1; AL+hErGQUQaBE2/vqlUd9RV2gNxijkccIKWa8/eRJ4UKeU8PM2gcAI4Lh7bKXJAaZrXjnFOSgrVaQ8OmUGq/A8A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG/WTfhe0+JUttqZNh2RQj93wzV0RePST4INDx2eVwJZu3KezA8
-	j/GwKBQjNsWCh8tJ1ApS7hfhmMf5jDDRSWSExKMWXOMGHVwpvENyYe+DvvCWZ+hKu00TMkoyKSu
-	JgYhsAKxOW2/02IrdndLIBw7uSjfWNYkPxUXriX3Zh3DQxq1gaMXEc0W+ng0=
+        bh=2JEIRSDJtHxb9OKkZWxQEjW/2ekzSFtFVmDMKkCh8A0=;
+        b=Y+MnUa2Kxl1r03jEpKFaEBvEI+66YCI43VzDzX/Hf/gg56XK23gAB6udtfrOuxQlR7
+         2yZDlzveFtUNCNgyZW/6hrdPr3vFm5iCnYlMEjP3tNZwilNXCXDX5IlaPeBNU5OPSRDc
+         mUcjhpSA4X4Co0n4N0361aqHZYbkIP83Q4KA2DS5gTa3wut63Sb82u+kg4+ipaTjjuDd
+         Bl8T0RyZlEjF79ZB7gefkB4eh6+gs4cZIamPoXplA4Ox2/f0QnxvkVTZImX4P/iF+lIt
+         2Eg1Gv2FqGd2EBJIdnn/Dzd6Gtiw4OcHTYqC6FfDIsQaC+wHQhp0iadYfSWCMRzYiQjQ
+         Ocug==
+X-Forwarded-Encrypted: i=1; AL+hErEQMpP7ZCbP6k8ldjlANr5tLKCUtrMJjsEaIuTKod9dLhxPkbhHE8LpwkxtDb799qr3Ma35Ky1PZur0AtU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsrkZmrsjJnxhpbwkUMeIUd5HGbEYlvOMTG5xmP1IGyf51xniC
+	ECRHSmG6hHqbb2HE3+NkoLWhi0xuNPpop5IsOD6mzsO02yKTiCXpyUtDRAfpTBYZybHhMWLelAj
+	ECWRT/HyDpU1Qa5kz57+o9TySkg==
+X-Received: from dycmf5-n2.prod.google.com ([2002:a05:693c:2385:20b0:38a:a3f2:96e2])
+ (user=almasrymina job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7300:d507:b0:386:a8a1:9855 with SMTP id 5a478bee46e88-38b1487aeb9mr5629289eec.1.1797985320142;
+ Tue, 22 Dec 2026 16:22:00 -0800 (PST)
+Date: Wed, 23 Dec 2026 00:21:55 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,306 +75,82 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1b0c:b0:4f4:813c:6a21 with SMTP id
- 5614622812f47-5899c4c01efmr3442371b6e.20.1797985302776; Tue, 22 Dec 2026
- 16:21:42 -0800 (PST)
-Date: Tue, 22 Dec 2026 16:21:42 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2b1416.649a30c8.2d8e6e.03ea.GAE@google.com>
-Subject: [syzbot] [fs?] [usb?] possible deadlock in uvcg_color_matching_b_transfer_characteristics_store
-From: syzbot <syzbot+3be564657884d102ff9d@syzkaller.appspotmail.com>
-To: a.hindborg@kernel.org, andrzej.p@samsung.com, bigeasy@linutronix.de, 
-	leitao@debian.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org, nab@linux-iscsi.org, 
-	syzkaller-bugs@googlegroups.com
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261223002159.724622-1-almasrymina@google.com>
+Subject: [PATCH v5 0/4] vfio: selftests: Add BAR huge_fault write test after clear_refs
+From: Mina Almasry <almasrymina@google.com>
+To: Alex Williamson <alex@shazbot.org>, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Cc: Mina Almasry <almasrymina@google.com>, David Matlack <dmatlack@google.com>, 
+	Vipin Sharma <vipinsh@google.com>, Shuah Khan <shuah@kernel.org>, Matt Evans <matt@ozlabs.org>, 
+	Raghavendra Rao Ananta <rananta@google.com>, Samiullah Khawaja <skhawaja@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+Follow-up selftest series for commit f920bde87fe6 ("vfio/pci: pass
+FAULT_FLAG_WRITE to vmf_insert_pfn_pmd/pud()"), which Alex Williamson
+applied to vfio/next for v7.5.
 
-syzbot found the following issue on:
+Add reusable libvfio helpers for RAM-backed BAR discovery
+(vfio_pci_find_ram_bar()), transparent hugepage PMD size lookup
+(sysfs_hpage_pmd_size_get()), and procfs smaps / soft-dirty operations
+(procfs_smaps_info_get(), procfs_clear_soft_dirty()), along with a
+vfio_pci_device_test regression test exercising both read-then-write
+huge mapping upgrade and initial write faults after clearing soft-dirty
+refs.
 
-HEAD commit:    1e61db4fe7c3 Merge tag 'i2c-fixes-7.4-rc8' of git://git.ke..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=10ea40ed580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=b6d5187afb370826
-dashboard link: https://syzkaller.appspot.com/bug?extid=3be564657884d102ff9d
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-userspace arch: i386
+Changes in v5:
+- Rebase onto latest vfio/next (f920bde87fe6); drop Patch 1/3 which was
+  applied to vfio/next for v7.5.
+- Patch 1/4: Rename mem_bar -> ram_bar throughout and
+  vfio_pci_mem_bar_verify() -> vfio_pci_bar_is_ram(), return 0 / -ENOENT
+  instead of bool, and switch BAR accesses to readl()/writel() (per
+  David Matlack); use vfio_pci_cmd_set()/vfio_pci_cmd_clear() (per Vipin
+  Sharma).
+- Patch 2/4: Split hpage_pmd_size sysfs reading into lib/sysfs.c as
+  sysfs_hpage_pmd_size_get() backed by sysfs_path_get_u64() (per Vipin
+  Sharma and David Matlack).
+- Patch 3/4: Split /proc/self/smaps and /proc/self/clear_refs helpers
+  into lib/procfs.c and libvfio/procfs.h as procfs_smaps_info_get() and
+  procfs_clear_soft_dirty() (per David Matlack).
+- Patch 4/4: Update bar_write_fault_after_clear_refs to use the new
+  libvfio helpers and readl()/writel(), and remove internal kernel
+  symbol references from comments (per David Matlack).
+- Link to v4: https://lore.kernel.org/kvm/20261211190049.1029532-1-almasrymina@google.com/
 
-Unfortunately, I don't have any reproducer for this issue yet.
+Changes in v4:
+- Validate in vfio_pci_find_mem_bar() that the matched BAR is backed by
+  memory via complementary pattern write/read-back while temporarily
+  enabling and restoring PCI_COMMAND_MEMORY, per Alex Williamson and
+  David Matlack.
+- Check /proc/self/smaps on the BAR VMA for "sd" in VmFlags (present
+  before clear_refs and cleared afterward) instead of checking
+  clear_refs write() for -EINVAL, read runtime hpage_pmd_size, check
+  THPeligible, and verify inverted/restored read-back on both sub-tests,
+  per Alex Williamson.
+- Link to v3: https://lore.kernel.org/kvm/20261102230445.3993629-1-almasrymina@google.com/
 
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-1e61db4f.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/dbf3a2bd30d3/vmlinux-1e61db4f.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/7b38fff3cd89/bzImage-1e61db4f.xz
+Mina Almasry (4):
+  vfio: selftests: Add vfio_pci_find_ram_bar() helper
+  vfio: selftests: Add sysfs_hpage_pmd_size_get()
+  vfio: selftests: Add procfs helpers for smaps and soft-dirty
+  vfio: selftests: Test BAR write faults after clear_refs
 
-The issue was bisected by AI to:
-
-commit 4bb8548df632187d5db50878e71804af5f7c51ad
-Author: Andrzej Pietrasiewicz <andrzej.p@samsung.com>
-Date:   Fri Dec 11 15:06:26 2015 +0000
-
-    usb: gadget: f_tcm: add configfs support
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=5004f766-58f0-499a-9d6a-49665fe2febd
-
-AI-generated root cause summary:
-Lockdep reports a circular locking dependency caused by lock-class aliasing
-between the configfs root inode's `i_rwsem` and removable configfs subdirectory
-inodes (`&sb->s_type->i_mutex_key#25`), combined with `usbg_make_tpg()` calling
-`configfs_depend_item_unlocked()` across subsystems while holding
-`tpg_instances_lock`. In `tcm_alloc_inst()`, `tpg_instances_lock` is acquired
-under `gadget_subsys.su_mutex` -> `func_lock` during `configfs_mkdir()`, while
-in `usbg_make_tpg()` it is held across `configfs_depend_item_unlocked()`, which
-locks the configfs root inode. Lockdep merges that root inode lock with
-subdirectory `i_rwsem` locked in `vfs_rmdir()` -> `configfs_rmdir()` before
-`frag_sem`, creating a cycle with `uvc_configfs` attribute stores acquiring
-`gadget_subsys.su_mutex` under `frag_sem`. Because `d_inode(root)->i_rwsem` is
-never held across `frag_sem` or `su_mutex` and cannot be targeted by
-`vfs_rmdir()`, no real deadlock can occur without lockdep.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3be564657884d102ff9d
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+3be564657884d102ff9d@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 4bb8548df632 ("usb: gadget: f_tcm: add configfs support")
-
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Tainted: G             L     
-------------------------------------------------------
-syz.6.3453/18050 is trying to acquire lock:
-ffffffff9163f0c8 (gadget_subsys.su_mutex){+.+.}-{4:4}, at: uvcg_color_matching_b_transfer_characteristics_store+0x104/0x260 drivers/usb/gadget/function/uvc_configfs.c:3052
-
-but task is already holding lock:
-ffff888053544670 (&p->frag_sem){++++}-{4:4}, at: flush_write_buffer fs/configfs/file.c:205 [inline]
-ffff888053544670 (&p->frag_sem){++++}-{4:4}, at: configfs_write_iter+0x218/0x4e0 fs/configfs/file.c:229
-
-which lock already depends on the new lock.
+ .../selftests/vfio/lib/include/libvfio.h      |   1 +
+ .../vfio/lib/include/libvfio/procfs.h         |  15 +++
+ .../vfio/lib/include/libvfio/sysfs.h          |   3 +
+ .../lib/include/libvfio/vfio_pci_device.h     |  10 ++
+ tools/testing/selftests/vfio/lib/libvfio.mk   |   1 +
+ tools/testing/selftests/vfio/lib/procfs.c     |  91 +++++++++++++
+ tools/testing/selftests/vfio/lib/sysfs.c      |  44 ++++++
+ .../selftests/vfio/lib/vfio_pci_device.c      | 127 ++++++++++++++++++
+ .../selftests/vfio/vfio_pci_device_test.c     |  63 +++++++++
+ 9 files changed, 355 insertions(+)
+ create mode 100644 tools/testing/selftests/vfio/lib/include/libvfio/procfs.h
+ create mode 100644 tools/testing/selftests/vfio/lib/procfs.c
 
 
-the existing dependency chain (in reverse order) is:
+base-commit: f920bde87fe6c62b993e72e9a1eeb4cff7cf4268
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
--> #4 (&p->frag_sem){++++}-{4:4}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       down_write_killable+0x8e/0x240 kernel/locking/rwsem.c:1643
-       configfs_rmdir+0x3fa/0x950 fs/configfs/dir.c:1543
-       vfs_rmdir fs/namei.c:5544 [inline]
-       vfs_rmdir+0x328/0x8e0 fs/namei.c:5517
-       filename_rmdir+0x31a/0x610 fs/namei.c:5601
-       __do_sys_unlinkat fs/namei.c:5776 [inline]
-       __se_sys_unlinkat fs/namei.c:5769 [inline]
-       __ia32_sys_unlinkat+0xf5/0x130 fs/namei.c:5769
-       do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
-       __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
-       do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
-       entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
--> #3 (&sb->s_type->i_mutex_key#25){++++}-{4:4}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       down_write+0x86/0x1f0 kernel/locking/rwsem.c:1631
-       inode_lock include/linux/fs.h:1029 [inline]
-       configfs_depend_item_unlocked+0xf3/0x6a0 fs/configfs/dir.c:1268
-       usbg_make_tpg+0x251/0x610 drivers/usb/gadget/function/f_tcm.c:1701
-       target_fabric_make_tpg+0xab/0x8c0 drivers/target/target_core_fabric_configfs.c:947
-       configfs_mkdir+0x525/0xd40 fs/configfs/dir.c:1369
-       vfs_mkdir+0x36d/0x8a0 fs/namei.c:5439
-       filename_mkdirat+0x4c4/0x630 fs/namei.c:5472
-       __do_sys_mkdirat fs/namei.c:5493 [inline]
-       __se_sys_mkdirat fs/namei.c:5490 [inline]
-       __ia32_sys_mkdirat+0x88/0xc0 fs/namei.c:5490
-       do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
-       __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
-       do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
-       entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
--> #2 (tpg_instances_lock){+.+.}-{4:4}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
-       tcm_alloc_inst+0x5f/0x1e0 drivers/usb/gadget/function/f_tcm.c:2696
-       try_get_usb_function_instance+0x136/0x1f0 drivers/usb/gadget/functions.c:28
-       usb_get_function_instance+0x16/0x70 drivers/usb/gadget/functions.c:44
-       function_make+0x18c/0x3f0 drivers/usb/gadget/configfs.c:626
-       configfs_mkdir+0x525/0xd40 fs/configfs/dir.c:1369
-       vfs_mkdir+0x36d/0x8a0 fs/namei.c:5439
-       filename_mkdirat+0x4c4/0x630 fs/namei.c:5472
-       __do_sys_mkdirat fs/namei.c:5493 [inline]
-       __se_sys_mkdirat fs/namei.c:5490 [inline]
-       __ia32_sys_mkdirat+0x88/0xc0 fs/namei.c:5490
-       do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
-       __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
-       do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
-       entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
--> #1 (func_lock){+.+.}-{4:4}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
-       try_get_usb_function_instance+0x26/0x1f0 drivers/usb/gadget/functions.c:18
-       usb_get_function_instance+0x16/0x70 drivers/usb/gadget/functions.c:44
-       function_make+0x18c/0x3f0 drivers/usb/gadget/configfs.c:626
-       configfs_mkdir+0x525/0xd40 fs/configfs/dir.c:1369
-       vfs_mkdir+0x36d/0x8a0 fs/namei.c:5439
-       filename_mkdirat+0x4c4/0x630 fs/namei.c:5472
-       __do_sys_mkdirat fs/namei.c:5493 [inline]
-       __se_sys_mkdirat fs/namei.c:5490 [inline]
-       __ia32_sys_mkdirat+0x88/0xc0 fs/namei.c:5490
-       do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
-       __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
-       do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
-       entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
--> #0 (gadget_subsys.su_mutex){+.+.}-{4:4}:
-       check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
-       uvcg_color_matching_b_transfer_characteristics_store+0x104/0x260 drivers/usb/gadget/function/uvc_configfs.c:3052
-       flush_write_buffer fs/configfs/file.c:207 [inline]
-       configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
-       new_sync_write fs/read_write.c:575 [inline]
-       vfs_write+0x6af/0x1040 fs/read_write.c:667
-       ksys_write+0x12a/0x250 fs/read_write.c:719
-       do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
-       __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
-       do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
-       entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
-other info that might help us debug this:
-
-Chain exists of:
-  gadget_subsys.su_mutex --> &sb->s_type->i_mutex_key#25 --> &p->frag_sem
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  rlock(&p->frag_sem);
-                               lock(&sb->s_type->i_mutex_key#25);
-                               lock(&p->frag_sem);
-  lock(gadget_subsys.su_mutex);
-
- *** DEADLOCK ***
-
-locks held by syz.6.3453/18050: 4, on CPU#3:
- #0: ffff88802838b5f0 (&f->f_pos_lock){+.+.}-{4:4}, at: fdget_pos+0x2aa/0x380 fs/file.c:1413
- #1: ffff888023f38478 (sb_writers#13){.+.+}-{0:0}, at: ksys_write+0x12a/0x250 fs/read_write.c:719
- #2: ffff8880150e7680 (&buffer->mutex){+.+.}-{4:4}, at: configfs_write_iter+0x76/0x4e0 fs/configfs/file.c:226
- #3: ffff888053544670 (&p->frag_sem){++++}-{4:4}, at: flush_write_buffer fs/configfs/file.c:205 [inline]
- #3: ffff888053544670 (&p->frag_sem){++++}-{4:4}, at: configfs_write_iter+0x218/0x4e0 fs/configfs/file.c:229
-
-stack backtrace:
-CPU: 3 UID: 0 PID: 18050 Comm: syz.6.3453 Tainted: G             L      syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Call Trace:
- <TASK>
- __dump_stack lib/dump_stack.c:94 [inline]
- dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
- print_circular_bug.cold+0x178/0x1be kernel/locking/lockdep.c:2087
- check_noncircular+0x146/0x160 kernel/locking/lockdep.c:2219
- check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
- lock_acquire kernel/locking/lockdep.c:5942 [inline]
- lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
- __mutex_lock_common kernel/locking/mutex.c:646 [inline]
- __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
- uvcg_color_matching_b_transfer_characteristics_store+0x104/0x260 drivers/usb/gadget/function/uvc_configfs.c:3052
- flush_write_buffer fs/configfs/file.c:207 [inline]
- configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
- new_sync_write fs/read_write.c:575 [inline]
- vfs_write+0x6af/0x1040 fs/read_write.c:667
- ksys_write+0x12a/0x250 fs/read_write.c:719
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-RIP: 0023:0xf708efbc
-Code: d2 74 05 c1 e8 0c 89 02 8b 5d fc 31 c0 c9 c3 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 00 51 52 55 89 e5 0f 34 cd 80 <5d> 5a 59 c3 90 2e 8d b4 26 00 00 00 00 8d b4 26 00 00 00 00 58 b8
-RSP: 002b:00000000f547d50c EFLAGS: 00000292 ORIG_RAX: 0000000000000004
-RAX: ffffffffffffffda RBX: 0000000000000007 RCX: 0000000080000240
-RDX: 0000000000000030 RSI: 0000000000000000 RDI: 0000000000000000
-RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000292 R12: 0000000000000000
-R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
- </TASK>
-----------------
-Code disassembly (best guess):
-   0:	d2 74 05 c1          	shlb   %cl,-0x3f(%rbp,%rax,1)
-   4:	e8 0c 89 02 8b       	call   0x8b028915
-   9:	5d                   	pop    %rbp
-   a:	fc                   	cld
-   b:	31 c0                	xor    %eax,%eax
-   d:	c9                   	leave
-   e:	c3                   	ret
-   f:	90                   	nop
-  10:	90                   	nop
-  11:	90                   	nop
-  12:	90                   	nop
-  13:	90                   	nop
-  14:	90                   	nop
-  15:	90                   	nop
-  16:	90                   	nop
-  17:	90                   	nop
-  18:	90                   	nop
-  19:	90                   	nop
-  1a:	90                   	nop
-  1b:	90                   	nop
-  1c:	90                   	nop
-  1d:	90                   	nop
-  1e:	0f 1f 00             	nopl   (%rax)
-  21:	51                   	push   %rcx
-  22:	52                   	push   %rdx
-  23:	55                   	push   %rbp
-  24:	89 e5                	mov    %esp,%ebp
-  26:	0f 34                	sysenter
-  28:	cd 80                	int    $0x80
-* 2a:	5d                   	pop    %rbp <-- trapping instruction
-  2b:	5a                   	pop    %rdx
-  2c:	59                   	pop    %rcx
-  2d:	c3                   	ret
-  2e:	90                   	nop
-  2f:	2e 8d b4 26 00 00 00 	cs lea 0x0(%rsi,%riz,1),%esi
-  36:	00
-  37:	8d b4 26 00 00 00 00 	lea    0x0(%rsi,%riz,1),%esi
-  3e:	58                   	pop    %rax
-  3f:	b8                   	.byte 0xb8
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
