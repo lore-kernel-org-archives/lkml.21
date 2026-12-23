@@ -1,65 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797991654;
-	b=G1drd1W5SYXvFnK+ziBu8+aIeO6VE7nagi+z6hpS1Q3PrGmlPun2NNQL8Jg4s2Sb1OBb
-	 iSwIQDsYtJpG3u6CCad3wadZRhWblsztUqxnT7vc7KnJKEXNAU8p0zB33q5y3FAxdvaUG
-	 fF3pZeB5FFP58t386AdhC6L+a8ar1RqwfzmDu052kdbFvOAX5yLKDfFOnyAbRue1mP7qF
-	 U9XaDncsrxQMjQYBBqKvb+O9jo3YqT7IBbgjTxR40aACLqWUfRgR+0B3+aPpqEsxgcAyU
-	 BCMDEwh5ni8/Gf4QlcYTWnvnneoLtc8xLug6jA5xG+Z7PgRtCc3zQs3R0UDRBH9ViNQ==
+	t=1797991660;
+	b=lW+FbNF8Nn52BDmeUVzh7B5EzRk80ozejXGfSdCG4FmK98DyxJbbxDpMEqqls0qDtvPI
+	 2MX0AZUdJQBf8hhhH84iyCKeflxky46ZKuB6J1aOa7tzLiTj8ReXiTBRD3u6wWaxFuzRR
+	 bbD2zWEsPd4RV7FCPO2cUfB4C1/N+LmW/NlnlG2I4+6RuO2F7AJLhaGA/Ftdsix9jjMjz
+	 8nK6Qlc8yCsN8VR7rgRDxkE001cbRPg8ETyi8G6XJK3sY5hyDzCCEnv1wvp6GAc51ib2V
+	 apPWtF12d13INFi9w2bPuNBaih4XmqjBEMMGPo6wJm6M/xj1rxVY3S7H23kSwtAYUmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991654;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991660;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=l5F8n8SiMZRdkhrFxoipfWmiyXTQF3bka9wn3bPDbp0=;
-	b=tI3zvKGUVjznPrUb4wrF9rnuoMGD3Hpa4qXegTih/9sk0dBBSBUBc/54pYx2lHsmu1E5
-	 7NDkAd4U/Ca7gByCHvUAmaL5EEha3NzfbUso9dVv23qm14mTxqk1tLrIfCpXocCRHAY+n
-	 OSm2dZSggXAFas+XdXta0ObhmjivcfRMwynqHld7DElgu5veX10dMWYbXxWm7CiU0zEOp
-	 RnE1RZmSMPSwKa9HBpOf6+bog8sRqeIOIbcDmczX/bvsnnsUT4VIOwjzvZaFayevo0uCJ
-	 hgEFp68wavz4LrMSg5VtRvthRUWe/DwUslqCs5DmqbLcqFSk84ol475/DeBcY5Bcqvw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uCx8hw0k9pMlPDR5qEpV+i8XZNmqX43eM/ArdTwGDLA=;
+	b=wr5Me4UEjZt05DopHh7ja7jfkikNZQe0+Qgt3seqSUJ60/vyOz24agWD+G1jV8n69nZ+
+	 wJ+H/hzGINKUdF5JGEByXrDx4UTZS/pgUOj3VXoKmOQyAiXcpb3KVMYFvhI3HYGTzoDAC
+	 f45lwUXmzeL8slEWdjvBRPPYzvA7vkQaxEmTcEfKRGuNfT3ko4sLXDeIcpDYAgxKiWTT9
+	 yCcJBUdzEphLyLqNNo9INYTs/HGFUYGOGPJTevqsRSXFd99BSlKyb0nD3PjQ7YlmbuLsn
+	 SRxzFnKPhRQgZAoEIWvNtTfT0fMcwdsKBJEmwoPn5/O7BBNQkI8Q8Qgcvs1aI39eGSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HK3LxCKr;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PQDAI5zW;
 	arc=none smtp.remote-ip=192.198.163.11
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20B6C606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:07:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20B6C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AECAB606A333;
+	Wed, 23 Dec 2026 02:07:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AECAB606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HK3LxCKr
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PQDAI5zW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797991654; x=1829527654;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=l5F8n8SiMZRdkhrFxoipfWmiyXTQF3bka9wn3bPDbp0=;
-  b=HK3LxCKrqbSsL0TEQycJznfL1VrxDqjK2bDGTVmEDr24NMh+6ON+nFTA
-   2VWVHB25IDAniu97jbA8EaA0PiN0WNwJLPmn7HUMhCP9RFcpvu+5yQCuM
-   caDY40RsWLUXSzCogoRy02eZvh7wnY7mIONWWhHRMYAznUbS2iV/sl0ng
-   dGQTVY8ikAu2XLNP59TvQ2WpCwLVgs6yaAURHi+3PpNAxGDmErtmeUKhD
-   YZ50UP/ScNHRl5rwZYNfKaWCzOzRLsmGamHwIq1ZOlTvHLEz6U3cdLfWo
-   MmN8G5KmJXD0o+g6RKevbKIpPhiZg5vEM/QFubat/b4Nydwt2gxgkBzx7
-   A==;
-X-CSE-ConnectionGUID: 1onWFqQmR86fuSRHOlmtcA==
-X-CSE-MsgGUID: WyKwH+ItQpaP/YMk0KHDFA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7022512"
+  t=1797991660; x=1829527660;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=uCx8hw0k9pMlPDR5qEpV+i8XZNmqX43eM/ArdTwGDLA=;
+  b=PQDAI5zWIH001KuZw+ZUVpuq4IO/Fh8ig2XGKJECvKpYLgFdJPm/X6+6
+   QZcEdDq4OtHI+IcznNt2+RG3WqXH5hQxeeE9UDsO33z2NMINrR70/QV4n
+   lLvYimlG7CyAVNTP6obU2kpGO1QVRbnU3IrogASlfYOr8llOLViZy0MGi
+   DZIxPOrAEPBNrEYdu/XbMVe7gP6LQVLgHpr/5chtYl0Ia+j/7YrE3OStL
+   PSnmBwNPiUoxnyq7HQIGZEKkVObfuhNP40lxN7TW4yrsGUS9IluHBJb+U
+   kE8AWrhauMJMymSOnxTOiyLffYzfEGQtc7mlPF75VTYCnYHVVrvjCcFsU
+   Q==;
+X-CSE-ConnectionGUID: OcTSNIF3TxGOQjZDpK8zLA==
+X-CSE-MsgGUID: GCkNu3lUS228nH5LIazYOg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7022522"
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7022512"
+   d="scan'208";a="7022522"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:07:34 -0800
-X-CSE-ConnectionGUID: 17QWIxtNR3q9VTvFBV7EQQ==
-X-CSE-MsgGUID: 3rri3VtaSe+38zHwe0/Vkg==
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:07:40 -0800
+X-CSE-ConnectionGUID: K/DVxfSKQ5m5rwCgjR+tBg==
+X-CSE-MsgGUID: azjERRa3S2ur9jlRbJJjRQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="19890580"
+   d="scan'208";a="19890591"
 Received: from emr-371.sh.intel.com ([10.112.106.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:07:31 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:07:37 -0800
 From: Baoli Zhang <baoli.zhang@linux.intel.com>
 To: intel-xe@lists.freedesktop.org,
 	intel-gfx@lists.freedesktop.org
@@ -72,11 +73,14 @@ Cc: dri-devel@lists.freedesktop.org,
 	simona@ffwll.ch,
 	arvind.yadav@intel.com,
 	himal.prasad.ghimiray@intel.com,
-	Baoli Zhang <baoli.zhang@linux.intel.com>
-Subject: [PATCH v2 0/2] drm/xe: Fix binding a DONTNEED VMA whose BO has no pages
-Date: Wed, 23 Dec 2026 10:07:22 +0800
-Message-ID: <20261223020724.3967107-1-baoli.zhang@linux.intel.com>
+	Baoli Zhang <baoli.zhang@linux.intel.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] drm/xe: Fix NULL sg table dereference when binding a DONTNEED VMA
+Date: Wed, 23 Dec 2026 10:07:23 +0800
+Message-ID: <20261223020724.3967107-2-baoli.zhang@linux.intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261223020724.3967107-1-baoli.zhang@linux.intel.com>
+References: <20261223020724.3967107-1-baoli.zhang@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,70 +92,162 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When part of a DONTNEED VMA is unbound after the shrinker moved its BO
-to system memory, the remaining prev and next VMAs are bound without
-validating the BO, and that BO has no sg table.
+Syzkaller hit a WARNING and then a NULL pointer dereference in
+xe_pt_stage_bind() on Nova Lake. To reproduce it, bind a system memory
+BO, run the shrinker with "echo 2 > /proc/sys/vm/drop_caches", madvise
+the range DONTNEED, and then unbind part of it:
 
-Patch 1 fixes the resulting NULL sg table dereference in
-xe_pt_stage_bind(), with the helper Matt suggested: a BO in XE_PL_SYSTEM
-is bound like a purged one. Patch 2 fixes a page fault loop on
-fault-mode VMs that shows up once patch 1 is in: the remnants were
-marked valid even though they have no pages.
+  WARNING: drivers/gpu/drm/xe/xe_res_cursor.h:219 at xe_pt_stage_bind+0x1d31/0x20e0 [xe]
+  ...
+  Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
+  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+  RIP: 0010:xe_pt_stage_bind+0x1b0d/0x20e0 [xe]
+  Call Trace:
+   bind_op_prepare+0x345/0xae0 [xe]
+   op_prepare+0x941/0xab0 [xe]
+   xe_pt_update_ops_prepare+0x3ab/0x650 [xe]
+   ops_execute.part.0+0x2cf/0x1cc0 [xe]
+   ops_execute+0x2f0/0x470 [xe]
+   vm_bind_ioctl_ops_execute+0x39a/0x770 [xe]
+   xe_vm_bind_ioctl+0x1ebc/0x2460 [xe]
 
-The IGT is "tests/intel/xe_madvise: Add tests for partial unbind of a
-DONTNEED VMA", reviewed by Matt:
-https://lore.kernel.org/all/20261218063317.109394-1-baoli.zhang@linux.intel.com/
+The shrinker moves the BO from XE_PL_TT to XE_PL_SYSTEM and unmaps its
+sg table. The partial unbind is a remap, and the new prev and next VMAs
+keep the DONTNEED attribute. Since commit 23fb2ea56cb4f
+("drm/xe/madvise: Track purgeability with BO-local counters"),
+vma_lock_and_validate() skips validation for a VMA that isn't WILLNEED,
+so the BO is still in XE_PL_SYSTEM when the remnants are bound.
+xe_pt_stage_bind() only special-cases purged BOs, so it passes the NULL
+sg table to xe_res_first_sg().
 
-Tested on NVL-H (8086:d742) with drm-xe-next 98209c0af1b6, KASAN and
-swap enabled:
+The check is on the VMA attribute, not on the BO, so this also happens
+when another VMA keeps the BO WILLNEED.
 
-                                   drm-xe-next  + patch 1   + patch 1-2
-  partial-unbind-dontneed-rebind          pass                     pass
-  ...-rebind-scratch                      pass                     pass
-  ...-shrunk                              oops                     pass
-  ...-shrunk-mixed                        oops                     pass
-  ...-shrunk-scratch                      oops                     pass
-  fault-mode VM, unbind the middle        oops   exec stalls       pass
-  of the VMA, then WILLNEED and a
-  GPU write to both remnants
+Fix it by binding a BO in XE_PL_SYSTEM the same way as a purged one:
+clear the PTEs, or use scratch PTEs on a scratch VM. Add
+xe_bo_is_no_dma() for this and use it in place of the purged checks in
+xe_pt.c and xelp_pte_encode_vma(). A bind only sees a BO in
+XE_PL_SYSTEM if it skipped validation, and the move there marked the BO
+evicted, so these VMAs get rebound to real pages once the BO is
+validated again. A DONTNEED BO that is still in XE_PL_TT keeps its
+mapping.
 
-- oops: the WARNING at xe_res_cursor.h:219 in xe_pt_stage_bind(),
-  followed by a KASAN null-ptr-deref.
-- exec stalls: the GPU keeps faulting on the remnants, about 290k VMA
-  page faults in 5 seconds.
-- With both patches, the five IGT subtests passed 20 rounds in a row,
-  all of xe_madvise passed (13 pass, 3 skip; the atomic-* tests need
-  VRAM), and there was nothing in dmesg.
-- The fault-mode case is a standalone test program, not in IGT.
-- Not tested: a scratch fault-mode VM. NVL can't create one; only LNL,
-  BMG and PTL set needs_scratch.
-- Both patches build with allmodconfig and W=1, each on its own.
-
-Changes in v2:
-- Patch 1: instead of clearing the PTEs of any VMA that isn't WILLNEED,
-  bind a BO in XE_PL_SYSTEM like a purged one, through a new
-  xe_bo_is_no_dma() helper (Matt). It is also used in
-  xelp_pte_encode_vma(), so a scratch VM gets scratch PTEs rather than
-  PRESENT PTEs to address 0.
-- Patch 2 is new. v1 cleared the PTEs of the remnants but left them
-  marked valid, so on a fault-mode VM they were never faulted in (found
-  by Sashiko).
-- Rebased on drm-xe-next.
-
-v1: https://lore.kernel.org/all/20261217013224.2207406-1-baoli.zhang@linux.intel.com/
-
-Baoli Zhang (2):
-  drm/xe: Fix NULL sg table dereference when binding a DONTNEED VMA
-  drm/xe: Leave a remap remnant without pages invalidated on a
-    fault-mode VM
-
+Fixes: 23fb2ea56cb4f ("drm/xe/madvise: Track purgeability with BO-local counters")
+Cc: stable@vger.kernel.org # v7.2+
+Suggested-by: Matthew Brost <matthew.brost@intel.com>
+Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
+---
  drivers/gpu/drm/xe/xe_bo.h | 17 +++++++++++++++++
- drivers/gpu/drm/xe/xe_pt.c | 39 ++++++++++++++++++++++++++------------
+ drivers/gpu/drm/xe/xe_pt.c | 16 ++++++++--------
  drivers/gpu/drm/xe/xe_vm.c |  5 +++--
- 3 files changed, 47 insertions(+), 14 deletions(-)
+ 3 files changed, 28 insertions(+), 10 deletions(-)
 
-
-base-commit: 98209c0af1b6728dbf0f9092b0c970016ad9faaf
+diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
+index 05144fa9d8b35..0cbb23c1cfaf4 100644
+--- a/drivers/gpu/drm/xe/xe_bo.h
++++ b/drivers/gpu/drm/xe/xe_bo.h
+@@ -660,4 +660,21 @@ static inline bool xe_bo_is_mem_type(struct xe_bo *bo, u32 mem_type)
+ 	xe_bo_assert_held(bo);
+ 	return bo->ttm.resource->mem_type == mem_type;
+ }
++
++/**
++ * xe_bo_is_no_dma() - Whether the bo has no pages to map into a VM
++ * @bo: The bo to check, may be NULL.
++ *
++ * A purged bo has no backing store. A bo in XE_PL_SYSTEM has no sg table:
++ * binding a VMA that isn't WILLNEED, such as a remap remnant of a DONTNEED
++ * VMA, or faulting it in on a scratch VM doesn't validate the bo, so it may
++ * still be where the shrinker or an eviction left it.
++ *
++ * Context: Caller must hold the bo's dma-resv lock
++ * Return: true if @bo is non-NULL and has no pages to map, false otherwise.
++ */
++static inline bool xe_bo_is_no_dma(struct xe_bo *bo)
++{
++	return bo && (xe_bo_is_purged(bo) || xe_bo_is_mem_type(bo, XE_PL_SYSTEM));
++}
+ #endif
+diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
+index 76066cb22fc8b..8dd3d306ba764 100644
+--- a/drivers/gpu/drm/xe/xe_pt.c
++++ b/drivers/gpu/drm/xe/xe_pt.c
+@@ -458,8 +458,8 @@ static bool xe_pt_hugepte_possible(u64 addr, u64 next, unsigned int level,
+ 	if (!xe_pt_covers(addr, next, level, &xe_walk->base))
+ 		return false;
+ 
+-	/* null VMA's and purged BO's do not have dma addresses */
+-	if (xe_vma_is_null(xe_walk->vma) || (bo && xe_bo_is_purged(bo)))
++	/* null VMA's and BO's without pages do not have dma addresses */
++	if (xe_vma_is_null(xe_walk->vma) || xe_bo_is_no_dma(bo))
+ 		return true;
+ 
+ 	/* if we are clearing page table, no dma addresses*/
+@@ -493,8 +493,8 @@ xe_pt_scan_64K(u64 addr, u64 next, struct xe_pt_stage_bind_walk *xe_walk)
+ 	if (next > xe_walk->l0_end_addr)
+ 		return false;
+ 
+-	/* null VMA's and purged BO's do not have dma addresses */
+-	if (xe_vma_is_null(xe_walk->vma) || (bo && xe_bo_is_purged(bo)))
++	/* null VMA's and BO's without pages do not have dma addresses */
++	if (xe_vma_is_null(xe_walk->vma) || xe_bo_is_no_dma(bo))
+ 		return true;
+ 
+ 	xe_res_next(&curs, addr - xe_walk->va_curs_start);
+@@ -594,7 +594,7 @@ xe_pt_stage_bind_entry(struct xe_ptw *parent, pgoff_t offset,
+ 		struct xe_res_cursor *curs = xe_walk->curs;
+ 		struct xe_bo *bo = xe_vma_bo(xe_walk->vma);
+ 		bool is_null_or_purged = xe_vma_is_null(xe_walk->vma) ||
+-					 (bo && xe_bo_is_purged(bo));
++					 xe_bo_is_no_dma(bo);
+ 		bool is_vram = is_null_or_purged ? false : xe_res_is_vram(curs);
+ 
+ 		XE_WARN_ON(xe_walk->va_curs_start != addr);
+@@ -603,7 +603,7 @@ xe_pt_stage_bind_entry(struct xe_ptw *parent, pgoff_t offset,
+ 			pte = 0;
+ 		} else {
+ 			/*
+-			 * For purged BOs, treat like null VMAs - pass address 0.
++			 * For BOs without pages, treat like null VMAs - pass address 0.
+ 			 * The pte_encode_vma will set XE_PTE_NULL flag for scratch mapping.
+ 			 */
+ 			pte = vm->pt_ops->pte_encode_vma(is_null_or_purged ? 0 :
+@@ -811,14 +811,14 @@ xe_pt_stage_bind(struct xe_tile *tile, struct xe_vma *vma,
+ 	bool is_purged = false;
+ 
+ 	/*
+-	 * Check if BO is purged:
++	 * Check if BO is purged or has no pages (xe_bo_is_no_dma()):
+ 	 * - Scratch VMs: Use scratch PTEs (XE_PTE_NULL) for safe zero reads
+ 	 * - Non-scratch VMs: Clear PTEs to zero (non-present) to avoid mapping to phys addr 0
+ 	 *
+ 	 * For non-scratch VMs, we force clear_pt=true so leaf PTEs become completely
+ 	 * zero instead of creating a PRESENT mapping to physical address 0.
+ 	 */
+-	if (bo && xe_bo_is_purged(bo)) {
++	if (xe_bo_is_no_dma(bo)) {
+ 		is_purged = true;
+ 
+ 		/*
+diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
+index f76bc457f1389..164952452dd0a 100644
+--- a/drivers/gpu/drm/xe/xe_vm.c
++++ b/drivers/gpu/drm/xe/xe_vm.c
+@@ -1607,11 +1607,12 @@ static u64 xelp_pte_encode_vma(u64 pte, struct xe_vma *vma,
+ 
+ 	/*
+ 	 * NULL PTEs redirect to scratch page (return zeros on read).
+-	 * Set for: 1) explicit null VMAs, 2) purged BOs on scratch VMs.
++	 * Set for: 1) explicit null VMAs, 2) BOs without pages (purged, or
++	 * in system memory, see xe_bo_is_no_dma()) on scratch VMs.
+ 	 * Never set NULL flag without scratch page - causes undefined behavior.
+ 	 */
+ 	if (unlikely(xe_vma_is_null(vma) ||
+-		     (bo && xe_bo_is_purged(bo) && xe_vm_has_scratch(vm))))
++		     (xe_bo_is_no_dma(bo) && xe_vm_has_scratch(vm))))
+ 		pte |= XE_PTE_NULL;
+ 
+ 	return pte;
 -- 
 2.43.0
 
