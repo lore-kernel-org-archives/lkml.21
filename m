@@ -1,60 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797989717;
-	b=U/R9yL3GM9WATA8mSabag3CQmx100vfYKqB2rKeSPgWzkORvAavZQfOD9l7xdPM0Pu7P
-	 4ltLGBotckJ6gUXYYE9ekQ83NssFsq3/imbSg2fktP1UYLyMT6Jew8NWhxkgBdde/ykFx
-	 NQVYD1MX3kpvAp5rhZYlVpzv9THdd24aJxNTrFbLie8VCHrEd6N/cbDUV6+ztt1q4I8t9
-	 oQPVfHY4jPpA9QGoarNKIyjBSWEIw4mpTUUqAVq66Y2eFV3JK96hA+mS06+7p5fK366L9
-	 yaPHZ2YhQwJ98PWgH12sQYYOt1bgCztAn6dCiXA/al3dmlsmsuS87LMiboa1zBAqUtA==
+	t=1797990179;
+	b=KiFKLRgrkTDMCnn6f5UBvFcRzO24YgyHNQDFNxGwsMPZa839UjnB3eabKY5n7z9e/gW9
+	 zKdUiNy+wGCeodi7STv9Sd7Lj9MqUhfzmc4AyEczxNhAMWr/KS2CWI5OMNy+299Sltqrn
+	 LqXwnrATG5GRZw0lBw/nmxuj3onYY/cle5ND5jgEjBAWKLOuD1G7ln82RQgAVKopj0KDC
+	 79uJXVluQVit9LMdY4yoby3sWXltnc15p42Z0UESeTP+20HbdAdHMKdOQw5pKJeaqyRAH
+	 mLP4/KtKmqLZA2ixiP5UWPXT7UCFoeuGsDmkuP0WJ+xtiywYskTD5cKVuU4RdNtZccQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797989717;
-	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
-	 Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=1fKhePWMgKeFml99Oz/1uq5hHnOwdXn6LRWynWMCE6U=;
-	b=RTevsbeq7diXwF4XH6sJOYUel/5uxkXiilbzKONX/Ca5p6AlwnhlJjrJ1Ya88KxHNfW4
-	 TPTvjTKsEe0UkzqGNKk8kHJAF831qdYGs6RpvNO6Yh8tnIMfipfhubUQb9oHwTsBcVvck
-	 bq1TQwoB3+1flBxJHzpSy6xsBlGe/gjjifqTDCQQfrjAM1qyX2kU9mL7r+U8sgKt87vAJ
-	 cfHED4swX0vrH/d05Cq090wxHmauIeegaY0IWWWxbRPsQfymSVWGow6eiX54ZiUV94tAq
-	 p2D+XdUMpmFJfEAMVarcNsNV3fKhzZsKFHpLmJbu/kpxXtbcrmIwQsv80ZE728U/Bsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797990179;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=X7Psa+1Q+oQaelg9rIu6Q/TBl7Vn/qNZF4LPqvK8eFo=;
+	b=MntdaDFLR3QvYLwL9+yww3bpH8q95gaG1EWl2yXmcNBjIEOiyfy3GVE4YXqxc6Mn58pK
+	 d7IIyqZatuYaDEdkrQuzzBqbtFk6z/SUNna9S01ErzxKVuNt/xfUPF+oFaW9huze2ADP+
+	 dMFVmjx1RIQbIwV8woqq8ipLqgs59mYzEikJ53ppSrBBTlHIvxvY04KQ3lJ746df2X4Wa
+	 Ymm9EPSK+IWSNqbdXt5rwcFhj58hBkCzO7KEw/aQ1/+XD88plhW1yTxDgKO3tdT9aSITf
+	 SJrVhsKWUC1UaE/CsjMLs8dhJhUO3riOqJhDFDomqQ3SzfEvdm96/pdW6BTCbYGsqSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abrHVTSV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZtNWcakq;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86E3D606A337;
-	Wed, 23 Dec 2026 01:35:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6789C606A31A;
+	Wed, 23 Dec 2026 01:42:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6789C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abrHVTSV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4332E1F000D9;
-	Wed, 23 Dec 2026 01:35:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797989717;
-	bh=1fKhePWMgKeFml99Oz/1uq5hHnOwdXn6LRWynWMCE6U=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=abrHVTSVsM7tf2CpucugwWbOQAzblo4vKerZLxdKSlnQ8Q+e6gVQ2YSsTt1A5cFYh
-	 4jJVjRd0nFmBlsP3UaqUi4HSCMCRRweRhVJsSXz9iBUkOmkXHaUkF/z/yMn2e+ZdbU
-	 vEZ/Oo5QURBRQC77kZ9io4wFaMVeLCx7Iu9hAtupz9N4NRCapj4kef76m0o4QI60qm
-	 5kvK7XfthVinT2QFOmgrtTWvRGu6m9w90vOZbDYJFq8UtqDCHNX5DdmyREOGDu29yf
-	 eM7U/JsNeR7Za7o59FzrmKS+lExYxeQwgCQDtwf3G305JaHtbzhpk+VQXxBWFXR7Zy
-	 UIdqsbbpXUVXw==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 7F7443AE17BD;
-	Wed, 23 Dec 2026 01:35:15 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
- Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Steam Lin <stlin2@winbond.com>, linux-spi@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261217-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v3-0-d3ed245d2435@bootlin.com>
-References: <20261217-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v3-0-d3ed245d2435@bootlin.com>
-Subject: Re: [PATCH v3 0/3] spi: ma35d1-qspi: Fix continuous reads
-Message-Id: <179795039214.962067.11645347362868600808.b4-ty@b4>
-Date: Tue, 22 Dec 2026 14:39:52 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZtNWcakq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797990179; x=1829526179;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=X7Psa+1Q+oQaelg9rIu6Q/TBl7Vn/qNZF4LPqvK8eFo=;
+  b=ZtNWcakq7SIIkvsm0UFej3NjC9kFsb2PV7wTg/NstWz9WBks4UesZoep
+   lzb53kYXWR8/iey3XakjHKUIQ5c0D9Ux8f3pVNEGpgb1uzgpHzxqMJeXo
+   NBWzipTyIUJkcyFkCI9rL4CCCN1AZm5LbdOPp0carXHN4Abks3ohwD8pC
+   88L4SBGfKih3IWVF3z1Nt9ShKcblcWOwFVdJRB0LFZATfHvV40XI7T5Dq
+   4E8ILnk82yMGj3OvqSvZ6rfQIIyWCeT2hC3Spy1wQishmYtiy8N5clsgH
+   5rakuVmtrCk/FU2fnlyVndPD7fjLvOi75uThd07PKIuPe5mEHkUJXPH3Q
+   Q==;
+X-CSE-ConnectionGUID: Jy9BdK/ySJyoHrWBR5QsVA==
+X-CSE-MsgGUID: SpJJOYa0QXakX2srdYTuZw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7166223"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="7166223"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 17:42:58 -0800
+X-CSE-ConnectionGUID: RDG1/BOMQ3a0N/kMHqY3hw==
+X-CSE-MsgGUID: NSGrcq+PRfC5l61N7FDifA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="18908337"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 17:42:55 -0800
+Message-ID: <09685094-8f7e-48aa-a1c2-6613bcafa2ae@linux.intel.com>
+Date: Wed, 23 Dec 2026 09:42:52 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,58 +72,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 14/23] perf/x86/intel/uncore: Bound die IDs against
+ uncore_max_dies()
+To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org
+References: <20261218025839.6536-1-zide.chen@intel.com>
+ <20261218025839.6536-15-zide.chen@intel.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261218025839.6536-15-zide.chen@intel.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1589; i=broonie@kernel.org;
- h=from:subject:message-id; bh=G++LpAdcK3n6t2oPgIwKRBiCD9nehUfvgsgPANtuj1A=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLK1VYMnJhw9pCu9y8pn+RSff4nHDB7eaVrbVX3O8FVVs
- tV76RtmHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjInfsM/13Uo55eefDUoaYz
- LpO3vPZhH5/Yp08P97H7Z3e8eVCn94nhr1Crm4D+zLy2YxlZTN5V14TjEl9cPMNxu2h5XNvnaH4
- hHgA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Thu, 17 Dec 2026 17:22:52 +0100, Miquel Raynal wrote:
-> spi: ma35d1-qspi: Fix continuous reads
-> 
-> The controller is arbitrarily limiting the size of the SPI
-> accesses. Patch 1 drops that limitation, which makes it suitable for
-> flash continuous reads.
-> 
-> Patch 2 is a general improvement follow-up.
-> 
-> [...]
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
-Applied to
-
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
-
-Thanks!
-
-[1/3] spi: ma35d1-qspi: Drop a pure software limitation
-      https://git.kernel.org/broonie/spi/c/0dd33470b2d1
-[2/3] spi: ma35d1-qspi: Reschedule during long PIO transfers
-      https://git.kernel.org/broonie/spi/c/4b0a3b8482e8
-[3/3] MAINTAINERS: Add myself as Nuvoton MA35D1 SPI controller driver maintainer
-      https://git.kernel.org/broonie/spi/c/ce7b5c08f279
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+On 12/18/2026 10:58 AM, Zide Chen wrote:
+> In topology_gidnid_map() and snbep_pci2phy_map_init(), die IDs are
+> stored in pbus_to_dieid[] and subsequently used to index fixed-size
+> arrays such as pmu->boxes[die] and type->topology[die].
+>
+> On systems with sparse or out-of-spec node IDs, hardware die IDs could
+> exceed uncore_max_dies(), leading to out-of-bounds array indexing.
+>
+> Introduce uncore_die_is_valid() to check that die IDs are within
+> [0, uncore_max_dies() - 1], and treat any out-of-range IDs as offline
+> (-1) as a defensive safeguard.
+>
+> Signed-off-by: Zide Chen <zide.chen@intel.com>
+> ---
+>  arch/x86/events/intel/uncore.h       | 5 +++++
+>  arch/x86/events/intel/uncore_snbep.c | 7 ++++++-
+>  2 files changed, 11 insertions(+), 1 deletion(-)
+>
+> diff --git a/arch/x86/events/intel/uncore.h b/arch/x86/events/intel/uncore.h
+> index e8a864f6e607..8b0f11d516f6 100644
+> --- a/arch/x86/events/intel/uncore.h
+> +++ b/arch/x86/events/intel/uncore.h
+> @@ -262,6 +262,11 @@ static inline struct intel_uncore_pmu *dev_to_uncore_pmu(struct device *dev)
+>  extern int __uncore_max_dies;
+>  #define uncore_max_dies()	(__uncore_max_dies)
+>  
+> +static inline bool uncore_die_is_valid(int die)
+> +{
+> +	return die >= 0 && die < uncore_max_dies();
+> +}
+> +
+>  #define INTEL_UNCORE_EVENT_DESC(_name, _config)			\
+>  {								\
+>  	.attr	= __ATTR(_name, 0444, uncore_event_show, NULL),	\
+> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
+> index 034a1f743e79..3115bb625aad 100644
+> --- a/arch/x86/events/intel/uncore_snbep.c
+> +++ b/arch/x86/events/intel/uncore_snbep.c
+> @@ -1403,6 +1403,8 @@ static int topology_gidnid_map(int nodeid, u32 gidnid)
+>  				die_id = i;
+>  			else
+>  				die_id = topology_phys_to_logical_pkg(i);
+> +			if (!uncore_die_is_valid(die_id))
+> +				die_id = -1;
+>  			break;
+>  		}
+>  	}
+> @@ -1461,7 +1463,10 @@ static int snbep_pci2phy_map_init(int devid, int nodeid_loc, int idmap_loc, bool
+>  				break;
+>  			}
+>  
+> -			map->pbus_to_dieid[bus] = die_id = uncore_device_to_die(ubox_dev);
+> +			die_id = uncore_device_to_die(ubox_dev);
+> +			if (!uncore_die_is_valid(die_id))
+> +				die_id = -1;
+> +			map->pbus_to_dieid[bus] = die_id;
+>  			raw_spin_unlock(&pci2phy_map_lock);
+>  		}
+>  	}
