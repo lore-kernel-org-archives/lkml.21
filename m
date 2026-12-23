@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798012352;
-	b=X8JD0Sn7gfxyGw+O4SQheT/GEOjcHWHuwU+8de7Xm/z0zMN30pfubb0ZhH21Uo2Q4/LY
-	 3aApU/cT8ipJP7tAWsR8JwAeqzo1z0Wh77DbdZ/ib9ZQZkWfLR9173ivJtAiRA95ePKZM
-	 oZJcb5+h3neh1k0hX2WkoVQg7c0oWQZRvD8aZfRC0LqYvIKNW/ZTiMVfSxqaOi8Gk3EVE
-	 8exqv5lkBY/VgU+XM+2q4xdTv/DgvIrmcuo4LukLaMfbVvh2bTOH8gCUcTIOY4A3wbKaM
-	 tJBpD+nAFl+q8n32aO2gohr7veM5oQ9K7YQmIqlONqbAwwVbHEsAbEiAwEcZkfDlXQg==
+	t=1798012353;
+	b=jneirVaqQoXfKwQ0GnbiEiys7dxCK7LcCQqHd6lP9iQma+CMGmpW9sk9zxrm9SzcS0uB
+	 MWG9nzMCdbokqDADsYrLAHWp18c2fDxAYuEM9eZhbSKd25U6xrwW4/V+2TUUyJmQ1nfTr
+	 zpK2eJFCzfxr5kV7J7QI0rftUSkkMAAnYn6d/bYuE6FRDCelJy3sfpP3YPbApys+o0SpC
+	 JFD3IoNg2JgJ6uHGBJfztTzCqmRJuf49gz7YDUbj+rACOdP6z3itirdaQjhRxOtcWTIn8
+	 A6C9yJ/b5hjuxt68xcTvmddTqVlerxewnOoYbR+zZPFRRp6cYWKKw+Yx2Z49snaAC1A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798012352;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798012353;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=I9LDehnqukb0ByJvGnobfviUA5NFEGfBtIJ4sztFE4c=;
-	b=BtuJT5kibTq9KbxfSQXvA21ZYsURE01xVwYqsCC+lPbx0XnzTS0Y6RlVVQbMYfVR7sGT
-	 y71J5NTlRWKAIdzlqEq7G70S3TzPWrcALYoOTPyx+BKX+aPnfWR2EEMxAPS3gbtGKorf1
-	 LU25yKUmZH68eXjt63vRDxWVwCIqjnI4j5VSQUqgVQICb3jEArhiXsesPcDmzTO44ULM0
-	 F6JQ1DgYccChvKwkqSOWZsbk8jOWMTuWw2Qg4B99nWcvjgM7hyGrhaH5MNrlGsTaAeT/A
-	 GXCTe0s0TGv+C8+0s89uAf5Mb/WBKHUQDBwKOQ6aSrOjSULzXpQV6UGtMxMk/Hd02HA==
+	bh=EPeI6JqjxT5hLJHLagSks9EOPYwBbVpk8/+h6fkBqhE=;
+	b=EpjFST0lJwMpFyBpOz62nSRLXQGesWdP8j2Cb5FkJ1FlXiSXj1+Ctvk+m/qLrGjm8Cr/
+	 lrkaIDJXz93pDcxHSb+4KyeoxxFA62RKuIkmd1Iurv8f8y3PijR4/bBQhkHHOn+tLRgMU
+	 PEnaHXqfulcSOEqRZBBOeX9yOuLl1lW2TQTZFncKtFsKQmEcHTLzwdz5+6hNDnF/sWafO
+	 iUp8PmD8lG+2cWPh1NwseqQPXxV/EbCy2fIolxoa/neyGJfLDh29pGs2JeE+x25dDnxch
+	 HevSMY6H8a/FmIBN/GL8CWyyR4V/BHptVviNX6TI3moAUocpjJgUfkcTN1YUTrYcXSg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7IUrwFY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMdrdg4o;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C01A4606A31A;
-	Wed, 23 Dec 2026 07:52:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34E5F606A33D;
+	Wed, 23 Dec 2026 07:52:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7IUrwFY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMdrdg4o
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798012352;
-	b=lqxImKBfW4ozLS4zbp5K6l5Bx9zGYaoGAFXNXdTy2ivmH/MBWxSrRwgGhTCJRemg3jsy
-	 MwKlz+QwINsbYTuX9AmoL7j96muvVsJ7rqBls5QXBX46X12IulWOVzLxCCQVSxdE2h+cK
-	 lXtdtjHt/HmOLHYoi/K6wfl7wRWCLWgBqkq11n7rhLK2CwZYIEpWGuuD/TdICf4EI5jw9
-	 n2u097Q8yukgfivb7ee4DJMGFsobTDWf110ZlBA/X6pRZ0Sgn0qV2Jc5+vOle3diMrXzk
-	 SkYf+rpJgnCFsSGlbYqG2mv1GpTuynT4m+tMQVq6KEl8b9VuKB3o5SLykfnb/ytiW5A==
+	b=SHAoDIFKRxlLgLZS+6os73JkpWtjzXRC/Po7i5Z4jteR39VuSB4SsAjTMv+mUbt2GKak
+	 qwWv7t/wNM5xjAllZbJCD2yHahnciIXOkLAyigEpDHz/BBNm8hwGxzYduM2ZSJqZ62wKG
+	 UL8841Y1VXhrM+VK8kCYlce6Q/ca+4R9fV5p07ZeHQWJ9oFMQIQxyWkfcqp3AwajbcFrL
+	 EAAKNK/TfCywJshsoDoY5G7+FMTRxObP6XiTG2fK6SHFVfds6aJ9xbSLWmKcW5E/Uep1H
+	 mg3InDz7qdr7pFiGixODm0kuejipsLOvaqhcnL4M27Nos8p3ZkuZw2C/kGuCFUktySA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798012352;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=I9LDehnqukb0ByJvGnobfviUA5NFEGfBtIJ4sztFE4c=;
-	b=nWa9umlDN59OIkjx3kcjanqCsw7am7GcqzmoL+eoJVuLvgZvMMgyFLWXqMHVxlnSZFKq
-	 GvTz5AItX38usRjVd/iSdRW86LOEYqRtq2QxEff2Dky51/DHIqU8oz6gZvTkOOOLtyXoF
-	 chV3hQIVYrRX2oTBgHRPVP2/fNrhO6aDseuPQLkXSGKLXblXjN+FtufDAk0KNoJ7dvk0Y
-	 S5SBjch9SI0BXc9pciwnB1PYJZS+Y+1s2+S1kSiVj3nLDJVn8kgcbxYUw8JLXpi2Ka32l
-	 WxmizX61R1NgWE67Ju0nIsXOILOpWFUbhgtkHuOq5w0S0hYK8vl9Q6AhNjr9us6VShw==
+	bh=EPeI6JqjxT5hLJHLagSks9EOPYwBbVpk8/+h6fkBqhE=;
+	b=WCbii+9SvNxvjQoRTyiqAvzFsPukOz30+PtcsUqrA9zXEFUUhi0901zdtXjgAYhaRgDN
+	 YM6/+cb5pIoe00JO6z+qbwfhpVPPs4WrpCp8aLzRtXfkmoP564DnA4enBf2/vb0gOFovA
+	 WoFojV3IgfqxK6QPOv1befo7m2IEDwtOntzSd9ztxp4J0YxVAy4FvJEc4vnQ2lXnzlZbF
+	 v4+Tu2g7q8wHZ0UrpwvGDpujZuKOknYhiC74GyZiO7oMifeQ/INBQ5fT9C0seQXQOh8T5
+	 AOEezvxp/3/MR+PFl1r2lFHuiOdyx7yA8W2FfqIZurQMLrORGlWCqHnUFg6AwbycJJQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CB8CC1F000DC;
-	Wed, 23 Dec 2026 07:52:31 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 141E91F000DD;
+	Wed, 23 Dec 2026 07:52:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798012352;
-	bh=I9LDehnqukb0ByJvGnobfviUA5NFEGfBtIJ4sztFE4c=;
+	bh=EPeI6JqjxT5hLJHLagSks9EOPYwBbVpk8/+h6fkBqhE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=b7IUrwFYn3gYgQG3cX8FR1apd1o8LOJF2dLDNwifE7ze2jrEtoljuIqeBAj+BnKo8
-	 gGsOLaZJXTeQvkP4wHIL+Kc/UQXQ3OZBPU4eBdXPX0QV1urJSbLgSUOIhSXDA2l2bx
-	 bjxCiXxU2vN3X5ppHqVJpr6p1/rNBN9zUQwGvEoszpZlFbconZQMhPzAfcQxpb/nHz
-	 JfhsWJPvdl8lJboy+53AhWXg8+oILiA8mit05eCUuTLjJl2CrVe58ASCFqP87hv0Ie
-	 Et3z/vDL0++KmChD9IuX9MZkN6bysHz5Z4Fpepg2l0r5cv28E0mfYH6ir7jwPp5i2V
-	 P1zl+rk3LCcpQ==
+	b=cMdrdg4ocVTMmpGNcyg4QLZ1SDyiplv8TO6VOMGiuA5L0Azh5nTj3sdc1T8LhRu7y
+	 g5VjAxvqfLuhCypIhOASLlaDwnCYgp9Up5ZGEVQLavphMb6WDl3Pvcknnn8DL61Fff
+	 XZB+K7Fki4GYUcDtSNVrIhydwvh59ClNgbOvwmfaiw0RqQY8ZTrldUl7GsyvQ70lbA
+	 DNs5u9lcKZtj22gbC6Gv0Y4bmsahBnB+ETtiV9xp8yidHeDtqv1PjQRdQ4jFmCxMw5
+	 iAqmq7UON0PQnu7211nEwi5Ljw8XEG6h7bZxJ7PbtX1WklQ2qQav4nvIY65e2w6tf8
+	 Ltfa+kYnncgOQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4EB8956E7B;
+	by lkml.kernel.org (Postfix) with ESMTP id 8E02656E7F;
 	Wed, 23 Dec 2026 07:52:31 +0000 (UTC)
 From: Wenjie Qiao via B4 Relay <devnull+wenjie.qiao.amlogic.com@kernel.org>
-Date: Wed, 23 Dec 2026 07:52:25 +0000
-Subject: [PATCH 2/3] arm64: dts: amlogic: add IVCS HDMI TX nodes on A9
- [2/3]
+Date: Wed, 23 Dec 2026 07:52:26 +0000
+Subject: [PATCH 3/3] dt-bindings: display: add Amlogic IVCS HDMI TX [3/3]
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-ivcs-bridge-v1-2-fafd18e39de8@amlogic.com>
+Message-Id: <20261223-ivcs-bridge-v1-3-fafd18e39de8@amlogic.com>
 References: <20261223-ivcs-bridge-v1-0-fafd18e39de8@amlogic.com>
 In-Reply-To: <20261223-ivcs-bridge-v1-0-fafd18e39de8@amlogic.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -99,11 +98,11 @@ Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
  devicetree@vger.kernel.org, Wenjie Qiao <wenjie.qiao@amlogic.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798012348; l=1704;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798012348; l=3594;
  i=wenjie.qiao@amlogic.com; s=20261223; h=from:subject:message-id;
- bh=BoH03nU9Pn9tdnOj3sP4U1dXtJi51zuQzyQ55HHxIpc=;
- b=7c2KsCvj7xxAI1CQviOxFG+cgdkzMbNPu1r/eG+MytMPKW6oodpo/e7EXxADVzqhR72jbhjWa
- GgNRgSnq57gCAeuXwHeG7d21CHgGM/qtIk5v6JXckx6rk4K5WitKJnl
+ bh=Yv8ppRKXd1VqO8ga5M05gnXwcalLGRUV+rMykl5SUsY=;
+ b=/Vn7zyd9azZZg3UHHpOGv7v9SORNN+B5GrDU7wdCt2CsTHQuo4NBdWivVO56xziXyso48ghEf
+ TEIJKwM+X7PBhRqAjJrfk2cbPYdPDt8uVZdQaKLqKNfrC4fdMhtBknv
 X-Developer-Key: i=wenjie.qiao@amlogic.com; a=ed25519;
  pk=cuwaEIAXbeUkQh9w+f/oJ9ZCei1JcBeA854qs492Ab0=
 X-Endpoint-Received: by B4 Relay for wenjie.qiao@amlogic.com/20261223 with
@@ -114,60 +113,125 @@ Content-Transfer-Encoding: 7bit
 
 From: Wenjie Qiao <wenjie.qiao@amlogic.com>
 
-Add the HDMI TX HPD and DDC pin groups and the Amlogic A9 SoC HDMI TX
-controller node, including its TOP and CORE register regions and
-interrupts.
+Add the DT binding schema for the Amlogic IVCS HDMI transmitter found on
+the T7C, S7D and A9 SoCs.
+
+The transmitter is composed of a TOP control block that handles interrupts
+and the HPD signal, and a CORE block that generates the TMDS output.
+Pixel data arrives from the VENC block in 4:4:4 format, and the TMDS
+signal is driven by an external HDMI PHY.
+
+The HPD and DDC pins are muxed through a pinctrl state named "default".
 
 Signed-off-by: Wenjie Qiao <wenjie.qiao@amlogic.com>
 ---
- arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+ .../bindings/display/amlogic,ivcs-hdmi-tx.yaml     | 98 ++++++++++++++++++++++
+ 1 file changed, 98 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi
-index 78ecf139b5c2..7d7f433f29ef 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi
-@@ -184,6 +184,20 @@ gpiocc: gpio@300 {
- 					#gpio-cells = <2>;
- 					gpio-ranges = <&periphs_pinctrl 0 (AMLOGIC_GPIO_CC<<8) 2>;
- 				};
+diff --git a/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml b/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml
+new file mode 100644
+index 000000000000..70b3906f5f86
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml
+@@ -0,0 +1,98 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++# Copyright 2026 Amlogic, Inc.
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/amlogic,ivcs-hdmi-tx.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+				func-hdmitx-pins {
-+					hdmitx_hpd_pins: group-hdmitx-hpd-pins {
-+						pinmux = <AML_PINMUX(AMLOGIC_GPIO_H, 6, 1)>;
-+						bias-disable;
-+					};
++title: Amlogic IVCS HDMI TX Controller
 +
-+					hdmitx_ddc_pins: group-hdmitx-ddc-pins {
-+						pinmux = <AML_PINMUX(AMLOGIC_GPIO_H, 4, 1)>,
-+							 <AML_PINMUX(AMLOGIC_GPIO_H, 5, 1)>;
-+						bias-disable;
-+						drive-strength-microamp = <4000>;
-+					};
-+				};
- 			};
- 
- 			gpio_intc: interrupt-controller@4080 {
-@@ -279,5 +293,19 @@ uart_b: serial@1e000 {
- 				status = "disabled";
- 			};
- 		};
++maintainers:
++  - Wenjie Qiao <wenjie.qiao@amlogic.com>
 +
-+		hdmi_tx: hdmi-tx@fe300000 {
-+			compatible = "amlogic,a9-hdmi-tx";
-+			reg = <0x0 0xfe300000 0x0 0x10000>,
-+			      <0x0 0xfe310000 0x0 0x10000>;
-+			reg-names = "top",
-+				    "core";
-+			status = "disabled";
-+			interrupts = <GIC_SPI 204 IRQ_TYPE_LEVEL_HIGH>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&hdmitx_hpd_pins>, <&hdmitx_ddc_pins>;
-+		};
- 	};
- };
++description: |
++  The Amlogic IVCS HDMI transmitter is the HDMI 2.x TX encoder embedded in
++  the Amlogic T7C, S7D and A9 SoCs. It is composed of
++  - A TOP control block handling the interrupts and the HPD signal
++  - The HDMI controller CORE block generating the TMDS signal
++
++   ___________________________________
++  |            HDMI TOP               |<= HPD
++  |___________________________________|
++  |                  |                |
++  |    HDMI TX Core  | VPU interface  |<= VENC pixel stream
++  |                  |________________|
++  |___________________________________|<=> DDC
++                    |
++             External HDMI PHY  => TMDS
++
++  Pixel data arrives in "4:4:4" format from the VENC block and the VPU
++  interface block feeds it to the HDMI TX core. The TMDS output is driven
++  by the external HDMI PHY connected through the "hdmi" PHY.
++
++  The HPD and DDC pins are muxed with a pinctrl state named
++  "default".
++
++  The HDMI audio output is exposed as a sound DAI connected through the
++  port@2 graph port to the SoC audio controller.
++
++properties:
++  compatible:
++    enum:
++      - amlogic,a9-hdmi-tx
++
++  reg:
++    maxItems: 2
++
++  reg-names:
++    items:
++      - const: top
++      - const: core
++
++  interrupts:
++    maxItems: 1
++
++  pinctrl-names:
++    const: default
++
++  pinctrl-0:
++    minItems: 1
++    maxItems: 2
++    description:
++      HPD and DDC pin groups for the HDMI transmitter
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 0
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - interrupts
++  - "#address-cells"
++  - "#size-cells"
++  - pinctrl-names
++  - pinctrl-0
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    hdmi_tx: hdmi-tx@fe300000 {
++        compatible = "amlogic,a9-hdmi-tx";
++        reg = <0x0 0xfe300000 0x0 0x10000>,
++              <0x0 0xfe310000 0x0 0x10000>;
++        reg-names = "top",
++                    "core";
++        interrupts = <GIC_SPI 204 IRQ_TYPE_LEVEL_HIGH>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++        pinctrl-names = "default";
++        pinctrl-0 = <&hdmitx_hpd_pins>, <&hdmitx_ddc_pins>;
++
++    };
 
 -- 
 2.53.0
