@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798020759;
-	b=IwLLT4NDXySvGqNtO9O7iDuSs86QQXj433MILTpL97njft2BjLlyhWVYddb1BSdOH+fs
-	 fy/oeYs8OLAtwfh8k1iowrvUzCggLOMsihGiIcbJSQ9+Hkn/f+UgD9sPzD/3w+nnyL6ST
-	 u8YgJ9xiFyx6x7NEdMJI93PvGnC81cpj1jOwgvQlbIz4u6F7AvVM0xaMPpNDEKInxfFfa
-	 Hvad3M6jhDpSwGbyEZhymLrPL6jBcUmtfDfKO8asKNwx9yuzoNOhorYd38lNqzp0eAmK2
-	 InzdPi08GvtnMYMLMCAto0bWAkRusvn6uYrS63D92j2tzXNWvuq6GTzw2JRSwRUsqtg==
+	t=1798020924;
+	b=WO0L5gUv63gO2QDvxlITKG/7b6E8Ezci85ahPPeijOfWLRPCfR/YEuEhG5ysORMQBCE9
+	 wLDNP38IRY5RnscGjXFGjmGot1/NO1g+Flhz7R1v6ypIMOhulz+57qqYLgzB8ltVuwaoz
+	 VGt9U5fVOjZ2I/s+4tVP2cMohSnB9JfdYdf/A35XdQ4v3fkWIlIpL1XSF3qeBlcD3+C5I
+	 DDBNwCpSwb4lZml1J+TgIONR6ii6T51Wgi1N/Ws/OfBKo6ldqMQrBDqaBLAgNsKTIVFeV
+	 JLCTMbKpqOy6FfiX9ZWo+vu9Ef+WD+iFZNf+WextT3vDiKFRsw+Dt3aFtVl/7wMg8Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798020759;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QG90XYWhx5lUKvUPItRvdYv0gtaSLqSHBQeiXQYGDFE=;
-	b=0AigKHS/Jd/aUjooPBj9rRbGvdySR2dMmju1VWXBpj7z5d69TdJGO+ZV8CvFThxfZYbo
-	 7Ywuv0J8Zz7G2fvBbIUtvXPb1o1qS65Aa0IXoSAk9RpaBYkwXRaAlt8ZhGhbQt7R9wPgM
-	 37nrJHglFcF/wsBdgIvPls0H5V5vGOqS2bqzJXrlFQE2/BxqeukhTipQbztu2iytdpCkt
-	 DkidHKbWmah2fRrUSzlyFTCjnunfmZKvvbonO2CBK5gkEbebJRsZko0626fL3yvIIZK0Y
-	 aX6YDZpgAzR4bb45M2WU+dZ6vt9UFD5jaw79ZTggJGTzfGsz0WsSttxRw/AS8ha87xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798020924;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qs1es/VuxmKX+KS/FWyW3EitTBLS4wwSr8PWuYUw+vg=;
+	b=C/oP/jaCfrutSeiOsbseVPgeP3O9WEgog21dbwpoHS8MfuYHuHrjetd4mveXuoBQhyor
+	 ZPH8eazbV/W1Ji2Wtp/UkeyxIOohNktEuvYQpzYBKEcoUMuUG/S3jBtiOl19PYYXloF1f
+	 9HAKocdZz+LRy3/cg7ORnPg///HS6KOha02YyTcBGY/1s2xzXE1hsG9jifkU7/13JcCNF
+	 zPds9nzyVeTBde1sdsnsZp2pSbDbPAfKn3SqzED8IiiBK9uBCdhxyVCPBeQosvhIyW6hP
+	 q3O+0w/X6BtzpswFb8VLEe2VWzm4SW2T6VGgwpX5+HfB60quYPTBhzPp/7iRjKy3Inw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=f7cjqxkF;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmEoibVF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CAD4606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:12:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CAD4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA9B606A31A;
+	Wed, 23 Dec 2026 10:15:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=f7cjqxkF
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so15707455e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:12:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798020758; x=1798625558; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QG90XYWhx5lUKvUPItRvdYv0gtaSLqSHBQeiXQYGDFE=;
-        b=f7cjqxkFi34Ha15wM5h91b+QCDS9oWHdKaQTdaHe64NU+qkpm9wJ7ksIWuZOPGMNEO
-         a7ccuJ4+LCfkFTnMDNnQUC+qxgC7rNp+t0SYRZW6yz2cmrrBqbyXUvszMS3o0QVumdC/
-         djv3lz0rHMxjIGvs2koBYpf9iKruY3mG3c12wgPrVYfQ+4NbPzMVt++FY6BmC5rh21V8
-         TclhxLpz5qcD16Pw8WullmG1gYPAzr0CEv5Gaa8FxPoggwsiiTnK+HKQF9kUkqAvnK3D
-         A99BeBlFnbnpP117iYUbULavfmAaqnwQ0ECr7vKZxAJ5EotYSP3gPyVpKgniIcUGPxom
-         h8Og==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798020758; x=1798625558;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QG90XYWhx5lUKvUPItRvdYv0gtaSLqSHBQeiXQYGDFE=;
-        b=gVH05Yf7fut+ALMu60G9qP1Eaa//eR64v6fkat5rDMJwrA9l0MzdyqZkTyFzbxLHfT
-         nyVCY9qdOM9jP7xJPPawwhoq4R9TKB37unr9Be5RKEAfHaW+zin623SGcxafXie+53Nl
-         P8sjIKrWOIx9D8eRhNuLW6u9OyAB0ekthYS1oMfP8m5fzYYGS+p3BasCoGmCHVbnZYwH
-         lM6jKEoivrhVyxS64+PVSXig/X5zoY7mDdptTMC74j2/PPl+/s1s0YwcVyR5badMLvFz
-         wB/N+Pz1dInh+uPUGlwR4tRpidqQiV3+IUdA4mh2tE/OaGvEypeN/FoW1bRX+n3XwGqt
-         bz9g==
-X-Forwarded-Encrypted: i=1; AL+hErFjx6SY4Wk8XX5yReLwnf/FEOxWVsPDma4AS4FNPDiifG0vpkzLko2VcW4Am9IMyaEm4T7L7R+ZdJ9NUVA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhEpcoe1g/BzlwpROBti/vgwvZaGP2V2eyKeTOaiHkZRkxsCDl
-	NCa+zrAWXnhMzDFymh/lUUgnflOd78dA4FI9XTp+uKxTqNJn/Cg7/kMrVjIgGFn1lEg=
-X-Gm-Gg: AZFdTZcVTUwycuundk63XygOU29TYAL6zfGv194CozBwkZ/ohgvVyeFo7JQYBDbQO3A
-	GZvpaJ2+5jWiFcZiLpiNC5vMhVR55lLraLM2AzHiL4/LQOdi9MjTtr9bxUUEVne+MtGrnJQXS9Q
-	YRhTtAUWcMrFAFx95Zh4DAqVDAf9HfKptmHhOkBuuXHe5drAadDfaVbarXizVPYgFghzeOI5X4q
-	PP13U3+p+LH0kLEQGW2XRpQO4tQVyhL0u9jLhgf5E7IoKGftRThm6O0u2mrC3gj3FUCpeuuv3fW
-	7Vj+k4MG24gc/IgkH8Dc+6aoveVybPvDdw9Bon/gagZJINlCJ9sRpJM910cQ24K6aedrsZblLrX
-	fhf3eNQTpuJS5zWLJfB0pYwR5lONgodXXPF/YLvs1u7cFQKGQ8iMarvu8v1wQUANjmznrhc/4iA
-	Zw5r0xReJmJzT9PFt/bG8zTxqLDh1RRV5ksvXptZcGAMHFsTAYWHvMoCH/KuzubSmFe/BPQA6s3
-	ngq3EqM9ZYmW9LwuuQpE8Fim8AxsboKPWXQbh6LOasHiYcbWTmBD610kUlDYkM61nKP+RhWQmKP
-	c9jRZlzgTwfsrmPXtjbjR+Saw1kboKPxDVUq81eTEWY=
-X-Received: by 2002:a05:600c:8287:b0:4bd:813f:5587 with SMTP id 5b1f17b1804b1-4bdcf8b5828mr90341155e9.21.1798020757692;
-        Wed, 23 Dec 2026 02:12:37 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bae938e379sm10327288a91.4.2026.12.23.02.12.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 02:12:36 -0800 (PST)
-Message-ID: <27fac27a-c4ed-4e83-9c6f-9816f03b3960@suse.com>
-Date: Wed, 23 Dec 2026 20:42:30 +1030
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmEoibVF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0879A1F000DA;
+	Wed, 23 Dec 2026 10:15:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798020923;
+	bh=qs1es/VuxmKX+KS/FWyW3EitTBLS4wwSr8PWuYUw+vg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZmEoibVFUiE/PBG2VXqZLYTTCtOfS6Z54xO/m8n6sN7SVnHbtzzAGSY6B6gVIuTXH
+	 h4nueb6uWKq0Udq2NtKeORjd/j3/3HMZHN7pJGJF6q08WuPtp2/Pl50bpwrkQFtbe3
+	 oNtcmmz6jtKAHxgtMh2btY2xofxmhO1cdbqWIahBLdDusS31zmm7YnM8qSYC/m9HKw
+	 swi6oFRVDnESKOqEEjbqcwrt+vaT1asNC3RQZyU8NGiDHMqRN8TUALeuVpdHk5suBk
+	 GDrZMG/OBCrapSuBNERaVitzSKc3Do2G8Z0aW11hyHZqyfxDCTVkw0x9ow2W82MoH4
+	 4nmoqaUADdrMg==
+Date: Wed, 23 Dec 2026 11:15:20 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Mehmet Fide <mehmet.fide@gmail.com>
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, 
+	Stefan Eichenberger <stefan.eichenberger@toradex.com>, Stefan Eichenberger <eichest@gmail.com>, 
+	linux-i2c@vger.kernel.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, mehmet.fide@screeningeagle.com
+Subject: Re: [PATCH] i2c: imx: acknowledge the count byte of an atomic block
+ read
+Message-ID: <ayuektpNqIPK-pIA@zenone.zhora.eu>
+References: <20261116122707.1349139-1-mehmet.fide@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,117 +61,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] btrfs: annotate lockless accesses to the compression
- pool count
-To: Li Kaixuan <kaixuan.li@ntu.edu.sg>, Qu Wenruo <quwenruo.btrfs@gmx.com>,
- Jiayi Zhang <zhangjiayi1014@gmail.com>
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
- Hanxiang Xu <xuhx@hust.edu.cn>,
- "linux-btrfs@vger.kernel.org" <linux-btrfs@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "conduct@kernel.org" <conduct@kernel.org>
-References: <20261222162230.130548-1-zhangjiayi1014@gmail.com>
- <a6548033-f303-4b4e-827c-3fa1d84de0cc@gmx.com>
- <20261223064620.3956273-1-zhangjiayi1014@gmail.com>
- <4c27939c-ff3e-4986-ad9e-1347f9edfef0@suse.com>
- <SEL0PF8A7A22702BC9FD57580A06D245F9EBF27A@SEL0PF8A7A22702.apcprd01.prod.exchangelabs.com>
- <07d811e5-4898-4b3e-8377-428de850b60c@gmx.com>
- <SEL0PF8A7A22702108FFD0AE87D7824CA28BF27A@SEL0PF8A7A22702.apcprd01.prod.exchangelabs.com>
- <3dd3943e-009c-4460-a880-7357692df914@suse.com>
- <SEL0PF8A7A227028188334606FA00D5F018BF27A@SEL0PF8A7A22702.apcprd01.prod.exchangelabs.com>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <SEL0PF8A7A227028188334606FA00D5F018BF27A@SEL0PF8A7A22702.apcprd01.prod.exchangelabs.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261116122707.1349139-1-mehmet.fide@gmail.com>
 
+Hi Mehmet,
 
+On Mon, Nov 16, 2026 at 01:27:06PM +0100, Mehmet Fide wrote:
+> From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+> 
+> i2c_smbus_xfer_emulated() sends the read message of an SMBus block read
+> with a length of 1 and I2C_M_RECV_LEN. i2c_imx_prepare_read() clears
+> I2CR_TXAK only for a message longer than one byte, so the atomic read
+> does not acknowledge the count byte. The target stops sending, the rest
+> of the block is read as 0xff and the transfer reports success.
+> 
+> The test for I2C_M_RECV_LEN was dropped when the read was split into
+> i2c_imx_prepare_read() and its callers. Commit a5d0b9e32745 ("i2c: imx:
+> fix emulated smbus block read") added it back to the interrupt driven
+> read only. The DMA read never gets an I2C_M_RECV_LEN message.
 
-在 2026/12/23 20:39, Li Kaixuan 写道:
+I rephrased the commit log a bit. It was mainly missing an
+imperative sentence describing what you actually did.
 
-> I am asking you to take responsibility for all of your
-> remarks and apologize directly to Jiayi.
+> Fixes: b460b15b3cc2 ("i2c: imx: separate atomic, dma and non-dma use case")
+> Cc: stable@vger.kernel.org # v6.13+
+> Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-OK, Sorry to Jiayi.
+pushed to i2c/i2c.
 
-> 
-> Kaixuan
-> 
-> ________________________________________
-> From: Qu Wenruo <wqu@suse.com>
-> Sent: Wednesday, 23 December 2026 17:44
-> To: Li Kaixuan; Qu Wenruo; Jiayi Zhang
-> Cc: David Sterba; Chris Mason; Hanxiang Xu; linux-btrfs@vger.kernel.org; linux-kernel@vger.kernel.org
-> Subject: Re: [PATCH v2] btrfs: annotate lockless accesses to the compression pool count
-> 
-> [Alert: Non-NTU Email] Be cautious before clicking any link or attachment.
-> 
-> 
-> 在 2026/12/23 20:06, Li Kaixuan 写道:
->> Qu,
->>
->>> If you just want to escalate, go ahead, I really don't
->>> care whatever you feel.
->>
->> You didn't copy the Code of Conduct Committee on this
->> reply, so I'm copying them here.
-> 
-> Because I crafted the reply before your escalation.
-> 
->>
->>> Nor respect someone who just wants to use this to
->>> escalate and force anyone to lower the bar.
->>
->> Which review standard would you have to lower to treat
->> contributors with basic respect?
->>
->>> It's also not an execute to contribute to it.
->>
->> I assume you meant "excuse".
->>
->> Even if a tag was wrong, that is still no excuse for the
->> way you spoke to Jiayi.
->>
->>> If you feel offended, then I'm sorry.
->>
->> I asked you to apologize to Jiayi.
->>
->> I stand by my request for a public apology to him in
->> this thread.
-> 
-> OK, if anyone, including Jiayi, feels offended by calling an
-> *assumption* stupid, I'm sorry.
-> 
->>
->> Kaixuan L
-> 
-> ________________________________
-> 
-> CONFIDENTIALITY: This email is intended solely for the person(s) named and may be confidential and/or privileged. If you are not the intended recipient, please delete it, notify us and do not copy, use, or disclose its contents.
-> Towards a sustainable earth: Print only when necessary. Thank you.
-
+Thanks,
+Andi
