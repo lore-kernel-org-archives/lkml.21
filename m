@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798014560;
-	b=j1ZnnyYLtogOVjIMT/fLL9JMfrre8MChY266R+6+M6F73M7MYJOlPkI2Ugtp+ICHuh3E
-	 rL2+ta9ojSguHX1XEYSZhVO6OD42pGKSYjRKO4Bh7J3X8OwCiMyd1+efc7Nf4uEqJP+NC
-	 gocmKRkKljUTKOV2R+tYgTAm//Fnjwievncx1q5qLCYbX/Ve9dfvffP/W0j79rikjdEg5
-	 srbvO6wGRh2oM8RksXrCjgSq3dE2opoVu8W1pO4ECzvwc5pQnP8D9GUpVjtKasfW7MmnP
-	 /+8n/fAPPkHgPFw0ZHfydNAfY60F/tL/p80GKEAXeEwAEMvd1Uxd7S1xjNnugjyy/YA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014560;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pPspJeGXJMI2xUZ/8ICiGahHa6lZPsbdBY6S11q28q8=;
-	b=F0wTEDjQWpUgRY5SEHZcY59ezBNHWTjqCvhpi1H9uY+iHsaQ2YfZ96zsg/qatookkwDE
-	 9crwVGAVGhZdMG0NT7X5/fnfV0z5THeFpsct5rP+v76ukfeqKQjNnaCOd6Egv9M/VzIG1
-	 OHjmvHHzMIk0yXjp1Vob1SgUwS+EavMtDiQXyPXewfiKkmXc33sPxi9aSIJwLwf1iQBk2
-	 2Mg0YgPWg1oGg5W/XI0jmLL8qmkLAY4133i9qyZuY4MIOoGV3VCGOMXWXMMtEj6jsU4F7
-	 WM1cH1yKoi8Ga7hQhqKr9+KIqGK9BcgaUjGRfLKgDU8XDeVeK6n8ZFqCqHsnO4OPF5g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="o2Hd/uln";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D65E4606A339;
-	Wed, 23 Dec 2026 08:29:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o2Hd/uln
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798014560;
-	b=GscS8f6ZQ/iBtLFCvrRCYEsols7Msj9i8/OB9VtmKQTb47gHO2XsyqWFubWc1pJH4W1E
-	 I0K171uPeMhmvUuBnTzrX9DRQKvUMohzNaDlLdc2/PEChX6y+BF2MOOoJh0OZkqNmaBWG
-	 1IhNiDRk60Cpbqg1vlpkb6wo59ddyehi7BattzYdDhmbXZT9LvR4ccsWRUNxiAmWhal/+
-	 +DtD42ZvIWptmm0b1rKuufGpxZppE7rUZzolZgl3WZwCdtQkUvz9bQ+hleh5vOJqi9bTp
-	 MxLMf9e8kOHy9NT5M73+POASxiT5mINxLLSgLGiZz/MLjUElIli12q0d/IgAo77ivQQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798014560;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pPspJeGXJMI2xUZ/8ICiGahHa6lZPsbdBY6S11q28q8=;
-	b=zYkk9TxiyWlGUsgbodkS/d9FJ66woylDSEwdYgD3ZxzTPmQRdP57enIFmLFTAP1wdAkE
-	 UNC8hbr0JY1RVlJP4uyQi9we0zsW9mE4SwYLCLCUGfYl9mEex5o2FLJ1ZNz7x7tRV0hqb
-	 NBbapSk87wpjx9RYHyDHzcsj4jUUg9iq1MFjEoFngNHfPy0PjJR6vfA4lhE01wfAOtpnU
-	 Lr+nkKva9CHbZ3XJBVzCjN3NeGgKe27NolFEQSODzOK/HE1nIlt4mMiRmiflLUSjg0F+m
-	 061FBLDjSp5EDAWnfQcksRaSM+v6gGARDgAC4UGGTFyXGIhZIUQlhLd7LyFmzwoGobQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798014637;
+	b=Jc+EzXxPtVqol/Bg/2FOhPmxzA3Ddu6Kx8aQe/ZmlqGDLlewvjbqXh3U7LwPk8H9rtP2
+	 Ry2P4063HkGvvnCnvvAhmViPv4Rl7PFbrgFY52tV8KLURNPPzM6fuQUjbS5ANYNmNCMTr
+	 PNQdO3ht2MjRdmvMGCQoEMWzufJGLVnjErMM6kfCcUBNm0N74++vCiE+ngCTOHIE0tbiG
+	 BagHqo4wkVCEuFffA/n+tuJZURW1QDO4ZbCTu/idw8q/8MQ9m3HPOSPcAiRDJhaFF0kMw
+	 8OhBrdoCq5myBa/3ujMAU+DYJjiAAuzQwtRP2NaIZMbb2caUK2hlbh4jOFUobG6r0OQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014637;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=2oSugMlOBfQT6KPAJ7ww37Fyu5UNxZnKbRho8PCAwMk=;
+	b=T2SwLKlcYERlXAN8BCuLkhjH2BJ8dft2jsx6n8pg+W2WfL2+Su3t0zVGfzaJ+738emSe
+	 1cQNYX1UtXWApU+L6xZJ2asb197SQR1OHU4gzXESwrwytE5DLbj9S5FT9VG+mwIHklQkx
+	 yAYK6C22okbu3hGQNYy6Old9c6kMrtDEw2UMEOQITDQta1Nf4NJd0aLykgMwaxPQgcFyb
+	 8ZB4T1Ucxiz51LqTo+IcVVx04A0iPgRcvHNlqOGXMdmQ5X0bCrk6cLEcMZdFE7z6rXhu5
+	 znW1/cbiN7OCVvtMeJmi4Zfdf4EzFm7D27Gn1gTLn+MS7zx5PxspUBQtKkdSBiv/KoQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ldC5KIft;
+	arc=none smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CCFAB1F000DB;
-	Wed, 23 Dec 2026 08:29:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798014560;
-	bh=pPspJeGXJMI2xUZ/8ICiGahHa6lZPsbdBY6S11q28q8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=o2Hd/ulnh3M/qbEzKLqXwiR6RUFgFgXyHkvCn2ODDhIUSAbbmeqKXrNmUSH/XsWMc
-	 my9TadMRnP18SrSRWy4GYVl9y1JvARBsJ8LaS3hDmjb61woaz719U9jl9cc/62N2vF
-	 EOFi5e3izLMSYEt710T9jS+es3hN1vP4qNvTH03/pOqxtjB5IK0WHJotHiK3JUiMpJ
-	 0V857dMM33Urxnnq+iPMBbu+1j719IrZh5iJKdXDNhSsd6EWx7Prc2K+eby1vVEhqF
-	 jKt41nsNw6HaeMhvqHDU00dWkGI6an2dwQAFD4qbsKFZ5Ae+f9Q/xoLo8YqggV/Lf0
-	 7pF63satJhCuw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5EB3056E92;
-	Wed, 23 Dec 2026 08:29:19 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Wed, 23 Dec 2026 08:29:15 +0000
-Subject: [PATCH RFC nf-next v5 1/2] netfilter: flowtable: expire direct
- flows with a stale source MAC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C55606A337
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:30:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58C55606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ldC5KIft
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1cbso3152353a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:30:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1798014636; x=1798619436; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2oSugMlOBfQT6KPAJ7ww37Fyu5UNxZnKbRho8PCAwMk=;
+        b=ldC5KIftY22SdZLJHYzK08vOvo0GuSRq0haXQW2dUuad+7y6QEX0AuBNrpYqu6kYCK
+         /c4EAyeK7pSn8Un4ptsVkNzwVcXHt2YTAOipQ8tbdcQGW1K+0aFP29RBLEDObvgr+c4L
+         hUAoUung+BZMOVjWkihjDsrfCNtbDVR/fHXPSIIVFXfGFK5234YXDo6/HyHb9D6M25Tt
+         jTZcgIU/dxRnJDcseB+/lDOrBsp67Ml8Kg4AD2nEjHLvCswc2zP0V5tuZ/e+15+Q2oUM
+         ZJXt1NU8thDFsWVoIIB7qF5MCM21mK6WM+hN25iYT0XdK+6dx05rQf0coYsKHbBrTrB8
+         DB/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798014636; x=1798619436;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2oSugMlOBfQT6KPAJ7ww37Fyu5UNxZnKbRho8PCAwMk=;
+        b=rvHpCYlCN+r32jvEoFdtYCTOS8OBQ/7XN8s5GyttPhVbmyPdDeGfQFYcSFY3+EATSU
+         q87ummfNGxIG8MYpFySZ9KOVkPbrRZEblr3qapJEFBPCOdlhNM3FwtQYLbDJPbHrTuZL
+         EnK7wIy7+J3OwkeL1SQ/R8IE2qfWI+U19epPetrLvCihX9HIGTVbtipQ4oFepBnO2dHa
+         HS6gUOL0oJln1DQRPOu530Snn1ZOOkxaB97Pm9ohuXfQ1Pb4CpNWMHQBwSshzk70w3Wy
+         gi4r9oTsZOsA8LHtj2z0Mp5wqQSEIW1T0AV2UHn0lGjipEcj8vo42tj+gafXhA/hI11T
+         x7Ug==
+X-Forwarded-Encrypted: i=1; AL+hErH1ZTItrSEkcE3ZEs+uN7BePLKElK80c7V3ITFvBiKyXo9v6q2abv6xAnr1BS+rx/KEJMbVBsvbGQhyoC0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFf/weouKoQ9xuQj7uN0henkJqz+1acc9h7sfdd+fxVgOiLc4A0
+	xzM8n5nwEuZD0Org8wfDG4fZxo2Pca+XjA9QYbpXfMqYF1ubc95MkPm6qIsPqKlhWw==
+X-Gm-Gg: AZFdTZfWPH1QXtZMP+os5zF0RnoPL5PpT2kQrLbKDB3pBUUG1xFjlmzDEuvdQKu7/WJ
+	3NloHXbFKICd0SgFDUN9CkVNAWqkQCo7EtdsQNrnG/CTPwl56lpOmqc4vLtuV2oEGfkLQdA9cPK
+	EGv7XHUfYnN/ZWAmj8x3+5XQDvDW/FvwezliYoV4xrt0Unw6C8QyRNtjSq9UskgzcfW9crXQA3X
+	ziwUvJjSoCDutWCh2xBWTDsmU1oTvkvCKTcKaO6vgh7xpHYtXawt3zPmQWNOUxzq+oK2KPEDu2r
+	jVZcXMH/ene8UTfe6cgK/zTV2I8MW9CcCM0kDOu8W1tgyAxSqXzueW5rWYAYtigJH2OSlcZwlEK
+	I+7wC6+o06XE5unjlOU6ij9sLl1b+zq4dYNpqgRxGtx2hDAHSKwV7jYEcZfT4elFXWmH7lLczpP
+	44QIjpbXG9widR+wN2ybUdtT026GdIL1zEExmEF+4NHgv5Xlvo6sebxNzNMG1hauoaYjIxfL8zs
+	2MZFbYitstUPms4MLSITSXGzRkffoELF6a7FecphhUCqsNwdhPMrQ849yNdylDfAnx+1eQW9B/y
+	m2SSOiKFxoldmc8bXo2F84qpo6859SbyJxVP7QDnxCWM2/sq5QV8uf4zLqVZIV8yLS6UrF8KX9e
+	/yqWEkFCkijoLKQG4Kjvj1iXUBT5NTFIqSjIVt2E7ubmGnx57MzCQuoieJmVej+PwA1SafmQVrG
+	ZYUO9m3GKv4QN9norcnpzQGspJkV9J9IvWSlLNn/aBY8uKM+2QVMo3p+GDKOUNMO9TpOYqRMKxs
+	NzGOfywtB2dEbbagEEfaysYj995j0WizwYCqnlRnYeJxcbsEH5bGl9mr6oCf+dOnDqcaiQZsMva
+	3raMmhIsZUbYiTYrG+9XMBqUinhTRnU4xw==
+X-Received: by 2002:a17:907:2d22:b0:c59:d735:95a6 with SMTP id a640c23a62f3a-c59ea7f8421mr338751066b.10.1798014635704;
+        Wed, 23 Dec 2026 00:30:35 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6376f3sm311144766b.64.2026.12.23.00.30.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 00:30:35 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Tamizh Chelvam Raja <tamizh.raja@oss.qualcomm.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Janusz Dziedzic <janusz.dziedzic@gmail.com>
+Subject: [PATCH wireless-next 1/2] wifi: nl80211: fix the policy of the per-TID TX rate
+Date: Wed, 23 Dec 2026 09:30:32 +0100
+Message-ID: <4672935882383f490f2ada964aed7a3e324533f9.1798014513.git.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1798014513.git.julius@bairaktaris.de>
+References: <cover.1798014513.git.julius@bairaktaris.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,327 +104,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-mt7620-nf-flowtable-mac-submit-20261209-v5-1-e66747d525dc@gmail.com>
-References: <20261223-mt7620-nf-flowtable-mac-submit-20261209-v5-0-e66747d525dc@gmail.com>
-In-Reply-To: <20261223-mt7620-nf-flowtable-mac-submit-20261209-v5-0-e66747d525dc@gmail.com>
-To: netfilter-devel@vger.kernel.org, 
- Pablo Neira Ayuso <pablo@netfilter.org>, 
- Willem de Bruijn <willemb@google.com>
-Cc: Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
- coreteam@netfilter.org, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
- netdev@vger.kernel.org, Shuah Khan <shuah@kernel.org>, 
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Julius Bairaktaris <julius@bairaktaris.de>, 
- Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798014558; l=10534;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=jih3If2dogyd6TtM0KSj4OC2S9EIgDjPnI0jc7K1XeY=;
- b=re4bhLkacKtZxoZfja4NnOImLajyKHmHRUS84ylu3pLOU0WKWOIbDIDc8e/ky21OB7Z4e/jf1
- 4T3rzc9x8qGCHFCRAV/R2sF9tHaNvYrgz1laN4G+msEW5AzabBtnwAY
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+A fixed or limited TX rate for a TID cannot be set.
+NL80211_TID_CONFIG_ATTR_TX_RATE holds one nested attribute per band, as
+NL80211_ATTR_TX_RATES does, but its policy describes what is inside of a
+band. The rates of the 5 GHz band (1) are taken for
+NL80211_TXRATE_LEGACY (1), and the kernel refuses them:
 
-Direct transmit caches the source address when resolving the forwarding
-path. Hardware offload uses the same address for its rewrite actions. A
-busy flow can keep using a bridge's old address after the peer updates
-its neighbour entry.
+  # iw dev wlan0 set tidconf tids 0x60 bitrates fixed vht-mcs-5 1:1
+  kernel reports: NLA_F_NESTED not expected
+  command failed: Invalid argument (-22)
 
-Remember which Ethernet device supplied the source address for each
-direct direction. Reject paths whose source device is outside the
-flowtable's network namespace.
+Use the policy of NL80211_ATTR_TX_RATES. nl80211_parse_tx_bitrate_mask()
+checks the bands and what they hold.
 
-Group Ethernet address changes and unregister events by ifindex in
-32 per-net generation counters. Sample the counter before copying the
-address. When GC sees a different generation, look up the source under
-RCU and tear down the flow if the address is stale or the device has
-gone away. Collisions cause extra checks but do not invalidate flows
-with matching addresses.
-
-Keep the counters separate from adjacent cache lines. On the common
-GC path use a relaxed load. Order the device lookup after a counter
-change with smp_acquire__after_ctrl_dep().
-
-Only routed flows with a recorded source need this check. Use their
-conntrack namespace, keeping generic table teardown independent of
-the lifetime of the namespace. The notifier does not wait for GC.
-Frames can still use the old address until GC and hardware teardown
-complete.
-
-OpenAI Codex (GPT-6) assisted with the code and tests.
-
-Fixes: 7a27f6ab4135 ("netfilter: flowtable: use dev_fill_forward_path() to obtain egress device")
-Link: https://lore.kernel.org/netfilter-devel/6b2253e9.4d0c2b3a.33b95a.0002.GAE@google.com/
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+Fixes: 9a5f64886237 ("nl80211: Add support to configure TID specific Tx rate configuration")
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- include/net/netfilter/nf_flow_table.h |  5 +++-
- include/net/netns/flow_table.h        | 14 +++++++++++
- net/netfilter/nf_flow_table_core.c    | 47 ++++++++++++++++++++++++++++++++++-
- net/netfilter/nf_flow_table_path.c    | 36 ++++++++++++++++++---------
- net/netfilter/nf_tables_api.c         | 10 ++++++++
- 5 files changed, 98 insertions(+), 14 deletions(-)
+ net/wireless/nl80211.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
-index 7cdd8f7256ba..2d8848f34e73 100644
---- a/include/net/netfilter/nf_flow_table.h
-+++ b/include/net/netfilter/nf_flow_table.h
-@@ -200,6 +200,8 @@ struct flow_offload {
- 	u16					type;
- 	u32					timeout;
- 	struct rcu_head				rcu_head;
-+	u32					src_ifindex[FLOW_OFFLOAD_DIR_MAX];
-+	u32					src_genid[FLOW_OFFLOAD_DIR_MAX];
+diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
+index deb0ae2ca5c46..cdc0be6020794 100644
+--- a/net/wireless/nl80211.c
++++ b/net/wireless/nl80211.c
+@@ -709,8 +709,7 @@ nl80211_tid_config_attr_policy[NL80211_TID_CONFIG_ATTR_MAX + 1] = {
+ 			NLA_POLICY_MAX(NLA_U8, NL80211_TID_CONFIG_DISABLE),
+ 	[NL80211_TID_CONFIG_ATTR_TX_RATE_TYPE] =
+ 			NLA_POLICY_MAX(NLA_U8, NL80211_TX_RATE_FIXED),
+-	[NL80211_TID_CONFIG_ATTR_TX_RATE] =
+-			NLA_POLICY_NESTED(nl80211_txattr_policy),
++	[NL80211_TID_CONFIG_ATTR_TX_RATE] = { .type = NLA_NESTED },
  };
  
- #define NF_FLOW_TIMEOUT (30 * HZ)
-@@ -228,7 +230,8 @@ struct nf_flow_route {
- 		} in;
- 		struct {
- 			u32			ifindex;
--			u32			hw_ifindex;
-+			u32			src_ifindex;
-+			u32			src_genid;
- 			u8			h_source[ETH_ALEN];
- 			u8			h_dest[ETH_ALEN];
- 			u8			needs_gso_segment:1;
-diff --git a/include/net/netns/flow_table.h b/include/net/netns/flow_table.h
-index 1c5fc657e267..a6f1ffb554ed 100644
---- a/include/net/netns/flow_table.h
-+++ b/include/net/netns/flow_table.h
-@@ -2,6 +2,10 @@
- #ifndef __NETNS_FLOW_TABLE_H
- #define __NETNS_FLOW_TABLE_H
- 
-+#include <linux/array_size.h>
-+#include <linux/cache.h>
-+#include <linux/types.h>
-+
- struct nf_flow_table_stat {
- 	unsigned int count_wq_add;
- 	unsigned int count_wq_del;
-@@ -10,5 +14,15 @@ struct nf_flow_table_stat {
- 
- struct netns_ft {
- 	struct nf_flow_table_stat __percpu *stat;
-+
-+	/* Collisions only cause an extra source address check. */
-+	__cacheline_group_begin_aligned(src);
-+	atomic_t src_genid[32];
-+	__cacheline_group_end_aligned(src);
- };
-+
-+static inline atomic_t *nf_flow_src_genid(struct netns_ft *ft, unsigned int ifindex)
-+{
-+	return &ft->src_genid[ifindex % ARRAY_SIZE(ft->src_genid)];
-+}
- #endif
-diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
-index 6fe49199b2c2..6f1007a92e1c 100644
---- a/net/netfilter/nf_flow_table_core.c
-+++ b/net/netfilter/nf_flow_table_core.c
-@@ -1,4 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0-only
-+#include <linux/atomic.h>
-+#include <linux/etherdevice.h>
- #include <linux/kernel.h>
- #include <linux/init.h>
- #include <linux/module.h>
-@@ -134,6 +136,8 @@ static int flow_offload_fill_route(struct flow_offload *flow,
- 		} else {
- 			dst_release(dst);
- 		}
-+		flow->src_ifindex[dir] = route->tuple[dir].out.src_ifindex;
-+		flow->src_genid[dir] = route->tuple[dir].out.src_genid;
- 		memcpy(flow_tuple->out.h_dest, route->tuple[dir].out.h_dest,
- 		       ETH_ALEN);
- 		memcpy(flow_tuple->out.h_source, route->tuple[dir].out.h_source,
-@@ -466,9 +470,50 @@ nf_flow_table_iterate(struct nf_flowtable *flow_table,
- 	return err;
- }
- 
-+static bool nf_flow_src_mac_changed(struct flow_offload *flow)
-+{
-+	const struct flow_offload_tuple *tuple;
-+	const struct net_device *dev;
-+	struct net *net;
-+	u32 genid;
-+	int dir;
-+
-+	/* A bridge or VLAN can supply the address of a lower port.
-+	 * The rhashtable walk keeps the devices alive under RCU.
-+	 */
-+	for (dir = 0; dir < FLOW_OFFLOAD_DIR_MAX; dir++) {
-+		u32 ifindex = flow->src_ifindex[dir];
-+
-+		if (!ifindex)
-+			continue;
-+
-+		net = nf_ct_net(flow->ct);
-+		genid = atomic_read(nf_flow_src_genid(&net->ft, ifindex));
-+		if (genid == flow->src_genid[dir])
-+			continue;
-+
-+		/* Pair with the notifier's release only on a change. */
-+		smp_acquire__after_ctrl_dep();
-+		tuple = &flow->tuplehash[dir].tuple;
-+		dev = dev_get_by_index_rcu(net, ifindex);
-+		if (!dev || !ether_addr_equal(tuple->out.h_source, dev->dev_addr))
-+			return true;
-+
-+		/* Leave any event during the check for the next pass. */
-+		flow->src_genid[dir] = genid;
-+	}
-+
-+	return false;
-+}
-+
- static bool nf_flow_custom_gc(struct nf_flowtable *flow_table,
--			      const struct flow_offload *flow)
-+			      struct flow_offload *flow)
- {
-+	if (flow->type == NF_FLOW_OFFLOAD_ROUTE &&
-+	    !test_bit(NF_FLOW_TEARDOWN, &flow->flags) &&
-+	    nf_flow_src_mac_changed(flow))
-+		return true;
-+
- 	return flow_table->type->gc && flow_table->type->gc(flow);
- }
- 
-diff --git a/net/netfilter/nf_flow_table_path.c b/net/netfilter/nf_flow_table_path.c
-index 4ca6e09c7f8e..6b4f764d7f68 100644
---- a/net/netfilter/nf_flow_table_path.c
-+++ b/net/netfilter/nf_flow_table_path.c
-@@ -1,4 +1,5 @@
- // SPDX-License-Identifier: GPL-2.0-only
-+#include <linux/atomic.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
- #include <linux/init.h>
-@@ -84,6 +85,7 @@ static int nft_dev_fill_forward_path(const struct dst_entry *dst_cache,
- 
- struct nft_forward_info {
- 	const struct net_device *dev;
-+	const struct net_device *src_dev;
- 	struct id {
- 		__u16	id;
- 		__be16	proto;
-@@ -93,7 +95,6 @@ struct nft_forward_info {
- 	struct dst_entry *tun_dst;
- 	u8 num_tuns;
- 	u8 ingress_vlans;
--	u8 h_source[ETH_ALEN];
- 	u8 h_dest[ETH_ALEN];
- 	bool needs_gso_segment;
- 	enum flow_offload_xmit_type xmit_type;
-@@ -113,6 +114,12 @@ static int nft_dev_path_info(struct net_device_path_stack *stack,
- 
- 	for (i = 0; i < stack->num_paths; i++) {
- 		path = &stack->path[i];
-+		/* The first Ethernet device supplies the source MAC. A tunnel
-+		 * stores its local IP address in dev_addr instead.
-+		 */
-+		if (!info->src_dev && path->dev->type == ARPHRD_ETHER)
-+			info->src_dev = path->dev;
-+
- 		switch (path->type) {
- 		case DEV_PATH_ETHERNET:
- 		case DEV_PATH_IEEE80211:
-@@ -121,13 +128,6 @@ static int nft_dev_path_info(struct net_device_path_stack *stack,
- 		case DEV_PATH_PPPOE:
- 		case DEV_PATH_TUN:
- 			info->dev = path->dev;
--			/* A tunnel device has no Ethernet address: its dev_addr
--			 * is the tunnel local IP address. Take h_source from the
--			 * real link-layer device further down the path.
--			 */
--			if (path->type != DEV_PATH_TUN &&
--			    is_zero_ether_addr(info->h_source))
--				memcpy(info->h_source, path->dev->dev_addr, ETH_ALEN);
- 
- 			if (path->type == DEV_PATH_ETHERNET ||
- 			    path->type == DEV_PATH_IEEE80211 ||
-@@ -162,9 +162,6 @@ static int nft_dev_path_info(struct net_device_path_stack *stack,
- 			}
- 			break;
- 		case DEV_PATH_BRIDGE:
--			if (is_zero_ether_addr(info->h_source))
--				memcpy(info->h_source, path->dev->dev_addr, ETH_ALEN);
--
- 			switch (path->bridge.vlan_mode) {
- 			case DEV_PATH_BR_VLAN_UNTAG_HW:
- 				if (info->num_encaps == 0)
-@@ -203,6 +200,12 @@ static int nft_dev_path_info(struct net_device_path_stack *stack,
- 	if (!nft_flowtable_find_dev(info->dev, ft))
- 		goto err_out;
- 
-+	/* GC resolves the source ifindex in the flow's namespace. */
-+	if (info->xmit_type == FLOW_OFFLOAD_XMIT_DIRECT &&
-+	    (!nft_is_valid_ether_device(info->src_dev) ||
-+	     !net_eq(dev_net_rcu(info->src_dev), read_pnet(&ft->data.net))))
-+		goto err_out;
-+
- 	return 0;
- err_out:
- 	dev_fill_forward_path_release(stack);
-@@ -265,7 +268,16 @@ static int nft_dev_forward_path(const struct nft_pktinfo *pkt,
- 	route->tuple[!dir].in.ingress_vlans = info.ingress_vlans;
- 
- 	if (info.xmit_type == FLOW_OFFLOAD_XMIT_DIRECT) {
--		memcpy(route->tuple[dir].out.h_source, info.h_source, ETH_ALEN);
-+		struct net *net = nf_ct_net(ct);
-+		int ifindex = info.src_dev->ifindex;
-+
-+		/* Sample before copying the address so GC sees a concurrent
-+		 * change even if the flow is published after the event.
-+		 */
-+		route->tuple[dir].out.src_ifindex = ifindex;
-+		route->tuple[dir].out.src_genid =
-+			atomic_read_acquire(nf_flow_src_genid(&net->ft, ifindex));
-+		ether_addr_copy(route->tuple[dir].out.h_source, info.src_dev->dev_addr);
- 		memcpy(route->tuple[dir].out.h_dest, info.h_dest, ETH_ALEN);
- 		route->tuple[dir].xmit_type = info.xmit_type;
- 	}
-diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index bdf9d494e4e5..c795ba3e14a2 100644
---- a/net/netfilter/nf_tables_api.c
-+++ b/net/netfilter/nf_tables_api.c
-@@ -13,6 +13,8 @@
- #include <linux/vmalloc.h>
- #include <linux/rhashtable.h>
- #include <linux/audit.h>
-+#include <linux/atomic.h>
-+#include <linux/if_arp.h>
- #include <linux/netfilter.h>
- #include <linux/netfilter_ipv4.h>
- #include <linux/netfilter/nfnetlink.h>
-@@ -9937,6 +9939,14 @@ static int nf_tables_flowtable_event(struct notifier_block *this,
- 	int ret = NOTIFY_DONE;
- 	struct net *net;
- 
-+#if IS_ENABLED(CONFIG_NF_FLOW_TABLE)
-+	/* Publish the address change without waiting for GC from a
-+	 * potentially reclaim-capable workqueue.
-+	 */
-+	if ((event == NETDEV_CHANGEADDR || event == NETDEV_UNREGISTER) &&
-+	    dev->type == ARPHRD_ETHER)
-+		atomic_inc_return_release(nf_flow_src_genid(&dev_net(dev)->ft, dev->ifindex));
-+#endif
- 	if (event != NETDEV_REGISTER &&
- 	    event != NETDEV_UNREGISTER &&
- 	    event != NETDEV_CHANGENAME)
-
+ static const struct nla_policy
 -- 
 2.53.0
-
 
