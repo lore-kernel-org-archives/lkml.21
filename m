@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798033033;
-	b=BrU32d1UrZ8XPPYuIad7q8geI9L8GdduoQxawIgHrAKzpKKCYDqldFmfoZ0Uk3aH65DW
-	 2rlDYEbetLpHnAD91rqApsIeuLVE0504DC67quoGNJppkAxRKbJ6PlmGz50r4p3X57EJD
-	 h/J7JJ8QADGAPNaO985ts1qdqWUSHu7DEimnTA34fPlZ+vs+5/caztLhpyUf+YtzwvI3Q
-	 ER3b99wVRpLVb1H1Q1LUwBexrlssGvpW6IdOE0xciTiyR9CwfdqdKNCk01DHrd1GXc5MV
-	 pr1D2I7/zEJQtNmL/YUKU+EQe4hs2LTPxI426/2m9976DxPSVvmLpBBoDJNoU2KDvng==
+	t=1798033038;
+	b=MbofwfaZuTOszGBpqlPm71bSkjMOpYHpxNz3PLkOgwr73GLWmK89x3cStYJ5owzgzWMf
+	 iFd/p4blfXKfHImasJWocYVVZSntabb9qsD/bKeYj6/CO/wax5kA9diJbncQXcNdsrAMV
+	 GZ/bDzSmzH9ShdppRgoHt0//tzFZru0MZTxsYb/rLzkac6JG7KU3ujKDrq1xk7cuEJi6G
+	 GUsZO3NlXzZtJ6IXnaVuTdyTvXO1QiOMirpmG4xYS59aBwkMj7zNuo8wrKKMhMf5+Ixiz
+	 +1OGY0n5YJd5RgomffKO2Jwd3uzh/61tVB0WoD9XEzNWGQ+O/Woie3PG/V4M4OkH4Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798033033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798033038;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=qZ47WqS94wpuZBbVLVBiFmTdp2Spr/NkJFqV4lKSjHM=;
-	b=bzcnbx56H5+wnvDLKOHzazSEg5zxaWFnGFjORgknV8YoibYFnze9gcojkmqX7Nl185mG
-	 07+WUb86IJURWbb8QdOMNtwN0FJq3z2X9aQ9zJ/gCy+7KfFAopTR5t5op9d36P9lW1FFI
-	 H+3kTSrzVBTk4K3YMTJsDkuHCRcaOCDM4nGrEDkAwQxy6ewuKeEsdu4xVKIYcywCKdpKB
-	 UcMtWm3FHSi4vpAa51/8khJqOkSws9AdP/2yStpRTX40tqCETSuo/Nofb0Dso7vIcOilO
-	 O8+dzfUgQya+k53HhMVynXOAsrD5zNL0ur1kSvdnkj00uxzwBAPygU6X2DNMvxPlBIA==
+	bh=/DnN2sotwE2GyUtPY/naKAEYl2+LIADzJPWZugnVi6w=;
+	b=KsSRnMzoOTTBIVBjKg28Z8fJ7ZaHMmCVwVcoIwVVwa8oy8WVI4UMqssGjW1FPqPpWUhf
+	 WX5X4/hEpW/W8JKO60FXyC+9q4sMUbTRztat3sMrLnKXJiDqYDZNxRPyJ3QqyRU9RKFGk
+	 b5ZVqGJKW4UsUdo3TDwVeZyBmRcR+PV56bVWvXjnn+XeDU6h9YTXVPOcO7CHYck1sGFjQ
+	 OVGB6an2Ge9chNG6lshBvoU42R46ZHJlXkIIVyaWlqWMcmNaZAkt89OOKZgQGa90cTkxQ
+	 O6RnDeIx23H60aAo31A7i2y/SUbmOamkAUH8qyyykfq8WlFdnYd+zrmQR85U6cyiOdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hplWJHUo;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UNhVKOb2;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32E2F606A334
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:37:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32E2F606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AAE54606A33B
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:37:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAE54606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hplWJHUo
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UNhVKOb2
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0AC18152B;
-	Wed, 23 Dec 2026 05:37:10 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7E2FC152B;
+	Wed, 23 Dec 2026 05:37:14 -0800 (PST)
 Received: from e132581.arm.com (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D3BF73F85F;
-	Wed, 23 Dec 2026 05:37:10 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 53C3B3F85F;
+	Wed, 23 Dec 2026 05:37:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798033032; bh=C+BWppngxRGc3NkLGhLM9EdsODLY9v+DDDX6cT0KcO8=;
+	t=1798033037; bh=HHDVLDDJbPn4pJQI8eIPd4hTAC7a4E+DM6YQaPxxe4U=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=hplWJHUozoJraHKlLSFxLBmMFJu2rEGgAm1LSt99VRhggLYcCzCqtWB6v3rl4P/Zo
-	 RTCYvI3tu/65Qfk2fxeZScSCbhKENidwgWpZoWEZxLLQivIMgC/8La0Gyy6gwbKytU
-	 JUGDHGS2UiqDAwGTmPN3d4c7Jn0QFrzqymf7mGaA=
+	b=UNhVKOb2mUkl51DU+VFCWu9CcgbdmuWbyNoPlCzOiAIUnRPBhiuHTT0Rv2d3gmzkH
+	 KkzDGyIcKPL/zy5T1R9fQoWFcUYIJWY/BYzpfxgMqrRpYrzG+Z9ZlYdClP+NuhFa1U
+	 MRo30q61OEj6Dv+P/091GJATKOOWlUBoncioX2TE=
 From: Leo Yan <leo.yan@arm.com>
-Date: Wed, 23 Dec 2026 13:36:48 +0000
-Subject: [PATCH v4 04/20] coresight: trbe: Clear buffer status on CPU
- resume
+Date: Wed, 23 Dec 2026 13:36:50 +0000
+Subject: [PATCH v4 06/20] coresight: trbe: Check the buffer association
+ before IRQ validation
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-trbe_enable_disable_irq_handle_refactor-v4-4-584bcc1bd974@arm.com>
+Message-Id: <20261223-trbe_enable_disable_irq_handle_refactor-v4-6-584bcc1bd974@arm.com>
 References: <20261223-trbe_enable_disable_irq_handle_refactor-v4-0-584bcc1bd974@arm.com>
 In-Reply-To: <20261223-trbe_enable_disable_irq_handle_refactor-v4-0-584bcc1bd974@arm.com>
 To: Suzuki K Poulose <suzuki.poulose@arm.com>, 
@@ -70,128 +70,54 @@ To: Suzuki K Poulose <suzuki.poulose@arm.com>,
 Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  coresight@lists.linaro.org, Leo Yan <leo.yan@arm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798033021; l=4538;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798033021; l=1699;
  i=leo.yan@arm.com; s=20250604; h=from:subject:message-id;
- bh=C+BWppngxRGc3NkLGhLM9EdsODLY9v+DDDX6cT0KcO8=;
- b=bDi9SttjgQrD5etXnhABP7p80PGOHVgzb4jyutpuYaQS/wApr4rOekauknPGYiIwtPHG4/gt/
- BhF0ixM/CzzDaQxTc3unGrAnLM9Sg2ZA9Q1zh7zt6PhisXS5cRqT/dy
+ bh=HHDVLDDJbPn4pJQI8eIPd4hTAC7a4E+DM6YQaPxxe4U=;
+ b=fD1+mP9fzRIQki55OppQ0uEmrOicqwgnT9e+15sB+TYx99CTKVmLgXPaOAeUYwlTG6XPHcdy3
+ 69vTF47+D9tAF6nweGsbiKGagdBAe3m6ZSs8SL6QiOAkJ4QkLBL4T8a
 X-Developer-Key: i=leo.yan@arm.com; a=ed25519;
  pk=k4BaDbvkCXzBFA7Nw184KHGP5thju8lKqJYIrOWxDhI=
 
-Returning from CPU powerdown involves a Cold reset, which leaves
-TRBSR_EL1.IRQ architecturally UNKNOWN.
+is_perf_trbe() obtains the sink buffer from the output handle and
+dereferences buf->cpudata before validating either pointer. A live AUX
+transaction does not guarantee that the selected buffer has a CPU
+association.
 
-Without an active trace path, CoreSight skips restoring the TRBE
-registers. If TRBSR_EL1.IRQ is set, the CPU can take a spurious
-interrupt when local interrupts are unmasked.
+Reject a missing buffer or CPU association before reading CPU driver
+data or checking the hardware buffer addresses. Treat these configurations
+as an invalid perf TRBE session.
 
-Add a pm_reset() callback for the per-CPU sink and use it to clear
-TRBSR_EL1 on CPU_PM_EXIT, even when no trace path is active. Run it
-before restoring the path so that arm_trbe_restore() reinstates any
-pending interrupt saved before powerdown.
-
-Serialize the callback with updates to the per-CPU sink pointer and
-clear the pointer before unregistering the sink.
-
-Fixes: da06d6eb523b ("coresight: trbe: Save and restore state across CPU low power state")
+Fixes: 3fbf7f011f24 ("coresight: sink: Add TRBE driver")
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+Reviewed-by: James Clark <james.clark@linaro.org>
 Signed-off-by: Leo Yan <leo.yan@arm.com>
 ---
- drivers/hwtracing/coresight/coresight-core.c | 15 +++++++++++++++
- drivers/hwtracing/coresight/coresight-trbe.c | 13 ++++++++++++-
- include/linux/coresight.h                    |  1 +
- 3 files changed, 28 insertions(+), 1 deletion(-)
+ drivers/hwtracing/coresight/coresight-trbe.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/hwtracing/coresight/coresight-core.c b/drivers/hwtracing/coresight/coresight-core.c
-index fc06756f2783fb0b499f4d9ad0c635725ed20f4d..5629e9731f26b762a2d3f77380a2f570d2febe7a 100644
---- a/drivers/hwtracing/coresight/coresight-core.c
-+++ b/drivers/hwtracing/coresight/coresight-core.c
-@@ -95,6 +95,7 @@ EXPORT_SYMBOL_GPL(coresight_remove_cti_ops);
- 
- void coresight_set_percpu_sink(int cpu, struct coresight_device *csdev)
- {
-+	guard(raw_spinlock_irqsave)(&coresight_dev_lock);
- 	per_cpu(csdev_sink, cpu) = csdev;
- }
- EXPORT_SYMBOL_GPL(coresight_set_percpu_sink);
-@@ -2004,6 +2005,17 @@ static void coresight_pm_restore(struct coresight_path *path)
- 	this_cpu_write(percpu_pm_failed, true);
- }
- 
-+static void coresight_pm_reset(void)
-+{
-+	struct coresight_device *csdev;
-+
-+	guard(raw_spinlock)(&coresight_dev_lock);
-+
-+	csdev = this_cpu_read(csdev_sink);
-+	if (csdev && coresight_ops(csdev)->pm_reset)
-+		coresight_ops(csdev)->pm_reset(csdev);
-+}
-+
- static int coresight_cpu_pm_notify(struct notifier_block *nb, unsigned long cmd,
- 				   void *v)
- {
-@@ -2011,6 +2023,9 @@ static int coresight_cpu_pm_notify(struct notifier_block *nb, unsigned long cmd,
- 		coresight_cpu_get_active_path(CS_MODE_SYSFS | CS_MODE_PERF);
- 	int ret;
- 
-+	if (cmd == CPU_PM_EXIT)
-+		coresight_pm_reset();
-+
- 	ret = coresight_pm_is_needed(path);
- 	if (ret <= 0)
- 		return ret ? NOTIFY_BAD : NOTIFY_DONE;
 diff --git a/drivers/hwtracing/coresight/coresight-trbe.c b/drivers/hwtracing/coresight/coresight-trbe.c
-index 088ee15bfa4cc5dd938bba908ac28c69badc5ded..969860c06faa180750839a473b1af321f23620a1 100644
+index 7491ebadbb4ef69461d3457d2f75c7ac9ce2a4e7..1eb5a35a1f058b8fbd7fd83d5800acb8ffc50e77 100644
 --- a/drivers/hwtracing/coresight/coresight-trbe.c
 +++ b/drivers/hwtracing/coresight/coresight-trbe.c
-@@ -1217,6 +1217,16 @@ static irqreturn_t arm_trbe_irq_handler(int irq, void *dev)
- 	return IRQ_HANDLED;
- }
- 
-+static void arm_trbe_pm_reset(__maybe_unused struct coresight_device *csdev)
-+{
-+	/*
-+	 * TRBSR_EL1 status fields are architecturally UNKNOWN after
-+	 * a Cold reset.
-+	 */
-+	write_sysreg_s(0, SYS_TRBSR_EL1);
-+	isb();
-+}
-+
- static int arm_trbe_save(struct coresight_device *csdev)
+@@ -1133,10 +1133,16 @@ static int trbe_handle_overflow(struct perf_output_handle *handle)
+ static bool is_perf_trbe(struct perf_output_handle *handle)
  {
- 	struct trbe_cpudata *cpudata = dev_get_drvdata(&csdev->dev);
-@@ -1266,6 +1276,7 @@ static const struct coresight_ops_sink arm_trbe_sink_ops = {
- };
+ 	struct trbe_buf *buf = etm_perf_sink_config(handle);
+-	struct trbe_cpudata *cpudata = buf->cpudata;
+-	struct trbe_drvdata *drvdata = cpudata->drvdata;
++	struct trbe_cpudata *cpudata;
++	struct trbe_drvdata *drvdata;
+ 	int cpu = smp_processor_id();
  
- static const struct coresight_ops arm_trbe_cs_ops = {
-+	.pm_reset		= arm_trbe_pm_reset,
- 	.pm_save_disable	= arm_trbe_save,
- 	.pm_restore_enable	= arm_trbe_restore,
- 	.sink_ops		= &arm_trbe_sink_ops,
-@@ -1449,8 +1460,8 @@ static void arm_trbe_remove_coresight_cpu(struct trbe_drvdata *drvdata, int cpu)
- 	struct coresight_device *trbe_csdev = coresight_get_percpu_sink(cpu);
++	if (!buf || !buf->cpudata)
++		return false;
++
++	cpudata = buf->cpudata;
++	drvdata = cpudata->drvdata;
++
+ 	WARN_ON(buf->trbe_hw_base != get_trbe_base_pointer());
+ 	WARN_ON(buf->trbe_limit != get_trbe_limit_pointer());
  
- 	if (trbe_csdev) {
--		coresight_unregister(trbe_csdev);
- 		coresight_set_percpu_sink(cpu, NULL);
-+		coresight_unregister(trbe_csdev);
- 	}
- }
- 
-diff --git a/include/linux/coresight.h b/include/linux/coresight.h
-index 50ad4a7c3ac10e192e4fe03c7740bea7624077de..d0a8ca3f80356a5795d16d4a1d9462c69cd1c53f 100644
---- a/include/linux/coresight.h
-+++ b/include/linux/coresight.h
-@@ -444,6 +444,7 @@ struct coresight_ops_panic {
- struct coresight_ops {
- 	int (*trace_id)(struct coresight_device *csdev, enum cs_mode mode,
- 			struct coresight_device *sink);
-+	void (*pm_reset)(struct coresight_device *csdev);
- 	int (*pm_save_disable)(struct coresight_device *csdev);
- 	void (*pm_restore_enable)(struct coresight_device *csdev);
- 	const struct coresight_ops_sink *sink_ops;
 
 -- 
 2.34.1
