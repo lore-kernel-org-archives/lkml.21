@@ -1,79 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797992447;
-	b=PinWSJrWK+bRhcm657NVjjBj5ZCj6tZmnbuTTU5uUQs9iAP7T8QKYdEodcIBKp5iT4rQ
-	 r3EZnwDt7pbAsS26Zid5MqkZK8YjcVFakTGITcc2gCbcu3VjbdVZGoSaOlDnByxNiO498
-	 GK18c+KKs0BVHbTfcVJSGTyCu8dvFIaAOVhUzcpbgAkFfWF7OTD39D+YHCMcMA66b7Ejx
-	 paxhW/ZjSqGfthLZ4tKQsc1u0Q9BKeLSmFS1bF90MlUz/0uKGZyjV8ABHp810sqDRoUzK
-	 Fbr6/qmD/mSXWq4e81tagFKYbZX9bF6L60k+Y2aMLwd4gkYB9RffeoZK3y4c+Ktb7VQ==
+	t=1797992473;
+	b=47xLK7Mx9Jx3aArGy1QqIL6Cl89IEUz0tL4J9FXhFjP/NtZS59wEYcag741NHiRA3vK2
+	 DhXwexweBRHLxeeZfvv8Y4wPq4kiLeRUFJNDhnxatHz+3W6QOdhGn/9nLKbF0SkYDS0aU
+	 1yPA0akl8Eqa2iImHOAp1DKGcNkDCzAv6p1WJBNHBRpDY9Q1T+YwF1SEainLmMnNGpiOb
+	 VuAFKNRUjEOtdTdIHJkD7lJ115U/auTWTKu9SDxIWyYcqpW8EePUVTPi0Dt6Sewu1u61h
+	 wh8tnJbdPcGPBj6m2SbU4TsMxgiEoprJ6vvzN8D4vxOA4GD7XIn6I3KK4j86wy9e/ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797992447;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=5XBp2iHCPtnbDfPF4Y2nJKuYmFwQ3YBikbHMpLiTRiY=;
-	b=FPNU/T2ASGTECr6aDggmA5jiogaOmKYZ2XKauZct1Kzq/sxck1XMACfI7Y/4Ieu9LWte
-	 oXX0LsQ/vOJ3BfnE+GterGuhGlz267XpIK0VCD2RMern84FKPjQygC3fm5zq0pFinBGv/
-	 F459WT/uUDOZJGD1oLffT2s7QD22NKUFiXdNn8xTH7DKglbFLYfixfk0iptg2Yqf2Iwjr
-	 087pSl7ZvIpCckI+CMlB2BdnnDFWbgL9Azshqa02Tc08HJS2Ug1edayVBF9edFCSs1Jfm
-	 I7NWz9bo4iHMHLMbOn/+hBaqM0pEuaLMJxfclTggvRcheXAoaoaC1aHvgj49usH5FBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797992473;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=3YPoLtWvgCRTWzF028o5TwBvsQjwf7ga5xe8wKc3HOI=;
+	b=B316o2KUz2+569oarIn+FHws4PY15iby/bFE9EpSWV4kCo+JduXJtRRfVIS9b6Kzkb6w
+	 1GtrWLIkcIxuuVyvf5tfCEoWPlwcbAchHAo+WCLaiuv6ycpsTG3yodRaEXMj06VQjiRh8
+	 fV8c8J1ZSaa7ucVG0MhKJ+Ak/SrJpRX9zGzd4MvDivY+I2FiRd6pFYtrbRu2is5cDyI82
+	 XLo/8eRVPsoaTCqNSW0mpKiSoQqqrVxjhEvBU7aFOA/fErq6IZU6+3nImlDSbNLa3fY/C
+	 AVGEtuUxAunvkWfaEZjSUdD9MQ3hXhh9/WvqBgP2uE15N8HJBxFe2j1VqhsLAwuWzWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BmPeMvyO;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=fK8L+1a+;
+	arc=none smtp.remote-ip=162.62.57.252
+Received: from out162-62-57-252.mail.qq.com (out162-62-57-252.mail.qq.com [162.62.57.252])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC30606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:20:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC30606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B74A606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:21:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B74A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BmPeMvyO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797992447; x=1829528447;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=5XBp2iHCPtnbDfPF4Y2nJKuYmFwQ3YBikbHMpLiTRiY=;
-  b=BmPeMvyOdiiUZcpPBt8iU/g+Em0Zt5iMTU1n4Jq5OUD2a6vPyv37L1mf
-   tXZQRUxqSBUoYtiUN1PGqzLTZSwgbPDTCc7rS4FJIunnRBYLNkX783GrA
-   MoTHzuW2Om3jGIcQU9gMSy2KkkUrC2Uj/XwvDV7vpmKQcC0YUvSmboPQW
-   ygXpo8xqbMJeI/ZsqqsSMMMf7pq0Ho5EthsmT2VBRUiqeeYRYXXVR56Uf
-   Ga3RaEhdC1iNm4Y+HJO5FAloJki6lUWMnfZ1hfyFA5YCMHAIJdGn+o4g5
-   gOw+Sd1YZq+Mp7Zmj3o6vMBXddqB5HmFwSc8FjI/cZkFpojEZMt7lRs4a
-   w==;
-X-CSE-ConnectionGUID: gf2YifFZSzOOuRzFgS7sOw==
-X-CSE-MsgGUID: VapWgJ+jT8edGla+rQy1zQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7079194"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7079194"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:20:46 -0800
-X-CSE-ConnectionGUID: Go7bBxryRQKDmunRGz0v+Q==
-X-CSE-MsgGUID: BExThaQnSEa7P1jbD0plWw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="10759842"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:20:43 -0800
-Date: Wed, 23 Dec 2026 10:20:39 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: David Hildenbrand <david@kernel.org>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
-	Felix Kuehling <Felix.Kuehling@amd.com>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Simona Vetter <simona@ffwll.ch>, Chris Mason <mason@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, linux-mm@kvack.org,
-	yi1.lai@intel.com, Mastan Katragadda <mastanx.katragadda@intel.com>,
-	Matthew Auld <matthew.auld@intel.com>,
-	Chris Wilson <chris@chris-wilson.co.uk>,
-	Tvrtko Ursulin <tvrtko.ursulin@intel.com>
-Subject: [linus:master] [mm]  8ef1926aa7: igt/gem_mmap_offset
- assertion_failure
-Message-ID: <20261223100244.ef5dbc00-lkp@intel.com>
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=fK8L+1a+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797992460; bh=3YPoLtWvgCRTWzF028o5TwBvsQjwf7ga5xe8wKc3HOI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fK8L+1a+vw6apvkV0EVC5BWdnkIXyny4AkCZuIcB8dLgyvuHZ2oSLUF9zjtdGQat1
+	 uRbzEXsVg8cYUx6LPPeGAwWyLkhBvu34kR/gjYjkXXovtiaP4+DNo1PfCCoIrsZDFq
+	 m7wxlzAJdwKl4Xvh820qwKrehCsiEcwou0T9LB1U=
+Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 53420866; Wed, 23 Dec 2026 10:20:52 +0800
+X-QQ-mid: xmsmtpt1797992452tid6xyd7s
+Message-ID: <tencent_90137828B4F416EAD300F71C5DD40A45A107@qq.com>
+X-QQ-XMAILINFO: OATpkVjS499ufVX7+RfST3mVGrPEABh5whYVJ7yfC0Z7sdNg9FRGVZnMTTbz20
+	 Mh4sOmDWnETkyt3ON2O1x6Ipal6MbphQ50bEl8YEdFNlZcMXB9hZANJfS8ifi5LIOufu9Jqm+edw
+	 Y7GIImNJgThYhgvEvgPoLaGAimXV+bggWIzTEBzG2AZ0+7tGZRLJQ/eNr+8lYOEX02fLnB2i1Qdu
+	 8XR9YrZ7M2+1vVV2ChlVcMJdubDidCdJMzdBruicKPbGekLnFr8FA+VpE5uNFh9pWFX+bIQ3AA1l
+	 8t0VuqmZb5yj1HnHCmmUd9rIqBQwCP/BTJ3bHDhZS/XPm2LEi64sBXg0TFFuabatd7/EWaDWcOrP
+	 hOXeTcvNM5pc/yJt6QH0cZfU5tLaf7jcHb1lsZyKYHmsFB6+LJE5xc1hWIJWwyjA+ycFKAlJ5W0Y
+	 n7R6BVuHU45ReJkVXduj/aGaBAPHgtJ708H7bvCQlIz+e/s2RD3Fu0TT1ZbWyTb44ZlqvR+omr2n
+	 KvzRbs9orwmcDSxu7D+f+Hy+xRgQCP1405PqROFIrowe52CmUm2l24cbdMVKJ2iaa+VhC/MtMDtG
+	 qSQBfL6z8XjUgj1XEKNQBcP3/KLdMrwl1wuDBqLdc9NNFgSoEuFVAQitfU7nncoWhkZYti/zonXq
+	 3yt3LyKbzUsif139RjqmSIiNV711pkksM+a3Ivzn/q3BVP1QfbSwhRcTT8dstRdYTu1nQk4lO6cZ
+	 La/6sRHNV5/mYMxLwLS3CY/EYgdnmT9BAxs7npou6NhjduSZHoYUy3c2uj978GUPQVYCDGTV96Pv
+	 RYtJ9gq5uJHU+qtWHtj3zbO5bEszyUdVxHAirCpKqsJLQhVLPH/y8KSR54KTZwqetrSHEYoOIPpJ
+	 /YmFNEbraxK0/8/Ag31if8kES3JBQjezsF5s82WXfCk2LE4bWJOTgt/7yV2RvJ4Jl/k7xGJQ+Gqz
+	 Rz92aANBtEVmqbrVXlUdix5Weuwkk+l2fs7muVoO0KJdykzj/FXx2o3x69xLP1QYPUuZ7WMKVhmv
+	 3ZszO4DCoh93tS9gCAHrftDv7U6EFCNc8v9l0a6amqv7AGoBMin/f84oUngCjb639EarayTU3NTb
+	 f13fHHdoAiVRC1mVo=
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: Jingyi Sun <1045704958@qq.com>
+To: Paolo Abeni <pabeni@redhat.com>,
+	netdev-bot+sashiko@kernel.org
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jingyi Sun <1045704958@qq.com>
+Subject: Re: [PATCH net] net: avoid 32-bit overflow in cstamp_delta() and inet_fill_ifmcaddr()
+Date: Wed, 23 Dec 2026 10:20:50 +0800
+X-OQ-MSGID: <20261223022050.4602-1-1045704958@qq.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <012a67a2-9fb5-457b-a0b1-9ea3bd865199@redhat.com>
+References: <012a67a2-9fb5-457b-a0b1-9ea3bd865199@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,118 +89,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
+Hi Paolo,
 
-Hello,
+Thanks for the review and for confirming the Sashiko AI finding.
 
-kernel test robot noticed "assertion_failure" on:
+Both points are completely valid:
+1. struct ifa_cacheinfo documents cstamp/tstamp in hundredths of seconds
+   (100 Hz), whereas jiffies_to_clock_t() converts using USER_HZ (which
+   is 1024 on Alpha), so v1 would have changed the uAPI unit on Alpha.
+   In v2 I will switch to div_u64((u64)(... - INITIAL_JIFFIES) * 100, HZ)
+   to prevent the 32-bit intermediate overflow while preserving the fixed
+   100 Hz uAPI unit across all architectures.
+2. I will split the fix into a 3-patch v2 series (devinet, igmp, and
+   addrconf), with one Fixes tag per patch.
 
-commit: 8ef1926aa7735ab22291ff1b5cc379e7b50b1db6 ("mm: check permissions and bounds for vm_ops->access") https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
+Best regards,
+Jingyi Sun
 
-[test failed on linux-next/master 742bc5bf1c12d4ca86de3d45fc3347781332dd54]
-
-in testcase: igt (https://gitlab.freedesktop.org/drm/igt-gpu-tools.git)
-version: igt-x86_64-5f58939ec-1_20261220 with following parameters:
-
-	group: gem_mmap_offset
-
-config: x86_64-rhel-9.4-func
-compiler: gcc-14
-test machine: 4 threads Intel(R) Core(TM) i5-6500 CPU @ 3.20GHz (Skylake) with 32G memory
-
-(please refer to attached dmesg/kmsg for entire log/backtrace)
-
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/20261223100244.ef5dbc00-lkp@intel.com
-
-
-[  206.989446][ T1852] [IGT] gem_mmap_offset: finished dynamic subtest smem0, SUCCESS
-[  206.989666][ T1852] [IGT] gem_mmap_offset: finished subtest mmap-unmap, SUCCESS
-[  206.990412][  T276] Dynamic subtest smem0: SUCCESS (86.869s)
-[  206.990423][  T276]
-[  206.990628][ T1852] [IGT] gem_mmap_offset: exiting, ret=0
-[  206.991171][  T276] Subtest mmap-unmap: SUCCESS (86.870s)
-[  206.991179][  T276]
-[  207.167910][  T276] 2026-12-22 13:38:03 build/tests/gem_mmap_offset --run-subtest oob-read
-[  207.167923][  T276]
-[  207.201940][ T2990] [IGT] gem_mmap_offset: executing
-[  207.203214][ T2990] [IGT] gem_mmap_offset: starting subtest oob-read
-[  207.203658][  T276] IGT-Version: 2.7-g5f58939ec (x86_64) (Linux: 7.4.0-rc4+ x86_64)
-[  207.203668][  T276]
-[  207.204590][  T276] Using IGT_SRANDOM=1797946683 for randomisation
-[  207.204598][  T276]
-[  207.205169][  T276] Opened device: /dev/dri/card0
-[  207.205176][  T276]
-[  207.205685][  T276] Starting subtest: oob-read
-[  207.205692][  T276]
-[  207.208684][  T276]
-[204.323522] (gem_mmap_offset:2990) CRITICAL: Test assertion failure function test_oob_read, file ../tests/intel/gem_mmap_offset.c:502:
-[  207.208695][  T276]
-[  207.211381][  T276]
-[204.323528] (gem_mmap_offset:2990) CRITICAL: Failed assertion: ret == -1 && errno == EIO
-[  207.211392][  T276]
-[  207.211646][  T276] Stack trace:
-[  207.211653][  T276]
-[  207.213267][  T276]   #0 [__igt_fail_assert+0x100]
-[  207.213276][  T276]
-[  207.215987][  T276]   #1 ../tests/intel/gem_mmap_offset.c:79 __igt_unique____real_main1148()
-[  207.215996][  T276]
-[  207.217552][  T276]   #2 ../tests/intel/gem_mmap_offset.c:1148 main()
-[  207.217561][  T276]
-[  207.270181][  T276]   #3 ../sysdeps/nptl/libc_start_call_main.h:74 __libc_start_call_main()
-[  207.270193][  T276]
-[  207.272322][ T2990] [IGT] gem_mmap_offset: finished subtest oob-read, FAIL
-[  207.272340][  T276]   #4 ../csu/libc-start.c:128 __libc_start_main@@GLIBC_2.34()
-[  207.272597][ T2990] [IGT] gem_mmap_offset: exiting, ret=98
-[  207.273100][  T276]
-[  207.273476][  T276]   #5 [_start+0x21]
-[  207.273484][  T276]
-[  207.274233][  T276] Subtest oob-read failed.
-[  207.274265][  T276]
-[  207.274574][  T276] **** DEBUG ****
-[  207.274581][  T276]
-[  207.279263][  T276]
-[204.323463] (gem_mmap_offset:2990) DEBUG: Test requirement passed: memfd != -1
-[  207.279273][  T276]
-[  207.282224][  T276]
-[204.323522] (gem_mmap_offset:2990) CRITICAL: Test assertion failure function test_oob_read, file ../tests/intel/gem_mmap_offset.c:502:
-[  207.282234][  T276]
-[  207.284097][  T276]
-[204.323528] (gem_mmap_offset:2990) CRITICAL: Failed assertion: ret == -1 && errno == EIO
-[  207.284106][  T276]
-[  207.285932][  T276]
-[204.324604] (gem_mmap_offset:2990) igt_core-INFO: Stack trace:
-[  207.285940][  T276]
-[  207.287569][  T276]
-[204.327102] (gem_mmap_offset:2990) igt_core-INFO:   #0 [__igt_fail_assert+0x100]
-[  207.287578][  T276]
-[  207.290127][  T276]
-[204.327905] (gem_mmap_offset:2990) igt_core-INFO:   #1 ../tests/intel/gem_mmap_offset.c:79 __igt_unique____real_main1148()
-[  207.290135][  T276]
-[  207.292171][  T276]
-[204.327980] (gem_mmap_offset:2990) igt_core-INFO:   #2 ../tests/intel/gem_mmap_offset.c:1148 main()
-[  207.292178][  T276]
-[  207.294729][  T276]
-[204.388638] (gem_mmap_offset:2990) igt_core-INFO:   #3 ../sysdeps/nptl/libc_start_call_main.h:74 __libc_start_call_main()
-[  207.294745][  T276]
-[  207.297285][  T276]
-[204.388879] (gem_mmap_offset:2990) igt_core-INFO:   #4 ../csu/libc-start.c:128 __libc_start_main@@GLIBC_2.34()
-[  207.297294][  T276]
-[  207.298680][  T276]
-[204.389268] (gem_mmap_offset:2990) igt_core-INFO:   #5 [_start+0x21]
-[  207.298688][  T276]
-[  207.299085][  T276] ****  END  ****
-
-
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261223/20261223100244.ef5dbc00-lkp@intel.com
-
-
---
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+pw-bot: cr
 
