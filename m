@@ -1,47 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798041990;
-	b=S0e3hNUdrTGkfVhDht07QLs7EF6M9HebXZ/kH7fXE8sVNUniq0rnYCJ7FSjwwoWlbQG7
-	 fREgzoOFd4qTSoOPoCHe4HpNIhtkbRrTypSjOw83mWP+f42AOQZmB6o+jKW3SWBq/JAiH
-	 e1mtL5rx/RijGaYV/JIA0efZleI/HorAjvhNmWILVedvlUa0ys0+t0J/LBdhCOC41IK/M
-	 6GTxlxd9I90K9hpE7+xedD+99VQmDTtemVUOkqTxrja06l6kAxQ7xjST6nk9kxvUnce2V
-	 NWe6u3fJoqHKTe+egbtipXgsnUCABcDPKogdEtytlPkouc792rT5sBgx/9Lum8KSByg==
+	t=1798042025;
+	b=4eDsj0obJel/aLXC7CQtPhfvlhe3sOCkWKNVSeSc26xMTOgqQsvyWoSYmhuhabDbPMsY
+	 pcQpdRsFJitv8pyN1dnvzTmppREFlQETi7GGb+vOW/pI9nvJNOrBCIZrI1ewVvnrgEx4K
+	 aKhytCVus2JFYlS2nE1+MOjGGBWf7ZLqJdrKYT+VuJn/ksM6fi+Sp6n4BSE+eo+TaboAy
+	 dht1CfyUTEQbwuRH2a04yHdNwy1G8XpQg/6UYISkUogjC8udqPhVc9N2TMgWCCWChrvKE
+	 AxRjjQbTx56k7ImMX8lcaFhbLrg/mQ2kPiyx2tTaC5xZWhEPfty/a6CH8Mb8GqAEb5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798041990;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:From:
-	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GdnTm66ASKM83Yj3CMyDX+YIsgLrKAF+0FOGl+uyCqE=;
-	b=4Vo2VgGrjLUEUEFW4dzHxQaHwTrHeJv1eo/O8lBLg2GnuMm9o7g941Y5cWigm/1f0GTi
-	 Xjon+Cs15VLGOSxBUj33gR1NRuPEbuRYjHvMuXo9ofqtf4pWJLg4vUtELjC6cdY2yKQFI
-	 +7aIzbEO8j5cRvXAJfVFHo0wjm8W22jeBqTd8+lqjvAUKnkjUvM6ro5SIbNFEkLx+mbRN
-	 WjS687CrBNmY0cuklF7uihyvQIB4alyvZbQYo5E+KzNcWLdu0Bw+mS704khffoRU8TLZ5
-	 EBlOIfscNlGudg2cWqTP3wE2MwmV0QsI6HLjEE0rhfdABYcxLrgLoygPEf9Hexr/cCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042025;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=s1vHCrJtm4SXL0C9l09t7y47SZ/DWx2B7MvgWHMpXmc=;
+	b=5aFvmlAHmydlHRqWyI6gGO58aeQslSjqYK3FMJcFD3dlLLbzS5R0qqg9rFDDj9PrXjmU
+	 qoto23EgTd7ddJo8g+0q8MOONT59uE+SufP36SyFx3U8pYkrnVWBlBROl6DumYVY3Ex3s
+	 mXCUw0M/9qjKvxgdV5tQ12krKpZOEoY7OjQtDWE7ztM65YqMEBDXrsH24iWcgJLredw46
+	 m6PwR1rgHHaGeNhsIarBctcv7Nd45WPYNV7BB+/NsZ/4Hy87VzNTon8KWrYVZliO+nYil
+	 35T/dMJyOU65I9Aw1yF2ACddzqJY4pVMrIWFYvx/NeHzOrpV10H0iSe+zR4n05Pz7gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Na+vBP+S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4UxSoyp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87D9606A31A;
-	Wed, 23 Dec 2026 16:06:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5AE13606A31A;
+	Wed, 23 Dec 2026 16:07:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Na+vBP+S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEF051F000D9;
-	Wed, 23 Dec 2026 16:06:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4UxSoyp
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 455B81F000D9;
+	Wed, 23 Dec 2026 16:07:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798041990;
-	bh=GdnTm66ASKM83Yj3CMyDX+YIsgLrKAF+0FOGl+uyCqE=;
-	h=Date:From:Subject:To:Cc:References:In-Reply-To;
-	b=Na+vBP+SRQ9rGhwAPtimarZWhTonYb/lrzJm/sriB5z6MQqikqDlrYl5YmOpcOw3l
-	 VZqDe5rzT2QGEj9hcdmp2fQwZKxfXnEVgjEqSqSRlGMuyA1psVWRBEbjdnzFlSq19R
-	 h098A4864KeBquVZy9ka+hcq/42LTJhPHZs0MDrWFDupicyOpBiHsmqkQAd42gJ3ar
-	 oxUIXpFdUBO+qm9Qa05mGHJXrxaW9vuF0V4tPYXtDOD6GDPo1NPSo1jqJgL2SAJlBt
-	 Y0/sH/JFEwVDfSr67iu4w8y0Wmpuw5vT5Lt1gnj1micOrq3mn7qnJcCzIHLO384GLZ
-	 hMuQDZopUvvMw==
-Message-ID: <2dcb164f-85b2-42d9-956f-520c5e529e6d@kernel.org>
-Date: Wed, 23 Dec 2026 17:06:26 +0100
+	s=k20260515; t=1798042024;
+	bh=s1vHCrJtm4SXL0C9l09t7y47SZ/DWx2B7MvgWHMpXmc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=n4UxSoypebbejYTcQtuZYcEQwyuoXQkYjvAoI2Gjdym+7Gs0zIKLh8uaINUffONsd
+	 XgoHHdbBzxEg5D/PuJNJUVjCnpckeplIr4HDqHIE8/HhDPj296hBiOMrpzIoNWYa9U
+	 gYy5NklHkgtyYrySMI/m7f8jgVJZqsXTu5wF7369hdGafLvaQmBugBm0kdlve/nXWk
+	 CswA93cXFbwD7UuV34FkY0lx7G25UXVH9do6ZJwI+42ZZfKmZ3mcAgaCk3IxbzWRXN
+	 +XGAS0b/cKtclfot7W3lVmtWen/ftO7Y3/b750tTeoOb+arHXpZmX3+OXe98drj340
+	 eA1qylCBgrr8g==
+Date: Wed, 23 Dec 2026 18:07:01 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Li Zao <l1za0.sec@gmail.com>
+Cc: peterhuewe@gmx.de, jgg@ziepe.ca, ae878000@gmail.com, mhun512@gmail.com,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
+Subject: Re: [PATCH] tpm: nuvoton: balance IRQ disable after a raced interrupt
+Message-ID: <ayvxpTCxC6f7Onhx@kernel.org>
+References: <20261219081937.720847-1-l1za0.sec@gmail.com>
+ <ayr5VmdfX23zpobN@kernel.org>
+ <CAAwbnpfy7H6x0ZSpE6bGr3-fD6KWk+Z5BxiwYSLu4ZmHqzR73A@mail.gmail.com>
+ <ayvxZYWqiM_gV4GK@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,102 +61,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Hans Verkuil <hverkuil+cisco@kernel.org>
-Subject: Re: [GIT PULL for v7.5] media updates
-To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
- Linus Torvalds <torvalds@linux-foundation.org>,
- Hermes Wu <Hermes.wu@ite.com.tw>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Linux Media Mailing List <linux-media@vger.kernel.org>,
- Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
-References: <20261219165855.4e4afaee@foz.lan>
- <CAHk-=wgkJXcdv=KDdv1nxmm6AiigEB8TjNA6QBV=0ZzdGigp-A@mail.gmail.com>
- <20261223071809.3cbfaed4@foz.lan>
-Content-Language: en-US, nl
-In-Reply-To: <20261223071809.3cbfaed4@foz.lan>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ayvxZYWqiM_gV4GK@kernel.org>
 
-Hi Mauro, Linus,
+On Wed, Dec 23, 2026 at 06:06:01PM +0200, Jarkko Sakkinen wrote:
+> On Wed, Dec 23, 2026 at 10:46:01PM +0800, Li Zao wrote:
+> > On Wed, Dec 23, 2026 at 6:27 AM Jarkko Sakkinen <jarkko@kernel.org> wrote:
+> > >
+> > > On Sat, Dec 19, 2026 at 04:19:37PM +0800, l1za0.sec@gmail.com wrote:
+> > > > From: Haocheng Yu <l1za0.sec@gmail.com>
+> > > >
+> > > > An interrupt can arrive after the wait expires but before disable_irq().
+> > > > The handler also disables the IRQ, leaving its disable depth at two.
+> > > > After synchronizing with the handler, detect this race and balance the
+> > > > extra disable so future commands can enable interrupts.
+> > > >
+> > > > Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+> > > > Fixes: 705c4ed06433 ("tpm: tpm_i2c_nuvoton: disable IRQ on wait timeout")
+> > > > Cc: stable@vger.kernel.org
+> > > > Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+> > >
+> > > I checked this through in detail because your resource manager change
+> > > was unconsidered.
+> > >
+> > > I think this holds but this would help:
+> > >
+> > >   Caller                       IRQ                    IRQ depth
+> > >
+> > >   enable_irq()                                        0
+> > >   Wait expires                                        0
+> > >                                priv->intrs++          0
+> > >                                disable_irq_nosync()   1
+> > >   disable_irq()                                       2
+> > >   enable_irq()                                        1
+> > >
+> > > Also, check that I got it right at first. Did not spend enormous
+> > > amount of time so mistakes are possible.
+> > >
+> > > > ---
+> > > > diff --git a/drivers/char/tpm/tpm_i2c_nuvoton.c b/drivers/char/tpm/tpm_i2c_nuvoton.c
+> > > > --- a/drivers/char/tpm/tpm_i2c_nuvoton.c
+> > > > +++ b/drivers/char/tpm/tpm_i2c_nuvoton.c
+> > > > @@ -184,6 +184,10 @@
+> > > >                       return 0;
+> > > >
+> > > >               disable_irq(priv->irq);
+> > > > +             if (priv->intrs != cur_intrs) {
+> > > > +                     enable_irq(priv->irq);
+> > > > +                     return 0;
+> > > > +             }
+> > > >               if (rc < 0)
+> > > >                       return rc;
+> > > >       } else {
+> > > >
+> > > > base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+> > > > --
+> > > > 2.43.0
+> > >
+> > >
+> > > Br, Jarkko
+> > 
+> > Thanks for checking this. I agree with your analysis.
+> > 
+> > I added a deterministic runtime reproducer and testing notes to verify the fix.
+> 
+> Please keep these to your own.
 
-On 23/12/2026 07:18, Mauro Carvalho Chehab wrote:
-> On Tue, 22 Dec 2026 11:49:06 -0800
-> Linus Torvalds <torvalds@linux-foundation.org> wrote:
-> 
->> On Sat, 19 Dec 2026 at 07:59, Mauro Carvalho Chehab
->> <mchehab+huawei@kernel.org> wrote:
->>>
->>> Hermes Wu (17):
->>>       media: uapi: it6625: remove the driver-specific audio controls  
->>
->> More notes from my trusty automated side-kick that I decided I should
->> try to use this merge window...
->>
->> This would seem to potentially break user space.
->>
->> It seems like these driver-specific controls were new in 7.4, but if
->> people notice, maybe the *standard* controls should be back-ported to
->> 7.4 so that you don't have people who start using 7.4 and then the
->> controls change?
+Because it is totally irelevant piece of information.
 
-This was an exceptional case: the it6625-specific controls were introduced in
-7.4, but at the time I didn't realize that these should be generic controls
-rather than driver specific. So for 7.5 we added generic replacements. For
-the old tc358743 HDMI receiver driver we kept both the tc358743.c driver
-specific controls and the new generic controls, but since there simply is
-nobody using the it6625 driver yet, it made no sense to keep the it6625
-specific variant.
+I'm never gonna run it or read it or do anything else with it.
 
-> 
-> Hi Linus,
-> 
-> In this specific case, driver-specific controls:
->   - V4L2_CID_IT6625_AUDIO_SAMPLING_RATE and V4L2_CID_IT6625_AUDIO_PRESENT
-> 
-> were replaced by the standard ones:
->   - V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE and V4L2_CID_DV_RX_AUDIO_PRESENT controls
-> 
-> On V4L2 apps, controls are dynamically discovered, so, except if are
-> out there an application hard-coded to use the it6625-specific ones,
-> this shouldn't be be noticed in practice. That's specially true for
-> controls outside the "standard" range: usually only embedded apps
-> would rely on them.
-> 
-> Hermes,
-> 
-> Could you please double check if there weren't any apps with the past
-> controls hardcoded? If there are any, then the driver should likely
-> be mapping the it6625-specific controls into the standard ones, perhaps
-> adding a warn_once notice for the app developers to fix it.
->  
->> IOW, maybe asking stable to take
->>
->>   4ea8c13d30f5 media: v4l2-ctrls: add DV RX audio sampling rate and
->> present controls
->>   2d80995a1329 media: i2c: it6625: use the standard audio rate and
->> present controls
->>   62dfd7c0e599 media: uapi: it6625: remove the driver-specific audio controls
->>
->> would make sense (I didn't check if that's sufficient?)
-> 
-> Backporting the logic that added support for V4L2_CID standard
-> controls makes sense to me.
-
-If we backport, then the tc358743 patch must also be backported.
-
-Regards,
-
-	Hans
-
-> 
-> Hermes,
-> 
-> What patches are needed to be backported to 7.4 to avoid future
-> usage of the it6625-specific controls?
-> 
-> Thanks,
-> Mauro
-> 
-
+Br, Jarkko
