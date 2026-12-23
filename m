@@ -1,62 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797988307;
-	b=ur0OS8WwmNvw2AoCz6rGCIYj56/+0GGehVwy9asLhoy6y2mFJ4YPt2Fg0KyT8QKn0JSS
-	 VPu3MF44050lmVf/LsDEz1ZwNJNnZ+j4SpevycK/kY1ta1VOrohdgrlwfzTfSTy8U2A8Z
-	 dimnu8zDGbMG2UbFZ0MabpQGb6ti2MZzMx3EtO/c8Z7uoAd/zh6fuGiP/TXbgZ1vajmir
-	 XlyyxFUxIFs+bq4Clp91H6lWWGRDjNOPoUyuJWYSq9bE1tA6/PR865ZWmGeqSW0cDNfuQ
-	 kh+xC41416CYi4suKtTQEpwZmzXFBxhD1IcDESHsz0I+ghM+tIgtwg/P8F21CL8saiA==
+	t=1797988319;
+	b=tsQmPNQplgchFBU3oBIt9P3LS0FGi0Yl8LksDlXgM40oqSUKFViAz96dHqDPRTvBP8C+
+	 LWsKdW8NsdHNx0oEO58KVOzrkDnKdwgs3abdzyvAKPbQ409JvVNdlO6x+aSXgUzYhO7ez
+	 oevh9F9Hb8CtVrXQUYFYhO8FA9oc7BUJKy0WwxDaY2dm5CEdhG1Hr6OvvLCiovuG5pp1Z
+	 i8DWhF5hew26zXugT5Yy4t6FkXkDAiVye9vF2S55LFtw4QpuEdYvH6NZA8zbKUaRBfNeZ
+	 raTBZTLcdcEyWA+bek4hhWjKzF0xsOrJx6E5pVyUweR47Z0vTPN7wKK7CNgiPbZz8KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797988307;
-	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
-	 Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=yPl0VchVLD8O1H6kElFRZpFv0ztmLpHfZPXvJTTkLVU=;
-	b=r1WanZDX6Y+ss6sB8I3FWWYJo0e5WNu8JFwG0RQPJTAAVnS5CMqkMFPdo8P9xHTx+tp3
-	 kBVYFQ5yf04e0FB/tUk87nCOXHoD0tRV5NeV/z9tMPhynsRruQZnUUhwFDpPxKAJH+2Ni
-	 pdhKJw/anenf0E+5xehMijUCQgYK0iW9J++HlRwvxCADaBhaNSntBe2K6SzuIcUWGgFsk
-	 aJ+WCsvi/ipsD/3J311g1VpZIkHnMGW5Xv0SmV3OeWVxiKU25jPJ20Iezyggt7ZKYf49K
-	 FuJZHmx29sYFwqrGqPpGst/qyKhsZK81xDVENQOZhco7fEtCWnC6iSGplh6JftOpq1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797988319;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=qYRx/elYPdlPc8n848TWJ5sNBnoE4Pik9Fay1yIpmJ0=;
+	b=Xf6gLxHraPoYKFpbUKdNJyvl3FtfY7HELzv2xrQOXBBUhCoMElzLkGoZdNnMRfjW3NI5
+	 ei+rWh9o4iReRp3xcP+XQBu8EHIPniBE7pO6gt/gah7+xWrv8RbEM/jR5at6/lEd/YoPP
+	 1G6yFvNW4jdJBy4jaVdBQJPkfIEbC/KzO1JkFW5+Nts+y33lR5XT+3j2lI27L/LNCT8uI
+	 WMxLMVYMi7CvGLqF4I7KFSsTnzW7Pf88fauUSxlpZqoFYl4ynuefW/ftxwVn/3CbUVgN1
+	 qkWQ4WDvQPn8WESzj4KYlAC+Ixon0NTEzU8082QMK5el9dz9lQycfXSJx8SS+VS0GWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yrcv3A8V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsjDD9Yy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DC1606A338;
-	Wed, 23 Dec 2026 01:11:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1211606A31A;
+	Wed, 23 Dec 2026 01:11:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yrcv3A8V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0CAF1F000D9;
-	Wed, 23 Dec 2026 01:11:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsjDD9Yy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92EA61F000D9;
+	Wed, 23 Dec 2026 01:11:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797988307;
-	bh=yPl0VchVLD8O1H6kElFRZpFv0ztmLpHfZPXvJTTkLVU=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Yrcv3A8VCLZ6GJDNO6RSRTj3oaSiO7negyGgHtASk6bsAPQUnHz42x64knqmf5YL+
-	 v9ezRFNTxxQnEgP2aOM9vIEyWwLkNdpuD8cqieLzldVIRAH0ZrEw8DPUQxxRYlewgA
-	 6ulcmVgbSFM7jvzjYeJn3MBsJeap+JP6vuU7YW9G7EuB+4rzTZJGv1fMaDS9gXM3MY
-	 Na0d+P+iRbe4Ipmm54NDmp8WTXrTkv3u6SWfZNFn7ZjZq5NS8NFBZWiYMjcmP5ZfTi
-	 J+Sjouze7Z0CH/LA8Iew761F56/ZuK+rxvdAJ7IHBm+7Itqz4j15mHlCOg/kTzqb0x
-	 GaJ0Kl1Cq3gkw==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 0C6163AC6343;
-	Wed, 23 Dec 2026 01:11:45 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: Mark Hasemeyer <markhas@chromium.org>, 
- Frieder Schrempf <frieder.schrempf@exceet.de>, 
- Boris Brezillon <bbrezillon@kernel.org>, 
- "Kevin Hilman (TI)" <khilman@baylibre.com>
-Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261217-spi-mem-suspended-v1-1-5b765d3b8517@baylibre.com>
-References: <20261217-spi-mem-suspended-v1-1-5b765d3b8517@baylibre.com>
-Subject: Re: [PATCH] spi: spi-mem: reject operations once the controller is
- suspended
-Message-Id: <179795022041.962067.5724153652723785511.b4-ty@b4>
-Date: Tue, 22 Dec 2026 14:37:00 +0000
+	s=k20260515; t=1797988318;
+	bh=qYRx/elYPdlPc8n848TWJ5sNBnoE4Pik9Fay1yIpmJ0=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=NsjDD9YyBldx7y7v55X84B0Yk8v7YOE2sFoOnpVLnxMr4pY9gaKiXnxipETzfRKcD
+	 oCsyKVuhyr2Rwl5u7fajMxtDK6GAy/omfcRba7CSideRZQ9jKYFbCoNX6I5pD3yfxZ
+	 GjXhFxEUn0TDjCtqHfRp7rhCtRKtTs67WImvudk4o+AigWWWp5qA6+Ph5L1tYqq+gL
+	 cJN3wii/pLRV9aFE0SdfoJJpY3Xj4RIw0e+Q4BXwsvt93wkSXgmu4AnG1G07z0UKrA
+	 inWfn20dDCJf8sm+N7lUjnK08wQwUr6LLsGForChwTtVbZxp6yK+of3HZFA7C8tEvC
+	 tE0VbhsmrcUqQ==
+Content-Type: multipart/mixed; boundary="===============4405417104249852066=="
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,46 +49,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Message-Id: <f54fd0ac4caafb74b22993a1f94900d7fb83eef18b0b8abb95a056267693db22@mail.kernel.org>
+In-Reply-To: <20261222-wip-hid-bpf-fixes-v1-11-dae7bfb60e48@kernel.org>
+References: <20261222-wip-hid-bpf-fixes-v1-11-dae7bfb60e48@kernel.org>
+Subject: Re: [PATCH 11/20] selftests/hid: test unbind and detach racing HID-BPF users
+From: bot+bpf-ci@kernel.org
+To: bentiss@kernel.org,jikos@kernel.org,ast@kernel.org,shuah@kernel.org
+Cc: yfzhang23@stu.pku.edu.cn,rhkrqnwk98@gmail.com,xmei5@asu.edu,yassine.ouamer@proton.me,linux-kernel@vger.kernel.org,linux-input@vger.kernel.org,bpf@vger.kernel.org,linux-kselftest@vger.kernel.org,bentiss@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed, 23 Dec 2026 01:11:56 +0000 (UTC)
+
+--===============4405417104249852066==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1147; i=broonie@kernel.org;
- h=from:subject:message-id; bh=BZ+xU+Pk+xdjvfA7UZDcC5IO7Xd9HZyN8yxJQ34/YpI=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLK15S+Iil14fsd0ds/puJXO+QdevtrmEbBn7XuDqbPuH
- 3gRVx5T1VHKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJbDBj+GdUr2ZSWiuY9UCC
- x6d977WmEvUtBg+kchc6S4QrFkcn/GH4X7GqWyRBVfCOv8D/pYpN73XTPnJ3z9pZ59O2TfpzjNR
- HLgA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Thu, 17 Dec 2026 10:54:17 -0800, Kevin Hilman (TI) wrote:
-> spi: spi-mem: reject operations once the controller is suspended
+> selftests/hid: test unbind and detach racing HID-BPF users
 
-Applied to
+TL;DR: Commit message only, not a bug: the new selftest's description states
+the RCU/SRCU mismatch and unbind race in present tense, though earlier patches
+in the series already fixed them.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+> selftests/hid: test unbind and detach racing HID-BPF users
+>
+> Add two tests for HID-BPF users racing the device or their own detach:
+>
+> - A device can still be used through hid_bpf_hw_request() while being
+>   unbound. The unbind must not complete before the answer.
+>
+> - dispatch_hid_bpf_device_event() walks the programs under RCU, while
+>   hid_bpf_unreg() only waits for SRCU readers.
+>
+> Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
 
-Thanks!
+This isn't a bug, but the second bullet describes the RCU/SRCU mismatch in
+the present tense.
 
-[1/1] spi: spi-mem: reject operations once the controller is suspended
-      https://git.kernel.org/broonie/spi/c/8f4a659d329c
+Earlier in this series, 626874092de5 ("HID: bpf: walk prog_list under
+hdev->bpf.srcu in device events") changed dispatch_hid_bpf_device_event() to
+use guard(srcu)(&hdev->bpf.srcu) and list_for_each_entry_srcu(), so at this
+commit the mismatch no longer exists.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+Could the bullet say this was the old behaviour and that the test checks the
+fix, for example by naming 626874092de5?
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+The first bullet has the same ambiguity.  Since 293e68071fc8 ("HID: bpf:
+keep the kfuncs away from a stopped device"), hid_hw_stop() calls
+hid_bpf_stop_device(), which clears bpf.started and waits for SRCU readers.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-Thanks,
-Mark
-
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/51210592659
+--===============4405417104249852066==--
