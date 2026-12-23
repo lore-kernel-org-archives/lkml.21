@@ -1,63 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798014843;
-	b=oDaQeNGXI7k6XHQfXuO5UXtJB3RC8x8cZyXvqu1yiODTz2l8XUdr+VKsbZslGYIY6/nY
-	 O1uihWev3/dM2igXp9A8jzobwlkXqnvmb9qhkb/9Bg0Ibbh6e7kYpLdI7KCmHxnMffsXJ
-	 v7ngU5mBuNya2wLyHiKw7lpxEuduR2w6KRCSavPhAraAiKqxJSjvF0iJ2Ah5CSsmzCIjF
-	 YyGiD9UVLirlQW+IEITzKiePUh9HBUe+XfyNRgCvabwJr8Sl/FswXmRNg9t15CzJBmK7s
-	 SLDSK6ZgLdF0P4fX7L33qrTsEYWaQ2LJYEFlqGMVb8EtzYhlSTgVFkBe2KcFfwxRkAQ==
+	t=1798014844;
+	b=UEknkBByDWoB8dzI/vc/spQ3gPjYw5L6PSqLxuDp5ei0qhmv/m0SaF0JSJ64KCh+reL6
+	 pZ1ZjZIjJGcQvN8L2tb3q/6QeMSufKpZ/GQoRt9J89eSw/8bPm+1K/EgYHEnNDs2TwgcT
+	 X4WAh7BnceObxKo2x2jaSn44S145qnA18nzeSVTvHg1OX6uifNWNKLAH3FYT4WDVsnpuJ
+	 PGAARUgvhgEYMoFP+W+xvPndo3wQ83A3Vzd9bx713poz1DdP/dcuEVRoQzUIE4fr2ELow
+	 624e0j/czD7jDme1WUb3HWM5x+UM0X3WEnE+r0viJvfbg4AmdCzPKpfEh7U6C3j8PWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014843;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=/P7Fscfv7NfU+7EH+DRQuoqqqPF1hliEC5hGofW7HLI=;
-	b=J+uXVp388PA9LcotlEUpLLKn4dZ8n56g0FDb2oLU2XrJykpncMRHEMU9S4kcPfl1SP3R
-	 ZcZVKysU3IQ3Op7MpIob7tFyoiYyaed1ocy3Ze49i04s0581vkk7NnVEgVOo9Bc/JFqFl
-	 CeUIVQmWyFgpWB05YtfkuX9w//IgW2korf8MKbpq+0E/1QchkZQUkivIAQnZzLk0coOc7
-	 4oPlZNAvqHYzb843UBpuyMrS/sCaT6V1TAhMbji4jP912B0uNqYObekJk/KdayJiMGtlk
-	 g0BxoRRWiPdMSO+k0SBTAXL59XKD+Ila8pUPIz33TjkPRYTw640rSi1bCTKQvBD+EaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014844;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=SxloTLny28Hk0aEiCpCnobvsPx4ccJmq5zybjVC58zI=;
+	b=f8aGijzlynpNG5tWy74wvOofRSHosJJfEqDEJnYo3x0Wj9SdRZx2mTHEIj7NAfMoQ87V
+	 kdrTeEDqoSQRLWbN8zIZHFDv9lnj/IoRhOQfea1uV82oVucxAljkrmjpsH40LtlMYR5h+
+	 Ri6CfXcSF5gsu2/TgrGcSZYb8t9Vi+kwnpFdr5i+twL2aOz7qm0cNJ8tzsTcLm5EaBNUZ
+	 fpjlBc5wIpnlsZXfGGfA18QRLql76APVgn50jePiaUG41FFnCJnfU52yIa7ykQCxdrLDK
+	 dYHXqDB3ti0NcTA0S0dzAGnPi/WTrbCCefxHwm5TRuZhcvGlv0Hqj62zzHEHDsa3CWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epTgXJ1n;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hRMOkkHs;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B43606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4006606A339;
 	Wed, 23 Dec 2026 08:34:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4006606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epTgXJ1n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE4C51F000DE;
-	Wed, 23 Dec 2026 08:34:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798014843;
-	bh=/P7Fscfv7NfU+7EH+DRQuoqqqPF1hliEC5hGofW7HLI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=epTgXJ1naPMrcHiQm1X52mA4Q0xE1b13itMCQ0mlYvjF2WNAZLGIWFIIv5k1B22XB
-	 5y7VK+sIDjTTLm96yFBUqk2TqzzVo5smyaDrJUQO/lGQ4UA5ND5bX1p+XqUhmDGO7i
-	 46oeEF7+8yTYhRo5FrapMIqNnamKV0K8vpmKE1+DIri/dHZFvudChskPJ2De8ei4mf
-	 4yVgLEWgnl89S3h9dx5CIDyYs75hpgnwV9pLKRXp8p/3JVpd1DRM/rU6vF9NF1poi+
-	 BR3St0UYDajNA1/6Thw1ynXdZkVY1hiF/dF+c3eC8nk15e8toPgjS013qapZJlMeSV
-	 Mm/N5tyPVx2GA==
-Subject: Re: [PATCH] gve: free XSK buffer when DQO redirect fails
-From: netdev-bot+sashiko@kernel.org
-To: l1za0.sec@gmail.com
-Cc: joshwash@google.com, hramamurthy@google.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, jordanrhee@google.com,
- nktgrg@google.com, kees@kernel.org, eddiephillips@google.com,
- maolson@google.com, jeroendb@google.com, willemb@google.com,
- pkaligineedi@google.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- bpf@vger.kernel.org, l1zao@zju.edu.cn, stable@vger.kernel.org
-Date: Wed, 23 Dec 2026 08:34:01 +0000
-Message-ID: <179801484151.179043.13385521005262785384@kernel.org>
-In-Reply-To: <20261219082030.725312-1-l1za0.sec@gmail.com>
-References: <20261219082030.725312-1-l1za0.sec@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hRMOkkHs
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN7p4FJ813408;
+	Wed, 23 Dec 2026 08:33:49 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	SxloTLny28Hk0aEiCpCnobvsPx4ccJmq5zybjVC58zI=; b=hRMOkkHsoF8BZv87
+	VsKRLhqOozHzw7Xi9iFQXFyKd9wN6VHcfpDv1EGuwNs3RaSeu0mQA6VUUeJm8Bat
+	OZhm8gGj4ffo8X3fHyfO8RgUAyYGntISkw7dHVk9j2rfgrPIqd5UXI6NI9sCxtiF
+	fP1NX+dNyZfQuQhdaUFnZIuDpetDZTxjnJjr4JZyeD2oZJPI5zoGv4srfn+ia7en
+	k0l/9F9D5d6sYNq88EvLn9fVA19OvVaXuX1TuoHONFSoVMZ9tkZ9aUMr65s8lePV
+	rKNOvJqW9NHf2fPOXOq1UmZ7/0PDny1UfYjWVhjwYeDOBa0TT4gMrX3nHa0d+6e3
+	Uh7zIQ==
+Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqr30c0ny-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 08:33:49 +0000 (GMT)
+Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN8XkC62349501;
+	Wed, 23 Dec 2026 08:33:46 GMT
+Received: from hu-devc-hyd-u24-a.qualcomm.com (hu-bibekkum-hyd.qualcomm.com [10.147.250.136])
+	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6BN8Xjed2349495
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 08:33:45 +0000 (GMT)
+Received: by hu-devc-hyd-u24-a.qualcomm.com (Postfix, from userid 4253010)
+	id A126421C61; Wed, 23 Dec 2026 14:03:45 +0530 (+0530)
+Date: Wed, 23 Dec 2026 14:03:45 +0530
+From: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+To: Will Deacon <will@kernel.org>
+Cc: Fabricio Akio <fabricioakio@gmail.com>,
+        Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Val Packett <val@packett.cool>,
+        linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH v5 02/21] iommu/arm-smmu: Add interconnect bandwidth
+ voting support
+Message-ID: <mhbidzg2aqtpvksckkgv67e47oage74vumulibe7ouh7pxo6nd@f42oatwgeout>
+References: <20261201-smmu_interconnect_addition-v5-2-4d22c4b85e30@oss.qualcomm.com>
+ <20261222015853.1089366-1-fabricioakio@gmail.com>
+ <aypRUlGOmcN63u9-@willie-the-truck>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,161 +93,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <aypRUlGOmcN63u9-@willie-the-truck>
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-ORIG-GUID: 5l_h1WTkoc3uwIGHfSdCnyMO7sryCrg9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAzMSBTYWx0ZWRfX9OOfqk2RtrJ6
+ WqVMMj8L9q85+FAYyHYaLdtE8gLqplLPETSWj3y5hMPcMwH0rS2ZY8QXc5gfveM9mHzIIDYJqws
+ yXSZkqjc8y4MAteej1h4A6kUH3eCc1U=
+X-Proofpoint-GUID: 5l_h1WTkoc3uwIGHfSdCnyMO7sryCrg9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAzMSBTYWx0ZWRfX72RKqpQpIGfF
+ LnwB3ww/hC2DkjuCXe6UGbCTJ43BD9+O0prJFyNVzbJXiLOpNXKvUi8RnONOEt3mW7aIDAMhsYv
+ S5ZI/epvdzRjkwpkMhUjZX5t+d6QRzbmB00fuhf/KkfvgIfJW/93vtV5EBrRop6c9D6tbEwZyWI
+ 55Wm19P0S3Vj+ifaS5yEN046bt+6LiFHAcb/LruhSV4DwoBgIsKszYo+KHWSjKWebBhiL+rvdDd
+ wJg86a2bY2iwAdIp/sEB/EIA39xSeY4nzUrCltEKNcdQ5D2sEf8xVMEke5G51G4TPWJuK+mXH+O
+ /qKKRvpyvc+Bv6yE1aR/uxrdPpNlrojsu5WlEi9aV+Ft2MhdZlW4PDxsCGKhZjjX2xEuWXhx2EB
+ N1PYC93z2MNjhhAshVaIQ8H2v/OiTDTPkZofq4n5ygCRXyvhKqFlNU3dn5O1O5PkKk1vEeS5mev
+ 9tF105b802UkBOoE4yg==
+X-Authority-Analysis: v=2.4 cv=CLu/zhrD c=1 sm=1 tr=0 ts=6b2b876d cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=Rvqzlnjp_ftj27TmopwA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 impostorscore=0 malwarescore=0 suspectscore=0 spamscore=0
+ phishscore=0 adultscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230031
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Dec 22, Will Deacon wrote:
+>On Mon, Dec 21, 2026 at 10:58:42PM -0300, Fabricio Akio wrote:
+>> On Tue, Dec 01, 2026 at 09:01:32PM +0530, Bibek Kumar Patro wrote:
+>> > @@ -659,6 +699,8 @@ static const struct arm_smmu_impl qcom_adreno_smmu_500_impl = {
+>> >  	.alloc_context_bank = qcom_adreno_smmu_alloc_context_bank,
+>> >  	.write_sctlr = qcom_adreno_smmu_write_sctlr,
+>> >  	.tlb_sync = qcom_smmu_tlb_sync,
+>> > +	.runtime_resume = qcom_adreno_smmu_runtime_resume,
+>> > +	.runtime_suspend = qcom_adreno_smmu_runtime_suspend,
+>> >  	.context_fault_needs_threaded_irq = true,
+>> >  };
+>>
+>> In fc543b428340 as applied, and in next-20261221, these two lines are in
+>> qcom_adreno_smmu_v2_impl, not in qcom_adreno_smmu_500_impl. The hunk's
+>> context is the same in both structs, and git apply of this mail on
+>> fc543b428340^ puts it in the first one (offset 27, the other hunks 33
+>> and 37).
+>>
+>> So qcom_smmu_500_impl0_data gets the path in icc_init and
+>> qcom_adreno_smmu_500_impl never votes on it. I have no SMMU-500 board
+>> to test.
+>
+>Thanks, this is probably due to a conflict with the identity domain stuff
+>which initially broke the build :(
+>
+>I also can't test any of this stuff, so I'll have to rely on the Qualcomm
+>folks to send a fix for this if it's broken, as it's now in Linus' tree.
+>I'm also going to be away until the 4th.
+>
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
+Thanks Fabricio for catching this, and apologies for the mishap.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+   Confirmed — the hunk offset conflict caused git apply to place the
+   runtime_resume/runtime_suspend hooks in qcom_adreno_smmu_v2_impl instead
+   of qcom_adreno_smmu_500_impl, so SMMU-500 platforms never actually vote
+   the interconnect bandwidth.
 
-- [High] The fix is incomplete, and its commit message gives a wrong
-  reason for leaving XDP_TX unchanged.
+Since the tree changes have already landed into master, so did not raise it in arm/smmu/updates,
+instead raised the fix[1] on top of next-20261221 Will.
+Given the holiday season , no rush :) . Help pick this fix once you're back. 
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch's
-  premise, "A failed redirect leaves ownership of the XSK buffer with…
+Do lmk, incase any other help needed in the posted fix rebase or other changes touching this file .
 
---
+[1]: https://lore.kernel.org/all/20261223-b4-smmu-interconnect-fix-v1-1-af3def29c8c7@oss.qualcomm.com/
 
-gve: free XSK buffer when DQO redirect fails
+Thanks & regards,
+Bibek
 
-This patch frees the XSK buffer in gve_xsk_done_dqo() when
-xdp_do_redirect() fails on a DQO AF_XDP zero-copy queue. The goal is to
-stop leaking the UMEM frame. The XDP_TX error path is left as it is.
-
-> Keep XDP_TX error handling unchanged because it has separate ownership
-> and conversion failure cleanup.
-
-[Severity: High]
-Is the XDP_TX path really fine here? The conversion failure cleanup in
-gve_xdp_tx_dqo() only runs when xdp_convert_buff_to_frame() returns NULL:
-
-drivers/net/ethernet/google/gve/gve_rx_dqo.c:gve_xdp_tx_dqo() {
-	xdpf = xdp_convert_buff_to_frame(xdp);
-	if (unlikely(!xdpf)) {
-		if (rx->xsk_pool)
-			xsk_buff_free(xdp);
-		return -ENOSPC;
-	}
-	...
-	err = gve_xdp_xmit_one_dqo(priv, tx, xdpf);
-	spin_unlock(&tx->dqo_tx.xdp_lock);
-
-	return err;
-}
-
-In zero-copy mode the rxq memory model is MEM_TYPE_XSK_BUFF_POOL, so the
-conversion goes through xdp_convert_zc_to_xdp_frame(). That function:
-
-  - allocates a new page with dev_alloc_page()
-  - copies the packet into it
-  - sets mem_type to MEM_TYPE_PAGE_ORDER0
-  - calls xsk_buff_free(xdp) and returns the new xdpf
-
-After that, the caller owns the page.
-
-gve_xdp_xmit_one_dqo() can then fail without taking ownership of xdpf:
-
-drivers/net/ethernet/google/gve/gve_tx_dqo.c:gve_xdp_xmit_one_dqo() {
-	if (unlikely(!gve_has_tx_slots_available(tx, num_descs)))
-		return -EBUSY;
-
-	pkt = gve_alloc_pending_packet(tx);
-	if (unlikely(!pkt))
-		return -EBUSY;
-	...
-err:
-	pkt->xdpf = NULL;
-	pkt->num_bufs = 0;
-	gve_free_pending_packet(tx, pkt);
-	return err;
-}
-
-On that error, gve_xsk_done_dqo() only increments xdp_tx_errors, and
-gve_rx_xsk_dqo() only calls gve_free_buf_state(). Nothing else keeps the
-xdpf pointer.
-
-Does this leak the page allocated by xdp_convert_zc_to_xdp_frame() on every
-failed XDP_TX in zero-copy mode? One example is the XDP TX ring being full
-under load.
-
-The non-XSK path doesn't have this problem. There the xdpf lives inside
-the RX buffer, and gve_xdp_done_dqo() calls gve_free_buffer() on error.
-
-Could gve_xdp_tx_dqo() call xdp_return_frame(xdpf) when
-gve_xdp_xmit_one_dqo() fails and rx->xsk_pool is set? The commit message's
-statement about XDP_TX would then need updating too.
-
-> diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-> index b4dbfb1ba39b0..349b42d60fc2d 100644
-> --- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-> +++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-> @@ -687,8 +687,10 @@ static void gve_xsk_done_dqo(struct gve_priv *priv, struct gve_rx_ring *rx,
->  			goto err;
->  		break;
->  	case XDP_REDIRECT:
-> -		if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog)))
-> +		if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog))) {
-> +			xsk_buff_free(xdp);
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. The
-commit message says "A failed redirect leaves ownership of the XSK buffer
-with the driver". Is that true for every redirect target?
-
-It is true for XSKMAP redirects and for conversion failure (-EOVERFLOW).
-For DEVMAP, DEVMAP_HASH and ifindex redirects, xdp_do_redirect() converts
-the buffer first:
-
-net/core/filter.c:xdp_do_redirect() {
-	...
-	return __xdp_do_redirect_frame(ri, dev, xdp_convert_buff_to_frame(xdp),
-				       xdp_prog);
-}
-
-For a ZC buffer, this conversion allocates a new page and already calls
-xsk_buff_free(xdp).
-
-__xdp_do_redirect_frame() can still fail after that, with -ENOENT, -EINVAL
-for a missing ifindex, or -EBADRQC. __xdp_enqueue() can also fail:
-
-  - -EOPNOTSUPP when the target lacks NETDEV_XDP_ACT_NDO_XMIT
-  - -ENETDOWN or -EMSGSIZE from xdp_ok_fwd_dev()
-
-The error label only traces and returns:
-
-net/core/filter.c:__xdp_do_redirect_frame() {
-	...
-err:
-	_trace_xdp_redirect_map_err(dev, xdp_prog, fwd, map_type, map_id, ri->tgt_index, err);
-	return err;
-}
-
-Can this leak the copied page on each failed non-XSKMAP redirect from a
-zero-copy queue? The driver never sees xdpf, so it has no way to free it.
-
-In that case, the new xsk_buff_free(xdp) here frees an xskb that was
-already freed. It does no harm only because xp_free() returns early:
-
-net/xdp/xsk_buff_pool.c:xp_free() {
-	if (!list_empty(&xskb->list_node))
-		return;
-	...
-}
-
-The core redirect error path seems to have been written for drivers whose
-xdpf lives inside their own RX buffer. It doesn't handle frames that the
-core allocated during ZC conversion.
-
->  			goto err;
-> +		}
->  		break;
->  	}
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219082030.725312-1-l1za0.sec%40gmail.com
+>Will
