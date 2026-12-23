@@ -1,63 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.247.143.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030150;
-	b=hyPM3thkMw5ijtsSiD4S6gx2JkeXT1OdR7cqQGyy5hziGRglYqpryepCNDFhCIQgtEAZ
-	 DRjWYo8fu6Pm9sghUJmsNCqiKnfs5klvcrJD7Qc0izALhvxRS6dXwoFjJxrmN8e7vQCsK
-	 1ArFdXv7PvVIc31Axq/9Uz/7IB3jgKvpp20HsCb3p7HoQVdt2beP/cPNHX7gYeLV+lHcu
-	 rcjlk3W/wDUgF0EhQVJm+gvexXtVjEsnBamSEZYR/bMZeE+7988wF/DsI5m9QQRxJG3+x
-	 ddQRQcWBfjKkGiioHCsDX1CjsK0+eSww7MdmsqhEJD86EfPUDe1p0JjdihWSHCiclZw==
+	t=1798030306;
+	b=G89pFM77feWEU0TXE4Gi/54VM7Wi4wuxO2fh0beZUYdvzzAOHWTgdfe3K1UBuclLTXQS
+	 MyVDmhvORxVZSKQOUjMW7WkIOo8XP9N0Wy+ImT1fDRq5K8y2Airsd5/IM0DPGS0Dd08BB
+	 vRh4rwqJIvYXuVd8CyMczInNHz7Mq7jQKtoDIv+viT+SOQHwOxfBkcYUrw8KJNrtiAhFV
+	 9Q7NEd+0MSMIRMW2Ndm6qVuxpsF0viEjspyDUs7+EkXqYrJc/ZSOcGqBVPi+CNphtBSmQ
+	 XRUgaGPBswNbQHYez2/yuHUJ45uI9j4ERJANqkULJ3R8pfLT4LY/onvrvWK9AxDwE5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030150;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Content-Language:To:CC:From:Subject:
-	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy:X-KSMG-AntiPhishing:X-KSMG-AntiSpam-Auth:
-	 X-KSMG-AntiSpam-Envelope-From:X-KSMG-AntiSpam-Info:
-	 X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:
-	 X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:
-	 X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:
-	 X-KSMG-AntiSpam-Interceptor-Info:X-KSMG-AntiSpam-Lua-Profiles:
-	 X-KSMG-AntiSpam-Method:X-KSMG-AntiSpam-Rate:X-KSMG-AntiSpam-Status:
-	 X-KSMG-AntiSpam-Version:X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:
-	 X-KSMG-LinksScanning:X-KSMG-Message-Action:X-KSMG-Rule-ID:
-	 X-MS-Exchange-Organization-SCL;
-	bh=w6ouKxujuGr+5+r4SOYlN4b7PjgxGUStrCCUEq2WEXY=;
-	b=UpVq4U4t+RgqLRicSvndu6tPPy19xge3q7SonUCRBZfw/Qibv2yFCnV3+wmdQNmvN4wU
-	 Bc+1MyC4/3k7wBbE0UsnpE1Q3BrfNFDOI1orbuWAq6ryImRxpNsRdZNxMjxlCbd6qGckF
-	 kAm2HmjBQb9uYFozkC/+5NjL92B2dgLDGFBzvU0fDRvO5x+vp+rB7zmdp40aVZH5i3UD7
-	 fDoKfE33/PqZD6zcuApK6wOmiT0Kne+rvO/9+6PdzzHbT4jdKLQrpg3fJKgbPzpGDoBFP
-	 1iVqVKuJXuCmOt+kP2bQBmkuPMz5MxuBrqOj8p1f9uug/xFGjBsSDe+L6sLEiEG2M7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030306;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Reply-To:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=329n6EV79JNXomOGyqg5g6VV1jLh8n5Vrr1ISO6qHr8=;
+	b=sQ9AIk2ek10rzblB1U2esfswkbE9xabpTbjFc/11kdwWgxCNppsKf800vFDeylMuhCEr
+	 E6reASAq2vcSRHFnSYVhcyxaqR4/MiG1cD0Dq6F/yvUkh6QrJDWzLgecU3edA6Yu5b+e4
+	 5xAyIkFu+auM1bv5sL1E5yr4B3pe6L5EyHgRh995tWJjcjs3GRqpggdQdhJguYFcti+M3
+	 YHdyJqa0n3yoodYPuu+TapkHZcuw0UuXew48hhd8sy+Th3f4x1JNzXvp7odxvzUzDeYeB
+	 zuUYZSTD5uhHAf0WHsZvMgWu5nZ/5NX8EpSZRteXsP6yoNrttpC1oQd5H1fO9yRoQrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mcst.ru;
-	spf=pass smtp.mailfrom=mcst.ru;
-	dkim=pass header.d=mcst.ru header.i=@mcst.ru header.a=rsa-sha256 header.s=mail header.b=K2Xj0C86;
-	arc=none smtp.remote-ip=213.247.143.25
-Received: from relay.mcst.ru (relay.mcst.ru [213.247.143.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=minyard.net;
+	spf=pass smtp.mailfrom=minyard.net;
+	dkim=pass header.d=minyard.net header.i=@minyard.net header.a=rsa-sha256 header.s=google header.b=hBN056Zr;
+	arc=none smtp.remote-ip=209.85.210.50
+Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE64606A31A;
-	Wed, 23 Dec 2026 12:49:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EE64606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mcst.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mcst.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A56F4606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:51:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A56F4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=minyard.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=minyard.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mcst.ru header.i=@mcst.ru header.a=rsa-sha256 header.s=mail header.b=K2Xj0C86
-Received: from ksmg01.lab.mcst.ru (localhost [127.0.0.1])
-	by relay.mcst.ru (Postfix) with ESMTP id 664B6100002;
-	Wed, 23 Dec 2026 15:48:55 +0300 (MSK)
-DKIM-Filter: OpenDKIM Filter v2.11.0 relay.mcst.ru 664B6100002
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mcst.ru; s=mail;
-	t=1798030135; bh=w6ouKxujuGr+5+r4SOYlN4b7PjgxGUStrCCUEq2WEXY=;
-	h=Message-ID:Date:MIME-Version:To:From:Subject:Content-Type:From;
-	b=K2Xj0C86IiBSrI7vKN6kh2ocX9J92bC5DEbL4LhopOWYUBQFu54jJBeNgF2/cc7hT
-	 bre+bFV7qetlS4QrkEsWpDDqJZqr6APjgviNkZZxGXb3AjmEA02LAjJ4fQA6izAZJ4
-	 qQgeO1cxRxRyW91MQ0vlrU8UI7N3D26P5C6IcVTvVNxvVwqcXNYCSbDcgnTraD509l
-	 DK1MAYN3wAiS660QzONjz1YrVzwKPxert9Q14QHy/p97h8YeICRngJsRT5UjQHIkCy
-	 ptUgiaej8k9iRGtYMl0d7oSvYmu0x2Zkw2js2Fy4SDWUqTjp0cNBBr9MnrKS8TQ1qp
-	 V06BOUFaBNdng==
-Message-ID: <95d282e2-3711-4e46-acbf-f6ca68d79b9d@mcst.ru>
-Date: Wed, 23 Dec 2026 15:48:54 +0300
+	dkim=pass (2048-bit key, unprotected) header.d=minyard.net header.i=@minyard.net header.a=rsa-sha256 header.s=google header.b=hBN056Zr
+Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-86667bee4d4so1042569a34.2
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 04:51:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=minyard.net; s=google; t=1798030304; x=1798635104; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:reply-to:message-id:subject:cc:to:from:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=329n6EV79JNXomOGyqg5g6VV1jLh8n5Vrr1ISO6qHr8=;
+        b=hBN056Zrk2FPoTk0tCq1iVSvKlNK6h9f+lKk9kiR4h24yXkPVsj+aNoa8HjHH9H1qs
+         ZG1CmP+Mgx5TnJiPvd8YYKENAi90dxjS+S6wDHpRmSbY+Ve8oNyK27GAve17dqK5cCeI
+         WCYm22Z2R0TzO/qJeMZSF9Znk5dysKorfPvbUh1YY3GRJabct+K8ZnJuUqr9jPk1CxfU
+         qz+0rgZRdHs1yGsyaLX73TwpvM01oieObtwTLcnFttiuxT2T0gGG0axiSdHqvkntpTSl
+         9ZdaVGCS2eFNxsC64DMCEOTVi8S52sKYJ7gKge4i8D7RuEEqEeNHkrdwebbKNiOq5nKP
+         u1Xw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798030304; x=1798635104;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=329n6EV79JNXomOGyqg5g6VV1jLh8n5Vrr1ISO6qHr8=;
+        b=xzgl/sz88GvJPtENtoQLX4xtTLwF+Ob8uxwvdSNItwdq778kPA09yYjjXre3uC+A23
+         8EyMH9ZNXndbM60RGiN14icMddEuyAW/PkEbB1kEhBoU/k3yKafGB9FZLxxvGcPdfXiZ
+         e9/8iT7GS3Kyir4boOBHPIQjpYv8NT2n6MhVov4xxmO1Di/amj5/AKOTqF+DGhy7NI2t
+         wul3njdJtGFWYAzwKrF/wnNj69Yejxs4Mf8cC7wJmJ1uCqWxkut4jyildcXf6eqYMgxl
+         6kIAVaJW9DmD3cSfkG4I/b86DBvK0zF3l1Qo2Z3YEj2afdOQlpWY58rhg40waz8D169P
+         joEg==
+X-Forwarded-Encrypted: i=1; AL+hErFs7kWMu97dBgeql3/UMNSge2kQ2mBamsb6rYdXUGcEDu8MLf6gh5e0Dqx9Kjyd1wVEVw5jKtSciOIHqO8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVhtR6w3pz2xQr4mRqoGyoRbE/mamgF7bWbHJIuotojusmt0cn
+	ZPGacQft4lUoOeTvXY4hLLAaP6/NF6lj8PAhgYFsZdxXtNdzVJf8yPvG488bkVxD0jY=
+X-Gm-Gg: AZFdTZdEVT+N/10SN7wBLcXK8CzcEQimNSfYg12o6fJXygeVQFB1nsTeDzCFcn3KVDA
+	WlcQB1si4+A1DzU37kVpBQaMGxPVVNcXJamGc1QjqcpBm/ffsuzw9PD5TYe+X/6xiEJa9UnDdIb
+	cd0UyfOnkb2kQTj3kd76JgBStvUo29TVlVAjwUhoiY2XOa4Rw0AQ7HLA5UojM2JUXi9DidpnVYO
+	udcaA1+9KdZnAxMidQm3SDtWUZVZm+UVS6koYWDmnYM8YgI6NElVmaikKc383N3RSImKLy/ecpM
+	YlNwwl1LiirzveIi76ICtSH1TmdxrEyIS5NQmDXEMv4MmmuhY6fT677Serz59PMT65r3thWRNjU
+	kp3ditm17TZl+1ylLEyoNN71Ss5SWLbqZXGcIjX/j3gCDXBn4GSaqRiDIdimBnkzCdqU7URBHyY
+	jb6rr5EzYpuOca5vTrcnTFt3+YVKoeKGzA2EXE4uX0R23rGjF21Whr5ksqQ4oAf9dUwo62P7zg0
+	D0/TNG1DHhY+oh1c1Nihxs8qslcaF3AbWn+/iv48SNKMQH5ZLvnoacb3XJ2JT3RHZAalmc2HnbV
+	S8JcZDDIL5TGrcdUj8yhfZf6wF39QiEDmjPFd4CpP5IMTfpfKHWyeiXeQSYsYZJ91eIv1o9/0sC
+	MWC3I+ttlxh5qDWzGjt3WkQZxkfqB7F24IVgSHKWZV8jo+WgDrB7Rgl9zmfNx0ZnQ5gxD+IKF5X
+	Eg9BJrNA41q8ZyBCdLrRTaoHR0vd7DLn0=
+X-Received: by 2002:a05:6830:4388:b0:866:5662:43e5 with SMTP id 46e09a7af769-8668403a184mr4207780a34.18.1798030304527;
+        Wed, 23 Dec 2026 04:51:44 -0800 (PST)
+Received: from mail.minyard.net ([2001:470:b8f6:1b:2f32:e466:d3ef:5b82])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866689ddabdsm9620867a34.24.2026.12.23.04.51.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 04:51:43 -0800 (PST)
+Date: Wed, 23 Dec 2026 06:51:40 -0600
+From: Corey Minyard <corey@minyard.net>
+To: weidongw@illinois.edu
+Cc: Andrew Manley <andrew.manley@sealingtech.com>,
+	openipmi-developer@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] ipmi: ipmb: Stop the transmit thread before clearing
+ client and slave
+Message-ID: <ayvD3J6fW66GaGIV@mail.minyard.net>
+Reply-To: corey@minyard.net
+References: <20261223-kbug-l2310-v2-1-369c9585d216@illinois.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,99 +101,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: ru-RU
-To: <joel@joelfernandes.org>
-CC: <paulmck@kernel.org>, <rcu@vger.kernel.org>,<linux-rt-devel@lists.linux.dev>, <stable@vger.kernel.org>,<linux-kernel@vger.kernel.org>
-From: "Pavel V. Panteleev" <panteleev_p@mcst.ru>
-Subject: [REGRESSION] RCU deferred-QS soft-lockup on PREEMPT_RT !SMP without
- self-IPI after b41642c87716
-Content-Type: text/plain;
- charset="UTF-8";
- format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: mx01.lab.mcst.ru (10.100.1.2) To mx01.lab.mcst.ru
- (10.100.1.2)
-X-KSMG-AntiPhishing: NotDetected
-X-KSMG-AntiSpam-Auth: dkim=none
-X-KSMG-AntiSpam-Envelope-From: panteleev_p@mcst.ru
-X-KSMG-AntiSpam-Info: LuaCore: 139 0.3.139 774ac3deb691ec43dc651ed21a61d7679e3f8555
-X-KSMG-AntiSpam-Info: {reputation received: black}
-X-KSMG-AntiSpam-Info: {black received address: 176.16.6.7}
-X-KSMG-AntiSpam-Info: {BR_appl_silent}
-X-KSMG-AntiSpam-Info: {reputation_ip_first_received_silent}
-X-KSMG-AntiSpam-Info: {Tracking_from_domain_doesnt_match_to}
-X-KSMG-AntiSpam-Info: 176.16.6.7:7.1.2,7.7.5,7.1.3,7.1.4;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1;127.0.0.199:7.1.2;mcst.ru:7.1.1;mail.mcst.ru:7.1.1
-X-KSMG-AntiSpam-Info: {Tracking_test_seen_urls_domains_negative}
-X-KSMG-AntiSpam-Info: FromAlignment: s
-X-KSMG-AntiSpam-Info: ApMailHostAddress: 176.16.6.7
-X-KSMG-AntiSpam-Interceptor-Info: scan successful
-X-KSMG-AntiSpam-Lua-Profiles: 208723 [Dec 23 2026]
-X-KSMG-AntiSpam-Method: none
-X-KSMG-AntiSpam-Rate: 0
-X-KSMG-AntiSpam-Status: not_detected
-X-KSMG-AntiSpam-Version: 6.1.1.29
-X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 3.1.0.9599, bases: 2026/12/23 12:12:00 #29038739
-X-KSMG-AntiVirus-Status: NotDetected, skipped
-X-KSMG-LinksScanning: NotDetected
-X-KSMG-Message-Action: skipped
-X-KSMG-Rule-ID: 6
-X-MS-Exchange-Organization-SCL: -1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223-kbug-l2310-v2-1-369c9585d216@illinois.edu>
 
-Dear Joel, Paul, and RCU maintainers,
+On Wed, Dec 23, 2026 at 02:31:51AM -0600, Weidong Wang via B4 Relay wrote:
+> From: Weidong Wang <weidongw@illinois.edu>
+> 
+> ipmi_ipmb_cleanup() clears iidev->client before stopping the thread, so
+> a thread waiting for a response retries and oopses in i2c_transfer().
+> Stop the thread once the slave is unregistered, before the slave device
+> is released and the pointers are cleared.
+> 
+> Found by a static analysis tool.
+> 
+> Fixes: 63c4eb347164 ("ipmi:ipmb: Add initial support for IPMI over IPMB")
+> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+> ---
+> Changes in v2:
+> - Stop the thread after i2c_slave_unregister() (Corey Minyard), before
+>   i2c_unregister_device(), since the thread reads iidev->slave->addr.
+> - v1: https://lore.kernel.org/all/20261222-kbug-l2310-v1-1-fb971fdcb7ef@illinois.edu/
+> 
+> The fix and the changelog were drafted with AI assistance (Claude Code,
+> with a second review by OpenAI Codex), then reviewed by the submitter.
+> 
+> Testing:
+> - Compile-tested on x86_64 (allmodconfig, W=1):
+>   drivers/char/ipmi/ipmi_ipmb.o; no new warnings.
+> - checkpatch.pl --strict: no errors or warnings.
+> ---
+>  drivers/char/ipmi/ipmi_ipmb.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/char/ipmi/ipmi_ipmb.c b/drivers/char/ipmi/ipmi_ipmb.c
+> index 0396e024c1b0..fdbc4a33eb6b 100644
+> --- a/drivers/char/ipmi/ipmi_ipmb.c
+> +++ b/drivers/char/ipmi/ipmi_ipmb.c
+> @@ -445,12 +445,12 @@ static void ipmi_ipmb_cleanup(struct ipmi_ipmb_dev *iidev)
+>  {
+>  	if (iidev->slave) {
+>  		i2c_slave_unregister(iidev->slave);
+> +		ipmi_ipmb_stop_thread(iidev);
+>  		if (iidev->slave != iidev->client)
+>  			i2c_unregister_device(iidev->slave);
+>  	}
 
-We are seeing a soft-lockup on PREEMPT_RT 6.1-rt after b41642c87716
-("rcu: Fix rcu_read_unlock() deadloop due to IRQ work"), which came into
-v6.1.193-rt73 via sync commit f32fde594b.
+Well, in this case, it's not run if iidev->slave is NULL.  I think
+it would be safer to put it right here.
 
-Affected configuration:
-- CONFIG_PREEMPT_RT=y
-- CONFIG_SMP=n
-- arch_irq_work_has_interrupt() == false (no self-IPI)
-- CONFIG_RCU_STRICT_GRACE_PERIOD=n
-- an expedited grace period is active
-- the interrupted task is in an RCU read-side section
+-corey
 
-Mechanism:
-b41642c87716 makes defer_qs_iw always IRQ_WORK_INIT_HARD and changes
-rcu_preempt_deferred_qs_handler() to clear defer_qs_pending only when
-rcu_preempt_depth() > 0.
-
-Without self-IPI, HARD work on raised_list is run from the timer tick in
-hardirq via irq_work_tick() -> irq_work_run_list(raised_list). Then
-irq_work_single() calls rcuwait_wake_up() because
-!arch_irq_work_has_interrupt(). rcuwait_wake_up() takes
-rcu_read_lock()/rcu_read_unlock(). The unlock reaches
-rcu_read_unlock_special() in hardirq, sees irqs_were_disabled,
-exp_deferred_qs, and IDLE (just set by the handler), and re-queues
-defer_qs_iw. Since the work is HARD, it goes back to raised_list; the
-next tick repeats the same path. The expedited GP cannot complete, so
-exp_deferred_qs stays set and the loop never stops.
-
-Abbreviated stack:
-timer_interrupt
-   -> update_process_times()
-   -> irq_work_tick()
-   -> irq_work_run_list(raised_list)
-   -> irq_work_single(defer_qs_iw)
-      -> rcu_preempt_deferred_qs_handler()   // sets IDLE if depth > 0
-      -> rcuwait_wake_up()
-         -> rcu_read_lock()/rcu_read_unlock()
-         -> rcu_read_unlock_special()
-            -> irq_work_queue_on(defer_qs_iw) // requeue
-
-Before b41642c87716, defer_qs_iw was non-HARD and ran via lazy_list /
-irq_workd in preemptible context with IRQs enabled, so
-irqs_were_disabled was false and the requeue branch was unreachable.
-The handler also cleared pending unconditionally. No loop occurred.
-
-A partial revert of only the HARD change is not sufficient: in irq_workd
-rcu_preempt_depth() == 0, so the conditional handler leaves
-defer_qs_pending stuck in PENDING and causes an RCU stall. A full revert
-of b41642c87716, or an equivalent fix, is needed.
-
-Could you please advise and queue a full revert for stable/RT?
-
-Thanks,
-Pavel V. Panteleev
-
+>  	iidev->slave = NULL;
+>  	iidev->client = NULL;
+> -	ipmi_ipmb_stop_thread(iidev);
+>  }
+>  
+>  static void ipmi_ipmb_remove(struct i2c_client *client)
+> 
+> ---
+> base-commit: fa24f871aa15441dc509b2642318b82d7f5bbf0d
+> change-id: 20261222-kbug-l2310-7cc4908e3f60
+> 
+> Best regards,
+> --  
+> Weidong Wang <weidongw@illinois.edu>
+> 
+> 
