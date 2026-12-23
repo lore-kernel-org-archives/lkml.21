@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797991331;
-	b=iJ7heBrdStYHhCArUfYzOYA7+geyPJ24nBPKWTNFuikqgaYHJQXFyyLiSvzy1aEZbeVH
-	 CLhglNm8UrGUIQya/uPIW7BnCx0BN5ZKYW9Ukvsa/8ZXTb2Y+3Z443wt4Wqi0lv/Ch+CU
-	 uHiOScUbCVNQWLfxpqPWTpgW3bbtRNK9KbH51lax6qy1Lz9QTkSYL+g4kM3cGni5t40zz
-	 nyWCjlQXt0xtoeRPWryOq99UaAdXFTd8JWpDZht+dc/PY17bajQKa7HHMhfqe5C+DsUr9
-	 nGTQKVnYhLajMNuKDan+swDxhYbbGbJ+yYNA79HGscDA8KOQ7cdN+PiPKjsrpexrspg==
+	t=1797991427;
+	b=0EmkklWEl1sUTqTvW2ZFnBRaA539wu7yYcKielb1Hefb78rj5iMJQUUu+Lb2IN9D5uOy
+	 Vk2bDOvpg0tkYvDzDDv2SbceNYGdG3Yk178hBTuntx5FbFNrU2sv+qin4w6MtWYGeOGSp
+	 xBgXbmaA1HX9h+w3eZut8pchROuVAoHuRkO170dOhJGj4qDOG/FyI5RzIx6UXZBZFFi13
+	 09hjWrzG5Y2NiQaAWtBP+kibpw2GUsi3dbpEGLUtD1JJzg50AlNK14zvq/dfdNyrNQOGW
+	 lxmYbBxZn1RmXhxit8yXgaytCe5jkm4GVWaOaP4xP3pEPVqztf9Msm9woqZc8TOSAHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991331;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=8rzbnrJqgF9EzrM/smVkbwTIH25koFqJnRVXCRFDd+k=;
-	b=a8FeJ+mFrS2ZXxU/FJ7uOL22VP2AtnLSYRqJFQ7Dn8yb0eBunVxpa46pM8253mVc/vcM
-	 /qqzm1hW8n6aS1GYktUtGoEEyPpwXZqeT4yaurgdI4SZTZdESMb7MyAMzNN/8jctfSD7S
-	 HvGI365l0V9iidUYyxionefUICvsYvLK5dNQ0qsLDm6jlWRb4hOaAHht3VfFlD8Jv5Fyg
-	 3oN0Dk3PQLtT5MeQ9l1YNHMsYUPv5g4p9Aeg9v8uiEHj8cqtSp/jNKm5ACFIcXSJhyUx+
-	 UW9pOLzuv3xrDxttKQ8YD/IlbwsiikWiSt9/LkctWyZlkJ1wu0MtjH0xrGPqs6/Pwhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991427;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Date;
+	bh=1N48aqasvoo3qF9Q2oW9ZYjIphiYxvq16MFqyXjUaBg=;
+	b=DzjdBz6V4TQiPDEg7gDo1dJMl9qIzA/ttHQYm0nA6Z/4FZUm9wE1q0dEreSqR0v5KxOb
+	 ezNWd1wtF2vbKIvX3mkPlIwFwvmq97BEXoUSdLJqE9e0vz4mxlld/zA7YMiobEfwG1RBf
+	 lx2vmVDbGTwN/M5wDDJaCPVP3RbGa1S1DBO00POsuNPFv8Pw0l6zh9BJ+UuQMQEOgXTaX
+	 /8R/Q3Ex3MDZEaN5W78nRSTHYsCVNbn7Z65cQv8Yl2g/oZUi+zK+f5+7bT5/laer3SzJc
+	 esfQuAq0pg8p/qxXSJFeDKvDUy6ktL5DwYkeHk2qJFotCsobwE514Lv15ic8Tp9Mc2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KrXkooB9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C7F606A31A;
-	Wed, 23 Dec 2026 02:02:11 +0000 (UTC)
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=xGQZxE7O;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 319DA606A334;
+	Wed, 23 Dec 2026 02:03:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 319DA606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KrXkooB9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B478A1F000D9;
-	Wed, 23 Dec 2026 02:02:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797991331;
-	bh=8rzbnrJqgF9EzrM/smVkbwTIH25koFqJnRVXCRFDd+k=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=KrXkooB97NqQQKBaD451SppMfDEt89tg2qr+Puz7fC6V8KSAMF6JIenAP+pcuimnD
-	 YCEg+ndlazv5kypAwmB1RCOwzgtD6o9U0LNlJcbnpwJkO5BqpBlsg58UoteageoPEa
-	 5qET82Xf6kViumLVCeDL4vpc6rNVzPhUSIUCDJoT40+1eRbsFDGRCwyULK0RLRCjVT
-	 3DVc8UA9emFelmM6piUuXQQI5ROh9+i1sqfS+22kyfuwHmmM8mLyvsSFaAj6wJjZ0C
-	 ZRaEmgcJDNSjm6fJoDo4/zuhdf49AWEDTTt0lcYUmwfLOGAOFaFHBkItVnPfID+5PM
-	 jJlAkUvwAJOfw==
-Date: Tue, 22 Dec 2026 18:02:08 -0800 (PST)
-From: Stefano Stabellini <sstabellini@kernel.org>
-To: Mohammed Alquraini <mohammed.saad.alquraini@gmail.com>
-cc: Eric Van Hensbergen <ericvh@kernel.org>, 
-    Latchesar Ionkov <lucho@ionkov.net>, 
-    Dominique Martinet <asmadeus@codewreck.org>, 
-    Christian Schoenebeck <linux_oss@crudebyte.com>, 
-    Juergen Gross <jgross@suse.com>, 
-    Stefano Stabellini <sstabellini@kernel.org>, v9fs@lists.linux.dev, 
-    xen-devel@lists.xenproject.org, linux-kernel@vger.kernel.org, 
-    stable@kernel.org
-Subject: Re: [PATCH 2/2] 9p/xen: don't read the grant references back from
- the shared page
-In-Reply-To: <20261222085713.34698-2-mohammed.saad.alquraini@gmail.com>
-Message-ID: <27a50347-e7fb-9beb-d523-b3097542b8ac@kernel.org>
-References: <20261222085713.34698-1-mohammed.saad.alquraini@gmail.com> <20261222085713.34698-2-mohammed.saad.alquraini@gmail.com>
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=xGQZxE7O
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 65569C92F3; Wed, 23 Dec 2026 11:03:44 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1797991424;
+	bh=f3HT6QUs+AaeqFkOTwJnE66Cd4wFzjZ+QuJQEhdVEss=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=xGQZxE7OXR2cEdcLaQLeL8Re/0cXSvC7R4WmTN/PAh0EW6wyez/hPkjBPApeONkJF
+	 FjLwoOoLdOK8iVR4aURvmDv2WKVywLfIZ9rh+x4M5VyoJ56ZA3iC8ftI09YVEaBcZy
+	 mgAzszuLkGS0VULYlqWxQR1D/t1kXAktu2jBclUpb+RmFKlhtAAkBy6oIYNmuMVofW
+	 zuCmfVOVLy7OWqauTlfLFruJoX3Gl6mwT3CuWopB5ed72uh2f6HxIpkdSjmqF1bmU0
+	 lkmkw6i40W26xl9Cphzd5TVAX1NzEZW8ObwKUNrM6qHyPyUkDkgZXwRZ1PN+a5EHst
+	 VA7keHtl7gcjQ==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Richard Varone <rich.varone271@gmail.com>
+Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+    ntfs3@lists.linux.dev,
+    linux-fsdevel@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: Re: [PATCH] fs/ntfs3: drop the mapping pairs when a file loses all its clusters
+Message-ID: <20261223-ntfs3-03-re-varone@snowrabbit.org>
+In-Reply-To: <20261222233159.761986-1-rich.varone271@gmail.com>
+References: <20261125-ntfs3-03-v1@snowrabbit.org> <20261222233159.761986-1-rich.varone271@gmail.com>
+Date: Wed, 23 Dec 2026 11:03:44 +0900 (JST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,85 +61,24 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
 
-On Tue, 22 Dec 2026, Mohammed Alquraini wrote:
-> xen_9pfs_front_alloc_dataring() publishes the grant reference of each
-> data page to the backend in the shared intf page, and the frontend
-> reads them back from there: xen_9pfs_front_free() and the error path of
-> xen_9pfs_front_alloc_dataring() pass intf->ref[] to
-> gnttab_end_foreign_access(). The intf page is granted to the backend
-> with write access, so a malicious or buggy backend can replace the
-> references.
-> 
-> The frontend then ends grants that it does not own, which can revoke
-> access given elsewhere in the guest and put a reference on the grant
-> table free list twice. gnttab_end_foreign_access() does not check the
-> reference against the size of the grant table, so an out-of-range
-> value can make it read and write out of bounds. The data page grants
-> whose references were replaced are never ended, but free_pages_exact()
-> still frees the pages, so the backend keeps access to them after they
-> are returned to the page allocator.
-> 
-> Keep a private copy of the references in struct xen_9pfs_dataring and
-> use it to end the grants and to reset the entries afterwards.
-> xen_9pfs_front_init() caps the order at XEN_9PFS_RING_ORDER, so a
-> fixed-size array is enough.
-> 
-> Fixes: 71ebd71921e4 ("xen/9pfs: connect to the backend")
-> Cc: stable@kernel.org
-> Signed-off-by: Mohammed Alquraini <mohammed.saad.alquraini@gmail.com>
+On Tue, 22 Dec 2026, Richard Varone wrote:
+> on Windows 11 (26300.10251) a program that opens such a file hangs
+> in the open.
 
-Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
+Thank you for testing this so widely.  I did not know about the hang.
 
+> Because of the hang, I think this should have a Cc: stable.
 
-> ---
->  net/9p/trans_xen.c | 9 ++++++---
->  1 file changed, 6 insertions(+), 3 deletions(-)
-> 
-> diff --git a/net/9p/trans_xen.c b/net/9p/trans_xen.c
-> index 9c02aab53584..91fc90355c6f 100644
-> --- a/net/9p/trans_xen.c
-> +++ b/net/9p/trans_xen.c
-> @@ -48,6 +48,8 @@ struct xen_9pfs_dataring {
->  	struct xen_9pfs_data data;
->  	wait_queue_head_t wq;
->  	struct work_struct work;
-> +	/* intf->ref[] is backend-writable */
-> +	grant_ref_t refs[1 << XEN_9PFS_RING_ORDER];
->  };
->  
->  /* One per 9pfs share */
-> @@ -304,9 +306,9 @@ static void xen_9pfs_front_free(struct xen_9pfs_front_priv *priv)
->  			for (j = 0; j < (1 << ring->ring_order); j++) {
->  				grant_ref_t ref;
->  
-> -				ref = ring->intf->ref[j];
-> +				ref = ring->refs[j];
->  				gnttab_end_foreign_access(ref, NULL);
-> -				ring->intf->ref[j] = INVALID_GRANT_REF;
-> +				ring->refs[j] = INVALID_GRANT_REF;
->  			}
->  			free_pages_exact(ring->data.in,
->  					 1UL << (ring->ring_order +
-> @@ -380,6 +382,7 @@ static int xen_9pfs_front_alloc_dataring(struct xenbus_device *dev,
->  		if (ret < 0)
->  			goto out;
->  		ring->intf->ref[i] = ret;
-> +		ring->refs[i] = ret;
->  	}
->  	ring->intf->ring_order = order;
->  	ring->ring_order = order;
-> @@ -400,7 +403,7 @@ static int xen_9pfs_front_alloc_dataring(struct xenbus_device *dev,
->  out:
->  	if (bytes) {
->  		for (i--; i >= 0; i--)
-> -			gnttab_end_foreign_access(ring->intf->ref[i], NULL);
-> +			gnttab_end_foreign_access(ring->refs[i], NULL);
->  		free_pages_exact(bytes, 1UL << (order + XEN_PAGE_SHIFT));
->  		ring->data.in = NULL;
->  		ring->data.out = NULL;
-> -- 
-> 2.50.1 (Apple Git-155)
-> 
+I agree, and I will add it in v2, with a line about the hang and your
+Tested-by.  v2 also gets a new first patch, which rejects a run_off
+that points inside the attribute header.  The code you tested stays
+the same.
+
+> Otherwise ntfs3 does not write the change to disk, which is a
+> separate bug.
+
+Thank you for pointing this out too.  Are you planning to send a fix
+for it?  If not, I would like to look into it.
+
+Showta
