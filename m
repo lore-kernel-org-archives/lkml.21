@@ -1,45 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797987388;
-	b=41LQf6k5Ojf7PiTJMk+LOeWodRr5LaYsHay6D5H92T8O3NC6MudNLAEIDeYfhPWBi9r4
-	 VJWy3LPqQmM1cNlnuEdr23q6/HGzgiKZAuYVdfjrPlOZbHPuSEQjzKvOMbIrz5b/laep2
-	 wE0PyBo0uWf2ZMNb0VkglxbxPq2UP3bbi078+P+UEPnxvUI/lYU87zjj79EsU/BMt8EGZ
-	 U4qfrdAXor4YmhZwtxenMMJROaDTJGoBsKhvaK3ARdwYXBhvgQQXXms1PD9QpF0HmHR7h
-	 kntj36mQhARJ5n4aKjKeuTb8qvVFYxOwtkacYmhS4DfiRNkMPNPGLotAvHIuNNkBnrQ==
+	t=1797987399;
+	b=maKZyptOn2G2v5SrUx+xZqvQyUJp2W0kBHngdGjvDHMWuDOXpnwfJuVDoJfkiloKVYdt
+	 piODL1tjIhljAKQ9dT2+XXUoUgP1kd3buAdQBsBQ7uZhwEVqDcLN7eOGIUpINtslY/ejN
+	 OHe2/V2M57oHi1tUlFGLixefhmxKtP2wH3eoqexccyF5GCThQg/vy02X3N4FCzXhlTBKo
+	 wV37GhJv9Q3MHCqRnFvn44BLPGuVQixDfyYzQi5pRBL/c1xpW9rYn6Gt7kiR6r77MLoQg
+	 BVjH0P8WCRwUBkAOeeF7H9R8U+VdJ7ngb+1tsKrJkX941zemRBw+OdPxqXvmBzlVxvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797987388;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=WZ1JGSCVz1MU128+Za0zoGWyO0abYUViU6Un9ZVJbx8=;
-	b=y8OxHRkVleozJge2zYnnICuuWRluxel8yY0sThwXzDIonlEiOKIu6Olqn0hb9830LCd4
-	 /bdNpDsL/R98Qtjx7dVvbJCqX4zFSYfTo/7eddBg4z+UpeT070hAWBkC6pUXiKouB+9FX
-	 1o5JU2mwGG1wVb/+GDVTCReyM/D6sBPktkgl3dmQMfLAPF5eiAnOOwSI6Cb2RAj0tAbSc
-	 NLONRysFm6cAfVL9xSib3sl65R1iK0QgdD2t4F5iUd2NV+TU8o4iBz7GJ3QEOzTp8gX+K
-	 4Ay1ER4Pv2b+lheVHuCHv2HIF2wK+JDNj4O6Efuiys97SRPW9EARAYuq3dA80Cup4iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797987399;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=U/Jdkl7zypZniePmJ7lRjoSCjQOTuCdUygbnVvcK2Ts=;
+	b=zrszklhzhytGi0dX4rvwRipLXHGj2uI+KHlW355Hsz+9sOB343k0P1CHYaekgS/eRis8
+	 LfDXndgf+9N6KmY49QiP6NS5nCeOxUDuujT0PdH+ALp6NJ0tooKiv0Om8hWmfPLvWu+Gt
+	 CGb8fnvPheZUSveWqky05clh6Ys2BXPX6dV2H/Qmt9geadK+Wk5x1zblb+B53i0Kg19a4
+	 tddfpgZYJk4PL7eggmhspsHVw4Ijj+f5X5fXp0PA10uzzdOxprQYQG88MDeQpQUaJ0+5o
+	 jbv1ehYGmssPEbLFYCYsfGz60ZEPfttKxNzTECyT58c4SFPAOXyERW58WXTP4T3FfXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5hk2GxP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="JnFdho/Q";
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7638A606A31A;
-	Wed, 23 Dec 2026 00:56:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82956606A333;
+	Wed, 23 Dec 2026 00:56:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82956606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5hk2GxP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C1901F000D9;
-	Wed, 23 Dec 2026 00:56:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797987388;
-	bh=WZ1JGSCVz1MU128+Za0zoGWyO0abYUViU6Un9ZVJbx8=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=R5hk2GxPDlG1LSPVjnuE+B2OMZInNF3iJWBnVw4KLoDCJMykyEOF4z7jy3KnW5Vzz
-	 7/SwE/Cnbcl/dPjRP5bmV2SxtfPqDoMWi4epKhZGzbg/hzLzA+kG4/Sv5p2xToOcTf
-	 sbn98fkQ6G91lZixA/seo5yniGcsQ8juN3bvJty6ktDSQwGgK6xyNzoTM87XhoOM10
-	 Wt4KGmp+NvU7eoQ04FVfjUdV0WSyyCVE971avR0nu212JpMfQkRz7lITElLD5ZK+bl
-	 lCQRPZTlefnaFN4UJHrOCTzcW7c9qQE6IlpaiynJvE5jTkDfT6Xa3FGPgtRz00jBW/
-	 GK80YO38NdVag==
-Content-Type: multipart/mixed; boundary="===============0130223123962456422=="
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JnFdho/Q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797987399; x=1829523399;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=U/Jdkl7zypZniePmJ7lRjoSCjQOTuCdUygbnVvcK2Ts=;
+  b=JnFdho/QP2+4mmUJ5nLY9p7K1ojIKuEJth2ALov/D+5V11ByiZZzTQOq
+   WbXlTmKO21jTDijs3ckRv7gcnBc0MLt6Dx7jolTCaAsU2vkR98DRdb7xF
+   zsZkOA2R+e9kjWEAdZ6m5gvMA42EJ/4lxjp4NJr25H9GXqEtCdduWbZB7
+   EC0cZiBwUUSMN9xSCUbmD+YIdC/t0J8TO3nBxa8R9Gec4o7TjrgZjpDC6
+   Seq8FkZI9RoF52SdxEOGjJF8TJ4VUM3LVL5qk9DPWBTjjtcuPqvhltnfl
+   84Lz+MKSeint+qUZZqEN7KA53R4Ya2AS8Hy834YqcGb8+1uPUsG5diqtw
+   g==;
+X-CSE-ConnectionGUID: lO/flioRT826xIPdfvKiBg==
+X-CSE-MsgGUID: l9UCtpI2Q1uckoHgQaH0aw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6987015"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="6987015"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 16:56:27 -0800
+X-CSE-ConnectionGUID: C+bFgbI6TnK36hWKNq6uRw==
+X-CSE-MsgGUID: MGzTtesRTEuqgFuXmXKwcA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="19421614"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 16:56:22 -0800
+Message-ID: <def8137b-91c4-4734-8a10-0e432d1ed06a@linux.intel.com>
+Date: Wed, 23 Dec 2026 08:56:19 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,57 +72,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <c08b875e83f755684ef18a0b606382dc093e186e2cafe5cddc9777df3318562f@mail.kernel.org>
-In-Reply-To: <20261222-wip-hid-bpf-fixes-v1-19-dae7bfb60e48@kernel.org>
-References: <20261222-wip-hid-bpf-fixes-v1-19-dae7bfb60e48@kernel.org>
-Subject: Re: [PATCH 19/20] selftests/hid: test a device event on a refused report descriptor
-From: bot+bpf-ci@kernel.org
-To: bentiss@kernel.org,jikos@kernel.org,ast@kernel.org,shuah@kernel.org
-Cc: yfzhang23@stu.pku.edu.cn,rhkrqnwk98@gmail.com,xmei5@asu.edu,yassine.ouamer@proton.me,linux-kernel@vger.kernel.org,linux-input@vger.kernel.org,bpf@vger.kernel.org,linux-kselftest@vger.kernel.org,bentiss@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed, 23 Dec 2026 00:56:26 +0000 (UTC)
-
---===============0130223123962456422==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 06/23] perf/x86/intel/uncore: Program SNR CHA FILTER0 only
+ on tid_en
+To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org
+References: <20261218025839.6536-1-zide.chen@intel.com>
+ <20261218025839.6536-7-zide.chen@intel.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261218025839.6536-7-zide.chen@intel.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-> selftests/hid: test a device event on a refused report descriptor
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
-TL;DR: Commit message only: it cites a fix, "HID: bpf: don't allocate an empty
-device event buffer", that isn't in the history. Should it name 4a962ec1da2d
-instead?
-
-> selftests/hid: test a device event on a refused report descriptor
+On 12/18/2026 10:58 AM, Zide Chen wrote:
+> In snr_cha_hw_config(), FILTER0 is programmed unconditionally even when
+> tid_en is 0. As a result, events that do not use thread filtering write
+> their config1 into FILTER0 on enable, issuing redundant WRMSRs and
+> clobbering the active TID filter of sibling events on the same box.
 >
-> Create a uhid device whose report descriptor the HID core refuses,
-> attach a struct_ops with both a report descriptor fixup that makes it
-> valid and a hid_device_event hook, then inject one event: the program
-> must see it and be able to change it. Without "HID: bpf: don't
-> allocate an empty device event buffer", this oopses in
-> dispatch_hid_bpf_device_event().
+> Only program FILTER0 when TID filtering is requested.
 >
-> The device only starts once the fixup is attached, so the uhid events
-> are listened to after the programs are loaded.
+> Fixes: 210cc5f9db7a ("perf/x86/intel/uncore: Add uncore support for Snow Ridge server")
+> Signed-off-by: Zide Chen <zide.chen@intel.com>
+> ---
+>  arch/x86/events/intel/uncore_snbep.c | 10 ++++++----
+>  1 file changed, 6 insertions(+), 4 deletions(-)
 >
-> Signed-off-by: Yassine Ouamer <yassine.ouamer@proton.me>
-> Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
-
-The commit message refers to a fix named "HID: bpf: don't allocate an empty
-device event buffer", but no commit with that subject appears in the
-history leading to this one.
-
-The "if (!alloc_size) return 0;" guard in hid_bpf_allocate_event_data(), and
-the "if (!event_data) return data;" check in
-dispatch_hid_bpf_device_event(), are added by 4a962ec1da2d ("HID: bpf:
-protect the device event buffer with hdev->bpf.srcu").
-
-Should the message name that commit instead, so the prerequisite can be
-found?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/51210592659
---===============0130223123962456422==--
+> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
+> index 37933f94c278..1dd0707b6de5 100644
+> --- a/arch/x86/events/intel/uncore_snbep.c
+> +++ b/arch/x86/events/intel/uncore_snbep.c
+> @@ -4528,10 +4528,12 @@ static int snr_cha_hw_config(struct intel_uncore_box *box, struct perf_event *ev
+>  {
+>  	struct hw_perf_event_extra *reg1 = &event->hw.extra_reg;
+>  
+> -	reg1->reg = SNR_C0_MSR_PMON_BOX_FILTER0 +
+> -		    box->pmu->type->msr_offset * box->pmu->pmu_idx;
+> -	reg1->config = event->attr.config1 & SKX_CHA_MSR_PMON_BOX_FILTER_TID;
+> -	reg1->idx = 0;
+> +	if (event->hw.config & SNBEP_CBO_PMON_CTL_TID_EN) {
+> +		reg1->reg = SNR_C0_MSR_PMON_BOX_FILTER0 +
+> +			    box->pmu->type->msr_offset * box->pmu->pmu_idx;
+> +		reg1->config = event->attr.config1 & SKX_CHA_MSR_PMON_BOX_FILTER_TID;
+> +		reg1->idx = 0;
+> +	}
+>  
+>  	return 0;
+>  }
