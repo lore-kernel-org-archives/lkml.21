@@ -1,89 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798012605;
-	b=3lG11y9GoL/UZQuOXt0UNONznmLFjv8gaQlFrSf982I4BRHnQ1oNk0XETtpbvtZ9ujXd
-	 MJdaCyJEsZrm+shsorpC0dCCyxqYS8a6hpIkDbHr9H59pRJREO6vGMEZBpnYddngHvjDT
-	 kfncnpAYsM6TF6rvk+ucu1XK+yT8+o2vCVQ8JKAqXj/6ON7VYW5Hi/KoP7DJy3N83A3WK
-	 4aOp50/Uxy1X0lmHZPwfxl+Hqt81xy9X26S2DJdUOoKMszpICPpXY0D3IOCXxRA7U/eZe
-	 IKM9xVRuL6asgtDiGrVN2m5OP5JF75qxLNYJTyN6xWQbUnd296rYHg/kg/1XUlEGtEQ==
+	t=1798012634;
+	b=nDFvWjIWovqe+07mOCL8mC/WandnHeuSnkIY+pn0ZYNeorcN1jgQfihmUvjFGS6lIrcu
+	 HdONL/421Bqy7bowGYhnwjhPTHg6SHt1Kpkc5AapR9gsMBn/CFaixCD1h1EjWrVUnAHj5
+	 86Ylnj1fXsC0iZajxRROuRLRPn36JJ+lVBeBnx2HVHoM04AVH36jGuDKiTPU7WJ9TKnMH
+	 zZu1GKjTYyZ8jxAGbjHc6SRZ6xUEfOJZqtnZy5IZnZ3ZN/rRJ7VAUmFUUyw7aUSD04nFM
+	 +AUj0vPRToQZQ4A8R92N12d8kHOax18axWKflxDAoQjO/HBOPVrWU2MXcwOXxXaIgbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798012605;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID;
-	bh=xOV+Y98F2jIqpIhfYA+3g4kGdzow7ivQkeAVfaOa2b8=;
-	b=QatQQYda5atqToelY0Es37U7EhE3jhNjWEyUM83chRGXzBeuHYMwZc2/93Wu53AS6sJg
-	 bFLPyZ3mck/MZR/KFj8A9zV+0JyrLUka+1Ia3vQDR6FwfEynhZ84G06IZ2tNJHk6CnO7z
-	 9aYuLvCH9Kim3YD+8mhi+1Q4zfvYvFwL5thKVesrfjAa8EGD27sL6l4B2FJbcUyyZBPh4
-	 HFUCA9FUzd6Lf7SlkBWW6Q3SyqD5TEXApfYlMEJkpsy6dm2OEjbQzdi2vgPNNMj5jPskf
-	 XRKOhfmQZWIwKrE+78T4g84CIBQ0FJxxZNT0tjBEa5q+FFV4uujVzrslrFyDiwLmeJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798012634;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Ff5twXfDPQSgtLupE8d292FR60ShYsmf08vZ1lGAYxs=;
+	b=JFGLfTIM8Cx8WQ4MqtOMEEVK1O0YUQdL4wnHfawdQ9eNpLrYawSlrHYfvg6mFb9iSJOE
+	 23cNyNpEBQ9zPleWCFQiPrSVzirLH6bYaj4jjEVGiOmdOuBDRus1HP2DgioDj/zR7XrH3
+	 whBaskNxmpgCv9wim1Jtm1DlJhxwghez4SxNYExPnL0FSa3dnT05rtbUNzVKy4w1w+fvK
+	 qBqI4zvqp5c/smB8yjTUW1dQFnzcLrFztI5dizv3Pt9xpftFazmdbk9KVytKoom2jSUAO
+	 XJmqDvi/rF+6fwueFjMsEKx/8ROKLVYovWF31slRpkPTp7QEYKrez46TQ3+Z2zsG3TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzyVG3fx;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ELm/SdnP";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C9A1606A333
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:56:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C9A1606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 462DF606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:57:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzyVG3fx
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-33fb4680717so3881468eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 23:56:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798012604; x=1798617404; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xOV+Y98F2jIqpIhfYA+3g4kGdzow7ivQkeAVfaOa2b8=;
-        b=mzyVG3fxzDR/jM+UavGqG96o1yqunEf2/jrQAXUX6e0iPoBg+B9dAy6DEEYg9lHs9d
-         0wdqbcWc/goHfhtHFTsBrmUAJJBM+uEygOXjys1axjYV26biTf7BJ5yNLszk5rX7LBOr
-         yHcTqgEPKcewXXaoVGVNKl9Nlc4KKSBsd6Oi5XhjZtF0O4dnVUrUbzEv3jzFSgJbZp2h
-         2nSOGG92+V3pyCAquns1Cfxgeh6vzzOF795je9bizbrfKCwWMZD33FZ6JvcOFmSNGd1p
-         lPZXlY38KvJSdR+cb/a3OUZuB3DgjqvZoa/+UdvtA4c499IXTY/BAYmr3A+prHbWS573
-         VgfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798012604; x=1798617404;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xOV+Y98F2jIqpIhfYA+3g4kGdzow7ivQkeAVfaOa2b8=;
-        b=IiRfHJTIdK0LMCxhbU82TqE/bgTDLRt6trhmykux6+hxAP8r8sQC80CScwo8suN1tR
-         64FyWx1CPZlWEhczuP+33SFDt9Nz3sGHqGQT2O6U8ui5tBvp7XHmzqwEX/C4oVgVfx6v
-         S7wiigeASiYs/Ti2r2W9oJ2I6cEGGimClHkXTGmE+faJmw9TGMT77/NuhPCtLvgDdWyE
-         0AboAuTiIdj4hEbt3hsCkqa6jSXl2W+ofY7UFZ0EvbgyuTWU9TuaCYpYoSlW76C79fQj
-         rAcVsM5QXFYq7bvQRduQX5Qa/yr3iBAM5dWJR8DTPnNR52JTzNR7990F7z2uplDM4Nbm
-         BoYg==
-X-Forwarded-Encrypted: i=1; AL+hErHty3bihDhsbzX0386APAgpwQsvrMCL9X2j3gpk/9dTXVjRy1Vvxl3OyQuiK0xfdqY1pX/tUiXiyQm7uNk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFejZ7GQPJlCG6B/uVvs7S5Xw11wz3tTFYmSgUHZoE+zCWxhRLf
-	iOsYpq5pwqOcZ74w0+POmo5EPOio5S+QJeCvQO0b5uDGeMprmuMAvX0X
-X-Gm-Gg: AZFdTZcUW+zkLga7viNMCmXdS0UvE2Xa6eSjFR2WEudi0LQ5x34g0AhwDh2HuOmr3mM
-	CQ2d3twWuRjjRJUcnvZMo1l1xTSDnnhBU86boBquhOMq87QOA/MQ4V19Uo5oz1s/rlUhZXOv37f
-	KK8mq2PIWgalkVAkB/kZoO+mAOBEPQ5Of2tb25w8oBjkfFuQlRxxxkcy70Cgl3EijKvx8qujcq+
-	lzb2cVwhqFSIFGzpW/7eKjI2GBmkYuODHinjJ9OzuDpCGiL8LO2gRuDIwJrsp59fuCmhuUPmGI9
-	ZdtPsFtzuBQAUele5PTk6qJ6CutSoJj4ndnPxjzh0AWj2bt/1J4k1arfUROBhT9XhLw2IsxzM3E
-	aYaU/lsnnwZHSA0DyDlA3tthqH/+AJaievpm1E2GuhFBAX3tr4nWi9YW+nblZEa5EaA+NCKPbwV
-	P2Fs/YZukY9wqj7SlFRMvzfkGGKAExPAMlggpkDnjQq8L07J4PN80QTk/Hgppto7VXqPX+RrzTI
-	NxIhb8Fwn9V/HF2wbz0t2YPekSE9aWDrhutKStn7SywmI95HJkanim+/wHxN3hc8cTCh56UckWG
-	pasQ89uWFCSMCa/7oajDlpviMElu4k4rD1g1/lqlZ+ov8zWkxA4RT7fzBinCEw==
-X-Received: by 2002:a05:7300:214b:b0:38a:4c47:feca with SMTP id 5a478bee46e88-38b2790fdcemr6792988eec.16.1798012603526;
-        Tue, 22 Dec 2026 23:56:43 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm3809084eec.16.2026.12.22.23.56.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 23:56:43 -0800 (PST)
-Subject: [PATCH] scsi: lpfc: Free vmid_priority_range in
- lpfc_vmid_vport_cleanup()
-From: Alex Guo <alexguo1023@gmail.com>
-To: Justin Tee <justin.tee@broadcom.com>, Paul Ely <paul.ely@broadcom.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 07:56:38 +0000
-Message-ID: <179801259878.3140591.18386061914640511154@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELm/SdnP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A0751F000D9;
+	Wed, 23 Dec 2026 07:57:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798012634;
+	bh=Ff5twXfDPQSgtLupE8d292FR60ShYsmf08vZ1lGAYxs=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=ELm/SdnPny4dD4nW/4azsSiLzc48GnUIcnRoXT6/R1wF8MxWDbJ3iivmrD1SmpCui
+	 NHfA4pgdmwLoJ93e477bduNioe0ShFd49+ecRN4+MR3D8Rie36i+c6VFJp6snqYqkC
+	 e4LhsnW1LdhK1kb6e97vE+0Gltx5EMJ+D5HaShcW7V+h1Z8j4pFmcfvXAALVGMhr3N
+	 TFansxuRkO0i2Z2bbiWhV85jSFgIJ6xNDxynL8k3nWaHnwVIO2db2G/l9UJa1JZWDA
+	 t4aZtqae4ZqJT7KPtoyBHxGeF5SXlY7CQxxmrPyPqxcpnk1QUYjlNsKDEokBRYwPSA
+	 mNj8qkf+JVRjg==
+Message-ID: <b4ab0a88-0c7a-447b-b2c6-9c84d33cafa1@kernel.org>
+Date: Wed, 23 Dec 2026 15:57:10 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,65 +50,185 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: chao@kernel.org, Yohan Joung <jyh429@gmail.com>,
+ linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org,
+ j-young.choi@samsung.com, yunjae00.jo@samsung.com, keosung.park@samsung.com,
+ Jeuk Kim <jeuk20.kim@samsung.com>
+Subject: Re: [PATCH 2/3] f2fs: fix in-place direct I/O overwrites in LFS mode
+To: Jeuk Kim <jeuk20.kim@gmail.com>, Jaegeuk Kim <jaegeuk@kernel.org>
+References: <20260828072017.44569-1-jeuk20.kim@samsung.com>
+ <20260828072017.44569-3-jeuk20.kim@samsung.com>
+Content-Language: en-US
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <20260828072017.44569-3-jeuk20.kim@samsung.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-lpfc_vmid_res_alloc() allocates vport->vmid_priority_range with
-bitmap_zalloc() when VMID is enabled. lpfc_vmid_vport_cleanup(), the
-teardown helper called from lpfc_cleanup(), frees qfpa_res,
-vmid_priority.vmid_range and vmid, but not vmid_priority_range. The only
-bitmap_free() of the field is on the lpfc_create_port() failure path,
-which runs before the vport is registered.
+On 8/28/26 15:20, Jeuk Kim wrote:
+> Commit 351bc761338d ("f2fs: optimize f2fs DIO overwrites") stopped
+> setting m_may_create for direct I/O overwrites of allocated blocks. In
+> LFS mode, this causes the existing physical blocks to be reused instead
+> of allocating new ones.
+> 
+> The physical block address of logical block 0 after each overwrite was:
+> 
+>                          initial   buffered   O_DIRECT
+>   mode=lfs      pre-fix  6596096      88066      88066
+>                 post-fix 6596096      88066    6596352
+>   mode=adaptive pre-fix  6596096    6596096    6596096
+>                 post-fix 6596096    6596096    6596096
+> 
+> Set m_may_create when a direct I/O write must use OPU. Since allocation
+> may sleep, reject NOWAIT writes with -EAGAIN. Keep pinned files on the
+> IPU path because their block addresses must not change.
+> 
+> Add f2fs_should_opu() to keep these decisions consistent.
+> 
+> Fixes: 351bc761338d ("f2fs: optimize f2fs DIO overwrites")
 
-As a result the bitmap is leaked for every vport that had VMID enabled
-when it is deleted, or when the driver is unbound or unloaded. Repeated
-NPIV vport create/delete cycles accumulate the leak.
+Jeuk,
 
-Free the bitmap in lpfc_vmid_vport_cleanup() and clear the pointer like
-the neighbouring fields.
+I think the minimal change should be as below, right?
 
-Fixes: 5e633302ace1 ("scsi: lpfc: vmid: Add support for VMID in mailbox command")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
+--- a/fs/f2fs/data.c
++++ b/fs/f2fs/data.c
+@@ static int f2fs_iomap_begin()
+ 	/*
+ 	 * If the blocks being overwritten are already allocated,
+-	 * f2fs_map_lock and f2fs_balance_fs are not necessary.
++	 * f2fs_map_lock and f2fs_balance_fs are not necessary, except for
++	 * non-pinned file in LFS mode, which needs out-of-place update.
+ 	 */
+ 	if ((flags & IOMAP_WRITE) &&
+-		!__f2fs_overwrite_io(inode, offset, length, true))
++		((f2fs_lfs_mode(sbi) && !f2fs_is_pinned_file(inode)) ||
++		 !__f2fs_overwrite_io(inode, offset, length, true)))
+ 		map.m_may_create = true;
 
-    Evidence that the bug can trigger:
-    lpfc_create_port() -> lpfc_vmid_res_alloc() allocates vport->vmid_priority_range
-    (lpfc_init.c:4659) when cfg_vmid_app_header/priority tagging is enabled. Teardown:
-    destroy_port() -> lpfc_cleanup() -> lpfc_vmid_vport_cleanup() (lpfc_init.c:3065,
-    lpfc_scsi.c:5476) frees the other three VMID buffers but not this one; the only other
-    bitmap_free() is the create_port error path (lpfc_init.c:4861). Every vport delete,
-    unbind or unload with VMID enabled loses the bitmap.
-    
-    Similar fixes:
-    - dc8e483f684a scsi: lpfc: Fix memory leak in lpfc_create_port() (same VMID allocations, unwinding of the same buffers on another path)
- 
-    How it was found: by an LLM-based static analysis tool that starts from
-    existing bug fixes and looks for other code with a similar bug pattern,
-    then confirmed by reading the code. It has not been reproduced at
-    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
-    hardware.
+Thanks,
 
- drivers/scsi/lpfc/lpfc_scsi.c | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/scsi/lpfc/lpfc_scsi.c b/drivers/scsi/lpfc/lpfc_scsi.c
-index 3f39cc065029..d0f5d771b24c 100644
---- a/drivers/scsi/lpfc/lpfc_scsi.c
-+++ b/drivers/scsi/lpfc/lpfc_scsi.c
-@@ -5484,6 +5484,7 @@ void lpfc_vmid_vport_cleanup(struct lpfc_vport *vport)
- 	kfree(vport->qfpa_res);
- 	kfree(vport->vmid_priority.vmid_range);
- 	kfree(vport->vmid);
-+	bitmap_free(vport->vmid_priority_range);
- 
- 	if (!hash_empty(vport->hash_table))
- 		hash_for_each(vport->hash_table, bucket, cur, hnode)
-@@ -5492,6 +5493,7 @@ void lpfc_vmid_vport_cleanup(struct lpfc_vport *vport)
- 	vport->qfpa_res = NULL;
- 	vport->vmid_priority.vmid_range = NULL;
- 	vport->vmid = NULL;
-+	vport->vmid_priority_range = NULL;
- 	vport->cur_vmid_cnt = 0;
- }
- 
--- 
-2.43.0
+> Signed-off-by: Jeuk Kim <jeuk20.kim@samsung.com>
+> ---
+>  fs/f2fs/data.c | 17 ++++++++++-------
+>  fs/f2fs/f2fs.h |  9 +++++++++
+>  fs/f2fs/file.c | 11 +++--------
+>  3 files changed, 22 insertions(+), 15 deletions(-)
+> 
+> diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
+> index dad5c2bd5888..618e6fc2da0c 100644
+> --- a/fs/f2fs/data.c
+> +++ b/fs/f2fs/data.c
+> @@ -1644,7 +1644,7 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
+>  	if (!maxblocks)
+>  		return 0;
+>  
+> -	lfs_dio_write = (flag == F2FS_GET_BLOCK_DIO && f2fs_lfs_mode(sbi) &&
+> +	lfs_dio_write = (flag == F2FS_GET_BLOCK_DIO && f2fs_should_opu(inode) &&
+>  				map->m_may_create);
+>  
+>  	if (!map->m_may_create && f2fs_map_blocks_cached(inode, map, flag)) {
+> @@ -1717,8 +1717,8 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
+>  
+>  	/* use out-place-update for direct IO under LFS mode */
+>  	if (map->m_may_create && (is_hole ||
+> -		(flag == F2FS_GET_BLOCK_DIO && f2fs_lfs_mode(sbi) &&
+> -		!f2fs_is_pinned_file(inode) && map->m_last_pblk != blkaddr))) {
+> +		(flag == F2FS_GET_BLOCK_DIO && f2fs_should_opu(inode) &&
+> +		map->m_last_pblk != blkaddr))) {
+>  		if (unlikely(f2fs_cp_error(sbi))) {
+>  			err = -EIO;
+>  			goto sync_out;
+> @@ -1810,7 +1810,7 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
+>  		ofs++;
+>  		map->m_len++;
+>  	} else {
+> -		if (lfs_dio_write && !f2fs_is_pinned_file(inode))
+> +		if (lfs_dio_write)
+>  			map->m_last_pblk = blkaddr;
+>  		goto sync_out;
+>  	}
+> @@ -4513,11 +4513,14 @@ static int f2fs_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
+>  	}
+>  
+>  	/*
+> -	 * If the blocks being overwritten are already allocated,
+> -	 * f2fs_map_lock and f2fs_balance_fs are not necessary.
+> +	 * Out-place-update must not reuse the existing block, so ask for an
+> +	 * allocation even when the range is already mapped.  Otherwise, if the
+> +	 * blocks being overwritten are already allocated, f2fs_map_lock and
+> +	 * f2fs_balance_fs are not necessary.
+>  	 */
+>  	if ((flags & IOMAP_WRITE) &&
+> -		!__f2fs_overwrite_io(inode, offset, length, true))
+> +		(f2fs_should_opu(inode) ||
+> +		 !__f2fs_overwrite_io(inode, offset, length, true)))
+>  		map.m_may_create = true;
+>  
+>  	err = f2fs_map_blocks(inode, &map, F2FS_GET_BLOCK_DIO);
+> diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
+> index 8376bbe58ee3..e85d4db3a401 100644
+> --- a/fs/f2fs/f2fs.h
+> +++ b/fs/f2fs/f2fs.h
+> @@ -4938,6 +4938,15 @@ static inline bool f2fs_lfs_mode(struct f2fs_sb_info *sbi)
+>  	return F2FS_OPTION(sbi).fs_mode == FS_MODE_LFS;
+>  }
+>  
+> +static inline bool f2fs_should_opu(struct inode *inode)
+> +{
+> +	/* pinned files must keep their block addresses */
+> +	if (f2fs_is_pinned_file(inode))
+> +		return false;
+> +
+> +	return f2fs_lfs_mode(F2FS_I_SB(inode));
+> +}
+> +
+>  static inline bool f2fs_is_sequential_zone_area(struct f2fs_sb_info *sbi,
+>  					  block_t blkaddr)
+>  {
+> diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+> index 51518caee460..37d4e5c8dbcb 100644
+> --- a/fs/f2fs/file.c
+> +++ b/fs/f2fs/file.c
+> @@ -5022,7 +5022,7 @@ static int f2fs_preallocate_blocks(struct kiocb *iocb, struct iov_iter *iter,
+>  	int ret;
+>  
+>  	/* If it will be an out-of-place direct write, don't bother. */
+> -	if (dio && f2fs_lfs_mode(sbi))
+> +	if (dio && f2fs_should_opu(inode))
+>  		return 0;
+>  	/*
+>  	 * Don't preallocate holes aligned to DIO_SKIP_HOLES which turns into
+> @@ -5166,7 +5166,7 @@ static ssize_t f2fs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
+>  	struct inode *inode = file_inode(file);
+>  	struct f2fs_inode_info *fi = F2FS_I(inode);
+>  	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
+> -	const bool do_opu = f2fs_lfs_mode(sbi) && !f2fs_is_pinned_file(inode);
+> +	const bool do_opu = f2fs_should_opu(inode);
+>  	const loff_t pos = iocb->ki_pos;
+>  	const ssize_t count = iov_iter_count(from);
+>  	unsigned int dio_flags;
+> @@ -5182,7 +5182,7 @@ static ssize_t f2fs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
+>  
+>  	if (iocb->ki_flags & IOCB_NOWAIT) {
+>  		/* f2fs_convert_inline_inode() and block allocation can block */
+> -		if (f2fs_has_inline_data(inode) ||
+> +		if (do_opu || f2fs_has_inline_data(inode) ||
+>  		    !f2fs_overwrite_io(inode, pos, count)) {
+>  			ret = -EAGAIN;
+>  			goto out;
+> @@ -5192,11 +5192,6 @@ static ssize_t f2fs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
+>  			ret = -EAGAIN;
+>  			goto out;
+>  		}
+> -		if (do_opu && !f2fs_down_read_trylock(&fi->i_gc_rwsem[READ])) {
+> -			f2fs_up_read(&fi->i_gc_rwsem[WRITE]);
+> -			ret = -EAGAIN;
+> -			goto out;
+> -		}
+>  	} else {
+>  		ret = f2fs_convert_inline_inode(inode);
+>  		if (ret)
 
