@@ -1,54 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798068815;
-	b=ne9+sbQYA0IzPCavnzojhWp/AsEIBQ+8dfDnxqOcIwfRUNCFdwuhaiQFKe+rRWag0pg8
-	 s/PcvXV3N3Hip/fFuBxS8K3vxdcyHfsLlS1TMebZwjBJIc49wD9GwDWHwrIxQpbunlWh7
-	 SC5TeH+KoQoQDhMgjvvyNtRDF1dM2bD0Py40mrcbQZUzpqaCmiAOca/oL4J3EBHz1xkNz
-	 e5OarZZLYeZ98n7xx+SmwlO8ggE2+rWgxI1y6pZUyIOx1MriXPHU4/c5ZiV6Y4ax4JFXF
-	 xDFLRfGwL2DTzmbvUaD/meTa8OWZenqbNbKbTQbdhcR+SqpIe2c+5kA6VNxysVw2g3Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798068815;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=91W16ujJfCLp624sYEEe11V0XtgOuQyB2vwGcaBaC6g=;
-	b=1g+WorjViygjbKJNCJzQNhanaLpn3AXuCIPacr0zavcu5lgFjcAkUTAJzX59el8yIM2t
-	 NriQ9N6mie4lYBIFCGlEidV72BiYIhiXxHU1W7ld4iEv09lchXCPMT630x1fR8z1itAQ2
-	 JvQd2ANF/Fla/RvnzWDuDe9u9ugu7dI9WazRRNFP7lKNPRGuGTXV62dL5DMV2oDtp2tUg
-	 xNQJ9n4yCaEWKMaHbWdU2HE16WZm8tgvzEPSgKAMgVxafozsDTY11t5giqEPH6gbwf3ii
-	 8DIWPaF3wyuQDOjEt0xQYYlNWDjKycQ2FkSyeSuQ8Dghu+OFhb0IEWVGxPaYmMuzB5g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.201
-Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798068885;
+	b=gfdvNSroO5UZxeOWoUF9dmJYZ6mWw5sQlEYKep9L4Cy6KAsfPL2amswq9Qsi47Id+24n
+	 E2u2KNHOx/gWgo2k6l0laOf7p/CnyUUKp17x4cZwybR9j2H0UAYvU3jeKzlSF3zhoUECP
+	 TAp51RPN1MTOnmz5190mzPcvhZrS5duMW/QNCYgi9ZhZIAoMB4OUJZ7vMypkiEU4h9SmU
+	 g3hGDKWTioE5cFvJ+TPIBQhcRIfeGKDE7JO8tHo+1+hSBd/6tDc7cKIHCyMUJCVGfYCZ6
+	 NtLsdJisGz+wmoUK1peYb8NC6EvD3DLrUoxW6Mi0t04v5rfQ7WNbdfxH86zerW3BkXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798068885;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Lg0nLXLrkIH+HYx6YuS99Ylx1rW6TLqE7n2EJk6AC7o=;
+	b=1sGzYZPJVVZ+yi120LP8Qf2hKtug0MlnmxqsmtsFKoMnBkT4KJ5mBViz8NlarigwBDKX
+	 iO3AxBPvFDlZAZpKmomUrQFbMFSh/qGeOGxfL0OpNkYJN0O3hpCvYkw1NltpnsIaGlgy7
+	 URvWFNPAtV34jQ/bRfNHyNalFTDITTdGNuVAIGpE0kEpZUFMQFgTgVIhsK/yXPH5QOHHv
+	 b2EH5HQJnhYKNTqqOoNJR0jfDBQ09ucQ8A83moxovV6vxtvr4kVVzo8aV1JAe3KfTqIbD
+	 cLCGC9yCqwtszNGYaHA7MaKxlB5ebiW+kw8AEiXKuoreDye/ClkfYBKeB/U7Evbdi8A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cjeSsCuL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 803D5606A333
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:33:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 803D5606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-4f61e12e8e0so186040b6e.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:33:35 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 199F1606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:34:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 199F1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cjeSsCuL
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-56076953dc9so868621cf.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:34:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798068884; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lP7Cbi8UsqAiRF3bvRXJ/Rhpb3w8x5sq38stMcmKCiy2YKeiGdyBquoPpbTkBE8rDy
+         4sypGUTb9aANbIyW4K0ymKzJPrQ8GuuOrcKU0rHVFoEG1YBvpwwCBulBUve79yg1JWNf
+         NqjPTNr3S91nJ5NJL7GI1QMmEcsWd+2LhJz7PmiDfgxNwLgGRwGAuc6Ylbsq0vfaPi1K
+         jxp+tLfR90wN4XK2CN8LSzr74RdoKPm2rPwazAOe7l7kIsAYj8EvuRizc/IlzYfLvJUr
+         /BN2FsAOSC/1Mv+iPkH2UcbRj/vy/0QiP52g2Yit9XPxb3SxaYL5CHZu84OEWFcg+gGX
+         pLYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Lg0nLXLrkIH+HYx6YuS99Ylx1rW6TLqE7n2EJk6AC7o=;
+        fh=dzKNbTLjvlPMyI77yYXNoVD71WJAEdFz2DufdLdYJjQ=;
+        b=SCkjnC7LxDiCzaug4mi044lLZGfySYEhgaROs6v3/YDdwd8zHiEJ7u6cZuh4AN3ACF
+         QT5q/kFSMcBI0IY9KbOBgP5ifcYsW9YsFgqBhtbC7KhJOUDaLZnN27MWeiKqm/DcfPdM
+         6GkI7f3SyD35Sp+9HPUe+gATifKABu9A0JwhOnvg295DsV7eYtjdb9R+ugzrvchH7pJU
+         MF3lWPI8y1AzcV8Yk4Iq8kWPyGxEtoWDiivXQkNR7oK9nup+7u4Xx36MOkR1Jlb2Hxcw
+         HpMTCCHepOGszp2qMOACzvXrQlaKfJLsizt1hpUjTq25KTq9T+9O9N6bjfd3fzHzWf0s
+         HpkA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798068884; x=1798673684; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Lg0nLXLrkIH+HYx6YuS99Ylx1rW6TLqE7n2EJk6AC7o=;
+        b=cjeSsCuLRnCKP+wE6l2n173VomzcbFP338p7OKpF6Cz9v8wy648VKAMGjv9JEHf3Za
+         yQkR0JoW4tZ+OHJFCUUiPgAqw450u63SzcaZn/6YaWXDxYe3GnSr9Ziceh1UrXCWDhP5
+         h48gsk9o3XOgwgbOg5u/jC2q5CUXyq6W+JesQJIJT1wJKiwucLA48g8WjAPJ8gw+Yx0t
+         WX8dctPZGXM/t0iI2pXNGU96kb4+AKcSTwdckubWs9lZqpCw9xGdj/J2soVJ63slAgj7
+         QggwfAyWCyvmXXeBnpjNGFncYRaM/HMCcS3tj75Ctlc7+rTQW+jWyYV7qKB2XC5jwZWP
+         K4oQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798068814; x=1798673614;
-        h=content-type:to:from:subject:message-id:date:mime-version
+        d=1e100.net; s=20260707; t=1798068884; x=1798673684;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=91W16ujJfCLp624sYEEe11V0XtgOuQyB2vwGcaBaC6g=;
-        b=S19whdBRM29HecBqi4KDrgbSoJf9LCsVdoMO1ekyiwDGeA+cHoE4VAku5C+QooDVjV
-         PkUXOSsdWtgVE+2xpTv0jAg+lBtsRKxEfsJTeHnXO4b/m/3/hcu7KPJwUC+b1bi+th+v
-         5kns/45amNKp+aIkQGYofWLjp3tHjCJjtNzb9JgYemwpEGt7vdCrK8HOkys9Nz759ukF
-         LMLCdXUFuNpHRfcwwPBteMH4jaXZyA5IOHiK1gYadvXO935/fA+lVrXE4v/oQy6fC20p
-         MwdxbJqQjviBmKAQamI3/F7a3wEmCHRiBIiNAEjoh2mWFHpjGv40m+xq6OIEprzaTgHs
-         LoUA==
-X-Forwarded-Encrypted: i=1; AL+hErGfgDSCpGdPowyoIDDlvqIXe+pX/pB5tcLTzQGTmBSVgLYIvlrNzeMS3H5/6wCWlZL8IxNe1pqDXjVrOa4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVvYFUOkJu1KoUGUeb4arO8Pe5DofbXJHAwWbvTqlPFeJPmMJn
-	JiDVz4BHthD8P4+k5YUNErXe8pupciU+1tJcyL3p6K2AceFXlyvriLa1BUE+zPtwpshv2m8DxTI
-	kkADRoAlHLai6ldwvff2d+Ltby1bzkQSI0eWcHNEo3WttXE8v//sge6msRSQ=
+        bh=Lg0nLXLrkIH+HYx6YuS99Ylx1rW6TLqE7n2EJk6AC7o=;
+        b=2D/v9WecTbBBzHaeHGmrD+FAC6LO9OpQ99J1oPQGoKGSxZQgPgL9m+fnHKU6HsKGjU
+         +/IQS+DyNUSSFw94IOjuklpggwBvj6JUk4rK1hT83SbNbukMBmM+xeEvnu3Mi1WDuXu3
+         9o75EnlsMd99QbonIL5W4H2sFotWKNW3VyjpSDTcyOZzo3FRsGa63IYXloh1GHfJcQoi
+         5RXjbmo+FifFsCSzz089FEt4YYYrzSlPab7SnIIyje7IMKiL7dty+j6PfM8IJa5Af/o5
+         fYiPTwabOpXircg55zXfKaW3d1sJGAartyKpFis3CEwG7pS3Ls7AE+X/jL7cnTtYmMbq
+         UGyw==
+X-Forwarded-Encrypted: i=1; AL+hErHlKRBjO8sMZqv7ISTiFbaU/N+Khq4/sn2sv+RJd6iBRnwVnt4qc6v1LeMw728J6jlrA7o13AktJr69GnM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFH8rwob6b8oxJouS1TwCk0wOPmeZjjp0ON8pKvOerFc2OSzrqA
+	wc4FjJd7rrB05Io3LUqCRqnKO546htBkYO7yQ/h95AqKbdvmQDQRCem4IbIza0ZSVp3nKqZihzu
+	IFsswrpisNKcCaqFrEzvxO4kX6iZNyfdEY2fGk3uu
+X-Gm-Gg: AZFdTZepk/z6cxE2PM4PdGWexs0hDMRTLMBZsxOSduXWwfI6+l+gg3d0MZ+rsWz06un
+	DNVuzdW5ps4gn2A544WKIc+CMzycdFf2VbLjvyg0Bg97HsBPL+d4xskOin8AKqKnxhABMb19Jjo
+	c1pBEka0msG20Q11KmiX3JQMNc3XghyQKXGfRP10IXbzgFbdhOsf05nX0+9AUE931ywhU/ic8Dx
+	6QiCGLgBRFqwRtRHE/luUFjrkQte3tPWJRfvDDs7z/wTUT6kODwpNPn8k6w35SIHdtYy40tqNXB
+	OV+21Xws8qyFAVNUX8xVZmNeunScdRbzsgBRsOY3sH067SDukTTOLmba+gWOrTZ/T51EaZVXxhu
+	WiAiM0u7A2UeF5VL88KFhoDKD0CAqxW+hWnxyV16fwtN7hXBnCXp9jOgtyn+GqyZhh2syertAi3
+	XC35I96R75OrPygNkqIGZWnq8ah3xTN8VCPZCjOLB2V2FZ41TM
+X-Received: by 2002:a05:622a:8ca:b0:55e:acdd:e93e with SMTP id
+ d75a77b69052e-5608d71bcadmr29071121cf.8.1798068883315; Wed, 23 Dec 2026
+ 15:34:43 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,122 +105,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1902:b0:582:11e6:f72a with SMTP id
- 5614622812f47-5899d9c1598mr6026181b6e.33.1798068814431; Wed, 23 Dec 2026
- 15:33:34 -0800 (PST)
-Date: Wed, 23 Dec 2026 15:33:34 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2c5a4e.730ae3bf.1c51ce.0036.GAE@google.com>
-Subject: [syzbot] [io-uring?] WARNING in io_sq_thread_stop (2)
-From: syzbot <syzbot+d8744aae9bc6488aa7a9@syzkaller.appspotmail.com>
-To: axboe@kernel.dk, io-uring@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	syzkaller-bugs@googlegroups.com
+References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
+ <9afaa6b5-851f-4df9-960c-7499ec84f885@kernel.org> <ayPzHjoPXMe8kEgT@KASONG-MC4>
+ <CAJuCfpHYp0=KYgfjCxKcbMm3S8XWyP_G3sJq=02xEswGSd1b2Q@mail.gmail.com> <CAD0eUrZVEPfJ3sfyP3Oy=p8_d8w3txCMoodZ9a9R45wsZHbnrA@mail.gmail.com>
+In-Reply-To: <CAD0eUrZVEPfJ3sfyP3Oy=p8_d8w3txCMoodZ9a9R45wsZHbnrA@mail.gmail.com>
+From: Suren Baghdasaryan <surenb@google.com>
+Date: Wed, 23 Dec 2026 15:34:31 -0800
+X-Gm-Features: Aa3M54quxBJovtjRzbxCWU_U7lVdH1QRtvKply18zUw-RdNDDZrr9j3G-VNvmQ4
+Message-ID: <CAJuCfpFcYBU_AZouxZEbd=E6V2_sCUBK-po0ztfFbi=gyETUuQ@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 0/4] mm/mglru: walk page tables under per-VMA locks
+To: Chuanhua Han <hanchuanhua802@gmail.com>
+Cc: Kairui Song <ryncsn@gmail.com>, "David Hildenbrand (Arm)" <david@kernel.org>, Barry Song <baohua@kernel.org>, 
+	Baoquan He <baoquan.he@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	Chuanhua Han <hanchuanhua@xiaomi.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Wei Xu <weixugc@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Michal Hocko <mhocko@kernel.org>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>, 
+	Kalesh Singh <kaleshsingh@google.com>, Hugh Dickins <hughd@google.com>, 
+	Ridong Chen <ridong.chen@linux.dev>, Zicheng Wang <wangzicheng@honor.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello,
+On Wed, Dec 23, 2026 at 4:40=E2=80=AFAM Chuanhua Han <hanchuanhua802@gmail.=
+com> wrote:
+>
+> On Wed, Dec 23, 2026 at 2:03=E2=80=AFAM Suren Baghdasaryan <surenb@google=
+.com> wrote:
+> > Sorry for the delay. I went over the patchset and I'm also not happy
+> > with the amount of custom code used to walk the VMAs under VMA locks.
+> > We do such walks in other places with the difference that they fall
+> > back to mmap_lock while in here we just trylock. Have you tried making
+> > the fallback versus trylock behavior an attribute of the walk and
+> > reusing the same mechanism?
+>
+> I agree there's too much custom VMA lookup in vmscan.c. I haven't tried
+> making the fallback-vs-trylock behavior an attribute of the walk, but
+> I'm fine with trying to reuse the existing mechanism instead of MGLRU
+> having its own lookup. Aging has a few requirements of its own, though:
+> it never falls back to mmap_lock, it skips VMAs it can't lock, it locks
+> the next VMA before dropping the current one when moving within a page
+> table, and it needs mm_users pinned while it walks (that's the part you
+> commented on below). I can see which of these fit in the shared walk and
+> which should stay in MGLRU. If you have a preferred API shape, I'm happy
+> to work with it.
 
-syzbot found the following issue on:
+Yeah, I know it's not straight-forward. Maybe this VMA tree walking
+API can have callbacks for cases when the VMA lock is acquired and
+contended to do custom things like unlocking the previous VMA on
+success or skipping on contention. My preference (obviously) would be
+one configurable API that can be reused in MGLRU reclaim, in
+procfs/maps|smaps|smaps_rollup and BPF VMA tree walks and anywhere
+else we want to do such walks.
 
-HEAD commit:    5789f030ad97 riscv: hwprobe: Document that keys describe t..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/riscv/linux.git for-next
-console output: https://syzkaller.appspot.com/x/log.txt?x=156e99e9580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=3d8ad646ea6fb76a
-dashboard link: https://syzkaller.appspot.com/bug?extid=d8744aae9bc6488aa7a9
-compiler:       riscv64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-userspace arch: riscv64
+>
+> >
+> > Another detail that seems very fragile in this series is walking the
+> > VMA tree while dropping mm_users. AFAIK we never walk the VMA tree
+> > this way anywhere else and I think that conceptually doing this is
+> > wrong. You explain why it is safe today with regards to exit_mmap()
+> > path but this sounds like a side-effect of the current implementation
+> > and could easily break.
+>
+> I don't want to keep relying on that ordering in exit_mmap() either.
+> mm_users was dropped early because of commit d14514c66cb9 ("mm/vmscan:
+> prevent MGLRU reclaim from pinning address space"): a walker preempted
+> in the middle of an mm shouldn't hold up exit_mmap() of a killed
+> process, and pinning mm_users for a whole round brings that back. The
+> current way avoids it by keeping the tree alive through a locked VMA,
+> but Sashiko already found a data race there: exit_mmap() clears
+> MT_FLAGS_USE_RCU in mt_clear_in_rcu() before free_pgtables() waits for
+> walk->locked_vma, so a later RCU lookup can race on mm->mm_mt.ma_flags.
+>
+> Both ways have a cost. I'd rather not go back to pinning mm_users for
+> the whole round, so if there is another way to keep the tree valid,
+> that would be better. Otherwise, would pinning it for the round be
+> acceptable? I'll rework this once we agree.
 
-Unfortunately, I don't have any reproducer for this issue yet.
+Hmm. Before your change we are holding mmap_read_lock while walking
+the tree and that is the syncronization mechanism with exit_mmap().
+When you remove it, new races emerge that we must contend with. I
+understand the reasons you want to drop both mm_users and mmap_lock
+but then you need to provide a clear and explicit synchronization with
+exit_mmap().
 
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/a741b348759c/non_bootable_disk-5789f030.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/58d503ca4d07/vmlinux-5789f030.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/10d5537be659/Image-5789f030.xz
+>
+> >
+> > While looking at the series I also realized that trylock_next_vma()
+> > should have an end parameter so that we don't lock a VMA past our
+> > search range and then realize that we overshot only after the fact.
+> > I'll incorporate that in the next version.
+>
+> Yes, that would help.
 
-The issue was bisected by AI to:
+I'll try to post a new revision tonight or tomorrow. Sorry for the
+delay, it's crunch time here before holidays :/
 
-commit 22d9db9fd64a493525d692b32c556875b7254665
-Author: Jens Axboe <axboe@kernel.dk>
-Date:   Fri Oct 30 13:27:28 2026 +0000
-
-    io_uring/sqpoll: don't attach to a thread that is canceling
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=e696e38c-a02b-451c-bad4-5a1fc7e1cf87
-
-AI-generated root cause summary:
-io_sq_thread_stop() emits WARN_ON_ONCE(test_bit(IO_SQ_THREAD_SHOULD_STOP,
-&sqd->state)) at io_uring/sqpoll.c:88 based on the stale assumption that it is
-the only place setting IO_SQ_THREAD_SHOULD_STOP. However, when an SQPOLL thread
-(io_sq_thread()) exits early due to a fatal signal (get_signal() returning true
-in io_sqd_handle_event()), it unconditionally sets IO_SQ_THREAD_SHOULD_STOP on
-sqd->state at io_uring/sqpoll.c:441 before calling io_uring_cancel_generic() so
-concurrent io_sq_offload_create() attach attempts reject the dying thread. When
-the last ring reference to sqd is later released via io_ring_exit_work() ->
-io_ring_ctx_free() -> io_sq_thread_finish() -> io_put_sq_data() ->
-io_sq_thread_stop(), the bit is already set and triggers the warning. The
-condition is otherwise benign and cleanup proceeds safely.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=d8744aae9bc6488aa7a9
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+d8744aae9bc6488aa7a9@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 22d9db9fd64a ("io_uring/sqpoll: don't attach to a thread that is canceling")
-
-------------[ cut here ]------------
-WARNING: [test_bit(IO_SQ_THREAD_SHOULD_STOP, &sqd->state)] io_uring/sqpoll.c:88 at io_sq_thread_stop+0x17a/0x1cc io_uring/sqpoll.c:88, CPU#0: kworker/u8:5/4973
-Modules linked in:
-CPU: 0 UID: 0 PID: 4973 Comm: kworker/u8:5 Not tainted syzkaller #0 PREEMPT 
-Hardware name: riscv-virtio,qemu (DT)
-Workqueue: iou_exit io_ring_exit_work
-epc : io_sq_thread_stop+0x17a/0x1cc io_uring/sqpoll.c:88
- ra : io_sq_thread_stop+0x17a/0x1cc io_uring/sqpoll.c:88
-epc : ffffffff81954d60 ra : ffffffff81954d60 sp : ffff8f8003487780
- gp : ffffffff8b14b300 tp : ffffaf801c1c5040 t0 : 1ffffffff2471f5c
- t1 : fffff5ef04662381 t2 : ffffffff9238fae0 s0 : ffff8f80034877c0
- s1 : ffffaf8023311c00 a0 : 0000000000000001 a1 : 0000000000000000
- a2 : 0000000000000002 a3 : ffffffff81954d60 a4 : 0000000000000000
- a5 : ffffaf801c1c6040 a6 : 0000000000000003 a7 : ffffaf8023311c0b
- s2 : 0000000000000001 s3 : ffffaf8023311d18 s4 : ffffaf801c0ee480
- s5 : ffffaf80233117c0 s6 : ffffaf801c0ee4e0 s7 : 0000000000000000
- s8 : ffffaf8023311c98 s9 : 1ffff5f00381dc00 s10: 0000000000000000
- s11: 1ffff5f00381dccf t3 : ffffffff882fda08 t4 : fffff5ef04662381
- t5 : fffff5ef04662382 t6 : 0000000000000002 ssp : 0000000000000000
-status: 0000000200000120 badaddr: ffffffff81954d60 cause: 0000000000000003
-[<ffffffff81954d60>] io_sq_thread_stop+0x17a/0x1cc io_uring/sqpoll.c:88
-[<ffffffff81954e7a>] io_put_sq_data io_uring/sqpoll.c:105 [inline]
-[<ffffffff81954e7a>] io_put_sq_data+0xc8/0x11e io_uring/sqpoll.c:100
-[<ffffffff819550c8>] io_sq_thread_finish+0x1f8/0x2a0 io_uring/sqpoll.c:130
-[<ffffffff80017252>] io_ring_ctx_free io_uring/io_uring.c:2322 [inline]
-[<ffffffff80017252>] io_ring_exit_work+0x3f2/0x9cc io_uring/io_uring.c:2658
-[<ffffffff801d9be2>] process_one_work+0x9c8/0x2328 kernel/workqueue.c:3495
-[<ffffffff801ddffc>] process_scheduled_works kernel/workqueue.c:3578 [inline]
-[<ffffffff801ddffc>] worker_thread+0x532/0xcaa kernel/workqueue.c:3659
-[<ffffffff801ff2dc>] kthread+0x310/0x436 kernel/kthread.c:436
-[<ffffffff8006c99e>] ret_from_fork_kernel+0x94/0xec6 arch/riscv/kernel/process.c:230
-[<ffffffff867605e6>] ret_from_fork_kernel_asm+0x16/0x18 arch/riscv/kernel/entry.S:368
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+>
+> --
+> Thanks,
+> Chuanhua
