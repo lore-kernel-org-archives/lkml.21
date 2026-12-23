@@ -1,111 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030895;
-	b=hIifk2FCAsuU4iBbYTHzD3Zt/OTh8MaNEgMCgdacPaZJ0oH1OrUUiK+u6YoF3Tcfwao7
-	 Jpb0zrxq/AigMKsso/MMXYrBzO5XGZKYDsMio8itJ1Tj9w5cjML3WnMaOxt5++9k6xiva
-	 rIYVAjPWYnJiCH/ddnKN5Zfh893svTScDELgoST2Ow9MM1DipuQlds+zwU4SNpR34JZRm
-	 dd0uaZhozjzCjgqdhKX8YqMeNVgdyWbYQyQ6nHDCLvkJFT/oV2UkEZsS1K7+zt8wdgI8E
-	 oK7uQbsudA+6wvMS3IXwFl5jc8XiXE9HHnlGn8ZZykNYEVg3oQaNN0L98zYJmvgChJw==
+	t=1798030993;
+	b=m1BadIuOaOAL0DzyA0/mICCgRNWhqFHFe6zDeaYgMV8dSM56a+C8fPfe6jrUzWyg6Cdt
+	 0aUZdVLrE+2pPvxUXNk4oLOijmn8gB0+aVRNS1Tv4+HBcW1JuCJ+ppIMjjk5dJY9zZzHu
+	 EIQMwMANbj64ekLs8aA4IZHrtgd9zXqL/O/CnCV1knrdLyXbXUheeqvPDD6Tpp7DdvWUe
+	 rhXrZ1tMbg125LA2X34PGkQ0snVsygkQL+AYBQfgLtKYjFSLoVLWKE48mD0fA5b1fvDOp
+	 CEfewQDso4D5S5krd+BKCzttmjAX07UQ92uqa0Kt+xFN/lnipjoKJe5QFgcVnc8hyLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030895;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=KsDhx65yxg2yDTqYlvQ0kEM9g8I6xEw16crboBxS4P0=;
-	b=C/IsuxlWj88/PHoywinf5KWXcDIlRQwVfNuKG34CAMOjS924mD4LcUlClMSUg75ul9gM
-	 TYk91A/A3Rb97qeW1bgdd0v0bIFoW14AJ01PQOnXzSSo6luhp+kUOQ/o9WD8IB8vOT7+L
-	 DxzBQW5DgBkZqmokmR5zxHdwnBcFBM1nJLitkn+dSejoIaPfn5HyqohZFOK/mc+JkFxAA
-	 JycpE/RSYpCB3AGGS1RJVUW5GechHEo2cSb6gYfsBr22MvhmMiMCe7XLyd4cpUDCBYeFK
-	 bZ3WEjUlUhXPBxdYH0czxC9xxKIpyv7xxoTTUuR82InO1B3TWlV3dOnNR7HXx6oZdaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030993;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QsLgz/BKvf6ppqrKRe9BO7sTtar06DznPMxy4a0w6EY=;
+	b=rizfMYWZmqY2Q/LLgsQD3z1bDfjZElR0FjZC7Lo5VXPBhqUN3fXUYUf42lxapXDMC1Ch
+	 ZJGivr6OiX3hvlk2slgaQmXtHVBoKikehTd6wAp1XTOIjUW+h2kwrdZ79uAjqMoQFYlK1
+	 Hy2yEPddlCffQ+snwAhgFAUS/jYUHCNQDLzUBzbIuYOfHW9J8uvJQ3L7nqqi7O9J0fnZa
+	 fTIDqh+U1u67GRwVYilnEpfj3Wzwu2jKv3279BndBWRnn9nyMBzBZ5voCHNWVdqNxjuDP
+	 nd742vO4bhtpFDIaZzDhyHye8LC909D8oVHogGCidlwBv/kqG+35LUPm3gbpYmp0B4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=YV5T54pE;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=ZoDWRY5g;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB93606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:01:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFB93606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45284606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:03:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45284606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=YV5T54pE
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c566b9e2899so297317066b.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 05:01:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798030893; x=1798635693; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KsDhx65yxg2yDTqYlvQ0kEM9g8I6xEw16crboBxS4P0=;
-        b=YV5T54pEPQCBDMOwYLNwbx8n5WQHCkRDiZY9/9XTEZFgXgZL0Ctlqe8QqFP1jJ4ciN
-         r23acGuYUjJ5qdusFrbN4pOVETgriivM7e3ETsPSmhItCRevGRBHknfvEk4AB7XX2EPf
-         yR+654BxBZTp1kFAvNCfmb+SQpiOAnylwYQqcfat5yvH00WR+w/99eHiY6qn+GbFeO7u
-         ovlD8rjfgV9WIA4K7+EmGuXE6rLyghkMPmgusNJ+DyHDYIUbu6UOjM3ZFmdRXnJHtCbG
-         is2WI6fuXUWIX8SNu7TmK4bPbQwGNi50rJrAGP/hOECeDXx/kWx4lYB6FT5Eo+1P8IzI
-         4K3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798030893; x=1798635693;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KsDhx65yxg2yDTqYlvQ0kEM9g8I6xEw16crboBxS4P0=;
-        b=QrCjYbSFEb5KsuHONms9GBPd99dh1wJb9qPkT0fPeegbrMNJnLuzVJFxace0/gMl5s
-         lLRMhvSlnwS3Q/3AYj7ABzLZ61U/EKmve5F8LV4HhTpf2iBuqw8DcpYskiwCcznjpVCO
-         balGFJ+/P3NBkPJm2MujwuaUnO44BxK6yK+yJpMa9sMlxjwhq+pyn2MNPsQqCUhCHLWo
-         86sveo7EsHSdmYpHYkE/wCz6EATsDBW2TZHJ+ds1DZXXJsfzXeMyY54jehEzK6SV7mNe
-         bjOEKkvv1ANv5lYurjsEa8DSrjE3QMPo+dG45R3yWkE9NCkSOTQL9HSE9CW23AVE9H6u
-         mCHQ==
-X-Forwarded-Encrypted: i=1; AL+hErEK96+dMsTwLwAWmMVSDVvBPInDHF13fuK8gTeuVCCs+CCYMkKs/w3Be0+BaPs+DkYL8JQCqJypk5MW8j8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpYfx0Uh11X2G8fe7uch8o7whTWLHD2HwHk32KUXeNozRfGU92
-	TiB6Rmd8fAt5wfDwSZrmtiZspUTibTUtjowfGh4d0yQqCPF/K/kscQvkFkMHO5kiGA==
-X-Gm-Gg: AZFdTZcWEimk9zUcwOR1MPPbsMmPGTVI0Ea+NJoU5HuxFrUXQAUEX32sXqH/6I/Qgee
-	WCyO8UKTHTHEydjT6SrtsVct5d392p3zT5NXILkWssnlRc9S0UoweYwXlWKHG71C8ZAMdl1Yv51
-	Fjo5vIFKy/Qn5kvxUisztL+GM8WN1Q5jPywY9rAJpoFr1c2Zb/EsBg4NHvpNXYKoQCJe0nfNtXo
-	0qXCe6M5RcBTyuc1qD/v31ggA+Y5MF2g+tuem0NFcCrmhVCX1RoQGUAmyu7jCD579NGLw1Rj/zc
-	nbRu+1idC0dMaWuflSglSHWZcCP1Erc1ZsA7lb9ZzQ3dVGNv5vbeGbONZwfErbnWumNi8/7HCGX
-	eeDv/K6QDQ/UCczaqX+J9o2QnCg0njHy55ymyv711v5qaF+Fmon8eol3F2kIngp4OuHbngjJivs
-	FmizBYctXtVqWQ0Lfcf98iLXo/2TqWlK7RueuXHIg8vwF7gKC4N0hGk7a/WSvwPc8h+W9vxnuPq
-	Hd4ZjzGAaMm1VmrWmSmbCzBS70su0FHTy80B7Sm+vnDXFs3BO1FpptREUWYbD4qJe6mCubfMiJM
-	rGQaQY7FyTU+nUZrG4tWpOaIWmYlg5gkH23vzxI4qoIUedrJZ+0cILEtaZMMwMhrFqUFe/02qM4
-	qdiETOWRU/rOWpw54C19EWsEjLy9tyZJaK2k3pHpBT9gkQ91AYQCk+PPnD2T99+Y5cU/+36er5H
-	QsX16EzQeE6o6YMbL0Wl+vrNbEoeYjuCOPOa6cRXI1tvREjaqukkTGXlQZTmUDNrphEli80B/3m
-	7TTxztg6J/GXVtt83tZZmCOj5e+vjOAV5rMxy//9HTkkKMgCCPbbKqya+NA2WuWzM1ugYtCXYjH
-	Uu4EVzqqG/Ka20IhTUKaNCQSTWFxvou/Ww==
-X-Received: by 2002:a17:907:8690:b0:c3f:84aa:af0d with SMTP id a640c23a62f3a-c59ea818b89mr402068966b.18.1798030893253;
-        Wed, 23 Dec 2026 05:01:33 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cc84csm325443666b.27.2026.12.23.05.01.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:01:32 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: varadarajan.narayanan@oss.qualcomm.com
-Cc: andersson@kernel.org,
-	konradybcio@kernel.org,
-	mathieu.poirier@linaro.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	manikanta.mylavarapu@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-remoteproc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	vignesh.viswanathan@oss.qualcomm.com,
-	gokul.sriram.p@oss.qualcomm.com,
-	george.moussalem@outlook.com,
-	dmitry.baryshkov@oss.qualcomm.com
-Subject: Re: [PATCH v14 3/9] remoteproc: qcom: add hexagon based WCSS secure PIL driver
-Date: Wed, 23 Dec 2026 14:01:31 +0100
-Message-ID: <20261223130131.314891-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260803-rproc-v14-3-a1f87b0b0ad2@oss.qualcomm.com>
-References: <20260803-rproc-v14-0-a1f87b0b0ad2@oss.qualcomm.com> <20260803-rproc-v14-3-a1f87b0b0ad2@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=ZoDWRY5g
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
+	Cc:To:From:From:Reply-To; bh=QsLgz/BKvf6ppqrKRe9BO7sTtar06DznPMxy4a0w6EY=;
+	t=1798030991; x=2113390991; b=ZoDWRY5gHZPQ+rAz9uM7ZyH89S3E2JC2thFEpMcmAXn6CP2
+	ZJVUG9igIsbHB3JPJUmiOV/QI6jXWaKH2hX2F1kY/g1RQp2MdGnntPG2ByYmFb/XXdRh9+QLovbHG
+	Ly8hUy5yciGo6L3LPIkK5Ni/Aw/0BviUPJAjdhned3HZD8HYm1ePPU37hPZGNBBI83V8plOrqwIXV
+	FqQ96EvG/Y5qB6y3lplJBBbJ+Zz1hIAi6AyvZeQzb8JlVHmEbG04tHMtlIitdh8E5ac0im8zDNqz/
+	IUu6Tm5HGHt019+KllfqCsw9xRfsKaxCQr3g+eDAOLMEoyQu5e8iSyVb/LTflkIA==;
+Received: from [58.29.145.179] (helo=localhost)
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <changwoo@igalia.com>)
+	id 1xgLzl-00000009U34-1TA0;
+	Wed, 23 Dec 2026 14:03:05 +0100
+From: Changwoo Min <changwoo@igalia.com>
+To: tj@kernel.org,
+	void@manifault.com,
+	arighi@nvidia.com,
+	changwoo@igalia.com
+Cc: david.dai@linux.dev,
+	Gavin Guo <gavinguo@igalia.com>,
+	kernel-dev@igalia.com,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v7] sched_ext: scx_qmap: Cache task_ctx in p->scx.bpf_priv
+Date: Wed, 23 Dec 2026 22:02:59 +0900
+Message-ID: <20261223130259.311038-1-changwoo@igalia.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <e82a9c7e76c6b9a004b4fe8d0773c7e1@kernel.org>
+References: <e82a9c7e76c6b9a004b4fe8d0773c7e1@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,49 +72,172 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, Aug 03, 2026 at 04:16:09PM +0530, Varadarajan Narayanan wrote:
-> +	if (!segment->io_ptr)
-> +		segment->io_ptr = ioremap_wc(segment->da, segment->size);
-[ ... ]
-> +	if (offset + size <= segment->size) {
-> +		memcpy_fromio(dest, segment->io_ptr + offset, size);
-> +	} else {
-> +		iounmap(segment->io_ptr);
-> +		segment->io_ptr = NULL;
-> +	}
+Show how a scheduler uses p->scx.bpf_priv. lookup_task_ctx() runs in most
+qmap callbacks and costs a task storage lookup each time. qmap_init_task()
+now sets the task_ctx arena pointer in its args, which the kernel installs
+when the task switches to qmap, and lookup_task_ctx() takes it with a
+single load, falling back to task storage otherwise.
 
-The remoteproc core never asks for more than the segment holds, so the
-else branch does not run and every dump leaks one mapping per segment.
-When ioremap_wc() fails, dest goes into the dump unwritten. Mapping
-each chunk on its own fixes both, and io_ptr can go away:
+The ops called for a task run only while qmap owns it, so they use the
+value as is. qmap_core_sched_before() and qmap_dump_task() can see the
+tasks of qmap's sub-scheds. They run with the task's rq locked, so they
+check the owner with scx_task_sched_id() first. scan_shared_dsq() reads
+the value without the lock, which is fine as the kernel rechecks a task
+when it's moved or re-enqueued.
 
-	void __iomem *ptr = ioremap_wc(segment->da + offset, size);
+Suggested-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Changwoo Min <changwoo@igalia.com>
+Reviewed-by: Andrea Righi <arighi@nvidia.com>
+---
+Tejun applied patches 1-4, 6 and 7 of v6 to sched_ext/for-7.6. This
+resends patch 5, reworked as he suggested.
 
-	if (!ptr) {
-		memset(dest, 0xff, size);
-		return;
-	}
-	memcpy_fromio(dest, ptr, size);
-	iounmap(ptr);
+ChangeLog v6 -> v7:
+ - Store the plain task_ctx pointer and drop the tag (Tejun). This also
+   drops the tag collision Sashiko reported on v6.
+ - Check the owner in qmap_core_sched_before() and qmap_dump_task()
+   (Tejun).
+ - Pass the task_ctx the caller already has to
+   update_core_sched_head_seq() (Tejun).
 
-> +	const struct wcss_data *desc = of_device_get_match_data(&pdev->dev);
+v6: https://lore.kernel.org/r/20261221052824.545151-1-changwoo@igalia.com
 
-This is NULL for a device bound through driver_override whose node has
-a firmware-name but none of the compatibles, and desc->ss_name then
-oopses. Returning -EINVAL for !desc avoids that.
+ tools/sched_ext/scx_qmap.bpf.c | 47 ++++++++++++++++++++++++++--------
+ 1 file changed, 36 insertions(+), 11 deletions(-)
 
-> +	ret = devm_rproc_add(&pdev->dev, rproc);
-[ ... ]
-> +	qcom_remove_ssr_subdev(rproc, &wcss->ssr_subdev);
-> +	qcom_remove_glink_subdev(rproc, &wcss->glink_subdev);
+diff --git a/tools/sched_ext/scx_qmap.bpf.c b/tools/sched_ext/scx_qmap.bpf.c
+index 3951f1f6e3c6..80be6d694b08 100644
+--- a/tools/sched_ext/scx_qmap.bpf.c
++++ b/tools/sched_ext/scx_qmap.bpf.c
+@@ -9,6 +9,7 @@
+  * - BPF arena for scheduler state.
+  * - Core-sched support.
+  * - Hierarchical sub-scheduling: delegating cpus to child cgroup schedulers.
++ * - Caching the per-task context in p->scx.bpf_priv.
+  *
+  * scx_qmap is often used to exercise sched_ext features as they land. It is
+  * coupled with the kernel it ships with and uses its sched_ext interfaces
+@@ -256,18 +257,38 @@ static s32 pick_direct_dispatch_cid(struct task_struct *p, s32 prev_cid,
+  */
+ #define QMAP_TOUCH_ARENA() do { asm volatile("" :: "r"(&arena)); } while (0)
+ 
++/*
++ * qmap_init_task() caches @p's task_ctx in p->scx.bpf_priv, so that
++ * lookup_task_ctx() takes a load instead of a task storage lookup. The kernel
++ * installs the value when @p switches to this sched and clears it before
++ * qmap_exit_task(). The field holds the value of the sched owning @p, and the
++ * ops called for @p run only while this sched owns it. Where qmap can see the
++ * tasks of its sub-scheds, use lookup_own_task_ctx().
++ */
+ static task_ctx_t *lookup_task_ctx(struct task_struct *p)
+ {
+ 	struct task_ctx_stor_val *v;
++	u64 priv = scx_bpf_task_priv(p);
+ 
+ 	QMAP_TOUCH_ARENA();
+ 
++	if (priv)
++		return (task_ctx_t *)priv;
++
+ 	v = bpf_task_storage_get(&task_ctx_stor, p, 0, 0);
+ 	if (!v || !v->taskc)
+ 		return NULL;
+ 	return v->taskc;
+ }
+ 
++/* For a task that may belong to a sub-sched, with its rq locked */
++static task_ctx_t *lookup_own_task_ctx(struct task_struct *p)
++{
++	if (scx_task_sched_id(p) != scx_bpf_sched_id())
++		return NULL;
++	return lookup_task_ctx(p);
++}
++
+ /* Append @taskc to the tail of @fifo. Must not already be queued. */
+ static void qmap_fifo_enqueue(struct qmap_fifo __arena *fifo, task_ctx_t *taskc)
+ {
+@@ -650,13 +671,12 @@ void BPF_STRUCT_OPS(qmap_dequeue, struct task_struct *p, u64 deq_flags)
+ 	}
+ }
+ 
+-static void update_core_sched_head_seq(struct task_struct *p)
++static void update_core_sched_head_seq(struct task_struct *p,
++				       task_ctx_t *taskc)
+ {
+ 	int idx = weight_to_idx(p->scx.weight);
+-	task_ctx_t *taskc;
+ 
+-	if ((taskc = lookup_task_ctx(p)))
+-		qa.core_sched_head_seqs[idx] = taskc->core_sched_seq;
++	qa.core_sched_head_seqs[idx] = taskc->core_sched_seq;
+ }
+ 
+ /*
+@@ -706,6 +726,12 @@ static bool scan_shared_dsq(bool from_timer)
+ 	s32 this_cid = scx_bpf_this_cid();
+ 	u32 nr_cids = scx_bpf_nr_cids();
+ 
++	/*
++	 * Without @p's rq lock, @p may have just moved to a sub-sched, and
++	 * lookup_task_ctx() then reads that sched's value. That's fine, as the
++	 * kernel rechecks @p when it's moved or re-enqueued.
++	 */
++
+ 	/* rescue strands and move highpri tasks to HIGHPRI_DSQ */
+ 	bpf_for_each(scx_dsq, p, SHARED_DSQ, 0) {
+ 		static u64 highpri_seq;
+@@ -857,7 +883,7 @@ void BPF_STRUCT_OPS(qmap_dispatch, s32 cid, struct task_struct *prev)
+ 			if (taskc->highpri)
+ 				__sync_fetch_and_sub(&qa.nr_highpri_queued, 1);
+ 
+-			update_core_sched_head_seq(p);
++			update_core_sched_head_seq(p, taskc);
+ 			__sync_fetch_and_add(&qa.nr_dispatched, 1);
+ 
+ 			scx_bpf_dsq_insert(p, SHARED_DSQ, slice_ns, 0);
+@@ -988,8 +1014,8 @@ static s64 task_qdist(struct task_struct *p, task_ctx_t *taskc)
+ bool BPF_STRUCT_OPS(qmap_core_sched_before,
+ 		    struct task_struct *a, struct task_struct *b)
+ {
+-	task_ctx_t *taskc_a = lookup_task_ctx(a);
+-	task_ctx_t *taskc_b = lookup_task_ctx(b);
++	task_ctx_t *taskc_a = lookup_own_task_ctx(a);
++	task_ctx_t *taskc_b = lookup_own_task_ctx(b);
+ 
+ 	/*
+ 	 * A task delegated to a sub-scheduler has no task_ctx here. Order such
+@@ -1059,6 +1085,7 @@ s32 BPF_STRUCT_OPS_SLEEPABLE(qmap_init_task, struct task_struct *p,
+ 		return -ENOMEM;
+ 	}
+ 	v->taskc = taskc;
++	scx_init_task_args_set_priv(args, (u64)taskc);
+ 	return 0;
+ }
+ 
+@@ -1124,17 +1151,15 @@ void BPF_STRUCT_OPS(qmap_dump_cid, struct scx_dump_ctx *dctx, s32 cid, bool idle
+ 
+ void BPF_STRUCT_OPS(qmap_dump_task, struct scx_dump_ctx *dctx, struct task_struct *p)
+ {
+-	struct task_ctx_stor_val *v;
+ 	task_ctx_t *taskc;
+ 
+ 	QMAP_TOUCH_ARENA();
+ 
+ 	if (suppress_dump)
+ 		return;
+-	v = bpf_task_storage_get(&task_ctx_stor, p, NULL, 0);
+-	if (!v || !v->taskc)
++	taskc = lookup_own_task_ctx(p);
++	if (!taskc)
+ 		return;
+-	taskc = v->taskc;
+ 
+ 	scx_bpf_dump("QMAP: force_local=%d core_sched_seq=%llu",
+ 		     taskc->force_local, taskc->core_sched_seq);
 
-rproc_del() runs from devres, after wcss_sec_remove() took both
-subdevices off the list. Its shutdown then stops neither of them: the
-glink edge stays registered and the SSR notifiers are not called.
-rproc_add() here and rproc_del() as the first call in wcss_sec_remove()
-fix it, as in qcom_q6v5_pas.c.
+base-commit: 298e37d8456a8b5c4900ac63472973f4fa27166e
+-- 
+2.56.1
 
-Julius
