@@ -1,97 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797984007;
-	b=zAcFVALYEgmsdlBRbT+K5Yhr6S+VR/E3W6DhB4kx3Z+YJclcQsMJfSQYSvfYABnhpUYL
-	 gmNE7J+4KgT3+zzGuhp3MnjZzjkZsOSW4vZYDmOKSK+VFa5/2HswYgFD1TRij7D7sgrtp
-	 zKOYMAJjbdfY2lorWTGA/5UvqqZcPXdpgZymkOycrcbjaBjI5M52NyB996bm0IcEbFmSn
-	 qQVKeMsL2afYPBTcMKfPZ9dmfnk0MFmiW23GYbiR4ZFQ6rWMyr9j59kqvRu9+bQITXGRF
-	 shfF7v3E7gC0YgLFgQAXPbsxEJKx/kk7uO+4E61UaYnlXL66BU2UnuPW+sEvxxfQZpQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797984007;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797984228;
+	b=C9UBljdCiNHh8x+aI4o7wGdIUXABlOXUSFsMpXApCGL+zhtbAHfHRy4x2XXoVhwahNnD
+	 a/9QmXoK0huohr73LASeUK03QWFaKb8TZPiBEf2unv1ealHhCEVFAKHqbszCm2JDaz96a
+	 IAh8y5Y3CEWims2gVchNB897ega2tcwYvJb+lB1itwh1sR8ueQLK2LOn2bKzsQGBt6iAr
+	 hyzhcrOMqY5eKMB8wjwT6z8jSrXuwSsXO1Wk6ZGKtziA94dhDEtT1ubNqs3HwCUDrRTwv
+	 HRVHrzY5GI1PNnhnFDIIczdu3UYhhch+dXqiwysP8pvkxZQ9M9xOaTKtAujK9vUcgjA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797984228;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Reply-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=svFV+caUCPCq+GszhMspt2H3d9wYbHeRBEFRQblNypc=;
-	b=k+zTt8m1+jScvsPPqRh5s4BDsIwBx8uM+/zLdqWC17RPXytWzGYCGXFdc5pLd5zSS+Jq
-	 hCLqkQjxKox/+Ftl0qRgQ8KgQWy4G3ZBkf+RaRAcHBJmQvW+ZAdjAcrTEJ8ogqOazmWJB
-	 8Vv/nhK4V9/4OFIZjccfSu1whx5YNv5qAIakSQDYCnDV/SaUqVw/Z0gRCe3ewHvPlg3Py
-	 GcSORIS1qWZkolk2HK3mdjzErt07BD56yPirubEHkqrywLk+vXuroVCTiTIlebedeMXiX
-	 bPMe/tVizCgoSKAtQpNboh39njsscM6QRB8I+otCB7tR1odvR1OfH/R+tuvcAr+xgRA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=minyard.net;
-	spf=pass smtp.mailfrom=minyard.net;
-	dkim=pass header.d=minyard.net header.i=@minyard.net header.a=rsa-sha256 header.s=google header.b=i0p8BT3w;
-	arc=none smtp.remote-ip=209.85.167.175
-Received: from mail-oi1-f175.google.com (mail-oi1-f175.google.com [209.85.167.175])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=tVFt4MKtwDSuWwHZKW6ooi+cYUYzm3/XmnQppH3CETE=;
+	b=An6juh0OCUjCUjYcyLDZ3VZ4kip9KaFVg8nedMsaoO3P0MEWTYx0b7Io9Najdvm45qOf
+	 8HN6OsA+YpYZWi+WFQdpmreEYD5DQX44mpXkoB8tbFxJbJEBLuwuaPQCrRNcHqs5Y/kk/
+	 3fc5dyv9ei6k2r0p57ZLhy1gWIT9wi7d2pg3UoBS1GTMdQ4u6qAbCNIUMILquhmFsLfxi
+	 QfhY9/WI5JuqgkKBOJDKeXEE1a2T/5ad3qYofypxgD/n+ji3Zwr+yzBxhmspZpjL2v1Wi
+	 GZtCbYSJgCEJExSOY/LcCnwKHryXyNxnBHERrEz+jcMHtTTHtQ9PQsoDidSYwvH0n2Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vs4C4PQV;
+	arc=fail smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5447606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:00:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5447606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=minyard.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=minyard.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD75606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:03:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DD75606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=minyard.net header.i=@minyard.net header.a=rsa-sha256 header.s=google header.b=i0p8BT3w
-Received: by mail-oi1-f175.google.com with SMTP id 5614622812f47-5883d42c34bso718071b6e.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:00:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vs4C4PQV
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1c9so21689a12.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:03:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797984227; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LsgdAJNopGlpl/BAN7kWbdI0IrDpl+rZFlip7O6bE0XB1DYw+UQ0zAQrgrY6V6yxD9
+         7ThrNoYZ+Jl+00MRWi3ej/6ir69vmhBk04ADd/Bc79JwNFBT2Cvn1XtgM0yQc81z31b9
+         yNkU2rObk0WgykUppdlBtYBZ8fXJdZlBtgfezDfI4dFirEVpWHDKTqIlZlbzHAjA12Ss
+         LfJv0CVq+EdkbCJvl375pq8NNdvJ87VI/Q66VxoLmx83vu9qRGkxgaUtqktMPKl0G0Wr
+         JRPRGQ9RNKmkofq7doDFYTeF0Us4vPXcSil93lEJNA+ILDj6Ol+NdiDiwdeA0LjmB+ya
+         J01w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=tVFt4MKtwDSuWwHZKW6ooi+cYUYzm3/XmnQppH3CETE=;
+        fh=PG40M9wNJD9jSbDBGnt63kiPL6KQd91r1cR3mz/VDec=;
+        b=oFb4KJJ1qaneyuxC8cy2KgaaTnavNCTp5eOSbOx1RBA40iEIqGjqrNjsvGO6EXMgeZ
+         MPNRY9B/nDBm8Ksv0xTjYRQIwNTuiZLxkrR7NlClkVyM8tKkp0OY/Xj2PthhL1rrDV2+
+         j14KuTQStYnYuZmqmxgDUMxCNk3GVIiMBvg2hf81iPCkNwioIapUWACvYfAXXDnEZwk+
+         6JWHi7nIb4BbJ2MYW0lpQ6xanBl6KODe5McP3DqXheGYL5YBbwjwX5hllBaVfvTer1M9
+         KZ5Vg+ngV53YvF7trf6NRSnfkh75MsGqRdu/mndJl4nipyY5XtU1sTIrHBMBRaBYp8yz
+         sjVw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=minyard.net; s=google; t=1797984006; x=1798588806; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:reply-to:message-id:subject:cc:to:from:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=svFV+caUCPCq+GszhMspt2H3d9wYbHeRBEFRQblNypc=;
-        b=i0p8BT3wYzc1HKm0jpVCcwf+U/pK1kOQ+cX26ooTzT1Y8RltXHCMLdB5UVxzwsSmLz
-         xakrxJsp+lqrDpQZHTvS9pkDF2029NJbBeKXeFAHjqCC1e3Wm62sPSq/fgWlgy3ThxmR
-         H0bne9lUS5iXO3Hv3tKARV5h0oeyFaEQri2jqz73T3bepyVl3TAtdkjKPMt6zDwSs1cU
-         RUpIgfYVz9FFdp3ER4qNkApIgtu/2guWH8nH5nHenz65HKwcSCusL7MLuY2Sr48h4eR6
-         CC2N2/6zDUIIZZmwV62Iy2Zdq57JHTS2T86nN6Zhh7Xb0V7OpiLUPfiWOXKZjw1aPegQ
-         BhGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797984006; x=1798588806;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797984227; x=1798589027; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=svFV+caUCPCq+GszhMspt2H3d9wYbHeRBEFRQblNypc=;
-        b=RgmzfqQOFCWC6VEApcsrmzm7ED6Dp4IFWjibJ2B9qyLPEIWmAo5JRAY1YsS2I17hIM
-         9Y09zQ5AX8E+iAs/ranfP+GM85yrKcDnlgGFYMGwn67JAVKb9a7cw7Fc7x17GJrAf8Bi
-         MQP4IAQyzdJZcSEvJvB1hkojbCLNN/F8uRHG0RLon0gC2WmVX8gZyIa+VkG2Flu+WtAy
-         E1YySBvbc8y8TDwwggD/TjpiHwgFhNX2wcPZIIiFxCeICYya8jeU5NnJiQ2Vu4iyZTXj
-         m72hrl9ZA1F0t9TK8fiNvrL2/b6JvTgHiluPlc4hbGSEaGxAc+SmsMlFqJzaPxAyhuUy
-         fYow==
-X-Forwarded-Encrypted: i=1; AL+hErG6hmlBnglQM8fhq4pTSWCpaqyHlVow4BFQR2/GiIJXJ5FAE31f5/vhhsx/QkhxcV+fBUf0lVKaCr0ikV4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGB7N2sZ1M6b9N+57uY3jsra2j/650+czuMJZt1tqquBVGZetqZ
-	oehLIekoV0Tn60bgRZa9oAi9Gy/Ws/Q+UrIZA5Ki8FLvIp8KOrzrAR6jzFsHIKdBhHk=
-X-Gm-Gg: AZFdTZc0eo6QQAL3J2adWW7MamUMQGlQWoRBYLmlIZRJuZn+uTGe0AKdwQaY6Xe7bXr
-	6/lnb0ddegJRkvWfQWgvvt61lxNb6i6TvyuHAMhgPpqQz28C00oFoJJqEHA7c4Qsuu3gFkxdhtr
-	QP58bZk4beGNM/sM56aAQlYh/xXtv8e9c3no6Y/n/+yTYI6Y+/iXNlLImgi3yPbe3bbsEfEe9SV
-	b+CwBB3RrDdkooMaECKD9ib/mT1x7dXAOQX3c77ITJ9uILRzLpARXg82iiFGiNBFoS2OGvZYt2z
-	8QSNSwQcNii4msRUXa8Q21q7nyKlakF9ELrId09UAqt2Wf/wh7zdUKntdr6zHwNcDy9T/PaiHTJ
-	41FHEq/pW7ZA8jiaxgiYY0NcX6yeHbzJ5Hzgw0ttn6zjArXgNze1XsR0a/HzifbEMOklAC+KOlv
-	xdQMIIWsWfxOHh07DZutTSAfXtu5ZWgwyQERVmE1l9C290iPbArIDCp7WQZZy00fq0YPkF+gJ2I
-	wp3JKvxeqXqjm1iXchdH4jHKv1EDEaE0sqO4eD7ru4rSd1tWaC+tjL/jzlGZzMW8C4eFsil9k8a
-	lSq7jEdQr7z7m+UnlWW8kn2eI6lghumYZ5KBBa8jMYeV/TIsMRe1M8dZOQrVxtSQN6i+k09i3vp
-	oUxVBp65xPGyYHMClDGFRhfcQkYbXFLON7yA41hGyUcA2w7pFDfNRoubZMvJ1ieVWbbIgilCJJ0
-	+M2dkQiyvcd/9YnOABAwsX3e//6zrE8cs=
-X-Received: by 2002:a05:6808:350b:b0:588:9171:c766 with SMTP id 5614622812f47-589a31470b9mr3471970b6e.28.1797984005682;
-        Tue, 22 Dec 2026 16:00:05 -0800 (PST)
-Received: from mail.minyard.net ([2001:470:b8f6:1b:2f32:e466:d3ef:5b82])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669ea5d0sm8230693b6e.11.2026.12.22.16.00.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 16:00:03 -0800 (PST)
-Date: Tue, 22 Dec 2026 17:59:58 -0600
-From: Corey Minyard <corey@minyard.net>
-To: weidongw@illinois.edu
-Cc: Andrew Manley <andrew.manley@sealingtech.com>,
-	openipmi-developer@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ipmi: ipmb: Stop the transmit thread before clearing
- client and slave
-Message-ID: <aysO_uoA71BQX2xq@mail.minyard.net>
-Reply-To: corey@minyard.net
-References: <20261222-kbug-l2310-v1-1-fb971fdcb7ef@illinois.edu>
+        bh=tVFt4MKtwDSuWwHZKW6ooi+cYUYzm3/XmnQppH3CETE=;
+        b=Vs4C4PQVrM4FTRuwImooqpEmSq+o20P8RDqogmsfQloqLI8dVkU963efJFcC6TTbx+
+         oNH641bdIJvHlWj+dN1/L9Ris8TkpXqShpg8BLQ36F48qh+c2lHGkeoq6ExK4MuRcUml
+         8xcfqhXhKC/Vs9HubEHb66RbOJ1zixKqocI64Qt4HCCPmyiLXKR4xn5tY0nwGUwoqtMa
+         uBfNYc+/Fbxyd4JZ2FDc15ENWj1n2IdqAwyXoqkxm9r0FKIXFyxKtoL3smrkvNQaqLkZ
+         Xecb/GWXeZjSeKJC1CL4eJ/ahzXJ2uRMImSbLq8PzJQfIr2K9kcI1ANA0LsnUdtvx+WI
+         xqvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797984227; x=1798589027;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tVFt4MKtwDSuWwHZKW6ooi+cYUYzm3/XmnQppH3CETE=;
+        b=rVICqjCE/bJS5uv5mygCql4tomLzcUTMRNjDBlfTb3dUD60SgPaAGHyXOo622qlM6Q
+         eZ+5K3tRySrZhedG6yxJ9iNj9HCId9A0pxnhBFtobyyNfzHI8BSOnJ6utH7GvN2S6xhZ
+         t17XjJHBIaSK9vXDFyw7hgOpuxBSirN9EVXdvLnqOoeyVycYTB4ufq1UeRKshYf/Vnpq
+         Z9yopcGDG8SB+rrQU4NoqocIizs5I7TprttoQyBTAomj0yf2QYsCmXwilhsN/Ml+dxkr
+         lUzQOzb/maxRcRX7O1IQ0Fj79JR2dsdh956V6JcGHNyVIgbySLv9wQ9TVUfU2Zw8eMhM
+         Eo3Q==
+X-Forwarded-Encrypted: i=1; AL+hErHc3zcQ/MW32lLogcPWI8dz/g+hJoAmN4VddZkcNWlbDOxKgoyZ6Bj3+Etr6FFcw6npAIJ+i88TSIeqIlg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGxH9DzforIKFJ1Xa/bRLCX/+Gb2Y8QGfGtbmUJlDYbKxQKW+0W
+	2Gfg7WaLM8V9/X36Xj6JXfI78n8siIjcSNs0gTx53YHP/22vIteavZoQ5U8QWQF5Ft+x69JsfKt
+	M4pVjDtvHh6HCI+e/jNxE9leGYZ6AnCANj4GdaKsL
+X-Gm-Gg: AZFdTZdfwzCzwMHsIQgwupGQRcxmtGpk/3Y2snuYQSE2BYSJSacPTfa11ngzb5Xg7gI
+	wjVpF5jMokfc8zZvTXdiNUhPiiho4trEfMBjGuWpDExL5hxkYuSFb1tgauYJZnSVxTYiNIdCPqt
+	q1Vs2/IILM+lSQrMLGDf3USCLc5DiH91GbFSm4ZKznQCholA1FhF6i3MAijSVUS480KB/dwZJiH
+	MNJZhHdv2eXklXOym42F2yuAXOHmghTL2glKuSRqLckfieQU7fYBJtrmotiyPeCM3IBCTmnZmJq
+	lmJYCwVCvq/Sa5lnO8KxWywk1A8rspwzeMmtZunS7em9jfiS8YxJr5rbq5Gqv6djFV1VQGWtT4T
+	xnNFLwyFrzb7LKWiZxVYsiJc+BxidFGMs5vyoU90WuYi2ZEspeqYmpn2lnw==
+X-Received: by 2002:a05:6402:1ec8:b0:6ce:f23c:14c9 with SMTP id
+ 4fb4d7f45d1cf-6d2b2e317damr100142a12.18.1797984226222; Tue, 22 Dec 2026
+ 16:03:46 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,71 +103,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222-kbug-l2310-v1-1-fb971fdcb7ef@illinois.edu>
+References: <20261222122110.689729-7-powenkao@google.com> <71ede451-993f-4bf2-8f5c-0abce0166ae5@web.de>
+In-Reply-To: <71ede451-993f-4bf2-8f5c-0abce0166ae5@web.de>
+From: Brian Kao <powenkao@google.com>
+Date: Wed, 23 Dec 2026 08:03:34 +0800
+X-Gm-Features: Aa3M54q1w5xaELrBtQbCE5wP4IsL1m74xSRPGOc2cmyVusl5CAYEbrdEg7KNi0k
+Message-ID: <CA+=0d2bv+qLxydNrRU4bVhNfhJC1QVyg3k5a-=Uz41c4UbAceg@mail.gmail.com>
+Subject: Re: [PATCH v2 6/9] scsi: ufs: core: Stop EH work during ufshcd_remove()
+To: Markus Elfring <Markus.Elfring@web.de>
+Cc: linux-scsi@vger.kernel.org, Alim Akhtar <alim.akhtar@samsung.com>, 
+	Avri Altman <Avri.Altman@sandisk.com>, Bart Van Assche <bvanassche@acm.org>, 
+	Bean Huo <beanhuo@micron.com>, Can Guo <can.guo@oss.qualcomm.com>, 
+	Chanwoo Lee <cw9316.lee@samsung.com>, Hyeoncheol Jeong <hyenc.jeong@samsung.com>, 
+	James Bottomley <James.Bottomley@hansenpartnership.com>, John Garry <john.garry@linux.dev>, 
+	"Martin K. Petersen" <mkp@kernel.org>, Peter Wang <peter.wang@mediatek.com>, 
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, Randall Huang <huangrandall@google.com>, 
+	Stanley Chu <stanley.chu@mediatek.com>, Stanley Jhu <stanleyjhu@google.com>, 
+	Konstantin Vyshetsky <vkon@google.com>, stable@vger.kernel.org, 
+	LKML <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 22, 2026 at 05:28:26PM -0600, Weidong Wang via B4 Relay wrote:
-> From: Weidong Wang <weidongw@illinois.edu>
-> 
-> ipmi_ipmb_cleanup() sets iidev->client and iidev->slave to NULL before
-> stopping the transmit thread. If a command is waiting for its response,
-> the wakeup from ipmi_ipmb_stop_thread() makes the thread retry the
-> send, and i2c_transfer(iidev->client->adapter, ...) oopses on the NULL
-> client. Stop the thread first.
+On Tue, 22 Dec 2026 13:52:44 +0100, Markus Elfring wrote:
+> Under which circumstances would you become interested to apply a macro call
+> like "scoped_guard(spinlock_irq, &hba->host->host_lock)"?
 
-I can see the issue, but I think it would be better after the
-i2c_slave_unregister() (after the if statement).  That way you know
-nothing is coming in from i2c when you shut the thread down.
-
-Hopefully people using this code will comment.
-
--corey
-
-> 
-> Found by a static analysis tool.
-> 
-> Fixes: 63c4eb347164 ("ipmi:ipmb: Add initial support for IPMI over IPMB")
-> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
-> ---
-> The fix and the changelog were drafted with AI assistance (Claude Code,
-> with a second review by OpenAI Codex), then reviewed by the submitter.
-> 
-> Testing:
-> - Compile-tested on x86_64 (allmodconfig, W=1):
->   drivers/char/ipmi/ipmi_ipmb.o; no new warnings.
-> - checkpatch.pl --strict: no errors or warnings.
-> ---
->  drivers/char/ipmi/ipmi_ipmb.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/char/ipmi/ipmi_ipmb.c b/drivers/char/ipmi/ipmi_ipmb.c
-> index 0396e024c1b0..96a30037375b 100644
-> --- a/drivers/char/ipmi/ipmi_ipmb.c
-> +++ b/drivers/char/ipmi/ipmi_ipmb.c
-> @@ -443,6 +443,7 @@ static void ipmi_ipmb_request_events(void *send_info)
->  
->  static void ipmi_ipmb_cleanup(struct ipmi_ipmb_dev *iidev)
->  {
-> +	ipmi_ipmb_stop_thread(iidev);
->  	if (iidev->slave) {
->  		i2c_slave_unregister(iidev->slave);
->  		if (iidev->slave != iidev->client)
-> @@ -450,7 +451,6 @@ static void ipmi_ipmb_cleanup(struct ipmi_ipmb_dev *iidev)
->  	}
->  	iidev->slave = NULL;
->  	iidev->client = NULL;
-> -	ipmi_ipmb_stop_thread(iidev);
->  }
->  
->  static void ipmi_ipmb_remove(struct i2c_client *client)
-> 
-> ---
-> base-commit: fa24f871aa15441dc509b2642318b82d7f5bbf0d
-> change-id: 20261222-kbug-l2310-7cc4908e3f60
-> 
-> Best regards,
-> --  
-> Weidong Wang <weidongw@illinois.edu>
-> 
-> 
+Patch 6 carries Cc: stable@vger.kernel.org # v5.12+, whereas
+scoped_guard() was added in v6.5, so avoiding it keeps v5.15 and v6.1
+LTS backports clean. Does keeping plain spin_lock_irq()/spin_unlock_irq()
+here look appropriate to you?
