@@ -1,78 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031812;
-	b=Me1IEYAvvV57CipQfB3Ztr9lNrx3ubWLMy0/jaNRZ6jb9kK8VqQlxPO2nSZp7yU/tFRT
-	 0oHk8qEwhic+fveUIbXaIBJ05L/+XnjDdijjusbYuXklorf3Qy5Mo1RU7/SJQO0zwPmZe
-	 g99rJO5o3NtO8KjvwvdSb2XiMjeNHEY9yIsWYGfQC2+MPqreez964KoP+bPrzAMjlpCZV
-	 ZCXttZbmeByqhBy4hYsdLnjMwosq4GvIaeC7fctuoRW076vuB13e0YnZWKicX1pvSnMhg
-	 5OdMDxJnJCP0gQ7ctp29pMTZFJR5cfW+CPWhoQ3nT/is5rpYTzmO460eVDguFY71uxA==
+	t=1798031867;
+	b=AmxujXF83ryxWsNz0DrjtXeUaJNglSM8+wNb0KacrXXE+Mx1qquyyF87qPXLTcSTHfA4
+	 dS2d9mUwmjKQvzh0DyCqjIISl38eHzL+EgFxRixj1G4OCdPIH35vJoC5mEmWjbWLNeGO9
+	 J4hLl0teWGEtwxYfbeNY+Y4kHkpihgihibt+vMlClxqFLoYrdcQCCucUpp92+yRljc8WK
+	 untblV6gIQTInOWB7UbbamfI91nQHEc5CtJb0ek/8nl2VsxD49JEHdsQgpiv+eeBH3K8T
+	 eAIAMPlP8P67kPqIQjzuDWMhKqfyG+3mDSQqMlHuMl16MAQVGNEcAdNwdDi6JC11UIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031812;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=qOz+Fpj0APxawgS7xtgGW61ewvBVMtNszjcr2Ql6oPc=;
-	b=vwf1adMW33y+1SYzUfKUSCziQtkZvG5O8KfCj3HIHkJIpfb7lhFrT78wEc2ACo53mIhn
-	 /VIM11+pgrXskKHCXg6PlklfF2wZLkouP5zCsdlSKJx4Il3Z+tPGstxJbGKD1ciCIEyoU
-	 aswu5u3j3H4WmXyzFNZHiGvOzaqRYF+meJonVN60Gfuc6hWS1SFtEC+vvSm64fDOyY4SN
-	 +sG5MqqXVo+nkzHzT7PEIOuXWMyG64m4s+bZ4KaYAJrJoL62n1hUlxRT1nItOZ1DQ6ppy
-	 IbnriulVglLWMzDG4uDobhmiNdm/+9M0GBuGn6ajnRkZ+DllWL1tr/yey8grFF4w+tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031867;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=CMm5QrWUmpnIcOfAMF5+Je8NUW9G/qTWkBasf7IXBy0=;
+	b=0l2jkxXwbPBByb9HnDSrkJs1qjTSsPikuA9or7r/DGuCBwuAwGTTnK0Pb0aDS75uz+jG
+	 gFDeZNiYtzJOHSADd2psglosaB4uzg3zyeqjTp1BuRLxy6McAPl6Pxt2Ivg74l0ACd6ZS
+	 6f/9dkLy1Cpwu8Svw8hzmSGMi5F/7rJC1dBUX3lHEfpxq9OrXBMI4Eni+97t9mGezKd9k
+	 EbyxS8QykT/6Bh6zWluIfbcw2db7JDZKcl8M30h+nrimHksrKNBryH4wbYhLCJm/cju5D
+	 P6TYUGIjg42L2ze8Cne2Er24j79hbM9M17gfAcjk7IWjJTr8BCWs8hymdsBYGTR72DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=k6o1SuuN;
-	arc=none smtp.remote-ip=203.205.221.209
-Received: from out203-205-221-209.mail.qq.com (out203-205-221-209.mail.qq.com [203.205.221.209])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aF/eYQr/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 872DD606A31A;
-	Wed, 23 Dec 2026 13:16:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 872DD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85FA8606A31A;
+	Wed, 23 Dec 2026 13:17:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=k6o1SuuN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1798031807;
-	bh=qOz+Fpj0APxawgS7xtgGW61ewvBVMtNszjcr2Ql6oPc=;
-	h=From:To:Cc:Subject:Date;
-	b=k6o1SuuNo7GrDvdapDXgXPmLVqLL7gP7KFFbUmO9Y7fov1wTViWiEuuj7sRDGo/j/
-	 kYRF0ym5/YguyaDn/3btEh3Q5Lg9E7eUDQsl/DOvmp3THxeqnCVTn6iGMbGnN1unUm
-	 FtIIjx7uW5nKBosZKIhijkb/lTtr0HA0srOyGBuo=
-Received: from lab420-MS-7D42 ([240e:604:761::646:697f])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id 42CA540B; Wed, 23 Dec 2026 21:16:44 +0800
-X-QQ-mid: xmsmtpt1798031804t4zqvhef7
-Message-ID: <tencent_B121139B701C70C59A9D1282D15EF51E6B06@qq.com>
-X-QQ-XMAILINFO: NMiAo2azIaDA9mGnAfYU/BwbYI0TWbnrZFN2ipclGfVDXWDKarpjLjyLasADYn
-	 Azp8EpRZPb2ER7vmWfl2RIEwJKE/2wcT3dAb8Y7AOWrOAgVxa7E1PwlFsOcp+jjOfekaMlBFPhXU
-	 di/dXBiuK+S8Jpgem+u0Ko2KMSoi1YMGKWvcOp00ZuyW2VlAsTGm3CboViODb4RJJSzfqCR2+VOi
-	 1DVs3gwvmlrHCNAi/bSL0EdamJ6L+KQPlSss6OBimsRzwFTFMxA9KBCZI1jYt+yvVPv1YtWlz+Tq
-	 sbhidv6nf9NDEHKxPecFJhH0ssBJQouV7/6YbnILpxl0Vri1RY3lOmSYnKrhHleWvCd00fvte+xd
-	 F3494uzsQ+RzrELZurHg3YOXnTYN4QFOalZ+zJisWwiM/gzaO+wARTGMNQYOmUmx6CaQ9MCJ1w15
-	 TS1b5m5ON9snxSX97BPckex2B4dw029BuCicUtYbqK5e5wFo4GNjOA6IGMhnblsNpX2iq8FrBfR1
-	 rVYWyQitsKxpjZ3TkvpMsdUvDW3SIQD7P/m4OPG++pvyrP4eZRGaBf9JI/60DX9sO1svWXbR9+uL
-	 NTL0lexoweAlpsgS3vfjQPo2PIU/fuEhDDykwlASTDrG4Ku6LgIpYe3PAs0GHPKV7zGdOFqrRfh5
-	 E6NtMuSkxPBSWnHj465tRsfpKgQELymffFedlGPeQU8Ek0gd9Wnp9zRM8OYaKlXlQNGuBeiG8Thy
-	 9phLwdEtTT0cDUG63tTs3HqVCx+xPoskc++7Yc+x3uiUaVcPlp9eu6A92OksIwi+cpN1UFI9Re71
-	 xk9iefH4K6OmNmZt+aXY51Dnhzc3puMT3/MCNLOjM2up81UHauktbVVMXWccQ+3/PcK63BRJPJLi
-	 0WJITG256AyqFsax0bmJ4PDtHLY41ZbRotkrrGWCMDXhFrAq4yRSfcDrvzae1sFak9LprOr/2bwg
-	 yutKrBRIjSbg8qK5qcbLkopzfJTXV0EiSKDwxsu4wdEo832buU3rTHoNv1SFXj/GzAqWDX8H8b0a
-	 jBNfo0SgFkx9SO6blsLqf9+X0Nyjjhn92cQfXg9uoRn/rss1Va1IiJb3ps+hGS3gHJR9uLR40OEJ
-	 00a3olAo8XhfVxYnsBIAzsDrTtI1b3vBvgSysax+HtzI+NDBjhTR77J05NbA==
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-From: Wencong Xu <xuwencong2003@foxmail.com>
-To: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Alan Stern <stern@rowland.harvard.edu>,
-	linux-sound@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: usb-audio: shut down chip on unbind of unused interface
-Date: Wed, 23 Dec 2026 21:16:39 +0800
-X-OQ-MSGID: <20261223131639.1755227-1-xuwencong2003@foxmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aF/eYQr/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19EF31F000D9;
+	Wed, 23 Dec 2026 13:17:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798031867;
+	bh=CMm5QrWUmpnIcOfAMF5+Je8NUW9G/qTWkBasf7IXBy0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=aF/eYQr/kw4T55tuezamUMGQ67fwt/ym7qs4XNodj9BaAwexMXarwAJEtahGaKAZ7
+	 4tNLmbUAtSfOkiAoR3nqZ24xFufDQHKA5mXAwuVKAn50bDCDTPPmn2rJVPvtur17Q0
+	 qwknYVYUs2zH1KgM/5nwRlloLs9DL79cp9Sl5f6KeOa4GuCw8Yq9X3GEZFhwXGizHZ
+	 8X8MQxXIGBZ2nLmOpH6fVG+z/8/0dTP35j1xiNyoSbX95lSjy5EHy7/djtJYN7dP9p
+	 u8OyMJ6Qqay7HCYvSgwei6QxqFHnlRsJfXy098qyrpS4J9Dtu7OgNTaDX2Cu5BkjL/
+	 Wbp6YRFPYuKOg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xgMDx-0000000EvUr-0qIS;
+	Wed, 23 Dec 2026 13:17:45 +0000
+Date: Wed, 23 Dec 2026 13:19:40 +0000
+Message-ID: <87v74km8wj.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Justin He <Justin.He@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	nd <nd@arm.com>,
+	Wei Lin Chang
+	<WeiLin.Chang@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly
+	<Joey.Gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki Poulose
+	<Suzuki.Poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas
+	<Catalin.Marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>,
+	"linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>,
+	"stable@vger.kernel.org"
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
+In-Reply-To: <AS2PR08MB9786D7A973D63EA42A800153F727A@AS2PR08MB9786.eurprd08.prod.outlook.com>
+References: <20261223102653.63935-1-justin.he@arm.com>
+	<861p7844le.wl-maz@kernel.org>
+	<AS2PR08MB9786D7A973D63EA42A800153F727A@AS2PR08MB9786.eurprd08.prod.outlook.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,118 +88,80 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: Justin.He@arm.com, oupton@kernel.org, nd@arm.com, WeiLin.Chang@arm.com, fuad.tabba@linux.dev, Joey.Gouly@arm.com, seiden@linux.ibm.com, Suzuki.Poulose@arm.com, yuzenghui@huawei.com, Catalin.Marinas@arm.com, will@kernel.org, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Secondary AudioStreaming and MIDI interfaces claimed via
-usb_driver_claim_interface() store USB_AUDIO_IFACE_UNUSED in their
-intfdata.
+On Wed, 23 Dec 2026 12:58:58 +0000,
+Justin He <Justin.He@arm.com> wrote:
+>=20
+> > > diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c
+> > b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+> > > index 82bfc4d4f122..2e1fdbbad83a 100644
+> > > --- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
+> > > +++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+> > > @@ -150,7 +150,7 @@ static void vgic_compute_mi_state(struct kvm_vcpu
+> > *vcpu, struct mi_state *mi_sta
+> > >
+> > >  		if (lr_triggers_eoi(lr))
+> > >  			eisr |=3D BIT(i);
+> > > -		if (!(lr & ICH_LR_STATE))
+> > > +		else if (!(lr & ICH_LR_STATE))
+> >=20
+> > This doesn't seem enough. IHI0069H.c 12.5.6 clearly says:
+> >=20
+> > <quote>
+> > 	For any List register <n>, the corresponding status bit is set
+> > 	to 1 if ICH_LR<n>_EL2.State is =E2=80=9800=E2=80=99 and either
+> > 	ICH_LR<n>_EL2.HW is 1 or ICH_LR<n>_EL2.EOI (bit [41]) is 0.
+> >=20
+> > 	Otherwise the status bit takes the value 0.
+> > </quote>
+> >=20
+> > Here, you'd flag as "empty" an LR that has both HW and EOI set to 0,
+> > which contradicts the spec. Yes, this is a bit odd, but that's what it
+> > says. Effectively, an invalid LR is not empty, but an empty LR has an
+> > invalid state.
+> >=20
+>=20
+> I think {State=3D00, HW=3D0, EOI=3D0} does satisfy "HW is 1 or EOI is 0",=
+ so
+> its ELRSR bit is 1. The only invalid case excluded from ELRSR is
+> {State=3D00, HW=3D0, EOI=3D1}, which is the EISR case. Am I understanding
+> well?
 
-Currently usb_audio_disconnect() returns immediately when the interface
-data is USB_AUDIO_IFACE_UNUSED, without setting chip->shutdown or waiting
-for in-flight snd_usb_lock_shutdown() users to finish.  If a claimed
-AudioStreaming interface is unbound via sysfs while an ALSA PCM substream
-is closing (SNDRV_PCM_IOCTL_HW_FREE), usb_unbind_interface() proceeds to
-usb_set_interface(udev, iface, 0) concurrently with
-snd_usb_endpoint_close() -> endpoint_set_interface() ->
-usb_set_interface(chip->dev, iface, 0) for the same interface, without
-holding any common lock.
+Here's the pseudocode:
 
-Both threads can then enter remove_intf_ep_devs() -> usb_remove_ep_devs()
-and invoke device_unregister(&ep_dev->dev) twice on the same ep_dev,
-triggering a KASAN null-ptr-deref in klist_del() or slab-use-after-free
-in sysfs_unmerge_group().
+<quote>
+	var rval : bits(32) =3D Zeros{32};
 
-Fix this by extracting usb_audio_shutdown_chip() and invoking it under
-register_mutex for the snd_usb_audio instance bound to the parent
-usb_device when usb_audio_disconnect() is called on a
-USB_AUDIO_IFACE_UNUSED interface.  This sets chip->shutdown, waits for
-in-flight users (chip->usage_count) to drain via snd_refcount_sync(),
-and disconnects the card components before usb_unbind_interface() calls
-usb_set_interface().  chip->num_interfaces is left unchanged so card
-release still happens when the primary probed interface(s) disconnect.
+	for i =3D 0 to NumListRegs() - 1 do
+	    if (ICH_LR_EL2(i).State =3D=3D IntState_Invalid &&
+		(ICH_LR_EL2(i).HW =3D=3D '1' || ICH_LR_EL2(i).EOI =3D=3D '0')) then
+		    rval[i] =3D '1';
+</quote>
 
-Tested with an equivalent backport on v6.18.68 (wait_event() on
-chip->usage_count, KASAN + LOCKDEP): the race reproduces within ~15
-attempts before the patch, and 90s of continuous race testing shows no
-crashes or lockdep warnings after it.
+So yes, I now think you are correct (I should have started with the
+pseudocode...). But please write it as such so that we don't have to
+worry about it anymore.
 
-Link: https://lore.kernel.org/all/tencent_751F019FAC9D28B51911574FB1D632210B0A@qq.com/
-Signed-off-by: Wencong Xu <xuwencong2003@foxmail.com>
----
-Note: based on torvalds/linux master (snd_refcount_sync()); the v6.18.68
-test used the equivalent wait_event() form.
+> > +static bool lr_is_empty(u64 lr)
+> > +{
+> > +	return !(lr & ICH_LR_STATE) && ((lr | ICH_LR_HW) || !(lr &
+> > ICH_LR_EOI));
+> > +}
+>=20
+> should `lr | ICH_LR_HW` be `lr & ICH_LR_HW`?
 
- sound/usb/card.c | 37 ++++++++++++++++++++++++++++++-------
- 1 file changed, 30 insertions(+), 7 deletions(-)
+Duh. Yes.
 
-diff --git a/sound/usb/card.c b/sound/usb/card.c
---- a/sound/usb/card.c
-+++ b/sound/usb/card.c
-@@ -1138,6 +1138,18 @@ static int usb_audio_probe(struct usb_in
-  * we need to take care of counter, since disconnection can be called also
-  * many times as well as usb_audio_probe().
-  */
-+static void usb_audio_shutdown_chip(struct snd_usb_audio *chip)
-+{
-+	if (atomic_inc_return(&chip->shutdown) == 1) {
-+		/* wait until all pending tasks done;
-+		 * they are protected by snd_usb_lock_shutdown()
-+		 */
-+		snd_refcount_sync(&chip->usage_count);
-+		snd_card_disconnect(chip->card);
-+		usb_audio_disconnect_components(chip);
-+	}
-+}
-+
- static bool __usb_audio_disconnect(struct usb_interface *intf,
- 				   struct snd_usb_audio *chip,
- 				   struct snd_card *card)
-@@ -1147,14 +1159,7 @@ static bool __usb_audio_disconnect(struc
- 	if (platform_ops && platform_ops->disconnect_cb)
- 		platform_ops->disconnect_cb(chip);
- 
--	if (atomic_inc_return(&chip->shutdown) == 1) {
--		/* wait until all pending tasks done;
--		 * they are protected by snd_usb_lock_shutdown()
--		 */
--		snd_refcount_sync(&chip->usage_count);
--		snd_card_disconnect(card);
--		usb_audio_disconnect_components(chip);
--	}
-+	usb_audio_shutdown_chip(chip);
- 
- 	if (chip->quirk_flags & QUIRK_FLAG_DISABLE_AUTOSUSPEND)
- 		usb_enable_autosuspend(interface_to_usbdev(intf));
-@@ -1167,13 +1172,29 @@ static bool __usb_audio_disconnect(struc
- 	return true;
- }
- 
-+static void usb_audio_disconnect_unused(struct usb_interface *intf)
-+{
-+	struct usb_device *dev = interface_to_usbdev(intf);
-+	int i;
-+
-+	guard(mutex)(&register_mutex);
-+	for (i = 0; i < SNDRV_CARDS; i++) {
-+		struct snd_usb_audio *chip = usb_chip[i];
-+
-+		if (chip && chip->dev == dev)
-+			usb_audio_shutdown_chip(chip);
-+	}
-+}
-+
- static void usb_audio_disconnect(struct usb_interface *intf)
- {
- 	struct snd_usb_audio *chip = usb_get_intfdata(intf);
- 	struct snd_card *card;
- 
--	if (chip == USB_AUDIO_IFACE_UNUSED)
-+	if (chip == USB_AUDIO_IFACE_UNUSED) {
-+		usb_audio_disconnect_unused(intf);
- 		return;
-+	}
- 
- 	card = chip->card;
- 	if (__usb_audio_disconnect(intf, chip, card))
+Thanks,
 
+	M.
+
+--=20
+Jazz isn't dead. It just smells funny.
