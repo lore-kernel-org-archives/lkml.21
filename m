@@ -1,114 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009441;
-	b=wA2y2aDXINApFEeEXbFWo07RRvXL8jYE4cQGv17k0+GyWtUx7nVnlHhwP4kHxcmY9JmM
-	 aVE1vzyuPMYh8CdLM7KX1pxwKROjH2STzoOIMJ0hNQQUS3bM8eshEwsDGMJRgA8aNvGPA
-	 3s3Kx9fYew/bW8RIN4gEQ9N0Zh8fZRbPoQIufqZeJbjUvto5/d1+/HqkTbsgbeVSGfWsP
-	 2eW0uqWlHt8LIAmolnNy1GnR7aoPBZduwRvkeKYI/v1epaVPElockLPV10y8vzfeDA0Ml
-	 CCASQYhdhlziDz4TYqOlKVifGb5HsHuppa6OzB8hDzCI5496zg/afPGNL6YQqPYMfAQ==
+	t=1798009444;
+	b=FdffpLPN3I8VyBtXx3SuLE97l52xXQ4ildjgo4W6S0LMslvvm2yTWHR+Ar9BG1z8gQv8
+	 A+ewKwJCNKeDajmzGVOyNPZitnTdp1BYhtYHsxbPJdb7IwokjWYAn4tBgyalIu1Gv2eOv
+	 99xYiu8EMHd/k6L9JO0PpuDVxR5W8HdEC6oRAv8STEaG6S+QXaRCTKhtZIqP9O+iBy9G6
+	 IsHPHWX9wGdk0Ny7FYGO6TMu/1hN6UbP9jfKr/l4ao0DAoFaOwJ8dqsXb+KoniW/CNaZH
+	 k3ba/c06jG8Z32K6V6VWGzza1f7Op+W4AOYBXQjM5ACDn/cGUFuyWmMw44UNm7RQoHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009441;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798009444;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=icIlQdfMbXgsAg67/2dTmp4aB559jHh7yDfj2T/+42Y=;
-	b=hzTZe0Ua7Yzi4NN2+oKbNuJ7BjwmXGQ8TiXL083sbNaH3+GQmgPiEYlCz0ONpk0X442l
-	 iFVfCC+Pjv7DChKu35Z53sjCaXBDjR4GH552P0pt4Zl0jSGnfiN5gNlUdJVuaaQWlJ7os
-	 eITHaBMy7B4hQNq0atVOk6R286WzMX7D/XLy7yJXv5sLWdIa9hlGIYqRmwKzzHg6+6Gx2
-	 5sjeGtFgwkB1tTs+JlNazDmI+jBUZEgGZfseQ14vQK/E38TLznnEnMRDo69DzdZIdDqjt
-	 +4pVv8W31peBbyA/p/imnqiys9IB0Rpp983XqTKOWXBUuiE96I7ICHkZgFdekJhSWAw==
+	bh=o50dK42G3wxwAsvA5ZeY5JkZbHMBallv1DlnX1kHY4A=;
+	b=Pkmc2Z+7kbtVZxM2UgXNARKDAKnbbZ3aMs2kNS+3SIiE+U7eYKZksdg6CfM2fBYRIK+F
+	 lxFq1JCZOnfOeSdXt8CHCCE5ckrB1/D8MNVyZkRgkAJkERbMMu/QQIJTLNaMKWb+nUTri
+	 Hqv0jgeLFfcOONGxsCzUAONa7ZtXrL5dD5brUh5/0U/KfZ6QF/uZTpCVT851ezYlEIldV
+	 IoXizrQulsvDZsX+TbONNxwF1ECqnVhjzwLAccfqcnhdP5cimMIKLaCKIpOYXjbLXs+VR
+	 QicY2CIPexmpM/G3BrCWmwcAVMP/qzd1VxVJg2AJfRZagfuvG0rRc+cHBfekuRHDM8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lL33XfkG;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="i0X/KnVW";
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hkyQC2cP;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DEDacyu6;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA305606A333
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:04:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA305606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3342460A2603
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:03:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3342460A2603
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lL33XfkG;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=i0X/KnVW
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN41n6X1116820
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:03:59 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hkyQC2cP;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DEDacyu6
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN41LvF355444
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:03:57 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=icIlQdfMbXg
-	sAg67/2dTmp4aB559jHh7yDfj2T/+42Y=; b=lL33XfkGQr08JJ1vDaUQ2Q+P5cb
-	hPHhNYbe/lXcZE4+Tl65mthY0kgy1olC8sSU/LDR6cAGLR0u49rTTHrQYRORjr7Q
-	L+wpY4/ApfR15H8J1iAK7QQugIXw+9J4ExEUyebmqnDrFrXIZxaD5QN7XVu+0OdS
-	hlkmmJrB7zES5fQULwa68mZfDEyrVgUqKKt2uObMmjPbuOBeKHYYBPpXulH+XgwC
-	10erB4TZKVx3YNV+6SrCFH0culNIZ4MFmWFS94yW3vRAwYKflK3+YAb+0RoFVyFm
-	9y6jYFPHnJWCjuhEzzEPV19F1ZIpUBU5FGFhTa43xh1Z1ACKjdIOlZ5HH2g==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqujb2xyy-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=o50dK42G3wx
+	wAsvA5ZeY5JkZbHMBallv1DlnX1kHY4A=; b=hkyQC2cPIPb1SEKD6phD1BMDyqB
+	mXzco1DLJPL3gU/msN2DKoaqVkzKaLpIDYmhWOhfabCCSr8BFEScZtKUBzpEyljq
+	+VuEMkQAIG0hg7m1ZCPiwMHw33l/2U9eIghf8++4zi14wUPGdyScdj/1PGecKv57
+	6BVbGc/K0aE5UV3Uug1FWQr1jnT4K1r8eKOytLXIhopAGjqRKf0KXz6CiDiqqwcI
+	nEB98WFcpuNZ0mwCXQhkU5SFAeH1rWQbTNoPdLjTenDGmbOhSCQcAGO6K4YZaThJ
+	tWaM/bbdb6qha+gXsOn6Ni7INLwzdh2wCJNxlfUlPNkErCECHgIv4nk6/CA==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqujj30vs-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:03:59 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f7720c6979so21159245ad.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 23:03:59 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:03:57 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cc4ac5feaa4so1094023a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 23:03:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798009438; x=1798614238; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798009436; x=1798614236; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=icIlQdfMbXgsAg67/2dTmp4aB559jHh7yDfj2T/+42Y=;
-        b=i0X/KnVW5lKAKP6NGMduw2337L58I4oJYw//g4dFnwcMegpeMsa+4cdvn95lXDHFtb
-         Z8KZCqFoak04mRcqXfbCerqp/LJl+3CWIMmxfw8CU1n7yPW4QZYPTwCP6knU6x5cqi5G
-         CUT2lI26mq/KP4WgyRyLGBRj/+w8vu/U1W7fytpjRM+DSl0wyQ8YrZjpJAEIDGA86d/U
-         E3Pbfi1kp/hxD+rWzwPZokqd3H31rRd/ooffsZyzeWzJByxm47W/QyUSo0m4vXxbEOIR
-         uPS6KLDPoeqpjOIsqmrZzYGE1NheFSn9CVDZ93ujh+RMbV7aCQsz91u/BIQY53usSWpq
-         bABg==
+        bh=o50dK42G3wxwAsvA5ZeY5JkZbHMBallv1DlnX1kHY4A=;
+        b=DEDacyu6b+NlpUoHJSSotPks/fqEFAR5WihEtfj5tBo2a5lbLaeldw8p7jwqid2i2r
+         vRL9arQ6Fk5cH5XdORLgpP23l72t3fSYk7529e068Ve6DOa6KKR9rSO0F/dpBGgN2HR4
+         o0dXgf5/QvAhn4oJ6mqaSH3zBHcGAozkc4p57IBY/PTCA+LEGujKcAMZNShwn/TY4wEi
+         wFhD7duNYJNjzQyeMCYCplGpHC1zzpzNNuosNI1JcK7WXwiN7sWgvSWZbQDDn7n2p7dm
+         6KehuWK8MAA6HsOGDNpolHzQZU11QYlbO79kf13yHqmtKoKsepRKmKUdgPycrluYr7LU
+         AflQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798009438; x=1798614238;
+        d=1e100.net; s=20260707; t=1798009436; x=1798614236;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=icIlQdfMbXgsAg67/2dTmp4aB559jHh7yDfj2T/+42Y=;
-        b=FIQ4YQmEV4YUpoRyMAnMVLzYwms3uWYZjZA5ELOOySq6Ab3Rsq0UueGq70E/uKS6RG
-         Ee4xej/E72pAT0+jcQ+VaZqTFjkL3x6rmYrZDKykaCqrAV2s2TntXaNfP+j9UoRE34Kp
-         D+hBlj1LgVq3YgiNmFQ6JAqPeskosn3iusad/muS3VeYCvVGE5kDaIyKvjJz++DSgS9t
-         7H35CwEop8QGswq+Aw6KnWgMfi2RUuvlwoyz8kURliL1403WwqAuO4sOL5AgQGgWfh+K
-         NacGok2tLs7zGPoKmSPWJVPAh7theszFDFbjfqtPP2iLnMLb88twFsTIw5j+HZX/spn/
-         mJQA==
-X-Forwarded-Encrypted: i=1; AL+hErG17QjmnRzwGGAs/M1YPZaI2BSj+NJISc+4z5JAYNP3gYbH3S1kpfhGiA4dKmizDPuuA/l0cqAa3PwxiC8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXiNX/OCFrf3G/gZyUxfRRoYKMY2KR8Fo7E52RoYk/Tq3RviIw
-	21LvsizSug7lGvcYYxaxxl4Zrzv09jOcOpR7PfddSaHIaZVI9PJ6i69QGfO8W+fgjk2l7rjGnM7
-	pdKeaLyMK5VLEW/XfDX8kDp6di/xLOWQL16Pn9dV8mk46b9JUre1sanh5z/zXe0/grg3G8w+Up5
-	Y=
-X-Gm-Gg: AZFdTZcn9LlspU+DfvyR0CW9aqk5NOAU2GxUu/n+8iTs3uv/quFT1BwciyKIEE6rsLm
-	+NOSBwkFo0n/66TuGeWvC68rpQGWmiU4xYs2AXiXquAXKUPty3RQQZIvElUuFpklCoKtzSHuPh3
-	oFUe9BorwG3jY2UZDY0bfpSEaRN2qPdAKfOQWZmmvK2Ac3rTG/6a+WWgBv1KnHKWJHMTrC/pVny
-	LPAd/2OIs8fT4SNuVr5HWEFetxb8oFozUa5+Rie7QjKKq4Zu0E/+9pAOxLAw74f/BE01ZdoQeqo
-	d3mAG+1q4YjUqu44ArXQHbJ8+s703ZMcB/jtzKrKbG0cR1IDWu64aeuKTT0UAqy+PUE+NgREWgG
-	QyJQF2q7CMHd67TrViTDOx+uo2FnB1fcAA4c1xdxwvK4NxwoQFysXDGgYpp9L0bQW8hLQLsSwhY
-	bLxSg2qQTkIKGQJFU3vebLfN1jzz5V7srxTtM8veB7MRnrbHE=
-X-Received: by 2002:a17:903:94b:b0:2f5:8b50:f9a with SMTP id d9443c01a7336-2f77210e267mr42066665ad.19.1798009438095;
-        Tue, 22 Dec 2026 23:03:58 -0800 (PST)
-X-Received: by 2002:a17:903:94b:b0:2f5:8b50:f9a with SMTP id d9443c01a7336-2f77210e267mr42066335ad.19.1798009437469;
-        Tue, 22 Dec 2026 23:03:57 -0800 (PST)
+        bh=o50dK42G3wxwAsvA5ZeY5JkZbHMBallv1DlnX1kHY4A=;
+        b=0e6djwnX0XUD9RsVaS2Jeks1TxCXbKxwraGSP+ppW2YUItUdwOE4geNt3+66RYy8jn
+         s71bt/Byb+HSRnLNw3Mc2PSa8lRKyEGp2F/AWCrgBH33iXzZXvew6RIRCPxregg/Nhlm
+         3MP4Z7kVyozGQdq7BFvTPogDd2ZrLAs305Gerwh9kNPIMQi5vuwVYGipS7XRCE7u/7rs
+         rWjW+lvrwWqNFGrjKiN8znIn2RCDcSFPYzEnFID4caufFqI2V9nqmg3H77HaWmUX3m/Z
+         FFGojll2UdkUlYArE8AGt178avD3xQj43d6+MBb8hQ1hw0LaPm7mMZyjQG11RxnImZUd
+         xkUQ==
+X-Forwarded-Encrypted: i=1; AL+hErEHX83ngDlFC2V6BWd5VKFPCu9djqXwjySzhC1qoTGZ0elgZeq8QJsAxZm5Yl9bmQMnSQy3ZmG1TMAA9po=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrMlF65VjQ0hkwmqKWtUgMXi+yJw4uRVdms7xIImbN91LpHJjZ
+	evARBGFQlKh38PTjrtaHUucg7+2v0yQ4cwJIjvEpap3hjrsgsGg0v09LvaFZzWkfOC3uKfWrgrr
+	8npZs7J2wxSqx7hUZePp7eRrJJuezy+EwzeN3DYpQQYWhooq2XeV5kzB0qXuc6nLUZpc=
+X-Gm-Gg: AZFdTZcVBfDIB5rtMl8kCAUmt8dz0auHWA1mtPJpL4mggXvPkuxJ/Q8IEQ0dGSG/X0Y
+	dCdJHQPXgjeobakmPFSkpOGh2lhD3JqhV4g1DsNcKAbeVcCFlGvgeqV2MB8bgQtxMPhlXHUkgf3
+	1lirbQHBOgU91GHte9Az0Ss6dTNGiWlDzn6h1r+2X1lFMw2Q2omWREcr+Hiyx1nSQAJt4DK6UXQ
+	I7kd8RBo5Edg7JjPqDOMOQ979FRPhNb14yNzQtbosTcG+BEpD4XYryiodskqd4FMsWGSKOzOdxy
+	wDphnv1lLCu7GwDo148aUPu6+JovUtjgtNxcAi9tviGrrVC8dFTGuXCIhNuUtgTl8KR3bqMSpsF
+	f4BlZ+RkGA5qIifomRbBw7OTIvfJbOYCTPADzTzwLANl1GipNOMJYmuGyJqZKeQuXb6DaeKSswB
+	yrONwIZDkfj8+9MjEAzjAMSb/mhTnOMXfSbAQyd1dqAXU5LoI=
+X-Received: by 2002:a17:902:ef4e:b0:2f7:4025:d0e with SMTP id d9443c01a7336-2f772395ccdmr36157545ad.32.1798009435774;
+        Tue, 22 Dec 2026 23:03:55 -0800 (PST)
+X-Received: by 2002:a17:902:ef4e:b0:2f7:4025:d0e with SMTP id d9443c01a7336-2f772395ccdmr36157245ad.32.1798009435147;
+        Tue, 22 Dec 2026 23:03:55 -0800 (PST)
 Received: from hangtian-z2-2004.ap.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a1a0120sm85815605ad.2.2026.12.22.23.03.55
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a1a0120sm85815605ad.2.2026.12.22.23.03.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 23:03:57 -0800 (PST)
+        Tue, 22 Dec 2026 23:03:54 -0800 (PST)
 From: Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>
 To: johannes@sipsolutions.net, jjohnson@kernel.org
 Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
         linux-kernel@vger.kernel.org
-Subject: [PATCH v2 6/7] wifi: ath11k: reject a second DFS AP on a different chandef
-Date: Wed, 23 Dec 2026 15:03:38 +0800
-Message-Id: <20261223070339.2177493-7-hangtian.zhu@oss.qualcomm.com>
+Subject: [PATCH v2 5/7] wifi: ath11k: drop CAC RX traffic only on the CAC channel
+Date: Wed, 23 Dec 2026 15:03:37 +0800
+Message-Id: <20261223070339.2177493-6-hangtian.zhu@oss.qualcomm.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261223070339.2177493-1-hangtian.zhu@oss.qualcomm.com>
 References: <20261223070339.2177493-1-hangtian.zhu@oss.qualcomm.com>
@@ -122,368 +121,393 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: gUuABa5DXKH9Vc75Tejz17xpDrJvSGXM
-X-Proofpoint-ORIG-GUID: gUuABa5DXKH9Vc75Tejz17xpDrJvSGXM
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAyNSBTYWx0ZWRfXw3DtkzjzGkTn
- 8NN2fNbm9z3RWHo9/YEyTfd2vkw2hbPiPjOws032yLdJug0F+qe01KYqFhkCCBV5j9mbTBIVEsB
- s4r/aOWH1DFbr6+wKoYEsd6GrLg6iuM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAyNSBTYWx0ZWRfX1VrYqrYNfVSR
- RFmVC2Z1ZIbyC8Ezp81qLJJ+FVKNoe8eJUQGUmSPf8sqnG46h11CSvfemGx6jlq/wgPO9X5U9qH
- v5ZZ7etQWUygizXzQqU+MocNrH1EIdufyJN3+qYV3VIkswod0Lol1lu7edE6jc7Asy6Gc44W3BI
- ctckXKvx9ayiLyJ4jaeISy1/LYKueFvDZ0Vmg9w26hyAg9ByfdZfzC0/swBdPwPFIHLpJ1UX7hk
- zwCETXAwG/Bpj4fN7dHQg2UPMrx5xH8p5EztnNCUueIw46/p1H+23UoUjxlOLFmh2fQ8f39K+Pt
- 4ABa7lTgG0pOHypUU7enzG+6wH/sbF7c7W/wiMaYld1eTQC1itgi9mRGck7+8NGpJuSHuHJXleJ
- DOQR7oCskq3fcBno0oB/9AJS6nQkSK5vZ0lMB/MvPmNQv4vAzPg00xIX6n+EsMnn5qr8Yqrv0Gf
- c+oNq2aCUhxME2WCeLg==
-X-Authority-Analysis: v=2.4 cv=KKrPn1Fo c=1 sm=1 tr=0 ts=6b2b725f cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+X-Authority-Analysis: v=2.4 cv=O5OsLx9W c=1 sm=1 tr=0 ts=6b2b725d cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
- a=Ex0ZyWzSmbX-Rv-65fUA:9 a=GvdueXVYPmCkWapjIL-Q:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
+ a=Ex_f67EiARgg8PTyjsUA:9 a=bFCP_H2QrGi7Okbo017w:22
+X-Proofpoint-GUID: -K1MFr89LO-RaDFr8_NJILEgDl0Qbh_O
+X-Proofpoint-ORIG-GUID: -K1MFr89LO-RaDFr8_NJILEgDl0Qbh_O
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAyNSBTYWx0ZWRfX3DBfRTSe5QVs
+ 01A9p3Hk0uBmKagFHkAqJKKPg7RtRZkLkMq9ZJ/DHpxxEWXnweimyA1OD31fzjD/PRh2pP0/ryN
+ 32Svwx6LHNsXZhqp/BGuX7jtGCxgarY=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAyNSBTYWx0ZWRfX/KryWmSdn0Hd
+ V/ED6xLaGgRB+LdShtQjd9XTc4Cg3M5WHbB4X4MxA1LdZe5U6T3uXy3Lk3yt06sO/l5V/CYX0Tz
+ kOlXMwGc2YNIQQtaj+SRFSgl8kxIZ0vxlsmJvBF9F+D09bM+AN2mxeaCyUoeIQLNWntMxo/WAhj
+ qX3kusYWaTzfjgtyXNJoX7feDkx5V+Fdfs8UiExrzYs/kimYy697KmCO1U61ZIkt8CdwYnsnaZC
+ tRUbInK/YVgx3tWED8e1s7bdMlIlQupZhW/2B4p1vxAyATEjBGPhlopR0jKRcoY0fEZpTNTs6o7
+ ThB5oj1PsSsFFfL1LqW6ChWRB3HTXgDsbhauf0o7EmhYTksBWitIpxHZsEmcNKNwNg95qbBIvde
+ I5CSrGvbCRDw9+fdATdvoRB7rReGnCCSgvFAOwcY4s54ac7hrA+umEKW9Eicv++OJQJF/C6kyqO
+ MMLRNT/WsoASA+ffzIA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-23_02,2026-12-22_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 clxscore=1015 malwarescore=0 suspectscore=0
- impostorscore=0 adultscore=0 spamscore=0 lowpriorityscore=0 phishscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612230025
+ clxscore=1015 adultscore=0 phishscore=0 lowpriorityscore=0 bulkscore=0
+ suspectscore=0 spamscore=0 malwarescore=0 priorityscore=1501 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230025
 
-Allowing APs on different channels also makes it possible to request two
-different DFS channels on one radio. The hardware has a single radar
-detector, so it cannot monitor both DFS channels concurrently.
-Channel switches can create the same conflict, either in the requested
-configuration or temporarily while the APs move to their new channels.
+ath11k currently drops all RX traffic while CAC is running, blocking
+the concurrent non-DFS AP.
 
-Allow DFS APs to share an operating channel context, but reject requests
-that need radar detection on distinct DFS chandefs. Check the complete
-proposed configuration, including APs that are not changing channels,
-before disrupting running interfaces.
+For devices with support_dual_stations enabled, restrict suppression
+to the active CAC frequency. Preserve conservative drops when frequency
+cannot be resolved and retain the existing all-RX CAC drop on devices
+without this capability.
 
-When changing DFS channels or bandwidth, release any conflicting old
-DFS operating channel before enabling the new one. Keep ordinary
-single-DFS-AP and AP+STA updates on their normal restart path.
+Use a common descriptor-frequency decision for the normal REO, RX-error
+and WBM paths. Drop unknown-frequency frames before RX processing rather
+than using the radio-wide fallback channel to identify concurrent traffic.
 
-If an update cannot be completed, report the failure rather than a
-successful channel switch. Keep the driver's view of active interfaces
-consistent with the firmware operations that actually succeeded.
+Filter management frames using the final RX status frequency after band
+resolution. For 2.4 GHz and 5 GHz this is derived from the channel
+number, so filtering does not require firmware to populate chan_freq
+outside the 6 GHz band.
+
+Allow TX-power queries for non-CAC vifs on devices with
+support_dual_stations enabled, while blocking queries for the vif
+performing CAC. Preserve the radio-wide guard on devices without this
+capability. The firmware power measurement remains pdev-wide.
+
+Discard remaining buffers when dropping a multi-buffer MSDU. Share the
+normal REO continuation-chain cleanup with coalescing allocation failures,
+where the caller retains ownership of the first buffer. In the
+WBM NULL-queue error path, reuse the scatter cleanup based on MSDU length
+and error source/code rather than the continuation flags available in
+the normal REO path. Keep fragment and single-buffer handling unchanged.
 
 Tested-on: WCN6855 hw2.1 PCI WLAN.HSP.1.1-04866.5-QCAHSPSWPL_V1_V2_SILICONZ_IOE-1
 
 Signed-off-by: Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>
 ---
- drivers/net/wireless/ath/ath11k/mac.c | 205 ++++++++++++++++++++++++--
- 1 file changed, 189 insertions(+), 16 deletions(-)
+ drivers/net/wireless/ath/ath11k/core.c  |  17 +++
+ drivers/net/wireless/ath/ath11k/core.h  |   1 +
+ drivers/net/wireless/ath/ath11k/dp_rx.c | 134 ++++++++++++++++++------
+ drivers/net/wireless/ath/ath11k/mac.c   |   9 +-
+ drivers/net/wireless/ath/ath11k/wmi.c   |  12 ++-
+ 5 files changed, 136 insertions(+), 37 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 2546112c7961..293f89e48e2a 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -6761,6 +6761,92 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
- 	return ret;
- }
+diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
+index 766ae27306f4..4400a429015f 100644
+--- a/drivers/net/wireless/ath/ath11k/core.c
++++ b/drivers/net/wireless/ath/ath11k/core.c
+@@ -24,6 +24,23 @@ EXPORT_SYMBOL(ath11k_debug_mask);
+ module_param_named(debug_mask, ath11k_debug_mask, uint, 0644);
+ MODULE_PARM_DESC(debug_mask, "Debugging mask");
  
-+static bool ath11k_mac_is_dfs_chandef(struct ath11k *ar,
-+				      const struct cfg80211_chan_def *chandef)
++bool ath11k_core_is_cac_freq(struct ath11k *ar, u32 freq)
 +{
-+	if (!chandef || !chandef->chan || !cfg80211_chandef_valid(chandef))
++	u32 cac_center_freq1;
++	u32 cac_freq;
++
++	if (!freq || !test_bit(ATH11K_CAC_RUNNING, &ar->dev_flags))
 +		return false;
 +
-+	return cfg80211_chandef_dfs_required(ar->hw->wiphy, chandef,
-+					     NL80211_IFTYPE_AP) > 0;
++	cac_freq = READ_ONCE(ar->cac_freq);
++	cac_center_freq1 = READ_ONCE(ar->cac_center_freq1);
++
++	if (freq == cac_freq)
++		return true;
++
++	return cac_center_freq1 && freq == cac_center_freq1;
 +}
 +
-+static int ath11k_mac_validate_dfs_ap_concurrency(struct ath11k_vif *new_arvif,
-+						  struct ieee80211_chanctx_conf *ctx)
-+{
-+	struct ath11k *ar = new_arvif->ar;
-+	struct ath11k_vif *arvif;
-+
-+	lockdep_assert_held(&ar->conf_mutex);
-+
-+	if (new_arvif->vdev_type != WMI_VDEV_TYPE_AP ||
-+	    !ath11k_mac_is_dfs_chandef(ar, &ctx->def))
-+		return 0;
-+
-+	list_for_each_entry(arvif, &ar->arvifs, list) {
-+		const struct cfg80211_chan_def *running_chandef;
-+
-+		if (arvif == new_arvif || !arvif->is_started ||
-+		    arvif->vdev_type != WMI_VDEV_TYPE_AP)
-+			continue;
-+
-+		running_chandef = &arvif->ap_chandef;
-+
-+		if (!ath11k_mac_is_dfs_chandef(ar, running_chandef))
-+			continue;
-+
-+		if (cfg80211_chandef_identical(running_chandef, &ctx->def))
-+			continue;
-+
-+		ath11k_dbg(ar->ab, ATH11K_DBG_MAC,
-+			   "rejecting DFS AP vdev %d on a different chandef from vdev %d\n",
-+			   new_arvif->vdev_id, arvif->vdev_id);
-+		return -EOPNOTSUPP;
-+	}
-+
-+	return 0;
-+}
-+
-+static int
-+ath11k_mac_validate_dfs_ap_batch(struct ath11k *ar,
-+				 struct ieee80211_vif_chanctx_switch *vifs,
-+				 int n_vifs)
-+{
-+	const struct cfg80211_chan_def *dfs_chandef = NULL;
-+	const struct cfg80211_chan_def *chandef;
-+	struct ath11k_vif *arvif;
-+	int index;
-+
-+	lockdep_assert_held(&ar->conf_mutex);
-+
-+	list_for_each_entry(arvif, &ar->arvifs, list) {
-+		if (!arvif->is_started || arvif->vdev_type != WMI_VDEV_TYPE_AP)
-+			continue;
-+
-+		chandef = &arvif->ap_chandef;
-+		for (index = 0; index < n_vifs; index++) {
-+			if (vifs[index].vif == arvif->vif) {
-+				chandef = &vifs[index].new_ctx->def;
-+				break;
-+			}
-+		}
-+
-+		if (!ath11k_mac_is_dfs_chandef(ar, chandef))
-+			continue;
-+
-+		if (dfs_chandef &&
-+		    !cfg80211_chandef_identical(dfs_chandef, chandef)) {
-+			ath11k_dbg(ar->ab, ATH11K_DBG_MAC,
-+				   "rejecting channel update with different DFS chandefs\n");
-+			return -EOPNOTSUPP;
-+		}
-+
-+		dfs_chandef = chandef;
-+	}
-+
-+	return 0;
-+}
-+
- static void ath11k_mac_recalc_cac_state(struct ath11k *ar)
- {
- 	const struct cfg80211_chan_def *cac_chandef;
-@@ -7611,6 +7697,10 @@ ath11k_mac_vdev_start_restart(struct ath11k_vif *arvif,
+ static unsigned int ath11k_crypto_mode;
+ module_param_named(crypto_mode, ath11k_crypto_mode, uint, 0644);
+ MODULE_PARM_DESC(crypto_mode, "crypto mode: 0-hardware, 1-software");
+diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
+index 1c394de8b365..770064dae718 100644
+--- a/drivers/net/wireless/ath/ath11k/core.h
++++ b/drivers/net/wireless/ath/ath11k/core.h
+@@ -1296,6 +1296,7 @@ int ath11k_core_suspend(struct ath11k_base *ab);
+ int ath11k_core_suspend_late(struct ath11k_base *ab);
+ void ath11k_core_pre_reconfigure_recovery(struct ath11k_base *ab);
+ bool ath11k_core_coldboot_cal_support(struct ath11k_base *ab);
++bool ath11k_core_is_cac_freq(struct ath11k *ar, u32 freq);
  
- 	lockdep_assert_held(&ar->conf_mutex);
- 
-+	ret = ath11k_mac_validate_dfs_ap_concurrency(arvif, ctx);
-+	if (ret)
-+		return ret;
-+
- 	reinit_completion(&ar->vdev_setup_done);
- 
- 	arg.vdev_id = arvif->vdev_id;
-@@ -7820,19 +7910,88 @@ ath11k_mac_change_chanctx_fill_iter(void *data, u8 *mac,
- 	arg->next_vif++;
+ const struct firmware *ath11k_core_firmware_request(struct ath11k_base *ab,
+ 						    const char *filename);
+diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
+index 707db7c73be2..85fcd1fb7724 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_rx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
+@@ -1553,6 +1553,41 @@ static bool ath11k_dp_rx_parse_pkt_freq(u32 rx_metadata,
+ 	return false;
  }
  
--static void
-+static int
-+ath11k_mac_prepare_dfs_chan_switch(struct ath11k *ar,
-+				   struct ieee80211_vif_chanctx_switch *vifs,
-+				   int n_vifs, u64 *stopped_vdevs, u64 *up_vdevs)
++static u32 ath11k_dp_rx_get_pkt_freq(u32 rx_metadata)
 +{
-+	const struct cfg80211_chan_def *dfs_chandef = NULL;
-+	struct ath11k_vif *dfs_arvif = NULL;
-+	struct ath11k_vif *arvif;
-+	bool shared_dfs = false;
-+	int ret;
-+	int i;
++	enum nl80211_band band;
++	u32 freq;
 +
-+	lockdep_assert_held(&ar->conf_mutex);
-+
-+	for (i = 0; i < n_vifs; i++) {
-+		arvif = ath11k_vif_to_arvif(vifs[i].vif);
-+		if (!arvif->is_started ||
-+		    arvif->vdev_type != WMI_VDEV_TYPE_AP ||
-+		    !ath11k_mac_is_dfs_chandef(ar, &vifs[i].new_ctx->def))
-+			continue;
-+
-+		if (dfs_arvif)
-+			shared_dfs = true;
-+		else
-+			dfs_arvif = arvif;
-+		dfs_chandef = &vifs[i].new_ctx->def;
-+	}
-+
-+	if (!dfs_chandef)
++	if (!ath11k_dp_rx_parse_pkt_freq(rx_metadata, &band, &freq))
 +		return 0;
 +
-+	for (i = 0; i < n_vifs; i++) {
-+		arvif = ath11k_vif_to_arvif(vifs[i].vif);
-+		if (!arvif->is_started ||
-+		    arvif->vdev_type != WMI_VDEV_TYPE_AP ||
-+		    !ath11k_mac_is_dfs_chandef(ar, &arvif->ap_chandef) ||
-+		    cfg80211_chandef_identical(&arvif->ap_chandef,
-+					       dfs_chandef) ||
-+		    (arvif == dfs_arvif && !shared_dfs))
-+			continue;
-+
-+		ret = ath11k_mac_vdev_stop(arvif);
-+		if (ret) {
-+			ath11k_warn(ar->ab, "failed to stop DFS vdev %d: %d\n",
-+				    arvif->vdev_id, ret);
-+			return ret;
-+		}
-+
-+		*stopped_vdevs |= BIT_ULL(arvif->vdev_id);
-+		if (arvif->is_up)
-+			*up_vdevs |= BIT_ULL(arvif->vdev_id);
-+		arvif->is_started = false;
-+		arvif->is_up = false;
-+	}
-+
-+	return 0;
++	return freq;
 +}
 +
-+static int
- ath11k_mac_update_vif_chan(struct ath11k *ar,
- 			   struct ieee80211_vif_chanctx_switch *vifs,
- 			   int n_vifs)
++static u32 ath11k_dp_rx_h_pkt_freq(struct ath11k_base *ab,
++				   struct hal_rx_desc *desc)
++{
++	u32 rx_metadata;
++
++	rx_metadata = ath11k_dp_rx_h_msdu_start_freq(ab, desc);
++	return ath11k_dp_rx_get_pkt_freq(rx_metadata);
++}
++
++static bool ath11k_dp_rx_cac_drop(struct ath11k *ar,
++				  struct hal_rx_desc *desc)
++{
++	u32 freq;
++
++	if (likely(!test_bit(ATH11K_CAC_RUNNING, &ar->dev_flags)))
++		return false;
++
++	if (!ar->ab->hw_params.support_dual_stations)
++		return true;
++
++	freq = ath11k_dp_rx_h_pkt_freq(ar->ab, desc);
++	return !freq || ath11k_core_is_cac_freq(ar, freq);
++}
++
+ static
+ struct htt_ppdu_stats_info *ath11k_dp_htt_get_ppdu_desc(struct ath11k *ar,
+ 							u32 ppdu_id)
+@@ -1786,6 +1821,24 @@ void ath11k_dp_htt_htc_t2h_msg_handler(struct ath11k_base *ab,
+ 	dev_kfree_skb_any(skb);
+ }
+ 
++static void ath11k_dp_rx_drop_msdu_chain(struct sk_buff_head *msdu_list,
++					 struct sk_buff *msdu)
++{
++	struct ath11k_skb_rxcb *rxcb;
++	bool is_continuation;
++
++	while (msdu) {
++		rxcb = ATH11K_SKB_RXCB(msdu);
++		is_continuation = rxcb->is_continuation;
++
++		dev_kfree_skb_any(msdu);
++		if (!is_continuation)
++			return;
++
++		msdu = __skb_dequeue(msdu_list);
++	}
++}
++
+ static int ath11k_dp_rx_msdu_coalesce(struct ath11k *ar,
+ 				      struct sk_buff_head *msdu_list,
+ 				      struct sk_buff *first, struct sk_buff *last,
+@@ -1832,15 +1885,7 @@ static int ath11k_dp_rx_msdu_coalesce(struct ath11k *ar,
+ 	space_extra = msdu_len - (buf_first_len + skb_tailroom(first));
+ 	if (space_extra > 0 &&
+ 	    (pskb_expand_head(first, 0, space_extra, GFP_ATOMIC) < 0)) {
+-		/* Free up all buffers of the MSDU */
+-		while ((skb = __skb_dequeue(msdu_list)) != NULL) {
+-			rxcb = ATH11K_SKB_RXCB(skb);
+-			if (!rxcb->is_continuation) {
+-				dev_kfree_skb_any(skb);
+-				break;
+-			}
+-			dev_kfree_skb_any(skb);
+-		}
++		ath11k_dp_rx_drop_msdu_chain(msdu_list, __skb_dequeue(msdu_list));
+ 		return -ENOMEM;
+ 	}
+ 
+@@ -2656,12 +2701,13 @@ static void ath11k_dp_rx_process_received_packets(struct ath11k_base *ab,
+ 	}
+ 
+ 	ar = ab->pdevs[mac_id].ar;
+-	if (unlikely(test_bit(ATH11K_CAC_RUNNING, &ar->dev_flags))) {
+-		__skb_queue_purge(msdu_list);
+-		return;
+-	}
+ 
+ 	while ((msdu = __skb_dequeue(msdu_list))) {
++		if (unlikely(ath11k_dp_rx_cac_drop(ar, (void *)msdu->data))) {
++			ath11k_dp_rx_drop_msdu_chain(msdu_list, msdu);
++			continue;
++		}
++
+ 		ret = ath11k_dp_rx_process_msdu(ar, msdu, msdu_list, &rx_status);
+ 		if (unlikely(ret)) {
+ 			ath11k_dbg(ab, ATH11K_DBG_DATA,
+@@ -3794,12 +3840,12 @@ ath11k_dp_process_rx_err_buf(struct ath11k *ar, u32 *ring_desc, int buf_id, bool
+ 		goto exit;
+ 	}
+ 
+-	if (test_bit(ATH11K_CAC_RUNNING, &ar->dev_flags)) {
++	rx_desc = (struct hal_rx_desc *)msdu->data;
++	if (unlikely(ath11k_dp_rx_cac_drop(ar, rx_desc))) {
+ 		dev_kfree_skb_any(msdu);
+ 		goto exit;
+ 	}
+ 
+-	rx_desc = (struct hal_rx_desc *)msdu->data;
+ 	msdu_len = ath11k_dp_rx_h_msdu_start_msdu_len(ar->ab, rx_desc);
+ 	if ((msdu_len + hal_rx_desc_sz) > DP_RX_BUFFER_SIZE) {
+ 		hdr_status = ath11k_dp_rx_h_80211_hdr(ar->ab, rx_desc);
+@@ -3938,16 +3984,26 @@ int ath11k_dp_process_rx_err(struct ath11k_base *ab, struct napi_struct *napi,
+ 	return tot_n_bufs_reaped;
+ }
+ 
+-static void ath11k_dp_rx_null_q_desc_sg_drop(struct ath11k *ar,
+-					     int msdu_len,
++static bool ath11k_dp_rx_null_q_desc_sg_drop(struct ath11k *ar,
++					     struct sk_buff *msdu,
+ 					     struct sk_buff_head *msdu_list)
  {
- 	struct ath11k_base *ab = ar->ab;
- 	struct ath11k_vif *arvif, *tx_arvif;
-+	u64 stopped_vdevs = 0;
-+	u64 up_vdevs = 0;
- 	int ret;
- 	int i;
- 	bool monitor_vif = false;
++	struct hal_rx_desc *desc = (struct hal_rx_desc *)msdu->data;
++	struct ath11k_skb_rxcb *rxcb = ATH11K_SKB_RXCB(msdu);
++	u32 hal_rx_desc_sz = ar->ab->hw_params.hal_desc_sz;
+ 	struct sk_buff *skb, *tmp;
+-	struct ath11k_skb_rxcb *rxcb;
++	u16 msdu_len;
+ 	int n_buffs;
  
- 	lockdep_assert_held(&ar->conf_mutex);
- 
-+	ret = ath11k_mac_validate_dfs_ap_batch(ar, vifs, n_vifs);
-+	if (ret)
-+		return ret;
+-	n_buffs = DIV_ROUND_UP(msdu_len,
+-			       (DP_RX_BUFFER_SIZE - ar->ab->hw_params.hal_desc_sz));
++	if (rxcb->is_frag)
++		return false;
 +
-+	ret = ath11k_mac_prepare_dfs_chan_switch(ar, vifs, n_vifs,
-+						 &stopped_vdevs, &up_vdevs);
-+	if (ret)
-+		return ret;
++	msdu_len = ath11k_dp_rx_h_msdu_start_msdu_len(ar->ab, desc);
++	if (msdu_len + hal_rx_desc_sz <= DP_RX_BUFFER_SIZE)
++		return false;
 +
- 	/* Associated channel resources of all relevant vdevs
- 	 * should be available for the channel switch now.
- 	 */
-@@ -7842,7 +8001,8 @@ ath11k_mac_update_vif_chan(struct ath11k *ar,
- 	for (i = 0; i < n_vifs; i++) {
- 		arvif = ath11k_vif_to_arvif(vifs[i].vif);
++	msdu_len -= DP_RX_BUFFER_SIZE - hal_rx_desc_sz;
++	n_buffs = DIV_ROUND_UP(msdu_len, DP_RX_BUFFER_SIZE - hal_rx_desc_sz);
  
--		if (WARN_ON(!arvif->is_started))
-+		if (WARN_ON(!arvif->is_started &&
-+			    !(stopped_vdevs & BIT_ULL(arvif->vdev_id))))
- 			continue;
+ 	skb_queue_walk_safe(msdu_list, skb, tmp) {
+ 		rxcb = ATH11K_SKB_RXCB(skb);
+@@ -3960,6 +4016,21 @@ static void ath11k_dp_rx_null_q_desc_sg_drop(struct ath11k *ar,
+ 			n_buffs--;
+ 		}
+ 	}
++
++	return true;
++}
++
++static void ath11k_dp_rx_wbm_cac_drop(struct ath11k *ar,
++				      struct sk_buff *msdu,
++				      struct sk_buff_head *msdu_list)
++{
++	struct ath11k_skb_rxcb *rxcb = ATH11K_SKB_RXCB(msdu);
++
++	if (rxcb->err_rel_src == HAL_WBM_REL_SRC_MODULE_REO &&
++	    rxcb->err_code == HAL_REO_DEST_RING_ERROR_CODE_DESC_ADDR_ZERO)
++		ath11k_dp_rx_null_q_desc_sg_drop(ar, msdu, msdu_list);
++
++	dev_kfree_skb_any(msdu);
+ }
  
- 		/* change_chanctx can be called even before vdev_up from
-@@ -7857,28 +8017,37 @@ ath11k_mac_update_vif_chan(struct ath11k *ar,
- 			if (ret) {
- 				ath11k_warn(ab, "failed to restart vdev %d: %d\n",
- 					    arvif->vdev_id, ret);
--				continue;
-+				return ret;
- 			}
- 		} else {
--			ret = ath11k_mac_vdev_stop(arvif);
--			if (ret) {
--				ath11k_warn(ab, "failed to stop vdev %d: %d\n",
--					    arvif->vdev_id, ret);
--				continue;
-+			if (arvif->is_started) {
-+				ret = ath11k_mac_vdev_stop(arvif);
-+				if (ret) {
-+					ath11k_warn(ab, "failed to stop vdev %d: %d\n",
-+						    arvif->vdev_id, ret);
-+					return ret;
-+				}
-+				arvif->is_started = false;
- 			}
+ static int ath11k_dp_rx_h_null_q_desc(struct ath11k *ar, struct sk_buff *msdu,
+@@ -3975,12 +4046,8 @@ static int ath11k_dp_rx_h_null_q_desc(struct ath11k *ar, struct sk_buff *msdu,
  
- 			ret = ath11k_mac_vdev_start(arvif, vifs[i].new_ctx);
--			if (ret)
-+			if (ret) {
- 				ath11k_warn(ab, "failed to start vdev %d: %d\n",
- 					    arvif->vdev_id, ret);
-+				return ret;
-+			}
+ 	msdu_len = ath11k_dp_rx_h_msdu_start_msdu_len(ar->ab, desc);
  
+-	if (!rxcb->is_frag && ((msdu_len + hal_rx_desc_sz) > DP_RX_BUFFER_SIZE)) {
+-		/* First buffer will be freed by the caller, so deduct it's length */
+-		msdu_len = msdu_len - (DP_RX_BUFFER_SIZE - hal_rx_desc_sz);
+-		ath11k_dp_rx_null_q_desc_sg_drop(ar, msdu_len, msdu_list);
++	if (ath11k_dp_rx_null_q_desc_sg_drop(ar, msdu, msdu_list))
+ 		return -EINVAL;
+-	}
+ 
+ 	rx_attention = ath11k_dp_rx_get_attention(ar->ab, desc);
+ 	if (!ath11k_dp_rx_h_attn_msdu_done(rx_attention)) {
+@@ -4164,6 +4231,7 @@ int ath11k_dp_rx_process_wbm_err(struct ath11k_base *ab,
+ 	struct hal_srng *srng;
+ 	struct sk_buff *msdu;
+ 	struct sk_buff_head msdu_list[MAX_RADIOS];
++	struct sk_buff_head *msdus;
+ 	struct ath11k_skb_rxcb *rxcb;
+ 	u32 *rx_desc;
+ 	int buf_id, mac_id;
+@@ -4258,14 +4326,18 @@ int ath11k_dp_rx_process_wbm_err(struct ath11k_base *ab,
+ 		}
+ 
+ 		ar = ab->pdevs[i].ar;
++		msdus = &msdu_list[i];
+ 
+-		if (test_bit(ATH11K_CAC_RUNNING, &ar->dev_flags)) {
+-			__skb_queue_purge(&msdu_list[i]);
 -			continue;
-+			arvif->is_started = true;
-+			if (!(up_vdevs & BIT_ULL(arvif->vdev_id)))
+-		}
++		while ((msdu = __skb_dequeue(msdus)) != NULL) {
++			rxcb = ATH11K_SKB_RXCB(msdu);
+ 
+-		while ((msdu = __skb_dequeue(&msdu_list[i])) != NULL)
+-			ath11k_dp_rx_wbm_err(ar, napi, msdu, &msdu_list[i]);
++			if (unlikely(ath11k_dp_rx_cac_drop(ar, rxcb->rx_desc))) {
++				ath11k_dp_rx_wbm_cac_drop(ar, msdu, msdus);
 +				continue;
- 		}
- 
- 		ret = ath11k_mac_setup_bcn_tmpl(arvif);
--		if (ret)
-+		if (ret) {
- 			ath11k_warn(ab, "failed to update bcn tmpl during csa: %d\n",
- 				    ret);
-+			return ret;
-+		}
- 
- 		tx_arvif = ath11k_mac_get_tx_arvif(arvif);
- 		ret = ath11k_wmi_vdev_up(arvif->ar, arvif->vdev_id, arvif->aid,
-@@ -7889,8 +8058,9 @@ ath11k_mac_update_vif_chan(struct ath11k *ar,
- 		if (ret) {
- 			ath11k_warn(ab, "failed to bring vdev up %d: %d\n",
- 				    arvif->vdev_id, ret);
--			continue;
-+			return ret;
- 		}
-+		arvif->is_up = true;
- 	}
- 
- 	/* Restart the internal monitor vdev on new channel */
-@@ -7900,16 +8070,18 @@ ath11k_mac_update_vif_chan(struct ath11k *ar,
- 		if (ret) {
- 			ath11k_warn(ar->ab, "failed to stop monitor during vif channel update: %d",
- 				    ret);
--			return;
-+			return ret;
- 		}
- 
- 		ret = ath11k_mac_monitor_start(ar);
- 		if (ret) {
- 			ath11k_warn(ar->ab, "failed to start monitor during vif channel update: %d",
- 				    ret);
--			return;
-+			return ret;
- 		}
- 	}
++			}
 +
-+	return 0;
- }
- 
- static void
-@@ -8599,17 +8771,18 @@ ath11k_mac_op_switch_vif_chanctx(struct ieee80211_hw *hw,
- 				 enum ieee80211_chanctx_switch_mode mode)
++			ath11k_dp_rx_wbm_err(ar, napi, msdu, msdus);
++		}
+ 	}
+ 	rcu_read_unlock();
+ done:
+diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
+index cdd0b4a1d931..2546112c7961 100644
+--- a/drivers/net/wireless/ath/ath11k/mac.c
++++ b/drivers/net/wireless/ath/ath11k/mac.c
+@@ -4132,6 +4132,7 @@ static int ath11k_mac_handle_get_txpower(struct ath11k *ar,
+ 					 struct ieee80211_vif *vif,
+ 					 int *dbm)
  {
- 	struct ath11k *ar = hw->priv;
-+	int ret;
++	struct ath11k_vif *arvif = ath11k_vif_to_arvif(vif);
+ 	struct ath11k_base *ab = ar->ab;
+ 	struct ath11k_fw_stats_pdev *pdev;
+ 	int ret;
+@@ -4144,10 +4145,12 @@ static int ath11k_mac_handle_get_txpower(struct ath11k *ar,
+ 	 */
+ 	lockdep_assert_held(&ar->conf_mutex);
  
- 	mutex_lock(&ar->conf_mutex);
+-	/* Firmware doesn't provide Tx power during CAC hence no need to fetch
+-	 * the stats.
++	/*
++	 * Avoid firmware power queries for vifs in CAC. Keep the radio-wide
++	 * guard on hardware without dual-channel support.
+ 	 */
+-	if (test_bit(ATH11K_CAC_RUNNING, &ar->dev_flags))
++	if (test_bit(ATH11K_CAC_RUNNING, &ar->dev_flags) &&
++	    (!ab->hw_params.support_dual_stations || arvif->cac_running))
+ 		return -EAGAIN;
  
- 	ath11k_dbg(ar->ab, ATH11K_DBG_MAC,
- 		   "chanctx switch n_vifs %d mode %d\n",
- 		   n_vifs, mode);
--	ath11k_mac_update_vif_chan(ar, vifs, n_vifs);
-+	ret = ath11k_mac_update_vif_chan(ar, vifs, n_vifs);
+ 	ret = ath11k_mac_get_fw_stats(ar, ar->pdev->pdev_id, 0,
+diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
+index 3c423bbaa574..958050a17c8a 100644
+--- a/drivers/net/wireless/ath/ath11k/wmi.c
++++ b/drivers/net/wireless/ath/ath11k/wmi.c
+@@ -7658,9 +7658,8 @@ static void ath11k_mgmt_rx_event(struct ath11k_base *ab, struct sk_buff *skb)
+ 		goto exit;
+ 	}
  
- 	mutex_unlock(&ar->conf_mutex);
+-	if ((test_bit(ATH11K_CAC_RUNNING, &ar->dev_flags)) ||
+-	    (rx_ev.status & (WMI_RX_STATUS_ERR_DECRYPT |
+-	    WMI_RX_STATUS_ERR_KEY_CACHE_MISS | WMI_RX_STATUS_ERR_CRC))) {
++	if (rx_ev.status & (WMI_RX_STATUS_ERR_DECRYPT |
++	    WMI_RX_STATUS_ERR_KEY_CACHE_MISS | WMI_RX_STATUS_ERR_CRC)) {
+ 		dev_kfree_skb(skb);
+ 		goto exit;
+ 	}
+@@ -7698,6 +7697,13 @@ static void ath11k_mgmt_rx_event(struct ath11k_base *ab, struct sk_buff *skb)
+ 		status->freq = ieee80211_channel_to_frequency(rx_ev.channel,
+ 							      status->band);
  
--	return 0;
-+	return ret;
- }
++	if (test_bit(ATH11K_CAC_RUNNING, &ar->dev_flags) &&
++	    (!ab->hw_params.support_dual_stations ||
++	     !status->freq || ath11k_core_is_cac_freq(ar, status->freq))) {
++		dev_kfree_skb(skb);
++		goto exit;
++	}
++
+ 	status->signal = rx_ev.snr + ATH11K_DEFAULT_NOISE_FLOOR;
+ 	status->rate_idx = ath11k_mac_bitrate_to_idx(sband, rx_ev.rate / 100);
  
- static int
 -- 
 2.25.1
 
