@@ -1,75 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029520;
-	b=f4keMyTkgGA7M4UwXJJfff1Syxi+eEQzPESUIPbYq4z/tGoqsFKBnlblmXnCB5ZZcZ3p
-	 syW821QBAKb38eLZYkR/CW3lVUPPQ/P1x+Ls3jULnqT3XjVxJ5w2XRJ/Q3emGiX1XjzeS
-	 mYuJ5lTD2XFvqVhnz+NNtw+HP/mvzSojfFr8OS4xm1wjWkOcE+J1AsvRjFXOAF8/TJVJK
-	 aj30C1SnoS59x4OUZnHAfst/xvLTQdLQzHekMMoAIAzqwIyWv1JL+75jyLfjdhDeKWzgy
-	 iA37Sic/yyXeSk3zfl6brMV4Dsh3eLWv/+PCReSyzlrHgZvYUQsVUuNeyloodr+xS4g==
+	t=1798029516;
+	b=iWOdLWmIPpUf3c+B5pYITqAt0yD/EzhEaO3TbRYcAfQVqeZotOL8l0th/y/0s9mxTC+3
+	 ozdiBedgG6N46B7MqE1GTty3n4FEqOC1OsBvDBM2GO3GgoUqnltNbWfMUbqCZs5jUuApa
+	 xTQ9aQH4IMJVIEKDCV4s+TkSZrsyTJNKSzdglRe4mjfF8mtLLQijgB1b/0PhNGXUJ4j7B
+	 PZxmB+ZzfWr8HpKErBd6d3PrNwA9zZN5+SJQwm7icygPv+1WKQtsJWz2Mswp7FrADQ6OY
+	 M03Z9qCvhCmmmINgjq4VM82/2gnVmCuItLsZfP1UxW7VKJ00awD3LSOKa0hwcUlvN+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029520;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=hGxz17Ogn2/cOltunbTH2D8fsDGMZin8XF2qL6+akvY=;
-	b=c4LLwpLzZ4b3fM5OV97TkyTNPMZVcDWU4PpotqSef1kVZDmLOHp0tSxuZkUIOvKKLQx+
-	 zI6wCXyd1yhiHQfHTQZKEeEuoA0yC1O7P/Vdl/6JGEk3zGStkMg5wewp6zXVVQ6EFXCAZ
-	 7WwPIxegDbtskh2cxqXmrVk4oB8C66E5NSEULJI/LeX0/Rm39SNnjC319tAdAJAOANotJ
-	 cWVqzUbeVjdb2oaJRkBob7VXJXK6JDsWmz31MAa2k5XcFkIRu3DyiCJnQxd3sr49pmOuv
-	 X2Zal7E5berHi0b8F2ISMcVFQ5s6kUMnUvqhShp0TY5+54stXKkFpdYBS0Kovqh5vFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029516;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=y984BOa7G5JfmyHmxZMwpge8hcToPjJBFBDzRFvhtEo=;
+	b=RE9Oku6Cv+OjJmOl9LZXq37kGt0sjYoi4sfOOXQ1+rF50P6Efpw5DgZx2u5alM8k9T8f
+	 0ZYDXoW92wynliWxmCXz2ejWGSweekcLmMZqsC5E52QwcG6Cikg6tzRQ7HpRzz5KPE8y/
+	 BZGH6P6MwUVGJT6bQ/PV2um1KaSKdoid8WARTB/O8zHdzm4raMLsNk/chf/vHOeel5JTv
+	 sG7Gj+CXAMv3dnununHbHXbwql8Rg+uzPBlDQ8Ao68WKaxikuUHIsRFRQnuFWEAj5WAPR
+	 YO59NrgY1T5hnpYIbNSiwlKRE3TfuHixTa8pDDJYUmQlfQsDFdZlKJ6XnZUprLrAbpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZMlWsKBu;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPGUL4qC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 940B8606A31F;
-	Wed, 23 Dec 2026 12:38:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 940B8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30069606A31A;
+	Wed, 23 Dec 2026 12:38:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZMlWsKBu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798029520; x=1829565520;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=hGxz17Ogn2/cOltunbTH2D8fsDGMZin8XF2qL6+akvY=;
-  b=ZMlWsKBuNrysg4bn3CRvVZtW+FsYzWDoK4H1/Ixl3yfLW/uau3EFHe12
-   7q0autyzzg+kROu9OIjMt6w3p2o30+hOvt/VVH0bCaTDKw0SMC/VPPhkC
-   1+HAb0W0xn0U5i1C2K7HPtyCUMvCn+A7KbqjHfS6e4P+HDhZTWMnCNBC/
-   6Og3oqYdO60djUbMQSX71/5fBKz0wbx9RUy6Czl952423Ptj5ab7XpN7J
-   UNMMD4MWYJJIUOOghAS9x+T9zRvpjUQ/S9gClB7jEqxxTWV4FuW1XqZVN
-   BQaw80/5/dTR5WpTpTjuSlZQFt2nZzdyEWTTu1RDtGATh0zV1GFBu743y
-   Q==;
-X-CSE-ConnectionGUID: o3cdXMVmQcK2p6KZgdK2eQ==
-X-CSE-MsgGUID: 5WuAsHNlQ2y0QOPuz+4Fig==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7283069"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7283069"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 04:38:39 -0800
-X-CSE-ConnectionGUID: JVF8TpNpRKyXIn+YLa0D/A==
-X-CSE-MsgGUID: HYlrCeflQLmk72OTA7oPbQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19587384"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.194])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 04:38:36 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 23 Dec 2026 14:38:31 +0200 (EET)
-To: Greg KH <gregkh@linuxfoundation.org>
-cc: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>, bhelgaas@google.com, 
-    skhan@linuxfoundation.org, jkoolstra@xs4all.nl, linux-pci@vger.kernel.org, 
-    LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] PCI: Fix use-after-free race in pci_find_bus()
-In-Reply-To: <2026081203-tradition-coeditor-2048@gregkh>
-Message-ID: <f935c2f1-02be-e9f6-0e12-65376567f740@linux.intel.com>
-References: <20260812024713.4958-1-raizudeen.kerneldev@gmail.com> <2026081227-sandy-imaginary-fa49@gregkh> <anwgQ4MtqfEOWQCu@kernel> <2026081203-tradition-coeditor-2048@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPGUL4qC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D79821F000D9;
+	Wed, 23 Dec 2026 12:38:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798029515;
+	bh=y984BOa7G5JfmyHmxZMwpge8hcToPjJBFBDzRFvhtEo=;
+	h=From:To:Cc:Subject:Date;
+	b=aPGUL4qCKvu9IRC7QU0CLQlYRYNHHJ5DOlooxSYezqr2obuvalkSO+7IEMeXy4R9R
+	 +4T+8E6gOKjYzqYj8otXjutMCmJkam0oEZ70tYaWRsgBzDRHIO3MZas3EggeG4V+O1
+	 U8WMTyLo6gnriLnEsasGEVxJQaVp5VIFFv6ybkCTY55HNH0i+EKqxXkFxc2AwY7ILt
+	 AK9fZmjKgCIZaD6joCaGo9h2y3Y3rLze+oymvVf+hp5OVT12DQ4UV94Qdn56ch5P+s
+	 1U3fgkW8BNZY4pidB20o3qn5tIqFxTMOodTD0eVuYYl6ecPy/zHIJc2d5Uju6SNGUd
+	 kFbfNx98yL2Aw==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	linux-mips@vger.kernel.org
+Cc: kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] KVM: MIPS/VZ: Refuse to run a guest whose FPU cannot be hidden
+Date: Wed, 23 Dec 2026 13:38:30 +0100
+Message-ID: <20261223123830.13763-1-kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,127 +59,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-On Wed, 12 Aug 2026, Greg KH wrote:
+On the Octeon III CN7020, guest Config1.FP still reads as set after KVM
+clears it, so the guest sees an FPU. Unless the VMM enabled
+KVM_CAP_MIPS_FPU, the GSFC handler strips Status.CU1, the guest takes
+Coprocessor Unusable on its first FPU access and hangs.
 
-> On Wed, Aug 12, 2026 at 12:56:59PM +0530, Mohamad Raizudeen wrote:
-> > On Wed, Aug 12, 2026 at 12:00:33PM +0900, Greg KH wrote:
-> > > On Wed, Aug 12, 2026 at 08:17:13AM +0530, Mohamad Raizudeen wrote:
-> > > > pci_find_bus() iterates over the list of PCI root buses using
-> > > > pci_find_next_bus(). This helper acquires pci_bus_sem, retrieves the
-> > > > next bus and drops the lock before returning the pointer to the caller.
-> > > > 
-> > > > pci_find_bus() then uses this pointer to check the domain and traverses
-> > > > the child buses via pci_do_find_bus() without holding the pci_bus_sem
-> > > > lock.
-> > > > 
-> > > > If a PCI bus is concurrently removed for example via hotplug between
-> > > > loop iterations, the from pointer passed back into pci_find_next_bus()
-> > > > becomes stale, leading to a user-after-free when dereferencing
-> > > > from->node.next. Additionally, traversing the bus tree without holding
-> > > > the lock is a race condition.
-> > > 
-> > > Did you find this actually happens?  How did you find this at all?
-> > 
-> > I found this purely through by reading and reviewing the code, while
-> > analyzing the locking patterns in the PCI subsystem. I have not seen it
-> > crash in production, but the race condition is statically clear from
-> > reading the code.
-> > >
-> > > > 
-> > > > Fix this by iterating pci_root_buses list directly using
-> > > > list_for_each_entry() inside pci_find_bus() while holding the
-> > > > pci_bus_sem read lock for the entire duration of the search. This
-> > > > ensures the list and tree structures cannot change while being
-> > > > traversed, eliminating the use-after-free.
-> > > 
-> > > Why do two changes here, and not just make a patch series?
-> > I did both in one patch because they are connected. Since
-> > pci_find_next_bus() drops the lock early, I couldn't use it to hold the
-> > lock for the whole search. I had to change the loop to fix the locking.
-> > > 
-> > > > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> > > > Signed-off-by: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
-> > > > ---
-> > > >  drivers/pci/search.c | 20 +++++++++++---------
-> > > >  1 file changed, 11 insertions(+), 9 deletions(-)
-> > > > 
-> > > > diff --git a/drivers/pci/search.c b/drivers/pci/search.c
-> > > > index e3d3177fce54..f50e83061b76 100644
-> > > > --- a/drivers/pci/search.c
-> > > > +++ b/drivers/pci/search.c
-> > > > @@ -142,17 +142,19 @@ static struct pci_bus *pci_do_find_bus(struct pci_bus *bus, unsigned char busnr)
-> > > >   */
-> > > >  struct pci_bus *pci_find_bus(int domain, int busnr)
-> > > >  {
-> > > > -	struct pci_bus *bus = NULL;
-> > > > -	struct pci_bus *tmp_bus;
-> > > > +	struct pci_bus *bus;
-> > > > +	struct pci_bus *tmp_bus = NULL;
-> > > >  
-> > > > -	while ((bus = pci_find_next_bus(bus)) != NULL)  {
-> > > > -		if (pci_domain_nr(bus) != domain)
-> > > > -			continue;
-> > > > -		tmp_bus = pci_do_find_bus(bus, busnr);
-> > > > -		if (tmp_bus)
-> > > > -			return tmp_bus;
-> > > > +	down_read(&pci_bus_sem);
-> > > > +	list_for_each_entry(bus, &pci_root_buses, node) {
-> > > > +		if (pci_domain_nr(bus) == domain) {
-> > > > +			tmp_bus = pci_do_find_bus(bus, busnr);
-> > > > +			if (tmp_bus)
-> > > > +				break;
-> > > > +		}
-> > > 
-> > > Are you sure this logic is the same as the original?
-> > Yes, I used list_for_each_entry() that does the exact same thing as the
-> > old while loop, but it let me keep the lock saefely for the whole
-> > search.
-> > 
-> > > pci_find_next_bus() does grab the needed lock here, so why do you think
-> > > this is racy?
-> > You are right, it grabs the lock. But it drops the lock before returning
-> > the bus pointer. So the caller then uses that pointer without a lock and
-> > passes it back for the next loop. If a bus is removed in that moment,
-> > the next call reads freed memory.
-> > > 
-> > > And pci_bus_sem is just for root busses, not the individual busses,
-> > > right?
-> > It protects the root bus list, but it also protects the child buses.
-> > Since pci_do_find_bus() walks through the child buses, needed to hold
-> > the lock to make that safe too.
-> > > 
-> > > How was this tested?
-> > I compiled ir and booted it in x86_64 qemu vm. It booted fine without
-> > any PCI crashes. I will run the same test on v2 patch before sending it.
-> 
-> Booting in a vm is very simple as a vm does not have many PCI devices.
-> Try it on a real system with a big topology as well as a pci hotplug
-> system please.
-> 
-> Also note that this function should only be called when pci devices are
-> being added to the system, so odds are it can't race with a device being
-> removed due to the pci bus lock in the first place, right?
+Fail KVM_RUN with -EINVAL and a message in that case. The check reads
+guest Config1.FP back from hardware, so it only fires on cores that keep
+the bit set.
 
-Hi,
+Fixes: c992a4f6a9b0 ("KVM: MIPS: Implement VZ support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+---
+ arch/mips/kvm/vz.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-I don't know why you assumed this function is only called when adding 
-devices?? There are unlocked callers that are unrelated to add (e.g. 
-pcie_pme_handle_request()) but the race window is somewhat small.
+diff --git a/arch/mips/kvm/vz.c b/arch/mips/kvm/vz.c
+index ccab4d76b126..d9532e432b1f 100644
+--- a/arch/mips/kvm/vz.c
++++ b/arch/mips/kvm/vz.c
+@@ -3252,6 +3252,18 @@ static int kvm_vz_vcpu_run(struct kvm_vcpu *vcpu)
+ 	int cpu = smp_processor_id();
+ 	int r;
+ 
++	/*
++	 * Some cores, such as the Octeon III CN7020, keep guest Config1.FP set
++	 * when root clears it, so the guest sees an FPU. Without
++	 * KVM_CAP_MIPS_FPU, Status.CU1 writes are dropped and the guest hangs
++	 * on its first FPU access.
++	 */
++	if (cpu_guest_has_conf1 && !vcpu->arch.fpu_enabled &&
++	    (read_gc0_config1() & MIPS_CONF1_FP)) {
++		pr_err_ratelimited("kvm: guest FPU cannot be hidden, enable KVM_CAP_MIPS_FPU\n");
++		return -EINVAL;
++	}
++
+ 	kvm_vz_acquire_htimer(vcpu);
+ 	/* Check if we have any exceptions/interrupts pending */
+ 	kvm_mips_deliver_interrupts(vcpu, read_gc0_cause());
 
-The port itself is well protected in PME's case but not nested buses 
-underneath it (beyond the direct subordinate bus) nor its siblings.
-
-Another caveat: once this function drops pci_bus_sem, something should 
-keep the bus alive which in PME's case is also lacking. Thus, this should 
-also take reference before returning the bus (and the callers need to 
-adapt to that changes). (Needs a patch series to do those conversions.)
-
-
-The change should use guard() though so it becomes a two-liner instead of 
-all that goto/label play.
-
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
- i.
+2.47.3
 
