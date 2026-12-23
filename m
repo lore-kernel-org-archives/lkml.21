@@ -1,69 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798039087;
-	b=wNRuaP/8qgYkCV4byzjwNS7tD3qCb5jNgPeVJ+Grta5RaKit+krwEklh4eeWeLssCVGb
-	 gzd2AXQOexB7PIdyVRQQy+k0qmnCbVGybbFuJ7PszVTry9GAHjv6DQwUf9OWCr1vT0p4+
-	 zSLvFuhz5bWz9SJYrnbSJQq33xZZ/0q68bZeEp/7Plv+UfFKwOZQhmP1vraxWxVvbfiOw
-	 KcTCJY3SD82N/SankmYyqiG1YBROrTNX/F2TSmbeH22HZioLKls/e5smvHlVl7MNFj1Nh
-	 YShirFnHDMCAvLaZPEHY4Z+hQGfYHVK0gNNffUoNYJRbfPYdZz4xlJy6abruuEfpdEQ==
+	t=1798039242;
+	b=q6P5D66aeXtFNZrjtyyeT99XW+5pX6r4sIVYmQZHZ4A9buUAYFAM8vJRIi0gMXPIgIH8
+	 1el0T0tJ8o8gFerksNCieOi9LOJ9c1c6XkquU2qafNv1b/DyUm3FXALc1Mu+BfYmJR46c
+	 1jg27kW2JSTNWjzOpwFklh4EXZqR0TIPRAgHq4STXSpiR0TQg/C6C7gw8e0vasSQ4apUT
+	 PHJq8vMuFAl7mp5KUvBtBZPUKd4zJK3Eq0LmtOfQI08HmZw4ZepVkGYHmPH1bGUys3Tdu
+	 mB6HpSHb4jvDi9p7Qi5D7wvOSlyl2NpB0dBsJAN++a7bUQUnzxOiiTwiGNI1bjCfI3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798039087;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=eolwls5oWYs8aqDM+61xuqfPhIW+Y79iqI/59AGp7HI=;
-	b=iR7GQk/691MwnGSODY5gSIy15Iw6YCriopJbRAFIhx92lk8cNVqvZqygM5y3TA5e2fRn
-	 9Y5SPUBdPc+2dPsGZX9Zak9hxIiSkONfuk4ultSlVxUphyk4RClDC8H3jDt9jzkVuzo7k
-	 H7bSxmdtN/Tno2epwDyPS7FizbX5f1y3PIIJgw67XQfDMHSFj2cXMkldsBJ0YGeJxsrDd
-	 XPUsTxiTamzNASPAlmlsu+mCRPao7/y/13N4eKp4YpJwODoVbTNpi9LdG9tKjYzexZm12
-	 gW5Nbr2gkD9/aBOFK9YcmbBjqyLXwThcCQ8h2uUYHfznAAHbFuGGc/+qubps2D0CJ2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798039242;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=u/klrIQvA+n7L7Z0mtWV0iucTquW87Po3w4EHbr2/nI=;
+	b=uxr9KCEGv5V2WgJ+lyhez1otIGu6deyK7wk009WIiy2syj8kpxjHn7LC+EWiqmjjsdqU
+	 EMcia65kbt/aD6u33ScQZMZt621fjDm5abq6C5j8bDn2unnL4rsQ5Vjxix3AJynJfvU9z
+	 LsvHGsRlX6pqLZpGh2cKwup5cphdOtHSYmCSF8R9FRIojdiRgrjWffY8RMx/sulhom3Lv
+	 eIiUHhXkDweS4y7c7wtGgmRMoE8BCZu0ALL5jhVKzp/lGNAo47mOGHalzP0dThIG/ufaA
+	 D8Y68nErcTdbokja/Akd4cZlQ/ZfL9L20PjgEhz3fhBUU/fLJ555q8TyNvGu6KZjWCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CyIWq7ec;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bm2/teEU";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D28606A33A;
-	Wed, 23 Dec 2026 15:18:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3D28606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717F3606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:20:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CyIWq7ec
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 485EC1A1BBC;
-	Wed, 23 Dec 2026 15:18:05 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 141A36088F;
-	Wed, 23 Dec 2026 15:18:05 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EEF73103C1210;
-	Wed, 23 Dec 2026 16:18:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798039084; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=eolwls5oWYs8aqDM+61xuqfPhIW+Y79iqI/59AGp7HI=;
-	b=CyIWq7ec8PRhbajm0Qq+Qvft7cthfr4BaIwd1thO5bULJuEzGaF/y38EWAPvqKZB8OVaqB
-	53PYHwR6NzyzDN4NEWCaIPjEiLkWbbCnLQfo8zpj2hhvhbgscxOxwn0DqLxK69zjdqRaYF
-	3cFan8Cf0/Hk/CZJtWp0ldPWvAymS/Pc7lFCe4wngEFQ4hDpr+DH/xfuzjJjry8ajA/RJh
-	+d8xjjEtIoNKu+jYiv2CLpHEStoob0+437XgqDw7LPuneEZ0fQ4pF2iA11icoNG/NELw8S
-	Fe44Jcci1WBVpZFnD5fWBxPmSlos0i8b6LWW2O3Az6DvgbwP32X0KAnMiB4ySg==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Ziheng Wei <zihengw03@163.com>
-Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
- <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
-  stable@vger.kernel.org,  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] mtd: rawnand: toshiba: handle NV-DDR in BENAND ECC
- status read
-In-Reply-To: <20261223070729.105593-1-zihengw03@163.com> (Ziheng Wei's message
-	of "Wed, 23 Dec 2026 15:07:29 +0800")
-References: <20261223070729.105593-1-zihengw03@163.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Wed, 23 Dec 2026 16:17:59 +0100
-Message-ID: <87ld5g58m0.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bm2/teEU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A02EF1F000E7;
+	Wed, 23 Dec 2026 15:20:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798039242;
+	bh=u/klrIQvA+n7L7Z0mtWV0iucTquW87Po3w4EHbr2/nI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bm2/teEUZGPndSJyN3H3TYuDiS9jTUi7bfOlx9BFHH8oEHwrT6Yoah7RtdQfhsIFa
+	 mYkpJwKi4QBWVvOivSAZ3UsdWzZ93rfrQV8eKO33YX+JNeFObm18drf1Bgk0EmRdXv
+	 ZGry2nG4P80NDtZpFm0ahHJ+BJ/gOTR2go32ty5df41ysMCCgspxiwbspu+96nUda0
+	 0I0z3U9NLC6eYlN5WYr8R2mL9+9Z2QkvSXMoJ2WNMumoBxckJsb0XoSswtPhc+6JX7
+	 5qQBcgKDhC563El5eroSyk5MFmiPlGB8FNCw+iPcO0fKiiNbVwfTMLsaUWZk/hWDs+
+	 4P3TkjPj3XGyg==
+Date: Wed, 23 Dec 2026 16:20:39 +0100
+From: Frederic Weisbecker <frederic@kernel.org>
+To: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+Cc: Kees Cook <kees@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	David Hildenbrand <david@kernel.org>,
+	Rik van Riel <riel@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+	Frederic Weisbecker <fweisbec@gmail.com>,
+	Wanpeng Li <wanpeng.li@hotmail.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Ingo Molnar <mingo@kernel.org>,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [PATCH v2 1/4] sched/cputime: Clear pending vtime at fork
+Message-ID: <ayvmx4rD0Q_FnStj@localhost.localdomain>
+References: <20261223131830.478701-1-keisuke.nishimura@inria.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,42 +75,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261223131830.478701-1-keisuke.nishimura@inria.fr>
 
-Hi,
+Le Wed, Dec 23, 2026 at 02:18:28PM +0100, Keisuke Nishimura a écrit :
+> With generic vtime, CPU time below TICK_NSEC stays pending in
+> task_struct->vtime. A forked child inherits the parent's pending vtime,
+> which can then be accounted twice.
+> 
+> Clear the pending vtime of the new task in copy_process().
+> 
+> This bug was found with the help of verification and testing. I used
+> coding agents to help write this patch.
+> 
+> Fixes: 2a42eb9594a1 ("sched/cputime: Accumulate vtime on top of nsec clocksource")
+> Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
 
-> -		const struct nand_sdr_timings *sdr =3D
-> -			nand_get_sdr_timings(nand_get_interface_config(chip));
-> +		const struct nand_interface_config *conf =3D
-> +			nand_get_interface_config(chip);
-> +		bool nvddr =3D nand_interface_is_nvddr(conf);
->  		struct nand_op_instr instrs[] =3D {
->  			NAND_OP_CMD(TOSHIBA_NAND_CMD_ECC_STATUS_READ,
-> -				    PSEC_TO_NSEC(sdr->tADL_min)),
-> -			NAND_OP_8BIT_DATA_IN(chip->ecc.steps, ecc_status, 0),
-> +				    NAND_COMMON_TIMING_NS(conf, tADL_min)),
-> +			NAND_OP_8BIT_DATA_IN(0, status_buf, 0),
->  		};
->  		struct nand_operation op =3D NAND_OPERATION(chip->cur_cs, instrs);
-> +		int i, ret;
-> +
-> +		if (!status_buf || chip->ecc.steps <=3D 0 ||
-> +		    chip->ecc.steps > TOSHIBA_NAND_MAX_ECC_STEPS)
-> +			return -EOPNOTSUPP;
+Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
 
-None of these conditions can happen at this stage. They are
-redundant. If it's not too early you can check them in the init, once,
-but even there I don't believe it is relevant.
-
-> +		/* ECC status bytes are received twice in NV-DDR mode */
-> +		instrs[1].ctx.data.len =3D nvddr ? chip->ecc.steps * 2 :
-> +						 chip->ecc.steps;
-> +
-> +		ret =3D nand_exec_op(chip, &op);
-> +		if (ret)
-> +			return ret;
-
-Thanks,
-Miqu=C3=A8l
+-- 
+Frederic Weisbecker
+SUSE Labs
