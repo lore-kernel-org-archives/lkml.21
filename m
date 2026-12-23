@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798028103;
-	b=EOug1zqQFt8JRGeVn1Gd9oapXo1ziTvb8RzmKFWVQUC7R8ikCmghzoakiQ0Jqis3PQuF
-	 F4dTXnvs0YG8iUhCQT3/qbv+GSEHhDSe5xWGsfBrAU6IUw7VyM45VxLBk9uGIqFK/vmoh
-	 +ssLHEPQ76sOwWB+WxeLa3dz11KwKuYHNV1uHLCyPIOk09bFnC1DF3r1yxo0hfUdvdFwu
-	 dw0wjr9sqUQozNihGbC86CwtF3gbRezoFVvephBfKJ5YJf50MBPA6/XkMH2/G5Rw0KSWM
-	 DWcQVGjDIuMitBi+rzTImqEjKiSJkYLPVaOBVGrih4nVGCBQ0xiZA+j28447SvIqFiQ==
+	b=CeXkq7Fg9ysqD13D/DG3wEvCw7QIln0uoyDbO9lItWqaDDF/Kl3nwLwxb9cKYpkA4fvI
+	 5ZNdCKGXR2W/mN7PKM8HQhKkBAsyA7ROC6ittFYQ5U+bDUQMoUSIryYcZLWJQ6suTUFuQ
+	 nWH0NsK63qGhL7D7cz77Owopd6eyXDol+4QCBF1fyuy9OepvbpxhRNiNptRuV83VlTc9j
+	 gmuRFzJI1BrnEiEFFqo9CTs5Gak0TmwHIWjRS725NUOAxx7eIh4U8tz0ZqYMvF/oCLvin
+	 2lnxPJEMDZbxY2GhmY+aAaoi7h1LVLAIoDpZO1PgsxWMN3BfTx9kfc4SG9OuWbCbsrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798028103;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bf0+rp717UH/duCS8ofW1ewehT3+2mcIVI1jdL7Vjio=;
-	b=1h7JalMkKQLnpyZMLqogz2wAkOatwxmqFviUFTx5Rh6x9tkMtmQJQqeRk/UNa5NXo8Ow
-	 J+YgpON1LwLAFhYEi7KYZLQXnMn8lEDXIMODFgUiqSY6jhiugLiSfeQhpLdQEbLprjsmA
-	 rl82vXLLjYQ68Twhj3nXNaX6IwMggqyvl22aUm1QF558WJGAjr/98BVH8SWHm1OlQm85D
-	 FbZCbO5Ny0bJApqpDPJ4ICx52A00LvOgieUcKHKRrFX9htvLw/DxaiXzIUol6fK5OD5gk
-	 EmZHkpKzcWEnEhtUQWW/MlZMeQiUtRESh1o2UyL7lEdFGg2IugsOEWmKpzRcco6+ojg==
+	bh=pG9qc4KsTdQ1LHGQ7S94EZH5uzcvcDAOkUvh0MNtKbk=;
+	b=j7H5MH/aEIKu8E09Pxy6ohe9JOqfJhXG3oUOwnVoSWNert8LWWjepwYyC7i3KwgI3HDz
+	 4bqEl0qlLu5Nvgq/8ba/+MfqForUMk6pAu/TzQ8wiVtlxq4FQGYYiLJbmziaV48en4Jdr
+	 5ksyNlM7hehcqxUHAQ8qnXarEcDyL9z1g4YPZL0Ufs+ZyJigs7s7BoOMUyyxlc+LiB5zh
+	 MVgudxYj4zgWo/9caYBq47fXLmm9rJ6apCa+6NVqREWMtZr/+AmyHEMGfYx1eLNIXz/DF
+	 2exxx6eNy7phNQkrx90B8A+E3UxVQf+VleM91pa8VyUopTtkPJEPNFaaOfA28Raokkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Vj/3YgU0";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z495j+DJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BDAF606A68E;
-	Wed, 23 Dec 2026 12:15:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4426606A33A;
+	Wed, 23 Dec 2026 12:15:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vj/3YgU0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8318A1F000DE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z495j+DJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F5541F000DB;
 	Wed, 23 Dec 2026 12:15:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798028102;
-	bh=bf0+rp717UH/duCS8ofW1ewehT3+2mcIVI1jdL7Vjio=;
+	bh=pG9qc4KsTdQ1LHGQ7S94EZH5uzcvcDAOkUvh0MNtKbk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Vj/3YgU0ck1/aHs/Q2iK+fZiXzRj8Wk13hu3gCOCn1tgUpq4e907QmU4ZtW/YareY
-	 NK7ltitF8QySnWx/h5nlOlouOBS7nTgEOTHDikd5PixMzra5aoQSIUIwcEP1wxB9kk
-	 J8ltoM9UP4zY9JTnUJes3gDFAFDnIR9duzMTeV2riHAILPTtiCCc6y6lp0zVYEGSzB
-	 OI6uNB3BCxLHJhlPYignjn1KtTvSsOk4T0tw5ynxps3A1+nOEo/DkJimwec3b7nt64
-	 NoyLRV6tAx3ySDADJTyVT4wiPKjSQkWA9zMgq7i8aMgscAVt1tolBHQJ76Cc+Pswtx
-	 ive1J3UVSqQ1g==
-Date: Wed, 23 Dec 2026 13:14:57 +0100
+	b=Z495j+DJYYxkVfeXX3lUvuZZPy9GeG/lmpzpDXmHaosK8AfCnlMr5HT5O7z3weAH3
+	 YIGb81eFM09SL6F+sHmdYj/1CLCRCf5Z61rn5ra209rdvrRkrz+NgpsbE+7GCLl7Qn
+	 CC3KD1NLphL8WCmI/Z+v7t8uIEGQ4B4LjMj0lphQo3rXMU1/VHzBHoK5O01co1bfZX
+	 KVofcZns6H/Zgs+D0EgEvQK4/MShAn4TOvaYxU/ej3aMpSIZpGLVF90aSNzvrcZaw+
+	 AmYO6um5yNGdNjrv9RuBFAJ0ehDw/xJdsrDLEGLEVDKZBxWx1zxnCXv9JljXNl4rBL
+	 CU2uetYcN4RmQ==
+Date: Wed, 23 Dec 2026 13:14:58 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Mayank Raut <msingh2127@gmail.com>
-Cc: Conor Dooley <conor+dt@kernel.org>, Max Chou <max.chou@realtek.com>, 
-	Marcel Holtmann <marcel@holtmann.org>, Vasily Khoruzhick <anarsoul@gmail.com>, 
-	Rob Herring <robh@kernel.org>, linux-bluetooth@vger.kernel.org, devicetree@vger.kernel.org, 
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Alistair Francis <alistair@alistair23.me>, Hilda Wu <hildawu@realtek.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: net: bluetooth: realtek: Add RTL8822ES
-Message-ID: <20261223-gregarious-chirpy-bird-a0b1fa@quoll>
-References: <20261222-rtl8822es-bt-v1-0-106cae069e73@gmail.com>
- <20261222-rtl8822es-bt-v1-1-106cae069e73@gmail.com>
+To: Liu Changjie <liuchangjie1228@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Jonas Karlman <jonas@kwiboo.se>, 
+	linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, Heiko Stuebner <heiko@sntech.de>, 
+	linux-rockchip@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>
+Subject: Re: [PATCH 2/3] dt-bindings: arm: rockchip: Add Tronlong
+ TL3506-MiniEVM
+Message-ID: <20261223-auk-of-easy-happiness-eb1aae@quoll>
+References: <20261222-b4-tl3506-minievm-v1-0-c48bdb63d136@gmail.com>
+ <20261222-b4-tl3506-minievm-v1-2-c48bdb63d136@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,20 +62,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261222-rtl8822es-bt-v1-1-106cae069e73@gmail.com>
+In-Reply-To: <20261222-b4-tl3506-minievm-v1-2-c48bdb63d136@gmail.com>
 
 
-On Tue, 22 Dec 2026 09:29:43 +0000, Mayank Raut wrote:
-> The RTL8822ES has an SDIO Wi-Fi function and a Bluetooth function on a
-> UART, like the RTL8822CS. Its Bluetooth part uses the same H5 transport
-> and setup sequence, and the driver identifies the chip variant at run
-> time. Document it with realtek,rtl8822cs-bt as the fallback, as for the
-> RTL8852BS.
+On Tue, 22 Dec 2026 23:54:28 +0800, Liu Changjie wrote:
+> Document the compatible for the Tronlong TL3506-MiniEVM with SPI NAND.
 > 
-> Signed-off-by: Mayank Raut <msingh2127@gmail.com>
+> The SPI NAND module routes SDMMC to the microSD slot on the carrier.
+> The eMMC variant lacks this interface and would need a separate
+> compatible.
+> 
+> Link: https://www.tronlong.com/productinfo173.html
+> Signed-off-by: Liu Changjie <liuchangjie1228@gmail.com>
 > ---
->  .../devicetree/bindings/net/bluetooth/realtek,bluetooth.yaml     | 9 ++++++---
->  1 file changed, 6 insertions(+), 3 deletions(-)
+>  Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
+>  1 file changed, 5 insertions(+)
 > 
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
