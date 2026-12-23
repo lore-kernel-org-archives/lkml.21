@@ -1,101 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798007750;
-	b=ZoBpgdz+ZKBiidnQH0FBVRn7WSjakYrqnRkpKljQ/hTLZsG3eu5Moz5KgnXO9oWtl2cG
-	 9IucG2+3sS18dVLZoVFKSVNCCqJZ3pdGjbb54a/lrUnTuNDz2Hb/by75A2fUUQ97tRSVS
-	 secKWX7WjWihHJPDkue75hOGaHKxXYdb/x137Y9mG9zraUVAEkpu73dEC4KKz3i0pCkWW
-	 EcrumsMRl8HnCOxuHtxajzRy0YmImKAKvgQSJIV9nAsw4AFAjtQj+uSmmv7WWKDl2j1O2
-	 +uu00/y91AE3pr/zC15NJCa/DLo29HqqcAVucb0h+Z1cgqiSqkijTzbkPbdb+bYSTsw==
+	t=1798007865;
+	b=jLeMcGZlwjr0N95iKWIth+xQC89zpKWv6+X7qceP8dAHuQpoTDZbcv6HQb+Nq1c8AyHc
+	 p47IMr+5gR6NzeJVsn0l29uyOtYpzGiBglbeapfg7H3b9mbs38Z0iA492efR27PLSJ7kT
+	 BD9mKwoaWscT2uwh4TnHK2AxYlrTQndfhuZ6lJJbr2pIiQOG5+JYfQGdAFDo1ykVnyrnY
+	 aZ0IMvuWzdPhE95+v34IPnU9BHT7ivNSQw+TtNVDTA9Y1ZBmI8IXdMR/AHV4w/OOvNH3W
+	 v93y1mEgJuWVdFStCZ+4ClRhXIzMoB7s/T2B+OJRg8WAZntp8wjFFrbE/Px4cRO36Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798007750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007865;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=bxwtmg7heJ9/KEJbAxEpW5MVAGGJu0chaUe0oiFCNEI=;
-	b=cQkz9o9XKjpfC5khpcaoU4evBWTdgyzkCg7tej4hNaqBGmoOMsLE9H2J45rhzHqwb93S
-	 EhUmG4IIfqao46tmJgO70lFJeiDWEF9BE1T044Z4paPSRijhjDnbRcvNVTNrILqkIscbY
-	 HoTrsJpdcKQioKzaUAdAs7FSvdCBdgMuB6HoVVhFjH2SKw4vcILGZfLv0ShEnGZ+o96w2
-	 ghaBiG5+PpOU5/wHQMkhBu29pv16AzxxLsbV5Kmri4ZCXbYNnzQaeVatJSz4RzzwJhEgA
-	 9Q/my+xD0atwtUBYY+b1QPLaTVOmW159zIB2OMNjtrOrGBTiWjkuRYj+mQ76eEFgZfw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=EBgY8V/Pnbj7TicE/BBjmqLr6K4v4ljyDq3bYFV8msQ=;
+	b=NCwI+BPRNOHHMUFpVr+BQgxnkn2OfDGIYUQJ1Bodb+w8BkG4xSMWf1DooFhxFulOsl8B
+	 ytWFw0vw106fJV3nvO4uYxwDF8K88rb/sykH23NJGWOR+/FjaWxpllT38aylEtwnxbq9y
+	 ku7AhYFfoxrzUBus7XuHb4XXoi1pIKIcCm+7+7rtU0Itzkdcsuf3YNRJw0Sm5GdmsONwr
+	 sFvudpylC1QBxlbpIxehaht6gYC1X2D9p21X+p9BHyUfWHJ5+h1ItRxypO6ApatQ7htM4
+	 pNPphEsGPfE4440rUzfAogrqMI6DI3vCY/CQppJ0+UlFgugJ2U8yNWSExKxgq9aXe8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dNMH1aqm;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=mOlK9MeO;
+	arc=none smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B61606A334
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:35:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2B61606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6630606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:37:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6630606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dNMH1aqm
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce1525052a1so594556a12.2
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:35:49 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=mOlK9MeO
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so1969958a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:37:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798007749; x=1798612549; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=bxwtmg7heJ9/KEJbAxEpW5MVAGGJu0chaUe0oiFCNEI=;
-        b=dNMH1aqmqh0j+f1V0vgzNr32pw5KbNfZVza10jTGHOA+poD3YaiFjLHQjIi3z8FlAx
-         5yDzFCWkf+eUJlX0iWZU7dVcW9Whs9Q6ngMOaF/W+1qdDOXiwEmNloou1Hzt2CLpBdih
-         xAIZfG3DnMA29wkqThnP4SuHCXLeM1YeZQ5uZvMyi/tuy15W3NyL+mU9QxutBX6zABgU
-         2MjqW4XlBuejD+rRY6fDxSrChiKTjk7AtiGP8EHhL0BROgbAmWKGTSwi1KSH2Q4L1ET6
-         g2K93mAmtnLwKa9cfa8CZCReGZc1UOuZ/SDvYGjCVQg38gWsx4fqVuMQANqvPdc8Njt0
-         Wpjw==
+        d=bairaktaris.de; s=google; t=1798007863; x=1798612663; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EBgY8V/Pnbj7TicE/BBjmqLr6K4v4ljyDq3bYFV8msQ=;
+        b=mOlK9MeO/6B4BF644oGnkxInjqnKJbYwAg6175PMoW5cgFBLzp79ZO27RF4FTxmdJh
+         VFPY4obxLLQEM6/eiBdUdRWl374BOg1Dts/NLM3qVuc3hGoBnnJpWKVNsGnQlTF4GtXR
+         DW3CyX07anLrgwq1NOKKWCbSBzxGM4/N3qwG9RhI4by50NSar4Zky1pY9CuyTJN7X33l
+         ZHy3JmYELoX2b1ybrdajYXNTSHFiQU/4rV+4MGeSmiOOGWdkDArZ6yIaS7nQD+zAHnrl
+         csnsr3RO/Nab7R+dOiSptyX0Lna1bIaBQWVUhE+WzM/PufXu3rqUQNucKR0iSalYBETl
+         bfiA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798007749; x=1798612549;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bxwtmg7heJ9/KEJbAxEpW5MVAGGJu0chaUe0oiFCNEI=;
-        b=nMf4vprlMQCtNi80gVGhqaRQPnzhFOM5ngX1zNPDHmPH2R7qc7dzjAquTb7mnbEGwa
-         slMM/SwsuG3Syt4Lisfzt8H8+hccmfB/Jiiplyz2oF8mTpsckmBxpnHnVhXrWUXu313B
-         FH5sl06jjo+S6azxtbjey2T+nmt/F+zsZUgBRWxPMOUoXwKV3sjkXgkAinp44g8WwYX/
-         MuLoCKPLXtxXALpRHmZOpDvCY40xDvppfwWdJnqMSniOKuwi2FWerFl8vLB2h9UvQ/a4
-         ZKmsyyKon6wfFqmEX7o1rKVXHHIa3/mZjlLNe+CASDe0SDgVT3jHuvhj3TVwVA74Ig7V
-         B4cw==
-X-Forwarded-Encrypted: i=1; AL+hErGevl3/hUNZDfDhO8bHTIP8EPKNazQb5YsglVTyUHgZq13qDS7BHkl997S3waJcaTIcgJA1XRLpRA3ewVM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+THc6wJZQaObXacN/8ThQ94I226XmpERuV+IAkDol/QpiJ779
-	pzg/61KIYW+VnsphPmZJj4IavOBVxd5ZkL4E816gxMGJbZ27I8LhX6jC
-X-Gm-Gg: AZFdTZfDrqENNlM1ek8n6tOPmsUtLKcYsO36bvMqlJW8uVSIHRG/KdP72cuSpXPCCF2
-	jmtkJsA43D14zcbGtgseH9jrH6Py8U82l0OPK17Z3my0f1fBWkNAZGvHdYwUVM6y2kgKY56+/B3
-	GnHhkh1qA3riTV6HCix9S3fMwFl7ct2YGi5QLYUWYcOUejU++uOpUr1A2otwQw3ypp37sKcgKwQ
-	ksSqL75Sm6PVJfnZ3LqEo9JnQgyN/rUJ6EgBZ8xuvbQp6vT0btrM/tUEJZpk0243i9+0ptWkQjo
-	LZ1q3LfObLOMOAynaTnm1HZZ8DyfOp0yTwrwwfqLtWriGKoG5gPdnEOcvic3b7ub8TNveuaYH7V
-	1h593dV/7P5ky5QHn2U/RRv0vVBZ58HSQ5X4OV1Mzq2+9taI/QPOmweKeopv6nsUeJjzQuSiPu9
-	fhr/jknPMFocEGqlbZ2qOfRZMky4pKaf/xdWXLlerltKTH2gFJliKT3067TLSyl6S/LxbFCw8S0
-	Bv0SD1c3kd5aUK3mjmSGwPZQUmatOyvaoSvC3AD/dd1uSLj8Q4oSa8bJSjKHtzCwHswkJyDpSlv
-	Fgqpc2xheblzpRSSBgeC41PpHoaJ6LLLpLZG6LmHTpwzrMYC
-X-Received: by 2002:a17:90b:3b46:b0:3b4:f648:c41a with SMTP id 98e67ed59e1d1-3bbbb7e3741mr3760841a91.46.1798007748972;
-        Tue, 22 Dec 2026 22:35:48 -0800 (PST)
-Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6afb8aesm21573489a91.3.2026.12.22.22.35.47
+        d=1e100.net; s=20260707; t=1798007863; x=1798612663;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EBgY8V/Pnbj7TicE/BBjmqLr6K4v4ljyDq3bYFV8msQ=;
+        b=a/HASi/x74QsZ89cSZgyQZ9CzfW7eGycLFssZtNmFSnuXxbcyo//cAeC3HPNvzbT3q
+         5TfxCu/SS8hg6CPzINU/s1op4C2n4mMU7SFU1OZhigt+vBez/jvpuci8QLgRF3SL/DlK
+         uKJuRkhDRFZX88BQWe1HyHWl0QsfSbdhOZLhrG7VJie4f/PT9tsv/ErzhsetAhs06MXg
+         tFDiqECepbVAgzuLpxXa/qqxgCe/E5xs/Cjqe71btT7Bf1jL7aBU9Oe0HuwQFdpbbmed
+         RZb9TGoKD/nBgHPD4adB9CoNQsk2sMzHlJ8SF0X2vCPS8cQZkGWLoSiSoQFOLHlC4S2g
+         /90Q==
+X-Forwarded-Encrypted: i=1; AL+hErFDYMS3KDyKd17oFJxnROZLg+IZD47Z+t7olC+y8ROAJ2zRor1tsHFmbHuGCmleC2OnZsb6YAvMY7XmwKs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGauTaMZ5RE2JREykHVgRm+wzh2hYX+NNFPvPN8ofCuZ+17fQU6
+	hI5pR/Sx62rh+5rNuDhDMKuwL+zU5fGth036gW1wLYkJH9J4Ho7Q2vZMqPVNj7VSpA==
+X-Gm-Gg: AZFdTZeQP8Cg60LmqGQhuy4AzdO2NsbtBHQZ4EcTDOWlExTyBu7AIurHrocedKtXAQT
+	eZyYm+v0vBQ8HbucIvk607ZXSLeWpP8IU2O+x/EqKkU5hlTYsak5uM2ewN/Aa440sGaN0oSk0mG
+	/jh9Ms2x+EkxNiPr/ENHWi63553gGDtypwy+zJFj9uRzfin35Ui5Fh/QK5UbYjkyflMBdkeqpaN
+	2ROGBG8JDTbTrQpgeWJXhTmizWLuk7DqIV7pxP9/rNdix74x6ymiz/0df2vXjG+vJ4VXHttVh/8
+	HYaJo7EAHxjkgUOK44woyT/FxbHVnh8/yohciPVfCDqGiv4CKYBa27b1LZJVB27TlAPRjUwKa3d
+	e01rPvJcOUoCGZZerUxCKL0aWBGaVeslfce8YTuz7vC1/GBESuGMv1jx2OxGy0Uib4ODtOc8qsG
+	X7J8JqnK509dIaX1BMBHEtheJdwO3etG5dOoW2vjDHblOe1A9bD0sBhnZqCdgY2Z/Y8IN8qmq3o
+	CA8CMhN/b9hf9MJhj5Xqn4A6ZKAUtxTT9yPRN6zv5yrmfeq7Q+JmdpI5PpyafW8+qom/FdNX2b4
+	zHpmTgz80g5RVDxjMN3ljy7oVXwEooYVSa/rO+XCQYB7N2Z3MwqkHOZnn1vBvkn/D5gDTkprWgE
+	gRNSqV8doL2wEzWtuPZL/j3ysLJXaKpQLWgeydFVgYGBDvi84HjMgXZAlt4lXkBHwrk3pU58Mpl
+	rX+AJNR1CK5arb4RM57NXVWgGPwwUbYZZjhCWrb2FcDe1DztBVi/dx5CjnweWlZhGzCADVGna3w
+	mfJhzSW5S19eh7B4QK2jmUFzglItBYppL5JsFalrFt7dgswYh0RkK/7/H70si1gwPSikXZU/F+K
+	wM2TEk5qu2IPPEvzNmIbCU762P6rFeKL7g==
+X-Received: by 2002:a05:6402:c193:b0:6d4:f0cb:68fe with SMTP id 4fb4d7f45d1cf-6d4f0dab6ddmr195004a12.15.1798007862974;
+        Tue, 22 Dec 2026 22:37:42 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2b6931892sm1447816a12.12.2026.12.22.22.37.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 22:35:48 -0800 (PST)
-Date: Wed, 23 Dec 2026 14:35:19 +0800
-From: Inochi Amaoto <inochiama@gmail.com>
-To: Junhui Liu <junhui.liu@pigmoral.tech>, Han Gao <rabenda.cn@gmail.com>, 
-	Guodong Xu <guodong.xu@oss.qualcomm.com>
-Cc: Yixun Lan <dlan@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Anup Patel <anup@brainfault.org>, 
-	Inochi Amaoto <inochiama@gmail.com>, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, Guodong Xu <guodong.xu@linux.dev>
-Subject: Re: [PATCH v2] riscv: dts: spacemit: k3: Mark the ACLINT SSWI and
- MSWI nodes as reserved
-Message-ID: <aytqZxf5k7F14546@inochi.infowork>
-References: <20261222100347.4022361-1-rabenda.cn@gmail.com>
- <20261222100907.4023978-1-rabenda.cn@gmail.com>
- <DNRRE1NGZFE4.2KE5S2C1CI753@pigmoral.tech>
+        Tue, 22 Dec 2026 22:37:41 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	ath12k@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Manikanta Pubbisetty <quic_mpubbise@quicinc.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
+	Ramya Gnanasekar <quic_rgnanase@quicinc.com>,
+	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
+	Jouni Malinen <quic_jouni@quicinc.com>,
+	John Crispin <john@phrozen.org>
+Subject: [PATCH ath-next 0/5] wifi: ath11k, ath12k: RX fixes, part 2
+Date: Wed, 23 Dec 2026 07:37:34 +0100
+Message-ID: <cover.1798007841.git.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,92 +108,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNRRE1NGZFE4.2KE5S2C1CI753@pigmoral.tech>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 23, 2026 at 10:33:03AM +0800, Junhui Liu wrote:
-> Hi Han,
-> 
-> On Tue Dec 22, 2026 at 6:09 PM CST, Han Gao wrote:
-> > On Tue, 22 Dec 2026 18:03:53 +0800 Han Gao <rabenda.cn@gmail.com> wrote:
-> >
-> >> Hi, Junhui
-> >> 
-> >> On Tue, 22 Dec 2026 16:51:46 +0800 "Junhui Liu" <junhui.liu@pigmoral.tech> wrote:
-> >> 
-> >> > Hi Han,
-> >> > 
-> >> > On Mon Dec 21, 2026 at 11:08 PM CST, Han Gao wrote:
-> >> > > On Sun, 20 Dec 2026 07:22:16 -0500 Guodong Xu <guodong.xu@oss.qualcomm.com> wrote:
-> >> > >
-> >> > >> The K3 has two IPI devices in each of S-mode and M-mode: the IMSIC, and
-> >> > >> the ACLINT SSWI or MSWI [1].
-> >> > >> 
-> >> > >> In S-mode the kernel uses the one whose node comes first in k3.dtsi.
-> >> > >> Today that is the IMSIC, and with the SSWI driver built in
-> >> > >> (CONFIG_ACLINT_SSWI=y) the SSWI probe fails on each boot:
-> >> > >> 
-> >> > >> [    0.000000] riscv-imsic: interrupt-controller@e0400000: providing IPIs using interrupt 1
-> >> > >> [    0.000000] irq_aclint_sswi: unable to create muxed IPIs
-> >> > >> [    0.000000] OF: of_irq_init: Failed to init /soc/interrupt-controller@f181c000 ((____ptrval____)), parent (____ptrval____)
-> >> > >> 
-> >> > >> With the two nodes swapped the IMSIC fails to initialize instead, and
-> >> > >> the devices behind it get no interrupt.
-> >> > >> 
-> >> > >> The IMSIC is the IPI device of the ratified AIA specification; the
-> >> > >> ACLINT SSWI specification was never ratified [2].
-> >> > >> 
-> >> > >> In M-mode the firmware uses the IMSIC: U-Boot sets the mimsic and
-> >> > >> maplic nodes to "okay" for OpenSBI [3], and with both the IMSIC and the
-> >> > >> MSWI enabled OpenSBI reports [4]:
-> >> > >> 
-> >> > >>   Platform IPI Device         : aia-imsic
-> >> > >> 
-> >> > >> Mark the SSWI and MSWI nodes as reserved, so that the IMSIC is the IPI
-> >> > >> device in both modes. The MTIMER node is not changed.
-> >> > >
-> >> > > Out of curiosity, why can't OpenSBI handle this dynamically via FDT fixup by
-> >> > > marking it as reserved?
-> >> > 
-> >> > I've not checked the OpenSBI code yet, but even if OpenSBI does this, users
-> >> > may provide a separate FDT for the kernel rather than reuse the one passed
-> >> > by OpenSBI. And U-Boot may not apply the same fixup to the kernel's FDT.
-> >> 
-> >> When this DT is passed to OpenSBI, what action should OpenSBI take?
-> >> Should it simply ignore the "reserved" ?
-> 
-> Yes, the current OpenSBI code simply skips it. OpenSBI only probes a
-> node if status is missing or set to "okay" or "ok". And I checked the
-> code, there is currently no fixup logic for ACLINT IPI devices.
-> 
-> >
-> > My point is that OpenSBI should be the one to decide this, as whether it is
-> > accessible to S-mode can only be determined by OpenSBI at runtime.
-> 
-> On K3, the IPI functionality provided by MSWI and SSWI is duplicated by
-> the IMSIC. And as Guodong mentioned [1], when IMSICs are present, AIA
-> uses the IMSIC for IPIs and makes the traditional software interrupt
-> mechanism optional for compatibility. So I personally think it is okay
-> to simply mark MSWI and SSWI as reserved.
-> 
-> [1] https://lore.kernel.org/linux-riscv/dae3d6cf369264b2aff9defe3089cb0b.guodong.xu@oss.qualcomm.com/
-> 
-> Best regards,
-> Junhui Liu
-> 
+These are RX fixes for ath11k and ath12k on top of "wifi: ath11k,
+ath12k: RX fixes" v5 [1]. I found 1/5 to 3/5 in a code review with an LLM
+(Claude), and the TKIP bug while testing AP_VLAN interfaces.
 
-Hi,
+1/5: ath11k reads the RX descriptor from freed memory when an MSDU
+does not fit its first buffer.
 
-I think there is a semantic problem. If I understand the case correctly,
-it is better to mark the device as "disabled" instead of "reserved".
-The status "reserved" means there is someone already occupied this 
-device. In this case, I found no one does this behavior. Following the
-"disabled" status is more accurate as the SSWI device is not available
-when there is a IMSIC.
+2/5: ath12k does not return the link descriptor of a fragment it drops,
+the ath12k side of 9/15 in [1].
 
-By the way, as we can not use SSWI with IMSIC, removing this node is
-also a possible way. Just as Anup suggested.
+3/5: an EAPOL frame inside an A-MSDU reaches mac80211 with an 802.11
+header the sender wrote.
 
-Regards,
-Inochi
+4/5 and 5/5: with frame_mode=2 a TKIP station connects, but none of its
+data frames arrive. With 4/5 they do on IPQ8074: 10 of 10 pings from the
+station get through, before none did. The frames to such a station have a
+bug of their own in this mode, which "wifi: ath11k: give an Ethernet mode
+vdev Ethernet frames" fixes in the AP_VLAN series I send next.
+
+[1] https://lore.kernel.org/r/cover.1797994596.git.julius@bairaktaris.de
+
+I used Claude (Anthropic) to help write these patches.
+
+Julius Bairaktaris (5):
+  wifi: ath11k: find the RX descriptor again after growing the MSDU
+  wifi: ath12k: return the link descriptor of a dropped RX fragment
+  wifi: ath11k: drop an EAPOL frame behind the first MSDU of an A-MSDU
+  wifi: ath11k: give mac80211 802.11 frames of a station without decap
+    offload
+  wifi: ath12k: give mac80211 802.11 frames of a station without decap
+    offload
+
+ drivers/net/wireless/ath/ath11k/core.h        |  1 +
+ drivers/net/wireless/ath/ath11k/dp_rx.c       | 12 +++++++
+ drivers/net/wireless/ath/ath11k/mac.c         | 13 +++++++
+ drivers/net/wireless/ath/ath12k/core.h        |  1 +
+ drivers/net/wireless/ath/ath12k/dp_rx.c       | 25 ++++++++++++-
+ drivers/net/wireless/ath/ath12k/mac.c         | 12 +++++++
+ drivers/net/wireless/ath/ath12k/mac.h         |  3 ++
+ drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c | 35 ++++++++++---------
+ drivers/net/wireless/ath/ath12k/wifi7/hw.c    |  1 +
+ 9 files changed, 86 insertions(+), 17 deletions(-)
+
+
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+prerequisite-message-id: <cover.1797994596.git.julius@bairaktaris.de>
+-- 
+2.53.0
+
