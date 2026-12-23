@@ -1,100 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798025049;
-	b=AOlJBH2CZEH2O1EYtNaOooi0i1roSih3M2Z5exjHKHGTq3CchaB9eN8UN7hFTantNUbD
-	 djVWFuzJZfZlF/5rZvAUxBbe9z2I4UPWdkwcmdZWxPWPFXZMtMz/ujE1LNtfwyGogNxuL
-	 pXZo7/1rbos3dnRLzev0cJ3pNDAHOcOHn6N6sagDGQTsUz0dV0pyNxmxxFdkGB58o9AMt
-	 uCX2kUvlN2TSopzPLlCvJLZ/EDzVl373Ol5POy/92pZOA2zO4rOJ8/CiT5wUjvjrU8fIy
-	 rd13gfPTYLJRqvTh09xaPCb9gqOBdsYMwxsKfR+N0eDZb3fHPXGGWm2EPy+9EcYvScw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798025049;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=+/DTmzbgPDgoyGymPGFQA1ZEVz2dQGdjR6X30eyBWZs=;
-	b=wa3l2ZCAK95Q2kd6hBCMRlvnQ+FdF6Rx67LXItj6+lYjvVkamRlhJkld/aaaAclOAl53
-	 U6ZXZRTRlsrLdaRz1VIoRSzJngU24/jhGgXaS9/9A1YUW06ijsAB/b72wyhEwqoV3DdE7
-	 4sK18ah8VLYsMYqQOcWNJYvipwNfPcqxPoX2nlYXXp+qX3emWm2v3dUNMTDtlIi8vRW76
-	 L4hf9yUcLYlXlYd7mBgU4ZSr08FwyVqWgzLxVtd3AR5owMtTMtgU8vy4Oim/kO+tFMa1o
-	 xUSwY6vP9buyQfmGwWlBJH2jxLKXTderrcSPxGODjSYkBfe5ykQtMfd+xSCpMbnnaPw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cj6Yk01X;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1747606A336
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 11:24:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1747606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798025078;
+	b=SCpesGsKBYssBqvU8HwJiXwJ5ep0CKSWf799XwC+FMHlc1kbtipCpMW9DqO8F3nAIGxb
+	 r4xGTHvCaXBj2V/0HD1MkZsI2hjQkZflxqxr7p6TKKvJYx90oJDnARjsUvFrNIrXmkrKS
+	 o+N0qdurMuNXWrcYKQwbcWu3G7oBCcA9cbRmeHzmy3lh26qmcZ7w53q/RqUDI2XKXrUhh
+	 thnbVUeSX5emICZ34joPXlNwn+uxEuFMRgSiO8jThC0oW/lh1zu9g1IcG+GzvZPTJSnf4
+	 pG7SRnPZPgtPxymJ45bz6Dq6A+2bT4GFioxk8+W3G20WR8iBonEgnST/Mtgp1OTpqpg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798025078;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=YCJda5ZaOJ9k4aWJQKgc64/JjtDXG9nzPV+PNvh34Qc=;
+	b=2QPLboExU+nXC7vpoPhdiDmu7mWwawAbNSjNhT5e7sTjMx3w1Jti7JUeLvgLjK4MURd4
+	 70d49lTI99VX1/HARHukGZV1gvpmHiROdZMGlw/spM08OnbJC8R3ZsEiEpBtLaf7VabSS
+	 7ywcJWIBiyWE0mNtUqefPfTKLTQwlKPsh/XOFkvHnv44tf6bnEXfehOjxDXbcmfu6R3Kv
+	 ROxx/yP74msmYZA/YOGgY+TP5N3z8/1Grye+6zG9L0MwnpWDF1fx9vy4rpUPccVGoOS2/
+	 EXDQY6pddBOHmGmsmdZWoj3bNUJKzR0B4yRaTWTqUcocQAaIqfnV6De3e2ToGhIJQmw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Nucd8na7;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1D0A1606A31A;
+	Wed, 23 Dec 2026 11:24:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D0A1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cj6Yk01X
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-681ea3db2b7so1560978d50.3
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:24:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798025048; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LygkzoEOtShbOzZvuvQQoL8bXwNb7NKkTEH7rJHHFBYVBZGGlwFeMvDdNSq1fIM9kb
-         PRAPYHqn0vaa8dwILeH9Prm8DPUnVKyhOxk9fvQ2t2vBmxYrE5q2NXeUFSvIIAlCCoYr
-         JbwBOtQuthK1kCCiIpPKhXzhHvCfAp76n+IVVoSO8qYvcqFgPZ9m3/XaChZpnsEDm+Dc
-         JjyZ+8mPSMvbgd1tgTojFq5b8k2n7+oBIBf5mJvlnJN8mzBFJHdTePZdTeMA016lhyQs
-         lb5kgpoMQVOnhlUkHMZP0OAwVHrbW5+Cl3EqkAY+e+NlXHWR0QL38MdFBzxtgGPmLghG
-         H4EA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=+/DTmzbgPDgoyGymPGFQA1ZEVz2dQGdjR6X30eyBWZs=;
-        fh=NJQLvxpiyraZXuKypMC0t0i+3cFrrU/iWvAD6x8dBN8=;
-        b=F7fo7CsPLFjxB+ZMrtqfg2eh2IVrYLemEBRvH8SGK2njJsrCyYwh5sXsqsyDW3SGO4
-         zxzaj4+6MhAl2S8PwR5bEDrXrQVN1IrrrMd/9ytNPSME5bANZuThFqzSFWJaap64iixZ
-         PzU7YlzdZ4qxFP8ttWGj03UqsC3PIewBMyz4sqVr+aSbyNJVkkne3/+yC489G/lf+cvL
-         oA9JJ6pY6ipl0Q8suxaTvN+6Sxwj8kl0wQtkhH0bKq42jZjgd4ib8Oe3vabBpua7l4Qr
-         VFW8mzSWMBulEA+003Iy9K7+Hh/u7lCCr9+oY0a1aA9g4WMPtLxNMJrgMqTgj1NBDHRP
-         qv4Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798025048; x=1798629848; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+/DTmzbgPDgoyGymPGFQA1ZEVz2dQGdjR6X30eyBWZs=;
-        b=Cj6Yk01XaTy2DcuxQ+3Fi2hyZ9xqiOSnX592DBuNwKveFwYpQzY/twDYW6vn73bVbF
-         WZDroOm3BBd68KC6GGy9o07ywaHc8Xv/DXkndIy2mww8E28LYAEMm/DGMYljgIKBxkxL
-         D/wByHBrxndvZU8OzwE5Vzd/Qyj8pw4I4QPGgLd7AdPNo48mNBtPURNLmBgneSmS7qNw
-         t2hOmclueCXSTgs+Gj7agQUuITKaPSPZWnjJZmeycuQUT6KYOOXCbTXZ8R0IiTNX3Ry6
-         FjKXANZBqembk4E3mC3J6YkdJfjBGG54aptytWpwtLr/i14lzDT99GrDaZSvaBpoJRKC
-         UwOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798025048; x=1798629848;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+/DTmzbgPDgoyGymPGFQA1ZEVz2dQGdjR6X30eyBWZs=;
-        b=SoN4YraAeC44YEzyWjYqIYQ/VErywDJTZ0AedrSm0CU1TPlswE6hyM9sbzctxwC+3q
-         oSNWi/MAfUVL/HNiP3GA4kBSFNPQMbGQP4KfelPHABeL8qEpH8NNi0gobb/DMG4vsK6t
-         GTRbYs3bFhbunjUkvKYWjrmeiQFBh4az1mlbgq/IDMlSeYu8HnX4LPxizMdIGRwCA3Wo
-         xFgCbXsgwJprhqKviJp51M/daB7oZA7l57t1O7QTgPInncBcx0oQoAPzmo1vDVCR5Ss6
-         4LywIbXshulmAdslP90tfu/JwSOshiBslE2X56uYUkPy9f4KL4DY1D+CAve7QjQgUTBm
-         zq4Q==
-X-Forwarded-Encrypted: i=1; AL+hErH7Q+1nw0Rd+glF8kVnvPlwxPoonTzwkdNPDvtWZwQqrelDDcbqOSZCIEuJWsj92o9woqX6Ym/GpJ16ZXU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLloarZjCR74kUy7oL8vG0nFqpMq3rxuxEWZU16dZhTQqrq4uX
-	e9cICSLgJ7+YDIRPtAT8r6Su0yiofTICY+FI/9dh42jkotaYNsrVpn95/8FHu4MaR5CBqPlq6Dw
-	GrswnekcN+kYW/wESE8HTpxaG29bzD6I=
-X-Gm-Gg: AZFdTZfkUqTVIXM/E49xO91nw/uwrotaAS/h4lzLMCJlG+NCxhKL1eiPmVHRcByJe9a
-	9cPkfxrEctfVoHe1FsyEbyd2vXUMIPk8YYvVl9+Vpe6I6du5+EVJNe2icvuH8QLrJIcywkLgBe6
-	8HlhjaY//UxKn41LWxYtxHRdM1dTMpQXYc0Hdc93b/GZE5jg9SY0wUbZwAYD9LulWRhh/Low8CU
-	iwMkJ12hfWE98+oiyPeFTcWIwW4ZYHBvW6g2dRQt/6SZcoSxF+TJ7vZkylsRdPlCDcDPOsHfLdv
-	1E8w47AFUArdwaG/cC+R+spT/UzZA9cCWNOUjXbnhmOk4TACwulXWyh08d5ViJpnMSEiNAnqiV0
-	HcRUEAh9Gy+JzQqZRHyVd9SUIoEb6JDq5uu5VOAk98SKehYAk0AasC0IdGhqHGKkcE1SSGrmO5T
-	Ce+H0yIbG6J8nhIvMK/3ibxitvs+Th9Y2C0bAqGX4IjVg=
-X-Received: by 2002:a05:690e:458a:20b0:681:e818:d87e with SMTP id
- 956f58d0204a3-6820eb83d0amr931306d50.83.1798025047832; Wed, 23 Dec 2026
- 03:24:07 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Nucd8na7
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C1908152B;
+	Wed, 23 Dec 2026 03:24:34 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0A30B3F85F;
+	Wed, 23 Dec 2026 03:24:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798025077; bh=LsYX94aKuqSex2c62KHuWrICHt4o3sGeOeG1N8mHRZo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Nucd8na7KEsf7BggyIcnt+WCsBTHNQkmU9e0/vFvwpGwaCT72TaScZq1kby8cKUMC
+	 KcrzsCsnb5xbF2aD9EAGo5/+9mlR4Hky2Ddz0ADddiyeBB/RfC6rLCr+mFaB4Gi5uN
+	 TuqsSqmDRJGpKiiANUdF2XltvbcbuzUBz7LITDlA=
+Date: Wed, 23 Dec 2026 11:24:34 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Liu Chao <liuc63@xiaopeng.com>
+Cc: Robin Murphy <robin.murphy@arm.com>, Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Lin Qiaojie <linqj@xiaopeng.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] perf: arm-cmn: bound the DTM offset of a watchpoint
+Message-ID: <20261223112434.GV7232@e132581.arm.com>
+References: <20261219084644.1667953-1-liuc63@xiaopeng.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,29 +63,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222190603.2223-1-veghag@gmail.com> <179802181896.70096.2257902671314865134.it87@gmail.com>
-In-Reply-To: <179802181896.70096.2257902671314865134.it87@gmail.com>
-From: Vegard Hagen <veghag@gmail.com>
-Date: Wed, 23 Dec 2026 12:23:56 +0100
-X-Gm-Features: Aa3M54pRb9QSvAPoJPEwjkReO-t4d5DDHSFyv_MyVQj1YmHYp5qdOgNqIWMByNU
-Message-ID: <CAP-OWdomyZW4LLne_WdbNYKMz2VSU95YMRma4KgHGwSe36XBSA@mail.gmail.com>
-Subject: Re: [PATCH] hwmon: (it87) Select register bank 0 on IT8613E
-To: Jerome Tollet <jerome.tollet@gmail.com>
-Cc: linux@roeck-us.net, jdelvare@suse.com, linux-hwmon@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, yahoo@perenite.com, Brian Mak <brian@bmak.me>, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219084644.1667953-1-liuc63@xiaopeng.com>
 
-> I can repeat the same check with v2 once it's posted.
+On Sat, Dec 19, 2026 at 04:46:44PM +0800, Liu Chao wrote:
 
-Thanks for checking. My guess is that your BIOS leaves bank 0 selected,
-while the one on the ODROID-H5 leaves bank 2 selected.
+> @@ -2006,8 +2007,12 @@ static int arm_cmn_event_init(struct perf_event *event)
+>  		if (eventid != CMN_WP_UP && eventid != CMN_WP_DOWN)
+>  			return -EINVAL;
+>  		/* ...but the DTM may depend on which port we're watching */
+> -		if (cmn->multi_dtm)
+> +		if (cmn->multi_dtm) {
+>  			hw->dtm_offset = CMN_EVENT_WP_DEV_SEL(event) / 2;
+> +			/* An XP carries at most three DTMs */
+> +			if (hw->dtm_offset > 2)
+> +				return -EINVAL;
 
-It would be very helpful if you could repeat the check with v2. It also
-changes when the temp*_type attributes are shown, and I can't test that
-here because all sensor types are disabled on my board. All three should
-still show up on yours. I will keep you on Cc.
+Is this check necessary?
 
-Thank you again for taking your time to look into this.
+I think the check against dn->dtm_count below should be sufficient.
+It would also avoid hardcoding the maximum number of DTMs per XP.
 
-Vegard
+> +		}
+
+>  		hw->wp_idx = arm_cmn_alloc_wp_idx();
+>  		if (!hw->wp_idx)
+>  			return -ENOMEM;
+> @@ -2035,6 +2040,10 @@ static int arm_cmn_event_init(struct perf_event *event)
+>  			hw->dn++;
+>  			continue;
+>  		}
+> +		if (CMN_EVENT_TYPE(event) == CMN_TYPE_WP &&
+> +		    hw->dtm_offset >= dn->dtm_count)
+> +			return -EINVAL;
+> +
+>  		hw->num_dns++;
+>  		if (dn->dtc < 0)
+>  			memset(hw->dtc_idx, 0, cmn->num_dtcs);
+> @@ -2668,6 +2677,8 @@ static int arm_cmn_discover(struct arm_cmn *cmn, unsigned int rgn_offset)
+>  		if (cmn->multi_dtm && (xp_ports > 0xf))
+>  			arm_cmn_init_dtm(dtm++, xp, 2);
+>  
+> +		xp->dtm_count = dtm - cmn->dtms - xp->dtm;
+
+I find the following expression slightly clearer:
+
+    xp->dtm_count = dtm - &cmn->dtms[xp->dtm];
+
+Thanks,
+Leo
