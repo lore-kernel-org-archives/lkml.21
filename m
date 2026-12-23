@@ -1,90 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797994499;
-	b=rAzTrq1FS4CV4L2l1zNY2JMHEhuiA+PG91FdNBaZxmiSq3PGKiiC6G200N9b5sENjElR
-	 SRJakXKHi5T5qHAePoqasdy65hdHd4pg20dMkfiDNUbHp7JvyS1lZt//kYRcwAWTM2QkX
-	 Yl7SJ7XEeB++gNSEsj6VRTCVSrPSL+5rT5bU0t999/+D7MeT2jO/sBeHZNBD6hFTZ+JVw
-	 RI+ShAI0shBbHeTaK3LQDbmq98Pj/Dihzv1ceIX76zEJ4yfQUcVjbwxcDEVKiChuJoi37
-	 +9cJKlO/0CEbTQ4kFlz3zkU4TCYAanRe+qmYy2vPjhaY47HMkCZsbudIinwYlSUcOnQ==
+	t=1797994560;
+	b=t64CbZVjJ1jp/kj9LmRv2KyGnGb7Y411KL5DgasuWek4aN4HqUTDpFrvM6wTQhzJKMKu
+	 EaxClZvfmHRi3Z+eNwOnpC2+eXO+By0f8uhmWqO8/v6UjLtF2R3OwF+qymZnCPAorsprP
+	 aaIvlWKcvdx3CmDhvPk6WqsKWSGErDxJOJ0vGr2iPKqfk0M6XwRGRKzzponWSoJxGGDuJ
+	 QIKKbLVpQk+T57nBwuomzr7Jmip79tzusT5dVm3Qi9PrOhpkE7Io1a5a5bIJq8SYJASLY
+	 WZkBhg22JEesZNWbEM6hTbt+REnLmYgljh2J+LC4FXSIOio8/fvHA38jUg0cSh2o/hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797994499;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=esLhFFdRZxzCGOzWNRBP7cLQQui5g2I3XuEAaua4BWA=;
-	b=0vvZ20PJP/uBSSCn4nsNk8soJtXR2dmZ9VjRfQy58wsMTTz+O3f/fk451LhMAiZBuncg
-	 tQh+1izlzM+e+5cS5BPCKCg+AyC/rhQ6HK4R5+J6oEkPZ65E+bDGPzthubv1HmNn8GCuI
-	 tgFF88dU7aJY8VDBCvVoFVe+Dxxl8b8jd40e3Z87rEg7RrdXo4JgXeK9zJ7UafcBH0p6C
-	 W0dqW34dbLZBJkMnilNH2vecrU7YTOw9G+s0/Sdew6k09+D9s0eC7yT0CkiRQUcMTX26l
-	 vb7QqUMAcIEYvUTLT8TVnfN8NISqIbl+JBXA/NSA5sr2kny/nKbkivnGn17UluMWpVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797994560;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=HtkzNRT+uSmGhS5hNd03nq5auH2trle9IZaHOJbcU9s=;
+	b=x0zEBmZP7EcyNUkT5crIrNf827WExhJ7kMxha/rMrI+GdJGlE2x01nmK02Tj6ccGayB+
+	 hJp4RZmwLAijJ+7MNkdHMAArWsFIt16feSkgkdX4yvIAUOXaqZO9Fvl8/M5xyxObRFr6/
+	 frkalpr6z5S596O9YqtKYe3GepNyTdph8w+amQBTQrM6VW76drA1e7zi80EpTWYaUP8U6
+	 nTlbvg8a4p2AuN8p/Kju2zM8ScZd0el3SzfE20vXCag35VROhIaB2cSpHJXso+GTMFjLj
+	 MRD8Xvl5SDLHjIOXzeXqA4lwCWDRwZfRFy0VyKmaT1E2AmIydFInymaioND+BFigopQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realsil.com.cn;
-	spf=pass smtp.mailfrom=realsil.com.cn;
-	dkim=pass header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=c2NCD4dB;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC57606A31A;
-	Wed, 23 Dec 2026 02:54:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EC57606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realsil.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realsil.com.cn
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=UdLLI+WM;
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8DE7D606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:55:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DE7D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=c2NCD4dB
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BN2rRAL12234467, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realsil.com.cn;
-	s=dkim; t=1797994408;
-	bh=esLhFFdRZxzCGOzWNRBP7cLQQui5g2I3XuEAaua4BWA=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=c2NCD4dB0Ic+jIgZooHdT0PNBYo3VFmdavdCiYIfceZPbZctPArj9e7uNVDROz6mg
-	 Az2YZV7rpJMqLAZD+9nRlFvCTBIe98pHmjtAgoroQ/1yRduwQ1FzZbIfG+ePhH2UqO
-	 /8WqTTsEME7LiTKyLbYI2n+ub5ipsxM1GsRKdnOppHG7/cXqwYiq0cpLw9oFVnlryr
-	 JwMtGaCpFCFR6B5jH4uE2DzuRPhYJEo3XXY1DT3IpTlcvVe1Cw2nuRYDBUkYn+kBPf
-	 M6EkTWlHyN++W6PgBmRTJVylYisXqzYlN4XtRNr9AuLpzwcfgCPowYp9keqX2xyZO1
-	 N+5MZKMFOj5XA==
-Received: from RS-EX-MBS3.realsil.com.cn ([172.29.17.103])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BN2rRAL12234467
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 23 Dec 2026 10:53:28 +0800
-Received: from RS-EX-MBS3.realsil.com.cn (172.29.17.103) by
- RS-EX-MBS3.realsil.com.cn (172.29.17.103) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 23 Dec 2026 10:53:27 +0800
-Received: from RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) by
- RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) with mapi id 15.02.2562.058; Wed,
- 23 Dec 2026 10:53:27 +0800
-From: Javen <javen_xu@realsil.com.cn>
-To: Jakub Kicinski <kuba@kernel.org>
-CC: "andrew@lunn.ch" <andrew@lunn.ch>, "hkallweit1@gmail.com"
-	<hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>,
-	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@google.com"
-	<edumazet@google.com>, "pabeni@redhat.com" <pabeni@redhat.com>,
-	"nb@tipi-net.de" <nb@tipi-net.de>, "maxime.chevallier@bootlin.com"
-	<maxime.chevallier@bootlin.com>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "daniel@makrotopia.org"
-	<daniel@makrotopia.org>, "vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>
-Subject: RE: [PATCH net-next v8 1/4] net: ethtool: tsconfig: allow selecting a
- provider
-Thread-Topic: [PATCH net-next v8 1/4] net: ethtool: tsconfig: allow selecting
- a provider
-Thread-Index: AQHdi5Yr03lKQ5SsJU6GjxK/XoUlyLdkYAAAgAKy9TCAAe9CgIAA9cpw
-Date: Wed, 23 Dec 2026 02:53:27 +0000
-Message-ID: <15b6faa82d134906b2ff17dfbd668c26@realsil.com.cn>
-References: <20261214064136.617-1-javen_xu@realsil.com.cn>
-	<20261214064136.617-2-javen_xu@realsil.com.cn>
-	<20261219131934.7a36dbf3@kernel.org>
-	<b72f392c972347e8a60937794e27545c@realsil.com.cn>
- <20261222120511.59be4527@kernel.org>
-In-Reply-To: <20261222120511.59be4527@kernel.org>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=UdLLI+WM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=HtkzNRT+uSmGhS5hNd03n
+	q5auH2trle9IZaHOJbcU9s=; b=UdLLI+WMPr0+jUk585GgM6iqpBR8BXSmLisxV
+	CiiWRddZ1pxQ50gaoEDeBU9q8/38E4oRjY8Cn/6sCTfJi6MqOWpoFFemJ4AVYq+R
+	6OntfEsYP4iVzL+SQR3BOPO7G/SJSbFonrWI2qpndkog5sO6Y7pnObBM5ilw0dce
+	gxsshI=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app1 (Coremail) with UTF8SMTP id Bg4BCgAnGCA0OCtrWNTBAA--.3181S2;
+	Wed, 23 Dec 2026 10:55:48 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.96.95])
+	by mtasvr (Coremail) with SMTP id _____wB3f18yOCtrTcIfAQ--.3910S2;
+	Wed, 23 Dec 2026 10:55:47 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To:
+ Stefano Stabellini <sstabellini@kernel.org>, Juergen Gross <jgross@suse.com>
+Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+ xen-devel@lists.xenproject.org, linux-kernel@vger.kernel.org
+Subject:
+ [PATCH] xen/pvcalls: avoid holding socket_lock across passive socket teardown
+Date: Wed, 23 Dec 2026 10:55:41 +0800
+Message-ID: <179799454115.30141.12757142602307221546@whu.edu.cn>
+In-Reply-To: <2a985161-27c3-0a71-7baf-a304cfe6f596@kernel.org>
+References: <179792717634.243262.9598188321358830915@whu.edu.cn>
+ <2a985161-27c3-0a71-7baf-a304cfe6f596@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,97 +68,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-CM-TRANSID:Bg4BCgAnGCA0OCtrWNTBAA--.3181S2
+Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxGF43Wr4UJFyxtF45Kr4xXrb_yoWrGFW3pF
+	WfCF45tr4kArnavFsrAanrWFWFvw13t343G347G3sIyr4DKr48K3yjy3W0vryjyFWkXw47
+	Jan8Kryakr4qya7anT9S1TB71UUUUj7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPvb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	126r1DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Av7VCY1x0262k0Y48FwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48J
+	MxkF7I0En4kS14v26r126r1DMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74
+	AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMxCIbckI1I0E14v26r1Y6r17MI8I
+	3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxV
+	WUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8I
+	cVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aV
+	AFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuY
+	vjxUS-eoUUUUU
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYKCGsql+UVtgAAsV
 
->
->
->On Mon, 21 Dec 2026 06:36:23 +0000 Javen wrote:
->> >> when the device already has an active time stamping source: a MAC
->> >> implementing ndo_hwtstamp_set(), a PHY flagged as
->> >> default_timestamp, or a previously selected dev->hwprov.
->> >>
->> >> This patch makes it possible to select a PHY time stamper on a MAC
->> >> without time stamping support. New phy drivers are expected to rely
->> >> on
->> >> dev->hwprov rather than default_timestamp.
->> >
->> >This lacks context. Why do we have to select anything if there's only
->> >one option? Cover letter also doesn't explain. Please improve the
->> >explanation, and answer the unanswered Clashiko reports.
->>
->> Kernel uses the MAC as the time stamping source and new PHY drivers
->> are not allowed to set default_timestamp. So on a MAC without hwtstamp
->> support, the PHY cannot be auto-selected and has to be selected by
->> user.
->
->Not just this, but also why can't this happen automatically!?
->
->Please note that net-next is closed.
+backend_disconnect() acquires fedata->socket_lock and invokes
+pvcalls_back_release_passive() -> destroy_workqueue(mappass->wq) while
+still holding it.  Meanwhile, an in-flight __pvcalls_back_accept() work
+item on mappass->wq calls pvcalls_new_active_socket(), which blocks on
+down(&fedata->socket_lock), deadlocking against destroy_workqueue().
 
-It can. I left it to user space because I applied maintainer's earlier comm=
-ent(keep the choice of the time stamper out of kernel, new drivers uses dev=
-->hwprov rather than default_timestamp). Maybe that comment was about a MAC=
- and a PHY which both have time stamp? If MAC doesn't have time stamp, ther=
-e is nothing to choose.
+In addition, draining active sockets before passive sockets allows an
+in-flight __pvcalls_back_accept() to add a new active socket to
+fedata->socket_mappings after active teardown has already finished.
 
-So for the next version I will try to replace patch 1 with this:
+Fix both by reordering backend_disconnect() as follows:
+1. Call disable_irq(fedata->irq) first to stop new ring requests while
+   keeping the IRQ bound so in-flight work items can still call
+   notify_remote_via_irq(fedata->irq).
+2. Detach all passive sockets from fedata->socketpass_mappings under
+   fedata->socket_lock, drop fedata->socket_lock, and release them via
+   pvcalls_back_release_passive() (matching pvcalls_back_release()).
+3. Release all active sockets from fedata->socket_mappings (including
+   any newly accepted ones) after all passive workqueues have drained.
+4. Unbind the IRQ, unmap the shared ring, and free fedata.
 
-diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index b39e945..f8ecb67 100644
---- a/drivers/net/phy/phy_device.c
-+++ b/drivers/net/phy/phy_device.c
-@@ -1973,6 +1973,8 @@ int phy_attach_direct(struct net_device *dev, struct =
-phy_device *phydev,
- 	if (dev) {
- 		phydev->attached_dev =3D dev;
- 		dev->phydev =3D phydev;
-+		phydev->mac_no_hwtstamp =3D dev->netdev_ops &&
-+					  !dev->netdev_ops->ndo_hwtstamp_set;
-=20
- 		if (phydev->sfp_bus_attached)
- 			dev->sfp_bus =3D phydev->sfp_bus;
-diff --git a/include/linux/phy.h b/include/linux/phy.h
-index 21afc20..6ca8a4d 100644
---- a/include/linux/phy.h
-+++ b/include/linux/phy.h
-@@ -655,6 +655,7 @@ struct phy_oatc14_sqi_capability {
-  *             requiring a rerun of the interrupt handler after resume
-  * @default_timestamp: Flag indicating whether we are using the phy
-  *		       timestamp as the default one
-+ * @mac_no_hwtstamp: The attached MAC has no hardware time stamping
-  * @interface: enum phy_interface_t value
-  * @possible_interfaces: bitmap if interface modes that the attached PHY
-  *			 will switch between depending on media speed.
-@@ -730,6 +731,7 @@ struct phy_device {
- 	unsigned irq_rerun:1;
-=20
- 	unsigned default_timestamp:1;
-+	unsigned mac_no_hwtstamp:1;
-=20
- 	int rate_matching;
-=20
-@@ -2101,13 +2103,15 @@ static inline void phy_txtstamp(struct phy_device *=
-phydev, struct sk_buff *skb,
-  *
-  * This is used to get default timestamping device taking into account
-  * the new API choice, which is selecting the timestamping from MAC by
-- * default if the phydev does not have default_timestamp flag enabled.
-+ * default if the phydev does not have default_timestamp flag enabled and
-+ * the MAC is able to time stamp.
-  *
-  * Return: True if phy is the default hw timestamp, false otherwise.
-  */
- static inline bool phy_is_default_hwtstamp(struct phy_device *phydev)
+Compile-tested only (no Xen PVCalls environment available for runtime
+testing).
+
+Fixes: 0a85d23b8164 ("xen/pvcalls: disconnect and module_exit")
+Suggested-by: Stefano Stabellini <sstabellini@kernel.org>
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi Stefano,
+
+Thank you for confirming the deadlock and suggesting this clean teardown
+order!  Here is the patch implementing all four steps (collecting passive
+sockets onto a local list under socket_lock and releasing them after
+dropping socket_lock, then draining active sockets).  Please let me know
+if you would like any adjustments.
+
+ drivers/xen/pvcalls-back.c | 25 +++++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/xen/pvcalls-back.c b/drivers/xen/pvcalls-back.c
+index d97c5eca5..33d7a2a0e 100644
+--- a/drivers/xen/pvcalls-back.c
++++ b/drivers/xen/pvcalls-back.c
+@@ -1004,19 +1004,16 @@ static int backend_disconnect(struct xenbus_device *dev)
  {
--	return phy_has_hwtstamp(phydev) && phydev->default_timestamp;
-+	return phy_has_hwtstamp(phydev) &&
-+	       (phydev->default_timestamp || phydev->mac_no_hwtstamp);
- }
+ 	struct pvcalls_fedata *fedata;
+ 	struct sock_mapping *map, *n;
+-	struct sockpass_mapping *mappass;
++	struct sockpass_mapping *mappass, *npass;
+ 	struct radix_tree_iter iter;
++	LIST_HEAD(pass_list);
+ 	void **slot;
+ 
+-
+ 	fedata = dev_get_drvdata(&dev->dev);
+ 
+-	down(&fedata->socket_lock);
+-	list_for_each_entry_safe(map, n, &fedata->socket_mappings, list) {
+-		list_del(&map->list);
+-		pvcalls_back_release_active(dev, fedata, map);
+-	}
++	disable_irq(fedata->irq);
+ 
++	down(&fedata->socket_lock);
+ 	radix_tree_for_each_slot(slot, &fedata->socketpass_mappings, &iter, 0) {
+ 		mappass = radix_tree_deref_slot(slot);
+ 		if (!mappass)
+@@ -1027,11 +1024,23 @@ static int backend_disconnect(struct xenbus_device *dev)
+ 		} else {
+ 			radix_tree_delete(&fedata->socketpass_mappings,
+ 					  mappass->id);
+-			pvcalls_back_release_passive(dev, fedata, mappass);
++			list_add(&mappass->list, &pass_list);
+ 		}
+ 	}
+ 	up(&fedata->socket_lock);
+ 
++	list_for_each_entry_safe(mappass, npass, &pass_list, list) {
++		list_del(&mappass->list);
++		pvcalls_back_release_passive(dev, fedata, mappass);
++	}
++
++	down(&fedata->socket_lock);
++	list_for_each_entry_safe(map, n, &fedata->socket_mappings, list) {
++		list_del(&map->list);
++		pvcalls_back_release_active(dev, fedata, map);
++	}
++	up(&fedata->socket_lock);
++
+ 	unbind_from_irqhandler(fedata->irq, dev);
+ 	xenbus_unmap_ring_vfree(dev, fedata->sring);
+ 
 
-One limitation: MACs which implement ndo_hwtstamp_set() but return -EOPNOTS=
-UPP on some devices are not covered.
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
 
-Does this approach look OK? Any suggestion will be great helpful. If it is =
-ok, I will re-send it until net-next re-open.
-
-Thanks,
-Javen
