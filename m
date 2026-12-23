@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029342;
-	b=WT6DFJvXnHscgXqAKFh52pQRBBfD4pBlB662Kp27mZbvVaV4DqyAtCMd9/dHTWCvqqAu
-	 Y9VhyK9RfiogITfbpfvXwJjKxBckHtYx3buCSrGcihSlo6APcMAEk1OWxpUJ4qY2m4E9J
-	 DKQ+iQa1KACO2MEMtlPT2ezm3pjS4USm9lNgU4bTCcOFp2QgI1J9oCYgRBHcRN6gL0DaQ
-	 jD/NOgTHF9YNvcEmTIaTT12vOUgPiMdKYRODDkgFuSqMSQ52iOAMIZJIGapK8RIGndB9k
-	 UDr41z/T9LCmUsly4jjBmqbsx4Z6Pv2SZyY+5LgabWQc5YmBQ/obiNERxnE+TC2auDA==
+	t=1798029350;
+	b=5EEetjIkSI9m+75tI/BhnbPccIFnkOO4T0XlKD1q9ntg7iLOzzYtRL+LEfQ6vfnbFpln
+	 LF/kG8ebyVgNTb56A064cdKg0WPYHp6D1v6pHZYuQ8VrUmLT18lYI6MFtqtxydVJkqZqa
+	 5dwE15Pz8uuT3f75fE+rgL4HBjr/y9zLteT630u7hcd+TZNKcmKbEys/af7+9j8qUGDLQ
+	 AX8M4bmFTLs6xMjKH6jeAvPY5cHTD6++HFdDQka+V0bmcM5czcTWdxAwcviAWPbglmwo7
+	 j6OH1YNmkr1LoBDmdoHXo8TUv0v4PbY9Fv/GZXUKAxdowtgzHyGUIJaIX+TYVD0SXFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029342;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=tUt3gKTThjX/xYM7i5G1Ef01IEn3KjfHgqajDeLdpTo=;
-	b=VLGvprgIUKZmjSoHsvOkL7Jw0Y8zTiuIZatrFuvFBsUXyZYtcOOhkNSsFX81/bfuGamf
-	 tAQXJAopINJpAFgY7VsnAk63WQfUvh8TE7+mVmksaiGlwOlxaZW8T/zm78sLSfdUcLkpv
-	 Ml7bBWTrUL31phVffJcISPrM2wSgDWg7lZllGZbz8bUfq1kbUc53pBVC2oZijSpIJMIaZ
-	 gEhWm/6+tFI3KzMATuRaPTygTDfaKt+UwLW5ZtMNqL+b+cNl8mSbI9Yu+kqrCpKr5j2H0
-	 A5TjVr8i27gWqDr+kUZObZ9+66yMKnl9xm7L6CBbgcRBhDEYHmP0YHtZwQhShCjIs/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029350;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=c1zKXYVz7Nb6jY2Q7+07DCB8VWM2fPmA9oQc1Nz8kEs=;
+	b=TtnPHKUJpoQCmVEI4upbdil/mIAMUaEXrS6+/D5mXQGqFf2cqDIg93WC6+61NMSQXSUM
+	 a4xKqKYx4gOnLR8oJzOSFsbgn/DPh5JoonCieD63chgExpND69d++lNFWxRHNVuJzO5bf
+	 9uyy3m2kaWxg3QUuwlo3ZT7k9XXQKB4vAk2XyVDboKB8fSIeuXrJ5mv75VPFvJKkw+FdN
+	 wcEC7Zvmig93XKGpehzuHDSslMd/JGVDcuyPAhp3NSaahOxQ3QxmKfLaelwNGBYjHxWbh
+	 7QaOAWb6vrpeQSuwoY5nObhwU0bvztdxWVX6jjm1hpe6YCstzKr0LRLFV0GvSry31AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eycm2Fie;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UIEnu8fE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F347606A336
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:35:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1813606A31A;
+	Wed, 23 Dec 2026 12:35:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eycm2Fie
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 854ED1F000DB;
-	Wed, 23 Dec 2026 12:35:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UIEnu8fE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B7801F000D9;
+	Wed, 23 Dec 2026 12:35:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798029342;
-	bh=tUt3gKTThjX/xYM7i5G1Ef01IEn3KjfHgqajDeLdpTo=;
-	h=Date:From:To:Cc:Subject;
-	b=eycm2Fieso4fRalrz2MYFftPMhWpdjpun9V5XDEUtUETcvDLkYj8T1ZTdCA6tuqwI
-	 fSmnhen1zVx6bhq91F6RCUI5srHqoWc7kyD/NF3YM3mefCcKODBLNVUyfeX0aO+/7q
-	 Xsk9yo3p7t82YwXFM1EPhEH0tU63Sr98ZG0L8XNKdlErsKNadnylC0dggiRtTg/RXR
-	 ZBkPIl+pY5XH7Hkl0RDkP+E5U0WtBU++aCB5K5MF7ACTtGQF8nK6eXMSqMZRWlKnmq
-	 uesPRIOA2RcgHN2B0jA8whChcTfEi3fUMNWnh0ObWb6BeOYVqkyY9XPczYlpMWZD4q
-	 /vAA83y46fVlA==
-Date: Wed, 23 Dec 2026 12:35:38 +0000
-From: Lee Jones <lee@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Daniel Thompson <danielt@kernel.org>
-Subject: [GIT PULL] Backlight for v7.5
-Message-ID: <20261223123538.GH13269@kernel.org>
+	s=k20260515; t=1798029350;
+	bh=c1zKXYVz7Nb6jY2Q7+07DCB8VWM2fPmA9oQc1Nz8kEs=;
+	h=From:To:Cc:Subject:Date;
+	b=UIEnu8fEA88nUj0byBTN8YV0qtC128p+cjgA6tCKQSy5sdFyY8Cgnv+WVROO5tDmj
+	 wtfPDO/tJ8Q5miBTuwW+fB9mu0uLXVK1KgWT5DT4th+pFwxAeDviXXnS2P+xDKP3Ae
+	 ++amtznIxpy91khzX/8Kkc6zFxMNe8c5FE8zRhmngHLTgmCK2mRkaR4ZbJKrWaFkxc
+	 X2xYL8PdltHIY97pA2muhT5NUUtMt9suUx0gQdF41aaxU0q3l/lvytc7X+iGoLuuR8
+	 TUVUMlr7ARVjY2/RmmaRjAakfwSpuY4OYRkq+bXqWwK4f7Kiq1P9xVLhCc6El1bMxB
+	 jca9Y5PROt+qQ==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	linux-mips@vger.kernel.org
+Cc: Paul Burton <paulburton@kernel.org>,
+	Paul Cercueil <paul@crapouillou.net>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] MIPS: generic: Try legacy board detection before a built-in DTB
+Date: Wed, 23 Dec 2026 13:35:46 +0100
+Message-ID: <20261223123546.22321-1-kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,40 +59,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Good afternoon Linus,
+get_fdt() falls back to the first embedded DTB, which passes
+fdt_check_header(). Since commit 323690d23be1 ("MIPS: generic: Support
+booting with built-in or appended DTB") plat_get_fdt() never reaches the
+legacy .detect path on a kernel that embeds a DTB. A BOARDS=ocelot
+kernel boots the Jaguar2 tree, which it embeds first.
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+Run the legacy detection when get_fdt() returned the built-in tree, and
+switch to the machine and tree of the board whose detect() succeeds.
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+Fixes: 323690d23be1 ("MIPS: generic: Support booting with built-in or appended DTB")
+Cc: stable@vger.kernel.org # 5.12+
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+---
+ arch/mips/generic/init.c | 42 +++++++++++++++++++++++++++++++---------
+ 1 file changed, 33 insertions(+), 9 deletions(-)
 
-are available in the Git repository at:
+diff --git a/arch/mips/generic/init.c b/arch/mips/generic/init.c
+index 1d712eac1617..ea38b81e89c4 100644
+--- a/arch/mips/generic/init.c
++++ b/arch/mips/generic/init.c
+@@ -30,6 +30,23 @@ void __init prom_init(void)
+ 	BUG_ON(!fdt);
+ }
+ 
++static const struct mips_machine * __init detect_legacy_machine(void)
++{
++	const struct mips_machine *check_mach, *found = NULL;
++
++	for_each_mips_machine(check_mach) {
++		if (!check_mach->detect)
++			continue;
++
++		if (!check_mach->detect())
++			continue;
++
++		found = check_mach;
++	}
++
++	return found;
++}
++
+ void __init *plat_get_fdt(void)
+ {
+ 	const struct mips_machine *check_mach;
+@@ -40,6 +57,21 @@ void __init *plat_get_fdt(void)
+ 		return (void *)fdt;
+ 
+ 	fdt = (void *)get_fdt();
++
++	/*
++	 * get_fdt() falls back to the first built-in tree, which says nothing
++	 * about the board we are running on. Let the legacy boards detect
++	 * themselves before settling for it.
++	 */
++	if (IS_ENABLED(CONFIG_LEGACY_BOARDS) && fdt == (void *)&__dtb_start) {
++		check_mach = detect_legacy_machine();
++		if (check_mach) {
++			mach = check_mach;
++			fdt = mach->fdt;
++			return (void *)fdt;
++		}
++	}
++
+ 	if (fdt && !fdt_check_header(fdt)) {
+ 		/*
+ 		 * We have been provided with the appropriate device tree for
+@@ -60,15 +92,7 @@ void __init *plat_get_fdt(void)
+ 		 * support some number of boards with legacy boot protocols.
+ 		 * Attempt to find the right one.
+ 		 */
+-		for_each_mips_machine(check_mach) {
+-			if (!check_mach->detect)
+-				continue;
+-
+-			if (!check_mach->detect())
+-				continue;
+-
+-			mach = check_mach;
+-		}
++		mach = detect_legacy_machine();
+ 
+ 		/*
+ 		 * If we don't recognise the machine then we can't continue, so
 
-  backlight-next-7.5
-
-for you to fetch changes up to 01d9ef1664902eb4ac8baae59b0f596f9e6460a2:
-
-  backlight: qcom-wled: Avoid AB-BA deadlock in wled_module_enable() (2026-12-01 12:45:22 +0000)
-
-----------------------------------------------------------------
-Lee Jones (6):
-      backlight: lm3630a: Request PWM device before registering backlight
-      backlight: aat2870: Initialise driver data before registering backlight
-      backlight: qcom-wled: Cancel delayed work on probe failure
-      backlight: qcom-wled: Manage teardown via devres and remove wled_remove()
-      backlight: qcom-wled: Check for auto-detection callback in wled_ovp_irq_handler()
-      backlight: qcom-wled: Avoid AB-BA deadlock in wled_module_enable()
-
-Manuel Ebner (1):
-      backlight: cgbc_bl: Fix cgbc_bl_data kernel-doc entry
-
- drivers/video/backlight/aat2870_bl.c | 43 ++++++++++++++++-----------------
- drivers/video/backlight/cgbc_bl.c    |  2 +-
- drivers/video/backlight/lm3630a_bl.c | 12 ++++-----
- drivers/video/backlight/qcom-wled.c  | 47 +++++++++++++++++++-----------------
- 4 files changed, 53 insertions(+), 51 deletions(-)
-
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
-Lee Jones
+2.47.3
+
