@@ -1,47 +1,175 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798007342;
-	b=3W0m1wm6DYrc7Iirx5DfFDhJeSzm7VFWZ1iatlfU/DWtRsWLdZC9DNn1lNhT5kvPUD2w
-	 gEWUZqcgT/K53bsJD6sovAkVVyWa3HxY+GQFupAwAnVUwgwmHzU3np9BT39UIxfNojfDC
-	 WOWTvfpH7kX81fN6ukLUB5lBoa+Cx/M1QecwbpU7E+Zlgd7n9fa/kMIbnJI3HVMleKHez
-	 F1ZOklvbpiBm2T/+dc1c9Ir+FlP02OROoZTD5vHUYKDJ7F0BSfq8Z7rmZwFrYEugs6JkH
-	 3kiVFkWxlc86eJigi5Bhe81QcLLSs8vHt5YN6Mv6fclzh6dsRyPprgS0YlXz5SQHGBA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798007342;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8vp5vvlhVW8qSNSDp/BR0vKcL2X3i5wWrvPJZRl4H/g=;
-	b=s0hTi1gerbFeHoErbwwtgAP9i5/Zl0wBYFNmBpGwWeYxKb3pjPFL/ryXb/rlGdEvniyd
-	 TtO3nZxxz+OHPXODkCPCgZLNVl03hQHBRpIwHfLHl+3XLcxofjay/MPhAxHIlbtNNgA1l
-	 VeQ6KAXRemrygot6V78pjU72L51r8luLk+DVYBq4Z2NGx9qkO3xomMbcLHXkHXSa4y3Vk
-	 KMTcW476K5HV4YlK8krlnxBCxrJoBTo2xa31bDFJmmAHBE35CIKAq62nnjsc/ivDX1uiz
-	 XZss3U8wgocTVi1cIT1gdZik5OUN1SoGUh+zd0/CpJJ+2ZhEXi5gVGwnnMAkCb0RX9A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdJsz+o1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798007376;
+	b=VLcjvLWecqAgGyDld71gy/CBVF7Yj2YK72+InLYaDsS16zYAxGeRT6Y37cKX0ZMPsgFy
+	 GAs0AmpTpeBtTCFjxTEOIOlnBXEA00lfawSG3xB63kHt1g2jb7aOex1TS8HgZ8cuytl6M
+	 4eoqqkWRly/6Rc2pW/xMAFTizWBPxw9eLVHUD26TTOzKtQvss4yUAB3BZOebh7zaAqa56
+	 jxr05n299gcNYyDcG9TXckUkoVhAo3XP3fk4R9jgCJwXcHhKSoMtMzwvuYGcNKbGN/04Q
+	 XXHyfxIPV/ZYIUwN9GQhY9iP2W23XTdlP46re8HQRHIPvcJB/HHciGpAxvQEbRFBZfA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007376;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Deferred-Delivery:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=yU4bdVdjZ2/b6Mb/vpDBT8gp5cVABXkt9gHvbQNYuk0=;
+	b=IqPNeYm9sQJgqo2ujMErwYjcH4fE7l21uE30lLUBCyXHnljNnYHnENF4/EccQu24flPX
+	 cKvMUyTynY5DYZG39J/AFQgN0nHlaAvmTS8UKHjpf+kBo0gxnKAKbS+VRkjtVOAI+ik5T
+	 GjbcY0xTv07Efj/QCSzwrPaZq+jxK7emO6xYEUoQ/zXOkeUfjULNVZWDo9VvmbDzbNC0Y
+	 pIbBDHnEt9OfXl9DA6PrEZCKMkUkEVsyUXSZzX0xS52bohavHQ+aZNHEvQkk/S6yS3rLy
+	 jCRAD+xPKDD1J7iKKyVNG4NKpEqxalRAPymXZd6MR2zs5Al6inAnATzVaFyfIEjihCQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=selector1 header.b=kKqHRO4P;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.52
+Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011052.outbound.protection.outlook.com [52.101.125.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 434CD606A31A;
-	Wed, 23 Dec 2026 06:29:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34E81606A31A;
+	Wed, 23 Dec 2026 06:29:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34E81606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdJsz+o1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 359091F000D9;
-	Wed, 23 Dec 2026 06:28:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798007341;
-	bh=8vp5vvlhVW8qSNSDp/BR0vKcL2X3i5wWrvPJZRl4H/g=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=UdJsz+o1hr5aUiO/WvFMkcSN40ZAiPucPR2/xRGzRZHCGpIqd/hxaeUMNr5pRMWyJ
-	 4Fm4kbgOsNW4xieeTDeeUGhtTNPEbKeBAxqE0o5t36hwaKlNhhg+PcUzbrPcoDfEPr
-	 nPX+c0b3AEX7Jb9nu0DT9VDviX7q8weIbcLqHYh4OLUCQSvH8x3Ok9wLoqXf1ALzc3
-	 0CS1QSWv4lOY5c3Yx+rNErvsXopvERn2E4JeXNFczzYcGao9SJjQ5ZUsF6aFH8iGE9
-	 kSQAikGx/9By0ggkAEp1ruHrBuOnV4wolbiWOCEJmtOiadYOoNYrP6JpnGqwPcZ2jL
-	 5c2DH6QK3AAUQ==
-Message-ID: <7e0365b2-5403-4fe0-980d-c0fdff798fb3@kernel.org>
-Date: Wed, 23 Dec 2026 07:28:49 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=selector1 header.b=kKqHRO4P
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=IMBk9s9zy+v69TAnC1bnzn8r3XO+fNuPoq+BJEFVYnQIhYRQBWKjApTRIDFx2DrT9soOF77nZ1B5FD/PyfigX2y7j5wh5kb5GrhgNMbloWdCHDi6onm5ZHGC0wAycqzb4gun7BxYlm7SMtAJe5hVbP/wKDwlLnGaGmo4DQrlG3Gm7Y8k3xewBpkwZ6Zges8o3BqyKc83NkERtIGgfHvTyXE6G21E0313bZpNpZNn5APyMinn7zevTMj7xayeobBlj7TvVC98Etla7Qenp0fdyNzi5EfnvGb2uuzTXeISSIyrfzT1pbYvAlyzFQcGOFg+EpPdqvo3D4Wjhef+pt5/Bw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yU4bdVdjZ2/b6Mb/vpDBT8gp5cVABXkt9gHvbQNYuk0=;
+ b=p0OVbLMmB/IrQiTnZp9YdWhkw3hVKROq00pBZWU54duiaL1Rtl0HQMb0mMrl67tOpWxNC+8Z9OCOPD464s1NLeE5jD4oFriW+XWa9F3Q0yTuy9XBYVKYe2QNOIqs1FRRNx5lUGIpBjF60EDDmViyO97LzZrpTtFTICcA0KR/tIW/kRs3huR9RF93Da72eQo9gPmmr1o/t8fW3sRNRaaQ+OverNeXWOK1BWQ9sdwd1KmDLwSLhUGxTcUCwK1iFHwEOKm/7SNfGt0fSkYSyFzn8qT4dDy6+8a4MwTG35r6UHPp3ONYgP0ZTnP0n/9ItMYrdc+y9mu5NJaHM/nCMhzZiQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=fujitsu.com; dmarc=pass action=none header.from=fujitsu.com;
+ dkim=pass header.d=fujitsu.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fujitsu.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yU4bdVdjZ2/b6Mb/vpDBT8gp5cVABXkt9gHvbQNYuk0=;
+ b=kKqHRO4PtmNvJFWdEktwKSb0nqtpnEtRo437XwP70RrKiUzofKSou8SfKBDCZ+/1kygUaMwqpa4o53k7DNW9fVfnAMjgwgFHwlq1MgeyGrmebyHjBQGla0eNpbN+YIJh8twY6DAV+vCcosISUuU3A8aHu75BRWmMmC3fx5Q7zI/5m9BlMEEJE2sOhoCjQHmQzGefw8V7EBZp6zbG9wdLtkwJGE26s3JXL++e20/DB/HLlkOOGURnHYUl13QxM7pTg0TeCINzPfqmnr9YMDOXtHR3esgb8F1/TOCAjyKEE45GKHC8pM86Kqvxq73sUjiHWYDltw3YUYbOSYtp44R7Ww==
+Received: from TYKPR01MB884413.jpnprd01.prod.outlook.com
+ (2603:1096:405:3f5::24) by TY5PR01MB18393.jpnprd01.prod.outlook.com
+ (2603:1096:405:3e5::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
+ 2026 06:29:33 +0000
+Received: from TYKPR01MB884413.jpnprd01.prod.outlook.com
+ ([fe80::c712:1f24:a770:a4c5]) by TYKPR01MB884413.jpnprd01.prod.outlook.com
+ ([fe80::c712:1f24:a770:a4c5%2]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
+ 06:29:32 +0000
+From: "Tomohiro Misono (Fujitsu)" <misono.tomohiro@fujitsu.com>
+To: 'Will Deacon' <will@kernel.org>
+CC: Catalin Marinas <catalin.marinas@arm.com>, Mark Rutland
+	<mark.rutland@arm.com>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+	<skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Marc
+ Zyngier <maz@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec
+	<radu@rendec.net>, Oliver Upton <oupton@kernel.org>, Fuad Tabba
+	<fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
+	<seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+	<yuzenghui@huawei.com>, Vladimir Murzin <vladimir.murzin@arm.com>, "Kohei
+ Enju (Fujitsu)" <enju.kohei@fujitsu.com>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>, "linux-perf-users@vger.kernel.org"
+	<linux-perf-users@vger.kernel.org>, "kvmarm@lists.linux.dev"
+	<kvmarm@lists.linux.dev>
+Subject: RE: [PATCH v4 2/5] arm64: tlb: Add tlbi workaround for FUJITSU-MONAKA
+ Erratum E#030001
+Thread-Topic: [PATCH v4 2/5] arm64: tlb: Add tlbi workaround for
+ FUJITSU-MONAKA Erratum E#030001
+Thread-Index: AQHdfjFkBgcZXxm2+US9wWl/mI75ebdfwh4AgAqDM5A=
+Date: Wed, 23 Dec 2026 06:29:08 +0000
+Deferred-Delivery: Wed, 23 Dec 2026 06:29:08 +0000
+Message-ID:
+ <TYKPR01MB8844137E8D4D3EE7B0AEA5BB2BE527A@TYKPR01MB884413.jpnprd01.prod.outlook.com>
+References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
+ <20261127-monaka-fix-for-upstream-v4-2-3395c415bbe4@fujitsu.com>
+ <ayKOftiBboFbiEgj@willie-the-truck>
+In-Reply-To: <ayKOftiBboFbiEgj@willie-the-truck>
+Accept-Language: ja-JP, en-US
+Content-Language: ja-JP
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_ActionId=8fbebba0-1378-43ab-97c9-d039ce2153f9;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_ContentBits=0;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_Enabled=true;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_Method=Privileged;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_Name=FUJITSU-PUBLIC?;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_SetDate=2026-12-23T05:47:36Z;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_SiteId=a19f121d-81e1-4858-a9d8-736e267fd4c7;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_Tag=10,
+ 0, 1, 1;
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=fujitsu.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYKPR01MB884413:EE_|TY5PR01MB18393:EE_
+x-ms-office365-filtering-correlation-id: 4ce6358a-ce7f-46d8-9eee-08df60be1b3e
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|22082099003|18002099003|38070700021|10067099003|261022075727099003|261102123227099003|261021121427099003|261009223027099003|261022105027099003|261026140227099003|261028144727099003|261026121527099003|6133799003|4143699003|56012099006|11063799006|3023799007|1580799027;
+x-microsoft-antispam-message-info:
+ lA7hWbT6rhfS6eIL49nhd1SSq9JmxcXDDIMzdxxjdvl4QVWnescucf35JBf6OvZPjaZXkWhqDj9uocEBiflUMM6Vh1pBOf5hhHyApdo4K+jTDwf1e1kWt6OUeo1Yi0/i39Yu6nP3vkzI1R7PWODxYEq0to27Uy5VZsVShyNsNyWAdh7bZB8C/VeXsnVB0aJtTl0O3KJ/WHklooEbN2ftBY7idS78N4vaode2kYECLRpHIVmtGbpH9w+Sr9sN3WYv3wng2ZoMlidOe+fwonwrkmFqTGuR/jgLVYLEHX+LEP9JBI92FGAfvYpPYjwdr1fS+xGyN+NGjRO1kK+eQZmhAsvQPYyNhh9/W9VrB4V+f3/rXFzdJ2Y21/gs/I4Jsn//oEapsZY1B4lMo6fh3ibR2xkA3hB3jle43RLCD+c0924jGYAjxv7gF7JndTRDAmzCsF5YslpL2PESx5Y6SveLIAX43YCnyEXEILp94wK1nOadHrLYJTKt68DggdTzQzk4xEdHXI0s/QI0rrZ9+f062WIcF9+gNxviACsACLb6x3dCkNAmF3GOkHxY9kCbH/KPej3z5JLm/d5Yotxin31Xb4WtApaxIM6t9RSMKu+OlTs3t+dW+RgdSyKz7+W4n6PUxR9OE16UIg7WropQO5d6HsO8O3qWrKe5qXgKN1vKqaXqq4InJ/To5f1rzDa0bitvpQgcIP+wneEP5eYsmhnOiA==
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:ja;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYKPR01MB884413.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(22082099003)(18002099003)(38070700021)(10067099003)(261022075727099003)(261102123227099003)(261021121427099003)(261009223027099003)(261022105027099003)(261026140227099003)(261028144727099003)(261026121527099003)(6133799003)(4143699003)(56012099006)(11063799006)(3023799007)(1580799027);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-2022-jp?B?OFlIYWxwL1FMUzFGdE9vK3FrYzlrNUt6NDJWUUp4SWxIM0xwZXVTS3VR?=
+ =?iso-2022-jp?B?MXBFdHZieTFXSmh6bGF4TUJpRHV5WTR4OWJLbUdOUEkzcW90ZHUrY1c4?=
+ =?iso-2022-jp?B?TXJ5RkllRXR4RmF4THFUM1lsNmJoMGh5NFljdVdFdlRETktaVXRRYlJT?=
+ =?iso-2022-jp?B?bVh1YjRlckpsd3lBRW9nejlWY09HOEk5V0JHRER1M3BMTkUvSUlHb1pK?=
+ =?iso-2022-jp?B?Zmt0bTNITHRqT0RKQXYzeGZIczRuNHhtb2tUZ2dYUEp4dFBlTWprZEND?=
+ =?iso-2022-jp?B?WFZzbXJSZnJKeGo2S3VJOEthc0N6ZFFOZmVUSHduaStoRXdyU3psREY1?=
+ =?iso-2022-jp?B?WWtOL1JOSTEyVllxZS8vSlNvdWZvNkNMZ2NCMzlXaENnZVdPb1hBZkJw?=
+ =?iso-2022-jp?B?R283dVJCS1VwTVZoR0I1LzhhdWxVMGkyTHYrQ21yUktVeHBWYTlVanRZ?=
+ =?iso-2022-jp?B?RTRRUzFVUGYxc0I4dUtPL2ZwZFVMZVhoWHhXdHVwbDhaeUV1STFLMWxL?=
+ =?iso-2022-jp?B?eS9PbkVQT05Ud1VYVGpnMm1tSGtWbVQzNVd1SzM1dzYrV2FaSStVTjBy?=
+ =?iso-2022-jp?B?QTZJZ2RQUGNudWVUMFd0VWFsQ2c4b0hSWWZXclBWNjlNUnlMWno0SEti?=
+ =?iso-2022-jp?B?VUlFZTJVRmhiTjMyb2R3TEE3R2ZuV2J2aVphZnFvOHFZVm9xR25yTmFi?=
+ =?iso-2022-jp?B?Z3NraXhiUEY0Wm83dVBzUzgwMlZkUnhQRzhudjhVMjdiSEVvVmhhWTBm?=
+ =?iso-2022-jp?B?emJiTkhrdkJRNmlIU2FkRFRuMTJSdXMrZitkRUJPRThOZkpOWEFxSVZl?=
+ =?iso-2022-jp?B?MmpPandJeUlHQXNRbEZBWE9xUy9vVW1uZHlPQlY2ZXNwZGpkb2hsL012?=
+ =?iso-2022-jp?B?bG5ycFJSSkVJaGpwMkhOaVYwZXh5WDNjZzNRNDZQV1AvUm9ubDlIeEZp?=
+ =?iso-2022-jp?B?SkRsM1VDN0FBc3NxRmYvSUFpd3Q2UDVDNUFscTgvaWl3RmNNZGNHN2ZW?=
+ =?iso-2022-jp?B?eTFxeW1ROEdwbDhiSnB2c0FvVUs5QTd3dUE2UUdvVTlWcTVRZlU5Mktp?=
+ =?iso-2022-jp?B?Rm5GcGRXOGc5cUowWUI4OHJoVEVsZDNsYlExYm1vRE1rMmZWb2MyNXVS?=
+ =?iso-2022-jp?B?aU1IdS9uSXZvY0N6OWIycTRpTzBHcENEdzJFMVRhMWpFci9MSzZEZEtB?=
+ =?iso-2022-jp?B?cWhXRy9wOS9QTnJja25QdnhkMHdiZEpScC81TzBTK1EyOGIvU1lNTHFQ?=
+ =?iso-2022-jp?B?UWxyWGtOaFBQZHZqaC9Obm01aEJPalp0UCszQTJUajJWcllKdzByalI4?=
+ =?iso-2022-jp?B?WXJVMkRGVnNYWGljLzh5bTJQeWtHZnA4VWRpdVNVOHZXdm5OaFJNbkda?=
+ =?iso-2022-jp?B?T2l0TFJFNzNNeVA1dnZ1RzJjamtjNDB5MVh1NHJIbnlieGIxQjRoRE1W?=
+ =?iso-2022-jp?B?VjdOL0lsVTJkUTd1S01jSENLRWU4YjhDeUtON0phUnF5STBveUJkbHNG?=
+ =?iso-2022-jp?B?VEVZV24rcGwvK1djTDJFVkh2NnFNMFVNeEI4S1YyMWliTVJZUWN2MnF6?=
+ =?iso-2022-jp?B?U3lmZTMxcTBFcDZQaE5NZGlRdnpQM09FQUMya0VCbkp4YUVHNG1BZ1FF?=
+ =?iso-2022-jp?B?OTNZL2dYdmRjaHRvdXE0NUQwRHNzTlZuS0t2VmdhMFBBRmNEWjQwbktH?=
+ =?iso-2022-jp?B?TkhlOFBUVnJ5NHRrcHNvWXpjTnZ6Wm4wR1R2SDdRQWxNZCtnS0xPaWtp?=
+ =?iso-2022-jp?B?M21oSW1XbnVuZ0tDZ2ZoOFZqQlErTjRBOU5XNDFlT3VsTkJQSXFCWkxo?=
+ =?iso-2022-jp?B?QXZOVWpwNzFzMXBDTGp2SFBYeTFHdTVMM1pXZUFyNDlBWDR2TndzY0kr?=
+ =?iso-2022-jp?B?UVZQZDY2Q0FVTEpxUnNkTGJYcEU3QldxN1JBbEczc2xTTDhCTTR4YVhl?=
+ =?iso-2022-jp?B?Nm43QmJaZVNyb0FPQjRmdFZaZnlja2xsRCtjOUxwU2tBc1E4ZnZQS2hx?=
+ =?iso-2022-jp?B?Rk1pYXRoSFlGaFNQejJReHB5ME9STk1idHRBcGh1eG1VcXRQVURkWFIv?=
+ =?iso-2022-jp?B?dnVyQVFMbnVDb2RLdHl1UFBySnQzUEJXdlBuaHhtdi9HWUphY0xDRE5D?=
+ =?iso-2022-jp?B?cWNNM20vWEJQcUYvdmN1WFNmMmx5K0NoYWxZR1cxc3F6dmplZ2ROUHdj?=
+ =?iso-2022-jp?B?T2p6ZGVGVW1ickY1L2szTWwwWTUyc0pZNWQ1YzI1TW1DYWk5TzllMkRs?=
+ =?iso-2022-jp?B?b0orcDg4M3paVEg2SFFXRkFsTndSUHJoUkZGazhCR05uaWFBZWg3UGcz?=
+ =?iso-2022-jp?B?TXp4UStuNUwrQWFRa1J3amluejZDSkpOaGNEZjl1SnJSSmIzREsyZ2NX?=
+ =?iso-2022-jp?B?ZFdlT2JCUmZLR1JOMTFiTGEwbG5hUVFTTEllR3ZIeVpHR0VUL20wQkpP?=
+ =?iso-2022-jp?B?aWNKakh0SWxqWE5vTTRtbVIvcmdIdFlEWER1Z0dtbGRxTnFNaHpic1lG?=
+ =?iso-2022-jp?B?Qm1KaUd0b0J1NXJLZ1cyaUtpamtOeVdncHRXNWg3ZktRN2N2YWFaN203?=
+ =?iso-2022-jp?B?WVZXMHB5MD0=?=
+Content-Type: text/plain; charset="iso-2022-jp"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,91 +179,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] mm/mglru: clear the idle flag on folio accesses
-To: Aveline Noir <jm5905938@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Axel Rasmussen <axelrasmussen@google.com>, Barry Song <baohua@kernel.org>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Baoquan He <baoquan.he@linux.dev>, Brian Geffon <bgeffon@google.com>,
- damon@lists.linux.dev, Johannes Weiner <hannes@cmpxchg.org>,
- "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>,
- Kairui Song <kasong@tencent.com>, "Liam R. Howlett" <liam@infradead.org>,
- Lian Wang <lianux.mm@gmail.com>, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org, Michal Hocko <mhocko@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- Oleksandr Natalenko <oleksandr@natalenko.name>, Qi Zheng
- <qi.zheng@linux.dev>, Ridong Chen <ridong.chen@linux.dev>,
- Mike Rapoport <rppt@kernel.org>, Kairui Song <ryncsn@gmail.com>,
- sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev,
- Shakeel Butt <shakeel.butt@linux.dev>, SJ Park <sj@kernel.org>,
- Steven Barrett <steven@liquorix.net>, Suleiman Souhlal
- <suleiman@google.com>, Vlastimil Babka <vbabka@kernel.org>,
- Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Yu Zhao <yuzhao@google.com>
-References: <20261221-mm-mglru-clear-idle-v3-1-536e215b2909@gmail.com>
- <c72a2803-6123-4a31-a46b-5476dd557073@kernel.org>
- <CANOyQmF1SE5-JCf+D83=dp+8xhsaG6VVSQ_=o6_Q6jpX3xJUUA@mail.gmail.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
- dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
- QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
- XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
- Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
- PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
- WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
- UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
- jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
- B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
- ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
- AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
- 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
- g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
- ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
- 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
- /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
- jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
- DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
- HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
- 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
- LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
- 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
- VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
- /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
- iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
- 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
- zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
- azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
- FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
- sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
- 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
- EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
- IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
- 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
- Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
- sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
- yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
- 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
- r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
- 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
- CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
- qIws/H2t
-In-Reply-To: <CANOyQmF1SE5-JCf+D83=dp+8xhsaG6VVSQ_=o6_Q6jpX3xJUUA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-Exchange-RoutingPolicyChecked:
+	CXvlRit49XICTJr56Ool4skiyidV9ce6cknb/UANAYZRWH/SU/kl4mGADNzOLjVRCuKiZhI6zS8N0m7XbkUrMWt/ZDYPn8GwFstxdZ24dzRL7f9rAMBUCg0j5ohMialLcONdI/sfYNa7rauYkA3JvmGo3c+6zSz4baJguPpXF+015MgvLQPwkFFFDn9SQ/4tjtS3s4c/s6OsHcom7I2HUsjlIqDQANhx4rkSU3PmXHJlPVFE7sbvNjgP1PzkHeBILVx7VMEFDYdBFjb48QuL2BtXFTxC7JlIR+s+ZGJClz+FKCQzC0xezuSBn3T1vLHtElKPfesCjQGXhbZ4opaIdA==
+X-OriginatorOrg: fujitsu.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYKPR01MB884413.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4ce6358a-ce7f-46d8-9eee-08df60be1b3e
+X-MS-Exchange-CrossTenant-originalarrivaltime: 23 Dec 2026 06:29:32.6771
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: a19f121d-81e1-4858-a9d8-736e267fd4c7
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 7EujOLlFTE9ETFxMAgynmMBJ26XoWq8D5YFaeziz5yhVMkedx5sVhzb+eZijdIG5DwPO7k60WojYaSoZvv2zA4U7ZPtFxrBPB/r9ym2c2Zo=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY5PR01MB18393
 
-On 12/22/26 07:17, Aveline Noir wrote:
-> On Tue, Dec 22, 2026 at 5:23 AM David Hildenbrand (Arm)
-> <david@kernel.org> wrote:
-> 
->> Is this urgent? If not, it shall be ignored [1].
->  Feel free to do that. Happy holiday :)
+Hello Will
 
-You too, please follow up in the new year :)
+> On Fri, Nov 27, 2026 at 02:36:31PM +0900, Tomohiro Misono wrote:
+> > FUJITSU-MONAKA Erratum E#030001 affects FUJITSU-MONAKA CPU
+> > when using TLBI range operations.
+> >
+> > On affected FUJITSU-MONAKA CPUs, range-based TLBI operations
+> > targeting a VA or IPA may fail to invalidate TLB entries when
+> > addr[34:29] =3D=3D all 1 && addr[28:0] =3D=3D 0 for 512MB mappings.
+> > The affected instructions are:
+> >   RVA[L]E{1,2,3}*, RVAA[L]E1*, and RIPAS2[L]E1*.
+> >
+> > Work around the erratum by dropping TLB range capability from
+> > ID_AA64ISAR0_EL1 before detecting system capability. This means
+> > TLB range operations are disabled on both host and guest.
+> >
+> > Signed-off-by: Tomohiro Misono <misono.tomohiro@fujitsu.com>
+> >
+> > ---
+> > Changes in v4:
+> >  - rework patch to drop TLB range capability from ID_AA64ISAR0_EL1
+> >    before detecting system capability so that both KVM/pKVM sees
+> >    the sanitized reg value
+> > Changes in v3:
+> >  - disable TLB range operations on both host and guest
+> >  - use ERRATA_MIDR_ALL_VERSIONS macro
+> > ---
+> >  Documentation/arch/arm64/silicon-errata.rst |  2 ++
+> >  arch/arm64/Kconfig                          | 18 ++++++++++++++++++
+> >  arch/arm64/include/asm/cpucaps.h            |  2 ++
+> >  arch/arm64/kernel/cpu_errata.c              |  7 +++++++
+> >  arch/arm64/kernel/cpufeature.c              | 17 +++++++++++++++++
+> >  arch/arm64/tools/cpucaps                    |  1 +
+> >  6 files changed, 47 insertions(+)
+>=20
+> [...]
+>=20
+> > diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeat=
+ure.c
+> > index a8a1a73ba1b8..caeb72935f2c 100644
+> > --- a/arch/arm64/kernel/cpufeature.c
+> > +++ b/arch/arm64/kernel/cpufeature.c
+> > @@ -3998,8 +3998,25 @@ void __init setup_boot_cpu_features(void)
+> >  	setup_boot_cpu_capabilities();
+> >  }
+> >
+> > +static void __init apply_fujitsu_030001_workaround(void)
+> > +{
+> > +	struct arm64_ftr_reg *regp;
+> > +	u64 val;
+> > +
+> > +	if (!cpus_have_cap(ARM64_WORKAROUND_FUJITSU_030001))
+> > +		return;
+> > +
+> > +	regp =3D get_arm64_ftr_reg(SYS_ID_AA64ISAR0_EL1);
+> > +	/* disable TLBI range operation */
+> > +	val =3D regp->sys_val & ~ID_AA64ISAR0_EL1_TLB_MASK;
+> > +	val |=3D SYS_FIELD_PREP_ENUM(ID_AA64ISAR0_EL1, TLB, OS);
+> > +	update_cpu_ftr_reg(regp, val);
+> > +}
+>=20
+> I think we should do this with an erratum entry that is checked when
+> probing for range invalidation support. See how has_useable_cnp() checks
+> for ARM64_WORKAROUND_DISABLE_CNP.
 
--- 
-Cheers,
+Thanks for the review.
+Do you mean the approach used in v3? In v3, host capability was dropped in =
+erratum entry.
+https://lore.kernel.org/all/20261119-monaka-fix-for-upstream-v3-2-057df4d2c=
+a3c@fujitsu.com/
 
-David
+I also updated kvm/sys_regs.c to sanitize guest-visible register but Sashik=
+o pointed out
+that pKVM code was not handled. To handle KVM/pKVM consistently, I updated =
+code in v4.
+
+FYI, I got following comment from Marc on v2:
+ ```
+ Ideally, TLBI_RANGE would be removed from the ID_AA64ISAR0_EL1 copy
+ that the kernel has, and KVM would simply inherit this. I'm not sure
+ we have a good way to do that other than doing horrible things with
+ the override masks.
+
+ Otherwise, something as simple as forcing the ID_AA64ISAR0_EL1 reset
+ value in sys_regs.c would work.
+ https://lore.kernel.org/all/86bj8t257n.wl-maz@kernel.org/
+ ```
+
+My intention was to implement the latter approach in v3 and the former in v=
+4.
+
+Would you prefer the approach in v3? If so, I think we could update pKVM co=
+de as well
+or may restrict pKVM on MONAKA.
+
+Regards,
+Tomohiro Misono
+
+>=20
+> Will
