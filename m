@@ -1,52 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798033064;
-	b=FUQH3sJDLuoSNaRYsdf05gS7Q9LumzqFSHqMKGkDEMSVtmWHLfJXIqoCn9rH/9bIkfG5
-	 EGCuEWA+pNZF5DDW91WZpCJnxnqjgtsUckAw6C4r4k67uozJqUb4aUH2qbnAIMPJAhEle
-	 PUtLesxEv6s4cKROAP4FYq3JNBDXQ+fxmKrAqBY7AHq8cbS5XXWjv+xjXBWcOjXBmEfz2
-	 Hr9+H0F3BZrmGJfH2QNqcJzhdRr1HVkUdaKmwzQ6N6jOf7DONZjsF0nozb+Y2m+pdTW4s
-	 43BM1WFU6V1MSheqF8hQC69n5f5R1+/TbV6lNOX+AvuOY+ZdFLLUwD4Ndze3vEiV2sQ==
+	t=1798033271;
+	b=arckp6Ncs2Cp2xybg/Th7mdqgzOAS+bS/bhYlvBb5qqMWpW/Fc72Pmfvc/MNQHOAj4DU
+	 Z7gmPUPUvPln8t5HOluw/uoSJZeHWxl/wT+Y64zbl1qGVBBlWwUaXScxNLTSz7Y2fWi8T
+	 YW5dGYJLuTwBOiPYowrpcNBL6+3Iok1NivcW49YKTPDEIfJePmY8mkf97udEHTD/b9cVD
+	 m+w4lZGBqUrBECZXYucYXd6iXouvrn82EqVJvgrdc2kFkd/LmJMuFBupDbjmfUrd3VYQ+
+	 MyGd099QvptHwb46QKFbdtZKfE7XDjRXrgg7VM3cElvbQg3KQggwQVrGd4gzW0JRVRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798033064;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=Hm9hoBUmabtSeeXJC5G8F5jQyYJcwOYj38z6gyke6hE=;
-	b=WfuxGjaFxd+Emdct0sa74JYgoX2S7M0VHSeM4mOY8NxnWxjn+jzNZdBDRP/hAz5VXUoL
-	 0gg3HuOD1TJJxayNwE0GWAbvAjWrheOR7CkkxaK4p+giGbfdxT5c9vhFTg7+IZqibNqWO
-	 yCUUp4IoWsrKgJsjZFqBnF0nAw86l/H+aISBzTR1v+2lQ7iCXxJA0ywAXGd01gQQPBgi7
-	 Kza1FI4koE+3Z4y6khk09hUCUL52GfXtVvxpMGn0iWvpDF+Hsgqa1NO/HjHTCbownDBr1
-	 tabFpUmB4gZ/gmVOsSZlld01+Blj+RCmOwdnaKUfC1O81AhgzPKVq7WXmD1awEq4vIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798033271;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=s0RSrTdrIaLMnDHJFNiSJgUkUsya2ceW5HvSe7AcVZQ=;
+	b=2fbqIAUjcGQx1g9op6wt/3OgcrdK7fstEicHWwcTf7Fy6LiAP0zKdvpgzVcEmhahYYQr
+	 X2zhFeka3veI7d1mVjuWfv7ruETJEbwLoYBcw5DfnXtdR+sqIx/mCZxWWpUHgFGI7T+Uj
+	 Qo/AIrt+y28AG8UASKeGVPeaSAagtwFxWIYkL5qqvleYlNWJO2DgZyvL1a2omXzm8u3oq
+	 uk+Eg9JLfaY9jCzPRMTXKhB7i27GXVWHpaQV3Xx/zTVNOE2L2eT0anLaJnzJdRLOCKhqo
+	 DxMoWEbDWCgWbuUGYV+2F2zFfBeiZKLtgIIMdfDL9z9MyE2tqIKW5L+z1oDwBJEaaCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tHEOLC5G;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99FCE606A334
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:37:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99FCE606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=qk9MM5Ws;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDCF5606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:41:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDCF5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tHEOLC5G
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8C45A1477;
-	Wed, 23 Dec 2026 05:37:40 -0800 (PST)
-Received: from e132581.arm.com (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 615133FB90;
-	Wed, 23 Dec 2026 05:37:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798033063; bh=Z9d+fKvDG8F/PE7vaYJLrAeRoamg61NsN4zGDYy4L64=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=tHEOLC5GzG4+qzs/8KNHBZ44gJW8R6Dr1Ka2Bm8nVVOQYvtjFylmA0agXUY+0XNoB
-	 5fMgF8toz1u1gvTt6yrky/x30oZcy+/1K0FvwY7vImP8JlyRqh13QVIsJ4LRcp5ejq
-	 7lvhQK9WikO4l2gXskREYRJKYRtPtW2f3/gEBPSw=
-From: Leo Yan <leo.yan@arm.com>
-Date: Wed, 23 Dec 2026 13:37:02 +0000
-Subject: [PATCH v4 18/20] coresight: trbe: Calculate trace size across
- buffer wrap
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=qk9MM5Ws
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1cbso3555466a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 05:41:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1798033269; x=1798638069; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=s0RSrTdrIaLMnDHJFNiSJgUkUsya2ceW5HvSe7AcVZQ=;
+        b=qk9MM5Ws4VAFHyZPVb8/jFoI0LRyPLpsBYFbuvDw3sd4WxpCrVNHN+nVvmFV6Weox1
+         rJQlkWJEjVwq0i2P16lJGPTNxpH/4XmeGJGM8Mq0MPUpHe2gm9u//y0IsiUOhinRjFKl
+         0CpH1K5B3TYruvRqnJrmX3bhtjOnwuDccpCGw6kKyQi1ExQzTJB+lHVCzjIl7AdyR2YU
+         fOXUvYaopr7nUv7QabRzM0+kkCauH4U7lMoqjvL1fmiZgNQ5E1nzjQPvwk1KaqOavIiP
+         F3uI5mPCUe9EUeWhZB7kS4rwYgZ78lPfBNow28V1Q71Mx2a5TWlj+BWSwqoSKmKkIVY/
+         UEQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798033269; x=1798638069;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=s0RSrTdrIaLMnDHJFNiSJgUkUsya2ceW5HvSe7AcVZQ=;
+        b=Xd7YuIurBdPE0LOkintbgTWQa0xS0td6m6fTOUB2har1TKJqDBSgC0UwiewUrPdrXO
+         o6JPBB3jWhjfcOVH3IeHZCbXZnDdIZ6lJYLS84QKq38kWgCFUQXECzjeCiafUnVAQ59N
+         GXVWzQvxIuESNpIqBwlg+AQCsveelWZ1G9M04pcySGoSnGzmonkqXNIKrGAD9J2LvaSY
+         brcgNPMy+8bD4HnAIPmKxBIr5q5MOOhpr7iD25ZjRRHSFOBRMPtztZg9+j+pxvt9siED
+         nMLVn+0+mPz5Nyt9AQj3xZ4OmPip/aaSTK4LOVHQ8NFdTcpFl1NRFIqUHrAzNvdh5dWv
+         bJRw==
+X-Forwarded-Encrypted: i=1; AL+hErEUsJbG9xoNzOYH8GXEraWWi5GW8JsKK1xOrSx92Ilntp7f1rZ7mUFIQZvurzWUtI988S1HqSvVrI84DMU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIfsikeDwUwm6Fqdg2jB7L4/gS/OMnR9amRerIhypMBZKx7Hxk
+	3zZibrBmmrDpby9XgyXjOffZT9PA95Pt9zi5jtV93wVGl4L+RfmG1zA8csdiVdY/Bw==
+X-Gm-Gg: AZFdTZeNd/oshCSaSoRawrsA1IwNsxCOAqJQMG7NVjE+mxqBw2urret1ewOk4olcjx4
+	A6N/pI92mxXc/SDoFZ/unhNZUY/YA6jmQk2EAREvdHqxG+fUdQuvRnGgbhWouJ16z+M92MxDBTL
+	EE0rZCHNR9a8XrS2mimR6q0+ul16fE68AHJtxtPsl+JFvZpWLnDXOuoaZbHTy8S35L0xvVAcqfk
+	LDF7EQIY7nEoTdjI/6J6T+LjoybIXpvuYJFwfkMvR2OFYkhaTz5gZnC2OoXwwY0uEJpNX3xS+US
+	9fu4S1KWDNyKhb9PqyIfrg5EBb8RFnK6gDeGNPuUQsRzOsVECDNhYDcan9v5qkxfBLcfHFYP5rt
+	HY0yYPZZHoKRgtUFhDs2PA7msZwtWRhf5VeARamx2xLGom8CUhW0w0kSAC/5qHrwzIpNQYZWBE2
+	5z/GEn6HVUkyEr+wFnYpaAjOk4za1FMg69QDZ05bSuzrkCNP3s5byQ8f7FacdBgbFrvJ5RYa3FT
+	RMrig3whceQkr+SeP1c4GpDrlV9nmXbndPBGb17Nzex90ltOUk1uoFUKwHFIqueTBxWShp33y/y
+	/mk6rt5ucbhtX3C9NG7OE31+1TEY5CBVD1bREmALZKhRJWFFVzo5TxcuPlkWyu+uVKQasKyrVgz
+	LcpCge1t7+0sKhmGYQSI11PPP0M9SyamU4bI4a3LtYlzKJCw03B6Xhim8mevZ83UOZAKpQliUvZ
+	gi1vDypj4/LuAL+9yZoGgUFMBQcYVjYLyBKroxWeFZgeOLWZua5yYvq+LRQXvgcxcbBhrNI6BDP
+	Gj3HtNVY+iZeQNlTXO1cUH9zmlwzdrlZ7+NCji1Va6SzWP/UF6yfg1+BtfuN+BxkZEhIqNflKgh
+	+z2VbjjGcFUMeJDeaMgu62vFQEVtXqkBUQ==
+X-Received: by 2002:a05:6402:444b:b0:6b7:f00e:5e56 with SMTP id 4fb4d7f45d1cf-6d2fce4bbfamr3413303a12.1.1798033269187;
+        Wed, 23 Dec 2026 05:41:09 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d1c41a565bsm2169518a12.21.2026.12.23.05.41.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 05:41:08 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	ath12k@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Venkateswara Naralasetty <quic_vnaralas@quicinc.com>,
+	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
+	Sven Eckelmann <sven@narfation.org>,
+	Ramya Gnanasekar <quic_rgnanase@quicinc.com>,
+	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
+	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Pradeep Kumar Chitrapu <quic_pradeepc@quicinc.com>,
+	Manikanta Pubbisetty <quic_mpubbise@quicinc.com>,
+	Tamizh Chelvam Raja <tamizh.raja@oss.qualcomm.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	Shashidhar Lakkavalli <slakkavalli@datto.com>,
+	John Crispin <john@phrozen.org>,
+	Carl Huang <quic_cjhuang@quicinc.com>,
+	Balamurugan Selvarajan <quic_bselvara@quicinc.com>,
+	P Praneesh <praneesh.p@oss.qualcomm.com>,
+	Wei Zhang <wei.zhang@oss.qualcomm.com>
+Subject: [PATCH ath-next 00/12] wifi: ath11k, ath12k: keep settings over a firmware restart
+Date: Wed, 23 Dec 2026 14:40:54 +0100
+Message-ID: <cover.1798033252.git.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,138 +118,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-trbe_enable_disable_irq_handle_refactor-v4-18-584bcc1bd974@arm.com>
-References: <20261223-trbe_enable_disable_irq_handle_refactor-v4-0-584bcc1bd974@arm.com>
-In-Reply-To: <20261223-trbe_enable_disable_irq_handle_refactor-v4-0-584bcc1bd974@arm.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Mike Leach <mike.leach@arm.com>, James Clark <james.clark@linaro.org>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Anshuman Khandual <anshuman.khandual@arm.com>, 
- Tamas Petz <tamas.petz@arm.com>, Tamas Zsoldos <tamas.zsoldos@arm.com>, 
- Suyash Mahar <smahar@meta.com>, Amir Ayupov <aaupov@fb.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- coresight@lists.linaro.org, Leo Yan <leo.yan@arm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798033021; l=4425;
- i=leo.yan@arm.com; s=20250604; h=from:subject:message-id;
- bh=Z9d+fKvDG8F/PE7vaYJLrAeRoamg61NsN4zGDYy4L64=;
- b=dWrNFEzp+k7+5Z39Z3MtvU4mp2UvIo5FQpZlL4EXbshp5casoo3ZmPfwqT4Fl3EBGemJT+JFG
- VfUCXteSEeLAz95BiM6THJ+/QpwxpMCk/MAxpxsMs4rPj1GTaOiJTWA
-X-Developer-Key: i=leo.yan@arm.com; a=ed25519;
- pk=k4BaDbvkCXzBFA7Nw184KHGP5thju8lKqJYIrOWxDhI=
+Content-Transfer-Encoding: 8bit
 
-In Fill mode, trace collection stops when the write pointer wraps to
-the buffer base. On a wrap, trbe_get_trace_size() therefore only
-needs to count the bytes from the perf AUX head to TRBLIMITR_EL1.
+After a firmware restart mac80211 adds the interfaces and stations again,
+but does not repeat every setting it passed on before. ath11k and ath12k
+lose these without a word to userspace: the TX power of the radio, the TX
+power limit of a station, the rate mask of an interface, the 4-address
+mode of a station, the BSS color, spatial reuse and TWT of a BSS, and the
+SAR table. 1/12 to 10/12 send them again. The 4-address mode is for
+ath12k here, the ath11k fix is part of my AP_VLAN series [1].
 
-In Wrap mode, trace collection continues after the write pointer
-wraps. To prepare for this mode, include any bytes written from
-TRBBASER_EL1 to the current TRBPTR_EL1. Without a wrap, continue to
-reject a write pointer below the AUX head.
+11/12 and 12/12 keep TWT on when a second interface of the radio does not
+use it. They are here because 8/12 and 9/12 send TWT again for every
+interface.
 
-For CPUs affected by the overwrite-fill-mode or write-out-of-range errata,
-continue to ignore TRBPTR_EL1 on WRAP and account data only up to
-TRBLIMITR_EL1, since bytes beyond the programmed limit are uncertain.
+I found these bugs in a code review with an LLM (Claude).
 
-Apply this fallback before validating the write pointer so a WRAP report
-with a pointer outside the programmed range still publishes the trace
-from the AUX head to the programmed limit.
+Tested on an IPQ8074 hw2.0 AP with WLAN.HK.2.12-01460. With the TX power
+of both radios set to 25 dBm, the firmware reports 30 dBm after a firmware
+assert without 1/12 and 25 dBm with it, in three asserts each.
 
-Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-Reviewed-by: James Clark <james.clark@linaro.org>
-Signed-off-by: Leo Yan <leo.yan@arm.com>
----
- drivers/hwtracing/coresight/coresight-trbe.c | 62 +++++++++++++++++-----------
- 1 file changed, 37 insertions(+), 25 deletions(-)
+A 4-address station on an unencrypted BSS stays associated over a firmware
+assert, and 20 Mbit/s of UDP to a host behind it go on without loss.
 
-diff --git a/drivers/hwtracing/coresight/coresight-trbe.c b/drivers/hwtracing/coresight/coresight-trbe.c
-index fe2dc7b47495a275c716eb41179e05489e2db461..9d49cc945a42b15357aa7652c5bd95e85276d697 100644
---- a/drivers/hwtracing/coresight/coresight-trbe.c
-+++ b/drivers/hwtracing/coresight/coresight-trbe.c
-@@ -747,43 +747,55 @@ static enum trbe_fault_action trbe_get_fault_act(u64 trbsr)
- static unsigned long trbe_get_trace_size(struct perf_output_handle *handle,
- 					 struct trbe_buf *buf, bool wrap)
- {
--	u64 write;
--	u64 start_off, end_off;
--	u64 size;
- 	u64 overwrite_skip = TRBE_WORKAROUND_OVERWRITE_FILL_MODE_SKIP_BYTES;
-+	u64 base = buf->trbe_base;
-+	u64 start_off = PERF_IDX2OFF(handle->head, buf);
-+	u64 write = get_trbe_write_pointer();
-+	u64 limit = get_trbe_limit_pointer();
-+	u64 limit_off, write_off, size;
- 
- 	/*
--	 * If the TRBE has wrapped around the write pointer has
--	 * wrapped and should be treated as limit.
--	 *
- 	 * When the TRBE is affected by TRBE_WORKAROUND_WRITE_OUT_OF_RANGE,
--	 * it may write upto 64bytes beyond the "LIMIT". The driver already
-+	 * it may write up to 64bytes beyond the "LIMIT". The driver already
- 	 * keeps a valid page next to the LIMIT and we could potentially
- 	 * consume the trace data that may have been collected there. But we
- 	 * cannot be really sure it is available, and the TRBPTR may not
--	 * indicate the same. Also, affected cores are also affected by another
--	 * erratum which forces the PAGE_SIZE alignment on the TRBPTR, and thus
--	 * could potentially pad an entire PAGE_SIZE - 64bytes, to get those
--	 * 64bytes. Thus we ignore the potential triggering of the erratum
--	 * on WRAP and limit the data to LIMIT.
-+	 * indicate the same.
-+	 *
-+	 * Also, affected cores are also affected by another erratum
-+	 * TRBE_WORKAROUND_OVERWRITE_FILL_MODE, which forces the PAGE_SIZE
-+	 * alignment on the TRBPTR, and thus could potentially pad an entire
-+	 * PAGE_SIZE - 64bytes, to get those 64bytes. Thus we ignore the
-+	 * potential effects of the erratum on WRAP and limit the data to
-+	 * LIMIT.
- 	 */
--	if (wrap)
--		write = get_trbe_limit_pointer();
--	else
--		write = get_trbe_write_pointer();
-+	if (wrap &&
-+	    (trbe_may_overwrite_in_fill_mode(buf->cpudata) ||
-+	     trbe_may_write_out_of_range(buf->cpudata)))
-+		write = limit;
- 
--	/*
--	 * TRBE may use a different base address than the base
--	 * of the ring buffer. Thus use the beginning of the ring
--	 * buffer to compute the offsets.
--	 */
--	end_off = write - buf->trbe_base;
--	start_off = PERF_IDX2OFF(handle->head, buf);
-+	/* Should never happen ... */
-+	if (WARN_ON_ONCE(write < base || write > limit))
-+		return 0;
- 
--	if (WARN_ON_ONCE(end_off < start_off))
-+	limit_off = limit - base;
-+	write_off = write - base;
-+
-+	if (WARN_ON_ONCE(start_off >= limit_off))
- 		return 0;
- 
--	size = end_off - start_off;
-+	if (!wrap) {
-+		if (WARN_ON_ONCE(write_off < start_off))
-+			return 0;
-+
-+		size = write_off - start_off;
-+	} else {
-+		size = limit_off - start_off;
-+
-+		if (write != limit)
-+			size += write_off;
-+	}
-+
- 	/*
- 	 * If the TRBE is affected by the following erratum, we must fill
- 	 * the space we skipped with IGNORE packets. And we are always
+  TX power limit   signal at the station   after the restart
+  none             -14 dBm
+  5 dBm            -24 dBm                 -23 to -28 dBm
 
+The rate stays within the mask (VHT-MCS 0 to 7) as well.
+
+[1] https://lore.kernel.org/r/cover.1797994692.git.julius@bairaktaris.de
+
+I used Claude (Anthropic) to help write these patches.
+
+Julius Bairaktaris (12):
+  wifi: ath11k: keep the TX power over a restart
+  wifi: ath12k: keep the TX power over a restart
+  wifi: ath11k: keep the TX power limit of a station over a restart
+  wifi: ath12k: keep the TX power limit of a station over a restart
+  wifi: ath11k: keep the rate mask over a restart
+  wifi: ath12k: keep the rate mask over a restart
+  wifi: ath12k: keep the 4-address mode of a station over a restart
+  wifi: ath11k: keep the HE settings of a BSS over a restart
+  wifi: ath12k: keep the HE settings of a BSS over a restart
+  wifi: ath11k: keep the SAR table over a restart
+  wifi: ath11k: keep TWT on while an interface of the radio uses it
+  wifi: ath12k: keep TWT on while an interface of the radio uses it
+
+ drivers/net/wireless/ath/ath11k/core.h |   9 ++
+ drivers/net/wireless/ath/ath11k/mac.c  | 188 ++++++++++++++++++-------
+ drivers/net/wireless/ath/ath12k/core.h |  12 +-
+ drivers/net/wireless/ath/ath12k/mac.c  | 144 +++++++++++++------
+ 4 files changed, 258 insertions(+), 95 deletions(-)
+
+
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
 -- 
-2.34.1
+2.53.0
 
