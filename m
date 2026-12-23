@@ -1,140 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009260;
-	b=0TVn18i3+O5VMZ0eHk6sWd9Bo/QIfeixDzOFKaK/J/5i1zIYC3dg7BBrKWff5WFtZzuC
-	 4hOgIiCxbJzxc6FijKtNo9s/c7rZb15t8+Yc+HBb59CJ2VGGTifjgUg+7duQSKLYs9PQs
-	 Js00yRCsSupSUNtrzIurSfjZl7t1aC0zsldR5O1UWmPYOaqhPJ+ytxwS66vIqEpriRmhX
-	 lyz/6j56bTwPlfj8MibFKv5oOyMAZbi04CI9Dg9N9duBFhoaOdTbAajIVgyZwBtyOzGzA
-	 LuvolXZ7P+/+afhOd8BjyDaP06Vu3rog5o9O3n5f5Tp5DJDcRQrt/Ez2mJOkHsC2rJg==
+	t=1798009286;
+	b=AlPwQ+4WNEUQAHKyyZiX1/FNu04EOoue+4pUmJA4IvqqEwwS7S/Z/yCNVJ81Vn7wLA31
+	 yRwuFZIroCr9kTXsS7lhtJENmUKMddSyg4gYDbjPZjbQofGV1kl03/G754U6OeI8I/4j4
+	 lyadO6R7lb9zbeXalPrCWWoIr6mbvjKhN46Y438B1/4xD1lO5KLB5unbkU1G+AodRdulu
+	 7k9YYt30xUqceYOhHRM+8Tz3wwgm8erEP+QGJb9J5VEaopoCOicL064d89BASQYJlpjwI
+	 MSHhKFRM9tnQm52JleQS0LDUQlu210w9mTKhxuyyzKJvdf23EbXAN9kHP5IGTud/POQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009260;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=05+oaB24i/ahGosSyUK74jzO0RkOLLKItEKhfJTuK4k=;
-	b=B/lAZV97O4uu4vf0PFbhW+W/R+4gqJYqn7T6xgiXx4LF5KZKdZg+nftPOVYiHno6TKne
-	 e0Zt4ngCiniZZShei4E8S2+Ric8U7owQjnFlcsbbWcL/iz9SnHjQOc46Ak4Y6RZVQtaVc
-	 gLT75Dz0p0Jxhs+iSXxL09PP9yVa2MGBvxotPXSnrVnT8cSP1rEerjxKY7XFqSvffsdS5
-	 1KmQd3UiT0Qc5duOEJqhKPE2W5OdQkejvr8W7TbvlFr+AUV2fEel+5X5K0oxT8ZwpVp+d
-	 WwGP18CBNQag+54NM4YeUSMq0R727fnCL/qkbJXYuzPDteLjgZU2oi24AFeEY/iJB3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798009286;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YZFjahoSPkX4I5PbHY+8QMAmmA0d1d1RetP8a5S0RGY=;
+	b=E9lx+3cDycqqFfzL1w6IV64L3z8IrvZ+cXKefYj3R5xL4gP1DhiICYv1LoI14DmudCGG
+	 PtA6xwXc/6MuG8t24Bs/UR1Lp7DsraLmsBUKtSaF0ztJJDT9xiuxWpMqepZmOwuIW60ny
+	 KRcMKPJOTDAq39Kr05FEg1VFsTacLI8hLDNG3+O5wpArQ+2iOrWtNzT4Q/Rp1S3vFK5UK
+	 kHtzQV9RKRLIvULtdgwJ+hezW8ZdoMvsl01BgyhZFZ8QVSm4Pz1iGnxKbq5Nma5jcrUSq
+	 7BT9ENO0ZwsfEMhTk/tBdZMmon0T17SEwi6WBqdmqIPMNkMEN5neFu77DEG7SwxkWWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IlG0d3ar;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TJljOyXK;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=fPIYSOZV;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E571606A687
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:00:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E571606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6FE0606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:01:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6FE0606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IlG0d3ar;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TJljOyXK
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN41Nsp355567
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:00:56 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:date:from:in-reply-to:message-id:references:subject:to; s=
-	qcppdkim1; bh=05+oaB24i/ahGosSyUK74jzO0RkOLLKItEKhfJTuK4k=; b=Il
-	G0d3ar3rWllOaLHBsD53VLCjLOUwLY1LhS0leKHACkC+fpBBgxMBKh1wc/AjNkrK
-	x/Hy/zvopvIaPo1gQOOMlomOYpiyrKX723MSwysUxne1fhOFJadRFnaoaD2/p54H
-	R5fzFs/hRR9e/qB7FZb7Getg9pkfg+VWI4vitTIuojK7Yq4a5Isy0INaJ9c7OSEJ
-	PHwZ3qnKxGIjIeHW2qojZOf2tNn28dPiECT45UE94WDZqA027SKprkP5UYvcc9t0
-	ei5e5wEPzw0br/60Z9mgM61x9/LGZ0b9clQpch492meWK431xKwnr3x8zQLPjt7R
-	C/huCKfbLm85j4lEoawg==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqujj30gj-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:00:56 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3bb6edcff86so2126109a91.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 23:00:56 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=fPIYSOZV
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd8154f27bso11565605e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 23:01:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798009256; x=1798614056; darn=vger.kernel.org;
-        h=references:in-reply-to:subject:cc:to:from:date:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=05+oaB24i/ahGosSyUK74jzO0RkOLLKItEKhfJTuK4k=;
-        b=TJljOyXKIMUPvnKWh+1PNY1MCXGbX8gUGmGV32Ubpvc/iAcLC/KL/K9lpb+WiI4SAI
-         0yCfrhYJYzOr4Km/KjHP+tezX/LvNAHFt7UCcnNl+B1NQxr9IgVix3pHKcjkT+OIm/3h
-         fFsz04b29EIX+H1bmDL3XBEH5SocrcESE5i6UBnwEohpFpta/no0A9I1KbHFykoN0qJs
-         P+Remu2fcag6Q0hKfCEHogQT4ZHknnW4hVFOZ+3nKUeCWPgUAKX4Gc5/2H9YVJSRrXiT
-         mxB9ps4ymKMHJGs2SCaq+z5tAhzvIHWIyJTsxCpiwWqwqMu+BZUTGHD4CYoeAregicts
-         +NUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798009256; x=1798614056;
-        h=references:in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=suse.com; s=google; t=1798009279; x=1798614079; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=05+oaB24i/ahGosSyUK74jzO0RkOLLKItEKhfJTuK4k=;
-        b=E6xTXNL9iITfWgvbbZ3Soq5h3qNifMqzyTydyakdIMNt+3gIzBpqXL19MGGc9Os6K/
-         7bzmY58I96+9UnbNjSAJ4NlDI2neBxYzAAeVP4AZxd1cTBbvhMuYnfmW2R1HwdhL5p7D
-         Wp4yWmLZMk4ZOBBe4aPQZyzShmnCmInnm2qxWuabuUr79C2nBvRhL9/c0KNcJnGzxIQU
-         iBNBq6vmbpoWnT08ERKEC7OE8nNhF+S1hpm3yEkqcyxJ09bGA1qeZT68yItrNajzQfkE
-         mXBXvFiFSl77QD6m3DvWGJm1e0v6equo82onvkwuhU6T1Dsl+oT96wL5gTC+PETESIw3
-         5onw==
-X-Forwarded-Encrypted: i=1; AL+hErEP51r5VtWInO6fBfQgrQmIyUP7vrT830WNXvEYjb26iw77O5Stk7ag/xXqTLVhUHt18LKU5Din3NlbVL8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQpWZRt2hSLn9rtPhgpJjkyw3D8u5orNTpggGABr8lIoJRrhmY
-	h+TiFD5tsiCaf0GtI+LFKIi1g3EBcno/cMMmT+sUkPdxszw+npJZQsj1eGTH9bW99qmGlr9Gmj0
-	Ewst7J1C1vryDLGTJmSJE5zSbN/XNFrWfpkHa51yxByYa/48Y+a1CeyxkpgwksD8+WHg=
-X-Gm-Gg: AZFdTZdR1etz7CMCFlxbkTKJAKByESHPpImziHh+x3Bs2t1ocOBTsdN7F2IKnu9aBRZ
-	fUJRRLMwVEhWB59siORNRmNmQCSLu9Q75YVWjwNquesZ117bz85gwZG/eWBsa5JvF+PGuGCDXf2
-	kCw9OIg3EGc15Iv1qRWVcHtMf1AjO4FU///2aE3rdW4XSGboN0MseSINWSomzHs3+Q0HBUfQG12
-	1yfIolG3P5Vf7rPqLMUG7RzDseXuDVc/A7//3wjisHhR03TQBR1+lqF/APkjvRuxyzuzSAkdGDA
-	vjkpxC45o1mAoE36w5AwBCnn4cnkg0jrC6G05dVNhXt0oeuPqCY53QgRiInpbMP8jayEwrjdOGS
-	wP61cWTW0Y+c8tPGXw5KPpW2N9Hds/3ME8JBjR5hHBRdtZg==
-X-Received: by 2002:a17:90b:2887:b0:3b3:fc1f:a5ba with SMTP id 98e67ed59e1d1-3bbbb6bd52cmr3668035a91.44.1798009255397;
-        Tue, 22 Dec 2026 23:00:55 -0800 (PST)
-X-Received: by 2002:a17:90b:2887:b0:3b3:fc1f:a5ba with SMTP id 98e67ed59e1d1-3bbbb6bd52cmr3667987a91.44.1798009254659;
-        Tue, 22 Dec 2026 23:00:54 -0800 (PST)
-Received: from [127.0.1.1] (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd5be0efcsm4091304a91.11.2026.12.22.23.00.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 23:00:53 -0800 (PST)
-Message-ID: <6b2b71a5.5afebdd5.260d3b.8136@mx.google.com>
-Date: Tue, 22 Dec 2026 23:00:53 -0800 (PST)
-From: Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>
-To: johannes@sipsolutions.net
-Cc: jjohnson@kernel.org, linux-wireless@vger.kernel.org,
-        ath11k@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/7] wifi: cfg80211: gate DFS multi-channel combinations
- by opt-in
-In-Reply-To: <6b233f6b.b9256225.2bf41c.7ccf@mx.google.com>
-References: <6b233f6b.b9256225.2bf41c.7ccf@mx.google.com>
-X-Authority-Analysis: v=2.4 cv=O5OsLx9W c=1 sm=1 tr=0 ts=6b2b71a8 cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=stkexhm8AAAA:8 a=9ixwO7orowKNaoYbMdkA:9 a=uKXjsCUrEbL0IQVhDsJ9:22
- a=pIW3pCRaVxJDc-hWtpF8:22
-X-Proofpoint-GUID: J7lxEMJU5cxoAxw_lBzNmCrJVuM5jvKE
-X-Proofpoint-ORIG-GUID: J7lxEMJU5cxoAxw_lBzNmCrJVuM5jvKE
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAyNSBTYWx0ZWRfX/OZRQLePkV/N
- uSLptK/6XnkB5XGk5PhEv+hFGNUzj5e/hSTtF6BTsFjAIabLMb6RXkFKk+VICPpGNsFghrnx7F3
- YeY5C7MZhW3oV1TuZfwDmIxqn2Jxkx8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAyNSBTYWx0ZWRfX6DRzi7RLnLdz
- tDesZyKifHMyf/H0s6BvP8zXgHjZzuj22nAP4437+Q36xWONowbgm39Yyloe68m9fxWfbi15xX0
- /BNOchCqW6JkDJVUis9T1Nn9ZHqnkDJYNqLYbUI0CKPBxemVoP7NKc45XrGMpfwVOLeHV9NulM1
- 9jfNgtzLV4o4IXXV5xJJrm6qZwCKlja1eh6RQ1Yuf7Zgyd3ep2oeL9+mEj2Ea8yCEboUJ2Eib4d
- RxKc20CFleef7sIMHH48WQoaP+BCmJpB0+Lxfisc4bYYZ1hUDo0PejAKKjOILxha77+SgyUyZZm
- ZzqTMDBnSoiHsq7GdUWkf7LyldaFFbrKZAeR6pTu+2aqRv/7osDMm/Maa2GrwybL34UWVUykQEO
- oJFh1Y/ma19XSHn+tuGx3Bn95a8egx4Pkf76h77bcIkBzO10Tz1WkWkTIQJk5N6Qxl/8LDECRod
- dRntUFw/Zhtg9fFinDg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_02,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 phishscore=0 lowpriorityscore=0 bulkscore=0
- suspectscore=0 spamscore=0 malwarescore=0 priorityscore=1501 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230025
+        bh=YZFjahoSPkX4I5PbHY+8QMAmmA0d1d1RetP8a5S0RGY=;
+        b=fPIYSOZVo9+Ffm5V1cRIPjsmwWPoClVXA+pFdE1vbfHBCfkcVKRT8Fn8t9LoOaRAPQ
+         66+znLPVEAM87dFtJaNWwo1qpH9qcKzOymifsE6Lkz8J0zGTq91LYLZzdEnHD93GHiBz
+         mMYiFn64hiSkMC19U17FAIVrYZtmM1l1r1Mz/H+cVSV+QcRjrnpG3/DqHtuhqTz9wGcn
+         afEM6OGPLyWPX7p9nxk1t9D5EOLR2ailCXMq5J8NLywYHXc4JxsoMfAilbiZAUsMahDB
+         Np93BT1CKTSUZ5q1jqPDHSqreqvlVuxxi3Jzu1RdiqUguQD1staHAH1g7AlKpXPdK86P
+         5apA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798009279; x=1798614079;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YZFjahoSPkX4I5PbHY+8QMAmmA0d1d1RetP8a5S0RGY=;
+        b=v+x3QCt92GH+3OVXv0BIwOFWgc1ZxkAgUIzPJGtDoylLsxIbcjfCyk9hCNtyuKxAnG
+         5q/TaH6m7qkop3iOLENG8COYJRBkKQvLC8Qhx6GS59KVhoYSYCipKEFgJYfVVz5HSmXJ
+         XwEcwTiWP8uV6UWl8p7/tuZ76JqI7Mn79RIQzhCdCoidtmns33trn+lRU8aM5jJZgJoa
+         A+HUTT9zL8ohfg6k/k1ORMAZNnDB7Uysqs63zdHajsaq7+Vh3kHKFP8S7YRSBpTDFdjC
+         4tgzXRSiosVRi2o+ge4h6Ci0QLk8cLim2VfoMY4mZItyNJsCMmeN2cb7lqy+y3cijbX2
+         toUQ==
+X-Forwarded-Encrypted: i=1; AL+hErHhNBEbXjx23q5+W2lGeWezJbN5ZjhZk6/KGEwevsjMLtRNdtOP//k527AgLAJRLwsTDKa+Rdp0o/fnPr8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdLisOnzeTqo2JD9mxqSHetm1FHbmUdXtK0OQSRlS51ZkoqcyC
+	lyCsk1MfMe783sGMZAzZk/+QmlR/o0WpCMlo6PB3DQ3va+rs8zzl31XNb6LFuh/ilII=
+X-Gm-Gg: AZFdTZeCSoXJga3poeviphmdwJSv09TC5pdkih1QGt7Is0BmzbHrrLiNdpfHFA03gU8
+	PEIieTQUW4gEozIKVE/s5D5XMvTylEJzBCkXd3tjh4OYiGUoPz6Y0BMMQ7uDEDeV+stU1k6+cv7
+	apNr9/OJnpvQMILQ+DVGHOzjHUG269FMYyY0p9gGPqs58W92ZETIXgeAbbiFRXGZ2JPPtNeKlpq
+	ohnPCfsmN6hTl2MB615NmmKMcTqr79j3FDjVH+kk2l0iCKgee4LBGrnGF5DNPO95Xmw/kQlP/aL
+	rrCyekufMBKe0TjPjK64OnBKTprvHd9sojNmxZhoARrM9bVj00NZuM8N4J0L908/LTC5eoT9BCx
+	Qxn39S4IMS6VJWzuTSM5mT4MH3s7ModixL6dcvWZzBaWT/+4N+bFGCWzzBVv+e7ln/WViwmcBUZ
+	9Zpi9PUFWpyNOVV0Z4xJpYuGGo/pHlDb1exPtsZSFjGsH5ceoNEEyu/OFQZl+LaL1cYFmo3xi+P
+	2+hwHwIKfi+99S3ryyjlnPshzIu2ainfC3yDfJ91df0NQD0qCzZj4LLevxnMuKYbBLxHk99sFOr
+	ptI8RkgfI7hwM2ixgPYszP1S+chmLTY29KBCnnQueJo=
+X-Received: by 2002:a05:600d:6507:10b0:4bd:b035:9cc4 with SMTP id 5b1f17b1804b1-4bdcf85c89amr54569055e9.1.1798009278954;
+        Tue, 22 Dec 2026 23:01:18 -0800 (PST)
+Received: from [172.16.0.229] ([159.196.52.54])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59b4b341esm82417065ad.1.2026.12.22.23.01.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 23:01:18 -0800 (PST)
+Message-ID: <4c27939c-ff3e-4986-ad9e-1347f9edfef0@suse.com>
+Date: Wed, 23 Dec 2026 17:31:11 +1030
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -143,57 +91,120 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] btrfs: annotate lockless accesses to the compression
+ pool count
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>, Qu Wenruo
+ <quwenruo.btrfs@gmx.com>, Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
+ Hanxiang Xu <xuhx@hust.edu.cn>, linux-btrfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261222162230.130548-1-zhangjiayi1014@gmail.com>
+ <a6548033-f303-4b4e-827c-3fa1d84de0cc@gmx.com>
+ <20261223064620.3956273-1-zhangjiayi1014@gmail.com>
+Content-Language: en-US
+From: Qu Wenruo <wqu@suse.com>
+Autocrypt: addr=wqu@suse.com; keydata=
+ xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
+ 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
+ 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
+ 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
+ gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
+ AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
+ FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
+ Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
+ +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
+ WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
+ /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
+ qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
+ rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
+ Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
+ E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
+ vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
+ g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
+ AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
+ SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
+ Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
+ 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
+ os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
+ UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
+In-Reply-To: <20261223064620.3956273-1-zhangjiayi1014@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
 
-On 2026-12-17T01:48:27+00:00, Hangtian Zhu <hangtian.zhu@oss.qualcomm.com> wrote:
-> On 2026-12-16T10:43:09+00:00, Johannes Berg <johannes@sipsolutions.net> wrote:
-> > On Wed, 2026-12-16 at 13:27 +0800, Hangtian Zhu wrote:
-> > > wiphy_verify_iface_combinations() unconditionally rejects combinations
-> > > that advertise radar_detect_widths with num_different_channels > 1,
-> > > even when a driver intentionally supports multi-channel operation
-> > > involving DFS (for example, DFS + non-DFS AP). This blocks
-> > > registration of such valid combinations.
-> > > 
-> >
-> > You make that sound like it should be obviously ("valid combinations")
-> > but I don't think it is.
-> >
-> > Cf ETSI EN 301 893 V2.2.1:
-> >
-> > 4.2.6.2.4 In-service monitoring
-> > 4.2.6.2.4.1 Definition
-> > In-service monitoring is the process by which an RLAN device monitors
-> > each operating channel for the presence of
-> > radar signals.
-> > 4.2.6.2.4.2 Limits
-> > In-service monitoring shall be used to monitor each operating channel.
-> > In-service monitoring shall start immediately after the RLAN device has
-> > started transmissions on a channel.
-> > During in-service monitoring, the RLAN device shall be capable of
-> > detecting any of the radar test signals that fall
-> > within the ranges given by table D.4 with a level above the radar
-> > detection threshold defined in table D.2.
-> > The RLAN device shall conform to the minimum detection probability
-> > associated with a given radar test signal as
-> > defined in table D.5.
-> >
-> > johannes
-> Thanks, "valid combinations" was too strong, and I will revise that wording.
->
-> The intended configuration has one channel requiring DFS and another
-> non-DFS channel; this is not intended to relax radar-detection requirements.
-> Clause 5.4.8.2.1.5(b) allows simultaneous transmissions on other operating
-> channels during the in-service monitoring test, but the applicable
-> radar-detection requirements still need to be met.
->
-> We will share radar-detection performance test results for this concurrent
-> configuration to address your concern.
-Tested-on: WCN6855 hw2.1 PCI WLAN.HSP.1.1-04866.5-QCAHSPSWPL_V1_V2_SILICONZ_IOE-1
-Setup: DFS AP on channel 100 (20 MHz) with UDP downlink targeting ~30%
-channel loading; non-DFS AP on channel 1 with continuous STA-to-AP ping.
 
-Radar: ETSI EN 301 893 V2.1.1 Reference (1 us pulses, 700 pulses/s, 18
-pulses per burst). Generator output: -15 dBm; estimated DUT input: -62 dBm.
+在 2026/12/23 17:16, Jiayi Zhang 写道:
+> Hi Qu,
+> 
+>> I suggested nothing, don't randomly add unrelated tags
+> 
+> I disagree. None of these tags were added randomly.
+> 
+> In your review of v1, you explicitly suggested:
+> 
+>> Why not just if (READ_ONCE()) other than taking the lock?
+> 
+> https://lore.kernel.org/all/5bfd69d9-5922-481b-b992-1a89a30216ed@suse.com/
+> 
+> I incorporated your feedback and added the Suggested-by tag to
+> acknowledge your contribution. If you insist that the tag is
+> inappropriate, you may remove it. Documenting any Btrfs-specific
+> conventions on the use of Suggested-by would also help new contributors.
 
-Result: 20/20 radar detections. Channel 1 ping continued in every trial.
+Review is not a suggestion, no matter if it's btrfs or other subsystems.
+
+I didn't see any subsystem uses suggested-by for addressed review.
+> 
+>> nor I see any reply from the other person mentioned in suggested-by.
+> 
+> Hanxiang Xu proposed this approach in the "Suggested direction" section
+> of his original report:
+> 
+> https://lore.kernel.org/all/4cbd7a1f.28fd9.1a1e983f1b1.Coremail.xuhx@hust.edu.cn/
+
+Again, it's not suggested-by.
+
+> 
+> I would therefore like to retain his Suggested-by tag.
+> 
+>> Now I also strongly doubt about whether those tags are really useful.
+> 
+> I find this remark unwarranted. Kaixuan and I have put genuine effort
+> into developing this patch, and the tags accurately reflect his
+> contribution. If you have specific concerns regarding our authorship,
+> please state them explicitly.
+> 
+> As a new contributor, I welcome constructive criticism, but I expect our
+> contributions to be assessed based on facts rather than assumptions. I
+> believe mutual respect is important, regardless of how long someone has
+> been contributing to the community, and I think you would acknowledge
+> that too.
+
+Then don't do any stupid assumption and add such incorrect tags in the 
+first place.
+Just tell you agent to check and follow the git history of well known 
+developers, there are tons of examples to follow.
+
+E.g. btrfs: fix iput imbalance on failure to allocate path in 
+log_new_dir_dentries()
+
+There is a link to the original report, which has a suggested fix.
+
+
+Furthermore, it's not common to have multiple authors/co-developers for 
+a simple fix, no to mention you and your co-authors are not well known 
+inside the community.
+
+In this LLM flooding era, we have all reasons to question uncommon 
+behaviors.
+
+I'll remove the incorrect suggested-by tags during merge.
+
+> 
+> Thanks for your review, and happy holidays!
+> 
+> Best,
+> Jiayi
 
