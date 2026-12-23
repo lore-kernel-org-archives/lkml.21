@@ -1,90 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798038561;
-	b=ztnnLS/rnmVgAG1XaonhGHhl8hReenIcePZu3JrlXovfuiCJ3vPwmUh5xvjPQv0nxlAh
-	 Quglyry/oM+Czjrf2QAj/0UoMRPtRwFfJfPJfaKPpqMKwlR3AGrn3BmpbK8/VT/QIl3fI
-	 q3Dcppwmcc0W/kBmH4ki1VVGeFiv1HV5vmnZGdCnjf8eJ89UlQTFmSs/PRUAgbTLuQTGC
-	 R5511PCjIY3wRjsfCnGBkwFvq896AaiOckv17TXEwfWE2SePXZ4HrFNWRojSpihJd5Uy/
-	 GtOnjbAOL5TSTT/RuG+OiuiQsy2ONf9X9w0fm8M5994pE/9jLE4s2eWtGxRWi7Uv3lQ==
+	t=1798038713;
+	b=0m7+i73IJJ2bHrymK9mOt1+/NJSgPV1MO/IkOM6vMNF7KBfaH3cTiWRN9qtS2Tedtpkf
+	 WHhaUAJ8u4FPJvN9TcKzHMk4xSBu/uDgL/OWWozgGZSUeLWkcqPFcmQ1iKI4qPSCov7Zv
+	 3RgZmj7mDppeZZNBhsh6sZGZtpOmS7go3crlhvfaKLX9jdHrVoV3bRuIlMxAhAgi4NwgE
+	 wFKWZFEEuKn3B0NZzKMZLkzd62MoUy0l+UaIJFrs1E1e3LgllV31aYuyBHspwToRZFe/4
+	 gn1N8GOsT0tyyVCuRNJfnGY9Vb0xklG9ol9vl9EOA/j+H8UG4XH1FApTehxAdfSnfFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798038561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798038713;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DUvwcg0mI320xM/AE6bKJHiRgCdypUMBdNr7D2TPW9w=;
-	b=iwVnJ5zDXc/ygkLPu2c1kEhZHoiRM+VBBIrtYh8GWb9cFMGkIxGhZC52cc0zlvrfrPXS
-	 s0p8uirXJSG6XibueAZlg0JCaUS4Pz0NY/mvZxuny6lIzGZw5mqe4ro8Y3QplPIw7ltEf
-	 Eqdrl3nY9DVw5nhFZC9r9qSFj3ZoH36hpSe/tUYtIDQ0CLHgd0LFXZbuacjxZ09n6fTFP
-	 P63jMTryPhxL/ErUNWD1ca8vrXPLRKtLnZRD5gSWOynOMU9Yksr4mOH2yT3pYfGdVrQaj
-	 wq/ohd6aI2p9bNYh5oNEMWtYYBKBnHPkvL6fleBzffn8jjJ99gX/5zWByKmumiPDVgA==
+	bh=ENuQ4dBVAovi1mzl5hi75Uc80/JlH8FhhbaJIadi+yw=;
+	b=hC+Z0p8NobUeyC6xfooQHeZULfep8IlqPM1eftn0SCLpxFpmcNc+sZ9RUewr1UlX1J6B
+	 qZbcgo6ncRa3XLj+9UMHUWANVpA9XRZPdSx0Pd+5DxagCg/fE0hy01eWUpkNRTguPm15g
+	 UP3Ujmswjf0EsgG5ii1LcRu9w/GPN+zcBhOB/s4fMnL0ndPShdu0N/koffeveHPmvVWkK
+	 TI60E5znUdr1s0mb3rJGTD9judOthJK/5n6J+TIy+WLFLSsdzUbGT1FUzAxbXFNf6KaVD
+	 +tQG/CpkMWfNFUvfXDqwzLFPIeBEhlt2YAEhjazLua0NxAXvR4aJDI/5BBOlvV9Iq2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TOHWvIHa;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NZio+qRa;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91D3606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E91D3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A97B2606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:11:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A97B2606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TOHWvIHa
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so13581945e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:09:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NZio+qRa
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1c00498b961so3188953c88.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:11:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798038559; x=1798643359; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DUvwcg0mI320xM/AE6bKJHiRgCdypUMBdNr7D2TPW9w=;
-        b=TOHWvIHa54gKH69eLIPkjRd56axSBVtfE5mL3MDI8cra2Folqc54y/fkGDpP1Hhx9Q
-         DDqEP9qT/QphQjvd+Npuprmo/kKFy2pX87pK6CEAv2rqcTSd4J2WRTSSBX3V9yMHhx0t
-         1WW8pHhWWWrF+t8HdBMP4ox2fJcaMPq2yXLGr3Mo1tWRrknrF6KtIkp4Zswq08QG+826
-         TNUNJPcvmZ8xqGfQykVxBz6+NLtM3tELRNnB8AxSbnH0QAH5oIAEKcAxWj5XJzOoZVg3
-         IaCMWOAOZqssQgqHJubO9WmfQsu67935eCCvNd18xcFNYbnKidKGLbPBb1Px/swR/MjB
-         aoew==
+        d=gmail.com; s=20260707; t=1798038712; x=1798643512; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ENuQ4dBVAovi1mzl5hi75Uc80/JlH8FhhbaJIadi+yw=;
+        b=NZio+qRa0D6GasxiefJGZDEIUoyg8UQL4dgXTEIPVDcfhDKtB//v2q9MbPbjM1DvU1
+         8RPGiPbOIdbCzCb7IrTwiDxJBTIG8ofYffSNfk+wwvJyUZvaUuHpfSFoASiwHmmxCw3Q
+         lMXuQTTl+cX3Q7jDKWDQjbS9LxfJacRhk7HlNsqEYoIxk3F5zBYwbDMofGHb7oOTed+F
+         4IHNAhyqrGNbDG+TJ6CmkhPyADKsVIejomL6tANtr96shfScxE65ZzlV8zl3gqMxsX9E
+         0hnFx9T6qphYOx8ZsqW4mmSE/t+yBHsW6vmv3HSbF+ZbJEIHMb8KM2wFLh1H1s/MtWWR
+         AJLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798038559; x=1798643359;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=DUvwcg0mI320xM/AE6bKJHiRgCdypUMBdNr7D2TPW9w=;
-        b=yK8S0JOdeG5E8fOxiiup0kgPkPQbKAgZBxWZvpsjfELSNuJCwJn8a4d/b8dPg9WMmb
-         HFc5Lso6rfWemOopBAKkmnANxwHflCrJqW81IYnpyt+5lrimBuqNgHiqtcr1xYQJGYZ9
-         /oiljpEVenwcALssfbGuv04CIh1z22qmnsPRLhD7k+cyIDjq9YMKtCPoLs7Jjqh8MRf9
-         gbwIU8eURrQhZABmm8u2g9BGe+A5U8b+63d94xFbyUPpvbz7sVC1TVJH/WH9YWH6bBPN
-         0UWTbZo1yWyLCeKcSS0r9k0+T5yiwsEhfDFaEmnGzbWIknjw3eLRLqFkrzQ7BFmSc/XI
-         ti0g==
-X-Forwarded-Encrypted: i=1; AL+hErGjkfSPDH2VVAC6SObA5+qehmBxxm13Tem9tIO2D/fFq/3NS3by0FMOGCZEYk5hiS4AlibMrmZGnWGoorM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEFGrX/NQv9V7G1qRmPWNDihgZLKwxrVnhTx+Ti/hetToknRWWC
-	Xxj/judbm/OtLMy5TUPTUMULG5EA+AA/A3h18UE4nKHI3mHv1W5DbuzNQY4RtKBl
-X-Gm-Gg: AZFdTZfhoAfyeE9ORsz0S42Qrfejzdg7BpQr3JMRGnnlU1ZDmhQrmph4zx9WSjRlQvl
-	CUfLOBBplGtm6vPLjQkQIXxO2Gk2rcG6GfzWRjH1dLIGNHBYpq3tDBAexqrqIZsaIeQNPVvGvvr
-	L4uI83zpLyoU+zDa33fvH1Lq1KZlqFNZhVRjcVz7iOxIafOUjNGQWhWfGGUC3GhBAPEnPgOd/qe
-	VkS86z//oTPrdxU3cU4rQtAfb6mxyXZalZmfkbEBHl5ls+jrftXG9SMCHcNkpQyBGl5FRQxq8W3
-	mqiqeo4BSvRiXjjkjYbMXWtptsbAhoDRHUm0ZRBwFDRCT/+XpnxUWW6eQaqgRnragrdOVnAxYPX
-	+POaKBi9ibfGDsDynWGO5XYwCh6f5QceJmBUInE8F78Xyw2xE6FsIlUnPbQQ7jLc5Qc1bLRH1mn
-	L0yefl88Zi8b/cpQBMoR6Cc46KNO2D3vxUZF9HM/AoZFrAoYnBz+HedA8h0Df4OrEtvwcFtpawW
-	FGq4ldktbBMG2HzKxUWHnhRlZ9M1l4ptYKItYnB8WRL4JSL83l4qNFsCWdcHXzVMtrO/SJ3qaxs
-	ybyyQl5SKdLj1MyCBldNWx3CO4KCCGg3zDN97+O+Cqr0iibQCz7agEAUNvq5/FJw1tJheRehnp7
-	VbNidh0deWXx3f2Z/hzVJx6hVpAiaTA==
-X-Received: by 2002:a05:600c:1d02:b0:4bd:d20f:7991 with SMTP id 5b1f17b1804b1-4bdd20f7c8dmr93816475e9.2.1798038559313;
-        Wed, 23 Dec 2026 07:09:19 -0800 (PST)
-Received: from ?IPV6:2a00:6020:4693:df00:2947:613d:525e:d7cb? ([2a00:6020:4693:df00:2947:613d:525e:d7cb])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee238c2f9sm31770403f8f.57.2026.12.23.07.09.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 07:09:18 -0800 (PST)
-From: Alexander Mergel <alexion4@gmail.com>
-X-Google-Original-From: Alexander Mergel <alexion4@googlemail.com>
-Message-ID: <53caab63-1904-49e4-8264-c4788c12c374@googlemail.com>
-Date: Wed, 23 Dec 2026 16:09:17 +0100
+        d=1e100.net; s=20260707; t=1798038712; x=1798643512;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ENuQ4dBVAovi1mzl5hi75Uc80/JlH8FhhbaJIadi+yw=;
+        b=YTIyJmdhB58x/OJ4kGgOUBxhyd/mjmFw9fsH8MfTGK+kV2C+Cwmg4P069H4sZc9LO1
+         nHB7dXFaP3gYWrZn5PxsbZ/CQULfI9NOWvv3JadvvRBgFzxlujG+mOW2zboefTT2FjCD
+         gxjLgbmk63B+Hf30BRo21YA3ZLXUqjsD39brmWZDE62nLb1jlEYQ2MDDDD8TbXLAkwTW
+         0H9/vFGO1MDBp8bEEUgT5Yn/UVg0jduxRA6OOmULoJne1E8lpgW2gzorhKk1E1KoAPmo
+         Pb00uKbB3SRDkBGA4fEueCxbWFSJoy7emUeG3gfi+LNndfppxdQKDpTFyI5jVVsdwdoM
+         N70w==
+X-Forwarded-Encrypted: i=1; AL+hErGqu24EQzZOFVaoeF69j6P7gPYsH4Va4cksj0F1nJvIwckJK8kfhE177cUanuCu7anwDpdN359hQAEpmq4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZZP+CeK7IDxBF2eFvDLix02b/XZw0HXSBMqwtwORsPSA6vDC4
+	JJrJqJidSkZn5bcn3f7yv1pOrv8+7H/sIMI4J1IOhJyohdDO2zeZiLOa
+X-Gm-Gg: AZFdTZfgLiJvM1F3H/BHOsA2dwgzb3+nkiLnWCO5S0KgyE7tIaevHBooP5adfEysZkQ
+	FZae8hOaWcX2h6a8uuguX0XLTwgrrc6b6diJiYX406qfI1VwvFIcMhOdGn+/NGaYVnMaYttMH6P
+	benAem0tGQBcBUHtyxllsqofzycnQvXIcUDn+m/8ciPfYj6dp9ci8kK9ULB6FyYpsy1NM7tObWM
+	NiNpfly8sfW2vsVG/d7vz/s5wIMuTDX29CIfjQYOdcdajja1QW3WIM6hXhamH2znrMyVTZXqzQ1
+	LefzVQ28alWr+lNxU1Z28cF2Wy0wRHMgMgVcuYN3nx5id2txeygFv9T8/E2n6RVJqUHOnn+PpnE
+	9gfUXNmbDkdwN8G4xKqCYS1qUORMVkvf+vzG5ax359KL+ES8kYLEO2xb4wX18F3Dj58uHcIpmHB
+	xzuQ027tTwLgp5XcKZFh/YdHtt3CBka8eT4+LBYMkBXveKCaIWQ+gBER5tRZXeVSv2BK5YyTW59
+	7j/ZOr2nQ0vqE4xrIMw5TAU8e2oN8SPQD0u2GaeY2zIYP7ih3TYV/sVyEe6ubx7RXjxZsKmu8GL
+	DkijAICM8U0WHE7AYOeX1r5Fwmi2FmdFzp0FcToIkr8jy9Wd3TlAmY8INSsgjf3VCOc=
+X-Received: by 2002:a05:7300:7309:b0:386:c4f1:bbdb with SMTP id 5a478bee46e88-38b278cfd7emr7909882eec.21.1798038711601;
+        Wed, 23 Dec 2026 07:11:51 -0800 (PST)
+Received: from nixos ([171.239.163.10])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm38353347eec.4.2026.12.23.07.11.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 07:11:51 -0800 (PST)
+From: Bui Nguyen Nhu Quynh <kaylovefoss@gmail.com>
+To: mpe@kernel.org,
+	maddy@linux.ibm.com
+Cc: pengpeng@iscas.ac.cn,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	npiggin@gmail.com,
+	chleroy@kernel.org,
+	ritesh.list@gmail.com,
+	sshegde@linux.ibm.com
+Subject: [PATCH v2] powerpc/rtas-proc: reject oversized sensor properties
+Date: Wed, 23 Dec 2026 22:11:46 +0700
+Message-ID: <20261223151146.12001-1-kaylovefoss@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,127 +100,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ALSA: hda/realtek: Fix headphone detection on HP Laptop
- 15s-eq3xxx
-To: Alexander Mergel <alexion4@gmail.com>, Takashi Iwai <tiwai@suse.com>,
- Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
- Mark Brown <broonie@kernel.org>, Andrei Rusu de Castro <arc@empyreal.works>
-References: <20261223141645.22619-1-alexion4@gmail.com>
-Content-Language: en-US
-In-Reply-To: <20261223141645.22619-1-alexion4@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Valid finding, thanks. v2 also covers alc_fill_eapd_coef():
-https://lore.kernel.org/all/20261223150507.19443-1-alexion4@gmail.com/
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
 
-Am 23.12.26 um 15:16 schrieb Alexander Mergel:
-> On the HP Laptop 15s-eq3xxx (board 89FC, ALC236, PCI SSID 103c:89fc),
-> writing 0x5757 to COEF 0x36 in alc256_init() makes later parameter,
-> amp and pin sense reads return 0xfe05. As a result, plugging in
-> headphones is not detected during playback.
->
-> Any write to this COEF reproduces the problem after an AFG function
-> reset, independent of the value. This was checked with 0x7151 (the
-> value found after boot), 0x5757, 0x3717 and every single-bit flip of
-> 0x7151. Another function reset recovers the codec. The root cause is
-> unknown.
->
-> With the write skipped, COEF 0x36 reads 0x7151, both before and after
-> suspend. This keeps the 1Ah loopback to the speaker enabled, unlike
-> 0x5757. I noticed no audible side effects.
->
-> The machine already has a quirk using
-> ALC236_FIXUP_HP_MUTE_LED_COEFBIT2, which does not avoid the problem.
-> Add a fixup that skips the write and chain it to the existing one.
->
-> Tested on BIOS F.24 with the same change in a patched 7.0.0-48 Ubuntu
-> kernel module. On for-next it has only been compile tested.
->
-> An AI assistant (Claude) was used to analyse an HDA verb trace and to
-> suggest the bisection steps that identified the COEF write. It also
-> wrote the code of this patch and drafted this changelog. I ran all
-> tests on the affected machine.
->
-> Cc: stable@vger.kernel.org
-> Assisted-by: Claude:claude-sonnet-5-6
-> Signed-off-by: Alexander Mergel <alexion4@gmail.com>
-> ---
->   sound/hda/codecs/realtek/alc269.c  | 21 +++++++++++++++++++--
->   sound/hda/codecs/realtek/realtek.h |  1 +
->   2 files changed, 20 insertions(+), 2 deletions(-)
->
-> diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-> index 4914343ea..25a225c99 100644
-> --- a/sound/hda/codecs/realtek/alc269.c
-> +++ b/sound/hda/codecs/realtek/alc269.c
-> @@ -499,7 +499,17 @@ static void alc256_init(struct hda_codec *codec)
->   	 * Documentation/sound/hd-audio/realtek-pc-beep.rst for details of
->   	 * this register.
->   	 */
-> -	alc_write_coef_idx(codec, 0x36, 0x5757);
-> +	if (!spec->skip_coef36)
-> +		alc_write_coef_idx(codec, 0x36, 0x5757);
-> +}
-> +
-> +static void alc236_fixup_hp_skip_coef36(struct hda_codec *codec,
-> +					const struct hda_fixup *fix, int action)
-> +{
-> +	struct alc_spec *spec = codec->spec;
-> +
-> +	if (action == HDA_FIXUP_ACT_PRE_PROBE)
-> +		spec->skip_coef36 = true;
->   }
->   
->   static void alc256_shutup(struct hda_codec *codec)
-> @@ -4791,6 +4801,7 @@ enum {
->   	ALC287_FIXUP_TAS2781_I2C_DAC,
->   	ALC245_FIXUP_ONEXPLAYER_AMP,
->   	ALC294_FIXUP_ASUS_GZ302_MIC,
-> +	ALC236_FIXUP_HP_SKIP_COEF36,
->   };
->   
->   /* A special fixup for Lenovo C940 and Yoga Duet 7;
-> @@ -4888,6 +4899,12 @@ static void alc287_fixup_legion_s7_amp(struct hda_codec *codec,
->   }
->   
->   static const struct hda_fixup alc269_fixups[] = {
-> +	[ALC236_FIXUP_HP_SKIP_COEF36] = {
-> +		.type = HDA_FIXUP_FUNC,
-> +		.v.func = alc236_fixup_hp_skip_coef36,
-> +		.chained = true,
-> +		.chain_id = ALC236_FIXUP_HP_MUTE_LED_COEFBIT2,
-> +	},
->   	[ALC298_FIXUP_RAZER_BLADE16_2025_PINS] = {
->   		.type = HDA_FIXUP_PINS,
->   		.v.pins = (const struct hda_pintbl[]) {
-> @@ -8116,7 +8133,6 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
->   	SND_PCI_QUIRK(0x103c, 0x8870, "HP ZBook Fury 15.6 Inch G8 Mobile Workstation PC", ALC285_FIXUP_HP_GPIO_AMP_INIT),
->   	SND_PCI_QUIRK(0x103c, 0x8873, "HP ZBook Studio 15.6 Inch G8 Mobile Workstation PC", ALC285_FIXUP_HP_GPIO_AMP_INIT),
->   	SND_PCI_QUIRK(0x103c, 0x887a, "HP Laptop 15s-eq2xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
-> -	SND_PCI_QUIRK(0x103c, 0x89fc, "HP Laptop 15s-eq3xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
->   	SND_PCI_QUIRK(0x103c, 0x887c, "HP Laptop 14s-fq1xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
->   	SND_PCI_QUIRK(0x103c, 0x888a, "HP ENVY x360 Convertible 15-eu0xxx", ALC245_FIXUP_HP_X360_MUTE_LEDS),
->   	SND_PCI_QUIRK(0x103c, 0x888d, "HP ZBook Power 15.6 inch G8 Mobile Workstation PC", ALC236_FIXUP_HP_GPIO_LED),
-> @@ -8170,6 +8186,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
->   	SND_PCI_QUIRK(0x103c, 0x89e7, "HP Elite x2 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
->   	SND_PCI_QUIRK(0x103c, 0x89f6, "HP Pavilion 15-eg2xxx", ALC287_FIXUP_HP_GPIO_LED),
->   	SND_PCI_QUIRK(0x103c, 0x89fa, "HP Pavilion Aero Laptop 13-be1xxx", ALC287_FIXUP_HP_GPIO_LED),
-> +	SND_PCI_QUIRK(0x103c, 0x89fc, "HP Laptop 15s-eq3xxx", ALC236_FIXUP_HP_SKIP_COEF36),
->   	SND_PCI_QUIRK(0x103c, 0x8a05, "HP Dragonfly Folio G3 2-in-1", ALC245_FIXUP_CS35L41_SPI_4_HP_GPIO_LED),
->   	SND_PCI_QUIRK(0x103c, 0x8a06, "HP Dragonfly Folio G3 2-in-1", ALC245_FIXUP_CS35L41_SPI_4_HP_GPIO_LED),
->   	SND_PCI_QUIRK(0x103c, 0x8a0e, "HP Pavilion Laptop 15-eh2xxx", ALC287_FIXUP_HP_GPIO_LED),
-> diff --git a/sound/hda/codecs/realtek/realtek.h b/sound/hda/codecs/realtek/realtek.h
-> index de95642bb..37edb1cfd 100644
-> --- a/sound/hda/codecs/realtek/realtek.h
-> +++ b/sound/hda/codecs/realtek/realtek.h
-> @@ -86,6 +86,7 @@ struct alc_spec {
->   	unsigned int gpio_dir;
->   	unsigned int gpio_data;
->   	bool gpio_write_delay;	/* add a delay before writing gpio_data */
-> +	bool skip_coef36;	/* writing COEF 0x36 breaks verb reads */
->   
->   	/* mute LED for HP laptops, see vref_mute_led_set() */
->   	int mute_led_polarity;
+ppc_rtas_find_all_sensors() uses the length of the rtas-sensors
+property to determine how many descriptors to copy into a fixed array
+of 17 entries. A longer property causes a write past the end of the
+array when a user reads /proc/powerpc/rtas/sensors.
+
+In QEMU with an 18-descriptor (144-byte) property and CONFIG_KASAN=y,
+an unprivileged read triggered a global-out-of-bounds
+write in ppc_rtas_sensors_show(). It is unknown whether shipping
+PowerVM firmware supplies more than 17 descriptors.
+
+Reject the property before copying any descriptors if the count
+exceeds the capacity of the array.
+
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+[Bui Nguyen Nhu Quynh: expand the commit message with test results]
+Signed-off-by: Bui Nguyen Nhu Quynh <kaylovefoss@gmail.com>
+---
+Michael, as discussed in November, I'm picking up Pengpeng's April
+patch. I tested on cbbddb6b08cc in QEMU as uid 65534. With the same
+18 descriptors, the patched kernel logged "too many sensors reported: 18"
+and the read returned "No sensors are available" without a KASAN
+report. Allocating the table dynamically can be a follow-up.
+
+Changes in v2:
+  - Expand the commit message with the QEMU results. No code changes.
+
+v1: https://lore.kernel.org/linuxppc-dev/20260401160317.88585-1-pengpeng@iscas.ac.cn/
+Discussion: https://lore.kernel.org/all/5d7c5630-2834-4320-9b53-01bf8624527e@kernel.org/
+
+ arch/powerpc/kernel/rtas-proc.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/arch/powerpc/kernel/rtas-proc.c b/arch/powerpc/kernel/rtas-proc.c
+index f38df72e64b8..97a7d76ecf77 100644
+--- a/arch/powerpc/kernel/rtas-proc.c
++++ b/arch/powerpc/kernel/rtas-proc.c
+@@ -437,6 +437,10 @@ static int ppc_rtas_find_all_sensors(void)
+ 	}
+ 
+ 	sensors.quant = len / 8;      /* int + int */
++	if (sensors.quant > ARRAY_SIZE(sensors.sensor)) {
++		pr_err("too many sensors reported: %u\n", sensors.quant);
++		return 1;
++	}
+ 
+ 	for (i=0; i<sensors.quant; i++) {
+ 		sensors.sensor[i].token = *utmp++;
