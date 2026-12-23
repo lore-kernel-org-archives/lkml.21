@@ -1,60 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798066539;
-	b=SR0bib/U1QmgO7aYvinmg6Gy02VCagGwxCxkmpFBNk/pyPriX5R8SQqSQA/+y6BGJ1o+
-	 GPxfOduM6zS0zBspx0sM2VbWp0+HQXjf6OopEXb/19hrBmMi5UNX7kTkSduIuNd0mZyZx
-	 7iBGGsmuzXGoPJJt9fEYBpcki2XOH/sEZLjZyU8aa96qFXwASPvmeieY3iIMgDxo0hMSZ
-	 ouj+RJfuCrOMrLCghh/Tyf3ll1lzjfcXeuTtrcIvyBF33IDr5ZNJ1CVr7OW0MTIHtRRn5
-	 gjDeghO4u6JBXtq8yxXfLVDnxZDyXyGGJbdmZrv1H1WZBOCHqvaPyXwIiwJ7GclgmSw==
+	t=1798066884;
+	b=epLN/biWgIPI8sG3KN5ATA6wuQXKdxmnaVsvuHSFYaTKKLuZJeVCtn8lYqC6pFPifOHk
+	 SVgmpPGp0sxcCq4DsItlWJ6QyiJ4iMtgzMUEwMgfXFIoRJY4hoCeKfVihgyAY+SeFEkJx
+	 vJMkX340yWsR7N+eQU7DvgiJtQeFcIZkWTHH7nQLv30teFBriIZtwLtXg6B26aSqORvfK
+	 PJuAhLLdO7heA2VWk25ZbB0lSl14+Iu/wmUJ/+DzaChpLFc/BpF6IWbloP8sCzHc1dNJ+
+	 eiLO+Lcg0MZopHbZqVThrjEBFSQkuzUxPumOkn9iggi4z5S5crJfYVi2zhPYrbRqxbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798066539;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type;
-	bh=Hr0S52kM1wbsk9NIi5zd8DbAG8DSLaahZmLybBl1fLE=;
-	b=Pi05mwHpM4oJfVqcZq3GAKJXcmh8AnHm8aAKRQhB8HhqJySxCQ81RV3cBaWccdlkow4S
-	 xuYizPugEEQWEuDxQJzMhzgeuYIWo3OLX+en9BqKBKX/e7MhWixYo5M64QYcrc85pKcW/
-	 Y93mBEMLWKzlkis94leNDBHTkLKI9/oM7XvX1a174jYp8DCA55hiI+0kmFZ9073p4yFAj
-	 XlQ1Ldswo7qXcCqSdJyrOo2zEWvOqRrKLnAdP0/0/u0YTK9ph+wQOp2CIDxlLHomSyTaN
-	 Snth1REGt/Q0E1XLkV6JcJSiTGsXLpAAAL52IuCH/m1xqVwriAjKjKTiBYRmTxEogWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798066884;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=xaC+PrHFWLZaNHwuQpZ6CfxxEpMJ0rc7+4IVhXRBpL8=;
+	b=Zl2/uhcPec0NdeSfPZDnpxHX+HrBUDozTq6ben6hFvy6q9tMc1Bv93HU/zXTEJkH+pWK
+	 qP9+DWbb45XtravxR6cYOa281vN/TnCDCB9z/gDfMcZNtVPN7vZfFZJOt3eXTm4JiB6iw
+	 AV2kXahSHVBUBOiSQtz5NxH0ow6n0vUf2n8crAvyHPQaNIVYtzwkHhjIbxMiRKTY8sq1z
+	 BpGvV3WFi7eT0hOT7ebwZOUQay2uiiNvr26cHbLhK0rLgsp5yJ9YrJ11swHE4VDrQ24Nl
+	 Zd75PitIDXEJyI8FrMKvQ0cNBeI8ABotOif+w3ssfDARid+iX0zJz9xEEgyybF99zCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vgpu.io;
-	spf=pass smtp.mailfrom=vgpu.io;
-	dkim=pass header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=AARdxOYD;
-	arc=none smtp.remote-ip=79.135.106.116
-Received: from mail-106116.protonmail.ch (mail-106116.protonmail.ch [79.135.106.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hA3IyA9E;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7A1606A31A;
-	Wed, 23 Dec 2026 22:55:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A7A1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=vgpu.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vgpu.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D75B2606A31A;
+	Wed, 23 Dec 2026 23:01:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D75B2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=AARdxOYD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vgpu.io;
-	s=protonmail2; t=1798066536; x=1798325736;
-	bh=Hr0S52kM1wbsk9NIi5zd8DbAG8DSLaahZmLybBl1fLE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=AARdxOYDAE+USq8u1zqEibNSbdWa5nZpJWd5ClpujHdP89ZLUadn/nps5DZzBHR5m
-	 VHSk/YzP3Qhia+JnXbSU0/yEwhFp8jUb/JKjpRmb4sUGZZS+WsML5wq8HAm2+jGx3b
-	 9+0xM92qlfTOzPPDGnUIeQ1L1fiPfkF8LYHmwsvlRYXcQQlR+Ph2aT24O0APegQ6H0
-	 F24qQqUH2a1mt3EZ9Ae4eM2RM050DJzNBKSgErzioHaGG0I8ad+FkIEqM1gg6/+RCS
-	 CsX25dLCPgMUXew7zIN1Og01bBEtGQ7b4GCalDSA0040cyDBnDgPHDymSgbx5FHDPf
-	 oAcuO1IufRvag==
-Date: Wed, 23 Dec 2026 22:55:31 +0000
-To: =?utf-8?Q?Silas_M=C3=BCller?= <github@silasmueller.de>
-From: Arthur Rasmusson <arthur@vgpu.io>
-Cc: Danilo Krummrich <dakr@kernel.org>, "alex@shazbot.org" <alex@shazbot.org>, "jgg@nvidia.com" <jgg@nvidia.com>, "kevin.tian@intel.com" <kevin.tian@intel.com>, "kwankhede@nvidia.com" <kwankhede@nvidia.com>, "acourbot@nvidia.com" <acourbot@nvidia.com>, "airlied@redhat.com" <airlied@redhat.com>, "simona.vetter@ffwll.ch" <simona.vetter@ffwll.ch>, "aliceryhl@google.com" <aliceryhl@google.com>, "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>, "bhelgaas@google.com" <bhelgaas@google.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "nova-gpu@lists.linux.dev" <nova-gpu@lists.linux.dev>, "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, "nouveau@lists.freedesktop.org" <nouveau@lists.freedesktop.org>, "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "zhiw@nvidia.com" <zhiw@nvidia.com>
-Subject: Re: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA GPUs
-Message-ID: <dJvMI4I5o5J2-6pnZQMOriQjOIDf7YnXqItGHJVC9rqrQ4UFUq6xu58W_-fWZItSWdRtI3R0F3ajAFnrXJOMM1Fj6iIanCX0ktjK7xIGpfM=@vgpu.io>
-In-Reply-To: <1725902202.211188.1798014227305@webmail.strato.de>
-References: <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io> <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org> <wREQpYucUfOqJ8m_J8-lQrhQFNlpXLgtfJal3ORcqH3x_MnPOK4bGVO5RcOq57emhOhLjns5E16SsfDOOcx1b-6jaIQoQOEiKLcz2nW1-qA=@vgpu.io> <1725902202.211188.1798014227305@webmail.strato.de>
-Feedback-ID: 83849675:user:proton
-X-Pm-Message-ID: 45d857e476c1bcbf64815dff0a5983561d5b4bb1
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hA3IyA9E
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798066883; x=1829602883;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=xaC+PrHFWLZaNHwuQpZ6CfxxEpMJ0rc7+4IVhXRBpL8=;
+  b=hA3IyA9ErsWHx6QtwaU21iwsLyBmzLbeGABCcj3vj05qItczyieVxmvI
+   8KRs9P5t6WI+KMAeSE0AAIhRPNPMlF8Z/0z992ZIyiwnRzy/OfVEzf3w9
+   irx3I4a+Elmkff+lez/DBU4VHcAl0v3F5ll3a1lFUusmKKB+2/7JZTROy
+   0RphKajcU+9q8SJU2+h1usVx2R4oFiQyyu2qLGa8V253NYsU0cpngfBBR
+   ehqGHq0yMGuUQePJjQWae2dLt8Adb4z/dJUutID9PZrcemGcoz2Re5hHX
+   UTqsPd4rxlY0mOkrIGSexF/67ZI/VujIjy5HzUeCkxqrJYf6RFEvA+38O
+   A==;
+X-CSE-ConnectionGUID: zFTT3pKRRkeM0p7Z3avFsw==
+X-CSE-MsgGUID: MMrmU7bLSniqbbM0ZyDmlA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7157259"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="7157259"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 15:01:23 -0800
+X-CSE-ConnectionGUID: 0r3dfYv6QE+AX5si6ZTzoA==
+X-CSE-MsgGUID: +ugiIya6SOeXVoBRd5xgDQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="20090949"
+Received: from soc-cp83kr3.clients.intel.com (HELO [10.122.184.203]) ([10.122.184.203])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 15:01:03 -0800
+Message-ID: <ab23beb9-9839-40e5-ae80-de4e1eb89c41@intel.com>
+Date: Wed, 23 Dec 2026 17:01:01 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,151 +72,218 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------9161364bffadefae01415b4916f6c970f5695181cd67b2e6c52888a4717d991f"; charset=utf-8
-
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------9161364bffadefae01415b4916f6c970f5695181cd67b2e6c52888a4717d991f
-Content-Type: multipart/mixed;boundary=---------------------efcd4e89542132451677f573907bf294
-
------------------------efcd4e89542132451677f573907bf294
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;charset=utf-8
-
-On Wed, 23 Dec 2026 09:23:47 +0100, Silas Mueller wrote:
-> The approach to emulate the GSP for a full guest without driver
-> modification is also the right path in my opinion. But I am not sure if
-> such a thing should happen in kernelspace.
-
-Hi Silas, Danilo, and all,
-
-Thank you both for taking the time to review the RFC and give candid
-feedback. We want to be constructive long-term contributors here and
-align our work cleanly with nova-core, DRM, and VFIO from the start.
-
-First, on Danilo's feedback: we fully accept nova-core as the single
-upstream PCI and GSP owner, and we are not asking to merge our
-out-of-tree C driver as-is or duplicate PCI/GSP boot code in linux-next.
-One correction on our earlier nova-core auxbus prototype (PR #12): it
-passed raw GSP command-queue RPCs across the 2nd-level boundary, which
-conflicts with Documentation/gpu/nova/core/guidelines.rst (no firmware
-version leakage through the driver API). Any upstream vgsp driver should
-sit strictly behind typed, firmware-independent nova-core interfaces,
-built incrementally in Rust per Documentation/gpu/nova/guidelines.rst
-(using the planned nova-core C wrapper only where VFIO/mdev glue needs
-it) as the base primitives in Documentation/gpu/nova/core/todo.rst
-mature.
-
-To ground the architectural discussion, our project goals are published
-at [1]:
-
-  1) Unmodified guest compatibility: run stock Linux
-     (open-gpu-kernel-modules, and nova-drm once guest-ready), Windows
-     WHQL, and open-source drivers (nvdriver-windows) over PCIe/GSP-RM,
-     with no driver patches or license servers.
-  2) Real hardware execution: native GPU virtual addresses on physical
-     channels at near bare-metal performance, not API remoting.
-  3) Strict multi-tenant isolation: disjoint VRAM slices, validated GMMU
-     tables, teardown zero-scrub, and per-channel fault containment.
-  4) Broad hardware and version portability: consumer GeForce,
-     workstation, embedded, and datacenter GPUs across generations and
-     driver releases.
-  5) Predictable operations and durable user freedom: clean host PCI
-     rebind and a long-term GPLv2 in-kernel virtualization stack.
-
-Within those goals, we believe keeping mediated vGPU in-kernel under
-GPLv2 on top of nova-core is the best path for both users and long-term
-kernel maintainability, rather than splitting GSP-RM mediation into a
-userspace daemon. Here is the five-point framework we use to evaluate
-that tradeoff:
-
-  1) Security and isolation boundary: VRAM slice bounds, mandatory Copy
-     Engine teardown zero-scrub, PTE kind/comptag sanitization, VER2/
-     VER3 GMMU validation, BAR1 aperture translation, and per-channel
-     fault containment (TSG preempt + single-tenant reset) cannot be
-     trusted to userspace.
-  2) Avoiding a permanent custom uAPI burden: exposing raw GPU page
-     tables, channel/TSG lifecycles, and fault handling to a userspace
-     mediator forces the kernel to freeze a large custom uAPI before
-     nova-core and nova-drm have finalized their internal abstractions.
-     Keeping vgsp as an in-kernel 2nd-level nova-core auxiliary driver
-     exposes only standard VFIO/mdev to QEMU, while every GPU primitive
-     stays kernel-internal and freely refactorable alongside nova-drm.
-  3) Shared infrastructure and bounded churn: the low-level primitives
-     vgsp needs (VRAM buddy allocator, BAR2/instmem, GMMU/PT, FIFO/GR/
-     CE, VFN IRQ, and vGPU manager API) are already on nova-core's
-     todo.rst. On the guest-facing side, a single 570.144 physical GSP
-     release (in linux-firmware.git for tu102/ga102, plus matching
-     570.144 on Blackwell) already mediates unmodified guests from R570
-     through R621 (Linux 570.144..620.85.02, Windows WHQL 572.83..
-     621.47, and nvdriver-windows) across Turing, Ampere, Ada, and
-     Blackwell. Guest branch deltas have been narrow framing shims that
-     map well onto nova-core's planned versioned trait model.
-  4) Hot-path performance: physical channel submission, USERD/doorbells,
-     and non-stall IRQ delivery (eventfd/irqfd) belong directly on the
-     in-kernel path without userspace round-trips.
-  5) Durable GPLv2 user freedom (avoiding VGX/GRID lock-in): NVIDIA's
-     VGX/GRID stack placed vGPU mediation in userspace (nvidia-vgpud,
-     nvidia-vgpu-mgr, libnvidia-vgpu.so) over a thin kernel stub. That
-     split enabled license servers, SKU allowlists, and locking GeForce
-     and embedded GPUs out of hardware virtualization. On CPUs, keeping
-     core virtualization in the GPLv2 kernel (kvm.ko, Xen) gave users
-     durable hypervisor support across generations; repeating a
-     userspace split for GPUs risks bringing those same limits back.
-
-Just as with KVM and QEMU, we see userspace owning hypervisor policy and
-orchestration: VM lifecycle, PCI topology, sysfs mdev profile selection
-and sizing, and display frontends (SPICE, Looking Glass, etc.), while
-device access, isolation, hardware execution, and virtual GSP-RM
-mediation stay together in-kernel on nova-core (overview at [2]).
-
-We would love to start contributing usefully right away. We have live
-test hardware across Turing (TU104), Ampere (GA102), Ada (AD102), and
-Blackwell (GB202, GB10) running multi-VM VFIO workloads, and we are
-happy to help with review, hardware testing, and multi-VM VFIO test
-coverage (aligned with the CI pipeline task in todo.rst) as nova-core
-brings up VRAM allocation, MMU/PT, FIFO/GR/CE, VFN IRQ, and the vGPU
-manager API.
-
-To make sure our work aligns cleanly with your roadmap:
-
-1) As nova-core designs the base API and vGPU manager API in todo.rst,
-   what typed, firmware-independent traits should we align on so an
-   in-kernel 2nd-level mediated vGPU driver (for non-SR-IOV GeForce,
-   workstation, and embedded GPUs) and SR-IOV vfio/nova-vgpu share one
-   clean foundation?
-
-2) Internally within an in-kernel vgsp driver, what module boundary
-   between the nova-core-backed isolation/execution core and the
-   versioned guest GSP-RM mediation layer would make upstream review
-   and long-term maintenance cleanest for DRM and VFIO maintainers?
-
-3) Where can our testing, hardware validation, or incremental patches
-   add the most value to nova-core right now without adding review load
-   or slowing down nova-core and nova-drm?
-
-[1] https://open-iov.org/index.php/Project_Goals
-[2] https://open-iov.org/index.php/System_Overview
-
-Best regards,
-Arthur
-
------------------------efcd4e89542132451677f573907bf294--
-
---------9161364bffadefae01415b4916f6c970f5695181cd67b2e6c52888a4717d991f
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wrsEARYKAG0FgmssUVQJEJZwgIvQZNQcRRQAAAAAABwAIHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcmfnNml0tKmx6pI5Dmd7/7FXP8WjQBwlP7Fsh2j9
-XNGtVhYhBJ78HALm50On/E8sR5ZwgIvQZNQcAABAMwD/f4/7HsAOJFmbHUCR
-sqAGqWzxNoXdhpHb09Nm8O5XosUBAKCeIrKNZTtuTG9bx39DWkVcp1KiVkna
-2b1a1z1q/sYB
-=ctW4
------END PGP SIGNATURE-----
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 04/23] perf/x86/intel/uncore: Fix SKX CHA TID filter
+ domain index
+To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org
+References: <20261218025839.6536-1-zide.chen@intel.com>
+ <20261218025839.6536-5-zide.chen@intel.com>
+ <dca815ed-e03c-45d9-9ccb-fdd86ff2afcc@linux.intel.com>
+Content-Language: en-US
+From: "Chen, Zide" <zide.chen@intel.com>
+In-Reply-To: <dca815ed-e03c-45d9-9ccb-fdd86ff2afcc@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
 
---------9161364bffadefae01415b4916f6c970f5695181cd67b2e6c52888a4717d991f--
 
+On 12/22/2026 6:48 PM, Mi, Dapeng wrote:
+> 
+> On 12/18/2026 10:58 AM, Zide Chen wrote:
+>> In skx_cha_hw_config(), the TID filter domain index was set to
+>> SKX_CHA_MSR_PMON_BOX_FILTER_TID (0x1ff). However, the constraint
+>> allocator __snbep_cbox_get_constraint() treats reg1->idx as a bitmask
+>> of logical filter domains (bit 0 for TID, bit 1 for LINK, bit 2 for
+>> STATE, etc.).
+>>
+>> Setting 0x1ff claims ownership of all filter domains, preventing
+>> concurrent events on the same CHA box from using other filters and
+>> forcing unnecessary event multiplexing. For example:
+>>
+>>   $ perf stat -a \
+>>     -e uncore_cha_0/event=0x35,umask=0x31,tid_en=1,filter_tid=0/ \
+>>     -e uncore_cha_0/event=0x34,umask=0x31,filter_state=1/ \
+>>     -- sleep 1
+>>
+>> Without this fix, the two events time-multiplex (~50% time each)
+>> instead of counting concurrently at 100% time.
+>>
+>> Set bit 0 (idx = 0x1) for the TID filter domain so that a TID filter
+>> event on SKX claims only the TID filter domain instead of all of them.
+>>
+>> Fixes: e324234e0aa8 ("perf/x86/intel/uncore: Fix filter_tid mask for CHA events on Skylake Server")
+>> Signed-off-by: Zide Chen <zide.chen@intel.com>
+>> ---
+>>  arch/x86/events/intel/uncore_snbep.c | 8 ++++++--
+>>  1 file changed, 6 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
+>> index cd2676bb76ed..626cc4ed063d 100644
+>> --- a/arch/x86/events/intel/uncore_snbep.c
+>> +++ b/arch/x86/events/intel/uncore_snbep.c
+>> @@ -3573,9 +3573,13 @@ static int skx_cha_hw_config(struct intel_uncore_box *box, struct perf_event *ev
+>>  	struct hw_perf_event_extra *reg1 = &event->hw.extra_reg;
+>>  	struct extra_reg *er;
+>>  	int idx = 0;
+>> -	/* Any of the CHA events may be filtered by Thread/Core-ID.*/
+>> +
+>> +	/*
+>> +	 * Any of the CHA events may be filtered by Thread/Core-ID,
+>> +	 * which corresponds to filter domain bit 0.
+>> +	 */
+>>  	if (event->hw.config & SNBEP_CBO_PMON_CTL_TID_EN)
+>> -		idx = SKX_CHA_MSR_PMON_BOX_FILTER_TID;
+>> +		idx = BIT(0);
+> 
+> Are there macros for these logic filters? It's not such intuitive to
+> directly use BIT(0) here. Readers don't directly know what BIT(0) is.
+
+Currently, the uncore driver hardcodes numbers for these bits. If we
+want to get rid of these magic numbers, the following is simply one
+third of the changes.
+
+Arguably this makes the code more readable, but the added indentation
+issues from xxx_EVENT_EXTRA_REG() offset some of the benefits.
+
+At least we could leave this for the code cleanup series.
+
+@@ -985,13 +1025,13 @@ static u64 snbep_cbox_filter_mask(int fields)
+ {
+        u64 mask = 0;
+
+-       if (fields & 0x1)
++       if (fields & SNBEP_CBO_FILTER_TID)
+                mask |= SNBEP_CB0_MSR_PMON_BOX_FILTER_TID;
+-       if (fields & 0x2)
++       if (fields & SNBEP_CBO_FILTER_NID)
+                mask |= SNBEP_CB0_MSR_PMON_BOX_FILTER_NID;
+-       if (fields & 0x4)
++       if (fields & SNBEP_CBO_FILTER_STATE)
+                mask |= SNBEP_CB0_MSR_PMON_BOX_FILTER_STATE;
+-       if (fields & 0x8)
++       if (fields & SNBEP_CBO_FILTER_OPC)
+                mask |= SNBEP_CB0_MSR_PMON_BOX_FILTER_OPC;
+
+        return mask;
+
+@@ -1730,15 +1780,15 @@ static u64 ivbep_cbox_filter_mask(int fields)
+ {
+        u64 mask = 0;
+
+-       if (fields & 0x1)
++       if (fields & IVBEP_CBO_FILTER_TID)
+                mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_TID;
+-       if (fields & 0x2)
++       if (fields & IVBEP_CBO_FILTER_LINK)
+                mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_LINK;
+-       if (fields & 0x4)
++       if (fields & IVBEP_CBO_FILTER_STATE)
+                mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_STATE;
+-       if (fields & 0x8)
++       if (fields & IVBEP_CBO_FILTER_NID)
+                mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_NID;
+-       if (fields & 0x10) {
++       if (fields & IVBEP_CBO_FILTER_OPC) {
+                mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_OPC;
+                mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_NC;
+                mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_C6;
+@@ -2671,58 +2722,65 @@ static struct event_constraint
+hswep_uncore_cbox_constraints[] = {
+
+ static struct extra_reg hswep_uncore_cbox_extra_regs[] = {
+        SNBEP_CBO_EVENT_EXTRA_REG(SNBEP_CBO_PMON_CTL_TID_EN,
+-                                 SNBEP_CBO_PMON_CTL_TID_EN, 0x1),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x0334, 0xffff, 0x4),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x0534, 0xffff, 0x4),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x0934, 0xffff, 0x4),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x1134, 0xffff, 0x4),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x2134, 0xffff, 0x4),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x4134, 0xffff, 0x4),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x4037, 0x40ff, 0x8),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x4028, 0x40ff, 0x8),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x4032, 0x40ff, 0x8),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x4029, 0x40ff, 0x8),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x4033, 0x40ff, 0x8),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x402A, 0x40ff, 0x8),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x0135, 0xffff, 0x12),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x0335, 0xffff, 0x10),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x4135, 0xffff, 0x18),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x4435, 0xffff, 0x8),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x4835, 0xffff, 0x8),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x5035, 0xffff, 0x8),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x4335, 0xffff, 0x18),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x4a35, 0xffff, 0x8),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x2335, 0xffff, 0x10),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x8335, 0xffff, 0x10),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x2135, 0xffff, 0x10),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x8135, 0xffff, 0x10),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x0136, 0xffff, 0x10),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x0336, 0xffff, 0x10),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x4136, 0xffff, 0x18),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x4436, 0xffff, 0x8),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x4836, 0xffff, 0x8),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x4336, 0xffff, 0x18),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x4a36, 0xffff, 0x8),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x2336, 0xffff, 0x10),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x8336, 0xffff, 0x10),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x2136, 0xffff, 0x10),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x8136, 0xffff, 0x10),
+-       SNBEP_CBO_EVENT_EXTRA_REG(0x5036, 0xffff, 0x8),
++                                 SNBEP_CBO_PMON_CTL_TID_EN,
++                                 HSWEP_CBO_FILTER_TID),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x0334, 0xffff, HSWEP_CBO_FILTER_STATE),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x0534, 0xffff, HSWEP_CBO_FILTER_STATE),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x0934, 0xffff, HSWEP_CBO_FILTER_STATE),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x1134, 0xffff, HSWEP_CBO_FILTER_STATE),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x2134, 0xffff, HSWEP_CBO_FILTER_STATE),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x4134, 0xffff, HSWEP_CBO_FILTER_STATE),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x4037, 0x40ff, HSWEP_CBO_FILTER_NID),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x4028, 0x40ff, HSWEP_CBO_FILTER_NID),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x4032, 0x40ff, HSWEP_CBO_FILTER_NID),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x4029, 0x40ff, HSWEP_CBO_FILTER_NID),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x4033, 0x40ff, HSWEP_CBO_FILTER_NID),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x402A, 0x40ff, HSWEP_CBO_FILTER_NID),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x0135, 0xffff,
++                                 HSWEP_CBO_FILTER_OPC |
+HSWEP_CBO_FILTER_LINK),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x0335, 0xffff, HSWEP_CBO_FILTER_OPC),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x4135, 0xffff,
++                                 HSWEP_CBO_FILTER_OPC |
+HSWEP_CBO_FILTER_NID),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x4435, 0xffff, HSWEP_CBO_FILTER_NID),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x4835, 0xffff, HSWEP_CBO_FILTER_NID),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x5035, 0xffff, HSWEP_CBO_FILTER_NID),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x4335, 0xffff,
++                                 HSWEP_CBO_FILTER_OPC |
+HSWEP_CBO_FILTER_NID),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x4a35, 0xffff, HSWEP_CBO_FILTER_NID),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x2335, 0xffff, HSWEP_CBO_FILTER_OPC),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x8335, 0xffff, HSWEP_CBO_FILTER_OPC),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x2135, 0xffff, HSWEP_CBO_FILTER_OPC),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x8135, 0xffff, HSWEP_CBO_FILTER_OPC),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x0136, 0xffff, HSWEP_CBO_FILTER_OPC),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x0336, 0xffff, HSWEP_CBO_FILTER_OPC),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x4136, 0xffff,
++                                 HSWEP_CBO_FILTER_OPC |
+HSWEP_CBO_FILTER_NID),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x4436, 0xffff, HSWEP_CBO_FILTER_NID),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x4836, 0xffff, HSWEP_CBO_FILTER_NID),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x4336, 0xffff,
++                                 HSWEP_CBO_FILTER_OPC |
+HSWEP_CBO_FILTER_NID),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x4a36, 0xffff, HSWEP_CBO_FILTER_NID),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x2336, 0xffff, HSWEP_CBO_FILTER_OPC),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x8336, 0xffff, HSWEP_CBO_FILTER_OPC),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x2136, 0xffff, HSWEP_CBO_FILTER_OPC),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x8136, 0xffff, HSWEP_CBO_FILTER_OPC),
++       SNBEP_CBO_EVENT_EXTRA_REG(0x5036, 0xffff, HSWEP_CBO_FILTER_NID),
+        EVENT_EXTRA_END
+ };
