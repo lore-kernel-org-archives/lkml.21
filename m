@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798035770;
-	b=V8Z1UTdgr3oLabv5ftR2PKPoGhGVBLZM8kLJufNixoyYBPmdw02Ry52+SpanRQgshWvt
-	 4ytSNCclF9csy1NNHPcb8f8ZEWgjyvQP3urzfi0+u37jm43EQYlIgIBXjkcFrMW/vIqO+
-	 hc7D3n8HDPtDFvdwIKn6I9oY05XSgGVspUrkcdfV74hoq3vcL1XLdK2UuTBAXi1iG2AeB
-	 z1OoPAWSXomthQPHKNtqC4X1Hes1n18fC72xgqCP3Az4cYzsXLyqXFfPXhXeeTQuvcPrn
-	 3Fg3KKBqcQNGR+C7/jvgPA7cj0c6wi6363S10j8uvbJUn+cmTUCVcamEyoKlBYqSHRw==
+	t=1798035858;
+	b=rdUtW82538x55ght3o6htMoFnnlUsF61cRVc1vFVqUQcME+/a23ekT0R5SsZBEPwy6F1
+	 o9vy65RcB3s2XzbwTXxCukh9kxMsndTJgHCBklLZOm7eORl8YplmJvbR8Wdc+gU6JcDWy
+	 6odoEoYeW9lFYDVodOAMhWuqYjtt6MHwGJDtta+T1/wJ8fLbayvL/apyC0Uc/KJ9R+zZN
+	 kN6h0J7aorxlosg0UMvTh62e2NNrFzAG/gzFK5mkhVzIpofTykAAiQQWC8Y/zoS52g2fV
+	 Hv64vAKYrQ2aqRlLR1PCv2wL+ZrXTIgZp3Xz4jiVJtT0g9Ophm1zyD5yh6vTrxx/R7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035770;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=vhQEI4SNVarbRpNrQvPRHx4YYAgSxFAe0umlxPS+K4A=;
-	b=J0PZrQlyeffppUyIQKyIFe9n4tEfuq/BV+7GbF/dP+FzORzjLSdhh3Tgjt/OdKkP8gTB
-	 iKJtqMWtLbqEuwYDy9u1SITaFHSuBaQPKmmingnnPATUQQ9cXIE4roJL4UiZJcXmcLQZb
-	 eTMDr10ShNOq6ufIy9Bw3+kItSFm1nZHHL2vZg8YWDUUrY4U6k4ecz8giq9RsLNVjsR80
-	 ebqoEmFT7ga+tQyl6xyBviB6Wgp7+kG0f8iFbA/WfnX6ZqwziJBgNiw5dTTBpqfl4KpqZ
-	 2Hgpco/a0jfLURWzVSu+PXM0x4D+ibcmZxO70ZUe8T527DCOhIbBDo0haEW8aUOw0jQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035858;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=wAsbdiUM0cgyBlgU3Ay1GRrlFAJu85JBG9oA8HWyM3M=;
+	b=ix5m8cmLwRR5YySlPewAiPu6C0RauPL9JgjPC74giwN7zZIB8gutaa9dAczLO042kLDj
+	 uMzG+XIx1B45L1NlptjmFvMptNCiD3L178r6+n5Aao76QuX5XZBkL+XlsMZKGN80vLuKU
+	 SdOYudWesq7TJb/drSfJvag9zx5itWpwSvf+lUV70anevan+tVGBwK/eDjKACYvZkL3Wm
+	 jj4T643SvJAIddEa1MYhQbVroNg11yX7HIAeyNQUKE+53+dwecn4T5YQ3lmAcKVAa+sLU
+	 oGDiXchqfbK4vHVVkautnZpQQZGAcSaxYqadda5lrMvw39XrT26Reu4g1Pcf1fyFDwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=iEyByHCf;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 804E8606A31F;
-	Wed, 23 Dec 2026 14:22:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 804E8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=huW6Md7I;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 43E62606A31A;
+	Wed, 23 Dec 2026 14:24:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43E62606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=iEyByHCf
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2A79D1477;
-	Wed, 23 Dec 2026 06:22:47 -0800 (PST)
-Received: from [10.57.4.8] (unknown [10.57.4.8])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6C6013FA21;
-	Wed, 23 Dec 2026 06:22:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798035769; bh=cmF18Ey0zT8mydf1UR2/wDEbqhVQoNvzDQ2UMHTSmqo=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To:From;
-	b=iEyByHCfJlRwzg7HgDaeOLESzkctxl0sgVVjKn4422KhQGvKY/QoFAk2xFQxnqCSY
-	 dNNpgTEGk6k0BHXUNTSq9GHMXmN6QNTK1p9Efetz5uq/gx3wyGoPDp57T5p3q/TpAG
-	 OR2jIZPcWYNDlcVCdgwy/a6CppnTkZhHf9cWfUXk=
-Message-ID: <15405b83-cb61-4e2f-8d61-04774e668b68@arm.com>
-Date: Wed, 23 Dec 2026 14:22:43 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=huW6Md7I
+Received: from [192.168.1.10] (unknown [52.172.102.222])
+	by linux.microsoft.com (Postfix) with ESMTPSA id BC7BC20B7167;
+	Wed, 23 Dec 2026 06:24:13 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com BC7BC20B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798035856;
+	bh=wAsbdiUM0cgyBlgU3Ay1GRrlFAJu85JBG9oA8HWyM3M=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=huW6Md7ItyR5fDf3IVJxpVtts/hoeGbQJ7IT45uBu0WRY/vTzyIIwpFrpYpISSP8V
+	 dakCGHb8QrBj1nNPriBO3E7nEsKrqV6dr02vmQk5KY7DujeUgjXxiD1cyYD3LQBglz
+	 40NOiEF2qQ8/RsLT2PLGPWya1v1pj8rY65FE6YP4=
+Message-ID: <e57da4a8-2e9a-47a4-82c8-8124c3094a51@linux.microsoft.com>
+Date: Wed, 23 Dec 2026 19:54:12 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,53 +54,117 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 1/3] cpufreq: fix policy max not returning to non-boost
- freq on boost disable
-From: Christian Loehle <christian.loehle@arm.com>
-To: Ananthu C V <ananthu.cv@oss.qualcomm.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Viresh Kumar <viresh.kumar@linaro.org>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
- Pierre Gondois <pierre.gondois@arm.com>, Jie Zhan <zhanjie9@hisilicon.com>,
- Sudeep Holla <sudeep.holla@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- driver-core@lists.linux.dev, Oleg Keri <okerixx@gmail.com>,
- Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-References: <20261218-schedutil-boost-frequency-handling-v5-0-9724fe992c7d@oss.qualcomm.com>
- <20261218-schedutil-boost-frequency-handling-v5-1-9724fe992c7d@oss.qualcomm.com>
- <c4f1c778-3f2e-4b03-b53c-92f8c34407e9@arm.com>
+Subject: Re: [PATCH v5 0/7] EDAC/versalnet: Fix error handling, teardown, and
+ robustness
+To: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
+ linux-edac@vger.kernel.org
+Cc: git@amd.com, haydenrinn@microsoft.com, shubhrajyoti.datta@gmail.com,
+ michal.simek@amd.com, Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+ Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+References: <20261211120936.1762656-1-shubhrajyoti.datta@amd.com>
 Content-Language: en-US
-In-Reply-To: <c4f1c778-3f2e-4b03-b53c-92f8c34407e9@arm.com>
-Content-Type: text/plain; charset=UTF-8
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+In-Reply-To: <20261211120936.1762656-1-shubhrajyoti.datta@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/23/26 14:18, Christian Loehle wrote:
-> On 12/18/26 12:38, Ananthu C V wrote:
->> Commit 538b0188da46 ("cpufreq: ACPI: Set cpuinfo.max_freq directly if
->> max boost is known") introduced a guard for cpuinfo max updates to only
->> increase, to preserve driver-set values above the freq table maximum.
->> Later commit db80ad776cd2 ("cpufreq: Remove driver default policy->min/max
->> init") dropped the 'policy->max = max_freq' assignment from
->> cpufreq_frequency_table_cpuinfo, leaving that one-way-guard to be the only
->> path for cpuinfo max and consequently policy max to be updated, causing
->> both values to be stuck at boost frequency even when boost is disabled.
->>
->> Add a forced update argument to cpufreq_frequency_table_cpuinfo() and
->> use it when changing the software boost state. This allows
->> cpuinfo.max_freq to decrease to the highest non-boost table frequency
->> when boost is disabled. Keep the existing guard during frequency table
->> validation to preserve driver-provided maximum frequencies.
->>
->> Fixes: db80ad776cd2 ("cpufreq: Remove driver default policy->min/max init")
+Hi Shubhrajyoti,
+
+On 11-12-2026 17:38, Shubhrajyoti Datta wrote:
+> This series addresses several correctness and robustness issues in
+> the VersalNet EDAC driver, including NULL pointer dereferences,
+> resource lifetime problems, shutdown handling, and probe/remove
+> path cleanup.
 > 
-> AFAICS the stale QoS request should already make this
-> Fixes: 6e39ba4e5a82 ("cpufreq: Add boost_freq_req QoS request")
+> The main fixes are:
 > 
-> (Testing this with boost disabled after enabling it, policy->max
-> falls to 3916800 kHz but the request stays at 4185600 kHz.)
+> * Robustness fixes
+>    - Add bounds validation in rpmsg_cb().
 > 
-Oops, just saw Zhongqiu already raised this.
+> * Probe and initialization cleanup
+>    - Move platform_set_drvdata() from init_one_mc() to mc_probe().
+>    - Reorder probe flow to initialize MCDI before RPMsg registration.
+>    - Remove unused pdev parameters from internal initialization
+>      functions.
+> 
+> * Resource management fixes
+>    - Fix error handling in init_one_mc() to avoid a potential
+>      double-free by reordering device_register() and edac_mc_alloc().
+>    - Replace sprintf() with init_name by dev_set_name() to avoid
+>      use-after-free issues caused by deferred kobject cleanup.
+> 
+> * Code cleanup
+>    - Use a designated initializer for rpmsg_channel_info.
+> 
+> 
+> Changes in v5:
+> Fix the error path for the when the get_ddr_config fails
+> Update the setup_mcdi instead of the probe
+> Exit the loop at the first occurrence of the disabled controller
+> Rename the variable dt to dtype
+> Adapt to the variable change to dtype from dt
+> update the return type
+> Add a typecast for the len check
+> Add review tag
+> Update the commit message and add the reviewed by tag
+> 
+> Changes in v4:
+> Remove a comment as we are not registering only one controller
+> Update the commit message
+> Check the received length against the RPMsg buffer (header and payload).
+> Check offset + length against total.
+> Treat offset 0 as the start of a new message and reset part_len, so
+> one lost fragment does not cause the next valid message to be dropped.
+> Check total for the CE/UE error IDs and add MC5_ERR_ID_CE/UE defines.
+> Update the @dwidth kerneldoc.
+> Reordered the patch
+> Move the "ready" check from rpmsg_cb() to msg_is_valid(), limited to  CE/UE
+> Shorten kernel-doc for @ept_lock and @rpmsg_ready
+> 
+> Changes in v3:
+> Add reviewed by tag
+> Update the commit message
+> update the numctrl check
+> implement get_dtype
+> use sizeof outbuf
+> If it is a split message then discard both the messages
+> Updated th description to dtype
+> Update the memory allocation in edac_mc_alloc
+> Update the kfree sequence
+> Squash the "EDAC/versalnet: Wait for RPMsg endpoint initialization"
+> 
+> Changes in v2:
+> Patch addition for the rpmsg drvdata race
+> Adding the device tree parameter was suggested in the review in v1
+> https://lore.kernel.org/all/34ffba5a-8e9a-49b9-9e36-c31d0e4369f8@amd.com/
+> New patch added to bailout if the cdx_mcdi_rpc fails.
+> Sashiko comment
+> "This is a pre-existing issue, but are offset and length validated before
+> being used as indices?"
+> https://sashiko.dev/#/patchset/20260724171945.2812749-1-shubhrajyoti.datta%40amd.com
+> New patch to fix shashiko review comment "this is a pre-existing
+> issue, but is the per-controller width overwriting the shared
+> state for all controllers?".
+> Patch addition for the rpmsg endpoint race
+> Add reviewed-by tag
+> 
+> Hayden Rinn (1):
+>    EDAC/versalnet: Wait for RPMsg endpoint initialization
+> 
+> Shubhrajyoti Datta (6):
+>    EDAC/versalnet: Guard against NULL drvdata in rpmsg_cb()
+>    EDAC/versalnet: Make get_ddr_config() return errors
+>    EDAC/versalnet: Fix NULL pointer dereference in mc_remove()
+>    EDAC/versalnet: Add bounds validation in rpmsg_cb()
+>    EDAC/versalnet: Make dwidth per-controller
+>    EDAC/versalnet: Move platform_set_drvdata() to mc_probe()
+> 
+>   drivers/edac/versalnet_edac.c | 305 ++++++++++++++++++++++++++--------
+>   1 file changed, 239 insertions(+), 66 deletions(-)
+> 
+
+All changes in this series looks good.
+
+Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+
