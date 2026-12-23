@@ -1,101 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.1
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798008876;
-	b=o8+8VdEMeyHfvN9QTnCOR1G84KBb8ME50ZgAJQW6H6X42VPKzAld56pcgUMo6IcLM4jQ
-	 tOohzBxAJcaHR0jhy3AlVKUaQnqHTqEVdrcDLxYN+6RCADNvbbBtjPvWBMc0gVj3P6LLs
-	 MnRhJ2SHhM1EE8hHPjqcLi2DoHwq22J4qGBY8nUHlmPLkt6nVj+jiRRTaMJLFd6f+2Q8z
-	 7WV/gDm1XW8VpMkoHwSJ9f6I1AiDIWt5apnd5XtolWOeNkE3Ml/pX2dcgrAo3jElykxG6
-	 F1IszbwNq1xkBU9yrcxBMRuMYbweUNNQv5RrnNkCuKUe7mJ9jN7+/gbo956bniBV4fQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798008876;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:Content-Type:Content-Transfer-Encoding:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=QEaNCU+Uk9RfBnkvrP9IygaA2CUaqPBom5PYlQaGG8w=;
-	b=OOZmG3Op3HDULLxUn0A+k6BAuB46bZpa4MNX0qyKpTF9ufvxhnd7PhZFULGaUNO+m7lo
-	 B8Jb2hdQssjkpxb0kPkion30xqlo6GmJPlHba7L1W1OSFgpxj/1XEyVC8uCNyg3MS1hir
-	 ftmpqTd4P2twkEwxL2QSRypcKqwUTHB27YygEbgOPpUhm/s0oWxYbS6Y38WKbcvtR7cbr
-	 xsP/CBA8P2Nv5SiVCrL4ehRPS0en2AMORDn86B4eJXQk99XFCjyLAoqJKCbChECl3dAwY
-	 aVD8rweA717PdiW7sZj6Ew9SlI5TIhmVJKRo37eqSU/gJvKSPx5RzzpIVLGVBm9LYNA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=gK3tNkQO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.1
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013001.outbound.protection.outlook.com [52.101.72.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798008930;
+	b=lIpb3+n0FMRUHYzlleTlF5KFO77OuHT+gtxyX/NGmoUYiWmfKeAECO33++Ra1RR4mFw6
+	 idwSJECnK7jvbC38K8vTanuwzrPvg6bu6kymNUxcDANduVnmwu/fi9/xUaOy1k73SuCy5
+	 MnEsS2aoE/j9U9JcYQQJCUfY33GNoiOCMfNBMau+/pI8ky5HhkvzyIZ0kQWYSYk4RwmYh
+	 FbOR/GCyyxoyf3Zjy7/e56v3SuYMoxR0PoDCKr06gj99YQtUfahsX8vflVa3RsLfunBN2
+	 pxGCrNy3E0HsGiiEx0WRZe3QAPHSXDRTMblNk01MRAbvd2yxiQ5guy9vCEMapXpCqWA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798008930;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Subject:From:To:Cc:Date:Message-ID;
+	bh=nrbs/Gh38HFqkH0WH/UggkCz8O76kU1kZFy3lP4CJuA=;
+	b=NpxzTw4DSfWCYA/A55k1eOG0y1WikcOaQeZIzXbQ6spQIc5v/j38Mmr8SemqJPY2UnhO
+	 v9jqMCDyh/m77soIxJCrRxymZ/VILwYcY15aPhJhaAvHUOsHWFOOTJDeTDp7xx3+d3ops
+	 OL8CxJB7keuRBAxpccJrZ3SS9hj5o0qMEbj7QsWhaGxizxSXTJqDtMNDzFEEGnI8yogbE
+	 7GlYSGwqNtDb96mN/VcI09zNrlYBIjf8cmW+ltmAi0UDWbVjH3ErRBuxbVajy0VwnrFqO
+	 1gi/PT2A8i4kRNQpeYIJXo3cGLhez+nrYbAcVUBrG0GPoSopSZUL418ZKJyp7+m9Gww==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yLpZd+pR;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C3BE606A333;
-	Wed, 23 Dec 2026 06:54:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C3BE606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C56DB606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:55:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C56DB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=gK3tNkQO
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oAUnAGM809aOz1gVTRQKIgmafkmUcZa44Od1THa5dQ0SDa1tty2YQKZgMhYR6+YyCjtpNeHUFq68xyU1qDzZTlkyQxrsXQsj9e1kdpYVvhi1mTjKaaAn7MaX8paSZ60kFHv8Q9zWTPZ2X17Q5xvOi6Fu/tW64JaU+1mVHRI6Fa7H3QtMDpReUHzLK9A0dKB4NRbIUFXPHYRvXt/wwicMJs2NrkPb0JI6oxdPJ25RZMzT/0viIhATOxszUyN3QCeROdpcuZTeLEqtCwQztqEhETRbFS8zhmNOGFqDud0WclOeQRE9rA/ke2/NReXxh2unKo0ZvsPFP6YzdP20UYUAkg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QEaNCU+Uk9RfBnkvrP9IygaA2CUaqPBom5PYlQaGG8w=;
- b=ckzkyVRyzAP0ONB/VUiHfI99bIxSHsJx7Uy/JwXtAGXz6GR3EDBn5dzFtUvTZxoouoebrBYViijRtaj6Uo3lekxmMQ4Ntj/A1YnqzZZKAsO8pW9szW+oy1p/P9nnbehGG1LV8jT0V2MGH9pntcMOCQ29kyTaQUwjd6YFmnGbN77NZy15fmLZj/UnVzvgh/gZ42YElRohSx5egJy/PszlIZmGrt7YvjXHBWa16LMHGAcmOPS4O161DsgXNFH7MHiBdM1WIkWn7/v3g87++jlDLgsavpSkmclBdKl69saqQI0gwqKKYnKYVF6zk/MmUrYGoupeBZw/ik55JsRsSeXG+Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QEaNCU+Uk9RfBnkvrP9IygaA2CUaqPBom5PYlQaGG8w=;
- b=gK3tNkQO/PhKwz3yVna96+FJ9arla+6Y02QlBK8J0x76bcy+e5jKxsx9VcLHINY6nxeBMaMgSJ9HNeVEdhhu3ACnT8xUJjTuY6VsOdV3VKMU5rPzyzk5IJHSwzZeTNtkZFsioNs/e2FXSQ1ytrpdQvSmHiUD+bgAj5/z+4SHihLI7JhLdHMIpYkITGxuUcoiPXAWjHd7S1QBZUTIPq0LdNGq6H7KB9/Jv8RT06xqc3Ra8r4XeAJBFTnOElUnDg+YkLm02x8d3FO7Qssx8qEmpuIjYVziwbzWgrnoaa+XhKizzoeA94Ia8oZ3woX15gqhZoqJX5Mh6UHFje2YXKrSNg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PAXPR04MB8096.eurprd04.prod.outlook.com (2603:10a6:102:1c7::19)
- by AMBPR04MB217899.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 23 Dec
- 2026 06:54:33 +0000
-Received: from PAXPR04MB8096.eurprd04.prod.outlook.com
- ([fe80::68be:f721:5000:3f2d]) by PAXPR04MB8096.eurprd04.prod.outlook.com
- ([fe80::68be:f721:5000:3f2d%4]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
- 06:54:32 +0000
-From: hongxing.zhu@oss.nxp.com
-To: frank.li@nxp.com,
-	l.stach@pengutronix.de,
-	lpieralisi@kernel.org,
-	kwilczynski@kernel.org,
-	mani@kernel.org,
-	robh@kernel.org,
-	bhelgaas@google.com,
-	s.hauer@pengutronix.de,
-	kernel@pengutronix.de,
-	festevam@gmail.com
-Cc: linux-pci@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	imx@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Richard Zhu <hongxing.zhu@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>
-Subject: [PATCH v3] PCI: imx6: Enable clocks before COLD reset on i.MX95
-Date: Wed, 23 Dec 2026 14:58:33 +0800
-Message-Id: <20261223065833.1590358-1-hongxing.zhu@oss.nxp.com>
-X-Mailer: git-send-email 2.34.1
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SI2PR01CA0054.apcprd01.prod.exchangelabs.com
- (2603:1096:4:193::22) To PAXPR04MB8096.eurprd04.prod.outlook.com
- (2603:10a6:102:1c7::19)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yLpZd+pR
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8f237ff31d0so830881b3a.3
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:55:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798008929; x=1798613729; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nrbs/Gh38HFqkH0WH/UggkCz8O76kU1kZFy3lP4CJuA=;
+        b=yLpZd+pRrq+LLKb3+0+y9VNlqfSELZ7fyMZTo6z41Y7TJmKfwXOv26HCl3kaQq3DGD
+         g+ikcgV5ndWGtvDkuic9jpPmfqjEJ5YFf/38GOCy8jA3bIxd6p58aLr9OMW31XgpdYBg
+         GeLB5S6/LDitHBunEuoT3gM5K5vBen5ur0YTifro/m3EoIlZCAC7LfEeZZYSrosyPMoa
+         ZeTMwYIAgehdxma0kGPtDFb8jGcntTL5vbgv5dGlCmIJwib9M+Rqud02zm99OsIwc38g
+         8DSFcGZ5kL8AK3/BacPl3Lk3ASrmWIAUJ8F+c+3ezz4Ds4i3tqexlpKVeueXoZIE10Pg
+         XCRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798008929; x=1798613729;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nrbs/Gh38HFqkH0WH/UggkCz8O76kU1kZFy3lP4CJuA=;
+        b=Uax7kHcRdf6mH3CK9NqUBJzV3XhgSOmhyIc36qVl/NAHp548Ob0iK7HQEQsyf7DoS/
+         HZRGo9kA1FhR/i6Ls2kWxNxATVsuyK0FG/AtNTUw9MPyRSg2dFVnM1+1ESZ7ikYc+9MR
+         uspNkPAKDvyKzFQ0jKuc27JoWYqls7LwJQ7BYmTQa7H25Fc9UxGOGO7z65hDmkErXgDB
+         0e4LCiFG+6faNr5+rywdlyVEPqpknXtBHOMQ3STeNpdOTlsJaHEnQGNoK4kpllGj/tOK
+         QnK6aQhXXqyZy41pexKfi748BEnv5wJO+m2a915CiLJEkY2Q3Z3YRuCFOtiaP3J0Exma
+         EE6g==
+X-Forwarded-Encrypted: i=1; AL+hErFiti0tSEaOxgQBReT9L4hLerSIP5ekwXP41xcT6RWPk01D9I67s1o/n5G3RqsbIiZvpfse1h5fjLSWEeY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGW+m4cabLr0f/6xcg3lCqOG3t0V86mXQgFZUhwa1FkZUPR49E7
+	Ut8WwSYYkE6uYCACgcN8rBLOQ8NWG3ZGVk7RDIlfVN9p3tnhz46CiP14
+X-Gm-Gg: AZFdTZdtBNktKEOOs7Kn/V1fifY+e6x3UqMl0/Ku/memKkW0ea5QCWqRiwYGm8yWqLe
+	9NbwUQY6VXZjvpWeGyON7qpPSiPCoHpYsaLNBbTCjYKGH33ejGZ394VQzcEANUFjK15hyGPso6x
+	kIOYSRvKmO3BZeBgEcarXq3CnCUJTGmJcxGolqrxY5JauQMmK+QEghn3jGZmQHCiVLrG0s4bS1A
+	KwAJtgJQ3Z0W7iUlT57dGGWfjO2ySM3a9UHzCWW5tXGndSDLXkGXxhJGkiYIQJycQwXT82cnlzj
+	hPuSF1FKLhyCUiqWYUT0D7SatXWU1lUcpPLaAdt+Pw/YcBcj7cCyiGWAlbs3IazBu4mGOagxMRx
+	mfk6tjCkikCio3UJHYHcytBG8l+uG8t+WBb+DTKUPhOsq7dz+qFCrkWs/XsX+QFSa8xHhIwpjgM
+	QaNcLzqYrwod+CkPD7xYKvfz1O3fSUs3Sz8FDAzZd74Jy9y1ycB1uCIcKYHkM2REUPl/2CVvqwP
+	Pt3y/FCPthBjC68K0809j8fEq2NROJlTf4gaEJqxMb8PjoLdq6uMcQNuZ7pAiM4Xe/F1D8YJATO
+	Ic0S613zpEtLO3JTkFjAI2lIviEOs7B9lmTrkdB3RrrDnPfqwhm3mEJAhJ4oVw==
+X-Received: by 2002:a05:6a00:94c4:b0:8f2:272d:aa86 with SMTP id d2e1a72fcca58-8f274c6476dmr3748637b3a.12.1798008929005;
+        Tue, 22 Dec 2026 22:55:29 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b282sm9722457b3a.11.2026.12.22.22.55.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 22:55:28 -0800 (PST)
+Subject: [PATCH net v3] bng_en: add the 800G CR8, SR8 and DR8 PHY types
+From: Alex Guo <alexguo1023@gmail.com>
+To: Vikas Gupta <vikas.gupta@broadcom.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: Bhargava Marreddy <bhargava.marreddy@broadcom.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 06:55:23 +0000
+Message-ID: <179800892337.3074526.7902873349824461875@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,227 +93,139 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PAXPR04MB8096:EE_|AMBPR04MB217899:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 0aaaf35c-ec5b-4927-bcb2-c5aa46926b06
-request-id: e30f4387-0448-49c6-ef39-08df60c19938
-X-MS-Office365-Filtering-Correlation-Id: e30f4387-0448-49c6-ef39-08df60c19938
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|7416014|376014|366016|1800799024|19092799006|56012099006|11063799006|6133799003|3023799007|921020|18002099003|261022105027099003|261026140227099003|261028144727099003|261026121527099003|261021121427099003|261021123027099003|261009221227099003|261022075727099003|261102123227099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	6vkwfnVjOTHCuXjRFHvdXE4whANZf6838Rh8cgLAXowYxQcoZnkxU+124BJuh8q/2ouq/XltbltH7fdc92oV6ARyXSxepeIQ19VvPWNR8wH3TOFZxo8sSg2teJCQRjCPDHXkgO2T+fkl2voBNYdHUe6EL1KCnERoWjtedjt1wItuRnFaQHbzLQnjnQ4Qicp4kYpPaKJjfGTTkafAyfs9gmqWA+Vp/MivVIU/mBCRAsNLQtJ4niqpr/NQwwGGrzg4a9hvwc6moQRLiRtbcmtW3E2rj995FINt7H7mMvP9CucN9QSgTp9EwDe+r8F740pCvvLsjphs0zq8SBtyHgNsZUeSyYE5qUXEmnOwMcdJylH3uGBQ7gQ8l4lBlwYDrih6RwExEoMur7Kuz01S0sx+KkbLy4IHFmLyHwjiFX5At1DboWbj0SqArf6ZCkAHF2slzORWLpiBq0HufoJNuDRnK/GJTMlDZQUhAbicYLD56WbI0f4LQ2qz/EkR3xCO4cRgjqOQsbwOngD9Uq4XqP3r/VVMvBGuswZuI+YphL4lNspQJJ7RQVgtoI5jljBE9e+DPRTbLxgMFfBat7uCJAfnqQI5w7Ft5Ifmxg/mjwKp8Z9Rvn67yGgwQH66yTR2H17c/coWvVC4RpCQ0uzOwM2q9wJT9d2Oj+qUu1Ql05+3ZPLNlnBShdy0KTyf3h3dfPsMpwGcOTBfZdnQgoeWwflrOw==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(366016)(1800799024)(19092799006)(56012099006)(11063799006)(6133799003)(3023799007)(921020)(18002099003)(261022105027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021121427099003)(261021123027099003)(261009221227099003)(261022075727099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?T1djcnZUWktSZjF6aHJZbHkyWUQ4YmdrT24zZzRFcm1Va0ZKYWgrbjlOcktG?=
- =?utf-8?B?UTNSbXlCYjBCY1lKVWhpZXNONndCOHBueEQ3YVhpVGExWmIxdDhRL0RYbWFx?=
- =?utf-8?B?dWxlcE93WGM3eWQ4dit5NEwrUFpjb2Z4bmIyZW5yY2FsN3FkeFNGNEI3RzFu?=
- =?utf-8?B?TVNGc3dYRWwvaE14bzhOZy9ZeHkxS0crMTcyVTh4dXVSdzVPM3lXaVNSbk53?=
- =?utf-8?B?Z09za081UG5JejlYRnVvN3BhNHA0cEo5QTk3VEErQXpqTGxMQmhRdnZEWUxj?=
- =?utf-8?B?dUVlNmdDVFBDY1lWYWF5N2VEMExybUJ1MzdoOVoyQWZrWFZBaFRGOEtXNlIz?=
- =?utf-8?B?em5CSzg0UHoxcktMamN3MnlEMGFISlBkYXNZUXZXelZhR1M4bW5kb3ZheGJJ?=
- =?utf-8?B?L3MxVDlnWkwzNU5Sc0JhYWI5SWh1cWlmR2RQLzRvdFdHOWpXYnAzaU9Lb2tE?=
- =?utf-8?B?R1d3QUVPc1BYWnJ4aUI5b3JXOTFlUkZYVlFMZFdRcWgzNE9SNGp4T0RFcFFO?=
- =?utf-8?B?MDJUTmFWME5aLzJSaDhuYkFUZFZ6VzFwVStIUmh4Rmw2TkZoRVR2RXNmblA5?=
- =?utf-8?B?U2Q4bXZBWHgzNVR0TWh5K3dQUU5maUlSd0xFMFZVRGJoYTJzL0hjdnAzbUE2?=
- =?utf-8?B?bUZPQTBySHFYdE80eklhR1N5Y2xKUW1lT1p6eFVVTDAxUlUyakNiRWhKT2JQ?=
- =?utf-8?B?WnF6cE9ZR1IwM3pqZkhkak9NOUxKQW5WenJmTEVVTmdrVkdCSE5FZEJNV01N?=
- =?utf-8?B?eGYrWDVBaXozY01nWkNvVzg1enVxZ2JKV241Y2RoQ3RhTVVPaFRoQ2U2VXY5?=
- =?utf-8?B?OXE2V1ZIY2ViQkY3TWZrckdIMlI3anVlZ0VNWmxJL2Y5TTM0czJZcXhLaHBD?=
- =?utf-8?B?WFRiaHBsYThMekVyMHg4MmJhM2NZVXBnbzhycjBLdVphWWt1bHN4MDY0dTZr?=
- =?utf-8?B?KzgyTzN1U2Mvbkx4TUhRZmJQUFFhclZMMEJSZFBrZUpoSFJOU01ZNW5xZ0dL?=
- =?utf-8?B?Sm02VzlTdmdOMy9EVzYwQnVqZmhSRis3Q204U2IxS0E4bHZBR1NhU0Fyb1kv?=
- =?utf-8?B?WGlOSEFObXdIZWZrTm9Xd2hsdFNDMEsvU2ovT2dhem1pdWs0cUgyU016THlx?=
- =?utf-8?B?eDBDd1hEMk1SM1E4VXJoM2lTa2JEeG9JcUt3L1ZNOGRSaWEvQUplV2hTVEdm?=
- =?utf-8?B?MlRoVVhRS0EzT1BYMjRPYmxobXJkWkQ2NHgrVGpzV3oyNmcwQUZCUWdVWmYy?=
- =?utf-8?B?SExodHBkT2R6eGN3R2dwMkw3RjNOdkpSbEh2a0k5eFB1NmJDdTJud1p1RzAy?=
- =?utf-8?B?d05SRHU3dE5TQ29OdVd5L2FzeFRUWFZxK2RnRkx6bmhhck0vTFhRNW5KMzV6?=
- =?utf-8?B?WFlCR1NtbnBIVGtCWHRCeHkwdEJMMVd1S3h1Q09kQVViWHpWQzNtb3BVOEhX?=
- =?utf-8?B?VnIwSFo5SFZiR1ZLYjZKek1UMjlGYjMzQTBhK0N3TWNFUFlWeFd1VVVWSGhQ?=
- =?utf-8?B?R2hUdVVOVVUxWEVXdTViRVhRR3pycWFYVWxkVmxVTGhRVVROdFBnMUt5eUF3?=
- =?utf-8?B?ek95WkZiT24rSnJSM3FDTkx1TU9aMWY0SWIwZjFlYmFVYmhyWlUvVndzajV0?=
- =?utf-8?B?MlEzUU1PZ0FuL0lNUnVVcnBTSGs3QnlEanRRRm9FelhVckJIRjJGOTdlVE1N?=
- =?utf-8?B?dlY4SnN5SFZsWTBjc3V2M211b2FKV29DVFhTVEhLc3p1dEZjQllNd2JKUWlC?=
- =?utf-8?B?OXYwSG5oZEg4U245S3RBRUx3YkluT3JINFdwV1FtZVFqU3NxakJlZklmUlZT?=
- =?utf-8?B?Q3hJNVVZRHJoMktscUwydnBzczZUUFUwRm5uM3F2VXNiWDE1bkZ3NFhJSzFi?=
- =?utf-8?B?MEpJTmNhbjVuMi94N3ZJRGQvbllRcXl4Z3dSV2JCemxvWWR1T0N6a24yR2tE?=
- =?utf-8?B?MWFNbndxamlOZlFqaDI5UjRMYnJpaVNST2lnMVp0MC83NVN3NUJtTnVvaVV2?=
- =?utf-8?B?MUZTSlZNdVNJMmJQYmtiMTFtQjBFd1ZzUnVvMmRFR0JnU0Y5SjIwSmlYVk5a?=
- =?utf-8?B?ZVA5enVlT0dkNUllcHhYbTN3Yk13b2hJdjRvdm9pVUNUSmpkNVBwNVBxcXZn?=
- =?utf-8?B?Rm91NjlzOXpIWlBVOVhpeitwUyt0c0NGRThlNlR3NHlXQWVXYmJ2L0FnODJB?=
- =?utf-8?B?Q0k5eVVHejRSRSsrWEdFSzBxVG5CYUYxZGlNcmpsM3BWWDJlNUR4bjkzYnJk?=
- =?utf-8?B?eit2b013ZmNkUDBNaERvbHhhTTRpeG9CYVBsWUwxdWdxTmltd0N4VmpCYzN1?=
- =?utf-8?B?UVgxb0gxNUR4RU1uWWwrekxXc2I4UUV0Yzg3MEFVdFdyQmVML3ZGMGdoZWhr?=
- =?utf-8?Q?y27/ClZFp3zXq8dK2IU/ZGRMznDTzw3BlgnJO?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e30f4387-0448-49c6-ef39-08df60c19938
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB8096.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 06:54:32.8935
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pcbmv+HgjAWqAdizTvj2HYuupa5x2mWgk1L9qnc+ESNytOq3PlFSkLplfL828wN3ae/3wwD7sANzl48ifJLBkMNZrfsA93KZdpttMI+zAa7yC8BOyioBCzjqOmzqhAFC
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB217899
 
-From: Richard Zhu <hongxing.zhu@nxp.com>
+bnge_phy_types[] translates the PHY type reported by firmware into a media
+type, but it ends at 400G_BASEER4 (0x37), while the firmware interface
+defines PHY types up to 800G_BASEDR8 (0x3d). For the 800G types,
+bnge_get_media() returns BNGE_MEDIA_UNKNOWN unless the firmware reports
+DAC media.
 
-The i.MX95 PCIe controller must have its reference clocks running
-before the COLD reset is asserted and before the REF_USE_PAD bit is
-configured (see the “PCIe initialization sequence” chapter of the
-i.MX95 Reference Manual).
+On an 800G SR8 or DR8 port, bnge_get_link_mode() therefore returns
+BNGE_LINK_MODE_UNKNOWN and link ksettings fall back to the default speeds.
+The supported, advertised and link partner modes list all media types
+instead of the installed one, and the preference for the installed media
+in bnge_set_ethtool_speeds() never matches. In addition, no table entry
+produces 800000baseDR8, so it is never reported and a request to
+advertise it is ignored.
 
-To comply with this hardware requirement for i.MX95 PCIe, decouple
-clk_bulk_prepare_enable() from enable_ref_clk() and start the clocks
-early while keeping ref_clk_en low until after COLD reset. Other i.MX
-variants continue to enable clocks after reset configuration as before.
+Map 800G_BASESR8 to BNGE_MEDIA_SR, and 800G_BASECR8 to BNGE_MEDIA_CR like
+the other CR types. The latter only matters if the firmware reports CR8
+without DAC media.
 
-Fixes: 47f54a902dcd ("PCI: imx6: Toggle the core reset for i.MX95 PCIe")
-Fixes: f5c04da3a12b ("PCI: imx6: Add iMX95 PCIe Root Complex support")
-Signed-off-by: Richard Zhu <hongxing.zhu@nxp.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+For 800G_BASEDR8, add a DR media type. Give it link modes for all PAM4
+speeds and not just for 800G, as for the other media types. Otherwise, a
+DR8 port that also supports lower speeds would no longer list any modes
+for them.
+
+Leave 800G LR8, ER8 and FR8 unmapped, as ethtool has no link modes for
+them.
+
+Fixes: 169f6e8dd149 ("bng_en: add ethtool link settings, get_link, and nway_reset")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
-Changes in v3:
-- Don't break the callback symmetry.
-- To keep consistence and compatibility, remain the delay after
-  enable_ref_clk().
 
-Changes in v2:
-Regarding Sashiko' review comments. 
-- Add Fixes tag.
-- For i.MX95 PCIe, decouple clk_bulk_prepare_enable() from
-  enable_ref_clk(), start the clocks early while keeping ref_clk_en low
-  until after COLD reset.
----
- drivers/pci/controller/dwc/pci-imx6.c | 61 ++++++++++++++++++++++++---
- 1 file changed, 55 insertions(+), 6 deletions(-)
+    Changes in v3:
+    - Add a DR media type and map 800G_BASEDR8 to it (Jakub Kicinski,
+      Sashiko review).
+    - Do not overstate the effect on CR8 ports in the commit message: with
+      DAC media they already resolve to BNGE_MEDIA_CR (Sashiko review).
+    - Drop Bhargava Marreddy's Reviewed-by, as the DR part is new.
+    - v2: https://lore.kernel.org/r/179730623930.3231201.14266343274211646282@gmail.com
+    
+    Changes in v2:
+    - Map only 800G_BASECR8 and 800G_BASESR8, and leave LR8, ER8, FR8 and
+      DR8 unmapped, because the 800G row has no LR_ER_FR entry (Sashiko
+      review).
+    - v1: https://lore.kernel.org/r/179707933665.2595447.7615587290635743770@gmail.com
+    
+    How it was found: by an LLM-based static analysis tool that starts from
+    existing bug fixes and looks for other code with a similar bug pattern,
+    then confirmed by reading the code.
+    It has not been reproduced at runtime. Compile-tested only (x86_64
+    allmodconfig); not tested on real hardware.
 
-diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
-index 3917e11dc632f..2b97a9ab19e54 100644
---- a/drivers/pci/controller/dwc/pci-imx6.c
-+++ b/drivers/pci/controller/dwc/pci-imx6.c
-@@ -155,6 +155,7 @@ struct imx_pcie_drvdata {
- 	int (*select_ref_clk_src)(struct imx_pcie *pcie);
- 	int (*init_phy)(struct imx_pcie *pcie);
- 	int (*enable_ref_clk)(struct imx_pcie *pcie, bool enable);
-+	int (*pre_clk_enable)(struct imx_pcie *pcie, bool enable);
- 	int (*core_reset)(struct imx_pcie *pcie, bool assert);
- 	int (*wait_pll_lock)(struct imx_pcie *pcie);
- 	void (*clr_clkreq_override)(struct imx_pcie *pcie);
-@@ -817,6 +818,18 @@ static int imx95_pcie_enable_ref_clk(struct imx_pcie *imx_pcie, bool enable)
- 	return 0;
- }
- 
-+static int imx95_pcie_pre_clk_enable(struct imx_pcie *imx_pcie, bool enable)
-+{
-+	int r = 0;
-+
-+	if (enable)
-+		r = clk_bulk_prepare_enable(imx_pcie->num_clks, imx_pcie->clks);
-+	else
-+		clk_bulk_disable_unprepare(imx_pcie->num_clks, imx_pcie->clks);
-+
-+	return r;
-+}
-+
- static void imx8mm_pcie_clr_clkreq_override(struct imx_pcie *imx_pcie)
- {
- 	imx8mm_pcie_clkreq_override(imx_pcie, false);
-@@ -1449,6 +1462,14 @@ static int imx_pcie_host_init(struct dw_pcie_rp *pp)
- 		pp->bridge->disable_device = imx_pcie_disable_device;
- 	}
- 
-+	if (imx_pcie->drvdata->pre_clk_enable) {
-+		ret = imx_pcie->drvdata->pre_clk_enable(imx_pcie, true);
-+		if (ret) {
-+			dev_err(dev, "Failed to pre_enable PCIe CLK\n");
-+			goto err_pwrctrl_power_off;
-+		}
-+	}
-+
- 	if (imx_pcie->drvdata->select_ref_clk_src)
- 		imx_pcie->drvdata->select_ref_clk_src(imx_pcie);
- 
-@@ -1459,10 +1480,24 @@ static int imx_pcie_host_init(struct dw_pcie_rp *pp)
- 
- 	imx_pcie_configure_type(imx_pcie);
- 
--	ret = imx_pcie_clk_enable(imx_pcie);
--	if (ret) {
--		dev_err(dev, "unable to enable pcie clocks: %d\n", ret);
--		goto err_pwrctrl_power_off;
-+	if (imx_pcie->drvdata->pre_clk_enable) {
-+		if (imx_pcie->drvdata->enable_ref_clk) {
-+			ret = imx_pcie->drvdata->enable_ref_clk(imx_pcie, true);
-+			if (ret) {
-+				dev_err(dev, "Failed to enable PCIe REFCLK\n");
-+				imx_pcie->drvdata->pre_clk_enable(imx_pcie, false);
-+				goto err_pwrctrl_power_off;
-+			}
-+
-+			/* allow the clocks to stabilize */
-+			usleep_range(200, 500);
-+		}
-+	} else {
-+		ret = imx_pcie_clk_enable(imx_pcie);
-+		if (ret) {
-+			dev_err(dev, "unable to enable pcie clocks: %d\n", ret);
-+			goto err_pwrctrl_power_off;
-+		}
- 	}
- 
- 	if (imx_pcie->phy) {
-@@ -1509,7 +1544,13 @@ static int imx_pcie_host_init(struct dw_pcie_rp *pp)
- err_phy_exit:
- 	phy_exit(imx_pcie->phy);
- err_clk_disable:
--	imx_pcie_clk_disable(imx_pcie);
-+	if (imx_pcie->drvdata->pre_clk_enable) {
-+		if (imx_pcie->drvdata->enable_ref_clk)
-+			imx_pcie->drvdata->enable_ref_clk(imx_pcie, false);
-+		imx_pcie->drvdata->pre_clk_enable(imx_pcie, false);
-+	} else {
-+		imx_pcie_clk_disable(imx_pcie);
-+	}
- err_pwrctrl_power_off:
- 	if (!pp->skip_pwrctrl_off)
- 		pci_pwrctrl_power_off_devices(dev);
-@@ -1530,7 +1571,13 @@ static void imx_pcie_host_exit(struct dw_pcie_rp *pp)
- 			dev_err(pci->dev, "unable to power off PHY\n");
- 		phy_exit(imx_pcie->phy);
- 	}
--	imx_pcie_clk_disable(imx_pcie);
-+	if (imx_pcie->drvdata->pre_clk_enable) {
-+		if (imx_pcie->drvdata->enable_ref_clk)
-+			imx_pcie->drvdata->enable_ref_clk(imx_pcie, false);
-+		imx_pcie->drvdata->pre_clk_enable(imx_pcie, false);
-+	} else {
-+		imx_pcie_clk_disable(imx_pcie);
-+	}
- 
- 	if (!pci->pp.skip_pwrctrl_off)
- 		pci_pwrctrl_power_off_devices(pci->dev);
-@@ -2197,6 +2244,7 @@ static const struct imx_pcie_drvdata drvdata[] = {
- 		.select_ref_clk_src = imx95_pcie_select_ref_clk_src,
- 		.wait_pll_lock = imx95_pcie_wait_for_phy_pll_lock,
- 		.enable_ref_clk = imx95_pcie_enable_ref_clk,
-+		.pre_clk_enable = imx95_pcie_pre_clk_enable,
- 		.clr_clkreq_override = imx95_pcie_clr_clkreq_override,
- 	},
- 	[IMX8MQ_EP] = {
-@@ -2256,6 +2304,7 @@ static const struct imx_pcie_drvdata drvdata[] = {
- 		.wait_pll_lock = imx95_pcie_wait_for_phy_pll_lock,
- 		.epc_features = &imx95_pcie_epc_features,
- 		.enable_ref_clk = imx95_pcie_enable_ref_clk,
-+		.pre_clk_enable = imx95_pcie_pre_clk_enable,
- 		.mode = DW_PCIE_EP_TYPE,
- 	},
+ drivers/net/ethernet/broadcom/bnge/bnge_link.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_link.c b/drivers/net/ethernet/broadcom/bnge/bnge_link.c
+index 3b0dfcf27376..d2a0218f90d9 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_link.c
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_link.c
+@@ -13,6 +13,7 @@ enum bnge_media_type {
+ 	BNGE_MEDIA_SR,
+ 	BNGE_MEDIA_LR_ER_FR,
+ 	BNGE_MEDIA_KR,
++	BNGE_MEDIA_DR,
+ 	__BNGE_MEDIA_END,
  };
+ 
+@@ -50,6 +51,9 @@ static const enum bnge_media_type bnge_phy_types[] = {
+ 	[PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASESR4] = BNGE_MEDIA_SR,
+ 	[PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASELR4] = BNGE_MEDIA_LR_ER_FR,
+ 	[PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASEER4] = BNGE_MEDIA_LR_ER_FR,
++	[PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASECR8] = BNGE_MEDIA_CR,
++	[PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASESR8] = BNGE_MEDIA_SR,
++	[PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASEDR8] = BNGE_MEDIA_DR,
+ };
+ 
+ static u32 bnge_fw_to_ethtool_speed(u16 fw_link_speed)
+@@ -570,6 +574,7 @@ bnge_link_modes[__BNGE_LINK_SPEED_END]
+ 	BNGE_LINK_M(50GB,  PAM4, SR,        50000baseSR),
+ 	BNGE_LINK_M(50GB,  PAM4, LR_ER_FR,  50000baseLR_ER_FR),
+ 	BNGE_LINK_M(50GB,  PAM4, KR,        50000baseKR),
++	BNGE_LINK_M(50GB,  PAM4, DR,        50000baseDR),
+ 
+ 	/* 100GB NRZ */
+ 	BNGE_LINK_M(100GB, NRZ,  CR,        100000baseCR4),
+@@ -582,41 +587,48 @@ bnge_link_modes[__BNGE_LINK_SPEED_END]
+ 	BNGE_LINK_M(100GB, PAM4, SR,        100000baseSR2),
+ 	BNGE_LINK_M(100GB, PAM4, LR_ER_FR,  100000baseLR2_ER2_FR2),
+ 	BNGE_LINK_M(100GB, PAM4, KR,        100000baseKR2),
++	BNGE_LINK_M(100GB, PAM4, DR,        100000baseDR2),
+ 
+ 	/* 100GB PAM4_112 */
+ 	BNGE_LINK_M(100GB, PAM4_112, CR,        100000baseCR),
+ 	BNGE_LINK_M(100GB, PAM4_112, SR,        100000baseSR),
+ 	BNGE_LINK_M(100GB, PAM4_112, LR_ER_FR,  100000baseLR_ER_FR),
+ 	BNGE_LINK_M(100GB, PAM4_112, KR,        100000baseKR),
++	BNGE_LINK_M(100GB, PAM4_112, DR,        100000baseDR),
+ 
+ 	/* 200GB PAM4 */
+ 	BNGE_LINK_M(200GB, PAM4, CR,        200000baseCR4),
+ 	BNGE_LINK_M(200GB, PAM4, SR,        200000baseSR4),
+ 	BNGE_LINK_M(200GB, PAM4, LR_ER_FR,  200000baseLR4_ER4_FR4),
+ 	BNGE_LINK_M(200GB, PAM4, KR,        200000baseKR4),
++	BNGE_LINK_M(200GB, PAM4, DR,        200000baseDR4),
+ 
+ 	/* 200GB PAM4_112 */
+ 	BNGE_LINK_M(200GB, PAM4_112, CR,        200000baseCR2),
+ 	BNGE_LINK_M(200GB, PAM4_112, SR,        200000baseSR2),
+ 	BNGE_LINK_M(200GB, PAM4_112, LR_ER_FR,  200000baseLR2_ER2_FR2),
+ 	BNGE_LINK_M(200GB, PAM4_112, KR,        200000baseKR2),
++	BNGE_LINK_M(200GB, PAM4_112, DR,        200000baseDR2),
+ 
+ 	/* 400GB PAM4 */
+ 	BNGE_LINK_M(400GB, PAM4, CR,        400000baseCR8),
+ 	BNGE_LINK_M(400GB, PAM4, SR,        400000baseSR8),
+ 	BNGE_LINK_M(400GB, PAM4, LR_ER_FR,  400000baseLR8_ER8_FR8),
+ 	BNGE_LINK_M(400GB, PAM4, KR,        400000baseKR8),
++	BNGE_LINK_M(400GB, PAM4, DR,        400000baseDR8),
+ 
+ 	/* 400GB PAM4_112 */
+ 	BNGE_LINK_M(400GB, PAM4_112, CR,        400000baseCR4),
+ 	BNGE_LINK_M(400GB, PAM4_112, SR,        400000baseSR4),
+ 	BNGE_LINK_M(400GB, PAM4_112, LR_ER_FR,  400000baseLR4_ER4_FR4),
+ 	BNGE_LINK_M(400GB, PAM4_112, KR,        400000baseKR4),
++	BNGE_LINK_M(400GB, PAM4_112, DR,        400000baseDR4),
+ 
+ 	/* 800GB PAM4_112 */
+ 	BNGE_LINK_M(800GB, PAM4_112, CR,        800000baseCR8),
+ 	BNGE_LINK_M(800GB, PAM4_112, SR,        800000baseSR8),
+ 	BNGE_LINK_M(800GB, PAM4_112, KR,        800000baseKR8),
++	BNGE_LINK_M(800GB, PAM4_112, DR,        800000baseDR8),
+ };
+ 
+ #define BNGE_LINK_MODE_UNKNOWN -1
 -- 
-2.34.1
+2.43.0
 
