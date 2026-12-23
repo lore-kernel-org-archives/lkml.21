@@ -1,47 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798001931;
-	b=J/LuJ2XRqcwtBeCxFjhHMbtmU7LthBCiP3sDJS6Ne73x69LtcQl2pWwItBU0wpoFnbsv
-	 1rAOdCmhPi8LKJUS2gixnCcAHCvMkdnuYRuuv1osS3GIZey3S6S3Gd1yfDMXF4GIS1Iip
-	 roBqwGpLb0e2T6TIvJXKLt8exosFKigmt+BG9XRcPskb8t3ZEep8fEHv0P8ZIlUhxMG+t
-	 HiBc3AZBbitY8T83/aaRYCSvMDw5yCOg42pTY9nU6xAq0ZpNnqjp2UoE26lAbQN6OzxP5
-	 dOcUT5NO9IiOiV3KZWQAJ/xchKqmDJW8wXjoNmw2vjzfqJzFYVhSUfNNE8KfRbYm1ug==
+	t=1798002135;
+	b=socMMXKwaUVEOHM+2Aurob9NhPNKsJXLLIFZmSF0yP8s3muqb/t4cImaPgxdPj2muj5/
+	 ObfcMBdSB7xVLCe9jd2eZHFOceNWDMR6qZDQTtTqNwG3GtSE12iyQLleUaHzzRGCHz1+d
+	 +D3cYf22Z/OLecZDB/XWEzgchIV4jzKK8x0fecgTDzI0jJdDtOSH5kbw2ka45NoUaAHcf
+	 2IOnMmkaWJ0pbnOV/X+5V7AZ1VUzPsPWAGRyHyNo1NQfL6W4H7GCfewaIXOViAoqi4sQx
+	 bD6ONZietGN3NgE44VN+YT0RCx3eVVy3L8XNBg28u6gJ3Ozj3N7MLfhO3zdnKOjXCSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798001931;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=H9zVrxuJ3vkteRuvOwMvq0jkDUEvYYE034HKEISxAMg=;
-	b=TjJL+MR5w1+gvdm/+aLWDTAYZ6ZjeNxwddYXex1oBUb6fAe6lSmoP7u3A7Cr76auahsp
-	 suOZdNspaEWSzdFbiX3I9pClo2/sw84p0h1CASaUuH+L3pfSViQ1fcGiLNUQC9d3w87P2
-	 IfL0+dKr47tTK8z2vaIJDP1OTOsZ86J/LK7IwUxzluao3HoaOC4a9bSplfMSWhuzWpvvJ
-	 jDJ57ikoQscxRmU34hEmsjaLfp5iFWO/c6ou6U0vPTGy7kEpBZWUZZpZ+J/aoEb+eBQgV
-	 gYD4tQo5JftxNzn17FySD0hHwZaCr+3AEHD+F4eAhGHmvB6nR8m2T93Yvf7HXZRRS6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798002135;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ULVLom+3vx2Gqt3tbWR4FyL6QATEUzCMqhbsgXsv8WY=;
+	b=manPom3KWyntuyvHDyxiExVME5PVoU31Mqt756Jk9ZZKNlBbmFXuYwg30uwhSni7uKt4
+	 7HNW3t/VFGU8n9dKuHhmDzIC+wFhFq/61uiSTuKtvuWt5+5tK6kD4unQwx/Ec45KsKp+R
+	 Amz5dV/z0Q+LSF9hir5MIOOm13Czwdn7VWPn1/mwpLx6i4iAcesRoDeWLDyzLMcTYNWWJ
+	 0iDHjjWYuIa4vgvi3wmhUFaqPQMffxdecKb4ihLwca2obBEwKC3cKOL9nH36VN1JN89lR
+	 i+qc4JXYsjPHInXNyQqFQnPZ0LU85ZuRFC0bBCRRubisZA9VwWp+GSQJep2XDXjqwzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rwq3eBdK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wkennington.com;
+	spf=pass smtp.mailfrom=wkennington.com;
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=QnvtetmY;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A07606A31A;
-	Wed, 23 Dec 2026 04:58:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A909D606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 05:02:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A909D606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rwq3eBdK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6DEA1F000D9;
-	Wed, 23 Dec 2026 04:58:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798001931;
-	bh=H9zVrxuJ3vkteRuvOwMvq0jkDUEvYYE034HKEISxAMg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Rwq3eBdKSwt8n/h6xfvGQfNZ7ls4BMxRpVCofi4O97uW04IcIvHgpStz8enPMozto
-	 cv1UC8MRMc29amDgzeVPiWcS6oXQpCfi36ZPajOUU/E0YCiLJlGh9Mtry0RyZHEEqB
-	 Jn79qp7GXGvud+CzkfYfSy3cjahYZ2xeH7LDcIQ2JqFKrs10acozHUqPDAg69NGqoj
-	 FEFaJ44C08q7aBLrwt2jUNjAtx+VNdHWZUU94oAyTnEVg7HUZaReD4ibDGKzbEmSzy
-	 Atb7YKjS+z/epvcs4oOxB2CeBU5+/EvODDvmO9gkzU6Jx71sIab8Rdp25g9cAYEt2W
-	 Dhzy5/hF2fWgQ==
-Message-ID: <b0899082-52f6-4f92-8749-82d7bc68aebf@kernel.org>
-Date: Wed, 23 Dec 2026 13:58:48 +0900
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=QnvtetmY
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso901141a12.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 21:02:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=wkennington.com; s=google; t=1798002134; x=1798606934; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ULVLom+3vx2Gqt3tbWR4FyL6QATEUzCMqhbsgXsv8WY=;
+        b=QnvtetmYTyUrQc5nwzhhhwO3KM/QV7sd7S3szSP1XpHXSS9rqcFq8LvzOqACTaPX/D
+         B6r4Hxf2Q5bICD3CxZq6OeFy19PwAaSLpASfl09filV+E3PYIOFpzHwaSxd7dtBbuRiE
+         pkInUa88XzG1pYaJK2jQ0GLQGU6TRvc9HpKzC5lejJK7Bxehwg+BH3SaQADQ/1Jh7ZjF
+         DPKqUvZHFKYhALQhFjCCIY93DvSwKFBWQBS+mhqOJ2xQfuJi1YaXuwit/si3LNk/00FN
+         tg8Qi1KCtoEMzvCmepoliUQtRc+Ci5cdJG1zfYaLNdfuh/DxjgmXL3+S6Yflk9PpED6f
+         vS5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798002134; x=1798606934;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ULVLom+3vx2Gqt3tbWR4FyL6QATEUzCMqhbsgXsv8WY=;
+        b=lvJ70Ysnk6b4L9zFskEtze0qjQnhkM08mGUx2L6eUzeRAtlnD1fFEuK3A4xXhLG0NE
+         6kH7TVPX6tOOGIPbAbQSyqhg5Fg4qQXkbS68g9BTvrEcc400tj3fVxHLqlYK7chcpYUB
+         lSQjrpx2rz1ytgzRQ6eW1zUROfvD6HtR2bfGmseurvEqbwy93uouKYZX7Xu8O9N8m7vU
+         AVg4bxRKH0oB0mUqVQuwLoy9kPTnTXEk5bv+pSGCF7EAg1WQ1NIG29AlBf//sMftQC6x
+         Jj6vMlRhCcdWNajz8vJcngTNTJmowyS5zaU4g76AYPqIyQ5Og/hS7JnVKLu4On8kHd1B
+         nJ0w==
+X-Forwarded-Encrypted: i=1; AL+hErES4+Fk6mXxbitY+cGWQunQWF/KUDdXotGvUn1dYzx8xFJL/Filnm0GVwCvzN4KjeaWi0shy5q5tV4zOh8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+E4cWxvDViMWIER4eGakj3G7mRh82sS+5aevlWtcFvL5nBZAw
+	86nWF5w/rG4D2RI5ozo4aU9+1QrnpYdg8ctym+EdvA7QOxNFUWGOcvxyKsWCLWZLOw0=
+X-Gm-Gg: AZFdTZeU/ccDHFO96hDeG5qmeO9g+FFif36GTYquAd1V/I0RoZ3nOl2R3nDIcrcwnjS
+	LsGqqRL9mSgH8sW6Lbmy1OV7Nnsh8hOfQ2MtoLorhvEdoXvNS7NRxWc4k8p0hT/UKuDBAR0YoXj
+	Iz0dokr8fHb4yp4I/ty1UeCUJIY2yKYUPcvBsBe9norulMnmYIxqzAtYgGuWorqXeoV6knapZKC
+	oBD2y7n4ZzfctgYH6933etZPpQeVew41UAbucbOyd9On2jO9qGRLNyR2UMjrQCeF7OOdg920q9a
+	shxOj1e95RUl3hEqB7xDf600zmXP13+hoCE/IuNKXS5KepT0vttNeFkTg1I/9S5oMGTq0/bwtvR
+	3U4dfcrEmOkmGyTYoI+IGfswO+IMlEZ/fAq1VbUzeQP8e9DOoJvauE2oeGuv1bWQziscCrsoZm3
+	+BKJsRPUeYz7W4xs2uL0kaVODW8RjOs9e4b984kh6mT6hJ9QnzYvxuZIm0PBB9E+zOkyD+TpRVK
+	8Pn2aw5ymx70ldW9aa389n/uT3v/nqEWHA41/P/Hv+Ulp65h9/XcRsALfB0WWVyka46d3tyQ0wp
+	ALhICDSp2KASGW6gyMJUiIntGOZ32spZePuh8gsExPpXTfI2xJPY4g+OaOKUE9xt+725UCmZtdi
+	YfqtOgCVqlg6hme2nuiX5ii69J2GqZ20ngec=
+X-Received: by 2002:a17:90b:5185:b0:3bb:a327:a34c with SMTP id 98e67ed59e1d1-3bbbb7dab94mr3845577a91.47.1798002133851;
+        Tue, 22 Dec 2026 21:02:13 -0800 (PST)
+Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7c841951sm14653387a91.14.2026.12.22.21.02.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 21:02:13 -0800 (PST)
+From: "William A. Kennington III" <william@wkennington.com>
+To: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Ryan Chen <ryan_chen@aspeedtech.com>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Jacky Chou <jacky_chou@aspeedtech.com>,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] dt-bindings: clock: ast2600: Fix PCIe reset definitions
+Date: Wed, 23 Dec 2026 05:02:12 +0000
+Message-ID: <20261222205600.1-1-william@wkennington.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,158 +108,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] block: handle zone write plug errors when the bio
- fails
-To: Miroslav Cimerman <mc@raidlab.org>
-Cc: Jens Axboe <axboe@kernel.dk>, "Martin K. Petersen" <mkp@kernel.org>,
- Hannes Reinecke <hare@suse.de>, Bart Van Assche <bvanassche@acm.org>,
- Christoph Hellwig <hch@lst.de>, linux-block@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261222005327.375214-1-mc@raidlab.org>
- <79a9a831-cad7-4aab-a309-c73652a6f359@kernel.org>
- <lT6sJ6fbbHibr646e5A1BGTIzxIynMi_v3xUFdsM0SsMbPH121MaFn7NeyykCLiisRpBiLf5mmKiqo2h4gyhCaRklsL3BBpK3gM-OvRq8Ik=@raidlab.org>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <lT6sJ6fbbHibr646e5A1BGTIzxIynMi_v3xUFdsM0SsMbPH121MaFn7NeyykCLiisRpBiLf5mmKiqo2h4gyhCaRklsL3BBpK3gM-OvRq8Ik=@raidlab.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/23/26 13:03, Miroslav Cimerman wrote:
-> Hi Damien,
-> 
-> sorry for the late reply.
-> 
-> Damien Le Moal <dlemoal@kernel.org> wrote:
-> 
->> I do not think that is a good justification for the change. [...]
-> 
-> I agree with you, I put that in the commit message there after I argued
-> to Christoph with a point from Bart's v1 comments [1], on why this patch
-> is needed besides not sending I/O that is known to fail if sent. I see
-> now that it does not make sense to care about that case.
-> 
-> Also, I found that zonefs does not seem to wait for all completions of
-> writes sent to a zone before doing zone recovery, is that fine there?
-> I guess it is because the block layer aborts all plugged writes, but it
-> still is dependent on the zone plugging and abort behavior, which is
-> dependent on user behavior. And also given that there are no cloned bios
-> sent to a second disk, the bio end is not delayed after the request
-> ending, therefore it is not an issue as the window I describe below is
-> not there.
+According to the AST2600 datasheet (SCU040 Reset Control Set Register #1),
+the PCIe reset output and output-enable bit assignments are:
+  - bit 21: PCIe device PERST# output enable (active-high OE)
+  - bit 20: PCIe device PERST# output control
+  - bit 19: PCIe RC SSPRST# output enable (active-high OE)
+  - bit 18: PCIe RC SSPRST# output control
 
-Yes, zonefs_io_error() is called immediately on error without waiting for any
-other dio already issued. If one fails, all other write dio will also be failed
-(by the zone write plug abort), and so zonefs_io_error() will be called a few
-times. Not really needed, but not harmful either. We could wait for DIOs first,
-but since this can be called from a DIO end context, we would need to defer to a
-work queue, flag the device, block incoming IOs and then do the error recovery.
-That would be a lot for not a lot of benefits given that zonefs is more or less
-the same as accessing the row block device: it is up to the user to wait for all
-in-flight writes to a zone to complete before restarting writing to the zone,
-after getting the stats for the zone file to check if it is still writeable and
-the file size, which is the equivalent of report zones for the row block device.
+Commit d3d04f6c330a ("clk: Add support for AST2600 SoC") swapped the
+output-control (*_O) and output-enable (*_OEN) bit numbers and named the
+active-high output-enable bits *_OEN.
+drivers/pinctrl/aspeed/pinctrl-aspeed-g6.c already programs SCU040 bit 19
+as the PCIERC1 output-enable bit, while
+Documentation/devicetree/bindings/pci/aspeed,ast2600-pcie.yaml uses
+ASPEED_RESET_PCIE_RC_O for PERST# reset control. With the swapped values,
+any DTS referencing ASPEED_RESET_PCIE_RC_O (19) toggles the pinmux
+output-enable bit instead of the reset output bit (18), breaking PCIe RC
+reset on hardware.
 
->> The BTRFS case you are considering here is a bit special because BIOs for
->> different zones on different devices are linked together (clones), but that does
->> not match your sentence: "the next plugged bio is sent before the failed bio
->> ends". That should never happen for the write BIOs of single zoned device as
->> zone write plugging unplugs the zone only once the current in-flight BIO
->> completes [...]
-> 
-> The "next plugged bio sending before the failed bio ends" happens,
-> because the zone unplugging is done when the request ends, not when the
-> bio ends (on blk-mq devs). There is a window in which the bio end
-> happens later, after the request end. In btrfs, before the clone bio
-> ends, there is a window where plugged writes from sequential btrfs
-> metadata writes are sent to the failed device, because the bio did not
-> end yet (remaining count > 0) so the abort waits for the clone bio end.
-> 
-> btrfs RAID1 on two zoned null_blk devices (252,0 and 252,1), where the
-> write to the other mirror takes about 4 ms. Trimmed trace:
-> 
->   5.004322: block_rq_issue: 252,0 WSM 114688 () 263488 + 224
->   5.004586: block_rq_issue: 252,1 WSM 114688 () 99648 + 224
->   5.004593: block_rq_complete: 252,1 WSM () 99648 + 224 [-5]
->   5.004822: block_rq_issue: 252,1 WSM 114688 () 99872 + 224
->   5.004825: block_rq_complete: 252,1 WSM () 99872 + 224 [-5]
->   ...
-> 
-> After the first write to 252,1 failed, 12 more writes were sent to it
-> before the cloned bio (to 252,0) ended.
-> 
->> So are you referring to "newly issued BIOs" are failed too here ? [...]
-> 
-> The first sentence ("the next plugged bio is sent before the failed bio
-> ends") is about the bios that were already plugged when the write
-> failed. The second ("If the zone is recovered before the failed bio
-> ends, the late abort fails the bios plugged since then, and the zone
-> refuses new writes again") was about new bios after a recovery.
+Fix the bit numbers for ASPEED_RESET_PCIE_DEV_O (20) and
+ASPEED_RESET_PCIE_RC_O (18), and replace the misnamed *_OEN macros with
+active-high ASPEED_RESET_PCIE_DEV_OE (21) and ASPEED_RESET_PCIE_RC_OE
+(19).
 
-Got it.
-This case is still a problem one as we have the control of one zone write plug
-of one device depend on what is happening on another device. Zone write plugging
-was never designed for that. The (abuse) of the BIO chaining for BIOs going to
-different devices is the problem here. Nothing in the zone write plug code
-handles that, and I do not see how to cleanly deal with it.
+ABI impact rationale:
+- Pre-compiled binary DTBs are unaffected because
+  drivers/clk/aspeed/clk-ast2600.c maps numeric reset IDs directly 1:1
+  to SCU040 bits without referencing these macros.
+- No in-tree DTS or C driver currently references these four macros.
+- External or out-of-tree DTS files rebuilding against this header that
+  referenced *_O for PERST# previously compiled the wrong hardware bit
+  (OE instead of reset output) and are fixed by the corrected numbering.
+- The *_OEN names are intentionally removed rather than retained as
+  aliases for bits 21/19: aliasing *_OEN to flipped numeric values would
+  silently break any out-of-tree DTS that worked around the swapped 2019
+  header via *_OEN (20/18), whereas removal forces a loud compile-time
+  error so affected consumers are audited.
 
->> This is not correct, or at least may not always be correct. E.g. ACS says for a
->> flush command that:
->>
->> ...for all open write pointer zones, all zone resources shall become persistent
->> zone resources before returning command completion without error.
->>
->> But ACS is silent about what happens to a zone write pointer when the flush
->> fails, which mean that the drive implementation may chose to rewind the write
->> pointer to the last know good location. That is what is mandated for deferred
->> errors:
->>
->> If an error occurs while the device is writing to the medium in a Sequential
->> Write Required zone and that error is reported as a deferred error (see ACS-5),
->> then the device may invalidate cached user data for LBAs in that zone that are
->> greater than the LBA reported with the deferred error.
->>
->> A use should treat a failed flush the same way as a failed write: do a report
->> zones and look at potential differences between the expected WP and the drive
->> reported WP.
-> 
-> Thanks for the reference, I did not know that.
-> 
->> That does not imply changes to your code since the error for a pure flush
->> (bio_bytes == 0) will be propagated here. But the comment needs to be soften a
->> liitle.
->>
->>> +			if (bio_bytes && bio_zone_write_plugging(bio))
->>
->> Swap the conditions here:
->>
->> 			if (bio_zone_write_plugging(bio) && bio_bytes)
-> 
-> In v5 I will remove the bio_bytes check and its comment, so a failed
-> postflush is handled like a failed write.
-> 
-> Please correct me if I misunderstood something.
-> 
-> I will answer the part about the aborts in a reply to your other mail.
-> But I will get to that one tomorrow hopefully, it's already very late
-> here.
+Tested on real Aspeed AST2600 hardware with PCIe root complex enabled:
+verified live DT reset cells (18/20), PCIe RC link up, and downstream
+NIC traffic passing with 0 errors.
 
-Well, I am still not sure if we actually need to fix anything at all. Sure, it
-is not great that the error handling takes some time, but optimizing for the
-slow error path is not that important. I would rather look at btrfs and see how
-we can remove the use of the bi_remaining count for BIOs being issued to
-different devices. Likely, it may be because there is only one clone+orig BIO
-for the mirror case. Using 2 clones (one per mirror) + the original BIO being
-completed once the 2 clones complete should solve the issue. That way, there is
-no dependency between the clones. Or something like that.
+Fixes: d3d04f6c330a ("clk: Add support for AST2600 SoC")
+Signed-off-by: William A. Kennington III <william@wkennington.com>
+---
+ include/dt-bindings/clock/ast2600-clock.h | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-> 
-> [1] https://lore.kernel.org/linux-block/b70fc3a6-1fbd-494c-a1e0-35d09feac1f4@acm.org/
-> 
-> Miroslav
+diff --git a/include/dt-bindings/clock/ast2600-clock.h b/include/dt-bindings/clock/ast2600-clock.h
+index f60fff261130e..262b98a5a869e 100644
+--- a/include/dt-bindings/clock/ast2600-clock.h
++++ b/include/dt-bindings/clock/ast2600-clock.h
+@@ -118,10 +118,10 @@
+ #define ASPEED_RESET_DEV_MCTP		24
+ #define ASPEED_RESET_RC_MCTP		23
+ #define ASPEED_RESET_JTAG_MASTER	22
+-#define ASPEED_RESET_PCIE_DEV_O		21
+-#define ASPEED_RESET_PCIE_DEV_OEN	20
+-#define ASPEED_RESET_PCIE_RC_O		19
+-#define ASPEED_RESET_PCIE_RC_OEN	18
++#define ASPEED_RESET_PCIE_DEV_OE	21
++#define ASPEED_RESET_PCIE_DEV_O		20
++#define ASPEED_RESET_PCIE_RC_OE		19
++#define ASPEED_RESET_PCIE_RC_O		18
+ #define ASPEED_RESET_MAC2		12
+ #define ASPEED_RESET_MAC1		11
+ #define ASPEED_RESET_PCI_DP		5
 
-
+base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
 -- 
-Damien Le Moal
-Western Digital Research
+2.47.0
