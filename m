@@ -1,56 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798022513;
-	b=Cx94IedHMaUAk5MCsWsYjwnOCiVGe9EfxoScUdqmd1y6nfUVtUBEwxXKGK89w1L42YYa
-	 X9Gctd9Es6yxlA5+bh7ekFFu2kDPqffuJljCkkKRjb6MNPXmYhYgZqGhrs4xjNBybskoc
-	 +R83G0tUxAN1IooiwFXs/IuAplAg1aVh7pXcllnAFvqavWWjs22HUE3YSSbCTMRBDPb1Y
-	 qfSdczhb3Ym1HM3FR+0Vf29TIR5ytGvY1AJPB9SFeKncfyrjIbMK/tLNMtDtD0UN7WeZW
-	 RMpw5jkM4XhgIWPot/geHG3IF49Ks6+QUoOCwiCmF9LIRMx9ZdJNRXfVCwZdJtHr73Q==
+	t=1798022514;
+	b=QV26ZEa4eF1MaTsVizDZt/s3DZIaFMT5xZsR1XWq8ANuaO9n5LlhVzS9LKrZPTi5T7s/
+	 FQuM8IubiRzsU+XYE7drSrkdHHhPcAy7KuPqGrUNYoNiQPwtcbX7sL+IGrevQXBmO4xIJ
+	 uM7iLbH6nspe8NT0HSJO2XG7ONoVH/SeueO3m2tSAAuFyDladuEV+sAvxpoO9umByLFNB
+	 oMr4GBwGEoD93/ZGKa/VH7wV7rxGVljyUPT+9jbep+c4hQMFo4bSUbNvovxrD0J10GRO3
+	 6nQHWSZ/Xv2ANu1Z5ea8O/BV+P/wp+Qd2WxJVF/2XvfxdMRz8UIGcxMh5hzFePpIhXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798022513;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=eDvU/UZsdYOBzB1q7JTA3H2kOBUM7DCuOz+ajPW/NkM=;
-	b=c5661rYGNSFdYnOXoO2KLgyztQF4eWU0oTeK2wNCXlDHFO8HGgLOJsM0UZHKfQI7Zs9v
-	 WBLbL9/gsC4YVqdz4D1Vms0TZSE7mDbPS8gXsCTcQkAlfwr+vxn2/CzO89fKBUhwbMRvs
-	 3Nd2f3yzberozOZ3Zb5myKA0cdYDRK7nmvIWER2iGUAqxoT78wgGMC6kkDXzIbW2W8FqT
-	 iavVqgxZF2w0orXd1JQ4ebf7Wk39WQ9b3Msul1bxTFgH583LlVo35ZZP+2fDPmr5nNuV/
-	 xkmqiWrXcbwHEz04JEW/v6aXTg1P0Se2ktfaHBLT0rfKfxH4rBmy9PCCHjXli5qig/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798022514;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=zKKe9kfqycUr8GJPgBbCsTjhhTe+UOuCbTr0dcf87gs=;
+	b=ndEmQP9dSa7EYIYANgcoB/KI8EzlXK3a14r06GXk8ESvT/tiWNWtq/CnAXUcyPKPvLhX
+	 BiBUPBF5ij0zrhe5SpoD0Q/a8Wb/NYevrV8D+v63XSoufZ5M+sOwv8OHmRl/QNPN8b+mi
+	 qqldioj+YNiajJood/Cbwv3hNKPFjPUQgHqEga7sYkMTUgVQwerJqVlRtheGxRQ9Nn8CI
+	 N8bcMnBmvNEZNQlNQrmjVLcLiwniBgiJVoSlbGvxdQDVXgqFt4ouf0W4HK2aTeENhM1JF
+	 Md0EfumnvoYPDtgI/8p7YD/+k4eR82WkZxUM++p9sK0+ZHmBVzz5U7nLeRHttLdy2vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GO/nZ5Bc";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=TqYcDA2c;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2638606A33F;
-	Wed, 23 Dec 2026 10:41:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GO/nZ5Bc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D112A1F000DE;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD25606A337;
 	Wed, 23 Dec 2026 10:41:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798022513;
-	bh=eDvU/UZsdYOBzB1q7JTA3H2kOBUM7DCuOz+ajPW/NkM=;
-	h=From:To:Cc:Subject:Date;
-	b=GO/nZ5BceQH4fDV677JjPNSwYSbjQasgKt/XGe3bVCL8Q6Rtg3WtDpAGnMhM2iBxN
-	 kgyEmDLkmVLyjpQdvJQxcSjUvkfoDQFRlz+XTFLboE5VvyTeSSVSojEQsVmTRpESQ3
-	 6+1vWJ9Xj3x/1Q1g1XI0iHa7YYksdU1VfTKRYKiXr7dbT1fkXF5MBitdAys2j1mYtc
-	 kxxZMcUBMI2pHX+wlpGJogEDJQRB9endpoOKVzCkl4dSjxzxlL//hxGTn+2lmq9WBO
-	 nQQvXkOZW7MT6CvYiOSHfKIrz4Wc2mWoYjRAtun+v+gAmdm5N7va+/3nSY/GU3oPU2
-	 8yjtWY4f8JsfA==
-From: Chao Yu <chao@kernel.org>
-To: jaegeuk@kernel.org
-Cc: linux-f2fs-devel@lists.sourceforge.net,
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DD25606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=TqYcDA2c
+Received: from francesco-nb.. (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
+	by mail11.truemail.it (Postfix) with ESMTPA id 18AD220980;
+	Wed, 23 Dec 2026 11:41:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1798022509;
+	bh=zKKe9kfqycUr8GJPgBbCsTjhhTe+UOuCbTr0dcf87gs=; h=From:To:Subject;
+	b=TqYcDA2cjmjkuyiVT1r6qEfG/focyf+ooZop6Vc7GTqasfHTYKkuK71kqFuJ7SZUM
+	 2ctWEOvqtWVc7SQt7NSlvtd960/w8atbC2lbR8Iikc/P3WKY5iOs5cm+Ll6tfk7d57
+	 7WO0CQ1ze/uTsZb/hTk8sSOFsVcA4YRE+R+abgWo5WMKsVw336YRfocRWdAkmppkWC
+	 WJXmZ3iVM4W9FuEiSqTOxvtWr0SYnuFcXQub6YuJNRZqOopoH00C4WD4+ZTrkkzGVA
+	 zWHhhoQ6YY7sZQuQIN6yLKCP6yl7eoYV6T9YR523GhH+9iTZhKEQdxXvZCprV1PJ+a
+	 Tq2gEYXaIyHWQ==
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Linus Walleij <linusw@kernel.org>
+Cc: linux-bsp@toradex.com,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Chao Yu <chao@kernel.org>,
-	syzbot+8b85865808c8908a0d8c@syzkaller.appspotmail.com,
-	syzbot+942fb6ce3ac2843a1420@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH 1/6] f2fs: fix to do sanity check on block_count in sanity_check_raw_super()
-Date: Wed, 23 Dec 2026 18:41:36 +0800
-Message-ID: <20261223104141.1472321-1-chao@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+	linux-gpio@vger.kernel.org
+Subject: [PATCH v1 0/3] arm64: dts: imx8x-colibri: configure pad compensation
+Date: Wed, 23 Dec 2026 11:41:36 +0100
+Message-ID: <20261223104142.130916-1-francesco@dolcini.it>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,148 +75,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Chao Yu <chao@kernel.org>
+From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-syzbot reported hung tasks in f2fs_balance_fs() and f2fs_llseek() on
-crafted images whose superblock declares a block_count (e.g. 16384
-blocks) larger than the backing device (5053 blocks / 40427 sectors):
+On Colibri iMX8X the ENET0 and the ESAI0/SPDIF0 pads are tri-voltage
+I/O supplied with 3.3V. Their compensation control registers (ENETB0,
+ENETB1, GPIORHB) reset to 0x14b0, with PSW_OVR = 1 selecting 2.5V
+operation, while for 3.3V the i.MX 8QuadXPlus datasheet requires
+PSW_OVR = 0 and COMP = 0b000. Linux relies on U-Boot to set them.
 
-  attempt to access beyond end of device
-  loop0: rw=0, sector=88936, nr_sectors = 8 limit=40427
+Add the missing _PAD macros to the binding header and configure the
+registers in the Colibri iMX8X devicetree.
 
-  INFO: task kworker/u8:12:3318 blocked for more than 143 seconds.
-        Not tainted syzkaller #0
-  Workqueue: writeback wb_workfn (flush-7:0)
-  Call Trace:
-   <TASK>
-   __schedule+0x1760/0x5ba0
-   rt_mutex_schedule+0x76/0xf0
-   __rt_mutex_slowlock_locked+0x1f86/0x25f0
-   rwbase_write_lock+0x14c/0x780
-   f2fs_down_write_trace+0x34/0x1f0
-   f2fs_balance_fs+0x5d1/0x810
-   f2fs_write_inode+0x369/0x510
-   __writeback_single_inode+0x6a0/0x1230
-   writeback_sb_inodes+0x9db/0x1aa0
-   __writeback_inodes_wb+0x114/0x250
-   wb_writeback+0x42f/0xad0
-   wb_workfn+0xc98/0x10f0
-   </TASK>
+Tested on a Colibri iMX8QXP on Iris carrier board:
+- the three registers read 0x14b0 after power-on reset, before U-Boot
+  touches any pad;
+- with ENETB0/ENETB1 forced back to 0x14b0 from U-Boot, Ethernet links
+  up but passes no traffic with the current devicetree, and works
+  with this series applied.
 
-  INFO: task syz.1.23:6086 blocked for more than 143 seconds.
-        Tainted: G        W           syzkaller #0
-  Call Trace:
-   <TASK>
-   __schedule+0x16f3/0x4c20
-   rt_mutex_schedule+0x77/0xf0
-   __rt_mutex_slowlock_locked+0x1e04/0x25e0
-   __rwbase_read_lock+0xbc/0x180
-   down_read+0x127/0x1f0
-   f2fs_llseek+0x1e5/0x1840
-   __x64_sys_lseek+0x155/0x1f0
-   </TASK>
+Francesco Dolcini (3):
+  dt-bindings: pinctrl: imx8qxp: add ENET and GPIORHB COMP_CTL pad
+    macros
+  arm64: dts: imx8x-colibri: configure ENET0 pad compensation
+  arm64: dts: imx8x-colibri: configure LCDIF pad compensation
 
-In sanity_check_raw_super(), raw_super->block_count is validated only
-against segment_count and never against the backing block device size.
-On an oversized image, mount succeeds and the main area extends past
-the end of the device. When foreground GC (f2fs_balance_fs() ->
-f2fs_gc()) selects a victim segment beyond the device end, every read
-fails in bio_check_eod(). Because no blocks can be migrated
-(seg_freed == 0) and no write error triggers stop_checkpoint, f2fs_gc()
-loops indefinitely while holding gc_lock (and callers such as
-f2fs_fallocate() hold i_rwsem), hanging writeback, checkpoint, and
-concurrent lseek() threads.
+ arch/arm64/boot/dts/freescale/imx8x-colibri.dtsi | 11 ++++++++---
+ include/dt-bindings/pinctrl/pads-imx8qxp.h       |  3 +++
+ 2 files changed, 11 insertions(+), 3 deletions(-)
 
-Validate raw_super->block_count against the backing device capacity
-during mount:
-- For single-device mounts, check in sanity_check_raw_super() using
-  bdev_nr_bytes(sb->s_bdev) >> le32_to_cpu(raw_super->log_blocksize)
-  (since sb->s_blocksize_bits is not yet updated at that point).
-- For multi-device mounts, check each device's expected block count
-  against its bdev size and verify raw_super->block_count against the
-  sum of all device capacities in f2fs_scan_devices().
-
-Reported-by: syzbot+8b85865808c8908a0d8c@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=8b85865808c8908a0d8c
-Reported-by: syzbot+942fb6ce3ac2843a1420@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=942fb6ce3ac2843a1420
-Fixes: aff063e266cb ("f2fs: add super block operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chao Yu <chao@kernel.org>
----
- fs/f2fs/super.c | 38 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
-
-diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
-index d72369f45e61..c50ad1c7a777 100644
---- a/fs/f2fs/super.c
-+++ b/fs/f2fs/super.c
-@@ -4255,6 +4255,18 @@ static int sanity_check_raw_super(struct f2fs_sb_info *sbi,
- 		return -EFSCORRUPTED;
- 	}
- 
-+	if (!RDEV(0).path[0]) {
-+		u64 dev_blocks = bdev_nr_bytes(sbi->sb->s_bdev) >>
-+				le32_to_cpu(raw_super->log_blocksize);
-+
-+		if (le64_to_cpu(raw_super->block_count) > dev_blocks) {
-+			f2fs_info(sbi, "block_count (%llu) exceeds device size (%llu blocks)",
-+				  le64_to_cpu(raw_super->block_count),
-+				  dev_blocks);
-+			return -EFSCORRUPTED;
-+		}
-+	}
-+
- 	if (__F2FS_HAS_FEATURE(raw_super, F2FS_FEATURE_DEVICE_ALIAS) &&
- 	    (!RDEV(0).path[0] || !RDEV(1).path[0])) {
- 		f2fs_info(sbi, "Device aliasing requires a multi-device configuration");
-@@ -5102,6 +5114,7 @@ static int f2fs_scan_devices(struct f2fs_sb_info *sbi)
- 	unsigned int max_devices = MAX_DEVICES;
- 	unsigned int logical_blksize;
- 	blk_mode_t mode = sb_open_mode(sbi->sb->s_flags);
-+	u64 total_dev_blocks = 0;
- 	int i;
- 
- 	/* Initialize single device information */
-@@ -5174,6 +5187,24 @@ static int f2fs_scan_devices(struct f2fs_sb_info *sbi)
- 		/* to release errored devices */
- 		sbi->s_ndevs = i + 1;
- 
-+		if (max_devices > 1) {
-+			u64 bdev_blocks = bdev_nr_bytes(FDEV(i).bdev) >>
-+					sbi->log_blocksize;
-+			u64 expected_blocks =
-+				((u64)FDEV(i).total_segments <<
-+					sbi->log_blocks_per_seg) +
-+				(i == 0 ?
-+				 le32_to_cpu(raw_super->segment0_blkaddr) : 0);
-+
-+			if (expected_blocks > bdev_blocks) {
-+				f2fs_info(sbi, "Device [%2d] (%s) expected blocks (%llu) exceeds device size (%llu blocks)",
-+					  i, FDEV(i).path, expected_blocks,
-+					  bdev_blocks);
-+				return -EFSCORRUPTED;
-+			}
-+			total_dev_blocks += bdev_blocks;
-+		}
-+
- 		if (logical_blksize != bdev_logical_block_size(FDEV(i).bdev))
- 			sbi->aligned_blksize = false;
- 
-@@ -5201,6 +5232,13 @@ static int f2fs_scan_devices(struct f2fs_sb_info *sbi)
- 			  FDEV(i).total_segments,
- 			  FDEV(i).start_blk, FDEV(i).end_blk);
- 	}
-+	if (max_devices > 1 &&
-+	    le64_to_cpu(raw_super->block_count) > total_dev_blocks) {
-+		f2fs_info(sbi, "block_count (%llu) exceeds total device size (%llu blocks)",
-+			  le64_to_cpu(raw_super->block_count),
-+			  total_dev_blocks);
-+		return -EFSCORRUPTED;
-+	}
- 	return 0;
- }
- 
 -- 
-2.49.0
+2.47.3
 
