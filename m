@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029530;
-	b=RUr+oRYdmcBzRXjWKNwrhF403D+uwgO1Uc4b92O0wI2jua4CJim3SXkFKjLi38f7vH6K
-	 rKqJ1fIyfQ/IF962ZoZTbfrZ4FgmUWITMMXhiHfb1H+zhHjX6/c468Mg+7wuTngsb8pYg
-	 OPBjgDRl/epLGGadSIn7sf6OyypRDsleClqQttZhe3JyrTOTMftqMsH13KQvuZt2xgpW+
-	 +luVJTr13AsOnK4/a0XxhsOAQcjVA2Yasn1QzGXBVQEmIe7AjqYOtfCB8AWE3QLine/JG
-	 KTPTFiPHUGjbgkt/DIQ1jgAP9IC1Q8O8sriR1FmEnDAORW7fT/JW4t3AUzE2hg4UO/Q==
+	t=1798029526;
+	b=SciFP9laWEW+8PRyvrq/ad0oROZd6NuB6MkSWpxjgn/KZ+K6fOy2xcdx/ptIqCYTopLz
+	 Q/i9ECpUcdt3bNqwpWRynAjSEmsUxiYsuGsZ4nShUW2ycDL1CRFHvZL+ufxpDgdHmJsUZ
+	 TJNdbcuufjVZLJ81S4n0jDihmml8rEgcNRxzIlVZ5/t5Jmn4/0EYqpkD24PkrveaUiNte
+	 b3PUlE80Bn9kfkaYgQ0IuLOvLoQZrLFEaEmeoy8Um9Ym99TC9MspIc3O9jNWGlIs+4IbI
+	 QFi5/X4DslFVWPlOEM5wdvwUYG6yfsWca0V7iQI+63hQKAG4R1VWFiBqptf7rWqp/SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029526;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=tK7Pbjtev4D+J9usipvsa3nf1ANTrHZByymiNyGoDVM=;
-	b=Vinpvh0EbaiIrCKdB7JeimHH8+s32oucwZwZEdnMOJVv/K0nS0aRixDaeyjbGvzHqvsE
-	 sSbg5Tz3Q5FWREiv8gbYZX/ccwpGr2T7S33q4IiT+Y4l/PqqT9aBy3RHJbB/h/nZtORSn
-	 H9J8vzrwM6Q0g9Nhx3KVZmUZcvDjLdBhFJooAxHN7OxJgyODHjl1aYtVLFlrsDMT9Zbvl
-	 NhhR6A8OCWLKJ5J4hK04yqMuwkRgWgJlb4H0oNgAO61Sf4362upL6jrpGq8hvfywS62uU
-	 apqbBaUhxCnF0EK6RAYLbwtdfy1XqLVFfmEzyxacoVbsRyluufa4LWHDHHnYqyyLaPg==
+	bh=P7RdVm31oOxLZGKlMhhI0uMt+MOxa9DuETFIO4ZNHaY=;
+	b=U3vE7oYqaCK7z668oFlbaChqRSEVz13vY/7AcirPZyDd7mydS0BLu3WKIRea+zJaXmpT
+	 WP6s56f1vV6m6iaP6bBn9xr/rR67SGYBfbkhjutG6wgMj+yoPdMHr5yjGC++fBNcPgNM8
+	 sKU1cl1BdaumHAuffh9tKAnOFcARN1wc80oBtkEZ87J27TUVVs/LjMPmjHXDMZ7Ly8cF0
+	 skhKgL44cE9YAd91BzA4S8/b7yKta23LvvB9OSkD5/gelVfxT9QzuuRNyHCqOvfKBKuum
+	 VeH2QjRURe7tvZqv6CQnfJl4d7ZKlC56ZkKnmMxi8GZHXo3o+Gw58nyAHSRgTfhLOCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=KiPyShxf;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=FSgzBrk2;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED2F60A2607;
-	Wed, 23 Dec 2026 12:38:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BED2F60A2607
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45FB2606A33B;
+	Wed, 23 Dec 2026 12:38:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45FB2606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=KiPyShxf
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=FSgzBrk2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798029528;
-	bh=phLnh0qv6mC1BiDGlwsN4IgozXwWO9dSGR5rzPA5Cpo=;
+	s=mail; t=1798029523;
+	bh=XC3YZfIs8TQkKMjH2LgcZTYlbuJ7Vc4kzIL5Ia46AXg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=KiPyShxfXsqz+2S7UXCyQ3+4ZWuRd8fkZINamZ9K9KFIdqlMaUdT/oQzlZZ0kXg8e
-	 pmasXTipvIBrr/mlyjzWvSYJ1qKVFU6L3WHvkr/YLBh3ECgkAH4DV3WXQWX3t6Z8u7
-	 pjwlej19dFTfw88XnD3gJzqCn6J0xhcZJBQrfw3cviwNZDbi4Qs8fjj2f0+KZMGWwE
-	 6mUhbz3FSF+40wDPcZJfJ7PnHkhL0yKzghNnuq0kon28I0j8naQv/my+IIxQywgOsy
-	 seh4Fvav5bstTTo6o8pMZ5E1TL84goZcthXuymFdU1Cl+cvHDyB9E9SQuqrVdm6+Bh
-	 lzHBqdTCQyHWg==
+	b=FSgzBrk2yIpQgzu03kpJuwok4kPFYQP8E9gGBL5/NGhUauMquNabIQN4NTA19XjK3
+	 78IoHHEPjtyBQoKM/ANH3CaktNX9s8aukw7bBe5LG6bunXJhwxKRi8ypC9Cecf9dJj
+	 +dUD6dpRgVqb0KcIMdz7GKdvulH29fAUyHim+mPOi6vTYsahtdfpdwkqxamAsVmi+P
+	 SMHvzdWn/0e+o6hUUy3ApSIbo04YRtqb+M68bk12224NkLFHGpHWsf0XsmVB4QmLox
+	 wfLverBvaBq5Mo5c2TCKQj9N5N81TziinSX+AA3KeCNAXKhjEpoCRwSCwQCVFrB5qn
+	 qjsW1ZReV6ZlA==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 010D217E3BF2;
-	Wed, 23 Dec 2026 13:38:48 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9114117E0D79;
+	Wed, 23 Dec 2026 13:38:43 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:36 +0200
-Subject: [PATCH 08/27] drm/display: hdmi: Add FRL link training helpers
+Date: Wed, 23 Dec 2026 14:38:30 +0200
+Subject: [PATCH 02/27] drm/connector: Add HDMI 2.1 FRL infrastructure
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,7 +64,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-hdmi21-frl-v1-8-ec4c74878c2e@collabora.com>
+Message-Id: <20261223-hdmi21-frl-v1-2-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -83,870 +83,460 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
  linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.15.2
 
-Provide a generic implementation of the HDMI 2.1 FRL link training (FLT)
-state machine, driving the SCDC handshake with the sink across all the
-training states (LTS:1 to LTS:L), including sink requested rate
-fallback, test mode (FLT_no_timeout) handling and timeout recovery.
+Extend the HDMI connector framework with the bits required to support
+HDMI 2.1 FRL:
 
-The source specific operations are delegated to the driver through the
-drm_connector_hdmi_funcs.frl_*() callbacks, while the training is
-controlled via the new drm_connector_hdmi_{enable,disable}_frl()
-helpers, to be called from the driver's atomic enable and disable paths.
+- .frl_{configure,set_ltp,tx_start,tx_stop,fallback_tmds}() callbacks in
+  drm_connector_hdmi_funcs, mandatory for HDMI 2.1+ controllers
+- supported_frl_{rate_per_lane,lanes} in drm_connector_hdmi_funcs to let
+  controllers lower the FRL limits implied by the HDMI version, with the
+  resulting limits stored in drm_connector_hdmi
+- frl_{rate_per_lane,lanes} in drm_connector_hdmi_state holding the FRL
+  configuration required by the mode, if any
+- a frl_enabled flag tracking whether FRL is currently active
+- a scdc_work_data struct holding a snapshot of the FRL configuration
+  taken at enable time, as scdc_work cannot safely access the connector
+  state
+- a drm_connector_hdmi_frl_supported() helper
 
-The state machine runs from the existing SCDC work item, which now
-dispatches to either FRL training or scrambling monitoring, depending on
-the active link mode.  After the link is up, the work item re-arms
-itself to poll for sink re-training requests, as required by the HDMI
-2.1 specification.
-
-Make the scrambling and FRL enable paths mutually exclusive, and extend
-drm_connector_hdmi_sync_scdc() to restore the FRL link when the sink
-resets it on reconnect.
+Make drmm_connector_hdmi_init() validate the FRL callbacks and limits,
+the latter being only allowed for HDMI 2.1+ controllers.  Since the HDMI
+2.1 and 2.2 cases of the max TMDS rate inference test would now fail to
+initialize, add a dummy_hdmi_funcs_frl instance providing the required
+callbacks.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/display/drm_hdmi_helper.c | 701 +++++++++++++++++++++++++++++-
- include/drm/display/drm_hdmi_helper.h     |   3 +
- include/drm/drm_connector.h               |  17 +
- 3 files changed, 707 insertions(+), 14 deletions(-)
+ drivers/gpu/drm/drm_connector.c            |  63 ++++++++-
+ drivers/gpu/drm/tests/drm_connector_test.c |  59 ++++++++-
+ include/drm/drm_connector.h                | 198 ++++++++++++++++++++++++++++-
+ 3 files changed, 309 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/gpu/drm/display/drm_hdmi_helper.c b/drivers/gpu/drm/display/drm_hdmi_helper.c
-index 278cfda38e18..44f7cf542cbc 100644
---- a/drivers/gpu/drm/display/drm_hdmi_helper.c
-+++ b/drivers/gpu/drm/display/drm_hdmi_helper.c
-@@ -1,6 +1,8 @@
- // SPDX-License-Identifier: MIT
- 
-+#include <linux/delay.h>
- #include <linux/export.h>
-+#include <linux/jiffies.h>
- #include <linux/module.h>
- 
- #include <drm/display/drm_hdmi_helper.h>
-@@ -18,6 +20,10 @@
- 
- #define DRM_HDMI_SCDC_SOURCE_VERSION	1
- #define DRM_HDMI_SCDC_POLL_DELAY_MS	1000
-+/* HDMI 2.1 requires polling FLT_update at least once per 250 ms */
-+#define DRM_HDMI_FRL_POLL_DELAY_MS	100
-+/* Timeout for each FLT polling stage, i.e. LTS:2, LTS:3 and LTS:P */
-+#define DRM_HDMI_FRL_TIMEOUT_MS		500
- 
- static inline bool is_eotf_supported(u8 output_eotf, u8 sink_eotf)
- {
-@@ -470,6 +476,15 @@ static bool drm_scdc_sink_supports_scrambling(struct drm_connector *connector)
- 	       info->hdmi.scdc.scrambling.supported;
- }
- 
-+static bool drm_scdc_sink_supports_frl(struct drm_connector *connector)
-+{
-+	const struct drm_display_info *info = &connector->display_info;
-+
-+	return info->is_hdmi &&
-+	       info->hdmi.max_frl_rate_per_lane &&
-+	       info->hdmi.max_lanes;
-+}
-+
- static void drm_connector_hdmi_reset_sink_scrambling(struct drm_connector *connector)
- {
- 	struct drm_device *dev = connector->dev;
-@@ -511,6 +526,13 @@ static int drm_connector_hdmi_try_scrambling_setup(struct drm_connector *connect
- 	return 0;
- }
- 
-+static bool drm_connector_hdmi_frl_active(struct drm_connector *connector)
-+{
-+	return READ_ONCE(connector->hdmi.frl_enabled);
-+}
-+
-+static void drm_connector_hdmi_frl_flt_work(struct drm_connector *connector);
-+
- static void drm_connector_hdmi_scdc_work(struct work_struct *work)
- {
- 	struct drm_connector *connector;
-@@ -529,6 +551,11 @@ static void drm_connector_hdmi_scdc_work(struct work_struct *work)
- 	if (drm_connector_is_unregistered(connector))
- 		return;
- 
-+	if (drm_connector_hdmi_frl_active(connector)) {
-+		drm_connector_hdmi_frl_flt_work(connector);
-+		return;
-+	}
-+
- 	if (READ_ONCE(connector->hdmi.scrambler_enabled) &&
- 	    !drm_scdc_get_scrambling_status(connector))
- 		drm_connector_hdmi_try_scrambling_setup(connector);
-@@ -590,6 +617,8 @@ int drm_connector_hdmi_enable_scrambling(struct drm_connector *connector,
- 	if (!connector->ddc)
+diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
+index 1af1fbb816b3..a853cbeeb015 100644
+--- a/drivers/gpu/drm/drm_connector.c
++++ b/drivers/gpu/drm/drm_connector.c
+@@ -609,6 +609,23 @@ int drmm_connector_hdmi_init(struct drm_device *dev,
  		return -EINVAL;
+ 	}
  
-+	drm_connector_hdmi_disable_frl(connector);
-+
- 	/*
- 	 * Advertise our SCDC source version. This is purely informational and
- 	 * does not gate scrambling, so failures are non-fatal.
-@@ -700,21 +729,21 @@ int drm_connector_hdmi_sync_scdc(struct drm_connector *connector, bool plugged,
- 	if (ret)
- 		return ret;
- 
--	/* TODO: Also handle HDMI 2.1 FRL link training */
--
- 	conn_state = connector->state;
- 	if (!conn_state)
- 		return 0;
- 
- 	/*
- 	 * Rely on the committed connector state rather than on the current
--	 * scrambler status: a source driver may force scrambler_enabled at
--	 * init to get a disable at boot (e.g. vc4), and that value would
-+	 * scrambler or FRL status: a source driver may force scrambler_enabled
-+	 * at init to get a disable at boot (e.g. vc4), and that value would
- 	 * remain stale until the first disable actually happens, leading to
- 	 * a spurious CRTC reset whenever the active mode needs no scrambling.
-+	 * Similarly, frl_enabled remains set after a link training failure.
- 	 */
- 	if (!drm_connector_hdmi_scrambler_supported(connector) ||
--	    !conn_state->hdmi.scrambler_needed)
-+	    (!conn_state->hdmi.scrambler_needed &&
-+	     !conn_state->hdmi.frl_rate_per_lane))
- 		return 0;
- 
- 	crtc = conn_state->crtc;
-@@ -735,14 +764,29 @@ int drm_connector_hdmi_sync_scdc(struct drm_connector *connector, bool plugged,
- 	    !try_wait_for_completion(&conn_state->commit->hw_done))
- 		return 0;
- 
--	ret = drm_scdc_readb(connector->ddc, SCDC_TMDS_CONFIG, &config);
--	if (ret) {
--		drm_dbg_kms(dev, "Failed to read TMDS config: %d\n", ret);
--		return ret;
--	}
-+	if (conn_state->hdmi.frl_rate_per_lane) {
-+		/*
-+		 * Scrambling is not controlled via SCDC in FRL mode, hence
-+		 * check the FRL rate, which is cleared by the sink on reset.
-+		 */
-+		ret = drm_scdc_readb(connector->ddc, SCDC_CONFIG_1, &config);
-+		if (ret) {
-+			drm_dbg_kms(dev, "Failed to read FRL config: %d\n", ret);
-+			return ret;
-+		}
- 
--	if (config & SCDC_SCRAMBLING_ENABLE)
--		return 0;
-+		if (config & SCDC_FRL_RATE)
-+			return 0;
-+	} else {
-+		ret = drm_scdc_readb(connector->ddc, SCDC_TMDS_CONFIG, &config);
-+		if (ret) {
-+			drm_dbg_kms(dev, "Failed to read TMDS config: %d\n", ret);
-+			return ret;
-+		}
-+
-+		if (config & SCDC_SCRAMBLING_ENABLE)
-+			return 0;
++	if (hdmi_funcs->supported_hdmi_ver >= HDMI_VERSION_2_1 &&
++	    (!hdmi_funcs->frl_configure ||
++	     !hdmi_funcs->frl_set_ltp ||
++	     !hdmi_funcs->frl_tx_start ||
++	     !hdmi_funcs->frl_tx_stop ||
++	     !hdmi_funcs->frl_fallback_tmds)) {
++		drm_err(dev, "FRL callbacks missing for HDMI 2.1+\n");
++		return -EINVAL;
 +	}
++
++	if (hdmi_funcs->supported_hdmi_ver < HDMI_VERSION_2_1 &&
++	    (hdmi_funcs->supported_frl_rate_per_lane ||
++	     hdmi_funcs->supported_frl_lanes)) {
++		drm_err(dev, "FRL limits not allowed for HDMI < 2.1\n");
++		return -EINVAL;
++	}
++
+ 	if (!(connector_type == DRM_MODE_CONNECTOR_HDMIA ||
+ 	      connector_type == DRM_MODE_CONNECTOR_HDMIB))
+ 		return -EINVAL;
+@@ -619,12 +636,13 @@ int drmm_connector_hdmi_init(struct drm_device *dev,
  
  	/*
- 	 * HDMI 2.0 requires that one should not send scrambled data prior
-@@ -753,8 +797,9 @@ int drm_connector_hdmi_sync_scdc(struct drm_connector *connector, bool plugged,
- 	 * settings on the fly.
+ 	 * The supported HDMI version can be used to determine the maximum
+-	 * TMDS character rate allowed by the specification. Some controllers,
+-	 * however, may support a lower rate than that version would imply.
++	 * TMDS and FRL rates allowed by the specification. Some controllers,
++	 * however, may support lower limits than that version would imply.
  	 *
- 	 * The disable/re-enable cycle triggered by the reset should call
--	 * drm_connector_hdmi_enable_scrambling() during re-enable, thus
--	 * properly configuring the sink before data transmission resumes.
-+	 * drm_connector_hdmi_enable_scrambling() or
-+	 * drm_connector_hdmi_enable_frl(), as applicable, during re-enable,
-+	 * thus properly configuring the sink before data transmission resumes.
+-	 * A non-zero hdmi_funcs->supported_tmds_char_rate lets drivers override
+-	 * this default with the actual controller capability. A value of zero
+-	 * keeps the limit inferred from supported_hdmi_ver.
++	 * A non-zero hdmi_funcs->supported_{tmds_char_rate,frl_rate_per_lane,
++	 * frl_lanes} lets drivers override the defaults with the actual
++	 * controller capability. A value of zero keeps the limits inferred
++	 * from supported_hdmi_ver.
  	 */
- 	drm_dbg_kms(dev, "Resetting CRTC to restore SCDC status\n");
+ 	if (hdmi_funcs->supported_hdmi_ver >= HDMI_VERSION_2_0)
+ 		connector->hdmi.max_tmds_char_rate = HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ;
+@@ -633,6 +651,13 @@ int drmm_connector_hdmi_init(struct drm_device *dev,
+ 	else if (hdmi_funcs->supported_hdmi_ver >= HDMI_VERSION_1_0)
+ 		connector->hdmi.max_tmds_char_rate = HDMI_1_0_TMDS_CHAR_RATE_MAX_HZ;
  
-@@ -765,3 +810,631 @@ int drm_connector_hdmi_sync_scdc(struct drm_connector *connector, bool plugged,
- 	return ret;
- }
- EXPORT_SYMBOL(drm_connector_hdmi_sync_scdc);
++	if (hdmi_funcs->supported_hdmi_ver >= HDMI_VERSION_2_1) {
++		connector->hdmi.max_frl_rate_per_lane =
++			hdmi_frl_get_max_lane_rate_gbps(hdmi_funcs->supported_hdmi_ver);
++		connector->hdmi.max_frl_lanes =
++			hdmi_frl_get_max_lane_count(hdmi_funcs->supported_hdmi_ver);
++	}
 +
-+enum drm_hdmi_frl_lts {
-+	DRM_HDMI_FRL_LTS1,	/* Read sink version & FLT capabilities */
-+	DRM_HDMI_FRL_LTS2,	/* Configure PHY for target FRL operating point */
-+	DRM_HDMI_FRL_LTS3,	/* Apply per-lane LTP requested by sink */
-+	DRM_HDMI_FRL_LTS4,	/* Fall back to a lower FRL operating point */
-+	DRM_HDMI_FRL_LTSP,	/* Training passed, wait for FRL_START */
-+	DRM_HDMI_FRL_LTSL,	/* Training failed, drop to TMDS (legacy) */
-+	DRM_HDMI_FRL_MON,	/* Link up, poll for re-train request */
-+	DRM_HDMI_FRL_WAIT,	/* Link up, exit until next poll */
-+	DRM_HDMI_FRL_STOP,	/* Link disabled, exit */
+ 	if (hdmi_funcs->supported_tmds_char_rate) {
+ 		if (hdmi_funcs->supported_tmds_char_rate > connector->hdmi.max_tmds_char_rate) {
+ 			drm_err(dev, "Enforced max_tmds_char_rate exceeds %llu spec limit\n",
+@@ -643,6 +668,34 @@ int drmm_connector_hdmi_init(struct drm_device *dev,
+ 		connector->hdmi.max_tmds_char_rate = hdmi_funcs->supported_tmds_char_rate;
+ 	}
+ 
++	if (hdmi_funcs->supported_frl_rate_per_lane) {
++		if (hdmi_funcs->supported_frl_rate_per_lane >
++				connector->hdmi.max_frl_rate_per_lane) {
++			drm_err(dev, "Enforced max_frl_rate_per_lane exceeds %u spec limit\n",
++				connector->hdmi.max_frl_rate_per_lane);
++			return -EINVAL;
++		}
++
++		connector->hdmi.max_frl_rate_per_lane = hdmi_funcs->supported_frl_rate_per_lane;
++	}
++
++	if (hdmi_funcs->supported_frl_lanes) {
++		if (hdmi_funcs->supported_frl_lanes > connector->hdmi.max_frl_lanes) {
++			drm_err(dev, "Enforced max_frl_lanes exceeds %u spec limit\n",
++				connector->hdmi.max_frl_lanes);
++			return -EINVAL;
++		}
++
++		connector->hdmi.max_frl_lanes = hdmi_funcs->supported_frl_lanes;
++	}
++
++	if (connector->hdmi.max_frl_lanes &&
++	    !hdmi_is_valid_frl_config(connector->hdmi.max_frl_rate_per_lane,
++				      connector->hdmi.max_frl_lanes)) {
++		drm_err(dev, "Invalid FRL rate/lanes configuration\n");
++		return -EINVAL;
++	}
++
+ 	/*
+ 	 * drm_connector_attach_max_bpc_property() requires the
+ 	 * connector to have a state.
+diff --git a/drivers/gpu/drm/tests/drm_connector_test.c b/drivers/gpu/drm/tests/drm_connector_test.c
+index 1520e4f8a9ab..c4f18b7aa5e3 100644
+--- a/drivers/gpu/drm/tests/drm_connector_test.c
++++ b/drivers/gpu/drm/tests/drm_connector_test.c
+@@ -82,6 +82,56 @@ static const struct drm_connector_hdmi_funcs dummy_hdmi_funcs_scrambler = {
+ 	},
+ };
+ 
++static int accept_frl_configure(struct drm_connector *connector,
++				u8 rate_per_lane, u8 lanes)
++{
++	return 0;
++}
++
++static int accept_frl_set_ltp(struct drm_connector *connector,
++			      u8 ln0, u8 ln1, u8 ln2, u8 ln3)
++{
++	return 0;
++}
++
++static int accept_frl_tx_start(struct drm_connector *connector)
++{
++	return 0;
++}
++
++static int accept_frl_tx_stop(struct drm_connector *connector)
++{
++	return 0;
++}
++
++static int accept_frl_fallback_tmds(struct drm_connector *connector)
++{
++	return 0;
++}
++
++static const struct drm_connector_hdmi_funcs dummy_hdmi_funcs_frl = {
++	.vendor = "Vendor",
++	.product = "Product",
++	.supported_hdmi_ver = HDMI_VERSION_2_1,
++	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
++	.max_bpc = 8,
++	.scrambler_enable = accept_scrambler_enable,
++	.scrambler_disable = accept_scrambler_disable,
++	.frl_configure = accept_frl_configure,
++	.frl_set_ltp = accept_frl_set_ltp,
++	.frl_tx_start = accept_frl_tx_start,
++	.frl_tx_stop = accept_frl_tx_stop,
++	.frl_fallback_tmds = accept_frl_fallback_tmds,
++	.avi = {
++		.clear_infoframe = accept_infoframe_clear_infoframe,
++		.write_infoframe = accept_infoframe_write_infoframe,
++	},
++	.hdmi = {
++		.clear_infoframe = accept_infoframe_clear_infoframe,
++		.write_infoframe = accept_infoframe_write_infoframe,
++	},
 +};
 +
-+/*
-+ * Check sink version and FLT no-timeout mode.
-+ */
-+static enum drm_hdmi_frl_lts
-+drm_connector_hdmi_frl_lts1(struct drm_connector *connector)
-+{
-+	int ret;
-+	u8 val;
-+
-+	ret = drm_scdc_readb(connector->ddc, SCDC_SINK_VERSION, &val);
-+	if (ret) {
-+		drm_dbg_kms(connector->dev, "FRL LTS:1 SCDC read failed: %d\n", ret);
-+		return DRM_HDMI_FRL_LTSL;
-+	}
-+
-+	if (!val) {
-+		drm_dbg_kms(connector->dev, "FRL LTS:1 unsupported sink version\n");
-+		return DRM_HDMI_FRL_LTSL;
-+	}
-+
-+	/*
-+	 * Advertise our SCDC source version. This is purely informational and
-+	 * does not gate FRL, so failures are non-fatal.
-+	 */
-+	drm_scdc_set_source_version(connector, DRM_HDMI_SCDC_SOURCE_VERSION);
-+
-+	ret = drm_scdc_readb(connector->ddc, SCDC_SOURCE_TEST_CONFIG, &val);
-+	if (ret) {
-+		drm_dbg_kms(connector->dev, "FRL LTS:1 SCDC read failed: %d\n", ret);
-+		return DRM_HDMI_FRL_LTSL;
-+	}
-+
-+	connector->hdmi.scdc_work_data.flt_no_timeout = !!(val & SCDC_FLT_NO_TIMEOUT);
-+
-+	drm_dbg_kms(connector->dev, "FRL LTS:1 flt_no_timeout=%d\n",
-+		    connector->hdmi.scdc_work_data.flt_no_timeout);
-+
-+	return DRM_HDMI_FRL_LTS2;
-+}
-+
-+/*
-+ * Check if sink is ready to training. Set FRL rate.
-+ */
-+static enum drm_hdmi_frl_lts
-+drm_connector_hdmi_frl_lts2(struct drm_connector *connector)
-+{
-+	unsigned long timeout;
-+	int ret;
-+	u8 val;
-+
-+	ret = connector->hdmi.funcs->frl_tx_stop(connector);
-+	if (ret) {
-+		drm_err(connector->dev, "FRL LTS:2 tx_stop failed: %d\n", ret);
-+		return DRM_HDMI_FRL_LTSL;
-+	}
-+
-+	timeout = jiffies + msecs_to_jiffies(DRM_HDMI_FRL_TIMEOUT_MS);
-+
-+	while (true) {
-+		if (!drm_connector_hdmi_frl_active(connector)) {
-+			drm_dbg_kms(connector->dev, "FRL LTS:2 link disabled\n");
-+			return DRM_HDMI_FRL_STOP;
-+		}
-+
-+		ret = drm_scdc_readb(connector->ddc, SCDC_STATUS_FLAGS_0, &val);
-+		if (ret) {
-+			drm_dbg_kms(connector->dev, "FRL LTS:2 SCDC read failed: %d\n", ret);
-+			return DRM_HDMI_FRL_LTSL;
-+		}
-+
-+		if (val & SCDC_FLT_READY) {
-+			u8 rate_per_lane = connector->hdmi.scdc_work_data.frl_rate_per_lane;
-+			u8 lanes = connector->hdmi.scdc_work_data.frl_lanes;
-+
-+			ret = connector->hdmi.funcs->frl_configure(connector,
-+								   rate_per_lane, lanes);
-+			if (ret) {
-+				drm_err(connector->dev,
-+					"FRL LTS:2 configure failed: %d\n", ret);
-+				return DRM_HDMI_FRL_LTSL;
-+			}
-+
-+			drm_dbg_kms(connector->dev, "FRL LTS:2 set rate=%ux%u\n",
-+				    rate_per_lane, lanes);
-+
-+			/*
-+			 * Disable Read Requests and allow the sink to request
-+			 * re-training.
-+			 */
-+			if (drm_scdc_set_frl(connector, rate_per_lane, lanes, 0))
-+				ret = drm_scdc_writeb(connector->ddc, SCDC_CONFIG_0, 0);
-+			else
-+				ret = -EIO;
-+
-+			if (ret) {
-+				drm_dbg_kms(connector->dev,
-+					    "FRL LTS:2 SCDC write failed: %d\n", ret);
-+				return DRM_HDMI_FRL_LTSL;
-+			}
-+
-+			return DRM_HDMI_FRL_LTS3;
-+		}
-+
-+		if (time_after(jiffies, timeout))
-+			break;
-+
-+		msleep(20);
-+	}
-+
-+	drm_dbg_kms(connector->dev, "FRL LTS:2 sink FLT not ready\n");
-+
-+	return DRM_HDMI_FRL_LTSL;
-+}
-+
-+/*
-+ * Check the per-lane LTP requests against @pattern, taking only the active
-+ * lanes into account, as Ln3_LTP_req is not meaningful in 3-lane mode.
-+ */
-+static bool drm_hdmi_frl_ltp_all(const u8 *ltp, u8 lanes, u8 pattern)
-+{
-+	int i;
-+
-+	for (i = 0; i < min(lanes, 4); i++) {
-+		if (ltp[i] != pattern)
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
-+static bool drm_hdmi_frl_ltp_any(const u8 *ltp, u8 lanes, u8 pattern)
-+{
-+	int i;
-+
-+	for (i = 0; i < min(lanes, 4); i++) {
-+		if (ltp[i] == pattern)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
-+/*
-+ * Conduct link training for the specified FRL rate.
-+ */
-+static enum drm_hdmi_frl_lts
-+drm_connector_hdmi_frl_lts3(struct drm_connector *connector)
-+{
-+	struct drm_connector_hdmi *hdmi = &connector->hdmi;
-+	struct drm_device *dev = connector->dev;
-+	unsigned long timeout;
-+	int ret;
-+	u8 val;
-+
-+	timeout = jiffies + msecs_to_jiffies(DRM_HDMI_FRL_TIMEOUT_MS);
-+
-+	while (true) {
-+		usleep_range(1000, 2000);
-+
-+		/* No timeout in test mode, restart the timer upon exit */
-+		if (hdmi->scdc_work_data.flt_no_timeout)
-+			timeout = jiffies + msecs_to_jiffies(DRM_HDMI_FRL_TIMEOUT_MS);
-+		else if (time_after(jiffies, timeout))
-+			break;
-+
-+		if (!drm_connector_hdmi_frl_active(connector)) {
-+			drm_dbg_kms(dev, "FRL LTS:3 link disabled\n");
-+			return DRM_HDMI_FRL_STOP;
-+		}
-+
-+		ret = drm_scdc_readb(connector->ddc, SCDC_UPDATE_0, &val);
-+		if (ret) {
-+			drm_dbg_kms(dev, "FRL LTS:3 SCDC read failed: %d\n", ret);
-+			return DRM_HDMI_FRL_LTSL;
-+		}
-+
-+		if (val & SCDC_SOURCE_TEST_UPDATE) {
-+			u8 test_cfg;
-+
-+			ret = drm_scdc_readb(connector->ddc, SCDC_SOURCE_TEST_CONFIG,
-+					     &test_cfg);
-+			if (ret) {
-+				drm_dbg_kms(dev, "FRL LTS:3 SCDC read failed: %d\n", ret);
-+				return DRM_HDMI_FRL_LTSL;
-+			}
-+
-+			if (hdmi->scdc_work_data.flt_no_timeout &&
-+			    !(test_cfg & SCDC_FLT_NO_TIMEOUT)) {
-+				drm_dbg_kms(dev, "FRL LTS:3 exit test mode\n");
-+				hdmi->scdc_work_data.flt_no_timeout = false;
-+			} else if (!hdmi->scdc_work_data.flt_no_timeout &&
-+				   (test_cfg & SCDC_FLT_NO_TIMEOUT)) {
-+				drm_dbg_kms(dev, "FRL LTS:3 enter test mode\n");
-+				hdmi->scdc_work_data.flt_no_timeout = true;
-+			}
-+
-+			/* Clear SCDC_SOURCE_TEST_UPDATE flag */
-+			ret = drm_scdc_writeb(connector->ddc, SCDC_UPDATE_0,
-+					      SCDC_SOURCE_TEST_UPDATE);
-+			if (ret) {
-+				drm_dbg_kms(dev, "FRL LTS:3 SCDC write failed: %d\n", ret);
-+				return DRM_HDMI_FRL_LTSL;
-+			}
-+		}
-+
-+		if (val & SCDC_FLT_UPDATE) {
-+			u8 lanes = hdmi->scdc_work_data.frl_lanes;
-+			u8 ltp[4];
-+
-+			if (!drm_scdc_get_ltp_req(connector, &ltp[0], &ltp[1],
-+						  &ltp[2], &ltp[3])) {
-+				drm_dbg_kms(dev, "FRL LTS:3 SCDC read failed\n");
-+				return DRM_HDMI_FRL_LTSL;
-+			}
-+
-+			drm_dbg_kms(dev, "FRL LTS:3 ln0=0x%x ln1=0x%x ln2=0x%x ln3=0x%x\n",
-+				    ltp[0], ltp[1], ltp[2], ltp[3]);
-+
-+			if (drm_hdmi_frl_ltp_all(ltp, lanes, 0xf)) {
-+				drm_dbg_kms(dev, "FRL LTS:3 rate change request\n");
-+				return DRM_HDMI_FRL_LTS4;
-+			}
-+
-+			if (drm_hdmi_frl_ltp_any(ltp, lanes, 0xe)) {
-+				drm_err(dev, "FRL LTS:3 FFE level update not expected\n");
-+				return DRM_HDMI_FRL_LTSL;
-+			} else if (drm_hdmi_frl_ltp_any(ltp, lanes, 0x3) &&
-+				   !hdmi->scdc_work_data.flt_no_timeout) {
-+				drm_dbg_kms(dev, "FRL LTS:3 ignore Nyquist clock pattern\n");
-+			} else {
-+				ret = hdmi->funcs->frl_set_ltp(connector, ltp[0],
-+							       ltp[1], ltp[2], ltp[3]);
-+				if (ret) {
-+					drm_err(dev, "FRL LTS:3 set_ltp failed: %d\n", ret);
-+					return DRM_HDMI_FRL_LTSL;
-+				}
-+
-+				/* FLT_update gets cleared on LTS:P entry */
-+				if (drm_hdmi_frl_ltp_all(ltp, lanes, 0))
-+					return DRM_HDMI_FRL_LTSP;
-+			}
-+
-+			/* Clear FLT_update flag */
-+			ret = drm_scdc_writeb(connector->ddc, SCDC_UPDATE_0,
-+					      SCDC_FLT_UPDATE);
-+			if (ret) {
-+				drm_dbg_kms(dev, "FRL LTS:3 SCDC write failed: %d\n", ret);
-+				return DRM_HDMI_FRL_LTSL;
-+			}
-+		}
-+	}
-+
-+	drm_dbg_kms(dev, "FRL LTS:3 timed out\n");
-+
-+	return DRM_HDMI_FRL_LTSL;
-+}
-+
-+/*
-+ * Handle FRL rate change request from sink.
-+ */
-+static enum drm_hdmi_frl_lts
-+drm_connector_hdmi_frl_lts4(struct drm_connector *connector)
-+{
-+	u8 try_rate_per_lane, try_lanes;
-+	int ret;
-+
-+	if (!drm_scdc_calc_lower_frl(connector->hdmi.scdc_work_data.frl_rate_per_lane,
-+				     connector->hdmi.scdc_work_data.frl_lanes,
-+				     &try_rate_per_lane, &try_lanes)) {
-+		drm_err(connector->dev, "FRL LTS:4 no lower FRL rate available\n");
-+		return DRM_HDMI_FRL_LTSL;
-+	}
-+
-+	drm_dbg_kms(connector->dev, "FRL LTS:4 switching to %ux%u\n",
-+		    try_rate_per_lane, try_lanes);
-+
-+	ret = connector->hdmi.funcs->frl_configure(connector, try_rate_per_lane,
-+						   try_lanes);
-+	if (ret) {
-+		drm_err(connector->dev, "FRL LTS:4 configure failed: %d\n", ret);
-+		return DRM_HDMI_FRL_LTSL;
-+	}
-+
-+	connector->hdmi.scdc_work_data.frl_rate_per_lane = try_rate_per_lane;
-+	connector->hdmi.scdc_work_data.frl_lanes = try_lanes;
-+
-+	if (drm_scdc_set_frl(connector, try_rate_per_lane, try_lanes, 0))
-+		ret = drm_scdc_writeb(connector->ddc, SCDC_UPDATE_0, SCDC_FLT_UPDATE);
-+	else
-+		ret = -EIO;
-+
-+	if (ret) {
-+		drm_dbg_kms(connector->dev, "FRL LTS:4 SCDC write failed: %d\n", ret);
-+		return DRM_HDMI_FRL_LTSL;
-+	}
-+
-+	return DRM_HDMI_FRL_LTS3;
-+}
-+
-+/*
-+ * Training passed, wait for FRL_START.
-+ */
-+static enum drm_hdmi_frl_lts
-+drm_connector_hdmi_frl_ltsp(struct drm_connector *connector)
-+{
-+	struct drm_device *dev = connector->dev;
-+	unsigned long timeout;
-+	int ret;
-+	u8 val;
-+
-+	ret = drm_scdc_writeb(connector->ddc, SCDC_UPDATE_0, SCDC_FLT_UPDATE);
-+	if (ret) {
-+		drm_dbg_kms(dev, "FRL LTS:P SCDC write failed: %d\n", ret);
-+		return DRM_HDMI_FRL_LTSL;
-+	}
-+
-+	timeout = jiffies + msecs_to_jiffies(DRM_HDMI_FRL_TIMEOUT_MS);
-+
-+	while (true) {
-+		usleep_range(1000, 2000);
-+
-+		if (time_after(jiffies, timeout))
-+			break;
-+
-+		if (!drm_connector_hdmi_frl_active(connector)) {
-+			drm_dbg_kms(dev, "FRL LTS:P link disabled\n");
-+			return DRM_HDMI_FRL_STOP;
-+		}
-+
-+		ret = drm_scdc_readb(connector->ddc, SCDC_UPDATE_0, &val);
-+		if (ret) {
-+			drm_dbg_kms(dev, "FRL LTS:P SCDC read failed: %d\n", ret);
-+			return DRM_HDMI_FRL_LTSL;
-+		}
-+
-+		if (val & SCDC_FRL_START) {
-+			ret = connector->hdmi.funcs->frl_tx_start(connector);
-+			if (ret) {
-+				drm_err(dev, "FRL LTS:P tx_start failed: %d\n", ret);
-+				return DRM_HDMI_FRL_LTSL;
-+			}
-+
-+			ret = drm_scdc_writeb(connector->ddc, SCDC_UPDATE_0,
-+					      SCDC_FRL_START);
-+			if (ret) {
-+				drm_dbg_kms(dev, "FRL LTS:P SCDC write failed: %d\n", ret);
-+				return DRM_HDMI_FRL_LTSL;
-+			}
-+
-+			drm_dbg_kms(dev, "FRL LTS:P training succeeded\n");
-+			return DRM_HDMI_FRL_MON;
-+		}
-+
-+		if (val & SCDC_FLT_UPDATE) {
-+			ret = connector->hdmi.funcs->frl_tx_stop(connector);
-+			if (ret) {
-+				drm_err(dev, "FRL LTS:P tx_stop failed: %d\n", ret);
-+				return DRM_HDMI_FRL_LTSL;
-+			}
-+
-+			ret = drm_scdc_writeb(connector->ddc, SCDC_UPDATE_0,
-+					      SCDC_FLT_UPDATE);
-+			if (ret) {
-+				drm_dbg_kms(dev, "FRL LTS:P SCDC write failed: %d\n", ret);
-+				return DRM_HDMI_FRL_LTSL;
-+			}
-+
-+			return DRM_HDMI_FRL_LTS3;
-+		}
-+	}
-+
-+	drm_dbg_kms(dev, "FRL LTS:P timed out waiting for FRL_START\n");
-+
-+	return DRM_HDMI_FRL_LTSL;
-+}
-+
-+/*
-+ * Link is up, check for re-train request and re-arm the work otherwise.
-+ */
-+static enum drm_hdmi_frl_lts
-+drm_connector_hdmi_frl_mon(struct drm_connector *connector)
-+{
-+	struct drm_connector_hdmi *hdmi = &connector->hdmi;
-+	struct drm_device *dev = connector->dev;
-+	int ret;
-+	u8 val;
-+
-+	hdmi->scdc_work_data.flt_passed = false;
-+
-+	ret = drm_scdc_readb(connector->ddc, SCDC_UPDATE_0, &val);
-+	if (ret) {
-+		drm_dbg_kms(dev, "FRL LTS:P SCDC read failed: %d\n", ret);
-+		return DRM_HDMI_FRL_LTSL;
-+	}
-+
-+	if (val & SCDC_FLT_UPDATE) {
-+		ret = hdmi->funcs->frl_tx_stop(connector);
-+		if (ret) {
-+			drm_err(dev, "FRL LTS:P tx_stop failed: %d\n", ret);
-+			return DRM_HDMI_FRL_LTSL;
-+		}
-+
-+		ret = drm_scdc_writeb(connector->ddc, SCDC_UPDATE_0,
-+				      SCDC_FLT_UPDATE);
-+		if (ret) {
-+			drm_dbg_kms(dev, "FRL LTS:P SCDC write failed: %d\n", ret);
-+			return DRM_HDMI_FRL_LTSL;
-+		}
-+
-+		return DRM_HDMI_FRL_LTS3;
-+	}
-+
-+	hdmi->scdc_work_data.flt_passed = true;
-+	schedule_delayed_work(&hdmi->scdc_work,
-+			      msecs_to_jiffies(DRM_HDMI_FRL_POLL_DELAY_MS));
-+
-+	return DRM_HDMI_FRL_WAIT;
-+}
-+
-+/*
-+ * Make the sink leave FRL mode.  Sinks not advertising FRL support cannot be
-+ * operating in this mode, hence skip accessing SCDC, which might not even be
-+ * implemented, e.g. for HDMI 1.x or DVI sinks.
-+ */
-+static void drm_connector_hdmi_frl_reset_sink(struct drm_connector *connector)
-+{
-+	if (!connector->ddc || !drm_scdc_sink_supports_frl(connector))
-+		return;
-+
-+	drm_scdc_set_frl(connector, 0, 0, 0);
-+	drm_scdc_writeb(connector->ddc, SCDC_UPDATE_0, SCDC_FLT_UPDATE);
-+}
-+
-+/*
-+ * FLT failed or FRL not selected, fallback to legacy TMDS mode.
-+ */
-+static void drm_connector_hdmi_frl_ltsl(struct drm_connector *connector)
-+{
-+	/* The FRL callbacks are only mandatory for HDMI 2.1+ sources */
-+	if (!drm_connector_hdmi_frl_supported(connector))
-+		return;
-+
-+	drm_connector_hdmi_frl_reset_sink(connector);
-+
-+	connector->hdmi.funcs->frl_fallback_tmds(connector);
-+}
-+
-+static void drm_connector_hdmi_frl_flt_work(struct drm_connector *connector)
-+{
-+	enum drm_hdmi_frl_lts state = connector->hdmi.scdc_work_data.flt_passed ?
-+				      DRM_HDMI_FRL_MON : DRM_HDMI_FRL_LTS1;
-+
-+	while (true) {
-+		/*
-+		 * Bail out as soon as the link got disabled, to avoid touching
-+		 * the source hardware being concurrently torn down.
-+		 */
-+		if (state != DRM_HDMI_FRL_STOP &&
-+		    !drm_connector_hdmi_frl_active(connector)) {
-+			drm_dbg_kms(connector->dev, "FRL link disabled\n");
-+			state = DRM_HDMI_FRL_STOP;
-+		}
-+
-+		switch (state) {
-+		case DRM_HDMI_FRL_LTS1:
-+			state = drm_connector_hdmi_frl_lts1(connector);
-+			break;
-+		case DRM_HDMI_FRL_LTS2:
-+			state = drm_connector_hdmi_frl_lts2(connector);
-+			break;
-+		case DRM_HDMI_FRL_LTS3:
-+			state = drm_connector_hdmi_frl_lts3(connector);
-+			break;
-+		case DRM_HDMI_FRL_LTS4:
-+			state = drm_connector_hdmi_frl_lts4(connector);
-+			break;
-+		case DRM_HDMI_FRL_LTSP:
-+			state = drm_connector_hdmi_frl_ltsp(connector);
-+			break;
-+		case DRM_HDMI_FRL_MON:
-+			state = drm_connector_hdmi_frl_mon(connector);
-+			break;
-+		case DRM_HDMI_FRL_LTSL:
-+			drm_connector_hdmi_frl_ltsl(connector);
-+			return;
-+		case DRM_HDMI_FRL_WAIT:
-+		case DRM_HDMI_FRL_STOP:
-+			return;
-+		default:
-+			drm_err(connector->dev,
-+				"unexpected FRL FLT state: %d\n", state);
-+			state = DRM_HDMI_FRL_LTSL;
-+			break;
-+		}
-+	}
-+}
-+
-+/**
-+ * drm_connector_hdmi_enable_frl() - Start the FRL link training state machine
-+ * @connector: HDMI connector
-+ * @conn_state: connector state
-+ *
-+ * Schedules the FLT work item. Must be called from within the atomic
-+ * enable path after the source-side FRL prerequisites are in place, e.g.
-+ * PHY powered, OPMODE set to FRL, etc.
-+ *
-+ * This is expected to be called on every enable, regardless of the link
-+ * mode, as it also takes care of switching both the sink and the source,
-+ * via &drm_connector_hdmi_funcs.frl_fallback_tmds, to TMDS mode when FRL is
-+ * not required by @conn_state.
-+ *
-+ * Returns:
-+ * Zero on success, including when @conn_state doesn't require FRL and the
-+ * link has been switched to TMDS mode, or when the source doesn't support
-+ * FRL at all, or a negative error code otherwise.
-+ */
-+int drm_connector_hdmi_enable_frl(struct drm_connector *connector,
-+				  const struct drm_connector_state *conn_state)
-+{
-+	struct drm_connector_hdmi *hdmi = &connector->hdmi;
-+	struct drm_device *dev = connector->dev;
-+
-+	if (!conn_state)
-+		return -EINVAL;
-+
-+	if (!conn_state->hdmi.frl_rate_per_lane || !conn_state->hdmi.frl_lanes) {
-+		/* Clear any stale FRL status, e.g. after a link training failure */
-+		drm_connector_hdmi_disable_frl(connector);
-+		drm_connector_hdmi_frl_ltsl(connector);
-+		return 0;
-+	}
-+
-+	if (!drm_connector_hdmi_frl_supported(connector)) {
-+		drm_dbg_kms(dev, "Source doesn't support FRL.\n");
-+		return -EINVAL;
-+	}
-+
-+	if (!connector->ddc)
-+		return -EINVAL;
-+
-+	if (!drm_scdc_sink_supports_frl(connector)) {
-+		drm_dbg_kms(dev, "Sink doesn't support FRL.\n");
-+		return -EINVAL;
-+	}
-+
-+	drm_connector_hdmi_disable_scrambling(connector);
-+
-+	/*
-+	 * Make sure the FLT work is idle before handing over a new link
-+	 * configuration, e.g. in case FRL was left enabled after falling back
-+	 * to TMDS.
-+	 */
-+	drm_connector_hdmi_disable_frl(connector);
-+
-+	if (!hdmi->scdc_work_initialized) {
-+		INIT_DELAYED_WORK(&hdmi->scdc_work,
-+				  drm_connector_hdmi_scdc_work);
-+		hdmi->scdc_work_initialized = true;
-+	}
-+
-+	drm_dbg_kms(dev, "Starting FRL\n");
-+
-+	/*
-+	 * Hand over a snapshot of the link configuration to the FLT work,
-+	 * which must not access @conn_state: it can be swapped and freed by
-+	 * later commits while the work keeps monitoring the link, and the
-+	 * work may lower the rate on sink request.
-+	 */
-+	hdmi->scdc_work_data.frl_rate_per_lane = conn_state->hdmi.frl_rate_per_lane;
-+	hdmi->scdc_work_data.frl_lanes = conn_state->hdmi.frl_lanes;
-+	hdmi->scdc_work_data.flt_passed = false;
-+
-+	WRITE_ONCE(hdmi->frl_enabled, true);
-+
-+	schedule_delayed_work(&hdmi->scdc_work, 0);
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL(drm_connector_hdmi_enable_frl);
-+
-+/**
-+ * drm_connector_hdmi_disable_frl() - Stop and synchronise the FRL state machine
-+ * @connector: HDMI connector
-+ *
-+ * Cancels any in-flight FLT work and waits for it to complete, then makes
-+ * the sink leave FRL mode. Must be called from within the atomic disable path
-+ * before tearing down the source-side FRL configuration.
-+ *
-+ * Returns:
-+ * Zero.
-+ */
-+int drm_connector_hdmi_disable_frl(struct drm_connector *connector)
-+{
-+	struct drm_connector_hdmi *hdmi = &connector->hdmi;
-+	struct drm_device *dev = connector->dev;
-+
-+	if (!drm_connector_hdmi_frl_active(connector))
-+		return 0;
-+
-+	drm_dbg_kms(dev, "Disabling FRL\n");
-+
-+	WRITE_ONCE(hdmi->frl_enabled, false);
-+
-+	if (hdmi->scdc_work_initialized)
-+		cancel_delayed_work_sync(&hdmi->scdc_work);
-+
-+	/*
-+	 * The work might have been cancelled while pending, hence make sure
-+	 * the sink leaves FRL mode.
-+	 */
-+	drm_connector_hdmi_frl_reset_sink(connector);
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL(drm_connector_hdmi_disable_frl);
-diff --git a/include/drm/display/drm_hdmi_helper.h b/include/drm/display/drm_hdmi_helper.h
-index 2cdd6e3bc090..0b88e4dc08c6 100644
---- a/include/drm/display/drm_hdmi_helper.h
-+++ b/include/drm/display/drm_hdmi_helper.h
-@@ -50,4 +50,7 @@ int
- drm_connector_hdmi_sync_scdc(struct drm_connector *connector, bool plugged,
- 			     struct drm_modeset_acquire_ctx *ctx);
+ static const struct drm_connector_funcs dummy_funcs = {
+ 	.atomic_create_state	= drm_atomic_helper_connector_create_state,
+ 	.atomic_destroy_state	= drm_atomic_helper_connector_destroy_state,
+@@ -1275,8 +1325,13 @@ static void drm_test_connector_hdmi_init_max_tmds_rate_inferred(struct kunit *te
+ 		test->param_value;
+ 	int ret;
  
-+int drm_connector_hdmi_enable_frl(struct drm_connector *connector,
-+				  const struct drm_connector_state *conn_state);
-+int drm_connector_hdmi_disable_frl(struct drm_connector *connector);
- #endif
+-	priv->hdmi_funcs = params->ver < HDMI_VERSION_2_0 ?
+-				dummy_hdmi_funcs : dummy_hdmi_funcs_scrambler;
++	if (params->ver < HDMI_VERSION_2_0)
++		priv->hdmi_funcs = dummy_hdmi_funcs;
++	else if (params->ver < HDMI_VERSION_2_1)
++		priv->hdmi_funcs = dummy_hdmi_funcs_scrambler;
++	else
++		priv->hdmi_funcs = dummy_hdmi_funcs_frl;
++
+ 	priv->hdmi_funcs.supported_hdmi_ver = params->ver;
+ 
+ 	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
 diff --git a/include/drm/drm_connector.h b/include/drm/drm_connector.h
-index 1b83f3c87989..f19bae9701e3 100644
+index be7b4b4a12b6..c9f0dda2fdb2 100644
 --- a/include/drm/drm_connector.h
 +++ b/include/drm/drm_connector.h
-@@ -2365,6 +2365,9 @@ struct drm_connector_hdmi {
- 	/**
- 	 * @frl_enabled: Tracks whether HDMI 2.1 FRL is currently enabled.
- 	 *
-+	 * Note this remains set after a link training failure, until
-+	 * drm_connector_hdmi_disable_frl() gets called.
-+	 *
- 	 * May be read locklessly, hence accesses must use READ_ONCE() and
- 	 * WRITE_ONCE().
+@@ -1210,6 +1210,23 @@ struct drm_connector_hdmi_state {
+ 	 * deliberately not requested by the helper.
  	 */
-@@ -2394,6 +2397,14 @@ struct drm_connector_hdmi {
+ 	bool scrambler_needed;
++
++	/**
++	 * @frl_rate_per_lane: Per-lane FRL bit rate, in Gbps, for the
++	 * negotiated mode/bpc/format.
++	 *
++	 * Set by drm_atomic_helper_connector_hdmi_check() when the mode
++	 * cannot be carried over plain TMDS, zero otherwise.
++	 */
++	u8 frl_rate_per_lane;
++
++	/**
++	 * @frl_lanes: Number of FRL lanes for the negotiated mode/bpc/format.
++	 *
++	 * Set by drm_atomic_helper_connector_hdmi_check() when the mode
++	 * cannot be carried over plain TMDS, zero otherwise.
++	 */
++	u8 frl_lanes;
+ };
+ 
+ /**
+@@ -1516,6 +1533,24 @@ struct drm_connector_hdmi_funcs {
+ 	 */
+ 	unsigned long long supported_tmds_char_rate;
+ 
++	/**
++	 * @supported_frl_rate_per_lane:
++	 *
++	 * Maximum FRL rate per lane supported by the controller, in Gbps.
++	 * A value of 0 means the core should use the default limit implied by
++	 * @supported_hdmi_ver.
++	 */
++	u8 supported_frl_rate_per_lane;
++
++	/**
++	 * @supported_frl_lanes:
++	 *
++	 * Maximum FRL lane count supported by the controller.
++	 * A value of 0 means the core should use the default limit implied by
++	 * @supported_hdmi_ver.
++	 */
++	u8 supported_frl_lanes;
++
+ 	/**
+ 	 * @supported_formats:
+ 	 *
+@@ -1592,6 +1627,84 @@ struct drm_connector_hdmi_funcs {
+ 	 */
+ 	int (*scrambler_disable)(struct drm_connector *connector);
+ 
++	/**
++	 * @frl_configure:
++	 *
++	 * This callback is invoked by the FRL helpers to configure the source
++	 * PHY for a given FRL operating point, i.e. @rate_per_lane, in Gbps,
++	 * and the number of @lanes (3 or 4).
++	 *
++	 * The @frl_configure callback is mandatory if HDMI 2.1 FRL is to be
++	 * supported.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*frl_configure)(struct drm_connector *connector,
++			     u8 rate_per_lane, u8 lanes);
++
++	/**
++	 * @frl_set_ltp:
++	 *
++	 * This callback is invoked by the FRL helpers to apply the per-lane
++	 * Link Training Pattern (LTP) requested by the sink via SCDC.
++	 *
++	 * @ln0 to @ln3 hold the LTP numbers requested for each lane; @ln3 is
++	 * only meaningful when operating in 4-lane mode.
++	 *
++	 * The @frl_set_ltp callback is mandatory if HDMI 2.1 FRL is to be
++	 * supported.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*frl_set_ltp)(struct drm_connector *connector,
++			   u8 ln0, u8 ln1, u8 ln2, u8 ln3);
++
++	/**
++	 * @frl_tx_start:
++	 *
++	 * This callback is invoked by the FRL helpers to un-mute the source's
++	 * video pipeline and resume normal packet transmission.
++	 *
++	 * The @frl_tx_start callback is mandatory if HDMI 2.1 FRL is to be
++	 * supported.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*frl_tx_start)(struct drm_connector *connector);
++
++	/**
++	 * @frl_tx_stop:
++	 *
++	 * This callback is invoked by the FRL helpers to quiesce the source's
++	 * video pipeline so that link training can run undisturbed.
++	 *
++	 * The @frl_tx_stop callback is mandatory if HDMI 2.1 FRL is to be
++	 * supported.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*frl_tx_stop)(struct drm_connector *connector);
++
++	/**
++	 * @frl_fallback_tmds:
++	 *
++	 * This callback is invoked by the FRL helpers when FRL is not supported
++	 * by the sink, not required for the current mode, or when FRL link
++	 * training has failed so that the link operation mode falls back to
++	 * TMDS.
++	 *
++	 * The @frl_fallback_tmds callback is mandatory if HDMI 2.1 FRL is to
++	 * be supported.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*frl_fallback_tmds)(struct drm_connector *connector);
++
+ 	/**
+ 	 * @avi:
+ 	 *
+@@ -2192,25 +2305,85 @@ struct drm_connector_hdmi {
+ 	 */
+ 	unsigned long long max_tmds_char_rate;
+ 
++	/**
++	 * @max_frl_rate_per_lane: Maximum FRL rate per lane, in Gbps,
++	 * supported by the controller.
++	 *
++	 * This is inferred from &drm_connector_hdmi_funcs.supported_hdmi_ver,
++	 * by default. However, controllers may support a lower rate than that
++	 * specification version would imply. If that is the case, drivers are
++	 * expected to set &drm_connector_hdmi_funcs.supported_frl_rate_per_lane
++	 * to a non-zero value indicating the actual limit.
++	 */
++	u8 max_frl_rate_per_lane;
++
++	/**
++	 * @max_frl_lanes: Maximum FRL lane count supported by the controller.
++	 *
++	 * This is inferred from &drm_connector_hdmi_funcs.supported_hdmi_ver,
++	 * by default. However, controllers may support fewer lanes than that
++	 * specification version would imply. If that is the case, drivers are
++	 * expected to set &drm_connector_hdmi_funcs.supported_frl_lanes to a
++	 * non-zero value indicating the actual limit.
++	 */
++	u8 max_frl_lanes;
++
+ 	/**
+ 	 * @scrambler_enabled: Tracks whether HDMI 2.0 scrambler is currently enabled.
+ 	 */
+ 	bool scrambler_enabled;
  
  	/**
- 	 * @scdc_work_data: Data for @scdc_work exclusive usage.
+-	 * @scdc_work: Work item currently used to monitor sink-side scrambling
++	 * @frl_enabled: Tracks whether HDMI 2.1 FRL is currently enabled.
 +	 *
-+	 * In FRL mode, this is initialized by drm_connector_hdmi_enable_frl()
-+	 * from the connector state before scheduling @scdc_work, which then
-+	 * owns it until drm_connector_hdmi_disable_frl() returns.  Since the
-+	 * link training may lower the FRL rate on sink request, the link
-+	 * configuration may diverge from &drm_connector_state.hdmi, hence
-+	 * drivers needing the actual configuration should track it through
-+	 * &drm_connector_hdmi_funcs.frl_configure.
++	 * May be read locklessly, hence accesses must use READ_ONCE() and
++	 * WRITE_ONCE().
++	 */
++	bool frl_enabled;
++
++	/**
++	 * @scdc_work: Work item that has a dual role, depending on the
++	 * link operating mode.
++	 *
++	 * For HDMI 2.0 (TMDS), it is used to monitor sink-side scrambling
+ 	 * status and retry setup if the sink resets it.
++	 *
++	 * For HDMI 2.1 (FRL), it runs the SCDC link training (FLT) state
++	 * machine.
  	 */
- 	struct {
- 		/**
-@@ -2411,6 +2422,12 @@ struct drm_connector_hdmi {
- 		 * into FLT no-timeout test mode (see SCDC_FLT_NO_TIMEOUT).
- 		 */
- 		bool flt_no_timeout;
+ 	struct delayed_work scdc_work;
+ 
+ 	/**
+ 	 * @scdc_work_initialized: Tracks whether @scdc_work has been set up via
+-	 * INIT_DELAYED_WORK(). The work item is initialized lazily on the first
+-	 * scrambling enable, so this guards the teardown paths against touching
+-	 * an uninitialized work item.
++	 * INIT_DELAYED_WORK().
++	 *
++	 * The work item is initialized lazily, either on the first scrambling
++	 * enable (TMDS) or on the first FRL enable, hence this guards the
++	 * teardown paths against touching an uninitialized work item.
+ 	 */
+ 	bool scdc_work_initialized;
+ 
++	/**
++	 * @scdc_work_data: Data for @scdc_work exclusive usage.
++	 */
++	struct {
++		/**
++		 * @frl_rate_per_lane: Current FRL bit rate, in Gbps.
++		 */
++		u8 frl_rate_per_lane;
 +
 +		/**
-+		 * @flt_passed: Tracks whether link training succeeded, hence
-+		 * @scdc_work only monitors the link for re-train requests.
++		 * @frl_lanes: Current number of FRL lanes.
 +		 */
-+		bool flt_passed;
- 	} scdc_work_data;
- 
++		u8 frl_lanes;
++
++		/**
++		 * @flt_no_timeout: Tracks whether the sink has placed the link
++		 * into FLT no-timeout test mode (see SCDC_FLT_NO_TIMEOUT).
++		 */
++		bool flt_no_timeout;
++	} scdc_work_data;
++
  	/**
+ 	 * @funcs: HDMI connector Control Functions and controller capabilities
+ 	 */
+@@ -2878,6 +3051,23 @@ drm_connector_hdmi_scrambler_supported(const struct drm_connector *connector)
+ 		connector->hdmi.funcs->supported_hdmi_ver >= HDMI_VERSION_2_0;
+ }
+ 
++/**
++ * drm_connector_hdmi_frl_supported - does connector support HDMI 2.1 FRL?
++ * @connector: DRM connector
++ *
++ * Checks whether or not @connector driver supports HDMI 2.1 Fixed Rate Link
++ * (FRL), based on the HDMI version advertised by the controller.
++ *
++ * Returns:
++ * True if the connector supports FRL, false otherwise.
++ */
++static inline bool
++drm_connector_hdmi_frl_supported(const struct drm_connector *connector)
++{
++	return connector->hdmi.funcs &&
++		connector->hdmi.funcs->supported_hdmi_ver >= HDMI_VERSION_2_1;
++}
++
+ void drm_connector_oob_hotplug_event(struct fwnode_handle *connector_fwnode,
+ 				     enum drm_connector_status status);
+ enum drm_connector_color_format
 
 -- 
 2.56.0
