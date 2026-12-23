@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798024483;
-	b=PwF10r9ShuhkMMz/OJviOlRZ8hpuMZZfuY8/jmvptqmNS32mUa3k/Pv8NTozvGdu5C9p
-	 0s2ZyUDSK4cXLEfOOCDr9kfzuLOeuFhlLc/YUDbrLdoTlJzImtWVses9f3nEJUUtwY+zA
-	 KiIvkpWvluFwSmqikBtaWUh1lC9dcnJsxUSJMoZv6/7hnbQmRDdtxYmSCSTRURLKai//3
-	 qhGVaIDLHVuxnOTnIb2vn1BmPn5tQres+kShhWBueWViG3V4orboMyhqjlPu5yufAOE62
-	 Xd1dXrtAMpqRu1wTRALnpzSzkyLP6z1kS4rbvdMT7BxDi11MpTVwhCZxzWpcJjSGgDw==
+	t=1798024482;
+	b=DLHt3BItWncxpAFBfV06AC2iy5C+k3fTbH3PDv0qBMhawpRGua5N6X6FvjkAqj6hQty7
+	 CFtpNUydccRkJzAYdqe1g1+FWhrLS+hxrNgZJUp4NhmE9ZjYrRsNhampwchWfqQ0LSd/S
+	 4ijiAPsmxso1HgW6BRith+yZyg/QAuy30KlNKYQAaHyjqgrNBHUMcz8F+sPj/lw8J2HYK
+	 uIEZenbx8i9GIB+YEoZAMyOkhb1kp7a7CQFYjl85xkqDSV7U9eVlPFhWTxppxXekX5bsJ
+	 yZKZRyoVhdfjsi90LmO4AN/isHMP0Yku1yK1z7q0hrqWEUJWFQx9qTVTO8F4fut2Mqw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798024483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798024482;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=AkTFvBFY1enYDojli5l9v4na9XxLgQQionwjhIoq0pY=;
-	b=hW9RlTwBKhctXx2gS3g+Ut0dEjNzjCqDjeoEXb1ABQiXDWmLGKAgA5TOOmVSps6V5/02
-	 vE94se8fFDbvDqNPt4oi+t0F1OFpzDA4Rfm9swlrE+fhVBzWWOCFjzft6aJfS+f7roH3q
-	 Nnk7m915Bv3hvZygsOVLZPzH54HpFUJRA+DY0uZZHdNLd4i94o64a18Q2jcvJW0+Zth+P
-	 rzesQ/0yrIqiH8W1kEed6yXOKB+bKMnf20faIXUrKAbj7q8dvrZNcxcoXMNiMGIOzc1bb
-	 ASB8dKL58DCoOhPZyUIa67mFh5AqL7ahFHpRYLnY8+UyQEodhQRnErFhCp40VTVm0ng==
+	bh=kZ9wnNH3gj5WKYpaDuPxd8mFAEa1NgTxcNH5DJT72Dg=;
+	b=w/mIUPEEizICHpGAmsMwJqXQMPuI2K19Z+kCGNL7XsPeuuI9uMpFNU+pYRlc5NDwYv/9
+	 +5EGiPXEeKJUlJfCcbhNsQ3vGOGh+JDOSgyv+pmmdB688czkneHpKd+2WcVMo/4aY9QXH
+	 wD82vakNi6R+4iqcApFACxwymS41KIRQGiPDDyqtkvvLRvqstBqCW0htrw9O3oR5JFN9t
+	 O5OnxxDuNNuXk2Px9p4U/gxuxIA7RO5r6awn7kXlVfM9y/dM2G/7KX8mnUG/uw4l5q4Pt
+	 Zex0IxxGwV0J+VW4OKV7jRVDritJ7pwTT4WCNAo90CSohq1qemCfNDaIAj4BZ9+BOUA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZ0Jbaja;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fz0HpUMs;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B35C606A69F;
-	Wed, 23 Dec 2026 11:14:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D5DC606A333;
+	Wed, 23 Dec 2026 11:14:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZ0Jbaja
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fz0HpUMs
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798024483;
-	b=mmlKfFjYNtgS4fHmyrB82o5eHiyusAOIye09vX5vAWqEAJLzerfr2cuYEDF17iezSItg
-	 dDOGGIRr2BOBQ1Ajv4OGvlem4EGZa+ibmHPQFs3J7xKn7UAFa0zmmx59QO4ip2MWRVa26
-	 jBofO1Cgf1eOoFkFrhPBpceRZWltAsRSCPZsMPRq3rEnpkAq/fiziHxTCCLjhzEP768tF
-	 4DzJFr83ZerA5EZ/wDqH5GEJHEapX438BMOhJRce9PNNBg2gbdALLjtu3Vo9Sc4ZHRhFu
-	 glPpNeu0XT2JOr2jWL0R9K9lfYye9S9/P48BU9M/xvzrXnDLKFcIh2+fCZ1FkSYp8kA==
+	t=1798024482;
+	b=i/AK1TatkgLWpCTpt4qFPHVBbphK8lXFctSNvWt/eMbmDEy314ISrh9Ta4ZmcvgY9ZKK
+	 c1ptHmdL81RMP/WecVnH9pVP4i6oiUU0nTKA6hGIKwQ86zSWy1V2LYunpmB90Ri8x2NoB
+	 OJwiZt6XXaeQmT9kj57OYwLzTjOzOtmog5PpGiT5EAQH1xG9VFXxFLFzGNzLSxrqBwpjA
+	 EaaT7nCZ9iA1aEn9UqykVm3ZWRAt2tB8cc0+7JK9RJPEnE8Y+1AAjOHtyhGRww7dHYXAI
+	 OMRk/1KE5ba/jQlcolqPFV1SnI3GY5hncgsXn9p6ek/+KJ5LOt0Dgf+SOti04eyJexQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798024483;
+	c=relaxed/relaxed; t=1798024482;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=AkTFvBFY1enYDojli5l9v4na9XxLgQQionwjhIoq0pY=;
-	b=FaFuxylQJD1vh/8AxZMpP8Q93YsIIFMYwg1h7Lwuod6REEfxNi1ornCNwCDWHyZ2Df6U
-	 CaSMf7VoZCxrH0j/WgkOX+Xp5s1J/FP7yOb1hOpIz4HDgRGJuvvNmxPmHuB9MPgo4BZkL
-	 KbF/APvpDYzC33iqEcYIS3BBJX2H+k4mk0g+/pEWc+2NoBe14IdEoJgCZXqYoS03UBRSn
-	 Q/TDupA3T33URKDPPVNZKzSJALhL5OxzYNKzweZZzjK9zT4na5kLP6pfFA4erYN6LV4EZ
-	 n0eB0/vb68cEbfD6PiQLHegXGB5x1a64aABML0/s3h8MWNHCvKUz55ed7/f8J0zlPIQ==
+	bh=kZ9wnNH3gj5WKYpaDuPxd8mFAEa1NgTxcNH5DJT72Dg=;
+	b=JHlWKseuiFoVrzhUJMOEOJbo870Mf7cMVQDqzOHuN8Raiwj6jb9w6rBU0rJkkC7JDb3R
+	 HAMgPDImrIM9XYKUqh3OSGReC3yOIT8TWnioEHW5MOLPSxNrLx3927zDQEMxaO9NXBF2v
+	 MqFU7mrE+9gAyaThQKgtlCp3k460l5Wc+sTFoVHqFddc9kbj1Dp7VjXxjIdrCumZkorP4
+	 tFSgDIpU2q65L6X9wV/4HCPCRL9yrxSifh+zis0dT3tsCi33zrkFZl6xFKm2GjWSSojV0
+	 nG0+k/Rg6fowjU/BnOuutTbskNwiaRgBCimaTsd63ETo/QwYFaHmosARKPqYrqfz8pA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EDE371F000DC;
+	by smtp.kernel.org (Postfix) with ESMTPS id 6B45C1F000DA;
 	Wed, 23 Dec 2026 11:14:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798024483;
-	bh=AkTFvBFY1enYDojli5l9v4na9XxLgQQionwjhIoq0pY=;
+	s=k20260515; t=1798024482;
+	bh=kZ9wnNH3gj5WKYpaDuPxd8mFAEa1NgTxcNH5DJT72Dg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bZ0JbajaEZZr8H3uM7Mon0J5GWZw7mqM7XSAradnTIEhTY0SQSfcKIl70kF0cAXDA
-	 EkOQkVFFdo6nZlBZiXdYkdKjnM+9/gXbdwbaTEXlRFpecdUhjKDnTs3+5Q+6DZiqTZ
-	 Pya11iGgoh31sxO3rCtQITp9bv2S5vC1DoORNF9/uhvQtoAn1iCqcb9oevw3QWRe+0
-	 ylqMFzneorbvYzCs/rpVFRuqrsgC5VsuI37+mrcTAKY7mdgZKxthzBLolsIcribLPs
-	 0cbr53UHEHrE5SLD3V74SjOCYkzTDWQIB85ptlPU5hvHMQe3MwhjVI+1tqXmeOvvFX
-	 FdTIaBmiOo4Dw==
+	b=fz0HpUMsVDEw15sZe7EOuVICAblasv5sia6rBcSStQvCB3PMmay5H1KHLPh3bPTGn
+	 Y9VM3boekGkfLV4fGO7c7/tCUWnPtI4fEquS1PlumfrW3WbJ37XKXrGXlroaRZgNOQ
+	 fHYiNvMLEPnpJYCiA58o/585ir0V+wDg9VivwPWRoNWUFGPyScYOP3n95pguMK6Rjb
+	 8b/UuGWncjqnmxHDlNntJqjuybEng5gyENigcO99hvvRT77Ypm5DBU/+x+jHQMIRGw
+	 0ItA5bJ3oj/4CIg7awqPehfaxQqxVhjAIe3oFn6cgKpwyF0WIHXI0XFHK5E4zUKjIX
+	 nzA/i1RXZmyvA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 78EF956F55;
-	Wed, 23 Dec 2026 11:14:41 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id EE99156F4D;
+	Wed, 23 Dec 2026 11:14:40 +0000 (UTC)
 From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Wed, 23 Dec 2026 12:13:25 +0100
-Subject: [PATCH v2 3/4] media: venus: add MSM8937 resources
+Date: Wed, 23 Dec 2026 12:13:23 +0100
+Subject: [PATCH v2 1/4] dt-bindings: media: qcom: Document MSM8937 Venus
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-b4-msm8937-venus-v2-3-f29e4eb6e7ec@proton.me>
+Message-Id: <20261223-b4-msm8937-venus-v2-1-f29e4eb6e7ec@proton.me>
 References: <20261223-b4-msm8937-venus-v2-0-f29e4eb6e7ec@proton.me>
 In-Reply-To: <20261223-b4-msm8937-venus-v2-0-f29e4eb6e7ec@proton.me>
 To: Bryan O'Donoghue <bod@kernel.org>, 
@@ -98,11 +98,11 @@ Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>, 
  Devon Openheim <devopenm@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798024477; l=4128;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798024477; l=3510;
  i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=0ZwSH2IywInoKMmdqcBo+ws/Pr7jaL4yhFqpY5Vvx5o=;
- b=U5qEVDk8Pvg9vq34AjJbirhL6XNLWr+4O56N00nrvdFdpIRlbIPb2QkN8rKMDXc4XSFmqTHwu
- 82hfrxsVsvjClJmBPjeJ9Wt/7k27vxgg4doPTZsO1pM8GLEbD43y7Ca
+ bh=5jy+EIpeSSCsfquWSavAdIDY44Xj+gEZQrftxP9CIwk=;
+ b=wiTYbIs8k9fa2Ub0gyyaM33O3vi6rR8jxW0wXyUpBkIv3BWLfECRnsCsNxlGU+Vme58GphGsB
+ gB/MsPG0OmmDoNNkjzIKiQNTFFxIfPNm1KUsimYpvbJRBWJxCJzN5Fw
 X-Developer-Key: i=devopenm@proton.me; a=ed25519;
  pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
 X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
@@ -113,105 +113,129 @@ Content-Transfer-Encoding: 7bit
 
 From: Devon Openheim <devopenm@proton.me>
 
-Add MSM8937 frequency table matching ftbl_vcodec0_clk_src_msm8937 with
-worst-case encoding loads derived as floor(freq / 2316) from downstream
-qcom,profile-enc (cycles-per-mb = 2316), downstream bandwidth tables for
-encode and decode sorted descending with 10-bit columns zeroed (10-bit
-is unsupported on MSM8937), and msm8937_res using HFI_VERSION_3XX, the
-cx OPP power domain, and qcom/venus-3.0/venus.mbn, then register
-qcom,msm8937-venus in venus_dt_match[].
+Add a device tree binding schema for the Venus video encode and decode
+accelerator on Qualcomm MSM8937, modeled on qcom,qcm2290-venus.yaml with
+4 clocks (core, iface, bus, vcodec0_core), 3 power domains (venus,
+vcodec0, cx), iommus, memory-region, operating-points-v2, and optional
+interconnects.
 
 Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
- drivers/media/platform/qcom/venus/core.c | 68 ++++++++++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
+ .../bindings/media/qcom,msm8937-venus.yaml         | 106 +++++++++++++++++++++
+ 1 file changed, 106 insertions(+)
 
-diff --git a/drivers/media/platform/qcom/venus/core.c b/drivers/media/platform/qcom/venus/core.c
-index ad10d9746..ac27ff209 100644
---- a/drivers/media/platform/qcom/venus/core.c
-+++ b/drivers/media/platform/qcom/venus/core.c
-@@ -753,6 +753,73 @@ static const struct venus_resources msm8916_res = {
- 	.enc_nodename = "video-encoder",
- };
- 
-+/*
-+ * Loads derived from downstream qcom,profile-enc (worst case: 2316 cycles/mb)
-+ * as floor(freq / 2316); higher loads clamp to table[0].freq (360 MHz).
-+ */
-+static const struct freq_tbl msm8937_freq_table[] = {
-+	{ 155440, 360000000 },
-+	{ 138169, 320000000 },
-+	{ 133234, 308571428 },
-+	{ 103626, 240000000 },
-+	{  71740, 166150000 },
-+};
+diff --git a/Documentation/devicetree/bindings/media/qcom,msm8937-venus.yaml b/Documentation/devicetree/bindings/media/qcom,msm8937-venus.yaml
+new file mode 100644
+index 000000000..49f1ae0b5
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/qcom,msm8937-venus.yaml
+@@ -0,0 +1,106 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/qcom,msm8937-venus.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+static const struct bw_tbl msm8937_bw_table_enc[] = {
-+	{ 244800, 841000, 0, 0, 0 },	/* 1080p @ 30 */
-+	{ 216000, 740000, 0, 0, 0 },	/* 720p @ 60 */
-+	{ 194400, 680000, 0, 0, 0 },	/* FWVGA @ 120 */
-+	{ 144000, 496000, 0, 0, 0 },	/* VGA @ 120 */
-+	{ 108000, 370000, 0, 0, 0 },	/* 720p @ 30 */
-+	{  97200, 340000, 0, 0, 0 },	/* FWVGA @ 60 */
-+	{  72000, 248000, 0, 0, 0 },	/* VGA @ 60 */
-+	{  48600, 170000, 0, 0, 0 },	/* FWVGA @ 30 */
-+	{  36000, 124000, 0, 0, 0 },	/* VGA @ 30 */
-+	{  18000,  70000, 0, 0, 0 },	/* QVGA @ 60 */
-+	{   9000,  35000, 0, 0, 0 },	/* QVGA @ 30 */
-+};
++title: Qualcomm MSM8937 Venus video encode and decode accelerators
 +
-+static const struct bw_tbl msm8937_bw_table_dec[] = {
-+	{ 244800, 605000, 0, 0, 0 },	/* 1080p @ 30 */
-+	{ 216000, 540000, 0, 0, 0 },	/* 720p @ 60 */
-+	{ 194400, 484000, 0, 0, 0 },	/* FWVGA @ 120 */
-+	{ 144000, 360000, 0, 0, 0 },	/* VGA @ 120 */
-+	{ 108000, 270000, 0, 0, 0 },	/* 720p @ 30 */
-+	{  97200, 242000, 0, 0, 0 },	/* FWVGA @ 60 */
-+	{  72000, 180000, 0, 0, 0 },	/* VGA @ 60 */
-+	{  48600, 121000, 0, 0, 0 },	/* FWVGA @ 30 */
-+	{  36000,  90000, 0, 0, 0 },	/* VGA @ 30 */
-+	{  18000,  45000, 0, 0, 0 },	/* HVGA @ 30 */
-+};
++maintainers:
++  - Devon Openheim <devopenm@proton.me>
 +
-+static const struct venus_resources msm8937_res = {
-+	.freq_tbl = msm8937_freq_table,
-+	.freq_tbl_size = ARRAY_SIZE(msm8937_freq_table),
-+	.reg_tbl = msm8916_reg_preset,
-+	.reg_tbl_size = ARRAY_SIZE(msm8916_reg_preset),
-+	.bw_tbl_enc = msm8937_bw_table_enc,
-+	.bw_tbl_enc_size = ARRAY_SIZE(msm8937_bw_table_enc),
-+	.bw_tbl_dec = msm8937_bw_table_dec,
-+	.bw_tbl_dec_size = ARRAY_SIZE(msm8937_bw_table_dec),
-+	.clks = { "core", "iface", "bus", },
-+	.clks_num = 3,
-+	.vcodec_clks = { "vcodec0_core" },
-+	.vcodec_clks_num = 1,
-+	.vcodec_pmdomains = (const char *[]) { "venus", "vcodec0" },
-+	.vcodec_pmdomains_num = 2,
-+	.opp_pmdomain = (const char *[]) { "cx" },
-+	.opp_pmdomain_num = 1,
-+	.max_load = 352800, /* 1080p@30 + 720p@30 */
-+	.hfi_version = HFI_VERSION_3XX,
-+	.vmem_id = VIDC_RESOURCE_NONE,
-+	.vmem_size = 0,
-+	.vmem_addr = 0,
-+	.dma_mask = 0xddc00000 - 1,
-+	.fwname = "qcom/venus-3.0/venus.mbn",
-+	.dec_nodename = "video-decoder",
-+	.enc_nodename = "video-encoder",
-+};
++description:
++  The Venus IP is a video encode and decode accelerator present
++  on Qualcomm platforms.
 +
- static const struct freq_tbl msm8939_freq_table[] = {
- 	{ 489600, 266670000 },	/* 1080p @ 60 */
- 	{ 244800, 133330000 },	/* 1080p @ 30 */
-@@ -1232,6 +1299,7 @@ static const struct venus_resources qcm2290_res = {
- 
- static const struct of_device_id venus_dt_match[] = {
- 	{ .compatible = "qcom,msm8916-venus", .data = &msm8916_res, },
-+	{ .compatible = "qcom,msm8937-venus", .data = &msm8937_res, },
- 	{ .compatible = "qcom,msm8939-venus", .data = &msm8939_res, },
- 	{ .compatible = "qcom,msm8996-venus", .data = &msm8996_res, },
- 	{ .compatible = "qcom,msm8998-venus", .data = &msm8998_res, },
++allOf:
++  - $ref: qcom,venus-common.yaml#
++
++properties:
++  compatible:
++    const: qcom,msm8937-venus
++
++  clocks:
++    maxItems: 4
++
++  clock-names:
++    items:
++      - const: core
++      - const: iface
++      - const: bus
++      - const: vcodec0_core
++
++  power-domains:
++    maxItems: 3
++
++  power-domain-names:
++    items:
++      - const: venus
++      - const: vcodec0
++      - const: cx
++
++  iommus:
++    maxItems: 1
++
++  interconnects:
++    maxItems: 2
++
++  interconnect-names:
++    items:
++      - const: video-mem
++      - const: cpu-cfg
++
++  operating-points-v2: true
++
++  opp-table:
++    type: object
++
++required:
++  - compatible
++  - power-domain-names
++  - iommus
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/qcom,gcc-msm8917.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/power/qcom-rpmpd.h>
++
++    video-codec@1d00000 {
++        compatible = "qcom,msm8937-venus";
++        reg = <0x01d00000 0xff000>;
++        clocks = <&gcc GCC_VENUS0_VCODEC0_CLK>,
++                 <&gcc GCC_VENUS0_AHB_CLK>,
++                 <&gcc GCC_VENUS0_AXI_CLK>,
++                 <&gcc GCC_VENUS0_CORE0_VCODEC0_CLK>;
++        clock-names = "core",
++                      "iface",
++                      "bus",
++                      "vcodec0_core";
++        interrupts = <GIC_SPI 44 IRQ_TYPE_LEVEL_HIGH>;
++        power-domains = <&gcc VENUS_GDSC>,
++                        <&gcc VENUS_CORE0_GDSC>,
++                        <&rpmpd RPMPD_VDDCX>;
++        power-domain-names = "venus",
++                             "vcodec0",
++                             "cx";
++        iommus = <&apps_iommu 0x16>;
++        memory-region = <&venus_mem>;
++        operating-points-v2 = <&venus_opp_table>;
++
++        venus_opp_table: opp-table {
++            compatible = "operating-points-v2";
++
++            opp-166150000 {
++                opp-hz = /bits/ 64 <166150000>;
++                required-opps = <&rpmpd_opp_min_svs>;
++            };
++
++            opp-360000000 {
++                opp-hz = /bits/ 64 <360000000>;
++                required-opps = <&rpmpd_opp_turbo>;
++            };
++        };
++    };
 
 -- 
 2.56.1
