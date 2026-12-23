@@ -1,123 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797997313;
-	b=GoHHrCiNTxoWXuyxI/fpb2wSkkT+nZDGmhJVKWTAD9i52VQCdvwjqN/ZF6OJbXvLEBX/
-	 C2Huzb6ucEuzjpw0ZaS8uvIGFGLca6zO+Zc8sSk6vCyek4PG2xpCCue969O27JIvM5Kr0
-	 62cRFflkZLa9cV9Vlav3cKDon9L/TjwrvESCjgnOj1aWCaWecUcDixM8Go5v1B+NKTjMB
-	 YLllngtHZWtIro/npkPllEWFaEY90S/3tYVbN9vyoPtyGmklE3k5QodNm1xiDE03JuH43
-	 i6D2KyV+ZCw2+j27LHRxHLq4WlQqbjQLjHFg/NQR52OjLoRXlMGlFl6qflNjnvsMQaQ==
+	t=1797997320;
+	b=gTRhAy3tcMUo8fzThDip6jAoMAF+PQJ9XNnofISzxdjLW0bjp8XGoyzUUN1bcY69Nzp+
+	 bWLm9M9ihrW93U7mYebQ0rabbS63rVVS2Lh6uu36+TXgbIu2iaLtLbqVM05s9aAPnhrYc
+	 ZQ3zmAzzJubxU9lTEszD8gg0QdV7pomon2I0X+CDWia74TflStcmdTpKETIaiimt/VPul
+	 z4VerwG7TS5w45/z5WuiTlsOWzjQrAddUnnyzThEo9IDD5YSwYZkHj3TpJihjriwmZ0Nq
+	 HqHsy1sTECE0/QmKyN5FKkSlEP3nHRqCEfEVJofEL0lSWakuk0STHqsfKuPoQJCLypQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797997313;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=vn1mqGjgCyXftT4OyenQiF8mpNXizKT8r0Z6taJ4sEA=;
-	b=MZGo+jojjsCE5EIqNXJZuUUGIVu1E+/a7DxbI+BCBYRfQyIHyx5d0o76aesmgVOQXjTh
-	 zlhq/x1cTa1P2iV73Z2Ap+JOs8rE4LEXVaKY82ENNYgeQVscz/Ewn47Lbv/83uNy+OV+D
-	 NpBD0LJrqn7iR9BOCeMRme1EXreznzfmaBvGAGQgszbrQRwdygFXOtzdc3yMvn3cvhjgQ
-	 nhR4higvu3ND5BobrMOqgwUw+ny1HnM2qZGUR1PL5k5BqemCPseiTB7NHAMulAWOnfOdP
-	 1fo0PCgToWt+GqW92T+KKu1p67jRppuxq1j5VR0jAKnvey51IqLGurk///NkiOuftug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797997320;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=04/u92SuqkE5N3RQPS60tH/8YlXd+s+lU0ueAMIoC44=;
+	b=dH0w9gs4hCRAzzHh9kCM+FMtldezfQQSdr8fVLbMCd2uWefrg33bXv6B52L/I1rm+iZv
+	 iFkaCq1PsojTpSg6+ibLReqAw6jg2gT6UUnnwQE1FAv2YDDWpxgKXt8NEbIy9vWlVqNVD
+	 mhoynSpCdwIq19OftFUazP8H+6v8D7qBcqE2y8SjtlDUqJkf5UNF8B2rU3HwPHkGYHI6A
+	 oiYt8PGE09YosfVQuoE/6BYv+Tvqk8wT2Q8RwoqHhOGTo8DJPJBsAtxOyOf3SSivQg8rJ
+	 6A3YcmttKs8KSuZDFbW9YlSjKfLSXxshSSa2oXGSpBM7AZD8RpKXVEnMj02LX9fDRuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=seanlyon.dev;
-	spf=pass smtp.mailfrom=seanlyon.dev;
-	dkim=pass header.d=seanlyon.dev header.i=@seanlyon.dev header.a=rsa-sha256 header.s=fm2 header.b=Z7HvnySz;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=j3hn2yKE;
-	arc=none smtp.remote-ip=103.168.172.149
-Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=cjojuF46;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E048606A33B
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:41:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E048606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=seanlyon.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seanlyon.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEED4606A334
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:41:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEED4606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=seanlyon.dev header.i=@seanlyon.dev header.a=rsa-sha256 header.s=fm2 header.b=Z7HvnySz;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=j3hn2yKE
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.phl.internal (Postfix) with ESMTP id BFC06EC04A0
-	for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:41:51 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Tue, 22 Dec 2026 22:41:51 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=seanlyon.dev; h=
-	cc:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm2; t=1797997311; x=1798083711; bh=vn1mqGjgCy
-	XftT4OyenQiF8mpNXizKT8r0Z6taJ4sEA=; b=Z7HvnySzo4+/lo3Gm/qpnmO5+b
-	ZXXNTwXIotVBlwtPlrVnAs/Nbo992Z2f/Wyj5fip8PYDZnDWXLLvMCcz2JAeOgpD
-	3flH2f9zFF2Nt4iC7B7nTnUCUxTJOp0e+iG0UtI1VmwEDiEiOolTGMGlGJ2XEgUT
-	uhuVYuT4MdRTA3cp6FDmiZP7EUQTyXKMFRk2gk1kXsb/NzcN15drhBqb6Dt5aZdy
-	kPMY6+gieSspUVTwOh7eQLFijeVSO+wNfEC4gMoEUe9+AQoGer2ZNt084dDE2c6T
-	IU3Jg6lVTQIdDtPFrVfh/egAGpSRe8v6Xi86kz9e4+YVToD9zWuEa8NItNxQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797997311; x=1798083711; bh=vn1mqGjgCyXftT4OyenQiF8mpNXizKT8r0Z
-	6taJ4sEA=; b=j3hn2yKEnfj5NIUYWq5/+OoX5ms+bALvPV5RH5Boj6Qv7V/0IzA
-	qL34pdq9r09rzLrhUPoTW0rMU5NXK1HRFtaNMtVsTp7EBPFei5I31CFEm0ekDGxh
-	7d45UmMOF+n9yatqhXQr853jiQ0iF8Pec0fQ35KpYa0S3Fm189PzeJigcF9yVNDU
-	UZzt3jJBjyPdxm7gVb2qGEzwmqSh4kLfdHrh6eaXQQniD4jUnsGrvSHXJXXqiGLv
-	5zMoPkBlYKaIJFjmq5h3yyhsD74sjoBiH41E/iAJYRTWJPFxH1Tzt5W2re94B2v0
-	9KVwupgqPlERN/QoasvBDwzvdeOJerJ/sbg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=seanlyon.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797997311; d=seanlyon.dev;
-	mf=PHNlYW5Ac2Vhbmx5b24uZGV2Pg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:uDMxc7jx7eN2YoTWIGyjyt30zBe7585KGzQY1bXa5K/Rlgp
-	fSLpZcGp5Qa8knKpOv2HXrsBmqaLsfjk3uTu4AotaxJKLdFtRL5AcDjEKO92mRZ/
-	ygwg67rGNfZX3BstPe7GA17pzTehbif6rdpbBbdECZPHVhUm/iipH5L63HOB/A3R
-	1+HB0+jrlA/1HV02n/aCxTtNYEql51a6N2tYsiKrpEaIwWiwlW9IQ0VtwV9+ZQGi
-	vxmdiEKD1b9ZfAhrQislbgcG8hSjWJrl6RRcA3aEem3R7Qcs3A1wc36yxFiahmmZ
-	KX31EJWQJhgfq5uwqYuV49zTCNi/BM18yoTLOzQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:PbRET+G7JL+x5xLIOEvWsZcFodrnR39FEyXlb0Tq6CA=:cW1/wFgq2mYml6JuoAQ4XCSFG7cOJQtWOtBZbWwQ0RQ=;
-X-ME-Sender: <xms:_0Ira7E4PjHSKQWJOD93oa9MeP1NYl1dWKI0unuLuuJ5CAIHCsIPEQ>
-    <xme:_0Ira0N4nHuBUo2Bgddj-updE_u-stwLG_pkUhiy2ugDIJA_PxA6asqoW9o9tu_1F
-    SoXej64ydbnPw7yz81qNiKt5EJQsvTw5wxL6IH15ajGuhI3jfMnrV0>
-X-ME-Received: <xmr:_0Ira4pNgzaOJ2H_oUTajeGwHZxuK7hS-7rHA1RcX4ejjwKqs9-s6rqloOuMJ9J9XQVVHRGZ3gtZXRQBub3o-rahGO1xmeWXf9RNznOv8kedo3NY>
-X-ME-Proxy-Cause: dmFkZTFqTLdMujE5uE5mki62TnfqhobgD3nDd/LFZSajZolC8OT8uePydBFCXuv62mhUfX
-    Vi51ciWThwabpQipJKn5mjnjYeZ4ZfVgrlJKJKvOWk8dJbE8JrIGxfXHOz/lGOUOdK5agF
-    E3hMUG+BT77HirhhD3VcPseHRjHzeQZESb0blH/l8j6TXYmiChdrfauofDNvGqhRRzyisz
-    gRVRXxg55zvK1apCWbAWdOQzHT7LEQErvlHE53HZluBa5sm5tBTm0XXyyEplcc5pEm+Nyv
-    QmB4hkGxqGkq+v5AMjCOVS4U9Wi/Z/ul3Aeu7VouXT+CExmQJxWmnXPBzBXd3orKoOwbB4
-    m2ThzIPbU7z01pLj6vo5RWyFO47zApV9ojDBA9cgNLCYQrk6uZcXPRKENT2kub5Uz72F2i
-    YGlO8wda1II2oEqZ3wVpATqg0XWZsd34lEoItI9a7rB0iSBE5r/4iNopRr/W39a28OhSmx
-    KsBG2prDwieNju4lGO4smSlk/CPKD0cmiu7EW3DHqx6wThMC55QwPMxHfG5Agg1qxEkVST
-    u32UE/SW/Cv7yCv0GeVZc+HsPJy3pxX6qQMsr0yOB/6b9WuaxZ9Szm+yw3G7HLVT8vW5os
-    PHAFNKE95mRcIsfB5POcIYdLYEmtOI8/tt5W2LNSUWzVtTI1exj3bSSggJ5g
-X-ME-Proxy: <xmx:_0Ira9DpPKh9PotdhkpHgucukPUdNzPCPfTU9byDHR0UWGBjUnzDrg>
-    <xmx:_0Ira5MmLMMC8YQBAymGt-Aueg7Fgm2h9vJAEsHTShn5NpkHcpBwXQ>
-    <xmx:_0IrazAVVI4fwTHcvj5-XyvNBN03LkLsevoUz5Z_-Z_CfUEwpukFgg>
-    <xmx:_0Ira_9G4FaOAnw__pchj1VCKJjkqSfACME2dFkSxVvcOXvA3D6J-Q>
-    <xmx:_0Ira2poZ4lL5Jtw-9b3L3Vmut0EFkPvNY-1idd1m5n5pWlI5TFUmfMk>
-Feedback-ID: i07c64b5b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 22:41:50 -0500 (EST)
-Date: Tue, 22 Dec 2026 22:41:50 -0500
-From: Sean Lyon <sean@seanlyon.dev>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
-	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
-	patches@kernelci.org, lkft-triage@lists.linaro.org,
-	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
-	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 7.3 000/359] 7.3.11-rc1 review
-Message-ID: <aytC_uyhKjJ-9UF_@ncase>
-References: <20261221155105.993400613@linuxfoundation.org>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=cjojuF46
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so684851b3a.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:41:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1797997319; x=1798602119; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=04/u92SuqkE5N3RQPS60tH/8YlXd+s+lU0ueAMIoC44=;
+        b=cjojuF46hQR4+8t8Zn3XpSG5BWEc8x9eyWcQpTDQ7x0bTTwkBDzMzXx7qSm1Tm/ke2
+         X7ijtGg3XACLTZ3WMBuNbk6fYUlA+eWhFGU8fwh7WQ3rFYFv+uTm09Hrz1ILjnNjSB7x
+         pbKD53GzvbloE+Fsgoa0PtYa/bW8gFiBK/r+4JwKiG0vGYi78uCl/oIV6/PDGjPIqDsE
+         irSXymJJDLkyMQ9k8YkwCHEaxq265I13tu6DjNCTkqLyV91YXNZuAQgO1+KqINR0ADMI
+         Ap5WThPqsivDDZBir7jCsIELZ8jdMyyjFJcvEzqlQ1gJFFcCCistum9isHbRsmVg8tmC
+         JsNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797997319; x=1798602119;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=04/u92SuqkE5N3RQPS60tH/8YlXd+s+lU0ueAMIoC44=;
+        b=bK49rSg73WJcoBtWduT3LgYQ6VPxFrFZ2Bol6Apy0BT99gjcZMnDFUO3217e6RArWa
+         kuPEYb4LVlEYYRnOjHy7BF5qh4KHL5pIB2AJKo3kWn5uX3p2WYxRLIXdMgqH4evl80Zq
+         TIeDb0lAcEJJu9eWtq8KVbghVp40lzDARxpVo/BirDHLOTBgsaJ+WLw5M2hpdG/w49L9
+         GSJV5Z2tmVnuXJ5+0OlaWrApKXFm46PBphSwpnEz1UuBN3zRbgHcs7ahFNGrxi5PUUSq
+         PMCWnsqP4/RobD0dS9KLGPDZRKKCQkbWmLgQhR7LJhuvhNiP9ajW+f6Pjr2lU6DriEKg
+         fgrw==
+X-Forwarded-Encrypted: i=1; AL+hErHF6OFAqZBCN4qa2RmFh5O3HISsSbfB9sFO/0CHO1fatCrqzXDgQWw40iB5cdBWdYopExhQpNe1Ab7XYCY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0PJ8oIxpszIvNSgL7QDvpgfaCKmhlRGI/UQFkkjulGnUdUQAL
+	N27Jenqqup16/R2+8xfV8g5PeCKzZ+IwvpRewXlC3KwSn/HoA06R2ry2wWH155W0Pf0=
+X-Gm-Gg: AZFdTZfbOgOsankwLbrEOxmSWKGEagUFJBuMkiEfnwQfFOEvkRYNA3gFKlouWLiu0o9
+	AvXPAAWeL6Jz61T6bl6z4L2d7ci1NJp+GshPHJstRWa1h5RRqv5zdvMwEy2XpPSfDFXpltjE3pG
+	TZc0RP1Ud72FsRFW7z4dL1EbPNqELiXADh5fcMGM7CLy99waZ2x5a1irXqZyZnm6gjoFgL+q9HD
+	rc3VT9KHYktYklvSfioKPRjFkL4BqBovMhVeYe3TzkFZ4oCj7MUn2Ij3LaK7qEdSjEQ2FIrBO94
+	Slas05l4vfIJhj8cfzfkTQvJjS9/nq4vN1gxlZ6/CY4QHs9IUJtT048+55xv27EwScpSJMVGIW3
+	YqH3YOf5CvKBujF1BugJXuY6YruPmD+1wNxyaoOrIp1kxkQ+/qaHOZTPGLrDtEM7rZ6ACtoltRQ
+	vRTLDIzOTjyubb4zgRY1wYk/d3MM+gHjIiigIiSjsQuT7z+puqOkikW6GtdpUQbQcOmAJm+EVoH
+	IJjcsuznfBQzfc48umEfOYj5xiBkE4+4ZfN0Rt9AGIR0IZmGymRHB36ok+a54GM9TXNclefY605
+	gBX9iMXwsqU3JIskzNJgkuN2y9VqRQwqBoOTA4uUQEuUO9wXFhUCGD48aiXE7pJDgU5+6y+CmMc
+	ymV9gDZdjiKJcZMTFdEpAfwEvFWnrn0kQm4M=
+X-Received: by 2002:a05:6a00:f87:b0:8f2:3cdd:b8a9 with SMTP id d2e1a72fcca58-8f274b9f4afmr3403327b3a.6.1797997318834;
+        Tue, 22 Dec 2026 19:41:58 -0800 (PST)
+Received: from FR9WL0RHKY.bytedance.net ([139.177.225.241])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.41.49
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 22 Dec 2026 19:41:58 -0800 (PST)
+From: Yunhui Cui <cuiyunhui@bytedance.com>
+To: tony.luck@intel.com,
+	reinette.chatre@intel.com,
+	ben.horgan@arm.com,
+	james.morse@arm.com
+Cc: Dave.Martin@arm.com,
+	babu.moger@amd.com,
+	fustini@kernel.org,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	fenghuay@nvidia.com,
+	shuah@kernel.org,
+	skhan@linuxfoundation.org,
+	corbet@lwn.net,
+	rdunlap@infradead.org,
+	brendan.higgins@linux.dev,
+	david@davidgow.net,
+	raemoar63@gmail.com,
+	x86@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	kunit-dev@googlegroups.com,
+	linux-doc@vger.kernel.org
+Subject: [RFC PATCH v2 15/25] arm_mpam: Unbind a request PARTID from a policy entry
+Date: Wed, 23 Dec 2026 11:39:10 +0800
+Message-Id: <20261223033920.69380-16-cuiyunhui@bytedance.com>
+X-Mailer: git-send-email 2.39.2 (Apple Git-143)
+In-Reply-To: <20261223033920.69380-1-cuiyunhui@bytedance.com>
+References: <20261223033920.69380-1-cuiyunhui@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,24 +122,168 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 04:48:20PM +0100, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 7.3.11 release.
-> There are 359 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+A policy entry can be reused once its requests have been redirected.
+Restore identity mappings for retired legacy PARTIDs and the default
+mapping for retired extended PARTIDs before releasing the old binding.
 
-Built, booted, and tested on hardware for x86_64:
+Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
+---
+ drivers/resctrl/mpam_devices.c  | 83 +++++++++++++++++++++++++++------
+ drivers/resctrl/mpam_internal.h |  1 +
+ 2 files changed, 69 insertions(+), 15 deletions(-)
 
-- AMD Ryzen 9 5900X, Nvidia RTX 3080 (nouveau)
-- Intel N100
+diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+index bce7a91b0..e2d57a5c5 100644
+--- a/drivers/resctrl/mpam_devices.c
++++ b/drivers/resctrl/mpam_devices.c
+@@ -3160,6 +3160,17 @@ static int mpam_access_policy_map(struct mpam_msc *msc, u16 reqpartid,
+ 	return ret;
+ }
+ 
++static u16 mpam_legacy_partid_max(void)
++{
++	return READ_ONCE(mpam_partid_max);
++}
++
++static u16 mpam_retired_intpartid(u16 reqpartid)
++{
++	/* Only the legacy range is safe for an identity mapping on every MSC. */
++	return reqpartid <= mpam_legacy_partid_max() ? reqpartid : 0;
++}
++
+ struct mpam_map_change {
+ 	struct list_head	list;
+ 	struct mpam_msc		*msc;
+@@ -3230,14 +3241,15 @@ static int mpam_commit_policy_maps(struct mpam_component *scope, u16 reqpartid,
+ 	return scope->policy_mapping_failed ? -EIO : ret;
+ }
+ 
+-static int mpam_bind_policy_scope(struct mpam_component *comp, u16 reqpartid,
+-				  struct mpam_policy *policy,
+-				  struct list_head *mscs)
++static int mpam_change_policy_scope(struct mpam_component *comp, u16 reqpartid,
++				    struct mpam_policy *policy, bool unbind,
++				    struct list_head *mscs)
+ {
+ 	struct mpam_component *scope = comp->partid_scope;
+-	void *target = policy ? (void *)policy : xa_mk_value(0);
+ 	struct mpam_map_change *change, *tmp;
+-	void *old;
++	struct mpam_policy *previous;
++	void *old, *target;
++	u16 intpartid;
+ 	int ret;
+ 	LIST_HEAD(changes);
+ 
+@@ -3252,27 +3264,54 @@ static int mpam_bind_policy_scope(struct mpam_component *comp, u16 reqpartid,
+ 	if (policy && list_empty(&policy->configs))
+ 		return -EINVAL;
+ 
++	/*
++	 * A live group selecting the default is tracked for replay. A
++	 * retired group restores its unused mapping without a replay record.
++	 */
++	target = policy;
++	if (!policy && !unbind)
++		target = xa_mk_value(0);
++
+ 	old = xa_load(&scope->policy_bindings, reqpartid);
+ 	if (old == target)
+ 		return 0;
++	previous = xa_is_value(old) ? NULL : old;
+ 
+ 	/* Reserve metadata before touching registers. */
+-	ret = xa_reserve(&scope->policy_bindings, reqpartid, GFP_KERNEL);
+-	if (ret)
+-		return ret;
++	if (target) {
++		ret = xa_reserve(&scope->policy_bindings, reqpartid, GFP_KERNEL);
++		if (ret)
++			return ret;
++	}
+ 
+ 	ret = mpam_snapshot_policy_maps(scope, mscs, reqpartid, &changes);
+ 	if (ret)
+ 		goto release;
+ 
+-	ret = mpam_commit_policy_maps(scope, reqpartid,
+-				      policy ? policy->intpartid : 0, &changes);
++	if (old) {
++		u16 expected = previous ? previous->intpartid : 0;
++
++		list_for_each_entry(change, &changes, list) {
++			if (change->old_intpartid != expected) {
++				scope->policy_mapping_failed = true;
++				ret = -EIO;
++				goto release;
++			}
++		}
++	}
++
++	if (unbind)
++		intpartid = mpam_retired_intpartid(reqpartid);
++	else
++		intpartid = policy ? policy->intpartid : 0;
++
++	ret = mpam_commit_policy_maps(scope, reqpartid, intpartid, &changes);
+ 	if (ret)
+ 		goto release;
+ 
+ 	xa_store(&scope->policy_bindings, reqpartid, target, GFP_NOWAIT);
+-	if (old && !xa_is_value(old))
+-		((struct mpam_policy *)old)->nr_bindings--;
++	if (previous)
++		previous->nr_bindings--;
+ 	if (policy)
+ 		policy->nr_bindings++;
+ 	goto free;
+@@ -3287,15 +3326,29 @@ static int mpam_bind_policy_scope(struct mpam_component *comp, u16 reqpartid,
+ 	return ret;
+ }
+ 
+-int mpam_bind_policy(struct mpam_component *comp, u16 reqpartid,
+-		     struct mpam_policy *policy)
++static int mpam_change_policy_binding(struct mpam_component *comp,
++				      u16 reqpartid, struct mpam_policy *policy,
++				      bool unbind)
+ {
+ 	lockdep_assert_cpus_held();
+ 	if (!mpam_is_enabled())
+ 		return -EIO;
+ 
+ 	guard(srcu)(&mpam_srcu);
+-	return mpam_bind_policy_scope(comp, reqpartid, policy, &mpam_all_msc);
++	return mpam_change_policy_scope(comp, reqpartid, policy, unbind,
++					&mpam_all_msc);
++}
++
++int mpam_bind_policy(struct mpam_component *comp, u16 reqpartid,
++		     struct mpam_policy *policy)
++{
++	return mpam_change_policy_binding(comp, reqpartid, policy, false);
++}
++
++/* The caller has moved the CPUs and tasks off this request PARTID. */
++int mpam_unbind_policy(struct mpam_component *comp, u16 reqpartid)
++{
++	return mpam_change_policy_binding(comp, reqpartid, NULL, true);
+ }
+ 
+ static char *mpam_errcode_names[16] = {
+diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
+index f25c5ec5d..3c87051c5 100644
+--- a/drivers/resctrl/mpam_internal.h
++++ b/drivers/resctrl/mpam_internal.h
+@@ -542,6 +542,7 @@ struct mpam_policy *mpam_alloc_policy(struct mpam_component *comp);
+ int mpam_free_policy(struct mpam_policy *policy);
+ int mpam_bind_policy(struct mpam_component *comp, u16 reqpartid,
+ 		     struct mpam_policy *policy);
++int mpam_unbind_policy(struct mpam_component *comp, u16 reqpartid);
+ int mpam_configure_policy(struct mpam_policy *policy, struct mpam_component *comp,
+ 			  const struct mpam_config *cfg);
+ 
+-- 
+2.39.2 (Apple Git-143)
 
-No regressions found.
-
-Tested-by: Sean Lyon <sean@seanlyon.dev>
-
-Thanks!
-Sean
