@@ -1,67 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798053565;
-	b=wbXay1shQ4IGPIjmCEWzhW+sIdZ90wT/nOrAjC10hIrCicXKJrgd4hRS0lvD2lCdgkz3
-	 Esn8wWWMGjgqNy7iO/lEr22QsZAzbRDSBkyrzFY+xBSWSbVfTvJJZ5xmh1jJhRJs6HLgy
-	 mnoDrTLPfDXs6i7ew5wygm6KQhI4b10IhiXxyCXnJgVqHP/ILI/1a/3sXAPQEJpTs538R
-	 XajrHNCOyT7OBOsecR4LJkOLmJgWJYmUslka4Ph7N4PGAAcZ1ils5qxQQ8/jS1Tay2Pxy
-	 b8OouqQW5kRa0CHaZvRNF/X/B7xsyKyFUSU9glXcp6pe9i4fWdYStBC89MBDNogxQJg==
+	t=1798053784;
+	b=LPOq7OxtpRtzt7wXxLu5gRJNkuYeaNrzSlNCy+wfcgIscNgUl8YSR1NPom3Lzv2e42gP
+	 byQweAYprjiIsRkB6h/5kukzNHYoV7gXeLlD+UGDvdQZqo0iiEgF/pGFaygoY9qs+vE23
+	 j61PpA3a69EfaHdUVswRfsjj0QxOkiRcBo9G3WhifMP6ZZO6PHan8Vq3J7rHuNrzvKln/
+	 1sf42WWu72aqGemYD4G7qaIcz/fGM6RnKKoP5kjCW55n/uF+FrlacYxPcgwGo7yuWSN5g
+	 gg2oV4wnlb3HMvNw4W0Al2eQp05y/mEAGaeUtt1iPLzXgyqGJoN8WVEyz62umxqcVtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798053565;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=7VgqIE0bPXODYmahFNGxF8BZWoSkDx4QbRKdHEE1d6c=;
-	b=QTdpcJ42tOvgUNEvdC2/xU5rFNa5z2qsPZ+bLPOzmwEVGuTvcXUnnNeHsXxH6jdfKnyV
-	 xvzXbLGoY+zVbAtu7egSIWRhJvb6YPXfrQjrwiTT2inVahin9rWmwG2rJOKMUDV1sbIJI
-	 8XsvACUnYAJHDleXi7/yEfelsr+6qxdsamaFyjIPRUDJnL5tZxDvNLWk+GeyFmnLRPWKy
-	 frEslwQJOr3FzKSuQ8FO9ri6eQEcke0fvbNiLU4ClKag4a7CdTRgSJ3iJ9KcQKWJrmhR2
-	 MbntE2JaOAY9op6vho4GlW6tsAVrgyXpU6S8YHWR19EJPbG+vYy7l1WATDcR3ajObWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798053784;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=WaFcStHd2LMzkakpN7R+i76lnTggBgCrjLbtqYYnvhY=;
+	b=OEjuLiBAUmbcrNboIdpAap1HK6PUVdGdorQdOb/TWDIT0OZAyH5Vo0kcsqfngklJ40zG
+	 Rsk6XUBMccgev3/BjEL/XSMRJ9l+cWg2PIXMGZPx7X4OGMRqJ7nmLxxeXuPrFEtys+P5k
+	 S0C3b7tcSry3gjkKC8YOLAY7Lby8OdEC0p8+9P4NUTKD7+BIa7FL4DvnLPMtWSdVfGpWi
+	 sp2VZsL64Hx0gToFV1wTm0tRvQrJSicBERzW85HZAcS2MMsjoPd8LrnVjIvBgg79xEV06
+	 SYH2qSro+vYQJUiktzc5VU6kVEOInaw+eS/Z9D9n1CWDoQuApOT/MWwY2Q9A21hXYhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="XqV+zCU/";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GnBrDRk+;
+	arc=none smtp.remote-ip=95.215.58.24
+Received: from out-24.mta1.migadu.com (out-24.mta1.migadu.com [95.215.58.24])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0D30606A336
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 19:19:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0D30606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC54606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 19:23:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEC54606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XqV+zCU/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798053563;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=7VgqIE0bPXODYmahFNGxF8BZWoSkDx4QbRKdHEE1d6c=;
-	b=XqV+zCU/NA0N3o29tNUcBILtkHWq6fkfl0/EF1UAPWHcVv2Z/yXig/0FB8MjlFGToaoj9M
-	Ml5VFRsJJzEXgPiY81YM7CxyvLqucZuI5FA37Nhj/1zkbQjDiU712QxhPrUfS5e73M+leV
-	x6bd1POQbeaTpRTZM7RX0V6iLwaN5xs=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-126-ZX9CwduvOACIFpNj_lXDlA-1; Wed,
- 23 Dec 2026 19:19:19 +0000
-X-MC-Unique: ZX9CwduvOACIFpNj_lXDlA-1
-X-Mimecast-MFC-AGG-ID: ZX9CwduvOACIFpNj_lXDlA_1798053557
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 40BF1180034A;
-	Wed, 23 Dec 2026 19:19:17 +0000 (UTC)
-Received: from [100.90.222.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id ED6B61956088;
-	Wed, 23 Dec 2026 19:19:13 +0000 (UTC)
-Message-ID: <5d2fe160-6d96-4b01-98a1-257963c93d9c@redhat.com>
-Date: Wed, 23 Dec 2026 20:19:12 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GnBrDRk+
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=BRIeyQhILzO+9eCeFrgcJdGO3si7LnM63QBE+35IUIM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798053782; v=1; x=1798658582;
+ b=GnBrDRk+XT4pqvuewfrhJA8mbweoLGyePaOp0dwYfmxYztSAOhbsWf+iwWZh82crNmijeAmZ
+ +vnzh2lfYFR0BG+dKqP6rBSM25YtjNS+Yln2dFND5D1MCQxkvonWSQW5gCS5tBXx297JgH46u4T
+ qrCvWn37bxL0hUGgar0+459Q=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id d820e34e5068f16f;
+	Wed, 23 Dec 2026 19:23:02 +0000
+X-Mizu-Trace-ID: d820e34e5068f16f
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 23 Dec 2026 19:22:57 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: soovwv@gmail.com
+CC: alexander@mihalicyn.com, brauner@kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, ptikhomirov@virtuozzo.com,
+ stable@vger.kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_nsproxy=3A_restrict_setns=28=29_?=
+ =?US-ASCII?Q?via_pidfd_to_the_caller=27s_pid_namespace?=
+In-Reply-To: <20261222145312.54636-1-soovwv@gmail.com>
+Message-ID: <70D6E817-8630-4309-8A9F-CE4C49BFD1D2@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,87 +65,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] KVM: x86: Read YMM registers only after checking that AVX
- is usable
-To: Sean Christopherson <seanjc@google.com>,
- Kyungjae Lee <holyting07@gmail.com>
-Cc: tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
- dave.hansen@linux.intel.com, hpa@zytor.com, kbusch@kernel.org,
- x86@kernel.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261223143206.390740-1-holyting07@gmail.com>
- <ayvf8hQYztBIo4Hn@seanjc-mac.roam.internal>
-From: Paolo Bonzini <pbonzini@redhat.com>
-Content-Language: en-US
-Autocrypt: addr=pbonzini@redhat.com; keydata=
- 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
-In-Reply-To: <ayvf8hQYztBIo4Hn@seanjc-mac.roam.internal>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On 12/23/26 15:51, Sean Christopherson wrote:
-> On Wed, Dec 23, 2026, Kyungjae Lee wrote:
->> Fetch YMM operands in x86_emulate_insn(), after the CR0, CR4.OSXSAVE and
->> XCR0 checks, instead of in __decode_register_operand().
->>
->> KVM reads YMM registers with VMOVDQA, which takes a #UD if AVX isn't
->> enabled on the host.  The guest can set XCR0.YMM only if the host supports
->> it, i.e. the XCR0 check in x86_emulate_insn() also protects the host, but
->> KVM reads the registers while decoding, before that check.  As a result,
->> decoding a VEX.256 instruction on a host without AVX takes a #UD in the
->> host kernel.  And because kvm_fpu_get() disables softirqs on non-RT
->> kernels, the oops panics the host even with panic_on_oops=0:
->>
->>    Oops: invalid opcode: 0000 [#1] SMP
->>    RIP: 0010:__decode_register_operand+0x2ef/0x350 [kvm]
->>    Kernel panic - not syncing: Fatal exception in interrupt
->>
->> This affects CPUs that don't support AVX, and CPUs where the kernel
->> disables AVX, e.g. with gather_data_sampling=force on a CPU that doesn't
->> have the updated microcode.
->>
->> Follow the approach used for MMX operands, which are also fetched only
->> once it's known to be safe.  XMM operands aren't affected, KVM reads them
->> with MOVDQA.
+On 22 December 2026 14:53:12 GMT, soovwv <soovwv@gmail.com> wrote:
+>pidfds can cross pid namespace boundaries: a task can obtain one for a
+>process outside of its own pid namespace hierarchy through SO_PASSPIDFD
+>or SO_PEERPIDFD, via SCM_RIGHTS, or through file descriptor
+>inheritance.
+>
+>Commit ee8323fdc827 ("pidfd: restrict task access ioctls to the caller's
+>pid namespace") made the pidfs namespace ioctls fail with -EREMOTE
+>unless the target is visible in the caller's active pid namespace, and
+>commit 0a5864ad213c ("pidfd: restrict pidfd_getfd() to the caller's pid
+>namespace") did the same for pidfd_getfd(), following the rule that
+>operations which hand out resources of the target require this [1].
+>
+>setns() with a pidfd attaches the caller to the target's namespaces.
+>validate_nsset() only performs the ptrace access check, which does not
+>take the pid namespace relationship between the caller and the target
+>into account. For a pidfd whose target is not visible to the caller,
+>PIDFD_GET_USER_NAMESPACE, PIDFD_GET_MNT_NAMESPACE and
+>PIDFD_GET_NET_NAMESPACE fail with -EREMOTE, while setns() on the same
+>pidfd with CLONE_NEWUSER | CLONE_NEWNS | CLONE_NEWNET succeeds.
+>
+>The pidfd_getfd() submission noted that setns() accepts such pidfds and
+>left it alone because it requires CAP_SYS_ADMIN over the namespaces
+>being joined [2]. That requirement is met without any capability in the
+>caller's own user namespace when the target is in a user namespace
+>that is owned by the caller's uid and is a child of the caller's user
+>namespace: CLONE_NEWUSER is installed first and the remaining
+>namespaces are checked against the new credentials.
+>
+>Apply the same rule to setns() and fail with -EREMOTE unless the target
+>is visible in the caller's active pid namespace. Callers in ancestor pid
+>namespaces are unaffected. As the check is done before the task lookup,
+>a reaped target outside of the caller's hierarchy answers -EREMOTE
+>instead of -ESRCH.
+>
+>I led this work and used an AI coding assistant as a tool, including for
+>the patch and this changelog.
+>
+>The problem was reproduced in a QEMU guest on c912c0c963de, and the fix
+>was tested there. Of the 39 pidfd, namespaces, pid_namespace and
+>filesystems/empty_mntns selftests, 38 pass both with and without this
+>change. clone3_empty_mntns_test fails the same subtest on both kernels.
+>
+>Link: https://lore.kernel.org/all/20260925-gewischt-auftrag-tierzucht-c153cb3f9f74@brauner/ [1]
+>Link: https://lore.kernel.org/all/20261117152332.1221-1-arpe1618@gmail.com/ [2]
+>Fixes: 303cc571d107 ("nsproxy: attach to namespaces via pidfds")
+>Cc: stable@vger.kernel.org
+>Signed-off-by: soovwv <soovwv@gmail.com>
+
+real name, please, unless.. hmm there's like a new rule or something
+allowing pseudonyms.
+
+>---
+>
+>Notes:
+>    -EREMOTE is a new error for setns(). The check is done before the task
+>    lookup and before the ptrace access check.
+>    
+>    On whether this should rather follow procfs: in the test the caller has
+>    its own procfs instance for its pid namespace, so /proc/<pid>/ns/ of the
+>    target is not reachable for it either.
+>    
+>    A reproducer goes to the maintainers separately.
+>
+> kernel/nsproxy.c | 3 +++
+> 1 file changed, 3 insertions(+)
+>
+>diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
+>index 2dcf105..0c17b87 100644
+>--- a/kernel/nsproxy.c
+>+++ b/kernel/nsproxy.c
+>@@ -410,6 +410,9 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+> 	struct nsproxy *nsp;
+> 	struct task_struct *tsk;
 > 
-> Paolo, is this the fix you had in mind?  Or were you envisioning something more
-> comprehensive?
+>+	if (!pid_in_current_pidns(pid))
+>+		return -EREMOTE;
+>+
 
-Yes, this works for me.  I've applied it to kvm/queue.
+we don't need this, NAK, 
 
-Paolo
+setns() already does ptrace_may_access() right below
+this, and joining still needs CAP_SYS_ADMIN over the
+namespaces. A pidfd handed to you over SCM_RIGHTS or
+SO_PASSPIDFD is meant to work when you cant see the pid
+in your own pid namespace, thats half the point of it.
 
+The userns case isnt a hole either. Namespace owned by
+your uid, child of yours, just of course you have CAP_SYS_ADMIN
+in it once CLONE_NEWUSER lands first. Thats simply how setns()
+install order works, not no "bypass" crap..
+
+pidfd_getfd() hands out fds from the target, the ioctls
+hand out namespace fds, setns() moves you, with checks.
+Different thing. This just adds a new -EREMOTE error,
+turns -ESRCH into -EREMOTE for reaped targets, and
+breaks cross pid namespace attach people pass pidfds
+for, which in my opinion is simply unnecessary, sorry.
+
+> 	/* Take a "snapshot" of the target task's namespaces. */
+> 	rcu_read_lock();
+> 	tsk = pid_task(pid, PIDTYPE_PID);
+>
+
+--- Thanks!
