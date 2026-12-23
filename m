@@ -1,79 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797995651;
-	b=HhWtTe0IBw49aLXulWYlQfUAYi12lFT1EKY0QCgXtBX3uyivUBW8pP0emitu9BC6PQgy
-	 0cUboEZ6F7sY3E1XekyTPxt9pNA0mCMtelCgY6hLw12VHwJYnnotzxwzf1NIaeBWP1wOM
-	 CuOVMzsJ8ogOugFYJI6OOY9pO02MBjueBRsP6hMBUKoySJ9L6/M0l3ZgZAg4/RxCWHHsn
-	 lM+Kv6jAraHfMjofhnKQTwbGa8DwMdGZwIFhnq1gLmmlooeeTFy0HusJffMsWMVcSflin
-	 NssV9MvGQE8qkYGYWbw4vrzPMCpd7WZyHXqDs0x4KJVz+oM05vpsp0I9HkLTYN+GTUA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797995651;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ivhb8h6kq++Ai9ad7YX+Zp2uPLim00wzecgM0tpWinc=;
-	b=Jv4bhEiBqADyhaqJupaUj2fTNUd2l3kEyoooWJlLCWateQD8L6sW1aqjlVpYD9mJvR/I
-	 ysSQuRR0/IuOa2nh2uHdsVuKVSV656uu313iW8n6expIC4SkN+2JX/laQabGA6xIIlNo2
-	 bDCqKO9rnJqVF1e9+dIC01q356Zp85jJsEu8D6morjctA5IGebyXdiTepkwMFxoL/64oX
-	 7s1xYz+TshcaflgAH53gyaAxJ/06h2r8MpX4QC2Cu4LONhwEBw2/aapqQtbErNtKPxtVF
-	 l+xjQy7haCSklB0vRFdK1VtAdyfcRkATmFsBrZAxDLT27atQpJqiUFhgR7u4i2BAyKg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5qUxoVh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAB77606A31A;
-	Wed, 23 Dec 2026 03:14:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5qUxoVh
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797995650;
-	b=zhyfUnqpKaJU8gV+qt0Exr2kIFt2yCEqkYsl20m320TWxkllxs8U90RKoQTWkobANd+e
-	 4Znu5x+McfYfsioF1lXSfKfWdLtRkOPuMU0ZE0L+m0QDAeq3a2muQ4ld6To00Mr41csB6
-	 6HdaolNmyIeAbL9dlxgiV0xkjLxUhtTYj5yXsuPH5uv++OfiWsK8fqh5oO70nCtp1Sz44
-	 tKqVXnHztj8OV22+T+XBFZZDj26RApMWKVYT03VJNcf6ooUU0C2BP9vlaUkXzYs8dcHls
-	 l/VHG6Hv5aiM/SBlpTFY1Msy5DyaxuobmIVuqjEE3+3n1WkqpTwALwun7diZK7Z+2TQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797995650;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ivhb8h6kq++Ai9ad7YX+Zp2uPLim00wzecgM0tpWinc=;
-	b=VnqrXtia6TQvIvD8irr17e67ucoFDYo91wPtlkfK8LQCNSvjmvDNvRg27MthwGF/DN4I
-	 McfvbuvO2Lik3DKwtO3hk0blFnt6bUz0MLmO+0WhS4nadtRYC3jJtrGx5YfsP5kS9w28U
-	 vbtDwCNfE/zIVa86hdKSqM9dIkuDmi4W3LlxpwJo1GaIQrXXpTFRtxIdozOj57fObv/31
-	 SfwHsiCx1PmNNCCKHBNrr5Bl+iOrVOC3d7ZzQ8n1bhVeAeTOQg1v/qqgiw/Fa6Fbh4VP0
-	 mX8HPuC5HQ6i0UXAJoJPl1J9/BcHwKDQgLawTKE792XHu+9iLJ6bD6/03I990A/3acQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797995686;
+	b=1tizPf5rzEJ2lN1d3dXSzWHrA17q+rgxrPsIOsnXo6ILEz6EHSKfPuu+Zf2FPxoP0bMR
+	 /XS+ZM6Yx2YQue9cQPYqMmtFz3YI8YUGfmtiqYstXhADTHtn9cACKFzAl6MnU2X09+5F8
+	 ed8pVCfFe8TxAibdkVoLQQ9amjrBxguiHm3Jg8uOo9dfKLkd8Yh8CDkW0In2I7LsJ/gTg
+	 5scFAIcWA5TupZAGoH7cuNkp5JM2clwCDINnJ7DbWWnpxd+kfIq9EN3TBFLEaeCy1Q1qr
+	 NkJ61MmncpbHqtzKqvh3wOSImO3PxVul/+DMnN7ad57WuSrYvkWdpr7w6yo6C1YSwrA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797995686;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=kDzJuBWx9kiFsKPzmIAjpTSfONhNvnucUmkMXjwDWhY=;
+	b=nLO1EsbktEEnWvPGWwT4Zy7bh9I/o/qNQzGSxyioqfyOSn85jSuKXSQmQKpG7xs/LYJO
+	 u2ljHIKUDblDJtKAzAnktvfp7fcBs6nzXgpPImZW01mfjLhouzjNGrgX/mZj/TE+DUahC
+	 jTCobb3wecOQIa3zLycDcbrxTe9KfVecWVSFPIU6rgcyaSv8HxmNancoffLt3zJ0rIQgx
+	 DzgC7hToWVDl3DJrsnfSD03cArB5cTzpOhb50/JCi3z+eQl2Bt3bYFDJwK9q7wofAi35l
+	 SVx8I1QCDR11XXEoVZOSS3sg3NY+p/wQOgtzEjl3EXjLaB0rTYn9SwHaUjdNpZ345sg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nNOXUAcL;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Gmqk4tB6;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B16281F000D9;
-	Wed, 23 Dec 2026 03:14:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797995650;
-	bh=ivhb8h6kq++Ai9ad7YX+Zp2uPLim00wzecgM0tpWinc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=L5qUxoVhddH9P6VtTh/JVtbDJeZM7oQ+FI7YOfAtO/RF22nRHrDtuLpNDR5mkCbtn
-	 rBWefBvivQUR/hr1mF0+VhTkFm850Lbty3T9fcCjKt7COvOlhnOEu4lBypJ3NfVX1J
-	 /gApcX1JLcOmqyk66Q1YT9pPyHE4BWUjqt3W4moB9wwCwLpBnpuvFv5FYTnuKc8jHJ
-	 6Uh/OHUoyuJpgMwkzaP3yPllqLq/dCh7wy6ZxnItaqyaLa8D4ynbzWyYYG11DD/DBi
-	 rtmUALfkz/Xrgf7mfzjF3fvSYo0O390rOUybfn2HxBtYDeSHaT2Cwyn/JX2dja+bkS
-	 ChKhArF4uNGyQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1093E56D7D;
-	Wed, 23 Dec 2026 03:14:09 +0000 (UTC)
-From: yuting liu via B4 Relay <devnull+2509741240.qq.com@kernel.org>
-Date: Wed, 23 Dec 2026 03:14:08 +0000
-Subject: [PATCH v2] locks: skip the blocked list walk when no conflict is
- possible
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C27B606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:14:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C27B606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nNOXUAcL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Gmqk4tB6
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN0kI124111204
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:14:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	kDzJuBWx9kiFsKPzmIAjpTSfONhNvnucUmkMXjwDWhY=; b=nNOXUAcL2cQg2wJj
+	GirCAesesF233G0KD/3L6x6jKRIHaUmWMARftbm7kO0HmVhl/ltHgZ2g71Yjy3yw
+	HgLV4puZIV/66bzZUgZcXoEZaKGmkNe6ppJmfPPfPsSycsdcpOMRJVp11PhLs822
+	AukPs45s8Ao/w4wLNG9175VUYUb0gHj5TKc1E1IosStX9bf3swAg73skBxAMfyGb
+	WTn2JXdEElISiuj4hV8lhKFiF2Zg+XCzhr8Ki8A9qJUyjDsOekoD2QbjV5ffCarT
+	KVJiycvCQ2Kjxy1HC/LSxOAST7T2biQba5qELNZzgrzrlC61xSik1gN/GBmCJR5K
+	rpbJRg==
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqujj29g3-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:14:45 +0000 (GMT)
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cd60e4e8bc3so1119569a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:14:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797995684; x=1798600484; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kDzJuBWx9kiFsKPzmIAjpTSfONhNvnucUmkMXjwDWhY=;
+        b=Gmqk4tB6bMcaZzDwZngodg9T4g5kUidThXw1yITpScJ03TMi+/c7nW9Ku5BJEyldeD
+         dHYcfD1lBIeGekWAAP/kkI91eZiEpfjwPPXGS161+2lvKGoQCTtDxawRYWuSXtLVh2ur
+         gnPLJpW+OjY4Rp+gnyPKWC73wr8nXOi6dTvWYH772/v/fe7mw2A9ealJl2QKzlaCmh+q
+         oZ5US6HuoGvfIE+TtUetgBvXLtFWaW+GRqspdxqtBHIez+R+F+3izaE7Al/Cf9MXcLyD
+         fqxVfaWHQER07tl3DBcUp3obJ4l4seQ8db4jD71kNeVpQOhXyGfsNBYQiNOV7oNR0l6L
+         uVBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797995684; x=1798600484;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kDzJuBWx9kiFsKPzmIAjpTSfONhNvnucUmkMXjwDWhY=;
+        b=mk76roX+5KKF7MbeGVBXEUCfDcPUxURaBw9LQkQv9Z3PeSYeT5EcjbxV5RrUvWDWVg
+         6YzXKBPp0a5+06JJmWib9dYIzl/tVYvW+QB+BPPk8+490vGfZI7r9G04tvMjYpUwFjPK
+         MFaD4zq9JSaYOpdRZxjC2xpCFOeqZEzadG9FnzAiyen2hFi5SjgzMGhC7K7j+peUTjE7
+         1aMF9suKiU/kUHP15ED0kXFk4illnVJ5wmIBz7lDzc6eDzpbtF+J+QrPIXpdW+I5NHlV
+         ADRYQQ7G9LeiheSCUubOpNSNzMZhcYuv+YUjzHlsgSyDzG/2OuHGSRlExYUWILzeKqSB
+         WPJQ==
+X-Forwarded-Encrypted: i=1; AL+hErH/sP7bQLzjIYM3ZtzZBo2fakYA3THz8yb5Q8Xa0RIHc0BINU6Ds40buKNedGq89QFW3XqmFzWk8fxKXqI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwVgbak1qs3yMNX4c+yXK7/hWL6rhdV21Ub8JZC9FsKK1CgovB
+	Z3kbfEW9pvzVDz5kTW1lzathVzGngIA5l+6y1yp/s7hYtqrB0GMgaaJLGweRrS+T0pqfc7fb2ir
+	9VWpnNwqgcgfvP0beUmS+rRLgtzSyuonmQhnHXw7MsDi8dcxBZeNK8b++ViUcYyPQ/L8=
+X-Gm-Gg: AZFdTZdiirt5Kthkf09+FPdtqtByFV2a9A52m/Ye2kFlGBPHMi7Sls0Tjg8zRmxuCrW
+	nyZ5ZqNc10hz81HCf2JBxurEWeUsHVdnCA986XweBbQgmMuB2/t3ap1CehmC4RggpwjdBgUkPfs
+	ZJHeLJ6OI9PcmAbIH3yfnq89kZVjo490WAosn+RGe+8jjTamurT9+rJ0AtaSJPn7uadUvx2kSX/
+	O6cUvG1siWten0Qb8Y0i79rt0Fhl1KIlVYlVMLvi4gtILxKu1iHRY/IvfYMvMOVVltl64i/5Blz
+	mkOOqYxOb4OzxhVESvbQzAZ3cOQBEtef+pca3zXG2h/BKDGbieQKo0q1k4Ou3iFTYe5GFLt0ayT
+	CuD6sF8QXuHyvI1kcEuvRiWxYX7XKj9g3d7S9nfFjw/q2ZVH9OMdwZnZp7Zd4mBlywctvWjVQf3
+	oegJnC7KL0JLf32eqx/TRt+w==
+X-Received: by 2002:a05:6a21:e08a:b0:424:d0bf:e02d with SMTP id adf61e73a8af0-430dcb31385mr4179930637.19.1797995683932;
+        Tue, 22 Dec 2026 19:14:43 -0800 (PST)
+X-Received: by 2002:a05:6a21:e08a:b0:424:d0bf:e02d with SMTP id adf61e73a8af0-430dcb31385mr4179907637.19.1797995683435;
+        Tue, 22 Dec 2026 19:14:43 -0800 (PST)
+Received: from [192.168.55.107] ([223.196.174.143])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34fc77sm10251626a12.24.2026.12.22.19.14.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 19:14:43 -0800 (PST)
+Message-ID: <92dafde7-4761-4153-b7c2-734b701c9596@oss.qualcomm.com>
+Date: Wed, 23 Dec 2026 08:44:37 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,266 +116,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-lockq-v2-1-dd084df08f4f@qq.com>
-X-B4-Tracking: v=1; b=H4sIAH88K2sC/zWNyw6CMBBFf4XM2hqmGERX/odhQetUxge1LTYa0
- n+Xoi5Pcu65EwTyTAH2xQSeIge2wwxyVYDuu+FMgk8zgyxljVKW4mb11YkGFVa1IdORhtl9eDL
- 8WjrH9svhqS6kxzzORs9htP69HEXM3r+Jv2ZEgWKLWuFOVUjN5uDcWts7tCmlD+F0NPGpAAAA
-X-Change-ID: 20261220-lockq-81b136fefaec
-To: viro@zeniv.linux.org.uk, cel@kernel.org, brauner@kernel.org, 
- alex.aring@gmail.com, jack@suse.cz, jlayton@kernel.org
-Cc: linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- NeilBrown <neil@brown.name>, yuting liu <2509741240@qq.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797995647; l=8982;
- i=2509741240@qq.com; s=20261220; h=from:subject:message-id;
- bh=tNzNdZ/zRlCnWZBsV1hmTBJVh5nvUedmaXXoYX10/Fo=;
- b=WSELFjYAvMAEOJjJWF7yPyQnSO79u5Qoof2HF6/1T2PR4ACat5vHI19yGrgXlCHL3hnF70mMH
- cUO1N8iENFRAvtHf0gHaobZIxwxWDAWIcIH9c2tPBYTs5Q+VZL4GdyB
-X-Developer-Key: i=2509741240@qq.com; a=ed25519;
- pk=TOp+GjtaDk2Y9UhlGweNV+/YgF4nwjd0NJyI74uYls0=
-X-Endpoint-Received: by B4 Relay for 2509741240@qq.com/20261220 with
- auth_id=1940
-X-Original-From: yuting liu <2509741240@qq.com>
-Reply-To: 2509741240@qq.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 3/4] PCI: dwc: Add dw_pcie_mask_msi() to mask chained
+ MSI without freeing domain
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Jingoo Han <jingoohan1@gmail.com>,
+        Manivannan Sadhasivam
+ <mani@kernel.org>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+        Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+        Nirmal Patel <nirmal.patel@linux.intel.com>,
+        Jonathan Derrick <jonathan.derrick@linux.dev>,
+        konrad.dybcio@oss.qualcomm.com, linux-pci@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
+References: <20261221212829.GA3235269@bhelgaas>
+Content-Language: en-US
+From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+In-Reply-To: <20261221212829.GA3235269@bhelgaas>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=O5OsLx9W c=1 sm=1 tr=0 ts=6b2b3ca5 cx=c_pps
+ a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=R1tN6bRAe/W5zvjsDQapNw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=JMrPHZUasLYAkcdIk2cA:9 a=QEXdDO2ut3YA:10
+ a=x9snwWr2DeNwDh03kgHS:22
+X-Proofpoint-GUID: xVe-9xpyi2E-GFkf8wQ0nwpeC6DbJNvj
+X-Proofpoint-ORIG-GUID: xVe-9xpyi2E-GFkf8wQ0nwpeC6DbJNvj
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAxMCBTYWx0ZWRfX0eajkvDiJDWi
+ GeeUMOTvs4Uu9CDF8SSWAeJYFn0kkVBq3VcNqQHdzo9QAWNXK1Upuugc54zSiOvhaaDacqCsqoN
+ ApTNwZybWJlWcHPc3U8VPHmRBI+Odvw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAxMCBTYWx0ZWRfXwhDnQpvvD7rI
+ q3B0QfduaPNbPUOaTd3bqbjPEAKPe5HMZ3A033kaoYMVLNiYg4e8pt/1sCI5Lh3cP8JZHleRncA
+ E/MXa6K3ZoYI7P3/cL6C0HmlHBK5WohyxkeI9TnXX1KSXb/7v5BYpN6PrpP+9Si7/Tk/uMOpYX7
+ /gGEcSPV7lzDeIb9g9yH5xyayQkTHB02fFvLCyohhSgDnzjYM8T4E6XKAoGOVJf+/CdIXd6X81G
+ uGzeVlivZRcmbFKDQtaXKVUP7GjITU8n6gL+GBwko6NDk5xzktl9jzii6IC1fFRdBk5p9OW6Wb/
+ 0JEHC0ywI1GP4zYan2C3gXy1aP2Jq0TtorsuPSBWbbBNzwMj+7qGj3LOvTX4sABfXgtNojp2s6i
+ DY3ywJAEX3zy0GK4lQl3+96b/uu8XyckbbautgTQhmnY2XjBe3mrhR+NsmgIstiPWKrP/sjtZZx
+ InuBrWu+cBFE9QqK+7g==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_01,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 adultscore=0 phishscore=0 lowpriorityscore=0 bulkscore=0
+ suspectscore=0 spamscore=0 malwarescore=0 priorityscore=1501 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230010
 
-From: yuting liu <2509741240@qq.com>
 
-__locks_insert_block() walks the blocked list of a lock to find the first
-request on it that conflicts with the new waiter, and queues the new
-waiter behind that request. Requests that do not conflict with each
-other all end up on the same list, so the walk gets longer with every
-one of them: when N such requests wait for the same lock, the i-th of
-them walks i-1 entries, N^2/2 conflict checks in total, all under the
-global blocked_lock_lock.
 
-This is what happens when the threads of one process wait for a POSIX
-lock held by another process, since locks of the same owner do not
-conflict, and when readers wait for a writer to give up its lock, no
-matter who owns the read requests.
+On 12/22/2026 2:58 AM, Bjorn Helgaas wrote:
+> [+cc Nirmal, Jonathan]
+>
+> On Thu, Nov 26, 2026 at 10:47:01AM +0530, Krishna Chaitanya Chundru wrote:
+>> dw_pcie_free_msi() detaches the chained MSI handler(s) and then removes
+>> the MSI IRQ domain via irq_domain_remove(). That is correct for the
+>> dw_pcie_host_deinit() teardown path, where PCI devices have already been
+>> removed and no MSI mappings remain.
+>>
+>> It is not safe to call from the shutdown()/reboot path. device_shutdown()
+>> does not remove PCI devices or tear down their per-device child MSI
+>> domains, so endpoint drivers that do not free their MSI vectors in a
+>> shutdown callback leave live MSI descriptors parented to the domain.
+>> Removing the domain there orphans those descriptors and leaves dangling
+>> references to freed memory: during a subsequent kexec CPU teardown, IRQ
+>> migration walks irq_data->parent_data and can dereference the freed
+>> msi_irq_domain.
+> This sounds like a fairly generic issue, not anything qcom- or even
+> DWC-specific.  There are several other drivers that implement
+> .shutdown(); did you audit them for similar issues?
+>
+> vmd_shutdown() does call irq_domain_remove().
+Yes Bjorn, we checked it, Since device_shutdown() does not remove PCI devices,
+some endpoints may remain in D0 with their MSI vectors allocated. Even
+endpoints transitioned to D3hot may retain their MSI mappings. Therefore,
+removing the parent MSI IRQ domain during shutdown is potentially unsafe.
 
-Keep a summary of each blocked list in the lock that owns it, in two
-bits of a new ->flc_blocked_flags field: whether a write lock was
-requested and whether requests of different owners were queued. Both
-are only ever set and are cleared when the list becomes empty, so they
-are cheap to maintain and can only be stale in a way that causes a walk
-that was not needed. A new waiter that asks for a read lock while no
-write lock was requested, or that owns every request on the list,
-cannot conflict with anything on it and is appended without a walk.
-
-A waiter that may conflict is queued exactly as before, so the
-resulting queue is the same in every case. Chains of conflicting
-requests, where each list holds a single entry, gain nothing from this.
-
-Measured in a QEMU TCG guest, so only the comparison within a column
-is meaningful. N threads of one process block in F_SETLKW on a range
-locked by another process; the table gives the time from the first
-pthread_create() until all of them sleep on the lock (two runs, median
-of 3 repetitions each, averaged):
-
-			before		after		pipe instead of the lock
-	N =  6400		 1.44 s		 1.27 s		 1.22 s
-	N = 12800		 4.41 s		 2.65 s		 2.74 s
-	N = 25600		15.7 s		 5.18 s		 4.79 s
-
-system time:
-
-	N =  6400		 3.17 s		 2.23 s		 2.18 s
-	N = 12800		 9.04 s		 4.92 s		 4.77 s
-	N = 25600		30.5 s		 9.72 s		 8.44 s
-
-The last column is the same program with the threads blocking in
-read() on a pipe instead of on the lock: with the patch, queueing on
-the lock costs about as much as blocking on a pipe.
-
-Tested with a program that queues POSIX, OFD and flock requests from
-threads and processes behind a held lock, checking the order of the
-grants, that no two conflicting locks are ever held, and that nothing
-is left waiting. The queue built for a fixed insertion order is
-identical before and after the patch.
-
-Signed-off-by: yuting liu <2509741240@qq.com>
----
- fs/locks.c               | 99 ++++++++++++++++++++++++++++++++++++++++++++++++
- include/linux/filelock.h |  9 +++++
- 2 files changed, 108 insertions(+)
-
-diff --git a/fs/locks.c b/fs/locks.c
-index 6e4ff7fce..f5b634c6d 100644
---- a/fs/locks.c
-+++ b/fs/locks.c
-@@ -465,6 +465,9 @@ static void locks_move_blocks(struct file_lock *new, struct file_lock *fl)
- 	list_for_each_entry(f, &new->c.flc_blocked_requests,
- 			    c.flc_blocked_member)
- 		f->c.flc_blocker = &new->c;
-+	/* The summary of the list moves along with it. */
-+	new->c.flc_blocked_flags = fl->c.flc_blocked_flags;
-+	fl->c.flc_blocked_flags = 0;
- 	spin_unlock(&blocked_lock_lock);
- }
- 
-@@ -752,8 +755,12 @@ static void locks_delete_global_blocked(struct file_lock_core *waiter)
-  */
- static void __locks_unlink_block(struct file_lock_core *waiter)
- {
-+	struct file_lock_core *blocker = waiter->flc_blocker;
-+
- 	locks_delete_global_blocked(waiter);
- 	list_del_init(&waiter->flc_blocked_member);
-+	if (blocker && list_empty(&blocker->flc_blocked_requests))
-+		blocker->flc_blocked_flags = 0;
- }
- 
- static void __locks_wake_up_blocks(struct file_lock_core *blocker)
-@@ -838,6 +845,87 @@ int locks_delete_block(struct file_lock *waiter)
- }
- EXPORT_SYMBOL(locks_delete_block);
- 
-+/*
-+ * ->flc_blocked_flags summarises the requests on ->flc_blocked_requests while
-+ * that list is not empty:
-+ *
-+ *   FLC_BLOCKED_WRITER  a request for a write lock was queued
-+ *   FLC_BLOCKED_MIXED   requests with more than one owner were queued
-+ *
-+ * The flags are only ever set, and are cleared when the list becomes empty, so
-+ * they may describe requests that are gone again. They are protected by
-+ * blocked_lock_lock.
-+ */
-+
-+/*
-+ * Whether a conflict between @flc1 and @flc2 is ruled out because they have the
-+ * same owner: POSIX and OFD locks with the same ->flc_owner never conflict,
-+ * and so flock locks on the same file. This does not apply to leases.
-+ */
-+static bool locks_same_owner(struct file_lock_core *flc1,
-+			     struct file_lock_core *flc2)
-+{
-+	if (flc1->flc_flags & FL_FLOCK)
-+		return flc1->flc_file == flc2->flc_file;
-+	if (flc1->flc_flags & (FL_POSIX | FL_OFDLCK))
-+		return flc1->flc_owner == flc2->flc_owner;
-+	return false;
-+}
-+
-+/*
-+ * Whether @waiter may conflict with a request on the non-empty
-+ * ->flc_blocked_requests list of @blocker. False is exact, true only means
-+ * that the list has to be walked.
-+ *
-+ * Must be called with blocked_lock_lock held.
-+ */
-+static bool locks_may_be_blocked(struct file_lock_core *blocker,
-+				 struct file_lock_core *waiter)
-+{
-+	struct file_lock_core *flc;
-+	unsigned char flags = blocker->flc_blocked_flags;
-+
-+	lockdep_assert_held(&blocked_lock_lock);
-+
-+	/* Two read locks never conflict. */
-+	if (waiter->flc_type != F_WRLCK && !(flags & FLC_BLOCKED_WRITER))
-+		return false;
-+
-+	if (flags & FLC_BLOCKED_MIXED)
-+		return true;
-+
-+	/* Every request on the list has the owner of the first one. */
-+	flc = list_first_entry(&blocker->flc_blocked_requests,
-+			       struct file_lock_core, flc_blocked_member);
-+	return !locks_same_owner(flc, waiter);
-+}
-+
-+/*
-+ * Record @waiter, which was just added to the ->flc_blocked_requests list of
-+ * @blocker, in the summary of that list.
-+ *
-+ * Must be called with blocked_lock_lock held.
-+ */
-+static void locks_note_blocked(struct file_lock_core *blocker,
-+			       struct file_lock_core *waiter)
-+{
-+	struct file_lock_core *flc;
-+
-+	lockdep_assert_held(&blocked_lock_lock);
-+
-+	if (waiter->flc_type == F_WRLCK)
-+		blocker->flc_blocked_flags |= FLC_BLOCKED_WRITER;
-+
-+	if (blocker->flc_blocked_flags & FLC_BLOCKED_MIXED)
-+		return;
-+
-+	/* @waiter is the only request on the list: start the summary anew. */
-+	flc = list_first_entry(&blocker->flc_blocked_requests,
-+			       struct file_lock_core, flc_blocked_member);
-+	if (flc != waiter && !locks_same_owner(flc, waiter))
-+		blocker->flc_blocked_flags |= FLC_BLOCKED_MIXED;
-+}
-+
- /* Insert waiter into blocker's block list.
-  * We use a circular list so that processes can be easily woken up in
-  * the order they blocked. The documentation doesn't require this but
-@@ -862,14 +950,25 @@ static void __locks_insert_block(struct file_lock_core *blocker,
- 
- 	BUG_ON(!list_empty(&waiter->flc_blocked_member));
- new_blocker:
-+	/*
-+	 * Requests that don't conflict with each other all end up on the same
-+	 * list, so walking it for each of them is quadratic once many of them
-+	 * queue up behind the same lock. Walk it only when the new waiter may
-+	 * conflict with something on it.
-+	 */
-+	if (list_empty(&blocker->flc_blocked_requests) ||
-+	    !locks_may_be_blocked(blocker, waiter))
-+		goto add;
- 	list_for_each_entry(flc, &blocker->flc_blocked_requests, flc_blocked_member)
- 		if (conflict(flc, waiter)) {
- 			blocker =  flc;
- 			goto new_blocker;
- 		}
-+add:
- 	waiter->flc_blocker = blocker;
- 	list_add_tail(&waiter->flc_blocked_member,
- 		      &blocker->flc_blocked_requests);
-+	locks_note_blocked(blocker, waiter);
- 
- 	if ((blocker->flc_flags & (FL_POSIX|FL_OFDLCK)) == FL_POSIX)
- 		locks_insert_global_blocked(waiter);
-diff --git a/include/linux/filelock.h b/include/linux/filelock.h
-index e909db319..ffac9846d 100644
---- a/include/linux/filelock.h
-+++ b/include/linux/filelock.h
-@@ -23,6 +23,14 @@
- 
- #define FL_CLOSE_POSIX (FL_POSIX | FL_CLOSE)
- 
-+/*
-+ * Flags for file_lock_core::flc_blocked_flags, a summary of the requests on
-+ * ->flc_blocked_requests that lets locks.c skip walking that list when a new
-+ * waiter cannot conflict with any of them.
-+ */
-+#define FLC_BLOCKED_WRITER	BIT(0)	/* a write lock was requested */
-+#define FLC_BLOCKED_MIXED	BIT(1)	/* requests of several owners */
-+
- /*
-  * Special return value from posix_lock_file() and vfs_lock_file() for
-  * asynchronous locking.
-@@ -117,6 +125,7 @@ struct file_lock_core {
- 	fl_owner_t flc_owner;
- 	unsigned int flc_flags;
- 	unsigned char flc_type;
-+	unsigned char flc_blocked_flags;	/* FLC_BLOCKED_* */
- 	pid_t flc_pid;
- 	int flc_link_cpu;		/* what cpu's list is this on? */
- 	wait_queue_head_t flc_wait;
-
----
-base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
-change-id: 20261220-lockq-81b136fefaec
-
-Best regards,
---  
-yuting liu <2509741240@qq.com>
-
+- Krishna Chaitanya.
+>> Add dw_pcie_mask_msi(), which clears the chained handler on the MSI
+>> parent interrupt line(s) via irq_set_chained_handler_and_data(). That
+>> masks the line(s) at the irqchip under desc->lock while leaving the IRQ
+>> domain and the downstream MSI mappings intact. disable_irq() is not used
+>> here: the parent lines are chained handlers, so the standard flow-handler
+>> disabled-check never runs, and on irqchips without .irq_disable (e.g.
+>> GIC) a lazy disable would leave the line unmasked and a late MSI could
+>> still reach dw_handle_msi_irq() and touch unclocked DBI registers.
+>>
+>> dw_pcie_free_msi() now reuses the helper, so it is exactly the shutdown
+>> masking plus irq_domain_remove().
+>>
+>> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+>> ---
+>>  drivers/pci/controller/dwc/pcie-designware-host.c | 17 ++++++++++++++++-
+>>  drivers/pci/controller/dwc/pcie-designware.h      |  4 ++++
+>>  2 files changed, 20 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
+>> index 0837bb9e67e0..c81424e2f95c 100644
+>> --- a/drivers/pci/controller/dwc/pcie-designware-host.c
+>> +++ b/drivers/pci/controller/dwc/pcie-designware-host.c
+>> @@ -227,7 +227,16 @@ int dw_pcie_allocate_msi_domains(struct dw_pcie_rp *pp)
+>>  }
+>>  EXPORT_SYMBOL_GPL(dw_pcie_allocate_msi_domains);
+>>  
+>> -void dw_pcie_free_msi(struct dw_pcie_rp *pp)
+>> +/**
+>> + * dw_pcie_mask_msi - Detach and mask the chained MSI parent interrupt(s)
+>> + * @pp: DWC PCIe RP private data
+>> + *
+>> + * Detach the chained MSI handler(s), which masks the parent IRQ line(s),
+>> + * while leaving the MSI domain and downstream mappings intact (unlike
+>> + * dw_pcie_free_msi()). Safe for the shutdown() path, where PCI devices
+>> + * and their MSI descriptors are not removed.
+>> + */
+>> +void dw_pcie_mask_msi(struct dw_pcie_rp *pp)
+>>  {
+>>  	u32 ctrl;
+>>  
+>> @@ -235,6 +244,12 @@ void dw_pcie_free_msi(struct dw_pcie_rp *pp)
+>>  		if (pp->msi_irq[ctrl] > 0)
+>>  			irq_set_chained_handler_and_data(pp->msi_irq[ctrl], NULL, NULL);
+>>  	}
+>> +}
+>> +EXPORT_SYMBOL_GPL(dw_pcie_mask_msi);
+>> +
+>> +void dw_pcie_free_msi(struct dw_pcie_rp *pp)
+>> +{
+>> +	dw_pcie_mask_msi(pp);
+>>  
+>>  	irq_domain_remove(pp->msi_irq_domain);
+>>  }
+>> diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
+>> index f774fc6d2a24..677e5423c5e4 100644
+>> --- a/drivers/pci/controller/dwc/pcie-designware.h
+>> +++ b/drivers/pci/controller/dwc/pcie-designware.h
+>> @@ -908,6 +908,7 @@ void dw_handle_msi_irq(struct dw_pcie_rp *pp);
+>>  void dw_pcie_msi_init(struct dw_pcie_rp *pp);
+>>  int dw_pcie_msi_host_init(struct dw_pcie_rp *pp);
+>>  void dw_pcie_free_msi(struct dw_pcie_rp *pp);
+>> +void dw_pcie_mask_msi(struct dw_pcie_rp *pp);
+>>  int dw_pcie_setup_rc(struct dw_pcie_rp *pp);
+>>  int dw_pcie_host_init(struct dw_pcie_rp *pp);
+>>  void dw_pcie_host_deinit(struct dw_pcie_rp *pp);
+>> @@ -938,6 +939,9 @@ static inline int dw_pcie_msi_host_init(struct dw_pcie_rp *pp)
+>>  static inline void dw_pcie_free_msi(struct dw_pcie_rp *pp)
+>>  { }
+>>  
+>> +static inline void dw_pcie_mask_msi(struct dw_pcie_rp *pp)
+>> +{ }
+>> +
+>>  static inline int dw_pcie_setup_rc(struct dw_pcie_rp *pp)
+>>  {
+>>  	return 0;
+>>
+>> -- 
+>> 2.34.1
+>>
 
