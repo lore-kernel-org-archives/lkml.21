@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797997196;
-	b=LWYpW+rZpp8d44BnmlhfiCsm8ROLglsy59nsck+1R4trshMWbvQLbNRu4eFfdsXHh1X4
-	 /Eb/OTIUrC5JGE6EtjbKHjf5hqe6lRuuCjCnzLnRI1UscyS8oZIJEQ90Dky9ZzOuaMpE1
-	 43MptRJmC40VFDr9A58IQU/hdjb84uovBOrBGcKe+4fOXSCN9kngWN2ZCzshUpLYIa0ks
-	 86WeO9PiN5sUKhn/ELkgPuUsR4EvGFeZtaZVwS3l35Q8PaIVYaZ0UJ04+oHHJTevkjCRG
-	 V6xfeKzp9Y4zhaxuRjsF6EPiw2+//EXvrYyFtgfARgr2/WVRUSqzGBYtRIlx7UQ9Uig==
+	t=1797997205;
+	b=0TcSgqqP7GFu+t9+KQ0XjSlEaXHyWPZBq+gy+HqHaJctYuTmqeEcxEbAjozWHaqBKNMU
+	 L/UADvW/w4oUfexyTvNSaclKHa0/NZlk6IGk3kaMkA6KHdC5j3gmAXu5Pq4H4QlrkXp1Y
+	 RrHBiO+mvSEOZy1ucXf3J1rwqjKzhH/EFN0IG73f9RcWBqtapZL4uxjefDqcurUjDDM6V
+	 iEMb4nrQam7/U36mpEAkoZYf2XG7joJ+4qjTCRHAxobjpUWdBrpePRVTSu8zQqGEv4kw2
+	 1Jv2DijONHlY4yfkaLbLSHWFfQtLTplH72P5yUOxxNmJqJvdZhlu6h3joKdtsh+5p0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797997196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797997205;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WnmuoJdTMkm425IvhaB45hcVdAj96rHe+aTn92t10Rc=;
-	b=v7DnTbTWfeDjbxjkoaVQBs4r5a4/ExNperS9bO+no10EXLRuWJKeYzgotSVuqms9Ad5t
-	 DJFota2eAN5Ws3I92V2eiYBeMs+gW/PoP3IFOv5SQLoSEAHRu1UWyIJI/8o/tezn9nJBU
-	 VeFJMwQNJuVsIGl+yRw68VghE17gzaUXyP9qlFJPL8J2gOjjP7Mvu/bACcgM8XOeeSPY+
-	 dHg3zI29xAiIz92txZ/17ymTbn41rzqblSJcLxWCtetPHBsIeuJT+G4n22XVpew1O0Gtb
-	 zfdO9qlkiOXig2f1Hn1zQQHqmdtwEPcFXjDkXm1hH+fh9PO6JddiXfszEJNW2r4Mu1w==
+	bh=9rI/wdEimpTgmd7Hy7GVZjjoIc3ThDTgrrWWadIyaC4=;
+	b=G2n4fii1KJ6+uIfPkcotL9ljWTPy8lUWc4Gd0bghS/M+T2/yhA10RPW/QOKRGmq4zEfC
+	 oUpdsMtW5qIpSXU2UB7qvvDBVxCM6x8HsMRUfxop6CcxRVs8/kZQmZVPBC/9mNaxwFBfX
+	 WIyHrc1sv8Rane+3X7ZYIbs5LQ9TZiL9/+54JPqlcNyu+CCXRpHqVmAKzMpT6psWTB7y5
+	 OBvnaAW/BHfaVTJWncP+D5WwMhNzgztX9J8Tg2b0kho0wFhK929PrrH0QNKFCk88qDciD
+	 quDPYDoW1gUXv+KswXyj96d2G64n7Py05To3s13FsYqsvGIF+peb4+BFuCy/T1H5h2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Q9v1Wyyd;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b="jHa95/YU";
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5620F606A336
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:39:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5620F606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1376606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:40:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1376606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Q9v1Wyyd
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3bbb040e424so737514a91.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:39:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=jHa95/YU
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8f22638ba4dso993579b3a.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:40:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797997196; x=1798601996; darn=vger.kernel.org;
+        d=bytedance.com; s=google; t=1797997204; x=1798602004; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WnmuoJdTMkm425IvhaB45hcVdAj96rHe+aTn92t10Rc=;
-        b=Q9v1WyydTGjz7W2p87Bx1vxG+KaH69jiqu3vG5yxy3QgjhE9p46lLNsJdqzLPQiWoq
-         l4Mm5lmZg/ge0bTIMoy8TRX20k5WAbUIhYuTCMAHUBEbUuTVXIe2Pki8tk/tO4ew5eiz
-         E8gTPzCjmH3V46k3UVuydBjicLLf4ZLBp6J0COimF7I7aEWD6jBOct2z80qAu5VoAkqN
-         v39FKlhW4lZ/qof9ojHcZLsk4J0lbWp6QqlHtTD9py3yW1EV7VTqKqRh4tS59RfH/eVI
-         C9PEf9vaAWUowlTBCTzijuzPwJQMZrhT3i7TZVwZg/dYW1LwOCxtDBAVif2YAbhJ8Gtn
-         sSIQ==
+        bh=9rI/wdEimpTgmd7Hy7GVZjjoIc3ThDTgrrWWadIyaC4=;
+        b=jHa95/YUtyE439SImDXhVc/gAzZcpWf23RfRaj93iBoNdtZNSjPRn7PGa6vbr7/Pwy
+         yLpifcCsbmBjf31238B8WF4aAhM2N6/V0sQrfRIm9/NZXXLZD+dpKA3Xw1x+NXM/3t2o
+         vsYeF+y+7WFI+OVmG9ZxQcGMCIjrvGkBRi4rZednQGqdIYdQj2BRd6WMVMHK1vlniX/L
+         Soq6n6wiS3eXemzReabBJY93/+QU6xe10Wh6mlIhnhRHSIjpHTeOzveZYqEgMpoNxuq7
+         rylMSMp4TkcEIrEdd3Uq1uagbcbt+WP/PKMFJyjDds65VI8Upuk6Rc4HxJoSVhYAidvg
+         j1vQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797997196; x=1798601996;
+        d=1e100.net; s=20260707; t=1797997204; x=1798602004;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WnmuoJdTMkm425IvhaB45hcVdAj96rHe+aTn92t10Rc=;
-        b=v+p7irRc7NSZKtUgqPRcP3g87i8Ucdzv1uSX4SWcWDQ3nWkOrV2gQMENpWI9IheaX0
-         00t8mMHNy+NxsIs4tmvFm+K9rdGjL6Oy9O4508PICa2Jqd1UN7sa5ue1FFc+5GWjGsbP
-         9QKDYVgZBnY0ZfwbYX73b6WXiNqMzJum4h2jE8cEjep3+5Uxb+WjhItY5O/p1CvQTsVW
-         2yKBovnwl7hv/9CvTw0ZuALWaltrVEcOnhYiGsUAxu4783J8+XB00A1e8rP8xhSjVAGC
-         maqUipBumgo4wvkFR9A2aSDqxs4c47NVgXOMfBWx5+Rrs1zvvrSQywXA1t8GPIjF/gTT
-         IEyQ==
-X-Forwarded-Encrypted: i=1; AL+hErGMNuyWNtPZ9mG9Sbr0cRBB3fzVTdTyOs+5h9Glg+btjoKuUL4YfIUbIYBgQs1VhakkpljerRR4CIHG+jM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHv60qskyIktXw/y7xz0QUT9n3hlkM+ClbAEsVXhjP7NZkiDpnl
-	YtqIgZbeBpJKGeigaV3hmXfZTfdz0w092tLJFVd4865SOYKwS39RoSV63j6FGaJijHk=
-X-Gm-Gg: AZFdTZdAz+sIWXyXR86ayJeIDqm2udTiYwrhQufZvA4U6QUIi17vPnhvaEnlNb4MpIx
-	kXTMKYQlQn7YZKhNeiZ4Jbkmhdc//GvJvFDE/gqIDvVQfuR6n6PBUxXxB3wbj+eFpi7LMk7JYjR
-	jQzDfAkEps895DzY9I/hlVatdVzpE343B8RdsanBJne31s5gX1799LMNkqsH7snSZU1xMRW9GQl
-	XTOVS5pby8f+TZFfqHhOTbtiSdq4b89iEiKQnMGk0OSQXYJHebGKlAZtdbnsiYdR37524V1dKta
-	BMU1pUYH0qe//zHLGGvM2kQ6TEb+lSS4RR2kQERI0uvLdhvl1mt2xmbhTsCNE6LkIaywuUQDSnm
-	vgBhc8MGt7MCzadTvitgVHDEtnwv92inCt8GshoY6Fx/ZqKmcozaPohwUCYatYlaf3a5fujyQL+
-	JnELiS84W1GuViH8ww6Be0cRdryM1oh205UyuG83utyr3XZtaQfcBEyRmbf86drg57Lg6lVyQxe
-	gHmDw6tOukmg/q6jbbANf025udRpzqo2hMK2xi5rYehvirnnW8OA+qAfwHXgzxxN9EVaomrPdhw
-	Jvg/RbmsSIZWwBZ/In623wFgvKI4OLA/QR3vwnGtUwhWHfdbRv6akIV+S7Aa7TzUCQodadaDvH4
-	l8XvIj4WYRNPz
-X-Received: by 2002:a17:90a:d60c:b0:3bb:a34c:ee8c with SMTP id 98e67ed59e1d1-3bbbb4a15b7mr3864830a91.12.1797997195386;
-        Tue, 22 Dec 2026 19:39:55 -0800 (PST)
+        bh=9rI/wdEimpTgmd7Hy7GVZjjoIc3ThDTgrrWWadIyaC4=;
+        b=kC8tmcPgwxUUom4qp1MyIhleNf9PfpLrP6VSPHX3DM7T/F3pHPzTiVm3evhALYD7ns
+         P6lzOymcrTxoIqQi0qAPShXtYra5ckVkSvpHjksCaiMyHPeSbLFuQKrjtLdwhzt0glrz
+         LM2JnslhA3tgcIruR+/Zkpo6Jh47j+nDWFHc4JJeBv2Jv4rYsz+WJobbJwacvU9V8YF9
+         QaTwq0UxtzNdcnwQgNDUbwBKzdZGjlcMsPtjC7J2CWWBgw7qE+SVSj4bMocK3iymY+/u
+         OZmUmHE4mbQU6NsbBvAiPOw1tAI7L78cPCmsOVKB6Hjd+D+2Qp6+rwWNhO1T9Z1hivE+
+         8t9A==
+X-Forwarded-Encrypted: i=1; AL+hErFj51TjyBO0jT526DpyEmHvUSLGbayCpsJ+7bakZEkY04Bh2M57pOpH8glk4mHaDMaCXkxJSQL1KBE4Pyg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZRXBpAEJ8bK7O2Oz+Lsu2nFmDUUo+m6vJNSYYPrH3D+hlztHM
+	qLjYc16/SSNZEcc/nXBU8px2PxREb38xUNS6wRiBLV40c8Oo5aNgngIUqiZHLaH4Qhg=
+X-Gm-Gg: AZFdTZdAtkVpWAP4wFVZIclNA2cZYyZd9b5bH/kgHNulCsnlh5hzTLvz3HC4WRO4M+g
+	Jyhl6a5p38KNnEENd0efZm6uQ0Nf/HdMTjly/bNrGHAB3aFMRqfY2Upd2ZY2onLnykkYdW9eA52
+	eSZTsS1GVhnQM8kmVug0XzpQTqgpz6bmSpKqZziByl//+7501CYNT5+rfCvubVlx+ZHSNkRTV0k
+	Cm44Ie4DYOXk8bOQmDdcxc54FfLzUZh7MFcM+IAZNnwfLjjIgztYn3HtpKSNEveUyZKxcAMRbca
+	EUHlOYbDzmJDq64yPmqKoSVfX89LhjpLcx3cE/eAdRPMxIZkQAqfbVgK4Lvh/7lAdkzcU6aggfN
+	9INI+nAjKoXYT7riN3/p4+8OHZsKOR2Bk3zuNnCtx52BNCYWraPQd4Vo0G20uc8TCxexra+Y6W5
+	GDEIJRCHn5jM/AMViWv0XeYWtgga3eZ5eAjeoCbpBdfx7s+pSKDOGgbsny3NWibhTbFbw/a9O4p
+	R/lK4p+DyahkdUrAEAQ9GSRIk2qeib1fROWO79hnYDvILXFpxn0yGEk2DndBPLP7PqIG0SD4C3d
+	6IXRu3Dal0IIE9X8GITUhodvoFyCTQ5tRogHSBBbxpCBu7q0vS+zJlNWuFf9O89FunehSyY42uc
+	O49E3uiBHrgEVkWXVgSnQDdEDx4j+d7NJjIY=
+X-Received: by 2002:a05:6a00:844:b0:8f2:3d03:83e5 with SMTP id d2e1a72fcca58-8f274df6e7dmr3790759b3a.58.1797997204072;
+        Tue, 22 Dec 2026 19:40:04 -0800 (PST)
 Received: from FR9WL0RHKY.bytedance.net ([139.177.225.241])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.39.46
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.39.55
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 19:39:54 -0800 (PST)
+        Tue, 22 Dec 2026 19:40:03 -0800 (PST)
 From: Yunhui Cui <cuiyunhui@bytedance.com>
 To: tony.luck@intel.com,
 	reinette.chatre@intel.com,
@@ -107,9 +107,9 @@ Cc: Dave.Martin@arm.com,
 	linux-kselftest@vger.kernel.org,
 	kunit-dev@googlegroups.com,
 	linux-doc@vger.kernel.org
-Subject: [RFC PATCH v2 02/25] resctrl: Introduce named allocation policies
-Date: Wed, 23 Dec 2026 11:38:57 +0800
-Message-Id: <20261223033920.69380-3-cuiyunhui@bytedance.com>
+Subject: [RFC PATCH v2 03/25] resctrl: Extend the CLOSID range for policy groups
+Date: Wed, 23 Dec 2026 11:38:58 +0800
+Message-Id: <20261223033920.69380-4-cuiyunhui@bytedance.com>
 X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 In-Reply-To: <20261223033920.69380-1-cuiyunhui@bytedance.com>
 References: <20261223033920.69380-1-cuiyunhui@bytedance.com>
@@ -124,515 +124,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Several groups can use the same allocation settings. Give settings their
-own names and lifetime so users can manage them independently of group
-membership.
+Hardware with ID mapping can distinguish more requests than it has
+allocation entries. Let policy groups prefer those extra IDs so ordinary
+groups have more room in the range they can use.
 
-Suggested-by: Ben Horgan <ben.horgan@arm.com>
-Link: https://lore.kernel.org/all/e07e9a89-318a-4d16-9d73-6f2e29c37e54@arm.com/
 Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
- fs/resctrl/Makefile      |   2 +-
- fs/resctrl/ctrlmondata.c |  12 ++
- fs/resctrl/internal.h    |  10 +
- fs/resctrl/policy.c      | 386 +++++++++++++++++++++++++++++++++++++++
- fs/resctrl/rdtgroup.c    |   2 +-
- include/linux/resctrl.h  |  14 ++
- 6 files changed, 424 insertions(+), 2 deletions(-)
- create mode 100644 fs/resctrl/policy.c
+ fs/resctrl/rdtgroup.c | 31 ++++++++++++++++++++-----------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
 
-diff --git a/fs/resctrl/Makefile b/fs/resctrl/Makefile
-index e67f34d22..d5f36038b 100644
---- a/fs/resctrl/Makefile
-+++ b/fs/resctrl/Makefile
-@@ -1,5 +1,5 @@
- # SPDX-License-Identifier: GPL-2.0
--obj-$(CONFIG_RESCTRL_FS)		+= rdtgroup.o ctrlmondata.o monitor.o
-+obj-$(CONFIG_RESCTRL_FS)		+= rdtgroup.o ctrlmondata.o monitor.o policy.o
- obj-$(CONFIG_RESCTRL_FS_PSEUDO_LOCK)	+= pseudo_lock.o
- 
- # To allow define_trace.h's recursive include:
-diff --git a/fs/resctrl/ctrlmondata.c b/fs/resctrl/ctrlmondata.c
-index a37b245fd..22b438181 100644
---- a/fs/resctrl/ctrlmondata.c
-+++ b/fs/resctrl/ctrlmondata.c
-@@ -143,6 +143,18 @@ static bool cbm_validate(char *buf, u32 *data, struct rdt_resource *r)
- 	return true;
- }
- 
-+int resctrl_policy_parse_value(struct rdt_resource *r, char *input, u32 *value)
-+{
-+	switch (r->schema_fmt) {
-+	case RESCTRL_SCHEMA_BITMAP:
-+		return cbm_validate(input, value, r) ? 0 : -EINVAL;
-+	case RESCTRL_SCHEMA_RANGE:
-+		return bw_validate(input, value, r) ? 0 : -EINVAL;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
- /*
-  * Read one cache bit mask (hex). Check that it is valid for the current
-  * resource type.
-diff --git a/fs/resctrl/internal.h b/fs/resctrl/internal.h
-index 3228fabd9..a0954429e 100644
---- a/fs/resctrl/internal.h
-+++ b/fs/resctrl/internal.h
-@@ -316,6 +316,16 @@ struct mbm_state {
- 
- extern struct mutex rdtgroup_mutex;
- 
-+int resctrl_policy_setup(struct kernfs_node *root);
-+void resctrl_policy_teardown(void);
-+bool resctrl_policy_active(void);
-+bool resctrl_policy_is_parent(struct kernfs_node *kn);
-+int resctrl_policy_mkdir(struct kernfs_node *parent, const char *name, umode_t mode);
-+int resctrl_policy_rmdir(struct kernfs_node *kn);
-+int resctrl_policy_parse_value(struct rdt_resource *r, char *input, u32 *value);
-+bool resctrl_policy_supports_domain(struct rdt_resource *r, struct rdt_ctrl_domain *d);
-+int rdtgroup_kn_set_ugid(struct kernfs_node *kn);
-+
- static inline const char *rdt_kn_name(const struct kernfs_node *kn)
- {
- 	return rcu_dereference_check(kn->name, lockdep_is_held(&rdtgroup_mutex));
-diff --git a/fs/resctrl/policy.c b/fs/resctrl/policy.c
-new file mode 100644
-index 000000000..b0434098d
---- /dev/null
-+++ b/fs/resctrl/policy.c
-@@ -0,0 +1,386 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+#include <linux/cred.h>
-+#include <linux/err.h>
-+#include <linux/seq_file.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+
-+#include "internal.h"
-+
-+struct resctrl_policy {
-+	struct list_head		list;
-+	struct kernfs_node		*kn;
-+	struct kernfs_node		*schemata;
-+	struct resctrl_policy_control	*controls;
-+	unsigned int			num_controls;
-+};
-+
-+/* Protected by rdtgroup_mutex, with CPU hotplug excluded. */
-+static LIST_HEAD(resctrl_policies);
-+static const struct resctrl_policy_ops *policy_ops;
-+static struct kernfs_node *policies_dir;
-+
-+bool resctrl_policy_active(void)
-+{
-+	return !!READ_ONCE(policy_ops);
-+}
-+
-+bool resctrl_policy_supports_domain(struct rdt_resource *r, struct rdt_ctrl_domain *d)
-+{
-+	return policy_ops && r->policy_ops == policy_ops && policy_ops->supports_domain(r, d);
-+}
-+
-+bool resctrl_policy_is_parent(struct kernfs_node *kn)
-+{
-+	return kn && kn == READ_ONCE(policies_dir);
-+}
-+
-+static const struct resctrl_policy_ops *resctrl_find_policy_ops(void)
-+{
-+	struct resctrl_schema *s;
-+	struct rdt_ctrl_domain *d;
-+
-+	list_for_each_entry(s, &resctrl_schema_all, list) {
-+		const struct resctrl_policy_ops *ops = s->res->policy_ops;
-+
-+		if (!ops)
-+			continue;
-+		list_for_each_entry_rcu(d, &s->res->ctrl_domains, hdr.list,
-+					lockdep_is_cpus_held())
-+			if (ops->supports_domain(s->res, d))
-+				return ops;
-+	}
-+
-+	return NULL;
-+}
-+
-+int resctrl_policy_setup(struct kernfs_node *root)
-+{
-+	const struct resctrl_policy_ops *ops = resctrl_find_policy_ops();
-+	struct kernfs_node *policies;
-+
-+	lockdep_assert_held(&rdtgroup_mutex);
-+	if (!ops)
-+		return -EOPNOTSUPP;
-+
-+	policies = kernfs_create_dir(root, "policies", 0755, NULL);
-+	if (IS_ERR(policies))
-+		return PTR_ERR(policies);
-+	WRITE_ONCE(policy_ops, ops);
-+	WRITE_ONCE(policies_dir, policies);
-+	kernfs_activate(policies);
-+	return 0;
-+}
-+
-+static int resctrl_policy_control_cmp(const void *a, const void *b)
-+{
-+	const struct resctrl_policy_control *x = a;
-+	const struct resctrl_policy_control *y = b;
-+
-+	if (x->res->rid != y->res->rid)
-+		return x->res->rid < y->res->rid ? -1 : 1;
-+	if (x->domain_id != y->domain_id)
-+		return x->domain_id < y->domain_id ? -1 : 1;
-+	return 0;
-+}
-+
-+static int resctrl_policy_add_control(struct resctrl_schema *schema, char *entry,
-+				      struct resctrl_policy_control **controls,
-+				      unsigned int *count)
-+{
-+	struct resctrl_policy_control *next;
-+	struct resctrl_policy_control control = { .res = schema->res };
-+	struct rdt_domain_hdr *hdr;
-+	struct rdt_ctrl_domain *d;
-+	char *domain = strsep(&entry, "=");
-+	unsigned int i;
-+	int ret;
-+
-+	if (!entry || kstrtou32(domain, 10, &control.domain_id)) {
-+		rdt_last_cmd_puts("Invalid domain entry\n");
-+		return -EINVAL;
-+	}
-+
-+	hdr = resctrl_find_domain(&schema->res->ctrl_domains, control.domain_id, NULL);
-+	if (!hdr) {
-+		rdt_last_cmd_printf("Unknown domain %u\n", control.domain_id);
-+		return -ENOENT;
-+	}
-+	d = container_of(hdr, struct rdt_ctrl_domain, hdr);
-+	if (!resctrl_policy_supports_domain(schema->res, d)) {
-+		rdt_last_cmd_printf("Domain %u is not supported by policies\n",
-+				    control.domain_id);
-+		return -EOPNOTSUPP;
-+	}
-+
-+	ret = resctrl_policy_parse_value(schema->res, strim(entry), &control.value);
-+	if (ret)
-+		return ret;
-+
-+	for (i = 0; i < *count; i++) {
-+		if (resctrl_policy_control_cmp(&(*controls)[i], &control))
-+			continue;
-+		rdt_last_cmd_printf("Duplicate domain %u\n", control.domain_id);
-+		return -EINVAL;
-+	}
-+
-+	next = krealloc_array(*controls, *count + 1, sizeof(*next), GFP_KERNEL);
-+	if (!next)
-+		return -ENOMEM;
-+	next[(*count)++] = control;
-+	*controls = next;
-+	return 0;
-+}
-+
-+static int resctrl_policy_parse_line(char *line, struct resctrl_policy_control **controls,
-+				     unsigned int *count)
-+{
-+	char *name = strim(strsep(&line, ":"));
-+	struct resctrl_schema *s;
-+	char *entry;
-+	int ret;
-+
-+	if (!line || !*line) {
-+		rdt_last_cmd_puts("Missing ':'\n");
-+		return -EINVAL;
-+	}
-+
-+	list_for_each_entry(s, &resctrl_schema_all, list) {
-+		if (strcmp(s->name, name))
-+			continue;
-+		while (line && *line) {
-+			entry = strsep(&line, ";");
-+			ret = resctrl_policy_add_control(s, entry, controls, count);
-+			if (ret)
-+				return ret;
-+		}
-+		return 0;
-+	}
-+
-+	rdt_last_cmd_printf("Unknown or unsupported resource name '%s'\n", name);
-+	return -EINVAL;
-+}
-+
-+static struct resctrl_policy *resctrl_policy_find_node(struct kernfs_node *kn)
-+{
-+	struct resctrl_policy *policy;
-+
-+	list_for_each_entry(policy, &resctrl_policies, list)
-+		if (policy->kn == kn || policy->schemata == kn)
-+			return policy;
-+	return NULL;
-+}
-+
-+static int resctrl_policy_merge_controls(const struct resctrl_policy *policy,
-+					 struct resctrl_policy_control **controls,
-+					 unsigned int *count)
-+{
-+	struct resctrl_policy_control *next;
-+	unsigned int i, j, size;
-+	unsigned int written = *count;
-+
-+	if (check_add_overflow(written, policy->num_controls, &size))
-+		return -EOVERFLOW;
-+	if (!policy->num_controls)
-+		return 0;
-+
-+	next = krealloc_array(*controls, size, sizeof(*next), GFP_KERNEL);
-+	if (!next)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < policy->num_controls; i++) {
-+		const struct resctrl_policy_control *control = &policy->controls[i];
-+
-+		for (j = 0; j < written; j++)
-+			if (!resctrl_policy_control_cmp(&next[j], control))
-+				break;
-+		if (j == written)
-+			next[(*count)++] = *control;
-+	}
-+	*controls = next;
-+	return 0;
-+}
-+
-+static ssize_t resctrl_policy_schemata_write(struct kernfs_open_file *of,
-+					     char *buf, size_t nbytes, loff_t off)
-+{
-+	struct resctrl_policy_control *controls = NULL;
-+	struct resctrl_policy *policy;
-+	unsigned int count = 0;
-+	char *line;
-+	int ret = -EINVAL;
-+
-+	if (!info_kn_lock(of->kn))
-+		return -ENOENT;
-+
-+	policy = resctrl_policy_find_node(of->kn);
-+	if (!policy) {
-+		ret = -ENOENT;
-+		goto out;
-+	}
-+	rdt_last_cmd_clear();
-+	if (!nbytes || buf[nbytes - 1] != '\n' || memchr(buf, '\0', nbytes - 1)) {
-+		rdt_last_cmd_puts("schemata: Invalid input\n");
-+		goto out;
-+	}
-+	buf[nbytes - 1] = '\0';
-+
-+	while ((line = strsep(&buf, "\n"))) {
-+		ret = resctrl_policy_parse_line(line, &controls, &count);
-+		if (ret)
-+			goto out;
-+	}
-+
-+	ret = resctrl_policy_merge_controls(policy, &controls, &count);
-+	if (ret)
-+		goto out;
-+
-+	kfree(policy->controls);
-+	policy->controls = controls;
-+	policy->num_controls = count;
-+	controls = NULL;
-+
-+out:
-+	kfree(controls);
-+	info_kn_unlock(of->kn);
-+	return ret ?: nbytes;
-+}
-+
-+static int resctrl_policy_schemata_show(struct seq_file *seq, void *v)
-+{
-+	struct kernfs_open_file *of = seq->private;
-+	struct resctrl_policy *policy;
-+	struct resctrl_schema *s;
-+	unsigned int i;
-+	int ret = 0;
-+
-+	if (!info_kn_lock(of->kn))
-+		return -ENOENT;
-+	policy = resctrl_policy_find_node(of->kn);
-+	if (!policy) {
-+		ret = -ENOENT;
-+		goto out;
-+	}
-+
-+	list_for_each_entry(s, &resctrl_schema_all, list) {
-+		bool first = true;
-+
-+		for (i = 0; i < policy->num_controls; i++) {
-+			const struct resctrl_policy_control *control = &policy->controls[i];
-+
-+			if (control->res != s->res)
-+				continue;
-+			if (first)
-+				seq_printf(seq, "%s:", s->name);
-+			else
-+				seq_putc(seq, ';');
-+			seq_printf(seq, s->fmt_str, control->domain_id, control->value);
-+			first = false;
-+		}
-+		if (!first)
-+			seq_putc(seq, '\n');
-+	}
-+out:
-+	info_kn_unlock(of->kn);
-+	return ret;
-+}
-+
-+static const struct kernfs_ops policy_schemata_ops = {
-+	.atomic_write_len	= PAGE_SIZE,
-+	.seq_show		= resctrl_policy_schemata_show,
-+	.write			= resctrl_policy_schemata_write,
-+};
-+
-+int resctrl_policy_mkdir(struct kernfs_node *parent, const char *name, umode_t mode)
-+{
-+	struct resctrl_policy *policy = NULL;
-+	int ret = -EINVAL;
-+
-+	if (!info_kn_lock(parent))
-+		return -ENOENT;
-+	rdt_last_cmd_clear();
-+	if (parent != policies_dir || !strcmp(name, "default") ||
-+	    strpbrk(name, " \t\r\n"))
-+		goto out;
-+
-+	policy = kzalloc_obj(*policy);
-+	if (!policy) {
-+		ret = -ENOMEM;
-+		goto out;
-+	}
-+
-+	policy->kn = kernfs_create_dir(parent, name, mode, NULL);
-+	if (IS_ERR(policy->kn)) {
-+		ret = PTR_ERR(policy->kn);
-+		goto out;
-+	}
-+
-+	policy->schemata = __kernfs_create_file(policy->kn, "schemata", 0644,
-+						current_fsuid(), current_fsgid(), 0,
-+						&policy_schemata_ops, NULL, NULL, NULL);
-+	if (IS_ERR(policy->schemata)) {
-+		ret = PTR_ERR(policy->schemata);
-+		goto remove;
-+	}
-+	ret = rdtgroup_kn_set_ugid(policy->kn);
-+	if (ret)
-+		goto remove;
-+
-+	list_add_tail(&policy->list, &resctrl_policies);
-+	kernfs_activate(policy->kn);
-+	policy = NULL;
-+	goto out;
-+
-+remove:
-+	kernfs_remove(policy->kn);
-+out:
-+	kfree(policy);
-+	info_kn_unlock(parent);
-+	return ret;
-+}
-+
-+static void resctrl_policy_remove(struct resctrl_policy *policy)
-+{
-+	list_del(&policy->list);
-+	kernfs_remove(policy->kn);
-+	kfree(policy->controls);
-+	kfree(policy);
-+}
-+
-+int resctrl_policy_rmdir(struct kernfs_node *kn)
-+{
-+	struct resctrl_policy *policy;
-+	int ret = -ENOENT;
-+
-+	kernfs_get(kn);
-+	if (!info_kn_lock(kn))
-+		goto put;
-+	rdt_last_cmd_clear();
-+	policy = resctrl_policy_find_node(kn);
-+	if (!policy)
-+		goto out;
-+
-+	resctrl_policy_remove(policy);
-+	ret = 0;
-+out:
-+	info_kn_unlock(kn);
-+put:
-+	kernfs_put(kn);
-+	return ret;
-+}
-+
-+void resctrl_policy_teardown(void)
-+{
-+	struct resctrl_policy *policy, *tmp;
-+
-+	lockdep_assert_held(&rdtgroup_mutex);
-+	if (!policy_ops)
-+		return;
-+
-+	list_for_each_entry_safe(policy, tmp, &resctrl_policies, list)
-+		resctrl_policy_remove(policy);
-+	kernfs_remove(policies_dir);
-+	WRITE_ONCE(policies_dir, NULL);
-+	WRITE_ONCE(policy_ops, NULL);
-+}
 diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-index ca8828fe5..d7653e70e 100644
+index d7653e70e..7d515443e 100644
 --- a/fs/resctrl/rdtgroup.c
 +++ b/fs/resctrl/rdtgroup.c
-@@ -275,7 +275,7 @@ static const char *rdtgroup_mode_str(enum rdtgrp_mode mode)
+@@ -146,16 +146,18 @@ static bool resctrl_is_mbm_enabled(void)
+ static unsigned long *closid_free_map;
+ 
+ static int closid_free_map_len;
++static u32 closid_legacy_limit;
+ 
+ int closids_supported(void)
+ {
+ 	return closid_free_map_len;
  }
  
- /* set uid and gid of rdtgroup dirs and files to that of the creator */
--static int rdtgroup_kn_set_ugid(struct kernfs_node *kn)
-+int rdtgroup_kn_set_ugid(struct kernfs_node *kn)
+-static int closid_init(void)
++static int closid_init(u32 policy_count)
  {
- 	struct iattr iattr = { .ia_valid = ATTR_UID | ATTR_GID,
- 				.ia_uid = current_fsuid(),
-diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
-index b6b4519a5..838b5f3eb 100644
---- a/include/linux/resctrl.h
-+++ b/include/linux/resctrl.h
-@@ -315,6 +315,7 @@ struct resctrl_mon {
-  * @name:		Name to use in "schemata" file.
-  * @schema_fmt:		Which format string and parser is used for this schema.
-  * @cdp_capable:	Is the CDP feature available on this resource
-+ * @policy_ops:	Optional architecture operations for mapped controls
-  */
- struct rdt_resource {
- 	enum resctrl_res_level	rid;
-@@ -330,6 +331,19 @@ struct rdt_resource {
- 	char			*name;
- 	enum resctrl_schema_fmt	schema_fmt;
- 	bool			cdp_capable;
-+	const struct resctrl_policy_ops *policy_ops;
-+};
-+
-+/* A configured value in a resctrl resource's control domain. */
-+struct resctrl_policy_control {
-+	struct rdt_resource	*res;
-+	u32			domain_id;
-+	u32			value;
-+};
-+
-+/* Control-domain capabilities are evaluated with CPU hotplug excluded. */
-+struct resctrl_policy_ops {
-+	bool (*supports_domain)(struct rdt_resource *r, struct rdt_ctrl_domain *d);
- };
+ 	struct resctrl_schema *s;
+ 	u32 rdt_min_closid = ~0;
++	u32 request_count;
  
- /*
+ 	/* Monitor only platforms still call closid_init() */
+ 	if (list_empty(&resctrl_schema_all))
+@@ -165,14 +167,16 @@ static int closid_init(void)
+ 	list_for_each_entry(s, &resctrl_schema_all, list)
+ 		rdt_min_closid = min(rdt_min_closid, s->num_closid);
+ 
+-	closid_free_map = bitmap_alloc(rdt_min_closid, GFP_KERNEL);
++	request_count = max(rdt_min_closid, policy_count);
++	closid_free_map = bitmap_alloc(request_count, GFP_KERNEL);
+ 	if (!closid_free_map)
+ 		return -ENOMEM;
+-	bitmap_fill(closid_free_map, rdt_min_closid);
++	bitmap_fill(closid_free_map, request_count);
+ 
+ 	/* RESCTRL_RESERVED_CLOSID is always reserved for the default group */
+ 	__clear_bit(RESCTRL_RESERVED_CLOSID, closid_free_map);
+-	closid_free_map_len = rdt_min_closid;
++	closid_legacy_limit = rdt_min_closid;
++	closid_free_map_len = request_count;
+ 
+ 	return 0;
+ }
+@@ -183,8 +187,10 @@ static void closid_exit(void)
+ 	closid_free_map = NULL;
+ }
+ 
+-static int closid_alloc(void)
++static int closid_alloc(bool managed)
+ {
++	u32 first = managed ? closid_legacy_limit : 0;
++	u32 limit = managed ? closid_free_map_len : closid_legacy_limit;
+ 	int cleanest_closid;
+ 	u32 closid;
+ 
+@@ -192,14 +198,17 @@ static int closid_alloc(void)
+ 
+ 	if (IS_ENABLED(CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID) &&
+ 	    resctrl_is_mon_event_enabled(QOS_L3_OCCUP_EVENT_ID)) {
+-		cleanest_closid = resctrl_find_cleanest_closid(0, closid_free_map_len);
++		cleanest_closid = resctrl_find_cleanest_closid(first, limit);
+ 		if (cleanest_closid < 0)
+ 			return cleanest_closid;
+ 		closid = cleanest_closid;
+ 	} else {
+-		closid = find_first_bit(closid_free_map, closid_free_map_len);
+-		if (closid == closid_free_map_len)
+-			return -ENOSPC;
++		closid = find_next_bit(closid_free_map, limit, first);
++		if (closid == limit) {
++			closid = find_first_bit(closid_free_map, first);
++			if (closid == first)
++				return -ENOSPC;
++		}
+ 	}
+ 	__clear_bit(closid, closid_free_map);
+ 
+@@ -3202,7 +3211,7 @@ static int rdt_get_tree(struct fs_context *fc)
+ 	if (ret)
+ 		goto out_schemata_free;
+ 
+-	ret = closid_init();
++	ret = closid_init(0);
+ 	if (ret)
+ 		goto out_schemata_free;
+ 
+@@ -4082,7 +4091,7 @@ static int rdtgroup_mkdir_ctrl_mon(struct kernfs_node *parent_kn,
+ 		return ret;
+ 
+ 	kn = rdtgrp->kn;
+-	ret = closid_alloc();
++	ret = closid_alloc(false);
+ 	if (ret < 0) {
+ 		rdt_last_cmd_puts("Out of CLOSIDs\n");
+ 		goto out_common_fail;
 -- 
 2.39.2 (Apple Git-143)
 
