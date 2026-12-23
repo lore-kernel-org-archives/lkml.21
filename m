@@ -1,47 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798024673;
-	b=VjO0I+wN6U/6ksriO/rk/cLqEOL83YbQrvFxTwYZ8HymNRxF29B9lRkVeBZt2MdpGl5f
-	 dRWPVLB5O71A3knD6/fn97ckaY/pO1utUsvomU2pIVCUeGS9aGJBvjNrNsDgb2Mc7FOyK
-	 FGWG1yEYpJGW+0ijBJqPsctmmjsuwNYWyXvMIhy7JznKiwWMxILBmTH6yVauI90qorkqO
-	 23ukwekaNHq5AVX/CcpxwILUREVR+ec5YbAi/kzNu3uB2bPikji+PKEtOAZg+mu/z4A4S
-	 ygHcWYeKKau/0E4paskH6F1OaIJ543m1a9uh6xxMfzF33Hk67fckhnug4e0l1q5vzhg==
+	t=1798024726;
+	b=owij7Ajh+nx7aCXn+5QA9NgPLtVAnI4VKaBv4wc9NctixfYg7LNuCubFkHHb1eywTwtb
+	 DPP+p6pubsUmqILV7pEdWdy7ZewoOAKx0eZJv+qAgfFSyzul8mDaqJLBz+WTaGtT4dujA
+	 +wPp88yun84zVnKaD74TMIK2FHFjGFAM6GTdqbBOeJWD+oXLiTtKhToHTen9Up7xm0zea
+	 8THMATypdkUGBpu14Y8b8UL5c7K+XHbpGfBtkl8HJIv4wUDEP3GxWV6DOa+E8dK6tyv2A
+	 7y0bApOLxebY4YGfzlWm7IXXJqc19czRgwWwbs627u1jxGb8hz1mLvy961hRmB3uruA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798024673;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=MwIwnGbcPcV8l4kI/RCfDXlG/iKIiZILh47alRn9ICM=;
-	b=Mzg+sG5kp9YBFiJA7aGChbIujuhdJ92v7OyUZhJ0Ww5VblkGH/42rlThQaP9T20qq6el
-	 Ve/ThbFIt6yaRmeGXYOi86KHSlCjTSAX1keMzsl7tSW+bGlZH6O3VKTL4OsjU1jh2auwo
-	 cLtuGGWOCQs2SDA6NvsyVY3M6c4N7E2Tmhdud3l6LKxxetKAWbDafPFxUeZ/8n+FmFJka
-	 dJJMSflwCZbuF/zVYiDCRn8m29BM2slCEHkLSweES+TI+Xf+UjI+ghcUdsV2PxkAA8kWI
-	 sHZblUyvWzwMmOYe4Mb46tU5Idnx4h7FJuuo99XCyCFkpruVSagJf8zKjcFJA9SDurw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798024726;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=bvdyErM8PZ4c4G4iSBILve8rJKEWT5W6pU8twTv29mQ=;
+	b=4Y90puk2DpLqPqevlecT+qfH7rKmTwogq2MjGw6SAQoGO5RM+eBl1xhXkzZTsFKXMb3g
+	 /GGEX0ioB/1wLYBvm/qFy++Gxm9dt2iXAvWfNB4nAd+bPcNJ9fpBSols1ZYp2Jt2UcyHg
+	 /el4Hvk+cWn8FP+KS2+Ip+1PdZiMJ7dSjzI4vQ8+P296fQUuJ4qeRb4dzv4HHBt5qN34T
+	 jeT4+iM8fooszJ5iqr3G4a3VdkWRNVos7LpM5tklcegBpYUfqJuQ3BEmutGIqdfCkpCRS
+	 FouMeXgsY7ygBIUpVAcVXJQhvfN4IvYodJP7V5lPANKwjlBWepS6nSK6f1YGXwgf1RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CyYFynvd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="eeMfpi/y";
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5399606A31A;
-	Wed, 23 Dec 2026 11:17:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86CD5606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 11:18:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86CD5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CyYFynvd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 513DE1F000DC;
-	Wed, 23 Dec 2026 11:17:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798024673;
-	bh=MwIwnGbcPcV8l4kI/RCfDXlG/iKIiZILh47alRn9ICM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=CyYFynvdR4JR1xIxBA+/+VZcJ19LYobEvpqJUxUJdRnHzp6gyEu/yrOjIVJsWY7Hg
-	 bkHBI8XFvaW07VsSprucLT/0a0TGxXNxcJLxsw3b/g/3miCfYNeW+hcPSCiWRFT/Il
-	 fJE7YR4wX4xZ2nm7o8YL9ugvQ1UbJzcmo/clGLaFhHCHspMwOwEVatKm1gpKVpXw6H
-	 uw4mQ/xiP911doA+iUzJ0BXWkYJGaOMTv6VRAz/vGuDqq7IAcQjTMZc5t+HDdH/T4D
-	 AVeVBK5p4jg32KCWL/LGU4pUsM6kQxcwVnUYXYt5Lf1+gNuXH21z2o6233AcSK4iJG
-	 Ipg3yDVvHaZEA==
-Message-ID: <0dfc5268-7c95-43f3-b491-01ae59677f01@kernel.org>
-Date: Wed, 23 Dec 2026 20:17:50 +0900
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eeMfpi/y
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cc751eddf25so1280230a12.3
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:18:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798024726; x=1798629526; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bvdyErM8PZ4c4G4iSBILve8rJKEWT5W6pU8twTv29mQ=;
+        b=eeMfpi/yCMN/ZuJ0fv8RDsXY9pjKQwS8PvG4DCIVTg6gzAkwsjhRW2isPIiTQosclS
+         0Eyj8j9/YaXx8UMyp3VYwYm78vRCJTvP3qMXUN+ocEk0crgu/CA+6damXTmY0Vne0pbB
+         lm2dnsZThn4t+BJ2a84JT2iC+n+k5U9RGUoSCpWmKOaGDqiVzq+cr8U2JCVZS++bmUXw
+         f6iCF4+KAFXFUYMKR4FazaF1Dlk6U9Bsn07SlNGdjC4+bAcjPwQ7OTx8GA4UFkvb9Ry8
+         T1P/EJAS/YR54re6EB6A1P8c38gKTzSXo/7cTwap+SSvgtMQ3JJl6cpyUdXIV6IQRG+x
+         MSXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798024726; x=1798629526;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bvdyErM8PZ4c4G4iSBILve8rJKEWT5W6pU8twTv29mQ=;
+        b=kuR8M7O0I2cLI/lIk+LL9T8/mqQ03u6aPMTPxJgkPo1n0VCGBufT470apE09+bLuRd
+         6IighGLcNJq+Nx/vXnhO2Q1eBeMkK7wJKR+f0yFb2ryUy+Y/BAa9C5bkhiiE5U7YO1eF
+         U9P6kc43GG7CKCDQpZxLaYR0sA9t9M69dduqibW773djMd7KPf5UfCR21Fvz72yRGEHU
+         DSJx8YMifsVyzlVyFEQGGxVfbiuLDNF3yIhgpJP1UilnDmOOnhR70o8IS04EbAIag8nl
+         EiUfjzvAoO1RMuIXvRcTCvbsKZ14UhnWlp37bRG23pETpdexuc2Poex733QXP5qoIOtO
+         IOAA==
+X-Forwarded-Encrypted: i=1; AL+hErG5kFv5rtLntVP6tvetPxK33u5gpqUdjJpTJ7QLklYcXrGFIHpZdhDyqacbsQHKHxW1k9jIlLJ0YHF5DHg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbtqz+hMmrD4DzSLp84mGwL1yCCY/q5arY6AioZ20iB7aqiuNu
+	cpC7PXgr7A3bGdF0Hv8uf405m1I/Qc0BRBiMMLLsVmptiksBwPNUJ15e
+X-Gm-Gg: AZFdTZcbnCi9Yk2gcM5fw47G9PbQe4yPzrFKMv0MFmWrnUI0aA3RSRti23ifKYv/Dq9
+	VcSwFck/WSkaeA3Vh4o/SruBn+eB6gTApQLGn+l+zKlHCR90yrrxyWPk0s5SS5c5TkqmI3UE0/I
+	kS2ajcusFu2w56JCgWYx2PAcTzrm+i37jVD/LihvXSyRLNPwBZ1q21aCphnkSuIVmr0eiCOkz1A
+	CxuRoSwICATdaAEIph5MYEKiRi9I20f/OWfYfqLOsY41+ozCYhJoBySysQ3uvl78glf2g2Z5h5x
+	Fcp8+K7DaISoHaPeyRwRkrLLgzbhkYFoqeOdMCyD3GaZJEh52+Giyg1hptZF5iahAR6PxC5UQ6h
+	vsWACoS8F6vna6Nd92D2Iikj8nOu8Rs5/kuin8Tojm8uO/22uI6WfS0d0+6HCJMg0uZ///KhF9s
+	xOtHMrX/z/muN3X19cEXe1hBuoOrFLW6cNwkVtq2Y5hEPY2yXqmHtqUyIiAmy0Qayhw3fzo+SHU
+	rePHfduhbjjRa4Q5fk0DoDT22UbtwUV3abTf04HPY/MyxyIiktXzXvJE+LOR3AU8gAvx9hVmMAg
+	r9uGU51MHyEvHqQkAekz9/nxSJ50LjZ6S85+VekCEz23fXeuXGftZGdyGMHD81NJNzU8b2mjwtp
+	Ah22ofAXf6nZTOwVtregKXaOj+ecnyouR4qvAw9txG+bxAK4yUmVYAg79qiZuGjHxO0TvMCWp47
+	jFuQJfQGrFGyh7hm1wOaS/eA8A2Mg+7A88YpQ=
+X-Received: by 2002:a05:6a20:7f92:b0:423:eb8c:fd37 with SMTP id adf61e73a8af0-430e04d5b36mr5155094637.59.1798024725745;
+        Wed, 23 Dec 2026 03:18:45 -0800 (PST)
+Received: from spider.bream-herring.ts.net ([103.6.151.236])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d153851sm11599793a12.19.2026.12.23.03.18.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 03:18:45 -0800 (PST)
+From: Matthias Goergens <matthias.goergens@gmail.com>
+To: jack@suse.cz
+Cc: jack@suse.com,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] udf: don't let a stale metadata buffer overwrite expanded file data
+Date: Wed, 23 Dec 2026 19:18:41 +0800
+Message-ID: <20261223111841.2524892-1-matthias.goergens@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <do3w2kv2vbyhbwivuenxawlkqxzzuqpy3awd4b7ameimenuo5k@6zasrnoiii2y>
+References: <20260926023512.3035718-1-matthias.goergens@gmail.com> <do3w2kv2vbyhbwivuenxawlkqxzzuqpy3awd4b7ameimenuo5k@6zasrnoiii2y>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,80 +100,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] block: handle zone write plug errors when the bio
- fails
-To: Miroslav Cimerman <mc@raidlab.org>
-Cc: Jens Axboe <axboe@kernel.dk>, "Martin K. Petersen" <mkp@kernel.org>,
- Hannes Reinecke <hare@suse.de>, Bart Van Assche <bvanassche@acm.org>,
- Christoph Hellwig <hch@lst.de>, linux-block@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261222005327.375214-1-mc@raidlab.org>
- <79a9a831-cad7-4aab-a309-c73652a6f359@kernel.org>
- <lT6sJ6fbbHibr646e5A1BGTIzxIynMi_v3xUFdsM0SsMbPH121MaFn7NeyykCLiisRpBiLf5mmKiqo2h4gyhCaRklsL3BBpK3gM-OvRq8Ik=@raidlab.org>
- <b0899082-52f6-4f92-8749-82d7bc68aebf@kernel.org>
- <HxgdFEj2crbX7zWO4J8jiY4m19TGnN6WLJC9zCw3spXEwZnsIlUKbZ9pCF7yY4lmLFwhWjxEVdViKWymKwbsyV4UDF-Lh6ahdLS8m7A-KVc=@raidlab.org>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <HxgdFEj2crbX7zWO4J8jiY4m19TGnN6WLJC9zCw3spXEwZnsIlUKbZ9pCF7yY4lmLFwhWjxEVdViKWymKwbsyV4UDF-Lh6ahdLS8m7A-KVc=@raidlab.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/23/26 20:08, Miroslav Cimerman wrote:
-> Damien Le Moal <dlemoal@kernel.org> wrote:
-> 
->> Got it.
->> This case is still a problem one as we have the control of one zone write plug
->> of one device depend on what is happening on another device. Zone write plugging
->> was never designed for that. The (abuse) of the BIO chaining for BIOs going to
->> different devices is the problem here. Nothing in the zone write plug code
->> handles that, and I do not see how to cleanly deal with it.
->>
->> Well, I am still not sure if we actually need to fix anything at all. Sure, it
->> is not great that the error handling takes some time, but optimizing for the
->> slow error path is not that important. I would rather look at btrfs and see how
->> we can remove the use of the bi_remaining count for BIOs being issued to
->> different devices. Likely, it may be because there is only one clone+orig BIO
->> for the mirror case. Using 2 clones (one per mirror) + the original BIO being
->> completed once the 2 clones complete should solve the issue. That way, there is
->> no dependency between the clones. Or something like that.
-> 
-> I tried the btrfs idea ("Using 2 clones + the original BIO completed
-> once the 2 clones complete"), and it solves the issue for the RAID1
-> case.
-> 
-> But it also happens on a single device that has no native zone append.
-> btrfs_csum_one_bio() does bio_inc_remaining() for each data write and
-> calculates the checksum in a workqueue. If the write fails before the
-> checksum is done, the bio does not end, and the plugged writes are sent.
+Hi Jan,
 
-Yes, but my comment was only about the new submissions. The modification you
-have that sets BLK_ZONE_WPLUG_NEED_WP_UPDATE and aborts the plugged BIOs when we
-see a request failing (instead of when we see the BIO failing) is OK to me. That
-would terminate all BIOs, including the one with the elevated bi_remaining as
-all BIOs will complete, no?
+It looks like this fix never went to Linus. I can't find it in mainline
+(204d9a62039b), in your for_linus or for_next branches, or in linux-next
+(20261221).
 
-> Reproduced on null_blk in a VM on an overloaded machine. If you think
-> this is misbehaving as well, I can look into it in the btrfs part, and
-> drop this patch altogether. But I still like that it does not send out
-> I/O known to fail, and that it fixes both cases.
-> 
-> I also tried what you asked in your other mail, only clearing the flag
-> and doing the put for a refused bio. It is not enough. A zone can get
-> stuck, because report zones does not correct the write pointer of the
-> plug without BLK_ZONE_WPLUG_NEED_WP_UPDATE.
+The bug is still there. On 204d9a62039b my reproducer corrupts the files
+in 100 of 100 runs, and in none with the patch, which still applies
+cleanly. Could you pick it up?
 
-Sure, report zones will not fix anything if it does not see
-BLK_ZONE_WPLUG_NEED_WP_UPDATE. But my point was that this flag does not need to
-be set if the newly incoming BIO is simply rejected because it is unaligned.
-Since we do not update the soft wp offset in that case, we are still in sync
-with what the drive will give assuming all plugged write are OK. If one of the
-plugged writes fails, then the flag should be set, and report zones will then
-recover. Your patch setting the flag in the request completion instead of the
-BIO completion will solve alone the issue, no?
+7.3 and 7.4 have been released with the bug since then, and 62333e480d12
+was also backported to 7.2.6 and 6.18.52, so I think the Cc: stable is
+needed after all.
 
-
--- 
-Damien Le Moal
-Western Digital Research
+Matthias
