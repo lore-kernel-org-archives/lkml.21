@@ -1,55 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798037412;
-	b=1l9sw1YMF9mvnFnjC39lPb2n3EuGqlXuvEz+sk2GLkt2w8skcPDIVoUEBkEG55BnMR7R
-	 oj12HDRbXn4arsCC9XS4FdOipcyUvfiE0O4zRwf7q277uoSPtU/BIL5Y1ufl2ev+M+wFe
-	 CVSrSpNy/D+gJqAeBv2YZO6cTzrgZVIv7fasmDrLeBJ893ra+UupbHlGOuKxehrYm0Q/v
-	 SOgkVmx5Fs6pdQswE8X8owssJFedE6Zxa3KU9QxJx+tKi11v4UXQBoVhOWt165YL1YdW0
-	 ZJB7i5lxNLz/xqkA3CSf/CvsfxVifKsTi75OsXaqLdaO8qU2yt4FFetLFz9O2RDnftQ==
+	t=1798037492;
+	b=eyycEvnzINwb8qaWrH+McwaoZtemQgoXXhIkThiqHMNIqqMiL86R/v27AdodrF5dgXU6
+	 ShxZDi8pRD0eeEn8VcJypJ0U45r6UAOKi6eEIITal/XeH20ugJ6ZWtN5/3WnSei45c4mK
+	 nnoxpytfYlmZ/t30NXW5wvumUAqrQ40YUCTm75quAk6msgDqeT7Wii8D0rpKg6ERLAwoW
+	 SGryGpvMzxHD+Q2z3BGiHjVSNXauZmVuXUJ1jhPWMDi5foap8F0gn8UgjpaGwU7XClxc4
+	 6cf505yIpBdXnNvw3hxjp/bV8N/mwqzBTimjVjZn629nAUIxxtLbohkAOaeH0SJFcrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798037412;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
-	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=l2X0fBfJGesZDuUQw5cCdLuMS9d2XHIacxc8Hiq8rZI=;
-	b=sShzxrNksk4nEZlZgUPzqO6TqTNwngzwboSrasOqZX5jaYY71UWzA/20ASe9aYPyW/Et
-	 LIlgVcT1T6wIYzW4V51dLxOyPYlfK8s7ZlKpgtKMi8ZNMNQz1oiCltLk1V/1tCPeHHu2o
-	 WX6/LnyL7NIMucT+6+qquUIsxjIweW2WxtoxGWaoygHCR6u+8PMhT2Zlmcl8e8YkwDIQI
-	 WelHLQZiXlyDxZc4Fo8n3nSTbZbIS/l5aoCzP5PYxIHyv4hYS09/d99Ijb//i73J0gtfQ
-	 jk9pRipI+m1mjJkA7H1z530cd0pDVTiNp6qtBRyMRF1jZ6UEC0XTU/IDxuYfhEia5BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798037492;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=p0b8sF/z+aBljN/0/mZjoM/CguiCdPjHcnMWZOq3cYU=;
+	b=Jdrixr0C1288Nh3yWDnLBM7/MbOPvjeTcRKWMT5JbKV/hYxogPAq7UKzpDZDGmMQAxhi
+	 /OK/VTfzlKVppu42MOkM95Y07LPwXvhiRViAyQtQUDX1Kn2JXmDapeNJmghtJQPxxwGAn
+	 4FrNAvY1SfQo0aIZIaZDFsX9HGkQLGsHIoGjDw1COcGpKaL3Zi/ABXoP8uHc/t4JY5bBj
+	 FE46dlf0T8D2FJK9vQiiO9trtNGFok0J81ri7/MqVMi//Tj8m1rmpJszGkh8BtdLoQZlG
+	 0BjARo8PljXOO3Gaqoh+KQm1oo+27Tzq0iC7Og1B/VfhC5RmZvbtxTDdRgLbchz0KTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tiz4Y3Ah;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EQR9zQx6;
+	arc=none smtp.remote-ip=209.85.215.197
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E584C606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 14:50:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E584C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AE69606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 14:51:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AE69606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tiz4Y3Ah
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 9EAE84E41A87;
-	Wed, 23 Dec 2026 14:50:09 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 647376088F;
-	Wed, 23 Dec 2026 14:50:09 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7F425103C1A89;
-	Wed, 23 Dec 2026 15:49:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798037403; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=l2X0fBfJGesZDuUQw5cCdLuMS9d2XHIacxc8Hiq8rZI=;
-	b=tiz4Y3AhGfvKcck8nUQe66L44ySVYxcqTnFOT7Ne7Tnd/sGOuayhRSrUCCx675W7gSZA96
-	qgdg871L4OGP6+5jaQYV2JgeRcJiejvy/lYpbJRfy/N7FsLfpLyzbUcbrEOc64XY6ijHzV
-	kEa4lOs+QQ/S4Ucrzoww75uNU+yqfCsuGWAZb4V/W8oMGNi051phF3b7JnM9U65uRjjaW9
-	kFLMYB6jG78c/ehuTbyGu0mqj31h3TK1jZZFfZYsdHHPYlWEn7npKY9ZjS9sLQHw+2SCKZ
-	JO0zLU3YjfXJQP+q0z8NeTHR2MtJiWr4r+/orkHrAq4Q+SiW4dhT7eLkXFUNrQ==
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EQR9zQx6
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce3e8479190so1884797a12.2
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:51:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798037492; x=1798642292; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=p0b8sF/z+aBljN/0/mZjoM/CguiCdPjHcnMWZOq3cYU=;
+        b=EQR9zQx6onrvFd8glgBgyCVad4eg2fHr0HdKPiIVJiOxFPzJl3XkHCR+Bjchnk99jz
+         apggrJKc+rNllj4Fp/HS2aj63w7eZjsd7ryMhccjXhVnMK8TPlTZvqZORpoNAZ83aExa
+         z0UrX1I0sad0PRnAyaXa4ZoJ0V17T9QS1m6xf/Ddn9BNYEvtV/Yijnn3DvUC2isW2LcR
+         ZHUBIIP/Qbcg7IMQOaNQUkeN1ihDrtmxHx1HqBJZwMAlNubuIBx6/SiEjnaKKa9NAQm1
+         8cp1P3ZAVZyZO2gstsHs0fwJ9QaMkDaTytWlQBLy5Tng4Ig6Tsfn2INlmldgn0ebaki4
+         nxBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798037492; x=1798642292;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p0b8sF/z+aBljN/0/mZjoM/CguiCdPjHcnMWZOq3cYU=;
+        b=fCCaBGSP9R4I/eiFQOcCJyF9JC71pY7Qr2vILm5YIRnmE8dqmPRo0D2I9zBH8Xot+o
+         PLW0LzaSGJ22MLJQSuIPsY3kCk2PVXVSaoXzU8DLGROhMDfnaN4UwD9XEkdK7+xuhzRu
+         l1tOTd43DujSaRlBkeVIiUdywW0cUmHtFhLYe9tPur6+/tg8HEzXBkkVTiYG4nE/1DQ3
+         MXRet7iskSRsHNiyI1xFh2vHXfM846c8PbrQaWJ+7ySXQ0hS+Z6XalrUpg3w0phfp4l8
+         8SxVbc0ZZtgFfcDtd3oTDYB0ZAxzzeaywtO7CQqs724hrZ88gPuy9bmf7OZOrePD1Z80
+         Qg4w==
+X-Forwarded-Encrypted: i=1; AL+hErFTgTeG9kxI65NpoWQ4oGLorlSJ/qQJZtGfx9xENZHPmJvAqA/iS1iasas9MrdhWx2p1FUKHoJnUsk5SVs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9GxA1jlI2gsRn33SfyyHvsnjM+g9sSrVr0bAw3WoxM0di+Bbv
+	qGBKKFh7pHF1Z+v1e/w0VlWp2FH1BwL4Rdf19+iFL3pb7TF7P+skGcck/9jYKPU9AIBPBy1cnWh
+	ClFjqVw==
+X-Received: from pgvo7.prod.google.com ([2002:a65:6147:0:b0:ce1:67b4:e6bd])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6372:45a4:b0:42d:2b03:e7e6
+ with SMTP id adf61e73a8af0-430dadded6amr5546120637.8.1798037491397; Wed, 23
+ Dec 2026 06:51:31 -0800 (PST)
+Date: Wed, 23 Dec 2026 06:51:30 -0800
+In-Reply-To: <20261223143206.390740-1-holyting07@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,163 +78,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 23 Dec 2026 15:49:50 +0100
-Message-Id: <DNS7267YHYJA.1U3HXF8DSL13S@bootlin.com>
-Subject: Re: [PATCH v4 27/32] drm/atomic: add drm_atomic_shutdown_encoder()
-Cc: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Thomas
- Zimmermann" <tzimmermann@suse.de>, "David Airlie" <airlied@gmail.com>,
- "Simona Vetter" <simona@ffwll.ch>, "Andrzej Hajda"
- <andrzej.hajda@intel.com>, "Neil Armstrong" <neil.armstrong@linaro.org>,
- "Robert Foss" <rfoss@kernel.org>, "Laurent Pinchart"
- <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman" <jonas@kwiboo.se>,
- "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Inki Dae"
- <inki.dae@samsung.com>, "Jagan Teki" <jagan@amarulasolutions.com>, "Marek
- Szyprowski" <m.szyprowski@samsung.com>, "Jessica Zhang"
- <jesszhan0024@gmail.com>, "Douglas Anderson" <dianders@chromium.org>,
- "Marek Vasut" <marex@denx.de>, "Stefan Agner" <stefan@agner.ch>, "Frank Li"
- <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix
- Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>,
- "Javier Martinez Canillas" <javierm@redhat.com>, "Dmitry Baryshkov"
- <dmitry.baryshkov@oss.qualcomm.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>,
- "Ian Ray" <ian.ray@gehealthcare.com>, "Thomas Petazzoni"
- <thomas.petazzoni@bootlin.com>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <imx@lists.linux.dev>,
- <linux-arm-kernel@lists.infradead.org>
-To: "Maxime Ripard" <mripard@kernel.org>, "Luca Ceresoli"
- <luca.ceresoli@bootlin.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-X-Mailer: aerc 0.22.0
-References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
- <20261125-drm-bridge-hotplug-v4-27-822722850492@bootlin.com>
- <aw7kBGM8u2XJX_qg@houat>
-In-Reply-To: <aw7kBGM8u2XJX_qg@houat>
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261223143206.390740-1-holyting07@gmail.com>
+Message-ID: <ayvf8hQYztBIo4Hn@seanjc-mac.roam.internal>
+Subject: Re: [PATCH] KVM: x86: Read YMM registers only after checking that AVX
+ is usable
+From: Sean Christopherson <seanjc@google.com>
+To: Kyungjae Lee <holyting07@gmail.com>
+Cc: pbonzini@redhat.com, tglx@kernel.org, mingo@redhat.com, bp@alien8.de, 
+	dave.hansen@linux.intel.com, hpa@zytor.com, kbusch@kernel.org, x86@kernel.org, 
+	kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-Hi Maxime,
+On Wed, Dec 23, 2026, Kyungjae Lee wrote:
+> Fetch YMM operands in x86_emulate_insn(), after the CR0, CR4.OSXSAVE and
+> XCR0 checks, instead of in __decode_register_operand().
+> 
+> KVM reads YMM registers with VMOVDQA, which takes a #UD if AVX isn't
+> enabled on the host.  The guest can set XCR0.YMM only if the host supports
+> it, i.e. the XCR0 check in x86_emulate_insn() also protects the host, but
+> KVM reads the registers while decoding, before that check.  As a result,
+> decoding a VEX.256 instruction on a host without AVX takes a #UD in the
+> host kernel.  And because kvm_fpu_get() disables softirqs on non-RT
+> kernels, the oops panics the host even with panic_on_oops=0:
+> 
+>   Oops: invalid opcode: 0000 [#1] SMP
+>   RIP: 0010:__decode_register_operand+0x2ef/0x350 [kvm]
+>   Kernel panic - not syncing: Fatal exception in interrupt
+> 
+> This affects CPUs that don't support AVX, and CPUs where the kernel
+> disables AVX, e.g. with gather_data_sampling=force on a CPU that doesn't
+> have the updated microcode.
+> 
+> Follow the approach used for MMX operands, which are also fetched only
+> once it's known to be safe.  XMM operands aren't affected, KVM reads them
+> with MOVDQA.
 
-On Tue Dec 1, 2026 at 4:19 PM CET, Maxime Ripard wrote:
-> On Wed, Nov 25, 2026 at 06:50:40PM +0100, Luca Ceresoli wrote:
->> To support bridge hotplug we need to stop the components of a card that =
-are
->> affected by the removal of a bridge: the connector, the encoder and
->> possibly the CRTC (unless it is still in use after the removal due to
->> cloning).
->>
->> drm_atomic_helper_shutdown() does it, but it disables the entire card,
->> including unrelated CRTCs for multi-CRTC cards. Moreover it is in the
->> drm_kms_helper module, which makes it unaccessible from the core code wh=
-ere
->> we need this.
->>
->> Add drm_atomic_shutdown_encoder() to drm_atomic code, doing what we need=
-.
->>
->> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
->>
->> ---
->>
->> New patch in v3
->> ---
->>  drivers/gpu/drm/drm_atomic.c | 145 ++++++++++++++++++++++++++++++++++++=
-+++++++
->>  include/drm/drm_atomic.h     |   1 +
->>  2 files changed, 146 insertions(+)
->>
->> diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
->> index 096f85419b36..536813562f6f 100644
->> --- a/drivers/gpu/drm/drm_atomic.c
->> +++ b/drivers/gpu/drm/drm_atomic.c
->> @@ -2207,6 +2207,151 @@ int __drm_atomic_helper_set_config(struct drm_mo=
-de_set *set,
->>  }
->>  EXPORT_SYMBOL(__drm_atomic_helper_set_config);
->>
->> +static int drm_atomic_disable_encoder(struct drm_device *drm,
->> +				      struct drm_encoder *encoder,
->> +				      struct drm_modeset_acquire_ctx *ctx)
->> +{
->> +	struct drm_connector_list_iter conn_iter;
->> +	struct drm_connector *connector;
->> +	struct drm_crtc *crtc =3D NULL;
->> +	struct drm_atomic_commit *commit;
->> +	struct drm_crtc_state *crtc_state;
->> +	bool crtc_still_used =3D false;
->> +	int ret;
->> +
->> +	drm_connector_list_iter_begin(drm, &conn_iter);
->> +	drm_for_each_connector_iter(connector, &conn_iter) {
->> +		if (!connector->state ||
->> +		    connector->state->best_encoder !=3D encoder ||
->> +		    !connector->state->crtc)
->> +			continue;
->> +
->> +		crtc =3D connector->state->crtc;
->> +		break;
->> +	}
->> +	drm_connector_list_iter_end(&conn_iter);
->
-> You should use drm_atomic_get_connector_for_encoder.
+Paolo, is this the fix you had in mind?  Or were you envisioning something more
+comprehensive?
 
-OK, replacing the above loop with:
-
-        connector =3D drm_atomic_get_connector_for_encoder_locked(encoder);
-        if (IS_ERR(connector))
-                return 0;
-
-        if (!connector->state)
-                return 0;
-
-        crtc =3D connector->state->crtc;
-
->> +	if (!crtc)
->> +		return 0;
->> +
->> +	commit =3D drm_atomic_commit_alloc(drm);
->> +	if (!commit)
->> +		return -ENOMEM;
->> +
->> +	commit->acquire_ctx =3D ctx;
->> +
->> +	crtc_state =3D drm_atomic_get_crtc_state(commit, crtc);
->> +	if (IS_ERR(crtc_state)) {
->> +		ret =3D PTR_ERR(crtc_state);
->> +		goto free;
->> +	}
->> +
->> +	drm_connector_list_iter_begin(drm, &conn_iter);
->> +	drm_for_each_connector_iter(connector, &conn_iter) {
->> +		struct drm_connector_state *conn_state;
->> +
->> +		if (!connector->state || connector->state->crtc !=3D crtc)
->> +			continue;
->> +
->> +		if (connector->state->best_encoder !=3D encoder) {
->> +			crtc_still_used =3D true;
->> +			continue;
->> +		}
->
-> To access connector->state, you need to hold
-> drm_mode_config.connection_mutex, how is it enforced here?
-
-drm_atomic_disable_encoder() is only to be called by
-drm_atomic_shutdown_encoder() (below in the same patch), which surrounds it
-by DRM_MODESET_LOCK_ALL_BEGIN/END(), which in turn calls
-drm_modeset_lock_all_ctx() -> drm_modeset_lock(...connection_mutex, ctx).
-
-The design is deliberately similar to drm_atomic_helper_shutdown() doing
-DRM_MODESET_LOCK_ALL_BEGIN/END around the call to
-drm_atomic_helper_disable_all.
-
-Is this OK?
-
-I'll add a drm_modeset_lock_assert_held() in drm_atomic_disable_encoder(),
-to be more future proof.
-
-Luca
-
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+> Fixes: 4cb21be4c3b0 ("KVM: x86: Add AVX support to the emulator's register fetch and writeback")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Kyungjae Lee <holyting07@gmail.com>
+> ---
+> Tested in VMs: without usable AVX the host panics without the patch and
+> survives with it (kvm_intel, and kvm_amd under QEMU TCG).  On a CPU with AVX,
+> the kvm-unit-tests xsave test passes and KVM selftests show no new failures.
+> 
+> I used an AI assistant to find the bug and to write the fix and the changelog.
+> I'll send a reproducer to the maintainers privately.
+> 
+>  arch/x86/kvm/emulate.c | 18 +++++++++++++++++-
+>  1 file changed, 17 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/x86/kvm/emulate.c b/arch/x86/kvm/emulate.c
+> index e071b1de1dac..2b07f30b9450 100644
+> --- a/arch/x86/kvm/emulate.c
+> +++ b/arch/x86/kvm/emulate.c
+> @@ -1086,7 +1086,6 @@ static void __decode_register_operand(struct x86_emulate_ctxt *ctxt,
+>  		op->type = OP_YMM;
+>  		op->bytes = 32;
+>  		op->addr.xmm = reg;
+> -		kvm_read_avx_reg(reg, &op->vec_val2);
+>  		return;
+>  	}
+>  	if (ctxt->d & (Avx|Sse)) {
+> @@ -5271,6 +5270,12 @@ static void fetch_possible_mmx_operand(struct operand *op)
+>  		kvm_read_mmx_reg(op->addr.mm, &op->mm_val);
+>  }
+>  
+> +static void fetch_possible_avx_operand(struct operand *op)
+> +{
+> +	if (op->type == OP_YMM)
+> +		kvm_read_avx_reg(op->addr.xmm, &op->vec_val2);
+> +}
+> +
+>  void init_decode_cache(struct x86_emulate_ctxt *ctxt)
+>  {
+>  	/* Clear fields that are set conditionally but read without a guard. */
+> @@ -5340,6 +5345,17 @@ int x86_emulate_insn(struct x86_emulate_ctxt *ctxt, bool check_intercepts)
+>  			goto done;
+>  		}
+>  
+> +		if (ctxt->d & Avx) {
+> +			/*
+> +			 * The host has AVX enabled if the guest does, i.e. it is
+> +			 * safe to access YMM registers only after checking XCR0.
+> +			 */
+> +			fetch_possible_avx_operand(&ctxt->src);
+> +			fetch_possible_avx_operand(&ctxt->src2);
+> +			if (!(ctxt->d & Mov))
+> +				fetch_possible_avx_operand(&ctxt->dst);
+> +		}
+> +
+>  		if (ctxt->d & Mmx) {
+>  			rc = flush_pending_x87_faults(ctxt);
+>  			if (rc != X86EMUL_CONTINUE)
+> 
+> base-commit: 692aec42b44998269c8c70b6160b127308bc9114
+> -- 
+> 2.43.0
+> 
+> 
