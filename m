@@ -1,182 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.29
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798058516;
-	b=z8Jzz5z5m+NlOtRPhhBLtsvTYkA1XpsayZfjSwZhdoEzD/yTTN2aIgAYSmUiXemYkPMG
-	 wGTAzgPvbFceZsBmF0qnz6IZ7LhNSaBEYCZO6oi/wakJbj76SwXEflmZ9drovZ444uHGY
-	 OSpep/4pIGppONA0P3h6h8o4DIJbQ2VQtGqKFis0WFQkHl3cyT54az2DO0k278BHbqmvS
-	 aYHhZGY88IOGaYmTOql4pZTYK06D9aOShoDvm/JfTtvCmIJd6PR/k/np++V38qILP9/QS
-	 C/m30rDfb/5YwJQB+/bYwXXrYwl7gcIGRxVgvsQZoyOq70uqabEPt9GJ51lVjsyj6Bg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798058516;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-exchange-messagesentrepresentingtype:x-ms-traffictypediagnostic:
-	 x-ms-publictraffictype:client-request-id:request-id:
-	 x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=/jldQTjcoo3HA8Nj9ymj3ikqdMKiImOxYQc0STCLRUk=;
-	b=v2PMY7mJZ9QPvmbc9OTDm4YTZzMi1Z1DtBlsIFxatKBsOOXmPIprhrdQuE3mXOa2HFBc
-	 TUxuAbQWMGSboVffVLUiYRdgDPUFaJU2awUMBHluRkRmrDUsQ6ryArt5wQANWXiOMqPqJ
-	 ifPjLPWdgXwx597Bs6m5aQ7ugc1sBlrZShKg0FbZWdxS0YsyFXb5lkmEqmfsimUK6A0j3
-	 d66hHwlbtS9nohAiD9xuSAoR/sdHpwXXVaifBcDh2oYsAoQ4bAODMo4j1VT+C+XB7dWU8
-	 Vs3m6sCgputCIgCH5h0yRu2XLZMO8/1Ehabgee6GeDjOH6C1iFlK5hF5o2wE1L+OvWg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=dXHrdBXV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.29
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazolkn19011029.outbound.protection.outlook.com [52.103.32.29])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798058852;
+	b=nGJVqVr8gf2/jlRyvREHoExBj4la/xpXzVG1tavzd2LvjiBKVrN/A0I8aSKJtaQXlqyf
+	 9A0/pCk8519K6KwlyGTUwkrQcAJpdG0H8pCHSXsS7zEYwjWO/F3ANVcnVG8dWxoFZKjwJ
+	 2Cg9vE6L2exA3X+XzFNwiwcnY8/seCQGHhtQotSnvMNwYbA4cU+CEQ0wKQTtHjnqIxnB4
+	 YXVQ+k2JiiJyiHoTiaa4zCwR/XcQCq378mrE2EZ5x5IG1mfGzgAqOeVmc3kLvvGTSaP2o
+	 ubwGzq90ZQmPp6cVrYkQe4R77Jv0jmpaX78DA1ZuL178YfME/j49TPsBWnMXno4e71A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798058852;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=9BBug2b0q8Z0FYXNuhsv5GT3yZSnCZZpHC6qGsw2ep0=;
+	b=1jv4Ogael0wDO3qvDVDOifbr9PO59Cb8MMaS1EWuvGrZ6CGjEjfS4MCzjliYk4nI/YmO
+	 QVVvkOEFOGeZrElO6LsBpYHHcsyCm5QOosksJGCHgtokeRlYe5mnGIAPHx0apSGlw9LdO
+	 aNI0tboALwT7RAHKXcven7K+Qx2+7d5uySfNYQffK0JSKH1adcTpfClwIZnPLpryrwIBI
+	 rEtg+jGrMgRGSBvQcJd2prcr1N3poCf+haU/MmA0dVZyjFiSZAGpFkk/iuIMS3gUR+sjr
+	 CUu6DvlUlvEY68JR9y0ZX+5pWJeZOUF98IfFCUNjkwY5o0r9zTr01UodXCBYmQX3EbQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oD1UUvTl;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B1F606A334;
-	Wed, 23 Dec 2026 20:41:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00B1F606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02BFA606A31A;
+	Wed, 23 Dec 2026 20:47:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02BFA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=dXHrdBXV
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IzFBHYi6e6i3HfhpA1r0/uHURXwPM2FxtsKRdp0FhP6fztw2o+cmj0AQ+0LPgpG4ZHpcuwn5I+leWlaBvYmN8qARVW53N3o97vyikcg1fo0hBfPPRO0zQX/jzBt2NYt87Mg+FLIdg+AFYS4t4JBnVC1C+ljV7fkpBsydgGfSp+ztSf1swWW+xtr/jrGoE000vgQA5prs8LWdpWXBBxudSw4VZbaB7fS8LA1yt6z1J2UklzCr5uUBD5lqaS9lx5wfbWLXVT1T4Ld4BGgK65WK1aZ1tTw8/45hiLsQUogn6D27e24QFBrsBGFK1XnhenMtpBG9sEOhuqBuTiPBjDcHsQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/jldQTjcoo3HA8Nj9ymj3ikqdMKiImOxYQc0STCLRUk=;
- b=O2GkNgHkilpxViIkeXFqwnalbyKL/0ePP9muqu/WRqeFSIB8wKp9Yefu1zGv9yvBG5rLsJJh2pJMq2bw5liuQyy5dNOW8QrtbYSC3gTyaQcMAMTmGh8uyBJ//0NXhw2OS3t4zrYyOgWoBccCi3zd6kRcMAU7GFWkd8lvz8ktvXCWX3/jaZhOec5Qd/JCWWiDNoCE1f8MKnTnikbh9IyOoB4IhvD5yCSLcVRCdkJ669dptEP8NeVzd4QMyWZprieURdSdx2eCW+WFXHMgO9imkfS8OVqV2T5l+Os8kHVtUdD94aw2uIg8KxPWYJqjzWRPtpW7b+DmylRvgUn8hrzDcg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/jldQTjcoo3HA8Nj9ymj3ikqdMKiImOxYQc0STCLRUk=;
- b=dXHrdBXV/PbLOno/MNNgufWZQUigsQxXwMYJ/lP3mvy0o+lBEWcHqvsiSxiBUkEubWgChP5Rr2wZFlIOW36m2mUN9bXU5igKgyz2H+d5YdWF/qexe+/FXTypbRrJ2I7/NDGbRtFPMc6Rmsa74v4Fhn4nfUCAargad8Bfka0AYFIbR0TTe1TxrLFHEeivmJZngDPI8B0DwSewQhS+/oYVPR1uuRJKPYebr2mG8XWRllR0w3Ban+BbrctfLEEB8HcOduaWPzFm+6KuOsDEYLmLCADvGRa3ki2ZLiEMZBbch9HB1GnVHZH51jbM1IG0QXX5mjFUY8cshQZteXPQK+nTfQ==
-Received: from MRWP194MB2957.EURP194.PROD.OUTLOOK.COM (2603:10a6:501:98::24)
- by AS8P194MB1997.EURP194.PROD.OUTLOOK.COM with HTTP via P2P; Wed, 23 Dec 2026
- 20:41:53 +0000
-Received: from MRWP194MB2957.EURP194.PROD.OUTLOOK.COM
- ([fe80::cfc0:de72:c687:b4d9]) by MRWP194MB2957.EURP194.PROD.OUTLOOK.COM
- ([fe80::cfc0:de72:c687:b4d9%3]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
- 20:41:53 +0000
-From: James Sawyer <jamessawyer@outlook.com>
-To: Chuck Lever <cel@kernel.org>
-CC: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>, Olga
- Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey
-	<tom@talpey.com>, "David S.Miller" <davem@davemloft.net>, Eric Dumazet
-	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-	"linux-nfs@vger.kernel.org" <linux-nfs@vger.kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, James Sawyer
-	<james@jamessawyer.co.uk>
-Subject: Re: [PATCH] SUNRPC: hash auth.unix.ip entries with a keyed hash of
- the whole address
-Thread-Topic: [PATCH] SUNRPC: hash auth.unix.ip entries with a keyed hash of
- the whole address
-Thread-Index: AQHdkwSPcG84VC+Zy0iA8OusQj5nf7drFgsA
-Date: Wed, 23 Dec 2026 20:41:53 +0000
-Message-ID:
- <MRWP194MB29573C26556F400CEB478AE1A727A@MRWP194MB2957.EURP194.PROD.OUTLOOK.COM>
-References:
- <20261223-sunrpc-ipmap-siphash-v1-1-fe6b2c73daff@jamessawyer.co.uk>
- <cdf8fb24-db3d-41e8-ac2e-6f62f8b53f84@app.fastmail.com>
- <DU4P194MB297109806F2EF9F702323747A727A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
- <8546f29e-2a37-4de8-8c95-e0c57e0b8105@app.fastmail.com>
- <MRWP194MB2957FE98D57A6686DA30D7FCA727A@MRWP194MB2957.EURP194.PROD.OUTLOOK.COM>
-In-Reply-To:
- <MRWP194MB2957FE98D57A6686DA30D7FCA727A@MRWP194MB2957.EURP194.PROD.OUTLOOK.COM>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-exchange-messagesentrepresentingtype: 1
-x-ms-traffictypediagnostic: MRWP194MB2957:EE_|AS8P194MB1997:EE_
-x-ms-publictraffictype: Email
-client-request-id: d0bdb54d-8b40-41a0-b87c-c44ac8188084
-request-id: 298b492b-53a3-46b6-2c84-08df61352d7e
-x-ms-office365-filtering-correlation-id: 298b492b-53a3-46b6-2c84-08df61352d7e
-x-ms-exchange-slblob-mailprops:
- WaIXnCbdHrO+2YmbT5jW+WUSUt4IT5vRKYo4SvoePcvK+w5AfkzQt3/JqN4DAqXH8JN7ciAVZ4Jbi3o1NMGwP/q2m32sS/ccUTkRL1mpU0YzKuwLI4JvETiUjZVF1Smj6Jcw41jvOQRAar+Vz994QVMi3QJcC5Kj04Jp8BwkOMi4dcCDxp1a/bRDDb7HJaHnj58JKDz3AxubkQnEBbqkitJTpZYTXnFm2zjlLt8fLG7vzfnlCPfo5FKcTSNnY6rAH4HcmsGCotG2G7sdl1IPnoUu0sYEitT2OrCepP5VkWesOPmLYrECo4Xr2ddQkuiIx85sftSWTpEJWhyhHBXcntDDwF2tO4zmXgmawBPMTQcv3dk/sEftO5CJx9G59E/M13KdXGFjrUH5P+pXypAhnfDjX6V8g1lmcF0Hthsz8PNREIT7XxVxD2EufjOjVWnOiGApz10E7vo2q7geFtQLrzi8oMnSy+xAYG8gFJUwVJyJF58r6NgTp1P1i69sdB389Ycyx9bDL17wy80/2EVBMnyGqrQeqVxVpIlJZAri6xwqmaLiZ4hgFgQwgAwkAXN+Z5J8GS0qDiB91388uL2AR8GXb9iuO/E24Vbb4LqMNgaZfCwjeQE6MXpW9bb4qKT7Y7pstLVzamkc1rFUHNc2wmFhauf6lzjnXzwdJqz0qOFYqliUkIS6XCkpBEsWW55Wu4Huo3TFlpJxDoknExOvstj6ZugxHCR4YQTar2EiLW7Up8odbLk5pGGfxd7qvkIQHVnY3eUWEP8=
-x-microsoft-antispam:
- BCL:0;ARA:14566002|8062599012|19110799012|8060799015|31061999003|51005399006|24021099003|24121999003|22091999003|25031999004|37011999003|15080799012|55001999006|25010399006|2604032031799003|38102599003|4140399003|440099028|3412199025|102099032|40105399003;
-x-microsoft-antispam-message-info:
- =?utf-8?B?OWUwTjdjbXlJRHVNbm0xdEs3NUptVjNtT2grZ3JNSTFneGVjUHBSVVdTOWEy?=
- =?utf-8?B?ZUtQU0NLRkJWenRjUUtUZGt0cWVNemc3cHR3SU94K2x3TzRsdWZoSWIrNVM5?=
- =?utf-8?B?eVo0Mmd5VnZiVW9xbjQ5TUw5OVBrRE5mVVlGM24rOTVoc3RyNjFQV3p2WC9l?=
- =?utf-8?B?UEQzS2pNbWdsZGowRXZGOEVIYklkdDFQR0NJYUxRVjVNZXh2VEJWK2tnbWRE?=
- =?utf-8?B?TWZ4T29RMVBtMElOdm9EUjFpanowR2VHdjB3Q0lPMm5qbk9FczA5dG5XWDZB?=
- =?utf-8?B?Q1pOeTBwVWYvc3B0ekEvZGlINzBCU1lsenBDVkk1VVA4LzVtUzBFa01UblVz?=
- =?utf-8?B?d3YyZU1lK0dueVhLMVAyOFQ0MVM2QmZ1Snk2Y1h5dEZEeE14SlBXUk1qRG5s?=
- =?utf-8?B?VFh3cDBMQ05udHhyTjd2ZEk5VlZxcHVyOXBZR0xYdUJwYU8zSTRodXhualZL?=
- =?utf-8?B?cnpJc0tOODYwdmhzeTZtU0xORStTV01kOXM1OUVUNkZlVy9EYy8vLzloS3hT?=
- =?utf-8?B?OXpYdjJteFVBTjErMkFRYnplQVVBUlhldlJjMGJPclJReWxNdTNoNDhWTXlt?=
- =?utf-8?B?OUJLVThtVDJaUFJxVW1kT240cThsS1IrSXFIcnZCbzF5a3I5aXhGN3hPa3d1?=
- =?utf-8?B?T2g1ZGl3NEg0dGxRMlZrZkNUd2hpNlA3MHExYmNLRW5nS0F4dkh3S2hob09p?=
- =?utf-8?B?UkdkSEVVSTFNTGpZNFVNU0dKalhXZDgxWGg2c2E2UVR6ZWhuUE4vb1dMcy8z?=
- =?utf-8?B?d1lkeGxlVmJRQXF2WCtuVldRMFF6Qmh0eXRCZnFURytiTG1aSWNLVEJrYzVu?=
- =?utf-8?B?QTNYcG5sSktRdDE3ZktteDJiSkJUTW5tbk5aQkxQaE1FMEF5SjIramFrUG5O?=
- =?utf-8?B?WEx1eTIzWGNpdW5JWGpPY0xSbEZsYnV6RnBuK0NCamlkSXpFZjJvb3JtWlJK?=
- =?utf-8?B?UEFmejRBZFlJd281VGdCM1NCdmVFTlJxaHM2cWNQN0QxSTU4SGdFUTYya2NH?=
- =?utf-8?B?WDBJK0lHSy9rdzd0ZnFpZzlmcnBmTTFrb3E1UDl1c1ZRWnpaRXZzeW9KOWdS?=
- =?utf-8?B?VG1Lb3BNUVdZbUdPOEVuL2VNdFN0aGZia1h5YklXSHppSGpqbmxVRUFZdGha?=
- =?utf-8?B?dVg3cDNQQXJFdzd4NUxiMi9aclBWVzhTLzN4NmxTa1BqVUdrRkNwdnQ3bUE1?=
- =?utf-8?B?TklMa25pK05KNlNXSVVOamdIZldVOXcyN056cjJxQmRmVmtmdFZETU8wL2tM?=
- =?utf-8?B?cWMxcUI2bWZqYmxhakpzT0Z1STBtYlM5ZDI3ODlUenRBOGpCK1A1K1FmMTZK?=
- =?utf-8?B?cTBjSkNvSVRweG1IYXlFelNGTGZCQ3F2cTBQRFZjZU9nT0xpT1NLNVA2Mm16?=
- =?utf-8?B?TEpUbFhGWnlFL05ZKzM5MGdOY3ViVDlmSk1laUd6Nk1lMGt6M0ZtbUpuS205?=
- =?utf-8?B?RXpnemJmdTI1RThKL1ZlblQxU01pUzRLbkJZT0dNVllxeHZvV2QyU09RRWpE?=
- =?utf-8?B?SW0xMWZzdmpWY1VaaDBrNUhabFp4Vjg0R1FmcGxtNjNZSWxqTXpwd2k2dFdG?=
- =?utf-8?Q?F1n9/jhtk5crNevviFBEHeRlg=3D?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?SkhEbjNRU0pjczBVbmZid1VpME44endGUE0rYjhzYmtZZ3dNUFNjcjhab1Z2?=
- =?utf-8?B?bFN5ZmdrWEdyelE3VCtxcEd6UnRSQmlhVjNUeFZjV1dPaUp6ZTZFUDB6U1ZL?=
- =?utf-8?B?MmJyOVV2VjMrdFlLK0NiR2NZekNhd29EUVdVMjIyRWlnbEtYL3hyemdMbkx6?=
- =?utf-8?B?TXhuTjlMekxtVDdjcnNKQ3A3ZXNLK2c1aU1Icy9RQmw1K0hBTXc4bHlMVVJk?=
- =?utf-8?B?QlEyMFdwRVBGRi9XcG5BWEpJTE9qM0JRWk9xbkdldXJ3WUwwU0EwTS95bW9Q?=
- =?utf-8?B?OVM3MUpScXJTSWQyeVJBMkkrNXVDczFRbHNjRUV4czhQSkg4WnI2alVGNzM4?=
- =?utf-8?B?K25aOC9VSzZwMHRHdmZwMWxRREptUUdZWkcwMFBnbmlCQ3Zoc1hYVDJjSXVs?=
- =?utf-8?B?SEZXaVFWTEpmeFBRTWlZb0JNNkR6OElqWEZKdnRTWFcwNUhQY3hPMms5aEE0?=
- =?utf-8?B?Zll5UjI4cDREeDhxVGxPa1p2VW16OXBzbE1yUnlpcGFBQ2FGTlFtQlFlQ200?=
- =?utf-8?B?NGJ0R3pYcEZxRUM4dlFpdEEyMkt3bDhNWVVSSlpWcVU3R1pvdSs1UnU0anJj?=
- =?utf-8?B?REdwZkN6YzBaZWFMejhOTTV3by9nZXFlMytYRmdoZ1gwWmhkN1FQNHhFVjB1?=
- =?utf-8?B?WW9nVFRVaVJuZkdzSnJiRWlRcXhSdzQxUVZHTGcrNjc0aGFuTHhGaUdhck1Q?=
- =?utf-8?B?Y0dWL3VkYWg1Z0pSdDhkdlVUeHBEdzB1NmpxTlRTSWZBVHpzNkZaT0czRjBQ?=
- =?utf-8?B?SFYwN1dQL2xVYUMxOEhmSnhpdU53Z0xqSXAwNjg2TWhBQTByVnVUTWlKWDJH?=
- =?utf-8?B?RUc5bFdPR3ZmSHpWRjB3UDc5ZDhtZlFlOUdBQS9ZaXRnbklVTHRJY2lkT2tt?=
- =?utf-8?B?dnJZZzNEYW1YMDFRdXVXRDhWekhoOEVPODR6YW9uMmJqL09DaVhyd3BsS2ho?=
- =?utf-8?B?OU9Gb0h4aFJYc3RLek9Fenkrb0tmeGhsQWxqUGtwRkwzZWtnamM0MzNHUWx3?=
- =?utf-8?B?NEUzM3NqRGhPcUhDSTRGcXltai9QRWwrSXUrSEJoY0luU3JJTU53OHNhNWNu?=
- =?utf-8?B?UXJqNkkzakVzMHNFVzhudTZxbGg1enVwWmlkUC9FMEFVcERRNkRYVUhsMFI2?=
- =?utf-8?B?RStJNUM2L2RYdnpERjVOV0M1aUNtT1hsQ3VWZzFoRDcyaThPaEphTVJES0ho?=
- =?utf-8?B?Z3pWMnFySCtWYm8vT0pVU0ZKcUhuRDBmY2ZNNjVSVWRybHora1VhdksvdW5i?=
- =?utf-8?B?b1BGeVRCckh0eUpRY25hOXhzMG1vUkhoZUlzN0tIM3dRV25GUWVHanNRNTVm?=
- =?utf-8?B?eEJqakthTTBCKytsZTNsVFk0aXZjaXNHY1p0OVJxY0txRktjbFZEZlJmVytE?=
- =?utf-8?B?SWlQMXVxYW5oYVcwMHlqMjlRenU1TG91cVFGNTdTQmsxVmQwWmxrOTdWSXBT?=
- =?utf-8?B?cVVFeEY1Y0VTTWk2bGJ6bUdvbGs5bUJRSEk1b24wcmRXNFM1WTRlVjlMdlJC?=
- =?utf-8?B?TDZnOWxtUlZOZE1yUGN2SVloaWEyem8yTllXRmY1V2dRbkJwejNXNGJDam1B?=
- =?utf-8?B?cjdxaWNCTElVaEZpUkFRQ0Q0a2xKVEZzOWM3OXI0NS9SVGM0QkkwS3gyWTFN?=
- =?utf-8?B?NDA3WjNCV3ZEN3Q0YjY5Smc0ZU40NEhERDhFWnlvTnd6Wm5IVG9acm5DSyt4?=
- =?utf-8?B?NGlOZ3pzblpBa1dUcnlSWGVhY2pJdkp5bGN6a1RZalA0eVlKaWNLeWEwR1Ju?=
- =?utf-8?B?V0N4QlhOYVBSY3JPcnl1NzZtU3hXODR4VVdEREhoN3dZbXJVYUZoaVltVUVl?=
- =?utf-8?B?WHhxaE52M1orRFZHS3RUSmE0YUxBTVp2MUpFSlU1STIwelI3bTFxNnN6bVNS?=
- =?utf-8?Q?bUpOO3gD+YXcn?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <D45BCC7CFD2E1F4E82EADA3E4653C663@EURP194.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oD1UUvTl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798058852; x=1829594852;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=9BBug2b0q8Z0FYXNuhsv5GT3yZSnCZZpHC6qGsw2ep0=;
+  b=oD1UUvTl2r9q9SAn/DH7ElE9zMPiFBUaERp9+ib9N9LxvXidjJNX0gAe
+   iIbJXzoxoum3f4PRpSVb1XrjKfnXyb0/tuj5rvS/+nRtcvXncqOAZJF9Z
+   yoV4yUr4dxQLXwNqIauN3+aYF4YJ1BuH9Tm7T1yIJBIibP/Nh4OwN9cLv
+   WdiKwkXG0g3LEi4riQIUhlVV9XvhBB9WRX39DOEFTn4RO9igURSZlXNdz
+   i4GUDPPFS1WdgetiMkc9qjZlutNOSYoklHeKdC5O6LgEaa5N/+KF/4RDT
+   87bMhTnqQKUIWTOS5FT7wnZ5Y3IRgcH6GDoQbMFsP4feXldTZ2pyAclH2
+   Q==;
+X-CSE-ConnectionGUID: p9eaHH6YTOufMWm8t6qWJA==
+X-CSE-MsgGUID: dWkeGmYNSSWit/ekTTyIFw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7117810"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="7117810"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 12:47:31 -0800
+X-CSE-ConnectionGUID: R9obAzEJSBm4wnRdVJIP3w==
+X-CSE-MsgGUID: V97dUKCMSpWvwSeUv/AZJQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="16536791"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.194])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 12:47:30 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Wed, 23 Dec 2026 22:47:26 +0200 (EET)
+To: Priyank Rathod <rathodpriyank@google.com>
+cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] PCI: Keep first-pass assignments when only optional
+ resources fail
+In-Reply-To: <20261223195744.2722427-1-rathodpriyank@google.com>
+Message-ID: <4ace4090-4cde-5651-d85e-98f374aaf93c@linux.intel.com>
+References: <20261217221320.2220719-1-rathodpriyank@google.com> <b59395c4-855c-8527-91b1-547d1e790334@linux.intel.com> <20261223195744.2722427-1-rathodpriyank@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -186,44 +79,200 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MRWP194MB2957.EURP194.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 298b492b-53a3-46b6-2c84-08df61352d7e
-X-MS-Exchange-CrossTenant-originalarrivaltime: 23 Dec 2026 20:41:53.4035
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8P194MB1997
+Content-Type: text/plain; charset=US-ASCII
 
-T24gV2VkLCBEZWMgMjMsIDIwMjYsIEphbWVzIFNhd3llciB3cm90ZToNCj4gY2FjaGVfY2xlYW4o
-KSBmcmVlcyBhdCBtb3N0IG9uZSBlbnRyeSBwZXIgcnVuLCBhbmQgcnVucyBldmVyeSA1DQo+IGpp
-ZmZpZXMgd2hpbGUgaXQgZmluZHMgd29yaywgZm9yIGFsbCBjYWNoZXMgdG9nZXRoZXIuIE9uZSBj
-bGllbnQNCj4gY3JlYXRlcyBlbnRyaWVzIGFib3V0IDE3IHRpbWVzIGZhc3RlciB0aGFuIHRoYXQs
-IHNvIGEgc2hvcnRlciBsaWZldGltZQ0KPiBmb3IgbmVnYXRpdmUgZW50cmllcyBkb2VzIG5vdCBi
-eSBpdHNlbGYgYm91bmQgdGhlIHBvcHVsYXRpb24uDQoNCkEgY29ycmVjdGlvbiB0byB0aGF0IGNv
-bmNsdXNpb24uIFRoZSByZWFwZXIgbnVtYmVycyBzdGFuZCwgYnV0IHRoZXkNCm9ubHkgZGVzY3Jp
-YmUgYSB0YWJsZSB0aGF0IGhhcyBzdG9wcGVkIHJlY2VpdmluZyBuZXcgZW50cmllcy4NCg0KaXBf
-bWFwX3BhcnNlKCkgZW5kcyB3aXRoIGNhY2hlX2ZsdXNoKCksIHNvIGV2ZXJ5IGRvd25jYWxsIGZy
-b20gbW91bnRkDQpydW5zIGNhY2hlX2NsZWFuKCkgb3ZlciBhbGwgY2FjaGVzIHVudGlsIGl0IHJl
-dHVybnMgLTEuIFRoYXQNCnN5bmNocm9ub3VzbHkgdW5oYXNoZXMgZXZlcnkgZXhwaXJlZCBlbnRy
-eS4gSSByZXBlYXRlZCB0aGUgdGVzdCB3aXRoIGENCnNlY29uZCwgc21hbGwgd2F2ZTogOCwwMDAg
-bmVnYXRpdmUgZW50cmllcyB3aXRoIC0tdHRsIDIwLCBhIDI1IHMgd2FpdCwNCnRoZW4gMjAwIG5l
-dyBhZGRyZXNzZXMuIFRoZSB0YWJsZSBkcm9wcGVkIGZyb20gOCwwMDAgZW50cmllcyB0byAyMDAu
-DQpXaXRoIGEgc3RhY2t0cmFjZSB0cmlnZ2VyIG9uIGNhY2hlX2VudHJ5X2V4cGlyZWQsIDcsNzM5
-IG9mIHRoZSA4LDAwMA0KcmVtb3ZhbHMgY2FtZSBmcm9tIGNhY2hlX3dyaXRlX3Byb2NmcyAtPiBp
-cF9tYXBfcGFyc2UgLT4gY2FjaGVfZmx1c2gNCmFuZCAyNjEgZnJvbSB0aGUgY2FjaGVfY2xlYW5l
-ciB3b3JrZXIuIHY3LjQtcmMxIGFuZCBVYnVudHUncyA3LjANCmtlcm5lbCBiZWhhdmUgdGhlIHNh
-bWUuDQoNClNvIHdoaWxlIGEgY2xpZW50IGtlZXBzIGNyZWF0aW5nIGVudHJpZXMsIHRoZSBwb3B1
-bGF0aW9uIGlzIGJvdW5kZWQNCmJ5IHRoZSBjcmVhdGlvbiByYXRlIHRpbWVzIHRoZSBlbnRyeSBs
-aWZldGltZS4gRXhwaXJlZCBlbnRyaWVzIGxpbmdlcg0Kb25seSBhZnRlciB0aGUgaW5zZXJ0cyBz
-dG9wLCBhbmQgdGhlbiB0aGUgbGVmdG92ZXIgaXMgYm91bmRlZCBieSB0aGUNCmxhc3QgYnVyc3Qu
-IEEgc2hvcnRlciBsaWZldGltZSBmb3IgbmVnYXRpdmUgZW50cmllcyBkb2VzIGJvdW5kIHRoZQ0K
-cG9wdWxhdGlvbi4gVGhlIGluLWxpbmUgcmVhcGluZyBJIHByb3Bvc2VkIGFzIHBhcnQgMSB3b3Vs
-ZCBhZGQgbGl0dGxlLg0KDQpUaGF0IGxlYXZlcyB0aGUgZXZpY3Rpb24gcG9saWN5IHlvdSBzdWdn
-ZXN0ZWQgc3RhcnRpbmcgd2l0aC4gVGhlDQpwZXItZG93bmNhbGwgZmx1c2ggaXMgbm90IGEgaGlk
-ZGVuIGNvc3QgZWl0aGVyOiB0aGUgbmV4dGNoZWNrIHRlc3QgaW4NCmNhY2hlX2NsZWFuKCkgc2tp
-cHMgYSB0YWJsZSB1bnRpbCBpdHMgZWFybGllc3QgZXhwaXJ5LCB3aGljaCBsaW1pdHMNCmZ1bGwg
-d2Fsa3MgdG8gYWJvdXQgb25lIHBlciBzZWNvbmQgcGVyIHRhYmxlLg0K
+On Wed, 23 Dec 2026, Priyank Rathod wrote:
+
+> On Fri, Dec 18, 2026 at 11:54:54PM +0200, ilpo.jarvinen@linux.intel.com wrote:
+> > What "unrelated" even means here? The point of this algorithm is to
+> > return failures so that we can make room for those BARs by releasing
+> > upstreaming windows.
+> 
+> Hi Ilpo,
+> 
+> Fair point -- I was trying to keep the commit message brief and trimmed
+> out too much context.
+> 
+> By "unrelated" I meant a disabled 32-bit Expansion ROM failing to fit in
+> the downstream port's 32-bit window, which then causes already-assigned
+> 64-bit prefetchable VF BARs to be released.  Because the ROM carries
+> IORESOURCE_MEM | IORESOURCE_PREFETCH, pci_fail_res_type_mask() sets
+> IORESOURCE_PREFETCH and pci_need_to_release() matches the 64-bit
+> prefetchable VF BARs too.
+
+I think I even have a fix for this case where ROM falsely aliases to 
+64-bit pref window's resources. But that's even further down the long
+line of pending patches (IIRC).
+
+> In the case I hit, the VF BARs already fit in pass 1 and only failed
+> inside the same round when repacked.  There was also no outer retry
+> round afterward: pci_rescan_bus() calls
+> pci_assign_unassigned_bus_resources() ->
+> pci_assign_unassigned_slot_resources(), which runs a single pass with
+> fail_head == NULL.  Similarly, pci_assign_unassigned_root_bus_resources()
+> only supplies add_list on the final try (tried_times + 1 == pci_try_num).
+> 
+> > Hmm, for some reason I though add_list/realloc_head was alignment ordered
+> > [...]
+> > but it isn't?
+> 
+> Right, it isn't.  pci_dev_res_add_to_list() inserts with list_add()
+> (LIFO order), and realloc_head is never sorted afterward (the
+> list_move_tail() in __assign_resources_sorted() only reorders head).
+> When pass 1 falls through, the VF BARs that succeeded in descending
+> alignment order from head are released, skipped in the optional=false
+> pass, and then retried in LIFO order by reassign_resources_sorted().
+>
+> > I've another series which should fix fully optional window failure
+> > detection:
+> >
+> > https://lore.kernel.org/linux-pci/20261209221011.2413-1-ilpo.jarvinen@linux.intel.com/
+> >
+> > Does that help?
+> > [...]
+> > My series linked above avoids touching the resources in step 1 so you can
+> > probably keep using list_empty() as before.
+> 
+> I read through your 6-patch series (by inspection; I haven't booted it
+> yet):
+> 
+> - It completely removes the need for my save_head restore-to-0 loop.
+>   Patch 4/6 applies add_size only inside pci_assign_reassign_one() and
+>   restores the required size right away on failure, which is much
+>   cleaner.  It also passes realloc_head into pass 1 even if building
+>   save_head fails, so the realloc_applied flag wouldn't be needed on top
+>   of it.
+> - It doesn't avoid the list_empty(realloc_head) fallthrough or LIFO
+>   repacking, though. Even without modifying resources in step 1,
+>   pbus_size_mem_optional() still puts SR-IOV VF BARs and disabled ROMs
+>   onto realloc_head via list_add(), and realloc_head can also still hold
+>   entries for subordinate buses not visited yet during top-down
+>   assignment.  Patch 4/6 leaves those entries on realloc_head when pass 1
+>   fails for the ROM, and patch 5/6 re-sorts head rather than
+>   realloc_head, so list_empty(realloc_head) is still false and execution
+>   still falls through to release and reassign_resources_sorted().
+
+I suspect some of my work will close also this gap.
+
+But since it the first step already worked, all you need is sorting the 
+add_list/realloc_head by alignment while adding entries there should 
+help (with this series)? That might be enough to cover your case and 
+hopefully it won't trigger some regression (hard to predict if changing 
+order of allocations is enough to get some setup to break).
+
+The isn't very nice in general case, I'd want to eventually prioritize 
+non-ROM resources above ROM eventually (no code for that exists yet but 
+it will be easier once all release and fallback decisions have been 
+consolidated into a single place).
+
+> > This will break the multi round feedback so the upstream windows won't
+> > get enlarged to accomodate the optional resources?
+> 
+> It shouldn't, because multi-round feedback goes through fail_head rather
+> than realloc_head.  Both __pci_bus_assign_resources() and
+> __pci_bridge_assign_resources() already expect add_list to be empty at
+> the end of a pass (calling WARN_ON_ONCE() and freeing any leftovers),
+> and reassign_resources_sorted() deletes and frees each head entry from
+> realloc_head anyway.
+> 
+> Both the early-exit path and that else-if branch leave unassigned
+> optional resources on head, so the out: path still adds them to
+> fail_head before resetting them.  In multi-round callers such as
+> pci_bridge_size_and_assign_resources(), pci_prepare_next_assign_round()
+> then uses fail_head to release upstream windows and the next round
+> rebuilds add_list from scratch via __pci_bus_size_bridges().  That
+> else-if only avoids retrying an already-failed optional resource from an
+> unaffected address space in reassign_resources_sorted() during the same
+> round.
+> 
+> > Also, I somehow feel you're putting more than one logical change into one
+> > here.
+> 
+> Agreed -- v1 bundled three separate changes: restoring save_head before
+> checking failures, keeping pass-1 assignments when only optional
+> resources fail, and limiting pci_fail_res_type_mask() to required
+> failures when an unrelated required resource (such as I/O) also fails.
+> 
+> I'm happy to rebase onto your Dec 9 series, drop the save_head restore
+> part, split the remaining changes cleanly, and clarify the commit
+> message in v2.
+
+Definitely put them on top of my series because my approach has much 
+cleaner restore. I'm not entirely sure what remains because the patch was 
+a mixture of things so I had to trouble in distangling what belongs to 
+which part of the change so I cannot say for sure how the other changes 
+turn out.
+
+> Would you prefer a v2 updating the early-exit path once
+> your series lands, or would you rather keep this aligned with your
+> pending realloc_head sorting or __assign_resources_sorted() cleanup?
+
+I was thinking of putting the pending work into my private git.kernel.org 
+so it would be easier to test if the problems people report are already 
+solved (won't happen before January, I suspect).
+
+This is roughly where we're headed with the assign part (no releases nor 
+other funny business done here at all but centralized to refactored rounds 
+logic):
+
+static void __assign_resources_sorted(struct pci_setup_data *data, bool full)
+{
+        struct list_head *head, *pos;
+ 
+        /* full_list is sorted by the alignment with the optional sizes */
+        head = full ? &data->full_list : &data->res_list;
+ 
+        list_for_each(pos, head) {
+                struct pci_setup_res *s_res;
+                struct resource *res;
+ 
+                if (full)
+                        s_res = list_entry(pos, struct pci_setup_res, full);
+                else
+                        s_res = list_entry(pos, struct pci_setup_res, list);
+                res = s_res->res;
+ 
+                if (!full) {
+                        if (s_res->optional)
+                                continue;
+                } else if (data->required_first) {
+                        /* The required size already failed */
+                        if (!resource_assigned(res) && resource_size(res) &&
+                            !s_res->optional)
+                                continue;
+                }
+ 
+                pci_assign_reassign_one(data, s_res, full);
+        }
+}
+ 
+/*
+ * Assign the resources in res_list. Whether the failures are acceptable and
+ * what to release before trying again is decided for the round as a whole.
+ */
+static void assign_resources_sorted(struct pci_setup_data *data)
+{
+        struct pci_setup_res *s_res, *tmp;
+ 
+        /*
+         * When asked to, assign the required sizes first and only then try
+         * to add the optional sizes.
+         */
+        if (data->required_first)
+                __assign_resources_sorted(data, false);
+        __assign_resources_sorted(data, true);
+ 
+        list_for_each_entry_safe(s_res, tmp, &data->full_list, full)
+                setup_res_unlink(s_res, full);
+        list_splice_tail_init(&data->res_list, &data->round_list);
+}
+
+...It's way more tractable than what doing releasing in multiple places 
+could ever be.
+
+The quote above doesn't yet have the realloc=xx rework which only comes 
+after that series.
+
+-- 
+ i.
+
