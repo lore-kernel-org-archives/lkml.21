@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.183
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797993359;
-	b=Cr68SAGTmdcG7ONgAj4PK7Bi9Si4F5M44s+6w/JWtE3xeDmB6tAoOJM26Q0I91vg++Lq
-	 RAPhJ7H3GfnAeaeaY2cYZdwtfYcng86FdLjplwWftiR/ghFanqcFpkcGNfbtZ28Airn7C
-	 OmXuQXXbqQzljmxtVLZW6a+vCDZEoZSug8ihhPem6YN8d1szRuYpv3N6XAsA9W6DBAazz
-	 N92c7Qn6iUrntwTNsiPS0sEnJIrSbNm+f/tuCWTYeQeu7sNnCKAtd5kbBqFvEIaic3Bf+
-	 tEwQuTseW3KZqcDJHSHtDM4rIWShGtjvrwM8pqPntBKVQFXZZuHpvS7LRBSh8hR/0KA==
+	t=1797993367;
+	b=l97lroNzQufWWxSMr4zgsL5RImUxEcbEjKi51nLSV8hrog6WR2ifMCNubyu9yzr632Jk
+	 uhRBSCZA3GCHAmx6cM63aj8z0ylvFh9/LlAcX3TsliVrkWdmx29F9mjf3uW+mLijpjetZ
+	 Yb8AIlPxQFxWJVUUfdgPsR2rc53XWiSqsQCal84tICzPU+1p4LRXD7WTHJqeU2S2bohM7
+	 RCe0orQbcxUolss6eRgWomPXxzC7AI5yR9OM0UV0zfSix4GYvM/wHWu4ZnIVdeeDjR93T
+	 Szzj8wJNKKi65Jw7e3lcce11uNGd+Zazreg9F6DhO47d+TZxpkVJzn78E+uiSlLwW5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993367;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=vEpOHgDxLW9M1Am1ezrWZ1pvBkAI/YNdwv1BCHmfLxQ=;
-	b=Q/8FleD30+2Cg3ArexiaJjJ7YP/8qfI65lkHJK13VBqAphRVABsqae81B1/htV+cVPWe
-	 F5190maigYzMVONQmA/xiCFxRSyqI49cYcGTpiz3hJ7WGNtUe8kBBPdeaE/Z+5qznyh8R
-	 cbtsmIqWSx1zHUIFCKHGCKxbUjEnenAwMJlVuptyc0gQRhRuefaRdb36v7wSEBKkvMfJN
-	 AFCi6gqH84dYWzZeCEEnbBZXIglzBf/TVvEx4+iTg08SUv3eqrY/VYIG8YF67zkMjqFSN
-	 VCl4aEsV+bF7gnFwQcZI0lqv3DRX/p4HVEfGMGw+FO3gFg5ebQEeWrW3buJyJNSVwyA==
+	bh=2RqBWYetYVenOCGdL3wWWrtf56Wc8y1rfKjGpaScc+E=;
+	b=YVh4ukNeUpa04NQe193m/Dk7+HoVeDRSGMeU0mhlkfqEa3WdVrMNgjN1QOIa+O2IV3Zq
+	 jq6S2r+hFmBYMd0rtVd2EgsKbwswZXjY6dOt4bvDs3uUqdYhPiMPoRClbS+yiqbu0Y25m
+	 bjcQ2Kui/hvWbnxWIk4fqPHDINbQsFsNiCE5RuiKRbEdBTC3MDEIRGILJSYMtZluwN5SF
+	 EKQBkjdgKViUvVpc7glEHAmBNMTOqbTsrPceFpHG/53jcAL6yZaV4SoAMZuw8UVLGub7L
+	 0tW1fvsJKL9bG3SLEdcmPxF5Vhncxpw+FOf7ziDQPGVaMb7FfiabLVgpZmj5UEe0TiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Urhyruwi;
-	arc=none smtp.remote-ip=91.218.175.183
-Received: from mta0.migadu.com (out-183.mta0.migadu.com [91.218.175.183])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gdk8XrYV;
+	arc=none smtp.remote-ip=95.215.58.175
+Received: from mta1.migadu.com (out-175.mta1.migadu.com [95.215.58.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC1EE606A336
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:35:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC1EE606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03827606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:36:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03827606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Urhyruwi
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gdk8XrYV
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=e3dTwctP3ZxYohbQt82eAZqHVly2Bv0KefDA5CdfhIg=;
+DKIM-Signature: a=rsa-sha256; bh=bRPwAZXo7+8qHmxk0RYmYfyhVUuaUrVxyQWNZPFVQlE=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797993356; v=1; x=1798598156;
- b=UrhyruwiQPOl4Wq/s1OC+f7beL0pnt2MdYCiqMMRZRJ/NwF5b1lVAFs8gBrrcgSIAqbitjry
- TG+vVzOT57DBYksZiPDSnSAS/8wNRY/ArX04XzEcB9Ul5t1HNpZJdwC71YAswglaqOGUt2wJ3hE
- 1IZRVKNws+EzU2tixtzs8SyE=
+ t=1797993364; v=1; x=1798598164;
+ b=gdk8XrYVs2fHdeSKQsAA9eWZNofw5PXjXtQw/4GzTe+F5zPf+dG7qPsiL8++D56KNLJRuaKu
+ oPCB/h88CTwyz+aFvXuSmRpW7kPQ9u2oseZSzmx3QUzWYz5xhJwKwGYPOjdxt9CawnUTLBkyCgz
+ xxh8E1zlHDYneVNgNW7x4KJ8=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ce0ae55c11fa07f2;
-	Wed, 23 Dec 2026 02:35:56 +0000
-X-Mizu-Trace-ID: ce0ae55c11fa07f2
+Received: by smtp.migadu.com with ESMTPS id 8fd666ec8520aa00;
+	Wed, 23 Dec 2026 02:36:04 +0000
+X-Mizu-Trace-ID: 8fd666ec8520aa00
 X-Migadu-Flow: FLOW_OUT
 From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Tue, 22 Dec 2026 21:35:44 -0500
-Subject: [PATCH v3 1/2] ring-buffer: Look up per-CPU buffers after the
- reset grace period
+Date: Tue, 22 Dec 2026 21:35:45 -0500
+Subject: [PATCH v3 2/2] tracing: Drop the grace period before resetting a
+ ring buffer
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-feat-trace-reset-gp-v3-1-c9d213a6d8af@linux.dev>
+Message-Id: <20261222-feat-trace-reset-gp-v3-2-c9d213a6d8af@linux.dev>
 References: <20261222-feat-trace-reset-gp-v3-0-c9d213a6d8af@linux.dev>
 In-Reply-To: <20261222-feat-trace-reset-gp-v3-0-c9d213a6d8af@linux.dev>
 To: Steven Rostedt <rostedt@goodmis.org>, 
@@ -73,189 +73,87 @@ Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
  Qiliang Yuan <qiliang.yuan@linux.dev>
 X-Mailer: b4 0.13.0
 
-The ring buffer reset helpers disable recording on each per-CPU buffer,
-wait for a grace period so that in-flight commits finish, and reset the
-buffers. ring_buffer_swap_cpu() exchanges buffer->buffers[cpu] between
-two buffers with interrupts disabled and without buffer->mutex. It only
-backs off if it finds recording disabled when it starts.
+tracing_reset_cpu(), tracing_reset_online_cpus() and
+tracing_reset_all_cpus() disable recording on the buffer and call
+synchronize_rcu() before handing it to the ring buffer reset helpers.
+Those helpers disable recording on the buffer as well and call
+synchronize_rcu() themselves, so that in-flight commits and per-CPU
+buffer swaps finish before the pages are reset.
 
-The helpers look up buffer->buffers[cpu] before the grace period. A swap
-that has already passed its checks can still replace the pointer
-afterwards. ring_buffer_reset_cpu() then resets a buffer that now belongs
-to the other trace_buffer. ring_buffer_reset_online_cpus() finds a buffer
-without RESET_BIT in the second loop and skips it, and leaves recording
-and resizing disabled on the one that was swapped out. Only the
-synchronize_rcu() that the callers in trace.c issue beforehand prevents
-this. Without it, and with a 200 us delay added before the swap, running
-per-CPU snapshots against resets for 20 seconds left 3 of 8 CPUs unable
-to swap and made writes to buffer_size_kb fail with -EBUSY.
+Every reset therefore waits for two grace periods back to back. An
+off-CPU profile of tracefs operations showed the time in both of
+them, and clearing the trace file, switching trace_clock, changing
+the tracer or removing a dynamic event that has been enabled all go
+through these resets, some of them once for the main buffer and once
+for the snapshot buffer. Tracing tools go through them on every
+session: Perfetto and atrace truncate the trace file when a session
+starts and again when it ends, and trace-cmd record clears the trace
+file of every instance it uses.
 
-Disable recording on the whole trace_buffer, which stops both writers and
-new swaps, and look up the per-CPU buffers after the grace period. The
-per-CPU disable counts and RESET_BIT are then not needed: recording stays
-disabled for CPUs that come online in the meantime, and resizing is
-excluded by buffer->mutex.
+Drop the outer synchronize_rcu(). Read time_start after the reset
+instead of before it, so that an event committed during the remaining
+grace period on a CPU that went offline, and thus was not reset, still
+predates it.
+
+On a 32-vCPU guest, tracefs writes take (median of three boots of
+twenty runs each, range of the boot medians in parentheses; trace_clock
+x2 switches the clock twice, the kprobe event cycle adds, enables,
+disables and removes one event):
+
+  operation                     before (ms)           after (ms)  change
+  clear trace           14.42 (14.20-16.03)  10.22 (10.22-10.55)  -29.1%
+  clear instance trace  14.93 (14.49-16.64)   10.30 (9.74-10.57)  -31.0%
+  trace_clock x2        47.02 (46.26-47.46)  30.36 (30.28-30.44)  -35.4%
+  kprobe event cycle    52.03 (51.16-56.46)  45.55 (42.90-45.97)  -12.5%
 
 Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
- kernel/trace/ring_buffer.c | 104 ++++++++++++++-------------------------------
- 1 file changed, 32 insertions(+), 72 deletions(-)
+ kernel/trace/trace.c | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
-index cbf507b457d76..67adce1d37e2b 100644
---- a/kernel/trace/ring_buffer.c
-+++ b/kernel/trace/ring_buffer.c
-@@ -6786,7 +6786,7 @@ rb_reset_cpu(struct ring_buffer_per_cpu *cpu_buffer)
- 	}
- }
- 
--/* Must have disabled the cpu buffer then done a synchronize_rcu */
-+/* Call between rb_reset_begin() and rb_reset_end() */
- static void reset_disabled_cpu_buffer(struct ring_buffer_per_cpu *cpu_buffer)
- {
- 	guard(raw_spinlock_irqsave)(&cpu_buffer->reader_lock);
-@@ -6801,6 +6801,26 @@ static void reset_disabled_cpu_buffer(struct ring_buffer_per_cpu *cpu_buffer)
- 	arch_spin_unlock(&cpu_buffer->lock);
- }
- 
-+static void rb_reset_begin(struct trace_buffer *buffer)
-+{
-+	/* prevent another thread from changing buffer sizes */
-+	mutex_lock(&buffer->mutex);
-+
-+	atomic_inc(&buffer->record_disabled);
-+
-+	/*
-+	 * Make sure all commits have finished, and that no
-+	 * ring_buffer_swap_cpu() can change buffer->buffers[] anymore.
-+	 */
-+	synchronize_rcu();
-+}
-+
-+static void rb_reset_end(struct trace_buffer *buffer)
-+{
-+	atomic_dec(&buffer->record_disabled);
-+	mutex_unlock(&buffer->mutex);
-+}
-+
- /**
-  * ring_buffer_reset_cpu - reset a ring buffer per CPU buffer
-  * @buffer: The ring buffer to reset a per cpu buffer of
-@@ -6808,71 +6828,29 @@ static void reset_disabled_cpu_buffer(struct ring_buffer_per_cpu *cpu_buffer)
-  */
- void ring_buffer_reset_cpu(struct trace_buffer *buffer, int cpu)
- {
--	struct ring_buffer_per_cpu *cpu_buffer = buffer->buffers[cpu];
--
- 	if (!cpumask_test_cpu(cpu, buffer->cpumask))
+diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+index f3d603b80a6e2..cb66edbe3d2f8 100644
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -1553,9 +1553,6 @@ void tracing_reset_cpu(struct array_buffer *buf, int cpu)
  		return;
  
--	/* prevent another thread from changing buffer sizes */
--	mutex_lock(&buffer->mutex);
--
--	atomic_inc(&cpu_buffer->resize_disabled);
--	atomic_inc(&cpu_buffer->record_disabled);
+ 	ring_buffer_record_disable(buffer);
 -
 -	/* Make sure all commits have finished */
 -	synchronize_rcu();
--
--	reset_disabled_cpu_buffer(cpu_buffer);
--
--	atomic_dec(&cpu_buffer->record_disabled);
--	atomic_dec(&cpu_buffer->resize_disabled);
--
--	mutex_unlock(&buffer->mutex);
-+	rb_reset_begin(buffer);
-+	reset_disabled_cpu_buffer(buffer->buffers[cpu]);
-+	rb_reset_end(buffer);
- }
- EXPORT_SYMBOL_GPL(ring_buffer_reset_cpu);
+ 	ring_buffer_reset_cpu(buffer, cpu);
  
--/* Flag to ensure proper resetting of atomic variables */
--#define RESET_BIT	(1 << 30)
--
- /**
-  * ring_buffer_reset_online_cpus - reset a ring buffer per CPU buffer
-  * @buffer: The ring buffer to reset a per cpu buffer of
-  */
- void ring_buffer_reset_online_cpus(struct trace_buffer *buffer)
- {
--	struct ring_buffer_per_cpu *cpu_buffer;
- 	int cpu;
+ 	ring_buffer_record_enable(buffer);
+@@ -1570,13 +1567,10 @@ void tracing_reset_online_cpus(struct array_buffer *buf)
  
--	/* prevent another thread from changing buffer sizes */
--	mutex_lock(&buffer->mutex);
-+	rb_reset_begin(buffer);
+ 	ring_buffer_record_disable(buffer);
  
--	for_each_online_buffer_cpu(buffer, cpu) {
--		cpu_buffer = buffer->buffers[cpu];
-+	for_each_online_buffer_cpu(buffer, cpu)
-+		reset_disabled_cpu_buffer(buffer->buffers[cpu]);
- 
--		atomic_add(RESET_BIT, &cpu_buffer->resize_disabled);
--		atomic_inc(&cpu_buffer->record_disabled);
--	}
--
 -	/* Make sure all commits have finished */
 -	synchronize_rcu();
++	ring_buffer_reset_online_cpus(buffer);
+ 
+ 	buf->time_start = buffer_ftrace_now(buf, buf->cpu);
+ 
+-	ring_buffer_reset_online_cpus(buffer);
 -
--	for_each_buffer_cpu(buffer, cpu) {
--		cpu_buffer = buffer->buffers[cpu];
--
--		/*
--		 * If a CPU came online during the synchronize_rcu(), then
--		 * ignore it.
--		 */
--		if (!(atomic_read(&cpu_buffer->resize_disabled) & RESET_BIT))
--			continue;
--
--		reset_disabled_cpu_buffer(cpu_buffer);
--
--		atomic_dec(&cpu_buffer->record_disabled);
--		atomic_sub(RESET_BIT, &cpu_buffer->resize_disabled);
--	}
--
--	mutex_unlock(&buffer->mutex);
-+	rb_reset_end(buffer);
+ 	ring_buffer_record_enable(buffer);
  }
  
- /**
-@@ -6881,32 +6859,14 @@ void ring_buffer_reset_online_cpus(struct trace_buffer *buffer)
-  */
- void ring_buffer_reset(struct trace_buffer *buffer)
- {
--	struct ring_buffer_per_cpu *cpu_buffer;
- 	int cpu;
+@@ -1589,13 +1583,10 @@ static void tracing_reset_all_cpus(struct array_buffer *buf)
  
--	/* prevent another thread from changing buffer sizes */
--	mutex_lock(&buffer->mutex);
-+	rb_reset_begin(buffer);
+ 	ring_buffer_record_disable(buffer);
  
--	for_each_buffer_cpu(buffer, cpu) {
--		cpu_buffer = buffer->buffers[cpu];
--
--		atomic_inc(&cpu_buffer->resize_disabled);
--		atomic_inc(&cpu_buffer->record_disabled);
--	}
--
 -	/* Make sure all commits have finished */
 -	synchronize_rcu();
--
--	for_each_buffer_cpu(buffer, cpu) {
--		cpu_buffer = buffer->buffers[cpu];
--
--		reset_disabled_cpu_buffer(cpu_buffer);
--
--		atomic_dec(&cpu_buffer->record_disabled);
--		atomic_dec(&cpu_buffer->resize_disabled);
--	}
-+	for_each_buffer_cpu(buffer, cpu)
-+		reset_disabled_cpu_buffer(buffer->buffers[cpu]);
++	ring_buffer_reset(buffer);
  
--	mutex_unlock(&buffer->mutex);
-+	rb_reset_end(buffer);
+ 	buf->time_start = buffer_ftrace_now(buf, buf->cpu);
+ 
+-	ring_buffer_reset(buffer);
+-
+ 	ring_buffer_record_enable(buffer);
  }
- EXPORT_SYMBOL_GPL(ring_buffer_reset);
  
 
 -- 
