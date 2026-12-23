@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798034777;
-	b=vbJgDOWF+KafhPFV43lyfxPgpWM/YPUFBbcAG+hJHrXhvbji0gI8UiNO+S/u3gR60v5n
-	 j1qaejftOa7rXvdpm47pyS/2qkG8mxfePLQ8gq6klgh3+0E2/RGrM2HMr5RS4il/tSCvU
-	 PwzAJe7AzPhGK2Rt2CF+1+5jshSRk94hHSAtXpoDpC+dCY4LE93rHliEpK3d90w2XjGKf
-	 aCGE9Gu/0yiXjc+6Ff4O3Dma1DaNT2EMOOtVSi92TCjh/qJxmI69189/1qVCLzQ5L3Bu8
-	 yE7POaPcQGcXjGW6W0L0Tr3bWNIlMc2jZGKk1NLq9oHffxbzdVmkvOhPajt+kCFGRDg==
+	t=1798034775;
+	b=FZbA4N3P5YP9wjMU+v8M4zYKkRKcDxZfQo/PF+8RkWLsIJGvdBvtQA+Mx1NDOOTQq45k
+	 F5Zike2uKeTogP8V5mZCDNz7hOw/vtW16WREjjsk3Hr0eabwwTjs5EUG6TqehlNjxOel0
+	 Qhud+vb9p9+CuD5fQaj3KMvGdebhM+P5hJQzjs9Y9u0eSOfIRaPUqP0wFYyhgiiwR8fml
+	 cW88A3ThftC3T3UZOJlvesh6lLPfWpq9WKIck702qWDOTXbC0PqXXcupJ49V+JPY3L2x7
+	 Ci2fQjBh5OHyewxl2N7rqxNRtkrohASL2uaMfCrpAGatJv4IX1An/tlwVk5L5TS1STw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034775;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
-	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=TCy7docR48CvNDNgWLjzIP76L81n1EpcqdMrTJkGtxs=;
-	b=MKEDfABq1SOdJelyGl0bEYe5OFqIM5FCsoLS8Lev3ilfSOzmGKSNqmfTm07hKvbytedA
-	 m+JWdOdTm/Njqfa4IAIwzyTXguhE7m7n5CtGhyKK/NRd4nHGbeX9FX/L6AgI7dgmp0Rk3
-	 ynhzutI93o84XNL+iqKMNkBEjYtdmawSVLDJwaTwyIWF4vQN/y3eOkWQT2Sjx7QiYsXPe
-	 RHDpVbyFbqbr0rslInLTFgNcoTn/ybR68BdfuULEW50j01NsdWbczupSaH20gbvWdQunX
-	 LX3EF5vkZbwqM2DGcxPAA0vCT10Q/gHfiTFRLvH7T3KUHphCDAfmCWWwEVxkg8jLEXA==
+	 Cc:Subject;
+	bh=lQgwz+lh47NodPskF4+j5ctZc0a5PsIvLUxPzNF+Cx0=;
+	b=AwZlAVl6E0ilo+CovCUfwx4YG690DKQyqtSNq3kf6wQ5t2H0WwXbg7CBntJZxRNAC1aF
+	 vR1RKSwrjh9XTKs4p0CSgcqDEls1WgzGq8fEtyjB4uXcOhg+fnCIdTIpwk2YAgMF3PDMS
+	 hrNw4pglnI9ltXK29BFzJ/Gq9rwEMw8ZWcCpRdpwk00PQDq/CmhqOj7aVr6WDkZ++fVgd
+	 I2sh+u3M+Gl35twJbImTNmTYm7cpCdZ/od6CGt9POse/KdKJPym0Ce7Ktpx5YvDtdlxIR
+	 Jx/FEKqtqRGiydoehVbhmAiamv9hPG2dOa6cPS8iLsrKYj40OgtwX5v4Ahb8n+ZIinA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVQzMv75;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfFsY6AP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5114E606A6A7;
-	Wed, 23 Dec 2026 14:06:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BABB6606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 14:06:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVQzMv75
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39D0B1F00AE7;
-	Wed, 23 Dec 2026 14:06:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfFsY6AP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 966A51F000D9;
+	Wed, 23 Dec 2026 14:06:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798034777;
-	bh=TCy7docR48CvNDNgWLjzIP76L81n1EpcqdMrTJkGtxs=;
-	h=Date:From:To:Cc:Subject:References;
-	b=YVQzMv75f9CI+G5+f2MxR+dCyWThXAvbhnnf4yWN+NRufcgnHUhsiR/WCHBHmzYqP
-	 NNgIuO3zmm876wxeJxHmdaPoXU9AMbgRrx2y2677aGWAjTqqVbHDNdpuaiJi+zMTAe
-	 omUb5RwPPJCexdtOOoFw5XmHLC5I3G6sxXGlE4pU0R9m913fCS65ZSnrA4o0qeCMkK
-	 IarGIJxJE5ZnmqaREr1JshJZMVuKMbUvnObSoOiEUHZXnB7LZo2ZWtDzxzhk2sVah5
-	 gcu/1NlR1JUMndxfi00cbblQnKIzwCAbtAr+i3O4XsFqylG0F/Bf0EzzvPb9vkaOCq
-	 7Dva5ABSYGhYw==
+	s=k20260515; t=1798034775;
+	bh=lQgwz+lh47NodPskF4+j5ctZc0a5PsIvLUxPzNF+Cx0=;
+	h=Date:From:To:Cc:Subject;
+	b=QfFsY6APzn0dPislT26Ex+/n9QZRIVmN6m4KSubOsf7yqmWMbWCDVo4BfwDG6fhf8
+	 4muN1MJNv6KnWLkomv8FSy642vdbznUpI9rPO8A+h7eTH4Rc95rxM6hUQkzkE2XyVF
+	 1BFu5QG6I3knPYvQH4C7iFyIwzhKvwGqbvpClt1EXxKRUICPM4kO+B/AqC2/HDEfqO
+	 CK15Jk/2SToB+DHbFId75wKT8ppY71f8EzrJjvD3paY46euxKoRojvF8d7Z3Kgle0z
+	 jetbA5K6T2WnnAibVimkLgP8BfNwP7fxG8AtRvUNegP94vZJGn4vPY1U5jrQ2273JV
+	 8Kyu8FUIkME8g==
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xgMyu-00000008hJv-2D5O;
-	Wed, 23 Dec 2026 09:06:16 -0500
-Message-ID: <20261223140616.345288004@kernel.org>
+	id 1xgMys-00000008hFQ-3WaJ;
+	Wed, 23 Dec 2026 09:06:14 -0500
+Message-ID: <20261223140159.377654387@kernel.org>
 User-Agent: quilt/0.69
-Date: Wed, 23 Dec 2026 09:02:07 -0500
+Date: Wed, 23 Dec 2026 09:01:59 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: "John Warthog9 Hawley" <warthog9@kernel.org>,
- stable@vger.kernel.org,
- Steven Rostedt <skippy-the-bot@goodmis.org>
-Subject: [PATCH v2 8/8] [PATCH 8/8] ktest: Do not require the mailer when MAIL_COMMAND does
- not use it
-References: <20261223140159.377654387@kernel.org>
+ =?UTF-8?q?Ricardo=20B.=20Marli=C3=A8re=20(SUSE)?= <ricardo@marliere.net>
+Subject: [PATCH v2 0/8] ktest: Fix closed-stdin spins, patchcheck, reboot, get_version and email
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,43 +59,82 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 
-From: Steven Rostedt [BOT] <skippy-the-bot@goodmis.org>
+While working on my scheduler governors project, I asked Skippy (what I call
+my Claude agent) to use ktest.pl instead of creating its own test matrix. I
+gave it the prompt:
 
-do_send_mail() looks for $MAILER (sendmail by default) in the PATH and
-/usr/sbin before every email, and dies if it is not found, even when a
-MAIL_COMMAND that sends the email some other way is given. As emails
-go out at the start or end of a run, or on a failure, a run with such a
-MAIL_COMMAND on a machine without sendmail dies at its first email,
-after its tests have run.
+    Look into the tools/testing/ktest directory. ktest.pl is a perl program
+    that can build, install, boot and run tests of the Linux kernel. The
+    files in that directory and the examples directory that end with ".conf"
+    are configuration files that ktest.pl takes as a command line argument.
+    The config files tell ktest.pl what to do. The sample.conf file has
+    descriptions for what each argument does. Make a test-matrix.conf file
+    in the ~/git/tests/ktest directory that does everything your test matrix
+    does and start using that. Ask me questions if there's something you do
+    not understand.
 
-Look for the mailer only when the command uses $MAIL_PATH, as the
-default commands do.
+Surprisingly, it mapped very well to what Skippy was doing for its test
+infrastructure. I then told it to fix any bugs it finds in ktest.pl, and
+this is the result.
 
-Cc: stable@vger.kernel.org
-Fixes: c2d84ddb338c ("ktest.pl: Add MAIL_COMMAND option to define how to send email")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
----
- tools/testing/ktest/ktest.pl | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+I later asked it to update the ktest config file to add a MAILTO option so
+that I would get an email when the tests were finished. It then found 3 more
+bugs in the email code. This adds those patches on top of v1 at:
 
-diff --git a/tools/testing/ktest/ktest.pl b/tools/testing/ktest/ktest.pl
-index 9b5eb24..fdb71cc 100755
---- a/tools/testing/ktest/ktest.pl
-+++ b/tools/testing/ktest/ktest.pl
-@@ -4373,7 +4373,9 @@ sub find_mailer {
- sub do_send_mail {
-     my ($subject, $message, $file) = @_;
- 
--    if (!defined($mail_path)) {
-+    # A MAIL_COMMAND that does not use $MAIL_PATH needs no mailer found
-+    if (!defined($mail_path) &&
-+	(!defined($mail_command) || $mail_command =~ /\$MAIL_PATH/)) {
- 	# find the mailer
- 	$mail_path = find_mailer $mailer;
- 	if (!defined($mail_path)) {
+  https://lore.kernel.org/all/20261222212037.838167876@kernel.org/
+
+Below is the cover letter that Skippy wrote. Skippy did all the work here
+and I'm just the meat proxy.
+
+
+Eight bugs found while driving ktest from a script, with QEMU guests as
+the test machine:
+
+ - With stdin at end of file, wait_for_input() spins a CPU for the
+   length of every command and console wait.
+
+ - With stdin at end of file, a missing mandatory option is prompted
+   for forever (389 MB of prompts in 10 seconds).
+
+ - With DIE_ON_FAILURE = 0, a PATCHCHECK_START that is not an ancestor
+   of PATCHCHECK_END makes patchcheck test the whole history.
+
+ - reboot() with a time of zero (SLEEP_TIME = 0) on the ssh path leaves
+   the console running after ktest exits.
+
+ - A ${KERNEL_VERSION} in an option makes get_version() replace a
+   .config that is not configured yet with allnoconfig, so
+   BUILD_TYPE = oldconfig builds the wrong kernel and passes.
+
+ - Every email after the first in a run is sent with the first one's
+   subject and body file: the "finished" email says the test started.
+
+ - When an email with the log fails to send, the retry without it calls
+   a function that does not exist: Perl dies, no email is sent, and
+   POST_TEST and POST_KTEST are skipped.
+
+ - With a MAIL_COMMAND that does not use $MAIL_PATH, ktest still dies
+   at its first email if $MAILER (sendmail by default) is not
+   installed.
+
+Each was reproduced with v7.4's ktest.pl and checked fixed. Based on
+the ktest-v7.5 tag (ff26c993cd07 "ktest.pl: Add total run time to email").
+
+Steven Rostedt [BOT] (8):
+  ktest: Stop spinning when stdin reaches EOF
+  ktest: Do not prompt forever for a missing option when stdin is closed
+  ktest: Stop patchcheck when PATCHCHECK_START is not found
+  ktest: Close the console when reboot() is given a time of zero
+  ktest: Do not replace the .config of an unconfigured build directory
+  ktest: Do not reuse the first email's command for every email
+  ktest: Fix the name of the function that resends an email without the
+    log
+  ktest: Do not require the mailer when MAIL_COMMAND does not use it
+
+ tools/testing/ktest/ktest.pl | 51 +++++++++++++++++++++++++-----------
+ 1 file changed, 36 insertions(+), 15 deletions(-)
+
+base-commit: ff26c993cd07a7ca9958e1dfeac4ed6584c01221
 -- 
 2.56.0
