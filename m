@@ -1,94 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798001874;
-	b=wo4DkSpd3rAPPORg9KNzzheidAPX8pILiEiQD8LxNLFwDqev8eQG6W7SkczJI5/6XuWy
-	 60/fecqcbnF4w9vRjD16So9KQ/lDh2Kp6QnGRLXbd9PlNVL2zbABWlQDFbaeG3r/AqRLj
-	 44IQW1PJ0HwyNJETtG7dXNMSO/W/QEPD6JYsVfoO/ohmVSrWjM/8UbpJaWVTzGlip83K1
-	 v2RUiwY2FOLutRwe7MebbTy94xetmjJg+arI50Ph9vE7qOPGrqVVlTfpIcaCvWL1k5zg7
-	 gpgCKRZugBU/yBCtfWI3iAnbqh3L4fLhk9nvLHj9kVyo29352kp+fhJF8KwnGV2+T/w==
+	t=1798001931;
+	b=J/LuJ2XRqcwtBeCxFjhHMbtmU7LthBCiP3sDJS6Ne73x69LtcQl2pWwItBU0wpoFnbsv
+	 1rAOdCmhPi8LKJUS2gixnCcAHCvMkdnuYRuuv1osS3GIZey3S6S3Gd1yfDMXF4GIS1Iip
+	 roBqwGpLb0e2T6TIvJXKLt8exosFKigmt+BG9XRcPskb8t3ZEep8fEHv0P8ZIlUhxMG+t
+	 HiBc3AZBbitY8T83/aaRYCSvMDw5yCOg42pTY9nU6xAq0ZpNnqjp2UoE26lAbQN6OzxP5
+	 dOcUT5NO9IiOiV3KZWQAJ/xchKqmDJW8wXjoNmw2vjzfqJzFYVhSUfNNE8KfRbYm1ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798001874;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=vWANn1PDXKIDwMDv0/94NURwRTmKv3O8ZVwrB0ZUAE8=;
-	b=bpSp/rXUxYlqsSYua3BbNLymy7vL+fiWPPi8NMyF9jJKMK100b19+KDknMybYUznuElQ
-	 XZmXF5PxX92Ao8Xn4o0Px2ACPXxMzLdFAhHH1VsB6QkRC2oVb37d3vICINBRL21c7aAwB
-	 XvwnrPsNCnUyef0QnaLaF26QFNQgactuOwFpkmR5h7COkffFsXWLh4RrOY8/+8m6EGBTe
-	 W4PWFHI96sDiwaOJryyn+9de0JNDoqKaw1XhsD/WJ+EsYr2qQrwo6GQXQrZNWPXIOxlxq
-	 dzHynEtEiPR5lS081u/wAo2I3ozLFWpXg5FmpS+xHO0pdAaA/KnYu0coRZpo3+RfklQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798001931;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=H9zVrxuJ3vkteRuvOwMvq0jkDUEvYYE034HKEISxAMg=;
+	b=TjJL+MR5w1+gvdm/+aLWDTAYZ6ZjeNxwddYXex1oBUb6fAe6lSmoP7u3A7Cr76auahsp
+	 suOZdNspaEWSzdFbiX3I9pClo2/sw84p0h1CASaUuH+L3pfSViQ1fcGiLNUQC9d3w87P2
+	 IfL0+dKr47tTK8z2vaIJDP1OTOsZ86J/LK7IwUxzluao3HoaOC4a9bSplfMSWhuzWpvvJ
+	 jDJ57ikoQscxRmU34hEmsjaLfp5iFWO/c6ou6U0vPTGy7kEpBZWUZZpZ+J/aoEb+eBQgV
+	 gYD4tQo5JftxNzn17FySD0hHwZaCr+3AEHD+F4eAhGHmvB6nR8m2T93Yvf7HXZRRS6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qV6Ng+qy;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rwq3eBdK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C15E4606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 04:57:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C15E4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A07606A31A;
+	Wed, 23 Dec 2026 04:58:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qV6Ng+qy
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8f23e273f34so711643b3a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:57:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798001873; x=1798606673; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vWANn1PDXKIDwMDv0/94NURwRTmKv3O8ZVwrB0ZUAE8=;
-        b=qV6Ng+qyRIEahbOWkj6jA8O4Jv46sdPC3lUIb83098Fnu+0yrrNbZ1gFky77wHzFlK
-         RJuvfXQAdyFJqQ9MpyFJWFkXuGDHWdjVkUeWSEaCsPh5d5T/R4M4d8Dqev1fxFGtsq/P
-         /k7pQyJwtYxzHUkXaU5giXx/alvwSiuWOhVa4xgBn1d5A5Xyf4pUksnGPBI9T3TwTFIN
-         hS4hjl2Y47PTx/eYXB8pdGo5SexM2Ghe8nwmqwdSC3+Y7aHpZGYBR7c1QXV7Alj4V5k2
-         2HPu2nfVJd+ZIoNB33fLMGS6W4MvW0g6o0Qx4sA9rnwl8lNwkAcx70N+Skvfb3TnZOuM
-         PVwA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798001873; x=1798606673;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=vWANn1PDXKIDwMDv0/94NURwRTmKv3O8ZVwrB0ZUAE8=;
-        b=BnhfzHnN6gnY4zC6gTeGr5qfxBN99S3ThQjZhY9ZlcQ3q/pjmoJoJf0srC+wea4E4Y
-         3BTE/1m0HxL4/BbX0cS11dN735qBlZbzAFVPQTGj7eg6x0Hiotm8K8/0FmmBE9dHRZU3
-         x6lw9/UpUdd/oGZJxlRj3QIDUTsOHCO8PYH7jJjyNIHc+Q87TCk/wM6nvZ1WUWyrq//y
-         ynOi5MGMRn6ljwpYWMqaV+UdDuw2o9KRvanwWEwNumc42vUikYEsrjFPNf+oAYkmx/YG
-         g9QTChl0FguMK4LG2OiVl8rmE7t5ue30uGbSJDyR4XJrp1kRpWbnyRvI42fpkGYSoE/s
-         MrOg==
-X-Forwarded-Encrypted: i=1; AL+hErF3NVhfOIVGzwkQug2CDwqfaHa98Q5VL7SpLO8w8rQbdRn6YnkEifbXAVKqOgyRlkAPq+kVxx6t+o7puhg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5E4nxU56w5F2uWCPm3sGdw1qpLyQnRFJ6tVb5RrUiNFLkJdt5
-	HOtR+SPNCE80XDg3eFlbGHxlY3/AVhVdcUprdaSo7xz2HXHbIFimBNVY
-X-Gm-Gg: AZFdTZdpDlMXE6p+O24yqXz+eMGMhC5u4+dcqGsTn4rF47tjuvYlPzieAE304PM7G0Q
-	YARX3PBBgr4r07Kd5POy7uS2Sjb9vUVNOdszN2nARpIRmfuP2BuOt1qviOVtym0O2punEMsk5UM
-	jkYqCd5Ls++2XfWHhf2HrWBQONaG0YyqULMdr2LrZAjsXJUl9DF11LODnhXDOsByYB4APbAi8bi
-	nbW7bEi6L8GuShl/TIqeNLZQVqi0tAdd36v/fDzqe7gLymIBkwAy0Xg1dDAG3Wx38SrzaPW5rJU
-	qQ6XJyX/WxFu5yTRMyfD7vvlGv1BF8LQAjKdn2Fhy1DPgy44+Hj0VrEifj90AwoPmtRNUtYcct1
-	sAw8S1dYW2xpL7G5SmiSlW7zA8vlR4V2srzOeZO1Vc9bkexwLdIBo3CJcfPIx7trS5kxPe7bmXi
-	9AYO+T55KopQgFeWGW0NmfA+LFrbxcgDkWNEfbKMwKwgWzZ6mlfqZMXFWBvbWh/uVJ96QFzupQ2
-	D8G4Igs9GqpVd32p4v+ZZAja+xztDJZTfnNiTimjG8cPbB0rlYzKc55DVB15N8uSSyqucnwGEiF
-	/FTS7tCBqHXd0Fp3TgYk0VbcJNGlPWx4BEMkJfCl1qwljNHCg8gtkR1Xmw5OvE7wxHRXwAOhohl
-	5h4mpbBtwkC16Nk3vRwh1vQ==
-X-Received: by 2002:a17:90a:6c90:b0:3bb:bc5b:a344 with SMTP id 98e67ed59e1d1-3bbbc6ae7d3mr2558814a91.44.1798001873007;
-        Tue, 22 Dec 2026 20:57:53 -0800 (PST)
-Received: from li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com ([49.207.201.152])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm10964885a91.4.2026.12.22.20.57.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 20:57:52 -0800 (PST)
-Date: Wed, 23 Dec 2026 10:27:49 +0530
-From: Mukesh Kumar Chaurasiya <mkchauras@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH V3] powerpc: Support for generic TIF bits
-Message-ID: <aytUgqX7QhZ3UHCs@li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com>
-References: <20261221125502.609880-1-mkchauras@gmail.com>
- <sashiko-outbox-281679@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rwq3eBdK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6DEA1F000D9;
+	Wed, 23 Dec 2026 04:58:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798001931;
+	bh=H9zVrxuJ3vkteRuvOwMvq0jkDUEvYYE034HKEISxAMg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Rwq3eBdKSwt8n/h6xfvGQfNZ7ls4BMxRpVCofi4O97uW04IcIvHgpStz8enPMozto
+	 cv1UC8MRMc29amDgzeVPiWcS6oXQpCfi36ZPajOUU/E0YCiLJlGh9Mtry0RyZHEEqB
+	 Jn79qp7GXGvud+CzkfYfSy3cjahYZ2xeH7LDcIQ2JqFKrs10acozHUqPDAg69NGqoj
+	 FEFaJ44C08q7aBLrwt2jUNjAtx+VNdHWZUU94oAyTnEVg7HUZaReD4ibDGKzbEmSzy
+	 Atb7YKjS+z/epvcs4oOxB2CeBU5+/EvODDvmO9gkzU6Jx71sIab8Rdp25g9cAYEt2W
+	 Dhzy5/hF2fWgQ==
+Message-ID: <b0899082-52f6-4f92-8749-82d7bc68aebf@kernel.org>
+Date: Wed, 23 Dec 2026 13:58:48 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,160 +51,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-281679@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] block: handle zone write plug errors when the bio
+ fails
+To: Miroslav Cimerman <mc@raidlab.org>
+Cc: Jens Axboe <axboe@kernel.dk>, "Martin K. Petersen" <mkp@kernel.org>,
+ Hannes Reinecke <hare@suse.de>, Bart Van Assche <bvanassche@acm.org>,
+ Christoph Hellwig <hch@lst.de>, linux-block@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261222005327.375214-1-mc@raidlab.org>
+ <79a9a831-cad7-4aab-a309-c73652a6f359@kernel.org>
+ <lT6sJ6fbbHibr646e5A1BGTIzxIynMi_v3xUFdsM0SsMbPH121MaFn7NeyykCLiisRpBiLf5mmKiqo2h4gyhCaRklsL3BBpK3gM-OvRq8Ik=@raidlab.org>
+Content-Language: en-US
+From: Damien Le Moal <dlemoal@kernel.org>
+Organization: Western Digital Research
+In-Reply-To: <lT6sJ6fbbHibr646e5A1BGTIzxIynMi_v3xUFdsM0SsMbPH121MaFn7NeyykCLiisRpBiLf5mmKiqo2h4gyhCaRklsL3BBpK3gM-OvRq8Ik=@raidlab.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 21, 2026 at 01:20:26PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] powerpc: timer_interrupt() leaves SPRN_DEC negative on deferred
->   hrtimer rearm
-> - [Low] powerpc: commit message lists removed TIF_SYSCALL_RET and
->   missing selftest
-> - [Low] powerpc: omit HAVE_TIF_POLLING_NRFLAG and stale TIF_SYSCALL_RET
->   in log
-> --
+On 12/23/26 13:03, Miroslav Cimerman wrote:
+> Hi Damien,
 > 
-> commit 3accdc4d0101e8325d1618e2cbc89d273a08bf89
-> Author: Mukesh Kumar Chaurasiya (IBM) <mkchauras@gmail.com>
+> sorry for the late reply.
 > 
-> powerpc: Support for generic TIF bits
+> Damien Le Moal <dlemoal@kernel.org> wrote:
 > 
-> This patch selects HAVE_GENERIC_TIF_BITS on powerpc, includes
-> asm-generic/thread_info_tif.h in arch/powerpc/include/asm/thread_info.h,
-> and renumbers the remaining powerpc-private TIF bits starting at bit 16.
+>> I do not think that is a good justification for the change. [...]
 > 
-> > This patch selects HAVE_GENERIC_TIF_BITS and switches powerpc's
-> > thread_info.h over to include <asm-generic/thread_info_tif.h> for the
-> > arch-independent bits, using HAVE_TIF_NEED_RESCHED_LAZY to opt in to
-> > the lazy-preemption flag.  The powerpc-private bits (TIF_RESTORE_TM,
-> > TIF_SINGLESTEP, TIF_RESTOREALL, TIF_NOERROR, TIF_EMULATE_STACK_STORE,
-> > TIF_ELF2ABI, TIF_POLLING_NRFLAG, TIF_32BIT, TIF_SYSCALL_RET) are
-> > renumbered to start at bit 16, which is the reserved range for arch use.
+> I agree with you, I put that in the commit message there after I argued
+> to Christoph with a point from Bart's v1 comments [1], on why this patch
+> is needed besides not sending I/O that is known to fail if sent. I see
+> now that it does not make sense to care about that case.
 > 
-> [ ... ]
-> 
-> > The arch-specific bits that do not exist in the generic header retain
-> > their private numbering in the powerpc-reserved range (bits 16+), so
-> > no existing powerpc functionality is affected.
-> >
-> > Tested on powerpc (POWER11 pSeries CONFIG_RSEQ=y +
-> > CONFIG_RSEQ_SLICE_EXTENSION=y + CONFIG_HRTIMER_REARM_DEFERRED=y):
-> >
-> >   * tools/testing/selftests/rseq/ -- all tests pass (basic_test,
-> >     param_test, basic_percpu_ops_test, syscall_errors_test,
-> >     slice_test via run_timeslice_test.sh)
-> >   * tools/testing/selftests/timers/hrtimer-rearm.sh -- deferred=1
-> >     events observed; no new dmesg warnings
-> 
-> [Severity: Low]
-> Is the commit message accurate on a few details?
-> 
-> TIF_SYSCALL_RET was already removed by e1d5b0fb8985 ("powerpc/syscall:
-> Remove TIF_SYSCALL_RET") and does not appear in this diff.  In addition,
-> tools/testing/selftests/timers/hrtimer-rearm.sh does not exist in the
-> repository, and TIF_POLLING_NRFLAG does exist in
-> include/asm-generic/thread_info_tif.h behind HAVE_TIF_POLLING_NRFLAG.
-> 
-I'll update it.
+> Also, I found that zonefs does not seem to wait for all completions of
+> writes sent to a zone before doing zone recovery, is that fine there?
+> I guess it is because the block layer aborts all plugged writes, but it
+> still is dependent on the zone plugging and abort behavior, which is
+> dependent on user behavior. And also given that there are no cloned bios
+> sent to a second disk, the bio end is not delayed after the request
+> ending, therefore it is not an issue as the window I describe below is
+> not there.
 
-> > diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
-> > index 42ae97b0d16d0..b51ad7d479805 100644
-> > --- a/arch/powerpc/Kconfig
-> > +++ b/arch/powerpc/Kconfig
-> > @@ -262,6 +262,7 @@ config PPC
-> >  	select HAVE_FUNCTION_GRAPH_TRACER
-> >  	select HAVE_FUNCTION_TRACER		if !COMPILE_TEST && (PPC64 || (PPC32 && CC_IS_GCC))
-> >  	select HAVE_GCC_PLUGINS
-> > +	select HAVE_GENERIC_TIF_BITS
-> >  	select HAVE_HARDLOCKUP_DETECTOR_ARCH	if PPC_BOOK3S_64 && SMP
-> >  	select HAVE_HARDLOCKUP_DETECTOR_PERF	if PERF_EVENTS && HAVE_PERF_EVENTS_NMI
-> >  	select HAVE_HW_BREAKPOINT		if PERF_EVENTS && (PPC_BOOK3S || PPC_8xx)
-> 
-> [Severity: High]
-> Can selecting HAVE_GENERIC_TIF_BITS leave SPRN_DEC negative after
-> timer_interrupt() and trigger spurious nested decrementer traps?
-> 
-> Selecting HAVE_GENERIC_TIF_BITS automatically enables
-> CONFIG_HRTIMER_REARM_DEFERRED and unlocks CONFIG_RSEQ_SLICE_EXTENSION.
-> With deferred rearming, hrtimer_interrupt() only sets TIF_HRTIMER_REARM
-> instead of programming the clockevent device.
-> 
-> On Book3S (64-bit and 32-bit) and MPC8xx, SPRN_DEC is level-triggered
-> whenever it is negative and MSR[EE] is set.  In timer_interrupt(),
-> set_dec() is only called when should_hard_irq_enable() returns true, which
-> is false on PPC64 Book3S when no perf counters are active and
-> unconditionally false on PPC32.  When a timer callback sets
-> TIF_NEED_RESCHED without raising a softirq (such as every hrtick), neither
-> irq_exit_rcu() nor hrtimer_rearm_deferred_user_irq() rearms SPRN_DEC:
-> 
-> timer_interrupt()
->   should_hard_irq_enable() == false (SPRN_DEC stays negative)
->   hrtimer_interrupt()
->     hrtick() -> resched_curr() (sets TIF_NEED_RESCHED)
->     hrtimer_interrupt_rearm()  (sets TIF_HRTIMER_REARM; skips set_dec())
-> __exit_to_user_mode_loop()
->   local_irq_enable()           (MSR[EE]=1 with SPRN_DEC < 0)
->   <hardirq 0x900>              <-- spurious nested decrementer trap
->     irq_enter_rcu() -> hrtimer_rearm_deferred()
->     timer_interrupt()          (now < *next_tb; second set_dec())
->     irqentry_exit_cond_resched()
->       preempt_schedule_irq()   <-- preempts before rseq slice extension
-> 
-> On every rescheduling hrtick (or other softirq-free timer interrupt), this
-> turns deferred rearming into two hardware exceptions, two cpu_base->lock
-> acquisitions, and three SPRN_DEC writes.  The same spurious trap also hits
-> preempt_schedule_irq() on kernel-mode preemption when it enables IRQs.
-> 
-> Under CONFIG_PREEMPTION, the nested trap interrupts
-> __exit_to_user_mode_loop() with preempt_count() == 0 and preempts the task
-> out of its RSEQ critical section before rseq_grant_slice_extension() can
-> run; when the task resumes with stale ti_work, it spuriously grants and
-> immediately revokes a slice extension.  Disarming SPRN_DEC in
-> timer_interrupt() whenever hrtimer rearming is deferred would prevent the
-> nested trap.
-> 
-This is a legitimate issue. I'll fix this in next revision.
+Yes, zonefs_io_error() is called immediately on error without waiting for any
+other dio already issued. If one fails, all other write dio will also be failed
+(by the zone write plug abort), and so zonefs_io_error() will be called a few
+times. Not really needed, but not harmful either. We could wait for DIOs first,
+but since this can be called from a DIO end context, we would need to defer to a
+work queue, flag the device, block incoming IOs and then do the error recovery.
+That would be a lot for not a lot of benefits given that zonefs is more or less
+the same as accessing the row block device: it is up to the user to wait for all
+in-flight writes to a zone to complete before restarting writing to the zone,
+after getting the stats for the zone file to check if it is still writeable and
+the file size, which is the equivalent of report zones for the row block device.
 
-> > diff --git a/arch/powerpc/include/asm/thread_info.h b/arch/powerpc/include/asm/thread_info.h
-> > index 8ea422efcff34..93e9e03a64547 100644
-> > --- a/arch/powerpc/include/asm/thread_info.h
-> > +++ b/arch/powerpc/include/asm/thread_info.h
-> > @@ -93,43 +93,31 @@ void arch_setup_new_exec(void);
-> >  
-> >  #endif /* __ASSEMBLER__ */
-> >  
-> > +#define HAVE_TIF_NEED_RESCHED_LAZY
-> > +
-> > +#include <asm-generic/thread_info_tif.h>
+>> The BTRFS case you are considering here is a bit special because BIOs for
+>> different zones on different devices are linked together (clones), but that does
+>> not match your sentence: "the next plugged bio is sent before the failed bio
+>> ends". That should never happen for the write BIOs of single zoned device as
+>> zone write plugging unplugs the zone only once the current in-flight BIO
+>> completes [...]
 > 
-> [ ... ]
+> The "next plugged bio sending before the failed bio ends" happens,
+> because the zone unplugging is done when the request ends, not when the
+> bio ends (on blk-mq devs). There is a window in which the bio end
+> happens later, after the request end. In btrfs, before the clone bio
+> ends, there is a window where plugged writes from sequential btrfs
+> metadata writes are sent to the failed device, because the bio did not
+> end yet (remaining count > 0) so the abort waits for the clone bio end.
 > 
-> > -#define TIF_POLLING_NRFLAG	19	/* true if poll_idle() is polling TIF_NEED_RESCHED */
-> > -#define TIF_32BIT		20	/* 32 bit binary */
-> > +#define TIF_POLLING_NRFLAG	22	/* true if poll_idle() is polling TIF_NEED_RESCHED */
-> > +#define TIF_32BIT		23	/* 32 bit binary */
-> >  
-> >  /* as above, but as bit values */
-> > -#define _TIF_SIGPENDING		(1<<TIF_SIGPENDING)
-> > -#define _TIF_NEED_RESCHED	(1<<TIF_NEED_RESCHED)
-> > -#define _TIF_NEED_RESCHED_LAZY	(1<<TIF_NEED_RESCHED_LAZY)
-> > -#define _TIF_NOTIFY_SIGNAL	(1<<TIF_NOTIFY_SIGNAL)
-> >  #define _TIF_POLLING_NRFLAG	(1<<TIF_POLLING_NRFLAG)
+> btrfs RAID1 on two zoned null_blk devices (252,0 and 252,1), where the
+> write to the other mirror takes about 4 ms. Trimmed trace:
 > 
-> [Severity: Low]
-> Should powerpc define HAVE_TIF_POLLING_NRFLAG before including
-> asm-generic/thread_info_tif.h instead of keeping TIF_POLLING_NRFLAG in
-> the arch-private range?
+>   5.004322: block_rq_issue: 252,0 WSM 114688 () 263488 + 224
+>   5.004586: block_rq_issue: 252,1 WSM 114688 () 99648 + 224
+>   5.004593: block_rq_complete: 252,1 WSM () 99648 + 224 [-5]
+>   5.004822: block_rq_issue: 252,1 WSM 114688 () 99872 + 224
+>   5.004825: block_rq_complete: 252,1 WSM () 99872 + 224 [-5]
+>   ...
 > 
-> include/asm-generic/thread_info_tif.h already provides TIF_POLLING_NRFLAG
-> (bit 6) and _TIF_POLLING_NRFLAG under HAVE_TIF_POLLING_NRFLAG, as used by
-> x86 and s390.  Nothing in powerpc requires TIF_POLLING_NRFLAG to sit in
-> bits 16-31, so opting into the generic definition avoids duplicating the
-> macros and frees an arch-private TIF bit.
+> After the first write to 252,1 failed, 12 more writes were sent to it
+> before the cloned bio (to 252,0) ended.
 > 
-I'll fix this in next patch.
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261221125502.609880-1-mkchauras@gmail.com?part=1
+>> So are you referring to "newly issued BIOs" are failed too here ? [...]
+> 
+> The first sentence ("the next plugged bio is sent before the failed bio
+> ends") is about the bios that were already plugged when the write
+> failed. The second ("If the zone is recovered before the failed bio
+> ends, the late abort fails the bios plugged since then, and the zone
+> refuses new writes again") was about new bios after a recovery.
+
+Got it.
+This case is still a problem one as we have the control of one zone write plug
+of one device depend on what is happening on another device. Zone write plugging
+was never designed for that. The (abuse) of the BIO chaining for BIOs going to
+different devices is the problem here. Nothing in the zone write plug code
+handles that, and I do not see how to cleanly deal with it.
+
+>> This is not correct, or at least may not always be correct. E.g. ACS says for a
+>> flush command that:
+>>
+>> ...for all open write pointer zones, all zone resources shall become persistent
+>> zone resources before returning command completion without error.
+>>
+>> But ACS is silent about what happens to a zone write pointer when the flush
+>> fails, which mean that the drive implementation may chose to rewind the write
+>> pointer to the last know good location. That is what is mandated for deferred
+>> errors:
+>>
+>> If an error occurs while the device is writing to the medium in a Sequential
+>> Write Required zone and that error is reported as a deferred error (see ACS-5),
+>> then the device may invalidate cached user data for LBAs in that zone that are
+>> greater than the LBA reported with the deferred error.
+>>
+>> A use should treat a failed flush the same way as a failed write: do a report
+>> zones and look at potential differences between the expected WP and the drive
+>> reported WP.
+> 
+> Thanks for the reference, I did not know that.
+> 
+>> That does not imply changes to your code since the error for a pure flush
+>> (bio_bytes == 0) will be propagated here. But the comment needs to be soften a
+>> liitle.
+>>
+>>> +			if (bio_bytes && bio_zone_write_plugging(bio))
+>>
+>> Swap the conditions here:
+>>
+>> 			if (bio_zone_write_plugging(bio) && bio_bytes)
+> 
+> In v5 I will remove the bio_bytes check and its comment, so a failed
+> postflush is handled like a failed write.
+> 
+> Please correct me if I misunderstood something.
+> 
+> I will answer the part about the aborts in a reply to your other mail.
+> But I will get to that one tomorrow hopefully, it's already very late
+> here.
+
+Well, I am still not sure if we actually need to fix anything at all. Sure, it
+is not great that the error handling takes some time, but optimizing for the
+slow error path is not that important. I would rather look at btrfs and see how
+we can remove the use of the bi_remaining count for BIOs being issued to
+different devices. Likely, it may be because there is only one clone+orig BIO
+for the mirror case. Using 2 clones (one per mirror) + the original BIO being
+completed once the 2 clones complete should solve the issue. That way, there is
+no dependency between the clones. Or something like that.
+
+> 
+> [1] https://lore.kernel.org/linux-block/b70fc3a6-1fbd-494c-a1e0-35d09feac1f4@acm.org/
+> 
+> Miroslav
+
+
+-- 
+Damien Le Moal
+Western Digital Research
