@@ -1,74 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.8.197.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798035198;
-	b=t1tiLJqwvRcZKpfyIqQkBiZC9kXvRx0bZE+2CoABPLzdzyPgck4svVE2qM/UvsjH5nD5
-	 T8cem2JN13YnWqwbcmAv74eQYIhs5ZlYpw4thNqqs5GZPu6AqVis8Wd1BwFmsIxD/UZEt
-	 hsecHtVpz4Pzk4K9Qes6uGAe8JMLsIA2oY2yG5wKaQsmOiBp6G7YubP4HjgdZaPctTQt7
-	 AjoqZMoDyMHellvTGNVkL0a/5wC6sl956z5dZJeYzbokHLw8NDbM7GOMw4RpBgWny7f2y
-	 ZwnSrKKpUUhVk8DFMTKMca1uureePwe6wozYq9lRdbHwihk5jEgfXLelJWUoupj3Yvg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035198;
-	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Spamd-Bar;
-	bh=cHycn71u/b3IcyP2WIyHyzHhoIy3l56qd/d6YYQlDKA=;
-	b=kAkajRV/axxBi6XL6Ay/444Wcm5f0EirVOsgsXNrWcmrwWQiz1V7lPOxr5igRIL8dk5G
-	 JBb3skGVQ8jQQteiG6ye7DIGG8BPYYJFkqtwshrZMYrn6rGCslfmwW6kEnGTDNyuKoTIK
-	 wrF536+BkgAQt3yG4V8xXS/eADDt0jcP7l3JX+S7n16mtlluoomBkLw5UIQ7HpSkwqQHT
-	 7hn28uHa1epIcdlNanxXx37sfh6MbqUzUbYhX/FSvj/Y6x0ju2UwDQcdn6L33BUMkMvQ2
-	 c/cvHVJYZWw5TEw4jzsQpLax2QOysZrQKsTsWpGCJht0Cevw0VJI4Rth6nIFL4IsB3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=polit.no;
-	spf=pass smtp.mailfrom=polit.no;
-	dkim=pass header.d=polit.no header.i=@polit.no header.a=rsa-sha256 header.s=dkim header.b=YAwCiVVm;
-	arc=none smtp.remote-ip=185.8.197.176
-Received: from mx.antonionapolitano.net (unknown [185.8.197.176])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798035228;
+	b=0fTcypvtrmj35DcdWc9CQ/I6o/QeZV4VNYVrrTtHHKRU+WRivFqXZDnsmgU/xWdhzXnE
+	 b6ZXx/d/Lhyw8TOH9SLPNS5y4M06CBIVXR1j+mLdHiqcShtKPAngv+a5T6zGwAZMrvwvh
+	 6qBkA2RuXQg0fteYi3Wx3pL+leO1QQx3fc9jXt6gTA/0Av0selav7nV2eEfaKPG9xcLp6
+	 ugeJtpUbjJSAFDZneFfa/2chjPF4jYuF+q9zIGrnJcYUWIPwlY3URC7sDY/m5R0DZAbot
+	 ZeAJNFrIcawQY9W087wqDpxQc0dI8dNl4ccD9OsFKdeuqTVCflK6eqaXRXyYS1OD+EA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035228;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=tcFoY+Qzz8G1qU6uDQhfvSvP0A/ZJXkOyoV9a4IKJ8o=;
+	b=cnBBZWDp1nAKw0uzVuBb4yZIpsYs2XSUKk2vikc4BBGJVlRCnjxlso3CkR/LnkzxYrmp
+	 bCEVSfTXnpFJTLTENB2YFsFSs8skmsPuTkQrkGqC6eBQMepqNBe0KDHIZYQBYdIqLwm4s
+	 HdoMoQfkOGr/oaoQ6BJfGfw49i78Q7anelkqziq/9d7IlwoaUXOoWm36lWxXujKhw3SEc
+	 +lt4zOLzuagUXvgzcFlhZwm+BRjnU1SvQwvzYqgphpZWzAkIGL5eSv/Apr41GGWluHxWF
+	 ST/v8JMLwupEnVjByM44IMmWQzd1FdTOZrNCkwcNv3ztmX3Zyp55K4iBkI60W7Rv9mQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linbit.com;
+	spf=pass smtp.mailfrom=linbit.com;
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=ml7toxol;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9154606A333;
-	Wed, 23 Dec 2026 14:13:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9154606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=polit.no
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=polit.no
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F28606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 14:13:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4F28606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=polit.no header.i=@polit.no header.a=rsa-sha256 header.s=dkim header.b=YAwCiVVm
-From: Antonio Napolitano <anton@polit.no>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=polit.no; s=dkim;
-	t=1798035188;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=cHycn71u/b3IcyP2WIyHyzHhoIy3l56qd/d6YYQlDKA=;
-	b=YAwCiVVmvnn5eRO40N854l2PKWhF5WzzuYxGTwmaULi3Twn73yuYpxHpoiDLchtZwByWl+
-	ULijsxt0o4k2hhHYiNBEjqOLl0Q0vd724uLihlaGpC8zO8Sz4lBM/5oRWYcsVuC7IuDDNm
-	cprAFYw4X1H9OdRGWrEpI7K+PBFZryN8Pt90jRFZ4gXP60TF1olU/+feLuCoBliV4wwZ/9
-	7Cte6s875imuemfivxpp00hG72XZ3KPBsDOjTQZhHUpBoBR1cVuO5XZvM6rSQmkHtgDQ1n
-	1QxhEBbor8KaPqXEo0kxMAzvZqvX566Fx25JU3nRta+2FcL/FUkxmBlWQbFFUQ==
-Authentication-Results: mx.antonionapolitano.net;
-	auth=pass smtp.mailfrom=anton@polit.no
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Yafang Shao <laoar.shao@gmail.com>,
-	Dengjun Su <dengjun.su@mediatek.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/7] sched: Keep the exec_start of a running task in normalize_rt_tasks()
-Date: Wed, 23 Dec 2026 15:13:05 +0100
-Message-ID: <20261223141305.3980283-1-anton@polit.no>
-In-Reply-To: <20261210144311.615876-2-mathieu.desnoyers@efficios.com>
-References: <20261210144311.615876-1-mathieu.desnoyers@efficios.com> <20261210144311.615876-2-mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=ml7toxol
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so2320767a12.2
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:13:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798035226; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FvGn063+Cd3/EcabgjvvD+u62V8AB5VYI+TWKItnXOkR6nlC/zyMkK9BBGxrw9SsB0
+         gk9xfS30ZYb9xc2zFQkFbNSvmHp96u+70loDaxbw5gbbtf0vjOIBI+M8srV/m7vs5V0Q
+         5XFO5tX5J8OcpKEGyDn9oqg51d6UBaeQAJhVm9eFt5c3HHkEqNO/iwR8W7WkUnF8Z0bW
+         mpgGOIa/q77gz34ght+Q5vmXNFQkMTugnrdsffWFSi8uiePY2kqBYiBsKS7kOV0w0erO
+         rcYEIPt2MbE+67o3O7D+iNDsx09p1UAndON/6uN/D1Nf08FVY7vAQEaB3kSwAYzVLWUX
+         4JpA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=tcFoY+Qzz8G1qU6uDQhfvSvP0A/ZJXkOyoV9a4IKJ8o=;
+        fh=41x77qhQQZmNb4CWTTbsdOfo4LdaBRyqYCTLCXdZk88=;
+        b=FbtOMH80NcmcurhCQ1AJ6W7k12xKkSOUfWOu4D3bxOTK0NTpQu17Xh7S74bEiK7rFW
+         ALv5ocz/fGQIM+kRULj8zQWqeT0pEOAGJnAPrIoQCeG6bW2IgYxH5sEb8dzfTZ+j+IlV
+         mKl/dBIOHpLmpAC4WqywJ4VLsDRu2iYydkh/p1aUFnNe1mufLsUpIiZWUURYn2XjBVns
+         QGykkJfy/br30HndfqvHOu5HPZBXmk0wjUpbhpKvW7oPs3MNSQJhCEpk4ZmRPT5Wkd2P
+         Yfnlzpr6DPFi7MiiZacEbAbRfjwpVI41rdGfDaK2lQ4MlFv8H2baTO9NpuTfcOzPtRMP
+         jHrg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linbit.com; s=google; t=1798035226; x=1798640026; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tcFoY+Qzz8G1qU6uDQhfvSvP0A/ZJXkOyoV9a4IKJ8o=;
+        b=ml7toxolzThqIu1lTZLsqIC3NGqgLUSFeATe+povm+mVhIG+aOL/xO/Qvm4mNGDQp8
+         QM1C2Ki5Nvtq4qv2eNCTFdTW67XPID8jwV2Meu4+b+YoYD70i0hszupCpUG3O8zdfBbJ
+         QDfJL+roK4FFdQRqOnjojWV3m7IFvSc98tWd/hiHa979zMRgzzQBVhc4H04+HhM7eSPR
+         g63yKPtVOodI/NxopQGFOlWB+/prgk3CxITPckvhecpxThXhPSLvuPM0Xy5yCcsfhtCx
+         t8dDcu3tflWEbNNxeLLkpu4NzMP55yvs1z1kVQMQqbXE7hDZNWZ5NDHL1ltA6FNfROJv
+         0zhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798035226; x=1798640026;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tcFoY+Qzz8G1qU6uDQhfvSvP0A/ZJXkOyoV9a4IKJ8o=;
+        b=YS29TVhqFrcybBzHw78/4Q8HUiYkzfK3/qiJyzQHLKy8ieVrdydUqKTtfetxpboh7R
+         FrmLIFt6RA6klKEu0/Q5dyEt04gzNmgN+yy38uefQi+QtvdwIHPz9a8GxvMIxbsDL3V/
+         mmdbbvJfcqrdbSNuucFfAY7SOjSKmxB7evCfwfAR8i9UlSmd9ESrxS0ZlnBw07BLcAX9
+         tQeTXoChwZUpMVHZwyqUSSctGcycvLeIaHrq4se9D9+bVZ48NjTR49BLwJCSaHTdViij
+         JaNJomZMeEdgKd8uwOrTi9ewFwhiNbf+ba1QjY8WuUM6k/BhLf/vsQqZVaTubhlUJg3v
+         ZgNA==
+X-Forwarded-Encrypted: i=1; AL+hErGA5zsBJ3j8pqvog0WTisLuZjwhPbcHr2qEg0KSu//TK3GKLccTKWzEc0yazxKAQ8mtPvdlh71yRK1v7tc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjH58+4DEEEEm6fhhgLVXTS9uD7bX8n0KH+/85ROba/FBwljsb
+	leuvikCyPmD+JKQZOKwm0BNLypT3Hr3f/3SUPm8pOwBRow1ssTtFd/W3gHgFWY9t72L5ZLP7r8a
+	8RuodVtoAlgA5nQe/XCGSPsTXadUHx+CdMUTz2MQBdg==
+X-Gm-Gg: AZFdTZcATbDfWm5Fqz67TXZzCK1cWZQt/z8IlNAVgAbc7ex04HFQM/Q9QgaBAqqRcXE
+	q78BaQ3c/g9EM0gmnUhM/Z5YbITcgv1spg/wlr3OZuYYo4fcZgK17ulSbhKh0udCsgxjiIroY2z
+	7Sm2I/pZK2SQVlv4wJQiQsBIz0m8GBEYqJMK7p1l1bbl1DjlTgVGmxoUDSpHlbAVoN68W9qXmqG
+	4dwmUrfCA0y08K6pyhVJw//Hn6wgc+QIZxBGmTL8u41zpZMdu8UsmDiie0fKPDhM4+bkTpPO37p
+	/vnSUwtTh15ch3KnxGziZWDvaQF20mz/tDyzpYzNu8GBvfZgKUu06UwmJ0iPPn1ycxovqG0TKcD
+	XKnBJQs5zcV9o/BSVylWn9xVBrHWKCQb9f0z7Z6ApIUy6P3svO/CiywXQkYo9bLPF8SxkcA/G9R
+	1v9+NfBiJNe8rHCZGIViZ+kbDuk2eY82CWVnH3Mp3I
+X-Received: by 2002:a05:6402:c54b:b0:6c5:4786:5794 with SMTP id
+ 4fb4d7f45d1cf-6d2fef25aaemr2348990a12.11.1798035225949; Wed, 23 Dec 2026
+ 06:13:45 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,83 +105,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spamd-Bar: /
+References: <20261220-kbug-l3346-v1-1-fc81d0684e8c@gmail.com>
+In-Reply-To: <20261220-kbug-l3346-v1-1-fc81d0684e8c@gmail.com>
+From: Philipp Reisner <philipp.reisner@linbit.com>
+Date: Wed, 23 Dec 2026 15:13:34 +0100
+X-Gm-Features: Aa3M54odzDwFigq9kIDXh4YOZYXtnn_sGatE1CER6V8NES-Mp5CWurKt1pYCnWI
+Message-ID: <CADGDV=X6K5v17BwZ3BFJA-Nmif406bnFCEFyMJQchRq6M24=NQ@mail.gmail.com>
+Subject: Re: [PATCH] drbd: Free unused csums/verify tfm in drbd_adm_net_opts()
+To: zzjas98@gmail.com
+Cc: lars.ellenberg@linbit.com, christoph.boehmwalder@linbit.com, 
+	axboe@kernel.dk, drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Mathieu,
+Hi Zijie,
 
-On Thu, 10 Dec 2026 09:43:04 -0500, Mathieu Desnoyers wrote:
-> A task which is not running gets a new exec_start when it is next
-> picked. A running task does not. Its next runtime update charges it the
-> time since boot.
+Applied to the out-of-tree module, thanks. It is commit 4f43aa8d6405 on
+drbd-9.2 and will reach master with the next merge from there. It will be
+part of 9.2.22 and 9.3.6.
+
+https://github.com/LINBIT/drbd/commit/4f43aa8d6405
+
+Best regards,
+Philipp
+
+
+On Sun, Dec 20, 2026 at 11:37=E2=80=AFPM Zijie Zhao via B4 Relay
+<devnull+zzjas98.gmail.com@kernel.org> wrote:
 >
-> In testing at about 60s of uptime, sysrq-n had these effects:
-
-With a longer uptime the same bug panics the machine. I hit it on a
-32-CPU x86-64 desktop running 7.3.10 with PREEMPT_RT, up for 88782s,
-less than 1ms after sysrq-n:
-
-  sysrq: Nice All RT Tasks
-  BUG: kernel NULL pointer dereference, address: 0000000000000069
-  RIP: 0010:pick_task_fair+0x43/0xd0
-  Call Trace:
-   __pick_next_task
-   __schedule
-   schedule_rtlock
-   rtlock_slowlock_locked
-   rt_spin_lock
-   lru_gen_rotate_memcg
-
-pick_eevdf() returned NULL, and pick_next_entity() read
-se->sched_delayed. That kernel was tainted, so I reproduced it in a VM
-with untainted vanilla kernels.
-
-avg_vruntime() and vruntime_eligible() multiply the key of curr by its
-weight. After sysrq-n that product is about delta_exec << 20, whatever
-the nice level. When delta_exec is the time since boot, it overflows
-s64 after 2^43 ns, about 2h26m. The weighted sum is then wrong, and it
-can happen that no entity is eligible.
-
-The guests have 2 or 4 CPUs, with three tasks pinned to each: two spin,
-and one spins and sleeps in short turns. The tasks are in two cgroups
-with the cpu controller enabled, and the kernels use a minimal config.
-The guest runs "echo n > /proc/sysrq-trigger" once without the patch,
-and three times with it. I did not wait for a real uptime: the host
-adds it to __sched_clock_offset through the gdb stub before the tasks
-start. The kernel image is not modified.
-
-                                  guests that panicked
-  uptime                          unpatched   patch 1/7
-  5s to 8705s                     0 of 5      0 of 2
-  8905s to 88787s                 26 of 26    0 of 24
-  13005s, no sysrq-n              0 of 4      -
-
-That fits the limit of 8796s: on 7.3.10 and on mainline, the guest
-survived at 8705s and panicked at 8905s. At 8005s and 8705s, the
-WARN_ON_ONCE() in __sum_w_vruntime_add() fired instead.
-
-The panic is not certain. In two earlier unpatched runs with 2 CPUs,
-the guest at 88782s survived, and the one at 20000s got stuck instead.
-
-The kernels were 7.3.10 and 7.4, each with and without PREEMPT_RT, and
-mainline at 204d9a62039b with PREEMPT_RT. PREEMPT_RT is not needed. 7.4
-with PREEMPT_RT was also tested with lockdep: it panics without the
-patch, and prints no warning with it. I tested only patch 1, not the
-rest of the series.
-
-By reading only: the weights in these sums are not scaled down since
-commit 4823725d9d1d ("sched/fair: Increase weight bits for
-avg_vruntime"), in v7.1. Before it, the overflow should need 1024 times
-the uptime, about 104 days.
-
-It may be worth mentioning the panic in the changelog. Patch 1 applies
-and fixes the panic on its own, so I would be glad to see it go in
-without waiting for the rest of the series.
-
-An LLM helped with the analysis and the test setup. I have gone
-through both myself.
-
-Tested-by: Antonio Napolitano <anton@polit.no>
-
-Thanks,
-Antonio Napolitano
+> From: Zijie Zhao <zzjas98@gmail.com>
+>
+> A net-options update can allocate a new csums or verify transform that
+> it then does not install because a resync or online verify is running.
+> The success path does not free that transform, so it is leaked. Free it.
+>
+> Found by a static analysis tool.
+>
+> Fixes: 0fd0ea064c30 ("drbd: Consider all crypto options in connect and in=
+ net-options")
+> Fixes: 4e54202c982a ("drbd: rework the netlink core for DRBD 9")
+> Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+> ---
+> The fix and the changelog were drafted with AI assistance (Claude Code,
+> with a second review by OpenAI Codex), then reviewed by the submitter.
+>
+> Testing:
+> - Compile-tested on x86_64 (allmodconfig, W=3D1):
+>   drivers/block/drbd/drbd_nl.o; no new warnings.
+> - checkpatch.pl --strict: no errors or warnings.
+> ---
+>  drivers/block/drbd/drbd_nl.c | 3 +++
+>  1 file changed, 3 insertions(+)
+>
+> diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
+> index a1db06d6e0b9..97f9d013fa0f 100644
+> --- a/drivers/block/drbd/drbd_nl.c
+> +++ b/drivers/block/drbd/drbd_nl.c
+> @@ -4632,6 +4632,9 @@ int drbd_adm_net_opts(struct drbd_adm_ctx *adm_ctx)
+>                 connection->verify_tfm =3D crypto.verify_tfm;
+>                 crypto.verify_tfm =3D NULL;
+>         }
+> +       /* Not installed while a resync or online verify is running */
+> +       crypto_free_shash(crypto.csums_tfm);
+> +       crypto_free_shash(crypto.verify_tfm);
+>
+>         crypto_free_shash(connection->integrity_tfm);
+>         connection->integrity_tfm =3D crypto.integrity_tfm;
+>
+> ---
+> base-commit: 28528f9c58dca69b99afa308e9e0f5b64693d7a2
+> change-id: 20261220-kbug-l3346-8aab558fff72
+>
+> Best regards,
+> --
+> Zijie Zhao <zzjas98@gmail.com>
+>
+>
