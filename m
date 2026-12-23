@@ -1,67 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798034855;
-	b=FKsJufhrVpnMAorxaZb4MHKSvoWK9loeQJKtNyLFzqQr0TjCIK2r8B2f2rsNKDqUUFRD
-	 qOj2SWo7vHqe2U0epHchpH2ri52jpZR5GBK/iKvvyDoKVW58pYS3lFiLa2gOc0WEkX33x
-	 PdnlXZKSQUQKsEd56S37/qbW3yMNm8rPycmN1h9HNMx5yuJny2YQ9cPd6WM2iCBQ69M1G
-	 jAeZQXiUG0BL2UEwwnbLSIIlXZHmv4hpP55sQiJogEq+E7BrS6gB9Efiz63cv6OCq7Okw
-	 xoBaGbYd9whCLeu3VrUNY4gsoLaXh0wZudObX4JTjzE1i4Jrb7soFVUhP2/XSehnk/w==
+	t=1798034910;
+	b=EzJOft4Z8KpAvOvwg0Utwut+OIo9rzJZSiBJ6T2oXZwEkHUHT6L0OgIsVk0lt+U3PU3K
+	 6buFllskLz0TDMliqxznk5VKtrWFx1ryK7ehCuFwAxyKxypmpT6h1iBTPojl04qxABFJt
+	 g2zelqySdrGAlhwSZ08RKlVhDh9WfU4CCdVBMmVYxu9t3ItNpVuU0FVGP7rEgvfKIb7op
+	 obrXeRwAILdiXz8GbndMT+NKf4DO5YlUatrki2JTDnD3XBb3vjR4iwWQgttx2s1jywXxk
+	 UCoY73cS+TouxoG/4BwxCEjf8QI2darTI1VL6Gm5N+e71poD//+ag+Ey6l7QTVaQXIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034855;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=CX67Ads8PYeBrucSeGgg2husPoCUuR28GLAdLwTEUeo=;
-	b=Vq/lg5VEblDV32bf6Nu3JpIIjpNM5euAcLr73e/25fvSf4cxkN4jSk8FbeJQsZlqEIJR
-	 yleywhRWHqHfnJ/kVxa6gy3jTuYtHXZYOmx/HI1KTC9Becylhm72/ckbF010W8qwweime
-	 HtSb9gKVHLmDdLaT7Jw6H30lr05RTBUVIX70NccpQ0d4rEoYkMnw/0UqS+dQ/NSFJP8ec
-	 yOHnnPvvGHvgWUtAYr6uDyAxxE5HdM7wLpI3NqbgsO4os8f+TzbutRX83lRlpI9IfwWD5
-	 vo5wSqxcbZfAbsiso/JekvpWUbpMvVkoE3OJ/WF+lkOwasBQKcjOuN9ikWs52lq+W6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034910;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=kNg5GedWbUP5k5dNizTIwaym8778ragtOkGpfhaHzVA=;
+	b=0sk1Wu2HUv0rbH8Hj//xEH3MrlHYi+fFo9QEOSi/bUEgC1tQ3rPXRWIDbRmc2mfUcSqJ
+	 YiuqV9op4JQ0y10EUd0B5l1Nl0SOG3YGwKpCac25PGuu9ml7sL8HHQMISKJsyJ9dI1amo
+	 zoeA5PTj+0xSkz9NywFyAGcbf7PILY0DWQWhW2GAsYZxFarKwgPYTup9vR8n9Gzh9go/0
+	 aYBSDHqXmD5pfKlCovtzMZJ+ZhMut8UFPn3EbcPzts3oWZ5uWb+CFqXkf4dTiwNfidpZl
+	 3kI0TOuw1kuY4XMT2U93gTFoFL7SeFlgiKf/mVbhvK3RNdRfij2NXiDM7iVb0RKOtSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g8ZQofT5;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MSuRMBTO;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64A0D606A337
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 14:07:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64A0D606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F5C606A334
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 14:08:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14F5C606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g8ZQofT5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798034854;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=CX67Ads8PYeBrucSeGgg2husPoCUuR28GLAdLwTEUeo=;
-	b=g8ZQofT5S/Faf3e2EOm0AIj9QXPhSzH11FPMXB6a/JHdUJPtWv341qpDw+huYdQ4S+iYfb
-	LWHsgX1dwKVYg4PHbt2dqFR+op5Mnwu7eKV3kA4Ytsue6fMt4c7LpnQPk7Kr7v3epXTFpt
-	IiWoz4xUeSeTVC5q0eAxfGpBtk+31/M=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-290-3NSdVPXRNgiQdnoFAmyAAA-1; Wed,
- 23 Dec 2026 14:07:29 +0000
-X-MC-Unique: 3NSdVPXRNgiQdnoFAmyAAA-1
-X-Mimecast-MFC-AGG-ID: 3NSdVPXRNgiQdnoFAmyAAA_1798034846
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 618EC1956050;
-	Wed, 23 Dec 2026 14:07:25 +0000 (UTC)
-Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9374830002D3;
-	Wed, 23 Dec 2026 14:07:18 +0000 (UTC)
-Message-ID: <9705c314-cb72-4ec2-97a9-b72b13adf889@redhat.com>
-Date: Wed, 23 Dec 2026 15:07:17 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MSuRMBTO
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso13881035e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:08:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798034903; x=1798639703; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=kNg5GedWbUP5k5dNizTIwaym8778ragtOkGpfhaHzVA=;
+        b=MSuRMBTO4BL7k74OeRTc/yLHkHnYaOvbY8hFPSh/wHcnJLZBtA7FihWG3DolGw5Fdq
+         xHvu0+nt2r2pDYL9cbj/0RYn2REmJItiDoEmqDWkijyV0B6BkyGwwFt1WR/2Lv/smvAw
+         58o86PGz8ve2Bur+JDRUIrUr55oz4BBTCjLPqPNGsnQI6pXuoLetlBAudL9ffDY4kxpd
+         YNp+qO6AodrmFOPDZfD2JY4QJW1C1va6lomLg0i2AFG42YkaDye+E4muaCOv4FENoWxw
+         zY0+MBmLZxzvTnN20Bgx2VvFE675uddHZI0ROMzN7Z08tqEauw+FkWEVwCiDT0eoaRwi
+         8YgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798034903; x=1798639703;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kNg5GedWbUP5k5dNizTIwaym8778ragtOkGpfhaHzVA=;
+        b=E8EGz4nMc85/7aOuj44hRonU4qPUedQXZ9kltOfcGqgohqTRY2gZyp5KR9JYtlAOO8
+         mHcWf/7OHqhtFuXFFVs/7pYUdZAU0V/oNnrR9kNsMODDldHLBxYZmNZnk9PYUzGeCtMH
+         v0YiUmWwv9adFGes4cRpihu7tDEFSH7rnzbDlsZ1edV7rOOU5gM8qhtQrVKfQPvqXkTu
+         NdSsM/nSn/9RqL3H+w8yqnen1pY9IT+wlMhc2e5xejkLHXogjqxq+K0I+aP20vsv0K3K
+         PLEuN0Yt3UL0LYZjFGSM8kHpxetoIu3BnJuo0Dov86Kg7J20pYydtodzcP4igMS8ifLn
+         dRIA==
+X-Forwarded-Encrypted: i=1; AL+hErFS4LUSTWmeYqUYmTZYqq1CKNcj8FshNUrVfD5pL+cQdlZ4krDA3mP14Ap0dKtIxsmif2CHEL7UorEEFJY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUymbOMOcnSpltdJWpRsnnWtqXpjeRhIKeYy+t6lHOZR8jW+lH
+	p6zX+RKwj8q5Nbz6sFBizuBsmUpxOa3DHRef6JCr4PRmmYIHZDoyji6Xyq7qlLaLnwQ=
+X-Gm-Gg: AZFdTZd11AnGJB8Haj4ZuO8pPxR+P5oTSHKntmRVvwuIcXd9lHLfJXNkJngZDRJSjO1
+	HP6819WBetAa0mueJppNSklgaGicMGO7RVj8cRhrz8vXa8ecn1MMbIrZzxu+ax2D3I15eBdqsrT
+	zFjpPHDR0CR6Xw5xnxipSP0ka3G8pT5nwGA+a4SBfZO+z7FK15K47sRzcD7cWj4CMznoBw5OUK4
+	waakftKLnDLTImSdVFQyqOLCJuyad1xjWhTucPCSv5/kLLJ2NzNyJzrNciK/ozpBuJhPLF1nFzu
+	KbEA+cTtsTcAV78IQ9qo5WoMg99re8SkbYo2lqO8n8U2qJv1nTMilH/MuILagQKxpISgNkADEBL
+	O8vblhg3BDRr72ESn9m6+eCDTo3/G+nt4XcLLQZ+2UHgUiVn7Z4tqBygHrsT5eHzYdrA9LchQNJ
+	HpdO0uIye7RsyAaEefq3Tzi4dKVv5PKIfNtSz9g7EChmeOxzhqdf57ypIW721JJ0ltauzzOaGxZ
+	/Xl+jLdUvk1L0kYUtEKk/Wb1wd+fSHYqkh3BXKVV2ZE9JT/9CYwmDsj/0AZ5sUpnB2xxx+FG2Ll
+	x4nguUsWwq3ob/jDwkJ25d2dkzaAl2WTzfvCbvVO0uyy/XwTCD9S/zSQ
+X-Received: by 2002:a05:600c:6016:b0:4bc:39a6:e418 with SMTP id 5b1f17b1804b1-4bdcf8b9317mr74964775e9.28.1798034903492;
+        Wed, 23 Dec 2026 06:08:23 -0800 (PST)
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm21902571f8f.6.2026.12.23.06.08.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 06:08:23 -0800 (PST)
+Message-ID: <4f47f7c134e9184df8bc10056172a8804e83bed7.camel@linaro.org>
+Subject: Re: [PATCH v3 3/4] mfd: sec: Add support for Samsung S2MPB02
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: Jiang Tianyou <jiangtianyou189@gmail.com>
+Cc: krzk+dt@kernel.org, conor+dt@kernel.org, lee@kernel.org,
+ broonie@kernel.org, 	lgirdwood@gmail.com, robh@kernel.org,
+ devicetree@vger.kernel.org, 	linux-kernel@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
+	linux-samsung-soc@vger.kernel.org
+Date: Wed, 23 Dec 2026 14:09:10 +0000
+In-Reply-To: <CANiBRxdxe7OSKOeyyK2NCR-jWpgRL5xWtQnoJvWhQX7QhdJW9w@mail.gmail.com>
+References: <20261221-regulator-s2mpb02-v3-0-98160fd7eabf@gmail.com>
+			 <20261221-regulator-s2mpb02-v3-3-98160fd7eabf@gmail.com>
+		 <87d888170d540764f8e64c5fa127b9190072a775.camel@linaro.org>
+		 <CANiBRxfM4Edo0YRWFeyGUQqrB1J-WgJkdSrbnUoj9-Jg0-Wouw@mail.gmail.com>
+	 <6b9249c94c4e036fc1d9bfcf506e382f13900314.camel@linaro.org>
+	 <CANiBRxdxe7OSKOeyyK2NCR-jWpgRL5xWtQnoJvWhQX7QhdJW9w@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1-4 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,141 +108,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net-next 00/19] dpll: single-owner pins, board wiring
- as pin links
-To: Vadim Fedorenko <vadim.fedorenko@linux.dev>,
- "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- Jiri Pirko <jiri@resnulli.us>
-Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Donald Hunter <donald.hunter@gmail.com>,
- "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
- "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- "Lobakin, Aleksander" <aleksander.lobakin@intel.com>,
- Richard Cochran <richardcochran@gmail.com>,
- "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
- Min Li <min.li@microchip.com>, "Nitka, Grzegorz" <grzegorz.nitka@intel.com>,
- Karol Kolacinski <karol.kolacinski@intel.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
- "Oros, Petr" <poros@redhat.com>
-References: <20261126203231.934632-1-ivecera@redhat.com>
- <MW4PR11MB6984F03386BB443ABE4CD5309B4A2@MW4PR11MB6984.namprd11.prod.outlook.com>
- <7f61b962-b2ac-4aee-b009-559c4c47deec@redhat.com>
- <SA1PR11MB69680E0717A4E49279E3BCFA9B542@SA1PR11MB6968.namprd11.prod.outlook.com>
- <c466170b-6e42-4d1f-a7a5-b3133ac1321d@redhat.com>
- <MW4PR11MB69845D846C389478C2AF50549B5E2@MW4PR11MB6984.namprd11.prod.outlook.com>
- <004a5254-5711-44d4-b982-85c425492eeb@redhat.com>
- <2a064c11-d929-4c9e-ae79-12ae00fb084b@redhat.com>
- <3ab00796-b913-42b4-8897-d55e6061abe9@linux.dev>
-Content-Language: en-US
-From: Ivan Vecera <ivecera@redhat.com>
-Autocrypt: addr=ivecera@redhat.com; keydata=
- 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
-In-Reply-To: <3ab00796-b913-42b4-8897-d55e6061abe9@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-On 12/22/26 16:22, Vadim Fedorenko wrote:
-> I haven't had enough time to look into all the details, but in general,
-> 'linked-pin' will express physical topology of the board - connection between
-> ASIC and DPLLs through muxes, right?
+On Wed, 2026-12-23 at 05:12 -0800, Jiang Tianyou wrote:
+> One small detail: since INT1 is clear-on-read in Samsung's vendor
+> driver (so ack_base is omitted), would you prefer setting
+> .init_ack_masked =3D true on s2mpb02_irq_chip so regmap_add_irq_chip()
+> performs one initial read of INT1 to clear any bootloader-latched
+> status, or keeping it omitted to match s2mpg10/s2mpg11?
 
-Right, with one detail: the muxes are not on the board, they are in
-the ASIC. A linked pin is a wire on the board between pins of two
-devices, for example the RCLK0 output of the E825 and the REF1P input
-of the zl3073x, or the OUT3 output of the zl3073x and the SyncE TX
-reference input of each E825 PF. The driver takes the wire from its
-firmware node, so user space cannot add, change or remove a link, and
-a link has no state.
+Yes, setting .init_ack_masked =3D true makes sense - it avoids
+a potential spurious IRQ_NONE during probe.
 
- > And user-space will be able to discover> muxes through this *fixed* objects, 
-right?
-
-Yes, from both ends. From the netdev: rtnetlink reports the port pin
-of the netdev, and the port pin lists both muxes as its parent
-devices. From the zl3073x: REF1P reports RCLK0 as its linked pin, and
-RCLK0 is the output pin of the mux that drives it. A link is reported
-while both of its pins are registered. The muxes and their pins exist
-while ice drives the adapter, also without zl3073x.
-
-On the GNR-D it looks like this ([..] is a DPLL device, the rest are
-pins, === is a link):
-
-                ice                    |    zl3073x
-                                       |
-    eno1np0 --+--> [mux 0] --> RCLK0 ===== REF1P --+--> [EEC]
-    eno1np1 --+                        |           |
-    ...       |                        |           |
-    eno2np3 --+--> [mux 1] --> RCLK1 ===== REF1N --+--> [PPS]
-
- > How will this muxes limit the pins> that is possible to connect with each 
-other? I'm lost here actually...
-
-A mux does not connect pins with each other, it selects one of its
-inputs, like a DPLL device in manual mode. Its inputs are the port
-pins of the adapter, as the hardware can route any port to either
-output, and its only output pin is RCLK0 or RCLK1. Setting the state
-of a port pin on mux 0 to connected routes that port to RCLK0 and
-disconnects the port routed there before. User space can set the state
-of a pin only on the devices the pin is registered with, so the choice
-is limited to what ice registered: the ports of the adapter, on mux 0
-or mux 1. Which pins are linked is given by the firmware, not by the
-muxes.
-
-> PS. I'm going to be with limit access to email till next year, may not respond
-> quickly. We can continue discussion after holidays
-
-No hurry, enjoy the holidays. ;-)
-
-Thanks,
-Ivan
-
+Cheers,
+A.
