@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798013252;
-	b=fYTFx552IDD3E+cLBU90UhX4AXy0wpZi1qfC9bKLPYyEBFTZuA2mOzrRhXjeOXJcpqa1
-	 PL8+tfx8WJistKVB1LtueB2sVhfQD2e9PIo4gBvFRhnxlc42x89n/9L6SnLPxH05SyBj8
-	 uFh41dltwYQyR9fHZLHWuNlEi6Z0uq/MhDLT0uPY+bR/4Z5uVNV90FTjQ076eZM22AF8+
-	 mzwPXYrsHlKxCZlJWNaaznHnwFBufp6oFeG5AxKsOr1ZerprI3BYy1XgnV9YXBQmMk9sk
-	 22jBWmNfXbbSWm1OeAxIIPE7rw0uKzozafMhRasoSnpn9sJS4+I8IwsKPh5TWV0Cxzg==
+	t=1798013353;
+	b=kOCcp2AbMVOlFetopGHNeMUth7/3tNOog7dIsq9ngaGpZ5m4OHE1uhDDMs7muIP9ntBp
+	 zML6Yy/C1KOv0nHLLei/RwlNCIzHyJBhGUt3nrGo47Zo0bRf2znF+WL20yat7UHw0gRVE
+	 KRDWe5EK9MIP1kmX9Ce1W6GpYG5lliHNYnnpzo/VOsDvi9W1JR/QRbfpZ+lytDmAk6ZZG
+	 zQFj54Wm7JEPrb1M67uKtGWjRx1bITgiGUzRXQ1sDAV9eDsyJxDuvOFMCbKg+eL2oiCCI
+	 AN1uTqg2SJbjuzLF3IiJeMbGYbFq/algGJTGgUYtsWOBJeE5kSS3NR06DUIkuNZdOtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798013252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013353;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=atBhMhdNcI/YikkIKZVfYfOF70sJoXxdIcMNtVFpkiw=;
-	b=BzLwAuiTXEyuJIYWhZss+4CYFjvjAUOwrw9JNec9AT+yWT6+mw1qV7yIUNGQD/jLAzv0
-	 oOT5Rl8kLdwE3aUjxoQzyi12rdkUS5kseQWRUXR+Ng1WPkGk/YLV08/VkASb1JXzTpwLR
-	 O8w5TZoShe+4dPtDjtv5x9zwx9Zv3acv3p2eWF0K5OB7pXVyoby4LA9TcURUMhEucbRO0
-	 oFP1/RND+KcB0u12iBv4huyFmETMAYqfaMPBmbQvtZP3TXnMNEl04ceVGQVNP8rfQrXgJ
-	 F5TGtMvc0bRirBerr5b0vY24sQTrsbZJAX8Wk8BiJssvpHHE4VKFCczcyUV2KTV5j4Q==
+	bh=y8EZeR0/Xi87MLHjcb4MPvOJK4hxLkUM9ojvVnxL1HA=;
+	b=FEXfNbW5exrA8xLq5ESp2+9s1z7u78tRj9Y5usCICVwseQPB/tjMyX/JzJ/qFP+YjYqS
+	 Gtn3q7YxtgJaDsu04HgQXXzymUEFLMeWIvV+dmty+fdIwHm9OXY7ev40ISI2g3W5OvYFC
+	 OL5xOFLn+th1risX5aCoO5IREmaqt2xPvCWaPh7mBXK/lqSTVazkLcwtrVQX4buaz6sEZ
+	 EUVGopEhnIX3sbu99D2sj9xr7E3m9EVNboPu3NjHcbAgM6DC8LbO4xV33Uxsuwyoi2sb3
+	 tZMsAm3Cu2QUf+qaSMWJm1+dijkNBzxT2Tw+Z1EBWFi0DXsa/9mNZFYy/59SRqZF8IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B/2mnunb";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhwmN7Ja;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E703B606A31A;
-	Wed, 23 Dec 2026 08:07:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00173606A31A;
+	Wed, 23 Dec 2026 08:09:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B/2mnunb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D1EC1F000D9;
-	Wed, 23 Dec 2026 08:07:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhwmN7Ja
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F5471F000D9;
+	Wed, 23 Dec 2026 08:09:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798013251;
-	bh=atBhMhdNcI/YikkIKZVfYfOF70sJoXxdIcMNtVFpkiw=;
+	s=k20260515; t=1798013352;
+	bh=y8EZeR0/Xi87MLHjcb4MPvOJK4hxLkUM9ojvVnxL1HA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=B/2mnunb2qxIu2HBLGkZhaCALYQkLnVfp/sZf8T1oNt9LfhKY0EMDEJtbXjYqw1Cg
-	 yI/4YHZaeZbKZwg9zVg3lL3GcpDN+NSw6z71NNFVKU6hHJuu45we4oQwBGsBDJGV4q
-	 6RaBNJlikUqVk6BW3rozCNg70ym9Ci+J1SrclH7Gq+9ONq8quHcLGGKR+aZ23VT/NB
-	 CJZwo1jJKadzohkwf5cFGPfoZI8mgId2cx49uCGNto+HFKhmte2GVO2lD87AyT3zkW
-	 XDXb0q1yoHPFgGMFkWKBSiMPACAUS5mJ6nt/MlMjInsO++8od56A1f613Y02PA1fsF
-	 dKn7z1C2lo8yw==
-Message-ID: <67db8941-b6a9-4b68-b8d9-8aa9d97f37db@kernel.org>
-Date: Wed, 23 Dec 2026 09:07:24 +0100
+	b=fhwmN7JaKeRB3adXpCTNNpDRO+Hyk4UgRX+RwoSSiasxsuVlUsMUbW3P40d+ol0KP
+	 6cLCVTuDI/fShNLzKMccpsK1nMSBFPp1CrArvTVzXxmV/0kXXVQ+rtSeh/ZqxP4B6D
+	 ZHrE7fPUBfMykmM8Z4fb4MPB8Bsd1eGD2QS6WRVs4eo7jA70mZ7NkcIvTcodXspQcN
+	 n8029q5DNyIGSOOSbq0OzOKszUTbaJC4tIfE4MKACxaS7OZYVfJz7iRF8NXfgvdsfa
+	 wfZuwKtkUMNPPD55pBhSs8BFHqYnSmHeUVln/OtDeazmlgPnlF1tBmhKQQEmOa+cwN
+	 opifjGLJIfoFA==
+Message-ID: <a27220a4-3f80-4fa7-a3da-cbdbaec62390@kernel.org>
+Date: Wed, 23 Dec 2026 09:09:03 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,23 +52,24 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 02/10] dt-bindings: interconnect: add the Qualcomm
- SC7280 Titan camera NoC
-To: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
-Cc: djakov@kernel.org, bod@kernel.org, linux-pm@vger.kernel.org,
- linux-media@vger.kernel.org, mchehab@kernel.org, andersson@kernel.org,
- konradybcio@kernel.org, abelvesa@kernel.org, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
- Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
- Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
-References: <20261218141704.3506896-1-atanas.filipov@oss.qualcomm.com>
- <20261218141704.3506896-3-atanas.filipov@oss.qualcomm.com>
- <20261220-spicy-loyal-deer-236e2f@quoll>
- <16bd7c8f-31ee-4352-b47c-c93192df0151@oss.qualcomm.com>
+Subject: Re: [PATCH 2/6] dt-bindings: timer: Add T-HEAD C900 ACLINT supervisor
+ timer compare registers
+To: Icenowy Zheng <uwu@icenowy.me>, Han Gao <gaohan@iscas.ac.cn>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>,
+ Inochi Amaoto <inochiama@gmail.com>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>, Arnd Bergmann <arnd@arndb.de>,
+ Guo Ren <guoren@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Chen Wang <unicorn_wang@outlook.com>, Inochi Amaoto <inochiama@outlook.com>,
+ devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
+ sophgo@lists.linux.dev, linux-kernel@vger.kernel.org, Yao Zi <me@ziyao.cc>,
+ Han Gao <rabenda.cn@gmail.com>
+References: <20261214-b4-sg2042-stimer-v1-0-1b6fd4be939c@iscas.ac.cn>
+ <20261214-b4-sg2042-stimer-v1-2-1b6fd4be939c@iscas.ac.cn>
+ <20261222-rational-cassowary-of-influence-f0dd19@quoll>
+ <d5ba734eeec44dc46f403f38f265f18f0009fb91.camel@icenowy.me>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -114,33 +115,50 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <16bd7c8f-31ee-4352-b47c-c93192df0151@oss.qualcomm.com>
+In-Reply-To: <d5ba734eeec44dc46f403f38f265f18f0009fb91.camel@icenowy.me>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 22/12/2026 13:13, Atanas Filipov wrote:
-> On 12/20/2026 8:55 PM, Krzysztof Kozlowski wrote:
->> On Fri, Dec 18, 2026 at 04:16:56PM +0200, Atanas Filipov wrote:
->>> Add the Titan camera NoC of SC7280. It is an interconnect provider for
->>> the camera clients, with one node per camera NoC port and one node for
->>> the camera AHB path. Compared to SM8250, the camera NoC registers are at
->>> a different address.
->>>
->>> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
->>> ---
->>>   .../interconnect/qcom,sc7280-camicc.yaml      | 147 ++++++++++++++++++
+On 22/12/2026 11:17, Icenowy Zheng wrote:
+> 在 2026-12-22二的 11:08 +0100，Krzysztof Kozlowski写道：
+>> On Mon, Dec 14, 2026 at 05:58:59PM +0800, Han Gao wrote:
+>>> +  reg:
+>>> +    items:
+>>> +      - description: Supervisor timer compare registers, one 64-bit
+>>> +          register for each hart
+>>> +
+>>> +  interrupts-extended:
 >>
->> What is exactly the difference against other file in patch #1?
+>> interrupts instead
 >>
->> Best regards,
->> Krzysztof
+>>> +    description:
+>>> +      Entry N is the supervisor timer interrupt of the hart whose compare
+>>> +      register is at offset N * 8.
+>>> +    minItems: 1
+>>> +    maxItems: 4095
+>>
+>> Why is this flexible?
 > 
-> The schema differs only in the second power domain. SC7280 uses CX
-> for the camera NoC clock rate, SM8250 uses MMCX. The node IDs in the
-> header are also different. SC7280 has IFE_PIXEL_WR and IFE2_PIXEL_WR,
-> and it has no IFE_LINEAR_WR and no IFE_RDI_RD.
+> Answer to both questions:
+> 
+> This interrupts-extended array points to multiple harts (roughly equals to
+> "CPU threads").
+> 
+> So the entry number depends on how many harts are really configured, and
+> because each hart has a integrated CSR-based interrupt dispatcher (modelled
+> in interrupt-controller/riscv,cpu-intc.yaml), each entry would point to a
+> different controller (unless if this is really a single hart
+> configuration).
 
-mmcx is the same as cx for this device.
+So where in the schema did you encode different interrupt controller?
+
+> 
+> This binding is nearly equal to timer/thead,c900-aclint-mtimer.yaml ,
+> except that it's for another privilege level (thus dispatching to different
+> CPU INTC IDs).
+Well, your DTS has the same number of items for every device, I think,
+so I do not understand that explanation of variable number of harts
+configured.
 
 Best regards,
 Krzysztof
