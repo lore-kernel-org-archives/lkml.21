@@ -1,96 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798043469;
-	b=dXn0OJtju8xPxJ7SKwZT65D8QdpWLMfcJRVor7mptPVkyo44CXpeYP9ST5lTVr7s7aVU
-	 NSNgTq/1mfQJhQ9IwaDKN1p7GHVGapYr77I3P+ZJfSYnvvBvSg4E9acAdkMvp21PMamu8
-	 iW4XqC6GrksLwYNcSjnyXzGcDbMaTxde5HwMcS2rwbT7eWLV/UlSGrBwyj1XlFFEnivAj
-	 xgm22QnwqkOxBLJsDsHHEGQu+gjeTbqAa9wGydXtg4nLHVjnVWPTdo2DDxdCQgnNMHNFr
-	 CjPGAfpxXJr07d1CxixTcdSDeswlmNjqtoo03uGbHtVzDP0ejp68iygUHTbeQG+Yu6A==
+	t=1798043472;
+	b=AqzsJSfxtAKqjz9kgZ3nbx1/Vr7sUNADVXmprRu4kdqDZQ69OIHkrYD4Uu+8jaYsZMCu
+	 eL67zOuxiiduLfy6BJze/OGst3+IYyChJDymtj6ZgdaVhqGNyx7OGtF21Fk/geCmLDZFs
+	 fCFu86azhNnhN+plg/JKk7vLahrqRKEr7NXMEhElhbKfdUb7GTHKHuU3bhBku2ctmGDFa
+	 4px7AckquVfbkBcKI37GrN7wR8PIVZ0ExXQg/YzXjdyJhtzJOAsoxqtHhEAcRQ4UBkkz0
+	 7/xmLg5ibMy7tqe0zDVgoJpTEvY37a6+6G6XZVrDPBhhLJNfkQDMVm8yg0x33M1Jo3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798043469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798043472;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=rgH9WeWzTc/gckou0+y7HvkwPxttTI1KFPcHw97C5oc=;
-	b=lXENSra03SfvS6/a+zee5GJwpTTXss2K7GdMESIQ1YAFONh55LEhMXi2c/gJltXdCTf8
-	 qeMtVRUkqC6+IxO9lp7zBGfiyy+eLBaR2vMsQtlynqucn9qjlCrlEIzfG0Hpv8Pe244XL
-	 MosE/k0nIb92TjsCBitnuzJt6/Mp1Bhg1ue+3j6cTlkfz4txFZk/T8bLfGi+3JrwGUEAh
-	 Ixe169A4TQuaBXaEb7O19F31kGtzyNaZeUPzD3O99M33RG/K92vllfoL7XS4PbXfDONen
-	 eZdu9BLRyZs4m1QFaCTF3YkZE3pus5vkyHo01JDjDTFKChkUYW9mKmCwxsCKOOevsKg==
+	bh=2uMI/2VngWXidm/4Yu4kIGWhFUz9TN5v/gz8LjK5KKY=;
+	b=dJ4bYB6qhuTVF1ug8vHCDGmBa7DhlqRNF6EOs72XH7V3I/GhSaFeuGqJhSXHliEDwTSc
+	 DYgCQBRna31L7zfk1OvsDImKEFv1c7vy1GaHHXtHAjmzogTPCM8usGkf/Ln4tMAxKj9Lb
+	 gSPmGY7Kqca671OIhaOzvf9xBzj4FByFVLNpvPqF4emR8MZI4M2ByMPxt3ISJJaf7cM3e
+	 yQu2CVPMtKARFOhCz8lPkp0BnUT0fmMMbBETQfT3bZ10KDKs/NLUZaJDzPhut1M1+P08a
+	 9Eq+HDTjaczpp8UGkyKlnQQuYHgW+ykj7n1pa3v5/UKno8JjO0Kgn7JPwefPcyjiPUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fUgpiZvs;
-	arc=none smtp.remote-ip=209.85.161.49
-Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w9vYW6qn;
+	arc=none smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E864606A337
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:31:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E864606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E2CB606A339
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:31:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E2CB606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fUgpiZvs
-Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-732af8e9c59so1045770eaf.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:31:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w9vYW6qn
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-8665653f0b6so1293360a34.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:31:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798043467; x=1798648267; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798043471; x=1798648271; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rgH9WeWzTc/gckou0+y7HvkwPxttTI1KFPcHw97C5oc=;
-        b=fUgpiZvs7y5+ugl9SmzpNgfM+oipqHdss6prEgd5t3Um8lwrtD4rRn+dzNY7LOKl1g
-         xKNIvgjNZYZVsll0doH/gNPz3Sw4CEa6Po6Zja6+eI2YHJMvWTz9SVoLd6s0kD9r+hxB
-         8yp2ArJG1SObY++nmLFoGx3wA/Y6BvZN9iUBQ9qSkSA5ZXn2j9DmzCv2LxggWIQTBF9k
-         p65HCGA4dNGyGwQltBUaDw2etnb5mmgZgZ9KZV0QVMVNEMe9ojvRxiGdNKZ22M3Gg+n3
-         YvfDHuY+yK0EuL77p0GYhJIBrLa00M3fPdVdg/72xGTk54AbhuCokjTmwLN98qsCk9Qq
-         2K5A==
+        bh=2uMI/2VngWXidm/4Yu4kIGWhFUz9TN5v/gz8LjK5KKY=;
+        b=w9vYW6qnv9fBQVt0cReuEfALFZZzk+OzPbESQ8uB4ZKXQ+TERsj6W03a4HDf9n47MD
+         6Qy2vJn+jNQsdulhp3MRZH9e4SCd10hooNeNjfZ215mH1lTtNcfwqkFhPnUn0GKH/eoo
+         IYeq8KEoX2DLtM4GeXU+3Jis/lnlfrYnFXuQv+7lRyuDvDvtFndGLjnpmUZ+Iq+HArme
+         nEcSyd9e22cIBV2q6M6Pjl404dEhvRT1lIZMStTU0VpCExxMMalUDkxp0wMtwH3R53ky
+         PYRmjW3+DUeYfvHVm/gFdi6O2NCSNUkMA9M4BkhFDfkcDU5inctBaDDqOv6ffHtYKK9h
+         luVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798043467; x=1798648267;
+        d=1e100.net; s=20260707; t=1798043471; x=1798648271;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rgH9WeWzTc/gckou0+y7HvkwPxttTI1KFPcHw97C5oc=;
-        b=FhZVPp2zhaPPvcGYLveQ9HkNDoFpIKYcAFEks4jyetFfUP8FwJsEFNY+a1PE2sQAdF
-         J1gqwck/aebfv8uzCkdKjdLBD5BwAV4aD5dGLAKmqnHZS6VyhWKmPzFlr3dWofCoHhH7
-         x3JbcvbP8xNEQU/Fw3J/5GU7YdbiAn7TGtM9P/UuiH56FmA/JtWn/yYZUjtJB4SyXBvr
-         aurc3OkCfKyIv6bnHmKrJBe69iSXK0t0sf+Dxtr7+sJJW+bvzGupDFQLcbLUKBD2DOKw
-         IS1MnSRTMZQWewCNq+T7BR2O7pJ8ivQo22rSNHWrYuVybeEHPOjKVWRCxeF21aSGWyaa
-         UO/w==
-X-Forwarded-Encrypted: i=1; AL+hErG1Ien3nm6za2ZFsLvK6/2qrCDVFb+3T5KUQIxLMi4myDNMJ3f1B5KRxXTpQIXQPcgmtlhc5XGVVAmi+VY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFena1pP6j6UR2yxR5PEAJeaUx6g1P8Hecmq6NjQ5q0/B/j8/mq
-	JswtAsD2plc7GdASuVVdJFriFnpmXZdQt2i2UD4rwOnq6y7zU19U/UHR
-X-Gm-Gg: AZFdTZfateTz/dWog+4uTtmIaFNVatxXg+4VFLpAfAenyK35FWqtaWW8PAl37d9H7/P
-	SI7c8KUlXRle0m2qvAwIfMBR9obBgHlycTsx7eF1qXGl7XlyIZEnsucUnEHAlb1BoEL8MYy0ncg
-	xiZtA0Z7RHROKRy6IXBhqZcbbekLOtyvGWQwZxczhdsvIp2Y5csMQQ31nYhX/mrzBjlrkWyMKah
-	XFywP0iSKrsExWEU4R/knG2NiLsDHWwqj03CFW75Bc+9xfnZC0iuFualY3yz7MG1zH2fTu598yi
-	QqUadWaKd3ycsiJbwDWycuMMjh0mgpTDMvF1NDJcg9NwLMkU3I4hQi20gyaXLkrtW0q/156aK2s
-	KG2LuM17w/gDHseWOWDC9eqZ+gSYdvW+VCvh23Cs+kh2X3Vd5B0+Ubr2AgE71VwNKYZyfUbuLbc
-	ARLn93HBMaJHRcB7v9AaYrZTvzHb7KJ3mSVSQBl/XPXuBN5DSyE2pKV1yBR+/BV0IMGm+dkwgVr
-	pLoPz3GiHc1Q8mdYyJeq7GcMYpocFzlu/mjQYXAd4B1U+t5oKbv0CIbLADv36jBRNbhlCqCMEn+
-	yxQAXOdlI4Ycxl+FQpEqFYPfwkTsm/ZWlNrzfObC1T2FhY76mtDUmXgCVwHy+9/wYW6mTRRtcPw
-	DLgjGPPwy2AStvWMSeAyG8yJzdobfIF+P5dzg1x758VCx9FpGJj7rfmPLIcS+
-X-Received: by 2002:a05:6820:60c:b0:71c:560e:a6fa with SMTP id 006d021491bc7-73abcd62920mr4926649eaf.1.1798043467355;
-        Wed, 23 Dec 2026 08:31:07 -0800 (PST)
+        bh=2uMI/2VngWXidm/4Yu4kIGWhFUz9TN5v/gz8LjK5KKY=;
+        b=Drdad7r/MsiHBm4/4YDTPkpuugrAipRkuxxh0hiS3d06ntBeMf/Sie8/USNeUdtXGm
+         7xwB4oOQd2W+7UIm/wmPv0aMM6UxPbdJqhrMKAvwRpTWu7kHlUluXy3ABmYPA8SYC2rX
+         wvhWH6Q6/dowtNcEQpvkVKKohEDoOKHCKFhUp81IDnMmn0Yl6gW49fOrrOISOdpHDjjT
+         2q8iSJoCiatw8UQ3C+SC3lM8+wJcuUnEvts1L5CX/Ms2dnv1FxcKgfF78hFgainZbO+F
+         396z8+rwgqeqTokjE1RYeHw1J/4iiarlywKolQj+bopOjBei7t1gA5AtAohuvZVNBNp5
+         fFow==
+X-Forwarded-Encrypted: i=1; AL+hErHpZNR3K42+dq5m5itGKcy/Jk8j+wUkzC2R/2iXrOgsMXrdGPy+WtfWbT6qAT7GT++A30w7vTYb548Uh3I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5eEpN3+bhjJgXL/zp0zHPmhIAtq1kTmfTWHKLWbLdS50gW9wK
+	rsBXXUTl0mA1edYBCDE9UCZGfUZafgIyI1LZpUCHx1996rc4PIBxNKva
+X-Gm-Gg: AZFdTZcIesHrMq5J3+uVtHzdrt63rywPgReBYbC9e0pvItpysHkIfWl+dFJwM0ZfGO4
+	XzrKiWMbbeE+5hXAyQ4TdeIIAcMiZxmgFWBj5SSg7aZoedllUbZh+3awNyzr0/H/oj7fkPoBS4T
+	0WF7g9E1qQMZhVnR4UxU71unJKWyy9njVc8yKVkbICLI77tlCPM8jm5OAcgu3HH0TO34vIUtDhj
+	0Rch2CxHMw3ZT6g/P1cT80SAr5M6KuGdbB/1fyWjU2sU017hppG2ZkTOHEezPgQPTgM5A0DqEDx
+	jGNZcxguNoREQBOPGryaN9U9P8k/59TUV73BiBpBN0/dplG8X+m/NN7vtpyreeEc4nWsy0afnxr
+	nDweIVjhU4M+veHfTz4zsRWt+y5ShZ95KSveAhwNtjKckdSwGua5qzPdNOazOIZViXxwZ75jXyg
+	4HPpOgYDnwYQ2UFJPagasQhcTYKBRd4qAUfeVkpd6Ql4F5uwn63iIKaZlbxRqgRiLwaqhJA8Fx8
+	AFCcDc5CkKNF97GFlHbiPCkG+RThN0ugGj3e50mTeYRUDXftJTnv2rY0eYULDSJRYeFwOXpVCrr
+	Zm6W1+JeC9fPq9j9INlpJOhspNMn4YU7C3uJPTUvdQc5y7UpFgHwrdrQ8tAdhJIVrzHSYoUCqHy
+	G28s/D4bquASJG0VU/2Z9gS941SC/UVP4p7fCABxjlkTdThu/GJeBkz21SbRV
+X-Received: by 2002:a05:6830:2549:b0:866:26ce:eff1 with SMTP id 46e09a7af769-86683fee3f5mr4930049a34.8.1798043471037;
+        Wed, 23 Dec 2026 08:31:11 -0800 (PST)
 Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab918sm14546465a34.6.2026.12.23.08.31.06
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab7besm14525555a34.5.2026.12.23.08.31.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 08:31:06 -0800 (PST)
+        Wed, 23 Dec 2026 08:31:10 -0800 (PST)
 From: Luyao Bai <bailuyao1997@gmail.com>
-To: Sean Wang <sean.wang@mediatek.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-bluetooth@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] Bluetooth: btmtkuart: Don't abort WMT command wait on signals
-Date: Wed, 23 Dec 2026 16:31:03 +0000
-Message-ID: <20261223163103.3461244-1-bailuyao1997@gmail.com>
+To: Inki Dae <inki.dae@samsung.com>,
+	Seung-Woo Kim <sw0312.kim@samsung.com>,
+	Kyungmin Park <kyungmin.park@samsung.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Joonyoung Shim <jy0922.shim@samsung.com>,
+	Gustavo Padovan <gustavo.padovan@collabora.co.uk>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/exynos: fimd: Check vblank support in IRQ handling
+Date: Wed, 23 Dec 2026 16:31:07 +0000
+Message-ID: <20261223163107.3461293-1-bailuyao1997@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -103,56 +108,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mtk_hci_wmt_sync() waits for the answer to a WMT command with
-TASK_INTERRUPTIBLE. It runs in the task that calls the HCIDEVUP and
-HCIDEVDOWN ioctls, so a pending signal ends the wait at once and the
-command is abandoned. On shutdown the driver then closes the port
-without waiting for the answer to the function-off command.
+fimd_bind() sets ctx->drm_dev before it creates ctx->crtc, and
+exynos_drm_bind() calls drm_vblank_init() only after all components are
+bound. fimd_irq_handler() checks only ctx->drm_dev before it calls
+drm_crtc_handle_vblank(&ctx->crtc->base), so a frame interrupt that
+arrives during bind, for example because the bootloader left the display
+running, dereferences a NULL crtc.
 
-Wait with TASK_UNINTERRUPTIBLE instead, as btmtk.c has done since
-commit 099799fa9b76 ("Bluetooth: btmtk: Fix wait_on_bit_timeout
-interruption during shutdown"). HCI_INIT_TIMEOUT still bounds the wait.
+Only call drm_crtc_handle_vblank() once vblank support is initialized,
+which also implies the crtc exists. Commit b846350aa272 ("drm/exynos:
+exynos7_drm_decon: add vblank check in IRQ handling") did the same for
+DECON. Unlike there, the wake-up of wait_vsync_queue stays outside the
+check, because fimd_clear_channels() waits for it during bind.
 
 This was found with a static analysis script. The hit was then checked
 by an AI code review agent, and I confirmed it by reading the code.
 
-Tested in QEMU with the driver bound to a software serial port that
-answers WMT commands after 500 ms: 5 HCIDEVDOWN calls that received a
-signal all returned -EINTR without this patch, with the port closed
-before the answer arrived. With it all 5 waited for the answer and
-returned 0.
+Reproduced in QEMU on x86_64 (COMPILE_TEST) with a test module that
+keeps the registers in RAM and raises the interrupt while fimd_bind()
+runs: without this patch the handler oopses with a NULL pointer
+dereference in drm_crtc_handle_vblank(), with it the bind completes.
 
-Fixes: 7237c4c9ec92 ("Bluetooth: mediatek: Add protocol support for MediaTek serial devices")
+Fixes: eafd540aeaae ("drm/exynos: use KMS version of DRM vblanks functions")
+Cc: stable@vger.kernel.org
 Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 ---
- drivers/bluetooth/btmtkuart.c | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+ drivers/gpu/drm/exynos/exynos_drm_fimd.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 The fix, this changelog and the test code were drafted with an AI coding
 assistant; I reviewed the analysis and the change before sending.
 
-An HCIDEVUP that receives a signal still fails with -EINTR after this
-patch, in the next __hci_cmd_sync() of the setup. That is outside this
-driver and not changed here.
-
-diff --git a/drivers/bluetooth/btmtkuart.c b/drivers/bluetooth/btmtkuart.c
-index 00c43cb6aedc..19e8cb426c26 100644
---- a/drivers/bluetooth/btmtkuart.c
-+++ b/drivers/bluetooth/btmtkuart.c
-@@ -136,12 +136,7 @@ static int mtk_hci_wmt_sync(struct hci_dev *hdev,
- 	 * WMT command.
- 	 */
- 	err = wait_on_bit_timeout(&bdev->tx_state, BTMTKUART_TX_WAIT_VND_EVT,
--				  TASK_INTERRUPTIBLE, HCI_INIT_TIMEOUT);
--	if (err == -EINTR) {
--		bt_dev_err(hdev, "Execution of wmt command interrupted");
--		clear_bit(BTMTKUART_TX_WAIT_VND_EVT, &bdev->tx_state);
--		goto err_free_wc;
--	}
-+				  TASK_UNINTERRUPTIBLE, HCI_INIT_TIMEOUT);
+diff --git a/drivers/gpu/drm/exynos/exynos_drm_fimd.c b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
+index 1c78a3a0efab..5ba1998cff68 100644
+--- a/drivers/gpu/drm/exynos/exynos_drm_fimd.c
++++ b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
+@@ -1097,7 +1097,8 @@ static irqreturn_t fimd_irq_handler(int irq, void *dev_id)
+ 	if (!ctx->drm_dev)
+ 		goto out;
  
- 	if (err) {
- 		bt_dev_err(hdev, "Execution of wmt command timed out");
+-	if (!ctx->i80_if)
++	/* crtc and vblank are not set up yet while fimd_bind() runs */
++	if (!ctx->i80_if && drm_dev_has_vblank(ctx->drm_dev))
+ 		drm_crtc_handle_vblank(&ctx->crtc->base);
+ 
+ 	if (ctx->i80_if) {
 
 base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
 -- 
