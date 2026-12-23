@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798037067;
-	b=HM2Epi9NN8aW/6w+a1HlxU6fnyH23GiAB6e0TL87vPG9TZERUxJmUM8xh4Z3SfWf1hig
-	 m+8YG9FJRwQ3h7MS11fPSuAG+5d6Dt0IMsbzcLDuJMjp0VbYLFynPztNBETRx2uqw9I7s
-	 wDbMlwyrfHhETJisZge4DAUeNPH8eC7SsntQZWr36lK6vpGiuZzSiaLhCa2NBuAiY4Q57
-	 cXXN5nRodtYipbUXFnaJLS+DOgNtzYPyQzq71mArsTI2/Qq/hVF7/uyV4Sl7LTZYLMQUw
-	 ytSwd3PgDCgnkd4qtGmHLJW3BUjOwrC9ZcjiJ9nVOTt4kTSDwJPwDr5+4ZNaRvW9bPA==
+	t=1798037073;
+	b=yKWrL6QsekpNyafLxhjlGHm2sfMpLWUPKnBjAyRDwW3rDDv5eTo7yWckJAy00ef0JY6B
+	 W/+nbbfM7WGNGoyCHXfr2DjgZEoQZoQ46uwzWR+0zEndQ5v5BIzpaDtTbOOuy60ECo8NU
+	 WPydnIxJxMjrxjnO04p4SuUK0N2f8AzyMcOCmey9w23k3CUFiT2LAuUdRFXbPiyIGf71M
+	 AEYlgsRqt90+miy2GTFFTlg+Afch65OC3FS0Oy2OqCQ7xYlooocmbr0ZyveLU/Tnu2Uvj
+	 Udw4bJuySbmPVpGqUBuOqsTGaz6tqmZBoicyaC3nFnu9W5TuUa1sELgzC5iJPsrM/sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798037067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798037073;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=eCP6zMcPi8MvPZBouGn3BqjBY8LYXAD5ZL/Fe4jwt74=;
-	b=WtzftKnzYjft8hhGvHJ4ZOV3vPa3Pg5di5tacDr1I/REUQBGSRLdS5RaWDf0QJf7dOHb
-	 oCbFeWtKI7HBr+mL6PMGXdk0Zx4SrSGPooQNX+d44K1obHNbPwFqJecpYRP38el/b6wJd
-	 GC508yq4CA6ohGBG4sOHLhsl6a7wq7RZ2QPQwHFHOkDedaP1x0+2h8YassV+IoyAi3kow
-	 IHtK3NfBHyBQ7djyjTdWQz7DOVy7siE24paza17/mB8GporiKZSCh8zMZoZ6CvxFGbawR
-	 B8icFj9yO84Ue+R0xeuaLk8hHCRUYTVHdZf8gwHpQLTwASo4H3cabt4ZEsE4EF2nyDQ==
+	bh=aTIQ53xsU2FHSMNU0bqSzuTB8Ck7f1ilMASMaziHZEo=;
+	b=gmnLTAsEsV/CGjobfhQBreQNHBh4CHE17ZZGvlJ9xO3SM5S9tScw8Er/dgaivWZ9O521
+	 3UE57RjP6rsoy/XAq43N49Omz07AjofC8Ban0gOIK2CY/PmCROhiIBYJKnmXSkUEA8boO
+	 wd91pfXsTRvIMgyJTAnRfDU2Md7qv5ftzCpeL0gCdCHlNCcxFEKO7V4KWuUZ3XC8poK4d
+	 JOeMMapLZAktGBVVAjau76s3rWt81dXvADlzn6TnPPfgQKn1p/kwrNJDpZ4FFVLXphf3i
+	 UVpK4Ibmkp5FrfuyksuNtr8KBqA7Gj6H6Bk4aqkFYevid6X30zUyibjzYuNx82ORWww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwX3YoAs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9SR6Z1e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EAAF606A6AF;
-	Wed, 23 Dec 2026 14:44:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE7F606A68C;
+	Wed, 23 Dec 2026 14:44:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwX3YoAs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0047A1F000E8;
-	Wed, 23 Dec 2026 14:44:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9SR6Z1e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE9841F00AEA;
+	Wed, 23 Dec 2026 14:44:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798037066;
-	bh=eCP6zMcPi8MvPZBouGn3BqjBY8LYXAD5ZL/Fe4jwt74=;
+	s=k20260515; t=1798037073;
+	bh=aTIQ53xsU2FHSMNU0bqSzuTB8Ck7f1ilMASMaziHZEo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WwX3YoAs3zRNIvKi5w99itGklsDKHbYK0Oe2Ewwmv/lNKaV19HjPsspj5dlAN7B1y
-	 evBo5a6PuYDfrwvFDhP+WxEQaQHfSi9Y7w46W9zeR7cC6EN39cwlsYtFRD1K0mWrnd
-	 92xnowrXk1EeETFLn823z6vt/IP67BfmIUQ7HvfQSK227tvgxMLGM/cg5NwAyUGR5x
-	 BR4/cYZv8gNf4Gz3Ni2BjrxAglRI50TriCPLMZ5vpahU4Z5ngGl2fXkTHj/LpiLQvq
-	 MYD1l5BsGvgqC/9xUWSjMc9xfDzez4QE+WXTCRySk2p44VEsze80quArHYpeNiWkaG
-	 NRUZTYvX6JTPg==
-Message-ID: <sashiko-outbox-286304@kernel.org>
+	b=N9SR6Z1el7bJvVMecWCtU0Pbk29fRqN4isW8ZuAs92y7uA7ZvBQOs9DTachFU7kLy
+	 cku3TS5sp9D202tPp0suXomnsbICUcAXR2HyJd0NV/Nykjve+dyVmqnt1aA5u0QEBp
+	 tbRExkBQWcVBDsklMxlPyo32zE7RDmS3BVJ0kSHznt7l1KZRDTSpdkrfkJiMun3Mez
+	 lHnkNK5RyoKffjzy3NeMbUFz5wtIXG3XWmGbnSyRCIb+0/pGjm4/xZN+atwizj2qSD
+	 zjnXLb8hyi3ltdmAw3rJBAfh9Q8YYu9iwjIruwo4UCfF7Jya7IRholE7fsniKFVCjP
+	 cXUy+4tex+oOA==
+Message-ID: <sashiko-outbox-286311@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 09/16] net: ipa: add support for IPA v2.x endpoints
+Subject: Re: [PATCH v4 16/16] arm64: dts: qcom: sdm630: add IPA node
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, devicetree@vger.kernel.org, linux-rt-devel@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261222-qcom-ipa2-support-v4-9-ac7b6601260d@mainlining.org>
+In-Reply-To: <20261222-qcom-ipa2-support-v4-16-ac7b6601260d@mainlining.org>
 References: <20261222-qcom-ipa2-support-v4-0-ac7b6601260d@mainlining.org>
- <20261222-qcom-ipa2-support-v4-9-ac7b6601260d@mainlining.org>
+ <20261222-qcom-ipa2-support-v4-16-ac7b6601260d@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -60,39 +60,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 14:44:25 +0000
+Date: Wed, 23 Dec 2026 14:44:32 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] net: ipa: commit message contradicts
-  ipa_endpoint_default_route_set()
+- [Medium] arm64: dts: qcom: sdm630: DT-order workaround hides shared
+  SMMU SID bugs
 --
 
-commit a6ba9799d7ab36e57f9f3cb3c126b4e7d36432b3
+commit 4af9bfd32668af1a9f7187eded8a4c06366fa6f4
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-net: ipa: add support for IPA v2.x endpoints
+arm64: dts: qcom: sdm630: add IPA node
 
-This commit adds IPA v2.x endpoint handling for status decoding, tagged
-transfers, aggregation, filter maps, and register programming, and fixes
-the endpoint count check in ipa_endpoint_init().
+This patch adds the IPA v2.6L node, its BAM DMA controller node, and an
+IOVA reserved-memory window for the IPA system table to sdm630.dtsi.
 
-> - Register programming: in BASIC mode the v2.x ENDP_INIT_MODE
->   destination pipe is the fallback for packets matching no rule (route
->   them to the AP LAN consumer); the default route sends fragments to
->   the AP's modem TX pipe and does not retain the header; NAT,
->   resource group, and sequence number initialization are skipped;
->   endpoint reset just resets the BAM pipe.
+> diff --git a/arch/arm64/boot/dts/qcom/sdm630.dtsi b/arch/arm64/boot/dts/q=
+com/sdm630.dtsi
+> index 327a8049f7072..2d399674f26bc 100644
+> --- a/arch/arm64/boot/dts/qcom/sdm630.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sdm630.dtsi
+> @@ -518,6 +518,15 @@ mdata_mem: mpss-metadata {
+>  			size =3D <0x0 0x4000>;
+>  			no-map;
+>  		};
+> +
+> +		/*
+> +		 * IPA v2.x system table window: IOVA-space reservation
+> +		 * (IOMMU_RESV_RESERVED, no reg) so the DMA allocator
+> +		 * cannot hand out an overlapping IOVA.
+> +		 */
+> +		ipa_sys_window: ipa-system-window {
+> +			iommu-addresses =3D <&ipa 0xfd900000 0x100000>;
+> +		};
+>  	};
+> =20
+>  	smem: smem {
+> @@ -2324,6 +2333,63 @@ mmss_smmu: iommu@cd00000 {
+>  			status =3D "disabled";
+>  		};
+> =20
+> +		/* address is 14780000 (downstream) + 40000 (ipa base) */
+> +		ipa: ipa@147c0000 {
+> +			compatible =3D "qcom,sdm630-ipa";	/* v2.6L */
 
-[Severity: Low]
-Is the commit message accurate about where the default route sends
-fragments?
+[ ... ]
 
-ipa_endpoint_default_route_set() keeps programming ROUTE_FRAG_DEF_PIPE
-with endpoint_id (the same pipe as ROUTE_DEF_PIPE) and only skips
-ROUTE_DEF_RETAIN_HDR on IPA v2.x.  Its caller in ipa_setup() passes
-IPA_ENDPOINT_AP_LAN_RX, not the AP's modem TX pipe.
+> +			iommus =3D <&anoc2_smmu 0x19c0>, <&anoc2_smmu 0x19c2>;
+> +
+> +			memory-region =3D <&ipa_sys_window>;
+> +
+> +			dma-coherent;
+> +
+> +			status =3D "disabled";
+> +		};
+> +
+> +		ipa_bam: dma-controller@14784000 {
+> +			compatible =3D "qcom,bam-v1.7.0";
+> +			reg =3D <0x14784000 0x27000>;
+
+[ ... ]
+
+> +			/*
+> +			 * The IPA BAM fetches its descriptor FIFO through the same
+> +			 * SMMU context as the IPA core.  Keep this node after the
+> +			 * IPA node: IOMMU probes follow DT order, and the IPA
+> +			 * driver's ungrouped second stream ID (0x19c2) would
+> +			 * otherwise split the shared 0x19c0 across two groups.
+> +			 */
+> +			iommus =3D <&anoc2_smmu 0x19c0>;
+
+[Severity: Medium]
+Should this rely on placing ipa@147c0000 before dma-controller@14784000
+to work around arm_smmu_device_group()?
+
+Besides violating ascending unit-address order without mentioning the
+workaround in the commit message, the DT ordering breaks if ipa_bam
+registers with anoc2_smmu before ipa (for example after ipa is removed
+and re-added while ipa_bam stays registered, or via a DT overlay).
+
+In that order, arm_smmu_device_group() assigns
+group =3D smmu->s2crs[idx].group on each stream ID, so ungrouped 0x19c2
+clears group to NULL after reading ipa_bam's group for 0x19c0.
+
+ipa then gets a second group and domain and reprograms S2CR[0x19c0] to
+its context bank while ipa_bam still maps descriptor FIFOs into the
+first domain, causing SMMU faults or cross-domain DMA corruption.
+
+Removing ipa after that split also leaves a use-after-free:
+arm_smmu_free_sme() drops smmu->s2crs[idx].count from 2 to 1 without
+clearing .group while __iommu_group_remove_device() frees ipa's group,
+leaving a dangling pointer for later group lookups.
+
+Separately, ipa_sys_window only references &ipa.  Because
+iommu_dma_init_domain() skips iova_reserve_iommu_regions() once
+iovad->start_pfn is set, ipa_bam initializing the shared domain first
+leaves 0xfd900000 unreserved so DMA can collide with ipa_mem_init().
+
+Fixing arm_smmu_device_group() not to clobber group with NULL and
+reserving ipa_sys_window regardless of which device initializes the
+domain would let the DT keep ascending unit-address order.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-qcom-ipa2-=
-support-v4-0-ac7b6601260d@mainlining.org?part=3D9
+support-v4-0-ac7b6601260d@mainlining.org?part=3D16
