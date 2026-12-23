@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798067023;
-	b=Hs/hlhSH/i6e5XrNsAcxQ7DYd1AmVZuQibZSA8oNMBq2wu72XCAHcq7uqjYdL+A5pG7j
-	 dyHMerXZpqSVO4u0rIcCJTSN1A5D/sdjJbOPADBj7Z1C0uvI16F/KxyyiComm03kc192m
-	 sA40J77uZumiEybcL5Pn4BK9YvqbrRJai2nS87VvchbVq7hqhM3ZQAmqnXhDmyyqQ0KVR
-	 ZuFMNILnPQCWLoM5Uh3PE1HW/DwgDcdF65dyy6QIfvKaozwAkz2fjPVCh8K1DAp233+fO
-	 4+11J3Dj9vxf93x3IdsM3fvrPa5VRQpKW0GTzU1aXrjve561bv32jval005a3XD42sg==
+	t=1798067079;
+	b=W8ZiF0A2rOl/yyhrT586XWfT/1loHcHEmJlbDXJM8NFDKkWKXfX5iaeASIwh3YNvRLZP
+	 T2FSeOIhsT0o4rNXEQpLk2R2nx6b6kG60cojBjpX27/F/gKt8rG7taGjUPqSemf8xk7nO
+	 IKi+t/6Ss5GKoGhRU2UPC7RiQbOhInVj191fWD2LQswwn6KdnU5LztERsCdF2uZibGrn8
+	 Ens6MdRH/rkqGWsapQqTHLo0l95gu0pFW7G/ZDEMxxnKOztgZwPLYhyFY2cWl6a7jN6nW
+	 tT7cqIe8lXNbzZoo3oIuYZ5a1SuzX01X+w+QMU2GulfMjoHa6UhtctsZ+JUntwl+zAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798067023;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=6nhYIVEhyOdMCV6DSAAgLaiPw9R5NGpIg8yXrxq49L0=;
-	b=2p5ZkRXyMpFvxIR4gKYnkbGi0OuCbwUY0WyK9Q2ioa2X3umdNlQyz1edrcUBrlxVd+r/
-	 p/aaSYA5wtN5/ypH2GFD8WyIfJPSRWFstlEDY7fri3mRbTrgUv2IC+pOnK4sipSHKwn7+
-	 GDko70gZsR5QQ3P4TjNeOu5jBNSM2Ee4cplDaSYGt31UIY+Im2qSkxXevC+mBynZaE/+a
-	 JXwqESY4vM/LMx97/4W/455TlVn5slbsIJa70ECSuhTxhmpCssXI2LDRlfRD+H9FTyHfg
-	 Zc56mx7mM7G/CrlszUDK9w4c0yq+FLQy9tgWXzknL3+2twVfGxSgPJn0O3/Y6qA/2ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798067079;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hIh/ND6PlAm6MbYrqBPyUrlQHErzl7+vyk8EWendMb8=;
+	b=hC13aLeE7FDcRXflAdi+VLv+439nJnd24+tZfRmQR0bIHIWuykn4/JuvOt+3MyoFM+Zs
+	 7cEwkrRp2JM3c+hiRlOWz911Dq+H04TEjP55DXOgYNuV9Q2i9+Tr1733FvB658QuyJRZY
+	 nR3efSwyy506l/SI7Aj89cQiDvGOuFSahxRmzykTcIopy3uTZjqirwosrAGg0lZ6TmPf8
+	 6fpiA0+/qE9BOWTtoV9Rwb8SYjpcpl/4NOV1PuNikPSRihh98PHNh6fihJJOff+fUckcM
+	 W5T2CyB46mYCLt+ay2uDmW50eAneZdDdumqgw9jAYw6B+T9kC0S1HHmA9j77uWa0A0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.71
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdFrGZhO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 437F7606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:03:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 437F7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-86621a65739so2254269a34.3
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:03:42 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798067022; x=1798671822;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6nhYIVEhyOdMCV6DSAAgLaiPw9R5NGpIg8yXrxq49L0=;
-        b=j8jHwbnXZDvfOdjVN1SYkD+f2Dn5+K7hE1TGB6O+bddh1yfyyR09Wj6WnAaqUlrcVI
-         NejsOL+slsqenEQJVniT27uKx4EuIrT59pk/vCnd83tPThhIGiIetFzto9HODmHNq6BY
-         Mk72f4SU3d6Kyw47z17/uVEEVUwCXoXmmU++a0uOirI24zqvB1yft3mfKLd9IaXdwlQ/
-         nbcRrqDwYB/N4V0vWNaPbYuRPrzbrUMOpfEmWiiZqHWs9g2++13+9w+B++eTBy6hicKs
-         njW6LYQipziQw1wLOXLMcjkDR32DAJpLUsjy6Av1Pq26Li3/4xSgrZ9/SuBLcC2K8K9p
-         cgzg==
-X-Forwarded-Encrypted: i=1; AL+hErEcOpU5HGz9tXw5UjrU7OEthFEm6+r9fqGJ4Htnnyd1vZsgQjv9HjdJ1pclRpPpSPRBifSnlk0/7lN0cUM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkTXPvMGNwZoWPefyM/WfxEy1pNqPN2AR6j1EnImcxAHZQXVwp
-	fZj1fsMcDaKrkkjklpw4cgws+G0ZABpjeeOHbiYTWlkeNVmuwCTYbdrkiUMx9i/o72jbPQdJEEE
-	fJMBrX/dvxbDMqJ+13zg7+OdeM4+6vG5U+B35YAtYmiSdaeWrVT5Eu43V3vo=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46ED0606A31A;
+	Wed, 23 Dec 2026 23:04:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdFrGZhO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAB441F000DA;
+	Wed, 23 Dec 2026 23:04:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798067079;
+	bh=hIh/ND6PlAm6MbYrqBPyUrlQHErzl7+vyk8EWendMb8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MdFrGZhO0dUQMiX9A0zVXXv5EFUHhkgZ+15EJWTVdXHtzXIi1/IcnDnFYPq1KdNnV
+	 VQ/umxKkX63LzkgQuHa5wPPuAGGEEFlTDq/URD/tU2JT+7eH9o9Gny6/NuGcXgeFoL
+	 BzuFCx49iZSpwBqFya0DHyjReg9SkWtUKhdYYfmU9cu2Nk1c6NgX7v8EKRP9LcBZQK
+	 m4TYwPpmZpD4KVhjE6KY3PzbWjvmcWhx0iK82Y6olg607UGQgYLtvyHQiPgB/66CkC
+	 oPT7SjMFpWbj3f4uFEFqG0lkFw77/bv3wJoGPdBashZkmgy+n8VFB/yd6o7iOwdXcS
+	 xrkK29R9dxdlg==
+Date: Wed, 23 Dec 2026 23:04:34 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Johannes Schneider <johannes.schneider@leica-geosystems.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: i2c: add NXP SC18IM704 UART to I2C bus
+ bridge
+Message-ID: <20261223-facecloth-delusion-eb7d3a69f4a3@spud>
+References: <20261222234237.4193143-1-johannes.schneider@leica-geosystems.com>
+ <20261222234237.4193143-2-johannes.schneider@leica-geosystems.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,128 +63,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:4feb:b0:581:d85:61fb with SMTP id
- 5614622812f47-5899cdb9ce8mr6487501b6e.29.1798067022200; Wed, 23 Dec 2026
- 15:03:42 -0800 (PST)
-Date: Wed, 23 Dec 2026 15:03:42 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2c534e.ae0c2b3a.1ce7c2.0011.GAE@google.com>
-Subject: [syzbot] [jfs?] BUG: corrupted list in dbUpdatePMap (3)
-From: syzbot <syzbot+7773ed6e5dfbfb0c202a@syzkaller.appspotmail.com>
-To: dave.kleikamp@oracle.com, jfs-discussion@lists.sourceforge.net, 
-	linux-kernel@vger.kernel.org, shaggy@kernel.org, 
-	syzkaller-bugs@googlegroups.com, yun.zhou@windriver.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ucKqqBLmm/Y3mRs3"
+Content-Disposition: inline
+In-Reply-To: <20261222234237.4193143-2-johannes.schneider@leica-geosystems.com>
 
-Hello,
+--ucKqqBLmm/Y3mRs3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-syzbot found the following issue on:
+On Tue, Dec 22, 2026 at 11:42:35PM +0000, Johannes Schneider wrote:
+> The SC18IM704 is an I2C bus controller that a host drives over a UART
+> with an ASCII command protocol, and has eight GPIOs, described as a GPIO
+> controller. It is a child of the UART it is connected to.
+>=20
+> max-speed is the baud rate the driver switches the bridge to after
+> reset; without it the bridge stays at its reset rate of 9600 baud.
+> clock-frequency is bounded by the bridge's divider range, 7.4 kHz to
+> 375 kHz.
+>=20
+> Signed-off-by: Johannes Schneider <johannes.schneider@leica-geosystems.co=
+m>
+> ---
+>  .../bindings/i2c/nxp,sc18im704.yaml           | 75 +++++++++++++++++++
+>  MAINTAINERS                                   |  6 ++
+>  2 files changed, 81 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/i2c/nxp,sc18im704.y=
+aml
+>=20
+> diff --git a/Documentation/devicetree/bindings/i2c/nxp,sc18im704.yaml b/D=
+ocumentation/devicetree/bindings/i2c/nxp,sc18im704.yaml
+> new file mode 100644
+> index 000000000000..1fe86978e57e
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/i2c/nxp,sc18im704.yaml
+> @@ -0,0 +1,75 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/i2c/nxp,sc18im704.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: NXP SC18IM704 UART to I2C bus bridge
+> +
+> +maintainers:
+> +  - Johannes Schneider <johannes.schneider@leica-geosystems.com>
+> +
+> +description:
+> +  I2C bus controller with eight GPIOs, driven through an ASCII command
+> +  protocol over a UART. The bridge is a child node of the UART it is
+> +  connected to.
+> +
+> +allOf:
+> +  - $ref: /schemas/i2c/i2c-controller.yaml#
+> +  - $ref: /schemas/serial/serial-peripheral-props.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: nxp,sc18im704
+> +
+> +  clock-frequency:
+> +    minimum: 7353
+> +    maximum: 400000
+> +    default: 100000
+> +
+> +  max-speed:
+> +    description:
+> +      UART baud rate to switch the bridge to. Without it the bridge stay=
+s at
+> +      its reset rate of 9600 baud.
+> +    enum: [9600, 19200, 38400, 57600, 115200, 230400, 460800]
 
-HEAD commit:    204d9a62039b Merge tag 'liveupdate-v7.5-rc1' of git://git...
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=110a47bb580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=47126b6a01ed255b
-dashboard link: https://syzkaller.appspot.com/bug?extid=7773ed6e5dfbfb0c202a
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=127ee365580000
+Missing default I think?
 
-The issue was bisected by AI to:
+> +
+> +  reset-gpios:
+> +    maxItems: 1
+> +
+> +  gpio-controller: true
+> +
+> +  '#gpio-cells':
+> +    const: 2
+> +
+> +  gpio-line-names:
+> +    minItems: 1
+> +    maxItems: 8
+> +
+> +required:
+> +  - compatible
 
-commit 3c778ec882084626ac915d6c6ec88aff87b82221
-Author: Yun Zhou <yun.zhou@windriver.com>
-Date:   Sun Nov 9 07:58:18 2025 +0000
+The device is pointless without gpio-controller/gpios-cells, no?
 
-    jfs: fix corrupted list in dbUpdatePMap
+Also missing supplies for vdd and vss, which should also be required.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=e0ca8459-b12e-4c97-a746-72e1e5da13d1
+pw-bot: changes-requested
 
-AI-generated root cause summary:
-JFS uses lsn == 0 as the sentinel indicating that a metapage or tblock is not on
-log->synclist, but when mounted with -o nointegrity, lmLogInit() skips writing
-the initial LOG_SYNCPT record and leaves log->lsn = 0. On the first transaction,
-lmLog() sets tblk->lsn and mp->lsn to 0 (reading log->lsn before lmWriteRecord()
-advances it) while still inserting them onto log->synclist. Later, in
-txLazyCommit() -> txUpdateMap(), dbUpdatePMap() adds a dmap metapage to
-tblk->synclist with mp->lsn = tblk->lsn = 0, and a subsequent dbUpdatePMap()
-call on the same dmap page during COMMIT_CREATE (after diUpdatePMap() returns
--EIO whose return value is ignored, or does not reorder synclist) sees mp->lsn
-== 0 and calls list_add(&mp->synclist, &tblk->synclist) again, causing a double
-add.
+Thanks,
+Conor.
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=7773ed6e5dfbfb0c202a
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/gpio/gpio.h>
+> +
+> +    serial {
+> +        i2c {
+> +            compatible =3D "nxp,sc18im704";
+> +            max-speed =3D <115200>;
+> +            clock-frequency =3D <100000>;
+> +            reset-gpios =3D <&gpio1 5 GPIO_ACTIVE_LOW>;
+> +            gpio-controller;
+> +            #gpio-cells =3D <2>;
+> +            gpio-line-names =3D "OC_FAULT", "AL_PWR_EN", "LED",
+> +                              "HW_VER2", "HW_VER1", "HW_VER0";
+> +            #address-cells =3D <1>;
+> +            #size-cells =3D <0>;
+> +
+> +            eeprom@50 {
+> +                compatible =3D "atmel,24c02";
+> +                reg =3D <0x50>;
+> +            };
+> +        };
+> +    };
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index e73a0dd44097..b4374d8cf786 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -20487,6 +20487,12 @@ S:	Maintained
+>  F:	Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml
+>  F:	drivers/extcon/extcon-ptn5150.c
+> =20
+> +NXP SC18IM704 UART TO I2C BUS BRIDGE DRIVER
+> +M:	Johannes Schneider <johannes.schneider@leica-geosystems.com>
+> +L:	linux-i2c@vger.kernel.org
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/i2c/nxp,sc18im704.yaml
+> +
+>  NXP SGTL5000 DRIVER
+>  M:	Fabio Estevam <festevam@gmail.com>
+>  L:	linux-sound@vger.kernel.org
+> --=20
+> 2.53.0
+>=20
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+7773ed6e5dfbfb0c202a@syzkaller.appspotmail.com
+--ucKqqBLmm/Y3mRs3
+Content-Type: application/pgp-signature; name=signature.asc
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 3c778ec88208 ("jfs: fix corrupted list in dbUpdatePMap")
+-----BEGIN PGP SIGNATURE-----
 
-list_add double add: new=ffff88805567d148, prev=ffffc900038b9330, next=ffff88805567d148.
-------------[ cut here ]------------
-kernel BUG at lib/list_debug.c:37!
-Oops: invalid opcode: 0000 [#1] SMP KASAN PTI
-CPU: 1 UID: 0 PID: 138 Comm: jfsCommit Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-RIP: 0010:__list_add_valid_or_report+0xa5/0x130 lib/list_debug.c:35
-Code: 74 12 b0 01 5b 41 5c 41 5d 41 5e 41 5f 5d e9 92 a0 9d 06 cc 48 c7 c7 a0 cf 2e 8c 4c 89 fe 4c 89 f2 48 89 d9 e8 9c 4f 21 fc 90 <0f> 0b 48 c7 c7 80 cd 2e 8c e8 8d 4f 21 fc 90 0f 0b 48 c7 c7 40 ce
-RSP: 0018:ffffc90004067ab8 EFLAGS: 00010246
-RAX: 0000000000000058 RBX: ffff88805567d148 RCX: c93addd4dc6a0d00
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
-RBP: 1ffff1100aacfa2a R08: 0000000000000000 R09: 0000000000000000
-R10: dffffc0000000000 R11: fffff5200080cf09 R12: 1ffff92000717266
-R13: dffffc0000000000 R14: ffffc900038b9330 R15: ffff88805567d148
-FS:  0000000000000000(0000) GS:ffff888124346000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007ffeb0c9dfb8 CR3: 000000000f5b0000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- __list_add_valid include/linux/list.h:104 [inline]
- __list_add include/linux/list.h:169 [inline]
- list_add include/linux/list.h:192 [inline]
- dbUpdatePMap+0x814/0xed0 fs/jfs/jfs_dmap.c:664
- txAllocPMap+0x57d/0x6b0 fs/jfs/jfs_txnmgr.c:2427
- txUpdateMap+0x84c/0x9f0 fs/jfs/jfs_txnmgr.c:2365
- txLazyCommit fs/jfs/jfs_txnmgr.c:2734 [inline]
- jfs_lazycommit+0x3f3/0xa20 fs/jfs/jfs_txnmgr.c:2803
- kthread+0x38b/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:__list_add_valid_or_report+0xa5/0x130 lib/list_debug.c:35
-Code: 74 12 b0 01 5b 41 5c 41 5d 41 5e 41 5f 5d e9 92 a0 9d 06 cc 48 c7 c7 a0 cf 2e 8c 4c 89 fe 4c 89 f2 48 89 d9 e8 9c 4f 21 fc 90 <0f> 0b 48 c7 c7 80 cd 2e 8c e8 8d 4f 21 fc 90 0f 0b 48 c7 c7 40 ce
-RSP: 0018:ffffc90004067ab8 EFLAGS: 00010246
-RAX: 0000000000000058 RBX: ffff88805567d148 RCX: c93addd4dc6a0d00
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
-RBP: 1ffff1100aacfa2a R08: 0000000000000000 R09: 0000000000000000
-R10: dffffc0000000000 R11: fffff5200080cf09 R12: 1ffff92000717266
-R13: dffffc0000000000 R14: ffffc900038b9330 R15: ffff88805567d148
-FS:  0000000000000000(0000) GS:ffff888124346000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007ffeb0c9dfb8 CR3: 000000000f5b0000 CR4: 00000000003526f0
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayxTggAKCRB4tDGHoIJi
+0pxjAP9afziIXSgs2ryCJ1CL5obFipIkpheKEmJVNZljjVG2CgD8D3wlI2n9hVMk
+kJa9WYW8HAUkHetkDQDqr7KWKPEdUg8=
+=17yF
+-----END PGP SIGNATURE-----
 
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+--ucKqqBLmm/Y3mRs3--
