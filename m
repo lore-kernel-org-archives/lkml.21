@@ -1,104 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797993285;
-	b=Var5HOPSo1LZ2t8++oeZ4+qg8AmqE7JJxAtIGx9KAH7T0fygQ1N3EXWEpsUWLeah4psy
-	 ckS4q89Hr7taxuWEaUhVIA1JXoSc9BWTwbqoDvHybqNWi1pwTlltnkCyBamUQxqfFrd2Y
-	 mGKlnXyXkF6bf9O2e41N9SaIEfxIXw9ExeVLFVrvZVpaCtalXgUyGMCGa6qPT5766yiGx
-	 nSjQElV/4Jb0c+p0d0QQ2idnFNHk4Rbwt1dcg3PmPe1+RN/atsfer05YlHePoE9C6le6u
-	 SSr7X4W+C+EM9TE7nhNYt9F5eY8Z3zhtgEb3IJFBwQ6yzsaFENtMMQLbpp4wPjI9/mg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993285;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=zBHGfcGZXtr+h4WW1tUXKS+TYEeac53Dmwau7qzNOq4=;
-	b=JW4nltWO0HmZAAAFb5n9xxE4posJ995swJXj2LPYEHOPIL4GSym1rro8gEJqiclI6pef
-	 uPLCOze/deAm3HM4dxppBtEBVy21eNKZkA8igCnu7TFbOw6J5WEGUKPXIlItcDzSYV6OO
-	 xRZVN4kf8Ptisx6LwvjHGj/bD/OkpyFy+6rvjeOeMph5SQDiN2UroEH0nOJPSld0Nl27K
-	 U9g2wXmWI+Ayn8vMv2p0IILbPH/1I8gTK59srv3t3jqWogZRCPWXg6Kf7kbL7oaFeZxpK
-	 k0t1UpFEPkN/gCHu0LLInRjwXkgKY8wxDH73CqC/Yi8MCFLMkTcSiB0c80PnyKqiL5Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVcaAKUT;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797993347;
+	b=cwlzCw5JSV4SkHKiTTvkQLqO/05z/OFGlQd7GwNVqJo7EOv8DP2+a7fN2opg+mEKYQ3H
+	 /F3GpAHwqes6jU4nlWGep42hGPJKy4DyGlBz8/QrCEp0fJzajIHSR6swjnQ+GiUQQMuvF
+	 c/g/StalpzLA7lhEPbvr2AO4YPZYAKyqubcw/qh5s8lMiOTE3CtkJCcstWr64bk3gSB26
+	 quWa/xDW+E5HE7maJvCPGccEMLhhCUD6I3OzCdrruQuhjWo31gnF5AuE51XV7W9Etz8cb
+	 +/ig0ohtvudK1B/6DTuKw93dQ2pikPxR1AmZJ6ERCk75Vu++08MKvkaO6IiBahOMl/A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993347;
+	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ZohoMailClient;
+	bh=JCKeIxm4aUDG3GfPZa50DOiqP1BnBrgL0bsaHjVj/lI=;
+	b=I6ccxAetWpkF3KeJQ98jzTuJVnTQbwzDdggbMs+V42qdmNJkPk9yprm5clmMRs8YB+qv
+	 kmnxXEoVQvX7QdMRcqCZKu9BJEN+LeR3yJ3EARJ1RQSQa8I81+A/cCGLe1UD0FRMyHC8Q
+	 Y+GZdlxoLm/56h1K0IrXnLe5A1zNlEVovUiy5p2DR4hdxxzR9wI0kBTLs+pt68ah/e72S
+	 Rn/uH3Tu1bQkHX1mfn2DyvZ1KAfTU8f941kgWM2vAysHphtwKyc4R4r//8mYE2YvxGX4a
+	 aYW0w5l+qSwyNnrj9aUKhfNIsgvVhTin+QXI/7qpIbVXR4NXVQKCJB9KOsgMvYAmpiw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pigmoral.tech;
+	spf=pass smtp.mailfrom=pigmoral.tech;
+	dkim=pass header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=Q4ubbC8T;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C11B8606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:34:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C11B8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8FA0606A333;
+	Wed, 23 Dec 2026 02:35:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8FA0606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pigmoral.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pigmoral.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVcaAKUT
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so1068024c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:34:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797993284; x=1798598084; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zBHGfcGZXtr+h4WW1tUXKS+TYEeac53Dmwau7qzNOq4=;
-        b=GVcaAKUTiZS8pr4HmpjqzjLjFvf/kotXZLoBRjWIvcydFJGo8ceBxCGvrOrc69WFaf
-         FkjmoKPMcUasKIu3HFBJCQh79zx/us1BP5QYTdpuSRwcxGnjJFYTKtsfF4a4o4UthCIp
-         iga1Aq+yxhl5tOp5z4y2lSCDhXriywnVOFh6YVsWonCFowMIaUSgATy9BSD9Uq3Q3SU4
-         AAS1G/YejCcqQuBVYOo1jHMQWF0lDm4TBmLiE/yEsrUk4TonhmOnqNTkptoiMSAiiBEb
-         Lrmq7jJPSj9YYKHRhuJLmBzaWW4XrdFbiqYbUiluSBqSU7h0f5/Rydnqrvzn9NVcZIlY
-         1J7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797993284; x=1798598084;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zBHGfcGZXtr+h4WW1tUXKS+TYEeac53Dmwau7qzNOq4=;
-        b=fEHK/tvBMgr3Yh5/vB5SMH7pm3V6gf+83vjrIyrybLpM8OoEKm0/n8O2c96eq7JtOE
-         A9IH7uY9ihSZytCJPXiLtf2+S1yL9+7y5TnTFfmuj48d6BK1q5kSVQQJEjuD3Q1iOamL
-         eCiKvD8Rt/B8krCD+QAlXZMg5X2a/ecztbTTslXc7XVeJdSo2c/4N3BxyoQzuhQTPH24
-         MEt38GCCFJYXdUu7zpkfc7q5zrZ+uApMvLZ0z2wfEE3n+KJ0KwyKTcDEi5dq48weTEsJ
-         9BlF5p1gLJpYY4ZOO9teMf1kbBFdr/u1d12Z1CMkxDZMZJqBYGHWv9rR65F6kc69shSg
-         P4nQ==
-X-Forwarded-Encrypted: i=1; AL+hErEei97CCHFelmCnQ9tTUb1HAuX20JAAcXAwLXfy7/eOsScdNgdyBmiEXtrYHC3vN/KGiGaHnZ7amFbadWw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjeMYMQb3vMTKv7V+hVMvnIKCAVdocvmFdXPwTABZ5dnCzc2Kf
-	S33zwJbZw1x3bhy5Oq33h47V7Luaqm46FmsCGXLL/pyf4Xmg/HNRjJWN
-X-Gm-Gg: AZFdTZeIe4NYnDh5bWyuBiYtgGjbQGiV1FE+MLNSdPt2ldlNrkxdPFY58s54UH6nyQO
-	d7l0n5kXEts7yyApBuTs6ysZdJ7cVwLNXCfLX0f1PFlP3jIHtrM4cQVuoxDkbyzrJKT2QX5S+fE
-	v+WZMp9dYVXMSherEDF8naiz16CJnqRfgHizFCvPuM3pOEk2PXJ/M39F/FC3EZVeUJkhSDBa+Sg
-	d74PCfeu4fS5b9Qtxqrmn7A/8xlwXOksTSa6dTYAIn1DAnmsjVNVJCVLtVFjwAgYVS8Ume7Sfa5
-	F/O7DirP/zMvGpiH+qyhVZV2FMVCcaMcyxqy0iSQ7zkVUmz65N5Kk+KR3VT3T/unhwYAAdAvhda
-	M3p2WaUZetHwF8/Hr+rk88p8AmI2fwFbDpfrTEov/68sl5BNb2V1FvvH24ZKlxXLAV6ZYsX86LX
-	uuLnmBRVLztRCxnH2bvS1fAE1ElDaUphA/8/f8KPuEeS9IdGKel2C8AngSNSaFBsPHY3E6R/KlJ
-	mVsvEj5AGzfkpvG9PC3SWlD8X5qUDX9BgBxz41rZE72Y+3r/FyK0vI5HSjIV54czW2q4xZHuB+D
-	N3yaux+Wacppr8HA3jXLlXUTZ4StNbKoIDvVq6ww8UHtRNpYghOd1ERz4DpNwxTxhJrUSNOTdMm
-	/zX9j8vHpBaJ8Qql/J6KlmJMT9yG3MkAxOKaBgw==
-X-Received: by 2002:a05:701a:cbe2:10b0:1b6:195b:e76d with SMTP id a92af1059eb24-1c9b8b31cfdmr3756668c88.22.1797993283821;
-        Tue, 22 Dec 2026 18:34:43 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:805a:cc78:fd7f:8838])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm37463208c88.7.2026.12.22.18.34.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 18:34:43 -0800 (PST)
-Date: Tue, 22 Dec 2026 18:34:40 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: yogo.0917.sabu@gmail.com
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Russell King <linux@armlinux.org.uk>, Arnd Bergmann <arnd@arndb.de>, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, Linus Walleij <linusw@kernel.org>, 
-	Drew Fustini <fustini@kernel.org>, Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, linux-mmc@vger.kernel.org, 
-	linux-doc@vger.kernel.org, soc@lists.linux.dev
-Subject: Re: [PATCH RFC v4 08/13] Input: add polled SiRF AT550 resistive
- touchscreen driver
-Message-ID: <aysx1MHm8LKg3Md3@google.com>
-References: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
- <20261220-at550-rfc-v1-v4-8-15a6f2a10d4e@gmail.com>
+	dkim=pass (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=Q4ubbC8T
+ARC-Seal: i=1; a=rsa-sha256; t=1797993192; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=nDpjNT/q6mMpD9xYYxRrznZqbxxH4SwwvMyJxD4RClHOfydUA74x66Tj/ZTA2QyWcjQobGEMK6GCFP6TgUqCTyR73cOUGMe2yRKetzZLtJwHgaO79tM/Wvgfv5dkrwpop4qjp+De+dn6AQ4GPDe+sbXzqY7pr0Nwh3a1VWHTpFQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797993192; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=JCKeIxm4aUDG3GfPZa50DOiqP1BnBrgL0bsaHjVj/lI=; 
+	b=YGUq1L6HJJGUQH0IWcnqrjCOfA3ot6Nj97NJAhFBkNJ9+RZb1KAJZ3KsxMPsmZAAUBYKH9kxzw8ZuW3f9WrlTtUXUroyibMDrwv8GVcWwGVareBI+2XH9zNhC5XLUMp7d+sxooCXzTDkgeup74LHsd85x2URgQyxHNMDEiyBWyE=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=pigmoral.tech;
+	spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
+	dmarc=pass header.from=<junhui.liu@pigmoral.tech>
+DKIM-Signature: a=rsa-sha256; b=Q4ubbC8T5ukiYRy04flXV3YfLO3DUXPyh3CG8QsKE/UfbL70vgXyIVO3KdZEtqusAp7HvdpcNKLRN5AYDht6/tk1GRyFv7/okeQRKCeD2gKMYh6MDbgZ+/26/6fYjiWqwZqLZuosg9O3oqT5CiMw4DhZm256h3dR8+An3lh3j60=; c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1; bh=JCKeIxm4aUDG3GfPZa50DOiqP1BnBrgL0bsaHjVj/lI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797993191721190.48500355777583;
+	Tue, 22 Dec 2026 18:33:11 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,179 +55,214 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220-at550-rfc-v1-v4-8-15a6f2a10d4e@gmail.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 23 Dec 2026 10:33:03 +0800
+Message-Id: <DNRRE1NGZFE4.2KE5S2C1CI753@pigmoral.tech>
+Cc: "Junhui Liu" <junhui.liu@pigmoral.tech>, "Guodong Xu"
+ <guodong.xu@oss.qualcomm.com>, "Yixun Lan" <dlan@kernel.org>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>, "Troy
+ Mitchell" <troy.mitchell@linux.spacemit.com>, "Alexandre Ghiti"
+ <alex@ghiti.fr>, "Anup Patel" <anup@brainfault.org>, "Inochi Amaoto"
+ <inochiama@gmail.com>, <devicetree@vger.kernel.org>,
+ <linux-riscv@lists.infradead.org>, <spacemit@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>, "Guodong Xu" <guodong.xu@linux.dev>
+Subject: Re: [PATCH v2] riscv: dts: spacemit: k3: Mark the ACLINT SSWI and
+ MSWI nodes as reserved
+From: "Junhui Liu" <junhui.liu@pigmoral.tech>
+To: "Han Gao" <rabenda.cn@gmail.com>
+X-Mailer: aerc 0.22.0
+References: <20261222100347.4022361-1-rabenda.cn@gmail.com>
+ <20261222100907.4023978-1-rabenda.cn@gmail.com>
+In-Reply-To: <20261222100907.4023978-1-rabenda.cn@gmail.com>
+X-ZohoMailClient: External
 
-Hi Yuugo,
+Hi Han,
 
-On Sun, Dec 20, 2026 at 04:02:38PM +0900, Yuugo Yoneda via B4 Relay wrote:
-> From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
-> 
-> Add a polled input driver for the SiRF AT550 resistive touchscreen
-> controller reporting raw ABS_X, ABS_Y, and BTN_TOUCH events.
-> 
-> Preserve firmware settling configuration, explicitly stop acquisition on
-> close before clearing pending interrupts, reject streaming or AUX mode
-> at probe, and rely on standard touchscreen properties with affine
-> calibration handled in userspace.
+On Tue Dec 22, 2026 at 6:09 PM CST, Han Gao wrote:
+> On Tue, 22 Dec 2026 18:03:53 +0800 Han Gao <rabenda.cn@gmail.com> wrote:
+>
+>> Hi, Junhui
+>>=20
+>> On Tue, 22 Dec 2026 16:51:46 +0800 "Junhui Liu" <junhui.liu@pigmoral.tec=
+h> wrote:
+>>=20
+>> > Hi Han,
+>> >=20
+>> > On Mon Dec 21, 2026 at 11:08 PM CST, Han Gao wrote:
+>> > > On Sun, 20 Dec 2026 07:22:16 -0500 Guodong Xu <guodong.xu@oss.qualco=
+mm.com> wrote:
+>> > >
+>> > >> The K3 has two IPI devices in each of S-mode and M-mode: the IMSIC,=
+ and
+>> > >> the ACLINT SSWI or MSWI [1].
+>> > >>=20
+>> > >> In S-mode the kernel uses the one whose node comes first in k3.dtsi=
+.
+>> > >> Today that is the IMSIC, and with the SSWI driver built in
+>> > >> (CONFIG_ACLINT_SSWI=3Dy) the SSWI probe fails on each boot:
+>> > >>=20
+>> > >> [    0.000000] riscv-imsic: interrupt-controller@e0400000: providin=
+g IPIs using interrupt 1
+>> > >> [    0.000000] irq_aclint_sswi: unable to create muxed IPIs
+>> > >> [    0.000000] OF: of_irq_init: Failed to init /soc/interrupt-contr=
+oller@f181c000 ((____ptrval____)), parent (____ptrval____)
+>> > >>=20
+>> > >> With the two nodes swapped the IMSIC fails to initialize instead, a=
+nd
+>> > >> the devices behind it get no interrupt.
+>> > >>=20
+>> > >> The IMSIC is the IPI device of the ratified AIA specification; the
+>> > >> ACLINT SSWI specification was never ratified [2].
+>> > >>=20
+>> > >> In M-mode the firmware uses the IMSIC: U-Boot sets the mimsic and
+>> > >> maplic nodes to "okay" for OpenSBI [3], and with both the IMSIC and=
+ the
+>> > >> MSWI enabled OpenSBI reports [4]:
+>> > >>=20
+>> > >>   Platform IPI Device         : aia-imsic
+>> > >>=20
+>> > >> Mark the SSWI and MSWI nodes as reserved, so that the IMSIC is the =
+IPI
+>> > >> device in both modes. The MTIMER node is not changed.
+>> > >
+>> > > Out of curiosity, why can't OpenSBI handle this dynamically via FDT =
+fixup by
+>> > > marking it as reserved?
+>> >=20
+>> > I've not checked the OpenSBI code yet, but even if OpenSBI does this, =
+users
+>> > may provide a separate FDT for the kernel rather than reuse the one pa=
+ssed
+>> > by OpenSBI. And U-Boot may not apply the same fixup to the kernel's FD=
+T.
+>>=20
+>> When this DT is passed to OpenSBI, what action should OpenSBI take?
+>> Should it simply ignore the "reserved" ?
 
-This looks mostly good. Just a few nits + what Sashiko reported.
+Yes, the current OpenSBI code simply skips it. OpenSBI only probes a
+node if status is missing or set to "okay" or "ok". And I checked the
+code, there is currently no fixup logic for ACLINT IPI devices.
 
-> @@ -119,3 +119,5 @@ obj-$(CONFIG_TOUCHSCREEN_IQS5XX)	+= iqs5xx.o
->  obj-$(CONFIG_TOUCHSCREEN_IQS7211)	+= iqs7211.o
->  obj-$(CONFIG_TOUCHSCREEN_ZINITIX)	+= zinitix.o
->  obj-$(CONFIG_TOUCHSCREEN_HIMAX_HX83112B)	+= himax_hx83112b.o
-> +
-> +obj-$(CONFIG_TOUCHSCREEN_AT550) += at550-ts.o
+>
+> My point is that OpenSBI should be the one to decide this, as whether it =
+is
+> accessible to S-mode can only be determined by OpenSBI at runtime.
 
-Why empty line?
+On K3, the IPI functionality provided by MSWI and SSWI is duplicated by
+the IMSIC. And as Guodong mentioned [1], when IMSICs are present, AIA
+uses the IMSIC for IPIs and makes the traditional software interrupt
+mechanism optional for compatibility. So I personally think it is okay
+to simply mark MSWI and SSWI as reserved.
 
-Also this file is supposed to be sorted alphabetically. I know we did
-not do that for the last few additions but it would be nice to move this
-driver up closer to the beginning of the list.
+[1] https://lore.kernel.org/linux-riscv/dae3d6cf369264b2aff9defe3089cb0b.gu=
+odong.xu@oss.qualcomm.com/
 
-> diff --git a/drivers/input/touchscreen/at550-ts.c b/drivers/input/touchscreen/at550-ts.c
-> new file mode 100644
-> index 000000000..80cd28047
-> --- /dev/null
-> +++ b/drivers/input/touchscreen/at550-ts.c
-> @@ -0,0 +1,123 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/* SiRF AT550 coordinate acquisition. Layout cross-checked with AT551 draft. */
-> +#include <linux/bits.h>
-> +#include <linux/input.h>
-> +#include <linux/input/touchscreen.h>
-> +#include <linux/io.h>
-> +#include <linux/module.h>
-> +#include <linux/platform_device.h>
-> +
-> +#define AT550_CTRL1 0x00
-> +#define AT550_CTRL2 0x04
-> +#define AT550_INTR 0x08
-> +#define AT550_COORD 0x0c
-> +#define AT550_STREAM 0x44
-> +#define AT550_DOWN BIT(31)
-> +#define AT550_VALID (BIT(29) | BIT(30))
+Best regards,
+Junhui Liu
 
-Please aling values with tabs.
+>
+>>=20
+>> Thanks,
+>> Han
+>>=20
+>> >=20
+>> > Best regards,
+>> > Junhui Liu
+>> >=20
+>> > >
+>> > >>=20
+>> > >> Suggested-by: Yixun Lan <dlan@kernel.org>
+>> > >> Link: https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e1=
+4@pigmoral.tech [1]
+>> > >> Link: https://lore.kernel.org/r/CAAhSdy3Rmhhv5uzOzCT_B3EzQiXgV1FejZ=
+Qbc5sLpwwFOXd5cg@mail.gmail.com [2]
+>> > >> Link: https://patch.msgid.link/20261116102653.36927-2-e@freeshell.d=
+e [3]
+>> > >> Link: https://lore.kernel.org/r/DNIWWR161JUA.3ERM361S3S0A8@pigmoral=
+.tech [4]
+>> > >> Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
+>> > >> ---
+>> > >> Anup gave the same advice on Inochi's RFC for a priority among the =
+IPI
+>> > >> devices [5]: for IMSIC based IPIs, disable the ACLINT SSWI node.
+>> > >>=20
+>> > >> The MSWI part is not tested on my boards: they run the vendor firmw=
+are,
+>> > >> which has its own device tree. It relies on Junhui's test [4].
+>> > >>=20
+>> > >> [5] https://lore.kernel.org/r/CAAhSdy3LxD2-yuvRfbuRxyZdYLQe74PjDi5y=
+DqLpLMdFFq2-KA@mail.gmail.com
+>> > >> ---
+>> > >> Changes in v2:
+>> > >> - Drop the RFC tag.
+>> > >> - Use status =3D "reserved" and add a comment (Yixun).
+>> > >> - Mark aclint_mswi as reserved too (Yixun, Junhui).
+>> > >> - Commit message: updated to state that the node order decides whic=
+h
+>> > >>   device provides the IPIs. In v1 I mentioned an access fault with
+>> > >>   irqchip.riscv_imsic_noipi, but it came from the vendor firmware a=
+nd
+>> > >>   is gone since v4.0.7 (Junhui).
+>> > >> - Link to v1: https://patch.msgid.link/20261204-k3-dts-sswi-disable=
+-v1-1-a852d915128f@oss.qualcomm.com
+>> > >> ---
+>> > >>  arch/riscv/boot/dts/spacemit/k3.dtsi | 4 ++++
+>> > >>  1 file changed, 4 insertions(+)
+>> > >>=20
+>> > >> diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot=
+/dts/spacemit/k3.dtsi
+>> > >> index e89d2cc5ca8cc..93e10c15a6cba 100644
+>> > >> --- a/arch/riscv/boot/dts/spacemit/k3.dtsi
+>> > >> +++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
+>> > >> @@ -1474,6 +1474,8 @@ aclint_mswi: interrupt-controller@f1810000 {
+>> > >>  					      <&cpu2_intc 3>, <&cpu3_intc 3>,
+>> > >>  					      <&cpu4_intc 3>, <&cpu5_intc 3>,
+>> > >>  					      <&cpu6_intc 3>, <&cpu7_intc 3>;
+>> > >> +			/* Not used: the M-mode IMSIC provides the IPIs */
+>> > >> +			status =3D "reserved";
+>> > >>  		};
+>> > >> =20
+>> > >>  		aclint_mtimer: timer@f1814000 {
+>> > >> @@ -1495,6 +1497,8 @@ aclint_sswi: interrupt-controller@f181c000 {
+>> > >>  					      <&cpu2_intc 1>, <&cpu3_intc 1>,
+>> > >>  					      <&cpu4_intc 1>, <&cpu5_intc 1>,
+>> > >>  					      <&cpu6_intc 1>, <&cpu7_intc 1>;
+>> > >> +			/* Not used: the IMSIC provides the IPIs */
+>> > >> +			status =3D "reserved";
+>> > >>  		};
+>> > >>  	};
+>> > >>  };
+>> > >>=20
+>> > >> ---
+>> > >> base-commit: 9606889b9da76bfb92eb711088e0b26902b72bdf
+>> > >> change-id: 20261204-k3-dts-sswi-disable-ee9df877e306
+>> > >>=20
+>> > >> Best regards,
+>> > >> -- =20
+>> > >> Guodong Xu <guodong.xu@oss.qualcomm.com>
+>> > >>=20
+>> > >>=20
+>> > >> _______________________________________________
+>> > >> linux-riscv mailing list
+>> > >> linux-riscv@lists.infradead.org
+>> > >> http://lists.infradead.org/mailman/listinfo/linux-riscv
+>> > >>=20
+>> > >
+>> > > Sent using hkml (https://github.com/sjp38/hackermail)
+>> >=20
+>> >=20
+>> > _______________________________________________
+>> > linux-riscv mailing list
+>> > linux-riscv@lists.infradead.org
+>> > http://lists.infradead.org/mailman/listinfo/linux-riscv
+>> >=20
+>>=20
+>> Sent using hkml (https://github.com/sjp38/hackermail)
+>>=20
+>
+> Sent using hkml (https://github.com/sjp38/hackermail)
 
-> +
-> +struct at550_ts {
-> +	void __iomem *base;
-> +	struct touchscreen_properties prop;
-> +	u32 ctrl1;
-> +	u32 ctrl2;
-> +};
-> +
-> +static void at550_ts_poll(struct input_dev *input)
-> +{
-> +	struct at550_ts *ts = input_get_drvdata(input);
-> +	u32 data = readl(ts->base + AT550_COORD);
-> +
-> +	if (!(data & AT550_DOWN)) {
-> +		input_report_key(input, BTN_TOUCH, 0);
-> +		input_sync(input);
-> +		return;
-> +	}
-> +	if ((data & AT550_VALID) != AT550_VALID)
-> +		return;
-> +	touchscreen_report_pos(input, &ts->prop, data & GENMASK(11, 0),
-> +			       (data >> 12) & GENMASK(11, 0), false);
-
-I think FIELD_GET() will work nicely here.
-
-> +	input_report_key(input, BTN_TOUCH, 1);
-> +	input_sync(input);
-> +}
-> +
-> +static int at550_ts_open(struct input_dev *input)
-> +{
-> +	struct at550_ts *ts = input_get_drvdata(input);
-> +
-> +	/* Polling keeps the interrupt sources disabled. Preserve CE settling. */
-> +	writel(ts->ctrl2 | GENMASK(15, 14), ts->base + AT550_CTRL2);
-> +	writel((ts->ctrl1 & GENMASK(7, 4)) | BIT(11) | BIT(10),
-> +	       ts->base + AT550_CTRL1);
-> +	writel(3, ts->base + AT550_INTR);
-> +
-> +	return 0;
-> +}
-> +
-> +static void at550_ts_close(struct input_dev *input)
-> +{
-> +	struct at550_ts *ts = input_get_drvdata(input);
-> +
-> +	writel(ts->ctrl1 & GENMASK(7, 4), ts->base + AT550_CTRL1);
-> +	writel(ts->ctrl2 & ~GENMASK(15, 14), ts->base + AT550_CTRL2);
-> +	writel(3, ts->base + AT550_INTR);
-> +}
-> +
-> +static int at550_ts_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct at550_ts *ts;
-> +	struct input_dev *input;
-> +	int error;
-> +
-> +	ts = devm_kzalloc(dev, sizeof(*ts), GFP_KERNEL);
-> +	if (!ts)
-> +		return -ENOMEM;
-
-Please spare a few empty lines to separate logical blocks.
-
-> +	ts->base = devm_platform_ioremap_resource(pdev, 0);
-> +	if (IS_ERR(ts->base))
-> +		return PTR_ERR(ts->base);
-> +	ts->ctrl1 = readl(ts->base + AT550_CTRL1);
-> +	ts->ctrl2 = readl(ts->base + AT550_CTRL2);
-> +	if ((ts->ctrl1 & ~0xffffU) || (ts->ctrl2 & ~0xc2ffU) ||
-> +	    readl(ts->base + AT550_STREAM))
-> +		return dev_err_probe(dev, -ENODEV, "unexpected TSC state\n");
-> +	input = devm_input_allocate_device(dev);
-> +	if (!input)
-> +		return -ENOMEM;
-> +	input->name = "SiRF AT550 touchscreen";
-> +	input->id.bustype = BUS_HOST;
-> +	input->open = at550_ts_open;
-> +	input->close = at550_ts_close;
-> +	input_set_drvdata(input, ts);
-> +	input_set_capability(input, EV_KEY, BTN_TOUCH);
-> +	input_set_abs_params(input, ABS_X, 0, 4095, 2, 0);
-> +	input_set_abs_params(input, ABS_Y, 0, 4095, 2, 0);
-> +	touchscreen_parse_properties(input, false, &ts->prop);
-> +	error = input_setup_polling(input, at550_ts_poll);
-> +	if (error)
-> +		return error;
-> +	input_set_poll_interval(input, 10);
-> +
-> +	error = input_register_device(input);
-> +	if (error)
-> +		return error;
-> +
-> +	return 0;
-> +}
-> +
-> +static const struct of_device_id at550_ts_of_match[] = {
-> +	{ .compatible = "sirf,at550-ts" },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(of, at550_ts_of_match);
-> +
-> +static struct platform_driver at550_ts_driver = {
-> +	.probe = at550_ts_probe,
-> +	.driver = {
-> +		.name = "at550-ts",
-> +		.of_match_table = at550_ts_of_match,
-> +	},
-> +};
-> +module_platform_driver(at550_ts_driver);
-> +
-> +MODULE_DESCRIPTION("SiRF AT550 resistive touchscreen");
-> +MODULE_LICENSE("GPL");
-
-Thanks.
-
--- 
-Dmitry
