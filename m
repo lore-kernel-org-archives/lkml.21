@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798006654;
-	b=oL2THCkcPU6g7E4zAR+rZ9BW6RTqvdb0eAVxj9iFYDq0DvpiQMuyN8qnjFH1z4mgtu44
-	 JAg/ZNV4Cx4AS9t2LuGLYKbAotV8twaWuayjRJSOujDyuUXSwkWoaEupD2SXbLyo+ugQg
-	 TsVqMpkDAWnbRAexbhHrU0TOODJR1jVxvo60sw7A4qJRFAi/5Ail2IyIAc4HCJz7TzAe9
-	 1G7xSzLKPKn7ikiCKVe/5Y8fwxM2PWBUGhblLv9l7lEQX2bq/sj+0xBPFYDUiyTvJQ97m
-	 XxNF7eGIt8O/kX4E/DJX8JyiiPEdtp4tN9isXRKEilcovR9O1LZ4+BWdRZ4/NUQMD6A==
+	t=1798006656;
+	b=aAu1N7DUKQQL0vYnym4bQNiq/UhKGkayQ+0zxQcLf3FZ3r9A2h3Jaae/JK9cvxHFv37F
+	 +FPo83cmdK1U/ydb7IXeaMbZ5WT1SRPtBGmUnfhFtIwtE6gZw5qKfwbEMY6ush0I/48iq
+	 Q/7a9KEje11PWwiG1SVy8GOoqUFkA1e03qImC4Im6ms2qiu8NNnbBwCtjbhj6AcckPDIp
+	 rYV9ZFYv+5ywA85VhcqeNTbD3lhTk/Ii2uvRGZccRjOglTYDGNcnO5olvoDGe9iPn88TV
+	 tTN5QU+/7XFGMR8N/AVU1JKdhzREbFgbfJWzNOX5yRd7kskql3nT3O22Z9/TLZuKpWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798006654;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798006656;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/BmKwOqALn6ak3zVnXEDq746DxMRpor2R5NVFc8iziM=;
-	b=QBtLQbgoZJkc1O6Fzea+mMUWOgumRPlJEjhge1Cd2bDSxtQqdfOo2+JK7jyetuT11klL
-	 qz3R0qOlQgtmX/5C4bsU3S0eKy3lk9OdmtsUrq9317/WJqBchns4jq3aPd3VBMrrY+Ig5
-	 RWGM+/uKRO4mOB8cWFwGbgfT1AQ7cvnUwEh45kJgw+7Y8q36j4sOhZQXwU45wmAFF1KzD
-	 yCWQDz15YQX4exrnu5zuD7bDKY5E/UIw3M/tMUQrhMPQZvwrZJ9HYHWGfpPML3ruJDIr1
-	 w0RF0CzwXVmi3zeg5TZ5UJ2qRuU2XKnzIlegnnfct1N7t8f5jUTu67MhbmkOCpoxYuw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=zFG6xCeYKfvxLUqELSYRwZ/jS8iBtnI56839fVy6B8o=;
+	b=KKjn+tDIg+ImM9U6O0fKVxBUUqkC7hkMwzg0wIf0rhzNzJEXNVoCdMDoQyxSPowQYmoS
+	 sEigDCEAesUK4M69e1GWDWjESl/ncDB8SACXVwXp7hbFeebhtKpzWgnpqY93KbSTz5Pvg
+	 xUzWN1c6q1orw26NRIKroar8g8qsDfEW+NdxdUMjgyTnGuSSn951yR+uqxCugqHTjWS1L
+	 nyQNiKQqFIviLZtqydyw77+FIfnndwibn6AxaujKyQ1h9LJ5n62/L6n+sQaRaGqrIuH1k
+	 nzXI+wnRxsF/PNgheRaPly37xvaojRkD2Hl9LmRBjA7Q2V+uh5meRr8R+ODBhHAGijw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="j6R/N8JR";
-	arc=none smtp.remote-ip=209.85.160.54
-Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y+c8C0gx;
+	arc=none smtp.remote-ip=209.85.160.42
+Received: from mail-oa1-f42.google.com (mail-oa1-f42.google.com [209.85.160.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89BE8606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:17:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89BE8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D69606A684
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:17:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96D69606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j6R/N8JR
-Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-517cc40aeabso657054fac.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:17:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y+c8C0gx
+Received: by mail-oa1-f42.google.com with SMTP id 586e51a60fabf-483d290f398so783044fac.2
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:17:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798006652; x=1798611452; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/BmKwOqALn6ak3zVnXEDq746DxMRpor2R5NVFc8iziM=;
-        b=j6R/N8JR9iX4S2Izq+0xZq+gto+nef7URVjuDBrrqMFndrQJlY497MsN7hF8GNBlkP
-         ExnYeiZYn72OiL8UG21aZ+tlXMqAV4zeObpwheNq/3BSC5XPc48xJL1BMTIXnV6NmCeT
-         Ibw0Svcr/4Ftl4Z1MHzRmm3MaUYccm+Xkowl9LaUWo91zotp1IWmrV/C+AzIkkLWbD3Q
-         yo1PesIxDVUfcQs1Dkqf+FN258tgD941gGrtyocx8T6YhcrS0bGkKDKrEvffc91UrYsP
-         /YyrdqBWEhVirW/1UAtf6OUcgrFNrSL6qZPKo95HHbb1wNSzqWjaN19xKJD4eWx6++6Q
-         4UBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798006652; x=1798611452;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798006654; x=1798611454; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/BmKwOqALn6ak3zVnXEDq746DxMRpor2R5NVFc8iziM=;
-        b=yNLEBm9J/Pvx11OnVP0xUauxzjGW9RLXdQnuiawceiu+Hk8dKMh/k8E7yeZsJh5Hpp
-         Zfmar9olsojfdvONU+K92Z7y4uZcggHjDqkyuD17sJrlrqfj7+2EPY6x1CexGdZHALdR
-         hVPbUK1KQt9OHVCu+81F8DG7xOHNlHpfR1o0Hi/dZyI5Xz2si40gKvWVgamBXe8jQ/Jv
-         BblbRZQa5WU3dTCrktcFQY9KOvtIeWL5C2wcqVh1kn6pejfvlPDCmjennTJhTee71zeW
-         Plem/RO9iL/196KRDKEmaslC+kRHQXDXtpRIeE9EBT2kZury3QKp8Ktpt4JeZfdpbJj9
-         acuQ==
-X-Forwarded-Encrypted: i=1; AL+hErH4LYA8yRVshap8ACiDQaVddL+vl2Z8QWiAoN8DhN7nD/7814wNbFQXu9D8dOEMX8QcjgrRykxrwzN/cKY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEeMENzU8YlfVnP4mem3/6jxXrkIo8khqlwNr7ob6PYQXjuWdq0
-	s/2ga2TsqyLDOagu2lamnQ8T8MWqnd1LrdPkOUZrpQ7PLmRnZEFT+9AASdxzsw==
-X-Gm-Gg: AZFdTZflf7dlHMw5cKSf7PyTJ28meWNrFS5UBfzdLB2i1kReYNR7wxNv/HJvEs2Dxzl
-	kkjr7/v+YqKxkcdRHSW6KFl0LSjvBpKM2tLaCev1WCxd21LlySJskIzKjKTqBLDMOaKtsz59hwC
-	WzDB0dy5yLF103s6KUzL3G77AToBJqv7YQw3q+uyC6/ibeF46bM1Tq4cf/fLwwPpyiGG8f0uGrR
-	y1C0MR9K5pzpa9VTPUb/ozW8CwOX+Pl9tyMu3gPVe1efirhFm1NMb9uW70FHFiQCn/AQyuH2wMF
-	yL39qXMzcZjXIkm+l+K0A85ZA2MidUDrFymGehHX+ZxkE7F8YYu6dwxYGimz25kRlfJ5v/z7/79
-	f/I/Jyr3ASAsMnBLQxU+lDpqZQHIUqLVUPtQl9FFctcMZGleg2/CVij2YcZWd+pQfNqam6chGHw
-	NEiWVoE4Fz2T0U/xGFZXo9GtlALQ/5t2/GqAQpeEALrnRvBmTHFH03PCVD1PPLGHV4cWihF3ZCw
-	h+xqpsSAGYOxfXDBcpJL77cJrRn8I0GGUN9HO77qRN/yeZnkBpbfFtc+4Lqr/ntNGE6kguSKdad
-	Y1c76Tq8+6wIEjfwmYV8tT+UUHaJM/AcxUrrEhQjBPQRP/VizlmCiLdBInSk3pHXIxstVK7opRY
-	/QneMV5E0ijTcLvqc5zLtpK2Ziy384P79Mjo+gFKjWC/73di7QdR5tCFs1SPNXbfawNs6lYUl08
-	PC/K1O1ZYLd1Jy
-X-Received: by 2002:a05:6870:3191:b0:513:801:5c5c with SMTP id 586e51a60fabf-51a781e2bbdmr3929208fac.31.1798006652483;
-        Tue, 22 Dec 2026 22:17:32 -0800 (PST)
+        bh=zFG6xCeYKfvxLUqELSYRwZ/jS8iBtnI56839fVy6B8o=;
+        b=Y+c8C0gxulUMV2Z3PpZGG2abSVNxvSERFdKuSuRQsrytXekEyD48lOk3rcKNWZT0m+
+         4gpDBqQSs3EYKhYJhw3PyqkxbTpx8FbYMNfmR3nhILqh4f+voMntFZQegsSHXELHFXh7
+         MYd1LfAEGWYhUIaLEPpB8gycm/c8sJalbOHN8ekAG+BXukgbKAJ+eb5YUydBV64e2YKl
+         +yXHMyzt5D2fen8LhaRGKgq4/F5vz5TNHsnvSSMMIKQwTEN7lhnCOtcFe5U1614fq0Pf
+         7oHfpojmq78VZ9q3J2kospuFSitLe5HGYROtWIIK7Ff6bY4g3sB0k7w38yP3m0gNfIcS
+         iIbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798006654; x=1798611454;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zFG6xCeYKfvxLUqELSYRwZ/jS8iBtnI56839fVy6B8o=;
+        b=Bz9QvcXVmRlPzaGxNcmU0Bpudxf7xbxXHHFCQ90ubhJWN6HtZ/mkmEL71kRhgRItIJ
+         Ux03H9KwbZktBfYwbfSqpPOkCs6eDmwUO/vgyxJ3d5xPnNK6QTV90ZtUajp6WORUg56z
+         xcKeH+eLXoveBfZx4mY3ZvmLsPBqW5lXBZ6JqsVhO2CNIdX3gjZD/d2unzUP9T1NXWDU
+         4DFxXOxJQonNJyMF7x19lM5OC1dIPt0W74uJcqptDDTvKm+8GeMYB5Wsd/dnyRi9MuFS
+         ZAbi/lwaFsVu8SsMB2+PaldCJ/JPFbFh94ky8LOQVw22+UMvwjSZMN2eKX3FgG96/Lzs
+         MpOw==
+X-Forwarded-Encrypted: i=1; AL+hErF6XaOEqKGJ8DH41KMFAMHXTWxWKQGsyOiy4JXM6GNMTbHa2EJAvq2hBL8d+l7VuzY0K+OiVyWNTUTLbQE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9qhYTDIx22K+EQV/zWHk/udp+jCNmt4ZS56Mai1Wq9n9LNCqr
+	T/WOAkIpBp+XiJMfB8+9AVpb52POTrAa53favpT8OS8rWlN+UGpPhi/l
+X-Gm-Gg: AZFdTZfqeoaxYMDzeh8eDoM/OLx1JOB4aHTqj/YZvkV0xk85PiosDwLnjBy0WenEOdu
+	x9N4ZuO17itnCgBOya3Uma0pmDSQTjPI7Icuh8URDvF6IrjmLziZaBs80e9p1R1YhWanqLVQm2f
+	w/0PmxSms6JXaeJCCirN5E+Sp3IwHelowrsfCMiupOia/xfI5hFSzM40xnTbvqcxzb1pgchy3k1
+	x6Cg1QXJQza8whR1HblHyteElKbjhQrbhwWLUjDe1iVSgU54FZU8iuajNWf1wr3XmBfG5b0T8mx
+	b6QlRuVDiPabYhF/r2hqcn9LWzyQpj1zXrq7oYI67tmnalDM6+V72O8XmbCKLwUikjdt+sRwuVW
+	XK5YVbTWWnhJMtfK6uhcYgbOGghoKI8LZ70pRuQV9TRtFO6XG2Qq9VHBNrvrhWu8gft1u0BpWUa
+	LPVlTFB7kReCvI4PAS7xA+c8uw4uWEibMddlY5XqLXZrsE9Qgvf6l/yR0EY8ETmvsTvQiPFvCwy
+	c/RsU0DUbYBxhhCUP3WqN+d6HNzwOX5xbhUskZsAivi1LJUXZ0Y557mx/D8omaYK4oCOskwmJhg
+	Prbxkn3uM9hLMMSGl3MoGK2+z6C5uhzZXQ0Zb1Hfdo40UZcl7L88k1eAwt0MZPFg17g5f2ZlJ3J
+	ZMT8sh/WrSygfOA7TlQQdkIa8S2c3Yvc0/p8nYvMMU7gG/wkTlcUobM7IQYCNXusFqLDbmmhbQy
+	0kIBuhlueqBaUc
+X-Received: by 2002:a05:6871:e7c9:b0:4b6:4d25:7fe6 with SMTP id 586e51a60fabf-51a778113d9mr4134489fac.24.1798006654536;
+        Tue, 22 Dec 2026 22:17:34 -0800 (PST)
 Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5120b71c487sm11282617fac.15.2026.12.22.22.17.30
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5120b71c487sm11282617fac.15.2026.12.22.22.17.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 22:17:31 -0800 (PST)
+        Tue, 22 Dec 2026 22:17:34 -0800 (PST)
 From: Yuho Choi <oss.patchbox@gmail.com>
 To: Ulf Hansson <ulfh@kernel.org>
 Cc: Frank Li <Frank.Li@nxp.com>,
@@ -92,10 +93,12 @@ Cc: Frank Li <Frank.Li@nxp.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH 0/2] pmdomain: imx: Unregister the power domain devices on errors
-Date: Wed, 23 Dec 2026 06:15:33 +0000
-Message-ID: <20261223061723.2810326-4-oss.patchbox@gmail.com>
+Subject: [PATCH 1/2] pmdomain: imx: gpc: Unregister the domain devices on errors
+Date: Wed, 23 Dec 2026 06:15:34 +0000
+Message-ID: <20261223061723.2810326-5-oss.patchbox@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261223061723.2810326-4-oss.patchbox@gmail.com>
+References: <20261223061723.2810326-4-oss.patchbox@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,33 +110,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The GPC and GPCv2 drivers register one platform device for each power
-domain, but never unregister them. When a later step of the probe fails,
-the devices that were already added keep using the regmap that is gone.
+imx_gpc_probe() adds a platform device for each child of the pgc node.
+When a later child fails, or when the driver is unbound, the devices that
+were already added stay registered. They use the regmap of the GPC
+device, which devm has freed by then, for the next power transition.
 
-An LLM helped write and run the reproduction tests.
+Unregister them with a devm action, which runs before the regmap is
+released.
 
-Tested on next-20261221 with KASAN, on the QEMU arm "virt" machine with
-test-only device tree nodes whose registers are plain RAM. A test-only
-kprobe makes adding the second domain device fail. Before, on i.MX6Q the
-next probe fails with "cannot create duplicate filename" (-17), and on
-i.MX7D the first domain hits:
+Fixes: 721cabf6c660 ("soc: imx: move PGC handling to a new GPC driver")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+---
+ drivers/pmdomain/imx/gpc.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-  BUG: KASAN: slab-use-after-free in regmap_update_bits_base
-
-With the patches the next probe works in both cases. Nothing was tested
-on real hardware.
-
-Yuho Choi (2):
-  pmdomain: imx: gpc: Unregister the domain devices on errors
-  pmdomain: imx: gpcv2: Unregister the domain devices on errors
-
- drivers/pmdomain/imx/gpc.c   | 11 +++++++++++
- drivers/pmdomain/imx/gpcv2.c | 10 ++++++++++
- 2 files changed, 21 insertions(+)
-
-
-base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+diff --git a/drivers/pmdomain/imx/gpc.c b/drivers/pmdomain/imx/gpc.c
+index 5e70997eb135..30c52b1fc31a 100644
+--- a/drivers/pmdomain/imx/gpc.c
++++ b/drivers/pmdomain/imx/gpc.c
+@@ -417,6 +417,11 @@ clk_err:
+ 	return ret;
+ }
+ 
++static void imx_gpc_unregister_domain(void *pd_pdev)
++{
++	platform_device_unregister(pd_pdev);
++}
++
+ static int imx_gpc_probe(struct platform_device *pdev)
+ {
+ 	const struct imx_gpc_dt_data *of_id_data = device_get_match_data(&pdev->dev);
+@@ -512,6 +517,12 @@ static int imx_gpc_probe(struct platform_device *pdev)
+ 				platform_device_put(pd_pdev);
+ 				return ret;
+ 			}
++
++			ret = devm_add_action_or_reset(&pdev->dev,
++						       imx_gpc_unregister_domain,
++						       pd_pdev);
++			if (ret)
++				return ret;
+ 		}
+ 	}
+ 
 -- 
 2.56.1
 
