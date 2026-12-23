@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797999073;
-	b=FiwHpXWC7XxYFZYD6vVgV4n0eSftNzixMDIueCBIgWlq49b4P+uQ6zFCnbdk4DEcAlIa
-	 R4qjUfcSLsk/7GrocK7j4ZHtnzz9NaYUPDnWtCYLSrivB2pCTcO2uP1WKnn+HhRoEiOsO
-	 v46PA6mEvfkvJNaveRkicRE0MbBWnlEIgz00i899DiHT7WFvF7Q6ugGf6Hdh7g+iWxzD5
-	 luQXJF0DdbMVgzbjGPHbtW/+wj+dmq402dIoA7Ancl0nx3nSOfp0EtQKpZVPlpFaFe/ON
-	 XnGFkgeGdqn9kfAfWQ5ZHG/gW1Fww4gh+dfOBOdZDEgkJAXj20xARGkvfFdZTWIRfCg==
+	t=1797999077;
+	b=sMW8ozS7h77bYwN99lVkuN9OJTePTCnx1hINcdh1JzGr0Eds09Ut/kElZ6GghevsoBIo
+	 Qiu/R9r6G3fOeGJSV8Dxe/18ohoRa+i29zDMDXYYAUvGo3am14X8+nCqwd4+oWwX0I1ah
+	 wnl/J+DLUoESbBaR95XYxSKKDdOh0VnFOourCUKc020nFA6me6iwQIVEm5SJi2FzB1xoY
+	 vUKNYpQshsr/u99kprQg6aOAHy0bOlE4fv1AwJFrjeSDHZZ8aA/MKaOGgVuAnqzz1yQIX
+	 K+AdN23anmzEeetEqTIymN0Ns0jNiUNRPlvvJhZbzKDxIK+/3Y7mBq67yjMVAx2kdsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797999073;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797999077;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=UY6D2wJ8bOsyXSlB3EBWsB6tCm+daKcPxaEi08Q+LcU=;
-	b=GQ5CRJlBbgxoaM7k2jgmACNJZ/QaUDudL7pjlzZl4dTmakSLrvmoR5UjFxpqOxdAtqzU
-	 X0rXeYgV6IjDVSanvQqRpRLehNMJHCRZ7kl8ph0LY/4xsL0wtMLS8LR62fKYu6c/FIXyy
-	 UrR5Ft73xBS/WsmE+yW3Bl+iFyNrZUU8LbAw41cQy/k5pV5oF+M+hUbAO/uW/zR7CyjxM
-	 pUgeE8MIr2FpGyQm0cZ1ZMIyT9ET19FcjVZkGU834f5f8V6xV7S7qtoazYLauKlnAyNrT
-	 4iYZWryqtdwRO1c0/xV2fPyMb5wh58K9eCp+KuweRk9Ky/8VmwPjeOUxDuk2FSJPcGQ==
+	bh=V9i6IjJPBkJuijljFj/fdIwh3pru8AUA/bhW4n0DL7M=;
+	b=gsMjRPGv5YgSGO2DtFwegOoU7uO0wMoKkgbW3GV+b/nHOqaWhsq1jo1SHtBMbCvRfVCV
+	 Y1ft3Dz6WKmauMv/PLg3rNhBmosFW3yHCH+IZyVMwXUP8hx/dtmEDvjqlM+ivj+kFNs9z
+	 18DKZAaJeiSzeKx4Hgo1QSuin/teU8mFbHyX+S7p48dbAaI7Ib/9/lNpL7JwyS8+ScphU
+	 mrpw/vKUs36WtQNa6YVH+929xD6M0yTBBSmzN08DtVXN6XF5iPE3wEqHU01GPQ3ENGKbY
+	 jgT3hYicCzFxY0yggklnwZ+gVSDBeGwvEgkgTraoVk8BNi9rCxIcqTs4wkbzepAuR1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VjzU9doq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZJ1HCn0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4DB2606A684;
-	Wed, 23 Dec 2026 04:11:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2B0360A260F;
+	Wed, 23 Dec 2026 04:11:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VjzU9doq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DDEF1F000E4;
-	Wed, 23 Dec 2026 04:11:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZJ1HCn0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21DE91F000E8;
+	Wed, 23 Dec 2026 04:11:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797999073;
-	bh=UY6D2wJ8bOsyXSlB3EBWsB6tCm+daKcPxaEi08Q+LcU=;
+	s=k20260515; t=1797999077;
+	bh=V9i6IjJPBkJuijljFj/fdIwh3pru8AUA/bhW4n0DL7M=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VjzU9doqBUANKqIUVfc7uwZ0HDAjo6mtFU/jRuXIKImoMYvqS8E10vqF+FZBGiIRX
-	 L3bEf3zxROlkRbzEksWO0O+tuQnr9Ijr3zB4lsipvwgZ3FF+GVL8HScz0o8VLn9YgY
-	 9X3PPUZb2OgrmtMDBk5u/CyXqrptQ5rBSE3pEQT/ND+qaxCom9ihk5W0TMWuZHfeFm
-	 ajNVsEkeWCMQhzB9zn3jm/YYEhmoP2f27zVgeQm75VeaMblmU/B7Xg6Y858NPVvWMC
-	 Hffdlt8ue+9mW0MNkBr10KmesVuNYzgbsQikPNvXjKP8K4WhQDVvnctLRAiEu7sSEP
-	 XAhwI3g9ACaMQ==
-Subject: Re: [PATCH net-next v19 11/13] dpll: sit9531x: add support to adjust
- output phase
+	b=YZJ1HCn0cCK46cMIM5TNsVCOv5WLMwGDqHhWy6tdM0YhKlnpKQIh3QW0agUNzzV4L
+	 +Yd7ipAAURStmxHJkKGYJMU/M+A9wOjwnaIkDem9o8gl1NOUGXpy2Yf7fLTHhZRlHw
+	 ZqHxKeij+PTYkFa+Q0Ek19B0tp5yHoGTrFRN4Ni01/wV0DbV3RkpANNMJkCum6OSDG
+	 wwfXYR0KkPMKHmZIaGAw6Nchz15K1RAw9y3141moNchRvMQ/1vGd7z1F9MQbYTmdCS
+	 KAiOTQcIWMU3I+87UR6KigtUE7pDj8Q3j8GjfTI4uzjVNJyuk+bkol+zu/Em2IfCRe
+	 flQcpLiQgeL7g==
+Subject: Re: [PATCH net-next v19 13/13] dpll: sit9531x: model the inter-PLL
+ sync line as a pair of pins
 From: netdev-bot+sashiko@kernel.org
 To: arouhi@sitime.com
 Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
@@ -54,10 +54,10 @@ Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
  Oleg.Zadorozhnyi@devoxsoftware.com, netdev@vger.kernel.org,
  devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 04:11:11 +0000
-Message-ID: <179799907166.179043.5147956884311481692@kernel.org>
-In-Reply-To: <20261218225925.63198-12-arouhi@sitime.com>
-References: <20261218225925.63198-12-arouhi@sitime.com>
+Date: Wed, 23 Dec 2026 04:11:15 +0000
+Message-ID: <179799907565.179043.3078665100776371331@kernel.org>
+In-Reply-To: <20261218225925.63198-14-arouhi@sitime.com>
+References: <20261218225925.63198-14-arouhi@sitime.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,10 +71,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+Critical: 0 · High: 0 · Medium: 4 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -82,322 +82,595 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] dpll: sit9531x: sit9531x_output_freq_set() rollback can
-  corrupt divo_old
-- [Medium] dpll: sit9531x: sit9531x_dev_stop() skips pending flushes
-  before flush undo
-- [Low] The output pins advertise DPLL_A_PIN_PHASE_ADJUST_GRAN = 1 ps,
-  but the hardware does not have a 1 ps grid.
+- [Medium] This patch registers the INTSYNC destination pin on PLLA/C/D
+  and the SYNCOUT source pin on PLLB.
+- [Medium] When PLLB's priority table lists INTSYNC, the driver logs a
+  warning in sit9531x_dev_state_fetch() ("that slot is not used") and…
+- [Medium] This patch filters INTSYNC out of PLLB's prio_mask in
+  sit9531x_prio_mask_build(), so every table built from the mask by…
+- [Medium] dpll: sit9531x: sit9531x_dpll_intsync_dst_state_on_dpll_set()
+  fails on HO error
+- [Low] dpll: sit9531x: INTSYNC dst pin capabilities include unregistered
+  PLLB
 
 --
 
-dpll: sit9531x: add support to adjust output phase
+dpll: sit9531x: model the inter-PLL sync line as a pair of pins
 
-This adds phase_adjust_get and phase_adjust_set for sit9531x output pins.
-The delay is programmed as a count of VCO cycles plus a 3-bit field of
-30 ps steps. Pending re-times and flushes after a rate change, and failed
-writes, are retried from the poll and at removal.
-
-> diff --git a/drivers/dpll/sit9531x/prop.c b/drivers/dpll/sit9531x/prop.c
-> index bae64abaea937..9540cc45932c5 100644
-> --- a/drivers/dpll/sit9531x/prop.c
-> +++ b/drivers/dpll/sit9531x/prop.c
-
-[ ... ]
-
-> @@ -194,6 +195,24 @@ sit9531x_pin_props_get(struct sit9531x_dev *sitdev,
->  		props->dpll_props.capabilities =
->  			DPLL_PIN_CAPABILITIES_STATE_CAN_CHANGE;
->  		curr_freq = 0;
-> +
-> +		/*
-> +		 * A delay fits one output period, which a rate change moves;
-> +		 * the core keeps pin limits fixed, so a known running rate and
-> +		 * the listed rates give the range below, the longest period,
-> +		 * and a request beyond the running period is refused.
-> +		 */
-> +		props->dpll_props.phase_range.min =
-> +			-SIT9531X_OUT_PHASE_ADJ_MAX_PS;
-> +		props->dpll_props.phase_range.max =
-> +			SIT9531X_OUT_PHASE_ADJ_MAX_PS;
-> +		/*
-> +		 * The grid is whole VCO cycles plus 30 ps steps. A VCO period
-> +		 * is rarely a whole number of ps, so no phase_gran fits; a
-> +		 * request within the output period goes to the nearest grid
-> +		 * point, and the getter reports what was programmed.
-> +		 */
-> +		props->dpll_props.phase_gran = 1;
-
-[Severity: Low]
-Should phase_gran be left at 0 here instead of 1?
-
-The dpll.yaml spec defines phase-adjust-gran as "Granularity of phase
-adjustment, in picoseconds. The value of phase adjustment must be a
-multiple of this granularity." The comment just above says no
-granularity fits the grid. sit9531x_output_phase_encode() rounds every
-request to the nearest coarse/fine point, so a set of X ps can read back
-as some other value.
-
-dpll_msg_add_pin_props() only sends the GRAN attribute when phase_gran is
-non-zero, and the core skips the multiple check when it is 0. With 0 the
-driver would accept exactly the same requests, and the pin would not
-advertise 1 ps resolution.
-
-The advertised range has a similar mismatch. When no
-supported-frequencies-hz is listed, ranges[0].min is 1 Hz, so max_ps
-comes out as 1e12 - 1. That is above S32_MAX, so the pin keeps
-advertising +/-S32_MAX ps (about +/-2.1 ms). But
-__sit9531x_output_phase_adjust_set() in core.c refuses anything at or
-above the running period:
-
-	if (!retime &&
-	    abs(phase_ps) >= mul_u64_u64_div_u64(divo, 1000000000000ULL, fvco))
-		return -ERANGE;
-
-sit9531x_dpll_output_pin_phase_adjust_set() then turns this into -EINVAL
-with "Phase adjust is longer than the output period". At a 10 MHz running
-rate, every request above 100000 ps is refused, even though it is inside
-the advertised [min, max].
-
-Looking only at the published pin attributes, is there a way for userspace
-to tell which values will be accepted, or which can actually be reached?
-
-[ ... ]
-
-> @@ -355,6 +374,21 @@ sit9531x_pin_props_get(struct sit9531x_dev *sitdev,
->  		ranges[j++] = f;
->  	}
->  
-> +	/* An unknown running rate leaves a delay read unfolded: no bound */
-> +	if (j > 0 && dir == DPLL_PIN_DIRECTION_OUTPUT && !xo &&
-> +	    index < sitdev->info->num_outputs && sitdev->out[index].freq) {
-> +		u64 lo = sitdev->out[index].freq, max_ps;
-> +
-> +		for (i = 0; i < j; i++)
-> +			lo = min(lo, ranges[i].min);
-> +		/* A delay read at any of these rates is within its period */
-> +		max_ps = div64_u64(1000000000000ULL, lo) - 1;
-> +		if (max_ps < SIT9531X_OUT_PHASE_ADJ_MAX_PS) {
-> +			props->dpll_props.phase_range.min = -(s32)max_ps;
-> +			props->dpll_props.phase_range.max = max_ps;
-> +		}
-> +	}
-
-[ ... ]
+This commit models the internal inter-PLL sync line (INTSYNC) of the
+SiT9531x as a pair of pins. PLLB gets a source pin and the other PLLs get
+a destination input pin, and both pins are typed INT_OSCILLATOR. It adds
+the enable and disable sequences for the line (page-0 global enable plus
+the PLLB EXT page divider) and drops INTSYNC from PLLB's priority mask. It
+also extends resume to re-read the line owner, output rates and delays.
 
 > diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c
+> index 51b3730d625bd..934f2a949d3a9 100644
 > --- a/drivers/dpll/sit9531x/core.c
 > +++ b/drivers/dpll/sit9531x/core.c
-> @@ -2077,26 +2542,103 @@ int sit9531x_output_freq_set(struct sit9531x_dev *sitdev, u8 out_idx,
->  		return rc;
+> @@ -981,6 +981,8 @@ static bool sit9531x_prio_src_live(const struct sit9531x_dev *sitdev, u8 src)
+>  {
+>  	u8 index = sit9531x_hw_src_input(src);
 >  
->  	rc = sit9531x_output_divo_write(sitdev, out_idx, divo, &back);
-> -	/* NVM update and loop lock */
-> -	ret = sit9531x_prg_commit(sitdev);
-> -	if (!rc)
-> +	landed = !back && !out->divo_torn;
-> +	divo_in = !rc;
-> +	if (!rc && retime) {
-> +		rc = sit9531x_output_phase_bytes_write(sitdev, out_idx,
-> +						       new_bytes, old_bytes,
-> +						       &bytes_back);
-> +		if (rc) {
-> +			divo_back = bytes_back &&
-> +				!sit9531x_output_divo_write(sitdev, out_idx,
-> +							    old_divo, &back);
-> +			landed = !divo_back;
-> +		} else {
-> +			bytes_in = true;
-> +		}
-> +	}
-> +	/* Leave PRG_CMD; the bank update only for a divider that changed */
-> +	ret = landed ? sit9531x_prg_commit(sitdev) :
-> +		       sit9531x_prg_relock(sitdev);
-> +	if (landed && divo_in)
->  		sit9531x_output_divo_unapplied(sitdev, out_idx, old_divo);
->  	if (ret && !rc)
->  		rc = ret;
-> -	if (rc)
-> +	if (rc) {
-> +		/* A divider written back keeps the delay held for it */
-> +		s32 delay = out->divo_torn ? held : phase_adj;
-> +
-> +		if (bytes_in ||
-> +		    (encoded && !retime && divo_in && out->retime_pending)) {
-> +			/* The bytes wait for their small-change update */
-> +			out->retime_ps = delay;
-> +			out->retime_pending = true;
-> +			out->phase_stale = true;
-> +		} else if (encoded && !retime && divo_in) {
-> +			out->phase_adj = delay;
-> +			out->phase_armed = delay != 0;
-> +			out->phase_stale = false;
-> +			out->phase_none = false;
-> +		} else if (retime && landed) {
-> +			out->retime_ps = held;
-> +			out->retime_pending = true;
-> +			out->phase_stale = true;
-> +		} else if (encoded && landed) {
-> +			out->phase_stale = true;
-> +		} else if (beyond && landed) {
-> +			out->phase_stale = true;
-> +		}
-> +		if (landed)
-> +			chan->flush_pending = true;
->  		return rc;
-> +	}
-> +
-> +	/*
-> +	 * The delay bytes take the small-change update, then the flush: bytes
-> +	 * written now, or a pending delay whose bytes the part already holds.
-> +	 */
-> +	if (bytes_in || (out->retime_pending && encoded)) {
-> +		ret = sit9531x_outsys_debug_open(sitdev);
-> +		if (!ret) {
-> +			ret = sit9531x_write_u8(sitdev,
-> +						SIT9531X_REG_PRG_DIR_GEN,
-> +						SIT9531X_SMALL_UPDATE_CMD);
-> +			sit9531x_outsys_debug_close(sitdev);
-> +		}
-> +		owed = ret != 0;
-> +	}
+> +	if (index == SIT9531X_INTSYNC_PIN_ID)
+> +		return sit9531x_intsync_driven(sitdev);
+>  	if (index >= sitdev->info->num_inputs)
+>  		return true;
 >  
-> -	/* Flush the output phase so the new DIVO starts aligned */
->  	rc = sit9531x_output_phase_flush(sitdev, pll_idx);
-> -	if (rc) {
-> +	if (chan->flush_pending)
->  		dev_warn(sitdev->dev,
-> -			 "out%u: rate changed but the divider phase was not realigned (%d)\n",
-> +			 "out%u: rate changed but the divider phase was not realigned (%d), the poll retries it\n",
->  			 out_idx, rc);
-> -		rc = 0;
-> +	else if (rc)
-> +		dev_warn(sitdev->dev,
-> +			 "out%u: rate changed, the flush left something to put back (%d)\n",
-> +			 out_idx, rc);
-> +	if (encoded) {
-> +		out->phase_adj = phase_adj;
-> +		out->phase_armed = phase_adj != 0;
-> +		out->phase_stale = false;
-> +		out->phase_none = false;
->  	}
+> @@ -1147,7 +1149,10 @@ static void sit9531x_prio_mask_build(struct sit9531x_dev *sitdev, u8 pll_idx,
+>  		src &= SIT9531X_PRIO_NIBBLE_MASK;
+>  		chan->prio_srcs[slot] = src;
+>  		src_canon = sit9531x_prio_src_canon(sitdev, src);
+> -		if (!sit9531x_prio_src_usable(src))
+> +		/* INTSYNC in the table of PLLB, which generates it: not used */
+> +		if (!sit9531x_prio_src_usable(src) ||
+> +		    (pll_idx == SIT9531X_INTSYNC_SRC_PLL &&
+> +		     src == SIT9531X_PRIO_SRC_INTSYNC))
+>  			continue;
 >  
-> -	sitdev->out[out_idx].freq = div64_u64(fvco + divo / 2, divo);
-> -	sitdev->out[out_idx].freq_stale = false;
-> +	/*
-> +	 * A delay beyond the range was not re-timed and now decodes against the
-> +	 * new divider.
-> +	 */
-> +	if (beyond)
-> +		out->phase_stale = true;
-> +
-> +	out->freq = div64_u64(fvco + divo / 2, divo);
-> +	out->freq_stale = false;
-> +	/* Not latched: the poll writes the delay again, then the update */
-> +	out->retime_pending = owed;
-> +	if (owed) {
-> +		out->retime_ps = phase_adj;
-> +		out->phase_stale = true;
-> +	}
->  
->  	return 0;
->  }
+>  		mask |= BIT(src_canon);
 
 [Severity: Medium]
-Can the put-back of old_divo here record the wrong divider in
-out->divo_old?
+This removes INTSYNC from PLLB's prio_mask. The raw code is still stored
+in chan->prio_srcs[] just above. Can that make
+sit9531x_prio_activesel_pick() switch PLLB's reference when nobody asked
+for it?
 
-By this point the first sit9531x_output_divo_write() has put the new
-divo in the DIVO registers and cleared out->divo_torn. No bank update
-has been issued yet, so the output still runs old_divo. When the
-phase-bytes write then fails and rolls back cleanly, the second
-sit9531x_output_divo_write() call reads its old_bytes from the
-registers. Those now hold the new divo, not old_divo.
+sit9531x_prio_table_commit() passes the unfiltered table as old and the
+mask-built table as new:
 
-Suppose that second write fails partway and its rollback fails too.
-The torn path in sit9531x_output_divo_write() finds divo_torn clear,
-stores old_bytes (the rejected divider) in out->divo_old, and sets
-divo_torn and bank_pending. divo_back is false, so landed stays true.
-sit9531x_prg_commit() then writes out->divo_old back and issues the
-bank update. That latches the rate this call is about to report as
-failed, instead of the one the output was running.
+	sel = sit9531x_prio_activesel_pick(sitdev, chan->prio_srcs,
+					   srcs, sel, routed, idle);
 
-If sit9531x_prg_commit() fails before it reaches this output, the
-wrong value also sticks. sit9531x_output_divo_unapplied() returns
-early because divo_torn is already set, so the real old_divo never
-replaces it. From then on sit9531x_output_divo_read() reports the
-rejected divider, and the next sit9531x_prg_retry() commits it.
+and the pick does:
 
-Should the put-back path set out->divo_old to old_divo explicitly when
-it tears? Or should it take the running divider as an argument rather
-than reading it back from the registers?
+	top = sit9531x_prio_top_live(sitdev, srcs);
+	if (top != SIT9531X_PRIO_SRC_NONE &&
+	    (idle || top != sit9531x_prio_top_live(sitdev, old)))
+		return sit9531x_prio_table_code(sitdev, srcs, top);
+
+After the sit9531x_prio_src_live() change above, INTSYNC counts as live
+whenever the record shows PLLB driving the line. Suppose PLLB's table lists
+INTSYNC above its best live input Y. Then top_live(old) is INTSYNC and
+top_live(new) is Y, so the pick latches Y even when idle is false.
+
+The selector only switches on loss of signal, so PLLB may be tracking a
+lower live input X. A prio or state request on an unrelated PLLB input
+then goes through sit9531x_prio_table_apply()->sit9531x_prio_table_commit()
+and moves PLLB from X to Y.
+
+This breaks the behaviour from the earlier commit "dpll: sit9531x: add
+support to get and set priority on input pins": while the best live source
+stays the same, the PLL is not moved. Before this patch INTSYNC was in
+both tables, so the two tops matched and the routed source was kept.
 
 [ ... ]
 
-> @@ -3433,8 +4194,37 @@ static void sit9531x_dev_stop(struct sit9531x_dev *sitdev)
->  		if (sitdev->loops_open)
->  			dev_warn(sitdev->dev,
->  				 "output loops left unlocked at removal\n");
-> -	} else if (sitdev->outsys_key_pending) {
-> +	}
-> +	for (i = 0; i < sitdev->info->num_outputs; i++) {
-> +		if (!sitdev->loops_open && !sitdev->bank_pending)
-> +			sit9531x_retime_retry(sitdev, i);
-> +		if (sitdev->out[i].retime_pending)
-> +			dev_warn(sitdev->dev,
-> +				 "out%u: pending delay not applied at removal\n",
-> +				 i);
-> +	}
-> +	/* Last: a re-time opens the debug key again */
-> +	if (sitdev->outsys_key_pending)
->  		sit9531x_outsys_debug_close(sitdev);
-> +	for (i = 0; i < SIT9531X_NUM_PLLS; i++) {
-> +		if (!sitdev->loops_open && !sitdev->bank_pending &&
-> +		    !sitdev->flush_ctrl_pending && !sitdev->flush_arm_pending)
-> +			sit9531x_flush_retry(sitdev, i);
-> +		if (sitdev->chan[i].flush_pending)
-> +			dev_warn(sitdev->dev,
-> +				 "PLL%c: output dividers left unaligned\n",
-> +				 'A' + i);
-> +	}
-> +	sit9531x_phase_flush_undo_retry(sitdev);
-> +	if (sitdev->flush_ctrl_pending)
-> +		dev_warn(sitdev->dev,
-> +			 "phase flush trigger source select not put back\n");
-> +	for (i = 0; i < SIT9531X_NUM_PLLS; i++) {
-> +		if (!(sitdev->flush_arm_pending & BIT(i)))
-> +			continue;
-> +		dev_warn(sitdev->dev, "PLL%c: on-demand phase flush left %s\n",
-> +			 'A' + i,
-> +			 (sitdev->flush_armed & BIT(i)) ? "parked" : "armed");
+> @@ -3667,6 +4239,12 @@ static int sit9531x_dev_state_fetch(struct sit9531x_dev *sitdev)
+>  		return rc;
 >  	}
->  	mutex_unlock(&sitdev->multiop_lock);
->  }
+>  
+> +	/* A profile error: the next table write drops the slot */
+> +	b_srcs = sitdev->chan[SIT9531X_INTSYNC_SRC_PLL].prio_srcs;
+> +	if (sit9531x_prio_table_lists_intsync(b_srcs))
+> +		dev_warn(sitdev->dev,
+> +			 "PLLB's priority table lists INTSYNC, which PLLB generates; that slot is not used\n");
+> +
 
 [Severity: Medium]
-Is the ordering here the reverse of what the poll does?
+The warning and the commit message ("PLLB's table listing INTSYNC is
+logged as a profile error; the next write drops it") say the slot is not
+used. Is the INTSYNC slot ever actually removed from the table latched in
+the part?
 
-The poll in sit9531x_dev_chan_states_update() calls
-sit9531x_phase_flush_undo_retry() before its per-PLL loop. Once the
-undo goes through, the pending flushes run in the same pass. Here the
-loop only calls sit9531x_flush_retry() when flush_ctrl_pending and
-flush_arm_pending are clear, but the undo retry runs after the loop
-has finished.
+sit9531x_prio_mask_build() keeps the raw INTSYNC code in
+chan->prio_srcs[]. Only a later successful table write on PLLB drops it.
+On a failed write, sit9531x_prio_table_commit() rolls back to (or keeps
+pending) a table that still lists INTSYNC:
 
-Suppose an earlier sit9531x_output_phase_flush() neither fired nor
-managed to undo. Then chan->flush_pending is left set together with
-flush_ctrl_pending or flush_arm_pending. A pending re-time above may
-call sit9531x_output_phase_flush(), which retries the undo first.
-Without one, every PLL with flush_pending is skipped here and warned
-about as left unaligned. The undo retry right after the loop then
-succeeds on the same bus.
+	memcpy(back, chan->table_pending ? chan->table_back : chan->prio_srcs,
+	       sizeof(back));
 
-Running the flush would have been fine, since
-sit9531x_output_phase_flush() retries the undo at its start anyway.
+If INTSYNC is PLLB's only listed source, prio_mask is 0 and
+sit9531x_reselect() returns early:
 
-Would calling sit9531x_phase_flush_undo_retry() before this loop too,
-and keeping the later call for an undo a flush leaves behind, match
-what the poll does?
+	if (chan->manual_input || !chan->active || !chan->prio_mask ||
+
+PLLB has no destination pin through which a rewrite could be requested, so
+the slot stays. Resume re-reads the table through
+sit9531x_chan_state_fetch() but neither warns again nor clears the slot.
+
+Meanwhile, sit9531x_dpll_intsync_src_state_on_dpll_set() in dpll.c only
+checks table_pending before enabling the line:
+
+	case DPLL_PIN_STATE_CONNECTED:
+		if (was_connected)
+			break;
+		rc = sit9531x_dpll_table_write_pending(sitdev, extack);
+		if (rc)
+			break;
+		...
+		rc = sit9531x_intsync_enable(sitdev, sitdpll->id, &owner_kept,
+					     &changed);
+
+If the part's selector uses the latched table as written, could PLLB fall
+back to INTSYNC once its real references lose signal, and so lock to its
+own output?
+
+sit9531x_intsync_driven() also loops over every PLL, PLLB included:
+
+	for (pll = 0; pll < SIT9531X_NUM_PLLS; pll++) {
+		chan = sit9531x_chan_state_get(sitdev, pll);
+		if (chan->routed_ref == SIT9531X_INTSYNC_PIN_ID &&
+		    chan->locked && !chan->ho_freeze &&
+		    !chan->stale && !chan->intsync_dropped)
+			return true;
+	}
+
+A PLLB lock to INTSYNC would then count as the line being driven, so the
+record would keep itself alive.
+
+Should the slot be cleared from PLLB's latched table before the line is
+enabled?
+
+[ ... ]
+
+> @@ -4608,14 +5206,16 @@ static bool sit9531x_dpll_pin_is_registrable(struct sit9531x_dpll *sitdpll,
+>  		if (index == SIT9531X_MAX_INPUTS)
+>  			return sitdev->ocxo_feed[sitdpll->id] !=
+>  			       SIT9531X_OCXO_NONE;
+> +		/* PLLB generates the line */
+>  		if (index == SIT9531X_INTSYNC_PIN_ID)
+> -			return false;
+> +			return sitdpll->id != SIT9531X_INTSYNC_SRC_PLL;
+>  
+>  		return sit9531x_input_pin_is_registrable(sitdev, index);
+>  	}
+>  
+> +	/* As any output, only on the PLL that drives it */
+>  	if (index == SIT9531X_INTSYNC_OUT_PIN_ID)
+> -		return false;
+> +		return sitdpll->id == SIT9531X_INTSYNC_SRC_PLL;
+>  
+>  	if (index >= sitdev->info->num_outputs)
+>  		return false;
+
+[Severity: Low]
+The INTSYNC destination pin is now registered only on PLLA, PLLC and
+PLLD. sit9531x_pin_props_get() in prop.c takes its capabilities from
+sit9531x_prop_input_caps(). That helper loops over all four PLLs,
+PLLB included. It returns PRIORITY_CAN_CHANGE | STATE_CAN_CHANGE as
+soon as any of them is on automatic input select.
+
+Take a profile where PLLB is on automatic select and PLLA, PLLC and
+PLLD are all on manual select. The pin advertises both capabilities.
+Yet sit9531x_dpll_pin_ops_get() gives it
+sit9531x_dpll_intsync_dst_pin_manual_ops on every DPLL it is
+registered with. Those ops have no prio_get, and they refuse state
+and priority requests with -EOPNOTSUPP.
+
+Nothing breaks, since such a request fails cleanly. But the
+capabilities are uAPI, and here they tell userspace the pin can be
+changed when it cannot.
+
+Could the capability computation for the destination pin skip
+SIT9531X_INTSYNC_SRC_PLL, the way sit9531x_dpll_pin_is_registrable()
+now does?
+
+[Severity: Medium]
+With these changes the INTSYNC destination pin on PLLA, PLLC and PLLD and
+the SYNCOUT source pin on PLLB are now visible to userspace. Both get
+DPLL_PIN_TYPE_INT_OSCILLATOR from sit9531x_pin_props_get() in prop.c:
+
+	if (sync_in) {
+		/*
+		 * INTSYNC destination: a reference the PLL can lock to. No pin
+		 * type names an inter-PLL line; int-oscillator, a clock made
+		 * inside the device, is the nearest.
+		 */
+		props->dpll_props.type = DPLL_PIN_TYPE_INT_OSCILLATOR;
+
+The dpll uAPI spec defines int-oscillator as "device internal oscillator".
+The commit message gives it a different meaning:
+
+    Both are INT_OSCILLATOR, the uAPI type for a clock made inside the
+    device other than an NCO.
+
+Is int-oscillator the right type for a line driven from PLLB's output?
+
+The XO pin on the same PLLs is also DPLL_PIN_TYPE_INT_OSCILLATOR. So
+PLLA, PLLC and PLLD each now show two int-oscillator input pins, and only
+the label tells them apart. Userspace that finds the internal oscillator
+by type and makes it selectable could add INTSYNC to the table instead.
+The PLL would then track PLLB.
+
+Nothing in the uAPI links SYNCOUT on PLLB to INTSYNC on the other PLLs
+either. The core keeps ops per registration and direction_get takes the
+dpll, so one shared pin with a per-DPLL direction looks possible, and so
+does a new pin type. Were these options considered? Pin type and layout
+become uAPI once released.
+
+[ ... ]
+
+> diff --git a/drivers/dpll/sit9531x/dpll.c b/drivers/dpll/sit9531x/dpll.c
+> --- a/drivers/dpll/sit9531x/dpll.c
+> +++ b/drivers/dpll/sit9531x/dpll.c
+> @@ -733,6 +762,320 @@ static const struct dpll_pin_ops sit9531x_dpll_input_pin_norate_manual_ops = {
+>  	.phase_offset_get	= sit9531x_dpll_input_pin_phase_offset_get,
+>  };
+>  
+> +/*
+> + * INTSYNC is the inter-PLL sync line: PLLB, the only PLL that generates it,
+> + * registers a source pin to drive it, and the other PLLs a destination pin to
+> + * lock to it.
+> + */
+> +
+> +static int
+> +sit9531x_dpll_output_pin_direction_get(const struct dpll_pin *pin,
+> +				       void *pin_priv,
+> +				       const struct dpll_device *dpll,
+> +				       void *dpll_priv,
+> +				       enum dpll_pin_direction *direction,
+> +				       struct netlink_ext_ack *extack);
+> +
+> +/* Caller must hold sitdev->multiop_lock. */
+> +static bool
+> +sit9531x_dpll_intsync_src_connected(const struct sit9531x_dev *sitdev,
+> +				    const struct sit9531x_dpll *sitdpll)
+> +{
+> +	return sitdev->intsync_src == sitdpll->id && !sitdev->intsync_partial;
+> +}
+> +
+> +/* Caller must hold sitdev->multiop_lock. */
+> +static int sit9531x_dpll_intsync_refresh(struct sit9531x_dev *sitdev,
+> +					 struct netlink_ext_ack *extack)
+> +{
+> +	int rc;
+> +
+> +	rc = sit9531x_intsync_refresh(sitdev);
+> +	if (rc)
+> +		NL_SET_ERR_MSG(extack, "INTSYNC source could not be read back");
+> +
+> +	return rc;
+> +}
+> +
+> +/*
+> + * The INTSYNC getters report the source record as it is: the poll re-reads a
+> + * stale record and notifies a change, so no bus access runs under dpll_lock.
+> + */
+> +static int
+> +sit9531x_dpll_intsync_src_state_on_dpll_get(const struct dpll_pin *pin,
+> +					    void *pin_priv,
+> +					    const struct dpll_device *dpll,
+> +					    void *dpll_priv,
+> +					    enum dpll_pin_state *state,
+> +					    struct netlink_ext_ack *extack)
+> +{
+> +	struct sit9531x_dpll *sitdpll = dpll_priv;
+> +	struct sit9531x_dev *sitdev = sitdpll->dev;
+> +
+> +	mutex_lock(&sitdev->multiop_lock);
+> +	if (sit9531x_dpll_intsync_src_connected(sitdev, sitdpll))
+> +		*state = DPLL_PIN_STATE_CONNECTED;
+> +	else
+> +		*state = DPLL_PIN_STATE_DISCONNECTED;
+> +	mutex_unlock(&sitdev->multiop_lock);
+> +
+> +	return 0;
+> +}
+> +
+> +/* A page-0 update would latch a table that waits for its write-back */
+> +static int sit9531x_dpll_table_write_pending(struct sit9531x_dev *sitdev,
+> +					     struct netlink_ext_ack *extack)
+> +{
+> +	u8 i;
+> +
+> +	for (i = 0; i < SIT9531X_NUM_PLLS; i++) {
+> +		if (!sit9531x_chan_state_get(sitdev, i)->table_pending)
+> +			continue;
+> +		NL_SET_ERR_MSG(extack,
+> +			       "A priority table write is pending; try again");
+> +		return -EBUSY;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +/*
+> + * Driving the line is an explicit routing, not a selection candidate, so
+> + * SELECTABLE is refused.
+> + */
+> +static int
+> +sit9531x_dpll_intsync_src_state_on_dpll_set(const struct dpll_pin *pin,
+> +					    void *pin_priv,
+> +					    const struct dpll_device *dpll,
+> +					    void *dpll_priv,
+> +					    enum dpll_pin_state state,
+> +					    struct netlink_ext_ack *extack)
+> +{
+> +	bool was_connected, moved, owner_kept = false;
+> +	struct sit9531x_dpll_pin *dpin = pin_priv;
+> +	struct sit9531x_dpll *sitdpll = dpll_priv;
+> +	struct sit9531x_dev *sitdev = sitdpll->dev;
+> +	int rc = 0, detect_rc = 0;
+> +	bool changed = false;
+> +
+> +	mutex_lock(&sitdev->multiop_lock);
+> +
+> +	rc = sit9531x_dpll_intsync_refresh(sitdev, extack);
+> +	if (rc) {
+> +		mutex_unlock(&sitdev->multiop_lock);
+> +		return rc;
+> +	}
+> +	was_connected = sit9531x_dpll_intsync_src_connected(sitdev, sitdpll);
+> +
+> +	switch (state) {
+> +	case DPLL_PIN_STATE_CONNECTED:
+> +		if (was_connected)
+> +			break;
+> +		rc = sit9531x_dpll_table_write_pending(sitdev, extack);
+> +		if (rc)
+> +			break;
+> +		/*
+> +		 * A failed rollback leaves PLLB with part of the pattern, as a
+> +		 * failed disable does: both are recorded as a partial source.
+> +		 */
+> +		rc = sit9531x_intsync_enable(sitdev, sitdpll->id, &owner_kept,
+> +					     &changed);
+> +		break;
+> +	case DPLL_PIN_STATE_DISCONNECTED:
+> +		if (sitdev->intsync_src != sitdpll->id)
+> +			break;
+> +		rc = sit9531x_dpll_table_write_pending(sitdev, extack);
+> +		if (rc)
+> +			break;
+> +		rc = sit9531x_intsync_disable(sitdev, sitdpll->id,
+> +					      &owner_kept, &changed);
+> +		break;
+> +	default:
+> +		NL_SET_ERR_MSG(extack,
+> +			       "A PLL drives INTSYNC or not; use connected or disconnected");
+> +		rc = -EINVAL;
+> +		break;
+> +	}
+> +
+> +	if (changed && !rc) {
+> +		sitdev->intsync_src = state == DPLL_PIN_STATE_CONNECTED ?
+> +				      sitdpll->id : -1;
+> +		sitdev->intsync_partial = false;
+> +	}
+> +
+> +	/* A disconnect reads back through the partial record */
+> +	if (changed)
+> +		detect_rc = state == DPLL_PIN_STATE_DISCONNECTED ?
+> +			    sit9531x_intsync_readback(sitdev) :
+> +			    sit9531x_intsync_src_detect(sitdev);
+> +	if (changed && rc) {
+> +		if (owner_kept ||
+> +		    (state == DPLL_PIN_STATE_CONNECTED &&
+> +		     (detect_rc || sitdev->intsync_src == sitdpll->id))) {
+> +			sitdev->intsync_src = sitdpll->id;
+> +			sitdev->intsync_partial = true;
+> +		} else if (detect_rc) {
+> +			sitdev->intsync_stale = true;
+> +		}
+> +	}
+> +	if (detect_rc)
+> +		dev_warn(sitdev->dev,
+> +			 "INTSYNC source cache not refreshed: %d\n",
+> +			 detect_rc);
+> +
+> +	/* The core notifies only a request that succeeded */
+> +	moved = sit9531x_dpll_intsync_src_connected(sitdev, sitdpll) !=
+> +		was_connected;
+> +
+> +	mutex_unlock(&sitdev->multiop_lock);
+> +
+> +	if (rc) {
+> +		struct dpll_pin *dpll_pin;
+> +
+> +		if (rc != -EBUSY && rc != -EINVAL && rc != -EOPNOTSUPP)
+> +			NL_SET_ERR_MSG(extack,
+> +				       "Failed to set INTSYNC source state");
+> +		/*
+> +		 * Runs under the core's lock, as __dpll_pin_change_ntf()
+> +		 * requires.
+> +		 */
+> +		dpll_pin = READ_ONCE(dpin->dpll_pin);
+> +		if (moved && dpll_pin && __dpll_pin_change_ntf(dpll_pin)) {
+> +			mutex_lock(&sitdev->multiop_lock);
+> +			sitdev->intsync_ntf_pending = true;
+> +			mutex_unlock(&sitdev->multiop_lock);
+> +		}
+> +	}
+> +
+> +	return rc;
+> +}
+> +
+> +static const struct dpll_pin_ops sit9531x_dpll_intsync_src_pin_ops = {
+> +	.direction_get		= sit9531x_dpll_output_pin_direction_get,
+> +	.state_on_dpll_get	= sit9531x_dpll_intsync_src_state_on_dpll_get,
+> +	.state_on_dpll_set	= sit9531x_dpll_intsync_src_state_on_dpll_set,
+> +};
+> +
+> +static int
+> +sit9531x_dpll_intsync_dst_state_on_dpll_get(const struct dpll_pin *pin,
+> +					    void *pin_priv,
+> +					    const struct dpll_device *dpll,
+> +					    void *dpll_priv,
+> +					    enum dpll_pin_state *state,
+> +					    struct netlink_ext_ack *extack)
+> +{
+> +	struct sit9531x_dpll *sitdpll = dpll_priv;
+> +	struct sit9531x_dev *sitdev = sitdpll->dev;
+> +
+> +	mutex_lock(&sitdev->multiop_lock);
+> +	sit9531x_dpll_selection_state_get(sitdev, sitdpll,
+> +					  SIT9531X_INTSYNC_PIN_ID, state);
+> +	mutex_unlock(&sitdev->multiop_lock);
+> +
+> +	return 0;
+> +}
+> +
+> +/* INTSYNC is an internal line; only the per-PLL priority table is touched. */
+> +static int
+> +sit9531x_dpll_intsync_dst_state_on_dpll_set(const struct dpll_pin *pin,
+> +					    void *pin_priv,
+> +					    const struct dpll_device *dpll,
+> +					    void *dpll_priv,
+> +					    enum dpll_pin_state state,
+> +					    struct netlink_ext_ack *extack)
+> +{
+> +	u8 hw_src = sit9531x_input_hw_src(SIT9531X_INTSYNC_PIN_ID);
+> +	struct sit9531x_dpll_pin *dpin = pin_priv;
+> +	struct sit9531x_dpll *sitdpll = dpll_priv;
+> +	struct sit9531x_dev *sitdev = sitdpll->dev;
+> +	int rc;
+> +
+> +	mutex_lock(&sitdev->multiop_lock);
+> +
+> +	if (sit9531x_chan_state_get(sitdev, sitdpll->id)->manual_input) {
+> +		mutex_unlock(&sitdev->multiop_lock);
+> +		return sit9531x_dpll_manual_select_refuse(extack);
+> +	}
+> +	rc = sit9531x_dpll_intsync_refresh(sitdev, extack);
+> +	if (rc) {
+> +		mutex_unlock(&sitdev->multiop_lock);
+> +		return rc;
+> +	}
+> +	switch (state) {
+> +	case DPLL_PIN_STATE_DISCONNECTED:
+> +		rc = sit9531x_input_prio_remove(sitdev, sitdpll->id, hw_src);
+> +		break;
+> +	case DPLL_PIN_STATE_CONNECTED:
+> +		NL_SET_ERR_MSG(extack,
+> +			       "Device selects its reference by priority; use selectable");
+> +		rc = -EOPNOTSUPP;
+> +		break;
+> +	case DPLL_PIN_STATE_SELECTABLE:
+> +		rc = sit9531x_input_prio_add(sitdev, sitdpll->id, hw_src);
+> +		break;
+> +	default:
+> +		rc = -EINVAL;
+> +		break;
+> +	}
+> +
+> +	/* As for an input pin: the core notifies this request */
+> +	if (!rc)
+> +		sit9531x_dpll_pin_baseline(dpin);
+> +
+> +	mutex_unlock(&sitdev->multiop_lock);
+> +
+> +	if (rc == -ENOSPC)
+> +		NL_SET_ERR_MSG(extack,
+> +			       "Priority table is full of unique sources on this PLL");
+> +	else if (rc && rc != -EINVAL && rc != -EOPNOTSUPP)
+> +		NL_SET_ERR_MSG(extack, "Failed to set INTSYNC input state");
+> +
+> +	return rc;
+> +}
+> +
+> +static int
+> +sit9531x_dpll_intsync_dst_operstate_on_dpll_get(const struct dpll_pin *pin,
+> +						void *pin_priv,
+> +						const struct dpll_device *dpll,
+> +						void *dpll_priv,
+> +						enum dpll_pin_operstate *state,
+> +						struct netlink_ext_ack *extack)
+> +{
+> +	struct sit9531x_dpll *sitdpll = dpll_priv;
+> +	struct sit9531x_dev *sitdev = sitdpll->dev;
+> +
+> +	mutex_lock(&sitdev->multiop_lock);
+> +	sit9531x_dpll_selection_operstate_get(sitdev, sitdpll,
+> +					      SIT9531X_INTSYNC_PIN_ID,
+> +					      state);
+> +	mutex_unlock(&sitdev->multiop_lock);
+> +
+> +	return 0;
+> +}
+> +
+> +/*
+> + * The destination pin id SIT9531X_INTSYNC_PIN_ID is one past the end of ref[];
+> + * do not add ops that index ref[id].
+> + */
+> +static const struct dpll_pin_ops sit9531x_dpll_intsync_dst_pin_ops = {
+> +	.direction_get		= sit9531x_dpll_input_pin_direction_get,
+> +	.state_on_dpll_get	= sit9531x_dpll_intsync_dst_state_on_dpll_get,
+> +	.state_on_dpll_set	= sit9531x_dpll_intsync_dst_state_on_dpll_set,
+> +	.operstate_on_dpll_get	=
+> +		sit9531x_dpll_intsync_dst_operstate_on_dpll_get,
+> +	.prio_get		= sit9531x_dpll_input_pin_prio_get,
+> +	.prio_set		= sit9531x_dpll_input_pin_prio_set,
+> +};
+> +
+> +static const struct dpll_pin_ops sit9531x_dpll_intsync_dst_pin_manual_ops = {
+> +	.direction_get		= sit9531x_dpll_input_pin_direction_get,
+> +	.state_on_dpll_get	= sit9531x_dpll_intsync_dst_state_on_dpll_get,
+> +	.state_on_dpll_set	= sit9531x_dpll_manual_pin_state_on_dpll_set,
+> +	.prio_set		= sit9531x_dpll_manual_pin_prio_set,
+> +	.operstate_on_dpll_get	=
+> +		sit9531x_dpll_intsync_dst_operstate_on_dpll_get,
+> +};
+> +
+>  /*
+>   * The XO is the OCXO source of the PLL's table and reads as any input does;
+>   * its priority is the one the table sorts that source by. It has no setter.
+
+[Severity: Medium]
+Suppose the table write and latch succeed, but the forced-holdover
+release fails. By then sit9531x_prio_table_commit() has already rebuilt
+chan->prio_mask and chan->prio_srcs from the new table. It sets
+chan->ho_release_pending for the poll and still returns ho_rc. Does
+this setter then report a failure for a change that already took
+effect?
+
+The input pin setter, sit9531x_dpll_input_pin_state_on_dpll_set(),
+handles this partial success, and so does sit9531x_input_prio_set():
+
+		rc = sit9531x_input_prio_remove(sitdev, sitdpll->id, hw_src);
+		if (rc && sit9531x_input_prio_present(sitdev, sitdpll->id,
+						      hw_src))
+			break;
+		/* The table took; the poll retries a failed holdover release */
+		rc = 0;
+
+Here the return of sit9531x_input_prio_remove() or
+sit9531x_input_prio_add() goes straight out, which has three effects:
+
+- sit9531x_dpll_pin_baseline() is skipped.
+- extack says "Failed to set INTSYNC input state".
+- dpll_pin_state_set() in the core returns the error without calling
+  __dpll_pin_change_ntf().
+
+Userspace is told the request failed, yet the part's table and the
+driver's cache already have the new INTSYNC state on that PLL. The
+poll later sees the stale baseline differ and notifies, but the
+request itself was reported as failed.
+
+Should this use the same sit9531x_input_prio_present() check as the
+input pin setter? The request would then be reported as done, and the
+poll would retry the holdover release.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218225925.63198-1-arouhi%40sitime.com
