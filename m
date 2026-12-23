@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030578;
-	b=KQDzMnUvcOjZzAp8eHpllnZ11DrEzf0blAt2JMbQBSuIxA1whqASBs3bAGDC7jsf0qiw
-	 PJIhZYweZrDY5736dkO8ms8IlOBa7R+uqe1gLjhn9mbT+hVw6ZxKpy1413drgur79ZIOM
-	 TfLbYnBvSSuwe4pvWC4xhfQnkD2p8T9z44EJda9V1OaRroh8q17cQN48x42wSZsaZkvre
-	 4udFDxsKYVdEuOMhaWU5iKzam5fhol2jnygKb/GE7C3VwZahbnbzYu40vhCHdOjaGzloA
-	 qxXwMcTR++JBSHxYdeukl8/jQUGUlu2ar7aIe8pEMDyK97I2kzGnemgednPJG4JQVow==
+	t=1798030570;
+	b=DoHgxkxSNiEpkccnstrnlf8C/k82JnN4KOVYZ+CaV4w3mTLBOzVQOx6hswJF04BePixx
+	 cFwPEGEX6XylE23YA0mJcrZoF1vGHlStkzh3dGvm7YVWMp5w07ab/tHQBXRuFG2dxTt3u
+	 v3RJ7xcr4PJu1xtu3nt65TSKphLSC4KaI+bETxBvYWhtLPa4ScrNygUSWIgbb6mUY4VcG
+	 IwCQ6H9RF5CC3yhUDOB65kS0lFkFA8tIAEwKjo3FuCwLlioqZwIcUKnaflIk4lCs9OxGM
+	 49WmBxHvup+BfIss4KLpc8gjKacBaQ1KKmtFRhkOAk5fZq7UKustlI3y3yfeEOBgOUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030570;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=iu65cZVr48TdmVAsXLn37a7gNDWGtwWddX/hEOkJDoo=;
-	b=iZ8sJPJwudXzBw0kYWWByu+IRRbxeiUe8YflrtdO8e4VT9Kykty/TA8Qek22Ha6iBxqO
-	 NFu6Zq8GwlpD8XR4nD6+d4GC9B0v+BMAt2ewacXkG/m8VUo9jGAjSnW7p+SIrr+2HfZmk
-	 2y6Fg63Hv5I0isclgs8F3qi3wduKO/r1Jq43Nk09o6OwXNx8fzjmNPy5HyhTDLrWJHvHr
-	 kJrq9c2y6/qmud/WJOO3gw7HOKs8gQ5g01FudpxtpmBX/uLhDMnhq4RZOwAG8WzPU7Pc1
-	 KSmKEdjTCql8kHMlSwaFSNMnu/YIXvxCBf0pOfxf6Ix4IyQVHxkLK4ND+IInx7tWVOQ==
+	bh=3muBphi5XJodZ6p4uNe8UqbYfKJVH3HCju4nAQOIE4s=;
+	b=1jCJP3LAY1d0Hrw8LROy/OoAGK5O9YnS94NtCuEd1UwaUFBvMp/4TgX5dC8rP00G8WRc
+	 fAccgzQQWlFbwMXe9hhZVdYOYW7oUYJEf2yALQ7pSQ/jZUCk0mzJfjaaE86U9E3G7oLVj
+	 1WS6MZKsE9mj/mCobBEP4xxREzV+k7qi7bn38/c5mJz+7EXOrhpPZZXYMtzhYHBtATFhG
+	 z21ppnx7C51iR3jF1A60iRF6LzTdWfodVi5rRGgTYV4gwpJkS5kGFHhqmOj1EqMSKVzv+
+	 0ky1vh36EqWV1jH+kjpTiBUesQ+hKvmkY3uRUEP+jzBdGCIS/OsUU/+IP7pcbMhdAoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WU3zFAmK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxaCj3e5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4500B606A31A;
-	Wed, 23 Dec 2026 12:56:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA795606A6AB;
+	Wed, 23 Dec 2026 12:56:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WU3zFAmK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433621F000D9;
-	Wed, 23 Dec 2026 12:56:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxaCj3e5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02EE41F000DB;
+	Wed, 23 Dec 2026 12:56:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798030577;
-	bh=iu65cZVr48TdmVAsXLn37a7gNDWGtwWddX/hEOkJDoo=;
+	s=k20260515; t=1798030569;
+	bh=3muBphi5XJodZ6p4uNe8UqbYfKJVH3HCju4nAQOIE4s=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WU3zFAmKqtnOn68qs7dcaoLHGdLEKOhG9mGTrTv3Rk7+1VURaU7UwM1IQ8os0Ey6n
-	 2y/S1nyDdHhOsf9h7jlA1SgZ/tVSWQnKRTR07sHUzQRNy4mLyPAYh/9sHGNScxcYWM
-	 6P+9cdfe4PvzPnbzGOExjNLv5ebjFV7UG6iRpwvyyfMhBVpAxNBhot5e7vCxyUGecw
-	 uHbfPJNEb7D/Rx0iYZ8+12th6wzzP2d8AoJ5yddcpl552XbBp+Rs3LO0H+XEOlIhsL
-	 UxsH8yO7AKvE02CQWtiuVELqj04qCs2ojW+Ixi0MVEjxqrz2MoT55aB2sn6VlZKbTX
-	 iLkhZEUSKjCfg==
-Subject: Re: [PATCH net] net: arcnet: drop RFC1201 frames shorter than the
- protocol header
+	b=lxaCj3e5dpVnidHe+gq8M0SOyzmcnX/Jvu47lTm5Zb25BpoDUhdi1jaRlb21/M8JS
+	 nMwCfcUALFvrIOSaKew2Mmr091bfg/XT5LMjj7dk1iEcXJPSfdZnS90l86EYGdagnA
+	 0OPhyOPmISmKfNkVL+a6ZuNtlrmgUO1PNcodGLfYV751QVDTgLA5WWTswKtQ8++UDf
+	 5QjJ+q1fy/kjGduRzKXmtkr3QCX0FYzxM889iP19tsojGT/GImnVjdgT0H6+rnZpIT
+	 ghSn4009SutFwvpPvQGC4isiq+N4Q5kGSKFR1T0TovYY8DpxagzJoZ9iQbYDQ9nX3w
+	 drfpYrZUqZZPw==
+Subject: Re: [PATCH net v2 8/8] net: ethernet: mtk_eth_soc: gate TX on per-MAC
+ DMA ownership
 From: netdev-bot+sashiko@kernel.org
-To: liuc63@xiaopeng.com
-Cc: mgr@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, linqj@xiaopeng.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Wed, 23 Dec 2026 12:56:16 +0000
-Message-ID: <179803057681.179043.13980107381085224681@kernel.org>
-In-Reply-To: <20261219124235.10691-1-liuc63@xiaopeng.com>
-References: <20261219124235.10691-1-liuc63@xiaopeng.com>
-X-sashiko-severity: High
+To: dormancygrace@gmail.com
+Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+ linux@armlinux.org.uk, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, sean.wang@mediatek.com, sr@denx.de,
+ arinc.unal@arinc9.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-mediatek@lists.infradead.org, john@phrozen.org, bpf@vger.kernel.org,
+ igvtee@gmail.com, piotr@kubik.pl, linux-arm-kernel@lists.infradead.org
+Date: Wed, 23 Dec 2026 12:56:07 +0000
+Message-ID: <179803056754.179043.693832520955950379@kernel.org>
+In-Reply-To: <20261219-mtk-eth-resource-fixes-v2-8-0723d5df86db@gmail.com>
+References: <20261219-mtk-eth-resource-fixes-v2-8-0723d5df86db@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -64,10 +69,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 2 · Medium: 0 (1) · Low: 0 (1)
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,199 +80,91 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The new check in rx() (drivers/net/arcnet/rfc1201.c:151-155),
-  `if (length < sizeof(pkt->soft))` (16 bytes), runs before the code…
-- [High] The new minimum-length check is applied to `length` before the
-  exception-packet adjustment, so it does not close the unsplit-path…
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but the other
-  ArcProto rx() handlers have the same short-frame pattern.
-- [Low] This problem wasn't introduced by this patch, but in rx()
-  (drivers/net/arcnet/rfc1201.c:169) the exception branch re-reads the…
+- [Medium] The commit message describes a failure that the current code
+  already prevents.
 
 --
 
-net: arcnet: drop RFC1201 frames shorter than the protocol header
+net: ethernet: mtk_eth_soc: gate TX on per-MAC DMA ownership
 
-This patch adds a minimum length check to rx() in
-drivers/net/arcnet/rfc1201.c. Any frame shorter than sizeof(pkt->soft) is
-dropped before the split and unsplit paths run. The aim is to stop the
-unsplit path from copying a full struct archdr into a smaller skb, and to
-stop length - RFC1201_HDR_SIZE from underflowing in the split path.
+This patch sets and clears mac->dma_user under eth->page_lock in
+mtk_open() and mtk_stop(). It checks dma_user under that lock in
+mtk_start_xmit() and mtk_xdp_submit_frame(). mtk_poll_tx() now only
+considers and wakes queues of MACs that still own DMA, also under
+page_lock.
 
-> diff --git a/drivers/net/arcnet/rfc1201.c b/drivers/net/arcnet/rfc1201.c
-> index f2ec58d06fc35..edfa066e3854d 100644
-> --- a/drivers/net/arcnet/rfc1201.c
-> +++ b/drivers/net/arcnet/rfc1201.c
-> @@ -148,6 +148,12 @@ static void rx(struct net_device *dev, int bufnum,
->  	else
->  		ofs = 256 - length;
->  
-> +	if (length < sizeof(pkt->soft)) {
-> +		dev->stats.rx_errors++;
-> +		dev->stats.rx_length_errors++;
-> +		return;
-> +	}
-
-[Severity: High]
-Can this check drop valid last fragments of split RFC1201 packets?
-
-The check runs before rx() picks the split or unsplit path, so it also
-applies to split fragments. The driver's own transmit side produces short
-last fragments. In continue_tx():
-
-	seglen = maxsegsize;
-	if (seglen > out->dataleft)
-		seglen = out->dataleft;
-	out->dataleft -= seglen;
-
-	load_pkt(dev, hard, newsoft, seglen + RFC1201_HDR_SIZE, bufnum);
-
-maxsegsize is 504, so the last segment carries (L mod 504) data bytes plus
-the 4-byte header. Its softlen can be as small as 5, and load_pkt() encodes
-it as:
-
-	hard->offset[0] = ofs = 256 - softlen;
-
-On receive, arcnet_rx() already handles length < sizeof(soft) on purpose:
-
-	} else {
-		memset(&rxdata.pkt.soft, 0, sizeof(rxdata.pkt.soft));
-		lp->hw.copy_from_card(dev, bufnum, ofs, soft, length);
-	}
-
-Before this patch, the split path in rx() handled such a fragment
-correctly. It only needs length >= RFC1201_HDR_SIZE:
-
-	lp->hw.copy_from_card(dev, bufnum, ofs + RFC1201_HDR_SIZE,
-			      skb->data + skb->len,
-			      length - RFC1201_HDR_SIZE);
-	skb_put(skb, length - RFC1201_HDR_SIZE);
-
-With the new check, a final fragment of 5 to 15 bytes is counted as an
-rx_length_error and dropped. Reassembly never completes. in->skb stays
-allocated until a later frame from the same source aborts it.
-
-With the RFC1201 MTU of 1500, wouldn't every datagram of 505-515 or
-1009-1019 bytes now be silently lost between ARCnet hosts? If rfc1051 is
-also loaded, choose_mtu() picks 507, and 505-507 byte datagrams would
-still be affected.
-
-The commit message says:
-
-    That frame carries no payload: drop it before the header is consumed.
-
-Does that hold for split fragments, which carry data after a 4-byte
-header?
-
-The three hazards seem to need different bounds:
-
-  split path:             length >= RFC1201_HDR_SIZE
-  unsplit archdr memcpy:  length >= sizeof(pkt->soft)
-  ARP fixup:              RFC1201_HDR_SIZE + sizeof(struct arphdr) + 1
-
-Would it work to check RFC1201_HDR_SIZE up front, and apply the
-sizeof(pkt->soft) bound only in the unsplit branch?
-
-> +
->  	if (soft->split_flag == 0xFF) {		/* Exception Packet */
->  		if (length >= 4 + RFC1201_HDR_SIZE) {
->  			arc_printk(D_DURING, dev, "compensating for exception packet\n");
-
-[Severity: High]
-Is the new check applied to length too early, before the exception packet
-adjustment?
-
-A frame with split_flag == 0xFF and a length of 16 to 19 passes the new
-check. After that, the length >= 4 + RFC1201_HDR_SIZE test above is always
-true. The "short RFC1201 exception packet" else branch becomes
-unreachable.
-
-The exception code then does:
-
-	length -= 4;
-	ofs += 4;
-	lp->hw.copy_from_card(dev, bufnum, 512 - length,
-			      soft, sizeof(pkt->soft));
-
-This brings length back down to 12..15 and re-reads the soft header. For
-a short-format frame, the re-read header comes from stale card RAM. For a
-long-format frame with offset[1] of 493..496, it comes from the frame
-itself.
-
-If the re-read split_flag is 0, the unsplit path runs:
-
-	skb = alloc_skb(length + ARC_HDR_SIZE, GFP_ATOMIC);
-	...
-	skb_put(skb, length + ARC_HDR_SIZE);
-	...
-	memcpy(pkt, pkthdr, sizeof(struct archdr));
-
-The skb_put() region is 16..19 bytes, but the memcpy() copies 20 bytes.
-
-If proto is ARC_P_ARP, the MS-DOS fixup also reads ar_hln/ar_pln and may
-do:
-
-	*cptr = saddr;
-
-That write is at skb data offset 16. Isn't that at or past skb->len when
-the adjusted length is 12?
-
-This looks like the same short-frame write past the skb_put() region that
-the commit message describes fixing. Should the bound be checked after the
-exception adjustment, for example by requiring
-length >= 4 + sizeof(pkt->soft) in the exception branch?
-
-[Severity: Low]
-This is a pre-existing issue, and this patch did not introduce it. The
-exception branch re-reads the soft header at 512 - length, whatever the
-frame format and regardless of ofs:
-
-	lp->hw.copy_from_card(dev, bufnum, 512 - length,
-			      soft, sizeof(pkt->soft));
-
-When the adjusted length L is below 16, this reads card offsets
-[512 - L, 528 - L), which runs past the 512-byte receive buffer. Before
-this patch the overrun could be up to 12 bytes (L = 4). After it, the
-overrun is up to 4 bytes (L = 12).
-
-The com20020 backend computes the card address with no bounds check:
-
-	int ioaddr = dev->base_addr, ofs = 512 * bufnum + offset;
-
-So the extra bytes come from the next card buffer, or from beyond card RAM
-when bufnum is 3. Those bytes then decide split_flag and proto, and are
-copied into the delivered skb. Should this re-read use ofs, or check that
-the frame is long-format?
+> A reset can stop one MAC while another still owns the shared DMA
+> rings. If the stopped MAC fails to reopen, mtk_poll_tx() can wake
+> its queue from a completion on the other MAC. The core closes the
+> failed MAC shortly afterwards, but TX and XDP redirect can run
+> before that close. The failed MAC must not submit through its
+> former ring ownership.
 
 [Severity: Medium]
-This is a pre-existing issue, and this patch did not introduce it. Other
-ArcProto rx() handlers use the same short-frame pattern.
+Can this scenario happen in the current tree? mtk_pending_work() sets
+MTK_RESETTING before it stops any MAC. It clears the bit only after the
+reopen loop, and that loop includes the dev_close() of the failed MAC:
 
-arcnet_rx() passes frames with length < sizeof(soft) to whichever handler
-the proto byte selects:
+drivers/net/ethernet/mediatek/mtk_eth_soc.c:mtk_pending_work() {
+    rtnl_lock();
+    set_bit(MTK_RESETTING, &eth->state);
+    ...
+		if (mtk_open(eth->netdev[i])) {
+			netif_alert(eth, ifup, eth->netdev[i],
+				    "Driver up/down cycle failed\n");
+			dev_close(eth->netdev[i]);
+		}
+    ...
+    clear_bit(MTK_RESETTING, &eth->state);
+    ...
+}
 
-	arc_proto_map[soft->proto]->rx(dev, bufnum, &rxdata.pkt, length);
+So the whole window from the failed mtk_open() until dev_close()
+returns already has MTK_RESETTING set. Before this patch, every TX
+entry point refused work in that state:
 
-rx() in drivers/net/arcnet/rfc1051.c and rx() in
-drivers/net/arcnet/arc-rawmode.c both allocate length + ARC_HDR_SIZE and
-then do this without any minimum length check:
+  - mtk_start_xmit() dropped the skb under page_lock.
+  - mtk_xdp_submit_frame() returned -EBUSY on entry.
+  - mtk_poll_rx() skips XDP.
 
-	memcpy(pkt, pkthdr, sizeof(struct archdr));
+After dev_close(), IFF_UP is clear. xdp_ok_fwd_dev() then returns
+-ENETDOWN and the qdisc is deactivated, so a queue woken by
+mtk_poll_tx() on that netdev does not lead to a submission.
 
-rx() in drivers/net/arcnet/capmode.c sizes the skb from length and then
-copies a fixed-size header:
+The other path that could leave a MAC up without DMA ownership was the
+stop/reopen in mtk_xdp_setup(). The earlier patch "net: ethernet:
+mtk_eth_soc: update XDP without reopening the MAC" removed it.
 
-	memcpy(pktbuf + ARC_HDR_SIZE + sizeof(pkt->soft.cap.proto) + sizeof(int),
-	       pkthdrbuf + ARC_HDR_SIZE + sizeof(pkt->soft.cap.proto),
-	       sizeof(struct archdr) - ARC_HDR_SIZE - sizeof(pkt->soft.cap.proto));
+The locking change does seem to close a different race, one the
+message doesn't mention. __dev_close_many() calls ndo_stop() while
+IFF_UP is still set. During a normal close, another device's XDP
+redirect through a devmap can therefore pass xdp_ok_fwd_dev() and
+reach mtk_xdp_xmit().
 
-For short frames, don't all of these write past skb->tail as well?
+Before this patch, mtk_xdp_submit_frame() checked MTK_RESETTING and
+free_count without page_lock, and mtk_stop() took no lock. If the
+closing MAC was the last DMA user, this could happen:
 
-A single 16-byte bound in arcnet_rx() would break RFC1201 split fragments,
-so a per-protocol check like the one in this patch seems the right
-approach. Could the peer handlers get similar checks in follow-up patches?
+CPU0                                  CPU1
+mtk_stop()                            mtk_xdp_xmit()
+  ...                                   mtk_xdp_submit_frame()
+  mtk_dma_free()                          writes TX descriptors
+    mtk_tx_clean()
+
+With this patch, mtk_stop() clears dma_user under page_lock. Any
+in-flight submitter has then finished, and later submitters see
+dma_user == false.
+
+Should the commit message describe this ndo_stop() vs ndo_xdp_xmit()
+race instead of the reset scenario?
+
+The Fixes: tag points at 656e705243fd ("net-next: mediatek: add support
+for MT7623 ethernet"), which matches the reset scenario. Would a commit
+that introduced the ndo_xdp_xmit() path be more accurate?
+
+The patch also depends on the dma_user field added by "net: ethernet:
+mtk_eth_soc: track DMA ownership per MAC". Could that dependency be
+stated for stable backports?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219124235.10691-1-liuc63%40xiaopeng.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219-mtk-eth-resource-fixes-v2-0-0723d5df86db%40gmail.com
