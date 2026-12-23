@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798016046;
-	b=I3zuIggI1O4QBOCJkmiJFgLxJ59VxsLm+JARcLt2/cnHdlqEG/C1nvksjxE3ztqNh1Vu
-	 XAEfGlQlJlz7atc1gZRGfIO8+z7b6q6AmEwnBCN7YWe6jJFA67FM4BD4cAtw0MSka9TgZ
-	 +bbhPvEg/Dvv74Ewhq8dxyvrlaQJoFXyAYpVIEZr3MzhVmsC8qL/JWUEYpVs4huMsBTom
-	 GXtP8BwvCTojGLRtFNX+RC9JIMjRh5Xx63Pw1Idd79tVgx2YSjmigJHEHTDbWp5jN9M2F
-	 xOm08wsUy8Zrq1q+M6GbzcREVeOdFj7I7jgHej/tafJxCYlEY2NIL6NJ1u6Tqp/uSug==
+	t=1798016048;
+	b=x7TPsOrdAemyUOSpUCPMsnXtNAOHjVImaZDDPETgGWOMXNvxbJnf3oOJYzluhjzpw7Z9
+	 XsFRgNijYvILAZHGiVqAee3G4ZycB9E0rDvuuHLli41jNLKW/IaybwjaaqcMYkVLgEWmI
+	 JmTi6Fem/zJzrjwI42CrEel7M/MTOP2uIIjknCTmFGWek+p4HtLpOdzXFXg59ug5Y3qKZ
+	 3NK+a0tvdjwYsYWHoLV0MCN17DgHUuh0U1OEJWSCxqJIuJL8yduGUFIqs0YmMorePgmg8
+	 sxGzzDo0+Hg8IOmvo35SMOBkOP+RDDNbEOG21rYLHGaVRcnjE3jipGv3AHzqQMAzF1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798016046;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798016048;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
 	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
-	bh=6cjR+pEFKNS7RvM60FAwOeW7CSAyJsJ958Rahm5OS6I=;
-	b=sAIIJV+4DJSwoJkBtK/mg2ad7dD6AmSWFZFMDSNPZQqI8GrB6dsHyYRo/j5CYeTUYoB5
-	 dEC+8FugoxlYsQyQptB7CO4Q9iP0AImTHYFzztLAQCQS4W1jBK/0x01xteqI/qwSlJb3l
-	 LO5Y8ZI7SiyzYuKigJJM7OtClayyl7COjPKfI8P7XLre6r1FOVYSEOrGCsYhXCWOuYld4
-	 KRrq8LSn2UONb7dvpcSatT97f2qrvyhJIxtvDah/TAJRwoqr/z612DsczaL1boSPdDnQ3
-	 Q5UPi4k7gDsn/JQfcdRTyJV1RDF7+XMYfM0NpY1xa0E7/6k18yoWAL3LI44ZZRpHn1Q==
+	bh=aVCDzZfdubTMrazAULn99l2QPoEGNsN+rlwQ8/4NI0o=;
+	b=iYe85R8vywZZoqtwdcK1FmPoX3MxwCCYqUqInVsKO8mL+UJ8W7nyjv0ScsyHGG2QW5O1
+	 96r+K8QwHQjbhhJjjP9cRLxRS8d5t9dJpEt0XXDJbzgqegbBcCPMUAg9lQATnzs3V8OA2
+	 S2y4AoaF21VfEUBu+QJy+M3OepmP9rTnUxNQPtJgKOQaoeQ2yga4pmyE/bu4tGgrEPAXZ
+	 8dOLMOnv5zzM7Ihex0yBNshFeAZERliJhJsjZBssmTQNIoBCc6oL9fgKKXOt7HXrS6szk
+	 P///FJjMgTfnvXn/BnL2fRc5Tf4iozqjOHYfKusypJ1mwvsMgsiPfyl/MegF7fKX3TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HUwGPJLd;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=aa23I6+z;
 	arc=none smtp.remote-ip=185.246.85.4
 Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8973B606A333
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:54:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8973B606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C1C7606A681;
+	Wed, 23 Dec 2026 08:54:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C1C7606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HUwGPJLd
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=aa23I6+z
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 8E0174E41A87;
-	Wed, 23 Dec 2026 08:53:57 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id C3F6D4E41A8C;
+	Wed, 23 Dec 2026 08:54:06 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6402C6088F;
-	Wed, 23 Dec 2026 08:53:57 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C55F1103C1941;
-	Wed, 23 Dec 2026 09:53:47 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8F15E6088F;
+	Wed, 23 Dec 2026 08:54:06 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F10CE103C1306;
+	Wed, 23 Dec 2026 09:53:56 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798016035; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798016044; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=6cjR+pEFKNS7RvM60FAwOeW7CSAyJsJ958Rahm5OS6I=;
-	b=HUwGPJLd9WMWDKsMIERqNRrkcmz6V9OXlol/zQ45Nuw0eQFgMr6WuNcCquc+4gbXKu8VOV
-	/UzMpjP7hUfUjVMnT5Vk9Sak2T0+gScUqmWWn/vvlyHF/3ZhpYMIpx7bmTj33wXmeJkRF2
-	1kwfQNPOuBhhqF+RlOhp3+omDrktQb5VVAM+ieC0W32QH39mfoixft5Y27kN9JPL9+aMA2
-	jYVW4rLT6ld1IZ4EIx7o/9y6wLRXtUP17MJYQEbe29jGslZwafGlP5SH+on7vOS7hdlxRI
-	AugbP9zyGTvypUNdIFoBmdGLI5AOEkXAbo/VkrTdT/I8vr5DjlBav3iK4p3DEg==
+	bh=aVCDzZfdubTMrazAULn99l2QPoEGNsN+rlwQ8/4NI0o=;
+	b=aa23I6+zH/+my6mGhsmtGjJ0gNeCV0ytX1xUtm+UsKbS0L7WpkwFztnTIOEF/TyEN0Q1xH
+	aa24jlz4LgVXr+W/OiFuSl1ThSI775v152ogOAFkfRvVn8eqCNcxY5fIY9JKqPmZLVaQU6
+	ShESU2+9Ph6trb0s08XPI/w0CPG+azpP0So0FE5KFsDhZJWe2j4r/zBMZkKmdUkzrtswIf
+	Aw+OQpVG5/hlQADJ4v94BQHZ7TGJpVUrxdyqkcFEJZZ/a8jMWr3okXOMnvYiqpgReHBJhe
+	Khd9e5SAUnV0owIVW3XP0GUDBk20KPVlWSRctymAsYIaqqtMALh/6h9vRpEAAg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 3/4] ARM: dts: imx7d-colibri-emmc: Add Toradex
+Subject: Re: [PATCH v2 4/4] ARM: dts: imx6ull-colibri-emmc: Add Toradex
  Capacitive Touch Display 10" LVDS
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
 To: Francesco Dolcini <francesco@dolcini.it>
@@ -82,26 +82,24 @@ Cc: Andrzej Hajda <andrzej.hajda@intel.com>,
  dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
  linux-arm-kernel@lists.infradead.org
-In-Reply-To: <20261005095006.20290-4-francesco@dolcini.it>
+In-Reply-To: <20261005095006.20290-5-francesco@dolcini.it>
 References: <20261005095006.20290-1-francesco@dolcini.it>
- <20261005095006.20290-4-francesco@dolcini.it>
+ <20261005095006.20290-5-francesco@dolcini.it>
 Date: Wed, 23 Dec 2026 09:53:25 +0100
-Message-Id: <179801600544.362218.4135479306664276361.b4-review@b4>
+Message-Id: <179801600546.362218.14065403140750118829.b4-review@b4>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, 05 Oct 2026 11:50:03 +0200, Francesco Dolcini <francesco@dolcini.it> wrote:
+On Mon, 05 Oct 2026 11:50:04 +0200, Francesco Dolcini <francesco@dolcini.it> wrote:
 > Add a device tree overlay for the Toradex Capacitive Touch Display 10.1"
 > LVDS connected through the DPI to LVDS transmitter on the Iris v2 carrier
 > board. The panel is a LogicTechno LT170410-2WHC 10.1" WXGA IPS LCD and
 > the touch input is provided by an Atmel MaxTouch capacitive touch
 > controller.
 > 
-> The LVDS transmitter, panel, backlight and LCDIF description is kept in
-> a separate dtsi shared between the Colibri iMX6ULL and Colibri iMX7
-> modules, so that it can be reused by the Colibri iMX6ULL overlay. Only
-> the LVDS transmitter control GPIOs and the Atmel MaxTouch controller
-> wiring are SoC specific and are described in the overlay itself.
+> The LVDS transmitter, panel, backlight and LCDIF description is shared
+> with the Colibri iMX7 overlay, only the LVDS transmitter control GPIOs
+> and the Atmel MaxTouch controller wiring are SoC specific.
 > 
 > [...]
 
