@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028217;
-	b=Q86WflDIb+Xw5LjgRnpIoY4oBDMVmRCKZyHdZTBrI1TelbW807TyJ5ddI1mUKC+ubaTM
-	 uKgQuRzFbpxRh7odqTnazHgYMHN257MySsjiMCm5H5dKnxENPaG3W144bdn9LjqF1VDZ4
-	 AHGGagucn0uY+iUgr7lmOHFm+mt7OzLeCw8gqzotxnaUrHixmUq3o8dmozoBAQJxJymeT
-	 nP/VqApQc2rwJzatZQxNAlm4wg7urKKCSoJqTtpsvJRm4HsHXMhTglLE7rDZBV8Waqagx
-	 uLwObuxGh552nX1ivBxntJeYznXGZpwFL9MvH88J+sztf0SheeGfpTw15kjdI1MR2sQ==
+	t=1798028257;
+	b=Yk2H9JvUnJEDVP+rTByAqG34G7KFp/47TQrFLILn02YPpl6N10qPArm+wsinhnJvqIms
+	 SnD3y4KcSkBM9fM9o4k9p5OPjsu3diNWKVbYf1YOkWIEskrRaQMlMAfgHVcvSEAuOt2n5
+	 Bog0zyFjI9Ca+V3tP9ZL1cK0I7V/ZorUuIyg0vcvF4pgZRCX6gjYUemeRHYoPyKyfIbYR
+	 1cpHs6sTn+jTju32pdxtlfboXSK4Fzj+wKSuWULsMvtT2Wuev3As9wd181ouYCWgVnbJd
+	 6RdtlJU5ufWwuohjwtzF4lTvkzaeCBPm2FaVaev8iaYiJZuFoRu6D7hJUbC1iKHzOCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028257;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Subject:From:To:Cc:Date:Message-ID;
-	bh=SHUYTWMLV4ViSnjU+/Z5Kp6UXv0EWAHOe3tIrNN62uA=;
-	b=p53ITMBSiamlEEbDy9VimTVdS3AY/n90DT4Vflv5Oc+OddladB17GAHQjyjFu4/yWI7V
-	 fiuudsYHPXqNPz86MZiIGg/9pA+n5sdJ4N2PWu5zO4vYtKVjAMw+LlEh0oTeNfo9VvfWr
-	 pnr1H7d6ZPIAdwsK9CN4nVGYP8wXEP0fTjkEB6N9jE+pUfUsyVBfsPQfN+pMvI+9xK05l
-	 OTvs5Rs9gIgTpmc2UfyxFQ4s7vxFiZQzafTAu1qhlFkaXZwpldsp+OZ1pf4kH4bLE6/Kq
-	 hXj52SslZ/hgOwRFksfr6WxfRs10nmyzAl8D9QKcSnNGgVWP1w8qRwjwPos5TD6ZTrw==
+	bh=7uP9HRRhMw2WnJk9y1mlTKPj90T8HhC7S1I5Pa9PeFE=;
+	b=kJAqxeQAyr1TqJJp+uopuOqOury7CvuEQacNq+NLc+IMeDLl4CimEPi5paaf3jrcn/u2
+	 euy8bAgj24UWJUifUp8WZRwN/rkHdLrq7OZB/pvZqgVRGCqUxCPsR8fZ+YtQ6MNTP51z8
+	 EuqQvTKaXIOiJXaC8Z1SDKo/Jb5ZAyGbxwJxptl3/VJzYgu4qwpNC6fhG+A8RBUXnNZ0S
+	 JK2TyywQwK8PsGMrvrXBOpG5JRwEmnvJWM5vsum8w2/1uoJ1AwEagOvgMe2UiBAXs63W4
+	 4yl/JREzVZvJt5sI2xHPbiyjuyCLHWCvW0DQMDr9U+hH/SujoXuXphFiiuOFpAcK8GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NocGe9pB;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ECiPbmq1;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC27606A33E
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:16:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEC27606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5FEA606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:17:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5FEA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NocGe9pB
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce1b586179dso1059301a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 04:16:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ECiPbmq1
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f720af013eso12299355ad.2
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 04:17:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798028216; x=1798633016; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798028256; x=1798633056; darn=vger.kernel.org;
         h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SHUYTWMLV4ViSnjU+/Z5Kp6UXv0EWAHOe3tIrNN62uA=;
-        b=NocGe9pB1FJ2fsTLdG6pPZUlA0q00SsMJ+vbbvK/wy/rif1jHL9MUKfUc8pAU9Pklb
-         O3vSL2TABPyhE1xaG7OhO9urJgPkVrnWvRYDUS1EX69zuV4tPZuCNd9K4P0u3x51At7y
-         GmYQ2wPXGmpd5ww5KGDLyPtoAFzOj+8imy4gGww0qh5VgD3IWTH9KFJcjE2YrNsRklmC
-         4toypnrvdsDMgkgdn4rLiHOEVowk/vTPVF7A4qJJtb2feR7q1tuqyY1WqWHoCf9BWSKw
-         Ej/Sn7ASB5C1wbxekMQA+fsD0cean+JokVJXdVA/uFCRVR9aMU5kqgRGs0Op84TAlqYP
-         y1Jg==
+        bh=7uP9HRRhMw2WnJk9y1mlTKPj90T8HhC7S1I5Pa9PeFE=;
+        b=ECiPbmq1ABeeJPwaag0wsZOiOzRntUuecWorN0X3ItJkg3b2Unc8MBfwac23Vi0FjQ
+         +OQt4Q6oWzSjNcjv7gKFLDEX48jHRQxECkPdotG0gWu7+K+d8/heMdAley/gJcpLcjUd
+         JhIq7MOaICu19u0y53SlqwURt7tB/O8k8K4CCn5tRs6ZqKuzrf+0nmmeRvM28bOf8c6n
+         5/rF2cKoDvei+0+koEeMISS7PBbco+2Mx1muMIR3fSz1L+SpHTdnZOPYJtwh+CvZm4LX
+         Ld3U4QwARf2+HFzR/ITvIgW63I5jX5mdh6aYIXbzAYu6ANDGXasffZirMSzL5eVvLGzI
+         HPUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798028216; x=1798633016;
+        d=1e100.net; s=20260707; t=1798028256; x=1798633056;
         h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SHUYTWMLV4ViSnjU+/Z5Kp6UXv0EWAHOe3tIrNN62uA=;
-        b=BUr/bBhrJaTXzg+7ev6tUmAC76FONMFwDy3IBa0W4tKxXJeIiuhtxxVESeuXFC+lt7
-         qnLnrRI0yCcFgKXlWLkGwzXwp/pU+y8NJyNBH8yntbk/ar7nQ4riNdst26tLQBWc8Za0
-         731GjdJ+qVbMkmwYQLX73eUtxpxXs3rzmyh/T7VVQZwUGzcblM8cD63VS+SyaFOhuYI9
-         Vx3j5BA9lB2yBRMBobM6MrKC1RICLIaHjO1q047LeaHiHXL8r6vX3UW/Z8W2qOuR2TBa
-         QYNU7aU355XuuoNbHhcD5uQBo82IVXUHbdmjPJeQrMe3o8lPxMG7UfIrcIG+Txy8MRfn
-         R6SA==
-X-Forwarded-Encrypted: i=1; AL+hErGIcZROH2SVmwdIV9FTU2r5Lef3RXfGALwSS+g6dxS4cLe3IlYzVFS8t0CFAp7+B7UILqBYtpEGAdtr7QU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhRFxXQtGYrEO/+vLA5ycxYTCQSzXvSO2Hc8A8k+Ryh9bbZlXZ
-	HHoGXVpD5m/qxs6lfOooqe2OVNO6iTM7u2Wqw7N8oJQ/ExoqMx0D0rE2
-X-Gm-Gg: AZFdTZet/JyiCGIbrZa5FVKM8TFK+cxyfIrumClAwKFMS0YAbhSh3rg4SOq3QP/nuqC
-	o36ZqCwVvpmcWO+4p5fZwwSf0LCd4tx2HqAP8GcxssSrd9dM1jsRZs/t95aUHwVgyK87L3OpsQV
-	scGS5Pt469SUW3uiM3GLKJCiBcF3oPPW/cvGYqyScAbv0HqncaeW+uAXH8wDxKLfuURz4IC8yWh
-	OPMo9zHPB/okcnlySjbKV2SR3GRPGGI6FBtUHTpnLmK8Hjs7ie1WDeg/VQjNU9NEJqy8dUo5gta
-	GtSCLFjRwHvHIDYV480aSfnkeKJO1af9gn9RSPMFBKy2rOy+cVaXX6/xug3Jj9tYgNc7cIRt+4B
-	utKFk5nzUN/Wei+mwlXRe6auTIJO4eWDws1cLcdOkgeRz+J0JBQZyHm43efX2sjNO0+A5qzonCp
-	vChZV1EO2wFHKpvgpAN/29PY9dV+5N//xy4FEeGQMFmapN46XAq8HKdxkejlxgXiKzj67Kclt/H
-	V4qn0D0feYLRh4WWYrPJGJkQPyIQWuajFZ1LHpB3KWYc01DpirMA+g0387TVv9WQqCVu6zDweyw
-	t8nA6PNHGRu/Kxs4qVkbxyXlvduBKWEt+BwwT9lw6pJ0fuDjsVaNS04JI3KA3g==
-X-Received: by 2002:a17:90b:314d:b0:3b8:84a7:d71a with SMTP id 98e67ed59e1d1-3bbbb4424d6mr2889115a91.15.1798028216001;
-        Wed, 23 Dec 2026 04:16:56 -0800 (PST)
+        bh=7uP9HRRhMw2WnJk9y1mlTKPj90T8HhC7S1I5Pa9PeFE=;
+        b=cP/vT6xOQJ1wrfxtcapvQX3U96ozdNWfuxDXlmGgWK5cH9qcZlgDZFgwWAurLwUoTZ
+         f67IZOJXurqhD18TZ7GuZTaWQUD+wztAsF1E2Hg8UB54RLUTJb8kB/YLQC9BjjlD7gpg
+         Dj1Pj8z2+bXZA5flG1Pl97K1hRztN5U1ToaBfHb5ldklc+1In3GxG+9vpXY2nn6E+svh
+         69Wskj9Dz5AGON0vehD7z15TBEMRT/5v2C6Yv2OVACwIWo8beNDcqI0y1zMz4xueagr9
+         sRdPkps9YYgwrAY79Fc7TF1KmJPtUEr646OlO/3Y3MuhsVUQPaGVfDtUNYIPub3KcKmh
+         M4Gg==
+X-Forwarded-Encrypted: i=1; AL+hErHrci2un5UkIYPe6zBl4tvjq1gYKo5TKW6I3frYrY5etOfzfWxT+yh4egFZjTsGndtVptRBh82ZIg+B6Sk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWf6CYm8MbXXZgRaPHWTfBDQDX3GW7MVwjd2RsY8TqY7hasjRO
+	5iDEmnwxIbORTC+vhhw+ezhNK3iQy/hgktXzzB1B7MHObgxFlanhefgi
+X-Gm-Gg: AZFdTZfnpbgdHwazs3wofDZjNED8AhSnGqDctuWA/l1oN+fkCBTKD4nmrtNhMbu3xb9
+	mgOz+cL6mwuxe92QHmt2QdGCNd2kz3wAnOtBZlhliG02cd+61D7in6pZBw5n9CTgPaKzadFpzqz
+	jv6ciXumgPozNhTCZ4v0tE25hpL7dPcBLDNqdp0xoimutG7YllJkwoedVBxjOTBVcHXziQM6XfR
+	d9GSLpYYDLqbM4i7IIF1OgmlY/9FvvUZ7ZVc1FEUTIqYSn2rBMIUDxLPqt+EM+wVl/wekO+Cg1e
+	xvpUqiVuhjhpbTB29Bs0m7WZH/xQdbGyJ5TA4UFzDinjd/mEV+aGRz6ZHf3C0fadUEzpyxsbVBd
+	Mxyq6qK7GW72q9QX36mveB+9+bPITP8K1AMGObdWn0Yl7MZDsPYIFztRokzdtl0IQlmawfg+Zpi
+	yMzJvqn3opGPT55GbSxsAuOPUkYijpOIXfyy4G2n1aI5Whdss0q34ez8i2V4IZJl5anGcEz6CyK
+	PKFTmRG8BNSuZqnY6+LT6dnDYyknRzBM3FJ/vGU39TAiH9tSDBR2hL5TfpQym53MCmyCYD1tPoZ
+	WU1pU1We7avA/lMIs3cOFFsuUm9BpKGa9ga1Alk0ZslxyPQUlK1D2w2HG+tHqw==
+X-Received: by 2002:a17:902:d484:b0:2f5:63ca:fd98 with SMTP id d9443c01a7336-2f772266cd0mr43929305ad.65.1798028256144;
+        Wed, 23 Dec 2026 04:17:36 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7c841951sm16869836a91.14.2026.12.23.04.16.54
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50dc98sm92582695ad.42.2026.12.23.04.17.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 04:16:55 -0800 (PST)
-Subject: [PATCH v2] scsi: esas2r: Free the firmware buffer in
- esas2r_kill_adapter()
+        Wed, 23 Dec 2026 04:17:35 -0800 (PST)
+Subject: [PATCH v2] scsi: lpfc: Free vmid_priority_range when a vport is
+ removed
 From: Alex Guo <alexguo1023@gmail.com>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+To: Paul Ely <paul.ely@broadcom.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
  "Martin K. Petersen" <mkp@kernel.org>
 Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 12:16:51 +0000
-Message-ID: <179802821124.3369736.18416661069806693501@gmail.com>
+Date: Wed, 23 Dec 2026 12:17:32 +0000
+Message-ID: <179802825210.3373102.13759231852035989493@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,31 +93,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 
-allocate_fw_buffers() allocates a coherent DMA buffer in
-a->firmware.data when a firmware upload or download starts. The buffer
-is freed only when the transfer completes or the next transfer starts. If
-a user writes only part of an image, or stops reading early, the buffer
-stays allocated.
+lpfc_vmid_res_alloc() allocates vport->vmid_priority_range with
+bitmap_zalloc() when VMID is enabled. lpfc_vmid_vport_cleanup() frees the
+other VMID buffers, but not this one. The only bitmap_free() of the field
+is on the lpfc_create_port() failure path.
 
-esas2r_kill_adapter() frees the other DMA buffers of the adapter but not
-a->firmware.data. If the adapter is unbound or the module is unloaded
-after a partial firmware transfer, the buffer is leaked.
+As a result the bitmap is leaked for every vport that had VMID enabled
+when it is deleted, or when the driver is unbound or unloaded.
 
-Free it in esas2r_kill_adapter() after scsi_remove_host(). By then the
-sysfs files have been removed, the adapter is no longer in
-esas2r_adapters[], and its SCSI devices are gone. Make free_fw_buffers()
-available outside esas2r_ioctl.c for this, and add the driver prefix to
-its name.
+lpfc_vmid_vport_cleanup() is too early to free it. It runs at the start
+of lpfc_cleanup(), when a QFPA ELS command may still be outstanding, and
+lpfc_cmpl_els_qfpa() writes to the bitmap without checking it. Free it
+where the driver drops its last use of the vport instead: right before
+scsi_host_put() in the two PCI remove functions and in
+lpfc_vport_delete(), and in destroy_port() for the error paths that never
+brought the port up.
 
-Fixes: 26780d9e12ed ("[SCSI] esas2r: ATTO Technology ExpressSAS 6G SAS/SATA RAID Adapter Driver")
+Fixes: 5e633302ace1 ("scsi: lpfc: vmid: Add support for VMID in mailbox command")
 Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
 
     Changes in v2:
-    - Free the buffer after scsi_remove_host() instead of before the adapter
-      is taken out of esas2r_adapters[] (Sashiko review).
-    - Reuse free_fw_buffers() instead of open-coding it (Sashiko review).
-    - v1: https://lore.kernel.org/r/179801307160.3150435.1906067656989953342@gmail.com
+    - Free the bitmap at the end of the vport removal instead of in
+      lpfc_vmid_vport_cleanup(), where an ELS completion could still use it
+      (Sashiko review).
+    - v1: https://lore.kernel.org/r/179801259878.3140591.18386061914640511154@gmail.com
+    
+    QFPA is only issued for the physical port (LPFC_VMID_ISSUE_QFPA is set in
+    lpfc_cmpl_els_flogi()). For that port the worker thread and the
+    interrupts are stopped before the bitmap is freed.
+    
+    Similar fixes:
+    - dc8e483f684a scsi: lpfc: Fix memory leak in lpfc_create_port() (same VMID allocations, on the create error path)
     
     How it was found: by an LLM-based static analysis tool that starts from
     existing bug fixes and looks for other code with a similar bug pattern,
@@ -124,77 +132,52 @@ Signed-off-by: Alex Guo <alexguo1023@gmail.com>
     runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
     hardware.
 
- drivers/scsi/esas2r/esas2r.h       | 1 +
- drivers/scsi/esas2r/esas2r_init.c  | 3 +++
- drivers/scsi/esas2r/esas2r_ioctl.c | 8 ++++----
- 3 files changed, 8 insertions(+), 4 deletions(-)
+ drivers/scsi/lpfc/lpfc_init.c  | 5 +++++
+ drivers/scsi/lpfc/lpfc_vport.c | 1 +
+ 2 files changed, 6 insertions(+)
 
-diff --git a/drivers/scsi/esas2r/esas2r.h b/drivers/scsi/esas2r/esas2r.h
-index a763edd05fe4..d06e5ad426aa 100644
---- a/drivers/scsi/esas2r/esas2r.h
-+++ b/drivers/scsi/esas2r/esas2r.h
-@@ -986,6 +986,7 @@ int esas2r_init_adapter(struct Scsi_Host *host, struct pci_dev *pcid,
- int esas2r_read_fw(struct esas2r_adapter *a, char *buf, long off, int count);
- int esas2r_write_fw(struct esas2r_adapter *a, const char *buf, long off,
- 		    int count);
-+void esas2r_free_fw_buffers(struct esas2r_adapter *a);
- int esas2r_read_vda(struct esas2r_adapter *a, char *buf, long off, int count);
- int esas2r_write_vda(struct esas2r_adapter *a, const char *buf, long off,
- 		     int count);
-diff --git a/drivers/scsi/esas2r/esas2r_init.c b/drivers/scsi/esas2r/esas2r_init.c
-index 0a35f1953768..09f477dfe924 100644
---- a/drivers/scsi/esas2r/esas2r_init.c
-+++ b/drivers/scsi/esas2r/esas2r_init.c
-@@ -630,6 +630,9 @@ void esas2r_kill_adapter(int i)
+diff --git a/drivers/scsi/lpfc/lpfc_init.c b/drivers/scsi/lpfc/lpfc_init.c
+index 6df5f4e7c5d6..771cbf9b5fea 100644
+--- a/drivers/scsi/lpfc/lpfc_init.c
++++ b/drivers/scsi/lpfc/lpfc_init.c
+@@ -4887,6 +4887,7 @@ destroy_port(struct lpfc_vport *vport)
+ 	spin_unlock_irq(&phba->port_list_lock);
  
- 			scsi_remove_host(a->host);
- 
-+			/* The sysfs files and SCSI devices are gone by now */
-+			esas2r_free_fw_buffers(a);
-+
- 			esas2r_log_dev(ESAS2R_LOG_INFO,
- 				       &(a->host->shost_gendev),
- 				       "scsi_host_put() called");
-diff --git a/drivers/scsi/esas2r/esas2r_ioctl.c b/drivers/scsi/esas2r/esas2r_ioctl.c
-index 3f7c1d131ec3..d3715fa0a171 100644
---- a/drivers/scsi/esas2r/esas2r_ioctl.c
-+++ b/drivers/scsi/esas2r/esas2r_ioctl.c
-@@ -1525,7 +1525,7 @@ int esas2r_ioctl(struct scsi_device *sd, unsigned int cmd, void __user *arg)
- 	return esas2r_ioctl_handler(sd->host->hostdata, cmd, arg);
+ 	lpfc_cleanup(vport);
++	bitmap_free(vport->vmid_priority_range);
+ 	return;
  }
  
--static void free_fw_buffers(struct esas2r_adapter *a)
-+void esas2r_free_fw_buffers(struct esas2r_adapter *a)
- {
- 	if (a->firmware.data) {
- 		dma_free_coherent(&a->pcid->dev,
-@@ -1539,7 +1539,7 @@ static void free_fw_buffers(struct esas2r_adapter *a)
+@@ -14111,6 +14112,7 @@ lpfc_pci_remove_one_s3(struct pci_dev *pdev)
+ 	/* Disable interrupt */
+ 	lpfc_sli_disable_intr(phba);
  
- static int allocate_fw_buffers(struct esas2r_adapter *a, u32 length)
- {
--	free_fw_buffers(a);
-+	esas2r_free_fw_buffers(a);
++	bitmap_free(vport->vmid_priority_range);
+ 	scsi_host_put(shost);
  
- 	a->firmware.orig_len = length;
+ 	/*
+@@ -14970,6 +14972,9 @@ lpfc_pci_remove_one_s4(struct pci_dev *pdev)
+ 	/* Unmap adapter Control and Doorbell registers */
+ 	lpfc_sli4_pci_mem_unset(phba);
  
-@@ -1634,7 +1634,7 @@ int esas2r_read_fw(struct esas2r_adapter *a, char *buf, long off, int count)
- 		if (length <= off + count) {
- 			esas2r_debug("esas2r_read_fw: freeing buffer!");
- 
--			free_fw_buffers(a);
-+			esas2r_free_fw_buffers(a);
- 		}
- 
- 		return count;
-@@ -1790,7 +1790,7 @@ int esas2r_write_fw(struct esas2r_adapter *a, const char *buf, long off,
- 			 * that writes a shorter buffer than it claims, and the
- 			 * copyin fails.
- 			 */
--			free_fw_buffers(a);
-+			esas2r_free_fw_buffers(a);
- 		}
- 	}
- 
++	/* The worker thread and the ELS completions are stopped by now */
++	bitmap_free(vport->vmid_priority_range);
++
+ 	/* Release PCI resources and disable device's PCI function */
+ 	scsi_host_put(shost);
+ 	lpfc_disable_pci_dev(phba);
+diff --git a/drivers/scsi/lpfc/lpfc_vport.c b/drivers/scsi/lpfc/lpfc_vport.c
+index f4eadc1028a9..0a36ae793ec5 100644
+--- a/drivers/scsi/lpfc/lpfc_vport.c
++++ b/drivers/scsi/lpfc/lpfc_vport.c
+@@ -777,6 +777,7 @@ lpfc_vport_delete(struct fc_vport *fc_vport)
+ 	spin_unlock_irq(&phba->port_list_lock);
+ 	lpfc_printf_vlog(vport, KERN_ERR, LOG_VPORT,
+ 			 "1828 Vport Deleted.\n");
++	bitmap_free(vport->vmid_priority_range);
+ 	scsi_host_put(shost);
+ 	return VPORT_OK;
+ }
 -- 
 2.43.0
 
