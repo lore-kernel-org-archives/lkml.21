@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029531;
-	b=GUBx+Fh0RS3lfNFaibD2E0UfwoU+VsG17eJYJ/s9GohKyGlL2Y4c9JxkslZwmP9MnQfR
-	 2EJxkRhUGEy2Z9sAYENEAyccuM675HftWsXXfKhxvngxDL22JVLTTcua9cuh/fmQtt/Hp
-	 DNjd72SBuA6qjH6lkTTAInwLtIUfEZyFwIVqhExB1GdIO2NfVMFsZQRGDD9CO3Y4IGQyU
-	 h09Kmin5VYyUQxxMO6gmyDzkziaLi1+UKqI+KfjDEMXChllJoP/wToWu4DDPGsB8ZIsPv
-	 JxjfisbmDHCmxC0/JVLBvE0REFqubzUGVrh6+Xv/8sepsDDyuX07RmGNfd2PDz+ufKA==
+	t=1798029532;
+	b=lKQIP2CNLRuYKnPRyF3YCCtYLmXvIciMGIHfXl4yD/31xqBiRZ2IBR3WA0ieOhSxyfu+
+	 iA9tisHKKDuLyDvYZXnIcdUyWIjPAXYXd1NDJzz3YP6ZPQXQMQM9OmHyBzfa69bqEPqh8
+	 yn2vXKseZGCr7dB9hinlO2nSA0w8RNAdTjZPjtL7LyA6o5nbVz6r6oSxDbh23WIqerBEF
+	 C3iIPvGlEidaokdr57yGdDAKtXgrZKIg4bXonrx8vnoA990JBeODDPElu1P+GDTLIZFjr
+	 1ZYfrFHoB1WMEVlBkbUP56ulgN6nt4H+pQQy8ZYkpQH7jjtxX5iITjPW/wuR9bcna1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029531;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029532;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=TQC22evjL1vm236L1l7mLOyuAQXX79CuS0Gu3KRrqE8=;
-	b=RGTa2/CaVI/RZHON0Mbc+6n5T9Q8KSTrqGdOQ/xdQou9AtMppnx/uPEYNt7AN+ZeRXJJ
-	 ZhJ2oRlF9G8xTXwqRy34ZIa0sDnVsC/Lj2Dh7K0kqppZaL28S5BEu9Y/8YvZXo1yyYaXI
-	 R0j3JCngxrnquogKYzP0UVWxlpBJcEKs3H44tgXwL2OfZhbw8zzFcoBgmEXeSAzATcTAM
-	 mAEN8aD3h4phbVzxsWcxL3mNH7QI0wSC+p7X8t/JpiM5BWvGOLZ9xNskB34iPvQwnkEgl
-	 0O87FDByypHLEiDanrZNLqqWlsgb1K94sdcBaynZkI2oPxGfCzw5t8z5Osv7dKo0DYg==
+	bh=b8i6CHF6fBWsLCoWkPh8MJ09BbZdvLQe/x+tVDJOphc=;
+	b=S8ixlA4bxAbZTSS9MudBm2uVkRryCY7J7eNyH6y1KAQLmp4bp2eOvXEDFmySGFwDH55e
+	 bMZGaLfr0HQ2LDGm3TAJQ+sFN/49kayOnSaa9fFg2EvMSASZHcxiGqP/GWa/CAV33qxjv
+	 tBpV6cEjPM+0UxzO7gsthRTOlSycUWfegaJDSU4KB322gbJTqaYEvvPQsS03kjPQvuMEs
+	 kNZz4bnQubjWCWA1eNRz1+CKTV/qhTJcrmHllb37TZ6Kf6T6rR58DXE/2Yk26rS3G8Ium
+	 5q+c35HF7AWY91FDhmZZZAtQ0rNbxDjeheMEtsf1Y/CU0YlobXpMG4Wm3K2co1EdWjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=BpDeL+KG;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jCZ6grFI;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CAC560A2615;
-	Wed, 23 Dec 2026 12:38:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CAC560A2615
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8583606A33D;
+	Wed, 23 Dec 2026 12:38:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8583606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=BpDeL+KG
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jCZ6grFI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798029528;
-	bh=ZymmOnkN98eYPkUOxPW3VcqApotl+YQT49qhxKlk00U=;
+	s=mail; t=1798029530;
+	bh=2ZiQ+Q1CIHzYI5tUb8xVUqQ693fJ4a/FbO8Omc7AmGM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=BpDeL+KG/CfL8iU+5oMq1pCCGrlZ6viHP9IlF4+Aqt1R54AIWyKsu3UaTCpETuFPG
-	 U/zcnWWvvycTNWbCQsVfPSlgo1ULSGSM+SUpgByOX2C6ZGmvF+D6rpYCoYdgkoAYfa
-	 Vf18Ug/6pCyWbPL7PnVa3F62m8CFreRUGmEtajpkXW5ixezogi3TUjzEgj4CVR4Ljp
-	 U0GTuQcfS8fvs3Kk3LVnPkJxAIsTfjZfd/hBoofNIo2wG+gQK37vqKluOTs40TdKdZ
-	 Jryuma2mJtE5i17eNkk3rEgyhtiE0sSIlBNeDvsqG+nVgx+OKKKfMKP8Oan06U8lIe
-	 3izAaFEeVgTLw==
+	b=jCZ6grFIwIAcAWycHZDqMdiX3DD2uzjebHTlqXLz+3ZQNBt9/MGKaxbGrSBzjpfMN
+	 09VofDz2D1Ih0zsfrkc2LwkF458PnHzbpFdLS2aTU4+Ud1HsRm3O9TAkyfpjt7o/uf
+	 ZlMON/AFtHO5cCool5ccps6bKcdJF1vuA6MPCJGDB1qO/KZqnAIKlSAhQsuJiHI0AN
+	 Td5HB6e9t74O4fVaUfM//+2YEOBc8MB7xnPjlttFWxwt1ByR7Xi2A24qQMZ2fyEZfp
+	 09l+bqGQfNt2TlxXh003w/CMfHrZScFLKJ/jGOK/A/sFMWDqHE4PmhKxQlZ4a7WQ7P
+	 sVDTSrrr9bVNw==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id BB8FC17E3C74;
-	Wed, 23 Dec 2026 13:38:48 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4008517E3C8F;
+	Wed, 23 Dec 2026 13:38:50 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:37 +0200
-Subject: [PATCH 09/27] drm/display: hdmi: Add helper for ACR params in FRL
- mode
+Date: Wed, 23 Dec 2026 14:38:39 +0200
+Subject: [PATCH 11/27] drm/display: bridge-connector: Wire up HDMI 2.1 FRL
+ bridge ops
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-hdmi21-frl-v1-9-ec4c74878c2e@collabora.com>
+Message-Id: <20261223-hdmi21-frl-v1-11-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -84,127 +84,157 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
  linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.15.2
 
-Commit fec450ca15af ("drm/display: hdmi: provide central data authority
-for ACR params") introduced drm_hdmi_acr_get_n_cts() as the generic
-helper for the Audio Clock Regeneration N and CTS values, but it only
-covers TMDS operation, where the reference clock is the TMDS character
-rate.
+For bridges advertising HDMI 2.1, wire up the bridge connector's
+.frl_{configure,set_ltp,tx_start,tx_stop,fallback_tmds}() callbacks to
+the corresponding .hdmi_frl_*() bridge ops, and make sure the latter are
+all provided.
 
-Introduce the drm_hdmi_acr_get_frl_n_cts() companion helper for FRL
-mode, where the recommended N values are keyed by the FRL rate per lane,
-while the expected CTS is derived from the FRL character rate, i.e. the
-FRL rate / 18.
+Additionally, propagate the bridge's max FRL rate per lane and lane
+count to the connector, so that the FRL helpers take the bridge limits
+into account.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/display/drm_hdmi_helper.c | 76 +++++++++++++++++++++++++++++++
- include/drm/display/drm_hdmi_helper.h     |  6 +++
- 2 files changed, 82 insertions(+)
+ drivers/gpu/drm/display/drm_bridge_connector.c | 98 +++++++++++++++++++++++++-
+ 1 file changed, 97 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/display/drm_hdmi_helper.c b/drivers/gpu/drm/display/drm_hdmi_helper.c
-index 44f7cf542cbc..2b8230fabe4c 100644
---- a/drivers/gpu/drm/display/drm_hdmi_helper.c
-+++ b/drivers/gpu/drm/display/drm_hdmi_helper.c
-@@ -442,6 +442,82 @@ drm_hdmi_acr_get_n_cts(unsigned long long tmds_char_rate,
+diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu/drm/display/drm_bridge_connector.c
+index 2202e6044444..1caa6d16845c 100644
+--- a/drivers/gpu/drm/display/drm_bridge_connector.c
++++ b/drivers/gpu/drm/display/drm_bridge_connector.c
+@@ -611,6 +611,73 @@ static int drm_bridge_connector_scrambler_disable(struct drm_connector *connecto
+ 	return bridge->funcs->hdmi_scrambler_disable(bridge);
  }
- EXPORT_SYMBOL(drm_hdmi_acr_get_n_cts);
  
-+struct drm_hdmi_acr_frl_n_entry {
-+	u8 frl_rate_per_lane;
-+	u16 n_32k;
-+	u16 n_44k1;
-+	u16 n_48k;
-+};
-+
-+static const struct drm_hdmi_acr_frl_n_entry hdmi_acr_frl_n[] = {
-+	{ .frl_rate_per_lane = 3,  .n_32k = 4224, .n_44k1 = 5292, .n_48k = 5760, },
-+	{ .frl_rate_per_lane = 6,  .n_32k = 4032, .n_44k1 = 5292, .n_48k = 6048, },
-+	{ .frl_rate_per_lane = 8,  .n_32k = 4032, .n_44k1 = 3969, .n_48k = 6048, },
-+	{ .frl_rate_per_lane = 10, .n_32k = 3456, .n_44k1 = 3969, .n_48k = 5184, },
-+	{ .frl_rate_per_lane = 12, .n_32k = 3072, .n_44k1 = 3969, .n_48k = 4752, },
-+};
-+
-+/**
-+ * drm_hdmi_acr_get_frl_n_cts() - get N and CTS values for ACR in FRL mode
-+ *
-+ * @frl_rate_per_lane: FRL bit rate per lane (Gbps) as used by the HDMI connector
-+ * @sample_rate: audio sample rate
-+ * @out_n: a pointer to write the N value
-+ * @out_cts: a pointer to write the CTS value
-+ *
-+ * Get the N and CTS values when the link operates in Fixed Rate Link (FRL)
-+ * mode, following the recommended N and expected CTS values defined by the
-+ * HDMI 2.1 specification. @sample_rate corresponds to the Fs value, see HDMI
-+ * 1.4b sections 7.2.4 - 7.2.6 on how to select Fs for non-L-PCM formats.
-+ *
-+ * Note that only the HDMI 2.1 FRL rates are currently supported, for any
-+ * other @frl_rate_per_lane the recommended optimal N value is used instead.
-+ */
-+void
-+drm_hdmi_acr_get_frl_n_cts(u8 frl_rate_per_lane,
-+			   unsigned int sample_rate,
-+			   unsigned int *out_n,
-+			   unsigned int *out_cts)
++static int drm_bridge_connector_frl_configure(struct drm_connector *connector,
++					      u8 rate_per_lane, u8 lanes)
 +{
-+	const struct drm_hdmi_acr_frl_n_entry *entry = NULL;
-+	unsigned int n = 0, mult = 1;
-+	int i;
++	struct drm_bridge_connector *bridge_connector =
++		to_drm_bridge_connector(connector);
++	struct drm_bridge *bridge;
 +
-+	for (i = 0; i < ARRAY_SIZE(hdmi_acr_frl_n); i++) {
-+		if (hdmi_acr_frl_n[i].frl_rate_per_lane == frl_rate_per_lane) {
-+			entry = &hdmi_acr_frl_n[i];
-+			break;
-+		}
-+	}
++	bridge = bridge_connector->bridge_hdmi;
++	if (!bridge)
++		return -EINVAL;
 +
-+	if (entry) {
-+		/*
-+		 * Don't change the order, 192 kHz is divisible by 48k and 32k,
-+		 * but it should use 48k entry.
-+		 */
-+		if (sample_rate % 48000 == 0) {
-+			n = entry->n_48k;
-+			mult = sample_rate / 48000;
-+		} else if (sample_rate % 44100 == 0) {
-+			n = entry->n_44k1;
-+			mult = sample_rate / 44100;
-+		} else if (sample_rate % 32000 == 0) {
-+			n = entry->n_32k;
-+			mult = sample_rate / 32000;
-+		}
-+	}
-+
-+	if (n)
-+		n *= mult;
-+	else /* Recommended optimal value, HDMI 1.4b, Section 7.2.1 */
-+		n = 128 * sample_rate / 1000;
-+
-+	*out_n = n;
-+	*out_cts = DIV_ROUND_CLOSEST_ULL(frl_rate_per_lane * 1000000000ULL * n,
-+					 18ULL * 128 * sample_rate);
++	return bridge->funcs->hdmi_frl_configure(bridge, rate_per_lane, lanes);
 +}
-+EXPORT_SYMBOL(drm_hdmi_acr_get_frl_n_cts);
 +
- /**
-  * drm_hdmi_mode_needs_scrambling() - Check if an HDMI mode requires scrambling
-  * @mode: Display mode to check
-diff --git a/include/drm/display/drm_hdmi_helper.h b/include/drm/display/drm_hdmi_helper.h
-index 0b88e4dc08c6..282799d0ad4b 100644
---- a/include/drm/display/drm_hdmi_helper.h
-+++ b/include/drm/display/drm_hdmi_helper.h
-@@ -36,6 +36,12 @@ drm_hdmi_acr_get_n_cts(unsigned long long tmds_char_rate,
- 		       unsigned int *out_n,
- 		       unsigned int *out_cts);
++static int drm_bridge_connector_frl_set_ltp(struct drm_connector *connector,
++					    u8 ln0, u8 ln1, u8 ln2, u8 ln3)
++{
++	struct drm_bridge_connector *bridge_connector =
++		to_drm_bridge_connector(connector);
++	struct drm_bridge *bridge;
++
++	bridge = bridge_connector->bridge_hdmi;
++	if (!bridge)
++		return -EINVAL;
++
++	return bridge->funcs->hdmi_frl_set_ltp(bridge, ln0, ln1, ln2, ln3);
++}
++
++static int drm_bridge_connector_frl_tx_start(struct drm_connector *connector)
++{
++	struct drm_bridge_connector *bridge_connector =
++		to_drm_bridge_connector(connector);
++	struct drm_bridge *bridge;
++
++	bridge = bridge_connector->bridge_hdmi;
++	if (!bridge)
++		return -EINVAL;
++
++	return bridge->funcs->hdmi_frl_tx_start(bridge);
++}
++
++static int drm_bridge_connector_frl_tx_stop(struct drm_connector *connector)
++{
++	struct drm_bridge_connector *bridge_connector =
++		to_drm_bridge_connector(connector);
++	struct drm_bridge *bridge;
++
++	bridge = bridge_connector->bridge_hdmi;
++	if (!bridge)
++		return -EINVAL;
++
++	return bridge->funcs->hdmi_frl_tx_stop(bridge);
++}
++
++static int drm_bridge_connector_frl_fallback_tmds(struct drm_connector *connector)
++{
++	struct drm_bridge_connector *bridge_connector =
++		to_drm_bridge_connector(connector);
++	struct drm_bridge *bridge;
++
++	bridge = bridge_connector->bridge_hdmi;
++	if (!bridge)
++		return -EINVAL;
++
++	return bridge->funcs->hdmi_frl_fallback_tmds(bridge);
++}
++
+ static const struct drm_edid *
+ drm_bridge_connector_read_edid(struct drm_connector *connector)
+ {
+@@ -638,7 +705,7 @@ static const struct drm_connector_hdmi_funcs drm_bridge_connector_hdmi_funcs = {
+ 		.clear_infoframe = drm_bridge_connector_clear_hdmi_infoframe,
+ 		.write_infoframe = drm_bridge_connector_write_hdmi_infoframe,
+ 	},
+-	/* scrambler, audio, hdr_drm and spd are set dynamically during init */
++	/* frl, scrambler, audio, hdr_drm and spd are set dynamically during init */
+ };
  
-+void
-+drm_hdmi_acr_get_frl_n_cts(u8 frl_rate_per_lane,
-+			   unsigned int sample_rate,
-+			   unsigned int *out_n,
-+			   unsigned int *out_cts);
+ static const struct drm_connector_infoframe_funcs drm_bridge_connector_hdmi_audio_infoframe = {
+@@ -947,6 +1014,14 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
+ 			     !bridge->funcs->hdmi_scrambler_disable))
+ 				return ERR_PTR(-EINVAL);
+ 
++			if (bridge->supported_hdmi_ver >= HDMI_VERSION_2_1 &&
++			    (!bridge->funcs->hdmi_frl_configure ||
++			     !bridge->funcs->hdmi_frl_set_ltp ||
++			     !bridge->funcs->hdmi_frl_tx_start ||
++			     !bridge->funcs->hdmi_frl_tx_stop ||
++			     !bridge->funcs->hdmi_frl_fallback_tmds))
++				return ERR_PTR(-EINVAL);
 +
- bool
- drm_hdmi_mode_needs_scrambling(const struct drm_display_mode *mode,
- 			       unsigned int bpc, enum drm_output_color_format fmt);
+ 			bridge_connector->bridge_hdmi = drm_bridge_get(bridge);
+ 		}
+ 
+@@ -1050,6 +1125,14 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
+ 			bridge_connector->hdmi_funcs.supported_tmds_char_rate =
+ 				bridge_connector->bridge_hdmi->max_tmds_char_rate;
+ 
++		if (bridge_connector->bridge_hdmi->max_frl_rate_per_lane)
++			bridge_connector->hdmi_funcs.supported_frl_rate_per_lane =
++				bridge_connector->bridge_hdmi->max_frl_rate_per_lane;
++
++		if (bridge_connector->bridge_hdmi->max_frl_lanes)
++			bridge_connector->hdmi_funcs.supported_frl_lanes =
++				bridge_connector->bridge_hdmi->max_frl_lanes;
++
+ 		if (bridge_connector->bridge_hdmi->max_bpc)
+ 			bridge_connector->hdmi_funcs.max_bpc =
+ 				bridge_connector->bridge_hdmi->max_bpc;
+@@ -1073,6 +1156,19 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
+ 				drm_bridge_connector_scrambler_disable;
+ 		}
+ 
++		if (bridge_connector->bridge_hdmi->supported_hdmi_ver >= HDMI_VERSION_2_1) {
++			bridge_connector->hdmi_funcs.frl_configure =
++				drm_bridge_connector_frl_configure;
++			bridge_connector->hdmi_funcs.frl_set_ltp =
++				drm_bridge_connector_frl_set_ltp;
++			bridge_connector->hdmi_funcs.frl_tx_start =
++				drm_bridge_connector_frl_tx_start;
++			bridge_connector->hdmi_funcs.frl_tx_stop =
++				drm_bridge_connector_frl_tx_stop;
++			bridge_connector->hdmi_funcs.frl_fallback_tmds =
++				drm_bridge_connector_frl_fallback_tmds;
++		}
++
+ 		ret = drmm_connector_hdmi_init(drm, connector,
+ 					       &drm_bridge_connector_funcs,
+ 					       &bridge_connector->hdmi_funcs,
 
 -- 
 2.56.0
