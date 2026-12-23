@@ -1,63 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030477;
-	b=DaOPEm56ELjFVGOewQ2LxQpCbF3XpFlbF3agbvGYcVaW9XDBc9N0io/vsvm1+RG5fmLF
-	 ZkaKNa/a9GDF6UtOoEmez7pDfI3StDLwLYDWdf7v7LTEDuOC8a66t905H6Y8j5Kw16Pkz
-	 65UmtDSPHJqMTfL6tIKnZurKO5pa+tG8To85y92Bl8D9oScRWV4JjdgoMXgcgPfwK6zEn
-	 ZNczwrjQFMYu43I4N7f7alZC9H0REpKnRy+o+29ZLpAjnU+ftvz9niHmkMsqngaiBCqwI
-	 U+3sWiJ8hd/93Jznr/iinVxpkCLQaA0w7FskD3IBL8KoDfjf2ZFGnzodf2DKw3akvUw==
+	t=1798030555;
+	b=RJtzPDTH9msGQUhCsv40uX0o9JSsVaBwSDkMH1XeS47qNxIUjNutnJXwgOmE2c0jvdtf
+	 ss7XkPtO5AZJ7KDpU0Ww20a8KJ0beFxLat8kxo3zpDD6uhXLRwr1PMWQra9yADyhftE8h
+	 si53OzmDMlWVYKJUrQTPabiVhODHDuGFIH8wkga14XOQuPtbOUDpfrwwcd2Q3VysbLFXt
+	 JV2xlQqjpcNvCixM1U5nklb3SuU6iU6zukjU/PC4i/dW+MEfy7GfTIMTljH6JA0JdsYp5
+	 ulWZ6OrPhzg/VnpYjISbidRyTD3mWjylUOEKaY8BEXDdk4j4NkR+uVFE3HmQpvBuo/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030477;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030555;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=rZGx5mu6nZdiiqPzkBeNLM0/ukbkMQW14TNNN5DS/dQ=;
-	b=hghLWLDzbsVV7kkV7cUFeY5mudWPaj9kazXXzvQ3uxppNQ+xl1CWXPJj0sOZOg6fipfV
-	 4kCnwklVJo2IefWFaO6ctK0I9PTfUYi5N9UGzsJwRJAru6JEAjaY9WZf3e45nHlJtRe4Z
-	 MnvBUKTxKzydS8YwS0QdYk86jx77hNZrrNCoy5jh8QT/uDFZ3CA/WgeDgAhY1OWEgWP4G
-	 3bZ61Bg89vNB9cjaIS6MyVxrJdL9c801RTAtk3jw6dmXgQRRqXDobfMMYclajWXj/JIGn
-	 I5u5+1wuKfnx21uJReKXycGR1ngxfCYs0oMR1pa7i5kGzSsYLtdVVvOvJiyUY/XJdMA==
+	bh=2C1a2LFuG3ihE+U80tRDEjZFowekDX+kYmH6jD2QerY=;
+	b=P/UxR8C98xw1bD68EmklfkJnGW1qTTTamlIY/JR199tVlSStCFqsuxEKkoETZxALg5St
+	 6L3bTrnHKNVLqogCzj63d46dKt1Xu45HKgl20TL6wBbRuQXcTndN/LQ7dvo6K8SeDeTnr
+	 OY7xOqKqUX60xacECopmp7HQHa2nY/MKEszEVo/f64WvPZGw2/TxHI85J4tcGML0S/XtL
+	 TNhVya5wcTQOsRaanuQ78PUEAiyouNH4MrvezJ8uBCslgEVr0QcQnt4we9SRx9GqOdGC4
+	 h1O6p0wTnGJJcu2Rd5J7BmLcak82VwiFPDT0TIpLTSYbuZUXFezCe2aZ5AtaGL4fxqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rn+Lc2Sy;
-	arc=none smtp.remote-ip=95.215.58.55
-Received: from mta1.migadu.com (out-55.mta1.migadu.com [95.215.58.55])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l75KFAEp;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC204606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:54:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC204606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A04E4606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:55:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A04E4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rn+Lc2Sy
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=rZGx5mu6nZdiiqPzkBeNLM0/ukbkMQW14TNNN5DS/dQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798030473; v=1; x=1798635273;
- b=rn+Lc2Syf6XxxxpN0+zREHR9UrX0Kr+JMUjAwvfQdlfxA5/3qq/7Yjup8mPWmkZfjsQO2KK2
- Qzb/YDltF0hXZkWZ4k1mr/Q+S+tdy2JuqzIBcfW2ws7oJDL+6y/ICEoAylwozaN14PtG7PKygaS
- hKCHmsVZZqAUbuQ/wcxZ1rhI=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e7eb7437ddea7253;
-	Wed, 23 Dec 2026 12:54:33 +0000
-X-Mizu-Trace-ID: e7eb7437ddea7253
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 23 Dec 2026 13:54:29 +0100
-From: Luka Gejak <luka.gejak@linux.dev>
-To: linux-wireless@vger.kernel.org, Luyao Bai <bailuyao1997@gmail.com>,
- Ping-Ke Shih <pkshih@realtek.com>, Kalle Valo <kvalo@kernel.org>,
- Po-Hao Huang <phhuang@realtek.com>
-CC: linux-kernel@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_rtw-next=5D_wifi=3A_rtw88=3A_fix_skb_?=
- =?US-ASCII?Q?leak_when_hw=5Fscan_probe_buffer_alloc_fails?=
-In-Reply-To: <20261222215149.2691389-1-bailuyao1997@gmail.com>
-References: <20261222215149.2691389-1-bailuyao1997@gmail.com>
-Message-ID: <46E30662-B9DD-4D00-9AD9-F0E6DFF56FF9@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l75KFAEp
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f71bcc2762so10386315ad.3
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 04:55:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798030554; x=1798635354; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2C1a2LFuG3ihE+U80tRDEjZFowekDX+kYmH6jD2QerY=;
+        b=l75KFAEp+etMUq6gZHiUmhhQUektzswPGXUdVHCqQQGfzUNYfz5thLD1Y4nmvbnmnd
+         5ZDBBFx6Ipk0QZDgw11p16qMX42mbhYGZ7QRsdHM0PaQYqxOGijZ6jQmKYWOMLwdudnC
+         6EjbbhR3trHSnDjGD/D/vC4EbGkHESMfp+9IPJy4oLYbhjrrUkkTKGOqh2X19vz02sdi
+         63BMRzscjsy/LvKoXMFdpT7I2KEMmJ2oxPoRkPBTrXsB2tl5iLY34wlwBlZ8eHRhdC/L
+         KyF5vfsuIWJm0v+Eq2OsOTI5kvMQoS00aD5eXz3+j2ONT4Ycx8M9ePs2X9Ke/kOhf/yw
+         HgGA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798030554; x=1798635354;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2C1a2LFuG3ihE+U80tRDEjZFowekDX+kYmH6jD2QerY=;
+        b=hm97L6f9V40gYmOIBtCDy8YFK28DOnPISHBVdDg1ondvy9ZjjDMOCg7+OdJVFzYPOS
+         JxpQyuih9pE6bf3WFk3lICWsJ12UXyHAc6l7+yDjFJ4bfeIWi5rEhINOcFYCCxIOXYQi
+         +3TbyebtKEBZRA6/CCEBGTHjdsivB3DiPrLxxodwPxgxTKVbigcjGnezxRaGN3meOIAP
+         MfGQaj3eRSIsRBfjDZDoFNM/Y3SpcdJ/CsOdSo0x/U199WMTBpR7PQnEJcrpikpvo+d3
+         vbe0BkBmzWlUFcYd1ZUYL3Kft75jElT6NjVTzInq14MV2abXSF8TnsuH/hhWPH0RUYiO
+         m6Bg==
+X-Forwarded-Encrypted: i=1; AL+hErHGX0EZrM30LlIW4iMjKar+xAC7XQc4I7eTyPXedb8+HSiITqOJkLhCJGXhVyihNiiJ0RAW4Ikfg95qsvY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTUSpeUzTQE3mPl2dfPNotXlOS+274f9inWiRbWDoot6S28+Ts
+	lmQ7p5OKV6RNOk5eW6hPFQrUbnjCLXmxAgXzGigNfbNNhFMyjS8KyaU1
+X-Gm-Gg: AZFdTZdAq7/eOwuvNlIB27RlAqo5mz8nzu0E+4S33GUNufdp1GFiY1htw1c1O4YSACG
+	Yy3i6eSENIIeOaXNR8D7dlOqeshRFHQP6Tbe1qSJ6/FEPJQ9z2+gvnobfkZQsCkHydeJN9+M62y
+	ak2S34FjGmqwJQPEfYlwjicN7guD4Hzmk24FV2vNwnup/DsJGgt5lvwggxrCXeWbN+ARSetPjDm
+	+0FhTa5x1zPnxoebSvltRKB77kxiTnwxazChByrgujOkvoMTH+mLE4KoLnKVTHPj3WmV8HAWbur
+	F3LRJsAOxXbe9ZXM6flY5WlmmMhPulV2F1qvZUJhOrVMW758eWqFTF17GnjuFmmFbibtOAlV0oD
+	9AJ++3VU7VcoT4pDuzwHSO31lZh9aFvI3REJ6dvwzZTdtr/2fLeefD6Hg1LWjIgTSI8QttfqgcL
+	JIKlo25lJSlo8SLoJGd5ZfpG/+ey0bGShFzWxWdTGLqplmQAG090Ri5/PX5A7opIqsT6udvLCGj
+	EHXpN6ATZH9W+oQ7vOu1AtfwU1refzPt0OX0sF9DAXc5htOXs/c3QSr4LS2/zo7/gyvisJjMV4q
+	HWOO5UNvZxuzyAX7PrNNOxHMN7fz8b1+KDo2K7TdB+ELbQKDR2Ii9zyclyo4fjnaI1uNuoNP12L
+	8qwvIx39k5K5XAbNBf+JZ1w==
+X-Received: by 2002:a17:902:fc85:b0:2f5:34d5:54ee with SMTP id d9443c01a7336-2f772356d9amr45959095ad.36.1798030553821;
+        Wed, 23 Dec 2026 04:55:53 -0800 (PST)
+Received: from cosmo-ubuntu-2404.. (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f74abc8134sm62820715ad.35.2026.12.23.04.55.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 04:55:53 -0800 (PST)
+From: Cosmo Chou <chou.cosmo@gmail.com>
+To: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	joel@jms.id.au,
+	andrew@codeconstruct.com.au
+Cc: ryan_chen@aspeedtech.com,
+	billy_tsai@aspeedtech.com,
+	tan.siewert@9elements.com,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	cosmo.chou@quantatw.com,
+	Cosmo Chou <chou.cosmo@gmail.com>
+Subject: [PATCH] ARM: dts: aspeed: bletchley: enable PWM and TACH support
+Date: Wed, 23 Dec 2026 20:55:27 +0800
+Message-ID: <20261223125527.1800305-1-chou.cosmo@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,45 +106,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On December 22, 2026 10:51:49 PM GMT+01:00, Luyao Bai
-<bailuyao1997@gmail.com> wrote:
->rtw_hw_scan_update_probe_req() builds the probe requests on a local skb
->list and hands the list to _rtw_hw_scan_update_probe_req(), which
->consumes the list: skbs are freed as they are processed, and its out
->label frees the ones still queued. The kzalloc() of the page buffer at
->the top is not covered: if it fails, the function returns -ENOMEM before
->touching the list, and the caller returns the error directly. The list
->lives on the caller's stack, so the probe request skbs (one per SSID and
->supported band) are leaked.
->
->Jump to the existing out label instead, which frees the (NULL) buffer
->and the skbs still on the list.
->
->This was found with a static analysis script. The hit was then checked
->by an AI code review agent, and I confirmed it by reading the code.
->
->Tested in QEMU with a test module that builds an RTL8822C device by hand
->and calls rtw_hw_scan_offload() while fault injection fails the page
->buffer allocation. Without this patch each such call leaves the four
->probe request skbs allocated. With it none is left.
->
->Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
->warnings.
->
->Fixes: 10d162b2ed39 ("rtw88: 8822c: add ieee80211_ops::hw_scan")
+Enable the PWM/TACH controller for the four dual-rotor fan modules and
+add the corresponding pwm-fan nodes (PWM0-PWM3 at 25 kHz). Each fan
+module is driven by one PWM output and reports its two rotors on a pair
+of tach channels (TACH0-TACH7).
 
-Cc: stable@vger.kernel.org
+PWM8 to PWM13 are not fan outputs; they provide the step clock to each
+of the six sleds' stepper motor drivers, so only their pins are muxed.
 
->Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
->---
+Signed-off-by: Cosmo Chou <chou.cosmo@gmail.com>
+---
+ .../aspeed/aspeed-bmc-facebook-bletchley.dts  | 51 +++++++++++++++++++
+ 1 file changed, 51 insertions(+)
 
-Looks good to me,
+diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts
+index aaf7450f57ed..a394fac10df6 100644
+--- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts
++++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts
+@@ -205,6 +205,26 @@ iio-hwmon {
+ 			      <&adc1 4>, <&adc1 5>, <&adc1 6>, <&adc1 7>;
+ 	};
+ 
++	pwm-fan0 {
++		compatible = "pwm-fan";
++		pwms = <&pwm_tach 0 40000 0>;	/* 25 kHz */
++	};
++
++	pwm-fan1 {
++		compatible = "pwm-fan";
++		pwms = <&pwm_tach 1 40000 0>;	/* 25 kHz */
++	};
++
++	pwm-fan2 {
++		compatible = "pwm-fan";
++		pwms = <&pwm_tach 2 40000 0>;	/* 25 kHz */
++	};
++
++	pwm-fan3 {
++		compatible = "pwm-fan";
++		pwms = <&pwm_tach 3 40000 0>;	/* 25 kHz */
++	};
++
+ 	sled1_gpio_leds {
+ 		compatible = "gpio-leds";
+ 
+@@ -1582,3 +1602,34 @@ &wdt1 {
+ 
+ 	status = "okay";
+ };
++
++&pwm_tach {
++	pinctrl-0 = <&pinctrl_pwm0_default &pinctrl_pwm1_default
++		     &pinctrl_pwm2_default &pinctrl_pwm3_default
++		     &pinctrl_pwm8g0_default &pinctrl_pwm9g0_default
++		     &pinctrl_pwm10g0_default &pinctrl_pwm11g0_default
++		     &pinctrl_pwm12g0_default &pinctrl_pwm13g0_default
++		     &pinctrl_tach0_default &pinctrl_tach1_default
++		     &pinctrl_tach2_default &pinctrl_tach3_default
++		     &pinctrl_tach4_default &pinctrl_tach5_default
++		     &pinctrl_tach6_default &pinctrl_tach7_default>;
++	pinctrl-names = "default";
++
++	status = "okay";
++
++	fan-0 {
++		tach-ch = /bits/ 8 <0x00 0x01>;
++	};
++
++	fan-1 {
++		tach-ch = /bits/ 8 <0x02 0x03>;
++	};
++
++	fan-2 {
++		tach-ch = /bits/ 8 <0x04 0x05>;
++	};
++
++	fan-3 {
++		tach-ch = /bits/ 8 <0x06 0x07>;
++	};
++};
+-- 
+2.43.0
 
-Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
-
-Best regards,
-Luka Gejak
