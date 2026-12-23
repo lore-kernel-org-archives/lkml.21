@@ -1,61 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.253
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798054139;
-	b=PGIGzzATBeFuyMKPJEGd8bVF1Pcbf2Z69WGSARbW/Sy8rkaLEsbno69nIGSBLvuikX5E
-	 9Ct28/+bt+dhOHsFuPN5EvofJihd9esE0B76Lqc/hDUDMXW5t/Tc+njQ/z17JPlCVsP8W
-	 k9+aja2lEpa6exH8DDHWxRELyLYcKzwdUl2GU4o9XXi5Yd1ohhYQEx5ZprOfCy39l35vs
-	 bNPf7aqTRdg4WGQ337uonsdiOTqTOVUqgEgdRtnSGxkYylTtM/5qlw0OgbNz8RKBRfg0H
-	 BCD3/sn0ep77DQdLw85ndYTFQOp52D3gVq161EEcKikWADjxKwgNvH9gcALEUoIW9hQ==
+	t=1798054220;
+	b=U6YgJcx6ipFjrSHS/Bl10OEodzxFvnjZirBrDMBCzD0YU9urYipx99NI16WxpIqEPdhv
+	 akaVy0VqDQnz7trkyGYiabGMiMkCb8zs67TrOR4MVLoW8hvKL8/orZMfvc+cHtOIKtZzQ
+	 EppdOMWMMlEfK/lqNxAEObnTxVN9YBky7bopwCQsvfabAd7RgRcIDJostHWsApSMm4x0m
+	 61Ae7IbbHPI6l9geqcRmlDsw2aXhhAo189mKwwiLd+O7yztgBru+IwPWEqhzHBbVLGk9J
+	 prLjaX67uoNYZucSoj5MHtle13TIcOGunB1LTM5niAYYe1/gHMzANqSJZ/5PIxq2SBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798054139;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=BhZ/T4FVSc2dTjTR8PgOsOvEjDJOcTwicbX4s1IhNFk=;
-	b=dh4JUYRV+sTQm6ZEYSNVUq6k7okB+6D6wNlMdTLhtxZaaJt+9DazdLUy1uGC6nWrciB2
-	 5yv4CmNwDD9zGfGH7PAPvovIqLY6w4tXBt69JSej0Jnp9+avAEEO8sItMAM4vwzNHRWCA
-	 5KFBlZkvB7/63IwGxVNx0q5iKhAJczLLqiJA24rbhDHqktqvJZFbS4gqa5JwADN88PcR8
-	 k0ZckTJ17sFgIWWiK2iLXUXhppt/MRgvP4XUmoP6hnCucI/OGzGMrYNXIO6jAO3EdERZH
-	 sb0v7820j5jcYj0MBjcB4YKMGNjHfMVyqSiw1qTnuprxjEORHp8iNpMs9vNdjgY1/QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798054220;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=g19QTrHPRXSlP9qy+JkrH/1rHQMAUtK77JY3qITeSs0=;
+	b=OaeiCb9iPD4fk9Fexh1S9QuXVdFkiKA/iZxWCjb0ZMLohxCVOMUwFOdYjW022mVRyGYc
+	 DFJphV5FofSGib1WXb1/6vwsPswF9KPLD8vxaQzRNQmtrX0ZS5dyWgB48K9KQy1oTduaS
+	 N9HApgDSNr8Hzw6UVROV2TQkvihFYBlXIcJAa2y3hgL64CCb6MkYIV+kuWcnqtqTqZhqd
+	 2VSVe4Z4pomdNiQ121Z69wJKiLOb1pg4xH3DjM+AS1E7ZUrx11/XM2dyWfg2r3bp7Wsmn
+	 JA9lC2DktA5iy/NCr/3iRHyf620yo5+sYgFbilxn6KVn9KACrP0XSYr3hjy6jICI5jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SMdYeR9x;
-	arc=none smtp.remote-ip=91.218.175.253
-Received: from out-253.mta0.migadu.com (out-253.mta0.migadu.com [91.218.175.253])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kxGmw1cR;
+	arc=none smtp.remote-ip=74.125.231.201
+Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C958B606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 19:28:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C958B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D73B606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 19:30:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D73B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SMdYeR9x
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=r2s5voARZ1sMLsyuNJARCA7dP+ARZD0Y9pw4n9XEpXQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798054137; v=1; x=1798658937;
- b=SMdYeR9xsBGN9od0Wq9weK3XqPWcqmaN62Ssey+CQxQJEpX1FyQKYK7k2VL5dHvqpnZ6LQj1
- A1zY10hslqXBa9iAo1Slza214HnlS/Nf0XlxsnIprXHh8GDdjpoldltJUG8mMgtgvW5Ncr4+rDA
- G9lPL388BL+nWvemisK71op8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 17afbedab8484dcf;
-	Wed, 23 Dec 2026 19:28:56 +0000
-X-Mizu-Trace-ID: 17afbedab8484dcf
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 23 Dec 2026 19:28:52 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: bradley.morgan@linux.dev
-CC: chleroy@kernel.org, linux-kernel@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
- npiggin@gmail.com, ritesh.list@gmail.com, sshegde@linux.ibm.com,
- stable@vger.kernel.org
-Subject: Re: [PATCH 0/2] powerpc/64: Fix some snafus in head_64.S
-In-Reply-To: <20261120172949.3494131-1-bradley.morgan@linux.dev>
-Message-ID: <E542A928-7B75-4DAF-800F-92DDCF25D82B@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kxGmw1cR
+Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-4f61e12e8e0so170060b6e.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 11:30:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798054219; x=1798659019; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=g19QTrHPRXSlP9qy+JkrH/1rHQMAUtK77JY3qITeSs0=;
+        b=kxGmw1cRTpUkyhbTwn4vywpNuDuuvxQVtDfYokNqWxO8JoMOHfg0zAdcjbUj4KC6L8
+         3vw2uQzwpXOkB8PHfpXdP43udgpZXiFlCCqTd2rhSFqf/alKD5pcQlVTuqN4WBDwYFRF
+         z2jq3lmHqpZ5EKcEjPVriaLNjVNYYo2jsIsZc16r3VjdYcNkRDnep9bfTkWBxhJx09IU
+         IttAKXWiL8+tBFB6odUcWOpo+pfCihERVlRhPgqdsPstlquX7tIOSYPnzl/fGszS6NrB
+         DAphPCS/SJ2tcHR4FOOG4fCCFb2Ib3darFFMrGq3qJhiOBgZdpApnvAD7yUJZ/vj1+GH
+         WsDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798054219; x=1798659019;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=g19QTrHPRXSlP9qy+JkrH/1rHQMAUtK77JY3qITeSs0=;
+        b=T0S0ZVb6wFdd0ccFfr5j09qh65nCaG82jAtvJ5GakjTwwoxZuoUh490TVmYBR3yzQE
+         R43ItVfbip/EZdIUq2NwRNp0DsW2B9MrNwgZMp1Or6RF7k+uhryTn9DIIBYnSKgDmgtv
+         T0D41jvia83m9JVZ/67HB98ErT2gHmsomnN9Nf2KR1BcsNDF3lHcR+2A6jGZ3E2dxVjr
+         IAehDXOPeOmdGVB61vJ7y6gJQxexICM/RJVltpIY7Cnd20LWh1Sw5tuRuv3/8qu4A8Qb
+         c0HvCndKdk1q0jIilO2DHdGO12ONJL9Pddu1z1IEKE6JCSBxWKbIBhSgQzam5my/3arr
+         O0Kg==
+X-Forwarded-Encrypted: i=1; AL+hErHKL8O0IEWAgQD7xUFu67qQM78YXWp8JKyRR6yk7Ku6sqy93FeE+eDhxK3BgsCiLaB8S405Iw60wzIohW4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEoS6mJNPsinaOlTe7RvE8m3zQimgP13cm2iuD+XXo3i4P5WJ35
+	2HO8/+cfc/jCBXDB7tM6reHSLaUoGaHaIOK+s3qwpWQeievmqclSnGIS
+X-Gm-Gg: AZFdTZfIAYOpQpjSztdX8JlTc534kqUe1TNW5fZrqXBISsyCU+TVzQ0iZQEhVQYgt0L
+	JKVx4TwTOkgtmVmi+7CtMVfgFhS3QPJTV4qqvkBxVtCpnAZ966cI0zANcBHggPa778zXK1JjIxF
+	43UKftuIIRREr0c/lMerg/wmyDjPXLvK9O3SmZvmBWDePKoo1DRk6DTgV01wVw6HDAbQV6TWAb5
+	ffpjSG1cE0vwz67f5YVZNcanoYAsyWAFJMtV05G1tMJkjtMQTPdB+yK2VtMiRl/Ip+xTFCuZHpK
+	ie4qtL0px8JpbQnf3AuWCtdyrIGE9ip18qVjDVzloY8S/EmzxMzjRaaepwMeAI0zlN2jEEF2Xbi
+	CZaq0Idc4hzBUqOR2U69pIX3oFGLhzot32VHUNlRSYjrOxJye7SKQ11OApVucYuWUbIBTjLRPuQ
+	se9IbwxTUV4weNfbVYPHe4ySle8TXkLvPeprxjc66eMsOGqTiBdcwtIDehaqs8khOxaHw8uCXGo
+	H5K8ZdXiOkBQerdQjr+tKKl3JM74N6+bvR9StDMnxYqsmB0msNlrdfAFVhu8OVKhq3P8vpn5x0F
+	tNPSSG3DlnucmnFDTFcnSr1J/a1kbwQl8bdtPpyoeKz7Tl6e3X5ycfJVUkoC5/rfLzNd6d+8XgR
+	9p5yjux5Q2qKc+GmH2dc13xgI2ayp/A7cQXQxOd6VLStn3hRh6PD9VRlv2iQVhVSVyDERXGcJOQ
+	u/yMo=
+X-Received: by 2002:a05:6808:1246:b0:573:30a5:f24d with SMTP id 5614622812f47-5899d4b85a2mr5045392b6e.17.1798054219273;
+        Wed, 23 Dec 2026 11:30:19 -0800 (PST)
+Received: from seth-starch.home.local ([199.244.54.128])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-589c14881c7sm4405655b6e.7.2026.12.23.11.30.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 11:30:17 -0800 (PST)
+From: Seth Langer <langerseth15@gmail.com>
+To: nathan@kernel.org,
+	nsc@kernel.org,
+	masahiroy@kernel.org
+Cc: linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	langerseth15@gmail.com
+Subject: [PATCH v2] kbuild: quote variable expansions in scripts/build-version
+Date: Wed, 23 Dec 2026 13:29:47 -0600
+Message-ID: <20261223192947.11304-1-langerseth15@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261222023407.41401-1-langerseth15@gmail.com>
+References: <20261222023407.41401-1-langerseth15@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,36 +102,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On 20 November 2026 17:29:47 GMT, Bradley Morgan <bradley.morgan@linux.dev>
-wrote:
->While reading through head_64.S, I noticed two bugs in early
->secondary processor startup.
->
->The first patch fixes a register mismatch on Book3E where the
->secondary thread entry point was loaded into r5 instead of r4
->when thread switching is required, which jumps to data and
->traps immediately.
->
->The second patch fixes non SMP kernels where secondary processors
->jump to kexec_wait without copying their physical CPU ID into r3,
->leaving the next kernel with garbage during kexec.
->
->Tested on ppc64.
->
->Bradley Morgan (2):
->  powerpc/64e: Pass entry point in r4 to book3e_start_thread()
->  powerpc/64: Set r3 to physical CPU ID before kexec_wait on !SMP
+ShellCheck warns about unquoted variable expansions (SC2086),
+which can cause unintended word splitting and pathname expansion
+in the general case.
 
-ping on this.
+While this is not a problem in practice for this script because
+.version is controlled by the script and only contains a number,
+quote the variable expansions to silence these warnings.
 
->
-> arch/powerpc/kernel/head_64.S | 3 ++-
-> 1 file changed, 2 insertions(+), 1 deletion(-)
->
->
+The warnings were identified using shellcheck-batch (scbatch).
+Codex assisted with regression testing, and ChatGPT assisted
+with the commit message.
 
---- Thanks!
+Signed-off-by: Seth Langer <langerseth15@gmail.com>
+---
+Changes in v2:
+- Revise commit message per Nathan's feedback. No code changes.
+ 
+scripts/build-version | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/scripts/build-version b/scripts/build-version
+index 537d45815083..69bb7104fa80 100755
+--- a/scripts/build-version
++++ b/scripts/build-version
+@@ -2,9 +2,9 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ 
+ prev_ver=$(cat .version 2>/dev/null) &&
+-ver=$(expr ${prev_ver} + 1 2>/dev/null) ||
++ver=$(expr "${prev_ver}" + 1 2>/dev/null) ||
+ ver=1
+ 
+-echo ${ver} > .version
++echo "${ver}" > .version
+ 
+-echo ${ver}
++echo "${ver}"
+-- 
+2.98.0
+
