@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797999057;
-	b=NFORU/mC66+mX3SzsqM6budWsO1irjpHAc4wwxJbQnIzhJWjwJ2xPLw5BOn4YEJ6Vlb9
-	 ntQyhy88xmCO+Tv7tRBIrJygAZ+4AR1s3H6owLRn7zKL/R/ZCr4oQoHA2Rx6eH/E7GJ0t
-	 fh4EYdXRf+3Ril4dMAuNvt/FJOD9zbPqkl3iGTqzXzq8UwYZbxybMc1W/kRMUWTWV5SjD
-	 +F3JsqXEO8+PvL0IL58LerIZJdEJ+5BED4WoTWreriNDPDV3sRNadfaAfPdQsHd2RkPkV
-	 xD8hzgFL9B9EMvjEZPOVdHN97Lrf65oNZ8VG69EAfI2BePhANorh/L0D2Sm7Z2pO1cA==
+	t=1797999059;
+	b=SSc4Kf4T3U5jOa+PbwXY/+rWgMBzJUVa63RqIR/RvIKf6PVBXBqg1/RES+AykJUhuGkL
+	 UYLgDiLo1Ra003I5GH6AYZmb5SKnn+kFpXoZNDv7rr0NXDgTfyTodP6redEHH55bQjzUv
+	 pu8bP8NwkYs9PmQZpPMJhcnJ0N5dlnhHNe7pXslk8LHB+xmz6BVk15Upn1prE/JjGbwVf
+	 k9jQsTzBa66kEvWJ8vBxaH8OvCUAlBwoJHWm2kPZc0njSdkp+vgpKTICwemiMIvixM6dt
+	 maGCVveyhzH4AakFei/9taU3ZW7HD9O7vU5Sz4nBa+KMwmmm9WKxFBPl8KtQA7S/Luw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797999057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797999059;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=HuDQLdRw7Y87wYqh7n6XpQ/udLcTXf8e/oXAKOMRDDY=;
-	b=1UET7Z1lkezmJFeKXRBh040aEuTTuPJzWIY+RS2NhvvUtk4MlKOujX2ondp0uNJt/yay
-	 bO9WOOXQoEYqqGLsGbgt6/WbWVdpPVnZ4f/4TNB/LnYfL+kO1AgFE3OsIP9/nznlEnFHE
-	 maw7WRWPh9rGIl46079+hwsHMcsSEVBPaKL5/6A0Q0kLLM0GIw6rm3AwiwNaporfISqXo
-	 i4mybUF8Eghv9ZK26P4zAxhazqk6r0vZfeAs31bHm0+FicyFp4UgaOl/JGj5EOcq+nU8V
-	 o99Bmqnw6bzUX+vjKM7N00epLbc2PqUwLnr/BDpkpSeboBm653K4ANEXJZMNKrhKE5g==
+	bh=amdY79sNatQn8FWbO/r2e/1MbhMCUEaaipBZK7VEaas=;
+	b=1HRaHVCD1gMNt+b4623PIfeE5FRHpROYdOqeokDZKoCqdaLG+jgjieoxtf8OOzaOzkyN
+	 1kOZBA9mjCKdeKCD4W8LAfr+Homx3FwRaPA1U/bFnpMwQlJ/CnoTHqD/yCf1qEDe86z/P
+	 OhaWWFBcwNWaR8hnQBza98Y9cIUngKha56xDRJVUoAYTdrUV80aAE4pPwPXAGFgC5Gyxw
+	 2j766Esef7GWy1PIKk15nEXs0IcNP8Ze6uebNzvbpVLppRevui52vkZq300I5n+vSueon
+	 oJ3ZJpBfOBaBUz3xgIV2/IxLw1RRoaVCJbZf7rdaEVgYL7OC54xPu2YIBVnX9Nx2ZIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqUfVT0I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgJL2SRT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5CF606A31A;
-	Wed, 23 Dec 2026 04:10:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC43606A336;
+	Wed, 23 Dec 2026 04:10:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqUfVT0I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A510F1F000D9;
-	Wed, 23 Dec 2026 04:10:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgJL2SRT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 904751F000D9;
+	Wed, 23 Dec 2026 04:10:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797999057;
-	bh=HuDQLdRw7Y87wYqh7n6XpQ/udLcTXf8e/oXAKOMRDDY=;
+	s=k20260515; t=1797999058;
+	bh=amdY79sNatQn8FWbO/r2e/1MbhMCUEaaipBZK7VEaas=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RqUfVT0ImOTzWQBSCl4jx8C9j428LwWShxtM0w0QtC4Bin/ADe+T1fFiZ3YEo2p03
-	 /cudaPjh+NzOQyWib1r8LlUI1K7YD2AWf+LpIfrG5Nyd4Kyf82sPZYHFu7sTSC35QB
-	 7yI1NUFoQdcMIZu8jFwYgEgt55y7hHHDTHcTmTqj0vgkNVennDLAXSJoSk/x+mWzWF
-	 wwbWkJWrxNNUu0ws9KziXKRdzRZmzfN8/qEbhUKkKzLUdoJvmyMMUuSIl5iVi+KCGY
-	 yt0RM1ATAbZQRZ5UGIQp5LG8x61fMLYxAYcS8QbXyyHJ0MKSm7TNamCyJ8Rtfrxing
-	 B2HY2Z2U52Wlg==
-Subject:
- Re: [PATCH net-next v19 04/13] dpll: add basic SiTime SiT9531x support
+	b=DgJL2SRT/XORzLtqS/462+aB/I1HIneMkCmtVTlw0smQPhWUiXCtyl42gVJo3eeVg
+	 yoCiURZotBLdaLOoLRtqV0vjGNggOi9IU0vjFJS4DznRbeoUivmJYnUvpQJ9XDQ3VD
+	 trUrJKSGxEULGvFmTxUcHsRXupwzabKQnZNcIAs5KZkU4tmiIIR+DkSBmMOgHrIYCo
+	 s1dcF+fwAsBADPaJDDd2gNqCq76HnrFOUxSkY63EVr1SyrnaOZcGbBrI/z6j2edmmY
+	 AbuFJfI9yvrqjyLkBfmE++p/d6kSzDshwK0AIsmyNCXWUQLVkY40vm8jMXqwJQ1D+7
+	 rU2cuTb4MyAZw==
+Subject: Re: [PATCH net-next v19 03/13] dt-bindings: dpll: add SiTime SiT95316
+ clock generator
 From: netdev-bot+sashiko@kernel.org
 To: arouhi@sitime.com
 Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
@@ -54,11 +54,11 @@ Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
  Oleg.Zadorozhnyi@devoxsoftware.com, netdev@vger.kernel.org,
  devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 04:10:55 +0000
-Message-ID: <179799905525.179043.15849161379027432968@kernel.org>
-In-Reply-To: <20261218225925.63198-5-arouhi@sitime.com>
-References: <20261218225925.63198-5-arouhi@sitime.com>
-X-sashiko-severity: Low
+Date: Wed, 23 Dec 2026 04:10:57 +0000
+Message-ID: <179799905716.179043.747916899090159942@kernel.org>
+In-Reply-To: <20261218225925.63198-4-arouhi@sitime.com>
+References: <20261218225925.63198-4-arouhi@sitime.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -71,128 +71,293 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] Comments in drivers/dpll/sit9531x/core.c say the part can be
-  bound by name through new_device.
-- [Low] The kernel-doc of struct sit9531x_dev in
-  drivers/dpll/sit9531x/core.h:45 describes @dev as "parent device".
-- [Low] In Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml
-  (added by the series patch "dt-bindings: dpll: add SiTime SiT95316…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] dt-bindings: dpll: 32-bit supported-frequencies-hz forks
+  shared dpll-pin ABI
+- [Low] dt-bindings: dpll: missing minimum: 1 on input-pins supported-
+  frequencies-hz
 
 --
 
-dpll: add basic SiTime SiT9531x support
-
-This adds the I2C probe for the SiTime SiT9531x family (SiT95316 and
-SiT95317). Registers are accessed through page selection over an uncached
-256-byte regmap window. Probe gets the reset line, XO clock and supplies
-before it enables any of them, releases reset without a pulse, waits
-TSTART and checks the variant ID against the named part.
-
-> diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c
-> new file mode 100644
-> index 0000000000000..5d19d9746ac46
+> diff --git a/Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml b/Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml
 > --- /dev/null
-> +++ b/drivers/dpll/sit9531x/core.c
-> @@ -0,0 +1,397 @@
-
-[ ... ]
-
-> +static int sit9531x_dev_probe(struct sit9531x_dev *sitdev)
-> +{
-
-[ ... ]
-
-> +	sitdev->xtal_freq = clk_get_rate(xtal_clk);
-> +	if (!sitdev->xtal_freq) {
-> +		u32 freq;
+> +++ b/Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml
+> @@ -0,0 +1,229 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/dpll/sitime,sit95316.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +		if (!device_property_read_u32(sitdev->dev, "clock-frequency",
-> +					      &freq))
-> +			sitdev->xtal_freq = freq;
+> +title: SiTime SiT95316/SiT95317 DPLL Clock Generator
+> +
+> +maintainers:
+> +  - Ali Rouhi <arouhi@sitime.com>
+> +
+> +description: |
+> +  SiTime SiT95316 and SiT95317 are I2C-controlled programmable clock
+> +  generators with integrated DPLL for synchronization applications.  Both
+> +  variants contain four PLLs with automatic/manual reference selection,
+> +  DCO frequency adjustment, and phase offset measurement via an on-chip
+> +  TDC (Time-to-Digital Converter).
+> +
+> +  Both parts have 4 differential input pairs whose lanes can also be
+> +  driven independently as single-ended references, so 8 inputs are
+> +  individually selectable.  SiT95317 drives 8 outputs, SiT95316
+> +  drives 12.
+> +
+> +  Pin numbering.  An input pin's reg is its lane: 2k is INkP and 2k + 1
+> +  is INkN, 0 to 7.  A pair the loaded configuration runs differential is
+> +  one input, described at 2k.  An output pin's reg is its physical output
+> +  OUTn, 0 to 11; the SiT95317 bonds out the die's outputs 0, 3, 4, 5, 7, 8,
+> +  9 and 11, which its datasheet names OUT0 to OUT7 in that order.
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - sitime,sit95316
+> +      - sitime,sit95317
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    maxItems: 1
+> +
+> +  clock-names:
+> +    items:
+> +      - const: xtal
+> +
+> +  clock-frequency:
+> +    description:
+> +      XO rate in Hz feeding XIN/XO_CLK, for firmware that describes the
+> +      oscillator as a property rather than as a clock provider, such as
+> +      ACPI.  Use either this or "clocks", not both.
+> +
+> +  reset-gpios:
+> +    maxItems: 1
+> +    description:
+> +      GPIO connected to the chip's active-low reset pin (RESETB).
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +    description:
+> +      Interrupt from the chip's active-low INTRB output.  Asserted when
+> +      the device detects a status change such as lock acquisition or loss.
+> +
+> +  dpll-types:
+> +    maxItems: 4
+> +
+> +  vdd-supply:
+> +    description: Core supply of the PLLs, 1.8 V (the VDD pins).
+> +
+> +  vddin-supply:
+> +    description:
+> +      Supply of the input receivers and dividers, 3.3 V (VDDIN).
+> +
+> +  vdds-supply:
+> +    description:
+> +      Supply of the two GPIO pins that have their own rail (VDDS).  The
+> +      SiT95316 has no such pin.
+> +
+> +  input-pins:
+> +    type: object
+> +    patternProperties:
+> +      "^pin@[0-9a-f]+$":
+> +        type: object
+> +        properties:
+> +          reg:
+> +            maximum: 7
+> +
+> +          supported-frequencies-hz:
+> +            maxItems: 1
+> +            description:
+> +              The rate wired to the input, in Hz, as a single entry.  An
+> +              input runs at the rate the board feeds it and has no
+> +              frequency to select, so that entry is what the pin reports
+> +              as its frequency.  The rate is one 32-bit cell, as is each
+> +              rate an output pin lists.
+> +
+> +  output-pins:
+> +    type: object
+> +    patternProperties:
+> +      "^pin@[0-9a-f]+$":
+> +        type: object
+> +        properties:
+> +          supported-frequencies-hz:
+> +            items:
+> +              minimum: 1
+> +            description:
+> +              The rates the output may be set to, in Hz, one 32-bit cell
+> +              each.  No rate is 0 Hz, so a list in 64-bit cells, which
+
+[Severity: Medium]
+supported-frequencies-hz is the generic property from dpll-pin.yaml,
+which gives it no type. The one existing user, microchip,zl30731,
+encodes it as /bits/ 64 cells. zl3073x_pin_props_get() reads it with
+fwnode_property_count_u64() and fwnode_property_read_u64_array(),
+and struct dpll_pin_frequency in include/linux/dpll.h is u64 too.
+
+This binding pins the same property to 32-bit cells and, through
+maxItems: 1 on input pins and minimum: 1 on output pins, rejects the
+64-bit encoding on purpose. The sit9531x driver later in the series
+reads it with fwnode_property_read_u32_array(). Once this is merged
+there are two incompatible DTB encodings of one shared dpll-pin
+property, and neither can change afterwards without breaking DTBs
+already in the field. It also rules out a common helper in the DPLL
+core that parses supported-frequencies-hz the same way for every
+device.
+
+The commit message notes the split and leaves it to a later
+dpll-pin.yaml change, but that change would then have to break one
+of the two users. The zl30731 encoding is already ABI. Would it not
+be simpler to give the property a uint64-array type in dpll-pin.yaml
+now, and have this binding and the sit9531x driver use 64-bit cells
+as well? Or is there a reason the 32-bit encoding has to stay for
+this part?
+
+> +              puts a zero cell ahead of each rate, does not validate.
+> +
+> +patternProperties:
+> +  "^vddo([0-9]|0_1|10_11)-supply$":
+> +    description: |
+> +      Supply of an output driver, named after its VDDO pin.  The SiT95317
+> +      has one per output, VDDO0 to VDDO7, numbered as that part's
+> +      datasheet numbers its outputs; in the pin numbering of this binding
+> +      those are outputs 0, 3, 4, 5, 7, 8, 9 and 11, in that order.  The
+> +      SiT95316 has VDDO0_1, VDDO2 to VDDO9 and VDDO10_11, the two shared
+> +      pins each powering the pair of outputs they are named after.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +
+> +dependencies:
+> +  clocks: [ clock-names ]
+> +
+> +oneOf:
+> +  - required:
+> +      - clocks
+> +  - required:
+> +      - clock-frequency
+> +
+> +allOf:
+> +  - $ref: /schemas/dpll/dpll-device.yaml#
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          const: sitime,sit95317
+> +    then:
+> +      properties:
+> +        output-pins:
+> +          patternProperties:
+> +            "^pin@[0-9a-f]+$":
+> +              properties:
+> +                reg:
+> +                  enum: [0, 3, 4, 5, 7, 8, 9, 11]
+> +      patternProperties:
+> +        "^vddo(8|9|0_1|10_11)-supply$": false
+> +    else:
+> +      properties:
+> +        vdds-supply: false
+> +        output-pins:
+> +          patternProperties:
+> +            "^pin@[0-9a-f]+$":
+> +              properties:
+> +                reg:
+> +                  maximum: 11
+> +      patternProperties:
+> +        "^vddo[01]-supply$": false
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/gpio/gpio.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    i2c {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        dpll@68 {
+> +            compatible = "sitime,sit95316";
+> +            reg = <0x68>;
+> +            clocks = <&xo2>;
+> +            clock-names = "xtal";
+> +            reset-gpios = <&gpio 78 GPIO_ACTIVE_LOW>;
+> +            interrupts = <12 IRQ_TYPE_LEVEL_LOW>;
+> +            vdd-supply = <&reg_1v8>;
+> +            vddin-supply = <&reg_3v3>;
+> +            vddo0_1-supply = <&reg_3v3>;
+> +            vddo10_11-supply = <&reg_1v8>;
+> +            dpll-types = "eec", "eec", "eec", "eec";
+> +
+> +            input-pins {
+> +                #address-cells = <1>;
+> +                #size-cells = <0>;
+> +
+> +                /* IN0P and IN0N: pair 0 runs single-ended */
+> +                pin@0 {
+> +                    reg = <0>;
+> +                    label = "clkin0";
+> +                    connection-type = "ext";
+> +                    supported-frequencies-hz = <10000000>;
+> +                };
+> +
+> +                pin@1 {
+> +                    reg = <1>;
+> +                    label = "clkin1";
+> +                    connection-type = "synce";
+> +                    supported-frequencies-hz = <156250000>;
+> +                };
+> +            };
+> +
+> +            output-pins {
+> +                #address-cells = <1>;
+> +                #size-cells = <0>;
+> +
+> +                pin@0 {
+> +                    reg = <0>;
+> +                    label = "clkout0";
+> +                    supported-frequencies-hz = <156250000>;
+> +                };
+> +
+> +                pin@1 {
+> +                    reg = <1>;
+> +                    label = "clkout1";
+> +                    supported-frequencies-hz = <25000000>;
+> +                };
+> +
+> +                pin@a {
+> +                    reg = <10>;
+> +                    label = "clkout10";
+> +                    supported-frequencies-hz = <10000000>;
+> +                };
+> +            };
+> +        };
+> +    };
+> +...
 
 [Severity: Low]
-Should the binding restrict clock-frequency to a 32-bit value so it matches
-this read?
+The output pins carry items: minimum: 1, and their description says
+no rate is 0 Hz, but the input pin schema only has maxItems: 1. A
+node with supported-frequencies-hz = <0> on an input pin therefore
+passes dt_binding_check. sit9531x_pin_props_get() later in the
+series rejects any zero entry with -EINVAL, so that probe fails.
 
-The binding sitime,sit95316.yaml comes from an earlier patch in this
-series, "dt-bindings: dpll: add SiTime SiT95316 clock generator". In it,
-clock-frequency has only a description and no $ref to uint32. Its type
-then comes from the generic dt-schema definition. As far as I can tell,
-that definition also allows a 64-bit (two-cell) encoding. I couldn't check
-the definition in-tree, so I may be wrong here.
-
-Suppose a DT uses clock-frequency = /bits/ 64 <...>. On an OF node,
-of_property_read_u32_array() accepts the 8-byte property and returns the
-first big-endian cell. That cell holds the upper 32 bits, which are 0 for
-any XO below 4 GHz. xtal_freq would stay 0, and probe would fail with "no
-xtal rate" on a DT that passes schema validation.
-
-The same binding requires 32-bit cells for supported-frequencies-hz, but
-it sets no such rule for clock-frequency. Could the binding limit it to
-uint32, or could the driver accept both widths?
-
-> +	}
-> +	if (!sitdev->xtal_freq)
-> +		return dev_err_probe(sitdev->dev, -EINVAL,
-> +				     "no xtal rate: provide clocks=<&xo> + clock-names=\"xtal\", or a clock-frequency property\n");
-
-[Severity: Low]
-Can a device created through new_device ever get past this check?
-
-The comment above sit9531x_i2c_id says "A board file or new_device names
-the part". The comment on sit9531x_named_95317() says "the name a board
-file or new_device bound it with". The name versus variant ID check later
-in sit9531x_dev_probe() also assumes this path.
-
-new_device_store() in drivers/i2c/i2c-core-base.c memsets the
-i2c_board_info and fills in only the type and the address. The client then
-has no fwnode or software node, so:
-
-  devm_clk_get_optional(dev, "xtal")  -> NULL (clkdev lookup gives -ENOENT)
-  clk_get_rate(NULL)                  -> 0
-  device_property_read_u32(...)       -> fails, there is no fwnode
-
-As a result, probe always returns -EINVAL here, after the supplies have
-already been enabled. Only DT, ACPI, or a board file that attaches a
-software node with clock-frequency (or registers a clkdev lookup) can bind
-the part.
-
-Should the new_device mentions be removed from these comments? The other
-option would be a default or a parameter for the XO rate.
-
-[ ... ]
-
-> diff --git a/drivers/dpll/sit9531x/core.h b/drivers/dpll/sit9531x/core.h
-> new file mode 100644
-> index 0000000000000..8ebda010ed085
-> --- /dev/null
-> +++ b/drivers/dpll/sit9531x/core.h
-> @@ -0,0 +1,74 @@
-
-[ ... ]
-
-> +/*
-> + * struct sit9531x_dev - SiT9531x device instance
-> + * @dev: parent device
-
-[Severity: Low]
-This isn't a bug, but is "parent device" the right description here?
-sit9531x_i2c_probe() sets the field to the client's own device:
-
-	sitdev->dev = &client->dev;
-
-The devm, supply, clock and property lookups all rely on this being the
-client device and its firmware node, not client->dev.parent (the adapter).
-zl3073x/core.h describes the same field as "pointer to device". The wording
-is unchanged at the end of the series.
-
-[ ... ]
+Could the input pin entry get the same items: minimum: 1, so the
+binding and the driver agree on what a valid rate is?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218225925.63198-1-arouhi%40sitime.com
