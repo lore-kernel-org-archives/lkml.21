@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798034776;
-	b=NJ/Nbc8MdYSIfxwcLLzdHQ1M1cWaeXst4LyzRVqmx6oAxUCJkKJhNb5qLLJoC6ku6hnH
-	 UybU++DBhGlcmsE995fdPNYDDnLfwMX3mumLmwvZlkEInV4JqGDDIHvS/NhPFu83y+VsQ
-	 NZCeYaC+9szcIyETomfu7DLb7CqpNgiGooVPw8eMkFJ/eYmog1QDUV2EblypP/GcggtyF
-	 vVI1i7DQUrtpz2XWTVtGDBXMCmYbGcE6Qi5DAeChGpJMeO3qaIwfuvZXNn+j7VHdgmF4V
-	 ZgxMvaBihWKvrw1vT8qML6FUaycaIxXgk6Va209wphOocZ//oNKRyKGpQ7Zy75hqCJg==
+	b=eMfqsoQOCLyizxuACLeBdkalZInJZsk5DwihWJe9NVoaV89AtbhXlkIRa/LJIbvm3l1b
+	 PxvXD7GbWNME0xUEmhW9J7B2RDQQfuB2EavZumLvlvVbBazqUdir4yWzGCAlbg5JF/5KH
+	 MLZ3SOgCbaB0Y9K7LOaztmluaFBprlJO/wiSAV4Z2cNZ9UQcsr+bcnrMqimJUFvJCuX2s
+	 T4iJ+1sVViPtAX4u9m/wAhufIzBf2BsvL5tHkR3YgRLD9mLni3SKJAEc8cCYREhrMQH49
+	 6Os0AjPxV66/5PqsJUPiWLuXifFhRdLJp1kKtIM0liH4wkubAzX9bA/h0AhQ1gID8Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798034776;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
 	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=tmMikE20FdjMAHLXMRvHdpYNPK2+WzdHXcMJrH0Xcfc=;
-	b=xbLCBt9spdLz83Dp01JqxcOPvoeRAIxCL9NZ3a/kSEw3RBlaMPen2viRMCJcG/VjxHDC
-	 ECx+0/sS7ZcRhIeUc6/I/jK/MVGwW8ezMj5SaLY6jI11LoEn+2edMKvE9UKkIwYXgg3U5
-	 wBAJb6Aw2m1XzcVEjAaJCGaX+4G2FkgrUgcgSSoS9q/5DClXwEB3zN1oLC8/DxWuM9oOi
-	 HkggdDj1YT+geWbp1kin/BXFqVRkx52GlkYtcfJImDWIz9m6wh70iw2ExqCIvzBt1CZ3s
-	 6sKIbWYxiJcgNnxBmjzBY5uuW0qIlxugzohZrS2xqZ+MbHqJqirYIPc0/0mIYlc8bTg==
+	bh=q8LXnlz3YhZeG6y1826RrrWFE8yo1zVLiGP2YNiEszU=;
+	b=Fmp+vBgeg2Odzku67elz2KLv6qiaDlH0ZAC6RujI67rFYa9MYA99p8cexW3vnrMoP8E9
+	 p9o+4zCUL/Yhd2XgRs7JPCbncuSFOCQ34D1m+42p1uMtmxvqfMjL3oRp5PJnGn3tT2wRL
+	 eTeD0mh7jq2bN6cC2tcgDzyggOUvrR7f3C6ubcnepmiua9OnqJGmvr1fcEsCILPiRiKl1
+	 fiGNyW8iPtUNrvzgtBJFNOSVk/ac+f4fDkZ7CEl2pW7LNGhRNGEAYotBZVddqvoOTJrb5
+	 CpoN+Oa2VVFIp7uEpp87ZuWmAU64/YNj4HifXnFtAz4TAae6fvJzSzyw+qjwUAeSN7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1SacDNg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Splx3QRI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3666F606A338;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 636B9606A33E;
 	Wed, 23 Dec 2026 14:06:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1SacDNg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B5861F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Splx3QRI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4050E1F000DB;
 	Wed, 23 Dec 2026 14:06:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798034776;
-	bh=tmMikE20FdjMAHLXMRvHdpYNPK2+WzdHXcMJrH0Xcfc=;
+	bh=q8LXnlz3YhZeG6y1826RrrWFE8yo1zVLiGP2YNiEszU=;
 	h=Date:From:To:Cc:Subject:References;
-	b=Z1SacDNgra1wpI4drQbHioyORlNos97BW4M3jNqTjBlnBgBtfn9ILhO7YMfck5r8Y
-	 yzjwPkLUAjpwFeJpIZOCFi92nyLcP4XEC/9c5WQZUvxMmOhYbxoPJzwPCc/IwLSAwn
-	 KamSzjWu8DfXGUdFlQst+lIlBZXzhPzvVBhVuoQ6rBcEKTzv5uGX2UOWc7DtkuTZE9
-	 LS6sycliACynSy01rLnpFyld4KVT8jwhCH2CiCVaO3guLir1pboL3MW2otBpJJIQbu
-	 sNsWr9rqMZ+ZAQ7JMJ2zpthltinvQ9SV2f/Z+OWFHKwcceR/WNHQt87z/rttBB8QYp
-	 qcj+ZOHUCqfNQ==
+	b=Splx3QRIWkSuh4M5jtFbOOlwL5gZYgtT5ZyGpKyvgzpLcrKQZ/s3K9DNQeSbOto1k
+	 R2k0dUUxiUCtSBOAaaFRvJ6VlNFB7sMa2cipT5h10ArpF+vVqPeTpRnjNQh3tfXzHx
+	 cOVEk4kCkHWwBp1YjQt7RdryMvkYeKPJPVECEP15KoZdOABYi8X+OyI/jzTU/N6xHQ
+	 vCGhF63/Y8RyapUFbh2bdcwYTIMDgF4CHB8Hf2nCfDDbgW1//Ik8hFOqXJG1DScq9b
+	 UiRp6S/0Sb2t0OT75ODzHZ0dWx6qGe3t63zGDQCrGLssFeQ0Bmi40sbXogBQjllwxS
+	 z3bxsBnqyF/tQ==
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xgMyt-00000008hGZ-1AqT;
+	id 1xgMyt-00000008hH7-24AY;
 	Wed, 23 Dec 2026 09:06:15 -0500
-Message-ID: <20261223140615.084988272@kernel.org>
+Message-ID: <20261223140615.300066323@kernel.org>
 User-Agent: quilt/0.69
-Date: Wed, 23 Dec 2026 09:02:01 -0500
+Date: Wed, 23 Dec 2026 09:02:02 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: "John Warthog9 Hawley" <warthog9@kernel.org>,
  stable@vger.kernel.org,
  Steven Rostedt <skippy-the-bot@goodmis.org>
-Subject: [PATCH v2 2/8] [PATCH 2/8] ktest: Do not prompt forever for a missing option when
- stdin is closed
+Subject: [PATCH v2 3/8] [PATCH 3/8] ktest: Stop patchcheck when PATCHCHECK_START is not found
 References: <20261223140159.377654387@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -67,39 +66,36 @@ Content-Type: text/plain; charset=UTF-8
 
 From: Steven Rostedt [BOT] <skippy-the-bot@goodmis.org>
 
-When a mandatory option is missing from the config, get_mandatory_config()
-asks for it on stdin until it gets a non-blank answer. If stdin is at
-end of file (ktest run with </dev/null, from a script or cron), <STDIN>
-returns undef, which is taken as a blank answer, and an option with no
-default is asked for again, for ever: each pass prints the prompt, "Your
-answer can not be blank" and two "uninitialized value" warnings. A
-config missing POWER_CYCLE wrote 389 MB of that in 10 seconds.
+patchcheck() collects the commits from PATCHCHECK_END back to
+PATCHCHECK_START with "git log", and fails the test if PATCHCHECK_START
+was not among them. But it does not return after the failure. With
+DIE_ON_FAILURE = 0, fail() returns, and patchcheck goes on to check out
+and test every commit "git log" walked: the whole history reachable
+from PATCHCHECK_END, from its root commit onward, leaving the tree
+checked out at whichever commit that stops on.
 
-Exit with an error naming the option when there is no input left to
-read it from.
+Return after failing, as the other callers of fail() do.
 
 Cc: stable@vger.kernel.org
-Fixes: 8d1491bae72e ("ktest: Ask for the manditory config options instead of just failing")
+Fixes: 2b7d9b21426f ("ktest: Added continuing on success, clear log and timeout")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- tools/testing/ktest/ktest.pl | 4 ++++
- 1 file changed, 4 insertions(+)
+ tools/testing/ktest/ktest.pl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/tools/testing/ktest/ktest.pl b/tools/testing/ktest/ktest.pl
-index c80fe65..285ff07 100755
+index 285ff07..57c1f92 100755
 --- a/tools/testing/ktest/ktest.pl
 +++ b/tools/testing/ktest/ktest.pl
-@@ -673,6 +673,10 @@ sub get_mandatory_config {
- 	    print "\[$default{$config}\] ";
+@@ -3616,7 +3616,7 @@ sub patchcheck {
+ 
+     if (!$cherry) {
+ 	if ($list[$#list] !~ /^$start/) {
+-	    fail "SHA1 $start not found";
++	    fail "SHA1 $start not found" and return 0;
  	}
- 	$ans = <STDIN>;
-+	if (!defined($ans)) {
-+	    # No more input: asking again would loop forever
-+	    die "\n$config is not set and there is no input to read it from\n";
-+	}
- 	$ans =~ s/^\s*(.*\S)\s*$/$1/;
- 	if ($ans =~ /^\s*$/) {
- 	    if ($default{$config}) {
+ 
+ 	# go backwards in the list
 -- 
 2.56.0
