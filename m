@@ -1,82 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798010769;
-	b=kAfuwghaloz8YAvekQgfhgmNig+MepPPrOSSp8lcOTxRsjlhXiHD8KrAAIeiSBDELt7c
-	 kkt5YNi1o4sk522ZVrLIwhcdHDAoTlc8kLIu64TMaBjdGEhfyVXbaU7R8u/o4e7FtYENW
-	 ghjlMy1INOnDn+CN/bKbEs5AZipqXXiS8/VgEafD5/sdpe12LWQHzWhCkOApA59OsQE5g
-	 czT7ZbFwxA6PLb0b87RfeFL79MT1mws6Qh3bg2JqwLGGeh0fMAGZQAM+EZWoUewNs9DAC
-	 9FXrljt6RsIdR3Sza4MFJYmo3PcgyPMjp2WSfr4tT8OiT4HI3effSKjBrU5bfCgYXnw==
+	t=1798011274;
+	b=uY9FQBtiuzbrb1IBWz1AcMEImY3enT2fp6QNz9TAS9G3rTmpRiUMfhTWl7Y0V9cKhl9v
+	 iZeekHagTDtnDuBWmyzXgbGvJ6fWvEGlSF6JPjXRz90CxdI6TkTDE6jwGJuJ03M3eRyCn
+	 rIMPFdj71CBiHq3q/7XY4pzDMBuc6ISNLn5/bwr266aK1SCNd9Y7XA1b1TPVP2pAxs8v8
+	 DFYF7HbFAz37okzz5+fDmHXkllM9wpiYo0ImQmZbpY3l89aAwtf396YE0yVHqqbIG6MEO
+	 3nn32EXjtyI6iuoqNFviRp36rfeR4yAzgrBykQuf2jAbKCyXcXASdgzEVCiw1CqC3Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798010769;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=THUHZ3Ad0o4z06QS+0FAiCqH9q6ksD+FCZ0zpuSx4ss=;
-	b=uhR2VcL6ZI4MULNmbAKRf6Ow25h5IbFwLsqfjWTZxU0RG68GiykH2GsHCDrlhnVObMw6
-	 mxc6MV+J9AmW4V2cSgwUlXrOsXXJwRhhA1pxwALgPQvQuS0z3EQ8zXL+0DEXT86HFuvA2
-	 AX6kOTcSEHMtbGxOHpTkbarUr5Wxb9ikLeIPjQJDj0bjikm90mFVzbFhyFzxkMAwcCcql
-	 apz3PZ4d7mW7Q9bWUhtK6o59Du48l0YbwlsI/M04TnKfEcU7KVx8Ogp33qJaZMF1JEwYZ
-	 LYLSGS5fpCN2Yd/BAYg+YG69Raru65SareihZKjp8N4h8BAx9lCQVy8HiwFpYfLz1+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798011274;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pGfjhJ89/5RHG3hrzQ+JaChoia876/oP6zeN87ml1iw=;
+	b=Kbyy46zVByn1BEpKK9WT78cjXu0146/g9337X5wLWU2CAD2Rqf4Oxxs3wvmGwbJ/Ht4M
+	 5W86083PDR+ydiVp3KiakJwjCyuG/VkzjivAcWs+DPBah1aCcnRt3q5YVB8EphrUrF/c1
+	 /H/lUvIUbNHKU9f5X0B/CjPThbOFghgLGhWHRqtf/H1UWiGrx3nLpNIhkJKfO3+i+JpH6
+	 6Wqg9PfeE6Df9yYP5d0EDm1mtdohYYZ7uXMtkk6n8lpptE3pkckzJvZdM9Siy9NIc0zK9
+	 mkNwHvSz/cJUUIxPvdSTQLdkSi2Cm/xyZ8L0+twKeIBu2pEfzbvT/8Rt5f1gNCAfmUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="nXSMB/LR";
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WrFLjP+4;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86FE5606A333
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:26:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86FE5606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23104606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:34:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23104606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=nXSMB/LR
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN41IQF2511577;
-	Wed, 23 Dec 2026 07:25:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=THUHZ3
-	Ad0o4z06QS+0FAiCqH9q6ksD+FCZ0zpuSx4ss=; b=nXSMB/LRq+pvnFwa4EQNsD
-	7CSyYItl/Bkmh80ygzvCv9APNjIlYLoHxvfAqV9OfAFuHa9Bsp+b0ydCz+MBd9sx
-	poiWAQGpvneGi/muCMDDSqJtIpdzW1UVxvLfDgoyZcDn9C+AbSHFxRWDw7Snu3sY
-	Y9V6EhB4pdF5TVHKKLtsd3ViNert7frO6eppMzRRDAZpGq34nxVAwHQgBYLJTxUu
-	hrIaa5TPHmdhR92r4/yKNBJzrV5UJ4rTqay4U5WXmZP8FntxvcGQcN+LySBP6AU0
-	JxloYsynzjuG0gV+DHRwB2ixs8u2x9nS9u5Xi6vjlOPKpyNOmG91ccy4MuMud7Fg
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp5992e-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 23 Dec 2026 07:25:41 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN44Lfv3258214;
-	Wed, 23 Dec 2026 07:25:41 GMT
-Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jqs19k06h-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 23 Dec 2026 07:25:40 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BN7Pasq40567112
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 23 Dec 2026 07:25:36 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8154A20043;
-	Wed, 23 Dec 2026 07:25:36 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3C2CA20040;
-	Wed, 23 Dec 2026 07:25:21 +0000 (GMT)
-Received: from [9.124.210.231] (unknown [9.124.210.231])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 23 Dec 2026 07:25:20 +0000 (GMT)
-Message-ID: <ec4fe72a-b4b9-40af-91d2-f730d19c539a@linux.ibm.com>
-Date: Wed, 23 Dec 2026 12:55:20 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WrFLjP+4
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8f156ce1844so888850b3a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 23:34:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798011273; x=1798616073; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pGfjhJ89/5RHG3hrzQ+JaChoia876/oP6zeN87ml1iw=;
+        b=WrFLjP+4v4XXpY2bVnKg/H5LNPHkRTe2eqFiIj8LgzblUKg/eGZ/lnArk9rfME2p6w
+         KLXwQCcWxWawIYXUINkV2JsZhUQuVLJwf0rG4GhSTY+tpyiRFc7M1T0Oym8P/Gd9BQJE
+         p+oSidmlRAZOtDv2MDIE6jmyY56QfnLVDL56WAfeyWtxBlQ4dgKu40uFT6pvgXQ01XSk
+         kV3AXJ+FaRIvuIJp78XP85XsJTwo2oSMdXCE7pydI+JxWIHoX1g1dCwfUEsNE9LSHt0v
+         Oh5o0U8hN94YEVmYu2lOYzensBEWpHKVIiZ2OOl4Vq/fpvgnpdSIbrVbKUFgUz7nEHY7
+         HnIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798011273; x=1798616073;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pGfjhJ89/5RHG3hrzQ+JaChoia876/oP6zeN87ml1iw=;
+        b=qPtefF+YTDpNAINgXatn+we5h0c5fHPBpM/DYwBuDt+zE9NNu0ThEVYQvWAlWz2bYN
+         bEZnwF0FmBYmiIFl8I7TxfU+fE2PlSXm9nXoF/rghQDUJKfftKkJM7X0QxaNF1qzm/nJ
+         LDGxqgIiATEFzkKu4wFVwuGZD1bj7rr4NcWTEDT7M8DLoDOCdXHBSL8Inq54o3SI2YOv
+         aywDC1OS0/Va/qRVfIYIkzjtkZyofeFqPPYtKmaZQT+WG/QpkkZFvoqi3+xxWERa2U0F
+         Z9FVfKK3hSkekBpJio+Awu1EF83tQNqc3zuLW4ycX74bJulCr+sslegQUYwkDyYrAwZM
+         0kBA==
+X-Forwarded-Encrypted: i=1; AL+hErGPiZPSIdmhSG1k8i1lEHE0Hwvv5xsx1fvB+QbUfqJjP+BlCPuiVAs/MeDdJSDuRBOy/nSpP0oHlgw/mio=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHccJRHpTztUbpjLN8mRObnMh5itWI/gGOZvlRJb0Sls6ARUxzM
+	ksUd7bMUpgaRgNECVEe+L78k3WL3S/Y36CuDuR3ep4UgF6jSiQivHP37
+X-Gm-Gg: AZFdTZeQM4/fUnvECBKnKndgFpGeeqLVbM0k0FQM/OClCaBGtm+vJbpnXPzbnsxkNL/
+	JvAolzRvVQssF8EZQJFUjTzqWVSEMsLd+zIwMm5q1KIJb8R+iS1W1s5MhZFROkgBYSYiK5WUjWh
+	YwwpQMoWos/9KQBxzAU8eFgQJ2QUr71V8iZIDNaxd6j17zaIYVejfczrNWQoApqYnPwrCATEE2y
+	foxvDRFG2x8E5pY4MmoSFdDyIAS5hCrO0fJ9lZ+nYxE9pj5sgfjfLUt0BgMC1YBNg0O4eelNkAO
+	Ejycqp0JksoPucGBjUvxvrp2Bua9uo+QFkqkx89n7Jdn5K4w+kzUkNrege86KUmF1XUtVRC/zsF
+	/PZfYs7Gwh/rFiuH8GfdZJzm9XRGJhQcSKlnl4NJ9nGqAZcIUhG3qjoRh6vIi1poorhu/SYxiYT
+	NBT9La84E66BpF22j4+zMxdURwEXQ3nrIcNg2e81XVvmeD+oSMo/MmHhbOp4ZwGzvaVvRbuvRWB
+	C6A7P7MVk3G7ZnP2I+ACVaiDLOXP7NmxmQUI4+2d7OIJHxRZiKdgh6p06RitxNwh1szDOE17qhj
+	AMzyuU8363TJDUjyPHbglu/dIgpNyIDf0XtaAV8HzsIg8OAP46aaYD3bRMh8boKvIDAy0/1HM1V
+	fsjAWDc+J5XPukGq6YyoLGEHLuIc2yAcAraWK
+X-Received: by 2002:a05:6a00:92a7:b0:8f2:2bfb:dcbb with SMTP id d2e1a72fcca58-8f274d9ea24mr4237100b3a.12.1798011273248;
+        Tue, 22 Dec 2026 23:34:33 -0800 (PST)
+Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623a8b5sm10174763b3a.9.2026.12.22.23.34.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 23:34:32 -0800 (PST)
+From: Shan-Chun Hung <shanchun1218@gmail.com>
+To: ychuang3@nuvoton.com,
+	schung@nuvoton.com,
+	vkoul@kernel.org,
+	Frank.Li@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	kees@kernel.org,
+	gustavoars@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	dmaengine@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	Markus.Elfring@web.de
+Cc: Shan-Chun Hung <shanchun1218@gmail.com>
+Subject: [PATCH v7 0/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
+Date: Wed, 23 Dec 2026 15:34:25 +0800
+Message-Id: <20261223073427.4053504-1-shanchun1218@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,126 +108,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 5/9] cacheinfo: Add firmware topology replacement
- helpers
-To: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
-        linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org,
-        rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
-        driver-core@lists.linux.dev, mingo@kernel.org, peterz@infradead.org,
-        tglx@kernel.org, sudeep.holla@kernel.org
-Cc: christophe.leroy@csgroup.eu, kprateek.nayak@amd.com, srikar@linux.ibm.com,
-        tim.c.chen@linux.intel.com, yu.c.chen@intel.com, ritesh.list@gmail.com,
-        jhladky@redhat.com, blum@kernel.org, mattst88@gmail.com,
-        venkat88@linux.ibm.com, samir@linux.ibm.com
-References: <20261214104354.200832-1-sshegde@linux.ibm.com>
- <20261214104354.200832-6-sshegde@linux.ibm.com>
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-Content-Language: en-US
-In-Reply-To: <20261214104354.200832-6-sshegde@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAyNSBTYWx0ZWRfX7k9uydRrUXRK
- SOlE1vc53Du3EdXMRyy58d6YjbquWgE+/bHDL2mRTsA/ucSDYeIhMAWdLQRvGfLL7HgZhVxT11s
- m1B5MQtupOme8m3TLmIZdQZORCI0JoE=
-X-Proofpoint-GUID: l0GNAMAouSGBehyTszFr-EOPpZct6Ot2
-X-Proofpoint-ORIG-GUID: rndMdsfT8lfJ609ySsL-28p_8cbvXbbr
-X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b2b7776 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=gDC_5k1qQXfl9PWfP8wA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAyNSBTYWx0ZWRfXwXRbsBCvFW8a
- Ciw8a2+FT8H0O42WfJ4hGiiBe80PdDjazUwx16pctkK6TSRWBhjR8v3BTArz5iR9cMhyJemDr2e
- 9bmuC2syzhcldRbVsN5sHHr/8RK+sj6bh42kGIEOc52zaVmP28ewxKoxV/irt9IXH+rFpTyQQRz
- LODlFEY/iAZwJJxM1AWkLEw5rC82RNgyQGgEnOCbfdM2uoEGVu+Sk1xNl5oooFeG8Gxm9Pzo7NC
- EBzyp8tesoNuXnzL+qADuQL4e/WJ4kLUswBOZsH7I1juvBp8ClIOPKfLurF3ujr8Q2l9YC8vtvC
- 0A8OnTA2hr8IvVPLH8PYoNrN4Bl6B8FTPWC6KQsdHrbPNlrIdII+U9AEJuwC+hdKM1YIDgIhkKZ
- VvVsyX2h1TLbTalTh65aygACpwy4yHjVKlB9uWxvPhbFTOkP3Rfjr7X2TQJiCOgVpEUQZC14pb4
- ApgY73Tg4xE3bM2LPGA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_02,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
- phishscore=0 clxscore=1015 malwarescore=0 spamscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230025
+Content-Transfer-Encoding: 8bit
 
-Sashiko Review.
+This series adds the PDMA controller driver and DT binding for the
+Nuvoton MA35D1 SoC.
 
-> +void cacheinfo_teardown_all(void)
-> +{
-> +	unsigned int cpu;
-> +
-> +	lockdep_assert_cpus_held();
-> +
-> +	/*
-> +	 * Remove the sysfs entries for online CPUs first.
-> +	 * CPU may remain online.
-> +	 */
-> +	for_each_online_cpu(cpu)
-> +		cacheinfo_cpu_pre_down(cpu);
-> +
-> +	/* Offline CPUs may retain leaves while it was online. */
-> +	for_each_possible_cpu(cpu)
-> +		cacheinfo_reset_cpu(cpu);
-> +
-> +	/* Clear all derived state after resetting all the cache info. */
-> +	for_each_online_cpu(cpu)
-> +		setup_pcp_cacheinfo(cpu);
-> +
-> +	sched_update_llc_bytes(cpu_online_mask);
-> +}
+The driver supports memory-to-memory, slave scatter-gather and cyclic
+transfers.
 
-Review:
+Tested on the MA35D1 SOM board with Linux v7.4:
+ - memory-to-memory with dmatest (2000 iterations of 1MB buffers, no failures)
+ - slave scatter-gather with a local (not yet submitted) QSPI patch
+ - cyclic slave with a local (not yet submitted) I2S patch
 
-Can cacheinfo_reset_cpu() cause a use-after-free when freeing ci->info_list
-under the shared cpus_read_lock()?
-Previously ci->info_list was only mutated in CPU hotplug callbacks under the
-exclusive CPU hotplug write lock and was never freed, so readers across the
-kernel dereference it under cpus_read_lock().  With cacheinfo_teardown_all()
-requiring only cpus_read_lock(), it can race with cpuset scheduler domain
-rebuilds while CPUs remain online:
-CPU0                              CPU1
-cacheinfo_teardown_all()          rebuild_sched_domains()
-   /* holds cpus_read_lock() */      cpus_read_lock()
-                                     ... -> alloc_sd_llc()
-                                       get_effective_llc_bytes()
-                                         ci = get_cpu_cacheinfo_llc(cpu)
-   cacheinfo_reset_cpu(cpu)
-     ci->num_leaves = 0
-     kfree(ci->info_list)
-                                         cpumask_weight(&ci->shared_cpu_map)
-                                           <-- use-after-free
-In last_level_cache_is_valid(), re-reading cache_leaves(cpu) after it is
-zeroed can also underflow cache_leaves(cpu) - 1 to UINT_MAX and index out of
-bounds.
-Note also that the commit message states all info_list accessors run in
-hotplug routines except sched_ext, which is not the case:
-rebuild_sched_domains() and readers such as fs/resctrl access ci->info_list
-outside hotplug under cpus_read_lock().  Destructive info_list reclamation
-needs exclusive synchronization or RCU-protected freeing paired with
-synchronized readers.
+Changes in v7:
+ - Address issues identified by Sashiko AI review:
+   - Disable all channels and interrupts in probe to stop transfers left
+     running by the bootloader.
+   - Reject address widths above 4 bytes in device_config() before
+     they are used as a BIT() shift.
+   - Avoid taking irq_lock in issue_pending() when nothing needs to be
+     started.
+ - Always program the channel in scatter mode and drop the separate
+   single-descriptor basic mode path in ma35d1_pdma_start().
 
+Changes in v6:
+ - Address comments from Frank Li:
+   - Allocate one dma_pool entry per hardware SG entry, linked by the
+     next pointer, instead of a fixed-size block per descriptor.
+ - Address comments from Markus Elfring:
+   - Use guard() in the interrupt handler.
+   - Use enums for the global register offsets.
+ - binding: put clocks before interrupts in the example.
 
-Response:
+Changes in v5:
+ - Address comments from Frank Li and Markus Elfring:
+   - Validate bus widths in device_config().
+   - Use a dma_pool for the hardware descriptors.
+   - Drop the length checks expected to be done by the dmaengine core.
+   - Use guard(), reduce the scope of locals, and use an enum for the
+     descriptor register offsets.
+ - Address issues identified by Sashiko AI review:
+   - Take irq_lock in issue_pending().
+   - Clear PDMA_INTEN and synchronize the IRQ in terminate_all().
+   - Disable the hardware and kill the tasklets after unregistering the
+     DMA device.
+   - Disable the channel when a cyclic transfer is aborted.
 
-Yes, it is potential UAF.
+Changes in v4:
+ - Address issues identified by Sashiko AI review:
+   - Call vchan_synchronize() in free_chan_resources() before freeing
+     descriptors.
+   - Add irq_lock to serialize the interrupt handler against
+     terminate_all(), avoiding a stale status completing a new
+     descriptor. Rename the register lock to reg_lock.
+   - Use devm actions for hardware disable and tasklet_kill in probe.
 
-Currently, the destructive cacheinfo helpers are used only by PowerPC
-LPM, so the race requires LPM and a concurrent scheduler domain rebuild
-to overlap. While the window is narrow, the race is valid.
+Changes in v3:
+ - Use dma_alloc_coherent() for the hardware SG table instead of
+   kzalloc() + dma_map_single(); defer descriptor free in terminate_all().
+ - Rename ma35d1_desc_submit() to ma35d1_desc_prep_done(); prep() only
+   prepares the descriptor.
+ - Rewrite the IRQ handler: read and ack TDSTS/ABTSTS once, then iterate
+   the set bits.
+ - Address issue identified by Sashiko AI review:
+   - Terminate the descriptor with vchan_terminate_vdesc() when a cyclic
+     transfer is aborted, avoiding a use-after-free in vchan_complete().
+ - Request the IRQ after the DMA device is registered.
+ - Use devm_of_dma_controller_register() and
+   dmaenginem_async_device_register(), and drop remove(); a devm action
+   stops the hardware and kills the tasklets.
 
-Addressing this requires refactoring into cacheinfo_cpu_pre_down_common
-wrapper apis not do llc and pcp update and hold the sched_domains_mutex_lock
-across and do the updates once after that. But that is a major refactoring.
+Changes in v2:
+ - Address issues identified by Sashiko AI review:
+   - Program registers on descriptor start instead of prep.
+   - Fix interrupt completion handling and return IRQ_NONE when idle.
+   - Set PDMA_TBINTDIS on intermediate memcpy chunks.
+   - Validate scatter-gather lengths and bus width alignment.
+   - Fix channel request assignment in of_xlate().
+   - Safe controller teardown order in remove().
+   - Drop peripheral timeout support to simplify driver.
+ - binding: describe the hardware in the description, and drop
+   dma-channels and the dt-bindings header.
+ - Use a fixed number of 10 channels and trim the includes.
 
-I would prefer to investigate it separately after the conversion,
-depending on the use cases, rather than expand this series further.
+Signed-off-by: Shan-Chun Hung <shanchun1218@gmail.com>
 
+Shan-Chun Hung (2):
+  dt-bindings: dma: nuvoton,ma35d1-pdma: Document MA35D1 PDMA controller
+  dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
 
-Also, there were ofdt concerns around. But those usecases are also very rare
-since PowerVM DLPAR does not use ofdt method anymore. I am deferring that too.
+ .../bindings/dma/nuvoton,ma35d1-pdma.yaml     |  71 ++
+ drivers/dma/Kconfig                           |  12 +
+ drivers/dma/Makefile                          |   1 +
+ drivers/dma/ma35d1-pdma.c                     | 662 ++++++++++++++++++
+ 4 files changed, 746 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
+ create mode 100644 drivers/dma/ma35d1-pdma.c
+
+-- 
+2.25.1
+
