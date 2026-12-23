@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.69
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797995193;
-	b=SKbsQ5vtK1ThJ/UvdpiNp9hZM8qBP/n+hwCAluuJKfaKnboPHw3FzzShat9UfTM9TZz7
-	 LY2kLhxF6iipz6a5aE8sfUhPaR7ut/Xul3aOGXiwipkS4zhwayEesH8QBwek+nVLD4Z9F
-	 tq3Xlxd0jHBwUc/mmY4ifFZ6HdBfOa4TbMcq8bLl39AyhhqftxFUFTC/CNCEgVEEuO2+s
-	 bGID6sJuJYga/gZBfZ9N3t7ww0szIcUw+tbFbyhy5wxHaQ0UfLGcct1fuWXIuZSoKchAl
-	 VKAOTVSq1mufQqpGYXCkWrwmHx9/BdR91wDPS6oPNLYf/1IgNxGihHPQvGd/2Jk0lqQ==
+	t=1797995306;
+	b=JBh69hGBnAOQnbyMExzWr5MZtt7OD7QLY8uv4GjtM4Yh8Gc3sI+84tQPZW0yKxnptU3O
+	 L3U/8arr2At7RTVyzgAsqGBxvxKvVVof9LU24WXnWH9n5KFjiRvxF6MizoRxLSbx6D7ep
+	 FI+BvaYpWFIPc+9XJtZFQJli/yNdNyy2UPQ289YMsls94Ig28NdAY/53LvmtfZqyYhQSi
+	 cawoeB93kOCtgZ+3gS/k8pFDO8qxN/fCuJatPJA27RUuWKAZnnVNgbATqGm+A5RGsuaWw
+	 J13OABmiLf7BeY7uQ7FI/HiaG5qksMU4rFdD115O14bUGG8HlzjMzK9FcIo+KRf7g4A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797995193;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=E2/OOL8nx3n0RbZIbF+11B3bBg4dnPIZcSGNgutfW8M=;
-	b=uPaw6yfPYX+NvmkvyP6PqnQA/kvYqjlB//lrn2XVyAswOUDs/VkEN4gMo560681imBBc
-	 zKf4Dvz33Nq1JMi9VfAQCIY1a5dlC6vct9eFZyAFpt/7TwoDQCPuoaYEa3a3Fa9cSD0u0
-	 Us2NIxIbwx6IJ9wZN7Z8qmqf2HYca40OtLTkFzuD01fjfY38LaSWUXquN7tJMec8iCagJ
-	 nnwGtvtTFpYR5Z+0oEuYz7bRDgF2ord8yRo94r1NjG5iuntRKnY/ibiot4lY+22gxTW8X
-	 1bG5n50YT0vL45X1Ot9PjO/GYfvj6w9XRwkSG3cU3qJcp2VTDIzFL6qSWoYKFKtCrWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797995306;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=woYCKAQpWYc3UXf2WsQGIYUl5VDKCZYlrf8Gk/ORf0c=;
+	b=1jAxC8hq3wiFTweM5SWuBFMapn05D0LzByfHxz51wdQyId4o27u/XwdmEL37dECjLREN
+	 9ejEySvy95tjDfrv8sK1xsCt22rqYeN2qtAqheQMfVlirTLftINitTIMCekDOfUE5VbCv
+	 LSk53YaSgP2Rxgr8DXfr5lRHwFqfWsOugQG/iBvy3KlbfBCMgatXSRK4siR5ENFtgtyTe
+	 1tc6KnhZkGhxVQSehvBruZHDeo/KiCygx5GubxxLRhzrMgWTAokIsB2nt/ZBRH55lW1zE
+	 UtZ0lPldHl7R15OE6wJfB8jgmYSYCetLYB/SiAxRhfs9o3BVLP7AZ10w2bzhgKeAffQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Rn95vhg4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.69
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013069.outbound.protection.outlook.com [40.93.201.69])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M94OOHEC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 533AC606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:06:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 533AC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA0E1606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:08:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA0E1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Rn95vhg4
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nBMXAIdCOpyQwUEpSuZ3TwvGtgPX3WO32h1OYaJmuZsAkJSGQcYGu+xkri2eKWJM5z5nCX/tq1K+pxo9ZaBU7dN5wWfWP1vs5pYbAWraIcBHx9ZWvIE3ylZWV4fYuQqqFvP9IZ92dkodSFTl9soISGoNZeRdw0BW/8J2TT5OSa96WofJJ02YmG4fMmRdFV2wSvq/gK2r6I6N3DJH9azVHrslwFV3S1w5Pp2h7p0Ao6wA4MS03n+Z7OHjy5vnmB0VGDqwDsCwUWgT1BhLBfVToqk80ObPA9SAMh50AoTRrzutYJd8w9d1RghntCKGVeTHk4llVETWDj9hK3Lgu5fjhQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=E2/OOL8nx3n0RbZIbF+11B3bBg4dnPIZcSGNgutfW8M=;
- b=Bjr/YEWnLDBstbV+3/xblVmTcyTmfPdaZQnzQfwr+SupGBRVY6P4/movRA6i5LP6dxZKMaqH5h8BEATTagCwsy790kq2ok8Of2aS9bxl9r9gQzNy5PcMT9BlmyO87nLDlIv5S474PJ+qd+Q1BxCNHbCqB5wKJyZ86ePdTccuJtbKVkv7RisgVEdy2dlzBZKppRpTYNKL6D9j5Dae8kIq2mXgtZoaO9T+RAVBdmiH0zoYRfO/+flJdGTnDbRuJdJFpTU9HPw+X2l1nL/sIAWJpxFpXzO9gLqtB6vkdrMJK+J1Jy7UnH18KwXVPFO+UGxc2y54VNpIvCbVs+WDfYpfOQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=E2/OOL8nx3n0RbZIbF+11B3bBg4dnPIZcSGNgutfW8M=;
- b=Rn95vhg4czag86+iWdk/KjWqVVVT0d1maVHz4ZXl/XcLGEgn/1c4BZRT9pjNb9YPQnm85P1cyQpG4DampVIBsCGNREXiSRYttHyiTi8L+yL4+X21nib3A9LmCg6Ocme7Uu0OApXRc3J4vSxljO/hMERiJmKMHXXdWsRiNIjyzM4=
-Received: from CH2PR02CA0010.namprd02.prod.outlook.com (2603:10b6:610:4e::20)
- by DS0PR12MB8456.namprd12.prod.outlook.com (2603:10b6:8:161::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Wed, 23 Dec
- 2026 03:06:29 +0000
-Received: from CH1PEPF0005BD5F.namprd02.prod.outlook.com
- (2603:10b6:610:4e:cafe::12) by CH2PR02CA0010.outlook.office365.com
- (2603:10b6:610:4e::20) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Wed,
- 23 Dec 2026 03:06:29 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- CH1PEPF0005BD5F.mail.protection.outlook.com (10.167.244.248) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.12 via Frontend Transport; Wed, 23 Dec 2026 03:06:29 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 22 Dec
- 2026 21:06:29 -0600
-Received: from [10.85.37.185] (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Tue, 22 Dec 2026 21:06:26 -0600
-Message-ID: <79fe78ef-1fe0-47ba-95dd-e14b2c38b12a@amd.com>
-Date: Wed, 23 Dec 2026 08:36:20 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M94OOHEC
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-8654b652497so880373a34.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:08:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797995304; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HP6DnshCeg+EXWmUaunFZW42BMtjXoYhC9/9fWD9GjGZ5Nn1GsWFOCyB+PUGrfnRbE
+         49R4wll7HWzqGFg7NMobmLOMb26Pv/zho++mSN8O/wP6tv5WVLmDlOwbQL4BGCWIElWs
+         GTvX4AuUM3Xnjm9NAwetR0pZ7Vd0Di+Jf8ZEdvZh6oZnXDY4ZEvg16h2OJFGIwoi+lPE
+         FMod/WU3z539htpQL6CMQHqL1sWjVW+9huN9GMUEsidzsnCfVVz3yrRbdllMJw0r1ReA
+         3uoERCuKldEqONagHD5EyTtwAYQ+qxdJwRysO9iY038cN7CjNobRHcKM6VQUbSVpzUas
+         powQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=woYCKAQpWYc3UXf2WsQGIYUl5VDKCZYlrf8Gk/ORf0c=;
+        fh=itSFQ9ro9dSmLUK5IWAUiI8dHVBNbTNg+Ph20rwTqjQ=;
+        b=P2s7Cmu2p2a+8kA2Djo1UQC6bmUtw6/kfNrffIaeUYvr42rU+05pwMMRbTvJ2vWLqj
+         CbyTIzxcrm+ucJuURZpob13hI++HjTJY0hKz2N57gToAsffNcYmW+g5kxffhLqWdvh8r
+         g6OAPaPH18RupIZ/8qYJ4anwB8OM+TTBNyrPclQrdZfRzht8BmrtZTiu0jQULgWdr8sk
+         Wr1ezYSvzrx9dIRA8qwJ/w/Zon7iXH4J41kKhvFrVK6edoLAZVlWGAYL2U5tW2fcQMU0
+         bVmOhyIcibdmgiZJhkvWca6odI0X1t6Ly5JBhTOjWPoiAXIhywvCPfOMZfOVE8LqJS17
+         7B/Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797995304; x=1798600104; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=woYCKAQpWYc3UXf2WsQGIYUl5VDKCZYlrf8Gk/ORf0c=;
+        b=M94OOHEC5mLOZkQnp7ZzjkwRZ9TLJdS0F473vobTSB0ezwmHnfMLuvtoITVZAUAs7n
+         3G01DMBA/OrVB5yqgDltl4h2RFKsee4JrIP2IFJYSNrVoqkT1uJBKdWL9ziYmIdSWjzu
+         ISJr+e4hntcT/7BD/snKFDzjWCfrYr/tW2OILBF7aNkI2bjvHGObuDLfT+C0EPGHgRjK
+         YyVbl/neg7zVWXWWGZIGaVCPuL8Qs0sRfjVIas3IW9zasI5Wmbpx4MMv7K8pVUlYwG/O
+         2bp3DFLUWsckdQ4VRP1jxNbjdN8pkN+LYEQ4n+NIfPxa0spA/HwCCI1ws9DuDbShZChu
+         ehlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797995304; x=1798600104;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=woYCKAQpWYc3UXf2WsQGIYUl5VDKCZYlrf8Gk/ORf0c=;
+        b=yodTYsZZ5+mihuW8D9Xqld2PIA6QKPT1tai3gmVnhvaD8hRariWcXR1OQ/0n/rgKeD
+         sYtuD0psfW2IKEusnBMdfd85T/IbVtHIlDHOudjcXLAExDa6Vg2wC5N0tQYGUWd6RKJE
+         mYOpeTi/e6HDWEquKVHCv53KEI/3fUI/kLKZ5J+7rvwrj123auL4TbjqeqDB3jXLDu2k
+         ja4I5PFjE1Jka/lK2/lFilzvdp/cBZ0HPKm/kRslNlPVa/czDKyagnxRH5/mSW8OFgxr
+         EIT9WRaTLA3YL/Xw9BIWHzgTK8+zocRhx4ml3He3RSmIOhFjM2jU6ciK6FLrJO4tPcGe
+         jNbA==
+X-Forwarded-Encrypted: i=1; AL+hErHlzJT/fS0NaTeAbZycNBElXImH++IGFlK8JPpqNhQGKkSOoViffQklF4vlXse/s40SpgRic4/SXEI8Z1k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHLYpzj7xeFzAZ3XsQgwDsSRdhqMiVdFMXUbrgcOB+RcLRdy5Bw
+	jADQPV6LwX/T7Lnt3/sqU9Ups93qRwTWITFm3sHFD0DyXL1VMg4qZTUWsluxqvSjyIXjHJnnQSV
+	pZwGKCDcvslzXvYvoMCFJbfIHC5W+gNI=
+X-Gm-Gg: AZFdTZfqP3MiTtvV6k7Gj812do1QXjMO2cyno96K2aXLgbOyg7j7c7TLyjixajb+I8i
+	lOI6VUe7WemxUPvcwOKQSxQ1EtLkzoAA49rqZp8wVSNsANqCi/CBdf88zF6wtPI2t3XlKdvKlUm
+	rqZ0PF0uuFuqcB7TJJHvkZ0tWY5q4gghoBogjSiUYnOweDdh4XRh/1qao9yFiSe+abq9jvyz/zJ
+	UJwsIgOcY5/Z5GtwXUABtWFsj4mjY5T7LhH8JQxCc5omWuaARQ4o0loBe+FuZP8zqMn/tjxbqpS
+	CWZVNw8EjXTgEmUuUKRC4PIQPqYBydm71s9coW5gOrI0TXqUiI2+JSXZbyEgreSnxsHoAuLV0iC
+	ormbllnPCS1tYC+C/8vQn07Vlsf3QWp6xWFWQgSge+SPAtuMSEDzc2mMnteDgG0MzGtvRFGJWeV
+	MIEYZ0jFEOg+72OPxiAKa86w==
+X-Received: by 2002:a05:6830:44a6:b0:866:58b0:e6bb with SMTP id
+ 46e09a7af769-8668405b402mr3449453a34.27.1797995304211; Tue, 22 Dec 2026
+ 19:08:24 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,90 +105,221 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] sched/fair: Cap per-CPU group shares at tg->shares in
- calc_concur_shares()
-To: Taehyun Kim <taehyunkim.mail@gmail.com>, Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>
-CC: Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt
-	<rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman
-	<mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
-	<linux-kernel@vger.kernel.org>
-References: <20261222163945.101132-1-taehyunkim.mail@gmail.com>
- <20261222184201.108586-1-taehyunkim.mail@gmail.com>
-Content-Language: en-US
-From: K Prateek Nayak <kprateek.nayak@amd.com>
-In-Reply-To: <20261222184201.108586-1-taehyunkim.mail@gmail.com>
+References: <20261221101637.2175315-1-wirsbf@gmail.com> <20261221101637.2175315-2-wirsbf@gmail.com>
+In-Reply-To: <20261221101637.2175315-2-wirsbf@gmail.com>
+From: Qiang Yu <yuq825@gmail.com>
+Date: Wed, 23 Dec 2026 11:08:13 +0800
+X-Gm-Features: Aa3M54pZr6s7HdJNo-_FR6eWLwIYom7r2YbVGYIavgNOm2g7a5K0sqkQKvlxpaA
+Message-ID: <CAKGbVbs4oHfc7CW-5JcRZzyT=kXBZAe_vyezHqCKNA9M9xSj5g@mail.gmail.com>
+Subject: Re: [PATCH v5 1/2] drm/lima: fix NULL entity dereference in error
+ task dump
+To: Li Sheng <wirsbf@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	dri-devel@lists.freedesktop.org, lima@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH1PEPF0005BD5F:EE_|DS0PR12MB8456:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3cf4b7d9-a824-442d-ac30-08df60a1bd75
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|82310400026|36860700016|23010399003|56012099006|11063799006|4143699003|22082099003|18002099003|261026140227099003|261022075727099003|261021135927099003|261028144727099003|261026121527099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	UBpNhwzr95hbjg9SlSnGcigc6jjIyZCIygCk5DLyeH/d4xQRm0fsuuVZug7r704n4FhWD/TDNTwDjkvQaAmQfvZ4+jKb0ldxOcwusTNhKGwC+/NS0W/Jk0aXq0FFpvVS9kMen6XGkRFeSDeokVPuU7zLqHyQaceElqEpdL8dWKh5oujUdYC0fM1nn4gePkD03O12XV/DyK9nzdunLDeGXDONhi10s5fKKiT2rEGoVCNmEbN8O9WBCXxPur/1ME8tqW2JQzTW7/ETAGIxAdPrVe2oL9kekC6wUMUpbCAfVig5auGWYTgvM0DkCCR3H/t87I9ZYLotjpGtQeoIrpNS+TZdM7MM7OCU4C2+gEIlDwEv8noRWZNj+tQP3Kw+nPkYMfkmdPKD+Ie4zxJUFXs0MdDcpPgqeYlybmVOxu4ZAhkmkTEvImLQfgUYYbxEwPD7j5+WHanSYWrJJuTN70HM6OYAzwdvDL5QQwA1pbFHgCCAfbDE1zgWoY69+nZ1iFQaMs2ID8Mb1arVvyHMifXIW7O2XOD35ls/jE9tieQ5rm0uY8/fcl+R3xYOpRdfIhhqfyryKnPC8mBTNfqTh+gV5B+RvGWbbqt/9ma+Y1GyUkSDjEHm27o5GVbcCw/EDNvKGP9ypL20SLukisatYySeizq5Df8mQI0tOWvpKps32zm+1FtArYFNA6vJ/Lz+7V3brNGq3FJThx1pCbIQSZJtpw==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(82310400026)(36860700016)(23010399003)(56012099006)(11063799006)(4143699003)(22082099003)(18002099003)(261026140227099003)(261022075727099003)(261021135927099003)(261028144727099003)(261026121527099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	VLOyqTgtehSIxBhosy5pVBJOpmSoQhdUqGu0P1YI51//Fk2Y4GHaJdN0atpoYSxnSzpTOSc4EGy2DRgNW2LExN7irAeczp7Qr1oRSQkrcFjAki05HMyV7zybRLV1S782d19KV2CAJWqySmBdZuTdUwUR/fJCpF7mk05PbwfBuDtWh2+ukYqLuKa3ALvwyaeDYCg242GSI2cDpHKdirGW5e0DyhBLAMVirH0LSNm23vWEmPVpsJmsgKJ4MqkcPV6rVG46Y+8n6rTis+WIQdOkF/8rSGhxN6cfcl6StlYQPQaBRilCphpdSjUJDRiavNySFZIGnKMhZplr7muy/TLG/nccMTrw49MZ6DXjx+uSDeIRVKngvry6OQGRpQYE2ruMcXKd6EGD5exI69u/ZwWl005DAZdlAPNKjPs6Fc5s5mO0idrvaYLdR4Io1l5Hbutj
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 03:06:29.4211
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3cf4b7d9-a824-442d-ac30-08df60a1bd75
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CH1PEPF0005BD5F.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8456
+Content-Transfer-Encoding: quoted-printable
 
-On 12/23/2026 12:12 AM, Taehyun Kim wrote:
-> Following up with a caveat found during non-adversarial workload testing
-> (Linux v7.4 KVM, N=8 vCPUs, sibling cgroup v2 with cpu.weight 100:100,
-> 5 runs of 5s each):
-> 
-> Capping shares_max at tg->shares introduces a load-balancing regression
-> for unpinned bursty nice-0 workers when a sibling group saturates all
-> CPUs (1x busy coordinator on CPU 0 + 7x unpinned nice-0 workers doing
-> 5ms work / 20ms period vs. 8x busy nice-0 sibling):
-> 
->   staggered wakeups:
->     concur orig:    wakeup p99 1.41 ms, completion p99  9.75 ms,   0 overruns
->     concur patched: wakeup p99 4.51 ms, completion p99 18.02 ms, 469 overruns (>20ms, total across 5 runs)
->   synchronized wakeups:
->     concur orig:    wakeup p99 1.40 ms, completion p99 10.99 ms,   0 overruns
->     concur patched: wakeup p99 5.62 ms, completion p99 17.96 ms,   0 overruns
-> 
-> When 2+ unpinned workers transiently land on the same CPU, capping that
-> CPU at tg->shares flattens the per-CPU load gradient (1 vs 2+ tasks look
-> similarly weighted at the root rq, attenuating per-task h_load), which
-> can cause sticky co-location similar to 'up' mode (where 3 workers stayed
-> co-located in one run). This may be part of why calc_concur_shares()
-> originally left shares_max uncapped.
-> 
-> For completeness, pinned bursty workers (completion p99 9.51 -> 9.51 ms),
-> fork-join serial phases (mean 28.77 -> 28.68 ms), and cpuset-constrained
-> groups showed no regression; intra-group nice asymmetry (1x nice-0 + 7x
-> nice +10 vs. uniform sibling) traded -9.3% aggregate throughput (3.12 ->
-> 2.83 cores) for restoring CPU 0 sibling p99 (14.86 -> 5.26 ms).
-> 
-> Feedback on whether this trade-off is acceptable or if a different
-> direction is preferred for 'concur' mode would be appreciated.
+Reviewed-by: Qiang Yu <yuq825@gmail.com>
 
-Does the max_shares cap from calc_max_shares() of:
-
-  max_shares = scale_load(sched_prio_to_weight[0]);
-
-make the situation any better?
-
--- 
-Thanks and Regards,
-Prateek
-
+On Mon, Dec 21, 2026 at 6:16=E2=80=AFPM Li Sheng <wirsbf@gmail.com> wrote:
+>
+> lima_sched_build_error_task_list() derives the lima_ctx from
+> task->base.entity, but since commit 96c7c2f4d5bd ("drm/scheduler: set
+> entity to NULL in drm_sched_entity_pop_job()") the entity is cleared
+> before the job runs, so a timed-out job oopses when error task dumping
+> is enabled. Before that commit the ctx could already be freed, as
+> lima_ioctl_gem_submit() drops its reference right after queuing.
+>
+> Move the pname and pid debug info from lima_ctx to lima_vm, which is
+> already referenced for the lifetime of each task, initialize them in
+> lima_drm_driver_open() before exposing the VM to userspace, and read
+> them from task->vm in lima_sched_build_error_task_list(). This avoids
+> per-task submission overhead and leaves the driver-load empty_vm
+> untouched.
+>
+> Fixes: b78edd46f6a9 ("drm/lima: save task info dump when task fail")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Qiang Yu <yuq825@gmail.com>
+> Signed-off-by: Li Sheng <wirsbf@gmail.com>
+> ---
+> v4 -> v5:
+> - Move vm->pid and vm->pname initialization from lima_vm_create() to
+>   lima_drm_driver_open() so it does not run for empty_vm at driver load
+>   time (Qiang Yu).
+>
+> v3 -> v4:
+> - Move pname and pid from lima_ctx to lima_vm (and initialize in
+>   lima_vm_create()) instead of copying them into lima_sched_task on
+>   submit, as suggested by Qiang Yu. This also fixes the data race on
+>   lima_ctx_create() initialization reported by Sashiko.
+>
+>  drivers/gpu/drm/lima/lima_ctx.c   |  4 ----
+>  drivers/gpu/drm/lima/lima_ctx.h   |  5 -----
+>  drivers/gpu/drm/lima/lima_drv.c   |  4 ++++
+>  drivers/gpu/drm/lima/lima_sched.c | 18 +++++++-----------
+>  drivers/gpu/drm/lima/lima_vm.h    |  5 +++++
+>  5 files changed, 16 insertions(+), 20 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/lima/lima_ctx.c b/drivers/gpu/drm/lima/lima_=
+ctx.c
+> index 68ede7a72..c3f993378 100644
+> --- a/drivers/gpu/drm/lima/lima_ctx.c
+> +++ b/drivers/gpu/drm/lima/lima_ctx.c
+> @@ -1,7 +1,6 @@
+>  // SPDX-License-Identifier: GPL-2.0 OR MIT
+>  /* Copyright 2018-2019 Qiang Yu <yuq825@gmail.com> */
+>
+> -#include <linux/pid.h>
+>  #include <linux/slab.h>
+>
+>  #include "lima_device.h"
+> @@ -28,9 +27,6 @@ int lima_ctx_create(struct lima_device *dev, struct lim=
+a_ctx_mgr *mgr, u32 *id)
+>         if (err < 0)
+>                 goto err_out0;
+>
+> -       ctx->pid =3D task_pid_nr(current);
+> -       get_task_comm(ctx->pname, current);
+> -
+>         return 0;
+>
+>  err_out0:
+> diff --git a/drivers/gpu/drm/lima/lima_ctx.h b/drivers/gpu/drm/lima/lima_=
+ctx.h
+> index 5b1063ce9..95cdb305f 100644
+> --- a/drivers/gpu/drm/lima/lima_ctx.h
+> +++ b/drivers/gpu/drm/lima/lima_ctx.h
+> @@ -5,7 +5,6 @@
+>  #define __LIMA_CTX_H__
+>
+>  #include <linux/xarray.h>
+> -#include <linux/sched.h>
+>
+>  #include "lima_device.h"
+>
+> @@ -13,10 +12,6 @@ struct lima_ctx {
+>         struct kref refcnt;
+>         struct lima_device *dev;
+>         struct lima_sched_context context[lima_pipe_num];
+> -
+> -       /* debug info */
+> -       char pname[TASK_COMM_LEN];
+> -       pid_t pid;
+>  };
+>
+>  struct lima_ctx_mgr {
+> diff --git a/drivers/gpu/drm/lima/lima_drv.c b/drivers/gpu/drm/lima/lima_=
+drv.c
+> index 9a0eb1092..99f533fd8 100644
+> --- a/drivers/gpu/drm/lima/lima_drv.c
+> +++ b/drivers/gpu/drm/lima/lima_drv.c
+> @@ -3,6 +3,7 @@
+>
+>  #include <linux/module.h>
+>  #include <linux/of.h>
+> +#include <linux/pid.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/uaccess.h>
+>  #include <linux/slab.h>
+> @@ -225,6 +226,9 @@ static int lima_drm_driver_open(struct drm_device *de=
+v, struct drm_file *file)
+>                 goto err_out0;
+>         }
+>
+> +       priv->vm->pid =3D task_pid_nr(current);
+> +       get_task_comm(priv->vm->pname, current);
+> +
+>         lima_ctx_mgr_init(&priv->ctx_mgr);
+>
+>         file->driver_priv =3D priv;
+> diff --git a/drivers/gpu/drm/lima/lima_sched.c b/drivers/gpu/drm/lima/lim=
+a_sched.c
+> index 9a1e6b9ec..2457286f1 100644
+> --- a/drivers/gpu/drm/lima/lima_sched.c
+> +++ b/drivers/gpu/drm/lima/lima_sched.c
+> @@ -277,11 +277,7 @@ static void lima_sched_build_error_task_list(struct =
+lima_sched_task *task)
+>         struct lima_ip *ip =3D pipe->processor[0];
+>         int pipe_id =3D ip->id =3D=3D lima_ip_gp ? lima_pipe_gp : lima_pi=
+pe_pp;
+>         struct lima_device *dev =3D ip->dev;
+> -       struct lima_sched_context *sched_ctx =3D
+> -               container_of(task->base.entity,
+> -                            struct lima_sched_context, base);
+> -       struct lima_ctx *ctx =3D
+> -               container_of(sched_ctx, struct lima_ctx, context[pipe_id]=
+);
+> +       struct lima_vm *vm =3D task->vm;
+>         struct lima_dump_task *dt;
+>         struct lima_dump_chunk *chunk;
+>         struct lima_dump_chunk_pid *pid_chunk;
+> @@ -294,15 +290,15 @@ static void lima_sched_build_error_task_list(struct=
+ lima_sched_task *task)
+>         mutex_lock(&dev->error_task_list_lock);
+>
+>         if (dev->dump.num_tasks >=3D lima_max_error_tasks) {
+> -               dev_info(dev->dev, "fail to save task state from %s pid %=
+d: "
+> -                        "error task list is full\n", ctx->pname, ctx->pi=
+d);
+> +               dev_info(dev->dev, "fail to save task state from %s pid %=
+d: error task list is full\n",
+> +                        vm->pname, vm->pid);
+>                 goto out;
+>         }
+>
+>         /* frame chunk */
+>         size =3D sizeof(struct lima_dump_chunk) + pipe->frame_size;
+>         /* process name chunk */
+> -       size +=3D sizeof(struct lima_dump_chunk) + sizeof(ctx->pname);
+> +       size +=3D sizeof(struct lima_dump_chunk) + sizeof(vm->pname);
+>         /* pid chunk */
+>         size +=3D sizeof(struct lima_dump_chunk);
+>         /* buffer chunks */
+> @@ -340,14 +336,14 @@ static void lima_sched_build_error_task_list(struct=
+ lima_sched_task *task)
+>         chunk =3D (void *)(chunk + 1) + chunk->size;
+>         memset(chunk, 0, sizeof(*chunk));
+>         chunk->id =3D LIMA_DUMP_CHUNK_PROCESS_NAME;
+> -       chunk->size =3D sizeof(ctx->pname);
+> -       memcpy(chunk + 1, ctx->pname, sizeof(ctx->pname));
+> +       chunk->size =3D sizeof(vm->pname);
+> +       memcpy(chunk + 1, vm->pname, sizeof(vm->pname));
+>         dt->num_chunks++;
+>
+>         pid_chunk =3D (void *)(chunk + 1) + chunk->size;
+>         memset(pid_chunk, 0, sizeof(*pid_chunk));
+>         pid_chunk->id =3D LIMA_DUMP_CHUNK_PROCESS_ID;
+> -       pid_chunk->pid =3D ctx->pid;
+> +       pid_chunk->pid =3D vm->pid;
+>         dt->num_chunks++;
+>
+>         buffer_chunk =3D (void *)(pid_chunk + 1) + pid_chunk->size;
+> diff --git a/drivers/gpu/drm/lima/lima_vm.h b/drivers/gpu/drm/lima/lima_v=
+m.h
+> index 3a7c74822..e0d237022 100644
+> --- a/drivers/gpu/drm/lima/lima_vm.h
+> +++ b/drivers/gpu/drm/lima/lima_vm.h
+> @@ -6,6 +6,7 @@
+>
+>  #include <drm/drm_mm.h>
+>  #include <linux/kref.h>
+> +#include <linux/sched.h>
+>
+>  #define LIMA_PAGE_SIZE    4096
+>  #define LIMA_PAGE_MASK    (LIMA_PAGE_SIZE - 1)
+> @@ -36,6 +37,10 @@ struct lima_vm {
+>
+>         struct lima_vm_page pd;
+>         struct lima_vm_page bts[LIMA_VM_NUM_BT];
+> +
+> +       /* debug info */
+> +       char pname[TASK_COMM_LEN];
+> +       pid_t pid;
+>  };
+>
+>  int lima_vm_bo_add(struct lima_vm *vm, struct lima_bo *bo, bool create);
+> --
+> 2.56.1
