@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798034776;
-	b=eMfqsoQOCLyizxuACLeBdkalZInJZsk5DwihWJe9NVoaV89AtbhXlkIRa/LJIbvm3l1b
-	 PxvXD7GbWNME0xUEmhW9J7B2RDQQfuB2EavZumLvlvVbBazqUdir4yWzGCAlbg5JF/5KH
-	 MLZ3SOgCbaB0Y9K7LOaztmluaFBprlJO/wiSAV4Z2cNZ9UQcsr+bcnrMqimJUFvJCuX2s
-	 T4iJ+1sVViPtAX4u9m/wAhufIzBf2BsvL5tHkR3YgRLD9mLni3SKJAEc8cCYREhrMQH49
-	 6Os0AjPxV66/5PqsJUPiWLuXifFhRdLJp1kKtIM0liH4wkubAzX9bA/h0AhQ1gID8Wg==
+	t=1798034777;
+	b=vbJgDOWF+KafhPFV43lyfxPgpWM/YPUFBbcAG+hJHrXhvbji0gI8UiNO+S/u3gR60v5n
+	 j1qaejftOa7rXvdpm47pyS/2qkG8mxfePLQ8gq6klgh3+0E2/RGrM2HMr5RS4il/tSCvU
+	 PwzAJe7AzPhGK2Rt2CF+1+5jshSRk94hHSAtXpoDpC+dCY4LE93rHliEpK3d90w2XjGKf
+	 aCGE9Gu/0yiXjc+6Ff4O3Dma1DaNT2EMOOtVSi92TCjh/qJxmI69189/1qVCLzQ5L3Bu8
+	 yE7POaPcQGcXjGW6W0L0Tr3bWNIlMc2jZGKk1NLq9oHffxbzdVmkvOhPajt+kCFGRDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034776;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034777;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
 	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=q8LXnlz3YhZeG6y1826RrrWFE8yo1zVLiGP2YNiEszU=;
-	b=Fmp+vBgeg2Odzku67elz2KLv6qiaDlH0ZAC6RujI67rFYa9MYA99p8cexW3vnrMoP8E9
-	 p9o+4zCUL/Yhd2XgRs7JPCbncuSFOCQ34D1m+42p1uMtmxvqfMjL3oRp5PJnGn3tT2wRL
-	 eTeD0mh7jq2bN6cC2tcgDzyggOUvrR7f3C6ubcnepmiua9OnqJGmvr1fcEsCILPiRiKl1
-	 fiGNyW8iPtUNrvzgtBJFNOSVk/ac+f4fDkZ7CEl2pW7LNGhRNGEAYotBZVddqvoOTJrb5
-	 CpoN+Oa2VVFIp7uEpp87ZuWmAU64/YNj4HifXnFtAz4TAae6fvJzSzyw+qjwUAeSN7g==
+	bh=TCy7docR48CvNDNgWLjzIP76L81n1EpcqdMrTJkGtxs=;
+	b=MKEDfABq1SOdJelyGl0bEYe5OFqIM5FCsoLS8Lev3ilfSOzmGKSNqmfTm07hKvbytedA
+	 m+JWdOdTm/Njqfa4IAIwzyTXguhE7m7n5CtGhyKK/NRd4nHGbeX9FX/L6AgI7dgmp0Rk3
+	 ynhzutI93o84XNL+iqKMNkBEjYtdmawSVLDJwaTwyIWF4vQN/y3eOkWQT2Sjx7QiYsXPe
+	 RHDpVbyFbqbr0rslInLTFgNcoTn/ybR68BdfuULEW50j01NsdWbczupSaH20gbvWdQunX
+	 LX3EF5vkZbwqM2DGcxPAA0vCT10Q/gHfiTFRLvH7T3KUHphCDAfmCWWwEVxkg8jLEXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Splx3QRI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVQzMv75;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 636B9606A33E;
-	Wed, 23 Dec 2026 14:06:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5114E606A6A7;
+	Wed, 23 Dec 2026 14:06:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Splx3QRI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4050E1F000DB;
-	Wed, 23 Dec 2026 14:06:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVQzMv75
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39D0B1F00AE7;
+	Wed, 23 Dec 2026 14:06:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798034776;
-	bh=q8LXnlz3YhZeG6y1826RrrWFE8yo1zVLiGP2YNiEszU=;
+	s=k20260515; t=1798034777;
+	bh=TCy7docR48CvNDNgWLjzIP76L81n1EpcqdMrTJkGtxs=;
 	h=Date:From:To:Cc:Subject:References;
-	b=Splx3QRIWkSuh4M5jtFbOOlwL5gZYgtT5ZyGpKyvgzpLcrKQZ/s3K9DNQeSbOto1k
-	 R2k0dUUxiUCtSBOAaaFRvJ6VlNFB7sMa2cipT5h10ArpF+vVqPeTpRnjNQh3tfXzHx
-	 cOVEk4kCkHWwBp1YjQt7RdryMvkYeKPJPVECEP15KoZdOABYi8X+OyI/jzTU/N6xHQ
-	 vCGhF63/Y8RyapUFbh2bdcwYTIMDgF4CHB8Hf2nCfDDbgW1//Ik8hFOqXJG1DScq9b
-	 UiRp6S/0Sb2t0OT75ODzHZ0dWx6qGe3t63zGDQCrGLssFeQ0Bmi40sbXogBQjllwxS
-	 z3bxsBnqyF/tQ==
+	b=YVQzMv75f9CI+G5+f2MxR+dCyWThXAvbhnnf4yWN+NRufcgnHUhsiR/WCHBHmzYqP
+	 NNgIuO3zmm876wxeJxHmdaPoXU9AMbgRrx2y2677aGWAjTqqVbHDNdpuaiJi+zMTAe
+	 omUb5RwPPJCexdtOOoFw5XmHLC5I3G6sxXGlE4pU0R9m913fCS65ZSnrA4o0qeCMkK
+	 IarGIJxJE5ZnmqaREr1JshJZMVuKMbUvnObSoOiEUHZXnB7LZo2ZWtDzxzhk2sVah5
+	 gcu/1NlR1JUMndxfi00cbblQnKIzwCAbtAr+i3O4XsFqylG0F/Bf0EzzvPb9vkaOCq
+	 7Dva5ABSYGhYw==
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xgMyt-00000008hH7-24AY;
-	Wed, 23 Dec 2026 09:06:15 -0500
-Message-ID: <20261223140615.300066323@kernel.org>
+	id 1xgMyu-00000008hJv-2D5O;
+	Wed, 23 Dec 2026 09:06:16 -0500
+Message-ID: <20261223140616.345288004@kernel.org>
 User-Agent: quilt/0.69
-Date: Wed, 23 Dec 2026 09:02:02 -0500
+Date: Wed, 23 Dec 2026 09:02:07 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: "John Warthog9 Hawley" <warthog9@kernel.org>,
  stable@vger.kernel.org,
  Steven Rostedt <skippy-the-bot@goodmis.org>
-Subject: [PATCH v2 3/8] [PATCH 3/8] ktest: Stop patchcheck when PATCHCHECK_START is not found
+Subject: [PATCH v2 8/8] [PATCH 8/8] ktest: Do not require the mailer when MAIL_COMMAND does
+ not use it
 References: <20261223140159.377654387@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -66,36 +67,38 @@ Content-Type: text/plain; charset=UTF-8
 
 From: Steven Rostedt [BOT] <skippy-the-bot@goodmis.org>
 
-patchcheck() collects the commits from PATCHCHECK_END back to
-PATCHCHECK_START with "git log", and fails the test if PATCHCHECK_START
-was not among them. But it does not return after the failure. With
-DIE_ON_FAILURE = 0, fail() returns, and patchcheck goes on to check out
-and test every commit "git log" walked: the whole history reachable
-from PATCHCHECK_END, from its root commit onward, leaving the tree
-checked out at whichever commit that stops on.
+do_send_mail() looks for $MAILER (sendmail by default) in the PATH and
+/usr/sbin before every email, and dies if it is not found, even when a
+MAIL_COMMAND that sends the email some other way is given. As emails
+go out at the start or end of a run, or on a failure, a run with such a
+MAIL_COMMAND on a machine without sendmail dies at its first email,
+after its tests have run.
 
-Return after failing, as the other callers of fail() do.
+Look for the mailer only when the command uses $MAIL_PATH, as the
+default commands do.
 
 Cc: stable@vger.kernel.org
-Fixes: 2b7d9b21426f ("ktest: Added continuing on success, clear log and timeout")
+Fixes: c2d84ddb338c ("ktest.pl: Add MAIL_COMMAND option to define how to send email")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- tools/testing/ktest/ktest.pl | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/testing/ktest/ktest.pl | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/tools/testing/ktest/ktest.pl b/tools/testing/ktest/ktest.pl
-index 285ff07..57c1f92 100755
+index 9b5eb24..fdb71cc 100755
 --- a/tools/testing/ktest/ktest.pl
 +++ b/tools/testing/ktest/ktest.pl
-@@ -3616,7 +3616,7 @@ sub patchcheck {
+@@ -4373,7 +4373,9 @@ sub find_mailer {
+ sub do_send_mail {
+     my ($subject, $message, $file) = @_;
  
-     if (!$cherry) {
- 	if ($list[$#list] !~ /^$start/) {
--	    fail "SHA1 $start not found";
-+	    fail "SHA1 $start not found" and return 0;
- 	}
- 
- 	# go backwards in the list
+-    if (!defined($mail_path)) {
++    # A MAIL_COMMAND that does not use $MAIL_PATH needs no mailer found
++    if (!defined($mail_path) &&
++	(!defined($mail_command) || $mail_command =~ /\$MAIL_PATH/)) {
+ 	# find the mailer
+ 	$mail_path = find_mailer $mailer;
+ 	if (!defined($mail_path)) {
 -- 
 2.56.0
