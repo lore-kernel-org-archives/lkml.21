@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797986060;
-	b=4KEPVVSgUCzlVyV7OVl+4HSY8+r35GylUIgdXwI4FR3XcztRThz51R3ia6Os1CwQcnXS
-	 Y+ALO7qJCxb16COS+PL8r30pQ+cWLq26PlRG3EkKdQYxaJsI+EfgNNfWNc1JwgQhwFOyZ
-	 yvubEC/WpVifQ4yhREOLN4Xv4nrWHfwlztvkal2hqTgME3gmE65KaozzuccE2XOXPRUUr
-	 JgIWpWpF0B3lCYkp8d/WxucSvBbfVNa5zj0lm8SEuBC7y77FOiWz1eZrYE/9v3T9+6zwg
-	 NY4vSvza39r8p3ajTEMXbNCPGQkkVvzDJ0RAuJVRQ3cy0nffWwx3gFT2GkHPcbR4amQ==
+	t=1797986058;
+	b=RZLcffv9xUW6OX8Mb8h72jRwrorIHzsvCSUha+ScMFVU329CF+jIsw35Rk5trKmWxTWi
+	 FwfgEm8ahyiZd4Cksny1Aem1eKkOr/6C0jIiblRsfGnpMPI467BxYELlUonO2Xv1sMg61
+	 UC/Y+bnmz1wBzG7jqZEZTLcrb2EHqVU2Zh51z1WGYtsfHQPXGYUZZWYjTacvquqTYCmnQ
+	 cSRq8QfdprMXWem6fLdb9RRfHkWyqZv5esg2C/NFT7CpQ/SWCYzJrH0z4+aorDMKJX8vM
+	 98/zBfiP8pPy9W1AsybElp0R9Uiw/Gx5RrXW4SblhykBTk3I57t42sXY8nZNzCjNp1w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797986060;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797986058;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2w7QWnn9/fbbPMA4f6mLpPI+ueg1RfGPomJ8SyGvsPU=;
-	b=lc0Pc1BlQ0QfNJhlcMHhHv4Io7ARpSYaPsjLyiLzGa8gTaHRI3jrf9HGOD8YlNZRxxZI
-	 hUZeFDdvJn2ooIFqSsD8ackuC27z8JvuoRDYLlzaqU9ul2fdK2nemfiQWR5Dnx3rcSXDY
-	 yF1do9ny8HdTuDOOy3MZE5WAn2WPZqHqaWloTSk24/xynNiHWvI7rPbRO0bO6XcB8kKcA
-	 mFTjrOv8RK+PS/twQA8WUGJwTzka42oNUWK3ocX9lAXiUjV1u+hzLJe6emGzL1dn25TJh
-	 iVnk685NHc4G96N47aixAKk/bBVublHOFrsHanALaMMQwDCM1y2IJx75SaZmW5u079Q==
+	bh=3BWPAdJ5KJ5F6NM026351wMRrmq22/2qk001uU+W7As=;
+	b=z1fmX4wMm3rTXdvbB7gVSPB9ApE0padvYRhJ/JZiyfE+y+5cnUy4S7sINSszd9948Cep
+	 d9L7jDEVCi42P+Q5ssmg/d5/AiqwtXhFq3r6yyxNI14Ar1QbXJIXYzp0dhO8xEjmjeC4I
+	 JCkkXvwfqkNPdHbs+wILMZU8xvr/ZYZhqew9rXN0Z/AAxAZ/UIpNpNYCqAyforlUa72Ae
+	 WWo0WXo8Tep7Y5/4H/pD/L/m/ck2u/xcqUv3RfCKGO2O5fXtNZc0HyL6aF1U7AInQSef8
+	 EqHfka4U68MaI3PTloED12BzGKGPoPI8Egjm7JGf6Yay3IneNg3hkAwKqya7TCbb4bg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jve6j4n4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTV9UHGR;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C9960A260A;
-	Wed, 23 Dec 2026 00:34:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD4A606A33E;
+	Wed, 23 Dec 2026 00:34:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jve6j4n4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTV9UHGR
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797986059;
-	b=hiB2xxdsIcaoRflLBJZQWM4XFCkQ/HmLakPh7t7dGTDvRkgCeKtpWc6Zn20GB282ugc5
-	 G89UNYE5usOCRuOOzPGVaqBtLdHjZKsYIXrT0GoSO+nbmZsGjNP1j+PZtUxqfE6jZtCOI
-	 fn1iibOXNMNHJ5mNSnEYhYQWyWkfdakgqWSiHWH9Ov1LNwCiziSVM6t80XbX2Ngx3syMP
-	 vXRagPRqBTqQV6VZ0PC91xZhJEqJtCYmozq3PlAAH9Cq6G92C1SIfdkUDlgC3RBoUYK0Y
-	 fiPuX0iBM97D5TSmO54tjD35eIXfmVlriF12MWqTfuZz7UVdBl7BfGZj4EMbti+kWSA==
+	t=1797986058;
+	b=muPbWlhWRB0CHNiibS6M0r7D78jJhLFcCDNjq15L9t6P90+mcGxMSpNvGII25P4VgP2Q
+	 FSdfOelrMd58vYN/Bd9Ay9092gQ6cxim3xACYvFKmQckhApeqerqu1OJ3ed/+pTghAUvY
+	 FQ68X5yI9oJM1PWaQY/jUIwluCE6cQN/3okk45F8CPaEYtWuwt7bR6ZY+UYMRfyC5whKS
+	 DNke2VycZ+O/e12eH/bG02JseMWtQME0yb1Cjycnnzct0foRcTkO7XAGoKypofoTHfsjB
+	 yWgs+Ec7+ucfUlmO58U+P9LQeonnWHOIQeaF+3XGVwPKI2rv0pg2TZR30SHOE1wiERQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797986059;
+	c=relaxed/relaxed; t=1797986058;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2w7QWnn9/fbbPMA4f6mLpPI+ueg1RfGPomJ8SyGvsPU=;
-	b=3LKX3N/MmiDTWD//ZJ/ENrnO2VJNzckOUAJwuIWD6wQvhMxv/7RnSzd0q/WUQWKbyP1T
-	 mvT4znCB08DLZEFkNDnIBgJ2i/eqMQHSiwraMc7QaSE+5qelYKQClf3qgfr/B0R0X9OOi
-	 LpW6PdSvj5kT/WA8riieUAeUk1qkefxxU6yMM5nedqL8PyIVVzNWoiK0y5twOdz4pENl0
-	 43eJU9j3wQ8a9aOhJgu1vRIac1HadeM4xZJXoAr7fnr+4sMlB+ZNnb1hQpXppp3nioaH2
-	 z8KBLb02GrJTUy3HQltJYVkDIYuwUgTqkY3ylNB8UPAuM2U2d9keCZeRAg1VH5jIysQ==
+	bh=3BWPAdJ5KJ5F6NM026351wMRrmq22/2qk001uU+W7As=;
+	b=1o3rMWNX1XNX3fo50flR1A8txt2KP95kdEuelms1PZH9qTMkfHOA8QaleYFxRQpKOHs7
+	 ceHG47lFb16Vx7tFlALMTza0uW5HLEcmmcLGUoN8h34+4qr5lmsI2x+GKsQA/5hZ1IkVY
+	 rlCIjnuaKCtZnex0TtJlFRavTYzTi3c8kfd6fy60Q1NQOhVUrKL7FeBgreByMzIGIc+7U
+	 rZqszvLiJMXVCnueMCUHVcQ0Tyfu/soRrDVprR4qI5Mni4Qcu6Ai+22z/iy+Os3MaNetB
+	 HxaV+6PcGimrtBnZQT7tKLqJWV6z2A5uaLdvI9yGqXx0tb6LMf3ouBWGQ7E+7D1kOWg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 039201F000D9;
-	Wed, 23 Dec 2026 00:34:19 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DD7F61F000D9;
+	Wed, 23 Dec 2026 00:34:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797986059;
-	bh=2w7QWnn9/fbbPMA4f6mLpPI+ueg1RfGPomJ8SyGvsPU=;
+	s=k20260515; t=1797986058;
+	bh=3BWPAdJ5KJ5F6NM026351wMRrmq22/2qk001uU+W7As=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Jve6j4n4DVKiw8yqoKkfXEF/pL6WwEU0kMn/GxceTq1ncKz1OzqX2pcbgHUkfbT9L
-	 SWNxo3aYgvO7rwXVKQa0xaminOXQnxGCAiOccjACrIP9uogt+YVS3CcxaKl8ZUiDI7
-	 91JRUqhJn7hxf7sIU5Z3TwyUZyR244JX3jCu+y6Qr9H/Rjs6dfRjFNB7nLNi0lelKZ
-	 toHcmIhFnSSZsBJ2GjHywhvULH+1CMxgMpUqeizn5CkfZsqOoFF3fEd1cIzjKlY1T1
-	 UXZU5ZXWkUydnXnU9RXNrnUuhw803o1w0JMW7HMe+MOC+a6cGUjdwmpNwTb2RuLF0d
-	 JMSrIyZ8YSdqw==
+	b=LTV9UHGR2n+sSKf/rnIcn/eOe+C9qZzhEk41oTj8IRV+r1LhkAFWMRceexj2Jg0Mc
+	 XZILCz3KQqRlSaEbayYplb/aIGYi5mOfVe2A6kAG+xlHp44VhbE2XZjIt+aF9FJNLJ
+	 Aq8vZvJDCAPZ4yLfL2rLFNCcT0bINk1fC2B4qbboNWTnZhmlZs4T0I6yWO76otF41B
+	 NRsPw9oL3El2d+hPZg1nLMA5BCptnky7qvW5y/KgqAti0Cq6ywaU3oJJfCBzpp+LGZ
+	 f/U40MnTe2HPr7EC0d3GcZ10KdA2MkzTc01npplSXVMyxrAiLZlI/NVTEBPuzu5las
+	 B6FSZUOkTgN7A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 20FBD56C8F;
-	Wed, 23 Dec 2026 00:34:18 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6B23756C83;
+	Wed, 23 Dec 2026 00:34:17 +0000 (UTC)
 From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Wed, 23 Dec 2026 00:34:16 +0000
-Subject: [PATCH net v3 7/8] net: ethernet: mtk_eth_soc: keep XDP programs
- per MAC
+Date: Wed, 23 Dec 2026 00:34:13 +0000
+Subject: [PATCH net v3 4/8] net: ethernet: mtk_eth_soc: drain reset work
+ before teardown
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-mtk-eth-resource-fixes-v3-7-1d01af3e6104@gmail.com>
+Message-Id: <20261223-mtk-eth-resource-fixes-v3-4-1d01af3e6104@gmail.com>
 References: <20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104@gmail.com>
 In-Reply-To: <20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
@@ -106,11 +106,11 @@ Cc: Frank Wunderlich <frank-w@public-files.de>,
  Stefan Roese <sr@denx.de>, bpf@vger.kernel.org, 
  Piotr Kubik <piotr@kubik.pl>, Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797986055; l=4007;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797986055; l=2950;
  i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=PB8B2wKYYa6wyrfomE8tI1s5MpV7v9SSXlvS9qwM+SI=;
- b=1oYAjlYO4Eql3kKuyHL1kn523zGLwQmU+WkofEEmO3a9MLBSXRYm2KizJcqqWuy51XXLG//nE
- rVMtSIvlaTfDghd95/bM5GlBdUJLVLHfMyuL6nyv6n5e+zY0+dCztUW
+ bh=KdubC/bUsCvmoqhXUmB1jJN3Tlj8I/YSeO0UMc6//Os=;
+ b=uNEluoHSlLfA94qfQU1cUZmmESBJyIXE4GK+e3474yhKB5ZGbQEPyixB7FVvLMbmeJkJVC3vj
+ uXyW5EsOf1kB53/ZPUqG/rxgI3U04wQwnK50HNA5QR0URM/8zQtOYfu
 X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
  pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
 X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
@@ -121,111 +121,82 @@ Content-Transfer-Encoding: 7bit
 
 From: Gleb Pesin <dormancygrace@gmail.com>
 
-Native XDP is attached to each net_device, but mtk_eth_soc
-stores one program pointer on the shared frame engine.
-Attaching to one MAC changes what runs on the other. The
-netdev core tracks a separate program and BPF link for each
-device, so the pointer also needs per-MAC ownership.
+The DMA monitor rearms itself and can queue pending_work. The TX
+watchdog can also queue pending_work. mtk_cleanup() currently frees
+the netdevs before draining either work item. A queued reset can
+then reach freed netdevs or run after the clocks are disabled.
 
-Move the RCU program pointer into struct mtk_mac and use the
-RX source MAC to select it. NETSYS v1 has no page pool and
-cannot attach native XDP; remove the unrelated program
-check from its DSA setup.
+Disable and drain the monitor first, then the reset worker, before
+unregistration in both remove and failed-probe paths. Drain outside
+RTNL because the reset worker takes that lock.
 
-An AI code review agent flagged the XDP reopen path. OpenAI
-Codex (GPT-6) found this shared-program error while testing
-the fix. In QEMU, real BPF links on two synthetic MACs showed
-the same program ID on both with the old driver. With the
-change, replacing and detaching one program left the other
-port's ID unchanged. The test used fake hardware, and kernel
-selftests did not cover this driver. No NETSYS v2/v3 hardware
-was available.
+An AI code review agent identified the teardown race. OpenAI
+Codex (GPT-6) assisted with the fix and tests. A KUnit test with
+real workqueues held both jobs running, then checked the drain
+order and rejected new scheduling. The test used test-only work
+callbacks, not Mediatek hardware. It passed 16 iterations in
+QEMU with lockdep. Kernel selftests did not cover this path.
+The fix was not tested on a NETSYS v2/v3 device.
 
-Fixes: 7c26c20da5d4 ("net: ethernet: mtk_eth_soc: add basic XDP support")
+Fixes: 7c78b4ad9bbd ("net: mediatek: move the pending_work struct to the device generic struct")
 Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 10 +++++-----
- drivers/net/ethernet/mediatek/mtk_eth_soc.h |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index f8d36e0271d3..503651209071 100644
+index cb237372aef1..a9926a29e062 100644
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -2164,7 +2164,7 @@ static u32 mtk_xdp_run(struct mtk_eth *eth, struct mtk_rx_ring *ring,
+@@ -4554,6 +4554,15 @@ static int mtk_free_dev(struct mtk_eth *eth)
+ 	return 0;
+ }
  
- 	rcu_read_lock();
++static void mtk_stop_reset_work(struct mtk_eth *eth)
++{
++	/* The monitor rearms itself and the TX watchdog can still queue
++	 * a reset. Drain both before taking RTNL, which the reset needs.
++	 */
++	disable_delayed_work_sync(&eth->reset.monitor_work);
++	disable_work_sync(&eth->pending_work);
++}
++
+ static int mtk_unreg_dev(struct mtk_eth *eth)
+ {
+ 	int i;
+@@ -4584,8 +4593,6 @@ static int mtk_cleanup(struct mtk_eth *eth)
+ 	mtk_sgmii_destroy(eth);
+ 	mtk_unreg_dev(eth);
+ 	mtk_free_dev(eth);
+-	cancel_work_sync(&eth->pending_work);
+-	cancel_delayed_work_sync(&eth->reset.monitor_work);
  
--	prog = rcu_dereference(eth->prog);
-+	prog = rcu_dereference(mac->prog);
- 	if (!prog)
- 		goto out;
+ 	return 0;
+ }
+@@ -5430,13 +5437,9 @@ static int mtk_probe(struct platform_device *pdev)
+ 	return 0;
  
-@@ -3656,7 +3656,7 @@ static int mtk_open(struct net_device *dev)
- 	ppe_num = eth->soc->ppe_num;
+ err_unreg_netdev:
++	mtk_stop_reset_work(eth);
+ 	mtk_unreg_dev(eth);
+ err_deinit_ppe:
+-	/* A netdev opened while probe was still registering can have queued
+-	 * the frame-engine reset worker, which takes rtnl and drives the
+-	 * hardware; cancel it before anything below is torn down.
+-	 */
+-	cancel_work_sync(&eth->pending_work);
+ 	if (eth->dummy_dev) {
+ 		netif_napi_del(&eth->tx_napi);
+ 		netif_napi_del(&eth->rx_napi);
+@@ -5461,6 +5464,8 @@ static void mtk_remove(struct platform_device *pdev)
+ 	struct mtk_mac *mac;
+ 	int i;
  
- 	if (!mtk_is_netsys_v2_or_greater(eth) &&
--	    mtk_uses_dsa(dev) && !eth->prog) {
-+	    mtk_uses_dsa(dev)) {
- 		err = mtk_dsa_metadata_init(eth);
- 		if (err)
- 			return err;
-@@ -3725,7 +3725,7 @@ static int mtk_open(struct net_device *dev)
- 	if (mtk_is_netsys_v2_or_greater(eth))
- 		return 0;
- 
--	if (!mtk_uses_dsa(dev) || eth->prog) {
-+	if (!mtk_uses_dsa(dev)) {
- 		/* Hardware DSA untagging and VLAN RX offloading need to be
- 		 * disabled if at least one MAC does not use DSA.
- 		 */
-@@ -3826,7 +3826,7 @@ static int mtk_xdp_setup(struct net_device *dev, struct bpf_prog *prog,
- 		return -EOPNOTSUPP;
- 	}
- 
--	old_prog = rcu_replace_pointer(eth->prog, prog, lockdep_rtnl_is_held());
-+	old_prog = rcu_replace_pointer(mac->prog, prog, lockdep_rtnl_is_held());
- 	if (old_prog)
- 		bpf_prog_put(old_prog);
- 
-@@ -4384,7 +4384,7 @@ static int mtk_change_mtu(struct net_device *dev, int new_mtu)
- 	struct mtk_eth *eth = mac->hw;
- 	int max_mtu, i;
- 
--	if (rcu_access_pointer(eth->prog) &&
-+	if (rcu_access_pointer(mac->prog) &&
- 	    length > MTK_PP_MAX_BUF_SIZE) {
- 		netdev_err(dev, "Invalid MTU for XDP mode\n");
- 		return -EINVAL;
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.h b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-index 2778bceeb577..db6fb55bf8cc 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-@@ -1347,8 +1347,6 @@ struct mtk_eth {
- 	struct mtk_ppe			*ppe[3];
- 	struct rhashtable		flow_table;
- 
--	struct bpf_prog			__rcu *prog;
--
- 	struct {
- 		struct delayed_work monitor_work;
- 		u32 wdidx;
-@@ -1365,6 +1363,7 @@ struct mtk_eth {
-  * @dma_user:		This MAC holds a reference to the shared DMA engine
-  * @of_node:		Our devicetree node
-  * @hw:			Backpointer to our main datastruture
-+ * @prog:		XDP program attached to this MAC
-  * @hw_stats:		Packet statistics counter
-  */
- struct mtk_mac {
-@@ -1374,6 +1373,7 @@ struct mtk_mac {
- 	bool				dma_user;
- 	int				speed;
- 	struct device_node		*of_node;
-+	struct bpf_prog			__rcu *prog;
- 	struct phylink			*phylink;
- 	struct phylink_config		phylink_config;
- 	struct mtk_eth			*hw;
++	mtk_stop_reset_work(eth);
++
+ 	/* stop all devices to make sure that dma is properly shut down */
+ 	for (i = 0; i < MTK_MAX_DEVS; i++) {
+ 		if (!eth->netdev[i])
 
 -- 
 2.53.0
