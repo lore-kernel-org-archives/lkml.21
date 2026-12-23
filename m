@@ -1,63 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.252.110.31
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798025944;
-	b=EvM8XQAehbuOs97/uZd9FuCuCW0l7CRgIq6fYkPUXtOIlkcvZfJIsmV+M0joEZIjbMlW
-	 a1VSbbL+4INpE56K/zSkM1VQIjWz3fsenbPMLZzlwOO7OPyRf/w33vNiKJojVl8GtK49+
-	 PyEZmdHIAQqiHv+ytpGCMjvLuyFv7QgM9TgdsBaGmBQGS43cmLSoKHE20tDdMGqLtn68C
-	 /XBxHnVsvihy4pE885CdEagmcAokWSRp8vpq85CcslYp/1Pp00MmobJwiNWOzPJBuo+Lp
-	 JupMDiH017GS4rayrnEy5NE+p29HMtYJTWhtcjfkRN2slNg3Da9bgdylI+CGdIqzfNQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798025944;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=PeLosGy+rNbmh2xfm2er4qeNaOujrVUyTKOpUaY0j7M=;
-	b=C5pLCx6BU8z0ALYCR38G4pzjYU3B9AgGPPoOzn2+xa2DVJniDgL1UNglQRUe1tXtpDSn
-	 Chde/IaF1o3zzaCg9gIiV7JHOu4FB8Zr/65CWAbBfyxsKaoo7eBlNLssQgaW/GEtUezKU
-	 3npeML/2Iv8rRDCCbYgsF951ZTf7xrBSFyp5O9z4KglqIWFzyhSXGWweslz2n6CQoyodf
-	 8VPwHfywfwkkC/g1PmKazAxXbCzwHEMh4GVN+gGViZ29ksY4OtZ5QAsQSgImRDA2nR+sx
-	 kab+f2MAbo35AbcttNSdni9cwQY4Dj7Qy55k5X5iWh5R8Jw83dxbJ0Oz+RLxFbtn2TQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skyboo.net;
-	spf=fail smtp.mailfrom=skyboo.net;
-	dkim=pass header.d=skyboo.net header.i=@skyboo.net header.a=ed25519-sha256 header.s=v1-ed25519-20261104 header.b="Giq3CD/5";
-	dkim=pass header.d=skyboo.net header.i=@skyboo.net header.a=rsa-sha256 header.s=v1-rsa-20261104 header.b=F9HCipuN;
-	arc=none smtp.remote-ip=5.252.110.31
-Received: from mail.skyboo.net (mail.skyboo.net [5.252.110.31])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798025994;
+	b=KcjGzDR0AXfgYtUL/hwg3Cy6aJIs1NWfmkDixmjWK1CNX4QOkGZ5QMWicRQlRwYI0PF+
+	 hllZv1zuJLvu+OXvexiEzRhgIgpn4CbtQeLl21p/kwLADgh5QVfiOmiIN+F49I0RONiyx
+	 ZtGrR4uI2JPegqBX5HnOj+Nx9X9HZ/ROP6H8AMyd51YPeUU+TyUwgPYLeizzme4RxVVSI
+	 tjxVMGXgdbE7mCJBjvI9Q8I5HwyiJZc1zzFcubcuHizYpCQj2Yk++2ILToNQe19bfI7Pv
+	 eyTgCW1jtNBJRGdjmg7h1wYJg0NIXzo7Dxs7/d4Jg1wBvFHdGazUPplnuDqpBBOqF0Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798025994;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=OBQPdxtlpEH/hi3tHM7J0hJ1Gp1YKucP+1cO9tmwFHk=;
+	b=CdZeUkqPPqtwvJ0kt3QLqpNbi+67lL9a0uMnYaIZQJHpLmN4d/1RtJnsDTlKU6zgS+yP
+	 ahRJvZ9H81eTise267Gp8Qg12BtcmJN3ye8ijnI25xHyatvkvHbFq3d6m1JMq6AmGFs+J
+	 VeqsA5EYHkhgINzlfjgo8XLQTxcvFojAKaAo1k8qOjbMu2i9f+VrTWqDQCgS90X4JnWPd
+	 WXIMjNWWZODJLd8gz8skLMwqLrdhF1QqEnT6RzsRLEer9B2CZHIAyWQVNw9RFbin+hlGC
+	 xuHBapy6DIiybPZAiIc3DYwA2tGVCyGDn5pUsn2+QqNnAt7i+CQmBExtQqg0Mcul0mQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHiDfnCG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EEBD606A336
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 11:39:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EEBD606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=skyboo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=skyboo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E7E6606A33A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 11:39:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=skyboo.net header.i=@skyboo.net header.a=ed25519-sha256 header.s=v1-ed25519-20261104 header.b=Giq3CD/5;
-	dkim=pass (2048-bit key) header.d=skyboo.net header.i=@skyboo.net header.a=rsa-sha256 header.s=v1-rsa-20261104 header.b=F9HCipuN
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261104; d=skyboo.net; c=relaxed/relaxed; r=y;
-	h=Message-ID:Date:Subject:To:From; t=1798025929; bh=PeLosGy+rNbmh2xfm2er4qe
-	NaOujrVUyTKOpUaY0j7M=; b=Giq3CD/50u7nXF/1Cxt5W4FFfjwhHpgPFlI/RkW2hT2TpUEMOK
-	Xu9S9HC/k2caKDEMM986y9fQY1tPT8vsHbDA==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261104; d=skyboo.net; c=relaxed/relaxed; r=y;
-	h=Message-ID:Date:Subject:To:From; t=1798025929; bh=PeLosGy+rNbmh2xfm2er4qe
-	NaOujrVUyTKOpUaY0j7M=; b=F9HCipuNGnD6lvttpB7M0XxSsGjsrxchbnH4NC1U7czS2v3NAn
-	jdNhX0OLtUSqDbZAXtMI9liY00Vbvp/ye2vsaRI2/UTC4v5qWg5gm6U+vqsz1YRlxWWthn3QRsy
-	jA5d89TWfor6rDtR4KGj48/zzyeTqZen34byEndcxD3ptJdsfiffeYp+J+aM8AnYHFOZ4epwnzy
-	DVzFoocgzK/z8rAvlmmUY8guqT/xckr+yWFRrMbtC7HXq89DEij/+RYX1SuLrHDjAeLxyipF/oc
-	+Fa3wJ4csiPVUcT0UEI0Jjwmra041yBey9B3mB5pnP8dwbOmC0LZMTEei3zk9xysx7A==;
-From: =?UTF-8?q?Mariusz=20Bia=C5=82o=C5=84czyk?= <manio@skyboo.net>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Josef Bacik <josef@bacik.io>,
-	Akira Shimahara <akira215corp@gmail.com>
-Subject: [PATCH 2/3] w1: w1_therm: create therm_bulk_read on every bus master with sensors
-Date: Wed, 23 Dec 2026 12:38:46 +0100
-Message-ID: <20261223113848.371527-3-manio@skyboo.net>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261223113848.371527-1-manio@skyboo.net>
-References: <20261223113848.371527-1-manio@skyboo.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHiDfnCG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798025994;
+	b=hdE4Arbl752gFRmK74Mlii9lHKiQWlDyI/WWlS/kCG07ppLC29CyXLmV69SqCFtV0IKF
+	 DbaDDYOZlbSTbMZI7LFkt46FBw+Bv4V6LFbror1uDjvDVFf5TeZJdeVvFtBxHKf4hhQMR
+	 U5s89ZuK81vlqY5lu12Mv3gYY6u0dV8NadxIvLd9hebBfqW4lMhbjzmxwuqwedR28S84C
+	 R7vamzwq/nJzA2+0uGJCAJMR5QZAeXhrewj36WfYwWSBkHlmLJlY+fylIXvQamTGA8f2b
+	 LJd2hr71Icx5gxCbSRBMJmm+ZCW51qzKpd1FlCjjfx6sKGHa/Ib83LdI3lUPS8pFh2A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798025994;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=OBQPdxtlpEH/hi3tHM7J0hJ1Gp1YKucP+1cO9tmwFHk=;
+	b=uEXtNoKbhrKexkO2MPzI1APLgm1S0PFt+O8m08VKmzNY6kcasxymhkSKfK8DexGXnKDl
+	 Kke7xbCy9wZgQtnfVAZSRSk8jZzF/lyAmokZef5JvyFjbLP6U2PnYXUi3fxJ4YLh+Q2zF
+	 kOM4sFQ2Fe2Q5DxtpShQYMwfoV+Iyz53O6dlD/0fg00/KOitl4vL+qD4G4MKULjdpwiUr
+	 pdySm4LeL52kghSFcrnum7YYkuhq1Ns3XfIKLA/CsCUP16ikpHpDiaan7sb1U+rJSqWsF
+	 AkzIrwHgSSdkeTAIhJz7BdzmFnV4jsDOI8crcSNv7isVi8Z9+2kpVLprq7bryk7UKQg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 68C6F1F000DA;
+	Wed, 23 Dec 2026 11:39:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798025994;
+	bh=OBQPdxtlpEH/hi3tHM7J0hJ1Gp1YKucP+1cO9tmwFHk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=UHiDfnCGyL9q9StBi/lzL3kIB2SsRIbJTstpKczwDAps+laGe4FQtPTsc3YtvoXJi
+	 s8bGoHtTems1JfEI8JYIHjAV4Vi6+YQP4qbG/92Z8Y15NJtxMlcAtAz+8Eznco+KuZ
+	 8qA1DJiUcPzyj4sJMzPj5VNWp5GAKg0Zpk/wJ38rJsVAaH/aAcYVltA3pwuSt67e22
+	 FjVoF+VvW/RjUWMOmzPH/pzOyfhRVHMye6Kg1tMA8xKhq3RuNbk503ilrsIREjOlTU
+	 yjZ+3REpccaXN5qPOHKQAIvYpIPF7eI2GCUKYAoRn/+knUuhl1yxVH3qNASg3sf69I
+	 BBtoYxlbIJMCA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BA36A56F67;
+	Wed, 23 Dec 2026 11:39:52 +0000 (UTC)
+From: moongomon via B4 Relay <devnull+moongomon.proton.me@kernel.org>
+Date: Wed, 23 Dec 2026 03:39:37 -0800
+Subject: [PATCH] tools/accounting/delaytop: keep PSI data when IRQ pressure
+ is absent
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,217 +83,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-delaytop-irq-v1-1-a2f19e6adea6@proton.me>
+X-B4-Tracking: v=1; b=H4sIAPiyK2sC/yWMSw7CMAwFr1J5TaTG4SO4CmKRpC41grS1AwJVv
+ TsJLOfpzSygJEwKp2YBoRcrj6mA3TQQB5+uZLgrDNji3iI609Hdf/I4GZbZ2HbnHB5pe+gdFGU
+ S6vn9y50vf9ZnuFHMtVEfwSuZID7FoU4Pr5kE1vULEvx5vIkAAAA=
+X-Change-ID: 20261223-delaytop-irq-1053329e47f3
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ Wang Yaxin <wang.yaxin@zte.com.cn>, Fan Yu <fan.yu9@zte.com.cn>
+Cc: Xu Xin <xu.xin@linux.dev>, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798025991; l=2760;
+ i=moongomon@proton.me; s=moongomon; h=from:subject:message-id;
+ bh=5KbpKa72+FmhlbzrojTBYWSGGGmkHsw8mtEQu4FN190=;
+ b=Ngw8I3zJiPVkkRcxpu9H274D/a9EnxfK8Y+pqI4NIsfX8IO0ru9+uL3Y3S1rVH9gPKvCxTbUP
+ GCvJKHI5DneA5XJu+6bZUk3TCFPnbwiTNQzqJtW/VoPywKXU3YN9cU6
+X-Developer-Key: i=moongomon@proton.me; a=ed25519;
+ pk=i7+pRzIcoe7nyAa7gS+ISDSXTIMydkvbEziZ7A9ZhlY=
+X-Endpoint-Received: by B4 Relay for moongomon@proton.me/moongomon with
+ auth_id=1976
+X-Original-From: moongomon <moongomon@proton.me>
+Reply-To: moongomon@proton.me
+Content-Transfer-Encoding: 7bit
 
-The number of sensors supporting bulk read is counted for the whole
-module, so therm_bulk_read is created only on the master of the first
-sensor found in the system. The sensors on the other buses cannot be
-converted in bulk. When the last sensor goes away, the file is removed
-from the master of that sensor, which need not be the one which has it.
-Then the file stays there, and opening it after the module has been
-unloaded crashes the kernel.
+From: moongomon <moongomon@proton.me>
 
-Count the sensors for each master separately. A sensor whose master
-could not get the file is not counted, so the next one tries again.
+The kernel only creates /proc/pressure/irq with IRQ time accounting.
+If that file is absent, delaytop counts an error and suggests enabling
+PSI even when CPU, memory and I/O pressure are all available.
 
-On a Raspberry Pi (5.10.88) with 16 sensors on 7 of the 8 channels of a
-DS2482-800, reading them all takes 1.3 s after the bulk conversions, which
-take 0.9 s per channel, instead of about 15 s.
+Treat ENOENT for the optional IRQ file as normal. Show the IRQ row
+only after reading a valid full record in the current refresh. Keep
+reporting other open and parse failures.
 
-Fixes: 57c76221d5af ("w1_therm: adding bulk read support to trigger multiple conversion on bus")
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Mariusz Białończyk <manio@skyboo.net>
+Tested in QEMU on Linux 6.12.117 with psi=1 and no IRQ file, and with
+psi=0. Simulated IRQ input also covered valid and malformed records,
+access errors and disappearance between refreshes.
+
+OpenAI Codex helped identify and reproduce the issue, implement the
+fix, run the tests and draft this description.
+
+Fixes: 0c10f9cd812f ("tools/delaytop: improve error handling for missing PSI support")
+Signed-off-by: moongomon <moongomon@proton.me>
 ---
- drivers/w1/slaves/w1_therm.c | 131 +++++++++++++++++++++++++++++------
- 1 file changed, 109 insertions(+), 22 deletions(-)
+ tools/accounting/delaytop.c | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/w1/slaves/w1_therm.c b/drivers/w1/slaves/w1_therm.c
-index f1611514c9dc..877da99499d9 100644
---- a/drivers/w1/slaves/w1_therm.c
-+++ b/drivers/w1/slaves/w1_therm.c
-@@ -18,6 +18,8 @@
- #include <linux/hwmon.h>
- #include <linux/string.h>
- #include <linux/jiffies.h>
-+#include <linux/list.h>
-+#include <linux/mutex.h>
- 
- #include <linux/w1.h>
- 
-@@ -44,8 +46,24 @@
- static int w1_strong_pullup = 1;
- module_param_named(strong_pullup, w1_strong_pullup, int, 0);
- 
--/* Counter for devices supporting bulk reading */
--static u16 bulk_read_device_counter; /* =0 as per C standard */
-+/**
-+ * struct bulk_read_master - a bus master with the file therm_bulk_read
-+ * @node: entry of bulk_read_masters
-+ * @master: the bus master
-+ * @sensors: number of sensors supporting bulk read on this bus, never 0
-+ */
-+struct bulk_read_master {
-+	struct list_head	node;
-+	struct w1_master	*master;
-+	unsigned int		sensors;
-+};
-+
-+static LIST_HEAD(bulk_read_masters);
-+/*
-+ * Protects bulk_read_masters. The callbacks of therm_bulk_read must not take
-+ * it: the file is removed, which waits for them, with this mutex held.
-+ */
-+static DEFINE_MUTEX(bulk_read_mutex);
- 
- /* This command should be in public header w1.h but is not */
- #define W1_RECALL_EEPROM	0xB8
-@@ -179,6 +197,7 @@ struct w1_therm_family_converter {
-  * @convert_triggered: conversion state of the device
-  * @conv_time_override: user selected conversion time or CONV_TIME_DEFAULT
-  * @features: bit mask - enable temperature validity check, poll for completion
-+ * @bulk_read_counted: the device is counted in struct bulk_read_master
-  * @specific_functions: pointer to struct of device specific function
-  */
- struct w1_therm_family_data {
-@@ -189,6 +208,7 @@ struct w1_therm_family_data {
- 	int convert_triggered;
- 	int conv_time_override;
- 	unsigned int features;
-+	bool bulk_read_counted;
- 	struct w1_therm_family_converter *specific_functions;
+diff --git a/tools/accounting/delaytop.c b/tools/accounting/delaytop.c
+index c3ef1e30..fac5743b 100644
+--- a/tools/accounting/delaytop.c
++++ b/tools/accounting/delaytop.c
+@@ -109,6 +109,7 @@ struct psi_stats {
+ 	unsigned long long io_full_total;
+ 	double irq_full_avg10, irq_full_avg60, irq_full_avg300;
+ 	unsigned long long irq_full_total;
++	bool have_irq;
  };
  
-@@ -979,6 +999,88 @@ static inline s8 int_to_short(int i)
- 	return (s8) i;
- }
- 
-+/* must be called with bulk_read_mutex held */
-+static struct bulk_read_master *bulk_read_find(struct w1_master *dev_master)
-+{
-+	struct bulk_read_master *bm;
-+
-+	list_for_each_entry(bm, &bulk_read_masters, node)
-+		if (bm->master == dev_master)
-+			return bm;
-+
-+	return NULL;
-+}
-+
-+/**
-+ * bulk_read_add() - count a sensor supporting bulk read on its bus master
-+ * @sl: the new sensor
-+ *
-+ * The first one on a bus creates the file therm_bulk_read of the master.
-+ *
-+ * Return: 0 - OK, negative value - error, the sensor has not been counted
-+ */
-+static int bulk_read_add(struct w1_slave *sl)
-+{
-+	struct w1_therm_family_data *data = sl->family_data;
-+	struct bulk_read_master *bm;
-+	int err = 0;
-+
-+	mutex_lock(&bulk_read_mutex);
-+
-+	bm = bulk_read_find(sl->master);
-+	if (!bm) {
-+		bm = kzalloc_obj(*bm);
-+		if (!bm) {
-+			err = -ENOMEM;
-+			goto unlock;
-+		}
-+
-+		err = device_create_file(&sl->master->dev,
-+					 &dev_attr_therm_bulk_read);
-+		if (err) {
-+			kfree(bm);
-+			goto unlock;
-+		}
-+
-+		bm->master = sl->master;
-+		list_add_tail(&bm->node, &bulk_read_masters);
-+	}
-+	bm->sensors++;
-+	data->bulk_read_counted = true;
-+
-+unlock:
-+	mutex_unlock(&bulk_read_mutex);
-+	return err;
-+}
-+
-+/**
-+ * bulk_read_del() - stop counting a sensor on its bus master
-+ * @sl: the sensor which is going away
-+ *
-+ * The last one on a bus removes the file therm_bulk_read of the master.
-+ */
-+static void bulk_read_del(struct w1_slave *sl)
-+{
-+	struct w1_therm_family_data *data = sl->family_data;
-+	struct bulk_read_master *bm;
-+
-+	if (!data->bulk_read_counted)
-+		return;
-+
-+	mutex_lock(&bulk_read_mutex);
-+
-+	data->bulk_read_counted = false;
-+	bm = bulk_read_find(sl->master);
-+	if (bm && !--bm->sensors) {
-+		device_remove_file(&sl->master->dev,
-+				   &dev_attr_therm_bulk_read);
-+		list_del(&bm->node);
-+		kfree(bm);
-+	}
-+
-+	mutex_unlock(&bulk_read_mutex);
-+}
-+
- /* Interface Functions */
- 
- static int w1_therm_add_slave(struct w1_slave *sl)
-@@ -1002,21 +1104,12 @@ static int w1_therm_add_slave(struct w1_slave *sl)
- 	SLAVE_SPECIFIC_FUNC(sl) = sl_family_conv;
- 
- 	if (bulk_read_support(sl)) {
--		/*
--		 * add the sys entry to trigger bulk_read
--		 * at master level only the 1st time
--		 */
--		if (!bulk_read_device_counter) {
--			int err = device_create_file(&sl->master->dev,
--				&dev_attr_therm_bulk_read);
--
--			if (err)
--				dev_warn(&sl->dev,
-+		int err = bulk_read_add(sl);
-+
-+		if (err)
-+			dev_warn(&sl->dev,
- 				"%s: Device has been added, but bulk read is unavailable. err=%d\n",
- 				__func__, err);
--		}
--		/* Increment the counter */
--		bulk_read_device_counter++;
+ /* Task delay information structure */
+@@ -654,7 +655,7 @@ static int read_psi_stats(void)
+ 		error_count++;
  	}
  
- 	/* Getting the power mode of the device {external, parasite} */
-@@ -1051,13 +1144,7 @@ static void w1_therm_remove_slave(struct w1_slave *sl)
- {
- 	int refcnt = atomic_sub_return(1, THERM_REFCNT(sl->family_data));
+-	/* IRQ pressure (only full) */
++	/* The IRQ pressure file requires CONFIG_IRQ_TIME_ACCOUNTING. */
+ 	fp = fopen(PSI_IRQ_PATH, "r");
+ 	if (fp) {
+ 		while (fgets(line, sizeof(line), fp)) {
+@@ -665,11 +666,13 @@ static int read_psi_stats(void)
+ 				if (ret != 4) {
+ 					fprintf(stderr, "Failed to parse IRQ full PSI data\n");
+ 					error_count++;
++				} else {
++					psi.have_irq = true;
+ 				}
+ 			}
+ 		}
+ 		fclose(fp);
+-	} else {
++	} else if (errno != ENOENT) {
+ 		fprintf(stderr, "Warning: Failed to open %s\n", PSI_IRQ_PATH);
+ 		error_count++;
+ 	}
+@@ -1101,12 +1104,13 @@ static void display_results(int psi_ret)
+ 			psi.io_some_avg60,
+ 			psi.io_some_avg300,
+ 			psi.io_some_total / 1000);
+-		suc &= BOOL_FPRINT(out, PSI_LINE_FORMAT,
+-			"IRQ full:",
+-			psi.irq_full_avg10,
+-			psi.irq_full_avg60,
+-			psi.irq_full_avg300,
+-			psi.irq_full_total / 1000);
++		if (psi.have_irq)
++			suc &= BOOL_FPRINT(out, PSI_LINE_FORMAT,
++					   "IRQ full:",
++					   psi.irq_full_avg10,
++					   psi.irq_full_avg60,
++					   psi.irq_full_avg300,
++					   psi.irq_full_total / 1000);
+ 	}
  
--	if (bulk_read_support(sl)) {
--		bulk_read_device_counter--;
--		/* Delete the entry if no more device support the feature */
--		if (!bulk_read_device_counter)
--			device_remove_file(&sl->master->dev,
--				&dev_attr_therm_bulk_read);
--	}
-+	bulk_read_del(sl);
- 
- 	while (refcnt) {
- 		msleep(1000);
--- 
-2.47.3
+ 	if (cfg.container_path) {
+
+---
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+change-id: 20261223-delaytop-irq-1053329e47f3
+
+Best regards,
+--  
+moongomon <moongomon@proton.me>
+
 
