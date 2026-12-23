@@ -1,98 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798056888;
-	b=FQ5GtzujCxeiJxvo+mS/JCP8MEmmE69A1EjWiUY5ZAdCgsYoYW1o9ViIJNpN+bQcJ6Iu
-	 xzo1sNpyv8jn59oJkmyxhb6Xn6IGF6uP4zUwsVgPJOgdwkWJsvOz27+fkn8NWUL9/Gtcc
-	 0xQzqYrEDaZA5zkFgXjVTaXJdB4h/0MSJQh4eavNUHsSEBs2k3zitxaIO4arzThvJAAWD
-	 2DvDFO6+h7fXtOjd4wRnkkoB5rQ45lLq7H1H5nG1pLzmChuexz+2PucqSWler16qrZSvd
-	 5TNONMN0xE20peKipWlk6zPVyTI6D3kDk9uDtyWh98rdNirn+pE8rlk0wQDun4YXY2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798056888;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798056934;
+	b=veL6qXWT+6/EM1XEDiEQjXIQoUToST5eLJyayMh4YOr74dk3JHeIEhw/jaU123ZKbMn5
+	 gJFSTL8NAw9pZ8KNGfOOcH/R0bQKNY0s84fQ9gRn5WG32H7wid2t2Nbnz61bqccmwQN4m
+	 x6ERVTrR/D5XI80x6MX70jDdlQY3FtOk7lM5DVYt8uunBB+9JFTsEklOeezldqsACquXG
+	 vMRLgbOTUJSWahs3KLRjL5LiXX+MpsNx/a8cX0ODLDwFrcsIwJMagK99wOksIyBSUuwbA
+	 6MxABLlzHjx9VRwuVqmgawuZyqIIxHS8k6IixKeu8mx4ElWgsdqS5n2T/1IeU0cTclQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798056934;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=mUR7V2PQtgVpUFe4m/EnLoWJ0MXD1Ln54TzKjNOYvxo=;
-	b=f5ciOlre6K6YKm4aDS/Tgp1eihSjMCGNZdjH7ZGGH4nSz07VsIS7xrno36wL79kiAayF
-	 0Hj0tKn5AJIweUtX1+NvHauvyBSiyPTvIP37g9oU2z8cfh8Do4xG/NAAR7xVlpJb/qJ1c
-	 1vFNdqk3kplDX1LnCb7u0A8uKX04Yw7xzwmsVieWi92MkK5K7fAwjOQSWzAlTrAD4ocB5
-	 nm1NKRaoC/BParAh1D48RiifKvFhUXipFr59OVViH1GsCx3dxMQaRP2TekGV6rR62sV/N
-	 5gJAY2sYOXvzQXmAL4DAVTagp9LMKf9E54+9sHQFtNTjeK/VfgzBO2tGzK3datiAPHQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=I40PiiaX;
-	arc=none smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=jefIdVH5yplfiU8jWacBR4E5ZQVwEUJzjnDcLERNkOU=;
+	b=yAj0tpjml3Eavh81TlakpaX/HALWWzW0+mMytYEaPt/VKzC/e02DBuVm4zaZ4wsgkUf7
+	 BZm+XtNYFbRvf9NqGewmCtUrZ9z6yFLZECwxkxz/ufa6A6GAgq4FAyegDQvxxWaScRlm7
+	 wfy4V/8EdqE/BwUv/9UN1RTfKwWE01ISAYmHhni5tzNUEhfImP6CZ0kbsN0gPIiAbW7wE
+	 5p6YJToYiCOR6Cn2DTq4X5hsr4y/yWo0ttPLlWFwpd/Q2XaqdKnxSocS0RQTjG3Vvf4w0
+	 3GHQjg+NZ5hlSiqZNtIAo/+qQ/zYFSOq+5Kfp8aDJarjGXn89bln9YIpIiVQNPzhHNw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="NFMTg/RB";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C3E4606A336
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 20:14:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C3E4606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECA18606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 20:15:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECA18606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=I40PiiaX
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-56077e737d8so22801261cf.3
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:14:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NFMTg/RB
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so2898535a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:15:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798056932; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Yh/27RJOgREF+xYR2L0sWyVzhw7Z1NhkV2LnUSO7MT4Kjb5UTaaTKN4iXSXWkOIIe7
+         0MRdbkMQf659sMh1mRJjpkVGkgpKx0po5OtgXO3b8y+wNxuzVX5HWZlzr9vXBVRXKCdf
+         yUyrUgFMs80B2OicVNpNmcysB/Z6DSRxdbHb0SAfF7nTvs+WfDrLACL7cPBdYPSeOOjL
+         SAGWuG6SNTtYsfY0aPq/AQA7z7Axol5YBnd4onN1eMCepoNZ5PvuLzav6qFke68Wnsgs
+         EJjmfXSjYdusdD0ki87QEsJyB8K8E46fA/K/yOKFvOOhlX/lFyNWbabb2QzOTA4dA080
+         Km3g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=jefIdVH5yplfiU8jWacBR4E5ZQVwEUJzjnDcLERNkOU=;
+        fh=bRS1R2DLgkOKGPSALaVLBNcfOelNX+tFKm3DW0oKARA=;
+        b=jqp29xkAbew4Iqtzbj3KE4nSv7tB0FI12xYSsE0Bc4ZFQnPXAClS1t/sQIFmfpUG2V
+         RgDvB/Z64wXrJ+Wwq8cZrUv9XD7xlnpxZhO8Bjl/oxIuiPzbbMBkVJINwX1vFNck/KqL
+         +JfIzAGR+pJ74aIuxzuaVKtHWWeIqRSfxmhzSTTbpCKgPel2Wy/Dr78yEg6EnlIFSasY
+         bSnMdaTrzshi4eDayfvmIu0hUrTFF8/lCe2ahQuzDz739ZtjeqOPVdtzj/VQA0XEiigv
+         sU+CKz9/mxRHzL+FAth3SD0BpbInbxOmwztfyoA2nw1J+scEDO5hqVTCCseUJCgAgZOX
+         QZEw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1798056887; x=1798661687; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mUR7V2PQtgVpUFe4m/EnLoWJ0MXD1Ln54TzKjNOYvxo=;
-        b=I40PiiaXOeSO0JK7nNJgkBUKWquJAEB9xNzONUI+pEJGxlque4BA+d8r2WdlbFaIWx
-         uvdwPHlDCzNemCu17zvyzp3w/Z1tZFv4f3OVaXsghRTDNJPBo7Va5cidhEHpqqVlrN7i
-         KuA9eUUx/VkXXrIGJDSBRM5u//Un4RPEItR/JjK+zr+D4GNWeqpae+j3Q44J7izGfO/P
-         4+a5lWaGf81D8ET0xZ5VIVhjQvabSLkDn68hPQIz44MohFva9PDrhWABSaOb7cj6ZuQY
-         lgwE5LdC1hVajqBQJ/POx0taXjpWpm7p3D6edpda/It/vVgec6NlXoR630jRi35o1Lrh
-         hpzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798056887; x=1798661687;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798056932; x=1798661732; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mUR7V2PQtgVpUFe4m/EnLoWJ0MXD1Ln54TzKjNOYvxo=;
-        b=VM8F4Hiq/jlXa2boxEdjmyHzhF6kLq2TrMQANsBHQfHd9UMs11jJSqxyN2LVZRffIu
-         8tJCu9NVUUQr4JvcyNfAVCKr872lNJjYu/b/aybq5x2a+7QhWYvbv996CzUSaTp7hcv+
-         DGAFpVrbCUqOX4ePPld4UkCwuLfjnlfwDa+jSHl3mFkFmKL7qk44ZHgkZd6DakkvQtuG
-         C5zwDdvbgqaj8DL5SO8WgEdIF+s3bBAewTKRmdlil3/oF9xfYnkQhPNi1cpQOR86HdMP
-         2h7l+oGywALXrf/RGqBtVurtMbNtuoC24ufpv8L02ySO1BIPYErcehdZJf5c5MVDn20M
-         qpPg==
-X-Forwarded-Encrypted: i=1; AL+hErEoG5izxBFc0EXEf8xs/yRXDPJrXloqfSyHYFoSnlxJIu6ttUx99hM6cCTesDBZArCjLvet73mJ8utEQjA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEfRdVDVKIdaGQN7wJug9i6Wq5VFXsarkVbW6IyC30oy/DmXJOU
-	XypeUmHU7VJ3T9sVcY6M9xy84yQjj5f2dG0YJuovoFIi5kTCWk2b9F7YLRRqx1Y/kA==
-X-Gm-Gg: AZFdTZdUVjV+LKQdXimjTt25+7yna5UI46Gq+IwSqqQnLplGBRvA4vQa6V6M/mW5Ip8
-	TWKLheh+Z4LAUnqOXAd0etSCzp3iFNsc7XQTn58ngdE5983bgoxD0pneTDYi6bQ0lMU+Wyv6VTJ
-	vcZtgAJRN/bs8aJiFsEGNUFGYxAEQz1xetN9c+vmWgikeiwgM5y11wrxBRF9wdGqEayb9j6bzvd
-	V0j5ReHHl85kS9vFOHAKvN60vIBaAHZ83mimfLUtqWmt37+Q2MtQ9MldyzCXr8PYtFltYnG1B2M
-	vfi2FsbQgz+wOL49coe8MQlx4H+DO1ch/sdnu/nwlnq4+bUuqBJrBGizNwVj4lK3h/UpCM5Ji6h
-	jToyprO6aInYGhzYILYDR4+uDRUyEmebMQTs5kcKNGd2iIFrWvwPsxatIYm3f1LiQqgqYT5T7jg
-	j7QTEkkqpoIdGY9FQXulLDwc5oP1RAaemQTIWuhRY3EP8PGmYx0pgAtx1bjlO0TZUZNCF+36eWA
-	wFo1dtQNrfQEJCPO+g7TyWZKOXTUVSTKtP4D4vF/CPpoZNrGBUl1l72EjJiFHxraM6HfyX9yozq
-	XdRZ3zwDyHPJ3YCdO30WXGFnKxWMdv/n+u8VMigEBDU3PDHsGlwOFGd2dCxYxzslP+DJllj3Q95
-	aJfAEiAkl7fkks+6M1A==
-X-Received: by 2002:a05:622a:5a07:b0:560:8978:21b1 with SMTP id d75a77b69052e-5608f46fcf9mr121241091cf.58.1798056886845;
-        Wed, 23 Dec 2026 12:14:46 -0800 (PST)
-Received: from rowland.harvard.edu ([2607:fb60:1011:2006:2008:aeb7:73d7:d8ff])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56073e16097sm109421391cf.22.2026.12.23.12.14.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 12:14:46 -0800 (PST)
-Date: Wed, 23 Dec 2026 15:14:43 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: kayano050408@gmail.com
-Cc: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v11 4/6] usb: gadget: gadgetfs: NAK new setups until
- control-OUT data is read
-Message-ID: <ed46c0c8-8a2d-4943-9b6b-378428a50751@rowland.harvard.edu>
-References: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
- <20261212-gadgetfs-ep0-v11-4-a3b194680dd5@gmail.com>
+        bh=jefIdVH5yplfiU8jWacBR4E5ZQVwEUJzjnDcLERNkOU=;
+        b=NFMTg/RBEcbpL0qJDaBdxPsiIfJjMnm8ZVRQxSJrNH9PVwB+rxAhhdTE4gjYFVovmA
+         1AOgKd3YGdQce8MF2JDbkqfImMr4wM5NhxKwcsfjnSesLnUhXVILlRB9JkvJa/sNsscX
+         qNT067u/DMzTObp82U+NPw1wp0SphJZBQlZXZjyJYGCYlOdisT6HjtnpclODGQcNrWhu
+         JaPqldhkNNtN9ORHNdW6jRdnH/pOaKy2+lZTOAPWMFMW44cPvXveRDasqarQNeBurrF5
+         QsoOcdORhWF7l5KoYVJ7ZsW29PsAQ6r1u+1J5v2dN4HlA8ljjp0WzGNH2jrzwUP+01R4
+         xx7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798056932; x=1798661732;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jefIdVH5yplfiU8jWacBR4E5ZQVwEUJzjnDcLERNkOU=;
+        b=cHdsYgErELxZv3XtZY40wlL4aSAKm78qIsA+O9Blk6wjUNO3y9El51pk8VTFz+cxUC
+         bkYb6MrTv+gfJ627jxzSgQUbryc+wHu8CzfNoZuLuT4nzAj+Bsu7zH3Ywk3g5I+cI7Lw
+         X0el75aeWd8cDKyjjpfIWxeHl5/iO3sWN1R2gj7HoscnG+swpOV2rlDI+JFiR9iuXycZ
+         TnPiKg1UQ4GZeSG3fxH5a66UItzLLeIoWATWqJkUf9ULZJedCFQjjGsAHNN08+W40y50
+         FsSTIvMNllMePU/G7NzctyUhRe7H3t9ulebokAtwuP/FHEuQKd/dqNI2JGNlyUjcYhpJ
+         6+Zw==
+X-Forwarded-Encrypted: i=1; AL+hErFeJaCzEG/celdE0uirACsIVT7kVjhgDYfve/5K/xFRELTXZNtSF97PaZkcgSpPPwEWwDYQ6wDklMTjTgY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvwwDpbVptJ2wzgKJjZwQAOtowKSRSNJcUIEQpQW85IGVd5SMb
+	3yX2IYI0EDTjhf3R2vbnoild57v1GeHa3P72C6DVA1KCm97+Zmx0mlaQPv67uLQBlo3AdRyh1nY
+	P7LBrMqjoGFGT2XJxoWcQ86Bgaz6qpeM=
+X-Gm-Gg: AZFdTZc93aqVNixCwu7ATriZ9Ndq7c1F/LRskXARntR25CcCUqaKxVGVa+PRO4060Qk
+	5svGQ1Ok4wX92rVXjEwQvruL7NRB8Oe51hsOgaSFi45CAlDBGWz3k2m9+mJ8QwS6GGTxNp5lG8m
+	69h7T3Yoj1wRt1ElJWjNCRvrBByAVRNgGpuRIvRNDCQ9vPLCG2cezXwO9UHWNoeDxmENIuSFGyt
+	R67EV2iSi0+21uC6m4DoLGQqCIEacoioEGiLGeJBoG9CxS0YtQSH+5KaRGgZnoefQ85MM1nH5Mf
+	CvvULUcykFN+9B/w73C5Mvm1v8Qj+IlBEmrW1cZwCB3PjYakDDyHhYbBDLbbJ4lpgQ7hkWFnCqq
+	yJHOZIxSHpDm68DkpL1XvAh4Ftbgd0wxMfs9gM8f/euO+j+de1ZchKfT7
+X-Received: by 2002:a05:6402:3717:b0:6bd:37e2:d068 with SMTP id
+ 4fb4d7f45d1cf-6d2ff300e76mr3992155a12.8.1798056932171; Wed, 23 Dec 2026
+ 12:15:32 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,77 +103,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212-gadgetfs-ep0-v11-4-a3b194680dd5@gmail.com>
+References: <20261221171316.1184659-1-sashal@kernel.org> <20261221171316.1184659-200-sashal@kernel.org>
+In-Reply-To: <20261221171316.1184659-200-sashal@kernel.org>
+From: =?UTF-8?B?0JDQu9C10LrRgdC10Lkg0JLQvtGA0L7QvdC+0LI=?= <alex0plays007@gmail.com>
+Date: Wed, 23 Dec 2026 22:15:20 +0200
+X-Gm-Features: Aa3M54qvPKWQeFpYwbsH7qeVah7GN-0-sLXuUiLVbYnDsLlOKLH4G50mmwj7HCo
+Message-ID: <CADv=UDdSxi0YCUSkA0dnF_xQeE3K21GQ_HKPM39t+HygqS6SEg@mail.gmail.com>
+Subject: Re: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/realtek: Fix quiet speakers on
+ HP 250 G6
+To: Sasha Levin <sashal@kernel.org>
+Cc: patches@lists.linux.dev, stable@vger.kernel.org, 
+	Zhang Heng <zhangheng@kylinos.cn>, Takashi Iwai <tiwai@suse.de>, perex@perex.cz, tiwai@suse.com, 
+	alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sat, Dec 12, 2026 at 11:41:18PM +0900, Jing Lin via B4 Relay wrote:
-> From: Jing Lin <kayano050408@gmail.com>
-> 
-> For a delegated 3-stage control-OUT transfer, gadgetfs_setup() submits
-> the data-stage request immediately and the controller acknowledges the
-> transfer to the host as soon as it completes, before userspace calls
-> ep0_read() to collect the payload.  If another control transfer arrives
-> in the meantime, aborting the earlier state erases the completed
-> transfer before userspace ever receives it, and reuses dev->req and
-> dev->rbuf while ep0_read() may be copying to userspace.
-> 
-> When a new setup packet arrives while a properly completed control-OUT
-> payload has not yet been read by userspace, or while an earlier ep0
-> request is still queued, save the setup packet in dev->pending_setup and
-> return without submitting an ep0 request so the controller NAKs the new
-> transfer.  Once dev->req is idle and any completed control-OUT payload
-> has been copied to userspace, replay dev->pending_setup and stall ep0
-> with usb_ep_set_halt() if it fails while still on that request.
-> 
-> Clear dev->setup_out_pending when a control-OUT transfer is superseded
-> or disconnected so ep0_complete() ignores stale completions, recheck
-> dev->state and dev->setup_generation after queue_ep0_req() re-acquires
-> dev->lock so stale GADGETFS_SETUP events are not queued, and check
-> dev->setup_wLength == 0 for zero-length status acknowledgments in
-> ep0_read().
-> 
-> Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
-> Suggested-by: Alan Stern <stern@rowland.harvard.edu>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jing Lin <kayano050408@gmail.com>
-> ---
+On Mon, Dec 21, 2026 at 11:51:55AM -0500, Sasha Levin wrote:
+> Hardware testing of the chained form and the physical LED outcome
+> remain unverified.
 
-I really can't understand the patch you posted.  It seems to do far too 
-much.
+I tested both forms on the affected HP 250 G6 (103c:832e), 7.4-rc5:
 
-Perhaps you have missed a crucial point: If a request on ep0 has been 
-submitted and is still pending when the host starts a new control 
-transfer by sending a SETUP packet, that request will complete with an 
-error and be sent to the completion handler before the gadget driver's 
-->setup() callback is invoked.  All UDC drivers _should_ behave this way 
-(although I don't know if all of them actually do).
+1) Upstream commit as is (no chain):
+   - speakers: fixed, coefficients applied as expected;
+   - mute LED: broken. The fixup is now picked by PCI SSID, so
+     ALC269_FIXUP_HP_MUTE_LED_MIC1 is not applied and the hda::mute
+     LED device is not created.
 
-Therefore the only time when gadgetfs_setup() has to worry about a 
-pending request is when the unavoidable race occurs.  That is, the 
-response to an earlier control-IN transfer is received from the user and 
-submitted _after_ gadgetfs_setup() is called but _before_ it can acquire 
-the spinlock.  I don't know the best way to handle this race -- maybe 
-try to cancel the pending request, but it may already be too late.  In 
-any case, it doesn't justify the elaborate machinery added by your 
-patch.
+2) With .chained = true, .chain_id = ALC269_FIXUP_HP_MUTE_LED_MIC1:
+   - speakers: fixed, same coefficients;
+   - mute LED: works again, follows Master mute and zero volume.
 
-So contrary to what you wrote in the patch description and the comments, 
-you don't have to do anything much for the case where a new SETUP packet 
-arrives while an old ep0 request is still queued.  In general that won't 
-happen, and if it does then you can't do much about it (in fact, that 
-old request may be accepted by the host as the response for the new 
-transfer!).
+For reference, on 7.3.7 without the patch the LED works via the pin
+match (ALC269_FIXUP_HP_MUTE_LED_MIC1).
 
-This means that about all the patch has to do is:
+So please take the chained version for stable:
 
-	Save the new setup data in dev->pending_setup when it arrives.
+Tested-by: Shredrum <alex0plays007@gmail.com>
 
-	When a control-IN transfer completes (or if its submission 
-	fails) and when a control-OUT buffer has been read by the
-	user (or the ep0 request for the OUT data fails), replay the 
-	saved setup data by calling gadgetfs_setup() directly.
+Mainline (7.4) has the unchained version and needs the same chain as
+a follow-up fix.
 
-That should be a lot simpler than what you have done.
-
-Alan Stern
+Zhang Heng, Takashi: should I send the follow-up patch for mainline,
+or would you prefer to take care of it?
