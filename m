@@ -1,53 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798035342;
-	b=XK4xLseZyaD/aty3Zf9X8pjH3mvwxvmFD2UR8ZjUHJFlvavWsChbVi2FC41DpgG+cOTf
-	 1tV05dCwczTUvAKfVss2eEnM1okaxElqCs6uLe1R8AucHf2ky21vvuvv8a0ZdFz8P+zy6
-	 3NoM0YQRMBW7dFYbDyJxe3Txno5/3bn8Bimbv7ZMPBSNFCrtIa6da/vAgBzg0Mci1LbWP
-	 wVyQp9LEfEbkzq3rMlyM+MKJak1IBkq7BxaGKRDN8wW1VXjZ8od3mAMm7L23xmjSTTOTS
-	 8FRGLzlXikD3gbaR8Ex4SgHbpK0pNUUklG+KeG9B0nK6f/nfEZYCVR7sl6gtfR9N3jg==
+	t=1798035385;
+	b=1Urc/rlPz45d616soPFXuy3f+GoZp9lShatTLWRRb6H2CkO+MF+/NIuw3qvWkReoevW3
+	 t/MszuGDzBBnCqUes94FJg5aN21uD4ebg6y9crXhycxlK51KBq1snmaT+0ir7xGPL6Pvj
+	 R6LwIvwxW3xLTg5g8oSe5GEWpK/Wx5l2I9kSgyEKKf0gP+sj4+2qgxO0Ekm6GPxd77ZME
+	 NdrGi9zzwurVsHvFj70jpNuaFXlbQNtvYcOWBoM0873MKRFlAPtnJ8xcR21U16Wgk4ikd
+	 bhfoWxtDMILWgUCKE/NGdNYXkswJex3e8UFtoNSBPRRUQ0wWvkO+WOxEJWMU2uP1xTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035342;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=fOt2qGA9PelTLHlRqLzw+qwBzO5yc3NRIG3pP7Eu09E=;
-	b=GKp/rVBj4q/4j0nUgJ5BY5MSofEnVNbYclYgalw5TlSCZeqioXVu64Gjk3jSLB9sKnHe
-	 JJeiagYEL/ijkLS8ABe4uHyRboqIUkkxzBRNUpfxKnCHsk27Mao832Nnj2RJYNicoIIVx
-	 71QLyaeW84IZ9OUIsjBK4Ea5VZnip0xjd8hw76XygvpBajfkE18XB2fsyfkX154FbwX51
-	 vWrjhCqhXAs3cK8lkHliaysbHj0MS2yg4KJ1D0LTXjauITxfa5nZDgddDpV3EuHzAo0f0
-	 LwPp6LqFApRz1f5UbUfKEaF0Fu2uufd4aJt88OUfu2qqZNM/hE2uQaI2XZ3mv8MtNcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035385;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=FgYzzsd9sGtgSe2vyMwQqoH9IobPBOiZ3+2+AQ5UmjM=;
+	b=l2cv3Xz2IHCuFS3xRNSjNTFjUufA/GH4wB+hAqjoDJ9cg86Tb7SccYvl95u9ilEqSwrv
+	 SUG/JVAPDVKGmrrG4vhUQsOZvARG7COqsKPtbOoq3TI0T2zswYf+80HuKVVaGjE6gl8xE
+	 OHSKgYdY1uI8WetAD37ENsfxQqYSInG/TaoBpCDTkj+dfuL2njJqgLDLHcl1CFgawfkrf
+	 O43dgsNAKJgSEKPZK4hka1hGhfKnA8R1VIgpgVlkBNfjZcMDxxGFoJ/e2MT9gFKXcaLvR
+	 sgt0oYsZriWLpQBmNyoX9zvH5P4xTBNFEi9+cJGQERLnKzw8qjJU2gQKk2FbOwXkq6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUdNBrSk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wn1htZ64;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FED8606A31A;
-	Wed, 23 Dec 2026 14:15:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B4A606A31A;
+	Wed, 23 Dec 2026 14:16:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87B4A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUdNBrSk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65F251F000D9;
-	Wed, 23 Dec 2026 14:15:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798035341;
-	bh=fOt2qGA9PelTLHlRqLzw+qwBzO5yc3NRIG3pP7Eu09E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CUdNBrSkcJewdn7jiANm7DfPFLCr4unwOiFaHpE00G0ZpzHaNa2gbBD67iIT88Byw
-	 GphVHh76cb5Z34XVkLm27D9O6KZIuS37sSkblhahAhWPOaJssdwizmSJMg0jZSKZuj
-	 w6o9MYGSfDe2vQLA1ugpI/qsFEfI/ld2v1xZhny1N5H/7frNPYxK93a30eXTtGcZv4
-	 1ScAmMcXirO9VYArvxGYghY1KRUgAYhOTc6v5Sk/tAGNhYroEJLz2CaNytjiahh6Hy
-	 4goppOXLGujDgNHABgh4r/Gb0TLhIlhqPJsRqlOGpBhLS31YbxifwbQN98PJd9EqG/
-	 0SBHTRc+BJbMA==
-Date: Wed, 23 Dec 2026 19:45:35 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: vkoul@kernel.org, neil.armstrong@linaro.org, 
-	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] phy: qcom: sgmii: select REGMAP_MMIO
-Message-ID: <ayvXgRdzobFahTG3@debian>
-References: <20261130131150.80498-1-hppiscas@163.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wn1htZ64
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798035385; x=1829571385;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=FgYzzsd9sGtgSe2vyMwQqoH9IobPBOiZ3+2+AQ5UmjM=;
+  b=Wn1htZ642s8M88xZ4KPyWtAh7ssbPwUfOw0MYbfuMmugCQ8y7g4d2t69
+   wWZ01MCC2ORuyJjWpVkJyuNVfZE/IP1sgKfhWUeEPXJxhJdhXc62nadgD
+   wXyu9uiIwPH2djdOKA3mglkk26rxejWVQf2wXwTeSy7MGt/XDCTKrQRS2
+   63S/aG6H862aUNNIV9HWu/ecrTID08DLIY827KLoXxT3tUCueYnEhrgpg
+   /ljVGvmORkMWGtcX5IldcvjlwbIyj68qW67EcJGJ7MQ+lqlgTrYXOFlxE
+   Z8oYpB5n5KwXUE2eo3ahbhADQphKPxEJ1R4otnqX20qNrXiAd6hBiynJR
+   g==;
+X-CSE-ConnectionGUID: riBwT+QnTvqunriDCbEsIQ==
+X-CSE-MsgGUID: V874Ky2xTS+delFhAXLqBw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7290361"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7290361"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:16:24 -0800
+X-CSE-ConnectionGUID: DzxllRmoSJuzkC9xyLgKmQ==
+X-CSE-MsgGUID: E9ekJKy7TKGnpA1FlmHzgQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19188408"
+Received: from zzombora-mobl1 (HELO localhost) ([10.245.244.189])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:16:21 -0800
+Date: Wed, 23 Dec 2026 16:16:18 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	John Keeping <jkeeping@inmusicbrands.com>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Tony Lindgren <tony@atomide.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Subject: Re: [PATCH v19 02/26] serial: 8250: keep RS-485 direction through TX
+ DMA completion
+Message-ID: <ayvXsiqBVerHj2yx@ashevche-desk.local>
+References: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
+ <20261222-submit-serial-8250-dma-cancel-v1-v19-2-40097e38d7bc@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,29 +87,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261130131150.80498-1-hppiscas@163.com>
+In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-2-40097e38d7bc@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Nov 30, 2026 at 09:11:50PM +0800, Pengpeng Hou wrote:
-> phy-qcom-sgmii-eth.c initializes an MMIO regmap using
-> devm_regmap_init_mmio(), but PHY_QCOM_SGMII_ETH does not select
-> REGMAP_MMIO. The driver can therefore be enabled without the
-> required register-transport implementation and fail to build.
+On Tue, Dec 22, 2026 at 08:31:44PM -0700, James Hilliard wrote:
+> A flow stop can switch an RS-485 port to receive while TX DMA is still
+> refilling the UART. Conversely, DMA completion with an empty software
+> FIFO can leave the port in transmit mode if no interrupt finishes the
+> turnaround.
 > 
-> Select REGMAP_MMIO so the backend is enabled at the linkage level
-> required by this consumer, rather than relying on another driver to
-> pull it in.
+> Wait for TX DMA to finish before checking the transmitter and arming
+> the post-send delay, and do not extend an active stop timer on
+> repeated stops. Route restarts through start_tx() so new data respects
+> direction and pre-send delay, and arrange a final THRE interrupt when
+> nothing remains to send.
 > 
-> The issue was found by our static-analysis tool and manually reviewed.
+> On DesignWare, save and restore the live modem control register
+> (idle_mcr) across loopback isolation so an active RS-485 RTS level is
+> preserved. On OMAP, request that final interrupt for software RS-485
+> even without runtime PM, apply deferred register updates without
+> dropping RTS back to idle, let THRE send a pending x_char ahead of DMA
+> and drain the IRQ with disable_irq() while clearing delayed_restore on
+> shutdown.
 > 
-> Fixes: 601d06277007 ("phy: qcom: add the SGMII SerDes PHY driver")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+> Fixes: e490c9144cfa ("tty: Add software emulated RS485 support for 8250")
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+> Cc: John Keeping <jkeeping@inmusicbrands.com>
+> Cc: "Ilpo J�rvinen" <ilpo.jarvinen@linux.intel.com>
+> Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+> Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+> Cc: Tony Lindgren <tony@atomide.com>
+> Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
-- Mani
+No, please move these Cc to be after '---' line below. This will reduce a noise
+in the Git history while keeping the rest working as expected (the message will
+be sent to those people).
+
+Same for the rest of the patches.
+
+> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+> ---
 
 -- 
-மணிவண்ணன் சதாசிவம்
+With Best Regards,
+Andy Shevchenko
+
+
