@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798067634;
-	b=zeNkKpLN1C8mct5Eo+zIDHdmBZX1K6/+/NvSd+ftB4wQNXAt7qaykEushXQ35akp5V9E
-	 DYr47Xex7VY78MTbqoVVA0sAMM5nDadc976lD4qBv3wZVgI/+tq2B71kUkGE5FwiuSzL0
-	 nbsJumnmqEopvtFksLIon7jy2IHLI7FAj36rS9vPsPNWTczIBQzciZ0wGmeL0xBQJRAyJ
-	 PmQG0mxyuaOEd/yh+woq32w0gEy6v337a3gnxhk+nID4Yz176hU+1mCAAy7sZVx48mfAM
-	 oUitOCgWgbV/dGihaxOUXxIFQuI4IiywTimO2XOXxAgfamLszwsH/uhCNE/ro6BzDXQ==
+	t=1798067638;
+	b=kQu/z2AAGA5AtQpon0eLX/HKq2q/Xiul3QLvBmsGWu8pmqnwzYqC8e+kzyX4BvMSgHVg
+	 rzpcMS8dX71WZchHuUi5pgWVzRwLKyV3MMlk1hBFnaZT9vgNdl0K3dKCqmJ9gbRbAib6K
+	 KK771qJUWSuKPlZlqiYye39bAY6tabH5pWpTndIz7GJp7+Eq7WIyUNg8Ek8VTxTvcLnk7
+	 vAjlPqMtxeFWs3RECybk71qBLvm+Q63ptldJIXSLw6YhBV5Gd8fOhEy4ZlQkMFxJKC++u
+	 icT9bL1Kmw6Gzhkf00BaQ/IynC8uRI6ZTq7mtcO7hgNO8hMl/sKq7/59+N9dSG0pd9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798067634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798067638;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:References:
 	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=LIWWZ5vnZoTbzMJ3FPu67RBfYpm7wksnGavUP3TfY/g=;
-	b=vTmZMxr1m60c7QO/7vgoAbPSUlfsahRPrU6b7IVSBWUi6jIJDvTivVJdXECoOlpgxhZg
-	 jXmrY7BC8zT2oe6w1ItMy8l7xei5AZU93/sVNiGMT2VEJVr207mya0Nri5rPcwayMkF52
-	 RtQTslnxKkDttuZQvob6kj+ncNZc228UUJJgNpAmkitjNbVEwrtL+WT4sb4Ky/jJCaskH
-	 mQ2q+CoHcfN2/c6d61yuX+m5Ufdb5K/VimPCljakGikpFvHt/d4bcWYxVPr9fdJ7ZNrN7
-	 MiOhB9T3KgBkNdGRoZVMuwA76bE8zkAUjmPbSvA8ap+uSipqcv1GaGfHJrY262+yMnQ==
+	bh=mBXa0hH3JI+x7ed7R08yDYcvOQLP+tXJDtWS1utlxeE=;
+	b=gniy7z3DL4DjieNFbGhr9lb/gVpNZXPYF79j7p5b1eoJcrecNvo5O0acSwOECNlql3xV
+	 pGFRHS3gFD9womiurqpJmTWhsBPX4vRdEL4/9Eer6LqO4B0m/lAS786TNSQInKFnfpf8n
+	 nd7/hdQ/HlMnIU7WrKnu19KY3XCz9LMdsHnC2lX2vD85qH842KaO/1coo7As7p93Fue2i
+	 cvjD+RX56ANZfULmzVLmqB3lfJRjDtNFxiq9Wvd14Sb6e0iTmWdn2tSRlbHvIqp7fwbtg
+	 hwu6QQWQH1+PwWAj7pfBV/mO2UtwPMvXvQHWAyvBQ5/K8aIlDJVooUVjIgc+DCn08Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eP7qzZXe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A4EZBIOG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE9CA606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:13:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83810606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:13:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eP7qzZXe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E07A41F000DB;
-	Wed, 23 Dec 2026 23:13:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A4EZBIOG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 684821F000D9;
+	Wed, 23 Dec 2026 23:13:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798067633;
-	bh=LIWWZ5vnZoTbzMJ3FPu67RBfYpm7wksnGavUP3TfY/g=;
+	s=k20260515; t=1798067638;
+	bh=mBXa0hH3JI+x7ed7R08yDYcvOQLP+tXJDtWS1utlxeE=;
 	h=Date:From:To:Cc:Subject:References;
-	b=eP7qzZXef61aGhwOycx89YPoh1yDmaAysicNJhld5MykaBbxZLozABx7xbqnugnFN
-	 48/rux4iFfPFgbdBQsMCQ6XOsuwdgI+9fA5QzCFCP/8uX8vy3aKtd+lyo3rWvHgAdt
-	 dJe9GT7uV9mMBG9oBYq94SwpVgWg1oExarnDeFGxQ9SOZYtWNafpBw8HJp7NlXi7V8
-	 kwyplQUbwi870mG21KfDX6Vz8iXBznyaaEoJEIXrKESCY3htLrvHJGMaIaF5iWIN+g
-	 3O06b3EBDVrrrw2QQzVqSPPQrjR8Rw2AWVFjbWjZR/BSXansrAdQgHXlvvPZxOu34l
-	 4EJ3QPXI+8Zog==
-Date: Thu, 24 Dec 2026 00:13:50 +0100
+	b=A4EZBIOGwRS6/5VJU2qIMcdmdLblnufTJo+PebWBCBf7JQqibJIMgoDWxFPf5+n9i
+	 EqW4jZsE3taQeTxnCY0vZYDMIyddH2a53N4m0uQh04qS/F/biSLlplZz6TN2OksaHf
+	 l8U9DjwShBQliqYM5Wooak6TyYCJJzrGl1DuwmOAzPtKiHeXKeNP1cLumro5i0CW7G
+	 cX+4T4zRq9eebdlM/LKyAXJtWP6YPGh1+t2gj0rvfYhgzUbJbGOuXP10WtHPWEkpyz
+	 4vdw3z6FP3K3qx8/5yUCkxneH8AA1kfg5UaxtzFkirTcboL0bNqy7mR9PKc0ck5PfX
+	 BRH72ekwlfJbQ==
+Date: Thu, 24 Dec 2026 00:13:55 +0100
 From: Thomas Gleixner <tglx@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: linux-kernel@vger.kernel.org, x86@kernel.org
-Subject: [GIT pull] irq/msi for v7.5-rc1
+Subject: [GIT pull] locking/futex for v7.5-rc1
 References: <179806758089.2122741.8623621352650262847.tglx@fw13>
-Message-ID: <179806758454.2122741.3428223930406340557.tglx@fw13>
+Message-ID: <179806758575.2122741.7558195792455683911.tglx@fw13>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -60,549 +60,423 @@ MIME-Version: 1.0
 
 Linus,
 
-please pull the latest irq/msi branch from:
+please pull the latest locking/futex branch from:
 
-   git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git irq-msi-2026-12-=
-23
+   git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git locking-futex-20=
+26-12-23
 
-up to:  fd2c105d0347: powerpc/pseries/msi: Release RTAS MSI state with unused=
- device domains
+up to:  7e7e9aa97c23: futex/pi: Don't attach to tasks without MM
 
 
-Updates for the [PCI] MSI subsystem:
+Updates for futexes:
 
-  - Prevent stale setup data for MSI-X descriptors
+  - Prevent attaching of a PI futex to a task without MM
 
-    The on stack MSI descriptor which is used to instantiate all requested
-    MSI-X entries is fully initializes before the loop and only partially
-    updated inside of the loop. This can cause stale data during the
-    iteration so that virtual descriptors end up with a wrong configuration.
+    The futex code already refuses to attach a futex to a kernel thread,
+    but user mode helper threads run without PF_KTHREAD set and initially
+    have no MM. They acquire an MM later in exec().
 
-    Move the initialization inside the loop to prevent this.
+    This allows a small window between the point where the user mode helper
+    TID is visible and acquiring an MM in exec_mmap() where user space can
+    attach a futex to such a task, which results in a NULL pointer
+    dereference later when the futex state is cleaned up either in
+    exec_mmap() before acquiring the new mm or on a fatal failure of the
+    task before that point. Both end up in exec_pi_state_list() which tries
+    to take a reference on the MM's private hash causing the NULL pointer
+    fail.
 
-  - Add disable_irq_noflush() and provide support for it in the MSI layer.
+    The underlying problem is not the lack of a NULL pointer check. The
+    real issue is that a new task's futex state is inconsistent on
+    fork(). It starts with FUTEX_STATE_OK, which is just a lie.
 
-    disable_irq() marks an interrupt disabled, but does not mask it
-    immediately. That's suboptimal for drivers which swith between
-    interrupt and polled completions as they always have to handle one
-    extra interrupt before the mask happens.
+    Use a new state FUTEX_STATE_NOMM to start with, switch to
+    FUTEX_STATE_OK only when the task acquires a MM and handle the NOMM
+    case in the attachment code.
 
-    OTOH masking a MSI-X interrupt immediately results in a write and flush
-    operation, which is expensive.
+  - Various updates for the futex selftests
 
-    disable_irq_noflush() provides a cheaper variant if the underlying
-    interrupt chip, i.e. PCI/MSI-X supports it. The interrupt is masked,
-    but without flushing the write, which is cheap as the write is posted.
-
-    This still can lead to an unwanted interrupt but the probability is
-    rather low as experimentation showed.
-
-    Provide the infrastructure and the optional callback for the PCI-MSI-X
-    interrupt chip.
-
-    If the interrupt chip does not provide the optional callback the core
-    falls back to the regular mask operation.
-
-  - Allow opt-in removal of unused PCI/MSI[-X] device domains
-
-    PCI/MSI[-X] are set up once and torn down when the PCI device is
-    removed. This works in general, but PowerPC P-series requires to fully
-    release the underlying firmware resources which is only done when the
-    domain is torn down.
-
-    Provide an opt-in mechanism which releases the domain after all vectors
-    have been freed and MSI[-X] has been disabled and mark the P-series MSI
-    chip to request that feature.
-
-    All other underlying MSI parent domains keep their current behaviour.
 
 Thanks,
 
 	tglx
 
 ------------------>
-Keith Busch (3):
-      genirq: Add disable_irq_noflush()
-      PCI/MSI: Add pci_msix_write_vector_ctrl_and_flush()
-      PCI/MSI: Implement irq_mask_noflush() for MSI-X
+Andr=C3=A9 Almeida (1):
+      futex: Skip test_futex_robust_unlock() if not supported
 
-Li RongQing (1):
-      PCI/MSI: Initialize MSI-X descriptors in the setup loop
+Karl Mehltretter (1):
+      futex: Fix futex_do_wait() reference in kernel-doc
 
-Narayana Murty N (2):
-      PCI/MSI: Allow opt-in removal of unused device MSI domains
-      powerpc/pseries/msi: Release RTAS MSI state with unused device domains
+R=C3=A9nich Bon =C4=86iri=C4=87 (1):
+      selftests/futex: Skip futex_requeue_pi on unprivileged thread creation
+
+Sasha Levin (4):
+      selftests/futex: Report failures of the functional subdirectory
+      selftests/futex: Load atomic values before harness comparisons
+      selftests/futex: Print tv_sec as long long
+      selftests/rseq: Mark variables only some builds read as unused
+
+Thomas Gleixner (1):
+      futex/pi: Don't attach to tasks without MM
 
 
- arch/powerpc/platforms/pseries/msi.c |  3 +-
- drivers/irqchip/irq-msi-lib.c        |  1 +
- drivers/pci/msi/api.c                | 16 ++++---
- drivers/pci/msi/irqdomain.c          | 19 ++++++++
- drivers/pci/msi/msi.c                | 92 ++++++++++++++++++++--------------=
+ include/linux/futex.h                              |  3 +-
+ kernel/futex/core.c                                | 37 +++++++++++++++++++-=
 --
- drivers/pci/msi/msi.h                | 21 ++++++--
- include/linux/interrupt.h            |  1 +
- include/linux/irq.h                  |  3 ++
- include/linux/msi.h                  |  6 +++
- kernel/irq/chip.c                    | 31 ++++++++++++
- kernel/irq/internals.h               |  1 +
- kernel/irq/manage.c                  | 21 ++++++++
- 12 files changed, 162 insertions(+), 53 deletions(-)
+ kernel/futex/pi.c                                  | 11 ++++++-
+ kernel/futex/requeue.c                             |  2 +-
+ tools/testing/selftests/futex/Makefile             | 32 ++++++++++++-------
+ .../selftests/futex/functional/futex_requeue_pi.c  | 19 +++++++----
+ .../functional/futex_requeue_pi_signal_restart.c   |  7 +++-
+ .../selftests/futex/functional/robust_list.c       |  9 ++++--
+ tools/testing/selftests/rseq/param_test.c          | 18 +++++------
+ 9 files changed, 101 insertions(+), 37 deletions(-)
 
-diff --git a/arch/powerpc/platforms/pseries/msi.c b/arch/powerpc/platforms/ps=
-eries/msi.c
-index 8285b9a29fbf..736050fed2d0 100644
---- a/arch/powerpc/platforms/pseries/msi.c
-+++ b/arch/powerpc/platforms/pseries/msi.c
-@@ -517,7 +517,8 @@ static bool pseries_init_dev_msi_info(struct device *dev,=
- struct irq_domain *dom
+diff --git a/include/linux/futex.h b/include/linux/futex.h
+index a895d8c69d66..5cee821081f8 100644
+--- a/include/linux/futex.h
++++ b/include/linux/futex.h
+@@ -61,6 +61,7 @@ union futex_key {
 =20
- #define PSERIES_PCI_MSI_FLAGS_REQUIRED (MSI_FLAG_USE_DEF_DOM_OPS	| \
- 					MSI_FLAG_USE_DEF_CHIP_OPS	| \
--					MSI_FLAG_PCI_MSI_MASK_PARENT)
-+					MSI_FLAG_PCI_MSI_MASK_PARENT	| \
-+					MSI_FLAG_REMOVE_UNUSED_DOMAIN)
- #define PSERIES_PCI_MSI_FLAGS_SUPPORTED (MSI_GENERIC_FLAGS_MASK		| \
- 					 MSI_FLAG_PCI_MSIX		| \
- 					 MSI_FLAG_MSIX_CONTIGUOUS	| \
-diff --git a/drivers/irqchip/irq-msi-lib.c b/drivers/irqchip/irq-msi-lib.c
-index a1e12aa820e7..852f79b9d4b0 100644
---- a/drivers/irqchip/irq-msi-lib.c
-+++ b/drivers/irqchip/irq-msi-lib.c
-@@ -127,6 +127,7 @@ bool msi_lib_init_dev_msi_info(struct device *dev, struct=
- irq_domain *domain,
+ #ifdef CONFIG_FUTEX
+ enum {
++	FUTEX_STATE_NOMM,
+ 	FUTEX_STATE_OK,
+ 	FUTEX_STATE_EXITING,
+ 	FUTEX_STATE_DEAD,
+@@ -70,7 +71,7 @@ static inline void futex_init_task(struct task_struct *tsk)
+ {
+ 	memset(&tsk->futex, 0, sizeof(tsk->futex));
+ 	INIT_LIST_HEAD(&tsk->futex.pi_state_list);
+-	tsk->futex.state =3D FUTEX_STATE_OK;
++	tsk->futex.state =3D tsk->mm ? FUTEX_STATE_OK : FUTEX_STATE_NOMM;
+ 	mutex_init(&tsk->futex.exit_mutex);
+ }
+=20
+diff --git a/kernel/futex/core.c b/kernel/futex/core.c
+index a240638f69e5..adf512aa973b 100644
+--- a/kernel/futex/core.c
++++ b/kernel/futex/core.c
+@@ -1549,6 +1549,25 @@ static void futex_cleanup_end(struct task_struct *tsk)
+ 	mutex_unlock(&tsk->futex.exit_mutex);
+ }
+=20
++/* This is safe lockless because all accessed state is thread local */
++static bool futex_exit_required(struct task_struct *tsk)
++{
++	switch (tsk->futex.state) {
++	case FUTEX_STATE_NOMM:
++		WARN_ON_ONCE(!list_empty(&tsk->futex.pi_state_list));
++		return false;
++	case FUTEX_STATE_OK:
++		return !WARN_ON_ONCE(!tsk->mm);
++	case FUTEX_STATE_EXITING:
++	case FUTEX_STATE_DEAD:
++		WARN_ON_ONCE(1);
++		return false;
++	default:
++		WARN_ON_ONCE(1);
++		return false;
++	}
++}
++
+ /*
+  * Invoked from mm_exit_exec_release() to cleanup the robust lists and pi st=
+ate
+  * of the outgoing task.
+@@ -1564,9 +1583,17 @@ static void futex_cleanup_end(struct task_struct *tsk)
+  *
+  * After the task has switched to the new mm it sets it to
+  * FUTEX_STATE_OK again in futex_exec_done().
++ *
++ * This also covers the case of a user mode helper, which starts with no MM =
+and
++ * acquires a MM in exec(). The task's TID is visible to user space before t=
+hat
++ * point, so user space could attach a PI futex to the task. That's prevente=
+d in
++ * attach_to_pi_owner() due to their initial tsk::futex::state =3D=3D FUTEX_=
+STATE_NOMM.
+  */
+ void futex_exit_exec_release(struct task_struct *tsk)
+ {
++	if (!futex_exit_required(tsk))
++		return;
++
+ 	futex_cleanup_begin(tsk);
+ 	futex_cleanup(tsk);
+ 	futex_cleanup_end(tsk);
+@@ -1581,11 +1608,13 @@ void futex_exec_done(struct task_struct *tsk)
+ 	 * This store does not have to take tsk::futex::exit_mutex because the
+ 	 * phase where waiters block on it during state FUTEX_STATE_EXITING has
+ 	 * been finished when futex_cleanup_end() set the state to
+-	 * FUTEX_STATE_DEAD.
++	 * FUTEX_STATE_DEAD. The same applies to (user mode helper) tasks which
++	 * started with FUTEX_STATE_NOMM.
+ 	 *
+-	 * This transitions back from FUTEX_STATE_DEAD to FUTEX_STATE_OK. The
+-	 * ordering guarantee required here is that the previous store to
+-	 * tsk::mm in the calling code cannot be reordered against this store.
++	 * This transitions from FUTEX_STATE_DEAD or FUTEX_STATE_NOMM to
++	 * FUTEX_STATE_OK. The ordering guarantee required here is that the
++	 * previous store to tsk::mm in the calling code cannot be reordered
++	 * against this store.
  	 */
- 	if (info->flags & MSI_FLAG_PCI_MSI_MASK_PARENT) {
- 		chip->irq_mask		=3D irq_chip_mask_parent;
-+		chip->irq_mask_noflush	=3D NULL;
- 		chip->irq_unmask	=3D irq_chip_unmask_parent;
+ 	guard(raw_spinlock_irq)(&tsk->pi_lock);
+ 	tsk->futex.state =3D FUTEX_STATE_OK;
+diff --git a/kernel/futex/pi.c b/kernel/futex/pi.c
+index 98f1b962e59a..ae44d5eef282 100644
+--- a/kernel/futex/pi.c
++++ b/kernel/futex/pi.c
+@@ -508,7 +508,16 @@ static int attach_to_pi_owner(u32 __user *uaddr, u32 uva=
+l, union futex_key *key,
+ 			return -EBUSY;
+ 		}
+=20
+-		int ret =3D handle_exit_race(uaddr, uval);
++		int ret;
++		/*
++		 * futex::state is FUTEX_STATE_NOMM when a task starts without a
++		 * MM. Only user mode helpers should reach this point because
++		 * they do not have PF_KTHREAD set.
++		 */
++		if (p->futex.state =3D=3D FUTEX_STATE_NOMM)
++			ret =3D -EPERM;
++		else
++			ret =3D handle_exit_race(uaddr, uval);
+=20
+ 		raw_spin_unlock_irq(&p->pi_lock);
+ 		put_task_struct(p);
+diff --git a/kernel/futex/requeue.c b/kernel/futex/requeue.c
+index 842d852302dd..77d837be978e 100644
+--- a/kernel/futex/requeue.c
++++ b/kernel/futex/requeue.c
+@@ -768,7 +768,7 @@ int handle_early_requeue_pi_wakeup(struct futex_hash_buck=
+et *hb,
+  * without one, the pi logic would not know which task to boost/deboost, if
+  * there was a need to.
+  *
+- * We call schedule in futex_wait_queue() when we enqueue and return there
++ * We call schedule in futex_do_wait() when we enqueue and return there
+  * via the following--
+  * 1) wakeup on uaddr2 after an atomic lock acquisition by futex_requeue()
+  * 2) wakeup on uaddr2 after a requeue
+diff --git a/tools/testing/selftests/futex/Makefile b/tools/testing/selftests=
+/futex/Makefile
+index 78ab2cd111f6..d6923775b8d4 100644
+--- a/tools/testing/selftests/futex/Makefile
++++ b/tools/testing/selftests/futex/Makefile
+@@ -4,26 +4,36 @@ SUBDIRS :=3D functional
+ TEST_PROGS :=3D run.sh
+=20
+ include ../lib.mk
++include $(selfdir)/build_report.mk
+=20
+ all:
+-	@for DIR in $(SUBDIRS); do		\
+-		BUILD_TARGET=3D$(OUTPUT)/$$DIR;	\
+-		mkdir $$BUILD_TARGET  -p;	\
+-		$(MAKE) OUTPUT=3D$$BUILD_TARGET -C $$DIR $@;\
+-		if [ -e $$DIR/$(TEST_PROGS) ]; then \
+-			rsync -a $$DIR/$(TEST_PROGS) $$BUILD_TARGET/; \
+-		fi \
+-	done
++	@ret=3D$(if $(SUBDIRS),1,0); for DIR in $(SUBDIRS); do	\
++		BUILD_TARGET=3D$(OUTPUT)/$$DIR;			\
++		mkdir -p $$BUILD_TARGET &&			\
++		$(MAKE) OUTPUT=3D$$BUILD_TARGET -C $$DIR $@;	\
++		status=3D$$?;					\
++		if [ -e $$DIR/$(TEST_PROGS) ]; then		\
++			rsync -a $$DIR/$(TEST_PROGS) $$BUILD_TARGET/ || \
++				[ $$status -ne 0 ] || status=3D1;	\
++		fi;						\
++		$(call ksft_record_build_status,all,futex/$$DIR); \
++		$(if $(FORCE_TARGETS),[ $$status -eq 0 ] || exit $$status;) \
++		[ $$status -eq 0 ] && ret=3D0;			\
++	done; exit $$ret
+=20
+ override define INSTALL_RULE
+ 	mkdir -p $(INSTALL_PATH)
+ 	install -t $(INSTALL_PATH) $(TEST_PROGS) $(TEST_PROGS_EXTENDED) $(TEST_FILE=
+S)
+=20
+-	@for SUBDIR in $(SUBDIRS); do \
++	@ret=3D$(if $(SUBDIRS),1,0); for SUBDIR in $(SUBDIRS); do \
+ 		BUILD_TARGET=3D$(OUTPUT)/$$SUBDIR;	\
+-		mkdir $$BUILD_TARGET  -p;	\
++		mkdir -p $$BUILD_TARGET &&		\
+ 		$(MAKE) OUTPUT=3D$$BUILD_TARGET -C $$SUBDIR INSTALL_PATH=3D$(INSTALL_PATH)=
+/$$SUBDIR install; \
+-	done;
++		status=3D$$?;				\
++		$(call ksft_record_build_status,install,futex/$$SUBDIR); \
++		$(if $(FORCE_TARGETS),[ $$status -eq 0 ] || exit $$status;) \
++		[ $$status -eq 0 ] && ret=3D0;		\
++	done; exit $$ret
+ endef
+=20
+ override define CLEAN
+diff --git a/tools/testing/selftests/futex/functional/futex_requeue_pi.c b/to=
+ols/testing/selftests/futex/functional/futex_requeue_pi.c
+index 65326cbef3a4..4bc721ec9dc4 100644
+--- a/tools/testing/selftests/futex/functional/futex_requeue_pi.c
++++ b/tools/testing/selftests/futex/functional/futex_requeue_pi.c
+@@ -143,6 +143,10 @@ int create_rt_thread(struct __test_metadata *_metadata, =
+pthread_t *pth, void*(*f
+ 		TH_LOG("pthread_attr_setschedparam failed");
+=20
+ 	ret =3D pthread_create(pth, &attr, func, arg);
++	if (ret =3D=3D EPERM) {
++		SKIP(return -EPERM,
++		     "pthread_create failed with EPERM, need CAP_SYS_NICE for SCHED_FIFO");
++	}
+ 	ASSERT_EQ(ret, 0)
+ 		TH_LOG("pthread_create failed");
+=20
+@@ -348,7 +352,7 @@ TEST_F(args, futex_requeue_pi)
+ 		secs =3D (ts.tv_nsec + timeout_ns) / 1000000000;
+ 		ts.tv_nsec =3D ((int64_t)ts.tv_nsec + timeout_ns) % 1000000000;
+ 		ts.tv_sec +=3D secs;
+-		TH_LOG("ts.tv_sec  =3D %ld", ts.tv_sec);
++		TH_LOG("ts.tv_sec  =3D %lld", (long long)ts.tv_sec);
+ 		TH_LOG("ts.tv_nsec =3D %ld", ts.tv_nsec);
+ 		tsp =3D &ts;
+ 	}
+@@ -358,8 +362,9 @@ TEST_F(args, futex_requeue_pi)
+=20
+ 	if (third_party_owner) {
+ 		blocker_arg._metadata =3D _metadata;
+-		create_rt_thread(_metadata, &blocker, third_party_blocker,
+-				 (void *)&blocker_arg, SCHED_FIFO, 1);
++		if (create_rt_thread(_metadata, &blocker, third_party_blocker,
++				     (void *)&blocker_arg, SCHED_FIFO, 1))
++			return;
  	}
 =20
-diff --git a/drivers/pci/msi/api.c b/drivers/pci/msi/api.c
-index c18559b6272c..2c4e4e1182df 100644
---- a/drivers/pci/msi/api.c
-+++ b/drivers/pci/msi/api.c
-@@ -53,9 +53,11 @@ void pci_disable_msi(struct pci_dev *dev)
- 	if (!pci_msi_enabled() || !dev || !dev->msi_enabled)
- 		return;
-=20
--	guard(msi_descs_lock)(&dev->dev);
--	pci_msi_shutdown(dev);
--	pci_free_msi_irqs(dev);
-+	scoped_guard(msi_descs_lock, &dev->dev) {
-+		pci_msi_shutdown(dev);
-+		pci_free_msi_irqs(dev);
-+	}
-+	pci_cond_remove_msi_device_domain(dev);
- }
- EXPORT_SYMBOL(pci_disable_msi);
-=20
-@@ -195,9 +197,11 @@ void pci_disable_msix(struct pci_dev *dev)
- 	if (!pci_msi_enabled() || !dev || !dev->msix_enabled)
- 		return;
-=20
--	guard(msi_descs_lock)(&dev->dev);
--	pci_msix_shutdown(dev);
--	pci_free_msi_irqs(dev);
-+	scoped_guard(msi_descs_lock, &dev->dev) {
-+		pci_msix_shutdown(dev);
-+		pci_free_msi_irqs(dev);
-+	}
-+	pci_cond_remove_msi_device_domain(dev);
- }
- EXPORT_SYMBOL(pci_disable_msix);
-=20
-diff --git a/drivers/pci/msi/irqdomain.c b/drivers/pci/msi/irqdomain.c
-index 6e65f0f44112..40278b4e3d39 100644
---- a/drivers/pci/msi/irqdomain.c
-+++ b/drivers/pci/msi/irqdomain.c
-@@ -162,6 +162,11 @@ static void pci_irq_mask_msix(struct irq_data *data)
- 	pci_msix_mask(irq_data_get_msi_desc(data));
- }
-=20
-+static void pci_irq_mask_noflush_msix(struct irq_data *data)
-+{
-+	pci_msix_mask_noflush(irq_data_get_msi_desc(data));
-+}
-+
- static void pci_irq_unmask_msix(struct irq_data *data)
- {
- 	pci_msix_unmask(irq_data_get_msi_desc(data));
-@@ -182,6 +187,7 @@ static const struct msi_domain_template pci_msix_template=
- =3D {
- 		.irq_startup		=3D pci_irq_startup_msix,
- 		.irq_shutdown		=3D pci_irq_shutdown_msix,
- 		.irq_mask		=3D pci_irq_mask_msix,
-+		.irq_mask_noflush	=3D pci_irq_mask_noflush_msix,
- 		.irq_unmask		=3D pci_irq_unmask_msix,
- 		.irq_write_msi_msg	=3D pci_msi_domain_write_msg,
- 		.flags			=3D IRQCHIP_ONESHOT_SAFE,
-@@ -235,6 +241,7 @@ static bool pci_create_device_domain(struct pci_dev *pdev=
-, const struct msi_doma
-  * The created MSI domain is preserved until:
-  *	- The device is removed
-  *	- MSI is disabled and a MSI-X domain is created
-+ *	- Vectors are disabled or allocation fails and the parent requires removal
-  */
- bool pci_setup_msi_device_domain(struct pci_dev *pdev, unsigned int hwsize)
- {
-@@ -268,6 +275,7 @@ bool pci_setup_msi_device_domain(struct pci_dev *pdev, un=
-signed int hwsize)
-  * The created MSI-X domain is preserved until:
-  *	- The device is removed
-  *	- MSI-X is disabled and a MSI domain is created
-+ *	- Vectors are disabled or allocation fails and the parent requires removal
-  */
- bool pci_setup_msix_device_domain(struct pci_dev *pdev, unsigned int hwsize)
- {
-@@ -282,6 +290,17 @@ bool pci_setup_msix_device_domain(struct pci_dev *pdev, =
-unsigned int hwsize)
- 	return pci_create_device_domain(pdev, &pci_msix_template, hwsize);
- }
-=20
-+void pci_cond_remove_msi_device_domain(struct pci_dev *pdev)
-+{
-+	struct irq_domain *domain =3D dev_get_msi_domain(&pdev->dev);
-+
-+	if (!domain || !irq_domain_is_msi_parent(domain))
+ 	atomic_set(&waiters_woken, 0);
+@@ -368,12 +373,14 @@ TEST_F(args, futex_requeue_pi)
+ 		args[i].id =3D i;
+ 		args[i].timeout =3D tsp;
+ 		TH_LOG("Starting thread %d", i);
+-		create_rt_thread(_metadata, &waiter[i], waiterfn, (void *)&args[i],
+-				 SCHED_FIFO, 1);
++		if (create_rt_thread(_metadata, &waiter[i], waiterfn, (void *)&args[i],
++				     SCHED_FIFO, 1))
++			return;
+ 	}
+ 	waker_arg._metadata =3D _metadata;
+ 	waker_arg.lock =3D lock;
+-	create_rt_thread(_metadata, &waker, wakerfn, (void *)&waker_arg, SCHED_FIFO=
+, 1);
++	if (create_rt_thread(_metadata, &waker, wakerfn, (void *)&waker_arg, SCHED_=
+FIFO, 1))
 +		return;
-+
-+	if (domain->msi_parent_ops->required_flags & MSI_FLAG_REMOVE_UNUSED_DOMAIN)
-+		msi_remove_device_irq_domain(&pdev->dev, MSI_DEFAULT_DOMAIN);
-+}
-+
- /**
-  * pci_msi_domain_supports - Check for support of a particular feature flag
-  * @pdev:		The PCI device to operate on
-diff --git a/drivers/pci/msi/msi.c b/drivers/pci/msi/msi.c
-index 8a0133a6a286..9c006aefeb11 100644
---- a/drivers/pci/msi/msi.c
-+++ b/drivers/pci/msi/msi.c
-@@ -421,11 +421,30 @@ static int msi_capability_init(struct pci_dev *dev, int=
- nvec,
- 	return __msi_capability_init(dev, nvec, masks);
- }
 =20
-+static int pci_do_enable_msi_range(struct pci_dev *dev, int minvec, int nvec,
-+				   struct irq_affinity *affd)
-+{
-+	for (int rc; ; nvec =3D rc) {
-+		if (affd) {
-+			nvec =3D irq_calc_affinity_vectors(minvec, nvec, affd);
-+			if (nvec < minvec)
-+				return -ENOSPC;
-+		}
-+
-+		rc =3D msi_capability_init(dev, nvec, affd);
-+		if (rc =3D=3D 0)
-+			return nvec;
-+		if (rc < 0)
-+			return rc;
-+		if (rc < minvec)
-+			return -ENOSPC;
+ 	/* Wait for threads to finish */
+ 	/* Store the first error or failure encountered in waiter_ret */
+diff --git a/tools/testing/selftests/futex/functional/futex_requeue_pi_signal=
+_restart.c b/tools/testing/selftests/futex/functional/futex_requeue_pi_signal=
+_restart.c
+index 4933612a7b55..69de80790bbd 100644
+--- a/tools/testing/selftests/futex/functional/futex_requeue_pi_signal_restar=
+t.c
++++ b/tools/testing/selftests/futex/functional/futex_requeue_pi_signal_restar=
+t.c
+@@ -61,6 +61,10 @@ int create_rt_thread(struct __test_metadata *_metadata, pt=
+hread_t *pth, void*(*f
+ 		TH_LOG("pthread_attr_setschedparam failed");
+=20
+ 	ret =3D pthread_create(pth, &attr, func, arg);
++	if (ret =3D=3D EPERM) {
++		SKIP(return -EPERM,
++		     "pthread_create failed with EPERM, need CAP_SYS_NICE for SCHED_FIFO");
 +	}
-+}
-+
- int __pci_enable_msi_range(struct pci_dev *dev, int minvec, int maxvec,
- 			   struct irq_affinity *affd)
- {
--	int nvec;
--	int rc;
-+	int nvec, rc;
+ 	ASSERT_EQ(ret, 0)
+ 		TH_LOG("pthread_create failed");
 =20
- 	if (!pci_msi_supported(dev, minvec) || dev->current_state !=3D PCI_D0)
- 		return -EINVAL;
-@@ -462,24 +481,10 @@ int __pci_enable_msi_range(struct pci_dev *dev, int min=
-vec, int maxvec,
- 	if (nvec > maxvec)
- 		nvec =3D maxvec;
+@@ -111,7 +115,8 @@ TEST(futex_requeue_pi_signal_restart)
 =20
--	for (;;) {
--		if (affd) {
--			nvec =3D irq_calc_affinity_vectors(minvec, nvec, affd);
--			if (nvec < minvec)
--				return -ENOSPC;
--		}
--
--		rc =3D msi_capability_init(dev, nvec, affd);
--		if (rc =3D=3D 0)
--			return nvec;
--
--		if (rc < 0)
--			return rc;
--		if (rc < minvec)
--			return -ENOSPC;
--
--		nvec =3D rc;
--	}
-+	rc =3D pci_do_enable_msi_range(dev, minvec, nvec, affd);
-+	if (rc < 0)
-+		pci_cond_remove_msi_device_domain(dev);
-+	return rc;
- }
-=20
- /**
-@@ -636,11 +641,10 @@ static int msix_setup_msi_descs(struct pci_dev *dev, st=
-ruct msix_entry *entries,
- {
- 	int ret =3D 0, i, vec_count =3D pci_msix_vec_count(dev);
- 	struct irq_affinity_desc *curmsk;
--	struct msi_desc desc;
--
--	memset(&desc, 0, sizeof(desc));
-=20
- 	for (i =3D 0, curmsk =3D masks; i < nvec; i++, curmsk++) {
-+		struct msi_desc desc =3D { };
-+
- 		desc.msi_index =3D entries ? entries[i].entry : i;
- 		desc.affinity =3D masks ? curmsk : NULL;
- 		desc.pci.msi_attrib.is_virtual =3D desc.msi_index >=3D vec_count;
-@@ -800,6 +804,26 @@ static bool pci_msix_validate_entries(struct pci_dev *de=
-v, struct msix_entry *en
- 	return true;
- }
-=20
-+static int pci_do_enable_msix_range(struct pci_dev *dev, struct msix_entry *=
-entries, int minvec,
-+				    int nvec, struct irq_affinity *affd)
-+{
-+	for (int rc; ; nvec =3D rc) {
-+		if (affd) {
-+			nvec =3D irq_calc_affinity_vectors(minvec, nvec, affd);
-+			if (nvec < minvec)
-+				return -ENOSPC;
-+		}
-+
-+		rc =3D msix_capability_init(dev, entries, nvec, affd);
-+		if (rc =3D=3D 0)
-+			return nvec;
-+		if (rc < 0)
-+			return rc;
-+		if (rc < minvec)
-+			return -ENOSPC;
-+	}
-+}
-+
- int __pci_enable_msix_range(struct pci_dev *dev, struct msix_entry *entries,=
- int minvec,
- 			    int maxvec, struct irq_affinity *affd, int flags)
- {
-@@ -848,24 +872,10 @@ int __pci_enable_msix_range(struct pci_dev *dev, struct=
- msix_entry *entries, int
- 	if (!pci_setup_msix_device_domain(dev, hwsize))
- 		return -ENODEV;
-=20
--	for (;;) {
--		if (affd) {
--			nvec =3D irq_calc_affinity_vectors(minvec, nvec, affd);
--			if (nvec < minvec)
--				return -ENOSPC;
--		}
--
--		rc =3D msix_capability_init(dev, entries, nvec, affd);
--		if (rc =3D=3D 0)
--			return nvec;
--
--		if (rc < 0)
--			return rc;
--		if (rc < minvec)
--			return -ENOSPC;
--
--		nvec =3D rc;
--	}
-+	rc =3D pci_do_enable_msix_range(dev, entries, minvec, nvec, affd);
-+	if (rc < 0)
-+		pci_cond_remove_msi_device_domain(dev);
-+	return rc;
- }
-=20
- void __pci_restore_msix_state(struct pci_dev *dev)
-diff --git a/drivers/pci/msi/msi.h b/drivers/pci/msi/msi.h
-index f987cf897264..b8f86c7de914 100644
---- a/drivers/pci/msi/msi.h
-+++ b/drivers/pci/msi/msi.h
-@@ -44,18 +44,28 @@ static inline void pci_msix_write_vector_ctrl(struct msi_=
-desc *desc, u32 ctrl)
- 		writel(ctrl, desc_addr + PCI_MSIX_ENTRY_VECTOR_CTRL);
- }
-=20
--static inline void pci_msix_mask(struct msi_desc *desc)
-+static inline void pci_msix_write_vector_ctrl_and_flush(struct msi_desc *des=
-c, u32 ctrl)
- {
--	desc->pci.msix_ctrl |=3D PCI_MSIX_ENTRY_CTRL_MASKBIT;
--
- 	if (pci_channel_offline(msi_desc_to_pci_dev(desc)))
- 		return;
-=20
--	pci_msix_write_vector_ctrl(desc, desc->pci.msix_ctrl);
--	/* Flush write to device */
-+	pci_msix_write_vector_ctrl(desc, ctrl);
- 	readl(desc->pci.mask_base);
- }
-=20
-+static inline void pci_msix_mask(struct msi_desc *desc)
-+{
-+	desc->pci.msix_ctrl |=3D PCI_MSIX_ENTRY_CTRL_MASKBIT;
-+	pci_msix_write_vector_ctrl_and_flush(desc, desc->pci.msix_ctrl);
-+}
-+
-+/* The device may still send an interrupt after this returns */
-+static inline void pci_msix_mask_noflush(struct msi_desc *desc)
-+{
-+	desc->pci.msix_ctrl |=3D PCI_MSIX_ENTRY_CTRL_MASKBIT;
-+	pci_msix_write_vector_ctrl(desc, desc->pci.msix_ctrl);
-+}
-+
- static inline void pci_msix_unmask(struct msi_desc *desc)
- {
- 	desc->pci.msix_ctrl &=3D ~PCI_MSIX_ENTRY_CTRL_MASKBIT;
-@@ -117,6 +127,7 @@ enum support_mode {
- bool pci_msi_domain_supports(struct pci_dev *dev, unsigned int feature_mask,=
- enum support_mode mode);
- bool pci_setup_msi_device_domain(struct pci_dev *pdev, unsigned int hwsize);
- bool pci_setup_msix_device_domain(struct pci_dev *pdev, unsigned int hwsize);
-+void pci_cond_remove_msi_device_domain(struct pci_dev *dev);
-=20
- /* Legacy (!IRQDOMAIN) fallbacks */
-=20
-diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
-index ee2dd5349697..6cfa1f8f3d40 100644
---- a/include/linux/interrupt.h
-+++ b/include/linux/interrupt.h
-@@ -233,6 +233,7 @@ extern void devm_free_irq(struct device *dev, unsigned in=
-t irq, void *dev_id);
-=20
- bool irq_has_action(unsigned int irq);
- extern void disable_irq_nosync(unsigned int irq);
-+extern void disable_irq_noflush(unsigned int irq);
- extern bool disable_hardirq(unsigned int irq);
- extern void disable_irq(unsigned int irq);
- extern void disable_percpu_irq(unsigned int irq);
-diff --git a/include/linux/irq.h b/include/linux/irq.h
-index f485369b1b4f..3a428dad6666 100644
---- a/include/linux/irq.h
-+++ b/include/linux/irq.h
-@@ -455,6 +455,8 @@ static inline irq_hw_number_t irqd_to_hwirq(struct irq_da=
-ta *d)
-  * @irq_disable:	disable the interrupt
-  * @irq_ack:		start of a new interrupt
-  * @irq_mask:		mask an interrupt source
-+ * @irq_mask_noflush:	mask an interrupt source without flushing the write
-+ *			to the hardware (optional, falls back to @irq_mask)
-  * @irq_mask_ack:	ack and mask an interrupt source
-  * @irq_unmask:		unmask an interrupt source
-  * @irq_eoi:		end of interrupt
-@@ -505,6 +507,7 @@ struct irq_chip {
-=20
- 	void		(*irq_ack)(struct irq_data *data);
- 	void		(*irq_mask)(struct irq_data *data);
-+	void		(*irq_mask_noflush)(struct irq_data *data);
- 	void		(*irq_mask_ack)(struct irq_data *data);
- 	void		(*irq_unmask)(struct irq_data *data);
- 	void		(*irq_eoi)(struct irq_data *data);
-diff --git a/include/linux/msi.h b/include/linux/msi.h
-index a4613de11960..d040d9b03439 100644
---- a/include/linux/msi.h
-+++ b/include/linux/msi.h
-@@ -567,6 +567,12 @@ enum {
- 	MSI_FLAG_PCI_MSI_MASK_PARENT	=3D (1 << 9),
- 	/* Support for parent startup/shutdown */
- 	MSI_FLAG_PCI_MSI_STARTUP_PARENT	=3D (1 << 10),
-+	/*
-+	 * Flag to signal that unused device domains should be removed. Not used
-+	 * in the core code. The flag is set for code which manages device
-+	 * domains, e.g. the PCI/MSI core.
-+	 */
-+	MSI_FLAG_REMOVE_UNUSED_DOMAIN	=3D (1 << 11),
-=20
- 	/* Mask for the generic functionality */
- 	MSI_GENERIC_FLAGS_MASK		=3D GENMASK(15, 0),
-diff --git a/kernel/irq/chip.c b/kernel/irq/chip.c
-index de754db414d1..28285d7274e6 100644
---- a/kernel/irq/chip.c
-+++ b/kernel/irq/chip.c
-@@ -399,6 +399,37 @@ void irq_disable(struct irq_desc *desc)
- 	__irq_disable(desc, irq_settings_disable_unlazy(desc));
- }
-=20
-+static void mask_irq_noflush(struct irq_desc *desc)
-+{
-+	if (irqd_irq_masked(&desc->irq_data))
+ 	TH_LOG("m1:f2: %x", f2);
+ 	TH_LOG("Creating waiter");
+-	create_rt_thread(_metadata, &waiter, waiterfn, _metadata, SCHED_FIFO, 1);
++	if (create_rt_thread(_metadata, &waiter, waiterfn, _metadata, SCHED_FIFO, 1=
+))
 +		return;
-+
-+	if (desc->irq_data.chip->irq_mask_noflush) {
-+		desc->irq_data.chip->irq_mask_noflush(&desc->irq_data);
-+		irq_state_set_masked(desc);
-+	} else {
-+		mask_irq(desc);
-+	}
-+}
-+
-+/**
-+ * irq_disable_noflush - Mark interrupt disabled and mask it without flushing
-+ * @desc:	irq descriptor which should be disabled
-+ *
-+ * Like irq_disable() with lazy disable turned off, but the hardware may
-+ * still deliver an interrupt after this returns. The flow handler deals
-+ * with that the same way it does for a lazily disabled interrupt.
-+ */
-+void irq_disable_noflush(struct irq_desc *desc)
-+{
-+	if (desc->irq_data.chip->irq_disable) {
-+		__irq_disable(desc, true);
-+		return;
-+	}
-+	irq_state_set_disabled(desc);
-+	mask_irq_noflush(desc);
-+}
-+
- void irq_percpu_enable(struct irq_desc *desc, unsigned int cpu)
- {
- 	if (desc->irq_data.chip->irq_enable)
-diff --git a/kernel/irq/internals.h b/kernel/irq/internals.h
-index 703a062be878..7995970babb7 100644
---- a/kernel/irq/internals.h
-+++ b/kernel/irq/internals.h
-@@ -101,6 +101,7 @@ extern void irq_startup_managed(struct irq_desc *desc);
- extern void irq_shutdown(struct irq_desc *desc);
- extern void irq_shutdown_and_deactivate(struct irq_desc *desc);
- extern void irq_disable(struct irq_desc *desc);
-+extern void irq_disable_noflush(struct irq_desc *desc);
- extern void irq_percpu_enable(struct irq_desc *desc, unsigned int cpu);
- extern void irq_percpu_disable(struct irq_desc *desc, unsigned int cpu);
- extern void mask_irq(struct irq_desc *desc);
-diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
-index ec3ecb0e48ce..ae7cb11c377b 100644
---- a/kernel/irq/manage.c
-+++ b/kernel/irq/manage.c
-@@ -706,6 +706,27 @@ void disable_irq_nosync(unsigned int irq)
- }
- EXPORT_SYMBOL(disable_irq_nosync);
 =20
-+/**
-+ * disable_irq_noflush - Mask an interrupt without flushing the mask to the =
-hardware
-+ * @irq:	Interrupt to disable
-+ *
-+ * Like disable_irq_nosync(), but masks the interrupt at the chip right away
-+ * instead of lazily, and does not flush the mask write to the hardware. An
-+ * interrupt that still arrives is held pending and replayed by enable_irq().
-+ * Use this when an extra interrupt is cheaper than flushing the mask, e.g.
-+ * switching from interrupts to polling.
-+ *
-+ * This function may be called from interrupt context.
-+ */
-+void disable_irq_noflush(unsigned int irq)
-+{
-+	scoped_irqdesc_get_and_buslock(irq, IRQ_GET_DESC_CHECK_GLOBAL) {
-+		if (!scoped_irqdesc->depth++)
-+			irq_disable_noflush(scoped_irqdesc);
-+	}
-+}
-+EXPORT_SYMBOL_GPL(disable_irq_noflush);
+ 	TH_LOG("Calling FUTEX_LOCK_PI on f2=3D%x @ %p", f2, &f2);
+ 	TH_LOG("m2:f2: %x", f2);
+diff --git a/tools/testing/selftests/futex/functional/robust_list.c b/tools/t=
+esting/selftests/futex/functional/robust_list.c
+index 87217c549361..5076a685ba97 100644
+--- a/tools/testing/selftests/futex/functional/robust_list.c
++++ b/tools/testing/selftests/futex/functional/robust_list.c
+@@ -669,7 +669,7 @@ TEST_F(vdso_unlock, test_robust_try_unlock_uncontended)
+ 	ret =3D self->vdso(futex, tid, &head.list_op_pending);
+=20
+ 	ASSERT_EQ(ret, tid);
+-	ASSERT_EQ(*futex, 0);
++	ASSERT_EQ(atomic_load(futex), 0);
+=20
+ 	/* Check only the lower 32 bits for the 32-bit entry point */
+ 	if (variant->is_32) {
+@@ -709,7 +709,7 @@ TEST_F(vdso_unlock, test_robust_try_unlock_contended)
+ 	ret =3D self->vdso(futex, tid, &head.list_op_pending);
+=20
+ 	ASSERT_EQ(ret, tid | FUTEX_WAITERS);
+-	ASSERT_EQ(*futex, tid | FUTEX_WAITERS);
++	ASSERT_EQ(atomic_load(futex), tid | FUTEX_WAITERS);
+ 	ASSERT_EQ(head.list_op_pending, &lock.list);
+ }
+=20
+@@ -792,8 +792,11 @@ TEST_F(futex_op, test_futex_robust_unlock)
+ 	ret =3D sys_futex_robust_unlock(futex, FUTEX_ROBUST_UNLOCK | variant->op, t=
+id,
+ 				      &head.list_op_pending, variant->val3);
+=20
++	if (ret =3D=3D -1 && errno =3D=3D ENOSYS)
++		SKIP(return, "No support for FUTEX_ROBUST_UNLOCK");
 +
- /**
-  * disable_irq - disable an irq and wait for completion
-  * @irq: Interrupt to disable
+ 	ASSERT_EQ(ret, 0);
+-	ASSERT_EQ(*futex, 0);
++	ASSERT_EQ(atomic_load(futex), 0);
+=20
+ 	if (variant->op & FUTEX_ROBUST_LIST32) {
+ 		exp =3D (uint64_t)(unsigned long)&lock.list;
+diff --git a/tools/testing/selftests/rseq/param_test.c b/tools/testing/selfte=
+sts/rseq/param_test.c
+index e1e98dbabe4b..d40f60f62c9e 100644
+--- a/tools/testing/selftests/rseq/param_test.c
++++ b/tools/testing/selftests/rseq/param_test.c
+@@ -26,22 +26,22 @@ static inline pid_t rseq_gettid(void)
+ #define NR_INJECT	9
+ static int loop_cnt[NR_INJECT + 1];
+=20
+-static int loop_cnt_1 asm("asm_loop_cnt_1") __attribute__((used));
+-static int loop_cnt_2 asm("asm_loop_cnt_2") __attribute__((used));
+-static int loop_cnt_3 asm("asm_loop_cnt_3") __attribute__((used));
+-static int loop_cnt_4 asm("asm_loop_cnt_4") __attribute__((used));
+-static int loop_cnt_5 asm("asm_loop_cnt_5") __attribute__((used));
+-static int loop_cnt_6 asm("asm_loop_cnt_6") __attribute__((used));
++static int loop_cnt_1 asm("asm_loop_cnt_1") __attribute__((used, unused));
++static int loop_cnt_2 asm("asm_loop_cnt_2") __attribute__((used, unused));
++static int loop_cnt_3 asm("asm_loop_cnt_3") __attribute__((used, unused));
++static int loop_cnt_4 asm("asm_loop_cnt_4") __attribute__((used, unused));
++static int loop_cnt_5 asm("asm_loop_cnt_5") __attribute__((used, unused));
++static int loop_cnt_6 asm("asm_loop_cnt_6") __attribute__((used, unused));
+=20
+-static int opt_modulo, verbose;
++static int opt_modulo, verbose __attribute__((unused));
+=20
+-static int opt_yield, opt_signal, opt_sleep,
++static int opt_yield, opt_signal __attribute__((unused)), opt_sleep,
+ 		opt_disable_rseq, opt_threads =3D 200,
+ 		opt_disable_mod =3D 0, opt_test =3D 's';
+ static bool opt_rseq_legacy;
+ static long long opt_reps =3D 5000;
+=20
+-static __thread __attribute__((tls_model("initial-exec")))
++static __thread __attribute__((tls_model("initial-exec"), unused))
+ unsigned int signals_delivered;
+=20
+ #ifndef BENCHMARK
 
