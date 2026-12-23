@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798038337;
-	b=RM4XMH4rF572O1jxGFLyGMmkuOtpo3OUzAnn1CFl2povWSy+aTOf+1JCqdmQDWt+2Le2
-	 Tg2muhiOpG1Wz0OGZ2YkbdRtETxTCqV7Xdo+jm5joQA/TaouFrMLPtm1cLr3jxx7rrIsa
-	 PnUuQuLEpoa8W0fN5V0UCVakx20z4h18aUOpu8QvI2hgHCktGI3pKRZM9E1SevWEI1x5/
-	 J3E4eUR9pYQ9HsHNuBlEAdvc/dswh0pWJAgf0GpTxG5Nl+39nXeKrrbaotN93AX0gacme
-	 utSujHCbVOkvX80YrBxKOpETuHsncH3lVhccuok2NbqaBu8p/0HjnT8YsyxGipIRf0Q==
+	t=1798038401;
+	b=oXhD//++pizbIO+9B2aywmcqjHNwBbfrfifsCvJsO1teQ0ACU4Gi/jA2sVofSNyWw+ph
+	 G2S6nDjdrK05sMSihz7feS7u1HTRCrWbPoPzssIJvEjkALpJTfPJBZrrD7O2g6vdQsD0O
+	 AGSKwvxbt5BwevFTR4FauHfd0LIV24g2Bz1pkay0g5kODy493ChvFwrEeSy3PzaB8l0F5
+	 bTwrHDJxaJTm7uimw2hSCwlSt26EotwN3KJ2P2Vf3w5O94SBzpZMs06+9aPNKALnKFifk
+	 PlDDTxNQw1ZvO14U6zceEaExE2KdY2lUCQYSdyG58RbvlWPduqcSnDlu/Rtyffd7A/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798038337;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798038401;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=s38ahvggCQKe6Rx6Q9S40w3MbqwCfdtSu7Y1/FTlHeE=;
-	b=25dqN6KrxPYtqCSyoZlNGgN/tbfGjnFPe1iDEbbJ3VxqYcPyLu7cKEAtgJWhtRj/gnup
-	 zOSx7Pb3lC2jsNBkDsLk1IHi/LVIAlDbEW+NMk/ilCiyedpCizp+BKR9Vq3VTRgcWujdN
-	 ZamJX2IJXAXvrJS91T3XflXnQMauebKp2HS78DggYP9zHs/2itPS+q2CAxhiVeY2OHzkD
-	 XQwM5cq4ueA1Tw/m4WIYdCthJO7QtBhRouwbT26qZb3Y1VYq+3aaaxWGKcVWDE0P9ss9+
-	 ZOeJz/vOOVAssBSXcNJg3IxNsdytmQ2lLWRiaLXd2OcEUIq1LIYh5q3gO20LPGTimZw==
+	bh=egk8M0NeD+r3GVwB/mQkFbo4Q2XKtjW761b77kxgGPM=;
+	b=leIdVbyUS4YHww5m4+LZWzEto2hWoQxSPUIYD3Ahzwfh+YAU/vkUI/wABOORbcT58MES
+	 RZoagyCzz4F3EFkAxLGHpmO9sPl1eBcV1GlnTdR/OP2S4FCjey+a0k32P5r5j9HB2rKIG
+	 T4PkNC2AU59I2jOnd6Xnw/VpL2y7eMMtRc0XjryKfIPs08boKsC0bBzJG0WEVxg6vm2LW
+	 ge442i5uCoWl0MlxlmP54o0F9S3x+J+DrBNJ34Hyf0TpFD2hDkB2po8muBwjX9dXE0tfS
+	 ydFHfXEoHIQEuVemt6BKKyLyF78KOxtRPLhE1j9x+cVPkKfxPPBUa0WibYKmA3gpquA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=AW8QOEQu;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r7oxzBu+;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC429606A31A;
-	Wed, 23 Dec 2026 15:05:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC429606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC0B606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:06:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDC0B606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=AW8QOEQu
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:From:Reply-To; bh=s38ahvggCQKe6Rx6Q9S40w3MbqwCfdtSu7Y1/FTlHeE=;
-	t=1798038336; x=2113398336; b=AW8QOEQuKeyl8rmpOcxgQBhtVJMEznSjyKqDA9Do5pLPKAd
-	icYHkVHBAOpexrZapNiqOJsi2aXD9XyaeBHzYzce4fBMkALV5PSt8F7e0CjES/C1GWzsRCHW44wDS
-	N1LHbLNMedDrv6BlN8Une2pvu4A8RwKFNiEToC2FZkuR+rKPjj3ES7AWIkQlO+sZT+dAE3g1olqNw
-	qIw3lTUtF2V6W4/mV8Xzdp8Fs2K9cHaLVUxojMCIKhEWFfjNOiAA4SFgB1fKR0PhpoC5DkIjOb2OD
-	tstit168lUpSRvNxpHeZjG3+V/76Vz//C9KtpvdAjw9G8qLQnEdCG/Bs90T794DQ==;
-Received: from [58.29.145.179] (helo=localhost)
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <changwoo@igalia.com>)
-	id 1xgNuG-00000009WFK-1Soo;
-	Wed, 23 Dec 2026 16:05:33 +0100
-From: Changwoo Min <changwoo@igalia.com>
-To: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	david.dai@linux.dev,
-	Gavin Guo <gavinguo@igalia.com>,
-	bpf@vger.kernel.org,
-	sched-ext@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r7oxzBu+
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ef23c94113so1562839f8f.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:06:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798038399; x=1798643199; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=egk8M0NeD+r3GVwB/mQkFbo4Q2XKtjW761b77kxgGPM=;
+        b=r7oxzBu+AcMJm62F+AGf/UiHZJDNxSUirmORUE/SQ1vnUlhYEoyQsTMQlBfX6Ap1mC
+         nE/E7R4MRcQ2nevvBFPPZrB0XnX31aBFIvPBJ3+WnLL+hoz/L6jsCzATKY+LcX5x1x3I
+         7iU7+gxlSxb0avCzY1w8Pc6gx+lciOyZLicmSccVMgLK29JVL6a+oQYfRzayW3yu/zsE
+         eJftMj/RXNebIgmdyIR8I2ml8xkHxuc8rNeI++PghldWBD+cyJ52WkYwvzBl1h/e3yuE
+         BG9q9/dT7HrV5C/SIvPQz8DLkdJuQ5atEaxThfoSJ4/9iT/2fXS1NdaSYCs3q5l+OTnw
+         /TCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798038399; x=1798643199;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=egk8M0NeD+r3GVwB/mQkFbo4Q2XKtjW761b77kxgGPM=;
+        b=mRkjCtACy8DWDTzIx/vFmu5yvTA9tww+lXZiJEoONe+eshZgiZRL77u3gGOGrJeAd5
+         EnKptFvfUPK8S+MnLQ1ZZTVkkewpz91j0krRkGi3KUABwtBPDKu+NpHey8w31MThjg16
+         Z73mV6kgT4qLkErkEWaGA46uxxdZGjP++rK4/2yo2GADmvwEEjcVudjfnUHqHLqYj/ve
+         SDdZXqQV0wmAXqTAwAlIZAppqs4qxt/vc6RBx4DLPxGxe9UFtUCHlabwV5IPnAaXHsMG
+         pC4LTX5Sq21nPgq2n1K7MX7ES0HeL4JE88kr3eueMQ5bhW1go/JxOq5YMgiUOg5+vIy5
+         N5cw==
+X-Forwarded-Encrypted: i=1; AL+hErFl4hnS7Ug/qblPGXJy60xFyUsUcS9Lw7+0eoDCjrIL1qynJoqjfmEfpBq1ccdSejixwekm+wYpPQm/2Mg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGX3zaAImfhVPS70ZfIo+qEvEvPPCgXQpczv0KHAjDL6LVt2cdg
+	wVqHe3uf/5Ch3UAkTX9Z9xpEVt5jawGUS6t3WUe4zk57FkZact0zOG5Q
+X-Gm-Gg: AZFdTZewuZ2oTa2DMnqsNlkf+YWa0utoItarYDP84Qvmm/3lsdOPomugde8mJ+VmCLN
+	TF1Akc2e8pssw6nPMWN7vJ2KwCfCz2Mzfuas21E4OFW09k5h84lm33G4RDzc2Mg4+wNVOUzBvc3
+	29fUQXLwX9ybmR4Yesi3pET6eRetKsCsYbySNWsVurjtqmqj+DYYUQFYRrKJtLG7z2zuQKg60gj
+	8KInbD1mjbDnepkJvmxyyUHl5ibpkGUEAQUZXW/GEmPPkmGw8VefW8DUL6SGOVny15NbaCzSdfi
+	IrjwIuvEnVwnzV1ZmeaBx7NmJohd+ow+XiqrqajX27esq5gBH3tQ6aNrOnkTll1ri6vH/wj9Phk
+	KAOdAWh+QJ5h1GPOxEn/nUSUzOYQdJj6YoUksvN/qqK4IYu5PvzXdYg8ANGRCkNZeujtBPdxWz+
+	i60pTjDivLJxazEwLC0pOODY+TT/6wpm6Eapnafa1sB+k83xAWYNi8f4ZK5tHv0H3kovWlh5uvq
+	AIFRPOQNe31bN17oMKg7pzTJfbxyq/TcZS960w6UE5dXjxRp5dLtvizGSaJuA7Dofi3JcOgCdDn
+	OCD51ejfw+Qpsk6/jLdWXEXhgjhKycREr9N6Eydg5rhZfaTPVUQp
+X-Received: by 2002:a05:6000:2c0c:b0:4f1:4d3e:7df2 with SMTP id ffacd0b85a97d-4f14d3e8714mr1073182f8f.4.1798038398904;
+        Wed, 23 Dec 2026 07:06:38 -0800 (PST)
+Received: from alex-laptop ([2a00:6020:4693:df00:2947:613d:525e:d7cb])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm9857677f8f.55.2026.12.23.07.06.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 07:06:38 -0800 (PST)
+From: Alexander Mergel <alexion4@gmail.com>
+To: tiwai@suse.com,
+	perex@perex.cz
+Cc: linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	changwoo@igalia.com,
-	kernel-dev@igalia.com
-Subject: [PATCH bpf-next v4 3/3] selftests/bpf: libarena: Cache the rbtree's leftmost node and count
-Date: Thu, 24 Dec 2026 00:05:06 +0900
-Message-ID: <20261223150506.447388-4-changwoo@igalia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261223150506.447388-1-changwoo@igalia.com>
-References: <20261223150506.447388-1-changwoo@igalia.com>
+	broonie@kernel.org,
+	arc@empyreal.works,
+	Alexander Mergel <alexion4@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ALSA: hda/realtek: Fix headphone detection on HP Laptop 15s-eq3xxx
+Date: Wed, 23 Dec 2026 16:05:07 +0100
+Message-ID: <20261223150507.19443-1-alexion4@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,516 +101,167 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A run queue built on the tree needs lockless peeks at its head and
-length, like scx_bpf_dsq_peek() and scx_bpf_dsq_nr_queued() for
-sched_ext DSQs.
+On the HP Laptop 15s-eq3xxx (board 89FC, ALC236, PCI SSID 103c:89fc),
+writing 0x5757 to COEF 0x36 in alc256_init() makes later parameter,
+amp and pin sense reads return 0xfe05. As a result, plugging in
+headphones is not detected during playback.
 
-Keep the leftmost node and the node count in struct rbtree. An insert
-changes the head only when it links left of it, and removing the head
-hands it to its in-order successor before the tree changes. rb_least()
-and rb_pop() use the cached head. rb_first_lockless(),
-rb_first_key_lockless() and rb_nr_nodes_lockless() read them without
-the lock. The head pointer, published with release ordering, decides
-emptiness, and the key is read through it.
+Any write to this COEF reproduces the problem after an AFG function
+reset, independent of the value. This was checked with 0x7151 (the
+value found after boot), 0x5757, 0x3717 and every single-bit flip of
+0x7151. Another function reset recovers the codec. The root cause is
+unknown.
 
-Add rb_init() for a tree embedded in another object, such as a queue
-that keeps its lock next to the tree, and rb_fini() to empty it, since
-rb_destroy() also frees the tree's memory.
+The machine already has a quirk using
+ALC236_FIXUP_HP_MUTE_LED_COEFBIT2, which does not avoid the problem.
+Add a fixup that skips the write and chain it to the existing one.
+Also move the entry so that the table stays sorted.
 
-Add selftests for the head and count across inserts, removals and
-updates, and for an embedded tree.
+alc_fill_eapd_coef() also writes COEF 0x36, via alc_pre_init(). Skip
+that write too, and call alc_pre_init() after the PRE_PROBE fixups so
+that the flag is already set during probe.
 
-Signed-off-by: Changwoo Min <changwoo@igalia.com>
-Reviewed-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Emil Tsalapatis <emil@etsalapatis.com>
+With the writes skipped, COEF 0x36 reads 0x7151, both before and after
+suspend. This keeps the 1Ah loopback to the speaker enabled, unlike
+0x5757. I noticed no audible side effects.
+
+With both writes skipped, the mute LED driven by the existing fixup
+works as well. It stayed dark when only the write in alc256_init() was
+skipped.
+
+Tested on BIOS F.24 with the same change in patched 7.0.0-48 Ubuntu
+kernel modules: cold boot, headphone detection during playback and
+after suspend, and the mute LED. A trace of a driver reload shows no
+access to COEF 0x36. On for-next it has only been compile tested.
+
+An AI assistant (Claude) was used to analyse an HDA verb trace and to
+suggest the bisection steps that identified the COEF write. It also
+wrote the code of this patch and drafted this changelog. I ran all
+tests on the affected machine.
+
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-sonnet-5-6
+Signed-off-by: Alexander Mergel <alexion4@gmail.com>
 ---
- .../bpf/libarena/include/libarena/rbtree.h    |  50 +++++
- .../bpf/libarena/selftests/test_rbtree.bpf.c  | 209 ++++++++++++++++++
- .../selftests/bpf/libarena/src/rbtree.bpf.c   |  94 ++++++--
- 3 files changed, 336 insertions(+), 17 deletions(-)
+v2: also skip the write in alc_fill_eapd_coef() (reported by Sashiko)
 
-diff --git a/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h b/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h
-index 788e25fcd7fd..7b8afa38474b 100644
---- a/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h
-+++ b/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h
-@@ -59,11 +59,28 @@ struct rbtree {
- 	struct rbnode __arena *root;
- 	enum rbtree_alloc alloc;
- 	enum rbtree_insert_mode insert;
+ sound/hda/codecs/realtek/alc269.c  | 25 +++++++++++++++++++++----
+ sound/hda/codecs/realtek/realtek.c |  4 +++-
+ sound/hda/codecs/realtek/realtek.h |  1 +
+ 3 files changed, 25 insertions(+), 5 deletions(-)
+
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 4914343ea..3cd7ebe3c 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -499,7 +499,17 @@ static void alc256_init(struct hda_codec *codec)
+ 	 * Documentation/sound/hd-audio/realtek-pc-beep.rst for details of
+ 	 * this register.
+ 	 */
+-	alc_write_coef_idx(codec, 0x36, 0x5757);
++	if (!spec->skip_coef36)
++		alc_write_coef_idx(codec, 0x36, 0x5757);
++}
 +
-+	/*
-+	 * The leftmost node and the node count. The writer keeps them current,
-+	 * and readers may read them without the writer's lock (see
-+	 * rb_first_lockless() and friends).
-+	 */
-+	struct rbnode __arena *first;
-+	uint64_t nr;
++static void alc236_fixup_hp_skip_coef36(struct hda_codec *codec,
++					const struct hda_fixup *fix, int action)
++{
++	struct alc_spec *spec = codec->spec;
++
++	if (action == HDA_FIXUP_ACT_PRE_PROBE)
++		spec->skip_coef36 = true;
+ }
+ 
+ static void alc256_shutup(struct hda_codec *codec)
+@@ -4791,6 +4801,7 @@ enum {
+ 	ALC287_FIXUP_TAS2781_I2C_DAC,
+ 	ALC245_FIXUP_ONEXPLAYER_AMP,
+ 	ALC294_FIXUP_ASUS_GZ302_MIC,
++	ALC236_FIXUP_HP_SKIP_COEF36,
  };
  
- #ifdef __BPF__
- struct rbtree __arena *rb_create(enum rbtree_alloc alloc, enum rbtree_insert_mode insert);
- 
-+/*
-+ * Initialize and finalize a tree embedded in another arena object.
-+ * rb_fini() frees the nodes of an RB_ALLOC tree and fails with -EBUSY on a
-+ * non-empty RB_NOALLOC tree. It leaves the tree's memory to its owner.
-+ */
-+int rb_init(struct rbtree __arena *rbtree, enum rbtree_alloc alloc,
-+	    enum rbtree_insert_mode insert);
-+int rb_fini(struct rbtree __arena *rbtree);
-+
- int rb_destroy(struct rbtree __arena *rbtree);
- int rb_insert(struct rbtree __arena *rbtree, u64 key, u64 value);
- int rb_remove(struct rbtree __arena *rbtree, u64 key);
-@@ -81,4 +98,37 @@ void rb_node_free(struct rbnode __arena *rbnode);
- 
- int rb_integrity_check(struct rbtree __arena *rbtree);
- 
-+/*
-+ * Lockless reads of the head and the node count. They need not be called
-+ * under the writer's lock, so they are advisory: the tree may change before
-+ * the caller acts on the result. The node rb_first_lockless() returns may
-+ * have left the tree, or been freed in an RB_ALLOC tree, by the time the
-+ * caller reads it. A caller that dereferences it must keep the node's memory
-+ * valid itself, for example by embedding the node in an object that is freed
-+ * only after an RCU grace period and reading it inside an RCU read-side
-+ * critical section. The count is a separate read and need not agree with the
-+ * head.
-+ */
-+static inline struct rbnode __arena *rb_first_lockless(struct rbtree __arena *rbtree)
-+{
-+	return READ_ONCE(rbtree->first);
-+}
-+
-+/* -ENOENT if the tree is empty, 0 with the leftmost key in @key otherwise. */
-+static inline int rb_first_key_lockless(struct rbtree __arena *rbtree, u64 *key)
-+{
-+	struct rbnode __arena *first = READ_ONCE(rbtree->first);
-+
-+	if (!first)
-+		return -ENOENT;
-+
-+	*key = READ_ONCE(first->key);
-+	return 0;
-+}
-+
-+static inline u64 rb_nr_nodes_lockless(struct rbtree __arena *rbtree)
-+{
-+	return READ_ONCE(rbtree->nr);
-+}
-+
- #endif /* __BPF__ */
-diff --git a/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c b/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c
-index a92b00f799f8..4da6f293e286 100644
---- a/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c
-+++ b/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c
-@@ -285,6 +285,146 @@ __weak int test_rbtree_duplicate_fifo(void)
- 	return rb_destroy(rbtree);
+ /* A special fixup for Lenovo C940 and Yoga Duet 7;
+@@ -4888,6 +4899,12 @@ static void alc287_fixup_legion_s7_amp(struct hda_codec *codec,
  }
  
-+/*
-+ * Check the lockless head and count against a walk to the leftmost node,
-+ * which does not use the cached head.
-+ */
-+__weak int rbtree_check_first(struct rbtree __arena *rbtree, u64 nr)
-+{
-+	struct rbnode __arena *least = rbtree->root;
-+	u64 key;
-+
-+	while (least && least->left && can_loop)
-+		least = least->left;
-+
-+	if (rb_first_lockless(rbtree) != least)
-+		return 1;
-+
-+	if (rb_nr_nodes_lockless(rbtree) != nr)
-+		return 2;
-+
-+	if (!least)
-+		return rb_first_key_lockless(rbtree, &key) == -ENOENT ? 0 : 3;
-+
-+	if (rb_first_key_lockless(rbtree, &key) || key != least->key)
-+		return 4;
-+
-+	return 0;
-+}
-+
-+#define FIRST_NR_NODES	64
-+
-+static struct rbnode __arena *first_nodes[FIRST_NR_NODES];
-+
-+SEC("syscall")
-+__weak int test_rbtree_first(void)
-+{
-+	struct rbtree __arena *rbtree;
-+	struct rbnode __arena *node;
-+	u64 seed = 12345, nr = 0;
-+	int ret, i;
-+
-+	rbtree = rb_create(RB_NOALLOC, RB_DUPLICATE);
-+	if (!rbtree)
-+		return 1;
-+
-+	ret = rbtree_check_first(rbtree, 0);
-+	if (ret)
-+		return 10 + ret;
-+
-+	/* Pseudo-random keys with repeats, so the head moves and gets ties. */
-+	for (i = 0; i < FIRST_NR_NODES && can_loop; i++) {
-+		seed = seed * 6364136223846793005ULL + 1442695040888963407ULL;
-+		node = rb_node_alloc((seed >> 33) % 32, i);
-+		if (!node)
-+			return 2;
-+
-+		first_nodes[i] = node;
-+
-+		ret = rb_insert_node(rbtree, node);
-+		if (ret)
-+			return 3;
-+
-+		ret = rbtree_check_first(rbtree, ++nr);
-+		if (ret)
-+			return 20 + ret;
-+	}
-+
-+	/* Remove every other node in insertion order, head or not. */
-+	for (i = 0; i < FIRST_NR_NODES && can_loop; i += 2) {
-+		ret = rb_remove_node(rbtree, first_nodes[i]);
-+		if (ret)
-+			return 4;
-+
-+		rb_node_free(first_nodes[i]);
-+
-+		ret = rbtree_check_first(rbtree, --nr);
-+		if (ret)
-+			return 30 + ret;
-+	}
-+
-+	/* Remove the head of the remaining half, emptying the tree. */
-+	for (i = 0; i < FIRST_NR_NODES / 2 && can_loop; i++) {
-+		node = rb_first_lockless(rbtree);
-+		if (!node)
-+			return 5;
-+
-+		ret = rb_remove_node(rbtree, node);
-+		if (ret)
-+			return 6;
-+
-+		rb_node_free(node);
-+
-+		ret = rbtree_check_first(rbtree, --nr);
-+		if (ret)
-+			return 40 + ret;
-+	}
-+
-+	return rb_destroy(rbtree);
-+}
-+
-+SEC("syscall")
-+__weak int test_rbtree_first_update(void)
-+{
-+	struct rbtree __arena *rbtree;
-+	struct rbnode __arena *node;
-+	int ret;
-+
-+	rbtree = rb_create(RB_ALLOC, RB_UPDATE);
-+	if (!rbtree)
-+		return 1;
-+
-+	if (rb_insert(rbtree, 5, 1))
-+		return 2;
-+
-+	if (rb_insert(rbtree, 5, 2))
-+		return 3;
-+
-+	node = rb_first_lockless(rbtree);
-+	if (!node || node->key != 5 || node->value != 2)
-+		return 4;
-+
-+	ret = rbtree_check_first(rbtree, 1);
-+	if (ret)
-+		return 10 + ret;
-+
-+	if (rb_insert(rbtree, 3, 3))
-+		return 5;
-+
-+	ret = rbtree_check_first(rbtree, 2);
-+	if (ret)
-+		return 20 + ret;
-+
-+	if (rb_remove(rbtree, 3) || rb_remove(rbtree, 5))
-+		return 6;
-+
-+	ret = rbtree_check_first(rbtree, 0);
-+	if (ret)
-+		return 30 + ret;
-+
-+	return rb_destroy(rbtree);
-+}
-+
- #define NEXT_NR_NODES	64
+ static const struct hda_fixup alc269_fixups[] = {
++	[ALC236_FIXUP_HP_SKIP_COEF36] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = alc236_fixup_hp_skip_coef36,
++		.chained = true,
++		.chain_id = ALC236_FIXUP_HP_MUTE_LED_COEFBIT2,
++	},
+ 	[ALC298_FIXUP_RAZER_BLADE16_2025_PINS] = {
+ 		.type = HDA_FIXUP_PINS,
+ 		.v.pins = (const struct hda_pintbl[]) {
+@@ -8116,7 +8133,6 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8870, "HP ZBook Fury 15.6 Inch G8 Mobile Workstation PC", ALC285_FIXUP_HP_GPIO_AMP_INIT),
+ 	SND_PCI_QUIRK(0x103c, 0x8873, "HP ZBook Studio 15.6 Inch G8 Mobile Workstation PC", ALC285_FIXUP_HP_GPIO_AMP_INIT),
+ 	SND_PCI_QUIRK(0x103c, 0x887a, "HP Laptop 15s-eq2xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+-	SND_PCI_QUIRK(0x103c, 0x89fc, "HP Laptop 15s-eq3xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+ 	SND_PCI_QUIRK(0x103c, 0x887c, "HP Laptop 14s-fq1xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+ 	SND_PCI_QUIRK(0x103c, 0x888a, "HP ENVY x360 Convertible 15-eu0xxx", ALC245_FIXUP_HP_X360_MUTE_LEDS),
+ 	SND_PCI_QUIRK(0x103c, 0x888d, "HP ZBook Power 15.6 inch G8 Mobile Workstation PC", ALC236_FIXUP_HP_GPIO_LED),
+@@ -8170,6 +8186,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x89e7, "HP Elite x2 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x89f6, "HP Pavilion 15-eg2xxx", ALC287_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x89fa, "HP Pavilion Aero Laptop 13-be1xxx", ALC287_FIXUP_HP_GPIO_LED),
++	SND_PCI_QUIRK(0x103c, 0x89fc, "HP Laptop 15s-eq3xxx", ALC236_FIXUP_HP_SKIP_COEF36),
+ 	SND_PCI_QUIRK(0x103c, 0x8a05, "HP Dragonfly Folio G3 2-in-1", ALC245_FIXUP_CS35L41_SPI_4_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8a06, "HP Dragonfly Folio G3 2-in-1", ALC245_FIXUP_CS35L41_SPI_4_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8a0e, "HP Pavilion Laptop 15-eh2xxx", ALC287_FIXUP_HP_GPIO_LED),
+@@ -10011,8 +10028,6 @@ static int alc269_probe(struct hda_codec *codec, const struct hda_device_id *id)
+ 		spec->init_hook = alc5505_dsp_init;
+ 	}
  
- static struct rbnode __arena *next_nodes[NEXT_NR_NODES];
-@@ -342,6 +482,75 @@ __weak int test_rbtree_next(void)
- 	return rb_destroy(rbtree);
- }
- 
-+struct rb_embed {
-+	u64 pad;
-+	struct rbtree tree;
-+};
-+
-+SEC("syscall")
-+__weak int test_rbtree_embedded(void)
-+{
-+	struct rb_embed __arena *embed;
-+	struct rbtree __arena *rbtree;
-+	struct rbnode __arena *node;
-+	int ret, i;
-+
-+	embed = arena_malloc(sizeof(*embed));
-+	if (!embed)
-+		return 1;
-+
-+	rbtree = &embed->tree;
-+
-+	/* Poison the fields rb_init() must set. */
-+	WRITE_ONCE(rbtree->root, (struct rbnode __arena *)~0ULL);
-+	WRITE_ONCE(rbtree->first, (struct rbnode __arena *)~0ULL);
-+	WRITE_ONCE(rbtree->nr, ~0ULL);
-+
-+	if (rb_init(rbtree, RB_NOALLOC, RB_DUPLICATE))
-+		return 2;
-+
-+	ret = rbtree_check_first(rbtree, 0);
-+	if (ret)
-+		return 10 + ret;
-+
-+	for (i = 0; i < 4 && can_loop; i++) {
-+		node = rb_node_alloc(4 - i, i);
-+		if (!node)
-+			return 3;
-+
-+		if (rb_insert_node(rbtree, node))
-+			return 4;
-+
-+		ret = rbtree_check_first(rbtree, i + 1);
-+		if (ret)
-+			return 20 + ret;
-+	}
-+
-+	if (rb_fini(rbtree) != -EBUSY)
-+		return 7;
-+
-+	for (i = 0; i < 4 && can_loop; i++) {
-+		node = rb_first_lockless(rbtree);
-+		if (!node || node->key != i + 1)
-+			return 5;
-+
-+		if (rb_remove_node(rbtree, node))
-+			return 6;
-+
-+		rb_node_free(node);
-+
-+		ret = rbtree_check_first(rbtree, 3 - i);
-+		if (ret)
-+			return 30 + ret;
-+	}
-+
-+	if (rb_fini(rbtree))
-+		return 8;
-+
-+	arena_free(embed);
-+	return 0;
-+}
-+
- static inline int
- clean_up_noalloc_tree(struct rbtree __arena *rbtree)
- {
-diff --git a/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c b/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c
-index bf39cb2aa751..90fa0036e9d2 100644
---- a/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c
-+++ b/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c
-@@ -15,14 +15,12 @@ static int rbnode_replace(struct rbtree __arena *rbtree,
- 			  struct rbnode __arena *existing,
- 			  struct rbnode __arena *replacement);
- 
--struct rbtree __arena *rb_create(enum rbtree_alloc alloc,
--				 enum rbtree_insert_mode insert)
-+__weak
-+int rb_init(struct rbtree __arena *rbtree, enum rbtree_alloc alloc,
-+	    enum rbtree_insert_mode insert)
- {
--	struct rbtree __arena *rbtree;
+-	alc_pre_init(codec);
 -
--	rbtree = arena_malloc(sizeof(*rbtree));
- 	if (unlikely(!rbtree))
--		return NULL;
-+		return -EINVAL;
+ 	snd_hda_pick_fixup(codec, alc269_fixup_models,
+ 		       alc269_fixup_tbl, alc269_fixups);
+ 	/* FIXME: both TX300 and ROG Strix G17 have the same SSID, and
+@@ -10038,6 +10053,8 @@ static int alc269_probe(struct hda_codec *codec, const struct hda_device_id *id)
  
- 	/*
- 	 * RB_UPDATE overwrites existing values in the nodes, but RB_NOALLOC
-@@ -32,19 +30,47 @@ struct rbtree __arena *rb_create(enum rbtree_alloc alloc,
- 	 */
- 	if (alloc == RB_NOALLOC && insert == RB_UPDATE) {
- 		arena_stderr("WARNING: Cannot combine RB_NOALLOC and RB_UPDATE");
-+		return -EINVAL;
-+	}
-+
-+	WRITE_ONCE(rbtree->root, NULL);
-+	WRITE_ONCE(rbtree->alloc, alloc);
-+	WRITE_ONCE(rbtree->insert, insert);
-+	WRITE_ONCE(rbtree->first, NULL);
-+	WRITE_ONCE(rbtree->nr, 0);
-+
-+	return 0;
-+}
-+
-+struct rbtree __arena *rb_create(enum rbtree_alloc alloc,
-+				 enum rbtree_insert_mode insert)
-+{
-+	struct rbtree __arena *rbtree;
-+
-+	rbtree = arena_malloc(sizeof(*rbtree));
-+	if (unlikely(!rbtree))
-+		return NULL;
-+
-+	if (rb_init(rbtree, alloc, insert)) {
- 		arena_free(rbtree);
- 		return NULL;
- 	}
+ 	snd_hda_apply_fixup(codec, HDA_FIXUP_ACT_PRE_PROBE);
  
--	rbtree->alloc = alloc;
--	rbtree->insert = insert;
--	rbtree->root = NULL;
--
- 	return rbtree;
- }
- 
-+static void rb_set_first(struct rbtree __arena *rbtree,
-+			 struct rbnode __arena *node)
-+{
-+	/*
-+	 * Publish the new leftmost node with release ordering, so a lockless
-+	 * reader that sees it also sees the node's fields.
-+	 */
-+	smp_store_release(&rbtree->first, node);
-+}
++	alc_pre_init(codec);
 +
- __weak
--int rb_destroy(struct rbtree __arena *rbtree)
-+int rb_fini(struct rbtree __arena *rbtree)
+ 	alc_auto_parse_customize_define(codec);
+ 
+ 	if (has_cdefine_beep(codec))
+diff --git a/sound/hda/codecs/realtek/realtek.c b/sound/hda/codecs/realtek/realtek.c
+index bc5226fad..fff177ea7 100644
+--- a/sound/hda/codecs/realtek/realtek.c
++++ b/sound/hda/codecs/realtek/realtek.c
+@@ -223,6 +223,7 @@ EXPORT_SYMBOL_NS_GPL(alc_update_knob_master, "SND_HDA_CODEC_REALTEK");
+ /* Change EAPD to verb control */
+ void alc_fill_eapd_coef(struct hda_codec *codec)
  {
- 	int ret = 0;
++	struct alc_spec *spec = codec->spec;
+ 	int coef;
  
-@@ -63,11 +89,11 @@ int rb_destroy(struct rbtree __arena *rbtree)
- 		 * the now freed nodes. Throw an error instead.
- 		 */
- 		if (rbtree->root) {
--			arena_stderr("WARNING: Destroying RB_NOALLOC tree with > 0 nodes");
-+			arena_stderr("WARNING: Finalizing RB_NOALLOC tree with > 0 nodes");
- 			return -EBUSY;
- 		}
+ 	coef = alc_get_coef0(codec);
+@@ -261,7 +262,8 @@ void alc_fill_eapd_coef(struct hda_codec *codec)
+ 	case 0x10ec0257:
+ 	case 0x10ec0285:
+ 	case 0x10ec0289:
+-		alc_update_coef_idx(codec, 0x36, 1<<13, 0);
++		if (!spec->skip_coef36)
++			alc_update_coef_idx(codec, 0x36, 1<<13, 0);
+ 		fallthrough;
+ 	case 0x10ec0230:
+ 	case 0x10ec0233:
+diff --git a/sound/hda/codecs/realtek/realtek.h b/sound/hda/codecs/realtek/realtek.h
+index de95642bb..37edb1cfd 100644
+--- a/sound/hda/codecs/realtek/realtek.h
++++ b/sound/hda/codecs/realtek/realtek.h
+@@ -86,6 +86,7 @@ struct alc_spec {
+ 	unsigned int gpio_dir;
+ 	unsigned int gpio_data;
+ 	bool gpio_write_delay;	/* add a delay before writing gpio_data */
++	bool skip_coef36;	/* writing COEF 0x36 breaks verb reads */
  
--		goto out;
-+		return 0;
- 	}
- 
- 	while (rbtree->root && can_loop) {
-@@ -76,11 +102,22 @@ int rb_destroy(struct rbtree __arena *rbtree)
- 			break;
- 	}
- 
--out:
--	arena_free(rbtree);
- 	return ret;
- }
- 
-+__weak
-+int rb_destroy(struct rbtree __arena *rbtree)
-+{
-+	int ret;
-+
-+	ret = rb_fini(rbtree);
-+	if (ret)
-+		return ret;
-+
-+	arena_free(rbtree);
-+	return 0;
-+}
-+
- static inline int rbnode_dir(struct rbnode __arena *node)
- {
- 	/* Arbitrarily choose a direction for the root. */
-@@ -249,6 +286,8 @@ int rb_node_insert(struct rbtree __arena *rbtree,
- 
- 	if (!parent) {
- 		rbtree->root = node;
-+		rb_set_first(rbtree, node);
-+		WRITE_ONCE(rbtree->nr, 1);
- 		return 0;
- 	}
- 
-@@ -267,6 +306,10 @@ int rb_node_insert(struct rbtree __arena *rbtree,
- 			if (ret)
- 				return ret;
- 
-+			/* Same key and place, so only the head's identity changes. */
-+			if (rbtree->first == parent)
-+				rb_set_first(rbtree, node);
-+
- 			if (rbtree->alloc == RB_ALLOC)
- 				rb_node_free(parent);
- 
-@@ -284,6 +327,14 @@ int rb_node_insert(struct rbtree __arena *rbtree,
- 	else
- 		parent->right = node;
- 
-+	/*
-+	 * The node is the new head only if it went left of the old one. The
-+	 * rotations below never change which node is leftmost.
-+	 */
-+	if (parent == rbtree->first && parent->left == node)
-+		rb_set_first(rbtree, node);
-+	WRITE_ONCE(rbtree->nr, rbtree->nr + 1);
-+
- 	while (can_loop) {
- 		parent = node->parent;
- 		if (!parent)
-@@ -404,7 +455,7 @@ __weak int rb_least(struct rbtree __arena *rbtree, u64 *key, u64 *value)
- 	if (!rbtree->root)
- 		return -ENOENT;
- 
--	least = rbnode_least(rbtree->root);
-+	least = rbtree->first;
- 	if (key)
- 		*key = least->key;
- 	if (value)
-@@ -601,6 +652,15 @@ int rb_node_remove(struct rbtree __arena *rbtree,
- 	bool is_red;
- 	int dir;
- 
-+	/*
-+	 * Hand the head to its successor before the tree changes. The removal
-+	 * frees @node in an RB_ALLOC tree, so the head must not point to it
-+	 * by then.
-+	 */
-+	if (rbtree->first == node)
-+		rb_set_first(rbtree, rb_next(node));
-+	WRITE_ONCE(rbtree->nr, rbtree->nr - 1);
-+
- 	/* Both children present, replace with next largest key. */
- 	if (node->left && node->right) {
- 		/*
-@@ -827,7 +887,7 @@ int rb_pop(struct rbtree __arena *rbtree, u64 *key, u64 *value)
- 	if (rbtree->alloc != RB_ALLOC)
- 		return -EINVAL;
- 
--	node = rbnode_least(rbtree->root);
-+	node = rbtree->first;
- 	if (unlikely(!node))
- 		return -ENOENT;
- 
+ 	/* mute LED for HP laptops, see vref_mute_led_set() */
+ 	int mute_led_polarity;
 -- 
-2.56.1
+2.53.0
 
