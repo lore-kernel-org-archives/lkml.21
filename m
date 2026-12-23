@@ -1,78 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031164;
-	b=2R+SVEGnE6xg84UGoPCaHeenBzFBPJ7byDnb8rHty4FVtv+JgX5AxhZ4od32dmsa1d56
-	 naMpwH48dIY25c4QpzOGPtI7CctBR23yOlcr3JvsT4YIrVs7HgcNAJ8u+i1v5SvEHPhOU
-	 gaL33ldW+sdmx/yGHwp9VMkYnThEnFTyP9IMPIapOx8M1I3JyYMlUiE1aWUoJqBGXKl8w
-	 jidWKHVIVFyifIKJ7zqpmhKYMhfvvOtkURESYSf6l3vkCpdEVL5H6ANf8cEnXR5+2g5CX
-	 2FbTLhU/mq2yzRvd9St/WpkyJ/8o6POv3aMyDe6klqpiJ2hX8MIRi0QX9wAznvv4E+A==
+	t=1798031161;
+	b=LxthDzcjCm8vVmECrGvbZ2+QTbI8TtWNVFmXExfIV7UuYrfRPaTFH217xovO8U9q4SHL
+	 9oFC+dwJxSGHzwzA2unwDpWxu/smj4AtR4KHt5mW7ngiJPnps4Iv6DJdjnwzEr9XIbU0l
+	 J9bN04LqW10lxHj9qZMKRIjU1jevpScEhkLDDWZ4mNo8xGvGzE8tQxHB9sKyKD74Uf35g
+	 3aPXnA4w4/KbtUL0gJSMjzhilOBaWF/qZsoleOcik3YwWxe7NwcTRdbFmSr8brEcz7Ncm
+	 dl87TzFjsDfPN+T2VbmvpINWYjhaoxdoArKHmGFSo3Nbxt+rIeWgdHcc6L5qzRwrVyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031161;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type;
-	bh=1eRMg8daDLxFgD0IdKs3DpXVIeAnweGtpp2x9bM9J1o=;
-	b=YtILgDfk9Mcy/iw+xmK96xp88eRvnIAIsmyjBU3Mi0enoFI0zfbF6FdDzG+VYNrQIoPY
-	 BQb9oyKqum8Ai0CkCHr6vZGHXM9XSQiB24qh96VP1oxqaw56LuNzw6pmOfTn/Lz9e2Vly
-	 ILPgWln6MQ6KQr88We/+LA7lDMMR885hclnm8gFQvgLSdw31YhgbcJmMblH51eeUHhjDk
-	 /ZMv9S1vpx+yYPDT6Wh40SbbwMp0Yg+20La2wgwQWiL6dxt1kejFIhC6Pw5XH8yijeChF
-	 LvKFo0WYnZcHdI6YS6ix7Mkkp6TioCGjMp89w3uQIjtZpZ7IHinDvNXR5NW8iY9GT+g==
+	bh=y8U0cJBdrr13cHjFgJQric+fbLu6JwrQhvo4gLBKktw=;
+	b=XeiBgm74Sg7oPiFstjMSX3DFU898qvvX1F6KlSD+M4HXGwS7N/brSDnDRDRa+vIE0LtV
+	 abYmTSjrwasYE1Kxazd2wgJ3+PjuNIfQOITBurbFB0KxdWRh4ABJMr+57HJrjXiO56hu6
+	 h7lMA7qJOYlz2kOIL0WyrwreZXDyv5B8+h2tg44LcVfEo4qHPEDnmJvb5aKIKbWWOvycZ
+	 CNkqu1ltMQYI/c5tPv8OBE1Hg+npFXy8634veM1VQnHFeAHMzneqUdx43D+dC44GyqU4a
+	 1sBskzPoHNy6rscwPt8TV5/kdM/vsjDNOhC0GvdeCagROcMdPuBEAgNmBIez3T7ps+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=jZVk3hhF;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=tKlNuv43;
 	arc=none smtp.remote-ip=68.232.154.123
 Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6EF0606A33B;
-	Wed, 23 Dec 2026 13:06:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6EF0606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B1E7606A31F;
+	Wed, 23 Dec 2026 13:06:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B1E7606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=jZVk3hhF
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=tKlNuv43
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1798031163; x=1829567163;
+  t=1798031161; x=1829567161;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=+rDxyRojSlYsSQAyQc1ASEskkOnBlmgOEWBLKBNJRVw=;
-  b=jZVk3hhFnqNLsfsE18LhOobMaNh+GwS7bmK6hfmfgwtABpM3ZwGIHfXZ
-   zRHfCB01JdxyESkV+dAhTRlwVAVXCDdfAhqSfkjNg0HYTzNMt801emDrv
-   CRYhzoLfkkHRbWwGeCPbttJ1p3axuDcyopj8lpbARRRfsIInV2XJ1+vsv
-   jv8/NMRbzK/A1FkSg+oBA65CS6/kQpoqOu460dY9kwWUPUf7VZYzN6lml
-   mOBqMTVBC+zaqdDwcauwdB1QAFE89fH7FQThe9tavxwYOW9PgchoQWGS4
-   OXPvCqETkuSObYeP2NIbDFaHQymoIFfHF2G3qgKo/nuvnMRVojY1a9qwp
+  bh=TGR/63gSB/KPP1AHJR12VYfw6/34kdLCL3Bspj0/1Bg=;
+  b=tKlNuv43XxUqdkDt/fRhuOcmhwU60uYW9tt1dAVOH3e/gXs4N9YnRddc
+   0JzWkxhwsUipFomilMZWfpqQPWqRxBfia9axA56H65MTpXSm/IfBnXya3
+   3iDIB1S6I2l+/l35qcWYZIYlZg1zf2Jv+wnTTPUAttvoVlSY/8XPu9Nie
+   mQDS18WJNeb6Slm8/nICTAKL+zHVnQMbMSQ2rAKQsdzyzr//B/RUpbRoh
+   rx18554DbcBCAzia8LDx1T8h0dLNGSIE9Udmx100HeuJZrKmq/vFClueh
+   l8iqtFMrnvsR7pn5xGn+G8Xn9F6Eo2vjHEw8cBaFamnjXpKijcvxIU+94
    A==;
-X-CSE-ConnectionGUID: DKc7wUQnTQOpPvdweQkqSA==
-X-CSE-MsgGUID: GkLcWLkXTCysOhy7nGGDPA==
+X-CSE-ConnectionGUID: a7avMS5wT8qdtRyzvjulbg==
+X-CSE-MsgGUID: RXWeUEw0QnGElCrv1J2mYQ==
 X-IronPort-AV: E=Sophos;i="6.29,122,1794898800"; 
-   d="scan'208";a="67275649"
+   d="scan'208";a="67275647"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 23 Dec 2026 06:06:03 -0700
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 23 Dec 2026 06:06:00 -0700
 Received: from chn-vm-ex03.mchp-main.com (10.10.85.151) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Wed, 23 Dec 2026 06:06:02 -0700
+ 15.1.2507.58; Wed, 23 Dec 2026 06:05:59 -0700
 Received: from che-ll-i71840.microchip.com (10.10.85.11) by
  chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Wed, 23 Dec 2026 06:06:00 -0700
+ 15.1.2507.58 via Frontend Transport; Wed, 23 Dec 2026 06:05:56 -0700
 From: Balakrishnan Sambath <balakrishnan.s@microchip.com>
 To: <ehristev@kernel.org>
 CC: <linux-media@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
 	<mchehab@kernel.org>, <conor+dt@kernel.org>, <krzk+dt@kernel.org>,
 	<robh@kernel.org>
-Subject: [PATCH v2 03/14] media: microchip-isc: fix DPC black level scale
-Date: Wed, 23 Dec 2026 18:35:44 +0530
-Message-ID: <20261223130555.697160-2-balakrishnan.s@microchip.com>
+Subject: [PATCH v2 02/14] media: microchip-isc: set SAM9X7 maximum resolution per SoC
+Date: Wed, 23 Dec 2026 18:35:43 +0530
+Message-ID: <20261223130555.697160-1-balakrishnan.s@microchip.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261223130555.697160-1-balakrishnan.s@microchip.com>
+In-Reply-To: <20261223130545.696994-1-balakrishnan.s@microchip.com>
 References: <20261223130545.696994-1-balakrishnan.s@microchip.com>
- <20261223130555.697160-1-balakrishnan.s@microchip.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,80 +84,91 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain
 
-isc_sama7g5_config_dpc() writes a fixed BLOFF of 64, the 10-bit black
-level. Derive it from pfe_cfg0_bps: 16 at 8 bits, 64 at 10 bits, 256 at
-12 bits.
+SAM9X7 tops out at 2560x1920, SAMA7G5 at 3264x2464. Take the limits from
+of_device_get_match_data(). of_machine_is_compatible() only checks the
+root node.
 
-ISC_DPC_CFG_BLOFF_MASK is GENMASK(31, 24), but BLOFST is 9 bits at bits
-31 to 23. A 10-bit stream programmed 128 instead of 64.
-
-Add DPC_BLCENABLE to ISC_SAMA7G5_PIPELINE. The mask dropped it, so Y10
-never got black level correction.
-
-Fixes: a911e9274434 ("media: atmel: atmel-isc: add register description for=
- additional modules")
 Co-developed-by: Balamanikandan Gunasundar <balamanikandan.gunasundar@micro=
 chip.com>
 Signed-off-by: Balamanikandan Gunasundar <balamanikandan.gunasundar@microch=
 ip.com>
 Signed-off-by: Balakrishnan Sambath <balakrishnan.s@microchip.com>
 ---
- .../media/platform/microchip/microchip-isc-regs.h  |  4 ++--
- .../platform/microchip/microchip-sama7g5-isc.c     | 14 +++++++++++---
- 2 files changed, 13 insertions(+), 5 deletions(-)
+ .../microchip/microchip-sama7g5-isc.c         | 29 +++++++++++++++----
+ 1 file changed, 24 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/media/platform/microchip/microchip-isc-regs.h b/driver=
-s/media/platform/microchip/microchip-isc-regs.h
-index fe145b142b82..91ad94dcc162 100644
---- a/drivers/media/platform/microchip/microchip-isc-regs.h
-+++ b/drivers/media/platform/microchip/microchip-isc-regs.h
-@@ -114,8 +114,8 @@
- #define ISC_DPC_CFG_GDCCLP_SHIFT	20
- #define ISC_DPC_CFG_GDCCLP_MASK		GENMASK(22, 20)
-=20
--#define ISC_DPC_CFG_BLOFF_SHIFT		24
--#define ISC_DPC_CFG_BLOFF_MASK		GENMASK(31, 24)
-+#define ISC_DPC_CFG_BLOFF_SHIFT		23
-+#define ISC_DPC_CFG_BLOFF_MASK		GENMASK(31, 23)
-=20
- #define ISC_DPC_CFG_BAYCFG_SHIFT	0
- #define ISC_DPC_CFG_BAYCFG_MASK		GENMASK(1, 0)
 diff --git a/drivers/media/platform/microchip/microchip-sama7g5-isc.c b/dri=
 vers/media/platform/microchip/microchip-sama7g5-isc.c
-index 2f4f69b78b5e..57cc00c5593f 100644
+index 31a5681fadcf..2f4f69b78b5e 100644
 --- a/drivers/media/platform/microchip/microchip-sama7g5-isc.c
 +++ b/drivers/media/platform/microchip/microchip-sama7g5-isc.c
-@@ -70,8 +70,8 @@ static const struct isc_xisc_data isc_sam9x7_data =3D {
- };
+@@ -35,6 +35,7 @@
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+ #include <linux/of.h>
++#include <linux/of_device.h>
+ #include <linux/of_graph.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+@@ -53,8 +54,20 @@
+ #include "microchip-isc-regs.h"
+ #include "microchip-isc.h"
+=20
+-#define ISC_SAMA7G5_MAX_SUPPORT_WIDTH   3264
+-#define ISC_SAMA7G5_MAX_SUPPORT_HEIGHT  2464
++struct isc_xisc_data {
++	u32 max_width;
++	u32 max_height;
++};
++
++static const struct isc_xisc_data isc_sama7g5_data =3D {
++	.max_width =3D 3264,
++	.max_height =3D 2464,
++};
++
++static const struct isc_xisc_data isc_sam9x7_data =3D {
++	.max_width =3D 2560,
++	.max_height =3D 1920,
++};
 =20
  #define ISC_SAMA7G5_PIPELINE \
--	(WB_ENABLE | CFA_ENABLE | CC_ENABLE | GAM_ENABLES | CSC_ENABLE | \
--	CBC_ENABLE | SUB422_ENABLE | SUB420_ENABLE)
-+	(DPC_BLCENABLE | WB_ENABLE | CFA_ENABLE | CC_ENABLE | GAM_ENABLES | \
-+	CSC_ENABLE | CBC_ENABLE | SUB422_ENABLE | SUB420_ENABLE)
+ 	(WB_ENABLE | CFA_ENABLE | CC_ENABLE | GAM_ENABLES | CSC_ENABLE | \
+@@ -402,6 +415,7 @@ static int microchip_xisc_probe(struct platform_device =
+*pdev)
+ 	struct isc_device *isc;
+ 	void __iomem *io_base;
+ 	struct isc_subdev_entity *subdev_entity;
++	const struct isc_xisc_data *data;
+ 	int irq;
+ 	int ret;
+ 	u32 ver;
+@@ -449,8 +463,12 @@ static int microchip_xisc_probe(struct platform_device=
+ *pdev)
+ 	isc->gamma_table =3D isc_sama7g5_gamma_table;
+ 	isc->gamma_max =3D 0;
 =20
- /* This is a list of the formats that the ISC can *output* */
- static const struct isc_format sama7g5_controller_formats[] =3D {
-@@ -300,9 +300,17 @@ static void isc_sama7g5_config_dpc(struct isc_device *=
-isc)
- {
- 	u32 bay_cfg =3D isc->config.sd_format->cfa_baycfg;
- 	struct regmap *regmap =3D isc->regmap;
-+	u32 bloff;
+-	isc->max_width =3D ISC_SAMA7G5_MAX_SUPPORT_WIDTH;
+-	isc->max_height =3D ISC_SAMA7G5_MAX_SUPPORT_HEIGHT;
++	data =3D of_device_get_match_data(dev);
++	if (!data)
++		return dev_err_probe(dev, -ENODEV, "no match data\n");
 +
-+	/*
-+	 * The black level is 1/16 of full scale, 64 at 10 bits. The BPS
-+	 * code counts down from 4 at 8 bits to 0 at 12 bits, so the level
-+	 * is 256 >> code, 16 at 8 bits up to 256 at 12 bits.
-+	 */
-+	bloff =3D 256u >> isc->config.sd_format->pfe_cfg0_bps;
++	isc->max_width =3D data->max_width;
++	isc->max_height =3D data->max_height;
 =20
- 	regmap_update_bits(regmap, ISC_DPC_CFG, ISC_DPC_CFG_BLOFF_MASK,
--			   (64 << ISC_DPC_CFG_BLOFF_SHIFT));
-+			   (bloff << ISC_DPC_CFG_BLOFF_SHIFT));
- 	regmap_update_bits(regmap, ISC_DPC_CFG, ISC_DPC_CFG_BAYCFG_MASK,
- 			   (bay_cfg << ISC_DPC_CFG_BAYCFG_SHIFT));
- }
+ 	isc->config_dpc =3D isc_sama7g5_config_dpc;
+ 	isc->config_csc =3D isc_sama7g5_config_csc;
+@@ -625,7 +643,8 @@ static const struct dev_pm_ops microchip_xisc_dev_pm_op=
+s =3D {
+=20
+ #if IS_ENABLED(CONFIG_OF)
+ static const struct of_device_id microchip_xisc_of_match[] =3D {
+-	{ .compatible =3D "microchip,sama7g5-isc" },
++	{ .compatible =3D "microchip,sama7g5-isc", .data =3D &isc_sama7g5_data },
++	{ .compatible =3D "microchip,sam9x7-isc", .data =3D &isc_sam9x7_data },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, microchip_xisc_of_match);
 --=20
 2.34.1
 
