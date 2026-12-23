@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797999065;
-	b=FCnKS7XZh0AaX06kVNW49ULzWYgLKD16d/b/XEvbdDbAzSM0HX9kFKtvGel2ims6zS1P
-	 LofeaBkfGXqsYkw2eo3vcDcy7EqaAceIKmtgfH3xFu/r0zkG3EBi2bBtsWeT5LFEvCe2I
-	 GJtzAJ75d9zsbkGMRR8BtmCn4dm6dsHmyh03Za+vnXRi5OYI6N361bbQiWzvQVsbMGmAi
-	 rkkWG/Mxg2WjImVD1i1lsOBwjr5s26+WcUwYWAjMheaTs6AHpGmznyZfJMYHMtM+lnsEX
-	 epk2skTo6ZzQBCHFkW6TyoAKgABHNnfvAYIHjhVkiQrlANY5d7lwYJ7m7MMEwtAzX0w==
+	t=1797999069;
+	b=hfPyfft5xu716Z9Jq6qs1K/EdlOvUFylIfpbH9EoTtc7XHqmKSL9/GFfP5+b3BWvSxCN
+	 NhvCO5c3b9i/xs/+H49OjhxkVwiCNHXJfEmFwjdaKolVSIYGKExKpAdAApxOoSF9x5+mR
+	 Ori+jtmrNjY2Vc1R7H7LKxFTWRL1k48IOTVPkPELQz3KTS8k4t4W2hpzNQXUK1v6VFOGh
+	 IkVskCLh5TeRXvfwrjigvstbynRqGr2iFQ52OeA4wS52tg362lOqBTQ0ffZDzmJQKpYOD
+	 c7VBB4NgD0xqquVGluI4EZDXRDCnlhvLntxwf0tYwTgDAOUT73vy+XrXz8cE7CrbCww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797999065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797999069;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=1kQKQ9dsxO2/PyiwpAHZphgaNPrI3nXVikY0QV51Eyw=;
-	b=Iquea17A8YUbj4dxe8Mk1C9MVI6klwPWTwInKila2Jvx9z5s1d1Ps/WUaKWzzWfpeUdI
-	 zqCmjtCvTAHLs5ftBFjeWpbYMxB+RTyz5Mb/eOSuikmV8P/uZkMjq6J1CCeAmivJsmhGv
-	 IhPk7FRgo7uZ8EyDly89hPwFF4+Ni0NyBoOtFih5rcWcoPjIBqiglBo7FT13SlSUciyKn
-	 mmSxlYGdwGbp/ZHzKJ+rT7GSlsSWl8wdD1wLYA5dNuAfLeQtBL0uGMJVf52nXzav8fG7X
-	 hEUzp1wB4gNBLZhd1dRMgA/n7UFHJHcVfRFcypwVgchMRtseosjCflZW/9FJ2z1UvgA==
+	bh=v4604AZlQNgF98IHrmcx0lyz5CCxHQyaLgs6ZozO3DU=;
+	b=AYW7yx819H/BixKyMVKTRbnDFgLjqDJZyuflnqxWKp7bshtGEMx/de3yfLcaJ4WiRVF1
+	 M3sj4FpBPWUXkbzXPn6e91+oa0gIRJre+mAQ/zVDYCaOTXm6mBaTS0CPIq+h1utJdb/eW
+	 IeMAiYZFBi73vmob6ZykRnt20jDrnwyE3G8E3ASvqN9NLw4Rz4aT/gz6WIGUOKmFCBIo4
+	 eGQ9JxlLnhI+tMouDamaNZWxMgVuqODHbWi5z655otAEARBY2KFxA1QYPhIbMZ1KlyePt
+	 G9VRX9VA64JIRUKrcPmMOLDgtMbsz3jCLUiPWHvJONYmtB7QWKGvXEwOZlyDMubFaDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eddLxyOk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzKMkwPn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94762606A681;
-	Wed, 23 Dec 2026 04:11:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E04606A6B4;
+	Wed, 23 Dec 2026 04:11:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eddLxyOk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D43EF1F008B5;
-	Wed, 23 Dec 2026 04:11:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzKMkwPn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15C661F00AEC;
+	Wed, 23 Dec 2026 04:11:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797999065;
-	bh=1kQKQ9dsxO2/PyiwpAHZphgaNPrI3nXVikY0QV51Eyw=;
+	s=k20260515; t=1797999069;
+	bh=v4604AZlQNgF98IHrmcx0lyz5CCxHQyaLgs6ZozO3DU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eddLxyOkWRTmpNDUT/h663qCJJrY1fwBb34sdOsyCBsK33a5VgcTrd35zSl1HXjK+
-	 bS5gV3hvJUYiu9JtqrsOZ7dzv6x8cmh6JLiJbepjbxwtq4lNOoo9LyjeV3ADX4pqyS
-	 349Zkmt+YL8mN85aPBcIFk0FGPRGfBAE61JbhJH8ZTPDnMn0/nmMaypEd1RbhaiKXU
-	 tk0LSXcm9Orzo1DcOLTUcMXI5Fe32FwabD1Mn6/IwGySWmrDWQYPh7fsvkcFovXBI5
-	 pp3kBoZkoWWDZrrCWsV+Al7AKBHD8nJUiSQfFsrzsAndCLjrp/0EuaeYtclZ5MQr5N
-	 JS2KCDIrQQUVA==
-Subject: Re: [PATCH net-next v19 08/13] dpll: sit9531x: add support to get and
- set priority on input pins
+	b=dzKMkwPnF5iyfobpFExCNiI/QJr2yCI4lhQP3uuab0Al4lKN/PJ1tCPs3WltfH/dw
+	 lajJXz9CI9+fzhhZedxd4pJ/ilSrCG+JNI3mzS2VPCw2tCEKAxgkorV0dA71V/IZrp
+	 Vbqbr0NL+sUqTiIR/XJgs5jJ0ZVJuzRVgzkqcSAbkoNGihjlA7B+ZyHo5pe0ZmCKr+
+	 By/NZpWjiWEZeGAszrL2NRvUQzFW76p8wEDxe+RdbjCWtjGI+OVX5PGs6wFas7a0ce
+	 TX86nYHLXYOjq6kPWmjN+AghhyqoBV3JGOGyiL3VXEZemInBMuiPNmpeWfPU9iaZvA
+	 1bjc1HaGL5SqA==
+Subject: Re: [PATCH net-next v19 09/13] dpll: sit9531x: add support to get and
+ set frequency on pins
 From: netdev-bot+sashiko@kernel.org
 To: arouhi@sitime.com
 Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
@@ -54,11 +54,11 @@ Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
  Oleg.Zadorozhnyi@devoxsoftware.com, netdev@vger.kernel.org,
  devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 04:11:03 +0000
-Message-ID: <179799906337.179043.13964482582080687634@kernel.org>
-In-Reply-To: <20261218225925.63198-9-arouhi@sitime.com>
-References: <20261218225925.63198-9-arouhi@sitime.com>
-X-sashiko-severity: Medium
+Date: Wed, 23 Dec 2026 04:11:07 +0000
+Message-ID: <179799906760.179043.4398859451521885811@kernel.org>
+In-Reply-To: <20261218225925.63198-10-arouhi@sitime.com>
+References: <20261218225925.63198-10-arouhi@sitime.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -71,129 +71,63 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] When a priority-table commit fails and no write-back is
-  pending, sit9531x_prio_table_commit() (drivers/dpll/sit9531x/core.c,…
+- [Low] dpll: sit9531x: unbounded 500 ms poll retry of 100 ms prg relock
+  sleep
 
 --
 
-dpll: sit9531x: add support to get and set priority on input pins
-
-This adds prio_get and prio_set callbacks for the input pins. The driver
-keeps a configured priority per input and PLL and rebuilds the priority
-table when the input is listed. Table writes now sample the lock state and
-routed source before the forced holdover, and the poll also notifies when
-a pin's priority changes.
-
 > diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c
-> index bbe27afffd62d..92617543098da 100644
 > --- a/drivers/dpll/sit9531x/core.c
 > +++ b/drivers/dpll/sit9531x/core.c
-
-[ ... ]
-
-> @@ -1104,6 +1161,65 @@ static int sit9531x_prio_table_apply(struct sit9531x_dev *sitdev, u8 pll_idx,
->  	return sit9531x_prio_table_commit(sitdev, pll_idx, srcs, false);
->  }
+> @@ -2132,9 +2859,17 @@ static void sit9531x_reselect(struct sit9531x_dev *sitdev, u8 pll_idx)
+>  static bool
+>  sit9531x_dev_chan_states_update(struct sit9531x_dev *sitdev)
+>  {
+> -	bool answered = false;
+> +	bool answered = false, bank;
+>  	int i, rc;
 >  
-
-[ ... ]
-
-> +int sit9531x_input_prio_set(struct sit9531x_dev *sitdev, u8 pll_idx,
-> +			    u8 input_idx, u8 prio)
-> +{
-
-[ ... ]
-
-> +	rc = sit9531x_prio_table_apply(sitdev, pll_idx, chan->prio_mask);
-> +	/* Keep it only if the source is still listed and the table holds it */
-> +	if (rc && (!(chan->prio_mask & BIT(input_idx)) ||
-> +		   !sit9531x_prio_table_held(sitdev, pll_idx,
-> +					     chan->prio_mask))) {
-> +		chan->cfg_prio[input_idx] = old_prio;
-> +		chan->cfg_known = old_known;
-> +	} else if (rc) {
-> +		/* The table took; the poll retries a failed holdover release */
-> +		rc = 0;
+> +	/* Retry pending writes first so the reads below see their result */
+> +	if (sitdev->bank_pending || sitdev->loops_open) {
+> +		bank = sitdev->bank_pending;
+> +		sit9531x_prg_retry(sitdev);
+> +		if (bank && !sitdev->bank_pending)
+> +			dev_info(sitdev->dev, "output divider bank updated\n");
 > +	}
 > +
-> +	return rc;
-> +}
+>  	for (i = 0; i < SIT9531X_NUM_PLLS; i++) {
+>  		sit9531x_table_back_retry(sitdev, i);
+>  		sit9531x_ho_release_retry(sitdev, i);
 
-[Severity: Medium]
-Can cfg_prio and the hardware table get out of step after a failed commit
-here?
+[Severity: Low]
+This calls sit9531x_prg_retry() on every poll tick for as long as
+bank_pending or loops_open stays set. There is no cap and no backoff
+of its own.
 
-When sit9531x_prio_table_commit() fails and no write-back is pending, it
-reads the device table back and records that table as seen. It does not
-reload cfg_prio from it:
+Consider a bus that fails only part of the sequence. For example, the
+divo_old write-back or the UPDATE_NVM_BANK write in
+sit9531x_prg_commit() fails, while the debug key write and the
+LOOP_LOCK write go through. Then bank_pending stays true, and
+sit9531x_prg_relock() still does its msleep(100) with multiop_lock
+held. If any other read on the same tick succeeds,
+sit9531x_dev_periodic_work() resets poll_fails. The poll period then
+never stretches, and the retry repeats every 500 ms indefinitely.
 
-drivers/dpll/sit9531x/core.c:sit9531x_prio_table_commit() {
-    ...
-	} else if (!sit9531x_prio_table_read(sitdev, pll_idx, now)) {
-		sit9531x_prio_mask_build(sitdev, pll_idx, now);
-		memcpy(chan->seen_srcs, now, sizeof(chan->seen_srcs));
-		chan->seen_valid = true;
-	}
-    ...
-}
+That keeps multiop_lock held for 100 ms out of every 500 ms. The
+threaded IRQ handler blocks on it with INTRB masked. A pin get or dump
+blocks on it with dpll_lock held, which also stalls every other DPLL
+device in the system.
 
-The @seen_srcs kernel-doc in core.h calls it the "table last written or
-read into @cfg_prio". The poll reseeds only when the read-back differs from
-it:
-
-drivers/dpll/sit9531x/core.c:sit9531x_chan_state_fetch() {
-    ...
-		if (!chan->seen_valid ||
-		    memcmp(srcs, chan->seen_srcs, sizeof(chan->seen_srcs)))
-			sit9531x_prio_cfg_seed(sitdev, pll_idx, srcs);
-    ...
-}
-
-Suppose an I2C tool rewrites the table after the last poll, so the cached
-prio_srcs is out of date. Then a prio_set or state_set request commits and
-an I2C write fails partway through.
-
-The rollback restores only the slots it wrote, using the old cached
-prio_srcs. So the read-back holds the old cached slots followed by the
-external tool's slots.
-
-That read-back becomes seen_srcs, but cfg_prio is not updated. Every later
-poll then compares equal and never calls sit9531x_prio_cfg_seed().
-
-In sit9531x_input_prio_set(), sit9531x_prio_table_held() then compares the
-table built from cfg_prio with the read-back prio_srcs. It finds a
-difference, restores the old cfg_prio and returns the error, so the
-mismatch stays.
-
-sit9531x_dpll_input_pin_prio_get()->sit9531x_input_prio_get() reports
-cfg_prio to userspace. That value would no longer match the order the
-hardware uses. A source added by the external tool could show as
-DPLL_PIN_STATE_SELECTABLE with a stale or default priority.
-
-The next successful driver write would rebuild the table from the stale
-cfg_prio and undo the external change. That seems to contradict the commit
-message:
-
-  A table rewritten by a profile reload, or by an I2C tool that restores
-  the page select, becomes the new configuration.
-
-The failure-path branch in sit9531x_prio_table_commit() came from the
-previous patch ("dpll: sit9531x: implement input pin state on a DPLL").
-This patch is the first to report cfg_prio through prio_get.
-
-Should that branch also reload cfg_prio from the read-back, as the
-@seen_srcs comment describes?
+Getting there takes a failed privileged frequency set and a bus that
+fails intermittently, so this is not urgent. Could the retry be
+bounded, or backed off independently of poll_fails? Or is the 100 ms
+settling needed on a retry that did not commit a new divider?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218225925.63198-1-arouhi%40sitime.com
