@@ -1,82 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798051213;
-	b=nyjwptKtv+6DWNocl54XOySAE5D4Q26TuU4CKD9+Gwyy2obgNkJn0uA4AY4CvaSIPchE
-	 ryVTarS5AYFKZ8lrgqkVf7aGDQ0YN78WJGSIGl8x7m6mFqsTHJHdx6hjOpkUcV492jTRv
-	 pAfGZtEGN4YYBNe/FMn28p6B+Phoei70S1yfbKS6dAWVXz8+MELwHbjvPl+hJ879ODpfP
-	 5qzz5xqysRY6WY1f9Fh9XDjV/EgqJoXRs/GsHcnTCnN6kiNYKm8xOf1aZC5iGBrUm9VYv
-	 cFnjanMLDepmZ6SrqTrZwx2Y8QV4AG/njtCXbcXHin0sNYfJcoIBbZbf+GHwsoTu4pA==
+	t=1798051365;
+	b=kUVHS4eUpkt9uSx1F+q2OPk5PnnZsmMO+SYBEcZIf1SxG8JwLkh5GHZ0HvLTwlZWYz2C
+	 38xrgWFuHmMC6NUXnb/LN3Es/5rGHwa27wQKz0erATsU/rxfPZGndeLHTTV+mln42u1pM
+	 RTiAkisjGwdw9H5144gwNaw1u+LOA3qq40RLQvgJ9FH8bhdIAGsamvOBF64JZMvdZdzi5
+	 X+M+px2jF6gzKHiXpSzFWLDQn2tgCyd/VXoX7UWQZ3+O0xjsd3iX5S94u9hS3JwAae6OU
+	 tgPHoGLuqI5i5jzHqV6fuguw3RwWvzo5EoVIEQLawOob8EbGLBBDKYvB8DxpDv4sziw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798051213;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=lJFdCdrzSVNOo3/gBQFN7vLRJ9C2/eCQOlIOmm2m+fM=;
-	b=OeuggQG1ggp3orcEqzVXAvX0OExGmKkYZRYScvwQ0kOqRFvG+R6OWkJsEUoEHkHoHUfb
-	 dW8dwR1zkf4fAlM85f7cXdckB4FDtsqx2bqzLAoHYCKZ/sE+/5Z5BKh5sNHtmvkebSder
-	 AkJW+meKFPsSQHoGbNRVGsZyIEw1mu8d9tOAnizMOGTyoeHz2PoCTEqALTmQ92YwcwA3d
-	 WlEtLM7aReyaYDoElAZZK7iEEPEz7CkGFii6ySWep2M4/wA1atRbCptYwa4cxOh9mA9JY
-	 9RjgF4VugDq28PN5UrloSWFQ2bZGcCIk8q6jKOACxMskgvoeNzNjK8fGoNe+l2K+YNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798051365;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=UxZAKyDQS/gQpZcsXQwuhskfFORya1S45cF70ZJIBhs=;
+	b=cGRsK+kati95foGEEXkZwmEA7I3QdjoaH5fcN3Abi7YQbHhuPQPNvPHnpxYnKx0Wl7nN
+	 b86Ww2aBnhk55KlKd7dVacC4ZO7AkDvTKiMKPnC9BnoJFCHD1EhxR6FsKFmCZZDlVywcL
+	 tMbjD/Uo07Q5Efb24KajVCHAcoqYWciyYryzE+gp6gg1TvPWE8400ePFJnIIzTEGKpeGT
+	 kR3G6hy+p38XF+zstk71XdqaT+c2jjaY30wndExpdOYOx26mt+dAlNlNRZhTIavb+SB34
+	 br10WJ4gzPnKCNq3zOYGj+OfRsNriPWOHxxkciXwdUPMr/F8c1e/DS0Reejcf6AOUJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=pAypDIPa;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.200
+Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF3DF606A689;
-	Wed, 23 Dec 2026 18:40:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF3DF606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=pAypDIPa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1798051212; x=1829587212;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=zrCxTRoeYYOC5u4yIFSGFav8477Y0807C86xnVO6YYE=;
-  b=pAypDIPabT8YV62Db5A+2o+jzfFKIQqSTR1m5kCo6tIJwk+WFJH2MeFP
-   rZBrqZnRVo9AzC7ag6giQBiV/zeXvmeYf018FBF/yF44hSDjqht191jr+
-   WzxI1j0fth2jMz0fPEZpD5FWUCOKUSvimuJ/6iqHCDCozu0EZQjN4qMYz
-   /UYfWyDqS6Y0pTB5pIUiQ7MU6KwxApOaZi0ewAETs1G9FMBeyyv+TXSzi
-   IUH5nwOJTRACzAZotEU9HFR+yKqjInSfdYWows/DFPuqjsyktOS5xXL+5
-   XUyi2jxo4Hc8LKLknhlMeqNzJ5ed7cTn9jgOLWfFF7oR2s5fqNK6WuA86
-   g==;
-X-CSE-ConnectionGUID: nGsVssOwQGa99FJRR+Ywnw==
-X-CSE-MsgGUID: pIpxKgD8ROChXUXmpjvbdQ==
-X-IronPort-AV: E=Sophos;i="6.29,123,1794898800"; 
-   d="scan'208";a="68503753"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 23 Dec 2026 11:40:12 -0700
-Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Wed, 23 Dec 2026 11:40:11 -0700
-Received: from ROU-LL-M51280.microchip.com (10.10.85.11) by
- chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Wed, 23 Dec 2026 11:40:08 -0700
-From: Aubin Constans <aubin.constans@microchip.com>
-To: Robert Marko <robert.marko@sartura.hr>, Adrian Hunter
-	<adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>, Claudiu Beznea
-	<claudiu.beznea@tuxon.dev>
-CC: Eugen Hristev <ehristev@kernel.org>, Romain Sioen
-	<romain.sioen@microchip.com>, Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Ludovic Desroches <ludovic.desroches@microchip.com>, Alexandre Belloni
-	<alexandre.belloni@bootlin.com>, Ryan Wanner <ryan.wanner@microchip.com>,
-	<linux-mmc@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, Aubin Constans <aubin.constans@microchip.com>
-Subject: [PATCH v3 1/1] mmc: sdhci-of-at91: disable selectively clocks on pm runtime
-Date: Wed, 23 Dec 2026 19:39:19 +0100
-Message-ID: <20261223183920.421213-2-aubin.constans@microchip.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223183920.421213-1-aubin.constans@microchip.com>
-References: <20261223183920.421213-1-aubin.constans@microchip.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 974D8606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 18:42:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 974D8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-53c4858eb76so765898b6e.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:42:44 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798051363; x=1798656163;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UxZAKyDQS/gQpZcsXQwuhskfFORya1S45cF70ZJIBhs=;
+        b=fQk/nWJZ+W6WUNnlfq+4dUgDWmKVuy/yKq7rseCs0hejuTJJupIlnT2fIXqQiPMCG3
+         7AmIz21Yx+za7P04i+vqix6wRzVHl1lDHAgEDpK96+vNT5WSpasDm84SaLLXaZLOvgDL
+         nY5wH+bPuWx0Ach4Amg81CnXxPjPVMP19lYCNwjTBx8FxvgVMnDWEJ8tsRfVJ1X2BXqC
+         dUcPmDDiM/6OnWOtpapKPHzpdLYj0RL2zhtuwT4fHbBcqk4miu8VN/lvY1JkJkkAxD/N
+         dCuA35TDttkXTy/GXjgC8caYrbHJG6bOufioMA1U3y9pl9DbDyjAAqRSkl+wCNhPJccD
+         0s6g==
+X-Forwarded-Encrypted: i=1; AL+hErHpoCP0CEA0O0bKN5pSDeUH2hAO0uqHwawJMx7ynmSTK29mugnz69XXNRZF1iXA0oSMlXmuCzVIUD1fjEM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjsREZjfLdPQJLyAKHCpDZdDooNmhSdzU+4nGxI9CKkAQYHIjm
+	EYtNltt2rXMCAYlxn7hEQAVFDWkasJvPFt7KHQivSrz1xFLAp7YSeIrYC7m7k/Q/cBaJE5XhLBj
+	8zY4jvM64jl+gJH6zIBJOmdUSnGqS3RQmh6hk7uVk/mqzdlnn97jVbdVc20U=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,159 +58,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+X-Received: by 2002:a05:6808:4fe3:b0:580:4e95:e93b with SMTP id
+ 5614622812f47-5899e5aede7mr5990598b6e.40.1798051363601; Wed, 23 Dec 2026
+ 10:42:43 -0800 (PST)
+Date: Wed, 23 Dec 2026 10:42:43 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2c1623.eb87b31e.378437.0012.GAE@google.com>
+Subject: [syzbot] [bpf?] KMSAN: uninit-value in check_ptr_to_map_access
+From: syzbot <syzbot+b91a44b39eb17d062f5c@syzkaller.appspotmail.com>
+To: andrii@kernel.org, ast@kernel.org, bpf@vger.kernel.org, 
+	daniel@iogearbox.net, eddyz87@gmail.com, emil@etsalapatis.com, 
+	ihor.solodrai@linux.dev, john.fastabend@gmail.com, jolsa@kernel.org, 
+	kafai@fb.com, linux-kernel@vger.kernel.org, martin.lau@linux.dev, 
+	memxor@gmail.com, rdna@fb.com, song@kernel.org, 
+	syzkaller-bugs@googlegroups.com, yonghong.song@linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-From: Claudiu Beznea <claudiu.beznea@microchip.com>
+Hello,
 
-SDMMC run-time clock disabling is not supported in newer SoCs, including
-SAMA7G54, SAMA7D65 and LAN969x.
-Disabling the SDMMC input clocks in sdhci_at91_runtime_suspend() starts by
-disabling "multclk", also referred to as gck, and that may trigger the
-"GCLK cannot be stopped" silicon erratum [1] which leads to unpredictable
-behavior.
+syzbot found the following issue on:
 
-Make the clock disabling scenario conditional:
-- still enabled for the sama5d2 and sam9x60 compatibles (which are all
-  those implemented at present),
-- otherwise avoided by default, for subsequent SoC families.
+HEAD commit:    204d9a62039b Merge tag 'liveupdate-v7.5-rc1' of git://git...
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=14fb9fbb580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=e827de4d0c646b4
+dashboard link: https://syzkaller.appspot.com/bug?extid=b91a44b39eb17d062f5c
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-[1] Microchip document DS80001016:
-https://onlinedocs.microchip.com/oxy/GUID-CFE060D6-6076-46C0-B8FD-60B6DA382A42-en-US-11/GUID-3205B886-CA92-4E43-9495-A4B882B5DBE0.html
+Unfortunately, I don't have any reproducer for this issue yet.
 
-Signed-off-by: Claudiu Beznea <claudiu.beznea@microchip.com>
-[Romain: Fix unbalanced clock activation/deactivation]
-Co-developed-by: Romain Sioen <romain.sioen@microchip.com>
-Signed-off-by: Romain Sioen <romain.sioen@microchip.com>
-[Aubin: Rebase before sama7g5 support and edit the commit msg]
-Signed-off-by: Aubin Constans <aubin.constans@microchip.com>
-Tested-by: Robert Marko <robert.marko@sartura.hr>
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/8ab3b45173a6/disk-204d9a62.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/e76b1142288d/vmlinux-204d9a62.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/1520606c3d42/bzImage-204d9a62.xz
+
+The issue was bisected by AI to:
+
+commit 41c48f3a98231738c5ce79f6f2aa6e40ba924d18
+Author: Andrey Ignatov <rdna@fb.com>
+Date:   Fri Jun 19 21:11:43 2020 +0000
+
+    bpf: Support access to bpf map fields
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=1b4e9fee-b7d8-487f-9074-db0c3e205797
+
+AI-generated root cause summary:
+In check_ptr_to_map_access() (kernel/bpf/verifier.c:6914), the local variable
+`u32 btf_id` is declared uninitialized and passed to btf_struct_access() at line
+6955. When a BPF program reads a scalar field (WALK_SCALAR -> SCALAR_VALUE) or a
+pointer to a non-struct field (WALK_PTR_UNTRUSTED -> PTR_TO_MEM) from a
+CONST_PTR_TO_MAP register, btf_struct_access() returns without writing
+*next_btf_id. check_ptr_to_map_access() then passes the uninitialized btf_id by
+value to mark_btf_ld_reg() at line 6960, triggering a KMSAN uninit-value report
+under CONFIG_KMSAN_CHECK_PARAM_RETVAL=y even though mark_btf_ld_reg() ignores
+btf_id for all types other than PTR_TO_BTF_ID.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=b91a44b39eb17d062f5c
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+b91a44b39eb17d062f5c@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 41c48f3a9823 ("bpf: Support access to bpf map fields")
+
+=====================================================
+BUG: KMSAN: uninit-value in check_ptr_to_map_access+0xe5f/0xec0 kernel/bpf/verifier.c:7456
+ check_ptr_to_map_access+0xe5f/0xec0 kernel/bpf/verifier.c:7456
+ check_mem_access+0x2fb6/0x3ee0 kernel/bpf/verifier.c:7990
+ check_load_mem+0xfbf/0x1a60 kernel/bpf/verifier.c:8107
+ do_check_insn+0x1cae/0x11f00 kernel/bpf/verifier.c:21664
+ do_check_block kernel/bpf/verifier.c:23295 [inline]
+ do_check kernel/bpf/verifier.c:23429 [inline]
+ do_check_common+0xbc2a/0x19140 kernel/bpf/verifier.c:24785
+ do_check_main kernel/bpf/verifier.c:24892 [inline]
+ check_funcs+0xffb/0x2d90 kernel/bpf/verifier.c:25168
+ check_pass kernel/bpf/verifier.c:25186 [inline]
+ do_check_all kernel/bpf/verifier.c:25456 [inline]
+ do_check_mains+0x3760/0xbb20 kernel/bpf/verifier.c:25712
+ bpf_check+0x7637/0x78a0 kernel/bpf/verifier.c:27994
+ bpf_prog_load+0x1f5/0xd70 kernel/bpf/syscall.c:3367
+ __sys_bpf+0x16a4/0x1860 kernel/bpf/syscall.c:6764
+ __do_sys_bpf kernel/bpf/syscall.c:6886 [inline]
+ __se_sys_bpf kernel/bpf/syscall.c:6883 [inline]
+ __x64_sys_bpf+0x111/0x310 kernel/bpf/syscall.c:6883
+ x64_sys_call+0x1203/0x3350 arch/x86/include/generated/asm/syscalls_64.h:322
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Uninit was stored to memory at:
+ check_ptr_to_map_access+0xe58/0xec0 kernel/bpf/verifier.c:7456
+ check_mem_access+0x2fb6/0x3ee0 kernel/bpf/verifier.c:7990
+ check_load_mem+0xfbf/0x1a60 kernel/bpf/verifier.c:8107
+ do_check_insn+0x1cae/0x11f00 kernel/bpf/verifier.c:21664
+ do_check_block kernel/bpf/verifier.c:23295 [inline]
+ do_check kernel/bpf/verifier.c:23429 [inline]
+ do_check_common+0xbc2a/0x19140 kernel/bpf/verifier.c:24785
+ do_check_main kernel/bpf/verifier.c:24892 [inline]
+ check_funcs+0xffb/0x2d90 kernel/bpf/verifier.c:25168
+ check_pass kernel/bpf/verifier.c:25186 [inline]
+ do_check_all kernel/bpf/verifier.c:25456 [inline]
+ do_check_mains+0x3760/0xbb20 kernel/bpf/verifier.c:25712
+ bpf_check+0x7637/0x78a0 kernel/bpf/verifier.c:27994
+ bpf_prog_load+0x1f5/0xd70 kernel/bpf/syscall.c:3367
+ __sys_bpf+0x16a4/0x1860 kernel/bpf/syscall.c:6764
+ __do_sys_bpf kernel/bpf/syscall.c:6886 [inline]
+ __se_sys_bpf kernel/bpf/syscall.c:6883 [inline]
+ __x64_sys_bpf+0x111/0x310 kernel/bpf/syscall.c:6883
+ x64_sys_call+0x1203/0x3350 arch/x86/include/generated/asm/syscalls_64.h:322
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Local variable btf_id created at:
+ check_ptr_to_map_access+0xc8/0xec0 kernel/bpf/verifier.c:7410
+ check_mem_access+0x2fb6/0x3ee0 kernel/bpf/verifier.c:7990
+
+CPU: 1 UID: 0 PID: 8292 Comm: syz.1.941 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+=====================================================
+
+
 ---
- drivers/mmc/host/sdhci-of-at91.c | 48 ++++++++++++++++++++++----------
- 1 file changed, 33 insertions(+), 15 deletions(-)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/drivers/mmc/host/sdhci-of-at91.c b/drivers/mmc/host/sdhci-of-at91.c
-index 8acf2ddf5885..c0e73deed3d9 100644
---- a/drivers/mmc/host/sdhci-of-at91.c
-+++ b/drivers/mmc/host/sdhci-of-at91.c
-@@ -39,6 +39,7 @@ struct sdhci_at91_soc_data {
- 	const struct sdhci_pltfm_data *pdata;
- 	bool baseclk_is_generated_internally;
- 	unsigned int divider_for_baseclk;
-+	bool pm_runtime_disable_clks;
- };
- 
- struct sdhci_at91_priv {
-@@ -149,12 +150,14 @@ static const struct sdhci_pltfm_data sdhci_sama5d2_pdata = {
- static const struct sdhci_at91_soc_data soc_data_sama5d2 = {
- 	.pdata = &sdhci_sama5d2_pdata,
- 	.baseclk_is_generated_internally = false,
-+	.pm_runtime_disable_clks = true,
- };
- 
- static const struct sdhci_at91_soc_data soc_data_sam9x60 = {
- 	.pdata = &sdhci_sama5d2_pdata,
- 	.baseclk_is_generated_internally = true,
- 	.divider_for_baseclk = 2,
-+	.pm_runtime_disable_clks = true,
- };
- 
- static const struct of_device_id sdhci_at91_dt_match[] = {
-@@ -164,7 +167,7 @@ static const struct of_device_id sdhci_at91_dt_match[] = {
- };
- MODULE_DEVICE_TABLE(of, sdhci_at91_dt_match);
- 
--static int sdhci_at91_set_clks_presets(struct device *dev)
-+static int sdhci_at91_set_clks_presets(struct device *dev, bool start_clks)
- {
- 	struct sdhci_host *host = dev_get_drvdata(dev);
- 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
-@@ -175,9 +178,16 @@ static int sdhci_at91_set_clks_presets(struct device *dev)
- 	unsigned int			preset_div;
- 	int				ret;
- 
--	ret = clk_prepare_enable(priv->hclock);
--	if (ret)
--		return ret;
-+	/*
-+	 * Manage clock prepare/enable procedure depending on if the board
-+	 * support runtime clock disabling and if we come from the probing
-+	 * or restoring procedure (for backup+self refresh).
-+	 */
-+	if (start_clks) {
-+		ret = clk_prepare_enable(priv->hclock);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	caps0 = readl(host->ioaddr + SDHCI_CAPABILITIES);
- 	caps1 = readl(host->ioaddr + SDHCI_CAPABILITIES_1);
-@@ -227,13 +237,16 @@ static int sdhci_at91_set_clks_presets(struct device *dev)
- 	writew(SDHCI_AT91_PRESET_COMMON_CONF | preset_div,
- 	       host->ioaddr + SDHCI_PRESET_FOR_DDR50);
- 
--	ret = clk_prepare_enable(priv->mainck);
--	if (ret)
--		goto err_hclock;
-+	/* Same clock management as for hclock */
-+	if (start_clks) {
-+		ret = clk_prepare_enable(priv->mainck);
-+		if (ret)
-+			goto err_hclock;
- 
--	ret = clk_prepare_enable(priv->gck);
--	if (ret)
--		goto err_mainck;
-+		ret = clk_prepare_enable(priv->gck);
-+		if (ret)
-+			goto err_mainck;
-+	}
- 
- 	return 0;
- 
-@@ -269,9 +282,11 @@ static int sdhci_at91_runtime_suspend(struct device *dev)
- 	if (host->tuning_mode != SDHCI_TUNING_MODE_3)
- 		mmc_retune_needed(host->mmc);
- 
--	clk_disable_unprepare(priv->gck);
--	clk_disable_unprepare(priv->hclock);
--	clk_disable_unprepare(priv->mainck);
-+	if (priv->soc_data->pm_runtime_disable_clks) {
-+		clk_disable_unprepare(priv->gck);
-+		clk_disable_unprepare(priv->hclock);
-+		clk_disable_unprepare(priv->mainck);
-+	}
- 
- 	return 0;
- }
-@@ -284,7 +299,7 @@ static int sdhci_at91_runtime_resume(struct device *dev)
- 	int ret;
- 
- 	if (priv->restore_needed) {
--		ret = sdhci_at91_set_clks_presets(dev);
-+		ret = sdhci_at91_set_clks_presets(dev, priv->soc_data->pm_runtime_disable_clks);
- 		if (ret)
- 			return ret;
- 
-@@ -292,6 +307,9 @@ static int sdhci_at91_runtime_resume(struct device *dev)
- 		goto out;
- 	}
- 
-+	if (!priv->soc_data->pm_runtime_disable_clks)
-+		goto out;
-+
- 	ret = clk_prepare_enable(priv->mainck);
- 	if (ret) {
- 		dev_err(dev, "can't enable mainck\n");
-@@ -359,7 +377,7 @@ static int sdhci_at91_probe(struct platform_device *pdev)
- 		return dev_err_probe(&pdev->dev, PTR_ERR(priv->gck),
- 				     "failed to get multclk\n");
- 
--	ret = sdhci_at91_set_clks_presets(&pdev->dev);
-+	ret = sdhci_at91_set_clks_presets(&pdev->dev, true);
- 	if (ret)
- 		return ret;
- 
--- 
-2.43.0
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
