@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798023314;
-	b=eXUityr3X24lbCjQwOT/xQtSUgH8UatPbbV0qCe0IjsuQRZCYq/oTNtrbfs6oJ6P+4gV
-	 dN+w5YpbXJSsuviwzdGGLRQ0+iXg8Jud10kBUEfym7QR0d46DE4Pk//faWo8kgaOC4meY
-	 0pXQYqW7NDRZ4Ujd8WKlUkFZaJGgkp8liA8WOIWL1uNIMZWYlZmSbh7GrO3NtqUv3hZCW
-	 1JtZpG93gM35QFne3bXu6UwfWPpLmp9Cw9aNwhsPwbj0zR4D9uSyB8fOOWeExcwR2Xr7R
-	 4wjLH8smOYlIYunsGIyP8l57fEAQxg8oLiFr16Fo/nteblZ0Au1o36S/3Ko3VWMXulw==
+	t=1798023341;
+	b=k8KfDILiITZ72uNRu+KLYpYUp7BPJ9Opj0EGWBI/QO3uDI+3z7ZfCPgZqx43jXt7buXI
+	 sCaIon6+H5afSY3/Z8MCFyMpF699pCSxKYHnlLwyPgmam0kkqL/e2x+MHNZlVzwdAqKip
+	 fItgLpujP33c41sVKliBMWjtBSkUnV6AayOvuE9n3C0jIcUaKFSShevYKMa3ayTX8Q7NZ
+	 /H3q0UbZfxjbpamxAR7urEERxKn04xpqA1O5dk2IU//aV11eEv8vM5u6gPJ55rscq1+jD
+	 RirxA1GiIixFU6r1XLi75e1nxrblQECANc4jitzQeZKcNR8DHtgeVyD7JdluiN8FNIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798023314;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=a6X20o7rfiu5avLXSdhxzrzIsZXbZLf26ReP0vLy39s=;
-	b=XkQzhdjvQIUH8fTQAWWhKdSNc8xpRdf5739ryJH8lWDgRMEchrBLjDR1ytF7PtN4unjU
-	 yXlvGY7k+cUtdgBjQ1AgdkRpij5XgxiWEcw9ZGa1mfeP2CW/JQbwb31nTkkDP7gXJepie
-	 /Oh/8luogO9oe5Tda+RW2DNe/pzTEQ/b/GtFFqY9wg26Tho2rYg28CUtewavHs/EtzJ/l
-	 Lp4d5g3uTL1XnGEp/jZn3iCQiJd2YgMcNEHEhqQUgt1y8PI9ENS4OniEONh6rgeKyMS1h
-	 f6gEubom8wNHwaNPT91cBbwIbmyt2S3xC7s7g/Yfk5t8U06XOvim2YX+XEt8egN+Ndg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798023341;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4/Wl7IzcnEAx2qftgGJV6b7+k3lM2/Ac6EuhW62YMNk=;
+	b=wrybL0mc9E3yP9dL0s5s2bYz94qNFgpLGkCdSi6wvk+e8pXEqKcZWV4HW4tMwBivIotS
+	 b/nLXKPumQsF8K2StlPUTujzxUru656PcLmR3Y7NSl3K64wOK1zPn8ykhjXdyU1AlTDWY
+	 iDboomVPmdFCW4IZgUWixcJ/0vQP/ercZPbi128bTkEfpw6Jpkp5uvp1GoRxOP40+xkQ3
+	 3kxY7d42cOwdhdGC05kxhtHFLUO4/Wf/INA0dNvTzPu/JV6dlhAQL+67KgkbCLqtxqcb3
+	 Ee4LjhPiujHzZUBn4blNTaN/NGN/U6OEJEm5wydE04t4uJ9U3Cela96NbeY024w76ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=txuicdAF;
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OhigENS6;
+	arc=none smtp.remote-ip=95.215.58.114
+Received: from mta1.migadu.com (out-114.mta1.migadu.com [95.215.58.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 822E2606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:55:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 822E2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 087ED606A336
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:55:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 087ED606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=txuicdAF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=a6X20o7rfiu5avLXSdhxzrzIsZXbZLf26ReP0vLy39s=;
-  b=txuicdAFbNQfCBIFOsi39clfCuIbxpoKh8pOFrKMy3Hz5GUbOQflpYWV
-   Y1jb9hs5v8ADm38s/wC6Ah9crbUf2MTW1EAuRD+6h5Dj095v4e/3P6xyI
-   SRmg/xvkVI2ckhlm02GG5xL1aNP8FMyt+PuvY3nfyBhp6SrJq0ighJc9K
-   E=;
-X-CSE-ConnectionGUID: 4YYPBC2JTj61x1cFiI/wRQ==
-X-CSE-MsgGUID: iBm8kLoARmeo686y5YhCvQ==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,122,1794870000"; 
-   d="scan'208";a="166389400"
-Received: from unknown (HELO [10.20.176.145]) ([193.52.24.23])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 11:54:49 +0100
-Message-ID: <6f95918e-1ecb-453d-a71c-d1af99d8f34a@inria.fr>
-Date: Wed, 23 Dec 2026 11:54:47 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OhigENS6
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ZJgifuNngrQC5X79srT0ZUul/j+mawSQcNA/CAAWW2I=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798023337; v=1; x=1798628137;
+ b=OhigENS6EwiAHw9TtTlWo0RS1Y83JnpuGLsavjGaQ/4olHqG8U47k42DAZ2wYHDVmubxuvxS
+ pNTkno5Tf2KiYELjk1gR3uyeKrKqIcHDmzD6wv+qOy6ixFJV401mn6BzyZ5ZQYplK9vA9DHONd5
+ aa7uMRnv2N/u9vXlNJBxPC9Y=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b7fa573a684096ab;
+	Wed, 23 Dec 2026 10:55:36 +0000
+X-Mizu-Trace-ID: b7fa573a684096ab
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <50128aec-c46a-4637-b8a5-75d6fa438c6c@linux.dev>
+Date: Wed, 23 Dec 2026 18:55:31 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,122 +59,80 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] sched/cache: Fix incorrect accounting of throttled tasks
- in llc_counts
-To: Chen Yu <yu.c.chen@intel.com>
-Cc: Tim Chen <tim.c.chen@linux.intel.com>,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Juri Lelli <juri.lelli@redhat.com>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Dietmar Eggemann <dietmar.eggemann@arm.com>,
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
- K Prateek Nayak <kprateek.nayak@amd.com>, linux-kernel@vger.kernel.org
-References: <20261221162510.429809-1-keisuke.nishimura@inria.fr>
- <ayulgSTJV67dmtoG@chenyu-dev>
-Content-Language: en-US
-From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-In-Reply-To: <ayulgSTJV67dmtoG@chenyu-dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Cc: cui.tao@linux.dev, linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+ loongarch@lists.linux.dev
+Subject: Re: [PATCH 2/5] iommu/loongarch: Add paging domain support
+To: Bibo Mao <maobibo@loongson.cn>, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ Huacai Chen <chenhuacai@kernel.org>
+References: <20261222120057.2134283-1-maobibo@loongson.cn>
+ <20261222120057.2134283-3-maobibo@loongson.cn>
+From: Tao Cui <cui.tao@linux.dev>
+In-Reply-To: <20261222120057.2134283-3-maobibo@loongson.cn>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
+Hi, Bibo,
 
+> +static void iommu_translate_enable(struct loongarch_iommu *iommu)
+> +{
+> +     u32 val;
+> +
+> +     /* Disable */
 
-On 2026/12/23 11:42, Chen Yu wrote:
-> On Mon, Dec 21, 2026 at 05:25:11PM +0100, Keisuke Nishimura wrote:
->> When throttling is activated, a fair task in a runqueue may be
->> !p->se.on_rq.  In the cache-aware scheduling, llc_counts tracks the
->> number of tasks preferable on the LLC. When updating llc_counts,
->> account_mm_sched() does not check p->se.on_rq, so llc_counts is updated
->> wrongly when all of the following happen:
->> 1. On CPU0, current (p) runs out of its bandwidth and is dequeued by
->>     throttle_cfs_rq_work(), but is not switched out yet.
->> 2. Before p is switched out, the period timer on CPU1 calls
->>     update_curr() for p.
->> 3. At that point, p's preferred LLC has changed.
->>
->> Consider the following situation where LLC A has two LLC-preferable
->> tasks (p and the other):
->>
->>    CPU0 (current = p)          CPU1                         llc_counts
->>                                                             [A]  [B]
->>                                                              2    0
->>    throttle_cfs_rq_work()
->>      dequeue_task_fair()
->>        ...
->>        account_llc_dequeue()                                 1    0
->>      resched_curr()
->>
->>    /* p->on_rq == TASK_ON_RQ_QUEUED, !p->se.on_rq */
->>
->>                                distribute_cfs_runtime()
->>                                  update_curr()
->>                                    ...
->>                                    account_mm_sched()
->>                                      account_llc_dequeue()   0    0*
->>                                      p->preferred_llc = B
->>                                      account_llc_enqueue()   0    1*
->>
->>    unthrottle_cfs_rq()
->>      ...
->>      enqueue_task_fair()
->>        ...
->>        account_llc_enqueue()                                 0    2
->>
->> The updates with * should not occur. The resulting counts are (0, 2)
->> instead of (1, 1).
->>
->> Check p->se.on_rq before updating llc_counts in account_mm_sched().
->>
->> This issue was found through random testing. I used coding agents to
->> help write this patch.
->>
->> Fixes: 46afe3af7ead ("sched/cache: Track LLC-preferred tasks per runqueue")
->> Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-> 
-> Ah, this is a window that we missed,
-> 
-> Reviewed-by: Chen Yu <yu.c.chen@intel.com>
-> 
-> As we have received several cache-aware-scheduling fix patches recently, would
-> you mind if we folded your patch into a larger fix series so that it is easier
-> for the maintainer to review?
-> 
+Nit: Enable?
 
-Hi,
+> +     list_del(&dev_data->list);
+> +     info->dev_cnt--;
+> +
+> +     /* Remove device from IOMMU HW */
+> +     loongarch_iommu_update_devtable(dev_data, 0);
+> +     dev_data->iommu_info = NULL;
+> +     loongarch_iommu_unbind_dev(dev_data);
 
-Yes sure. Thank you for your review!
+I noticed that we release the device table slot here but keep
+the domain ID until loongarch_iommu_domain_free().
 
-Best,
-Keisuke
+Given the limit of 16 domain IDs per IOMMU, would it be worth
+releasing the ID when the last device behind this IOMMU is
+detached from the domain? Or is there a reason to keep it
+around?
 
-> thanks,
-> Chenyu
-> 
->> ---
->>   kernel/sched/fair.c | 8 ++++++--
->>   1 file changed, 6 insertions(+), 2 deletions(-)
->>
->> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
->> index ea90e0c3d0ce..38b84437b350 100644
->> --- a/kernel/sched/fair.c
->> +++ b/kernel/sched/fair.c
->> @@ -1929,8 +1929,12 @@ void account_mm_sched(struct rq *rq, struct task_struct *p, s64 delta_exec)
->>   
->>   	mm_sched_llc = get_pref_llc(p, grp);
->>   
->> -	/* task not on rq accounted later in account_entity_enqueue() */
->> -	if (task_running_on_cpu(rq->cpu, p) &&
->> +	/*
->> +	 * Task not on rq accounted later in account_entity_enqueue().
->> +	 * Check p->se.on_rq too, since throttling can clear it while
->> +	 * p->on_rq remains set.
->> +	 */
->> +	if (task_running_on_cpu(rq->cpu, p) && p->se.on_rq &&
->>   	    READ_ONCE(p->preferred_llc) != mm_sched_llc) {
->>   		account_llc_dequeue(rq, p);
->>   		WRITE_ONCE(p->preferred_llc, mm_sched_llc);
->> -- 
->> 2.34.1
->>
+> +     info->id = loongarch_alloc_domain_id(iommu);
+> +     if (info->id == -1) {
+> +             kfree(dom_info);
+> +             kfree(info);
+> +             return NULL;
+> +     }
 
+I wonder if two devices behind the same IOMMU could miss the
+initial lookup when attaching to the same domain concurrently.
+
+If one caller takes the last available ID and adds its entry,
+the other could fail before reaching the second lookup, even
+though it could reuse the existing entry.
+
+Unless I'm missing something, IOMMUFD doesn't serialize such
+attachments across different groups when an HWPT is explicitly
+specified.
+
+Would it make sense to move the ID allocation into the !found
+branch under domain->lock? This would also avoid unnecessary
+ID allocations.
+
+> +     info = loongarch_attach_iommu(ldomain, iommu);
+> +     if (!info) {
+> +             loongarch_iommu_unbind_dev(dev_data);
+> +             pci_err(pdev, "domain attach iommu failed\n");
+> +             return -ENOMEM;
+> +     }
+
+Running out of domain IDs is reported as -ENOMEM here, while
+loongarch_iommu_bind_dev() returns -ENOENT when the device
+table is full.
+
+Would -ENOSPC be more appropriate in both cases, as documented
+for attach_dev() in struct iommu_domain_ops?
+
+Thanks,
+Tao
