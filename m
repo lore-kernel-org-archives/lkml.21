@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798018312;
-	b=u/gUVgnS/17WnWqlUdbs7SaVvGELilL+QoMNpeaSaVJhPucOmLqwoF1PzHToKI68P1TA
-	 I+3zGOq4maOA4lEO+N6Qd6VH8rvFPtTcuNfY4A3cKPCTLfRuWvuSVV+lmY3k+vrRiorz1
-	 p3a8zxDgFVVpAJFfYurtHYkLZP1g2kv7v0mNoRT8jjWwawhHwAH0ijgkOP1/0Gv4FhvkB
-	 UEr6iF5mdFkVm1xR3ppw1JNvwSPxxDQYIOUNqQeSXnJzK/Y4x/lVGgYaC1BUcbDtIaKNe
-	 p4WI6iULAczIb21z2zkeVBKjFbmFamZ1KRgN0gozg0u+LC+hbpOOTbbe3mYwcF5Y+cg==
+	t=1798018315;
+	b=OP/cmNEGR5eXRrVTtKsfeTEm16UPK3Yfqbn6Em1F6rWkOTkm1sO4EwSQ237UjR8M526u
+	 pcRmwwFTF3eRhZfJ7r7f3HWNDc5cI2Qs/GrevapG9EsWzUOgDa+LCLHc4H3rct1ukIqOX
+	 BL6aZG5JA1cFcc7oy2pBVBzggJWjgYdK5rb7SFV4dEpLvVy7cnQvOz1HYJStKc4oCorQo
+	 dQgvX6FGhwZsUkBchn0gN7GCY2XqJaDxX0SkNFJPe1/jLhAO5Zdsg0ChldcCc/fWSYLTv
+	 v5GoAuQl+W15NMdF9hVJPg1adtHI9iQ2dW9jxredXHybkVVm9dlrqmqk3DAXgvOiXOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798018312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798018315;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 X-Encoding:Message-ID:Date:MIME-Version:User-Agent:From:To:Cc:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ToRjn4SB8XFvjb5vlwcjzCnaszDCTCrnVaxD6Atlboo=;
-	b=DalmH3CnngKXKpDpfkkAQP03GLZj/Ns9simqBM04UIToXJ4THXsQl+T21AslwleCpH7r
-	 tM3u7plBh46M90Fbfga/sCNbOPAklD3aPQ/PtEYCVPfX1XyhfZrNq9avA1W7SOIHvSq3a
-	 nNyGa5q6PfUd9mbzEiKym8rMsfmhrLHUquiRS5/HxRox9r8vF4Kro/VjzIvraxBBzV89/
-	 kFhmoWXNpZ9dsB3IOfVKDoW39M/1/z8tEBGg3yuN68FS2jiUSa4r9EUaa0c0bVgS31JD5
-	 pGaJzGw0ISHJUv3PL++mUQjeqeyG1rIP+4d1rpE/JTRRtqoWsL1fjrreYHYm0LpFi6g==
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding;
+	bh=/GWLD72UHjKMXhxMxK16sWbAJq9Uoh9HSC433yriO8k=;
+	b=cwB5CARBVseRC5BF8K9JhGQii5pzqVwh6VINJsBY1DYsNzJwZmAuZ6sgtaUFDoa9Q+TG
+	 DVL42XdtcNDhxVe8dnC8zFWW/XgAXJ8kyjWRjxynmsf0u8sdYLtapg8ACNipqGHeStejE
+	 6UpbZNC1J0CemH/VS/oqf9yaOMO7wqIqeQG8pJWRWjJ7pKbpsAk5GLYAq0sdz0LII4nf+
+	 aqEE0S1E+nCd7yyy5DZmtPdgrSLDzU0kyIGc348/w3RbbYABGaAj6uiEkhG2ZqHTaJ+CA
+	 pyasoHKOLOjjEvZbXzSPyQSWgpCewu6dnuBi9sZNWTxtffSSXdyV7yCsdO/w8QOh5iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iSOWY2gQ;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CzLWfoMJ;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C58DD606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:31:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C58DD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AECB606A69F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:31:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AECB606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iSOWY2gQ
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso15944265e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 01:31:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CzLWfoMJ
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so14967325e9.2
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 01:31:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798018310; x=1798623110; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:subject:cc:to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ToRjn4SB8XFvjb5vlwcjzCnaszDCTCrnVaxD6Atlboo=;
-        b=iSOWY2gQFB7jxs630Y5qydRSW8rljXAz+m8bVYJPZXXixzm6hYKBFIXonumFdeh36u
-         eejs/VhMuPtKd0p9HmreWy4awvRQUgecHMmRttXkwKQA6BZyGW/ERgoZWoRDrunXqDqN
-         VRGXxqSqDboddcohzZuc2mRFVqIpo8kwa1OTQGgm5kmgXH/xJgF/aCi/RHHj959E7wBG
-         wive01R6Ddt46igR2D6gORyHSrcokXcRkmWSCpZAhdOEZHMB+VUPBCc+IhPISzrT9t+F
-         0oee7bB/bkE2n8bP55N8uXz4YaBj5aY3ChIY10yptPDkEolkFOA+v2HywUPTmCARjSsU
-         VWnw==
+        d=gmail.com; s=20260707; t=1798018313; x=1798623113; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:references:in-reply-to
+         :subject:cc:to:from:user-agent:mime-version:date:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=/GWLD72UHjKMXhxMxK16sWbAJq9Uoh9HSC433yriO8k=;
+        b=CzLWfoMJZA2IdJiYbuSTYyk6Z7dABV/dlg63U42877lJrgrJXL/CM9yq1vAMe392/v
+         OR/e7D391Mf6qR4J6XIfudYY+Nq46djurxabzaKx8MIJ70qAJ1rHPr0qXAnmbdUi8o45
+         onHFIxZNsi6BYHQ0R7nYwe3NZ1EiSb/8/S8hOQhT4BuEkQ3vfixq2MkW1eh+y6STlhW4
+         Ptpp5Xd01GV90E2GsuILnRNzlPQq42UCvwWxW80nT5vws8CYMuj6YXibRcv4HK6/zlTI
+         IrBcJHQXv3kRj3HTU06oMxplkJSfoPcYfKusON4wp99sLeCP3SIUpjmpmlJYbriNDFv8
+         0IUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798018310; x=1798623110;
-        h=content-transfer-encoding:content-type:subject:cc:to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ToRjn4SB8XFvjb5vlwcjzCnaszDCTCrnVaxD6Atlboo=;
-        b=PFdhH9owFTk+ak7qX5t0KLaHr87hFSNq9hzRXsLgwUgTcpTXI+3xk/tL5hJMcZQXrU
-         iBTONOEdVau4UOA/tnWKOOYfc65zSf8OZ3ckyT7Q/7o8ZTKDIUcD5aNa8G587wZSAWd/
-         vsTCRcbCyJi1fMqrou0sdQZ8x0aZvPHPK3FuJAXwxvLoyUc4eaHHpLdEh4q9o8zjiwPp
-         xBqrTnKc7041K4YDSDzCw8ajl0/fs/VAwvTrGA02g2ogxiuko4WjP8OnVvx4ya6AO4Zg
-         rxamuS/j/iyUpnLH6Sy0GTonZ96llcCaQD4YVLn3q/BqLorvRR8ywul8wbWqSdeMDjUm
-         pMgQ==
-X-Forwarded-Encrypted: i=1; AL+hErHz95p8zU06aU03MV7+13zbEbQcFHIGxzIKMWpnoib2zeO3+8mNBmNP/NttND78A8wnFaIvYeCW7fu0sEE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKkoxu4kdy+B+8QBqAjr7veif/5Cs6WI3iNr/A5saJdo9MdTv+
-	GRu/YIVQC3vwSICsHNrFKMP9aYupD5zbm+Teq8KVZ+xoXjnvlG9W+vms
-X-Gm-Gg: AZFdTZeY5XKJ4fzLtcVYxxpJVPC96+xU5KIypwC7m714pRzYg8saAbgaTn6rnmbDR+N
-	jWMJpeKUD9/wM+Y7T0LxXCNSN5SkW7kD1eDrpW6lhoTVXafEc1ltrSnvM4RE4nHfPZUPf7W87dn
-	Bf4wwr7VeyiI9x9kKRH8fZ1e0yIse+vso059fmtiaddDl6FpAocGfYs8GvykpKUvkZ99x9WWlS7
-	b1V4nRAtImYtBgshiVEJpKoe54wOSb2l6529bqCFThyHxkin3KHZQuijcrtU6/T9fdbxb3bU/6o
-	JKwYbMN2hdO9XJ37mWzm2Pavk73shyx47XLqXnVjOWxQRepkWoKUc9sxD35KnBDhWW2yZijumhi
-	nORk1m2gvOcfQWyMcatiPbpNGKuow7RLzg+3xW5mO+xHpRJl3xYW79jYKDHnvDk09O5C+DqxFM1
-	jx7KFX5jjGSys9Y5vWnq40G4apOL7mUEKyMF1SdqM/mjj9aCGN5mcaUZ+9aPAEYVk5zMJsG1IUV
-	UMNlo7E3FixcEbh0yNIJaop/KGtIVoXszQBaYvv9VHuKwUPejCvgZu2L1ttWVXrdxEHbpNo8nMa
-	jsNzkN36CHeNX+xO5rt671kdGGTtJBQETRxapBuNg35M2N9qVvsHI8lrjJ2BRWPX3Ts1gdgpoko
-	M8CihA+EOtlQeSScZ+sWRYGDL1eW6Bm6f+Keda5CCm0WSFlB3WkA03RBM87pezGfHdkaNxKwQvv
-	xZc7K4Gjr422PF5RJOkL/FQSBiKgckzoP51ke7dWA3fXOF5dWuZDv0wo5qf4a5/PyMVAhHb/QQu
-	vCCQNo16wDXLYBDXEA=
-X-Received: by 2002:a05:600c:34c3:b0:4bd:a4e3:a6bb with SMTP id 5b1f17b1804b1-4bdcf8be5cemr88322505e9.10.1798018309940;
-        Wed, 23 Dec 2026 01:31:49 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798018313; x=1798623113;
+        h=content-transfer-encoding:content-type:references:in-reply-to
+         :subject:cc:to:from:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/GWLD72UHjKMXhxMxK16sWbAJq9Uoh9HSC433yriO8k=;
+        b=Cc41WQweX3oBHAQ/JPxLp8nZq9sAZwMMfbitl06feROHraFOZSYxjDK390FyxLB1t3
+         3CDQJTkhJktBzEPXew7j0Z2tYHS7uGftbEpngI+kuUKyAwLZKlaYgEaY9/eWJFTMxV5i
+         JXk+ptuuO0lcYPCbObbCne36MuJc/LYYPIaTGHntOi/Iv0KISdZ+GMs0dd3AuG/mIgvZ
+         yHOD1ZAlgjkZ/BEJyJTCgY6zoGrJfw0bdzKuCczFym7Vfrrxq6Ob84SmYSeA6hP6eLIJ
+         MC/7+pa1NssTsMSbrwTxg80sgXVZPB7qlfMKFHd/y7K2T8cxwyXauQizqVCIfZviH82E
+         rAAw==
+X-Forwarded-Encrypted: i=1; AL+hErFzQdXXjpPvLR8INNtnhRSqAYgy7ua6rCqqV1JWXPcGGBOCyNJVJElwEoBscxFrLzEKmgVatKwTOg1ju2A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkWsrKfi1tf2uhR8MbSnTgX9FQaegpWM7k5JfZADsVgL5DrD4z
+	nkGQFPTPFa68EMYjDm/gIQGZvCsoP+y5DiACfDehFcORqYtTYJX4SNg7
+X-Gm-Gg: AZFdTZcEu0Bat9Bj/AuID5BhfO5UCxu5uZ+BxtO3UNR4v5JdEwLYo5IoCMie5GRpp2W
+	458wuYvUbr3v1+yHIx2ByxGRhrMeVy3j0DNbNKXg6qM+F0USDEpV4b+rhkpOZdijDg57M1SELTN
+	eUyjLc0/kwB4v/B6VZQ3wkXfIkxxh5bY5eE24IvThmyFxzjUL+yz0N9m8TorqWDwA9GNl5uo0e4
+	80GcEaGzCr8FLlcqQDqIEeGXyKeOpTKvx5bCcwTNHqRZ4CRd2pGVuU+EM87ptRRU8MhRsNyO07B
+	QtTYVOgJmddmLEyEv5KsbFrgUcfzGOveY03Baorbi285uY7T06Zb315Zsbwk99z93Ga3OivNgkA
+	GN+ptzibtY7nPyBJtLpjexT15nfAPaM2t9xnHyHW1Gubg3ZKoHDqbrzJ8F5TjYp5kGL4i4yF83o
+	w9u0SzORz1P0XenjJfM7rLYJOqdBUftCR4AS//XU6ZGU5elTNuTTH8VBAZDBoMJ+PM0Ega2QtL/
+	HWHjZJs2Aw1EM3dS1RUHIeANaRghLKGWrMuO5PZMGngbZExIcIB3K4w6uQi5Wz/8+/crGY1ovVD
+	mgWKURkQDA9L1czxjDxmkuL7q2CnuUyZHB4a3z5KXVXyV8cBHhL3Lqu/WhqTqvNXALfv1JpSDHF
+	ZOqgOXsDhd/5eliJDPoz3GYyVZ29nM0SXEmb8Gm1vAvI1b2EHWs+OXP9EZMNVYOPNNs2bx2gu/t
+	H5kHlWC2czoez+y6RIwmH5CG3FYO+smxx9PD8+yrva/55P04uxTdItpd8PF62vRVH0xdhS8C2yu
+	j1AAnhfTSRLyQT4WTI=
+X-Received: by 2002:a05:600c:a46:b0:4bb:8711:fcb9 with SMTP id 5b1f17b1804b1-4bdcf8bff3bmr87305915e9.33.1798018312977;
+        Wed, 23 Dec 2026 01:31:52 -0800 (PST)
 Received: from ?IPV6:2a0c:5a82:c806:b800:c90e:9aeb:21de:585b? ([2a0c:5a82:c806:b800:c90e:9aeb:21de:585b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm349330115e9.5.2026.12.23.01.31.49
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm349330115e9.5.2026.12.23.01.31.52
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 01:31:49 -0800 (PST)
+        Wed, 23 Dec 2026 01:31:52 -0800 (PST)
 X-Encoding: 8bit
-Message-ID: <179801817593.382350.17491054554636592651@gmail.com>
+Message-ID: <179801817593.382350.12904699340527986988@gmail.com>
 Date: Wed, 23 Dec 2026 10:29:35 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -97,70 +98,223 @@ User-Agent: Mozilla Thunderbird
 From: Coldboot48 <fpestudios48@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Sebastian Reichel <sre@kernel.org>
 Cc: Aditya Choudhury <mail@inferno0230.in>, Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v5 0/2] Add OPLUS OTG VBUS quirk support
+Subject: [PATCH v5 2/2] power: supply: qcom_battmgr: add OPLUS OTG VBUS quirk
+In-Reply-To: <179801817593.382350.17491054554636592651@gmail.com>
+References: <179801817593.382350.17491054554636592651@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on linux-next next-20261221.
+OnePlus/OPLUS SM8550 charger firmware requires the AP to set vendor USB
+properties 17 (OTG AP enable) and 24 (VBUS regulator enable) before OTG
+host mode works. Add a quirk selected by the board-specific
+"oneplus,salami-pmic-glink" compatible.
 
-Changes in v5:
- - Address the sashiko-bot review of v4:
-   - Handle NOTIF_OTG_ENABLE/DISABLE only on the OPLUS-compatible quirk;
-     other firmware keeps the unknown-notification log.
-   - Serialize the OPLUS setup: enable_worker holds battmgr->lock across
-     the notification request, USB_OTG_AP_ENABLE and the initial VBUS
-     replay, and otg_worker waits for a setup-done flag.
-   - In otg_worker, recheck service_up and read otg_enable under
-     battmgr->lock. Bail out of setup if requesting notifications or
-     enabling the AP fails.
-   - Track a pending-notification flag, clear cached OTG state when the
-     service goes down, and replay VBUS only after an actual notification
-     from the current service session.
-   - Disable OTG VBUS and AP enable in release_client().
-
-Changes in v4:
- - Resend the unmodified series via SMTP: the v3 patches arrived with
-   their long lines hard-wrapped and did not apply. No code changes
-   from v3.
-
-Changes in v3:
- - Resend the whole series after v2 patch 1/2 arrived with its
-   "diff --git" line wrapped and patch 2/2 never reached the list.
-   No code changes from v2.
-
-Changes in v2:
- - Use the board-specific "oneplus,salami-pmic-glink" compatible instead
-   of the boolean qcom,oplus-otg-properties property.
- - Rebase onto next-20261221: BATTMGR_USB_PROPERTY_SET is already handled
-   by the driver and the work items follow the current enable_work life
-   cycle (INIT_WORK + disable_work_sync).
- - Resend without long-line wrapping so the patches apply with git am.
-
-Testing:
- - Patch 2/2 applies (0001+0002) and compiles against next-20261221
-   (qcom_battmgr.o, clang 23.1.5); checkpatch reports 0 errors and
-   0 warnings for both patches.
- - The quirk itself was previously validated on a OnePlus 11 (SM8550,
-   salami) running mainline 7.3.0-rc5: with an OTG adapter and a USB mass
-   storage device attached, the port switched to host mode and xHCI
-   enumerated 058f:6387 (usb-storage, sdg); unplugging it returned the
-   gadget side.
- - The locking, state tracking and teardown changes added in v5 have not
-   been tested on hardware; only compile and checkpatch were run on them.
-
-This series was prepared with the help of an AI coding assistant; the
-submitter reviewed the code and takes responsibility for the submission.
+Send the AP enable during service setup while holding the driver lock, so
+the VBUS worker cannot run before that prerequisite. The worker reads the
+requested VBUS state and rechecks service_up and the setup-done flag under
+the lock. Only a notification received during the current service session
+is replayed, the cached request is cleared when the service goes down, and
+both properties are disabled on unbind. Non-OPLUS firmware keeps the
+original unknown-notification path.
 
 Signed-off-by: Coldboot48 <fpestudios48@gmail.com>
+---
+ drivers/power/supply/qcom_battmgr.c | 120 +++++++++++++++++++++++++++-
+ 1 file changed, 116 insertions(+), 4 deletions(-)
 
-Coldboot48 (2):
-  dt-bindings: soc: qcom: pmic-glink: add OnePlus salami compatible
-  power: supply: qcom_battmgr: add OPLUS OTG VBUS quirk
-
- .../bindings/soc/qcom/qcom,pmic-glink.yaml    |   1 +
- drivers/power/supply/qcom_battmgr.c           | 120 +++++++++++++++++-
- 2 files changed, 117 insertions(+), 4 deletions(-)
-
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index 9015e73..435d509 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
+@@ -89,6 +89,17 @@ enum qcom_battmgr_variant {
+ #define USB_MOISTURE_DET_STS		9
+ #define USB_TEMP			10
+ 
++/*
++ * OnePlus/OPLUS SM8550 charger firmware expects these vendor USB properties
++ * before OTG host mode (VBUS output) can work.
++ */
++#define USB_OTG_AP_ENABLE		17
++#define USB_OTG_VBUS_REGULATOR_ENABLE	24
++
++/* OPLUS charger notifications (values from oplus_battery_sm8550.h). */
++#define NOTIF_OTG_ENABLE		0x50
++#define NOTIF_OTG_DISABLE		0x51
++
+ #define BATTMGR_WLS_PROPERTY_GET	0x34
+ #define BATTMGR_WLS_PROPERTY_SET	0x35
+ #define WLS_ONLINE			0
+@@ -336,6 +347,13 @@ struct qcom_battmgr {
+ 
+ 	struct work_struct enable_work;
+ 
++	/* OPLUS OTG VBUS state requested by the charger firmware (NOTIF_OTG_*). */
++	struct work_struct otg_work;
++	bool otg_enable;
++	bool otg_pending;
++	bool oplus_otg;
++	bool oplus_otg_ready;
++
+ 	/*
+ 	 * @lock is used to prevent concurrent power supply requests to the
+ 	 * firmware, as it then stops responding.
+@@ -1333,6 +1351,18 @@ static void qcom_battmgr_notification(struct qcom_battmgr *battmgr,
+ 	case NOTIF_WLS_PROPERTY:
+ 		power_supply_changed(battmgr->wls_psy);
+ 		break;
++	case NOTIF_OTG_ENABLE:
++	case NOTIF_OTG_DISABLE:
++		if (!battmgr->oplus_otg) {
++			dev_err(battmgr->dev, "unknown notification: %#x\n",
++				notification);
++			break;
++		}
++		WRITE_ONCE(battmgr->otg_enable,
++			   notification == NOTIF_OTG_ENABLE);
++		WRITE_ONCE(battmgr->otg_pending, true);
++		schedule_work(&battmgr->otg_work);
++		break;
+ 	default:
+ 		dev_err(battmgr->dev, "unknown notification: %#x\n", notification);
+ 		break;
+@@ -1739,6 +1769,28 @@ static void qcom_battmgr_callback(const void *data, size_t len, void *priv)
+ 		qcom_battmgr_sm8350_callback(battmgr, data, len);
+ }
+ 
++static void qcom_battmgr_otg_worker(struct work_struct *work)
++{
++	struct qcom_battmgr *battmgr = container_of(work, struct qcom_battmgr, otg_work);
++	bool enable;
++	int ret;
++
++	mutex_lock(&battmgr->lock);
++	if (!READ_ONCE(battmgr->service_up) ||
++	    !READ_ONCE(battmgr->oplus_otg_ready))
++		goto out;
++
++	enable = READ_ONCE(battmgr->otg_enable);
++	ret = qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
++					    USB_OTG_VBUS_REGULATOR_ENABLE,
++					    enable ? 1 : 0);
++	if (ret)
++		dev_warn(battmgr->dev, "failed to %s OTG VBUS: %d\n",
++			 enable ? "enable" : "disable", ret);
++out:
++	mutex_unlock(&battmgr->lock);
++}
++
+ static void qcom_battmgr_enable_worker(struct work_struct *work)
+ {
+ 	struct qcom_battmgr *battmgr = container_of(work, struct qcom_battmgr, enable_work);
+@@ -1750,19 +1802,69 @@ static void qcom_battmgr_enable_worker(struct work_struct *work)
+ 	int ret;
+ 
+ 	mutex_lock(&battmgr->lock);
++	if (!READ_ONCE(battmgr->service_up))
++		goto out;
++
+ 	ret = qcom_battmgr_request(battmgr, &req, sizeof(req));
+-	mutex_unlock(&battmgr->lock);
+-	if (ret)
++	if (ret) {
+ 		dev_err(battmgr->dev, "failed to request power notifications\n");
++		goto out;
++	}
++
++	if (battmgr->oplus_otg) {
++		/*
++		 * OPLUS firmware requires the AP-side OTG enable property before
++		 * it reports an attached OTG adapter through UCSI. Keep @lock
++		 * held so otg_work cannot run before that prerequisite is sent.
++		 */
++		ret = qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
++						    USB_OTG_AP_ENABLE, 1);
++		if (ret) {
++			dev_warn(battmgr->dev, "failed to enable OTG AP: %d\n", ret);
++			goto out;
++		}
++
++		WRITE_ONCE(battmgr->oplus_otg_ready, true);
++
++		/*
++		 * A NOTIF_OTG_ENABLE/DISABLE notification may have arrived before
++		 * the service was up; replay the last requested VBUS state once.
++		 */
++		if (READ_ONCE(battmgr->otg_pending)) {
++			ret = qcom_battmgr_request_property(battmgr,
++							    BATTMGR_USB_PROPERTY_SET,
++							    USB_OTG_VBUS_REGULATOR_ENABLE,
++							    READ_ONCE(battmgr->otg_enable) ? 1 : 0);
++			if (ret)
++				dev_warn(battmgr->dev, "failed to replay OTG VBUS: %d\n",
++					 ret);
++			else
++				WRITE_ONCE(battmgr->otg_pending, false);
++		}
++	}
++out:
++	mutex_unlock(&battmgr->lock);
+ }
+ 
+ static void qcom_battmgr_release_client(void *data)
+ {
+ 	struct qcom_battmgr *battmgr = data;
++	int ret;
+ 
+ 	disable_work_sync(&battmgr->enable_work);
++	disable_work_sync(&battmgr->otg_work);
+ 
+ 	mutex_lock(&battmgr->lock);
++	if (battmgr->oplus_otg && READ_ONCE(battmgr->service_up)) {
++		ret = qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
++						    USB_OTG_VBUS_REGULATOR_ENABLE, 0);
++		if (ret)
++			dev_warn(battmgr->dev, "failed to disable OTG VBUS: %d\n", ret);
++		ret = qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
++						    USB_OTG_AP_ENABLE, 0);
++		if (ret)
++			dev_warn(battmgr->dev, "failed to disable OTG AP: %d\n", ret);
++	}
+ 	battmgr->client_gone = true;
+ 	mutex_unlock(&battmgr->lock);
+ }
+@@ -1772,10 +1874,13 @@ static void qcom_battmgr_pdr_notify(void *priv, int state)
+ 	struct qcom_battmgr *battmgr = priv;
+ 
+ 	if (state == SERVREG_SERVICE_STATE_UP) {
+-		battmgr->service_up = true;
++		WRITE_ONCE(battmgr->service_up, true);
+ 		schedule_work(&battmgr->enable_work);
+ 	} else {
+-		battmgr->service_up = false;
++		WRITE_ONCE(battmgr->service_up, false);
++		WRITE_ONCE(battmgr->oplus_otg_ready, false);
++		WRITE_ONCE(battmgr->otg_pending, false);
++		WRITE_ONCE(battmgr->otg_enable, false);
+ 	}
+ }
+ 
+@@ -1809,6 +1914,12 @@ static int qcom_battmgr_probe(struct auxiliary_device *adev,
+ 		return -ENOMEM;
+ 
+ 	battmgr->dev = dev;
++	/*
++	 * OPLUS quirk (board-specific compatible): the charger firmware requires
++	 * USB properties 17/24 for OTG host mode to work.
++	 */
++	battmgr->oplus_otg = device_is_compatible(dev->parent,
++						  "oneplus,salami-pmic-glink");
+ 
+ 	psy_cfg.drv_data = battmgr;
+ 	psy_cfg.fwnode = dev_fwnode(&adev->dev);
+@@ -1819,6 +1930,7 @@ static int qcom_battmgr_probe(struct auxiliary_device *adev,
+ 	psy_cfg_supply.num_supplicants = 1;
+ 
+ 	INIT_WORK(&battmgr->enable_work, qcom_battmgr_enable_worker);
++	INIT_WORK(&battmgr->otg_work, qcom_battmgr_otg_worker);
+ 	mutex_init(&battmgr->lock);
+ 	init_completion(&battmgr->ack);
+ 
 -- 
 2.56.1
 
