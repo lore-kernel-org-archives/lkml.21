@@ -1,64 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798026747;
-	b=XnGLKdNfPwqpDNFu/tnY+tNb01sGtMu2cOnFa5Dk1aHyTvB5okVy7eRFSnhOrwTmK3+U
-	 wsdXB3HnOFck9uubZ0YaVPP71Oa4ZqItUFdMZe/zYF378aWjp2Tm6TCWeKWcDh0Li4vEy
-	 Z1zMUjqyQfjUADzs9QlKQevZk7lxb1XL6QZdxRw5l8sGzdBPnKt0x45enji2+2rJkayA8
-	 TG7+JK0MviSUQAQaIQPN7mu8lRjV9PsY3XWqlxQM2jDf0M3N5OcPjAnNH2L0+WgqSHryp
-	 hy5gpsQ5W3qF5SCRiayF3RiUIU6OKiQ2tRVQJikYIn2hEP0i5FQdIGQoScHCx5274Ww==
+	t=1798026784;
+	b=06nfwA5JmG4zDzx5mojLqb8DZvH6Up8qPHGbMS7kKBfOoITQ3t12eGn16Y1T0asqGCmJ
+	 45fAHciNa4q4BzGiLlssr7IEqMsyYd36fZBdq2pefVnfd/3TgF5UbiFN6odJut7BoKN/Y
+	 xgyb/5ovRoso5jAx6HpCki1+UHJ9o5Ljj1YCD0ygIYD0viRjzyYykE0fR2/EcyF8PmpzH
+	 sCUQAGxmPVhCyCy0HXML9b2TgWujLzKLjSotwPIb5d4Y7+ZyDerzUdPqz+HAx6KF5KuR1
+	 seXiwLgzAYb7m7zn9ahlHa8B9fgt4k7q3W1gZCBi7x3xxkyKHiGcfmZdNSr7eJ7gBXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798026747;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798026784;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=OtdaxQX9QSnVAkUzMs5uH2EFqepDw+nZpnct+mtvobo=;
-	b=epZ881uQpfkf/f1eF/WZbQZ8+jYBRdr98LlljpCW0pEwp+y5naMRljK1FzB78e48A5KJ
-	 wo+zI8nvSENRM1mn0JisFszUw6wnDA8Kfe0sGP/zA39tXYJAqHsobcPBqCRiks5Ae2fQm
-	 B//V2IbDUjl6aUFQPOsEjaenSDWFc65kw+s3O4wc8mjelt3IG9fnJJqOrReZahmZTdg9o
-	 pSWgrkt8qasNyWQvpfosPUaHyGFC/Ufi0SaIjvj0P+1uxrvq+z6NsuwVcBvG4m5Y8zuSY
-	 m0UgJ9XRt/PYLnLCW7+qde1yeJE4Wf50O2qYyiqW4InatGCBghbALwHIQlTlQPgrXjQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=r1AJMu22V/619BjtiCNYHkjYTbBQW7FlxXV7GIQ/ulA=;
+	b=qpIXUBOY5i0FGZ+l1cwh6FHsaE8UzRTjrM4cSpS6Y7ZJ+WS6YXajpGjNxoOublm8m0Ai
+	 tSi47FO+YqLY7GA5/ahcgDQaGYNQngKHrk//bbo5TXF0cgvsSO1NtpeDCkuXmvaKztBIv
+	 0xvOE6Z7Rw08VBJ+O2G10ECYFcJ34UW+V3SARE59I+OoJ94HhQNDIaKl47vQRISsmXUdE
+	 iKlUZTjyGv8n22dwx+ovZAQ0WpXRzfIP6O5lkUY+PhiH3E1DL0N6mKxpb387ylkovmT4Z
+	 ap50L/5L2S27ze5iF2CT8YrWi8KUhKWWhsuduEWSnkGZZIY2ru0v6NYD6yhHRDVhNjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWfzO8TX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LxUOH27i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 293AF606A31A;
-	Wed, 23 Dec 2026 11:52:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DA9B606A31A;
+	Wed, 23 Dec 2026 11:53:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWfzO8TX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8B2A1F000D9;
-	Wed, 23 Dec 2026 11:52:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LxUOH27i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7186C1F000D9;
+	Wed, 23 Dec 2026 11:53:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798026747;
-	bh=OtdaxQX9QSnVAkUzMs5uH2EFqepDw+nZpnct+mtvobo=;
+	s=k20260515; t=1798026784;
+	bh=r1AJMu22V/619BjtiCNYHkjYTbBQW7FlxXV7GIQ/ulA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AWfzO8TXKCukmppXAs2REuOHKhVBarebj/cQXNpb/k8h58N4Gvdl521AVean1kZM8
-	 iT80kNVFv4wwyqGVZVkH5lSaabIXMqIXko9MjR0kNmu7FAtCM4N3qig3CSn2ibkq8N
-	 xxO6S6Qn2b0R64LHD7RZFQbtCDk894s9ShNZYkfu64AketNb5MTthNI8CBqzZFhg33
-	 lmtckrZTXienWy62DeN1B1ElBcyH22VV17KQD2sakT6Xk5dI5BTonKOGFe9ElB18g4
-	 KjfVhrSVA+1/b1Z7RQtGXjZYTvW3zk9kQ1pkwA56csyRH1/U9pWrANstNMZrH2zRaV
-	 evDZ+yFOMHc2g==
-Date: Wed, 23 Dec 2026 17:22:15 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Michal Wilczynski <m.wilczynski@samsung.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
+	b=LxUOH27ik32VobckDc15G1aOABlfhN8G5pOWy/3Qy/wkTYye4seHevdE/FUKONwlw
+	 abcjM22p3ze07XRvYits7cqupUUFt897pLsMqMtxz5oayV3eJZe77gQhN0+H7Wpk9u
+	 okizg4Z9HmgeN/hYr947KMUh4rTfYWWt6EfnQ3Ct3eIeJX6axkfS+MAJJN3kjvxMM2
+	 EiQJXmXuTJLyhVSPtGvGb40AEgCYMMazSi+UFcCddQ7mPrs77HYfzxp3t48kuPkBIs
+	 DdvQHOYL9ZTLJ4PtSkjExgJj3434tlavGTOqaMxs24lHLocxbJp4Ir8qGTxHEopvhg
+	 OlS4g3jRmssRw==
+Date: Wed, 23 Dec 2026 12:53:01 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Johannes Schneider <johannes.schneider@leica-geosystems.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiko Stuebner <heiko@sntech.de>, Emil Renner Berthing <kernel@esmil.dk>, 
-	Hal Feng <hal.feng@starfivetech.com>, Dominique Belhachemi <db@domibel.de>, 
-	Andy Yan <andyshrk@163.com>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	Marek Szyprowski <m.szyprowski@samsung.com>, Icenowy Zheng <zhengxingda@iscas.ac.cn>, 
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Joshua Peisach <jpeisach@ubuntu.com>
-Subject: Re: [PATCH v8 5/5] MAINTAINERS: Add entries for the Innosilicon and
- JH7110 HDMI PHYs
-Message-ID: <ayu1m6i3u7trLgmg@debian>
-References: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
- <CGME20261124095559eucas1p2b14a7a7741e5a14d56ac9262ab8a919d@eucas1p2.samsung.com>
- <20261124-jh7110-inno-hdmi-phy-v8-5-5e3008122cba@samsung.com>
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
+	Markus Probst <markus.probst@posteo.de>, Linus Walleij <linusw@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, linux-i2c@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/4] dt-bindings: i2c: add NXP SC18IM704 UART to I2C
+ bus bridge
+Message-ID: <20261223-jolly-pelican-of-gallantry-0cfbd1@quoll>
+References: <20261223063303.990787-1-johannes.schneider@leica-geosystems.com>
+ <20261223063303.990787-3-johannes.schneider@leica-geosystems.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,25 +64,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261124-jh7110-inno-hdmi-phy-v8-5-5e3008122cba@samsung.com>
+In-Reply-To: <20261223063303.990787-3-johannes.schneider@leica-geosystems.com>
 
-On Tue, Nov 24, 2026 at 10:54:02AM +0100, Michal Wilczynski wrote:
-
-nit: Add 'PHY driver' at the end of the subject
-
-> Add an entry for the common Innosilicon HDMI PHY library, which the
-> Rockchip and StarFive Innosilicon HDMI PHY drivers share, so that
-> changes to it reach the people who can test it.
+On Wed, Dec 23, 2026 at 06:33:01AM +0000, Johannes Schneider wrote:
+> The SC18IM704 is an I2C bus controller that a host drives over a UART
+> with an ASCII command protocol, and has eight GPIOs, described as a GPIO
+> controller. It is a child of the UART it is connected to.
 > 
-> Add an entry for the StarFive JH7110 HDMI PHY binding and driver, next
-> to the other JH7110 PHY drivers.
+> max-speed caps the baud rate as for any serial device: the bridge is
+> switched to the fastest standard rate its baud rate generator divides
+> exactly, from 9600 up to its maximum of 460800 baud. clock-frequency
+> takes the usual I2C rates up to 400 kHz; the bridge runs at most at
+> 375 kHz, which is used for anything above.
 > 
-> Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+With these two binding patches squashed:
 
-- Mani
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
--- 
-மணிவண்ணன் சதாசிவம்
+Best regards,
+Krzysztof
+
