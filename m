@@ -1,99 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798018833;
-	b=UajdAXXXewx0EswzMHyHPwctJhLcQkXzFuQ4xdeIZWJGrowFlOLwt9AtfH3ANyG16O7g
-	 /zD4nsN1VsE3OZQKM/c5plmB3FKXx2nsSabLm1eiISnvF13hSuazgth3oEvExz0AruA+h
-	 Q5deV82McBrtx0S3/8CbVw3XzGP2c1Ynzn0uWyqogdym3I4MR2lDp3wem5OHfCPFuht3E
-	 cjQLC7qK79U7l8PbKAeQ2hVYOH+0HZv2Snp9J+PW3ULFwQ3ik40RZMBH6OppM2O270rYW
-	 M/5tZkYnWi584vpbMxScVQi6iVGHN6jldEoZ9BHdA8T3ZyskEcJO7wGWkmU+GEQibPg==
+	t=1798019048;
+	b=PjoS9By5iwuTzwW3MMVpO/dXDMVgF1cPrKyflog1JoTcBjiJmJS8v2fYnFhCtQaLwwDH
+	 c2gnJG19/Mb8+0G1/kTPI7SX1JdyrivQ/GFXlPZi1SrvTnPn9nIIyElkGcvAc/s9qv4YK
+	 3iBrLrVyDsa7MMLXDYORL7dq53IRceixWDn19f+KeuPAIHETWZzW3KoOiCeDwqos+tpXQ
+	 GI9ortxeAqNJC6rAX+4T5oVknLndHlYBcKm3wd/9JKizGtgcyrUXKSpQ+jUHuViqGnmct
+	 0CAXj8+IPx34nQ6cC9sHtXC2+3nhXwkOQIZ8dFdYgpvGE/JYP2QOyN6vvPeXGru1VTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798018833;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=Lqw/vAf4UhavjQerkAEULrXqpQ0le/dBn4OzhpZfzaQ=;
-	b=HF+f4cyQhsDfatd8kJR11n26y1UgBvK0GUSq9KtMHgwck3wZSTZNbH7jQlIErcOgqVPW
-	 AxJgysEG7xUhCkBGlviC00bcY1FZRrTrPTeKjB/zrhLRL8iaLkIGCWkKuk8sylhR0JBpE
-	 zgJjv0S43kXuvMX5+YRHqdZXryu4hf4il2Ih1qNivCdbFimhe4J37V+wRuEiiHdQPC+DO
-	 R66e3OHx2vLQq43Dc88K5fvtiH/3Y/BqtLwYi3grgjbvImABjSePXjo8WZ/zv/PPNyOlc
-	 EaN/Oi6lxaa//oNJQP4XE7kAWTVgM5iL3aqJOi/pb2RdDlW8RzFJFlN5uDGIeZOQ+PA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798019048;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=x2Z/8snw51iqYJsoUnG6Lf//e6OUt0XF3C6p4DeAQ7o=;
+	b=x0rboEmbKTBjL/pN01n31vmilFCSdb2z0v2Lsa+fm6UrEjZcsLp5Uf7aRHG5Iwf4TKe0
+	 a+RR4B6tDVTjysz5Q9WKMOwpYuF0MTsSo7Hg60N9mdKiicztxdvfnddsSeFSu4BaBw2rT
+	 tTDL99qr3UqPdSpQsAfqH3c7fpQ4H3yK6c8dzThz+oYViPLXesZwsVpMIbkHkTO6nfTeF
+	 B0GB7mpX65G3s0L4/Ya6XMOyKcdWM268l+KER0tLi3O5/rEmpY4FH2zAXuDBU2DnMiP+x
+	 9ZbY4zq8CoVj/KpYvDM/Gsikg5wog5N85vNgwUwAObKWcEMqlUrYjVlSYOGfFibS3kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c3jlhW9V;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMiuYImh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD946606A333;
-	Wed, 23 Dec 2026 09:40:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD946606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B593606A334
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:44:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c3jlhW9V
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798018833; x=1829554833;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=Lqw/vAf4UhavjQerkAEULrXqpQ0le/dBn4OzhpZfzaQ=;
-  b=c3jlhW9ViAJK1N+pY2kg9orIikJ0WZdZb61U9ZXmm6zfCNRUhMx8qAOe
-   La2TbCTEThw29X5ObunPh1kAO+hdOZqmjB90eQUhdmaYh4HTVqIeCoUTD
-   ixNeH4ulRrhPF+L15vutJUM1pcgJuqVHxXXl+Mo9fPNGN/h8u4beIcXCE
-   JJUVmuImI8IMU2ZFmuW3F1rOjKFrTTBUKEbvQbHZKdPutRhOMrxQoO4RK
-   JdVMeuAP3cNlFwzQu18wXtpWI2t01nJQYyHsGfvL38+c45DjHZmZfsvl1
-   3gIzHmVWYF/6fr9fzeeAAqHFPrQpVFRZfUnpdRUQmMIiiDJ54/JLsbmlh
-   A==;
-X-CSE-ConnectionGUID: 0YigwAFvTcCEViBLCVprhA==
-X-CSE-MsgGUID: HG1XVdZFQoCC4YYYEZVbjw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7135046"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7135046"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 01:40:30 -0800
-X-CSE-ConnectionGUID: STROlphOSiK5Gtvi8phKjQ==
-X-CSE-MsgGUID: gfd6yFTLS9et+I+v4NkiIg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19576477"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by fmviesa007.fm.intel.com with ESMTP; 23 Dec 2026 01:40:25 -0800
-Date: Wed, 23 Dec 2026 17:26:34 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
-Cc: "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
-	"Hansen, Dave" <dave.hansen@intel.com>,
-	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
-	"robin.murphy@arm.com" <robin.murphy@arm.com>,
-	"baolu.lu@linux.intel.com" <baolu.lu@linux.intel.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"binbin.wu@linux.intel.com" <binbin.wu@linux.intel.com>,
-	"mingo@redhat.com" <mingo@redhat.com>,
-	"kas@kernel.org" <kas@kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"Tian, Kevin" <kevin.tian@intel.com>,
-	"joro@8bytes.org" <joro@8bytes.org>,
-	"will@kernel.org" <will@kernel.org>,
-	"hpa@zytor.com" <hpa@zytor.com>,
-	"tglx@kernel.org" <tglx@kernel.org>,
-	"Gao, Chao" <chao.gao@intel.com>, "bp@alien8.de" <bp@alien8.de>,
-	"jgg@ziepe.ca" <jgg@ziepe.ca>, "x86@kernel.org" <x86@kernel.org>
-Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
- stack setup
-Message-ID: <ayuTyichM05fhZkq@yilunxu-OptiPlex-7050>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-4-baolu.lu@linux.intel.com>
- <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
- <732aae60-24d7-4425-8580-3411437ce315@linux.intel.com>
- <d6f53817380cf149684937097cc8b4d527464031.camel@intel.com>
- <ayIMB+bbJw+jVQ4a@yilunxu-OptiPlex-7050>
- <51b1dbc373ef477cb65b57eec5aac6e458ac593b.camel@intel.com>
- <ayVz7vTG8lGPJsrp@yilunxu-OptiPlex-7050>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMiuYImh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B6CC1F000E7
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:44:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798019048;
+	bh=x2Z/8snw51iqYJsoUnG6Lf//e6OUt0XF3C6p4DeAQ7o=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=NMiuYImhBeTs54HQ+6RaF9qIMDnjK8d+QFM2XBGunIJ9XRfp4O/Cw3gVGsgI2foo2
+	 DoCsrRmXM0tGDHiqVV9L92A9RunrOo4yaaOC2yBIC6smz+r6IQKNBVTLpxbTsw8vHg
+	 fe2ohb2nbc/o+KHZvHhpzCGKLiYg9E+RNivO6I23KDv37gGLtacrtc+T/XJ6QQVcyu
+	 l3BGNQI80qeLSIy+9T7hl5kO8bI8qJx9vS5oFcPZotqa++Z0oZ3AHiz+HenKY2HdWh
+	 LTfT3Xs1EUqtv2U39QcgrndSrSZ7P4UZBzHoyYmsF+VC7+GYph/9Z7fhuunglqrWc7
+	 v6Evhrp7nK+Lg==
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94c9138f7edso188085585a.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 01:44:08 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHy64bl8AjJMNoecpWl0Isk9G3weJSqmlulPMw8rnhcVVdis5F64GxNSxbpEH0qQsxEWeYYU5tozcS28Qs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFvBwbGgbscDV4hUpN89QPGzZCwTTeElNU6mUBWEIbY2VwZTddQ
+	zR6daUzQxYG5Igrnx9BygothaaVzI9P6k4jiSyffJXKZcoZBA1lPce6CP8KGjPAl+ACLuRQmXck
+	8fX25pc5A7qbsgMVG7S8pQOqcuNFeXQk=
+X-Received: by 2002:a05:620a:410f:b0:94a:cd97:52d4 with SMTP id
+ af79cd13be357-9562b2686afmr838708285a.20.1798019047380; Wed, 23 Dec 2026
+ 01:44:07 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,101 +59,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayVz7vTG8lGPJsrp@yilunxu-OptiPlex-7050>
+References: <20261223085442.2106710-1-ruanjinjie@huawei.com> <20261223085442.2106710-3-ruanjinjie@huawei.com>
+In-Reply-To: <20261223085442.2106710-3-ruanjinjie@huawei.com>
+From: Barry Song <baohua@kernel.org>
+Date: Wed, 23 Dec 2026 17:43:56 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4yHTNC0RYsHid1sUq7DL=RE=+CsducApHj7qq5Ms00OHw@mail.gmail.com>
+X-Gm-Features: Aa3M54ow7nSyr4Wu1krUc5M_W4pvO-ZG27Ep9mWIVewdbP55JT1g4bw5ZerKGXk
+Message-ID: <CAGsJ_4yHTNC0RYsHid1sUq7DL=RE=+CsducApHj7qq5Ms00OHw@mail.gmail.com>
+Subject: Re: [PATCH -next 2/2] mm: move multi-gen LRU implementation to mm/lru_gen.c
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: akpm@linux-foundation.org, hannes@cmpxchg.org, mhocko@kernel.org, 
+	qi.zheng@linux.dev, shakeel.butt@linux.dev, kasong@tencent.com, 
+	axelrasmussen@google.com, baoquan.he@linux.dev, baolin.wang@linux.alibaba.com, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 19, 2026 at 01:57:02AM +0800, Xu Yilun wrote:
-> On Wed, Dec 16, 2026 at 02:32:53PM +0000, Edgecombe, Rick P wrote:
-> > On Wed, 2026-12-16 at 11:56 +0800, Xu Yilun wrote:
-> > > > 
-> > > > So struct tdx_iommu_mt_param can be broken up into two registers that point
-> > > > at
-> > > > different page array lists.
-> > > 
-> > > Compared to "x pages of 4K", does "x pages of order y" have much use
-> > > cases?
-> > 
-> > It was intended to address this tdx_iommu_mt_param, where the length is encoded
-> > the page list elements. Basically it can cover the case of passing larger
-> > physically contiguous chunks of variable length.
-> > 
-> > >  At least the kernel doesn't have helpers of this kind. So I doubt
-> > > if we really need to define an ABI like that.
-> > > 
-> > > TDH.IOMMU.SETUP is the only case that requires 2 pages of order y. As
-> > > the starter, can we just use 2 registers, instead of one register pointing
-> > > to one container page?  something like:
-> > > 
-> > > 	rdx:	invalidation queue,		a page of order y
-> > > 	r8:	invalidation queue metadata,	a page of order y
-> > > 	r9:	other IOMMU metadata,		HPA_LIST_INFO
-> > 
-> > Hmm, yea that works too. But as a "one struct to meet every use case" thing, it
-> > might be worth making it flexible. Or at least mark some bits reserved so we
-> > could make it flexible in the future.
-> 
-> OK. I think we can extend the HPA_LIST_ENTRY. Define some
-> now-reserved0-bits to indicate the page order, so that it is a superset
-> of the current order-0 HPA_LIST_ENTRY, and can hold future ord-y pages.
-> 
-> The IOMMU_MT is already heading this way, but it defines the bits as
-> "number pages", not page-order:
-> 
-> 	HPA and size of the 1st contiguous buffer page:
-> 	Bits 0-11: NUM_PAGES
-> 	Bits 12-N: HPA
-> 
-> Change the NUM_PAGES fields to PAGE_ORDER (maybe 5 bits are enough),
-> make it the generic HPA_LIST_ENTRY definition. Then TDH.IOMMU.SETUP
-> could use HPA_LIST_INFO as the argument too.
-> 
+On Wed, Dec 23, 2026 at 4:54=E2=80=AFPM Jinjie Ruan <ruanjinjie@huawei.com>=
+ wrote:
 
-I'm also thinking of extending the HPA_LIST_INFO structure to include
-the order field, to indicate that all pages in the list are of that
-order. Making a list of contiguous chunks of variable orders, such as,
+[...]
+> --- /dev/null
+> +++ b/mm/lru_gen.c
+> @@ -0,0 +1,3818 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Multi-gen LRU (MGLRU) implementation.
+> + */
+> +
+> +#include <linux/mm.h>
+> +#include <linux/sched/mm.h>
+> +#include <linux/module.h>
+> +#include <linux/gfp.h>
+> +#include <linux/kernel_stat.h>
+> +#include <linux/swap.h>
+> +#include <linux/pagemap.h>
+> +#include <linux/init.h>
+> +#include <linux/highmem.h>
+> +#include <linux/vmpressure.h>
+> +#include <linux/vmstat.h>
+> +#include <linux/file.h>
+> +#include <linux/writeback.h>
+> +#include <linux/blk_plug.h>
+> +#include <linux/buffer_head.h>
+> +#include <linux/mm_inline.h>
+> +#include <linux/backing-dev.h>
+> +#include <linux/rmap.h>
+> +#include <linux/topology.h>
+> +#include <linux/cpu.h>
+> +#include <linux/cpuset.h>
+> +#include <linux/compaction.h>
+> +#include <linux/notifier.h>
+> +#include <linux/delay.h>
+> +#include <linux/kthread.h>
+> +#include <linux/freezer.h>
+> +#include <linux/memcontrol.h>
+> +#include <linux/migrate.h>
+> +#include <linux/delayacct.h>
+> +#include <linux/sysctl.h>
+> +#include <linux/memory-tiers.h>
+> +#include <linux/oom.h>
+> +#include <linux/folio_batch.h>
+> +#include <linux/prefetch.h>
+> +#include <linux/printk.h>
+> +#include <linux/dax.h>
+> +#include <linux/psi.h>
+> +#include <linux/pagewalk.h>
+> +#include <linux/shmem_fs.h>
+> +#include <linux/ctype.h>
+> +#include <linux/debugfs.h>
+> +#include <linux/khugepaged.h>
+> +#include <linux/rculist_nulls.h>
+> +#include <linux/random.h>
+> +#include <linux/mmu_notifier.h>
+> +#include <linux/parser.h>
+> +#include <linux/swap_ops.h>
+> +
+> +#include <asm/tlbflush.h>
+> +#include <asm/div64.h>
+> +
+> +#include <linux/swapops.h>
+> +#include <linux/sched/sysctl.h>
+> +
+> +#include "internal.h"
+> +#include "memory-failure.h"
+> +#include "page_alloc.h"
+> +#include "swap.h"
+> +#include "vmscan.h"
+> +#include "trace_vmscan.h"
 
-  HPA_LIST_INFO -> HPA_LIST_ENTRYs
-		    entry0: order-2
-		    entry1: order-3
-		    entry2: order-1
-		    ...
+It looks like the entire list of includes has simply been copied from
+vmscan.c. Do we really need all of them in lru_gen.c?
 
-requires complex inputs and setup flow. Without much use cases, it is
-over engineering. Defining the order argument in HPA_LIST_INFO prevents
-people from creating such over-carefully packed ABIs.
+Could you please clean up the unnecessary includes in both
+lru_gen.c and vmscan.c as part of the split?
 
-But the existing HPA_LIST_INFO is running out of bits, according to
-SPEC:
-
-  HPA_LIST_INFO
-  Bits 2:0	FORMAT: Reserved 0
-  Bits 11:3	First entry
-  Bits 51:12	HPA to a list of HPA_LIST_ENTRYs
-  Bits 54:52	Reserved 0
-  Bits 63:55	Last entry
-
-We have only 2 (or only 1?) separate 3-bits fields to use. Not good
-enough to hold the order.
-
-So seems the only chance is still to extend the HPA_LIST_ENTRY:
-For example, an order-2 page list has to be:
-
-  HPA_LIST_INFO -> HPA_LIST_ENTRYs
-		    entry0: order-2
-		    entry1: order-2
-		    entry2: order-2
-		    ...
-
-Try not to create ABIs that contain various ordered pages.
-
-Again the IOMMU_MT could be:
-
-	rdx:	invalidation queue memory	order-y HPA_LIST_INFO (2 order-y entries)
-	r8:	other IOMMU metadata,		order-0 HPA_LIST_INFO
-
-or
-	rdx:	invalidation queue,		a page of order y (a HPA_LIST_ENTRY struct)
-	r8:	invalidation queue metadata,	a page of order y (a HPA_LIST_ENTRY struct)
-	r9:	other IOMMU metadata,		order-0 HPA_LIST_INFO
+Thanks,
+Barry
