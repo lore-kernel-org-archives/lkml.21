@@ -1,103 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798005891;
-	b=elrYWTmzT2M662uz24QXK+UZImPMn0wAq0zIOZIx0hx7bIPWq1B36hfgGSRqCs0ygP03
-	 DkP/YIZphNtHC3O0+YCvJ1Lptc6cihsT/CXxt7GaXTzeH4LKB82cKMeb4Y3RtcvY2iB4+
-	 2/+uYfQg20hKb/HucnXEROybH778VqTTlZBkanEPf5XwHhXVvyjzqkeRr3mvu0fcWbJlw
-	 L/WH9YJgoUPKQ+qa57lTZ5mVagUNdrFnVkU1USc7UCxbJLNqSiWL0BS6vMnm9LvoHEsLP
-	 ainQcWXcMD+700csV2Hck1cib2zctHDwE9sL87a9U5KmT7ZaoD1/A+asUsZ3KZBeQ/w==
+	t=1798006049;
+	b=soMwGf3ekWyLttK0JacD/cFZHWdk5QngXaBuMhYxGYmRii4O5QzLYh55T96xXkCWih1W
+	 36qfcNw0N26nmc0s+0md9Ts3jriFmUPq7x7/dUXWX4afwAJdklTzdWXA9DlRroPLrS8Gb
+	 nWXQZzEhPLwXcSWp+Pk+RcC0+C22uxQ6iHc/5Jl/3aIozx6E31DNha6NV6kyJ/n5v6vnS
+	 SQWEqT+yJghFFOsOryGZCRTL86rrUoN8Dtx5J4xPIbD3tZp5Lne/rRkgNTMt9oKFg1acv
+	 pXvLuLfG2+Z0Fb4zzSy9fKCz8ZQrNDwZqjikkhiQsVADU2QsNWhigjr84nK1b4crtIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798005891;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OU7Q1IkLvH0shzheLgaPrKe3jwHCqcF/7QeTyJtSl4E=;
-	b=Abk/JCO1l+h+m5U+mB/fNyxcJN7Dext0skJCdY8vl7Ptm4O5Bv1baRAAQyZwKvlydIH9
-	 9Z3O+vkgGgk0dO27ok2V/KkOskMM9xp8Z95FseKcH7YStVb7zBAA4vC1uo9EC9ApskWng
-	 ti3+4QXG4pBB3Ki+Z3s6jBYB13nLpMMH51OsbBYphpEOrtXlaomsCj5cFOEAXnNzj08H0
-	 17RMrSzBrkwBq9bMZcJNTVD2+haO+snecMC4tjCotq59cKJP/LppVab8/5MHOhboqJ2dx
-	 ViQ7/tcN+aBx73WvQigYoGZnfPUmVheVCbAttO2MumZrRCX8pZYDEKQyucMjj1ppUXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798006049;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-MTK;
+	bh=CD4RLTtf6eJmBJ91HEQCYs+z4j2fa3DexY0cE0ovIig=;
+	b=a0CJZB+/jDhDKiaJLNo3xSyOXl70RSmnK9gO8rBhropO2ZCEz5FntHQ4v63C+jjkjUB8
+	 BNaEfFyg1klXJeSBdt27e93F2EpCJ8D+Vr7Rl3fwEJ1xAKFoweM6/0rPS1TMkGENnSJeF
+	 /ynj6CM7uxw0+FBCbQfgAHBWlrDTJHngLCXnosOCrhAUaZC7BzNgc6f8NiBsBC2lIPUpY
+	 0zfVk7jyCT/Zh7JunZNXEqSzvhaI5yYxURip4vSVdFPRBm5EGPD3zfs6O7nszb9yHAI8K
+	 IUi+1rHakyLXmnn3X7fuKFsP9huX0ldh4/0eI3imKTsq03XR9OAQNM4Ryxn8lGZMawg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="wCC9EpW/";
-	arc=none smtp.remote-ip=209.85.167.182
-Received: from mail-oi1-f182.google.com (mail-oi1-f182.google.com [209.85.167.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Il+ox07+;
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 044D9606A681
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:04:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 044D9606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2031606A31A;
+	Wed, 23 Dec 2026 06:07:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2031606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wCC9EpW/
-Received: by mail-oi1-f182.google.com with SMTP id 5614622812f47-5876ee16bb9so841132b6e.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:04:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798005890; x=1798610690; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OU7Q1IkLvH0shzheLgaPrKe3jwHCqcF/7QeTyJtSl4E=;
-        b=wCC9EpW/ZB7TkycUBegNVZht6ksztnV6RKn/wwuTuewat0eJJTEEHw9IWvoljUrfJz
-         tNExmO40kt0oxDLGA6Xg0VNxVsc0aTicZUU2FlhIOsf3I6gjWvpvM96o+n/O9z3nv9mT
-         msV0cDEvlkq5szwsnkRiq9pf6N2ER9fGfZWremXSueeyunj10aM8jnUlWvdmci7zTVGL
-         3s4iN7g6AlXr/H5kl6oIWd0TAvNbddfbHjlP1wSCkeThvikHu8sARJfqobeA3e+rrRvz
-         Hnx1rJxQXK6p+7ql48E1IwNLYdcfBJEptu5tUb0tvxIHvMEJX9+70FiGQqwuYOYvBdl5
-         PeeQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798005890; x=1798610690;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OU7Q1IkLvH0shzheLgaPrKe3jwHCqcF/7QeTyJtSl4E=;
-        b=gtjBkfJdIO30/PCYVZAvy/yEMDjOnZfqOkQO7QaZeAoWfFhF0l1WD9QC/lYJuS9wCQ
-         Xj59p1OQXV5jDHegCyegybKmM2mkVaagdwvl4R22jL84zij/mukkC40m70Nqgui1paJF
-         gI8pbjITiq6/z6DEcowIErGQ3XLdi4pFl2LRbtZpAeinMlot3vG1JbV5rKfUEq2U0ksm
-         tPXkmIRS47tyXOC97aepeAW5XK3uNvPTsSji71rHsCXysnEK1fGzqW89u8D5KW+axPbA
-         saTmwuq0adhVuKhW/WWizoNBGHYbe3Bsoaf28YH44yPvCH9zPdpvbDtlYfFw2Qg4hHYG
-         xzOg==
-X-Forwarded-Encrypted: i=1; AL+hErGfld786iz/MyWxuGeICFfwIsn3n4y4gU2F4w97q1eezNrNTbQfhC7tNmEkmtOHANVB9xQKRfZuizZ49/4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF+0T04MkbPBF63wyhheb5OJye3qpeU1PGogt94vfKtnW3Tokv3
-	vMs5XeAD8Qdq6PXzv9fB+scyOGDiKEWik4eZPzC6iqG5vQE3rVP57oz+
-X-Gm-Gg: AZFdTZcxBOO4d4cgWlCOA3hwfcTF1Q9nrj8W8n4Sv9nACwD7h4U7O9nrDwHlTw3RyU6
-	Sf2ETJWcZ8GSF28QlrvPZYLThnwbPCH+9J012YZnyuizz9b4J9DeByRm8ly9oeSd4wtRpt9JLBy
-	zSfRH7RGjcwzeAK/6Em2DXLtDv/Qtdgh0GY8431mz7VQ154c9zbb6a9SQjRVAMCMeq9W6usLUXM
-	DWJQN6+wJvPVrfuf26zpuUUuFicZw71wwkHJK05a9SB9U/6we06XKgPfEwC/29Y1Mpi7cZdeW8Z
-	q2zgAFuCoDnEegNZT5Mgdd250+JwrX9WOj9K1WWVi/F1hVasnTS3xxZVe7/MFwLqEx0faSUWRSx
-	+eKLyovbzAhkqr4gG0NXGtKqmjfZxmCkxr02/svrCYJDVKPNp6GM9o0+CzfvyQkzt2jFypHnLn2
-	lXl9TncOeyktwbYkhSgokqTTjo82RcVaxTiE1m3RhmT/2jBba9/0hNWC4AvDgVU0JM/uZqE/NwF
-	hRr4akjRndnB2Or6M53wly9dvhLaYuJg1BSMPA9FksswK6YpwGtR7eTFZ8n7haE0EvubW83P4Au
-	mjK2DldEYzjuJkGgrdzDrG7ErBFSXiT4dUDHhn4hHtryQaJZ83rLrWVP7HPBS2DY1Q57oPn0O3c
-	Cmgxr2gXZQojq/WjLLxOs/deIxu+/fyszT2Jr2FKTTGMSVuveCD7imyEJLj5b3MZotHUyBRh0CO
-	dRtk5z4HchKp+B
-X-Received: by 2002:a05:6808:bce:b0:587:a8d9:c7d4 with SMTP id 5614622812f47-589a3ea4799mr3274144b6e.10.1798005889939;
-        Tue, 22 Dec 2026 22:04:49 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-5855fce4002sm8851113b6e.0.2026.12.22.22.04.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 22:04:49 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: Gary Yang <gary.yang@cixtech.com>,
-	Fugang Duan <fugang.duan@cixtech.com>,
-	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
-	Joakim Zhang <joakim.zhang@cixtech.com>,
-	Sreeraj S Kurup <sreekuttan2156239@gmail.com>,
-	linux-sound@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH 1/3] ALSA: hda: cix-ipbloq: Free the codecs before the controller
-Date: Wed, 23 Dec 2026 06:04:19 +0000
-Message-ID: <20261223060443.2802765-6-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261223060443.2802765-5-oss.patchbox@gmail.com>
-References: <20261223060443.2802765-5-oss.patchbox@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Il+ox07+
+X-UUID: 1f0a0d40fe9711f1a7aecdb2598be72c-20261223
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=CD4RLTtf6eJmBJ91HEQCYs+z4j2fa3DexY0cE0ovIig=;
+	b=Il+ox07+W1yxmO3VGxcAlvNQnrQdgXcgd6HEfdXOtHp4mUzfItd45UruWip1nKaKaD80u8GgAVQFdLvYu/pSA1LxRJiXtdVzp6i/2vbxvq6NBYB6d2EzWzJsA/KgYKWxHKNryuwEHeqYOvFyAEO9jUn0muyMNhLIZCJzSuBG9fE=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:7ac25da2-5602-4d7e-bfbb-22fb7badab16,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:e8f0ba28-3d5d-44d8-8341-7b56beda557a,B
+	ulkID:nil,BulkQuantity:0,SF:102|136|160|836|865|888|898,TC:-5,Content:0|15
+	|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:
+	nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 1f0a0d40fe9711f1a7aecdb2598be72c-20261223
+Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw02.mediatek.com
+	(envelope-from <ryder.lee@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1176114244; Wed, 23 Dec 2026 14:07:23 +0800
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 23 Dec 2026 14:07:22 +0800
+Received: from mussdccf250.eus.mediatek.inc (10.73.250.250) by
+ mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Wed, 23 Dec 2026 14:07:20 +0800
+From: Ryder Lee <ryder.lee@mediatek.com>
+To: Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>
+CC: <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
+	Sam Shih <sam.shih@mediatek.com>, Ryder Lee <ryder.lee@mediatek.com>
+Subject: [PATCH] dt-bindings: watchdog: add MT7629 TOPRGU resets
+Date: Tue, 22 Dec 2026 22:07:15 -0800
+Message-ID: <6b1007058337bd9b7a8fb49567b6db6396472343.1798005764.git.ryder.lee@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,61 +84,37 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
 
-The driver's remove and probe error paths free the controller before
-snd_card_free() unregisters the codecs. Codec teardown can still send
-verbs through the controller after its CORB/RIRB buffers are freed.
+Add the software reset lines of the MT7629 TOPRGU (watchdog), including
+the connsys (WiFi) and connsys MCU resets.
 
-Let snd_card_free() release the controller along with the codecs. It
-frees the low-level device after the codec devices.
-
-Fixes: d91e9bd10125 ("ALSA: hda: add CIX IPBLOQ HDA controller support")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Signed-off-by: Ryder Lee <ryder.lee@mediatek.com>
 ---
- sound/hda/controllers/cix-ipbloq.c | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ include/dt-bindings/reset/mt7629-resets.h | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/sound/hda/controllers/cix-ipbloq.c b/sound/hda/controllers/cix-ipbloq.c
-index f73d6216bce3..accab933f4b2 100644
---- a/sound/hda/controllers/cix-ipbloq.c
-+++ b/sound/hda/controllers/cix-ipbloq.c
-@@ -284,23 +284,21 @@ static int cix_ipbloq_hda_probe(struct platform_device *pdev)
- 	err = pm_runtime_resume_and_get(hda->dev);
- 	if (err < 0) {
- 		dev_err(hda->dev, "runtime resume and get failed, err = %d\n", err);
--		goto out_free_device;
-+		goto out_free_card;
- 	}
+diff --git a/include/dt-bindings/reset/mt7629-resets.h b/include/dt-bindings/reset/mt7629-resets.h
+index 6bb85734f68d..828919eee298 100644
+--- a/include/dt-bindings/reset/mt7629-resets.h
++++ b/include/dt-bindings/reset/mt7629-resets.h
+@@ -53,6 +53,15 @@
+ #define MT7629_PCIE0_USER_RST			30
+ #define MT7629_PCIE0_PIPE_RST			31
  
- 	err = cix_ipbloq_hda_init(hda, chip, pdev);
- 	if (err < 0)
--		goto out_free_device;
-+		goto out_free_card;
- 
- 	err = cix_ipbloq_hda_probe_codec(hda);
- 	if (err < 0)
--		goto out_free_device;
-+		goto out_free_card;
- 
- 	pm_runtime_put(hda->dev);
- 
- 	return 0;
- 
--out_free_device:
--	snd_device_free(card, chip);
- out_free_card:
- 	snd_card_free(card);
- 
-@@ -310,9 +308,7 @@ static int cix_ipbloq_hda_probe(struct platform_device *pdev)
- static void cix_ipbloq_hda_remove(struct platform_device *pdev)
- {
- 	struct snd_card *card = dev_get_drvdata(&pdev->dev);
--	struct azx *chip = card->private_data;
- 
--	snd_device_free(card, chip);
- 	snd_card_free(card);
- 
- 	pm_runtime_disable(&pdev->dev);
++/* TOPRGU resets */
++#define MT7629_TOPRGU_INFRA_SW_RST		0
++#define MT7629_TOPRGU_ETHDMA_SW_RST		1
++#define MT7629_TOPRGU_DDRPHY_SW_RST		6
++#define MT7629_TOPRGU_INFRA_AO_SW_RST		8
++#define MT7629_TOPRGU_CONN_SW_RST		9
++#define MT7629_TOPRGU_APMIXED_SW_RST		10
++#define MT7629_TOPRGU_CONN_MCU_SW_RST		12
++
+ /* SSUSB Subsystem resets */
+ #define MT7629_SSUSB_PHY_PWR_RST		3
+ #define MT7629_SSUSB_MAC_PWR_RST		4
 -- 
-2.56.1
+2.45.2
 
