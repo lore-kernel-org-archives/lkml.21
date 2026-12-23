@@ -1,100 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798071798;
-	b=Fhr58e313I3+TeEXQ1g3ka9kUdDYHWRREe0JPJZj+htEWEjx1whWAHzVLBVk+KnLpSco
-	 FUnPi+Pph4Qhkzt60qcTe04/cA9gGB2TqcnFwiQIEmtWkyoBRyzhMgUTLwBK8GbbSH9lB
-	 Y9DPX2wg1yDHUM227xzJHQ6ud6nvEofPKB32RkEAjJT4IGunxE24qLVlFx0ouVjBfGaAP
-	 N3KTdKlox4KpkJ5BYv6xwDGrNWU7Wgl5TfgKl+/uC1irEswKjfpimts9yUa2UtB5Ur/ru
-	 rYKmLTQvhyoPubN+M3H1ot8x0YyeiR8hI+sv4KqkDqPMdvp6weULxz+zL7A6FWWaMXQ==
+	t=1798072058;
+	b=c/y7VbNLTnrZwJuGXRdRhgENhhlP6MWSWoseycIoUqN/pPHNK2VFYHX9+sl5XWn2zZ7Z
+	 zwNEedqi1iqXfI4vQaxRugq22TK/7j2g55gy2D1D9/8N7dj8hF/09wPtahbfHVzE6BghG
+	 McWcPR5lI+ky8oGy8/+TVi2VtmBXGRwxbWi4QC5Atz3Zr1YCojB3Lq5aZ++Nsbn+nZNqY
+	 P+m97VVSeaVBuVUgl/fWn5KEtk8Vt/UU0qwg9oXSIbZpeyUQcX2GLbKrZ83BbRFGTOI8H
+	 x7/oKRHn5LLCLqP+pmY/TvWBE34JFgwfkOpHXB0298q1cr21KntfvizRx5nYS58GECA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798071798;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9AtZE7njoqw3EEcbdO/i/HlosGUlgOUOKrSw4mwznAg=;
-	b=ZA9paae6dNBdxpCl4MewetnXpEnosD5iVs5UN11l30Kq+sedu1uo0Y4Vj2yQxOcB05a7
-	 H1ueSZC2bgbjbVkWbbJbBbufT8yD5PnotHCJuqyEbwBcyoNpycZjg00znJ08Aj4M+mAd1
-	 HjnAA/NONFbrIbE0c1MpuxmKbTNwPDV9j5VVIcF+bT7PweDIl1RSpIZU77Qa4ksBxDp3H
-	 nrT6VecCcTPyqfBqCgAgFqsPfvoaQVajYZaebTfwLU6Rh2h8V4n7lNN6FkLyhTB+dDnka
-	 lkDGA+9koYI+IUfGXCwDidKhZOMqGW2qqONY9BcZGJk/JlOvRXqXEA1D9ka1zdtaMhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798072058;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=lPi3qblIIyIzz6ST8tzbatBX/uu6qqs9nCKxjfe4rdw=;
+	b=nUbgScc3CAgiskCHmQZqpZs1X1efIWBbAci9YtylvbO6sCEGD2OFWgd8E1Ln1IzJN/YK
+	 N26JW3IZiaD3eiferOmxFmnzj1qd3DpAbncJKpnQhTynx2MIPZkMe+Rzir5LBCbbeIcp8
+	 J4BBk7TW7nWYu/E5dv65zBoQMVL+gpISXsUJ2UYZeLHsfooULytcIC0nCo5suUK5+lP3g
+	 tinYD+B3NdwhaPKcgflwluKIuZ96FdPcHNs84579G1MtkotlaYOKw4Y3Wg5mzCoHH/KqZ
+	 2D5NFbKJezxPwV4Kle+3j4yVI0tLdHYmMmdkat6/7PmjVYILw2L6KVzc1TabfkJdpPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b="b61AmD/Q";
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=htraQ9iR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D6D7606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:23:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D6D7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 551C8606A31F;
+	Thu, 24 Dec 2026 00:27:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=b61AmD/Q
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-33fb4680717so1385157eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:23:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1798071796; x=1798676596; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9AtZE7njoqw3EEcbdO/i/HlosGUlgOUOKrSw4mwznAg=;
-        b=b61AmD/QnKVK5TX1st5VPt6nzFxu6ZGAqCKGtLMrc+N6hzj79zYgcYDSjXoOW5LZA3
-         tMzgVAcZvgJnNsWoIi5SGmqLrwF5kr/sS9x3Fjppn0TD95Be4NixyOe0d0ai11j3+w2V
-         QjhQ45JVTCTsq1zt5wxhly5ycII7mPYUxjBYw/11CSSRbNpmZxhXLj1ros4HHVqWrx87
-         Q3/Lix3w5WrAimgFCz/U9Tc/+zUD1t1jt6KmS2J8tmg8+V6wfecxWqJU3gATAyv1TB7x
-         kMe/aDdlnKuKY0Z9MaoJ7ZAewaHwWh4ee3WNj3KNXZ2iLiKgTJJX40HGHngGH4UNdl4E
-         neGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798071796; x=1798676596;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9AtZE7njoqw3EEcbdO/i/HlosGUlgOUOKrSw4mwznAg=;
-        b=Fi1ybqG5R7q7be88wrwdB+Lzp4KE5/yvTXJz9kU1T7mNX8Ht/v6wmj0c8c1KyE2hCe
-         92U2dTxkCrkD4y5iZJNkePkgreDXSFTVKUNZD/U3voMHFEN6AF8F+tQT2ptDSlO0dwCf
-         VNd6xybUNglSTbddTBAdO7kx9hWCKzF/7xVxTz6ylWWZKIBdnhA7HS6YfTRlLKj2h3Yc
-         8eXX9I4NbYZ1L9EfcZD55Bhsqg+bj9dRtRhzISr4/VRnWupwsm9LN8h+9kcwR6cZX3R1
-         a5gmJ6tRmjr6UXfkeqZGEsWC3kFWuyUipcHf90oe3KNOlTnrdh597/UqWuAnoM0dgo8R
-         nFOQ==
-X-Forwarded-Encrypted: i=1; AL+hErFwnOKd3qyJaNThY9QTn8X79Dz4l0RB2r/537WnverEGh3AW7LzMSH1qoc96nDK2F3vWmqjHQYIajpTUic=@vger.kernel.org
-X-Gm-Message-State: AB4q+uExB5EKuZ8z91ArE+m4/29n0lN8iEmNXiSeZrGhaHyDQZ6pUK4G
-	0hmHr4eeKva4hDp2yKTqVWzK8ktir2fiNY1t+8e3U0BzK1ksnV/Qgmvady8B0/Aciw==
-X-Gm-Gg: AZFdTZc9Z+S6/264O2yFq/WOWQ+zjJOygFxV+saTDr8Y3f5nodc31pUyBAHOiXhoUZ0
-	IBVDOOVawt3shMOV9IIL9No8FIVmn7P2NxMLDdr7ML9G+M00bgzu7CHZimOPTFwd6DqqCNKkpKt
-	OIO3ON/UnVc72s0tvdRovmJ/yhNq2yP2U66ktmBfzXt1lJkfTFfy2Q4iAbAJ5NmMwSxCz65eykc
-	07ToAx1IAhykMBr4mcPQ9FolJ7QwH/AyavhBBbrNnbnEZknt3WJVNizH3Wmbo/Z9ncBSy2MmKD3
-	Kjh/xc7iOo+jWp/cwOt2qh1uB5aINK0jvfHlWayJtdpYCGNgM0RkGS5MCMeYcuMOmsTZvBAy6ci
-	eXoBTJqybmhQI8HTHysJ/BowBW4pFHRE7GKt7IIVVecp784rU/m9QXWbVdVsMqt/1edW8ECZ3yE
-	bY2XB/FXvtbp9jX69Za4gR674zO3qcXJqu8NJWsjuK+uScfzCBoeSZVxV6fJkwci1eZz2EripPQ
-	OCepEp4HQk4k2Ht5C+086ZabLpC7WAa1jaCvfyluxXL/04363KdSKMJRBWVF+2EY1Q1sg1LRzU7
-	Elm1PJgWMGKGNOgf8BKIWHds+1IRhqNByRPbnSAMASN8M5BWX5eVgvnGMhUBp10NfRlJ40cURPr
-	OG6tDm3Vlth0=
-X-Received: by 2002:a05:7300:50a:b0:385:ce95:2e14 with SMTP id 5a478bee46e88-38b27b0042amr9981639eec.30.1798071796321;
-        Wed, 23 Dec 2026 16:23:16 -0800 (PST)
-Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18c351sm44100988c88.3.2026.12.23.16.23.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 16:23:16 -0800 (PST)
-From: Xiang Mei <xmei5@asu.edu>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Cc: Felix Fietkau <nbd@nbd.name>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	co+827bbd373380a2af@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: gso: fall back to skb_segment for a misplaced csum_start
-Date: Wed, 23 Dec 2026 17:23:14 -0700
-Message-ID: <20261224002314.3266624-1-xmei5@asu.edu>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=htraQ9iR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C96F51F000D9;
+	Thu, 24 Dec 2026 00:27:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798072058;
+	bh=lPi3qblIIyIzz6ST8tzbatBX/uu6qqs9nCKxjfe4rdw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=htraQ9iRzfnktc0HTo/SH3DOCPQCNOOe9cjidcpyFSmhAgAb2udJSfqqdrZk490ku
+	 A6TYdD7oyAAMhM4eRVe/KlNLpGDCdZLrhFbY4a7Vl8uNHe1cJtbcYXnITpwILdXcN4
+	 eIiYaAKnC5Lq7KsliYmhnkYBpAl4YrCclUxRreXqSjRN6iUwUvHgKWmj6nhw2ZCscz
+	 8Az112BR+42v2AzDwbUrcla3bVo0OJM95sSaL7g/cjWRjAB447OMdmpRhihEWEEKtx
+	 oxrhuxY+4Ke6SoEozFsi3bof4pWwB7yeSZ0j3NkZTq8vhspHlE6S/xjZYTy97tXYD9
+	 BOAjxRRzgKjzQ==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id D80583C1C970;
+	Thu, 24 Dec 2026 00:27:35 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, 
+ Mehmet Fide <mehmet.fide@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ mehmet.fide@screeningeagle.com
+In-Reply-To: <20261210132317.3605139-1-mehmet.fide@gmail.com>
+References: <20261210132317.3605139-1-mehmet.fide@gmail.com>
+Subject: Re: [PATCH 0/3] ASoC: nau8810: PLL fixes on top of the MCLK series
+Message-Id: <179805627275.962067.4389286799122502840.b4-ty@b4>
+Date: Wed, 23 Dec 2026 20:04:32 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,91 +66,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1814; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=A/hnNWlcnOAfYj4tf3gH5H2QgVeEQ0m/goGbgB3HoWE=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ10r6buYX3t12cfmi+sw9/1yKl44dvnN93XC5tpn1Z8
+ 16u5+8UO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRKQ8Y/tefMcm+f6if+bKc
+ est5pU3bFLomCgYs1+TcxFDzvvc4929Ghp0zspztdcvXFqV9FAzo3Vq7OfHLgS8hmi33+wTtdm3
+ awg4A
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-For a CHECKSUM_PARTIAL skb, csum_start is whatever the source put
-there: skb_partial_csum_set() accepts any value that fits the linear
-area, so it need not point at the transport header, which is the
-contract the rest of the stack assumes.  skb_segment_list() copies it
-from the head skb onto every frag_list member and rebases it only by
-the headroom delta, so a member shorter than the head is left with a
-csum_start past the end of its own skb head.  lco_csum() then
-dereferences csum_start + csum_offset and walks from the transport
-header to csum_start, out of bounds.
+On Thu, 10 Dec 2026 14:23:14 +0100, Mehmet Fide wrote:
+> ASoC: nau8810: PLL fixes on top of the MCLK series
+> 
+> From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+> 
+> I did not send v2 of the MCLK series in time, so v1 is now in for-7.5
+> [1]. These patches bring the v2 changes on top of it. The PLL is now
+> turned on when it is programmed and off when the system clock goes to
+> zero, as in nau8822. This fixes the MCLK-to-PLL switch that Sashiko
+> found in 7/7 [2]. The binding example gets the usual property order.
+> 
+> [...]
 
-Both GSO entry points test for this, and both skip the test on the
-fraglist path: __udp_gso_segment() exempts SKB_GSO_FRAGLIST from its
-skb_checksum_start() == skb_transport_header() test, while
-tcp4_gso_segment() and tcp6_gso_segment() return
-__tcp*_gso_segment_list() before reaching the equivalent test in
-tcp_gso_segment().  The UDP exemption assumed csum_start is unset on
-the fraglist GRO path, but it is unset only when the skb is not
-CHECKSUM_PARTIAL, where those bytes hold skb->csum.
+Applied to
 
-Test it in skb_gso_fraglist_ok() rather than in each segmentation
-function: it is the single gate in front of skb_segment_list(), so one
-test covers the UDP arm and both TCP arms, and it is where
-commit ab5b219a7340 ("net: gso: fall back to skb_segment when fraglist
-cannot satisfy checksum") put the sibling CHECKSUM_PARTIAL test.
-Returning false rather than -EINVAL keeps the packet: every fallback
-path re-derives csum_start before anything reads it - udp_offload.c
-after __skb_linearize(), tcp_offload.c and tcpv6_offload.c through
-__tcp_v{4,6}_send_check().  Gating on CHECKSUM_PARTIAL leaves the case
-commit b128ed5ab273 ("udp: fix receiving fraglist GSO packets") fixed
-working, since a csum_start that already points at the transport header
-compares equal.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-  BUG: KASAN: slab-out-of-bounds in __gre_xmit (skbuff.h:5415 gre.h:135)
-  Read of size 2 at addr ffff888021c44600 by task napi/tun0-0/207
-  Call Trace:
-   __gre_xmit (skbuff.h:5415 gre.h:135 ...)
-   ipgre_xmit (net/ipv4/ip_gre.c:694)
-   dev_hard_start_xmit (net/core/dev.c:4072 net/core/dev.c:4088)
-   __dev_queue_xmit (net/core/dev.c:5104)
-   ip_finish_output2 (net/ipv4/ip_output.c:236)
-   __ip_finish_output (net/ipv4/ip_output.c:314 net/ipv4/ip_output.c:296)
-   ip_finish_output (net/ipv4/ip_output.c:324)
-   ip_output (net/ipv4/ip_output.c:437)
-   ip_forward_finish (net/ipv4/ip_forward.c:80)
-   ip_forward (net/ipv4/ip_forward.c:162)
-   ip_sublist_rcv_finish (net/ipv4/ip_input.c:629)
-   ip_sublist_rcv (net/ipv4/ip_input.c:681 net/ipv4/ip_input.c:689)
-   tun_napi_poll (drivers/net/tun.c:263 drivers/net/tun.c:274)
-   __napi_poll (net/core/dev.c:8022)
-   napi_threaded_poll_loop (net/core/dev.c:8142)
-   napi_threaded_poll (net/core/dev.c:8197)
-   kthread (kernel/kthread.c:436)
-   ret_from_fork (arch/x86/kernel/process.c:158)
-   ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
-  The buggy address is located 0 bytes to the right of
-   allocated 704-byte region [ffff888021c44340, ffff888021c44600)
+Thanks!
 
-Cc: stable@vger.kernel.org
-Fixes: 89add40066f9 ("net: drop bad gso csum_start and offset in virtio_net_hdr")
-Fixes: b128ed5ab273 ("udp: fix receiving fraglist GSO packets")
-Reported-by: co+827bbd373380a2af@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
----
-A PoC triggers the crash on a stock latest upstream kernel.
+[1/3] ASoC: nau8810: Turn the PLL on when it is programmed
+      https://git.kernel.org/broonie/sound/c/af084d8372fe
+[2/3] ASoC: nau8810: Turn the PLL off when freq_out is zero
+      https://git.kernel.org/broonie/sound/c/fcf8a69f53a8
+[3/3] ASoC: dt-bindings: nau8810: List compatible and reg first in the example
+      https://git.kernel.org/broonie/sound/c/2b41b6ca21d5
 
- include/net/gso.h | 4 ++++
- 1 file changed, 4 insertions(+)
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-diff --git a/include/net/gso.h b/include/net/gso.h
-index 6cf6a6dee234..df7f20e0af92 100644
---- a/include/net/gso.h
-+++ b/include/net/gso.h
-@@ -69,6 +69,10 @@ static inline bool skb_gso_fraglist_ok(const struct sk_buff *skb,
- 	    !can_checksum_protocol(features, proto))
- 		return false;
- 
-+	if (skb->ip_summed == CHECKSUM_PARTIAL &&
-+	    skb_checksum_start(skb) != skb_transport_header(skb))
-+		return false;
-+
- 	return true;
- }
- 
--- 
-2.43.0
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
